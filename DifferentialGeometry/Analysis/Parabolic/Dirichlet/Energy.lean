@@ -15,9 +15,8 @@ open scoped Manifold Topology ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -30,10 +29,10 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasDerivAt_dirichletMass
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     (u v : SmoothScalarDirichlet q) :
@@ -62,10 +61,10 @@ theorem hasDerivAt_dirichletMass
 
 theorem dirichletMassVariation_add_left
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     (u₁ u₂ v : SmoothScalarDirichlet q) :
@@ -90,10 +89,10 @@ theorem dirichletMassVariation_add_left
 
 theorem dirichletMassVariation_smul_left
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     (c : ℝ) (u v : SmoothScalarDirichlet q) :
@@ -122,10 +121,10 @@ theorem dirichletMassVariation_symm
 
 theorem dirichletMassVariation_add_right
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     (u v₁ v₂ : SmoothScalarDirichlet q) :
@@ -139,10 +138,10 @@ theorem dirichletMassVariation_add_right
 
 theorem dirichletMassVariation_smul_right
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     (c : ℝ) (u v : SmoothScalarDirichlet q) :
@@ -207,10 +206,10 @@ private theorem dirichletMass_finIncl
 
 private theorem dirichletMassVariation_sum_left
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     {ι : Type*}
@@ -231,10 +230,10 @@ private theorem dirichletMassVariation_sum_left
 
 private theorem dirichletMassVariation_sum_right
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     {ι : Type*}
@@ -255,10 +254,10 @@ private theorem dirichletMassVariation_sum_right
 
 private theorem dirichletMassVariation_finIncl
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     {ι : Type*} [Fintype ι]
@@ -290,10 +289,10 @@ private theorem dirichletMass_finIncl_left
 
 private theorem dirichletMassVariation_finIncl_left
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     {ι : Type*} [Fintype ι]
@@ -307,10 +306,10 @@ private theorem dirichletMassVariation_finIncl_left
 
 theorem hasDerivWithinAt_dirichletFinIncl_mass_left
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     {ι : Type*} [Fintype ι]
@@ -350,10 +349,10 @@ theorem hasDerivWithinAt_dirichletFinIncl_mass_left
 
 theorem hasDerivWithinAt_dirichletFinIncl_mass
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     {ι : Type*} [Fintype ι]
@@ -420,10 +419,10 @@ theorem hasDerivWithinAt_dirichletFinIncl_mass
 
 theorem hasDerivWithinAt_dirichletGalerkin_mass
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular)
     {ι : Type*} [Fintype ι]
@@ -461,7 +460,7 @@ theorem abs_dirichletMassVariation_smoothScalarDirichletMul_le
     (u : SmoothScalarDirichlet q) :
     |dirichletMassVariation g t u (smoothScalarDirichletMul q φ u)| ≤
       ((1 / 2) * B * Cφ) * dirichletMass (g t) u u := by
-  let μ := riemannianVolumeMeasure (I := Energy.halfSpaceModel n) (M := M) (g t)
+  let μ := Integration.Measure.Riemannian.riemannianVolumeMeasure (I := Energy.halfSpaceModel n) (M := M) (g t)
   have hright : Integrable
       (fun x : M => ((1 / 2) * B * Cφ) * (u.toFun x * u.toFun x)) μ :=
     (dirichletMass_integrable (g t) u u).const_mul _
@@ -532,10 +531,10 @@ theorem dirichletGalerkinMassRate_le
 
 theorem dirichletFinEnergy_cont
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {K : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular)
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -551,10 +550,10 @@ theorem dirichletFinEnergy_cont
 
 theorem dirichletGalerkin_mass_uniform_bound
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     {ι : Type*} [Fintype ι]
@@ -637,10 +636,10 @@ theorem dirichletGalerkin_mass_uniform_bound
 
 theorem dirichletGalerkin_energy_integral_bound
     {q : SmoothRiemannianMetric (Energy.halfSpaceModel n) M}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := Energy.halfSpaceModel n) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := Energy.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     {ι : Type*} [Fintype ι]

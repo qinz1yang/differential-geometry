@@ -10,19 +10,19 @@ open scoped Pointwise
 
 noncomputable section
 
-namespace DifferentialGeometry.OrbifoldThinRegions
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic (HUpper)
-open HyperbolicAction (poMulAction)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open ProjectiveOrthogonalGroup (PO)
-open CuspCrossSections (endStabilizer interiorHomeomorph)
-open ElementaryEnds (mem_setStabilizer)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer interiorHomeomorph)
+open DifferentialGeometry.ElementaryEnds (mem_setStabilizer)
 
 variable {n : ℕ} (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
 
-local notation "Q" => @MulAction.orbitRel.Quotient Γ (HUpper n) _ (EquivariantMap.subAction hn Γ)
-local notation "π" => Quotient.mk (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMap.subAction hn Γ))
+local notation "Q" => @MulAction.orbitRel.Quotient Γ (HUpper n) _ (EquivariantMaps.subAction hn Γ)
+local notation "π" => Quotient.mk (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMaps.subAction hn Γ))
 
 section Saturation
 
@@ -38,7 +38,7 @@ theorem isClosed_saturation_of_subset_thinRegion (hA : IsClosed A)
     IsClosed (⋃ γ : Γ, (fun p => (poMulAction hn).smul (γ : PO n 1) p) '' A) := by
   let := poMulAction hn
   let := poBoundaryMulAction hn
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   have hcont : ContinuousConstSMul Γ (HUpper n) :=
     ⟨fun γ => (ContinuousAction.continuous_po_smul hn).comp
       (continuous_const.prodMk continuous_id)⟩
@@ -63,7 +63,7 @@ theorem isClosed_quotient_of_subset_thinRegion (hA : IsClosed A)
     (hinv : ∀ γ : P, ∀ p ∈ A, (poMulAction hn).smul (γ : PO n 1) p ∈ A) :
     IsClosed (π '' A) := by
   let := poMulAction hn
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   exact DifferentialGeometry.GroupAction.isClosed_orbitImage_of_isClosed_saturation A
     (isClosed_saturation_of_subset_thinRegion hn Γ hΓ hA hsub hinv)
 
@@ -74,11 +74,11 @@ section Inclusion
 variable (S : Set (BoundaryH n)) (A : Set (HUpper n))
 
 local notation "P" => endStabilizer hn Γ S
-local notation "πP" => Quotient.mk (@MulAction.orbitRel P (HUpper n) _ (EquivariantMap.subAction hn P))
+local notation "πP" => Quotient.mk (@MulAction.orbitRel P (HUpper n) _ (EquivariantMaps.subAction hn P))
 
 def stabilizerQuotientInclusion : C(πP '' A, Q) := by
-  let := EquivariantMap.subAction hn Γ
-  let := EquivariantMap.subAction hn P
+  let := EquivariantMaps.subAction hn Γ
+  let := EquivariantMaps.subAction hn P
   let f := (ContinuousMap.id (HUpper n)).orbitQuotientMap
     (Subgroup.inclusion (show P ≤ Γ from inf_le_left)) (by intro γ x; rfl)
   exact f.comp ⟨Subtype.val, continuous_subtype_val⟩
@@ -110,7 +110,7 @@ theorem isClosedEmbedding_stabilizerQuotientInclusion (hΓ : IsDiscrete (SetLike
     have hright := hsub hp
     let _ := hright.1
     have hlabel := hleft.2.unique
-      (hΓ.mono (OrbifoldStrata.closedSmallSubgroup_le hn Γ r p)) hright.2
+      (hΓ.mono (Orbifolds.closedSmallSubgroup_le hn Γ r p)) hright.2
     apply Subtype.ext
     exact Quotient.sound ⟨⟨γ, γ.property, (mem_setStabilizer hn S γ).mpr hlabel⟩, hγ⟩
   · intro C hC
@@ -121,7 +121,7 @@ theorem isClosedEmbedding_stabilizerQuotientInclusion (hΓ : IsDiscrete (SetLike
         exact hγ ▸ hinv γ q hq
       · exact Set.subset_preimage_image _ _
     have hPA : IsClosed (πP '' A) := by
-      let := EquivariantMap.subAction hn P
+      let := EquivariantMaps.subAction hn P
       have hsat : IsClosed (⋃ γ : P, γ • A) := by
         have hunion : (⋃ γ : P, γ • A) = A := by
           apply Set.Subset.antisymm
@@ -168,4 +168,4 @@ theorem isClosedEmbedding_stabilizerQuotientInclusion (hΓ : IsDiscrete (SetLike
 
 end Inclusion
 
-end DifferentialGeometry.OrbifoldThinRegions
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

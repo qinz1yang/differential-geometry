@@ -4,16 +4,16 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0
 
 public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Model
+
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
-    DifferentialGeometry.Tensor0SBundle Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter
+    DifferentialGeometry.Geometry.TensorField Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -94,12 +94,12 @@ theorem covariantDeriv_tensorRSModelWithin_eval_derivation {r s : ℕ}
         (covariantDerivTensor0SModelWithin (𝕜 := 𝕜) (E := E)
           r X ΓX β u y)) (fun a : Fin s => V a y) =
         ((T y) (fderivWithin 𝕜 β u y (X y))) (fun a : Fin s => V a y) -
-          ((T y) ((lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r (ΓX y)) (β y)))
+          ((T y) ((LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r (ΓX y)) (β y)))
             (fun a : Fin s => V a y) := by
     simp [covariantDerivTensor0SModelWithin, covariantDerivTensor0SModelAt,
-      lieDeriv_correctionL_apply]
+      LieDerivative.lieDeriv_correctionL_apply]
   have hCorrectionS :
-      ((lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s (ΓX y)) ((T y) (β y)))
+      ((LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s (ΓX y)) ((T y) (β y)))
           (fun a : Fin s => V a y) =
         ∑ a : Fin s,
           ((T y) (β y))
@@ -137,7 +137,7 @@ theorem lieDeriv_correctionL_apply_basis_slots_expanded {d s : ℕ}
     (ΓX : E →L[𝕜] E)
     (α : Tensor0SModel (𝕜 := 𝕜) (E := E) s)
     (lower : Fin s → Fin d) :
-    ((lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX α)
+    ((LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX α)
         (fun b : Fin s => basis (lower b))) =
       ∑ b : Fin s, ∑ k : Fin d,
         connectionEndomorphismCoeff basis ΓX (lower b) k *
@@ -184,7 +184,7 @@ theorem lieDeriv_correctionL_apply_basisTensor0S {d r : ℕ}
     (basis : Module.Basis (Fin d) 𝕜 E)
     (ΓX : E →L[𝕜] E)
     (upper : Fin r → Fin d) :
-    lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r ΓX
+    LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r ΓX
       ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
     =
       ∑ a : Fin r, ∑ k : Fin d,
@@ -495,5 +495,5 @@ end ModelCovariantDerivative
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Model

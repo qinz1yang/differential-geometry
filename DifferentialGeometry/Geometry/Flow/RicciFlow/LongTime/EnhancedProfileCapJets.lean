@@ -7,7 +7,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -16,7 +15,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open Set
 open scoped Manifold ContDiff ENNReal NNReal
 open scoped EuclideanSpace
@@ -25,22 +24,22 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem windowMetric_inner_eq_of_lowerOrder {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    {h : SmoothRiemannianMetric ThreeModel M} {x₀ : M} {δ' : ℝ} {k j : ℕ}
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {x₀ : M} {δ' : ℝ} {k j : ℕ}
     (d : normalizedDatum h x₀ δ' k) (hj : j ≤ k) {A : ℝ} {hA : 0 < A} {D : ℝ}
     {m₀ m₁ : ℕ} {ε₀ ε₁ : ℝ}
-    (w₀ : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+    (w₀ : DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
       (d.lowerOrder hj) A hA D m₀ ε₀)
-    (w₁ : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+    (w₁ : DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
       d A hA D m₁ ε₁)
-    (x : standardCapWindow D) (v z : TangentSpace ThreeModel x) :
+    (x : StaticCap.standardCapWindow D) (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     w₀.windowMetric.inner x v z = w₁.windowMetric.inner x v z := by
   have hcoh :=
-    DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness.coherent_of_lowerOrder
+    DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness.coherent_of_lowerOrder
       d hj (le_refl k) w₀ w₁
   obtain ⟨-, -, -, -, -, hout, -, -, -, -, -, hmap₀, hmap₁⟩ := hcoh
   have hwin : w₀.window = w₁.window := by
@@ -58,19 +57,19 @@ theorem late_cap_window_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.An
       ∃ (x₀ : ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen) (δ' : ℝ)
         (d : normalizedDatum ((F.tower.history n).toHistory.event i).terminal.metric
           x₀ δ' (m + 4))
-        (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness d
+        (w : DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d
           Hp.parameters.fixed.collarLength Hp.parameters.fixed.collar_pos
           Hp.parameters.modelRadius m ζ),
         metricScalarAt ((F.tower.history n).toHistory.event i).terminal.metric x₀ =
             ((Hp.records n i).static b).neck.scale ∧
-        (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+        (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
           ((Hp.records n i).static b).neck.scale *
             ((F.tower.history n).initialMetric i.succ).inner
               (((Hp.records n i).static b).window x)
-              (mfderiv ThreeModel ThreeModel ((Hp.records n i).static b).window x v)
-              (mfderiv ThreeModel ThreeModel ((Hp.records n i).static b).window x z)) ∧
-        (∀ z : Manifold.ThreeBall, ∃ x : standardCapWindow Hp.parameters.modelRadius,
-          ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Hp.records n i).static b).window x v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Hp.records n i).static b).window x z)) ∧
+        (∀ z : Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow Hp.parameters.modelRadius,
+          ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
           ((Hp.records n i).static b).window x =
             ((Hp.records n i).static b).inclusion (((Hp.records n i).static b).witness.cap z)) := by
   obtain ⟨δ₀, hδ₀, hwit⟩ := hP3.1 Hp.parameters.modelRadius Hp.parameters.modelRadius_pos m ζ hζ
@@ -82,7 +81,7 @@ theorem late_cap_window_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.An
   rw [windowMetric_inner_eq_of_lowerOrder d hk w' w x v z, h2 x v z,
     ← (F.tower.history n).event_output i]
 
-def capCoreRadius : ℝ := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1002
+def capCoreRadius : ℝ := DifferentialGeometry.Geometry.Neck.transitionEnd + 1002
 
 def capWindowJets (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (N : ℕ) : Prop :=
     ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ B : ℝ, 1 ≤ B ∧ ∀ Ctime : ℝ≥0, hasUniformScalarTimeDerivativeBound Hp Ctime →
@@ -107,18 +106,18 @@ def capWindowJets (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ Ctime * G.flow.scalar t x ^ 2) →
       ((Hp.records n i).static b).neck.scale *
           (s - (F.tower.history n).toHistory.time i.succ) ≤ η →
-      ∀ (z : standardCapWindow LongTime.capWindowRadius) (x : G.terminalRegularOpen)
+      ∀ (z : StaticCap.standardCapWindow LongTime.capWindowRadius) (x : G.terminalRegularOpen)
         (A : BackwardPointTrace (F.tower.history n).toHistory i.succ last hle x.val),
-        (∀ z' : standardCapWindow Hp.parameters.modelRadius, z'.val = z.val →
+        (∀ z' : StaticCap.standardCapWindow Hp.parameters.modelRadius, z'.val = z.val →
           A.point i.succ le_rfl hle = ((Hp.records n i).static b).window z') →
-      ∃ Ξ : standardCapWindow LongTime.capWindowRadius →
+      ∃ Ξ : StaticCap.standardCapWindow LongTime.capWindowRadius →
           (F.tower.history n).toHistory.backwardSurvivorIncomingDomain i.succ last hle G,
-        (∀ (y : standardCapWindow LongTime.capWindowRadius)
-            (y' : standardCapWindow Hp.parameters.modelRadius), y'.val = y.val →
+        (∀ (y : StaticCap.standardCapWindow LongTime.capWindowRadius)
+            (y' : StaticCap.standardCapWindow Hp.parameters.modelRadius), y'.val = y.val →
           (F.tower.history n).toHistory.backwardSurvivorMap i.succ last hle i.succ le_rfl hle
             (Ξ y).val = ((Hp.records n i).static b).window y') ∧
         (F.tower.history n).toHistory.backwardSurvivorIncomingMap i.succ last hle G (Ξ z) = x ∧
-        ∀ j ≤ N, ∀ y : standardCapWindow LongTime.capWindowRadius, ‖y.val‖ ≤ capCoreRadius →
+        ∀ j ≤ N, ∀ y : StaticCap.standardCapWindow LongTime.capWindowRadius, ‖y.val‖ ≤ capCoreRadius →
           curvDerivNormSq j L.metric
               ((F.tower.history n).toHistory.backwardSurvivorIncomingMap i.succ last hle G (Ξ y)) ≤
             ((Hp.records n i).static b).neck.scale ^ (j + 2) * B
@@ -128,9 +127,9 @@ theorem late_cap_window_jets (Hp : DifferentialGeometry.RicciFlow.LongTime.Analy
     (hP1 : hasLinkedCanonicalWindows Hp) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (N : ℕ) :
     capWindowJets Hp N := by
   unfold capWindowJets
-  have hte := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
+  have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   obtain ⟨C₀, hC₀, -, B, hB, hker⟩ :=
-    ObservedHistory.exists_uniform_prepared_incoming_cap_window_flow_with_uniform_curvature_derivative_bounds.{u, 0, 0, u}
+    EventData.ObservedHistory.exists_uniform_prepared_incoming_cap_window_flow_with_uniform_curvature_derivative_bounds.{u, 0, 0, u}
       N LongTime.capWindowRadius capCoreRadius (1 / 1000) (by norm_num) (by norm_num)
       (by unfold capCoreRadius; rw [show ((1 : ℝ) / 1000)⁻¹ = 1000 by norm_num]; linarith)
       (by unfold LongTime.capWindowRadius capCoreRadius; norm_num)
@@ -146,7 +145,7 @@ theorem late_cap_window_jets (Hp : DifferentialGeometry.RicciFlow.LongTime.Analy
   obtain ⟨x₀, δ', d, w, -, hmetric, -⟩ := hT₁ n i b ((le_max_left _ _).trans_lt hT)
   have hmargin : LongTime.capWindowRadius + 1 ≤ Hp.parameters.modelRadius := hP3.2
   have hq : 0 < S.neck.scale := S.neck.scale_pos
-  have hsub : standardCapWindow LongTime.capWindowRadius ≤ standardCapWindow Hp.parameters.modelRadius := by
+  have hsub : StaticCap.standardCapWindow LongTime.capWindowRadius ≤ StaticCap.standardCapWindow Hp.parameters.modelRadius := by
     intro y hy
     change ‖y‖ < Hp.parameters.modelRadius + 1
     change ‖y‖ < LongTime.capWindowRadius + 1 at hy
@@ -176,7 +175,7 @@ theorem late_cap_window_jets (Hp : DifferentialGeometry.RicciFlow.LongTime.Analy
         Hp.parameters.neckRadius ((F.tower.history n).time j.succ) ^ 2 :=
       pow_le_pow_left₀ hr0.le hr 2
     exact (inv_anti₀ (by positivity) hsq).trans hrq
-  have hzmem : (z : ThreeSpace) ∈ standardCapWindow Hp.parameters.modelRadius := hsub z.2
+  have hzmem : (z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ StaticCap.standardCapWindow Hp.parameters.modelRadius := hsub z.2
   obtain ⟨Ξ, -, hbirth, hpoint, -, -, -, -, -, -, -, -, -, -, -, -, hjets⟩ :=
     hjet (Dbig := Hp.parameters.modelRadius) w hmargin le_rfl le_rfl H i.succ last hle s G L hG S.window S.window_smooth S.neck.scale q₀ a₀ hq hq₀
       hq₀C ha₀ hmetric Hp.parameters (Hp.records n) hHI hscal hrec hslab hfinal hη' z x A

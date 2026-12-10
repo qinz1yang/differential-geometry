@@ -18,7 +18,7 @@ section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width.SmoothTubularRetraction
+namespace DifferentialGeometry.Topology.LoopSpace.SmoothTubularRetraction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -33,7 +33,7 @@ private theorem contMDiffOn_of_contDiffOn_comp {N : ℕ}
     (fun x _ => R.range_subset (Set.mem_range_self (g x)))).congr
     (fun x _ => (R.leftInverse (g x)).symm)
 
-end DifferentialGeometry.RicciFlow.Extinction.Width.SmoothTubularRetraction
+end DifferentialGeometry.Topology.LoopSpace.SmoothTubularRetraction
 
 end
 
@@ -41,7 +41,7 @@ section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -50,34 +50,33 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space Q] [CompactSpace Q] [Nonempty Q]
 
 private theorem exists_smoothLoopEmbedding_with_retraction :
-    ∃ N : ℕ, ∃ e : SmoothLoopEmbedding (I := I) (Q := Q) N,
-      Nonempty (SmoothTubularRetraction e) := by
-  obtain ⟨N, ⟨e⟩⟩ := smoothLoopEmbedding_exists (I := I) (Q := Q)
+    ∃ N : ℕ, ∃ e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := Q) N,
+      Nonempty (DifferentialGeometry.Topology.LoopSpace.SmoothTubularRetraction e) := by
+  obtain ⟨N, ⟨e⟩⟩ := DifferentialGeometry.Topology.LoopSpace.smoothLoopEmbedding_exists (I := I) (Q := Q)
   obtain ⟨r, U, hU, hrange, hr, hleft⟩ :=
     DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction e.smooth
       e.isClosedEmbedding.isEmbedding e.injective_mfderiv
   exact ⟨N, e, ⟨⟨U, hU, hrange, r, hr, hleft⟩⟩⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 end
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_embedded_spatial_endpoint_extension
-    (B : RicciBackground (I := I) (M := M) D a b) {T s : ℝ}
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T s : ℝ}
     (hTb : T ≤ b) (has : a < s) (hsT : s < T)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Ico a T))
     {K : ℝ} (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K)
@@ -97,7 +96,7 @@ theorem exists_embedded_spatial_endpoint_extension
         (Icc s T ×ˢ Set.univ)) := by
   have haT : a < T := has.trans hsT
   have hsub : Ico s T ⊆ Ico a T := fun t ht => ⟨has.le.trans ht.1, ht.2⟩
-  have hg := metricTensor_cont_restrict_of_metricFamilySmoothOn B.family.metric B.smooth
+  have hg := DifferentialGeometry.Geometry.Metric.Family.metricTensor_cont_restrict_of_metricFamilySmoothOn B.family.metric B.smooth
     (fun t (ht : t ∈ Icc a T) => D.regular_subset (B.regular ⟨ht.1, ht.2.trans hTb⟩))
   obtain ⟨cT, hcTlim, hcTpoint⟩ :=
     hc.exists_continuous_terminal_curve haT hg (hf.of_le (by norm_num)) hinj hcurv
@@ -143,7 +142,7 @@ theorem exists_embedded_spatial_endpoint_extension
     rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv]
     exact hbound x t ht
   obtain ⟨hsmooth, hjets⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc
+    DifferentialGeometry.Analysis.Calculus.Compactness.contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc
       (show s < T from hsT) (isOpen_univ) (fun t x => f (closed.lift x t)) hGtime hpoint hGs hbdd
   refine ⟨closed, heq, ?_, ?_, ?_, hsmooth, hjets⟩
   · simpa only [closed, lt_self_iff_false, ite_false] using cT.continuous
@@ -151,7 +150,7 @@ theorem exists_embedded_spatial_endpoint_extension
   · intro z
     simpa only [closed, lt_self_iff_false, ite_false] using hcTpoint z
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -160,21 +159,20 @@ section
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_spatially_smooth_immersed_endpoint_extension
-    (B : RicciBackground (I := I) (M := M) D a b) {T s : ℝ}
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T s : ℝ}
     (hTb : T ≤ b) (has : a < s) (hsT : s < T)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Ico a T))
     {K : ℝ} (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K)
@@ -241,7 +239,7 @@ theorem exists_spatially_smooth_immersed_endpoint_extension
   rw [hs]
   exact (hbound x t hat).1
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -257,7 +255,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [I.Boundaryless]
-    {D : Geometry.Curvature.RealTimeInterval} {a T : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a T : ℝ}
 
 namespace CurveMap
 
@@ -271,67 +269,64 @@ section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {c : CurveMap M} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Topology.LoopSpace
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Topology.LoopSpace
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_isSolutionOn_Icc_of_curvature_le
-    (B : RicciBackground (I := I) (M := M) D a b) {T : ℝ}
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T : ℝ}
     (haT : a < T) (hTb : T ≤ b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Ico a T))
     {K : ℝ} (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K) :
@@ -339,7 +334,7 @@ theorem exists_isSolutionOn_Icc_of_curvature_le
       closed.IsSolutionOn B.family.metric (Icc a T) ∧
       ∀ z t, t ∈ Ico a T → closed z t = c z t := by
   let : Nonempty M := ⟨c 0 0⟩
-  obtain ⟨N, e, ⟨R⟩⟩ := exists_smoothLoopEmbedding_with_retraction (I := I) (Q := M)
+  obtain ⟨N, e, ⟨R⟩⟩ := RicciFlow.Extinction.CurveShortening.exists_smoothLoopEmbedding_with_retraction (I := I) (Q := M)
   let s : ℝ := (a + T) / 2
   have has : a < s := by dsimp [s]; linarith
   have hsT : s < T := by dsimp [s]; linarith
@@ -351,7 +346,7 @@ theorem exists_isSolutionOn_Icc_of_curvature_le
     (fun x => hi x T ⟨hsT.le, le_rfl⟩) e R
     (fun t ht => (hGs t ht).contDiffOn) hjets
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -359,7 +354,6 @@ section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -368,30 +362,30 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem curveShorteningTerminalClosure_of_ricciBackground
     (B : RicciBackground (I := I) (M := M) D a b) :
     curveShorteningTerminalClosure B := by
   intro T haT hTb c K _ hc hcurv
-  exact CurveMap.exists_isSolutionOn_Icc_of_curvature_le B haT hTb c hc hcurv
+  exact DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.exists_isSolutionOn_Icc_of_curvature_le B haT hTb c hc hcurv
 
 theorem curveShorteningExtension_of_localWindow
     (B : RicciBackground (I := I) (M := M) D a b)
-    (hwin : curveShorteningLocalWindow (I := I) (M := M) B.toSmoothMetricWindow)
-    (huniq : curveShorteningLocalUniqueness (I := I) (M := M) B.toSmoothMetricWindow) :
+    (hwin : DifferentialGeometry.Geometry.Flow.CurveShortening.curveShorteningLocalWindow (I := I) (M := M) B.toSmoothMetricWindow)
+    (huniq : DifferentialGeometry.Geometry.Flow.CurveShortening.curveShorteningLocalUniqueness (I := I) (M := M) B.toSmoothMetricWindow) :
     curveShorteningExtension (I := I) (M := M) B := by
   intro T haT hTb c K hK hc hcurv
   let : Nonempty M := ⟨c 0 0⟩
-  obtain ⟨N, ⟨e⟩⟩ := Width.smoothLoopEmbedding_exists (I := I) (Q := M)
+  obtain ⟨N, ⟨e⟩⟩ := DifferentialGeometry.Topology.LoopSpace.smoothLoopEmbedding_exists (I := I) (Q := M)
   exact curveShorteningExtension_of_terminalClosure_and_localWindow B
     (curveShorteningTerminalClosure_of_ricciBackground B) hwin huniq e
     T haT hTb c K hK hc hcurv
 
 theorem curveShorteningContinuation_of_localWindow
     (B : RicciBackground (I := I) (M := M) D a b)
-    (hwin : curveShorteningLocalWindow (I := I) (M := M) B.toSmoothMetricWindow)
-    (huniq : curveShorteningLocalUniqueness (I := I) (M := M) B.toSmoothMetricWindow) :
+    (hwin : DifferentialGeometry.Geometry.Flow.CurveShortening.curveShorteningLocalWindow (I := I) (M := M) B.toSmoothMetricWindow)
+    (huniq : DifferentialGeometry.Geometry.Flow.CurveShortening.curveShorteningLocalUniqueness (I := I) (M := M) B.toSmoothMetricWindow) :
     curveShorteningContinuation (I := I) (M := M) B :=
   (curveShorteningContinuation_iff_terminalClosure_and_extension B).mpr
     ⟨curveShorteningTerminalClosure_of_ricciBackground B,
@@ -402,7 +396,7 @@ theorem curveShorteningExtension_of_ricciBackground
     curveShorteningExtension (I := I) (M := M) B := by
   intro T haT hTb c K _ hc hcurv
   obtain ⟨closed, hclosed, heq⟩ :=
-    CurveMap.exists_isSolutionOn_Icc_of_curvature_le B haT hTb.le c hc hcurv
+    DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.exists_isSolutionOn_Icc_of_curvature_le B haT hTb.le c hc hcurv
   obtain ⟨u, hTu, hub, extended, hextended, hagree⟩ :=
     closed.exists_solution_extension B.toSmoothMetricWindow haT hTb hclosed
   refine ⟨u - T, sub_pos.mpr hTu, ?_, extended, ?_, ?_⟩
@@ -418,12 +412,12 @@ theorem curveShorteningContinuation_of_ricciBackground
     ⟨curveShorteningTerminalClosure_of_ricciBackground B,
       curveShorteningExtension_of_ricciBackground B⟩
 
-theorem CurveMap.curvature_unbounded_of_maximal
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.curvature_unbounded_of_maximal
     (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M) {T : ℝ} (haT : a < T) (hTb : T < b)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) {T : ℝ} (haT : a < T) (hTb : T < b)
     (hc : c.IsSolutionOn B.family.metric (Ico a T))
     (hmax : ∀ u : ℝ, T < u → u ≤ b →
-      ¬∃ extended : CurveMap M, extended.IsSolutionOn B.family.metric (Icc a u) ∧
+      ¬∃ extended : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M, extended.IsSolutionOn B.family.metric (Icc a u) ∧
         ∀ z t, t ∈ Ico a T → extended z t = c z t) :
     ∀ K : ℝ, ∃ x t, t ∈ Ico a T ∧ K < c.curvature B.family.metric x t := by
   intro K

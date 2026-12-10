@@ -11,17 +11,16 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic.MetricExtension
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -136,8 +135,8 @@ lemma eLpNorm_densityOnEuclid_mul_sq_le
         pow_le_pow_left₀ ENNReal.toReal_nonneg h_toReal_le 2
     _ = Mden ^ 2 * (eLpNorm f 2 μ).toReal ^ 2 := by ring
 
-end MetricExtension
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.MetricExtension

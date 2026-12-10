@@ -21,8 +21,6 @@ public section
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -88,8 +86,8 @@ theorem contMDiffOn_isotopyDiskVelocity
 variable [T2Space M]
 
 private theorem deriv_isotopyPartialPairing
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hT : IsOpen T) (hTt : t ∈ T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
@@ -98,7 +96,7 @@ private theorem deriv_isotopyPartialPairing
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) {z : ℂ} (hz : z ∈ s) (v : ℂ) :
     let W := fun q => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => Φ r (U q)) t 1
-    deriv (fun r => (Diffeomorph.pullbackMetric (G r) (Φ r)).inner (U z)
+    deriv (fun r => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G r) (Φ r)).inner (U z)
       (diskMapPartial U z v) (diskMapPartial U z v)) t =
       deriv (fun r => (G r).inner (U z) (diskMapPartial U z v) (diskMapPartial U z v)) t +
         2 * (G t).inner (U z) (sourceSectionCovariantDerivative (G t) U W z v)
@@ -122,11 +120,11 @@ private theorem deriv_isotopyPartialPairing
     change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun q => A (r, q)) z = _ at hcomp
     rw [hcomp] at hh
     exact hh.symm
-  have hpair : (fun r => (Diffeomorph.pullbackMetric (G r) (Φ r)).inner (U z)
+  have hpair : (fun r => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G r) (Φ r)).inner (U z)
       (diskMapPartial U z v) (diskMapPartial U z v)) =ᶠ[𝓝 t]
       (fun r => (G r).inner (A (r, z)) (V (r, z)) (V (r, z))) := by
     filter_upwards [hT.mem_nhds hTt] with r hr
-    rw [Diffeomorph.pullbackMetric_inner, hV r hr]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hV r hr]
   have hVt : V (t, z) = diskMapPartial U z v := by
     have hfun : (Φ t : M → M) = id := by
       rw [hΦt]
@@ -154,8 +152,8 @@ private theorem deriv_isotopyPartialPairing
   rw [congrFun hAt z]
 
 theorem diskMapMetricVariationDensity_pullback
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hT : IsOpen T) (hTt : t ∈ T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
@@ -163,7 +161,7 @@ theorem diskMapMetricVariationDensity_pullback
     (hΦt : Φ t = Diffeomorph.refl 𝓘(ℝ, E) M ∞)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) {z : ℂ} (hz : z ∈ s) :
-    diskMapMetricVariationDensity (fun r => Diffeomorph.pullbackMetric (G r) (Φ r)) t U z =
+    diskMapMetricVariationDensity (fun r => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G r) (Φ r)) t U z =
       diskMapMetricVariationDensity G t U z + diskMapSectionDivergence (G t) U
         (fun q => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => Φ r (U q)) t 1) z := by
   unfold diskMapMetricVariationDensity diskMapSectionDivergence
@@ -215,16 +213,14 @@ section
 noncomputable section
 
 open Set Function Bundle Manifold Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 open DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -336,7 +332,7 @@ theorem hasDerivWithinAt_isotopyPartialPairing_of_chart
     have hcov' := congrArg ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) (U z)).symmL ℝ (U z)) hcov
     rw [(trivializationAt E (TangentSpace 𝓘(ℝ, E)) (U z)).symmL_continuousLinearMapAt
       (mem_baseSet_trivializationAt E (TangentSpace 𝓘(ℝ, E)) (U z))] at hcov'
-    simpa only [chartCurve_def, hγt, Function.comp_apply] using hcov'.symm
+    simpa only [Connection.ParallelTransport.chartCurve_def, hγt, Function.comp_apply] using hcov'.symm
   dsimp only at hi
   rw [hcorr, hγt, hVt] at hi
   rw [g.symm (U z) (diskMapPartial U z v)] at hi
@@ -392,8 +388,6 @@ section
 noncomputable section
 
 open Set Function Bundle Manifold Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -403,8 +397,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 set_option backward.isDefEq.respectTransparency false in
 theorem derivWithin_isotopyPartialPairing
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {a b : ℝ} (hab : a < b) (hIco : t ∈ Ico a b)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M}
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
@@ -412,7 +406,7 @@ theorem derivWithin_isotopyPartialPairing
     (hΦt : Φ t = Diffeomorph.refl 𝓘(ℝ, E) M ∞)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) {z : ℂ} (hz : z ∈ s) (v : ℂ) :
-    derivWithin (fun r => (Diffeomorph.pullbackMetric (G r) (Φ r)).inner (U z)
+    derivWithin (fun r => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G r) (Φ r)).inner (U z)
       (diskMapPartial U z v) (diskMapPartial U z v)) (Icc a b) t =
       deriv (fun r => (G r).inner (U z) (diskMapPartial U z v) (diskMapPartial U z v)) t +
         2 * (G t).inner (U z)
@@ -448,11 +442,11 @@ theorem derivWithin_isotopyPartialPairing
     rfl
   have hAt : A (t, z) = U z := by simp [A,hΦt]
   have hUz := ((hU z hz).contMDiffAt (hs.mem_nhds hz)).mdifferentiableAt (by simp)
-  have heq : (fun r => (Diffeomorph.pullbackMetric (G r) (Φ r)).inner (U z)
+  have heq : (fun r => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G r) (Φ r)).inner (U z)
       (diskMapPartial U z v) (diskMapPartial U z v)) =
       (fun r => (G r).inner (A (r,z)) (V r) (V r)) := by
     funext r
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     have hc := mfderiv_comp z ((Φ r).contMDiff.contMDiffAt.mdifferentiableAt (by simp)) hUz
     have hv : V r = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ r) (U z) (diskMapPartial U z v) := by
       change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Φ r ∘ U) z v = _
@@ -464,8 +458,8 @@ theorem derivWithin_isotopyPartialPairing
     (diskMapPartial U z v) (diskMapPartial U z v)) t + k) hstatic
 
 theorem diskMapMetricVariationWithinDensity_pullback
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {a b : ℝ} (hab : a < b) (hIco : t ∈ Ico a b)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M}
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
@@ -473,7 +467,7 @@ theorem diskMapMetricVariationWithinDensity_pullback
     (hΦt : Φ t = Diffeomorph.refl 𝓘(ℝ, E) M ∞)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) {z : ℂ} (hz : z ∈ s) :
-    diskMapMetricVariationWithinDensity (fun r => Diffeomorph.pullbackMetric (G r) (Φ r))
+    diskMapMetricVariationWithinDensity (fun r => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G r) (Φ r))
       (Icc a b) t U z = diskMapMetricVariationDensity G t U z + diskMapSectionDivergence (G t) U
         (fun q => mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => Φ r (U q)) (Icc a b) t 1) z := by
   unfold diskMapMetricVariationWithinDensity diskMapMetricVariationDensity diskMapSectionDivergence

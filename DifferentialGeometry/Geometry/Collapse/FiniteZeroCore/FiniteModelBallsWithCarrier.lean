@@ -7,6 +7,9 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 public import DifferentialGeometry.Topology.Manifold.LinearRechart
 
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+
 public section
 
 noncomputable section
@@ -16,20 +19,17 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Manifold
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
 open DifferentialGeometry.Topology (TransportedCarrier)
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -46,7 +46,7 @@ theorem finite_model_ball_type_all_scales_withCarrier
     (hvol : ∀ᶠ i in atTop, ENNReal.ofReal v ≤
       riemannianVolumeMeasure I3 (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ᶠ i in atTop, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i)) :
@@ -62,9 +62,9 @@ theorem finite_model_ball_type_all_scales_withCarrier
          IsRiemannianManifold I3 N) ∧
         (∀ (x : N) (u₁ u₂ : TangentSpace I3 x), 0 ≤ G.sectionalCurvature x u₁ u₂) ∧
         PointedGHConverges (fun j => p (k j)) q ∧
-        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧ ProperSpace C ∧
+        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧ ProperSpace C ∧
           (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
-            Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
+            Nonempty (@KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
         ∃ (Ns : Type) (_ : TopologicalSpace Ns) (_ : ChartedSpace E3 Ns)
           (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N), ∃ R₀ : ℝ, 0 < R₀ ∧
           (∀ R : ℝ, R₀ ≤ R → ∀ᶠ j in atTop, ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2,
@@ -122,7 +122,7 @@ theorem finite_model_ball_type_all_scales_withCarrier
       (by norm_num) (by omega) hr hv A g hmetric p hvol hcurv hη hL hsec
   obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=
     exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
-  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Riemannian.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
+  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Comparison.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
   refine ⟨φ, hφ, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hCp,
     hcone, ?_⟩
   by_cases hc : CompactSpace N
@@ -257,7 +257,7 @@ theorem finite_model_ball_type_all_scales_withCarrier
           (rmM := fun i => isRiemannianManifold_of_aligned (g (φ i)) (hmetric (φ i)))
           (crM := fun i => Bundle.instIsContinuousRiemannianBundle ((g (φ i)).toContinuousRiemannianMetric))
           (finrank_euclideanSpace_fin) (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) Hc
-          hcone' (fun i => g (φ i)) (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
+          hcone' (fun i => g (φ i)) (fun i => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (g (φ i))) jt
           hjtexh hjtconv hjtdist hjtcov hGH' Hb hHb hsecM' D' W' hW' hℓ.le hW'B hW'dir hdu'
         obtain ⟨R₄, hR₄, hclosed⟩ := exists_scale_eventually_sublevel_onto_disc_core
           (M := fun i => X (φ i))
@@ -265,7 +265,7 @@ theorem finite_model_ball_type_all_scales_withCarrier
           (rmM := fun i => isRiemannianManifold_of_aligned (g (φ i)) (hmetric (φ i)))
           (crM := fun i => Bundle.instIsContinuousRiemannianBundle ((g (φ i)).toContinuousRiemannianMetric))
           (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) (fun i => g (φ i))
-          (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
+          (fun i => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (g (φ i))) jt
           hjtexh hjtconv hjtdist hjtcov D' W' hW' hℓ.le hW'B hW'dir hdu'
         let Dp : PartialDiffeomorph (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N' ∞ :=
           { toPartialEquiv := D'.toHomeomorph.toPartialEquiv
@@ -326,7 +326,7 @@ theorem finite_model_ball_type_all_scales_withCarrier
     · rw [h2] at hslice
       obtain ⟨Shat, hShat, hrest⟩ := soulBase_surface_carrier G8 hr2 hGnorm8
         (finrank_euclideanSpace_fin) hSc ⟨hSne.some, hSne.some_mem⟩ hslice
-      let csOld_LPA02 := DifferentialGeometry.Geometry.Topology.embeddedSliceChartedSpace hShat
+      let csOld_LPA02 := DifferentialGeometry.Geometry.Comparison.Soul.embeddedSliceChartedSpace hShat
       obtain ⟨hcS, htS, hmS, b, hb, hbinj, hbS, R, hRb, hR⟩ := hrest
       have instC_LPA02 : CompactSpace Shat := hcS
       have instT_LPA02 : T2Space Shat := htS

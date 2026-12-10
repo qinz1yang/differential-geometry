@@ -13,14 +13,14 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.Homology
 
 private theorem signature_neg_sign {E : Type} [AddCommGroup E] [Module ℝ E]
     [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E)
     (hQ : (QuadraticMap.associated (R := ℝ) Q).SeparatingLeft) :
     (-1 : ℤ)^sigNeg (-Q) = (-1 : ℤ)^Module.finrank ℝ E * (-1 : ℤ)^sigNeg Q :=
-  DifferentialGeometry.QuadraticForm.neg_one_pow_sigNeg_neg Q hQ
+  DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.neg_one_pow_sigNeg_neg Q hQ
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -93,7 +93,7 @@ end DifferentialGeometry.Homology
 namespace DifferentialGeometry.Homology
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I]
+  (I : ModelWithCorners ℝ E H) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
 theorem eulerChar_intrinsicBoundary_eq_zero_of_even (K : Type) [Field K]

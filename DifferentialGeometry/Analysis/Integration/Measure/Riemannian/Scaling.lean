@@ -7,11 +7,10 @@ public import DifferentialGeometry.Geometry.Metric.Scaling
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Real
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 noncomputable section
 
@@ -34,39 +33,39 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem chartGram_scale (c : Real) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (x₀ x : M) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (scaleMetric (I := I) c hc g) x₀ x =
-      c • DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g x₀ x := by
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (scaleMetric (I := I) c hc g) x₀ x =
+      c • DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g x₀ x := by
   ext i j
-  simp [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
+  simp [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
 
 theorem chartDensity_scale (c : Real) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (x₀ x : M) :
-    chartDensity (scaleMetric (I := I) c hc g) x₀ x =
-      Real.sqrt (c ^ Module.finrank Real E) * chartDensity g x₀ x := by
-  unfold chartDensity
+    Chart.chartDensity (scaleMetric (I := I) c hc g) x₀ x =
+      Real.sqrt (c ^ Module.finrank Real E) * Chart.chartDensity g x₀ x := by
+  unfold Chart.chartDensity
   rw [chartGram_scale (I := I) c hc g x₀ x, Matrix.det_smul]
   simp only [Fintype.card_fin]
   rw [Real.sqrt_mul (pow_nonneg hc.le _)]
 
 theorem chartLocal_scale (c : Real) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (x₀ : M) :
-    chartLocalMeasure (I := I) (scaleMetric (I := I) c hc g) x₀ =
+    Chart.chartLocalMeasure (I := I) (scaleMetric (I := I) c hc g) x₀ =
       ENNReal.ofReal (Real.sqrt (c ^ Module.finrank Real E)) •
-        chartLocalMeasure (I := I) g x₀ := by
+        Chart.chartLocalMeasure (I := I) g x₀ := by
   let a : ℝ≥0∞ := ENNReal.ofReal (Real.sqrt (c ^ Module.finrank Real E))
   have hdensity :
       (fun y : E =>
         ENNReal.ofReal
-          (chartDensity (scaleMetric (I := I) c hc g) x₀
+          (Chart.chartDensity (scaleMetric (I := I) c hc g) x₀
             ((extChartAt I x₀).symm y))) =
         a • fun y : E =>
-          ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y)) := by
+          ENNReal.ofReal (Chart.chartDensity g x₀ ((extChartAt I x₀).symm y)) := by
     funext y
     rw [chartDensity_scale (I := I) c hc]
     simp only [a, Pi.smul_apply, smul_eq_mul]
     exact ENNReal.ofReal_mul (Real.sqrt_nonneg _)
   have ha : a ≠ (∞ : ℝ≥0∞) := by simp [a]
-  unfold chartLocalMeasure
+  unfold Chart.chartLocalMeasure
   rw [hdensity, withDensity_smul' a _ ha, Measure.map_smul]
   exact (aemeasurable_extChartAt_symm_restrict_target (I := I) x₀).mono_ac
     (withDensity_absolutelyContinuous _ _)
@@ -81,10 +80,10 @@ theorem riemMeasure_scale
   unfold riemannianMeasure
   have hterm :
       (fun alpha : M =>
-        (chartLocalMeasure (I := I) (scaleMetric (I := I) c hc g) alpha).withDensity
+        (Chart.chartLocalMeasure (I := I) (scaleMetric (I := I) c hc g) alpha).withDensity
           (fun x : M => ENNReal.ofReal (rho alpha x))) =
         fun alpha : M => a •
-          (chartLocalMeasure (I := I) g alpha).withDensity
+          (Chart.chartLocalMeasure (I := I) g alpha).withDensity
             (fun x : M => ENNReal.ofReal (rho alpha x)) := by
     funext alpha
     rw [chartLocal_scale (I := I) c hc]
@@ -117,4 +116,4 @@ theorem volume_scale_apply [T2Space M] [SigmaCompactSpace M]
 
 end
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

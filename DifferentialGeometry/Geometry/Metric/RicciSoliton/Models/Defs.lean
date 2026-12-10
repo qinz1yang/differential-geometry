@@ -16,12 +16,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open Connection Curvature Operator
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -100,7 +94,7 @@ def roundThreeCylinderCentralSlice :
 def isGaussianGradientRicciSoliton
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯) (σ : Real) : Prop :=
   ∃ hσ : 0 < σ, ∃ Ψ : M ≃ₘ⟮I, 𝓘(Real, E)⟯ E, ∃ b : Real,
-    Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
         scaleMetric (I := I) σ hσ g ∧
       f + ContMDiffMap.const b = gaussianPotential.comp Ψ.toContMDiffMap
 

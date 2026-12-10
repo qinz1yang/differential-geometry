@@ -42,7 +42,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped BigOperators ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 variable {d : ℕ}
 
@@ -63,7 +63,7 @@ theorem memLp_weighted_spatial_fderiv_of_locallyLipschitzOn
     rw [Measure.prod_restrict]
     exact (hc i).memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩc)
       (measurableSet_Icc.prod hΩ.measurableSet) (prod_mono Subset.rfl subset_closure)
-  exact hci.fun_mul (r := p) (memLp_spatial_fderiv_of_locallyLipschitzOn hΩ hΩc hu p i)
+  exact hci.fun_mul (r := p) (Sobolev.Euclidean.memLp_spatial_fderiv_of_locallyLipschitzOn hΩ hΩc hu p i)
 
 theorem integrable_weighted_fderiv_pairings_of_locallyLipschitzOn
     {a b : ℝ} {Ω : Set E} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -103,7 +103,7 @@ theorem integrable_weighted_fderiv_pairings_of_locallyLipschitzOn
         (prod_mono Subset.rfl subset_closure)
     exact memLp_one_iff_integrable.mp (hweighted.fun_mul (r := 1) htestMem)
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 end
 end
@@ -118,8 +118,8 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -221,8 +221,8 @@ theorem integral_time_derivative_eq_weighted_flux_of_chartGaussianResidual_eq_ze
       (by simpa only [weightedInvGramOnEuclid] using hflux) hresidual)
 
 theorem exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g) (α : M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (α : M)
     {a b : ℝ} (ha : 0 < a) (hreg : Icc a b ⊆ D.regular)
     {Ω : Set V} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩt : closure Ω ⊆ chartTargetEuclid (I := I) α)
@@ -256,26 +256,26 @@ theorem exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero
   intro ν u uV hresidual
   let fV : ℝ × V → ℝ := fun q => f (q.1, (toEuclidean (E := E)).symm q.2)
   have hu : LocallyLipschitzOn (Icc a b ×ˢ closure Ω) uV :=
-    locallyLipschitzOn_exp_gaussian_normalization ha hf n
+    Calculus.locallyLipschitzOn_exp_gaussian_normalization ha hf n
   have hgradient (i : Fin (Module.finrank ℝ E)) :
       (fun q => fderiv ℝ (fun y => uV (q.1, y)) q.2
         (EuclideanSpace.single i 1)) =ᵐ[ν]
       fun q => -uV q * fderiv ℝ (fun y => fV (q.1, y)) q.2
         (EuclideanSpace.single i 1) :=
     spatial_fderiv_exp_gaussian_normalization_ae_of_locallyLipschitzOn ha hΩ hΩc hf n i
-  let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContinuousOn (fun q : ℝ × V => densityOnEuclid (g q.1) α q.2)
       (Icc a b ×ˢ closure Ω) :=
-    (densityOnEuclid_family_continuousOn (G := G) hg hreg α).mono
-      (prod_mono Subset.rfl hΩt)
+    (Dirichlet.densityOnEuclid_family_continuousOn (G := G) hg hreg α).mono
+      (_root_.Set.prod_mono Subset.rfl hΩt)
   have hA (i j : Fin (Module.finrank ℝ E)) :
       ContinuousOn (fun q : ℝ × V => invGramOnEuclid (g q.1) α i j q.2)
         (Icc a b ×ˢ closure Ω) :=
-    (invGramOnEuclid_family_continuousOn (G := G) hg hreg α i j).mono
-      (prod_mono Subset.rfl hΩt)
+    (Dirichlet.invGramOnEuclid_family_continuousOn (G := G) hg hreg α i j).mono
+      (_root_.Set.prod_mono Subset.rfl hΩt)
   obtain ⟨U, K, hU, hK, hspatial⟩ :=
     exists_lp_spatial_weak_derivatives_of_locallyLipschitzOn hΩ hΩc hu 2
   refine ⟨U, K, hU, hK, hspatial, ?_⟩
@@ -289,7 +289,7 @@ theorem exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero
     intro z hz
     exact hφs (tsupport_comp_subset_preimage φ T.continuous hz)
   obtain ⟨htime, hflux⟩ :=
-    integrable_weighted_fderiv_pairings_of_locallyLipschitzOn hΩ hΩc hu hρ hA
+    WeakEquation.integrable_weighted_fderiv_pairings_of_locallyLipschitzOn hΩ hΩc hu hρ hA
       (hφ.of_le (by simp))
   have hweak :=
     integral_time_derivative_eq_weighted_flux_of_chartGaussianResidual_eq_zero g α f u

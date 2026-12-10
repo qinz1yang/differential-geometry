@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Inner
 
@@ -44,8 +44,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -90,7 +90,7 @@ theorem exists_normalTube_finite [NeZero (Module.finrank ℝ E)]
   classical
   have hr1 : 1 ≤ r := one_le_two.trans hr
   set m : ℕ∞ω := ((r - 1 : ℕ∞) : ℕ∞ω) with hm
-  have hmn : m ≤ (r : ℕ∞ω) + 1 := coe_sub_one_le_add_one_tube
+  have hmn : m ≤ (r : ℕ∞ω) + 1 := Exponential.coe_sub_one_le_add_one_tube
   set nrm : TangentBundle I M → ℝ := fun v => Real.sqrt (g.inner v.proj v.snd v.snd) with hnrm
   have hsq : ∀ v : TangentBundle I M, ∀ δ : ℝ, 0 < δ → nrm v < δ →
       g.inner v.proj v.snd v.snd < δ ^ 2 := by
@@ -231,4 +231,4 @@ theorem exists_normalTube_finite [NeZero (Module.finrank ℝ E)]
     filter_upwards [hopen.mem_nhds hx.2] with y _
     exact ((hψspec y).2.2).symm
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -7,22 +7,18 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq)
 
 set_option autoImplicit false
 
 section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
@@ -105,7 +101,7 @@ private lemma gradSlot_comp0_le
         C ^ 2 * g.inner x v v * g.inner x w w * g.inner x u u) :
     |fiberNormSqComponent (I := I) (M := M) g x 2 4
         (show TensorRSSpace 2 4 I x from
-          (gradSlotCurvCoeff (I := I) (M := M) g).toSection x)
+          (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g).toSection x)
         n e K J| ≤ 2 * C := by
   let A : Tensor0SSpace 2 I x := coframeS (I := I) (M := M) g x 2 e K
   let m : Fin 2 → TangentSpace I x := ![e (J 2), e (J 3)]
@@ -115,20 +111,20 @@ private lemma gradSlot_comp0_le
     fin_cases a <;> rfl
   have hcomp : fiberNormSqComponent (I := I) (M := M) g x 2 4
         (show TensorRSSpace 2 4 I x from
-          (gradSlotCurvCoeff (I := I) (M := M) g).toSection x)
+          (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g).toSection x)
         n e K J =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (gradSlotCurvCoeff (I := I) (M := M) g).toSection x) A)
+          (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g).toSection x) A)
         (fun a : Fin 4 ↦ e (J a)) := by
     unfold fiberNormSqComponent A coframeS
     rfl
   rw [hcomp, htuple]
   change |Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (gradSlotCurvCoeff (I := I) (M := M) g).toSection x) A)
+        (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g).toSection x) A)
       (Fin.cons (e (J 0)) (Fin.cons (e (J 1)) m))| ≤ 2 * C
-  rw [gradSlotCurv_eval (I := I) (M := M) g x A]
+  rw [DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurv_eval (I := I) (M := M) g x A]
   rw [abs_neg]
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
   calc
@@ -177,8 +173,8 @@ private lemma gradSlot_comp1_le
           Real.sqrt (g.inner x Z Z)) :
     |fiberNormSqComponent (I := I) (M := M) g x 2 5
         (show TensorRSSpace 2 5 I x from
-          (covGrad (I := I) (M := M) g 2 4
-            (gradSlotCurvCoeff (I := I) (M := M) g)).toSection x)
+          (CovariantGradient.covGrad (I := I) (M := M) g 2 4
+            (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g)).toSection x)
         n e K J| ≤ 2 * C := by
   let A : Tensor0SSpace 2 I x := coframeS (I := I) (M := M) g x 2 e K
   let m : Fin 2 → TangentSpace I x := ![e (J 3), e (J 4)]
@@ -189,24 +185,24 @@ private lemma gradSlot_comp1_le
     fin_cases a <;> rfl
   have hcomp : fiberNormSqComponent (I := I) (M := M) g x 2 5
         (show TensorRSSpace 2 5 I x from
-          (covGrad (I := I) (M := M) g 2 4
-            (gradSlotCurvCoeff (I := I) (M := M) g)).toSection x)
+          (CovariantGradient.covGrad (I := I) (M := M) g 2 4
+            (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g)).toSection x)
         n e K J =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
-          (covGrad (I := I) (M := M) g 2 4
-            (gradSlotCurvCoeff (I := I) (M := M) g)).toSection x) A)
+          (CovariantGradient.covGrad (I := I) (M := M) g 2 4
+            (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g)).toSection x) A)
         (fun a : Fin 5 ↦ e (J a)) := by
     unfold fiberNormSqComponent A coframeS
     rfl
   rw [hcomp, htuple]
   change |Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
-        (covGrad (I := I) (M := M) g 2 4
-          (gradSlotCurvCoeff (I := I) (M := M) g)).toSection x) A)
+        (CovariantGradient.covGrad (I := I) (M := M) g 2 4
+          (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g)).toSection x) A)
       (Fin.cons (e (J 0))
         (Fin.cons (e (J 1)) (Fin.cons (e (J 2)) m)))| ≤ 2 * C
-  rw [gradSlot_cov_eval (I := I) (M := M) g x A]
+  rw [DifferentialGeometry.Geometry.Operator.Curvature.gradSlot_cov_eval (I := I) (M := M) g x A]
   rw [abs_neg]
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
   calc
@@ -240,22 +236,22 @@ theorem gradSlot_riemannianFiberNormSq_zero
         C ^ 2 * g.inner x v v * g.inner x w w * g.inner x u u) :
     ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 2 4 x
-          ((gradSlotCurvCoeff (I := I) (M := M) g).toSection x) ≤
+          ((DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g).toSection x) ≤
         (Module.finrank ℝ E : ℝ) ^ 6 * (2 * C) ^ 2 := by
   classical
   intro x
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hexpand, _hrepr⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g 2 4 x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g 2 4 x
     (show TensorRSSpace 2 4 I x from
-      (gradSlotCurvCoeff (I := I) (M := M) g).toSection x)
+      (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g).toSection x)
     e bse hnE hbse horth]
   calc
     (∑ K : Fin 2 → Fin n, ∑ J : Fin 4 → Fin n,
         (fiberNormSqComponent (I := I) (M := M) g x 2 4
           (show TensorRSSpace 2 4 I x from
-            (gradSlotCurvCoeff (I := I) (M := M) g).toSection x)
+            (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g).toSection x)
           n e K J) ^ 2) ≤
         ∑ _K : Fin 2 → Fin n, ∑ _J : Fin 4 → Fin n,
           (2 * C) ^ 2 := by
@@ -285,25 +281,25 @@ theorem gradSlot_riemannianFiberNormSq_one
           Real.sqrt (g.inner x Z Z)) :
     ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 2 5 x
-          ((covGrad (I := I) (M := M) g 2 4
-            (gradSlotCurvCoeff (I := I) (M := M) g)).toSection x) ≤
+          ((CovariantGradient.covGrad (I := I) (M := M) g 2 4
+            (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g)).toSection x) ≤
         (Module.finrank ℝ E : ℝ) ^ 7 * (2 * C) ^ 2 := by
   classical
   intro x
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hexpand, _hrepr⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g 2 5 x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g 2 5 x
     (show TensorRSSpace 2 5 I x from
-      (covGrad (I := I) (M := M) g 2 4
-        (gradSlotCurvCoeff (I := I) (M := M) g)).toSection x)
+      (CovariantGradient.covGrad (I := I) (M := M) g 2 4
+        (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g)).toSection x)
     e bse hnE hbse horth]
   calc
     (∑ K : Fin 2 → Fin n, ∑ J : Fin 5 → Fin n,
         (fiberNormSqComponent (I := I) (M := M) g x 2 5
           (show TensorRSSpace 2 5 I x from
-            (covGrad (I := I) (M := M) g 2 4
-              (gradSlotCurvCoeff (I := I) (M := M) g)).toSection x)
+            (CovariantGradient.covGrad (I := I) (M := M) g 2 4
+              (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g)).toSection x)
           n e K J) ^ 2) ≤
         ∑ _K : Fin 2 → Fin n, ∑ _J : Fin 5 → Fin n,
           (2 * C) ^ 2 := by
@@ -319,6 +315,6 @@ theorem gradSlot_riemannianFiberNormSq_one
       push_cast
       ring
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature
 
 end

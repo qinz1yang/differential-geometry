@@ -12,7 +12,6 @@ section
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
@@ -45,11 +44,11 @@ private lemma contMDiff_finsetSum_real
 
 omit [CompleteSpace E] [Fintype ι] in
 private lemma laplacianAt_finset_sum_real
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {t : Real} {s : Finset ι} {f : ι → M → ℝ}
     (hsmooth : ∀ i ∈ s, ContMDiff I 𝓘(Real, Real) ∞ (f i)) :
-    laplacianAt (I := I) G t (fun x : M => ∑ i ∈ s, f i x) =
-      fun x : M => ∑ i ∈ s, laplacianAt (I := I) G t (f i) x := by
+    Family.laplacianAt (I := I) G t (fun x : M => ∑ i ∈ s, f i x) =
+      fun x : M => ∑ i ∈ s, Family.laplacianAt (I := I) G t (f i) x := by
   funext x
   exact laplacian_finset_sum_at (G.connection t) (G.metric t) s
     (fun i hi => Filter.Eventually.of_forall fun y =>
@@ -58,8 +57,8 @@ private lemma laplacianAt_finset_sum_real
 
 omit [CompleteSpace E] in
 theorem innerProductHeatReactionOn_of_componentwise
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (u : Real → M → EuclideanSpace ℝ ι)
     (reaction : Real → M → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)
     (hjoint : ContinuousOn (fun q : Real × M => u q.1 q.2)
@@ -68,7 +67,7 @@ theorem innerProductHeatReactionOn_of_componentwise
       ContMDiff I 𝓘(Real, Real) ∞ (fun x : M => u t x i))
     (heq : ∀ i : ι, ∀ t : Real, t ∈ D.regular → ∀ x : M,
       HasDerivAt (fun s : Real => u s x i)
-        (laplacianAt (I := I) G t (fun y : M => u t y i) x + reaction t x (u t x) i) t) :
+        (Family.laplacianAt (I := I) G t (fun y : M => u t y i) x + reaction t x (u t x) i) t) :
     IsInnerProductHeatReactionOn (D := D) (G := G)
       (F := EuclideanSpace ℝ ι) reaction u := by
   refine ⟨hjoint, ?_, ?_⟩
@@ -96,35 +95,35 @@ theorem innerProductHeatReactionOn_of_componentwise
       change y i * u s x i = y i * u s x i
       rfl
     change HasDerivAt (fun s : Real => inner ℝ (u s x) y)
-      (laplacianAt (I := I) G t (fun x : M => inner ℝ (u t x) y) x +
+      (Family.laplacianAt (I := I) G t (fun x : M => inner ℝ (u t x) y) x +
         inner ℝ (reaction t x (u t x)) y) t
     rw [hsum_fun]
     have hderivs : ∀ i : ι, i ∈ Finset.univ → HasDerivAt (fun s : Real => y i * u s x i)
-        (y i * (laplacianAt (I := I) G t (fun y : M => u t y i) x + reaction t x (u t x) i)) t := by
+        (y i * (Family.laplacianAt (I := I) G t (fun y : M => u t y i) x + reaction t x (u t x) i)) t := by
       intro i hi
       exact (heq i t ht x).const_mul (y i)
     have hsum_deriv := HasDerivAt.fun_sum (u := Finset.univ) hderivs
     have htarget :
-        (∑ i : ι, y i * (laplacianAt (I := I) G t (fun y : M => u t y i) x + reaction t x (u t x) i)) =
-          laplacianAt (I := I) G t (fun x : M => inner ℝ (u t x) y) x +
+        (∑ i : ι, y i * (Family.laplacianAt (I := I) G t (fun y : M => u t y i) x + reaction t x (u t x) i)) =
+          Family.laplacianAt (I := I) G t (fun x : M => inner ℝ (u t x) y) x +
             inner ℝ (reaction t x (u t x)) y := by
-      have hlap_sum : laplacianAt (I := I) G t (fun x : M => ∑ i : ι, y i * u t x i) x =
-          ∑ i : ι, y i * laplacianAt (I := I) G t (fun y : M => u t y i) x := by
+      have hlap_sum : Family.laplacianAt (I := I) G t (fun x : M => ∑ i : ι, y i * u t x i) x =
+          ∑ i : ι, y i * Family.laplacianAt (I := I) G t (fun y : M => u t y i) x := by
         have hsum_smooth : ∀ i : ι, i ∈ Finset.univ →
             ContMDiff I 𝓘(Real, Real) ∞ (fun x : M => y i * u t x i) := by
           intro i hi
           exact (contMDiff_const.mul (hsmooth i t (D.regular_subset ht)))
         have hlap := congrFun (laplacianAt_finset_sum_real (t := t) G (s := Finset.univ)
           (f := fun (i : ι) (x : M) => y i * u t x i) hsum_smooth) x
-        have hsmul : ∀ i : ι, laplacianAt (I := I) G t (fun x : M => y i * u t x i) x =
-            y i * laplacianAt (I := I) G t (fun y : M => u t y i) x := by
+        have hsmul : ∀ i : ι, Family.laplacianAt (I := I) G t (fun x : M => y i * u t x i) x =
+            y i * Family.laplacianAt (I := I) G t (fun y : M => u t y i) x := by
           intro i
           have hmdiff : ∀ z : M, MDifferentiableAt I 𝓘(Real, Real) (fun x : M => u t x i) z :=
             (hsmooth i t (D.regular_subset ht)).mdifferentiable (by simp)
           have hgrad : MDiffAt (T% fun y : M =>
               gradientFun (I := I) (G.metric t) (fun x : M => u t x i) y) x :=
             gradientFun_mdiffAt (I := I) (G.metric t) (hsmooth i t (D.regular_subset ht)) x
-          have hsmul := laplacianAt_smul (I := I) G (t := t) (a := y i)
+          have hsmul := Family.laplacianAt_smul (I := I) G (t := t) (a := y i)
             (f := fun x : M => u t x i) (x := x) hmdiff hgrad
           have hfun : (y i) • (fun x : M => u t x i) =
               (fun x : M => y i * u t x i) := by
@@ -133,9 +132,9 @@ theorem innerProductHeatReactionOn_of_componentwise
           rw [hfun] at hsmul
           exact hsmul
         calc
-          laplacianAt (I := I) G t (fun x : M => ∑ i : ι, y i * u t x i) x
-              = ∑ i : ι, laplacianAt (I := I) G t (fun x : M => y i * u t x i) x := hlap
-          _ = ∑ i : ι, y i * laplacianAt (I := I) G t (fun y : M => u t y i) x := by
+          Family.laplacianAt (I := I) G t (fun x : M => ∑ i : ι, y i * u t x i) x
+              = ∑ i : ι, Family.laplacianAt (I := I) G t (fun x : M => y i * u t x i) x := hlap
+          _ = ∑ i : ι, y i * Family.laplacianAt (I := I) G t (fun y : M => u t y i) x := by
               apply Finset.sum_congr rfl
               intro i hi
               exact hsmul i

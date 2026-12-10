@@ -12,7 +12,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -50,7 +49,7 @@ private theorem hopf_deriv_nonneg_at_right_endpoint
 
 theorem hopf_boundary_point_of_isInteriorPoint
     [T2Space M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 ≤ T)
     (X : Real → (x : M) → TangentSpace I x)
     {K : Set M} (hK : IsCompact K) (hKne : K.Nonempty)
@@ -118,7 +117,7 @@ theorem hopf_boundary_point_of_isInteriorPoint
 theorem hopf_boundary_point
     [I.Boundaryless]
     [T2Space M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 ≤ T)
     (X : Real → (x : M) → TangentSpace I x)
     {K : Set M} (hK : IsCompact K) (hKne : K.Nonempty)

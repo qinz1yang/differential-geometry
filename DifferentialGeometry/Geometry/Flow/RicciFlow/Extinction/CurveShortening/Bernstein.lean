@@ -11,28 +11,26 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] {D : RealTimeInterval} {a b s u : ℝ}
-namespace CurveMap
+    [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
+
 
 theorem curvatureDerivative_bernstein_bound
-    (B : RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (C Λ : ℝ) (hC : B.C ≤ C) (hΛ : 1 ≤ Λ) (hlen : u - s = 1 / Λ)
     (hk : ∀ x t, t ∈ Icc s u → c.curvatureSq B.family.metric x t ≤ Λ)
     (hDR : ∀ x t, t ∈ Icc s u → normSq0S (B.family.metric t) (c.lift x t) 5
-      (totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) (c.lift x t)) ≤ C ^ 2)
+      (TensorNabla.Iterated.totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) (c.lift x t)) ≤ C ^ 2)
     (hDDRic : ∀ x t, t ∈ Icc s u → normSq0S (B.family.metric t) (c.lift x t) 4
-      (totalNabla0SFun 3 (B.family.connection t)
+      (TensorNabla.Iterated.totalNabla0SFun 3 (B.family.connection t)
         (covStep (B.family.metric t) 2 (B.family.ricci t)) (c.lift x t)) ≤ C ^ 2) :
     ∀ x, c.normSq B.family.metric (c.Ds B.family.metric (c.curvatureVector B.family.metric)) x u ≤
       4 * (1 + 64 * (1 + C)) ^ 2 * Λ ^ 2 := by
@@ -123,7 +121,7 @@ theorem curvatureDerivative_bernstein_bound
     change derivWithin (F x) (Icc s u) t = _ at hh
     simpa only [one_mul, mul_one] using hh
   have hC0 : 0 ≤ C := by
-    dsimp only [RicciBackground.C] at hC
+    dsimp only [RicciFlow.Extinction.CurveShortening.RicciBackground.C] at hC
     linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hd0 : 0 ≤ d := by dsimp only [d]; positivity
   have hd1 : 1 ≤ d := by dsimp only [d]; linarith only [hC0]
@@ -142,7 +140,7 @@ theorem curvatureDerivative_bernstein_bound
       -c.normSq g (c.Ds g V) x t + d * Λ * f1 x t + d * Λ ^ 2 at h1
     have h1' : derivWithin (f1 x) (Icc s u) t - c.ds g (c.ds g f1) x t ≤
         d * Λ * f1 x t + d * Λ ^ 2 := h1.trans (by linarith [c.normSq_nonneg g (c.Ds g V) x t])
-    have h0 := curvature_evolution_le_of_curvatureSq_le B hsu hwindow c hc x t ht hΛ (hk x t ht)
+    have h0 := RicciFlow.Extinction.CurveShortening.curvature_evolution_le_of_curvatureSq_le B hsu hwindow c hc x t ht hΛ (hk x t ht)
     change derivWithin (f0 x) (Icc s u) t - c.ds g (c.ds g f0) x t ≤
       -2 * f1 x t + (4 + 4 * B.C) * Λ ^ 2 at h0
     have hcoeff : 4 + 4 * B.C ≤ d := by dsimp only [d]; linarith only [hC, hC0]
@@ -187,14 +185,14 @@ theorem curvatureDerivative_bernstein_bound
   linarith only [hm, hn, hfinal]
 
 theorem curvatureDerivative_bernstein_bound_of_curvatureSq_le_div
-    (B : RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (C K : ℝ) (hC : B.C ≤ C) (hK : 1 ≤ K) (hlen : u - s ≤ 1)
     (hk : ∀ x t, t ∈ Ioc s u → c.curvatureSq B.family.metric x t ≤ K / (t - s))
     (hDR : ∀ x t, t ∈ Icc s u → normSq0S (B.family.metric t) (c.lift x t) 5
-      (totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) (c.lift x t)) ≤ C ^ 2)
+      (TensorNabla.Iterated.totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) (c.lift x t)) ≤ C ^ 2)
     (hDDRic : ∀ x t, t ∈ Icc s u → normSq0S (B.family.metric t) (c.lift x t) 4
-      (totalNabla0SFun 3 (B.family.connection t)
+      (TensorNabla.Iterated.totalNabla0SFun 3 (B.family.connection t)
         (covStep (B.family.metric t) 2 (B.family.ricci t)) (c.lift x t)) ≤ C ^ 2) :
     ∀ x, c.normSq B.family.metric (c.Ds B.family.metric (c.curvatureVector B.family.metric)) x u ≤
       16 * (1 + 64 * (1 + C)) ^ 2 * (K / (u - s)) ^ 2 := by
@@ -238,5 +236,5 @@ theorem curvatureDerivative_bernstein_bound_of_curvatureSq_le_div
   dsimp only [Λ, τ]
   ring
 
-end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

@@ -8,9 +8,8 @@ noncomputable section
 
 open Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -43,6 +42,6 @@ theorem curvatureVector_add_period (g : ℝ → SmoothRiemannianMetric I M)
   rw [hs, hD]
   rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

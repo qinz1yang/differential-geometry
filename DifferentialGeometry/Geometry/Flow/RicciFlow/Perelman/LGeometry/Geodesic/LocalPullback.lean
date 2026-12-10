@@ -8,7 +8,6 @@ public section
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff _root_.Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -21,11 +20,11 @@ variable {E F H G M N : Type*}
   [I.Boundaryless] [J.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedCurve_eqOn_comp_of_localPullMetric
-    {D' : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
-    (Q : SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
+    {D' : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (Q : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     {T : ℝ} {α : ℝ → M} {K : Set ℝ} (hK : IsOpen K) (hconn : IsPreconnected K)
     (hzero : (0 : ℝ) ∈ K)
@@ -46,7 +45,6 @@ end
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 variable {A E F H G X Y : Type*}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -55,11 +53,11 @@ variable {A E F H G X Y : Type*}
  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G} [I.Boundaryless] [J.Boundaryless]
  [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
  [TopologicalSpace Y] [ChartedSpace G Y] [IsManifold J ∞ Y] [T2Space Y]
- {D D' : RealTimeInterval}
+ {D D' : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedGeodesicFamily_eqOn_of_localPullMetric
-    (S : SolutionFamily (I := I) (M := X))
-    (Q : SolutionFamily (I := J) (M := Y)) (hQ : IsSolutionOn Q D')
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X))
+    (Q : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := Y)) (hQ : IsSolutionOn Q D')
     (f : X → Y) (hf : IsLocalDiffeomorph I J ∞ f) (T : ℝ)
     {α : A × ℝ → Y} {β : A × ℝ → X} {U : Set A} {K : Set ℝ} {t0 : ℝ}
     (hK : IsOpen K) (hconn : IsPreconnected K) (ht0 : t0 ∈ K)
@@ -69,16 +67,16 @@ theorem lRegularizedGeodesicFamily_eqOn_of_localPullMetric
     (hclock : ∀ r ∈ K, T - r ^ 2 ∈ D'.regular)
     (hpos : ∀ a ∈ U, f (β (a, t0)) = α (a, t0))
     (hvel : ∀ a ∈ U, mfderiv I J f (β (a, t0))
-      (lVelocity (I := I) (fun r => β (a, r)) t0) = lVelocity (I := J) (fun r => α (a, r)) t0) :
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => β (a, r)) t0) = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) (fun r => α (a, r)) t0) :
     EqOn (fun p : A × ℝ => f (β p)) α (U ×ˢ K) := by
   rintro ⟨a, r⟩ ⟨ha, hr⟩
   have hmap := (hβ a ha).comp_of_localPullMetric (S' := Q) hf hmetric
     (fun s hs _ => hclock s hs) (fun s hs => by
       filter_upwards [hK.mem_nhds hs] with r hr
       exact (hβ a ha r hr).2.1)
-  have hphase : lVelocity (I := J) (f ∘ (fun r => β (a, r))) t0 =
-      lVelocity (I := J) (fun r => α (a, r)) t0 := by
-    unfold lVelocity
+  have hphase : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) (f ∘ (fun r => β (a, r))) t0 =
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) (fun r => α (a, r)) t0 := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [mfderiv_comp t0 ((hf _).contMDiffAt.mdifferentiableAt (by simp)) (hβ a ha t0 ht0).2.1]
     exact hvel a ha
   have heq := lRegularizedSolution_eqOn Q hQ T hK hconn ht0 hK hconn ht0 hmap

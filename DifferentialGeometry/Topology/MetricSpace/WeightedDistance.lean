@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 section
 
-namespace DifferentialGeometry.Analysis.Metric
+namespace DifferentialGeometry.Topology.MetricSpace
 
 theorem mul_dist_sq_lower_of_le_on_ball {M : Type*} [PseudoMetricSpace M]
     {w : M → ℝ} {lam c δ : ℝ} {x y q : M}
@@ -45,4 +45,4 @@ theorem mul_dist_sq_lower_of_le_on_ball {M : Type*} [PseudoMetricSpace M]
       mul_le_mul hw (pow_le_pow_left₀ (div_nonneg dist_nonneg (by norm_num)) hdist 2)
         (sq_nonneg _) hfactor
 
-end DifferentialGeometry.Analysis.Metric
+end DifferentialGeometry.Topology.MetricSpace

@@ -15,9 +15,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
@@ -26,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem nonempty_kappaNoncollapsing_of_retention_fwd {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_kappaNoncollapsing_of_retention_fwd {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
@@ -82,7 +79,7 @@ theorem nonempty_kappaNoncollapsing_of_retention_fwd {P : OrientedThreeStage.{u}
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
@@ -135,7 +132,7 @@ theorem nonempty_kappaNoncollapsing_of_retention_fwd {P : OrientedThreeStage.{u}
     hdist (DifferentialGeometry.Analysis.Order.antitoneOn_dilate N.radius_antitone)
     (DifferentialGeometry.Analysis.Order.seedWin_dilate_of_ratio N.radius_antitone htime hratio)⟩
 
-theorem exists_kappaNoncollapsing_of_retention_fwd (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_kappaNoncollapsing_of_retention_fwd (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
@@ -152,7 +149,7 @@ theorem exists_kappaNoncollapsing_of_retention_fwd (P : OrientedThreeStage.{u}) 
       (∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
         (r n)) →
       (∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-        ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+        DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
           ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n)) →
       ∀ (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (haT : ∀ n, aSeed n ≤ t n), (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →
@@ -196,7 +193,7 @@ theorem exists_kappaNoncollapsing_of_retention_fwd (P : OrientedThreeStage.{u}) 
     hdomU hA hP3 hprof hacc₀ ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R
     hR hradii hwin hdist hratio
 
-theorem exists_kappaNoncollapsing_of_retention_ceiling (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_kappaNoncollapsing_of_retention_ceiling (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory)) (rad : ℕ → ℝ),
       (∀ k : ℕ, N.params.neckRadius ((3 : ℝ) ^ k) = rad (k + 1)) ∧
@@ -213,7 +210,7 @@ theorem exists_kappaNoncollapsing_of_retention_ceiling (P : OrientedThreeStage.{
       (∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
         (r n)) →
       (∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-        ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+        DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
           ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n)) →
       ∀ (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (haT : ∀ n, aSeed n ≤ t n), (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →

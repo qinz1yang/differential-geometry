@@ -9,7 +9,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 def inl
     {B C X : Type*} [TopologicalSpace B] [TopologicalSpace C] [TopologicalSpace X]
@@ -78,4 +78,4 @@ def sum
         Homeomorph.sumProdDistrib.isOpenEmbedding
     zero_eq := fun b ↦ by cases b <;> simp [φ, c.zero_eq, d.zero_eq] }
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

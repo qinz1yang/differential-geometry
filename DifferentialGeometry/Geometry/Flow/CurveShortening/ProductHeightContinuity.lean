@@ -11,7 +11,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem continuous_deriv_y_of_smoothProductCylinder
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a b : ℝ} (hab : a < b) {P : Type*} [TopologicalSpace P]
     (c : P → ProductCurve M)
     (hc : @Continuous P (ProductCurve M) inferInstance
@@ -46,7 +46,7 @@ theorem continuous_deriv_y_of_smoothProductCylinder
         L (productEmbeddedCoordinates e (c p) x t) := rfl
     change (L.symm (eP.map ((c p).map.lift x t))).2 = _
     rw [heq, L.symm_apply_apply]
-    change ((AddCircle.homeomorphCircle _) ((c p).map (x : Surgery.Topology.Circle) t).2 : ℂ) = _
+    change ((AddCircle.homeomorphCircle _) ((c p).map (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) t).2 : ℂ) = _
     rw [← (c p).lift_eq, AddCircle.homeomorphCircle_apply,
       AddCircle.toCircle_apply_mk, Circle.coe_exp]
     simp
@@ -93,7 +93,7 @@ theorem continuous_deriv_y_of_smoothProductCylinder
   rw [DifferentialGeometry.Analysis.deriv_eq_im_div_circleExp hy, hderiv, ← hcoord]
 
 theorem continuousOn_deriv_y_of_smoothProductCylinder
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {a b : ℝ} (hab : a < b) {P : Type*} [TopologicalSpace P]
     (c : P → ProductCurve M)
     (hc : @Continuous P (ProductCurve M) inferInstance
@@ -111,4 +111,4 @@ theorem continuousOn_deriv_y_of_smoothProductCylinder
       (continuous_subtype_val.snd.subtype_mk _)).prodMk continuous_subtype_val.fst.snd
   exact h.comp hindex
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

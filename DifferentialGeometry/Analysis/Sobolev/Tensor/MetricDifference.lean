@@ -9,27 +9,24 @@ public section
 
 section
 
-open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -83,15 +80,15 @@ private lemma metricDifference_raw_chart_derivative_le
     (α : M) (a c : Fin (Module.finrank ℝ E))
     (Q : ℝ) (hQ : 0 ≤ Q)
     (hseq : ∀ m : ℕ, m ≤ 3 → ∀ x ∈ tsupport
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
-      ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) g α a c)
+      ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+      ‖iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a c)
         (extChartAt I α x)‖ ≤ Q)
     (hbase : ∀ m : ℕ, m ≤ 3 → ∀ x ∈ tsupport
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
-      ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) gBase α a c)
+      ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+      ‖iteratedFDeriv ℝ m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) gBase α a c)
         (extChartAt I α x)‖ ≤ Q)
     (m : ℕ) (hm : m ≤ 3) (y : EuclN)
-    (hyK : y ∈ chartPouKernel (I := I) (M := M) α) :
+    (hyK : y ∈ Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α) :
     ‖iteratedFDeriv ℝ m
       (tensorComponentEuclideanChart (I := I) (M := M) gBase 0 2
         (metricDifferenceCcTensor (I := I) (M := M) gBase g) α
@@ -102,7 +99,7 @@ private lemma metricDifference_raw_chart_derivative_le
   let e : E ≃L[ℝ] EuclN := toEuclidean (E := E)
   let T : SmoothCcTensor gBase 0 2 :=
     metricDifferenceCcTensor (I := I) (M := M) gBase g
-  rw [chartPouKernel] at hyK
+  rw [Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel] at hyK
   obtain ⟨z, ⟨x, hx, hxz⟩, hzy⟩ := hyK
   have hcoord : e.symm y = extChartAt I α x := by
     calc
@@ -111,7 +108,7 @@ private lemma metricDifference_raw_chart_derivative_le
       _ = extChartAt I α x := hxz.symm
   have hx_source : x ∈ (extChartAt I α).source := by
     rw [extChartAt_source]
-    exact chartAtlasPOU_isSubordinate (I := I) (M := M) α hx
+    exact Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate (I := I) (M := M) α hx
   have hx_int : extChartAt I α x ∈ interior (extChartAt I α).target :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) α
       ((extChartAt I α).map_source hx_source)
@@ -122,24 +119,24 @@ private lemma metricDifference_raw_chart_derivative_le
       ‖iteratedFDerivWithin ℝ m
         (tensorChartComponentOnModel (I := I) (M := M) gBase T α ![a, c])
         (interior (extChartAt I α).target) (e.symm y)‖ ≤ Q + Q := by
-    have heq := gramDiff_eqOn (I := I) (M := M) gBase g gBase α a c
+    have heq := Intrinsic.DeTurckCoefficients.Metric.gramDiff_eqOn (I := I) (M := M) gBase g gBase α a c
     change Set.EqOn
-      (fun w : E => chartGramOnE (I := I) g α a c w -
-        chartGramOnE (I := I) gBase α a c w)
+      (fun w : E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a c w -
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) gBase α a c w)
       (tensorChartComponentOnModel (I := I) (M := M) gBase T α ![a, c])
       (interior (extChartAt I α).target) at heq
     rw [← iteratedFDerivWithin_congr (𝕜 := ℝ) heq hy_int m]
     rw [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) m isOpen_interior hy_int]
     have hseq_cd : ContDiffAt ℝ ∞
-        (chartGramOnE (I := I) g α a c) (e.symm y) :=
-      ((chartGramOnE_contDiffOn (I := I) g α a c).mono
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a c) (e.symm y) :=
+      ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g α a c).mono
         interior_subset).contDiffAt (isOpen_interior.mem_nhds hy_int)
     have hbase_cd : ContDiffAt ℝ ∞
-        (chartGramOnE (I := I) gBase α a c) (e.symm y) :=
-      ((chartGramOnE_contDiffOn (I := I) gBase α a c).mono
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) gBase α a c) (e.symm y) :=
+      ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) gBase α a c).mono
         interior_subset).contDiffAt (isOpen_interior.mem_nhds hy_int)
     change ‖iteratedFDeriv ℝ m
-      (chartGramOnE (I := I) g α a c - chartGramOnE (I := I) gBase α a c)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a c - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) gBase α a c)
       (e.symm y)‖ ≤ Q + Q
     rw [iteratedFDeriv_sub_apply
       (hseq_cd.of_le (by exact_mod_cast le_top))
@@ -174,13 +171,13 @@ theorem metricDifference_chart_derivative_uniform_bound
             α (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx) y‖ ≤ C := by
   classical
   obtain ⟨B₀, hB₀⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 0 gBase gBase
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I) isCompact_univ 0 gBase gBase
   obtain ⟨B₁, hB₁⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 1 gBase gBase
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I) isCompact_univ 1 gBase gBase
   obtain ⟨B₂, hB₂⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 2 gBase gBase
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I) isCompact_univ 2 gBase gBase
   obtain ⟨B₃, hB₃⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 3 gBase gBase
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I) isCompact_univ 3 gBase gBase
   let BBase : ℝ := max (max B₀ B₁) (max B₂ B₃)
   have hbase : ∀ q : ℕ, q ≤ 3 →
       MetricCovDerivOrderBoundOn (I := I) Set.univ q gBase gBase BBase := by
@@ -209,13 +206,13 @@ theorem metricDifference_chart_derivative_uniform_bound
   have hGramPer : ∀ m : Fin 4, ∃ Cm : ℝ, 0 ≤ Cm ∧
       ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : Option ι, ∀ x ∈ tsupport
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+          ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ a c : Fin (Module.finrank ℝ E),
             ‖iteratedFDeriv ℝ m
-              (chartGramOnE (I := I) (gAll k) α a c)
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (gAll k) α a c)
               (extChartAt I α x)‖ ≤ Cm := by
     intro m
-    exact chartGram_pou_le (I := I) gBase gAll m BAll
+    exact DifferentialGeometry.Geometry.Metric.Convergence.Compactness.chartGram_pou_le (I := I) gBase gAll m BAll
       (fun k q hq => hAllBdd k q (hq.trans (Nat.le_of_lt_succ m.isLt)))
   choose CGram hCGram_nn hCGram using hGramPer
   let Q : ℝ := ∑ m : Fin 4, CGram m
@@ -223,26 +220,26 @@ theorem metricDifference_chart_derivative_uniform_bound
   have hGram : ∀ m : ℕ, m ≤ 3 →
       ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : Option ι, ∀ x ∈ tsupport
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+          ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
           ∀ a c : Fin (Module.finrank ℝ E),
             ‖iteratedFDeriv ℝ m
-              (chartGramOnE (I := I) (gAll k) α a c)
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (gAll k) α a c)
               (extChartAt I α x)‖ ≤ Q := by
     intro m hm α hα k x hx a c
     let mf : Fin 4 := ⟨m, Nat.lt_succ_of_le hm⟩
     exact (hCGram mf α hα k x hx a c).trans
       (Finset.single_le_sum (fun q _ => hCGram_nn q) (Finset.mem_univ mf))
   have hPouPer : ∀ α : M, ∃ Cα : ℝ, 0 ≤ Cα ∧
-      ∀ l ≤ 3, ∀ y ∈ chartPouKernel (I := I) (M := M) α,
+      ∀ l ≤ 3, ∀ y ∈ Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α,
         ‖iteratedFDeriv ℝ l
-          (chartPushedRaw I α
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y‖ ≤ Cα := by
+          (Integration.Measure.Chart.chartPushedRaw I α
+            ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y‖ ≤ Cα := by
     intro α
     exact exists_iteratedFDeriv_norm_bound_on_compactR
-      (chartPushedRaw_chartAtlasPOU_contDiffOn (I := I) (M := M) α)
+      (Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.chartPushedRaw_chartAtlasPOU_contDiffOn (I := I) (M := M) α)
       (chartTargetEuclid_isOpen (I := I) (M := M) α)
-      (chartPouKernel_isCompact (I := I) (M := M) α)
-      (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α) 3
+      (Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_isCompact (I := I) (M := M) α)
+      (Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α) 3
   choose CPou hCPou_nn hCPou using hPouPer
   let P : ℝ := ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), CPou α
   have hP_nn : 0 ≤ P := Finset.sum_nonneg fun α _ => hCPou_nn α
@@ -269,22 +266,22 @@ theorem metricDifference_chart_derivative_uniform_bound
     rw [hJdx]
     let T : SmoothCcTensor gBase 0 2 :=
       metricDifferenceCcTensor (I := I) (M := M) gBase (gSeq k)
-    by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hyK : y ∈ Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α
     · have hyT : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-        chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α hyK
+        Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α hyK
       set ρ : EuclN → ℝ :=
-        chartPushedRaw I α
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hρ_def
+        Integration.Measure.Chart.chartPushedRaw I α
+          ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hρ_def
       set raw : EuclN → ℝ :=
-        chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) gBase 0 2 T α
+        Integration.Measure.Chart.chartPushedRaw I α
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) gBase 0 2 T α
             (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c]) with hraw_def
       have hev :
           tensorChartComp (I := I) (M := M) gBase 0 2 T α
               (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c] =ᶠ[nhds y]
             (fun z => ρ z * raw z) := by
         simpa only [tensorChartComp_def, hρ_def, hraw_def] using
-          tensorChartComponent_eventuallyEq_chartPushedRaw_pou_mul_chartPushedRaw
+          Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.tensorChartComponent_eventuallyEq_chartPushedRaw_pou_mul_chartPushedRaw
             (I := I) (M := M) gBase 0 2 T α
             (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c] hyT
       change ‖iteratedFDeriv ℝ j
@@ -294,13 +291,13 @@ theorem metricDifference_chart_derivative_uniform_bound
       have hρ_cd : ContDiffOn ℝ ∞ ρ
           (chartTargetEuclid (I := I) (M := M) α) := by
         simpa only [hρ_def] using
-          chartPushedRaw_chartAtlasPOU_contDiffOn (I := I) (M := M) α
+          Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.chartPushedRaw_chartAtlasPOU_contDiffOn (I := I) (M := M) α
       have hraw_cd : ContDiffOn ℝ ∞ raw
           (chartTargetEuclid (I := I) (M := M) α) := by
         refine (rawPullR_contDiffOn (I := I) (M := M) gBase 0 2 T α
           (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c]).congr ?_
         intro z hz
-        rw [hraw_def, chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]
+        rw [hraw_def, Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]
         rfl
       have hraw_bound : ∀ m : ℕ, m ≤ 3 →
           ‖iteratedFDerivWithin ℝ m raw
@@ -313,7 +310,7 @@ theorem metricDifference_chart_derivative_uniform_bound
               (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c] := by
           filter_upwards [
             (chartTargetEuclid_isOpen (I := I) (M := M) α).mem_nhds hyT] with z hz
-          rw [hraw_def, chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]
+          rw [hraw_def, Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]
           rfl
         rw [(Filter.EventuallyEq.iteratedFDeriv ℝ hraw_ev m).self_of_nhds]
         exact metricDifference_raw_chart_derivative_le
@@ -336,9 +333,9 @@ theorem metricDifference_chart_derivative_uniform_bound
           tensorChartComp (I := I) (M := M) gBase 0 2 T α
               (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c] =ᶠ[nhds y]
             (fun _ : EuclN => (0 : ℝ)) := by
-        have hclosed := (chartPouKernel_isCompact (I := I) (M := M) α).isClosed
+        have hclosed := (Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_isCompact (I := I) (M := M) α).isClosed
         filter_upwards [hclosed.isOpen_compl.mem_nhds hyK] with z hz
-        exact tensorChartComponent_eq_zero_off_chartPouKernel
+        exact Tensor.EllipticBridge.EigenvectorWeakSolution.tensorChartComponent_eq_zero_off_chartPouKernel
           (I := I) (M := M) gBase 0 2 T α
           (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c] hz
       change ‖iteratedFDeriv ℝ j
@@ -381,8 +378,8 @@ theorem metricDifference_chart_sobolev_uniform_bound
   exact wkp_bdd_of_jet
     (d := Module.finrank ℝ E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
-    (chartPouKernel_isCompact (I := I) (M := M) α)
-    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
+    (Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_isCompact (I := I) (M := M) α)
+    (Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
     hp 3
     (fun w : ι × (Fin 2 → Fin (Module.finrank ℝ E)) =>
       tensorChartComp (I := I) (M := M) gBase 0 2
@@ -393,7 +390,7 @@ theorem metricDifference_chart_sobolev_uniform_bound
       α (![] : Fin 0 → Fin (Module.finrank ℝ E)) w.2)
     (fun w => by
       simpa only [tensorChartComp_def] using
-        tensorChartComponent_tsupport_subset_chartPouKernel
+        Tensor.EllipticBridge.EigenvectorWeakSolution.tensorChartComponent_tsupport_subset_chartPouKernel
           (I := I) (M := M) gBase 0 2
           (metricDifferenceCcTensor (I := I) (M := M) gBase (gSeq w.1))
           α (![] : Fin 0 → Fin (Module.finrank ℝ E)) w.2)
@@ -407,20 +404,18 @@ end
 
 section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Sobolev.Tensor

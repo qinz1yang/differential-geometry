@@ -16,11 +16,11 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps C1 C2 t : ℝ} {p : M}
 
 theorem CanonicalWitness.scalar_le_on_union_region
@@ -71,7 +71,7 @@ noncomputable section
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -82,14 +82,14 @@ universe u v
 
 theorem admitsConstantPositiveSectionalCurvature_of_roundComponent
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {S : SolutionFamily (I := ThreeModel) (M := M.Carrier)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M.Carrier)}
     {eps : ℝ} {x : M.Carrier} {t : ℝ}
     (R : RoundComponent
       S eps x t Set.univ) :
-    admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) := by
+    admitsConstantPositiveSectionalCurvature (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M.Carrier) := by
   let _ : TopologicalSpace R.Z := R.topology
-  let _ : ChartedSpace ThreeSpace R.Z := R.charted
-  let _ : IsManifold ThreeModel ∞ R.Z := R.smooth
+  let _ : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace R.Z := R.charted
+  let _ : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ R.Z := R.smooth
   let _ : T2Space R.Z := R.t2
   let _ : CompactSpace R.Z := R.compact
   let _ : ConnectedSpace R.Z := R.connected
@@ -99,20 +99,20 @@ theorem admitsConstantPositiveSectionalCurvature_of_roundComponent
     have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
       funext i
       fin_cases i <;> rfl
-    rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+    rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div,
       DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt_apply, ← hvec,
       R.constant_curvature z v w]
     have hden : 0 < R.metric.inner z v v * R.metric.inner z w w - (R.metric.inner z v w) ^ 2 := by
-      simpa only [DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator_def]
-        using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
-          (I := ThreeModel) (M := R.Z) R.metric z v w hLI
+      simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def]
+        using Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
+          (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := R.Z) R.metric z v w hLI
     field_simp [ne_of_gt hden]
-  exact ⟨Diffeomorph.pullbackMetric R.metric
+  exact ⟨DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric R.metric
       (diffeomorphOfPartialDiffeomorphUniv R.map R.source_eq R.target_eq).symm,
     constantPositiveSectionalCurvatureMetric_pullback R.metric hZ
       (diffeomorphOfPartialDiffeomorphUniv R.map R.source_eq R.target_eq).symm⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 

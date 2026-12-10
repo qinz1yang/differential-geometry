@@ -17,7 +17,7 @@ section
 noncomputable section
 
 open Set Filter Metric MeasureTheory
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry
 open scoped Topology ContDiff NNReal
 
 namespace Complex

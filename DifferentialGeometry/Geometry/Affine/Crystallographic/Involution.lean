@@ -13,7 +13,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.OrthogonalThree
+namespace DifferentialGeometry.Geometry.Affine.Crystallographic
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -54,7 +54,7 @@ theorem fixedSpace_finrank_one_of_involution
     exact congrArg (fun f : E3 →ₗ[ℝ] E3 => f x) hl
   have htrace : LinearMap.trace ℝ E3 L.toLinearMap = -1 := by
     rw [LinearMap.trace_eq_matrix_trace ℝ e.toBasis]
-    exact DifferentialGeometry.Geometry.FlatSurface.orthogonal_nontrivial_involution_trace A horth hdet hA2 hAn
+    exact DifferentialGeometry.Geometry.Exponential.Flat.orthogonal_nontrivial_involution_trace A horth hdet hA2 hAn
   have hLdet : LinearMap.det L.toLinearMap = 1 := by
     rw [← LinearMap.det_toMatrix e.toBasis]
     exact hdet
@@ -98,4 +98,4 @@ theorem fixedSpace_finrank_one_of_involution
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hvm
   exact ⟨a, ha.symm⟩
 
-end DifferentialGeometry.Geometry.OrthogonalThree
+end DifferentialGeometry.Geometry.Affine.Crystallographic

@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BootstrapBal
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -13,29 +12,29 @@ noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem hstay_interior_body_cg :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg K Qb T ℓ Kℓ ρb : ℝ} (_ : 0 ≤ C2')
-    (KH : RetainedCoreHistory.{u})
+    (KH : Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (KH.toHistory.stageAt Tn).Carrier} {r : ℝ}
     (_ : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (_ : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
+    (seedTrace : Surgery.Topology.BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
       (KH.toHistory.activeStage Tn) (KH.toHistory.activeStage_mono haT) pT)
     {a₀ : ℝ} (_ : 0 ≤ a₀)
     (_ : ∀ (t : Icc (0 : ℝ) KH.toHistory.horizon) (x : (KH.toHistory.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (KH.toHistory.stageMetric (KH.toHistory.activeStage t) t)
+      Surgery.Topology.InFixedHamiltonIveyRegion (KH.toHistory.stageMetric (KH.toHistory.activeStage t) t)
         (a₀ + t) x)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) (y : (KH.toHistory.stageAt σ).Carrier) {R : ℝ} (L : ℝ)
     (_ : 0 < R)
@@ -58,14 +57,14 @@ theorem hstay_interior_body_cg :
     (_ : ℓ ≤ localPropagationRadius C2' / Real.sqrt (2 * (Qb * R)))
     (_ : 2 * (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) ≤ L / 2 / Real.sqrt R)
     (_ : ρb / Real.sqrt R + 8 / ℓ * (T / R) < L / 2 / Real.sqrt R)
-    {q : CutoffParameters} {T₀ : ℝ} (_ : T₀ ≤ (σ : ℝ) - T / R)
+    {q : Surgery.Topology.CutoffParameters} {T₀ : ℝ} (_ : T₀ ≤ (σ : ℝ) - T / R)
     (records : ∀ e : Fin KH.toHistory.eventCount, T₀ ≤ KH.toHistory.time e.succ →
-      GeometricCutoffRecord KH.toHistory e q)
+      Surgery.Topology.GeometricCutoffRecord KH.toHistory e q)
     (_ : ∀ e : Fin KH.toHistory.eventCount, T₀ ≤ KH.toHistory.time e.succ →
       (KH.toHistory.event e).old = (KH.toHistory.event e).transition.trace.retainedCore)
     (_ : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀ ≤ KH.toHistory.time e.succ) b,
       ((records e he).static b).hasCanonicalWindow)
-    (_ : StandardCap.transitionEnd + 10 < q.modelRadius)
+    (_ : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < q.modelRadius)
     (_ : q.modelAccuracy ≤ ε₀) (_ : 2 ≤ q.modelOrder)
     (_ : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀ ≤ KH.toHistory.time e.succ) b,
       (σ : ℝ) - T / R < KH.toHistory.time e.succ →
@@ -78,7 +77,7 @@ theorem hstay_interior_body_cg :
         (ρb / Real.sqrt R),
     ∀ (v : Icc (0 : ℝ) KH.toHistory.horizon) (hvt : v ≤ σ), (σ : ℝ) - T / R ≤ v →
     ∀ (hav : aSeed ≤ v)
-      (tr : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage v)
+      (tr : Surgery.Topology.BackwardPointTrace KH.toHistory (KH.toHistory.activeStage v)
         (KH.toHistory.activeStage σ) (KH.toHistory.activeStage_mono hvt) x),
       riemannianEDistOf (KH.toHistory.stageMetric (KH.toHistory.activeStage v) v)
           (seedTrace.point (KH.toHistory.activeStage v) (KH.toHistory.activeStage_mono hav)
@@ -88,7 +87,7 @@ theorem hstay_interior_body_cg :
             (seedTrace.point (KH.toHistory.activeStage σ) (KH.toHistory.activeStage_mono has)
               (KH.toHistory.activeStage_mono hsT)) y +
           ENNReal.ofReal (L / 2 / Real.sqrt R) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := LongTime.Dist.exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   refine ⟨min ε₀ (1 / 2), lt_min hε₀ (by norm_num), ?_⟩
   intro eps C1' C2' Ctime' Cg K Qb T ℓ Kℓ ρb hC2 KH Tn aSeed σ haT pT r hsmall hclock seedTrace
     a₀ ha₀ hpin hsT has y R L hR hgood hK hQb hσH hRa hTL hℓ hKℓ hℓr hKr hKC hℓρ hρL hnum
@@ -98,7 +97,7 @@ theorem hstay_interior_body_cg :
       (∀ b, metricScalarAt (KH.toHistory.event e).outputMetric w <
         ((records e he).static b).neck.scale / 2) →
       ¬ ∃ (b : (KH.toHistory.event e).RetainedBoundaryIndex)
-          (x : standardCapWindow q.modelRadius),
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius),
         w = ((records e he).static b).window x ∧ ‖x.val‖ < q.modelRadius := by
     intro e he w hw
     have h := hnc0 (records e he) (hacc.trans (min_le_left _ _)) hm (hcan e he)
@@ -140,12 +139,12 @@ theorem hstay_interior_body_cg :
     v le_rfl hvt
 
 theorem hstayK_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
-    (KH : ℕ → RetainedCoreHistory.{u})
+    (KH : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon} {haT : ∀ k, aSeed k ≤ Tn k}
     {pT : ∀ k, ((KH k).toHistory.stageAt (Tn k)).Carrier}
     (hclock : ∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) (hone : ∀ k, 1 ≤ (aSeed k : ℝ))
     (hsm : ∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (KH k).toHistory (Tn k) (pT k) 1)
-    (seedTrace : ∀ k, BackwardPointTrace (KH k).toHistory ((KH k).toHistory.activeStage (aSeed k))
+    (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (KH k).toHistory ((KH k).toHistory.activeStage (aSeed k))
       ((KH k).toHistory.activeStage (Tn k)) ((KH k).toHistory.activeStage_mono (haT k)) (pT k))
     (σ : ∀ k, Icc (0 : ℝ) (KH k).toHistory.horizon)
     (y : ∀ k, ((KH k).toHistory.stageAt (σ k)).Carrier)
@@ -175,11 +174,11 @@ theorem hstayK_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
             ((KH k).toHistory.activeStage_mono (hsT k))) (y k) ≠ ⊤)
     (hpin : ∀ k (τ : Icc (0 : ℝ) (KH k).toHistory.horizon)
       (x : ((KH k).toHistory.stageAt τ).Carrier),
-      InFixedHamiltonIveyRegion ((KH k).toHistory.stageMetric ((KH k).toHistory.activeStage τ) τ)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((KH k).toHistory.stageMetric ((KH k).toHistory.activeStage τ) τ)
         (0 + τ) x)
-    (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
+    (q : ℕ → Surgery.Topology.CutoffParameters) (T₀ : ℕ → ℝ)
     (recordsK : ∀ n (i : Fin (KH n).eventCount), T₀ n ≤ (KH n).time i.succ →
-      GeometricCutoffRecord (KH n).toHistory i (q n))
+      Surgery.Topology.GeometricCutoffRecord (KH n).toHistory i (q n))
     (hsep : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
       ∀ (i : Fin (KH n).eventCount) (hi : T₀ n ≤ (KH n).time i.succ) b,
         (σ n : ℝ) - T / R n < (KH n).time i.succ →
@@ -195,7 +194,7 @@ theorem hstayK_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
           (σ k)) (y k) (r / Real.sqrt (R k)),
       ∀ (v : Icc (0 : ℝ) (KH k).toHistory.horizon) (hvt : v ≤ σ k), (σ k : ℝ) - T / R k ≤ v →
       ∀ (hav : aSeed k ≤ v)
-        (tr : BackwardPointTrace (KH k).toHistory ((KH k).toHistory.activeStage v)
+        (tr : Surgery.Topology.BackwardPointTrace (KH k).toHistory ((KH k).toHistory.activeStage v)
           ((KH k).toHistory.activeStage (σ k)) ((KH k).toHistory.activeStage_mono hvt) x),
         riemannianEDistOf ((KH k).toHistory.stageMetric ((KH k).toHistory.activeStage v) v)
             ((seedTrace k).point ((KH k).toHistory.activeStage v)
@@ -213,10 +212,10 @@ theorem hstayK_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
   intro T r hT hr K hK
   set Qb : ℝ := max (max (9 * K) Cg) 1 with hQbdef
   have hQ1 : (1 : ℝ) ≤ Qb := le_max_right _ _
-  obtain ⟨cn, hcn, hnumF⟩ := crossSlab_numerics (C2' := C2) hC2 hQ1 one_pos
+  obtain ⟨cn, hcn, hnumF⟩ := LongTime.crossSlab_numerics (C2' := C2) hC2 hQ1 one_pos
   obtain ⟨N₀, hN₀⟩ := exists_nat_one_div_lt hε₀
-  have hTEpos := StandardCap.transitionEnd_pos
-  obtain ⟨N₁, hN₁⟩ := exists_nat_ge (StandardCap.transitionEnd + 10)
+  have hTEpos := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
+  obtain ⟨N₁, hN₁⟩ := exists_nat_ge (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)
   filter_upwards [hsep T hT (2 * Qb) (by linarith), hT₀ T hT, hfinE, eventually_ge_atTop N₀,
     eventually_ge_atTop (N₁ + 1), hL.eventually_ge_atTop (2 * (r + 8 * T / cn) + 1),
     hL.eventually_ge_atTop (4 * (localPropagationRadius C2 / Real.sqrt (2 * Qb))),
@@ -235,7 +234,7 @@ theorem hstayK_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
     refine (hacc k).trans (le_of_lt (lt_of_le_of_lt ?_ hN₀))
     have h1 : (N₀ : ℝ) ≤ k := by exact_mod_cast hk0
     exact one_div_le_one_div_of_le (by positivity) (by linarith)
-  have hDm : StandardCap.transitionEnd + 10 < (q k).modelRadius := by
+  have hDm : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (q k).modelRadius := by
     have h1 : ((N₁ + 1 : ℕ) : ℝ) ≤ k := by exact_mod_cast hk1
     push_cast at h1
     linarith [hrad k]
@@ -257,6 +256,6 @@ theorem hstayK_of_drv {ε C1 C2 Cg : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C2)
       (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right (by linarith)
         (Real.sqrt_nonneg _))))
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

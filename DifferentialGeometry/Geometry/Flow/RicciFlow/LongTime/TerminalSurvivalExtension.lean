@@ -8,11 +8,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabTrac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
 
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+
 @[expose] public section
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -20,21 +21,18 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (DepthExtendable)
 
 namespace ObservedHistory
 
-theorem depthExtensionBlock_of_derivativeSlots_and_separation
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.depthExtensionBlock_of_derivativeSlots_and_separation
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -71,12 +69,12 @@ theorem depthExtensionBlock_of_derivativeSlots_and_separation
       (hl : j.succ ≤ Fin.last (H n).eventCount)
       (A : BackwardPointTrace (H n).toHistory j.succ (Fin.last (H n).eventCount) hl (y n))
       (b : ((H n).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < D n + 1 ∧
         t n - (H n).time j.succ ≤ θcap n * (((records n j hj).static b).neck.scale)⁻¹)
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
-    (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
+    (Hs : ℕ → EventData.ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ)
     (hHs : Hs = fun n => ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory)
     (hts' : HEq ts (fun n => (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)))
@@ -116,7 +114,7 @@ theorem depthExtensionBlock_of_derivativeSlots_and_separation
       ((Hs n).event e).old = ((Hs n).event e).transition.trace.retainedCore)
     (hcanX : ∀ n (e : Fin (Hs n).eventCount) (he : T₀X n ≤ (Hs n).time e.succ) b,
       ((recordsX n e he).static b).hasCanonicalWindow)
-    (hDmX : ∀ n, StandardCap.transitionEnd + 10 < (qX n).modelRadius)
+    (hDmX : ∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (qX n).modelRadius)
     (haccX : ∀ n : ℕ, (qX n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
     (hmX : ∀ n, 2 ≤ (qX n).modelOrder)
     (hsepT : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop, ∀ (e : Fin (Hs n).eventCount)
@@ -153,7 +151,7 @@ theorem depthExtensionBlock_of_derivativeSlots_and_separation
     (Ctime' := Ctime') (Cg := Cg) hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT
     hsmall hclock seedTrace a₀X ha₀X hpinX ys R L hR hRlim hL hgood hwin hRa qX T₀X hT₀X recordsX
     hOldX hcanX hDmX haccX hmX hsepT hfinX
-  have hextE := depthExtendable_of_lateHamiltonIvey hphi recordsF hHI hend hGi hcan hδF hqcan hpar
+  have hextE := LongTime.depthExtendable_of_lateHamiltonIvey hphi recordsF hHI hend hGi hcan hδF hqcan hpar
     hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
     hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX
     hRa qX T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepT hfinX
@@ -178,8 +176,6 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -249,7 +245,7 @@ theorem inFixedHamiltonIveyRegion_terminalExtension (hfin : K.time (Fin.last K.e
 
 theorem hfinX (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E = (K.finalE hfin hT hTs).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.finalE hfin hT hTs).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (yE : (E.stageAt τ).Carrier) (yK : (K.toHistory.stageAt τ').Carrier) (hy : HEq yE yK)
     (TnK aK : Icc (0 : ℝ) K.toHistory.horizon) (haTK : aK ≤ TnK) (hsTK : τ' ≤ TnK)
@@ -302,7 +298,7 @@ theorem finalSlab_derivativeBound (hfin : K.time (Fin.last K.eventCount) < K.hor
       (min K.horizon Tmax)) :
     (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)).DerivativeBoundBefore (2 * Ctime)
       (2 * q) T :=
-  OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono _ h (by
+  DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono _ h (by
       have : Ctime ≤ 2 * Ctime := by
         rw [two_mul]; exact le_self_add
       exact this) (by linarith) (le_min hT hTm)
@@ -311,7 +307,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hsepT {r : ℝ} (hr : 0 < r)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hsepT {r : ℝ} (hr : 0 < r)
     (K : ℕ → RetainedCoreHistory.{u}) (tK : ℕ → ℝ)
     (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < tK n) (htK : ∀ n, tK n < (K n).horizon)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (R : ℕ → ℝ) (hR1 : ∀ᶠ n in atTop, 1 ≤ R n)
@@ -351,7 +347,6 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -359,20 +354,18 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (DepthExtendable)
 
 namespace ObservedHistory
 
-theorem finalSurvExt_of_engine
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.finalSurvExt_of_engine
     {K : ℕ → RetainedCoreHistory.{u}} {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ}
     (hevF : ∀ n, (K n).time (Fin.last (K n).eventCount) < (σ n : ℝ) ∧
@@ -448,14 +441,14 @@ theorem finalSurvExt_of_engine
         ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
           ((K n).toHistory.activeStage_mono (has n))
           ((K n).toHistory.activeStage_mono (hsT n))) (yK n) ≠ ⊤)
-    (hDmK : ∀ n, StandardCap.transitionEnd + 10 < (qK n).modelRadius)
+    (hDmK : ∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (qK n).modelRadius)
     (hnot : ∀ (n : ℕ) (yG' : ((K n).stage (Fin.last (K n).eventCount)).Carrier),
       HEq (yK n) yG' →
       ¬ (∃ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ)
         (hl : i.succ ≤ Fin.last (K n).eventCount)
         (A : BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl yG')
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (qK n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qK n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           (σ n : ℝ) - (K n).time i.succ ≤
@@ -495,7 +488,7 @@ theorem finalSurvExt_of_engine
   let yG : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).Carrier := fun n =>
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hact n)) (yK n)
   have hyG : ∀ n, HEq (yK n) (yG n) := fun n => (cast_heq _ _).symm
-  let Hs : ℕ → ObservedHistory.{u} := fun n =>
+  let Hs : ℕ → EventData.ObservedHistory.{u} := fun n =>
     ((K n).finalE (hfin n) (hevF n).1 (hevF n).2).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
     ((K n).prefixAt (Fin.last (K n).eventCount)).extendAtTime ((K n).prefixAt_time_last _)

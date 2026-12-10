@@ -39,7 +39,7 @@ public section
 
 noncomputable section
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
@@ -50,22 +50,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [CompactSpace M]
 
 theorem terminalRegularRegion_eq_top_of_isSolutionOn_closedInterval
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hsub : Icc a b ⊆ D.carrier) :
-    terminalRegularRegion S.metric a b = ⊤ := by
+    DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric a b = ⊤ := by
   obtain ⟨C, _hC, hbound⟩ :=
     exists_curvature_bound_on_carrier_interval_of_isSolutionOn (I := I) S hS hsub
-  refine terminalRegularRegion_eq_top_of_uniform_bound (I := I) S.metric a b hab
+  refine DifferentialGeometry.Geometry.Metric.terminalRegularRegion_eq_top_of_uniform_bound (I := I) S.metric a b hab
     (Real.sqrt C) (Real.sqrt_nonneg C) (fun t ht y => ?_)
   refine Real.sqrt_le_sqrt ?_
-  simpa only [SolutionFamily.family_metric, metricRm04_apply]
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, metricRm04_apply]
     using hbound t (Ico_subset_Icc_self ht) y
 
 theorem mapsTo_terminalRegularRegion_of_isSolutionOn_closedInterval
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hsub : Icc a b ⊆ D.carrier)
     {A : Type*} (f : A → M) (u : Set A) :
-    MapsTo f u (terminalRegularRegion S.metric a b) := by
+    MapsTo f u (DifferentialGeometry.Geometry.Metric.terminalRegularRegion S.metric a b) := by
   rw [terminalRegularRegion_eq_top_of_isSolutionOn_closedInterval S hS hab hsub]
   exact fun _ _ => Set.mem_univ _
 
@@ -77,21 +77,21 @@ universe u
 
 namespace OrientedThreeStage
 
-variable {P : OrientedThreeStage.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
 
-theorem ClosedSlab.mem_terminalRegularRegion {u v : ℝ} (G : P.ClosedSlab u v)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.mem_terminalRegularRegion {u v : ℝ} (G : P.ClosedSlab u v)
     (x : P.Carrier) :
     x ∈ (G.restrictIncoming le_rfl G.lt le_rfl).terminalRegularRegion := by
   rw [G.terminalRegularRegion_eq_univ P]
   exact Set.mem_univ x
 
-theorem ClosedSlab.mapsTo_retainedCore {u v : ℝ} {Q D N : OrientedThreeStage.{u}}
-    (X : SmoothCutCapTransition P Q D N) (G : P.ClosedSlab u v) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.mapsTo_retainedCore {u v : ℝ} {Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) (G : P.ClosedSlab u v) :
     MapsTo (Subtype.val : X.trace.tubes.core → P.Carrier) X.trace.retainedCore
       (G.restrictIncoming le_rfl G.lt le_rfl).terminalRegularRegion :=
   fun _ _ => G.mem_terminalRegularRegion _
 
-theorem IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint {a s : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint {a s : ℝ}
     (G : P.IncomingSlab a s) (h : G.SingularEndpoint) :
     G.terminalRegularRegion ≠ Set.univ := by
   intro htop
@@ -116,12 +116,12 @@ theorem IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint {a s : �
   exact absurd (hbound y t ⟨ht.1.le, ht.2⟩)
     (not_le.mpr (lt_of_le_of_lt (le_max_left K 0) (lt_trans (lt_add_one (max K 0)) hyt)))
 
-theorem IncomingSlab.not_isCompact_connectedComponent_of_singularEndpoint
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.not_isCompact_connectedComponent_of_singularEndpoint
     {a s : ℝ} (G : P.IncomingSlab a s) [PreconnectedSpace P.Carrier]
     (hsingular : G.SingularEndpoint) (x : G.terminalRegularOpen) :
     ¬ IsCompact (connectedComponent x) := by
   let _ : LocallyConnectedSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyConnectedSpace ThreeSpace G.terminalRegularOpen
+    ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace G.terminalRegularOpen
   intro hcompact
   have htop := DifferentialGeometry.Topology.eq_univ_of_isOpen_of_isCompact_connectedComponent
     (U := (G.terminalRegularOpen : Set P.Carrier)) G.terminalRegularOpen.isOpen x hcompact
@@ -130,10 +130,10 @@ theorem IncomingSlab.not_isCompact_connectedComponent_of_singularEndpoint
 end OrientedThreeStage
 
 theorem GeometricCutoffRecord.terminalRegularRegion_ne_univ
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
     (R : GeometricCutoffRecord H i parameters) :
     (H.event i).incoming.terminalRegularRegion ≠ Set.univ :=
-  OrientedThreeStage.IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint _
+  DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint _
     R.singular
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

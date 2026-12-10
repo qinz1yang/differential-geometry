@@ -5,9 +5,10 @@ public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
 
+open DifferentialGeometry.Topology.Manifold
+
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -16,9 +17,9 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Family
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 universe u uE uH
 
@@ -33,9 +34,9 @@ variable [I.Boundaryless]
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 private theorem paramDensity_cont
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {K : Set Real} (hK : K ⊆ D.carrier)
     (Ψ : PartialDiffeomorph 𝓘(Real, E) I E M 1)
     {B : Set E} (hB : B ⊆ Ψ.source) :
@@ -51,10 +52,10 @@ private theorem paramDensity_cont
   have hslot : ∀ i : Fin (Module.finrank Real E),
       Continuous (fun q : P =>
         TotalSpace.mk' E (E := fun x : M => TangentSpace I x) (b q)
-          (mfderiv 𝓘(Real, E) I Ψ q.2.1 ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) := by
+          (mfderiv 𝓘(Real, E) I Ψ q.2.1 ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))) := by
     intro i
     let lift : P → TangentBundle 𝓘(Real, E) E :=
-      fun q => ⟨q.2.1, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i⟩
+      fun q => ⟨q.2.1, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i⟩
     have hlift : Continuous lift :=
       (tangentBundleModelSpaceHomeomorph 𝓘(Real, E)).symm.continuous.comp
         ((continuous_subtype_val.comp continuous_snd).prodMk continuous_const)
@@ -67,19 +68,19 @@ private theorem paramDensity_cont
     intro i j
     let v : Fin 2 → (q : P) → TangentSpace I (b q) :=
       fun k q => mfderiv 𝓘(Real, E) I Ψ q.2.1
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (if k = 0 then i else j))
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (if k = 0 then i else j))
     have hv : ∀ k : Fin 2, Continuous (fun q : P =>
         TotalSpace.mk' E (E := fun x : M => TangentSpace I x) (b q) (v k q)) := by
       intro k
       exact hslot (if k = 0 then i else j)
     have heval :=
-      (metricTensor_cont_restrict_of_metricFamilySmoothOn
+      (DifferentialGeometry.Geometry.Metric.Family.metricTensor_cont_restrict_of_metricFamilySmoothOn
         (I := I) (M := M) g_fam hG hK).eval_continuous
         (P := P) (τ := fun q => q.1.1) (b := b)
         (continuous_subtype_val.comp continuous_fst)
         (fun q => q.1.2) hb hv
     refine heval.congr (fun q => ?_)
-    rw [Tensor0SBundle.metricTensorField_apply]
+    rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply]
     simp [b, v, paramGramMatrix_apply]
   have hmatrix : Continuous (fun q : P =>
       paramGramMatrix (I := I) (g_fam q.1.1) Ψ q.2.1) := by
@@ -93,15 +94,15 @@ theorem exists_param_ctrl
     [T2Space M]
     {omega : Real} (h0omega : 0 < omega)
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen 0 omega h0omega) g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega) g_fam)
     (a : M) :
     let Ψ := NormalCoordinates.expMapDiffeo (I := I) (g_fam 0) a
     ∃ tau R c L : Real,
       0 < tau ∧ tau < omega ∧ 0 < R ∧ 0 < c ∧ 1 ≤ L ∧
       Metric.closedBall (0 : E) (2 * R) ⊆ Ψ.source ∧
-      ∀ (t : RealTimeInterval.FlowTime
-          (RealTimeInterval.closedOpen 0 omega h0omega)),
+      ∀ (t : Analysis.TimeInterval.RealTimeInterval.FlowTime
+          (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)),
         (t : Real) ≤ tau →
         ∀ w ∈ Metric.closedBall (0 : E) (2 * R),
           c ≤ paramDensity (I := I) (g_fam (t : Real)) Ψ w ∧
@@ -114,27 +115,27 @@ theorem exists_param_ctrl
   dsimp only
   let Ψ := NormalCoordinates.expMapDiffeo (I := I) (g_fam 0) a
   let tau : Real := omega / 2
-  let R : Real := expMapC2Radius (I := I) (g_fam 0) a / 4
+  let R : Real := Exponential.GaussLemma.expMapC2Radius (I := I) (g_fam 0) a / 4
   let K : Set Real := Set.Icc 0 tau
   let B : Set E := Metric.closedBall (0 : E) (2 * R)
   have htau_pos : 0 < tau := by dsimp [tau]; linarith
   have htau_lt : tau < omega := by dsimp [tau]; linarith
   have hR_pos : 0 < R := by
     dsimp [R]
-    exact div_pos (expMapC2Radius_pos (I := I) (g_fam 0) a) (by norm_num)
+    exact div_pos (Exponential.GaussLemma.expMapC2Radius_pos (I := I) (g_fam 0) a) (by norm_num)
   have hK : K ⊆
-      (RealTimeInterval.closedOpen 0 omega h0omega).carrier := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega).carrier := by
     intro t ht
     exact ⟨ht.1, lt_of_le_of_lt ht.2 htau_lt⟩
   have hB : B ⊆ Ψ.source := by
     intro w hw
-    apply mem_expMapDiffeo_source_of_norm_lt_radius
+    apply Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius
       (I := I) (g_fam 0) a
     have hw_le : ‖w‖ ≤ 2 * R := by
       simpa [B, Metric.mem_closedBall, dist_zero_right] using hw
-    have h2R_lt : 2 * R < expMapC2Radius (I := I) (g_fam 0) a := by
+    have h2R_lt : 2 * R < Exponential.GaussLemma.expMapC2Radius (I := I) (g_fam 0) a := by
       dsimp [R]
-      nlinarith [expMapC2Radius_pos (I := I) (g_fam 0) a]
+      nlinarith [Exponential.GaussLemma.expMapC2Radius_pos (I := I) (g_fam 0) a]
     exact lt_of_le_of_lt hw_le h2R_lt
   let T := {t : Real // t ∈ K}
   let P := T × B
@@ -180,7 +181,7 @@ theorem exists_param_ctrl
         (fun q => hB q.1.2.2))
   have hspeed : Continuous speed := by
     have hquad :=
-      metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+      DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
         (I := I) (M := M) g_fam hG hK
     have hpull : Continuous (fun q : Q =>
         (q.1.1,
@@ -259,6 +260,6 @@ theorem exists_param_ctrl
     simpa [mul_comm] using
       (mul_le_mul_of_nonneg_left hspeed_le' (norm_nonneg v))
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Family
 
 end

@@ -7,16 +7,14 @@ public import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
+
 
 open Bundle
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -81,7 +79,7 @@ noncomputable def deTurckRicciRHS
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   (-2 : ℝ) • ricciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x +
     lieDerivMetricClm (I := I) g
-      (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
+      (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
         (smoothRiemannianMetricToInfty (I := I) g_bg)) x
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -90,7 +88,7 @@ theorem deTurckRicciRHS_apply
     (g_bg g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     deTurckRicciRHS (I := I) g_bg g x v w
       = (-2 : ℝ) * ricciTensor (I := I) g x v w
-        + lieDerivMetric (I := I) g (deTurckVF (I := I) g g_bg) x v w := by
+        + lieDerivMetric (I := I) g (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g g_bg) x v w := by
   unfold deTurckRicciRHS
   rw [add_apply, add_apply,
       smul_apply, smul_apply]
@@ -98,5 +96,5 @@ theorem deTurckRicciRHS_apply
   simp only [smul_eq_mul]
   rfl
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS

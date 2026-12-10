@@ -12,7 +12,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace Bundle.ContMDiffRiemannianMetric
 
@@ -21,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 def finiteMinimizingDirectionsTo {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (S : Set M) (q : M) :
@@ -189,7 +189,7 @@ theorem mem_finiteMinimizingDirectionsTo_of_tendsto [CompleteSpace M]
   have hend : Continuous (fun q : TangentBundle I M =>
       g.expMap (⟨q.proj, Metric.infDist q.proj S • q.snd⟩ : TangentBundle I M)) :=
     (continuous_expMap_of_completeSpace g hr hnorm).comp
-      (continuous_tangent_smul (b := fun q : TangentBundle I M => q.proj)
+      (DifferentialGeometry.Geometry.Comparison.Soul.continuous_tangent_smul (b := fun q : TangentBundle I M => q.proj)
         (v := fun q => q.snd) continuous_id
         ((continuous_infDist_pt S).comp (FiberBundle.continuous_proj E (TangentSpace I))))
   exact ⟨(isClosed_eq hinner continuous_const).mem_of_tendsto hlim

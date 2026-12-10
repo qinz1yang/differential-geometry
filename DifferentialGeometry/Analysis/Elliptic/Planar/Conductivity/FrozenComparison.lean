@@ -367,7 +367,7 @@ open scoped Topology ContDiff InnerProductSpace
 
 namespace DifferentialGeometry.Analysis
 
-open DeGiorgi Laplacian.MetricExtension Sobolev.NirenbergEuclidean Parabolic.Euclidean
+open DeGiorgi DifferentialGeometry.Analysis.Elliptic DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity Parabolic.Euclidean
 
 variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)

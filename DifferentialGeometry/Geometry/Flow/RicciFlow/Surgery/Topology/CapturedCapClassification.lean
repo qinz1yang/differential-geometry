@@ -112,7 +112,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 include G in
@@ -140,33 +140,34 @@ theorem exists_protected_anchor_outside_of_scalar_gt
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem exists_capCore_in_cutCore_of_terminal_cap_boundary_capture
-    {U : Set E.incoming.terminalRegularOpen} (cap : Geometry.Neck.CapCore U)
+    {U : Set E.incoming.terminalRegularOpen} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore U)
     (j : E.transition.trace.tubes.Index)
     (hinside : ∀ side : Bool, range (E.transition.trace.tubes.boundarySphere (j, side)) ⊆
       (Subtype.val : E.incoming.terminalRegularOpen → P.Carrier) '' interior U) :
-    ∃ (b : E.transition.trace.tubes.Boundary) (K : Set P.Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
+    ∃ (b : E.transition.trace.tubes.Boundary) (K : Set P.Carrier), Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
       K ⊆ (Subtype.val : E.incoming.terminalRegularOpen → P.Carrier) '' interior U ∧
       frontier K = range (E.transition.trace.tubes.boundarySphere b) ∧
       K ⊆ E.transition.trace.tubes.core := by
-  have hsmooth : ∀ b : E.transition.trace.tubes.Boundary, IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞
+  have hsmooth : ∀ b : E.transition.trace.tubes.Boundary, IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞
       (E.transition.trace.tubes.boundarySphere b) :=
-    fun b => DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isSmoothEmbedding_boundarySphere E.transition.trace.tubes
+    fun b => DifferentialGeometry.Topology.ThreeManifold.isSmoothEmbedding_boundarySphere E.transition.trace.tubes
       b (E.transition.tube_smooth b.1)
   have hinterior := DifferentialGeometry.Topology.Embedding.image_interior_of_isOpenEmbedding
     E.incoming.terminalRegularOpen.isOpenEmbedding' U
   obtain ⟨b, K, hK, hKU, hfront, hcore⟩ :=
-    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.exists_capCore_in_cutCore_of_captured_boundary_spheres
+    DifferentialGeometry.Topology.ThreeManifold.exists_capCore_in_cutCore_of_captured_boundary_spheres
       E.transition.trace.tubes j cap.nonempty_image_open.some hsmooth
       (fun side => hinterior ▸ hinside side)
   exact ⟨b, K, hK, hinterior.symm ▸ hKU, hfront, hcore⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
@@ -180,12 +181,12 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 include G in
 theorem exists_discarded_capCore_component_of_terminal_cap_boundary_capture
-    {U : Set (H.event i).incoming.terminalRegularOpen} (cap : Geometry.Neck.CapCore U)
+    {U : Set (H.event i).incoming.terminalRegularOpen} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore U)
     (hscalar : ∀ y ∈ interior U,
       ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ <
         metricScalarAt (H.event i).terminal.metric y)
@@ -193,7 +194,7 @@ theorem exists_discarded_capCore_component_of_terminal_cap_boundary_capture
     (hinside : ∀ side : Bool, range ((H.event i).transition.trace.tubes.boundarySphere (j, side)) ⊆
       (Subtype.val : (H.event i).incoming.terminalRegularOpen → (H.stage i.castSucc).Carrier) ''
         interior U) :
-    ∃ (b : (H.event i).transition.trace.tubes.Boundary) (K : Set (H.stage i.castSucc).Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
+    ∃ (b : (H.event i).transition.trace.tubes.Boundary) (K : Set (H.stage i.castSucc).Carrier), Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
       K ⊆ (Subtype.val : (H.event i).incoming.terminalRegularOpen → (H.stage i.castSucc).Carrier) ''
         interior U ∧
       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
@@ -208,7 +209,7 @@ theorem exists_discarded_capCore_component_of_terminal_cap_boundary_capture
   have hcomponent (z : (H.event i).transition.trace.tubes.core) (hz : z.val ∈ K) :
       connectedComponent z = (Subtype.val : (H.event i).transition.trace.tubes.core →
         (H.stage i.castSucc).Carrier) ⁻¹' K :=
-    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.connectedComponent_eq_preimage_of_capCore_of_boundarySphere (H.event i).transition.trace.tubes
+    DifferentialGeometry.Topology.ThreeManifold.connectedComponent_eq_preimage_of_capCore_of_boundarySphere (H.event i).transition.trace.tubes
       hK.some hcore b hfront ((H.event i).transition.tube_smooth b.1) z hz
   refine ⟨b, K, hK, hKU, hfront, hcore, hcomponent, ?_⟩
   intro z hz hretained
@@ -246,13 +247,13 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
 theorem image_capCore_union_cap_eq_componentSet
-    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (hK : K ⊆ T.core)
+    {K : Set M.Carrier} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore K) (hK : K ⊆ T.core)
     (b : T.Boundary) (hfront : frontier K = range (T.boundarySphere b))
     (x : T.core) (hx : x.val ∈ K) :
     C.coreInclusion '' (Subtype.val ⁻¹' K : Set T.core) ∪ range (C.cap b) =
       N.componentSet (ConnectedComponents.mk (C.coreInclusion x)) := by
   have hcomp : connectedComponent x = (Subtype.val ⁻¹' K : Set T.core) :=
-    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.connectedComponent_eq_preimage_of_capCore_of_boundarySphere T.toTopological
+    DifferentialGeometry.Topology.ThreeManifold.connectedComponent_eq_preimage_of_capCore_of_boundarySphere T.toTopological
       cap hK b hfront (T.smooth b.1) x hx
   rw [ClosedOrientedManifold.componentSet_mk, ← hcomp]
   apply C.image_coreComponent_union_cap_eq_connectedComponent x b
@@ -272,7 +273,7 @@ end
 section
 
 open Set
-open DifferentialGeometry.RicciFlow (SolutionFamily)
+open DifferentialGeometry.Geometry.Metric.SolutionBasic (SolutionFamily)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -286,7 +287,7 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
 theorem isPoincareStandard_component_of_capCore_frontier
-    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (hK : K ⊆ T.core)
+    {K : Set M.Carrier} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore K) (hK : K ⊆ T.core)
     (b : T.Boundary) (hfront : frontier K = range (T.boundarySphere b))
     (x : T.core) (hx : x.val ∈ K) :
     isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion x))).Carrier :=
@@ -294,18 +295,18 @@ theorem isPoincareStandard_component_of_capCore_frontier
     (C.image_capCore_union_cap_eq_componentSet cap hK b hfront x hx)
 
 theorem exists_isPoincareStandard_component_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M.Carrier)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : SolutionFamily (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := M.Carrier)}
     {eps epsc t : ℝ} {x p : M.Carrier} {U : Set M.Carrier} (cap : LocalCap S J epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y)
     (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : T.Index)
-    (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
+    (hmap : ∀ q : ThreeManifold.TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
     (hclose : riemannianEDistOf (S.metric t) x p +
       ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior cap.core.carrier) :
-    ∃ (side : Bool) (K : Set M.Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
+    ∃ (side : Bool) (K : Set M.Carrier), Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
       K ⊆ interior cap.core.carrier ∧ frontier K = range (T.boundarySphere (a, side)) ∧
       K ⊆ T.core ∧ ∀ z : T.core, z.val ∈ K →
         isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion z))).Carrier := by
@@ -325,7 +326,7 @@ universe u
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
 theorem isPoincareStandard_discardedComponent_of_capCore_frontier
-    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (hK : K ⊆ E.tubes.core)
+    {K : Set M.Carrier} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore K) (hK : K ⊆ E.tubes.core)
     (b : E.tubes.Boundary) (hfront : frontier K = range (E.tubes.boundarySphere b))
     (x : E.tubes.core) (hx : x.val ∈ K) (d : E.discarded.Carrier)
     (hd : E.presentation (E.capping.coreInclusion x) = Sum.inr d) :
@@ -343,19 +344,20 @@ section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow (SolutionFamily)
+open DifferentialGeometry.Geometry.Metric.SolutionBasic (SolutionFamily)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier
     (hc : SmoothCutCapCompletion E)
-    {K : Set P.Carrier} (cap : Geometry.Neck.CapCore K) (hcore : K ⊆ E.trace.tubes.core)
+    {K : Set P.Carrier} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore K) (hcore : K ⊆ E.trace.tubes.core)
     (b : E.trace.tubes.Boundary) (hfront : frontier K = range (E.trace.tubes.boundarySphere b))
     (z : E.trace.tubes.core) (hz : z.val ∈ K) (hn : z ∉ E.trace.retainedCore) :
     ∃ d : D.Carrier, E.trace.presentation (E.trace.capping.coreInclusion z) = Sum.inr d ∧
@@ -367,20 +369,20 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier
     | inl q => exact (hn ⟨q, hp⟩).elim
     | inr d => exact ⟨d, rfl⟩
   refine ⟨d, hd, ?_⟩
-  let X := SphericalCutCapTransition.ofSmoothCutCapTransition E hc
+  let X := SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition E hc
   have hdx : X.presentation (X.capping.coreInclusion z) = Sum.inr d :=
     (congrArg E.presentation
-      (SphericalCutCapTransition.ofSmoothCutCapTransition_coreInclusion E hc z)).trans
+      (Surgery.ofSmoothCutCapTransition_coreInclusion E hc z)).trans
         ((congrFun E.presentation_eq _).trans hd)
   exact X.isPoincareStandard_discardedComponent_of_capCore_frontier
     cap hcore b hfront z hz d hdx
 
 theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scalar_gap
     (hc : SmoothCutCapCompletion E)
-    {J : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : SolutionFamily (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := P.Carrier)}
     {eps C1 C2 t : ℝ} {x : P.Carrier}
     (W : CanonicalWitness S J eps C1 C2 x t)
-    {K : Set P.Carrier} (cap : Geometry.Neck.CapCore K) (hKU : K ⊆ W.domain.carrier)
+    {K : Set P.Carrier} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore K) (hKU : K ⊆ W.domain.carrier)
     (hcore : K ⊆ E.trace.tubes.core) (b : E.trace.tubes.Boundary)
     (hfront : frontier K = range (E.trace.tubes.boundarySphere b))
     (z : E.trace.tubes.core) (hz : z.val ∈ K)
@@ -391,7 +393,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scal
       DifferentialGeometry.Topology.isPoincareStandard
         (D.toClosedOrientedManifold.component (ConnectedComponents.mk d)).Carrier := by
   have hcomponent : connectedComponent z = (Subtype.val ⁻¹' K : Set E.trace.tubes.core) :=
-    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.connectedComponent_eq_preimage_of_capCore_of_boundarySphere E.trace.tubes
+    DifferentialGeometry.Topology.ThreeManifold.connectedComponent_eq_preimage_of_capCore_of_boundarySphere E.trace.tubes
       cap hcore b hfront (E.tube_smooth b.1) z hz
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hn : z ∉ E.trace.retainedCore := by
@@ -409,12 +411,12 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scal
 
 theorem exists_isPoincareStandard_discardedComponent_of_spatialNeck_center_close
     (hc : SmoothCutCapCompletion E)
-    {J : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : SolutionFamily (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := P.Carrier)}
     {eps epsc C1 C2 t : ℝ} {x p : P.Carrier}
     (W : CanonicalWitness S J epsc C1 C2 x t)
     (cap : LocalCap S J epsc x t W.domain.carrier)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y)
     (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : E.trace.tubes.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       E.trace.tubes.tube a q = nk.map (q.1, q.2.val))
@@ -426,7 +428,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_spatialNeck_center_close
     (hlow : ∀ z : E.trace.tubes.core, z ∈ E.trace.retainedCore →
       ∃ y : E.trace.tubes.core, ConnectedComponents.mk y = ConnectedComponents.mk z ∧
         C2 * S.scalar t y.val < S.scalar t x) :
-    ∃ (side : Bool) (K : Set P.Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
+    ∃ (side : Bool) (K : Set P.Carrier), Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
       K ⊆ interior cap.core.carrier ∧ frontier K = range (E.trace.tubes.boundarySphere (a, side)) ∧
       K ⊆ E.trace.tubes.core ∧ ∀ z : E.trace.tubes.core, z.val ∈ K →
         ∃ d : D.Carrier, E.trace.presentation (E.trace.capping.coreInclusion z) = Sum.inr d ∧
@@ -441,7 +443,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_spatialNeck_center_close
     hc W hK.some (hKU.trans (interior_subset.trans (cap.core_inside.trans interior_subset)))
     hcore (a, side) hfront z hz (hlow z)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 end
 
@@ -456,13 +458,13 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 include G in
 theorem exists_isPoincareStandard_discardedComponent_of_terminal_cap_boundary_capture
-    (hc : SmoothCutCapCompletion (H.event i).transition)
-    {U : Set (H.event i).incoming.terminalRegularOpen} (cap : Geometry.Neck.CapCore U)
+    (hc : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition)
+    {U : Set (H.event i).incoming.terminalRegularOpen} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore U)
     (hscalar : ∀ y ∈ interior U,
       ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ <
         metricScalarAt (H.event i).terminal.metric y)
@@ -470,7 +472,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_terminal_cap_boundary_ca
     (hinside : ∀ side : Bool, range ((H.event i).transition.trace.tubes.boundarySphere (j, side)) ⊆
       (Subtype.val : (H.event i).incoming.terminalRegularOpen → (H.stage i.castSucc).Carrier) ''
         interior U) :
-    ∃ (b : (H.event i).transition.trace.tubes.Boundary) (K : Set (H.stage i.castSucc).Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
+    ∃ (b : (H.event i).transition.trace.tubes.Boundary) (K : Set (H.stage i.castSucc).Carrier), Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
       K ⊆ (Subtype.val : (H.event i).incoming.terminalRegularOpen → (H.stage i.castSucc).Carrier) ''
         interior U ∧
       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
@@ -503,19 +505,19 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (R : GeometricCutoffRecord H i parameters)
 
 include R in
 theorem exists_late_isPoincareStandard_discardedComponent_of_cap
-    (hc : SmoothCutCapCompletion (H.event i).transition)
+    (hc : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition)
     {eps η : ℝ} (hsmall : eps < 1 / 11) (heps : ∀ j, R.delta j ≤ eps) (hη : 0 < η) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ t ∈ Ioo d (H.time i.succ), ∀ (epsc C1 C2 : ℝ) (x : (H.stage i.castSucc).Carrier),
-        ∀ (W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) epsc C1 C2 x t)
-          (cap : LocalCap (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) epsc x t W.domain.carrier),
+        ∀ (W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) epsc C1 C2 x t)
+          (cap : LocalCap (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) epsc x t W.domain.carrier),
           (∀ y ∈ cap.tube, 10000 / Real.sqrt ((H.event i).incoming.flow.scalar t x) ≤
-            Geometry.Metric.metricDistance ((H.event i).incoming.flow.metric t) x y) →
+            DifferentialGeometry.Geometry.Neck.metricDistance ((H.event i).incoming.flow.metric t) x y) →
           ∀ j : (H.event i).transition.trace.tubes.Index,
             riemannianEDistOf ((H.event i).incoming.flow.metric t) x (R.neck j).center.val +
               ENNReal.ofReal (7 * Real.sqrt (1 + eps) /
@@ -524,7 +526,7 @@ theorem exists_late_isPoincareStandard_discardedComponent_of_cap
             C2 * (((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ + η) <
               (H.event i).incoming.flow.scalar t x →
             ∃ (b : (H.event i).transition.trace.tubes.Boundary)
-              (K : Set (H.stage i.castSucc).Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
+              (K : Set (H.stage i.castSucc).Carrier), Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
               K ⊆ interior cap.core.carrier ∧
               frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
               K ⊆ (H.event i).transition.trace.tubes.core ∧
@@ -545,11 +547,11 @@ theorem exists_late_isPoincareStandard_discardedComponent_of_cap
   have hinside := (H.event i).transition.trace.tubes.closedBand_subset_cap_core_interior_of_spatialNeck_center_close
     cap hdepth nk j (fun q _ => (hmap q).symm) hclose
   have hsmooth : ∀ b : (H.event i).transition.trace.tubes.Boundary,
-      IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ ((H.event i).transition.trace.tubes.boundarySphere b) :=
-    fun b => DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isSmoothEmbedding_boundarySphere (H.event i).transition.trace.tubes b
+      IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ ((H.event i).transition.trace.tubes.boundarySphere b) :=
+    fun b => DifferentialGeometry.Topology.ThreeManifold.isSmoothEmbedding_boundarySphere (H.event i).transition.trace.tubes b
       ((H.event i).transition.tube_smooth b.1)
   obtain ⟨b, K, hK, hKU, hfront, hcore⟩ :=
-    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.exists_capCore_in_cutCore_of_captured_boundary_spheres
+    DifferentialGeometry.Topology.ThreeManifold.exists_capCore_in_cutCore_of_captured_boundary_spheres
       (H.event i).transition.trace.tubes j cap.coreModel hsmooth
       ((H.event i).transition.trace.tubes.central_and_boundary_spheres_subset_of_closedBand_subset
         j hinside).2

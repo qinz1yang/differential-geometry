@@ -11,7 +11,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Connection
 
 noncomputable section
 
@@ -204,4 +204,4 @@ def ricciFlowChristoffelEvolutionRHSInFrame
 
 end
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Connection

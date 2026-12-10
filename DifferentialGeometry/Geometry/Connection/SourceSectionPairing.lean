@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
 public import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
 
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
 @[expose] public section
 
 noncomputable section
@@ -13,8 +15,8 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 
 variable {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -25,8 +27,8 @@ def sourceSectionCovariantDerivative (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     TangentSpace 𝓘(ℝ, E) (U z) :=
   covDerivAlong g (fun t : ℝ => U (z + t • v)) (fun t => W (z + t • v)) 0
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 omit [FiniteDimensional ℝ E] in
 theorem contDiffOn_sourceSectionPairing
@@ -96,10 +98,10 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -145,11 +147,11 @@ theorem sourceSectionCovariantDerivative_chart
     simp only [chartRepAt_apply, Function.comp_apply, hl0, R]
   have hd := ((hR.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq
     (x := 0) hl hl0.symm).congr_of_eventuallyEq hrep
-  have hcurve : HasDerivAt (chartCurve (I := 𝓘(ℝ, E)) (U z) (U ∘ line))
+  have hcurve : HasDerivAt (AlongCurve.chartCurve (I := 𝓘(ℝ, E)) (U z) (U ∘ line))
       (fderiv ℝ F z v) 0 :=
     (hF.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq
       (x := 0) hl hl0.symm
-  have hcov := covDerivAlong_chartCoord g (U ∘ line) (fun t => W (line t)) 0
+  have hcov := Derivative.covDerivAlong_chartCoord g (U ∘ line) (fun t => W (line t)) 0
   have hself (p : M) (X : TangentSpace 𝓘(ℝ, E) p) :
       (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ p X = X :=
     (trivToE_basepoint p X).trans (tangentSpaceModelContinuousLinearEquiv_apply p X)

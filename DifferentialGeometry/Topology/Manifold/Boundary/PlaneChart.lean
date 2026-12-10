@@ -98,7 +98,7 @@ theorem exists_isSmoothEmbedding_plane_boundary_subset
     change ContDiffOn ℝ ∞ (fun y => OpenPartialHomeomorph.univUnitBall.symm (A.symm y)) τ.target
     exact OpenPartialHomeomorph.contDiffOn_univUnitBall_symm.comp hAc.contDiffOn hτt
   have hτmax : τ ∈ IsManifold.maximalAtlas (𝓡 m) ∞ (EuclideanSpace ℝ (Fin m)) :=
-    DifferentialGeometry.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn τ
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn τ
       (contMDiffOn_iff_contDiffOn.mpr hτc) (contMDiffOn_iff_contDiffOn.mpr hτsc)
   let g : EuclideanSpace ℝ (Fin m) → EuclideanHalfSpace (m + 1) := fun v => ι (τ v)
   have hgemb : IsEmbedding g := hιemb.comp (τ.isOpenEmbedding hτs).isEmbedding

@@ -9,7 +9,7 @@ public import Mathlib.Basic.Sign.Basic
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.QuadraticForm
+namespace DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
 
 open LinearMap
 
@@ -115,4 +115,4 @@ theorem schurComplement_separatingLeft (B : LinearMap.BilinForm ℝ (ℝ × W))
   have hzero : (-c / p, v) = 0 := hsep (-c / p, v) hzall
   exact Prod.ext_iff.mp hzero |>.2
 
-end DifferentialGeometry.Tensor.QuadraticForm
+end DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm

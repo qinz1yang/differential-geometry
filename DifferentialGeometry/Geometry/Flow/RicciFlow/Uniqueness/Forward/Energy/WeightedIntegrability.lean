@@ -10,8 +10,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Analysis DifferentialGeometry.Integral.Measure
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Integration.Measure.Family
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 set_option autoImplicit false
@@ -21,7 +21,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
 
-local instance WeightedIntegrability.instMeasurableSpaceBorel : MeasurableSpace M := borel M
+local instance Uniqueness.Forward.Energy.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem intervalIntegrable_weighted_forwardUniqueDensity_on_Ioo

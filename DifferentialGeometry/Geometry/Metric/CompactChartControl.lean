@@ -15,8 +15,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -24,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem pointed_chart_edist_ne_top [ConnectedSpace M]
@@ -81,8 +80,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -99,7 +97,7 @@ theorem exists_precompact_bounded_comparison_open
       ∃ A : ℝ, 0 < A ∧ (V : Set M) ⊆ riemannianClosedBallOf (I := I) g p A := by
   classical
   have hd : Continuous (fun x : M => riemannianEDistOf (I := I) g p x) :=
-    DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (I := I) g p
+    DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (I := I) g p
   let U (n : ℕ) : Set M := {x | riemannianEDistOf (I := I) g p x < (n : ℝ≥0∞)}
   have hU (n : ℕ) : IsOpen (U n) := isOpen_lt hd continuous_const
   have hcover : K ⊆ ⋃ n, U n := by

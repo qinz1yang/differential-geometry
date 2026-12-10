@@ -9,7 +9,7 @@ noncomputable section
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology (integralSingularHomology)
@@ -33,7 +33,7 @@ theorem rfs_homotopy_groups_hypothesis_of_canonical {M : Type u} [TopologicalSpa
   isSphereHomologyGenerator := hgen
   hurewiczLowDegree := And.intro hcanonTwo hcanonThree
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [hT2 : T2Space M] [hCompact : CompactSpace M]
     [hConnected : ConnectedSpace M]
 

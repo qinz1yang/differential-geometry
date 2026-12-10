@@ -15,41 +15,41 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-structure StageIdentification (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (X : OrientedThreeStage.{u}) (m : X.Metric) where
-  map : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ X.Carrier
-  positive : PreservesTangentOrientation P.orientation X.orientation map
-  metric_eq : ∀ x : P.Carrier, ∀ v w : TangentSpace ThreeModel x,
-    m.inner (map x) (mfderiv ThreeModel ThreeModel map x v)
-        (mfderiv ThreeModel ThreeModel map x w) = g.inner x v w
+structure StageIdentification (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (X : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (m : X.Metric) where
+  map : P.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ X.Carrier
+  positive : DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientation P.orientation X.orientation map
+  metric_eq : ∀ x : P.Carrier, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+    m.inner (map x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel map x v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel map x w) = g.inner x v w
 
 namespace StageIdentification
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-def ofInitial {K : ObservedHistory.{u}} (A : InitialIdentification P g K) :
+def ofInitial {K : EventData.ObservedHistory.{u}} (A : InitialIdentification P g K) :
     StageIdentification P g (K.stage 0) (K.initialMetric 0) where
   map := A.map
   positive := A.positive
   metric_eq := A.metric_eq
 
-def toInitial {K : ObservedHistory.{u}}
+def toInitial {K : EventData.ObservedHistory.{u}}
     (B : StageIdentification P g (K.stage 0) (K.initialMetric 0)) :
     InitialIdentification P g K where
   map := B.map
   positive := B.positive
   metric_eq := B.metric_eq
 
-def cast {X X' : OrientedThreeStage.{u}} {m : X.Metric} {m' : X'.Metric}
+def cast {X X' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {m : X.Metric} {m' : X'.Metric}
     (A : StageIdentification P g X m) (hX : X' = X) (hm : HEq m' m) :
     StageIdentification P g X' m' :=
-  let hp : (⟨X', m'⟩ : Sigma fun Y : OrientedThreeStage.{u} => Y.Metric) = ⟨X, m⟩ := by
+  let hp : (⟨X', m'⟩ : Sigma fun Y : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Y.Metric) = ⟨X, m⟩ := by
     cases hX
     exact Sigma.ext rfl hm
-  Eq.ndrec (motive := fun p : Sigma fun Y : OrientedThreeStage.{u} => Y.Metric =>
+  Eq.ndrec (motive := fun p : Sigma fun Y : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Y.Metric =>
     StageIdentification P g p.1 p.2) A hp.symm
 
-private theorem cast_map_heq {X X' : OrientedThreeStage.{u}} {m : X.Metric} {m' : X'.Metric}
+private theorem cast_map_heq {X X' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {m : X.Metric} {m' : X'.Metric}
     (A : StageIdentification P g X m) (hX : X' = X) (hm : HEq m' m) :
     HEq (cast A hX hm).map A.map := by
   cases hX
@@ -58,52 +58,52 @@ private theorem cast_map_heq {X X' : OrientedThreeStage.{u}} {m : X.Metric} {m' 
 
 end StageIdentification
 
-def InitialIdentification.ofStageZero {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {H K : ObservedHistory.{u}} (A : InitialIdentification P g H)
+def InitialIdentification.ofStageZero {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {H K : EventData.ObservedHistory.{u}} (A : InitialIdentification P g H)
     (hstage : K.stage 0 = H.stage 0) (hmetric : HEq (K.initialMetric 0) (H.initialMetric 0)) :
     InitialIdentification P g K :=
   (StageIdentification.cast (StageIdentification.ofInitial A) hstage hmetric).toInitial
 
-theorem InitialIdentification.map_of_stageZero_heq {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {H K : ObservedHistory.{u}} (A : InitialIdentification P g H)
+theorem InitialIdentification.map_of_stageZero_heq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {H K : EventData.ObservedHistory.{u}} (A : InitialIdentification P g H)
     (hstage : K.stage 0 = H.stage 0) (hmetric : HEq (K.initialMetric 0) (H.initialMetric 0)) :
     HEq (InitialIdentification.ofStageZero A hstage hmetric).map A.map :=
   StageIdentification.cast_map_heq (StageIdentification.ofInitial A) hstage hmetric
 
-def InitialIdentification.atZero (P : OrientedThreeStage.{u}) (g : P.Metric) :
+def InitialIdentification.atZero (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     InitialIdentification P g (RetainedCoreHistory.atZero P g).toHistory where
-  map := Diffeomorph.refl ThreeModel P.Carrier ∞
+  map := Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier ∞
   positive := Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation
   metric_eq := by
     intro x v w
     change g.inner x
-      (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x v)
-      (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x w) =
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (id : P.Carrier → P.Carrier) x v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (id : P.Carrier → P.Carrier) x w) =
         g.inner x v w
     rw [mfderiv_id]
     rfl
 
 namespace ObservedHistory
 
-private theorem stageMetric_last_of_lt' (H : ObservedHistory.{u})
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.stageMetric_last_of_lt' (H : EventData.ObservedHistory.{u})
     (h : H.time (Fin.last H.eventCount) < H.horizon) (τ : ℝ) :
     H.stageMetric (Fin.last H.eventCount) τ = (H.finalSlab h).flow.metric τ := by
-  rw [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left h]
+  rw [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left h]
 
-private theorem stageMetric_last_of_le' (H : ObservedHistory.{u})
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.stageMetric_last_of_le' (H : EventData.ObservedHistory.{u})
     (h : H.horizon ≤ H.time (Fin.last H.eventCount)) (τ : ℝ) :
     H.stageMetric (Fin.last H.eventCount) τ = H.initialMetric (Fin.last H.eventCount) := by
-  rw [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right (not_lt.mpr h)]
+  rw [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right (not_lt.mpr h)]
 
-private theorem mem_stageDomain_last' (H : ObservedHistory.{u}) (τ : ℝ) :
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.mem_stageDomain_last' (H : EventData.ObservedHistory.{u}) (τ : ℝ) :
     τ ∈ H.stageDomain (Fin.last H.eventCount) ↔
       τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon := by
-  rw [ObservedHistory.stageDomain, Fin.lastCases_last]
+  rw [EventData.ObservedHistory.stageDomain, Fin.lastCases_last]
 
-private theorem restrict_time_last' (K : ObservedHistory.{u}) (b : Icc (0 : ℝ) K.horizon)
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.restrict_time_last' (K : EventData.ObservedHistory.{u}) (b : Icc (0 : ℝ) K.horizon)
     (hb : K.activeStage b = Fin.last K.eventCount) :
     (K.restrict b).time (Fin.last (K.restrict b).eventCount) = K.time (Fin.last K.eventCount) := by
-  have h := ObservedHistory.restrict_time_apply K b (Fin.last ((K.activeStage b).val))
+  have h := EventData.ObservedHistory.restrict_time_apply K b (Fin.last ((K.activeStage b).val))
   exact h.trans (congrArg K.time (Fin.ext (by simp [hb])))
 
 end ObservedHistory
@@ -111,7 +111,7 @@ end ObservedHistory
 namespace RetainedCoreHistory
 
 private theorem appendEvent_toHistory_stage_zero (H : RetainedCoreHistory.{u})
-    {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -120,7 +120,7 @@ private theorem appendEvent_toHistory_stage_zero (H : RetainedCoreHistory.{u})
   appendEvent_stage_castSucc H hs E hinit 0
 
 private theorem appendEvent_toHistory_initialMetric_zero_heq (H : RetainedCoreHistory.{u})
-    {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -148,18 +148,18 @@ private theorem extendHorizon_restrict_samePresentation_of_time_eq_horizon
     time_eq := fun _ => rfl
     stage_eq := fun _ => rfl
     initialMetric_heq := fun _ => HEq.rfl
-    event_eq := fun _ => MetricCutCapEvent.SamePresentation.refl _
+    event_eq := fun _ => EventData.MetricCutCapEvent.SamePresentation.refl _
     metric_heq := ?_ }
-  · rw [ObservedHistory.restrict_horizon, hb]
+  · rw [EventData.ObservedHistory.restrict_horizon, hb]
   intro j t ht
   refine (E.restrict_stageMetric b j t ht).trans ?_
   rcases Fin.eq_castSucc_or_eq_last j with ⟨i, rfl⟩ | rfl
   · change HEq
       (E.stageMetric ((Fin.castLE (Nat.le_of_lt_succ (E.activeStage b).isLt) i).castSucc) t)
       (H.toHistory.stageMetric ((Fin.cast hc i).castSucc) t)
-    exact (heq_of_eq (ObservedHistory.stageMetric_castSucc_apply (H := E)
+    exact (heq_of_eq (EventData.ObservedHistory.stageMetric_castSucc_apply (H := E)
         (Fin.castLE (Nat.le_of_lt_succ (E.activeStage b).isLt) i) t)).trans
-      (heq_of_eq (ObservedHistory.stageMetric_castSucc_apply (H := H.toHistory)
+      (heq_of_eq (EventData.ObservedHistory.stageMetric_castSucc_apply (H := H.toHistory)
         (Fin.cast hc i) t)).symm
   · have hidxE : Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (E.activeStage b).isLt) 1)
         (Fin.last (E.restrict b).eventCount) =
@@ -169,24 +169,24 @@ private theorem extendHorizon_restrict_samePresentation_of_time_eq_horizon
     rw [hidxE, hidxH]
     have hrestrict_time : (E.restrict b).time (Fin.last (E.restrict b).eventCount) =
         H.toHistory.horizon :=
-      (ObservedHistory.restrict_time_last' E b ha).trans htime
+      (EventData.ObservedHistory.restrict_time_last' E b ha).trans htime
     have ht_domain : t ∈ Icc ((E.restrict b).time (Fin.last (E.restrict b).eventCount))
         (E.restrict b).horizon :=
-      (ObservedHistory.mem_stageDomain_last' (E.restrict b) t).mp ht
+      (EventData.ObservedHistory.mem_stageDomain_last' (E.restrict b) t).mp ht
     have ht_eq : t = H.time (Fin.last H.eventCount) :=
       (le_antisymm (ht_domain.2.trans_eq hb)
         ((le_of_eq hrestrict_time.symm).trans ht_domain.1)).trans htime.symm
     have hR : H.toHistory.stageMetric (Fin.last H.eventCount) t =
         H.initialMetric (Fin.last H.eventCount) :=
-      ObservedHistory.stageMetric_last_of_le' H.toHistory (le_of_eq htime.symm) t
+      EventData.ObservedHistory.stageMetric_last_of_le' H.toHistory (le_of_eq htime.symm) t
     have hL : E.stageMetric (Fin.last H.eventCount) t =
         H.initialMetric (Fin.last H.eventCount) := by
       by_cases hcond : E.time (Fin.last E.eventCount) < E.horizon
       · have hmid : (E.finalSlab hcond).flow.metric t =
             S.flow.metric (H.time (Fin.last H.eventCount)) :=
           congrArg S.flow.metric ht_eq
-        exact (ObservedHistory.stageMetric_last_of_lt' E hcond t).trans (hmid.trans hS)
-      · exact ObservedHistory.stageMetric_last_of_le' E (not_lt.mp hcond) t
+        exact (EventData.ObservedHistory.stageMetric_last_of_lt' E hcond t).trans (hmid.trans hS)
+      · exact EventData.ObservedHistory.stageMetric_last_of_le' E (not_lt.mp hcond) t
     exact heq_of_eq (hL.trans hR.symm)
 
 theorem extendHorizon_isPrefixOf_of_time_eq_horizon (H : RetainedCoreHistory.{u}) (T : ℝ)
@@ -204,8 +204,8 @@ theorem extendHorizon_isPrefixOf_of_time_eq_horizon (H : RetainedCoreHistory.{u}
 
 end RetainedCoreHistory
 
-structure RetainedCoreEventChain (P : OrientedThreeStage.{u}) (g : P.Metric) where
-  stage : ℕ → OrientedThreeStage.{u}
+structure RetainedCoreEventChain (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) where
+  stage : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}
   metric : (n : ℕ) → (stage n).Metric
   stage_zero : stage 0 = P
   metric_zero : HEq (metric 0) g
@@ -216,7 +216,7 @@ structure RetainedCoreEventChain (P : OrientedThreeStage.{u}) (g : P.Metric) whe
 
 namespace RetainedCoreEventChain
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 structure AlignedLayer (C : RetainedCoreEventChain P g) (n : ℕ) where
   history : RetainedCoreHistory.{u}
@@ -386,7 +386,7 @@ theorem toRetainedCoreObservationTower_history_time_last_eq_horizon
 
 end RetainedCoreEventChain
 
-theorem hasSurgeryContinuationTower_of_retainedCoreEventChain {P : OrientedThreeStage.{u}}
+theorem hasSurgeryContinuationTower_of_retainedCoreEventChain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} (C : RetainedCoreEventChain P g)
     (hrecords : C.toRetainedCoreObservationTower.HasUniformCutoffRecords)
     (hbfr : C.toRetainedCoreObservationTower.hasBoundaryFrameReversing)

@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open MeasureTheory
 open scoped _root_.Manifold ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -27,10 +27,10 @@ theorem isGaussianGradientRicciSoliton_exists_isometry_of_hamiltonNormalized
     (hGaussian : isGaussianGradientRicciSoliton (E := E) g f 1)
     (hnormal : hamiltonNormalized g f 1) :
     ∃ e : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ E,
-      Diffeomorph.pullbackMetricCross euclideanMetric e = g ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric e = g ∧
         f = gaussianPotential.comp e.toContMDiffMap := by
   obtain ⟨hone, e, b, hg, hf⟩ := hGaussian
-  have hg' : Diffeomorph.pullbackMetricCross euclideanMetric e = g := by
+  have hg' : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric e = g := by
     rw [hg]
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
@@ -72,11 +72,11 @@ theorem isGaussianGradientRicciSoliton_lintegral_exp_neg_of_hamiltonNormalized
     (hGaussian : isGaussianGradientRicciSoliton (E := E) g f 1)
     (hnormal : hamiltonNormalized g f 1) :
     ∫⁻ x, ENNReal.ofReal (Real.exp (-f x))
-      ∂DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g =
+      ∂DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g =
       ENNReal.ofReal ((4 * Real.pi) ^ ((Module.finrank ℝ E : ℝ) / 2)) := by
   obtain ⟨e, hg, hf⟩ :=
     isGaussianGradientRicciSoliton_exists_isometry_of_hamiltonNormalized hGaussian hnormal
-  rw [← hg, riemannianVolumeMeasure_pullback_cross, riemannianVolumeMeasure_euclideanMetric]
+  rw [← hg, Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_cross, riemannianVolumeMeasure_euclideanMetric]
   have hmeas : Measurable (fun x : M => ENNReal.ofReal (Real.exp (-f x))) := by
     fun_prop
   rw [MeasureTheory.lintegral_map hmeas e.symm.contMDiff.continuous.measurable]
@@ -106,7 +106,7 @@ theorem normalizedGradientRicciSoliton_lintegral_exp_neg_of_scalar_eq_zero
     (h : normalizedGradientRicciSoliton g f)
     {x : M} (hx : metricScalarAt g x = 0) :
     ∫⁻ y, ENNReal.ofReal (Real.exp (-f y))
-      ∂DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g =
+      ∂DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g =
       ENNReal.ofReal ((4 * Real.pi) ^ ((Module.finrank ℝ E : ℝ) / 2)) :=
   isGaussianGradientRicciSoliton_lintegral_exp_neg_of_hamiltonNormalized
     (normalizedGradientRicciSoliton_isGaussian_of_scalar_eq_zero h hx)

@@ -124,7 +124,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -132,7 +132,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def singlePieceTorusPresentation (C : CompactCarrier.{u}) [ConnectedSpace C.Carrier]
-    {n : ℕ} (E : BoundaryTori C n) (hb : C.model.boundary C.Carrier = E.image) :
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C n) (hb : C.model.boundary C.Carrier = E.image) :
     TorusPresentation C where
   cutCarrier := C
   components := singleComponents C (connectedSpace_pieceInterior_top C)
@@ -178,31 +178,31 @@ def singlePieceTorusPresentation (C : CompactCarrier.{u}) [ConnectedSpace C.Carr
   external_owned i := subset_univ _
 
 def singlePieceRawPresentation (C : CompactCarrier.{u}) [ConnectedSpace C.Carrier]
-    (F : CircleFibration C ⊤) {n : ℕ} (E : BoundaryTori C n)
-    (hb : C.model.boundary C.Carrier = E.image) : RawGraphPresentation C :=
+    (F : Geometrization.GraphPresentation.CircleFibration C ⊤) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C n)
+    (hb : C.model.boundary C.Carrier = E.image) : Geometrization.GraphPresentation.RawGraphPresentation C :=
   (singlePieceTorusPresentation C E hb).withFibration fun i => Fin.cases F (fun j => j.elim0) i
 
 theorem singlePieceRawPresentation_components_count
     (C : CompactCarrier.{u}) [ConnectedSpace C.Carrier]
-    (F : CircleFibration C ⊤) {n : ℕ} (E : BoundaryTori C n)
+    (F : Geometrization.GraphPresentation.CircleFibration C ⊤) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C n)
     (hb : C.model.boundary C.Carrier = E.image) :
     (singlePieceRawPresentation C F E hb).components.count = 1 := rfl
 
 theorem singlePieceRawPresentation_pairing_count
     (C : CompactCarrier.{u}) [ConnectedSpace C.Carrier]
-    (F : CircleFibration C ⊤) {n : ℕ} (E : BoundaryTori C n)
+    (F : Geometrization.GraphPresentation.CircleFibration C ⊤) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C n)
     (hb : C.model.boundary C.Carrier = E.image) :
     (singlePieceRawPresentation C F E hb).pairing.count = 0 := rfl
 
 theorem singlePieceRawPresentation_external_count
     (C : CompactCarrier.{u}) [ConnectedSpace C.Carrier]
-    (F : CircleFibration C ⊤) {n : ℕ} (E : BoundaryTori C n)
+    (F : Geometrization.GraphPresentation.CircleFibration C ⊤) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C n)
     (hb : C.model.boundary C.Carrier = E.image) :
     (singlePieceRawPresentation C F E hb).externalCount = n := rfl
 
 theorem singlePieceRawPresentation_external_collar
     (C : CompactCarrier.{u}) [ConnectedSpace C.Carrier]
-    (F : CircleFibration C ⊤) {n : ℕ} (E : BoundaryTori C n)
+    (F : Geometrization.GraphPresentation.CircleFibration C ⊤) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C n)
     (hb : C.model.boundary C.Carrier = E.image) (i : Fin n)
     (p : Torus × EuclideanHalfSpace 1) :
     (singlePieceRawPresentation C F E hb).external.collar i p = E.collar i p := rfl

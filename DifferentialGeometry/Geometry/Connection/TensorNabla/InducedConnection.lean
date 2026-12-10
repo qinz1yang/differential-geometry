@@ -6,14 +6,14 @@ public import DifferentialGeometry.Geometry.TensorField.LieDerivative.Tensor
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla
+section
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
-    DifferentialGeometry.Tensor0SBundle Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter
+    DifferentialGeometry.Geometry.TensorField Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -31,14 +31,14 @@ def covariantDerivTensor0SModelAt (s : ℕ)
     (dα_X : Tensor0SModel (𝕜 := 𝕜) (E := E) s) (ΓX : E →L[𝕜] E)
     (α : Tensor0SModel (𝕜 := 𝕜) (E := E) s) :
     Tensor0SModel (𝕜 := 𝕜) (E := E) s :=
-  dα_X - lieDerivCorrection s ΓX α
+  dα_X - LieDerivative.lieDerivCorrection s ΓX α
 
 omit [CompleteSpace 𝕜] in
 @[simp] lemma covariantDeriv_tensor0SModelAt_apply (s : ℕ)
     (dα_X : Tensor0SModel (𝕜 := 𝕜) (E := E) s) (ΓX : E →L[𝕜] E)
     (α : Tensor0SModel (𝕜 := 𝕜) (E := E) s) :
     covariantDerivTensor0SModelAt (𝕜 := 𝕜) (E := E) s dα_X ΓX α =
-      dα_X - lieDerivCorrection s ΓX α := by
+      dα_X - LieDerivative.lieDerivCorrection s ΓX α := by
   rfl
 
 def covariantDerivTensor0SModel (s : ℕ)
@@ -60,16 +60,16 @@ def covariantDerivTensorRSModelAt (r s : ℕ)
     (T : TensorRSModel r s 𝕜 E) :
     TensorRSModel r s 𝕜 E :=
   dT_X
-    - (lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX).comp T
-    + T.comp (lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r ΓX)
+    - (LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX).comp T
+    + T.comp (LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r ΓX)
 
 @[simp] theorem covariantDeriv_tensorRSModelAt_apply (r s : ℕ)
     (dT_X : TensorRSModel r s 𝕜 E) (ΓX : E →L[𝕜] E)
     (T : TensorRSModel r s 𝕜 E) :
     covariantDerivTensorRSModelAt (𝕜 := 𝕜) (E := E) r s dT_X ΓX T =
       dT_X
-        - (lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX).comp T
-        + T.comp (lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r ΓX) := by
+        - (LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX).comp T
+        + T.comp (LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r ΓX) := by
   rfl
 
 theorem covariantDeriv_tensorRSModelAt_eval (r s : ℕ)
@@ -78,8 +78,8 @@ theorem covariantDeriv_tensorRSModelAt_eval (r s : ℕ)
     (β : Tensor0SModel (𝕜 := 𝕜) (E := E) r) (v : Fin s → E) :
     (covariantDerivTensorRSModelAt (𝕜 := 𝕜) (E := E) r s dT_X ΓX T β) v =
       (dT_X β) v -
-        ((lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX) (T β)) v +
-        (T ((lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r ΓX) β)) v := by
+        ((LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX) (T β)) v +
+        (T ((LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r ΓX) β)) v := by
   simp [covariantDerivTensorRSModelAt, sub_eq_add_neg, add_assoc]
 
 section ChristoffelModel
@@ -131,7 +131,7 @@ theorem covariantDeriv_tensor0SModelAt_apply_basis_slots {s : ℕ}
           connectionEndomorphismCoeff basis ΓX (slots a) k *
             α (Function.update (fun b : Fin s => basis (slots b)) a (basis k)) := by
   classical
-  unfold covariantDerivTensor0SModelAt lieDerivCorrection substituteArg
+  unfold covariantDerivTensor0SModelAt LieDerivative.lieDerivCorrection LieDerivative.substituteArg
     connectionEndomorphismCoeff
   simp only [sub_apply, sum_apply,
     ContinuousMultilinearMap.compContinuousLinearMap_apply]
@@ -179,7 +179,7 @@ theorem covariantDeriv_tensor0SModelAt_one_apply_basis
       dα_X (fun _ : Fin 1 => basis j) -
         ∑ k : Idx, connectionEndomorphismCoeff basis ΓX j k *
           α (fun _ : Fin 1 => basis k) := by
-  unfold covariantDerivTensor0SModelAt lieDerivCorrection substituteArg
+  unfold covariantDerivTensor0SModelAt LieDerivative.lieDerivCorrection LieDerivative.substituteArg
     connectionEndomorphismCoeff
   simp only [sub_apply,
     Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton,
@@ -220,7 +220,7 @@ theorem covariantDeriv_tensor0SModelAt_two_apply_basis
           A (fun q : Fin 2 => if q = 0 then basis k else basis l) -
         ∑ k : Idx, connectionEndomorphismCoeff basis ΓX l k *
           A (fun q : Fin 2 => if q = 0 then basis j else basis k) := by
-  unfold covariantDerivTensor0SModelAt lieDerivCorrection substituteArg
+  unfold covariantDerivTensor0SModelAt LieDerivative.lieDerivCorrection LieDerivative.substituteArg
     connectionEndomorphismCoeff
   simp only [sub_apply, sum_apply,
     ContinuousMultilinearMap.compContinuousLinearMap_apply]
@@ -595,7 +595,7 @@ noncomputable def vectorFieldModelInChart (x₀ : M)
 
 omit [IsManifold I n M] [CompleteSpace 𝕜] [IsManifold I (n + 1) M] in
 theorem tensor0SModelInChart_contMDiffWithinAt (s : ℕ) (x₀ : M)
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s) :
     ContMDiffWithinAt 𝓘(𝕜, E) 𝓘(𝕜, Tensor0SModel (𝕜 := 𝕜) (E := E) s) n
       (tensor0SModelInChart (𝕜 := 𝕜) (E := E) (H := H)
@@ -641,7 +641,7 @@ theorem tensor0SModelInChart_contMDiffWithinAt (s : ℕ) (x₀ : M)
 noncomputable def mcovariantDerivTensor0SWithin (s : ℕ)
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
     (ΓX : E → E →L[𝕜] E)
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) s)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) s)
     (u : Set M) (x₀ : M) : Tensor0SSpace s I x₀ := by
   let X' : E → E := vectorFieldModelInChart (I := I) (n := n) x₀ X
   let α' : E → Tensor0SModel (𝕜 := 𝕜) (E := E) s :=
@@ -661,7 +661,7 @@ theorem mcovariantDeriv_tensor0SWithin_one_apply_basis
     (basis : Module.Basis Idx 𝕜 E)
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
     (ΓX : E → E →L[𝕜] E)
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) 1)
     (u : Set M) (x₀ : M) (j : Idx) :
     (tensor0SModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -697,7 +697,7 @@ theorem mcovariantDeriv_tensor0SWithin_two_apply_basis
     (basis : Module.Basis Idx 𝕜 E)
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
     (ΓX : E → E →L[𝕜] E)
-    (A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) 2)
     (u : Set M) (x₀ : M) (j l : Idx) :
     (tensor0SModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -737,7 +737,7 @@ theorem mcovariantDeriv_tensor0SWithin_apply_basis_slots
     (basis : Module.Basis Idx 𝕜 E)
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
     (ΓX : E → E →L[𝕜] E)
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s)
     (u : Set M) (x₀ : M) (slots : Fin s → Idx) :
     (tensor0SModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -771,14 +771,14 @@ theorem mcovariantDeriv_tensor0SWithin_apply_basis_slots
 noncomputable def mcovariantDerivTensor0S (s : ℕ)
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
     (ΓX : E → E →L[𝕜] E)
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) s)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) s)
     (x₀ : M) : Tensor0SSpace s I x₀ :=
   mcovariantDerivTensor0SWithin (n := n) s X ΓX α univ x₀
 
 noncomputable def mcovariantDerivTensorRSWithin (r s : ℕ)
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
     (ΓX : E → E →L[𝕜] E)
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s)
     (u : Set M) (x₀ : M) : TensorRSSpace r s I x₀ := by
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
   let X' : E → E := vectorFieldModelInChart (I := I) (n := n) x₀ X
@@ -797,7 +797,7 @@ noncomputable def mcovariantDerivTensorRSWithin (r s : ℕ)
 noncomputable def mcovariantDerivTensorRS (r s : ℕ)
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
     (ΓX : E → E →L[𝕜] E)
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s)
     (x₀ : M) : TensorRSSpace r s I x₀ :=
   mcovariantDerivTensorRSWithin (n := n) r s X ΓX T univ x₀
 
@@ -808,7 +808,7 @@ variable [IsManifold I 2 M]
 noncomputable def mcovariantDerivTensor0SWithinFromConnection (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) s)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) s)
     (u : Set M) (x₀ : M) : Tensor0SSpace s I x₀ :=
   mcovariantDerivTensor0SWithin (n := n) s X
     (connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀) α u x₀
@@ -816,14 +816,14 @@ noncomputable def mcovariantDerivTensor0SWithinFromConnection (s : ℕ)
 noncomputable def mcovariantDerivTensor0SFromConnection (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) s)
+    (α : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) s)
     (x₀ : M) : Tensor0SSpace s I x₀ :=
   mcovariantDerivTensor0SWithinFromConnection (n := n) s cov X α univ x₀
 
 noncomputable def mcovariantDerivTensorRSWithinFromConnection (r s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s)
     (u : Set M) (x₀ : M) : TensorRSSpace r s I x₀ :=
   mcovariantDerivTensorRSWithin (n := n) r s X
     (connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀) T u x₀
@@ -831,7 +831,7 @@ noncomputable def mcovariantDerivTensorRSWithinFromConnection (r s : ℕ)
 noncomputable def mcovariantDerivTensorRSFromConnection (r s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r s)
     (x₀ : M) : TensorRSSpace r s I x₀ :=
   mcovariantDerivTensorRSWithinFromConnection (n := n) r s cov X T univ x₀
 
@@ -841,15 +841,14 @@ end SmoothVectorFieldRSNabla
 
 end
 
-end TensorLieDeriv
+end
 
-namespace Tensor0SBundle
+
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter Function
-    DifferentialGeometry.TensorLieDeriv
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -865,20 +864,20 @@ variable [IsManifold I (n + 1) M]
 noncomputable def nabla0SFun (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s)
-    (x : M) : Tensor0SSpace s I x :=
-  TensorLieDeriv.mcovariantDerivTensor0SFromConnection
+    (x : M) : TensorField.Tensor0SSpace s I x :=
+  TensorNabla.mcovariantDerivTensor0SFromConnection
     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     (n := n) s cov X α x
 
 noncomputable def nablaRSFun (r s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) r s)
-    (x : M) : TensorRSSpace r s I x :=
-  TensorLieDeriv.mcovariantDerivTensorRSFromConnection
+    (x : M) : TensorField.TensorRSSpace r s I x :=
+  TensorNabla.mcovariantDerivTensorRSFromConnection
     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     (n := n) r s cov X T x
 
@@ -886,11 +885,11 @@ omit [IsManifold I n M] [IsManifold I (n + 1) M] in
 @[simp] theorem nabla0SFun_apply (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s)
     (x : M) :
     nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s cov X α x =
-      TensorLieDeriv.mcovariantDerivTensor0SFromConnection
+      TensorNabla.mcovariantDerivTensor0SFromConnection
         (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         (n := n) s cov X α x := rfl
 
@@ -899,7 +898,7 @@ omit [IsManifold I n M] [IsManifold I (n + 1) M] in
 theorem nabla0SFun_congr (s : ℕ)
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s) (x : M)
     (hDC : ∀ σ : (y : M) → TangentSpace I y,
       MDifferentiableAt I (I.prod 𝓘(𝕜, E)) (T% σ) x → D σ x = C σ x) :
@@ -924,67 +923,67 @@ omit [IsManifold I n M] [IsManifold I (n + 1) M] in
 @[simp] theorem nablaRSFun_apply (r s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) r s)
     (x : M) :
     nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s cov X T x =
-      TensorLieDeriv.mcovariantDerivTensorRSFromConnection
+      TensorNabla.mcovariantDerivTensorRSFromConnection
         (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         (n := n) r s cov X T x := rfl
 
 abbrev Nabla0SRegular (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s) : Prop :=
-  letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
-  ContMDiff I (I.prod 𝓘(𝕜, Tensor0SModel s 𝕜 E)) n
+  letI := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
+  ContMDiff I (I.prod 𝓘(𝕜, TensorField.Tensor0SModel s 𝕜 E)) n
     (fun x : M =>
       (⟨x, nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         s cov X α x⟩ :
-        TotalSpace (Tensor0SModel s 𝕜 E) (fun x : M => Tensor0SSpace s I x)))
+        TotalSpace (TensorField.Tensor0SModel s 𝕜 E) (fun x : M => TensorField.Tensor0SSpace s I x)))
 
 abbrev NablaRSRegular (r s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) r s) : Prop :=
-  letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
-  ContMDiff I (I.prod 𝓘(𝕜, TensorRSModel r s 𝕜 E)) n
+  letI := TensorField.tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
+  ContMDiff I (I.prod 𝓘(𝕜, TensorField.TensorRSModel r s 𝕜 E)) n
     (fun x : M =>
       (⟨x, nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         r s cov X T x⟩ :
-        TotalSpace (TensorRSModel r s 𝕜 E) (fun x : M => TensorRSSpace r s I x)))
+        TotalSpace (TensorField.TensorRSModel r s 𝕜 E) (fun x : M => TensorField.TensorRSSpace r s I x)))
 
 noncomputable def nabla0S (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s)
     (hreg : Nabla0SRegular (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       s cov X α) :
-    Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s :=
-  letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
+  letI := TensorField.tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
   ⟨nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s cov X α, hreg⟩
 
 noncomputable def nablaRS (r s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) r s)
     (hreg : NablaRSRegular (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       r s cov X T) :
-    TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) r s :=
-  letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
+  letI := TensorField.tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
   ⟨nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s cov X T, hreg⟩
 
 omit [IsManifold I n M] [IsManifold I (n + 1) M] in
 @[simp] theorem nabla0S_apply (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s)
     (hreg : Nabla0SRegular (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       s cov X α)
@@ -996,7 +995,7 @@ omit [IsManifold I n M] [IsManifold I (n + 1) M] in
 @[simp] theorem nablaRS_apply (r s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) r s)
     (hreg : NablaRSRegular (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       r s cov X T)
@@ -1006,5 +1005,5 @@ omit [IsManifold I n M] [IsManifold I (n + 1) M] in
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla

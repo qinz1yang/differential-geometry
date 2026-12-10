@@ -13,8 +13,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 open DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -27,7 +26,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped BigOperators _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -676,19 +675,19 @@ theorem pinchInitial_pos
 
 noncomputable def initialMetricRicciDataOfSolution
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     MetricRicciData (I := I) (M := M)
       (fun t : Real => S.metric t)
       (twoTensorSecToFamily (I := I) (M := M) S.ricci) where
   K := metricCurvatureSections (I := I) (M := M) (S.metric 0)
   ricci_eq := by
     intro x v w
-    simp [twoTensorSecToFamily, SolutionFamily.ricci,
+    simp [twoTensorSecToFamily, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
       metricCurvatureSections, DifferentialGeometry.Geometry.Curvature.metricCurvatureSections]
 
 theorem initialMetricRicciDataOfSolution_positive
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hpos : RicciPosInitial (I := I) (M := M)
       (twoTensorSecToFamily (I := I) (M := M) S.ricci)) :
     MetricRicciPos (I := I) (M := M)
@@ -699,9 +698,9 @@ theorem initialMetricRicciDataOfSolution_positive
   exact h
 
 theorem initial_scalar_curvature_continuous_of_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (h0 : (0 : Real) ∈ D.carrier) :
     Continuous (fun x : M => S.scalar 0 x) := by
@@ -722,28 +721,28 @@ def PinchPres
 
 noncomputable def ricciDerivsWeakMaximumPrinciple
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
-    CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    TensorNabla.Iterated.CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (S.connection t) (S.ricci t) :=
-  CanonicalSpatialDerivs0S.ofSmoothConnection
+  TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
     (E := E) (H := H) (I := I) (M := M)
     (S.connection t) (S.connection_contMDiffLocally t) (S.ricci t)
 
 noncomputable def ricciNablaWeakMaximumPrinciple
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     TensorNabla1SecFamily (I := I) (M := M) :=
   fun t => (ricciDerivsWeakMaximumPrinciple (I := I) S t).nablaA
 
 noncomputable def ricciNabla2WeakMaximumPrinciple
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     TensorNabla2SecFamily (I := I) (M := M) :=
   fun t => (ricciDerivsWeakMaximumPrinciple (I := I) S t).nabla2A
 
 theorem ricciSpatialWeakMaximumPrinciple
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     TensorSpatialDerivs (I := I) (M := M)
       (fun t : Real => S.connection t) S.ricci
       (ricciNablaWeakMaximumPrinciple (I := I) S) (ricciNabla2WeakMaximumPrinciple (I := I) S) := by
@@ -757,7 +756,7 @@ theorem ricciSpatialWeakMaximumPrinciple
 
 noncomputable def pinchSec
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta : Real) :
     TwoTensorSecFamily (I := I) (M := M) :=
   fun t =>
     letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
@@ -768,24 +767,24 @@ noncomputable def pinchSec
       have hR :
           ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
             (fun x : M => S.scalar t x) := by
-        simpa [SolutionFamily.scalar] using
+        simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
           metricScalar_smooth (I := I) (M := M) (S.metric t)
       have hmul : ((fun _ : M => delta) * fun x : M => S.scalar t x) =
           fun x : M => delta * S.scalar t x := by
         rfl
       rw [← hmul]
       exact contMDiff_const.mul hR
-    let Ric : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    let Ric : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2 := S.ricci t
     Ric + (-1 : Real) •
-      tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+      Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
         (fun x : M => delta * S.scalar t x) hscalar
-        (metricTensorField (I := I) (S.metric t))
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t))
 
 noncomputable def pinchLipSec
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     TwoTensorSecFamily (I := I) (M := M) :=
   fun t =>
     letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
@@ -793,27 +792,27 @@ noncomputable def pinchLipSec
     let hscalar :
         ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
           (fun x : M => S.scalar t x) := by
-      simpa [SolutionFamily.scalar] using
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
         metricScalar_smooth (I := I) (M := M) (S.metric t)
     (3 : Real) • S.ricci t + (-1 : Real) •
-      tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+      Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
         (fun x : M => S.scalar t x) hscalar
-        (metricTensorField (I := I) (S.metric t))
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t))
 
 @[simp]
 theorem pinchLipSec_apply
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v w : TangentSpace I x) :
     (pinchLipSec (I := I) S t x) (vec2 (I := I) v w) =
       3 * S.ricciAt t x (vec2 (I := I) v w) -
         S.scalar t x * (S.metric t).inner x v w := by
-  simp only [pinchLipSec, tensor0SField_smulByFun_apply,
+  simp only [pinchLipSec, Coordinates.tensor0SField_smulByFun_apply,
     ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_smul,
     Pi.smul_apply, add_apply,
     Tensor0SSpace.smul_apply, smul_eq_mul]
-  rw [metricTensorField_apply]
+  rw [MetricCompatibility.Tensor.metricTensorField_apply]
   have h0 : vec2 (I := I) v w 0 = v := by
     unfold DifferentialGeometry.Geometry.Curvature.vec2
     simp
@@ -821,30 +820,30 @@ theorem pinchLipSec_apply
     unfold DifferentialGeometry.Geometry.Curvature.vec2
     norm_num
   rw [h0, h1]
-  simp [SolutionFamily.ricciAt]
+  simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
   ring
 
 @[simp]
 theorem pinchSec_eq
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta : Real) :
     twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta) =
       pinchTensor (I := I) (M := M) (fun t : Real => S.metric t)
         (twoTensorSecToFamily (I := I) (M := M) S.ricci) S.scalar delta := by
   funext t x v w
   simp only [pinchSec, pinchTensor, twoTensorSecToFamily,
     ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_smul,
-    Pi.smul_apply, tensor0SField_smulByFun_apply,
+    Pi.smul_apply, Coordinates.tensor0SField_smulByFun_apply,
     add_apply, Tensor0SSpace.smul_apply,
     smul_eq_mul]
   change
     ((S.ricci t) x) (vec2 (I := I) v w) +
         (-1 : Real) * (delta * S.scalar t x *
-          (metricTensorField (I := I) (S.metric t) x)
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x)
             (vec2 (I := I) v w)) =
       ((S.ricci t) x) (vec2 (I := I) v w) -
         delta * S.scalar t x * (S.metric t).inner x v w
-  rw [metricTensorField_apply]
+  rw [MetricCompatibility.Tensor.metricTensorField_apply]
   have h0 : vec2 (I := I) v w 0 = v := by
     unfold DifferentialGeometry.Geometry.Curvature.vec2
     simp
@@ -856,20 +855,20 @@ theorem pinchSec_eq
 
 theorem pinchSec_at_trace
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (delta t : Real) (x : M) :
     (pinchSec (I := I) S delta) t x =
       S.ricci t x -
         (delta *
           metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x)) •
-          metricTensorField (I := I) (S.metric t) x := by
+          MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x := by
   have hscalar :
       S.scalar t x =
         metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x) := by
-    simp [SolutionFamily.scalar_apply, SolutionFamily.ricci, SolutionFamily.ricciAt, SolutionFamily.ricciAt]
+    simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
   apply ContinuousMultilinearMap.ext
   intro slots
-  simp only [pinchSec, tensor0SField_smulByFun_apply,
+  simp only [pinchSec, Coordinates.tensor0SField_smulByFun_apply,
     ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_smul,
     Pi.smul_apply]
   rw [hscalar]
@@ -877,17 +876,17 @@ theorem pinchSec_at_trace
 
 theorem ricciSec_symm
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (U : Set Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (U : Set Real) :
     TwoTensorFamilySymmetricOn (I := I) (M := M)
       (twoTensorSecToFamily (I := I) (M := M) S.ricci) U := by
   intro t _ht x v w
-  simpa [twoTensorSecToFamily, SolutionFamily.ricci,
-    SolutionFamily.ricciAt, SolutionFamily.ricciAt] using
+  simpa [twoTensorSecToFamily, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using
     S.ricciAt_symm t x v w
 
 theorem pinchSec_symm
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta : Real) (U : Set Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta : Real) (U : Set Real) :
     TwoTensorFamilySymmetricOn (I := I) (M := M)
       (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta)) U := by
   intro t _ht x v w
@@ -895,14 +894,14 @@ theorem pinchSec_symm
   simp only [pinchTensor]
   have hRic := S.ricciAt_symm t x v w
   have hg := (S.metric t).symm x v w
-  simpa [twoTensorSecToFamily, SolutionFamily.ricci,
-    SolutionFamily.ricciAt, SolutionFamily.ricciAt, hg] using congrArg
+  simpa [twoTensorSecToFamily, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, hg] using congrArg
       (fun z => z - delta * S.scalar t x * (S.metric t).inner x w v)
       hRic
 
 theorem shiftNRaw_pinch
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta t : Real)
     (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
     (shiftNRaw (I := I) (M := M) delta t g
@@ -953,7 +952,7 @@ theorem shiftNRaw_pinch
 
 theorem shiftNRaw_barrier
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (G : Real -> SmoothRiemannianMetric I M)
     (delta epsilon d t0 t : Real) (x : M)
     (v w : TangentSpace I x) :
@@ -965,7 +964,7 @@ theorem shiftNRaw_barrier
       shiftNAt (I := I) (M := M) delta t (G t) x
         (((pinchSec (I := I) S delta) t x) +
           (epsilon * (d + t - t0)) •
-            metricTensorField (I := I) (G t) x)
+            MetricCompatibility.Tensor.metricTensorField (I := I) (G t) x)
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) := by
   let Araw : RawTwoTensorField (I := I) (M := M) :=
     tensorBarrierFamily (I := I) (M := M) G
@@ -1041,7 +1040,7 @@ theorem shiftNRaw_barrier
 
 theorem shiftNRaw_barrier_diff
     [SigmaCompactSpace M] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {delta epsilon d t0 t : Real} {x : M}
     (hdelta : delta < (1 : Real) / 3)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
@@ -1076,7 +1075,7 @@ theorem shiftNRaw_barrier_diff
           metricTracePair0SAt (I := I) (S.metric t)
               (shiftRic3At (I := I) (M := M) delta (S.metric t)
                 ((pinchSec (I := I) S delta) t x)) •
-            metricTensorField (I := I) (S.metric t) x)
+            MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x)
         (vec2 (I := I) v v) =
         (pinchLipSec (I := I) S t x) (vec2 (I := I) v v) := by
     have tensor_zero
@@ -1102,12 +1101,12 @@ theorem shiftNRaw_barrier_diff
                 ((pinchSec (I := I) S delta) t x)) =
             S.scalar t x := by
         rw [hshift]
-        simp [SolutionFamily.scalar_apply, SolutionFamily.ricci, SolutionFamily.ricciAt, SolutionFamily.ricciAt]
+        simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
       rw [hshift]
       rw [pinchLipSec_apply]
       simp only [Tensor0SSpace.sub_apply,
         Tensor0SSpace.smul_apply, smul_eq_mul]
-      rw [metricTensorField_apply]
+      rw [MetricCompatibility.Tensor.metricTensorField_apply]
       have h0 : vec2 (I := I) v v 0 = v := by
         unfold DifferentialGeometry.Geometry.Curvature.vec2
         simp
@@ -1118,9 +1117,9 @@ theorem shiftNRaw_barrier_diff
       have hscalar :
           S.scalar t x =
             metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x) := by
-        simp [SolutionFamily.scalar_apply, SolutionFamily.ricci, SolutionFamily.ricciAt, SolutionFamily.ricciAt]
+        simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
       rw [hscalar]
-      simp [SolutionFamily.ricciAt]
+      simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
   rw [hcoeff] at hdiff
   simpa [c] using hdiff
 
@@ -1129,12 +1128,12 @@ private theorem ricciEnd_repr_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (Ric : Tensor02At (I := I) (M := M) x)
     (i k : Idx) :
     basis.repr (DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis i)) k =
       ∑ a : Idx, gInv k a * Ric (vec2 (I := I) (basis i) (basis a)) := by
-  rw [basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv]
   simp [DifferentialGeometry.Geometry.Curvature.ricciEnd_inner]
 
 private theorem ricciQuadAt_comp_basis
@@ -1142,7 +1141,7 @@ private theorem ricciQuadAt_comp_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (Ric : Tensor02At (I := I) (M := M) x)
     (i j : Idx) :
     ricciQuadAt (I := I) (M := M) g Ric
@@ -1173,7 +1172,7 @@ private theorem ricciQuadAt_comp_basis
           (fun _ : Fin 1 => basis j) by
     funext q
     fin_cases q <;> rfl]
-  rw [← Tensor0SBundle.tensor0S_curry_apply_cons
+  rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons
     (I := I) (M := M) (s := 1) Ric
       (∑ k : Idx,
         basis.repr (DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis i)) k
@@ -1189,7 +1188,7 @@ private theorem ricciQuadAt_comp_basis
         (fun _ : Fin 1 => basis j) =
       DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt (I := I) basis gInv Ric i j
   rw [map_sum]
-  simp [Tensor0SBundle.tensor0S_curry_apply_cons,
+  simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons,
     finCons1_eq_vec2,
     ricciEnd_repr_basis (I := I) (M := M) basis gInv hinv Ric,
     DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt,
@@ -1200,7 +1199,7 @@ private theorem rm04ContrAt_comp_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (Ric : Tensor02At (I := I) (M := M) x)
     (i j : Idx) :
@@ -1209,9 +1208,9 @@ private theorem rm04ContrAt_comp_basis
       DifferentialGeometry.Geometry.Curvature.rm04RicciContractionAt (I := I) basis Rm04 gInv Ric i
         j := by
   have hInv : ∀ a b : Idx, gInv a b = gInv b a :=
-    Tensor0SBundle.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv
   rw [rm04RicciContrAt_apply]
-  rw [inner0S_two_eq_coord (I := I) g x basis gInv hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_two_eq_coord (I := I) g x basis gInv hinv]
   unfold DifferentialGeometry.Geometry.Curvature.rm04RicciContractionAt
     DifferentialGeometry.Geometry.Curvature.raised02CompAt
   change
@@ -1413,7 +1412,7 @@ private theorem actualRm04Contr_eq_canonical
 @[simp]
 theorem pinchSec_quad
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta t : Real)
     (x : M) (v : TangentSpace I x) :
     (pinchSec (I := I) S delta t x) (vec2 (I := I) v v) =
       S.ricci t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) -
@@ -1425,7 +1424,7 @@ theorem pinchSec_quad
 
 theorem pinchSec_quad_deriv
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) {K : Set Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {K : Set Real}
     {delta t ricDt scalarDt metricDt : Real}
     {x : M} {v : TangentSpace I x}
     (hRic :
@@ -1473,54 +1472,54 @@ theorem pinchSec_quad_deriv
   · simp [twoTensorSecToFamily, mul_assoc]
 
 theorem ricciQuadDeriv_coord
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (v : TangentSpace I x) :
     HasDerivWithinAt
       (fun s : Real => S.ricci s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v))
-      (∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v
+      (∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v
               *
               ricciEvolutionRHSInFrame
                 (I := I) S S.rm04 (coordInv (I := I) S x)
-                (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x)
+                (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x)
                 (coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x))
                 (t : Real) x i j)
       D.carrier (t : Real) := by
   classical
-  let b := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let frame := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x
-  let rhs : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+  let b := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let frame := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x
+  let rhs : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun i j =>
       ricciEvolutionRHSInFrame
         (I := I) S S.rm04 (coordInv (I := I) S x)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x)
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x)
         (coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x))
         (t : Real) x i j
   have hsum_eval : ∀ s : Real,
       S.ricci s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) =
-        ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
             b.coord i v * b.coord j v *
               ricciCompInFrame (I := I) S frame s x i j := by
     intro s
     have h :=
-      DifferentialGeometry.Tensor.Coordinates.tensor0S_two_eval_coordFrame_sum (I := I)
+      DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_two_eval_coordFrame_sum (I := I)
         (M := M) (x₀ := x) (Ax := S.ricci s x) v v
     rw [vec2_self_eq_const (I := I) (M := M) v]
-    have hvec (i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
+    have hvec (i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
         (fun q : Fin 2 => if q = 0 then
-          DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x else
-          DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x) =
+          DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x else
+          DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j x) =
           DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x) := by
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j x) := by
       rfl
     simp_rw [hvec] at h
     have hself : (fun q : Fin 2 => if q = 0 then v else v) = fun _ : Fin 2 => v := by
@@ -1530,35 +1529,35 @@ theorem ricciQuadDeriv_coord
       · rw [ite_eq_right hq]
     rw [hself] at h
     simpa only [b, frame, ricciCompInFrame,
-      SolutionFamily.ricci_apply, SolutionFamily.ricciAt] using h
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using h
   have hsum_deriv :
       HasDerivWithinAt
         (fun s : Real =>
-          ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-            ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+            ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
               b.coord i v * b.coord j v *
                 ricciCompInFrame (I := I) S frame s x i j)
-        (∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        (∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
             b.coord i v * b.coord j v * rhs i j)
         D.carrier (t : Real) := by
     simpa [rhs, b, frame, mul_assoc] using
       (HasDerivWithinAt.fun_sum
         (u := (Finset.univ :
-          Finset (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)))
+          Finset (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E)))
         (A := fun i s =>
-          ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
             b.coord i v * b.coord j v *
               ricciCompInFrame (I := I) S frame s x i j)
         (A' := fun i =>
-          ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
             b.coord i v * b.coord j v * rhs i j)
         (s := D.carrier) (x := (t : Real))
         (fun i _hi => by
           simpa [rhs, b, frame, mul_assoc] using
             (HasDerivWithinAt.fun_sum
               (u := (Finset.univ :
-                Finset (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)))
+                Finset (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E)))
               (A := fun j s =>
                 b.coord i v * b.coord j v *
                   ricciCompInFrame (I := I) S frame s x i j)
@@ -1574,33 +1573,33 @@ theorem ricciQuadDeriv_coord
   · exact hsum_eval (t : Real)
 
 theorem pinchQuadDeriv_coord
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {delta : Real}
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (v : TangentSpace I x) :
     HasDerivWithinAt
       (fun s : Real =>
         twoTensorSecToFamily (I := I) (M := M)
           (pinchSec (I := I) S delta) s x v v)
-      ((∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v
+      ((∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v
               *
-              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j
+              (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j
                 v *
                 ricciEvolutionRHSInFrame
                   (I := I) S S.rm04 (coordInv (I := I) S x)
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x)
+                  (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x)
                   (coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x))
                   (t : Real) x i j) -
         delta *
-          ((DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S)
+          ((DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
             (t : Real)
                 (S.scalar (t : Real)) x +
-              2 * normSq0S (I := I) (S.metric (t : Real)) x 2
+              2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric (t : Real)) x 2
                 (S.ricci (t : Real) x)) *
               (S.metric (t : Real)).inner x v v +
             S.scalar (t : Real) x *
@@ -1610,12 +1609,12 @@ theorem pinchQuadDeriv_coord
   have hRic := ricciQuadDeriv_coord (I := I) (M := M) S hS t x v
   have hScalar :
       HasDerivWithinAt (fun s : Real => S.scalar s x)
-        (DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) (t : Real)
+        (DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (t : Real)
             (S.scalar (t : Real)) x +
-          2 * normSq0S (I := I) (S.metric (t : Real)) x 2
+          2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric (t : Real)) x 2
             (S.ricci (t : Real) x))
         D.carrier (t : Real) := by
-    exact hS.scalarEvolution (flowG (I := I) S)
+    exact hS.scalarEvolution (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
       (by intro τ; rfl) (by intro τ; rfl) t x
   have hMetric :
       HasDerivWithinAt
@@ -1629,12 +1628,12 @@ theorem pinchQuadDeriv_coord
 
 noncomputable def pinchMetricDerivs
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
-    CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    TensorNabla.Iterated.CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (S.connection t)
-      (metricTensorField (I := I) (S.metric t)) := by
-  simpa [SolutionFamily.connection] using
-    metricDerivsZero (I := I)
+      (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)) := by
+  simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using
+    MetricCompatibility.Tensor.metricDerivsZero (I := I)
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.metric t))
       (S.metric t)
@@ -1644,7 +1643,7 @@ noncomputable def pinchMetricDerivs
 @[simp]
 theorem pinchMetric_nabla
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (x : M) (slots : Fin 3 -> TangentSpace I x) :
     (pinchMetricDerivs (I := I) S t).nablaA x slots = 0 := by
   rfl
@@ -1652,18 +1651,18 @@ theorem pinchMetric_nabla
 @[simp]
 theorem pinchMetric_nabla2
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (x : M) (slots : Fin 4 -> TangentSpace I x) :
     (pinchMetricDerivs (I := I) S t).nabla2A x slots = 0 := by
   rfl
 
 theorem pinchRough_smulMetric
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (S.metric t) x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis gInv)
     (f : Real)
     (df : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (hessF : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
@@ -1674,7 +1673,7 @@ theorem pinchRough_smulMetric
       ∀ X Y : TangentSpace I x, ∀ tail : Fin 2 -> TangentSpace I x,
         nabla2fG (metricTraceInput (I := I) X Y tail) =
           hessF (metricTraceInput (I := I) X Y Fin.elim0) *
-              metricTensorField (I := I) (S.metric t) x tail +
+              MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x tail +
             df (fun _ : Fin 1 => X) *
               (pinchMetricDerivs (I := I) S t).nablaA x (Fin.cons Y tail) +
             df (fun _ : Fin 1 => Y) *
@@ -1683,9 +1682,9 @@ theorem pinchRough_smulMetric
               (metricTraceInput (I := I) X Y tail)) :
     roughLap0STensor (I := I) (S.metric t) nabla2fG tail =
       metricTraceFirstTwo0SAt (I := I) (S.metric t) hessF Fin.elim0 *
-        metricTensorField (I := I) (S.metric t) x tail := by
+        MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x tail := by
   exact roughLap_smul_par (I := I) (S.metric t) basis gInv hinv
-    f df hessF (metricTensorField (I := I) (S.metric t) x)
+    f df hessF (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x)
     ((pinchMetricDerivs (I := I) S t).nablaA x)
     ((pinchMetricDerivs (I := I) S t).nabla2A x)
     nabla2fG tail
@@ -1695,25 +1694,25 @@ theorem pinchRough_smulMetric
 
 theorem pinchRough_hessMetric
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (S.metric t) x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis gInv)
     (hessF : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (tail : Fin 2 -> TangentSpace I x) :
     roughLap0STensor (I := I) (S.metric t)
         (Tensor0SSpace.product hessF
-          (metricTensorField (I := I) (S.metric t) x))
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x))
         tail =
       metricTraceFirstTwo0SAt (I := I) (S.metric t) hessF Fin.elim0 *
-        metricTensorField (I := I) (S.metric t) x tail := by
+        MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x tail := by
   refine pinchRough_smulMetric (I := I) S t basis gInv hinv
     (0 : Real)
     (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     hessF
     (Tensor0SSpace.product hessF
-      (metricTensorField (I := I) (S.metric t) x))
+      (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x))
     tail ?_
   intro X Y tail
   rw [Tensor0SSpace.product_apply]
@@ -1727,86 +1726,86 @@ theorem pinchRough_hessMetric
     funext a
     fin_cases a <;> rfl
   rw [hleft, hright]
-  rw [metricTensorField_apply]
+  rw [MetricCompatibility.Tensor.metricTensorField_apply]
   simp
 
 noncomputable def scalarDuSec
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
     OneFormSection (I := I) (M := M) :=
   duSec (I := I) (fun x : M => S.scalar t x)
     (by
-      simpa [SolutionFamily.scalar] using
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
         metricScalar_smooth (I := I) (M := M) (S.metric t))
 
 noncomputable def scalarHessSec
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
     TwoTensorSection (I := I) (M := M) :=
   hessianSec (I := I) (S.connection t) (S.connection_contMDiffLocally t)
     (fun x : M => S.scalar t x)
     (by
-      simpa [SolutionFamily.scalar] using
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
         metricScalar_smooth (I := I) (M := M) (S.metric t))
 
 noncomputable def scalarMetric1Sec
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3 :=
   MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
     (E := TangentSpace I) (n := (∞ : WithTop ℕ∞)) (s := 1) (q := 2)
     (scalarDuSec (I := I) S t)
-    (metricTensorField (I := I) (S.metric t))
+    (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t))
 
 noncomputable def scalarMetric2Sec
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
   MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
     (E := TangentSpace I) (n := (∞ : WithTop ℕ∞)) (s := 2) (q := 2)
     (scalarHessSec (I := I) S t)
-    (metricTensorField (I := I) (S.metric t))
+    (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t))
 
 @[simp]
 theorem scalarMetric1Sec_apply
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
     scalarMetric1Sec (I := I) S t x =
       Tensor0SSpace.product (scalarDuSec (I := I) S t x)
-        (metricTensorField (I := I) (S.metric t) x) := by
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x) := by
   apply tensor0SSpace_ext (I := I) 3 x
   intro v
   change Bundle.continuousMultilinearMap.productFun
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 1 x (scalarDuSec (I := I) S t x))
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x
-        (metricTensorField (I := I) (S.metric t) x)) v = _
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x)) v = _
   rw [Bundle.continuousMultilinearMap.product_fun_apply, Tensor0SSpace.product_apply]
   simp only [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
 
 @[simp]
 theorem scalarMetric2Sec_apply
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
     scalarMetric2Sec (I := I) S t x =
       Tensor0SSpace.product (scalarHessSec (I := I) S t x)
-        (metricTensorField (I := I) (S.metric t) x) := by
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x) := by
   apply tensor0SSpace_ext (I := I) 4 x
   intro v
   change Bundle.continuousMultilinearMap.productFun
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x (scalarHessSec (I := I) S t x))
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x
-        (metricTensorField (I := I) (S.metric t) x)) v = _
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x)) v = _
   rw [Bundle.continuousMultilinearMap.product_fun_apply, Tensor0SSpace.product_apply]
   simp only [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
 
 theorem scalarHessTrace_eq_lap
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
     metricTraceFirstTwo0SAt (I := I) (S.metric t)
         (scalarHessSec (I := I) S t x) Fin.elim0 =
-      DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
         (S.scalar t) x := by
   have hlap :
       ScalarLaplacianRealizesTraceAt (I := I)
@@ -1816,10 +1815,10 @@ theorem scalarHessTrace_eq_lap
     simpa [scalarHessSec] using
       (scalarLap_smooth (I := I) (M := M)
         (cov := S.connection t) (S.connection_contMDiffLocally t)
-        (g := S.metric t) (solution_isMetricCompatible (I := I) S t)
+        (g := S.metric t) (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)
         (f := fun y : M => S.scalar t y)
         (by
-          simpa [SolutionFamily.scalar] using
+          simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
             metricScalar_smooth (I := I) (M := M) (S.metric t))
         (x := x))
   have htrace :=
@@ -1834,21 +1833,21 @@ theorem scalarHessTrace_eq_lap
 
 theorem ricciRoughTrace_coord
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (x : M) (v : TangentSpace I x) :
     metricTraceFirstTwo0SAt (I := I) (S.metric t)
         (ricciNabla2WeakMaximumPrinciple (I := I) S t x)
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) =
-      ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v
+      ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v
               *
               coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x)
                 t x i j := by
   classical
-  let b := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let frame := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x
+  let b := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let frame := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x
   let roughA : Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 x :=
     roughLap0STensor (I := I) (S.metric t)
@@ -1856,34 +1855,34 @@ theorem ricciRoughTrace_coord
   have hnabla : ∀ y a i j,
       ricciNablaWeakMaximumPrinciple (I := I) S t y
           (DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a y)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i y)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j y)) =
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x a y)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i y)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j y)) =
         nablaRicComp (I := I) S
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x) t y a i j := by
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x) t y a i j := by
     intro y a i j
     simp [ricciNablaWeakMaximumPrinciple, ricciDerivsWeakMaximumPrinciple, nablaRicComp,
-      CanonicalSpatialDerivs0S.ofSmoothConnection]
+      TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection]
   have hnab2 :=
     coordNab2Can (I := I) S t x
       (ricciNablaWeakMaximumPrinciple (I := I) S t)
       (ricciNabla2WeakMaximumPrinciple (I := I) S t)
       (by
-        simpa [SolutionFamily.family, ricciNablaWeakMaximumPrinciple, ricciNabla2WeakMaximumPrinciple] using
+        simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, ricciNablaWeakMaximumPrinciple, ricciNabla2WeakMaximumPrinciple] using
           (ricciSpatialWeakMaximumPrinciple (I := I) S).second t)
       hnabla
   have hcomp :
-      ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         roughA
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x)) =
           coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x)
             t x i j := by
     intro i j
-    simpa [roughA, frame, SolutionFamily.family] using
+    simpa [roughA, frame, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
       rough_laplacian_ricci_component_of_coordinate_realization (I := I) S t x
         (ricciNabla2WeakMaximumPrinciple (I := I) S t) hnab2 i j
   have hcomp_if :
-      ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         roughA
             (fun q : Fin 2 => if q = 0 then frame i x else frame j x) =
           coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x)
@@ -1893,35 +1892,35 @@ theorem ricciRoughTrace_coord
       DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x) by rfl]
     exact hcomp i j
   have hsum :=
-    DifferentialGeometry.Tensor.Coordinates.tensor0S_two_eval_coordFrame_sum (I := I)
+    DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_two_eval_coordFrame_sum (I := I)
       (M := M) (x₀ := x) (Ax := roughA) v v
   rw [← roughLap0STensor_apply (I := I) (S.metric t)
       (ricciNabla2WeakMaximumPrinciple (I := I) S t x) (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)]
   rw [vec2_self_eq_const (I := I) (M := M) v]
   change roughA (fun _ : Fin 2 => v) =
-    ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-      ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+    ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         b.coord i v * b.coord j v *
           coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x) t x i j
   simpa [b, frame, hcomp_if] using hsum
 
 theorem ricciRoughPair
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (x : M) (v w : TangentSpace I x) :
     metricTraceFirstTwo0SAt (I := I) (S.metric t)
         (ricciNabla2WeakMaximumPrinciple (I := I) S t x)
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) =
-      ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j w
+      ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j w
               *
               coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x)
                 t x i j := by
   classical
-  let b := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let frame := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x
+  let b := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let frame := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x
   let roughA : Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 x :=
     roughLap0STensor (I := I) (S.metric t)
@@ -1929,34 +1928,34 @@ theorem ricciRoughPair
   have hnabla : ∀ y a i j,
       ricciNablaWeakMaximumPrinciple (I := I) S t y
           (DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a y)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i y)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j y)) =
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x a y)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i y)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j y)) =
         nablaRicComp (I := I) S
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x) t y a i j := by
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x) t y a i j := by
     intro y a i j
     simp [ricciNablaWeakMaximumPrinciple, ricciDerivsWeakMaximumPrinciple, nablaRicComp,
-      CanonicalSpatialDerivs0S.ofSmoothConnection]
+      TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection]
   have hnab2 :=
     coordNab2Can (I := I) S t x
       (ricciNablaWeakMaximumPrinciple (I := I) S t)
       (ricciNabla2WeakMaximumPrinciple (I := I) S t)
       (by
-        simpa [SolutionFamily.family, ricciNablaWeakMaximumPrinciple, ricciNabla2WeakMaximumPrinciple] using
+        simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, ricciNablaWeakMaximumPrinciple, ricciNabla2WeakMaximumPrinciple] using
           (ricciSpatialWeakMaximumPrinciple (I := I) S).second t)
       hnabla
   have hcomp :
-      ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         roughA
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x)) =
           coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x)
             t x i j := by
     intro i j
-    simpa [roughA, frame, SolutionFamily.family] using
+    simpa [roughA, frame, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
       rough_laplacian_ricci_component_of_coordinate_realization (I := I) S t x
         (ricciNabla2WeakMaximumPrinciple (I := I) S t) hnab2 i j
   have hcomp_if :
-      ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         roughA
             (fun q : Fin 2 => if q = 0 then frame i x else frame j x) =
           coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x)
@@ -1966,7 +1965,7 @@ theorem ricciRoughPair
       DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x) by rfl]
     exact hcomp i j
   have hsum :=
-    DifferentialGeometry.Tensor.Coordinates.tensor0S_two_eval_coordFrame_sum (I := I)
+    DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_two_eval_coordFrame_sum (I := I)
       (M := M) (x₀ := x) (Ax := roughA) v w
   rw [← roughLap0STensor_apply (I := I) (S.metric t)
       (ricciNabla2WeakMaximumPrinciple (I := I) S t x)
@@ -1976,11 +1975,11 @@ theorem ricciRoughPair
 
 theorem scalarMetric_trace
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (S.metric t) x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis gInv)
     (v : TangentSpace I x) :
     metricTraceFirstTwo0SAt (I := I) (S.metric t)
         (scalarMetric2Sec (I := I) S t x)
@@ -1992,7 +1991,7 @@ theorem scalarMetric_trace
     (scalarHessSec (I := I) S t x) (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)
   rw [roughLap0STensor_apply] at h
   rw [scalarMetric2Sec_apply]
-  simpa [metricTensorField_apply,
+  simpa [MetricCompatibility.Tensor.metricTensorField_apply,
     DifferentialGeometry.Geometry.Curvature.vec2, DifferentialGeometry.Geometry.Curvature.vec2]
       using h
 
@@ -2001,7 +2000,7 @@ private theorem trace_sub_smul
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     {s : ℕ}
     (A B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + 2) x)
@@ -2027,18 +2026,18 @@ private theorem trace_sub_smul
 
 def pinchNab2Model
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta t : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta t : Real) (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
   ricciNabla2WeakMaximumPrinciple (I := I) S t x -
     delta • scalarMetric2Sec (I := I) S t x
 
 theorem pinchNab2Model_trace
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta t : Real)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (S.metric t) x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis gInv)
     (v : TangentSpace I x) :
     metricTraceFirstTwo0SAt (I := I) (S.metric t)
         (pinchNab2Model (I := I) S delta t x)
@@ -2059,29 +2058,29 @@ theorem pinchNab2Model_trace
 
 theorem scalarHessSec_realizes
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       1 (S.connection t) (scalarDuSec (I := I) S t)
       (scalarHessSec (I := I) S t) := by
   unfold scalarHessSec hessianSec
-  exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  exact TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.connection t) (scalarDuSec (I := I) S t)
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       1 (S.connection t) (S.connection_contMDiffLocally t)
       (scalarDuSec (I := I) S t))
 
 theorem scalarMetric1Sec_realizes
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       2 (S.connection t)
-      (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+      (Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
         (fun x : M => S.scalar t x)
         (by
-          simpa [SolutionFamily.scalar] using
+          simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
             metricScalar_smooth (I := I) (M := M) (S.metric t))
-        (metricTensorField (I := I) (S.metric t)))
+        (MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)))
       (scalarMetric1Sec (I := I) S t) := by
   intro X x slots
   classical
@@ -2097,15 +2096,15 @@ theorem scalarMetric1Sec_realizes
       (ContMDiffSection.exists_eq_at
         (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
         x (slots a)).choose_spec
-  let metricSec : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let metricSec : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
-    metricTensorField (I := I) (S.metric t)
+    MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)
   let f : M -> Real := fun y : M => S.scalar t y
   let mfun : M -> Real := fun y : M => metricSec y (fun a : Fin 2 => V a y)
   have hf : MDifferentiableAt I 𝓘(Real, Real) f x :=
     (metricScalar_smooth (I := I) (M := M) (S.metric t)).contMDiffAt.mdifferentiableAt (by simp)
   have hm : MDifferentiableAt I 𝓘(Real, Real) mfun x := by
-    exact (tensor0SField_eval_smooth_slots_contMDiffAt
+    exact (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       metricSec V x).mdifferentiableAt (by simp)
   have hprod :
@@ -2114,23 +2113,23 @@ theorem scalarMetric1Sec_realizes
           mvfderiv (I := I) f x (X x) * mfun x := by
     exact Geometry.Operator.mvfderiv_mul (I := I) (f := f) (h := mfun) (X x) hf hm
   have hmetricReal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 (S.connection t) metricSec
-        (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (0 : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (n := (∞ : WithTop ℕ∞)) 3) := by
-    simpa [metricSec, SolutionFamily.connection] using
-      zero_realizes_metric (I := I) (S.connection t) (S.metric t)
-        (solution_isMetricCompatible (I := I) S t)
+    simpa [metricSec, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using
+      MetricCompatibility.Tensor.zero_realizes_metric (I := I) (S.connection t) (S.metric t)
+        (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)
   have hmetricEval :=
-    TotalNabla0SRealizes.eval_smooth_slots (I := I) hmetricReal X V x
+    TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots (I := I) hmetricReal X V x
   have hnabla :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (S.connection t) X V
-      (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+      (Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
         f
         (by
-          simpa [f, SolutionFamily.scalar] using
+          simpa [f, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
             metricScalar_smooth (I := I) (M := M) (S.metric t))
         metricSec) x
   have hdu :
@@ -2166,18 +2165,18 @@ theorem scalarMetric1Sec_realizes
             fin_cases a <;> rfl
           rw [hleft, hright, hdu]
       _ =
-          nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 (S.connection t) X
-            (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+            (Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
               (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
               f
               (by
-                simpa [f, SolutionFamily.scalar] using
+                simpa [f, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
                   metricScalar_smooth (I := I) (M := M) (S.metric t))
               metricSec) x slots := by
           rw [← hslots]
           rw [hnabla]
-          simp only [tensor0SField_smulByFun_apply,
+          simp only [Coordinates.tensor0SField_smulByFun_apply,
             Tensor0SSpace.smul_apply, smul_eq_mul]
           rw [hprod]
           have hsum :
@@ -2209,8 +2208,8 @@ theorem scalarMetric1Sec_realizes
 
 theorem scalarMetric2Sec_realizes
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       3 (S.connection t) (scalarMetric1Sec (I := I) S t)
       (scalarMetric2Sec (I := I) S t) := by
   intro X x slots
@@ -2227,15 +2226,15 @@ theorem scalarMetric2Sec_realizes
       (ContMDiffSection.exists_eq_at
         (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
         x (slots a)).choose_spec
-  let alphaSec : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let alphaSec : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 :=
     scalarDuSec (I := I) S t
-  let hessSec : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let hessSec : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
     scalarHessSec (I := I) S t
-  let metricSec : Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let metricSec : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
-    metricTensorField (I := I) (S.metric t)
+    MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t)
   let V0 : Fin 1 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) := fun _ => V 0
   let W : Fin 2 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -2243,11 +2242,11 @@ theorem scalarMetric2Sec_realizes
   let afun : M -> Real := fun y : M => alphaSec y (fun _ : Fin 1 => V 0 y)
   let mfun : M -> Real := fun y : M => metricSec y (fun a : Fin 2 => W a y)
   have ha : MDifferentiableAt I 𝓘(Real, Real) afun x := by
-    exact (tensor0SField_eval_smooth_slots_contMDiffAt
+    exact (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       alphaSec V0 x).mdifferentiableAt (by simp)
   have hm : MDifferentiableAt I 𝓘(Real, Real) mfun x := by
-    exact (tensor0SField_eval_smooth_slots_contMDiffAt
+    exact (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       metricSec W x).mdifferentiableAt (by simp)
   have hprod :
@@ -2256,23 +2255,23 @@ theorem scalarMetric2Sec_realizes
           mvfderiv (I := I) afun x (X x) * mfun x := by
     exact Geometry.Operator.mvfderiv_mul (I := I) (f := afun) (h := mfun) (X x) ha hm
   have hmetricReal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 (S.connection t) metricSec
-        (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (0 : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (n := (∞ : WithTop ℕ∞)) 3) := by
-    simpa [metricSec, SolutionFamily.connection] using
-      zero_realizes_metric (I := I) (S.connection t) (S.metric t)
-        (solution_isMetricCompatible (I := I) S t)
+    simpa [metricSec, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using
+      MetricCompatibility.Tensor.zero_realizes_metric (I := I) (S.connection t) (S.metric t)
+        (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)
   have hmetricEval :=
-    TotalNabla0SRealizes.eval_smooth_slots (I := I) hmetricReal X W x
+    TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots (I := I) hmetricReal X W x
   have halphaReal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 (S.connection t) alphaSec hessSec := by
     simpa [alphaSec, hessSec] using scalarHessSec_realizes (I := I) S t
   have halphaEval :=
-    TotalNabla0SRealizes.eval_smooth_slots (I := I) halphaReal X V0 x
+    TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots (I := I) halphaReal X V0 x
   have hnabla :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (S.connection t) X V
       (scalarMetric1Sec (I := I) S t) x
   have hslots :
@@ -2312,7 +2311,7 @@ theorem scalarMetric2Sec_realizes
             fin_cases a <;> rfl
           rw [hleft, hright]
       _ =
-          nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             3 (S.connection t) X (scalarMetric1Sec (I := I) S t) x slots := by
           rw [← hslots]
           rw [hnabla]
@@ -2440,14 +2439,14 @@ theorem scalarMetric2Sec_realizes
 
 noncomputable def pinchNablaModel
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta : Real) :
     TensorNabla1SecFamily (I := I) (M := M) :=
   fun t => ricciNablaWeakMaximumPrinciple (I := I) S t -
     delta • scalarMetric1Sec (I := I) S t
 
 noncomputable def pinchNab2ModelSec
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta : Real) :
     TensorNabla2SecFamily (I := I) (M := M) :=
   fun t => ricciNabla2WeakMaximumPrinciple (I := I) S t -
     delta • scalarMetric2Sec (I := I) S t
@@ -2455,7 +2454,7 @@ noncomputable def pinchNab2ModelSec
 @[simp]
 theorem pinchNablaModel_apply
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta t : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta t : Real) (x : M) :
     pinchNablaModel (I := I) S delta t x =
       ricciNablaWeakMaximumPrinciple (I := I) S t x -
         delta • scalarMetric1Sec (I := I) S t x := by
@@ -2464,35 +2463,35 @@ theorem pinchNablaModel_apply
 @[simp]
 theorem pinchNab2ModelSec_apply
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta t : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta t : Real) (x : M) :
     pinchNab2ModelSec (I := I) S delta t x =
       pinchNab2Model (I := I) S delta t x := by
   simp [pinchNab2ModelSec, pinchNab2Model]
 
 theorem pinchHeat_coord
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M)) (delta t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (delta t : Real)
     (x : M) (v : TangentSpace I x) :
     tensorHeatWithDrift2QuadMetricAt (I := I) (S.metric t)
         (fun _y : M => 0)
         (pinchNab2ModelSec (I := I) S delta t x)
         (pinchNablaModel (I := I) S delta t x) v =
-      (∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v
+      (∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v
               *
               coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x)
                 t x i j) -
         delta *
-          (DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
+          (DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
               (S.scalar t) x *
             (S.metric t).inner x v v) := by
   rw [tensorHeatWithDrift2QuadMetricAt_zero_drift]
   rw [pinchNab2ModelSec_apply (I := I) S delta t x]
   rw [pinchNab2Model_trace (I := I) S delta t
-    (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x)
-    (fun a b : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+    (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x)
+    (fun a b : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
       coordInv (I := I) S x t x a b)
     (coordInvReal (I := I) S x t) v]
   rw [ricciRoughTrace_coord (I := I) S t x v]
@@ -2500,55 +2499,55 @@ theorem pinchHeat_coord
 
 def ricciCoordQuadRHS
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v : TangentSpace I x) : Real :=
-  ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-    ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v *
+  ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+    ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v *
           ricciEvolutionRHSInFrame
             (I := I) S S.rm04 (coordInv (I := I) S x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x)
             (coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x))
             t x i j
 
 def ricciCoordRough
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v : TangentSpace I x) : Real :=
-  ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-    ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v *
+  ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+    ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v *
           coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x) t x i j
 
 def ricciCoordReact
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v : TangentSpace I x) : Real :=
   ricciCoordQuadRHS (I := I) S t x v -
     ricciCoordRough (I := I) S t x v
 
 noncomputable def ricciPairReact
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v w : TangentSpace I x) : Real :=
   ricciPairRHS (I := I) S t x v w -
-    ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-      ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j w *
+    ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j w *
             coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x) t x i j
 
 def pinchCoordTime
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (delta t : Real) (x : M) (v : TangentSpace I x) : Real :=
   ricciCoordQuadRHS (I := I) S t x v -
     delta *
-      ((DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
+      ((DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
             (S.scalar t) x +
-          2 * normSq0S (I := I) (S.metric t) x 2
+          2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 2
             (S.ricci t x)) *
           (S.metric t).inner x v v +
         S.scalar t x *
@@ -2557,11 +2556,11 @@ def pinchCoordTime
 
 def pinchCoordReact
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (delta t : Real) (x : M) (v : TangentSpace I x) : Real :=
   ricciCoordReact (I := I) S t x v -
     delta *
-      (2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) *
+      (2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) *
           (S.metric t).inner x v v +
         S.scalar t x *
           ((-2 : Real) * S.ricciAt t x
@@ -2569,7 +2568,7 @@ def pinchCoordReact
 
 noncomputable def ricciReactAt
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) : Tensor02At (I := I) (M := M) x :=
   (-2 : Real) •
       rm04RicciContrAt (I := I) (M := M) (S.metric t)
@@ -2578,7 +2577,7 @@ noncomputable def ricciReactAt
 
 private theorem actualReact_apply
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v : Fin 2 → TangentSpace I x) :
     ricciReactAt (I := I) S t x v =
       (-2 : Real) *
@@ -2591,12 +2590,12 @@ private theorem actualReact_apply
 
 theorem actualReact_comp
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) (S.metric t) x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis gInv)
     (i j : Idx) :
     ricciReactAt (I := I) S t x
         (vec2 (I := I) (basis i) (basis j)) =
@@ -2624,7 +2623,7 @@ private theorem reaction3_apply
 
 theorem ricciReactAt_eq_reaction3
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
@@ -2636,11 +2635,11 @@ theorem ricciReactAt_eq_reaction3
         (I := I) (S.metric t) (-(S.ricci t x))
         (-(metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x)))
         (S.rm04 t x) basis := by
-    simpa [SolutionFamily.scalar_apply] using
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply] using
       S.riemannFromRicci3DTraceDataAt (t := t) (x := x) (basis := basis) horth
   have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricci t x) := by
-    simpa [SolutionFamily.ricci, SolutionFamily.ricciAt] using S.ricciAt_symm t x
-  apply ext0S_basis (I := I) basis
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using S.ricciAt_symm t x
+  apply Coordinates.ext0S_basis (I := I) basis
   intro slots
   let i : Fin 3 := slots 0
   let j : Fin 3 := slots 1
@@ -2692,27 +2691,27 @@ theorem ricciReactAt_eq_reaction3
 
 theorem ricciCoordReact_eq
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v : TangentSpace I x) :
     ricciCoordReact (I := I) S t x v =
       ricciReactAt (I := I) S t x
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) := by
   classical
-  let b := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let frame := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x
-  let gInvAt : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+  let b := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let frame := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x
+  let gInvAt : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun i j => coordInv (I := I) S x t x i j
   have hinv :
-      MetricInverseInBasis (I := I) (S.metric t) x b gInvAt := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x b gInvAt := by
     simpa [b, gInvAt] using coordInvReal (I := I) S x t
   have hbasis :
-      ∀ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         b i = frame i x := by
     intro i
-    simp [b, frame, DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
+    simp [b, frame, DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_toBasis_apply]
   have hcomp :
-      ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         ricciReactAt (I := I) S t x
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x)) =
           (-2 : Real) *
@@ -2764,13 +2763,13 @@ theorem ricciCoordReact_eq
               DifferentialGeometry.Geometry.Curvature.raised02CompAt,
             DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt,
               DifferentialGeometry.Geometry.Curvature.raisedSecondCompAt,
-            SolutionFamily.ricciAt, SolutionFamily.ricciAt, SolutionFamily.ricci,
-            SolutionFamily.ricci, b, frame, gInvAt, hbasis,
+            DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
+            DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, b, frame, gInvAt, hbasis,
             DifferentialGeometry.Geometry.Curvature.raisedRicciComponentsInFrame,
             ricciTwoTensorField,
             DifferentialGeometry.Geometry.Curvature.metricRicci_apply]
   have hcomp_if :
-      ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         ricciReactAt (I := I) S t x
             (fun q : Fin 2 =>
               if q = 0 then frame i x else frame j x) =
@@ -2785,7 +2784,7 @@ theorem ricciCoordReact_eq
       DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x) by rfl]
     exact hcomp i j
   have hsum :=
-    DifferentialGeometry.Tensor.Coordinates.tensor0S_two_eval_coordFrame_sum (I := I)
+    DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_two_eval_coordFrame_sum (I := I)
       (M := M) (x₀ := x) (Ax := ricciReactAt (I := I) S t x) v v
   symm
   change ricciReactAt (I := I) S t x
@@ -2794,41 +2793,41 @@ theorem ricciCoordReact_eq
   rw [hsum]
   simp only [ricciCoordReact, ricciCoordQuadRHS, ricciCoordRough,
     ricciEvolutionRHSInFrame, hcomp_if, frame]
-  let c : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+  let c : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun i j =>
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v
-  let L : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j v
+  let L : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun i j => coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x) t x i j
-  let R : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+  let R : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun i j =>
       rmRicciContractionCompInFrame
         (I := I) S S.rm04 (coordInv (I := I) S x)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x) t x i j
-  let Q : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x) t x i j
+  let Q : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun i j =>
       ricciQuadraticCompInFrame
         (I := I) S (coordInv (I := I) S x)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x) t x i j
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x) t x i j
   change
-    (∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-      ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+    (∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         c i j * ((-2 : Real) * R i j - 2 * Q i j)) =
-      (∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      (∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
           c i j * (L i j - 2 * R i j - 2 * Q i j)) -
-        ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
             c i j * L i j
   exact sum_coord_react_cancel c L R Q
 
 theorem ricciCoordReact_eq_reaction3
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t : Real} {x : M}
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (v : TangentSpace I x) :
@@ -2844,27 +2843,27 @@ theorem ricciCoordReact_eq_reaction3
 
 theorem pairReact_eq
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v w : TangentSpace I x) :
     ricciPairReact (I := I) S t x v w =
       ricciReactAt (I := I) S t x
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) := by
   classical
-  let b := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let frame := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x
-  let gInvAt : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+  let b := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let frame := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x
+  let gInvAt : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun i j => coordInv (I := I) S x t x i j
   have hinv :
-      MetricInverseInBasis (I := I) (S.metric t) x b gInvAt := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x b gInvAt := by
     simpa [b, gInvAt] using coordInvReal (I := I) S x t
   have hbasis :
-      ∀ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         b i = frame i x := by
     intro i
-    simp [b, frame, DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
+    simp [b, frame, DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_toBasis_apply]
   have hcomp :
-      ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         ricciReactAt (I := I) S t x
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x)) =
           (-2 : Real) *
@@ -2901,13 +2900,13 @@ theorem pairReact_eq
             DifferentialGeometry.Geometry.Curvature.raised02CompAt,
             DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt,
             DifferentialGeometry.Geometry.Curvature.raisedSecondCompAt,
-            SolutionFamily.ricciAt, SolutionFamily.ricciAt, SolutionFamily.ricci,
-            SolutionFamily.ricci, b, frame, gInvAt, hbasis,
+            DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci,
+            DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, b, frame, gInvAt, hbasis,
             DifferentialGeometry.Geometry.Curvature.raisedRicciComponentsInFrame,
             ricciTwoTensorField,
             DifferentialGeometry.Geometry.Curvature.metricRicci_apply]
   have hcomp_if :
-      ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         ricciReactAt (I := I) S t x
             (fun q : Fin 2 => if q = 0 then frame i x else frame j x) =
           (-2 : Real) *
@@ -2921,7 +2920,7 @@ theorem pairReact_eq
       DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x) by rfl]
     exact hcomp i j
   have hsum :=
-    DifferentialGeometry.Tensor.Coordinates.tensor0S_two_eval_coordFrame_sum (I := I)
+    DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_two_eval_coordFrame_sum (I := I)
       (M := M) (x₀ := x) (Ax := ricciReactAt (I := I) S t x) v w
   symm
   change ricciReactAt (I := I) S t x
@@ -2930,45 +2929,45 @@ theorem pairReact_eq
   rw [hsum]
   simp only [ricciPairReact, ricciPairRHS, ricciEvolutionRHSInFrame,
     hcomp_if, frame]
-  let c : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+  let c : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun i j =>
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j w
-  let L : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord i v *
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x).coord j w
+  let L : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun i j => coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x) t x i j
-  let R : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+  let R : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun i j =>
       rmRicciContractionCompInFrame
         (I := I) S S.rm04 (coordInv (I := I) S x)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x) t x i j
-  let Q : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x) t x i j
+  let Q : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun i j =>
       ricciQuadraticCompInFrame
         (I := I) S (coordInv (I := I) S x)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x) t x i j
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x) t x i j
   change
-    (∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-      ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+    (∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
         c i j * ((-2 : Real) * R i j - 2 * Q i j)) =
-      (∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-        ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      (∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
           c i j * (L i j - 2 * R i j - 2 * Q i j)) -
-        ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ i : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          ∑ j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
             c i j * L i j
   exact sum_coord_react_cancel c L R Q
 
 theorem ricciPairDeriv
     [I.Boundaryless]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (v w : TangentSpace I x) :
     HasDerivWithinAt
       (fun s : Real => S.ricci s x
@@ -2996,7 +2995,7 @@ theorem ricciPairDeriv
 
 theorem shiftNRaw_pinchCoordReact
     [T2Space M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {delta t : Real} {x : M}
     (hdelta13 : delta < (1 : Real) / 3)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
@@ -3052,8 +3051,8 @@ theorem shiftNRaw_pinchCoordReact
     rw [hpinch, hshift, ← hactual]
     simp only [Tensor0SSpace.sub_apply, real_smul0S_apply]
     rw [← hcoord]
-    simp [pinchCoordReact, metricTensorField_apply,
-      SolutionFamily.scalar_apply, vec2, DifferentialGeometry.Geometry.Curvature.vec2]
+    simp [pinchCoordReact, MetricCompatibility.Tensor.metricTensorField_apply,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply, vec2, DifferentialGeometry.Geometry.Curvature.vec2]
     ring
 
 end DifferentialGeometry.RicciFlow

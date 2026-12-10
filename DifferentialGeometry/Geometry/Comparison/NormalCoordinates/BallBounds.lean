@@ -11,13 +11,13 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
-open Metric _root_.Bundle _root_.Manifold
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+
+
+open _root_.Metric _root_.Bundle _root_.Manifold
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -25,8 +25,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem normalChart_image_closedBall_subset_ball
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) [MetricSpace Y.M] :
@@ -55,7 +55,7 @@ theorem normalChart_image_closedBall_subset_ball
     ⟨Y.metric.toRiemannianMetric⟩
   let : (x : Y.M) → InnerProductSpace ℝ (TangentSpace I x) :=
     Y.riemInner (I := I)
-  have hEnorm : IsMetricNorm (I := I) Y.metric := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) Y.metric := by
     intro x v
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     rfl
@@ -111,6 +111,6 @@ theorem normalChart_image_closedBall_subset_ball
       _ ≤ R := hgc_le
   exact lt_of_le_of_lt hbound hσ
 
-end NormalCoordinates
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.NormalCoordinates

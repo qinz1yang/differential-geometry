@@ -53,20 +53,20 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem isSmoothEmbedding_middleSphereSlice :
     IsSmoothEmbedding (𝓡 2) ((𝓡 2).prod (𝓡∂ 1)) ∞ middleSphereSlice := by
-  exact DifferentialGeometry.Geometry.Manifold.isSmoothEmbedding_prodMk_of_isInteriorPoint (n := 2) (M := Sphere 2)
+  exact DifferentialGeometry.Geometry.Manifold.isSmoothEmbedding_prodMk_of_isInteriorPoint (n := 2) (M := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (a := -2) (b := 2) (c := middleLevel)
     (Icc_isInteriorPoint_interior ⟨by norm_num [middleLevel], by norm_num [middleLevel]⟩)
 
 namespace TubeSystem
 
-variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
+variable {M : Type*} [TopologicalSpace M] (T : DifferentialGeometry.Topology.ThreeManifold.TubeSystem M)
 
-variable [ChartedSpace ThreeSpace M]
+variable [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
 
-theorem isSmoothEmbedding_tube_middleSphereSlice_of_isSmoothEmbedding_tube (a : T.Index)
-    (hsm : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
-    IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (fun y : Sphere 2 => T.tube a (middleSphereSlice y)) :=
-  IsSmoothEmbedding.comp (I := 𝓡 2) (J := (𝓡 2).prod (𝓡∂ 1)) (J' := ThreeModel)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isSmoothEmbedding_tube_middleSphereSlice_of_isSmoothEmbedding_tube (a : T.Index)
+    (hsm : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
+    IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => T.tube a (middleSphereSlice y)) :=
+  IsSmoothEmbedding.comp (I := 𝓡 2) (J := (𝓡 2).prod (𝓡∂ 1)) (J' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (f := middleSphereSlice) (g := fun z => T.tube a z) hsm isSmoothEmbedding_middleSphereSlice
     (by decide)
 

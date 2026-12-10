@@ -56,7 +56,7 @@ theorem stronglyCanonicalBeforeFull_mono {ε ε₁ C1 C2 C1' C2' q q' t₀ : ℝ
   obtain ⟨W, hW, hn⟩ := h y t ht (hq.trans_lt hR)
   refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
   change W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) hC2
-    W.Q_pos.le = Geometry.Neck.SpatialCanonicalAlternative.neck n at hn'
+    W.Q_pos.le = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n at hn'
   cases halt : W.alternative with
   | neck data => exact ⟨data, rfl⟩
   | cap data deep =>
@@ -94,16 +94,16 @@ theorem strong_clause_full_of_extendAt (H : RetainedCoreHistory.{u})
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts))) s)
     (hGs : HEq Gs G)
-    (W : Geometry.Neck.SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.extendAt hend G hG hat hts).toHistory.stageMetric
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) ε C C ŷ)
     (hW : W.capTubeHasNeckChart ε)
-    (hneck : (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
+    (hneck : (∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) →
       (H.extendAt hend G hG hat hts).toHistory.HistoryStrongNeckFull
         ((H.extendAt hend G hG hat hts).toHistory.activeStage (H.extendAtTime hend G hG hat hts))
         Gs ε ŷ (H.extendAtTime hend G hG hat hts)) :
-    ∃ W' : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
-      W'.capTubeHasNeckChart ε ∧ ((∃ n, W'.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
+    ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
+      W'.capTubeHasNeckChart ε ∧ ((∃ n, W'.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) →
         H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t) := by
   have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
       (H.extendAtTime hend G hG hat hts) = Fin.last H.eventCount :=

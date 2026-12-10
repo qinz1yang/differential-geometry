@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -18,20 +17,20 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle _root_.MeasureTheory
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open _root_.MeasureTheory
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
-variable (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
+variable (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Neck.ancientTimeInterval)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
 private theorem connectedSpace_of_shrinkingSphericalSpaceFormFlow
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F) : ConnectedSpace F.M := by
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F) : ConnectedSpace F.M := by
   obtain ⟨_T, _hT, Dq, e, _hmetric⟩ := hround
   have hsurj : Function.Surjective Dq.proj := fun y =>
     ⟨_, (Dq.sectionAt y).proj_localSection ⟨y, (Dq.sectionAt y).mem_baseNeighborhood⟩⟩
@@ -45,7 +44,7 @@ private theorem connectedSpace_of_shrinkingSphericalSpaceFormFlow
   exact e.symm.surjective.connectedSpace e.symm.continuous
 
 theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F)
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F)
     {t : ℝ} (ht : t ≤ 0) (x : F.M) {eps : ℝ} (heps : 0 < eps) :
     Nonempty (RoundComponent (M := F.M) F.S eps x t Set.univ) := by
   obtain ⟨T, hT, Dq, e, hmetric⟩ := hround
@@ -74,14 +73,14 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
   have hscalar : ∀ y : Dq.Q, metricScalarAt (I := 𝓡 3) Dq.gQuot y = 6 * c :=
     fun y => RoundSphereQuotient.gQuot_metricScalarAt_eq_six_mul Dq hsec y
   have hm : F.S.metric t =
-      scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (4 * (T - t)) ha (Diffeomorph.pullbackMetricCross Dq.gQuot e) :=
+      scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (4 * (T - t)) ha (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross Dq.gQuot e) :=
     hmetric t ht
   have hscalar_t : ∀ y : F.M,
-      metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) y = (4 * (T - t))⁻¹ * (6 * c) := by
+      metricScalarAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.metric t) y = (4 * (T - t))⁻¹ * (6 * c) := by
     intro y
     rw [hm,
       DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric,
-      metricScalar_cross (I := Topology.Manifold.ThreeSpaceModel) (J := 𝓡 3) Dq.gQuot e y, hscalar (e y)]
+      DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (J := 𝓡 3) Dq.gQuot e y, hscalar (e y)]
   have hscalarBase : ∀ y : F.M, F.S.scalar t y = (4 * (T - t))⁻¹ * (6 * c) := hscalar_t
   have hQ : 0 < F.S.scalar t x := by
     rw [hscalarBase x]
@@ -97,17 +96,17 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
     t2 := F.t2
     compact := inferInstance
     connected := inferInstance
-    metric := scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.metric t)
+    metric := scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.metric t)
     p := x
     scalar_one := ?scalar_one
     constant_curvature := ?constant_curvature
-    map := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) F.M
+    map := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.M
     source_eq := rfl
     target_eq := rfl
     center_eq := rfl
     Q_pos := hQ
-    comparison := Metric.Comparison.metricComparisonOnRefl
-      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.metric t))
+    comparison := DifferentialGeometry.Geometry.Metric.Convergence.metricComparisonOnRefl
+      (fun _ => scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.metric t))
       Set.univ {0} (⌈eps⁻¹⌉₊) heps
     metric_bounds := ?metric_bounds }⟩
   case scalar_one =>
@@ -120,25 +119,25 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
     rw [hval, inv_mul_cancel₀ hQ.ne']
   case constant_curvature =>
     intro z v w
-    have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
+    have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> simp [vec4]
-    have hS : metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.metric t) z v w w v =
+    have hS : metricRm04StandardAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := F.M) (F.S.metric t) z v w w v =
         (4 * (T - t)) * (c *
-          ((Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z v v *
-              (Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z w w -
-            (Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z v w *
-              (Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z v w)) := by
-      rw [hm, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := Topology.Manifold.ThreeSpaceModel) (4 * (T - t)) ha
-          (Diffeomorph.pullbackMetricCross Dq.gQuot e) z v w w v,
-        metricRm04Standard_pullbackCross (I := Topology.Manifold.ThreeSpaceModel) (J := 𝓡 3) Dq.gQuot e z v w w v,
-        hsec (e z) (mfderiv Topology.Manifold.ThreeSpaceModel (𝓡 3) (e : F.M → Dq.Q) z v)
-          (mfderiv Topology.Manifold.ThreeSpaceModel (𝓡 3) (e : F.M → Dq.Q) z w),
-        ← Diffeomorph.pullbackMetricCross_inner (I := Topology.Manifold.ThreeSpaceModel) (J := 𝓡 3) Dq.gQuot e z v v,
-        ← Diffeomorph.pullbackMetricCross_inner (I := Topology.Manifold.ThreeSpaceModel) (J := 𝓡 3) Dq.gQuot e z w w,
-        ← Diffeomorph.pullbackMetricCross_inner (I := Topology.Manifold.ThreeSpaceModel) (J := 𝓡 3) Dq.gQuot e z v w]
+          ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z v v *
+              (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z w w -
+            (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z v w *
+              (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross Dq.gQuot e).inner z v w)) := by
+      rw [hm, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (4 * (T - t)) ha
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross Dq.gQuot e) z v w w v,
+        metricRm04Standard_pullbackCross (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (J := 𝓡 3) Dq.gQuot e z v w w v,
+        hsec (e z) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (𝓡 3) (e : F.M → Dq.Q) z v)
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (𝓡 3) (e : F.M → Dq.Q) z w),
+        ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (J := 𝓡 3) Dq.gQuot e z v v,
+        ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (J := 𝓡 3) Dq.gQuot e z w w,
+        ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (J := 𝓡 3) Dq.gQuot e z v w]
     rw [hvec, ← metricRm04StandardAt_apply,
-      DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := Topology.Manifold.ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.metric t) z v w w v, hS]
+      DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.metric t) z v w w v, hS]
     simp only [scaleMetric_inner]
     rw [hm]
     simp only [scaleMetric_inner]
@@ -148,14 +147,14 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
     ring
   case metric_bounds =>
     intro z v
-    have hmap : ((↑(PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) F.M).toPartialEquiv) : F.M → F.M) = id := by
+    have hmap : ((↑(DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F.M).toPartialEquiv) : F.M → F.M) = id := by
       funext y
       rfl
-    have hQSm : (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.metric t)).inner z v v =
+    have hQSm : (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.metric t)).inner z v v =
         F.S.scalar t x * (F.S.metric t).inner z v v :=
-      scaleMetric_inner (I := Topology.Manifold.ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.metric t) z v v
+      scaleMetric_inner (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.metric t) z v v
     have hnn : 0 ≤ (F.S.metric t).inner z v v :=
-      HasCurvDerivBound.inner_self_nonneg (F.S.metric t) z v
+      Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound.inner_self_nonneg (F.S.metric t) z v
     have hnonneg : 0 ≤ F.S.scalar t x * (F.S.metric t).inner z v v := mul_nonneg hQ.le hnn
     rw [hmap]
     simp only [mfderiv_id, ContinuousLinearMap.id_apply, id_eq]
@@ -163,9 +162,9 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
     constructor <;> linarith
 
 theorem canonicalAlternative_round_of_shrinkingSphericalSpaceFormFlow
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F)
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F)
     {t : ℝ} (ht : t ≤ 0) (x : F.M) {eps C : ℝ} (heps : 0 < eps) :
-    Nonempty (CanonicalAlternative (M := F.M) F.S ancientTimeInterval eps C x t Set.univ) := by
+    Nonempty (CanonicalAlternative (M := F.M) F.S Neck.ancientTimeInterval eps C x t Set.univ) := by
   have hconn : ConnectedSpace F.M := connectedSpace_of_shrinkingSphericalSpaceFormFlow F hround
   let _ : ConnectedSpace F.M := hconn
   obtain ⟨R⟩ := roundComponent_of_shrinkingSphericalSpaceFormFlow F hround ht x heps

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -22,7 +22,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-abbrev StandardParabolicSequence.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3 := EuclideanSpace ℝ (Fin 3)
 
 open DifferentialGeometry.RicciFlow (standard_late_slab_spatial_noncollapse nonempty_standard_tangent_orientation)
 open DifferentialGeometry.RicciFlow.PartialStandardSolution (phiAlmostNonnegative)
@@ -43,9 +43,9 @@ theorem standard_parabolic_window (S : PartialStandardSolution) {t B : ℝ}
       (hdom s ⟨hs.1.le, hs.2.le⟩)⟩
 
 def standardNormalizedSource (S : PartialStandardSolution) (t B : ℝ)
-    (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) (p : StandardParabolicSequence.E3) :
-    PointedFlowData (𝓡 3) (RealTimeInterval.closed (-(B / 2)) 0 (by linarith)) := {
-  M := StandardParabolicSequence.E3
+    (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) (p : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3) :
+    PointedFlowData (𝓡 3) (Analysis.TimeInterval.RealTimeInterval.closed (-(B / 2)) 0 (by linarith)) := {
+  M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3
   basepoint := p
   S := (parabolicSolution S.toSolutionOn t B hB)
   isSolution := isSolutionOn_timeRestrict
@@ -53,37 +53,37 @@ def standardNormalizedSource (S : PartialStandardSolution) (t B : ℝ)
     (standard_parabolic_window S ht hB htlate).1 (standard_parabolic_window S ht hB htlate).2 }
 
 def standardParabolicSequence (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
-    (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) : FlowSequence := {
-  interval i := RealTimeInterval.closed (-(B / 2)) 0 (by linarith)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3)
+    (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) : Compactness.Foundations.FlowSequence := {
+  interval i := Analysis.TimeInterval.RealTimeInterval.closed (-(B / 2)) 0 (by linarith)
   term i := standardNormalizedSource (S i) (time i) B (htime i).1 hB (htime i).2.1 (point i) }
 
 @[simp] theorem standardParabolicSequence_basepoint (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) :
     ((standardParabolicSequence B hB S time point htime).term i).basepoint = point i := rfl
 
 @[simp] theorem standardParabolicSequence_metric (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) (s : ℝ) :
     ((standardParabolicSequence B hB S time point htime).term i).S.metric s =
       scaleMetric B hB ((S i).metric (time i + s / B)) := rfl
 
 @[simp] theorem standardParabolicSequence_carrier (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) :
     ((standardParabolicSequence B hB S time point htime).interval i).carrier =
       Icc (-(B / 2)) 0 := rfl
 
 @[simp] theorem standardParabolicSequence_regular (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) :
     ((standardParabolicSequence B hB S time point htime).interval i).regular =
       Ioo (-(B / 2)) 0 := rfl
 
 @[simp] theorem standardParabolicSequence_scalar (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
-    (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) (s : ℝ) (x : StandardParabolicSequence.E3) :
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3)
+    (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) (s : ℝ) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3) :
     ((standardParabolicSequence B hB S time point htime).term i).S.scalar s x =
       B⁻¹ * metricScalarAt ((S i).metric (time i + s / B)) x := by
   change (parabolicSolution (S i).toSolutionOn (time i) B hB).scalar s x = _
@@ -91,12 +91,12 @@ def standardParabolicSequence (B : ℝ) (hB : 0 < B)
   rfl
 
 private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0 < B)
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1)
     (hpoint : ∀ i, metricScalarAt ((S i).metric (time i)) (point i) = B) :
     let X := standardParabolicSequence B hB S time point htime
     (∀ i, ConnectedSpace (X.term i).M) ∧
-    (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) ∧
+    (∀ i t, t ∈ (X.interval i).carrier → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete ((X.term i).atTime t)) ∧
     (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) ∧
     (∀ i, PointedFlowScalarAtBase (X.term i) 1) ∧
     (∀ i, SpatiallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
@@ -109,7 +109,7 @@ private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0
     (standard_parabolic_window (S i) (htime i).1 hB (htime i).2.1).1 hs
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
-    change ConnectedSpace StandardParabolicSequence.E3
+    change ConnectedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3
     infer_instance
   · intro i s hs
     exact ((S i).complete _ (hdom i s hs)).scaleMetric B hB |>.complete
@@ -131,7 +131,7 @@ private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0
     change B⁻¹ * metricScalarAt ((S i).metric (time i + 0 / B)) (point i) = 1
     rw [zero_div, add_zero, hpoint i, inv_mul_cancel₀ hB.ne']
   · intro i
-    let D := RealTimeInterval.closed ((time i) - 1 / 2) (time i) (by linarith only)
+    let D := Analysis.TimeInterval.RealTimeInterval.closed ((time i) - 1 / 2) (time i) (by linarith only)
     have ha : 0 < time i - 1 / 2 := by linarith only [(htime i).2.1]
     have hn := standard_late_slab_spatial_noncollapse (S i) ha
       (by linarith only : time i - 1 / 2 ≤ time i) (htime i).1 (htime i).2.2
@@ -155,18 +155,18 @@ private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0
     exact hh s (hdom i s hs) x
 
 private theorem standardNormalizedSource_orientedWitness (S : PartialStandardSolution)
-    (t B : ℝ) (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) (p : StandardParabolicSequence.E3)
-    (o : Surgery.Topology.TangentOrientationSection StandardParabolicSequence.E3) {eps s : ℝ}
-    (heps : 0 < eps) (heB : 2 / eps ≤ B) (hs : s ∈ Icc (-(B / 4)) 0) (x : StandardParabolicSequence.E3)
+    (t B : ℝ) (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) (p : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3)
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3) {eps s : ℝ}
+    (heps : 0 < eps) (heB : 2 / eps ≤ B) (hs : s ∈ Icc (-(B / 4)) 0) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3)
     (hx : 2 ≤ (standardNormalizedSource S t B ht hB htlate p).S.scalar s x)
     (hw : OrientedWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) o eps standardModelKappa x (t + s / B)) :
     OrientedWitness (standardNormalizedSource S t B ht hB htlate p).S
-      (RealTimeInterval.closed (-(B / 2)) 0 (by linarith)) o eps standardModelKappa x s := by
+      (Analysis.TimeInterval.RealTimeInterval.closed (-(B / 2)) 0 (by linarith)) o eps standardModelKappa x s := by
   let Y := standardNormalizedSource S t B ht hB htlate p
   have hsfull : s ∈ Icc (-(B / 2)) 0 := ⟨by linarith only [hs.1, hB], hs.2⟩
   have hp := (orientedWitness_paraSolution_iff S.toSolutionOn o hB ht
     s x eps standardModelKappa).mpr hw
-  apply orientedWitness_timeRestrict (RealTimeInterval.closed (-(B / 2)) 0
+  apply orientedWitness_timeRestrict (Analysis.TimeInterval.RealTimeInterval.closed (-(B / 2)) 0
     (by linarith only [hB])) hsfull ?_ hp
   intro u hu
   have hinv : (eps * Y.S.scalar s x)⁻¹ ≤ B / 4 := by
@@ -186,7 +186,7 @@ private theorem standardNormalizedSource_orientedWitness (S : PartialStandardSol
 theorem exists_standard_parabolic_sequence_model_threshold
     {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1) :
     ∃ B₀ : ℝ, 0 < B₀ ∧ ∀ B : ℝ, B₀ ≤ B →
-      ∀ (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3),
+      ∀ (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence.E3),
         ∀ htime : (∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1),
         (∀ i, metricScalarAt ((S i).metric (time i)) (point i) = B) →
         ∃ hB : 0 < B,
@@ -194,14 +194,14 @@ theorem exists_standard_parabolic_sequence_model_threshold
           (∀ i, (X.interval i).carrier = Icc (-(B / 2)) 0) ∧
           (∀ i, (X.interval i).regular = Ioo (-(B / 2)) 0) ∧
           (∀ i, ConnectedSpace (X.term i).M) ∧
-          (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) ∧
+          (∀ i t, t ∈ (X.interval i).carrier → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete ((X.term i).atTime t)) ∧
           (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) ∧
           (∀ i, PointedFlowScalarAtBase (X.term i) 1) ∧
           (∀ i, SpatiallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
             (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt B * Real.sqrt 1250)) ∧
           (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
             (DifferentialGeometry.Analysis.rescalePinchingFunction B (fun _ => 1))) ∧
-          ∃ orientation : ∀ i, Surgery.Topology.TangentOrientationSection (X.term i).M,
+          ∃ orientation : ∀ i, DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection (X.term i).M,
             ∀ i s, s ∈ Icc (-(B / 4)) 0 → ∀ x,
               2 ≤ (X.term i).S.scalar s x →
                 OrientedWitness (X.term i).S (X.interval i) (orientation i) eps standardModelKappa x s := by

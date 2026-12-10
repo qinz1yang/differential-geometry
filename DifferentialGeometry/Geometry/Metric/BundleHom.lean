@@ -34,7 +34,7 @@ theorem homRiemannianMetric_inner_eq_sum {ι : Type*} [Fintype ι]
       ∑ i, inner ℝ (A (b i)) (C (b i)) := by
   rw [homRiemannianMetric_inner, ContinuousLinearMap.hilbertSchmidtInner_eq_sum b]
 
-open DifferentialGeometry.Tensor0SBundle in
+open DifferentialGeometry.Geometry.Metric in
 theorem homRiemannianMetric_eq_metricFiberData [∀ x, FiniteDimensional ℝ (V x)] :
     homRiemannianMetric U V = MetricFiberData.riemannianMetric (fun x =>
       MetricFiberData.homCLM (MetricFiberData.ofInnerProductSpace (F := U x))

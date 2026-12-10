@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (hdim : 2 ≤ Module.finrank ℝ E)
     (hconnected : ConnectedSpace M) {a b K : ℝ} (hab : a ≤ b) (hK : 0 ≤ K)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
@@ -54,7 +54,7 @@ theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
   have hric_eq : ∀ (s : ℝ) (z : M) (v : TangentSpace I z),
       S.ricciAt s z (vec2 v v) = ricciTensor (I := I) (S.metric s) z v v := by
     intro s z v
-    simp [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor]
+    simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor]
   have hpde := metricPDE_Icc (I := I) S hS hslab hregular
   have hanti : ∀ z : M, ∀ v : TangentSpace I z,
       AntitoneOn (fun t : ℝ => (S.metric t).inner z v v) (Icc a b) := by

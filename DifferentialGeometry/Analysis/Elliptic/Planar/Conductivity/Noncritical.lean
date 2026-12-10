@@ -13,7 +13,7 @@ open scoped ContDiff ENNReal Topology
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
@@ -171,7 +171,7 @@ end DeGiorgi
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 

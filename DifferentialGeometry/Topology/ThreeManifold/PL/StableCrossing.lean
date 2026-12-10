@@ -6,13 +6,13 @@ public section
 
 open Set Topology
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.ThreeManifold.PL
 
 private theorem exists_homeomorph_sub_first {a : ℝ × ℝ → ℝ}
-    (ha : IsPiecewiseAffineOn a univ) :
+    (ha : PiecewiseLinear.IsPiecewiseAffineOn a univ) :
     ∃ e : (ℝ × ℝ × ℝ) ≃ₜ (ℝ × ℝ × ℝ),
       (∀ p, e p = (p.1 - a (p.2.1, p.2.2), p.2.1, p.2.2)) ∧
-        IsPLHomeomorphOn e univ univ := by
+        PiecewiseLinear.IsPLHomeomorphOn e univ univ := by
   let F : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ :=
     fun p => (p.1 - a (p.2.1, p.2.2), p.2.1, p.2.2)
   let G : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ :=
@@ -50,36 +50,36 @@ private theorem exists_homeomorph_sub_first {a : ℝ × ℝ → ℝ}
       right_inv := hGF
       continuous_toFun := hFcont
       continuous_invFun := hGcont }
-  have hfst : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.1) univ :=
-    isPiecewiseAffineOn_of_affine (LinearMap.fst ℝ ℝ (ℝ × ℝ)).toAffineMap isOpen_univ
-  have hmid : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.1) univ :=
-    isPiecewiseAffineOn_of_affine
+  have hfst : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.1) univ :=
+    PiecewiseLinear.isPiecewiseAffineOn_of_affine (LinearMap.fst ℝ ℝ (ℝ × ℝ)).toAffineMap isOpen_univ
+  have hmid : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.1) univ :=
+    PiecewiseLinear.isPiecewiseAffineOn_of_affine
       ((LinearMap.fst ℝ ℝ ℝ).comp (LinearMap.snd ℝ ℝ (ℝ × ℝ))).toAffineMap isOpen_univ
-  have hlast : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.2) univ :=
-    isPiecewiseAffineOn_of_affine
+  have hlast : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.2) univ :=
+    PiecewiseLinear.isPiecewiseAffineOn_of_affine
       ((LinearMap.snd ℝ ℝ ℝ).comp (LinearMap.snd ℝ ℝ (ℝ × ℝ))).toAffineMap isOpen_univ
-  have hcoord : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => (p.2.1, p.2.2)) univ :=
+  have hcoord : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => (p.2.1, p.2.2)) univ :=
     hmid.prod_mk hlast
-  have ha' : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => a (p.2.1, p.2.2)) univ := by
+  have ha' : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => a (p.2.1, p.2.2)) univ := by
     have h := ha.comp hcoord
     rw [preimage_univ, inter_univ] at h
     exact h.congr fun _ _ => rfl
-  have hfirstF : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ =>
+  have hfirstF : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ =>
       p.1 - a (p.2.1, p.2.2)) univ := by
     have hneg := ha'.affine_comp (-AffineMap.id ℝ ℝ)
-    have hneg' : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ =>
+    have hneg' : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ =>
         -a (p.2.1, p.2.2)) univ :=
       hneg.congr fun _ _ => rfl
     exact (hfst.add hneg').congr fun _ _ => by simp only [sub_eq_add_neg]
-  have hfirstG : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ =>
+  have hfirstG : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ =>
       p.1 + a (p.2.1, p.2.2)) univ :=
     hfst.add ha'
-  have hFpl : IsPiecewiseAffineOn F univ :=
+  have hFpl : PiecewiseLinear.IsPiecewiseAffineOn F univ :=
     (hfirstF.prod_mk (hmid.prod_mk hlast)).congr fun _ _ => rfl
-  have hGpl : IsPiecewiseAffineOn G univ :=
+  have hGpl : PiecewiseLinear.IsPiecewiseAffineOn G univ :=
     (hfirstG.prod_mk (hmid.prod_mk hlast)).congr fun _ _ => rfl
   have hbij : Function.Bijective F := ⟨hFG.injective, hGF.surjective⟩
-  have hplinv : IsPiecewiseAffineOn e.symm univ := by
+  have hplinv : PiecewiseLinear.IsPiecewiseAffineOn e.symm univ := by
     have heq : EqOn e.symm G univ := fun _ _ => rfl
     exact hGpl.congr heq.symm
   refine ⟨e, fun p => rfl, ?_⟩
@@ -91,11 +91,11 @@ private theorem exists_homeomorph_sub_first {a : ℝ × ℝ → ℝ}
   exact (hbij.bijOn_univ.invOn_invFunOn.2 hy).trans (e.apply_symm_apply y).symm
 
 private theorem exists_homeomorph_sub_middle_contracting {c : ℝ × ℝ × ℝ → ℝ} {q : ℝ}
-    (hc : IsPiecewiseAffineOn c univ) (hq : 0 ≤ q) (hq_lt : q < 1)
+    (hc : PiecewiseLinear.IsPiecewiseAffineOn c univ) (hq : 0 ≤ q) (hq_lt : q < 1)
     (hvert : ∀ u v v' t : ℝ, |c (u, v, t) - c (u, v', t)| ≤ q * |v - v'|) :
     ∃ e : (ℝ × ℝ × ℝ) ≃ₜ (ℝ × ℝ × ℝ),
       (∀ p, e p = (p.1, p.2.1 - c p, p.2.2)) ∧
-        IsPLHomeomorphOn e univ univ := by
+        PiecewiseLinear.IsPLHomeomorphOn e univ univ := by
   let k : NNReal := ⟨q, hq⟩
   have hcon : ∀ u s t : ℝ, ContractingWith k (fun v : ℝ => s + c (u, v, t)) := by
     intro u s t
@@ -151,23 +151,23 @@ private theorem exists_homeomorph_sub_middle_contracting {c : ℝ × ℝ × ℝ 
       hFcont.continuousOn hbij.1.injOn
   let e : (ℝ × ℝ × ℝ) ≃ₜ (ℝ × ℝ × ℝ) :=
     (Equiv.ofBijective F hbij).toHomeomorphOfContinuousOpen hFcont hopen
-  have hfst : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.1) univ :=
-    isPiecewiseAffineOn_of_affine (LinearMap.fst ℝ ℝ (ℝ × ℝ)).toAffineMap isOpen_univ
-  have hmidBase : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.1) univ :=
-    isPiecewiseAffineOn_of_affine
+  have hfst : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.1) univ :=
+    PiecewiseLinear.isPiecewiseAffineOn_of_affine (LinearMap.fst ℝ ℝ (ℝ × ℝ)).toAffineMap isOpen_univ
+  have hmidBase : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.1) univ :=
+    PiecewiseLinear.isPiecewiseAffineOn_of_affine
       ((LinearMap.fst ℝ ℝ ℝ).comp (LinearMap.snd ℝ ℝ (ℝ × ℝ))).toAffineMap isOpen_univ
-  have hlast : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.2) univ :=
-    isPiecewiseAffineOn_of_affine
+  have hlast : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.2) univ :=
+    PiecewiseLinear.isPiecewiseAffineOn_of_affine
       ((LinearMap.snd ℝ ℝ ℝ).comp (LinearMap.snd ℝ ℝ (ℝ × ℝ))).toAffineMap isOpen_univ
-  have hmid : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.1 - c p) univ := by
+  have hmid : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.1 - c p) univ := by
     have hneg := hc.affine_comp (-AffineMap.id ℝ ℝ)
-    have hneg' : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => -c p) univ :=
+    have hneg' : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => -c p) univ :=
       hneg.congr fun _ _ => rfl
     exact (hmidBase.add hneg').congr fun _ _ => by simp only [sub_eq_add_neg]
-  have hpl : IsPiecewiseAffineOn F univ :=
+  have hpl : PiecewiseLinear.IsPiecewiseAffineOn F univ :=
     (hfst.prod_mk (hmid.prod_mk hlast)).congr fun _ _ => rfl
-  have hplinv : IsPiecewiseAffineOn e.symm univ := by
-    have h := IsPiecewiseAffineOn.symm (e := e.toOpenPartialHomeomorph) hpl
+  have hplinv : PiecewiseLinear.IsPiecewiseAffineOn e.symm univ := by
+    have h := PiecewiseLinear.IsPiecewiseAffineOn.symm (e := e.toOpenPartialHomeomorph) hpl
     have heq : EqOn e.symm e.toOpenPartialHomeomorph.symm univ := by
       intro y _
       apply e.injective
@@ -184,37 +184,37 @@ private theorem exists_homeomorph_sub_middle_contracting {c : ℝ × ℝ × ℝ 
   exact (hbijSet.invOn_invFunOn.2 hy).trans (e.apply_symm_apply y).symm
 
 theorem exists_isPLHomeomorphOn_two_graphs_to_coordinate_planes_of_lipschitz {a b : ℝ × ℝ → ℝ}
-    {La Lb η : ℝ} (ha : IsPiecewiseAffineOn a univ)
-    (hb : IsPiecewiseAffineOn b univ) (hη : 0 < η) (hLa : 0 ≤ La) (hLb : 0 ≤ Lb)
+    {La Lb η : ℝ} (ha : PiecewiseLinear.IsPiecewiseAffineOn a univ)
+    (hb : PiecewiseLinear.IsPiecewiseAffineOn b univ) (hη : 0 < η) (hLa : 0 ≤ La) (hLb : 0 ≤ Lb)
     (hmargin : La * Lb ≤ 1 - η)
     (hA : ∀ v v' t : ℝ, |a (v, t) - a (v', t)| ≤ La * |v - v'|)
     (hB : ∀ u u' t : ℝ, |b (u, t) - b (u', t)| ≤ Lb * |u - u'|) :
-    ∃ H : (ℝ × ℝ × ℝ) ≃ₜ (ℝ × ℝ × ℝ), IsPLHomeomorphOn H univ univ ∧
+    ∃ H : (ℝ × ℝ × ℝ) ≃ₜ (ℝ × ℝ × ℝ), PiecewiseLinear.IsPLHomeomorphOn H univ univ ∧
       (∀ p, (H p).2.2 = p.2.2) ∧
       H '' Set.range (fun q : ℝ × ℝ => (a q, q.1, q.2)) = {p | p.1 = 0} ∧
       H '' Set.range (fun q : ℝ × ℝ => (q.1, b q, q.2)) = {p | p.2.1 = 0} := by
   obtain ⟨e₁, he₁, hpl₁⟩ := exists_homeomorph_sub_first ha
   let c : ℝ × ℝ × ℝ → ℝ := fun p => b (p.1 + a (p.2.1, p.2.2), p.2.2)
-  have hfst : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.1) univ :=
-    isPiecewiseAffineOn_of_affine (LinearMap.fst ℝ ℝ (ℝ × ℝ)).toAffineMap isOpen_univ
-  have hmid : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.1) univ :=
-    isPiecewiseAffineOn_of_affine
+  have hfst : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.1) univ :=
+    PiecewiseLinear.isPiecewiseAffineOn_of_affine (LinearMap.fst ℝ ℝ (ℝ × ℝ)).toAffineMap isOpen_univ
+  have hmid : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.1) univ :=
+    PiecewiseLinear.isPiecewiseAffineOn_of_affine
       ((LinearMap.fst ℝ ℝ ℝ).comp (LinearMap.snd ℝ ℝ (ℝ × ℝ))).toAffineMap isOpen_univ
-  have hlast : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.2) univ :=
-    isPiecewiseAffineOn_of_affine
+  have hlast : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.2.2) univ :=
+    PiecewiseLinear.isPiecewiseAffineOn_of_affine
       ((LinearMap.snd ℝ ℝ ℝ).comp (LinearMap.snd ℝ ℝ (ℝ × ℝ))).toAffineMap isOpen_univ
-  have hvt : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => (p.2.1, p.2.2)) univ :=
+  have hvt : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => (p.2.1, p.2.2)) univ :=
     hmid.prod_mk hlast
-  have ha' : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => a (p.2.1, p.2.2)) univ := by
+  have ha' : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => a (p.2.1, p.2.2)) univ := by
     have h := ha.comp hvt
     rw [preimage_univ, inter_univ] at h
     exact h.congr fun _ _ => rfl
-  have hfirst : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.1 + a (p.2.1, p.2.2)) univ :=
+  have hfirst : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ => p.1 + a (p.2.1, p.2.2)) univ :=
     hfst.add ha'
-  have hbt : IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ =>
+  have hbt : PiecewiseLinear.IsPiecewiseAffineOn (fun p : ℝ × ℝ × ℝ =>
       (p.1 + a (p.2.1, p.2.2), p.2.2)) univ :=
     hfirst.prod_mk hlast
-  have hc : IsPiecewiseAffineOn c univ := by
+  have hc : PiecewiseLinear.IsPiecewiseAffineOn c univ := by
     have h := hb.comp hbt
     rw [preimage_univ, inter_univ] at h
     exact h.congr fun _ _ => rfl
@@ -292,4 +292,4 @@ theorem exists_isPLHomeomorphOn_two_graphs_to_coordinate_planes_of_lipschitz {a 
         · exact hgraph.symm
         · rfl
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.ThreeManifold.PL

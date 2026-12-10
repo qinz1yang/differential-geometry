@@ -12,8 +12,8 @@ import all DifferentialGeometry.Geometry.TensorField.Mixed.Fiber
 @[expose] public section
 
 namespace DifferentialGeometry
-open DifferentialGeometry.Tensor.Mixed DifferentialGeometry.Tensor.Multilinear
-    DifferentialGeometry.Tensor.Product
+open DifferentialGeometry.Geometry.TensorField.Mixed DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+    DifferentialGeometry.Analysis.TensorProduct
 
 noncomputable section
 
@@ -32,7 +32,7 @@ variable {E : B → Type*} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace
   [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
 
-attribute [local instance] DifferentialGeometry.Tensor.Mixed.instFiniteDimensionalContinuousMultilinearMapFinContinuousLinearMapId_differentialGeometry
+attribute [local instance] DifferentialGeometry.Geometry.TensorField.Mixed.instFiniteDimensionalContinuousMultilinearMapFinContinuousLinearMapId_differentialGeometry
 
 local instance instNormedAddCommGroupContinuousMultilinearMapFinContinuousLinearMapIdDifferentialGeometry
     (r : ℕ) : NormedAddCommGroup

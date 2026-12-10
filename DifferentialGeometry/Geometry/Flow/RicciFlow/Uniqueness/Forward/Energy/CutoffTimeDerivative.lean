@@ -7,8 +7,8 @@ public section
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
+open Bundle Manifold MeasureTheory Set DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Family DifferentialGeometry.Geometry.Curvature
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow

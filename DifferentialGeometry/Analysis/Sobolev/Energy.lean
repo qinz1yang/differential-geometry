@@ -9,7 +9,6 @@ public import DifferentialGeometry.Analysis.Sobolev.L2Normalization
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
@@ -19,15 +18,14 @@ open MeasureTheory Set Filter Topology Bundle Manifold Function
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
-namespace Geometry
-namespace Flow
-namespace RicciFlow
-namespace Perelman
+namespace Analysis.Sobolev
 
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -36,8 +34,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
   [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_cutoff_energy
     (g : SmoothRiemannianMetric I M) (a : M) {r : ℝ} (hr : 0 < r) :
     ∃ φ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ φ ∧
@@ -68,14 +66,14 @@ theorem exists_cutoff_energy
     exact isOpen_lt
       (by
         unfold riemannianEDistOf
-        exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g a)
+        exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g a)
       continuous_const
   have hA : IsOpen A := by
     dsimp only [A]
     exact isOpen_lt
       (by
         unfold riemannianEDistOf
-        exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g a)
+        exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g a)
       continuous_const
   have hAne : A.Nonempty := by
     refine ⟨a, ?_⟩
@@ -174,7 +172,7 @@ theorem exists_cutoff_energy
       exact hsum
     exact (ENNReal.add_le_add_iff_left hhalf_top).1 hhalves
   · have hu_diff : ∀ᵐ x ∂μ, MDifferentiableAt I 𝓘(ℝ, ℝ) u x :=
-      DifferentialGeometry.Analysis.Sobolev.Chart.ae_mdiff_of_lip
+      DifferentialGeometry.Analysis.Sobolev.Manifold.ae_mdiff_of_lip
         (I := I) g (riemTent_lip g a hr)
     have hφ_diff : ∀ᵐ x ∂μ, MDifferentiableAt I 𝓘(ℝ, ℝ) φ x :=
       Filter.Eventually.of_forall fun x => hφ.mdifferentiableAt (by norm_num)
@@ -199,7 +197,7 @@ theorem exists_cutoff_energy
       intro x
       by_cases hx : x ∈ U
       · rw [Set.indicator_of_mem hx]
-        exact DifferentialGeometry.Geometry.Riemannian.grad_norm_le_lip_all
+        exact DifferentialGeometry.Geometry.Operator.Gradient.grad_norm_le_lip_all
           (I := I) g (riemTent_lip g a hr)
       · rw [Set.indicator_of_notMem hx]
         have hzero : gradFun (I := I) g u x = (0 : TangentSpace I x) := by
@@ -290,9 +288,9 @@ theorem exists_cutoff_energy
         add_le_add hgu_l2 (hgraderr.trans (hεq))
       _ = ENNReal.ofReal (5 / r) * (μ U) ^ (1 / 2 : ℝ) := hfive
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem _root_.DifferentialGeometry.Analysis.Sobolev.exists_l2_normalized_cutoff_with_energy_bound
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem exists_l2_normalized_cutoff_with_energy_bound
     (g : SmoothRiemannianMetric I M) (a : M)
     {r : ℝ} (hr : 0 < r) :
     ∃ v : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ v ∧
@@ -324,7 +322,7 @@ theorem _root_.DifferentialGeometry.Analysis.Sobolev.exists_l2_normalized_cutoff
     exact isOpen_lt
       (by
         unfold riemannianEDistOf
-        exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g a)
+        exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g a)
       continuous_const
   have hAne : A.Nonempty := by
     refine ⟨a, ?_⟩
@@ -394,9 +392,9 @@ theorem _root_.DifferentialGeometry.Analysis.Sobolev.exists_l2_normalized_cutoff
       _ ≤ (gradScale.toReal / massScale.toReal) ^ 2 :=
         pow_le_pow_left₀ (div_nonneg ENNReal.toReal_nonneg hφnorm_pos.le) hratio 2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem _root_.DifferentialGeometry.Analysis.Sobolev.exists_cutoff_wform
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem exists_cutoff_wform
     (g : SmoothRiemannianMetric I M) (a : M)
     {r : ℝ} (hr : 0 < r) {R : M → ℝ} (hRcont : Continuous R)
     {tau K C : ℝ} (htau : 0 ≤ tau)
@@ -447,7 +445,7 @@ theorem _root_.DifferentialGeometry.Analysis.Sobolev.exists_cutoff_wform
     (hRcont.mul (hv.continuous.pow 2)).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   refine ⟨v, hv, hvsupp, hvmass, hvgradi, ?_⟩
-  exact DifferentialGeometry.Integral.Measure.weighted_log_entropy_integral_le
+  exact DifferentialGeometry.Analysis.Integration.Entropy.weighted_log_entropy_integral_le
     (U := U) (v := v) (R := R)
     (gradSq := fun x => g.inner x (gradFun (I := I) g v x)
       (gradFun (I := I) g v x))
@@ -455,8 +453,8 @@ theorem _root_.DifferentialGeometry.Analysis.Sobolev.exists_cutoff_wform
     hv.continuous.measurable hv2i hvmass henti hvsupp hvgradi hvenergy hRi
     (fun x hx => hR x hx) htau
 
-end Perelman
-end RicciFlow
-end Flow
-end Geometry
+
+
+
+end Analysis.Sobolev
 end DifferentialGeometry

@@ -123,9 +123,9 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -438,6 +438,6 @@ theorem outerProfile_rightAngle_canonical (Y₁ Y₂ : ℝ) (hY : Y₁ < Y₂) {
 
 end Regression
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

@@ -14,7 +14,6 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def cubeStaircasePoint : Fin 3 → unitInterval := ![⟨3/4, by norm_num⟩,⟨1/2, by norm_num⟩,⟨1/4, by norm_num⟩]
 
@@ -87,29 +86,29 @@ theorem staircaseSimplex_refl_eq_cubeStaircasePoint_coordinates
 theorem staircaseSimplex_refl_face_ne_cubeStaircasePoint (i : Fin 4)
     (q : coordinateSet ℝ (Fin 3)) :
     staircaseSimplex (Equiv.refl (Fin 3))
-      ((coordinateHomeomorph ℝ _).symm (SimplexDegree.orientedSimplexFace i q)) ≠
+      ((coordinateHomeomorph ℝ _).symm (Homology.orientedSimplexFace i q)) ≠
       cubeStaircasePoint := by
   intro h
   have hh := staircaseSimplex_refl_eq_cubeStaircasePoint_coordinates _ h i
-  have hi : (SimplexDegree.orientedSimplexFace i q).val i = 0 := by
+  have hi : (Homology.orientedSimplexFace i q).val i = 0 := by
     change FunOnFinite.linearMap ℝ ℝ i.succAbove (q : Fin 3 → ℝ) i = 0
     rw [FunOnFinite.linearMap_apply_apply]
     apply Finset.sum_eq_zero
     intro j hj
     exact False.elim (Fin.succAbove_ne i j (Finset.mem_filter.mp hj).2)
-  change (SimplexDegree.orientedSimplexFace i q).val i = (1 / 4 : ℝ) at hh
+  change (Homology.orientedSimplexFace i q).val i = (1 / 4 : ℝ) at hh
   rw [hi] at hh
   norm_num at hh
 
 theorem integralSimplexChain_comp_relativeProjection_eq_zero_of_mem {X : Type u} [TopologicalSpace X]
     (n : ℕ) (A : Set X) (σ : C(coordinateSet ℝ (Fin (n + 1)), X))
     (hσ : ∀ t, σ t ∈ A) :
-    SimplexDegree.integralSimplexChain n σ ≫ (integralRelativeProjection A).f n = 0 := by
+    Homology.integralSimplexChain n σ ≫ (integralRelativeProjection A).f n = 0 := by
   let τ : C(coordinateSet ℝ (Fin (n + 1)), A) :=
     ⟨fun t => ⟨σ t, hσ t⟩, σ.continuous.subtype_mk _⟩
-  have hchain : SimplexDegree.integralSimplexChain n τ ≫
+  have hchain : Homology.integralSimplexChain n τ ≫
       (integralSingularChainMap (singularSubspaceInclusion A)).f n =
-      SimplexDegree.integralSimplexChain n σ :=
+      Homology.integralSimplexChain n σ :=
     SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of A))
       (TopCat.toSSet.obj (TopCat.of X))
       (TopCat.toSSet.map (TopCat.ofHom (singularSubspaceInclusion A)))
@@ -133,7 +132,7 @@ private theorem integralChainHom_cubeTetrahedralChain_image {X : Type u} [Topolo
     (f : C(Fin 3 → unitInterval, X)) :
     integralChainHom 3 (singularChainImageGen 3 f cubeTetrahedralChain) =
       ∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) •
-        SimplexDegree.integralSimplexChain 3 ((f.comp (staircaseSimplex e)).comp
+        Homology.integralSimplexChain 3 ((f.comp (staircaseSimplex e)).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩) := by
   apply ModuleCat.hom_ext
   apply LinearMap.ext
@@ -172,7 +171,7 @@ private theorem cubeChain_image_comp_projection_eq_simplex {X : Type u} [Topolog
       ∀ t, f (staircaseSimplex e t) ≠ p) :
     integralChainHom 3 (singularChainImageGen 3 f cubeTetrahedralChain) ≫
         (integralRelativeProjection ({p}ᶜ : Set X)).f 3 =
-      SimplexDegree.integralSimplexChain 3 ((f.comp (staircaseSimplex (Equiv.refl (Fin 3)))).comp
+      Homology.integralSimplexChain 3 ((f.comp (staircaseSimplex (Equiv.refl (Fin 3)))).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩) ≫
         (integralRelativeProjection ({p}ᶜ : Set X)).f 3 := by
   classical
@@ -199,7 +198,7 @@ theorem liftedCubeTetrahedralChain_comp_projection :
     integralChainHom 3 liftedCubeTetrahedralChain.{u} ≫
         (integralRelativeProjection ({ULift.up cubeStaircasePoint}ᶜ :
           Set (ULift.{u} (Fin 3 → unitInterval)))).f 3 =
-      SimplexDegree.integralSimplexChain 3
+      Homology.integralSimplexChain 3
           ((liftedCubeUp.comp (staircaseSimplex (Equiv.refl (Fin 3)))).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩) ≫
         (integralRelativeProjection ({ULift.up cubeStaircasePoint}ᶜ :
@@ -210,7 +209,7 @@ theorem liftedCubeTetrahedralChain_comp_projection :
 theorem liftedCubeSimplex_faces (i : Fin 4) (q : coordinateSet ℝ (Fin 3)) :
     ((liftedCubeUp.{u}.comp (staircaseSimplex (Equiv.refl (Fin 3)))).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩)
-        (SimplexDegree.orientedSimplexFace i q) ≠ ULift.up cubeStaircasePoint :=
+        (Homology.orientedSimplexFace i q) ≠ ULift.up cubeStaircasePoint :=
   fun h => staircaseSimplex_refl_face_ne_cubeStaircasePoint i q (ULift.up_inj.mp h)
 
 theorem liftedCubeTetrahedralChain_local_boundary :
@@ -221,12 +220,12 @@ theorem liftedCubeTetrahedralChain_local_boundary :
         Set (ULift.{u} (Fin 3 → unitInterval)))).d 3 2 = 0 := by
   rw [liftedCubeTetrahedralChain_comp_projection]
   exact integralRelativeChain_projection_boundary 1 _
-    (SimplexDegree.integralSimplexChain 3
+    (Homology.integralSimplexChain 3
       ((liftedCubeUp.comp (staircaseSimplex (Equiv.refl (Fin 3)))).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩))
-    (SimplexDegree.puncturedSimplexBoundary (ULift.up cubeStaircasePoint) _
+    (Homology.puncturedSimplexBoundary (ULift.up cubeStaircasePoint) _
       liftedCubeSimplex_faces)
-    (SimplexDegree.puncturedSimplexBoundary_chain (ULift.up cubeStaircasePoint) _
+    (Homology.puncturedSimplexBoundary_chain (ULift.up cubeStaircasePoint) _
       liftedCubeSimplex_faces)
 
 def liftedCubeLocalClass : integralLocalHomology 3
@@ -237,11 +236,11 @@ def liftedCubeLocalClass : integralLocalHomology 3
     liftedCubeTetrahedralChain_local_boundary
 
 theorem liftedCubeLocalClass_eq_simplexLocalClass :
-    liftedCubeLocalClass.{u} = SimplexDegree.simplexLocalClass (ULift.up cubeStaircasePoint)
+    liftedCubeLocalClass.{u} = Homology.simplexLocalClass (ULift.up cubeStaircasePoint)
       ((liftedCubeUp.comp (staircaseSimplex (Equiv.refl (Fin 3)))).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩)
       liftedCubeSimplex_faces := by
-  unfold liftedCubeLocalClass SimplexDegree.simplexLocalClass
+  unfold liftedCubeLocalClass Homology.simplexLocalClass
   apply congrArg (fun k : integralSingularCoefficients ⟶
     (integralRelativeChains ({ULift.up cubeStaircasePoint}ᶜ :
       Set (ULift.{u} (Fin 3 → unitInterval)))).homology 3 => k (ULift.up 1))

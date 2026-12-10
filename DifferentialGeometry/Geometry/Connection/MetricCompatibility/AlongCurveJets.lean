@@ -4,6 +4,8 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
 
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+
 public section
 
 noncomputable section
@@ -89,7 +91,7 @@ theorem iteratedDeriv_inner
 end IsMetricCompatible
 end CovariantDerivative
 
-namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection.MetricCompatibility
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -112,8 +114,8 @@ private theorem contDiffAt_inner_along
   rw [contMDiffAt_totalSpace_iff] at htotal
   exact htotal.2.contDiffAt
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem eventually_deriv_inner
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
     {V W : ∀ t, TangentSpace I (γ t)} {t : ℝ}
@@ -122,8 +124,8 @@ private theorem eventually_deriv_inner
     (hW : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
       (fun s => (⟨γ s, W s⟩ : TangentBundle I M)) t) :
     deriv (fun s => g.inner (γ s) (V s) (W s)) =ᶠ[𝓝 t]
-      fun s => g.inner (γ s) (V s) (covDerivAlong g γ W s) +
-        g.inner (γ s) (covDerivAlong g γ V s) (W s) := by
+      fun s => g.inner (γ s) (V s) (Derivative.CovariantDerivativeAlong.covDerivAlong g γ W s) +
+        g.inner (γ s) (Derivative.CovariantDerivativeAlong.covDerivAlong g γ V s) (W s) := by
   let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   have hmetric : @_root_.CovariantDerivative.IsMetricCompatible E _ _ H _ I M
       inferInstance inferInstance E inferInstance inferInstance (TangentSpace I)
@@ -141,11 +143,11 @@ private theorem eventually_deriv_inner
     (hWs.mdifferentiableAt (by simp)).mdifferentiableWithinAt
   rw [derivWithin_univ,
     show (Connection.leviCivitaConnection g).derivAlongWithin γ V Set.univ s =
-      covDerivAlong g γ V s from
+      Derivative.CovariantDerivativeAlong.covDerivAlong g γ V s from
       Connection.derivAlongWithin_leviCivita_eq_covDerivAlong g γ V Filter.univ_mem
         (hγ.mdifferentiableAt (by simp)) BoundarylessManifold.isInteriorPoint,
     show (Connection.leviCivitaConnection g).derivAlongWithin γ W Set.univ s =
-      covDerivAlong g γ W s from
+      Derivative.CovariantDerivativeAlong.covDerivAlong g γ W s from
       Connection.derivAlongWithin_leviCivita_eq_covDerivAlong g γ W Filter.univ_mem
         (hγ.mdifferentiableAt (by simp)) BoundarylessManifold.isInteriorPoint] at h
   exact h.trans (add_comm _ _)
@@ -159,7 +161,7 @@ theorem iteratedDeriv_inner
       (fun s => (⟨γ s, W s⟩ : TangentBundle I M)) t) :
     iteratedDeriv n (fun s => g.inner (γ s) (V s) (W s)) t =
       ∑ k ∈ Finset.range (n + 1), n.choose k • g.inner (γ t)
-        (((covDerivAlong g γ)^[k]) V t) (((covDerivAlong g γ)^[n - k]) W t) := by
+        (((Derivative.CovariantDerivativeAlong.covDerivAlong g γ)^[k]) V t) (((Derivative.CovariantDerivativeAlong.covDerivAlong g γ)^[n - k]) W t) := by
   induction n generalizing V W with
   | zero => simp
   | succ n ih =>
@@ -189,4 +191,4 @@ theorem iteratedDeriv_inner
       one_smul, Nat.sub_self, hchoose, zero_smul, add_zero]
     abel
 
-end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+end DifferentialGeometry.Geometry.Connection.MetricCompatibility

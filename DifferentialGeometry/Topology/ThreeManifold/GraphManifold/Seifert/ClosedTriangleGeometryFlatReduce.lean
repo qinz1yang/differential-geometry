@@ -56,23 +56,22 @@ open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 
-namespace ClosedTriangle
 
-open TwoConeFold
+
 
 section SectorsT
 
 variable {σ : Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
-theorem mem_triangle_of_discOne {z : ℂ} (hd : z ∈ discOne D) (h0 : 0 ≤ arg (σ.rotOne z))
+theorem mem_triangle_of_discOne {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discOne D) (h0 : 0 ≤ arg (σ.rotOne z))
     (h1 : arg (σ.rotOne z) ≤ σ.θ₁) : z ∈ σ.triangle := by
   intro i
   fin_cases i
-  · have := wallSide_zero_of_mem_discOne D hd
+  · have := ClosedTriangleGeometryFlatDiscs.wallSide_zero_of_mem_discOne D hd
     change 0 ≤ σ.wallSide 0 z
-    linarith only [this, rhoZero_pos (σ := σ)]
+    linarith only [this, ClosedTriangleGeometryFlatDiscs.rhoZero_pos (σ := σ)]
   · change 0 ≤ σ.wallSide 1 z
     rw [σ.wallSide_one_eq_im_rotOne]
     exact arg_nonneg_iff.mp h0
@@ -80,19 +79,19 @@ theorem mem_triangle_of_discOne {z : ℂ} (hd : z ∈ discOne D) (h0 : 0 ≤ arg
     rw [σ.wallSide_two_eq_rotOne]
     linarith only [Complex.im_rot_nonpos_of_arg_le σ.θ₁_pos σ.θ₁_le h0 h1]
 
-theorem mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D) (h0 : 0 ≤ arg (σ.rotTwo z))
+theorem mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discTwo D) (h0 : 0 ≤ arg (σ.rotTwo z))
     (h1 : arg (σ.rotTwo z) ≤ σ.θ₂) : z ∈ σ.triangle := by
   intro i
   fin_cases i
   · change 0 ≤ σ.wallSide 0 z
     rw [σ.wallSide_zero_eq_rotTwo]
     linarith only [Complex.im_rot_nonpos_of_arg_le σ.θ₂_pos σ.θ₂_le h0 h1]
-  · have := wallSide_one_of_mem_discTwo D hd
+  · have := ClosedTriangleGeometryFlatDiscs.wallSide_one_of_mem_discTwo D hd
     change 0 ≤ σ.wallSide 1 z
-    linarith only [this, rhoZero_pos (σ := σ)]
+    linarith only [this, ClosedTriangleGeometryFlatDiscs.rhoZero_pos (σ := σ)]
   · exact arg_nonneg_iff.mp h0
 
-theorem mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D) (h0 : 0 ≤ arg z)
+theorem mem_triangle_of_discThree {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discThree D) (h0 : 0 ≤ arg z)
     (h1 : arg z ≤ σ.θ₃) : z ∈ σ.triangle := by
   intro i
   fin_cases i
@@ -100,18 +99,18 @@ theorem mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D) (h0 : 0 ≤
   · change 0 ≤ σ.wallSide 1 z
     rw [σ.wallSide_one_eq_rotThree]
     linarith only [Complex.im_rot_nonpos_of_arg_le σ.θ₃_pos σ.θ₃_le h0 h1]
-  · have := wallSide_two_of_mem_discThree D hd
+  · have := ClosedTriangleGeometryFlatDiscs.wallSide_two_of_mem_discThree D hd
     change 0 ≤ σ.wallSide 2 z
-    linarith only [this, rhoZero_pos (σ := σ)]
+    linarith only [this, ClosedTriangleGeometryFlatDiscs.rhoZero_pos (σ := σ)]
 
-theorem refl_one_mem_triangle {z : ℂ} (hd : z ∈ discOne D) (h0 : -σ.θ₁ ≤ arg (σ.rotOne z))
+theorem refl_one_mem_triangle {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discOne D) (h0 : -σ.θ₁ ≤ arg (σ.rotOne z))
     (h1 : arg (σ.rotOne z) < 0) : σ.refl 1 z ∈ σ.triangle := by
   have ha := Complex.arg_conj_of_neg h1
-  apply mem_triangle_of_discOne D (refl_one_mem_discOne D hd)
+  apply mem_triangle_of_discOne D (ClosedTriangleGeometryFlatFold.refl_one_mem_discOne D hd)
   · rw [σ.rotOne_refl_one, ha]; linarith only [h1]
   · rw [σ.rotOne_refl_one, ha]; linarith only [h0]
 
-theorem conj_mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D)
+theorem conj_mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discTwo D)
     (h0 : σ.θ₂ < arg (σ.rotTwo z)) (h1 : arg (σ.rotTwo z) < 2 * σ.θ₂) :
     conj z ∈ σ.triangle := by
   have hθ := σ.θ₂_pos
@@ -129,139 +128,139 @@ theorem conj_mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D)
     push_cast
     ring
   have harg : arg (σ.rotTwo (conj z)) = 2 * σ.θ₂ - arg (σ.rotTwo z) := by
-    rw [hr, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.arg_exp_mul_of_mem hcw (by rw [hneg]; linarith only [h1, Real.pi_pos])
+    rw [hr, Complex.arg_exp_mul_of_mem hcw (by rw [hneg]; linarith only [h1, Real.pi_pos])
       (by rw [hneg]; linarith only [h0, hθ', Real.pi_pos]), hneg]
     ring
-  apply mem_triangle_of_discTwo D (conj_mem_discTwo D hd)
+  apply mem_triangle_of_discTwo D (ClosedTriangleGeometryFlatLifts.conj_mem_discTwo D hd)
   · rw [harg]; linarith only [h1]
   · rw [harg]; linarith only [h0]
 
-theorem conj_mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D)
+theorem conj_mem_triangle_of_discThree {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discThree D)
     (h0 : -σ.θ₃ ≤ arg z) (h1 : arg z < 0) : conj z ∈ σ.triangle := by
   have ha := Complex.arg_conj_of_neg h1
-  apply mem_triangle_of_discThree D (conj_mem_discThree D hd)
+  apply mem_triangle_of_discThree D (ClosedTriangleGeometryFlatLifts.conj_mem_discThree D hd)
   · rw [ha]; linarith only [h1]
   · rw [ha]; linarith only [h0]
 
-theorem ne_vertices_of_discOne {z : ℂ} (hd : z ∈ discOne D) (h : σ.rotOne z ≠ 0) :
+theorem ne_vertices_of_discOne {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discOne D) (h : σ.rotOne z ≠ 0) :
     z ≠ 0 ∧ z ≠ σ.vertexOne ∧ z ≠ σ.vertexTwo := by
   refine ⟨fun h0 => ?_, fun h1 => h (by rw [h1, σ.rotOne_vertexOne]), fun h2 => ?_⟩
-  · apply disjoint_left.mp (disjoint_discOne_discThree D) hd
-    change ‖z‖ < _; rw [h0, norm_zero]; exact radThree_pos D
-  · apply disjoint_left.mp (disjoint_discOne_discTwo D) hd
-    change ‖z - σ.vertexTwo‖ < _; rw [h2, sub_self, norm_zero]; exact radTwo_pos D
+  · apply disjoint_left.mp (ClosedTriangleGeometryFlatDiscs.disjoint_discOne_discThree D) hd
+    change ‖z‖ < _; rw [h0, norm_zero]; exact ClosedTriangleGeometryFlatDiscs.radThree_pos D
+  · apply disjoint_left.mp (ClosedTriangleGeometryFlatDiscs.disjoint_discOne_discTwo D) hd
+    change ‖z - σ.vertexTwo‖ < _; rw [h2, sub_self, norm_zero]; exact ClosedTriangleGeometryFlatDiscs.radTwo_pos D
 
-theorem ne_vertices_of_discTwo {z : ℂ} (hd : z ∈ discTwo D) (h : σ.rotTwo z ≠ 0) :
+theorem ne_vertices_of_discTwo {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discTwo D) (h : σ.rotTwo z ≠ 0) :
     z ≠ 0 ∧ z ≠ σ.vertexOne ∧ z ≠ σ.vertexTwo := by
   refine ⟨fun h0 => ?_, fun h1 => ?_, fun h2 => h (by rw [h2, σ.rotTwo_vertexTwo])⟩
-  · apply disjoint_left.mp (disjoint_discTwo_discThree D) hd
-    change ‖z‖ < _; rw [h0, norm_zero]; exact radThree_pos D
-  · apply disjoint_left.mp (disjoint_discOne_discTwo D) _ hd
-    change ‖z - σ.vertexOne‖ < _; rw [h1, sub_self, norm_zero]; exact radOne_pos D
+  · apply disjoint_left.mp (ClosedTriangleGeometryFlatDiscs.disjoint_discTwo_discThree D) hd
+    change ‖z‖ < _; rw [h0, norm_zero]; exact ClosedTriangleGeometryFlatDiscs.radThree_pos D
+  · apply disjoint_left.mp (ClosedTriangleGeometryFlatDiscs.disjoint_discOne_discTwo D) _ hd
+    change ‖z - σ.vertexOne‖ < _; rw [h1, sub_self, norm_zero]; exact ClosedTriangleGeometryFlatDiscs.radOne_pos D
 
-theorem ne_vertices_of_discThree {z : ℂ} (hd : z ∈ discThree D) (h : z ≠ 0) :
+theorem ne_vertices_of_discThree {z : ℂ} (hd : z ∈ ClosedTriangleGeometryFlatDiscs.discThree D) (h : z ≠ 0) :
     z ≠ 0 ∧ z ≠ σ.vertexOne ∧ z ≠ σ.vertexTwo := by
   refine ⟨h, fun h1 => ?_, fun h2 => ?_⟩
-  · apply disjoint_left.mp (disjoint_discOne_discThree D) _ hd
-    change ‖z - σ.vertexOne‖ < _; rw [h1, sub_self, norm_zero]; exact radOne_pos D
-  · apply disjoint_left.mp (disjoint_discTwo_discThree D) _ hd
-    change ‖z - σ.vertexTwo‖ < _; rw [h2, sub_self, norm_zero]; exact radTwo_pos D
+  · apply disjoint_left.mp (ClosedTriangleGeometryFlatDiscs.disjoint_discOne_discThree D) _ hd
+    change ‖z - σ.vertexOne‖ < _; rw [h1, sub_self, norm_zero]; exact ClosedTriangleGeometryFlatDiscs.radOne_pos D
+  · apply disjoint_left.mp (ClosedTriangleGeometryFlatDiscs.disjoint_discTwo_discThree D) _ hd
+    change ‖z - σ.vertexTwo‖ < _; rw [h2, sub_self, norm_zero]; exact ClosedTriangleGeometryFlatDiscs.radTwo_pos D
 
-theorem ne_vertices_of_intT {z : ℂ} (h : z ∈ intT σ) :
+theorem ne_vertices_of_intT {z : ℂ} (h : z ∈ ClosedTriangleGeometryFlatPatches.intT σ) :
     z ≠ 0 ∧ z ≠ σ.vertexOne ∧ z ≠ σ.vertexTwo :=
-  ⟨ne_zero_of_mem_intT h, ne_vertexOne_of_mem_intT h, ne_vertexTwo_of_mem_intT h⟩
+  ⟨ClosedTriangleGeometryFlatPatches.ne_zero_of_mem_intT h, ClosedTriangleGeometryFlatWalls.ne_vertexOne_of_mem_intT h, ClosedTriangleGeometryFlatWalls.ne_vertexTwo_of_mem_intT h⟩
 
-theorem ne_zero_of_main {z : ℂ} (hm : z ∈ mainSet D) : z ≠ 0 := by
-  have hk := kap_pos D
+theorem ne_zero_of_main {z : ℂ} (hm : z ∈ ClosedTriangleGeometryFlatPatches.mainSet D) : z ≠ 0 := by
+  have hk := ClosedTriangleGeometryFlatDiscs.kap_pos D
   rintro rfl
   rcases hm with ((h | h) | h) | h
-  · exact ne_zero_of_mem_intT h rfl
+  · exact ClosedTriangleGeometryFlatPatches.ne_zero_of_mem_intT h rfl
   · have := h.2.1; rw [σ.wallSide_one_zero] at this; linarith only [this, hk]
   · have := h.2.1; rw [σ.wallSide_zero_zero] at this; linarith only [this, hk]
   · have := h.2.1; rw [σ.wallSide_zero_zero] at this; linarith only [this, hk]
 
 end SectorsT
 
-def reducedSet (K : FlatDatum) : Set ModelCoordinates :=
-  {y | planeOf y = K.σ.vertexOne ∨ planeOf y = K.σ.vertexTwo ∨ planeOf y = 0 ∨
-    (planeOf y ∈ K.σ.triangle ∧ planeOf y ≠ 0 ∧ planeOf y ≠ K.σ.vertexOne ∧
-      planeOf y ≠ K.σ.vertexTwo) ∨
-    (conj (planeOf y) ∈ K.σ.triangle ∧ conj (planeOf y) ≠ 0 ∧ conj (planeOf y) ≠ K.σ.vertexOne ∧
-      conj (planeOf y) ≠ K.σ.vertexTwo)}
+def reducedSet (K : ClosedTriangleGeometryFlatLifts.FlatDatum) : Set ModelCoordinates :=
+  {y | SolidTorus.planeOf y = K.σ.vertexOne ∨ SolidTorus.planeOf y = K.σ.vertexTwo ∨ SolidTorus.planeOf y = 0 ∨
+    (SolidTorus.planeOf y ∈ K.σ.triangle ∧ SolidTorus.planeOf y ≠ 0 ∧ SolidTorus.planeOf y ≠ K.σ.vertexOne ∧
+      SolidTorus.planeOf y ≠ K.σ.vertexTwo) ∨
+    (conj (SolidTorus.planeOf y) ∈ K.σ.triangle ∧ conj (SolidTorus.planeOf y) ≠ 0 ∧ conj (SolidTorus.planeOf y) ≠ K.σ.vertexOne ∧
+      conj (SolidTorus.planeOf y) ≠ K.σ.vertexTwo)}
 
 section Iterate
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
-  (hc : d.ports = 0) (h3 : d.cones.length = 3) (K : FlatDatum)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : BlockCharts.SeifertBlockCharts W d)
+  (hc : d.ports = 0) (h3 : d.cones.length = 3) (K : ClosedTriangleGeometryFlatLifts.FlatDatum)
 
-theorem discOne_subset_domain {x : ModelCoordinates} (hd : planeOf x ∈ discOne K.D) :
-    x ∈ flatDomain K := by
-  change planeOf x ∈ flatBase K
-  simp only [flatBase, mem_union]
+theorem discOne_subset_domain {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatDiscs.discOne K.D) :
+    x ∈ ClosedTriangleGeometryFlatFold.flatDomain K := by
+  change SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatFold.flatBase K
+  simp only [ClosedTriangleGeometryFlatFold.flatBase, mem_union]
   exact Or.inl (Or.inl (Or.inl (Or.inr hd)))
 
-theorem discTwo_subset_domain {x : ModelCoordinates} (hd : planeOf x ∈ discTwo K.D) :
-    x ∈ flatDomain K := by
-  change planeOf x ∈ flatBase K
-  simp only [flatBase, mem_union]
+theorem discTwo_subset_domain {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatDiscs.discTwo K.D) :
+    x ∈ ClosedTriangleGeometryFlatFold.flatDomain K := by
+  change SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatFold.flatBase K
+  simp only [ClosedTriangleGeometryFlatFold.flatBase, mem_union]
   exact Or.inl (Or.inr hd)
 
-theorem discThree_subset_domain {x : ModelCoordinates} (hd : planeOf x ∈ discThree K.D) :
-    x ∈ flatDomain K := by
-  change planeOf x ∈ flatBase K
-  simp only [flatBase, mem_union]
+theorem discThree_subset_domain {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatDiscs.discThree K.D) :
+    x ∈ ClosedTriangleGeometryFlatFold.flatDomain K := by
+  change SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatFold.flatBase K
+  simp only [ClosedTriangleGeometryFlatFold.flatBase, mem_union]
   exact Or.inr hd
 
-theorem iterate_screwOne {x : ModelCoordinates} (hd : planeOf x ∈ discOne K.D) (k : ℕ) :
-    FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x (K.screwOne^[k] x) ∧
-      planeOf (K.screwOne^[k] x) ∈ discOne K.D ∧
-      K.σ.rotOne (planeOf (K.screwOne^[k] x)) =
-        (Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) ^ k * K.σ.rotOne (planeOf x) := by
+theorem iterate_screwOne {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatDiscs.discOne K.D) (k : ℕ) :
+    ClosedTriangleGeometryRelation.FoldRel K.m.coneProfile.metric (ClosedTriangleGeometryFlatFold.flatDomain K) (ClosedTriangleGeometryFlatFold.flatMap C hc h3 K) x (K.screwOne^[k] x) ∧
+      SolidTorus.planeOf (K.screwOne^[k] x) ∈ ClosedTriangleGeometryFlatDiscs.discOne K.D ∧
+      K.σ.rotOne (SolidTorus.planeOf (K.screwOne^[k] x)) =
+        (Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) ^ k * K.σ.rotOne (SolidTorus.planeOf x) := by
   induction k with
-  | zero => exact ⟨FoldRel.refl (flatDomain K).isOpen (discOne_subset_domain K hd), hd,
+  | zero => exact ⟨ClosedTriangleGeometryRelation.FoldRel.refl (ClosedTriangleGeometryFlatFold.flatDomain K).isOpen (discOne_subset_domain K hd), hd,
       by simp only [Function.iterate_zero_apply, pow_zero, one_mul]⟩
   | succ k ih =>
     obtain ⟨hr, hd', hrot⟩ := ih
     rw [Function.iterate_succ_apply']
-    refine ⟨hr.trans (foldRel_screwOne C hc h3 K hd'), K.screwOne_mem_discOne hd', ?_⟩
+    refine ⟨hr.trans (ClosedTriangleGeometryFlatMoves.foldRel_screwOne C hc h3 K hd'), K.screwOne_mem_discOne hd', ?_⟩
     rw [K.rotOne_screwOne, hrot, pow_succ]
     ring
 
-theorem iterate_screwTwo {x : ModelCoordinates} (hd : planeOf x ∈ discTwo K.D) (k : ℕ) :
-    FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x (K.screwTwo^[k] x) ∧
-      planeOf (K.screwTwo^[k] x) ∈ discTwo K.D ∧
-      K.σ.rotTwo (planeOf (K.screwTwo^[k] x)) =
-        (Circle.exp (-2 * Real.pi / K.σ.p₂) : ℂ) ^ k * K.σ.rotTwo (planeOf x) := by
+theorem iterate_screwTwo {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatDiscs.discTwo K.D) (k : ℕ) :
+    ClosedTriangleGeometryRelation.FoldRel K.m.coneProfile.metric (ClosedTriangleGeometryFlatFold.flatDomain K) (ClosedTriangleGeometryFlatFold.flatMap C hc h3 K) x (K.screwTwo^[k] x) ∧
+      SolidTorus.planeOf (K.screwTwo^[k] x) ∈ ClosedTriangleGeometryFlatDiscs.discTwo K.D ∧
+      K.σ.rotTwo (SolidTorus.planeOf (K.screwTwo^[k] x)) =
+        (Circle.exp (-2 * Real.pi / K.σ.p₂) : ℂ) ^ k * K.σ.rotTwo (SolidTorus.planeOf x) := by
   induction k with
-  | zero => exact ⟨FoldRel.refl (flatDomain K).isOpen (discTwo_subset_domain K hd), hd,
+  | zero => exact ⟨ClosedTriangleGeometryRelation.FoldRel.refl (ClosedTriangleGeometryFlatFold.flatDomain K).isOpen (discTwo_subset_domain K hd), hd,
       by simp only [Function.iterate_zero_apply, pow_zero, one_mul]⟩
   | succ k ih =>
     obtain ⟨hr, hd', hrot⟩ := ih
     rw [Function.iterate_succ_apply']
-    refine ⟨hr.trans (foldRel_screwTwo C hc h3 K hd'), K.screwTwo_mem_discTwo hd', ?_⟩
+    refine ⟨hr.trans (ClosedTriangleGeometryFlatMoves.foldRel_screwTwo C hc h3 K hd'), K.screwTwo_mem_discTwo hd', ?_⟩
     rw [K.rotTwo_screwTwo, hrot, pow_succ]
     ring
 
-theorem iterate_screwThree {x : ModelCoordinates} (hd : planeOf x ∈ discThree K.D) (k : ℕ) :
-    FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x (K.screwThree^[k] x) ∧
-      planeOf (K.screwThree^[k] x) ∈ discThree K.D ∧
-      planeOf (K.screwThree^[k] x) =
-        (Circle.exp (-2 * Real.pi / K.σ.p₃) : ℂ) ^ k * planeOf x := by
+theorem iterate_screwThree {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatDiscs.discThree K.D) (k : ℕ) :
+    ClosedTriangleGeometryRelation.FoldRel K.m.coneProfile.metric (ClosedTriangleGeometryFlatFold.flatDomain K) (ClosedTriangleGeometryFlatFold.flatMap C hc h3 K) x (K.screwThree^[k] x) ∧
+      SolidTorus.planeOf (K.screwThree^[k] x) ∈ ClosedTriangleGeometryFlatDiscs.discThree K.D ∧
+      SolidTorus.planeOf (K.screwThree^[k] x) =
+        (Circle.exp (-2 * Real.pi / K.σ.p₃) : ℂ) ^ k * SolidTorus.planeOf x := by
   induction k with
-  | zero => exact ⟨FoldRel.refl (flatDomain K).isOpen (discThree_subset_domain K hd), hd,
+  | zero => exact ⟨ClosedTriangleGeometryRelation.FoldRel.refl (ClosedTriangleGeometryFlatFold.flatDomain K).isOpen (discThree_subset_domain K hd), hd,
       by simp only [Function.iterate_zero_apply, pow_zero, one_mul]⟩
   | succ k ih =>
     obtain ⟨hr, hd', hrot⟩ := ih
     rw [Function.iterate_succ_apply']
-    refine ⟨hr.trans (foldRel_screwThree C hc h3 K hd'), K.screwThree_mem_discThree hd', ?_⟩
+    refine ⟨hr.trans (ClosedTriangleGeometryFlatMoves.foldRel_screwThree C hc h3 K hd'), K.screwThree_mem_discThree hd', ?_⟩
     rw [K.planeOf_screwThree, hrot, pow_succ]
     ring
 
-theorem exists_reduced_discOne {x : ModelCoordinates} (hd : planeOf x ∈ discOne K.D) :
-    ∃ y, FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x y ∧
+theorem exists_reduced_discOne {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatDiscs.discOne K.D) :
+    ∃ y, ClosedTriangleGeometryRelation.FoldRel K.m.coneProfile.metric (ClosedTriangleGeometryFlatFold.flatDomain K) (ClosedTriangleGeometryFlatFold.flatMap C hc h3 K) x y ∧
       y ∈ reducedSet K := by
-  by_cases h : K.σ.rotOne (planeOf x) = 0
-  · exact ⟨x, FoldRel.refl (flatDomain K).isOpen (discOne_subset_domain K hd),
+  by_cases h : K.σ.rotOne (SolidTorus.planeOf x) = 0
+  · exact ⟨x, ClosedTriangleGeometryRelation.FoldRel.refl (ClosedTriangleGeometryFlatFold.flatDomain K).isOpen (discOne_subset_domain K hd),
       Or.inl ((Geometry.Euclidean.EuclidShape.rotOne_eq_zero_iff K.σ).1 h)⟩
   have hθ := K.σ.θ₁_pos
   have hθ' := K.σ.θ₁_le
@@ -269,29 +268,29 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : planeOf x ∈ discOn
     (by linarith only [K.σ.θ₁_le, Real.pi_pos]) (by linarith only [K.σ.θ₁_le, Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwOne C hc h3 K hd k
   rw [← hrot] at hk1 hk2
-  have hne : K.σ.rotOne (planeOf (K.screwOne^[k] x)) ≠ 0 := by
+  have hne : K.σ.rotOne (SolidTorus.planeOf (K.screwOne^[k] x)) ≠ 0 := by
     rw [hrot]; exact DifferentialGeometry.Analysis.Complex.circle_pow_mul_ne_zero _ _ h
-  by_cases hs : 0 ≤ arg (K.σ.rotOne (planeOf (K.screwOne^[k] x)))
+  by_cases hs : 0 ≤ arg (K.σ.rotOne (SolidTorus.planeOf (K.screwOne^[k] x)))
   · obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discOne K.D hd' hne
     exact ⟨_, hr, Or.inr (Or.inr (Or.inr (Or.inl
       ⟨mem_triangle_of_discOne K.D hd' hs (by linarith only [hk2]), n0, n1, n2⟩)))⟩
   · push Not at hs
     refine ⟨K.screwThree (K.screwOne^[k] x),
-      hr.trans (foldRel_screwThree_discOne C hc h3 K hd'), ?_⟩
+      hr.trans (ClosedTriangleGeometryFlatMoves.foldRel_screwThree_discOne C hc h3 K hd'), ?_⟩
     have hT := refl_one_mem_triangle K.D hd' hk1 hs
-    have hd'' := refl_one_mem_discOne K.D hd'
-    have hne' : K.σ.rotOne (K.σ.refl 1 (planeOf (K.screwOne^[k] x))) ≠ 0 := by
+    have hd'' := ClosedTriangleGeometryFlatFold.refl_one_mem_discOne K.D hd'
+    have hne' : K.σ.rotOne (K.σ.refl 1 (SolidTorus.planeOf (K.screwOne^[k] x))) ≠ 0 := by
       rw [K.σ.rotOne_refl_one, map_ne_zero]; exact hne
     obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discOne K.D hd'' hne'
     refine Or.inr (Or.inr (Or.inr (Or.inr ?_)))
     rw [K.conj_planeOf_screwThree]
     exact ⟨hT, n0, n1, n2⟩
 
-theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ discTwo K.D) :
-    ∃ y, FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x y ∧
+theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatDiscs.discTwo K.D) :
+    ∃ y, ClosedTriangleGeometryRelation.FoldRel K.m.coneProfile.metric (ClosedTriangleGeometryFlatFold.flatDomain K) (ClosedTriangleGeometryFlatFold.flatMap C hc h3 K) x y ∧
       y ∈ reducedSet K := by
-  by_cases h : K.σ.rotTwo (planeOf x) = 0
-  · exact ⟨x, FoldRel.refl (flatDomain K).isOpen (discTwo_subset_domain K hd),
+  by_cases h : K.σ.rotTwo (SolidTorus.planeOf x) = 0
+  · exact ⟨x, ClosedTriangleGeometryRelation.FoldRel.refl (ClosedTriangleGeometryFlatFold.flatDomain K).isOpen (discTwo_subset_domain K hd),
       Or.inr (Or.inl ((Geometry.Euclidean.EuclidShape.rotTwo_eq_zero_iff K.σ).1 h))⟩
   have hθ := K.σ.θ₂_pos
   have hθ' := K.σ.θ₂_le
@@ -299,29 +298,29 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ discTw
     (by linarith only [Real.pi_pos]) (by linarith only [K.σ.θ₂_le, Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwTwo C hc h3 K hd k
   rw [← hrot] at hk1 hk2
-  have hne : K.σ.rotTwo (planeOf (K.screwTwo^[k] x)) ≠ 0 := by
+  have hne : K.σ.rotTwo (SolidTorus.planeOf (K.screwTwo^[k] x)) ≠ 0 := by
     rw [hrot]; exact DifferentialGeometry.Analysis.Complex.circle_pow_mul_ne_zero _ _ h
   refine ⟨_, hr, ?_⟩
-  by_cases hs : arg (K.σ.rotTwo (planeOf (K.screwTwo^[k] x))) ≤ K.σ.θ₂
+  by_cases hs : arg (K.σ.rotTwo (SolidTorus.planeOf (K.screwTwo^[k] x))) ≤ K.σ.θ₂
   · obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discTwo K.D hd' hne
     exact Or.inr (Or.inr (Or.inr (Or.inl
       ⟨mem_triangle_of_discTwo K.D hd' hk1 hs, n0, n1, n2⟩)))
   · push Not at hs
     have hT := conj_mem_triangle_of_discTwo K.D hd' hs (by linarith only [hk2])
-    have hd'' := conj_mem_discTwo K.D hd'
-    have hne' : K.σ.rotTwo (conj (planeOf (K.screwTwo^[k] x))) ≠ 0 := by
-      have := K.σ.rotTwo_refl_zero (planeOf (K.screwTwo^[k] x))
+    have hd'' := ClosedTriangleGeometryFlatLifts.conj_mem_discTwo K.D hd'
+    have hne' : K.σ.rotTwo (conj (SolidTorus.planeOf (K.screwTwo^[k] x))) ≠ 0 := by
+      have := K.σ.rotTwo_refl_zero (SolidTorus.planeOf (K.screwTwo^[k] x))
       change K.σ.rotTwo (conj _) = _ at this
       rw [this]
       exact mul_ne_zero (Complex.exp_ne_zero _) ((map_ne_zero _).2 hne)
     obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discTwo K.D hd'' hne'
     exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hT, n0, n1, n2⟩)))
 
-theorem exists_reduced_discThree {x : ModelCoordinates} (hd : planeOf x ∈ discThree K.D) :
-    ∃ y, FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x y ∧
+theorem exists_reduced_discThree {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ ClosedTriangleGeometryFlatDiscs.discThree K.D) :
+    ∃ y, ClosedTriangleGeometryRelation.FoldRel K.m.coneProfile.metric (ClosedTriangleGeometryFlatFold.flatDomain K) (ClosedTriangleGeometryFlatFold.flatMap C hc h3 K) x y ∧
       y ∈ reducedSet K := by
-  by_cases h : planeOf x = 0
-  · exact ⟨x, FoldRel.refl (flatDomain K).isOpen (discThree_subset_domain K hd),
+  by_cases h : SolidTorus.planeOf x = 0
+  · exact ⟨x, ClosedTriangleGeometryRelation.FoldRel.refl (ClosedTriangleGeometryFlatFold.flatDomain K).isOpen (discThree_subset_domain K hd),
       Or.inr (Or.inr (Or.inl h))⟩
   have hθ := K.σ.θ₃_pos
   have hθ' := K.σ.θ₃_le
@@ -329,16 +328,16 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : planeOf x ∈ disc
     (by linarith only [K.σ.θ₃_le, Real.pi_pos]) (by linarith only [K.σ.θ₃_le, Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwThree C hc h3 K hd k
   rw [← hrot] at hk1 hk2
-  have hne : planeOf (K.screwThree^[k] x) ≠ 0 := by
+  have hne : SolidTorus.planeOf (K.screwThree^[k] x) ≠ 0 := by
     rw [hrot]; exact DifferentialGeometry.Analysis.Complex.circle_pow_mul_ne_zero _ _ h
   refine ⟨_, hr, ?_⟩
-  by_cases hs : 0 ≤ arg (planeOf (K.screwThree^[k] x))
+  by_cases hs : 0 ≤ arg (SolidTorus.planeOf (K.screwThree^[k] x))
   · obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discThree K.D hd' hne
     exact Or.inr (Or.inr (Or.inr (Or.inl
       ⟨mem_triangle_of_discThree K.D hd' hs (by linarith only [hk2]), n0, n1, n2⟩)))
   · push Not at hs
     have hT := conj_mem_triangle_of_discThree K.D hd' hk1 hs
-    obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discThree K.D (conj_mem_discThree K.D hd')
+    obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discThree K.D (ClosedTriangleGeometryFlatLifts.conj_mem_discThree K.D hd')
       ((map_ne_zero _).2 hne)
     exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hT, n0, n1, n2⟩)))
 
@@ -346,91 +345,91 @@ end Iterate
 
 section Reduce
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : BlockCharts.SeifertBlockCharts W d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3)
   (h0 : d.orbChi = 0) (D : (C.closedEuclidShape hc h3 h0).toCompactShape.FoldData)
 
 set_option hygiene false in
-local notation "𝒦" => flatDatum C hc h3 h0 D
+local notation "𝒦" => ClosedTriangleGeometryFlatFold.flatDatum C hc h3 h0 D
 
-theorem planeOf_screwThree_symm (K : FlatDatum) (x : ModelCoordinates) :
-    planeOf (K.screwThree.symm x) = K.σ.refl 1 (conj (planeOf x)) := by
-  rw [FlatDatum.screwThree_symm, FlatDatum.rotThreeInv, planeOf_ofPlane]
+theorem planeOf_screwThree_symm (K : ClosedTriangleGeometryFlatLifts.FlatDatum) (x : ModelCoordinates) :
+    SolidTorus.planeOf (K.screwThree.symm x) = K.σ.refl 1 (conj (SolidTorus.planeOf x)) := by
+  rw [ClosedTriangleGeometryFlatLifts.FlatDatum.screwThree_symm, ClosedTriangleGeometryFlatLifts.FlatDatum.rotThreeInv, SolidTorus.planeOf_ofPlane]
 
-theorem planeOf_screwTwo_symm (K : FlatDatum) (x : ModelCoordinates) :
-    planeOf (K.screwTwo.symm x) = conj (K.σ.refl 2 (planeOf x)) := by
-  rw [FlatDatum.screwTwo_symm, FlatDatum.rotTwoInv, planeOf_ofPlane]
+theorem planeOf_screwTwo_symm (K : ClosedTriangleGeometryFlatLifts.FlatDatum) (x : ModelCoordinates) :
+    SolidTorus.planeOf (K.screwTwo.symm x) = conj (K.σ.refl 2 (SolidTorus.planeOf x)) := by
+  rw [ClosedTriangleGeometryFlatLifts.FlatDatum.screwTwo_symm, ClosedTriangleGeometryFlatLifts.FlatDatum.rotTwoInv, SolidTorus.planeOf_ofPlane]
 
-theorem planeOf_screwTwo_eq (K : FlatDatum) (x : ModelCoordinates) :
-    planeOf (K.screwTwo x) = K.σ.refl 2 (conj (planeOf x)) := by
+theorem planeOf_screwTwo_eq (K : ClosedTriangleGeometryFlatLifts.FlatDatum) (x : ModelCoordinates) :
+    SolidTorus.planeOf (K.screwTwo x) = K.σ.refl 2 (conj (SolidTorus.planeOf x)) := by
   have h := planeOf_screwTwo_symm K (K.screwTwo x)
   rw [Diffeomorph.symm_apply_apply] at h
   rw [h, Complex.conj_conj, K.σ.refl_refl]
 
-theorem exists_foldRel_reduced {y : ModelCoordinates} (hy : y ∈ flatDomain (𝒦)) :
-    ∃ y₀, FoldRel (𝒦).m.coneProfile.metric (flatDomain (𝒦)) (flatMap C hc h3 (𝒦)) y y₀ ∧
+theorem exists_foldRel_reduced {y : ModelCoordinates} (hy : y ∈ ClosedTriangleGeometryFlatFold.flatDomain (𝒦)) :
+    ∃ y₀, ClosedTriangleGeometryRelation.FoldRel (𝒦).m.coneProfile.metric (ClosedTriangleGeometryFlatFold.flatDomain (𝒦)) (ClosedTriangleGeometryFlatFold.flatMap C hc h3 (𝒦)) y y₀ ∧
       y₀ ∈ reducedSet (𝒦) := by
-  have hN := (flatDomain (𝒦)).isOpen
-  change planeOf y ∈ flatBase (𝒦) at hy
-  simp only [flatBase, mem_union, mem_ofPred_eq] at hy
+  have hN := (ClosedTriangleGeometryFlatFold.flatDomain (𝒦)).isOpen
+  change SolidTorus.planeOf y ∈ ClosedTriangleGeometryFlatFold.flatBase (𝒦) at hy
+  simp only [ClosedTriangleGeometryFlatFold.flatBase, mem_union, mem_ofPred_eq] at hy
   rcases hy with ((((hm | hm) | hd) | hd) | hd) | hd
-  · by_cases hT : planeOf y ∈ (𝒦).σ.triangle
-    · obtain ⟨n1, n2⟩ := FlatDatum.mainSet_ne_vertex hm
-      exact ⟨y, FoldRel.refl hN (by
-        change planeOf y ∈ flatBase (𝒦); exact main_subset_flatBase _ hm),
+  · by_cases hT : SolidTorus.planeOf y ∈ (𝒦).σ.triangle
+    · obtain ⟨n1, n2⟩ := ClosedTriangleGeometryFlatLifts.FlatDatum.mainSet_ne_vertex hm
+      exact ⟨y, ClosedTriangleGeometryRelation.FoldRel.refl hN (by
+        change SolidTorus.planeOf y ∈ ClosedTriangleGeometryFlatFold.flatBase (𝒦); exact ClosedTriangleGeometryFlatMoves.main_subset_flatBase _ hm),
         Or.inr (Or.inr (Or.inr (Or.inl ⟨hT, ne_zero_of_main _ hm, n1, n2⟩)))⟩
     rcases hm with ((h | h) | h) | h
-    · exact absurd (intT_subset_triangle h) hT
-    · have hi := refl_mem_intT_of_patchZero _ h hT
-      exact ⟨y, FoldRel.refl hN (by
-          change planeOf y ∈ flatBase (𝒦); exact main_subset_flatBase _ (Or.inl (Or.inl
+    · exact absurd (ClosedTriangleGeometryFlatPatches.intT_subset_triangle h) hT
+    · have hi := ClosedTriangleGeometryFlatPatches.refl_mem_intT_of_patchZero _ h hT
+      exact ⟨y, ClosedTriangleGeometryRelation.FoldRel.refl hN (by
+          change SolidTorus.planeOf y ∈ ClosedTriangleGeometryFlatFold.flatBase (𝒦); exact ClosedTriangleGeometryFlatMoves.main_subset_flatBase _ (Or.inl (Or.inl
             (Or.inr h)))),
-        Or.inr (Or.inr (Or.inr (Or.inr ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩)))⟩
-    · have hi := refl_mem_intT_of_patchOne _ h hT
-      refine ⟨(𝒦).screwThree y, foldRel_screwThree_patchOne C hc h3 h0 D h, ?_⟩
+        Or.inr (Or.inr (Or.inr (Or.inr ⟨ClosedTriangleGeometryFlatPatches.intT_subset_triangle hi, ne_vertices_of_intT hi⟩)))⟩
+    · have hi := ClosedTriangleGeometryFlatPatches.refl_mem_intT_of_patchOne _ h hT
+      refine ⟨(𝒦).screwThree y, ClosedTriangleGeometryFlatMoves.foldRel_screwThree_patchOne C hc h3 h0 D h, ?_⟩
       refine Or.inr (Or.inr (Or.inr (Or.inr ?_)))
-      rw [FlatDatum.conj_planeOf_screwThree]
-      exact ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩
-    · have hi := refl_mem_intT_of_patchTwo _ h hT
-      refine ⟨(𝒦).screwTwo.symm y, foldRel_screwTwoInv_patchTwo C hc h3 h0 D h, ?_⟩
+      rw [ClosedTriangleGeometryFlatLifts.FlatDatum.conj_planeOf_screwThree]
+      exact ⟨ClosedTriangleGeometryFlatPatches.intT_subset_triangle hi, ne_vertices_of_intT hi⟩
+    · have hi := ClosedTriangleGeometryFlatPatches.refl_mem_intT_of_patchTwo _ h hT
+      refine ⟨(𝒦).screwTwo.symm y, ClosedTriangleGeometryFlatMoves.foldRel_screwTwoInv_patchTwo C hc h3 h0 D h, ?_⟩
       refine Or.inr (Or.inr (Or.inr (Or.inr ?_)))
       rw [planeOf_screwTwo_symm, Complex.conj_conj]
-      exact ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩
-  · by_cases hT : conj (planeOf y) ∈ (𝒦).σ.triangle
-    · obtain ⟨n1, n2⟩ := FlatDatum.mainSet_ne_vertex hm
-      exact ⟨y, FoldRel.refl hN (by
-        change planeOf y ∈ flatBase (𝒦); exact conjMain_subset_flatBase _ hm),
+      exact ⟨ClosedTriangleGeometryFlatPatches.intT_subset_triangle hi, ne_vertices_of_intT hi⟩
+  · by_cases hT : conj (SolidTorus.planeOf y) ∈ (𝒦).σ.triangle
+    · obtain ⟨n1, n2⟩ := ClosedTriangleGeometryFlatLifts.FlatDatum.mainSet_ne_vertex hm
+      exact ⟨y, ClosedTriangleGeometryRelation.FoldRel.refl hN (by
+        change SolidTorus.planeOf y ∈ ClosedTriangleGeometryFlatFold.flatBase (𝒦); exact ClosedTriangleGeometryFlatMoves.conjMain_subset_flatBase _ hm),
         Or.inr (Or.inr (Or.inr (Or.inr ⟨hT, ne_zero_of_main _ hm, n1, n2⟩)))⟩
     rcases hm with ((h | h) | h) | h
-    · exact absurd (intT_subset_triangle h) hT
-    · have hi := refl_mem_intT_of_patchZero _ h hT
-      change conj (conj (planeOf y)) ∈ _ at hi
+    · exact absurd (ClosedTriangleGeometryFlatPatches.intT_subset_triangle h) hT
+    · have hi := ClosedTriangleGeometryFlatPatches.refl_mem_intT_of_patchZero _ h hT
+      change conj (conj (SolidTorus.planeOf y)) ∈ _ at hi
       rw [Complex.conj_conj] at hi
-      exact ⟨y, FoldRel.refl hN (by
-          change planeOf y ∈ flatBase (𝒦); exact main_subset_flatBase _ (Or.inl (Or.inl
+      exact ⟨y, ClosedTriangleGeometryRelation.FoldRel.refl hN (by
+          change SolidTorus.planeOf y ∈ ClosedTriangleGeometryFlatFold.flatBase (𝒦); exact ClosedTriangleGeometryFlatMoves.main_subset_flatBase _ (Or.inl (Or.inl
             (Or.inl hi)))),
-        Or.inr (Or.inr (Or.inr (Or.inl ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩)))⟩
-    · have hi := refl_mem_intT_of_patchOne _ h hT
-      have hp : planeOf ((𝒦).screwThree.symm y) ∈ patchOne (𝒦).D := by
-        rw [planeOf_screwThree_symm]; exact refl_mem_patchOne _ h
-      have hr := foldRel_screwThree_patchOne C hc h3 h0 D hp
+        Or.inr (Or.inr (Or.inr (Or.inl ⟨ClosedTriangleGeometryFlatPatches.intT_subset_triangle hi, ne_vertices_of_intT hi⟩)))⟩
+    · have hi := ClosedTriangleGeometryFlatPatches.refl_mem_intT_of_patchOne _ h hT
+      have hp : SolidTorus.planeOf ((𝒦).screwThree.symm y) ∈ ClosedTriangleGeometryFlatPatches.patchOne (𝒦).D := by
+        rw [planeOf_screwThree_symm]; exact ClosedTriangleGeometryFlatPatches.refl_mem_patchOne _ h
+      have hr := ClosedTriangleGeometryFlatMoves.foldRel_screwThree_patchOne C hc h3 h0 D hp
       rw [Diffeomorph.apply_symm_apply] at hr
       refine ⟨(𝒦).screwThree.symm y, hr.symm, Or.inr (Or.inr (Or.inr (Or.inl ?_)))⟩
       rw [planeOf_screwThree_symm]
-      exact ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩
-    · have hi := refl_mem_intT_of_patchTwo _ h hT
-      have hp : planeOf ((𝒦).screwTwo y) ∈ patchTwo (𝒦).D := by
-        rw [planeOf_screwTwo_eq]; exact refl_mem_patchTwo _ h
-      have hr := foldRel_screwTwoInv_patchTwo C hc h3 h0 D hp
+      exact ⟨ClosedTriangleGeometryFlatPatches.intT_subset_triangle hi, ne_vertices_of_intT hi⟩
+    · have hi := ClosedTriangleGeometryFlatPatches.refl_mem_intT_of_patchTwo _ h hT
+      have hp : SolidTorus.planeOf ((𝒦).screwTwo y) ∈ ClosedTriangleGeometryFlatPatches.patchTwo (𝒦).D := by
+        rw [planeOf_screwTwo_eq]; exact ClosedTriangleGeometryFlatPatches.refl_mem_patchTwo _ h
+      have hr := ClosedTriangleGeometryFlatMoves.foldRel_screwTwoInv_patchTwo C hc h3 h0 D hp
       rw [Diffeomorph.symm_apply_apply] at hr
       refine ⟨(𝒦).screwTwo y, hr.symm, Or.inr (Or.inr (Or.inr (Or.inl ?_)))⟩
       rw [planeOf_screwTwo_eq]
-      exact ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩
+      exact ⟨ClosedTriangleGeometryFlatPatches.intT_subset_triangle hi, ne_vertices_of_intT hi⟩
   · exact exists_reduced_discOne C hc h3 _ hd
-  · have hd' : planeOf ((𝒦).screwThree.symm y) ∈ discOne (𝒦).D := by
+  · have hd' : SolidTorus.planeOf ((𝒦).screwThree.symm y) ∈ ClosedTriangleGeometryFlatDiscs.discOne (𝒦).D := by
       rw [planeOf_screwThree_symm]
-      exact refl_one_mem_discOne _ ((mem_discOneMirror_iff _).1 hd)
-    have hr := foldRel_screwThree_discOne C hc h3 _ hd'
+      exact ClosedTriangleGeometryFlatFold.refl_one_mem_discOne _ ((ClosedTriangleGeometryFlatDiscs.mem_discOneMirror_iff _).1 hd)
+    have hr := ClosedTriangleGeometryFlatMoves.foldRel_screwThree_discOne C hc h3 _ hd'
     rw [Diffeomorph.apply_symm_apply] at hr
     obtain ⟨y₀, hr₀, hy₀⟩ := exists_reduced_discOne C hc h3 _ hd'
     exact ⟨y₀, hr.symm.trans hr₀, hy₀⟩
@@ -439,6 +438,6 @@ theorem exists_foldRel_reduced {y : ModelCoordinates} (hy : y ∈ flatDomain (�
 
 end Reduce
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce

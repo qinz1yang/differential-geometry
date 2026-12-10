@@ -92,6 +92,8 @@ public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Topology.Manifold.BallCharts.Frontier
 
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 public section
 section x_descaf_design_111_10
 
@@ -103,16 +105,16 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] (T : TubeSystem M)
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] (T : TubeSystem M)
 
-omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] in
+omit [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] in
 theorem central_and_boundary_spheres_subset_of_closedBand_subset
     (a : T.Index) {K : Set M}
     (h : T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K) :
-    range (fun z : Sphere 2 => T.tube a (z,⟨0,by norm_num⟩)) ⊆ K ∧
+    range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => T.tube a (z,⟨0,by norm_num⟩)) ⊆ K ∧
       ∀ side : Bool, range (T.boundarySphere (a,side)) ⊆ K := by
   constructor
   · rintro _ ⟨z,rfl⟩
@@ -125,12 +127,12 @@ theorem central_and_boundary_spheres_subset_of_closedBand_subset
 
 omit [T2Space M] in
 theorem closedBand_subset_cap_core_interior_or_meets_inner_boundary
-    {J : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)}
     {eps t : ℝ} {x : M} {U : Set M} (cap : LocalCap S J eps x t U)
     (a : T.Index) (q : TubeDomain) (hq : q.2.val ∈ Icc (-1 : ℝ) 1)
     (hcontact : T.tube a q ∈ cap.core.carrier) :
     (T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ interior cap.core.carrier) ∨
-      ∃ (r : TubeDomain) (z : Sphere 2), r.2.val ∈ Icc (-1 : ℝ) 1 ∧
+      ∃ (r : TubeDomain) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2), r.2.val ∈ Icc (-1 : ℝ) 1 ∧
         T.tube a r = cap.tubeMap (z,0) := by
   rcases Set.disjoint_or_nonempty_inter
       (T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) (frontier cap.core.carrier) with hd | h
@@ -143,16 +145,16 @@ theorem closedBand_subset_cap_core_interior_or_meets_inner_boundary
 
 omit [T2Space M] in
 theorem closedBand_subset_cap_core_interior_or_far_inner_boundary
-    {J : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)}
     {eps t : ℝ} {x : M} {U : Set M} (cap : LocalCap S J eps x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y)
     (a : T.Index) (q : TubeDomain) (hq : q.2.val ∈ Icc (-1 : ℝ) 1)
     (hcontact : T.tube a q ∈ cap.core.carrier) :
     (T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ interior cap.core.carrier) ∨
-      ∃ (r : TubeDomain) (z : Sphere 2), r.2.val ∈ Icc (-1 : ℝ) 1 ∧
+      ∃ (r : TubeDomain) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2), r.2.val ∈ Icc (-1 : ℝ) 1 ∧
         T.tube a r = cap.tubeMap (z,0) ∧
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x (T.tube a r) := by
+        10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x (T.tube a r) := by
   obtain h | ⟨r,z,hr,he⟩ := T.closedBand_subset_cap_core_interior_or_meets_inner_boundary cap a q hq hcontact
   · exact Or.inl h
   · refine Or.inr ⟨r,z,hr,he,?_⟩
@@ -160,15 +162,15 @@ theorem closedBand_subset_cap_core_interior_or_far_inner_boundary
     rw [he,← cap.tube_eq]
     exact mem_image_of_mem cap.tubeMap ⟨mem_univ _,le_rfl,zero_le_one⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (T : TubeSystem M)
 
 theorem closedBand_subset_closedBall_of_spatialNeck
-    {g : SmoothRiemannianMetric ThreeModel M} {eps : ℝ} {p : M}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {eps : ℝ} {p : M}
     (nk : Geometry.Neck.SpatialNeck g eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 → T.tube a q = nk.map (q.1,q.2.val)) :
     T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ riemannianClosedBallOf g p
@@ -183,17 +185,17 @@ theorem closedBand_subset_closedBall_of_spatialNeck
   simpa only [show (1 : ℝ)+6=7 by norm_num] using h
 
 theorem closedBand_subset_cap_core_interior_or_center_far_of_spatialNeck
-    {J : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)}
     {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S J epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y)
     (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p)
     (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 → T.tube a q = nk.map (q.1,q.2.val))
     (q : TubeDomain) (hq : q.2.val ∈ Icc (-1 : ℝ) 1)
     (hcontact : T.tube a q ∈ cap.core.carrier) :
     (T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ interior cap.core.carrier) ∨
-      ∃ (r : TubeDomain) (z : Sphere 2), r.2.val ∈ Icc (-1 : ℝ) 1 ∧
+      ∃ (r : TubeDomain) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2), r.2.val ∈ Icc (-1 : ℝ) 1 ∧
         T.tube a r = cap.tubeMap (z,0) ∧
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)) ≤
           riemannianEDistOf (S.metric t) x p +
@@ -206,7 +208,7 @@ theorem closedBand_subset_cap_core_interior_or_center_far_of_spatialNeck
         (7 * Real.sqrt (1+eps) / Real.sqrt (metricScalarAt (S.metric t) p)) :=
       T.closedBand_subset_closedBall_of_spatialNeck nk a hmap ⟨r,hr,rfl⟩
     have hreal : ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)) ≤
-        ENNReal.ofReal (Geometry.Metric.metricDistance (S.metric t) x (T.tube a r)) :=
+        ENNReal.ofReal (DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x (T.tube a r)) :=
       ENNReal.ofReal_le_ofReal hfar
     have hdist : ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)) ≤
         riemannianEDistOf (S.metric t) x (T.tube a r) :=
@@ -215,10 +217,10 @@ theorem closedBand_subset_cap_core_interior_or_center_far_of_spatialNeck
       (add_le_add_right hbound _))
 
 theorem closedBand_subset_cap_core_interior_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)}
     {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S J epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y)
     (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p)
     (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 → T.tube a q = nk.map (q.1,q.2.val))
@@ -235,25 +237,25 @@ theorem closedBand_subset_cap_core_interior_of_spatialNeck_center_close
   exact ((riemannianEDistOf_triangle (S.metric t) x p y).trans
     (add_le_add_right (T.closedBand_subset_closedBall_of_spatialNeck nk a hmap hy) _)).trans_lt hclose
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 end
 
 section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 end
 end
@@ -263,7 +265,7 @@ noncomputable section
 
 open Set Metric Manifold
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.SphericalCapping
@@ -272,10 +274,10 @@ universe u
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
-  {Ω : Set M.Carrier} (cap : Geometry.Neck.CapCore Ω) (outer : T.Boundary)
+  {Ω : Set M.Carrier} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore Ω) (outer : T.Boundary)
   (hfront : frontier Ω = range (T.boundarySphere outer))
   (s : Finset T.Boundary)
-  (B : T.Boundary → PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M.Carrier ∞)
+  (B : T.Boundary → PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M.Carrier ∞)
   (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source)
   (hinside : ∀ b ∈ s, B b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
   (hdis : (s : Set T.Boundary).Pairwise (fun b c =>
@@ -340,10 +342,10 @@ universe u
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
 theorem isPoincareStandard_discardedComponent_of_finite_ball_complement
-    {Ω : Set M.Carrier} (cap : Geometry.Neck.CapCore Ω) (outer : E.tubes.Boundary)
+    {Ω : Set M.Carrier} (cap : DifferentialGeometry.Topology.ThreeManifold.CapCore Ω) (outer : E.tubes.Boundary)
     (hfront : frontier Ω = range (E.tubes.boundarySphere outer))
     (s : Finset E.tubes.Boundary)
-    (B : E.tubes.Boundary → PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M.Carrier ∞)
+    (B : E.tubes.Boundary → PartialDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace M.Carrier ∞)
     (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source)
     (hinside : ∀ b ∈ s, B b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
     (hdis : (s : Set E.tubes.Boundary).Pairwise (fun b c =>

@@ -37,7 +37,7 @@ import all Mathlib.Topology.Neighborhoods
 
 open scoped Topology Manifold ContDiff
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm)
 
 namespace DifferentialGeometry.Topology
 

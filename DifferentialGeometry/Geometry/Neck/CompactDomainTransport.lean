@@ -16,8 +16,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u v
 
@@ -25,13 +24,13 @@ variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
 
 theorem compactDomain_isImage (U : CompactDomain M)
-    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
     F.toOpenPartialHomeomorph.IsImage U.carrier (F '' U.carrier) := by
   simpa only [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph] using
     OpenPartialHomeomorph.isImage_image_of_subset_source F.toOpenPartialHomeomorph hU
 
 theorem CompactDomain.image_interior (U : CompactDomain M)
-    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
     F '' interior U.carrier = interior (F '' U.carrier) := by
   have h := (compactDomain_isImage U F hU).interior.image_eq
   change F '' (F.source ∩ interior U.carrier) =
@@ -111,7 +110,7 @@ def CompactDomain.restrictOpen (K : CompactDomain M)
   · intro x hx
     have hx' : (x : M) ∈ frontier K.carrier := hf.subset hx
     obtain ⟨F, hsrc, hzero, hside⟩ := K.boundary_chart x hx'
-    let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) O ⟨x⟩
+    let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) O ⟨x⟩
     refine ⟨inc.trans F, ⟨mem_univ _, hsrc⟩, hzero, ?_⟩
     intro y hy
     exact hside y hy.2
@@ -145,7 +144,7 @@ theorem CompactDomain.frontier_restrictOpen_carrier (K : CompactDomain M)
 variable [T2Space M] [T2Space N]
 
 theorem CompactDomain.image_frontier (U : CompactDomain M)
-    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
     F '' frontier U.carrier = frontier (F '' U.carrier) := by
   have hc : IsCompact (F '' U.carrier) :=
     U.compact.image_of_continuousOn (F.contMDiffOn_toFun.continuousOn.mono hU)
@@ -166,7 +165,7 @@ theorem CompactDomain.image_frontier (U : CompactDomain M)
   simpa only [inter_eq_right.mpr hs, inter_eq_right.mpr ht] using h
 
 def CompactDomain.map (U : CompactDomain M)
-    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
     CompactDomain N := by
   have hcont : ContinuousOn F U.carrier := F.contMDiffOn_toFun.continuousOn.mono hU
   have hc : IsCompact (F '' U.carrier) := U.compact.image_of_continuousOn hcont
@@ -210,7 +209,7 @@ def CompactDomain.map (U : CompactDomain M)
         (hdomain (F.symm z) hz.2)
 
 @[simp] theorem CompactDomain.map_carrier (U : CompactDomain M)
-    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
     (U.map F hU).carrier = F '' U.carrier := rfl
 
 end DifferentialGeometry.Geometry.Neck

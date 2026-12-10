@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 private theorem exists_homeomorph_of_boundary_isotopy_succ {n : ℕ}
     {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]

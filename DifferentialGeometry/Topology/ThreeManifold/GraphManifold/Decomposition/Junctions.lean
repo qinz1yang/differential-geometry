@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -18,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 namespace SlimPieces
 
@@ -87,7 +87,7 @@ def edgeExcisedRegion {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W 
 def EdgeBundle.horizontalDisks (P : EdgeBundle W) : Set W.Carrier :=
   ⋃ e : P.EdgeEnd, P.disk e.1
 
-structure Junctions (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) (Z : ZeroDomains W)
+structure Junctions (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) (Z : ZeroDomains W)
     (C : CuspCores W E) (S : SlimPieces W Z C) (P : EdgeBundle W) (R : CircleBundle W) where
   cover : (⋃ a, allPieces S P R a) = univ
   interiors_disjoint : Pairwise fun a a' =>
@@ -152,7 +152,7 @@ def LabelledCornerTubes.tube {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimPi
     (T : LabelledCornerTubes J) (e : P.EdgeEnd) : Set W.Carrier :=
   R.tube (T.base e)
 
-structure Rows (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) where
+structure Rows (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) where
   zero : ZeroDomains W
   cusp : CuspCores W E
   slim : SlimPieces W zero cusp

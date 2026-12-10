@@ -7,34 +7,34 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistor
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.stay_cstar {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
-    {Cg Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (KH : RetainedCoreHistory.{u})
+theorem stay_cstar {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+    {Cg Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (KH : Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) KH.toHistory.horizon} (haT : aSeed ≤ Tn) {pT :
         (KH.toHistory.stageAt Tn).Carrier}
     {r : ℝ} (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature KH.toHistory Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
+    (seedTrace : Surgery.Topology.BackwardPointTrace KH.toHistory (KH.toHistory.activeStage aSeed)
         (KH.toHistory.activeStage Tn)
       (KH.toHistory.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) KH.toHistory.horizon) (x : (KH.toHistory.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (KH.toHistory.stageMetric (KH.toHistory.activeStage t) t) (a₀ +
+      Surgery.Topology.InFixedHamiltonIveyRegion (KH.toHistory.stageMetric (KH.toHistory.activeStage t) t) (a₀ +
           t) x)
     (hσT : σ ≤ Tn) (has : aSeed ≤ σ) (y : (KH.toHistory.stageAt σ).Carrier) {R : ℝ} (L : ℝ) (hR :
         0 < R)
@@ -59,20 +59,20 @@ theorem ObservedHistory.stay_cstar {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (hguard : ((σ : ℝ) - a) *
         max (Cg * R) (metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage σ) σ) z) ≤
       1 / (2 * max (Ctime' : ℝ) 1))
-    (A : BackwardPointTrace KH.toHistory (KH.toHistory.activeStage a) (KH.toHistory.activeStage
+    (A : Surgery.Topology.BackwardPointTrace KH.toHistory (KH.toHistory.activeStage a) (KH.toHistory.activeStage
         σ) (KH.toHistory.activeStage_mono haσ) z)
     (hℓ : 0 < ℓ) (hKℓ : K * ℓ ^ 2 ≤ 1) (hℓr : ℓ ≤ r / 50) (hKr : 1 / r ^ 2 ≤ K)
     (hKC : 2 * Real.sqrt 3 * (6 * Qb / 2 + max (6 * Qb) (2 * Real.exp 4)) * R ≤ K)
     (hℓρ : ℓ ≤ localPropagationRadius C2' / Real.sqrt (2 * (Qb * R)))
     (hρL : 2 * (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) ≤ L / 2 / Real.sqrt R)
-    {q : CutoffParameters} {T₀ : ℝ} (hT₀ : T₀ ≤ (a : ℝ))
+    {q : Surgery.Topology.CutoffParameters} {T₀ : ℝ} (hT₀ : T₀ ≤ (a : ℝ))
     (records : ∀ e : Fin KH.toHistory.eventCount, T₀ ≤ KH.toHistory.time e.succ →
-        GeometricCutoffRecord KH.toHistory e q)
+        Surgery.Topology.GeometricCutoffRecord KH.toHistory e q)
     (hOld : ∀ e : Fin KH.toHistory.eventCount, T₀ ≤ KH.toHistory.time e.succ →
       (KH.toHistory.event e).old = (KH.toHistory.event e).transition.trace.retainedCore)
     (hcan : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀ ≤ KH.toHistory.time e.succ) b,
       ((records e he).static b).hasCanonicalWindow)
-    (hacc : q.modelAccuracy ≤ 1 / 2) (hDm : StandardCap.transitionEnd + 10 < q.modelRadius)
+    (hacc : q.modelAccuracy ≤ 1 / 2) (hDm : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < q.modelRadius)
     (hprotC : ∀ (e : Fin KH.toHistory.eventCount) (h1 : KH.toHistory.activeStage aSeed ≤ e.castSucc)
         (h2 : e.succ ≤ KH.toHistory.activeStage Tn) (h3 : KH.toHistory.activeStage a ≤ e.castSucc)
         (h4 : e.succ ≤ KH.toHistory.activeStage σ) (he : T₀ ≤ KH.toHistory.time e.succ),
@@ -90,10 +90,10 @@ theorem ObservedHistory.stay_cstar {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
               ENNReal.ofReal (L / 2 / Real.sqrt R)) → ∀ b,
         seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
             ((records e he).static b).window ''
-              {w : standardCapWindow q.modelRadius | ‖w.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+              {w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖w.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
           A.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
             ((records e he).static b).window ''
-              {w : standardCapWindow q.modelRadius | ‖w.val‖ ≤ StandardCap.transitionEnd + 10})
+              {w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖w.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hzy : z ∈ riemannianBallOf (KH.toHistory.stageMetric (KH.toHistory.activeStage σ) σ) y (D /
         Real.sqrt R))
     (hdσ : riemannianEDistOf (KH.toHistory.stageMetric (KH.toHistory.activeStage σ) σ)
@@ -148,9 +148,9 @@ theorem ObservedHistory.stay_cstar {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     hstep haS haσ hσH haL hdepth hRa hz A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀ records hOld hcan hacc
     hDm hprotC hzy hdσ hnum
 
-theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
+theorem capCeiling_of_firstExit_sep_last_slab
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (hC2 : 0 ≤ C2') {K : ℕ → RetainedCoreHistory.{u}}
+    (hC2 : 0 ≤ C2') {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon) {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) (htj : ∀ n, t n < (K n).horizon) (σ
         : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
@@ -162,7 +162,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
     (hgood : ∀ n, ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
@@ -187,7 +187,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
     (a₀ : ℕ → ℝ) (ha₀ : ∀ n, 0 ≤ a₀ n)
     (hpin : ∀ n (s : Icc (0 : ℝ) (K n).toHistory.horizon)
       (x : ((K n).toHistory.stageAt s).Carrier),
-      InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage s) s)
+      Surgery.Topology.InFixedHamiltonIveyRegion ((K n).toHistory.stageMetric ((K n).toHistory.activeStage s) s)
         (a₀ n + s) x)
     (hRa : ∀ n, 1 ≤ R n * aSeed n)
     (T₀ : ℕ → ℝ) (hT₀ : ∀ n, T₀ n ≤ aSeed n)
@@ -199,9 +199,9 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
           ((K n).toHistory.activeStage_mono (has n))
           ((K n).toHistory.activeStage_mono (hsT n))) (y n) ≠ ⊤)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
-    {θ₀ : ℝ} {T₀K : ℕ → ℝ} {pK : ℕ → CutoffParameters}
+    {θ₀ : ℝ} {T₀K : ℕ → ℝ} {pK : ℕ → Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (pK n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pK n))
     (hsepT : ∀ n (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ)
       (b : ((K n).toHistory.event i).RetainedBoundaryIndex), i.succ ≤ (Fin.last (K n).eventCount) →
       t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹ →
@@ -218,12 +218,12 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
       2 * (2 * (max (max 1 Cg) 1 * R n)) < ((recordsK n i hi).static b).neck.scale) :
     ∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ)
       (hl : i.succ ≤ (Fin.last (K n).eventCount))
-      (A : BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl (yG n))
+      (A : Surgery.Topology.BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl (yG n))
       (b : ((K n).toHistory.event i).RetainedBoundaryIndex),
       t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹ →
       metricScalarAt ((K n).toHistory.event i).outputMetric (A.point i.succ le_rfl hl) ≤
         2 * (max (max 1 Cg) 1 * R n) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records.{u}
+  obtain ⟨ε₀, hε₀, hnc0⟩ := LongTime.exists_hnc_of_records.{u}
   obtain ⟨κ, hκdef⟩ : ∃ κ : ℝ, κ = min (min (r / 50) (localPropagationRadius C2' / 2))
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))) := ⟨_, rfl⟩
   have hρ : 0 < localPropagationRadius C2' := localPropagationRadius_pos hC2
@@ -246,7 +246,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
     exact (div_le_one hm0).2 (le_max_left _ _)
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
-  have hTE := hnat.eventually_gt_atTop (StandardCap.transitionEnd + 10)
+  have hTE := hnat.eventually_gt_atTop (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)
   have hr6 := hnat.eventually_ge_atTop (6 / r ^ 2)
   have hacE : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ min ε₀ (1 / 2) :=
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (ge_mem_nhds (lt_min hε₀ (by norm_num)))
@@ -298,7 +298,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
   have hact_σ : (K n).toHistory.activeStage (σ n) = Fin.last (K n).eventCount :=
     (K n).toHistory.activeStage_eq_last_of_time_last_le (σ n) hjσ.le
   have hσH : (σ n : ℝ) < (K n).toHistory.horizon := hσt.trans_lt (htj n)
-  obtain ⟨A', hA'⟩ := trace_transport_both ((K n).toHistory.activeStage_mono haσ) (y n)
+  obtain ⟨A', hA'⟩ := LongTime.trace_transport_both ((K n).toHistory.activeStage_mono haσ) (y n)
     hact_a.symm hact_σ.symm (hyG n).symm A
   have hz : metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
       (y n) ≤ 1 * R n := by
@@ -309,19 +309,19 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
     change riemannianEDistOf _ (y n) (y n) < ENNReal.ofReal (1 / Real.sqrt (R n))
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (div_pos one_pos (Real.sqrt_pos.mpr (hR n)))
-  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics
+  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := LongTime.cstar_numerics
     (Qb := Qb) (R := R n) (Rad := 1) (L := L n) hr hρ hc0 hQb1 (hR1 n) hκdef
     (by linarith only [hL4]) (by linarith only [hL5])
   have hQb : max (max 1 Cg) 1 ≤ Qb := le_rfl
   let rec' : ∀ e : Fin (K n).eventCount, (a : ℝ) ≤ (K n).toHistory.time e.succ →
-      GeometricCutoffRecord (K n).toHistory e (pK n) := fun e he => recordsK n e (hi.trans he)
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory e (pK n) := fun e he => recordsK n e (hi.trans he)
   have hOld' : ∀ e : Fin (K n).eventCount, (a : ℝ) ≤ (K n).toHistory.time e.succ →
       ((K n).toHistory.event e).old = ((K n).toHistory.event e).transition.trace.retainedCore :=
     fun e he => hOld n e ((hT₀ n).trans (haSr.trans he))
   have hcan' : ∀ (e : Fin (K n).eventCount) (he : (a : ℝ) ≤ (K n).toHistory.time e.succ) b,
       ((rec' e he).static b).hasCanonicalWindow := fun e he b => hcanK n e (hi.trans he) b
   have hacc1 : (pK n).modelAccuracy ≤ min ε₀ (1 / 2) := (haccK n).trans hacn
-  have hDm' : StandardCap.transitionEnd + 10 < (pK n).modelRadius := by
+  have hDm' : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (pK n).modelRadius := by
     linarith only [hTEn, hradK n]
   have hnc' := hnc0 (H := (K n).toHistory) (q := pK n) (T₀ := (a : ℝ)) rec'
     (hacc1.trans (min_le_left _ _)) (le_trans (by omega) (hordK n)) hcan'
@@ -343,10 +343,10 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
       max_lt (by linarith only [h6]) (by linarith only [hM])
     linarith only [hmx]
   have hL0 : 0 ≤ L n := zero_le_one.trans hL6
-  have hprotC' := Topology.ObservedHistory.hprotC_top_of_ceiling (K n) (haT n)
+  have hprotC' := EventData.ObservedHistory.hprotC_top_of_ceiling (K n) (haT n)
     (hsmall n) (hclock n) (seedTrace n) (hsT n) (has n) (y n) (L n) (hR n) hL0 (hgood n) hQb hstep
     haS haσ haL hdepth hz A' rec' hDm' hnc' hscale'
-  have hceil := Topology.ObservedHistory.scalar_le_two_mul_finalSlab_ceiling (Cball := 1) (Qb := Qb)
+  have hceil := EventData.ObservedHistory.scalar_le_two_mul_finalSlab_ceiling (Cball := 1) (Qb := Qb)
     (T := T) (K := Qb * R n / κ ^ 2) (ℓ := κ / Real.sqrt (Qb * R n)) (D := 1) hC2
     (K n) (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n)
     (y n) (L n) (hR n) (hgood n) hQb hstep haS haσ hσH haL hdepth hRa' hz A' hℓ hKℓ hℓr hKr
@@ -354,7 +354,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
     (hdσ n) hnum a le_rfl haσ
   have hpt := hA' i.succ ((K n).toHistory.activeStage a) hact_a.symm le_rfl hl
     ((K n).toHistory.activeStage_mono (le_refl a)) ((K n).toHistory.activeStage_mono haσ)
-  rw [scalar_output_of_stage (K n).toHistory i hact_a _ _ hpt] at hceil
+  rw [LongTime.scalar_output_of_stage (K n).toHistory i hact_a _ _ hpt] at hceil
   exact hceil
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -27,8 +27,8 @@ theorem diskMapTraceBoundaryDensity_eq_zero
     diskMapTraceBoundaryDensity g U γ φ θ = 0 := by
   simp [diskMapTraceBoundaryDensity, hz]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem contDiff_diskMapTraceBoundaryDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

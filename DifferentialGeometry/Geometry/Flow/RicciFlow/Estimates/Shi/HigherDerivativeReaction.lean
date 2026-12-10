@@ -7,8 +7,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Operator
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
@@ -179,12 +177,12 @@ variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 section WeightedQuantities
 
 def shiWeightedNormSq
-    (S : SolutionFamily (I := I) (M := M)) (j : Nat) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (j : Nat) :
     Real -> M -> Real :=
   fun t x => t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x
 
 def shiHigherBernsteinQuantity
-    (S : SolutionFamily (I := I) (M := M)) (m : Nat) (a : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (m : Nat) (a : Real) :
     Real -> M -> Real :=
   fun t x => (a + shiWeightedNormSq (I := I) S m t x) *
     shiWeightedNormSq (I := I) S (m + 1) t x
@@ -192,7 +190,7 @@ def shiHigherBernsteinQuantity
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem shiWeightedNormSq_zero_of_ne_zero
-    (S : SolutionFamily (I := I) (M := M)) {j : Nat} (hj : j ≠ 0)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {j : Nat} (hj : j ≠ 0)
     (x : M) :
     shiWeightedNormSq (I := I) S j 0 x = 0 := by
   unfold shiWeightedNormSq
@@ -201,13 +199,13 @@ theorem shiWeightedNormSq_zero_of_ne_zero
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem contMDiff_shiWeightedNormSq
-    (S : SolutionFamily (I := I) (M := M)) (j : Nat) (t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (j : Nat) (t : Real) :
     ContMDiff I 𝓘(Real, Real) ∞ (shiWeightedNormSq (I := I) S j t) :=
   contMDiff_const.mul (nablaKNorm_smooth (I := I) S t j)
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem differentiableAt_shiWeightedNormSq
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (j : Nat)
     {t : Real} (htreg : t ∈ D.regular) (x : M) :
     DifferentiableAt Real (fun s : Real => shiWeightedNormSq (I := I) S j s x) t :=
@@ -217,26 +215,26 @@ theorem differentiableAt_shiWeightedNormSq
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem gradientAt_shiWeightedNormSq
-    (S : SolutionFamily (I := I) (M := M)) (j : Nat) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (j : Nat) (t : Real)
     (x : M) :
-    gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S j t) x =
-      t ^ j • gradientAt (I := I) (flowG (I := I) S) t
+    Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S j t) x =
+      t ^ j • Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
         (nablaKRm04NormSqIntrinsic (I := I) S j t) x := by
   have hsmooth := nablaKNorm_smooth (I := I) S t j
   have hfun : shiWeightedNormSq (I := I) S j t =
       t ^ j • nablaKRm04NormSqIntrinsic (I := I) S j t := by
     funext y
     simp [shiWeightedNormSq, smul_eq_mul]
-  unfold gradientAt
+  unfold Family.gradientAt
   rw [hfun]
-  exact gradientFun_const_smul (I := I) ((flowG (I := I) S).metric t) (t ^ j)
+  exact gradientFun_const_smul (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t) (t ^ j)
     (hsmooth.contMDiffAt.mdifferentiableAt (by simp))
 
 theorem parabolicOperatorWithDrift_shiWeightedNormSq_raw
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T : Real} (hT : 0 < T) (k : Nat)
     {t : Real} (ht : t ∈ Set.Icc 0 T) (htreg : t ∈ D.regular) (x : M) :
-    parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+    parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
         (fun _ y => (0 : TangentSpace I y))
         (shiWeightedNormSq (I := I) S k) t x ≤
       (k : Real) * t ^ (k - 1) * nablaKRm04NormSqIntrinsic (I := I) S k t x +
@@ -246,11 +244,11 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_raw
   have huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t :=
     (uniqueDiffOn_Icc hT).uniqueDiffWithinAt ht
   have hsmooth := nablaKNorm_smooth (I := I) S t k
-  have heq := _root_.DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift_pow_mul (I := I) (flowG (I := I) S) T
+  have heq := _root_.DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift_pow_mul (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
     (fun _ y => (0 : TangentSpace I y)) (nablaKRm04NormSqIntrinsic (I := I) S k) k t x huniq
     ((differentiableAt_nablaKRm04NormSqIntrinsic (I := I) S hS k htreg x).differentiableWithinAt)
     (fun y => hsmooth.contMDiffAt.mdifferentiableAt (by simp))
-    (gradientFun_mdiffAt (I := I) ((flowG (I := I) S).metric t) hsmooth x)
+    (gradientFun_mdiffAt (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t) hsmooth x)
   have hbase :=
     parabolicOperatorWithDrift_nablaKRm04NormSqIntrinsic_le (I := I) S hS hT k ht htreg x
   have hunfold : shiWeightedNormSq (I := I) S k =
@@ -266,7 +264,7 @@ section ReactionSums
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem tpow_mul_towerReactionSum_le
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t Astar c : Real} (ht : 0 ≤ t) (hc : 0 ≤ c) (hAstar : 0 ≤ Astar) (m : Nat) (x : M)
     (hIH : ∀ j : Nat, j ≤ m →
       t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x ≤ Astar ^ 2) :
@@ -290,7 +288,7 @@ theorem tpow_mul_towerReactionSum_le._proof_1_2 (m j : Nat)
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem tpow_succ_mul_towerReactionSum_le
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t Astar c : Real} (ht : 0 ≤ t) (hc : 0 ≤ c) (hAstar : 0 ≤ Astar) (m : Nat) (x : M)
     (hu0 : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1)
     (hIH : ∀ j : Nat, 1 ≤ j → j ≤ m →
@@ -336,13 +334,13 @@ section WeightEvolution
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_shiWeightedNormSq_le
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T Astar : Real} (hT : 0 < T) (hAstar : 0 ≤ Astar)
     (m : Nat) {t : Real} (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t) (htreg : t ∈ D.regular)
     (x : M)
     (hIH : ∀ j : Nat, j ≤ m →
       t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x ≤ Astar ^ 2) :
-    parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+    parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
         (fun _ y => (0 : TangentSpace I y))
         (shiWeightedNormSq (I := I) S m) t x ≤
       -2 * (shiWeightedNormSq (I := I) S (m + 1) t x / t) +
@@ -386,13 +384,13 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_le
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_shiWeightedNormSq_succ_le
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T Astar : Real} (hT : 0 < T) (hAstar : 0 ≤ Astar)
     (m : Nat) {t : Real} (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t) (htreg : t ∈ D.regular)
     (x : M) (hu0 : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1)
     (hIH : ∀ j : Nat, 1 ≤ j → j ≤ m →
       t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x ≤ Astar ^ 2) :
-    parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+    parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
         (fun _ y => (0 : TangentSpace I y))
         (shiWeightedNormSq (I := I) S (m + 1)) t x ≤
       -2 * (t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1 + 1) t x) +
@@ -479,25 +477,25 @@ section GradientCrossTerm
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem inner_gradient_nablaKRm04NormSqIntrinsic_self_le
-    (S : SolutionFamily (I := I) (M := M)) (j : Nat) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (j : Nat) (t : Real)
     (x : M) :
-    ((flowG (I := I) S).metric t).inner x
-        (gradientAt (I := I) (flowG (I := I) S) t
+    ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t).inner x
+        (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
           (nablaKRm04NormSqIntrinsic (I := I) S j t) x)
-        (gradientAt (I := I) (flowG (I := I) S) t
+        (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
           (nablaKRm04NormSqIntrinsic (I := I) S j t) x) ≤
       4 * nablaKRm04NormSqIntrinsic (I := I) S j t x *
         nablaKRm04NormSqIntrinsic (I := I) S (j + 1) t x := by
-  simpa [flowG, gradientAt] using towerNorm_grad_le (I := I) (S := S) j t x
+  simpa [DifferentialGeometry.Geometry.Metric.Family.flowG, Family.gradientAt] using towerNorm_grad_le (I := I) (S := S) j t x
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem neg_two_inner_gradient_shiWeightedNormSq_le
-    (S : SolutionFamily (I := I) (M := M)) (m : Nat)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (m : Nat)
     {t : Real} (ht : 0 ≤ t) (x : M) :
-    -2 * ((flowG (I := I) S).metric t).inner x
-        (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
-        (gradientAt (I := I) (flowG (I := I) S) t
+    -2 * ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t).inner x
+        (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
+        (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
           (shiWeightedNormSq (I := I) S (m + 1) t) x) ≤
       8 * (t ^ m * t ^ (m + 1)) *
         (Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) *
@@ -512,17 +510,17 @@ theorem neg_two_inner_gradient_shiWeightedNormSq_le
       nablaKRm04NormSqIntrinsic (I := I) S (m + 1 + 1) t x := Real.sq_sqrt h2
   have hgm := gradientAt_shiWeightedNormSq (I := I) S m t x
   have hgm1 := gradientAt_shiWeightedNormSq (I := I) S (m + 1) t x
-  have hA : ((flowG (I := I) S).metric t).inner x
-      (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
-      (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x) ≤
+  have hA : ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t).inner x
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x) ≤
       (t ^ m) ^ 2 * (4 * nablaKRm04NormSqIntrinsic (I := I) S m t x *
         nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) := by
     rw [hgm, DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self]
     exact mul_le_mul_of_nonneg_left
       (inner_gradient_nablaKRm04NormSqIntrinsic_self_le (I := I) S m t x) (sq_nonneg (t ^ m))
-  have hB : ((flowG (I := I) S).metric t).inner x
-      (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S (m + 1) t) x)
-      (gradientAt (I := I) (flowG (I := I) S) t
+  have hB : ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t).inner x
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S (m + 1) t) x)
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
         (shiWeightedNormSq (I := I) S (m + 1) t) x) ≤
       (t ^ (m + 1)) ^ 2 * (4 * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x *
         nablaKRm04NormSqIntrinsic (I := I) S (m + 1 + 1) t x) := by
@@ -530,18 +528,18 @@ theorem neg_two_inner_gradient_shiWeightedNormSq_le
     exact mul_le_mul_of_nonneg_left
       (inner_gradient_nablaKRm04NormSqIntrinsic_self_le (I := I) S (m + 1) t x)
       (sq_nonneg (t ^ (m + 1)))
-  have hBB : 0 ≤ ((flowG (I := I) S).metric t).inner x
-      (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S (m + 1) t) x)
-      (gradientAt (I := I) (flowG (I := I) S) t
+  have hBB : 0 ≤ ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t).inner x
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S (m + 1) t) x)
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
         (shiWeightedNormSq (I := I) S (m + 1) t) x) :=
     DifferentialGeometry.metric_inner_self_nonneg
-      (I := I) (M := M) ((flowG (I := I) S).metric t) x _
+      (I := I) (M := M) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t) x _
   have hAnn : (0 : Real) ≤ (t ^ m) ^ 2 * (4 * nablaKRm04NormSqIntrinsic (I := I) S m t x *
       nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) := by positivity
   have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-    (I := I) (M := M) ((flowG (I := I) S).metric t) x
-    (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
-    (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S (m + 1) t) x)
+    (I := I) (M := M) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t) x
+    (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
+    (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S (m + 1) t) x)
   have hmul := mul_le_mul hA hB hBB hAnn
   have hexp : (4 * (t ^ m * t ^ (m + 1)) *
       (Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) *
@@ -568,9 +566,9 @@ theorem neg_two_inner_gradient_shiWeightedNormSq_le
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num)
       (mul_nonneg (pow_nonneg ht m) (pow_nonneg ht (m + 1))))
       (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))) h1
-  have hsq : (((flowG (I := I) S).metric t).inner x
-      (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
-      (gradientAt (I := I) (flowG (I := I) S) t
+  have hsq : (((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t).inner x
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
         (shiWeightedNormSq (I := I) S (m + 1) t) x)) ^ 2 ≤
       (4 * (t ^ m * t ^ (m + 1)) *
         (Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) *
@@ -579,9 +577,9 @@ theorem neg_two_inner_gradient_shiWeightedNormSq_le
     rw [hexp]
     exact hcs.trans hmul
   have habs := abs_le_of_sq_le_sq hsq hbnn
-  have hneg := neg_le_abs (((flowG (I := I) S).metric t).inner x
-    (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
-    (gradientAt (I := I) (flowG (I := I) S) t
+  have hneg := neg_le_abs (((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t).inner x
+    (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
+    (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
       (shiWeightedNormSq (I := I) S (m + 1) t) x))
   linarith
 
@@ -591,28 +589,28 @@ section BernsteinProduct
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_eq
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (m : Nat) (a : Real)
     {t : Real} (htreg : t ∈ D.regular) (x : M) :
-    parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+    parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
         (fun _ y => (0 : TangentSpace I y))
         (shiHigherBernsteinQuantity (I := I) S m a) t x =
       (a + shiWeightedNormSq (I := I) S m t x) *
-          parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+          parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
             (fun _ y => (0 : TangentSpace I y))
             (shiWeightedNormSq (I := I) S (m + 1)) t x +
         shiWeightedNormSq (I := I) S (m + 1) t x *
-          parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+          parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
             (fun _ y => (0 : TangentSpace I y)) (shiWeightedNormSq (I := I) S m) t x -
-        2 * ((flowG (I := I) S).metric t).inner x
-          (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
-          (gradientAt (I := I) (flowG (I := I) S) t
+        2 * ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t).inner x
+          (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
+          (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
             (shiWeightedNormSq (I := I) S (m + 1) t) x) := by
   have hunfold : shiHigherBernsteinQuantity (I := I) S m a =
       fun s (y : M) => (a + shiWeightedNormSq (I := I) S m s y) *
         shiWeightedNormSq (I := I) S (m + 1) s y := rfl
   rw [hunfold]
-  exact parabolicOperatorWithDrift_const_add_mul (I := I) (flowG (I := I) S) T
+  exact parabolicOperatorWithDrift_const_add_mul (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
     (fun _ y => (0 : TangentSpace I y)) (shiWeightedNormSq (I := I) S m)
     (shiWeightedNormSq (I := I) S (m + 1)) a t x
     ((differentiableAt_shiWeightedNormSq (I := I) S hS m htreg x).differentiableWithinAt)
@@ -622,13 +620,13 @@ theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_eq
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_le
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T Astar : Real} (hT : 0 < T) (hAstar : 1 ≤ Astar)
     (m : Nat) {t : Real} (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t) (htreg : t ∈ D.regular)
     (x : M) (hu0 : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1)
     (hIH : ∀ j : Nat, 1 ≤ j → j ≤ m →
       t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x ≤ Astar ^ 2) :
-    parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+    parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
         (fun _ y => (0 : TangentSpace I y))
         (shiHigherBernsteinQuantity (I := I) S m (shiHigherShift Astar)) t x ≤
       -(2 / 5) * shiWeightedNormSq (I := I) S (m + 1) t x ^ 2 / t +
@@ -712,19 +710,19 @@ theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_le
     unfold shiWeightedNormSq
     rw [pow_succ]
     ring
-  have hLF : parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+  have hLF : parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
       (fun _ y => (0 : TangentSpace I y))
       (shiHigherBernsteinQuantity (I := I) S m (shiHigherShift Astar)) t x ≤
       (shiHigherShift Astar + shiWeightedNormSq (I := I) S m t x) *
-          parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+          parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
             (fun _ y => (0 : TangentSpace I y))
             (shiWeightedNormSq (I := I) S (m + 1)) t x +
         shiWeightedNormSq (I := I) S (m + 1) t x *
-          parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+          parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
             (fun _ y => (0 : TangentSpace I y)) (shiWeightedNormSq (I := I) S m) t x +
-        -2 * ((flowG (I := I) S).metric t).inner x
-          (gradientAt (I := I) (flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
-          (gradientAt (I := I) (flowG (I := I) S) t
+        -2 * ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t).inner x
+          (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (shiWeightedNormSq (I := I) S m t) x)
+          (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
             (shiWeightedNormSq (I := I) S (m + 1) t) x) := by
     rw [hprod]
     linarith
@@ -744,13 +742,13 @@ theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_le
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_sq_le
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {T Astar : Real} (hT : 0 < T) (hAstar : 1 ≤ Astar)
     (m : Nat) {t : Real} (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t) (htreg : t ∈ D.regular)
     (x : M) (hu0 : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1)
     (hIH : ∀ j : Nat, 1 ≤ j → j ≤ m →
       t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x ≤ Astar ^ 2) :
-    parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
+    parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
         (fun _ y => (0 : TangentSpace I y))
         (shiHigherBernsteinQuantity (I := I) S m (shiHigherShift Astar)) t x ≤
       -(shiHigherBernsteinCoeff Astar / t) *
@@ -806,7 +804,7 @@ section Regularity
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem shiHigherBernsteinQuantity_nonneg
-    (S : SolutionFamily (I := I) (M := M)) (m : Nat) {a t : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (m : Nat) {a t : Real}
     (ha : 0 ≤ a) (ht : 0 ≤ t) (x : M) :
     0 ≤ shiHigherBernsteinQuantity (I := I) S m a t x := by
   have hX : 0 ≤ shiWeightedNormSq (I := I) S m t x := by
@@ -823,7 +821,7 @@ theorem shiHigherBernsteinQuantity_nonneg
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem shiHigherBernsteinQuantity_zero
-    (S : SolutionFamily (I := I) (M := M)) (m : Nat) (a : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (m : Nat) (a : Real)
     (x : M) :
     shiHigherBernsteinQuantity (I := I) S m a 0 x = 0 := by
   unfold shiHigherBernsteinQuantity
@@ -832,14 +830,14 @@ theorem shiHigherBernsteinQuantity_zero
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem contMDiff_shiHigherBernsteinQuantity
-    (S : SolutionFamily (I := I) (M := M)) (m : Nat) (a t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (m : Nat) (a t : Real) :
     ContMDiff I 𝓘(Real, Real) ∞ (shiHigherBernsteinQuantity (I := I) S m a t) :=
   (contMDiff_const.add (contMDiff_shiWeightedNormSq (I := I) S m t)).mul
     (contMDiff_shiWeightedNormSq (I := I) S (m + 1) t)
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem differentiableAt_shiHigherBernsteinQuantity
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (m : Nat) (a : Real)
     {t : Real} (htreg : t ∈ D.regular) (x : M) :
     DifferentiableAt Real
@@ -852,13 +850,13 @@ omit [NeZero (Module.finrank Real E)]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem continuousOn_shiHigherBernsteinQuantity
     {alpha omega T a : Real} {halphaomega : alpha < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) (m : Nat) (halpha : alpha < 0) (hTomega : T < omega) :
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) (m : Nat) (halpha : alpha < 0) (hTomega : T < omega) :
     ContinuousOn
       (fun p : Real × M => shiHigherBernsteinQuantity (I := I) S m a p.1 p.2)
       (spacetimeSlab (M := M) T) := by
   have hsub : spacetimeSlab (M := M) T ⊆
-      (RealTimeInterval.closedOpen alpha omega halphaomega).regular ×ˢ
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular ×ˢ
         (Set.univ : Set M) := by
     rintro ⟨s, y⟩ hp
     exact ⟨⟨lt_of_lt_of_le halpha hp.1.1, lt_of_le_of_lt hp.1.2 hTomega⟩, trivial⟩
@@ -879,9 +877,9 @@ section CutoffConsequence
 
 theorem shiHigherBernsteinQuantity_cutoff_le
     {alpha omega T Astar eps : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) (m : Nat)
-    (cut : ShiFixedCutoff (I := I) (flowG (I := I) S) T eps)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) (m : Nat)
+    (cut : ShiFixedCutoff (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T eps)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (hAstar : 1 ≤ Astar)
     (hu0 : ∀ s ∈ Set.Icc (0 : Real) T, 0 < s → ∀ y : M, 0 < cut.chi s y →
       nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ 1)
@@ -893,7 +891,7 @@ theorem shiHigherBernsteinQuantity_cutoff_le
           (shiHigherBernsteinConst (Module.finrank Real E) m T Astar) eps T := by
   have hAstar0 : (0 : Real) ≤ Astar := le_trans zero_le_one hAstar
   have hreg : Set.Icc 0 T ⊆
-      (RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
     intro s hs
     exact ⟨lt_of_lt_of_le halpha hs.1, lt_of_le_of_lt hs.2 hTomega⟩
   refine bernstein_maximum_of_fixed_cutoff (I := I) cut
@@ -911,7 +909,7 @@ theorem shiHigherBernsteinQuantity_cutoff_le
       (contMDiff_shiHigherBernsteinQuantity (I := I) S m (shiHigherShift Astar)
         s).contMDiffAt.mdifferentiableAt (by simp))
     (fun s hs _ y =>
-      gradientFun_mdiffAt (I := I) ((flowG (I := I) S).metric s)
+      gradientFun_mdiffAt (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric s)
         (contMDiff_shiHigherBernsteinQuantity (I := I) S m (shiHigherShift Astar) s) y)
     (fun s hs hspos y hchi =>
       parabolicOperatorWithDrift_shiHigherBernsteinQuantity_sq_le (I := I) S hS hT hAstar m
@@ -920,9 +918,9 @@ theorem shiHigherBernsteinQuantity_cutoff_le
 
 theorem tpow_succ_mul_nablaKRm04NormSqIntrinsic_le_of_fixedCutoff
     {alpha omega T Astar eps : Real} {halphaomega : alpha < omega}
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) (m : Nat)
-    (cut : ShiFixedCutoff (I := I) (flowG (I := I) S) T eps)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) (m : Nat)
+    (cut : ShiFixedCutoff (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T eps)
     {Omega Omega' : Set M}
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (hAstar : 1 ≤ Astar)
     (hsupp : cut.support ⊆ Omega)

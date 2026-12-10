@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology
 
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Topology.Ends
 
 namespace DifferentialGeometry
 
@@ -65,7 +65,7 @@ theorem exists_isometry_of_two_ends_of_segments
   choose c hc hcK using hcross
   have hleft (n : ℕ) : (n : ℝ) < c n := by
     have hdist : dist (p n) (g n (c n)) = c n := by
-      have h := dist_eq_sub_of_lipschitzWith_one_of_endpoints (hLip n)
+      have h := DifferentialGeometry.Geometry.Comparison.Splitting.dist_eq_sub_of_lipschitzWith_one_of_endpoints (hLip n)
         (a := 0) (s := 0) (t := c n) (b := d n) le_rfl (hc n).1 (hc n).2 (hfull n)
       simpa only [hstart n, sub_zero] using h
     have hbound := infDist_le_dist_of_mem (x := p n) (hcK n)
@@ -73,7 +73,7 @@ theorem exists_isometry_of_two_ends_of_segments
     exact (hpFar n).trans_le hbound
   have hright (n : ℕ) : (n : ℝ) < d n - c n := by
     have hdist : dist (q n) (g n (c n)) = d n - c n := by
-      have h := dist_eq_sub_of_lipschitzWith_one_of_endpoints (hLip n)
+      have h := DifferentialGeometry.Geometry.Comparison.Splitting.dist_eq_sub_of_lipschitzWith_one_of_endpoints (hLip n)
         (a := 0) (s := c n) (t := d n) (b := d n) (hc n).1 (hc n).2 le_rfl (hfull n)
       rw [hend n] at h
       exact (dist_comm _ _).trans h
@@ -99,7 +99,7 @@ theorem exists_isometry_of_two_ends_of_segments
     rw [neg_add_cancel, sub_add_cancel, hstart n, hend n]
     dsimp only [d]
     ring
-  obtain ⟨gamma, hgamma, _⟩ := exists_isometry_of_two_sided_minimizing_segments
+  obtain ⟨gamma, hgamma, _⟩ := DifferentialGeometry.Geometry.Comparison.Splitting.exists_isometry_of_two_sided_minimizing_segments
     f hshift hK hmarked c (fun n => d n - c n) (hdiv c hleft)
       (hdiv (fun n => d n - c n) hright) hends
   exact ⟨gamma, hgamma⟩

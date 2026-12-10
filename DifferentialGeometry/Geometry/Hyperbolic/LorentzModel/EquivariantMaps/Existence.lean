@@ -11,17 +11,15 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAc
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSubgroupFixedPoint
 
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
+
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.EquivariantMap
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps
 
 open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicTransitive
-open DifferentialGeometry.StabilizerCompact
 open DifferentialGeometry.ContinuousAction
 open Matrix
 
@@ -73,7 +71,7 @@ theorem finite_stabilizer (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     exact isClosed_singleton.preimage hcont
   have hTcompact : IsCompact (SetLike.coe Γ ∩ {g : PO n 1 | g • x = x}) :=
     (isCompact_stabilizer hn x).of_isClosed_subset
-      ((DifferentialGeometry.ProjectiveOrthogonalGroup.Center.isClosed_of_discrete hn Γ disc).inter hSclosed) Set.inter_subset_right
+      ((DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.isClosed_of_discrete hn Γ disc).inter hSclosed) Set.inter_subset_right
   have hTfin : (SetLike.coe Γ ∩ {g : PO n 1 | g • x = x} : Set (PO n 1)).Finite :=
     hTcompact.finite (disc.mono Set.inter_subset_left)
   have hrange : Set.range (fun γ : ↥(MulAction.stabilizer Γ x) => ((γ : Γ) : PO n 1))
@@ -134,7 +132,7 @@ theorem exists_fixed_point_of_finite_subgroup (hn : 1 ≤ n) (F : Subgroup (PO n
       exact subAction_smul hn F g basepointH]
     exact dist_le_orbitRadius hn F g
   obtain ⟨y, hfix, hbound⟩ :=
-    @exists_fixed_point_dist_le_of_isometric_action n ↥F _ A (inferInstance : Finite ↥F)
+    @Comparison.exists_fixed_point_dist_le_of_isometric_action n ↥F _ A (inferInstance : Finite ↥F)
       basepointH hact (orbitRadius hn F) hD
   refine ⟨y, ?_, ?_⟩
   · intro g hg
@@ -271,4 +269,4 @@ theorem exists_fEquivariant (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
     ∃ Φ : HUpper n → HUpper n, PseudoIsometry.IsFEquivariant f hn Φ :=
   ⟨equivMap hn Γ Λ f disc_Γ, equivMap_isFEquivariant hn Γ Λ f disc_Γ⟩
 
-end DifferentialGeometry.EquivariantMap
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps

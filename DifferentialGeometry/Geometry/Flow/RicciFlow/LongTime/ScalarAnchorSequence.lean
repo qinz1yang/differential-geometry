@@ -12,8 +12,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal Topology NNReal
@@ -27,13 +27,13 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hNJ :
       ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
           {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-          (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+          (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
           (q : CutoffParameters), F.tower = S.tower →
           (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
             q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -48,23 +48,23 @@ theorem scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds
           ∀ Rad dAnchor : ℝ, 0 ≤ dAnchor →
             dAnchor + Rad / Real.sqrt (chi * Haux) ≤ d0 →
           ∀ idx : ℕ → ℕ,
-          let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+          let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
           ∀ (time : ∀ i, Icc (0 : ℝ) (H i).horizon)
             (p anchor : ∀ i, ((H i).stageAt (time i)).Carrier) (r : ℕ → ℝ),
             (∀ i, 2 * r i ^ 2 < (time i : ℝ)) →
           ∀ hsmall : ∀ i, hasSmallParabolicCurvature (H i) (time i) (p i) (r i),
             (∀ i, ENNReal.ofReal (Afac⁻¹ * r i ^ 3) ≤
-              ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
+              DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
             (∀ i, r i < q.neckRadius (time i)) →
             Tendsto (fun i => (time i : ℝ)) atTop atTop →
-          let stage : ℕ → OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
+          let stage : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
           let metric : ∀ i, (stage i).Metric :=
             fun i => (H i).stageMetric ((H i).activeStage (time i)) (time i)
           let Qbase : ℕ → ℝ := fun i => chi * (Haux * (r i ^ 2)⁻¹)
           let hQbase : ∀ i, 0 < Qbase i := fun i =>
             mul_pos (zero_lt_one.trans_le hchi)
               (mul_pos (by linarith only [hHaux]) (inv_pos.mpr (sq_pos_of_pos (hsmall i).1)))
-          let Xall : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+          let Xall : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
             { obj := fun i =>
                 { M := (stage i).Carrier
                   basepoint := anchor i
@@ -77,11 +77,11 @@ theorem scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds
               riemannianEDistOf (Xall.obj i).metric (anchor i) z < ENNReal.ofReal Rwide →
               metricScalarAt (metric i) z / Qbase i ≤ B) →
           ∀ k : ℕ, ∃ J : ℝ, 0 ≤ J ∧
-            ∀ᶠ i in atTop, HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J) :
+            ∀ᶠ i in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J) :
     ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -91,13 +91,13 @@ theorem scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds
         CanonicalLateTimeCore F ε C1 C2 Ctime →
       ∀ A : ℝ, 0 < A → ∃ Hbase : ℝ, 4 ≤ Hbase ∧
       ∀ idx : ℕ → ℕ,
-      let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+      let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
       ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
         (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
         (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
         (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
         (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-          ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
         (∀ i, x i ∈ riemannianBallOf
           ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
         Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -107,12 +107,12 @@ theorem scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds
       ∃ N : ℕ,
         let φ : ℕ → ℕ := fun i => i + N
         StrictMono φ ∧ ∃ anchor : ∀ i, ((H (φ i)).stageAt (t (φ i))).Carrier,
-        let stage : ℕ → OrientedThreeStage.{u} := fun i => (H (φ i)).stageAt (t (φ i))
+        let stage : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} := fun i => (H (φ i)).stageAt (t (φ i))
         let metric : ∀ i, (stage i).Metric :=
           fun i => (H (φ i)).stageMetric ((H (φ i)).activeStage (t (φ i))) (t (φ i))
         ∃ (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i),
         (∀ i, Q i = Hbase * (r (φ i) ^ 2)⁻¹) ∧
-        let Xall : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+        let Xall : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
           { obj := fun i =>
               { M := (stage i).Carrier
                 basepoint := anchor i
@@ -122,7 +122,7 @@ theorem scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds
           ENNReal.ofReal (A * r (φ i))) ∧
         (∀ i, ∃ (L : ℝ) (γ : ℝ → (stage i).Carrier) (s : ℝ),
           0 ≤ L ∧ L < A * r (φ i) ∧ γ 0 = p (φ i) ∧ γ L = x (φ i) ∧
-          ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
+          ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ ∧
           (∀ a ∈ Icc (0 : ℝ) L, ∀ b ∈ Icc (0 : ℝ) L,
             riemannianEDistOf (metric i) (γ a) (γ b) = ENNReal.ofReal |a - b|) ∧
           s ∈ Ioo (0 : ℝ) L ∧ γ s = anchor i ∧
@@ -137,12 +137,12 @@ theorem scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds
           let X := Xall.subseq ind
           ∃ f : ℕ → ℕ, StrictMono f ∧
             ∃ rad : ℕ → ℝ, (∀ n, 0 < rad n ∧ rad n < rho) ∧ Tendsto rad atTop (𝓝 rho) ∧
-            ∃ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-              (maps : PointedRiemannianConvergenceMaps X.connectedComponent Pl f),
-              let U := fun i => connectedComponentOpen (I := ThreeModel) (X.obj i).basepoint
+            ∃ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+              (maps : Convergence.PointedRiemannianConvergenceMaps X.connectedComponent Pl f),
+              let U := fun i => connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (X.obj i).basepoint
               let hp := fun i => (mem_connectedComponent : (X.obj i).basepoint ∈ U i)
               let maps' := maps.liftTargetOpen U hp
-              ∃ M : MetricConvergenceData maps',
+              ∃ M : Convergence.MetricConvergenceData maps',
                 metricScalarAt Pl.metric Pl.basepoint = 1 ∧
                 (∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData maps' n) ∧
                 (∀ y : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint y < ENNReal.ofReal rho) ∧
@@ -151,14 +151,14 @@ theorem scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds
                 (∀ n, riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint
                   (rad n) ⊆ maps'.target n) ∧
                 (∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop, ∀ y ∈ maps'.source n,
-                  ∀ v : TangentSpace ThreeModel y,
+                  ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
                     (1 - eta) * Pl.metric.inner y v v ≤
                       (X.obj (f n)).metric.inner (maps'.map n y)
-                        (mfderiv ThreeModel ThreeModel (maps'.map n) y v)
-                        (mfderiv ThreeModel ThreeModel (maps'.map n) y v) ∧
+                        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.map n) y v)
+                        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.map n) y v) ∧
                     (X.obj (f n)).metric.inner (maps'.map n y)
-                        (mfderiv ThreeModel ThreeModel (maps'.map n) y v)
-                        (mfderiv ThreeModel ThreeModel (maps'.map n) y v) ≤
+                        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.map n) y v)
+                        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.map n) y v) ≤
                       (1 + eta) * Pl.metric.inner y v v) ∧
                 (∀ n, riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint
                   (z (f n)) ≠ ⊤) ∧
@@ -244,7 +244,7 @@ theorem scalar_escape_anchor_subsequence_of_local_curvature_derivative_bounds
     obtain ⟨hfoot, hscalar⟩ := hclosed v hv
     exact ⟨hfoot, (hscaleSeed i).symm ▸ hscalar⟩
   · have hvolWork (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r i ^ 3) ≤
-        ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i) :=
+        DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i) :=
       seed_volume_of_parameter_le (hsmall i) hA hAAwork (hvol i)
     have hfailurePrimary : ∃ R : ℝ, 0 < R ∧ R + 2 ≤ Rad ∧
         ¬ ∃ B : ℝ, ∀ᶠ i in atTop, ∀ z : (stage i).Carrier,

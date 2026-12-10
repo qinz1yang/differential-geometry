@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Bundle.Frame
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -15,7 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Connection
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -45,7 +44,7 @@ def inverseMetricCovDerivCompInFrame
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem metricCompInFrame_mvfderiv_eq_christoffel
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (t : Real)
     (g : SmoothRiemannianMetric I M)
@@ -88,8 +87,8 @@ theorem metricCompInFrame_mvfderiv_eq_christoffel
 omit [SigmaCompactSpace M] in
 theorem inverseMetric_derivative_row_eq
     [DecidableEq Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (gInvDt : Real -> M -> Idx -> Idx -> Real)
@@ -97,9 +96,9 @@ theorem inverseMetric_derivative_row_eq
     {u : Set M}
     (hdt : InvMetricDerivLocal (D := D) gInv gInvDt u)
     (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (hunique : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+    (hunique : forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
       UniqueDiffWithinAt Real D.carrier (t : Real))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (hx : x ∈ u) (i j : Idx) :
     (∑ a : Idx,
         (gInvDt (t : Real) x i a *
@@ -153,7 +152,7 @@ theorem inverseMetric_derivative_row_eq
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem invCovZeroLocal
     [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -183,7 +182,7 @@ theorem invCovZeroLocal
   let Γ : Idx -> Idx -> Real := fun a b =>
     christoffelSymbolInFrame cov frame hframe x d a b
   have hinvAt :
-      Tensor0SBundle.MetricInverseInBasis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
         (I := I) (M := M) (S.metric t) x
         (hframe.toBasisAt hx) (fun a b : Idx => gInv t x a b) := by
     intro a b
@@ -195,7 +194,7 @@ theorem invCovZeroLocal
   have hsymm : ∀ a b : Idx, U a b = U b a := by
     intro a b
     simpa [U] using
-      Tensor0SBundle.MetricInverseInBasis.symmetric (I := I) (M := M) (S.metric t)
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) (M := M) (S.metric t)
         x (hframe.toBasisAt hx) (fun a b : Idx => gInv t x a b) hinvAt a b
   have hDG : ∀ a b : Idx,
       DG a b =
@@ -217,7 +216,7 @@ theorem invCovZeroLocal
     have hsum :
         mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (frame d x) =
           ∑ a : Idx, mvfderiv (I := I) (F a) x (frame d x) := by
-      simpa using DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
+      simpa using DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.mvfderiv_finset_sum_real
         (I := I) (t := (Finset.univ : Finset Idx)) F (frame d x) hF_mdiff
     have hprod : ∀ a : Idx,
         mvfderiv (I := I) (F a) x (frame d x) =
@@ -238,7 +237,7 @@ theorem invCovZeroLocal
             gInv t y k a * metricCompInFrame (I := I) S frame t y a m)
           x (frame d x) = 0 := by
       have hderiv :=
-        deriv_congr_nhds (I := I) (x := x)
+        DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.deriv_congr_nhds (I := I) (x := x)
           (v := frame d x) hconst
       calc
         _ = mvfderiv (I := I) (fun _ : M => if k = m then 1 else 0)
@@ -263,7 +262,7 @@ theorem invCovZeroLocal
               rw [hprod a]
       _ = mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (frame d x) := hsum.symm
       _ = 0 := hzero
-  have hsolve := inverseMetric_derivative_solve
+  have hsolve := DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetric_derivative_solve
     (metric := G)
     (ric := fun a b : Idx => (-1 / 2 : Real) * DG a b)
     (gInv := U)

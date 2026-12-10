@@ -13,14 +13,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Generation
 noncomputable section
 
 open Set Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
 namespace DifferentialGeometry.FrameRotations
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary BoundaryTopology
-open Horospherical EuclideanBoundary MobiusBoundary GeodesicFlow
-open LorentzGenerators TransverseGeneration BoundaryChartAction
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations GeodesicFlow
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
 
 variable {m : ℕ}
 
@@ -28,18 +27,18 @@ local instance : MulAction (IsometryGroup m) (BoundaryH (m + 1)) :=
   poBoundaryMulAction (by omega)
 
 protected def rotation (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) : IsometryGroup m :=
-  QuotientGroup.mk' _ (rotLor (DifferentialGeometry.LiouvilleBoundary.conformalMatrix_orthogonal R.toLinearIsometry))
+  QuotientGroup.mk' _ (rotLor (DifferentialGeometry.Geometry.Conformal.Euclidean.conformalMatrix_orthogonal R.toLinearIsometry))
 
 theorem rotation_embed (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) (x : Horizontal m) :
     FrameRotations.rotation R • embed x = embed (R x) := by
   change (QuotientGroup.mk' _ (rotLor _) : IsometryGroup m) •
-    horo (DifferentialGeometry.LiouvilleBoundary.eucEquiv x) = horo (DifferentialGeometry.LiouvilleBoundary.eucEquiv (R x))
+    horo (DifferentialGeometry.Geometry.Conformal.Euclidean.eucEquiv x) = horo (DifferentialGeometry.Geometry.Conformal.Euclidean.eucEquiv (R x))
   calc
-    _ = horo (DifferentialGeometry.LiouvilleBoundary.conformalMatrix R.toLinearIsometry *ᵥ
-        DifferentialGeometry.LiouvilleBoundary.eucEquiv x) :=
-      rot_po_smul_horo (DifferentialGeometry.LiouvilleBoundary.conformalMatrix_orthogonal R.toLinearIsometry) _
+    _ = horo (DifferentialGeometry.Geometry.Conformal.Euclidean.conformalMatrix R.toLinearIsometry *ᵥ
+        DifferentialGeometry.Geometry.Conformal.Euclidean.eucEquiv x) :=
+      rot_po_smul_horo (DifferentialGeometry.Geometry.Conformal.Euclidean.conformalMatrix_orthogonal R.toLinearIsometry) _
     _ = _ := by
-      rw [← DifferentialGeometry.LiouvilleBoundary.transLinear_eq_mulVec, DifferentialGeometry.LiouvilleBoundary.transLinear_apply,
+      rw [← DifferentialGeometry.Geometry.Conformal.Euclidean.transLinear_eq_mulVec, DifferentialGeometry.Geometry.Conformal.Euclidean.transLinear_apply,
         ContinuousLinearEquiv.symm_apply_apply]
       rfl
 
@@ -55,7 +54,7 @@ variable [Nonempty (Fin m)]
 
 theorem eq_of_embed {g h : IsometryGroup m}
     (he : ∀ x : Horizontal m, g • embed x = h • embed x) : g = h := by
-  apply LorentzGenerators.eq_of_horo (by
+  apply DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.eq_of_horo (by
     have h : 0 < m := by
       simpa using Fintype.card_pos_iff.mpr (inferInstance : Nonempty (Fin m))
     omega)
@@ -85,7 +84,7 @@ theorem rotation_translation (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) (b :
   apply eq_of_embed
   intro x
   rw [← rotation_inv]
-  simp only [mul_smul, rotation_embed, BoundaryMeasure.translation_embed,
+  simp only [mul_smul, rotation_embed, DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure.translation_embed,
     map_add, LinearIsometryEquiv.coe_inv, R.apply_symm_apply]
 
 omit [Nonempty (Fin m)] in
@@ -173,7 +172,7 @@ theorem mirror_basis_apply (i : Fin m) (x : Horizontal m) (j : Fin m) :
 theorem rotation_mirror_basis (i : Fin m) :
     FrameRotations.rotation (mirror (basisVector i)) = reflection i := by
   have hd (x : Horizontal m) : denominator (reflectionLor i) x = 1 := by
-    change vHeight (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat i.castSucc *ᵥ horoVec (fun j => x j)) = 1
+    change vHeight (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat i.castSucc *ᵥ horoVec (fun j => x j)) = 1
     simpa only [vHeight, tc, signMat_mulVec_apply, Sum.elim_inr, Sum.elim_inl,
       ite_eq_right (Fin.castSucc_ne_last i).symm, one_mul] using vHeight_horoVec (fun j => x j)
   have hf (x : Horizontal m) : x ∈ chartDomain (reflection i) :=
@@ -182,7 +181,7 @@ theorem rotation_mirror_basis (i : Fin m) :
     ext j
     rw [show reflection i = QuotientGroup.mk' _ (reflectionLor i) from rfl,
       chartAction_mk_apply, hd, div_one, mirror_basis_apply]
-    change (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat i.castSucc *ᵥ horoVec (fun k => x k)) (Sum.inl j.castSucc) = _
+    change (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat i.castSucc *ᵥ horoVec (fun k => x k)) (Sum.inl j.castSucc) = _
     simp only [signMat_mulVec_apply, Sum.elim_inl, Fin.castSucc_inj, horoVec_castSucc]
     split_ifs <;> simp
   apply eq_of_embed

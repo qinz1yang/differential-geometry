@@ -8,12 +8,9 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.RSTensor
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
 
@@ -31,11 +28,11 @@ variable {s : ℕ}
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem traceNormSq_le (g : SmoothRiemannianMetric I M) (x : M)
-    (V : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x) :
+    (V : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x) :
     normSq0S (I := I) g x s (metricTraceFirstTwo0STensor (I := I) g V) ≤
       (Module.finrank Real E : Real) ^ (s + 2) * normSq0S (I := I) g x (s + 2) V := by
-  simpa using (Tensor0SBundle.trace_normSq_rank_le (I := I) (x := x) g V)
+  simpa using (Connection.MetricTrace.trace_normSq_rank_le (I := I) (x := x) g V)
 
 end Trace
 
-end DifferentialGeometry.TensorMetric
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra

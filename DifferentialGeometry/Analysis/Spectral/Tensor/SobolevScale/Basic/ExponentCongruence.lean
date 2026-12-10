@@ -11,10 +11,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorHeatEquation
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
+
+
+
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -36,7 +36,7 @@ def tensorHsCongr (g : SmoothRiemannianMetric I M) (r s : ℕ) {a b : ℝ}
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHsCongr_coeff (g : SmoothRiemannianMetric I M) (r s : ℕ) {a b : ℝ}
     (h : a = b) (v : TensorHs (I := I) (M := M) g r s a)
-    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     (tensorHsCongr (I := I) (M := M) g r s h v).coeff i = v.coeff i := by
   cases h
   rfl
@@ -79,9 +79,9 @@ theorem tensorHsCongr_incl {a b c d : ℝ}
     (hac : a = c) (hbd : b = d) (hab : a ≤ b) (hcd : c ≤ d)
     (u : TensorHs (I := I) (M := M) g r s b) :
     tensorHsCongr (I := I) (M := M) g r s hac
-        (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           hab u) =
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hcd
+      SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hcd
         (tensorHsCongr (I := I) (M := M) g r s hbd u) := by
   cases hac
   cases hbd
@@ -91,9 +91,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHsCongrL_incl {a b c d : ℝ}
     (hac : a = c) (hbd : b = d) (hab : a ≤ b) (hcd : c ≤ d) :
     (tensorHsCongrL (I := I) (M := M) g r s hac).comp
-        (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           hab) =
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           hcd).comp
         (tensorHsCongrL (I := I) (M := M) g r s hbd) := by
   cases hac
@@ -155,9 +155,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_tensorHsInclusion_tensorHsCongr (g : SmoothRiemannianMetric I M)
     {a b c d : ℝ} (hac : a = c) (hbd : b = d) (hab : a ≤ b) (hcd : c ≤ d)
     (u : TensorHs (I := I) (M := M) g 0 2 b) :
-    ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hcd
+    ‖SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hcd
         (tensorHsCongr (I := I) (M := M) g 0 2 hbd u)‖ =
-      ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hab u‖ := by
+      ‖SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hab u‖ := by
   rw [← tensorHsCongr_incl (I := I) (M := M) hac hbd hab hcd u,
     norm_tensorHsCongr]
 
@@ -170,24 +170,24 @@ theorem liftCompat_congr {g : SmoothRiemannianMetric I M}
       TensorHs (I := I) (M := M) g 0 2 aHi)
     (ALo : TensorHs (I := I) (M := M) g 0 2 qLo →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 aLo)
-    (hsq : (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+    (hsq : (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           hOrd).comp AHi =
         ALo.comp
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+          (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
             hq)) :
-    (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+    (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           hOrd).comp
         (AHi.comp (tensorHsCongrL (I := I) (M := M) g 0 2 hHi)) =
       (ALo.comp (tensorHsCongrL (I := I) (M := M) g 0 2 hLo)).comp
-        (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hp) := by
+        (SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hp) := by
   have hnat := tensorHsCongrL_incl (I := I) (M := M) (g := g) (r := 0) (s := 2)
     hLo hHi hp hq
   rw [ContinuousLinearMap.comp_assoc, hnat,
     ← ContinuousLinearMap.comp_assoc, ← ContinuousLinearMap.comp_assoc, hsq]
 
-end TensorHeatEquation
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
 
 end

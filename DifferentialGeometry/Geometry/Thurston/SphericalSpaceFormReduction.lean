@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry
   (exists_orientedDiffeomorph_sphericalSpaceForm_of_constantPositiveSectionalCurvature)
@@ -30,7 +30,7 @@ attribute [local instance] uliftChartedSpace isManifold_ulift
 
 universe u
 
-namespace DifferentialGeometry.Geometry.SphericalSpaceFormReduction
+namespace DifferentialGeometry.Geometry.Thurston
 
 theorem exists_sphericalSpaceForm_diffeomorph_of_sphericalStructure
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -49,23 +49,23 @@ theorem exists_sphericalSpaceForm_diffeomorph_of_sphericalStructure
 theorem nonempty_rawGraphPresentation_spaceForm_known (H : SphericalSpaceFormGroup)
     (hH : IsCyclic H.group ∨ ∃ (n : ℕ) (_ : NeZero n)
       (φ : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)),
-      H = conjSphericalSpaceFormGroup (QuaternionPrism.spaceForm n) φ) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier H.manifold.ulift.{0, u})) := by
+      H = conjSphericalSpaceFormGroup (Thurston.spaceForm n) φ) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier H.manifold.ulift.{0, u})) := by
   rcases hH with hcyc | ⟨n, hn, φ, rfl⟩
-  · exact rawGraphPresentation_of_sphericalSpaceForm_cyclic H
-  · exact QuaternionPrismConjugateRaw.nonempty_rawGraphPresentation_conjugatePrism n φ
+  · exact Geometrization.rawGraphPresentation_of_sphericalSpaceForm_cyclic H
+  · exact Thurston.nonempty_rawGraphPresentation_conjugatePrism n φ
 
 theorem nonempty_rawGraphPresentation_of_diffeomorph_spaceForm_known
     (W : CompactCarrier.{u}) (H : SphericalSpaceFormGroup)
     (hH : IsCyclic H.group ∨ ∃ (n : ℕ) (_ : NeZero n)
       (φ : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)),
-      H = conjSphericalSpaceFormGroup (QuaternionPrism.spaceForm n) φ)
+      H = conjSphericalSpaceFormGroup (Thurston.spaceForm n) φ)
     (e : W.Carrier ≃ₘ⟮W.model, 𝓡 3⟯ H.manifold.Carrier) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   obtain ⟨R⟩ := nonempty_rawGraphPresentation_spaceForm_known.{u} H hH
-  have : PreconnectedSpace (NoCuts.carrier H.manifold.ulift.{0, u}).Carrier :=
+  have : PreconnectedSpace (Geometrization.carrier H.manifold.ulift.{0, u}).Carrier :=
     inferInstanceAs (PreconnectedSpace H.manifold.ulift.{0, u}.Carrier)
-  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph R
+  exact Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph R
     ((uliftDiffeomorph.{0, u} (𝓡 3) H.manifold.Carrier).symm.trans e.symm)
 
-end DifferentialGeometry.Geometry.SphericalSpaceFormReduction
+end DifferentialGeometry.Geometry.Thurston

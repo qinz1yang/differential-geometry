@@ -14,8 +14,8 @@ import all DifferentialGeometry.Analysis.Combinatorics.CompositionGrid
 
 open scoped BigOperators
 
-namespace DifferentialGeometry
-namespace Combinatorics
+namespace DifferentialGeometry.Analysis.Sobolev
+
 
 open DifferentialGeometry.Combinatorics (consQ_injective consQ_mem)
 
@@ -36,7 +36,7 @@ private lemma consQ_mem (q k n : ℕ) (e : Fin n → ℕ)
 
 noncomputable def antidiagonalTupleGridCoefficientSum (A : ℝ) (B : ℕ → ℝ) : ℕ → ℝ × ℝ
   | 0 => (A, A)
-  | (n + 1) => let p := Combinatorics.antidiagonalTupleGridCoefficientSum A B n; (B n * p.2, p.2 + B n * p.2)
+  | (n + 1) => let p := Sobolev.antidiagonalTupleGridCoefficientSum A B n; (B n * p.2, p.2 + B n * p.2)
 
 lemma antidiagonalTupleGridCoefficientSum_snd_eq (A : ℝ) (B : ℕ → ℝ) :
     ∀ i, (antidiagonalTupleGridCoefficientSum A B i).2 = ∑ k ∈ Finset.range (i + 1), (antidiagonalTupleGridCoefficientSum A B k).1 := by
@@ -68,44 +68,44 @@ theorem antidiagonalTupleGrid_convolution_bound
     (hbase : a 0 ≤ A)
     (hstep : ∀ m, a (m + 1) ≤
       B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k) :
-    ∀ i, a i ≤ (antidiagonalTupleGridCoefficientSum A B i).1 * compositionGrid b i := by
+    ∀ i, a i ≤ (antidiagonalTupleGridCoefficientSum A B i).1 * Combinatorics.compositionGrid b i := by
   intro i
   induction i using Nat.strong_induction_on with
   | _ i ih =>
     match i with
     | 0 =>
-      rw [compositionGrid_zero, mul_one]
+      rw [Combinatorics.compositionGrid_zero, mul_one]
       change a 0 ≤ (antidiagonalTupleGridCoefficientSum A B 0).1
       rw [antidiagonalTupleGridCoefficientSum]; exact hbase
     | (m + 1) =>
       refine (hstep m).trans ?_
       have hkey : ∀ k ∈ Finset.range (m + 1),
           b ((m - k) + 1) * a k ≤
-            (antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b (m + 1) := by
+            (antidiagonalTupleGridCoefficientSum A B k).1 * Combinatorics.compositionGrid b (m + 1) := by
         intro k hk
         rw [Finset.mem_range] at hk
-        have hIH : a k ≤ (antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b k := ih k (by omega)
+        have hIH : a k ≤ (antidiagonalTupleGridCoefficientSum A B k).1 * Combinatorics.compositionGrid b k := ih k (by omega)
         have hCk_nn : 0 ≤ (antidiagonalTupleGridCoefficientSum A B k).1 := (antidiagonalTupleGridCoefficientSum_nonneg A B hA hB k).1
         calc b ((m - k) + 1) * a k
-            ≤ b ((m - k) + 1) * ((antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b k) :=
+            ≤ b ((m - k) + 1) * ((antidiagonalTupleGridCoefficientSum A B k).1 * Combinatorics.compositionGrid b k) :=
               mul_le_mul_of_nonneg_left hIH (hb _)
-          _ = (antidiagonalTupleGridCoefficientSum A B k).1 * (b ((m - k) + 1) * compositionGrid b k) := by ring
+          _ = (antidiagonalTupleGridCoefficientSum A B k).1 * (b ((m - k) + 1) * Combinatorics.compositionGrid b k) := by ring
           _ ≤ (antidiagonalTupleGridCoefficientSum A B k).1 *
-                compositionGrid b (k + ((m - k) + 1)) :=
+                Combinatorics.compositionGrid b (k + ((m - k) + 1)) :=
               mul_le_mul_of_nonneg_left
-                (single_factor_mul_compositionGrid_le b hb k ((m - k) + 1)
+                (Combinatorics.single_factor_mul_compositionGrid_le b hb k ((m - k) + 1)
                   (by omega)) hCk_nn
-          _ = (antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b (m + 1) := by
+          _ = (antidiagonalTupleGridCoefficientSum A B k).1 * Combinatorics.compositionGrid b (m + 1) := by
               rw [show k + ((m - k) + 1) = m + 1 from by omega]
       calc B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k
           ≤ B m * ∑ k ∈ Finset.range (m + 1),
-              (antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b (m + 1) :=
+              (antidiagonalTupleGridCoefficientSum A B k).1 * Combinatorics.compositionGrid b (m + 1) :=
             mul_le_mul_of_nonneg_left (Finset.sum_le_sum hkey) (hB m)
         _ = B m * ((∑ k ∈ Finset.range (m + 1), (antidiagonalTupleGridCoefficientSum A B k).1) *
-              compositionGrid b (m + 1)) := by rw [← Finset.sum_mul]
-        _ = (antidiagonalTupleGridCoefficientSum A B (m + 1)).1 * compositionGrid b (m + 1) := by
+              Combinatorics.compositionGrid b (m + 1)) := by rw [← Finset.sum_mul]
+        _ = (antidiagonalTupleGridCoefficientSum A B (m + 1)).1 * Combinatorics.compositionGrid b (m + 1) := by
             rw [← antidiagonalTupleGridCoefficientSum_snd_eq A B m]
-            show B m * ((antidiagonalTupleGridCoefficientSum A B m).2 * compositionGrid b (m + 1)) = _
+            show B m * ((antidiagonalTupleGridCoefficientSum A B m).2 * Combinatorics.compositionGrid b (m + 1)) = _
             rw [antidiagonalTupleGridCoefficientSum]; ring
 
 theorem antidiagonalTupleGrid_convolution_closure
@@ -114,59 +114,59 @@ theorem antidiagonalTupleGrid_convolution_closure
     (hbase : a 0 ≤ A)
     (hstep : ∀ m, a (m + 1) ≤
       B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k) :
-    ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧ ∀ i, a i ≤ C i * compositionGrid b i :=
+    ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧ ∀ i, a i ≤ C i * Combinatorics.compositionGrid b i :=
   ⟨fun i => (antidiagonalTupleGridCoefficientSum A B i).1, fun i => (antidiagonalTupleGridCoefficientSum_nonneg A B hA hB i).1,
     antidiagonalTupleGrid_convolution_bound b hb a A hA B hB hbase hstep⟩
 
 noncomputable def antidiagonalTupleGridWindow (b : ℕ → ℝ) (w : ℕ) : ℝ :=
-  ∑ k ∈ Finset.range w, compositionGrid b k
+  ∑ k ∈ Finset.range w, Combinatorics.compositionGrid b k
 
 lemma antidiagonalTupleGridWindow_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (w : ℕ) :
     0 ≤ antidiagonalTupleGridWindow b w :=
-  Finset.sum_nonneg (fun k _ => compositionGrid_nonneg b hb k)
+  Finset.sum_nonneg (fun k _ => Combinatorics.compositionGrid_nonneg b hb k)
 
 lemma antidiagonalTupleGridWindow_mono (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {w w' : ℕ}
     (h : w ≤ w') :
     antidiagonalTupleGridWindow b w ≤ antidiagonalTupleGridWindow b w' :=
   Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr h)
-    (fun k _ _ => compositionGrid_nonneg b hb k)
+    (fun k _ _ => Combinatorics.compositionGrid_nonneg b hb k)
 
 lemma antidiagonalTupleGrid_le_window (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {k w : ℕ}
     (hk : k < w) :
-    compositionGrid b k ≤ antidiagonalTupleGridWindow b w :=
-  Finset.single_le_sum (fun k' _ => compositionGrid_nonneg b hb k')
+    Combinatorics.compositionGrid b k ≤ antidiagonalTupleGridWindow b w :=
+  Finset.single_le_sum (fun k' _ => Combinatorics.compositionGrid_nonneg b hb k')
     (Finset.mem_range.mpr hk)
 
 lemma one_le_antidiagonalTupleGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {w : ℕ}
     (hw : 0 < w) : 1 ≤ antidiagonalTupleGridWindow b w := by
-  rw [← compositionGrid_zero b]
+  rw [← Combinatorics.compositionGrid_zero b]
   exact antidiagonalTupleGrid_le_window b hb hw
 
 noncomputable def antidiagonalTupleGridWindowMulConst (a c : ℕ) : ℝ :=
   ∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
-    compositionGridCount j * compositionGridCount k
+    Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k
 
 lemma antidiagonalTupleGridWindowMulConst_nonneg (a c : ℕ) :
     0 ≤ antidiagonalTupleGridWindowMulConst a c :=
   Finset.sum_nonneg (fun j _ => Finset.sum_nonneg (fun k _ =>
-    mul_nonneg (compositionGridCount_nonneg j) (compositionGridCount_nonneg k)))
+    mul_nonneg (Combinatorics.compositionGridCount_nonneg j) (Combinatorics.compositionGridCount_nonneg k)))
 
 theorem antidiagonalTupleGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (a c : ℕ) :
     antidiagonalTupleGridWindow b (a + 1) * antidiagonalTupleGridWindow b (c + 1) ≤
       antidiagonalTupleGridWindowMulConst a c * antidiagonalTupleGridWindow b (a + c + 1) := by
   calc antidiagonalTupleGridWindow b (a + 1) * antidiagonalTupleGridWindow b (c + 1)
       = ∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
-          compositionGrid b j * compositionGrid b k := by
+          Combinatorics.compositionGrid b j * Combinatorics.compositionGrid b k := by
         rw [antidiagonalTupleGridWindow, antidiagonalTupleGridWindow, Finset.sum_mul]
         exact Finset.sum_congr rfl (fun j _ => by rw [Finset.mul_sum])
     _ ≤ ∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
-          (compositionGridCount j * compositionGridCount k) *
+          (Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k) *
             antidiagonalTupleGridWindow b (a + c + 1) := by
         refine Finset.sum_le_sum (fun j hj => Finset.sum_le_sum (fun k hk => ?_))
-        refine le_trans (compositionGrid_mul_le b hb j k) ?_
+        refine le_trans (Combinatorics.compositionGrid_mul_le b hb j k) ?_
         refine mul_le_mul_of_nonneg_left ?_
-          (mul_nonneg (compositionGridCount_nonneg j)
-            (compositionGridCount_nonneg k))
+          (mul_nonneg (Combinatorics.compositionGridCount_nonneg j)
+            (Combinatorics.compositionGridCount_nonneg k))
         refine antidiagonalTupleGrid_le_window b hb ?_
         rw [Finset.mem_range] at hj hk
         omega
@@ -176,7 +176,7 @@ theorem antidiagonalTupleGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ 
         exact Finset.sum_congr rfl (fun j _ => by rw [Finset.sum_mul])
 
 noncomputable def antidiagonalTupleGridWindowShiftConstant (Λ : ℝ) (k : ℕ) : ℝ :=
-  ∑ m ∈ Finset.range (k + 1), Λ ^ m * compositionGridCount m
+  ∑ m ∈ Finset.range (k + 1), Λ ^ m * Combinatorics.compositionGridCount m
 
 private lemma prodShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
     (h0 : b 0 ≤ Λ) (h1 : b 1 ≤ Λ) {n m : ℕ} (hn : n ≤ m) (hm : 1 ≤ m)
@@ -235,7 +235,7 @@ private lemma prodShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (h�
   have hbig : (∏ q ∈ S, b (e q)) ≤ W := by
     rw [← hprod_f, hWdef]
     refine le_trans
-      (prodTerm_le_compositionGrid b' hb'nn mT S.card (by omega) f hmem) ?_
+      (Combinatorics.prodTerm_le_compositionGrid b' hb'nn mT S.card (by omega) f hmem) ?_
     exact antidiagonalTupleGrid_le_window b' hb'nn hmT_lt
   have hsmall : (∏ q ∈ Sc, b (e q)) ≤ Λ ^ Sc.card := by
     calc (∏ q ∈ Sc, b (e q))
@@ -262,13 +262,13 @@ private lemma prodShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (h�
 
 private lemma gridShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
     (h0 : b 0 ≤ Λ) (h1 : b 1 ≤ Λ) {m : ℕ} (hm1 : 1 ≤ m) :
-    compositionGrid b m ≤
-      Λ ^ m * compositionGridCount m *
+    Combinatorics.compositionGrid b m ≤
+      Λ ^ m * Combinatorics.compositionGridCount m *
         antidiagonalTupleGridWindow (fun j => b (j + 1)) m := by
   classical
   have hb'nn : ∀ j, 0 ≤ (fun j => b (j + 1)) j := fun j => hb _
   set W : ℝ := antidiagonalTupleGridWindow (fun j => b (j + 1)) m with hWdef
-  rw [compositionGrid, compositionGridCount]
+  rw [Combinatorics.compositionGrid, Combinatorics.compositionGridCount]
   have hterm : ∀ n' ∈ Finset.range (m + 1),
       (∑ e ∈ Finset.Nat.antidiagonalTuple n' m, ∏ q : Fin n', b (e q)) ≤
         ((Finset.Nat.antidiagonalTuple n' m).card : ℝ) * (Λ ^ m * W) := by
@@ -305,13 +305,13 @@ theorem antidiagonalTupleGridWindowShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b 
   rw [antidiagonalTupleGridWindow, antidiagonalTupleGridWindowShiftConstant, Finset.sum_mul]
   refine Finset.sum_le_sum (fun m hm => ?_)
   have hmk : m ≤ k := by have := Finset.mem_range.mp hm; omega
-  have hcoef_nn : (0 : ℝ) ≤ Λ ^ m * compositionGridCount m :=
-    mul_nonneg (pow_nonneg hΛ0 m) (compositionGridCount_nonneg m)
+  have hcoef_nn : (0 : ℝ) ≤ Λ ^ m * Combinatorics.compositionGridCount m :=
+    mul_nonneg (pow_nonneg hΛ0 m) (Combinatorics.compositionGridCount_nonneg m)
   rcases Nat.eq_zero_or_pos m with hm0 | hm1
   · subst hm0
-    rw [compositionGrid_zero, pow_zero, one_mul]
-    have hcount : compositionGridCount 0 = 1 := by
-      rw [compositionGridCount, Finset.sum_range_one,
+    rw [Combinatorics.compositionGrid_zero, pow_zero, one_mul]
+    have hcount : Combinatorics.compositionGridCount 0 = 1 := by
+      rw [Combinatorics.compositionGridCount, Finset.sum_range_one,
         Finset.Nat.antidiagonalTuple_zero_zero]
       norm_num
     rw [hcount, one_mul]
@@ -321,5 +321,5 @@ theorem antidiagonalTupleGridWindowShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b 
       (antidiagonalTupleGridWindow_mono _ hb'nn hmk) hcoef_nn
 
 
-end Combinatorics
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Sobolev

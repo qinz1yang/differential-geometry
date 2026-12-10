@@ -18,18 +18,18 @@ noncomputable section
 
 open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
 
 private theorem busemannFunction_eq_neg_busemann
     {X : Type*} [MetricSpace X] {gamma : ℝ → X}
     (hgamma : Isometry gamma) (x : X) :
     busemannFunction gamma x =
-      - DifferentialGeometry.Geometry.Topology.busemann
+      - DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemann
           (fun t : ℝ≥0 => gamma (t : ℝ)) x := by
   let c : ℝ≥0 → X := fun t => gamma (t : ℝ)
   have hc : Isometry c := by
@@ -41,13 +41,13 @@ private theorem busemannFunction_eq_neg_busemann
     (busemannFunction_tendsto hgamma x).comp
       (NNReal.tendsto_coe_atTop.mpr tendsto_id)
   have hlim₂ : Tendsto (fun t : ℝ≥0 =>
-      DifferentialGeometry.Geometry.Topology.busemannApprox c t x) atTop
-      (𝓝 (DifferentialGeometry.Geometry.Topology.busemann c x)) :=
-    DifferentialGeometry.Geometry.Topology.tendsto_busemannApprox hc x
+      DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemannApprox c t x) atTop
+      (𝓝 (DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemann c x)) :=
+    DifferentialGeometry.Geometry.Comparison.Busemann.Ray.tendsto_busemannApprox hc x
   have hlim₂' : Tendsto (fun t : ℝ≥0 => dist x (gamma (t : ℝ)) - (t : ℝ)) atTop
-      (𝓝 (- DifferentialGeometry.Geometry.Topology.busemann
+      (𝓝 (- DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemann
         (fun t : ℝ≥0 => gamma (t : ℝ)) x)) := by
-    simpa only [c, DifferentialGeometry.Geometry.Topology.busemannApprox, neg_sub]
+    simpa only [c, DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemannApprox, neg_sub]
       using hlim₂.neg
   exact tendsto_nhds_unique hlim₁ hlim₂'
 
@@ -63,8 +63,8 @@ private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ 
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_calibrated_intrinsic_ray
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -81,7 +81,7 @@ theorem exists_calibrated_intrinsic_ray
     intro s t
     simpa only [c, NNReal.dist_eq, Real.dist_eq] using hgamma.dist_eq (s : ℝ) (t : ℝ)
   obtain ⟨w, hw, hiso, hcal⟩ :=
-    DifferentialGeometry.Geometry.Topology.exists_calibrated_intrinsic_ray
+    DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray.exists_calibrated_intrinsic_ray
       (I := I) g hEnorm c hc x
   have hdist : ∀ s : ℝ, 0 ≤ s → ∀ t : ℝ, 0 ≤ t →
       dist (intrinsicGeodesic g hEnorm x w s)
@@ -97,15 +97,15 @@ theorem exists_calibrated_intrinsic_ray
     intro s hs
     calc
       busemannFunction gamma (intrinsicGeodesic g hEnorm x w s) =
-          - DifferentialGeometry.Geometry.Topology.busemann c
+          - DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemann c
             (intrinsicGeodesic g hEnorm x w s) := by
             simpa only [c] using busemannFunction_eq_neg_busemann hgamma _
-      _ = - (DifferentialGeometry.Geometry.Topology.busemann c x + s) := by
+      _ = - (DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemann c x + s) := by
             rw [hcal s hs]
-      _ = - DifferentialGeometry.Geometry.Topology.busemann c x - s := by ring
+      _ = - DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemann c x - s := by ring
       _ = busemannFunction gamma x - s := by
             rw [show busemannFunction gamma x =
-              - DifferentialGeometry.Geometry.Topology.busemann c x by
+              - DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemann c x by
                 simpa only [c] using busemannFunction_eq_neg_busemann hgamma x]
   exact ⟨w, hw, intrinsicGeodesic_contMDiff g hEnorm x w,
     intrinsicGeodesic_isGeodesic g hEnorm x w, intrinsicGeodesic_zero g hEnorm x w,
@@ -123,8 +123,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_calibrated_ray_with_initial_velocity_of_complete_metric
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (gamma : ℝ → M)
@@ -176,8 +176,8 @@ theorem exists_calibrated_ray_with_initial_velocity_of_complete_metric
     intro s hs
     simpa only [busemannFunction, hdist] using hcalib s hs
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_calibrated_ray_of_complete_metric
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (gamma : ℝ → M)
@@ -196,5 +196,5 @@ theorem exists_calibrated_ray_of_complete_metric
 
 end ActualMetric
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
 end

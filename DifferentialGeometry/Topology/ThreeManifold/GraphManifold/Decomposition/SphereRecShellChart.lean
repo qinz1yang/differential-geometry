@@ -58,7 +58,7 @@ theorem mfderiv_icoToIcc_bijective (τ : Ico (0 : ℝ) (1 / 2)) :
     apply hs.isImmersion.mfderiv_injective (by simp) τ
     rw [DFunLike.congr_fun hcomp v, DFunLike.congr_fun hcomp w]
     exact congrArg (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (fun z : Icc (0 : ℝ) 1 => (z : ℝ)) (icoToIcc τ)) hvw
-  exact DifferentialGeometry.Analysis.ContinuousLinearMap.bijective_of_injective (V := EuclideanSpace ℝ (Fin 1)) hinj
+  exact DifferentialGeometry.Analysis.FiniteDimensional.bijective_of_injective (V := EuclideanSpace ℝ (Fin 1)) hinj
 
 section Shell
 
@@ -208,16 +208,16 @@ theorem exists_partialDiffeomorph_of_sphereIcc
     rintro p ⟨-, hp0, hp1⟩
     rcases hp0.eq_or_lt with h0 | h0
     · have hpU : p ∈ U₀ := ⟨by rw [← h0]; linarith [d₀.radius_pos], by rw [← h0]; exact d₀.radius_pos⟩
-      exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+      exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
         (Filter.eventuallyEq_of_mem (hU₀.mem_nhds hpU) hφ₀)
         (φ₀.isLocalDiffeomorphAt _ _ _ (hU₀s hpU))
     rcases hp1.eq_or_lt with h1 | h1
     · have hpU : p ∈ U₁ := ⟨by rw [h1]; linarith [d₁.radius_pos], by rw [h1]; linarith [d₁.radius_pos]⟩
-      exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+      exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
         (Filter.eventuallyEq_of_mem (hU₁.mem_nhds hpU) hφ₁)
         (φ₁.isLocalDiffeomorphAt _ _ _ (hU₁s hpU))
     · have hpm : p ∈ φm.source := by rw [hφms]; exact ⟨h0, h1⟩
-      exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+      exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
         (Filter.eventuallyEq_of_mem (φm.open_source.mem_nhds hpm) hφm')
         (φm.isLocalDiffeomorphAt _ _ _ hpm)
   have hK : IsCompact (univ ×ˢ Icc (0 : ℝ) 1 :

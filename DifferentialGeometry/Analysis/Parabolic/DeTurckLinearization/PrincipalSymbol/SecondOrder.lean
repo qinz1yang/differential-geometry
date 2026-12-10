@@ -7,8 +7,6 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variati
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -16,13 +14,11 @@ noncomputable section
 open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
-namespace DeTurckLinearization
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+
+
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -144,16 +140,14 @@ theorem chartLinearizedDeTurckVFPrincipal_differentiableAt_interior
   exact (hcd.differentiableOn (by simp)).differentiableAt
     (isOpen_interior.mem_nhds hy)
 
-end DeTurckLinearization
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol
 
 end
 
 end
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -161,13 +155,11 @@ noncomputable section
 open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
-namespace DeTurckLinearization
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+
+
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -199,12 +191,12 @@ end Differentiability
 def chartDeTurckCorrectionSecondOrderPart (g : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
   (∑ k : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g α k j y *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y) +
   (∑ k : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g α i k y *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -213,12 +205,12 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) :
     chartDeTurckCorrectionSecondOrderPart (I := I) g α h i j y =
       (∑ k : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α k j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
               (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y) +
       (∑ k : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α i k y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
               (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y) :=
   rfl
 
@@ -228,23 +220,23 @@ lemma partialDeriv_chartLinearizedDeTurckVFPrincipal
     (g : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (k d : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
         (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
             chartLinearizedChristoffelPrincipal (I := I) g α h a b k y +
           chartInvGramOnE (I := I) g α a b y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
               (fun y' => chartLinearizedChristoffelPrincipal (I := I) g α h a b k y')
               y) := by
   classical
   set Γ : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → E → ℝ :=
     fun a b y' => chartLinearizedChristoffelPrincipal (I := I) g α h a b k y' with hΓ
   have hΓ_diff : ∀ a b : Fin (Module.finrank ℝ E), DifferentiableAt ℝ (Γ a b) y :=
-    fun a b => DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.chartLinearizedChristoffelPrincipal_differentiableAt (I := I) g α h a b k hy
+    fun a b => DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.chartLinearizedChristoffelPrincipal_differentiableAt (I := I) g α h a b k hy
   have hG_diff : ∀ a b : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ (chartInvGramOnE (I := I) g α a b) y :=
-    fun a b => DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g α a b hy
+    fun a b => DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.chartInvGramOnE_differentiableAt_interior (I := I) g α a b hy
   have hsummand_diff : ∀ a b : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ
         (fun y' => chartInvGramOnE (I := I) g α a b y' * Γ a b y') y :=
@@ -257,16 +249,16 @@ lemma partialDeriv_chartLinearizedDeTurckVFPrincipal
     funext y'
     rw [chartLinearizedDeTurckVFPrincipal_def]
   rw [hrewrite]
-  rw [partialDeriv_sum Finset.univ
+  rw [Calculus.PartialDerivative.partialDeriv_sum Finset.univ
         (fun a y' => ∑ b : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α a b y' * Γ a b y')
         (fun a _ => DifferentiableAt.fun_sum (fun b _ => hsummand_diff a b))]
   refine Finset.sum_congr rfl (fun a _ => ?_)
-  rw [partialDeriv_sum Finset.univ
+  rw [Calculus.PartialDerivative.partialDeriv_sum Finset.univ
         (fun b y' => chartInvGramOnE (I := I) g α a b y' * Γ a b y')
         (fun b _ => hsummand_diff a b)]
   refine Finset.sum_congr rfl (fun b _ => ?_)
-  rw [partialDeriv_mul (chartInvGramOnE (I := I) g α a b) (Γ a b)
+  rw [Calculus.PartialDerivative.partialDeriv_mul (chartInvGramOnE (I := I) g α a b) (Γ a b)
         (hG_diff a b) (hΓ_diff a b)]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -278,24 +270,24 @@ theorem chartDeTurckCorrectionSecondOrderPart_zero
   classical
   rw [chartDeTurckCorrectionSecondOrderPart_def]
   have hpd : ∀ (d k : Fin (Module.finrank ℝ E)),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
         (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α
           (0 : ChartMetricPerturbation E) k y') y = 0 := by
     intro d k
     have heq : (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α
         (0 : ChartMetricPerturbation E) k y') = fun _ : E => (0 : ℝ) := by
       funext y'; rw [chartLinearizedDeTurckVFPrincipal_zero]
-    rw [heq, partialDeriv_const]
+    rw [heq, Calculus.PartialDerivative.partialDeriv_const]
   have hsum1 : (∑ k : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g α k j y *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α
             (0 : ChartMetricPerturbation E) k y') y) = 0 := by
     refine Finset.sum_eq_zero (fun k _ => ?_)
     rw [hpd i k, mul_zero]
   have hsum2 : (∑ k : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g α i k y *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α
             (0 : ChartMetricPerturbation E) k y') y) = 0 := by
     refine Finset.sum_eq_zero (fun k _ => ?_)
@@ -315,12 +307,12 @@ theorem chartDeTurckCorrectionSecondOrderPart_add
   rw [chartDeTurckCorrectionSecondOrderPart_def, chartDeTurckCorrectionSecondOrderPart_def,
     chartDeTurckCorrectionSecondOrderPart_def]
   have hadd : ∀ (d k : Fin (Module.finrank ℝ E)),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α (h₁ + h₂) k y')
           y =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h₁ k y') y +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h₂ k y') y := by
     intro d k
     have heq : (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α
@@ -328,39 +320,39 @@ theorem chartDeTurckCorrectionSecondOrderPart_add
         fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h₁ k y' +
           chartLinearizedDeTurckVFPrincipal (I := I) g α h₂ k y' := by
       funext y'; rw [chartLinearizedDeTurckVFPrincipal_add]
-    rw [heq, partialDeriv_add (E := E)
+    rw [heq, Calculus.PartialDerivative.partialDeriv_add (E := E)
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h₁ k y')
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h₂ k y')
           (chartLinearizedDeTurckVFPrincipal_differentiableAt (I := I) g α h₁ k hy)
           (chartLinearizedDeTurckVFPrincipal_differentiableAt (I := I) g α h₂ k hy)]
   have hsum1 : (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α (h₁ + h₂) k y')
             y) =
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h₁ k y') y) +
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h₂ k y') y) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [hadd i k]; ring
   have hsum2 : (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α (h₁ + h₂) k y')
             y) =
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h₁ k y') y) +
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h₂ k y') y) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -380,39 +372,39 @@ theorem chartDeTurckCorrectionSecondOrderPart_smul
   rw [chartDeTurckCorrectionSecondOrderPart_def, chartDeTurckCorrectionSecondOrderPart_def,
     smul_eq_mul]
   have hsmul : ∀ (d k : Fin (Module.finrank ℝ E)),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α (c • h) k y') y =
-        c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+        c * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y := by
     intro d k
     have heq : (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α
           (c • h) k y') =
         fun y' => c • chartLinearizedDeTurckVFPrincipal (I := I) g α h k y' := by
       funext y'; rw [chartLinearizedDeTurckVFPrincipal_smul]
-    rw [heq, partialDeriv_const_smul (E := E) c
+    rw [heq, Calculus.PartialDerivative.partialDeriv_const_smul (E := E) c
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y')
           (chartLinearizedDeTurckVFPrincipal_differentiableAt (I := I) g α h k hy),
       smul_eq_mul]
   have hsum1 : (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α (c • h) k y')
             y) =
       c * ∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [hsmul i k]; ring
   have hsum2 : (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α (c • h) k y')
             y) =
       c * ∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -420,6 +412,6 @@ theorem chartDeTurckCorrectionSecondOrderPart_smul
   rw [hsum1, hsum2]
   ring
 
-end DeTurckLinearization
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol

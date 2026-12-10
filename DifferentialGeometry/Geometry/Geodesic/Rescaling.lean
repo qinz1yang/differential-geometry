@@ -20,12 +20,10 @@ open scoped Manifold ContDiff Topology Bundle
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
@@ -37,28 +35,28 @@ section ChartScaling
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [I.Boundaryless] in
-theorem Operator.chartChristoffel_scaleMetric (c : ℝ) (hc : 0 < c)
+theorem Geodesic.chartChristoffel_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (i j k : Fin (Module.finrank ℝ E)) (y : E) :
-    Operator.chartChristoffel (I := I) (scaleMetric c hc g) x₀ i j k y =
-      Operator.chartChristoffel (I := I) g x₀ i j k y := by
+    Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (scaleMetric c hc g) x₀ i j k y =
+      Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j k y := by
   classical
   have hc₀ : c ≠ 0 := ne_of_gt hc
-  rw [Operator.chartChristoffel_def, Operator.chartChristoffel_def]
+  rw [Connection.ChartBridge.chartChristoffel_def, Connection.ChartBridge.chartChristoffel_def]
   apply congrArg ((1 / 2 : ℝ) * ·)
   apply Finset.sum_congr rfl
   intro l _
-  rw [DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartInvGramMatrix_scaleMetric
+  rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartInvGramMatrix_scaleMetric
     (I := I) c hc g]
-  rw [DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric
+  rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartGramOnE_scaleMetric
       (I := I) c hc g x₀ l j,
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartGramOnE_scaleMetric
       (I := I) c hc g x₀ l i,
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartGramOnE_scaleMetric
       (I := I) c hc g x₀ i j]
-  rw [DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.partialDeriv_const_mul c hc₀,
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.partialDeriv_const_mul c hc₀,
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.partialDeriv_const_mul c hc₀]
+  rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.partialDeriv_const_mul c hc₀,
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.partialDeriv_const_mul c hc₀,
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.partialDeriv_const_mul c hc₀]
   simp only [Matrix.smul_apply, smul_eq_mul]
   field_simp [hc₀]
 
@@ -69,7 +67,7 @@ theorem chartChristoffelContraction_scaleMetric (c : ℝ) (hc : 0 < c)
       chartChristoffelContraction (I := I) g x₀ v w y := by
   classical
   unfold chartChristoffelContraction
-  simp_rw [chartChristoffel_scaleMetric (I := I) c hc g]
+  simp_rw [Geodesic.chartChristoffel_scaleMetric (I := I) c hc g]
 
 omit [I.Boundaryless] in
 theorem isGeodesic_scaleMetric_iff (c : ℝ) (hc : 0 < c)
@@ -85,8 +83,8 @@ end ChartScaling
 variable {M : Type*} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [hM : CompleteSpace M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [T2Space M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 noncomputable def intrinsicGeodesicWithMetric (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (@dist M m.toDist a b))
@@ -119,7 +117,7 @@ theorem exists_unit_speed_geodesic (g : SmoothRiemannianMetric I M)
     rw [← IsRiemannianManifold.out (I := I), edist_dist]
     exact ENNReal.ofReal_ne_top
   obtain ⟨v, hv, hlen⟩ :=
-    minExp_of_ne_top g hEnorm x y hfin
+    Exponential.minExp_of_ne_top g hEnorm x y hfin
   have hdlen : (riemannianEDist I x y).toReal = @dist M m.toDist x y := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist,
       ENNReal.toReal_ofReal dist_nonneg]

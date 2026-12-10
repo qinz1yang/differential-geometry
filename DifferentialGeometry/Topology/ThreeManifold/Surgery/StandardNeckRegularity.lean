@@ -28,7 +28,7 @@ open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.StandardNeckRegularity
 
 universe u
 
@@ -97,7 +97,7 @@ private theorem contMDiff_neckPoint :
 
 theorem contMDiff_standardNeckTubeFun :
     letI : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-    ContMDiff ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ standardNeckTubeFun := by
+    ContMDiff ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ standardNeckTubeFun := by
   have h := contMDiff_neckPoint.codRestrict_sphere (n := 3)
     (fun z : TubeDomain => neckPoint_mem_sphere z.1 z.2)
   rwa [show (codRestrict (fun z : TubeDomain => (neckPoint z.1 z.2.1 : NeckE4))
@@ -105,34 +105,34 @@ theorem contMDiff_standardNeckTubeFun :
 
 theorem standardNeckTubeIsSmoothEmbedding_of_isImmersion
     (h : letI : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-      IsImmersion ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ standardNeckTube) :
+      IsImmersion ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ standardNeckTube) :
     standardNeckTubeIsSmoothEmbedding :=
   ⟨h, isEmbedding_standardNeckTubeFun⟩
 
-theorem standardNeckTube_isImmersion_of_cylinder_immersion (g : Sphere 2 × ℝ → Sphere 3)
-    (hg : IsImmersion ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ g)
+theorem standardNeckTube_isImmersion_of_cylinder_immersion (g : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3)
+    (hg : IsImmersion ((𝓡 2).prod 𝓘(ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ g)
     (hsub : ∀ z : TubeDomain, g (z.1, (z.2 : ℝ)) = standardNeckTubeFun z) :
-    IsImmersion ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ standardNeckTubeFun := by
+    IsImmersion ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ standardNeckTubeFun := by
   have hf : IsImmersion ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod 𝓘(ℝ)) ∞
-      (Prod.map (id : Sphere 2 → Sphere 2) (Subtype.val : Icc (-2 : ℝ) 2 → ℝ)) :=
+      (Prod.map (id : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (Subtype.val : Icc (-2 : ℝ) 2 → ℝ)) :=
     IsImmersion.prodMap IsImmersion.id
       (isImmersionOfComplement_subtypeVal_Icc (x := (-2 : ℝ)) (y := 2)).isImmersion
   exact (IsImmersion.comp_of_smoothBoundary hf hg).congr (funext hsub)
 
 theorem standardNeckTubeIsSmoothEmbedding_of_cylinder_isSmoothEmbedding
-    (g : Sphere 2 × ℝ → Sphere 3)
-    (hg : IsSmoothEmbedding ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ g)
+    (g : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3)
+    (hg : IsSmoothEmbedding ((𝓡 2).prod 𝓘(ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ g)
     (hsub : ∀ z : TubeDomain, g (z.1, (z.2 : ℝ)) = standardNeckTubeFun z) :
     standardNeckTubeIsSmoothEmbedding :=
   ⟨standardNeckTube_isImmersion_of_cylinder_immersion g hg.isImmersion hsub,
     isEmbedding_standardNeckTubeFun⟩
 
-theorem CutCapTransitionData.coreBoundarySphere_mem_boundary {P Q D N : OrientedThreeStage.{u}}
-    (X : CutCapTransitionData P Q D N) (b : X.trace.tubes.Boundary) (y : Sphere 2) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapTransitionData.coreBoundarySphere_mem_boundary {P Q D N : EventData.OrientedThreeStage.{u}}
+    (X : CutCapTransitionData P Q D N) (b : X.trace.tubes.Boundary) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     letI : ChartedSpace (EuclideanHalfSpace 3) X.trace.tubes.core := X.coreCharts
     letI : IsManifold (𝓡∂ 3) ∞ X.trace.tubes.core := X.coreSmooth
     X.trace.tubes.coreBoundarySphere b y ∈ (𝓡∂ 3).boundary X.trace.tubes.core :=
   @TubeSystem.coreBoundarySphere_mem_boundary _ _ X.trace.tubes X.coreCharts
     X.core_boundary b y
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.StandardNeckRegularity

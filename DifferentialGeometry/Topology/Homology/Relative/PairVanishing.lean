@@ -14,7 +14,7 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-open SingularPair
+open DifferentialGeometry.Topology.Homology
 
 def relHomologyVanishes (X : Type u) [TopologicalSpace X] (A : Set X) : Prop :=
   ∀ n, IsZero (relativeHomology integerCoefficients (TopCat.of X) A n)

@@ -19,8 +19,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
@@ -31,12 +31,12 @@ section
 
 universe u
 
-theorem rmBounded_or_born_on_ball_of_pointwise_control (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem rmBounded_or_born_on_ball_of_pointwise_control (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -68,7 +68,7 @@ theorem rmBounded_or_born_on_ball_of_pointwise_control (P : OrientedThreeStage.{
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
         let β := β0 / (m + 1)
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         r < q.neckRadius t →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -85,11 +85,11 @@ theorem rmBounded_or_born_on_ball_of_pointwise_control (P : OrientedThreeStage.{
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
               A.pairEDist (hat := hat) B v hav hvt ≤
-                ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-                    ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-                      (StandardCap.transitionEnd + 11) ^ 2)))
-                    (4 * (StandardCap.transitionEnd + 11) *
-                      (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
+                ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11)))
+                    ((params.modelRadius - (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)) /
+                      (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) ^ 2)))
+                    (4 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) *
+                      (DifferentialGeometry.Geometry.Neck.transitionEnd + 13))) ^ (2 * n₀) *
                   (A.pairEDist (hat := hat) B t hat le_rfl +
                     ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
         ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
@@ -100,15 +100,15 @@ theorem rmBounded_or_born_on_ball_of_pointwise_control (P : OrientedThreeStage.{
           (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hut) B v huv hvt < ENNReal.ofReal ((d0 + Δ) * r)) ∧
-          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q)) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -139,7 +139,7 @@ theorem rmBounded_or_born_on_ball_of_pointwise_control (P : OrientedThreeStage.{
         let Q := H0 * (r ^ 2)⁻¹
         let Km := 2 * Real.sqrt 3 * ((2 * m) / 2 + max (2 * m) (2 * Real.exp 4))
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         r < q.neckRadius t →
         ∀ (y : (H.stageAt t).Carrier) (Rad dCenter : ℝ), 0 < Rad → 0 ≤ dCenter →
           dCenter + Rad / Real.sqrt H0 ≤ d0 →
@@ -158,8 +158,8 @@ theorem rmBounded_or_born_on_ball_of_pointwise_control (P : OrientedThreeStage.{
                   (H.activeStage_mono hut) x,
                 B.isRmBoundedBy (hat := hut) (Km * Q) ∧
                 ∃ (b : (H.event e).RetainedBoundaryIndex)
-                  (z : standardCapWindow params.modelRadius),
-                  ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+                  (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+                  ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
                   HEq (((records n e).static b).window z)
                     (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
                   ((records n e).static b).neck.scale ≤ 4 * (m * Q) := by
@@ -318,12 +318,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem uniform_local_curvature_derivative_bound_of_trace_window (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem uniform_local_curvature_derivative_bound_of_trace_window (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -355,7 +355,7 @@ theorem uniform_local_curvature_derivative_bound_of_trace_window (P : OrientedTh
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
         let β := β0 / (m + 1)
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         r < q.neckRadius t →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -372,11 +372,11 @@ theorem uniform_local_curvature_derivative_bound_of_trace_window (P : OrientedTh
           ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
               A.pairEDist (hat := hat) B v hav hvt ≤
-                ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-                    ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-                      (StandardCap.transitionEnd + 11) ^ 2)))
-                    (4 * (StandardCap.transitionEnd + 11) *
-                      (StandardCap.transitionEnd + 13))) ^ (2 * n₀) *
+                ENNReal.ofReal (max (1 + 4 * (22 / min (1 / (2 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11)))
+                    ((params.modelRadius - (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)) /
+                      (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) ^ 2)))
+                    (4 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) *
+                      (DifferentialGeometry.Geometry.Neck.transitionEnd + 13))) ^ (2 * n₀) *
                   (A.pairEDist (hat := hat) B t hat le_rfl +
                     ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
         ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
@@ -387,8 +387,8 @@ theorem uniform_local_curvature_derivative_bound_of_trace_window (P : OrientedTh
           (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hut) B v huv hvt < ENNReal.ofReal ((d0 + Δ) * r)) ∧
-          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q))
@@ -396,7 +396,7 @@ theorem uniform_local_curvature_derivative_bound_of_trace_window (P : OrientedTh
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -431,8 +431,8 @@ theorem uniform_local_curvature_derivative_bound_of_trace_window (P : OrientedTh
                 (H.activeStage_mono hut) x,
               B.isRmBoundedBy (hat := hut) (K * Q) ∧
               ∃ (b : (H.event e).RetainedBoundaryIndex)
-                (z : standardCapWindow params.modelRadius),
-                ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+                (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+                ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
                 HEq (((records n e).static b).window z)
                   (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
                 ((records n e).static b).neck.scale ≤ c * Q
@@ -443,11 +443,11 @@ theorem uniform_local_curvature_derivative_bound_of_trace_window (P : OrientedTh
           Born x) →
         ∀ w ∈ riemannianClosedBallOf
             (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) y R,
-          curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J) :
+          CurvatureOperator.Derivatives.curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -460,23 +460,23 @@ theorem uniform_local_curvature_derivative_bound_of_trace_window (P : OrientedTh
         ∀ Rad dAnchor : ℝ, 0 ≤ dAnchor →
           dAnchor + Rad / Real.sqrt (chi * Haux) ≤ d0 →
         ∀ idx : ℕ → ℕ,
-        let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+        let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
         ∀ (time : ∀ i, Icc (0 : ℝ) (H i).horizon)
           (p anchor : ∀ i, ((H i).stageAt (time i)).Carrier) (r : ℕ → ℝ),
           (∀ i, 2 * r i ^ 2 < (time i : ℝ)) →
         ∀ hsmall : ∀ i, hasSmallParabolicCurvature (H i) (time i) (p i) (r i),
           (∀ i, ENNReal.ofReal (Afac⁻¹ * r i ^ 3) ≤
-            ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
           (∀ i, r i < q.neckRadius (time i)) →
           Tendsto (fun i => (time i : ℝ)) atTop atTop →
-        let stage : ℕ → OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
+        let stage : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
         let metric : ∀ i, (stage i).Metric :=
           fun i => (H i).stageMetric ((H i).activeStage (time i)) (time i)
         let Qbase : ℕ → ℝ := fun i => chi * (Haux * (r i ^ 2)⁻¹)
         let hQbase : ∀ i, 0 < Qbase i := fun i =>
           mul_pos (zero_lt_one.trans_le hchi)
             (mul_pos (by linarith only [hHaux]) (inv_pos.mpr (sq_pos_of_pos (hsmall i).1)))
-        let Xall : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+        let Xall : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
           { obj := fun i =>
               { M := (stage i).Carrier
                 basepoint := anchor i
@@ -489,7 +489,7 @@ theorem uniform_local_curvature_derivative_bound_of_trace_window (P : OrientedTh
             riemannianEDistOf (Xall.obj i).metric (anchor i) z < ENNReal.ofReal Rwide →
             metricScalarAt (metric i) z / Qbase i ≤ B) →
         ∀ k : ℕ, ∃ J : ℝ, 0 ≤ J ∧
-          ∀ᶠ i in atTop, HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J := by
+          ∀ᶠ i in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J := by
   obtain ⟨ε₁, hε₁, hG1⟩ := rmBounded_or_born_on_ball_of_pointwise_control P g hSL1
   obtain ⟨ε₂, hε₂, hB2⟩ := hBorn
   refine ⟨min ε₁ ε₂, lt_min hε₁ hε₂, ?_⟩
@@ -589,8 +589,8 @@ theorem uniform_local_curvature_derivative_bound_of_trace_window (P : OrientedTh
               ((H i).activeStage_mono hut) x,
             Bt.isRmBoundedBy (hat := hut) (Kprim * Qbase i) ∧
             ∃ (b : ((H i).event e).RetainedBoundaryIndex)
-              (z : standardCapWindow params.modelRadius),
-              ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+              (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+              ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
               HEq (((records (idx i) e).static b).window z)
                 (Bt.point ((H i).activeStage u) le_rfl ((H i).activeStage_mono hut)) ∧
               ((records (idx i) e).static b).neck.scale ≤ cB * Qbase i := by

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
 
+open DifferentialGeometry.Geometry.Exponential.Smoothness
+
 public section
 
 set_option autoImplicit false
@@ -19,8 +21,8 @@ open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -54,7 +56,7 @@ theorem laplacian_eq_sum_abstractHessian_of_contMDiffAt_two
       ∑ i : Idx, abstractHessian g f x (basis i) (basis i) := by
   classical
   have hinv := metricInverseInBasis_of_orthonormal g basis hON
-  change MetricInverseInBasis g x basis (fun i j => if i = j then 1 else 0) at hinv
+  change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis g x basis (fun i j => if i = j then 1 else 0) at hinv
   unfold laplacian divergence
   rw [linearMap_trace_eq_sum_inv_inner_apply g x basis
     (fun i j => if i = j then 1 else 0) hinv
@@ -97,7 +99,7 @@ theorem abstractHessian_eq_deriv_deriv_expMap_of_contMDiffAt_two
           (fun b : E => expMap g x (show TangentSpace I x from b)) y) vE = vE := by
       intro y hy
       subst hy
-      rw [mfderiv_expMap_at_zero]
+      rw [AtZero.mfderiv_expMap_at_zero]
       rfl
     exact hv.trans (key _ (zero_smul ℝ _))
   have hgeo := hasGeodesicEquationAt_expMap_smul g x v (t := 0)

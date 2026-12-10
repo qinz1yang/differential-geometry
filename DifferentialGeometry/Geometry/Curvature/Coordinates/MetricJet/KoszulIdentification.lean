@@ -12,9 +12,9 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped Topology
-open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 private theorem clm_apply_eq_basis_sum {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E →L[ℝ] F) (X : E) :
@@ -205,23 +205,23 @@ private theorem jet_deriv_lower_aux {n : ℕ} (g inv d : Fin n → Fin n → ℝ
 
 private theorem isUnit_det_gram {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {b : E → E →L[ℝ] E →L[ℝ] ℝ} {w : E}
-    (hco : IsCoercive (b w)) : IsUnit (Matrix.of (coefficientGram b w)).det := by
+    (hco : IsCoercive (b w)) : IsUnit (Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b w)).det := by
   obtain ⟨C, hC, hCu⟩ := hco
   have hpos : ∀ u : E, u ≠ 0 → 0 < b w u u := fun u hu =>
     lt_of_lt_of_le (mul_pos (mul_pos hC (norm_pos_iff.mpr hu)) (norm_pos_iff.mpr hu)) (hCu u)
   refine Ne.isUnit fun hdet0 => ?_
   obtain ⟨c, hc0, hcv⟩ :=
-    (Matrix.exists_mulVec_eq_zero_iff (M := Matrix.of (coefficientGram b w))).2 hdet0
+    (Matrix.exists_mulVec_eq_zero_iff (M := Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b w))).2 hdet0
   set v : E := ∑ i, c i • chartModelBasis E i with hv
   have hrow0 : ∀ i, (b w (chartModelBasis E i)) v = 0 := by
     intro i
     have h1 : (b w (chartModelBasis E i)) v =
-        ∑ j, Matrix.of (coefficientGram b w) i j * c j := by
+        ∑ j, Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b w) i j * c j := by
       rw [hv, map_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [map_smul, smul_eq_mul, mul_comm]
-      simp only [coefficientGram_apply, Matrix.of_apply]
-    have h2 : (∑ j, Matrix.of (coefficientGram b w) i j * c j) = 0 := congrFun hcv i
+      simp only [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram_apply, Matrix.of_apply]
+    have h2 : (∑ j, Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b w) i j * c j) = 0 := congrFun hcv i
     rw [h1, h2]
   have hinner : b w v v = 0 := by
     have hout : (b w) v = ∑ i, c i • ((b w) (chartModelBasis E i)) := by
@@ -264,7 +264,7 @@ theorem eventually_fderiv_symm {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     ∀ᶠ y in 𝓝 x, ∀ w u v : E, fderiv ℝ b y w u v = fderiv ℝ b y w v u := by
   filter_upwards [hbd, hsymm.eventually_nhds] with y hy hy' w u v
   have h : symmDefect u v (fderiv ℝ b y w) = 0 :=
-    clm_apply_fderiv_eq_zero (symmDefect u v) hy
+    Analysis.clm_apply_fderiv_eq_zero (symmDefect u v) hy
       (hy'.mono fun z hz => (symmDefect_apply u v (b z)).trans (sub_eq_zero.mpr (hz u v))) w
   exact sub_eq_zero.mp ((symmDefect_apply u v (fderiv ℝ b y w)).symm.trans h)
 
@@ -273,7 +273,7 @@ theorem fderiv_fderiv_symm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
     (hb2 : DifferentiableAt ℝ (fderiv ℝ b) x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (m w u v : E) :
     fderiv ℝ (fderiv ℝ b) x m w u v = fderiv ℝ (fderiv ℝ b) x m w v u := by
-  have h := clm_apply_fderiv_eq_zero
+  have h := Analysis.clm_apply_fderiv_eq_zero
     ((symmDefect u v).comp (ContinuousLinearMap.apply ℝ (E →L[ℝ] E →L[ℝ] ℝ) w)) hb2
     ((eventually_fderiv_symm hbd hsymm).mono fun y hy =>
       (symmDefect_comp_apply u v w (fderiv ℝ b y)).trans (sub_eq_zero.mpr (hy w u v))) m
@@ -282,26 +282,26 @@ theorem fderiv_fderiv_symm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
 private theorem jet2_coefficientGram_snd_fst {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {b : E → E →L[ℝ] E →L[ℝ] ℝ} {y : E}
     (hbd : DifferentiableAt ℝ b y) (w : E) (l m : Fin (Module.finrank ℝ E)) :
-    (jet2 (coefficientGram b) y).2.1 w l m =
+    (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y).2.1 w l m =
       fderiv ℝ b y w (chartModelBasis E l) (chartModelBasis E m) := by
-  have h : fderiv ℝ (coefficientGram b) y = (coefficientGramCLM E).comp (fderiv ℝ b y) :=
-    ((coefficientGramCLM E).hasFDerivAt.comp y hbd.hasFDerivAt).fderiv
+  have h : fderiv ℝ (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y = (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGramCLM E).comp (fderiv ℝ b y) :=
+    ((DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGramCLM E).hasFDerivAt.comp y hbd.hasFDerivAt).fderiv
   exact congrFun (congrFun (DFunLike.congr_fun h w) l) m
 
 private theorem jet2_coefficientGram_snd_snd {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {b : E → E →L[ℝ] E →L[ℝ] ℝ} {y : E}
     (hbd : ∀ᶠ z in 𝓝 y, DifferentiableAt ℝ b z) (hb2 : DifferentiableAt ℝ (fderiv ℝ b) y)
     (d w : E) (l m : Fin (Module.finrank ℝ E)) :
-    (jet2 (coefficientGram b) y).2.2 d w l m =
+    (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y).2.2 d w l m =
       fderiv ℝ (fderiv ℝ b) y d w (chartModelBasis E l) (chartModelBasis E m) := by
-  have heq : (fun z => fderiv ℝ (coefficientGram b) z) =ᶠ[𝓝 y] fun z =>
+  have heq : (fun z => fderiv ℝ (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) z) =ᶠ[𝓝 y] fun z =>
       ContinuousLinearMap.compL ℝ E (E →L[ℝ] E →L[ℝ] ℝ)
-        (Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ) (coefficientGramCLM E)
+        (Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ) (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGramCLM E)
           (fderiv ℝ b z) :=
-    hbd.mono fun z hz => ((coefficientGramCLM E).hasFDerivAt.comp z hz.hasFDerivAt).fderiv
+    hbd.mono fun z hz => ((DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGramCLM E).hasFDerivAt.comp z hz.hasFDerivAt).fderiv
   have h := (heq.fderiv_eq (𝕜 := ℝ)).trans ((ContinuousLinearMap.compL ℝ E (E →L[ℝ] E →L[ℝ] ℝ)
     (Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ)
-      (coefficientGramCLM E)).hasFDerivAt.comp y hb2.hasFDerivAt).fderiv
+      (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGramCLM E)).hasFDerivAt.comp y hb2.hasFDerivAt).fderiv
   exact congrFun (congrFun (DFunLike.congr_fun (DFunLike.congr_fun h d) w) l) m
 
 private theorem jetChristoffel_symm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -316,30 +316,30 @@ private theorem jetChristoffel_symm {E : Type*} [NormedAddCommGroup E] [NormedSp
 theorem apply_raisedKoszulOp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [ContinuousDualEquiv E] [CompleteSpace E] [CoerciveBilinInverse E]
     {B : E →L[ℝ] E →L[ℝ] ℝ} (hB : IsCoercive B) (D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) (u v : E) :
-    B (MetricKoszul.raisedKoszulOp B D u v) = MetricKoszul.koszulCov D u v := by
-  rw [MetricKoszul.raisedKoszulOp_eq hB, MetricKoszul.apply_koszul_vec]
+    B (Geodesic.Equation.MetricSpray.raisedKoszulOp B D u v) = Geodesic.Equation.koszulCov D u v := by
+  rw [Geodesic.Equation.raisedKoszulOp_eq hB, Geodesic.Equation.apply_koszul_vec]
 
 theorem raisedKoszulOp_symm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [ContinuousDualEquiv E] (B : E →L[ℝ] E →L[ℝ] ℝ) {D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ}
     (hD : ∀ w u v : E, D w u v = D w v u) (u v : E) :
-    MetricKoszul.raisedKoszulOp B D u v = MetricKoszul.raisedKoszulOp B D v u := by
-  have hk : MetricKoszul.koszulCov D u v = MetricKoszul.koszulCov D v u := by
+    Geodesic.Equation.MetricSpray.raisedKoszulOp B D u v = Geodesic.Equation.MetricSpray.raisedKoszulOp B D v u := by
+  have hk : Geodesic.Equation.koszulCov D u v = Geodesic.Equation.koszulCov D v u := by
     refine ContinuousLinearMap.ext fun t => ?_
-    rw [MetricKoszul.koszul_cov_apply, MetricKoszul.koszul_cov_apply, hD t u v]
+    rw [Geodesic.Equation.koszul_cov_apply, Geodesic.Equation.koszul_cov_apply, hD t u v]
     ring
-  rw [MetricKoszul.raisedKoszulOp_apply, MetricKoszul.raisedKoszulOp_apply, hk]
+  rw [Geodesic.Equation.raisedKoszulOp_apply, Geodesic.Equation.raisedKoszulOp_apply, hk]
 
 theorem differentiableAt_raisedKoszulOp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [ContinuousDualEquiv E] [FiniteDimensional ℝ E] {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E}
     (hb : ContDiffAt ℝ 2 b x) (hco : IsCoercive (b x)) :
     DifferentiableAt ℝ
-      (fun y => (MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) x := by
+      (fun y => (Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) x := by
   have hev := (hb.eventually (by norm_num)).and
     (eventually_isCoercive_of_continuousAt hb.continuousAt hco)
   obtain ⟨U, hUP, hUo, hxU⟩ := eventually_nhds_iff.1 hev
   have hbU : ContDiffOn ℝ 2 b U := fun y hy => (hUP y hy).1.contDiffWithinAt
   have hDU : ContDiffOn ℝ 1 (fderiv ℝ b) U := hbU.fderiv_of_isOpen hUo (by norm_num)
-  exact ((MetricKoszul.raisedKoszulOp_contDiffOn (hbU.of_le (by norm_num)) hDU
+  exact ((Geodesic.Equation.raisedKoszulOp_contDiffOn (hbU.of_le (by norm_num)) hDU
     fun y hy => (hUP y hy).2).contDiffAt (hUo.mem_nhds hxU)).differentiableAt (by norm_num)
 
 theorem basis_eq_sum_jetChristoffel_of_koszul {E : Type*} [NormedAddCommGroup E]
@@ -348,29 +348,29 @@ theorem basis_eq_sum_jetChristoffel_of_koszul {E : Type*} [NormedAddCommGroup E]
     (hsymm : ∀ u v : E, b y u v = b y v u)
     (hdsymm : ∀ w u v : E, fderiv ℝ b y w u v = fderiv ℝ b y w v u)
     (hco : IsCoercive (b y))
-    (hK : ∀ u v t : E, b y (Γ y u v) t = MetricKoszul.koszulCov (fderiv ℝ b y) u v t)
+    (hK : ∀ u v t : E, b y (Γ y u v) t = Geodesic.Equation.koszulCov (fderiv ℝ b y) u v t)
     (i j : Fin (Module.finrank ℝ E)) :
     Γ y (chartModelBasis E i) (chartModelBasis E j) =
-      ∑ k, jetChristoffel (chartModelBasis E) (jet2 (coefficientGram b) y) i j k •
+      ∑ k, jetChristoffel (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y) i j k •
         chartModelBasis E k := by
   apply hco.bilin_injective
   refine clm_eq_of_basis fun q => ?_
-  have hjl : ∑ k, jetChristoffel (chartModelBasis E) (jet2 (coefficientGram b) y) i j k *
+  have hjl : ∑ k, jetChristoffel (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y) i j k *
       b y (chartModelBasis E k) (chartModelBasis E q) =
-      (1 / 2 : ℝ) * ((jet2 (coefficientGram b) y).2.1 (chartModelBasis E i) q j +
-        (jet2 (coefficientGram b) y).2.1 (chartModelBasis E j) q i -
-          (jet2 (coefficientGram b) y).2.1 (chartModelBasis E q) i j) :=
-    jet_lower_aux (coefficientGram b y)
-      ((Matrix.of (coefficientGram b y))⁻¹ :
+      (1 / 2 : ℝ) * ((Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y).2.1 (chartModelBasis E i) q j +
+        (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y).2.1 (chartModelBasis E j) q i -
+          (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y).2.1 (chartModelBasis E q) i j) :=
+    jet_lower_aux (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b y)
+      ((Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b y))⁻¹ :
         Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ)
       (gram_mul_inv _ (isUnit_det_gram (b := b) (w := y) hco))
       (fun k l => hsymm (chartModelBasis E k) (chartModelBasis E l))
-      (fun l => (jet2 (coefficientGram b) y).2.1 (chartModelBasis E i) l j +
-        (jet2 (coefficientGram b) y).2.1 (chartModelBasis E j) l i -
-          (jet2 (coefficientGram b) y).2.1 (chartModelBasis E l) i j) q
+      (fun l => (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y).2.1 (chartModelBasis E i) l j +
+        (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y).2.1 (chartModelBasis E j) l i -
+          (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) y).2.1 (chartModelBasis E l) i j) q
   rw [hK, bilin_sum_smul_apply, hjl, jet2_coefficientGram_snd_fst hbd,
     jet2_coefficientGram_snd_fst hbd, jet2_coefficientGram_snd_fst hbd,
-    MetricKoszul.koszul_cov_apply,
+    Geodesic.Equation.koszul_cov_apply,
     hdsymm (chartModelBasis E i) (chartModelBasis E q) (chartModelBasis E j),
     hdsymm (chartModelBasis E j) (chartModelBasis E q) (chartModelBasis E i)]
 
@@ -389,22 +389,22 @@ private theorem evalThree_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace 
 
 private theorem koszulEval_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (u v t : E) (D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :
-    koszulEval u v t D = MetricKoszul.koszulCov D u v t := by
+    koszulEval u v t D = Geodesic.Equation.koszulCov D u v t := by
   unfold koszulEval
   rw [_root_.smul_apply (evalThree u v t + evalThree v u t - evalThree t u v) (1 / 2 : ℝ) D,
     _root_.sub_apply (evalThree u v t + evalThree v u t) (evalThree t u v) D,
     _root_.add_apply (evalThree u v t) (evalThree v u t) D, evalThree_apply, evalThree_apply,
-    evalThree_apply, smul_eq_mul, MetricKoszul.koszul_cov_apply]
+    evalThree_apply, smul_eq_mul, Geodesic.Equation.koszul_cov_apply]
 
 theorem apply_fderiv_eq_koszulCov_sub {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} {Γ : E → E →L[ℝ] E →L[ℝ] E} {x : E}
     (hbd : DifferentiableAt ℝ b x) (hb2 : DifferentiableAt ℝ (fderiv ℝ b) x)
     (hΓ : DifferentiableAt ℝ Γ x)
     (hK : ∀ᶠ y in 𝓝 x, ∀ u v t : E,
-      b y (Γ y u v) t = MetricKoszul.koszulCov (fderiv ℝ b y) u v t)
+      b y (Γ y u v) t = Geodesic.Equation.koszulCov (fderiv ℝ b y) u v t)
     (w u v t : E) :
     b x (fderiv ℝ Γ x w u v) t =
-      MetricKoszul.koszulCov (fderiv ℝ (fderiv ℝ b) x w) u v t -
+      Geodesic.Equation.koszulCov (fderiv ℝ (fderiv ℝ b) x w) u v t -
         fderiv ℝ b x w (Γ x u v) t := by
   have hγ : HasFDerivAt (fun y => Γ y u v)
       (((ContinuousLinearMap.apply ℝ E v).comp
@@ -419,7 +419,7 @@ theorem apply_fderiv_eq_koszulCov_sub {E : Type*} [NormedAddCommGroup E] [Normed
   have heq : (fun y => b y (Γ y u v) t) =ᶠ[𝓝 x] fun y => koszulEval u v t (fderiv ℝ b y) :=
     hK.mono fun y hy => (hy u v t).trans (koszulEval_apply u v t (fderiv ℝ b y)).symm
   have hD : b x (fderiv ℝ Γ x w u v) t + fderiv ℝ b x w (Γ x u v) t =
-      MetricKoszul.koszulCov (fderiv ℝ (fderiv ℝ b) x w) u v t :=
+      Geodesic.Equation.koszulCov (fderiv ℝ (fderiv ℝ b) x w) u v t :=
     (DFunLike.congr_fun (hφ.unique (hψ.congr_of_eventuallyEq heq)) w).trans
       (koszulEval_apply u v t (fderiv ℝ (fderiv ℝ b) x w))
   exact eq_sub_of_add_eq hD
@@ -429,42 +429,42 @@ private theorem lower_fderiv_eq_sum_jet {E : Type*} [NormedAddCommGroup E] [Norm
     (hbd : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ b y) (hb2 : DifferentiableAt ℝ (fderiv ℝ b) x)
     (hΓ : DifferentiableAt ℝ Γ x)
     (hK : ∀ᶠ y in 𝓝 x, ∀ u v t : E,
-      b y (Γ y u v) t = MetricKoszul.koszulCov (fderiv ℝ b y) u v t)
-    (hunit : IsUnit (Matrix.of (coefficientGram b x)).det)
+      b y (Γ y u v) t = Geodesic.Equation.koszulCov (fderiv ℝ b y) u v t)
+    (hunit : IsUnit (Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b x)).det)
     (hdsx : ∀ w u v : E, fderiv ℝ b x w u v = fderiv ℝ b x w v u)
     (hd2 : ∀ m w u v : E, fderiv ℝ (fderiv ℝ b) x m w u v = fderiv ℝ (fderiv ℝ b) x m w v u)
     (hC : ∀ i j, Γ x (chartModelBasis E i) (chartModelBasis E j) =
-      ∑ k, jetChristoffel (chartModelBasis E) (jet2 (coefficientGram b) x) i j k •
+      ∑ k, jetChristoffel (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) i j k •
         chartModelBasis E k)
-    (hCsym : ∀ a c r, jetChristoffel (chartModelBasis E) (jet2 (coefficientGram b) x) a c r =
-      jetChristoffel (chartModelBasis E) (jet2 (coefficientGram b) x) c a r)
+    (hCsym : ∀ a c r, jetChristoffel (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) a c r =
+      jetChristoffel (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) c a r)
     (m a c q : Fin (Module.finrank ℝ E)) :
     b x (fderiv ℝ Γ x (chartModelBasis E m) (chartModelBasis E a) (chartModelBasis E c))
         (chartModelBasis E q) =
-      ∑ r, coefficientGram b x q r *
-        jetChristoffelDeriv (chartModelBasis E) (jet2 (coefficientGram b) x) m c a r := by
+      ∑ r, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b x q r *
+        jetChristoffelDeriv (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) m c a r := by
   have hbdx : DifferentiableAt ℝ b x := hbd.self_of_nhds
-  have hjet : ∑ r, coefficientGram b x q r *
-      jetChristoffelDeriv (chartModelBasis E) (jet2 (coefficientGram b) x) m c a r =
+  have hjet : ∑ r, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b x q r *
+      jetChristoffelDeriv (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) m c a r =
       (1 / 2 : ℝ) *
-        ((jet2 (coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E c) q a +
-          (jet2 (coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E a) q c -
-            (jet2 (coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E q) c a) -
-        ∑ r, (jet2 (coefficientGram b) x).2.1 (chartModelBasis E m) q r *
-          jetChristoffel (chartModelBasis E) (jet2 (coefficientGram b) x) c a r :=
-    jet_deriv_lower_aux (coefficientGram b x)
-      ((Matrix.of (coefficientGram b x))⁻¹ :
+        ((Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E c) q a +
+          (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E a) q c -
+            (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E q) c a) -
+        ∑ r, (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.1 (chartModelBasis E m) q r *
+          jetChristoffel (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) c a r :=
+    jet_deriv_lower_aux (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b x)
+      ((Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b x))⁻¹ :
         Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ)
-      ((jet2 (coefficientGram b) x).2.1 (chartModelBasis E m)) (gram_mul_inv _ hunit)
-      (fun l => (jet2 (coefficientGram b) x).2.1 (chartModelBasis E c) l a +
-        (jet2 (coefficientGram b) x).2.1 (chartModelBasis E a) l c -
-          (jet2 (coefficientGram b) x).2.1 (chartModelBasis E l) c a)
-      (fun l => (jet2 (coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E c) l a +
-        (jet2 (coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E a) l c -
-          (jet2 (coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E l) c a) q
-  have hsum : ∑ r, (jet2 (coefficientGram b) x).2.1 (chartModelBasis E m) q r *
-      jetChristoffel (chartModelBasis E) (jet2 (coefficientGram b) x) c a r =
-      ∑ r, jetChristoffel (chartModelBasis E) (jet2 (coefficientGram b) x) a c r *
+      ((Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.1 (chartModelBasis E m)) (gram_mul_inv _ hunit)
+      (fun l => (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.1 (chartModelBasis E c) l a +
+        (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.1 (chartModelBasis E a) l c -
+          (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.1 (chartModelBasis E l) c a)
+      (fun l => (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E c) l a +
+        (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E a) l c -
+          (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.2 (chartModelBasis E m) (chartModelBasis E l) c a) q
+  have hsum : ∑ r, (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x).2.1 (chartModelBasis E m) q r *
+      jetChristoffel (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) c a r =
+      ∑ r, jetChristoffel (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) a c r *
         fderiv ℝ b x (chartModelBasis E m) (chartModelBasis E r) (chartModelBasis E q) :=
     Finset.sum_congr rfl fun r _ => by
       rw [jet2_coefficientGram_snd_fst hbdx,
@@ -475,7 +475,7 @@ private theorem lower_fderiv_eq_sum_jet {E : Type*} [NormedAddCommGroup E] [Norm
     hd2 (chartModelBasis E m) (chartModelBasis E c) (chartModelBasis E q) (chartModelBasis E a),
     hd2 (chartModelBasis E m) (chartModelBasis E a) (chartModelBasis E q) (chartModelBasis E c),
     hd2 (chartModelBasis E m) (chartModelBasis E q) (chartModelBasis E c) (chartModelBasis E a),
-    apply_fderiv_eq_koszulCov_sub hbdx hb2 hΓ hK, MetricKoszul.koszul_cov_apply, hC a c,
+    apply_fderiv_eq_koszulCov_sub hbdx hb2 hΓ hK, Geodesic.Equation.koszul_cov_apply, hC a c,
     bilin_sum_smul_apply]
   ring
 
@@ -488,7 +488,7 @@ private theorem lower_comp_eq_sum {E : Type*} [NormedAddCommGroup E] [NormedSpac
     (hCsym : ∀ a c r, C a c r = C c a r) (a c d q : Fin (Module.finrank ℝ E)) :
     b x (Γ x (chartModelBasis E a) (Γ x (chartModelBasis E c) (chartModelBasis E d)))
         (chartModelBasis E q) =
-      ∑ r, coefficientGram b x q r * ∑ m, C a m r * C d c m := by
+      ∑ r, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b x q r * ∑ m, C a m r * C d c m := by
   have h1 : Γ x (chartModelBasis E a) (Γ x (chartModelBasis E c) (chartModelBasis E d)) =
       ∑ m, C c d m • ∑ r, C a m r • chartModelBasis E r := by
     rw [hC c d, map_sum]
@@ -498,14 +498,14 @@ private theorem lower_comp_eq_sum {E : Type*} [NormedAddCommGroup E] [NormedSpac
         ∑ m, C c d m * ∑ r, C a m r * b x (chartModelBasis E r) (chartModelBasis E q) := by
         rw [h1, bilin_sum_smul_apply]
         exact Finset.sum_congr rfl fun m _ => by rw [bilin_sum_smul_apply]
-    _ = ∑ m, ∑ r, coefficientGram b x q r * (C a m r * C d c m) := by
+    _ = ∑ m, ∑ r, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b x q r * (C a m r * C d c m) := by
         refine Finset.sum_congr rfl fun m _ => ?_
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun r _ => ?_
-        rw [coefficientGram_apply, hsx (chartModelBasis E q) (chartModelBasis E r), hCsym c d m]
+        rw [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram_apply, hsx (chartModelBasis E q) (chartModelBasis E r), hCsym c d m]
         ring
-    _ = ∑ r, ∑ m, coefficientGram b x q r * (C a m r * C d c m) := Finset.sum_comm
-    _ = ∑ r, coefficientGram b x q r * ∑ m, C a m r * C d c m :=
+    _ = ∑ r, ∑ m, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b x q r * (C a m r * C d c m) := Finset.sum_comm
+    _ = ∑ r, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b x q r * ∑ m, C a m r * C d c m :=
         Finset.sum_congr rfl fun r _ => (Finset.mul_sum _ _ _).symm
 
 theorem coefficientRm04_eq_connectionFormCurvature_of_koszul {E : Type*}
@@ -514,9 +514,9 @@ theorem coefficientRm04_eq_connectionFormCurvature_of_koszul {E : Type*}
     (hb : ContDiffAt ℝ 2 b x) (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u)
     (hco : IsCoercive (b x)) (hΓ : DifferentiableAt ℝ Γ x)
     (hK : ∀ᶠ y in 𝓝 x, ∀ u v t : E,
-      b y (Γ y u v) t = MetricKoszul.koszulCov (fderiv ℝ b y) u v t)
+      b y (Γ y u v) t = Geodesic.Equation.koszulCov (fderiv ℝ b y) u v t)
     (X Y Z W : E) :
-    coefficientRm04 b x X Y Z W =
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y Z W =
       b x (Geometry.Connection.connectionFormCurvature Γ x X Y Z) W := by
   have hbd : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ b y :=
     (hb.eventually (by norm_num)).mono fun y hy => hy.differentiableAt (by norm_num)
@@ -527,16 +527,16 @@ theorem coefficientRm04_eq_connectionFormCurvature_of_koszul {E : Type*}
   have hdsx : ∀ w u v : E, fderiv ℝ b x w u v = fderiv ℝ b x w v u :=
     (eventually_fderiv_symm hbd hsymm).self_of_nhds
   have hd2 := fderiv_fderiv_symm hbd hb2 hsymm
-  have hunit : IsUnit (Matrix.of (coefficientGram b x)).det :=
+  have hunit : IsUnit (Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b x)).det :=
     isUnit_det_gram (b := b) (w := x) hco
   have hC := basis_eq_sum_jetChristoffel_of_koszul hbdx hsx hdsx hco hK.self_of_nhds
-  have hCsym : ∀ a c r, jetChristoffel (chartModelBasis E) (jet2 (coefficientGram b) x) a c r =
-      jetChristoffel (chartModelBasis E) (jet2 (coefficientGram b) x) c a r :=
-    jetChristoffel_symm (chartModelBasis E) (jet2 (coefficientGram b) x) fun l a c =>
+  have hCsym : ∀ a c r, jetChristoffel (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) a c r =
+      jetChristoffel (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) c a r :=
+    jetChristoffel_symm (chartModelBasis E) (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b) x) fun l a c =>
       (jet2_coefficientGram_snd_fst hbdx (chartModelBasis E l) a c).trans
         ((hdsx (chartModelBasis E l) (chartModelBasis E a) (chartModelBasis E c)).trans
           (jet2_coefficientGram_snd_fst hbdx (chartModelBasis E l) c a).symm)
-  rw [coefficientRm04_eq_sum, apply_connectionFormCurvature_eq_sum]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, apply_connectionFormCurvature_eq_sum]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
   rw [connectionFormCurvature_apply_eq, lower_fderiv_eq_sum_jet hbd hb2 hΓ hK hunit hdsx hd2 hC hCsym,
@@ -554,12 +554,12 @@ theorem coefficientRm04_eq_connectionFormCurvature {E : Type*} [NormedAddCommGro
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x))
     (X Y Z W : E) :
-    coefficientRm04 b x X Y Z W =
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y Z W =
       b x (Geometry.Connection.connectionFormCurvature
-        (fun y => (MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E))
+        (fun y => (Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E))
         x X Y Z) W :=
   coefficientRm04_eq_connectionFormCurvature_of_koszul
-    (Γ := fun y => (MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E))
+    (Γ := fun y => (Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E))
     hb hsymm hco (differentiableAt_raisedKoszulOp hb hco)
     ((eventually_isCoercive_of_continuousAt hb.continuousAt hco).mono fun y hy u v t =>
       DFunLike.congr_fun (apply_raisedKoszulOp hy (fderiv ℝ b y) u v) t) X Y Z W
@@ -569,11 +569,11 @@ theorem coefficientRm04_eq_connectionFormCurvature_of_isOpen {E : Type*}
     {U : Set E} (hU : IsOpen U) {b : E → E →L[ℝ] E →L[ℝ] ℝ} (hb : ContDiffOn ℝ 2 b U)
     (hsymm : ∀ y ∈ U, ∀ u v : E, b y u v = b y v u) (hco : ∀ y ∈ U, IsCoercive (b y))
     {x : E} (hx : x ∈ U) (X Y Z W : E) :
-    coefficientRm04 b x X Y Z W =
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y Z W =
       b x (Geometry.Connection.connectionFormCurvature
-        (fun y => (MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E))
+        (fun y => (Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E))
         x X Y Z) W :=
   coefficientRm04_eq_connectionFormCurvature (hb.contDiffAt (hU.mem_nhds hx))
     (Filter.eventually_of_mem (hU.mem_nhds hx) hsymm) (hco x hx) X Y Z W
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

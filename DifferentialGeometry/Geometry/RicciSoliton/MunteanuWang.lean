@@ -23,8 +23,8 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -176,11 +176,11 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
   obtain ⟨y, w, hyw⟩ := hbound
   let cB : C^∞⟮I, M; Real⟯ := c • B
   let metric := metricTensorField (I := I) g
-  let U : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let U : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
-    tensor0SFieldSmulByFun (I := I) (n := (∞ : WithTop ℕ∞)) (s := 2)
+    TensorField.Coordinates.tensor0SFieldSmulByFun (I := I) (n := (∞ : WithTop ℕ∞)) (s := 2)
       (cB : M → Real) cB.contMDiff metric
-  let T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     metricRicci (I := I) (M := M) g - U
   have hTquad (x : M) (v : TangentSpace I x) :
@@ -294,7 +294,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
       change f x ^ (-1 : Real) + n * f x ^ (-2 : Real) ≤ _
       exact add_le_add hp1 (mul_le_mul_of_nonneg_left hp2 hn)
     have hRicnonneg : 0 ≤ ricciTensor (I := I) g x v v :=
-      Riemannian.BonnetMyers.ricci_nonneg_of_sec (I := I) g x (hsec x) v
+      Comparison.BonnetMyers.ricci_nonneg_of_sec (I := I) g x (hsec x) v
     have hunit : g.inner x v v = 1 :=
       MetricUnitTangent.unit (I := I) (M := M) z
     have hcB : c * B x ≤ c *
@@ -380,8 +380,8 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
     funext i
     fin_cases i <;> rfl
   rw [hv₀slots] at hweightedT
-  rw [Tensor0SSpace.sub_apply, Tensor0SSpace.sub_apply,
-    Tensor0SSpace.smul_apply,
+  rw [TensorField.Tensor0SSpace.sub_apply, TensorField.Tensor0SSpace.sub_apply,
+    TensorField.Tensor0SSpace.smul_apply,
     metricRicciAt_apply_eq_ricciTensor, metricTensorField_apply] at hweightedT
   simp only [smul_eq_mul] at hweightedT
   change weightedLaplacian (I := I) g f B x₀ ≥ B x₀ at hweightedB
@@ -515,7 +515,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_min_rank_potential
   have hRicNonneg : ∀ (y : M) (v : TangentSpace I y),
       0 ≤ ricciTensor (I := I) g y v v := by
     intro y v
-    exact Riemannian.BonnetMyers.ricci_nonneg_of_sec (I := I) g y (hsec y) v
+    exact Comparison.BonnetMyers.ricci_nonneg_of_sec (I := I) g y (hsec y) v
   have hRmono : Monotone R := by
     simpa [R] using
       gradientRicciSoliton_scalar_comp_integralCurve_monotone_of_ricci_nonneg
@@ -652,7 +652,7 @@ theorem normalizedGradientRicciSoliton_integral_scalar_le_rank_half_mul_volume_o
     exact Filter.Eventually.of_forall fun x => by
       simpa only [mul_one] using gradientRicciSoliton_trace (I := I) h.2.1 x
   have hlap_nonneg : 0 ≤ ∫ x in U, ΔG (I := I) g f x ∂mu := by
-    exact DifferentialGeometry.Integral.DivergenceTheorem.integral_laplacian_nonneg_on_lt_sublevel_of_compact
+    exact DifferentialGeometry.Analysis.Integration.DivergenceTheorem.integral_laplacian_nonneg_on_lt_sublevel_of_compact
       (I := I) g f t hcompact
   have hconst :
       ∫ _x in U, (Module.finrank Real E : Real) / 2 ∂mu =

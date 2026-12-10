@@ -19,9 +19,10 @@ open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_regularizedC1Action_lt_of_regularizedCost_le)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (exists_regularizedC1Action_lt_of_regularizedCost_le)
 
 universe u
 
@@ -31,8 +32,8 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology Interval BigOperators
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (regularizedStageEnd_eq_of_same_stage)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (sum_stageInterval_self)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (regularizedStageEnd_eq_of_same_stage)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (sum_stageInterval_self)
 
 variable (H : ObservedHistory.{u})
 
@@ -43,7 +44,7 @@ theorem exists_regularizedC1ActionValues_le_of_first_stage_replacement
     (hw : T - w ^ 2 ∈ H.stageDomain first) (hv : T - v ^ 2 ∈ H.stageDomain first)
     (p : (H.stage last).Carrier) (q : (H.stage first).Carrier)
     (α : (k : H.StageInterval first last) → ℝ → (H.stage k.val).Carrier)
-    (hα : ∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (α k))
+    (hα : ∀ k, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (α k))
     (hint : ∀ k, IntervalIntegrable (H.stageRegularizedLagrangian k.val T (α k)) volume
       (H.regularizedStageStart T u k.val) (H.regularizedStageEnd T w k.val))
     (hp : α ⟨last, hle, le_rfl⟩ u = p)
@@ -53,7 +54,7 @@ theorem exists_regularizedC1ActionValues_le_of_first_stage_replacement
         (H.event i).oldOutput z = α ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩ (Real.sqrt (T - H.time i.succ)))
     (hsum : (∑ k : H.StageInterval first last, H.stageRegularizedAction k.val T (α k)
       (H.regularizedStageStart T u k.val) (H.regularizedStageEnd T w k.val)) = Anew)
-    (γ : ℝ → (H.stage first).Carrier) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
+    (γ : ℝ → (H.stage first).Carrier) (hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ)
     (hγint : IntervalIntegrable (H.stageRegularizedLagrangian first T γ) volume
       (H.regularizedStageStart T u first) v)
     (hγstart : γ (H.regularizedStageStart T u first) =
@@ -190,19 +191,19 @@ theorem eventually_exists_regularizedC1ActionValues_le_add
   obtain ⟨G, hG⟩ := H.exists_stage_incomingSlab_metric first
     (hvclock.1.trans hvclock.2)
   have hreg (s : ℝ) (hs : s ∈ Icc c d) :
-      T - s ^ 2 ∈ (RealTimeInterval.closedOpen (H.time first)
+      T - s ^ 2 ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first)
         (H.stageEndTime first) G.lt).regular := hcdomain s hs
   have hlag (α : ℝ → (H.stage first).Carrier) :
       lRegularizedLagrangian G.flow T α = H.stageRegularizedLagrangian first T α := by
     funext s
     simp only [lRegularizedLagrangian, stageRegularizedLagrangian,
-      SolutionFamily.scalar, SolutionFamily.scalar, hG]
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hG]
   have hact (α : ℝ → (H.stage first).Carrier) (l u : ℝ) :
       lRegularizedAction G.flow T α l u = H.stageRegularizedAction first T α l u := by
     simp only [lRegularizedAction, stageRegularizedAction, hlag]
-  let D₀ : RealTimeInterval :=
-    RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt
-  let D' : RealTimeInterval :=
+  let D₀ : Analysis.TimeInterval.RealTimeInterval :=
+    Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt
+  let D' : Analysis.TimeInterval.RealTimeInterval :=
     { carrier := (fun s => T - s ^ 2) ⁻¹' D₀.carrier
       regular := (fun s => T - s ^ 2) ⁻¹' D₀.regular
       initial := c
@@ -213,13 +214,13 @@ theorem eventually_exists_regularizedC1ActionValues_le_add
         intro s hs
         exact (by fun_prop : Continuous (fun s : ℝ => T - s ^ 2)).continuousAt.preimage_mem_nhds
           (D₀.regular_mem_nhds hs) }
-  let g : ℝ → SmoothRiemannianMetric ThreeModel (H.stage first).Carrier :=
+  let g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier :=
     fun s => G.flow.metric (T - s ^ 2)
   let φ : ℝ → (H.stage first).Carrier → ℝ :=
     fun s y => 2 * s ^ 2 * G.flow.scalar (T - s ^ 2) y
   have hreg' : Icc c d ⊆ D'.regular := fun s hs => hreg s hs
-  have hg' : MetricFamilySmoothOn (I := ThreeModel) (M := (H.stage first).Carrier) D' g := by
-    change MetricFamilySmoothOn (I := ThreeModel) (M := (H.stage first).Carrier) D'
+  have hg' : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier) D' g := by
+    change DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier) D'
       (G.flow.metric ∘ fun s => T - s ^ 2)
     exact G.equation.smoothMetric.comp_time (D' := D') (f := fun s => T - s ^ 2)
       (by fun_prop) (by fun_prop) (fun s hs => hs) (fun s hs => hs)
@@ -238,21 +239,21 @@ theorem eventually_exists_regularizedC1ActionValues_le_add
       (fun p : ℝ × (H.stage first).Carrier => 2 * p.1 ^ 2)).continuousOn.mul hscalar
   obtain ⟨K, hK, hexp⟩ :=
     DifferentialGeometry.Geometry.Metric.exists_exp_mul_inner_le_of_smoothMetricFamily
-      (I := ThreeModel) (M := (H.stage first).Carrier) hg' hreg'
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier) hg' hreg'
   have hanalytic_action (α : ℝ → (H.stage first).Carrier) (l u : ℝ) :
       DifferentialGeometry.Analysis.Calculus.action g φ α l u =
         H.stageRegularizedAction first T α l u := by
     rw [← hact α l u]
     unfold DifferentialGeometry.Analysis.Calculus.action
       DifferentialGeometry.Analysis.Calculus.lagrangian
-      lRegularizedAction lRegularizedLagrangian lVelocity g φ
-      DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
+      lRegularizedAction lRegularizedLagrangian DifferentialGeometry.Geometry.Metric.Defs.lVelocity g φ
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
     apply intervalIntegral.integral_congr
     intro s hs
     rfl
   have hwarp :=
     DifferentialGeometry.Analysis.Calculus.eventually_exists_contDiff_clock_reparametrization_action_le
-      (I := ThreeModel) (M := (H.stage first).Carrier) (D := D') (g := g) (φ := φ)
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier) (D := D') (g := g) (φ := φ)
       (c := c) (d := d) (v := v) (E₀ := E + (2 * B / 3) * c ^ 3) (ε := ε)
       hg' D'.regular_isOpen hreg' subset_rfl hφ hcv hvd ⟨K, hK, hexp⟩ hε
   filter_upwards [nhdsWithin_le_nhds hwarp, self_mem_nhdsWithin] with w hw hwab
@@ -281,7 +282,7 @@ theorem eventually_exists_regularizedC1ActionValues_le_add
   have hnewtail := hθaction (α k₀) (hα k₀) (by simpa only [hanalytic_action] using htailE)
   rw [hanalytic_action, hanalytic_action] at hnewtail
   let γ : ℝ → (H.stage first).Carrier := α k₀ ∘ θ
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ :=
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ :=
     (hα k₀).comp (hθ.of_le (by simp)).contMDiff
   have hlagEq : EqOn (H.stageRegularizedLagrangian first T γ)
       (H.stageRegularizedLagrangian first T (α k₀)) (Ioo s₀ c) := by
@@ -292,8 +293,8 @@ theorem eventually_exists_regularizedC1ActionValues_le_add
       rw [hθid (Set.mem_Iic.mpr (Set.mem_Iio.mp hz).le)]
       rfl
     have heval := he.self_of_nhds
-    have hder := he.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel)
-    simp only [stageRegularizedLagrangian, lVelocity, heval, hder]
+    have hder := he.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    simp only [stageRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, heval, hder]
     rw [heval]
     rfl
   have hfirstendw := H.regularizedStageEnd_eq_of_mem_stageDomain hw0 hwpast
@@ -314,7 +315,7 @@ theorem eventually_exists_regularizedC1ActionValues_le_add
     apply ((lRegularizedLagrangian_continuousOn_carrier G.flow G.equation γ hγ).comp
       (continuous_const.prodMk continuous_id).continuousOn ?_).intervalIntegrable_of_Icc hcv.le
     intro s hs
-    exact (RealTimeInterval.closedOpen _ _ G.lt).regular_subset
+    exact (Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt).regular_subset
       (hreg s ⟨hs.1, hs.2.trans hvd.le⟩)
   have hleftEq : H.stageRegularizedAction first T γ s₀ c =
       H.stageRegularizedAction first T (α k₀) s₀ c :=
@@ -405,4 +406,4 @@ theorem lowerSemicontinuousOn_regularizedCost
       WithTop.coe_lt_coe.mpr (by linarith)
     exact (not_lt_of_ge (hcostv.trans hupper'.le)) hyfixed
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

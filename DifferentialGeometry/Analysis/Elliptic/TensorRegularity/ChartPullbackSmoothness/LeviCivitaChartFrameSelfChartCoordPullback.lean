@@ -6,8 +6,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureCom
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -15,15 +13,12 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter Topology Function NormedSpace
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,17 +28,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 noncomputable def chartModelBasisProj (m : Fin (Module.finrank ℝ E)) :
     E →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
-    (((LinearMap.proj m).comp ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun.toLinearMap)) :
+    (((LinearMap.proj m).comp ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun.toLinearMap)) :
       E →ₗ[ℝ] ℝ)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] private lemma chartModelBasisProj_apply (m : Fin (Module.finrank ℝ E))
     (v : E) :
     chartModelBasisProj (E := E) m v =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) m := by
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v) m := by
   classical
   unfold chartModelBasisProj
-  change ((LinearMap.proj m).comp ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun.toLinearMap)) v = _
+  change ((LinearMap.proj m).comp ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun.toLinearMap)) v = _
   rw [LinearMap.comp_apply]
   simp [Module.Basis.equivFun]
 
@@ -204,7 +199,7 @@ theorem leviCivita_chartFrame_self_chartCoord_pullback_contDiffOn_chartTarget
         (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
           (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
         (chartTargetEuclid (I := I) (M := M) α) :=
-    MetricExtension.contMDiffOn_chart_symm (I := I) (M := M) α
+    Elliptic.contMDiffOn_chart_symm (I := I) (M := M) α
   have h_coord :=
     leviCivita_chartFrame_self_coordProj_contMDiffOn (I := I) (M := M) g α i m
   have h_maps :
@@ -215,7 +210,7 @@ theorem leviCivita_chartFrame_self_chartCoord_pullback_contDiffOn_chartTarget
     intro y hy
     have h_source : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
         (chartAt H α).source :=
-      DifferentialGeometry.Analysis.Sobolev.Chart.symm_toEuclidean_symm_mem_chartAtSource
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource
         (I := I) (M := M) α hy
     change (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
       (chartAt H α).source
@@ -235,9 +230,9 @@ theorem leviCivita_chartFrame_self_chartCoord_pullback_contDiffOn_chartTarget
     h_coord.comp h_chart h_maps
   exact (contMDiffOn_iff_contDiffOn).mp h_comp
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness
 
 end

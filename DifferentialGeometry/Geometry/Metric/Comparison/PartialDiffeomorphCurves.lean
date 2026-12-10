@@ -10,9 +10,9 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
-open Set Filter Bundle
+open Set Filter _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal
 
 noncomputable section MetricUpper
@@ -24,13 +24,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [RiemannianBundle (fun y : N => TangentSpace I y)] [IsRiemannianManifold I N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lipschitzOnWith_comp_of_metric_upper
     (Φ : PartialDiffeomorph I I N M ∞)
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric I N}
-    (hgnorm : Geometry.Riemannian.IsMetricNorm g)
-    (hhnorm : Geometry.Riemannian.IsMetricNorm h)
+    (hgnorm : TensorInner.Tangent.IsMetricNorm g)
+    (hhnorm : TensorInner.Tangent.IsMetricNorm h)
     {V : Set N} (hV : IsOpen V) (hsource : V ⊆ Φ.source)
     {L : ℝ} (hL : 0 < L)
     (hupper : ∀ x ∈ V, ∀ v : TangentSpace I x,
@@ -87,8 +87,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem metric_upper_symm_of_metric_lower
     (Φ : PartialDiffeomorph I I M N ∞)
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
@@ -140,13 +140,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [RiemannianBundle (fun y : N => TangentSpace I y)] [IsRiemannianManifold I N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lipschitzOnWith_symm_comp_of_metric_lower
     (Φ : PartialDiffeomorph I I M N ∞)
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric I N}
-    (hgnorm : Geometry.Riemannian.IsMetricNorm g)
-    (hhnorm : Geometry.Riemannian.IsMetricNorm h)
+    (hgnorm : TensorInner.Tangent.IsMetricNorm g)
+    (hhnorm : TensorInner.Tangent.IsMetricNorm h)
     {U : Set M} (hU : IsOpen U) (hsource : U ⊆ Φ.source)
     {L : ℝ} (hL : 0 < L)
     (hlower : ∀ x ∈ U, ∀ v : TangentSpace I x,
@@ -175,13 +175,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ n, RiemannianBundle (fun y : N n => TangentSpace I y)]
   [∀ n, IsRiemannianManifold I (N n)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eventually_lipschitzOnWith_symm_comp_of_compact_metric_lower
     (Φ : ∀ n, PartialDiffeomorph I I M (N n) ∞)
     (g : SmoothRiemannianMetric I M) (h : ∀ n, SmoothRiemannianMetric I (N n))
-    (hgnorm : Geometry.Riemannian.IsMetricNorm g)
-    (hhnorm : ∀ n, Geometry.Riemannian.IsMetricNorm (h n))
+    (hgnorm : TensorInner.Tangent.IsMetricNorm g)
+    (hhnorm : ∀ n, TensorInner.Tangent.IsMetricNorm (h n))
     (hlower : ∀ K : Set M, IsCompact K → ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
       K ⊆ (Φ n).source ∧ ∀ x ∈ K, ∀ v : TangentSpace I x,
         (1 - ε) * g.inner x v v ≤ (h n).inner (Φ n x)
@@ -242,13 +242,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ n, RiemannianBundle (fun y : N n => TangentSpace I y)]
   [∀ n, IsRiemannianManifold I (N n)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem tendsto_dist_symm_curve_of_compact_metric_bounds
     (Φ : ∀ n, PartialDiffeomorph I I M (N n) ∞)
     (g : SmoothRiemannianMetric I M) (h : ∀ n, SmoothRiemannianMetric I (N n))
-    (hgnorm : Geometry.Riemannian.IsMetricNorm g)
-    (hhnorm : ∀ n, Geometry.Riemannian.IsMetricNorm (h n))
+    (hgnorm : TensorInner.Tangent.IsMetricNorm g)
+    (hhnorm : ∀ n, TensorInner.Tangent.IsMetricNorm (h n))
     (hlower : ∀ K : Set M, IsCompact K → ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
       K ⊆ (Φ n).source ∧ ∀ x ∈ K, ∀ v : TangentSpace I x,
         (1 - ε) * g.inner x v v ≤ (h n).inner (Φ n x)
@@ -268,7 +268,7 @@ theorem tendsto_dist_symm_curve_of_compact_metric_bounds
       Tendsto (fun n => dist ((Φ n).symm (gamma n s)) ((Φ n).symm (gamma n t)))
         atTop (𝓝 (dist s t)) := by
   intro s hs t ht
-  apply Geometry.Riemannian.tendsto_dist_of_compact_map_distance_convergence
+  apply DifferentialGeometry.Geometry.Metric.Comparison.tendsto_dist_of_compact_map_distance_convergence
     (fun n => (Φ n : M → N n)) hupper
     (fun n => (Φ n).symm (gamma n s)) (fun n => (Φ n).symm (gamma n t))
   · obtain ⟨K, hK, htrap⟩ := hcompact
@@ -295,8 +295,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_symm_le_of_curve_speed
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (Φ : PartialDiffeomorph I J M N ∞) {γ : ℝ → N} {a b C : ℝ}
@@ -347,4 +347,4 @@ theorem riemannianEDistOf_symm_le_of_curve_speed
 
 end CurveSpeed
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph

@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem depthExtendable_add_of_windowAnchorBound
-    {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
+    {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
@@ -52,7 +52,7 @@ theorem depthExtendable_add_of_windowAnchorBound
     let τ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon := fun n =>
       (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)
     ∀ ŷ : ∀ n, ((K n).toHistory.stageAt (τ n)).Carrier, (∀ n, HEq (ŷ n) (y n)) →
-    (∀ T : ℝ, 0 < T → T < Tstar → ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+    (∀ T : ℝ, 0 < T → T < Tstar → EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
       (fun n => (G n).flow.scalar (t n) (y n)) σ T) →
     (∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       ∀ x ∈ riemannianBallOf ((K (σ i)).toHistory.stageMetric
@@ -70,7 +70,7 @@ theorem depthExtendable_add_of_windowAnchorBound
           (Bt.point ((K (σ i)).toHistory.activeStage w) le_rfl
             ((K (σ i)).toHistory.activeStage_mono hwt)) ≤
           M * (G (σ i)).flow.scalar (t (σ i)) (y (σ i))) →
-    ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+    EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
       (fun n => (G n).flow.scalar (t n) (y n)) σ
       (Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1))) := by
   intro K τ ŷ hŷ hext hanc A hA
@@ -130,11 +130,11 @@ theorem depthExtendable_add_of_windowAnchorBound
     have hsc := scalar_abs_le_rm ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
       (A₁.point ((K n).toHistory.activeStage v) ((K n).toHistory.activeStage_mono hva)
         ((K n).toHistory.activeStage_mono hvt))
-    have hfin : (Module.finrank ℝ (TangentSpace ThreeModel
+    have hfin : (Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (A₁.point ((K n).toHistory.activeStage v) ((K n).toHistory.activeStage_mono hva)
           ((K n).toHistory.activeStage_mono hvt))) : ℝ) = 3 := by
-      change ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3
-      simp [ThreeSpace]
+      change ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℕ) : ℝ) = 3
+      simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
     have hsq : Real.sqrt (normSq0S ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
         (A₁.point ((K n).toHistory.activeStage v) ((K n).toHistory.activeStage_mono hva)
           ((K n).toHistory.activeStage_mono hvt)) 4

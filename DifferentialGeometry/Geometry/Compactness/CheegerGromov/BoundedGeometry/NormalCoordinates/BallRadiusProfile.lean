@@ -10,8 +10,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates
+
 
 open Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -24,7 +24,7 @@ variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
 structure BallRadiusProfile
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hd : InjectivityRadiusDecay (I := I) X)
     (radius : forall k : Nat, (X.obj k).M -> Real) where
   ratio : Real
@@ -37,25 +37,25 @@ structure BallRadiusProfile
      letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
      letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
      ratio * hd.mu (hd.dist k x (X.obj k).basepoint) <=
-       Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x)
+       Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x)
   half_le_metricCoerciveConst : forall (k : Nat) (x : (X.obj k).M),
     (letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
      letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
      letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
      letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
-     (1 / 2 : Real) <= Geometry.Riemannian.metricCoerciveConst (I := I) (X.obj k).metric x)
+     (1 / 2 : Real) <= Exponential.GaussLemma.metricCoerciveConst (I := I) (X.obj k).metric x)
 
 namespace BallRadiusProfile
 
 def metricCoerciveRatio
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {radius : forall k : Nat, (X.obj k).M -> Real}
     (h : BallRadiusProfile (I := I) hd radius) : Real :=
   Real.sqrt (1 / 2 : Real) * h.ratio
 
 theorem metricCoerciveRatio_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {radius : forall k : Nat, (X.obj k).M -> Real}
     (h : BallRadiusProfile (I := I) hd radius) : 0 < h.metricCoerciveRatio := by
@@ -63,7 +63,7 @@ theorem metricCoerciveRatio_pos
   exact mul_pos (Real.sqrt_pos.mpr (by norm_num)) h.ratio_pos
 
 theorem metricCoerciveRatio_le_ratio
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {radius : forall k : Nat, (X.obj k).M -> Real}
     (h : BallRadiusProfile (I := I) hd radius) : h.metricCoerciveRatio <= h.ratio := by
@@ -74,7 +74,7 @@ theorem metricCoerciveRatio_le_ratio
     mul_le_mul_of_nonneg_right hsqrt h.ratio_pos.le
 
 theorem floor_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {radius : forall k : Nat, (X.obj k).M -> Real}
     (h : BallRadiusProfile (I := I) hd radius) (R : Real) :
@@ -82,7 +82,7 @@ theorem floor_pos
   mul_pos h.ratio_pos (hd.mu_pos R)
 
 theorem floor_le_radius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {radius : forall k : Nat, (X.obj k).M -> Real}
     (h : BallRadiusProfile (I := I) hd radius) {k : Nat} {x : (X.obj k).M} {R : Real}
@@ -95,7 +95,7 @@ theorem floor_le_radius
     _ <= radius k x := h.le_radius k x
 
 theorem floor_le_exp
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {radius : forall k : Nat, (X.obj k).M -> Real}
     (h : BallRadiusProfile (I := I) hd radius) {k : Nat} {x : (X.obj k).M} {R : Real}
@@ -105,7 +105,7 @@ theorem floor_le_exp
      letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
      letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
      h.ratio * hd.mu R <=
-       Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x) := by
+       Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x) := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -114,11 +114,11 @@ theorem floor_le_exp
     h.ratio * hd.mu R <=
         h.ratio * hd.mu (hd.dist k x (X.obj k).basepoint) :=
       mul_le_mul_of_nonneg_left (hd.mu_antitone hx) h.ratio_pos.le
-    _ <= Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x :=
+    _ <= Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x :=
       h.le_exp_radius k x
 
 theorem floor_le_metricCoerciveExpRadius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {radius : forall k : Nat, (X.obj k).M -> Real}
     (h : BallRadiusProfile (I := I) hd radius) {k : Nat} {x : (X.obj k).M} {R : Real}
@@ -128,26 +128,26 @@ theorem floor_le_metricCoerciveExpRadius
      letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
      letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
      h.metricCoerciveRatio * hd.mu R <=
-       Geometry.Riemannian.metricCoerciveExpRadius (I := I) (X.obj k).metric x) := by
+       Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x) := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
   let : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
-  rw [metricCoerciveRatio, Geometry.Riemannian.metricCoerciveExpRadius]
+  rw [metricCoerciveRatio, Exponential.GaussLemma.metricCoerciveExpRadius]
   calc
     Real.sqrt (1 / 2 : Real) * h.ratio * hd.mu R =
         Real.sqrt (1 / 2 : Real) * (h.ratio * hd.mu R) := by ring
-    _ <= Real.sqrt (Geometry.Riemannian.metricCoerciveConst
+    _ <= Real.sqrt (Exponential.GaussLemma.metricCoerciveConst
           (I := I) (X.obj k).metric x) * (h.ratio * hd.mu R) :=
       mul_le_mul_of_nonneg_right
         (Real.sqrt_le_sqrt (h.half_le_metricCoerciveConst k x)) (h.floor_pos R).le
-    _ <= Real.sqrt (Geometry.Riemannian.metricCoerciveConst
+    _ <= Real.sqrt (Exponential.GaussLemma.metricCoerciveConst
           (I := I) (X.obj k).metric x) *
-          Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x :=
+          Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x :=
       mul_le_mul_of_nonneg_left (h.floor_le_exp hx) (Real.sqrt_nonneg _)
 
 def subseq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     {radius : forall k : Nat, (X.obj k).M -> Real}
     (h : BallRadiusProfile (I := I) hd radius) (f : Nat -> Nat) :
@@ -167,7 +167,7 @@ def subseq
     let : T2Space (TangentBundle I (X.obj (f k)).M) :=
       (X.obj (f k)).t2TangentBundle
     change h.ratio * hd.mu (hd.dist (f k) x (X.obj (f k)).basepoint) <=
-      Geometry.Riemannian.expMapC2Radius (I := I) (X.obj (f k)).metric x
+      Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj (f k)).metric x
     exact h.le_exp_radius (f k) x
   half_le_metricCoerciveConst := by
     intro k x
@@ -177,13 +177,13 @@ def subseq
     let : T2Space (TangentBundle I (X.obj (f k)).M) :=
       (X.obj (f k)).t2TangentBundle
     change (1 / 2 : Real) <=
-      Geometry.Riemannian.metricCoerciveConst (I := I) (X.obj (f k)).metric x
+      Exponential.GaussLemma.metricCoerciveConst (I := I) (X.obj (f k)).metric x
     exact h.half_le_metricCoerciveConst (f k) x
 
 def ofNormalRadiusProfile
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile (I := I) hd hb) :
     BallRadiusProfile (I := I) hd hb.radius where
   ratio := h.ratio
@@ -193,14 +193,14 @@ def ofNormalRadiusProfile
   half_le_metricCoerciveConst := hb.half_le_metricCoerciveConst
 
 theorem ofNormalRadiusProfile_metricCoerciveRatio
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile (I := I) hd hb) :
     (ofNormalRadiusProfile (I := I) h).metricCoerciveRatio = h.metricCoerciveRatio :=
   rfl
 
 end BallRadiusProfile
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates

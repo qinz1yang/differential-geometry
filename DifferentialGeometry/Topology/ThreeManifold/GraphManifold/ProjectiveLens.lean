@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 theorem lensSpaceLift_two_one_eq :
     lensSpaceLift.{u} 2 1 isCoprime_one_right = projectiveThreeSpaceLift.{u} := by
   exact congrArg (fun G : SphericalSpaceFormGroup => G.manifold.ulift.{0, u})
-    (lensSpaceFormGroup_two_one_eq_antipodal isCoprime_one_right)
+    (Geometrization.lensSpaceFormGroup_two_one_eq_antipodal isCoprime_one_right)
 
 def lensEqualityIdentification (A B : ConnectedClosedOrientedManifold.{u} 3)
     (h : A = B) : {e : A.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ B.Carrier //
@@ -44,9 +44,9 @@ theorem projectiveThreeSpaceLensDiffeomorph_preservesOrientation :
     lensSpaceLift_two_one_eq).property
 
 def projectiveThreeSpaceLensRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier projectiveThreeSpaceLift.{u}) :=
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier projectiveThreeSpaceLift.{u}) :=
   (lensSpaceLiftRawGraphPresentation.{u} 2 1 isCoprime_one_right).transport
-    (W' := NoCuts.carrier projectiveThreeSpaceLift.{u})
+    (W' := Geometrization.carrier projectiveThreeSpaceLift.{u})
     projectiveThreeSpaceLensDiffeomorph projectiveThreeSpaceLensDiffeomorph_preservesOrientation
 
 theorem projectiveThreeSpaceLensRawGraphPresentation_counts :
@@ -64,10 +64,10 @@ theorem projectiveThreeSpaceLensRawGraphPresentation_matching_eq :
 theorem exists_rawGraphPresentation_of_projectiveThreeSpaceLift_diffeomorph
     {W : CompactCarrier.{u}}
     (e : W.Carrier ≃ₘ⟮W.model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) :
-    ∃ G : RawGraphPresentation W,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W,
       G.components.count = 2 ∧ G.pairing.count = 1 ∧ G.externalCount = 0 := by
   obtain ⟨G, he, hc, hp, -⟩ :=
-    exists_rawGraphPresentation_of_carrierDiffeomorph
+    Geometrization.exists_rawGraphPresentation_of_carrierDiffeomorph
       projectiveThreeSpaceLensRawGraphPresentation.{u} e.symm
   obtain ⟨hc₀, hp₀, he₀⟩ := projectiveThreeSpaceLensRawGraphPresentation_counts.{u}
   exact ⟨G, hc.trans hc₀, hp.trans hp₀, he.trans he₀⟩

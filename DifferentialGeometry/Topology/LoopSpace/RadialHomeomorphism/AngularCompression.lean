@@ -11,7 +11,6 @@ open Set
 open scoped NNReal
 
 namespace DifferentialGeometry.Topology
-open DifferentialGeometry.Analysis
 
 end DifferentialGeometry.Topology
 

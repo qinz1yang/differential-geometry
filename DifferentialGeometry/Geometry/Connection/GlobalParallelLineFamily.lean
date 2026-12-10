@@ -183,7 +183,7 @@ theorem exists_global_product_metric_family_from_common_parallel_unit_section
               (∀ a, RiemannianMetricComplete (I := I) (g a) →
                 RiemannianMetricComplete
                   (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m)) (h a)) ∧
-              (∀ a, Diffeomorph.pullbackMetricCross (g a) F =
+              (∀ a, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g a) F =
                 (h a).prod (euclideanMetric (E := ℝ))) ∧
               (∀ a (y : N)
                   (u v : TangentSpace
@@ -210,18 +210,18 @@ theorem exists_global_product_metric_family_from_common_parallel_unit_section
       F (y, t) = DifferentialGeometry.Analysis.ODE.curveAt X hcomplete (F (y, 0)) t := by
     rw [hF y t, hF y 0, DifferentialGeometry.Analysis.ODE.curveAt_zero]
   let h : A → SmoothRiemannianMetric J N :=
-    fun a => (Diffeomorph.pullbackMetricCross (g a) F).sliceFst 0
+    fun a => (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g a) F).sliceFst 0
   refine ⟨N, inferInstance, hcs, hmanifold, inferInstance, hσ, h, F,
     hconnected, hsimplyConnected, ?_, ?_, ?_, hvertical⟩
   · intro a ha
     exact RiemannianMetricComplete.sliceFst
-      (Diffeomorph.pullbackMetricCross (g a) F) 0
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g a) F) 0
       (RiemannianMetricComplete.pullbackCross (g a) F ha)
   · intro a
     apply SmoothRiemannianMetric.ext_inner
     intro z u v
     rcases z with ⟨y, t⟩
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
     change (g a).inner (F (y, t))
       (mfderiv (J.prod 𝓘(ℝ, ℝ)) I F (y, t) u)
       (mfderiv (J.prod 𝓘(ℝ, ℝ)) I F (y, t) v) =
@@ -230,8 +230,8 @@ theorem exists_global_product_metric_family_from_common_parallel_unit_section
         (mfderiv (J.prod 𝓘(ℝ, ℝ)) I F (y, 0) (u.1, 0))
         (mfderiv (J.prod 𝓘(ℝ, ℝ)) I F (y, 0) (v.1, 0)) :=
       (SmoothRiemannianMetric.sliceFst_inner
-        (Diffeomorph.pullbackMetricCross (g a) F) 0 y u.1 v.1).trans
-        (Diffeomorph.pullbackMetricCross_inner (g a) F (y, 0) (u.1, 0) (v.1, 0))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g a) F) 0 y u.1 v.1).trans
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g a) F (y, 0) (u.1, 0) (v.1, 0))
     rw [hs]
     have hp := inner_product_product_formula_of_parallel_section_of_metric_dual_eq
       (g a₀) (g a) h₀ X hcomplete F F.contMDiff hflow hvertical hbase
@@ -242,7 +242,7 @@ theorem exists_global_product_metric_family_from_common_parallel_unit_section
       rfl
   · intro a y u v
     exact (SmoothRiemannianMetric.sliceFst_inner
-      (Diffeomorph.pullbackMetricCross (g a) F) 0 y u v).trans
-      (Diffeomorph.pullbackMetricCross_inner (g a) F (y, 0) (u, 0) (v, 0))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g a) F) 0 y u v).trans
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g a) F (y, 0) (u, 0) (v, 0))
 
 end DifferentialGeometry.Geometry.Connection

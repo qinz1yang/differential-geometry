@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 section
 
@@ -128,7 +128,7 @@ theorem Dx_X_graph (f : CurveMap F) (t x : ℝ)
     exact ((hf.derivWithin (m := 1) (by norm_num)).differentiableAt (by decide)).mdifferentiableAt
   have hcov := ProductGraph.graph_covDerivAlong (I := 𝓘(ℝ, ℝ))
     (g := AddCircle.flatMetric) β f' x t hXb hXf
-  have hzero : DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong AddCircle.flatMetric β
+  have hzero : DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong AddCircle.flatMetric β
       (fun y : ℝ => ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β y) x = 0 := by
     rw [show (fun y : ℝ => ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β y) =
         (fun y : ℝ => AddCircle.parameterTangent (y : AddCircle (1 : ℝ))) from by
@@ -137,10 +137,10 @@ theorem Dx_X_graph (f : CurveMap F) (t x : ℝ)
       exact (AddCircle.parameterTangent_coe y).symm]
     exact AddCircle.covDerivAlong_coe_parameterTangent_eq_zero x
   unfold CurveMap.Dx
-  rw [DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+  rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
     (AddCircle.flatMetric.prod (euclideanMetric (E := F))) _ _
     (Filter.EventuallyEq.refl _ _) hX]
-  change DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+  change DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
     (AddCircle.flatMetric.prod (euclideanMetric (E := F)))
     (fun y : ℝ => (β y, f' y t))
     (fun y : ℝ => ProductGraph.graphTangent β f' y t) x = _
@@ -186,7 +186,7 @@ theorem graph_parabolic_equation_iff (f : CurveMap F) (J : Set ℝ) (x t : ℝ)
       AddCircle.parameterTangent (x : AddCircle (1 : ℝ)) := by
     unfold ProductGraph.graphBaseTangent β
     exact (AddCircle.parameterTangent_coe x).symm
-  have hzero : DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+  have hzero : DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
       AddCircle.flatMetric β
       (fun y : ℝ => ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β y) x = 0 := by
     rw [show (fun y : ℝ => ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β y) =
@@ -279,4 +279,4 @@ theorem exists_graph_parabolic_curve_of_smooth
             show (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) = F t from hspace t]
           exact (hwithin t ht x).derivWithin hJ)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

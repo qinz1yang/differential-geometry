@@ -130,10 +130,10 @@ theorem exists_newman_problem_of_local_saturation
     · rintro ⟨x, hx, rfl⟩
       exact ⟨e.symm x, hx, rfl⟩
   · let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-      (isCompact_space_of_finite_faces K hK)
+      (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
     rw [← hRset, ← hPspace]
-    exact (((isCompact_space_of_finite_faces R (hG.subset hRG)).union
-      (isCompact_space_of_finite_faces P (hG.subset hPG))).isClosed.preimage
+    exact (((PiecewiseLinear.Approximation.isCompact_space_of_finite_faces R (hG.subset hRG)).union
+      (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces P (hG.subset hPG))).isClosed.preimage
         continuous_subtype_val).isCompact
 
 end DifferentialGeometry.Topology.Engulfing

@@ -10,14 +10,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -30,9 +29,9 @@ universe u
 section Chain
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem qcan_le_radius (S : PreparedSpatialChain pBase C P g) (m : ℕ) :
+theorem qcan_le_radius (S : History.PreparedSpatialChain pBase C P g) (m : ℕ) :
     (S.state m).prepared.qcan ≤ ((S.state m).radius ^ 2)⁻¹ := by
   have h1 := (S.state m).prepared.Qbirth_ge
   have h2 := (S.state m).prepared.Qall_eq
@@ -44,24 +43,24 @@ theorem qcan_le_radius (S : PreparedSpatialChain pBase C P g) (m : ℕ) :
     exact le_max_left _ _
   exact hq.trans (hQ.trans h3)
 
-theorem invSq_radius_mono (S : PreparedSpatialChain pBase C P g) {m M : ℕ} (h : m ≤ M) :
+theorem invSq_radius_mono (S : History.PreparedSpatialChain pBase C P g) {m M : ℕ} (h : m ≤ M) :
     ((S.state m).radius ^ 2)⁻¹ ≤ ((S.state M).radius ^ 2)⁻¹ :=
   inv_anti₀ (pow_pos (S.state M).radius_pos 2)
-    (pow_le_pow_left₀ (S.state M).radius_pos.le (PreparedSpatialChain.state_radius_antitone S h) 2)
+    (pow_le_pow_left₀ (S.state M).radius_pos.le (History.PreparedSpatialChain.state_radius_antitone S h) 2)
 
-theorem qcanSup_le_radius (S : PreparedSpatialChain pBase C P g) (v : ℝ) :
+theorem qcanSup_le_radius (S : History.PreparedSpatialChain pBase C P g) (v : ℝ) :
     qcanSup S v ≤ ((S.state ⌈v⌉₊).radius ^ 2)⁻¹ := by
   unfold qcanSup
   refine Finset.sup'_le _ _ fun m hm => ?_
   have hmN : m ≤ ⌈v⌉₊ := Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)
   exact (qcan_le_radius S m).trans (invSq_radius_mono S hmN)
 
-theorem qcanSup_natCast_le_radius (S : PreparedSpatialChain pBase C P g) (N : ℕ) :
+theorem qcanSup_natCast_le_radius (S : History.PreparedSpatialChain pBase C P g) (N : ℕ) :
     qcanSup S (N : ℝ) ≤ ((S.state N).radius ^ 2)⁻¹ := by
   have h := qcanSup_le_radius S (N : ℝ)
   rwa [Nat.ceil_natCast] at h
 
-theorem qcanSup_natCast_le_of_le_ceil (S : PreparedSpatialChain pBase C P g) {N : ℕ} {v : ℝ}
+theorem qcanSup_natCast_le_of_le_ceil (S : History.PreparedSpatialChain pBase C P g) {N : ℕ} {v : ℝ}
     (h : N ≤ ⌈v⌉₊) : qcanSup S (N : ℝ) ≤ qcanSup S v := by
   unfold qcanSup
   refine Finset.sup'_le _ _ fun m hm => ?_
@@ -118,44 +117,44 @@ theorem bandIdx_le_ceil (v : ℝ) : bandIdx v ≤ ⌈v⌉₊ := by
 section Band
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-def qcanBand (S : PreparedSpatialChain pBase C P g) (v : ℝ) : ℝ :=
+def qcanBand (S : History.PreparedSpatialChain pBase C P g) (v : ℝ) : ℝ :=
   qcanSup S (bandIdx v : ℝ)
 
-theorem hQ_qcanBand (S : PreparedSpatialChain pBase C P g) (v : ℝ) (hv : 0 ≤ v) :
+theorem hQ_qcanBand (S : History.PreparedSpatialChain pBase C P g) (v : ℝ) (hv : 0 ≤ v) :
     ∃ m : ℕ, preparedSpatialHorizon m ≤ v ∧ v < (3 : ℝ) ^ m ∧
       (S.state m).prepared.qcan ≤ qcanBand S v :=
   ⟨bandIdx v, horizon_le_of_bandIdx hv, bandIdx_spec v,
     Finset.le_sup' (fun m => (S.state m).prepared.qcan)
       (Finset.mem_range.mpr (Nat.lt_succ_of_le (Nat.ceil_natCast _).ge))⟩
 
-theorem qcanBand_mono (S : PreparedSpatialChain pBase C P g) {v w : ℝ} (h : v ≤ w) :
+theorem qcanBand_mono (S : History.PreparedSpatialChain pBase C P g) {v w : ℝ} (h : v ≤ w) :
     qcanBand S v ≤ qcanBand S w :=
   qcanSup_mono S (Nat.cast_le.mpr (bandIdx_mono h))
 
-theorem qcanBand_le_qcanSup (S : PreparedSpatialChain pBase C P g) (v : ℝ) :
+theorem qcanBand_le_qcanSup (S : History.PreparedSpatialChain pBase C P g) (v : ℝ) :
     qcanBand S v ≤ qcanSup S v :=
   qcanSup_natCast_le_of_le_ceil S (bandIdx_le_ceil v)
 
-theorem qcanBand_le_radius (S : PreparedSpatialChain pBase C P g) (v : ℝ) :
+theorem qcanBand_le_radius (S : History.PreparedSpatialChain pBase C P g) (v : ℝ) :
     qcanBand S v ≤ ((S.state (bandIdx v)).radius ^ 2)⁻¹ :=
   qcanSup_natCast_le_radius S (bandIdx v)
 
-theorem qcanBand_timeLast_le (S : PreparedSpatialChain pBase C P g)
+theorem qcanBand_timeLast_le (S : History.PreparedSpatialChain pBase C P g)
     (H : RetainedCoreHistory.{u}) :
     qcanBand S (H.time (Fin.last H.eventCount)) ≤ qcanBand S H.horizon :=
   qcanBand_mono S H.time_le_horizon
 
-theorem qcanBand_le_qcanSup_timeLast (S : PreparedSpatialChain pBase C P g)
+theorem qcanBand_le_qcanSup_timeLast (S : History.PreparedSpatialChain pBase C P g)
     (H : RetainedCoreHistory.{u})
     (h : bandIdx H.horizon ≤ ⌈H.time (Fin.last H.eventCount)⌉₊) :
     qcanBand S H.horizon ≤ qcanSup S (H.time (Fin.last H.eventCount)) :=
   qcanSup_natCast_le_of_le_ceil S h
 
-theorem eventSlabsDerivative_qcanBand (S : PreparedSpatialChain pBase C P g)
+theorem eventSlabsDerivative_qcanBand (S : History.PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -171,9 +170,9 @@ theorem eventSlabsDerivative_qcanBand (S : PreparedSpatialChain pBase C P g)
       (F.tower.history n).time_le_horizon)
   exact h.1 n j y t ht ((qcanBand_mono S htH).trans_lt hR)
 
-theorem eventSlabsDerivative_qcanBandLast (S : PreparedSpatialChain pBase C P g)
+theorem eventSlabsDerivative_qcanBandLast (S : History.PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -189,15 +188,15 @@ theorem eventSlabsDerivative_qcanBandLast (S : PreparedSpatialChain pBase C P g)
     ht.2.le.trans ((F.tower.history n).time_strictMono.monotone (Fin.le_last _))
   exact h.1 n j y t ht ((qcanBand_mono S htL).trans_lt hR)
 
-theorem neckRadius_diagonal_le_band (S : PreparedSpatialChain pBase C P g) {v : ℝ}
+theorem neckRadius_diagonal_le_band (S : History.PreparedSpatialChain pBase C P g) {v : ℝ}
     (hv : 0 ≤ v) :
     (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius v ≤
       (S.state (bandIdx v)).radius := by
   have hright := Nat.find_spec (DifferentialGeometry.Analysis.exists_activation_ge v)
   have hleft : ∀ i < Nat.find (DifferentialGeometry.Analysis.exists_activation_ge v), (5 / 6 : ℝ) * 3 ^ i < v :=
     fun i hi => not_le.mp (Nat.find_min (DifferentialGeometry.Analysis.exists_activation_ge v) hi)
-  rw [neckRadius_diagonal_eq_band S _ hv hright hleft]
-  refine PreparedSpatialChain.state_radius_antitone S ?_
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat.neckRadius_diagonal_eq_band S _ hv hright hleft]
+  refine History.PreparedSpatialChain.state_radius_antitone S ?_
   by_contra hlt
   have h1 := le_of_lt_bandIdx (not_le.mp hlt)
   have h3 : (0 : ℝ) < 3 ^ Nat.find (DifferentialGeometry.Analysis.exists_activation_ge v) := by positivity
@@ -207,29 +206,30 @@ end Band
 
 end DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem scale_gt_of_params {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
-    {i : Fin H.eventCount} (R : GeometricCutoffRecord H.toHistory i p)
+theorem scale_gt_of_params {H : Surgery.Topology.RetainedCoreHistory.{u}} {p : Surgery.Topology.CutoffParameters}
+    {i : Fin H.eventCount} (R : Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (hΛ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     (b : (H.toHistory.event i).RetainedBoundaryIndex) :
     (2 * (p.delta (H.time i.succ) ^ 2 * p.neckRadius (H.time i.succ)) ^ 2)⁻¹ <
       (R.static b).neck.scale :=
-  RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta R hΛ le_rfl le_rfl le_rfl b
+  Surgery.Topology.RetainedCoreHistory.inv_two_mul_sq_lt_static_scale_record_delta R hΛ le_rfl le_rfl le_rfl b
 
-def CapBirthSupply (Ho : ℕ → RetainedCoreHistory.{u}) (thr : ℕ → ℝ)
-    (p : ℕ → CutoffParameters) (ρt Cb : ℕ → ℝ) : Prop :=
+def CapBirthSupply (Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (thr : ℕ → ℝ)
+    (p : ℕ → Surgery.Topology.CutoffParameters) (ρt Cb : ℕ → ℝ) : Prop :=
   ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
     (p n).recenterConstant * (p n).delta ((Ho n).time i.succ) ≤ 1 / 2 ∧
       2 * (p n).delta ((Ho n).time i.succ) ^ 2 ≤ Cb n ∧
       (p n).delta ((Ho n).time i.succ) * (p n).neckRadius ((Ho n).time i.succ) ≤ ρt n
 
-theorem capBirthBudget_of_supply {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ}
-    {p : ℕ → CutoffParameters}
+theorem capBirthBudget_of_supply {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {thr : ℕ → ℝ}
+    {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)}
+      Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)}
     {Qs Cb ρt : ℕ → ℝ} (hρt : ∀ n, 0 < ρt n) (hQ : ∀ n, Qs n ≤ (ρt n ^ 2)⁻¹)
     (hsup : CapBirthSupply Ho thr p ρt Cb) :
     CapBirthBudget Ho thr p recordsK Qs Cb := by
@@ -241,23 +241,23 @@ theorem capBirthBudget_of_supply {Ho : ℕ → RetainedCoreHistory.{u}} {thr : �
 
 section Instances
 
-variable {pBase : CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {pBase : Surgery.Topology.CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem capBirthBudget_horizon_of_supply (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
-    {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem capBirthBudget_horizon_of_supply (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase Cc P g)
+    {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ}
+      Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ}
     (hsup : CapBirthSupply Ho thr p (fun n => (S.state ⌈(Ho n).horizon⌉₊).radius) Cb) :
     CapBirthBudget Ho thr p recordsK
       (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon) Cb :=
   capBirthBudget_of_supply (fun _ => (S.state _).radius_pos)
     (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup_le_radius S (Ho n).horizon) hsup
 
-theorem capBirthBudget_band_of_supply (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
-    {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem capBirthBudget_band_of_supply (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase Cc P g)
+    {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ}
+      Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ}
     (hsup : CapBirthSupply Ho thr p
       (fun n => (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx (Ho n).horizon)).radius) Cb) :
     CapBirthBudget Ho thr p recordsK
@@ -266,8 +266,8 @@ theorem capBirthBudget_band_of_supply (S : DifferentialGeometry.RicciFlow.Surger
     (fun n => DifferentialGeometry.RicciFlow.LongTime.qcanBand_le_radius S (Ho n).horizon) hsup
 
 theorem capBirthSupply_band_of_paramCompat
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
-    {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters} {Cb : ℕ → ℝ}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase Cc P g)
+    {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters} {Cb : ℕ → ℝ}
     {θ : ℝ} (hpc : ∀ n, SurgeryParamCompat (p n) θ)
     (hlink : ∀ n, (p n).neckRadius (Ho n).horizon ≤
       (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx (Ho n).horizon)).radius)
@@ -286,16 +286,16 @@ theorem capBirthSupply_band_of_paramCompat
     ((Ho n).time_strictMono.monotone (Fin.le_last _)).trans (Ho n).time_le_horizon
   exact ((hpc n).2 _ _ ht hτh (hwin n i hi)).trans (hlink n)
 
-theorem link_diagonal (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
-    (Ho : ℕ → RetainedCoreHistory.{u}) (n : ℕ) :
-    (CutoffParameters.diagonal (fun k => (S.observation k).parameters)).neckRadius (Ho n).horizon ≤
+theorem link_diagonal (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase Cc P g)
+    (Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (n : ℕ) :
+    (Surgery.Topology.CutoffParameters.diagonal (fun k => (S.observation k).parameters)).neckRadius (Ho n).horizon ≤
       (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx (Ho n).horizon)).radius :=
   DifferentialGeometry.RicciFlow.LongTime.neckRadius_diagonal_le_band S
     (((Ho n).toHistory.time_nonneg _).trans (Ho n).time_le_horizon)
 
 end Instances
 
-theorem exists_lateDelta (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
+theorem exists_lateDelta (q : Surgery.Topology.CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
     {Cb : ℕ → ℝ} (hCb : ∀ n, 0 < Cb n) (n : ℕ) :
     ∃ T : ℝ, ∀ t : ℝ, T ≤ t →
       q.recenterConstant * q.delta t ≤ 1 / 2 ∧ 2 * q.delta t ^ 2 ≤ Cb n := by
@@ -315,11 +315,11 @@ theorem exists_lateDelta (q : CutoffParameters) (hδq : Tendsto q.delta atTop (�
     nlinarith
   · nlinarith
 
-def lateDeltaThr (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
+def lateDeltaThr (q : Surgery.Topology.CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
     {Cb : ℕ → ℝ} (hCb : ∀ n, 0 < Cb n) (n : ℕ) : ℝ :=
   Classical.choose (exists_lateDelta q hδq hCb n)
 
-theorem lateDelta_of_thr (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
+theorem lateDelta_of_thr (q : Surgery.Topology.CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
     {Cb : ℕ → ℝ} (hCb : ∀ n, 0 < Cb n) {n : ℕ} {t : ℝ} (ht : lateDeltaThr q hδq hCb n ≤ t) :
     q.recenterConstant * q.delta t ≤ 1 / 2 ∧ 2 * q.delta t ^ 2 ≤ Cb n :=
   Classical.choose_spec (exists_lateDelta q hδq hCb n) t ht
@@ -346,24 +346,24 @@ private theorem sub_sq_div_le_sub_div {σ L R : ℝ} (hL : 1 ≤ L) (hR : 0 < R)
   have h : L / R ≤ L ^ 2 / R := div_le_div_of_nonneg_right (by nlinarith) hR.le
   linarith
 
-theorem hbirth_horizon_of_supply {pBase : CutoffParameters}
-    {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
-    {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem hbirth_horizon_of_supply {pBase : Surgery.Topology.CutoffParameters}
+    {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase Cc P g)
+    {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ}
+      Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ}
     (hsup : CapBirthSupply Ho thr p (fun n => (S.state ⌈(Ho n).horizon⌉₊).radius) Cb)
     (hJ7b : ∀ n i hi b, max (0 : ℝ) 1 ≤ Cb n * ((recordsK n i hi).static b).neck.scale) :
     ∀ n i hi b, max (DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon) 1 ≤
       Cb n * ((recordsK n i hi).static b).neck.scale :=
   hbirth_of_records (capBirthBudget_horizon_of_supply S hsup) hJ7b
 
-theorem hbirth_band_of_supply {pBase : CutoffParameters}
-    {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase Cc P g)
-    {Ho : ℕ → RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem hbirth_band_of_supply {pBase : Surgery.Topology.CutoffParameters}
+    {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase Cc P g)
+    {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {thr : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (Ho n).eventCount), thr n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ} {θ : ℝ}
+      Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)} {Cb : ℕ → ℝ} {θ : ℝ}
     (hpc : ∀ n, SurgeryParamCompat (p n) θ)
     (hlink : ∀ n, (p n).neckRadius (Ho n).horizon ≤
       (S.state (DifferentialGeometry.RicciFlow.LongTime.bandIdx (Ho n).horizon)).radius)
@@ -379,4 +379,4 @@ theorem hbirth_band_of_supply {pBase : CutoffParameters}
     (capBirthBudget_band_of_supply S
       (capBirthSupply_band_of_paramCompat S hpc hlink hwin hlate)) hJ7b
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

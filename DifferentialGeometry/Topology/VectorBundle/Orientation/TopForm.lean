@@ -6,12 +6,12 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Orientation
 
 public section
 
-open Set Bundle Module DifferentialGeometry.ContinuousAlternatingMap
+open Set Bundle Module DifferentialGeometry.Analysis.Multilinear.Alternating
 open scoped Manifold ContDiff Topology
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 variable {m : ℕ} {EB HB B F : Type*}
   [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
@@ -66,4 +66,4 @@ theorem exists_continuous_topForm_of_isCompatibleOrientation
     (fun x => positiveForms (o x)) (fun x => convex_positiveForms (o x)) hlocal
   exact ⟨η, η.contMDiff.continuous, hη⟩
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

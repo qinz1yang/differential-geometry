@@ -13,9 +13,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -131,7 +131,7 @@ theorem sphFoldBlend_lt_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z 
   have hsum := sphCanon_add_two_nonneg hs hz
   obtain ⟨s1, s2⟩ := sector_three_sph hs hz
   have hw : 0 < -(exp (-((σ.θ₃ : ℂ) * I)) * z).im := by
-    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im]
+    rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape.wallSide_one_eq_neg_im]
     rcases (((mem_triangle_iff_sph hs).1 hz).2.1).lt_or_eq with h | h
     · exact h
     · exfalso
@@ -268,6 +268,6 @@ theorem wall_mem_sphGoodSet (i : Fin 3) {z : ℂ} (hz : z ∈ σ.triangle) (h0 :
 
 end Spherical
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

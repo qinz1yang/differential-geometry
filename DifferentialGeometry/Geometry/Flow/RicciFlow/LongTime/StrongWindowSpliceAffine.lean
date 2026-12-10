@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Neck.CylinderAffine
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,25 +14,23 @@ open Set Filter
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry
 
 section AffineInto
 
-variable {ε δ u lam : ℝ} {hlam : lam ≠ 0} {W : TopologicalSpace.Opens (neckBuffer δ)}
-  {hW : ∀ z : spatialNeckBuffer ε, ∃ h : cylinderAxialAffine u lam hlam z.val ∈ neckBuffer δ,
-    (⟨cylinderAxialAffine u lam hlam z.val, h⟩ : neckBuffer δ) ∈ W}
+variable {ε δ u lam : ℝ} {hlam : lam ≠ 0} {W : TopologicalSpace.Opens (Neck.StaticCap.neckBuffer δ)}
+  {hW : ∀ z : Neck.SpatialNeck.spatialNeckBuffer ε, ∃ h : cylinderAxialAffine u lam hlam z.val ∈ Neck.StaticCap.neckBuffer δ,
+    (⟨cylinderAxialAffine u lam hlam z.val, h⟩ : Neck.StaticCap.neckBuffer δ) ∈ W}
 
 theorem localPull_affine_cylFam {κ v : ℝ} (hκ : 0 < κ) (hv : v < 1)
     (hσ : 1 - κ * (1 - v) < 1) (hc : 0 < κ * lam ^ 2) :
     localPullMetric (scaleMetric κ hκ
-        (((cylFam v).restrictOpen (neckBuffer δ)).restrictOpen W))
+        (((cylFam v).restrictOpen (Neck.StaticCap.neckBuffer δ)).restrictOpen W))
         (cylinderAxialAffineInto ε δ u lam hlam W hW) cylinderAxialAffineInto_isLocalDiffeomorph =
-      (cyl2 (1 - κ * (1 - v)) (κ * lam ^ 2)).restrictOpen (spatialNeckBuffer ε) := by
+      (cyl2 (1 - κ * (1 - v)) (κ * lam ^ 2)).restrictOpen (Neck.SpatialNeck.spatialNeckBuffer ε) := by
   have hline (t p q : ℝ) : DifferentialGeometry.Geometry.Metric.lineMetric.inner t p q = p * q := by
     exact mul_comm q p
   have hs : sphereScale v = 2 * (1 - v) := ite_eq_left hv
@@ -58,4 +55,4 @@ theorem localPull_affine_cylFam {κ v : ℝ} (hκ : 0 < κ) (hv : v < 1)
 
 end AffineInto
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

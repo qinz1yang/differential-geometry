@@ -24,21 +24,13 @@ noncomputable section
 
 open Bundle Function Manifold Set Metric
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
-open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
-open DifferentialGeometry.Geometry.Collapse.EdgeCapGeodesic
-open DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
-open DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapRadial
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
 open DifferentialGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 open scoped Manifold ContDiff Topology InnerProductSpace
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -51,11 +43,11 @@ local instance :
   Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
 
 section
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
 attribute [local instance] capSurfaceSigma capSurfaceMetricSpace capSurfaceEDist
   capSurfaceDist capSurfaceUniform capSurfaceEMetric capSurfacePseudo
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapRankOne
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 noncomputable def physicalProductIsometry : E3 ≃ᵢ WithLp 2 (ℝ × E2) where
   toEquiv := capProductCoordinates.symm.toEquiv.trans (WithLp.equiv 2 _).symm
   isometry_toFun := by
@@ -87,7 +79,7 @@ theorem oneSplittingEquiv_base (p : E3) : oneSplittingEquiv p p =
   rw [capThreeCoord, sub_self, map_zero]
 
 theorem one_splitting (p : E3) (β : ℝ) (hβ : 0 < β) (hβone : β < 1) :
-    HasEuclideanSplitting.{0, 0} p 1 β := by
+    SplittingRank.HasEuclideanSplitting.{0, 0} p 1 β := by
   exact ⟨E2, capSurfaceMetricSpace, (capProductCoordinates.symm p).2,
     ⟨(oneSplittingEquiv p).toKleinerLottApprox (oneSplittingEquiv_base p) hβ hβone⟩⟩
 
@@ -95,23 +87,22 @@ theorem oneSplittingEquiv_fst (p x : E3) : (oneSplittingEquiv p x).fst =
     realFinOneIso (capThreeCoord x - capThreeCoord p) := rfl
 
 theorem one_splitting_native (p : E3) (β : ℝ) (hβ : 0 < β) (hβone : β < 1) :
-    @HasEuclideanSplitting.{0, 0} E3
+    @SplittingRank.HasEuclideanSplitting.{0, 0} E3
       (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) p 1 β := by
   have hm : capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num) =
       capExampleMetricSpace := by simp
   rw [hm]
   exact one_splitting p β hβ hβone
 
-theorem realCollarPoint_one_splitting : @HasEuclideanSplitting.{0, 0} E3
+theorem realCollarPoint_one_splitting : @SplittingRank.HasEuclideanSplitting.{0, 0} E3
     (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) realCollarPoint 1 (1 / 100) :=
   one_splitting_native realCollarPoint (1 / 100) (by norm_num) (by norm_num)
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapRankOne
+end DifferentialGeometry.Geometry.Collapse.Inhabitants
 end
 
-open DifferentialGeometry.Geometry.Collapse.EdgeCapRankOne
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapCollarInhabitant
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 local instance capE2ChartedSpace : ChartedSpace E2 E2 := chartedSpaceSelf E2
 
@@ -127,14 +118,14 @@ theorem capChartCenter_axis : capChartCenter ∈ capThreeAxis := by
 section ChartSplit
 
 local instance capChartSurfaceMetric : MetricSpace E2 :=
-  EdgeCapSplitting.capSurfaceMetricSpace
-local instance capChartSurfaceEDist : EDist E2 := EdgeCapSplitting.capSurfaceEDist
-local instance capChartSurfaceDist : Dist E2 := EdgeCapSplitting.capSurfaceDist
-local instance capChartSurfaceUniform : UniformSpace E2 := EdgeCapSplitting.capSurfaceUniform
+  Inhabitants.capSurfaceMetricSpace
+local instance capChartSurfaceEDist : EDist E2 := Inhabitants.capSurfaceEDist
+local instance capChartSurfaceDist : Dist E2 := Inhabitants.capSurfaceDist
+local instance capChartSurfaceUniform : UniformSpace E2 := Inhabitants.capSurfaceUniform
 local instance capChartSurfaceEMetric : PseudoEMetricSpace E2 :=
-  EdgeCapSplitting.capSurfaceEMetric
+  Inhabitants.capSurfaceEMetric
 local instance capChartSurfacePseudo : PseudoMetricSpace E2 :=
-  EdgeCapSplitting.capSurfacePseudo
+  Inhabitants.capSurfacePseudo
 
 noncomputable def capChartSplitIsometry : E3 ≃ᵢ WithLp 2 (ℝ × E2) :=
   physicalProductIsometry.trans
@@ -183,7 +174,7 @@ theorem capChartCoord_lipschitz :
 noncomputable def capChartPlaneApprox {x : E3}
     (hxcenter : x ∈ ball capChartCenter (100 * capExampleDelta))
     (hxF : capExampleDelta / 10 ≤ capExampleF x) :
-    KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
+    KleinerLottApproximation.KleinerLottApprox x (0 : WithLp 2 (ℝ × ℝ)) (1 / 100) := by
   let f : E3 → WithLp 2 (ℝ × ℝ) :=
     planeComparisonMap physicalPlane capChartCenter x capExampleDelta 1
   have hR : 100 ≤ axisRadius x := by
@@ -205,14 +196,14 @@ noncomputable def capChartPlaneApprox {x : E3}
     have hmargy := collar_ball_margin x y hxF hywide
     have hmargz := collar_ball_margin x z hxF hzw
     have he := capExampleEpsilon_pos
-    have ht := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
+    have ht := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     have hprod : 0 ≤ capExampleEpsilon *
-        (DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 9) := by positivity
+        (DifferentialGeometry.Geometry.Neck.transitionEnd + 9) := by positivity
     have hzy : (capProductCoordinates.symm y).2 ≠ 0 :=
       axisRadius_ne_zero (by nlinarith [hmargy, hprod])
     have hzz : (capProductCoordinates.symm z).2 ≠ 0 :=
       axisRadius_ne_zero (by nlinarith [hmargz, hprod])
-    have hend : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ≤
+    have hend : DifferentialGeometry.Geometry.Neck.transitionEnd ≤
         capExampleEpsilon⁻¹ * axisRadius z := by
       apply (le_inv_mul_iff₀ capExampleEpsilon_pos).mpr
       nlinarith [hmargz, hprod, mul_pos he ht]
@@ -252,22 +243,22 @@ noncomputable def capChartPlaneApprox {x : E3}
 abbrev CapChartY := ULift E2
 
 noncomputable instance capChartYMetric : MetricSpace CapChartY := by
-  letI : MetricSpace E2 := EdgeCapSplitting.capSurfaceMetricSpace
-  letI : PseudoEMetricSpace E2 := EdgeCapSplitting.capSurfaceEMetric
-  letI : PseudoMetricSpace E2 := EdgeCapSplitting.capSurfacePseudo
+  letI : MetricSpace E2 := Inhabitants.capSurfaceMetricSpace
+  letI : PseudoEMetricSpace E2 := Inhabitants.capSurfaceEMetric
+  letI : PseudoMetricSpace E2 := Inhabitants.capSurfacePseudo
   infer_instance
 
 section LiftedChartSplit
 
 local instance capLiftSourceMetric : MetricSpace E2 :=
-  EdgeCapSplitting.capSurfaceMetricSpace
-local instance capLiftSourceEDist : EDist E2 := EdgeCapSplitting.capSurfaceEDist
-local instance capLiftSourceDist : Dist E2 := EdgeCapSplitting.capSurfaceDist
-local instance capLiftSourceUniform : UniformSpace E2 := EdgeCapSplitting.capSurfaceUniform
+  Inhabitants.capSurfaceMetricSpace
+local instance capLiftSourceEDist : EDist E2 := Inhabitants.capSurfaceEDist
+local instance capLiftSourceDist : Dist E2 := Inhabitants.capSurfaceDist
+local instance capLiftSourceUniform : UniformSpace E2 := Inhabitants.capSurfaceUniform
 local instance capLiftSourceEMetric : PseudoEMetricSpace E2 :=
-  EdgeCapSplitting.capSurfaceEMetric
+  Inhabitants.capSurfaceEMetric
 local instance capLiftSourcePseudo : PseudoMetricSpace E2 :=
-  EdgeCapSplitting.capSurfacePseudo
+  Inhabitants.capSurfacePseudo
 local instance capLiftTargetMetric : MetricSpace CapChartY := capChartYMetric
 
 noncomputable def capChartLiftIsometry : E2 ≃ᵢ CapChartY where
@@ -320,7 +311,7 @@ theorem capChartB_lt_one : capChartB < 1 := by
   nlinarith [capExampleDelta_large]
 
 noncomputable def capChartSplitApprox :
-    KleinerLottApprox capChartCenter
+    KleinerLottApproximation.KleinerLottApprox capChartCenter
       (WithLp.toLp 2 ((0 : ℝ), ULift.up (capProductCoordinates.symm capChartCenter).2))
       capChartB :=
   capChartLiftSplitIsometry.toKleinerLottApprox capChartLiftSplitIsometry_center
@@ -444,7 +435,7 @@ theorem fixedAngleRay_eq_planeRay (θ : AddCircle (1 : ℝ)) (z : E2) :
       ((rayParameters z).1,
         (rayParameters z).2 • (capExampleEpsilon⁻¹ • (capAngle θ).val)) =
     planeRay θ (rayParameters z)
-  rw [planeRay, EdgeCapRadial.capRayPoint]
+  rw [planeRay, Inhabitants.capRayPoint]
   exact congrArg capProductCoordinates (Prod.ext rfl (hsmul _))
 
 theorem fixedAngleRay_contMDiff (θ : AddCircle (1 : ℝ)) :
@@ -803,17 +794,17 @@ theorem capExampleEdgeChart_coord_eq :
     capExampleEdgeChart.coord = capThreeCoord := rfl
 
 theorem capExampleEdgeChart_coord_on_slab :
-    (fun y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab =>
+    (fun y : DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceSlab =>
       capExampleEdgeChart.coord (y : E3)) =
-        DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceCoord := by
+        DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceCoord := by
   funext y
   rfl
 
 theorem capExampleEdgeChart_boundary_on_slab :
-    (fun y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab =>
+    (fun y : DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceSlab =>
       4 * capExampleDelta -
         edgeRowHeight capExampleDelta capExampleF (fun _ => 1) (y : E3)) =
-      DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary := by
+      DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary := by
   funext y
   rfl
 
@@ -912,9 +903,9 @@ theorem capChart_cutoff_tsupport_subset :
   exact mem_closedBall.mpr (capChart_cutoff_nonzero_bound hζ).le
 
 theorem capSlabChart_eq_sourceProductChart :
-    DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeChart =
+    DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceNativeChart =
       DifferentialGeometry.Manifold.chartedSpaceTransHomeomorph
-        (M := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab)
+        (M := DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceSlab)
       Topology.Manifold.euclideanThreeProdHomeomorph := rfl
 
 noncomputable def capProductMetricG :
@@ -930,17 +921,17 @@ noncomputable def capProductMetricG :
   exact capExampleMetric.contMDiff.of_le (by norm_num)
 
 local instance capProductSurfaceMetricSpace : MetricSpace E2 :=
-  EdgeCapSplitting.capSurfaceMetricSpace
+  Inhabitants.capSurfaceMetricSpace
 local instance capProductSurfaceSigma : SigmaCompactSpace E2 := by infer_instance
 local instance capProductSurfaceEDist : EDist E2 :=
-  EdgeCapSplitting.capSurfaceEDist
-local instance capProductSurfaceDist : Dist E2 := EdgeCapSplitting.capSurfaceDist
+  Inhabitants.capSurfaceEDist
+local instance capProductSurfaceDist : Dist E2 := Inhabitants.capSurfaceDist
 local instance capProductSurfaceUniform : UniformSpace E2 :=
-  EdgeCapSplitting.capSurfaceUniform
+  Inhabitants.capSurfaceUniform
 local instance capProductSurfaceEMetric : PseudoEMetricSpace E2 :=
-  EdgeCapSplitting.capSurfaceEMetric
+  Inhabitants.capSurfaceEMetric
 local instance capProductSurfacePseudo : PseudoMetricSpace E2 :=
-  EdgeCapSplitting.capSurfacePseudo
+  Inhabitants.capSurfacePseudo
 local instance capProductSurfaceBundle :
     RiemannianBundle (TangentSpace (𝓡 2) : E2 → Type _) :=
   ⟨(scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).toRiemannianMetric⟩
@@ -975,7 +966,7 @@ noncomputable def capProductTheta :
 
 noncomputable def capProductEmbedding :
     PartialDiffeomorph (𝓘(ℝ, E3)) (𝓘(ℝ, E3)) E3 E3 5 :=
-  DifferentialGeometry.PartialDiffeomorph.ofLE
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE
     (Diffeomorph.refl (𝓘(ℝ, E3)) E3 ∞).toPartialDiffeomorph
     (m := 5) (n := ∞) (by norm_num)
 
@@ -1012,7 +1003,7 @@ noncomputable def capExampleEdgeProductModel :
     κ := capProductMetricKappa
     enormS := ?_
     sectional_nonnegS := ?_
-    orientationS := Classical.choice EdgeCapSurface.surfaceOrientation
+    orientationS := Classical.choice Inhabitants.surfaceOrientation
     Θ := capProductTheta
     dist_Θ := ?_
     product_metric := ?_
@@ -1028,7 +1019,7 @@ noncomputable def capExampleEdgeProductModel :
   · intro x v w
     change 0 ≤ capExampleMetric.sectionalCurvature x v w
     rw [Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth,
-      DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
+      DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div]
     apply div_nonneg
     · have hsec := capExample_sectional x
       have hnum := hsec v w
@@ -1036,14 +1027,14 @@ noncomputable def capExampleEdgeProductModel :
     · have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
         capExampleMetric x v w
       exact sub_nonneg.mpr hcs
-  · exact EdgeCapSplitting.capSurfaceMetricNorm
+  · exact Inhabitants.capSurfaceMetricNorm
   · intro x v w
     change 0 ≤ (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).sectionalCurvature
       x v w
     rw [Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth,
-      DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
+      DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div]
     apply div_nonneg
-    · exact EdgeCapProduct.scaledCapRm capExampleEpsilon capExampleEpsilon_pos x v w
+    · exact Inhabitants.scaledCapRm capExampleEpsilon capExampleEpsilon_pos x v w
     · have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
         (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos) x v w
       exact sub_nonneg.mpr hcs
@@ -1065,9 +1056,9 @@ noncomputable def capExampleEdgeProductModel :
       change |capThreeCoord y| < 5 * capExampleDelta
       have hc' : |capThreeCoord y| ≤ 4 * capExampleDelta := by
         simpa [capExampleEdgeChart] using hc
-      linarith [EdgeCapSlab.delta_pos]
+      linarith [Inhabitants.delta_pos]
     have hF : capExampleF y ≤ 4 * capExampleDelta := by
-      have h := (edgeRowHeight_le_iff EdgeCapSlab.delta_pos).mp hH
+      have h := (edgeRowHeight_le_iff Inhabitants.delta_pos).mp hH
       simpa using h
     have hdist : Metric.infDist y capThreeAxis ≤
         capExampleF y + 9 * capExampleEpsilon := by
@@ -1084,7 +1075,7 @@ noncomputable def capExampleEdgeProductModel :
         _ ≤ 4 * capExampleDelta + 9 * capExampleEpsilon := by
           exact add_le_add hF le_rfl
         _ < 5 * capExampleDelta := by
-          linarith [capExampleDelta_height_error, EdgeCapSlab.delta_pos]
+          linarith [capExampleDelta_height_error, Inhabitants.delta_pos]
     refine ⟨p, hcoord, hsurface, ?_, ?_⟩
     · exact by
         change capProductTheta p ∈ (Set.univ : Set E3)
@@ -1106,10 +1097,10 @@ noncomputable def capExampleEdgeDiskChart :
       capThreeAxis (fun _ => 1) capExampleF := by
   refine {
     toEdgeChart := capExampleEdgeChart
-    slabOpen := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab
+    slabOpen := DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceSlab
     slabOpen_subset := by
       simpa [capExampleEdgeChart, capChartCenter] using
-        DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab_subset_ball
+        DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceSlab_subset_ball
     slab_subset := ?_
     contMDiff_coord_slab := ?_
     contMDiff_height_slab := ?_
@@ -1123,77 +1114,77 @@ noncomputable def capExampleEdgeDiskChart :
   · intro y hy hcoordbound hheight
     have hcoord' : |capThreeCoord y| ≤ 4 * capExampleDelta := by
       simpa [capExampleEdgeChart] using hcoordbound
-    exact DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.whole_closed_slab_subset
+    exact DifferentialGeometry.Geometry.Collapse.Inhabitants.whole_closed_slab_subset
       hcoord' hheight
-  · let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeChart
-    let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeManifold
+  · let _ := DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceNativeChart
+    let _ := DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceNativeManifold
     change ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ)
-      ∞ DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceCoord
-    exact DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceCoord_smooth
-  · let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeChart
-    let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeManifold
+      ∞ DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceCoord
+    exact DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceCoord_smooth
+  · let _ := DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceNativeChart
+    let _ := DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceNativeManifold
     change ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ)
-      ∞ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary
-    exact DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary_smooth
+      ∞ DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary
+    exact DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary_smooth
   · intro y hcoord0 hheight
-    let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeChart
-    let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeManifold
+    let _ := DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceNativeChart
+    let _ := DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceNativeManifold
     change Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ)
-      DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceCoord y)
-    exact DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceCoord_regular y
+      DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceCoord y)
+    exact DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceCoord_regular y
   · intro y hcoord0 hboundary
-    let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeChart
-    let _ := DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceNativeManifold
+    let _ := DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceNativeChart
+    let _ := DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceNativeManifold
     have hpacket :
-        DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary y = 0 := by
-      simpa [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary] using hboundary
+        DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary y = 0 := by
+      simpa [DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary] using hboundary
     change Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-      (fun q => (DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceCoord q,
-        DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary q)) y)
-    exact DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary_regular y hpacket
+      (fun q => (DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceCoord q,
+        DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary q)) y)
+    exact DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary_regular y hpacket
   · classical
     exact Classical.choice
-      DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.actualFibre_disk
-  · have hBound (y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab) :
-        0 ≤ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary y ↔
+      DifferentialGeometry.Geometry.Collapse.Inhabitants.actualFibre_disk
+  · have hBound (y : DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceSlab) :
+        0 ≤ DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary y ↔
           edgeRowHeight capExampleDelta capExampleF (fun _ => 1) y ≤
             4 * capExampleDelta := by
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary]
+      dsimp [DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary]
       constructor <;> intro h <;> linarith
-    have hLevel (y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab) :
-        DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary y = 0 ↔
+    have hLevel (y : DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceSlab) :
+        DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary y = 0 ↔
           edgeRowHeight capExampleDelta capExampleF (fun _ => 1) y =
             4 * capExampleDelta := by
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary]
+      dsimp [DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary]
       constructor <;> intro h <;> linarith
     constructor
     · intro y hy
       have hp :
-          DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary
-              (y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab) = 0 :=
-        (DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.actualFibre_boundary
+          DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary
+              (y : DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceSlab) = 0 :=
+        (DifferentialGeometry.Geometry.Collapse.Inhabitants.actualFibre_boundary
           (x := y)).mp hy
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary] at hp
+      dsimp [DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary] at hp
       linarith
     · intro y hy
-      apply DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.actualFibre_boundary.mpr
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary]
+      apply DifferentialGeometry.Geometry.Collapse.Inhabitants.actualFibre_boundary.mpr
+      dsimp [DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary]
       linarith
   · intro a b ha h0 hb
-    have hBound (y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab) :
-        0 ≤ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary y ↔
+    have hBound (y : DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceSlab) :
+        0 ≤ DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary y ↔
           edgeRowHeight capExampleDelta capExampleF (fun _ => 1) y ≤
             4 * capExampleDelta := by
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary]
+      dsimp [DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary]
       constructor <;> intro h <;> linarith
-    have hLower (y : DifferentialGeometry.Geometry.Collapse.EdgeCapSlab.sourceSlab)
+    have hLower (y : DifferentialGeometry.Geometry.Collapse.Inhabitants.sourceSlab)
         (r' : ℝ) :
-        -r' ≤ DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary y ↔
+        -r' ≤ DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary y ↔
           edgeRowHeight capExampleDelta capExampleF (fun _ => 1) y ≤
             4 * capExampleDelta + r' := by
-      dsimp [DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.capBoundary]
+      dsimp [DifferentialGeometry.Geometry.Collapse.Inhabitants.capBoundary]
       constructor <;> intro h <;> linarith
-    exact DifferentialGeometry.Geometry.Collapse.EdgeCapTrivial.exists_flow_trivialization a b ha h0 hb
+    exact DifferentialGeometry.Geometry.Collapse.Inhabitants.exists_flow_trivialization a b ha h0 hb
   · have hcut :
         (Subtype.val : ball capExampleEdgeChart.center
             (100 * capExampleDelta) → E3).extend
@@ -1208,4 +1199,4 @@ noncomputable def capExampleEdgeDiskChart :
     rw [hcut, capExampleEdgeChart_center_eq]
     exact capChart_cutoff_tsupport_subset
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapCollarInhabitant
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

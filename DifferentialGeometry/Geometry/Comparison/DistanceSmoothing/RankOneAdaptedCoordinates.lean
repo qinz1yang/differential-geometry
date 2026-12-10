@@ -13,14 +13,14 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH u v
 
@@ -74,7 +74,7 @@ theorem exists_product_anchor_direction_parameters {R τ : ℝ} (hR : 2 < R) (h�
     exact ⟨hp, h1, ht, he, ha⟩
   obtain ⟨ε, hε, hεone, hετ, herror, hangle⟩ := hsmall.exists
   obtain ⟨s, hs, ν₀, hν₀, hparameters⟩ :=
-    exists_uniform_product_anchor_parameters (by linarith : 1 ≤ R) hε
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_uniform_product_anchor_parameters (by linarith : 1 ≤ R) hε
   refine ⟨s, hs, ν₀, hν₀, ?_⟩
   intro ν hν hνsmall
   obtain ⟨hbuffer, hmetric⟩ := hparameters ν hν hνsmall
@@ -111,17 +111,17 @@ theorem exists_product_anchor_direction_parameters {R τ : ℝ} (hR : 2 < R) (h�
     constructor
     · intro heq
       rw [heq, dist_self] at hop
-      simp only [hyperbolicComparisonCosine, mul_zero, Real.sinh_zero, zero_mul, div_zero] at hop
+      simp only [Toponogov.hyperbolicComparisonCosine, mul_zero, Real.sinh_zero, zero_mul, div_zero] at hop
       linarith
     · intro heq
       rw [heq, dist_self] at hop
-      simp only [hyperbolicComparisonCosine, mul_zero, Real.sinh_zero, div_zero] at hop
+      simp only [Toponogov.hyperbolicComparisonCosine, mul_zero, Real.sinh_zero, div_zero] at hop
       linarith
   refine ⟨hradPlus, hradMinus, (fun x hx => (hvalue x hx).trans hετ), ?_, ?_⟩
   · refine ⟨Real.pi * Real.sqrt (2 * ε), by positivity, hangle, ?_⟩
     intro x hx U U' hU hU' hUA hUA'
     have hxR : x ∈ Metric.ball q R := _root_.Metric.ball_subset_ball hR.le hx
-    exact arccos_inner_le_of_minimizing_opposite_comparison_cosine
+    exact Toponogov.arccos_inner_le_of_minimizing_opposite_comparison_cosine
       g hEnorm q x aPlus aMinus hν (hxS x hxR) hAS hBS (hne x hxR).1 (hne x hxR).2
       hsecS (hopposite x hxR).le U U' hU hU' hUA hUA'
   · intro x hx z hz hxz U W hU hW hUA hWz
@@ -130,12 +130,12 @@ theorem exists_product_anchor_direction_parameters {R τ : ℝ} (hR : 2 < R) (h�
     obtain ⟨hp, hm⟩ := htested x hxR z hz hxz.le
     rw [dist_comm z aPlus] at hp
     rw [dist_comm z aMinus] at hm
-    exact (abs_inner_sub_le_of_minimizing_comparison_cosines
+    exact (Toponogov.abs_inner_sub_le_of_minimizing_comparison_cosines
       g hEnorm q x aPlus aMinus z hν (hxS x hxR) hAS hBS (hxS z hz)
       (hne x hxR).1 (hne x hxR).2 hzx hsecS (hopposite x hxR).le hp.le (by simpa only [neg_div] using hm.le)
       U W hU hW hUA hWz).trans_lt herror
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 end
 end
 
@@ -145,12 +145,11 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -160,8 +159,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -197,7 +196,7 @@ private theorem smoothed_anchor_coordinate
         intrinsicGeodesic g hEnorm x w (dist x z) = z →
         |mvfderiv (I := I) φ x w -
           ((α.toFun z).fst - (α.toFun x).fst) / dist x z| < ε + τ := by
-  let : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
+  let : ProperSpace M := ⟨Exponential.soul_isCompact_closedBall (I := I) g hEnorm⟩
   obtain ⟨θ, hθ, hθτ, hangle⟩ := hangle
   have hdir : ∀ x ∈ Metric.ball q 2,
       ∀ u ∈ minimizingDirectionsTo g hEnorm {a} x,
@@ -248,7 +247,7 @@ private theorem smoothed_anchor_coordinate
     have hxY : 0 < Metric.infDist x ({a} : Set M) := by
       exact (isClosed_singleton.notMem_iff_infDist_pos (singleton_nonempty a)).mp
         (hUY hx2)
-    obtain ⟨u, hu, hFu⟩ := DifferentialGeometry.Geometry.Collapse.exists_minimizingDirection_smoothing_derivative_bound
+    obtain ⟨u, hu, hFu⟩ := DifferentialGeometry.Geometry.Comparison.exists_minimizingDirection_smoothing_derivative_bound
       g hEnorm hε.le isClosed_singleton (singleton_nonempty a) hxY
       (hFx.mdifferentiableAt (by simp)) hdiff
     have hφder : mvfderiv (I := I) φ x w = -mvfderiv (I := I) F x w := by

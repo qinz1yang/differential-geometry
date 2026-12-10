@@ -179,14 +179,14 @@ private theorem finiteBandEulerAux (K : Type) [Field K]
   obtain ⟨hfinlo, heulerlo⟩ := ih (s.erase p) (Finset.erase_ssubset hp) haε.le hclo hulo hslo
     ha hreglo (fun x hx => hnd x (Finset.mem_of_mem_erase hx))
     (hinj.mono (Finset.coe_subset.mpr (Finset.erase_subset _ _))) hfin
-  have hfinadj := DifferentialGeometry.Cell.finiteHomologyType_cellAdjunction d φ K hfinlo
+  have hfinadj := DifferentialGeometry.Topology.Attachment.finiteHomologyType_cellAdjunction d φ K hfinlo
   have hfinmid := (DifferentialGeometry.Homology.finiteHomologyType_iff_of_homotopyEquiv K
     (X := TopCat.of (SublevelSpace f (f p + ε)))
     (Y := TopCat.of (CellAdjunctionSpace d φ)) hφ.toHomotopyEquiv).mpr hfinadj
   have heulermid : DifferentialGeometry.Homology.eulerChar K (TopCat.of (SublevelSpace f (f p + ε))) =
       DifferentialGeometry.Homology.eulerChar K (TopCat.of (SublevelSpace f (f p - ε))) + (-1 : ℤ)^d :=
     (DifferentialGeometry.Homology.eulerChar_eq_of_homotopyEquiv K hφ.toHomotopyEquiv).trans
-      (DifferentialGeometry.Cell.eulerChar_cellAdjunction d φ K hfinlo)
+      (DifferentialGeometry.Topology.Attachment.eulerChar_cellAdjunction d φ K hfinlo)
   have hcup : IsCompact (f ⁻¹' Icc (f p + ε) b) :=
     hcompact.of_isClosed_subset (isClosed_Icc.preimage hf.continuous)
       (fun _ hx => ⟨by linarith [hx.1], hx.2⟩)

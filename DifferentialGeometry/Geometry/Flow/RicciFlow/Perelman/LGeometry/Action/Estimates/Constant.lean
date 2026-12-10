@@ -8,17 +8,16 @@ public section
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology Interval
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedAction_const_le_of_scalar_le
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (p : M) {v C : ℝ} (hv : 0 ≤ v)
     (htime : ∀ t ∈ Icc 0 v, T - t ^ 2 ∈ D.carrier)
     (hupper : ∀ t ∈ Icc 0 v, S.scalar (T - t ^ 2) p ≤ C) :
@@ -48,7 +47,7 @@ theorem lRegularizedAction_const_le_of_scalar_le
   exact hle
 
 theorem exists_lRegularizedAction_const_lt_at_regular_time
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (s : ℝ) (p : M) (hs : s ∈ D.regular) {μ r : ℝ} (hμ : 0 < μ) (hr : 0 < r)
     (B : ℝ) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ v ∈ Ioo 0 ε,
@@ -102,7 +101,7 @@ end
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -110,10 +109,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem exists_scalar_upper_on_compact_backward_clock
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T bmax : ℝ) (x : M)
     (hclock : ∀ s ∈ Icc 0 bmax, T - s ^ 2 ∈ D.carrier) :
     ∃ C : ℝ, ∀ s ∈ Icc 0 bmax, S.scalar (T - s ^ 2) x ≤ C := by
@@ -127,10 +126,10 @@ private theorem exists_scalar_upper_on_compact_backward_clock
   obtain ⟨C, hC⟩ := isCompact_Icc.bddAbove_image hcont
   exact ⟨C, fun s hs => hC ⟨s, hs, rfl⟩⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedAction_const_lt_compact_barrier
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T B : ℝ) {bmax : ℝ} (hbmax : 0 < bmax)
     (hclock : ∀ s ∈ Icc 0 bmax, T - s ^ 2 ∈ D.carrier)
     (x : M) (K : Set M) (hK : IsCompact K) (hx : x ∈ interior K) :
@@ -184,7 +183,7 @@ theorem exists_lRegularizedAction_const_lt_compact_barrier
     nlinarith
 
 theorem exists_pos_lRegularizedAction_const_lt_linear
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {bmax : ℝ} (hbmax : 0 < bmax)
     (hclock : ∀ s ∈ Icc 0 bmax, T - s ^ 2 ∈ D.carrier)
     (x : M) {c : ℝ} (hc : 0 < c) :

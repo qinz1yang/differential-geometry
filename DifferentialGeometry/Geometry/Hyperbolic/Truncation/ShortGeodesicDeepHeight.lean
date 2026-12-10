@@ -7,7 +7,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.Geometry.Hyperbolic

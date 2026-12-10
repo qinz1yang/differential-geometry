@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Geometry
 open Curvature Operator Connection
 open DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+open DifferentialGeometry.Topology.Covering.UniversalCover
 variable {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners Real (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -40,8 +40,8 @@ theorem gradientRicciSoliton_hasCurvatureSurfaceProductSplitting_of_nonnegative_
     (by simp [DifferentialGeometry.Topology.Morse.MorseModel]) hcone
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.manifold_semilocallySimplyConnectedSpace (I := I)
+  let _ : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
   have hdim : Module.finrank Real (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
@@ -86,7 +86,7 @@ theorem gradientRicciSoliton_hasCurvatureSurfaceProductSplitting_of_nonnegative_
   · change ∀ y : N, 0 < metricScalarAt h y
     intro y
     have hprod := metricScalarAt_prod_flat h y (0 : Real)
-    have hpull := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross
+    have hpull := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross
       (I := (𝓘(Real, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod 𝓘(Real, Real))
       (J := I) (g := liftedMetric (I := I) g) (Phi := F) (x := (y, 0))
     have heqscalar := congrArg
@@ -108,7 +108,7 @@ namespace DifferentialGeometry.Geometry
 
 open Curvature
 open Curvature.DimensionThree
-open Riemannian.Topology.UniversalCover
+open Topology.Covering.UniversalCover
 
 variable {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners Real (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
@@ -130,8 +130,8 @@ private theorem cylinder_cover_of_nonnegative_of_rank_one_morseModel
     g f 1 h.1 h.2.1 hcone hrank
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.manifold_semilocallySimplyConnectedSpace (I := I)
+  let _ : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
   obtain ⟨_, P, -, -, -, hpositive⟩ := hsplit
   let _ : TopologicalSpace P.N := P.topologyN
@@ -146,7 +146,7 @@ private theorem cylinder_cover_of_nonnegative_of_rank_one_morseModel
   let Phi := P.F
   have hdim : Module.finrank Real (DifferentialGeometry.Topology.Morse.MorseModel 2) = 2 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
-  have hpull : Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) Phi =
+  have hpull : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) Phi =
       k.prod (euclideanMetric (E := Real)) := by
     simpa only [k, Phi, flatModelMetric] using P.pullbackMetric_eq_prod g
   have hpos : ∃ x : P.N, 0 < metricScalarAt
@@ -208,8 +208,8 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_nonnegative_of_rank_on
   have hrankk : metricCurvatureOperatorRankAt k x₀ (by
       change Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3
       simp [DifferentialGeometry.Topology.Morse.MorseModel]) = 1 := by
-    change metricCurvatureOperatorRankAt (Diffeomorph.pullbackMetricCross g Phi.symm) x₀ _ = 1
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+    change metricCurvatureOperatorRankAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi.symm) x₀ _ = 1
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
       metricCurvatureOperatorRankAt_localPull g Phi.symm Phi.symm.isLocalDiffeomorph x₀
         (by change Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3
             simp [DifferentialGeometry.Topology.Morse.MorseModel]) hdim]
@@ -223,8 +223,8 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_nonnegative_of_rank_on
       g (Phi.symm x)).mp (hcone (Phi.symm x)) n c
       (fun i => mfderiv J I Phi.symm x (v i)) (fun i => mfderiv J I Phi.symm x (w i))
     change 0 ≤ ∑ i, ∑ j, c i * c j * metricRm04StandardAt
-      (Diffeomorph.pullbackMetricCross g Phi.symm) x (v i) (w i) (w j) (v j)
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric]
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi.symm) x (v i) (w i) (w j) (v j)
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric]
     simp_rw [metricRm04StandardAt_localPullMetric]
     exact hg
   obtain ⟨cover, hcover⟩ := cylinder_cover_of_nonnegative_of_rank_one_morseModel hu hconek hrankk
@@ -302,8 +302,8 @@ theorem exists_roundThreeSphere_solitonModelCovering_of_rank_three_of_nonnegativ
     intro x
     have hrankg := (gradientRicciSoliton_metricCurvatureOperatorRankAt_eq_of_nonnegative g f 1
       h.1 h.2.1 hdim hcone x x₀).trans hrank
-    change metricCurvatureOperatorRankAt (Diffeomorph.pullbackMetricCross g Phi.symm) x _ = 3
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+    change metricCurvatureOperatorRankAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi.symm) x _ = 3
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
       metricCurvatureOperatorRankAt_localPull g Phi.symm Phi.symm.isLocalDiffeomorph x (by change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3; simp) hdim]
     exact hrankg
   have hconek : ∀ x : M, metricAlgebraicCurvatureTensorAt k x ∈
@@ -312,7 +312,7 @@ theorem exists_roundThreeSphere_solitonModelCovering_of_rank_three_of_nonnegativ
     rw [metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff]
     intro n c v w
     change 0 ≤ ∑ i, ∑ j, c i * c j * metricRm04StandardAt
-      (Diffeomorph.pullbackMetricCross g Phi.symm) x (v i) (w i) (w j) (v j)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi.symm) x (v i) (w i) (w j) (v j)
     simp_rw [metricRm04Standard_pullbackCross]
     exact (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       g (Phi.symm x)).mp (hcone (Phi.symm x)) n c

@@ -14,17 +14,16 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl.
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -43,15 +42,15 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] lemma smoothToTensorH1Compl_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :
-    smoothToTensorH1Compl (I := I) (M := M) g r s S =
-      (S : TensorH1Compl g r s) :=
+    H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s S =
+      (S : H1Compl.TensorH1Compl g r s) :=
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 @[simp] lemma smoothCcTensorH1ToTensorL2Lin_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :
-    smoothCcTensorH1ToTensorL2Lin (I := I) (M := M) g r s S =
+    H1Compl.smoothCcTensorH1ToTensorL2Lin (I := I) (M := M) g r s S =
       (S.toCcTensor : TensorL2 r s g) := rfl
 
 omit [CompactSpace M] in
@@ -59,7 +58,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma smoothCcTensorH1ToTensorL2_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :
-    smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s S =
+    H1Compl.smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s S =
       (S.toCcTensor : TensorL2 r s g) := rfl
 
 omit [CompactSpace M] in
@@ -67,29 +66,29 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma TensorH1ComplToTensorL2_smoothToTensorH1Compl
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :
-    TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-        (smoothToTensorH1Compl (I := I) (M := M) g r s S) =
-      smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s S := by
-  unfold TensorH1ComplToTensorL2
+    H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+        (H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s S) =
+      H1Compl.smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s S := by
+  unfold H1Compl.TensorH1ComplToTensorL2
   rw [ContinuousLinearMap.extend_completionToComplL]
-  simpa only [smoothToTensorH1Compl, UniformSpace.Completion.coe_toComplL] using
+  simpa only [H1Compl.smoothToTensorH1Compl, UniformSpace.Completion.coe_toComplL] using
     ContinuousLinearMap.fromCompletion_apply_coe
-      (smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s) S
+      (H1Compl.smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s) S
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem TensorH1ComplToTensorL2_smoothToTensorH1Compl_eq_coe
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :
-    TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-        (smoothToTensorH1Compl (I := I) (M := M) g r s S) =
+    H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+        (H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s S) =
       (S.toCcTensor : TensorL2 r s g) := by
   rw [TensorH1ComplToTensorL2_smoothToTensorH1Compl,
     smoothCcTensorH1ToTensorL2_apply]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 end

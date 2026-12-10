@@ -163,13 +163,13 @@ theorem metricRm04StandardAt_riemannianMetric (x : Hyperboloid E)
     Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_const]
   change riemannianMetric.inner x W
     (Geometry.Curvature.connectionRiemannCurvatureField metricConnection
-      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x Y))
-      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x Z)) x) = _
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x Y))
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x Z)) x) = _
   let e := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x
   have hvec (V : TangentSpace 𝓘(ℝ, E) x) : spaceVectorField (e V) x = V :=
     e.symm_apply_apply V
   have hconst (V : TangentSpace 𝓘(ℝ, E) x) :
-      DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x V) = spaceVectorField (e V) := by
+      DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x V) = spaceVectorField (e V) := by
     have h := tangentConstAt_spaceVectorField x (e V)
     rw [hvec] at h
     exact h
@@ -180,15 +180,15 @@ theorem metricRm04StandardAt_riemannianMetric (x : Hyperboloid E)
 
 theorem sectionalCurvature_eq_neg_one (x : Hyperboloid E)
     (v w : TangentSpace 𝓘(ℝ, E) x) (hvw : LinearIndependent ℝ ![v, w]) :
-    Geometry.Riemannian.sectionalCurvature riemannianMetric x v w = -1 := by
+    DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvature riemannianMetric x v w = -1 := by
   let _ : T2Space (Hyperboloid E) := (spaceHomeomorph (E := E)).symm.t2Space
   have hden : riemannianMetric.inner x v v * riemannianMetric.inner x w w -
       (riemannianMetric.inner x v w) ^ 2 ≠ 0 := by
     apply ne_of_gt
-    simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using
-      Geometry.Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
+    simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def] using
+      DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
         riemannianMetric x v w hvw
-  rw [Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+  rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div,
     metricRm04StandardAt_riemannianMetric, riemannianMetric.symm x w v]
   apply (div_eq_iff hden).2
   ring

@@ -14,7 +14,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 theorem sphere_band_two_disks {ι : Type*} [Finite ι] (h : ι → Disk 2 → SphereTwo)
     (hh : ∀ i, Continuous (h i)) (hinj : ∀ i, Injective (h i))

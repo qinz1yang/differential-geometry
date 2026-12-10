@@ -10,7 +10,7 @@ section
 
 noncomputable section
 open Set Filter Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
 open scoped ContDiff
 
 variable {E G H Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
@@ -27,7 +27,7 @@ theorem eventually_injOn_nhds_of_open_coordinate_convergence
     (F : ∀ n, Q → M n)
     (hF : ∀ n, ContMDiffOn (modelWithCornersSelf ℝ E) I ∞ (F n) V)
     (A : ℕ → E → E)
-    (hA : MapCInfConvergenceOnCompacts (Subtype.val '' (e ⁻¹' (V : Set Q))) A id)
+    (hA : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Subtype.val '' (e ⁻¹' (V : Set Q))) A id)
     (hcoords : ∀ n (z : U), A n z = (c n).symm (F n (e z)))
     (himage : ∀ L : Set E, IsCompact L → L ⊆ Subtype.val '' (e ⁻¹' (V : Set Q)) →
       ∀ᶠ n in atTop, ∀ z : U, (z : E) ∈ L → F n (e z) ∈ (c n).target)
@@ -59,7 +59,7 @@ theorem eventually_injOn_nhds_of_open_coordinate_convergence
       U V.isOpen hesmooth (hF n) (c n) hBU hBV
       (fun y hy => hn ⟨y,hBU hy⟩ (Metric.ball_subset_closedBall hy)) (hcoords n)
     exact hsm.differentiableOn (by simp)
-  have hAB : MapCInfConvergenceOnCompacts B A id :=
+  have hAB : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts B A id :=
     fun K hK hKB p => hA K hK (hKB.trans hBΩ) p
   obtain ⟨S, hS, hinj⟩ := hAB.eventually_injOn_nhds Metric.isOpen_ball hdiff
     (Metric.mem_ball_self (by positivity))
@@ -70,7 +70,7 @@ theorem eventually_injOn_nhds_of_open_coordinate_convergence
   have huv : (u : E) = v := hn hu hv (by rw [hcoords, hcoords, heq])
   exact congrArg e (Subtype.ext huv)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
 
 end
 
@@ -80,7 +80,7 @@ section
 
 noncomputable section
 open Set Filter Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
 open scoped ContDiff
 
 variable {E G H Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E] [CompleteSpace E]
@@ -97,7 +97,7 @@ theorem eventually_isLocalDiffeomorphOn_nhds_of_open_coordinate_convergence
     (F : ∀ n, Q → M n)
     (hF : ∀ n, ContMDiffOn (modelWithCornersSelf ℝ E) I ∞ (F n) V)
     (A : ℕ → E → E)
-    (hA : MapCInfConvergenceOnCompacts (Subtype.val '' (e ⁻¹' (V : Set Q))) A id)
+    (hA : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Subtype.val '' (e ⁻¹' (V : Set Q))) A id)
     (hcoords : ∀ n (z : U), A n z = (c n).symm (F n (e z)))
     (himage : ∀ L : Set E, IsCompact L → L ⊆ Subtype.val '' (e ⁻¹' (V : Set Q)) →
       ∀ᶠ n in atTop, ∀ z : U, (z : E) ∈ L → F n (e z) ∈ (c n).target)
@@ -130,7 +130,7 @@ theorem eventually_isLocalDiffeomorphOn_nhds_of_open_coordinate_convergence
       U V.isOpen helocal.contMDiff (hF n) (c n) hBU hBV
       (fun y hy => hn ⟨y,hBU hy⟩ (Metric.ball_subset_closedBall hy)) (hcoords n)
     exact hsm
-  have hAB : MapCInfConvergenceOnCompacts B A id :=
+  have hAB : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts B A id :=
     fun K hK hKB p => hA K hK (hKB.trans hBΩ) p
   let L' := Metric.closedBall (z : E) (r / 4)
   let B' := Metric.ball (z : E) (r / 4)
@@ -154,7 +154,7 @@ theorem eventually_isLocalDiffeomorphOn_nhds_of_open_coordinate_convergence
       (Filter.Eventually.of_forall (hcoords n))
     exact hn ⟨u, Metric.ball_subset_closedBall hu⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
 
 end
 
@@ -181,7 +181,7 @@ theorem eventually_subset_image_of_chart_convergence
     {K : Set E} (hK : IsCompact K)
     (hKtarget : ∀ i, K ⊆ (e i).target)
     (hKsource : ∀ i, (e i).symm '' K ⊆ U)
-    (hcoord : ∀ i, DifferentialGeometry.CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+    (hcoord : ∀ i, DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       ((e i).target ∩ (e i).symm ⁻¹' U) (A i) id)
     (hsmooth : ∀ i (L : Set E), IsCompact L →
       L ⊆ (e i).target ∩ (e i).symm ⁻¹' U →
@@ -198,7 +198,7 @@ theorem eventually_subset_image_of_chart_convergence
   have hKD : ∀ i, K ⊆ D i :=
     fun i z hz => ⟨hKtarget i hz, hKsource i ⟨z, hz, rfl⟩⟩
   choose L hL hKL hLD hcap using fun i =>
-    DifferentialGeometry.CheegerGromovCompactness.MapCInfConvergenceOnCompacts.exists_compact_eventually_subset_image
+    DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts.exists_compact_eventually_subset_image
       (U := D i) (K := K) (hU := hDopen i) (hconv := hcoord i)
       (hf := hsmooth i) (hK := hK) (hKU := hKD i)
   let Lall : Set Q := ⋃ i, (e i).symm '' L i

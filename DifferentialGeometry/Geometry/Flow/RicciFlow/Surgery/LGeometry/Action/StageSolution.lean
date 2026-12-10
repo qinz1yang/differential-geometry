@@ -10,7 +10,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem exists_stage_incomingSlab_metric
@@ -32,4 +33,4 @@ theorem exists_stage_incomingSlab_metric
       intro t
       simp only [stageMetric, Fin.lastCases_castSucc]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

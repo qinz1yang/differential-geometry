@@ -16,8 +16,8 @@ open scoped ContDiff Manifold
 namespace DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -59,7 +59,7 @@ theorem covDerivAlong_mfderiv_curveAt_leviCivita
           (fun p : ℝ × ℝ ↦ (p.2, η p.1)) :=
       contMDiff_snd.prodMk (hηsm.comp contMDiff_fst)
     simpa only [f, Function.comp_def] using hflow.comp hin
-  have hf : IsSmoothVariation (I := I) f :=
+  have hf : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) f :=
     hf_smooth.of_le
       (WithTop.coe_le_coe.2 (le_top : (8 : ℕ∞) ≤ (⊤ : ℕ∞)))
   have htime (r s : ℝ) :
@@ -116,8 +116,8 @@ theorem covDerivAlong_mfderiv_curveAt_leviCivita
         fun s ↦ mfderiv I I
           (fun y ↦ curveAt (fun z : M ↦ X z) hcomplete y s) (η 0) v :=
     funext hspace
-  have hcommute := commute_ds_dt_intrinsic (I := I) g f hf t
-  rw [htime_fun, covDerivAlong_restrict_eq_leviCivita
+  have hcommute := Comparison.Variation.FirstVariation.commute_ds_dt_intrinsic (I := I) g f hf t
+  rw [htime_fun, Comparison.Variation.Covariant.covDerivAlong_restrict_eq_leviCivita
     (I := I) g (fun r ↦ f r t) (fun y : M ↦ X y) 0 htransverse hXmd] at hcommute
   have hright := hcommute.symm
   rw [hspace_fun, hspace t] at hright

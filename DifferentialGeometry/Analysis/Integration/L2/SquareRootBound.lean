@@ -33,7 +33,7 @@ theorem eLpNorm_two_le_sqrt_mul_of_sq_le_mul
       _ = ENNReal.ofReal (C * ∫ x, q x ∂μ) := by rw [integral_const_mul]
       _ ≤ ENNReal.ofReal (C * N ^ 2) :=
         ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hint hC)
-  have hbound := DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.eLpNorm_two_le_ofReal_sqrt (mul_nonneg hC (sq_nonneg N)) hsq
+  have hbound := DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.eLpNorm_two_le_ofReal_sqrt (mul_nonneg hC (sq_nonneg N)) hsq
   rw [Real.sqrt_mul hC, Real.sqrt_sq hN,
     ENNReal.ofReal_mul (Real.sqrt_nonneg C)] at hbound
   exact hbound

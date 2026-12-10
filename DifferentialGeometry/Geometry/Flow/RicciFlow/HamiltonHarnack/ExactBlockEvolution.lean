@@ -14,10 +14,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,10 +27,10 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N
 private theorem sum_fin_two_fun {A : Type*} [Fintype A]
     {B : Type*} [AddCommMonoid B] (F : (Fin 2 -> A) -> B) :
     (∑ slots : Fin 2 -> A, F slots) = ∑ a, ∑ b, F ![a, b] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 1]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_succ_fun 1]
   apply Finset.sum_congr rfl
   intro a _
-  rw [Tensor0SBundle.sum_fin_one_fun]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_one_fun]
   apply Finset.sum_congr rfl
   intro b _
   congr 1
@@ -43,10 +41,10 @@ private theorem sum_fin_four_fun {A : Type*} [Fintype A]
     {B : Type*} [AddCommMonoid B] (F : (Fin 4 -> A) -> B) :
     (∑ slots : Fin 4 -> A, F slots) =
       ∑ a, ∑ b, ∑ c, ∑ d, F ![a, b, c, d] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 3]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_succ_fun 3]
   apply Finset.sum_congr rfl
   intro a _
-  rw [sum_fin_three_eq_nested_sum]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_three_eq_nested_sum]
   apply Finset.sum_congr rfl
   intro b _
   apply Finset.sum_congr rfl
@@ -70,16 +68,16 @@ private theorem hamiltonBlockRawKProduct_eq_inner0S
           DK (vec5 (basis e) (basis a) (basis b) (basis c) (basis d)))
         (fun e a b => DU (vec3 (basis e) (basis a) (basis b)))
         (fun a b => U (vec2 (basis a) (basis b))) =
-      inner0S (I := I) g x 4 LK (U.product U) -
-        4 * ∑ e : Idx, inner0S (I := I) g x 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4 LK (U.product U) -
+        4 * ∑ e : Idx, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4
           (tensor0SCurry (I := I) (M := N) 4 x DK (basis e))
           ((tensor0SCurry (I := I) (M := N) 2 x DU (basis e)).product U) -
-        2 * ∑ e : Idx, inner0S (I := I) g x 4 K
+        2 * ∑ e : Idx, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4 K
           ((tensor0SCurry (I := I) (M := N) 2 x DU (basis e)).product
             (tensor0SCurry (I := I) (M := N) 2 x DU (basis e))) := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Idx)) :=
-    metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   have hvec4 (a b c d : Idx) :
       (fun i => basis (![a, b, c, d] i)) =
         vec4 (basis a) (basis b) (basis c) (basis d) := by
@@ -108,7 +106,7 @@ private theorem hamiltonBlockRawKProduct_eq_inner0S
           (vec4 (basis a) (basis b) (basis c) (basis d)) =
         DU (vec3 (basis e) (basis a) (basis b)) *
           U (vec2 (basis c) (basis d)) := by
-    rw [Tensor0SSpace.product_apply, tensor0S_curry_apply_cons]
+    rw [Tensor0SSpace.product_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
     congr 1
     · apply congrArg DU
       funext i
@@ -122,15 +120,15 @@ private theorem hamiltonBlockRawKProduct_eq_inner0S
           (vec4 (basis a) (basis b) (basis c) (basis d)) =
         DU (vec3 (basis e) (basis a) (basis b)) *
           DU (vec3 (basis e) (basis c) (basis d)) := by
-    rw [Tensor0SSpace.product_apply, tensor0S_curry_apply_cons,
-      tensor0S_curry_apply_cons]
+    rw [Tensor0SSpace.product_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons,
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
     congr 1 <;> apply congrArg DU <;> funext i <;> fin_cases i <;> rfl
-  rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 4 basis hinv]
-  simp_rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 4 basis hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 4 basis hinv]
+  simp_rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 4 basis hinv]
   rw [sum_fin_four_fun]
   simp_rw [sum_fin_four_fun]
   unfold hamiltonBlockRawKProduct
-  simp only [component0S_apply, tensor0S_curry_apply_cons]
+  simp only [Coordinates.component0S_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
   simp_rw [happly4, happlyCons4]
   simp_rw [hUU, hDUU, hKDU]
   ring_nf
@@ -152,14 +150,14 @@ private theorem hamiltonBlockRawPProduct_eq_inner0S
         (fun a => LW (fun _ => basis a))
         (fun a b => U (vec2 (basis a) (basis b)))
         (fun a => W (fun _ => basis a)) =
-      2 * inner0S (I := I) g x 3 LP (U.product W) +
-        2 * inner0S (I := I) g x 3 P (U.product LW) -
-        4 * ∑ e : Idx, inner0S (I := I) g x 3
+      2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 3 LP (U.product W) +
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 3 P (U.product LW) -
+        4 * ∑ e : Idx, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 3
           (tensor0SCurry (I := I) (M := N) 3 x DP (basis e))
           ((tensor0SCurry (I := I) (M := N) 2 x DU (basis e)).product W) := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Idx)) :=
-    metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   have hvec3 (a b c : Idx) :
       (fun i => basis (![a, b, c] i)) =
         vec3 (basis a) (basis b) (basis c) := by
@@ -206,7 +204,7 @@ private theorem hamiltonBlockRawPProduct_eq_inner0S
       ((tensor0SCurry (I := I) (M := N) 2 x DU (basis e)).product W)
           (vec3 (basis a) (basis b) (basis c)) =
         DU (vec3 (basis e) (basis a) (basis b)) * W (fun _ => basis c) := by
-    rw [Tensor0SSpace.product_apply, tensor0S_curry_apply_cons]
+    rw [Tensor0SSpace.product_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
     congr 1
     · apply congrArg DU
       funext i
@@ -215,13 +213,13 @@ private theorem hamiltonBlockRawPProduct_eq_inner0S
       funext i
       fin_cases i
       rfl
-  rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
-  rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
-  simp_rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
-  rw [sum_fin_three_eq_nested_sum, sum_fin_three_eq_nested_sum]
-  simp_rw [sum_fin_three_eq_nested_sum]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
+  simp_rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_three_eq_nested_sum, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_three_eq_nested_sum]
+  simp_rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_three_eq_nested_sum]
   unfold hamiltonBlockRawPProduct
-  simp only [component0S_apply, tensor0S_curry_apply_cons]
+  simp only [Coordinates.component0S_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
   simp_rw [happly3, happlyCons3]
   simp_rw [hUW, hULW, hDUW]
   ring_nf
@@ -238,11 +236,11 @@ private theorem hamiltonBlockRawMProduct_eq_inner0S
         (fun a b => LM (vec2 (basis a) (basis b)))
         (fun a => LW (fun _ => basis a))
         (fun a => W (fun _ => basis a)) =
-      inner0S (I := I) g x 2 LM (W.product W) +
-        2 * inner0S (I := I) g x 2 M (LW.product W) := by
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Idx)) :=
-    metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 LM (W.product W) +
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 M (LW.product W) := by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   have hvec2 (a b : Idx) :
       (fun i => basis (![a, b] i)) = vec2 (basis a) (basis b) := by
     funext i
@@ -268,11 +266,11 @@ private theorem hamiltonBlockRawMProduct_eq_inner0S
       funext i
       fin_cases i
       rfl
-  rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 2 basis hinv]
-  rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 2 basis hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 2 basis hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 2 basis hinv]
   rw [sum_fin_two_fun, sum_fin_two_fun]
   unfold hamiltonBlockRawMProduct
-  simp only [component0S_apply]
+  simp only [Coordinates.component0S_apply]
   simp_rw [happly2]
   simp_rw [hWW, hLWW]
   ring_nf
@@ -303,18 +301,18 @@ theorem hamiltonBlockRawProduct_eq_inner0S
         (fun a => LW (fun _ => basis a))
         (fun a b => U (vec2 (basis a) (basis b)))
         (fun a => W (fun _ => basis a)) =
-      inner0S (I := I) g x 4 LK (U.product U) +
-        2 * inner0S (I := I) g x 3 LP (U.product W) +
-        2 * inner0S (I := I) g x 3 P (U.product LW) -
-        4 * ∑ e : Idx, inner0S (I := I) g x 3
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4 LK (U.product U) +
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 3 LP (U.product W) +
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 3 P (U.product LW) -
+        4 * ∑ e : Idx, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 3
           (tensor0SCurry (I := I) (M := N) 3 x DP (basis e))
           ((tensor0SCurry (I := I) (M := N) 2 x DU (basis e)).product W) +
-        inner0S (I := I) g x 2 LM (W.product W) +
-        2 * inner0S (I := I) g x 2 M (LW.product W) -
-        4 * ∑ e : Idx, inner0S (I := I) g x 4
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 LM (W.product W) +
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 M (LW.product W) -
+        4 * ∑ e : Idx, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4
           (tensor0SCurry (I := I) (M := N) 4 x DK (basis e))
           ((tensor0SCurry (I := I) (M := N) 2 x DU (basis e)).product U) -
-        2 * ∑ e : Idx, inner0S (I := I) g x 4 K
+        2 * ∑ e : Idx, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4 K
           ((tensor0SCurry (I := I) (M := N) 2 x DU (basis e)).product
             (tensor0SCurry (I := I) (M := N) 2 x DU (basis e))) := by
   rw [hamiltonBlockRawProduct_eq_split]
@@ -326,7 +324,7 @@ theorem hamiltonBlockRawProduct_eq_inner0S
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 theorem hamiltonBlock_heat_product_eq_pre_square
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)
@@ -367,7 +365,7 @@ theorem hamiltonBlock_heat_product_eq_pre_square
     hRm hNablaRm hRic hNablaRic hTrace hContract hNablaPSkew hU
 
 theorem hamiltonBlock_heat_product_eq_j_add_sigma_square
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)

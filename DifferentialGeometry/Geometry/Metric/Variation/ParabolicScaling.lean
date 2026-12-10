@@ -9,11 +9,10 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Variation
 
-open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter Set DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -43,11 +42,11 @@ omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] in
 theorem covariantEndomorphismAction0S_smul_smul {r : ℕ} {x : M}
     (A : Tensor0SSpace r I x) (L : TangentSpace I x →L[ℝ] TangentSpace I x)
     (c d : ℝ) :
-    covariantEndomorphismAction0S (c • A) (d • L) =
-      (c * d) • covariantEndomorphismAction0S A L := by
+    TensorInner.FiberMetric.covariantEndomorphismAction0S (c • A) (d • L) =
+      (c * d) • TensorInner.FiberMetric.covariantEndomorphismAction0S A L := by
   apply tensor0SSpace_ext
   intro v
-  simp only [covariantEndomorphismAction0S_apply, smul_apply,
+  simp only [TensorInner.FiberMetric.covariantEndomorphismAction0S_apply, smul_apply,
     Tensor0SSpace.map_update_smul, smul_eq_mul]
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => (mul_assoc _ _ _).symm
@@ -93,4 +92,4 @@ theorem metricTimeDerivWithin_parabolic
   intro u hu
   exact (add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hu hQ.le)).trans ht₀
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Variation

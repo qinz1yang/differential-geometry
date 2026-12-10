@@ -67,9 +67,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
+   DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+   DifferentialGeometry.Analysis.Integration.Measure.Riemannian
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -79,7 +79,7 @@ universe u
 
 theorem volume_transfer_of_distance (C : ℝ) :
     ∃ τ₁ : ℝ, 0 < τ₁ ∧ τ₁ ≤ 1 ∧
-    ∀ (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
+    ∀ (H : EventData.ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
       (p : (H.stageAt t).Carrier)
       (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
         (H.activeStage_mono hat) p) (w r τ K : ℝ),
@@ -100,9 +100,9 @@ theorem volume_transfer_of_distance (C : ℝ) :
             (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ≤
           riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q +
             ENNReal.ofReal (16 * Real.sqrt (C / 3) * Real.sqrt τ * r)) →
-      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
       ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-        ballVolume (H.stageMetric (H.activeStage a) a)
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage a) a)
           (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r / 4) := by
   obtain ⟨τ₁, hτ₁, hτ₁1, hmargin⟩ := exists_volume_transfer_margin C
   refine ⟨τ₁, hτ₁, hτ₁1, ?_⟩
@@ -178,7 +178,7 @@ theorem volume_transfer_of_distance (C : ℝ) :
         ring
   have hcomparison : ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
       ENNReal.ofReal (Real.exp (-6 * τ)) *
-        riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
           (H.stageMetric (H.activeStage t) t) B := by
     apply (ENNReal.ofReal_le_ofReal hnum).trans
     rw [ENNReal.ofReal_mul (Real.exp_pos _).le]

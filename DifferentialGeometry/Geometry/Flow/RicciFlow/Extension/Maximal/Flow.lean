@@ -27,13 +27,13 @@ variable [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
 
 structure FlowTo (g0 : SmoothRiemannianMetric I M) (T : Real) where
   time_pos : 0 < T
-  S : SolutionFamily (I := I) (M := M)
-  isSolution : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T time_pos)
+  S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)
+  isSolution : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T time_pos)
   start : S.metric 0 = g0
   joint : ∀ (x0 : M) (i j : Fin (Module.finrank Real E)),
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
       (fun p : Real × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x0 p.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x0 p.2 i j)
       (Ico 0 T ×ˢ (trivializationAt E (TangentSpace I) x0).baseSet)
   pde : ∀ t ∈ Ico 0 T, ∀ x : M, ∀ v w : TangentSpace I x,
     HasDerivWithinAt (fun s : Real => (S.metric s).inner x v w)
@@ -50,9 +50,9 @@ theorem flow_to_seed (g0 : SmoothRiemannianMetric I M) :
     ∃ T : Real, Nonempty (FlowTo (I := I) (M := M) g0 T) := by
   rcases ricci_flow_short_time_existence (I := I) (M := M) g0 with
     ⟨T, hT, g, hstart, hjoint, hpde⟩
-  let S : SolutionFamily (I := I) (M := M) :=
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     { metric := g }
-  have hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T hT) :=
+  have hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) :=
     solutionOn_of_joint (I := I) (M := M) hT g hjoint hpde
   refine ⟨T, ⟨⟨hT, S, hS, ?_, ?_, ?_⟩⟩⟩
   · simpa [S] using hstart
@@ -106,7 +106,7 @@ theorem flow_to_extend
   have hjoint : ∀ (x0 : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (Shat.metric p.1) x0 p.2 i j)
         (Ico 0 (T + eps) ×ˢ
           (trivializationAt E (TangentSpace I) x0).baseSet) := by
@@ -209,7 +209,7 @@ theorem exists_maximal_flowTo_of_bddAbove
   have hjoint : ∀ (x0 : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gmax p.1) x0 p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (gmax p.1) x0 p.2 i j)
         (Ico 0 omega ×ˢ
           (trivializationAt E (TangentSpace I) x0).baseSet) := by
     intro x0 i j
@@ -250,16 +250,16 @@ theorem exists_maximal_flowTo_of_bddAbove
       (C.flow.pde t ⟨ht.1, C.lt_end⟩ x v w).congr_of_eventuallyEq heq heq_t
     rw [← hmax_eq t ht C.flow C.lt_end] at htransport
     exact htransport
-  let Smax : SolutionFamily (I := I) (M := M) :=
+  let Smax : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     { metric := gmax }
-  have hSmax : IsSolutionOn (I := I) Smax (RealTimeInterval.closedOpen 0 omega h0omega) := by
+  have hSmax : IsSolutionOn (I := I) Smax (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega) := by
     simpa [Smax] using
       solutionOn_of_joint (I := I) (M := M) h0omega gmax hjoint hpde
   have hstart_max : Smax.metric 0 = g0 := by
     simpa [Smax] using hstart
   have hjoint_max : ∀ (x0 : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
           (Smax.metric p.1) x0 p.2 i j)
         (Ico 0 omega ×ˢ
           (trivializationAt E (TangentSpace I) x0).baseSet) := by
@@ -309,8 +309,8 @@ theorem exists_max_flow
     (hscalar_pos : ∀ x : M,
       0 < metricScalarAt (I := I) (M := M) g0 x) :
     ∃ omega : Real, ∃ h0omega : 0 < omega,
-      ∃ Smax : SolutionFamily (I := I) (M := M),
-        IsSolutionOn (I := I) Smax (RealTimeInterval.closedOpen 0 omega h0omega) ∧
+      ∃ Smax : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M),
+        IsSolutionOn (I := I) Smax (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega) ∧
           Smax.metric 0 = g0 ∧
           isMaximalAtTerminalTime (I := I) Smax 0 omega := by
   classical

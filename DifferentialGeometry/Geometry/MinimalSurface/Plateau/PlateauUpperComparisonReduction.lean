@@ -23,9 +23,9 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -45,7 +45,7 @@ theorem SmoothDisk.exists_lipschitz_postcompose_diffeomorph
   simp only [DifferentialGeometry.Geometry.Measure.LipschitzDisk.postcompose]
   rw [hulip]
 
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit hBoundary hT2 hCompact in
 def SmoothDisk.const (q : Q) : SmoothDisk (I := I) (Q := Q) where
@@ -60,7 +60,7 @@ def SmoothDisk.const (q : Q) : SmoothDisk (I := I) (Q := Q) where
 
 omit [FiniteDimensional ℝ E] hBoundary hT2 hCompact hSigma in
 theorem exists_smoothDiskApproximation_of_trace
-    (g : SmoothRiemannianMetric I Q) (gamma : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (gamma : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (u : SmoothDisk (I := I) (Q := Q))
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop theta) :
     ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
@@ -95,4 +95,4 @@ theorem exists_smoothDiskApproximation_of_constant
     rw [h1, h2]
     exact tendsto_const_nhds
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

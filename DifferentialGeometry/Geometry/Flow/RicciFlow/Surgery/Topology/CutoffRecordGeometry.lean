@@ -179,7 +179,7 @@ theorem exists_prescribed_accuracy_records_at_join
     choose S hS using hnew
     refine ⟨S, hS, ?_⟩
     intro i
-    exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+    exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
       rfl rfl rfl rfl HEq.rfl rfl rfl rfl rfl
       (R i).static (S i).static (hS i).2.2.2.2.2 (hwin i)
 
@@ -308,7 +308,7 @@ theorem exists_canonical_radius_records_at_join
     choose S hS using hnew
     refine ⟨S, hS, ?_⟩
     intro i
-    exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+    exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
       rfl rfl rfl rfl HEq.rfl rfl rfl rfl rfl
       (R i).static (S i).static (hS i).2.2.2.2.2 (hwin i)
 
@@ -366,7 +366,7 @@ end CutoffParameters
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
   {D ε : ℝ} {m : ℕ}
 
 def restrictModelWindow (R : GeometricCutoffRecord H i p)
@@ -433,7 +433,7 @@ variable (R : GeometricCutoffRecord H i p)
       (R.static b).witness.collapse := rfl
 
 theorem restrictModelWindow_static_window
-    (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow D) :
+    (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) :
     ((R.restrictModelWindow hR hD hDp hm hε).static b).window x =
       (R.static b).window
         ⟨x.val, x.property.trans_le (add_le_add hDp (le_refl 1))⟩ := rfl
@@ -443,10 +443,10 @@ theorem restrictModelWindow_static_window
     ((R.restrictModelWindow hR hD hDp hm hε).static b).witness.windowMetric =
       (R.static b).witness.windowMetric.restrictOpenOfSubset
         (fun _ hx => hx.trans_le (add_le_add hDp (le_refl 1)) :
-          standardCapWindow D ≤ standardCapWindow p.modelRadius) := rfl
+          DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D ≤ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius) := rfl
 
 theorem hasCanonicalWindow_restrictModelWindow
-    (hcap : StandardCap.transitionEnd < D + 1) (b : (H.event i).RetainedBoundaryIndex) :
+    (hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < D + 1) (b : (H.event i).RetainedBoundaryIndex) :
     ((R.restrictModelWindow hR hD hDp hm hε).static b).hasCanonicalWindow :=
   (R.static b).hasCanonicalWindow_restrictCanonicalWindow (hR b) hD hDp hm hε hcap
 
@@ -460,7 +460,7 @@ theorem IsCanonicalCutoffRecordFamily.restrictModelWindow
     (hrec : H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records)
     {D ε : ℝ} {m : ℕ} (hD : 0 < D) (hDp : D ≤ p.modelRadius)
     (hm : m ≤ p.modelOrder) (hε : p.modelAccuracy ≤ ε)
-    (hcap : StandardCap.transitionEnd < D + 1) :
+    (hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < D + 1) :
     H.IsCanonicalCutoffRecordFamily
       (p₀.withModelWindow D m ε hD (p.modelAccuracy_pos.trans_le hε)) δbound ρbound
       (fun i => (records i).restrictModelWindow (hrec.2.2.2.2.2.1 i) hD hDp hm hε) := by
@@ -486,7 +486,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem RetainedCoreHistory.exists_isCanonicalCutoffRecordFamily_appendEvent_spliceAfter
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -532,7 +532,7 @@ theorem RetainedCoreHistory.exists_isCanonicalCutoffRecordFamily_appendEvent_spl
   · intro i
     cases i using Fin.lastCases with
     | last =>
-      exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+      exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
         rfl rfl rfl rfl HEq.rfl hqp.1.symm hqp.2.1.symm hqp.2.2.1.symm
         hqp.2.2.2.1.symm new.static (R (Fin.last H.eventCount)).static hNewStatic hnew
     | cast i =>
@@ -542,7 +542,7 @@ theorem RetainedCoreHistory.exists_isCanonicalCutoffRecordFamily_appendEvent_spl
           (H.toHistory.event i)
         rw [H.extendCoreEventFamily_toMetricCutCapEvent]
         exact H.toHistory.appendEvent_event_castSucc_heq hs E.toMetricCutCapEvent hinit i
-      exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+      exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
         (H.appendEvent_stage_castSucc hs E hinit i.castSucc)
         (H.appendEvent_stage_castSucc hs E hinit i.succ)
         (H.appendEvent_time_castSucc hs E hinit i.castSucc)
@@ -606,9 +606,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem GeometricCutoffRecord.raw_scale_gt_of_recent_nominal_bound
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
-    {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ}
     {b : (H.event i).RetainedBoundaryIndex}
     (raw : (H.event i).PresentedStaticCap fixed Dbig m ζ b)
     (hmatch : raw.neck.scale = (R.static b).neck.scale)
@@ -660,7 +660,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Measure DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -670,50 +670,50 @@ universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 private theorem compact_collapseBandOutput_volume_le
     (b : (H.event i).RetainedBoundaryIndex) (n : ℕ) :
-    riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric
         (G.collapseBandOutput b '' (G.static b).witness.compactBandParameters n) ≤
-      riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
         (H.event i).terminal.metric
         ((G.static b).witness.collapseBandSource ''
           (G.static b).witness.compactBandParameters n) := by
   let S := G.static b
   let w := S.witness
-  let c : neckCentralDomain S.delta → (H.event i).incoming.terminalRegularOpen :=
+  let c : DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain S.delta → (H.event i).incoming.terminalRegularOpen :=
     fun x => S.neck.chart x.val
   have hchart : _root_.Topology.IsOpenEmbedding S.neck.chart :=
     DifferentialGeometry.Topology.Manifold.isOpenEmbedding_of_injective_immersion
       S.neck.chart S.neck.chart_smooth.contMDiff S.neck.chart_smooth.isEmbedding.injective
       (fun z => DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_isImmersionAt
-        NeckCylinderModel ThreeModel S.neck.chart z
+        DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.neck.chart z
         (S.neck.chart_smooth.isImmersion.isImmersionAt z))
-      (by simp [Module.finrank_prod, ThreeSpace])
+      (by simp [Module.finrank_prod, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   have hc : _root_.Topology.IsOpenEmbedding c :=
-    hchart.comp (isOpen_neckCentralDomain S.delta).isOpenEmbedding_subtypeVal
+    hchart.comp (DifferentialGeometry.Geometry.Neck.isOpen_neckCentralDomain S.delta).isOpenEmbedding_subtypeVal
   let U : Opens (H.event i).incoming.terminalRegularOpen := ⟨range c, hc.isOpen_range⟩
-  let e : neckCentralDomain S.delta ≃ₜ U := hc.isEmbedding.toHomeomorph
+  let e : DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain S.delta ≃ₜ U := hc.isEmbedding.toHomeomorph
   let κ : C(w.CollapseBandDomain, U) :=
-    (⟨e, e.continuous⟩ : C(neckCentralDomain S.delta, U)).comp w.collapseBandParameter
+    (⟨e, e.continuous⟩ : C(DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain S.delta, U)).comp w.collapseBandParameter
   let F : C(U, (H.stage i.succ).Carrier) :=
     S.inclusion.comp (w.collapse.comp
-      (⟨e.symm, e.symm.continuous⟩ : C(U, neckCentralDomain S.delta)))
+      (⟨e.symm, e.symm.continuous⟩ : C(U, DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain S.delta)))
   let : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i).incoming.terminalRegularOpen.isOpen)
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   let : MeasurableSpace (H.event i).incoming.terminalRegularOpen :=
     borel (H.event i).incoming.terminalRegularOpen
   let : BorelSpace (H.event i).incoming.terminalRegularOpen := ⟨rfl⟩
   let : MeasurableSpace U := borel U
   let : BorelSpace U := ⟨rfl⟩
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have he (x : neckCentralDomain S.delta) : (e x).val = c x := rfl
+  let : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
+  have he (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain S.delta) : (e x).val = c x := rfl
   have hesymm (x : U) : c (e.symm x) = x.val :=
     (he (e.symm x)).symm.trans (congrArg Subtype.val (e.apply_symm_apply x))
   have hκ (x : w.CollapseBandDomain) : (κ x).val = w.collapseBandSource x :=
@@ -722,7 +722,7 @@ private theorem compact_collapseBandOutput_volume_le
     change S.inclusion (w.collapse (e.symm (e (w.collapseBandParameter x)))) = _
     rw [e.symm_apply_apply]
     rfl
-  have hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ S.inclusion :=
+  have hlocal : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ S.inclusion :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
       S.inclusion S.inclusion_smooth.contMDiff
       (fun x => (S.inclusion_smooth.isImmersion.isImmersionAt x).mfderiv_injective
@@ -773,9 +773,9 @@ private theorem compact_collapseBandOutput_volume_le
     (fun p _ => hshort p)
   rw [himage] at hvolume
   calc
-    _ ≤ riemannianVolumeMeasure ThreeModel U
+    _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U
         ((H.event i).terminal.metric.restrictOpen U) K := hvolume
-    _ = riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+    _ = riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
         (H.event i).terminal.metric A := by
       rw [hpre]
       exact riemannianVolumeMeasure_restrictOpen_preimage_of_subset
@@ -783,9 +783,9 @@ private theorem compact_collapseBandOutput_volume_le
 
 private theorem negativeCollapseImage_volume_le
     (b : (H.event i).RetainedBoundaryIndex) :
-    riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric
         (G.negativeCollapseImage b) ≤
-      riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
         (H.event i).terminal.metric (G.static b).witness.negativeCollapseBand := by
   have hout : Monotone (fun n : ℕ =>
       G.collapseBandOutput b '' (G.static b).witness.compactBandParameters n) :=
@@ -809,7 +809,7 @@ private theorem output_eq_old_union_negativeCollapseImage :
   apply Subset.antisymm
   · intro q _
     let c := ConnectedComponents.mk q
-    let q' : SmoothCutCapTransition.ChildCarrier c := ⟨q, rfl⟩
+    let q' : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.ChildCarrier c := ⟨q, rfl⟩
     have hq : q' ∈ range (E.transition.childCoreInclusion c) ∪
         ⋃ b, range (E.transition.childCap c b) := by
       rw [E.transition.range_childCoreInclusion_union_range_childCap c]
@@ -818,7 +818,7 @@ private theorem output_eq_old_union_negativeCollapseImage :
     · obtain ⟨x, hx⟩ := hq
       have hxold : x.val ∈ E.old := by
         rw [show E.old = E.transition.trace.retainedCore from G.old_eq_retained]
-        exact CutCapTopology.childCore_subset_retainedCore
+        exact DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.childCore_subset_retainedCore
           E.transition.trace c x.property
       have heq : E.oldOutput ⟨x.val, hxold⟩ =
           (E.transition.childCoreInclusion c x).val :=
@@ -838,17 +838,17 @@ private theorem output_eq_old_union_negativeCollapseImage :
   · exact subset_univ _
 
 private theorem source_volume_budget :
-    riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
         (H.event i).terminal.metric (range (H.event i).oldTerminal) +
       ∑' b : (H.event i).RetainedBoundaryIndex,
-        riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
           (H.event i).terminal.metric (G.static b).witness.negativeCollapseBand ≤
-      riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
         (H.event i).terminal.metric G.collapseBandHull := by
   let : MeasurableSpace (H.event i).incoming.terminalRegularOpen :=
     borel (H.event i).incoming.terminalRegularOpen
   let : BorelSpace (H.event i).incoming.terminalRegularOpen := ⟨rfl⟩
-  let μ := riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+  let μ := riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
     (H.event i).terminal.metric
   let S := fun b : (H.event i).RetainedBoundaryIndex =>
     (G.static b).witness.negativeCollapseBand
@@ -870,11 +870,11 @@ private theorem source_volume_budget :
       (iUnion_subset fun b => G.negativeCollapseBand_subset_collapseBandHull b))
 
 theorem volume_le_collapseBandHull :
-    riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
         (H.event i).outputMetric univ ≤
-      riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
         (H.event i).terminal.metric G.collapseBandHull := by
-  let μ := riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric
+  let μ := riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric
   change μ univ ≤ _
   calc
     μ univ = μ (range (H.event i).oldOutput ∪ ⋃ b, G.negativeCollapseImage b) :=
@@ -883,14 +883,14 @@ theorem volume_le_collapseBandHull :
       measure_union_le _ _
     _ ≤ μ (range (H.event i).oldOutput) + ∑' b, μ (G.negativeCollapseImage b) :=
       add_le_add (le_refl _) (measure_iUnion_le _)
-    _ = riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+    _ = riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
         (H.event i).terminal.metric (range (H.event i).oldTerminal) +
           ∑' b, μ (G.negativeCollapseImage b) := by
       rw [(H.event i).oldOutput_volume_eq_oldTerminal_volume]
-    _ ≤ riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+    _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
         (H.event i).terminal.metric (range (H.event i).oldTerminal) +
           ∑' b : (H.event i).RetainedBoundaryIndex,
-            riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen
               (H.event i).terminal.metric (G.static b).witness.negativeCollapseBand :=
       add_le_add (le_refl _) (tsum_le_tsum fun b => G.negativeCollapseImage_volume_le b)
     _ ≤ _ := G.source_volume_budget
@@ -939,12 +939,12 @@ theorem exists_recent_cap_capture_scale_of_isEmpty_backwardPointTrace
       (hl : j.succ ≤ H.toHistory.activeStage t)
       (A : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl y)
       (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
-      (x : standardCapWindow p.modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       (∀ p' : (H.toHistory.stage j.castSucc).Carrier,
         ¬ (H.toHistory.event j).RegularCrossing p' (A.point j.succ le_rfl hl)) ∧
       A.point j.succ le_rfl hl =
         ((records j).static b).inclusion (((records j).static b).witness.cap z) ∧
-      ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+      ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       A.point j.succ le_rfl hl = ((records j).static b).window x ∧
       H.time j.succ ∈ Ioc (u : ℝ) (t : ℝ) ∧
       ((records j).static b).neck.scale ≤ 4 * M := by
@@ -1066,9 +1066,9 @@ universe u
 
 namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
 
-theorem cap_image_or_regularCrossing (hold : E.old = E.transition.trace.retainedCore)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.cap_image_or_regularCrossing (hold : E.old = E.transition.trace.retainedCore)
     (q : Q.Carrier) :
     (∃ (b : E.transition.trace.tubes.Boundary) (x : Topology.Manifold.ThreeBall),
         E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) ∨

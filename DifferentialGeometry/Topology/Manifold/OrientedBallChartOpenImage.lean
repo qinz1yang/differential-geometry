@@ -53,7 +53,7 @@ theorem exists_orientedBallChart_of_open_embedding
     have hc := c.chart.contMDiffOn_toFun.continuousOn.continuousAt (c.chart.open_source.mem_nhds hxsrc)
     filter_upwards [hc.preimage_mem_nhds (U.isOpen.mem_nhds hxU)] with y hy
     rw [show g y = ⟨c.chart y, hy⟩ from dite_eq_left hy]
-  have hcg := IsLocalDiffeomorphAt.of_eventuallyEq hgc (c.chart.isLocalDiffeomorphAt _ _ _ hxsrc)
+  have hcg := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hgc (c.chart.isLocalDiffeomorphAt _ _ _ hxsrc)
   have hgloc : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ g x :=
     DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun y => (g y).property) hcg
   have hdg : (d.chart : (EuclideanSpace ℝ (Fin 3)) → N.Carrier) =ᶠ[𝓝 x] f ∘ g := by
@@ -79,7 +79,7 @@ theorem exists_orientedBallChart_of_open_embedding
     rw [hgder]
     rfl
   rw [heq]
-  erw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between]
+  erw [← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between]
   rw [c.preserves_orientation x hxsrc]
   have h := hfo (g x)
   rw [hgx] at h

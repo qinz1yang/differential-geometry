@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyTrace
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Nonautonomous
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
+open DifferentialGeometry.Analysis.Sobolev
+
 @[expose] public section
 
 noncomputable section
@@ -15,14 +17,13 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal RealInnerProductS
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem (tangentSectionAction)
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative (tangentSectionAction)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -57,7 +58,7 @@ private theorem exists_local_energy_solution
           (fun t => dirichletHsInclusion (show (-1 : ℝ) ≤ 0 by norm_num) (U₁ t))
             =ᵐ[timeMeasure T] u.toFun ∧
           u.deriv =ᵐ[timeMeasure T] fun t =>
-            dirichletBilinearFormToHs q (-dirichletEnergyForm q) (U₂ t) +
+            DirichletHs.dirichletBilinearFormToHs q (-DirichletHs.dirichletEnergyForm q) (U₂ t) +
               A₂ t (U₂ t) + A₁ t (U₁ t) + f₀ t := by
   let i₂ := dirichletHsInclusion (g := q) (show (1 : ℝ) ≤ -1 + 2 by norm_num)
   let i₁ := dirichletHsInclusion (g := q) (show (0 : ℝ) ≤ -1 + 1 by norm_num)
@@ -99,13 +100,13 @@ private theorem exists_local_energy_solution
     rw [ht]
     exact (DirichletHs.dirichletHsInclusion_trans_apply _ _ (V₁ t)).symm.trans hf
   · filter_upwards [hU₂, hU₁, heq] with t ht₂ ht₁ ht
-    rw [ht, ht₂, ht₁, ← dirichletBilinearFormToHs_neg_energyForm_eq_laplacian]
+    rw [ht, ht₂, ht₁, ← DirichletHs.dirichletBilinearFormToHs_neg_energyForm_eq_laplacian]
     rfl
 
 theorem exists_local_dirichlet_cometric_weak_solution
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := CometricEvolution.halfSpaceModel n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := CometricEvolution.halfSpaceModel n) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := CometricEvolution.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := CometricEvolution.halfSpaceModel n) (M := M) D G.metric)
     (h0reg : (0 : ℝ) ∈ D.regular)
     (Y : ℝ → Cₛ^∞⟮CometricEvolution.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (CometricEvolution.halfSpaceModel n) : M → Type _)⟯)
@@ -131,7 +132,7 @@ theorem exists_local_dirichlet_cometric_weak_solution
           (∀ t ∈ Icc (0 : ℝ) T,
             dirichletHsInclusion (show (-1 : ℝ) ≤ 0 by norm_num) (U₀ t) = u.toFun t) ∧
           ∀ᵐ t ∂timeMeasure T, ∀ φ : SmoothScalarDirichlet q,
-            dirichletHsNegOneEquivH1Dual q (u.deriv t) (smoothToH1ComplDirichlet q φ) =
+            DirichletHs.dirichletHsNegOneEquivH1Dual q (u.deriv t) (smoothToH1ComplDirichlet q φ) =
               (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
                 WithBoundary.ΔGWithBoundary (I := CometricEvolution.halfSpaceModel n) q φ.smooth φ.interior_support x
                 ∂riemannianVolumeMeasure (I := CometricEvolution.halfSpaceModel n) (M := M) q) +
@@ -147,7 +148,7 @@ theorem exists_local_dirichlet_cometric_weak_solution
                   (divergence (I := CometricEvolution.halfSpaceModel n) (leviCivitaConnection (I := CometricEvolution.halfSpaceModel n) q)
                     (Y t) x + a t x) * φ.toFun x)
                 ∂riemannianVolumeMeasure (I := CometricEvolution.halfSpaceModel n) (M := M) q) +
-              dirichletHsNegOneEquivH1Dual q (f₀ t) (smoothToH1ComplDirichlet q φ) := by
+              DirichletHs.dirichletHsNegOneEquivH1Dual q (f₀ t) (smoothToH1ComplDirichlet q φ) := by
   intro q
   obtain ⟨T₀, A₂, hT₀, hreg, hA₂, hC₂, hmetric⟩ :=
     exists_dirichletCometricDifferenceLaplacianOnIcc hG q rfl h0reg
@@ -185,17 +186,17 @@ theorem exists_local_dirichlet_cometric_weak_solution
   have ht₀ := hsub htmem
   have hprincipal := hmetric t ht₀ (U₂ t) φ
   rw [hU] at hprincipal
-  have hbase : dirichletHsNegOneEquivH1Dual q
-      (dirichletBilinearFormToHs q (-dirichletEnergyForm q) (U₂ t))
+  have hbase : DirichletHs.dirichletHsNegOneEquivH1Dual q
+      (DirichletHs.dirichletBilinearFormToHs q (-DirichletHs.dirichletEnergyForm q) (U₂ t))
       (smoothToH1ComplDirichlet q φ) =
       ∫ x, dirichletHsZeroEquivL2 q (V t) x *
         WithBoundary.ΔGWithBoundary (I := CometricEvolution.halfSpaceModel n) q φ.smooth φ.interior_support x
         ∂riemannianVolumeMeasure (I := CometricEvolution.halfSpaceModel n) (M := M) q := by
-    rw [dirichletHsNegOneEquivH1Dual_bilinearFormToHs]
-    change -(dirichletEnergyForm q (dirichletHsOneEquivH1Compl q (U₂ t))
+    rw [DirichletHs.dirichletHsNegOneEquivH1Dual_bilinearFormToHs]
+    change -(DirichletHs.dirichletEnergyForm q (DirichletHs.dirichletHsOneEquivH1Compl q (U₂ t))
       (smoothToH1ComplDirichlet q φ)) = _
-    rw [dirichletEnergyForm_apply_smooth_right, neg_neg,
-      H1ComplDirichletToLp_dirichletHsOneEquivH1Compl, hU]
+    rw [DirichletHs.dirichletEnergyForm_apply_smooth_right, neg_neg,
+      DirichletHs.H1ComplDirichletToLp_dirichletHsOneEquivH1Compl, hU]
   have hlower := dirichletHsNegOneEquivH1Dual_driftSubPotential_apply_smooth_right
     q (Y t) (a t) (V t) φ
   have hA₁t : A₁ t = dirichletDriftSubPotential q (Y t) (a t) :=

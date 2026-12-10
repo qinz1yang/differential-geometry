@@ -12,13 +12,13 @@ public section
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology IsMulCommutative
 
-namespace DifferentialGeometry.BoundaryFixedPoints
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open BoundaryTopology ElementaryGroups Busemann BusemannCocycle
+open DifferentialGeometry.Hyperbolic
+open ElementaryGroups DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann
 
 variable {n : ℕ}
 
@@ -144,23 +144,23 @@ theorem smul_mem_horosphere_iff_of_unique_boundary_fixed (hn : 1 ≤ n) (g : PO 
   rw [busemann_smul_of_unique_boundary_fixed hn g ξ hξ hunique]
 
 theorem exists_affineIsometry_of_unique_fixed_ptInfty {m : ℕ} (g : PO (m + 1) 1)
-    (hfix : (poBoundaryMulAction (by omega)).smul g MobiusBoundary.ptInfty =
-      MobiusBoundary.ptInfty)
+    (hfix : (poBoundaryMulAction (by omega)).smul g MobiusTransformations.ptInfty =
+      MobiusTransformations.ptInfty)
     (hunique : ∀ η : BoundaryH (m + 1), (poBoundaryMulAction (by omega)).smul g η = η →
-      η = MobiusBoundary.ptInfty) :
-    ∃ a : Horospherical.Horizontal m ≃ᵃⁱ[ℝ] Horospherical.Horizontal m,
-      ∀ (x : Horospherical.Horizontal m) (h : ℝ) (hh : 0 < h),
-        (poMulAction (by omega)).smul g (Horospherical.ofCoords x h hh) =
-          Horospherical.ofCoords (a x) h hh :=
-  Horospherical.exists_affineIsometry_of_po_fix_scale_one g hfix
+      η = MobiusTransformations.ptInfty) :
+    ∃ a : Horosphere.Horizontal m ≃ᵃⁱ[ℝ] Horosphere.Horizontal m,
+      ∀ (x : Horosphere.Horizontal m) (h : ℝ) (hh : 0 < h),
+        (poMulAction (by omega)).smul g (Horosphere.ofCoords x h hh) =
+          Horosphere.ofCoords (a x) h hh :=
+  Horosphere.exists_affineIsometry_of_po_fix_scale_one g hfix
     (poConfFactor_eq_one_of_unique_boundary_fixed (by omega) g _ hfix hunique)
 
 theorem isOfFinOrder_of_interior_fixed (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (hΓ : IsDiscrete (SetLike.coe Γ)) (γ : Γ) (p : HUpper n)
     (hp : (poMulAction hn).smul (γ : PO n 1) p = p) : IsOfFinOrder (γ : PO n 1) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   let H := MulAction.stabilizer Γ p
-  let : Finite H := EquivariantMap.finite_stabilizer hn Γ hΓ p
+  let : Finite H := EquivariantMaps.finite_stabilizer hn Γ hΓ p
   let a : H := ⟨γ, hp⟩
   obtain ⟨k, hk, hpow⟩ := (isOfFinOrder_of_finite a).exists_pow_eq_one
   apply isOfFinOrder_iff_pow_eq_one.mpr
@@ -172,7 +172,7 @@ theorem exists_interior_fixed_of_isOfFinOrder (hn : 1 ≤ n) (g : PO n 1)
     ∃ p : HUpper n, (poMulAction hn).smul g p = p := by
   let : Finite (Subgroup.zpowers g) := finite_zpowers.mpr hg
   let := Fintype.ofFinite (Subgroup.zpowers g)
-  obtain ⟨p, hp, _⟩ := EquivariantMap.exists_fixed_point_of_finite_subgroup hn (Subgroup.zpowers g)
+  obtain ⟨p, hp, _⟩ := EquivariantMaps.exists_fixed_point_of_finite_subgroup hn (Subgroup.zpowers g)
   exact ⟨p, hp g (Subgroup.mem_zpowers g)⟩
 
 theorem exists_boundary_fixed_of_not_isOfFinOrder (hn : 1 ≤ n)
@@ -267,4 +267,4 @@ theorem boundary_fixed_trichotomy_of_discrete (hn : 1 ≤ n)
       exact hγ (isOfFinOrder_of_interior_fixed hn Γ hΓ γ _
         (smul_boundaryPairPoint_of_two_fixed_scale_one hn γ (Ne.symm hηne) hξ hη hc))
 
-end DifferentialGeometry.BoundaryFixedPoints
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

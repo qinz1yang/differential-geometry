@@ -15,7 +15,7 @@ noncomputable section
 open Filter ContinuousMap
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace
 
 open DifferentialGeometry.Topology
 
@@ -23,7 +23,7 @@ theorem tendstoUniformly_diskExtension_boundary_of_tendsto_diskTrace
     {ι A F : Type*} [UniformSpace F] {l : Filter ι}
     {u : ι → C(closedDisk, F)} {η : C(loopCircle, F)}
     (h : Tendsto (fun n => diskTrace (u n)) l (𝓝 η)) (c : A → Circle) :
-    TendstoUniformly (fun n x => diskExtension (u n) (c x : ℂ))
+    TendstoUniformly (fun n x => DifferentialGeometry.Geometry.diskExtension (u n) (c x : ℂ))
       (fun x => η ((AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm (c x))) l := by
   have hu := ContinuousMap.tendsto_iff_tendstoUniformly.mp h
   let θ : A → loopCircle := fun x =>
@@ -33,15 +33,15 @@ theorem tendstoUniformly_diskExtension_boundary_of_tendsto_diskTrace
     rw [← AddCircle.homeomorphCircle_apply one_ne_zero]
     exact congrArg (fun z : Circle => (z : ℂ))
       ((AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).apply_symm_apply (c x))
-  have hfun : (fun n x => diskExtension (u n) (c x : ℂ)) =
+  have hfun : (fun n x => DifferentialGeometry.Geometry.diskExtension (u n) (c x : ℂ)) =
       fun n x => diskTrace (u n) (θ x) := by
     funext n x
-    rw [← hb x, diskExtension_coe]
+    rw [← hb x, DifferentialGeometry.Geometry.diskExtension_coe]
     rfl
   rw [hfun]
   exact hu.comp θ
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace
 
 end
 
@@ -50,7 +50,7 @@ noncomputable section
 open Filter ContinuousMap Set
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace
 
 open DifferentialGeometry.Topology
 
@@ -81,7 +81,7 @@ theorem tendstoUniformlyOn_diskExtension_semicircle_of_tendsto_diskTrace
     {u : ι → C(closedDisk, F)} {η : C(loopCircle, F)}
     (h : Tendsto (fun n => diskTrace (u n)) l (𝓝 η)) (upper : Bool) :
     TendstoUniformlyOn
-      (fun n x => diskExtension (u n)
+      (fun n x => DifferentialGeometry.Geometry.diskExtension (u n)
         (⟨x, if upper then Real.sqrt (1 - x ^ 2) else -Real.sqrt (1 - x ^ 2)⟩ : ℂ))
       (fun x => η (semicircleBoundaryParameter upper x)) l (Icc (-1 : ℝ) 1) := by
   have ht := (tendstoUniformly_diskExtension_boundary_of_tendsto_diskTrace h
@@ -94,9 +94,9 @@ theorem tendstoUniformlyOn_diskExtension_semicircle_of_tendsto_diskTrace
     dsimp only [semicirclePointExtension]
     rw [projIcc_of_mem _ hx]
     rfl
-  exact congrArg (diskExtension (u n)) he
+  exact congrArg (DifferentialGeometry.Geometry.diskExtension (u n)) he
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace
 
 end
 
@@ -136,8 +136,8 @@ theorem integral_weakGrad_snd_mul_add_eq_of_tendsto_diskTrace
       hv.weakGrad x 1 * g (euclideanPlaneProdEquiv x) +
         v x * fderiv ℝ g (euclideanPlaneProdEquiv x) (0, 1)) =
       ∫ x in Ioo (-1 : ℝ) 1,
-        η (Geometry.semicircleBoundaryParameter true x) * g (x, Real.sqrt (1 - x ^ 2)) -
-        η (Geometry.semicircleBoundaryParameter false x) * g (x, -Real.sqrt (1 - x ^ 2)) := by
+        η (Sobolev.Euclidean.Trace.semicircleBoundaryParameter true x) * g (x, Real.sqrt (1 - x ^ 2)) -
+        η (Sobolev.Euclidean.Trace.semicircleBoundaryParameter false x) * g (x, -Real.sqrt (1 - x ^ 2)) := by
   have he (p : ℝ × ℝ) :
       Complex.orthonormalBasisOneI.repr.symm (euclideanPlaneProdEquiv.symm p) =
         (⟨p.1, p.2⟩ : ℂ) := by
@@ -147,9 +147,9 @@ theorem integral_weakGrad_snd_mul_add_eq_of_tendsto_diskTrace
   refine integral_weakGrad_snd_mul_add_eq_boundary_of_tendsto_disk hLip hf hv hrep hlim hweak
     ?_ ?_ hg
   · simpa only [he, Bool.false_eq_true, ↓reduceIte] using
-      Geometry.tendstoUniformlyOn_diskExtension_semicircle_of_tendsto_diskTrace htrace false
+      Sobolev.Euclidean.Trace.tendstoUniformlyOn_diskExtension_semicircle_of_tendsto_diskTrace htrace false
   · simpa only [he, ↓reduceIte] using
-      Geometry.tendstoUniformlyOn_diskExtension_semicircle_of_tendsto_diskTrace htrace true
+      Sobolev.Euclidean.Trace.tendstoUniformlyOn_diskExtension_semicircle_of_tendsto_diskTrace htrace true
 
 end DifferentialGeometry.Analysis
 
@@ -191,8 +191,8 @@ theorem integral_weakGrad_snd_mul_add_eq_of_tendsto_scalar_diskTrace
       hv.weakGrad x 1 * g (euclideanPlaneProdEquiv x) +
         v x * fderiv ℝ g (euclideanPlaneProdEquiv x) (0, 1)) =
       ∫ x in Ioo (-1 : ℝ) 1,
-        P (η (Geometry.semicircleBoundaryParameter true x)) * g (x, Real.sqrt (1 - x ^ 2)) -
-        P (η (Geometry.semicircleBoundaryParameter false x)) * g (x, -Real.sqrt (1 - x ^ 2)) := by
+        P (η (Sobolev.Euclidean.Trace.semicircleBoundaryParameter true x)) * g (x, Real.sqrt (1 - x ^ 2)) -
+        P (η (Sobolev.Euclidean.Trace.semicircleBoundaryParameter false x)) * g (x, -Real.sqrt (1 - x ^ 2)) := by
   have htrace' : Tendsto (fun n => diskTrace (P.comp (u n))) atTop (𝓝 (P.comp η)) :=
     ((continuous_postcomp P).tendsto η).comp htrace
   exact integral_weakGrad_snd_mul_add_eq_of_tendsto_diskTrace

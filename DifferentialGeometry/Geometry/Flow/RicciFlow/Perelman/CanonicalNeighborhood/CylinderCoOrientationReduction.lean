@@ -17,12 +17,12 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Neck
 
 section CylinderModels
 
-def _root_.DifferentialGeometry.Geometry.Neck.cylinderIdentity : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ where
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ where
   toPartialEquiv := PartialEquiv.refl Cylinder
   open_source := isOpen_univ
   open_target := isOpen_univ
@@ -31,8 +31,8 @@ def _root_.DifferentialGeometry.Geometry.Neck.cylinderIdentity : PartialDiffeomo
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderIdentity_trans (Φ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder N ∞) :
-    cylinderIdentity.trans Φ = Φ := by
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity_trans (Φ : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder N ∞) :
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity.trans Φ = Φ := by
   apply PartialDiffeomorph.eq_of_toPartialEquiv_eq
   rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv]
   exact PartialEquiv.refl_trans Φ.toPartialEquiv
@@ -41,43 +41,43 @@ end CylinderModels
 
 section CylinderCoOrientationModels
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderIdentity_cooriented : CylinderCoOriented cylinderIdentity := by
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity_cooriented : CylinderCoOriented DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity := by
   refine ⟨?_, ?_, ?_⟩
   · intro y a
     rfl
   · intro y a
     rfl
   · intro y hy
-    simp [cylinderIdentity]
+    simp [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift_cooriented (c : ℝ) : CylinderCoOriented (cylinderAxialShift c) := by
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderAxialShift_cooriented (c : ℝ) : CylinderCoOriented (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderAxialShift c) := by
   refine ⟨?_, ?_, ?_⟩
   · intro y a
     rfl
   · intro y a
     rfl
   · intro y hy
-    have hfun : (fun a : ℝ => ((cylinderAxialShift c) (y.1, a)).2) = fun a : ℝ => a + c := rfl
+    have hfun : (fun a : ℝ => ((DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderAxialShift c) (y.1, a)).2) = fun a : ℝ => a + c := rfl
     rw [hfun]
     simp
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift_symm_axial_fderiv_pos (c : ℝ) (z : Cylinder) :
-    0 < fderiv ℝ (fun a : ℝ => ((cylinderAxialShift c).symm (z.1, a)).2) z.2 1 :=
-  CylinderCoOriented.axial_fderiv_symm_pos (cylinderAxialShift_cooriented c) (by trivial)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderAxialShift_symm_axial_fderiv_pos (c : ℝ) (z : Cylinder) :
+    0 < fderiv ℝ (fun a : ℝ => ((DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderAxialShift c).symm (z.1, a)).2) z.2 1 :=
+  CylinderCoOriented.axial_fderiv_symm_pos (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderAxialShift_cooriented c) (by trivial)
 
 end CylinderCoOrientationModels
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
 
 section TransitionReduction
 
 end TransitionReduction
 
-structure CoOrientedNeckChain (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (eps t : ℝ) (V : Set M) where
+structure CoOrientedNeckChain (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (eps t : ℝ) (V : Set M) where
   count : ℕ
   count_pos : 0 < count
   centers : Fin count → M
@@ -100,7 +100,7 @@ theorem CoOrientedNeckChain.transition_axial_fderiv_pos {V : Set M}
     0 < fderiv ℝ (fun a : ℝ => ((c.necks j).map.symm ((c.necks i).map (z.1, a))).2) z.2 1 := by
   have hmap : (c.necks j).map = (c.reparam i j hij).trans (c.necks i).map := c.reparam_map i j hij
   have hzψ : z ∈ (c.reparam i j hij).target :=
-    PartialDiffeomorph.mem_target_of_mem_trans_target (c.necks i).map (c.reparam i j hij) hz
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.mem_target_of_mem_trans_target (c.necks i).map (c.reparam i j hij) hz
       (by rw [← hmap]; exact hzt)
   rw [partialDiffeomorph_trans_symm_axial_fderiv hmap hz]
   exact CylinderCoOriented.axial_fderiv_symm_pos (c.reparam_cooriented i j hij) hzψ
@@ -146,7 +146,7 @@ noncomputable def CoOrientedNeckChain.pairOfMapEq {eps t : ℝ} {x : M}
       · rw [ite_eq_right h0] at hi; rwa [h] at hi
     · intro y hy
       exact Set.mem_iUnion.mpr ⟨0, by simpa using hy⟩
-  reparam := fun _ _ _ => cylinderIdentity
+  reparam := fun _ _ _ => DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity
   reparam_map := fun i j hij => by
     have hi : i = 0 := by
       fin_cases i
@@ -158,8 +158,8 @@ noncomputable def CoOrientedNeckChain.pairOfMapEq {eps t : ℝ} {x : M}
       · simp at hij
       · rfl
     subst hj
-    simpa [h] using (cylinderIdentity_trans nk₀.map).symm
-  reparam_cooriented := fun _ _ _ => cylinderIdentity_cooriented
+    simpa [h] using (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity_trans nk₀.map).symm
+  reparam_cooriented := fun _ _ _ => DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderIdentity_cooriented
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem nonempty_coOrientedNeckChain_of_map_eq {eps t : ℝ} {x : M}
@@ -176,19 +176,19 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 section FiberPreserving
 
-theorem cylinderIdentity_fiberPreserving : CylinderFiberPreserving Geometry.Neck.cylinderIdentity := fun _ _ => rfl
+theorem cylinderIdentity_fiberPreserving : Neck.CylinderFiberPreserving Perelman.CanonicalNeighborhood.cylinderIdentity := fun _ _ => rfl
 
 theorem cylinderAxialShift_fiberPreserving (c : ℝ) :
-    CylinderFiberPreserving (cylinderAxialShift c) :=
-  (Geometry.Neck.cylinderAxialShift_cooriented c).1
+    Neck.CylinderFiberPreserving (cylinderAxialShift c) :=
+  (Perelman.CanonicalNeighborhood.cylinderAxialShift_cooriented c).1
 
 end FiberPreserving
 
@@ -197,10 +197,10 @@ section Distinctness
 theorem cylinderAxialShift_ne_cylinderAxialShift {c d : ℝ} (hcd : c ≠ d) :
     cylinderAxialShift c ≠ cylinderAxialShift d := by
   intro h
-  have hfun : (cylinderAxialShift c : Cylinder → Cylinder) =
-      (cylinderAxialShift d : Cylinder → Cylinder) :=
-    congrArg (fun Φ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ => (Φ : Cylinder → Cylinder)) h
-  obtain ⟨y⟩ : Nonempty Cylinder :=
+  have hfun : (cylinderAxialShift c : Neck.Cylinder → Neck.Cylinder) =
+      (cylinderAxialShift d : Neck.Cylinder → Neck.Cylinder) :=
+    congrArg (fun Φ : PartialDiffeomorph Neck.CylinderModel Neck.CylinderModel Neck.Cylinder Neck.Cylinder ∞ => (Φ : Neck.Cylinder → Neck.Cylinder)) h
+  obtain ⟨y⟩ : Nonempty Neck.Cylinder :=
     ⟨(⟨EuclideanSpace.single 0 1, by simp [Sphere]⟩, 0)⟩
   have hy := congrFun hfun y
   have h2 : y.2 + c = y.2 + d := by
@@ -209,23 +209,23 @@ theorem cylinderAxialShift_ne_cylinderAxialShift {c d : ℝ} (hcd : c ≠ d) :
   exact hcd (by linarith)
 
 theorem cylinderIdentity_ne_cylinderAxialShift {c : ℝ} (hc : c ≠ 0) :
-    (Geometry.Neck.cylinderIdentity : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞) ≠ cylinderAxialShift c := by
+    (Perelman.CanonicalNeighborhood.cylinderIdentity : PartialDiffeomorph Neck.CylinderModel Neck.CylinderModel Neck.Cylinder Neck.Cylinder ∞) ≠ cylinderAxialShift c := by
   intro h
-  have hfun : (Geometry.Neck.cylinderIdentity : Cylinder → Cylinder) =
-      (cylinderAxialShift c : Cylinder → Cylinder) :=
-    congrArg (fun Φ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ => (Φ : Cylinder → Cylinder)) h
-  obtain ⟨y⟩ : Nonempty Cylinder :=
+  have hfun : (Perelman.CanonicalNeighborhood.cylinderIdentity : Neck.Cylinder → Neck.Cylinder) =
+      (cylinderAxialShift c : Neck.Cylinder → Neck.Cylinder) :=
+    congrArg (fun Φ : PartialDiffeomorph Neck.CylinderModel Neck.CylinderModel Neck.Cylinder Neck.Cylinder ∞ => (Φ : Neck.Cylinder → Neck.Cylinder)) h
+  obtain ⟨y⟩ : Nonempty Neck.Cylinder :=
     ⟨(⟨EuclideanSpace.single 0 1, by simp [Sphere]⟩, 0)⟩
   have hy := congrFun hfun y
   have h2 : y.2 + c = y.2 := by
     have := congrArg Prod.snd hy
-    simpa [Geometry.Neck.cylinderIdentity, cylinderAxialShift] using this
+    simpa [Perelman.CanonicalNeighborhood.cylinderIdentity, cylinderAxialShift] using this
   exact hc (by linarith)
 
 theorem cylinderAxialShift_trans_cooriented (c d : ℝ) :
-    CylinderCoOriented ((cylinderAxialShift c).trans (cylinderAxialShift d)) :=
-  (Geometry.Neck.cylinderAxialShift_cooriented c).trans (Geometry.Neck.cylinderAxialShift_cooriented d)
+    Neck.CylinderCoOriented ((cylinderAxialShift c).trans (cylinderAxialShift d)) :=
+  (Perelman.CanonicalNeighborhood.cylinderAxialShift_cooriented c).trans (Perelman.CanonicalNeighborhood.cylinderAxialShift_cooriented d)
 
 end Distinctness
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

@@ -12,14 +12,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Solution
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
@@ -39,40 +35,40 @@ omit [BoundarylessManifold I M] in
 theorem weighted_mode_mass_four_bound_of_uniform_galerkin_energy
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (gforce : timeL2
-      (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
+      (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (fseq : ℕ → timeL2
-      (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
+      (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (Φ : ℝ)
-    (hconv : ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
+    (hconv : ∀ (i : Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2),
       ∀ t ∈ Set.Icc (0 : ℝ) T,
         Tendsto
-          (fun N => galerkinSolutionMode (I := I) (M := M) g fseq N t i)
+          (fun N => Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N t i)
           atTop
           (𝓝 (perModeConvolution
-            (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t)))
     (hΦ : ∀ N : ℕ, ∀ t ∈ Set.Icc (0 : ℝ) T,
       galerkinEnergy (I := I) (M := M)
         (eigenIdxFinset (I := I) (M := M) g N)
-        (galerkinSolutionMode (I := I) (M := M) g fseq N) 4 t ≤ Φ) :
+        (Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N) 4 t ≤ Φ) :
     ∀ t ∈ Set.Icc (0 : ℝ) T,
-      Summable (fun i => tensorSobolevWeight (I := I) (M := M) i 4 *
+      Summable (fun i => Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 4 *
         (perModeConvolution
-          (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
           (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t) ^ 2) ∧
-      ∑' i, tensorSobolevWeight (I := I) (M := M) i 4 *
+      ∑' i, Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 4 *
         (perModeConvolution
-          (TensorEigenIdx.lambda (I := I) (M := M) i)
+          (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
           (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t) ^ 2 ≤ Φ := by
   intro t ht
   exact fatou_sq_mass
     (eigenIdxFinset (I := I) (M := M) g)
     (tendsto_eigenIdxFinset_atTop (I := I) (M := M) g)
-    (fun i => tensorSobolevWeight (I := I) (M := M) i 4)
-    (fun i => tensorSobolevWeight_nonneg (I := I) (M := M) i 4)
-    (fun N i => galerkinSolutionMode (I := I) (M := M) g fseq N t i)
+    (fun i => Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 4)
+    (fun i => Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i 4)
+    (fun N i => Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N t i)
     (fun i => perModeConvolution
-      (TensorEigenIdx.lambda (I := I) (M := M) i)
+      (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
       (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t)
     (fun i => hconv i t ht) Φ (fun N => hΦ N t ht)
 
@@ -80,34 +76,34 @@ omit [BoundarylessManifold I M] in
 theorem summable_solution_mode_mass_five_of_integrated_galerkin_energy
     (g : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 ≤ T)
     (gforce : timeL2
-      (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
+      (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (fseq : ℕ → timeL2
-      (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
+      (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T)
     (Φ : ℝ)
-    (hconv : ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2),
+    (hconv : ∀ (i : Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2),
       ∀ t ∈ Set.Icc (0 : ℝ) T,
         Tendsto
-          (fun N => galerkinSolutionMode (I := I) (M := M) g fseq N t i)
+          (fun N => Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N t i)
           atTop
           (𝓝 (perModeConvolution
-            (TensorEigenIdx.lambda (I := I) (M := M) i)
+            (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t)))
     (hΦ : ∀ N : ℕ, ∫ t,
       galerkinEnergy (I := I) (M := M)
         (eigenIdxFinset (I := I) (M := M) g N)
-        (galerkinSolutionMode (I := I) (M := M) g fseq N) 5 t
+        (Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N) 5 t
         ∂(timeMeasure T) ≤ Φ) :
     Summable (solutionFieldMass (I := I) (M := M) hT gforce 5) := by
   have hmass := integral_fatou_sq_mass
     (eigenIdxFinset (I := I) (M := M) g)
     (tendsto_eigenIdxFinset_atTop (I := I) (M := M) g)
-    (fun i => tensorSobolevWeight (I := I) (M := M) i 5)
-    (fun i => tensorSobolevWeight_nonneg (I := I) (M := M) i 5)
-    (fun N t i => galerkinSolutionMode (I := I) (M := M) g fseq N t i)
+    (fun i => Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 5)
+    (fun i => Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i 5)
+    (fun N t i => Galerkin.galerkinSolutionMode (I := I) (M := M) g fseq N t i)
     (fun t i => perModeConvolution
-      (TensorEigenIdx.lambda (I := I) (M := M) i)
+      (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
       (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t)
-    (fun N i => galerkinSolutionMode_continuous (I := I) (M := M) g hT fseq N i)
+    (fun N i => Galerkin.galerkinSolutionMode_continuous (I := I) (M := M) g hT fseq N i)
     hconv Φ (by
       intro N
       simpa only [galerkinEnergy, timeMeasure] using hΦ N)
@@ -119,8 +115,8 @@ theorem exists_uniform_background_lowRegularity_solution_with_weighted_mode_mass
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M)
     {Λ : ℝ} (hΛ : 1 ≤ Λ) :
-    ∃ K : LowRegularityBoundParameters,
-      HasUniformLowRegularityBounds (I := I) (M := M) gBase Λ K ∧
+    ∃ K : Bounds.LowRegularityBoundParameters,
+      LowRegularity.Solution.HasUniformLowRegularityBounds (I := I) (M := M) gBase Λ K ∧
         ∃ (T : ℝ) (hT : 0 < T) (_ : T ≤ 1),
           ∀ (g : SmoothRiemannianMetric I M),
             MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
@@ -129,20 +125,20 @@ theorem exists_uniform_background_lowRegularity_solution_with_weighted_mode_mass
             ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M)
                 ((1 : ℕ) : ℝ) T)
               (gforce : timeL2
-                (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T),
-              IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K
+                (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)) T),
+              Background.Solution.IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g gBase K
                   hT
-                  u gforce (lowRegularityStateRadius K.top K.slope K.outer K.realize) ∧
+                  u gforce (Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize) ∧
                 (∃ C4 : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) T,
                   Summable (fun i =>
-                    tensorSobolevWeight (I := I) (M := M) i 4 *
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 4 *
                       (perModeConvolution
-                        (TensorEigenIdx.lambda (I := I) (M := M) i)
+                        (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
                         (fun s => (timeModeCoeff (I := I) (M := M)
                           gforce i) s) t) ^ 2) ∧
-                  ∑' i, tensorSobolevWeight (I := I) (M := M) i 4 *
+                  ∑' i, Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 4 *
                     (perModeConvolution
-                      (TensorEigenIdx.lambda (I := I) (M := M) i)
+                      (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
                       (fun s => (timeModeCoeff (I := I) (M := M)
                         gforce i) s) t) ^ 2 ≤ C4) ∧
                 Summable (solutionFieldMass (I := I) (M := M) hT.le gforce 5) := by
@@ -158,6 +154,6 @@ theorem exists_uniform_background_lowRegularity_solution_with_weighted_mode_mass
   · exact summable_solution_mode_mass_five_of_integrated_galerkin_energy
       (I := I) (M := M) g hT.le gforce fseq Φ5 hconv hΦ5
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Solution
 
 end

@@ -21,7 +21,7 @@ noncomputable section
 
 open Set Filter Metric MeasureTheory Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 open DifferentialGeometry.Analysis (pair_eq_zero_on_half_ball_of_dbar_bound)
@@ -283,7 +283,7 @@ private theorem image_germs_eq_of_regular_interior_limit_of_disk_map_data
     let proj := chartLeadingPlaneProjection g p p (ξ a)
     let F₁ : ℂ → ℂ := fun z => proj (X₁ z)
     let F₂ : ℂ → ℂ := fun z => proj (X₂ z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ a i).re)
     have hUa := hU₁.contMDiffAt (hs₁.mem_nhds has)
     have hξ : ContDiffAt ℝ 1 ξ a :=

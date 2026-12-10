@@ -223,39 +223,39 @@ theorem isConj_zpow {G : Type*} [Group G] {a b : G} (h : IsConj a b) (n : ℤ) :
   obtain ⟨c, hc⟩ := isConj_iff.mp h
   exact isConj_iff.mpr ⟨c, by rw [← hc, conj_zpow]⟩
 
-theorem FreeLoop.conjugacyClass_comp_circlePow [PathConnectedSpace X] (γ : freeLoop X) (n : ℤ)
+theorem LoopSpace.conjugacyClass_comp_circlePow [PathConnectedSpace X] (γ : freeLoop X) (n : ℤ)
     (x : X) :
-    FreeLoop.conjugacyClass (γ.comp (circlePow n)) x =
-      ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative γ x ^ n) := by
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass (γ.comp (circlePow n)) x =
+      ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative γ x ^ n) := by
   classical
   have q : Path x (γ 0) := PathConnectedSpace.somePath x (γ 0)
-  have hA := FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q
+  have hA := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q
     (⟨γ.comp (circlePow n), comp_circlePow_apply_zero γ n⟩ : basedCircleLoop (γ 0))
-  have hB : ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative γ x) =
+  have hB : ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative γ x) =
       ConjClasses.mk (loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0))) :=
-    FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0))
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0))
   have hrep : loopRepresentativeAlong q
       (⟨γ.comp (circlePow n), comp_circlePow_apply_zero γ n⟩ : basedCircleLoop (γ 0)) =
       loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0)) ^ n := by
     unfold loopRepresentativeAlong
     rw [basedCircleFundamentalGroupClass_comp_circlePow γ n, map_zpow]
-  calc FreeLoop.conjugacyClass (γ.comp (circlePow n)) x
+  calc DifferentialGeometry.Topology.LoopSpace.conjugacyClass (γ.comp (circlePow n)) x
       = ConjClasses.mk (loopRepresentativeAlong q
         (⟨γ.comp (circlePow n), comp_circlePow_apply_zero γ n⟩ : basedCircleLoop (γ 0))) := hA
     _ = ConjClasses.mk (loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0)) ^ n) := by
           rw [hrep]
-    _ = ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative γ x ^ n) :=
+    _ = ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative γ x ^ n) :=
           ConjClasses.mk_eq_mk_iff_isConj.mpr
             (isConj_zpow (ConjClasses.mk_eq_mk_iff_isConj.mp hB).symm n)
 
-theorem FreeLoop.conjugacyClass_comp_of_lift_intShift [PathConnectedSpace X] (γ : freeLoop X)
+theorem LoopSpace.conjugacyClass_comp_of_lift_intShift [PathConnectedSpace X] (γ : freeLoop X)
     (ρ : C(loopCircle, loopCircle)) (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
     (hlift : ∀ t : ℝ, ((f t : ℝ) : loopCircle) = ρ ((t : ℝ) : loopCircle))
     (hp : ∀ t : ℝ, f (t + 1) = f t + (n : ℝ)) (x : X) :
-    FreeLoop.conjugacyClass (γ.comp ρ) x =
-      ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative γ x ^ n) := by
-  rw [FreeLoop.conjugacyClass_eq_of_homotopic
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass (γ.comp ρ) x =
+      ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative γ x ^ n) := by
+  rw [DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_of_homotopic
     (freeLoop_comp_homotopic_circlePow γ ρ f hc n hlift hp) x]
-  exact FreeLoop.conjugacyClass_comp_circlePow γ n x
+  exact DifferentialGeometry.Topology.LoopSpace.conjugacyClass_comp_circlePow γ n x
 
 end DifferentialGeometry.Topology

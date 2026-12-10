@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem exists_primitive_closed_geodesic (g : SmoothRiemannianMetric torusModel Torus)
     (hflat : ∀ (x : Torus) (v w : TangentSpace torusModel x),
@@ -17,7 +17,7 @@ theorem exists_primitive_closed_geodesic (g : SmoothRiemannianMetric torusModel 
     ∃ loop : freeLoop Torus,
       _root_.Topology.IsEmbedding loop ∧
       ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop) ∧
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic (I := torusModel) g
+      DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic (I := torusModel) g
         (loopLift loop) ∧
       ∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
         e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1) := by
@@ -65,8 +65,8 @@ theorem exists_primitive_closed_geodesic (g : SmoothRiemannianMetric torusModel 
     exact (DifferentialGeometry.Topology.torusFundamentalGroup).apply_symm_apply
       ((Multiplicative.ofAdd (1 : ℤ)), 1)
   obtain ⟨loop, hemb, hsm, hgeo, hprim, β, hβ⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.exists_closed_geodesic_of_primitive_class
+    DifferentialGeometry.Geometry.Exponential.Flat.exists_closed_geodesic_of_primitive_class
       g hflat γ ⟨e, he⟩
   exact ⟨loop, hemb, hsm, hgeo, hprim⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

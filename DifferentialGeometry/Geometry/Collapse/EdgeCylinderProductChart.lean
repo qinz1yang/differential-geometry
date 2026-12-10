@@ -33,10 +33,10 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Manifold
+open DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -85,7 +85,7 @@ theorem exists_edgeCylinderProductChart {N W S : Type} [MetricSpace N] [ChartedS
   have hΘfun : (Θ : ℝ × S → N) = fun q : ℝ × S => Ψ (q.1, φ q.2) := funext hΘ
   refine ⟨Θ, fun p => ?_, fun p v w => ?_⟩
   · rw [hΘ, show Ψ = splittingProductDiffeomorph G hk hnorm e from rfl,
-      splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
+      DifferentialGeometry.Geometry.Metric.Approximation.splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
       IsometryEquiv.apply_symm_apply]
     rfl
   · have hk1 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)

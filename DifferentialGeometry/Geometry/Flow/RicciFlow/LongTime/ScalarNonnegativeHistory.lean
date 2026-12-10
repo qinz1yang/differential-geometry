@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -24,10 +24,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem scalar_nonnegative_on_Ico {a b : ℝ} (ha : 0 ≤ a)
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     (hcar : Ico a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hinit : ∀ x, 0 ≤ metricScalarAt (S.metric a) x)
     {t : ℝ} (ht : t ∈ Ico a b) (x : P.Carrier) :
@@ -46,7 +46,7 @@ theorem scalar_nonnegative_on_Ico {a b : ℝ} (ha : 0 ≤ a)
   linarith
 
 theorem scalar_nonnegative_on_Icc {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hinit : ∀ x, 0 ≤ metricScalarAt (S.metric a) x) :
     ∀ t ∈ Icc a b, ∀ x, 0 ≤ metricScalarAt (S.metric t) x := by
@@ -73,7 +73,7 @@ theorem scalar_nonnegative_on_Icc {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     (by rw [hclosure]; exact ht)
 
 theorem flowVolume_antitone_of_nonnegative {a b : ℝ}
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x, 0 ≤ metricScalarAt (S.metric t) x) :
     AntitoneOn (flowVolume S) (Icc a b) := by
@@ -90,24 +90,24 @@ theorem flowVolume_antitone_of_nonnegative {a b : ℝ}
     simpa only [zero_mul] using h
 
 theorem smooth_nonnegative_volume {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hinit : ∀ x, 0 ≤ metricScalarAt (S.metric a) x) :
     (∀ x, 0 ≤ metricScalarAt (S.metric b) x) ∧
-      riemannianVolumeMeasure ThreeModel P.Carrier (S.metric b) univ ≤
-        riemannianVolumeMeasure ThreeModel P.Carrier (S.metric a) univ := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (S.metric b) univ ≤
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (S.metric a) univ := by
   have hR := scalar_nonnegative_on_Icc ha hab S hS hcar hreg hinit
   refine ⟨hR b ⟨hab, le_rfl⟩, ?_⟩
   have hanti := flowVolume_antitone_of_nonnegative S hS hcar hreg
     (fun t ht => hR t ⟨ht.1.le, ht.2.le⟩)
   have hfin (t : ℝ) :
-      riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t) univ ≠ ⊤ :=
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (S.metric t) univ ≠ ⊤ :=
     (riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := ThreeModel) (M := P.Carrier) _).measure_univ_lt_top.ne
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) _).measure_univ_lt_top.ne
   exact (ENNReal.toReal_le_toReal (hfin b) (hfin a)).mp
     (hanti ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩ hab)
 
-theorem event_nonnegative_of_eventually {H : ObservedHistory.{u}}
+theorem event_nonnegative_of_eventually {H : EventData.ObservedHistory.{u}}
     {i : Fin H.eventCount} {parameters : CutoffParameters}
     (R : GeometricCutoffRecord H i parameters)
     (hR : ∀ᶠ t in 𝓝[<] H.time i.succ,
@@ -118,18 +118,18 @@ theorem event_nonnegative_of_eventually {H : ObservedHistory.{u}}
   filter_upwards [hR] with t ht
   exact ht x.val
 
-theorem event_volume_le_of_eventually {H : ObservedHistory.{u}}
+theorem event_volume_le_of_eventually {H : EventData.ObservedHistory.{u}}
     {i : Fin H.eventCount} {parameters : CutoffParameters}
     (R : GeometricCutoffRecord H i parameters) (V : ℝ≥0∞)
     (hV : ∀ᶠ t in 𝓝[<] H.time i.succ,
-      riemannianVolumeMeasure ThreeModel (H.stage i.castSucc).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.castSucc).Carrier
         ((H.event i).incoming.flow.metric t) univ ≤ V) :
-    riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
       (H.initialMetric i.succ) univ ≤ V := by
   let G := (H.event i).incoming
   let : SigmaCompactSpace G.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         G.terminalRegularOpen.isOpen)
   obtain ⟨K, hK, hKle⟩ := event_volume_le_compact R
   have hterm := (H.event i).terminal.volume_compact_le_of_eventually_volume_le hK hV
@@ -147,7 +147,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
@@ -156,25 +156,25 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem stage_nonnegative_volume (H : ObservedHistory.{u})
+theorem stage_nonnegative_volume (H : EventData.ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) {a b : ℝ}
     (ha : a ∈ H.stageDomain j) (hb : b ∈ H.stageDomain j) (hab : a ≤ b)
     (hinit : ∀ x, 0 ≤ metricScalarAt (H.stageMetric j a) x) :
     (∀ x, 0 ≤ metricScalarAt (H.stageMetric j b) x) ∧
-      riemannianVolumeMeasure ThreeModel (H.stage j).Carrier (H.stageMetric j b) univ ≤
-        riemannianVolumeMeasure ThreeModel (H.stage j).Carrier (H.stageMetric j a) univ := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier (H.stageMetric j b) univ ≤
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier (H.stageMetric j a) univ := by
   have ha0 : 0 ≤ a := (H.stageDomain_subset j ha).1
   cases j using Fin.lastCases with
   | cast i =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at ha hb
-    simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc] at hinit ⊢
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at ha hb
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc] at hinit ⊢
     exact smooth_nonnegative_volume ha0 hab (H.event i).incoming.flow
       (H.event i).incoming.equation
       (fun t ht => ⟨ha.1.trans ht.1, ht.2.trans_lt hb.2⟩)
       (fun t ht => ⟨ha.1.trans_lt ht.1, ht.2.trans hb.2⟩) hinit
   | last =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at ha hb
-    simp only [ObservedHistory.stageMetric, Fin.lastCases_last] at hinit ⊢
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at ha hb
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last] at hinit ⊢
     split_ifs at hinit ⊢ with h
     · exact smooth_nonnegative_volume ha0 hab (H.finalSlab h).flow
         (H.finalSlab h).equation
@@ -182,22 +182,22 @@ theorem stage_nonnegative_volume (H : ObservedHistory.{u})
         (fun t ht => ⟨ha.1.trans_lt ht.1, ht.2.trans_le hb.2⟩) hinit
     · exact ⟨hinit, le_rfl⟩
 
-theorem history_nonnegative_volume (H : ObservedHistory.{u})
+theorem history_nonnegative_volume (H : EventData.ObservedHistory.{u})
     {parameters : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
     (a : Icc (0 : ℝ) H.horizon) (V : ℝ≥0∞)
     (hinit : ∀ x, 0 ≤ metricScalarAt (H.stageMetric (H.activeStage a) a) x)
-    (hV : riemannianVolumeMeasure ThreeModel (H.stage (H.activeStage a)).Carrier
+    (hV : riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage (H.activeStage a)).Carrier
       (H.stageMetric (H.activeStage a) a) univ ≤ V) :
     ∀ j : Fin (H.eventCount + 1), H.activeStage a ≤ j →
       ∀ t ∈ H.stageDomain j, a.val ≤ t →
         (∀ x, 0 ≤ metricScalarAt (H.stageMetric j t) x) ∧
-          riemannianVolumeMeasure ThreeModel (H.stage j).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier
             (H.stageMetric j t) univ ≤ V := by
   have hbase (j : Fin (H.eventCount + 1)) (hj : j = H.activeStage a)
       (t : ℝ) (ht : t ∈ H.stageDomain j) (hat : a.val ≤ t) :
       (∀ x, 0 ≤ metricScalarAt (H.stageMetric j t) x) ∧
-        riemannianVolumeMeasure ThreeModel (H.stage j).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier
           (H.stageMetric j t) univ ≤ V := by
     subst j
     obtain ⟨hs, hv⟩ := stage_nonnegative_volume H (H.activeStage a)
@@ -206,7 +206,7 @@ theorem history_nonnegative_volume (H : ObservedHistory.{u})
   refine Fin.induction (motive := fun j => H.activeStage a ≤ j →
     ∀ t ∈ H.stageDomain j, a.val ≤ t →
       (∀ x, 0 ≤ metricScalarAt (H.stageMetric j t) x) ∧
-        riemannianVolumeMeasure ThreeModel (H.stage j).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier
           (H.stageMetric j t) univ ≤ V) ?_ ?_
   · intro hj t ht hat
     exact hbase 0 (le_antisymm (Fin.zero_le _) hj) t ht hat
@@ -226,32 +226,32 @@ theorem history_nonnegative_volume (H : ObservedHistory.{u})
       H.time_strictMono (Fin.castSucc_lt_succ (i := i))
     have htail : ∀ᶠ v in 𝓝[<] H.time i.succ,
         (∀ x, 0 ≤ metricScalarAt ((H.event i).incoming.flow.metric v) x) ∧
-          riemannianVolumeMeasure ThreeModel (H.stage i.castSucc).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.castSucc).Carrier
             ((H.event i).incoming.flow.metric v) univ ≤ V := by
       filter_upwards [Ioo_mem_nhdsLT (max_lt hanext htime)] with v hv
       have hvdom : v ∈ H.stageDomain i.castSucc := by
-        simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico]
+        simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico]
         exact ⟨(le_max_right _ _).trans hv.1.le, hv.2⟩
       have h := ih hprev v hvdom ((le_max_left _ _).trans hv.1.le)
-      simpa only [ObservedHistory.stageMetric, Fin.lastCases_castSucc] using h
+      simpa only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc] using h
     have hnext := event_nonnegative_of_eventually (records i) (htail.mono fun _ h => h.1)
     have hvnext := event_volume_le_of_eventually (records i) V (htail.mono fun _ h => h.2)
     rw [← H.stageMetric_initial i.succ] at hnext hvnext
-    obtain ⟨hs, hv⟩ := stage_nonnegative_volume H i.succ (ObservedHistory.time_mem_stageDomain H _)
-      ht (ObservedHistory.time_le_of_mem_stageDomain H ht) hnext
+    obtain ⟨hs, hv⟩ := stage_nonnegative_volume H i.succ (EventData.ObservedHistory.time_mem_stageDomain H _)
+      ht (EventData.ObservedHistory.time_le_of_mem_stageDomain H ht) hnext
     exact ⟨hs, hv.trans hvnext⟩
 
-private theorem nonnegative_volume_transport {A B : OrientedThreeStage.{u}}
+private theorem nonnegative_volume_transport {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (hAB : A = B) {gA : A.Metric} {gB : B.Metric} (hg : HEq gA gB) {V : ℝ≥0∞}
     (h : (∀ x, 0 ≤ metricScalarAt gA x) ∧
-      riemannianVolumeMeasure ThreeModel A.Carrier gA univ ≤ V) :
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel A.Carrier gA univ ≤ V) :
     (∀ x, 0 ≤ metricScalarAt gB x) ∧
-      riemannianVolumeMeasure ThreeModel B.Carrier gB univ ≤ V := by
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel B.Carrier gB univ ≤ V := by
   subst hAB
   cases eq_of_heq hg
   exact h
 
-theorem regularSlice_tower_identification {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regularSlice_tower_identification {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {O : ObservationTower P g} (s : RegularSlice O) (n : ℕ) (hn : s.time ≤ (n : ℝ)) :
     let H := O.history n
     let t : Icc (0 : ℝ) H.horizon := ⟨s.time, s.positive.le, by rw [O.horizon_eq]; exact hn⟩
@@ -263,18 +263,18 @@ theorem regularSlice_tower_identification {P : OrientedThreeStage.{u}} {g : P.Me
       Fin.last J.eventCount := Fin.ext R.count_eq
   have hs := R.stage_eq (Fin.last s.history.eventCount)
   have hm := R.metric_heq (Fin.last s.history.eventCount) s.time (by
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc]
     exact ⟨s.preceding.le, le_rfl⟩)
   rw [hlast] at hs hm
   have hj : Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (H.activeStage t).isLt) 1)
       (Fin.last (H.restrict t).eventCount) = H.activeStage t := Fin.ext rfl
   have hr := H.restrict_stageMetric t (Fin.last (H.restrict t).eventCount) s.time (by
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc]
     exact ⟨H.activeStage_time_le t, le_rfl⟩)
   rw [hj] at hr
   exact ⟨hs, hm.trans hr⟩
 
-theorem regularSlice_nonnegative_volume {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regularSlice_nonnegative_volume {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (s₀ s : RegularSlice F.observation) (ht : s₀.time ≤ s.time)
     (h₀ : ∀ x, 0 ≤ metricScalarAt s₀.metric x) :

@@ -12,11 +12,11 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-theorem SeifertData.oneCone_counts (p : ℕ) (q : ℤ) (hports : d.ports = 2)
+theorem Data.SeifertData.oneCone_counts (p : ℕ) (q : ℤ) (hports : d.ports = 2)
     (hcones : d.cones = [(p, q)]) : d.k = 3 ∧ d.normals = [] ∧ d.fillingCount = 1 := by
   have h := d.ports_add_length_add_length
   rw [hports, hcones] at h
@@ -26,14 +26,14 @@ theorem SeifertData.oneCone_counts (p : ℕ) (q : ℤ) (hports : d.ports = 2)
   refine ⟨by omega, he, ?_⟩
   simp [SeifertData.fillingCount, hcones, he]
 
-theorem SeifertData.two_le_of_oneCone {p : ℕ} {q : ℤ} (hcones : d.cones = [(p, q)]) : 2 ≤ p :=
+theorem Data.SeifertData.two_le_of_oneCone {p : ℕ} {q : ℤ} (hcones : d.cones = [(p, q)]) : 2 ≤ p :=
   d.two_le_of_mem_cones (p, q) (by simp [hcones])
 
-theorem SeifertData.gcd_of_oneCone {p : ℕ} {q : ℤ} (hcones : d.cones = [(p, q)]) :
+theorem Data.SeifertData.gcd_of_oneCone {p : ℕ} {q : ℤ} (hcones : d.cones = [(p, q)]) :
     Int.gcd (p : ℤ) q = 1 :=
   d.gcd_eq_one_of_mem_cones (p, q) (by simp [hcones])
 
-theorem SeifertData.eq_oneConeData {p : ℕ} {q : ℤ} (hports : d.ports = 2)
+theorem Data.SeifertData.eq_oneConeData {p : ℕ} {q : ℤ} (hports : d.ports = 2)
     (hcones : d.cones = [(p, q)]) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1) :
     d = oneConeData p q hp hpq := by
   obtain ⟨hk, hn, _⟩ := SeifertData.oneCone_counts p q hports hcones
@@ -46,8 +46,8 @@ section Standard
 
 variable (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1)
 
-theorem exists_oneConePortCharts (C : SeifertBlockCharts W (oneConeData p q hp hpq)) :
-    ∃ D : SeifertBlockCharts W (oneConeData p q hp hpq),
+theorem exists_oneConePortCharts (C : BlockCharts.SeifertBlockCharts W (oneConeData p q hp hpq)) :
+    ∃ D : BlockCharts.SeifertBlockCharts W (oneConeData p q hp hpq),
       D.port = (coneFillingOf p q hp hpq).portEquiv hp ∧ D.matrix = C.matrix := by
   let ρ : Fin 3 ≃ Fin 3 := C.port.symm.trans ((coneFillingOf p q hp hpq).portEquiv hp)
   obtain ⟨D, hD, hmatrix⟩ := C.exists_pantsReindexedCharts rfl ρ
@@ -57,8 +57,8 @@ theorem exists_oneConePortCharts (C : SeifertBlockCharts W (oneConeData p q hp h
   change (coneFillingOf p q hp hpq).portEquiv hp (C.port.symm (C.port x)) = _
   rw [C.port.symm_apply_apply]
 
-theorem exists_oneConeNormalisedCharts (C : SeifertBlockCharts W (oneConeData p q hp hpq)) :
-    ∃ D : SeifertBlockCharts W (oneConeData p q hp hpq),
+theorem exists_oneConeNormalisedCharts (C : BlockCharts.SeifertBlockCharts W (oneConeData p q hp hpq)) :
+    ∃ D : BlockCharts.SeifertBlockCharts W (oneConeData p q hp hpq),
       D.port = ((coneFillingOf p q hp hpq).filledCharts.{u} hp).port ∧
         ∀ m, D.matrix m = ((coneFillingOf p q hp hpq).filledCharts.{u} hp).matrix m := by
   obtain ⟨D, hport, -⟩ := exists_oneConePortCharts p q hp hpq C
@@ -98,28 +98,28 @@ def oneConeStandardCarrier : CompactCarrier.{u} := (coneFillingOf p q hp hpq).fi
 theorem oneConeStandardCarrier_eq :
     oneConeStandardCarrier.{u} p q hp hpq = (coneFillingOf p q hp hpq).filledCarrier := rfl
 
-theorem exists_oneConeInteriorDiffeomorph (C : SeifertBlockCharts W d) (hports : d.ports = 2)
+theorem exists_oneConeInteriorDiffeomorph (C : BlockCharts.SeifertBlockCharts W d) (hports : d.ports = 2)
     (hcones : d.cones = [(p, q)]) :
     Nonempty (W.pieceInterior ⊤ ≃ₘ⟮W.model, (oneConeStandardCarrier.{u} p q hp hpq).model⟯
       (oneConeStandardCarrier.{u} p q hp hpq).pieceInterior ⊤) := by
-  have hd := SeifertData.eq_oneConeData hports hcones hp hpq
+  have hd := Seifert.Data.SeifertData.eq_oneConeData hports hcones hp hpq
   subst hd
   obtain ⟨D, hport, hmatrix⟩ := exists_oneConeNormalisedCharts p q hp hpq C
   exact ⟨D.compareInterior ((coneFillingOf p q hp hpq).filledCharts.{u} hp) hport hmatrix⟩
 
-def oneConeInteriorDiffeomorph (C : SeifertBlockCharts W d) (hports : d.ports = 2)
+def oneConeInteriorDiffeomorph (C : BlockCharts.SeifertBlockCharts W d) (hports : d.ports = 2)
     (hcones : d.cones = [(p, q)]) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, (oneConeStandardCarrier.{u} p q hp hpq).model⟯
       (oneConeStandardCarrier.{u} p q hp hpq).pieceInterior ⊤ :=
   Classical.choice (exists_oneConeInteriorDiffeomorph p q hp hpq C hports hcones)
 
-def oneConeInteriorGeometryOfCharts (C : SeifertBlockCharts W d) (hports : d.ports = 2)
+def oneConeInteriorGeometryOfCharts (C : BlockCharts.SeifertBlockCharts W d) (hports : d.ports = 2)
     (hcones : d.cones = [(p, q)])
     (G : (oneConeStandardCarrier.{u} p q hp hpq).InteriorGeometry ⊤) :
     W.InteriorGeometry ⊤ :=
   transportInteriorGeometry (oneConeInteriorDiffeomorph p q hp hpq C hports hcones) G
 
-theorem oneConeInteriorGeometryOfCharts_model (C : SeifertBlockCharts W d) (hports : d.ports = 2)
+theorem oneConeInteriorGeometryOfCharts_model (C : BlockCharts.SeifertBlockCharts W d) (hports : d.ports = 2)
     (hcones : d.cones = [(p, q)])
     (G : (oneConeStandardCarrier.{u} p q hp hpq).InteriorGeometry ⊤) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
@@ -133,4 +133,4 @@ theorem oneConeInteriorGeometryOfCharts_model (C : SeifertBlockCharts W d) (hpor
 
 end Standard
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

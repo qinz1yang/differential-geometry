@@ -14,14 +14,13 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -113,9 +112,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ne_zero_of_ne
 
 end DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 theorem exists_foldData_flat (σ : CompactShape) (h : σ.curv = .flat) : Nonempty σ.FoldData := by
   set τ := σ.toEuclidShape h with hτ
@@ -156,7 +155,7 @@ theorem exists_foldData_flat (σ : CompactShape) (h : σ.curv = .flat) : Nonempt
       zero_pow (by have := τ.two_le_p₂; omega)]
     simp only [zero_div, add_zero]
   have houter : ∀ z : ℂ, 0 < ‖z‖ → ‖z‖ < τ.cornerShrink →
-      z ∈ U ∧ F z = compactOuterGerm σ.p₃ z := by
+      z ∈ U ∧ F z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z := by
     intro z hz0 hz
     have hpo : z ∈ τ.pieceOuter := ⟨hz0, hz.trans τ.cornerShrink_lt_outerGermRadius⟩
     have hs := τ.strip_of_near 0 τ.wallSide_zero_zero (by rwa [sub_zero])
@@ -216,9 +215,9 @@ theorem exists_foldData_flat (σ : CompactShape) (h : σ.curv = .flat) : Nonempt
       rfl
     f_outer := fun z hz0 hz => houter z hz0 hz }⟩
 
-end CompactShape
+
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.nonempty_foldData (σ : Geometry.Euclidean.EuclidShape) : Nonempty σ.toCompactShape.FoldData :=
   σ.toCompactShape.exists_foldData_flat σ.toCompactShape_curv
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

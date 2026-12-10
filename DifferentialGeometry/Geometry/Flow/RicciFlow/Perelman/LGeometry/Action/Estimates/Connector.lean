@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveEnergy.ActionComparison
 
 noncomputable section
 open Set MeasureTheory Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Comparison
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -19,30 +19,30 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_le_reference_energy_add_scalar_bound
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (g : SmoothRiemannianMetric I M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (g : SmoothRiemannianMetric I M)
     (α : ℝ → M) {a b Λ C : ℝ} (hab : a ≤ b)
-    (href : IntervalIntegrable (fun t => g.inner (α t) (lVelocity α t) (lVelocity α t)) volume a b)
+    (href : IntervalIntegrable (fun t => g.inner (α t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α t)) volume a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b)
     (hmetric : ∀ t ∈ Ioo a b,
-      (S.metric (T - t ^ 2)).inner (α t) (lVelocity α t) (lVelocity α t) ≤
-        Λ * g.inner (α t) (lVelocity α t) (lVelocity α t))
+      (S.metric (T - t ^ 2)).inner (α t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α t) ≤
+        Λ * g.inner (α t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α t))
     (hscalar : ∀ t ∈ Ioo a b, S.scalar (T - t ^ 2) (α t) ≤ C) :
     lRegularizedAction S T α a b ≤ Λ / 2 * curveEnergy g α a b + (2 * C / 3) * (b ^ 3 - a ^ 3) := by
-  simpa only [lRegularizedAction, lRegularizedLagrangian, lVelocity] using
-    intervalIntegral_energy_add_potential_le (g := g)
+  simpa only [lRegularizedAction, lRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+    DifferentialGeometry.Geometry.Metric.CurveEnergy.intervalIntegral_energy_add_potential_le (g := g)
       (h := fun t => S.metric (T - t ^ 2))
       (V := fun t x => S.scalar (T - t ^ 2) x) (alpha := α) hab hmetric hscalar href hint
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedAction_le_of_compact_ball
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     (g : SmoothRiemannianMetric I M) (p q : M) {a b R Λ C : ℝ} (hab : a < b)
     (hR : riemannianEDistOf g p q < ENNReal.ofReal R)
     (hcompact : IsCompact (riemannianClosedBallOf g p R))
@@ -58,7 +58,7 @@ theorem exists_lRegularizedAction_le_of_compact_ball
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : MetricSpace M := TopologicalSpace.metrizableSpaceMetric M
   obtain ⟨α, hα, hstart, hend, hstay, henergy⟩ :=
-    exists_contMDiff_curve_energy_eq_of_isCompact_riemannianClosedBall (I := I) (M := M) g p q hab hR hcompact
+    DifferentialGeometry.Geometry.Metric.CurveEnergy.exists_contMDiff_curve_energy_eq_of_isCompact_riemannianClosedBall (I := I) (M := M) g p q hab hR hcompact
   have hα1 : ContMDiff 𝓘(ℝ, ℝ) I 1 α := hα.of_le (by norm_num)
   have hint : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b := by
     have hc := lRegularizedLagrangian_continuousOn_carrier (I := I) (M := M) S hS α hα1
@@ -66,12 +66,12 @@ theorem exists_lRegularizedAction_le_of_compact_ball
       hc.comp (f := fun t : ℝ => (T, t))
         (continuous_const.prodMk continuous_id).continuousOn htime
     exact hh.intervalIntegrable_of_Icc hab.le
-  have href : IntervalIntegrable (fun t => g.inner (α t) (lVelocity α t) (lVelocity α t)) volume a b := by
+  have href : IntervalIntegrable (fun t => g.inner (α t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α t) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α t)) volume a b := by
     apply IntegrableOn.intervalIntegrable
     rw [uIcc_of_le hab.le]
     exact integrableOn_inner_mfderiv_self_of_contMDiffOn (I := I) (a := a) (b := b) g hα1.contMDiffOn
   have hle := lRegularizedAction_le_reference_energy_add_scalar_bound S T g α hab.le href hint
-    (fun t ht => hmetric t ht (α t) (hstay (Ioo_subset_Icc_self ht)) (lVelocity α t))
+    (fun t ht => hmetric t ht (α t) (hstay (Ioo_subset_Icc_self ht)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity α t))
     (fun t ht => hscalar t ht (α t) (hstay (Ioo_subset_Icc_self ht)))
   rw [henergy] at hle
   refine ⟨α, hα, hstart, hend, hstay, ?_⟩
@@ -86,17 +86,17 @@ end
 
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lRegularizedAction_le_of_curvature_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {u s K : ℝ} (hK : 0 ≤ K) (hus : u ≤ s)
     (hcarrier : Icc u s ⊆ D.carrier) (hregular : Ioo u s ⊆ D.regular)
     (hRm : ∀ t ∈ Icc u s, ∀ x : M,
@@ -131,7 +131,7 @@ theorem exists_lRegularizedAction_le_of_curvature_bound
     exact (le_abs_self _).trans (hh.trans (mul_le_mul_of_nonneg_left hn (sq_nonneg _)))
 
 theorem exists_lRegularizedAction_le_of_backward_ball
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {u s K : ℝ} (hK : 0 ≤ K) (hus : u ≤ s)
     (hcarrier : Icc u s ⊆ D.carrier) (hregular : Ioo u s ⊆ D.regular)
     (hRm : ∀ t ∈ Icc u s, ∀ x : M,
@@ -211,21 +211,21 @@ section BackwardPatch
 
 noncomputable section
 open Set Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem volume_and_connector_action_bound_of_backward_ball
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {u s K : ℝ} (hK : 0 ≤ K) (hus : u ≤ s)
     (hcarrier : Icc u s ⊆ D.carrier) (hregular : Ioo u s ⊆ D.regular)
     (hRm : ∀ t ∈ Icc u s, ∀ x : M,
@@ -250,7 +250,7 @@ theorem volume_and_connector_action_bound_of_backward_ball
               2 * (Module.finrank ℝ E : ℝ)^2 * K * r^2) * Real.sqrt Emax := by
   intro V
   have hV : IsOpen V := isOpen_lt
-    (Geometry.Riemannian.continuous_riemannianEDist (S.metric s) p) continuous_const
+    (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric s) p) continuous_const
   have hmetric (x : M) (v w : TangentSpace I x) :
       (S.metric s).inner x v w =
         (S.metric s).inner (id x) (mfderiv I I (@id M) x v) (mfderiv I I (@id M) x w) := by
@@ -279,8 +279,8 @@ end
 
 noncomputable section
 open Set Function Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman
 
@@ -290,10 +290,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N] [SigmaCompactSpace N]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_volume_and_connector_action_bound_of_terminal_map
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric I N) (f : M → N)
     (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Injective f)
     {u s K : ℝ} (hK : 0 ≤ K) (hus : u ≤ s)

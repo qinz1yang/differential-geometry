@@ -29,7 +29,7 @@ def prescribedAccuracy (q : CutoffParameters) (T : ℝ) {d : ℝ} (hd : 0 < d)
     (hdone : d < 1) : CutoffParameters :=
   q.spliceAfter (constDeltaAfter q hd hdone) T
 
-theorem exists_prescribed_accuracy_records {J : ObservedHistory.{u}} (q : CutoffParameters)
+theorem exists_prescribed_accuracy_records {J : EventData.ObservedHistory.{u}} (q : CutoffParameters)
     {T d : ℝ} (hd : 0 < d) (hdone : d < 1)
     (hanti : AntitoneOn q.delta (Icc 0 T)) (hjoin : d ≤ q.delta T)
     (hcut : ∀ i : Fin J.eventCount, T < J.time i.succ → q.delta (J.time i.succ) ≤ d) :
@@ -82,11 +82,11 @@ theorem exists_prescribed_accuracy_records {J : ObservedHistory.{u}} (q : Cutoff
     choose S hS using hnew
     refine ⟨S, hS, ?_⟩
     intro i
-    exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+    exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
       rfl rfl rfl rfl HEq.rfl rfl rfl rfl rfl
       (R i).static (S i).static (hS i).2.2.2.2.2 (hwin i)
 
-theorem quadParameters_prescribed {J : ObservedHistory.{u}}
+theorem quadParameters_prescribed {J : EventData.ObservedHistory.{u}}
     (R : ∀ i : Fin J.eventCount, GeometricCutoffRecord J i quadParameters)
     (hwin : ∀ i b, ((R i).static b).hasCanonicalWindow) :
     ∃ p : CutoffParameters, AntitoneOn p.delta (Ici 0) ∧

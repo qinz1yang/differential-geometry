@@ -21,7 +21,7 @@ universe u v w x y z
 
 namespace DifferentialGeometry.Topology
 
-namespace ContinuousLinearMap
+namespace Manifold
 
 variable
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -88,7 +88,7 @@ theorem transverseEquiv_apply
     transverseEquiv L w hL hw hdim p = L p.1 + p.2 • w := by
   rfl
 
-end ContinuousLinearMap
+end Manifold
 
 namespace SmoothEmbeddingRealNormalAtlas
 
@@ -154,7 +154,7 @@ noncomputable def transverseEquivAt
     (hw : w₀ ∉ Set.range (mfderiv I J f x)) :
     (TangentSpace I x × ℝ) ≃L[ℝ] TangentSpace J (f x) := by
   change (E × ℝ) ≃L[ℝ] F
-  exact DifferentialGeometry.Topology.ContinuousLinearMap.transverseEquiv
+  exact DifferentialGeometry.Topology.Manifold.transverseEquiv
     (mfderiv I J f x) w₀ (C.mfderiv_injective hn x) hw hdim
 
 set_option backward.isDefEq.respectTransparency false in
@@ -169,7 +169,7 @@ theorem transverseEquivAt_apply
     (p : TangentSpace I x × ℝ) :
     C.transverseEquivAt hn hdim x w₀ hw p =
       mfderiv I J f x p.1 + p.2 • w₀ := by
-  exact DifferentialGeometry.Topology.ContinuousLinearMap.transverseEquiv_apply
+  exact DifferentialGeometry.Topology.Manifold.transverseEquiv_apply
     (E := E) (F := F) (mfderiv I J f x) w₀
       (C.mfderiv_injective hn x) hw hdim p
 

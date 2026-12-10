@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [Nontrivial X]
 
@@ -90,7 +90,7 @@ theorem exists_local_polynomial_packing_of_fourPointComparison
     rw [div_div]
   simpa only [he] using hb
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
@@ -100,7 +100,7 @@ set_option autoImplicit false
 open Set Filter Real
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -136,7 +136,7 @@ theorem exists_local_roughDim_le_of_fourPointComparison
     exact ⟨h, hh, hB, m, hmn, Metric.roughDim_le_of_polynomial_bound hC.le hpack,
       fun _ hb => Metric.roughVolume_eq_zero_of_polynomial_bound hC.le hb hpack⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 set_option autoImplicit false
@@ -145,7 +145,7 @@ open Set Metric Topology Real
 open Filter
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_local_fourPointComparison_preimage
     {X Y : Type*} [MetricSpace X] [MetricSpace Y] {κ : ℝ}
@@ -261,11 +261,10 @@ theorem locallyCompactSpace_ball_of_intrinsic_local_comparison_and_dimH
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves o hL ⟨p, hp⟩).mp
     (hlocal ⟨p, hp⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 namespace Metric
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem hasAnglesAt_of_intrinsic_ball_local_comparison
     {X : Type*} [MetricSpace X]
@@ -276,11 +275,11 @@ theorem hasAnglesAt_of_intrinsic_ball_local_comparison
     (hlocal : ∀ z : ball p L, ∃ Ω : Set (ball p L),
       @IsOpen (ball p L)
         (intrinsicBallMetricSpace hcurves p hL).toUniformSpace.toTopologicalSpace Ω ∧
-      @fourPointComparison (ball p L)
+      @DifferentialGeometry.Geometry.Comparison.fourPointComparison (ball p L)
         (intrinsicBallMetricSpace hcurves p hL) κ Ω ∧ z ∈ Ω)
     {z : X} (hz : z ∈ ball p L) : HasAnglesAt z := by
   obtain ⟨Ω, hΩ, hc, hzΩ⟩ :=
-    (exists_local_fourPointComparison_intrinsicBall_iff hcurves p hL ⟨z, hz⟩).mp
+    (DifferentialGeometry.Geometry.Comparison.exists_local_fourPointComparison_intrinsicBall_iff hcurves p hL ⟨z, hz⟩).mp
       (hlocal ⟨z, hz⟩)
   exact hasAnglesAt_of_local_fourPointComparison hκ hΩ hc hzΩ
 

@@ -13,9 +13,9 @@ noncomputable section
 open Bundle Manifold Set Filter MeasureTheory TopologicalSpace
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -25,7 +25,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-local instance Volume.instMeasurableSpaceM (P : PointedRiemannianManifold.{u, uE, uH} I) :
+local instance instMeasurableSpaceM (P : PointedRiemannianManifold.{u, uE, uH} I) :
     MeasurableSpace P.M := borel P.M
 private local instance (P : PointedRiemannianManifold.{u, uE, uH} I) :
     BorelSpace P.M := ⟨rfl⟩
@@ -50,12 +50,12 @@ theorem PointedRiemannianConvergenceMaps.tendsto_setLIntegral_image
   obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
   obtain ⟨N, hN⟩ := Phi.source_subset hK'
   have hsrc (i : ℕ) : K' ⊆ (Phi.partialDiffeomorph (i + N)).source := hN (i + N) (by omega)
-  choose gs hgs using fun i => exists_smooth_riemannian_metric_eq_pullback_on_compact
+  choose gs hgs using fun i => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.exists_smooth_riemannian_metric_eq_pullback_on_compact
     (Phi.partialDiffeomorph (i + N)) hK' (hsrc i) (X.obj (phi (i + N))).metric P.metric
   let U : Opens P.M := ⟨interior K', isOpen_interior⟩
   have hU (i : ℕ) : (U : Set P.M) ⊆ (Phi.partialDiffeomorph (i + N)).source :=
     interior_subset.trans (hsrc i)
-  have hmetric : TendstoUniformlyOn (fun i x => metricDerivNorm (I := I) 0 (gs i) P.metric P.metric x)
+  have hmetric : TendstoUniformlyOn (fun i x => DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 (gs i) P.metric P.metric x)
       (fun _ => 0) atTop K := by
     rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
@@ -66,8 +66,8 @@ theorem PointedRiemannianConvergenceMaps.tendsto_setLIntegral_image
       Phi (i + N) (gs i) K U 0 U.isOpen hKK' (hU i)
       (fun x hx v w => hgs i x (interior_subset hx) v w)] at hb
     intro x hx
-    have hn : 0 ≤ metricDerivNorm (I := I) 0 (gs i) P.metric P.metric x := Real.sqrt_nonneg _
-    have hp := derivNorm_le_sup (I := I) hK (a := 0) (p := 0) le_rfl
+    have hn : 0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 (gs i) P.metric P.metric x := Real.sqrt_nonneg _
+    have hp := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hK (a := 0) (p := 0) le_rfl
       (gs i) P.metric P.metric (x := x) hx
     simpa only [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hn] using hp.trans_lt hb
   let μ := riemannianVolumeMeasure (I := I) (M := P.M) P.metric
@@ -98,7 +98,7 @@ theorem PointedRiemannianConvergenceMaps.tendsto_setLIntegral_image
   apply Eventually.of_forall
   intro i
   dsimp only
-  exact (setLIntegral_image_partialDiffeomorph (Phi.partialDiffeomorph (i + N))
+  exact (Analysis.Integration.Measure.setLIntegral_image_partialDiffeomorph (Phi.partialDiffeomorph (i + N))
     (gs i) (X.obj (phi (i + N))).metric U (hU i)
     (fun x hx v w => hgs i x (interior_subset hx) v w)
     hK.measurableSet hKK' (fs (phi (i + N)))).symm
@@ -164,4 +164,4 @@ theorem PointedRiemannianConvergenceMaps.lintegral_eq_of_tendsto_of_tightness
     (fun i => μ (phi i)) (fun i => fs (phi i)) (fun i K => Phi.map i '' K)
     ν f hlocal htight' htotal
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

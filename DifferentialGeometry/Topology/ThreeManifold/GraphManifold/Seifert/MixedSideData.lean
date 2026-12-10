@@ -12,11 +12,10 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace MixedStage
 
-open SplitTube
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {SD : σ.SplitData h}
@@ -50,4 +49,4 @@ theorem existsMixedSideData : ExistsMixedSideData.{u} := by
   exact MixedStage.exists_sideData_of_collarGerm
     (MixedStage.sideDataGerm fun t => Classical.choice (σ.nonempty_sideCap h SD hlin K t))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

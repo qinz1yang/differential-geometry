@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Loca
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+
 @[expose] public section
 
 
@@ -19,15 +21,15 @@ noncomputable section
 open Filter Matrix Set
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.Volume
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -49,19 +51,19 @@ theorem hasDerivAt_denRatio
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I n γ t)
     (hVdiff : ∀ i,
       DifferentiableAt ℝ (chartRepAt (I := I) γ (V i) t) t)
-    (hpos : 0 < (curveGram (I := I) g γ V t).det)
+    (hpos : 0 < (Gram.curveGram (I := I) g γ V t).det)
     (hW : ∀ i j, jacobiWronskian g γ (V i) (V j) t = 0) :
     HasDerivAt
-      (fun r => curveDensity (I := I) g γ V r / hyperbolicDensity q d r)
-      ((curveDensity (I := I) g γ V t / hyperbolicDensity q d t) *
-        (curveMean (I := I) g γ V t - hyperbolicMeanCurv q d t)) t := by
-  have hden : HasDerivAt (curveDensity (I := I) g γ V)
-      (curveMean (I := I) g γ V t * curveDensity (I := I) g γ V t) t := by
+      (fun r => Gram.curveDensity (I := I) g γ V r / HyperbolicModel.hyperbolicDensity q d r)
+      ((Gram.curveDensity (I := I) g γ V t / HyperbolicModel.hyperbolicDensity q d t) *
+        (curveMean (I := I) g γ V t - HyperbolicModel.hyperbolicMeanCurv q d t)) t := by
+  have hden : HasDerivAt (Gram.curveDensity (I := I) g γ V)
+      (curveMean (I := I) g γ V t * Gram.curveDensity (I := I) g γ V t) t := by
     refine (hasDerivAt_symmDen (I := I) hn g γ V t hγ hVdiff hpos hW).congr_deriv ?_
     rw [curveMean, curveShape]
   exact hasDerivAt_hyperbolicRatio
     (j' := fun r => curveMean (I := I) g γ V r *
-      curveDensity (I := I) g γ V r)
+      Gram.curveDensity (I := I) g γ V r)
     (m := curveMean (I := I) g γ V) hq ht hden rfl
 
 omit [FiniteDimensional ℝ E]
@@ -80,8 +82,8 @@ theorem denRatio_ge_of_dir
           g.inner (γ t) (∑ i, v i • V i t) (∑ i, v i • V i t)) :
     ∃ C : ℝ, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : ℝ),
-        C ≤ curveDensity (I := I) g γ V t /
-          hyperbolicDensity q (Fintype.card ι) t := by
+        C ≤ Gram.curveDensity (I := I) g γ V t /
+          HyperbolicModel.hyperbolicDensity q (Fintype.card ι) t := by
   refine ⟨(B / 2) ^ Fintype.card ι,
     pow_pos (div_pos hB (by norm_num)) _, ?_⟩
   filter_upwards [hLI, hdir, hyperbolicSn_le_two q, self_mem_nhdsWithin]
@@ -90,15 +92,15 @@ theorem denRatio_ge_of_dir
   have hgram := curveGram_posDef (I := I) g γ V t hLIt
   have hray : ∀ v : EuclideanSpace ℝ ι, ‖v‖ = 1 →
       (B * t) ^ 2 ≤ RCLike.re
-        (dotProduct (star ⇑v) (Matrix.mulVec (curveGram (I := I) g γ V t) ⇑v)) := by
+        (dotProduct (star ⇑v) (Matrix.mulVec (Gram.curveGram (I := I) g γ V t) ⇑v)) := by
     intro v hv
     have hquad := curveGram_dotVec (I := I) g γ V t (⇑v)
     change (B * t) ^ 2 ≤
-      dotProduct (star ⇑v) (Matrix.mulVec (curveGram (I := I) g γ V t) ⇑v)
+      dotProduct (star ⇑v) (Matrix.mulVec (Gram.curveGram (I := I) g γ V t) ⇑v)
     rw [hquad]
     exact hdirT v hv
   have hdet := Matrix.sqrt_pow_le_sqrt_det_of_rayleigh
-    (A := curveGram (I := I) g γ V t) (a := (B * t) ^ 2)
+    (A := Gram.curveGram (I := I) g γ V t) (a := (B * t) ^ 2)
     hgram.posSemidef (sq_nonneg _) hray
   have hsqrt :
       Real.sqrt (((B * t) ^ 2) ^ Fintype.card ι) =
@@ -114,22 +116,22 @@ theorem denRatio_ge_of_dir
       _ = (B * t) ^ Fintype.card ι :=
         abs_of_nonneg (pow_nonneg (mul_nonneg hB.le ht.le) _)
   have hcurve :
-      (B * t) ^ Fintype.card ι ≤ curveDensity (I := I) g γ V t := by
+      (B * t) ^ Fintype.card ι ≤ Gram.curveDensity (I := I) g γ V t := by
     rw [← hsqrt]
-    simpa only [curveDensity] using hdet
-  have hmodel : hyperbolicDensity q (Fintype.card ι) t ≤
+    simpa only [Gram.curveDensity] using hdet
+  have hmodel : HyperbolicModel.hyperbolicDensity q (Fintype.card ι) t ≤
       (2 * t) ^ Fintype.card ι := by
     exact pow_le_pow_left₀ (hyperbolicSn_pos hq ht).le hsn _
   rw [le_div_iff₀ (hyperbolicDensity_pos hq ht)]
   calc
-    (B / 2) ^ Fintype.card ι * hyperbolicDensity q (Fintype.card ι) t ≤
+    (B / 2) ^ Fintype.card ι * HyperbolicModel.hyperbolicDensity q (Fintype.card ι) t ≤
         (B / 2) ^ Fintype.card ι * (2 * t) ^ Fintype.card ι :=
       mul_le_mul_of_nonneg_left hmodel (pow_nonneg (div_nonneg hB.le (by norm_num)) _)
     _ = (B * t) ^ Fintype.card ι := by
       rw [← mul_pow]
       congr 1
       ring
-    _ ≤ curveDensity (I := I) g γ V t := hcurve
+    _ ≤ Gram.curveDensity (I := I) g γ V t := hcurve
 
 omit [NeZero (Module.finrank ℝ E)]
   [T2Space M]
@@ -149,15 +151,15 @@ theorem curveRatio_anti
     (hW : ∀ t ∈ Ioo (0 : ℝ) b, ∀ i j,
       jacobiWronskian g γ (V i) (V j) t = 0)
     (hmean : ∀ t ∈ Ioo (0 : ℝ) b,
-      curveMean (I := I) g γ V t ≤ hyperbolicMeanCurv q d t) :
+      curveMean (I := I) g γ V t ≤ HyperbolicModel.hyperbolicMeanCurv q d t) :
     AntitoneOn
-      (fun t => curveDensity (I := I) g γ V t / hyperbolicDensity q d t)
+      (fun t => Gram.curveDensity (I := I) g γ V t / HyperbolicModel.hyperbolicDensity q d t)
       (Ioo (0 : ℝ) b) := by
   let R : ℝ → ℝ := fun t =>
-    curveDensity (I := I) g γ V t / hyperbolicDensity q d t
+    Gram.curveDensity (I := I) g γ V t / HyperbolicModel.hyperbolicDensity q d t
   have hR : ∀ t ∈ Ioo (0 : ℝ) b,
       HasDerivAt R
-        (R t * (curveMean (I := I) g γ V t - hyperbolicMeanCurv q d t)) t := by
+        (R t * (curveMean (I := I) g γ V t - HyperbolicModel.hyperbolicMeanCurv q d t)) t := by
     intro t ht
     simpa only [R] using
       hasDerivAt_denRatio (I := I) hn g γ V q t d hq ht.1 (hγ t ht)
@@ -171,7 +173,7 @@ theorem curveRatio_anti
     intro t ht
     exact (hR t ht).differentiableAt.differentiableWithinAt
   have hderiv : ∀ t ∈ Ioo (0 : ℝ) b,
-      R t * (curveMean (I := I) g γ V t - hyperbolicMeanCurv q d t) ≤ 0 := by
+      R t * (curveMean (I := I) g γ V t - HyperbolicModel.hyperbolicMeanCurv q d t) ≤ 0 := by
     intro t ht
     exact mul_nonpos_of_nonneg_of_nonpos (hRpos t ht).le
       (sub_nonpos.mpr (hmean t ht))
@@ -220,15 +222,15 @@ theorem curveMean_le_hyperbolic
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2)))
     (hRatioLower : ∃ C : ℝ, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : ℝ),
-        C ≤ curveDensity (I := I) g γ V t /
-          hyperbolicDensity (q * a) (Module.finrank ℝ E - 1) t) :
+        C ≤ Gram.curveDensity (I := I) g γ V t /
+          HyperbolicModel.hyperbolicDensity (q * a) (Module.finrank ℝ E - 1) t) :
     ∀ t ∈ Ioo (0 : ℝ) b,
       curveMean (I := I) g γ V t ≤
-        hyperbolicMeanCurv (q * a) (Module.finrank ℝ E - 1) t := by
+        HyperbolicModel.hyperbolicMeanCurv (q * a) (Module.finrank ℝ E - 1) t := by
   let d : ℕ := Module.finrank ℝ E - 1
   have hqa : 0 ≤ q * a := mul_nonneg hq ha.le
   let m' : ℝ → ℝ := fun t =>
-    -trace ((curveGram (I := I) g γ V t)⁻¹ *
+    -trace ((Gram.curveGram (I := I) g γ V t)⁻¹ *
         curveCurvGram (I := I) g γ V t) -
       trace ((curveShape (I := I) g γ V t) ^ 2)
   have hm : ∀ t ∈ Ioo (0 : ℝ) b,
@@ -236,7 +238,7 @@ theorem curveMean_le_hyperbolic
     intro t ht
     have hupos : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
         (curveVelocity (I := I) γ t) := by rw [hspeed t ht]; positivity
-    obtain ⟨e, hON, hEperp⟩ := exists_perp_pos (I := I) g (γ t)
+    obtain ⟨e, hON, hEperp⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g (γ t)
       (curveVelocity (I := I) γ t) hupos
     exact (mean_riccati_le (I := I) hn g γ V t q a
       (curveVelocity (I := I) γ t) rfl hcard hd ha (hspeed t ht)
@@ -249,7 +251,7 @@ theorem curveMean_le_hyperbolic
     intro t ht
     have hupos : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
         (curveVelocity (I := I) γ t) := by rw [hspeed t ht]; positivity
-    obtain ⟨e, hON, hEperp⟩ := exists_perp_pos (I := I) g (γ t)
+    obtain ⟨e, hON, hEperp⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g (γ t)
       (curveVelocity (I := I) γ t) hupos
     exact (mean_riccati_le (I := I) hn g γ V t q a
       (curveVelocity (I := I) γ t) rfl hcard hd ha (hspeed t ht)
@@ -257,10 +259,10 @@ theorem curveMean_le_hyperbolic
       (hLI t ht) (hW t ht) (hJ t ht) e hON hEperp
       hRic).2
   let R : ℝ → ℝ := fun t =>
-    curveDensity (I := I) g γ V t / hyperbolicDensity (q * a) d t
+    Gram.curveDensity (I := I) g γ V t / HyperbolicModel.hyperbolicDensity (q * a) d t
   have hR : ∀ t ∈ Ioo (0 : ℝ) b,
       HasDerivAt R
-        (R t * (curveMean (I := I) g γ V t - hyperbolicMeanCurv (q * a) d t)) t := by
+        (R t * (curveMean (I := I) g γ V t - HyperbolicModel.hyperbolicMeanCurv (q * a) d t)) t := by
     intro t ht
     simpa only [R, d] using
       hasDerivAt_denRatio (I := I) hn g γ V (q * a) t d hqa ht.1 (hγ t ht)
@@ -273,10 +275,10 @@ theorem curveMean_le_hyperbolic
   apply mean_le_hyperbolic_of_ratio hqa hd hm hmle hR hRpos
   simpa only [R, d] using hRatioLower
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 end
 
@@ -287,15 +289,15 @@ noncomputable section
 open Filter Matrix Set
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.Volume
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -346,15 +348,15 @@ theorem curveMean_le_on
           (curveVelocity (I := I) γ t))
     (hRatioLower : ∃ C : ℝ, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : ℝ),
-        C ≤ curveDensity (I := I) g γ V t /
-          hyperbolicDensity (q * a) (Module.finrank ℝ E - 1) t) :
+        C ≤ Gram.curveDensity (I := I) g γ V t /
+          HyperbolicModel.hyperbolicDensity (q * a) (Module.finrank ℝ E - 1) t) :
     ∀ t ∈ Ioo (0 : ℝ) b,
       curveMean (I := I) g γ V t ≤
-        hyperbolicMeanCurv (q * a) (Module.finrank ℝ E - 1) t := by
+        HyperbolicModel.hyperbolicMeanCurv (q * a) (Module.finrank ℝ E - 1) t := by
   let d : ℕ := Module.finrank ℝ E - 1
   have hqa : 0 ≤ q * a := mul_nonneg hq ha.le
   let m' : ℝ → ℝ := fun t =>
-    -trace ((curveGram (I := I) g γ V t)⁻¹ *
+    -trace ((Gram.curveGram (I := I) g γ V t)⁻¹ *
         curveCurvGram (I := I) g γ V t) -
       trace ((curveShape (I := I) g γ V t) ^ 2)
   have hm : ∀ t ∈ Ioo (0 : ℝ) b,
@@ -362,7 +364,7 @@ theorem curveMean_le_on
     intro t ht
     have hupos : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
         (curveVelocity (I := I) γ t) := by rw [hspeed t ht]; positivity
-    obtain ⟨e, hON, hEperp⟩ := exists_perp_pos (I := I) g (γ t)
+    obtain ⟨e, hON, hEperp⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g (γ t)
       (curveVelocity (I := I) γ t) hupos
     exact (mean_riccati_on (I := I) hn g γ V t q a
       (curveVelocity (I := I) γ t) rfl hcard hd ha (hspeed t ht)
@@ -375,7 +377,7 @@ theorem curveMean_le_on
     intro t ht
     have hupos : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
         (curveVelocity (I := I) γ t) := by rw [hspeed t ht]; positivity
-    obtain ⟨e, hON, hEperp⟩ := exists_perp_pos (I := I) g (γ t)
+    obtain ⟨e, hON, hEperp⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g (γ t)
       (curveVelocity (I := I) γ t) hupos
     exact (mean_riccati_on (I := I) hn g γ V t q a
       (curveVelocity (I := I) γ t) rfl hcard hd ha (hspeed t ht)
@@ -383,10 +385,10 @@ theorem curveMean_le_on
       (hLI t ht) (hW t ht) (hJ t ht) e hON hEperp
       (hRic t ht)).2
   let R : ℝ → ℝ := fun t =>
-    curveDensity (I := I) g γ V t / hyperbolicDensity (q * a) d t
+    Gram.curveDensity (I := I) g γ V t / HyperbolicModel.hyperbolicDensity (q * a) d t
   have hR : ∀ t ∈ Ioo (0 : ℝ) b,
       HasDerivAt R
-        (R t * (curveMean (I := I) g γ V t - hyperbolicMeanCurv (q * a) d t)) t := by
+        (R t * (curveMean (I := I) g γ V t - HyperbolicModel.hyperbolicMeanCurv (q * a) d t)) t := by
     intro t ht
     simpa only [R, d] using
       hasDerivAt_denRatio (I := I) hn g γ V (q * a) t d hqa ht.1 (hγ t ht)
@@ -399,10 +401,10 @@ theorem curveMean_le_on
   apply mean_le_hyperbolic_of_ratio hqa hd hm hmle hR hRpos
   simpa only [R, d] using hRatioLower
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 end
 
 open DifferentialGeometry.Geometry.Curvature
@@ -412,18 +414,17 @@ noncomputable section
 open Filter Set Bundle
 open scoped ContDiff Manifold Matrix.Norms.Elementwise Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
+
+
+
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -481,7 +482,7 @@ private lemma exists_coeff_ge
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartCoeff_sum
     (w : E) :
-    (∑ i, (toEuclidean (E := E) w) i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) = w := by
+    (∑ i, (toEuclidean (E := E) w) i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) = w := by
   let b :=
     (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).toBasis
   have hsum :
@@ -491,12 +492,12 @@ private lemma chartCoeff_sum
     simpa [b, EuclideanSpace.basisFun_apply] using
       (b.sum_repr (toEuclidean (E := E) w)).symm
   calc
-    (∑ i, (toEuclidean (E := E) w) i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
+    (∑ i, (toEuclidean (E := E) w) i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
         (toEuclidean (E := E)).symm
           (∑ i, (toEuclidean (E := E) w) i •
             EuclideanSpace.single i (1 : ℝ)) := by
       rw [map_sum]
-      simp only [map_smul, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
+      simp only [map_smul, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis_apply]
     _ = (toEuclidean (E := E)).symm (toEuclidean (E := E) w) :=
       congrArg (toEuclidean (E := E)).symm hsum.symm
     _ = w := (toEuclidean (E := E)).symm_apply_apply w
@@ -569,16 +570,16 @@ theorem exists_radial_base
       ∀ᶠ t in 𝓝[>] (0 : ℝ),
         ∀ d : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖d‖ = 1 →
           B ^ 2 ≤
-            g.inner (radialCurve (I := I) g p x t)
-              (radialJacobiField (I := I) g p (t • x)
-                (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) 1)
-              (radialJacobiField (I := I) g p (t • x)
-                (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) 1) := by
+            g.inner (Exponential.radialCurve (I := I) g p x t)
+              (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
+                (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) 1)
+              (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
+                (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) 1) := by
   classical
   let n : ℕ := Module.finrank ℝ E
   have hn : 0 < n := NeZero.pos n
   have hnR : 0 < (n : ℝ) := Nat.cast_pos.mpr hn
-  obtain ⟨B₀, hB₀, hunit⟩ := exists_unitCoeff_ge (I := I) g p
+  obtain ⟨B₀, hB₀, hunit⟩ := Radial.exists_unitCoeff_ge (I := I) g p
   let ε : ℝ := B₀ ^ 2 / (2 * (n : ℝ) ^ 2)
   have hε : 0 < ε := by
     dsimp only [ε]
@@ -603,34 +604,34 @@ theorem exists_radial_base
     htx.eventually ((expMapDiffeo (I := I) g p).open_source.mem_nhds
       (zero_mem_expMapDiffeo_source (I := I) g p))
   have hrad : ∀ᶠ t in 𝓝[>] (0 : ℝ),
-      ‖t • x‖ < expMapC2Radius (I := I) g p := by
+      ‖t • x‖ < Exponential.GaussLemma.expMapC2Radius (I := I) g p := by
     have hball := htx.eventually
-      (Metric.ball_mem_nhds (0 : E) (expMapC2Radius_pos (I := I) g p))
+      (Metric.ball_mem_nhds (0 : E) (Exponential.GaussLemma.expMapC2Radius_pos (I := I) g p))
     filter_upwards [hball] with t ht
     simpa only [Metric.mem_ball, dist_zero_right] using ht
-  have hzeroRad : ‖(0 : E)‖ < expMapC2Radius (I := I) g p := by
-    simpa using expMapC2Radius_pos (I := I) g p
+  have hzeroRad : ‖(0 : E)‖ < Exponential.GaussLemma.expMapC2Radius (I := I) g p := by
+    simpa using Exponential.GaussLemma.expMapC2Radius_pos (I := I) g p
   have hzeroSource : (0 : E) ∈ (expMapDiffeo (I := I) g p).source :=
     zero_mem_expMapDiffeo_source (I := I) g p
   have hbaseQuad
       (d : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
       dotProduct (⇑d) (Matrix.mulVec A₀ (⇑d)) =
-        g.inner p (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-          (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
+        g.inner p (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
+          (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := by
     dsimp only [A₀]
     rw [normalGram_radialMat (I := I) g p hzeroSource hzeroRad]
     rw [radialJacobiGram_quadratic (I := I) g p]
     have hpoint :
-        (expMap (I := I) g p
+        (Exponential.expMap (I := I) g p
           (show TangentSpace I p from (0 : E)) : M) = p :=
-      expMap_zero (I := I) g p
+      Exponential.expMap_zero (I := I) g p
     rw [hpoint]
     have hJzero (j : Fin (Module.finrank ℝ E)) :
-        radialJacobiField (I := I) g p 0 ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) 1 =
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j := by
+        Exponential.Variation.radialJacobiField (I := I) g p 0 ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) 1 =
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j := by
       rw [radialJacobi_one (I := I) g p 0 _ hzeroRad]
       simp only [tangentSpaceModelContinuousLinearEquiv_symm_apply]
-      rw [mfderiv_expMap_at_zero (I := I) g p]
+      rw [Exponential.Smoothness.AtZero.mfderiv_expMap_at_zero (I := I) g p]
       rfl
     simp_rw [hJzero]
     rfl
@@ -655,8 +656,8 @@ theorem exists_radial_base
     exact hpertN.trans_lt
       ((mul_lt_mul_of_pos_left hnorm (sq_pos_of_pos hnR)).trans_eq hscale)
   have hbaseNonneg : 0 ≤
-      g.inner p (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-        (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
+      g.inner p (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
+        (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := by
     have hself (w : E) : 0 ≤ g.inner p w w := by
       by_cases hw : w = 0
       · subst w
@@ -680,27 +681,27 @@ theorem exists_radial_base
     rcases abs_lt.mp hpert' with ⟨hlo, _⟩
     nlinarith [sq_pos_of_pos hB₀]
   have hAt : dotProduct (⇑d) (Matrix.mulVec A (⇑d)) =
-      g.inner (radialCurve (I := I) g p x t)
-        (radialJacobiField (I := I) g p (t • x)
-          (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) 1)
-        (radialJacobiField (I := I) g p (t • x)
-          (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) 1) := by
+      g.inner (Exponential.radialCurve (I := I) g p x t)
+        (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
+          (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) 1)
+        (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
+          (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) 1) := by
     dsimp only [A]
     rw [normalGram_radialMat (I := I) g p hsrcT hradT]
     rw [radialJacobiGram_quadratic (I := I) g p]
-    change g.inner (radialCurve (I := I) g p x t)
-        (∑ i, d i • radialJacobiField (I := I) g p (t • x)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
-        (∑ i, d i • radialJacobiField (I := I) g p (t • x)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1) = _
+    change g.inner (Exponential.radialCurve (I := I) g p x t)
+        (∑ i, d i • Exponential.Variation.radialJacobiField (I := I) g p (t • x)
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1)
+        (∑ i, d i • Exponential.Variation.radialJacobiField (I := I) g p (t • x)
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1) = _
     have hsum :
-        (∑ i, d i • radialJacobiField (I := I) g p (t • x)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1) =
-          radialJacobiField (I := I) g p (t • x)
-            (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) 1 :=
+        (∑ i, d i • Exponential.Variation.radialJacobiField (I := I) g p (t • x)
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) 1) =
+          Exponential.Variation.radialJacobiField (I := I) g p (t • x)
+            (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) 1 :=
       (radialJacobi_one_sum (I := I) g p (t • x) (⇑d) hradT).symm
     exact congrArg
-      (fun z => g.inner (radialCurve (I := I) g p x t) z z) hsum
+      (fun z => g.inner (Exponential.radialCurve (I := I) g p x t) z z) hsum
   rwa [hAt] at hquadLower
 
 omit [T2Space M]
@@ -714,16 +715,16 @@ theorem radialRatio_ge
     (hone : ∀ᶠ t in 𝓝[>] (0 : ℝ),
       ∀ c : EuclideanSpace ℝ ι, ‖c‖ = 1 →
         B ^ 2 ≤
-          g.inner (radialCurve (I := I) g p x t)
-            (radialJacobiField (I := I) g p (t • x)
+          g.inner (Exponential.radialCurve (I := I) g p x t)
+            (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
               (∑ i, c i • v i) 1)
-            (radialJacobiField (I := I) g p (t • x)
+            (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
               (∑ i, c i • v i) 1)) :
     ∃ C : ℝ, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : ℝ),
-        C ≤ curveDensity (I := I) g (radialCurve (I := I) g p x)
-            (fun i => radialJacobiField (I := I) g p x (v i)) t /
-          hyperbolicDensity q (Fintype.card ι) t := by
+        C ≤ Gram.curveDensity (I := I) g (Exponential.radialCurve (I := I) g p x)
+            (fun i => Exponential.Variation.radialJacobiField (I := I) g p x (v i)) t /
+          HyperbolicModel.hyperbolicDensity q (Fintype.card ι) t := by
   have htx : Tendsto (fun t : ℝ => t • x) (𝓝[>] (0 : ℝ)) (𝓝 (0 : E)) := by
     have hc : Continuous (fun t : ℝ => t • x) :=
       continuous_id.smul continuous_const
@@ -736,57 +737,57 @@ theorem radialRatio_ge
     exact htx.eventually ((expMapDiffeo (I := I) g p).open_source.mem_nhds
       (zero_mem_expMapDiffeo_source (I := I) g p))
   have hrad : ∀ᶠ t in 𝓝[>] (0 : ℝ),
-      ‖t • x‖ < expMapC2Radius (I := I) g p := by
+      ‖t • x‖ < Exponential.GaussLemma.expMapC2Radius (I := I) g p := by
     have hball := htx.eventually
-      (Metric.ball_mem_nhds (0 : E) (expMapC2Radius_pos (I := I) g p))
+      (Metric.ball_mem_nhds (0 : E) (Exponential.GaussLemma.expMapC2Radius_pos (I := I) g p))
     filter_upwards [hball] with t ht
     simpa only [Metric.mem_ball, dist_zero_right] using ht
   have hLI : ∀ᶠ t in 𝓝[>] (0 : ℝ),
       LinearIndependent ℝ fun i =>
-        radialJacobiField (I := I) g p x (v i) t := by
+        Exponential.Variation.radialJacobiField (I := I) g p x (v i) t := by
     filter_upwards [hsrc, hrad, self_mem_nhdsWithin] with t htsrc htrad ht
     change 0 < t at ht
-    exact radialJacobi_li (I := I) g p x hv ht.ne' htsrc htrad
+    exact JacobiRiccati.radialJacobi_li (I := I) g p x hv ht.ne' htsrc htrad
   have hdir : ∀ᶠ t in 𝓝[>] (0 : ℝ),
       ∀ c : EuclideanSpace ℝ ι, ‖c‖ = 1 →
         (B * t) ^ 2 ≤
-          g.inner (radialCurve (I := I) g p x t)
-            (∑ i, c i • radialJacobiField (I := I) g p x (v i) t)
-            (∑ i, c i • radialJacobiField (I := I) g p x (v i) t) := by
+          g.inner (Exponential.radialCurve (I := I) g p x t)
+            (∑ i, c i • Exponential.Variation.radialJacobiField (I := I) g p x (v i) t)
+            (∑ i, c i • Exponential.Variation.radialJacobiField (I := I) g p x (v i) t) := by
     filter_upwards [hone, hrad, self_mem_nhdsWithin] with t honeT htrad ht
     change 0 < t at ht
     intro c hc
-    let J := radialJacobiField (I := I) g p (t • x) (∑ i, c i • v i) 1
+    let J := Exponential.Variation.radialJacobiField (I := I) g p (t • x) (∑ i, c i • v i) 1
     have hsum :
-        (∑ i, c i • radialJacobiField (I := I) g p x (v i) t) = t • J := by
+        (∑ i, c i • Exponential.Variation.radialJacobiField (I := I) g p x (v i) t) = t • J := by
       rw [← radialJacobi_sum_at (I := I) g p x v (⇑c) t htrad]
       rw [radialJacobi_scale (I := I) g p x (∑ i, c i • v i) t]
       dsimp only [J]
       rw [radialJacobi_one_smul (I := I) g p (t • x)
         (∑ i, c i • v i) t htrad]
-    have hscale_aux (z : TangentSpace I (radialCurve (I := I) g p x t)) :
-        g.inner (radialCurve (I := I) g p x t) (t • z) (t • z) =
-          t ^ 2 * g.inner (radialCurve (I := I) g p x t) z z := by
+    have hscale_aux (z : TangentSpace I (Exponential.radialCurve (I := I) g p x t)) :
+        g.inner (Exponential.radialCurve (I := I) g p x t) (t • z) (t • z) =
+          t ^ 2 * g.inner (Exponential.radialCurve (I := I) g p x t) z z := by
       rw [map_smul (g.inner _), smul_apply,
         map_smul (g.inner _ z), smul_eq_mul, smul_eq_mul]
       ring
-    have hscale : g.inner (radialCurve (I := I) g p x t) (t • J) (t • J) =
-        t ^ 2 * g.inner (radialCurve (I := I) g p x t) J J := hscale_aux J
+    have hscale : g.inner (Exponential.radialCurve (I := I) g p x t) (t • J) (t • J) =
+        t ^ 2 * g.inner (Exponential.radialCurve (I := I) g p x t) J J := hscale_aux J
     calc
       (B * t) ^ 2 ≤
-          g.inner (radialCurve (I := I) g p x t) (t • J) (t • J) := by
+          g.inner (Exponential.radialCurve (I := I) g p x t) (t • J) (t • J) := by
             rw [hscale]
             calc
               (B * t) ^ 2 = t ^ 2 * B ^ 2 := by ring
-              _ ≤ t ^ 2 * g.inner (radialCurve (I := I) g p x t) J J :=
+              _ ≤ t ^ 2 * g.inner (Exponential.radialCurve (I := I) g p x t) J J :=
                 mul_le_mul_of_nonneg_left (honeT c hc) (sq_nonneg t)
-      _ = g.inner (radialCurve (I := I) g p x t)
-          (∑ i, c i • radialJacobiField (I := I) g p x (v i) t)
-          (∑ i, c i • radialJacobiField (I := I) g p x (v i) t) := by
+      _ = g.inner (Exponential.radialCurve (I := I) g p x t)
+          (∑ i, c i • Exponential.Variation.radialJacobiField (I := I) g p x (v i) t)
+          (∑ i, c i • Exponential.Variation.radialJacobiField (I := I) g p x (v i) t) := by
             exact (congrArg (fun z =>
-              g.inner (radialCurve (I := I) g p x t) z z) hsum).symm
-  exact denRatio_ge_of_dir (I := I) g (radialCurve (I := I) g p x)
-    (fun i => radialJacobiField (I := I) g p x (v i)) q B hq hB hLI hdir
+              g.inner (Exponential.radialCurve (I := I) g p x t) z z) hsum).symm
+  exact denRatio_ge_of_dir (I := I) g (Exponential.radialCurve (I := I) g p x)
+    (fun i => Exponential.Variation.radialJacobiField (I := I) g p x (v i)) q B hq hB hLI hdir
 
 omit [T2Space M]
   [SigmaCompactSpace M] in
@@ -799,16 +800,16 @@ theorem radialRatio_basis
     (hbase : ∀ᶠ t in 𝓝[>] (0 : ℝ),
       ∀ d : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)), ‖d‖ = 1 →
         B ^ 2 ≤
-          g.inner (radialCurve (I := I) g p x t)
-            (radialJacobiField (I := I) g p (t • x)
-              (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) 1)
-            (radialJacobiField (I := I) g p (t • x)
-              (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) 1)) :
+          g.inner (Exponential.radialCurve (I := I) g p x t)
+            (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
+              (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) 1)
+            (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
+              (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) 1)) :
     ∃ C : ℝ, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : ℝ),
-        C ≤ curveDensity (I := I) g (radialCurve (I := I) g p x)
-            (fun i => radialJacobiField (I := I) g p x (v i)) t /
-          hyperbolicDensity q (Fintype.card ι) t := by
+        C ≤ Gram.curveDensity (I := I) g (Exponential.radialCurve (I := I) g p x)
+            (fun i => Exponential.Variation.radialJacobiField (I := I) g p x (v i)) t /
+          HyperbolicModel.hyperbolicDensity q (Fintype.card ι) t := by
   rcases exists_coeff_ge (E := E) v hv with ⟨δ, hδ, hcoeff⟩
   have htx : Tendsto (fun t : ℝ => t • x) (𝓝[>] (0 : ℝ)) (𝓝 (0 : E)) := by
     have hc : Continuous (fun t : ℝ => t • x) :=
@@ -818,18 +819,18 @@ theorem radialRatio_basis
     change Tendsto (fun t : ℝ => t • x) (𝓝 0 ⊓ 𝓟 (Ioi 0)) (𝓝 (0 : E))
     exact hc0.mono_left inf_le_left
   have hrad : ∀ᶠ t in 𝓝[>] (0 : ℝ),
-      ‖t • x‖ < expMapC2Radius (I := I) g p := by
+      ‖t • x‖ < Exponential.GaussLemma.expMapC2Radius (I := I) g p := by
     have hball := htx.eventually
-      (Metric.ball_mem_nhds (0 : E) (expMapC2Radius_pos (I := I) g p))
+      (Metric.ball_mem_nhds (0 : E) (Exponential.GaussLemma.expMapC2Radius_pos (I := I) g p))
     filter_upwards [hball] with t ht
     simpa only [Metric.mem_ball, dist_zero_right] using ht
   have hone : ∀ᶠ t in 𝓝[>] (0 : ℝ),
       ∀ c : EuclideanSpace ℝ ι, ‖c‖ = 1 →
         (δ * B) ^ 2 ≤
-          g.inner (radialCurve (I := I) g p x t)
-            (radialJacobiField (I := I) g p (t • x)
+          g.inner (Exponential.radialCurve (I := I) g p x t)
+            (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
               (∑ i, c i • v i) 1)
-            (radialJacobiField (I := I) g p (t • x)
+            (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
               (∑ i, c i • v i) 1) := by
     filter_upwards [hbase, hrad] with t hbaseT htrad
     intro c hc
@@ -845,10 +846,10 @@ theorem radialRatio_basis
       rw [norm_smul, Real.norm_eq_abs,
         abs_of_pos (inv_pos.mpr hdpos)]
       exact inv_mul_cancel₀ hdpos.ne'
-    let z : E := ∑ j, u j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
+    let z : E := ∑ j, u j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j
     have hd : d = toEuclidean (E := E) w := by
       simpa only [d, w] using familyCoeffMap_apply (E := E) v c
-    have hdsum : (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) = w := by
+    have hdsum : (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) = w := by
       rw [hd]
       exact chartCoeff_sum (E := E) w
     have hdu : d = ‖d‖ • u := by
@@ -856,48 +857,48 @@ theorem radialRatio_basis
       rw [smul_smul]
       simp only [mul_inv_cancel₀ hdpos.ne', one_smul]
     have hsumdu :
-        (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) = ‖d‖ • z := by
+        (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) = ‖d‖ • z := by
       calc
-        (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-            ∑ j, (‖d‖ • u) j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j :=
+        (∑ j, d j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) =
+            ∑ j, (‖d‖ • u) j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j :=
           congrArg (fun a : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-            ∑ j, a j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) hdu
+            ∑ j, a j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) hdu
         _ = ‖d‖ • z := by
           dsimp only [z]
           rw [Finset.smul_sum]
           refine Finset.sum_congr rfl fun j _ => ?_
-          change (‖d‖ * u j) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j =
-            ‖d‖ • (u j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+          change (‖d‖ * u j) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j =
+            ‖d‖ • (u j • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
           rw [mul_smul]
     have hw : w = ‖d‖ • z := by
       rw [← hdsum]
       exact hsumdu
     have hmodel : B ^ 2 ≤
-        g.inner (radialCurve (I := I) g p x t)
-          (radialJacobiField (I := I) g p (t • x) z 1)
-          (radialJacobiField (I := I) g p (t • x) z 1) := by
+        g.inner (Exponential.radialCurve (I := I) g p x t)
+          (Exponential.Variation.radialJacobiField (I := I) g p (t • x) z 1)
+          (Exponential.Variation.radialJacobiField (I := I) g p (t • x) z 1) := by
       exact hbaseT u hu
     have hJ :
-        radialJacobiField (I := I) g p (t • x) w 1 =
-          ‖d‖ • radialJacobiField (I := I) g p (t • x) z 1 := by
+        Exponential.Variation.radialJacobiField (I := I) g p (t • x) w 1 =
+          ‖d‖ • Exponential.Variation.radialJacobiField (I := I) g p (t • x) z 1 := by
       rw [hw]
       exact radialJacobi_one_smul (I := I) g p (t • x) z ‖d‖ htrad
     have hscale :
-        g.inner (radialCurve (I := I) g p x t)
-            (‖d‖ • radialJacobiField (I := I) g p (t • x) z 1)
-            (‖d‖ • radialJacobiField (I := I) g p (t • x) z 1) =
+        g.inner (Exponential.radialCurve (I := I) g p x t)
+            (‖d‖ • Exponential.Variation.radialJacobiField (I := I) g p (t • x) z 1)
+            (‖d‖ • Exponential.Variation.radialJacobiField (I := I) g p (t • x) z 1) =
           ‖d‖ ^ 2 *
-            g.inner (radialCurve (I := I) g p x t)
-              (radialJacobiField (I := I) g p (t • x) z 1)
-              (radialJacobiField (I := I) g p (t • x) z 1) := by
+            g.inner (Exponential.radialCurve (I := I) g p x t)
+              (Exponential.Variation.radialJacobiField (I := I) g p (t • x) z 1)
+              (Exponential.Variation.radialJacobiField (I := I) g p (t • x) z 1) := by
       have hscale_aux
-          (y : TangentSpace I (radialCurve (I := I) g p x t)) :
-          g.inner (radialCurve (I := I) g p x t) (‖d‖ • y) (‖d‖ • y) =
-            ‖d‖ ^ 2 * g.inner (radialCurve (I := I) g p x t) y y := by
+          (y : TangentSpace I (Exponential.radialCurve (I := I) g p x t)) :
+          g.inner (Exponential.radialCurve (I := I) g p x t) (‖d‖ • y) (‖d‖ • y) =
+            ‖d‖ ^ 2 * g.inner (Exponential.radialCurve (I := I) g p x t) y y := by
         rw [map_smul (g.inner _), smul_apply,
           map_smul (g.inner _ y), smul_eq_mul, smul_eq_mul]
         ring
-      exact hscale_aux (radialJacobiField (I := I) g p (t • x) z 1)
+      exact hscale_aux (Exponential.Variation.radialJacobiField (I := I) g p (t • x) z 1)
     have hδsq : δ ^ 2 ≤ ‖d‖ ^ 2 :=
       (sq_le_sq₀ hδ.le (norm_nonneg d)).2 hdge
     calc
@@ -905,18 +906,18 @@ theorem radialRatio_basis
       _ ≤ ‖d‖ ^ 2 * B ^ 2 :=
         mul_le_mul_of_nonneg_right hδsq (sq_nonneg B)
       _ ≤ ‖d‖ ^ 2 *
-          g.inner (radialCurve (I := I) g p x t)
-            (radialJacobiField (I := I) g p (t • x) z 1)
-            (radialJacobiField (I := I) g p (t • x) z 1) :=
+          g.inner (Exponential.radialCurve (I := I) g p x t)
+            (Exponential.Variation.radialJacobiField (I := I) g p (t • x) z 1)
+            (Exponential.Variation.radialJacobiField (I := I) g p (t • x) z 1) :=
         mul_le_mul_of_nonneg_left hmodel (sq_nonneg ‖d‖)
-      _ = g.inner (radialCurve (I := I) g p x t)
-          (radialJacobiField (I := I) g p (t • x) w 1)
-          (radialJacobiField (I := I) g p (t • x) w 1) := by
+      _ = g.inner (Exponential.radialCurve (I := I) g p x t)
+          (Exponential.Variation.radialJacobiField (I := I) g p (t • x) w 1)
+          (Exponential.Variation.radialJacobiField (I := I) g p (t • x) w 1) := by
         rw [hJ, hscale]
-      _ = g.inner (radialCurve (I := I) g p x t)
-          (radialJacobiField (I := I) g p (t • x)
+      _ = g.inner (Exponential.radialCurve (I := I) g p x t)
+          (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
             (∑ i, c i • v i) 1)
-          (radialJacobiField (I := I) g p (t • x)
+          (Exponential.Variation.radialJacobiField (I := I) g p (t • x)
             (∑ i, c i • v i) 1) := by rfl
   exact radialRatio_ge (I := I) g p x v q (δ * B) hq (mul_pos hδ hB) hv hone
 
@@ -927,9 +928,9 @@ theorem radialRatio_auto
     (q : ℝ) (hq : 0 ≤ q) (hv : LinearIndependent ℝ v) :
     ∃ C : ℝ, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : ℝ),
-        C ≤ curveDensity (I := I) g (radialCurve (I := I) g p x)
-            (fun i => radialJacobiField (I := I) g p x (v i)) t /
-          hyperbolicDensity q (Fintype.card ι) t := by
+        C ≤ Gram.curveDensity (I := I) g (Exponential.radialCurve (I := I) g p x)
+            (fun i => Exponential.Variation.radialJacobiField (I := I) g p x (v i)) t /
+          HyperbolicModel.hyperbolicDensity q (Fintype.card ι) t := by
   obtain ⟨B, hB, hbase⟩ := exists_radial_base (I := I) g p x
   exact radialRatio_basis (I := I) g p x v q B hq hB hv hbase
 
@@ -943,69 +944,69 @@ theorem curveMean_radialJacobiField_le_hyperbolicMeanCurv
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
     (q L : ℝ) (hq : 0 ≤ q)
     (hdom : ∀ t ∈ Ioo (0 : ℝ) L,
-      (show TangentSpace I p from t • u) ∈ expDomain (I := I) g p)
+      (show TangentSpace I p from t • u) ∈ Exponential.expDomain (I := I) g p)
     (hinj : ∀ t ∈ Ioo (0 : ℝ) L,
       Function.Injective (mfderiv 𝓘(ℝ, E) I
-        (fun x : E => expMap (I := I) g p (show TangentSpace I p from x)) (t • u)))
+        (fun x : E => Exponential.expMap (I := I) g p (show TangentSpace I p from x)) (t • u)))
     (hRic : ∀ t ∈ Ioo (0 : ℝ) L,
       -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) *
-          g.inner (radialCurve (I := I) g p u t)
-            (curveVelocity (I := I) (radialCurve (I := I) g p u) t)
-            (curveVelocity (I := I) (radialCurve (I := I) g p u) t) ≤
-        ricciTensor (I := I) g (radialCurve (I := I) g p u t)
-          (curveVelocity (I := I) (radialCurve (I := I) g p u) t)
-          (curveVelocity (I := I) (radialCurve (I := I) g p u) t)) :
+          g.inner (Exponential.radialCurve (I := I) g p u t)
+            (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t)
+            (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t) ≤
+        ricciTensor (I := I) g (Exponential.radialCurve (I := I) g p u t)
+          (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t)
+          (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t)) :
     ∀ t ∈ Ioo (0 : ℝ) L,
-      curveMean (I := I) g (radialCurve (I := I) g p u)
-        (fun i => radialJacobiField (I := I) g p u (v i)) t ≤
-      hyperbolicMeanCurv (q * Real.sqrt (g.inner p u u)) (Module.finrank ℝ E - 1) t := by
+      curveMean (I := I) g (Exponential.radialCurve (I := I) g p u)
+        (fun i => Exponential.Variation.radialJacobiField (I := I) g p u (v i)) t ≤
+      HyperbolicModel.hyperbolicMeanCurv (q * Real.sqrt (g.inner p u u)) (Module.finrank ℝ E - 1) t := by
   by_cases hd0 : Module.finrank ℝ E - 1 = 0
   · have : IsEmpty ι := Fintype.card_eq_zero_iff.mp (hcard.trans hd0)
     intro t ht
-    simp [curveMean, Matrix.trace, hyperbolicMeanCurv, hd0]
+    simp [curveMean, Matrix.trace, HyperbolicModel.hyperbolicMeanCurv, hd0]
   have hd : 0 < Module.finrank ℝ E - 1 := Nat.pos_of_ne_zero hd0
   have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-  let γ := radialCurve (I := I) g p u
-  let V : ι → ∀ t, TangentSpace I (γ t) := fun i => radialJacobiField (I := I) g p u (v i)
+  let γ := Exponential.radialCurve (I := I) g p u
+  let V : ι → ∀ t, TangentSpace I (γ t) := fun i => Exponential.Variation.radialJacobiField (I := I) g p u (v i)
   let a : ℝ := Real.sqrt (g.inner p u u)
   have ha : 0 < a := Real.sqrt_pos.mpr (g.pos p u hu)
   have hγ t (ht : t ∈ Ioo (0 : ℝ) L) : ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ t :=
-    ((contMDiffAt_expMap (I := I) g p (hdom t ht)).comp t
+    ((Exponential.Smoothness.contMDiffAt_expMap (I := I) g p (hdom t ht)).comp t
       (contMDiff_id.smul (contMDiff_const : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞
         (fun _ : ℝ => u))).contMDiffAt).of_le (WithTop.coe_le_coe.mpr le_top)
   have hspeed t (ht : t ∈ Ioo (0 : ℝ) L) :
       g.inner (γ t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) = a ^ 2 :=
-    (inner_curveVelocity_expMap_smul (I := I) g p u (hdom t ht)).trans
+    (Exponential.GaussLemma.inner_curveVelocity_expMap_smul (I := I) g p u (hdom t ht)).trans
       (Real.sq_sqrt (g.pos p u hu).le).symm
   have hVperp t (ht : t ∈ Ioo (0 : ℝ) L) i :
       g.inner (γ t) (curveVelocity (I := I) γ t) (V i t) = 0 := by
-    have h := inner_curveVelocity_radialJacobiField (I := I) g p u (v i) (hdom t ht)
+    have h := Exponential.Variation.inner_curveVelocity_radialJacobiField (I := I) g p u (v i) (hdom t ht)
     dsimp only at h
     rw [hperp i, mul_zero] at h
     exact h
   have hDVperp t (ht : t ∈ Ioo (0 : ℝ) L) i :
       g.inner (γ t) (curveVelocity (I := I) γ t) (covDerivAlong (I := I) g γ (V i) t) = 0 :=
-    (inner_curveVelocity_covDerivAlong_radialJacobiField (I := I) g p u (v i)
+    (Exponential.Variation.inner_curveVelocity_covDerivAlong_radialJacobiField (I := I) g p u (v i)
       (hdom t ht)).trans (hperp i)
   have hVdiff t (ht : t ∈ Ioo (0 : ℝ) L) i :
       DifferentiableAt ℝ (chartRepAt (I := I) γ (V i) t) t :=
-    differentiableAt_chartRep_radialJacobiField (I := I) g p u (v i) (hdom t ht)
+    Exponential.Variation.differentiableAt_chartRep_radialJacobiField (I := I) g p u (v i) (hdom t ht)
   have hDVdiff t (ht : t ∈ Ioo (0 : ℝ) L) i :
       DifferentiableAt ℝ (chartRepAt (I := I) γ (covDerivAlong (I := I) g γ (V i)) t) t :=
-    differentiableAt_chartRep_covDerivAlong_radialJacobiField (I := I) g p u (v i) (hdom t ht)
+    Exponential.Variation.differentiableAt_chartRep_covDerivAlong_radialJacobiField (I := I) g p u (v i) (hdom t ht)
   have hLI t (ht : t ∈ Ioo (0 : ℝ) L) : LinearIndependent ℝ (fun i => V i t) :=
-    linearIndependent_radialJacobiField (I := I) g p u hv ht.1.ne' (hdom t ht) (hinj t ht)
+    Exponential.Variation.linearIndependent_radialJacobiField (I := I) g p u hv ht.1.ne' (hdom t ht) (hinj t ht)
   have hW t (ht : t ∈ Ioo (0 : ℝ) L) i j :
       jacobiWronskian (I := I) g γ (V i) (V j) t = 0 :=
-    jacobiWronskian_radialJacobiField_eq_zero (I := I) g p u (v i) (v j) (hdom t ht)
+    Exponential.Variation.jacobiWronskian_radialJacobiField_eq_zero (I := I) g p u (v i) (v j) (hdom t ht)
   have hJ t (ht : t ∈ Ioo (0 : ℝ) L) i : IsJacobiAt (I := I) g γ (V i) t :=
-    isJacobiAt_radialJacobiField (I := I) g p u (v i) (hdom t ht)
+    Exponential.Variation.isJacobiAt_radialJacobiField (I := I) g p u (v i) (hdom t ht)
   have hRatioLower : ∃ C : ℝ, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : ℝ),
-        C ≤ curveDensity (I := I) g γ V t /
-          hyperbolicDensity (q * a) (Module.finrank ℝ E - 1) t := by
+        C ≤ Gram.curveDensity (I := I) g γ V t /
+          HyperbolicModel.hyperbolicDensity (q * a) (Module.finrank ℝ E - 1) t := by
     simpa only [hcard] using!
-      (exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
+      (JacobiRiccati.exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
         g p u v (q * a) hv)
   exact curveMean_le_on (I := I) (n := 1) le_rfl g γ V q a L hq ha hcard hd hγ hspeed
     hVperp hDVperp hVdiff hDVdiff hLI hW hJ hRic hRatioLower
@@ -1020,37 +1021,37 @@ theorem antitoneOn_curveDensity_radialJacobiField_div_hyperbolicDensity
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
     (q L : ℝ) (hq : 0 ≤ q)
     (hdom : ∀ t ∈ Ioo (0 : ℝ) L,
-      (show TangentSpace I p from t • u) ∈ expDomain (I := I) g p)
+      (show TangentSpace I p from t • u) ∈ Exponential.expDomain (I := I) g p)
     (hinj : ∀ t ∈ Ioo (0 : ℝ) L,
       Function.Injective (mfderiv 𝓘(ℝ, E) I
-        (fun x : E => expMap (I := I) g p (show TangentSpace I p from x)) (t • u)))
+        (fun x : E => Exponential.expMap (I := I) g p (show TangentSpace I p from x)) (t • u)))
     (hRic : ∀ t ∈ Ioo (0 : ℝ) L,
       -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) *
-          g.inner (radialCurve (I := I) g p u t)
-            (curveVelocity (I := I) (radialCurve (I := I) g p u) t)
-            (curveVelocity (I := I) (radialCurve (I := I) g p u) t) ≤
-        ricciTensor (I := I) g (radialCurve (I := I) g p u t)
-          (curveVelocity (I := I) (radialCurve (I := I) g p u) t)
-          (curveVelocity (I := I) (radialCurve (I := I) g p u) t)) :
+          g.inner (Exponential.radialCurve (I := I) g p u t)
+            (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t)
+            (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t) ≤
+        ricciTensor (I := I) g (Exponential.radialCurve (I := I) g p u t)
+          (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t)
+          (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t)) :
     AntitoneOn
-      (fun t => curveDensity (I := I) g (radialCurve (I := I) g p u)
-        (fun i => radialJacobiField (I := I) g p u (v i)) t /
-          hyperbolicDensity (q * Real.sqrt (g.inner p u u)) (Module.finrank ℝ E - 1) t)
+      (fun t => Gram.curveDensity (I := I) g (Exponential.radialCurve (I := I) g p u)
+        (fun i => Exponential.Variation.radialJacobiField (I := I) g p u (v i)) t /
+          HyperbolicModel.hyperbolicDensity (q * Real.sqrt (g.inner p u u)) (Module.finrank ℝ E - 1) t)
       (Ioo (0 : ℝ) L) := by
-  let γ := radialCurve (I := I) g p u
-  let V : ι → ∀ t, TangentSpace I (γ t) := fun i => radialJacobiField (I := I) g p u (v i)
+  let γ := Exponential.radialCurve (I := I) g p u
+  let V : ι → ∀ t, TangentSpace I (γ t) := fun i => Exponential.Variation.radialJacobiField (I := I) g p u (v i)
   have hγ t (ht : t ∈ Ioo (0 : ℝ) L) : ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ t :=
-    ((contMDiffAt_expMap (I := I) g p (hdom t ht)).comp t
+    ((Exponential.Smoothness.contMDiffAt_expMap (I := I) g p (hdom t ht)).comp t
       (contMDiff_id.smul (contMDiff_const : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞
         (fun _ : ℝ => u))).contMDiffAt).of_le (WithTop.coe_le_coe.mpr le_top)
   have hVdiff t (ht : t ∈ Ioo (0 : ℝ) L) i :
       DifferentiableAt ℝ (chartRepAt (I := I) γ (V i) t) t :=
-    differentiableAt_chartRep_radialJacobiField (I := I) g p u (v i) (hdom t ht)
+    Exponential.Variation.differentiableAt_chartRep_radialJacobiField (I := I) g p u (v i) (hdom t ht)
   have hLI t (ht : t ∈ Ioo (0 : ℝ) L) : LinearIndependent ℝ (fun i => V i t) :=
-    linearIndependent_radialJacobiField (I := I) g p u hv ht.1.ne' (hdom t ht) (hinj t ht)
+    Exponential.Variation.linearIndependent_radialJacobiField (I := I) g p u hv ht.1.ne' (hdom t ht) (hinj t ht)
   have hW t (ht : t ∈ Ioo (0 : ℝ) L) i j :
       jacobiWronskian (I := I) g γ (V i) (V j) t = 0 :=
-    jacobiWronskian_radialJacobiField_eq_zero (I := I) g p u (v i) (v j) (hdom t ht)
+    Exponential.Variation.jacobiWronskian_radialJacobiField_eq_zero (I := I) g p u (v i) (v j) (hdom t ht)
   exact curveRatio_anti (I := I) (n := 1) le_rfl g γ V
     (q * Real.sqrt (g.inner p u u)) L (Module.finrank ℝ E - 1)
     (mul_nonneg hq (Real.sqrt_nonneg _)) hγ hVdiff hLI hW
@@ -1067,33 +1068,33 @@ theorem curveDensity_radialJacobiField_le_mul_hyperbolicDensity
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
     (q L : ℝ) (hq : 0 ≤ q)
     (hdom : ∀ t ∈ Ioo (0 : ℝ) L,
-      (show TangentSpace I p from t • u) ∈ expDomain (I := I) g p)
+      (show TangentSpace I p from t • u) ∈ Exponential.expDomain (I := I) g p)
     (hinj : ∀ t ∈ Ioo (0 : ℝ) L,
       Function.Injective (mfderiv 𝓘(ℝ, E) I
-        (fun x : E => expMap (I := I) g p (show TangentSpace I p from x)) (t • u)))
+        (fun x : E => Exponential.expMap (I := I) g p (show TangentSpace I p from x)) (t • u)))
     (hRic : ∀ t ∈ Ioo (0 : ℝ) L,
       -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) *
-          g.inner (radialCurve (I := I) g p u t)
-            (curveVelocity (I := I) (radialCurve (I := I) g p u) t)
-            (curveVelocity (I := I) (radialCurve (I := I) g p u) t) ≤
-        ricciTensor (I := I) g (radialCurve (I := I) g p u t)
-          (curveVelocity (I := I) (radialCurve (I := I) g p u) t)
-          (curveVelocity (I := I) (radialCurve (I := I) g p u) t)) :
+          g.inner (Exponential.radialCurve (I := I) g p u t)
+            (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t)
+            (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t) ≤
+        ricciTensor (I := I) g (Exponential.radialCurve (I := I) g p u t)
+          (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t)
+          (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p u) t)) :
     ∀ t ∈ Ioo (0 : ℝ) L,
-      curveDensity (I := I) g (radialCurve (I := I) g p u)
-        (fun i => radialJacobiField (I := I) g p u (v i)) t ≤
-      curveDensity (I := I) g (fun _ : ℝ => p)
+      Gram.curveDensity (I := I) g (Exponential.radialCurve (I := I) g p u)
+        (fun i => Exponential.Variation.radialJacobiField (I := I) g p u (v i)) t ≤
+      Gram.curveDensity (I := I) g (fun _ : ℝ => p)
         (fun i (_ : ℝ) => (show TangentSpace I p from v i)) 0 *
-      hyperbolicDensity (q * Real.sqrt (g.inner p u u)) (Module.finrank ℝ E - 1) t := by
-  let γ := radialCurve (I := I) g p u
-  let V : ι → ∀ t, TangentSpace I (γ t) := fun i => radialJacobiField (I := I) g p u (v i)
-  let R : ℝ → ℝ := fun t => curveDensity (I := I) g γ V t /
-    hyperbolicDensity (q * Real.sqrt (g.inner p u u)) (Module.finrank ℝ E - 1) t
-  let D : ℝ := curveDensity (I := I) g (fun _ : ℝ => p)
+      HyperbolicModel.hyperbolicDensity (q * Real.sqrt (g.inner p u u)) (Module.finrank ℝ E - 1) t := by
+  let γ := Exponential.radialCurve (I := I) g p u
+  let V : ι → ∀ t, TangentSpace I (γ t) := fun i => Exponential.Variation.radialJacobiField (I := I) g p u (v i)
+  let R : ℝ → ℝ := fun t => Gram.curveDensity (I := I) g γ V t /
+    HyperbolicModel.hyperbolicDensity (q * Real.sqrt (g.inner p u u)) (Module.finrank ℝ E - 1) t
+  let D : ℝ := Gram.curveDensity (I := I) g (fun _ : ℝ => p)
     (fun i (_ : ℝ) => (show TangentSpace I p from v i)) 0
   have hlim : Tendsto R (𝓝[>] (0 : ℝ)) (𝓝 D) := by
     simpa only [hcard] using!
-      (tendsto_curveDensity_radialJacobiField_div_hyperbolicDensity
+      (JacobiRiccati.tendsto_curveDensity_radialJacobiField_div_hyperbolicDensity
         (I := I) g p u v (q * Real.sqrt (g.inner p u u)))
   have hanti : AntitoneOn R (Ioo (0 : ℝ) L) :=
     antitoneOn_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
@@ -1122,37 +1123,37 @@ theorem exists_radius_radialJacobiField_comparison
       RicciBoundedBelow (I := I) g
         (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2)) →
       (∀ t ∈ Ioo (0 : ℝ) b,
-          curveMean (I := I) g (radialCurve (I := I) g p x)
-              (fun i => radialJacobiField (I := I) g p x (v i)) t ≤
-            hyperbolicMeanCurv (q * Real.sqrt (g.inner p x x))
+          curveMean (I := I) g (Exponential.radialCurve (I := I) g p x)
+              (fun i => Exponential.Variation.radialJacobiField (I := I) g p x (v i)) t ≤
+            HyperbolicModel.hyperbolicMeanCurv (q * Real.sqrt (g.inner p x x))
               (Module.finrank ℝ E - 1) t) ∧
         AntitoneOn
           (fun t =>
-            curveDensity (I := I) g (radialCurve (I := I) g p x)
-                (fun i => radialJacobiField (I := I) g p x (v i)) t /
-              hyperbolicDensity (q * Real.sqrt (g.inner p x x))
+            Gram.curveDensity (I := I) g (Exponential.radialCurve (I := I) g p x)
+                (fun i => Exponential.Variation.radialJacobiField (I := I) g p x (v i)) t /
+              HyperbolicModel.hyperbolicDensity (q * Real.sqrt (g.inner p x x))
                 (Module.finrank ℝ E - 1) t)
           (Ioo (0 : ℝ) b) := by
-  refine ⟨expMapC2Radius (I := I) g p, expMapC2Radius_pos (I := I) g p, ?_⟩
+  refine ⟨Exponential.GaussLemma.expMapC2Radius (I := I) g p, Exponential.GaussLemma.expMapC2Radius_pos (I := I) g p, ?_⟩
   intro x v q b hx hxne hv hperp hq hb hcard hRic
   have hsmall t (ht : t ∈ Ioo (0 : ℝ) b) :
-      ‖t • x‖ < expMapC2Radius (I := I) g p := by
+      ‖t • x‖ < Exponential.GaussLemma.expMapC2Radius (I := I) g p := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht.1]
     exact (mul_le_mul_of_nonneg_right (ht.2.le.trans hb) (norm_nonneg x)).trans_lt
       (by simpa only [one_mul] using hx)
   have hdom t (ht : t ∈ Ioo (0 : ℝ) b) :=
-    mem_expDomain_of_norm_lt_radius (I := I) g p (hsmall t ht)
+    Exponential.GaussLemma.mem_expDomain_of_norm_lt_radius (I := I) g p (hsmall t ht)
   have hinj t (ht : t ∈ Ioo (0 : ℝ) b) :
       Function.Injective (mfderiv 𝓘(ℝ, E) I
-        (fun y : E => expMap (I := I) g p (show TangentSpace I p from y)) (t • x)) := by
-    have hsrc := mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p (hsmall t ht)
+        (fun y : E => Exponential.expMap (I := I) g p (show TangentSpace I p from y)) (t • x)) := by
+    have hsrc := Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p (hsmall t ht)
     rw [← expDiffeo_mfderiv (I := I) g p hsrc]
     have hlocal := PartialDiffeomorph.isLocalDiffeomorphAt
       (I := 𝓘(ℝ, E)) (J := I) (n := 1) (expMapDiffeo (I := I) g p) hsrc
     exact (hlocal.mfderivToContinuousLinearEquiv (by norm_num)).injective
   have hRicγ t (_ht : t ∈ Ioo (0 : ℝ) b) :=
-    hRic (radialCurve (I := I) g p x t)
-      (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
+    hRic (Exponential.radialCurve (I := I) g p x t)
+      (curveVelocity (I := I) (Exponential.radialCurve (I := I) g p x) t)
   exact ⟨curveMean_radialJacobiField_le_hyperbolicMeanCurv (I := I)
       g p x hxne v hv hperp hcard q b hq hdom hinj hRicγ,
     antitoneOn_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
@@ -1170,42 +1171,42 @@ theorem normalRatio_anti
     (hsrc : MapsTo (fun r : ℝ => r • u) (Ioo (0 : ℝ) b)
       (expMapDiffeo (I := I) g p).source)
     (hrad : ∀ r ∈ Ioo (0 : ℝ) b,
-      ‖r • u‖ < expMapC2Radius (I := I) g p)
+      ‖r • u‖ < Exponential.GaussLemma.expMapC2Radius (I := I) g p)
     (hcurve : AntitoneOn
       (fun r =>
-        curveDensity (I := I) g (radialCurve (I := I) g p u)
-            (fun i : ι => radialJacobiField (I := I) g p u (B (some i))) r /
-          hyperbolicDensity q (Fintype.card ι) r)
+        Gram.curveDensity (I := I) g (Exponential.radialCurve (I := I) g p u)
+            (fun i : ι => Exponential.Variation.radialJacobiField (I := I) g p u (B (some i))) r /
+          HyperbolicModel.hyperbolicDensity q (Fintype.card ι) r)
       (Ioo (0 : ℝ) b)) :
     AntitoneOn
       (fun r =>
         r ^ Fintype.card ι * normalChartDensity (I := I) g p (r • u) /
-          hyperbolicDensity q (Fintype.card ι) r)
+          HyperbolicModel.hyperbolicDensity q (Fintype.card ι) r)
       (Ioo (0 : ℝ) b) := by
   obtain ⟨c, hc, _hcval, hdensity⟩ :=
-    normalDensity_curve (I := I) g p u B hBu hperp hsrc hrad
+    JacobiRiccati.normalDensity_curve (I := I) g p u B hBu hperp hsrc hrad
   intro r hr s hs hrs
   calc
     s ^ Fintype.card ι * normalChartDensity (I := I) g p (s • u) /
-          hyperbolicDensity q (Fintype.card ι) s =
-        c * (curveDensity (I := I) g (radialCurve (I := I) g p u)
-            (fun i : ι => radialJacobiField (I := I) g p u (B (some i))) s /
-          hyperbolicDensity q (Fintype.card ι) s) := by
+          HyperbolicModel.hyperbolicDensity q (Fintype.card ι) s =
+        c * (Gram.curveDensity (I := I) g (Exponential.radialCurve (I := I) g p u)
+            (fun i : ι => Exponential.Variation.radialJacobiField (I := I) g p u (B (some i))) s /
+          HyperbolicModel.hyperbolicDensity q (Fintype.card ι) s) := by
       rw [hdensity s hs]
       ring
-    _ ≤ c * (curveDensity (I := I) g (radialCurve (I := I) g p u)
-            (fun i : ι => radialJacobiField (I := I) g p u (B (some i))) r /
-          hyperbolicDensity q (Fintype.card ι) r) :=
+    _ ≤ c * (Gram.curveDensity (I := I) g (Exponential.radialCurve (I := I) g p u)
+            (fun i : ι => Exponential.Variation.radialJacobiField (I := I) g p u (B (some i))) r /
+          HyperbolicModel.hyperbolicDensity q (Fintype.card ι) r) :=
       mul_le_mul_of_nonneg_left (hcurve hr hs hrs) hc.le
     _ = r ^ Fintype.card ι * normalChartDensity (I := I) g p (r • u) /
-          hyperbolicDensity q (Fintype.card ι) r := by
+          HyperbolicModel.hyperbolicDensity q (Fintype.card ι) r := by
       rw [hdensity r hr]
       ring
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 end
 
@@ -1216,16 +1217,16 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open CovariantDerivativeAlong
-open Exponential
-open Geodesic
-open Variation
-open BonnetMyers
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -1236,8 +1237,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -1246,20 +1247,20 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsic_geodesic_and_jacobi_eventually_eq_radial
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : E) :
     ∀ᶠ t in 𝓝[>] (0 : Real),
       intrinsicGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from u) t =
-        radialCurve (I := I) g p u t ∧
-      (intrinsicJacobi (I := I) g hEnorm p
+        Exponential.radialCurve (I := I) g p u t ∧
+      (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p
           (show TangentSpace I p from u)
           (show TangentSpace I p from w) t : E) =
-        (radialJacobiField (I := I) g p u w t : E) := by
+        (Exponential.Variation.radialJacobiField (I := I) g p u w t : E) := by
   filter_upwards [] with t
-  exact ⟨(congrFun (radialCurve_eq_intrinsicGeodesic (I := I) g hEnorm p u) t).symm,
+  exact ⟨(congrFun (Exponential.Intrinsic.radialCurve_eq_intrinsicGeodesic (I := I) g hEnorm p u) t).symm,
     congrArg (fun z : TangentBundle I M => (z.snd : E))
-      (congrFun (intrinsicJacobi_eq_radialJacobiField (I := I) g hEnorm p u w) t)⟩
+      (congrFun (Exponential.Variation.intrinsicJacobi_eq_radialJacobiField (I := I) g hEnorm p u w) t)⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] [T2Space (TangentBundle I M)] [PseudoEMetricSpace M]
@@ -1295,34 +1296,34 @@ private theorem linIndep_of_ortho
 omit [T2Space (TangentBundle I M)] in
 private theorem intrinsic_geodesic_tangent_variation_smooth
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : TangentSpace I p) :
-    IsSmoothVariation (I := I) fun s t =>
+    Variation.Coordinates.IsSmoothVariation (I := I) fun s t =>
       intrinsicGeodesic (I := I) g hEnorm p (u + s • w) t := by
   change ContMDiff (𝓘(Real, Real).prod 𝓘(Real, Real)) I (8 : Nat)
     (fun q : Real × Real =>
       intrinsicGeodesic (I := I) g hEnorm p (u + q.1 • w) q.2)
-  exact (intrinsicVar_smooth (I := I) g hEnorm p (u : E) (w : E)).of_le
+  exact (Exponential.Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p (u : E) (w : E)).of_le
     ENat.LEInfty.out
 
 omit [T2Space (TangentBundle I M)] in
 private theorem intrinsicJacobi_diff
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : TangentSpace I p) (t : Real) :
     DifferentiableAt Real
         (chartRepAt (I := I)
           (intrinsicGeodesic (I := I) g hEnorm p u)
-          (intrinsicJacobi (I := I) g hEnorm p u w) t) t ∧
+          (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) t) t ∧
       DifferentiableAt Real
         (chartRepAt (I := I)
           (intrinsicGeodesic (I := I) g hEnorm p u)
           (fun s => covDerivAlong (I := I) g
             (intrinsicGeodesic (I := I) g hEnorm p u)
-            (intrinsicJacobi (I := I) g hEnorm p u w) s) t) t := by
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) s) t) t := by
   let F : Real → Real → M := fun s r =>
     intrinsicGeodesic (I := I) g hEnorm p (u + s • w) r
-  have hF : IsSmoothVariation (I := I) F :=
+  have hF : Variation.Coordinates.IsSmoothVariation (I := I) F :=
     intrinsic_geodesic_tangent_variation_smooth (I := I) g hEnorm p u w
   have hbase :
       (fun r : Real => F 0 r) =
@@ -1332,26 +1333,26 @@ private theorem intrinsicJacobi_diff
   have hfield :
       (fun r : Real =>
         mfderiv 𝓘(Real, Real) I (fun s : Real => F s r) 0 (1 : Real)) =
-        intrinsicJacobi (I := I) g hEnorm p u w := by
+        Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w := by
     funext r
     rfl
   constructor
   · have h :=
-      variationField_chartRep_differentiableAt (I := I) F hF t
+      Variation.FirstVariation.variationField_chartRep_differentiableAt (I := I) F hF t
     rw [hbase, hfield] at h
     exact h
   · have h :=
-      variationField_covDeriv_chartRep_differentiableAt (I := I) g F hF t
+      Variation.FirstVariation.variationField_covDeriv_chartRep_differentiableAt (I := I) g F hF t
     rw [hbase, hfield] at h
     exact h
 
 omit [T2Space (TangentBundle I M)] in
 private theorem intrinsicVelocity_smul
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (c : Real) :
-    ((intrinsicVelocityLift (I := I) g hEnorm p (c • u) 1).snd : E) =
-      c • ((intrinsicVelocityLift (I := I) g hEnorm p u c).snd : E) := by
+    ((Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p (c • u) 1).snd : E) =
+      c • ((Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p u c).snd : E) := by
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   have hfun :
       (fun s : Real =>
@@ -1371,7 +1372,7 @@ private theorem intrinsicVelocity_smul
       MDifferentiableAt 𝓘(Real, Real) I γ (c * 1) :=
     ((intrinsicGeodesic_contMDiffOn (I := I) g hEnorm p u).contMDiffAt
       (Filter.univ_mem)).mdifferentiableAt (by norm_num)
-  have hvel := curveVelocity_comp_mul (I := I) γ c 1 hγ
+  have hvel := Exponential.Variation.curveVelocity_comp_mul (I := I) γ c 1 hγ
   change
     (curveVelocity (I := I)
       (fun s => intrinsicGeodesic (I := I) g hEnorm p (c • u) s) 1 : E) =
@@ -1384,25 +1385,25 @@ private theorem intrinsicVelocity_smul
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicJacobi_perp_ne
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : TangentSpace I p) {t : Real}
     (ht : t ≠ 0) (hperp : g.inner p u w = 0) :
     g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
         (curveVelocity (I := I)
           (intrinsicGeodesic (I := I) g hEnorm p u) t)
-        (intrinsicJacobi (I := I) g hEnorm p u w t) = 0 := by
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t) = 0 := by
   have hfield :
-      (intrinsicJacobi (I := I) g hEnorm p u w t : E) =
-        (intrinsicJacobi (I := I) g hEnorm p (t • u) (t • w) 1 : E) := by
+      (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t : E) =
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p (t • u) (t • w) 1 : E) := by
     have hleft :
-        (intrinsicJacobi (I := I) g hEnorm p u w t : E) =
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t : E) =
           mfderiv 𝓘(Real, E) I
             (fun z : E => expMapIntrinsic (I := I) g hEnorm p
               (show TangentSpace I p from z))
             (t • (u : E)) (t • (w : E)) :=
-      intrinsic_jacobi_at (I := I) g hEnorm p (u : E) (w : E) t
+      Exponential.Variation.intrinsic_jacobi_at (I := I) g hEnorm p (u : E) (w : E) t
     have hright :
-        (intrinsicJacobi (I := I) g hEnorm p (t • u) (t • w) 1 : E) =
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p (t • u) (t • w) 1 : E) =
           mfderiv 𝓘(Real, E) I
             (fun z : E => expMapIntrinsic (I := I) g hEnorm p
               (show TangentSpace I p from z))
@@ -1418,11 +1419,11 @@ theorem intrinsicJacobi_perp_ne
             (fun z : E => expMapIntrinsic (I := I) g hEnorm p
               (show TangentSpace I p from z))
             (t • (u : E)) (t • (w : E))
-      exact intrinsic_jacobi_one (I := I) g hEnorm p
+      exact Exponential.Variation.intrinsic_jacobi_one (I := I) g hEnorm p
         (t • (u : E)) (t • (w : E))
     exact hleft.trans hright.symm
   have hscaled :=
-    intrinsicJacobi_perp (I := I) g hEnorm p
+    Exponential.Variation.intrinsicJacobi_perp (I := I) g hEnorm p
       (t • u) (t • w)
   rw [intrinsicGeodesic_smul (I := I) g hEnorm p u t,
     intrinsicVelocity_smul (I := I) g hEnorm p u t, ← hfield] at hscaled
@@ -1434,12 +1435,12 @@ theorem intrinsicJacobi_perp_ne
     g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
         (t • curveVelocity (I := I)
           (intrinsicGeodesic (I := I) g hEnorm p u) t)
-        (intrinsicJacobi (I := I) g hEnorm p u w t) = 0 at hscaled
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t) = 0 at hscaled
   have hmul :
       t * g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
           (curveVelocity (I := I)
             (intrinsicGeodesic (I := I) g hEnorm p u) t)
-          (intrinsicJacobi (I := I) g hEnorm p u w t) = 0 := by
+          (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t) = 0 := by
     simpa only [map_smul, smul_apply, smul_eq_mul] using
       hscaled
   exact (mul_eq_zero.mp hmul).resolve_left ht
@@ -1447,13 +1448,13 @@ theorem intrinsicJacobi_perp_ne
 omit [T2Space (TangentBundle I M)] in
 private theorem intrinsicGeodesic_smooth
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) :
     ContMDiff 𝓘(Real, Real) I (8 : Nat)
       (intrinsicGeodesic (I := I) g hEnorm p u) := by
   let F : Real → Real → M := fun s t =>
     intrinsicGeodesic (I := I) g hEnorm p (u + s • (0 : TangentSpace I p)) t
-  have hF : IsSmoothVariation (I := I) F :=
+  have hF : Variation.Coordinates.IsSmoothVariation (I := I) F :=
     intrinsic_geodesic_tangent_variation_smooth (I := I) g hEnorm p u 0
   have hincl : ContMDiff 𝓘(Real, Real)
       (𝓘(Real, Real).prod 𝓘(Real, Real)) (8 : Nat)
@@ -1472,21 +1473,21 @@ private theorem intrinsicGeodesic_smooth
 omit [T2Space (TangentBundle I M)] in
 private theorem intrinsicJacobi_dperp
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : TangentSpace I p) {t : Real}
     (ht : t ≠ 0) (hperp : g.inner p u w = 0)
     (hJdiff : DifferentiableAt Real
       (chartRepAt (I := I)
         (intrinsicGeodesic (I := I) g hEnorm p u)
-        (intrinsicJacobi (I := I) g hEnorm p u w) t) t) :
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) t) t) :
     g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
       (curveVelocity (I := I)
         (intrinsicGeodesic (I := I) g hEnorm p u) t)
       (covDerivAlong (I := I) g
         (intrinsicGeodesic (I := I) g hEnorm p u)
-        (intrinsicJacobi (I := I) g hEnorm p u w) t) = 0 := by
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) t) = 0 := by
   let γ := intrinsicGeodesic (I := I) g hEnorm p u
-  let J := intrinsicJacobi (I := I) g hEnorm p u w
+  let J := Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w
   have hγInf : ContMDiff 𝓘(Real, Real) I (8 : Nat) γ :=
     intrinsicGeodesic_smooth (I := I) g hEnorm p u
   have hγ : ContMDiffAt 𝓘(Real, Real) I 2 γ t :=
@@ -1500,8 +1501,8 @@ private theorem intrinsicJacobi_dperp
       (fun u : Real =>
         ((trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt Real (γ u))
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))) t
-    exact MFDerivAlongCurve.velocity_coord_diff (I := I) γ t hγ
-  have hinner := inner_deriv_at (I := I) (n := (2 : WithTop ℕ∞))
+    exact Derivative.velocity_coord_diff (I := I) γ t hγ
+  have hinner := Variation.FirstVariation.inner_deriv_at (I := I) (n := (2 : WithTop ℕ∞))
     (by norm_num) g γ (curveVelocity (I := I) γ) J t hγ hvelDiff (by
       simpa only [γ, J] using hJdiff)
   have hne : ∀ᶠ s in 𝓝 t, s ≠ 0 :=
@@ -1522,7 +1523,7 @@ private theorem intrinsicJacobi_dperp
       covDerivAlong (I := I) g γ (curveVelocity (I := I) γ) t = 0 := by
     change covDerivAlong (I := I) g γ
       (fun s => mfderiv 𝓘(Real, Real) I γ s (1 : Real)) t = 0
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+    exact Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g γ t hγ hgeo
   have huniq := hinner.unique hzero
   simp only [hvelZero, map_zero, zero_apply, zero_add] at huniq
@@ -1531,16 +1532,16 @@ private theorem intrinsicJacobi_dperp
 omit [T2Space (TangentBundle I M)] in
 private theorem intrinsicWronsk_zero
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w₁ w₂ : TangentSpace I p) (b : Real) :
     ∀ t ∈ Set.Icc (0 : Real) b,
       jacobiWronskian (I := I) g
         (intrinsicGeodesic (I := I) g hEnorm p u)
-        (intrinsicJacobi (I := I) g hEnorm p u w₁)
-        (intrinsicJacobi (I := I) g hEnorm p u w₂) t = 0 := by
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w₁)
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w₂) t = 0 := by
   let γ := intrinsicGeodesic (I := I) g hEnorm p u
-  let J := intrinsicJacobi (I := I) g hEnorm p u w₁
-  let K := intrinsicJacobi (I := I) g hEnorm p u w₂
+  let J := Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w₁
+  let K := Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w₂
   have hγInf : ContMDiff 𝓘(Real, Real) I (8 : Nat) γ :=
     intrinsicGeodesic_smooth (I := I) g hEnorm p u
   have hγ : ∀ t ∈ Set.Icc (0 : Real) b,
@@ -1576,19 +1577,19 @@ private theorem intrinsicWronsk_zero
     intro t ht
     change IsJacobiAt (I := I) g
       (intrinsicGeodesic (I := I) g hEnorm p u)
-      (intrinsicJacobi (I := I) g hEnorm p u w₁) t
-    exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (w₁ : E) t
+      (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w₁) t
+    exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (w₁ : E) t
   have hJacobianK : ∀ t ∈ Set.Icc (0 : Real) b,
       IsJacobiAt (I := I) g γ K t := by
     intro t ht
     change IsJacobiAt (I := I) g
       (intrinsicGeodesic (I := I) g hEnorm p u)
-      (intrinsicJacobi (I := I) g hEnorm p u w₂) t
-    exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (w₂ : E) t
+      (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w₂) t
+    exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (w₂ : E) t
   have hJ0 : J 0 = 0 := by
-    simpa only [J] using intrinsicJacobi_zero (I := I) g hEnorm p u w₁
+    simpa only [J] using Exponential.Variation.intrinsicJacobi_zero (I := I) g hEnorm p u w₁
   have hK0 : K 0 = 0 := by
-    simpa only [K] using intrinsicJacobi_zero (I := I) g hEnorm p u w₂
+    simpa only [K] using Exponential.Variation.intrinsicJacobi_zero (I := I) g hEnorm p u w₂
   simpa only [γ, J, K] using
     wronskian_zero_on (I := I) (n := (2 : WithTop ℕ∞)) (by norm_num)
       g γ J K hγ hJdiff hKdiff hDJdiff hDKdiff hJacobianJ hJacobianK hJ0 hK0
@@ -1597,22 +1598,22 @@ omit [T2Space (TangentBundle I M)] in
 private theorem intrinsicJacobi_li
     {ι : Type*}
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (v : ι → TangentSpace I p)
     (hv : LinearIndependent Real v) {t : Real} (ht : t ≠ 0)
-    (hno : ¬ IsConjVec (I := I) g hEnorm p (t • (u : E))) :
+    (hno : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p (t • (u : E))) :
     LinearIndependent Real fun i =>
-      intrinsicJacobi (I := I) g hEnorm p u (v i) t :=
-  linearIndependent_intrinsicJacobi_of_not_isConjVec g hEnorm p u v hv ht hno
+      Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i) t :=
+  Exponential.Variation.linearIndependent_intrinsicJacobi_of_not_isConjVec g hEnorm p u v hv ht hno
 
 theorem exists_intrMean
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (q b : Real)
     (hq : 0 ≤ q) (hb : 1 < b)
     (hu : 0 < g.inner p u u)
     (hno : ∀ t ∈ Set.Ioo (0 : Real) b,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2))) :
@@ -1620,7 +1621,7 @@ theorem exists_intrMean
       LinearIndependent Real v ∧
       (∀ i, g.inner p u (v i) = 0) ∧
       let γ := intrinsicGeodesic (I := I) g hEnorm p u
-      let V := fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)
+      let V := fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
       let ell := Real.sqrt (g.inner p u u)
       curveMean (I := I) g γ V 1 / ell ≤
         ((Module.finrank Real E - 1 : Nat) : Real) / ell +
@@ -1640,7 +1641,7 @@ theorem exists_intrMean
     have hmean0 :
         curveMean (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p u)
-          (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) 1 = 0 := by
+          (fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) 1 = 0 := by
       simp only [curveMean, Matrix.trace]
       apply Finset.sum_eq_zero
       intro i hi
@@ -1649,7 +1650,7 @@ theorem exists_intrMean
       hmean0]
     exact le_rfl
   · have hd : 0 < d := Nat.pos_of_ne_zero hd0
-    obtain ⟨v, hON, hperp'⟩ := exists_perp_pos (I := I) g p u hu
+    obtain ⟨v, hON, hperp'⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g p u hu
     have hperp : ∀ i, g.inner p u (v i) = 0 := by
       intro i
       rw [g.symm p u (v i)]
@@ -1659,7 +1660,7 @@ theorem exists_intrMean
     refine ⟨v, hv, hperp, ?_⟩
     let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
     let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
-      intrinsicJacobi (I := I) g hEnorm p u (v i)
+      Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
     let ell : Real := Real.sqrt (g.inner p u u)
     have hell : 0 < ell := Real.sqrt_pos.2 hu
     have hγInf : ContMDiff 𝓘(Real, Real) I (8 : Nat) γ :=
@@ -1680,7 +1681,7 @@ theorem exists_intrMean
             (mfderiv 𝓘(Real, Real) I (intrinsicGeodesic (I := I) g hEnorm p u) t 1)
             (mfderiv 𝓘(Real, Real) I (intrinsicGeodesic (I := I) g hEnorm p u) t 1) =
               g.inner p u u
-          exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
+          exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
         _ = ell ^ 2 := (Real.sq_sqrt hu.le).symm
     have hVdiff : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         DifferentiableAt Real (chartRepAt (I := I) γ (V i) t) t := by
@@ -1714,24 +1715,24 @@ theorem exists_intrMean
     have hJ : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         IsJacobiAt (I := I) g γ (V i) t := by
       intro t ht i
-      exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
+      exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
     have hRatio : ∃ C : Real, 0 < C ∧
         ∀ᶠ t in 𝓝[>] (0 : Real),
-          C ≤ curveDensity (I := I) g γ V t /
-            hyperbolicDensity (q * ell) d t := by
+          C ≤ Gram.curveDensity (I := I) g γ V t /
+            HyperbolicModel.hyperbolicDensity (q * ell) d t := by
       obtain ⟨C, hC, hraw⟩ :=
-        exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
+        JacobiRiccati.exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
           g p (u : E) (fun i => (v i : E)) (q * ell) hv
       have hcurve :
           ∀ᶠ t in 𝓝[>] (0 : Real),
-            γ t = radialCurve (I := I) g p (u : E) t := by
+            γ t = Exponential.radialCurve (I := I) g p (u : E) t := by
         filter_upwards [intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (0 : E)]
           with t ht
         exact ht.1
       have hfield_i : ∀ i,
           ∀ᶠ t in 𝓝[>] (0 : Real),
             (V i t : E) =
-              (radialJacobiField (I := I) g p (u : E) (v i : E) t : E) := by
+              (Exponential.Variation.radialJacobiField (I := I) g p (u : E) (v i : E) t : E) := by
         intro i
         filter_upwards [
           intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (v i : E)] with t ht
@@ -1739,29 +1740,29 @@ theorem exists_intrMean
       have hfields :
           ∀ᶠ t in 𝓝[>] (0 : Real), ∀ i,
             (V i t : E) =
-              (radialJacobiField (I := I) g p (u : E) (v i : E) t : E) :=
+              (Exponential.Variation.radialJacobiField (I := I) g p (u : E) (v i : E) t : E) :=
         Filter.eventually_all.2 hfield_i
       refine ⟨C, hC, ?_⟩
       filter_upwards [hraw, hcurve, hfields] with t hrt hct hft
       have hgram :
-          curveGram (I := I) g γ V t =
-            curveGram (I := I) g
-              (radialCurve (I := I) g p (u : E))
-              (fun i => radialJacobiField (I := I) g p
+          Gram.curveGram (I := I) g γ V t =
+            Gram.curveGram (I := I) g
+              (Exponential.radialCurve (I := I) g p (u : E))
+              (fun i => Exponential.Variation.radialJacobiField (I := I) g p
                 (u : E) (v i : E)) t := by
         ext i j
-        simp only [curveGram, Matrix.of_apply]
+        simp only [Gram.curveGram, Matrix.of_apply]
         rw [hct, hft i, hft j]
       calc
-        C ≤ curveDensity (I := I) g
-              (radialCurve (I := I) g p (u : E))
-              (fun i => radialJacobiField (I := I) g p
+        C ≤ Gram.curveDensity (I := I) g
+              (Exponential.radialCurve (I := I) g p (u : E))
+              (fun i => Exponential.Variation.radialJacobiField (I := I) g p
                 (u : E) (v i : E)) t /
-              hyperbolicDensity (q * ell) (Fintype.card (Fin d)) t := hrt
-        _ = curveDensity (I := I) g γ V t /
-              hyperbolicDensity (q * ell) d t := by
+              HyperbolicModel.hyperbolicDensity (q * ell) (Fintype.card (Fin d)) t := hrt
+        _ = Gram.curveDensity (I := I) g γ V t /
+              HyperbolicModel.hyperbolicDensity (q * ell) d t := by
           rw [Fintype.card_fin]
-          simp only [curveDensity, hgram]
+          simp only [Gram.curveDensity, hgram]
     have hmean := curveMean_le_hyperbolic
       (I := I) (n := (2 : WithTop ℕ∞)) (by norm_num)
       g γ V q ell b hq hell (Fintype.card_fin d) hd hγ hspeed
@@ -1776,7 +1777,7 @@ theorem exists_intrMean
           (d : Real) + (d : Real) * q * ell := by
       calc
         curveMean (I := I) g γ V 1 ≤
-            hyperbolicMeanCurv (q * ell) d 1 := hmean1
+            HyperbolicModel.hyperbolicMeanCurv (q * ell) d 1 := hmean1
         _ ≤ (d : Real) / 1 + (d : Real) * (q * ell) := hhyp
         _ = (d : Real) + (d : Real) * q * ell := by ring
     apply (div_le_iff₀ hell).2
@@ -1788,13 +1789,13 @@ theorem exists_intrMean
 
 theorem exists_intrRatio
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (q b : Real)
     (hq : 0 ≤ q)
     (hd : 0 < Module.finrank Real E - 1)
     (hu : 0 < g.inner p u u)
     (hno : ∀ t ∈ Set.Ioo (0 : Real) b,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2))) :
@@ -1802,15 +1803,15 @@ theorem exists_intrRatio
       LinearIndependent Real v ∧
       (∀ i, g.inner p u (v i) = 0) ∧
       let γ := intrinsicGeodesic (I := I) g hEnorm p u
-      let V := fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)
+      let V := fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
       let ell := Real.sqrt (g.inner p u u)
       AntitoneOn
-        (fun t => curveDensity (I := I) g γ V t /
-          hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t)
+        (fun t => Gram.curveDensity (I := I) g γ V t /
+          HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t)
         (Set.Ioo (0 : Real) b) := by
   classical
   let d : Nat := Module.finrank Real E - 1
-  obtain ⟨v, hON, hperp'⟩ := exists_perp_pos (I := I) g p u hu
+  obtain ⟨v, hON, hperp'⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g p u hu
   have hperp : ∀ i, g.inner p u (v i) = 0 := by
     intro i
     rw [g.symm p u (v i)]
@@ -1820,7 +1821,7 @@ theorem exists_intrRatio
   refine ⟨v, hv, hperp, ?_⟩
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
-    intrinsicJacobi (I := I) g hEnorm p u (v i)
+    Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
   let ell : Real := Real.sqrt (g.inner p u u)
   have hell : 0 < ell := by
     simpa only [ell] using Real.sqrt_pos.2 hu
@@ -1842,7 +1843,7 @@ theorem exists_intrRatio
           (mfderiv 𝓘(Real, Real) I (intrinsicGeodesic (I := I) g hEnorm p u) t 1)
           (mfderiv 𝓘(Real, Real) I (intrinsicGeodesic (I := I) g hEnorm p u) t 1) =
             g.inner p u u
-        exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
+        exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
       _ = ell ^ 2 := (Real.sq_sqrt hu.le).symm
   have hVdiff : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
       DifferentiableAt Real (chartRepAt (I := I) γ (V i) t) t := by
@@ -1884,25 +1885,25 @@ theorem exists_intrRatio
     intro t ht i
     change IsJacobiAt (I := I) g
       (intrinsicGeodesic (I := I) g hEnorm p u)
-      (intrinsicJacobi (I := I) g hEnorm p u (v i)) t
-    exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
+      (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) t
+    exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
   have hRatio : ∃ C : Real, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : Real),
-        C ≤ curveDensity (I := I) g γ V t /
-          hyperbolicDensity (q * ell) d t := by
+        C ≤ Gram.curveDensity (I := I) g γ V t /
+          HyperbolicModel.hyperbolicDensity (q * ell) d t := by
     obtain ⟨C, hC, hraw⟩ :=
-      exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
+      JacobiRiccati.exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
         g p (u : E) (fun i => (v i : E)) (q * ell) hv
     have hcurve :
         ∀ᶠ t in 𝓝[>] (0 : Real),
-          γ t = radialCurve (I := I) g p (u : E) t := by
+          γ t = Exponential.radialCurve (I := I) g p (u : E) t := by
       filter_upwards [intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (0 : E)]
         with t ht
       simpa only [γ] using ht.1
     have hfield_i : ∀ i,
         ∀ᶠ t in 𝓝[>] (0 : Real),
           (V i t : E) =
-            (radialJacobiField (I := I) g p (u : E) (v i : E) t : E) := by
+            (Exponential.Variation.radialJacobiField (I := I) g p (u : E) (v i : E) t : E) := by
       intro i
       filter_upwards [
         intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (v i : E)] with t ht
@@ -1910,29 +1911,29 @@ theorem exists_intrRatio
     have hfields :
         ∀ᶠ t in 𝓝[>] (0 : Real), ∀ i,
           (V i t : E) =
-            (radialJacobiField (I := I) g p (u : E) (v i : E) t : E) :=
+            (Exponential.Variation.radialJacobiField (I := I) g p (u : E) (v i : E) t : E) :=
       Filter.eventually_all.2 hfield_i
     refine ⟨C, hC, ?_⟩
     filter_upwards [hraw, hcurve, hfields] with t hrt hct hft
     have hgram :
-        curveGram (I := I) g γ V t =
-          curveGram (I := I) g
-            (radialCurve (I := I) g p (u : E))
-            (fun i => radialJacobiField (I := I) g p
+        Gram.curveGram (I := I) g γ V t =
+          Gram.curveGram (I := I) g
+            (Exponential.radialCurve (I := I) g p (u : E))
+            (fun i => Exponential.Variation.radialJacobiField (I := I) g p
               (u : E) (v i : E)) t := by
       ext i j
-      simp only [curveGram, Matrix.of_apply]
+      simp only [Gram.curveGram, Matrix.of_apply]
       rw [hct, hft i, hft j]
     calc
-      C ≤ curveDensity (I := I) g
-            (radialCurve (I := I) g p (u : E))
-            (fun i => radialJacobiField (I := I) g p
+      C ≤ Gram.curveDensity (I := I) g
+            (Exponential.radialCurve (I := I) g p (u : E))
+            (fun i => Exponential.Variation.radialJacobiField (I := I) g p
               (u : E) (v i : E)) t /
-            hyperbolicDensity (q * ell) (Fintype.card (Fin d)) t := hrt
-      _ = curveDensity (I := I) g γ V t /
-            hyperbolicDensity (q * ell) d t := by
+            HyperbolicModel.hyperbolicDensity (q * ell) (Fintype.card (Fin d)) t := hrt
+      _ = Gram.curveDensity (I := I) g γ V t /
+            HyperbolicModel.hyperbolicDensity (q * ell) d t := by
         rw [Fintype.card_fin]
-        simp only [curveDensity, hgram]
+        simp only [Gram.curveDensity, hgram]
   have hmean := curveMean_le_hyperbolic
     (I := I) (n := (2 : WithTop ℕ∞)) (by norm_num)
     g γ V q ell b hq hell (Fintype.card_fin d) hd hγ hspeed
@@ -1942,7 +1943,7 @@ theorem exists_intrRatio
 
 theorem intrinsicRatioOfFrame
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (q b : Real)
     (hq : 0 ≤ q)
     (hd : 0 < Module.finrank Real E - 1)
@@ -1951,16 +1952,16 @@ theorem intrinsicRatioOfFrame
     (hON : ∀ i j, g.inner p (v i) (v j) = if i = j then 1 else 0)
     (hperp : ∀ i, g.inner p u (v i) = 0)
     (hno : ∀ t ∈ Set.Ioo (0 : Real) b,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2))) :
     let γ := intrinsicGeodesic (I := I) g hEnorm p u
-    let V := fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)
+    let V := fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
     let ell := Real.sqrt (g.inner p u u)
     AntitoneOn
-      (fun t => curveDensity (I := I) g γ V t /
-        hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t)
+      (fun t => Gram.curveDensity (I := I) g γ V t /
+        HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t)
       (Set.Ioo (0 : Real) b) := by
   classical
   let d : Nat := Module.finrank Real E - 1
@@ -1968,7 +1969,7 @@ theorem intrinsicRatioOfFrame
     linIndep_of_ortho (I := I) g p v hON
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
-    intrinsicJacobi (I := I) g hEnorm p u (v i)
+    Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
   let ell : Real := Real.sqrt (g.inner p u u)
   have hell : 0 < ell := by
     simpa only [ell] using Real.sqrt_pos.2 hu
@@ -1990,7 +1991,7 @@ theorem intrinsicRatioOfFrame
           (mfderiv 𝓘(Real, Real) I (intrinsicGeodesic (I := I) g hEnorm p u) t 1)
           (mfderiv 𝓘(Real, Real) I (intrinsicGeodesic (I := I) g hEnorm p u) t 1) =
             g.inner p u u
-        exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
+        exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
       _ = ell ^ 2 := (Real.sq_sqrt hu.le).symm
   have hVdiff : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
       DifferentiableAt Real (chartRepAt (I := I) γ (V i) t) t := by
@@ -2032,25 +2033,25 @@ theorem intrinsicRatioOfFrame
     intro t ht i
     change IsJacobiAt (I := I) g
       (intrinsicGeodesic (I := I) g hEnorm p u)
-      (intrinsicJacobi (I := I) g hEnorm p u (v i)) t
-    exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
+      (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) t
+    exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
   have hRatio : ∃ C : Real, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : Real),
-        C ≤ curveDensity (I := I) g γ V t /
-          hyperbolicDensity (q * ell) d t := by
+        C ≤ Gram.curveDensity (I := I) g γ V t /
+          HyperbolicModel.hyperbolicDensity (q * ell) d t := by
     obtain ⟨C, hC, hraw⟩ :=
-      exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
+      JacobiRiccati.exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
         g p (u : E) (fun i => (v i : E)) (q * ell) hv
     have hcurve :
         ∀ᶠ t in 𝓝[>] (0 : Real),
-          γ t = radialCurve (I := I) g p (u : E) t := by
+          γ t = Exponential.radialCurve (I := I) g p (u : E) t := by
       filter_upwards [intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (0 : E)]
         with t ht
       simpa only [γ] using ht.1
     have hfield_i : ∀ i,
         ∀ᶠ t in 𝓝[>] (0 : Real),
           (V i t : E) =
-            (radialJacobiField (I := I) g p (u : E) (v i : E) t : E) := by
+            (Exponential.Variation.radialJacobiField (I := I) g p (u : E) (v i : E) t : E) := by
       intro i
       filter_upwards [
         intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (v i : E)] with t ht
@@ -2058,29 +2059,29 @@ theorem intrinsicRatioOfFrame
     have hfields :
         ∀ᶠ t in 𝓝[>] (0 : Real), ∀ i,
           (V i t : E) =
-            (radialJacobiField (I := I) g p (u : E) (v i : E) t : E) :=
+            (Exponential.Variation.radialJacobiField (I := I) g p (u : E) (v i : E) t : E) :=
       Filter.eventually_all.2 hfield_i
     refine ⟨C, hC, ?_⟩
     filter_upwards [hraw, hcurve, hfields] with t hrt hct hft
     have hgram :
-        curveGram (I := I) g γ V t =
-          curveGram (I := I) g
-            (radialCurve (I := I) g p (u : E))
-            (fun i => radialJacobiField (I := I) g p
+        Gram.curveGram (I := I) g γ V t =
+          Gram.curveGram (I := I) g
+            (Exponential.radialCurve (I := I) g p (u : E))
+            (fun i => Exponential.Variation.radialJacobiField (I := I) g p
               (u : E) (v i : E)) t := by
       ext i j
-      simp only [curveGram, Matrix.of_apply]
+      simp only [Gram.curveGram, Matrix.of_apply]
       rw [hct, hft i, hft j]
     calc
-      C ≤ curveDensity (I := I) g
-            (radialCurve (I := I) g p (u : E))
-            (fun i => radialJacobiField (I := I) g p
+      C ≤ Gram.curveDensity (I := I) g
+            (Exponential.radialCurve (I := I) g p (u : E))
+            (fun i => Exponential.Variation.radialJacobiField (I := I) g p
               (u : E) (v i : E)) t /
-            hyperbolicDensity (q * ell) (Fintype.card (Fin d)) t := hrt
-      _ = curveDensity (I := I) g γ V t /
-            hyperbolicDensity (q * ell) d t := by
+            HyperbolicModel.hyperbolicDensity (q * ell) (Fintype.card (Fin d)) t := hrt
+      _ = Gram.curveDensity (I := I) g γ V t /
+            HyperbolicModel.hyperbolicDensity (q * ell) d t := by
         rw [Fintype.card_fin]
-        simp only [curveDensity, hgram]
+        simp only [Gram.curveDensity, hgram]
   have hmean := curveMean_le_hyperbolic
     (I := I) (n := (2 : WithTop ℕ∞)) (by norm_num)
     g γ V q ell b hq hell (Fintype.card_fin d) hd hγ hspeed
@@ -2091,7 +2092,7 @@ theorem intrinsicRatioOfFrame
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicRatioOfFrame_on
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (q b : Real)
     (hq : 0 ≤ q)
     (hd : 0 < Module.finrank Real E - 1)
@@ -2100,7 +2101,7 @@ theorem intrinsicRatioOfFrame_on
     (hON : ∀ i j, g.inner p (v i) (v j) = if i = j then 1 else 0)
     (hperp : ∀ i, g.inner p u (v i) = 0)
     (hno : ∀ t ∈ Set.Ioo (0 : Real) b,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : ∀ t ∈ Set.Ioo (0 : Real) b,
       -(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
@@ -2116,11 +2117,11 @@ theorem intrinsicRatioOfFrame_on
           (curveVelocity (I := I)
             (intrinsicGeodesic (I := I) g hEnorm p u) t)) :
     let γ := intrinsicGeodesic (I := I) g hEnorm p u
-    let V := fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)
+    let V := fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
     let ell := Real.sqrt (g.inner p u u)
     AntitoneOn
-      (fun t => curveDensity (I := I) g γ V t /
-        hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t)
+      (fun t => Gram.curveDensity (I := I) g γ V t /
+        HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t)
       (Set.Ioo (0 : Real) b) := by
   classical
   let d : Nat := Module.finrank Real E - 1
@@ -2128,7 +2129,7 @@ theorem intrinsicRatioOfFrame_on
     linIndep_of_ortho (I := I) g p v hON
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
-    intrinsicJacobi (I := I) g hEnorm p u (v i)
+    Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
   let ell : Real := Real.sqrt (g.inner p u u)
   have hell : 0 < ell := by
     simpa only [ell] using Real.sqrt_pos.2 hu
@@ -2151,7 +2152,7 @@ theorem intrinsicRatioOfFrame_on
           (mfderiv 𝓘(Real, Real) I (intrinsicGeodesic (I := I) g hEnorm p u) t 1)
           (mfderiv 𝓘(Real, Real) I (intrinsicGeodesic (I := I) g hEnorm p u) t 1) =
             g.inner p u u
-        exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
+        exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
       _ = ell ^ 2 := (Real.sq_sqrt hu.le).symm
   have hVdiff : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
       DifferentiableAt Real (chartRepAt (I := I) γ (V i) t) t := by
@@ -2175,13 +2176,13 @@ theorem intrinsicRatioOfFrame_on
         (covDerivAlong (I := I) g γ (V i) t) = 0 := by
     intro t ht i
     simpa only [γ, V] using
-      Exponential.intrinsicJacobi_dperp (I := I) g hEnorm p u (v i) ht.1.ne'
+      Exponential.Variation.intrinsicJacobi_dperp (I := I) g hEnorm p u (v i) ht.1.ne'
         (hperp i)
   have hLI : ∀ t ∈ Set.Ioo (0 : Real) b,
       LinearIndependent Real fun i => V i t := by
     intro t ht
     simpa only [γ, V] using
-      linearIndependent_intrinsicJacobi_of_not_isConjVec (I := I) g hEnorm p u v hv
+      Exponential.Variation.linearIndependent_intrinsicJacobi_of_not_isConjVec (I := I) g hEnorm p u v hv
         ht.1.ne' (hno t ht)
   have hW : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i j,
       jacobiWronskian (I := I) g γ (V i) (V j) t = 0 := by
@@ -2200,38 +2201,38 @@ theorem intrinsicRatioOfFrame_on
       (fun s _ => by
         change IsJacobiAt (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p u)
-          (intrinsicJacobi (I := I) g hEnorm p u (v i)) s
-        exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) s)
+          (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) s
+        exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) s)
       (fun s _ => by
         change IsJacobiAt (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p u)
-          (intrinsicJacobi (I := I) g hEnorm p u (v j)) s
-        exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (v j : E) s)
+          (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v j)) s
+        exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v j : E) s)
       (by simp [V]) (by simp [V]) t ⟨ht.1.le, ht.2.le⟩
   have hJ : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
       IsJacobiAt (I := I) g γ (V i) t := by
     intro t ht i
     change IsJacobiAt (I := I) g
       (intrinsicGeodesic (I := I) g hEnorm p u)
-      (intrinsicJacobi (I := I) g hEnorm p u (v i)) t
-    exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
+      (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) t
+    exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
   have hRatio : ∃ C : Real, 0 < C ∧
       ∀ᶠ t in 𝓝[>] (0 : Real),
-        C ≤ curveDensity (I := I) g γ V t /
-          hyperbolicDensity (q * ell) d t := by
+        C ≤ Gram.curveDensity (I := I) g γ V t /
+          HyperbolicModel.hyperbolicDensity (q * ell) d t := by
     obtain ⟨C, hC, hraw⟩ :=
-      exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
+      JacobiRiccati.exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
         g p (u : E) (fun i => (v i : E)) (q * ell) hv
     have hcurve :
         ∀ᶠ t in 𝓝[>] (0 : Real),
-          γ t = radialCurve (I := I) g p (u : E) t := by
+          γ t = Exponential.radialCurve (I := I) g p (u : E) t := by
       filter_upwards [intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (0 : E)]
         with t ht
       simpa only [γ] using ht.1
     have hfield_i : ∀ i,
         ∀ᶠ t in 𝓝[>] (0 : Real),
           (V i t : E) =
-            (radialJacobiField (I := I) g p (u : E) (v i : E) t : E) := by
+            (Exponential.Variation.radialJacobiField (I := I) g p (u : E) (v i : E) t : E) := by
       intro i
       filter_upwards [
         intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (v i : E)] with t ht
@@ -2239,29 +2240,29 @@ theorem intrinsicRatioOfFrame_on
     have hfields :
         ∀ᶠ t in 𝓝[>] (0 : Real), ∀ i,
           (V i t : E) =
-            (radialJacobiField (I := I) g p (u : E) (v i : E) t : E) :=
+            (Exponential.Variation.radialJacobiField (I := I) g p (u : E) (v i : E) t : E) :=
       Filter.eventually_all.2 hfield_i
     refine ⟨C, hC, ?_⟩
     filter_upwards [hraw, hcurve, hfields] with t hrt hct hft
     have hgram :
-        curveGram (I := I) g γ V t =
-          curveGram (I := I) g
-            (radialCurve (I := I) g p (u : E))
-            (fun i => radialJacobiField (I := I) g p
+        Gram.curveGram (I := I) g γ V t =
+          Gram.curveGram (I := I) g
+            (Exponential.radialCurve (I := I) g p (u : E))
+            (fun i => Exponential.Variation.radialJacobiField (I := I) g p
               (u : E) (v i : E)) t := by
       ext i j
-      simp only [curveGram, Matrix.of_apply]
+      simp only [Gram.curveGram, Matrix.of_apply]
       rw [hct, hft i, hft j]
     calc
-      C ≤ curveDensity (I := I) g
-            (radialCurve (I := I) g p (u : E))
-            (fun i => radialJacobiField (I := I) g p
+      C ≤ Gram.curveDensity (I := I) g
+            (Exponential.radialCurve (I := I) g p (u : E))
+            (fun i => Exponential.Variation.radialJacobiField (I := I) g p
               (u : E) (v i : E)) t /
-            hyperbolicDensity (q * ell) (Fintype.card (Fin d)) t := hrt
-      _ = curveDensity (I := I) g γ V t /
-            hyperbolicDensity (q * ell) d t := by
+            HyperbolicModel.hyperbolicDensity (q * ell) (Fintype.card (Fin d)) t := hrt
+      _ = Gram.curveDensity (I := I) g γ V t /
+            HyperbolicModel.hyperbolicDensity (q * ell) d t := by
         rw [Fintype.card_fin]
-        simp only [curveDensity, hgram]
+        simp only [Gram.curveDensity, hgram]
   have hmean := curveMean_le_on
     (I := I) (n := (2 : WithTop ℕ∞)) (by norm_num)
     g γ V q ell b hq hell (Fintype.card_fin d) hd hγ hspeed
@@ -2272,36 +2273,36 @@ theorem intrinsicRatioOfFrame_on
 omit [T2Space (TangentBundle I M)] in
 theorem curveDensity_intrinsicJacobi_deriv_le
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (b : Real)
     (hu : 0 < g.inner p u u)
     (v : Fin (Module.finrank Real E - 1) → TangentSpace I p)
     (hv : LinearIndependent ℝ v)
     (hperp : ∀ i, g.inner p u (v i) = 0)
     (hno : ∀ t ∈ Ioo (0 : Real) b,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : RicciBoundedBelow (I := I) g 0) :
     let γ := intrinsicGeodesic (I := I) g hEnorm p u
-    let V := fun i ↦ intrinsicJacobi (I := I) g hEnorm p u (v i)
+    let V := fun i ↦ Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
     ∀ t ∈ Ioo (0 : Real) b,
-      HasDerivAt (curveDensity (I := I) g γ V)
+      HasDerivAt (Gram.curveDensity (I := I) g γ V)
           (curveMean (I := I) g γ V t *
-            curveDensity (I := I) g γ V t) t ∧
+            Gram.curveDensity (I := I) g γ V t) t ∧
         curveMean (I := I) g γ V t *
-            curveDensity (I := I) g γ V t ≤
+            Gram.curveDensity (I := I) g γ V t ≤
           ((Module.finrank Real E - 1 : Nat) : Real) / t *
-            curveDensity (I := I) g γ V t := by
+            Gram.curveDensity (I := I) g γ V t := by
   classical
   let d : Nat := Module.finrank Real E - 1
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i ↦
-    intrinsicJacobi (I := I) g hEnorm p u (v i)
+    Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
   dsimp only
   intro t ht
   have hLI : LinearIndependent Real fun i ↦ V i t := by
     simpa only [γ, V] using
-      linearIndependent_intrinsicJacobi_of_not_isConjVec (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
+      Exponential.Variation.linearIndependent_intrinsicJacobi_of_not_isConjVec (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
   have hγInf : ContMDiff 𝓘(Real, Real) I
       ((⊤ : ℕ∞) : WithTop ℕ∞) γ := by
     exact intrinsicGeodesic_contMDiff (I := I) g hEnorm p u
@@ -2328,11 +2329,11 @@ theorem curveDensity_intrinsicJacobi_deriv_le
       (fun s _ ↦ by simpa only [γ, V] using
         (intrinsicJacobi_diff (I := I) g hEnorm p u (v j) s).2)
       (fun s _ ↦ by
-        convert intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) s using 1
+        convert Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) s using 1
         · funext r
           rfl)
       (fun s _ ↦ by
-        convert intrinsic_jacobi (I := I) g hEnorm p (u : E) (v j : E) s using 1
+        convert Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v j : E) s using 1
         · funext r
           rfl)
       (by simp [V]) (by simp [V]) t ⟨ht.1.le, ht.2.le⟩
@@ -2341,39 +2342,39 @@ theorem curveDensity_intrinsicJacobi_deriv_le
     rw [h] at hu
     simp at hu
   have hdom s (hs : s ∈ Ioo (0 : ℝ) b) :
-      (show TangentSpace I p from s • (u : E)) ∈ expDomain (I := I) g p := by
-    rw [expDomain_eq_univ_of_completeSpace g hEnorm p]
+      (show TangentSpace I p from s • (u : E)) ∈ Exponential.expDomain (I := I) g p := by
+    rw [Exponential.Intrinsic.expDomain_eq_univ_of_completeSpace g hEnorm p]
     exact mem_univ _
   have hinj s (hs : s ∈ Ioo (0 : ℝ) b) : Injective (mfderiv 𝓘(ℝ, E) I
-      (fun x : E => expMap (I := I) g p x) (s • (u : E))) := by
-    rw [expMap_eq_expMapIntrinsic g hEnorm p]
+      (fun x : E => Exponential.expMap (I := I) g p x) (s • (u : E))) := by
+    rw [Exponential.Intrinsic.expMap_eq_expMapIntrinsic g hEnorm p]
     exact Classical.not_not.mp (hno s hs)
   have hfields :
-      (fun i s => (radialJacobiField (I := I) g p u (v i) s : E)) =
-        fun i s => (intrinsicJacobi (I := I) g hEnorm p u (v i) s : E) := by
+      (fun i s => (Exponential.Variation.radialJacobiField (I := I) g p u (v i) s : E)) =
+        fun i s => (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i) s : E) := by
     funext i s
     exact (congrArg (fun z : TangentBundle I M => (z.snd : E))
-      (congrFun (intrinsicJacobi_eq_radialJacobiField g hEnorm p u (v i)) s)).symm
+      (congrFun (Exponential.Variation.intrinsicJacobi_eq_radialJacobiField g hEnorm p u (v i)) s)).symm
   have hmeanModel :
-      curveMean (I := I) g γ V t ≤ hyperbolicMeanCurv 0 d t := by
+      curveMean (I := I) g γ V t ≤ HyperbolicModel.hyperbolicMeanCurv 0 d t := by
     have h := curveMean_radialJacobiField_le_hyperbolicMeanCurv
       (I := I) g p (u : E) hu0 (fun i => (v i : E)) hv hperp
       (Fintype.card_fin d) 0 b (by norm_num) hdom hinj
       (fun s hs => by simpa using hRic _ (curveVelocity (I := I)
-        (radialCurve (I := I) g p u) s)) t ht
-    have hcurve : radialCurve (I := I) g p u =
+        (Exponential.radialCurve (I := I) g p u) s)) t ht
+    have hcurve : Exponential.radialCurve (I := I) g p u =
         intrinsicGeodesic (I := I) g hEnorm p u :=
-      radialCurve_eq_intrinsicGeodesic g hEnorm p u
+      Exponential.Intrinsic.radialCurve_eq_intrinsicGeodesic g hEnorm p u
     rw [hcurve] at h
     simpa only [zero_mul, hfields, γ, V, d] using h
-  have hmodel : hyperbolicMeanCurv 0 d t ≤ (d : Real) / t := by
+  have hmodel : HyperbolicModel.hyperbolicMeanCurv 0 d t ≤ (d : Real) / t := by
     simpa only [add_zero, mul_zero] using
       hyperbolicMeanCurv_le (q := (0 : Real)) (r := t) d (by norm_num) ht.1
   have hmean : curveMean (I := I) g γ V t ≤ (d : Real) / t :=
     hmeanModel.trans hmodel
-  have hJderiv : HasDerivAt (curveDensity (I := I) g γ V)
+  have hJderiv : HasDerivAt (Gram.curveDensity (I := I) g γ V)
       (curveMean (I := I) g γ V t *
-        curveDensity (I := I) g γ V t) t := by
+        Gram.curveDensity (I := I) g γ V t) t := by
     refine (hasDerivAt_symmDen (I := I) (n := (2 : WithTop ℕ∞)) (by norm_num)
       g γ V t hγ hVdiff
       (curveGram_det_pos (I := I) g γ V t hLI) hW).congr_deriv ?_
@@ -2382,10 +2383,10 @@ theorem curveDensity_intrinsicJacobi_deriv_le
     (curveDensity_pos (I := I) g γ V t hLI).le
   simpa only [γ, V, d] using And.intro hJderiv hmul
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 end
 
@@ -2396,16 +2397,16 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open CovariantDerivativeAlong
-open Exponential
-open Geodesic
-open Variation
-open BonnetMyers
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -2416,8 +2417,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -2458,19 +2459,19 @@ omit [T2Space (TangentBundle I M)] in
 private theorem intrinsicJacobi_li_on
     {ι : Type*}
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (v : ι → TangentSpace I p)
     (hv : LinearIndependent Real v) {t : Real} (ht : t ≠ 0)
-    (hno : ¬ IsConjVec (I := I) g hEnorm p (t • (u : E))) :
+    (hno : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p (t • (u : E))) :
     LinearIndependent Real fun i =>
-      intrinsicJacobi (I := I) g hEnorm p u (v i) t := by
+      Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i) t := by
   let L : E →L[Real] E :=
     mfderiv 𝓘(Real, E) I
       (fun z : E => expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from z))
       (t • (u : E))
   have hLinj : Function.Injective L := by
-    unfold IsConjVec at hno
+    unfold ConjugatePoint.IsConjVec at hno
     exact Classical.not_not.mp hno
   let a : Realˣ := Units.mk0 t ht
   let as : ι → Realˣ := fun _ => a
@@ -2483,25 +2484,25 @@ private theorem intrinsicJacobi_li_on
   have hmapped : LinearIndependent Real fun i => L (t • (v i : E)) :=
     hscaled.map' L.toLinearMap (LinearMap.ker_eq_bot.mpr hLinj)
   have hfield :
-      (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i) t) =
+      (fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i) t) =
         fun i => L (t • (v i : E)) := by
     funext i
-    unfold intrinsicJacobi
+    unfold Exponential.Variation.intrinsicJacobi
     dsimp only [L]
     apply eq_of_heq
     exact heq_of_eq
-      (intrinsic_jacobi_at (I := I) g hEnorm p (u : E) (v i : E) t)
+      (Exponential.Variation.intrinsic_jacobi_at (I := I) g hEnorm p (u : E) (v i : E) t)
   rw [hfield]
   exact hmapped
 
 theorem exists_intrMean_at_on
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (q s b : Real)
     (hq : 0 ≤ q) (hs : 0 < s) (hsb : s < b)
     (hu : 0 < g.inner p u u)
     (hno : ∀ t ∈ Set.Ioo (0 : Real) b,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : 0 < Module.finrank Real E - 1 →
       let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
@@ -2516,7 +2517,7 @@ theorem exists_intrMean_at_on
       LinearIndependent Real v ∧
       (∀ i, g.inner p u (v i) = 0) ∧
       let γ := intrinsicGeodesic (I := I) g hEnorm p u
-      let V := fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)
+      let V := fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
       let ell := Real.sqrt (g.inner p u u)
       curveMean (I := I) g γ V s / ell ≤
         ((Module.finrank Real E - 1 : Nat) : Real) / (s * ell) +
@@ -2536,7 +2537,7 @@ theorem exists_intrMean_at_on
     have hmean0 :
         curveMean (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm p u)
-          (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) s = 0 := by
+          (fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) s = 0 := by
       simp only [curveMean, Matrix.trace]
       apply Finset.sum_eq_zero
       intro i hi
@@ -2545,7 +2546,7 @@ theorem exists_intrMean_at_on
       hmean0]
     exact le_rfl
   · have hd : 0 < d := Nat.pos_of_ne_zero hd0
-    obtain ⟨v, hON, hperp'⟩ := exists_perp_pos (I := I) g p u hu
+    obtain ⟨v, hON, hperp'⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g p u hu
     have hperp : ∀ i, g.inner p u (v i) = 0 := by
       intro i
       rw [g.symm p u (v i)]
@@ -2555,7 +2556,7 @@ theorem exists_intrMean_at_on
     refine ⟨v, hv, hperp, ?_⟩
     let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
     let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
-      intrinsicJacobi (I := I) g hEnorm p u (v i)
+      Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
     let ell : Real := Real.sqrt (g.inner p u u)
     have hell : 0 < ell := by
       simpa only [ell] using Real.sqrt_pos.2 hu
@@ -2580,20 +2581,20 @@ theorem exists_intrMean_at_on
             (mfderiv 𝓘(Real, Real) I
               (intrinsicGeodesic (I := I) g hEnorm p u) t 1) =
               g.inner p u u
-          exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
+          exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
         _ = ell ^ 2 := (Real.sq_sqrt hu.le).symm
     have hVdiff : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         DifferentiableAt Real (chartRepAt (I := I) γ (V i) t) t := by
       intro t ht i
       simpa only [γ, V] using
-        (Exponential.intrinsicJacobi_diff (I := I) g hEnorm p u (v i) t).1
+        (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u (v i) t).1
     have hDVdiff : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         DifferentiableAt Real
           (chartRepAt (I := I) γ
             (fun s => covDerivAlong (I := I) g γ (V i) s) t) t := by
       intro t ht i
       simpa only [γ, V] using
-        (Exponential.intrinsicJacobi_diff (I := I) g hEnorm p u (v i) t).2
+        (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u (v i) t).2
     have hVperp : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         g.inner (γ t) (curveVelocity (I := I) γ t) (V i t) = 0 := by
       intro t ht i
@@ -2604,7 +2605,7 @@ theorem exists_intrMean_at_on
           (covDerivAlong (I := I) g γ (V i) t) = 0 := by
       intro t ht i
       simpa only [γ, V] using
-        Exponential.intrinsicJacobi_dperp (I := I) g hEnorm p u (v i) ht.1.ne'
+        Exponential.Variation.intrinsicJacobi_dperp (I := I) g hEnorm p u (v i) ht.1.ne'
           (hperp i)
     have hLI : ∀ t ∈ Set.Ioo (0 : Real) b,
         LinearIndependent Real fun i => V i t := by
@@ -2618,31 +2619,31 @@ theorem exists_intrMean_at_on
         g γ (V i) (V j) (hγInf.of_le
           (WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))))
         (fun s _ => by simpa only [γ, V] using
-          (Exponential.intrinsicJacobi_diff (I := I) g hEnorm p u (v i) s).1)
+          (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u (v i) s).1)
         (fun s _ => by simpa only [γ, V] using
-          (Exponential.intrinsicJacobi_diff (I := I) g hEnorm p u (v j) s).1)
+          (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u (v j) s).1)
         (fun s _ => by simpa only [γ, V] using
-          (Exponential.intrinsicJacobi_diff (I := I) g hEnorm p u (v i) s).2)
+          (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u (v i) s).2)
         (fun s _ => by simpa only [γ, V] using
-          (Exponential.intrinsicJacobi_diff (I := I) g hEnorm p u (v j) s).2)
+          (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u (v j) s).2)
         (fun s _ => by
           change IsJacobiAt (I := I) g
             (intrinsicGeodesic (I := I) g hEnorm p u)
-            (intrinsicJacobi (I := I) g hEnorm p u (v i)) s
-          exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) s)
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) s
+          exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) s)
         (fun s _ => by
           change IsJacobiAt (I := I) g
             (intrinsicGeodesic (I := I) g hEnorm p u)
-            (intrinsicJacobi (I := I) g hEnorm p u (v j)) s
-          exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (v j : E) s)
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v j)) s
+          exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v j : E) s)
         (by simp [V]) (by simp [V]) t ⟨ht.1.le, ht.2.le⟩
     have hJ : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         IsJacobiAt (I := I) g γ (V i) t := by
       intro t ht i
       change IsJacobiAt (I := I) g
         (intrinsicGeodesic (I := I) g hEnorm p u)
-        (intrinsicJacobi (I := I) g hEnorm p u (v i)) t
-      exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) t
+      exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
     have hRicγ : ∀ t ∈ Set.Ioo (0 : Real) b,
         -(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
             g.inner (γ t) (curveVelocity (I := I) γ t)
@@ -2654,21 +2655,21 @@ theorem exists_intrMean_at_on
       simpa only [γ] using hRic hd t ht
     have hRatio : ∃ C : Real, 0 < C ∧
         ∀ᶠ t in 𝓝[>] (0 : Real),
-          C ≤ curveDensity (I := I) g γ V t /
-            hyperbolicDensity (q * ell) d t := by
+          C ≤ Gram.curveDensity (I := I) g γ V t /
+            HyperbolicModel.hyperbolicDensity (q * ell) d t := by
       obtain ⟨C, hC, hraw⟩ :=
-        exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
+        JacobiRiccati.exists_pos_eventually_le_curveDensity_radialJacobiField_div_hyperbolicDensity (I := I)
           g p (u : E) (fun i => (v i : E)) (q * ell) hv
       have hcurve :
           ∀ᶠ t in 𝓝[>] (0 : Real),
-            γ t = radialCurve (I := I) g p (u : E) t := by
+            γ t = Exponential.radialCurve (I := I) g p (u : E) t := by
         filter_upwards [intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (0 : E)]
           with t ht
         simpa only [γ] using ht.1
       have hfield_i : ∀ i,
           ∀ᶠ t in 𝓝[>] (0 : Real),
             (V i t : E) =
-              (radialJacobiField (I := I) g p (u : E) (v i : E) t : E) := by
+              (Exponential.Variation.radialJacobiField (I := I) g p (u : E) (v i : E) t : E) := by
         intro i
         filter_upwards [
           intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (v i : E)] with t ht
@@ -2676,29 +2677,29 @@ theorem exists_intrMean_at_on
       have hfields :
           ∀ᶠ t in 𝓝[>] (0 : Real), ∀ i,
             (V i t : E) =
-              (radialJacobiField (I := I) g p (u : E) (v i : E) t : E) :=
+              (Exponential.Variation.radialJacobiField (I := I) g p (u : E) (v i : E) t : E) :=
         Filter.eventually_all.2 hfield_i
       refine ⟨C, hC, ?_⟩
       filter_upwards [hraw, hcurve, hfields] with t hrt hct hft
       have hgram :
-          curveGram (I := I) g γ V t =
-            curveGram (I := I) g
-              (radialCurve (I := I) g p (u : E))
-              (fun i => radialJacobiField (I := I) g p
+          Gram.curveGram (I := I) g γ V t =
+            Gram.curveGram (I := I) g
+              (Exponential.radialCurve (I := I) g p (u : E))
+              (fun i => Exponential.Variation.radialJacobiField (I := I) g p
                 (u : E) (v i : E)) t := by
         ext i j
-        simp only [curveGram, Matrix.of_apply]
+        simp only [Gram.curveGram, Matrix.of_apply]
         rw [hct, hft i, hft j]
       calc
-        C ≤ curveDensity (I := I) g
-              (radialCurve (I := I) g p (u : E))
-              (fun i => radialJacobiField (I := I) g p
+        C ≤ Gram.curveDensity (I := I) g
+              (Exponential.radialCurve (I := I) g p (u : E))
+              (fun i => Exponential.Variation.radialJacobiField (I := I) g p
                 (u : E) (v i : E)) t /
-              hyperbolicDensity (q * ell) (Fintype.card (Fin d)) t := hrt
-        _ = curveDensity (I := I) g γ V t /
-              hyperbolicDensity (q * ell) d t := by
+              HyperbolicModel.hyperbolicDensity (q * ell) (Fintype.card (Fin d)) t := hrt
+        _ = Gram.curveDensity (I := I) g γ V t /
+              HyperbolicModel.hyperbolicDensity (q * ell) d t := by
           rw [Fintype.card_fin]
-          simp only [curveDensity, hgram]
+          simp only [Gram.curveDensity, hgram]
     have hmean := curveMean_le_on
       (I := I) (n := (2 : WithTop ℕ∞)) (by norm_num)
       g γ V q ell b hq hell (Fintype.card_fin d) hd hγ hspeed
@@ -2712,7 +2713,7 @@ theorem exists_intrMean_at_on
           (d : Real) / s + (d : Real) * q * ell := by
       calc
         curveMean (I := I) g γ V s ≤
-            hyperbolicMeanCurv (q * ell) d s := hmeans
+            HyperbolicModel.hyperbolicMeanCurv (q * ell) d s := hmeans
         _ ≤ (d : Real) / s + (d : Real) * (q * ell) := hhyp
         _ = (d : Real) / s + (d : Real) * q * ell := by ring
     apply (div_le_iff₀ hell).2
@@ -2724,12 +2725,12 @@ theorem exists_intrMean_at_on
 
 theorem exists_intrMean_on
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (q b : Real)
     (hq : 0 ≤ q) (hb : 1 < b)
     (hu : 0 < g.inner p u u)
     (hno : ∀ t ∈ Set.Ioo (0 : Real) b,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : 0 < Module.finrank Real E - 1 →
       let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
@@ -2744,7 +2745,7 @@ theorem exists_intrMean_on
       LinearIndependent Real v ∧
       (∀ i, g.inner p u (v i) = 0) ∧
       let γ := intrinsicGeodesic (I := I) g hEnorm p u
-      let V := fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)
+      let V := fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
       let ell := Real.sqrt (g.inner p u u)
       curveMean (I := I) g γ V 1 / ell ≤
         ((Module.finrank Real E - 1 : Nat) : Real) / ell +
@@ -2752,9 +2753,9 @@ theorem exists_intrMean_on
   simpa only [one_mul] using
     exists_intrMean_at_on (I := I) g hEnorm p u q 1 b hq zero_lt_one hb hu hno hRic
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 end

@@ -15,34 +15,34 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-abbrev AntipodalSphereBall.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev AntipodalSphereBall.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev AntipodalSphereBall.S2 := Metric.sphere (0 : AntipodalSphereBall.E3) 1
-abbrev AntipodalSphereBall.S3 := Metric.sphere (0 : AntipodalSphereBall.E4) 1
+abbrev AntipodalQuotientBall.AntipodalSphereBall.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev AntipodalQuotientBall.AntipodalSphereBall.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev AntipodalQuotientBall.AntipodalSphereBall.S2 := Metric.sphere (0 : AntipodalSphereBall.E3) 1
+abbrev AntipodalQuotientBall.AntipodalSphereBall.S3 := Metric.sphere (0 : AntipodalSphereBall.E4) 1
 
 theorem exists_ball_chart_disjoint_antipodal_of_sphere_embedding
-    (e : AntipodalSphereBall.S2 → AntipodalSphereBall.S3) (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
+    (e : AntipodalQuotientBall.AntipodalSphereBall.S2 → AntipodalQuotientBall.AntipodalSphereBall.S3) (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
     (hdisj : Disjoint (range e) (range (fun x => -(e x)))) :
-    ∃ B : PartialDiffeomorph (𝓡 3) (𝓡 3) AntipodalSphereBall.E3 AntipodalSphereBall.S3 ∞,
-      closedBall (0 : AntipodalSphereBall.E3) 1 ⊆ B.source ∧ B '' sphere (0 : AntipodalSphereBall.E3) 1 = range e ∧
-      Disjoint (B '' closedBall (0 : AntipodalSphereBall.E3) 1)
-        ((Neg.neg : AntipodalSphereBall.S3 → AntipodalSphereBall.S3) '' (B '' closedBall (0 : AntipodalSphereBall.E3) 1)) := by
-  let z : AntipodalSphereBall.S2 := DifferentialGeometry.Topology.sphereTwoNorth
-  let p : AntipodalSphereBall.S3 := -(e z)
+    ∃ B : PartialDiffeomorph (𝓡 3) (𝓡 3) AntipodalQuotientBall.AntipodalSphereBall.E3 AntipodalQuotientBall.AntipodalSphereBall.S3 ∞,
+      closedBall (0 : AntipodalQuotientBall.AntipodalSphereBall.E3) 1 ⊆ B.source ∧ B '' sphere (0 : AntipodalQuotientBall.AntipodalSphereBall.E3) 1 = range e ∧
+      Disjoint (B '' closedBall (0 : AntipodalQuotientBall.AntipodalSphereBall.E3) 1)
+        ((Neg.neg : AntipodalQuotientBall.AntipodalSphereBall.S3 → AntipodalQuotientBall.AntipodalSphereBall.S3) '' (B '' closedBall (0 : AntipodalQuotientBall.AntipodalSphereBall.E3) 1)) := by
+  let z : AntipodalQuotientBall.AntipodalSphereBall.S2 := DifferentialGeometry.Topology.sphereTwoNorth
+  let p : AntipodalQuotientBall.AntipodalSphereBall.S3 := -(e z)
   have hp : p ∉ range e := fun hx => hdisj.le_bot ⟨hx, z, rfl⟩
   obtain ⟨B, hB, hBs, hpB⟩ := exists_ball_chart_of_sphere_embedding_avoiding_point e he p hp
-  let K := B '' closedBall (0 : AntipodalSphereBall.E3) 1
+  let K := B '' closedBall (0 : AntipodalQuotientBall.AntipodalSphereBall.E3) 1
   have hK : IsCompact K := (isCompact_closedBall _ _).image_of_continuousOn
     (B.contMDiffOn_toFun.continuousOn.mono hB)
   have hfront : frontier K = range e := by
-    have hh := B.image_frontier_of_isCompact (isCompact_closedBall (0 : AntipodalSphereBall.E3) 1) hB
+    have hh := B.image_frontier_of_isCompact (isCompact_closedBall (0 : AntipodalQuotientBall.AntipodalSphereBall.E3) 1) hB
     rw [frontier_closedBall _ one_ne_zero] at hh
     exact hh.symm.trans hBs
   let h := (DifferentialGeometry.Topology.Manifold.sphereAntipodalDiffeomorph
-    (E := AntipodalSphereBall.E4) (n := 3)).toHomeomorph
+    (E := AntipodalQuotientBall.AntipodalSphereBall.E4) (n := 3)).toHomeomorph
   have hother : IsPreconnected (range (fun x => -(e x))) := by
-    let : PreconnectedSpace AntipodalSphereBall.S2 := Subtype.preconnectedSpace
-      (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [AntipodalSphereBall.E3])) 0 1)
+    let : PreconnectedSpace AntipodalQuotientBall.AntipodalSphereBall.S2 := Subtype.preconnectedSpace
+      (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [AntipodalQuotientBall.AntipodalSphereBall.E3])) 0 1)
     exact (isPreconnected_range (h.continuous.comp he.contMDiff.continuous))
   have hcover : range (fun x => -(e x)) ⊆ interior K ∪ Kᶜ := by
     intro y hy
@@ -60,7 +60,7 @@ theorem exists_ball_chart_disjoint_antipodal_of_sphere_embedding
     apply disjoint_left.mpr
     rintro y hy ⟨v, ⟨x, rfl⟩, rfl⟩
     exact hout (mem_range_self x) hy
-  have hconn : IsPreconnected K := (convex_closedBall (0 : AntipodalSphereBall.E3) 1).isPreconnected.image
+  have hconn : IsPreconnected K := (convex_closedBall (0 : AntipodalQuotientBall.AntipodalSphereBall.E3) 1).isPreconnected.image
     B (B.contMDiffOn_toFun.continuousOn.mono hB)
   refine ⟨B, hB, hBs, ?_⟩
   exact DifferentialGeometry.Topology.disjoint_image_of_involutive_of_disjoint_image_frontier
@@ -99,7 +99,7 @@ theorem exists_ball_chart_of_antipodal_quotient_sphere_embedding
     · have heq : x = -y := Subtype.ext h
       exact False.elim (hBB.le_bot ⟨hx, y, hy, heq.symm⟩)
   obtain ⟨P, hP, hPeq⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
       (show IsLocalDiffeomorphOn (𝓡 3) (𝓡 3) ∞ p K from fun x => hp x.val)
       hK hne hinj
   let G := B.trans P

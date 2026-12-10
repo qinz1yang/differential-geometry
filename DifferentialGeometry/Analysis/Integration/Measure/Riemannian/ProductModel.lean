@@ -15,9 +15,9 @@ set_option autoImplicit false
 open MeasureTheory Set Module
 open scoped ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -54,7 +54,7 @@ theorem addHaar_chartModelBasis_prod :
     ENNReal.ofReal |(((chartModelBasis E).prod (chartModelBasis F)).det
         ((chartModelBasis (E × F)).reindex (finrankProdEquiv (E := E) (F := F))))| •
         ((chartModelBasis (E × F)).addHaar) =
-      (modelHaar (E := E)).prod (modelHaar (E := F)) := by
+      (Chart.modelHaar (E := E)).prod (Chart.modelHaar (E := F)) := by
   have h := Module.Basis.det_smul_addHaar ((chartModelBasis E).prod (chartModelBasis F))
     ((chartModelBasis (E × F)).reindex (finrankProdEquiv (E := E) (F := F)))
   rw [Module.Basis.addHaar_reindex, Module.Basis.prod_addHaar] at h
@@ -64,10 +64,10 @@ theorem modelHaar_prod :
     cast (congrArg (fun m : MeasurableSpace (E × F) => @Measure (E × F) m)
         (@BorelSpace.measurable_eq (E × F) _
           (@Prod.instMeasurableSpace E F _ _) (Prod.borelSpace)))
-      ((modelHaar (E := E)).prod (modelHaar (E := F))) =
+      ((Chart.modelHaar (E := E)).prod (Chart.modelHaar (E := F))) =
     ENNReal.ofReal |(((chartModelBasis E).prod (chartModelBasis F)).det
         ((chartModelBasis (E × F)).reindex (finrankProdEquiv (E := E) (F := F))))| •
-      modelHaar (E := E × F) := by
+      Chart.modelHaar (E := E × F) := by
   have h := addHaar_chartModelBasis_prod (E := E) (F := F)
   have h1 := congrArg
     (cast (congrArg (fun m : MeasurableSpace (E × F) => @Measure (E × F) m)
@@ -79,4 +79,4 @@ theorem modelHaar_prod :
     · exact (Prod.borelSpace).measurable_eq
   · exact (Prod.borelSpace).measurable_eq
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

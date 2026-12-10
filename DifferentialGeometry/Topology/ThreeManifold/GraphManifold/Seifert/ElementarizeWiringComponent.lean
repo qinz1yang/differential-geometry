@@ -17,14 +17,14 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Sweep
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
 
 theorem injOn_liftSweep {cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-      (SurfaceModel.model F.base.kind) (Circle × ℝ) F.base.Carrier ∞}
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ) F.base.Carrier ∞}
     (hc : cB.source = {p | -1 < p.2 ∧ p.2 < 1}) (L : LiftedBicollar F cB) {y : Torus → U}
     (hy : Injective y) (hyc : ∀ t, ∃ θ, F.projection (y t) = cB (θ, 0)) {d : ℝ} (hd : 0 < d)
     (hdw : d ≤ L.width) :
@@ -134,7 +134,7 @@ end CollarPiece
 
 section ZeroSec
 
-variable {B : CompactSurface.{u}} {D : BaseMorseData B} (P : PlanarCore D)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} {D : BaseMorseData B} (P : PlanarCore D)
 
 def zeroSec (w : Σ j, Fin (P.kind j)) : Set B.Carrier :=
   range fun t => P.ι w.1 ((P.base w.1).collar w.2 (t, halfZero))
@@ -152,7 +152,7 @@ end ZeroSec
 
 section Assembly
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {D : BaseMorseData F.base} (P : PlanarCore D)
 
 theorem projection_preimage_zeroSec {j : Fin P.pieceCount} {l : Fin (P.kind j)}
@@ -248,14 +248,14 @@ end Sides
 section Main
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W) (i : Fin T.components.count)
-  (F : CircleFibration T.cutCarrier (T.components.piece i)) {D : BaseMorseData F.base}
+  (F : Geometrization.GraphPresentation.CircleFibration T.cutCarrier (T.components.piece i)) {D : BaseMorseData F.base}
   (P : PlanarCore D)
 
 structure WiringData [Fact (0 < D.level 0)] where
   Φ : ∀ j, (P.base j).surface.Carrier × Circle → T.components.piece i
-  smoothΦ : ∀ j, ContMDiff ((SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
+  smoothΦ : ∀ j, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
     T.cutCarrier.model ∞ (Φ j)
-  bijΦ : ∀ j q, Bijective (mfderiv ((SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
+  bijΦ : ∀ j q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
     T.cutCarrier.model (Φ j) q)
   injΦ : ∀ j, Injective (Φ j)
   projΦ : ∀ j q, F.projection (Φ j q) = P.ι j q.1
@@ -361,7 +361,7 @@ theorem nonempty_wiringData [Fact (0 < D.level 0)] : Nonempty (WiringData T i F 
   have hZpre : ∀ s, F.projection ⁻¹' zeroSec P ⟨βj s, βl s⟩ =
       range (sideTorus (P.base (βj s)) (βl s) (Φ (βj s))) := fun s =>
     projection_preimage_zeroSec F P (βh s) (hΦπ _) (hΦr _)
-  have hΦU : ∀ j, ContMDiff ((SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
+  have hΦU : ∀ j, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
       T.cutCarrier.model ∞ (Φ j) := fun j => (ContMDiff.subtypeVal_comp_iff _ _).mp (hΦs j)
   have hZconn : ∀ s, IsPreconnected (F.projection ⁻¹' zeroSec P ⟨βj s, βl s⟩) := fun s => by
     rw [hZpre s]
@@ -482,7 +482,7 @@ theorem nonempty_wiringData [Fact (0 < D.level 0)] : Nonempty (WiringData T i F 
       exact hb.le
     obtain ⟨j, -⟩ := mem_iUnion.mp hb'
     exact ⟨j⟩
-  have hΦbU : ∀ j q, Bijective (mfderiv ((SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
+  have hΦbU : ∀ j q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
       T.cutCarrier.model (Φ j) q) := fun j q => by
     have h := hΦb j q
     rwa [DifferentialGeometry.mfderiv_subtypeVal_comp (Φ j) q] at h
@@ -533,4 +533,4 @@ theorem nonempty_wiringData [Fact (0 < D.level 0)] : Nonempty (WiringData T i F 
 
 end Main
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

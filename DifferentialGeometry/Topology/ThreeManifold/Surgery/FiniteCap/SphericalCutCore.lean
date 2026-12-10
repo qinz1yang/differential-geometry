@@ -19,7 +19,7 @@ theorem isOpen_centralDomain (δ : ℝ) : IsOpen (centralDomain δ) :=
 
 theorem isCompact_closedCentralDomain (δ : ℝ) (hδ : 0 < δ) : IsCompact (closedCentralDomain δ) := by
   rw [Subtype.isCompact_iff]
-  have he : Subtype.val '' closedCentralDomain δ = (univ : Set SphericalCutCore.S2) ×ˢ Icc (-1 : ℝ) 1 := by
+  have he : Subtype.val '' closedCentralDomain δ = (univ : Set FiniteCap.SphericalCutCore.S2) ×ˢ Icc (-1 : ℝ) 1 := by
     ext p
     constructor
     · rintro ⟨q, hq, rfl⟩

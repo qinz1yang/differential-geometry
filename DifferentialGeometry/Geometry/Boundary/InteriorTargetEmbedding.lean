@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Boundary
 
 open DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 

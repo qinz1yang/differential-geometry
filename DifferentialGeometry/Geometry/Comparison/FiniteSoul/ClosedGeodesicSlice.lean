@@ -35,7 +35,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -43,8 +43,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -117,11 +117,11 @@ theorem exists_local_geodesic_dim_one
   have hwT : w ∈ sliceTangent I S y := (sliceTangent I S y).smul_mem c hw₂T
   have hw1 : g.inner y w w = 1 := by
     have h1 : g.inner y w w = c ^ 2 * g.inner y w₀ w₀ :=
-      DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g y c w₀
+      DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self g y c w₀
     rw [h1, hcdef, inv_pow, Real.sq_sqrt hpos.le, inv_mul_cancel₀ hpos.ne']
   have hwne : w ≠ 0 := ne_zero_of_inner_self_eq_one g hw1
   refine ⟨w, hwT, hw1, ?_⟩
-  obtain ⟨ρ, hρ, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
+  obtain ⟨ρ, hρ, hch⟩ := DistanceSmoothing.exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_singleton (x := y))
   obtain ⟨e, hsrc, -, hexp, hdist, -, -, he0, -⟩ := hch y rfl
   obtain ⟨δ₀, hδ₀, hδ₀S⟩ := htg y hy w hwT
@@ -499,4 +499,4 @@ theorem exists_homeomorph_addCircle_of_slice_dim_one
   obtain ⟨e, -⟩ := exists_homeomorph_addCircle_range_geodesicFlow g hr hnorm hp hper hinj
   exact ⟨ℓ, hℓ, ⟨e.trans (Homeomorph.setCongr hrange.symm)⟩⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

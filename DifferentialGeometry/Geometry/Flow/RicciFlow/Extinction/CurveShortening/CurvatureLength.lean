@@ -9,29 +9,28 @@ public section
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace CurveMap
 
-end CurveMap
+
+
 
 variable [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M]
   [nonemptyM : Nonempty M] [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-namespace CurveMap
+section
 
 omit compactM nonemptyM in
 theorem length_lower_bound_of_curvature_le
-    (B : RicciBackground (I := I) (M := M) D a b) {s u : ℝ} (hsu : s < u)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {s u : ℝ} (hsu : s < u)
     (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     {K : ℝ} (hcurv : ∀ x t, t ∈ Icc s u → c.curvature B.family.metric x t ≤ K)
@@ -50,7 +49,7 @@ theorem length_lower_bound_of_curvature_le
   have hint₂ : IntervalIntegrable (fun x => c.speed B.family.metric x t) volume 0 1 :=
     hspd_t.intervalIntegrable 0 1
   have hmono := intervalIntegral.integral_mono_on (by norm_num : (0 : ℝ) ≤ 1) hint₁ hint₂
-    (fun x _ => (speed_exponential_bounds B hsu hwindow c hc K hcurv x t ht).1)
+    (fun x _ => (RicciFlow.Extinction.CurveShortening.speed_exponential_bounds B hsu hwindow c hc K hcurv x t ht).1)
   have hconst : (∫ x in (0 : ℝ)..1,
         c.speed B.family.metric x s * Real.exp (-(K ^ 2 + B.B₀) * (t - s))) =
       (∫ x in (0 : ℝ)..1, c.speed B.family.metric x s) *
@@ -66,13 +65,13 @@ theorem length_lower_bound_of_curvature_le
     _ = c.length B.family.metric t := by
         simp only [CurveMap.length, CurveMap.integral, one_mul]
 
-end CurveMap
+end
 
-namespace CurveMap
+
 
 omit compactM nonemptyM in
 theorem length_lower_bound_of_curvature_le_Ico
-    (B : RicciBackground (I := I) (M := M) D a b) {T : ℝ} (haT : a < T) (hTb : T ≤ b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T : ℝ} (haT : a < T) (hTb : T ≤ b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Ico a T))
     {K : ℝ} (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K) :
     ∀ t ∈ Ico a T,
@@ -104,7 +103,7 @@ theorem length_lower_bound_of_curvature_le_Ico
 
 omit compactM nonemptyM in
 theorem exists_length_lower_bound_of_curvature_le_Ico
-    (B : RicciBackground (I := I) (M := M) D a b) {T : ℝ} (haT : a < T) (hTb : T ≤ b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T : ℝ} (haT : a < T) (hTb : T ≤ b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Ico a T))
     {K : ℝ} (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K) :
     ∃ r : ℝ, 0 < r ∧ ∀ t ∈ Ico a T, r ≤ c.length B.family.metric t := by
@@ -114,6 +113,6 @@ theorem exists_length_lower_bound_of_curvature_le_Ico
   · intro t ht
     exact c.length_lower_bound_of_curvature_le_Ico B haT hTb hc hcurv t ht
 
-end CurveMap
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

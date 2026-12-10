@@ -7,7 +7,6 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactB
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
@@ -16,9 +15,7 @@ namespace DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 open Bundle
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -82,10 +79,10 @@ private theorem christoffelBilin_contDiffOn_chartTargetEuclid [I.Boundaryless]
   let U : Set (EuclideanSpace ℝ (Fin n)) := chartTargetEuclid (I := I) (M := M) α
   let A : E → (E →L[ℝ] E →L[ℝ] E) := fun x =>
     ∑ i : Fin n, ∑ j : Fin n, ∑ κ : Fin n,
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
-          (chartChristoffel (I := I) g α i j κ x •
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ))
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j κ x •
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) κ))
   let Ψ : EuclideanSpace ℝ (Fin n) → (E →L[ℝ] E →L[ℝ] E) := fun z =>
     A ((toEuclidean (E := E)).symm z)
   have h_toE_symm_mem_target : ∀ {y : EuclideanSpace ℝ (Fin n)},
@@ -114,13 +111,13 @@ private theorem christoffelBilin_contDiffOn_chartTargetEuclid [I.Boundaryless]
   have h_chart_chr_scalar_contDiffOn : ∀ i j κ : Fin n,
       ContDiffOn ℝ ∞
         (fun z : EuclideanSpace ℝ (Fin n) =>
-          chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z)) U := by
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z)) U := by
     intro i j κ
     have h_inner_contDiff : ContDiffOn ℝ ∞
         (fun z : EuclideanSpace ℝ (Fin n) => (toEuclidean (E := E)).symm z) Set.univ :=
       h_toE_symm_contDiff.contDiffOn
     have h_outer_contDiffOn : ContDiffOn ℝ ∞
-        (chartChristoffel (I := I) g α i j κ)
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j κ)
         (interior ((extChartAt I α).target : Set E)) :=
       chartChristoffel_contDiffOn_interior (I := I) g α i j κ
     have h_maps : Set.MapsTo (fun z : EuclideanSpace ℝ (Fin n) =>
@@ -137,9 +134,9 @@ private theorem christoffelBilin_contDiffOn_chartTargetEuclid [I.Boundaryless]
     refine ContDiffOn.sum (fun j _ => ?_)
     refine ContDiffOn.sum (fun κ _ => ?_)
     exact contDiffOn_smulRight_pair (h_chart_chr_scalar_contDiffOn i j κ)
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ)
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) κ)
   have hΦ_contDiffOn : ContDiffOn ℝ ∞ Φ U :=
     hΨ_contDiffOn.congr (fun y hy => hΦΨ_on_U hy)
   exact hΦ_contDiffOn

@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
@@ -188,7 +188,7 @@ theorem range_sphereArcAnnulus (σ : Bool) : range (sphereArcAnnulus σ) = spher
         (sphereArcCircle q.1, q.2) := rfl
   rw [hcomp, Function.Surjective.range_comp hpair]
   dsimp only [F, sphereArcFace]
-  exact DifferentialGeometry.Topology.CircleBundle.range_annulusParam
+  exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.range_annulusParam
     sphereCircleBundle sphereCircleTriv (fun _ => rfl) (sphereArcBase σ)
 
 theorem sphereArcAnnulus_image_fibre (σ : Bool) (s : Icc (0 : ℝ) 1) :

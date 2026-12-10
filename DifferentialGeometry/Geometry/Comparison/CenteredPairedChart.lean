@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [Nontrivial X]
 
@@ -95,4 +95,4 @@ theorem exists_centered_distance_chart_in_open_set
   · intro x y
     exact hfLip.dist_le_mul x y
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

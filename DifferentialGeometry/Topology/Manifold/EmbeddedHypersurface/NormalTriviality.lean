@@ -70,7 +70,7 @@ theorem exists_contMDiff_transverse_of_normalTrivialization {e : S → M}
       (E := fun s : S ↦ T s →L[ℝ] ℝ) s (ν s)) :=
     continuous_covector_of_continuous_apply T ν
       (continuous_normalTrivializationCovector_apply I J e t ht)
-  obtain ⟨V, hV, hpos⟩ := DifferentialGeometry.VectorBundle.exists_contMDiff_section_covector_pos I T ν hν
+  obtain ⟨V, hV, hpos⟩ := DifferentialGeometry.Geometry.Bundle.VectorBundle.exists_contMDiff_section_covector_pos I T ν hν
     (normalTrivializationCovector_ne_zero I J e t ht)
   refine ⟨V, ?_, hpos, ?_, ?_⟩
   · intro x

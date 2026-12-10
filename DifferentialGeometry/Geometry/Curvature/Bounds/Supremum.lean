@@ -15,20 +15,14 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature.Bounds
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -182,12 +176,12 @@ theorem riemannDiff_gJet_le
   have hSwnn : (0 : ℝ) ≤ Sw := by rw [hSw]; positivity
   have hSunn : (0 : ℝ) ≤ Su := by rw [hSu]; positivity
   have hA1_bd : Real.sqrt (g₂.inner x A1 A1) ≤ C1 * Sv * Sw * Su := by
-    have h := covDerivConnectionDifference_gJet_le (I := I) hEq hJet1 hJet2 hx v w u
+    have h := Convergence.covDerivConnectionDifference_gJet_le (I := I) hEq hJet1 hJet2 hx v w u
     rw [← hX, ← hY, ← hZ, ← hSv, ← hSw, ← hSu] at h
     rw [hA1, hC1]
     exact h
   have hA2_bd : Real.sqrt (g₂.inner x A2 A2) ≤ C1 * Sw * Sv * Su := by
-    have h := covDerivConnectionDifference_gJet_le (I := I) hEq hJet1 hJet2 hx w v u
+    have h := Convergence.covDerivConnectionDifference_gJet_le (I := I) hEq hJet1 hJet2 hx w v u
     rw [← hX, ← hY, ← hZ, ← hSv, ← hSw, ← hSu] at h
     rw [hA2, hC1]
     exact h
@@ -207,20 +201,20 @@ theorem riemannDiff_gJet_le
     rw [hZx, hXx]
   have hS1_bd : Real.sqrt (g₂.inner x S1 S1) ≤ C0 * Sw * Su := by
     rw [hS1_eq, hC0, hSw, hSu]
-    exact connectionDifference_gJet_le (I := I) hEq hJet1 hx w u
+    exact Convergence.connectionDifference_gJet_le (I := I) hEq hJet1 hx w u
   have hS2_bd : Real.sqrt (g₂.inner x S2 S2) ≤ C0 * Sv * Su := by
     rw [hS2_eq, hC0, hSv, hSu]
-    exact connectionDifference_gJet_le (I := I) hEq hJet1 hx v u
+    exact Convergence.connectionDifference_gJet_le (I := I) hEq hJet1 hx v u
   have hQ1_raw :
       Real.sqrt (g₂.inner x Q1 Q1) ≤
         C0 * Sv * Real.sqrt (g₂.inner x S1 S1) := by
     rw [hQ1, hXx, hC0, hSv]
-    exact connectionDifference_gJet_le (I := I) hEq hJet1 hx v S1
+    exact Convergence.connectionDifference_gJet_le (I := I) hEq hJet1 hx v S1
   have hQ2_raw :
       Real.sqrt (g₂.inner x Q2 Q2) ≤
         C0 * Sw * Real.sqrt (g₂.inner x S2 S2) := by
     rw [hQ2, hYx, hC0, hSw]
-    exact connectionDifference_gJet_le (I := I) hEq hJet1 hx w S2
+    exact Convergence.connectionDifference_gJet_le (I := I) hEq hJet1 hx w S2
   have hQ1_bd :
       Real.sqrt (g₂.inner x Q1 Q1) ≤ C0 ^ 2 * Sv * Sw * Su := by
     calc
@@ -447,13 +441,13 @@ theorem uniformCurvSup
   have hCd : 0 ≤ riemannDiffC Λ Λ Λ := by
     unfold riemannDiffC
     positivity
-  exact uniformCurvatureSup_singleLink_of_diff (I := I) (M := M)
+  exact DifferentialGeometry.Geometry.Metric.Perturbation.uniformCurvatureSup_singleLink_of_diff (I := I) (M := M)
     gBase g₀ hΛ hcomp hCd
       (fun x v w u =>
         riemannDiff_gJet_le (I := I) (M := M) gBase g₀
           hEq hjet1 hjet2 (Set.mem_univ x) v w u)
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.Bounds
 
 end

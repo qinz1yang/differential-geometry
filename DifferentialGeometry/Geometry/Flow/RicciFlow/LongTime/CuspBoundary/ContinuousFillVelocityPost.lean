@@ -15,7 +15,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem PrescribedCuspMeridianTop.velocity_postMetric
@@ -39,7 +39,7 @@ theorem PrescribedCuspMeridianTop.velocity_postMetric
   have hinner := inner_eq_of_heq (postStage_eq_stageAt_tower F P.n ⟨t, hI⟩)
     (postMetric_heq_stageMetric_tower F P.n ⟨t, hI⟩) (loopLift (M.transported t ht) s)
   intro history track v
-  have hcast : cast (congrArg OrientedThreeStage.Carrier
+  have hcast : cast (congrArg EventData.OrientedThreeStage.Carrier
       (postStage_eq_stageAt_tower F P.n ⟨t, hI⟩)) (loopLift (M.transported t ht) s) =
       track (t, (M.exterior.truncation M.model).cuspMap M.port
         (loopLift M.loop s, halfZero)) := cast_eq_iff_heq.mpr hheq.symm

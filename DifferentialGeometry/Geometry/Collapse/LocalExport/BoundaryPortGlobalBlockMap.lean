@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 
+open DifferentialGeometry.Analysis.Calculus.Cutoff
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -12,9 +14,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Analysis.Calculus.Cutoff
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -24,8 +25,8 @@ section GlobalMap
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -87,8 +88,8 @@ def blockCoord (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ
 
 def globalBlockMap (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) :
-    X → BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
-  blockMap (blockRadius L Z) (blockCutoff L Z) (blockCoord L Z)
+    X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
+  DifferentialGeometry.Geometry.Metric.blockMap (blockRadius L Z) (blockCutoff L Z) (blockCoord L Z)
 
 section Domains
 
@@ -307,9 +308,9 @@ theorem contMDiff_globalBlockMap_of_edge_cutoff_tsupport_subset_ball
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z) := by
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z) := by
   have h := cgpBlockConditions_BAUGP L Z hΔ he hmargin
-  exact contMDiff_blockMap (U := blockDomain L Z)
+  exact DifferentialGeometry.Geometry.Metric.contMDiff_blockMap (U := blockDomain L Z)
     (fun i => (h i).1) (fun i => (h i).2.1) (fun i => (h i).2.2.1)
     (fun i => (h i).2.2.2.1) (fun i => (h i).2.2.2.2)
 
@@ -405,7 +406,7 @@ end Identities
 theorem globalBlockMap_contMDiff_and_edge_rows (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z) ∧
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z) ∧
       (∀ p, (globalBlockMap L Z p (scaleBlockTag L Z)).snd = ρ p) ∧
       (∀ p, ‖(globalBlockMap L Z p (edgeMarkerBlockTag L Z)).fst‖ =
           ρ p * edgeHeight L p * edgeMarker L p ∧
@@ -438,8 +439,8 @@ section Wrapper
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -452,14 +453,14 @@ attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
 
 abbrev zeroModelGlobalBlockMap
     (W : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
-    X → BlockSpace (fun _ : BlockTag W W.zero => ℝ²) :=
+    X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag W W.zero => ℝ²) :=
   globalBlockMap W W.zero
 
 theorem contMDiff_zeroModelGlobalBlockMap
     (W : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ W.edgeB.centres, tsupport (W.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag W W.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag W W.zero => ℝ²)) ∞
       (zeroModelGlobalBlockMap W) :=
   contMDiff_globalBlockMap_of_edge_cutoff_tsupport_subset_ball W W.zero hΔ he hmargin
 

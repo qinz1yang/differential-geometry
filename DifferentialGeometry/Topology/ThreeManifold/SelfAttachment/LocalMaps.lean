@@ -11,14 +11,14 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.SelfAttachment
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace LocalMaps.E3 M] [T2Space M]
   (c d : BallChart 3 (𝓡 3) M)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
-  (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
+  (a : Defs.Sphere (n := 3) ≃ₜ Defs.Sphere (n := 3))
 
-theorem local_maps_cover (q : SelfAttachment.Quotient c d hcd a) :
+theorem local_maps_cover (q : Defs.Quotient c d hcd a) :
     (∃ x, coreInteriorInclusion c d hcd a x = q) ∨
     (∃ x, bandInteriorInclusion c d hcd a x = q) ∨
     (∃ z, lowerCollar c d hcd a (collarZero z) = q) ∨
@@ -31,16 +31,16 @@ theorem local_maps_cover (q : SelfAttachment.Quotient c d hcd a) :
       · right; right; left
         refine ⟨b.1, ?_⟩
         rw [collarZero, lowerCollar_zero]
-        have hb : b = boundaryInclusion (false, b.1) := Prod.ext rfl (Subtype.ext h0)
+        have hb : b = Defs.boundaryInclusion (false, b.1) := Prod.ext rfl (Subtype.ext h0)
         rw [hb]
-        exact (seam_eq c d hcd a (false, b.1)).symm
+        exact (Defs.seam_eq c d hcd a (false, b.1)).symm
       · by_cases h1 : b.2.val = 1
         · right; right; right
           refine ⟨b.1, ?_⟩
           rw [collarZero, upperCollar_zero]
-          have hb : b = boundaryInclusion (true, b.1) := Prod.ext rfl (Subtype.ext h1)
+          have hb : b = Defs.boundaryInclusion (true, b.1) := Prod.ext rfl (Subtype.ext h1)
           rw [hb]
-          exact (seam_eq c d hcd a (true, b.1)).symm
+          exact (Defs.seam_eq c d hcd a (true, b.1)).symm
         · right; left
           exact ⟨⟨(b.1, b.2.val), mem_univ _,
             lt_of_le_of_ne b.2.property.1 (Ne.symm h0), lt_of_le_of_ne b.2.property.2 h1⟩, rfl⟩
@@ -52,10 +52,10 @@ theorem local_maps_cover (q : SelfAttachment.Quotient c d hcd a) :
         have hzge : 1 ≤ ‖z‖ := by
           by_contra h
           exact x.property (Or.inl ⟨z, by simpa only [Metric.mem_ball, dist_zero_right] using not_le.mp h, hzx⟩)
-        let w : Sphere (n := 3) := ⟨z, by rw [Metric.mem_sphere, dist_zero_right]; exact le_antisymm hzl hzge⟩
+        let w : Defs.Sphere (n := 3) := ⟨z, by rw [Metric.mem_sphere, dist_zero_right]; exact le_antisymm hzl hzge⟩
         refine ⟨w, ?_⟩
         rw [collarZero, lowerCollar_zero]
-        exact congrArg (coreInclusion c d hcd a) (Subtype.ext hzx)
+        exact congrArg (Defs.coreInclusion c d hcd a) (Subtype.ext hzx)
       · by_cases hd : x.val ∈ d.chart '' Metric.closedBall 0 1
         · right; right; right
           obtain ⟨z, hz, hzx⟩ := hd
@@ -63,14 +63,14 @@ theorem local_maps_cover (q : SelfAttachment.Quotient c d hcd a) :
           have hzge : 1 ≤ ‖z‖ := by
             by_contra h
             exact x.property (Or.inr ⟨z, by simpa only [Metric.mem_ball, dist_zero_right] using not_le.mp h, hzx⟩)
-          let w : Sphere (n := 3) := ⟨z, by rw [Metric.mem_sphere, dist_zero_right]; exact le_antisymm hzl hzge⟩
+          let w : Defs.Sphere (n := 3) := ⟨z, by rw [Metric.mem_sphere, dist_zero_right]; exact le_antisymm hzl hzge⟩
           refine ⟨a.symm w, ?_⟩
           rw [collarZero, upperCollar_zero, a.apply_symm_apply]
-          exact congrArg (coreInclusion c d hcd a) (Subtype.ext hzx)
+          exact congrArg (Defs.coreInclusion c d hcd a) (Subtype.ext hzx)
         · left
           exact ⟨⟨x.val, not_or.mpr ⟨hc, hd⟩⟩, rfl⟩
 
-variable [ChartedSpace LocalMaps.E3 (SelfAttachment.Quotient c d hcd a)]
+variable [ChartedSpace LocalMaps.E3 (Defs.Quotient c d hcd a)]
 
 variable {P : Type*} [TopologicalSpace P] [ChartedSpace LocalMaps.E3 P]
 
@@ -80,7 +80,7 @@ theorem isLocalDiffeomorph_of_comp_local_maps
     (hll : ∀ z, IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (lowerCollar c d hcd a) (collarZero z))
     (hul : ∀ z, IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-      (upperCollar c d hcd a) (collarZero z)) (F : SelfAttachment.Quotient c d hcd a → P)
+      (upperCollar c d hcd a) (collarZero z)) (F : Defs.Quotient c d hcd a → P)
     (hcore : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (F ∘ coreInteriorInclusion c d hcd a))
     (hband : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (F ∘ bandInteriorInclusion c d hcd a))
     (hlower : ∀ z, IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
@@ -94,4 +94,4 @@ theorem isLocalDiffeomorph_of_comp_local_maps
   · exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp (hlower p) (hll p)
   · exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp (hupper p) (hul p)
 
-end DifferentialGeometry.Topology.SelfAttachment
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment

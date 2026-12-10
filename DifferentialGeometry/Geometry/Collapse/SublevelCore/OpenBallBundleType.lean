@@ -17,14 +17,14 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Manifold
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -68,7 +68,7 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
     (V : (x : N) → TangentSpace I x)
     (hVB : ∀ x, 3 / 4 < dist (n : N) x → dist (n : N) x < 5 / 4 → g.inner x (V x) (V x) ≤ 4)
     (hVdir : ∀ x, 3 / 4 < dist (n : N) x → dist (n : N) x < 5 / 4 →
-      ∀ w ∈ inwardMinimizingDirections (I := I) g hNorm (n : N) x, g.inner x (V x) w ≤ -(1 / 4))
+      ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hNorm (n : N) x, g.inner x (V x) w ≤ -(1 / 4))
     (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F Vb) N ∞) {c : ℝ} (hc : 0 < c)
     {u : N → ℝ} (hue : ∀ x, u x = c * ‖(e.symm x).2‖)
     {T₀ : ℝ} (hT₀pos : 0 < T₀) (hT₀ : {x | u x ≤ T₀} ⊆ Metric.ball (n : N) (1 / 2))
@@ -169,7 +169,7 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
 
 section
 
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.Soul
 
 variable [ConnectedSpace N] [T2Space (TangentBundle I N)]
 
@@ -193,7 +193,7 @@ theorem eventually_open_ball_soul_normal_type {m : ℕ} (hdim : Module.finrank �
     {Wζ : Set N} (hWζ : IsOpen Wζ)
     (hcollarW : ∀ x, 3 / 4 < dist (n : N) x → dist (n : N) x < 5 / 4 → x ∈ Wζ)
     (hζW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ ζ Wζ)
-    {S : Set N} (hconvS : IsTotallyConvex g S) (hB : relBoundary I S = ∅) (hScomp : IsCompact S)
+    {S : Set N} (hconvS : SoulConvexCore.IsTotallyConvex g S) (hB : Comparison.relBoundary I S = ∅) (hScomp : IsCompact S)
     (V : Cₛ^∞⟮I; E, TangentSpace I⟯) (ϕ : Flow ℝ N) {ℓ : ℝ} (hℓ : 0 ≤ ℓ)
     (hIntegral : ∀ q, IsMIntegralCurve (fun t => ϕ t q) V)
     (hVB : ∀ x, 3 / 4 < dist (n : N) x → dist (n : N) x < 5 / 4 → g.inner x (V x) (V x) ≤ 4)

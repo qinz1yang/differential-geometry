@@ -4,9 +4,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 
 public section
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData
 
-namespace SeifertData
+
 
 theorem k_eq_three_of_closedTriangle (d : SeifertData) (hc : d.ports = 0)
     (h3 : d.cones.length = 3) : d.k = 3 := by
@@ -20,6 +20,6 @@ theorem normals_eq_nil_of_closedTriangle (d : SeifertData) (hc : d.ports = 0)
   have hk := d.k_le_three
   exact List.eq_nil_of_length_eq_zero (by omega)
 
-end SeifertData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData

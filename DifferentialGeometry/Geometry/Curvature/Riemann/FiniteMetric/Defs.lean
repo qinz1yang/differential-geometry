@@ -63,7 +63,7 @@ def pullbackCoefficients
 def sectionalCurvature [FiniteDimensional ℝ E]
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (p : M) (v w : TangentSpace I p) : ℝ :=
-  DifferentialGeometry.Analysis.coefficientSectional
+  DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional
     (pullbackCoefficients g (extChartAt I p).symm) (extChartAt I p p)
     (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p v)
     (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p w)

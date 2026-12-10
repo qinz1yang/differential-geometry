@@ -12,7 +12,7 @@ noncomputable section
 open Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold NNReal Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
 private theorem source_bound_algebra
     (lam N C s ei e p r u : ℝ)
@@ -43,14 +43,12 @@ private theorem energy_coefficients_le_max
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
-end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
 open Bundle
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -114,9 +112,9 @@ private theorem exists_cutoff_diffQuot_integral_le
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -135,20 +133,20 @@ private theorem integral_mul_chart_source_dual_comp_eq
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (f : Lp ℝ 2 (μ.prod (volume.restrict Ω)))
-    (β : Lp (H1ComplDirichlet q →L[ℝ] ℝ) 2 μ)
-    (hβ : ∀ z : Lp (H1ComplDirichlet q) 2 μ,
-      (∫ t, β t (z t) ∂μ) = ∫ t, (∫ y in Ω, f (t, y) * H1ComplDirichletToLp q (z t)
+    (β : Lp (Elliptic.WithBoundary.H1ComplDirichlet q →L[ℝ] ℝ) 2 μ)
+    (hβ : ∀ z : Lp (Elliptic.WithBoundary.H1ComplDirichlet q) 2 μ,
+      (∫ t, β t (z t) ∂μ) = ∫ t, (∫ y in Ω, f (t, y) * Elliptic.WithBoundary.H1ComplDirichletToLp q (z t)
         ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm y))) ∂μ)
-    (L : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q)
-    (v : Lp (H1ComplDirichlet q) 2 μ)
+    (L : Elliptic.WithBoundary.H1ComplDirichlet q →L[ℝ] Elliptic.WithBoundary.H1ComplDirichlet q)
+    (v : Lp (Elliptic.WithBoundary.H1ComplDirichlet q) 2 μ)
     {ζ : Z → ℝ} (hζ : MemLp ζ ∞ μ) :
     (∫ t, ζ t * β t (L (v t)) ∂μ) =
-      ∫ t, ζ t * (∫ y in Ω, f (t, y) * H1ComplDirichletToLp q (L (v t))
+      ∫ t, ζ t * (∫ y in Ω, f (t, y) * Elliptic.WithBoundary.H1ComplDirichletToLp q (L (v t))
         ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm y))) ∂μ := by
   have hz : MemLp (fun t => ζ t • L (v t)) 2 μ :=
     hζ.smul ((Lp.memLp v).continuousLinearMap_comp L)
   let z := hz.toLp (fun t => ζ t • L (v t))
-  have hzeq : (z : Z → H1ComplDirichlet q) =ᵐ[μ] fun t => ζ t • L (v t) := hz.coeFn_toLp
+  have hzeq : (z : Z → Elliptic.WithBoundary.H1ComplDirichlet q) =ᵐ[μ] fun t => ζ t • L (v t) := hz.coeFn_toLp
   calc
     (∫ t, ζ t * β t (L (v t)) ∂μ) = ∫ t, β t (z t) ∂μ := by
       apply integral_congr_ae
@@ -161,7 +159,7 @@ private theorem integral_mul_chart_source_dual_comp_eq
       apply integral_congr_ae
       filter_upwards [ae_chartInverse_of_ae q α hΩ.measurableSet hΩc
         (hΩs.trans (image_mono interior_subset))
-        (Lp.coeFn_smul (ζ t) (H1ComplDirichletToLp q (L (v t))))] with y hy
+        (Lp.coeFn_smul (ζ t) (Elliptic.WithBoundary.H1ComplDirichletToLp q (L (v t))))] with y hy
       rw [hy, Pi.smul_apply, smul_eq_mul]
       ring)
 
@@ -170,11 +168,11 @@ private theorem abs_integral_mul_chart_source_dual_dirichletNirenbergTest_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
-    (φ : C^∞⟮I_hs, M; ℝ⟯) (v : Lp (H1ComplDirichlet q) 2 μ)
+    (φ : C^∞⟮I_hs, M; ℝ⟯) (v : Lp (Elliptic.WithBoundary.H1ComplDirichlet q) 2 μ)
     (f : Lp ℝ 2 (μ.prod (volume.restrict Ω)))
-    (β : Lp (H1ComplDirichlet q →L[ℝ] ℝ) 2 μ)
-    (hβ : ∀ z : Lp (H1ComplDirichlet q) 2 μ,
-      (∫ t, β t (z t) ∂μ) = ∫ t, (∫ y in Ω, f (t, y) * H1ComplDirichletToLp q (z t)
+    (β : Lp (Elliptic.WithBoundary.H1ComplDirichlet q →L[ℝ] ℝ) 2 μ)
+    (hβ : ∀ z : Lp (Elliptic.WithBoundary.H1ComplDirichlet q) 2 μ,
+      (∫ t, β t (z t) ∂μ) = ∫ t, (∫ y in Ω, f (t, y) * Elliptic.WithBoundary.H1ComplDirichletToLp q (z t)
         ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm y))) ∂μ)
     {η : EuStd → ℝ}
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
@@ -183,20 +181,20 @@ private theorem abs_integral_mul_chart_source_dual_dirichletNirenbergTest_le
     {ε : ℝ} (hε : 0 < ε) (h : ℝ) (hroom : Metric.cthickening |h| (tsupport η) ⊆ Ω)
     {ζ : Z → ℝ} (hζ : MemLp ζ ∞ μ) (hζpos : ∀ᵐ t ∂μ, 0 ≤ ζ t) :
     let x := fun z => (extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)
-    let U := fun t z => H1ComplDirichletToLp q (v t) (x z)
-    |∫ t, ζ t * β t (smoothMulH1ComplDirichlet q φ
-      (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom (v t))) ∂μ| ≤
+    let U := fun t z => Elliptic.WithBoundary.H1ComplDirichletToLp q (v t) (x z)
+    |∫ t, ζ t * β t (Elliptic.WithBoundary.smoothMulH1ComplDirichlet q φ
+      (Elliptic.WithBoundary.dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom (v t))) ∂μ| ≤
       ε * (∫ t, ζ t * (∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-        (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (v t)) z)^2) ∂μ) +
-      (2 * ε)⁻¹ * (phiSupBound φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
+        (Elliptic.WithBoundary.dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (v t)) z)^2) ∂μ) +
+      (2 * ε)⁻¹ * (Elliptic.Regularity.SmoothScalar.phiSupBound φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
       4 * ε * N ^ 2 * (∫ t, ζ t * (∫ z in tsupport η, (DifferentialGeometry.Analysis.Sobolev.diffQuot k h (U t) z)^2) ∂μ) := by
   intro x U
-  let L := (smoothMulH1ComplDirichlet q φ).comp
-    (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom)
+  let L := (Elliptic.WithBoundary.smoothMulH1ComplDirichlet q φ).comp
+    (Elliptic.WithBoundary.dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom)
   have hp := integral_mul_chart_source_dual_comp_eq q α hΩ hΩc hΩs f β hβ L v hζ
   dsimp only [L, ContinuousLinearMap.comp_apply] at hp
   rw [hp]
-  exact abs_integral_mul_integral_mul_smoothMul_dirichletNirenbergTest_le
+  exact Elliptic.WithBoundary.abs_integral_mul_integral_mul_smoothMul_dirichletNirenbergTest_le
     q α hΩ hΩc hΩs φ v f hη hηc hηb k hηd hε h hroom hζ hζpos
 
 private theorem exists_abs_integral_mul_chart_source_dual_dirichletNirenbergTest_sum_le
@@ -210,34 +208,34 @@ private theorem exists_abs_integral_mul_chart_source_dual_dirichletNirenbergTest
     {N lam : ℝ} (hηd : ∀ k x, |fderiv ℝ η x (EuclideanSpace.single k 1)| ≤ N)
     (hlam : 0 < lam) :
     ∃ δ C : ℝ, 0 < δ ∧ 0 ≤ C ∧ Metric.cthickening δ (tsupport η) ⊆ Ω ∧
-      ∀ (v : Lp (H1ComplDirichlet q) 2 μ) (f : Lp ℝ 2 (μ.prod (volume.restrict Ω)))
-        (β : Lp (H1ComplDirichlet q →L[ℝ] ℝ) 2 μ),
-      (∀ z : Lp (H1ComplDirichlet q) 2 μ,
-        (∫ t, β t (z t) ∂μ) = ∫ t, (∫ y in Ω, f (t, y) * H1ComplDirichletToLp q (z t)
+      ∀ (v : Lp (Elliptic.WithBoundary.H1ComplDirichlet q) 2 μ) (f : Lp ℝ 2 (μ.prod (volume.restrict Ω)))
+        (β : Lp (Elliptic.WithBoundary.H1ComplDirichlet q →L[ℝ] ℝ) 2 μ),
+      (∀ z : Lp (Elliptic.WithBoundary.H1ComplDirichlet q) 2 μ,
+        (∫ t, β t (z t) ∂μ) = ∫ t, (∫ y in Ω, f (t, y) * Elliptic.WithBoundary.H1ComplDirichletToLp q (z t)
           ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm y))) ∂μ) →
       ∀ (k : Fin (Module.finrank ℝ EuN)) (h : ℝ), |h| ≤ δ →
         ∀ ζ : Z → ℝ, MemLp ζ ∞ μ → (∀ᵐ t ∂μ, 0 ≤ ζ t) →
       ∀ hroom : Metric.cthickening |h| (tsupport η) ⊆ Ω,
-      |∫ t, ζ t * β t (smoothMulH1ComplDirichlet q φ
-        (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom (v t))) ∂μ| ≤
+      |∫ t, ζ t * β t (Elliptic.WithBoundary.smoothMulH1ComplDirichlet q φ
+        (Elliptic.WithBoundary.dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom (v t))) ∂μ| ≤
         lam / 4 * (∫ t, ζ t * (∑ i, ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-          (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t)) z)^2) ∂μ) +
-        (2 / lam) * (phiSupBound φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
+          (Elliptic.WithBoundary.dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t)) z)^2) ∂μ) +
+        (2 / lam) * (Elliptic.Regularity.SmoothScalar.phiSupBound φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
         lam * N ^ 2 * C * (∫ t, ζ t * ‖v t‖^2 ∂μ) := by
   obtain ⟨δ, hδ, C, hC, hroom, hbound⟩ :=
-    exists_integral_sq_weakPartial_diffQuot_chartInverse_le q α hΩ hΩc hΩs hηc hηs
+    Elliptic.WithBoundary.exists_integral_sq_weakPartial_diffQuot_chartInverse_le q α hΩ hΩc hΩs hηc hηs
   refine ⟨δ, C, hδ, hC, hroom, ?_⟩
   intro v f β hβ k h hh ζ hζ hζpos hroomh
   let x := fun z => (extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)
-  let U := fun t z => H1ComplDirichletToLp q (v t) (x z)
+  let U := fun t z => Elliptic.WithBoundary.H1ComplDirichletToLp q (v t) (x z)
   let Ei := fun i t => ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-    (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t)) z)^2
+    (Elliptic.WithBoundary.dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t)) z)^2
   let R := fun t => ∫ z in tsupport η, (DifferentialGeometry.Analysis.Sobolev.diffQuot k h (U t) z)^2
   have hEi (i) : Integrable (Ei i) μ :=
     DifferentialGeometry.Analysis.Sobolev.integrable_integral_sq_cutoff_diffQuot_comp
       hΩ.measurableSet (hη.continuous.memLp_of_hasCompactSupport hηc) k h
         ((Metric.cthickening_mono hh _).trans hroom)
-        (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i) (Lp.memLp v)
+        (Elliptic.WithBoundary.dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i) (Lp.memLp v)
   have hsum : Integrable (fun t => ∑ i, Ei i t) μ := integrable_finsetSum _ (fun i _ => hEi i)
   have hsingle : (∫ t, ζ t * Ei k t ∂μ) ≤ ∫ t, ζ t * (∑ i, Ei i t) ∂μ := by
     apply integral_mono_ae ((hEi k).mul_of_top_right hζ) (hsum.mul_of_top_right hζ)
@@ -247,13 +245,13 @@ private theorem exists_abs_integral_mul_chart_source_dual_dirichletNirenbergTest
   have hRbound (t) : R t ≤ C * ‖v t‖^2 := by
     have hb := hbound k h hh (v t)
     have hnonneg : 0 ≤ ∑ i, ∫ z in tsupport η,
-        (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t) z)^2 :=
+        (Elliptic.WithBoundary.dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t) z)^2 :=
       Finset.sum_nonneg fun i _ => integral_nonneg fun _ => sq_nonneg _
     exact (le_add_of_nonneg_left hnonneg).trans hb
   have hRmeas : AEStronglyMeasurable R μ := by
     have hK := (isClosed_tsupport η).measurableSet
     let A := (chartRestrictionLp q α hΩ.measurableSet hΩc
-      (hΩs.trans (image_mono interior_subset)) 2).comp (H1ComplDirichletToLp q)
+      (hΩs.trans (image_mono interior_subset)) 2).comp (Elliptic.WithBoundary.H1ComplDirichletToLp q)
     have hi := DifferentialGeometry.Analysis.Sobolev.integrable_integral_sq_diffQuot_on_comp
       hΩ.measurableSet hK k h ((Metric.cthickening_mono hh _).trans hroom) A (Lp.memLp v)
     apply hi.aestronglyMeasurable.congr
@@ -262,7 +260,7 @@ private theorem exists_abs_integral_mul_chart_source_dual_dirichletNirenbergTest
     apply (DifferentialGeometry.Analysis.Sobolev.diffQuot_congr_ae_on hΩ.measurableSet hK k h
       ((Metric.cthickening_mono hh _).trans hroom)
       (chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
-        (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q (v t)))).fun_comp (· ^ 2)
+        (hΩs.trans (image_mono interior_subset)) 2 (Elliptic.WithBoundary.H1ComplDirichletToLp q (v t)))).fun_comp (· ^ 2)
   have hRint : Integrable R μ := ((Lp.memLp v).norm.integrable_sq.const_mul C).mono'
     hRmeas (Eventually.of_forall fun t => by
       rw [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg fun _ => sq_nonneg _)]
@@ -281,17 +279,16 @@ private theorem exists_abs_integral_mul_chart_source_dual_dirichletNirenbergTest
   dsimp only [Ei, R, U, x, Pi.mul_apply] at hsingle hRI hs
   have hm := mul_le_mul_of_nonneg_left hsingle (show 0 ≤ lam / 4 by positivity)
   have hr := mul_le_mul_of_nonneg_left hRI (show 0 ≤ lam * N ^ 2 by positivity)
-  exact DifferentialGeometry.Analysis.Parabolic.TimeSobolev.source_bound_algebra
+  exact DifferentialGeometry.Analysis.Parabolic.Dirichlet.source_bound_algebra
     lam N C _ _ _ _ _ _ hs hm hr
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -303,8 +300,8 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem exists_local_dirichlet_nirenberg_time_energy_bound
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hab : a ≤ b) (hreg : Icc a b ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -359,7 +356,7 @@ theorem exists_local_dirichlet_nirenberg_time_energy_bound
     (μ := μ) q α hΩ hΩc hΩs φ hη hηc hηb hηs hNbound hlam
   obtain ⟨δ₂, C₂, hδ₂, hC₂, hroom₂, hc₂⟩ := he₂
   let δ := min δ₀ (min δ₁ δ₂)
-  let Cf := (2 / lam) * (Laplacian.phiSupBound φ)^2
+  let Cf := (2 / lam) * (Regularity.SmoothScalar.phiSupBound φ)^2
   let Cr := lam * N ^ 2 * C₂
   let C := (4 / lam) * max (3 / 2 * C₁) (max (C₀ + Cr) Cf)
   have hCr : 0 ≤ Cr := by dsimp only [Cr]; positivity
@@ -384,7 +381,7 @@ theorem exists_local_dirichlet_nirenberg_time_energy_bound
     ext z
     exact hs z
   have hφ' : ∀ z ∈ Metric.cthickening |h| (tsupport η),
-      chartDensity (I := I_hs) q α ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) *
+      Chart.chartDensity (I := I_hs) q α ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) *
         φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) = 1 := by
     intro z hz
     exact hφ z (hroomh hz)

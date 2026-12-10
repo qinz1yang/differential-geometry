@@ -10,6 +10,8 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 public import DifferentialGeometry.Topology.Connected.PuncturedConnected
 
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 public section
 
 noncomputable section
@@ -17,9 +19,9 @@ noncomputable section
 open Set _root_.Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology.Manifold
 
 universe u
@@ -116,7 +118,7 @@ theorem CapCore.image_of_partialDiffeomorph
       (fun y hy => ⟨hc hy, he (hx ▸ ⟨y, hy, rfl⟩)⟩) (by rw [Set.image_image]; rfl)⟩
 
 theorem capCore_isConnected_image_closedBall
-    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
+    (F : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel ThreeSpace M ∞)
     (h : Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source) :
     IsConnected (F '' Metric.closedBall (0 : ThreeSpace) 1) :=
   ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩).image (F : ThreeSpace → M)
@@ -141,20 +143,20 @@ theorem CapCore.isConnected_carrier {K : Set M} (cap : CapCore K) : IsConnected 
     rw [← hK]
     exact hconn.isConnected.image F (F.contMDiffOn_toFun.continuousOn.mono hF)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.capCore_closedBall_self :
+theorem capCore_closedBall_self :
     Nonempty (CapCore (M := ThreeSpace) (_root_.Metric.closedBall (0 : ThreeSpace) 1)) :=
-  ⟨CapCore.ball (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeSpaceModel) ThreeSpace)
+  ⟨CapCore.ball (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := CapCore.ThreeSpaceModel) ThreeSpace)
     (by intro x _; trivial)
     (by
-      have hid : ((DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeSpaceModel) ThreeSpace : ThreeSpace → ThreeSpace)) =
+      have hid : ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := CapCore.ThreeSpaceModel) ThreeSpace : ThreeSpace → ThreeSpace)) =
           id := rfl
       rw [hid, Set.image_id])⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.nonempty_preimage_open {X : Set M} (cap : CapCore X)
+theorem CapCore.nonempty_preimage_open {X : Set M} (cap : CapCore X)
     (O : TopologicalSpace.Opens M) (hXO : X ⊆ O) :
     Nonempty (CapCore (Subtype.val ⁻¹' X : Set O)) := by
   obtain ⟨x, hx⟩ := cap.nonempty_carrier
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) O
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := CapCore.ThreeSpaceModel) O
     ⟨⟨x, hXO hx⟩⟩
   have hinc_target : inc.target = (O : Set M) :=
     O.openPartialHomeomorphSubtypeCoe_target _
@@ -173,7 +175,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.nonempty_preimage_open
   change y ∈ inc.target
   exact hinc_target.symm ▸ hXO hy
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.frontier_nonempty {K : Set M} (cap : CapCore K) : (frontier K).Nonempty := by
+theorem CapCore.frontier_nonempty {K : Set M} (cap : CapCore K) : (frontier K).Nonempty := by
   let q : ThreeSpace := EuclideanSpace.single 0 1
   have hq : q ∈ sphere (0 : ThreeSpace) 1 := by simp [q]
   cases cap with
@@ -200,10 +202,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.frontier_nonempty {K :
     refine ⟨F (b q), (h.apply_mem_iff (hF hmem)).mpr ?_⟩
     simpa only [frontier_compl] using hfront
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.nonempty_image_open {O : TopologicalSpace.Opens M} {U : Set O}
+theorem CapCore.nonempty_image_open {O : TopologicalSpace.Opens M} {U : Set O}
     (cap : CapCore U) : Nonempty (CapCore ((Subtype.val : O → M) '' U)) := by
   obtain ⟨x, _⟩ := cap.nonempty_carrier
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) O ⟨x⟩
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := CapCore.ThreeSpaceModel) O ⟨x⟩
   exact cap.image_of_partialDiffeomorph inc (subset_univ U)
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Topology.ThreeManifold

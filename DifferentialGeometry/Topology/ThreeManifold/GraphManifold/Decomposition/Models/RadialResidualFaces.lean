@@ -10,27 +10,27 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-def radialNewEnd : radialSlims.NewEnd := ⟨⟨⟨(0 : Fin 1), true⟩, trivial⟩, rfl⟩
+def radialNewEnd : RadialTorusSlimCores.radialSlims.NewEnd := ⟨⟨⟨(0 : Fin 1), true⟩, trivial⟩, rfl⟩
 
-def radialSharedEnd : radialSlims.End := ⟨⟨(0 : Fin 1), false⟩, trivial⟩
+def radialSharedEnd : RadialTorusSlimCores.radialSlims.End := ⟨⟨(0 : Fin 1), false⟩, trivial⟩
 
-def radialCuspNeighbour : NeighbourFace radialZeros radialCuspCores :=
-  .inr ⟨0, ⟨radialCuspCores.internalModelFace 0, rfl⟩⟩
+def radialCuspNeighbour : NeighbourFace RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores :=
+  .inr ⟨0, ⟨RadialTorusCores.radialCuspCores.internalModelFace 0, rfl⟩⟩
 
-theorem radial_end_height (e : radialSlims.End) : radialSlims.endSet e =
+theorem radial_end_height (e : RadialTorusSlimCores.radialSlims.End) : RadialTorusSlimCores.radialSlims.endSet e =
     {p | height p = if e.val.2 then -(1 / 2 : ℝ) else -(1 / 4 : ℝ)} := by
-  change slimToCarrier '' range (slimEnd e.val.2) = _
+  change RadialTorusSlim.slimToCarrier '' range (RadialTorusSlimCores.slimEnd e.val.2) = _
   rw [← range_comp]
-  exact slimEnd_map_range e.val.2
+  exact RadialTorusSlimCores.slimEnd_map_range e.val.2
 
-theorem radial_new_end_height (e : radialSlims.NewEnd) : radialSlims.endSet e.val =
+theorem radial_new_end_height (e : RadialTorusSlimCores.radialSlims.NewEnd) : RadialTorusSlimCores.radialSlims.endSet e.val =
     {p | height p = -(1 / 2 : ℝ)} := by
-  rw [radial_end_height, radialSlim_new_true e]
+  rw [radial_end_height, RadialTorusSlimCores.radialSlim_new_true e]
   rfl
 
-theorem radial_neighbour_unique (F : NeighbourFace radialZeros radialCuspCores) :
+theorem radial_neighbour_unique (F : NeighbourFace RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores) :
     F = radialCuspNeighbour := by
   cases F with
   | inl F => exact Fin.elim0 F.1
@@ -41,16 +41,16 @@ theorem radial_neighbour_unique (F : NeighbourFace radialZeros radialCuspCores) 
     subst face
     rfl
 
-theorem radial_shared_false (e : SharedFace radialSlims) : e.val.val.2 = false := by
+theorem radial_shared_false (e : SharedFace RadialTorusSlimCores.radialSlims) : e.val.val.2 = false := by
   have he := e.property
-  change (radialSlimKind e.val).isSome at he
+  change (RadialTorusSlimCores.radialSlimKind e.val).isSome at he
   cases hb : e.val.val.2
   · rfl
-  · simp [radialSlimKind, hb] at he
+  · simp [RadialTorusSlimCores.radialSlimKind, hb] at he
 
-theorem radial_shared_removed (e : SharedFace radialSlims) :
-    radialSlims.endSet e.val ⊆ Topology.relInterior (zeroCuspComplement radialZeros radialCuspCores)
-      radialSlims.union := by
+theorem radial_shared_removed (e : SharedFace RadialTorusSlimCores.radialSlims) :
+    RadialTorusSlimCores.radialSlims.endSet e.val ⊆ Topology.relInterior (zeroCuspComplement RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores)
+      RadialTorusSlimCores.radialSlims.union := by
   intro p hp
   rw [radial_end_height, radial_shared_false e] at hp
   change height p = -(1 / 4 : ℝ) at hp
@@ -58,10 +58,10 @@ theorem radial_shared_removed (e : SharedFace radialSlims) :
   change -(1 / 2 : ℝ) < height p ∧ height p ≤ -(1 / 4 : ℝ)
   exact ⟨by rw [hp]; norm_num, hp.le⟩
 
-def radialResidualFace : radialSlims.ResidualFace := .inr radialNewEnd
+def radialResidualFace : RadialTorusSlimCores.radialSlims.ResidualFace := .inr radialNewEnd
 
-theorem radial_residual_height (F : radialSlims.ResidualFace) :
-    radialSlims.residualSet F = {p | height p = -(1 / 2 : ℝ)} := by
+theorem radial_residual_height (F : RadialTorusSlimCores.radialSlims.ResidualFace) :
+    RadialTorusSlimCores.radialSlims.residualSet F = {p | height p = -(1 / 2 : ℝ)} := by
   cases F with
   | inl F =>
     have hf := radial_neighbour_unique F.val
@@ -70,7 +70,7 @@ theorem radial_residual_height (F : radialSlims.ResidualFace) :
     exact (hn rfl).elim
   | inr e => exact radial_new_end_height e
 
-theorem radial_boundary_height : radialSlims.residualBoundary =
+theorem radial_boundary_height : RadialTorusSlimCores.radialSlims.residualBoundary =
     {p | height p = -(1 / 2 : ℝ)} := by
   unfold SlimPieces.residualBoundary
   ext p
@@ -85,13 +85,13 @@ theorem radial_boundary_height : radialSlims.residualBoundary =
     rw [radial_residual_height]
     exact hp
 
-theorem radial_frontier_boundary : frontier (slimExcisedRegion radialSlims) =
-    radialSlims.residualBoundary := by
+theorem radial_frontier_boundary : frontier (slimExcisedRegion RadialTorusSlimCores.radialSlims) =
+    RadialTorusSlimCores.radialSlims.residualBoundary := by
   rw [radialSlimRegion_frontier_eq_height, radial_boundary_height]
 
-theorem radial_slim : radialSlims.union ∩ slimExcisedRegion radialSlims =
-    ⋃ e : radialSlims.NewEnd, radialSlims.endSet e.val := by
-  have he : (⋃ e : radialSlims.NewEnd, radialSlims.endSet e.val) =
+theorem radial_slim : RadialTorusSlimCores.radialSlims.union ∩ slimExcisedRegion RadialTorusSlimCores.radialSlims =
+    ⋃ e : RadialTorusSlimCores.radialSlims.NewEnd, RadialTorusSlimCores.radialSlims.endSet e.val := by
+  have he : (⋃ e : RadialTorusSlimCores.radialSlims.NewEnd, RadialTorusSlimCores.radialSlims.endSet e.val) =
       {p | height p = -(1 / 2 : ℝ)} := by
     ext p
     constructor
@@ -104,7 +104,7 @@ theorem radial_slim : radialSlims.union ∩ slimExcisedRegion radialSlims =
       refine ⟨radialNewEnd, ?_⟩
       rw [radial_new_end_height]
       exact hp
-  rw [he, radial_slim_union, slimToCarrier_range, radialSlimRegion_eq_height_le]
+  rw [he, radial_slim_union, RadialTorusSlim.slimToCarrier_range, radialSlimRegion_eq_height_le]
   ext p
   constructor
   · intro hp
@@ -115,31 +115,31 @@ theorem radial_slim : radialSlims.union ∩ slimExcisedRegion radialSlims =
       height p ≤ -(1 / 2 : ℝ)
     exact ⟨⟨hp.ge, by rw [hp]; norm_num⟩, hp.le⟩
 
-theorem radial_shared_eq (e : radialSlims.End)
-    (F : NeighbourFace radialZeros radialCuspCores) (he : radialSlims.endKind e = some F) :
-    radialSlims.endSet e = neighbourSet F := by
+theorem radial_shared_eq (e : RadialTorusSlimCores.radialSlims.End)
+    (F : NeighbourFace RadialTorusSlimCores.radialZeros RadialTorusCores.radialCuspCores) (he : RadialTorusSlimCores.radialSlims.endKind e = some F) :
+    RadialTorusSlimCores.radialSlims.endSet e = neighbourSet F := by
   have hf := radial_neighbour_unique F
   subst F
   have hb : e.val.2 = false := by
     cases h : e.val.2
     · rfl
-    · change radialSlimKind e = some radialCuspNeighbour at he
-      simp [radialSlimKind, h] at he
-  change slimToCarrier '' range (slimEnd e.val.2) =
-    cuspPiece.map '' (radialCuspCores.internalModelFace 0).val
+    · change RadialTorusSlimCores.radialSlimKind e = some radialCuspNeighbour at he
+      simp [RadialTorusSlimCores.radialSlimKind, h] at he
+  change RadialTorusSlim.slimToCarrier '' range (RadialTorusSlimCores.slimEnd e.val.2) =
+    RadialTorusCusp.cuspPiece.map '' (RadialTorusCores.radialCuspCores.internalModelFace 0).val
   rw [hb]
-  exact slim_cusp_shared
+  exact RadialTorusSlimCores.slim_cusp_shared
 
-theorem radial_horizontal_empty : radialEdgeBundle.horizontalDisks =
+theorem radial_horizontal_empty : RadialEdgeBundle.radialEdgeBundle.horizontalDisks =
     (∅ : Set carrier.Carrier) := by
   unfold EdgeBundle.horizontalDisks
   simp
 
-theorem radial_region_boundary : radialCircleBundle.region ∩ radialSlims.residualBoundary =
-    radialSlims.residualBoundary \
-      Topology.relInterior radialSlims.residualBoundary radialEdgeBundle.horizontalDisks := by
+theorem radial_region_boundary : radialCircleBundle.region ∩ RadialTorusSlimCores.radialSlims.residualBoundary =
+    RadialTorusSlimCores.radialSlims.residualBoundary \
+      Topology.relInterior RadialTorusSlimCores.radialSlims.residualBoundary RadialEdgeBundle.radialEdgeBundle.horizontalDisks := by
   rw [radial_horizontal_empty]
-  have hi : Topology.relInterior radialSlims.residualBoundary (∅ : Set carrier.Carrier) = ∅ := by
+  have hi : Topology.relInterior RadialTorusSlimCores.radialSlims.residualBoundary (∅ : Set carrier.Carrier) = ∅ := by
     unfold Topology.relInterior
     simp
   rw [hi, sdiff_empty, radial_boundary_height, radialCircleBundle_region]
@@ -152,8 +152,8 @@ theorem radial_region_boundary : radialCircleBundle.region ∩ radialSlims.resid
       height p = -(1 / 2 : ℝ)
     exact ⟨⟨by rw [hp]; norm_num, hp.le⟩, hp⟩
 
-theorem radial_edge_residual_disjoint (F : radialSlims.ResidualFace) :
-    radialEdgeBundle.edgePiece ∩ radialSlims.residualSet F = ∅ := by
+theorem radial_edge_residual_disjoint (F : RadialTorusSlimCores.radialSlims.ResidualFace) :
+    RadialEdgeBundle.radialEdgeBundle.edgePiece ∩ RadialTorusSlimCores.radialSlims.residualSet F = ∅ := by
   rw [radial_edge_height, radial_residual_height]
   ext p
   simp only [mem_inter_iff, mem_ofPred_eq, mem_empty_iff_false, iff_false]
@@ -161,4 +161,4 @@ theorem radial_edge_residual_disjoint (F : radialSlims.ResidualFace) :
   rw [hf] at he
   exact absurd he (by norm_num)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

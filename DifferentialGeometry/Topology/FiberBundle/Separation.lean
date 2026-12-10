@@ -16,6 +16,6 @@ variable {B F : Type*} [TopologicalSpace B] [TopologicalSpace F]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V]
 
 instance instT2SpaceTotalSpace [T2Space B] [T2Space F] : T2Space (TotalSpace F V) :=
-  DifferentialGeometry.FiberBundle.t2Space_totalSpace
+  DifferentialGeometry.Topology.FiberBundle.t2Space_totalSpace
 
 end FiberBundle

@@ -9,12 +9,12 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 
 variable {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem MapCInfConvergenceOnCompacts.eventually_configuration_pairs_mem
+theorem eventually_configuration_pairs_mem
     {ι : Type*} [Fintype ι] {S : Set P}
     {configuration : ℕ → P → (ι → ℝ) × (ι → E)}
     {mu : P → ι → ℝ} {center : P → E}
@@ -54,5 +54,5 @@ theorem MapCInfConvergenceOnCompacts.eventually_configuration_pairs_mem
   filter_upwards [hmem] with n hn q hq i
   exact hn i hq
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 end

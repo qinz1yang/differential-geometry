@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 theorem le_of_hasDerivAt_of_eventually_le_add_mul {f : ℝ → ℝ} {a C : ℝ} (hf : HasDerivAt f a 0)
     (hle : ∀ᶠ t in 𝓝[>] (0 : ℝ), f t ≤ f 0 + C * t) : a ≤ C := by
@@ -61,8 +61,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -267,7 +267,7 @@ theorem hasMFDerivAt_infDist_tubeGradField
       (isOpen_lt (continuous_infDist_pt S) continuous_const)
   have hdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => infDist y S) x :=
     ((hdS x ⟨hx0, hxε⟩).contMDiffAt (hopen.mem_nhds ⟨hx0, hxε⟩)).mdifferentiableAt
-      (zero_lt_one.trans_le (one_le_coe_sub_one_tube hr)).ne'
+      (zero_lt_one.trans_le (Exponential.one_le_coe_sub_one_tube hr)).ne'
   set L := mfderiv I 𝓘(ℝ, ℝ) (fun y => infDist y S) x with hLdef
   have hL : HasMFDerivAt I 𝓘(ℝ, ℝ) (fun y => infDist y S) x L := hdiff.hasMFDerivAt
   obtain ⟨s, u, hnu, hu1, hxs, -⟩ := exists_unit_normal_tube g hψ hx0 hxε
@@ -373,4 +373,4 @@ theorem contMDiffOn_tubeGradField
     ((hdS x hx).contMDiffAt (hopen.mem_nhds hx)).inv₀ hx.1.ne'
   exact hinv.smul_section hG'
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

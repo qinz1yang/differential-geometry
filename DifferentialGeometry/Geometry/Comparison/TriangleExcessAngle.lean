@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem one_add_cos_comparisonAngle_le_excess
     {κ a b c : ℝ} (hκ : 0 ≤ κ) (ha : 0 < a) (hb : 0 < b)
@@ -23,7 +23,7 @@ theorem one_add_cos_comparisonAngle_le_excess
   · subst κ
     simp only [zero_pow (by decide : 2 ≠ 0), comparisonAngleNegCurvature_zero,
       zero_mul, cosh_zero, one_mul]
-    rw [cos_comparisonAngle ha hb hlo hhi]
+    rw [Toponogov.cos_comparisonAngle ha hb hlo hhi]
     apply (le_div_iff₀ (mul_pos ha hb)).mpr
     have hq := div_mul_cancel₀ (a ^ 2 + b ^ 2 - c ^ 2)
       (show 2 * a * b ≠ 0 by positivity)
@@ -108,4 +108,4 @@ theorem pi_sub_lt_comparisonAngle_annular
   rw [cos_pi_sub] at hh
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

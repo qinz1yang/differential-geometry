@@ -14,11 +14,10 @@ noncomputable section
 open Bundle Filter Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -28,8 +27,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -132,7 +131,7 @@ private theorem calibrated_reference_gradient
     linarith
   let y := intrinsicGeodesic g hEnorm x v 2
   have hremain : dist y p = dist x p - 2 := by
-    have hh := infDist_intrinsicGeodesic_to_set g hEnorm hv
+    have hh := Soul.infDist_intrinsicGeodesic_to_set g hEnorm hv
       (S := {p}) (by simpa only [Metric.infDist_singleton, mem_singleton_iff] using hend)
       (t := 2) (by simp only [Metric.infDist_singleton]; exact ⟨by norm_num, hxp.le⟩)
     simpa only [Metric.infDist_singleton] using hh
@@ -223,7 +222,7 @@ theorem radial_smoothing_calibrated_gradient_bound
     convert hd using 1
     congr 1
     ring
-  obtain ⟨u, hu, hψu⟩ := DifferentialGeometry.Geometry.Collapse.exists_minimizingDirection_smoothing_derivative_bound
+  obtain ⟨u, hu, hψu⟩ := DifferentialGeometry.Geometry.Comparison.exists_minimizingDirection_smoothing_derivative_bound
     g hEnorm hε isClosed_singleton (singleton_nonempty p)
       (by simpa only [Metric.infDist_singleton] using hxp)
       (hψx.mdifferentiableAt (by simp)) herror
@@ -275,7 +274,7 @@ private theorem centered_value_bound_of_gradient_difference
   · subst x
     simp only [hφq, hψq, sub_self, abs_zero, dist_self, mul_zero, le_refl]
   have hL : 0 < dist q x := dist_pos.mpr hqx
-  obtain ⟨u, hu, hend⟩ := soul_unit_minimizing_initial g hEnorm q x hL
+  obtain ⟨u, hu, hend⟩ := Exponential.soul_unit_minimizing_initial g hEnorm q x hL
   let c := intrinsicGeodesic g hEnorm q u
   have hc := intrinsicGeodesic_contMDiff g hEnorm q u
   have hc0 : c 0 = q := intrinsicGeodesic_zero g hEnorm q u
@@ -311,7 +310,7 @@ private theorem centered_value_bound_of_gradient_difference
         (mfderiv 𝓘(ℝ, ℝ) I c t (realTangentOne t)) = 1 := by
       change g.inner (c t) (mfderiv 𝓘(ℝ, ℝ) I c t 1)
         (mfderiv 𝓘(ℝ, ℝ) I c t 1) = 1
-      exact (intrinsicGeodesic_speedSq_eq g hEnorm q u t).trans hu
+      exact (Exponential.intrinsicGeodesic_speedSq_eq g hEnorm q u t).trans hu
     have hh := unit_derivative_difference_bound g hEnorm (hgrad (c t) (hcball t htcc))
       (mfderiv 𝓘(ℝ, ℝ) I c t (realTangentOne t)) hs
     simpa only [d, Real.norm_eq_abs] using hh

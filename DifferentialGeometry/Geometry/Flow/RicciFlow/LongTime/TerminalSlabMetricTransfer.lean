@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -13,9 +12,6 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -36,7 +32,7 @@ theorem mem_ball (K : RetainedCoreHistory.{u})
   subst hm
   obtain rfl := eq_of_heq hx
   obtain rfl := eq_of_heq hy
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   exact h
 
 theorem scalar (K : RetainedCoreHistory.{u})
@@ -49,7 +45,7 @@ theorem scalar (K : RetainedCoreHistory.{u})
   subst hG
   subst hm
   obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
   rfl
 
 theorem witness (K : RetainedCoreHistory.{u})
@@ -58,13 +54,13 @@ theorem witness (K : RetainedCoreHistory.{u})
     (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
     {m : Fin (K.eventCount + 1)} (hm : Fin.last K.eventCount = m) (v : ℝ) {ε C1 C2 : ℝ}
     (z : (K.stage (Fin.last K.eventCount)).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
-    (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
+    (h : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
       W.capTubeHasNeckChart ε) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric v) ε C1 C2 z, W.capTubeHasNeckChart ε := by
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric v) ε C1 C2 z, W.capTubeHasNeckChart ε := by
   subst hG
   subst hm
   obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
   exact h
 
 theorem abs_derivWithin_terminalSlab_scalar_le_of_stageMetric (K : RetainedCoreHistory.{u})
@@ -79,12 +75,12 @@ theorem abs_derivWithin_terminalSlab_scalar_le_of_stageMetric (K : RetainedCoreH
   subst hG
   subst hm
   obtain rfl := eq_of_heq hx
-  simp only [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
+  simp only [EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
   exact h
 
 end RetainedCoreHistory
 
-theorem ObservedHistory.scalar_derivWithin_abs_le_of_sameSlab_selection
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_derivWithin_abs_le_of_sameSlab_selection
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     {K : ℕ → RetainedCoreHistory.{u}}
     {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n)
@@ -203,7 +199,7 @@ theorem ObservedHistory.scalar_derivWithin_abs_le_of_sameSlab_selection
     exact hv.1
   exact (K n).abs_derivWithin_terminalSlab_scalar_le_of_stageMetric hfin (G n) (hG n) hvact.symm v x _ hptx (hgoodv.2 htv hvh)
 
-theorem ObservedHistory.scalarDifferential_abs_le_of_sameSlab_selection
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalarDifferential_abs_le_of_sameSlab_selection
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
@@ -270,8 +266,8 @@ theorem ObservedHistory.scalarDifferential_abs_le_of_sameSlab_selection
       Cg * R n < (G n).flow.scalar v x →
       (t n - v) * max (Cg * R n) ((G n).flow.scalar (t n) x) ≤
         1 / (2 * max (Ctime' : ℝ) 1) →
-      ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential (G n).flow v x w| ≤
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
           (C2'.toNNReal : ℝ) * (G n).flow.scalar v x *
             Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt

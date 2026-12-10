@@ -10,9 +10,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter
-open DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
@@ -107,11 +106,11 @@ theorem marker_vector_of_close_block_norm {E : Type*} [NormedAddCommGroup E]
     mul_le_mul hge hRζ.le (by positivity) (norm_nonneg η)
   nlinarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
-theorem _root_.DifferentialGeometry.MetricGeometry.CloudSmoothing.linearMap_eq_zero_on_ball {H F : Type*}
+theorem linearMap_eq_zero_on_ball {H F : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] {k K : ℕ} {ε cw : ℝ} {S T : Set H}
     {r : H → ℝ} {P : H → Submodule ℝ H} (O : CloudManifold k K ε cw S T r P)
@@ -121,7 +120,7 @@ theorem _root_.DifferentialGeometry.MetricGeometry.CloudSmoothing.linearMap_eq_z
     {y : H} (hy : y ∈ O.I) (hry : 5 / 3 * τ < r y) {w : H} (hw : w ∈ O.zeroSet)
     (hwy : w ∈ Metric.ball y (20 * ε⁻¹ * r y)) : J w = 0 := by
   let v : H →L[ℝ] ℝ := (innerSL ℝ (J w)).comp J
-  have h := DifferentialGeometry.MetricGeometry.marker_eq_zero_on_zeroSet O v hST hmcb (τ := τ)
+  have h := DifferentialGeometry.Geometry.Metric.marker_eq_zero_on_zeroSet O v hST hmcb (τ := τ)
     (fun i hi hri => by
       obtain ⟨h0, hP⟩ := hvanish i hi hri
       refine ⟨by simp [v, h0], fun z hz => ?_⟩
@@ -130,4 +129,4 @@ theorem _root_.DifferentialGeometry.MetricGeometry.CloudSmoothing.linearMap_eq_z
   simp only [v, ContinuousLinearMap.comp_apply, innerSL_apply_apply] at h
   exact inner_self_eq_zero.mp h
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

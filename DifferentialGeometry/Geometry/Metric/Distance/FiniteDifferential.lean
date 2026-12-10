@@ -11,10 +11,10 @@ noncomputable section
 open Bundle Filter Set Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteMetricDistance
+namespace DifferentialGeometry.Geometry.Metric.Distance
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -184,4 +184,4 @@ theorem real_affine_curve_speed :
   change (1 : ℝ) = Real.sqrt ((1 : ℝ) * (1 : ℝ))
   norm_num
 
-end DifferentialGeometry.Geometry.FiniteMetricDistance
+end DifferentialGeometry.Geometry.Metric.Distance

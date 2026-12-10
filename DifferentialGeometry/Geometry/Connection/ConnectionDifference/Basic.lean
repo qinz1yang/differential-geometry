@@ -4,18 +4,15 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
+namespace DifferentialGeometry.Geometry.Connection.ConnectionDifference
 
-open DifferentialGeometry.Integral.Measure
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -143,5 +140,5 @@ theorem connectionDifference_contMDiffOn (g g' : SmoothRiemannianMetric I M)
         (fun y => (leviCivitaConnection (I := I) g').toFun σ y (τ y))) x⟩
   rw [Pi.sub_apply, hval]
 
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.ConnectionDifference

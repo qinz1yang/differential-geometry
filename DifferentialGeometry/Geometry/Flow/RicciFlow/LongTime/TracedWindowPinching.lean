@@ -7,14 +7,13 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
@@ -25,10 +24,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_prepared_traced_window_pinching
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-        (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (chain : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = chain.tower → ∀ n : ℕ,
       let H := (F.tower.history n).toHistory
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -40,8 +39,8 @@ theorem exists_prepared_traced_window_pinching
         ∃ U : TopologicalSpace.Opens (H.stageAt t).Carrier,
           (U : Set (H.stageAt t).Carrier) =
             riemannianBallOf (H.stageMetric (H.activeStage t) t) p ρ ∧
-        ∃ B : SolutionFamily (I := ThreeModel) (M := U),
-          IsSolutionOn B (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+        ∃ B : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+          IsSolutionOn B (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
           B.metric 0 =
             (scaleMetric R hR (H.stageMetric (H.activeStage t) t)).restrictOpen U ∧
           ∀ s ∈ Icc (-θ) 0, ∀ x : U,
@@ -73,7 +72,7 @@ theorem exists_prepared_traced_window_pinching
     simp only [neg_div, zero_div] at hlo hhi
     constructor <;> linarith
   let B := parabolicSolution S t R hR
-  have hB : IsSolutionOn B (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) :=
+  have hB : IsSolutionOn B (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) :=
     isSolutionOn_parabolicClosedWindow S hS (T := (t : ℝ)) hR hθ.le
       (fun v hv => ⟨by linarith [hv.1], hv.2⟩)
       (fun v hv => ⟨by linarith [hv.1], hv.2⟩)

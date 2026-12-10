@@ -12,7 +12,6 @@ noncomputable section
 namespace DifferentialGeometry.Geometry
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -31,7 +30,7 @@ theorem normalizedShrinkerMass_pullbackMetricCross
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯)
     (e : N ≃ₘ⟮J, I⟯ M) :
     normalizedShrinkerMass (I := I) (M := M) g f =
-      normalizedShrinkerMass (I := J) (M := N) (Diffeomorph.pullbackMetricCross g e)
+      normalizedShrinkerMass (I := J) (M := N) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e)
         (fun y => f (e y)) := by
   let _ : MeasurableSpace M := borel M
   let _ : BorelSpace M := ⟨rfl⟩
@@ -39,7 +38,7 @@ theorem normalizedShrinkerMass_pullbackMetricCross
   let _ : BorelSpace N := ⟨rfl⟩
   unfold normalizedShrinkerMass
   rw [hfin]
-  rw [DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_pullback_cross
+  rw [DifferentialGeometry.Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_cross
     (I := J) (J := I) (M := N) (N := M) g e]
   have hmeas : Measurable (fun y : N => ENNReal.ofReal (Real.exp
       (-(f (e y)) - ((Module.finrank ℝ E' : ℝ) / 2) * Real.log (4 * Real.pi)))) :=
@@ -47,7 +46,7 @@ theorem normalizedShrinkerMass_pullbackMetricCross
       (((f.contMDiff.continuous.measurable.comp e.contMDiff.continuous.measurable).neg).sub
         measurable_const))
   rw [MeasureTheory.lintegral_map
-    (μ := DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g)
+    (μ := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)
     (g := (e.symm : M → N)) hmeas e.symm.contMDiff.continuous.measurable]
   refine MeasureTheory.lintegral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp only [Diffeomorph.apply_symm_apply]

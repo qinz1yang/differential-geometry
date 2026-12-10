@@ -130,8 +130,8 @@ theorem riemannianDiskArea_canonicalPositiveDomainMetric_eq_of_range_le_half
 
 variable [SecondCountableTopology M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem canonicalPositiveDomainMetric_complete_homogeneous
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
@@ -151,7 +151,7 @@ theorem canonicalPositiveDomainMetric_complete_homogeneous
   have hG := canonicalPositiveDomainMetric_inner g hδ U hU
   exact ⟨(DifferentialGeometry.Geometry.riemannianMetricComplete_positive_domain
       g hδ U hU hK G hG).complete,
-    DifferentialGeometry.Geometry.Metric.PositiveDomainCharts.homogeneouslyRegularMetric_positive_domain
+    DifferentialGeometry.Geometry.Metric.Conformal.homogeneouslyRegularMetric_positive_domain
       g hδ U hU hK G hG hdim⟩
 
 end DifferentialGeometry.Geometry.Metric

@@ -12,7 +12,7 @@ set_option autoImplicit false
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
 universe u uE uH
 
@@ -23,7 +23,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-theorem PointedRiemannianConvergenceMaps.path_connected_space_of_frequently_path_connected_targets
+theorem path_connected_space_of_frequently_path_connected_targets
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ)
@@ -53,4 +53,4 @@ theorem PointedRiemannianConvergenceMaps.path_connected_space_of_frequently_path
     change IsPathConnected (Φ.partialDiffeomorph n).source
     rwa [heq] at hh
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps

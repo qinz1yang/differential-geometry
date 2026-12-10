@@ -28,20 +28,19 @@ open MeasureTheory Set
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 open DifferentialGeometry.Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
-open Horospherical (Horizontal)
-open DifferentialGeometry.Topology.ThreeManifold
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere (Horizontal)
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 universe u
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-local instance GlobalDepthTower.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
+local instance Truncation.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+  LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 m) Δ
 
 private theorem diffeomorph_surjective
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
@@ -57,7 +56,7 @@ local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
 
 private theorem exists_depth_tower_of_thick_thin (H : FiniteVolumeHyperbolicModel.{u})
     {Γ : Subgroup (PO 3 1)} [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)] {r : ℝ}
-    (D : CuspTruncation.FiniteCuspTruncation (Nat.le_add_left 1 2) Γ r)
+    (D : LorentzModel.Cusps.FiniteCuspTruncation (Nat.le_add_left 1 2) Γ r)
     (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]))
     (hmetric : ∀ (p : HUpper 3) (v w : TangentSpace (𝓡 3) p),
@@ -68,8 +67,8 @@ private theorem exists_depth_tower_of_thick_thin (H : FiniteVolumeHyperbolicMode
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w))
     (hper : ∀ ξ : D.centers, ∃ a : PO 3 1,
-      (HyperbolicBoundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul a ξ.val =
-        MobiusBoundary.ptInfty ∧
+      (LorentzModel.Boundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul a ξ.val =
+        LorentzModel.Boundary.MobiusTransformations.ptInfty ∧
       ∃ (Λ : Submodule ℤ (Horizontal 2)) (hΛ : DiscreteTopology Λ),
         letI := hΛ
         IsZLattice ℝ Λ ∧
@@ -141,8 +140,8 @@ private theorem exists_depth_tower_of_thick_thin (H : FiniteVolumeHyperbolicMode
       (fun _ => 1 + S / 2) (fun _ => by linarith only [hS])
   exact ⟨Tr, (hcompl Tr (1 + S / 2) hrange).trans (hshift S hS).symm⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_depth_tower (H : FiniteVolumeHyperbolicModel.{u}) :
     ∃ Tr₀ : HyperbolicTruncation H, ∀ S : ℝ, 0 ≤ S → ∃ Tr : HyperbolicTruncation H,
       (range Tr.inclusion)ᶜ =
@@ -218,15 +217,15 @@ theorem exists_depth_tower (H : FiniteVolumeHyperbolicModel.{u}) :
     rw [hproj, normalizedUniversalCoverProjection_inner g H.complete (-1 / 4) hκ o hsec i p v w]
     norm_num
   obtain ⟨ε, hε, hgeom⟩ :=
-    BoundaryStabilizer.exists_margulis_geometry_constant (Nat.le_add_left 1 2)
+    LorentzModel.Boundary.exists_margulis_geometry_constant (Nat.le_add_left 1 2)
   have hr : 0 < ε / 2 := half_pos hε
   have hrε : ε / 2 < ε := half_lt_self hε
-  obtain ⟨D⟩ := CuspTruncation.exists_finite_cusp_truncation (Nat.le_add_left 1 2)
+  obtain ⟨D⟩ := LorentzModel.Cusps.exists_finite_cusp_truncation (Nat.le_add_left 1 2)
     (by norm_num) σ.range hΓ hcov' hr hrε (hgeom σ.range hΓ)
   exact exists_depth_tower_of_thick_thin H D e he hmetric fun ξ =>
     peripheral_lattice_of_det_pos σ.range hcov'
       (fun a δ hδ f hf => det_pos_of_orientation H σ.range e he a δ hδ f hf) ξ.val
-      (CuspCorrespondence.isCuspCenter_of_thinRegion (Nat.le_add_left 1 2)
+      (LorentzModel.Cusps.isCuspCenter_of_thinRegion (Nat.le_add_left 1 2)
         (by norm_num) σ.range hΓ hcov' hr hrε (hgeom σ.range hΓ) (D.region_nonempty ξ))
 
 theorem nonempty_hyperbolicTruncation :

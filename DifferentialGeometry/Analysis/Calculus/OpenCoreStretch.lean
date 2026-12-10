@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Analysis
+open Set Function DifferentialGeometry
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Calculus

@@ -17,7 +17,8 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -60,13 +61,13 @@ theorem exists_backwardPointTrace_scalar_le_of_hasStrongNeckAt {eps L : ℝ}
         ((t : ℝ) - a)⌉₊)
     (hsupply : ∀ v : Icc (0 : ℝ) H.horizon, a ≤ v → ∀ hvt : v ≤ t,
       H.time (H.activeStage v) < v →
-      ∀ B : BackwardPointTrace H (H.activeStage v) (H.activeStage t) (H.activeStage_mono hvt) y,
+      ∀ B : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage t) (H.activeStage_mono hvt) y,
         L ≤ metricScalarAt (H.stageMetric (H.activeStage v) v)
           (B.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) →
         H.HasStrongNeckAt eps v (B.point (H.activeStage v) le_rfl (H.activeStage_mono hvt))) :
     ∃ (b : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t),
       (b : ℝ) = a - (10 * metricScalarAt (H.stageMetric (H.activeStage t) t) y)⁻¹ ∧
-      ∃ A : BackwardPointTrace H (H.activeStage b) (H.activeStage t) (H.activeStage_mono hbt) y,
+      ∃ A : Surgery.Topology.BackwardPointTrace H (H.activeStage b) (H.activeStage t) (H.activeStage_mono hbt) y,
         ∀ (v : Icc (0 : ℝ) H.horizon) (hbv : b ≤ v) (hvt : v ≤ t),
           metricScalarAt (H.stageMetric (H.activeStage v) v)
             (A.point (H.activeStage v) (H.activeStage_mono hbv) (H.activeStage_mono hvt)) ≤
@@ -83,7 +84,7 @@ theorem exists_backwardPointTrace_scalar_le_of_hasStrongNeckAt {eps L : ℝ}
   have h10Qi : 0 ≤ (10 * Q)⁻¹ := inv_nonneg.mpr h10Q.le
   let Done : Prop :=
     ∃ (b : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t), (b : ℝ) = a - (10 * Q)⁻¹ ∧
-      ∃ A : BackwardPointTrace H (H.activeStage b) (H.activeStage t) (H.activeStage_mono hbt) y,
+      ∃ A : Surgery.Topology.BackwardPointTrace H (H.activeStage b) (H.activeStage t) (H.activeStage_mono hbt) y,
         ∀ (v : Icc (0 : ℝ) H.horizon) (hbv : b ≤ v) (hvt : v ≤ t),
           metricScalarAt (H.stageMetric (H.activeStage v) v)
             (A.point (H.activeStage v) (H.activeStage_mono hbv) (H.activeStage_mono hvt)) ≤
@@ -91,7 +92,7 @@ theorem exists_backwardPointTrace_scalar_le_of_hasStrongNeckAt {eps L : ℝ}
   let Slice (n : ℕ) : Prop :=
     ∃ (w : Icc (0 : ℝ) H.horizon) (hwt : w ≤ t), a ≤ w ∧ H.time (H.activeStage w) < w ∧
       (w : ℝ) ≤ t - n / (10 * Q) ∧
-      ∃ B : BackwardPointTrace H (H.activeStage w) (H.activeStage t) (H.activeStage_mono hwt) y,
+      ∃ B : Surgery.Topology.BackwardPointTrace H (H.activeStage w) (H.activeStage t) (H.activeStage_mono hwt) y,
         (∀ (v : Icc (0 : ℝ) H.horizon) (hwv : w ≤ v) (hvt : v ≤ t),
           metricScalarAt (H.stageMetric (H.activeStage v) v)
             (B.point (H.activeStage v) (H.activeStage_mono hwv) (H.activeStage_mono hvt)) ≤
@@ -101,17 +102,17 @@ theorem exists_backwardPointTrace_scalar_le_of_hasStrongNeckAt {eps L : ℝ}
         metricScalarAt (H.stageMetric (H.activeStage w) w)
           (B.point (H.activeStage w) le_rfl (H.activeStage_mono hwt)) ≤ Q
   have hbase : Slice 0 := by
-    refine ⟨t, le_rfl, hat, htop, by simp, BackwardPointTrace.singleton H (H.activeStage t) y,
+    refine ⟨t, le_rfl, hat, htop, by simp, Surgery.Topology.BackwardPointTrace.singleton H (H.activeStage t) y,
       ?_, ?_, ?_⟩
     · intro v htv hvt
       have hv : v = t := le_antisymm hvt htv
       subst hv
-      have hp := (BackwardPointTrace.singleton H (H.activeStage v) y).endpoint_eq
+      have hp := (Surgery.Topology.BackwardPointTrace.singleton H (H.activeStage v) y).endpoint_eq
       rw [hp]
       linarith
-    · have hp := (BackwardPointTrace.singleton H (H.activeStage t) y).endpoint_eq
+    · have hp := (Surgery.Topology.BackwardPointTrace.singleton H (H.activeStage t) y).endpoint_eq
       rw [hp, pow_zero, mul_one]
-    · have hp := (BackwardPointTrace.singleton H (H.activeStage t) y).endpoint_eq
+    · have hp := (Surgery.Topology.BackwardPointTrace.singleton H (H.activeStage t) y).endpoint_eq
       rw [hp]
   have hstep : ∀ n, Slice n → Done ∨ Slice (n + 1) := by
     intro n ⟨w, hwt, haw, hev, hdepth, B, hBbound, hRlow, hRup⟩
@@ -144,10 +145,10 @@ theorem exists_backwardPointTrace_scalar_le_of_hasStrongNeckAt {eps L : ℝ}
           2 * Q := by
       intro v hcv hvt
       by_cases hwv : w ≤ v
-      · rw [BackwardPointTrace.concat_point_of_ge B A' _ _ _ (H.activeStage_mono hwv)]
+      · rw [Surgery.Topology.BackwardPointTrace.concat_point_of_ge B A' _ _ _ (H.activeStage_mono hwv)]
         exact hBbound v hwv hvt
       · have hvw : v ≤ w := (lt_of_not_ge hwv).le
-        rw [BackwardPointTrace.concat_point_of_le B A' _ _ _ (H.activeStage_mono hvw)]
+        rw [Surgery.Topology.BackwardPointTrace.concat_point_of_le B A' _ _ _ (H.activeStage_mono hvw)]
         have hb := le_mul_add_of_abs_inv_mul_sub_le hRpos (hA' v hcv hvw)
         have hr : R * ((v : ℝ) - w) ≤ 0 :=
           mul_nonpos_of_nonneg_of_nonpos hRpos.le (by have : (v : ℝ) ≤ w := hvw; linarith)
@@ -205,7 +206,7 @@ theorem exists_backwardPointTrace_scalar_le_of_hasStrongNeckAt {eps L : ℝ}
         exact hCbound v (hcv'.trans hv'v) hvt
       · change Q * (3 / 4) ^ (n + 1) ≤ metricScalarAt (H.stageMetric (H.activeStage v') v')
           (C.point (H.activeStage v') (H.activeStage_mono hcv') (H.activeStage_mono hv't))
-        rw [BackwardPointTrace.concat_point_of_le B A' _ _ _ (H.activeStage_mono hv'w)]
+        rw [Surgery.Topology.BackwardPointTrace.concat_point_of_le B A' _ _ _ (H.activeStage_mono hv'w)]
         have hb := mul_sub_le_of_abs_inv_mul_sub_le hRpos (hA' v' hcv' hv'w)
         have hr1 : -(1 / 5 : ℝ) ≤ R * ((v' : ℝ) - w) := by
           have hmul := mul_le_mul_of_nonneg_left
@@ -222,7 +223,7 @@ theorem exists_backwardPointTrace_scalar_le_of_hasStrongNeckAt {eps L : ℝ}
           _ ≤ _ := hb
       · change metricScalarAt (H.stageMetric (H.activeStage v') v')
           (C.point (H.activeStage v') (H.activeStage_mono hcv') (H.activeStage_mono hv't)) ≤ Q
-        rw [BackwardPointTrace.concat_point_of_le B A' _ _ _ (H.activeStage_mono hv'w)]
+        rw [Surgery.Topology.BackwardPointTrace.concat_point_of_le B A' _ _ _ (H.activeStage_mono hv'w)]
         have hb := le_mul_add_of_abs_inv_mul_sub_le hRpos (hA' v' hcv' hv'w)
         have hr : R * ((v' : ℝ) - w) ≤ -(1 / 10) := by
           have hmul := mul_le_mul_of_nonneg_left
@@ -253,7 +254,7 @@ theorem exists_backwardPointTrace_scalar_le_of_hasStrongNeckAt {eps L : ℝ}
     push_cast at h1
     nlinarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
@@ -391,11 +392,11 @@ theorem exists_currentSlab_stronglyCanonicalBefore {ε ε₁ C1 C2 qcan : ℝ}
   · obtain ⟨j, hj⟩ := Fin.exists_castSucc_eq.mpr hl
     have hmem := H.toHistory.activeStage_mem v
     rw [← hj] at hmem ⊢
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
     refine ⟨H.time j.succ, (H.toHistory.event j).incoming, hmem.2, ?_,
       hclass j (Fin.castSucc_lt_last j)⟩
     intro τ _
-    exact (ObservedHistory.stageMetric_castSucc_apply j τ).symm
+    exact (EventData.ObservedHistory.stageMetric_castSucc_apply j τ).symm
 
 theorem exists_tolerance_hasStrongNeckAt_of_spatialNeck (C1 C2 : ℝ) :
     ∃ eta : ℝ, 0 < eta ∧

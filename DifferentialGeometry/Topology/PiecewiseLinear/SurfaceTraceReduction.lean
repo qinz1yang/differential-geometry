@@ -410,7 +410,7 @@ theorem exists_surface_inessential_disk_filling_in_solid_torus
     [Finite S.faces] [Finite K.faces]
     (hS : IsCombinatorialManifoldWithBoundary 3 S) (hsolid : IsTopologicalSolidTorus S.space)
     (hK : IsCombinatorialManifold 2 K) (hconn : IsConnected K.space)
-    (hKS : K.space ⊆ interior S.space) (hgen : CarriesFundamentalGroupOnto K.space S.space)
+    (hKS : K.space ⊆ interior S.space) (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K.space S.space)
     {D E : Set (EuclideanSpace ℝ (Fin 3))}
     {d e : (Fin 3 → ℝ) → EuclideanSpace ℝ (Fin 3)}
     (hd : IsPLHomeomorphOn d (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D)
@@ -481,7 +481,7 @@ theorem exists_strict_surface_trace_reduction_of_inessential_disk
     (hS : IsCombinatorialManifoldWithBoundary 3 S) (hsolid : IsTopologicalSolidTorus S.space)
     (hK : IsCombinatorialManifold 2 K) (hL : IsCombinatorialManifold 2 L)
     (hconn : IsConnected K.space) (hKS : K.space ⊆ interior S.space)
-    (hgen : CarriesFundamentalGroupOnto K.space S.space)
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K.space S.space)
     {ι : Type*} [Finite ι] {J : ι → Set (EuclideanSpace ℝ (Fin 3))}
     (hJ : ∀ j, IsPLSphere 1 (J j)) (hdis : Pairwise fun j k => Disjoint (J j) (J k))
     (htrace : K.space ∩ L.space = ⋃ j, J j) (i : ι)

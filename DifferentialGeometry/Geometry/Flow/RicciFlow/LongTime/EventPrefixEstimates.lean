@@ -14,18 +14,17 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
-theorem pt_index (H : ObservedHistory.{u})
+theorem pt_index (H : EventData.ObservedHistory.{u})
     (P : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → Prop)
     {m m' : Fin (H.eventCount + 1)} (hm : m = m') {x : (H.stage m).Carrier}
     {x' : (H.stage m').Carrier} (hx : HEq x x') (h : P m' x') : P m x := by
@@ -33,21 +32,21 @@ theorem pt_index (H : ObservedHistory.{u})
   obtain rfl := eq_of_heq hx
   exact h
 
-theorem riemannianEDistOf_congr (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
+theorem riemannianEDistOf_congr (H : EventData.ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (w : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m w)
     (a b : (H.stage m).Carrier) (a' b' : (H.stage m').Carrier) (ha : HEq a a') (hb : HEq b b') :
     riemannianEDistOf g a b = riemannianEDistOf (H.stageMetric m' w) a' b' := by
   subst hg
   subst hm
-  exact DifferentialGeometry.RicciFlow.Surgery.Topology.edist_heq rfl HEq.rfl ha hb
+  exact DifferentialGeometry.RicciFlow.LongTime.edist_heq rfl HEq.rfl ha hb
 
-theorem scalar_congr (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
+theorem scalar_congr (H : EventData.ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (w : ℝ) (g : (H.stage m).Metric) (hg : g = H.stageMetric m w)
     (a : (H.stage m).Carrier) (a' : (H.stage m').Carrier) (ha : HEq a a') :
     metricScalarAt g a = metricScalarAt (H.stageMetric m' w) a' := by
   subst hg
   subst hm
-  exact _root_.DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq rfl HEq.rfl ha
+  exact _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.metricScalarAt_eq_of_heq rfl HEq.rfl ha
 
 variable (K : RetainedCoreHistory.{u})
 
@@ -75,13 +74,13 @@ theorem timeControl_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
       K.toHistory.stageMetric (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt))
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage v)) :=
     funext fun w => K.eventPrefix_stageMetric j hjT hTj _ w
-  unfold ObservedHistory.HasSpatialCanonicalTimeControl
+  unfold EventData.ObservedHistory.HasSpatialCanonicalTimeControl
   rw [hfun]
   exact ⟨hP.1, fun h1 h2 => hP.2 h1 (lt_of_lt_of_le h2 hTH)⟩
 
 theorem hgood_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (yE : (E.stageAt τ).Carrier) (yK : (K.toHistory.stageAt τ').Carrier) (hy : HEq yE yK)
     (TnK aK : Icc (0 : ℝ) K.toHistory.horizon) (haTK : aK ≤ TnK) (hsTK : τ' ≤ TnK)
@@ -167,7 +166,7 @@ theorem hgood_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
 
 theorem seed_trace_distance_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (yE : (E.stageAt τ).Carrier) (yK : (K.toHistory.stageAt τ').Carrier) (hy : HEq yE yK)
     (TnK aK : Icc (0 : ℝ) K.toHistory.horizon) (haTK : aK ≤ TnK) (hsTK : τ' ≤ TnK)
@@ -263,7 +262,7 @@ theorem seed_trace_distance_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
 
 theorem exists_seed_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (TnK aK : Icc (0 : ℝ) K.toHistory.horizon) (haTK : aK ≤ TnK) (hsTK : τ' ≤ TnK)
     (pTK : (K.toHistory.stageAt TnK).Carrier)
@@ -389,13 +388,13 @@ theorem timeControl (hfin : K.time (Fin.last K.eventCount) < K.horizon)
           ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
           hTs).toHistory.activeStage v) :=
     funext fun w => K.stageMetric hfin hT hTs _ w
-  unfold ObservedHistory.HasSpatialCanonicalTimeControl
+  unfold EventData.ObservedHistory.HasSpatialCanonicalTimeControl
   rw [hfun]
   exact ⟨hP.1, fun h1 h2 => hP.2 h1 (lt_of_lt_of_le h2 hTH)⟩
 
 theorem hgood (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E =
+    (E : EventData.ObservedHistory.{u}) (hE : E =
       ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
         ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
         hTs).toHistory)
@@ -496,7 +495,7 @@ theorem hgood (hfin : K.time (Fin.last K.eventCount) < K.horizon)
 
 theorem hdist (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E =
+    (E : EventData.ObservedHistory.{u}) (hE : E =
       ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
         ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
         hTs).toHistory)
@@ -620,7 +619,7 @@ theorem hdist (hfin : K.time (Fin.last K.eventCount) < K.horizon)
 
 theorem exists_seed (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {T : ℝ} (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon)
-    (E : ObservedHistory.{u}) (hE : E =
+    (E : EventData.ObservedHistory.{u}) (hE : E =
       ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
         ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
         hTs).toHistory)
@@ -738,7 +737,7 @@ end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hwin_seq {Hs : ℕ → ObservedHistory.{u}} {Kh : ℕ → ObservedHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hwin_seq {Hs : ℕ → EventData.ObservedHistory.{u}} {Kh : ℕ → EventData.ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon}
     {aE : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {aK : ∀ n, Icc (0 : ℝ) (Kh n).horizon} {R : ℕ → ℝ}
     (hσ : ∀ n, (ts n : ℝ) = σ n) (haa : ∀ n, (aE n : ℝ) = aK n)
@@ -746,7 +745,7 @@ theorem hwin_seq {Hs : ℕ → ObservedHistory.{u}} {Kh : ℕ → ObservedHistor
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aE n : ℝ) ≤ ts n - T / R n :=
   fun T hT => (h T hT).mono fun n hn => by rw [haa n, hσ n]; exact hn
 
-theorem hwinE_of_clock {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hwinE_of_clock {Hs : ℕ → EventData.ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
     {TnE aE : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {R : ℕ → ℝ} {rX : ℝ}
     (hsTE : ∀ n, ts n ≤ TnE n) (htop : ∀ n, (ts n : ℝ) = (Hs n).horizon) (hrX : 0 < rX)
     (hclock : ∀ n, (aE n : ℝ) = (TnE n : ℝ) - rX ^ 2) (hRlim : Tendsto R atTop atTop) :
@@ -763,7 +762,7 @@ section Seq
 variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
   {hjt : ∀ n, (K n).time (j n).castSucc < t n} {htj : ∀ n, t n < (K n).time (j n).succ}
   {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon} {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
-  {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
+  {Hs : ℕ → EventData.ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
   {TnK aK : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon} {haTK : ∀ n, aK n ≤ TnK n}
   {hsTK : ∀ n, σ n ≤ TnK n} {hasK : ∀ n, aK n ≤ σ n}
@@ -776,7 +775,7 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount}
   {seedE : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aE n))
     ((Hs n).activeStage (TnE n)) ((Hs n).activeStage_mono (haTE n)) (pTE n)}
 
-theorem hgood_seq_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hgood_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n))
     (haa : ∀ n, (aK n : ℝ) ≤ aE n)
@@ -819,7 +818,7 @@ theorem hgood_seq_of_eventPrefix
     (ys n) (y n) (hys n) (TnK n) (aK n) (haTK n) (hsTK n) (hasK n) (pTK n) (seedK n) (TnE n)
     (aE n) (haTE n) (hsTE n) (hasE n) (pTE n) (seedE n) (haa n) (hseed n) (hK n)
 
-theorem hdistC_seq_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hdistC_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n))
     (haa : ∀ n, (aK n : ℝ) ≤ aE n)
@@ -868,7 +867,7 @@ theorem hdistC_seq_of_eventPrefix
               ((seedE n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (hasE n))
                 ((Hs n).activeStage_mono (hsTE n))) (ys n) + δ n := by
   intro φ hφ D T Kc hD hT hKc htr
-  filter_upwards [hK φ hφ D T Kc hD hT hKc (tracedC_of_eventPrefix hHs hσ hys htr)]
+  filter_upwards [hK φ hφ D T Kc hD hT hKc (EventData.ObservedHistory.tracedC_of_eventPrefix hHs hσ hys htr)]
     with n hn
   exact (K n).seed_trace_distance_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) (TnK n) (aK n) (haTK n) (hsTK n) (hasK n) (pTK n) (seedK n) (TnE n)
@@ -881,7 +880,7 @@ section SeqFinal
 variable {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
   {htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n} {htK : ∀ n, t n < (K n).horizon}
   {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon} {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
-  {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
+  {Hs : ℕ → EventData.ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
   {TnK aK : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon} {haTK : ∀ n, aK n ≤ TnK n}
   {hsTK : ∀ n, σ n ≤ TnK n} {hasK : ∀ n, aK n ≤ σ n}
@@ -894,7 +893,7 @@ variable {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ}
   {seedE : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aE n))
     ((Hs n).activeStage (TnE n)) ((Hs n).activeStage_mono (haTE n)) (pTE n)}
 
-theorem hgood_seq
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hgood_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
@@ -940,7 +939,7 @@ theorem hgood_seq
     (ys n) (y n) (hys n) (TnK n) (aK n) (haTK n) (hsTK n) (hasK n) (pTK n) (seedK n) (TnE n)
     (aE n) (haTE n) (hsTE n) (hasE n) (pTE n) (seedE n) (haa n) (hseed n) (hK n)
 
-theorem hdistC_seq
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hdistC_seq
     (hHs : ∀ n, Hs n = (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt
       ((K n).prefixAt_time_last _) (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).horizon_slab_initial_metric ((htl n).trans (htK n)))

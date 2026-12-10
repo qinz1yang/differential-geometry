@@ -194,7 +194,7 @@ private theorem foldCollar_local_left
     exact hi.localInverse_isLocalDiffeomorphAt
   have hcomp := (hc.comp (𝓡 3) _ hv).comp (𝓡 3) Q.Carrier
     (hsL (hi.localInverse (ConnectedSumQuotient.collarMap c.toBallChart d.toBallChart a.1 p)))
-  apply IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
   have hinv := hi.localInverse_eventuallyEq_right
   rw [← he] at hinv
   have hnear := hinv.comp_tendsto hc.contMDiffAt.continuousAt.tendsto
@@ -242,7 +242,7 @@ private theorem foldCollar_local_right
     exact hi.localInverse_isLocalDiffeomorphAt
   have hcomp := (hc.comp (𝓡 3) _ hv).comp (𝓡 3) Q.Carrier
     (hsR (hi.localInverse (ConnectedSumQuotient.collarMap c.toBallChart d.toBallChart a.1 p)))
-  apply IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
   have hinv := hi.localInverse_eventuallyEq_right
   rw [← he] at hinv
   have hnear := hinv.comp_tendsto hc.contMDiffAt.continuousAt.tendsto
@@ -299,7 +299,7 @@ theorem connectedSumFoldCollar_isLocalDiffeomorph :
       apply hq
       simpa only [hp, mul_zero, abs_zero] using (mul_pos (by norm_num : (0 : ℝ) < 2) hδ)
     have hlocal := hparam.comp (𝓡 3) Q.Carrier (q.isLocalDiffeomorphAt _ _ ∞ hsrc)
-    apply IsLocalDiffeomorphAt.of_eventuallyEq ?_ hlocal
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hlocal
     have hsmall : ∀ᶠ y : ConnectedSumQuotient.CollarDomain in 𝓝 p, |(y.2 : ℝ)| < δ :=
       (isOpen_lt (continuous_subtype_val.comp continuous_snd).abs continuous_const).mem_nhds
         (by change |(p.2 : ℝ)| < δ; simpa only [hp, abs_zero] using hδ)

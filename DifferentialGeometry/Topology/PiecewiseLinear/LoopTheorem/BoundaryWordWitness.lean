@@ -31,7 +31,7 @@ theorem loopClassMeets_iff_of_homotopic {X : Type v} [TopologicalSpace X]
     (N : Subgroup (FundamentalGroup X x)) :
     loopClassMeets γ x N ↔ loopClassMeets δ x N := by
   unfold loopClassMeets
-  rw [FreeLoop.conjugacyClass_eq_of_homotopic h x]
+  rw [DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_of_homotopic h x]
 
 namespace BoundaryWordWitness
 

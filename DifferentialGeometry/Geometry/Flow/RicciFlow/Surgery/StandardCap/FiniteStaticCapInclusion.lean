@@ -33,25 +33,25 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 universe u
-local notation "I" => ThreeModel
-abbrev FiniteStaticCapInclusion.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
-abbrev FiniteStaticCapInclusion.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace (InsertionQuotient hB) :=
+local notation "I" => Background.ThreeModel
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [T2Space M] [IsManifold ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [T2Space M] [IsManifold Background.ThreeModel ∞ M]
 variable {ι : Type} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FiniteStaticCapInclusion.CylinderModel I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.CylinderModel I ∞ (f i))
 local notation "FullGQ" => FiniteCapQuotient transitionEnd_pos hδ f
   (fun i => _root_.Topology.IsEmbedding.injective
     (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
@@ -75,19 +75,19 @@ variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdis
   (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
   (d b).retainedSide = true)
-variable {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+variable {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
   CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε)
 
 def finiteStaticCapInclusion (b : FullGB) (hD : 0 < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullGQ :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     C(((w b).toStaticCapWitness hD).Output, FullGRet) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullGQ :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -97,24 +97,24 @@ def finiteStaticCapInclusion (b : FullGB) (hD : 0 < D) :
 
 theorem finiteStaticCapInclusion_smooth (b : FullGB) (hD : 0 < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullGQ :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-    IsSmoothEmbedding ThreeModel ThreeModel ∞
+    IsSmoothEmbedding Background.ThreeModel Background.ThreeModel ∞
       (finiteStaticCapInclusion hδ f hf hdisj hs U g R c hc x₀ order d₀ d w b hD) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullGQ :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-  let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace (ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos))) :=
-    uliftChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace _
-  let : IsManifold ThreeModel ∞ (ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos))) :=
-    isManifold_ulift ThreeModel _
-  let e : InsertionQuotient (inv_pos.mpr (d b).precision_pos) ≃ₘ⟮ThreeModel, ThreeModel⟯
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace (ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos))) :=
+    uliftChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace _
+  let : IsManifold Background.ThreeModel ∞ (ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos))) :=
+    isManifold_ulift Background.ThreeModel _
+  let e : InsertionQuotient (inv_pos.mpr (d b).precision_pos) ≃ₘ⟮Background.ThreeModel, Background.ThreeModel⟯
       ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos)) :=
-    uliftDiffeomorph ThreeModel _
+    uliftDiffeomorph Background.ThreeModel _
   have hF := isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
     (isLocalDiffeomorph_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
     (injective_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
@@ -122,34 +122,34 @@ theorem finiteStaticCapInclusion_smooth (b : FullGB) (hD : 0 < D) :
 
 theorem finiteFullPreparedMetric_staticCap_inclusion_inner (b : FullGB) (hD : 0 < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullGQ :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let S := (w b).toStaticCapWitness hD
     let F := finiteStaticCapInclusion hδ f hf hdisj hs U g R c hc x₀ order d₀ d w b hD
-    ∀ (q : S.Output) (v z : TangentSpace ThreeModel q),
+    ∀ (q : S.Output) (v z : TangentSpace Background.ThreeModel q),
       S.metric.inner q v z =
         (finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
           x₀ order d₀ hOriginal hrec d hmap hside w).inner (F q)
-          (mfderiv ThreeModel ThreeModel F q v) (mfderiv ThreeModel ThreeModel F q z) := by
+          (mfderiv Background.ThreeModel Background.ThreeModel F q v) (mfderiv Background.ThreeModel Background.ThreeModel F q z) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullGQ :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-  let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace (ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos))) :=
-    uliftChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace _
-  let : IsManifold ThreeModel ∞ (ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos))) :=
-    isManifold_ulift ThreeModel _
-  let e : InsertionQuotient (inv_pos.mpr (d b).precision_pos) ≃ₘ⟮ThreeModel, ThreeModel⟯
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace (ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos))) :=
+    uliftChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace _
+  let : IsManifold Background.ThreeModel ∞ (ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos))) :=
+    isManifold_ulift Background.ThreeModel _
+  let e : InsertionQuotient (inv_pos.mpr (d b).precision_pos) ≃ₘ⟮Background.ThreeModel, Background.ThreeModel⟯
       ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos)) :=
-    uliftDiffeomorph ThreeModel _
+    uliftDiffeomorph Background.ThreeModel _
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   let gr := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
     x₀ order d₀ hOriginal hrec d hmap hside w
   exact fun q v z =>
-    (Diffeomorph.pullbackMetricCross_inner (w b).data.outMetric e.symm q v z).trans
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (w b).data.outMetric e.symm q v z).trans
       (metric_inner_comp_of_isometry (w b).data.outMetric gr F
       (contMDiff_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
       (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc
@@ -157,16 +157,16 @@ theorem finiteFullPreparedMetric_staticCap_inclusion_inner (b : FullGB) (hD : 0 
       e.symm e.symm.contMDiff q v z).symm
 
 def finiteStaticRetainedPoint (b : FullGB) :
-    neckRetainedCollar (c * precision b.val.1) → retainedCore f R :=
+    StaticCap.neckRetainedCollar (c * precision b.val.1) → retainedCore f R :=
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b
     (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le ∘
       neckRetainedCollarHomeomorph (c * precision b.val.1)
 
 theorem finiteStaticCapInclusion_retained (b : FullGB) (hD : 0 < D)
-    (x : neckRetainedCollar (c * precision b.val.1)) :
+    (x : StaticCap.neckRetainedCollar (c * precision b.val.1)) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullGQ :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -175,7 +175,7 @@ theorem finiteStaticCapInclusion_retained (b : FullGB) (hD : 0 < D)
         finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
           (finiteStaticRetainedPoint hδ f hf hdisj R c hc b x) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullGQ :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -184,12 +184,12 @@ theorem finiteStaticCapInclusion_retained (b : FullGB) (hD : 0 < D)
 
 include hOriginal hmap hside in
 theorem finiteStaticRetainedPoint_eq_neck (b : FullGB)
-    (x : neckRetainedCollar (c * precision b.val.1))
-    (hx : x.val ∈ neckBuffer (c * precision b.val.1)) :
+    (x : StaticCap.neckRetainedCollar (c * precision b.val.1))
+    (hx : x.val ∈ StaticCap.neckBuffer (c * precision b.val.1)) :
     (finiteStaticRetainedPoint hδ f hf hdisj R c hc b x).val.val =
       (((d b).oriented.toNormalizedNeck).chart ⟨x.val, hx⟩).val := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let q := neckRetainedCollarHomeomorph (c * precision b.val.1) x
   change f b.val.1 (cuttingCollarCylinderMap (hδ b.val.1) b.val.2
@@ -203,7 +203,7 @@ theorem finiteStaticRetainedPoint_eq_neck (b : FullGB)
 
 theorem finiteStaticCapInclusion_cap (b : FullGB) (hD : 0 < D) (x : ThreeBall) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullGQ :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -212,7 +212,7 @@ theorem finiteStaticCapInclusion_cap (b : FullGB) (hD : 0 < D) (x : ThreeBall) :
         (⟨finiteCapInclusion transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
           ⟨b.val, standardCapBallDiffeomorph x⟩, b.property⟩ : FullGRet) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullGQ :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -231,18 +231,18 @@ variable [Fintype ι] (hδ1 : ∀ i, precision i < 1)
   (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
 
 def finiteStaticRetainedTubePoint (b : FullGB) :
-    neckRetainedCollar (c * precision b.val.1) →
-      (TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj).core :=
+    StaticCap.neckRetainedCollar (c * precision b.val.1) →
+      (ThreeManifold.TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj).core :=
   fun x => (bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj).symm
     (finiteStaticRetainedPoint hδ f hf hdisj R c hc b x).val
 
 omit [IsManifold I ∞ M] in
 theorem finiteStaticRetainedTubePoint_mem (b : FullGB)
-    (x : neckRetainedCollar (c * precision b.val.1)) :
+    (x : StaticCap.neckRetainedCollar (c * precision b.val.1)) :
     finiteStaticRetainedTubePoint hδ f hf hdisj R c hc hδ1 b x ∈
-      (CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
+      (ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
         hnontrivial).retainedCore := by
-  rw [CutCapTopology.ofBufferedFiniteCaps_retainedCore]
+  rw [ThreeManifold.CutCapTopology.ofBufferedFiniteCaps_retainedCore]
   change bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj
     ((bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj).symm _) ∈ retainedCore f R
   rw [Homeomorph.apply_symm_apply]
@@ -250,8 +250,8 @@ theorem finiteStaticRetainedTubePoint_mem (b : FullGB)
 
 include hOriginal hmap hside in
 theorem finiteStaticRetainedTubePoint_eq_neck (b : FullGB)
-    (x : neckRetainedCollar (c * precision b.val.1))
-    (hx : x.val ∈ neckBuffer (c * precision b.val.1)) :
+    (x : StaticCap.neckRetainedCollar (c * precision b.val.1))
+    (hx : x.val ∈ StaticCap.neckBuffer (c * precision b.val.1)) :
     (finiteStaticRetainedTubePoint hδ f hf hdisj R c hc hδ1 b x).val =
       (((d b).oriented.toNormalizedNeck).chart ⟨x.val, hx⟩).val :=
   finiteStaticRetainedPoint_eq_neck hδ f hf hdisj U g R c hc
@@ -260,17 +260,17 @@ theorem finiteStaticRetainedTubePoint_eq_neck (b : FullGB)
 theorem finiteStaticCapInclusion_cap_presentation (b : FullGB) (hD : 0 < D)
     (x : ThreeBall) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullGQ :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-    (CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
+    (ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
       hnontrivial).presentation
-        ((Capping.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj).cap b.val x) =
+        ((ThreeManifold.Capping.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj).cap b.val x) =
       Sum.inl (finiteStaticCapInclusion hδ f hf hdisj hs U g R c hc
         x₀ order d₀ d w b hD (((w b).toStaticCapWitness hD).cap x)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullGQ :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -280,24 +280,24 @@ theorem finiteStaticCapInclusion_cap_presentation (b : FullGB) (hD : 0 < D)
       ⟨b.val, standardCapBallDiffeomorph x⟩) b.property
 
 theorem finiteStaticCapInclusion_retained_presentation (b : FullGB) (hD : 0 < D)
-    (x : neckRetainedCollar (c * precision b.val.1)) :
+    (x : StaticCap.neckRetainedCollar (c * precision b.val.1)) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
       finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullGQ :=
       finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-    (CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
+    (ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
       hnontrivial).presentation
-        ((Capping.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj).coreInclusion
+        ((ThreeManifold.Capping.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj).coreInclusion
           (finiteStaticRetainedTubePoint hδ f hf hdisj R c hc hδ1 b x)) =
       Sum.inl (finiteStaticCapInclusion hδ f hf hdisj hs U g R c hc
         x₀ order d₀ d w b hD (((w b).toStaticCapWitness hD).retained x)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticCapInclusion.EuclideanAmbientSpace FullGQ :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullGQ :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-  rw [finiteStaticCapInclusion_retained, Capping.ofBufferedFiniteCaps_coreInclusion]
+  rw [finiteStaticCapInclusion_retained, ThreeManifold.Capping.ofBufferedFiniteCaps_coreInclusion]
   change (finiteCapSelectedDiffeomorph I Fact.out transitionEnd_pos hδ f hf hdisj R).symm
     (finiteCoreInclusion transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
       ((bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj)
@@ -308,4 +308,4 @@ theorem finiteStaticCapInclusion_retained_presentation (b : FullGB) (hD : 0 < D)
       (finiteStaticRetainedPoint hδ f hf hdisj R c hc b x).val)
     (finiteStaticRetainedPoint hδ f hf hdisj R c hc b x).property
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

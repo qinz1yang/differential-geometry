@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public section
 
 open Set Function Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped ContDiff
 set_option autoImplicit false
 noncomputable section
@@ -33,6 +33,6 @@ theorem boundary_flow_injective
     (hi : ∀ y ∈ U, ∀ t ∈ Ioc (0 : ℝ) ε, (𝓡∂ n).IsInteriorPoint (F (y, t))) :
     Injective (fun q : BoundaryManifold (𝓡∂ n) M × Icc (0 : ℝ) ε =>
       F ((q.1 : M), (q.2 : ℝ))) :=
-  DifferentialGeometry.Geometry.Boundary.boundary_flow_injective hV hKU hzero hcurve hi
+  DifferentialGeometry.Topology.Manifold.BoundaryCollar.boundary_flow_injective hV hKU hzero hcurve hi
 
 end DifferentialGeometry.Manifold.BoundaryCollar

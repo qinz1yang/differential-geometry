@@ -10,12 +10,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Complex
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry
 open scoped ContDiff Topology Manifold Real
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 
 attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
@@ -59,7 +59,7 @@ theorem modelSphere_norm (len : ℕ) {p : EuclideanSpace ℝ (Fin 2) × ℝ}
   rw [norm_modelFirst_sq, norm_modelSecond_sq len hp]
   ring
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 
 namespace DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 

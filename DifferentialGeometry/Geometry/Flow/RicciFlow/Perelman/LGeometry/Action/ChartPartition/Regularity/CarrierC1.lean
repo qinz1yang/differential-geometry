@@ -17,7 +17,6 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -27,11 +26,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 private theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_of_spatial_derivatives_aux
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (ht0 : t 0 = a) (htlast : t (Fin.last (m + 2)) = b)
     (p : Fin (m + 2) → M) (gamma : Real → M) (hgamma : Continuous gamma)
@@ -46,10 +45,10 @@ private theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ U)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ k, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) (S.family D) (p k) (z.1, y)) z.2)
+      (fun y : E => Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p k) (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I (p k)).target))
     (hScalFd : ∀ k, ContinuousOn (fun z : Real × E => fderiv Real
-      (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) (p k) (S.scalar z.1)) z.2)
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) (p k) (S.scalar z.1)) z.2)
       (U ×ˢ interior (extChartAt I (p k)).target))
     (hmin : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
@@ -214,7 +213,7 @@ private theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_of_spatial_derivatives
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (hm : 0 < m) (t : Fin (m + 1) → Real)
     (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
     (p : Fin m → M) (gamma : Real → M) (hgamma : Continuous gamma)
@@ -229,10 +228,10 @@ theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_of_spati
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ U)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ k, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) (S.family D) (p k) (z.1, y)) z.2)
+      (fun y : E => Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p k) (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I (p k)).target))
     (hScalFd : ∀ k, ContinuousOn (fun z : Real × E => fderiv Real
-      (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) (p k) (S.scalar z.1)) z.2)
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) (p k) (S.scalar z.1)) z.2)
       (U ×ˢ interior (extChartAt I (p k)).target))
     (hmin : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →

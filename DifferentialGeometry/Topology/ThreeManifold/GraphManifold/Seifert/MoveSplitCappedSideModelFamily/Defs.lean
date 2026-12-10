@@ -13,7 +13,7 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -96,4 +96,4 @@ def zeroData (l : Fin 3) (hl : l.val = 0) (c : ℝ) (hc : |c| = 3 / 2) : CollarD
 
 end Data
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily

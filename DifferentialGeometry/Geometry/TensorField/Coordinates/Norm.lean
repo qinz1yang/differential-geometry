@@ -11,8 +11,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Coordinates
+
 
 open scoped BigOperators
 
@@ -129,5 +129,5 @@ theorem abs_double_sum_le_card_mul_card_mul_of_bound
     (fun i => abs_sum_le_card_mul_of_bound (f i) C (h i))
   simpa only [mul_assoc] using houter
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Coordinates

@@ -301,22 +301,22 @@ def alternatingCovariantDerivative
     ContinuousLinearMap.comp
       ContinuousMultilinearMap.alternatizationCLM
       (ContinuousLinearMap.comp
-        (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv
+        (TensorField.tensor0SSpaceFiberContinuousLinearEquiv
           (I := I) s x).toContinuousLinearMap
-        ((Tensor0SNabla.tensor0SCovariantDerivative I M s cov)
+        ((TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov)
           (fun y ↦ (a y).toContinuousMultilinearMap) x))
   isCovariantDerivativeOnUniv := by
     have heq : (fun a x =>
         ContinuousLinearMap.comp
           ContinuousMultilinearMap.alternatizationCLM
           (ContinuousLinearMap.comp
-            (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv
+            (TensorField.tensor0SSpaceFiberContinuousLinearEquiv
               (I := I) s x).toContinuousLinearMap
-            ((Tensor0SNabla.tensor0SCovariantDerivative I M s cov)
+            ((TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov)
               (fun y ↦ (a y).toContinuousMultilinearMap) x))
         ) = (cov.alternating s).toFun := by
       funext a x
-      rw [Tensor0SNabla.tensor0SCovariantDerivative_eq_multilinear]
+      rw [TensorNabla.Tensor0S.tensor0SCovariantDerivative_eq_multilinear]
       rfl
     rw [heq]
     exact (cov.alternating s).isCovariantDerivativeOnUniv
@@ -328,9 +328,9 @@ theorem alternatingCovariantDerivative_eq_alternating
     alternatingCovariantDerivative (I := I) s cov = cov.alternating s := by
   ext a x X v
   change ContinuousMultilinearMap.alternatizationCLM
-    (Tensor0SNabla.tensor0SCovariantDerivative I M s cov
+    (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov
       (fun y => (a y).toContinuousMultilinearMap) x X) v = _
-  rw [Tensor0SNabla.tensor0SCovariantDerivative_eq_multilinear]
+  rw [TensorNabla.Tensor0S.tensor0SCovariantDerivative_eq_multilinear]
   rfl
 
 noncomputable instance alternatingCovariantDerivative_contMDiff

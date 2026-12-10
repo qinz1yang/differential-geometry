@@ -27,12 +27,12 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff ENNReal
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -60,7 +60,7 @@ private theorem ancientCylinder_sphere_norm_scale
   change normSq0S (I := 𝓡 2) (scaleMetric c hc h) x 4
     (metricRm04 (I := 𝓡 2) (scaleMetric c hc h) x) =
       (c⁻¹) ^ 2 * normSq0S (I := 𝓡 2) h x 4 (metricRm04 (I := 𝓡 2) h x)
-  rw [metricRm_scale, normSq0S_scale, normSq0S_smul]
+  rw [metricRm_scale, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_scale, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul]
   field_simp [hc.ne']
 
 private theorem ancientCylinder_time_scale (T z : ℝ) :
@@ -81,7 +81,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 private local instance ancientCylinderBaseTopology : TopologicalSpace F.M := F.topology
 private local instance ancientCylinderBaseCharted : ChartedSpace H F.M := F.charted
@@ -156,7 +156,7 @@ private theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : �
   have hscale : 2 * (T - t) = z ^ 2 := ancientCylinder_time_scale T z
   have hzsq : 0 < z ^ 2 := sq_pos_of_pos hz
   let hScaled := scaleMetric (z ^ 2) hzsq h
-  let gP := Diffeomorph.pullbackMetricCross
+  let gP := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Psi
   have hprodLift : ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
@@ -174,10 +174,10 @@ private theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : �
       (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ, ℝ)) p),
       gP.inner p v w = hScaled.inner p.1 v.1 w.1 + v.2 * w.2 := by
     intro p v w
-    change (Diffeomorph.pullbackMetricCross
+    change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Psi).inner
         p v w = _
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     exact hprodLift p.1 p.2 v.1 w.1 v.2 w.2
   have hprod : ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
@@ -217,8 +217,8 @@ private theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : �
         mul_le_mul_of_nonneg_left hnormPoint (pow_nonneg hr.le 4)
       _ = K / B ^ 4 := ancientCylinder_radius_curvature_factor z B K hz.ne' hB.ne'
       _ ≤ 1 := (div_le_one (pow_pos hB 4)).mpr hKB
-  let time : RealTimeInterval.FlowTime ancientTimeInterval := ⟨t, ht⟩
-  let ball : FlowMetricBall (I := I) (M := F.M) F.S time := ⟨F.basepoint, r, hr⟩
+  let time : Analysis.TimeInterval.RealTimeInterval.FlowTime Neck.ancientTimeInterval := ⟨t, ht⟩
+  let ball : Noncollapsing.FlowMetricBall (I := I) (M := F.M) F.S time := ⟨F.basepoint, r, hr⟩
   have hball : ball.IsSpatiallyRmControlled := by
     intro x _
     exact hcurvature x
@@ -266,8 +266,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -408,7 +408,7 @@ private theorem exists_cylinderDeckRepresentation
     ∃ rho : FundamentalGroup M (default : M) →* CylinderIsometry,
       Function.Injective rho ∧
       (∀ (gamma : FundamentalGroup M (default : M)) (x : SphereTwo) (s : ℝ),
-        gamma • Psi (x, s) = Psi (sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s)) ∧
+        gamma • Psi (x, s) = Psi (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s)) ∧
       ∀ delta : CylinderIsometry, delta ∈ rho.range → delta ≠ 1 →
         ∀ p : SphereTwo × ℝ,
           (delta.1 (p.1 : SphereAmbient), delta.2 p.2) ≠ ((p.1 : SphereAmbient), p.2) := by
@@ -467,7 +467,7 @@ private theorem exists_cylinderDeckRepresentation
     map_mul' gamma delta := AffineIsometryEquiv.ext (hbMul gamma delta) }
   let rho := rhoSphere.prod rhoLine
   have hdeck (gamma : FundamentalGroup M (default : M)) (x : SphereTwo) (s : ℝ) :
-      gamma • Psi (x, s) = Psi (sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s) :=
+      gamma • Psi (x, s) = Psi (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s) :=
     ((Psi.apply_symm_apply (gamma • Psi (x, s))).symm.trans
       (congrArg Psi (hfactor gamma x s))).trans
         (congrArg (fun f : SphereTwo ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTwo =>
@@ -478,17 +478,17 @@ private theorem exists_cylinderDeckRepresentation
     change gamma • Psi (p₀, 0) = delta • Psi (p₀, 0)
     exact (hdeck gamma p₀ 0).trans
       ((congrArg (fun q : CylinderIsometry =>
-        Psi (sphereDiffeo (n := 2) q.1 p₀, q.2 0)) h).trans (hdeck delta p₀ 0).symm)
+        Psi (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) q.1 p₀, q.2 0)) h).trans (hdeck delta p₀ 0).symm)
   refine ⟨rho, hinjective, hdeck, ?_⟩
   intro delta hdelta hne p hfixed
   obtain ⟨gamma, hgamma⟩ := MonoidHom.mem_range.mp hdelta
-  have hsphere : sphereDiffeo (n := 2) delta.1 p.1 = p.1 :=
+  have hsphere : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) delta.1 p.1 = p.1 :=
     Subtype.ext (congrArg Prod.fst hfixed)
   have hline : delta.2 p.2 = p.2 := congrArg Prod.snd hfixed
   have hact : gamma • Psi p = Psi p :=
     (hdeck gamma p.1 p.2).trans
       ((congrArg (fun q : CylinderIsometry =>
-        Psi (sphereDiffeo (n := 2) q.1 p.1, q.2 p.2)) hgamma).trans
+        Psi (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) q.1 p.1, q.2 p.2)) hgamma).trans
           (congrArg Psi (Prod.ext hsphere hline)))
   have hgammaOne : gamma = 1 := cylinderRepresentation_deck_eval_injective (Psi p)
     (hact.trans (one_smul (FundamentalGroup M (default : M)) (Psi p)).symm)
@@ -503,7 +503,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance cylinderRepresentationBaseTopology : TopologicalSpace F.M := F.topology
 local instance cylinderRepresentationBaseCharted : ChartedSpace H F.M := F.charted
@@ -531,7 +531,7 @@ theorem ancientKappa_exists_cylinderDeckRepresentation {kappa : ℝ}
     ∃ rho : FundamentalGroup F.M (default : F.M) →* CylinderIsometry,
       Function.Injective rho ∧
       (∀ (gamma : FundamentalGroup F.M (default : F.M)) (x : SphereTwo) (s : ℝ),
-        gamma • Psi (x, s) = Psi (sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s)) ∧
+        gamma • Psi (x, s) = Psi (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s)) ∧
       (∀ delta : CylinderIsometry, delta ∈ rho.range → delta ≠ 1 →
         ∀ p : SphereTwo × ℝ,
           (delta.1 (p.1 : SphereAmbient), delta.2 p.2) ≠ ((p.1 : SphereAmbient), p.2)) ∧
@@ -543,7 +543,7 @@ theorem ancientKappa_exists_cylinderDeckRepresentation {kappa : ℝ}
   intro delta hdelta c hc
   obtain ⟨gamma, hgamma⟩ := MonoidHom.mem_range.mp hdelta
   apply ancientKappa_fixed_cylinder_deck_translation_eq_zero F hF hdim T hT Psi hproduct
-    gamma (sphereDiffeo (n := 2) (rho gamma).1).toEquiv c
+    gamma (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho gamma).1).toEquiv c
   intro x s
   rw [hdeck]
   apply congrArg Psi

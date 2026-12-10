@@ -12,7 +12,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -20,8 +19,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem isOpen_norm_lt_on_R74 {A B : Type*} [TopologicalSpace A]
     [NormedAddCommGroup B] (s : Set A) (f : A → B) (r : ℝ)
@@ -87,7 +86,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
   {C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw} {R : RoughStratumCharts P Ξ S eg cw}
 
 theorem fibre_whole (B : StageBases C) (st : Fin 3)
-    {w₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {w₀ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw₀ : w₀ ∈ C.markedBase st) :
     {p | C.stageMap st p ∈ C.markedBase st ∧
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.laterTransport st w₀} =
@@ -209,10 +208,10 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
 theorem circle_isManifold (A : SmoothStageBasis C) :
     let _ := A.circleChartedSpace
     IsManifold 𝓘(ℝ, ℝ²) ∞ (C.finalBase 0) ∧
-      ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+      ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         (Subtype.val : C.finalBase 0 → _) ∧
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ²)
-        𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+        𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase 0 → _) y) :=
   have row1_surface_of_chartData_R74 :
       ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (ι : Type)
@@ -243,7 +242,7 @@ theorem circle_isManifold (A : SmoothStageBasis C) :
         (fun j => Θ ∘ chart j) (fun j => markedCondition (u j) (v j) (w j) ℓ) r
         (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov y⟩
   have hrow1 := row1_surface_of_chartData_R74
-    (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (↥(P.toLocalChartAtlas.circle.finite_centres.toFinset))
     (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
     (fun (j : P.toLocalChartAtlas.circle.finite_centres.toFinset) => ρ j.1)
@@ -254,10 +253,10 @@ theorem circle_isManifold (A : SmoothStageBasis C) :
 theorem edge_isManifold (A : SmoothStageBasis C) :
     let _ := A.edgeChartedSpace
     IsManifold 𝓘(ℝ, ℝ) ∞ (C.finalBase 1) ∧
-      ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+      ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         (Subtype.val : C.finalBase 1 → _) ∧
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ)
-        𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+        𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase 1 → _) y) :=
   have edge_row1_curve_of_chartData_R74 :
       ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (ι : Type)
@@ -288,7 +287,7 @@ theorem edge_isManifold (A : SmoothStageBasis C) :
         (fun j => Θ ∘ chart j) (fun j => markedCondition (u j) (v j) (w j) ℓ) r
         (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov y⟩
   have hrow1 := edge_row1_curve_of_chartData_R74
-    (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
     (↥(P.edge.finite_centres.toFinset))
     (fun j => axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     (fun j => gafEdgeMarker P.toLocalChartFamily P.zero j)
@@ -300,18 +299,18 @@ theorem edge_isManifold (A : SmoothStageBasis C) :
 theorem slim_isManifold (A : SmoothStageBasis C) :
     let _ := A.slimChartedSpace
     IsManifold 𝓘(ℝ, ℝ) ∞ (C.finalBase 2) ∧
-      ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+      ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
         (Subtype.val : C.finalBase 2 → _) ∧
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ)
-        𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+        𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase 2 → _) y) :=
   let κ : P.slim.finite_centres.toFinset →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
     fun j => (ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)
   let φ : P.slim.finite_centres.toFinset →
-      ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
+      ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
     fun j => C.laterTransport 2 ∘ A.slimChart j
-  let O : P.slim.finite_centres.toFinset → Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+  let O : P.slim.finite_centres.toFinset → Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
     fun j => markedCondition
       (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
       (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ)
@@ -326,7 +325,7 @@ theorem slim_isManifold (A : SmoothStageBasis C) :
       hO hφs hφ hκ hcov y⟩
 
 theorem circle_later_embedding (A : SmoothStageBasis C)
-    (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {w : BlockSpace
+    (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {w : DifferentialGeometry.Geometry.Metric.BlockSpace
       (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)} (hw : w ∈ C.circlePatch j) :
     C.laterTransport 0 w = (C.laterTransport 0 ∘ A.circleChart j)
         (((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j) w) ∧

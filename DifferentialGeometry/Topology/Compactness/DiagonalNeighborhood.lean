@@ -8,7 +8,7 @@ public section
 open Set Filter Uniformity UniformSpace
 open scoped Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Compactness
 
 theorem exists_uniform_diagonal_radius {M : Type*} [PseudoEMetricSpace M] [CompactSpace M]
     {U : Set (M × M)} (hU : IsOpen U) (hdiag : ∀ x, (x, x) ∈ U) :
@@ -19,4 +19,4 @@ theorem exists_uniform_diagonal_radius {M : Type*} [PseudoEMetricSpace M] [Compa
   obtain ⟨ρ, hρ, hρU⟩ := uniformity_basis_edist_nnreal_le.mem_iff.mp hu
   exact ⟨ρ, hρ, fun x y hxy => hρU hxy⟩
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Compactness

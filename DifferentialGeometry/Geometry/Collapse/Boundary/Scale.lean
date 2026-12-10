@@ -11,17 +11,16 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -34,8 +33,8 @@ structure BoundaryScale (W : CompactCarrier.{0})
   lipschitz : ∀ x y,
     ENNReal.ofReal |rho x - rho y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y
   volume_sandwich : ∀ p,
-    firstVolumeScale g p w / 2 < rho p ∧
-      rho p < 2 * firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))
+    Comparison.Volume.firstVolumeScale g p w / 2 < rho p ∧
+      rho p < 2 * Comparison.Volume.firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))
 
 def boundaryScaleIndexLower (g : SmoothRiemannianMetric W.model W.Carrier)
     (rho : W.Carrier → ℝ) (n : ℕ) : Prop :=

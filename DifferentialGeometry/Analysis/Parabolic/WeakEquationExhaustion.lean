@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.Analysis.Parabolic
-open Geometry.Operator Integral.Measure
+open Geometry.Operator DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -123,10 +123,10 @@ theorem integral_tensor_test_eq_of_exhaustion
       by_cases ht : t ∈ J
       · have hμ : riemannianVolumeMeasure (I := I) (M := M) (g t) ≪
             riemannianVolumeMeasure (I := I) (M := M) R := by
-          rw [riemannianVolumeMeasure_eq_withDensity R (g t)]
+          rw [Integration.Measure.riemannianVolumeMeasure_eq_withDensity R (g t)]
           exact withDensity_absolutelyContinuous _ _
-        have hχd := hμ.ae_le (Sobolev.Chart.ae_mdiff_of_lip R hCχ)
-        have hζd := hμ.ae_le (Sobolev.Chart.ae_mdiff_of_lip R hCζ)
+        have hχd := hμ.ae_le (Sobolev.Manifold.ae_mdiff_of_lip R hCχ)
+        have hζd := hμ.ae_le (Sobolev.Manifold.ae_mdiff_of_lip R hCζ)
         dsimp only [A, η, ContinuousMap.coe_mk]
         rw [integral_inner_gradFun_sub_const_mul (g t) (u t) (ζ i) χ c _ hζd hχd (hζi i t ht) (hχi t ht)]
         ring

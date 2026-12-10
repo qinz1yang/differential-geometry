@@ -50,15 +50,15 @@ private theorem tendsto_radius_of_inner_bounds_of_escape
     exact (ENNReal.toReal_mono (hfinite n) (hupper n)).trans_lt hn
 
 theorem exists_terminal_scalar_escape_radius_of_derivative_bounds
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (x : ∀ n, (G n).terminalRegularOpen)
     (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
     (C : ℝ≥0) (q : ℕ → ℝ) (hqQ : ∀ n, q n ≤ Q n)
     (hgradient : ∀ n, ∀ y : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
-      q n < (G n).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (G n).flow t y v| ≤ C * (G n).flow.scalar t y *
+      q n < (G n).flow.scalar t y → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential (G n).flow t y v| ≤ C * (G n).flow.scalar t y *
           Real.sqrt ((G n).flow.scalar t y) * Real.sqrt (((G n).flow.metric t).inner y v v))
     (D : ℕ → ℝ≥0)
     (htime : ∀ n, ∀ y : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
@@ -123,18 +123,18 @@ theorem exists_terminal_scalar_escape_radius_of_derivative_bounds
     exact htime n y t ht ((hqQ n).trans_lt hy)
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      (G n).lt (G n).flow (G n).equation (by simp [ThreeSpace])
+      (G n).lt (G n).flow (G n).equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   apply ((L n).isCompact_scalar_sublevel_of_time_derivative_bound
     (hQ n) hderiv hPhi hpinch (A * Q n)).of_isClosed_subset
   · exact isClosed_le (by
       unfold riemannianEDistOf
-      exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist _ (x n))
+      exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ (x n))
       continuous_const
   · intro y hy
     exact (div_le_iff₀ (hQ n)).mp (hbound y hy)
 
 theorem exists_terminal_scalar_escape_radius
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (x : ∀ n, (G n).terminalRegularOpen)
@@ -142,7 +142,7 @@ theorem exists_terminal_scalar_escape_radius
     {eps C1 : ℝ} (C : ℝ≥0) (q : ℕ → ℝ) (hqQ : ∀ n, q n ≤ Q n)
     (hcanonical : ∀ n, ∀ y : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t y →
-      Nonempty (CanonicalWitness (G n).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G n).lt) eps C1 C y t))
+      Nonempty (CanonicalWitness (G n).flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (G n).lt) eps C1 C y t))
     (hx : ∀ n, metricScalarAt (L n).metric (x n) ≤ Q n)
     (hfail : ∃ r : ℝ, 0 < r ∧ ¬ ∃ A : ℝ,
       ∀ᶠ n in atTop, ∀ y : (G n).terminalRegularOpen,
@@ -171,18 +171,18 @@ theorem exists_terminal_scalar_escape_radius
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem terminal_level_sublevel_isCompact
-    {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
     (L : G.TerminalLimitMetric) {q : ℝ} (hq : 0 < q) (D : ℝ≥0)
     (htime : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ D * G.flow.scalar t x ^ 2)
     (A : ℝ) : IsCompact {x : G.terminalRegularOpen | metricScalarAt L.metric x ≤ A} := by
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   exact L.isCompact_scalar_sublevel_of_time_derivative_bound hq htime hPhi hpinch A
 
 private theorem exists_terminal_scalar_level_minimizers
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (p z : ∀ n, (G n).terminalRegularOpen)
@@ -203,7 +203,7 @@ private theorem exists_terminal_scalar_level_minimizers
       ∀ n,
         let ell := (riemannianEDistOf (scaleMetric (Q n) (hQ n) (L n).metric) (p n) (y n)).toReal
         gamma n 0 = p n ∧ gamma n ell = y n ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (gamma n) (Icc 0 ell) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (gamma n) (Icc 0 ell) ∧
         (∀ t ∈ Ico 0 ell, metricScalarAt (L n).metric (gamma n t) / Q n < A n) ∧
         (∀ t ∈ Icc 0 ell, metricScalarAt (L n).metric (gamma n t) / Q n ≤ A n) ∧
         ∀ t ∈ Icc 0 ell, ∀ u ∈ Icc 0 ell,
@@ -234,7 +234,7 @@ private theorem exists_terminal_scalar_level_minimizers
     fun n => ⟨hzero n, hend n, hsmooth n, hbelow n, hbound n, hdist n⟩⟩
 
 theorem exists_terminal_minimizing_segments_at_scalar_escape_radius
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (p z : ∀ n, (G n).terminalRegularOpen)
@@ -264,7 +264,7 @@ theorem exists_terminal_minimizing_segments_at_scalar_escape_radius
         (∀ n, ENNReal.ofReal (ell n) ≤ riemannianEDistOf
           (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric) (p (ind n)) (z (ind n))) ∧
         (∀ n, gamma n 0 = p (ind n) ∧ gamma n (ell n) = y n) ∧
-        (∀ n, ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (gamma n) (Icc 0 (ell n))) ∧
+        (∀ n, ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (gamma n) (Icc 0 (ell n))) ∧
         (∀ n, ∀ t ∈ Ico 0 (ell n), metricScalarAt (L (ind n)).metric (gamma n t) / Q (ind n) < A n) ∧
         (∀ n, ∀ t ∈ Icc 0 (ell n), metricScalarAt (L (ind n)).metric (gamma n t) / Q (ind n) ≤ A n) ∧
         ∀ n, ∀ t ∈ Icc 0 (ell n), ∀ u ∈ Icc 0 (ell n),
@@ -340,8 +340,8 @@ theorem exists_terminal_minimizing_segments_at_scalar_escape_radius
   · exact fun n => (hsegments n).2.2.2.2.2
 
 private theorem same_component_of_finite_terminal_distance
-    {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
-    (g : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen)
     (x y : G.terminalRegularOpen) (hfinite : riemannianEDistOf g x y ≠ ⊤) :
     x.val ∈ connectedComponent y.val := by
   obtain ⟨γ, hγ0, hγ1, hγ, _⟩ := DifferentialGeometry.exists_lt_of_edistOf_lt g
@@ -353,7 +353,7 @@ private theorem same_component_of_finite_terminal_distance
   exact continuous_subtype_val.mapsTo_connectedComponent y hxy
 
 theorem exists_terminal_scalar_escape_spatial_necks
-    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (P : ℕ → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
     (x : ∀ n, (G n).terminalRegularOpen)
@@ -363,7 +363,7 @@ theorem exists_terminal_scalar_escape_spatial_necks
     (q : ℕ → ℝ) (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n)
     (hcanonical : ∀ n, ∀ y : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t y →
-      ∃ W : CanonicalWitness (G n).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G n).lt) eps C1 C y t, W.capTubeHasNeckChart eps)
+      ∃ W : CanonicalWitness (G n).flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (G n).lt) eps C1 C y t, W.capTubeHasNeckChart eps)
     (hx : ∀ n, metricScalarAt (L n).metric (x n) ≤ Q n)
     (hfail : ∃ r : ℝ, 0 < r ∧ ¬ ∃ A : ℝ,
       ∀ᶠ n in atTop, ∀ y : (G n).terminalRegularOpen,
@@ -407,7 +407,7 @@ theorem exists_terminal_scalar_escape_spatial_necks
       (scaleMetric (Q (f n)) (hQ (f n)) (L (f n)).metric)
       (x (f n)) (y (n + N)) (hfinite (n + N))
   obtain ⟨v, nk, _, hblow, hfinite', hdist'⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_spatial_neck_centers_at_escape_radius
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_spatial_neck_centers_at_escape_radius
       (fun n => P (f n)) (fun n => a (f n)) (fun n => s (f n))
       (fun n => G (f n)) (fun n => L (f n)) (fun n => y (n + N)) (fun n => x (f n))
       hδ hδsmall hepsδ hfit (fun n => q (f n)) (fun n => Q (f n))

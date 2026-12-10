@@ -29,20 +29,15 @@ import all Mathlib.Topology.Order.Real
 
 open DifferentialGeometry.Analysis.Integration
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Filter MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open scoped Manifold ContDiff
 
 variable {M : Type*}
@@ -65,13 +60,13 @@ theorem weightedIBP
     (hmeas :
       AEMeasurable
         (fun x : M => ENNReal.ofReal (expNegPotentialDensity potential x))
-        (riemannianVolumeMeasure (I := I) (M := M) g))
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g))
     (hlap :
       Integrable (fun x : M =>
         expNegPotentialDensity potential x *
           DifferentialGeometry.Geometry.Operator.ΔG
             (I := I) g ⟨_, hpotential⟩ x)
-        (riemannianVolumeMeasure (I := I) (M := M) g))
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g))
     (hgrad :
       Integrable (fun x : M =>
         expNegPotentialDensity potential x *
@@ -82,7 +77,7 @@ theorem weightedIBP
             ((DifferentialGeometry.Geometry.Operator.gradG
               (I := I) g ⟨_, hpotential⟩ :
               Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
-        (riemannianVolumeMeasure (I := I) (M := M) g)) :
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)) :
     ∫ x,
       (DifferentialGeometry.Geometry.Operator.ΔG
           (I := I) g ⟨_, hpotential⟩ x -
@@ -94,9 +89,9 @@ theorem weightedIBP
             (I := I) g ⟨_, hpotential⟩ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
       ∂(expNegPotentialWeightedMeasure
-          (riemannianVolumeMeasure (I := I) (M := M) g) potential) = 0 := by
+          (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) = 0 := by
   apply expWeightedIBP_of_baseIntegral_zero
-    (mu := riemannianVolumeMeasure (I := I) (M := M) g)
+    (mu := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)
     (potential := potential)
     (lapPotential :=
       DifferentialGeometry.Geometry.Operator.ΔG
@@ -111,7 +106,7 @@ theorem weightedIBP
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
   · exact hmeas
   · simpa [expNegPotentialDensity] using
-      DifferentialGeometry.Integral.DivergenceTheorem.expNegIBP
+      DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.expNegIBP
         (I := I) g hpotential hlap hgrad
 
 omit [TopologicalSpace M] in
@@ -174,12 +169,12 @@ theorem weightedGreen
     (hmeas :
       AEMeasurable
         (fun x : M => ENNReal.ofReal (expNegPotentialDensity potential x))
-        (riemannianVolumeMeasure (I := I) (M := M) g)) :
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)) :
     ∫ x,
         DifferentialGeometry.Geometry.Operator.ΔG
           (I := I) g ⟨_, hq⟩ x
       ∂(expNegPotentialWeightedMeasure
-          (riemannianVolumeMeasure (I := I) (M := M) g) potential) =
+          (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) =
       ∫ x,
         q x *
           (-DifferentialGeometry.Geometry.Operator.ΔG
@@ -192,9 +187,9 @@ theorem weightedGreen
                 (I := I) g ⟨_, hpotential⟩ :
                 Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
       ∂(expNegPotentialWeightedMeasure
-          (riemannianVolumeMeasure (I := I) (M := M) g) potential) := by
+          (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) := by
   classical
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
   let gradSq : M -> Real := fun x =>
     g.inner x
       ((DifferentialGeometry.Geometry.Operator.gradG
@@ -225,7 +220,7 @@ theorem weightedGreen
             (-DifferentialGeometry.Geometry.Operator.ΔG
                 (I := I) g ⟨_, hpotential⟩ x + gradSq x)) ∂μ := by
       simpa [μ, expNegPotentialDensity, gradSq] using
-        DifferentialGeometry.Integral.DivergenceTheorem.expNegGreen
+        DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.expNegGreen
           (I := I) g hpotential hq
     _ =
       ∫ x,
@@ -246,29 +241,29 @@ theorem weightedDivZero
     (hmeas :
       AEMeasurable
         (fun x : M => ENNReal.ofReal (expNegPotentialDensity potential x))
-        (riemannianVolumeMeasure (I := I) (M := M) g))
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g))
     (hdiv :
       ∀ x : M,
-        DifferentialGeometry.Integral.DivergenceTheorem.divergenceG
+        DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG
             (I := I) g X x =
           expNegPotentialDensity potential x * weightedDivergenceTrace x) :
     ∫ x, weightedDivergenceTrace x
       ∂(expNegPotentialWeightedMeasure
-          (riemannianVolumeMeasure (I := I) (M := M) g) potential) = 0 := by
+          (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) = 0 := by
   classical
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
   rw [expNegPotentialWeightedMeasure_integral_eq_base
     (mu := μ) (potential := potential)
     (integrand := weightedDivergenceTrace) hmeas]
   calc
     ∫ x, expNegPotentialDensity potential x * weightedDivergenceTrace x ∂μ =
-        ∫ x, DifferentialGeometry.Integral.DivergenceTheorem.divergenceG
+        ∫ x, DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG
           (I := I) g X x ∂μ := by
       apply integral_congr_ae
       exact Filter.Eventually.of_forall fun x => (hdiv x).symm
     _ = 0 := by
       simpa [μ] using
-        DifferentialGeometry.Integral.DivergenceTheorem.integral_divergence_eq_zero_of_compact
+        DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.integral_divergence_eq_zero_of_compact
           (I := I) g X
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
@@ -285,16 +280,16 @@ theorem tangentSectionAction_expNeg
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M -> Type _)⟯)
     {potential : M -> Real}
     (hpotential : ContMDiff I 𝓘(Real, Real) ∞ potential) (x : M) :
-    DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
+    DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
         (I := I) X (expNegPotentialDensity potential) x =
       -expNegPotentialDensity potential x *
-        DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
+        DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
           (I := I) X potential x := by
   have hmf :=
-    DifferentialGeometry.Integral.DivergenceTheorem.mfderiv_exp_neg_toLinearMap
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.mfderiv_exp_neg_toLinearMap
       (I := I) (f := potential) (x := x)
       (hpotential.mdifferentiableAt (by simp))
-  unfold DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
+  unfold DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
     expNegPotentialDensity
   change
     (show ℝ from mfderiv I 𝓘(ℝ, ℝ) (fun y : M => Real.exp (-(potential y))) x (X x)) =
@@ -324,25 +319,25 @@ theorem connTraceDivEq
     (traceVec : Cₛ^∞⟮I; E, (TangentSpace I : M -> Type _)⟯)
     (hdivTrace :
       ∀ x : M,
-        DifferentialGeometry.Integral.DivergenceTheorem.divergenceG
+        DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG
             (I := I) g traceVec x =
           rawTrace x)
     (hactionTrace :
       ∀ x : M,
-        DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
+        DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
             (I := I) traceVec potential x =
           actionTrace x)
     (hweighted :
       ∀ x : M,
         weightedDivergenceTrace x = rawTrace x - actionTrace x) :
     ∀ x : M,
-      DifferentialGeometry.Integral.DivergenceTheorem.divergenceG
+      DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG
           (I := I) g
           (connTraceVec (I := I) hpotential traceVec) x =
         expNegPotentialDensity potential x * weightedDivergenceTrace x := by
   intro x
   rw [connTraceVec]
-  rw [DifferentialGeometry.Integral.DivergenceTheorem.divergence_g_smoothSmul
+  rw [DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.divergence_g_smoothSmul
     (I := I) g (expNegPotentialDensity potential)
     (expNegPotentialDensity_contMDiff (I := I) hpotential) traceVec x]
   rw [hdivTrace x]
@@ -359,15 +354,15 @@ theorem weightedDivZero_of_connTrace
     (hmeas :
       AEMeasurable
         (fun x : M => ENNReal.ofReal (expNegPotentialDensity potential x))
-        (riemannianVolumeMeasure (I := I) (M := M) g))
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g))
     (hdivTrace :
       ∀ x : M,
-        DifferentialGeometry.Integral.DivergenceTheorem.divergenceG
+        DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG
             (I := I) g traceVec x =
           rawTrace x)
     (hactionTrace :
       ∀ x : M,
-        DifferentialGeometry.Integral.DivergenceTheorem.tangentSectionAction
+        DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction
             (I := I) traceVec potential x =
           actionTrace x)
     (hweighted :
@@ -375,7 +370,7 @@ theorem weightedDivZero_of_connTrace
         weightedDivergenceTrace x = rawTrace x - actionTrace x) :
     ∫ x, weightedDivergenceTrace x
       ∂(expNegPotentialWeightedMeasure
-          (riemannianVolumeMeasure (I := I) (M := M) g) potential) = 0 := by
+          (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) = 0 := by
   exact weightedDivZero (I := I) g
     (connTraceVec (I := I) hpotential traceVec) hmeas
     (connTraceDivEq (I := I) g hpotential traceVec hdivTrace
@@ -396,11 +391,11 @@ theorem weighted_grad_zero
             ((DifferentialGeometry.Geometry.Operator.gradG
               (I := I) g ⟨_, hpotential⟩) x))
       ∂(expNegPotentialWeightedMeasure
-          (riemannianVolumeMeasure (I := I) (M := M) g) potential) = 0 := by
+          (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) = 0 := by
   have hmeas :
       AEMeasurable
         (fun x : M => ENNReal.ofReal (expNegPotentialDensity potential x))
-        (riemannianVolumeMeasure (I := I) (M := M) g) :=
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) :=
     (ENNReal.continuous_ofReal.comp
       (expNegPotentialDensity_contMDiff (I := I) hpotential).continuous).aemeasurable
   exact weightedDivZero_of_connTrace (I := I) g hpotential
@@ -425,7 +420,7 @@ theorem shiftIntEq
     (hmeas :
       AEMeasurable
         (fun x : M => ENNReal.ofReal (expNegPotentialDensity potential x))
-        (riemannianVolumeMeasure (I := I) (M := M) g))
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g))
     (hshift :
       ∀ x : M,
         shiftedTrace x =
@@ -436,7 +431,7 @@ theorem shiftIntEq
         q x = potentialVariation x - metricVariationTrace x / 2) :
     ∫ x, shiftedTrace x
       ∂(expNegPotentialWeightedMeasure
-          (riemannianVolumeMeasure (I := I) (M := M) g) potential) =
+          (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) =
       ∫ x,
         expWeightedMeasureVariationFactor potentialVariation
           metricVariationTrace x *
@@ -450,15 +445,15 @@ theorem shiftIntEq
                 (I := I) g ⟨_, hpotential⟩ :
                 Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
       ∂(expNegPotentialWeightedMeasure
-          (riemannianVolumeMeasure (I := I) (M := M) g) potential) := by
+          (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) := by
   calc
     ∫ x, shiftedTrace x
       ∂(expNegPotentialWeightedMeasure
-          (riemannianVolumeMeasure (I := I) (M := M) g) potential) =
+          (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) =
         ∫ x,
           DifferentialGeometry.Geometry.Operator.ΔG (I := I) g ⟨_, hq⟩ x
         ∂(expNegPotentialWeightedMeasure
-            (riemannianVolumeMeasure (I := I) (M := M) g) potential) := by
+            (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) := by
       apply integral_congr_ae
       exact Filter.Eventually.of_forall hshift
     _ = ∫ x,
@@ -473,7 +468,7 @@ theorem shiftIntEq
                 (I := I) g ⟨_, hpotential⟩ :
                 Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
         ∂(expNegPotentialWeightedMeasure
-            (riemannianVolumeMeasure (I := I) (M := M) g) potential) := by
+            (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) := by
       exact weightedGreen (I := I) g hpotential hq hmeas
     _ = ∫ x,
         expWeightedMeasureVariationFactor potentialVariation
@@ -488,7 +483,7 @@ theorem shiftIntEq
                 (I := I) g ⟨_, hpotential⟩ :
                 Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
         ∂(expNegPotentialWeightedMeasure
-            (riemannianVolumeMeasure (I := I) (M := M) g) potential) := by
+            (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) potential) := by
       apply integral_congr_ae
       refine Filter.Eventually.of_forall ?_
       intro x
@@ -499,7 +494,7 @@ theorem shiftIntEq
 
 theorem expWeightedMeasureIntegral_hasDerivAt_at
     [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {potentialPath phiPath : Real -> M -> Real}
     {s0 : Real}
     {potentialVariation metricVariationTrace phiVariation : M -> Real}
@@ -633,7 +628,7 @@ theorem closedBracket_deriv
 
 theorem fFunctionalBaseIntegral_hasDerivAt_at
     [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {scalarCurvaturePath gradPotentialNormSqPath potentialPath :
       Real -> M -> Real}
     {s0 : Real}
@@ -703,7 +698,7 @@ theorem fFunctionalBaseIntegral_hasDerivAt_at
 
 theorem closedBase_deriv
     [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {scalarCurvaturePath lapPotentialPath potentialPath :
       Real -> M -> Real}
     {s0 : Real}
@@ -804,7 +799,7 @@ theorem FFunctionalHasFirstVariationAt_of_baseIntegral_hasDerivAt
 
 theorem FFunctionalHasFirstVariationAt_of_volumeVariation
     [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {scalarCurvaturePath gradPotentialNormSqPath potentialPath :
       Real -> M -> Real}
     {s0 : Real}

@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -28,8 +28,8 @@ theorem sectionalBoundedBelow_of_metricRm04StandardAt_eq_mul_gram
   intro x v w
   rw [h x v w, pow_two]
   exact mul_le_mul_of_nonneg_right (min_le_left κ 0)
-    (by simpa only [Riemannian.sectionalCurvatureDenominator_def, pow_two] using
-      Riemannian.sectionalCurvatureDenominator_nonneg g x v w)
+    (by simpa only [Riemann.sectionalCurvatureDenominator_def, pow_two] using
+      Riemann.sectionalCurvatureDenominator_nonneg g x v w)
 
 theorem sectionalBoundedBelow_of_hasConstantSectionalCurvature
     [I.Boundaryless] [T2Space M]

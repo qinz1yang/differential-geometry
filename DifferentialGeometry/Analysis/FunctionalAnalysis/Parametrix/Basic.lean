@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Parametrix
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix
 
 variable
     {X Y U V : Type*}
@@ -247,4 +247,4 @@ theorem parametrixError_id (T : X →L[ℝ] Y) (Q : Y →L[ℝ] X) :
   simp only [parametrixError]
   abel
 
-end DifferentialGeometry.Analysis.Parametrix
+end DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix

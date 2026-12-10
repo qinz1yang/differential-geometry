@@ -13,12 +13,9 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -30,9 +27,9 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 
 theorem exists_uniform_ae_hasWeakPartialDeriv_localWeakPartial_norm_le
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -58,7 +55,7 @@ theorem exists_uniform_ae_hasWeakPartialDeriv_localWeakPartial_norm_le
     (hηs : tsupport η ⊆ Ω'') {r : ℝ} (hr : 0 < r)
     (hroom : Metric.cthickening r (closure Ω'') ⊆ Ω')
     (φ : C^∞⟮I_hs, M; ℝ⟯)
-    (hφ : ∀ z ∈ Ω, chartDensity (I := I_hs) q α
+    (hφ : ∀ z ∈ Ω, Integration.Measure.Chart.chartDensity (I := I_hs) q α
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) *
         φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) = 1)
     (hXsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) ((I_hs).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∞
@@ -69,14 +66,14 @@ theorem exists_uniform_ae_hasWeakPartialDeriv_localWeakPartial_norm_le
     (hcoer : ∀ t ∈ Icc (0 : ℝ) T, ∀ y ∈ Ω,
       ∀ ξ : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) → ℝ,
       lam * ∑ i, (ξ i) ^ 2 ≤ ∑ i, ∑ j,
-        DifferentialGeometry.Analysis.Laplacian.MetricExtension.invGramOnEuclid (I := I_hs)
+        DifferentialGeometry.Analysis.Elliptic.invGramOnEuclid (I := I_hs)
           (G.metric t) α i j y * ξ i * ξ j)
     {t₀ t₁ : ℝ} (ht₀ : 0 < t₀) (ht₁ : t₁ < T)
     {Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ₀ : IsOpen Ω₀) (hηone : ∀ z ∈ Ω₀, η z = 1) :
     ∃ C L : ℝ, 0 ≤ C ∧ 0 ≤ L ∧ ∀
       (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
       (u : timeL2 (H1ComplDirichlet q) T), IsWeakEvolutionSolution hG hT hreg X a Bx Bv
         (fun t ht => hX t ⟨ht.1, ht.2.le⟩) htrace f₀ u → ∀ i k : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))),
       ∃ v : Lp ℝ 2 (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)),
@@ -145,9 +142,9 @@ theorem exists_uniform_ae_hasWeakPartialDeriv_localWeakPartial_norm_le
 
 theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial_norm_le
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -163,7 +160,7 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial_n
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω Ω' Ω'' : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -176,7 +173,7 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial_n
     (hηs : tsupport η ⊆ Ω'') {r : ℝ} (hr : 0 < r)
     (hroom : Metric.cthickening r (closure Ω'') ⊆ Ω')
     (φ : C^∞⟮I_hs, M; ℝ⟯)
-    (hφ : ∀ z ∈ Ω, chartDensity (I := I_hs) q α
+    (hφ : ∀ z ∈ Ω, Integration.Measure.Chart.chartDensity (I := I_hs) q α
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) *
         φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) = 1)
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
@@ -189,7 +186,7 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial_n
     (hcoer : ∀ t ∈ Icc (0 : ℝ) T, ∀ y ∈ Ω,
       ∀ ξ : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) → ℝ,
       lam * ∑ i, (ξ i) ^ 2 ≤ ∑ i, ∑ j,
-        DifferentialGeometry.Analysis.Laplacian.MetricExtension.invGramOnEuclid (I := I_hs)
+        DifferentialGeometry.Analysis.Elliptic.invGramOnEuclid (I := I_hs)
           (G.metric t) α i j y * ξ i * ξ j)
     {t₀ t₁ : ℝ} (ht₀ : 0 < t₀) (ht₁ : t₁ < T)
     {Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
@@ -208,9 +205,9 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial_n
 
 theorem exists_uniform_local_weak_second_derivative_norm_bound_of_cutoff
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -236,7 +233,7 @@ theorem exists_uniform_local_weak_second_derivative_norm_bound_of_cutoff
     (hηs : tsupport η ⊆ Ω'') {r : ℝ} (hr : 0 < r)
     (hroom : Metric.cthickening r (closure Ω'') ⊆ Ω')
     (φ : C^∞⟮I_hs, M; ℝ⟯)
-    (hφ : ∀ z ∈ Ω, chartDensity (I := I_hs) q α
+    (hφ : ∀ z ∈ Ω, Integration.Measure.Chart.chartDensity (I := I_hs) q α
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) *
         φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) = 1)
     (hXsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) ((I_hs).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∞
@@ -247,14 +244,14 @@ theorem exists_uniform_local_weak_second_derivative_norm_bound_of_cutoff
     (hcoer : ∀ t ∈ Icc (0 : ℝ) T, ∀ y ∈ Ω,
       ∀ ξ : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) → ℝ,
       lam * ∑ i, (ξ i) ^ 2 ≤ ∑ i, ∑ j,
-        DifferentialGeometry.Analysis.Laplacian.MetricExtension.invGramOnEuclid (I := I_hs)
+        DifferentialGeometry.Analysis.Elliptic.invGramOnEuclid (I := I_hs)
           (G.metric t) α i j y * ξ i * ξ j)
     {t₀ t₁ : ℝ} (ht₀ : 0 < t₀) (ht₁ : t₁ < T)
     {Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ₀ : IsOpen Ω₀) (hηone : ∀ z ∈ Ω₀, η z = 1) :
     ∃ C L : ℝ, 0 ≤ C ∧ 0 ≤ L ∧ ∀
       (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
       (u : timeL2 (H1ComplDirichlet q) T), IsWeakEvolutionSolution hG hT hreg X a Bx Bv
         (fun t ht => hX t ⟨ht.1, ht.2.le⟩) htrace f₀ u → ∀ i k : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))),
       ∀ H : Lp ℝ 2 (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)),
@@ -277,9 +274,9 @@ theorem exists_uniform_local_weak_second_derivative_norm_bound_of_cutoff
 
 theorem IsWeakEvolutionSolution.exists_local_weak_second_derivative_norm_bound_of_cutoff
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -295,7 +292,7 @@ theorem IsWeakEvolutionSolution.exists_local_weak_second_derivative_norm_bound_o
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω Ω' Ω'' : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -308,7 +305,7 @@ theorem IsWeakEvolutionSolution.exists_local_weak_second_derivative_norm_bound_o
     (hηs : tsupport η ⊆ Ω'') {r : ℝ} (hr : 0 < r)
     (hroom : Metric.cthickening r (closure Ω'') ⊆ Ω')
     (φ : C^∞⟮I_hs, M; ℝ⟯)
-    (hφ : ∀ z ∈ Ω, chartDensity (I := I_hs) q α
+    (hφ : ∀ z ∈ Ω, Integration.Measure.Chart.chartDensity (I := I_hs) q α
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) *
         φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) = 1)
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
@@ -321,7 +318,7 @@ theorem IsWeakEvolutionSolution.exists_local_weak_second_derivative_norm_bound_o
     (hcoer : ∀ t ∈ Icc (0 : ℝ) T, ∀ y ∈ Ω,
       ∀ ξ : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) → ℝ,
       lam * ∑ i, (ξ i) ^ 2 ≤ ∑ i, ∑ j,
-        DifferentialGeometry.Analysis.Laplacian.MetricExtension.invGramOnEuclid (I := I_hs)
+        DifferentialGeometry.Analysis.Elliptic.invGramOnEuclid (I := I_hs)
           (G.metric t) α i j y * ξ i * ξ j)
     {t₀ t₁ : ℝ} (ht₀ : 0 < t₀) (ht₁ : t₁ < T)
     {Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}

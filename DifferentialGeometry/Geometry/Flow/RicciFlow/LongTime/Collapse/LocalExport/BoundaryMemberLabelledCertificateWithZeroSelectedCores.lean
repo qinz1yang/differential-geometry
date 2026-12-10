@@ -13,55 +13,55 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
-  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {δn : ℝ} {n : ℕ} {B : Collapse.NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-attribute [local instance] BoundaryStandingSequence.conn
+attribute [local instance] Collapse.BoundaryStandingSequence.conn
 
 theorem member_separated_to_labelled_certificate_of_decomposition {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice K hK A hA egOf)
-    (Sq : BoundaryStandingSequence K A
+    (Sq : Collapse.BoundaryStandingSequence K A
       (bdryThresholdsAugmented K hK A hA EW.θ EW.splittingMargin).δStar)
-    {V : ℝ} (R : BoundaryRegisterOverChainScale EW.early V) {m : ℕ}
-    (hm : BoundaryMemberOutputWithChainScale Sq m R)
+    {V : ℝ} (R : Collapse.BoundaryRegisterOverChainScale EW.early V) {m : ℕ}
+    (hm : Collapse.BoundaryMemberOutputWithChainScale Sq m R)
     {oM : ManifoldOrientation 𝓘(ℝ, E3) ((Sq.W m).pieceInterior ⊤) 3}
-    (Sup : BoundarySupply K A EW.early.β R.βd R.εN EW.early.Λ EW.early.w EW.early.Δ EW.early.σs
+    (Sup : Collapse.BoundarySupply K A EW.early.β R.βd R.εN EW.early.Λ EW.early.w EW.early.Δ EW.early.σs
       EW.early.σc EW.early.μ EW.early.b EW.early.s EW.early.b' EW.early.s' EW.early.ε
       EW.early.γc EW.early.βc R.Lmax EW.early.τ EW.early.γ R.δlocal EW.early.εr EW.early.e
       EW.early.T V EW.early.vs EW.early.ζ EW.early.Λz EW.θ (Sq.W m) (Sq.g m)
-      (boundaryCounterexampleRatio Sq.δ₀ (m + 1)) (m + 1) (Sq.B m) oM)
+      (Collapse.boundaryCounterexampleRatio Sq.δ₀ (m + 1)) (m + 1) (Sq.B m) oM)
     {Γ Sg eg Ξ c cw : Fin 3 → ℝ} {Kj : ℕ} {bcut bder κ cadj : ℝ}
-    (rr : RegisterRowReady R.toBoundaryRegisterOver (c 2))
-    {DP : BoundaryAugmentedPlaneModel Sup (actualSlots Sup) Γ Sg eg}
-    (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
-    (dec : BoundaryDecompositionSourceBufferedFive C.toChain)
-    (geom : BoundaryGeometricExportsWithCircleCorners C.toChain dec)
-    (hlift : ∀ zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec,
-      ∃ X : BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc) :
+    (rr : Collapse.RegisterRowReady R.toBoundaryRegisterOver (c 2))
+    {DP : Collapse.BoundaryAugmentedPlaneModel Sup (Collapse.actualSlots Sup) Γ Sg eg}
+    (C : Collapse.BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+    (dec : Collapse.BoundaryDecompositionSourceBufferedFive C.toChain)
+    (geom : Collapse.BoundaryGeometricExportsWithCircleCorners C.toChain dec)
+    (hlift : ∀ zc : Collapse.BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec,
+      ∃ X : Collapse.BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc) :
     letI := Sq.conn m
-    ∃ Et : BoundaryTori (Sq.W m) (Sq.B m).count,
+    ∃ Et : Geometrization.GraphPresentation.BoundaryTori (Sq.W m) (Sq.B m).count,
       Nonempty {D : DecompositionCertificate (Sq.W m) Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = (Sq.B m).component i :=
-  labelledCertificate_of_cuspComponents Sup.collar Sup.cuspEq
+  Collapse.labelledCertificate_of_cuspComponents Sup.collar Sup.cuspEq
     (C.boundary_graphPresentation_of_decomposition_with_zeroSelectedCores dec geom R.rd_pos
       R.toBoundaryRegisterOver.rd_lt_ten_thousandth rr.rd_mul
       (memberPremise hm) EW.θ_lt hlift)
@@ -69,33 +69,33 @@ theorem member_separated_to_labelled_certificate_of_decomposition {K : ℕ} {hK 
 theorem member_output_to_labelled_certificate_of_product_or_decomposition {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice K hK A hA egOf)
-    (Sq : BoundaryStandingSequence K A
+    (Sq : Collapse.BoundaryStandingSequence K A
       (bdryThresholdsAugmented K hK A hA EW.θ EW.splittingMargin).δStar)
-    {V : ℝ} (R : BoundaryRegisterOverChainScale EW.early V) {m : ℕ}
-    (hm : BoundaryMemberOutputWithChainScale Sq m R)
+    {V : ℝ} (R : Collapse.BoundaryRegisterOverChainScale EW.early V) {m : ℕ}
+    (hm : Collapse.BoundaryMemberOutputWithChainScale Sq m R)
     {oM : ManifoldOrientation 𝓘(ℝ, E3) ((Sq.W m).pieceInterior ⊤) 3}
-    (Sup : BoundarySupply K A EW.early.β R.βd R.εN EW.early.Λ EW.early.w EW.early.Δ EW.early.σs
+    (Sup : Collapse.BoundarySupply K A EW.early.β R.βd R.εN EW.early.Λ EW.early.w EW.early.Δ EW.early.σs
       EW.early.σc EW.early.μ EW.early.b EW.early.s EW.early.b' EW.early.s' EW.early.ε
       EW.early.γc EW.early.βc R.Lmax EW.early.τ EW.early.γ R.δlocal EW.early.εr EW.early.e
       EW.early.T V EW.early.vs EW.early.ζ EW.early.Λz EW.θ (Sq.W m) (Sq.g m)
-      (boundaryCounterexampleRatio Sq.δ₀ (m + 1)) (m + 1) (Sq.B m) oM)
+      (Collapse.boundaryCounterexampleRatio Sq.δ₀ (m + 1)) (m + 1) (Sq.B m) oM)
     {Γ Sg eg Ξ c cw : Fin 3 → ℝ} {Kj : ℕ} {bcut bder κ cadj : ℝ}
-    (rr : RegisterRowReady R.toBoundaryRegisterOver (c 2))
-    (hlift : ∀ (DP : BoundaryAugmentedPlaneModel Sup (actualSlots Sup) Γ Sg eg)
-      (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
-      (dec : BoundaryDecompositionSourceBufferedFive C.toChain) (zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec),
-      ∃ X : BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc)
+    (rr : Collapse.RegisterRowReady R.toBoundaryRegisterOver (c 2))
+    (hlift : ∀ (DP : Collapse.BoundaryAugmentedPlaneModel Sup (Collapse.actualSlots Sup) Γ Sg eg)
+      (C : Collapse.BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+      (dec : Collapse.BoundaryDecompositionSourceBufferedFive C.toChain) (zc : Collapse.BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec),
+      ∃ X : Collapse.BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc)
     (O : Sup.LabelledWholeProduct ∨
-      ∃ (DP : BoundaryAugmentedPlaneModel Sup (actualSlots Sup) Γ Sg eg)
-        (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
-        (dec : BoundaryDecompositionSourceBufferedFive C.toChain),
-        BoundaryGeometricExportsWithCircleCorners C.toChain dec) :
+      ∃ (DP : Collapse.BoundaryAugmentedPlaneModel Sup (Collapse.actualSlots Sup) Γ Sg eg)
+        (C : Collapse.BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+        (dec : Collapse.BoundaryDecompositionSourceBufferedFive C.toChain),
+        Collapse.BoundaryGeometricExportsWithCircleCorners C.toChain dec) :
     letI := Sq.conn m
-    ∃ Et : BoundaryTori (Sq.W m) (Sq.B m).count,
+    ∃ Et : Geometrization.GraphPresentation.BoundaryTori (Sq.W m) (Sq.B m).count,
       Nonempty {D : DecompositionCertificate (Sq.W m) Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = (Sq.B m).component i := by
   rcases O with h | ⟨DP, C, dec, geom⟩
-  · exact labelledCertificate_of_product Sup h
+  · exact Collapse.labelledCertificate_of_product Sup h
   · exact member_separated_to_labelled_certificate_of_decomposition EW Sq R hm Sup rr C dec geom (hlift DP C dec)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

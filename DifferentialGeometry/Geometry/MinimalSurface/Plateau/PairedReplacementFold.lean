@@ -54,8 +54,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -95,7 +94,7 @@ private theorem exists_paired_cayley_buffer
         e₁ (Complex.diskBoundaryChart p hp z) ∈ Metric.ball (0 : ℂ) 1 ∧
         e₂ (Complex.diskBoundaryChart p hp z) ∈ Metric.ball (0 : ℂ) 1 := by
   let c := Complex.diskBoundaryChart p hp
-  let c₁ := DifferentialGeometry.PartialDiffeomorph.ofLE c (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
+  let c₁ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE c (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
   let κ₁ := c₁.trans e₁
   let κ₂ := c₁.trans e₂
   have hpD : p ∈ Metric.closedBall (0 : ℂ) 1 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hp.le
@@ -294,8 +293,8 @@ theorem exists_regular_nonzero_fold_of_paired_subdisk_replacement
         tangentSpaceCast 𝓘(ℝ, E) ((F ∘ conj) 0) (F 0)
           (inwardConormalWithin g (F ∘ conj) H 0) ≠ 0 := by
   dsimp only
-  let e₁C := DifferentialGeometry.PartialDiffeomorph.ofLE e₁ (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-  let e₂C := DifferentialGeometry.PartialDiffeomorph.ofLE e₂ (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
+  let e₁C := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE e₁ (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
+  let e₂C := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE e₂ (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
   obtain ⟨v, L, R, hR, hvLip, hvtrace, hvW, hvarea, hvle, hbuffer, heq₁, heq₂⟩ :=
     exists_paired_subdisk_replacement_with_cayley_sheets g u hUext e₁C e₂C
       hsrc₁ hsrc₂ hinside₁ hinside₂ hboundary huW p hp
@@ -784,8 +783,8 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks
     ¬ Function.Surjective
       ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) (e₁ p)).coprod
         (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) (e₂ p)))) := by
-  let e₁C := DifferentialGeometry.PartialDiffeomorph.ofLE e₁ (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-  let e₂C := DifferentialGeometry.PartialDiffeomorph.ofLE e₂ (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
+  let e₁C := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE e₁ (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
+  let e₂C := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE e₂ (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
   have hpD : p ∈ Metric.closedBall (0 : ℂ) 1 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hp.le
   exact hu.not_transverse_of_paired_source_disks_smooth_near hUext e₁C e₂C
     hsrc₁ hsrc₂ hinside₁ hinside₂ hboundary hiU hdim huW p hp

@@ -25,14 +25,14 @@ attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIs
 def loopForm : ModelCycleNormalForm.{0} 1 (1 / 16) :=
   modelCycleNormalForm (by norm_num) (by norm_num) (by norm_num)
 
-def loopBall : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
+def loopBall : PieceEmbedding (Geometrization.carrier standardThreeSphereLift.{0}) where
   Piece := ClosedCell 3
   map := loopForm.ball 0
   smooth := loopForm.ball_smooth 0
   mfderiv_bijective := loopForm.ball_mfderiv 0
   injective := loopForm.ball_injective 0
 
-def loopHandle : EdgeHandle (NoCuts.carrier standardThreeSphereLift.{0}) where
+def loopHandle : EdgeHandle (Geometrization.carrier standardThreeSphereLift.{0}) where
   map := loopForm.handle 0
   smooth := loopForm.handle_smooth 0
   mfderiv_bijective := loopForm.handle_mfderiv 0
@@ -231,7 +231,7 @@ private theorem loopHandle_inter : range loopHandle.map ∩ range loopBall.map =
   rw [loopForm.handle_ball_inter 0 0, ite_eq_left rfl,
     ite_eq_left (Subsingleton.elim (0 : Fin 1) (finRotate 1 0)), hends false, hends true]
 
-def standardLoopBallHandleCycle : BallHandleCycle (NoCuts.carrier standardThreeSphereLift.{0}) :=
+def standardLoopBallHandleCycle : BallHandleCycle (Geometrization.carrier standardThreeSphereLift.{0}) :=
   BallHandleCycle.ofLoop loopBall (Diffeomorph.refl (𝓡∂ 3) (ClosedCell 3) ∞) loopHandle
     (by exact loopEnd_boundary false) (by exact loopEnd_boundary true) (by exact loopHandle_inter) loopRim
     (fun b p => by rw [loopRim_source]; simp only [mem_prod, mem_univ, true_and])

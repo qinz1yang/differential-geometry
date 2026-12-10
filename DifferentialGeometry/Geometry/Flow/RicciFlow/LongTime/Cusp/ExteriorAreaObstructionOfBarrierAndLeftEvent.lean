@@ -18,7 +18,7 @@ noncomputable section
 
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
@@ -28,12 +28,12 @@ universe u
 
 section Discharge
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem hcmp_of_window (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∀ (t₀ : ℝ)
       (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
-      (D : RealTimeInterval), MetricFamilySmoothOn D G → D.regular ∈ 𝓝 t₀ →
+      (D : Analysis.TimeInterval.RealTimeInterval), DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G → D.regular ∈ 𝓝 t₀ →
       ∀ (I : Set ℝ), IsOpen I → t₀ ∈ I →
       ∀ (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
         (postStage F.observation t₀).Carrier),
@@ -90,13 +90,13 @@ theorem hrightE_of_window (M : PrescribedCuspMeridianTop cores) :
     rw [← hWι]
     exact ⟨p, hp, rfl⟩
   · intro p w
-    have key : (Diffeomorph.pullbackMetricCross (postMetric F.observation s) ι).inner (Φ s p)
+    have key : (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation s) ι).inner (Φ s p)
         (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w) (mfderiv (𝓡 3) (𝓡 3) (Φ s) p w) ≤
           Real.exp ε * (postMetric F.observation t₀).inner p w w := by
       have h2 := (hcs p w).2
       rw [hGι, hG₀] at h2
       exact h2
-    rw [← Diffeomorph.pullbackMetricCross_trans_inner, Diffeomorph.pullbackMetricCross_inner] at key
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at key
     exact key
 
 end Discharge
@@ -104,17 +104,17 @@ end Discharge
 section Main
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_barrier_and_left_event_transport
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hbarW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
-      ∃ (I : Set ℝ) (D : RealTimeInterval)
+      ∃ (I : Set ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
         (Gw : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
         (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
           (postStage F.observation t₀).Carrier),
-        IsOpen I ∧ t₀ ∈ I ∧ MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
+        IsOpen I ∧ t₀ ∈ I ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
         Gw t₀ = postMetric F.observation t₀ ∧
         (∀ (x : (postStage F.observation t₀).Carrier) (X Y : EuclideanSpace ℝ (Fin 3)),
           HasDerivAt (fun r : ℝ => (Gw r).inner x X Y)
@@ -125,7 +125,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_barrier_and_left_event_transp
         (∀ t ∈ I, ∀ ht : M.exterior.start ≤ t,
           ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
             (postStage F.observation t).Carrier,
-            Gw t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+            Gw t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
             (∀ θ, ι (Φ t (M.transported t₀ ht₀ θ)) = M.transported t ht θ) ∧
             MapsTo (fun p => ι (Φ t p)) (M.exterior.region t₀) (M.exterior.region t)) ∧
         ∀ (a : ℝ) (ha : 0 < a) (ρ : (postStage F.observation t₀).Carrier → ℝ)
@@ -195,17 +195,17 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_barrier_and_left_event_transp
     (hrightE_of_window (P := P) (g := g) (F := F) (K := K + 4) (cores := L.cores)) hleftE
 
 theorem hasExteriorAreaObstructionAfter_of_barrier_and_left_event_transport
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hbarW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
       ∀ (t₀ : ℝ) (ht₀ : M.exterior.start ≤ t₀), T₁ ≤ t₀ → t₀ ∉ F.observation.eventTimes →
-      ∃ (I : Set ℝ) (D : RealTimeInterval)
+      ∃ (I : Set ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
         (Gw : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
         (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
           (postStage F.observation t₀).Carrier),
-        IsOpen I ∧ t₀ ∈ I ∧ MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
+        IsOpen I ∧ t₀ ∈ I ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D Gw ∧ D.regular ∈ 𝓝 t₀ ∧
         Gw t₀ = postMetric F.observation t₀ ∧
         (∀ (x : (postStage F.observation t₀).Carrier) (X Y : EuclideanSpace ℝ (Fin 3)),
           HasDerivAt (fun r : ℝ => (Gw r).inner x X Y)
@@ -216,7 +216,7 @@ theorem hasExteriorAreaObstructionAfter_of_barrier_and_left_event_transport
         (∀ t ∈ I, ∀ ht : M.exterior.start ≤ t,
           ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
             (postStage F.observation t).Carrier,
-            Gw t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+            Gw t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
             (∀ θ, ι (Φ t (M.transported t₀ ht₀ θ)) = M.transported t ht θ) ∧
             MapsTo (fun p => ι (Φ t p)) (M.exterior.region t₀) (M.exterior.region t)) ∧
         ∀ (a : ℝ) (ha : 0 < a) (ρ : (postStage F.observation t₀).Carrier → ℝ)

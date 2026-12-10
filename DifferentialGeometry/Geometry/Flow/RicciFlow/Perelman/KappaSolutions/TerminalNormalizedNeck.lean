@@ -46,11 +46,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace SpatialNeckWitness
 
-def ofScaleMetric {h : SmoothRiemannianMetric I M}
-    {yStar : SpatialNeckSphere} {p : M} {epsilon : ℝ}
+def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness.ofScaleMetric {h : SmoothRiemannianMetric I M}
+    {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere} {p : M} {epsilon : ℝ}
     (c : ℝ) (hc : 0 < c)
-    (W : SpatialNeckWitness (scaleMetric c hc h) yStar p epsilon) :
-    SpatialNeckWitness h yStar p epsilon := by
+    (W : DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness (scaleMetric c hc h) yStar p epsilon) :
+    DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness h yStar p epsilon := by
   have hR : 0 < metricScalarAt (I := I) h p := by
     have hpos := W.scalar_pos
     rw [metricScalarAt_scaleMetric] at hpos
@@ -70,14 +70,14 @@ def ofScaleMetric {h : SmoothRiemannianMetric I M}
     normalized_inner := ?_
     closeness := W.closeness }
   intro x V Z
-  rw [W.normalized_inner, spatialNeckScale_inv_sq _ _ W.scalar_pos,
-    spatialNeckScale_inv_sq _ _ hR, scaleMetric_inner, metricScalarAt_scaleMetric]
+  rw [W.normalized_inner, DifferentialGeometry.Geometry.Neck.spatialNeckScale_inv_sq _ _ W.scalar_pos,
+    DifferentialGeometry.Geometry.Neck.spatialNeckScale_inv_sq _ _ hR, scaleMetric_inner, metricScalarAt_scaleMetric]
   field_simp [hc.ne']
 
-theorem ofScaleMetric_embedding {h : SmoothRiemannianMetric I M}
-    {yStar : SpatialNeckSphere} {p : M} {epsilon : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness.ofScaleMetric_embedding {h : SmoothRiemannianMetric I M}
+    {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere} {p : M} {epsilon : ℝ}
     (c : ℝ) (hc : 0 < c)
-    (W : SpatialNeckWitness (scaleMetric c hc h) yStar p epsilon) :
+    (W : DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness (scaleMetric c hc h) yStar p epsilon) :
     (W.ofScaleMetric c hc).embedding = W.embedding := rfl
 
 end SpatialNeckWitness
@@ -100,8 +100,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -112,7 +112,7 @@ local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 
 private theorem ancientCylinderModels_antipodal (x : SphereTwo) :
-    sphereDiffeo (n := 2) (LinearIsometryEquiv.neg ℝ : SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient)
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg ℝ : SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient)
         x = -x := by
   apply Subtype.ext
   rfl
@@ -122,7 +122,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance ancientCylinderModelsTopology : TopologicalSpace F.M := F.topology
 local instance ancientCylinderModelsCharted : ChartedSpace H F.M := F.charted
@@ -181,10 +181,10 @@ private theorem ancientKappa_null_plane_cylinder_topological_models {kappa : ℝ
             (mfderiv CylinderI I pi (x, s) (w, b)) =
           (2 * (T - t)) * (sphereMetric).inner x v w + a * b) ∧
       ((∃ d : Cylinder ≃ₘ⟮CylinderI, I⟯ F.M, ∀ p : Cylinder, d p = pi p) ∨
-        (∃ d : (SphereAntipodalQuotient × ℝ) ≃ₜ F.M,
-          ∀ p : Cylinder, d (SphereAntipodalQuotient.productProjection p) = pi p) ∨
-        ∃ d : CylinderDiagonalQuotient ≃ₜ F.M,
-          ∀ p : Cylinder, d (CylinderDiagonalQuotient.proj p) = pi p) := by
+        (∃ d : (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient × ℝ) ≃ₜ F.M,
+          ∀ p : Cylinder, d (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.productProjection p) = pi p) ∨
+        ∃ d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient ≃ₜ F.M,
+          ∀ p : Cylinder, d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.proj p) = pi p) := by
   obtain ⟨T, hT, Psi, hproduct, hsurjective, hcases⟩ :=
     ancientKappa_null_plane_fixed_cylinder_deck_fibres F hF hdim
       t₀ ht₀ x₀ v₀ w₀ hplane hnull
@@ -201,7 +201,7 @@ private theorem ancientKappa_null_plane_cylinder_topological_models {kappa : ℝ
         UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
           q = p ∨ q = (-p.1, p.2) := by
       simpa only [ancientCylinderModels_antipodal] using hsphere
-    obtain ⟨d, hd⟩ := SphereAntipodalQuotient.exists_product_homeomorph
+    obtain ⟨d, hd⟩ := DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.exists_product_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi p))
       hlocal.contMDiff.continuous hlocal.isOpenMap hsurjective hfibres
     exact ⟨T, hT, _, hlocal, hsurjective,
@@ -214,7 +214,7 @@ private theorem ancientKappa_null_plane_cylinder_topological_models {kappa : ℝ
           q = p ∨ q = (-p.1, -p.2) := by
       simpa only [ancientCylinderModels_antipodal] using
         Metric.Cylinder.cylinderDeck_recenter_fibres Psi c hdiagonal
-    obtain ⟨d, hd⟩ := CylinderDiagonalQuotient.exists_homeomorph
+    obtain ⟨d, hd⟩ := DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.exists_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi' p))
       hlocal'.contMDiff.continuous hlocal'.isOpenMap hsurjective' hfibres
     have hproduct' := Metric.Cylinder.cylinderLineTranslation_trans_pullback
@@ -241,7 +241,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -256,7 +256,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance ancientCylinderSmoothTopology : TopologicalSpace F.M := F.topology
 local instance ancientCylinderSmoothCharted : ChartedSpace H F.M := F.charted
@@ -280,10 +280,10 @@ private theorem ancientKappa_null_plane_cylinder_smooth_models {kappa : ℝ}
             (mfderiv CylinderI I pi (x, s) (w, b)) =
           (2 * (T - t)) * (sphereMetric).inner x v w + a * b) ∧
       ((∃ d : Cylinder ≃ₘ⟮CylinderI, I⟯ F.M, ∀ p : Cylinder, d p = pi p) ∨
-        (∃ d : (SphereAntipodalQuotient × ℝ) ≃ₘ⟮CylinderI, I⟯ F.M,
-          ∀ p : Cylinder, d (SphereAntipodalQuotient.productProjection p) = pi p) ∨
-        ∃ d : CylinderDiagonalQuotient ≃ₘ⟮CylinderI, I⟯ F.M,
-          ∀ p : Cylinder, d (CylinderDiagonalQuotient.proj p) = pi p) := by
+        (∃ d : (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient × ℝ) ≃ₘ⟮CylinderI, I⟯ F.M,
+          ∀ p : Cylinder, d (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.productProjection p) = pi p) ∨
+        ∃ d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient ≃ₘ⟮CylinderI, I⟯ F.M,
+          ∀ p : Cylinder, d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.proj p) = pi p) := by
   obtain ⟨T, hT, pi, hlocal, hsurj, hmetric, hcases⟩ :=
     ancientKappa_null_plane_cylinder_topological_models F hF hdim
       t₀ ht₀ x₀ v₀ w₀ hplane hnull
@@ -291,19 +291,19 @@ private theorem ancientKappa_null_plane_cylinder_smooth_models {kappa : ℝ}
   rcases hcases with htrivial | ⟨d, hd⟩ | ⟨d, hd⟩
   · exact Or.inl htrivial
   · have hq : IsLocalDiffeomorph CylinderI CylinderI ∞
-        SphereAntipodalQuotient.productProjection :=
-      Topology.Manifold.isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
-        SphereAntipodalQuotient.isLocalDiffeomorph_proj
+        DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.productProjection :=
+      Topology.Manifold.isLocalDiffeomorph_prod_real DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj
+        DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.isLocalDiffeomorph_proj
     obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
-      SphereAntipodalQuotient.productProjection hq
-      SphereAntipodalQuotient.surjective_productProjection pi hlocal d hd
+      DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.productProjection hq
+      DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.surjective_productProjection pi hlocal d hd
     refine Or.inr (Or.inl ⟨D, ?_⟩)
     intro p
     rw [hD]
     exact hd p
   · obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
-      CylinderDiagonalQuotient.proj CylinderDiagonalQuotient.isLocalDiffeomorph_proj
-      CylinderDiagonalQuotient.surjective_proj pi hlocal d hd
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.proj DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.isLocalDiffeomorph_proj
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.surjective_proj pi hlocal d hd
     refine Or.inr (Or.inr ⟨D, ?_⟩)
     intro p
     rw [hD]
@@ -328,7 +328,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -343,8 +343,8 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
-  (G : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  (G : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance terminalCylinderSourceTopology : TopologicalSpace F.M := F.topology
 local instance terminalCylinderSourceCharted : ChartedSpace H F.M := F.charted
@@ -364,11 +364,11 @@ theorem exists_cylinder_of_terminalCurvatureNormalizedFlowSeq_limit
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
       (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
-    (Phi : PointedRiemannianConvergenceMaps (I := I)
+    (Phi : Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)) (G.atTime 0) psi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k =
-      CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k)
+      Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k)
     (hEuclidean : Nonempty (F.M ≃ₘ⟮I, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3))) :
     ∃ T : ℝ, 0 < T ∧ ∃ d : Cylinder ≃ₘ⟮CylinderI, I⟯ G.M,
       ∀ t : ℝ, t ≤ 0 → ∀ (y : SphereTwo) (s : ℝ)
@@ -393,7 +393,7 @@ theorem exists_cylinder_of_terminalCurvatureNormalizedFlowSeq_limit
     ancientKappa_null_plane_cylinder_smooth_models G hG hdim 0 le_rfl G.basepoint v w
       hplane hnull'
   obtain ⟨eSource⟩ := hEuclidean
-  have hexclude := pointedLimit_not_nontrivialCylinderQuotient_diffeomorph
+  have hexclude := Compactness.CheegerGromov.Pointed.pointedLimit_not_nontrivialCylinderQuotient_diffeomorph
     Phi (fun _ => eSource)
   rcases hcases with ⟨d, hd⟩ | ⟨d, _⟩ | ⟨d, _⟩
   · refine ⟨T, hT, d, ?_⟩
@@ -420,7 +420,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -429,8 +429,8 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
-  (G : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  (G : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance terminalNeckSourceTopology : TopologicalSpace F.M := F.topology
 local instance terminalNeckSourceCharted : ChartedSpace H F.M := F.charted
@@ -453,22 +453,22 @@ theorem terminalCurvatureNormalizedFlowSeq_limit_eventually_spatialNeckWitness
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
       (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
-    (Phi : PointedRiemannianConvergenceMaps (I := I)
+    (Phi : Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)) (G.atTime 0) psi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k =
-      CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k)
+      Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k)
     (hEuclidean : Nonempty (F.M ≃ₘ⟮I, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3))) :
-    ∃ (yStar : SpatialNeckSphere)
-      (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ G.M),
+    ∃ (yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere)
+      (e : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, I⟯ G.M),
       e (yStar, 0) = G.basepoint ∧
-      Diffeomorph.pullbackMetricCross (G.S.metric 0) e = Metric.Cylinder.doubleSphereCylinderMetric ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (G.S.metric 0) e = Metric.Cylinder.doubleSphereCylinderMetric ∧
       ∀ epsilon : ℝ, 0 < epsilon → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
-        ∃ W : SpatialNeckWitness (F.S.metric 0) yStar (x (psi k)) epsilon,
-          ∀ z : spatialNeckBuffer epsilon,
+        ∃ W : Neck.SpatialNeck.SpatialNeckWitness (F.S.metric 0) yStar (x (psi k)) epsilon,
+          ∀ z : Neck.SpatialNeck.spatialNeckBuffer epsilon,
             W.embedding z = Phi.map k
               (e (Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
-                (z : SpatialNeckCylinder))) := by
+                (z : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder))) := by
   obtain ⟨T, hT, d, hproduct⟩ :=
     exists_cylinder_of_terminalCurvatureNormalizedFlowSeq_limit
       F G hK hG hdim p x hQ hescape hscaled hpsi Phi C hcanonical hEuclidean
@@ -487,13 +487,13 @@ theorem terminalCurvatureNormalizedFlowSeq_limit_eventually_spatialNeckWitness
     yStar e hmarked hmetric epsilon hepsilon
   refine ⟨k0, fun k hk => ?_⟩
   have hscaledWitness :
-      ∃ W : SpatialNeckWitness
+      ∃ W : Neck.SpatialNeck.SpatialNeckWitness
           (scaleMetric (F.S.scalar 0 (x (psi k))) (hQ (psi k)) (F.S.metric 0))
           yStar (x (psi k)) epsilon,
-        ∀ z : spatialNeckBuffer epsilon,
+        ∀ z : Neck.SpatialNeck.spatialNeckBuffer epsilon,
           W.embedding z = Phi.map k
             (e (Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
-              (z : SpatialNeckCylinder))) := by
+              (z : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder))) := by
     rw [← terminalCurvatureNormalizedFlowSeq_metric F hK x hQ (psi k)]
     exact hk0 k hk
   obtain ⟨W, hW⟩ := hscaledWitness

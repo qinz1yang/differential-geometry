@@ -995,7 +995,7 @@ theorem variable_coefficient_schauder_estimate_of_interpolated_hessian_control_o
     ne_of_lt (hraw'.trans_lt (ENNReal.add_lt_top.mpr
       ⟨ENNReal.coe_lt_top,
         ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.coe_lt_top⟩))
-  have habsorb := ennreal_le_coe_div_one_sub_of_le_add_mul
+  have habsorb := Estimates.ennreal_le_coe_div_one_sub_of_le_add_mul
     hfinite (show delta < 1 by simpa only [delta, Kosc, Bosc] using hsmall)
     hself
   simpa only [C, delta, Kbase, Bbase, Kosc, Bosc] using habsorb
@@ -1251,7 +1251,7 @@ theorem variable_coefficient_schauder_estimate_of_small_oscillation_on
     ne_of_lt (hraw'.trans_lt (ENNReal.add_lt_top.mpr
       ⟨ENNReal.coe_lt_top,
         ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.coe_lt_top⟩))
-  have habsorb := ennreal_le_coe_div_one_sub_of_le_add_mul
+  have habsorb := Estimates.ennreal_le_coe_div_one_sub_of_le_add_mul
     hfinite (show epsilon < 1 by simpa only [epsilon, Kosc, Bosc] using hsmall)
     hself
   simpa only [C, epsilon, Kosc, Bosc] using habsorb

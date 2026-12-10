@@ -15,7 +15,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Integral
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
 theorem contMDiffOn_radialIntegral_joint
     {EP E F : Type*}
@@ -30,7 +30,7 @@ theorem contMDiffOn_radialIntegral_joint
     (hf : ContMDiffOn (IP.prod 𝓘(ℝ, E)) 𝓘(ℝ, F) n
       (Function.uncurry f) (S ×ˢ U)) :
     ContMDiffOn (IP.prod 𝓘(ℝ, E)) 𝓘(ℝ, F) n
-      (fun p : P × E => radialIntegral k (f p.1) p.2) (S ×ˢ U) := by
+      (fun p : P × E => Integration.radialIntegral k (f p.1) p.2) (S ×ˢ U) := by
   intro z hz
   let V : Set EP := (extChartAt IP z.1).target ∩ (extChartAt IP z.1).symm ⁻¹' S
   have hV : IsOpen V := (continuousOn_extChartAt_symm z.1).isOpen_inter_preimage
@@ -48,7 +48,7 @@ theorem contMDiffOn_radialIntegral_joint
       (Function.uncurry (fun p x => f ((extChartAt IP z.1).symm p) x)) (V ×ˢ U) := by
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
     exact hcoord
-  have hint := DifferentialGeometry.Integral.contDiffOn_radialIntegral_joint n k hV hU hstar
+  have hint := DifferentialGeometry.Analysis.Integration.contDiffOn_radialIntegral_joint n k hV hU hstar
     (f := fun p x => f ((extChartAt IP z.1).symm p) x) hcoord'.contDiffOn
   let W := (S ∩ (extChartAt IP z.1).source) ×ˢ U
   have hW : IsOpen W := (hS.inter (isOpen_extChartAt_source z.1)).prod hU
@@ -66,13 +66,13 @@ theorem contMDiffOn_radialIntegral_joint
     exact hw.1.1
   have hresult := hint.contMDiffOn.comp harg hmaps
   have hfinal : ContMDiffOn (IP.prod 𝓘(ℝ, E)) 𝓘(ℝ, F) n
-      (fun w : P × E => radialIntegral k (f w.1) w.2) W := by
+      (fun w : P × E => Integration.radialIntegral k (f w.1) w.2) W := by
     apply hresult.congr
     intro w hw
     simp only [Function.comp_apply, (extChartAt IP z.1).left_inv hw.1.2]
   exact (hfinal.contMDiffAt (hW.mem_nhds hzW)).contMDiffWithinAt
 
-end DifferentialGeometry.Integral
+end DifferentialGeometry.Analysis.Heat.Parametrix
 end
 end
 
@@ -81,10 +81,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
 open Geometry.Connection Geometry.Operator
-open DifferentialGeometry.Integral
+open DifferentialGeometry.Analysis.Integration
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -182,11 +182,11 @@ theorem heatParametrixCoefficientInCoordinates_congrOn
       s ^ k • (Real.sqrt (J₂ (s • Ψ₁ q)) * _)
     rw [hJeq hx, hΔ (hΦV hx), hΦeq hx]
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
-open DifferentialGeometry.Integral
+open DifferentialGeometry.Analysis.Integration
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -307,4 +307,4 @@ theorem contMDiffOn_heatParametrixCoefficientInCoordinates_prod
         (IP := IP) (I := I) (f := a) g hD ha
     exact contMDiffOn_coefficient_succ_engine g hS hU hstar hΦ hΨ hJ hJpos hΦD hΨU k hDelta
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix

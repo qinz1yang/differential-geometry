@@ -10,7 +10,6 @@ section
 
 noncomputable section
 open Set
-open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 

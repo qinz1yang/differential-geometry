@@ -177,7 +177,7 @@ import all Mathlib.Topology.Order.OrderClosed
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -261,7 +261,7 @@ def boxLinear : E3 ≃L[ℝ] ℂ × E1 :=
       finrank_euclideanSpace_fin])
 
 def circleChart : PartialDiffeomorph (𝓡 1) 𝓘(ℝ, E1) Circle E1 ∞ :=
-  DifferentialGeometry.PartialDiffeomorph.extChartAt (𝓡 1) ∞ (1 : Circle)
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt (𝓡 1) ∞ (1 : Circle)
 
 theorem circleChart_one_mem : (1 : Circle) ∈ circleChart.source :=
   mem_extChartAt_source (I := 𝓡 1) (1 : Circle)

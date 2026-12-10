@@ -13,8 +13,6 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry
 
@@ -24,11 +22,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {t : ℝ} {U : ℂ → M} {z : ℂ}
 
-open DifferentialGeometry.RicciFlow (SolutionFamily IsSolutionOn metricDerivAt) in
+open DifferentialGeometry.Geometry.Metric.SolutionBasic (SolutionFamily) in
+open DifferentialGeometry.RicciFlow (IsSolutionOn metricDerivAt) in
 theorem diskMapMetricVariationDensity_eq_neg_ricciTrace_of_isSolutionOn
-    {D : RealTimeInterval} (S : SolutionFamily (I := 𝓘(ℝ, E)) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionFamily (I := 𝓘(ℝ, E)) (M := M))
     (hS : IsSolutionOn (I := 𝓘(ℝ, E)) S D)
-    (t : RealTimeInterval.RegularTime D) (U : ℂ → M) (z : ℂ) :
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (U : ℂ → M) (z : ℂ) :
     diskMapMetricVariationDensity S.metric (t : ℝ) U z =
       -((S.ricciAt (t : ℝ) (U z)) (vec2 (diskMapPartial U z 1) (diskMapPartial U z 1)) +
         (S.ricciAt (t : ℝ) (U z))

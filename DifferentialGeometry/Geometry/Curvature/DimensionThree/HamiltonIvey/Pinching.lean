@@ -10,7 +10,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
+open Set DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree

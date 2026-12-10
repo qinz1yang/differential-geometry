@@ -12,17 +12,15 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Coordinates
 
 set_option autoImplicit false
 
 noncomputable section
 open Bundle Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff InnerProductSpace Topology
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev ConformalChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ConformalChart.S2 := Metric.sphere (0 : ConformalChart.E3) 1

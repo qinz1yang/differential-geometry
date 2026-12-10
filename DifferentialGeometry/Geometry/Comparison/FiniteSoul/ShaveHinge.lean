@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -23,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -68,13 +68,13 @@ theorem dist_sq_le_hinge_finite [NeZero (Module.finrank ℝ E)]
       a ^ 2 + b ^ 2 - 2 * a * b * g.inner o u v := by
   have : ProperSpace M := Manifold.properSpace_of_isRiemannianManifold I
   have : SigmaCompactSpace M := inferInstance
-  have h := DifferentialGeometry.Geometry.FiniteComparison.comparisonAngle_le_arccos_inner_finite g
+  have h := DifferentialGeometry.Geometry.Comparison.FiniteMetric.comparisonAngle_le_arccos_inner_finite g
     (one_le_two.trans hr) hnorm o u v ha hb hu hv hminA hminB hsec
   set A := g.expMap (⟨o, a • u⟩ : TangentBundle I M) with hA
   set B := g.expMap (⟨o, b • v⟩ : TangentBundle I M) with hB
   set D := dist A B with hD
   set c := g.inner o u v with hc
-  have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g o u v
+  have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g o u v
   rw [hu, hv, Real.sqrt_one, mul_one] at hcs
   obtain ⟨hlo, hhi⟩ := abs_le.mp hcs
   have hupper : D ≤ a + b := by
@@ -197,6 +197,6 @@ theorem inner_eq_zero_of_isLocalMin_dist [NeZero (Module.finrank ℝ E)]
   rw [shaveInner_smul_right] at h2
   linarith
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

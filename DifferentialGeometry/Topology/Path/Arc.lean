@@ -8,7 +8,7 @@ public import Mathlib.Topology.UnitInterval
 
 open Set Topology unitInterval
 
-namespace DifferentialGeometry.Topology.Arc
+namespace DifferentialGeometry.Topology.Path
 
 def IsArcBetween {X : Type*} [TopologicalSpace X] (A : Set X) (p q : X) : Prop :=
   ∃ f : ℝ → X, ContinuousOn f I ∧ InjOn f I ∧ f '' I = A ∧ f 0 = p ∧ f 1 = q
@@ -112,4 +112,4 @@ theorem mem_nhdsWithin_of_subarc {X : Type*} [TopologicalSpace X] [T2Space X]
 
 end IsArcBetween
 
-end DifferentialGeometry.Topology.Arc
+end DifferentialGeometry.Topology.Path

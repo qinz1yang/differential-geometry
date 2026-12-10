@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Filter MeasureTheory Set
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -179,4 +179,4 @@ theorem exists_absolutelyContinuousOnInterval_of_speedSq_le
   rw [abs_le]
   constructor <;> nlinarith
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

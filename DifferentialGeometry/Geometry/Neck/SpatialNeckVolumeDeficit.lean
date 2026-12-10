@@ -8,16 +8,14 @@ public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck
@@ -25,8 +23,8 @@ namespace DifferentialGeometry.Geometry.Neck
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 omit [SigmaCompactSpace M] in
 theorem spatialNeck_scaledBall_subset_cylinderImage (nk : Geometry.Neck.SpatialNeck g eps p)
@@ -43,7 +41,7 @@ theorem spatialNeck_scaledBall_subset_cylinderImage (nk : Geometry.Neck.SpatialN
 theorem spatialNeck_scaledBallVolume_le_half_euclideanBallVolume (nk : Geometry.Neck.SpatialNeck g eps p)
     (heps : eps ≤ 1 / 100) :
     ballVolume (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30 ≤
-      ENNReal.ofReal ((1 / 2 : ℝ) * Geometry.Riemannian.euclideanThreeUnitBallVolume * 30 ^ 3) := by
+      ENNReal.ofReal ((1 / 2 : ℝ) * CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume * 30 ^ 3) := by
   let V : Set Geometry.Neck.Cylinder := univ ×ˢ Ioo (-eps⁻¹) eps⁻¹
   let K : Set Geometry.Neck.Cylinder := univ ×ˢ Icc (-60 : ℝ) 60
   have hbuffer : (60 : ℝ) < eps⁻¹ := by
@@ -76,36 +74,36 @@ theorem spatialNeck_scaledBallVolume_le_half_euclideanBallVolume (nk : Geometry.
     ring
   calc
     ballVolume (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30
-      ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (scaleMetric (metricScalarAt g p) nk.Q_pos g)
+      ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (scaleMetric (metricScalarAt g p) nk.Q_pos g)
           (nk.map '' K) := measure_mono (spatialNeck_scaledBall_subset_cylinderImage nk heps)
     _ ≤ ENNReal.ofReal (Real.sqrt ((1 + eps) ^ 3)) *
           riemannianVolumeMeasure Geometry.Neck.CylinderModel Geometry.Neck.Cylinder (nk.cylinder.metric 0) K := hvol
     _ ≤ ENNReal.ofReal 3 * ENNReal.ofReal (960 * Real.pi) :=
       mul_le_mul' (ENNReal.ofReal_le_ofReal hfactor) hmodel.le
-    _ ≤ ENNReal.ofReal ((1 / 2 : ℝ) * Geometry.Riemannian.euclideanThreeUnitBallVolume * 30 ^ 3) := by
+    _ ≤ ENNReal.ofReal ((1 / 2 : ℝ) * CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume * 30 ^ 3) := by
       rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 3)]
       apply ENNReal.ofReal_le_ofReal
-      dsimp [Geometry.Riemannian.euclideanThreeUnitBallVolume]
+      dsimp [CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume]
       nlinarith [Real.pi_pos]
 
 theorem spatialNeck_ballVolume_le_half_euclideanBallVolume (nk : Geometry.Neck.SpatialNeck g eps p)
     (heps : eps ≤ 1 / 100) :
     ballVolume g p (30 / Real.sqrt (metricScalarAt g p)) ≤
-      ENNReal.ofReal ((1 / 2 : ℝ) * Geometry.Riemannian.euclideanThreeUnitBallVolume *
+      ENNReal.ofReal ((1 / 2 : ℝ) * CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume *
         (30 / Real.sqrt (metricScalarAt g p)) ^ 3) := by
   have hs : 0 < Real.sqrt (metricScalarAt g p) := Real.sqrt_pos.mpr nk.Q_pos
   have h := spatialNeck_scaledBallVolume_le_half_euclideanBallVolume nk heps
   have hrad : Real.sqrt (metricScalarAt g p) *
       (30 / Real.sqrt (metricScalarAt g p)) = 30 := by field_simp
-  change riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (scaleMetric (metricScalarAt g p) nk.Q_pos g)
+  change riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (scaleMetric (metricScalarAt g p) nk.Q_pos g)
     (riemannianBallOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30) ≤ _ at h
   rw [← hrad, riemannianBallOf_scaleMetric, volume_scale_apply] at h
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
   rw [hdim] at h
-  have hright : ENNReal.ofReal ((1 / 2 : ℝ) * Geometry.Riemannian.euclideanThreeUnitBallVolume *
+  have hright : ENNReal.ofReal ((1 / 2 : ℝ) * CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume *
       (Real.sqrt (metricScalarAt g p) * (30 / Real.sqrt (metricScalarAt g p))) ^ 3) =
       ENNReal.ofReal (Real.sqrt (metricScalarAt g p)) ^ 3 *
-        ENNReal.ofReal ((1 / 2 : ℝ) * Geometry.Riemannian.euclideanThreeUnitBallVolume *
+        ENNReal.ofReal ((1 / 2 : ℝ) * CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume *
           (30 / Real.sqrt (metricScalarAt g p)) ^ 3) := by
     rw [← ENNReal.ofReal_pow hs.le, ← ENNReal.ofReal_mul (by positivity)]
     congr 1

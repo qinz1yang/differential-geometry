@@ -10,7 +10,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold
 
 def twoPointCollarCore (i : Fin 2) : Unit → ℝ := fun _ => ((i : ℕ) : ℝ)
 
@@ -41,7 +41,7 @@ theorem exists_pos_disjoint_twoPointCollarImages :
       Pairwise fun i j : Fin 2 =>
         Disjoint (twoPointCollarHeight i '' {q : Unit × ℝ | |q.2| < δ})
           (twoPointCollarHeight j '' {q : Unit × ℝ | |q.2| < δ}) :=
-  disjointBoundaryCollarFamily (X := ℝ) (ι := Fin 2) (S := fun _ : Fin 2 => Unit)
+  CollarFamily.disjointBoundaryCollarFamily (X := ℝ) (ι := Fin 2) (S := fun _ : Fin 2 => Unit)
     (e := twoPointCollarCore) (c := twoPointCollarHeight)
     isOpenEmbedding_twoPointCollarHeight twoPointCollarHeight_apply_zero
     pairwise_disjoint_range_twoPointCollarCore
@@ -64,4 +64,4 @@ theorem not_disjoint_twoPointCollarImages_two :
     exact himg
   exact (disjoint_left.mp h hm0) hm1
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold

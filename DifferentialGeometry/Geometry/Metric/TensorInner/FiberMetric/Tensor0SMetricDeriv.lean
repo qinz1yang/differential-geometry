@@ -7,12 +7,14 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Inverse
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 public import DifferentialGeometry.Geometry.TensorField.Algebra.Product
 
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+
 @[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+
 
 noncomputable section
 
@@ -112,7 +114,7 @@ theorem hasDerivWithinAt_coordContract {s : Nat}
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordContract_eq_coordInner0S {s : Nat} {x : M}
     (gInv : Idx -> Idx -> Real)
-    (A B : Tensor0SSpace s I x)
+    (A B : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
     coordContract gInv
         (fun I0 => tensor0SComponent (I := I) A (fun i => basis i) I0)
@@ -177,7 +179,7 @@ theorem coordContractDt_eq_metricVariationContract {s : Nat}
 omit [FiniteDimensional ℝ E] in
 private theorem eval2_sum_left {Idx : Type*} [Fintype Idx] {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (Q : Tensor0SSpace 2 I x) (c : Idx -> Real)
+    (Q : TensorField.Tensor0SSpace 2 I x) (c : Idx -> Real)
     (Y : TangentSpace I x) :
     Q (fun q : Fin 2 =>
         if q = 0 then (∑ i : Idx, c i • basis i) else Y) =
@@ -195,7 +197,7 @@ private theorem eval2_sum_left {Idx : Type*} [Fintype Idx] {x : M}
         fun q : Fin 2 => if q = 0 then Z else Y := by
     funext q
     fin_cases q <;> simp [base]
-  let Q' := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Q
+  let Q' := TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Q
   have hsum := Q'.toMultilinearMap.map_update_sum
     (Finset.univ : Finset Idx) (0 : Fin 2)
     (fun i : Idx => c i • basis i) base
@@ -212,7 +214,7 @@ private theorem eval2_sum_left {Idx : Type*} [Fintype Idx] {x : M}
   have hsum' :
       Q (Function.update base (0 : Fin 2) (∑ i : Idx, c i • basis i)) =
         ∑ i : Idx, c i * Q (Function.update base (0 : Fin 2) (basis i)) := by
-    simpa only [Q', tensor0SSpaceFiberContinuousLinearEquiv_apply_apply] using hsumModel
+    simpa only [Q', TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply] using hsumModel
   change Q base = _
   rw [← hbase]
   calc
@@ -226,7 +228,7 @@ private theorem eval2_sum_left {Idx : Type*} [Fintype Idx] {x : M}
 omit [FiniteDimensional ℝ E] in
 private theorem eval2_sum_right {Idx : Type*} [Fintype Idx] {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (Q : Tensor0SSpace 2 I x) (X : TangentSpace I x)
+    (Q : TensorField.Tensor0SSpace 2 I x) (X : TangentSpace I x)
     (c : Idx -> Real) :
     Q (fun q : Fin 2 =>
         if q = 0 then X else (∑ i : Idx, c i • basis i)) =
@@ -244,7 +246,7 @@ private theorem eval2_sum_right {Idx : Type*} [Fintype Idx] {x : M}
         fun q : Fin 2 => if q = 0 then X else Z := by
     funext q
     fin_cases q <;> simp [base]
-  let Q' := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Q
+  let Q' := TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Q
   have hsum := Q'.toMultilinearMap.map_update_sum
     (Finset.univ : Finset Idx) (1 : Fin 2)
     (fun i : Idx => c i • basis i) base
@@ -261,7 +263,7 @@ private theorem eval2_sum_right {Idx : Type*} [Fintype Idx] {x : M}
   have hsum' :
       Q (Function.update base (1 : Fin 2) (∑ i : Idx, c i • basis i)) =
         ∑ i : Idx, c i * Q (Function.update base (1 : Fin 2) (basis i)) := by
-    simpa only [Q', tensor0SSpaceFiberContinuousLinearEquiv_apply_apply] using hsumModel
+    simpa only [Q', TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply] using hsumModel
   change Q base = _
   rw [← hbase]
   calc
@@ -275,19 +277,19 @@ private theorem eval2_sum_right {Idx : Type*} [Fintype Idx] {x : M}
 theorem metricVariationContract_one {x : M}
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (Q : Tensor0SSpace 2 I x) (A B : Tensor0SSpace 1 I x) :
+    (Q : TensorField.Tensor0SSpace 2 I x) (A B : TensorField.Tensor0SSpace 1 I x) :
     metricVariationContract
         (basisInvMetric (I := I) g x basis)
         (fun i j => Q (fun a : Fin 2 => if a = 0 then basis i else basis j))
         (fun I0 => tensor0SComponent (I := I) A (fun i => basis i) I0)
         (fun J0 => tensor0SComponent (I := I) B (fun i => basis i) J0) =
       2 * Q (fun a : Fin 2 =>
-        if a = 0 then cotangentSharp (I := I) g x A
-        else cotangentSharp (I := I) g x B) := by
+        if a = 0 then TensorInner.Cotangent.cotangentSharp (I := I) g x A
+        else TensorInner.Cotangent.cotangentSharp (I := I) g x B) := by
   classical
   let gInv : Idx -> Idx -> Real := basisInvMetric (I := I) g x basis
-  let a : Idx -> Real := fun i => cotangentToDual (I := I) A (basis i)
-  let b : Idx -> Real := fun j => cotangentToDual (I := I) B (basis j)
+  let a : Idx -> Real := fun i => TensorInner.Cotangent.cotangentToDual (I := I) A (basis i)
+  let b : Idx -> Real := fun j => TensorInner.Cotangent.cotangentToDual (I := I) B (basis j)
   let q : Idx -> Idx -> Real := fun i j =>
     Q (fun k : Fin 2 => if k = 0 then basis i else basis j)
   have hreact :
@@ -313,19 +315,19 @@ theorem metricVariationContract_one {x : M}
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hsum_one_idx]
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp [tensor0SComponent, cotangentToDual_apply, a, b]
+    simp [tensor0SComponent, TensorInner.Cotangent.cotangentToDual_apply, a, b]
   have hsharpA :
-      cotangentSharp (I := I) g x A =
+      TensorInner.Cotangent.cotangentSharp (I := I) g x A =
         ∑ p : Idx, (∑ i : Idx, gInv p i * a i) • basis p := by
     simpa [gInv, a] using
-      (cotangentSharp_eq_sum_inv (I := I) g x basis gInv
-      (by simpa [gInv] using basisInvMetric_isInverse (I := I) g x basis) A)
+      (TensorInner.Cotangent.cotangentSharp_eq_sum_inv (I := I) g x basis gInv
+      (by simpa [gInv] using TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g x basis) A)
   have hsharpB :
-      cotangentSharp (I := I) g x B =
+      TensorInner.Cotangent.cotangentSharp (I := I) g x B =
         ∑ r : Idx, (∑ j : Idx, gInv r j * b j) • basis r := by
     simpa [gInv, b] using
-      (cotangentSharp_eq_sum_inv (I := I) g x basis gInv
-        (by simpa [gInv] using basisInvMetric_isInverse (I := I) g x basis) B)
+      (TensorInner.Cotangent.cotangentSharp_eq_sum_inv (I := I) g x basis gInv
+        (by simpa [gInv] using TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g x basis) B)
   have hswap
       (F : Idx -> Idx -> Idx -> Idx -> Real) :
       (∑ i : Idx, ∑ j : Idx, ∑ p : Idx, ∑ r : Idx, F i j p r) =
@@ -357,8 +359,8 @@ theorem metricVariationContract_one {x : M}
   refine Finset.sum_congr rfl fun i _ => ?_
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [gInv, q]
-  rw [basisInvMetric_symm (I := I) g x basis i p,
-    basisInvMetric_symm (I := I) g x basis j r]
+  rw [TensorInner.Cotangent.basisInvMetric_symm (I := I) g x basis i p,
+    TensorInner.Cotangent.basisInvMetric_symm (I := I) g x basis j r]
   ring
 
 end Coord
@@ -369,17 +371,17 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 omit [FiniteDimensional Real E] in
 noncomputable def covariantEndomorphismAction0S
-    {s : Nat} {x : M} (A : Tensor0SSpace s I x)
+    {s : Nat} {x : M} (A : TensorField.Tensor0SSpace s I x)
     (L : TangentSpace I x →L[Real] TangentSpace I x) :
-    Tensor0SSpace s I x :=
+    TensorField.Tensor0SSpace s I x :=
   ∑ b : Fin s,
-    (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x).symm
-      ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x A).compContinuousLinearMap
+    (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x).symm
+      ((TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x A).compContinuousLinearMap
         (fun a => if a = b then L else ContinuousLinearMap.id Real _))
 
 omit [FiniteDimensional Real E] in
 @[simp] theorem covariantEndomorphismAction0S_apply
-    {s : Nat} {x : M} (A : Tensor0SSpace s I x)
+    {s : Nat} {x : M} (A : TensorField.Tensor0SSpace s I x)
     (L : TangentSpace I x →L[Real] TangentSpace I x)
     (v : Fin s → TangentSpace I x) :
     covariantEndomorphismAction0S (I := I) A L v =
@@ -388,10 +390,10 @@ omit [FiniteDimensional Real E] in
   rw [covariantEndomorphismAction0S, sum_apply]
   refine Finset.sum_congr rfl fun b _ => ?_
   change
-    ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x A).compContinuousLinearMap
+    ((TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x A).compContinuousLinearMap
       (fun a => if a = b then L else ContinuousLinearMap.id Real _)) v = _
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
-    tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
+    TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
   congr 1
   funext a
   by_cases hab : a = b
@@ -402,13 +404,13 @@ omit [FiniteDimensional Real E] in
 omit [FiniteDimensional Real E] in
 theorem covariantEndomorphismAction0S_product
     {p q : Nat} {x : M}
-    (A : Tensor0SSpace p I x) (B : Tensor0SSpace q I x)
+    (A : TensorField.Tensor0SSpace p I x) (B : TensorField.Tensor0SSpace q I x)
     (L : TangentSpace I x →L[Real] TangentSpace I x) :
     covariantEndomorphismAction0S (I := I) (A.product B) L =
       (covariantEndomorphismAction0S (I := I) A L).product B +
         A.product (covariantEndomorphismAction0S (I := I) B L) := by
   classical
-  apply tensor0SSpace_ext (I := I) (p + q) x
+  apply TensorField.tensor0SSpace_ext (I := I) (p + q) x
   intro v
   let vA : Fin p -> TangentSpace I x := v ∘ Fin.castAdd q
   let vB : Fin q -> TangentSpace I x := v ∘ Fin.natAdd p
@@ -457,11 +459,11 @@ theorem covariantEndomorphismAction0S_product
       rw [Function.update_of_ne]
       exact fun h => hbj (Fin.natAdd_injective _ _ h)
   rw [covariantEndomorphismAction0S_apply, add_apply,
-    Tensor0SSpace.product_apply, Tensor0SSpace.product_apply,
+    TensorField.Tensor0SSpace.product_apply, TensorField.Tensor0SSpace.product_apply,
     covariantEndomorphismAction0S_apply,
     covariantEndomorphismAction0S_apply]
   rw [Fin.sum_univ_add]
-  simp_rw [Tensor0SSpace.product_apply]
+  simp_rw [TensorField.Tensor0SSpace.product_apply]
   simp_rw [hleft, hleftOther, hrightOther, hright]
   simp only [vA, vB, Finset.sum_mul, Finset.mul_sum]
 
@@ -469,7 +471,7 @@ omit [FiniteDimensional Real E] [DecidableEq Idx] in
 theorem tensor0SComponent_covariantEndomorphismAction0S
     {s : Nat} {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (A : Tensor0SSpace s I x)
+    (A : TensorField.Tensor0SSpace s I x)
     (L : TangentSpace I x →L[Real] TangentSpace I x)
     (slots : Fin s → Idx) :
     tensor0SComponent (I := I)
@@ -491,7 +493,7 @@ theorem tensor0SComponent_covariantEndomorphismAction0S
   let c : Idx → Real := fun e => basis.repr (L (basis (slots b))) e
   have hrepr : L (basis (slots b)) = ∑ e : Idx, c e • basis e := by
     exact (basis.sum_repr (L (basis (slots b)))).symm
-  let A' := tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x A
+  let A' := TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x A
   have hsum := A'.toMultilinearMap.map_update_sum
     (Finset.univ : Finset Idx) b (fun e : Idx => c e • basis e) base
   have hsumModel :
@@ -507,7 +509,7 @@ theorem tensor0SComponent_covariantEndomorphismAction0S
   have hsum' :
       A (Function.update base b (∑ e : Idx, c e • basis e)) =
         ∑ e : Idx, c e * A (Function.update base b (basis e)) := by
-    simpa only [A', tensor0SSpaceFiberContinuousLinearEquiv_apply_apply] using hsumModel
+    simpa only [A', TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply] using hsumModel
   conv_lhs => rw [hrepr]
   change A (Function.update base b (∑ e : Idx, c e • basis e)) = _
   rw [hsum']
@@ -523,7 +525,7 @@ theorem tensor0SComponent_covariantEndomorphismAction0S
 
 omit [FiniteDimensional Real E] in
 theorem covariantEndomorphismAction0S_two_skew
-    {x : M} (A : Tensor0SSpace 2 I x)
+    {x : M} (A : TensorField.Tensor0SSpace 2 I x)
     (L : TangentSpace I x →L[Real] TangentSpace I x)
     (hA : ∀ X Y : TangentSpace I x, A ![X, Y] = -A ![Y, X])
     (X Y : TangentSpace I x) :
@@ -551,7 +553,7 @@ theorem covariantEndomorphismAction0S_two_skew
 
 noncomputable def metricVariationPairing0S
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
-    (Q : Tensor0SSpace 2 I x) (A B : Tensor0SSpace s I x) : Real :=
+    (Q : TensorField.Tensor0SSpace 2 I x) (A B : TensorField.Tensor0SSpace s I x) : Real :=
   let basis := Module.finBasis Real (TangentSpace I x)
   metricVariationContract
     (basisInvMetric (I := I) g x basis)
@@ -674,7 +676,7 @@ theorem hasDerivAt_basisInvMetric {x : M} {t : Real}
         rw [show (∑ k : Idx, G r a k * B r k b) =
             (if a = b then 1 else 0) by
           simpa [G, B] using
-            ((basisInvMetric_isInverse (I := I) (g r) x basis a b).2)]
+            ((TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g r) x basis a b).2)]
       _ = v a := by simp
   have hright (r : Real) :
       bmat (B r) ∘L bmat (G r) =
@@ -699,7 +701,7 @@ theorem hasDerivAt_basisInvMetric {x : M} {t : Real}
         rw [show (∑ k : Idx, B r a k * G r k b) =
             (if a = b then 1 else 0) by
           simpa [G, B] using
-            ((basisInvMetric_isInverse (I := I) (g r) x basis a b).1)]
+            ((TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g r) x basis a b).1)]
       _ = v a := by simp
   have hInvertible (r : Real) : (bmat (G r)).IsInvertible :=
     ContinuousLinearMap.IsInvertible.of_inverse (hleft r) (hright r)
@@ -771,10 +773,10 @@ theorem hasDerivWithinAt_normSq0S_coord {s : Nat} {x : M}
     (g : Real -> SmoothRiemannianMetric I M)
     (gInv : Real -> Idx -> Idx -> Real)
     (gInvDt : Idx -> Idx -> Real)
-    (T : Real -> Tensor0SSpace s I x)
+    (T : Real -> TensorField.Tensor0SSpace s I x)
     (Tdt : (Fin s -> Idx) -> Real)
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinvAll : ∀ r : Real, MetricInverseInBasis (I := I) (g r) x basis (gInv r))
+    (hinvAll : ∀ r : Real, TensorInner.Cotangent.MetricInverseInBasis (I := I) (g r) x basis (gInv r))
     (hgInv : ∀ i j : Idx,
       HasDerivWithinAt (fun r : Real => gInv r i j) (gInvDt i j) u t)
     (hT : ∀ I0 : Fin s -> Idx,
@@ -816,11 +818,11 @@ theorem hasDerivWithinAt_normSq0S {s : Nat} {x : M}
     (g : Real -> SmoothRiemannianMetric I M)
     (gInv : Real -> Idx -> Idx -> Real)
     (gInvDt : Idx -> Idx -> Real)
-    (T : Real -> Tensor0SSpace s I x)
+    (T : Real -> TensorField.Tensor0SSpace s I x)
     (Tdt : (Fin s -> Idx) -> Real)
-    (Tdot : Tensor0SSpace s I x)
+    (Tdot : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinvAll : ∀ r : Real, MetricInverseInBasis (I := I) (g r) x basis (gInv r))
+    (hinvAll : ∀ r : Real, TensorInner.Cotangent.MetricInverseInBasis (I := I) (g r) x basis (gInv r))
     (hgInv : ∀ i j : Idx,
       HasDerivWithinAt (fun r : Real => gInv r i j) (gInvDt i j) u t)
     (hT : ∀ I0 : Fin s -> Idx,
@@ -871,11 +873,11 @@ theorem hasDerivWithinAt_normSq0S_of_metric_variation {s : Nat} {x : M}
     (g : Real -> SmoothRiemannianMetric I M)
     (gInv : Real -> Idx -> Idx -> Real)
     (gInvDt ric : Idx -> Idx -> Real)
-    (T : Real -> Tensor0SSpace s I x)
+    (T : Real -> TensorField.Tensor0SSpace s I x)
     (Tdt : (Fin s -> Idx) -> Real)
-    (Tdot : Tensor0SSpace s I x)
+    (Tdot : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinvAll : ∀ r : Real, MetricInverseInBasis (I := I) (g r) x basis (gInv r))
+    (hinvAll : ∀ r : Real, TensorInner.Cotangent.MetricInverseInBasis (I := I) (g r) x basis (gInv r))
     (hgInv : ∀ i j : Idx,
       HasDerivWithinAt (fun r : Real => gInv r i j) (gInvDt i j) u t)
     (hT : ∀ I0 : Fin s -> Idx,
@@ -907,11 +909,11 @@ theorem hasDerivWithinAt_inner0S_of_metric_variation {s : Nat} {x : M}
     (g : Real -> SmoothRiemannianMetric I M)
     (gInv : Real -> Idx -> Idx -> Real)
     (gInvDt ric : Idx -> Idx -> Real)
-    (A B : Real -> Tensor0SSpace s I x)
+    (A B : Real -> TensorField.Tensor0SSpace s I x)
     (Adt Bdt : (Fin s -> Idx) -> Real)
-    (Adot Bdot : Tensor0SSpace s I x)
+    (Adot Bdot : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinvAll : ∀ r : Real, MetricInverseInBasis (I := I) (g r) x basis (gInv r))
+    (hinvAll : ∀ r : Real, TensorInner.Cotangent.MetricInverseInBasis (I := I) (g r) x basis (gInv r))
     (hgInv : ∀ i j : Idx,
       HasDerivWithinAt (fun r : Real => gInv r i j) (gInvDt i j) u t)
     (hA : ∀ slots : Fin s -> Idx,
@@ -981,9 +983,9 @@ theorem hasDerivWithinAt_inner0S_of_metric_variation {s : Nat} {x : M}
 omit [DecidableEq Idx] in
 theorem hasDerivAt_inner0S_of_metric_variation_in_basis {s : Nat} {x : M} {t : Real}
     (g : Real -> SmoothRiemannianMetric I M)
-    (Q : Tensor0SSpace 2 I x)
-    (A B : Real -> Tensor0SSpace s I x)
-    (Adot Bdot : Tensor0SSpace s I x)
+    (Q : TensorField.Tensor0SSpace 2 I x)
+    (A B : Real -> TensorField.Tensor0SSpace s I x)
+    (Adot Bdot : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hg : ∀ X Y : TangentSpace I x,
       HasDerivAt (fun r : Real => (g r).inner x X Y)
@@ -1012,8 +1014,8 @@ theorem hasDerivAt_inner0S_of_metric_variation_in_basis {s : Nat} {x : M} {t : R
   let Bdt : (Fin s -> Idx) -> Real := fun slots =>
     tensor0SComponent (I := I) Bdot basis slots
   have hinvAll (r : Real) :
-      MetricInverseInBasis (I := I) (g r) x basis (gInv r) := by
-    simpa [gInv] using basisInvMetric_isInverse (I := I) (g r) x basis
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) (g r) x basis (gInv r) := by
+    simpa [gInv] using TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g r) x basis
   have hgInv (i j : Idx) :
       HasDerivWithinAt (fun r : Real => gInv r i j) (gInvDt i j) Set.univ t := by
     simpa [gInv, gInvDt, ric] using
@@ -1027,7 +1029,7 @@ theorem hasDerivAt_inner0S_of_metric_variation_in_basis {s : Nat} {x : M} {t : R
       refine Finset.sum_congr rfl fun p _ => ?_
       refine Finset.sum_congr rfl fun q _ => ?_
       simp only [gInv]
-      rw [basisInvMetric_symm (I := I) (g t) x basis q j]
+      rw [TensorInner.Cotangent.basisInvMetric_symm (I := I) (g t) x basis q j]
       ring
     have hfactor :
         (∑ p, ∑ q, (-2 : Real) * (gInv t i p * gInv t j q * ric p q)) =
@@ -1048,9 +1050,9 @@ theorem hasDerivAt_inner0S_of_metric_variation_in_basis {s : Nat} {x : M} {t : R
 
 theorem hasDerivAt_inner0S_of_metric_variation {s : Nat} {x : M} {t : Real}
     (g : Real -> SmoothRiemannianMetric I M)
-    (Q : Tensor0SSpace 2 I x)
-    (A B : Real -> Tensor0SSpace s I x)
-    (Adot Bdot : Tensor0SSpace s I x)
+    (Q : TensorField.Tensor0SSpace 2 I x)
+    (A B : Real -> TensorField.Tensor0SSpace s I x)
+    (Adot Bdot : TensorField.Tensor0SSpace s I x)
     (hg : ∀ X Y : TangentSpace I x,
       HasDerivAt (fun r : Real => (g r).inner x X Y)
         ((-2 : Real) * Q (fun a : Fin 2 => if a = 0 then X else Y)) t)
@@ -1070,9 +1072,9 @@ end Intrinsic
 
 theorem hasDerivAt_normSq0S_one_of_metric_variation {x : M} {t : Real}
     (g : Real -> SmoothRiemannianMetric I M)
-    (Q : Tensor0SSpace 2 I x)
-    (A : Real -> Tensor0SSpace 1 I x)
-    (Adot : Tensor0SSpace 1 I x)
+    (Q : TensorField.Tensor0SSpace 2 I x)
+    (A : Real -> TensorField.Tensor0SSpace 1 I x)
+    (Adot : TensorField.Tensor0SSpace 1 I x)
     (hg : ∀ X Y : TangentSpace I x,
       HasDerivAt
         (fun r : Real => (g r).inner x X Y)
@@ -1084,8 +1086,8 @@ theorem hasDerivAt_normSq0S_one_of_metric_variation {x : M} {t : Real}
     HasDerivAt
       (fun r : Real => normSq0S (I := I) (g r) x 1 (A r))
       (2 * Q (fun a : Fin 2 =>
-          if a = 0 then cotangentSharp (I := I) (g t) x (A t)
-          else cotangentSharp (I := I) (g t) x (A t)) +
+          if a = 0 then TensorInner.Cotangent.cotangentSharp (I := I) (g t) x (A t)
+          else TensorInner.Cotangent.cotangentSharp (I := I) (g t) x (A t)) +
         2 * inner0S (I := I) (g t) x 1 Adot (A t)) t := by
   let basis := Module.finBasis Real (TangentSpace I x)
   have hA' (v : Fin 1 → TangentSpace I x) :
@@ -1099,8 +1101,8 @@ theorem hasDerivAt_normSq0S_one_of_metric_variation {x : M} {t : Real}
     (I := I) g Q A A Adot Adot hg hA' hA'
   have hpair : metricVariationPairing0S (I := I) (g t) x 1 Q (A t) (A t) =
       2 * Q (fun a : Fin 2 =>
-        if a = 0 then cotangentSharp (I := I) (g t) x (A t)
-        else cotangentSharp (I := I) (g t) x (A t)) := by
+        if a = 0 then TensorInner.Cotangent.cotangentSharp (I := I) (g t) x (A t)
+        else TensorInner.Cotangent.cotangentSharp (I := I) (g t) x (A t)) := by
     simpa [metricVariationPairing0S, basis] using
       metricVariationContract_one (I := I) (g t) basis Q (A t) (A t)
   change HasDerivAt (fun r : Real => inner0S (I := I) (g r) x 1 (A r) (A r)) _ t
@@ -1110,5 +1112,5 @@ theorem hasDerivAt_normSq0S_one_of_metric_variation {x : M} {t : Real}
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric

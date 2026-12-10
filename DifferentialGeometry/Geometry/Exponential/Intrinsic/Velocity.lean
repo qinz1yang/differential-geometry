@@ -4,24 +4,22 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependen
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Continuity
 
+open DifferentialGeometry.Geometry.Geodesic.Equation
+
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Set Filter Topology Metric Bundle Manifold Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Integral.Measure
+
+
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,61 +29,61 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 variable [RiemannianBundle (fun (x : M) => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def intrinsicVelocityLift
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p) (s : ℝ) : TangentBundle I M :=
-  ⟨intrinsicGeodesic (I := I) g hEnorm p v s,
-    (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p v) s :
-      ℝ →L[ℝ] TangentSpace I (intrinsicGeodesic (I := I) g hEnorm p v s)) 1⟩
+  ⟨Geodesic.intrinsicGeodesic (I := I) g hEnorm p v s,
+    (mfderiv 𝓘(ℝ, ℝ) I (Geodesic.intrinsicGeodesic (I := I) g hEnorm p v) s :
+      ℝ →L[ℝ] TangentSpace I (Geodesic.intrinsicGeodesic (I := I) g hEnorm p v s)) 1⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp] theorem velocityLift_proj
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p) (s : ℝ) :
     (intrinsicVelocityLift (I := I) g hEnorm p v s).proj =
-      intrinsicGeodesic (I := I) g hEnorm p v s := rfl
+      Geodesic.intrinsicGeodesic (I := I) g hEnorm p v s := rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp] theorem velocityLift_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p) :
     intrinsicVelocityLift (I := I) g hEnorm p v 0 =
       (⟨p, v⟩ : TangentBundle I M) := by
   apply TotalSpace.ext
-  · exact intrinsicGeodesic_zero (I := I) g hEnorm p v
+  · exact Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p v
   · apply heq_of_eq
-    exact intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p v
+    exact Geodesic.intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lift_isIntegral
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p) :
     IsMIntegralCurve (intrinsicVelocityLift (I := I) g hEnorm p v)
       (geodesicVectorField (I := I) g) := by
   rw [isMIntegralCurve_iff_isMIntegralCurveAt]
   intro t
-  let gamma : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p v
+  let gamma : ℝ → M := Geodesic.intrinsicGeodesic (I := I) g hEnorm p v
   obtain ⟨f, hfproj_t, hf, hproj⟩ :=
-    intrinsicGeodesic_hasGeodesicEquationAt_to_lift (I := I) g
-      (intrinsicGeodesic_isGeodesic (I := I) g hEnorm p v)
-      (intrinsicGeodesic_continuous (I := I) g hEnorm p v) t
+    Geodesic.intrinsicGeodesic_hasGeodesicEquationAt_to_lift (I := I) g
+      (Geodesic.intrinsicGeodesic_isGeodesic (I := I) g hEnorm p v)
+      (Geodesic.intrinsicGeodesic_continuous (I := I) g hEnorm p v) t
   let alpha : M := gamma t
   have ht_source : (f t).proj ∈ (chartAt H alpha).source := by
     rw [hfproj_t]
@@ -115,7 +113,7 @@ theorem lift_isIntegral
   have hf_global : IsMIntegralCurveAt f (geodesicVectorField (I := I) g) t := by
     rw [IsMIntegralCurveAt] at hf ⊢
     filter_upwards [hf, hsrc] with s hs hfsrc
-    rw [geodesicVectorFieldChart_eq_geodesicVectorField (I := I) g alpha hfsrc] at hs
+    rw [Geodesic.Flow.geodesicVectorFieldChart_eq_geodesicVectorField (I := I) g alpha hfsrc] at hs
     exact hs
   rw [IsMIntegralCurveAt] at hf_global ⊢
   filter_upwards [hf_global, hf_eq_lift, hf_eq_lift.eventually_nhds]
@@ -125,20 +123,20 @@ theorem lift_isIntegral
   filter_upwards [hs_eq_nhds] with u hu
   exact hu.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem velocityLift_one
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) :
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g) :
     ContMDiff I.tangent I.tangent ∞
       (fun u : TangentBundle I M =>
         intrinsicVelocityLift (I := I) g hEnorm u.proj u.snd 1) := by
   have hslice :=
     DifferentialGeometry.Analysis.ODE.flow_slice_smooth
       (I := I.tangent) (v := geodesicVectorField (I := I) g)
-      (Geodesic.contMDiff_geodesicVectorField (I := I) g)
+      (Geodesic.Flow.contMDiff_geodesicVectorField (I := I) g)
       (D := Set.univ) isOpen_univ (a := (-1 : ℝ)) (b := 2) (t₀ := 0)
       (by norm_num)
       (F := fun u t => intrinsicVelocityLift (I := I) g hEnorm u.proj u.snd t)
@@ -153,32 +151,32 @@ theorem velocityLift_one
         exact lift_isIntegral (I := I) g hEnorm u.proj u.snd t)
   exact contMDiffOn_univ.mp (hslice 1 (by norm_num))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicExp_smooth
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) :
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g) :
     ContMDiff I.tangent I ∞
       (fun u : TangentBundle I M =>
-        expMapIntrinsic (I := I) g hEnorm u.proj u.snd) := by
+        Geodesic.expMapIntrinsic (I := I) g hEnorm u.proj u.snd) := by
   have hproj : ContMDiff I.tangent I ∞
       (fun u : TangentBundle I M =>
         (intrinsicVelocityLift (I := I) g hEnorm u.proj u.snd 1).proj) :=
     (contMDiff_proj (TangentSpace I)).comp (velocityLift_one (I := I) g hEnorm)
-  simpa only [velocityLift_proj, expMapIntrinsic_def] using hproj
+  simpa only [velocityLift_proj, Geodesic.expMapIntrinsic_def] using hproj
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicFiber_smooth
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ContMDiff 𝓘(ℝ, E) I ∞
-      (fun v : E => expMapIntrinsic (I := I) g hEnorm p
+      (fun v : E => Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from v)) := by
   let e := trivializationAt E (TangentSpace I) p
   have hp : p ∈ e.baseSet := by
@@ -204,7 +202,7 @@ theorem intrinsicFiber_smooth
     have heval : e.toOpenPartialHomeomorph (⟨p, v⟩ : TangentBundle I M) = (p, v) := by
       apply Prod.ext
       · rfl
-      · exact Geodesic.chartFiberCoord_mk_self (I := I) p v
+      · exact Geodesic.Maximal.chartFiberCoord_mk_self (I := I) p v
     rw [← heval]
     exact e.left_inv hsrc
   have htotal : ContMDiff 𝓘(ℝ, E) I.tangent ∞
@@ -213,17 +211,17 @@ theorem intrinsicFiber_smooth
     exact hsymm
   with_unfolding_all exact (intrinsicExp_smooth (I := I) g hEnorm).comp htotal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicVar_smooth
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (x w : E) :
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
       (fun q : ℝ × ℝ =>
-        intrinsicGeodesic (I := I) g hEnorm p
+        Geodesic.intrinsicGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from x + q.1 • w) q.2) := by
   let launch : ℝ × ℝ → E := fun q => q.2 • (x + q.1 • w)
   have hlaunch : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞ launch :=
@@ -257,32 +255,32 @@ theorem intrinsicVar_smooth
           (p, launch q) := by
         apply Prod.ext
         · rfl
-        · exact Geodesic.chartFiberCoord_mk_self (I := I) p (launch q)
+        · exact Geodesic.Maximal.chartFiberCoord_mk_self (I := I) p (launch q)
       rw [← heval]
       exact e.left_inv hsrc
     rw [← heq]
     exact hsymm
   have hcomp := (intrinsicExp_smooth (I := I) g hEnorm).comp htotal
   have heq :
-      ((fun u : TangentBundle I M => expMapIntrinsic (I := I) g hEnorm u.proj u.snd) ∘
+      ((fun u : TangentBundle I M => Geodesic.expMapIntrinsic (I := I) g hEnorm u.proj u.snd) ∘
           (fun q : ℝ × ℝ => (⟨p, launch q⟩ : TangentBundle I M))) =
         (fun q : ℝ × ℝ =>
-          intrinsicGeodesic (I := I) g hEnorm p
+          Geodesic.intrinsicGeodesic (I := I) g hEnorm p
             (show TangentSpace I p from x + q.1 • w) q.2) := by
     funext q
-    change intrinsicGeodesic (I := I) g hEnorm p
+    change Geodesic.intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from launch q) 1 =
-      intrinsicGeodesic (I := I) g hEnorm p
+      Geodesic.intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from x + q.1 • w) q.2
     with_unfolding_all
-      exact intrinsicGeodesic_smul (I := I) g hEnorm p
+      exact Geodesic.intrinsicGeodesic_smul (I := I) g hEnorm p
         (show TangentSpace I p from x + q.1 • w) q.2
   rw [heq] at hcomp
   exact hcomp
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Intrinsic
 
 end

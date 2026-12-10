@@ -11,19 +11,19 @@ noncomputable section
 
 open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Topology.Morse
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -42,7 +42,7 @@ theorem exists_isotopy_of_collar_direction_margin
     (hpWc : p ∉ Wc) (Z : (x : M) → TangentSpace I x)
     (hZ : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞ (fun x => (⟨x, Z x⟩ : TangentBundle I M)) Wc)
     {α B : ℝ} (hZB : ∀ x ∈ Wc, √(g.inner x (Z x) (Z x)) ≤ B)
-    (hdir : ∀ x ∈ Wc, ∀ u ∈ DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections (I := I) g hEnorm p x,
+    (hdir : ∀ x ∈ Wc, ∀ u ∈ DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm p x,
       g.inner x (Z x) u ≤ -α)
     (hmargin : ε * B < α)
     (hdef : ∀ q ∈ frontier D, ∃ U : Set M, IsOpen U ∧ q ∈ U ∧ ∃ f : M → ℝ,
@@ -67,10 +67,10 @@ theorem exists_isotopy_of_collar_direction_margin
     have hpx : p ≠ x := fun h => hpWc (h ▸ hx.1)
     have hd : MDifferentiableAt I 𝓘(ℝ, ℝ) η x :=
       (hηW.contMDiffAt (hW.mem_nhds (hKW hx.2))).mdifferentiableAt (by norm_num)
-    have h := Comparison.Soul.sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) g hEnorm hpx hd hlip
+    have h := DifferentialGeometry.Geometry.Metric.Distance.sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) g hEnorm hpx hd hlip
       (hZB x hx.1) (hdir x hx.1)
     linarith
   exact exists_isotopy_of_collar_field hη hW hηW hρ hK hKW (gradientFun (I := I) g η) hY₀ hpos₀
     hD hAD hDb hWc hfrWc Z hZ hZpos hdef
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

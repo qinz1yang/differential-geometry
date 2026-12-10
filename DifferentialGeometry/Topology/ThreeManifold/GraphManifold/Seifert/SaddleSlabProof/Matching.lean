@@ -17,9 +17,9 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof
 
 section Glue
 
@@ -1026,4 +1026,4 @@ theorem exists_levelMatching (D : GradientLikeStrip I f a b {p})
     · exact contMDiffWithinAt_branch D' hf' hrm' hreg' hι₂ k₂.symm hinvκ₂ hf₂' hs₂ hh'2
         hx hz2
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof

@@ -27,13 +27,12 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.ThreeManifold.EventData
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
 section Geometry
@@ -41,7 +40,7 @@ section Geometry
 variable (Q : OrientedThreeStage.{u}) (ĝ : Q.Metric)
 
 theorem sec_lower_on_ball_of_curvatureRadius (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
-    (hcr : curvatureRadius ĝ p = ENNReal.ofReal ρ) :
+    (hcr : CurvatureRadius.curvatureRadius ĝ p = ENNReal.ofReal ρ) :
     ∀ q ∈ riemannianBallOf ĝ p ρ, SectionalBoundedBelowAt ĝ q (-(ρ ^ 2)⁻¹) := by
   intro q hq v w
   by_contra hlt
@@ -61,17 +60,17 @@ theorem sec_lower_on_ball_of_curvatureRadius (p : Q.Carrier) {ρ : ℝ} (hρ : 0
   obtain ⟨ε, hε, hεball⟩ := Metric.eventually_nhds_iff.mp hev
   set r0 := max (ρ - ε / 2) d with hr0
   have hr0ρ : r0 < ρ := max_lt (by linarith) hdρ
-  have hlt0 : ENNReal.ofReal r0 < curvatureRadius ĝ p := by
+  have hlt0 : ENNReal.ofReal r0 < CurvatureRadius.curvatureRadius ĝ p := by
     rw [hcr]
     exact (ENNReal.ofReal_lt_ofReal_iff hρ).mpr hr0ρ
-  unfold curvatureRadius at hlt0
+  unfold CurvatureRadius.curvatureRadius at hlt0
   obtain ⟨r', h1⟩ := lt_iSup_iff.mp hlt0
   obtain ⟨hr'pos, h2⟩ := lt_iSup_iff.mp h1
   obtain ⟨hP, h3⟩ := lt_iSup_iff.mp h2
   have hr0r' : r0 < r' := (ENNReal.ofReal_lt_ofReal_iff hr'pos).mp h3
   have hr'ρ : r' ≤ ρ := by
-    have hle : ENNReal.ofReal r' ≤ curvatureRadius ĝ p := by
-      unfold curvatureRadius
+    have hle : ENNReal.ofReal r' ≤ CurvatureRadius.curvatureRadius ĝ p := by
+      unfold CurvatureRadius.curvatureRadius
       exact le_iSup_of_le r' (le_iSup_of_le hr'pos (le_iSup_of_le hP le_rfl))
     rw [hcr] at hle
     exact (ENNReal.ofReal_le_ofReal_iff hρ.le).mp hle
@@ -88,7 +87,7 @@ theorem sec_lower_on_ball_of_curvatureRadius (p : Q.Carrier) {ρ : ℝ} (hρ : 0
   linarith
 
 theorem exists_negative_plane_of_curvatureRadius (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
-    (hcr : curvatureRadius ĝ p = ENNReal.ofReal ρ) :
+    (hcr : CurvatureRadius.curvatureRadius ĝ p = ENNReal.ofReal ρ) :
     ∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt ĝ z 0 := by
   by_contra hno
   push Not at hno
@@ -105,8 +104,8 @@ theorem exists_negative_plane_of_curvatureRadius (p : Q.Carrier) {ρ : ℝ} (hρ
     exact (hno q hmem).mono (by
       have : 0 ≤ ((ρ + 1) ^ 2)⁻¹ := by positivity
       linarith)
-  have hle : ENNReal.ofReal (ρ + 1) ≤ curvatureRadius ĝ p := by
-    unfold curvatureRadius
+  have hle : ENNReal.ofReal (ρ + 1) ≤ CurvatureRadius.curvatureRadius ĝ p := by
+    unfold CurvatureRadius.curvatureRadius
     exact le_iSup_of_le _ (le_iSup_of_le hr1 (le_iSup_of_le hP le_rfl))
   rw [hcr] at hle
   have := (ENNReal.ofReal_le_ofReal_iff hρ.le).mp hle
@@ -114,4 +113,4 @@ theorem exists_negative_plane_of_curvatureRadius (p : Q.Carrier) {ρ : ℝ} (hρ
 
 end Geometry
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Collapse

@@ -9,8 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace MetricKoszul
+namespace DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [ContinuousDualEquiv E]
 
@@ -47,5 +47,5 @@ noncomputable def metricSpray
     (g : E → E →L[Real] E →L[Real] Real) (z : E × E) : E × E :=
   (z.2, -raisedKoszulOp (g z.1) (fderiv Real g z.1) z.2 z.2)
 
-end MetricKoszul
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray

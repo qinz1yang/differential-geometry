@@ -13,11 +13,11 @@ noncomputable section
 open Set Function Bundle
 open scoped Topology Manifold BigOperators ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.ChartCurvature
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -28,11 +28,11 @@ variable {P : Type*} [TopologicalSpace P]
 private lemma fderiv_chartGramOnE_diffAt_int
     (g : SmoothRiemannianMetric I M) (α : M) (i j : Fin (Module.finrank ℝ E))
     {y : E} (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (fun z : E => fderiv ℝ (chartGramOnE (I := I) g α i j) z) y := by
-  have hcd : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
+    DifferentiableAt ℝ (fun z : E => fderiv ℝ (Coordinates.chartGramOnE (I := I) g α i j) z) y := by
+  have hcd : ContDiffOn ℝ ∞ (Coordinates.chartGramOnE (I := I) g α i j)
       (interior (extChartAt I α).target) :=
-    (chartGramOnE_contDiffOn (I := I) g α i j).mono interior_subset
-  have hcdAt : ContDiffAt ℝ ∞ (chartGramOnE (I := I) g α i j) y :=
+    (Coordinates.chartGramOnE_contDiffOn (I := I) g α i j).mono interior_subset
+  have hcdAt : ContDiffAt ℝ ∞ (Coordinates.chartGramOnE (I := I) g α i j) y :=
     hcd.contDiffAt (isOpen_interior.mem_nhds hy)
   have hderiv := hcdAt.fderiv_right (m := ∞) le_rfl
   exact hderiv.differentiableAt (by simp)
@@ -40,15 +40,15 @@ private lemma fderiv_chartGramOnE_diffAt_int
 private lemma partialDeriv_partialDeriv_chartGramOnE_eq_iteratedFDeriv_two
     (g : SmoothRiemannianMetric I M) (α : M) (i j m l : Fin (Module.finrank ℝ E))
     {y : E} (hy : y ∈ interior (extChartAt I α).target) :
-    partialDeriv (E := E) m (partialDeriv (E := E) l (chartGramOnE (I := I) g α i j)) y =
-      iteratedFDeriv ℝ 2 (chartGramOnE (I := I) g α i j) y
+    partialDeriv (E := E) m (partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) g α i j)) y =
+      iteratedFDeriv ℝ 2 (Coordinates.chartGramOnE (I := I) g α i j) y
         ![(chartModelBasis E) m, (chartModelBasis E) l] := by
-  have hl : (partialDeriv (E := E) l (chartGramOnE (I := I) g α i j))
-      = fun z : E => fderiv ℝ (chartGramOnE (I := I) g α i j) z ((chartModelBasis E) l) := by
+  have hl : (partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) g α i j))
+      = fun z : E => fderiv ℝ (Coordinates.chartGramOnE (I := I) g α i j) z ((chartModelBasis E) l) := by
     funext z; rfl
   rw [show partialDeriv (E := E) m
-        (partialDeriv (E := E) l (chartGramOnE (I := I) g α i j)) y
-      = fderiv ℝ (fun z : E => fderiv ℝ (chartGramOnE (I := I) g α i j) z
+        (partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) g α i j)) y
+      = fderiv ℝ (fun z : E => fderiv ℝ (Coordinates.chartGramOnE (I := I) g α i j) z
             ((chartModelBasis E) l)) y ((chartModelBasis E) m) from by rw [hl]; rfl]
   rw [iteratedFDeriv_two_apply]
   rw [fderiv_clm_apply (fderiv_chartGramOnE_diffAt_int (I := I) g α i j hy)
@@ -61,9 +61,9 @@ variable (g : P → SmoothRiemannianMetric I M) (α : M) (S : Set (P × M))
 private lemma jointGram_continuousOn
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 0
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (a b : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun q : P × M => chartGramOnE (I := I) (g q.1) α a b
+    ContinuousOn (fun q : P × M => Coordinates.chartGramOnE (I := I) (g q.1) α a b
       (extChartAt I α q.2)) S := by
   have hL := (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ ![]).continuous
   refine (hL.comp_continuousOn (h0 a b)).congr ?_
@@ -74,13 +74,13 @@ private lemma jointGram_continuousOn
 private lemma jointGramPartial_continuousOn
     (h1 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 1
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (l a b : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M =>
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) (g q.1) α a b)
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) (g q.1) α a b)
         (extChartAt I α q.2)) S := by
   have hL := (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 1 => E) ℝ
-    ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l]).continuous
+    ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l]).continuous
   refine (hL.comp_continuousOn (h1 a b)).congr ?_
   intro q _
   simp only [Function.comp_apply, ContinuousMultilinearMap.apply_apply,
@@ -91,14 +91,14 @@ private lemma jointGramPartialPartial_continuousOn
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h2 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 2
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (m l a b : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M =>
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) (g q.1) α a b))
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) (g q.1) α a b))
         (extChartAt I α q.2)) S := by
   have hL := (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 2 => E) ℝ
-    ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l]).continuous
+    ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l]).continuous
   refine (hL.comp_continuousOn (h2 a b)).congr ?_
   intro q hq
   have hy : extChartAt I α q.2 ∈ interior ((extChartAt I α).target : Set E) :=
@@ -109,17 +109,17 @@ private lemma jointGramPartialPartial_continuousOn
 
 private lemma jointDet_continuousOn
     (hentry : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : P × M => chartGramOnE (I := I) (g q.1) α a b
+      ContinuousOn (fun q : P × M => Coordinates.chartGramOnE (I := I) (g q.1) α a b
         (extChartAt I α q.2)) S) :
     ContinuousOn (fun q : P × M =>
-      (Matrix.of fun a b => chartGramOnE (I := I) (g q.1) α a b
+      (Matrix.of fun a b => Coordinates.chartGramOnE (I := I) (g q.1) α a b
         (extChartAt I α q.2)).det) S := by
   classical
   have hrewrite : (fun q : P × M =>
-      (Matrix.of fun a b => chartGramOnE (I := I) (g q.1) α a b (extChartAt I α q.2)).det)
+      (Matrix.of fun a b => Coordinates.chartGramOnE (I := I) (g q.1) α a b (extChartAt I α q.2)).det)
         = fun q : P × M => ∑ σ : Equiv.Perm (Fin (Module.finrank ℝ E)),
             (Equiv.Perm.sign σ : ℝ) * ∏ k : Fin (Module.finrank ℝ E),
-              chartGramOnE (I := I) (g q.1) α (σ k) k (extChartAt I α q.2) := by
+              Coordinates.chartGramOnE (I := I) (g q.1) α (σ k) k (extChartAt I α q.2) := by
     funext q; rw [Matrix.det_apply]; simp [Units.smul_def]
   rw [hrewrite]
   refine continuousOn_finsetSum _ (fun σ _ => ?_)
@@ -128,19 +128,19 @@ private lemma jointDet_continuousOn
 
 private lemma jointAdjugate_continuousOn
     (hentry : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : P × M => chartGramOnE (I := I) (g q.1) α a b
+      ContinuousOn (fun q : P × M => Coordinates.chartGramOnE (I := I) (g q.1) α a b
         (extChartAt I α q.2)) S)
     (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M =>
-      (Matrix.of fun a b => chartGramOnE (I := I) (g q.1) α a b
+      (Matrix.of fun a b => Coordinates.chartGramOnE (I := I) (g q.1) α a b
         (extChartAt I α q.2)).adjugate i j) S := by
   classical
   have hrewrite : (fun q : P × M =>
-      (Matrix.of fun a b => chartGramOnE (I := I) (g q.1) α a b (extChartAt I α q.2)).adjugate i
+      (Matrix.of fun a b => Coordinates.chartGramOnE (I := I) (g q.1) α a b (extChartAt I α q.2)).adjugate i
         j)
         = fun q : P × M => ∑ σ : Equiv.Perm (Fin (Module.finrank ℝ E)),
             (Equiv.Perm.sign σ : ℝ) * ∏ k : Fin (Module.finrank ℝ E),
-              ((Matrix.of fun a b => chartGramOnE (I := I) (g q.1) α a b
+              ((Matrix.of fun a b => Coordinates.chartGramOnE (I := I) (g q.1) α a b
                 (extChartAt I α q.2)).updateRow j (Pi.single i (1 : ℝ))) (σ k) k := by
     funext q; rw [Matrix.adjugate_apply, Matrix.det_apply]; simp [Units.smul_def]
   rw [hrewrite]
@@ -149,7 +149,7 @@ private lemma jointAdjugate_continuousOn
   refine continuousOn_finsetProd _ (fun k _ => ?_)
   by_cases hσk : σ k = j
   · have heq : (fun q : P × M =>
-        ((Matrix.of fun a b => chartGramOnE (I := I) (g q.1) α a b
+        ((Matrix.of fun a b => Coordinates.chartGramOnE (I := I) (g q.1) α a b
           (extChartAt I α q.2)).updateRow j
           (Pi.single i (1 : ℝ))) (σ k) k)
           = fun _ : P × M =>
@@ -157,29 +157,29 @@ private lemma jointAdjugate_continuousOn
       funext q; rw [hσk, Matrix.updateRow_self]
     rw [heq]; exact continuousOn_const
   · have heq : (fun q : P × M =>
-        ((Matrix.of fun a b => chartGramOnE (I := I) (g q.1) α a b
+        ((Matrix.of fun a b => Coordinates.chartGramOnE (I := I) (g q.1) α a b
           (extChartAt I α q.2)).updateRow j
           (Pi.single i (1 : ℝ))) (σ k) k)
           = fun q : P × M =>
-              chartGramOnE (I := I) (g q.1) α (σ k) k (extChartAt I α q.2) := by
+              Coordinates.chartGramOnE (I := I) (g q.1) α (σ k) k (extChartAt I α q.2) := by
       funext q; rw [Matrix.updateRow_ne hσk]; rfl
     rw [heq]; exact hentry (σ k) k
 
 private lemma jointInvGram_continuousOn
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (hentry : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : P × M => chartGramOnE (I := I) (g q.1) α a b
+      ContinuousOn (fun q : P × M => Coordinates.chartGramOnE (I := I) (g q.1) α a b
         (extChartAt I α q.2)) S)
     (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M =>
       chartInvGramOnE (I := I) (g q.1) α i j (extChartAt I α q.2)) S := by
   classical
   set Gmat : P × M → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun q => Matrix.of fun a b => chartGramOnE (I := I) (g q.1) α a b (extChartAt I α q.2)
+    fun q => Matrix.of fun a b => Coordinates.chartGramOnE (I := I) (g q.1) α a b (extChartAt I α q.2)
     with hGmat
-  have hGmat_eq : ∀ q : P × M, Gmat q = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) α
+  have hGmat_eq : ∀ q : P × M, Gmat q = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g q.1) α
       ((extChartAt I α).symm (extChartAt I α q.2)) := by
-    intro q; ext a b; rw [hGmat]; simp only [Matrix.of_apply]; rw [chartGramOnE_def]
+    intro q; ext a b; rw [hGmat]; simp only [Matrix.of_apply]; rw [Coordinates.chartGramOnE_def]
   have hbase : ∀ q ∈ S, ((extChartAt I α).symm (extChartAt I α q.2)) ∈
       (trivializationAt E (TangentSpace I) α).baseSet := by
     intro q hq
@@ -192,11 +192,11 @@ private lemma jointInvGram_continuousOn
     intro q hq
     rw [chartInvGramOnE_def]
     unfold chartInvGramMatrix
-    have hpos := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g q.1) α (hbase q hq)
+    have hpos := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (g q.1) α (hbase q hq)
     rw [Matrix.inv_def]
-    change (Ring.inverse (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) α
+    change (Ring.inverse (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g q.1) α
             ((extChartAt I α).symm (extChartAt I α q.2))).det •
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) α
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g q.1) α
             ((extChartAt I α).symm (extChartAt I α q.2))).adjugate) i j =
       ((Gmat q).det)⁻¹ * (Gmat q).adjugate i j
     rw [Matrix.smul_apply, smul_eq_mul, hGmat_eq q]
@@ -206,23 +206,23 @@ private lemma jointInvGram_continuousOn
   refine ContinuousOn.mul ?_ (jointAdjugate_continuousOn g α S hentry i j)
   refine (jointDet_continuousOn g α S hentry).inv₀ ?_
   intro q hq
-  have hpos := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g q.1) α (hbase q hq)
-  have : (Gmat q).det = (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) α
+  have hpos := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (g q.1) α (hbase q hq)
+  have : (Gmat q).det = (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g q.1) α
       ((extChartAt I α).symm (extChartAt I α q.2))).det := by rw [hGmat_eq q]
   rw [this]; exact ne_of_gt hpos
 
 private lemma jointChartChristoffelBracket_continuousOn
     (h1 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 1
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (i j l : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M => chartChristoffelBracket (I := I) (g q.1) α i j l
       (extChartAt I α q.2)) S := by
   have heq : (fun q : P × M => chartChristoffelBracket (I := I) (g q.1) α i j l (extChartAt I α q.2))
       = fun q : P × M =>
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) (g q.1) α l j) (extChartAt I α q.2) +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) (g q.1) α l i) (extChartAt I α q.2) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) (g q.1) α i j)
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (Coordinates.chartGramOnE (I := I) (g q.1) α l j) (extChartAt I α q.2) +
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) (g q.1) α l i) (extChartAt I α q.2) -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) (g q.1) α i j)
               (extChartAt I α q.2) := by
     funext q; rfl
   rw [heq]
@@ -234,20 +234,20 @@ private lemma jointChartChristoffelBracketDeriv_continuousOn
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h2 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 2
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (m i j l : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M => chartChristoffelBracketDeriv (I := I) (g q.1) α m i j l
       (extChartAt I α q.2)) S := by
   have heq : (fun q : P × M => chartChristoffelBracketDeriv (I := I) (g q.1) α m i j l (extChartAt I α q.2))
       = fun q : P × M =>
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) (g q.1) α l j))
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (Coordinates.chartGramOnE (I := I) (g q.1) α l j))
                 (extChartAt I α q.2) +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) (g q.1) α l i))
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) (g q.1) α l i))
                 (extChartAt I α q.2) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) (g q.1) α i j))
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) (g q.1) α i j))
                 (extChartAt I α q.2) := by
     funext q; rfl
   rw [heq]
@@ -259,25 +259,25 @@ private lemma jointInvGramPartial_continuousOn
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 0
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (h1 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 1
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (m k l : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M =>
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) (g q.1) α k l)
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) (g q.1) α k l)
         (extChartAt I α q.2)) S := by
   classical
   have hentry : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : P × M => chartGramOnE (I := I) (g q.1) α a b
+      ContinuousOn (fun q : P × M => Coordinates.chartGramOnE (I := I) (g q.1) α a b
         (extChartAt I α q.2)) S :=
     fun a b => jointGram_continuousOn g α S h0 a b
   have heq : ∀ q ∈ S,
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) (g q.1) α k l) (extChartAt I α q.2) =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) (g q.1) α k l) (extChartAt I α q.2) =
         -∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) (g q.1) α k a (extChartAt I α q.2) *
               chartInvGramOnE (I := I) (g q.1) α b l (extChartAt I α q.2) *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) (g q.1) α a b)
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) (g q.1) α a b)
                 (extChartAt I α q.2) := by
     intro q hq
     exact partialDeriv_chartInvGramOnE_eq (I := I) (g q.1) α (extChartAt I α q.2) m k l
@@ -294,30 +294,30 @@ private lemma jointChristoffel_continuousOn
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 0
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (h1 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 1
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (i j k : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M =>
-      chartChristoffel (I := I) (g q.1) α i j k (extChartAt I α q.2)) S := by
+      ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α i j k (extChartAt I α q.2)) S := by
   classical
   have hentry : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : P × M => chartGramOnE (I := I) (g q.1) α a b
+      ContinuousOn (fun q : P × M => Coordinates.chartGramOnE (I := I) (g q.1) α a b
         (extChartAt I α q.2)) S :=
     fun a b => jointGram_continuousOn g α S h0 a b
-  have heq : (fun q : P × M => chartChristoffel (I := I) (g q.1) α i j k (extChartAt I α q.2))
+  have heq : (fun q : P × M => ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α i j k (extChartAt I α q.2))
       = fun q : P × M =>
           (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) (g q.1) α
               ((extChartAt I α).symm (extChartAt I α q.2)) k l *
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) (g q.1) α l j)
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (Coordinates.chartGramOnE (I := I) (g q.1) α l j)
                   (extChartAt I α q.2) +
-               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) (g q.1) α l i)
+               DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) (g q.1) α l i)
                   (extChartAt I α q.2) -
-               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) (g q.1) α i j)
+               DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) (g q.1) α i j)
                   (extChartAt I α q.2)) := by
-    funext q; rw [chartChristoffel_def]
+    funext q; rw [ChartBridge.chartChristoffel_def]
   rw [heq]
   refine ContinuousOn.mul continuousOn_const ?_
   refine continuousOn_finsetSum _ (fun l _ => ?_)
@@ -336,22 +336,22 @@ private lemma jointChristoffelPartial_continuousOn
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 0
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (h1 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 1
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (h2 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 2
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (m i j k : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M =>
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) (g q.1) α i j k)
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α i j k)
         (extChartAt I α q.2)) S := by
   classical
   have heq : ∀ q ∈ S,
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) (g q.1) α i j k) (extChartAt I α q.2) =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α i j k) (extChartAt I α q.2) =
         (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) (g q.1) α k l)
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) (g q.1) α k l)
               (extChartAt I α q.2) *
             chartChristoffelBracket (I := I) (g q.1) α i j l (extChartAt I α q.2) +
           chartInvGramOnE (I := I) (g q.1) α k l (extChartAt I α q.2) *
@@ -363,7 +363,7 @@ private lemma jointChristoffelPartial_continuousOn
   refine ContinuousOn.mul continuousOn_const ?_
   refine continuousOn_finsetSum _ (fun l _ => ?_)
   have hentry : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun q : P × M => chartGramOnE (I := I) (g q.1) α a b
+      ContinuousOn (fun q : P × M => Coordinates.chartGramOnE (I := I) (g q.1) α a b
         (extChartAt I α q.2)) S :=
     fun a b => jointGram_continuousOn g α S h0 a b
   refine ContinuousOn.add (ContinuousOn.mul ?_ ?_) (ContinuousOn.mul ?_ ?_)
@@ -376,37 +376,37 @@ private lemma jointRiemann_continuousOn
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 0
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (h1 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 1
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (h2 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 2
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (i j k r : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M =>
-      chartRiemannTensor (I := I) (g q.1) α i j k r (extChartAt I α q.2)) S := by
+      Curvature.chartRiemannTensor (I := I) (g q.1) α i j k r (extChartAt I α q.2)) S := by
   classical
-  have heq : (fun q : P × M => chartRiemannTensor (I := I) (g q.1) α i j k r
+  have heq : (fun q : P × M => Curvature.chartRiemannTensor (I := I) (g q.1) α i j k r
     (extChartAt I α q.2))
       = fun q : P × M =>
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartChristoffel (I := I) (g q.1) α i k r)
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α i k r)
               (extChartAt I α q.2) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartChristoffel (I := I) (g q.1) α i j r)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α i j r)
               (extChartAt I α q.2) +
             (∑ n : Fin (Module.finrank ℝ E),
-              (chartChristoffel (I := I) (g q.1) α j n r (extChartAt I α q.2) *
-                  chartChristoffel (I := I) (g q.1) α i k n (extChartAt I α q.2) -
-                chartChristoffel (I := I) (g q.1) α k n r (extChartAt I α q.2) *
-                  chartChristoffel (I := I) (g q.1) α i j n (extChartAt I α q.2))) := by
-    funext q; rw [chartRiemannTensor_def]
+              (ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α j n r (extChartAt I α q.2) *
+                  ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α i k n (extChartAt I α q.2) -
+                ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α k n r (extChartAt I α q.2) *
+                  ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α i j n (extChartAt I α q.2))) := by
+    funext q; rw [Curvature.chartRiemannTensor_def]
   rw [heq]
   refine ContinuousOn.add (ContinuousOn.sub ?_ ?_) ?_
   · exact jointChristoffelPartial_continuousOn g α S hgood h0 h1 h2 j i k r
   · exact jointChristoffelPartial_continuousOn g α S hgood h0 h1 h2 k i j r
   · refine continuousOn_finsetSum _ (fun n _ => ?_)
     have hΓ : ∀ a b c : Fin (Module.finrank ℝ E),
-        ContinuousOn (fun q : P × M => chartChristoffel (I := I) (g q.1) α a b c
+        ContinuousOn (fun q : P × M => ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α a b c
           (extChartAt I α q.2)) S :=
       fun a b c => jointChristoffel_continuousOn g α S hgood h0 h1 a b c
     exact ((hΓ j n r).mul (hΓ i k n)).sub ((hΓ k n r).mul (hΓ i j n))
@@ -415,21 +415,21 @@ private lemma jointRicci_continuousOn
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 0
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (h1 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 1
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (h2 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : P × M => iteratedFDeriv ℝ 2
-        (chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
+        (Coordinates.chartGramOnE (I := I) (g q.1) α a b) (extChartAt I α q.2)) S)
     (i k : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : P × M =>
-      chartRicciTensor (I := I) (g q.1) α i k (extChartAt I α q.2)) S := by
+      Curvature.chartRicciTensor (I := I) (g q.1) α i k (extChartAt I α q.2)) S := by
   classical
-  have heq : (fun q : P × M => chartRicciTensor (I := I) (g q.1) α i k (extChartAt I α q.2))
+  have heq : (fun q : P × M => Curvature.chartRicciTensor (I := I) (g q.1) α i k (extChartAt I α q.2))
       = fun q : P × M => ∑ j : Fin (Module.finrank ℝ E),
-          chartRiemannTensor (I := I) (g q.1) α i j k j (extChartAt I α q.2) := by
-    funext q; rw [chartRicciTensor_def]
+          Curvature.chartRiemannTensor (I := I) (g q.1) α i j k j (extChartAt I α q.2) := by
+    funext q; rw [Curvature.chartRicciTensor_def]
   rw [heq]
   refine continuousOn_finsetSum _ (fun j _ => ?_)
   exact jointRiemann_continuousOn g α S hgood h0 h1 h2 i j k j
@@ -438,22 +438,22 @@ theorem continuousOn_chart_curvature_tensor_components
     (g : P → SmoothRiemannianMetric I M) (α : M) (S : Set (P × M))
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h : ∀ i j k, k ≤ 2 → ContinuousOn (fun q : P × M =>
-      iteratedFDeriv ℝ k (chartGramOnE (I := I) (g q.1) α i j)
+      iteratedFDeriv ℝ k (Coordinates.chartGramOnE (I := I) (g q.1) α i j)
         (extChartAt I α q.2)) S) :
     (∀ i j k, ContinuousOn (fun q : P × M =>
-      chartChristoffel (I := I) (g q.1) α i j k (extChartAt I α q.2)) S) ∧
+      ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α i j k (extChartAt I α q.2)) S) ∧
     (∀ i j k l, ContinuousOn (fun q : P × M =>
-      chartRiemannTensor (I := I) (g q.1) α i j k l (extChartAt I α q.2)) S) ∧
+      Curvature.chartRiemannTensor (I := I) (g q.1) α i j k l (extChartAt I α q.2)) S) ∧
     (∀ i j, ContinuousOn (fun q : P × M =>
-      chartRicciTensor (I := I) (g q.1) α i j (extChartAt I α q.2)) S) := by
+      Curvature.chartRicciTensor (I := I) (g q.1) α i j (extChartAt I α q.2)) S) := by
   have h0 : ∀ a b : Fin (Module.finrank ℝ E), ContinuousOn (fun q : P × M =>
-      iteratedFDeriv ℝ 0 (chartGramOnE (I := I) (g q.1) α a b)
+      iteratedFDeriv ℝ 0 (Coordinates.chartGramOnE (I := I) (g q.1) α a b)
         (extChartAt I α q.2)) S := fun a b => h a b 0 (by norm_num)
   have h1 : ∀ a b : Fin (Module.finrank ℝ E), ContinuousOn (fun q : P × M =>
-      iteratedFDeriv ℝ 1 (chartGramOnE (I := I) (g q.1) α a b)
+      iteratedFDeriv ℝ 1 (Coordinates.chartGramOnE (I := I) (g q.1) α a b)
         (extChartAt I α q.2)) S := fun a b => h a b 1 (by norm_num)
   have h2 : ∀ a b : Fin (Module.finrank ℝ E), ContinuousOn (fun q : P × M =>
-      iteratedFDeriv ℝ 2 (chartGramOnE (I := I) (g q.1) α a b)
+      iteratedFDeriv ℝ 2 (Coordinates.chartGramOnE (I := I) (g q.1) α a b)
         (extChartAt I α q.2)) S := fun a b => h a b 2 (by norm_num)
   exact ⟨fun i j k => jointChristoffel_continuousOn g α S hgood h0 h1 i j k,
     fun i j k l => jointRiemann_continuousOn g α S hgood h0 h1 h2 i j k l,
@@ -467,34 +467,34 @@ private theorem continuousOn_metricScalarAt_of_chartGram_jets
     (g : P → SmoothRiemannianMetric I M) (α : M) (S : Set (P × M))
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h : ∀ i j k, k ≤ 2 → ContinuousOn (fun q : P × M =>
-      iteratedFDeriv ℝ k (chartGramOnE (I := I) (g q.1) α i j)
+      iteratedFDeriv ℝ k (Coordinates.chartGramOnE (I := I) (g q.1) α i j)
         (extChartAt I α q.2)) S) :
-    ContinuousOn (fun q : P × M => metricScalarAt (I := I) (g q.1) q.2) S := by
+    ContinuousOn (fun q : P × M => Curvature.metricScalarAt (I := I) (g q.1) q.2) S := by
   have h0 : ∀ a b : Fin (Module.finrank ℝ E), ContinuousOn (fun q : P × M =>
-      iteratedFDeriv ℝ 0 (chartGramOnE (I := I) (g q.1) α a b)
+      iteratedFDeriv ℝ 0 (Coordinates.chartGramOnE (I := I) (g q.1) α a b)
         (extChartAt I α q.2)) S := fun a b => h a b 0 (by norm_num)
   have h1 : ∀ a b : Fin (Module.finrank ℝ E), ContinuousOn (fun q : P × M =>
-      iteratedFDeriv ℝ 1 (chartGramOnE (I := I) (g q.1) α a b)
+      iteratedFDeriv ℝ 1 (Coordinates.chartGramOnE (I := I) (g q.1) α a b)
         (extChartAt I α q.2)) S := fun a b => h a b 1 (by norm_num)
   have h2 : ∀ a b : Fin (Module.finrank ℝ E), ContinuousOn (fun q : P × M =>
-      iteratedFDeriv ℝ 2 (chartGramOnE (I := I) (g q.1) α a b)
+      iteratedFDeriv ℝ 2 (Coordinates.chartGramOnE (I := I) (g q.1) α a b)
         (extChartAt I α q.2)) S := fun a b => h a b 2 (by norm_num)
   have hricci : ∀ i j : Fin (Module.finrank ℝ E), ContinuousOn (fun q : P × M =>
-      chartRicciTensor (I := I) (g q.1) α i j (extChartAt I α q.2)) S :=
+      Curvature.chartRicciTensor (I := I) (g q.1) α i j (extChartAt I α q.2)) S :=
     fun i j => jointRicci_continuousOn g α S hgood h0 h1 h2 i j
   have hframe : ∀ i j : Fin (Module.finrank ℝ E), ContinuousOn (fun q : P × M =>
-      ricciTensor (I := I) (g q.1) q.2
-        (chartBasisVecFiber (I := I) α i q.2)
-        (chartBasisVecFiber (I := I) α j q.2)) S := by
+      Curvature.ricciTensor (I := I) (g q.1) q.2
+        (Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
+        (Coordinates.Frame.chartBasisVecFiber (I := I) α j q.2)) S := by
     intro i j
     exact (hricci i j).congr
       (fun q hq => ricciTensor_chartBasisVec_alpha_eq (I := I) (g q.1) α i j (hgood q hq))
   refine (?_ : ContinuousOn (fun q : P × M => ∑ i : Fin (Module.finrank ℝ E),
       ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) (g q.1) α i j (extChartAt I α q.2) *
-          ricciTensor (I := I) (g q.1) q.2
-            (chartBasisVecFiber (I := I) α i q.2)
-            (chartBasisVecFiber (I := I) α j q.2)) S).congr
+          Curvature.ricciTensor (I := I) (g q.1) q.2
+            (Coordinates.Frame.chartBasisVecFiber (I := I) α i q.2)
+            (Coordinates.Frame.chartBasisVecFiber (I := I) α j q.2)) S).congr
     (fun q hq => DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq
       (I := I) (g q.1) α (hgood q hq))
   refine continuousOn_finsetSum _ (fun i _ => continuousOn_finsetSum _ (fun j _ => ?_))
@@ -505,20 +505,20 @@ theorem continuousOn_chart_curvature_components
     (g : P → SmoothRiemannianMetric I M) (α : M) (S : Set (P × M))
     (hgood : ∀ q ∈ S, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h : ∀ i j k, k ≤ 2 → ContinuousOn (fun q : P × M =>
-      iteratedFDeriv ℝ k (chartGramOnE (I := I) (g q.1) α i j)
+      iteratedFDeriv ℝ k (Coordinates.chartGramOnE (I := I) (g q.1) α i j)
         (extChartAt I α q.2)) S) :
     (∀ i j k, ContinuousOn (fun q : P × M =>
-      chartChristoffel (I := I) (g q.1) α i j k (extChartAt I α q.2)) S) ∧
+      ChartBridge.Christoffel.chartChristoffel (I := I) (g q.1) α i j k (extChartAt I α q.2)) S) ∧
     (∀ i j k l, ContinuousOn (fun q : P × M =>
-      chartRiemannTensor (I := I) (g q.1) α i j k l (extChartAt I α q.2)) S) ∧
+      Curvature.chartRiemannTensor (I := I) (g q.1) α i j k l (extChartAt I α q.2)) S) ∧
     (∀ i j, ContinuousOn (fun q : P × M =>
-      chartRicciTensor (I := I) (g q.1) α i j (extChartAt I α q.2)) S) ∧
-    ContinuousOn (fun q : P × M => metricScalarAt (I := I) (g q.1) q.2) S := by
+      Curvature.chartRicciTensor (I := I) (g q.1) α i j (extChartAt I α q.2)) S) ∧
+    ContinuousOn (fun q : P × M => Curvature.metricScalarAt (I := I) (g q.1) q.2) S := by
   obtain ⟨hΓ, hR, hRic⟩ := continuousOn_chart_curvature_tensor_components g α S hgood h
   exact ⟨hΓ, hR, hRic, continuousOn_metricScalarAt_of_chartGram_jets g α S hgood h⟩
 
 end MetricScalar
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.ChartCurvature
 
 end

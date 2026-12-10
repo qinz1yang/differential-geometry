@@ -30,11 +30,9 @@ private theorem memLp_top_time_coefficient
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -44,48 +42,48 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 private theorem inv_densityOnEuclid_family_contDiffOn
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJ : J ⊆ D.regular) (α : M) :
     ContDiffOn ℝ ∞
-      (fun p : ℝ × EuclN => (densityOnEuclid (I := I) (G.metric p.1) α p.2)⁻¹)
-      (J ×ˢ chartTargetEuclid (I := I) α) := by
+      (fun p : ℝ × EuclN => (Elliptic.densityOnEuclid (I := I) (G.metric p.1) α p.2)⁻¹)
+      (J ×ˢ Elliptic.chartTargetEuclid (I := I) α) := by
   exact (densityOnEuclid_family_contDiffOn hG hJ α).inv
-    (fun p hp => (densityOnEuclid_pos (G.metric p.1) α hp.2).ne')
+    (fun p hp => (Elliptic.densityOnEuclid_pos (G.metric p.1) α hp.2).ne')
 
 private theorem inv_density_mul_weightedInvGramOnEuclid_family_contDiffOn
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJ : J ⊆ D.regular) (α : M)
     {Ω : Set EuclN}
     (hΩs : Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
     (i j : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (fun p : ℝ × EuclN =>
-      (densityOnEuclid (I := I) (G.metric p.1) α p.2)⁻¹ *
-        weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j p.2) (J ×ˢ Ω) := by
+      (Elliptic.densityOnEuclid (I := I) (G.metric p.1) α p.2)⁻¹ *
+        Elliptic.weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j p.2) (J ×ˢ Ω) := by
   exact ((inv_densityOnEuclid_family_contDiffOn hG hJ α).mono
-    (prod_mono Subset.rfl (hΩs.trans (image_mono interior_subset)))).mul
+    (_root_.Set.prod_mono Subset.rfl (hΩs.trans (image_mono interior_subset)))).mul
       (weightedInvGramOnEuclid_family_contDiffOn hG hJ α hΩs i j)
 
 private theorem inv_density_mul_weightedInvGramOnEuclid_fderiv_family_contDiffOn
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJ : J ⊆ D.regular) (α : M)
     {Ω : Set EuclN} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
     (i j : Fin (Module.finrank ℝ E)) (v : EuclN) :
     ContDiffOn ℝ ∞ (fun p : ℝ × EuclN =>
-      (densityOnEuclid (I := I) (G.metric p.1) α p.2)⁻¹ *
-        fderiv ℝ (weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j) p.2 v)
+      (Elliptic.densityOnEuclid (I := I) (G.metric p.1) α p.2)⁻¹ *
+        fderiv ℝ (Elliptic.weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j) p.2 v)
       (J ×ˢ Ω) := by
   exact ((inv_densityOnEuclid_family_contDiffOn hG hJ α).mono
-    (prod_mono Subset.rfl (hΩs.trans (image_mono interior_subset)))).mul
+    (_root_.Set.prod_mono Subset.rfl (hΩs.trans (image_mono interior_subset)))).mul
       ((weightedInvGramOnEuclid_family_fderiv_contDiffOn hG hJ α hΩ hΩs i j).clm_apply
         (contDiffOn_const (c := v)))
 
 private theorem inv_density_mul_weightedInvGramOnEuclid_fderiv_add_chartCoeff_family_contDiffOn
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJ : J ⊆ D.regular) (α : M)
     (X : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
@@ -95,8 +93,8 @@ private theorem inv_density_mul_weightedInvGramOnEuclid_fderiv_add_chartCoeff_fa
     (hΩs : Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
     (i : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (fun p : ℝ × EuclN =>
-      (∑ j, (densityOnEuclid (I := I) (G.metric p.1) α p.2)⁻¹ *
-        fderiv ℝ (weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j) p.2
+      (∑ j, (Elliptic.densityOnEuclid (I := I) (G.metric p.1) α p.2)⁻¹ *
+        fderiv ℝ (Elliptic.weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j) p.2
           (EuclideanSpace.single j 1)) +
         chartCoeffOnE (I := I) α (X p.1) i ((toEuclidean (E := E)).symm p.2))
       (J ×ˢ Ω) := by
@@ -105,38 +103,36 @@ private theorem inv_density_mul_weightedInvGramOnEuclid_fderiv_add_chartCoeff_fa
       inv_density_mul_weightedInvGramOnEuclid_fderiv_family_contDiffOn
         hG hJ α hΩ hΩs i j (EuclideanSpace.single j 1)
   · exact (chartCoeffOnE_comp_toEuclidean_symm_family_contDiffOn X α hX i).mono
-      (prod_mono hJ (hΩs.trans (image_mono interior_subset)))
+      (_root_.Set.prod_mono hJ (hΩs.trans (image_mono interior_subset)))
 
 private theorem densityOnEuclid_inv_mul_trace_sub_fderiv_time
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (α : M) {z : EuclN}
     (hz : z ∈ toEuclidean (E := E) '' interior (extChartAt I α).target)
     (a : ℝ) :
-    (densityOnEuclid (I := I) (G.metric t) α z)⁻¹ *
-      (densityOnEuclid (I := I) (G.metric t) α z *
+    (Elliptic.densityOnEuclid (I := I) (G.metric t) α z)⁻¹ *
+      (Elliptic.densityOnEuclid (I := I) (G.metric t) α z *
         ((1 / 2 : ℝ) * traceTimeDerivMetric (I := I) G.metric t
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) - a) -
-        fderiv ℝ (fun p : ℝ × EuclN => densityOnEuclid (I := I) (G.metric p.1) α p.2)
+        fderiv ℝ (fun p : ℝ × EuclN => Elliptic.densityOnEuclid (I := I) (G.metric p.1) α p.2)
           (t, z) (1, 0)) = -a := by
   rw [densityOnEuclid_family_fderiv_time_eq hG ht α hz]
-  have hρne := ne_of_gt (densityOnEuclid_pos (G.metric t) α ((image_mono interior_subset) hz))
+  have hρne := ne_of_gt (Elliptic.densityOnEuclid_pos (G.metric t) α ((image_mono interior_subset) hz))
   field_simp
   ring
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
 open Filter
 open scoped NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -172,9 +168,9 @@ private theorem normalize_source_sum {ι : Type*} [Fintype ι]
 
 theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -190,7 +186,7 @@ theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -263,17 +259,17 @@ theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   have hΩ₀W : closure Ω₀ ⊆ W := hΩ₀Ω.trans (subset_closure.trans hΩs)
-  let ρ := fun (p : ℝ × EuStd) => Laplacian.MetricExtension.densityOnEuclid (G.metric p.1) α p.2
-  let A := fun i j (p : ℝ × EuStd) => Laplacian.MetricExtension.weightedInvGramOnEuclid (G.metric p.1) α i j p.2
+  let ρ := fun (p : ℝ × EuStd) => Analysis.Elliptic.densityOnEuclid (G.metric p.1) α p.2
+  let A := fun i j (p : ℝ × EuStd) => Analysis.Elliptic.weightedInvGramOnEuclid (G.metric p.1) α i j p.2
   let P := fun i j p => (ρ p)⁻¹ * A i j p
   let Q := fun i (p : ℝ × EuStd) =>
     (∑ j, (ρ p)⁻¹ * fderiv ℝ (fun z => A i j (p.1,z)) p.2 (EuclideanSpace.single j 1)) +
-      Integral.DivergenceTheorem.chartCoeffOnE (I := I_hs) α (X p.1) i ((toEuclidean (E := EuN)).symm p.2)
+      DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeffOnE (I := I_hs) α (X p.1) i ((toEuclidean (E := EuN)).symm p.2)
   have hP (i j) : ContDiffOn ℝ ∞ (P i j) (D.regular ×ˢ W) :=
-    Laplacian.MetricExtension.inv_density_mul_weightedInvGramOnEuclid_family_contDiffOn
+    Parabolic.Dirichlet.inv_density_mul_weightedInvGramOnEuclid_family_contDiffOn
       hG Subset.rfl α Subset.rfl i j
   have hQ (i) : ContDiffOn ℝ ∞ (Q i) (D.regular ×ˢ W) :=
-    Laplacian.MetricExtension.inv_density_mul_weightedInvGramOnEuclid_fderiv_add_chartCoeff_family_contDiffOn
+    Parabolic.Dirichlet.inv_density_mul_weightedInvGramOnEuclid_fderiv_add_chartCoeff_family_contDiffOn
       hG Subset.rfl α X hXsmooth hW Subset.rfl i
   have hbound (b : ℝ × EuStd → ℝ) (hb : ContDiffOn ℝ ∞ b (D.regular ×ˢ W)) :
       MemLp b ∞ ν ∧ ∀ k, MemLp (fun p =>
@@ -337,9 +333,9 @@ theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
   have hRsum : R =ᵐ[ν] fun p => ∑ i, B i p * Y i p := by
     filter_upwards [hformula, hU₀, ae_all_iff.mpr hV₀, hsupport] with p hp hu hpv hpm
     have hρne : ρ p ≠ 0 :=
-      (Laplacian.MetricExtension.densityOnEuclid_pos (G.metric p.1) α
+      (Analysis.Elliptic.densityOnEuclid_pos (G.metric p.1) α
         ((image_mono interior_subset) (hΩ₀W (subset_closure hpm.2)))).ne'
-    have hcancel := Laplacian.MetricExtension.densityOnEuclid_inv_mul_trace_sub_fderiv_time
+    have hcancel := Parabolic.Dirichlet.densityOnEuclid_inv_mul_trace_sub_fderiv_time
       hG (hreg hpm.1) α (hΩ₀W (subset_closure hpm.2)) (a p.1)
     have hsum := normalize_source_sum (ρ p)
       (ρ p * ((1/2 : ℝ) * traceTimeDerivMetric (I := I_hs) G.metric p.1
@@ -348,7 +344,7 @@ theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
       (fun i j => A i j p)
       (fun i j => fderiv ℝ (fun z => A i j (p.1,z)) p.2 (EuclideanSpace.single j 1))
       (fun i j => H i j p)
-      (fun i => Integral.DivergenceTheorem.chartCoeffOnE (I := I_hs) α (X p.1) i
+      (fun i => DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeffOnE (I := I_hs) α (X p.1) i
         ((toEuclidean (E := EuN)).symm p.2))
       (fun i => V i p) hρne hcancel
     refine hp.trans (hsum.trans ?_)
@@ -366,9 +362,9 @@ theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv_and_spatial_weak_deriv
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -384,7 +380,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv_and_spatial_weak_deriv
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))

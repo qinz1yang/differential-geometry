@@ -10,7 +10,7 @@ public section
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Topology.MetricSpace
 
 variable {D Y ι : Type*} [MetricSpace D] [ProperSpace D] [MetricSpace Y] [ProperSpace Y]
 variable [Finite ι] {p : D} {q : Y} {ε : ℕ → ℝ}
@@ -100,4 +100,4 @@ theorem exists_isometry_family_subsequence_of_local_distortion
   intro j x hx
   exact (hφP i j x (hx.trans hiS)).trans hiη
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Topology.MetricSpace

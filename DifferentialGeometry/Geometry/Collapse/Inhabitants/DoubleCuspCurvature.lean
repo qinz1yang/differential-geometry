@@ -139,8 +139,7 @@ noncomputable section
 
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -248,7 +247,7 @@ end DifferentialGeometry.Geometry.Collapse
 
 section DoubleCuspStandingSequenceInst
 noncomputable section
-open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped ENNReal Manifold ContDiff
 
@@ -257,9 +256,9 @@ namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
 theorem doubleCuspMetric_volume (a : ℝ) (ha : 0 < a) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
       (doubleCuspMetric.{u} a ha) =
-      ENNReal.ofReal (a ^ 2) • Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3)
+      ENNReal.ofReal (a ^ 2) • Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 3)
         (productSet.{u} 2) (doubleCuspMetric.{u} 1 zero_lt_one) := by
   let w : ℝ → ℝ := fun r => Real.exp (doubleCuspLogProfile r)
   have hw : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ w :=
@@ -274,7 +273,7 @@ theorem doubleCuspMetric_volume (a : ℝ) (ha : 0 < a) :
     rw [doubleCuspRealMetric, SmoothRiemannianMetric.warpedProduct_inner]
     simp only [doubleCuspWarp, one_mul]
     rfl
-  have h := Integral.Measure.volume_warped_fiber_scale_pullback
+  have h := DifferentialGeometry.Geometry.Metric.WarpedProduct.volume_warped_fiber_scale_pullback
     (I := 𝓡∂ 3) (J := torusModel) (M := productSet.{u} 2) (N := Topology.Torus)
     (by simp : Module.finrank ℝ
       (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) = 2)
@@ -282,7 +281,7 @@ theorem doubleCuspMetric_volume (a : ℝ) (ha : 0 < a) :
     Hyperbolic.standardCuspTorusMetric w hw hp
     doubleCuspCoordinate.{u} doubleCuspCoordinate_smooth.{u}
     doubleCuspCoordinate_immersion.{u} a ha
-  change Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
+  change Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
     ((doubleCuspRealMetric a ha).pullback doubleCuspCoordinate.{u}
       doubleCuspCoordinate_smooth.{u} doubleCuspCoordinate_immersion.{u}) = _ at h
   rw [he] at h
@@ -290,12 +289,12 @@ theorem doubleCuspMetric_volume (a : ℝ) (ha : 0 < a) :
 
 theorem exists_doubleCuspMetric_volume_bound :
     ∃ V : ℝ, 0 < V ∧ ∀ (a : ℝ) (ha : 0 < a),
-      Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
         (doubleCuspMetric.{u} a ha) univ ≤ ENNReal.ofReal (a ^ 2 * V) := by
-  let μ := Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)
     (doubleCuspMetric.{u} 1 zero_lt_one)
   let hfin : IsFiniteMeasure μ :=
-    Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
   refine ⟨(μ univ).toReal + 1, by positivity, fun a ha => ?_⟩
   rw [doubleCuspMetric_volume a ha, smul_apply, smul_eq_mul]
   change ENNReal.ofReal (a ^ 2) * μ univ ≤ _
@@ -310,7 +309,7 @@ theorem exists_doubleCuspMetric_curvatureRadius_floor :
     ∃ R : ℝ, 0 < R ∧ R ≤ 1 ∧ ∀ (a : ℝ) (ha : 0 < a) (p : productSet.{u} 2),
       ENNReal.ofReal boundaryBufferDistance <
         distanceToBoundary annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) p →
-      ENNReal.ofReal R ≤ curvatureRadius (doubleCuspMetric.{u} a ha) p := by
+      ENNReal.ofReal R ≤ CurvatureRadius.curvatureRadius (doubleCuspMetric.{u} a ha) p := by
   obtain ⟨C, hC, hsec⟩ := exists_doubleCuspRealMetric_sectionalBound
   let R := 1 / (C + 1)
   have hR : 0 < R := by dsimp [R]; positivity
@@ -329,7 +328,7 @@ theorem exists_doubleCuspMetric_curvatureRadius_floor :
     rw [← one_div]
     exact (le_div_iff₀ (pow_pos hR 2)).2 hCRR
   refine ⟨R, hR, hR1, fun a ha p hp => ?_⟩
-  refine ofReal_le_curvatureRadius (doubleCuspMetric.{u} a ha) hR ?_
+  refine CurvatureRadius.ofReal_le_curvatureRadius (doubleCuspMetric.{u} a ha) hR ?_
   intro q hq
   have hb : ENNReal.ofReal R ≤
       distanceToBoundary annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) p :=
@@ -349,13 +348,13 @@ theorem doubleCuspControl_pos {B : ℝ} (hB : 0 ≤ B) (V : ℝ) (K : ℕ) (w : 
 
 theorem doubleCusp_curvatureDerivativesControlled (K : ℕ) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ ∀ (a : ℝ) (ha : 0 < a), a ≤ 1 → ∀ w₀ : ℝ, 0 < w₀ →
-      Riemannian.curvatureDerivativesControlled (doubleCuspMetric.{u} a ha) K A w₀ := by
+      CurvatureRadius.VolumeScale.curvatureDerivativesControlled (doubleCuspMetric.{u} a ha) K A w₀ := by
   obtain ⟨B, hB, hb⟩ := exists_doubleCuspMetric_derivative_bound.{u} K
   obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound.{u}
   refine ⟨doubleCuspControl B V K, doubleCuspControl_pos hB V K, ?_⟩
   intro a ha ha1 w₀ hw₀ p w r hw _hwc hr _hrR hv k hk q _hq
   have hwpos : 0 < w := hw₀.trans_le hw
-  have hball : ballVolume (doubleCuspMetric.{u} a ha) p r ≤ ENNReal.ofReal (a ^ 2 * V) :=
+  have hball : DifferentialGeometry.Geometry.Measure.ballVolume (doubleCuspMetric.{u} a ha) p r ≤ ENNReal.ofReal (a ^ 2 * V) :=
     (measure_mono (subset_univ _)).trans (hvol a ha)
   have hwr : w * r ^ 3 ≤ a ^ 2 * V :=
     (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp (hv.trans hball)
@@ -404,7 +403,7 @@ theorem exists_doubleCusp_standing_sequence (K : ℕ) :
         (∀ n, (B n).count = 2) ∧
         (∀ n, boundaryVolumeCollapsed annulusCircleCarrier.{u}
           (doubleCuspMetric.{u} (a n) (ha n)) (d n)) ∧
-        ∀ n, Riemannian.curvatureDerivativesControlled (doubleCuspMetric.{u} (a n) (ha n)) K A (d n) := by
+        ∀ n, CurvatureRadius.VolumeScale.curvatureDerivativesControlled (doubleCuspMetric.{u} (a n) (ha n)) K A (d n) := by
   obtain ⟨A, hA, hctrl⟩ := doubleCusp_curvatureDerivativesControlled.{u} K
   obtain ⟨V, hV, hvol⟩ := exists_doubleCuspMetric_volume_bound.{u}
   obtain ⟨R, hR, _hR1, hfloor⟩ := exists_doubleCuspMetric_curvatureRadius_floor.{u}

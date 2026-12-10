@@ -14,12 +14,12 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Manifold Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.Naturality.Pullback
+open DifferentialGeometry.Analysis.Integration.Measure
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Measure
 
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -56,18 +56,18 @@ theorem smallModel_ballVolume (g : SmoothRiemannianMetric I3 M)
     change riemannianEDistOf (S.metric g) p (S.diffeo.symm x) < ENNReal.ofReal r ↔
       riemannianEDistOf g (S.diffeo p) x < ENNReal.ofReal r
     rw [S.metric_edist, S.diffeo.apply_symm_apply]
-  · exact (isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (S.metric g) p)
+  · exact (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric g) p)
       continuous_const).measurableSet
 
 theorem smallModel_firstVolumeScale (g : SmoothRiemannianMetric I3 M)
     (p : S.Carrier) (w : ℝ) :
-    firstVolumeScale (S.metric g) p w = firstVolumeScale g (S.diffeo p) w := by
-  unfold firstVolumeScale
+    Volume.firstVolumeScale (S.metric g) p w = Volume.firstVolumeScale g (S.diffeo p) w := by
+  unfold Volume.firstVolumeScale
   simp only [smallModel_ballVolume]
 
 omit [SigmaCompactSpace M] in
 theorem smallModel_curvatureRadius (g : SmoothRiemannianMetric I3 M) (p : S.Carrier) :
-    curvatureRadius (S.metric g) p = curvatureRadius g (S.diffeo p) := by
+    CurvatureRadius.curvatureRadius (S.metric g) p = CurvatureRadius.curvatureRadius g (S.diffeo p) := by
   apply le_antisymm
   · refine iSup_le fun r => iSup_le fun hr => iSup_le fun hb => ?_
     apply le_iSup_of_le r
@@ -79,9 +79,9 @@ theorem smallModel_curvatureRadius (g : SmoothRiemannianMetric I3 M) (p : S.Carr
         rw [smallModel_ball_preimage]
         simpa only [mem_preimage, Diffeomorph.apply_symm_apply] using hy
       have hbS := hb (S.diffeo.symm y) hyS
-      have heq : Diffeomorph.pullbackMetricCross (S.metric g) S.diffeo.symm = g := by
-        rw [SmallManifoldModel.metric, Diffeomorph.pullbackMetricCross_trans,
-          Diffeomorph.symm_trans_self, Diffeomorph.pullbackMetricCross_refl]
+      have heq : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric g) S.diffeo.symm = g := by
+        rw [SmallManifoldModel.metric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans,
+          Diffeomorph.symm_trans_self, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
       simpa only [heq] using
         sectionalBoundedBelowAt_pullbackMetricCross (S.metric g) S.diffeo.symm y hbS
     exact le_iSup_of_le hbd le_rfl
@@ -104,8 +104,8 @@ theorem smallModel_curvatureDerivativeNorm (g : SmoothRiemannianMetric I3 M)
 omit [SigmaCompactSpace M] in
 theorem smallModel_curvDerivNorm (g : SmoothRiemannianMetric I3 M)
     (k : ℕ) (p : S.Carrier) :
-    CheegerGromovCompactness.curvDerivNorm k (S.metric g) p =
-      CheegerGromovCompactness.curvDerivNorm k g (S.diffeo p) :=
+    CurvatureOperator.Derivatives.curvDerivNorm k (S.metric g) p =
+      CurvatureOperator.Derivatives.curvDerivNorm k g (S.diffeo p) :=
   DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross g S.diffeo k p
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Geometry.Comparison

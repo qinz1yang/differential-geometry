@@ -26,6 +26,8 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 public section
 
 set_option autoImplicit false
@@ -34,18 +36,15 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold ENNReal
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u v w uE uH
 
@@ -62,7 +61,7 @@ theorem selected_center_adapted_coordinate_of_original_buffer {β ζ : ℝ}
       ∀ (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)),
       ∀ (i : M) (r : ℝ) (hr : 0 < r),
       (∀ y ∈ ball i (400 * r), SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * r⁻¹ ^ 2))) →
-      ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
+      ∀ (C : Type v) [MetricSpace C] (o : C), DifferentialGeometry.Geometry.Metric.RadialConeData o →
       ∀ {δ : ℝ}, @KleinerLottApprox M C (m.rescale r⁻¹ (inv_pos.mpr hr)) _ i o δ →
       δ < δstar → ∀ η : M → ℝ,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η {x | 3 / 40 ≤ r⁻¹ * dist x i ∧ r⁻¹ * dist x i ≤ 11} →
@@ -80,7 +79,7 @@ theorem selected_center_adapted_coordinate_of_original_buffer {β ζ : ℝ}
       letI := radialScaledManifold (m := mr) gr hmr lam hlam
       let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
       let ψ := fun x => lam * (η x - η q)
-      ∃ hEnorm : IsMetricNorm h,
+      ∃ hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h,
         ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
           ∃ (z : Z) (α : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), z)) β),
           (∀ x, (α.toFun x).fst = lam *
@@ -134,13 +133,13 @@ theorem exists_selected_zero_stratum_cover (hE : Module.finrank ℝ E = 3)
       letI m := inducedMetricSpace g
       ∀ (N C : M → Type v) [mN : ∀ i, MetricSpace (N i)] [∀ i, ProperSpace (N i)]
         [mC : ∀ i, MetricSpace (C i)] [∀ i, ProperSpace (C i)]
-        (n₀ : ∀ i, N i) (o : ∀ i, C i), (∀ i, RadialConeData (o i)) →
+        (n₀ : ∀ i, N i) (o : ∀ i, C i), (∀ i, DifferentialGeometry.Geometry.Metric.RadialConeData (o i)) →
       ∀ (δ : M → ℝ) (η : M → M → ℝ) (r ρ : M → ℝ), Continuous ρ →
       ∀ (hρpos : ∀ p, 0 < ρ p) {T U : ℝ} (hT : 0 < T), 20 * Λ' ≤ T → T ≤ U →
       ∀ (hlower : ∀ p, T * ρ p ≤ r p), (∀ p, r p ≤ U * ρ p) →
       ∃ J : Set M, J.Finite ∧ J.PairwiseDisjoint (fun i => ball i (r i)) ∧
         (∀ i ∈ J, (ball i (r i) ∩
-          {q | @splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0}
+          {q | @SplittingRank.splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0}
           ).Nonempty) ∧
         (∀ i ∈ J, ∀ q, dist i q ≤ 10 * r i → r q ≤ 20 * r i ∧ T / 20 ≤ r i / ρ q) ∧
         ((∀ i ∈ J,
@@ -162,10 +161,10 @@ theorem exists_selected_zero_stratum_cover (hE : Module.finrank ℝ E = 3)
             ∀ x y, |(η i x - (r i)⁻¹ * dist i x) - (η i y - (r i)⁻¹ * dist i y)| ≤
               ε * ((r i)⁻¹ * dist x y)) →
           (∀ i ∈ J, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
-            @HasEuclideanSplitting.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q 1
+            @SplittingRank.HasEuclideanSplitting.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q 1
               (β 1) ∧
-            @splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0) ∧
-          {q | @splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} ⊆
+            @SplittingRank.splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0) ∧
+          {q | @SplittingRank.splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} ⊆
             ⋃ i ∈ J, ball i (r i / 10) ∧
           (∀ i ∈ J, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
             ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
@@ -194,7 +193,7 @@ theorem exists_selected_zero_stratum_cover (hE : Module.finrank ℝ E = 3)
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η i x - η i q)
-            ∃ hEnorm : IsMetricNorm h,
+            ∃ hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h,
               ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
                 ∃ (z : Z) (α : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)),
                 (∀ x, (α.toFun x).fst = lam *
@@ -293,7 +292,7 @@ theorem exists_selected_zero_ball_of_mem_zero_stratum (hE : Module.finrank ℝ E
       letI m := inducedMetricSpace g
       ∀ (N C : M → Type v) [mN : ∀ i, MetricSpace (N i)] [∀ i, ProperSpace (N i)]
         [mC : ∀ i, MetricSpace (C i)] [∀ i, ProperSpace (C i)]
-        (n₀ : ∀ i, N i) (o : ∀ i, C i), (∀ i, RadialConeData (o i)) →
+        (n₀ : ∀ i, N i) (o : ∀ i, C i), (∀ i, DifferentialGeometry.Geometry.Metric.RadialConeData (o i)) →
       ∀ (δ : M → ℝ) (η : M → M → ℝ) (r ρ : M → ℝ), Continuous ρ →
       ∀ (hρpos : ∀ p, 0 < ρ p) {T U : ℝ} (hT : 0 < T), 20 * Λ' ≤ T → T ≤ U →
       ∀ (hlower : ∀ p, T * ρ p ≤ r p), (∀ p, r p ≤ U * ρ p) →
@@ -316,10 +315,10 @@ theorem exists_selected_zero_ball_of_mem_zero_stratum (hE : Module.finrank ℝ E
               {x | 3 / 40 ≤ (r i)⁻¹ * dist x i ∧ (r i)⁻¹ * dist x i ≤ 11} ∧
             ∀ x y, |(η i x - (r i)⁻¹ * dist i x) - (η i y - (r i)⁻¹ * dist i y)| ≤
               ε * ((r i)⁻¹ * dist x y)) →
-          ∀ q, @splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0 →
+          ∀ q, @SplittingRank.splittingRank.{u, 0} M (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0 →
           ∃ i ∈ J, dist i q < r i / 10 ∧
             (∀ x, r i / 10 ≤ dist i x → dist i x ≤ 10 * r i →
-              @splittingRank.{u, 0} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x β 3 ≠ 0 ∧
+              @SplittingRank.splittingRank.{u, 0} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x β 3 ≠ 0 ∧
               ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
                 ∃ (z : Z) (F : @KleinerLottApprox M
                   (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))

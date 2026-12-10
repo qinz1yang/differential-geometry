@@ -13,9 +13,8 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -37,7 +36,7 @@ theorem chartVossWeylIntegrand_contDiffOn_prod
       ContDiffAt ℝ ∞
         (fun p : P × E => scalarOnE (I := I) α (f p.1) p.2) (p₀, y) := by
     intro y hy
-    exact ((scalarOnE_contDiffOn_prod α hf).mono (Set.prod_mono Subset.rfl
+    exact ((Coordinates.Fields.scalarOnE_contDiffOn_prod α hf).mono (Set.prod_mono Subset.rfl
       interior_subset)).contDiffAt ((hS.prod isOpen_interior).mem_nhds ⟨hp₀, hy⟩)
   have hpd : ∀ (i : Fin (Module.finrank ℝ E)) (y : E),
       y ∈ interior (extChartAt I α).target →
@@ -121,7 +120,7 @@ theorem hasDerivAt_chartVossWeylLaplacian
       ContDiffAt ℝ ∞
         (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2) (t, y) := by
     intro y hy
-    exact ((scalarOnE_contDiffOn_prod α hf).mono (Set.prod_mono Subset.rfl
+    exact ((Coordinates.Fields.scalarOnE_contDiffOn_prod α hf).mono (Set.prod_mono Subset.rfl
       interior_subset)).contDiffAt ((hJ.prod isOpen_interior).mem_nhds ⟨ht, hy⟩)
   have hpd : ∀ (j : Fin (Module.finrank ℝ E)) (y : E),
       y ∈ interior (extChartAt I α).target →

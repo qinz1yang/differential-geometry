@@ -17,11 +17,12 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.exists_stage_left_window
+theorem exists_stage_left_window
     (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon)
     (hage : H.time (H.activeStage v) < (v : ℝ))
     (p q : (H.stageAt v).Carrier) {X : ℝ≥0∞}
@@ -52,7 +53,7 @@ theorem ObservedHistory.exists_stage_left_window
   obtain ⟨η, hη, hmargin⟩ := ENNReal.lt_iff_exists_add_pos_lt.mp hlimit
   have hηreal : 0 < (η : ℝ) := by exact_mod_cast hη
   obtain ⟨d, hd, hnear⟩ :=
-    OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ambient_edist_le
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ambient_edist_le
       G L p' q' (ne_top_of_lt hlimit) (η : ℝ) hηreal
   refine ⟨d, hd, ?_⟩
   intro u hu
@@ -60,4 +61,4 @@ theorem ObservedHistory.exists_stage_left_window
   rw [hmetric] at hbound
   exact hbound.trans_lt (by simpa only [ENNReal.ofReal_coe_nnreal] using hmargin)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -7,14 +7,13 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 
-namespace DifferentialGeometry.Analysis.Spectral
+namespace DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct
 
 open scoped ContDiff _root_.Manifold _root_.Topology ENNReal
 open MeasureTheory
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -33,18 +32,16 @@ noncomputable def fiberLpFun
   Real.sqrt
     (riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x))
 
-end DifferentialGeometry.Analysis.Spectral
+end DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct
 
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_nonneg)
 
 open scoped ContDiff _root_.Manifold _root_.Topology ENNReal
 open MeasureTheory
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -57,4 +54,4 @@ variable
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct

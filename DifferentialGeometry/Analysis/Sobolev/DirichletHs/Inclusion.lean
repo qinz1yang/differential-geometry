@@ -10,10 +10,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Hs
+namespace DifferentialGeometry.Analysis.Sobolev
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -21,17 +21,17 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev Inclusion.halfSpaceModel (n : ℕ) [NeZero n] :
+abbrev DirichletHs.Inclusion.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-lemma dirichletSobolevWeight_mono {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M}
+lemma dirichletSobolevWeight_mono {g : SmoothRiemannianMetric (DirichletHs.Inclusion.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) {τ σ : ℝ} (hτσ : τ ≤ σ) :
     dirichletSobolevWeight i τ ≤
       dirichletSobolevWeight i σ := by
@@ -118,7 +118,7 @@ lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
 
 end DirichletHs
 
-def dirichletHsInclusion {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M} {τ σ : ℝ}
+def dirichletHsInclusion {g : SmoothRiemannianMetric (DirichletHs.Inclusion.halfSpaceModel n) M} {τ σ : ℝ}
     (hτσ : τ ≤ σ) :
     DirichletHs g σ →L[ℝ]
       DirichletHs g τ :=
@@ -364,9 +364,9 @@ lemma norm_toL2Fun_le {σ : ℝ} (hσ : 0 ≤ σ)
 
 end DirichletHs
 
-def dirichletHsToL2 {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M} {σ : ℝ} (hσ : 0 ≤ σ) :
+def dirichletHsToL2 {g : SmoothRiemannianMetric (DirichletHs.Inclusion.halfSpaceModel n) M} {σ : ℝ} (hσ : 0 ≤ σ) :
     DirichletHs g σ →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.halfSpaceModel n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHs.Inclusion.halfSpaceModel n) (M := M) g) :=
   LinearMap.mkContinuous
     { toFun := DirichletHs.toL2Fun hσ
       map_add' := DirichletHs.toL2Fun_add hσ
@@ -405,9 +405,9 @@ theorem dirichletHsToL2_injective {σ : ℝ} (hσ : 0 ≤ σ) :
 
 end DirichletHs
 
-def dirichletHsZeroEquivL2 (g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M) :
+def dirichletHsZeroEquivL2 (g : SmoothRiemannianMetric (DirichletHs.Inclusion.halfSpaceModel n) M) :
     DirichletHs g 0 ≃ₗᵢ[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.halfSpaceModel n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletHs.Inclusion.halfSpaceModel n) (M := M) g) :=
   (DirichletHs.rescaleEquivL2
     (g := g) (σ := 0)).trans
     (dirichletLaplacianHilbertBasis g).repr.symm
@@ -442,7 +442,7 @@ theorem dirichletHsZeroEquivL2_dirichletL2Coeff
 end DirichletHs
 
 theorem dirichletHsToL2_comp_dirichletHsInclusion
-    {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M} {τ σ : ℝ}
+    {g : SmoothRiemannianMetric (DirichletHs.Inclusion.halfSpaceModel n) M} {τ σ : ℝ}
     (hτ : 0 ≤ τ) (hτσ : τ ≤ σ) :
     (dirichletHsToL2 (g := g) hτ).comp
         (dirichletHsInclusion (g := g) hτσ) =
@@ -468,7 +468,7 @@ theorem dirichletHsToL2_comp_dirichletHsInclusion
   rw [hlhs, hrhs]
 
 theorem dirichletHsToL2_dirichletHsInclusion
-    {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M} {τ σ : ℝ}
+    {g : SmoothRiemannianMetric (DirichletHs.Inclusion.halfSpaceModel n) M} {τ σ : ℝ}
     (hτ : 0 ≤ τ) (hτσ : τ ≤ σ)
     (T : DirichletHs g σ) :
     dirichletHsToL2 (g := g) hτ
@@ -478,9 +478,9 @@ theorem dirichletHsToL2_dirichletHsInclusion
     (g := g) hτ hτσ
   exact congrArg (fun L => L T) h
 
-end Hs
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev
 
 end

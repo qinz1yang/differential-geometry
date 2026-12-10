@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Set Function Module Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.VectorBundle
+namespace DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.VectorBundle
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 
@@ -36,14 +36,14 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 theorem norm_unitDiscCore_symm_eq_one_iff {e : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, F)) IN
     (TotalSpace F V) N ∞} (hd : Module.finrank ℝ (E2 × F) = 2 + 1) {T : ℝ} (hT : 0 < T)
     {x : {x : N // ‖(e.symm x).2‖ ≤ T}} :
-    letI := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
-    letI := discCoreChartedSpace e hd T hT
-    ‖((unitDiscCoreDiffeomorph e hd T hT).symm x).val.2‖ = 1 ↔ ‖(e.symm x.val).2‖ = T := by
-  let csNorm_LPA02 := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
-  let csCore_LPA02 := discCoreChartedSpace e hd T hT
-  have h := unitDiscCoreDiffeomorph_apply e hd T hT ((unitDiscCoreDiffeomorph e hd T hT).symm x)
+    letI := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+    letI := DifferentialGeometry.Topology.VectorBundle.discCoreChartedSpace e hd T hT
+    ‖((DifferentialGeometry.Topology.VectorBundle.unitDiscCoreDiffeomorph e hd T hT).symm x).val.2‖ = 1 ↔ ‖(e.symm x.val).2‖ = T := by
+  let csNorm_LPA02 := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+  let csCore_LPA02 := DifferentialGeometry.Topology.VectorBundle.discCoreChartedSpace e hd T hT
+  have h := DifferentialGeometry.Topology.VectorBundle.unitDiscCoreDiffeomorph_apply e hd T hT ((DifferentialGeometry.Topology.VectorBundle.unitDiscCoreDiffeomorph e hd T hT).symm x)
   rw [Diffeomorph.apply_symm_apply] at h
-  generalize (unitDiscCoreDiffeomorph e hd T hT).symm x = z at h ⊢
+  generalize (DifferentialGeometry.Topology.VectorBundle.unitDiscCoreDiffeomorph e hd T hT).symm x = z at h ⊢
   have hzT : ‖(e.symm x.val).2‖ = T * ‖z.val.2‖ := by
     rw [h, e.symm_apply_apply]
     change ‖T • z.val.2‖ = T * ‖z.val.2‖
@@ -63,23 +63,23 @@ theorem exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map
     (hνsurj : ∀ z : TotalSpace F V, ‖z.2‖ = 1 → ∃ x, ν x = z)
     (hνneg : ∀ x, ν (-x) = ⟨(ν x).proj, -(ν x).2⟩)
     (hνloc : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ (fun x => (ν x).proj)) (T : ℝ) (hT : 0 < T) :
-    letI := discCoreChartedSpace e hd T hT
+    letI := DifferentialGeometry.Topology.VectorBundle.discCoreChartedSpace e hd T hT
     ∃ (c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
       (f : {x : N // ‖(e.symm x).2‖ ≤ T} → projectiveThreeSpaceLift.{u}.Carrier),
       IsSmoothEmbedding (morseModelWithCornersHalfSpace 2) (𝓡 3) ∞ f ∧
       range f = {y | y ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1} ∧
       ∀ x, f x ∈ c.chart '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ↔
         ‖(e.symm x.val).2‖ = T := by
-  let csNorm_LPA02 := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
-  let csCore_LPA02 := discCoreChartedSpace e hd T hT
-  let csNormT_LPA02 := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd T hT
-  let mfNormT_LPA02 := normClosedDiscBundle_isManifold (IB := 𝓡 2) (V := V) hd T hT
+  let csNorm_LPA02 := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+  let csCore_LPA02 := DifferentialGeometry.Topology.VectorBundle.discCoreChartedSpace e hd T hT
+  let csNormT_LPA02 := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd T hT
+  let mfNormT_LPA02 := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundle_isManifold (IB := 𝓡 2) (V := V) hd T hT
   let mfCore_LPA02 := DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-    (I := morseModelWithCornersHalfSpace 2) (n := ∞) (discCoreHomeomorph e T).symm
+    (I := morseModelWithCornersHalfSpace 2) (n := ∞) (DifferentialGeometry.Topology.VectorBundle.discCoreHomeomorph e T).symm
   obtain ⟨c, f, hf, hrange, hbd⟩ :=
-    exists_puncturedRP3_embedding_boundary_of_antipodal_unit_map.{u} hd ν hν hνS hνinj hνsurj
+    ZeroModel.VectorBundle.exists_puncturedRP3_embedding_boundary_of_antipodal_unit_map.{u} hd ν hν hνS hνinj hνsurj
       hνneg hνloc
-  let Φ := unitDiscCoreDiffeomorph e hd T hT
+  let Φ := DifferentialGeometry.Topology.VectorBundle.unitDiscCoreDiffeomorph e hd T hT
   refine ⟨c, f ∘ Φ.symm, hf.comp_diffeomorph Φ.symm, ?_, fun x => ?_⟩
   · calc
       range (f ∘ Φ.symm) = range f := by
@@ -103,17 +103,17 @@ theorem exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map
       ν (x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -y) = ⟨(ν (x, y)).proj, -(ν (x, y)).2⟩)
     (hνloc : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p => (ν p).proj))
     (T : ℝ) (hT : 0 < T) :
-    letI := discCoreChartedSpace e hd T hT
+    letI := DifferentialGeometry.Topology.VectorBundle.discCoreChartedSpace e hd T hT
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-        {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
-      ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0 := by
-  let csNorm_LPA02 := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
-  let csCore_LPA02 := discCoreChartedSpace e hd T hT
+        {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} ∞,
+      ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction (Φ x).val = 0 := by
+  let csNorm_LPA02 := DifferentialGeometry.Topology.VectorBundle.normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
+  let csCore_LPA02 := DifferentialGeometry.Topology.VectorBundle.discCoreChartedSpace e hd T hT
   obtain ⟨Φ₀, hΦ₀⟩ :=
-    exists_mobiusBundleSet_diffeomorph_boundary_of_klein_unit_map.{u} hd ν hν hνS hνinj hνsurj
+    ZeroModel.VectorBundle.exists_mobiusBundleSet_diffeomorph_boundary_of_klein_unit_map.{u} hd ν hν hνS hνinj hνsurj
       hνneg hνloc
-  refine ⟨(unitDiscCoreDiffeomorph e hd T hT).symm.trans Φ₀, fun x => ?_⟩
+  refine ⟨(DifferentialGeometry.Topology.VectorBundle.unitDiscCoreDiffeomorph e hd T hT).symm.trans Φ₀, fun x => ?_⟩
   rw [← norm_unitDiscCore_symm_eq_one_iff (e := e) hd hT (x := x)]
   exact hΦ₀ _
 
-end DifferentialGeometry.Topology.VectorBundle
+end DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.VectorBundle

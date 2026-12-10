@@ -16,7 +16,6 @@ public section
 noncomputable section
 
 open Set MeasureTheory Filter ContinuousLinearMap
-open DifferentialGeometry.Topology
 open scoped NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Geometry
@@ -152,14 +151,14 @@ private theorem integrable_cone_firstMoment (p : F) {a : ℝ → F} {K : ℝ≥0
 theorem euclideanArea_periodicLoopCone_le_firstMoment
     (p : F) {a : ℝ → F} {K : ℝ≥0}
     (ha : Function.Periodic a 1) (hLip : LipschitzWith K a) :
-    euclideanArea (periodicLoopCone p ha) (Metric.closedBall (0 : ℂ) 1) ≤
+    euclideanArea (Analysis.Calculus.Interpolation.periodicLoopCone p ha) (Metric.closedBall (0 : ℂ) 1) ≤
       (1 / 2 : ℝ) * ∫ t in Icc (0 : ℝ) 1, ‖a t - p‖ * ‖deriv a t‖ := by
   borelize F
-  let g := periodicLoopCone p ha
+  let g := Analysis.Calculus.Interpolation.periodicLoopCone p ha
   let e := euclideanAreaDensity g
   let q (t : ℝ) := ‖a t - p‖ * ‖deriv a t‖
   let μ : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)
-  obtain ⟨C, hC⟩ := exists_lipschitzWith_periodicLoopCone p ha hLip
+  obtain ⟨C, hC⟩ := Analysis.Calculus.Interpolation.exists_lipschitzWith_periodicLoopCone p ha hLip
   have hemeas : Measurable e := measurable_euclideanAreaDensity g
   have heb (z : ℂ) : ‖e z‖ ≤ (C : ℝ) ^ 2 := by
     rw [Real.norm_of_nonneg (euclideanAreaDensity_nonneg g z)]
@@ -192,7 +191,7 @@ theorem euclideanArea_periodicLoopCone_le_firstMoment
   have hbound : ∀ᵐ z ∂μ.prod μ, (2 * Real.pi) * w z ≤ z.1 * q z.2 := by
     filter_upwards [hrad, had] with z hz hza
     have hp := normalized_polar_fderiv_twoJacobian_le g hz
-    have hc := fderiv_periodicLoopCone_normalized_polar p ha hz hza
+    have hc := Analysis.Calculus.Interpolation.fderiv_periodicLoopCone_normalized_polar p ha hz hza
     rw [hc.1, hc.2] at hp
     have hj := twoJacobian_smul (a z.2 - p) (deriv a z.2) 1 z.1
     simp only [one_smul, one_mul, abs_of_pos hz] at hj
@@ -221,7 +220,7 @@ theorem euclideanArea_periodicLoopCone_le_radius_mul_length
     (p : F) {a : ℝ → F} {K : ℝ≥0}
     (ha : Function.Periodic a 1) (hLip : LipschitzWith K a)
     {R : ℝ} (hbound : ∀ t, ‖a t - p‖ ≤ R) :
-    euclideanArea (periodicLoopCone p ha) (Metric.closedBall (0 : ℂ) 1) ≤
+    euclideanArea (Analysis.Calculus.Interpolation.periodicLoopCone p ha) (Metric.closedBall (0 : ℂ) 1) ≤
       (R / 2) * ∫ t in Icc (0 : ℝ) 1, ‖deriv a t‖ := by
   have hi := integral_mono_ae (integrable_cone_firstMoment p hLip)
     ((integrable_norm_deriv_of_lipschitz hLip).const_mul R)

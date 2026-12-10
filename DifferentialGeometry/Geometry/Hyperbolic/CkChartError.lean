@@ -38,14 +38,14 @@ import all Mathlib.Topology.Neighborhoods
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open DifferentialGeometry.Geometry.Hyperbolic
 open Bundle Set Metric
 open scoped Manifold ContDiff Topology
@@ -79,7 +79,7 @@ theorem ckErr_le_chart (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       ContMDiffOn (𝓡 3) ((𝓡 3).prod 𝓘(ℝ, Tensor0SModel 2 ℝ (EuclideanSpace ℝ (Fin 3)))) ∞
         (fun p => (⟨p, T p⟩ : TotalSpace (Tensor0SModel 2 ℝ (EuclideanSpace ℝ (Fin 3)))
           (fun q => Tensor0SSpace 2 (𝓡 3) q))) W →
-      ∀ y ∈ K, tensor0SFiberNorm H.metric ((extChartAt (𝓡 3) c).symm y) (2 + j)
+      ∀ y ∈ K, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm H.metric ((extChartAt (𝓡 3) c).symm y) (2 + j)
           (iteratedMetricCovariantDerivative H.metric 2 T j ((extChartAt (𝓡 3) c).symm y)) ≤
         Cr * ∑ i ∈ Finset.range (j + 1), ‖iteratedFDeriv ℝ i (tensor0SModelInChart 2 c T) y‖)
     (F : H.Carrier → H.Carrier) (O : Set H.Carrier) (hO : IsOpen O)
@@ -99,7 +99,7 @@ theorem ckErr_le_chart (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     (extChartAt (𝓡 3) c).left_inv hqs
   have hrev := hr O hO hKO _ (errField_contMDiffOn H hO hF) _ hxK
   have hck : Geometry.Hyperbolic.ckErr H H.metric 1 F j q =
-      tensor0SFiberNorm H.metric ((extChartAt (𝓡 3) c).symm (extChartAt (𝓡 3) c q))
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm H.metric ((extChartAt (𝓡 3) c).symm (extChartAt (𝓡 3) c q))
         (2 + j) (iteratedMetricCovariantDerivative H.metric 2 (fun q : H.Carrier =>
           ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
             ((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q)).uncurryLeft) j
@@ -132,11 +132,11 @@ theorem hchart_of_model (H : FiniteVolumeHyperbolicModel.{u}) :
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → CkCloseInAtlas A D (k + 1) δ F →
           ∀ j : ℕ, j ≤ k → ∀ q ∈ D, Geometry.Hyperbolic.ckErr H H.metric 1 F j q ≤ ε := by
   intro A D k ε hD hDA hε
-  obtain ⟨δ, hδ, h⟩ := DifferentialGeometry.Geometry.Riemannian.exists_ck_err_lt_of_ck_close
+  obtain ⟨δ, hδ, h⟩ := DifferentialGeometry.Geometry.Metric.Pullback.exists_ck_err_lt_of_ck_close
     H.metric A hD hDA k ε hε
   refine ⟨δ, hδ, ?_⟩
   intro F O hO hDO hF hclose j hj q hq
   have h' := h F O hO hDO hF hclose j hj q hq
-  simpa only [Geometry.Hyperbolic.ckErr, DifferentialGeometry.Geometry.Riemannian.localPullMetricErrorSection, one_smul] using h'
+  simpa only [Geometry.Hyperbolic.ckErr, DifferentialGeometry.Geometry.Metric.Pullback.localPullMetricErrorSection, one_smul] using h'
 
 end DifferentialGeometry.Geometry.Hyperbolic

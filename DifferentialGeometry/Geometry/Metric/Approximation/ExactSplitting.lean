@@ -9,10 +9,10 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section General
 
@@ -34,17 +34,17 @@ theorem exactSplitting_curvature_and_product
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (e : M ≃ᵢ WithLp 2 (F × Y))
     (hsec : ∀ (x : M) (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     (∀ (p : F × {x : M // (e x).fst = 0}) (v w : TangentSpace IP p),
-      g.inner (splittingProductDiffeomorph g hr hnorm e p)
-        (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p v)
-        (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p w) =
-      inner ℝ v.1 w.1 + (inducedMetric g hr hnorm e).inner p.2 v.2 w.2) ∧
+      g.inner (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e p)
+        (mfderiv IP I (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e) p v)
+        (mfderiv IP I (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e) p w) =
+      inner ℝ v.1 w.1 + (DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).inner p.2 v.2 w.2) ∧
     ∀ (z : {x : M // (e x).fst = 0}) (v w : TangentSpace IZ z),
-      0 ≤ (inducedMetric g hr hnorm e).sectionalCurvature z v w := by
-  exact ⟨splittingProductDiffeomorph_metric g hr hnorm e,
-    inducedMetric_sectionalCurvature_nonneg g hr hnorm e hsec⟩
+      0 ≤ (DifferentialGeometry.Geometry.Metric.Splitting.inducedMetric g hr hnorm e).sectionalCurvature z v w := by
+  exact ⟨DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph_metric g hr hnorm e,
+    Curvature.inducedMetric_sectionalCurvature_nonneg g hr hnorm e hsec⟩
 
 
 theorem splittingProductDiffeomorph_apply
@@ -53,15 +53,15 @@ theorem splittingProductDiffeomorph_apply
     (hnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     ∀ p : F × {x : M // (e x).fst = 0},
-      splittingProductDiffeomorph g hr hnorm e p = splittingFactorProductEquiv e (toLp 2 p) := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+      DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e p = DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorProductEquiv e (toLp 2 p) := by
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   intro p
-  change (splittingProductDiffeomorph g hr hnorm e).toEquiv p = _
-  rw [splittingProductDiffeomorph_toEquiv]
+  change (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e).toEquiv p = _
+  rw [DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph_toEquiv]
   rfl
 
 theorem splittingProductDiffeomorph_vertical
@@ -70,19 +70,19 @@ theorem splittingProductDiffeomorph_vertical
     (hnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     ∀ (p : F × {x : M // (e x).fst = 0}) (a : F) (s : ℝ),
-      splittingProductDiffeomorph g hr hnorm e (p.1 + s • a, p.2) =
-        g.expMap (⟨splittingProductDiffeomorph g hr hnorm e p,
-          s • splittingFrame g e (splittingProductDiffeomorph g hr hnorm e p) a⟩ :
+      DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e (p.1 + s • a, p.2) =
+        g.expMap (⟨DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e p,
+          s • DifferentialGeometry.Geometry.Metric.Splitting.splittingFrame g e (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e p) a⟩ :
             TangentBundle I M) := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   intro p a s
-  rw [expMap_splittingFrame g hr hnorm e, splittingProductDiffeomorph_apply g hr hnorm e,
-    splittingProductDiffeomorph_apply g hr hnorm e, splittingFactorProductEquiv_apply,
-    splittingFactorProductEquiv_apply, e.apply_symm_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Splitting.expMap_splittingFrame g hr hnorm e, splittingProductDiffeomorph_apply g hr hnorm e,
+    splittingProductDiffeomorph_apply g hr hnorm e, DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorProductEquiv_apply,
+    DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorProductEquiv_apply, e.apply_symm_apply]
   rfl
 
 theorem mfderiv_splittingProductDiffeomorph_fst
@@ -91,19 +91,19 @@ theorem mfderiv_splittingProductDiffeomorph_fst
     (hnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     ∀ (p : F × {x : M // (e x).fst = 0}) (a : F),
-      mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p ((a, 0) : F × P) =
-        splittingFrame g e (splittingProductDiffeomorph g hr hnorm e p) a := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+      mfderiv IP I (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e) p ((a, 0) : F × P) =
+        DifferentialGeometry.Geometry.Metric.Splitting.splittingFrame g e (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e p) a := by
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   let _ : IsManifold IZ ((r : ℕ∞ω) + 2) {x : M // (e x).fst = 0} :=
-    splittingFactor_isManifold g hr hnorm e
+    DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold g hr hnorm e
   intro p a
-  let Ψ := splittingProductDiffeomorph g hr hnorm e
+  let Ψ := DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e
   let x := Ψ p
-  let w : E := splittingFrame g e x a
+  let w : E := DifferentialGeometry.Geometry.Metric.Splitting.splittingFrame g e x a
   have hr1 : 1 ≤ r := one_le_two.trans hr
   let c : ℝ → F × {x : M // (e x).fst = 0} := fun s => (p.1 + s • a, p.2)
   have hc0 : c 0 = p := by simp [c]
@@ -147,44 +147,44 @@ theorem splittingProduct_vertical_unit
     (hnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (e : M ≃ᵢ WithLp 2 (F × Y)) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
     ∀ (p : F × {x : M // (e x).fst = 0}) (u : F),
-      g.inner (splittingProductDiffeomorph g hr hnorm e p)
-          (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p ((u, 0) : F × P))
-          (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p ((u, 0) : F × P)) =
+      g.inner (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e p)
+          (mfderiv IP I (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e) p ((u, 0) : F × P))
+          (mfderiv IP I (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e) p ((u, 0) : F × P)) =
         ‖u‖ ^ 2 ∧
-      ∀ s : ℝ, splittingProductDiffeomorph g hr hnorm e (p.1 + s • u, p.2) =
-        g.expMap (⟨splittingProductDiffeomorph g hr hnorm e p,
-          s • mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p ((u, 0) : F × P)⟩ :
+      ∀ s : ℝ, DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e (p.1 + s • u, p.2) =
+        g.expMap (⟨DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e p,
+          s • mfderiv IP I (DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph g hr hnorm e) p ((u, 0) : F × P)⟩ :
             TangentBundle I M) := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace g hr hnorm e
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one g hr hnorm e
   intro p u
   rw [mfderiv_splittingProductDiffeomorph_fst g hr hnorm e p u]
   refine ⟨?_, splittingProductDiffeomorph_vertical g hr hnorm e p u⟩
-  rw [inner_splittingFrame g hr hnorm e, real_inner_self_eq_norm_sq]
+  rw [DifferentialGeometry.Geometry.Metric.Splitting.inner_splittingFrame g hr hnorm e, real_inner_self_eq_norm_sq]
 
 end General
 
 section RealLine
 
 theorem realFrame_exactSplitting_regularity :
-    letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
-      realFrameMetric_enorm realFrameSplitting.{0}
-    letI := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
-      realFrameMetric_enorm realFrameSplitting.{0}
-    CompleteSpace {x : ℝ // (realFrameSplitting.{0} x).fst = 0} ∧
-      ∀ p : ℝ × {x : ℝ // (realFrameSplitting.{0} x).fst = 0},
-        splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realFrameMetric_enorm
-            realFrameSplitting.{0} p =
-          realFrameSplitting.{0}.symm (toLp 2 (p.1, (realFrameSplitting.{0} p.2.val).snd)) := by
-  let _ := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
-    realFrameMetric_enorm realFrameSplitting.{0}
-  let _ := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
-    realFrameMetric_enorm realFrameSplitting.{0}
-  exact ⟨completeSpace_splittingFactor realFrameSplitting.{0}, fun p => rfl⟩
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace (r := 2) DifferentialGeometry.Geometry.Metric.Splitting.realFrameMetric le_rfl
+      DifferentialGeometry.Geometry.Metric.Splitting.realFrameMetric_enorm DifferentialGeometry.Geometry.Metric.Splitting.realFrameSplitting.{0}
+    letI := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one (r := 2) DifferentialGeometry.Geometry.Metric.Splitting.realFrameMetric le_rfl
+      DifferentialGeometry.Geometry.Metric.Splitting.realFrameMetric_enorm DifferentialGeometry.Geometry.Metric.Splitting.realFrameSplitting.{0}
+    CompleteSpace {x : ℝ // (DifferentialGeometry.Geometry.Metric.Splitting.realFrameSplitting.{0} x).fst = 0} ∧
+      ∀ p : ℝ × {x : ℝ // (DifferentialGeometry.Geometry.Metric.Splitting.realFrameSplitting.{0} x).fst = 0},
+        DifferentialGeometry.Geometry.Metric.Splitting.splittingProductDiffeomorph (r := 2) DifferentialGeometry.Geometry.Metric.Splitting.realFrameMetric le_rfl DifferentialGeometry.Geometry.Metric.Splitting.realFrameMetric_enorm
+            DifferentialGeometry.Geometry.Metric.Splitting.realFrameSplitting.{0} p =
+          DifferentialGeometry.Geometry.Metric.Splitting.realFrameSplitting.{0}.symm (toLp 2 (p.1, (DifferentialGeometry.Geometry.Metric.Splitting.realFrameSplitting.{0} p.2.val).snd)) := by
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactorChartedSpace (r := 2) DifferentialGeometry.Geometry.Metric.Splitting.realFrameMetric le_rfl
+    DifferentialGeometry.Geometry.Metric.Splitting.realFrameMetric_enorm DifferentialGeometry.Geometry.Metric.Splitting.realFrameSplitting.{0}
+  let _ := DifferentialGeometry.Geometry.Metric.Splitting.splittingFactor_isManifold_one (r := 2) DifferentialGeometry.Geometry.Metric.Splitting.realFrameMetric le_rfl
+    DifferentialGeometry.Geometry.Metric.Splitting.realFrameMetric_enorm DifferentialGeometry.Geometry.Metric.Splitting.realFrameSplitting.{0}
+  exact ⟨DifferentialGeometry.Geometry.Metric.Splitting.completeSpace_splittingFactor DifferentialGeometry.Geometry.Metric.Splitting.realFrameSplitting.{0}, fun p => rfl⟩
 
 end RealLine
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Approximation

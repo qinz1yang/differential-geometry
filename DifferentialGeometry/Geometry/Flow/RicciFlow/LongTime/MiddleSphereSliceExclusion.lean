@@ -17,14 +17,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
-  {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
+  {neck : Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
 theorem not_mem_middle_sphere_of_slice (B : IncomingBackwardNeck H i neck r)
     (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
       ∀ q : C(closedDisk, (H.stage i.castSucc).Carrier),
-        DiskSmoothInterior (E := ThreeSpace) q →
+        DiskSmoothInterior (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) q →
         (∀ θ : loopCircle, diskTrace q θ ∉
           closure {p : (H.stage i.castSucc).Carrier |
             p ∈ Set.range B.sliceChart ∧ |B.sliceHeight p| < 20}) →

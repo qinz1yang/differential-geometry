@@ -28,7 +28,7 @@ section PieceAreaVariation
 open Filter Function MeasureTheory Metric Module Set Topology
 open scoped ENNReal NNReal Topology CompactlySupported
 
-namespace DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 
 open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
@@ -139,7 +139,7 @@ private theorem lintegral_tangentialJacobian_toMeasure
   rw [Measure.restrict_restrict₀ hK.nullMeasurableSet, Set.inter_comm]
   simp only [Pi.mul_apply]
 
-theorem RectifiableVarifold.imageMass_eq_lintegral_tangentialJacobian
+theorem imageMass_eq_lintegral_tangentialJacobian
     {M : Set E} {θ : E → ℝ} {P : E → Grassmannian n E}
     (hM : CountablyRectifiable n M) (hθ : IsLocallyIntegrableMultiplicity n M θ)
     (hPm : AEMeasurable P ((μHE[n].restrict M).withDensity (fun x ↦ ENNReal.ofReal (θ x))))
@@ -248,7 +248,7 @@ theorem setLIntegral_image_eq_tangential_gram
   rw [ENNReal.ofReal_mul (LinearMap.normDet_nonneg _)]
   ring
 
-theorem RectifiableVarifold.imageMeasure_apply_eq_setIntegral
+theorem imageMeasure_apply_eq_setIntegral
     {M : Set E} {θ : E → ℝ} {P : E → Grassmannian n E}
     (hM : CountablyRectifiable n M) (hθ : IsLocallyIntegrableMultiplicity n M θ)
     (hPm : AEMeasurable P ((μHE[n].restrict M).withDensity (fun x ↦ ENNReal.ofReal (θ x))))
@@ -267,7 +267,7 @@ theorem RectifiableVarifold.imageMeasure_apply_eq_setIntegral
   rw [hpre]
   exact imageMass_eq_lintegral_tangentialJacobian hM hθ hPm hPt f (hK.preimage hf)
 
-private theorem RectifiableVarifold.imageMeasure_mass_eq_integral
+private theorem imageMeasure_mass_eq_integral
     {M : Set E} {θ : E → ℝ} {P : E → Grassmannian n E}
     (hM : CountablyRectifiable n M) (hθ : IsLocallyIntegrableMultiplicity n M θ)
     (hPm : AEMeasurable P ((μHE[n].restrict M).withDensity (fun x ↦ ENNReal.ofReal (θ x))))
@@ -311,7 +311,7 @@ theorem setLIntegral_image_eq_of_pieces : ∀ (X : Type) [MeasurableSpace X] (μ
         (lintegral_iUnion₀ hm (fun i j hij ↦ (hd i j hij).aedisjoint) g).symm
     _ = ∫⁻ x in Z, g x ∂μ := setLIntegral_congr hZae.symm
 
-end DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation
+end DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 
 end PieceAreaVariation
 
@@ -323,8 +323,7 @@ open scoped ENNReal NNReal Topology CompactlySupported
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 
 open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Analysis.GeometricMeasure.Covering
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 open DifferentialGeometry.Analysis.GeometricMeasure.Varifold.RectifiableVarifold
 
@@ -745,7 +744,7 @@ private theorem RectifiableVarifold.hasDerivAt_areaFormula_mass
       exact Filter.prod_mem_prod (Ioo_mem_nhds ht.1 ht.2) univ_mem
     exact (hF.contDiffAt hmem).continuousAt.comp
       (by fun_prop : ContinuousAt (fun x : EuclideanSpace ℝ (Fin (n + ℓ)) => (t, x)) x)
-  rw [hV, DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.RectifiableVarifold.imageMeasure_apply_eq_setIntegral
+  rw [hV, DifferentialGeometry.Analysis.GeometricMeasure.Varifold.imageMeasure_apply_eq_setIntegral
     hM hθ hPm hPt hcont.measurable hK.measurableSet]
 
 private theorem hasCompactSupport_initialVelocity

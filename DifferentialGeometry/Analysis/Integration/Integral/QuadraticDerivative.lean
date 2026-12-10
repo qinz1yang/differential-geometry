@@ -71,7 +71,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Integration.Integral
 
 variable {d : ℕ} {ι : Type*} [Fintype ι]
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -115,6 +115,6 @@ theorem tendsto_integral_target_metric_energy_of_strong_approximation
     (fun n x => fderiv ℝ (u n) x (EuclideanSpace.single j 1)) (G j)
     (fun n => hdu n j) (hG j) (hder j)
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Integration.Integral
 
 end

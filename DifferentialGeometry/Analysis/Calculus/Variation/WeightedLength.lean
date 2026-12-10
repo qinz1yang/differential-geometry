@@ -86,7 +86,6 @@ private theorem hasDerivAt_weightedLengthFirstVariation {ρ : V → ℝ} {p x a 
     ((hρ.hasFDerivAt.comp_hasDerivAt ε (hasDerivAt_line p x ε)).mul (hasDerivAt_ratio_line a b h)))
     |>.congr_deriv (by simp only [weightedLengthSecondVariation]; ring)
 
-open DifferentialGeometry.Analysis
 
 private theorem exists_variation_window {W : Set V} (hW : IsOpen W) {c X : ℝ → V} {L : ℝ}
     (hc : ContDiff ℝ 1 c) (hX : ContDiff ℝ 1 X)

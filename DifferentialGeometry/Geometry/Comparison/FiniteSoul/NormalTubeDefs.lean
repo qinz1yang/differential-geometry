@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Def
 
@@ -242,8 +242,8 @@ theorem exists_forall_mem_of_mem_nhds_zero {n : ℕ∞ω}
     Bundle.ContMDiffRiemannianMetric.extChartAt_tangent_zero (I := I) s₀ (mem_chart_source H s₀)
   have h1 : e.symm ⁻¹' O ∈ 𝓝 (e p) := extChartAt_preimage_mem_nhds hO
   obtain ⟨η, hη, hball⟩ := Metric.mem_nhds_iff.mp h1
-  set b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g s₀ with hb
-  obtain ⟨c, hc, hcoer⟩ := DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g s₀ (mem_extChartAt_target (I := I) s₀)
+  set b := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g s₀ with hb
+  obtain ⟨c, hc, hcoer⟩ := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff g s₀ (mem_extChartAt_target (I := I) s₀)
   have hbc : ContinuousAt b (φ s₀) :=
     (contDiffOn_chartCoeffFinite g (m := 0) zero_le (by simp) s₀).continuousOn.continuousAt
       ((isOpen_extChartAt_target s₀).mem_nhds (mem_extChartAt_target s₀))
@@ -308,4 +308,4 @@ theorem exists_forall_mem_of_mem_nhds_zero {n : ℕ∞ω}
 
 end ZeroSection
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

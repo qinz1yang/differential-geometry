@@ -25,6 +25,6 @@ theorem volume_eq_hausdorffOuterMeasure_euclidean
 theorem isodiametric_inequality
     (n : ℕ) (A : Set (EuclideanSpace ℝ (Fin n))) :
     volume A ≤ realUnitBallVolume (n : ℝ) * (ediam A / 2) ^ n := by
-  simpa only [ENNReal.rpow_natCast] using Isodiametric.isodiametric_volume_le n A
+  simpa only [ENNReal.rpow_natCast] using HausdorffMeasure.isodiametric_volume_le n A
 
 end DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure

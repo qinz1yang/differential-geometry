@@ -9,8 +9,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -22,11 +22,11 @@ variable [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem closed_slab_curvature_norm_continuous
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {T : ℝ} (hT : 0 < T)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric q.1) x₀ q.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) (k : ℕ) :
     ContinuousOn (fun q : ℝ × M => nablaKRm04NormSqIntrinsic S k q.1 q.2)
@@ -37,16 +37,16 @@ private theorem closed_slab_curvature_norm_continuous
   intro q _
   dsimp only
   unfold nablaKRm04NormSqIntrinsic
-  rw [nablaKRm_eq_iterCov]
+  rw [DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem closed_slab_bernstein_continuous
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {T : ℝ} (hT : 0 < T)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric q.1) x₀ q.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) (a : ℝ) :
     ContinuousOn (fun q : ℝ × M => shiFirstBernsteinTimeQuantity S a q.1 q.2)
@@ -57,11 +57,11 @@ private theorem closed_slab_bernstein_continuous
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem closed_slab_weight_attained
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {T : ℝ} (hT : 0 < T)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric q.1) x₀ q.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∀ t ∈ Ioc 0 T, ∀ x : M, ∃ s ∈ Icc 0 t,
@@ -83,20 +83,20 @@ private theorem closed_slab_weight_attained
   exact exists_mem_Icc_nablaRmSupWeight_le (I := I) (M := M) S (t := t) (T := T) ht.1.le ht.2 x hct
 
 theorem shiFirstDerivative_local_nablaRmSupWeight_of_closed_slab
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T a Ksec R r₁ r₂ Clap Cconn : ℝ} (p : M)
     (hT : 0 < T) (ha : 32 ≤ a)
     (hslab : Icc 0 T ⊆ D.carrier) (hreg : Ioc 0 T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S.metric q.1) x₀ q.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hball : IsCompact {y : M |
       riemannianEDistOf (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M, riemannianEDistOf (S.metric 0) p y ≤ ENNReal.ofReal R →
-      Geometry.Riemannian.SectionalBoundedBelowAt (S.metric 0) y Ksec)
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Icc 0 T, ∀ y : M,
       riemannianEDistOf (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic S 0 s y ≤ 1)

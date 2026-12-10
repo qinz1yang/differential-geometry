@@ -19,7 +19,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem locallyConnectedSpace_model (k : CarrierModel) : LocallyConnectedSpace k.Space := by
   cases k
@@ -28,18 +28,18 @@ theorem locallyConnectedSpace_model (k : CarrierModel) : LocallyConnectedSpace k
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-def lowSet (F : CircleFibration C U) (D : BaseMorseData F.base) : Set C.Carrier :=
+def lowSet (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base) : Set C.Carrier :=
   {y | ∃ h : y ∈ U, D.f (F.projection ⟨y, h⟩) ≤ D.level 0}
 
-theorem collarRegion_eq (F : CircleFibration C U) (D : BaseMorseData F.base)
+theorem collarRegion_eq (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base)
     (c₀ : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞) :
     collarRegion F D c₀ = connectedComponentIn (lowSet F D) (c₀ (1, halfZero)) := rfl
 
-theorem val_mem_lowSet {F : CircleFibration C U} {D : BaseMorseData F.base} {x : U} :
+theorem val_mem_lowSet {F : Geometrization.GraphPresentation.CircleFibration C U} {D : BaseMorseData F.base} {x : U} :
     x.val ∈ lowSet F D ↔ portHeight F D x ≤ D.level 0 :=
   ⟨fun ⟨_, h⟩ => h, fun h => ⟨x.2, h⟩⟩
 
-theorem exists_levelPath (F : CircleFibration C U) (D : BaseMorseData F.base) (y : U)
+theorem exists_levelPath (F : Geometrization.GraphPresentation.CircleFibration C U) (D : BaseMorseData F.base) (y : U)
     (hy : portHeight F D y = D.level 0) :
     ∃ γ : ℝ → U, Continuous γ ∧ γ 0 = y ∧ ∃ w > 0, ∀ r, |r| < w →
       portHeight F D (γ r) = D.level 0 + D.κ * r := by
@@ -48,7 +48,7 @@ theorem exists_levelPath (F : CircleFibration C U) (D : BaseMorseData F.base) (y
     rw [hcr]
     exact mem_connectedComponentIn hy
   obtain ⟨θ, hθ⟩ := hmem
-  obtain ⟨L, -, -⟩ := CircleFibration.exists_liftFlow F c (R := 1 / 2) (by norm_num)
+  obtain ⟨L, -, -⟩ := Seifert.exists_liftFlow F c (R := 1 / 2) (by norm_num)
     fun θ s hs => by
       rw [hcs]
       constructor <;> linarith [abs_le.mp hs]
@@ -64,7 +64,7 @@ theorem exists_levelPath (F : CircleFibration C U) (D : BaseMorseData F.base) (y
 
 section Piece
 
-variable {F : CircleFibration C U} {D : BaseMorseData F.base} {ℓ : ℝ} [Fact (0 < ℓ)]
+variable {F : Geometrization.GraphPresentation.CircleFibration C U} {D : BaseMorseData F.base} {ℓ : ℝ} [Fact (0 < ℓ)]
   {K : Torus × Icc (0 : ℝ) ℓ → U}
 
 theorem isInteriorPoint_of_mem_Ioo
@@ -116,7 +116,7 @@ end Piece
 
 section Top
 
-variable {F : CircleFibration C U} {D : BaseMorseData F.base}
+variable {F : Geometrization.GraphPresentation.CircleFibration C U} {D : BaseMorseData F.base}
   {K : Torus × Icc (0 : ℝ) (D.level 0) → U}
 
 theorem eq_zero_of_isBoundaryPoint [Fact (0 < D.level 0)]
@@ -294,4 +294,4 @@ theorem exists_isBoundaryPoint_mem_component (hUc : IsClosed (U : Set C.Carrier)
 
 end Top
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

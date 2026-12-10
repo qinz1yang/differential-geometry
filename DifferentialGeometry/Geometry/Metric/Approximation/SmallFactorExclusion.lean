@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Rank.VertexConfigurations
 
 public section
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe w
 
@@ -16,11 +16,11 @@ theorem not_small_factor_of_three_points {X : Type*} [MetricSpace X] {p : X} {β
     (hd : ∀ i j, i ≠ j → |dist (x i) (x j) - s| ≤ κ) (hs : 3 * (D + β + κ) < s) :
     ¬ ∃ (Z : Type w) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (Set.univ : Set Z) ∧ Metric.diam (Set.univ : Set Z) < D ∧
-      Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β) := by
+      Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β) := by
   rintro ⟨Z, mZ, z, hb, hdiam, ⟨f⟩⟩
   have hD : 0 ≤ D := le_trans Metric.diam_nonneg hdiam.le
   have hβ := f.error_pos
-  refine DifferentialGeometry.MetricGeometry.not_three_points_on_line_family (s := s) (e := D + β + κ) (by linarith)
+  refine DifferentialGeometry.Geometry.Metric.Rank.not_three_points_on_line_family (s := s) (e := D + β + κ) (by linarith)
     (fun i => (f.toFun (x i)).fst) (fun i j hij => ?_)
   have hdist := f.distortion (x i) (hx i) (x j) (hx j)
   have hxd := hd i j hij
@@ -44,9 +44,9 @@ theorem not_small_factor_of_three_points {X : Type*} [MetricSpace X] {p : X} {β
 theorem euclidean_plane_no_small_factor :
     ¬ ∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (Set.univ : Set Z) ∧ Metric.diam (Set.univ : Set Z) < 1 ∧
-      Nonempty (KleinerLottApprox (0 : EuclideanSpace ℝ (Fin 2))
+      Nonempty (KleinerLottApproximation.KleinerLottApprox (0 : EuclideanSpace ℝ (Fin 2))
         (WithLp.toLp 2 ((0 : ℝ), z)) (3 / 20)) := by
-  obtain ⟨w, hw0, hwd⟩ := exists_regular_triangle (n := 2) le_rfl (Real.sqrt (25 / 3))
+  obtain ⟨w, hw0, hwd⟩ := Rank.exists_regular_triangle (n := 2) le_rfl (Real.sqrt (25 / 3))
   have hr : Real.sqrt (25 / 3) ^ 2 = 25 / 3 := Real.sq_sqrt (by norm_num)
   refine not_small_factor_of_three_points (D := 1) (κ := 0) (s := 5) w (fun i => ?_)
     (fun i j hij => ?_) (by norm_num)
@@ -60,4 +60,4 @@ theorem euclidean_plane_no_small_factor :
     rw [this]
     norm_num
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

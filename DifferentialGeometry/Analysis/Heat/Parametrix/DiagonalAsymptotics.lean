@@ -38,10 +38,10 @@ section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
-open Geometry.Riemannian (IsMetricNorm)
-open Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent (IsMetricNorm)
+open DifferentialGeometry.Geometry.Exponential.Inverse.Branch
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -49,8 +49,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -63,10 +63,10 @@ theorem cutoffHeatParametrix_one_centre
     cutoffHeatParametrix g B χ 1 t p =
       (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
         (1 + t * Geometry.Curvature.metricScalarAt g p / 6) := by
-  have he := branchEnergy_exp B (u := (0 : TangentSpace I p))
+  have he := DifferentialGeometry.Geometry.Exponential.Inverse.branchEnergy_exp B (u := (0 : TangentSpace I p))
     (by simpa only [map_zero] using hB)
-  have he0 : branchEnergy g B p = 0 := by
-    simpa only [expMapIntrinsic_zero, map_zero, mul_zero] using he
+  have he0 : DifferentialGeometry.Geometry.Exponential.Inverse.branchEnergy g B p = 0 := by
+    simpa only [DifferentialGeometry.Geometry.Exponential.expMapIntrinsic_zero, map_zero, mul_zero] using he
   rw [cutoffHeatParametrix, hχ, one_mul, heatParametrix, he0]
   simp only [neg_zero, zero_div, Real.exp_zero, mul_one, Finset.sum_range_succ,
     Finset.sum_range_zero, zero_add, pow_zero, pow_one,
@@ -129,25 +129,26 @@ theorem heatKernel_diagonal_sub_leading_tendsto_of_parametrix_error [CompactSpac
     (hB : (0 : E) ∈ B.hom.source) {χ : M → ℝ} (hχ : χ p = 1)
     {C T : ℝ} (hT : 0 < T)
     (hbound : ∀ t ∈ Ioc 0 T,
-      |heatKernel g t p p - cutoffHeatParametrix g B χ 1 t p| ≤ C * t) :
-    Tendsto (fun t => heatKernel g t p p - 1 / (4 * Real.pi * t)) (𝓝[>] 0)
+      |Heat.Kernel.heatKernel g t p p - cutoffHeatParametrix g B χ 1 t p| ≤ C * t) :
+    Tendsto (fun t => Heat.Kernel.heatKernel g t p p - 1 / (4 * Real.pi * t)) (𝓝[>] 0)
       (𝓝 (Geometry.Curvature.metricScalarAt g p / (24 * Real.pi))) :=
   tendsto_sub_cutoffHeatParametrix_of_error_le_mul hn B hB hχ hT hbound
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
-open Geometry.Riemannian (IsMetricNorm expMapC2Radius)
-open Geometry.Riemannian.Exponential Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent (IsMetricNorm)
+open DifferentialGeometry.Geometry.Exponential.GaussLemma (expMapC2Radius)
+open DifferentialGeometry.Geometry.Exponential.Inverse.Branch
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [CompactSpace M]
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -156,24 +157,24 @@ omit [T2Space (TangentBundle I M)] in
 theorem heatKernel_diagonal_sub_leading_tendsto_of_finrank_eq_two
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm g)
     (hn : Module.finrank ℝ E = 2) (p : M) :
-    Tendsto (fun t => heatKernel g t p p - 1 / (4 * Real.pi * t)) (𝓝[>] 0)
+    Tendsto (fun t => Heat.Kernel.heatKernel g t p p - 1 / (4 * Real.pi * t)) (𝓝[>] 0)
       (𝓝 (Geometry.Curvature.metricScalarAt g p / (24 * Real.pi))) := by
-  obtain ⟨_B, _hB⟩ := exists_exponentialInverseBranch_zero_mem g hEnorm p
+  obtain ⟨_B, _hB⟩ := DifferentialGeometry.Geometry.Exponential.Inverse.exists_exponentialInverseBranch_zero_mem g hEnorm p
   obtain ⟨U, _hU, hpU, C, _hC, hbound⟩ :=
     exists_heatKernel_diagonal_sub_leading_local_bound (I := I) (M := M) g hn 1 p
   have hzero :
       Tendsto
         (fun t : ℝ =>
-          heatKernel g t p p - 1 / (4 * Real.pi * t) -
+          Heat.Kernel.heatKernel g t p p - 1 / (4 * Real.pi * t) -
             Geometry.Curvature.metricScalarAt g p / (24 * Real.pi))
         (𝓝[>] 0) (𝓝 0) := by
     refine squeeze_zero_norm' (a := fun t : ℝ => C * t) ?_ ?_
     · filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with t ht
       have hb := hbound t ⟨ht.1, ht.2.le⟩ p hpU
       calc
-        ‖heatKernel g t p p - 1 / (4 * Real.pi * t) -
+        ‖Heat.Kernel.heatKernel g t p p - 1 / (4 * Real.pi * t) -
             Geometry.Curvature.metricScalarAt g p / (24 * Real.pi)‖ =
-            |heatKernel g t p p - 1 / (4 * Real.pi * t) -
+            |Heat.Kernel.heatKernel g t p p - 1 / (4 * Real.pi * t) -
               Geometry.Curvature.metricScalarAt g p / (24 * Real.pi)| :=
           Real.norm_eq_abs _
         _ ≤ t * C := hb
@@ -185,4 +186,4 @@ theorem heatKernel_diagonal_sub_leading_tendsto_of_finrank_eq_two
     (x := Geometry.Curvature.metricScalarAt g p / (24 * Real.pi)))
   simpa only [sub_add_cancel, zero_add] using h
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix

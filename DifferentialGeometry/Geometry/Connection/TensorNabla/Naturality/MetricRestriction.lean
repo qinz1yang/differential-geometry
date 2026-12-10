@@ -6,10 +6,10 @@ public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRestri
 public section
 
 noncomputable section
-open Bundle Set Manifold Filter TopologicalSpace DifferentialGeometry.TensorLieDeriv
+open Bundle Set Manifold Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality
 
 open Geometry.Curvature
 
@@ -68,9 +68,9 @@ private theorem metricCov_restrictOpen_tangentConst (G : SmoothRiemannianMetric 
 
 theorem totalNabla0SFun_metricCov_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) (s : ℕ)
-    (A : Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) (x : U) :
-    totalNabla0SFun s (metricCov (g.restrictOpen U)) (restrictOpen0S s A) x =
-      totalNabla0SFun s (metricCov g) A (x : M) := by
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) (x : U) :
+    Iterated.totalNabla0SFun s (metricCov (g.restrictOpen U)) (restrictOpen0S s A) x =
+      Iterated.totalNabla0SFun s (metricCov g) A (x : M) := by
   have hU : ∀ (x : U) (v w : E),
       (metricCov (g.restrictOpen U) (tangentConstInChart (𝕜 := ℝ) (I := I) x v) x) w =
         (metricCov g (tangentConstInChart (𝕜 := ℝ) (I := I) (x : M) v) (x : M)) w := by
@@ -80,8 +80,8 @@ theorem totalNabla0SFun_metricCov_restrictOpen
     (cov := metricCov g) (covU := metricCov (g.restrictOpen U)) hU s (fun x => A x) x
   rw [totalNabla0SFun_eq_totalCovDerivTensor0S, totalNabla0SFun_eq_totalCovDerivTensor0S]
   change totalCovDerivTensor0S s (metricCov (g.restrictOpen U))
-      (fun z : U => Tensor0SSpace.ofModel (A (z : M)).toModel) x =
-    Tensor0SSpace.ofModel (totalCovDerivTensor0S s (metricCov g) (fun y => A y) (x : M)).toModel
+      (fun z : U => TensorField.Tensor0SSpace.ofModel (A (z : M)).toModel) x =
+    TensorField.Tensor0SSpace.ofModel (totalCovDerivTensor0S s (metricCov g) (fun y => A y) (x : M)).toModel
   exact h
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality

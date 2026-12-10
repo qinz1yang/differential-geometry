@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem sinh_weighted_cosh_le_of_cosine_sum {a b l S C : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hl : 0 < l)
@@ -86,7 +86,7 @@ theorem comparisonAngleNegCurvature_one_le_of_shortening_left
   have h := mul_nonneg (sub_nonneg.mpr hw) hsS.le
   nlinarith [congrArg (fun w => w * cosh (dist q z) * sinh (dist q z)) hid]
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -94,7 +94,7 @@ set_option autoImplicit false
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -146,7 +146,7 @@ theorem dist_radial_points_lower_of_fourPointComparison
   exact radial_side_lower_of_cosine_laws hr.le hs.le hrD hsD dist_nonneg dist_nonneg
     (hr.trans_le hrD) ⟨ht.1.le, ht.2.le⟩ (cos_le_one _) hcLaw hdLaw
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
@@ -155,7 +155,7 @@ set_option autoImplicit false
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem dist_radial_points_lower_including_zero_arms
     {X : Type*} [MetricSpace X] {Ω : Set X} (hcomp : fourPointComparison 1 Ω)
@@ -187,5 +187,5 @@ theorem dist_radial_points_lower_including_zero_arms
   exact dist_radial_points_lower_of_fourPointComparison hcomp hq hx hy hu hv
     (dist_pos.mpr hqx) (dist_pos.mpr hqy) hrD hsD ht hqu hux hqv hvy
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end

@@ -11,8 +11,8 @@ open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow
-open DifferentialGeometry.TensorMetric (reLower metricDiffSq metricDiffSq_def reLowerDefSq_le)
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (reLower metricDiffSq metricDiffSq_def reLowerDefSq_le)
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

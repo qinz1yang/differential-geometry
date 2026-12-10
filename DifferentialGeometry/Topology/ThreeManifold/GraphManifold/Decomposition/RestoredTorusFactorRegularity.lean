@@ -8,8 +8,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -18,11 +18,11 @@ variable (M : ConnectedClosedOrientedManifold.{u} 3) {N : CompactCarrier.{u}}
   (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
     (PlaneLift.{u} × Circle) M.Carrier ∞)
   (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
-  (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier) (Γ : BoundaryTori K 1)
+  (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier) (Γ : Geometrization.GraphPresentation.BoundaryTori K 1)
   (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
     ι (Γ.collar 0 p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
   (S : CompactCarrier.{u}) (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier)
-  (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (ε : Bool) (E : BoundaryTori S 1)
+  (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (ε : Bool) (E : Geometrization.GraphPresentation.BoundaryTori S 1)
   (σ : ℝ) (hσ : 0 < σ) (hσ1 : σ ≤ 1)
   (hg : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
     g (solidCollar.{u} 1 (p.1, halfSpaceScale hσ p.2)) =
@@ -41,7 +41,7 @@ variable (M : ConnectedClosedOrientedManifold.{u} 3) {N : CompactCarrier.{u}}
 
 private theorem restoredCompressedCollar_eq (S : CompactCarrier.{u})
     (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier)
-    (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (E : BoundaryTori S 1)
+    (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (E : Geometrization.GraphPresentation.BoundaryTori S 1)
     (σ : ℝ) (hσ : 0 < σ)
     (hg : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
       g (solidCollar.{u} 1 (p.1, halfSpaceScale hσ p.2)) =
@@ -66,7 +66,7 @@ private theorem restoredCompressedCollar_eq (S : CompactCarrier.{u})
 theorem restoredTorusCollar_positive (M : ConnectedClosedOrientedManifold.{u} 3)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
       (PlaneLift.{u} × Circle) M.Carrier ∞)
-    (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier) (Γ : BoundaryTori K 1)
+    (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier) (Γ : Geometrization.GraphPresentation.BoundaryTori K 1)
     (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
       ι (Γ.collar 0 p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
     (t : Torus) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
@@ -79,7 +79,7 @@ theorem restoredTorusCollar_negative (M : ConnectedClosedOrientedManifold.{u} 3)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
       (PlaneLift.{u} × Circle) M.Carrier ∞)
     (S : CompactCarrier.{u}) (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier)
-    (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (ε : Bool) (E : BoundaryTori S 1)
+    (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (ε : Bool) (E : Geometrization.GraphPresentation.BoundaryTori S 1)
     (σ : ℝ) (hσ : 0 < σ) (hσ1 : σ ≤ 1)
     (hg : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
       g (solidCollar.{u} 1 (p.1, halfSpaceScale hσ p.2)) =
@@ -118,11 +118,11 @@ theorem exists_restoredTorusCollarCoordinates (M : ConnectedClosedOrientedManifo
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
       (PlaneLift.{u} × Circle) M.Carrier ∞)
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
-    (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier) (Γ : BoundaryTori K 1)
+    (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier) (Γ : Geometrization.GraphPresentation.BoundaryTori K 1)
     (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
       ι (Γ.collar 0 p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
     (S : CompactCarrier.{u}) (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier)
-    (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (ε : Bool) (E : BoundaryTori S 1)
+    (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (ε : Bool) (E : Geometrization.GraphPresentation.BoundaryTori S 1)
     (σ : ℝ) (hσ : 0 < σ) (hσ1 : σ ≤ 1)
     (hg : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
       g (solidCollar.{u} 1 (p.1, halfSpaceScale hσ p.2)) =
@@ -160,7 +160,7 @@ theorem restoredTorusNativeSolidCoordinates
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
       (PlaneLift.{u} × Circle) M.Carrier ∞)
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
-    (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier) (Γ : BoundaryTori K 1)
+    (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier) (Γ : Geometrization.GraphPresentation.BoundaryTori K 1)
     (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
       ι (Γ.collar 0 p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2)) :
     let S := regularFibreRestorationSolid (solidAtlas.orientation planeCircleOrientation)
@@ -225,7 +225,7 @@ theorem restoredTorusFactor_isLocalDiffeomorphAt (t : Torus) :
         p.1 (-p.2) hs0 hsσ
       rw [neg_neg] at hr
       rw [← hr, hR p.1 (-p.2) hs0 hsη, neg_div]
-  have hcomp := DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq heq hloc
+  have hcomp := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq hloc
   apply isLocalDiffeomorphAt_of_comp hcomp
   apply R.isLocalDiffeomorphAt signedCollarModel (𝓡 3) ∞
   rw [regularFibreRestorationSignedTube_source M φ h3]

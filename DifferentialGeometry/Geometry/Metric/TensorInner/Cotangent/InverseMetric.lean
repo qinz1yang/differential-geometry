@@ -16,7 +16,7 @@ public section
 set_option autoImplicit false
 
 namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace Geometry.Metric.TensorInner.Cotangent
 
 noncomputable section
 
@@ -29,41 +29,41 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 @[simp] theorem dualToCotangentLinear_apply {x : M}
     (α : Module.Dual Real (TangentSpace I x)) :
-    dualToCotangentLinear (I := I) α = dualToCotangent (I := I) α := by
+    InverseMetric.dualToCotangentLinear (I := I) α = dualToCotangent (I := I) α := by
   rfl
 
 theorem basisInvMetric_symm {Idx : Type*}
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
     forall i j : Idx,
-      basisInvMetric (I := I) g x basis i j =
-        basisInvMetric (I := I) g x basis j i := by
+      InverseMetric.basisInvMetric (I := I) g x basis i j =
+        InverseMetric.basisInvMetric (I := I) g x basis j i := by
   intro i j
-  simpa [basisInvMetric,
+  simpa [InverseMetric.basisInvMetric,
     DifferentialGeometry.Analysis.InnerProductSpace.basisInvCoefficient] using
     DifferentialGeometry.Analysis.InnerProductSpace.basisInvCoefficient_symm
-      (tangentFlatEquiv (I := I) g x) (fun v w => g.symm x v w) basis i j
+      (TensorInner.Fiber.tangentFlatEquiv (I := I) g x) (fun v w => g.symm x v w) basis i j
 theorem basisInvMetric_isInverse {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
     MetricInverseInBasis (I := I) g x basis
-      (basisInvMetric (I := I) g x basis) := by
+      (InverseMetric.basisInvMetric (I := I) g x basis) := by
   intro i j
   constructor
-  · simpa [basisInvMetric,
+  · simpa [InverseMetric.basisInvMetric,
       DifferentialGeometry.Analysis.InnerProductSpace.basisInvCoefficient,
-      tangentFlatEquiv_apply] using
+      TensorInner.Fiber.tangentFlatEquiv_apply] using
       DifferentialGeometry.Analysis.InnerProductSpace.sum_basisInvCoefficient_mul_apply
-        (tangentFlatEquiv (I := I) g x) basis i j
-  · simpa [basisInvMetric,
+        (TensorInner.Fiber.tangentFlatEquiv (I := I) g x) basis i j
+  · simpa [InverseMetric.basisInvMetric,
       DifferentialGeometry.Analysis.InnerProductSpace.basisInvCoefficient,
-      tangentFlatEquiv_apply] using
+      TensorInner.Fiber.tangentFlatEquiv_apply] using
       DifferentialGeometry.Analysis.InnerProductSpace.sum_apply_mul_basisInvCoefficient
-        (tangentFlatEquiv (I := I) g x) (fun v w => g.symm x v w) basis i j
+        (TensorInner.Fiber.tangentFlatEquiv (I := I) g x) (fun v w => g.symm x v w) basis i j
 theorem basisInvMetric_eq_matrix_inv {n : ℕ} {x : M}
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
-    basisInvMetric (I := I) g x basis =
+    InverseMetric.basisInvMetric (I := I) g x basis =
       (Matrix.of (fun i j => g.inner x (basis i) (basis j)))⁻¹ := by
   symm
   apply Matrix.inv_eq_left_inv
@@ -76,12 +76,12 @@ theorem basisInvMetric_continuousWithinAt {n : ℕ} {x : M}
     {J : Set Real} {t : Real}
     (hg : ∀ i j, ContinuousWithinAt (fun s => (g s).inner x (basis i) (basis j)) J t)
     (i j : Fin n) :
-    ContinuousWithinAt (fun s => basisInvMetric (I := I) (g s) x basis i j) J t := by
+    ContinuousWithinAt (fun s => InverseMetric.basisInvMetric (I := I) (g s) x basis i j) J t := by
   let G : Real → Matrix (Fin n) (Fin n) Real :=
     fun s => Matrix.of (fun i j => (g s).inner x (basis i) (basis j))
   have hG : ContinuousWithinAt G J t :=
     continuousWithinAt_pi.mpr fun i => continuousWithinAt_pi.mpr (hg i)
-  have hprod : Matrix.of (basisInvMetric (I := I) (g t) x basis) * G t = 1 := by
+  have hprod : Matrix.of (InverseMetric.basisInvMetric (I := I) (g t) x basis) * G t = 1 := by
     ext i j
     exact (basisInvMetric_isInverse (I := I) (g t) x basis i j).1
   have hdet : (G t).det ≠ 0 := Matrix.det_ne_zero_of_left_inverse hprod
@@ -99,15 +99,15 @@ theorem basisInvMetric_hasDerivWithinAt_of_pairings
     (hmetric : ∀ i j, HasDerivWithinAt
       (fun s => (g s).inner x (basis i) (basis j)) (-2 * R i j) J t)
     (i j : Fin n) :
-    HasDerivWithinAt (fun s => basisInvMetric (I := I) (g s) x basis i j)
+    HasDerivWithinAt (fun s => InverseMetric.basisInvMetric (I := I) (g s) x basis i j)
       (2 * ∑ a : Fin n, ∑ c : Fin n,
-        basisInvMetric (I := I) (g t) x basis i a *
-          basisInvMetric (I := I) (g t) x basis j c * R a c) J t := by
+        InverseMetric.basisInvMetric (I := I) (g t) x basis i a *
+          InverseMetric.basisInvMetric (I := I) (g t) x basis j c * R a c) J t := by
   classical
   let A : Real → Matrix (Fin n) (Fin n) Real := fun s =>
     Matrix.of fun a c => (g s).inner x (basis a) (basis c)
   let B : Real → Matrix (Fin n) (Fin n) Real := fun s =>
-    Matrix.of fun a c => basisInvMetric (I := I) (g s) x basis a c
+    Matrix.of fun a c => InverseMetric.basisInvMetric (I := I) (g s) x basis a c
   let A' : Matrix (Fin n) (Fin n) Real := Matrix.of fun a c => -2 * R a c
   have hA : HasDerivWithinAt A A' J t := by
     change HasDerivWithinAt (fun s a c => (g s).inner x (basis a) (basis c))
@@ -206,12 +206,12 @@ theorem coord_eq_sum_inverseMetric_mul_inner {Idx : Type*} [Fintype Idx] [Decida
       ∑ k : Idx, gInv a k * g.inner x (basis k) V := by
   have h :=
     DifferentialGeometry.Analysis.InnerProductSpace.coord_eq_sum_of_mul_eq_one
-      (tangentFlatLinear (I := I) g x) basis
-      (fun i j => by simpa [tangentFlatLinear_apply] using (hinv i j).1) a V
-  simpa [tangentFlatLinear_apply] using h
+      (TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) basis
+      (fun i j => by simpa [TensorInner.Fiber.tangentFlatLinear_apply] using (hinv i j).1) a V
+  simpa [TensorInner.Fiber.tangentFlatLinear_apply] using h
 theorem cotangentSharp_inner_eval
     (g : SmoothRiemannianMetric I M) (x : M)
-    (α : Tensor0SSpace 1 I x) (X : TangentSpace I x) :
+    (α : TensorField.Tensor0SSpace 1 I x) (X : TangentSpace I x) :
     g.inner x (cotangentSharp (I := I) g x α) X =
       α (fun _ : Fin 1 => X) := by
   rw [cotangentSharp_inner, cotangentToDual_apply]
@@ -219,16 +219,16 @@ theorem cotangentSharp_inner_eval
 theorem cotangentSharp_dualToCotangent_tangentFlat
     (g : SmoothRiemannianMetric I M) (x : M) (X : TangentSpace I x) :
     cotangentSharp (I := I) g x
-      (dualToCotangent (I := I) (tangentFlatLinear (I := I) g x X)) = X := by
-  apply tangentFlatLinear_injective (I := I) g x
+      (dualToCotangent (I := I) (TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x X)) = X := by
+  apply TensorInner.Fiber.tangentFlatLinear_injective (I := I) g x
   ext Y
-  simp [tangentFlatLinear_apply, cotangentSharp_inner]
+  simp [TensorInner.Fiber.tangentFlatLinear_apply, cotangentSharp_inner]
 
 theorem cotangentInner_dualToCotangent_tangentFlat
     (g : SmoothRiemannianMetric I M) (x : M) (X Y : TangentSpace I x) :
     cotangentInner (I := I) g x
-      (dualToCotangent (I := I) (tangentFlatLinear (I := I) g x X))
-      (dualToCotangent (I := I) (tangentFlatLinear (I := I) g x Y)) =
+      (dualToCotangent (I := I) (TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x X))
+      (dualToCotangent (I := I) (TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x Y)) =
         g.inner x X Y := by
   rw [cotangentInner_eq_sharp,
     cotangentSharp_dualToCotangent_tangentFlat,
@@ -236,15 +236,15 @@ theorem cotangentInner_dualToCotangent_tangentFlat
 
 end
 
-end Tensor0SBundle
+end Geometry.Metric.TensorInner.Cotangent
 end DifferentialGeometry
 
 namespace DifferentialGeometry
 
 noncomputable section
 
-open Tensor0SBundle
-open Geometry.Operator (metricSharp metricSharp_def inner_metricSharp)
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric (metricSharp metricSharp_def inner_metricSharp)
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
@@ -254,14 +254,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 @[simp] lemma inverseMetricSharpFib_apply (g : SmoothRiemannianMetric I M) (x : M)
     (α : Tensor0SSpace 1 I x) :
     inverseMetricSharpFib (I := I) g x α =
-      metricSharp (I := I) g x (cotangentToDualLinear (I := I) (x := x) α) := by
+      metricSharp (I := I) g x (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x) α) := by
   rw [inverseMetricSharpFib, LinearMap.coe_toContinuousLinearMap']; rfl
 lemma inverseMetricSharpFib_inner (g : SmoothRiemannianMetric I M) (x : M)
     (α : Tensor0SSpace 1 I x) (w : TangentSpace I x) :
     g.inner x (inverseMetricSharpFib (I := I) g x α) w =
-      cotangentToDualLinear (I := I) (x := x) α w := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x) α w := by
   rw [inverseMetricSharpFib_apply]
-  exact inner_metricSharp (I := I) g x (cotangentToDualLinear (I := I) (x := x) α) w
+  exact inner_metricSharp (I := I) g x (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x) α) w
 lemma inverseMetricSharpFib_zero (g : SmoothRiemannianMetric I M) (x : M) :
     inverseMetricSharpFib (I := I) g x 0 = 0 := by
   rw [inverseMetricSharpFib_apply, map_zero]
@@ -271,11 +271,11 @@ lemma inverseMetricSharpFib_ne_zero_of_ne_zero (g : SmoothRiemannianMetric I M) 
     inverseMetricSharpFib (I := I) g x α ≠ 0 := by
   intro hzero
   apply hα
-  have hdual : cotangentToDualLinear (I := I) (x := x) α = 0 := by
+  have hdual : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x) α = 0 := by
     ext w
     rw [← inverseMetricSharpFib_inner (I := I) g x α w, hzero]
     simp
-  exact cotangentToDualLinear_injective (I := I) (x := x) (by rw [hdual, map_zero])
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_injective (I := I) (x := x) (by rw [hdual, map_zero])
 lemma cometricBilin_eq_inner_sharp (g : SmoothRiemannianMetric I M) (x : M)
     (α β : Tensor0SSpace 1 I x) :
     cometricBilin (I := I) g x α β =
@@ -284,7 +284,7 @@ lemma cometricBilin_eq_inner_sharp (g : SmoothRiemannianMetric I M) (x : M)
 lemma cometricBilin_eq_dual_sharp (g : SmoothRiemannianMetric I M) (x : M)
     (α β : Tensor0SSpace 1 I x) :
     cometricBilin (I := I) g x α β =
-      cotangentToDualLinear (I := I) (x := x) α (inverseMetricSharpFib (I := I) g x β) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x) α (inverseMetricSharpFib (I := I) g x β) := by
   rw [cometricBilin_eq_inner_sharp]
   exact inverseMetricSharpFib_inner (I := I) g x α (inverseMetricSharpFib (I := I) g x β)
 lemma cometricBilin_symm (g : SmoothRiemannianMetric I M) (x : M)

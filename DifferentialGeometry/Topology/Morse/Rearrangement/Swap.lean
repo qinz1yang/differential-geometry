@@ -7,11 +7,11 @@ public import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Rearrangement
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm)
 
 noncomputable section
 
@@ -19,7 +19,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} [I.Boundaryless] [IsManifold I ∞ M]
   {f : M → ℝ} {a b : ℝ}
 
-namespace Swap
+
 
 theorem exists_regular_substrip (hf : MorseStrip I f a b)
     (hinj : InjOn f {x | f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) {p q : M}
@@ -220,7 +220,7 @@ protected theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip
   have hy₀a : a₃ < y₀ := by rw [hy₀]; linarith only [ha₃p]
   have hy₀p : y₀ < f p := by rw [hy₀]; linarith only [ha₃p]
   obtain ⟨ρ, hρ, hρ', -, hρid, hρmaps₃, hρq, -⟩ :=
-    MonotoneShift.exists_monotoneShift (c₀ := a₃) (x₀ := f q) (y₀ := y₀) (c₁ := b₃)
+    Rearrangement.exists_monotoneShift (c₀ := a₃) (x₀ := f q) (y₀ := y₀) (c₁ := b₃)
       ⟨ha₃p.trans hlt, hqb₃⟩ ⟨hy₀a, hy₀p.trans (hlt.trans hqb₃)⟩
   have hρmaps : MapsTo ρ (Ioo a' b') (Ioo a' b') := by
     intro t ht
@@ -233,7 +233,7 @@ protected theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip
     rearrange_of_partition hf haa'.le hab' hb'b.le hreg D' hcrit {p} {q}
       (fun p' hp' => by rcases hcrit' p' hp' with rfl | rfl <;> simp) μ hμ hμ01 hμV hμ0 hμ1 ρ hρ
       hρ' hρid h₃ hρmaps
-  set g := Rearrange.rearranged f μ ρ with hgdef
+  set g := Rearrangement.rearranged f μ ρ with hgdef
   have hgp : g p = f p := hg0 p hpc rfl
   have hgq : g q = y₀ := by rw [hg1 q hqc rfl, hρq]
   have hgq' : g q < f p := by rw [hgq]; exact hy₀p
@@ -404,7 +404,7 @@ theorem exists_selfIndexing_of_injOn [T2Space M] [SigmaCompactSpace M] (N : ℕ)
     · have hne : (invSet I f a b).Nonempty := nonempty_iff_ne_empty.2 h0
       obtain ⟨p, q, hp, hq, hcp, hcq, hlt, hidx, hadj⟩ := exists_adjacent_inversion hf hne
       obtain ⟨g, hmod, hg, hcritIff, hidxEq, hgp, hgq, -, hother, hsep, hinjg⟩ :=
-        Swap.exists_swap hf hinj hp hq hcp hcq hlt hadj hidx
+        Rearrangement.exists_swap hf hinj hp hq hcp hcq hlt hadj hidx
       have hss := invSet_ssubset_of_swap hinj hp hq hcp hcq hlt hadj hidx hmod hcritIff hidxEq hgp
         hgq hother hsep
       have hlt' : (invSet I g a b).ncard < N := by
@@ -415,8 +415,8 @@ theorem exists_selfIndexing_of_injOn [T2Space M] [SigmaCompactSpace M] (N : ℕ)
         fun x hx => ?_⟩
       rw [hidxEq' x ((hcritIff x).2 hx), hidxEq x hx]
 
-end Swap
+
 
 end
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Topology.Morse.Rearrangement

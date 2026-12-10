@@ -11,12 +11,11 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -24,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace M]
   [hNonempty : Nonempty M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit hBoundary hT2 hCompact hNonempty [SigmaCompactSpace M] in
 theorem not_loopFamilyEmbeddedOffFinset_of_constantLoop
@@ -35,12 +34,12 @@ theorem not_loopFamilyEmbeddedOffFinset_of_constantLoop
     ((Set.Icc_infinite hab).sdiff (Finset.finite_toSet exceptional)).nonempty
   obtain ⟨t, ht, htne⟩ := hdiff
   have hinj := (hexc t ht htne).injective
-  have hconst : (constantLoops p) (0 : Surgery.Topology.Circle) =
-      (constantLoops p) ((1 / 2 : ℝ) : Surgery.Topology.Circle) := by
+  have hconst : (constantLoops p) (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+      (constantLoops p) ((1 / 2 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
     simp [constantLoops]
-  have hne : (0 : Surgery.Topology.Circle) ≠ ((1 / 2 : ℝ) : Surgery.Topology.Circle) := by
+  have hne : (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ≠ ((1 / 2 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
     intro h
-    have h' : ((1 / 2 : ℝ) : Surgery.Topology.Circle) = 0 := h.symm
+    have h' : ((1 / 2 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = 0 := h.symm
     rw [AddCircle.coe_eq_zero_of_pos_iff (p := (1 : ℝ)) one_pos (by norm_num)] at h'
     obtain ⟨n, hn⟩ := h'
     have hn' : (n : ℝ) = 1 / 2 := by simpa using hn
@@ -56,7 +55,7 @@ theorem curveShorteningUniformLocalDependence_iff_familyExtension
     (B : SmoothMetricWindow (I := I) (M := M) D a b) {d : ℝ} (had : a < d)
     (hex : ∀ c₀ : SmoothImmersion (I := I) (M := M), ∃ c : CurveMap M,
       c.IsSolutionOn B.family.metric (Icc a d) ∧ ∀ z, c z a = c₀.map z) :
-    (∀ (N : ℕ) (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
+    (∀ (N : ℕ) (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N),
         curveShorteningLoopFamilyExtension (I := I) (M := M) B d had e) ↔
       CurveShorteningUniformLocalDependence (I := I) (M := M) B d := by
   constructor
@@ -65,4 +64,4 @@ theorem curveShorteningUniformLocalDependence_iff_familyExtension
   · intro hdep N e
     exact curveShorteningLoopFamilyExtension_of_uniformLocalDependence B had e hdep
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

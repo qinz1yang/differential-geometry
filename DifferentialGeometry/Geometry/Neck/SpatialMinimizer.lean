@@ -10,17 +10,17 @@ noncomputable section
 
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck
 
-variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {δ α : ℝ} {v : M}
+variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {δ α : ℝ} {v : M}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_minimizing_point_of_frontier_eq_slice
     (nk : SpatialNeck g δ v)
     (hα : α < 1 / 11) (hreserve : 13000 * δ ≤ α)
@@ -30,12 +30,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_minimizi
     (ha : γ a ∉ interior K) (hb : γ b ∉ interior K) (ht : γ t ∈ interior K) :
     Nonempty (SpatialNeck g α (γ t)) := by
   have hδ : δ < 1 / 20000 := by linarith only [hα, hreserve]
-  let _ : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) Topology.Manifold.ThreeSpaceModel
+  let _ : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
   let _ : RegularSpace M := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) :=
+  let _ : Bundle.RiemannianBundle (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric Topology.Manifold.ThreeSpaceModel M
+  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
   by_cases hband : γ t ∈ nk.map '' (univ ×ˢ Icc (-50 : ℝ) 50)
   · obtain ⟨⟨z, w⟩, hw, heq⟩ := hband
     have hshift : |w| * δ ≤ 1 / 2 := by

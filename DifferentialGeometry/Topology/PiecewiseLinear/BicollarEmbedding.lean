@@ -106,7 +106,7 @@ variable {X : Type*} [TopologicalSpace X] [T2Space X]
 theorem IsPolyhedralManifold.exists_twoSidedCollar {S U : Set X}
     (hS : IsPolyhedralManifold (n := 3) 2 S) (htwo : DifferentialGeometry.Topology.IsTwoSided S)
     (hU : U ∈ 𝓝ˢ S) :
-    ∃ c : ThreeManifold.TwoSidedCollar (Subtype.val : S → X), Set.range c.toFun ⊆ U := by
+    ∃ c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Subtype.val : S → X), Set.range c.toFun ⊆ U := by
   let _ : CompactSpace S := isCompact_iff_compactSpace.mp hS.isCompact
   obtain ⟨T, W, C, ρ, hWU, hWS, -, -, hcenter⟩ := hS.exists_bicollar htwo hU
   let f : S × Icc (-1 : ℝ) 1 → X := Subtype.val ∘ ρ

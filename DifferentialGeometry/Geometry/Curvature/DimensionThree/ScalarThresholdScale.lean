@@ -15,15 +15,15 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Manifold.Background
 open Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 theorem scalar_le_of_threshold_points {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : M) {ρ q K : ℝ} (hρ : 0 < ρ)
     (hp : metricScalarAt g p ≤ q)
     (hE : ∀ y ∈ riemannianBallOf g p ρ, metricScalarAt g y = q →

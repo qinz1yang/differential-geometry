@@ -10,10 +10,9 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.EndAngles
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Integral.Measure
 
 universe u
 variable {W : Type u} [MetricSpace W]
@@ -36,18 +35,18 @@ theorem _root_.DifferentialGeometry.Geometry.EndRay.restrict_eventuallyEqual {E 
 
 end EndRay
 
-variable [ChartedSpace RicciFlow.Surgery.Topology.ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+variable [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
-theorem FiniteHorn.EndAngles.angle_eq_zero_iff_eventuallyEqual
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} (A : FiniteHorn.EndAngles H)
+theorem angle_eq_zero_iff_eventuallyEqual
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g} (A : FiniteHorn.EndAngles H)
     (a b : EndRay H.endpoint) : A.angle a b = 0 ↔ a.EventuallyEqual b :=
-  Geometry.Comparison.EndAngles.angle_eq_zero_iff_eventuallyEqual a b (A.limit a b)
+  DifferentialGeometry.Geometry.Comparison.angle_eq_zero_iff_eventuallyEqual a b (A.limit a b)
     (A.monotone a b)
 
-theorem FiniteHorn.EndAngles.classOf_eq_iff_eventuallyEqual
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} (A : FiniteHorn.EndAngles H)
+theorem classOf_eq_iff_eventuallyEqual
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : FiniteHorn g} (A : FiniteHorn.EndAngles H)
     (a b : EndRay H.endpoint) : A.classOf a = A.classOf b ↔ a.EventuallyEqual b := by
   let := A.metric
   rw [← dist_eq_zero, A.distance, A.angle_eq_zero_iff_eventuallyEqual]
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.EndAngles

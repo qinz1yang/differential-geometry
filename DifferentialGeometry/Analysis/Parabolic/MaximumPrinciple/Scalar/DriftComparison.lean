@@ -11,7 +11,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -27,7 +26,7 @@ variable [IsManifold I ∞ M]
 theorem heat_pot_comparison_with_drift
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (X : Real → (x : M) → TangentSpace I x)
     (V u v : Real → M → Real) (C : Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
@@ -195,7 +194,7 @@ theorem heat_pot_comparison_with_drift
 theorem heat_pot_subsolution_nonpos_with_drift
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (X : Real → (x : M) → TangentSpace I x)
     (V u : Real → M → Real) (C : Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
@@ -226,24 +225,24 @@ theorem heat_pot_subsolution_nonpos_with_drift
   simpa using hcmp t ht x
 
 theorem heatOperatorWithDrift_const
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (t : Real) (X : (x : M) → TangentSpace I x) (a : Real) (x : M) :
-    heatOperatorWithDrift (I := I) G t X (fun _ : M => a) x = 0 := by
-  have hlap : laplacianAt (I := I) G t (fun _ : M => a) x = 0 := by
-    unfold laplacianAt
+    Family.heatOperatorWithDrift (I := I) G t X (fun _ : M => a) x = 0 := by
+  have hlap : Family.laplacianAt (I := I) G t (fun _ : M => a) x = 0 := by
+    unfold Family.laplacianAt
     exact DifferentialGeometry.Geometry.Operator.laplacian_const
       (G.connection t) (G.metric t) a x
-  have hdrift : driftTerm (I := I) G t X (fun _ : M => a) x = 0 := by
-    unfold driftTerm gradientAt
+  have hdrift : Family.driftTerm (I := I) G t X (fun _ : M => a) x = 0 := by
+    unfold Family.driftTerm Family.gradientAt
     rw [gradientFun_const]
     simp
-  unfold heatOperatorWithDrift
+  unfold Family.heatOperatorWithDrift
   rw [hlap, hdrift, add_zero]
 
 theorem heat_pot_comparison_with_drift_const
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T c d : Real} (X : Real → (x : M) → TangentSpace I x) (hcd : c ≤ d) :
     ∀ t ∈ Set.Icc 0 T, ∀ x : M,
       (fun (_ : Real) (_ : M) => c) t x ≤ (fun (_ : Real) (_ : M) => d) t x := by
@@ -265,7 +264,7 @@ theorem heat_pot_comparison_with_drift_const
   simpa using hcmp t ht x
 
 theorem exists_heat_pot_subsolution_with_drift_of_initial_positive
-    (G : MetricConnectionFamily (I := I) (M := M) Real) {T : Real} (hT : 0 ≤ T) :
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real) {T : Real} (hT : 0 ≤ T) :
     ∃ (X : Real → (x : M) → TangentSpace I x) (V u : Real → M → Real),
       (∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
         parabolicOperatorWithDrift (I := I) G T X u t x - V t x * u t x ≤ 0) ∧
@@ -280,7 +279,7 @@ theorem exists_heat_pot_subsolution_with_drift_of_initial_positive
 
 theorem exists_heat_pot_subsolution_with_drift_of_unbounded_potential
     [Nonempty M]
-    (G : MetricConnectionFamily (I := I) (M := M) Real) :
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real) :
     ∃ (X : Real → (x : M) → TangentSpace I x) (V u : Real → M → Real),
       (∀ t ∈ Set.Icc 0 1, 0 < t → ∀ x : M,
         parabolicOperatorWithDrift (I := I) G 1 X u t x - V t x * u t x ≤ 0) ∧
@@ -294,7 +293,7 @@ theorem exists_heat_pot_subsolution_with_drift_of_unbounded_potential
     have hderiv : derivWithin (fun s : Real => s) (Set.Icc 0 1) t = 1 :=
       derivWithin_id' (𝕜 := Real) (s := Set.Icc 0 1) (x := t)
         ((uniqueDiffOn_Icc zero_lt_one).uniqueDiffWithinAt ht)
-    have hheat : heatOperatorWithDrift (I := I) G t
+    have hheat : Family.heatOperatorWithDrift (I := I) G t
         ((fun _ x => (0 : TangentSpace I x)) t) (fun _ : M => t) x = 0 :=
       heatOperatorWithDrift_const (I := I) G t _ t x
     have hP : parabolicOperatorWithDrift (I := I) G 1

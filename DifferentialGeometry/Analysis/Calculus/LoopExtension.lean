@@ -12,7 +12,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -105,23 +105,23 @@ private theorem timeFold_mem_Icc {a b α β t : ℝ} (hα : α < a) (hab : a ≤
 
 theorem exists_globalSmoothExtension_of_smoothOn_superwindow {α β a b : ℝ}
     (hα : α < a) (hab : a ≤ b) (hβ : b < β) {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+    (hγ : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       (Icc α β ×ˢ univ))
-    (hemb : ∀ t ∈ Icc α β, Function.Injective (fun z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => γ t z))
+    (hemb : ∀ t ∈ Icc α β, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ t z))
     (hi : ∀ (x t : ℝ), t ∈ Icc α β →
-      deriv (fun y : ℝ => γ t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) x ≠ 0) :
+      deriv (fun y : ℝ => γ t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x ≠ 0) :
     ∃ γtilde : ℝ → ContinuousFreeLoop E,
       (∀ t ∈ Icc a b, γtilde t = γ t) ∧
-      ContDiff ℝ ∞ (fun q : ℝ × ℝ => γtilde q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ∧
-      (∀ t, Function.Injective (fun z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => γtilde t z)) ∧
-      (∀ (x t : ℝ), deriv (fun y : ℝ => γtilde t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) x ≠ 0) := by
+      ContDiff ℝ ∞ (fun q : ℝ × ℝ => γtilde q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ∧
+      (∀ t, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γtilde t z)) ∧
+      (∀ (x t : ℝ), deriv (fun y : ℝ => γtilde t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x ≠ 0) := by
   have hmaps : MapsTo (fun q : ℝ × ℝ => (timeFold a b α β q.1, q.2)) univ
       (Icc α β ×ˢ univ) :=
     fun q _ => ⟨by simpa using timeFold_mem_Icc (t := q.1) hα hab hβ, trivial⟩
   have hfold : ContDiff ℝ ∞ (fun q : ℝ × ℝ => (timeFold a b α β q.1, q.2)) :=
     ((contDiff_timeFold a b α β).comp contDiff_fst).prodMk contDiff_snd
   have hsm : ContDiff ℝ ∞
-      (fun q : ℝ × ℝ => γ (timeFold a b α β q.1) (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+      (fun q : ℝ × ℝ => γ (timeFold a b α β q.1) (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     have hcomp := hγ.comp hfold.contDiffOn hmaps
     rw [contDiffOn_univ] at hcomp
     exact hcomp
@@ -130,10 +130,10 @@ theorem exists_globalSmoothExtension_of_smoothOn_superwindow {α β a b : ℝ}
     change γ (timeFold a b α β t) = γ t
     rw [timeFold_eq_self hα hβ ht]
   · intro t
-    change Function.Injective (fun z : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => γ (timeFold a b α β t) z)
+    change Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ (timeFold a b α β t) z)
     exact hemb _ (timeFold_mem_Icc (t := t) hα hab hβ)
   · intro x t
-    change deriv (fun y : ℝ => γ (timeFold a b α β t) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) x ≠ 0
+    change deriv (fun y : ℝ => γ (timeFold a b α β t) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x ≠ 0
     exact hi x _ (timeFold_mem_Icc (t := t) hα hab hβ)
 
 end DifferentialGeometry.Analysis

@@ -18,7 +18,7 @@ set_option autoImplicit false
 open Set
 open scoped NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Calculus.Lipschitz
 
 section Real
 
@@ -128,4 +128,4 @@ theorem lipschitz_of_piecewise_lipschitz {f : E → F} {D : Set E} (hD : Convex 
 
 end Normed
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Calculus.Lipschitz

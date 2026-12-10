@@ -39,7 +39,7 @@ theorem partialDiffeomorph_of_open_smooth_embedding [Nonempty M]
     rw [hder]
     exact ContinuousLinearMap.isInvertible_of_injective hinjm
   exact exists_partialDiffeomorph_of_injOn U.isOpen
-    (DifferentialGeometry.Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty U.isOpen hf hinv)
+    (DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn_infty U.isOpen hf hinv)
     hinj
 
 end DifferentialGeometry.Topology.Manifold

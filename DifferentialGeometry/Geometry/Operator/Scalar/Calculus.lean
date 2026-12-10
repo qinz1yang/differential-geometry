@@ -23,7 +23,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -113,7 +113,7 @@ theorem gradientFun_const_smul
     (hf : MDifferentiableAt I 𝓘(Real, Real) f x) :
     gradientFun (I := I) g (a • f) x =
       a • gradientFun (I := I) g f x := by
-  unfold gradientFun metricSharp
+  unfold gradientFun DifferentialGeometry.Geometry.Metric.metricSharp
   rw [show a • f = (fun _ : M => a) • f by rfl]
   rw [_root_.mvfderiv_smul (mdifferentiableAt_const (c := a)) hf]
   rw [_root_.mvfderiv_const, ContinuousLinearMap.zero_smulRight, add_zero]
@@ -161,7 +161,7 @@ theorem gradientFun_add
       gradientFun (I := I) g f x + gradientFun (I := I) g h x := by
   change gradientFun (I := I) g (f + h) x =
       gradientFun (I := I) g f x + gradientFun (I := I) g h x
-  unfold gradientFun metricSharp
+  unfold gradientFun DifferentialGeometry.Geometry.Metric.metricSharp
   rw [_root_.mvfderiv_add hf hh]
   let e := (metricFlatEquiv (I := I) g x).symm
   exact e.map_add (mvfderiv (I := I) f x).toLinearMap
@@ -226,7 +226,7 @@ theorem gradientFun_sub
       gradientFun (I := I) g f x - gradientFun (I := I) g h x := by
   change gradientFun (I := I) g (f - h) x =
       gradientFun (I := I) g f x - gradientFun (I := I) g h x
-  unfold gradientFun metricSharp
+  unfold gradientFun DifferentialGeometry.Geometry.Metric.metricSharp
   rw [_root_.mvfderiv_sub hf hh]
   let e := (metricFlatEquiv (I := I) g x).symm
   exact e.map_sub (mvfderiv (I := I) f x).toLinearMap
@@ -251,7 +251,7 @@ theorem gradientFun_comp
     simpa [Function.comp_def, ContinuousLinearMap.toSpanSingleton_apply,
       smul_eq_mul, mul_comm] using hchain
   rw [show (fun y : M => φ (f y)) = φ ∘ f by rfl]
-  unfold gradientFun metricSharp
+  unfold gradientFun DifferentialGeometry.Geometry.Metric.metricSharp
   rw [hmvcomp]
   exact LinearEquiv.map_smul (metricFlatEquiv (I := I) g x).symm
     (deriv φ (f x)) (mvfderiv (I := I) f x).toLinearMap
@@ -288,7 +288,7 @@ theorem gradientFun_mul
     gradientFun (I := I) g (fun y : M => f y * h y) x =
       f x • gradientFun (I := I) g h x +
         h x • gradientFun (I := I) g f x := by
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext v
   have hprod := Operator.mvfderiv_mul (I := I) (f := f) (h := h) v hf hh
   have hmul :
@@ -306,15 +306,15 @@ theorem gradientFun_mul
       exact (inner_gradientFun (I := I) g f x v).symm
     rw [hprod, hhinner, hfinner]
   calc
-    metricFlatLinear (I := I) g x
+    DifferentialGeometry.Geometry.Metric.metricFlatLinear (I := I) g x
         (gradientFun (I := I) g (fun y : M => f y * h y) x) v =
         f x * g.inner x (gradientFun (I := I) g h x) v +
           g.inner x (gradientFun (I := I) g f x) v * h x := by
-          simpa [metricFlatLinear_apply] using hmul
-    _ = metricFlatLinear (I := I) g x
+          simpa [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply] using hmul
+    _ = DifferentialGeometry.Geometry.Metric.metricFlatLinear (I := I) g x
         (f x • gradientFun (I := I) g h x +
           h x • gradientFun (I := I) g f x) v := by
-          simp [metricFlatLinear_apply, mul_comm]
+          simp [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply, mul_comm]
 
 theorem gradientFun_pow
     (g : SmoothRiemannianMetric I M)

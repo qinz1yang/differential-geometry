@@ -15,22 +15,22 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Bundle Manifold
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedFlowSeq (I := I)}
-variable {P : PointedRiemannianManifold (I := I)}
+variable {X : Foundations.PointedFlowSeq (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
 variable {subseq : Nat → Nat}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
 namespace HalfLineMetricConvergenceData
 
@@ -50,7 +50,7 @@ theorem gramSmooth
     ∀ (x₀ : P.M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × P.M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
         (Set.Iio 0 ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -107,7 +107,7 @@ theorem metricCLMSection_smooth
   have hgram : ∀ (x₀ : P.M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × P.M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf p.1) x₀ p.2 i j)
         (Set.Ioo (-(n : ℝ)) (q.1 / 2) ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet) :=
     fun x₀ i j => (gramSmooth (htgt := htgt) (I := I) (Φ := Φ) co hreg x₀ i j).mono
@@ -131,15 +131,15 @@ theorem metric_cont
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
-    tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 (Set.Iic 0)
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x) := by
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 (Set.Iic 0)
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (co.gInf t) x) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  refine tensor0SFamilyContinuousOnSet.of_locally (I := I) (M := P.M) (s := 2)
-    (K := Set.Iic 0) (A := fun t x => Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x) ?_
+  refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.of_locally (I := I) (M := P.M) (s := 2)
+    (K := Set.Iic 0) (A := fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (co.gInf t) x) ?_
   intro t ht
   obtain ⟨n, hn⟩ := exists_nat_gt (-t)
   have hβ : -(n : ℝ) < t := by linarith
@@ -169,7 +169,7 @@ theorem metricSmooth
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
-    MetricFamilySmoothOn (I := I) (M := P.M) X.D co.gInf := by
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := P.M) X.D co.gInf := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -185,8 +185,8 @@ theorem metricSmooth
       exact interior_mono hsub
     rwa [interior_Iic] at h
   have hsec := metricCLMSection_smooth (htgt := htgt) (I := I) (Φ := Φ) co hreg
-  have hcontTensor : tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 X.D.carrier
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x) :=
+  have hcontTensor : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 X.D.carrier
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (co.gInf t) x) :=
     (metric_cont (htgt := htgt) (I := I) (Φ := Φ) co (le_of_eq hcarrier.symm)).mono
       (le_of_eq hcarrier)
   refine ⟨?_, ?_, hcontTensor, ?_⟩
@@ -220,7 +220,7 @@ theorem metricSmooth
     exact hscalar.contDiffOn
   · intro x v w
     have hbase : ContinuousOn
-        (fun s : ℝ => Tensor0SBundle.metricTensorField (I := I) (co.gInf s) x (vec2 v w))
+        (fun s : ℝ => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (co.gInf s) x (vec2 v w))
         X.D.carrier := by
       rw [continuousOn_iff_continuous_domRestrict]
       exact hcontTensor.eval_continuous
@@ -245,7 +245,7 @@ theorem metricSmooth
     have hgram : ∀ (x₀ : P.M) (i j : Fin (Module.finrank Real E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
           (fun q : ℝ × P.M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
               (co.gInf q.1) x₀ q.2 i j)
           (Set.Ioo (-(n : ℝ)) (p.1 / 2) ×ˢ
             (trivializationAt E (TangentSpace I) x₀).baseSet) :=
@@ -284,7 +284,7 @@ theorem ricciCont_regular
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
-    tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 X.D.regular
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 X.D.regular
       (fun t x => metricRicciAt (I := I) (co.gInf t) x) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -310,7 +310,7 @@ theorem rm04Cont_regular
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
-    tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 4 X.D.regular
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 4 X.D.regular
       (fun t x => metricRm04At (I := I) (co.gInf t) x) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -390,19 +390,19 @@ theorem scalarCont_carrier
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ n k : Nat, ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-                sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-                sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow n * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -411,7 +411,7 @@ theorem scalarCont_carrier
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -449,11 +449,11 @@ end HalfLineMetricConvergenceData
 
 section HalfLineFlowLimitData
 
-variable {Y : PointedFlowSeq (I := I)}
+variable {Y : Foundations.PointedFlowSeq (I := I)}
 
 theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_data
-    (mc : MetricCompactLimit (I := I) (Y.atZero (I := I)))
-    (Φ₀ : PointedCGHMaps (I := I) Y mc.limit mc.subseq)
+    (mc : Compactness.CheegerGromov.Pointed.Convergence.MetricCompactLimit (I := I) (Y.atZero (I := I)))
+    (Φ₀ : Foundations.PointedCGHMaps (I := I) Y mc.limit mc.subseq)
     (R : letI : TopologicalSpace mc.limit.M := mc.limit.topology
       letI : ChartedSpace H mc.limit.M := mc.limit.charted
       letI : IsManifold I ∞ mc.limit.M := mc.limit.smooth
@@ -462,26 +462,26 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_data
     (htgt : TargetIsSigmaCompact (I := I) Φ₀)
     (co : HalfLineMetricConvergenceData (I := I) Φ₀ R bf hsrc)
     (hzero : co.gInf 0 = mc.limit.metric)
-    (hR : MetricComplete (I := I)
-      ({ mc.limit with metric := R } : PointedRiemannianManifold (I := I)))
+    (hR : Compactness.CheegerGromov.Pointed.MetricComplete (I := I)
+      ({ mc.limit with metric := R } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)))
     (cLow : Nat → Real) (hcLow : ∀ n, 0 < cLow n)
     (hbound : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
         letI : IsManifold I ∞ mc.limit.M := mc.limit.smooth
       ∀ n k : Nat, ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
-        ∀ (y : SourceDomain (I := I) Φ₀ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ₀ k) :=
-                sourceDomTop (I := I) Φ₀ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ₀ k) :=
-                sourceDomCharted (I := I) Φ₀ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ₀ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ₀ k) :=
+                Foundations.sourceDomTop (I := I) Φ₀ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ₀ k) :=
+                Foundations.sourceDomCharted (I := I) Φ₀ k
             TangentSpace I y),
           cLow n * R.inner (y : mc.limit.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ₀ k) :=
-              sourceDomTop (I := I) Φ₀ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ₀ k) :=
-              sourceDomCharted (I := I) Φ₀ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ₀ k) :=
-              sourceDomSmooth (I := I) Φ₀ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ₀ k) :=
+              Foundations.sourceDomTop (I := I) Φ₀ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ₀ k) :=
+              Foundations.sourceDomCharted (I := I) Φ₀ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ₀ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ₀ k
             (sourceMetric (I := I) Φ₀ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
@@ -490,7 +490,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_data
         letI : SigmaCompactSpace mc.limit.M := mc.limit.sigmaCompact
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : mc.limit.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ₀ R bf hsrc k t) R z ≤ C)
     (hcarrier : Y.D.carrier = Set.Iic 0)
     (hregular : Y.D.regular = Set.Iio 0)
@@ -507,23 +507,23 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_data
         letI : T2Space mc.limit.M := mc.limit.t2
         letI : IsManifold I ∞ mc.limit.M := mc.limit.smooth
         letI : SigmaCompactSpace mc.limit.M := mc.limit.sigmaCompact
-      tensor0SFamilyContinuousOnSet (I := I) (M := mc.limit.M) 2 Y.D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := mc.limit.M) 2 Y.D.carrier
         (fun t x => metricRicciAt (I := I) (co.gInf t) x))
     (hrm04Cont : letI : TopologicalSpace mc.limit.M := mc.limit.topology
         letI : ChartedSpace H mc.limit.M := mc.limit.charted
         letI : T2Space mc.limit.M := mc.limit.t2
         letI : IsManifold I ∞ mc.limit.M := mc.limit.smooth
         letI : SigmaCompactSpace mc.limit.M := mc.limit.sigmaCompact
-      tensor0SFamilyContinuousOnSet (I := I) (M := mc.limit.M) 4 Y.D.carrier
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := mc.limit.M) 4 Y.D.carrier
         (fun t x => metricRm04At (I := I) (co.gInf t) x)) :
-    ∃ d : SmoothFlowLimitSubsequence (I := I) Y mc,
-      ∀ t ∈ Y.D.carrier, MetricComplete (I := I) (d.limit.L.atTime (I := I) t) := by
+    ∃ d : Compactness.Limits.SmoothFlowLimitSubsequence (I := I) Y mc,
+      ∀ t ∈ Y.D.carrier, Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (d.limit.L.atTime (I := I) t) := by
   let : TopologicalSpace mc.limit.M := mc.limit.topology
   let : ChartedSpace H mc.limit.M := mc.limit.charted
   let : T2Space mc.limit.M := mc.limit.t2
   let : IsManifold I ∞ mc.limit.M := mc.limit.smooth
   let : SigmaCompactSpace mc.limit.M := mc.limit.sigmaCompact
-  have hsmooth : MetricFamilySmoothOn (I := I) (M := mc.limit.M) Y.D co.gInf :=
+  have hsmooth : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := mc.limit.M) Y.D co.gInf :=
     HalfLineMetricConvergenceData.metricSmooth (htgt := htgt) (I := I) (Φ := Φ₀) co hcarrier
       (le_of_eq hregular.symm)
   have hscalarCont : ContinuousOn
@@ -538,5 +538,5 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_data
 
 end HalfLineFlowLimitData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open

@@ -16,8 +16,7 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 section ZsmulBasisCriterion
 
@@ -121,11 +120,11 @@ theorem puncturedBoundaryClassDetectingFunctional_iff_isUnit :
           (liftedSphereSpace_finrank 1)) euclideanStandardSimplexBoundaryClass.{u}) :=
   exists_linearMap_apply_eq_one_iff_isUnit_apply _ _
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
 theorem bijective_zsmul_of_puncturedBoundaryClassDetectingFunctional_of_unique_realization
-    (o : TangentOrientationSection M) (x : M) (z : IntegralHomology M 3)
+    (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (x : M) (z : IntegralHomology M 3)
     (hz : ∀ y : M, absoluteToRelative M ({y}ᶜ) 3 z = localOrientationClass o y)
     (hF : PuncturedBoundaryClassDetectingFunctional.{u})
     (hinj : Function.Injective (absoluteToRelative M ({x}ᶜ) 3)) :

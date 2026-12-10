@@ -4,27 +4,25 @@ public import DifferentialGeometry.Geometry.Neck.ConeEnd
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Comparison Set Filter Topology
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
 theorem cone_end_of_ray_necks
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M]
-    (gL : SmoothRiemannianMetric Manifold.ThreeSpaceModel M)
+    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (gL : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf gL x y)
     (hsec0 : ∀ x : M, SectionalBoundedBelowAt gL x 0)
     {ρ : ℝ} (hρ : 0 < ρ) (γ : ℝ → M)
@@ -79,7 +77,7 @@ theorem cone_end_of_ray_necks
     rw [dist_edist, h, Subtype.dist_eq, Real.dist_eq, ENNReal.toReal_ofReal (abs_nonneg _)]
   let g : C(Ico (0 : ℝ) ρ, M) := ⟨fun t => γ t, hiso'.continuous⟩
   have hg : Isometry g := hiso'
-  have hsec : ∀ (x : M) (v w : TangentSpace Manifold.ThreeSpaceModel x), 0 ≤ metricRm04StandardAt gL x v w w v := by
+  have hsec : ∀ (x : M) (v w : TangentSpace ThreeManifold.CapCore.ThreeSpaceModel x), 0 ≤ metricRm04StandardAt gL x v w w v := by
     intro x v w
     have h := hsec0 x v w
     simpa only [zero_mul] using h
@@ -105,4 +103,4 @@ theorem cone_end_of_ray_necks
     Geometry.Neck.exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound gL hmetric hρ ha hsmall
       hsec g hg hblow' q hq hnecks'⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Neck

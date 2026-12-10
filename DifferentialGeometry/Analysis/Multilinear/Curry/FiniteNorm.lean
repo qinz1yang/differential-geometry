@@ -6,9 +6,9 @@ public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace Multilinear
+namespace DifferentialGeometry.Analysis.Multilinear.Curry
+
+
 
 section NormBridge
 
@@ -162,8 +162,8 @@ def quadFormToModelₗᵢ :
   { quadFormToModel F with norm_map' := quadFormToModel_norm_map F }
 
 end NormBridge
-end Multilinear
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Multilinear.Curry
 
 end

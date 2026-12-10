@@ -14,7 +14,7 @@ noncomputable section
 open Set Metric
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E H F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -69,9 +69,9 @@ theorem projected_adjustment_lt_of_threshold
     ‖g x - f₀ x‖ < c * ρ ∧ ‖fderiv ℝ g x - fderiv ℝ f₀ x‖ < c ∧
       ‖(fderiv ℝ P (Q (f x))).comp (Q.comp (fderiv ℝ f x)) -
         A.comp (Q.comp (fderiv ℝ f₀ x))‖ < μ := by
-  have hbudget := adjustment_errors_lt_of_threshold hc hc1 hμ hb hL hε hE hH
+  have hbudget := Analysis.adjustment_errors_lt_of_threshold hc hc1 hμ hb hL hε hE hH
     hεsmall hσ hν hεα hEα hHα
-  have hactual := projected_cutoff_adjustment_cumulative_le Q J A hQ hJ hA hf hψ hP
+  have hactual := Analysis.projected_cutoff_adjustment_cumulative_le Q J A hQ hJ hA hf hψ hP
     hb hL hε hH hρ hcutoff hvalue hcutoffDeriv hfirst hcomparison hnormal
     hpriorValue hpriorDeriv
   have hDf : ‖fderiv ℝ f x‖ ≤ L + H₀ := by
@@ -110,7 +110,7 @@ theorem projected_adjustment_lt_of_threshold
   have hsecondTerm : ‖A.comp (Q.comp (fderiv ℝ f x - fderiv ℝ f₀ x))‖ ≤ 2 * H₀ :=
     (ContinuousLinearMap.opNorm_comp_le _ _).trans
       (mul_le_mul hAnorm hV (norm_nonneg _) (by norm_num))
-  have hstrong := adjustment_threshold_pos_and_bounds hc hμ hb hL
+  have hstrong := Analysis.adjustment_threshold_pos_and_bounds hc hμ hb hL
   have hrank : ε * (L + H₀) + 2 * H₀ < μ := by
     let α := min (c / (16 * (1 + b) * (1 + L))) (μ / (8 * (1 + L)))
     have hH1 : H₀ ≤ 1 := by
@@ -171,9 +171,9 @@ theorem projected_adjustment_lt_of_original_cloud
     hc hc1 hμ hb hL hε hE hH hρ hεsmall hσ hν hεα hEα hHα hcutoff
     hvalue hcutoffDeriv hfirst (hcomparison _ hy) hnormal hpriorValue hpriorDeriv
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H I : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ H]
@@ -239,9 +239,9 @@ theorem small_marker_segment_bound
   intro z hz
   exact (hh z hz).trans (by nlinarith only [hh z hz, mul_le_mul_of_nonneg_right hEsmall hR])
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem affine_adjustment_deriv_lt_one {ε : ℝ} (hε : 0 ≤ ε) (hεsmall : ε ≤ 1 / 32) :
     let P : ℝ → ℝ := fun y => (1 + ε) * y
@@ -287,4 +287,4 @@ theorem affine_adjustment_deriv_lt_one {ε : ℝ} (hε : 0 ≤ ε) (hεsmall : �
   refine ⟨?_, hcompare.trans_lt (by linarith only [hεsmall])⟩
   simpa only [P, id_eq, ContinuousLinearMap.id_apply, smul_eq_mul, fderiv_id] using hh.2.1
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Metric

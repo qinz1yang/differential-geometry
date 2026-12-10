@@ -25,7 +25,6 @@ open scoped CompactlySupported ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
-open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 
 section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

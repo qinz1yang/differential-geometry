@@ -9,9 +9,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -19,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def LocalKappaWideScaledAt {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaWideScaledAt {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ)
     (A L κ : ℝ) : Prop :=
   ∀ n, let H := (F.tower.history n).toHistory;
@@ -27,17 +24,17 @@ def LocalKappaWideScaledAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     2 * r ^ 2 < (t : ℝ) →
     (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
     hasSmallParabolicCurvature H t p r →
-    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
     nr t / 100 ≤ r →
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
     ∀ ρ' : ℝ, nr t / 100 ≤ ρ' → ρ' ≤ L * r → H.isParabolicallyRmControlledBall t x ρ' →
-      ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) x ρ'
+      ENNReal.ofReal (κ * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) x ρ'
 
-def LocalKappaWideScaledSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
+def LocalKappaWideScaledSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) : Prop :=
   ∀ A L, 0 < A → 0 < L → ∃ κ, 0 < κ ∧ LocalKappaWideScaledAt F δ α nr A L κ
 
-theorem localKappaWideScaled_of_reducedVolumeScaled {P : OrientedThreeStage.{u}}
+theorem localKappaWideScaled_of_reducedVolumeScaled {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
     (hK5 : SeedReducedVolumeScaled F δ α nr v) :
@@ -59,13 +56,13 @@ theorem localKappaWideScaled_of_reducedVolumeScaled {P : OrientedThreeStage.{u}}
   have hmono : redVolTau (F.tower.history n) t x (3 / 4 * r ^ 2) ≤
       redVolTau (F.tower.history n) t x (σ * ρ' ^ 2) := by
     unfold redVolTau
-    refine historyReducedVolumeMonotone_holds (F.tower.history n) _ x t _ _
+    refine Surgery.ReducedVolume.historyReducedVolumeMonotone_holds (F.tower.history n) _ x t _ _
       ((F.tower.history n).toHistory.activeStage_mem t) (Real.sqrt_pos.2 hτ)
       (Real.sqrt_le_sqrt hdepth) ?_
     rw [Real.sq_sqrt (by positivity)]
     linarith
   have hchain := (hlowV.trans hmono).trans hupper
-  set V := ballVolume (H.stageMetric (H.activeStage t) t) x ρ' with hV
+  set V := DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) x ρ' with hV
   have hsplit : ENNReal.ofReal (v A) =
       ENNReal.ofReal (v A / 2) + ENNReal.ofReal (v A / 2) := by
     rw [← ENNReal.ofReal_add (half_pos hvA).le (half_pos hvA).le]
@@ -125,7 +122,7 @@ theorem seedScale_of_doubling {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
     mul_le_mul_of_nonneg_right (le_max_left _ _) hnrpos.le
   linarith
 
-theorem wideWindowScaled_of_wideScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem wideWindowScaled_of_wideScaled {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
     (hacc : LargerBallAccuracySupply δ α) (h : LocalKappaWideScaledSupply F δ α nr)
     {A : ℝ} (hA : 0 < A) :
@@ -133,7 +130,7 @@ theorem wideWindowScaled_of_wideScaled {P : OrientedThreeStage.{u}} {g : P.Metri
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t), (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
           (H.activeStage_mono haT) p,
@@ -144,7 +141,7 @@ theorem wideWindowScaled_of_wideScaled {P : OrientedThreeStage.{u}} {g : P.Metri
           (A * r),
         ∀ ρ' : ℝ, nr v / 100 ≤ ρ' → ρ' ≤ (A + 1) * r →
           H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
+          ENNReal.ofReal (κ * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
   have hA' : 0 < 51200 * Real.exp 57 * A := by positivity
   obtain ⟨κ, hκ, hK⟩ := h _ (100 * (A + 1)) hA' (by positivity)
   refine ⟨κ, hκ, 4 / 3 * (51200 * Real.exp 57 * A), by positivity, ?_⟩
@@ -163,7 +160,7 @@ theorem wideWindowScaled_of_wideScaled {P : OrientedThreeStage.{u}} {g : P.Metri
           gcongr
       _ = A⁻¹ * (Real.exp 57)⁻¹ / 512 := by ring
   have hvolA' : ENNReal.ofReal ((51200 * Real.exp 57 * A)⁻¹ * (r / 100) ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage v) v)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v)
         (seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
         (r / 100) :=
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hinv (by positivity))).trans hvolV

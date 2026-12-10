@@ -10,8 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -34,7 +33,7 @@ theorem ancientKappa_modelCurvatureBoundNearBase (hdim : Module.finrank ℝ E = 
   intro L hL hbase s hs y hy
   have hK : KLim kappa L := ancientKappaThree_toKLim L hL hdim
   have hb : L.S.scalar 0 L.basepoint = 1 := hbase
-  have h := (hbound ancientTimeInterval L hK hb 3 y hy s hs.2).2
+  have h := (hbound DifferentialGeometry.Geometry.Neck.ancientTimeInterval L hK hb 3 y hy s hs.2).2
   calc L.rmNormSq (I := I) s y ≤ 3 * C 3 ^ 2 := h
     _ = (Real.sqrt 3 * C 3) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
   Manifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
@@ -51,7 +51,7 @@ end CircleRegion
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -135,22 +135,22 @@ theorem exists_shrink_closure_disjoint {K : Set C.Carrier} (hK : IsCompact K)
   have he : L (L.symm y) = y := L.right_inv hy
   convert hyK using 1
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 def shrinkPorts (D : DecompositionCertificate W E) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
     DecompositionCertificate W (E.shrink hδ hδ1) :=
   { D with
-    external_exhausted := by rw [BoundaryTori.shrink_image]; exact D.external_exhausted
+    external_exhausted := by rw [Geometrization.GraphPresentation.BoundaryTori.shrink_image]; exact D.external_exhausted
     external_owned := fun i =>
       (shrinkHalfCollar_target_subset hδ (E.collar i)).trans (D.external_owned i)
     face_external := fun f i h => by
-      rw [BoundaryTori.shrink_torusMap]
+      rw [Geometrization.GraphPresentation.BoundaryTori.shrink_torusMap]
       exact D.face_external f i h
     external_region_disjoint := fun i =>
       (D.external_region_disjoint i).mono_left (shrinkHalfCollar_target_subset hδ (E.collar i))

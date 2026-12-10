@@ -12,8 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -35,7 +34,7 @@ theorem boundedPlugCutCollars_source
 
 variable (d : PartialDiffeomorph sphereSignedCollarModel W.model
   (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : d.source = sphereSignedCollarSource)
-  (hI : d.target ⊆ W.interior) {n : ℕ} (A : BoundaryTori W n)
+  (hI : d.target ⊆ W.interior) {n : ℕ} (A : Geometrization.GraphPresentation.BoundaryTori W n)
   (hA : W.model.boundary W.Carrier = A.image)
   (hav : ∀ i, Disjoint (A.collar i).target d.target)
 
@@ -200,7 +199,7 @@ theorem boundedPlugCapShell_local (i : Fin 2) (p : ClosureSphere.{u} × ℝ)
   have hl := boundedPlugCapShellLift_local d hs E h hlin heq i p hr hr1
   have hq := q.isLocalDiffeomorphAt (boundedPlugCutCarrier d hs).model (𝓡∂ 3) ∞ hys
   have hc := hl.comp (𝓡∂ 3) B.SphereCapQuotient hq
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hc)
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hc)
   filter_upwards [hl.contMDiffAt.continuousAt.preimage_mem_nhds
     (B.sphereCapCoreOpen.isOpen.mem_nhds hx)] with x hx
   exact (B.sphereCapCoreOpenDiffeomorph_apply

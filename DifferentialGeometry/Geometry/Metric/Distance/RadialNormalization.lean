@@ -33,7 +33,7 @@ theorem ball_subset_shell_of_dist_bounds {X : Type*} [PseudoMetricSpace X] {p q 
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Distance
 
 theorem centered_radial_normalization {X : Type*} [PseudoMetricSpace X] {p : X} {η : X → ℝ}
     {ε : ℝ} (hlip : ∀ x y, |(η x - dist x p) - (η y - dist y p)| ≤ ε * dist x y)
@@ -76,8 +76,8 @@ theorem centered_radial_normalization {X : Type*} [PseudoMetricSpace X] {p : X} 
       _ ≤ ε * (lam * dist x y) + lam * dist x y := add_le_add h hu
       _ = (1 + ε) * (lam * dist x y) := by ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem contMDiffOn_centered_radial {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -100,4 +100,4 @@ theorem contMDiffOn_centered_radial {E : Type*} [NormedAddCommGroup E] [NormedSp
   have hsmooth : ContDiff ℝ ∞ (fun t : ℝ => lam * (t - η q)) := by fun_prop
   exact hsmooth.contMDiff.comp_contMDiffOn (hη.mono hsub)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Distance

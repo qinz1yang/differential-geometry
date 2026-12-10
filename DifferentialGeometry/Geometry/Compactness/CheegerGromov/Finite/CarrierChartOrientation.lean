@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
 open DifferentialGeometry.Topology.Manifold
 
@@ -24,7 +24,7 @@ theorem chart_comp_carrierChartParam_eqOn (𝒜 : SmoothCompatibleAtlas E X ι) 
     (ψ : OpenPartialHomeomorph E X) (j j' : ι) (κ : E ≃ₜ E)
     (hchart : 𝒜.chart j = ψ.symm.trans κ.toOpenPartialHomeomorph) (hκ : ContDiff ℝ K κ)
     (hκs : ContDiff ℝ K κ.symm) :
-    EqOn (fun w => SmoothCarrier.chart 𝒜 j' (carrierChartParam 𝒜 ψ j κ hchart hκ hκs w))
+    EqOn (fun w => CheegerGromov.Limit.SmoothCarrier.chart 𝒜 j' (carrierChartParam 𝒜 ψ j κ hchart hκ hκs w))
       (fun w => ((𝒜.chart j).symm.trans (𝒜.chart j')) (κ w)) ψ.source := by
   intro w _
   change 𝒜.chart j' (ψ w) = 𝒜.chart j' ((𝒜.chart j).symm (κ w))
@@ -38,9 +38,9 @@ theorem orientation_map_mfderiv_carrierChartParam (𝒜 : SmoothCompatibleAtlas 
     (hκs : ContDiff ℝ K κ.symm) (hdetκ : ∀ u, 0 < (fderiv ℝ κ u).det)
     (hpos : ∀ i i', ∀ u ∈ ((𝒜.chart i).symm.trans (𝒜.chart i')).source,
       0 < (fderiv ℝ ((𝒜.chart i).symm.trans (𝒜.chart i')) u).det)
-    {n : ℕ} (O : ManifoldOrientation 𝓘(ℝ, E) (SmoothCarrier 𝒜) n)
+    {n : ℕ} (O : ManifoldOrientation 𝓘(ℝ, E) (CheegerGromov.Limit.SmoothCarrier 𝒜) n)
     (oE : Orientation ℝ E (Fin n))
-    (hO : ∀ (y₀ x : SmoothCarrier 𝒜)
+    (hO : ∀ (y₀ x : CheegerGromov.Limit.SmoothCarrier 𝒜)
       (hx : x ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) y₀).baseSet), O.inChart y₀ x hx = oE)
     {u : E} (hu : u ∈ (carrierChartParam 𝒜 ψ j κ hchart hκ hκs).source) :
     Orientation.map (Fin n)
@@ -60,11 +60,11 @@ theorem orientation_map_mfderiv_carrierChartParam (𝒜 : SmoothCompatibleAtlas 
     ((σ.isLocalDiffeomorphAt 𝓘(ℝ, E) 𝓘(ℝ, E) (K : ℕ∞ω) hu).mfderivToContinuousLinearEquiv
       hK0).toLinearEquiv
   let T : TangentSpace 𝓘(ℝ, E) (σ u) ≃ₗ[ℝ] E :=
-    tangentChartEquiv 𝓘(ℝ, E) (SmoothCarrier 𝒜) (σ u) (σ u) hxx
+    tangentChartEquiv 𝓘(ℝ, E) (CheegerGromov.Limit.SmoothCarrier 𝒜) (σ u) (σ u) hxx
   have hT : Orientation.map (Fin n) T (O.orientation (σ u)) = oE := hO (σ u) (σ u) hxx
   change Orientation.map (Fin n) L oE = O.orientation (σ u)
   apply (Orientation.map (Fin n) T).injective
-  rw [hT, DifferentialGeometry.VectorBundle.map_orientation_trans_between L T oE,
+  rw [hT, DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between L T oE,
     Orientation.map_eq_iff_det_pos _ _ hcard]
   have hσd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) σ u :=
     ((σ.contMDiffOn_toFun u hu).contMDiffAt (σ.open_source.mem_nhds hu)).mdifferentiableAt hK0
@@ -74,7 +74,7 @@ theorem orientation_map_mfderiv_carrierChartParam (𝒜 : SmoothCompatibleAtlas 
       (fderiv ℝ (extChartAt 𝓘(ℝ, E) (σ u) ∘ σ) u : E →L[ℝ] E) := by
     ext v
     have hTv : T (L v) = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) (σ u)) (σ u) (L v) := by
-      change tangentChartEquiv 𝓘(ℝ, E) (SmoothCarrier 𝒜) (σ u) (σ u) hxc (L v) = _
+      change tangentChartEquiv 𝓘(ℝ, E) (CheegerGromov.Limit.SmoothCarrier 𝒜) (σ u) (σ u) hxc (L v) = _
       rw [tangentChartEquiv_eq_preferredChartTangentEquiv 𝓘(ℝ, E) (σ u) (σ u) hxc]
       rfl
     change T (L v) = _
@@ -102,7 +102,7 @@ theorem orientation_map_mfderiv_carrierChartParam (𝒜 : SmoothCompatibleAtlas 
         rw [hchart, OpenPartialHomeomorph.coe_trans_symm]
         simp
       rw [hψu]
-      change σ u ∈ (SmoothCarrier.chart 𝒜 j').source
+      change σ u ∈ (CheegerGromov.Limit.SmoothCarrier.chart 𝒜 j').source
       rw [hj']
       exact hxc
   have hTrd : DifferentiableAt ℝ ((𝒜.chart j).symm.trans (𝒜.chart j')) (κ u) :=
@@ -120,4 +120,4 @@ theorem orientation_map_mfderiv_carrierChartParam (𝒜 : SmoothCompatibleAtlas 
   rw [hdet]
   exact mul_pos (hpos j j' (κ u) hmem) (hdetκ u)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

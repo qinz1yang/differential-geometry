@@ -10,7 +10,6 @@ public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
@@ -74,17 +73,17 @@ theorem leastCurvatureOperatorEigenvalueAt_eq_of_metricRm04StdAt_equiv
 
 theorem leastCurvatureOperatorEigenvalueAt_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) :
-    leastCurvatureOperatorEigenvalueAt (Diffeomorph.pullbackMetricCross g Φ) x
-        (metricAlgebraicCurvatureTensorAt (Diffeomorph.pullbackMetricCross g Φ) x) =
+    leastCurvatureOperatorEigenvalueAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x
+        (metricAlgebraicCurvatureTensorAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x) =
       leastCurvatureOperatorEigenvalueAt g (Φ x) (metricAlgebraicCurvatureTensorAt g (Φ x)) := by
   let e := (Φ.mfderivToContinuousLinearEquiv (by decide : (∞ : ℕ∞ω) ≠ 0) x).toLinearEquiv
   have he (v : TangentSpace I x) : e v = mfderiv I J Φ x v := by
     exact congrArg (fun D : TangentSpace I x →L[ℝ] TangentSpace J (Φ x) => D v)
       (Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x) (by decide))
   apply leastCurvatureOperatorEigenvalueAt_eq_of_metricRm04StdAt_equiv
-    (Diffeomorph.pullbackMetricCross g Φ) g x (Φ x) e
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) g x (Φ x) e
   · intro u v
-    simpa only [he] using Diffeomorph.pullbackMetricCross_inner g Φ x u v
+    simpa only [he] using DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g Φ x u v
   · intro u v w z
     simpa only [he] using metricRm04Standard_pullbackCross g Φ x u v w z
 

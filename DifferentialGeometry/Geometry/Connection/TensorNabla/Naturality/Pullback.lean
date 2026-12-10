@@ -12,9 +12,9 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Connection
 
 open _root_.Bundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity
 open scoped Manifold ContDiff BigOperators
 
 section Slots
@@ -39,12 +39,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem covDerivOfField_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
-    (A : Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (B : Tensor0SField (I := J) (M := N) (n := ∞) 2)
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (B : TensorField.Coordinates.Field.Tensor0SField (I := J) (M := N) (n := ∞) 2)
     (hAB : ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
       A x v = B (Phi x) (fun q => mfderiv I J Phi x (v q))) :
     ∀ a : ℕ, ∀ x : M, ∀ v : Fin (a + 2) → TangentSpace I x,
-      covDerivOfField (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Phi) A a x v =
+      covDerivOfField (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) A a x v =
         covDerivOfField g B a (Phi x) (fun q => mfderiv I J Phi x (v q)) := by
   classical
   intro a
@@ -60,7 +60,7 @@ theorem covDerivOfField_pullbackMetricCross
     have hV (q : Fin (a + 2)) : V q x = slots q.succ :=
       (ContMDiffSection.exists_eq_at (I := I) (F := E)
         (V := TangentSpace I) (n := (⊤ : ℕ∞)) x (slots q.succ)).choose_spec
-    let gp := DifferentialGeometry.Diffeomorph.pullbackMetricCross g Phi
+    let gp := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi
     have hsmooth : covDerivOfField gp A (a + 1) x (Fin.cons (X x) (fun q => V q x)) =
         covDerivOfField g B (a + 1) (Phi x)
           (Fin.cons (pushFwdSectionCross Phi X (Phi x))
@@ -70,7 +70,7 @@ theorem covDerivOfField_pullbackMetricCross
             ∑ p : Fin (a + 2), covDerivOfField gp A a x
               (Function.update (fun q => V q x) p
                 ((leviCivitaConnection gp) (fun y => V p y) x (X x))) := by
-        rw [covDerivOfField_succ, metricCovDerivStep_apply, totalNabla0SFun_apply_section]
+        rw [covDerivOfField_succ, metricCovDerivStep_apply, TensorNabla.Iterated.totalNabla0SFun_apply_section]
         exact nabla0SFun_eval_smooth_slots (leviCivitaConnection gp) X V (covDerivOfField gp A a) x
       have htensorG : covDerivOfField g B (a + 1) (Phi x)
           (Fin.cons (pushFwdSectionCross Phi X (Phi x))
@@ -82,7 +82,7 @@ theorem covDerivOfField_pullbackMetricCross
               (Function.update (fun q => pushFwdSectionCross Phi (V q) (Phi x)) p
                 ((leviCivitaConnection g) (fun y => pushFwdSectionCross Phi (V p) y)
                   (Phi x) (pushFwdSectionCross Phi X (Phi x)))) := by
-        rw [covDerivOfField_succ, metricCovDerivStep_apply, totalNabla0SFun_apply_section]
+        rw [covDerivOfField_succ, metricCovDerivStep_apply, TensorNabla.Iterated.totalNabla0SFun_apply_section]
         exact nabla0SFun_eval_smooth_slots (leviCivitaConnection g)
           (pushFwdSectionCross Phi X) (fun q => pushFwdSectionCross Phi (V q))
           (covDerivOfField g B a) (Phi x)

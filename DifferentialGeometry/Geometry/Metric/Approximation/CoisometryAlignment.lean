@@ -15,7 +15,7 @@ noncomputable section
 open Set Metric
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 def splittingFirstBlock {j k : ℕ}
     (Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
@@ -75,8 +75,8 @@ variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
 theorem exists_coisometry_alignment_of_splittingCompatible {p : X} {a₀ : A} {b₀ : B}
     {j k : ℕ} {δ ε τ a : ℝ}
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
     (hcomp : SplittingCompatible φ ψ τ) (ha0 : 0 < a) (ha : 20 * (j : ℝ) * τ ≤ a)
     (ha2 : 2 * a ≤ τ⁻¹) :
     ∃ Λ : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin j), ∃ c,
@@ -114,7 +114,7 @@ theorem exists_coisometry_alignment_of_splittingCompatible {p : X} {a₀ : A} {b
   calc ‖(φ.toFun x).fst - Λ (ψ.toFun x).fst - c‖ ≤ τ + 24 * j * τ := h
     _ = (1 + 24 * j) * τ := by ring
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 def weaken {Y : Type*} [MetricSpace Y] {p : X} {q : Y} {σ τ : ℝ}
     (f : KleinerLottApprox p q σ) (hστ : 3 * σ ≤ τ) (hτone : τ < 1) :
@@ -179,12 +179,12 @@ theorem product_cover {p : X} {b₀ : B} {k : ℕ} {ε H δ : ℝ}
   · change dist (ψ.toFun y) q ≤ δ
     rw [dist_comm]; linarith
 
-end KleinerLottApprox
+end KleinerLottApproximation.KleinerLottApprox
 
 theorem exists_recentered_coisometry_alignment {p : X} {a₀ : A} {b₀ : B} {j k : ℕ}
     {ε δ C r : ℝ}
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) ε)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) ε)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
     (hcomp : SplittingCompatible φ ψ ε) (c : X) (hδ : 0 < δ) (hδone : δ < 1) (hC : 0 ≤ C)
     (hε : ε ≤ recenterTolerance δ (C + 1)) (hc : dist p c ≤ C)
     (hr0 : 0 < r) (hr : 20 * (j : ℝ) * δ ≤ r) (hr2 : 2 * r ≤ δ⁻¹) :
@@ -195,10 +195,10 @@ theorem exists_recentered_coisometry_alignment {p : X} {a₀ : A} {b₀ : B} {j 
   obtain ⟨Λ, b', hΛ, hal⟩ := exists_coisometry_alignment_of_splittingCompatible _ _
     (hcomp.recenterEuclidean c hδ hδone hC hε hc) hr0 hr hr2
   refine ⟨Λ, b' + (φ.toFun c).fst - Λ (ψ.toFun c).fst, hΛ, fun x hx hxr => ?_⟩
-  have h := hal x hx (by simpa only [KleinerLottApprox.recenterEuclidean_apply,
+  have h := hal x hx (by simpa only [KleinerLottApproximation.KleinerLottApprox.recenterEuclidean_apply,
     WithLp.toLp_fst] using hxr)
-  simp only [KleinerLottApprox.recenterEuclidean_apply, WithLp.toLp_fst, map_sub] at h
+  simp only [KleinerLottApproximation.KleinerLottApprox.recenterEuclidean_apply, WithLp.toLp_fst, map_sub] at h
   convert h using 2
   abel
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

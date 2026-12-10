@@ -7,8 +7,8 @@ public import Mathlib.Analysis.Normed.Module.Alternating.Curry
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace AlternatingTwoForm
+namespace DifferentialGeometry.Analysis.Multilinear.Alternating
+
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
@@ -70,5 +70,5 @@ def equivSkewBilinear :
     (V [⋀^Fin 2]→L[ℝ] ℝ) ≃ₗ[ℝ] LinearMap.range (toSkewBilinear (V := V)) :=
   LinearEquiv.ofInjective _ (toSkewBilinear_injective (V := V))
 
-end AlternatingTwoForm
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Multilinear.Alternating

@@ -11,9 +11,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open Bundle MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
 
@@ -48,12 +47,12 @@ theorem exists_metric_limit_of_reparam (h : SmoothRiemannianMetric I M)
       (∀ q : ℕ, ∃ B : ℝ, ∀ x : M, metricCovDerivNorm (I := I) q kInf h x ≤ B ∧
         ∀ σ, σ₀ ≤ σ → metricCovDerivNorm (I := I) q (K (θ σ)) h x ≤ B) ∧
       (∀ N : ℕ, ∃ B β : ℝ, 0 < β ∧ ∀ σ, σ₀ ≤ σ → ∀ q : ℕ, q ≤ N → ∀ x : M,
-        metricDerivNorm (I := I) q (K (θ σ)) kInf h x ≤ B * Real.exp (-(β * σ))) := by
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q (K (θ σ)) kInf h x ≤ B * Real.exp (-(β * σ))) := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   choose C γ hγ hC using hbd
-  refine exists_metric_limit_of_exp_decay_velocity (I := I) h (fun σ => K (θ σ))
+  refine DifferentialGeometry.Geometry.Metric.Convergence.exists_metric_limit_of_exp_decay_velocity (I := I) h (fun σ => K (θ σ))
     (fun σ => θ' σ • W (θ σ)) σ₀ C γ hγ ?_ ?_ ?_
   · intro σ hσ x Wv
     have hmap : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
@@ -65,7 +64,7 @@ theorem exists_metric_limit_of_reparam (h : SmoothRiemannianMetric I M)
     refine HasDerivAt.congr_deriv h1 ?_
     simp [mul_comm]
   · intro q σ hσ x
-    rw [tensor02CovDerivNormWith_smul]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02CovDerivNormWith_smul]
     exact hC q σ hσ x
 
 end DifferentialGeometry.Geometry

@@ -10,15 +10,15 @@ public section
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 theorem exists_connectedRawFibreExcision
     {M : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M)) (i : Fin G.components.count) :
+    (G : RawGraphPresentation (Geometrization.carrier M)) (i : Fin G.components.count) :
     ∃ (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
         (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
       (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
@@ -27,13 +27,13 @@ theorem exists_connectedRawFibreExcision
       φ.target ⊆ G.components.piece i ∧
       L.kind = .withBoundary ∧
       ConnectedSpace L.Carrier ∧
-      IsSmoothEmbedding L.model (NoCuts.carrier M).model ∞ η ∧
+      IsSmoothEmbedding L.model (Geometrization.carrier M).model ∞ η ∧
       range η = ((G.transportRegularFibreTube φ h3 hI) ''
         {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ ∧
-      (∀ x, Bijective (mfderiv L.model (NoCuts.carrier M).model η x)) ∧
+      (∀ x, Bijective (mfderiv L.model (Geometrization.carrier M).model η x)) ∧
       (∀ x, ∃ D : TangentSpace L.model x ≃L[ℝ]
-          TangentSpace (NoCuts.carrier M).model (η x),
-        D.toContinuousLinearMap = mfderiv L.model (NoCuts.carrier M).model η x ∧
+          TangentSpace (Geometrization.carrier M).model (η x),
+        D.toContinuousLinearMap = mfderiv L.model (Geometrization.carrier M).model η x ∧
         Orientation.map (Fin 3) D.toLinearEquiv (L.orientation.orientation x) =
           M.orientation.orientation (η x)) ∧
       ∃ (hc : R.components.count = G.components.count)
@@ -64,7 +64,7 @@ theorem exists_connectedRawFibreExcision
   have hOs := hKrest.2.1
   have hO := hKrest.2.2.1
   have hOt := hKrest.2.2.2
-  have ho := orientation_map_differentialEquivOfBijective_eq ι hbij hpositive
+  have ho := GraphManifold.orientation_map_differentialEquivOfBijective_eq ι hbij hpositive
   obtain ⟨D, ⟨H⟩, hc, hm⟩ := G.exists_rawFibreComponents i β hβ φ hsource htarget
     htube.2.2.2.2 K ι hι hrange O hOs hO
   obtain ⟨δ, hδ, hδ1, haL, haR⟩ := G.exists_fibreSeparatedWidth φ h3 hI
@@ -93,7 +93,7 @@ theorem exists_connectedRawFibreExcision
   let := G.fibreRetainedQuotient_connected φ h3 hI K ι hι.isEmbedding hrange D hc hm
   have hLconnected : ConnectedSpace L.Carrier :=
     ρ.surjective.connectedSpace ρ.continuous
-  have hηo := orientation_map_differentialEquivOfBijective_eq η hηbij hηpositive
+  have hηo := GraphManifold.orientation_map_differentialEquivOfBijective_eq η hηbij hηpositive
   let R := G.fibreExcisionRawPresentation i φ h3 hI hUi K ι hι hrange hbij ho
     ΓK hΓKs hΓKb hΓK hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR
     L η hη hηbij hηo ΓL hΓLs hΓLb hΓL hbL O_L hO_Ls hO_L ρ hρ
@@ -116,4 +116,4 @@ theorem exists_connectedRawFibreExcision
     change η (ΓL p) = _
     exact hΓL p hp
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation

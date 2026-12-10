@@ -29,9 +29,9 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   {T : SphericalTubeSystem Q.toClosedOrientedManifold} {N : ClosedOrientedManifold.{u} 3}
   (K : SphericalCapping Q.toClosedOrientedManifold N T) (a : T.Index)
@@ -46,21 +46,21 @@ structure SideDataGerm where
   port_false_ne_true : port false ≠ port true
   holonomy : Bool → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   solid : Bool → (discPlanarBase.{u} 1).surface.Carrier × Circle → N.Carrier
-  smooth : ∀ t, ContMDiff ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+  smooth : ∀ t, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
     (𝓡 3) ∞ (solid t)
   mfderiv_bijective : ∀ t q, Function.Bijective (mfderiv
-    ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
+    ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
   injective : ∀ t, Function.Injective (solid t)
   collar : ∀ t (p : Torus) (s : ℝ) (hs : 0 ≤ s), s < η t →
     solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
-      SplitTube.coreMap K (E.hostMap h (planarCollarFormula 3 (port t)
+      Seifert.coreMap K (E.hostMap h (planarCollarFormula 3 (port t)
         (((holonomy t p).1 : ℂ), δ_star * s), (holonomy t p).2))
   cap_mem : ∀ t w, ∃ q, solid t q = K.cap (a, t) w
   core_mem : ∀ y : E.toTorus.cutCarrier.Carrier, E.InSplitRegion (j := j) (b := b) y →
-    E.toTorus.cutMap y ∈ T.core → ∃ t q, solid t q = SplitTube.coreMap K (E.toTorus.cutMap y)
+    E.toTorus.cutMap y ∈ T.core → ∃ t q, solid t q = Seifert.coreMap K (E.toTorus.cutMap y)
   image : ∀ t q, (∃ w, solid t q = K.cap (a, t) w) ∨ ∃ y : E.toTorus.cutCarrier.Carrier,
     E.InSplitRegion (j := j) (b := b) y ∧ E.toTorus.cutMap y ∈ T.core ∧
-      solid t q = SplitTube.coreMap K (E.toTorus.cutMap y)
+      solid t q = Seifert.coreMap K (E.toTorus.cutMap y)
   boundary_of_eq : ∀ q q', solid false q = solid true q' →
     OnSolidBoundary q ∧ OnSolidBoundary q'
 
@@ -93,4 +93,4 @@ theorem ratio_mul_lt {δ₂ s : ℝ} (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.
 
 end SideDataGerm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

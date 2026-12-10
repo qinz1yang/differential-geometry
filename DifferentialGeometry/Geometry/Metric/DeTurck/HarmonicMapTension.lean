@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.Naturality
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -12,10 +11,9 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Geometry.Metric.DeTurck
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Connection.ConnectionDifference
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,7 +28,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
 theorem connectionDifference_neg (g h : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) :
     connectionDifference (I := I) h g x u v = -connectionDifference (I := I) g h x u v := by
-  have hcycle := connectionDifference_cocycle (I := I) g h h x u v
+  have hcycle := ConnectionDifference.connectionDifference_cocycle (I := I) g h h x u v
   rw [connectionDifference_self] at hcycle
   exact eq_neg_of_add_eq_zero_left hcycle.symm
 
@@ -47,7 +45,7 @@ theorem idTension_eq (g h : SmoothRiemannianMetric I M) (x : M) :
       -(deTurckVF (I := I) g h :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := by
   classical
-  rw [deTurckVF_eq_orthoFrame_trace (I := I) g h x]
+  rw [ConnectionDifference.deTurckVF_eq_orthoFrame_trace (I := I) g h x]
   rw [idTension, ← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro i _hi
@@ -68,36 +66,36 @@ omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 
 def diffeoTension (g h : SmoothRiemannianMetric I M)
     (Φ : M ≃ₘ⟮I, I⟯ M) : ∀ y : M, TangentSpace I y :=
-  Diffeomorph.pushforward Φ
-    (idTension (I := I) g (Diffeomorph.pullbackMetric h Φ))
+  DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ
+    (idTension (I := I) g (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h Φ))
 
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem tension_image (g h : SmoothRiemannianMetric I M)
     (Φ : M ≃ₘ⟮I, I⟯ M) (x : M) :
     diffeoTension (I := I) g h Φ (Φ x) =
       -mfderiv I I (Φ : M → M) x
-        ((deTurckVF (I := I) g (Diffeomorph.pullbackMetric h Φ) :
+        ((deTurckVF (I := I) g (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h Φ) :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) := by
-  rw [diffeoTension, Diffeomorph.pushforward_image,
+  rw [diffeoTension, DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image,
     idTension_eq, map_neg]
 
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem tension_eq_push (g h : SmoothRiemannianMetric I M)
     (Φ : M ≃ₘ⟮I, I⟯ M) (y : M) :
     diffeoTension (I := I) g h Φ y =
-      -Diffeomorph.pushforward Φ
-        (deTurckVF (I := I) g (Diffeomorph.pullbackMetric h Φ)) y := by
+      -DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ
+        (deTurckVF (I := I) g (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h Φ)) y := by
   obtain ⟨x, rfl⟩ := Φ.surjective y
   change diffeoTension (I := I) g h Φ (Φ x) =
-    -Diffeomorph.pushforward Φ
-      (deTurckVF (I := I) g (Diffeomorph.pullbackMetric h Φ)) (Φ x)
-  rw [Diffeomorph.pushforward_image]
+    -DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward Φ
+      (deTurckVF (I := I) g (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h Φ)) (Φ x)
+  rw [DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image]
   exact tension_image (I := I) g h Φ x
 omit [SigmaCompactSpace M] in
 theorem tension_eq (g h : SmoothRiemannianMetric I M)
     (Φ : M ≃ₘ⟮I, I⟯ M) (y : M) :
     diffeoTension (I := I) g h Φ y =
-      -(deTurckVF (I := I) (Diffeomorph.pullbackMetric g Φ.symm) h :
+      -(deTurckVF (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ.symm) h :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) y := by
   rw [tension_eq_push, push_deTurckVF]
 
@@ -115,9 +113,9 @@ theorem harmonic_map_flow_has_negative_pushforward_deTurck_velocity
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I
         (fun s : ℝ => (Φ s : M → M) x) (Set.Ici (0 : ℝ)) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight
-          (-Diffeomorph.pushforward (Φ t)
+          (-DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Φ t)
             (deTurckVF (I := I) (g t)
-              (Diffeomorph.pullbackMetric h (Φ t)))
+              (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h (Φ t)))
             ((Φ t : M → M) x))) := by
   intro x t ht
   simpa only [tension_eq_push] using hHMF x t ht
@@ -137,7 +135,7 @@ theorem harmonic_map_flow_has_negative_deTurck_velocity
         (fun s : ℝ => (Φ s : M → M) x) (Set.Ici (0 : ℝ)) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight
           (-(deTurckVF (I := I)
-            (Diffeomorph.pullbackMetric (g t) (Φ t).symm) h :
+            (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g t) (Φ t).symm) h :
               Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
             ((Φ t : M → M) x))) := by
   intro x t ht
@@ -149,10 +147,10 @@ omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
     diffeoTension (I := I) g h (Diffeomorph.refl I M ∞) x =
       -(deTurckVF (I := I) g h :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := by
-  simp only [diffeoTension, Diffeomorph.pullbackMetric_refl,
-    Diffeomorph.pushforward_refl]
+  simp only [diffeoTension, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl,
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_refl]
   exact idTension_eq (I := I) g h x
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Geometry.Metric.DeTurck
 
 end

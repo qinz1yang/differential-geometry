@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Neck.StandardCap.EndTranslations
 public import DifferentialGeometry.Geometry.Metric.LocalExponential
 public import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
 
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -12,22 +15,22 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 open _root_.Bundle _root_.Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal _root_.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -68,24 +71,24 @@ theorem le_intrinsicInjRadius_of_local_isometry
     intro x v
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     rfl
-  let hnormI : IsMetricNorm g := hnorm
+  let hnormI : TensorInner.Tangent.IsMetricNorm g := hnorm
   have hdef (q : M) :
-      intrinsicInjectivityRadiusOf g hg q = intrinsicInjRadius g hnorm q := by
+      intrinsicInjectivityRadiusOf g hg q = Comparison.InjectivityRadius.intrinsicInjRadius g hnorm q := by
     unfold intrinsicInjectivityRadiusOf
     rfl
-  have hrho' : ENNReal.ofReal rho < intrinsicInjRadius g hnorm (Φ p) := by
+  have hrho' : ENNReal.ofReal rho < Comparison.InjectivityRadius.intrinsicInjRadius g hnorm (Φ p) := by
     simpa only [hdef (Φ p)] using hrho
   have hstay' : ∀ z : E, ‖z‖ < rho →
       MapsTo (intrinsicGeodesic g hnormI p (normalFrame g p z))
         (Icc (-1 : ℝ) 1) U := by
     intro z hz t ht
     have h := hstay z hz ht
-    rw [expMap_eq_expMapIntrinsic g hnormI p] at h
+    rw [Intrinsic.expMap_eq_expMapIntrinsic g hnormI p] at h
     change expMapIntrinsic g hnormI p (t • normalFrame g p z) ∈ U at h
     rw [expMapIntrinsic_def g hnormI p,
       intrinsicGeodesic_smul g hnormI p (normalFrame g p z) t] at h
     exact h
-  have hmain : ENNReal.ofReal rho ≤ intrinsicInjRadius g hnorm p := by
+  have hmain : ENNReal.ofReal rho ≤ Comparison.InjectivityRadius.intrinsicInjRadius g hnorm p := by
     let D := (Φ.isLocalDiffeomorphAt I I ∞ (hU hp)).mfderivToContinuousLinearEquiv
       (by decide : (∞ : WithTop ℕ∞) ≠ 0)
     let T : E ≃L[ℝ] E :=
@@ -104,31 +107,30 @@ theorem le_intrinsicInjRadius_of_local_isometry
           (hpres p hp _ _).symm
         _ = ‖z‖ ^ 2 := normalFrame_normSq g p z
       exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
-    apply le_intrInjRadius g hnorm p
-    change Set.InjOn (intrinsicFramedExp g hnorm p) _
+    apply Comparison.InjectivityRadius.le_intrInjRadius g hnorm p
+    change Set.InjOn (Intrinsic.Framed.Coordinates.intrinsicFramedExp g hnorm p) _
     rw [Metric.eball_ofReal]
     intro v hv w hw heq
     have hvnorm : ‖v‖ < rho := by simpa only [Metric.mem_ball, dist_zero_right] using hv
     have hwnorm : ‖w‖ < rho := by simpa only [Metric.mem_ball, dist_zero_right] using hw
     have hmap (z : E) (hz : ‖z‖ < rho) :
-        Φ (intrinsicFramedExp g hnorm p z) =
-          intrinsicFramedExp g hnorm (Φ p) (T z) := by
-      rw [intrinsicFrame_apply, intrinsicFrame_apply, hT]
+        Φ (Intrinsic.Framed.Coordinates.intrinsicFramedExp g hnorm p z) =
+          Intrinsic.Framed.Coordinates.intrinsicFramedExp g hnorm (Φ p) (T z) := by
+      rw [Intrinsic.Framed.intrinsicFrame_apply, Intrinsic.Framed.intrinsicFrame_apply, hT]
       exact expMapIntrinsic_map_partialIso g g hnormI hnormI Φ U hU hpres
         p (normalFrame g p z) (hstay' z hz)
     apply T.injective
-    apply intrinsicInjOn_ball g hnorm (Φ p) hrho'
+    apply Comparison.InjectivityRadius.intrinsicInjOn_ball g hnorm (Φ p) hrho'
     · simpa only [Metric.mem_ball, dist_zero_right, hTnorm] using hvnorm
     · simpa only [Metric.mem_ball, dist_zero_right, hTnorm] using hwnorm
     · exact (hmap v hvnorm).symm.trans
         ((congrArg (Φ : M → M) heq).trans (hmap w hwnorm))
   simpa only [hdef p] using hmain
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Neck.StandardCap
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
-open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev InjectivityRadius.E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -189,12 +191,12 @@ theorem exists_pos_le_intrinsicInjectivityRadius :
     have href : ‖radialTranslationDiffeomorph s p‖ = transitionEnd + 2 :=
       endTranslationDiffeomorph_norm_to_fixed_radius hpend
     have hrefInj : ENNReal.ofReal ι <
-        intrinsicInjRadius metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) (radialTranslationDiffeomorph s p) :=
+        Comparison.InjectivityRadius.intrinsicInjRadius metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) (radialTranslationDiffeomorph s p) :=
       ((ENNReal.ofReal_lt_ofReal_iff hσ).mpr hισ).trans_le (hbound _ href.le)
-    change ENNReal.ofReal ι ≤ intrinsicInjRadius metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p
+    change ENNReal.ofReal ι ≤ Comparison.InjectivityRadius.intrinsicInjRadius metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p
     have hbridge (q : InjectivityRadius.E3) :
         intrinsicInjectivityRadiusOf metric metric_complete q =
-          intrinsicInjRadius metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) q := by
+          Comparison.InjectivityRadius.intrinsicInjRadius metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) q := by
       rw [intrinsicInjectivityRadiusOf_model_eq]
       rfl
     have hρ' : ENNReal.ofReal ι <
@@ -217,13 +219,13 @@ theorem exists_pos_le_intrinsicInjectivityRadius :
           linarith
       have hEq : expMap metric p (t • normalFrame metric p z) =
           intrinsicGeodesic metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z) t := by
-        rw [expMap_eq_expMapIntrinsic metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p]
+        rw [Intrinsic.expMap_eq_expMapIntrinsic metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p]
         rw [expMapIntrinsic_def metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p,
           intrinsicGeodesic_smul metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z) t]
       dsimp only
       rw [hEq]
       exact hmem
-    have h := DifferentialGeometry.Geometry.Metric.le_intrinsicInjRadius_of_local_isometry
+    have h := DifferentialGeometry.Geometry.Neck.StandardCap.le_intrinsicInjRadius_of_local_isometry
       metric metric_complete (radialTranslationDiffeomorph s) (endTranslationDomain s)
       (endTranslationDomain_subset_source s) (endTranslationDiffeomorph_metric_inner s)
       p hpin ι hρ' hstay'

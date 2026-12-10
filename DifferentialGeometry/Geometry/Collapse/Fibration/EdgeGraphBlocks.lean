@@ -15,8 +15,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 open Set Filter Function
 open scoped Topology Manifold ContDiff
@@ -104,7 +102,7 @@ theorem block_split (φ : ℝ → ℝ) {R r s : ℝ} (hs : s ≠ 0) (hrs : r * s
     rw [smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hs, one_mul]
   have hP : ∀ a : ℝ, planeAxis a = a • planeAxis 1 := fun a => by
     rw [← map_smul, smul_eq_mul, mul_one]
-  refine DifferentialGeometry.Metric.withLp_prod_ext ?_ ?_
+  refine DifferentialGeometry.Topology.MetricSpace.withLp_prod_ext ?_ ?_
   · simp only [WithLp.add_fst, WithLp.smul_fst, WithLp.toLp_fst, blockLift_apply,
       scaledCutoffBlock, hsc]
     rw [hP (φ c • (s * c)), hP c, smul_smul, smul_smul, smul_smul, smul_smul, ← add_smul]
@@ -120,7 +118,7 @@ theorem own_block_split (R ζ c : ℝ) :
     (WithLp.toLp 2 ((R * ζ) • planeAxis c, R * ζ) : WithLp 2 (ℝ² × ℝ)) =
       R • blockLift (WithLp.toLp 2 (1 * c, 1)) +
         (ζ - 1) • (R • blockLift (WithLp.toLp 2 (c, 1))) := by
-  refine DifferentialGeometry.Metric.withLp_prod_ext ?_ ?_
+  refine DifferentialGeometry.Topology.MetricSpace.withLp_prod_ext ?_ ?_
   · simp only [WithLp.add_fst, WithLp.smul_fst, WithLp.toLp_fst, blockLift_apply, one_mul]
     rw [smul_smul, ← add_smul]
     congr 1
@@ -173,8 +171,8 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -237,8 +235,8 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -634,8 +632,8 @@ theorem unlisted_tag
           (mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) x w) = 0 := by
   have h0 := egpModelComponent_eq_zero L Z i sgn c t hl
   have hval : cgpGlobalMap L Z x t = 0 := by
-    change blockMap (cgpRadius L Z) (cgpCutoff L Z) (cgpCoord L Z) x t = 0
-    rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
+    change DifferentialGeometry.Geometry.Metric.blockMap (cgpRadius L Z) (cgpCutoff L Z) (cgpCoord L Z) x t = 0
+    rw [DifferentialGeometry.Geometry.Metric.blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
     rfl
   have hder : mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap L Z y t) x w = 0 :=
     DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply_eq_zero_of_notMem_tsupport (R := cgpRadius L Z) (η := cgpCoord L Z) hx w

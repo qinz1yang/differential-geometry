@@ -51,9 +51,9 @@ set_option autoImplicit false
 
 noncomputable section
 section RefJetWindow
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -63,13 +63,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [CompleteSpace E] [I.Boundaryless] [FiniteDimensional ℝ E] [T2Space M] in
-theorem qSeq_equiv (S : SolutionFamily (I := I) (M := M))
+theorem qSeq_equiv (S : SolutionBasic.SolutionFamily (I := I) (M := M))
     (h : SmoothRiemannianMetric I M) {t u Λ : ℝ} (ht : 0 < t) (hΛ : 1 ≤ Λ) {V : Set M}
     (hequiv : ∀ r ∈ Icc t u, ∀ x ∈ V, ∀ v : TangentSpace I x,
       Λ⁻¹ * (r * h.inner x v v) ≤ (S.metric r).inner x v v ∧
         (S.metric r).inner x v v ≤ Λ * (r * h.inner x v v))
     {τ : ℝ} (hτ1 : 1 ≤ τ) (hτ2 : τ ≤ 2) (htτ : t * τ ∈ Icc t u) :
-    MetricUniformEquivalentOn (I := I) V h (qSeq S t ht 0 τ) (2 * Λ) := by
+    Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) V h (qSeq S t ht 0 τ) (2 * Λ) := by
   refine ⟨by linarith, fun x hx v => ?_⟩
   have hh : 0 ≤ h.inner x v v := by
     by_cases hv : v = 0
@@ -93,29 +93,29 @@ theorem qSeq_equiv (S : SolutionFamily (I := I) (M := M))
           mul_le_mul_of_nonneg_right (by nlinarith) hh
 
 omit [CompleteSpace E] [I.Boundaryless] in
-theorem qSeq_shi (S : SolutionFamily (I := I) (M := M))
+theorem qSeq_shi (S : SolutionBasic.SolutionFamily (I := I) (M := M))
     {t u KShi : ℝ} (ht : 0 < t) (hKShi : 0 ≤ KShi) {V : Set M} (N : ℕ)
     (hShi : ∀ s ≤ N, ∀ r ∈ Icc t u, ∀ x ∈ V,
       normSq0S (S.metric r) x (2 + s)
-        (ricCovTower (I := I) (S.metric r) (S.metric r) s x) * r ^ (2 + s) ≤ KShi ^ 2)
+        (Bounds.ricCovTower (I := I) (S.metric r) (S.metric r) s x) * r ^ (2 + s) ≤ KShi ^ 2)
     {τ : ℝ} (hτ1 : 1 ≤ τ) (htτ : t * τ ∈ Icc t u) {s : ℕ} (hs : s ≤ N) {x : M} (hx : x ∈ V) :
     Real.sqrt (normSq0S (qSeq S t ht 0 τ) x (2 + s)
-      (ricCovTower (I := I) (qSeq S t ht 0 τ) (qSeq S t ht 0 τ) s x)) ≤ KShi := by
+      (Bounds.ricCovTower (I := I) (qSeq S t ht 0 τ) (qSeq S t ht 0 τ) s x)) ≤ KShi := by
   have hshi := hShi s hs (t * τ) htτ x hx
   simp only [qSeq]
-  rw [ricCovTower_scaleMetric_left, ricCovTower_scaleMetric_right, normSq0S_scale]
+  rw [Bounds.ricCovTower_scaleMetric_left, Bounds.ricCovTower_scaleMetric_right, TensorInner.Tensor0S.normSq0S_scale]
   rw [Real.sqrt_le_iff]
   refine ⟨hKShi, ?_⟩
   have h0 : 0 ≤ normSq0S (S.metric (t * τ)) x (2 + s)
-      (ricCovTower (I := I) (S.metric (t * τ)) (S.metric (t * τ)) s x) :=
+      (Bounds.ricCovTower (I := I) (S.metric (t * τ)) (S.metric (t * τ)) s x) :=
     normSq0S_nonneg _ _ _ _
   have hpow : (t⁻¹)⁻¹ ^ (2 + s) ≤ (t * τ) ^ (2 + s) := by
     rw [inv_inv]
     exact pow_le_pow_left₀ ht.le (by nlinarith) _
   calc (t⁻¹)⁻¹ ^ (2 + s) * normSq0S (S.metric (t * τ)) x (2 + s)
-        (ricCovTower (I := I) (S.metric (t * τ)) (S.metric (t * τ)) s x)
+        (Bounds.ricCovTower (I := I) (S.metric (t * τ)) (S.metric (t * τ)) s x)
       ≤ (t * τ) ^ (2 + s) * normSq0S (S.metric (t * τ)) x (2 + s)
-        (ricCovTower (I := I) (S.metric (t * τ)) (S.metric (t * τ)) s x) :=
+        (Bounds.ricCovTower (I := I) (S.metric (t * τ)) (S.metric (t * τ)) s x) :=
         mul_le_mul_of_nonneg_right hpow h0
     _ ≤ KShi ^ 2 := by rw [mul_comm]; exact hshi
 
@@ -123,9 +123,9 @@ end DifferentialGeometry.RicciFlow.LongTime
 end RefJetWindow
 
 section RefJetMain
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -137,16 +137,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsCompact K)
     (hV : IsOpen V) (hKV : K ⊆ V) (N : ℕ) {Λ : ℝ} (hΛ : 1 ≤ Λ) {KShi : ℝ} (hKShi : 0 ≤ KShi)
     (Cinit : ℕ → ℝ) (hC : ∀ q, 0 ≤ Cinit q) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ {t u : ℝ}, 0 < t → u ≤ 2 * t → Icc t u ⊆ D.regular →
       (∀ r ∈ Icc t u, ∀ x ∈ V, ∀ v : TangentSpace I x,
         Λ⁻¹ * (r * h.inner x v v) ≤ (S.metric r).inner x v v ∧
           (S.metric r).inner x v v ≤ Λ * (r * h.inner x v v)) →
       (∀ s ≤ N, ∀ r ∈ Icc t u, ∀ x ∈ V,
         normSq0S (S.metric r) x (2 + s)
-          (ricCovTower (I := I) (S.metric r) (S.metric r) s x) * r ^ (2 + s) ≤ KShi ^ 2) →
+          (Bounds.ricCovTower (I := I) (S.metric r) (S.metric r) s x) * r ^ (2 + s) ≤ KShi ^ 2) →
       (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ V,
-        Real.sqrt (normSq0S h x (q + 2) (metricCovDeriv (I := I) (S.metric t) h q x)) ≤
+        Real.sqrt (normSq0S h x (q + 2) (Convergence.CovariantDerivative.metricCovDeriv (I := I) (S.metric t) h q x)) ≤
           Cinit q * t) →
       ∀ j ≤ N, ∀ r ∈ Icc t u, ∀ x ∈ K,
         Real.sqrt (normSq0S h x (j + 2) (defectJet S h j r x)) ≤ B * r := by
@@ -158,7 +158,7 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
   obtain ⟨L, hLc, hKL, hLV⟩ := exists_compact_between hKc hV hKV
   have hBm : 1 ≤ 2 * Λ := by linarith
   have key := fun (r : ℕ) (h1 : 1 ≤ r) (h2 : r ≤ N) =>
-    covOrder_tower_const (gRef := h) hLc hV hLV N (2 * Λ) hBm KShi hKShi Cinit hC 1 r h1 h2
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.covOrder_tower_const (gRef := h) hLc hV hLV N (2 * Λ) hBm KShi hKShi Cinit hC 1 r h1 h2
   choose! Cw hCw using key
   let d := Module.finrank ℝ E
   let cj : ℕ → ℝ := fun j => if j = 0 then 2 * Λ * Real.sqrt (d : ℝ) else Cw j
@@ -179,14 +179,14 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
   have hτr : r / t ∈ Icc (1 : ℝ) ψ :=
     ⟨by rw [le_div_iff₀ ht]; linarith [hr.1], div_le_div_of_nonneg_right hr.2 ht.le⟩
   have htτ : t * (r / t) = r := by field_simp
-  have hequivW : MetricUniformEquivalentOnWindow (I := I) V 1 ψ h (qSeq S t ht)
+  have hequivW : Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) V 1 ψ h (qSeq S t ht)
       (fun _ => 2 * Λ) :=
     fun i τ hτ => qSeq_equiv S h ht hΛ hequiv hτ.1 (hτ.2.trans hψ2) (hmem τ hτ)
   have hShiW : ∀ N' ≤ N, MovingShiBoundOn (I := I) V 1 ψ (qSeq S t ht) N' KShi :=
     fun N' hN' s hs i τ hτ x hx =>
       qSeq_shi S ht hKShi N hShi hτ.1 (hmem τ hτ) (hs.trans hN') hx
   have hW : ∀ r', 1 ≤ r' → r' ≤ N →
-      MetricCovDerivOrderBoundOnWindow (I := I) L 1 ψ (qSeq S t ht) h r' (Cw r') := by
+      Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOnWindow (I := I) L 1 ψ (qSeq S t ht) h r' (Cw r') := by
     intro r' h1 h2
     refine hCw r' h1 h2 (fun _ => 2 * Λ) hequivW (fun _ _ => le_rfl) (hShiW N le_rfl)
       ⟨le_rfl, hψ1⟩ ?_ ?_ ?_
@@ -196,7 +196,7 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
       have := hinit q hq1 hqN x hx
       simp only [qSeq, mul_one, metricCovDerivNorm_scaleMetric_left]
       change t⁻¹ * Real.sqrt (normSq0S h x (q + 2)
-        (metricCovDeriv (I := I) (S.metric t) h q x)) ≤ _
+        (Convergence.CovariantDerivative.metricCovDeriv (I := I) (S.metric t) h q x)) ≤ _
       calc _ ≤ t⁻¹ * (Cinit q * t) := mul_le_mul_of_nonneg_left this (inv_nonneg.2 ht.le)
         _ = Cinit q := by field_simp
     · intro τ hτ
@@ -210,26 +210,26 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
       (Finset.mem_range.2 (by omega))
   have hr0 : 0 < r := lt_of_lt_of_le ht hr.1
   have hQeq := qSeq_equiv S h ht hΛ hequiv hτr.1 (hτr.2.trans hψ2) (hmem _ hτr)
-  have hnormQ : metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x =
-      t⁻¹ * metricCovDerivNorm (I := I) j (S.metric r) h x := by
+  have hnormQ : Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x =
+      t⁻¹ * Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) j (S.metric r) h x := by
     simp only [qSeq, metricCovDerivNorm_scaleMetric_left, htτ]
-  have hQnorm : metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x ≤ cj j := by
+  have hQnorm : Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x ≤ cj j := by
     by_cases hj0 : j = 0
     · subst hj0
       simp only [cj, ite_true]
-      exact covOrder_zero_le (I := I) (qSeq S t ht 0 (r / t)) h hQeq x hxV
+      exact Convergence.CovariantDerivative.covOrder_zero_le (I := I) (qSeq S t ht 0 (r / t)) h hQeq x hxV
     · simp only [cj, hj0, ite_false]
       exact hW j (by omega) hj 0 (r / t) hτr x hxL
-  have hA : Real.sqrt (normSq0S h x (j + 2) (metricCovDeriv (I := I) (S.metric r) h j x)) ≤
+  have hA : Real.sqrt (normSq0S h x (j + 2) (Convergence.CovariantDerivative.metricCovDeriv (I := I) (S.metric r) h j x)) ≤
       r * |cj j| := by
-    have e : Real.sqrt (normSq0S h x (j + 2) (metricCovDeriv (I := I) (S.metric r) h j x)) =
-        metricCovDerivNorm (I := I) j (S.metric r) h x := rfl
+    have e : Real.sqrt (normSq0S h x (j + 2) (Convergence.CovariantDerivative.metricCovDeriv (I := I) (S.metric r) h j x)) =
+        Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) j (S.metric r) h x := rfl
     rw [e]
-    have e2 : metricCovDerivNorm (I := I) j (S.metric r) h x =
-        t * metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x := by
+    have e2 : Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) j (S.metric r) h x =
+        t * Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x := by
       rw [hnormQ]; field_simp
     rw [e2]
-    calc t * metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x ≤ t * |cj j| :=
+    calc t * Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x ≤ t * |cj j| :=
           mul_le_mul_of_nonneg_left (hQnorm.trans (le_abs_self _)) ht.le
       _ ≤ r * |cj j| := mul_le_mul_of_nonneg_right hr.1 (abs_nonneg _)
   have hric : nablaRicReal (I := I) (fun _ s => S.metric s) h j 0 r x =
@@ -245,10 +245,10 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
       simp only [rj, ite_true]
       rw [nablaRicReal_normSq]
       have hshi := qSeq_shi S ht hKShi N hShi hτr.1 (hmem _ hτr) (s := 0) (Nat.zero_le _) hxV
-      have hsym := (metricUniformEquivalentOn_symm (I := I) hQeq).2 x hxV
-      have := sqrt_normSq0S_le_of_metric_equiv (I := I) (qSeq S t ht 0 (r / t)) h x 2
+      have hsym := (Convergence.CovariantDerivative.metricUniformEquivalentOn_symm (I := I) hQeq).2 x hxV
+      have := TensorInner.Tensor0S.Coordinates.sqrt_normSq0S_le_of_metric_equiv (I := I) (qSeq S t ht 0 (r / t)) h x 2
         (C := 2 * Λ) hBm hsym
-        (ricCovTower (I := I) (qSeq S t ht 0 (r / t)) h 0 x)
+        (Bounds.ricCovTower (I := I) (qSeq S t ht 0 (r / t)) h 0 x)
       have e3 : Real.sqrt ((2 * Λ) ^ 2) = 2 * Λ := Real.sqrt_sq (by linarith)
       rw [e3] at this
       refine (le_trans this ?_).trans (le_abs_self _)
@@ -257,7 +257,7 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
       have hbd := ric_bound_field_on (I := I) (U := interior L) (β := 1) (ψ := ψ)
         (gSeq := qSeq S t ht) (gRef := h) isOpen_interior j (by omega) (2 * Λ) hBm
         (fun i τ hτ => ⟨hBm, fun y hy => (hequivW i τ hτ).2 y (hLV (interior_subset hy))⟩)
-        Cw (fun r' h1 h2 => metricCovOrderWindow_mono (interior_subset)
+        Cw (fun r' h1 h2 => Convergence.CovariantDerivative.metricCovOrderWindow_mono (interior_subset)
           (hW r' h1 (by omega))) KShi hKShi
         (fun s hs i τ hτ y hy => hShiW j hj s hs i τ hτ y (hLV (interior_subset hy)))
         0 (r / t) hτr x hxI
@@ -267,11 +267,11 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
       have := mul_le_mul_of_nonneg_left hc2 hco.1
       linarith
   have hdef : defectJet S h j r x =
-      metricCovDeriv (I := I) (S.metric r) h j x +
+      Convergence.CovariantDerivative.metricCovDeriv (I := I) (S.metric r) h j x +
         (2 * r) • nablaRicReal (I := I) (fun _ s => S.metric s) h j 0 r x := rfl
   rw [hdef]
   refine (sqrt_normSq0S_add_le h x (j + 2) _ _).trans ?_
-  rw [sqrt_normSq0S_smul, abs_of_nonneg (by positivity)]
+  rw [TensorInner.Tensor0S.sqrt_normSq0S_smul, abs_of_nonneg (by positivity)]
   have h2 : 2 * r * Real.sqrt (normSq0S h x (j + 2)
       (nablaRicReal (I := I) (fun _ s => S.metric s) h j 0 r x)) ≤ 2 * r * |rj j| :=
     mul_le_mul_of_nonneg_left hB (by positivity)
@@ -285,8 +285,8 @@ end DifferentialGeometry.RicciFlow.LongTime
 end RefJetMain
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
@@ -308,13 +308,13 @@ theorem hReferenceJets (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrie
             Λ * (r * (H.metric.restrictOpen U).inner x v v)) →
       (∀ s ≤ Nord + 1, ∀ r ∈ Icc t u, ∀ x ∈ V,
         normSq0S (pullbackRestrict H (g r) f U hF hinj) x (2 + s)
-          (ricCovTower (pullbackRestrict H (g r) f U hF hinj)
+          (Bounds.ricCovTower (pullbackRestrict H (g r) f U hF hinj)
             (pullbackRestrict H (g r) f U hF hinj) s x) * r ^ (2 + s) ≤ KShi ^ 2) →
       (∀ q, 1 ≤ q → q ≤ Nord + 1 → ∀ x ∈ V,
         Real.sqrt (normSq0S (H.metric.restrictOpen U) x (q + 2)
-          (metricCovDeriv (pullbackRestrict H (g t) f U hF hinj) (H.metric.restrictOpen U) q x)) ≤
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (pullbackRestrict H (g t) f U hF hinj) (H.metric.restrictOpen U) q x)) ≤
           Cinit q * t) →
-      ∀ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := U)),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := U)),
       IsSolutionOn S' D → Icc t u ⊆ D.regular →
       (∀ r ∈ Icc t u, S'.metric r = pullbackRestrict H (g r) f U hF hinj) →
       ∀ j ≤ Nord + 1, ∀ r ∈ Ioo t u, ∀ x ∈ K 0,

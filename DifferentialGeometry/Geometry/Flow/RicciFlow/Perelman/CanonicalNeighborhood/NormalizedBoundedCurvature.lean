@@ -9,23 +9,22 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 public section
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 universe u
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.intrinsic_end_cone_solution_exclusion
-    (L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.intrinsic_end_cone_solution_exclusion
+    (L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     (W : TopologicalSpace.Opens L.M) (hW : PathConnectedSpace W) :
     let _ : PathConnectedSpace W := hW
     let _ : PseudoMetricSpace W := (L.metric.restrictOpen W).toPseudoMetricSpace
@@ -37,10 +36,10 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.intrinsic_e
     (hratio : Tendsto (fun n => A n / metricScalarAt L.metric (x (j n) : L.M)) atTop (𝓝 1))
     (hlower : ∀ᶠ n in atTop, 196 < metricScalarAt L.metric (x n : L.M) * dist (x n : UniformSpace.Completion W) q0 ^ 2)
     (hupper : ∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt L.metric (x n : L.M) * dist (x n : UniformSpace.Completion W) q0 ^ 2 ≤ B)
-    (P : PointedRiemannianManifold.{0, 0, 0} Topology.Manifold.ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
+    (P : PointedRiemannianManifold.{0, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
     (tau : ℝ) (htau : 0 < tau)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M))
-    (C : ℕ → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M W ∞) (hS : IsSolutionOn S (RealTimeInterval.closed (-tau) 0 (by linarith))) (hterminal : S.metric 0 = P.metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M))
+    (C : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M W ∞) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith))) (hterminal : S.metric 0 = P.metric)
     (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ)
     (hscalar : metricScalarAt P.metric P.basepoint = 1)
     (hbase : ∀ n, C n P.basepoint = x (j n))
@@ -51,15 +50,15 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.intrinsic_e
     (∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
       ∀ a ∈ riemannianClosedBallOf P.metric P.basepoint r,
       ∀ b ∈ riemannianClosedBallOf P.metric P.basepoint r,
-        |Geometry.Metric.metricDistance (scaleMetric (A n) (hA n) (L.metric.restrictOpen W)) (C n a) (C n b) -
-          Geometry.Metric.metricDistance P.metric a b| < eta) → False := by
+        |DifferentialGeometry.Geometry.Neck.metricDistance (scaleMetric (A n) (hA n) (L.metric.restrictOpen W)) (C n a) (C n b) -
+          DifferentialGeometry.Geometry.Neck.metricDistance P.metric a b| < eta) → False := by
   intro instPath instPseudo instMetric
   let _ : PathConnectedSpace W := instPath
   let _ : PseudoMetricSpace W := instPseudo
   let _ : MetricSpace W := instMetric
   intro q0 d cone x j hj A hA hQ hratio hlower hupper P hpath tau htau S C hS hterminal
     hsec hscalar hbase r hr hK hcapture hdist
-  exact rescaled_end_cone_exclusion (L.metric.restrictOpen W) (fun _ _ => rfl)
+  exact Compactness.rescaled_end_cone_exclusion (L.metric.restrictOpen W) (fun _ _ => rfl)
     cone x j hj A hA (fun n => metricScalarAt L.metric (x n : L.M))
     hQ hratio (c := 196) (by norm_num) (hlower.mono fun _ h => h.le)
     hupper P hpath tau htau S (fun n a => C n a) hS hterminal
@@ -70,19 +69,19 @@ theorem normalized_end_cone_exclusion {kappa : ℝ} (hkappa : 0 < kappa) :
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       ∀ f : ℕ → ℕ, StrictMono f →
-      ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
-      ∀ maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
-      ∀ conv : MetricConvergenceData maps,
+      ∀ L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel,
+      ∀ maps : Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
+      ∀ conv : Convergence.MetricConvergenceData maps,
       (∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) →
       (∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ i : ℕ, N ≤ i →
-        ∀ y ∈ maps.source i, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+        ∀ y ∈ maps.source i, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
           (1 - eta) * L.metric.inner y v v ≤
             ((X.term (f i)).S.metric 0).inner (maps.partialDiffeomorph i y)
-              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v)
-              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v) ∧
+              (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph i) y v)
+              (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph i) y v) ∧
           ((X.term (f i)).S.metric 0).inner (maps.partialDiffeomorph i y)
-              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v)
-              (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v) ≤
+              (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph i) y v)
+              (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph i) y v) ≤
             (1 + eta) * L.metric.inner y v v) →
       ∀ W : TopologicalSpace.Opens L.M, ∀ hW : PathConnectedSpace W,
       let _ : PathConnectedSpace W := hW
@@ -114,7 +113,7 @@ theorem normalized_end_cone_exclusion {kappa : ℝ} (hkappa : 0 < kappa) :
   let A := fun n => (X.term (f (k n))).S.scalar 0
     (maps.partialDiffeomorph (k n) (x (j n) : L.M))
   have hA (n : ℕ) : 0 < A n := lt_of_lt_of_le zero_lt_one (hq n)
-  exact intrinsic_end_cone_solution_exclusion L W hW q0 d cone x j hj A hA
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.intrinsic_end_cone_solution_exclusion L W hW q0 d cone x j hj A hA
     hQ hratio hlower hupper P hpath tau htau S C hS hterminal hsec hscalar hbase r hr hK
     hcapture hdist
 
@@ -122,17 +121,16 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 end
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 universe u
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
@@ -239,7 +237,7 @@ theorem exists_boundedAtDistance {kappa : ℝ} (hkappa : 0 < kappa) :
       refine ⟨((nk (n + 2)).center, 0), ⟨mem_univ _, le_rfl, zero_le_one⟩, ?_⟩
       exact ((hann (n + 2)).2.1 _).trans (nk (n + 2)).center_eq
     have hquant := hquantW n (x n) hmem
-    rw [metricScalarAt_restrictOpen, dist_comm qW] at hquant
+    rw [RicciRestriction.metricScalarAt_restrictOpen, dist_comm qW] at hquant
     exact lt_of_lt_of_le (by norm_num) hquant
   have hupper' : ∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt L.metric (x n : L.M) *
       dist (x n : UniformSpace.Completion W) qW ^ 2 ≤ B := by

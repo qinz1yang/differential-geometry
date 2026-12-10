@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Neck.SpatialDiameter
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +16,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u
 attribute [local instance] PointedRiemannianManifold.topology
@@ -30,22 +29,22 @@ theorem exists_far_point_separating_neck
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ {eps sigma : ℝ} {Phi : ℝ → ℝ}, eps ≤ epsStar →
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
-          (J : RealTimeInterval) (B : BackwardExtension L J),
+          (J : Analysis.TimeInterval.RealTimeInterval) (B : BackwardExtension L J),
           ¬ CompactSpace L.space.M → ∀ D : ℝ, 0 ≤ D →
           (∀ s ∈ J.carrier, ∀ y z : L.space.M,
-            |Metric.metricDistance (B.solution.metric s) y z -
-              Metric.metricDistance L.space.metric y z| ≤ D) →
+            |Neck.metricDistance (B.solution.metric s) y z -
+              Neck.metricDistance L.space.metric y z| ≤ D) →
           ∀ p : L.space.M, ∃ alpha D0 C0 : ℝ, 0 < alpha ∧ alpha < 1 / 11 ∧
             0 < D0 ∧ 0 < C0 ∧ ∀ s ∈ J.carrier, ∀ y : L.space.M,
-              D0 < Metric.metricDistance L.space.metric p y →
+              D0 < Neck.metricDistance L.space.metric p y →
               C0 < B.solution.scalar s y →
               ∃ (neck : Neck.SpatialNeck (B.solution.metric s) alpha y) (z : L.space.M),
-                Metric.metricDistance L.space.metric p y < Metric.metricDistance L.space.metric p z ∧
+                Neck.metricDistance L.space.metric p y < Neck.metricDistance L.space.metric p z ∧
                 p ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ)) ∧
                 z ∉ connectedComponentIn (neck.map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ p ∧
                 ∀ v ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
                   ∀ w ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
-                    Metric.metricDistance (B.solution.metric s) v w ≤
+                    Neck.metricDistance (B.solution.metric s) v w ≤
                       C0 / Real.sqrt (B.solution.scalar s y) := by
   obtain ⟨eta0, heta0, hseparate⟩ :=
     Neck.exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
@@ -75,15 +74,15 @@ theorem exists_far_point_separating_neck
   have hC0 : 0 < C0 := by dsimp [C0]; positivity
   refine ⟨2 * alpha, D0, C0, by positivity, by linarith, hD0, hC0, ?_⟩
   intro s hs y hy hq
-  have hyn : Rn < Metric.metricDistance L.space.metric p y := by
+  have hyn : Rn < Neck.metricDistance L.space.metric p y := by
     have hh := le_max_left Rn (max Rs (Cd + D))
     dsimp only [D0] at hy
     linarith
-  have hys : Rs < Metric.metricDistance L.space.metric p y := by
+  have hys : Rs < Neck.metricDistance L.space.metric p y := by
     have hh := (le_max_left Rs (Cd + D)).trans (le_max_right Rn (max Rs (Cd + D)))
     dsimp only [D0] at hy
     linarith
-  have hyd : Cd + D < Metric.metricDistance L.space.metric p y := by
+  have hyd : Cd + D < Neck.metricDistance L.space.metric p y := by
     have hh := (le_max_right Rs (Cd + D)).trans (le_max_right Rn (max Rs (Cd + D)))
     dsimp only [D0] at hy
     linarith
@@ -102,7 +101,7 @@ theorem exists_far_point_separating_neck
   have hsec := DifferentialGeometry.Geometry.Curvature.DimensionThree.sectionalCurvature_nonneg_of_secLower_zero
     (B.solution.metric s) (B.nonnegative s hs)
   obtain ⟨z, hzfar, hzcomp⟩ := hsep (B.solution.metric s) hcomplete hsec
-    (2 * alpha) y neck hatol (hdist s hs) hys hqs (Metric.metricDistance L.space.metric p y)
+    (2 * alpha) y neck hatol (hdist s hs) hys hqs (Neck.metricDistance L.space.metric p y)
   have hycore : y ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10) :=
     ⟨(neck.center, 0), ⟨mem_univ _, by norm_num⟩, neck.center_eq⟩
   have hp : p ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ)) := by

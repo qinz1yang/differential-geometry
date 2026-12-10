@@ -11,7 +11,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped BigOperators _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -22,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
 
 theorem exists_uhlenbeckFrame_on_Icc
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular)
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x)) :
@@ -38,7 +37,7 @@ theorem exists_uhlenbeckFrame_on_Icc
   let T := b - a
   have hT : 0 < T := sub_pos.mpr hab
   let S₀ := (S.timeShift a)
-  have hS₀ : IsSolutionOn S₀ (RealTimeInterval.closed 0 T hT.le) := by
+  have hS₀ : IsSolutionOn S₀ (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le) := by
     apply isSolutionOn_timeRestrict (isSolutionOn_timeShift hS a)
     · intro s hs
       change s + a ∈ D.carrier

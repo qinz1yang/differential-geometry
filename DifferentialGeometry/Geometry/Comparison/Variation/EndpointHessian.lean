@@ -17,11 +17,11 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -67,7 +67,7 @@ theorem hess_endpointAction_eq_covDeriv
   have hinv0 : hloc.localInverse y = A0 := by
     exact hloc.localInverse_left_inv hloc.localInverse_mem_target
   obtain ⟨eta, heta, hetaU, heta0, hetaVelocity⟩ :=
-    exists_smooth_curve y Y U hUopen (by simpa only [y] using hyU)
+    Curve.exists_smooth_curve y Y U hUopen (by simpa only [y] using hyU)
   let zeta : ℝ → E := fun u => hloc.localInverse (eta u)
   have hzeta : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ zeta := by
     rw [← contMDiffOn_univ]
@@ -106,10 +106,10 @@ theorem hess_endpointAction_eq_covDeriv
       (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) ∞
       (fun p : ℝ × ℝ => (zeta p.1, rho p.2)) :=
     (hzeta.comp contMDiff_fst).prodMk (hrhoM.comp contMDiff_snd)
-  have hF : IsSmoothVariation (I := I) F := by
+  have hF : Coordinates.IsSmoothVariation (I := I) F := by
     have h8inf : (↑(8 : ℕ) : WithTop ℕ∞) ≤ ↑(⊤ : ℕ∞) :=
       WithTop.coe_le_coe.mpr le_top
-    unfold IsSmoothVariation
+    unfold Coordinates.IsSmoothVariation
     rw [← contMDiffOn_univ]
     change ContMDiffOn
       (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I 8
@@ -136,7 +136,7 @@ theorem hess_endpointAction_eq_covDeriv
         ((mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => alpha (hloc.localInverse (eta u), s)) b :
           ℝ →L[ℝ] TangentSpace I (alpha (hloc.localInverse (eta u), b))) (1 : ℝ))
       exact hgrad (eta u) (hetaU u)
-  have hcovGrad := covDerivAlong_congr_of_eventuallyEq
+  have hcovGrad := ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq
     (I := I) g eta hgradEv
   obtain ⟨f₀, hf₀, hf₀eq⟩ :=
     DifferentialGeometry.exists_smooth_germ (I := I) hUopen hyU hbranch
@@ -160,7 +160,7 @@ theorem hess_endpointAction_eq_covDeriv
       simp [tangentSpaceCast]
     exact congrArg
       (fun L : TangentSpace I q →ₗ[ℝ] ℝ =>
-        TotalSpace.mk' E q (metricSharp (I := I) g q L)) hmv
+        TotalSpace.mk' E q (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g q L)) hmv
   have hgradAt : MDifferentiableAt I
       (I.prod 𝓘(ℝ, E))
       (fun q => TotalSpace.mk' E q
@@ -168,7 +168,7 @@ theorem hess_endpointAction_eq_covDeriv
     have hs := gradientFun_smooth (I := I) g hf₀
     exact (hs.contMDiffAt.congr_of_eventuallyEq hgradEq.symm).mdifferentiableAt
       (by simp)
-  have hchain := covDerivAlong_restrict_eq_leviCivita
+  have hchain := Variation.Covariant.covDerivAlong_restrict_eq_leviCivita
     (I := I) g eta (fun q => gradientFun (I := I) g branch q) 0 heta
       (by simpa only [heta0] using hgradAt)
   have hchain' :
@@ -181,7 +181,7 @@ theorem hess_endpointAction_eq_covDeriv
       (fun Q : TangentSpace I y =>
         (leviCivitaConnection (I := I) g).toFun
           (fun q => gradientFun (I := I) g branch q) y Q) hetaVelocity)
-  have hcomm := commute_ds_dt_intrinsic (I := I) g F hF b
+  have hcomm := FirstVariation.commute_ds_dt_intrinsic (I := I) g F hF b
   have hbase : (fun s : ℝ => F 0 s) =ᶠ[nhds b]
       (fun s : ℝ => alpha (A0, s)) := by
     filter_upwards [isOpen_Ioo.mem_nhds ⟨hloa.trans hab, hbhi⟩] with s hs
@@ -240,7 +240,7 @@ theorem hess_endpointAction_eq_covDeriv
         (fun u => ((mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => F u s) b :
           ℝ →L[ℝ] TangentSpace I (F u b)) (1 : ℝ))) 0 = _ at hcomm
     rw [hend, hendVelocity] at hcomm
-    have hc := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    have hc := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
       (I := I) g _ _ hbase hfield
     exact hcomm.trans (by simpa using hc)
   have hhess := hessFun_eq_cov_local (I := I) g hUopen hbranch hyU Y Z
@@ -249,4 +249,4 @@ theorem hess_endpointAction_eq_covDeriv
       g.inner (alpha (A0, b)) Q Z)
     (hchain'.symm.trans (hcovGrad.trans hcomm')))
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

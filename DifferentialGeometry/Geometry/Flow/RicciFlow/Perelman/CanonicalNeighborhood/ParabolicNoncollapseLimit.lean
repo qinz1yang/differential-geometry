@@ -20,14 +20,13 @@ namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 end DifferentialGeometry.Geometry.Metric.Comparison
 
-open DifferentialGeometry.Geometry.Metric.Comparison
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Compactness.Limits.ConvergesOn
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold
 
@@ -35,22 +34,22 @@ universe u
 
 section Limit
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
-    {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
-    {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)}
+theorem isKappaNoncollapsed_of_isParabolicallyRmControlled
+    {X : Foundations.FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {f : ℕ → ℕ}
+    {F : Convergence.PointedRiemannianConvergenceMaps (X.atTime 0) P f}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M)}
     (hconv : ConvergesOn F S D) {time : D.FlowTime}
     (hcomplete : RiemannianMetricComplete (S.metric time))
-    (B : FlowMetricBall S time) (hB : B.IsParabolicallyRmControlled) {kappa : ℝ}
+    (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsParabolicallyRmControlled) {kappa : ℝ}
     (hseq : ∀ᶠ i in atTop,
-      ParabolicallyKappaNoncollapsedBelowScale (X.term (f i)).S (X.interval (f i)) kappa (B.radius / 5)) :
+      Perelman.ParabolicallyKappaNoncollapsedBelowScale (X.term (f i)).S (X.interval (f i)) kappa (B.radius / 5)) :
     B.IsKappaNoncollapsed (kappa / 250) := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -75,7 +74,7 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
   have hti : t ∈ (X.interval (f i)).carrier := hwin httimes
   let G := F.partialDiffeomorph i
   let τ : (X.interval (f i)).FlowTime := ⟨t, hti⟩
-  let Bi : FlowMetricBall (X.term (f i)).S τ := ⟨G p, r / 5, by positivity⟩
+  let Bi : Noncollapsing.FlowMetricBall (X.term (f i)).S τ := ⟨G p, r / 5, by positivity⟩
   have hsmall : riemannianClosedBallOf (S.metric t) p (r / 4) ⊆
       riemannianClosedBallOf (S.metric t) p r :=
     riemannianClosedBallOf_mono _ _ (by linarith only [hr])
@@ -85,14 +84,14 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     exact lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith only [hr]))
   have hcap : riemannianBallOf ((X.term (f i)).S.metric t) (G p) (r / 5) ⊆
       (G : P.M → (X.term (f i)).M) '' riemannianClosedBallOf (S.metric t) p (r / 4) := by
-    have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (S.metric t)
+    have hcap := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (S.metric t)
       ((X.term (f i)).S.metric t) G p (R := r / 4) (L := 5 / 4) (by positivity)
       (by norm_num) (hcpt _) (hsmall.trans hsrc) (by
         intro y hy v
         have hy' := hsmall hy
         have he := (C.equivalence t httimes y hy' v).1
         rw [C.pullback_eq t y hy' (fun _ => v)] at he
-        have h0 := HasCurvDerivBound.inner_self_nonneg (S.metric t) y v
+        have h0 := Bounds.HasCurvDerivBound.inner_self_nonneg (S.metric t) y v
         change (1 - eps) * (S.metric t).inner y v v ≤ _ at he
         nlinarith only [he, h0, heps10])
     have hrad : r / 4 / (5 / 4) = r / 5 := by ring
@@ -113,7 +112,7 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
       change r ^ 4 * normSq0S (S.metric s) y 4 (metricRm04At (S.metric s) y) ≤ 1
         at hlim
       linarith only [hlim]
-    have htr := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le (S.metric t) hcomplete p hr C heps.le
+    have htr := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le (S.metric t) hcomplete p hr C heps.le
       heps10 hepsK le_rfl (hsub hs) (hsrc hyr) hyr hrm
     change (r / 5) ^ 4 * normSq0S ((X.term (f i)).S.metric s) (G y) 4
       (metricRm04At ((X.term (f i)).S.metric s) (G y)) ≤ 1
@@ -127,7 +126,7 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
   obtain ⟨hkpos, hvol⟩ := hk.2 τ Bi le_rfl hBi
   refine ⟨by positivity, ?_⟩
   have hV : IsOpen (riemannianBallOf (S.metric t) p r) :=
-    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.metric t) p)
+    isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric t) p)
       continuous_const
   have hballsub : riemannianBallOf (S.metric t) p r ⊆
       riemannianClosedBallOf (S.metric t) p r := fun y hy =>
@@ -144,9 +143,9 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     have h2 : (1 + eps) ^ 3 ≤ (11 / 10) ^ 3 :=
       pow_le_pow_left₀ (by linarith only [heps]) h1 3
     linarith only [h2]
-  have hBvol : B.volume = riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.metric t)
+  have hBvol : B.volume = riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M (S.metric t)
       (riemannianBallOf (S.metric t) p r) := rfl
-  have hBivol : Bi.volume = riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term (f i)).M
+  have hBivol : Bi.volume = riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (X.term (f i)).M
       ((X.term (f i)).S.metric t)
       (riemannianBallOf ((X.term (f i)).S.metric t) (G p) (r / 5)) := rfl
   have hchain : ENNReal.ofReal kappa * ENNReal.ofReal (r / 5) ^ 3 ≤
@@ -154,13 +153,13 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     rw [hBvol]
     calc ENNReal.ofReal kappa * ENNReal.ofReal (r / 5) ^ 3 ≤ Bi.volume := by
           simpa only [hdim] using hvol
-      _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term (f i)).M ((X.term (f i)).S.metric t)
+      _ ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (X.term (f i)).M ((X.term (f i)).S.metric t)
           ((G : P.M → (X.term (f i)).M) '' riemannianClosedBallOf (S.metric t) p (r / 4)) :=
           hBivol ▸ MeasureTheory.measure_mono hcap
       _ ≤ ENNReal.ofReal (Real.sqrt ((1 + eps) ^ Module.finrank ℝ ThreeSpace)) *
-          riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.metric t)
+          riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M (S.metric t)
             (riemannianClosedBallOf (S.metric t) p (r / 4)) := himg
-      _ ≤ ENNReal.ofReal 2 * riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.metric t)
+      _ ≤ ENNReal.ofReal 2 * riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M (S.metric t)
             (riemannianBallOf (S.metric t) p r) :=
           mul_le_mul' (ENNReal.ofReal_le_ofReal hsqrt) (MeasureTheory.measure_mono hKV)
   have heq : ENNReal.ofReal kappa * ENNReal.ofReal (r / 5) ^ 3 =
@@ -174,16 +173,16 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
   rw [hdim]
   exact (ENNReal.mul_le_mul_iff_right (by simp) ENNReal.ofReal_ne_top).mp hchain
 
-theorem ConvergesOn.parabolicallyKappaNoncollapsedBelowScale
-    {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
-    {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)}
+theorem parabolicallyKappaNoncollapsedBelowScale
+    {X : Foundations.FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {f : ℕ → ℕ}
+    {F : Convergence.PointedRiemannianConvergenceMaps (X.atTime 0) P f}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M)}
     (hconv : ConvergesOn F S D)
     (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (S.metric t))
     (hf : StrictMono f) {radii : ℕ → ℝ} (hradii : Tendsto radii atTop atTop) {kappa : ℝ}
-    (hseq : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i) kappa (radii i))
+    (hseq : ∀ i, Perelman.ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i) kappa (radii i))
     {rho : ℝ} (hrho : 0 < rho) :
-    ParabolicallyKappaNoncollapsedBelowScale S D (kappa / 250) rho := by
+    Perelman.ParabolicallyKappaNoncollapsedBelowScale S D (kappa / 250) rho := by
   refine ⟨hrho, fun time B _ hB => ?_⟩
   refine hconv.isKappaNoncollapsed_of_isParabolicallyRmControlled
     (hcomplete time time.property) B hB ?_
@@ -194,4 +193,4 @@ theorem ConvergesOn.parabolicallyKappaNoncollapsedBelowScale
 
 end Limit
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Compactness.Limits.ConvergesOn

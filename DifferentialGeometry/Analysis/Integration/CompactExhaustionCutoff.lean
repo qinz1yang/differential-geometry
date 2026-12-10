@@ -80,7 +80,6 @@ namespace DifferentialGeometry.Analysis.Integration
 open Filter MeasureTheory Manifold Set _root_.Topology
 open scoped Manifold _root_.Topology ContDiff ENNReal
 
-open DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

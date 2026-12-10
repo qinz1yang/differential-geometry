@@ -16,7 +16,6 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -26,10 +25,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -80,7 +79,7 @@ theorem cuspCollar_of_product {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       rw [← S.boundaryCollar.cusp.covers]
       exact mem_iUnion.mpr ⟨i, hmem⟩
     exact hb
-  obtain ⟨d, -, hdt, -⟩ := HalfCollar.halfCollar_of_boundary_embedding W Φ hΦ hbd
+  obtain ⟨d, -, hdt, -⟩ := GraphManifold.Decomposition.halfCollar_of_boundary_embedding W Φ hΦ hbd
   refine ⟨Φ '' {p | (p.2 : ℝ) < 1 / 2}, hdt ▸ d.open_target, ?_, ?_, ?_⟩
   · rw [← h0]
     rintro _ ⟨t, rfl⟩
@@ -90,7 +89,7 @@ theorem cuspCollar_of_product {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
   · rw [← hrange]
     exact image_subset_range _ _
   · rw [← h1]
-    exact HalfCollar.closure_halfCollar_disjoint Φ hΦ.contMDiff.continuous
+    exact GraphManifold.Decomposition.closure_halfCollar_disjoint Φ hΦ.contMDiff.continuous
       hΦ.isEmbedding.injective
 
 theorem cuspFace {Bs : Bases C.toChain}

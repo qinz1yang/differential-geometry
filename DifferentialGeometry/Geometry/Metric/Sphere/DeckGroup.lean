@@ -88,10 +88,10 @@ theorem exists_coveringDeckGroup_apply_eq_of_roundMetric
     rw [heval, hv, hw]
     rfl
   obtain ⟨e, he, hde⟩ := ambient_iso_of_tan x y L hL
-  let phi := sphereDiffeo (n := n) e
+  let phi := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e
   have hphi : phi x = y := Subtype.ext he
   have hcomp : p ∘ phi = p := by
-    apply Riemannian.localIso_rigid (roundMetric (E := A) (n := n)) g
+    apply Geodesic.Naturality.LocalIsometry.localIso_rigid (roundMetric (E := A) (n := n)) g
       (isLocalDiffeomorph_comp hp phi.isLocalDiffeomorph) hp (p := x)
     · intro z v w
       rw [mfderiv_comp_apply z (hp.contMDiff.mdifferentiableAt (by simp))
@@ -110,7 +110,7 @@ theorem exists_coveringDeckGroup_apply_eq_of_roundMetric
       rw [mfderiv_comp_apply x (hp.contMDiff.mdifferentiableAt (by simp))
         (phi.contMDiff.mdifferentiableAt (by simp)), hphi]
       change mfderiv (𝓡 n) I p y
-        (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) x v) =
+        (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) x v) =
           mfderiv (𝓡 n) I p x v
       rw [hde]
       have hd : Dy (L v) = D x v := Dy.apply_symm_apply _

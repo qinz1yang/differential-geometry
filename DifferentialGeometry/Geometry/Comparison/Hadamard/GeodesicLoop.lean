@@ -12,9 +12,9 @@ open Set Function Bundle
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
-  DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+  DifferentialGeometry.Geometry.Exponential.NormalCoordinates
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -23,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -35,7 +35,7 @@ theorem geodesic_loop_const_of_nullhomotopic [ConnectedSpace M]
     (hR : ∀ (x : M) (v Y : TangentSpace I x),
       g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v Y Y) v ≤ 0)
     {a : ℝ} (ha : 0 < a) {c : ℝ → M}
-    (hgeo : Geodesic.IsGeodesicOn (I := I) g c (Ioo (-a) a))
+    (hgeo : Geodesic.Equation.IsGeodesicOn (I := I) g c (Ioo (-a) a))
     (hcont : ContinuousOn c (Icc (-a) a))
     (P : C(unitInterval, M)) (hP : ∀ s : unitInterval, P s = c (-a + 2 * a * s))
     (hnull : P.HomotopicRel (ContinuousMap.const unitInterval (c (-a))) {0, 1}) :
@@ -57,12 +57,12 @@ theorem geodesic_loop_const_of_nullhomotopic [ConnectedSpace M]
     rw [closure_Ioo (by linarith)]
   let z : E := (normalFrame (I := I) g q).symm v
   have hcov : IsCoveringMap (framedExpMap (I := I) g q) :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_isCoveringMap_of_nonpos g hEnorm q hR
+    DifferentialGeometry.Geometry.Exponential.framedExpMap_isCoveringMap_of_nonpos g hEnorm q hR
   have hlift : ∀ r : ℝ, framedExpMap (I := I) g q (r • z) = Γ₂ r := by
     intro r
     rw [framedExpMap_apply, map_smul]
     have : normalFrame (I := I) g q z = v := (normalFrame (I := I) g q).apply_symm_apply v
-    rw [this, expMap_eq_expMapIntrinsic g hEnorm q]
+    rw [this, Exponential.Intrinsic.expMap_eq_expMapIntrinsic g hEnorm q]
     simp only [expMapIntrinsic]
     rw [intrinsicGeodesic_smul (I := I) g hEnorm q v r]
   let Lf : C(unitInterval, E) :=

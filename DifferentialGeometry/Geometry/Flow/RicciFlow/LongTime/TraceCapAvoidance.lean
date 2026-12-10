@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 universe u
 
 private theorem scalar_eq_stage
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
@@ -30,7 +30,7 @@ private theorem scalar_eq_stage
   rfl
 
 theorem scalar_at_stage_time_le_two_mul
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     {ε C1 C2 q M s : ℝ} {Ctime : ℝ≥0}
@@ -67,7 +67,7 @@ theorem scalar_at_stage_time_le_two_mul
 
 theorem exists_trace_protection_of_good_suffix :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+      ∀ {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
         {p : (H.stageAt t).Carrier}
         (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
           (H.activeStage_mono hat) p)
@@ -75,7 +75,7 @@ theorem exists_trace_protection_of_good_suffix :
         (records : ∀ e : Fin H.eventCount, GeometricCutoffRecord H e params),
         params.modelAccuracy ≤ ε₀ → 2 ≤ params.modelOrder →
         (∀ e b, ((records e).static b).hasCanonicalWindow) →
-        StandardCap.transitionEnd + 10 < params.modelRadius →
+        DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < params.modelRadius →
         ∀ {ε C1 C2 q M s : ℝ} {Ctime : ℝ≥0}, 0 < M → q ≤ M →
         (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
           s < (v : ℝ) → (v : ℝ) < t →
@@ -90,9 +90,9 @@ theorem exists_trace_protection_of_good_suffix :
           ∀ b, 4 * M < ((records e).static b).neck.scale →
           A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
             ((records e).static b).window ''
-              {z : standardCapWindow params.modelRadius |
-                ‖z.val‖ ≤ StandardCap.transitionEnd + 10} := by
-  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower.{u}
+              {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius |
+                ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} := by
+  obtain ⟨ε₀, hε₀, hlow⟩ := LongTime.Dist.exists_capWindow_scalar_lower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro H a t hat p A params records hacc hm hcan hD ε C1 C2 q M s Ctime
     hM hqM hgood hscalar htime e hf hl hse b hscale

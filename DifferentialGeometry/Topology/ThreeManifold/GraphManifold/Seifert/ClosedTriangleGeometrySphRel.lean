@@ -49,25 +49,24 @@ open scoped Topology ComplexConjugate ContDiff Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphRel
 
-namespace ClosedTriangle
 
-namespace Sph
 
-open TwoConeFold
+
+
 
 theorem one_add_conj_mul_planeOf_screwChart {v : ℂ} {θ s : ℝ} {x : ModelCoordinates}
-    (hd : 1 - conj v * (exp (θ * I) * discV v (planeOf x)) ≠ 0) :
-    1 + conj v * planeOf (screwChart v θ s x) ≠ 0 := by
+    (hd : 1 - conj v * (exp (θ * I) * discV v (SolidTorus.planeOf x)) ≠ 0) :
+    1 + conj v * SolidTorus.planeOf (screwChart v θ s x) ≠ 0 := by
   rw [SphDatum.planeOf_screwChart]
   have hv : (1 + conj v * v) ≠ 0 := by
     rw [mul_comm, mul_conj]
     have : (0 : ℝ) < 1 + normSq v := by have := normSq_nonneg v; linarith
     exact_mod_cast this.ne'
-  have e : 1 + conj v * ((exp (θ * I) * discV v (planeOf x) + v) /
-      (1 - conj v * (exp (θ * I) * discV v (planeOf x)))) =
-        (1 + conj v * v) / (1 - conj v * (exp (θ * I) * discV v (planeOf x))) := by
+  have e : 1 + conj v * ((exp (θ * I) * discV v (SolidTorus.planeOf x) + v) /
+      (1 - conj v * (exp (θ * I) * discV v (SolidTorus.planeOf x)))) =
+        (1 + conj v * v) / (1 - conj v * (exp (θ * I) * discV v (SolidTorus.planeOf x))) := by
     rw [eq_div_iff hd, add_mul, mul_assoc (conj v), div_mul_cancel₀ _ hd]
     ring
   rw [e]
@@ -75,7 +74,7 @@ theorem one_add_conj_mul_planeOf_screwChart {v : ℂ} {θ s : ℝ} {x : ModelCoo
 
 theorem screwDiffeomorph_screwDiffeomorph (a b : ℝ) (y : ModelCoordinates) :
     screwDiffeomorph a b (screwDiffeomorph (-a) (-b) y) = y := by
-  apply modelCoordinates_ext
+  apply SolidTorus.modelCoordinates_ext
   · rw [planeOf_screwDiffeomorph, planeOf_screwDiffeomorph, ← mul_assoc, ← exp_add]
     push_cast
     ring_nf
@@ -85,64 +84,64 @@ theorem screwDiffeomorph_screwDiffeomorph (a b : ℝ) (y : ModelCoordinates) :
 
 section Rel
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : BlockCharts.SeifertBlockCharts W d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3) (hχ : 0 < d.orbChi)
-  (D : (C.closedSphShape hc h3 hχ).FoldData) (L : SphLayout (sphDatum C hc h3 hχ D))
+  (D : (C.closedSphShape hc h3 hχ).FoldData) (L : SphLayout (ClosedTriangleGeometrySphFold.sphDatum C hc h3 hχ D))
 
 set_option hygiene false in
-local notation "𝒦" => sphDatum C hc h3 hχ D
+local notation "𝒦" => ClosedTriangleGeometrySphFold.sphDatum C hc h3 hχ D
 
 set_option hygiene false in
-local notation "𝒢" => sphFoldMap L C hc h3
+local notation "𝒢" => ClosedTriangleGeometrySphFold.sphFoldMap L C hc h3
 
-theorem isOpen_preimage_planeOf {S : Set ℂ} (hS : IsOpen S) : IsOpen (planeOf ⁻¹' S) :=
+theorem isOpen_preimage_planeOf {S : Set ℂ} (hS : IsOpen S) : IsOpen (SolidTorus.planeOf ⁻¹' S) :=
   hS.preimage ScrewGroup.contDiff_planeOf.continuous
 
-theorem foldRel_deck (n : ℤ) {x : ModelCoordinates} (hx : planeOf x ∈ sphBase L) :
-    FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
+theorem foldRel_deck (n : ℤ) {x : ModelCoordinates} (hx : SolidTorus.planeOf x ∈ ClosedTriangleGeometrySphFold.sphBase L) :
+    ClosedTriangleGeometryRelation.FoldRel sphericalModelMetric (sphDomain (ClosedTriangleGeometrySphFold.sphBase L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (x + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ))) := by
-  have hpl : ∀ y : ModelCoordinates, planeOf (y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ)) =
-      planeOf y := fun y => SphDatum.planeOf_add_fibreShift' y _
-  refine foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L) (fibreLiftS3 (n * (𝒦).ℓ))
+  have hpl : ∀ y : ModelCoordinates, SolidTorus.planeOf (y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ)) =
+      SolidTorus.planeOf y := fun y => SphDatum.planeOf_add_fibreShift' y _
+  refine foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold.sphFoldMap_period C hc h3 hχ D L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L) (fibreLiftS3 (n * (𝒦).ℓ))
     (fun y => y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ))
-    (isOpen_preimage_planeOf (isOpen_sphBase L)) hx (fun y hy => hy)
+    (isOpen_preimage_planeOf (ClosedTriangleGeometrySphFold.isOpen_sphBase L)) hx (fun y hy => hy)
     (fun y hy => by rw [hpl]; exact hy) (fun y _ => (hopfParam_add_fibreShift y _).symm)
     (fun y _ => ?_)
-  refine sphFoldMap_shift C hc h3 hχ D L n (hpl y) ?_
+  refine ClosedTriangleGeometrySphFold.sphFoldMap_shift C hc h3 hχ D L n (hpl y) ?_
   have h2 : (y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ)) 2 = y 2 + n * (𝒦).ℓ := by
     simp [DifferentialGeometry.Geometry.fibreShift]
   rw [h2, add_div, mul_div_cancel_right₀ _ (𝒦).ℓ_ne]
 
-theorem disc_mem_base_one {z : ℂ} (hz : z ∈ L.discOne) : z ∈ sphBase L := by
-  simp only [sphBase, mem_union]
+theorem disc_mem_base_one {z : ℂ} (hz : z ∈ L.discOne) : z ∈ ClosedTriangleGeometrySphFold.sphBase L := by
+  simp only [ClosedTriangleGeometrySphFold.sphBase, mem_union]
   exact Or.inl (Or.inl (Or.inl (Or.inr hz)))
 
-theorem disc_mem_base_mirror {z : ℂ} (hz : z ∈ L.discOneMirror) : z ∈ sphBase L := by
-  simp only [sphBase, mem_union]
+theorem disc_mem_base_mirror {z : ℂ} (hz : z ∈ L.discOneMirror) : z ∈ ClosedTriangleGeometrySphFold.sphBase L := by
+  simp only [ClosedTriangleGeometrySphFold.sphBase, mem_union]
   exact Or.inl (Or.inl (Or.inr hz))
 
-theorem disc_mem_base_two {z : ℂ} (hz : z ∈ L.discTwo) : z ∈ sphBase L := by
-  simp only [sphBase, mem_union]
+theorem disc_mem_base_two {z : ℂ} (hz : z ∈ L.discTwo) : z ∈ ClosedTriangleGeometrySphFold.sphBase L := by
+  simp only [ClosedTriangleGeometrySphFold.sphBase, mem_union]
   exact Or.inl (Or.inr hz)
 
-theorem disc_mem_base_three {z : ℂ} (hz : z ∈ L.discThree) : z ∈ sphBase L := by
-  simp only [sphBase, mem_union]
+theorem disc_mem_base_three {z : ℂ} (hz : z ∈ L.discThree) : z ∈ ClosedTriangleGeometrySphFold.sphBase L := by
+  simp only [ClosedTriangleGeometrySphFold.sphBase, mem_union]
   exact Or.inr hz
 
-theorem main_mem_base {z : ℂ} (hz : z ∈ L.mainSet) : z ∈ sphBase L := by
-  simp only [sphBase, mem_union]
+theorem main_mem_base {z : ℂ} (hz : z ∈ L.mainSet) : z ∈ ClosedTriangleGeometrySphFold.sphBase L := by
+  simp only [ClosedTriangleGeometrySphFold.sphBase, mem_union]
   exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hz))))
 
-theorem conjMain_mem_base {z : ℂ} (hz : conj z ∈ L.mainSet) : z ∈ sphBase L := by
-  simp only [sphBase, mem_union]
+theorem conjMain_mem_base {z : ℂ} (hz : conj z ∈ L.mainSet) : z ∈ ClosedTriangleGeometrySphFold.sphBase L := by
+  simp only [ClosedTriangleGeometrySphFold.sphBase, mem_union]
   exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hz))))
 
-theorem screwChart_mem_discOne {y : ModelCoordinates} (hy : planeOf y ∈ L.discOne) :
-    planeOf (screwChart (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁)
+theorem screwChart_mem_discOne {y : ModelCoordinates} (hy : SolidTorus.planeOf y ∈ L.discOne) :
+    SolidTorus.planeOf (screwChart (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁)
       (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁) y) ∈ L.discOne := by
   have hden := L.discOne_den _ hy (-2 * Real.pi / (𝒦).σ.p₁)
   have hx' := one_add_conj_mul_planeOf_screwChart (s := -(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁) hden
-  have hy' : 1 - conj (𝒦).σ.vertexOne * planeOf (screwDiffeomorph (-2 * Real.pi / (𝒦).σ.p₁)
+  have hy' : 1 - conj (𝒦).σ.vertexOne * SolidTorus.planeOf (screwDiffeomorph (-2 * Real.pi / (𝒦).σ.p₁)
       (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁) (centred (𝒦).σ.vertexOne y)) ≠ 0 := by
     rw [planeOf_screwDiffeomorph, planeOf_centred]
     exact hden
@@ -152,11 +151,11 @@ theorem screwChart_mem_discOne {y : ModelCoordinates} (hy : planeOf y ∈ L.disc
       from rfl, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, ← SphLayout.norm_rotOne]
   exact hy.2
 
-theorem foldRel_screwOne {x : ModelCoordinates} (hd : planeOf x ∈ L.discOne) :
-    FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
+theorem foldRel_screwOne {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ L.discOne) :
+    ClosedTriangleGeometryRelation.FoldRel sphericalModelMetric (sphDomain (ClosedTriangleGeometrySphFold.sphBase L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (screwChart (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁)
         (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁) x)) := by
-  refine foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
+  refine foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold.sphFoldMap_period C hc h3 hχ D L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)
     (screwSph (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁) (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁))
     _ (isOpen_preimage_planeOf L.isOpen_discOne) hd
     (fun y hy => disc_mem_base_one C hc h3 hχ D L hy)
@@ -168,16 +167,16 @@ theorem foldRel_screwOne {x : ModelCoordinates} (hd : planeOf x ∈ L.discOne) :
     exact hden
   · have hy' := screwChart_mem_discOne C hc h3 hχ D L hy
     have hden := L.discOne_den _ hy (-2 * Real.pi / (𝒦).σ.p₁)
-    rw [sphFoldMap_of_discOne L C hc h3 hy', sphFoldMap_of_discOne L C hc h3 hy,
+    rw [ClosedTriangleGeometrySphFold.sphFoldMap_of_discOne L C hc h3 hy', ClosedTriangleGeometrySphFold.sphFoldMap_of_discOne L C hc h3 hy,
       (𝒦).tubeOne_screwChart hy.1 (by rw [planeOf_screwDiffeomorph, planeOf_centred]; exact hden)
         hy'.1]
 
-theorem screwChart_mem_discTwo {y : ModelCoordinates} (hy : planeOf y ∈ L.discTwo) :
-    planeOf (screwChart (𝒦).σ.vertexTwo (-2 * Real.pi / (𝒦).σ.p₂)
+theorem screwChart_mem_discTwo {y : ModelCoordinates} (hy : SolidTorus.planeOf y ∈ L.discTwo) :
+    SolidTorus.planeOf (screwChart (𝒦).σ.vertexTwo (-2 * Real.pi / (𝒦).σ.p₂)
       (-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) y) ∈ L.discTwo := by
   have hden := L.discTwo_den _ hy (-2 * Real.pi / (𝒦).σ.p₂)
   have hx' := one_add_conj_mul_planeOf_screwChart (s := -(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) hden
-  have hy' : 1 - conj (𝒦).σ.vertexTwo * planeOf (screwDiffeomorph (-2 * Real.pi / (𝒦).σ.p₂)
+  have hy' : 1 - conj (𝒦).σ.vertexTwo * SolidTorus.planeOf (screwDiffeomorph (-2 * Real.pi / (𝒦).σ.p₂)
       (-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) (centred (𝒦).σ.vertexTwo y)) ≠ 0 := by
     rw [planeOf_screwDiffeomorph, planeOf_centred]
     exact hden
@@ -186,11 +185,11 @@ theorem screwChart_mem_discTwo {y : ModelCoordinates} (hy : planeOf y ∈ L.disc
     one_mul, ← SphLayout.norm_rotTwo]
   exact hy.2
 
-theorem foldRel_screwTwo {x : ModelCoordinates} (hd : planeOf x ∈ L.discTwo) :
-    FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
+theorem foldRel_screwTwo {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ L.discTwo) :
+    ClosedTriangleGeometryRelation.FoldRel sphericalModelMetric (sphDomain (ClosedTriangleGeometrySphFold.sphBase L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (screwChart (𝒦).σ.vertexTwo (-2 * Real.pi / (𝒦).σ.p₂)
         (-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) x)) := by
-  refine foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
+  refine foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold.sphFoldMap_period C hc h3 hχ D L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)
     (screwSph (𝒦).σ.vertexTwo (-2 * Real.pi / (𝒦).σ.p₂) (-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂))
     _ (isOpen_preimage_planeOf L.isOpen_discTwo) hd
     (fun y hy => disc_mem_base_two C hc h3 hχ D L hy)
@@ -202,7 +201,7 @@ theorem foldRel_screwTwo {x : ModelCoordinates} (hd : planeOf x ∈ L.discTwo) :
     exact hden
   · have hy' := screwChart_mem_discTwo C hc h3 hχ D L hy
     have hden := L.discTwo_den _ hy (-2 * Real.pi / (𝒦).σ.p₂)
-    rw [sphFoldMap_of_discTwo L C hc h3 hy', sphFoldMap_of_discTwo L C hc h3 hy,
+    rw [ClosedTriangleGeometrySphFold.sphFoldMap_of_discTwo L C hc h3 hy', ClosedTriangleGeometrySphFold.sphFoldMap_of_discTwo L C hc h3 hy,
       (𝒦).tubeTwo_screwChart hy.1 (by rw [planeOf_screwDiffeomorph, planeOf_centred]; exact hden)
         hy'.1]
 
@@ -211,70 +210,70 @@ theorem hσ_screwZero (y : ModelCoordinates) :
       hopfParam (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift y) :=
   (hopfParam_screwDiffeomorph _ _ y).symm
 
-theorem screwZero_mem_discThree {y : ModelCoordinates} (hy : planeOf y ∈ L.discThree) :
-    planeOf (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift y) ∈ L.discThree := by
+theorem screwZero_mem_discThree {y : ModelCoordinates} (hy : SolidTorus.planeOf y ∈ L.discThree) :
+    SolidTorus.planeOf (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift y) ∈ L.discThree := by
   change ‖_‖ < _
   rw [(𝒦).planeOf_screwZero, norm_mul, Circle.norm_coe, one_mul]
   exact hy
 
-theorem foldRel_screwThree {x : ModelCoordinates} (hd : planeOf x ∈ L.discThree) :
-    FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
+theorem foldRel_screwThree {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ L.discThree) :
+    ClosedTriangleGeometryRelation.FoldRel sphericalModelMetric (sphDomain (ClosedTriangleGeometrySphFold.sphBase L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift x)) :=
-  foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
+  foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold.sphFoldMap_period C hc h3 hχ D L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)
     (screwLiftS3 0 (𝒦).screwZeroAngle (𝒦).screwZeroShift) _
     (isOpen_preimage_planeOf (isOpen_lt continuous_norm continuous_const)) hd
     (fun y hy => disc_mem_base_three C hc h3 hχ D L hy)
     (fun y hy => disc_mem_base_three C hc h3 hχ D L (screwZero_mem_discThree C hc h3 hχ D L hy))
     (fun y _ => hσ_screwZero C hc h3 hχ D y) (fun y hy => by
-      rw [sphFoldMap_of_discThree L C hc h3 (screwZero_mem_discThree C hc h3 hχ D L hy),
-        sphFoldMap_of_discThree L C hc h3 hy, (𝒦).tubeThree_screwZero])
+      rw [ClosedTriangleGeometrySphFold.sphFoldMap_of_discThree L C hc h3 (screwZero_mem_discThree C hc h3 hχ D L hy),
+        ClosedTriangleGeometrySphFold.sphFoldMap_of_discThree L C hc h3 hy, (𝒦).tubeThree_screwZero])
 
 theorem rotThreeInv_screwZero (y : ModelCoordinates) :
     (𝒦).rotThreeInv (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift y) = y := by
-  rw [rotThreeInv_eq_screw]
+  rw [ClosedTriangleGeometrySphFold.rotThreeInv_eq_screw]
   have e1 : (𝒦).screwZeroAngle = -(2 * Real.pi / (𝒦).σ.p₃) := by
     simp only [SphDatum.screwZeroAngle]; ring
   have e2 : (𝒦).screwZeroShift = -((𝒦).ℓ * (𝒦).k₃) := by
     simp only [SphDatum.screwZeroShift, SphDatum.k₃]; ring
   rw [e1, e2, screwDiffeomorph_screwDiffeomorph]
 
-theorem screwZero_mem_discOneMirror {y : ModelCoordinates} (hy : planeOf y ∈ L.discOne) :
-    planeOf (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift y) ∈ L.discOneMirror := by
+theorem screwZero_mem_discOneMirror {y : ModelCoordinates} (hy : SolidTorus.planeOf y ∈ L.discOne) :
+    SolidTorus.planeOf (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift y) ∈ L.discOneMirror := by
   change conj _ ∈ L.discOne
   rw [(𝒦).conj_planeOf_screwZero]
   exact L.refl_one_mem_discOne hy
 
-theorem foldRel_screwThree_discOne {x : ModelCoordinates} (hd : planeOf x ∈ L.discOne) :
-    FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
+theorem foldRel_screwThree_discOne {x : ModelCoordinates} (hd : SolidTorus.planeOf x ∈ L.discOne) :
+    ClosedTriangleGeometryRelation.FoldRel sphericalModelMetric (sphDomain (ClosedTriangleGeometrySphFold.sphBase L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift x)) :=
-  foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
+  foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold.sphFoldMap_period C hc h3 hχ D L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)
     (screwLiftS3 0 (𝒦).screwZeroAngle (𝒦).screwZeroShift) _
     (isOpen_preimage_planeOf L.isOpen_discOne) hd
     (fun y hy => disc_mem_base_one C hc h3 hχ D L hy)
     (fun y hy => disc_mem_base_mirror C hc h3 hχ D L
       (screwZero_mem_discOneMirror C hc h3 hχ D L hy))
     (fun y _ => hσ_screwZero C hc h3 hχ D y) (fun y hy => by
-      rw [sphFoldMap_of_discOneMirror L C hc h3 (screwZero_mem_discOneMirror C hc h3 hχ D L hy),
-        sphFoldMap_of_discOne L C hc h3 hy, rotThreeInv_screwZero])
+      rw [ClosedTriangleGeometrySphFold.sphFoldMap_of_discOneMirror L C hc h3 (screwZero_mem_discOneMirror C hc h3 hχ D L hy),
+        ClosedTriangleGeometrySphFold.sphFoldMap_of_discOne L C hc h3 hy, rotThreeInv_screwZero])
 
-theorem foldRel_screwThree_patchOne {x : ModelCoordinates} (hp : planeOf x ∈ L.patchOne) :
-    FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
+theorem foldRel_screwThree_patchOne {x : ModelCoordinates} (hp : SolidTorus.planeOf x ∈ L.patchOne) :
+    ClosedTriangleGeometryRelation.FoldRel sphericalModelMetric (sphDomain (ClosedTriangleGeometrySphFold.sphBase L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift x)) := by
   have hmain : ∀ {z : ℂ}, z ∈ L.patchOne → z ∈ L.mainSet := fun h => Or.inl (Or.inr h)
-  have hconj : ∀ {y : ModelCoordinates}, planeOf y ∈ L.patchOne →
-      conj (planeOf (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift y)) ∈
+  have hconj : ∀ {y : ModelCoordinates}, SolidTorus.planeOf y ∈ L.patchOne →
+      conj (SolidTorus.planeOf (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift y)) ∈
         L.mainSet := fun hy => by
     rw [(𝒦).conj_planeOf_screwZero]
     exact hmain (L.patchOne_spec _ hy).2.2
-  exact foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
+  exact foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold.sphFoldMap_period C hc h3 hχ D L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)
     (screwLiftS3 0 (𝒦).screwZeroAngle (𝒦).screwZeroShift) _
     (isOpen_preimage_planeOf L.isOpen_patchOne) hp
     (fun y hy => main_mem_base C hc h3 hχ D L (hmain hy))
     (fun y hy => conjMain_mem_base C hc h3 hχ D L (hconj hy))
     (fun y _ => hσ_screwZero C hc h3 hχ D y) (fun y hy => by
       obtain ⟨hV, hre, -⟩ := L.patchOne_spec _ hy
-      rw [sphFoldMap_of_conjMain C hc h3 hχ D L (hconj hy),
-        sphFoldMap_of_main C hc h3 hχ D L (hmain hy),
+      rw [ClosedTriangleGeometrySphFold.sphFoldMap_of_conjMain C hc h3 hχ D L (hconj hy),
+        ClosedTriangleGeometrySphFold.sphFoldMap_of_main C hc h3 hχ D L (hmain hy),
         (𝒦).liftM_screwZero hV hre (L.main_slit _ (hmain hy)).1])
 
 theorem reflA_eq_refl_two (z : ℂ) :
@@ -368,8 +367,8 @@ theorem closing_wallTwo {z : ℂ} (hp : z ∈ L.patchTwo) :
   rw [heq, hex, (𝒦).closing_phase]
 
 theorem screwTwoInv_mem_conjMain (y : ModelCoordinates) :
-    conj (planeOf (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
-      ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) y)) = (𝒦).σ.refl 2 (planeOf y) := by
+    conj (SolidTorus.planeOf (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
+      ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) y)) = (𝒦).σ.refl 2 (SolidTorus.planeOf y) := by
   rw [SphDatum.planeOf_screwChart, ← (𝒦).conj_refl_two_sph, conj_conj]
 
 theorem den_patchTwo {z : ℂ} (hp : z ∈ L.patchTwo) :
@@ -395,22 +394,22 @@ theorem den_patchTwo {z : ℂ} (hp : z ∈ L.patchTwo) :
   push_cast at this ⊢
   linear_combination this
 
-theorem foldRel_screwTwoInv_patchTwo {x : ModelCoordinates} (hp : planeOf x ∈ L.patchTwo) :
-    FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
+theorem foldRel_screwTwoInv_patchTwo {x : ModelCoordinates} (hp : SolidTorus.planeOf x ∈ L.patchTwo) :
+    ClosedTriangleGeometryRelation.FoldRel sphericalModelMetric (sphDomain (ClosedTriangleGeometrySphFold.sphBase L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
         ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) x)) := by
   have hmain : ∀ {z : ℂ}, z ∈ L.patchTwo → z ∈ L.mainSet := fun h => Or.inr h
-  have hconj : ∀ {y : ModelCoordinates}, planeOf y ∈ L.patchTwo →
-      conj (planeOf (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
+  have hconj : ∀ {y : ModelCoordinates}, SolidTorus.planeOf y ∈ L.patchTwo →
+      conj (SolidTorus.planeOf (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
         ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) y)) ∈ L.mainSet := fun {y} hy => by
     rw [screwTwoInv_mem_conjMain C hc h3 hχ D y]
     exact hmain (L.patchTwo_spec _ hy).2.2.2.2
-  have hy0 : ∀ {y : ModelCoordinates}, planeOf y ∈ L.patchTwo →
-      1 - conj (𝒦).σ.vertexTwo * planeOf (screwDiffeomorph (2 * Real.pi / (𝒦).σ.p₂)
+  have hy0 : ∀ {y : ModelCoordinates}, SolidTorus.planeOf y ∈ L.patchTwo →
+      1 - conj (𝒦).σ.vertexTwo * SolidTorus.planeOf (screwDiffeomorph (2 * Real.pi / (𝒦).σ.p₂)
         ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) (centred (𝒦).σ.vertexTwo y)) ≠ 0 := fun hy => by
     rw [planeOf_screwDiffeomorph, planeOf_centred]
     exact den_patchTwo C hc h3 hχ D L hy
-  exact foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
+  exact foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold.sphFoldMap_period C hc h3 hχ D L) (ClosedTriangleGeometrySphFold.isOpen_sphBase L)
     (screwSph (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂) ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂)) _
     (isOpen_preimage_planeOf L.isOpen_patchTwo) hp
     (fun y hy => main_mem_base C hc h3 hχ D L (hmain hy))
@@ -420,15 +419,15 @@ theorem foldRel_screwTwoInv_patchTwo {x : ModelCoordinates} (hp : planeOf x ∈ 
       obtain ⟨hV, h1, h2, hn, hr⟩ := L.patchTwo_spec _ hy
       have hx' := one_add_conj_mul_planeOf_screwChart
         (s := (𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) (den_patchTwo C hc h3 hχ D L hy)
-      rw [sphFoldMap_of_conjMain C hc h3 hχ D L (hconj hy),
-        sphFoldMap_of_main C hc h3 hχ D L (hmain hy),
+      rw [ClosedTriangleGeometrySphFold.sphFoldMap_of_conjMain C hc h3 hχ D L (hconj hy),
+        ClosedTriangleGeometrySphFold.sphFoldMap_of_main C hc h3 hχ D L (hmain hy),
         (𝒦).liftM_screwTwoInv hV h1 h2 hn.le (slitPlane_ne_zero (L.main_slit _ (hmain hy)).2)
           (hy0 hy) hx' (L.main_slit _ (hmain hr)).2 (closing_wallTwo C hc h3 hχ D L hy)])
 
 end Rel
 
-end Sph
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphRel

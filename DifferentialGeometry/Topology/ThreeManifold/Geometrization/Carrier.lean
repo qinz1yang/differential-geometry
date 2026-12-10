@@ -78,7 +78,7 @@ theorem Components.piece_compact {C : CompactCarrier} (D : C.Components)
 instance (C : CompactCarrier) (U : TopologicalSpace.Opens C.Carrier) :
     SigmaCompactSpace (C.pieceInterior U) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen C.model
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen C.model
       (C.pieceInterior U).isOpen)
 
 def InteriorGeometry (C : CompactCarrier) (U : TopologicalSpace.Opens C.Carrier) :=
@@ -99,7 +99,7 @@ def Components.Geometry {C : CompactCarrier} (D : C.Components) :=
 end CompactCarrier
 end DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 universe u
 
@@ -112,14 +112,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 theorem contMDiff_extend_zero_pieceInterior (W : CompactCarrier.{u})
     {f : W.pieceInterior ⊤ → V} {K U : Set W.Carrier} (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) (hUO : U ⊆ W.pieceInterior ⊤) (hsupp : tsupport f ⊆ Subtype.val ⁻¹' K)
-    (hf : letI := interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
+    (hf : letI := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
       ContMDiffOn (𝓡 3) 𝓘(ℝ, V) ∞ f (Subtype.val ⁻¹' U)) :
     ContMDiff W.model 𝓘(ℝ, V) ∞ (Subtype.val.extend f 0) := by
-  refine contMDiff_extend_zero_of_tsupport_subset hK hU hKU hUO hsupp ?_
-  let _ := interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
-  have hid := contMDiff_id_interiorAtlas W.model ∞ (M := W.pieceInterior ⊤)
+  refine DifferentialGeometry.Manifold.contMDiff_extend_zero_of_tsupport_subset hK hU hKU hUO hsupp ?_
+  let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
+  have hid := DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas W.model ∞ (M := W.pieceInterior ⊤)
   exact hf.comp hid.contMDiffOn fun _ hx => hx
 
 end PieceInterior
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization

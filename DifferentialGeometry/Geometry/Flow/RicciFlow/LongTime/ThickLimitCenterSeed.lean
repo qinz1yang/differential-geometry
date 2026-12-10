@@ -6,11 +6,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBa
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
@@ -18,7 +18,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem traced_window_of_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem traced_window_of_seed {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
@@ -29,7 +29,7 @@ theorem traced_window_of_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -73,7 +73,7 @@ theorem traced_window_of_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
         SectionalBoundedBelowAt (s.history.stageMetric j s.time) q
           (-((a * Real.sqrt s.time) ^ 2)⁻¹)) →
       ENNReal.ofReal (v * (a * Real.sqrt s.time) ^ 3) ≤
-        Geometry.Collapse.ballVolume (s.history.stageMetric j s.time) p (a * Real.sqrt s.time) →
+        DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric j s.time) p (a * Real.sqrt s.time) →
       ∀ p' : (s.history.stageAt (sliceTop s)).Carrier, HEq p' p →
         s.history.isTracedRegion (sliceTop s) p' (2 * (b1 * Real.sqrt s.time))
           ((τ * b1 ^ 2) * s.time) ((C / b1 ^ 2) / s.time) := by

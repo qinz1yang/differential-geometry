@@ -8,7 +8,7 @@ public section
 
 noncomputable section
 open Bundle Manifold Set Metric DifferentialGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -56,8 +56,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
 private theorem relativeDiskAnnulus_riemannian_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -206,7 +206,7 @@ theorem exists_relative_phase_filling_data
   let δ : loopCircle → ℝ := hper.lift
   have hδ (t : ℝ) : δ (t : loopCircle) = ρ t - t := hper.lift_coe t
   obtain ⟨Lδ, hδL⟩ := periodic_smooth_lift_lipschitz (hρ.sub contDiff_id) hper
-  obtain ⟨R, ⟨Kr, hR⟩, hbounds, hcompat, hsector⟩ := exists_relative_phase_radius hδ hε hlocal
+  obtain ⟨R, ⟨Kr, hR⟩, hbounds, hcompat, hsector⟩ := DifferentialGeometry.Topology.LoopSpace.exists_relative_phase_radius hδ hε hlocal
   have hlo (θ : loopCircle) := (hbounds θ).1
   have hhi (θ : loopCircle) := (hbounds θ).2
   obtain ⟨Lγ, hγL⟩ := exists_riemannian_lipschitz_freeLoop_of_contMDiff g (hγ.of_le (by simp))

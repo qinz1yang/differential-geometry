@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -25,9 +24,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -209,10 +206,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorHeat_weight_term_le {g : SmoothRiemannianMetric I M}
     {r s : ℕ} (i : TensorEigenIdx (I := I) (M := M) g r s)
     (a b : ℝ) {t : ℝ} (ht : 0 < t) (c : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i b *
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
         (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) * c) ^ 2 ≤
       max 1 (tensorSmoothingConst (b - a) * (min t 1) ^ (-(b - a))) *
-        (tensorSobolevWeight (I := I) (M := M) i a * c ^ 2) := by
+        (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * c ^ 2) := by
   set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
   have hbase_pos : (0 : ℝ) < 1 + lam := by linarith
@@ -220,10 +217,10 @@ lemma tensorHeat_weight_term_le {g : SmoothRiemannianMetric I M}
     max 1 (tensorSmoothingConst (b - a) * (min t 1) ^ (-(b - a))) with hK_def
   have hK_ge_one : (1 : ℝ) ≤ K := le_max_left _ _
   have h_weight_split :
-      tensorSobolevWeight (I := I) (M := M) i b =
-        tensorSobolevWeight (I := I) (M := M) i a *
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b =
+        Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           (1 + lam) ^ (b - a) := by
-    unfold tensorSobolevWeight
+    unfold Spectral.Tensor.SobolevScale.tensorSobolevWeight
     rw [hlam_def, ← Real.rpow_add hbase_pos]
     congr 1
     ring
@@ -248,8 +245,8 @@ lemma tensorHeat_weight_term_le {g : SmoothRiemannianMetric I M}
                 (Real.exp_pos _).le (by norm_num)
         _ = 1 := by norm_num
         _ ≤ K := hK_ge_one
-  have hwa_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i a
+  have hwa_nn : 0 ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a :=
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a
   have hexp_sq :
       (Real.exp (-lam * t)) ^ 2 = Real.exp (-(lam * t) * 2) := by
     rw [← Real.exp_nat_mul]
@@ -257,110 +254,110 @@ lemma tensorHeat_weight_term_le {g : SmoothRiemannianMetric I M}
     push_cast
     ring
   calc
-    tensorSobolevWeight (I := I) (M := M) i b *
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
           (Real.exp (-lam * t) * c) ^ 2
-        = (tensorSobolevWeight (I := I) (M := M) i a * c ^ 2) *
+        = (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * c ^ 2) *
             ((1 + lam) ^ (b - a) * (Real.exp (-lam * t)) ^ 2) := by
           rw [h_weight_split]; ring
-    _ = (tensorSobolevWeight (I := I) (M := M) i a * c ^ 2) *
+    _ = (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * c ^ 2) *
           ((1 + lam) ^ (b - a) * Real.exp (-(lam * t) * 2)) := by
           rw [hexp_sq]
-    _ ≤ (tensorSobolevWeight (I := I) (M := M) i a * c ^ 2) * K := by
+    _ ≤ (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * c ^ 2) * K := by
           apply mul_le_mul_of_nonneg_left h_pe_le
           have : 0 ≤ c ^ 2 := sq_nonneg c
           positivity
-    _ = K * (tensorSobolevWeight (I := I) (M := M) i a * c ^ 2) := by ring
+    _ = K * (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * c ^ 2) := by ring
 
 namespace TensorHs
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma heatHs_weighted_summable {a : ℝ} (b : ℝ) {t : ℝ} (ht : 0 < t)
-    (T : TensorHs (I := I) (M := M) g r s a) :
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.heatHs_weighted_summable {a : ℝ} (b : ℝ) {t : ℝ} (ht : 0 < t)
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) :
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-      tensorSobolevWeight (I := I) (M := M) i b *
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
         (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
           T.coeff i) ^ 2) := by
   set K : ℝ :=
     max 1 (tensorSmoothingConst (b - a) * (min t 1) ^ (-(b - a))) with hK_def
   refine Summable.of_nonneg_of_le ?_ ?_ (T.weighted_summable.mul_left K)
   · intro i
-    have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) i b :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i b
+    have hw : 0 ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b :=
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i b
     positivity
   · intro i
     exact tensorHeat_weight_term_le (I := I) (M := M) i a b ht (T.coeff i)
 
-def heatHsFun {a : ℝ} (b : ℝ) {t : ℝ} (ht : 0 < t)
-    (T : TensorHs (I := I) (M := M) g r s a) :
-    TensorHs (I := I) (M := M) g r s b where
+def _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.heatHsFun {a : ℝ} (b : ℝ) {t : ℝ} (ht : 0 < t)
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) :
+    Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s b where
   coeff i := Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
     T.coeff i
-  weighted_summable := heatHs_weighted_summable (I := I) (M := M) b ht T
+  weighted_summable := Spectral.Tensor.SobolevScale.TensorHs.heatHs_weighted_summable (I := I) (M := M) b ht T
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma heatHsFun_coeff {a : ℝ} (b : ℝ) {t : ℝ} (ht : 0 < t)
-    (T : TensorHs (I := I) (M := M) g r s a)
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.heatHsFun_coeff {a : ℝ} (b : ℝ) {t : ℝ} (ht : 0 < t)
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    (heatHsFun (I := I) (M := M) b ht T).coeff i =
+    (Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T).coeff i =
       Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
         T.coeff i := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma heatHsFun_add {a : ℝ} (b : ℝ) {t : ℝ} (ht : 0 < t)
-    (S T : TensorHs (I := I) (M := M) g r s a) :
-    heatHsFun (I := I) (M := M) b ht (S + T) =
-      heatHsFun (I := I) (M := M) b ht S +
-        heatHsFun (I := I) (M := M) b ht T := by
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.heatHsFun_add {a : ℝ} (b : ℝ) {t : ℝ} (ht : 0 < t)
+    (S T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) :
+    Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht (S + T) =
+      Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht S +
+        Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T := by
   ext i
-  simp only [heatHsFun_coeff, add_coeff]
+  simp only [Spectral.Tensor.SobolevScale.TensorHs.heatHsFun_coeff, Spectral.Tensor.SobolevScale.TensorHs.add_coeff]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma heatHsFun_smul {a : ℝ} (b : ℝ) {t : ℝ} (ht : 0 < t) (c : ℝ)
-    (T : TensorHs (I := I) (M := M) g r s a) :
-    heatHsFun (I := I) (M := M) b ht (c • T) =
-      c • heatHsFun (I := I) (M := M) b ht T := by
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.heatHsFun_smul {a : ℝ} (b : ℝ) {t : ℝ} (ht : 0 < t) (c : ℝ)
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) :
+    Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht (c • T) =
+      c • Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T := by
   ext i
-  simp only [heatHsFun_coeff, smul_coeff]
+  simp only [Spectral.Tensor.SobolevScale.TensorHs.heatHsFun_coeff, Spectral.Tensor.SobolevScale.TensorHs.smul_coeff]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma norm_heatHsFun_le_smoothing {a b : ℝ} (hab : a ≤ b) {t : ℝ}
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.norm_heatHsFun_le_smoothing {a b : ℝ} (hab : a ≤ b) {t : ℝ}
     (ht : 0 < t) (ht1 : t ≤ 1)
-    (T : TensorHs (I := I) (M := M) g r s a) :
-    ‖heatHsFun (I := I) (M := M) b ht T‖ ≤
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) :
+    ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ≤
       Real.sqrt (tensorSmoothingConst (b - a)) *
         t ^ (-((b - a) / 2)) * ‖T‖ := by
   have hba_nn : 0 ≤ b - a := by linarith
   have hC_nn : 0 ≤ tensorSmoothingConst (b - a) :=
     tensorSmoothingConst_nonneg (b - a)
-  have h_b_sq : ‖heatHsFun (I := I) (M := M) b ht T‖ ^ 2 =
-      ∑' i, tensorSobolevWeight (I := I) (M := M) i b *
+  have h_b_sq : ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ^ 2 =
+      ∑' i, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
         (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
           T.coeff i) ^ 2 := by
-    have h := norm_sq_eq_tsum (I := I) (M := M)
-      (heatHsFun (I := I) (M := M) b ht T)
-    simpa only [heatHsFun_coeff] using h
+    have h := Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M)
+      (Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T)
+    simpa only [Spectral.Tensor.SobolevScale.TensorHs.heatHsFun_coeff] using h
   have h_a_sq : ‖T‖ ^ 2 =
-      ∑' i, tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2 :=
-    norm_sq_eq_tsum (I := I) (M := M) T
+      ∑' i, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2 :=
+    Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M) T
   have h_term_le : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-      tensorSobolevWeight (I := I) (M := M) i b *
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
           (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
             T.coeff i) ^ 2 ≤
         (tensorSmoothingConst (b - a) * t ^ (-(b - a))) *
-          (tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2) := by
+          (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2) := by
     intro i
     set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
     have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
     have hbase_pos : (0 : ℝ) < 1 + lam := by linarith
     have h_weight_split :
-        tensorSobolevWeight (I := I) (M := M) i b =
-          tensorSobolevWeight (I := I) (M := M) i a *
+        Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b =
+          Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
             (1 + lam) ^ (b - a) := by
-      unfold tensorSobolevWeight
+      unfold Spectral.Tensor.SobolevScale.tensorSobolevWeight
       rw [hlam_def, ← Real.rpow_add hbase_pos]
       congr 1
       ring
@@ -374,65 +371,65 @@ lemma norm_heatHsFun_le_smoothing {a b : ℝ} (hab : a ≤ b) {t : ℝ}
         (1 + lam) ^ (b - a) * Real.exp (-(2 * lam * t)) ≤
           tensorSmoothingConst (b - a) * t ^ (-(b - a)) :=
       tensorSmoothingScalarBound hba_nn ht ht1 hlam_nn
-    have hwa_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i a
+    have hwa_nn : 0 ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a :=
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a
     have hc2_nn : 0 ≤ (T.coeff i) ^ 2 := sq_nonneg _
     calc
-      tensorSobolevWeight (I := I) (M := M) i b *
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
             (Real.exp (-lam * t) * T.coeff i) ^ 2
-          = (tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2) *
+          = (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2) *
               ((1 + lam) ^ (b - a) * (Real.exp (-lam * t)) ^ 2) := by
             rw [h_weight_split]; ring
-      _ = (tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2) *
+      _ = (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2) *
             ((1 + lam) ^ (b - a) * Real.exp (-(2 * lam * t))) := by
             rw [hexp_sq]
-      _ ≤ (tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2) *
+      _ ≤ (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2) *
             (tensorSmoothingConst (b - a) * t ^ (-(b - a))) := by
             apply mul_le_mul_of_nonneg_left h_scalar
             positivity
       _ = (tensorSmoothingConst (b - a) * t ^ (-(b - a))) *
-            (tensorSobolevWeight (I := I) (M := M) i a *
+            (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
               (T.coeff i) ^ 2) := by ring
   have h_summ_b :
       Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-        tensorSobolevWeight (I := I) (M := M) i b *
+        Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
           (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
             T.coeff i) ^ 2) :=
-    heatHs_weighted_summable (I := I) (M := M) b ht T
+    Spectral.Tensor.SobolevScale.TensorHs.heatHs_weighted_summable (I := I) (M := M) b ht T
   have h_summ_dom :
       Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
         (tensorSmoothingConst (b - a) * t ^ (-(b - a))) *
-          (tensorSobolevWeight (I := I) (M := M) i a *
+          (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
             (T.coeff i) ^ 2)) :=
     T.weighted_summable.mul_left _
   have h_tsum_le :
-      ∑' i, tensorSobolevWeight (I := I) (M := M) i b *
+      ∑' i, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
           (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
             T.coeff i) ^ 2 ≤
         ∑' i, (tensorSmoothingConst (b - a) * t ^ (-(b - a))) *
-          (tensorSobolevWeight (I := I) (M := M) i a *
+          (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
             (T.coeff i) ^ 2) :=
     Summable.tsum_le_tsum h_term_le h_summ_b h_summ_dom
   have h_tsum_factor :
       ∑' i, (tensorSmoothingConst (b - a) * t ^ (-(b - a))) *
-          (tensorSobolevWeight (I := I) (M := M) i a *
+          (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
             (T.coeff i) ^ 2) =
         (tensorSmoothingConst (b - a) * t ^ (-(b - a))) *
-          ∑' i, (tensorSobolevWeight (I := I) (M := M) i a *
+          ∑' i, (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
             (T.coeff i) ^ 2) :=
     tsum_mul_left
-  have h_sq_le : ‖heatHsFun (I := I) (M := M) b ht T‖ ^ 2 ≤
+  have h_sq_le : ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ^ 2 ≤
       (tensorSmoothingConst (b - a) * t ^ (-(b - a))) * ‖T‖ ^ 2 := by
     rw [h_b_sq, h_a_sq]
     calc
-      ∑' i, tensorSobolevWeight (I := I) (M := M) i b *
+      ∑' i, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
             (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
               T.coeff i) ^ 2
           ≤ ∑' i, (tensorSmoothingConst (b - a) * t ^ (-(b - a))) *
-              (tensorSobolevWeight (I := I) (M := M) i a *
+              (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
                 (T.coeff i) ^ 2) := h_tsum_le
       _ = (tensorSmoothingConst (b - a) * t ^ (-(b - a))) *
-            ∑' i, (tensorSobolevWeight (I := I) (M := M) i a *
+            ∑' i, (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
               (T.coeff i) ^ 2) := h_tsum_factor
   have h_rhs_sq :
       (Real.sqrt (tensorSmoothingConst (b - a)) * t ^ (-((b - a) / 2))) ^ 2 =
@@ -453,7 +450,7 @@ lemma norm_heatHsFun_le_smoothing {a b : ℝ} (hab : a ≤ b) {t : ℝ}
               (t ^ (-((b - a) / 2))) ^ 2 := by ring
       _ = tensorSmoothingConst (b - a) * t ^ (-(b - a)) := by
             rw [h_sqrt_sq, h_t_sq]
-  have h_final_sq : ‖heatHsFun (I := I) (M := M) b ht T‖ ^ 2 ≤
+  have h_final_sq : ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ^ 2 ≤
       (Real.sqrt (tensorSmoothingConst (b - a)) * t ^ (-((b - a) / 2)) *
         ‖T‖) ^ 2 := by
     have h_expand :
@@ -464,7 +461,7 @@ lemma norm_heatHsFun_le_smoothing {a b : ℝ} (hab : a ≤ b) {t : ℝ}
       ring
     rw [h_expand, h_rhs_sq]
     exact h_sq_le
-  have h_lhs_nn : 0 ≤ ‖heatHsFun (I := I) (M := M) b ht T‖ := norm_nonneg _
+  have h_lhs_nn : 0 ≤ ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ := norm_nonneg _
   have h_rhs_nn :
       0 ≤ Real.sqrt (tensorSmoothingConst (b - a)) * t ^ (-((b - a) / 2)) *
         ‖T‖ := by
@@ -476,9 +473,9 @@ lemma norm_heatHsFun_le_smoothing {a b : ℝ} (hab : a ≤ b) {t : ℝ}
   nlinarith [h_final_sq, h_lhs_nn, h_rhs_nn]
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma norm_heatHsFun_le_self {a : ℝ} {t : ℝ} (ht : 0 < t)
-    (T : TensorHs (I := I) (M := M) g r s a) :
-    ‖heatHsFun (I := I) (M := M) a ht T‖ ≤ ‖T‖ := by
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.norm_heatHsFun_le_self {a : ℝ} {t : ℝ} (ht : 0 < t)
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) :
+    ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) a ht T‖ ≤ ‖T‖ := by
   have h_scalar (lam c : ℝ) (hlam : 0 ≤ lam) :
       (Real.exp (-lam * t) * c) ^ 2 ≤ c ^ 2 := by
     have h_exp : Real.exp (-lam * t) ^ 2 ≤ 1 := by
@@ -488,102 +485,102 @@ lemma norm_heatHsFun_le_self {a : ℝ} {t : ℝ} (ht : 0 < t)
     rw [mul_pow]
     exact (mul_le_mul_of_nonneg_right h_exp (sq_nonneg c)).trans_eq (one_mul _)
   refine (sq_le_sq₀ (norm_nonneg _) (norm_nonneg T)).mp ?_
-  rw [norm_sq_eq_tsum (I := I) (M := M)
-      (heatHsFun (I := I) (M := M) a ht T),
-    norm_sq_eq_tsum (I := I) (M := M) T]
+  rw [Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M)
+      (Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) a ht T),
+    Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M) T]
   exact Summable.tsum_le_tsum
     (fun i => mul_le_mul_of_nonneg_left
       (h_scalar _ (T.coeff i) (tensor_lambda_nonneg (I := I) (M := M) i))
-      (tensorSobolevWeight_nonneg (I := I) (M := M) i a))
-    (heatHsFun (I := I) (M := M) a ht T).weighted_summable T.weighted_summable
+      (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a))
+    (Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) a ht T).weighted_summable T.weighted_summable
 
 end TensorHs
 
 def tensorHeatSemigroupHs {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {t : ℝ} (ht : 0 < t)
     {a b : ℝ} :
-    TensorHs (I := I) (M := M) g r s a →L[ℝ]
-      TensorHs (I := I) (M := M) g r s b :=
+    Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s b :=
   LinearMap.mkContinuous
-    { toFun := TensorHs.heatHsFun (I := I) (M := M) b ht
-      map_add' := TensorHs.heatHsFun_add (I := I) (M := M) b ht
+    { toFun := Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht
+      map_add' := Spectral.Tensor.SobolevScale.TensorHs.heatHsFun_add (I := I) (M := M) b ht
       map_smul' := fun c T =>
-        TensorHs.heatHsFun_smul (I := I) (M := M) b ht c T }
+        Spectral.Tensor.SobolevScale.TensorHs.heatHsFun_smul (I := I) (M := M) b ht c T }
     (max 1 (tensorSmoothingConst (b - a) * (min t 1) ^ (-(b - a))))
     (fun T => by
-      change ‖TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ≤ _
+      change ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ≤ _
       set K : ℝ :=
         max 1 (tensorSmoothingConst (b - a) * (min t 1) ^ (-(b - a)))
         with hK_def
       have hK_ge_one : (1 : ℝ) ≤ K := le_max_left _ _
       have hK_nn : 0 ≤ K := le_trans zero_le_one hK_ge_one
-      have h_b_sq : ‖TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ^ 2 =
-          ∑' i, tensorSobolevWeight (I := I) (M := M) i b *
+      have h_b_sq : ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ^ 2 =
+          ∑' i, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
             (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
               T.coeff i) ^ 2 := by
-        have h := TensorHs.norm_sq_eq_tsum (I := I) (M := M)
-          (TensorHs.heatHsFun (I := I) (M := M) b ht T)
-        simpa only [TensorHs.heatHsFun_coeff] using h
+        have h := Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M)
+          (Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T)
+        simpa only [Spectral.Tensor.SobolevScale.TensorHs.heatHsFun_coeff] using h
       have h_a_sq : ‖T‖ ^ 2 =
-          ∑' i, tensorSobolevWeight (I := I) (M := M) i a *
+          ∑' i, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
             (T.coeff i) ^ 2 :=
-        TensorHs.norm_sq_eq_tsum (I := I) (M := M) T
+        Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M) T
       have h_term_le : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-          tensorSobolevWeight (I := I) (M := M) i b *
+          Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
               (Real.exp
                   (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
                 T.coeff i) ^ 2 ≤
-            K * (tensorSobolevWeight (I := I) (M := M) i a *
+            K * (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
               (T.coeff i) ^ 2) := by
         intro i
         exact tensorHeat_weight_term_le (I := I) (M := M) i a b ht
           (T.coeff i)
       have h_summ_b :
           Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-            tensorSobolevWeight (I := I) (M := M) i b *
+            Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
               (Real.exp
                   (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
                 T.coeff i) ^ 2) :=
-        TensorHs.heatHs_weighted_summable (I := I) (M := M) b ht T
+        Spectral.Tensor.SobolevScale.TensorHs.heatHs_weighted_summable (I := I) (M := M) b ht T
       have h_summ_dom :
           Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-            K * (tensorSobolevWeight (I := I) (M := M) i a *
+            K * (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
               (T.coeff i) ^ 2)) :=
         T.weighted_summable.mul_left K
       have h_tsum_le :
-          ∑' i, tensorSobolevWeight (I := I) (M := M) i b *
+          ∑' i, Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i b *
               (Real.exp
                   (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
                 T.coeff i) ^ 2 ≤
-            ∑' i, K * (tensorSobolevWeight (I := I) (M := M) i a *
+            ∑' i, K * (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
               (T.coeff i) ^ 2) :=
         Summable.tsum_le_tsum h_term_le h_summ_b h_summ_dom
       have h_tsum_factor :
-          ∑' i, K * (tensorSobolevWeight (I := I) (M := M) i a *
+          ∑' i, K * (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
               (T.coeff i) ^ 2) =
-            K * ∑' i, (tensorSobolevWeight (I := I) (M := M) i a *
+            K * ∑' i, (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
               (T.coeff i) ^ 2) :=
         tsum_mul_left
       have h_sq_le :
-          ‖TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ^ 2 ≤
+          ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ^ 2 ≤
             K * ‖T‖ ^ 2 := by
         rw [h_b_sq, h_a_sq]
         rw [← h_tsum_factor]
         exact h_tsum_le
       have h_sqrtK_sq : Real.sqrt K ^ 2 = K := Real.sq_sqrt hK_nn
       have h_final_sq :
-          ‖TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ^ 2 ≤
+          ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ^ 2 ≤
             (Real.sqrt K * ‖T‖) ^ 2 := by
         have h_expand : (Real.sqrt K * ‖T‖) ^ 2 = K * ‖T‖ ^ 2 := by
           rw [mul_pow, h_sqrtK_sq]
         rw [h_expand]
         exact h_sq_le
-      have h1 : 0 ≤ ‖TensorHs.heatHsFun (I := I) (M := M) b ht T‖ :=
+      have h1 : 0 ≤ ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ :=
         norm_nonneg _
       have h2 : 0 ≤ ‖T‖ := norm_nonneg T
       have h_sqrtK_nn : 0 ≤ Real.sqrt K := Real.sqrt_nonneg _
       have h_norm_le_sqrt :
-          ‖TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ≤
+          ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ≤
             Real.sqrt K * ‖T‖ := by
         nlinarith [h_final_sq, h1, mul_nonneg h_sqrtK_nn h2]
       have h_sqrtK_le_K : Real.sqrt K ≤ K := by
@@ -592,7 +589,7 @@ def tensorHeatSemigroupHs {g : SmoothRiemannianMetric I M} {r s : ℕ}
               Real.sqrt_le_sqrt h_K_le_sq
           _ = K := Real.sqrt_sq hK_nn
       calc
-        ‖TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ≤ Real.sqrt K * ‖T‖ :=
+        ‖Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T‖ ≤ Real.sqrt K * ‖T‖ :=
           h_norm_le_sqrt
         _ ≤ K * ‖T‖ := mul_le_mul_of_nonneg_right h_sqrtK_le_K h2)
 
@@ -600,15 +597,15 @@ omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma tensorHeatSemigroupHs_apply {g : SmoothRiemannianMetric I M}
     {r s : ℕ} {t : ℝ}
     (ht : 0 < t) {a b : ℝ}
-    (T : TensorHs (I := I) (M := M) g r s a) :
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) :
     tensorHeatSemigroupHs (I := I) (M := M) (g := g) (r := r) (s := s) ht (a := a) (b := b) T =
-      TensorHs.heatHsFun (I := I) (M := M) b ht T := rfl
+      Spectral.Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) b ht T := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem tensorHeatSemigroupHs_coeff {g : SmoothRiemannianMetric I M}
     {r s : ℕ} {t : ℝ}
     (ht : 0 < t) {a b : ℝ}
-    (T : TensorHs (I := I) (M := M) g r s a)
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (tensorHeatSemigroupHs (I := I) (M := M) (g := g) (r := r) (s := s) ht (a := a) (b := b)
         T).coeff i =
@@ -631,7 +628,7 @@ theorem tensorHeatSemigroupHs_opNorm_le {g : SmoothRiemannianMetric I M}
     positivity
   refine ContinuousLinearMap.opNorm_le_bound _ h_bound_nn (fun T => ?_)
   rw [tensorHeatSemigroupHs_apply]
-  exact TensorHs.norm_heatHsFun_le_smoothing (I := I) (M := M) hab ht ht1 T
+  exact Spectral.Tensor.SobolevScale.TensorHs.norm_heatHsFun_le_smoothing (I := I) (M := M) hab ht ht1 T
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHeatSemigroupHs_opNorm_le_one {g : SmoothRiemannianMetric I M}
@@ -641,19 +638,19 @@ theorem tensorHeatSemigroupHs_opNorm_le_one {g : SmoothRiemannianMetric I M}
       1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun T => ?_)
   rw [tensorHeatSemigroupHs_apply, one_mul]
-  exact TensorHs.norm_heatHsFun_le_self (I := I) (M := M) ht T
+  exact Spectral.Tensor.SobolevScale.TensorHs.norm_heatHsFun_le_self (I := I) (M := M) ht T
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHeatSemigroupHs_add {g : SmoothRiemannianMetric I M}
     {r s : ℕ}
     {t u : ℝ} (ht : 0 < t) (hu : 0 < u) {a b c : ℝ}
-    (T : TensorHs (I := I) (M := M) g r s a) :
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) :
     tensorHeatSemigroupHs (I := I) (M := M) (g := g) (r := r) (s := s) (show (0:ℝ) < t + u by
         linarith) (a := a) (b := b) T =
       tensorHeatSemigroupHs (I := I) (M := M) (g := g) (r := r) (s := s) ht (a := c) (b := b)
         (tensorHeatSemigroupHs (I := I) (M := M) (g := g) (r := r) (s := s) hu (a := a) (b := c)
           T) := by
-  refine TensorHs.ext ?_
+  refine Spectral.Tensor.SobolevScale.TensorHs.ext ?_
   funext i
   rw [tensorHeatSemigroupHs_coeff, tensorHeatSemigroupHs_coeff,
     tensorHeatSemigroupHs_coeff]

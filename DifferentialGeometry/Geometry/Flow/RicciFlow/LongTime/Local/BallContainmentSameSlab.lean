@@ -12,27 +12,29 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M] [SigmaCompactSpace M]
 
-end DifferentialGeometry
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem normSq_endpoint_of_stage_eq_P6L2 {H : ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
-    (A : BackwardPointTrace H first last hle x) {m : Fin (H.eventCount + 1)} (hm : m = last)
+    (A : Surgery.Topology.BackwardPointTrace H first last hle x) {m : Fin (H.eventCount + 1)} (hm : m = last)
     (h1 : first ≤ m) (h2 : m ≤ last) (v C : ℝ)
     (h : normSq0S (H.stageMetric m v) (A.point m h1 h2) 4
       (metricRm04At (H.stageMetric m v) (A.point m h1 h2)) ≤ C) :
@@ -41,10 +43,10 @@ private theorem normSq_endpoint_of_stage_eq_P6L2 {H : ObservedHistory.{u}}
   rwa [A.endpoint_eq] at h
 
 private theorem scalar_le_of_normSq_le_P6L2 {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (x : M) {C : ℝ}
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (x : M) {C : ℝ}
     (h : normSq0S g x 4 (metricRm04At g x) ≤ C ^ 2) : metricScalarAt g x ≤ 9 * |C| := by
-  have hfin : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
+  have hfin : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) = 3 := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
     simp
   have h1 := scalar_abs_le_rm g x
@@ -93,7 +95,7 @@ theorem scalar_le_on_ball_of_isTracedRegion_sameSlab (H : ObservedHistory.{u})
     rw [sq, ← Real.exp_add]
     ring_nf
   have hQ : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y ρ,
-      ∀ ξ : TangentSpace ThreeModel q,
+      ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q,
         (H.stageMetric (H.activeStage s) s).inner q ξ ξ ≤
           Real.exp (9 * K * θ) ^ 2 * (H.stageMetric (H.activeStage s) τ).inner q ξ ξ := by
     intro q hq ξ
@@ -131,6 +133,6 @@ theorem scalar_le_on_ball_of_isTracedRegion_sameSlab (H : ObservedHistory.{u})
     (hbound z hzΩ τ ⟨le_rfl, hτ3.le⟩)
   rwa [abs_of_nonneg hK] at h
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

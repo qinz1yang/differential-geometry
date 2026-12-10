@@ -11,15 +11,13 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemann
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 
 namespace DifferentialGeometry.Geometry.Connection
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -99,10 +97,10 @@ theorem difference_symm_of_torsion_eq
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem torsion_free_family_apply
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
     (htf : IsTorsionFreeFamilyOn (I := I) G)
-    (t : RealTimeInterval.FlowTime D)
+    (t : Analysis.TimeInterval.RealTimeInterval.FlowTime D)
     {x : M} {X Y : (p : M) -> TangentSpace I p}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
     G.connectionAt t Y x (X x) - G.connectionAt t X x (Y x) =
@@ -166,12 +164,12 @@ theorem coordinate_torsion_coeff_eq_christoffel_skew
         (cov.torsion x0
           (coordinateFrameAt (I := I) x0 i x0)
           (coordinateFrameAt (I := I) x0 j x0)) =
-      christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x0)
+      Connection.christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x0)
           (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 i j k -
-        christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x0)
+        Connection.christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x0)
           (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 j i k := by
   let hframe := coordinateFrameAt_isLocalFrame_one (I := I) x0
-  have h := DifferentialGeometry.Tensor.Coordinates.torsion_coeff_eq_christoffel_skew
+  have h := DifferentialGeometry.Geometry.Coordinates.Connection.torsion_coeff_eq_christoffel_skew
     (I := I) cov (coordinateFrameAt (I := I) x0) hframe i j k
     (coordinateFrameAt_mdifferentiableAt (I := I) x0 i)
     (coordinateFrameAt_mdifferentiableAt (I := I) x0 j)
@@ -183,9 +181,9 @@ theorem coordinate_christoffel_symm_of_torsionFree
     {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
     (htf : IsTorsionFree (I := I) cov)
     (x0 : M) (i j k : CoordinateIdx (𝕜 := Real) E) :
-    christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x0)
+    Connection.christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x0)
         (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 i j k =
-      christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x0)
+      Connection.christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x0)
         (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 j i k := by
   have hzero :
       (coordinateFrameAt_isLocalFrame_one (I := I) x0).coeff k x0
@@ -209,7 +207,7 @@ theorem leviCivitaConnection_coordinateFrame_apply_symm
         (leviCivitaConnection (I := I) g
         (coordinateFrameAt (I := I) x0 i) x0)
         (coordinateFrameAt (I := I) x0 j x0) := by
-  apply metricFlatLinear_injective (I := I) g x0
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x0
   ext v
   have hleft := leviCivitaConnection_inner_eq_koszulScalar_tangent
     (I := I) g (coordinateFrameAt (I := I) x0 i)
@@ -222,20 +220,20 @@ theorem leviCivitaConnection_coordinateFrame_apply_symm
     (coordinateFrameAt_mdifferentiableAt (I := I) x0 j)
     (coordinateFrameAt_mdifferentiableAt (I := I) x0 i) v
   have hK := koszulScalar_coordinateFrame_symm (I := I) g x0 i j
-    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x0 ((trivializationAt E (TangentSpace I) x0).continuousLinearMapAt Real x0 v))
-  simpa [metricFlatLinear_apply] using hleft.trans (hK.trans hright.symm)
+    (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x0 ((trivializationAt E (TangentSpace I) x0).continuousLinearMapAt Real x0 v))
+  simpa [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply] using hleft.trans (hK.trans hright.symm)
 
 omit [SigmaCompactSpace M] [T2Space M] in
 omit completeSpaceE in
 theorem leviCivitaConnection_coordinate_christoffel_symm
     (g : SmoothRiemannianMetric I M) (x0 : M) (i j k : CoordinateIdx (𝕜 := Real) E) :
-    christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
+    Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x0)
         (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 i j k =
-      christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
+      Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x0)
         (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 j i k := by
-  unfold christoffelSymbolInFrame
+  unfold Connection.christoffelSymbolInFrame
   rw [leviCivitaConnection_coordinateFrame_apply_symm (I := I) g x0 i j]
 
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -246,7 +244,7 @@ theorem leviCivitaConnection_coordinate_christoffel_formula
     (hinv : MetricInverseInBasis (I := I) g x0
       (coordinateFrameAtToBasis (I := I) x0) gInv)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
-    christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
+    Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x0)
         (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 i j k =
       (1 / 2 : Real) *
@@ -268,9 +266,9 @@ theorem leviCivitaConnection_coordinate_christoffel_formula
   let A : TangentSpace I x0 :=
     (leviCivitaConnection (I := I) g (frame j) x0) (frame i x0)
   have hcoeff :
-      christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
+      Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
           frame hframe x0 i j k = basis.coord k A := by
-    unfold christoffelSymbolInFrame A
+    unfold Connection.christoffelSymbolInFrame A
     rw [coordinateFrameAt_coeff_eq_toBasis_coord (I := I) x0]
   have hcoord :
       basis.coord k A =

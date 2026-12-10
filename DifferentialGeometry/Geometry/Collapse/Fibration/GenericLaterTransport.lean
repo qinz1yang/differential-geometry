@@ -222,7 +222,7 @@ end Assembly
 
 section GenericMarkedPatchChartApplications
 
-open Set Metric
+open Set _root_.Metric
 open scoped ContDiff
 
 open DifferentialGeometry.Analysis
@@ -375,10 +375,10 @@ end GenericMarkedPatchChartApplications
 
 section GenericLaterTransportApplications
 
-open Set Metric
+open Set _root_.Metric
 open scoped ContDiff
 
-open DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus.Cutoff
 
 theorem adjustmentMap_cfsUniformAxisCutoff_starProjection_injOn_contDiffAt {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] {M ι : Type*}
@@ -400,7 +400,7 @@ theorem adjustmentMap_cfsUniformAxisCutoff_starProjection_injOn_contDiffAt {H E 
         (Q₂.starProjection y) := by
   have hψ : ∀ z, cfsUniformAxisCutoff χ ℓs Rs us vs (Q₂.starProjection z) =
       cfsUniformAxisCutoff χ ℓs Rs us vs z := fun z =>
-    congrFun (DifferentialGeometry.MetricGeometry.cfsUniformAxisCutoff_comp_of_factor χ ℓs Rs us vs
+    congrFun (DifferentialGeometry.Geometry.Metric.cfsUniformAxisCutoff_comp_of_factor χ ℓs Rs us vs
       Q₂.starProjection hus hvs) z
   obtain ⟨h1, h2, -, -, -⟩ := stage_two Q₂ Q₃ h32 hP₃ hψ g₂ univ Z u v R ℓ hu hv hinj
   exact ⟨h1, h2, fun y hy => contDiffAt_adjustmentMap_starProjection Q₂ Q₃ h32 P₃ hψ hy⟩

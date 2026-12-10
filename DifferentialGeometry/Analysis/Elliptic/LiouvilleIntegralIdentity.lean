@@ -6,12 +6,12 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Rellic
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic
 
 open Bundle MeasureTheory
 open Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
@@ -28,12 +28,12 @@ theorem integral_conformal_vector_field_mul_exp_eq_zero_of_liouville
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : Geometry.IsConformalVectorField g X) {k : Real}
     (hK : ∀ x, ΔG g u x + K x * Real.exp (2 * u x) = k)
-    (hdiv : ∀ x, ΔG g ⟨divergenceG g X, divergence_g_contMDiff g X⟩ x =
-      -(2 * k) * divergenceG g X x) :
+    (hdiv : ∀ x, ΔG g ⟨Integration.DivergenceTheorem.Local.Formula.divergenceG g X, Integration.DivergenceTheorem.Local.divergence_g_contMDiff g X⟩ x =
+      -(2 * k) * Integration.DivergenceTheorem.Local.Formula.divergenceG g X x) :
     (∫ x, tangentSectionAction X K x * Real.exp (2 * u x)
       ∂riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let d : C^∞⟮I, M; Real⟯ := ⟨divergenceG g X, divergence_g_contMDiff g X⟩
+  let d : C^∞⟮I, M; Real⟯ := ⟨Integration.DivergenceTheorem.Local.Formula.divergenceG g X, Integration.DivergenceTheorem.Local.divergence_g_contMDiff g X⟩
   let a := tangentSectionAction X u
   let L := ΔG g u
   let e : M → Real := fun x => Real.exp (2 * u x)
@@ -44,7 +44,7 @@ theorem integral_conformal_vector_field_mul_exp_eq_zero_of_liouville
   have hL : Continuous L := (Δ_g_contMDiff g u).continuous
   have hj : Continuous j := (tangentSectionAction_contMDiff X K.contMDiff).continuous.mul he.continuous
   have hi {f : M → Real} (hf : Continuous f) : Integrable f μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
+    Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g hf
       (HasCompactSupport.of_compactSpace f)
   have heX (x : M) : tangentSectionAction X e x = 2 * e x * a x := by
     have hu := (u.contMDiff.mdifferentiableAt (by simp) :
@@ -63,7 +63,7 @@ theorem integral_conformal_vector_field_mul_exp_eq_zero_of_liouville
       b + c * (2 * q * r) = b + 2 * (c * q) * r := by ring
   have hleft_sub (b c q r : Real) :
       b + 2 * (c - q) * r = b + 2 * c * r - 2 * (q * r) := by ring
-  have hprod := integral_tangentSectionAction_mul_add_eq_neg g K.contMDiff he X
+  have hprod := Integration.DivergenceTheorem.Global.integral_tangentSectionAction_mul_add_eq_neg g K.contMDiff he X
     (HasCompactSupport.of_compactSpace X)
   have hleft : (∫ x, tangentSectionAction X K x * e x +
         K x * tangentSectionAction X e x ∂μ) =
@@ -88,7 +88,7 @@ theorem integral_conformal_vector_field_mul_exp_eq_zero_of_liouville
             (∫ x, (j x + 2 * k * a x) ∂μ) - ∫ x, 2 * (L x * a x) ∂μ := by
           simpa only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply] using h₁
         rw [h₁', h₂, integral_const_mul, integral_const_mul]
-  have hright : (∫ x, K x * e x * divergenceG g X x ∂μ) =
+  have hright : (∫ x, K x * e x * Integration.DivergenceTheorem.Local.Formula.divergenceG g X x ∂μ) =
       k * (∫ x, d x ∂μ) - ∫ x, L x * d x ∂μ := by
     calc
       _ = ∫ x, k * d x - L x * d x ∂μ := by
@@ -104,16 +104,16 @@ theorem integral_conformal_vector_field_mul_exp_eq_zero_of_liouville
           simpa only [Pi.sub_apply, Pi.mul_apply] using h₁
         rw [h₁', integral_const_mul]
   change (∫ x, tangentSectionAction X K x * e x +
-    K x * tangentSectionAction X e x ∂μ) = -∫ x, K x * e x * divergenceG g X x ∂μ at hprod
+    K x * tangentSectionAction X e x ∂μ) = -∫ x, K x * e x * Integration.DivergenceTheorem.Local.Formula.divergenceG g X x ∂μ at hprod
   rw [hleft, hright] at hprod
   have hd : (∫ x, d x ∂μ) = 0 :=
-    integral_divergence_eq_zero_of_hasCompactSupport g X (HasCompactSupport.of_compactSpace X)
+    Integration.DivergenceTheorem.Global.integral_divergence_eq_zero_of_hasCompactSupport g X (HasCompactSupport.of_compactSpace X)
   have hLa : (∫ x, L x * a x ∂μ) = 0 :=
-    integral_laplacian_mul_tangentSectionAction_eq_zero_of_conformal_of_finrank_eq_two hn g u X hX
+    Integration.DivergenceTheorem.integral_laplacian_mul_tangentSectionAction_eq_zero_of_conformal_of_finrank_eq_two hn g u X hX
   have haint : (∫ x, a x ∂μ) = -∫ x, u x * d x ∂μ :=
-    integral_tangentSectionAction_eq_neg_integral_smul_divergence g u.contMDiff X
+    Integration.DivergenceTheorem.Global.integral_tangentSectionAction_eq_neg_integral_smul_divergence g u.contMDiff X
       (HasCompactSupport.of_compactSpace X)
-  have hgreen := green_second_integral_smul_laplacian_sub_eq_zero g u.contMDiff d.contMDiff
+  have hgreen := Integration.DivergenceTheorem.Green.green_second_integral_smul_laplacian_sub_eq_zero g u.contMDiff d.contMDiff
   change (∫ x, u x * ΔG g d x - d x * L x ∂μ) = 0 at hgreen
   have hgreen_eq : (∫ x, u x * ΔG g d x - d x * L x ∂μ) =
       -(2 * k) * (∫ x, u x * d x ∂μ) - ∫ x, L x * d x ∂μ := by
@@ -140,4 +140,4 @@ theorem integral_conformal_vector_field_mul_exp_eq_zero_of_liouville
   change (∫ x, j x ∂μ) = 0
   linarith only [hprod, hgreen]
 
-end DifferentialGeometry.Analysis.Laplacian
+end DifferentialGeometry.Analysis.Elliptic

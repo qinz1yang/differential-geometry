@@ -6,17 +6,17 @@ public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 
 open scoped Manifold
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
-namespace HasSmoothBoundary
+namespace DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary
+
+
+
+
 
 instance instNonemptyBoundaryHThree : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
   show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 
-end HasSmoothBoundary
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary

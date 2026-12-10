@@ -17,7 +17,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
@@ -33,13 +33,13 @@ open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
+  [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {x : M}
 
 private theorem margin_numerics_CXCC {a b r m0 : ℝ} (ha : 0 < a) (hb : 0 < b) (har : a ≤ r)
     (hmr : m0 * r ≤ b / 10) (hm0 : 0 < m0) (hm1 : m0 ≤ 1 / 10) :
@@ -66,10 +66,10 @@ private theorem margin_numerics_CXCC {a b r m0 : ℝ} (ha : 0 < a) (hb : 0 < b) 
     linarith
 
 omit [SigmaCompactSpace M] in
-theorem SpatialLocalCap.depth_add_of_level {eps eta D : ℝ} {U : Set M} {v : M}
-    (L : SpatialLocalCap g eps x U) (nk : SpatialNeck g eta v)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.depth_add_of_level {eps eta D : ℝ} {U : Set M} {v : M}
+    (L : Perelman.CanonicalNeighborhood.SpatialLocalCap g eps x U) (nk : SpatialNeck g eta v)
     (hnk : ∀ z, L.tubeMap z = nk.map z) (heta : 13000 * eta < 1 / 11) (hD : 0 < D)
-    (deep : ∀ y ∈ L.tube, D ≤ metricDistance g x y) (θ : Sphere 2) {t : ℝ}
+    (deep : ∀ y ∈ L.tube, D ≤ metricDistance g x y) (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {t : ℝ}
     (ht : t ∈ Icc (1 : ℝ) 2) :
     D + (4 / 5) / Real.sqrt (metricScalarAt g v) ≤ metricDistance g x (nk.map (θ, t)) := by
   have hηpos := nk.eps_pos
@@ -118,11 +118,11 @@ theorem SpatialLocalCap.depth_add_of_level {eps eta D : ℝ} {U : Set M} {v : M}
   rw [← ENNReal.ofReal_add hD.le hγ0] at hsplit
   exact (ENNReal.ofReal_le_iff_le_toReal hfin).mp hsplit
 
-theorem SpatialLocalCap.ball_subset_of_level_two {eps eta r : ℝ} {U U' : Set M} {v : M}
-    (L : SpatialLocalCap g eps x U) (nk : SpatialNeck g eta v)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalCap.ball_subset_of_level_two {eps eta r : ℝ} {U U' : Set M} {v : M}
+    (L : Perelman.CanonicalNeighborhood.SpatialLocalCap g eps x U) (nk : SpatialNeck g eta v)
     (hnk : ∀ z, L.tubeMap z = nk.map z) (heta : 13000 * eta < 1 / 11) (hUc : IsClosed U)
     (hr : 0 ≤ r) (hball : riemannianBallOf g x r ⊆ U) (hxint : x ∈ interior U')
-    (hfront : frontier U' = nk.map '' ((univ : Set (Sphere 2)) ×ˢ ({2} : Set ℝ))) :
+    (hfront : frontier U' = nk.map '' ((univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) ×ˢ ({2} : Set ℝ))) :
     riemannianBallOf g x (r + (4 / 5) / Real.sqrt (metricScalarAt g v)) ⊆ U' := by
   have hηpos := nk.eps_pos
   have hwin : (4 : ℝ) < eta⁻¹ := by
@@ -155,10 +155,10 @@ theorem SpatialLocalCap.ball_subset_of_level_two {eps eta r : ℝ} {U U' : Set M
   rwa [← ENNReal.ofReal_add hr hγ0] at hsplit
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem SpatialNeck.subset_ball_of_levels {eta r : ℝ} {U U' : Set M} {v : M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.subset_ball_of_levels {eta r : ℝ} {U U' : Set M} {v : M}
     (nk : SpatialNeck g eta v) (heta : 13000 * eta < 1 / 11) (hr : 0 ≤ r)
-    (hU : U ⊆ riemannianBallOf g x (2 * r)) (hlevel1 : ∀ θ : Sphere 2, nk.map (θ, 1) ∈ U)
-    (hU' : ∀ y ∈ U', y ∈ U ∨ ∃ θ : Sphere 2, ∃ t ∈ Icc (1 : ℝ) 2, y = nk.map (θ, t)) :
+    (hU : U ⊆ riemannianBallOf g x (2 * r)) (hlevel1 : ∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, nk.map (θ, 1) ∈ U)
+    (hU' : ∀ y ∈ U', y ∈ U ∨ ∃ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∃ t ∈ Icc (1 : ℝ) 2, y = nk.map (θ, t)) :
     U' ⊆ riemannianBallOf g x (2 * r + (101 / 100) / Real.sqrt (metricScalarAt g v)) := by
   have hηpos := nk.eps_pos
   have hwin : (4 : ℝ) < eta⁻¹ := by
@@ -201,7 +201,7 @@ theorem SpatialNeck.subset_ball_of_levels {eta r : ℝ} {U U' : Set M} {v : M}
           ENNReal.add_lt_add_right ENNReal.ofReal_ne_top hxz
 
 omit [SigmaCompactSpace M] in
-theorem SpatialNeck.extension_bounds {eta C2 : ℝ} {U U' : Set M} {v : M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.extension_bounds {eta C2 : ℝ} {U U' : Set M} {v : M}
     (nk : SpatialNeck g eta v) (heta : 13000 * eta < 1 / 11) (hC2 : 1 ≤ C2)
     (hQ : 0 < metricScalarAt g x)
     (hvb : C2⁻¹ * metricScalarAt g x ≤ metricScalarAt g v ∧
@@ -209,7 +209,7 @@ theorem SpatialNeck.extension_bounds {eta C2 : ℝ} {U U' : Set M} {v : M}
     (hs : ∀ y ∈ U, C2⁻¹ * metricScalarAt g x ≤ metricScalarAt g y ∧
       metricScalarAt g y ≤ C2 * metricScalarAt g x)
     (hrm : ∀ y ∈ U, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ C2 * metricScalarAt g x)
-    (hU' : ∀ y ∈ U', y ∈ U ∨ ∃ θ : Sphere 2, ∃ t ∈ Icc (1 : ℝ) 2, y = nk.map (θ, t)) :
+    (hU' : ∀ y ∈ U', y ∈ U ∨ ∃ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∃ t ∈ Icc (1 : ℝ) 2, y = nk.map (θ, t)) :
     (∀ y ∈ U', (1200 * C2)⁻¹ * metricScalarAt g x ≤ metricScalarAt g y ∧
       metricScalarAt g y ≤ 1200 * C2 * metricScalarAt g x) ∧
     ∀ y ∈ U', Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ 1200 * C2 * metricScalarAt g x := by
@@ -225,7 +225,7 @@ theorem SpatialNeck.extension_bounds {eta C2 : ℝ} {U U' : Set M} {v : M}
     rw [mul_inv]
     ring
   have e : 1200 * C2 * metricScalarAt g x = 1200 * (C2 * metricScalarAt g x) := by ring
-  have hw : ∀ (θ : Sphere 2) {t : ℝ}, t ∈ Icc (1 : ℝ) 2 →
+  have hw : ∀ (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {t : ℝ}, t ∈ Icc (1 : ℝ) 2 →
       ((θ, t) : Cylinder) ∈ univ ×ˢ Ioo (-eta⁻¹) eta⁻¹ := fun θ t ht =>
     ⟨mem_univ _, by linarith [ht.1], by linarith [ht.2]⟩
   refine ⟨fun y hy => ?_, fun y hy => ?_⟩
@@ -252,10 +252,10 @@ theorem SpatialNeck.extension_bounds {eta C2 : ℝ} {U U' : Set M} {v : M}
       linarith [hvb.2]
 
 theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η')
-    (hη' : η' < 1 / 11) (W : SpatialCanonicalWitness g η C1 C2 x)
-    (hW : W.capTubeHasNeckChart η) (hcap : ∃ c d, W.alternative = SpatialCanonicalAlternative.cap c d)
+    (hη' : η' < 1 / 11) (W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η C1 C2 x)
+    (hW : W.capTubeHasNeckChart η) (hcap : ∃ c d, W.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d)
     (hm : m ≤ 1 / (10 * C1 * Real.sqrt C2)) :
-    ∃ W' : SpatialCanonicalWitness g η' (C1 + Real.sqrt C2) (1200 * C2) x,
+    ∃ W' : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η' (C1 + Real.sqrt C2) (1200 * C2) x,
       W'.capTubeHasNeckChart η' ∧ W'.HasMargins m ∧ W.domain.carrier ⊆ W'.domain.carrier := by
   obtain ⟨L, deep, hA⟩ := hcap
   obtain ⟨v, nk, hnk⟩ := hW L deep hA
@@ -269,7 +269,7 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
   have hsQ : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr hQ
   have hsV : 0 < Real.sqrt (metricScalarAt g v) := Real.sqrt_pos.mpr hQv
   have hC2 : 1 ≤ C2 := W.one_le_comparison_constant
-  have hlev1 : ∀ θ : Sphere 2, nk.map (θ, 1) ∈ W.domain.carrier := fun θ =>
+  have hlev1 : ∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, nk.map (θ, 1) ∈ W.domain.carrier := fun θ =>
     L.tube_subset (L.neck_mem_tube nk hnk ⟨zero_le_one, le_rfl⟩)
   have hvU : v ∈ W.domain.carrier := by
     have h := L.tube_subset (L.neck_mem_tube nk hnk (θ := nk.center)
@@ -335,7 +335,7 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
     L'.core_inside (interior_subset L'.center_inside)
   have hinner : riemannianBallOf g x (r + 4 / 5 * b) ⊆ Ψ '' W.domain.carrier := by
     rw [hγ_eq]
-    refine Geometry.Neck.SpatialLocalCap.ball_subset_of_level_two L nk hnk heta W.domain.compact.isClosed
+    refine Perelman.CanonicalNeighborhood.SpatialLocalCap.ball_subset_of_level_two L nk hnk heta W.domain.compact.isClosed
       (by linarith only [ha, har]) ?_ hxint hfront'
     rw [hr_def]
     exact W.ball_inside
@@ -349,7 +349,7 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
     intro y hy
     rw [hL'tube] at hy
     obtain ⟨⟨θ, t⟩, ht, rfl⟩ := hy
-    have h := Geometry.Neck.SpatialLocalCap.depth_add_of_level L nk hnk heta (by positivity) deep θ ht.2
+    have h := Perelman.CanonicalNeighborhood.SpatialLocalCap.depth_add_of_level L nk hnk heta (by positivity) deep θ ht.2
     have h2 : (10000 + m0) / Real.sqrt (metricScalarAt g x) =
         10000 / Real.sqrt (metricScalarAt g x) + m0 * a := by
       rw [ha_def]
@@ -383,21 +383,21 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
     linarith only [hN2, this, e]
   have fvol : ENNReal.ofReal ((1200 * C2)⁻¹ /
       (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-        riemannianVolumeMeasure ThreeSpaceModel M g D'.carrier := by
+        riemannianVolumeMeasure CapCore.ThreeSpaceModel M g D'.carrier := by
     rw [hD'c]
     refine le_trans ?_ ((W.volume hvol).trans (MeasureTheory.measure_mono hUsub))
     apply ENNReal.ofReal_le_ofReal
     apply div_le_div_of_nonneg_right _ (by positivity)
     exact inv_anti₀ (by linarith only [hC2]) (by linarith only [hC2])
-  have fgrad : ∀ w : TangentSpace ThreeSpaceModel x,
-      |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x w)| ≤
+  have fgrad : ∀ w : TangentSpace CapCore.ThreeSpaceModel x,
+      |(show ℝ from mfderiv CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x w)| ≤
         1200 * C2 * metricScalarAt g x * Real.sqrt (metricScalarAt g x) *
           Real.sqrt (g.inner x w w) := fun w => (W.gradient w).trans (by
     apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
     apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
     apply mul_le_mul_of_nonneg_right _ hQ.le
     linarith only [hC2])
-  let W' : SpatialCanonicalWitness g η' (C1 + Real.sqrt C2) (1200 * C2) x :=
+  let W' : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g η' (C1 + Real.sqrt C2) (1200 * C2) x :=
     { Q_pos := hQ
       eps_pos := hη'pos
       eps_lt_one := by linarith only [hη']
@@ -410,10 +410,10 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
       inside_ball := finside
       scalar_bounds := hsc
       rm_bound := hrm
-      alternative := SpatialCanonicalAlternative.cap L' hdeep'
+      alternative := Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap L' hdeep'
       volume := fun _ => fvol
       gradient := fgrad }
-  have halt : W'.alternative = SpatialCanonicalAlternative.cap L' hdeep' := rfl
+  have halt : W'.alternative = Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap L' hdeep' := rfl
   have hM0 : W'.HasMargins m0 := by
     refine ⟨Or.inr ⟨L', hdeep', halt⟩, ?_, ?_, ?_, ?_⟩
     · change (1 + m0) / Real.sqrt (metricScalarAt g x) ≤ R
@@ -430,10 +430,10 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
       rw [halt] at heq
       cases heq
       exact hdepth
-  refine ⟨W', ?_, hasMargins_mono hM0 (by rw [hm0_def]; exact hm), hUsub⟩
+  refine ⟨W', ?_, LongTime.hasMargins_mono hM0 (by rw [hm0_def]; exact hm), hUsub⟩
   intro c d heq
   rw [halt] at heq
   cases heq
   exact ⟨v', nk', hnk'⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime

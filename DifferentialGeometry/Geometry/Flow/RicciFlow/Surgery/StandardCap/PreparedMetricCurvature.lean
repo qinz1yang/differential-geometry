@@ -36,15 +36,14 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 local instance instChartedSpaceFullMetricCurvature {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance FullMetricCurvature.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PreparedMetricCurvature.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
 section
@@ -103,7 +102,7 @@ theorem finiteFullPreparedMetric_witness_curvature (b : CurvGB) :
   exact ⟨he.1.symm, he.2.symm⟩
 
 theorem finiteFullPreparedMetric_witness_scalar {C : ℕ → ℝ}
-    (hw : ∀ b : CurvGB, StaticInsertionAdditionalProperties C (w b)) (b : CurvGB) :
+    (hw : ∀ b : CurvGB, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b)) (b : CurvGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -145,7 +144,7 @@ theorem finiteFullPreparedMetric_old_curvature [CompactSpace M] :
   let : CompactSpace CurvGQ := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
   let : SecondCountableTopology CurvGQ := ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) CurvGQ
   let : SigmaCompactSpace CurvGOld := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGOld).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (CurvGOld).isOpen)
   let old : SmoothRiemannianMetric (𝓡 3) CurvGOld :=
     finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet
   let gRet : SmoothRiemannianMetric (𝓡 3) CurvGRet :=
@@ -182,7 +181,7 @@ theorem finiteFullPreparedMetric_old_curvature [CompactSpace M] :
   exact ⟨hglobal.1.symm.trans horiginal.1, hglobal.2.symm.trans horiginal.2⟩
 
 theorem finiteFullPreparedMetric_hamiltonIvey [CompactSpace M] {C : ℕ → ℝ}
-    (hw : ∀ b : CurvGB, StaticInsertionAdditionalProperties C (w b))
+    (hw : ∀ b : CurvGB, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b))
     (a : ℝ) (ha : 0 < a)
     (hin : ∀ p : U, (metricScalarAt g p,
       2 * leastCurvatureOperatorEigenvalueAt g p (metricAlgebraicCurvatureTensorAt g p)) ∈ fixedHamiltonIveyRegion a) :
@@ -217,7 +216,7 @@ theorem finiteFullPreparedMetric_hamiltonIvey [CompactSpace M] {C : ℕ → ℝ}
     exact (hw b).hamiltonIvey a ha (fun x => hin ((d b).controlledMap x)) p
 
 theorem finiteFullPreparedMetric_scalar_floor [CompactSpace M] {C : ℕ → ℝ}
-    (hw : ∀ b : CurvGB, StaticInsertionAdditionalProperties C (w b))
+    (hw : ∀ b : CurvGB, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b))
     (L₀ : ℝ) (hL₀ : L₀ ≤ 0) (hin : ∀ p : U, L₀ ≤ metricScalarAt g p) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
@@ -331,4 +330,4 @@ theorem finiteFullPreparedMetric_cap_scalar_lower_bound_of_local
   rw [hscalar]
   exact (div_le_div_of_nonneg_right (hscale b') (by norm_num)).trans (hlower b' _ ⟨x, rfl⟩)
 end
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

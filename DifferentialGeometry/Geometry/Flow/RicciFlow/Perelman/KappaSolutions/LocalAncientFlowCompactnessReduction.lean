@@ -48,8 +48,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -58,23 +58,23 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance LocalCurvatureJetBounds.flowJetsTopology {D : RealTimeInterval}
+local instance flowJetsTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance flowJetsCharted {D : RealTimeInterval}
+private local instance flowJetsCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance flowJetsSmooth {D : RealTimeInterval}
+private local instance flowJetsSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance flowJetsC1 {D : RealTimeInterval}
+private local instance flowJetsC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance flowJetsC2 {D : RealTimeInterval}
+private local instance flowJetsC2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 2 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance LocalCurvatureJetBounds.flowJetsT2 {D : RealTimeInterval}
+local instance flowJetsT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance flowJetsSigma {D : RealTimeInterval}
+private local instance flowJetsSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance flowJetsTangentT2 {D : RealTimeInterval}
+private local instance flowJetsTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
 
@@ -108,7 +108,7 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound
         ∀ x : (X.term i).M,
           riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
-            curvDerivNorm (I := I) p ((X.term i).S.metric 0) x ≤ C := by
+            CurvatureOperator.Derivatives.curvDerivNorm (I := I) p ((X.term i).S.metric 0) x ≤ C := by
   intro A hA p
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   obtain ⟨c, hcpos, hc⟩ := hlower 1 one_pos
@@ -143,7 +143,7 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound
       exact ht.2
     have hcompleteMinus : RiemannianMetricComplete (I := I)
         ((X.term i).S.metric (-1)) :=
-      ⟨MetricComplete.complete (I := I) ((X.term i).atTime (I := I) (-1))
+      ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) ((X.term i).atTime (I := I) (-1))
         (hcomplete.complete_on i (-1) hmem)⟩
     have hball : IsCompact {y : (X.term i).M |
         riemannianEDistOf (I := I) ((X.term i).S.metric (-1)) x y ≤
@@ -153,7 +153,7 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound
     have hcurv : ∀ t ∈ Set.Icc (-1 : ℝ) 0, ∀ y : (X.term i).M,
         riemannianEDistOf (I := I) ((X.term i).S.metric (-1)) x y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
-          curvDerivNormSq (I := I) 0 ((X.term i).S.metric t) y ≤ K ^ 2 := by
+          CurvatureOperator.Derivatives.curvDerivNormSq (I := I) 0 ((X.term i).S.metric t) y ≤ K ^ 2 := by
       intro t ht y hy
       change (X.term i).rmNormSq (I := I) t y ≤ K ^ 2
       rw [hRK] at hy
@@ -197,7 +197,7 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound
     have hcenter : riemannianEDistOf (I := I) ((X.term i).S.metric (-1)) x x ≤
         ENNReal.ofReal (R / (2 * Real.sqrt K)) :=
       (riemannianEDistOf_self (I := I) ((X.term i).S.metric (-1)) x).le.trans bot_le
-    have hb := shi_local_curvDerivNorm_terminal_of_solution_jets (X.term i).S
+    have hb := Estimates.Shi.Derivatives.shi_local_curvDerivNorm_terminal_of_solution_jets (X.term i).S
       (X.term i).isSolution hdim (a := -1) (b := 0) (K := K) (R := R)
       (by norm_num) hKpos hRpos hcarrier hregular x hball hcurv p 0
       ⟨by norm_num, le_rfl⟩ x hcenter
@@ -244,7 +244,7 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound_atZe
         ∀ x : ((X.atZero (I := I)).obj i).M,
           riemannianEDistOf (I := I) ((X.atZero (I := I)).obj i).metric
               ((X.atZero (I := I)).obj i).basepoint x ≤ ENNReal.ofReal A →
-            curvDerivNorm (I := I) p ((X.atZero (I := I)).obj i).metric x ≤ C :=
+            CurvatureOperator.Derivatives.curvDerivNorm (I := I) p ((X.atZero (I := I)).obj i).metric x ≤ C :=
   exists_eventually_curvDerivNorm_le_of_local_curvature_bound X hD hcomplete hdim
     hlocal hlower
 
@@ -260,8 +260,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -281,7 +281,7 @@ structure AncientZeroBallJetBound (X : PointedFlowSeq.{u, uE, uH} (I := I)) : Pr
       ∀ x : (X.term i).M,
         riemannianEDistOf (I := I) ((X.term i).S.metric 0) (X.term i).basepoint x ≤
           ENNReal.ofReal A →
-        curvDerivNorm (I := I) p ((X.term i).S.metric 0) x ≤ C
+        CurvatureOperator.Derivatives.curvDerivNorm (I := I) p ((X.term i).S.metric 0) x ≤ C
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ancientZeroBallJetBound_of_local_curvature_bound
@@ -319,24 +319,24 @@ private theorem exists_metricCompactLimit_atZero_of_staircaseMetricCompactSeedFr
       ConnectedSpace (X.term i).M)
     (hinj : FlowScaleInjectivityBound (I := I) X)
     (hzero : AncientZeroBallJetBound (I := I) X)
-    (hseed : ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
-      StaircaseMetricCompactSeedFrontier (I := I) Y) :
-    ∃ P : MetricCompactLimit.{u, uE, uH} (I := I) (X.atZero (I := I)),
+    (hseed : ∀ Y : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I),
+      DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.StaircaseMetricCompactSeedFrontier (I := I) Y) :
+    ∃ P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricCompactLimit.{u, uE, uH} (I := I) (X.atZero (I := I)),
       (∀ k : ℕ, P.convergence.metrics.domain k =
-        CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
+        DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (∀ k : ℕ,
         let D := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := D.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := D.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := D.smooth
+        let _ : TopologicalSpace (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) P.maps k) := D.topology
+        let _ : ChartedSpace H (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) P.maps k) := D.charted
+        let _ : IsManifold I ∞ (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) P.maps k) := D.smooth
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) := by
   have h0 : (0 : ℝ) ∈ X.D.carrier := by
     simp only [hD, ancientTimeInterval_carrier, Set.mem_Iic, le_refl]
-  exact exists_local_pointed_metric_compactness_of_staircaseApproximateIsometryFrontier (I := I)
+  exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.exists_local_pointed_metric_compactness_of_staircaseApproximateIsometryFrontier (I := I)
     (X.atZero (I := I)) (hcomplete.at_time h0) (fun i => hconnected i) hinj hzero.bound
-    (staircaseApproximateIsometryFrontier_of_metricCompactSeedFrontier hseed)
+    (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.staircaseApproximateIsometryFrontier_of_metricCompactSeedFrontier hseed)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem eventually_le_edistOf_atZero_of_lower_bound
@@ -368,16 +368,16 @@ private theorem eventually_le_edistOf_atZero_of_lower_bound
 
 structure AncientFlowLimitExtension
     (X : PointedFlowSeq.{u, uE, uH} (I := I))
-    (P : MetricCompactLimit.{u, uE, uH} (I := I) (X.atZero (I := I)))
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricCompactLimit.{u, uE, uH} (I := I) (X.atZero (I := I)))
     (phi : ℕ → ℕ) (L : PointedFlowData.{u, uE, uH} (I := I) X.D)
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) : Prop where
   atTime_zero : L.atTime (I := I) 0 = P.limit
-  slice_complete : ∀ t ∈ X.D.carrier, MetricComplete (I := I) (L.atTime (I := I) t)
+  slice_complete : ∀ t ∈ X.D.carrier, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t)
   slice_convergence : ∀ t ∈ X.D.carrier, ∀ K : Set L.M,
     (let _ : TopologicalSpace L.M := L.topology
      IsCompact K) →
     ∀ p : ℕ, ∀ ε : ℝ, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
-      (CanonicalMetricCompactness.canonicalSourceData (I := I)
+      (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I)
         (Phi.atTime (L := L) t) k).derivNormSupOn (I := I) K p < ε
 
 theorem exists_local_ancient_flow_compactness_of_frontier
@@ -389,11 +389,11 @@ theorem exists_local_ancient_flow_compactness_of_frontier
       ConnectedSpace (X.term i).M)
     (hinj : FlowScaleInjectivityBound (I := I) X)
     (hzero : AncientZeroBallJetBound (I := I) X)
-    (hseed : ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
-      StaircaseMetricCompactSeedFrontier (I := I) Y)
-    (hext : ∀ P : MetricCompactLimit.{u, uE, uH} (I := I) (X.atZero (I := I)),
+    (hseed : ∀ Y : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I),
+      DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.StaircaseMetricCompactSeedFrontier (I := I) Y)
+    (hext : ∀ P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricCompactLimit.{u, uE, uH} (I := I) (X.atZero (I := I)),
       (∀ k : ℕ, P.convergence.metrics.domain k =
-        CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) →
+        DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) →
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) →
       ∃ (phi : ℕ → ℕ) (_ : StrictMono phi)
@@ -405,29 +405,29 @@ theorem exists_local_ancient_flow_compactness_of_frontier
       ∃ Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi,
         (let _ : TopologicalSpace L.M := L.topology
          ConnectedSpace L.M) ∧
-        (∀ t ∈ X.D.carrier, MetricComplete (I := I) (L.atTime (I := I) t)) ∧
+        (∀ t ∈ X.D.carrier, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t)) ∧
         ∀ t ∈ X.D.carrier,
-          ∃ C : MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
-            (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+          ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
+            (∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
               (I := I) (Phi.atTime (L := L) t) k) ∧
             (∀ k,
               let D := C.domain k
               let _ : TopologicalSpace
-                (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.topology
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.topology
               let _ : ChartedSpace H
-                (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.charted
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.charted
               let _ : IsManifold I ∞
-                (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.smooth
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.smooth
               D.referenceMetric = D.limitMetric) := by
   obtain ⟨P, hdom, _href, hconn⟩ :=
     exists_metricCompactLimit_atZero_of_staircaseMetricCompactSeedFrontier (I := I) X hD hcomplete
       hconnected hinj hzero hseed
   obtain ⟨phi, hphi, L, Phi, he⟩ := hext P hdom hconn
   refine ⟨L, phi, hphi, Phi, ?_, he.slice_complete, fun t ht => ?_⟩
-  · exact Eq.subst (motive := fun Q : PointedRiemannianManifold.{u, uE, uH} (I := I) =>
+  · exact Eq.subst (motive := fun Q : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I) =>
       let _ : TopologicalSpace Q.M := Q.topology
       ConnectedSpace Q.M) he.atTime_zero.symm hconn
-  · exact exists_metricConvergenceData_canonicalSourceData (I := I)
+  · exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.exists_metricConvergenceData_canonicalSourceData (I := I)
       (Phi.atTime (L := L) t) (he.slice_convergence t ht)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -439,27 +439,27 @@ theorem ancientFlowLimitExtension_slice_convergence_iff
       (let _ : TopologicalSpace L.M := L.topology
        IsCompact K) →
       ∀ p : ℕ, ∀ ε : ℝ, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
-        (CanonicalMetricCompactness.canonicalSourceData (I := I)
+        (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I)
           (Phi.atTime (L := L) t) k).derivNormSupOn (I := I) K p < ε) ↔
     (∀ t ∈ X.D.carrier,
-      ∃ C : MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
-        (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+      ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
+        (∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
           (I := I) (Phi.atTime (L := L) t) k) ∧
         (∀ k,
           let D := C.domain k
           let _ : TopologicalSpace
-            (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.topology
+            (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.topology
           let _ : ChartedSpace H
-            (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.charted
+            (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.charted
           let _ : IsManifold I ∞
-            (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.smooth
+            (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.smooth
           D.referenceMetric = D.limitMetric)) := by
   constructor
   · intro h t ht
-    exact (exists_metricConvergenceData_canonicalSourceData_iff (I := I)
+    exact (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.exists_metricConvergenceData_canonicalSourceData_iff (I := I)
       (Phi.atTime (L := L) t)).mpr (h t ht)
   · intro h t ht K hK p ε hε
-    exact (exists_metricConvergenceData_canonicalSourceData_iff (I := I)
+    exact (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.exists_metricConvergenceData_canonicalSourceData_iff (I := I)
       (Phi.atTime (L := L) t)).mp (h t ht) K hK p ε hε
 
 theorem exists_local_ancient_flow_compactness_of_local_curvature_bound_and_frontier
@@ -488,11 +488,11 @@ theorem exists_local_ancient_flow_compactness_of_local_curvature_bound_and_front
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
           c * ((X.term i).S.metric 0).inner x v v ≤
             ((X.term i).S.metric t).inner x v v)
-    (hseed : ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
-      StaircaseMetricCompactSeedFrontier (I := I) Y)
-    (hext : ∀ P : MetricCompactLimit.{u, uE, uH} (I := I) (X.atZero (I := I)),
+    (hseed : ∀ Y : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I),
+      DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.StaircaseMetricCompactSeedFrontier (I := I) Y)
+    (hext : ∀ P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricCompactLimit.{u, uE, uH} (I := I) (X.atZero (I := I)),
       (∀ k : ℕ, P.convergence.metrics.domain k =
-        CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) →
+        DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) →
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) →
       ∃ (phi : ℕ → ℕ) (_ : StrictMono phi)
@@ -504,19 +504,19 @@ theorem exists_local_ancient_flow_compactness_of_local_curvature_bound_and_front
       ∃ Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi,
         (let _ : TopologicalSpace L.M := L.topology
          ConnectedSpace L.M) ∧
-        (∀ t ∈ X.D.carrier, MetricComplete (I := I) (L.atTime (I := I) t)) ∧
+        (∀ t ∈ X.D.carrier, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t)) ∧
         ∀ t ∈ X.D.carrier,
-          ∃ C : MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
-            (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+          ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
+            (∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
               (I := I) (Phi.atTime (L := L) t) k) ∧
             (∀ k,
               let D := C.domain k
               let _ : TopologicalSpace
-                (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.topology
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.topology
               let _ : ChartedSpace H
-                (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.charted
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.charted
               let _ : IsManifold I ∞
-                (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.smooth
+                (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.smooth
               D.referenceMetric = D.limitMetric) :=
   exists_local_ancient_flow_compactness_of_frontier (I := I) X hD hcomplete hconnected hinj
     (ancientZeroBallJetBound_of_local_curvature_bound (I := I) X hD hcomplete hdim hlocal hlower)

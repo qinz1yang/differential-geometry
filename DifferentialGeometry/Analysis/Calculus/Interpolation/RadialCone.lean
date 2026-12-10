@@ -17,19 +17,19 @@ noncomputable section
 open Set Metric ContinuousLinearMap
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Calculus.Interpolation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 def radialCone (p : F) (b : Circle → F) (z : ℂ) : F :=
-  p + ‖z‖ • (b (radialDirection z) - p)
+  p + ‖z‖ • (b (DifferentialGeometry.Topology.radialDirection z) - p)
 
 @[simp] theorem radialCone_zero (p : F) (b : Circle → F) : radialCone p b 0 = p := by
   simp [radialCone]
 
 theorem radialCone_circle (p : F) (b : Circle → F) (z : Circle) :
     radialCone p b (z : ℂ) = b z := by
-  simp only [radialCone, Circle.norm_coe, one_smul, radialDirection_unit, add_sub_cancel]
+  simp only [radialCone, Circle.norm_coe, one_smul, DifferentialGeometry.Topology.radialDirection_unit, add_sub_cancel]
 
 theorem radialCone_lipschitz {p : F} {b : Circle → F} {K D : ℝ≥0}
     (hb : LipschitzWith K b) (hD : ∀ z, ‖b z - p‖ ≤ D) :
@@ -39,25 +39,25 @@ theorem radialCone_lipschitz {p : F} {b : Circle → F} {K D : ℝ≥0}
     by_cases hx : x = 0
     · subst x
       rw [radialCone_zero, radialCone, dist_self_add_right, norm_smul, norm_norm, dist_zero_left]
-      nlinarith [hD (radialDirection y), K.coe_nonneg, norm_nonneg y]
+      nlinarith [hD (DifferentialGeometry.Topology.radialDirection y), K.coe_nonneg, norm_nonneg y]
     have hx0 : 0 < ‖x‖ := norm_pos_iff.mpr hx
     have hy : y ≠ 0 := norm_pos_iff.mp (hx0.trans_le hxy)
-    have hdir : dist (radialDirection x) (radialDirection y) ≤ (2 / ‖x‖) * dist x y := by
-      change dist (radialDirection x : ℂ) (radialDirection y : ℂ) ≤ _
-      rw [radialDirection_coe hx, radialDirection_coe hy]
+    have hdir : dist (DifferentialGeometry.Topology.radialDirection x) (DifferentialGeometry.Topology.radialDirection y) ≤ (2 / ‖x‖) * dist x y := by
+      change dist (DifferentialGeometry.Topology.radialDirection x : ℂ) (DifferentialGeometry.Topology.radialDirection y : ℂ) ≤ _
+      rw [DifferentialGeometry.Topology.radialDirection_coe hx, DifferentialGeometry.Topology.radialDirection_coe hy]
       exact DifferentialGeometry.Analysis.normalize_dist_le hx0 le_rfl hxy
-    have hang := (hb.dist_le_mul (radialDirection x) (radialDirection y)).trans
+    have hang := (hb.dist_le_mul (DifferentialGeometry.Topology.radialDirection x) (DifferentialGeometry.Topology.radialDirection y)).trans
       (mul_le_mul_of_nonneg_left hdir K.coe_nonneg)
     have heq : radialCone p b x - radialCone p b y =
-        ‖x‖ • (b (radialDirection x) - b (radialDirection y)) +
-          (‖x‖ - ‖y‖) • (b (radialDirection y) - p) := by
+        ‖x‖ • (b (DifferentialGeometry.Topology.radialDirection x) - b (DifferentialGeometry.Topology.radialDirection y)) +
+          (‖x‖ - ‖y‖) • (b (DifferentialGeometry.Topology.radialDirection y) - p) := by
       simp only [radialCone, smul_sub, sub_smul]
       abel
     rw [dist_eq_norm, heq]
     calc
-      _ ≤ ‖‖x‖ • (b (radialDirection x) - b (radialDirection y))‖ +
-          ‖(‖x‖ - ‖y‖) • (b (radialDirection y) - p)‖ := norm_add_le _ _
-      _ ≤ ‖x‖ * dist (b (radialDirection x)) (b (radialDirection y)) +
+      _ ≤ ‖‖x‖ • (b (DifferentialGeometry.Topology.radialDirection x) - b (DifferentialGeometry.Topology.radialDirection y))‖ +
+          ‖(‖x‖ - ‖y‖) • (b (DifferentialGeometry.Topology.radialDirection y) - p)‖ := norm_add_le _ _
+      _ ≤ ‖x‖ * dist (b (DifferentialGeometry.Topology.radialDirection x)) (b (DifferentialGeometry.Topology.radialDirection y)) +
           |‖x‖ - ‖y‖| * D := by
         rw [norm_smul, norm_norm, norm_smul, Real.norm_eq_abs, ← dist_eq_norm]
         exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (hD _) (abs_nonneg _))
@@ -76,7 +76,7 @@ theorem radialCone_lipschitz {p : F} {b : Circle → F} {K D : ℝ≥0}
 
 def periodicCircleMap {a : ℝ → F} (ha : Function.Periodic a 1) (z : Circle) : F :=
   ha.lift ((AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm z +
-    ((1 / 2 : ℝ) : loopCircle))
+    ((1 / 2 : ℝ) : DifferentialGeometry.Topology.loopCircle))
 
 def periodicLoopCone (p : F) {a : ℝ → F} (ha : Function.Periodic a 1) : ℂ → F :=
   radialCone p (periodicCircleMap ha)
@@ -88,7 +88,7 @@ theorem periodicCircleMap_circleMap {a : ℝ → F} (ha : Function.Periodic a 1)
         apply mem_sphere_zero_iff_norm.mpr
         simp only [norm_circleMap_zero, abs_one]⟩ = a t := by
   let e := AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero
-  have he : e (((t - 1 / 2 : ℝ) : loopCircle)) =
+  have he : e (((t - 1 / 2 : ℝ) : DifferentialGeometry.Topology.loopCircle)) =
       ⟨circleMap 0 1 (2 * Real.pi * t - Real.pi), by
         apply mem_sphere_zero_iff_norm.mpr
         simp only [norm_circleMap_zero, abs_one]⟩ := by
@@ -98,7 +98,7 @@ theorem periodicCircleMap_circleMap {a : ℝ → F} (ha : Function.Periodic a 1)
     congr 1
     push_cast
     ring
-  change ha.lift (e.symm _ + ((1 / 2 : ℝ) : loopCircle)) = a t
+  change ha.lift (e.symm _ + ((1 / 2 : ℝ) : DifferentialGeometry.Topology.loopCircle)) = a t
   rw [← he, e.symm_apply_apply, ← AddCircle.coe_add]
   simp
 
@@ -106,15 +106,15 @@ omit [NormedSpace ℝ F] in
 theorem periodicCircleMap_lipschitz {a : ℝ → F} {K : ℝ≥0}
     (ha : Function.Periodic a 1) (hLip : LipschitzWith K a) :
     LipschitzWith K (periodicCircleMap ha) := by
-  have hlift : LipschitzWith K (ha.lift : loopCircle → F) := by
-    apply loop_lipschitz_of_lift
+  have hlift : LipschitzWith K (ha.lift : DifferentialGeometry.Topology.loopCircle → F) := by
+    apply DifferentialGeometry.Topology.loop_lipschitz_of_lift
     simpa only [Function.Periodic.lift_coe] using hLip
-  have hshift : LipschitzWith 1 (fun x : loopCircle => x + ((1 / 2 : ℝ) : loopCircle)) :=
-    (isometry_add_right ((1 / 2 : ℝ) : loopCircle)).lipschitzWith
+  have hshift : LipschitzWith 1 (fun x : DifferentialGeometry.Topology.loopCircle => x + ((1 / 2 : ℝ) : DifferentialGeometry.Topology.loopCircle)) :=
+    (isometry_add_right ((1 / 2 : ℝ) : DifferentialGeometry.Topology.loopCircle)).lipschitzWith
   change LipschitzWith K (ha.lift ∘
-    (fun x : loopCircle => x + ((1 / 2 : ℝ) : loopCircle)) ∘
+    (fun x : DifferentialGeometry.Topology.loopCircle => x + ((1 / 2 : ℝ) : DifferentialGeometry.Topology.loopCircle)) ∘
       (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm)
-  simpa only [mul_one] using hlift.comp (hshift.comp circle_parameter_lipschitz)
+  simpa only [mul_one] using hlift.comp (hshift.comp DifferentialGeometry.Topology.circle_parameter_lipschitz)
 
 theorem periodicLoopCone_boundary (p : F) {a : ℝ → F} (ha : Function.Periodic a 1) (t : ℝ) :
     periodicLoopCone p ha (circleMap 0 1 (2 * Real.pi * t - Real.pi)) = a t := by
@@ -150,7 +150,7 @@ theorem periodicLoopCone_normalized_polar
       Complex.ofReal_cos, Complex.ofReal_sin, Complex.real_smul]
   rw [hpolar]
   simp only [periodicLoopCone, radialCone, norm_smul, Real.norm_eq_abs, abs_of_pos hq,
-    Circle.norm_coe, mul_one, radialDirection_pos_smul hq]
+    Circle.norm_coe, mul_one, DifferentialGeometry.Topology.radialDirection_pos_smul hq]
   rw [periodicCircleMap_circleMap]
 
 private theorem fderiv_cone_profile (p : F) {a : ℝ → F} {q : ℝ × ℝ}
@@ -176,6 +176,6 @@ theorem fderiv_periodicLoopCone_normalized_polar
   rw [heq.fderiv_eq, fderiv_cone_profile p had]
   simp
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Calculus.Interpolation
 
 end

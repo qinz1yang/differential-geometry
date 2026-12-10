@@ -20,11 +20,10 @@ noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Metric.BarrierProfile
+namespace DifferentialGeometry.Geometry.Metric.Conformal
 
 def logWeight (a r : ℝ) : ℝ := -Real.log (smoothCutoff a r)
 
@@ -165,7 +164,7 @@ private theorem conformal_hessian_diagonal
   change hessFun (conformalMetricOfContDiff g F hF) f x v v -
       hessFun g f x v v =
     -mvfderiv I f x
-      (RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g x v v) at hh
+      (Connection.ConnectionDifference.connectionDifference (conformalMetricOfContDiff g F hF) g x v v) at hh
   rw [connectionDifference_conformalMetricOfContDiff] at hh
   simp only [map_sub, map_add, map_smul, smul_eq_mul] at hh
   linarith
@@ -238,4 +237,4 @@ theorem profile_preserved_germs
   rw [profileMetric_inner, cutoff_eq_one ha hy.le, inv_one, one_pow, one_mul]
 
 end Geometry
-end DifferentialGeometry.Geometry.Metric.BarrierProfile
+end DifferentialGeometry.Geometry.Metric.Conformal

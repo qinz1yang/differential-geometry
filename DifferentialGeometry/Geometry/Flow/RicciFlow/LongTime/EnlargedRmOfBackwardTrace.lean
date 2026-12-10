@@ -11,8 +11,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.LongTime
 
@@ -21,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem enlarged_rm_bound_of_analytic_surgery_profile
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (A : ℝ) (hA : 0 < A) {w : ℝ} (hw : 0 < w) :
     ∃ τ₀ c T ρ B : ℝ, 0 < τ₀ ∧ τ₀ ≤ 1 ∧ 0 < c ∧ c ≤ τ₀ ∧ 0 < T ∧ 0 < ρ ∧ 0 < B ∧
       ∀ (s : RegularSlice F.observation) (top : Icc (0 : ℝ) (sliceTowerHistory s).horizon),
@@ -51,7 +50,7 @@ theorem enlarged_rm_bound_of_analytic_surgery_profile
             SectionalBoundedBelowAt ((sliceTowerHistory s).stageMetric
               ((sliceTowerHistory s).activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
         ENNReal.ofReal (w * r0 ^ 3) ≤
-          ballVolume ((sliceTowerHistory s).stageMetric
+          DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
             ((sliceTowerHistory s).activeStage top) top) x0 r0 →
         ∀ (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hav : a ≤ v) (hvt : v ≤ top),
           (top : ℝ) - c * r0 ^ 2 ≤ v → T ≤ v → r0 ≤ ρ * Real.sqrt v →
@@ -83,7 +82,7 @@ theorem enlarged_rm_bound_of_analytic_surgery_profile
         ((sliceTowerHistory s).activeStage_mono hvt)) (α / A * (A * r0)) := by
     rwa [he]
   have hvolume' : ENNReal.ofReal (c₁ * (α / A * (A * r0)) ^ 3) ≤
-      ballVolume ((sliceTowerHistory s).stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
           ((sliceTowerHistory s).activeStage v) v)
         (X.point ((sliceTowerHistory s).activeStage v)
           ((sliceTowerHistory s).activeStage_mono hav)

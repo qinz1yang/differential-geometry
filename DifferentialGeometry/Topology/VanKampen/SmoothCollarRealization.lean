@@ -31,14 +31,14 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
     {e : S → M} (h : SmoothTwoSidedCollar I J e)
 
-noncomputable def toTwoSidedCollar : ThreeManifold.TwoSidedCollar e :=
-  ThreeManifold.TwoSidedCollar.ofOpenInterval h.radius_pos h.toFun
+noncomputable def toTwoSidedCollar : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar e :=
+  VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.ofOpenInterval h.radius_pos h.toFun
     h.isOpenEmbedding_toFun h.toFun_zero
 
 @[simp]
 theorem toTwoSidedCollar_toFun (p : S × ℝ) :
     h.toTwoSidedCollar.toFun p =
-      h.toFun (p.1, ThreeManifold.TwoSidedCollar.realHomeomorphIoo
+      h.toFun (p.1, VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo
         h.radius h.radius_pos p.2) :=
   rfl
 

@@ -48,13 +48,13 @@ def conformalEuclideanCorrection (f : V → ℝ) (z v w : V) : V :=
 
 private theorem conformal_koszulVec {f : V → ℝ} {z : V}
     (hf : DifferentiableAt ℝ f z) (v w : V) :
-    MetricKoszul.koszulVec (conformal_bilinear_coercive f z)
+    Geodesic.Equation.koszulVec (conformal_bilinear_coercive f z)
       (fderiv ℝ (fun y => Real.exp (2 * f y) • (innerSL ℝ (E := V))) z) v w =
       conformalEuclideanCorrection f z v w := by
   apply (conformal_bilinear_coercive f z).bilin_injective
-  rw [MetricKoszul.koszulVec, IsCoercive.apply_sharp]
+  rw [Geodesic.Equation.koszulVec, IsCoercive.apply_sharp]
   ext u
-  rw [MetricKoszul.koszul_cov_apply, (conformal_bilinear_hasFDerivAt hf).fderiv]
+  rw [Geodesic.Equation.koszul_cov_apply, (conformal_bilinear_hasFDerivAt hf).fderiv]
   simp only [ContinuousLinearMap.smulRight_apply, smul_apply, smul_eq_mul]
   change (1 / 2 : ℝ) *
       (Real.exp (2 * f z) * (2 * fderiv ℝ f z v) * inner ℝ w u +

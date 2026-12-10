@@ -18,7 +18,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set TopologicalSpace
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Topology.Manifold
 open scoped ContDiff ENNReal Manifold Topology
 
@@ -106,17 +106,17 @@ theorem exists_uniform_ball_chain_of_radial_geodesics
 section CompactBallChain
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Geodesic
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace in
 theorem exists_uniform_compact_ball_chain {S δ : ℝ} (hS : 0 ≤ S) (hδ : 0 < δ) :
-    ∃ N : ℕ, 0 < N ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    ∃ N : ℕ, 0 < N ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
       [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
       (g : SmoothRiemannianMetric ThreeModel M) (p x : M),
       x ∈ riemannianClosedBallOf g p S → ∃ points : ℕ → M,
@@ -135,7 +135,7 @@ theorem exists_uniform_compact_ball_chain {S δ : ℝ} (hS : 0 ≤ S) (hδ : 0 <
   intro M _ _ _ _ _ g p x hx
   let : RiemannianBundle (TangentSpace ThreeModel : M → Type _) :=
     ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeModel : M → Type _) :=
+  let : IsContinuousRiemannianBundle DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace ThreeModel : M → Type _) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   let : RegularSpace M := inferInstance
   let : PseudoEMetricSpace M :=
@@ -196,8 +196,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem riemannianEDistOf_lt_of_ball_center
     (g h : SmoothRiemannianMetric I M) {c : ℝ} (hc : 0 < c)
     {p : M} {δ : ℝ}
@@ -207,8 +207,8 @@ private theorem riemannianEDistOf_lt_of_ball_center
     riemannianEDistOf h p w < ENNReal.ofReal (Real.sqrt c * δ) := by
   exact riemannianBallOf_subset_of_inner_le_mul g h p (r := δ) hc hdom hw
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain
     (g h : SmoothRiemannianMetric I M) {c : ℝ} (hc : 0 < c)
     {N : ℕ} {p : ℕ → M} {δ : ℕ → ℝ} (hδ : ∀ k ≤ N, 0 < δ k)
@@ -356,7 +356,7 @@ theorem riemannianEDistOf_lt_geomSeries_of_chain {E : Type*} [NormedAddCommGroup
     (riemannianEDistOf_le_sum_range_of_chain (I := I) g hchain n) ?_
   rw [← ENNReal.ofReal_sum_of_nonneg (fun k _ => htermpos k)]
   exact (ENNReal.ofReal_lt_ofReal_iff hgeom).2
-    (DifferentialGeometry.Analysis.Calculus.Sequences.sum_range_one_div_sqrt_mul_lt hD hQ n)
+    (DifferentialGeometry.Analysis.Sequences.sum_range_one_div_sqrt_mul_lt hD hQ n)
 
 end BallChain
 
@@ -366,7 +366,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem monotone_and_cover_of_riemannianBallOf_eq {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
+theorem monotone_and_cover_of_riemannianBallOf_eq {P : PointedRiemannianManifold.{w, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
     (hconn : ConnectedSpace P.M) {V : ℕ → Opens P.M}
     (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2)) :
     Monotone V ∧ ∀ x : P.M, ∃ k, x ∈ V k := by

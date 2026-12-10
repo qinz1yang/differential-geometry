@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm)
 
 noncomputable section
 
@@ -161,7 +161,7 @@ theorem exists_gradientLikeStrip_of_charts [IsManifold I ∞ M] [T2Space M]
       exact hlt0 q₀ x hq₀ hxc
   have hmodel : ∀ p hp, ∀ y, morseNorm n y < (chart p hp).R / 2 →
       mfderiv I 𝓘(ℝ, Fin n → ℝ) (chart p hp).χ.symm ((chart p hp).χ y) (V ((chart p hp).χ y)) =
-        ModelField.modelField (chart p hp).k (chart p hp).r₀ y := by
+        Morse.Strip.Foundations.modelField (chart p hp).k (chart p hp).r₀ y := by
     intro p hp y hy
     have hq₀1 : bumpFun chart ⟨p, hp⟩ ((chart p hp).χ y) = 1 :=
       (chart p hp).pushFun_bumpY_chart_eq_one hy.le

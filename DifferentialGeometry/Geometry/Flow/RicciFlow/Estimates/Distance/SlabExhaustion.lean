@@ -48,8 +48,8 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -63,20 +63,20 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless]
     [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in
 private theorem differential_normSq_eq_gradient_sq
     (g : SmoothRiemannianMetric I M) (f : M → Real) (x : M) :
-    normSq0S (I := I) g x 1 (differential1FormFun (I := I) f x) =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 1 (differential1FormFun (I := I) f x) =
       g.inner x (gradientFun (I := I) g f x)
         (gradientFun (I := I) g f x) := by
   have hsharp :
       cotangentSharp (I := I) g x (differential1FormFun (I := I) f x) =
         gradientFun (I := I) g f x := by
-    apply tangentFlatLinear_injective (I := I) g x
+    apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective (I := I) g x
     ext v
     change g.inner x
         (cotangentSharp (I := I) g x (differential1FormFun (I := I) f x)) v =
       g.inner x (gradientFun (I := I) g f x) v
     rw [cotangentSharp_inner, cotangentToDual_apply]
     exact differential1FormFun_apply_eq_inner_gradientFun (I := I) g f x v
-  rw [normSq0S_eq_inner, inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_inner, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
     hsharp]
 
 omit [NeZero (Module.finrank Real E)]
@@ -106,12 +106,12 @@ private theorem support_bounds_of_metric_first_order
   exact DifferentialGeometry.Geometry.Operator.gradient_sq_le_and_laplacian_le_of_metric_first_order
     (I := I) g0 gt hLambda hC0 hC1 hequiv hjet hU hf hx hgrad hhess
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
     [T2Space (TangentBundle I M)] [ConnectedSpace M]
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {alphaMinus alpha b C : Real}
     (hbuffer : alphaMinus < alpha)
@@ -121,7 +121,7 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric alphaMinus))
     (hC : 0 ≤ C)
     (hcurv : ∀ t ∈ Set.Icc alphaMinus b, ∀ x : M,
-      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hsec : ∀ x : M, metricRm04At (I := I) (S.metric alpha) x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) :
     ∃ h : M → Real, Continuous h ∧ IsProperMap h ∧
@@ -159,7 +159,7 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
             |ricciTensor (I := I) (S.metric t) x v v| ≤
               K * (S.metric t).inner x v v := by
         intro t ht x v
-        exact ricci_quadratic_form_bound_of_solution_curvature_bound
+        exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
           (I := I) S x v (hcurv t ht x)
       have hcompleteAlpha :
           RiemannianMetricComplete (I := I) (S.metric alpha) :=

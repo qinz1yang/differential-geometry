@@ -11,8 +11,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -22,7 +20,7 @@ universe u
 
 namespace NoncollapsedCanonicalHypotheses
 
-variable {H : ℕ → ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
+variable {H : ℕ → EventData.ObservedHistory.{u}} {t : ∀ n, Icc (0 : ℝ) (H n).horizon}
   {y : ∀ n, ((H n).stageAt (t n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n}
 
 theorem exists_tracedKappa (d : NoncollapsedCanonicalHypotheses H t y R hR) :
@@ -37,7 +35,7 @@ theorem exists_tracedKappa (d : NoncollapsedCanonicalHypotheses H t y R hR) :
         (H n).isParabolicallyRmControlledBall v
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' →
         ENNReal.ofReal (d.kappa * r'' ^ 3) ≤
-          ballVolume ((H n).stageMetric ((H n).activeStage v) v)
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' := by
   obtain ⟨Ls, hLs, hev⟩ := Filter.exists_tendsto_atTop_eventually_diagonal
     (fun k : ℕ => d.volume_ge ((k : ℝ) + 1) ((k : ℝ) + 1) ((k : ℝ) + 1)
@@ -68,8 +66,8 @@ theorem exists_tracedKappa (d : NoncollapsedCanonicalHypotheses H t y R hR) :
       rw [mul_div_cancel_left₀ _ (hsR n).ne']
       exact hball
     have h := hn x hx' v hvt hv' tr (Real.sqrt (R n) * r'') (mul_pos (hsR n) hr0) hϱ hball'
-    have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
-    exact (DifferentialGeometry.Geometry.Riemannian.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
+    have hfin : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
+    exact (DifferentialGeometry.Geometry.Metric.Scaling.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
 theorem eventually_localKappa_base (d : NoncollapsedCanonicalHypotheses H t y R hR) (A : ℝ) :
     ∀ᶠ n in atTop,
@@ -78,7 +76,7 @@ theorem eventually_localKappa_base (d : NoncollapsedCanonicalHypotheses H t y R 
     ∀ ρ' : ℝ, 0 < ρ' → ρ' ≤ 1 / Real.sqrt (R n) →
       (H n).isParabolicallyRmControlledBall (t n) x ρ' →
       ENNReal.ofReal (d.kappa * ρ' ^ 3) ≤
-        ballVolume ((H n).stageMetric ((H n).activeStage (t n)) (t n)) x ρ' := by
+        DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage (t n)) (t n)) x ρ' := by
   filter_upwards [d.volume_ge (max A 1) 1 1 (lt_max_of_lt_right one_pos) one_pos one_pos] with n hn
   intro x hx ρ' hρ0 hρr hball
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
@@ -98,12 +96,12 @@ theorem eventually_localKappa_base (d : NoncollapsedCanonicalHypotheses H t y R 
   have h := hn x hx' (t n) le_rfl (by linarith [div_pos one_pos (hR n)]) tr
     (Real.sqrt (R n) * ρ') (mul_pos hsR hρ0) hϱ hball'
   rw [hpt] at h
-  have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
-  exact (DifferentialGeometry.Geometry.Riemannian.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
+  have hfin : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
+  exact (DifferentialGeometry.Geometry.Metric.Scaling.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
 end NoncollapsedCanonicalHypotheses
 
-theorem nonempty_nativeDataWithTracedKappa_iff {H : ℕ → ObservedHistory.{u}}
+theorem nonempty_nativeDataWithTracedKappa_iff {H : ℕ → EventData.ObservedHistory.{u}}
     {t : ∀ n, Icc (0 : ℝ) (H n).horizon} {y : ∀ n, ((H n).stageAt (t n)).Carrier}
     {R : ℕ → ℝ} (hR : ∀ n, 0 < R n) :
     Nonempty (NoncollapsedCanonicalHypotheses H t y R hR) ↔
@@ -119,7 +117,7 @@ theorem nonempty_nativeDataWithTracedKappa_iff {H : ℕ → ObservedHistory.{u}}
           (H n).isParabolicallyRmControlledBall v
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            ballVolume ((H n).stageMetric ((H n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' := by
   constructor
   · rintro ⟨d⟩
@@ -130,9 +128,11 @@ theorem nonempty_nativeDataWithTracedKappa_iff {H : ℕ → ObservedHistory.{u}}
 
 end DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -152,10 +152,10 @@ theorem exists_traced_volume_lower_bound_of_profile_data {H : ℕ → ObservedHi
           (H n).isParabolicallyRmControlledBall v
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (d.kappa * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'' :=
   exists_tracedKappa_le d.volume_ge σ hσ
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

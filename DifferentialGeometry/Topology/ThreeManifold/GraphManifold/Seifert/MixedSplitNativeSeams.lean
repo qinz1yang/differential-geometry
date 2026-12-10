@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitNativeSides
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -14,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {S : σ.SplitData h}
@@ -23,7 +25,7 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   (D : σ.SideData S K a δ₂) (hC : σ.CappedConditions S a δ₂)
 
 def capSeamFun (c : CapSeam σ j) (p : Torus × ℝ) : N.Carrier :=
-  SplitTube.coreMap K ((capTorus D hC).seam c.1 p)
+  Seifert.coreMap K ((capTorus D hC).seam c.1 p)
 
 theorem capSeam_core (c : CapSeam σ j) {p : Torus × ℝ} (hp : p ∈ signedCollarSource) :
     (capTorus D hC).seam c.1 p ∈ T.core ∧
@@ -43,13 +45,13 @@ theorem isLocalDiffeomorphOn_capSeamFun (c : CapSeam σ j) :
   have hsrc : (x : Torus × ℝ) ∈ ((capTorus D hC).seam c.1).source :=
     (Set.ext_iff.mp ((capTorus D hC).seam_source c.1) x).mpr x.2
   have hs := ((capTorus D hC).seam c.1).isLocalDiffeomorphAt _ _ ∞ hsrc
-  have hcm := SplitTube.isLocalDiffeomorphAt_coreMap K ⟨_, hcore⟩
+  have hcm := Seifert.isLocalDiffeomorphAt_coreMap K ⟨_, hcore⟩
     (SphericalCapping.isInteriorPoint_core_of_forall_ne K ⟨_, hcore⟩ hne)
   exact hs.comp _ _ hcm
 
 theorem injOn_capSeamFun (c : CapSeam σ j) : InjOn (capSeamFun D hC c) signedCollarSource := by
   intro p hp p' hp' he
-  have h1 := SplitTube.coreMap_injOn K (capSeam_core D hC c hp).1 (capSeam_core D hC c hp').1 he
+  have h1 := Seifert.coreMap_injOn K (capSeam_core D hC c hp).1 (capSeam_core D hC c hp').1 he
   have hs : ∀ {q : Torus × ℝ}, q ∈ signedCollarSource → q ∈ ((capTorus D hC).seam c.1).source :=
     fun hq => (Set.ext_iff.mp ((capTorus D hC).seam_source c.1) _).mpr hq
   exact ((capTorus D hC).seam c.1).toPartialEquiv.injOn (hs hp) (hs hp') h1
@@ -84,15 +86,15 @@ theorem capSeam_neg (c : CapSeam σ j) (t : Torus) (s : ℝ) (hs : s ≤ 0) (h1 
       ((discPlanarBase.{u} 1).collar 0 (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)))
     rw [Diffeomorph.symm_apply_apply, solid_collar_eq_fixed D hC.pos hC.le_one c.2 hH t
       (neg_nonneg.2 hs) hs1 hC.lt_split]
-    change SplitTube.coreMap K ((capTorus D hC).seam c.1 (t, s)) =
-      SplitTube.coreMap K ((capTorus D hC).cutMap ((capTorus D hC).pairing.leftCollar c.1
+    change Seifert.coreMap K ((capTorus D hC).seam c.1 (t, s)) =
+      Seifert.coreMap K ((capTorus D hC).cutMap ((capTorus D hC).pairing.leftCollar c.1
         (t, halfSpacePoint (-s) (neg_nonneg.2 hs))))
     rw [(capTorus D hC).cutMap_leftCollar c.1 (p := (t, halfSpacePoint (-s) (neg_nonneg.2 hs))) hs1]
     congr 3
     change s = -(-s)
     ring
   · rw [capSide_of_not_host D hC c hH]
-    exact congrArg (SplitTube.coreMap K) ((capCut D hC).seam_neg c.1 t s hs h1)
+    exact congrArg (Seifert.coreMap K) ((capCut D hC).seam_neg c.1 t s hs h1)
 
 theorem capSeam_pos (c : CapSeam σ j) (t : Torus) (s : ℝ) (hs : 0 ≤ s) (h1 : s < 1) :
     capSeam D hC c (t, s) = capMap D hC (capSide D hC c false).1
@@ -105,14 +107,14 @@ theorem capSeam_pos (c : CapSeam σ j) (t : Torus) (s : ℝ) (hs : 0 ≤ s) (h1 
         (capMatching D hC c t).2)))
     rw [Diffeomorph.symm_apply_apply, solid_collar_eq_fixed D hC.pos hC.le_one c.2 hH _ hs h1
       hC.lt_split]
-    change SplitTube.coreMap K ((capTorus D hC).seam c.1 (t, s)) =
-      SplitTube.coreMap K ((capTorus D hC).cutMap ((capTorus D hC).pairing.rightCollar c.1
+    change Seifert.coreMap K ((capTorus D hC).seam c.1 (t, s)) =
+      Seifert.coreMap K ((capTorus D hC).cutMap ((capTorus D hC).pairing.rightCollar c.1
         ((capTorus D hC).pairing.matching c.1 t, halfSpacePoint s hs)))
     rw [(capTorus D hC).cutMap_rightCollar c.1
       (p := ((capTorus D hC).pairing.matching c.1 t, halfSpacePoint s hs)) h1,
       Diffeomorph.symm_apply_apply]
     rfl
   · rw [capSide_of_not_host D hC c hH]
-    exact congrArg (SplitTube.coreMap K) ((capCut D hC).seam_pos c.1 t s hs h1)
+    exact congrArg (Seifert.coreMap K) ((capCut D hC).seam_pos c.1 t s hs h1)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

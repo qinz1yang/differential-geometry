@@ -12,7 +12,7 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def ConeShape.oneConeOfOrder (p : ℕ) (hp : 2 ≤ p) : ConeShape where
   θ₁ := Real.pi / p
@@ -45,4 +45,4 @@ theorem oneConeBlock_interiorGeometry (p : ℕ) (q : ℤ) (hp : 2 ≤ p)
   oneConeBlock_interiorGeometry_of_foldData hp hpq (ConeShape.oneConeOfOrder_mul p hp) rfl
     ((ConeShape.oneConeOfOrder p hp).oneConeFoldData rfl (ConeShape.oneConeOfOrder_mul p hp))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

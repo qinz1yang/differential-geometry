@@ -70,19 +70,17 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Manifold
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -152,14 +150,14 @@ theorem exists_scale_eventually_compact_model_type_of_finite_limit {K : ℕ} (hK
       MapCPConvergenceOn L (K - 1)
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → X i) ∘ (extChartAt 𝓘(ℝ, E) x).symm))
-        (chartCoeff G x))
+        (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff G x))
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (j i x) (j i y) - dist x y| < ε) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) (X i) N ∞,
         Ψ.source = Metric.ball (p i) (ρ * R) ∧ Ψ.target = univ := by
   obtain ⟨jt, hjtpt, -, -, hjtexh, -, hjtdist, -⟩ :=
-    exists_smooth_comparison_maps_of_finite_limit hK g hmetric p G q j hpt hexh hcoef hdist
+    Compactness.CheegerGromov.Finite.exists_smooth_comparison_maps_of_finite_limit hK g hmetric p G q j hpt hexh hcoef hdist
   obtain ⟨R₀, hR₀, h⟩ := exists_scale_eventually_compact_model_type_finite q jt hjtexh hjtdist
   refine ⟨R₀, hR₀, fun R hR => ?_⟩
   filter_upwards [h R hR] with i hi ρ hρ
@@ -170,7 +168,6 @@ end LimitConsumers
 
 section Carrier
 
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 
 variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -194,7 +191,6 @@ variable [rbM : ∀ i, RiemannianBundle (fun x : M i => TangentSpace I x)]
   [rmM : ∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [crM : ∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-open DifferentialGeometry.Topology.VectorBundle in
 theorem exists_scale_eventually_open_ball_bundle_type_finite {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1)
     {N : Type} [mN : MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [pN : ProperSpace N]
@@ -202,21 +198,21 @@ theorem exists_scale_eventually_open_ball_bundle_type_finite {mdim : ℕ}
     {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
-    (n : N) {C : Type} [MetricSpace C] {o : C} (Hc : RadialConeData o)
+    (n : N) {C : Type} [MetricSpace C] {o : C} (Hc : DifferentialGeometry.Geometry.Metric.RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
       Nonempty (@KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
-    (gSeq : ∀ i, SmoothRiemannianMetric I (M i)) (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
+    (gSeq : ∀ i, SmoothRiemannianMetric I (M i)) (hSeqNorm : ∀ i, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (gSeq i))
     (j : ∀ i, PartialDiffeomorph I I N (M i) ∞)
     (hexh : ∀ K : Set N, IsCompact K → ∀ᶠ i in atTop, K ⊆ (j i).source)
     (hconv : ∀ (x : N) (L : Set E), IsCompact L → L ⊆ (extChartAt I x).target →
       MapCPConvergenceOn L 1
         (fun i => pullbackMetricCoefficients (gSeq i) ((j i : N → M i) ∘ (extChartAt I x).symm))
-        (chartCoeff G x))
+        (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff G x))
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball n R, ∀ y ∈ ball n R,
       |dist (j i x) (j i y) - dist x y| < ε)
     (hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
       ball (j i n) a ⊆ (j i : N → M i) '' ball n b)
-    (hGH : PointedGHConverges (fun i => j i n) n)
+    (hGH : DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun i => j i n) n)
     (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
     (hsecM : ∀ i, ∀ y ∈ Metric.ball (j i n) (Hb i),
       SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2)))
@@ -280,7 +276,7 @@ theorem finite_joint_zero_compactness_compact_limit
     (hvol : ∀ᶠ i in atTop, ENNReal.ofReal v ≤
       riemannianVolumeMeasure I3 (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ᶠ i in atTop, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i))
@@ -297,8 +293,8 @@ theorem finite_joint_zero_compactness_compact_limit
         (letI : RiemannianBundle (fun x : N => TangentSpace I3 x) := ⟨G.toRiemannianMetric⟩
          IsRiemannianManifold I3 N) ∧
         (∀ (x : N) (v w : TangentSpace I3 x), 0 ≤ G.sectionalCurvature x v w) ∧
-        PointedGHConverges (fun j => p (k j)) q ∧
-        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+        DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun j => p (k j)) q ∧
+        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
           (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
             Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
         ∀ᶠ j in atTop,
@@ -340,11 +336,11 @@ theorem finite_joint_zero_compactness_compact_limit
   have instNZ_LFR49 : NeZero (Module.finrank ℝ E3) := ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
       -, hsecG⟩ :=
-    exists_finite_cheeger_gromov_limit_with_nonneg_sectional_of_eventual_bounds 3 K
+    Compactness.CheegerGromov.Finite.exists_finite_cheeger_gromov_limit_with_nonneg_sectional_of_eventual_bounds 3 K
       (by norm_num) (by omega) hr hv A g hmetric p hvol hcurv hη hL hsec
   obtain ⟨C, mC, o, ⟨Hc⟩, -, -, -, hcone⟩ :=
-    exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
-  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Riemannian.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
+  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Comparison.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
   obtain ⟨R₁, hR₁, h12⟩ := exists_scale_eventually_cone_radial_witnesses
     (M := fun i => X (φ i)) (fun i => g (φ i)) (fun i => hmetric (φ i)) hGH Hc hcone Hb hHb
     hsecM hδ hδ1 hε hε1 he he1

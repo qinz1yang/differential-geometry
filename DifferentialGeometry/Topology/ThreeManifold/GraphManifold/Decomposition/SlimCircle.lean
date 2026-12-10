@@ -14,9 +14,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-def slimW : CompactCarrier.{0} := NoCuts.carrier sphereTwoTimesCircleLift
+def slimW : CompactCarrier.{0} := Geometrization.carrier sphereTwoTimesCircleLift
 
 def slimPiece : PieceEmbedding slimW := wholePiece sphereTwoTimesCircleLift
 
@@ -108,7 +108,7 @@ def slimModel : SlimModel slimPiece :=
   .overCircle slimProjection slimProjection_smooth slimProjection_submersion slimFibre
     (wholePiece_boundary sphereTwoTimesCircleLift)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 end
 
@@ -119,14 +119,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 structure ArcEnds (Z : ZeroDomains W) (C : CuspCores W E) (pieceSet : Set W.Carrier)
     (slice : Bool → Set W.Carrier) where

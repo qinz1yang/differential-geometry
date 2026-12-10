@@ -13,10 +13,10 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure MixedStage (Q : ConnectedClosedOrientedManifold.{u} 3) where
-  toTorus : TorusPresentation.{u} (NoCuts.carrier Q)
+  toTorus : TorusPresentation.{u} (Geometrization.carrier Q)
   prot : Finset (Fin toTorus.pairing.count)
   frozen : Finset (Fin toTorus.components.count)
   hyperbolic : ∀ i ∈ frozen,
@@ -51,9 +51,9 @@ def hostPiece (j : Fin σ.toTorus.pairing.count) (b : Bool) : Fin σ.toTorus.com
 
 def fillingDistance (j : Fin σ.toTorus.pairing.count) : Bool → ℕ
   | true =>
-    PrimitiveSlope.delta (torusUnit (σ.toTorus.pairing.matching j) • meridianSlope) fiberSlope
+    DehnFilling.PrimitiveSlope.delta (torusUnit (σ.toTorus.pairing.matching j) • meridianSlope) fiberSlope
   | false =>
-    PrimitiveSlope.delta (torusUnit (σ.toTorus.pairing.matching j) • fiberSlope) meridianSlope
+    DehnFilling.PrimitiveSlope.delta (torusUnit (σ.toTorus.pairing.matching j) • fiberSlope) meridianSlope
 
 def IsMergeSeam (j : Fin σ.toTorus.pairing.count) (b : Bool) : Prop :=
   j ∉ σ.prot ∧ σ.kind (σ.seamPiece j b) = 1 ∧ 2 ≤ σ.kind (σ.hostPiece j b) ∧
@@ -85,7 +85,7 @@ theorem exists_move_of_not_isTerminal (h : ¬ σ.IsTerminal) :
   refine h fun j b => ⟨fun h1 => hn ⟨j, b, Or.inl h1⟩, fun h2 => hn ⟨j, b, Or.inr (Or.inl h2)⟩,
     fun h3 => hn ⟨j, b, Or.inr (Or.inr h3)⟩⟩
 
-def toElementary (h : σ.frozen = ∅) : ElementaryPresentation (NoCuts.carrier Q) where
+def toElementary (h : σ.frozen = ∅) : ElementaryPresentation (Geometrization.carrier Q) where
   toTorus := σ.toTorus
   kind := σ.kind
   kind_mem i := σ.kind_mem i (by simp [h])
@@ -134,7 +134,7 @@ theorem frozen_eq_empty_of_prot_eq_empty (hp : σ.prot = ∅) (hn : 0 < σ.toTor
     exact absurd (σ.right_prot k hk) (by simp [hp])
   · exact absurd k.2 (by simp [σ.toTorus.externalCount_eq_zero])
 
-def ofElementary (E : ElementaryPresentation (NoCuts.carrier Q)) : MixedStage Q where
+def ofElementary (E : ElementaryPresentation (Geometrization.carrier Q)) : MixedStage Q where
   toTorus := E.toTorus
   prot := ∅
   frozen := ∅
@@ -145,19 +145,19 @@ def ofElementary (E : ElementaryPresentation (NoCuts.carrier Q)) : MixedStage Q 
   left_prot _ h := absurd h (Finset.notMem_empty _)
   right_prot _ h := absurd h (Finset.notMem_empty _)
 
-theorem ofElementary_frozen (E : ElementaryPresentation (NoCuts.carrier Q)) :
+theorem ofElementary_frozen (E : ElementaryPresentation (Geometrization.carrier Q)) :
     (ofElementary E).frozen = ∅ := rfl
 
-theorem ofElementary_prot (E : ElementaryPresentation (NoCuts.carrier Q)) :
+theorem ofElementary_prot (E : ElementaryPresentation (Geometrization.carrier Q)) :
     (ofElementary E).prot = ∅ := rfl
 
-theorem toElementary_ofElementary (E : ElementaryPresentation (NoCuts.carrier Q)) :
+theorem toElementary_ofElementary (E : ElementaryPresentation (Geometrization.carrier Q)) :
     (ofElementary E).toElementary (ofElementary_frozen E) = E := rfl
 
-theorem innerCount_ofElementary (E : ElementaryPresentation (NoCuts.carrier Q)) :
+theorem innerCount_ofElementary (E : ElementaryPresentation (Geometrization.carrier Q)) :
     (ofElementary E).innerCount = E.complexity :=
   (ofElementary E).innerCount_eq_complexity (ofElementary_frozen E) (ofElementary_prot E)
 
 end MixedStage
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

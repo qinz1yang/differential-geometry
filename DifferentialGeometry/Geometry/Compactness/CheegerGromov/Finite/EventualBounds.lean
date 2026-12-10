@@ -26,11 +26,11 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Curvature
 
 universe u
@@ -42,16 +42,16 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem continuous_curvDerivNorm (g : SmoothRiemannianMetric I M) (k : ℕ) :
-    Continuous (fun y => curvDerivNorm k g y) := by
-  have hfun : (fun y => curvDerivNorm k g y) = curvatureDerivativeNorm g k :=
+    Continuous (fun y => CurvatureOperator.Derivatives.curvDerivNorm k g y) := by
+  have hfun : (fun y => CurvatureOperator.Derivatives.curvDerivNorm k g y) = curvatureDerivativeNorm g k :=
     funext fun y => (curvatureDerivativeNorm_eq_curvDerivNorm g k y).symm
   rw [hfun]
   exact continuous_curvatureDerivativeNorm g k
 
 theorem exists_curvDerivNorm_bound_of_isCompact (g : SmoothRiemannianMetric I M) (K : ℕ)
     {C : Set M} (hC : IsCompact C) :
-    ∃ B : ℝ, ∀ k ≤ K, ∀ x ∈ C, curvDerivNorm k g x ≤ B := by
-  have hb : ∀ k : ℕ, ∃ B : ℝ, ∀ x ∈ C, ‖curvDerivNorm k g x‖ ≤ B := fun k =>
+    ∃ B : ℝ, ∀ k ≤ K, ∀ x ∈ C, CurvatureOperator.Derivatives.curvDerivNorm k g x ≤ B := by
+  have hb : ∀ k : ℕ, ∃ B : ℝ, ∀ x ∈ C, ‖CurvatureOperator.Derivatives.curvDerivNorm k g x‖ ≤ B := fun k =>
     hC.exists_bound_of_continuousOn (continuous_curvDerivNorm g k).continuousOn
   choose B hB using hb
   refine ⟨∑ k ∈ Finset.range (K + 1), max (B k) 0, fun k hk x hx => ?_⟩
@@ -60,7 +60,7 @@ theorem exists_curvDerivNorm_bound_of_isCompact (g : SmoothRiemannianMetric I M)
     Finset.single_le_sum (f := fun k' => max (B k') 0) (fun _ _ => le_max_right _ _) hkK
   have h2 := hB k x hx
   rw [Real.norm_eq_abs] at h2
-  linarith [le_abs_self (curvDerivNorm k g x), le_max_left (B k) 0]
+  linarith [le_abs_self (CurvatureOperator.Derivatives.curvDerivNorm k g x), le_max_left (B k) 0]
 
 end Norm
 
@@ -79,7 +79,7 @@ theorem exists_finite_cheeger_gromov_limit_of_eventual_curvature_bounds
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R) :
+      CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
       letI := mN
@@ -100,7 +100,7 @@ theorem exists_finite_cheeger_gromov_limit_of_eventual_curvature_bounds
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -129,7 +129,7 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_sectional_of_eventual_bou
     (hvol : ∀ᶠ i in atTop, ENNReal.ofReal v ≤ riemannianVolumeMeasure
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ᶠ i in atTop, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i)) :
@@ -153,7 +153,7 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_sectional_of_eventual_bou
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -194,7 +194,7 @@ theorem exists_finite_cheeger_gromov_limit_oriented_with_nonneg_sectional_of_eve
     (hvol : ∀ᶠ i in atTop, ENNReal.ofReal v ≤ riemannianVolumeMeasure
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ᶠ i in atTop, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i)) :
@@ -219,7 +219,7 @@ theorem exists_finite_cheeger_gromov_limit_oriented_with_nonneg_sectional_of_eve
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -272,7 +272,7 @@ theorem exists_finite_cheeger_gromov_limit_of_eventual_family
       riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (M a) (gM a)
         (riemannianBallOf (gM a) x r))
     (hcurv : ∀ R > 0, ∀ᶠ a in l, ∀ x : M a, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (gM a) x R,
-      curvDerivNorm k (gM a) y ≤ A R)
+      CurvatureOperator.Derivatives.curvDerivNorm k (gM a) y ≤ A R)
     {η H : ι → ℝ} (hη : Tendsto η l (𝓝 0)) (hH : Tendsto H l atTop)
     (hsec : ∀ᶠ a in l, ∀ x : M a, ∀ y ∈ riemannianBallOf (gM a) x (H a),
       SectionalBoundedBelowAt (gM a) y (-η a))
@@ -297,7 +297,7 @@ theorem exists_finite_cheeger_gromov_limit_of_eventual_family
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (gM (α (φ i)))
               ((j i : N → M (α (φ i))) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -329,7 +329,7 @@ theorem exists_finite_cheeger_gromov_limit_oriented_of_eventual_family
       riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (M a) (gM a)
         (riemannianBallOf (gM a) x r))
     (hcurv : ∀ R > 0, ∀ᶠ a in l, ∀ x : M a, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (gM a) x R,
-      curvDerivNorm k (gM a) y ≤ A R)
+      CurvatureOperator.Derivatives.curvDerivNorm k (gM a) y ≤ A R)
     {η H : ι → ℝ} (hη : Tendsto η l (𝓝 0)) (hH : Tendsto H l atTop)
     (hsec : ∀ᶠ a in l, ∀ x : M a, ∀ y ∈ riemannianBallOf (gM a) x (H a),
       SectionalBoundedBelowAt (gM a) y (-η a))
@@ -355,7 +355,7 @@ theorem exists_finite_cheeger_gromov_limit_oriented_of_eventual_family
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (gM (α (φ i)))
               ((j i : N → M (α (φ i))) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -377,4 +377,4 @@ theorem exists_finite_cheeger_gromov_limit_oriented_of_eventual_family
     (fun R hR => (hα.eventually (hcurv R hR)).mono fun i hi => hi (p i))
     (hη.comp hα) (hH.comp hα) ((hα.eventually hsec).mono fun i hi => hi (p i))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

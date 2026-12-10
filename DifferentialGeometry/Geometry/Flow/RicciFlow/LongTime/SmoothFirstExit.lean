@@ -19,17 +19,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.RicciFlow DifferentialGeometry.Topology.Manifold.Background
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
-    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
+theorem smooth_path_first_exit (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     {a b K ℓ R : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hℓ : 0 ≤ ℓ)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (γ : ℝ → P.Carrier) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 γ (Icc (0 : ℝ) 1))
@@ -47,9 +46,9 @@ theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterva
   obtain ⟨C, _, hC⟩ := exists_curvature_bound_on_carrier_interval_of_isSolutionOn S hS hcarrier
   have hric : ∀ t ∈ Icc a b, ∀ x : P.Carrier, ∀ v : TangentSpace ThreeModel x,
       |ricciTensor (S.metric t) x v v| ≤
-        ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C) * (S.metric t).inner x v v := by
+        ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt C) * (S.metric t).inner x v v := by
     intro t ht x v
-    exact ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hC t ht x)
+    exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hC t ht x)
   have hdist := edistCont_Icc S hS hcarrier hregular hric (γ 0)
   let J := Icc (0 : ℝ) 1
   let : CompactSpace J := isCompact_iff_compactSpace.mp isCompact_Icc
@@ -83,13 +82,13 @@ theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterva
       (fun w hw => hcarrier ⟨hv.1.trans hw.1, hw.2⟩)
       (fun w hw => hregular ⟨hv.1.trans_lt hw.1, hw.2⟩)
       (γ z) hcurv ⟨le_rfl, hv.2⟩ ⟨hv.2, le_rfl⟩ V).2
-    have hexp : Real.exp (2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (K ^ 2) * |v - b|) ≤ B ^ 2 := by
+    have hexp : Real.exp (2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt (K ^ 2) * |v - b|) ≤ B ^ 2 := by
       rw [Real.sqrt_sq hK, abs_of_nonpos (sub_nonpos.mpr hv.2)]
-      change Real.exp (2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * K * -(v - b)) ≤
+      change Real.exp (2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * K * -(v - b)) ≤
         Real.exp (9 * K * (b - a)) ^ 2
       rw [← Real.exp_nat_mul]
       apply Real.exp_le_exp.mpr
-      norm_num [ThreeSpace]
+      norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
       nlinarith [mul_nonneg hK (sub_nonneg.mpr hv.1)]
     exact hm.trans (mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg _ _ _))
   have hlength := DifferentialGeometry.metricPathELength_le_of_inner_le (I := ThreeModel)

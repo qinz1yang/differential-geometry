@@ -13,23 +13,18 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe uE uH u v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -44,7 +39,7 @@ theorem exists_slimChart_at_centre {Δ σs : ℝ} (hΔ : 1 ≤ Δ) (hσs : 0 < �
       (∀ y z : A, dist y z ≤ 10 ^ 3 * Δ) →
       ∀ α : @KleinerLottApprox M (WithLp 2 (ℝ × A)) (m.rescale R⁻¹ (inv_pos.mpr hR)) _ p
         (WithLp.toLp 2 ((0 : ℝ), a)) β,
-      (∀ z ∈ ball p (β⁻¹ * R), SectionalBoundedBelowAt g z (-(β / R) ^ 2)) →
+      (∀ z ∈ ball p (β⁻¹ * R), Comparison.SectionalBoundedBelowAt g z (-(β / R) ^ 2)) →
       let hMc : CompleteSpace M := complete_of_compact
       letI := m.rescale R⁻¹ (inv_pos.mpr hR)
       letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
@@ -66,7 +61,7 @@ theorem exists_slimChart_at_centre {Δ σs : ℝ} (hΔ : 1 ≤ Δ) (hσs : 0 < �
         tsupport c.cutoff ⊆ @ball M m.toPseudoMetricSpace p (2000000 * (Δ * R)) := by
   obtain ⟨β₀, hβ₀, h⟩ := exists_slimChart.{uE, uH, u, v} hΔ hσs hσs1
   refine ⟨β₀, hβ₀, fun β hβ hββ₀ M m _ _ _ g hmetric R hR p A _ a hD α hsec => ?_⟩
-  have hsecR := radialScaled_sectional_bound g (r := β⁻¹) hR hsec
+  have hsecR := CurvatureRadius.radialScaled_sectional_bound g (r := β⁻¹) hR hsec
   intro hMc
   let mR : MetricSpace M := m.rescale R⁻¹ (inv_pos.mpr hR)
   let bR := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
@@ -143,38 +138,38 @@ theorem eventually_simultaneous_slim_cover_with_edge_coordinates
         (g : ∀ i, SmoothRiemannianMetric I (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
       ∀ (K : ℕ) (A : ℝ → ℝ → ℝ), (∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) →
         (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
           ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+          ∀ y ∈ riemannianBallOf (g i) p (C * Comparison.Volume.firstVolumeScale (g i) p v),
             curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+              A C v * (Comparison.Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧ LipschitzWith (Real.toNNReal Λ) ρ ∧
-        (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+        (∀ p, Comparison.Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
         (∀ p : X i,
           0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ∧
           w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
-            (ballVolume (normalizedCenterMetric (g i) (ρ p) (hρpos p)) p 1).toReal ∧
+            (DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric (g i) (ρ p) (hρpos p)) p 1).toReal ∧
           (∀ y ∈ riemannianBallOf (normalizedCenterMetric (g i) (ρ p) (hρpos p)) p (α i / 4),
-            SectionalBoundedBelowAt (normalizedCenterMetric (g i) (ρ p) (hρpos p)) y
+            Comparison.SectionalBoundedBelowAt (normalizedCenterMetric (g i) (ρ p) (hρpos p)) y
               (-((α i / 4) ^ 2)⁻¹)) ∧
           ∀ R, 0 < R → 2 * R + 2 < α i → ∀ k ≤ K,
             ∀ y ∈ riemannianBallOf (normalizedCenterMetric (g i) (ρ p) (hρpos p)) p R,
               curvatureDerivativeNorm (normalizedCenterMetric (g i) (ρ p) (hρpos p)) k y ≤
                 (2 : ℝ) ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
         ∃ Js : Set (X i), Js.Finite ∧
-          Js ⊆ {p | p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1 ∧
+          Js ⊆ {p | p ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρpos β 1 ∧
               (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
                 Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
                 Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × Z))
                   ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
                   (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))} ∧
           Js.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3)) ∧
-          (∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1,
+          (∀ p ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρpos β 1,
               (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
                 Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
                 Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × Z))
@@ -213,15 +208,15 @@ theorem eventually_simultaneous_slim_cover_with_edge_coordinates
               tsupport c.cutoff ⊆
                 @ball (X i) (mX i).toPseudoMetricSpace j (2000000 * (Δ * ρ j))) ∧
         ∃ Je : Set (X i), Je.Finite ∧
-        (∀ j ∈ Je, @isEdgePoint.{u, 0} (X i)
+        (∀ j ∈ Je, @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} (X i)
           ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) j Δ b s) ∧
-        (∀ a : X i, @isEdgePoint.{u, 0} (X i)
+        (∀ a : X i, @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} (X i)
           ((mX i).rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s →
           ∃ j ∈ Je, dist a j < Δ * ρ j) ∧
         ∃ F : X i → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
           ∀ p ∈ Je, ∃ f : X i → ℝ, f p = 0 ∧
             (letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-            ball p (3 * Δ) ⊆ edgeDiskDomain p Δ (fun x => f x.val)
+            ball p (3 * Δ) ⊆ DifferentialGeometry.Geometry.Metric.Approximation.edgeDiskDomain p Δ (fun x => f x.val)
                 (fun x => F x / ρ p) (fun x => ρ x / ρ p) ∧
               EqOn ((Subtype.val : ball p (100 * Δ) → X i).extend
                 (fun x => edgeCoordinateProfile (f x.val / Δ) *
@@ -282,7 +277,7 @@ theorem eventually_simultaneous_slim_cover_with_edge_coordinates
     have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := fun y y' =>
       (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith only [hdiam])
     have hsecj : ∀ x ∈ ball j ((β 1)⁻¹ * ρ j),
-        SectionalBoundedBelowAt (g i) x (-(β 1 / ρ j) ^ 2) := by
+        Comparison.SectionalBoundedBelowAt (g i) x (-(β 1 / ρ j) ^ 2) := by
       intro x hx
       have hs := hsecL (β 1)⁻¹ (inv_pos.mpr hβ1) hαβ j x hx
       have he : -(((β 1)⁻¹ * ρ j) ^ 2)⁻¹ = -(β 1 / ρ j) ^ 2 := by

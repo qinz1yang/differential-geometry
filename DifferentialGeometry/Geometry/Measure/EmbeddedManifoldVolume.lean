@@ -12,10 +12,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function MeasureTheory Manifold
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Measure
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry
@@ -44,8 +44,8 @@ omit [T2Space M] in
 private theorem volume_image_boundary_eq_zero_of_contMDiff
     (h : SmoothRiemannianMetric J N) (phi : M → N) (hphi : ContMDiff I J ∞ phi) :
     riemannianVolumeMeasure J N h (phi '' (I.boundary M)) = 0 :=
-  riemannianVolumeMeasure_image_boundary_eq_zero_of_modelHaar_frontier_eq_zero h
-    (hphi.mdifferentiable (by simp)) modelHaar_frontier_range_eq_zero
+  Analysis.Integration.Measure.riemannianVolumeMeasure_image_boundary_eq_zero_of_modelHaar_frontier_eq_zero h
+    (hphi.mdifferentiable (by simp)) Analysis.Integration.Measure.modelHaar_frontier_range_eq_zero
 
 theorem volume_range_eq_of_isometric_embeddings
     (h : SmoothRiemannianMetric J N) (k : SmoothRiemannianMetric L P)
@@ -68,7 +68,7 @@ theorem volume_range_eq_of_isometric_embeddings
   let : ChartedSpace E U := Manifold.interiorChartedSpace I ∞ (M := U)
   let : IsManifold 𝓘(ℝ, E) ∞ U := Manifold.interiorIsManifold I ∞ (M := U)
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let : MeasurableSpace U := borel U
   let : BorelSpace U := ⟨rfl⟩
   let f : U → N := fun x => phi x

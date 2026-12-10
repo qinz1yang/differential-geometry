@@ -4,8 +4,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -13,10 +11,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorHeatEquation
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale
+
+
+namespace Embedding.Inclusion
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -24,9 +22,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -47,7 +43,7 @@ namespace TensorHs
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma weighted_summable_of_le {τ σ : ℝ} (hτσ : τ ≤ σ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.weighted_summable_of_le {τ σ : ℝ} (hτσ : τ ≤ σ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
       tensorSobolevWeight (I := I) (M := M) i τ * (T.coeff i) ^ 2) := by
@@ -62,46 +58,46 @@ lemma weighted_summable_of_le {τ σ : ℝ} (hτσ : τ ≤ σ)
       tensorSobolevWeight_mono (I := I) (M := M) i hτσ
     exact mul_le_mul_of_nonneg_right hmono (sq_nonneg _)
 
-def inclusionFun {τ σ : ℝ} (hτσ : τ ≤ σ)
+def _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.inclusionFun {τ σ : ℝ} (hτσ : τ ≤ σ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     TensorHs (I := I) (M := M) g r s τ where
   coeff := T.coeff
-  weighted_summable := weighted_summable_of_le (I := I) (M := M) hτσ T
+  weighted_summable := TensorHs.weighted_summable_of_le (I := I) (M := M) hτσ T
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma inclusionFun_coeff {τ σ : ℝ} (hτσ : τ ≤ σ)
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.inclusionFun_coeff {τ σ : ℝ} (hτσ : τ ≤ σ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    (inclusionFun (I := I) (M := M) hτσ T).coeff = T.coeff := rfl
+    (TensorHs.inclusionFun (I := I) (M := M) hτσ T).coeff = T.coeff := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma inclusionFun_add {τ σ : ℝ} (hτσ : τ ≤ σ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.inclusionFun_add {τ σ : ℝ} (hτσ : τ ≤ σ)
     (S T : TensorHs (I := I) (M := M) g r s σ) :
-    inclusionFun (I := I) (M := M) hτσ (S + T) =
-      inclusionFun (I := I) (M := M) hτσ S +
-        inclusionFun (I := I) (M := M) hτσ T := by
+    TensorHs.inclusionFun (I := I) (M := M) hτσ (S + T) =
+      TensorHs.inclusionFun (I := I) (M := M) hτσ S +
+        TensorHs.inclusionFun (I := I) (M := M) hτσ T := by
   ext i
-  simp only [inclusionFun_coeff, add_coeff]
+  simp only [TensorHs.inclusionFun_coeff, TensorHs.add_coeff]
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma inclusionFun_smul {τ σ : ℝ} (hτσ : τ ≤ σ) (c : ℝ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.inclusionFun_smul {τ σ : ℝ} (hτσ : τ ≤ σ) (c : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    inclusionFun (I := I) (M := M) hτσ (c • T) =
-      c • inclusionFun (I := I) (M := M) hτσ T := by
+    TensorHs.inclusionFun (I := I) (M := M) hτσ (c • T) =
+      c • TensorHs.inclusionFun (I := I) (M := M) hτσ T := by
   ext i
-  simp only [inclusionFun_coeff, smul_coeff]
+  simp only [TensorHs.inclusionFun_coeff, TensorHs.smul_coeff]
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
+lemma _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    ‖inclusionFun (I := I) (M := M) hτσ T‖ ≤ ‖T‖ := by
-  have h_t_sq : ‖inclusionFun (I := I) (M := M) hτσ T‖ ^ 2 =
+    ‖TensorHs.inclusionFun (I := I) (M := M) hτσ T‖ ≤ ‖T‖ := by
+  have h_t_sq : ‖TensorHs.inclusionFun (I := I) (M := M) hτσ T‖ ^ 2 =
       ∑' i, tensorSobolevWeight (I := I) (M := M) i τ * (T.coeff i) ^ 2 := by
-    have h := norm_sq_eq_tsum (I := I) (M := M)
-      (inclusionFun (I := I) (M := M) hτσ T)
-    rwa [inclusionFun_coeff] at h
+    have h := TensorHs.norm_sq_eq_tsum (I := I) (M := M)
+      (TensorHs.inclusionFun (I := I) (M := M) hτσ T)
+    rwa [TensorHs.inclusionFun_coeff] at h
   have h_s_sq : ‖T‖ ^ 2 =
       ∑' i, tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 :=
-    norm_sq_eq_tsum (I := I) (M := M) T
+    TensorHs.norm_sq_eq_tsum (I := I) (M := M) T
   have h_le_terms : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       tensorSobolevWeight (I := I) (M := M) i τ * (T.coeff i) ^ 2 ≤
         tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 := by
@@ -113,10 +109,10 @@ lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
         ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
           (T.coeff i) ^ 2 :=
     Summable.tsum_le_tsum h_le_terms
-      (weighted_summable_of_le (I := I) (M := M) hτσ T) T.weighted_summable
-  have h_sq_le : ‖inclusionFun (I := I) (M := M) hτσ T‖ ^ 2 ≤ ‖T‖ ^ 2 := by
+      (TensorHs.weighted_summable_of_le (I := I) (M := M) hτσ T) T.weighted_summable
+  have h_sq_le : ‖TensorHs.inclusionFun (I := I) (M := M) hτσ T‖ ^ 2 ≤ ‖T‖ ^ 2 := by
     rw [h_t_sq, h_s_sq]; exact h_tsum_le
-  have h1 : 0 ≤ ‖inclusionFun (I := I) (M := M) hτσ T‖ := norm_nonneg _
+  have h1 : 0 ≤ ‖TensorHs.inclusionFun (I := I) (M := M) hτσ T‖ := norm_nonneg _
   have h2 : 0 ≤ ‖T‖ := norm_nonneg T
   exact (sq_le_sq₀ h1 h2).mp h_sq_le
 
@@ -141,20 +137,20 @@ namespace TensorHs
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {σ : ℝ}
 
-def finiteSupportSubmodule (σ : ℝ) :
+def _root_.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs.finiteSupportSubmodule (σ : ℝ) :
     Submodule ℝ (TensorHs (I := I) (M := M) g r s σ) where
   carrier := {T | (Function.support T.coeff).Finite}
   add_mem' := by
     intro S T hS hT
     refine Set.Finite.subset (hS.union hT) ?_
     intro i hi
-    simp only [Function.mem_support, add_coeff, ne_eq] at hi
+    simp only [Function.mem_support, TensorHs.add_coeff, ne_eq] at hi
     by_contra hcon
     simp only [Set.mem_union, Function.mem_support, ne_eq, not_or,
       not_not] at hcon
     exact hi (by rw [hcon.1, hcon.2, add_zero])
   zero_mem' := by
-    simp only [Set.mem_ofPred_eq, zero_coeff]
+    simp only [Set.mem_ofPred_eq, TensorHs.zero_coeff]
     refine Set.finite_empty.subset ?_
     intro i hi
     simp only [Function.mem_support, ne_eq, not_true_eq_false] at hi
@@ -162,7 +158,7 @@ def finiteSupportSubmodule (σ : ℝ) :
     intro c T hT
     refine Set.Finite.subset hT ?_
     intro i hi
-    simp only [Function.mem_support, smul_coeff, ne_eq] at hi
+    simp only [Function.mem_support, TensorHs.smul_coeff, ne_eq] at hi
     simp only [Function.mem_support, ne_eq]
     intro hcon
     exact hi (by rw [hcon, mul_zero])
@@ -182,9 +178,9 @@ def tensorHsHilbertBasis {g : SmoothRiemannianMetric I M} {r s : ℕ} (σ : ℝ)
     (TensorHs.rescaleEquivL2 (I := I) (M := M)
       (g := g) (r := r) (s := s) (σ := σ))
 
-end TensorHeatEquation
-end Parabolic
-end Analysis
-end DifferentialGeometry
+end Embedding.Inclusion
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale
 
 end

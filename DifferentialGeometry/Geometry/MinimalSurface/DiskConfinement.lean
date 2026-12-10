@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.MinimalSurface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
@@ -69,4 +69,4 @@ theorem confined_of_neck_bands_of_scaled_metric_and_intrinsic_radius_bound (g : 
     (Metric.radius_bound_scale c hc g hg (σ := 1 / 2) (by norm_num)) N Z hN hZ hcl hdz hR
     htr hγband hUs hV hUV hsep hUK hγ
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface

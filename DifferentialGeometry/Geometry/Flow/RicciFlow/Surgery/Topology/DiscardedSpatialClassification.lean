@@ -49,7 +49,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -67,12 +67,12 @@ open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Metric (riemannianEDistOf_ball_subset_of_le_frontier_distance)
-open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction (metricScalarAt_restrictOpen)
 
 universe u
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
 
 theorem SpatialCanonicalWitness.exists_capCore_with_neck_frontier
     (W : SpatialCanonicalWitness g eps C1 C2 x) (hchart : W.capTubeHasNeckChart eps)
@@ -84,16 +84,16 @@ theorem SpatialCanonicalWitness.exists_capCore_with_neck_frontier
       Nonempty (CapCore V.carrier) ∧
       V.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       x ∈ interior V.carrier ∧ V.carrier ⊆ W.domain.carrier ∧
-      frontier V.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+      frontier V.carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)) ∧
       (∀ z, nk.map z = cap.tubeMap z) ∧
       riemannianBallOf g x (1000 / Real.sqrt (metricScalarAt g x)) ⊆ interior V.carrier := by
   obtain ⟨v, nk, hmap⟩ := hchart cap hdepth htag
   obtain ⟨V, hV, hxV, hVU, hVfront⟩ :=
-    Geometry.Neck.SpatialLocalCap.exists_truncated_compactDomain cap
+    Perelman.CanonicalNeighborhood.SpatialLocalCap.exists_truncated_compactDomain cap
       (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
   have hmodel : Nonempty (CapCore V.carrier) := by
     rw [hV]
-    exact Geometry.Neck.SpatialLocalCap.nonempty_capCore_truncated_core cap
+    exact Perelman.CanonicalNeighborhood.SpatialLocalCap.nonempty_capCore_truncated_core cap
       (by norm_num : (1 / 2 : ℝ) ∈ Icc 0 1)
   refine ⟨V, v, nk, hmodel, hV, hxV, hVU, ?_, fun z => (hmap z).symm, ?_⟩
   · rw [hVfront]
@@ -121,11 +121,11 @@ theorem SpatialCanonicalWitness.exists_capCore_on_connectedComponent
     (htag : W.alternative = SpatialCanonicalAlternative.cap cap hdepth) :
     ∃ (K : CompactDomain U) (v : U) (nk : SpatialNeck (g.restrictOpen U) eps v),
       Nonempty (CapCore K.carrier) ∧
-      frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
+      frontier K.carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, 1 / 2)) ∧
       riemannianBallOf (g.restrictOpen U) xU
         (1000 / Real.sqrt (metricScalarAt (g.restrictOpen U) xU)) ⊆ interior K.carrier := by
   obtain ⟨K, v, nk, hmodel, hK, hxK, _, hfront, hmap, hballM⟩ :=
-    Geometry.Neck.SpatialCanonicalWitness.exists_capCore_with_neck_frontier W hchart cap hdepth htag
+    Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.exists_capCore_with_neck_frontier W hchart cap hdepth htag
   have hKU : K.carrier ⊆ U := by
     rw [hU]
     exact K.connected.subset_connectedComponent (interior_subset hxK)
@@ -140,7 +140,7 @@ theorem SpatialCanonicalWitness.exists_capCore_on_connectedComponent
     rw [connectedComponent_eq hvc]
     exact nk.controlled_range_subset_connectedComponent
   obtain ⟨hvU', nkU, _, hmapU, _, _, hscalarU⟩ := nk.exists_restrict_target U hcapture
-  have hhalf (q : Sphere 2) : (q, (1 / 2 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
+  have hhalf (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : (q, (1 / 2 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     have hinv : (1 : ℝ) < eps⁻¹ := (one_lt_inv₀ W.eps_pos).mpr W.eps_lt_one
     exact ⟨mem_univ _, by constructor <;> linarith⟩
   refine ⟨K.restrictOpen U hKU, ⟨v, hvU'⟩, nkU, hmodel.some.nonempty_preimage_open U hKU,
@@ -169,7 +169,7 @@ def SpatialRoundComponent.restrictOpen (U : TopologicalSpace.Opens M) (x : U)
   letI := R.t2
   letI := R.compact
   letI := R.connected
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := CapCore.ThreeSpaceModel) U ⟨x⟩
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨x⟩
   have hmap (z : R.Z) : R.map z ∈ U := by
     change (R.map z : M) ∈ (U : Set M)
@@ -192,13 +192,13 @@ def SpatialRoundComponent.restrictOpen (U : TopologicalSpace.Opens M) (x : U)
     apply i.right_inv'
     rw [hitarget]
     exact hmap z
-  have hdf (z : R.Z) : mfderiv ThreeSpaceModel ThreeSpaceModel F z = mfderiv ThreeSpaceModel ThreeSpaceModel R.map z := by
+  have hdf (z : R.Z) : mfderiv CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel F z = mfderiv CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel R.map z := by
     have heq : (fun y => (F y : M)) = (R.map : R.Z → M) := funext hval
     rw [← DifferentialGeometry.mfderiv_subtypeVal_comp, heq]
   have hscalar : metricScalarAt (g.restrictOpen U) x = metricScalarAt g (x : M) :=
     metricScalarAt_restrictOpen g U x
   have hQ : 0 < metricScalarAt (g.restrictOpen U) x := hscalar.symm ▸ R.Q_pos
-  have hinner (z : R.Z) (v w : TangentSpace ThreeSpaceModel (F z)) :
+  have hinner (z : R.Z) (v w : TangentSpace CapCore.ThreeSpaceModel (F z)) :
       (g.restrictOpen U).inner (F z) v w = g.inner (R.map z) v w := by
     rw [SmoothRiemannianMetric.restrictOpen_inner, hval]
   refine {
@@ -247,7 +247,7 @@ theorem SpatialCanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_no
       Nonempty (SpatialRoundComponent (g.restrictOpen U) eps xU univ) ∨
       ∃ (K : CompactDomain U) (v : U) (nk : SpatialNeck (g.restrictOpen U) eps v) (a : ℝ),
         0 < metricScalarAt (g.restrictOpen U) xU ∧ Nonempty (CapCore K.carrier) ∧
-        |a| ≤ 4 ∧ frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
+        |a| ≤ 4 ∧ frontier K.carrier = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, a)) ∧
         riemannianBallOf (g.restrictOpen U) xU
           (1000 / Real.sqrt (metricScalarAt (g.restrictOpen U) xU)) ⊆ interior K.carrier := by
   cases htag : W.alternative with
@@ -264,13 +264,13 @@ theorem SpatialCanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_no
     exact Or.inr (Or.inl ⟨SpatialRoundComponent.restrictOpen U xU (hdom ▸ data)⟩)
   | cap data depth =>
     obtain ⟨K, v, nk, hmodel, hfront, hball⟩ :=
-      Geometry.Neck.SpatialCanonicalWitness.exists_capCore_on_connectedComponent U xU hU W hchart
+      Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.exists_capCore_on_connectedComponent U xU hU W hchart
         data depth htag
     refine Or.inr (Or.inr ⟨K, v, nk, 1 / 2, ?_, hmodel, by norm_num, hfront, hball⟩)
     rw [metricScalarAt_restrictOpen]
     exact W.Q_pos
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -283,38 +283,38 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 universe u
 
 theorem admitsConstantPositiveSectionalCurvature_of_spatialRoundComponent
-    (M : ConnectedClosedOrientedManifold.{u} 3) {g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M.Carrier}
-    {eps : ℝ} {x : M.Carrier} (R : Neck.SpatialRoundComponent g eps x univ) :
-    admitsConstantPositiveSectionalCurvature (I := Manifold.ThreeSpaceModel) (M := M.Carrier) := by
+    (M : ConnectedClosedOrientedManifold.{u} 3) {g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M.Carrier}
+    {eps : ℝ} {x : M.Carrier} (R : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponent g eps x univ) :
+    admitsConstantPositiveSectionalCurvature (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := M.Carrier) := by
   let _ : TopologicalSpace R.Z := R.topology
-  let _ : ChartedSpace ThreeSpace R.Z := R.charted
-  let _ : IsManifold Manifold.ThreeSpaceModel ∞ R.Z := R.smooth
+  let _ : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace R.Z := R.charted
+  let _ : IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ R.Z := R.smooth
   let _ : T2Space R.Z := R.t2
   let _ : CompactSpace R.Z := R.compact
   let _ : ConnectedSpace R.Z := R.connected
   have hZ : constantPositiveSectionalCurvatureMetric R.metric := by
-    apply (constantPositiveSectionalCurvatureMetric_iff (I := Manifold.ThreeSpaceModel) R.metric).2
+    apply (constantPositiveSectionalCurvatureMetric_iff (I := ThreeManifold.CapCore.ThreeSpaceModel) R.metric).2
     refine ⟨1 / 6, by norm_num, fun z v w hLI => ?_⟩
     have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
       funext i
       fin_cases i <;> rfl
-    rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+    rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div,
       metricRm04StandardAt_apply, ← hvec, R.constant_curvature z v w]
     have hden : 0 < R.metric.inner z v v * R.metric.inner z w w - (R.metric.inner z v w) ^ 2 := by
-      simpa only [Riemannian.sectionalCurvatureDenominator_def]
-        using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
-          (I := Manifold.ThreeSpaceModel) (M := R.Z) R.metric z v w hLI
+      simpa only [Riemann.sectionalCurvatureDenominator_def]
+        using Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
+          (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := R.Z) R.metric z v w hLI
     field_simp [ne_of_gt hden]
-  exact ⟨Diffeomorph.pullbackMetric R.metric
+  exact ⟨DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric R.metric
       (diffeomorphOfPartialDiffeomorphUniv R.map R.source_eq R.target_eq).symm,
     constantPositiveSectionalCurvatureMetric_pullback R.metric hZ
       (diffeomorphOfPartialDiffeomorphUniv R.map R.source_eq R.target_eq).symm⟩
 
 theorem exists_compact_component_spatial_poincareStandard_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
-      ∀ (M : ClosedOrientedManifold.{u} 3) (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M.Carrier)
+      ∀ (M : ClosedOrientedManifold.{u} 3) (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M.Carrier)
         (c : ConnectedComponents M.Carrier) (C1 C2 : ℝ)
-        (W : ∀ x : (M.component c).Carrier, Neck.SpatialCanonicalWitness g eps C1 C2 x.val),
+        (W : ∀ x : (M.component c).Carrier, DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 x.val),
         (∀ x, (W x).capTubeHasNeckChart eps) →
           isPoincareStandard (M.component c).Carrier := by
   obtain ⟨eta, heta, hclass⟩ := Geometry.Neck.exists_compact_spatial_poincareStandard_tolerance.{u}
@@ -328,7 +328,7 @@ theorem exists_compact_component_spatial_poincareStandard_tolerance :
   have hU : (U : Set M.Carrier) = connectedComponent (xU : M.Carrier) := by
     change M.componentSet c = connectedComponent (xU : M.Carrier)
     rw [← xU.property, ClosedOrientedManifold.componentSet_mk]
-  rcases Geometry.Neck.SpatialCanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_not_spatial_neck
+  rcases DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_not_spatial_neck
       U xU hU (W x) (hchart x) hx with hp | hr | hc
   · exact Or.inl hp
   · exact Or.inr (Or.inl
@@ -337,7 +337,8 @@ theorem exists_compact_component_spatial_poincareStandard_tolerance :
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
@@ -357,12 +358,12 @@ theorem exists_component_poincareStandard_tolerance_of_spatiallyCanonical :
         (∀ x : G.terminalRegularOpen, ConnectedComponents.mk x.val = c →
           R < metricScalarAt g.metric x) →
         isPoincareStandard (P.toClosedOrientedManifold.component c).Carrier := by
-  obtain ⟨eta, heta, hclass⟩ := exists_compact_component_spatial_poincareStandard_tolerance.{u}
+  obtain ⟨eta, heta, hclass⟩ := RicciFlow.Surgery.Topology.exists_compact_component_spatial_poincareStandard_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps P a s G g C1 C2 q R hq hqR hcanonical Ctime hbound c hterminal
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   obtain ⟨d, hd, hhigh⟩ := g.eventually_scalar_gt_on_closed_set hq hbound hPhi hpinch
     (P.componentOpen_isClosed c) hqR hterminal
   obtain ⟨t, ht⟩ := exists_between hd.2
@@ -371,7 +372,7 @@ theorem exists_component_poincareStandard_tolerance_of_spatiallyCanonical :
     hcanonical x.val t htime (hhigh t ht x.val x.property)
   exact hclass eps heps P.toClosedOrientedManifold (G.flow.metric t) c C1 C2 W hchart
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 end
 end
 
@@ -390,7 +391,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord (exis
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 include G in
@@ -407,7 +408,7 @@ theorem exists_late_spatiallyCanonical_on_discarded_core
         ∀ z : (H.event i).transition.trace.tubes.core,
           z ∉ (H.event i).transition.trace.retainedCore →
             Q < (H.event i).incoming.flow.scalar t z.val ∧
-              ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.metric t)
+              ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.event i).incoming.flow.metric t)
                 eps C1 C2 z.val, W.capTubeHasNeckChart eps := by
   let _ := (H.event i).transition.core_compact
   let F := Subtype.val '' (H.event i).transition.trace.retainedCoreᶜ
@@ -437,12 +438,12 @@ theorem exists_late_not_closedBand_subset_spatialWitness_domain_of_cutting_scale
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ t ∈ Ioo d (H.time i.succ), ∀ (eps C1 C2 : ℝ), C2 ≤ C →
         ∀ (x : (H.stage i.castSucc).Carrier)
-          (W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.metric t) eps C1 C2 x),
+          (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.event i).incoming.flow.metric t) eps C1 C2 x),
           ∀ K ⊆ W.domain.carrier,
             frontier K ⊆ Subtype.val '' (H.event i).transition.trace.retainedCoreᶜ →
             ∀ j : (H.event i).transition.trace.tubes.Index,
               ¬ (H.event i).transition.trace.tubes.tube j ''
-                {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K := by
+                {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K := by
   classical
   let A := ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹
   have hCpos : 0 < C := zero_lt_one.trans_le hC
@@ -479,7 +480,7 @@ theorem exists_late_not_closedBand_subset_spatialWitness_domain_of_cutting_scale
     (hinside ⟨⟨y.val, hycore⟩, ConnectedComponents.coe_eq_coe'.mp hymk, rfl⟩)
   have hcut : (G.neck j).center.val ∈ K := by
     apply hband
-    let q : TubeDomain := ((G.neck j).sphereMark, ⟨0, by norm_num⟩)
+    let q : ThreeManifold.TubeDomain := ((G.neck j).sphereMark, ⟨0, by norm_num⟩)
     refine ⟨q, by norm_num [q], ?_⟩
     rw [G.tube_eq j q (G.tube_in_buffer j q)]
     exact congrArg Subtype.val (G.neck j).marked
@@ -513,24 +514,24 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 → C2 ≤ C →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
-            (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
+            (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
               (⋃ j, (H.event i).transition.trace.tubes.tube j ''
-                {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
+                {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
               range ((H.event i).transition.trace.tubes.boundarySphere b) →
             ∀ (p : (H.stage i.castSucc).Carrier)
               (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
-              ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-                (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
-                ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.metric t)
+              ∀ κ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮DifferentialGeometry.Geometry.Neck.SphereModel, DifferentialGeometry.Geometry.Neck.SphereModel⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
+                (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 1) = nk.map (κ q, a)) →
+                ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.event i).incoming.flow.metric t)
                     eps C1 C2 (nk.map (nk.center, a)),
                   W.capTubeHasNeckChart eps →
                   ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps
                     (nk.map (nk.center, a))) →
-                  ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore K) ∧
+                  ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
                       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
                       Disjoint K ((H.event i).transition.trace.tubes.removedBand b.1) := by
   obtain ⟨d, hd, hexclude⟩ :=
@@ -541,7 +542,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
   have hdiscard := (H.event i).transition.trace.cylinder_subset_image_compl_retainedCore
     b q₀ hq₀ R hR hRzero hinter
   let _ : LocallyConnectedSpace (H.stage i.castSucc).Carrier :=
-    ChartedSpace.locallyConnectedSpace ThreeSpace (H.stage i.castSucc).Carrier
+    ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (H.stage i.castSucc).Carrier
   have hwhole : W.domain.carrier ≠ connectedComponent (nk.map (nk.center, a)) := by
     intro heq
     apply hexclude t ht eps C1 C2 hC2 _ W W.domain.carrier subset_rfl _ b.1
@@ -553,7 +554,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
         b R (R.contMDiffOn_toFun.continuousOn.mono hR) hRzero (κ.symm nk.center)
     · rw [heq, isClopen_connectedComponent.frontier_eq]
       exact empty_subset _
-  have hcapdata : ∃ (U : Set (H.stage i.castSucc).Carrier), Nonempty (Geometry.Neck.CapCore U) ∧
+  have hcapdata : ∃ (U : Set (H.stage i.castSucc).Carrier), Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore U) ∧
       U ⊆ W.domain.carrier ∧
       riemannianBallOf ((H.event i).incoming.flow.metric t) (nk.map (nk.center, a))
         (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.metric t)
@@ -571,13 +572,13 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
   have hlevel : |a| < eps⁻¹ := ha.trans_lt
     ((lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small]))
   obtain ⟨K, hK, _, _, hKfront, hKU⟩ :=
-    Geometry.Neck.CapCore.exists_cap_core_side_of_sphere_embedding hU.some (fun q : Sphere 2 => nk.map (q, a))
+    DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding hU.some (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, a))
       (nk.isSmoothEmbedding_level hlevel)
       (by
         rintro z ⟨q, rfl⟩
         exact hslab ⟨(q, a), ⟨mem_univ _, abs_le.mp ha⟩, rfl⟩)
-  have hupperRange : range (fun q : Sphere 2 => R (q, 1)) =
-      range (fun q : Sphere 2 => nk.map (q, a)) := by
+  have hupperRange : range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => R (q, 1)) =
+      range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, a)) := by
     ext y
     constructor
     · rintro ⟨q, rfl⟩
@@ -586,7 +587,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
       refine ⟨κ.symm q, ?_⟩
       change R (κ.symm q, 1) = nk.map (q, a)
       rw [hRone, κ.apply_symm_apply]
-  rcases DifferentialGeometry.Topology.ThreeManifold.TubeSystem.closedBand_subset_or_capCore_union_cylinder_cutting_side (H.event i).transition.trace.tubes
+  rcases DifferentialGeometry.Topology.ThreeManifold.closedBand_subset_or_capCore_union_cylinder_cutting_side (H.event i).transition.trace.tubes
       hK.some b R hR hRzero hinter (hKfront.trans hupperRange.symm) with hcaptured | hside
   · exfalso
     apply hexclude t ht eps C1 C2 hC2 _ W K (hKU.trans (interior_subset.trans hUW)) _
@@ -604,7 +605,7 @@ universe u
 
 private theorem exists_isPoincareStandard_discarded_boundary_tolerance_of_spatiallyCanonical :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
-      ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
+      ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
         (G : GeometricCutoffRecord H i parameters),
         (∀ j, G.delta j ≤ eps) →
         ∀ (C1 C Q : ℝ), 1 ≤ C → 0 < Q →
@@ -616,8 +617,8 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance_of_spatia
           ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
             PhiAlmostNonnegative (H.event i).incoming.flow
               (Ico (H.time i.castSucc) (H.time i.succ)) Phi →
-            ∀ _ : SmoothCutCapCompletion (H.event i).transition,
-              ∀ (b : (H.event i).transition.trace.tubes.Boundary) (q : Sphere 2)
+            ∀ _ : ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition,
+              ∀ (b : (H.event i).transition.trace.tubes.Boundary) (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
                 (d : (H.event i).discarded.Carrier),
                 (H.event i).transition.trace.presentation
                   ((H.event i).transition.trace.capping.coreInclusion
@@ -643,11 +644,11 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance_of_spatia
   have ht₂ : t ∈ Ioo d₂ (H.time i.succ) :=
     ⟨((le_max_right _ _).trans (le_max_right _ _)).trans_lt htlow, htend⟩
   choose neck _ hmap using hneck t ht₀
-  let X := SphericalCutCapTransition.ofSmoothCutCapTransition (H.event i).transition hc
+  let X := ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition (H.event i).transition hc
   have hdx : X.presentation (X.capping.coreInclusion (X.tubes.coreBoundarySphere b q)) =
       Sum.inr d :=
     (congrArg (H.event i).transition.presentation
-      (SphericalCutCapTransition.ofSmoothCutCapTransition_coreInclusion
+      (ThreeManifold.Surgery.ofSmoothCutCapTransition_coreInclusion
         (H.event i).transition hc _)).trans
         ((congrFun (H.event i).transition.presentation_eq _).trans hd)
   have hbq : (H.event i).transition.trace.tubes.coreBoundarySphere b q ∉
@@ -670,7 +671,7 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance_of_spatia
       rw [hRone, κ.apply_symm_apply]
     obtain ⟨z, hz, hzp⟩ := hpdiscard
     obtain ⟨_, W, hW⟩ := hcan t ht₁ z hz
-    have hwitness : ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.metric t)
+    have hwitness : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.event i).incoming.flow.metric t)
         eps C1 C (nk.map (nk.center, a)), W.capTubeHasNeckChart eps := hzp ▸ ⟨W, hW⟩
     obtain ⟨W', hW'⟩ := hwitness
     obtain ⟨K, hK, hfront, hdis⟩ := hcap t ht₂ eps C1 C hepscap le_rfl b hb R hR
@@ -678,11 +679,11 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance_of_spatia
     exact X.isPoincareStandard_discardedComponent_of_capCore_cutting_side hK.some b hfront hdis
       q d hdx
 
-open OrientedThreeStage.IncomingSlab
+open DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
   (exists_component_poincareStandard_tolerance_of_spatiallyCanonical) in
 theorem exists_poincareStandardDiscarded_tolerance_of_spatiallyCanonical :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
-      ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
+      ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
         (G : GeometricCutoffRecord H i parameters),
         (∀ j, G.delta j ≤ eps) →
         ∀ C1 C2 q : ℝ, 1 ≤ C2 → 0 < q →
@@ -691,7 +692,7 @@ theorem exists_poincareStandardDiscarded_tolerance_of_spatiallyCanonical :
             (G.neck j).scale) →
           (H.event i).incoming.SpatiallyCanonicalBefore eps C1 C2 q (H.time i.succ) →
           ∀ Ctime : ℝ≥0, (H.event i).incoming.DerivativeBoundBefore Ctime q (H.time i.succ) →
-          SmoothCutCapCompletion (H.event i).transition →
+          ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition →
             (H.event i).poincareStandardDiscarded := by
   obtain ⟨eta₀, heta₀, hboundary⟩ :=
     exists_isPoincareStandard_discarded_boundary_tolerance_of_spatiallyCanonical.{u}
@@ -705,14 +706,14 @@ theorem exists_poincareStandardDiscarded_tolerance_of_spatiallyCanonical :
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
       (H.event i).incoming.lt (H.event i).incoming.flow (H.event i).incoming.equation
-      (by simp [ThreeSpace])
-  let X := SphericalCutCapTransition.ofSmoothCutCapTransition (H.event i).transition hc
+      (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
+  let X := ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition (H.event i).transition hc
   obtain ⟨x, d, hd, hxd⟩ := X.exists_core_presentation_eq_inr_component D
   have hxd' : (H.event i).transition.trace.presentation
       ((H.event i).transition.trace.capping.coreInclusion x) = Sum.inr d :=
     (congrFun (H.event i).transition.presentation_eq _).symm.trans
       ((congrArg (H.event i).transition.presentation
-        (SphericalCutCapTransition.ofSmoothCutCapTransition_coreInclusion
+        (ThreeManifold.Surgery.ofSmoothCutCapTransition_coreInclusion
           (H.event i).transition hc x)).symm.trans hxd)
   have hstd : isPoincareStandard
       ((H.event i).discarded.toClosedOrientedManifold.component
@@ -742,7 +743,7 @@ theorem exists_poincareStandardDiscarded_tolerance_of_spatiallyCanonical :
               Sum.inr d' :=
         (congrFun (H.event i).transition.presentation_eq _).symm.trans
           ((congrArg (H.event i).transition.presentation
-            (SphericalCutCapTransition.ofSmoothCutCapTransition_coreInclusion
+            (ThreeManifold.Surgery.ofSmoothCutCapTransition_coreInclusion
               (H.event i).transition hc y)).symm.trans hd'.symm)
       have hstdb := hboundary eps hep H i parameters G hdelta C1 C2 q hC2 hq
         hprotected hscale hcanonical Ctime hbound Phi hPhi hpinch hc b sphereMark d' hdy

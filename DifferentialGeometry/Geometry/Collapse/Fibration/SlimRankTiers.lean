@@ -14,8 +14,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -119,7 +118,7 @@ theorem slim_marker_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toF
   obtain ⟨hζ, hv⟩ := norm_coordinate_sub_lt_of_block_dist he'0 (by linarith) hA hd
   rw [← map_sub, norm_planeAxis] at hv
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
-  have hloc := marker_localization_lt he'0.le he'1 hℓ le_rfl
+  have hloc := Calculus.marker_localization_lt he'0.le he'1 hℓ le_rfl
   have hv' : |(L.slim.centre i.1 hi).coord q - (L.slim.centre i.1 hi).coord p| <
       10 ^ 5 * Δ / 10 := hv.trans hloc
   have hcutq_ne : L.slim.cutoff i.1 q ≠ 0 := by

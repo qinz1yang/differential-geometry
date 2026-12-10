@@ -14,10 +14,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry.Geometry.Curvature
+open Set
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -31,7 +32,7 @@ theorem scalar_le_two_mul_on_window
     (hK : 0 < K) (hqcan : qcan ≤ K) (hscalar : G.flow.scalar t y ≤ K)
     (htime : Ctime * K * (t - v) ≤ 1 / 2) :
     ∀ w ∈ Icc v t, G.flow.scalar w y ≤ 2 * K := by
-  have hsub : Icc v t ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier :=
+  have hsub : Icc v t ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier :=
     fun _ hw => ⟨hav.trans hw.1, hw.2.trans_lt hts⟩
   have hlip : LipschitzOnWith Ctime
       (fun w => (max K (G.flow.scalar w y))⁻¹) (Icc v t) := by
@@ -63,7 +64,7 @@ theorem scalar_le_two_mul_on_window
     ((inv_le_inv₀ (by positivity : 0 < 2 * K)
       (hK.trans_le (le_max_left K _))).mp hinv)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 end
 
@@ -73,11 +74,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open Set DifferentialGeometry
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -90,8 +91,8 @@ theorem scalar_le_eight_mul_on_window_ball
         Ctime * G.flow.scalar w x ^ 2)
     (hgrad : ∀ w ∈ Ioo v t,
       ∀ z ∈ riemannianBallOf (G.flow.metric w) x (2 * ℓ), q < G.flow.scalar w z →
-      ∀ ξ : TangentSpace ThreeModel z,
-        |scalarDifferential G.flow w z ξ| ≤
+      ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
+        |RicciFlow.Evolution.Curvature.scalarDifferential G.flow w z ξ| ≤
           Cgrad * G.flow.scalar w z * Real.sqrt (G.flow.scalar w z) *
             Real.sqrt ((G.flow.metric w).inner z ξ ξ))
     (hM : 0 < M) (hqM : q ≤ M) (hscalar : G.flow.scalar t x ≤ M)
@@ -104,11 +105,11 @@ theorem scalar_le_eight_mul_on_window_ball
   intro w hw z hz
   have hmax : max (G.flow.scalar w x) (2 * M) = 2 * M :=
     max_eq_right (hcenter w ⟨hw.1.le, hw.2.le⟩)
-  have hbound := scalar_le_four_mul_max_of_ball_gradient G.flow
+  have hbound := RicciFlow.LongTime.scalar_le_four_mul_max_of_ball_gradient G.flow
     (qcan := 2 * M) (t := w) (x := x) (y := z)
     (fun y hy hR ξ => hgrad w hw y hy (by linarith only [hqM, hM, hR]) ξ)
     hℓ (by rw [hmax]; exact mul_pos two_pos hM) (by simpa only [hmax] using hspace) hz
   rw [hmax] at hbound
   exact hbound.trans (le_of_eq (by ring))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

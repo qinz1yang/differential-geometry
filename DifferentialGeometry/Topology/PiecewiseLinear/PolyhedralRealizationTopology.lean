@@ -12,7 +12,7 @@ public import Mathlib.Topology.LocallyFinite
 
 section Polyhedral_Quotient_PolyhedralQuotientBody
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 open Set _root_.Geometry _root_.Topology
 open scoped BigOperators
@@ -23,7 +23,7 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq
 
 def abstractBarycentric (P : PreAbstractSimplicialComplex ι) :
     PreAbstractSimplicialComplex (Finset ι) where
-  faces := {C | C.Nonempty ∧ isFaceChain C ∧ ∀ s ∈ C, s ∈ P.faces}
+  faces := {C | C.Nonempty ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain C ∧ ∀ s ∈ C, s ∈ P.faces}
   isRelLowerSet_faces := by
     intro C hC
     refine ⟨hC.1, fun D hDC hD => ⟨hD, hC.2.1.mono hDC, ?_⟩⟩
@@ -135,24 +135,24 @@ theorem abstractBarycentric_fullVertexSubcomplex [Finite ι]
   classical
   let : Fintype ι := Fintype.ofFinite ι
   ext C
-  change (C.Nonempty ∧ isFaceChain C ∧ ∀ s ∈ C, s ∈ P.faces ∧ (s : Set ι) ⊆ A) ↔
-    (C.Nonempty ∧ isFaceChain C ∧ ∀ s ∈ C, s ∈ P.faces) ∧ ∀ s ∈ C, (s : Set ι) ⊆ A
+  change (C.Nonempty ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain C ∧ ∀ s ∈ C, s ∈ P.faces ∧ (s : Set ι) ⊆ A) ↔
+    (C.Nonempty ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain C ∧ ∀ s ∈ C, s ∈ P.faces) ∧ ∀ s ∈ C, (s : Set ι) ⊆ A
   aesop
 
 theorem mem_standardRealization_fullVertexSubcomplex_iff
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) {x : ι → ℝ}
-    (hx : x ∈ (standardRealization P).space) :
-    x ∈ (standardRealization (fullVertexSubcomplex P A)).space ↔
+    (hx : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization P).space) :
+    x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (fullVertexSubcomplex P A)).space ↔
       ∀ i ∉ A, x i = 0 := by
   classical
   constructor
   · intro h
-    obtain ⟨s, hs, hxs⟩ := (standardRealization_mem_space _ _).mp h
-    have hzero := (mem_standardFace_iff s x).mp hxs |>.2
+    obtain ⟨s, hs, hxs⟩ := (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mem_space _ _).mp h
+    have hzero := (DifferentialGeometry.Topology.SimplicialComplex.Realization.mem_standardFace_iff s x).mp hxs |>.2
     exact fun i hi => hzero i (fun his => hi (hs.2 his))
   · intro hzero
-    obtain ⟨s, hs, hxs⟩ := (standardRealization_mem_space _ _).mp hx
-    have hcoords := (mem_standardFace_iff s x).mp hxs
+    obtain ⟨s, hs, hxs⟩ := (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mem_space _ _).mp hx
+    have hcoords := (DifferentialGeometry.Topology.SimplicialComplex.Realization.mem_standardFace_iff s x).mp hxs
     let t := s.filter (fun i => i ∈ A)
     have htzero : ∀ i ∉ t, x i = 0 := by
       intro i hi
@@ -165,10 +165,10 @@ theorem mem_standardRealization_fullVertexSubcomplex_iff
       have hall : ∀ i, x i = 0 := fun i => htzero i (by simp [hte])
       have hsum := hcoords.1.2
       simp [hall] at hsum
-    apply (standardRealization_mem_space _ _).mpr
+    apply (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mem_space _ _).mpr
     refine ⟨t, ⟨(P.isRelLowerSet_faces hs).2 (Finset.filter_subset _ _) htne,
       fun i hi => (Finset.mem_filter.mp hi).2⟩, ?_⟩
-    exact (mem_standardFace_iff t x).mpr ⟨hcoords.1, htzero⟩
+    exact (DifferentialGeometry.Topology.SimplicialComplex.Realization.mem_standardFace_iff t x).mpr ⟨hcoords.1, htzero⟩
 
 def quotientFaceLabel (A : Set ι) (q : ι → κ) (s : Finset ι) :
     Finset κ ⊕ Finset ι := by
@@ -223,7 +223,7 @@ private theorem image_injective_on_subsets [Finite ι] [Finite κ] {q : ι → �
 
 omit [DecidableEq ι] [Fintype ι] in
 private theorem inside_chain_face_subset_exterior [Finite ι] {C : Finset (Finset ι)}
-    (hC : isFaceChain C) {A : Set ι} {s u : Finset ι}
+    (hC : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain C) {A : Set ι} {s u : Finset ι}
     (hs : s ∈ C) (hu : u ∈ C) (hsA : (s : Set ι) ⊆ A)
     (huA : ¬ (u : Set ι) ⊆ A) : s ⊆ u := by
   classical
@@ -284,18 +284,18 @@ theorem quotientFaceLabel_point_fiber_outside [Finite κ]
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ)
     (hq : ∀ u ∈ P.faces, ((u : Set ι) ∩ A).InjOn q)
     {x y : Finset ι → ℝ}
-    (hx : x ∈ (standardRealization (abstractBarycentric P)).space)
-    (hy : y ∈ (standardRealization (abstractBarycentric P)).space)
-    (hxA : x ∉ (standardRealization
+    (hx : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric P)).space)
+    (hy : y ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric P)).space)
+    (hxA : x ∉ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization
       (abstractBarycentric (fullVertexSubcomplex P A))).space)
-    (hxy : vertexPushforward (quotientFaceLabel A q) x =
-      vertexPushforward (quotientFaceLabel A q) y) : x = y := by
+    (hxy : DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel A q) x =
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel A q) y) : x = y := by
   classical
   let : Fintype κ := Fintype.ofFinite κ
-  obtain ⟨C, hC, hxC⟩ := (standardRealization_mem_space _ _).mp hx
-  obtain ⟨D, hD, hyD⟩ := (standardRealization_mem_space _ _).mp hy
-  have hxcoords := (mem_standardFace_iff C x).mp hxC
-  have hycoords := (mem_standardFace_iff D y).mp hyD
+  obtain ⟨C, hC, hxC⟩ := (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mem_space _ _).mp hx
+  obtain ⟨D, hD, hyD⟩ := (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mem_space _ _).mp hy
+  have hxcoords := (DifferentialGeometry.Topology.SimplicialComplex.Realization.mem_standardFace_iff C x).mp hxC
+  have hycoords := (DifferentialGeometry.Topology.SimplicialComplex.Realization.mem_standardFace_iff D y).mp hyD
   have hex : ∃ u : Finset ι, ¬ (u : Set ι) ⊆ A ∧ x u ≠ 0 := by
     by_contra h
     apply hxA
@@ -309,14 +309,14 @@ theorem quotientFaceLabel_point_fiber_outside [Finite κ]
     fun _ h => (quotientFaceLabel_eq_exterior_iff A q huA).mp h
   have hcoord : x u = y u := by
     have he := congrFun hxy (quotientFaceLabel A q u)
-    simpa only [vertexPushforward_apply_of_unique _ hunique] using he
+    simpa only [DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_apply_of_unique _ hunique] using he
   have huC : u ∈ C := by
     by_contra hu
     exact hxu (hxcoords.2 u hu)
   have huD : u ∈ D := by
     by_contra hu
     exact hxu (hcoord.trans (hycoords.2 u hu))
-  apply vertexPushforward_injective_of_supported (quotientFaceLabel A q)
+  apply DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_injective_of_supported (quotientFaceLabel A q)
     (quotientFaceLabel_injOn_union_of_common_exterior P A q hq hC hD huC huD huA)
     (fun i hi => hxcoords.2 i (fun hiC => hi (Finset.mem_union_left _ hiC)))
     (fun i hi => hycoords.2 i (fun hiD => hi (Finset.mem_union_right _ hiD))) hxy
@@ -326,13 +326,13 @@ theorem quotientFaceLabel_nontrivial_fiber_inside [Finite κ]
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ)
     (hq : ∀ u ∈ P.faces, ((u : Set ι) ∩ A).InjOn q)
     {x y : Finset ι → ℝ}
-    (hx : x ∈ (standardRealization (abstractBarycentric P)).space)
-    (hy : y ∈ (standardRealization (abstractBarycentric P)).space)
+    (hx : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric P)).space)
+    (hy : y ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric P)).space)
     (hne : x ≠ y)
-    (hxy : vertexPushforward (quotientFaceLabel A q) x =
-      vertexPushforward (quotientFaceLabel A q) y) :
-    x ∈ (standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space ∧
-      y ∈ (standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space := by
+    (hxy : DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel A q) x =
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel A q) y) :
+    x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space ∧
+      y ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space := by
   classical
   let : Fintype κ := Fintype.ofFinite κ
   constructor
@@ -344,17 +344,17 @@ theorem quotientFaceLabel_nontrivial_fiber_inside [Finite κ]
 theorem quotientFaceLabel_pushforward_inside
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ)
     {x : Finset ι → ℝ}
-    (hx : x ∈ (standardRealization
+    (hx : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization
       (abstractBarycentric (fullVertexSubcomplex P A))).space) :
-    vertexPushforward (quotientFaceLabel A q) x =
-      vertexPushforward Sum.inl (vertexPushforward (fun s : Finset ι => s.image q) x) := by
+    DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel A q) x =
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward Sum.inl (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (fun s : Finset ι => s.image q) x) := by
   classical
   rw [abstractBarycentric_fullVertexSubcomplex] at hx
-  obtain ⟨C, hC, hxC⟩ := (standardRealization_mem_space _ _).mp hx
+  obtain ⟨C, hC, hxC⟩ := (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mem_space _ _).mp hx
   have hzero : ∀ s : Finset ι, ¬ (s : Set ι) ⊆ A → x s = 0 := by
     intro s hs
-    exact ((mem_standardFace_iff C x).mp hxC).2 s (fun hsC => hs (hC.2 hsC))
-  rw [vertexPushforward_comp_apply]
+    exact ((DifferentialGeometry.Topology.SimplicialComplex.Realization.mem_standardFace_iff C x).mp hxC).2 s (fun hsC => hs (hC.2 hsC))
+  rw [DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_comp_apply]
   change (∑ s, x s • Pi.single (quotientFaceLabel A q s) (1 : ℝ)) =
     ∑ s, x s • Pi.single (Sum.inl (s.image q)) (1 : ℝ)
   apply Finset.sum_congr rfl
@@ -369,14 +369,14 @@ theorem quotientFaceLabel_fiber_iff [Finite κ]
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ)
     (hq : ∀ u ∈ P.faces, ((u : Set ι) ∩ A).InjOn q)
     {x y : Finset ι → ℝ}
-    (hx : x ∈ (standardRealization (abstractBarycentric P)).space)
-    (hy : y ∈ (standardRealization (abstractBarycentric P)).space) :
-    vertexPushforward (quotientFaceLabel A q) x = vertexPushforward (quotientFaceLabel A q) y ↔
+    (hx : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric P)).space)
+    (hy : y ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric P)).space) :
+    DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel A q) x = DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel A q) y ↔
       x = y ∨
-        (x ∈ (standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space ∧
-        y ∈ (standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space ∧
-        vertexPushforward (fun s : Finset ι => s.image q) x =
-          vertexPushforward (fun s : Finset ι => s.image q) y) := by
+        (x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space ∧
+        y ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space ∧
+        DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (fun s : Finset ι => s.image q) x =
+          DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (fun s : Finset ι => s.image q) y) := by
   classical
   let : Fintype κ := Fintype.ofFinite κ
   constructor
@@ -387,7 +387,7 @@ theorem quotientFaceLabel_fiber_iff [Finite κ]
       refine Or.inr ⟨hxA, hyA, ?_⟩
       rw [quotientFaceLabel_pushforward_inside P A q hxA,
         quotientFaceLabel_pushforward_inside P A q hyA] at hxy
-      exact vertexPushforward_injective (Sum.inl : Finset κ → Finset κ ⊕ Finset ι)
+      exact DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_injective (Sum.inl : Finset κ → Finset κ ⊕ Finset ι)
         Sum.inl_injective hxy
   · rintro (rfl | ⟨hxA, hyA, hxy⟩)
     · rfl
@@ -420,90 +420,90 @@ theorem abstractBarycentric_face_card_le [Finite ι] (P : PreAbstractSimplicialC
 
 def polyhedralQuotientComplex (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ) :
     SimplicialComplex ℝ ((Finset κ ⊕ Finset ι) → ℝ) :=
-  standardRealization ((abstractBarycentric P).map (quotientFaceLabel A q))
+  DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization ((abstractBarycentric P).map (quotientFaceLabel A q))
 
 theorem polyhedralQuotientComplex_finite_faces
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ) :
-    (polyhedralQuotientComplex P A q).faces.Finite := standardRealization_finite_faces _
+    (polyhedralQuotientComplex P A q).faces.Finite := DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_finite_faces _
 
 theorem polyhedralQuotientComplex_face_card_le
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ) {n : ℕ}
     (hn : ∀ s ∈ P.faces, s.card ≤ n) :
     ∀ s ∈ (polyhedralQuotientComplex P A q).faces, s.card ≤ n := by
-  apply standardRealization_face_card_le
+  apply DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_face_card_le
   rintro s ⟨C, hC, rfl⟩
   exact Finset.card_image_le.trans (abstractBarycentric_face_card_le P hn C hC)
 
 def polyhedralQuotientMap (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ) :
-    (standardRealization (abstractBarycentric P)).space →
+    (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric P)).space →
       (polyhedralQuotientComplex P A q).space :=
-  standardVertexMap (abstractBarycentric P) (quotientFaceLabel A q)
+  DifferentialGeometry.Topology.SimplicialComplex.Realization.standardVertexMap (abstractBarycentric P) (quotientFaceLabel A q)
 
 theorem isQuotientMap_polyhedralQuotientMap
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ) :
-    IsQuotientMap (polyhedralQuotientMap P A q) := isQuotientMap_standardVertexMap _ _
+    IsQuotientMap (polyhedralQuotientMap P A q) := DifferentialGeometry.Topology.SimplicialComplex.Realization.isQuotientMap_standardVertexMap _ _
 
 def polyhedralQuotientHomeomorph (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ) :
     Quotient (Setoid.ker (polyhedralQuotientMap P A q)) ≃ₜ
       (polyhedralQuotientComplex P A q).space :=
-  standardVertexQuotientHomeomorph _ _
+  DifferentialGeometry.Topology.SimplicialComplex.Realization.standardVertexQuotientHomeomorph _ _
 
 theorem polyhedralQuotient_inside_image
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ) :
-    vertexPushforward (quotientFaceLabel A q) ''
-        (standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space =
-      vertexPushforward (Sum.inl : Finset κ → Finset κ ⊕ Finset ι) ''
-        (standardRealization (abstractBarycentric ((fullVertexSubcomplex P A).map q))).space := by
+    DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel A q) ''
+        (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space =
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (Sum.inl : Finset κ → Finset κ ⊕ Finset ι) ''
+        (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric ((fullVertexSubcomplex P A).map q))).space := by
   calc
-    _ = (vertexPushforward (Sum.inl : Finset κ → Finset κ ⊕ Finset ι) ∘
-        vertexPushforward (fun s : Finset ι => s.image q)) ''
-        (standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space :=
+    _ = (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (Sum.inl : Finset κ → Finset κ ⊕ Finset ι) ∘
+        DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (fun s : Finset ι => s.image q)) ''
+        (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (fullVertexSubcomplex P A))).space :=
       Set.image_congr (fun _ hx => quotientFaceLabel_pushforward_inside P A q hx)
-    _ = _ := by rw [Set.image_comp, vertexPushforward_image_space, ← abstractBarycentric_map]
+    _ = _ := by rw [Set.image_comp, DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_image_space, ← abstractBarycentric_map]
 
 def polyhedralQuotientInsideMap
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ) :
-    (standardRealization (abstractBarycentric ((fullVertexSubcomplex P A).map q))).space →
+    (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric ((fullVertexSubcomplex P A).map q))).space →
       (polyhedralQuotientComplex P A q).space := by
   intro y
-  refine ⟨vertexPushforward Sum.inl y.val, ?_⟩
+  refine ⟨DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward Sum.inl y.val, ?_⟩
   have hy := (polyhedralQuotient_inside_image P A q).symm.subset
-    (mem_image_of_mem (vertexPushforward (Sum.inl : Finset κ → Finset κ ⊕ Finset ι)) y.property)
+    (mem_image_of_mem (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (Sum.inl : Finset κ → Finset κ ⊕ Finset ι)) y.property)
   obtain ⟨x, hx, hxy⟩ := hy
-  have hxP : x ∈ (standardRealization (abstractBarycentric P)).space :=
-    standardRealization_mono (abstractBarycentric_mono
+  have hxP : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric P)).space :=
+    DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mono (abstractBarycentric_mono
       (show fullVertexSubcomplex P A ≤ P from fun _ hs => hs.1)) hx
-  exact hxy ▸ (vertexPushforward_image_space (abstractBarycentric P)
+  exact hxy ▸ (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_image_space (abstractBarycentric P)
     (quotientFaceLabel A q)).subset (mem_image_of_mem _ hxP)
 
 theorem isClosedEmbedding_polyhedralQuotientInsideMap
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ) :
     IsClosedEmbedding (polyhedralQuotientInsideMap P A q) := by
   apply Continuous.isClosedEmbedding
-  · exact ((vertexPushforward (Sum.inl : Finset κ → Finset κ ⊕ Finset ι)).continuous_of_finiteDimensional.comp
+  · exact ((DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (Sum.inl : Finset κ → Finset κ ⊕ Finset ι)).continuous_of_finiteDimensional.comp
       continuous_subtype_val).subtype_mk _
   · intro x y hxy
-    exact Subtype.ext (vertexPushforward_injective _ Sum.inl_injective (congrArg Subtype.val hxy))
+    exact Subtype.ext (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward_injective _ Sum.inl_injective (congrArg Subtype.val hxy))
 
 theorem range_polyhedralQuotientInsideMap
     (P : PreAbstractSimplicialComplex ι) (A : Set ι) (q : ι → κ) :
     Set.range (polyhedralQuotientInsideMap P A q) =
       polyhedralQuotientMap P A q ''
-        {x | x.val ∈ (standardRealization
+        {x | x.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization
           (abstractBarycentric (fullVertexSubcomplex P A))).space} := by
   ext z
   constructor
   · rintro ⟨y, rfl⟩
     have hy := (polyhedralQuotient_inside_image P A q).symm.subset
-      (mem_image_of_mem (vertexPushforward (Sum.inl : Finset κ → Finset κ ⊕ Finset ι)) y.property)
+      (mem_image_of_mem (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (Sum.inl : Finset κ → Finset κ ⊕ Finset ι)) y.property)
     obtain ⟨x, hx, hxy⟩ := hy
-    have hxP : x ∈ (standardRealization (abstractBarycentric P)).space :=
-      standardRealization_mono (abstractBarycentric_mono
+    have hxP : x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric P)).space :=
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization_mono (abstractBarycentric_mono
         (show fullVertexSubcomplex P A ≤ P from fun _ hs => hs.1)) hx
     exact ⟨⟨x, hxP⟩, hx, Subtype.ext hxy⟩
   · rintro ⟨x, hx, rfl⟩
     obtain ⟨y, hy, hyx⟩ := (polyhedralQuotient_inside_image P A q).subset
-      (mem_image_of_mem (vertexPushforward (quotientFaceLabel A q)) hx)
+      (mem_image_of_mem (DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel A q)) hx)
     exact ⟨⟨y, hy⟩, Subtype.ext hyx⟩
 
 omit [DecidableEq ι] [Fintype ι] [Fintype κ] in
@@ -525,23 +525,23 @@ def subcomplexQuotientComplex (P D : PreAbstractSimplicialComplex ι) (q : ι �
   polyhedralQuotientComplex (abstractBarycentric P) D.faces (fun s : Finset ι => s.image q)
 
 def subcomplexQuotientMap (P D : PreAbstractSimplicialComplex ι) (q : ι → κ) :
-    (standardRealization (abstractBarycentric (abstractBarycentric P))).space →
+    (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric P))).space →
       (subcomplexQuotientComplex P D q).space :=
   polyhedralQuotientMap (abstractBarycentric P) D.faces (fun s : Finset ι => s.image q)
 
 theorem subcomplexQuotientMap_fiber_iff
     (P D : PreAbstractSimplicialComplex ι) (hDP : D ≤ P) (q : ι → κ)
     (hq : ∀ s ∈ D.faces, (s : Set ι).InjOn q)
-    (x y : (standardRealization (abstractBarycentric (abstractBarycentric P))).space) :
+    (x y : (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric P))).space) :
     subcomplexQuotientMap P D q x = subcomplexQuotientMap P D q y ↔
       x = y ∨
-        (x.val ∈ (standardRealization (abstractBarycentric (abstractBarycentric D))).space ∧
-        y.val ∈ (standardRealization (abstractBarycentric (abstractBarycentric D))).space ∧
-        vertexPushforward (fun C : Finset (Finset ι) => C.image (fun s => s.image q)) x.val =
-          vertexPushforward (fun C : Finset (Finset ι) => C.image (fun s => s.image q)) y.val) := by
+        (x.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric D))).space ∧
+        y.val ∈ (DifferentialGeometry.Topology.SimplicialComplex.Realization.standardRealization (abstractBarycentric (abstractBarycentric D))).space ∧
+        DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (fun C : Finset (Finset ι) => C.image (fun s => s.image q)) x.val =
+          DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (fun C : Finset (Finset ι) => C.image (fun s => s.image q)) y.val) := by
   rw [Subtype.ext_iff]
-  change vertexPushforward (quotientFaceLabel D.faces (fun s : Finset ι => s.image q)) x.val =
-      vertexPushforward (quotientFaceLabel D.faces (fun s : Finset ι => s.image q)) y.val ↔ _
+  change DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel D.faces (fun s : Finset ι => s.image q)) x.val =
+      DifferentialGeometry.Topology.SimplicialComplex.Realization.vertexPushforward (quotientFaceLabel D.faces (fun s : Finset ι => s.image q)) y.val ↔ _
   rw [quotientFaceLabel_fiber_iff (abstractBarycentric P) D.faces _
     (faceImage_injOn_barycentric_subcomplex P D q hq) x.property y.property,
     ← abstractBarycentric_subcomplex_full hDP]
@@ -569,13 +569,13 @@ def subcomplexQuotientHomeomorph
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear
 
 end Polyhedral_Quotient_PolyhedralQuotientBody
 
 section Polyhedral_Maps_PiecewiseLinearBody
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 open Set Metric _root_.Topology _root_.Geometry
 open scoped ContinuousMap
@@ -711,6 +711,6 @@ theorem interpolateVertices_norm_sub_lt (K : SimplicialComplex ℝ E) (hK : K.fa
     ‖w v - g x‖ ≤ ‖w v - g v'‖ + ‖g v' - g x‖ := norm_sub_le_norm_sub_add_norm_sub _ _ _
     _ < ε + δ := add_lt_add (hw v hvv) (hg ⟨s, hs⟩ v' x hv' hx)
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear
 
 end Polyhedral_Maps_PiecewiseLinearBody

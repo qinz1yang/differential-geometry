@@ -14,10 +14,9 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -27,8 +26,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -58,7 +57,7 @@ theorem complete_hinge_sq
     intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm o v
   have hspeed : g.inner (sigma a)
       (curveVelocity (I := I) sigma a) (curveVelocity (I := I) sigma a) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm o u a).trans hu
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm o u a).trans hu
   let W : TangentSpace I (sigma a) := (-a) • curveVelocity (I := I) sigma a
   let rev : ℝ → M := intrinsicGeodesic (I := I) g hEnorm (sigma a) W
   have hrev : rev = fun t => sigma ((-a) * t + a) := by
@@ -68,7 +67,7 @@ theorem complete_hinge_sq
           (curveVelocity (I := I) sigma a) ((-a) * t) :=
         intrinsicGeo_smul_apply (I := I) g hEnorm (sigma a)
           (curveVelocity (I := I) sigma a) (-a) t
-      _ = _ := (congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm o u a)
+      _ = _ := (congrFun (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm o u a)
         ((-a) * t)).symm
   have htime : (-a) * 1 + a = 0 := by ring
   have hrev1 : rev 1 = o := by

@@ -33,14 +33,14 @@ noncomputable section
 
 open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -53,7 +53,7 @@ theorem compact_nonneg_cone_radial_witnesses {N : Type*} [mN : MetricSpace N] [C
     (hsec : ∀ y, SectionalBoundedBelowAt g y 0) (n : N) {δ ε e : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
     (hε : 0 < ε) (hε1 : ε < 1) (he : 0 < e) (he1 : e < 1 / 40) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N PUnit (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n PUnit.unit δ) ∧
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox N PUnit (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n PUnit.unit δ) ∧
       (letI := mN.rescale R⁻¹ (inv_pos.mpr hR)
       ∃ F : N → ℝ, (∀ x, |F x - Metric.infDist x {n}| < e) ∧ F n = 0 ∧
         ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => annularCutoff cutoffProfile (F x))) := by
@@ -71,4 +71,4 @@ theorem compact_nonneg_cone_radial_witnesses {N : Type*} [mN : MetricSpace N] [C
   exact ⟨hKL, F, hclose, hn, hsmooth⟩
 
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

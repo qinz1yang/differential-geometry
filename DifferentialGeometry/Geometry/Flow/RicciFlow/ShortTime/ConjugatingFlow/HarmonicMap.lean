@@ -13,10 +13,9 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.RicciFlow.ShortTime.ConjugatingFlow
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -51,19 +50,19 @@ theorem harmonic_map_flow_inverse_metric_has_deTurck_derivative
     (hgram_RF : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_RF p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_RF p.1) x₀ p.2 i j)
         (Set.Ioo (0 : ℝ) T ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt
         (fun s : ℝ =>
-          (Diffeomorph.pullbackMetric (g_RF s) (Ψ_fam s).symm).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg
-          (Diffeomorph.pullbackMetric (g_RF t) (Ψ_fam t).symm) x v w)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF s) (Ψ_fam s).symm).inner x v w)
+        (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF t) (Ψ_fam t).symm) x v w)
         (Set.Ici 0) t := by
   let W : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun s =>
     deTurckVF (I := I)
-      (Diffeomorph.pullbackMetric (g_RF s) (Ψ_fam s).symm) g_bg
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_RF s) (Ψ_fam s).symm) g_bg
   refine ricci_pullback (I := I) g_RF g_bg T (fun s => (Ψ_fam s).symm)
     hRF_deriv ?_ hsymm_joint hgram_RF
   intro x t ht
@@ -73,6 +72,6 @@ theorem harmonic_map_flow_inverse_metric_has_deTurck_derivative
         harmonic_map_flow_has_negative_deTurck_velocity (I := I) g_RF g_bg T Ψ_fam hHMF y t ht)
     hjoint hsymm_joint x t ht
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.RicciFlow.ShortTime.ConjugatingFlow
 
 end

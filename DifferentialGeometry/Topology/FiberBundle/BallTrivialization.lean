@@ -18,7 +18,7 @@ open Set Function Bundle Metric
 open DifferentialGeometry.Analysis.ODE DifferentialGeometry.Topology.Manifold
 open scoped ContDiff Manifold Topology BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.Topology.Ehresmann
+namespace DifferentialGeometry.Topology.FiberBundle
 
 section VectorSpace
 
@@ -38,7 +38,7 @@ theorem contMDiff_modelTangentSection_of_contDiff {v : F → F} (hv : ContDiff �
 private theorem compactSupportFlowDiffeomorph_eq_add_smul {v : F → F} (hv : ContDiff ℝ ∞ v)
     (hc : HasCompactSupport v) {S : Set F} (hS : IsOpen S) (hSc : Convex ℝ S) {e : F}
     (hvS : ∀ w ∈ S, v w = e) {w : F} {t : ℝ} (hw : w ∈ S) (hwt : w + t • e ∈ S) :
-    compactSupportFlowDiffeomorph (I := 𝓘(ℝ, F)) v
+    Ehresmann.compactSupportFlowDiffeomorph (I := 𝓘(ℝ, F)) v
       (contMDiff_modelTangentSection_of_contDiff hv) hc t w = w + t • e := by
   set T : Set ℝ := {s | w + s • e ∈ S} with hTdef
   have hTo : IsOpen T := hS.preimage (continuous_const.add (continuous_id.smul continuous_const))
@@ -217,18 +217,18 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 omit [NormedSpace ℝ F] in
 theorem mem_normedBallOpens_iff {r : ℝ} {w : F} :
-    w ∈ normedBallOpens (F := F) r ↔ ‖w‖ < r := by
+    w ∈ BallTrivialization.normedBallOpens (F := F) r ↔ ‖w‖ < r := by
   change w ∈ ball (0 : F) r ↔ _
   rw [mem_ball, dist_zero_right]
 
 omit [NormedSpace ℝ F] in
 theorem zero_mem_normedBallOpens {r : ℝ} (hr : 0 < r) :
-    (0 : F) ∈ normedBallOpens (F := F) r :=
+    (0 : F) ∈ BallTrivialization.normedBallOpens (F := F) r :=
   mem_normedBallOpens_iff.mpr (by simpa using hr)
 
 omit [NormedSpace ℝ F] in
-theorem mem_normedBallInner_iff {r R : ℝ} {z : normedBallOpens (F := F) r} :
-    z ∈ normedBallInner r R ↔ ‖(z : F)‖ < R := by
+theorem mem_normedBallInner_iff {r R : ℝ} {z : BallTrivialization.normedBallOpens (F := F) r} :
+    z ∈ BallTrivialization.normedBallInner r R ↔ ‖(z : F)‖ < R := by
   change (z : F) ∈ ball (0 : F) R ↔ _
   rw [mem_ball, dist_zero_right]
 
@@ -240,27 +240,27 @@ theorem exists_trivialization_over_normedBallInner_of_proper
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M]
-    (f : M → normedBallOpens (F := F) r) (hf : ContMDiff I 𝓘(ℝ, F) ∞ f)
+    (f : M → BallTrivialization.normedBallOpens (F := F) r) (hf : ContMDiff I 𝓘(ℝ, F) ∞ f)
     (hp : IsProperMap f)
     (hreg : ∀ x, Surjective (mfderiv I 𝓘(ℝ, F) f x))
     {R : ℝ} (hR : 0 < R) (hRr : R < r) :
-    let y₀ : normedBallOpens (F := F) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+    let y₀ : BallTrivialization.normedBallOpens (F := F) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
     letI : ChartedSpace (Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ)
         {x : M // f x = y₀} :=
       regularFiberChartedSpace f y₀ hf (fun x _ => hreg x)
     let U : TopologicalSpace.Opens M :=
-      ⟨f ⁻¹' normedBallInner (F := F) r R,
-        (normedBallInner (F := F) r R).isOpen.preimage hf.continuous⟩
-    ∃ (hy : y₀ ∈ normedBallInner (F := F) r R) (Θ : Diffeomorph
+      ⟨f ⁻¹' BallTrivialization.normedBallInner (F := F) r R,
+        (BallTrivialization.normedBallInner (F := F) r R).isOpen.preimage hf.continuous⟩
+    ∃ (hy : y₀ ∈ BallTrivialization.normedBallInner (F := F) r R) (Θ : Diffeomorph
         (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ).prod 𝓘(ℝ, F)) I
-        ({x : M // f x = y₀} × normedBallInner (F := F) r R) U ∞),
+        ({x : M // f x = y₀} × BallTrivialization.normedBallInner (F := F) r R) U ∞),
       (∀ p, f (Θ p).1 = p.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) := by
   intro y₀
   dsimp only
-  have hy : y₀ ∈ normedBallInner (F := F) r R :=
+  have hy : y₀ ∈ BallTrivialization.normedBallInner (F := F) r R :=
     mem_normedBallInner_iff.mpr (by simpa [y₀] using hR)
-  let N := normedBallOpens (F := F) r
-  let Q := normedBallInner (F := F) r R
+  let N := BallTrivialization.normedBallOpens (F := F) r
+  let Q := BallTrivialization.normedBallInner (F := F) r R
   let n := Module.finrank ℝ F
   let ob : OrthonormalBasis (Fin n) ℝ F := stdOrthonormalBasis ℝ F
   let b : ContDiffBump (0 : F) :=
@@ -294,18 +294,18 @@ theorem exists_trivialization_over_normedBallInner_of_proper
       exact hVc i
     exact hK.of_isClosed_subset (isClosed_tsupport _)
       (tsupport_comp_subset_preimage (V i) continuous_subtype_val)
-  have hlift := fun i => exists_compactlySupported_relatedFlow_of_surjective f hp hf hreg
+  have hlift := fun i => Ehresmann.exists_compactlySupported_relatedFlow_of_surjective f hp hf hreg
     (Z i) (hZ i) (hZc i)
   choose X hXc hrelX hsuppX hflow using hlift
   let d : Fin n → ℝ → N ≃ₘ⟮𝓘(ℝ, F), 𝓘(ℝ, F)⟯ N :=
-    fun i => compactSupportFlowDiffeomorph (Z i) (hZ i) (hZc i)
+    fun i => Ehresmann.compactSupportFlowDiffeomorph (Z i) (hZ i) (hZc i)
   let D : Fin n → ℝ → M ≃ₘ⟮I, I⟯ M := fun i =>
-    compactSupportFlowDiffeomorph (X i) (X i).contMDiff (hXc i)
+    Ehresmann.compactSupportFlowDiffeomorph (X i) (X i).contMDiff (hXc i)
   have hbase : ∀ i t (z : N), (d i t z : F) =
-      compactSupportFlowDiffeomorph (I := 𝓘(ℝ, F)) (V i)
+      Ehresmann.compactSupportFlowDiffeomorph (I := 𝓘(ℝ, F)) (V i)
         (contMDiff_modelTangentSection_of_contDiff (hV i)) (hVc i) t z.1 := by
     intro i t z
-    exact compactSupportFlowDiffeomorph_map_of_mfderiv_eq (Subtype.val : N → F)
+    exact Ehresmann.compactSupportFlowDiffeomorph_map_of_mfderiv_eq (Subtype.val : N → F)
       contMDiff_subtype_val (Z i) (hZ i) (hZc i) (V i)
       (contMDiff_modelTangentSection_of_contDiff (hV i)) (hVc i)
       (fun z => DifferentialGeometry.mfderiv_subtype_val_apply
@@ -413,7 +413,7 @@ theorem exists_trivialization_over_normedBallInner_of_proper
     have hrepr : (z : F) = ∑ i, ⟪ob i, (z : F)⟫ • ob i := (ob.sum_repr' (z : F)).symm
     simpa [σ, e, y₀] using hrepr.symm
   have hD0 : Dl 0 = Diffeomorph.refl I M ∞ :=
-    diffeomorphList_zero D (fun i => compactSupportFlowDiffeomorph_zero (X i) (X i).contMDiff
+    diffeomorphList_zero D (fun i => Ehresmann.compactSupportFlowDiffeomorph_zero (X i) (X i).contMDiff
       (hXc i)) l
   exact ⟨hy, exists_trivialization_of_related_family_of_section f hf hreg y₀ Dl dl
     (contMDiff_diffeomorphList D hDj l) (contMDiff_diffeomorphList_symm D hDji l)
@@ -421,7 +421,7 @@ theorem exists_trivialization_over_normedBallInner_of_proper
 
 private noncomputable def innerBallEquiv (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
     (r R : ℝ) (hRr : R < r) :
-    normedBallInner (F := F) r R ≃ₘ⟮𝓘(ℝ, F), 𝓘(ℝ, F)⟯ normedBallOpens (F := F) R where
+    BallTrivialization.normedBallInner (F := F) r R ≃ₘ⟮𝓘(ℝ, F), 𝓘(ℝ, F)⟯ BallTrivialization.normedBallOpens (F := F) R where
   toEquiv :=
     { toFun := fun z => ⟨z.1.1, z.2⟩
       invFun := fun w => ⟨⟨w.1, mem_normedBallOpens_iff.mpr
@@ -429,20 +429,20 @@ private noncomputable def innerBallEquiv (F : Type*) [NormedAddCommGroup F] [Nor
       left_inv := fun z => Subtype.ext (Subtype.ext rfl)
       right_inv := fun w => Subtype.ext rfl }
   contMDiff_toFun := by
-    apply (ContMDiff.subtypeVal_comp_iff (normedBallOpens (F := F) R)
-      (fun z : normedBallInner (F := F) r R => (⟨z.1.1, z.2⟩ : normedBallOpens (F := F) R))).mp
-    exact (contMDiff_subtype_val (U := normedBallOpens (F := F) r)).comp
-      (contMDiff_subtype_val (U := normedBallInner (F := F) r R))
+    apply (ContMDiff.subtypeVal_comp_iff (BallTrivialization.normedBallOpens (F := F) R)
+      (fun z : BallTrivialization.normedBallInner (F := F) r R => (⟨z.1.1, z.2⟩ : BallTrivialization.normedBallOpens (F := F) R))).mp
+    exact (contMDiff_subtype_val (U := BallTrivialization.normedBallOpens (F := F) r)).comp
+      (contMDiff_subtype_val (U := BallTrivialization.normedBallInner (F := F) r R))
   contMDiff_invFun := by
-    apply (ContMDiff.subtypeVal_comp_iff (normedBallInner (F := F) r R)
-      (fun w : normedBallOpens (F := F) R =>
+    apply (ContMDiff.subtypeVal_comp_iff (BallTrivialization.normedBallInner (F := F) r R)
+      (fun w : BallTrivialization.normedBallOpens (F := F) R =>
         (⟨⟨w.1, mem_normedBallOpens_iff.mpr
           ((mem_normedBallOpens_iff.mp w.2).trans hRr)⟩, w.2⟩ :
-            normedBallInner (F := F) r R))).mp
-    apply (ContMDiff.subtypeVal_comp_iff (normedBallOpens (F := F) r)
-      (fun w : normedBallOpens (F := F) R =>
+            BallTrivialization.normedBallInner (F := F) r R))).mp
+    apply (ContMDiff.subtypeVal_comp_iff (BallTrivialization.normedBallOpens (F := F) r)
+      (fun w : BallTrivialization.normedBallOpens (F := F) R =>
         (⟨w.1, mem_normedBallOpens_iff.mpr
-          ((mem_normedBallOpens_iff.mp w.2).trans hRr)⟩ : normedBallOpens (F := F) r))).mp
+          ((mem_normedBallOpens_iff.mp w.2).trans hRr)⟩ : BallTrivialization.normedBallOpens (F := F) r))).mp
     exact contMDiff_subtype_val
 
 theorem exists_trivialization_over_ball_of_proper
@@ -451,23 +451,23 @@ theorem exists_trivialization_over_ball_of_proper
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M]
-    (f : M → normedBallOpens (F := F) r)
+    (f : M → BallTrivialization.normedBallOpens (F := F) r)
     (hf : ContMDiff I 𝓘(ℝ, F) ∞ f) (hp : IsProperMap f)
     (hreg : ∀ x, Surjective (mfderiv I 𝓘(ℝ, F) f x))
     {R : ℝ} (hR : 0 < R) (hRr : R < r) :
-    let y₀ : normedBallOpens (F := F) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+    let y₀ : BallTrivialization.normedBallOpens (F := F) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
     letI : ChartedSpace (Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ)
         {x : M // f x = y₀} :=
       regularFiberChartedSpace f y₀ hf (fun x _ => hreg x)
     let U : TopologicalSpace.Opens M :=
-      ⟨f ⁻¹' (Subtype.val ⁻¹' (normedBallOpens (F := F) R : Set F)),
-        (normedBallOpens (F := F) R).isOpen.preimage (continuous_subtype_val.comp hf.continuous)⟩
+      ⟨f ⁻¹' (Subtype.val ⁻¹' (BallTrivialization.normedBallOpens (F := F) R : Set F)),
+        (BallTrivialization.normedBallOpens (F := F) R).isOpen.preimage (continuous_subtype_val.comp hf.continuous)⟩
     ∃ Θ : Diffeomorph
         (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ).prod 𝓘(ℝ, F)) I
-        ({x : M // f x = y₀} × normedBallOpens (F := F) R) U ∞,
+        ({x : M // f x = y₀} × BallTrivialization.normedBallOpens (F := F) R) U ∞,
       (∀ p, f (Θ p).1 = p.2.1) ∧
         ∀ x, (Θ (x, ⟨0, zero_mem_normedBallOpens (r := R) hR⟩)).1 = x.1 := by
-  let y0 : normedBallOpens (F := F) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+  let y0 : BallTrivialization.normedBallOpens (F := F) r := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
   let _ : ChartedSpace (Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) {x : M // f x = y0} :=
     regularFiberChartedSpace f y0 hf (fun x _ => hreg x)
   obtain ⟨hy, Θ, hproj, hzero⟩ :=
@@ -476,19 +476,19 @@ theorem exists_trivialization_over_ball_of_proper
   let Ψ : Diffeomorph
       (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ).prod 𝓘(ℝ, F))
       (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ).prod 𝓘(ℝ, F))
-      ({x : M // f x = y0} × normedBallOpens (F := F) R)
-      ({x : M // f x = y0} × normedBallInner (F := F) r R) ∞ :=
+      ({x : M // f x = y0} × BallTrivialization.normedBallOpens (F := F) R)
+      ({x : M // f x = y0} × BallTrivialization.normedBallInner (F := F) r R) ∞ :=
     Diffeomorph.prodCongr (Diffeomorph.refl _ _ ∞) e.symm
   refine ⟨Ψ.trans Θ, ?_, ?_⟩
   · intro p
-    change ((f (Θ (Ψ p)).1 : normedBallOpens (F := F) r) : F) = p.2.1
-    have hval : (((e.symm p.2 : normedBallInner (F := F) r R).1 :
-        normedBallOpens (F := F) r) : F) = p.2.1 := rfl
+    change ((f (Θ (Ψ p)).1 : BallTrivialization.normedBallOpens (F := F) r) : F) = p.2.1
+    have hval : (((e.symm p.2 : BallTrivialization.normedBallInner (F := F) r R).1 :
+        BallTrivialization.normedBallOpens (F := F) r) : F) = p.2.1 := rfl
     simpa [Ψ, hval] using
-      congrArg (fun z : normedBallOpens (F := F) r => (z : F)) (hproj (Ψ p))
+      congrArg (fun z : BallTrivialization.normedBallOpens (F := F) r => (z : F)) (hproj (Ψ p))
   · intro x
-    let z0 : normedBallOpens (F := F) R := ⟨0, zero_mem_normedBallOpens (r := R) hR⟩
-    let a : normedBallInner (F := F) r R := ⟨y0, hy⟩
+    let z0 : BallTrivialization.normedBallOpens (F := F) R := ⟨0, zero_mem_normedBallOpens (r := R) hR⟩
+    let a : BallTrivialization.normedBallInner (F := F) r R := ⟨y0, hy⟩
     have hzero0 : e a = z0 := by
       ext
       rfl
@@ -497,4 +497,4 @@ theorem exists_trivialization_over_ball_of_proper
     change ((Θ (Ψ (x, z0))).1 : M) = x.1
     simpa [Ψ, hsymm, a, z0] using hzero x
 
-end DifferentialGeometry.Topology.Ehresmann
+end DifferentialGeometry.Topology.FiberBundle

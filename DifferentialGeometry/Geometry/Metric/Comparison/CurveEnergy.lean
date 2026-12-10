@@ -16,9 +16,9 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ENNReal Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -89,7 +89,7 @@ theorem arcLength_le_energy (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a
       g.inner (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))) (Set.Icc a b)) :
-    Variation.arcLength (I := I) g γ a b ≤
+    Comparison.Variation.Curve.arcLength (I := I) g γ a b ≤
       Real.sqrt (b - a) * Real.sqrt (curveEnergy (I := I) g γ a b) := by
   exact DifferentialGeometry.Analysis.integral_sqrt_le_sqrt_mul_sqrt_integral hab
     (fun t _ => by
@@ -110,8 +110,8 @@ theorem edistOf_le_energy (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b
         (Real.sqrt (b - a) * Real.sqrt (curveEnergy (I := I) g γ a b)) := by
   let rb : RiemannianBundle (TangentSpace I : M → Type _) :=
     ⟨g.toRiemannianMetric⟩
-  have hdist := Geodesic.riemannianEDist_le_arcLength (I := I) g hab hγ
-    (fun t _ => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g (γ t)
+  have hdist := Comparison.Variation.Curve.riemannianEDist_le_arcLength (I := I) g hab hγ
+    (fun t _ => TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g (γ t)
       (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
   have hlength := arcLength_le_energy (I := I) g hab hE
   simpa only [riemannianEDistOf] using
@@ -130,6 +130,6 @@ theorem edistOf_le_budget (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b
     (ENNReal.ofReal_le_ofReal ?_)
   exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hEC) (Real.sqrt_nonneg _)
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.Comparison

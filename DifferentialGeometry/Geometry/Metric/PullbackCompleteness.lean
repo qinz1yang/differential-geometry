@@ -27,7 +27,7 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 omit [FiniteDimensional ℝ F] [T2Space N] in
 theorem riemannianEDistOf_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x y : M) :
-    riemannianEDistOf (I := I) (Diffeomorph.pullbackMetricCross g Φ) x y =
+    riemannianEDistOf (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x y =
       riemannianEDistOf (I := J) g (Φ x) (Φ y) := by
   let : T2Space N := Φ.toHomeomorph.t2Space
   let : FiniteDimensional ℝ (TangentSpace I x) :=
@@ -40,14 +40,14 @@ theorem riemannianEDistOf_pullbackMetricCross
 
 namespace RiemannianMetricComplete
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem pullbackCross
     [SigmaCompactSpace M] [SigmaCompactSpace N]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (hg : RiemannianMetricComplete (I := J) g) :
     RiemannianMetricComplete (I := I)
-      (Diffeomorph.pullbackMetricCross g Φ) :=
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) :=
   DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_pullbackMetricCross
     (I := I) (J := J) hg Φ
 

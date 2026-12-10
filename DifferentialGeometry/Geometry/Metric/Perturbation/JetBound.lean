@@ -7,17 +7,8 @@ public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDi
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric
-  (covariantTensorInnerPointwise
-   lowerAllUpperIndices
-   lowerAllUpperIndices_apply
-   riemannianFiberNormSq
-   riemannianFiberNormSq_eq_tensorInnerPointwise
-   tensorInnerPointwise
-   tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise lowerAllUpperIndices lowerAllUpperIndices_apply tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -26,17 +17,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Perturbation
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-local instance JetBound.tensorRSNormedAddCommGroupOfRiemannianBundle
+local instance tensorRSNormedAddCommGroupOfRiemannianBundle
     (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y)] (x : M) :
     NormedAddCommGroup (TensorRSSpace r s I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
@@ -109,7 +97,7 @@ theorem uniformCurvatureSup_singleLink_of_diff
   classical
   have hΛ0 : (0 : ℝ) < Λ := lt_of_lt_of_le one_pos hΛ
   obtain ⟨Kb, hKb0, hKb⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
   refine ⟨Λ ^ 2 * (Cd + Real.sqrt Kb),
     mul_nonneg (sq_nonneg _) (add_nonneg hCd (Real.sqrt_nonneg _)), ?_⟩
   intro x v w u
@@ -198,8 +186,8 @@ theorem uniformCurvatureSup_singleLink
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn Set.univ 2 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn Set.univ 2 g₀ gBase Λ) :
     ∃ F : ℝ, 0 ≤ F ∧
       ∀ (x : M) (v w u : TangentSpace I x),
         g₀.inner x
@@ -211,7 +199,7 @@ theorem uniformCurvatureSup_singleLink
   have hB0 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) * (Λ - 1) + 2 * Λ :=
     add_nonneg (mul_nonneg (Nat.cast_nonneg _) hΛ1) (by linarith)
   obtain ⟨Cd, hCd0, hCd⟩ :=
-    exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope (I := I) (M := M)
+    Analysis.Calculus.MetricPerturbation.exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope (I := I) (M := M)
       gBase (δ₀ := Λ - 1) (by linarith : Λ - 1 < 1)
       ((Module.finrank ℝ E : ℝ) * (Λ - 1) + 2 * Λ) hB0
   have hdiff : ∀ (x : M) (v w u : TangentSpace I x),
@@ -224,9 +212,9 @@ theorem uniformCurvatureSup_singleLink
     intro x v w u
     exact hCd g₀ (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) (δ := Λ - 1)
       (le_of_eq (max_eq_left hΛ1).symm)
-      (Geometry.Metric.metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp)
-      (fun x v w => Geometry.Metric.metricDifference_tie (I := I) (M := M) gBase g₀ x v w) x
-      (Geometry.Metric.metricDifference_jetEnvelope_le (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x) v w u
+      (Analysis.Calculus.MetricPerturbation.metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp)
+      (fun x v w => Analysis.Calculus.MetricPerturbation.metricDifference_tie (I := I) (M := M) gBase g₀ x v w) x
+      (Analysis.Calculus.MetricPerturbation.metricDifference_jetEnvelope_le (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x) v w u
   exact uniformCurvatureSup_singleLink_of_diff (I := I) (M := M) gBase g₀ hΛ hcomp hCd0 hdiff
 
 noncomputable def convexCombPath (g₀ gBase : SmoothRiemannianMetric I M) (t : ℝ)
@@ -273,12 +261,12 @@ omit [NeZero (Module.finrank ℝ E)]
   in
 theorem metricTensorField_convexCombPath (g₀ gBase : SmoothRiemannianMetric I M) (t : ℝ)
     (ht : t ∈ Set.Icc (0 : ℝ) 1) :
-    metricTensorField (convexCombPath g₀ gBase t ht) =
-      t • metricTensorField g₀ + (1 - t) • metricTensorField gBase := by
+    MetricCompatibility.Tensor.metricTensorField (convexCombPath g₀ gBase t ht) =
+      t • MetricCompatibility.Tensor.metricTensorField g₀ + (1 - t) • MetricCompatibility.Tensor.metricTensorField gBase := by
   refine DFunLike.ext _ _ (fun x => ?_)
   refine DFunLike.ext _ _ (fun v => ?_)
   simp only [ContMDiffSection.coe_add, ContMDiffSection.coe_smul, Pi.add_apply, Pi.smul_apply,
-    add_apply, Tensor0SSpace.smul_apply, metricTensorField_apply,
+    add_apply, Tensor0SSpace.smul_apply, MetricCompatibility.Tensor.metricTensorField_apply,
     convexCombPath_inner, smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -313,8 +301,8 @@ omit [NeZero (Module.finrank ℝ E)]
   in
 theorem convexCombPath_jetBound (g₀ gBase : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ0 : 0 ≤ Λ) (a : ℕ) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1)
-    (hjet : MetricCovDerivOrderBoundOn Set.univ (a + 1) g₀ gBase Λ) :
-    MetricCovDerivOrderBoundOn Set.univ (a + 1) (convexCombPath g₀ gBase t ht) gBase Λ := by
+    (hjet : Bounds.MetricCovDerivOrderBoundOn Set.univ (a + 1) g₀ gBase Λ) :
+    Bounds.MetricCovDerivOrderBoundOn Set.univ (a + 1) (convexCombPath g₀ gBase t ht) gBase Λ := by
   obtain ⟨ht0, ht1⟩ := ht
   intro x _
   have hfield : metricCovDeriv (convexCombPath g₀ gBase t ⟨ht0, ht1⟩) gBase (a + 1) x =
@@ -323,16 +311,16 @@ theorem convexCombPath_jetBound (g₀ gBase : SmoothRiemannianMetric I M) {Λ : 
       (congrArg (fun S => S x)
         (metricCovDeriv_convexCombPath_succ (I := I) (M := M)
           g₀ gBase t ⟨ht0, ht1⟩ a))
-  have hnorm : metricCovDerivNorm (a + 1) (convexCombPath g₀ gBase t ⟨ht0, ht1⟩) gBase x =
-      |t| * metricCovDerivNorm (a + 1) g₀ gBase x := by
-    unfold metricCovDerivNorm
-    rw [hfield, Tensor0SBundle.sqrt_normSq0S_smul]
+  have hnorm : Bounds.metricCovDerivNorm (a + 1) (convexCombPath g₀ gBase t ⟨ht0, ht1⟩) gBase x =
+      |t| * Bounds.metricCovDerivNorm (a + 1) g₀ gBase x := by
+    unfold Bounds.metricCovDerivNorm
+    rw [hfield, TensorInner.Tensor0S.sqrt_normSq0S_smul]
   rw [hnorm, abs_of_nonneg ht0]
   have hjx := hjet x (Set.mem_univ x)
-  calc t * metricCovDerivNorm (a + 1) g₀ gBase x
+  calc t * Bounds.metricCovDerivNorm (a + 1) g₀ gBase x
       ≤ t * Λ := mul_le_mul_of_nonneg_left hjx ht0
     _ ≤ 1 * Λ := mul_le_mul_of_nonneg_right ht1 hΛ0
     _ = Λ := one_mul _
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Perturbation

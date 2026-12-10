@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 theorem IsAnnulusOn.carriesFundamentalGroupOnto_first_of_second {M : Type*}
     [TopologicalSpace M] [T2Space M] {A A₀ A₁ T : Set M}
     (hA : IsAnnulusOn A A₀ A₁) (hAT : A ⊆ T)
-    (hcarry : CarriesFundamentalGroupOnto A₁ T) : CarriesFundamentalGroupOnto A₀ T := by
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₁ T) : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₀ T := by
   obtain ⟨φ, h₀, h₁⟩ := hA
   let f (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × ℝ) : M :=
     φ (p.1, projIcc 0 1 zero_le_one p.2)
@@ -44,7 +44,7 @@ theorem IsAnnulusOn.carriesFundamentalGroupOnto_first_of_second {M : Type*}
 theorem IsAnnulusOn.carriesFundamentalGroupOnto_ends_iff {M : Type*}
     [TopologicalSpace M] [T2Space M] {A A₀ A₁ T : Set M}
     (hA : IsAnnulusOn A A₀ A₁) (hAT : A ⊆ T) :
-    CarriesFundamentalGroupOnto A₀ T ↔ CarriesFundamentalGroupOnto A₁ T :=
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₀ T ↔ DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₁ T :=
   ⟨hA.symm.carriesFundamentalGroupOnto_first_of_second hAT,
     hA.carriesFundamentalGroupOnto_first_of_second hAT⟩
 

@@ -11,12 +11,11 @@ noncomputable section
 
 open Bundle Manifold
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.Measure
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace BonnetMyers
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -34,7 +33,7 @@ omit [SigmaCompactSpace M] in
 theorem ricciLower_of_rm
     (g : SmoothRiemannianMetric I M) {Rm : ℝ}
     (hRm : ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
         (metricRm04At (I := I) (M := M) g x)) ≤ Rm) :
     RicciBoundedBelow (I := I) g
       (-((Module.finrank ℝ E : ℝ) ^ 2 * Rm)) := by
@@ -62,10 +61,10 @@ theorem ricciBoundedBelow_of_open_restrictions
   rw [hinner, hric] at hpoint
   exact hpoint
 
-end BonnetMyers
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 end
 
@@ -76,11 +75,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -124,6 +122,6 @@ theorem ricciBoundedBelowOn_apply {g : SmoothRiemannianMetric I M}
     κ * (g.inner x v v : ℝ) ≤ ricciTensor (I := I) g x v v :=
   h x hx v
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
 end
 end

@@ -12,11 +12,11 @@ set_option autoImplicit false
 noncomputable section
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+
 
 open Bundle
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -44,7 +44,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 instance instRegularSpace
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) : RegularSpace L.M := by
-  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
+  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace L.M
   infer_instance
 
 def repoint (X : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : X.M) :
@@ -160,5 +160,5 @@ theorem subseq
 
 end SeqMetricComplete
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

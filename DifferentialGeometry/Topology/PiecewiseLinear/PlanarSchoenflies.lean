@@ -686,7 +686,7 @@ theorem exists_isPLHomeomorphOn_remove_oneEdgeFree_triangle_fixing_frontier_and_
       exact hp
     exact this.1
   obtain ⟨δ, hδ, hfixU, hfixBoundary, hfixFamily, hmove⟩ :=
-    TriangleMesh.exists_supported_triangle_push_fixing_boundaryCarrier_and_family
+    PiecewiseLinear.exists_supported_triangle_push_fixing_boundaryCarrier_and_family
       M T k hfree A hA U hU hTU
   let thin := thinKiteAmbientHomeomorph δ hδ
   let g := transportedThinKiteHomeomorph E δ hδ
@@ -946,7 +946,7 @@ theorem exists_isPLHomeomorphOn_remove_twoEdgeFree_triangle_fixing_frontier_and_
     · exact Or.inl (E.injective (hpWorld.trans h0.symm))
     · exact Or.inr (E.injective (hpWorld.trans h1.symm))
   obtain ⟨δ, hδ, hpatchW, hfixK, hfixA⟩ :=
-    PolygonalCircle.exists_thinKite_fixing_outside_triangle_and_family
+    PiecewiseLinear.exists_thinKite_fixing_outside_triangle_and_family
       K hleft hcenter hright htraceK A' hA' W hW htriangleW
   let thin := thinKiteAmbientHomeomorph δ hδ
   let push := transportedThinKiteHomeomorph E δ hδ

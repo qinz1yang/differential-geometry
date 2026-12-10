@@ -10,15 +10,12 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -30,8 +27,8 @@ variable
 
 noncomputable def principalCometricOperatorH2
     (g₀ g₁ : SmoothRiemannianMetric I M) :
-    TensorHs (I := I) (M := M) g₀ 0 2 (4 : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g₀ 0 2 (2 : ℝ) :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (4 : ℝ) →L[ℝ]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (2 : ℝ) :=
   secondCovariantDerivativeApplication (I := I) (M := M) g₀ 2 2
     (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁)
 
@@ -40,19 +37,19 @@ theorem principalCometricOperatorH2_norm_bound
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
       ∀ (T : SmoothCcTensor g₀ 0 2) (g₁ : SmoothRiemannianMetric I M),
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ ρ →
         (∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ T y v w) →
         ‖principalCometricOperatorH2 (I := I) (M := M) g₀ g₁‖ ≤
-          C * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
+          C * ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
   obtain ⟨ρ, Ccoeff, hρ, hCcoeff, hcoeff⟩ :=
     exists_deTurckPrincipalCometricCoefficient_secondOrder_bound (I := I) (M := M) hDim g₀
   obtain ⟨Capp, hCapp, happ⟩ :=
     secondCovariantDerivativeApplication_norm (I := I) (M := M) hDim g₀ 2 2
   refine ⟨ρ, Capp * Ccoeff, hρ, mul_nonneg hCapp hCcoeff, ?_⟩
   intro T g₁ hT htie
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
+  let N : ℝ := ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
   let A : ℝ := Ccoeff * N
   have hN : 0 ≤ N := norm_nonneg _
   have hA : 0 ≤ A := mul_nonneg hCcoeff hN
@@ -68,13 +65,13 @@ theorem principalCometricOperatorH2_apply_smoothCore
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (U : SmoothCcTensor g₀ 0 2) :
     principalCometricOperatorH2 (I := I) (M := M) g₀ g₁
-        (ccTensorToHs (I := I) (M := M) g₀ 2 (4 : ℝ) U) =
-      ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
+        (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (4 : ℝ) U) =
+      Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
         (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ U) := by
   simpa only [principalCometricOperatorH2, deTurckPrincipalCometricTerm] using
     secondCovariantDerivativeApplication_ccTensorToHs (I := I) (M := M) hDim g₀ 2 2
       (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁) U
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 end

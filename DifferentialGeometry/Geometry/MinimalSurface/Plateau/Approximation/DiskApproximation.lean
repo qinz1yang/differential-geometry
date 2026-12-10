@@ -50,7 +50,7 @@ theorem exists_disk_competitors_of_retracted_lipschitz_sequence
       (∀ k (t : ℝ), τ k (t : loopCircle) = ((ψ (k + N) t : ℝ) : loopCircle)) ∧
       (∀ k z, w k z = r (f (k + N) z)) ∧
       (∀ k z, Φ (w k z) = f (k + N) z) ∧
-      (∀ k, IsWeaklyMonotoneOnce (τ k)) ∧
+      (∀ k, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ k)) ∧
       (∀ k, diskTrace (w k) = γ.comp (τ k)) ∧
       (∀ k, w k ∈ weaklyMonotoneDiskCompetitors g γ) ∧
       Tendsto (fun k => riemannianDiskEnergy g (w k)) atTop (𝓝 I) ∧
@@ -59,7 +59,7 @@ theorem exists_disk_competitors_of_retracted_lipschitz_sequence
   classical
   obtain ⟨N, hN⟩ := eventually_atTop.mp hfK
   let τ (k : ℕ) := affineCircleMap (ψ (k + N)) (hψ (k + N)) (ψ (k + N)).map_add_one
-  have hτ (k : ℕ) : IsWeaklyMonotoneOnce (τ k) :=
+  have hτ (k : ℕ) : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ k) :=
     ⟨ψ (k + N), hψ (k + N), fun _ => rfl,
       Or.inl ⟨(ψ (k + N)).monotone, (ψ (k + N)).map_add_one⟩⟩
   have htr (k : ℕ) (θ : loopCircle) : f (k + N) (diskBoundary θ) = Φ (γ (τ k θ)) := by
@@ -126,13 +126,13 @@ theorem exists_weakly_monotone_disks_tendsto_energy_of_retracted_continuous_disk
     (q : C(closedDisk, M))
     (hq : ContDiffOn ℝ 1 (Φ ∘ diskExtension q) (ball (0 : ℂ) 1))
     (hE : IntegrableOn (fun z => ‖fderiv ℝ (Φ ∘ diskExtension q) z‖ ^ 2) (ball (0 : ℂ) 1))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ) :
     ∃ (qn : ℕ → C(closedDisk, M)) (τn : ℕ → C(loopCircle, loopCircle)),
       (∀ n, qn n ∈ weaklyMonotoneDiskCompetitors g γ) ∧
-      (∀ n, IsWeaklyMonotoneOnce (τn n) ∧ τn n 0 = 0 ∧
+      (∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τn n) ∧ τn n 0 = 0 ∧
         τn n ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧
         τn n ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle)) ∧
       (∀ n, diskTrace (qn n) = γ.comp (τn n)) ∧
@@ -280,13 +280,13 @@ theorem exists_weakly_monotone_disks_tendsto_energy_of_weak_disk_representative
     (hvK : MapsTo v (ball (0 : V) 1) (range Φ))
     (q : C(closedDisk, M))
     (hq : ∀ z ∈ ball (0 : ℂ) 1, diskExtension q z = r (v (Complex.orthonormalBasisOneI.repr z)))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ) :
     ∃ (qn : ℕ → C(closedDisk, M)) (τn : ℕ → C(loopCircle, loopCircle)),
       (∀ n, qn n ∈ weaklyMonotoneDiskCompetitors g γ) ∧
-      (∀ n, IsWeaklyMonotoneOnce (τn n) ∧ τn n 0 = 0 ∧
+      (∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τn n) ∧ τn n 0 = 0 ∧
         τn n ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧
         τn n ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle)) ∧
       (∀ n, diskTrace (qn n) = γ.comp (τn n)) ∧
@@ -364,7 +364,7 @@ theorem exists_disk_competitors_of_compact_lipschitz_sequence
       (∀ k, MapsTo (f (k + N)) (Metric.closedBall (0 : ℂ) 1) K) ∧
       (∀ k (t : ℝ), τ k (t : loopCircle) = ((ψ (k + N) t : ℝ) : loopCircle)) ∧
       (∀ k z, w k z = r (f (k + N) z)) ∧
-      (∀ k, IsWeaklyMonotoneOnce (τ k)) ∧
+      (∀ k, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ k)) ∧
       (∀ k, diskTrace (w k) = γ.comp (τ k)) ∧
       (∀ k, w k ∈ weaklyMonotoneDiskCompetitors g γ) ∧
       Tendsto (fun k => riemannianDiskEnergy g (w k)) atTop (𝓝 I) ∧
@@ -373,7 +373,7 @@ theorem exists_disk_competitors_of_compact_lipschitz_sequence
   classical
   obtain ⟨N, hN⟩ := eventually_atTop.mp hfK
   let τ (k : ℕ) := affineCircleMap (ψ (k + N)) (hψ (k + N)) (ψ (k + N)).map_add_one
-  have hτ (k : ℕ) : IsWeaklyMonotoneOnce (τ k) :=
+  have hτ (k : ℕ) : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ k) :=
     ⟨ψ (k + N), hψ (k + N), fun _ => rfl,
       Or.inl ⟨(ψ (k + N)).monotone, (ψ (k + N)).map_add_one⟩⟩
   have htr (k : ℕ) (θ : loopCircle) : r (f (k + N) (diskBoundary θ)) = γ (τ k θ) := by
@@ -435,13 +435,13 @@ theorem exists_weakly_monotone_disks_tendsto_energy_in_local_embedding
     (q : C(closedDisk, M)) (hqN : range q ⊆ N)
     (hq : ContDiffOn ℝ 1 (Φ ∘ diskExtension q) (ball (0 : ℂ) 1))
     (hE : IntegrableOn (fun z => ‖fderiv ℝ (Φ ∘ diskExtension q) z‖ ^ 2) (ball (0 : ℂ) 1))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ) :
     ∃ (qn : ℕ → C(closedDisk, M)) (τn : ℕ → C(loopCircle, loopCircle)) (a : ℕ → ℝ),
       (∀ n, qn n ∈ weaklyMonotoneDiskCompetitors g γ) ∧
-      (∀ n, IsWeaklyMonotoneOnce (τn n) ∧ τn n 0 = 0 ∧
+      (∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τn n) ∧ τn n 0 = 0 ∧
         τn n ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧
         τn n ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle)) ∧
       (∀ n, diskTrace (qn n) = γ.comp (τn n)) ∧
@@ -622,13 +622,13 @@ theorem exists_weakly_monotone_disk_approximation
     (q : C(closedDisk, M))
     (hq : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (diskExtension q) (ball (0 : ℂ) 1))
     (hE : IntegrableOn (diskMapEnergyDensity g (diskExtension q)) (closedBall (0 : ℂ) 1))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ) :
     ∃ (qn : ℕ → C(closedDisk, M)) (τn : ℕ → C(loopCircle, loopCircle)) (a : ℕ → ℝ),
       (∀ n, qn n ∈ weaklyMonotoneDiskCompetitors g γ) ∧
-      (∀ n, IsWeaklyMonotoneOnce (τn n) ∧ τn n 0 = 0 ∧
+      (∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τn n) ∧ τn n 0 = 0 ∧
         τn n ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧
         τn n ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle)) ∧
       (∀ n, diskTrace (qn n) = γ.comp (τn n)) ∧
@@ -639,7 +639,7 @@ theorem exists_weakly_monotone_disk_approximation
       sInf ((fun u : C(closedDisk, M) => riemannianDiskEnergy g u) ''
         weaklyMonotoneDiskCompetitors g γ) ≤ riemannianDiskEnergy g q := by
   obtain ⟨N, m, Φ, r, U, hqN, hΦ, hΦsupp, _, _, hU, hΦU, hr, hleft⟩ :=
-    exists_contMDiff_embedding_retraction_near_isCompact (I := 𝓘(ℝ, E))
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_contMDiff_embedding_retraction_near_isCompact (I := 𝓘(ℝ, E))
       (isCompact_range q.continuous) (range_nonempty q)
   let Γ : ℝ → EuclideanSpace ℝ (Fin m) := fun t => Φ (γ (t : loopCircle))
   have hΓs : ContDiff ℝ 1 Γ := ((hΦ.of_le (by simp)).comp hγ).contDiff

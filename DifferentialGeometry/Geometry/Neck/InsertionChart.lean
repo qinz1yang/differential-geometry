@@ -82,7 +82,7 @@ theorem controlledChart_mfderiv (d : normalizedDatum g x₀ δ k) (q : openCylin
   rfl
 
 theorem controlledMetric_eq_pullback_controlledChart (d : normalizedDatum g x₀ δ k) :
-    d.controlledMetric = Diffeomorph.pullbackMetricCross
+    d.controlledMetric = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (scaleMetric (metricScalarAt g x₀) d.scalar_pos (g.restrictOpen d.controlledImage))
       d.controlledChart := by
   have he : d.controlledMetric = pullbackMetricOfInjectiveLocalDiffeomorph
@@ -117,12 +117,12 @@ private theorem controlledChart_mfderiv_symm (d : normalizedDatum g x₀ δ k)
   exact (congrArg (fun f => f v) hc).symm
 
 theorem pullback_controlledMetric_controlledChart_symm (d : normalizedDatum g x₀ δ k) :
-    Diffeomorph.pullbackMetricCross d.controlledMetric d.controlledChart.symm =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross d.controlledMetric d.controlledChart.symm =
       scaleMetric (metricScalarAt g x₀) d.scalar_pos (g.restrictOpen d.controlledImage) := by
   rw [controlledMetric_eq_pullback_controlledChart]
   apply SmoothRiemannianMetric.ext_inner
   intro p v w
-  rw [Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     controlledChart_mfderiv_symm, controlledChart_mfderiv_symm,
     d.controlledChart.apply_symm_apply]
 

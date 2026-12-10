@@ -12,7 +12,7 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped ENNReal Topology RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
@@ -188,7 +188,7 @@ theorem exists_rayleigh_minimizer (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded 
   set C₁ := e 0 + B / c₀ with hC₁
   have hC₁0 : 0 ≤ C₁ := (hD0 (v 0) (hv 0)).trans (hDle 0)
   have hgrad : ∀ n, ‖DeGiorgi.gradLpOfWitness (h01Wit (hv n))‖ ^ 2 = D (v n) (hv n) :=
-    fun n => norm_gradLpOfWitness_sq_eq_integral (h01Wit (hv n))
+    fun n => Sobolev.Euclidean.norm_gradLpOfWitness_sq_eq_integral (h01Wit (hv n))
   have hC : ∀ n, ‖DeGiorgi.gradLpOfWitness (h01Wit (hv n))‖ ≤ C₁ + 1 := by
     intro n
     have h1 := hgrad n
@@ -225,7 +225,7 @@ theorem exists_rayleigh_minimizer (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded 
     rw [hev (φ n)]
     ring
   have hle := norm_sq_le_of_weak hweak hDlim
-  rw [norm_gradLpOfWitness_sq_eq_integral (h01Wit hw)] at hle
+  rw [Sobolev.Euclidean.norm_gradLpOfWitness_sq_eq_integral (h01Wit hw)] at hle
   have hQw : D w hw + ∫ x in Ω, W x * w x ^ 2 ≤ m := by
     change (∫ x in Ω, ‖(h01Wit hw).weakGrad x‖ ^ 2) + _ ≤ m
     linarith
@@ -276,4 +276,4 @@ theorem exists_rayleigh_minimizer (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded 
           calc _ = (c ^ 2 * Nv) * (D v' hv0 + ∫ x in Ω, W x * v' x ^ 2) := by ring
             _ = _ := by rw [hc2, one_mul]
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean

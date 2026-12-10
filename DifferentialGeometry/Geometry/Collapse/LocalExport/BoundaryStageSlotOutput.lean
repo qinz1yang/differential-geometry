@@ -15,20 +15,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -36,15 +35,15 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryStage
+namespace LocalExport
 
 variable {P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN)}
   {M : BoundaryCompletion W g} {Bscale : BoundaryScale W g w Λ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
-  {Φ : Slots P M F}
+  {Φ : BoundaryStage.Slots P M F}
 
-theorem AugmentedData.EnhancedPlaneSpecWithComparableRadii.stage_inputs
-    (D : AugmentedData P M Bscale F Φ)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.BoundaryStage.AugmentedData.EnhancedPlaneSpecWithComparableRadii.stage_inputs
+    (D : BoundaryStage.AugmentedData P M Bscale F Φ)
     {Γs sgs egs : Fin 3 → ℝ} {st : Fin 3}
     (h : D.EnhancedPlaneSpecWithComparableRadii Γs sgs egs st) :
     Φ.stageCore st ⊆ Φ.stageEnlargement st ∧
@@ -59,31 +58,31 @@ theorem AugmentedData.EnhancedPlaneSpecWithComparableRadii.stage_inputs
     ∀ x ∈ Φ.stageCloud st,
       hausdorffEDist (Φ.stageCloudEnlarged st ∩ ball x (D.stageRadius st (sgs st) x / Γs st))
         ((AffineSubspace.mk' x (D.stagePlane st x) :
-            Set (BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
+            Set (BoundaryAmbient (BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
               (Fin P.cusp.count))) ∩
           ball x (D.stageRadius st (sgs st) x / Γs st)) ≤
         ENNReal.ofReal (Γs st * D.stageRadius st (sgs st) x) := by
   fin_cases st
-  · have hc : BoundaryEnhancedPlaneSpecWithComparableRadii D.circle (Γs 0) (sgs 0) (egs 0) := h
+  · have hc : BoundaryStage.BoundaryEnhancedPlaneSpecWithComparableRadii D.circle (Γs 0) (sgs 0) (egs 0) := h
     have hsel := D.circle.planes.rsel_spec (Classical.arbitrary _)
       (fun q : W.pieceInterior ⊤ => Φ.stageProj 0 (Φ.stageMap q.val))
       fun x => D.circle.rpre_spec x
     exact ⟨hc.cloud_subset, hc.radius_mcb _ hsel, hsel, fun x hx => (hc.dimension x hx).1,
       hc.cloudy _ hsel⟩
-  · have hc : BoundaryEnhancedPlaneSpecWithComparableRadii D.edge (Γs 1) (sgs 1) (egs 1) := h
+  · have hc : BoundaryStage.BoundaryEnhancedPlaneSpecWithComparableRadii D.edge (Γs 1) (sgs 1) (egs 1) := h
     have hsel := D.edge.planes.rsel_spec (Classical.arbitrary _)
       (fun q : W.pieceInterior ⊤ => Φ.stageProj 1 (Φ.stageMap q.val))
       fun x => D.edge.rpre_spec x
     exact ⟨hc.cloud_subset, hc.radius_mcb _ hsel, hsel, fun x hx => (hc.dimension x hx).1,
       hc.cloudy _ hsel⟩
-  · have hc : BoundaryEnhancedPlaneSpecWithComparableRadii D.slim (Γs 2) (sgs 2) (egs 2) := h
+  · have hc : BoundaryStage.BoundaryEnhancedPlaneSpecWithComparableRadii D.slim (Γs 2) (sgs 2) (egs 2) := h
     have hsel := D.slim.planes.rsel_spec (Classical.arbitrary _)
       (fun q : W.pieceInterior ⊤ => Φ.stageProj 2 (Φ.stageMap q.val))
       fun x => D.slim.rpre_spec x
     exact ⟨hc.cloud_subset, hc.radius_mcb _ hsel, hsel, fun x hx => (hc.dimension x hx).1,
       hc.cloudy _ hsel⟩
 
-theorem stageCloud_totallyBounded_and_radius_comparable (D : AugmentedData P M Bscale F Φ)
+theorem stageCloud_totallyBounded_and_radius_comparable (D : BoundaryStage.AugmentedData P M Bscale F Φ)
     {Γs sgs egs : Fin 3 → ℝ} {st : Fin 3}
     (h : D.EnhancedPlaneSpecWithComparableRadii Γs sgs egs st)
     (hcont : Continuous fun q : W.Carrier => Φ.stageProj st (Φ.stageMap q))
@@ -109,7 +108,7 @@ theorem stageCloud_totallyBounded_and_radius_comparable (D : AugmentedData P M B
   rintro _ ⟨p, -, rfl⟩
   exact ⟨p.val, rfl⟩
 
-end BoundaryStage
+end LocalExport
 
 theorem exists_stageOutput_of_modulusAt {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3) (hΓ : 0 < Γ)
     (hat : smoothingModulusAt (gafStageDim st) Kj (5 / 3) Ξ Γ)
@@ -201,7 +200,7 @@ theorem exists_stageOutput_of_modulusAt {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ}
     hsp.2.2.2.1 rmin R hr hlo hhi hin.2.2.2 hsp.2.2.2.2
 
 
-namespace BoundaryStage
+namespace LocalExport
 
 theorem exists_stageOutput_of_modulusAt {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3) (hΓ : 0 < Γ)
     (hat : smoothingModulusAt (gafStageDim st) Kj (5 / 3) Ξ Γ)
@@ -215,7 +214,7 @@ theorem exists_stageOutput_of_modulusAt {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ}
         {P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN)}
         {M : BoundaryCompletion W g} {Bscale : BoundaryScale W g w Λ}
         {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
-        {Φ : Slots P M F} (D : AugmentedData P M Bscale F Φ),
+        {Φ : BoundaryStage.Slots P M F} (D : BoundaryStage.AugmentedData P M Bscale F Φ),
         ∀ Γs sgs egs : Fin 3 → ℝ, Γs st = Γ → 0 < sgs st →
           128 * (Ξ Γ)⁻¹ * sgs st ≤ 1 / 5 →
         (Continuous fun q : W.Carrier => Φ.stageProj st (Φ.stageMap q)) →
@@ -234,12 +233,12 @@ theorem exists_stageOutput_of_modulusAt {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ}
   have hsp := h.stage_inputs
   obtain ⟨rmin, R, hr, hlo, hhi⟩ := hin.2.2.1
   subst hΓs
-  exact hout (BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
+  exact hout (BoundaryAmbient (BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
       (Fin P.cusp.count)) (Φ.stageCloud st) (Φ.stageCloudEnlarged st) hin.1 hin.2.1
     (D.stageRadius st (sgs st)) (D.stagePlane st)
     hsp.2.2.2.1 rmin R hr hlo hhi hin.2.2.2 hsp.2.2.2.2
 
-end BoundaryStage
+end LocalExport
 
 theorem exists_stageSlot_with_mean {Kj : ℕ} {Ξ : ℝ → ℝ} {Γ : ℝ} (st : Fin 3)
     (hΓ : 0 < Γ) (hat : smoothingModulusAt (gafStageDim st) Kj (5 / 3) Ξ Γ)

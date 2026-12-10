@@ -34,14 +34,14 @@ theorem exists_static_protected_subcomplex
       a '' ((C.space \ L.space) ∩ H.space) ⊆ B := by
   classical
   let CL := L ⊓ D
-  let CH := simplicialNeighborhood (H ⊓ D) (a ⁻¹' ball c r)
+  let CH := DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.simplicialNeighborhood (H ⊓ D) (a ⁻¹' ball c r)
   have hCLK : CL.faces ⊆ K.faces := fun _ hs => hLK hs.1
   have hCHK : CH.faces ⊆ K.faces := fun _ hs => hHK hs.1.1
   have hCLs : CL.space = L.space ∩ D.space := subcomplex_inf_space K L D hLK hDK
   have hHDs : (H ⊓ D).space = H.space ∩ D.space := subcomplex_inf_space K H D hHK hDK
   have hCHs : CH.space ⊆ H.space ∩ D.space := by
     rw [← hHDs]
-    exact DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := H ⊓ D) (L := CH) (simplicialNeighborhood_faces_subset _ _)
+    exact DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := H ⊓ D) (L := CH) (DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.simplicialNeighborhood_faces_subset _ _)
   have hCHB : a '' CH.space ⊆ B :=
     (image_simplicialNeighborhood_subset_ball (H ⊓ D) a c
       (fun s hs => hmesh s (hHK hs.1))).trans hball

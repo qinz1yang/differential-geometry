@@ -12,17 +12,18 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem backwardPointTraceCast_point {H : ObservedHistory.{u}}
+private theorem backwardPointTraceCast_point {H : EventData.ObservedHistory.{u}}
     {f l f' l' : Fin (H.eventCount + 1)} (hf : f = f') (hl : l = l')
     {hle : f ≤ l} {hle' : f' ≤ l'} {x : (H.stage l).Carrier} {x' : (H.stage l').Carrier}
-    (hx : HEq x x') (A : BackwardPointTrace H f l hle x) (j : Fin (H.eventCount + 1))
+    (hx : HEq x x') (A : Surgery.Topology.BackwardPointTrace H f l hle x) (j : Fin (H.eventCount + 1))
     (hfj : f ≤ j) (hjl : j ≤ l) (hfj' : f' ≤ j) (hjl' : j ≤ l') :
     (backwardPointTraceCast (Hh := H) hf hl (hle' := hle') hx A).point j hfj' hjl' =
       A.point j hfj hjl := by
@@ -32,14 +33,15 @@ private theorem backwardPointTraceCast_point {H : ObservedHistory.{u}}
   rfl
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
+variable (H : Surgery.Topology.RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-def rescaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.rescaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     {p : (H.toHistory.stageAt t).Carrier}
-    (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
+    (A : Surgery.Topology.BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p) :
-    BackwardPointTrace (H.rescale c hc).toHistory
+    Surgery.Topology.BackwardPointTrace (H.rescale c hc).toHistory
       ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc a))
       ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc t))
       ((H.rescale c hc).toHistory.activeStage_mono (H.rescaleTime_mono hc hat))
@@ -49,9 +51,9 @@ def rescaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     (H.activeStage_rescaleTime hc t).symm (H.heq_castRescale hc t p).symm
     (H.traceToRescale c hc A)
 
-private theorem rescaleTrace_point {a t : Icc (0 : ℝ) H.toHistory.horizon}
+private theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.rescaleTrace_point {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
-    (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
+    (A : Surgery.Topology.BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p) (j : Fin (H.eventCount + 1))
     (hf : H.toHistory.activeStage a ≤ j) (hl : j ≤ H.toHistory.activeStage t)
     (hf' : (H.rescale c hc).toHistory.activeStage (H.rescaleTime hc a) ≤ j)
@@ -62,9 +64,9 @@ private theorem rescaleTrace_point {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (H.activeStage_rescaleTime hc t).symm (H.heq_castRescale hc t p).symm
     (H.traceToRescale c hc A) j hf hl hf' hl'
 
-private theorem rescaleTrace_point_heq {a t : Icc (0 : ℝ) H.toHistory.horizon}
+private theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.rescaleTrace_point_heq {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
-    (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
+    (A : Surgery.Topology.BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p)
     {i j : Fin (H.eventCount + 1)} (hij : i = j)
     (hf : H.toHistory.activeStage a ≤ j) (hl : j ≤ H.toHistory.activeStage t)
@@ -74,11 +76,11 @@ private theorem rescaleTrace_point_heq {a t : Icc (0 : ℝ) H.toHistory.horizon}
   have hfi : H.toHistory.activeStage a ≤ i := by simpa only [hij] using hf
   have hil : i ≤ H.toHistory.activeStage t := by simpa only [hij] using hl
   rw [H.rescaleTrace_point hc hat A i hfi hil hf' hl']
-  exact BackwardPointTrace.point_heq (H := H.toHistory) A hij hfi hil hf hl
+  exact Surgery.Topology.BackwardPointTrace.point_heq (H := H.toHistory) A hij hfi hil hf hl
 
-theorem rescaleTrace_point_at_time {a t : Icc (0 : ℝ) H.toHistory.horizon}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.rescaleTrace_point_at_time {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
-    (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
+    (A : Surgery.Topology.BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p)
     (s : Icc (0 : ℝ) H.toHistory.horizon) (has : a ≤ s) (hst : s ≤ t) :
     (H.rescaleTrace hc hat A).point
@@ -94,22 +96,22 @@ theorem rescaleTrace_point_at_time {a t : Icc (0 : ℝ) H.toHistory.horizon}
     ((H.rescale c hc).toHistory.activeStage_mono (H.rescaleTime_mono hc hst))).trans
     (H.heq_castRescale hc s _).symm
 
-def unscaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.unscaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     {p : (H.toHistory.stageAt t).Carrier}
-    (B : BackwardPointTrace (H.rescale c hc).toHistory
+    (B : Surgery.Topology.BackwardPointTrace (H.rescale c hc).toHistory
       ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc a))
       ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc t))
       ((H.rescale c hc).toHistory.activeStage_mono (H.rescaleTime_mono hc hat))
       (H.castRescale hc t p)) :
-    BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
+    Surgery.Topology.BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p :=
   H.traceOfRescale c hc (backwardPointTraceCast (Hh := (H.rescale c hc).toHistory)
     (H.activeStage_rescaleTime hc a) (H.activeStage_rescaleTime hc t)
     (hle' := H.toHistory.activeStage_mono hat) (H.heq_castRescale hc t p) B)
 
-theorem rescaleTrace_unscaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.rescaleTrace_unscaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
-    (B : BackwardPointTrace (H.rescale c hc).toHistory
+    (B : Surgery.Topology.BackwardPointTrace (H.rescale c hc).toHistory
       ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc a))
       ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc t))
       ((H.rescale c hc).toHistory.activeStage_mono (H.rescaleTime_mono hc hat))
@@ -117,16 +119,16 @@ theorem rescaleTrace_unscaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon}
     H.rescaleTrace hc hat (H.unscaleTrace hc hat B) = B :=
   Subsingleton.elim _ _
 
-theorem unscaleTrace_rescaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.unscaleTrace_rescaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
-    (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
+    (A : Surgery.Topology.BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p) :
     H.unscaleTrace hc hat (H.rescaleTrace hc hat A) = A :=
   Subsingleton.elim _ _
 
-theorem rescaleTrace_stage_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.rescaleTrace_stage_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
-    (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
+    (A : Surgery.Topology.BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p) (r : ℝ)
     (s : Icc (0 : ℝ) H.toHistory.horizon) (has : a ≤ s) (hst : s ≤ t) :
     let H' := (H.rescale c hc).toHistory
@@ -167,9 +169,9 @@ theorem rescaleTrace_stage_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
         (metricRm04At (H.toHistory.stageMetric j s) z))
       (H.activeStage_rescaleTime hc s) hx hx
 
-theorem rescaleTrace_terminal_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.rescaleTrace_terminal_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
-    (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
+    (A : Surgery.Topology.BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p) (r : ℝ)
     (i : Fin H.eventCount) (hf : H.toHistory.activeStage a ≤ i.castSucc)
     (hl : i.succ ≤ H.toHistory.activeStage t) :
@@ -194,9 +196,9 @@ theorem rescaleTrace_terminal_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
   exact (H.toHistory.event i).terminal.weighted_rm_sq_rescale c hc r x' x hx
 
 variable {H} in
-theorem isRmControlled_rescaleTrace_iff {a t : Icc (0 : ℝ) H.toHistory.horizon}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.isRmControlled_rescaleTrace_iff {a t : Icc (0 : ℝ) H.toHistory.horizon}
     {hat : a ≤ t} {p : (H.toHistory.stageAt t).Carrier}
-    {A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
+    {A : Surgery.Topology.BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p} {r : ℝ} :
     (H.rescaleTrace hc hat A).isRmControlled
       (hat := H.rescaleTime_mono hc hat) (r / Real.sqrt c) ↔
@@ -231,4 +233,4 @@ theorem isRmControlled_rescaleTrace_iff {a t : Icc (0 : ℝ) H.toHistory.horizon
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

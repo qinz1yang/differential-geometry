@@ -60,7 +60,7 @@ theorem exists_interiorIsotopy_translate_in_chart
       ∀ y ∈ closedBall a ε, Ψ 1 (φ y) = φ (y + (b - a)) := by
   classical
   obtain ⟨T, hT, hTi, hT0, hT1, K, hK, hKs, hTfix⟩ :=
-    DifferentialGeometry.Analysis.exists_compact_isotopy_translate_of_tube hε hεδ htube
+    DifferentialGeometry.Topology.Manifold.exists_compact_isotopy_translate_of_tube hε hεδ htube
   let e := φ.symm.toOpenPartialHomeomorph
   have hKt : K ⊆ e.target := hKs
   obtain ⟨J, hJ, -, hJe, hKi, hKit, hJfix⟩ :=

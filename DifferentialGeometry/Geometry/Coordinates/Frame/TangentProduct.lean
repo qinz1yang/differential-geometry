@@ -127,34 +127,34 @@ set_option backward.isDefEq.respectTransparency false in
 theorem chartBasisVecFiber_prod (p z : M × N)
     (hz : z ∈ (trivializationAt (E × E') (TangentSpace (I.prod J)) p).baseSet)
     (i : Fin (Module.finrank ℝ (E × E'))) :
-    Tensor.Coordinates.chartBasisVecFiber (I := I.prod J) p i z =
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I.prod J) p i z =
       ((trivializationAt E (TangentSpace I) p.1).symmL ℝ z.1
-          ((Tensor.Coordinates.chartModelBasis (E × E') i).1),
+          ((Analysis.Multilinear.Coordinates.chartModelBasis (E × E') i).1),
         (trivializationAt E' (TangentSpace J) p.2).symmL ℝ z.2
-          ((Tensor.Coordinates.chartModelBasis (E × E') i).2)) := by
-  rw [Tensor.Coordinates.chartBasisVecFiber,
+          ((Analysis.Multilinear.Coordinates.chartModelBasis (E × E') i).2)) := by
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber,
     trivializationAt_symmL_prod (I := I) (J := J) p z hz]
 
 theorem chartBasisVecFiber_prod_eq_sum (p z : M × N)
     (hz : z ∈ (trivializationAt (E × E') (TangentSpace (I.prod J)) p).baseSet)
     (i : Fin (Module.finrank ℝ (E × E'))) :
-    Tensor.Coordinates.chartBasisVecFiber (I := I.prod J) p i z =
-      ((∑ j, (Tensor.Coordinates.chartModelBasis E).repr
-            ((Tensor.Coordinates.chartModelBasis (E × E') i).1) j •
-          Tensor.Coordinates.chartBasisVecFiber (I := I) p.1 j z.1),
-        (∑ k, (Tensor.Coordinates.chartModelBasis E').repr
-            ((Tensor.Coordinates.chartModelBasis (E × E') i).2) k •
-          Tensor.Coordinates.chartBasisVecFiber (I := J) p.2 k z.2)) := by
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I.prod J) p i z =
+      ((∑ j, (Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+            ((Analysis.Multilinear.Coordinates.chartModelBasis (E × E') i).1) j •
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) p.1 j z.1),
+        (∑ k, (Analysis.Multilinear.Coordinates.chartModelBasis E').repr
+            ((Analysis.Multilinear.Coordinates.chartModelBasis (E × E') i).2) k •
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := J) p.2 k z.2)) := by
   rw [chartBasisVecFiber_prod (I := I) (J := J) p z hz]
   congr 1
-  · conv_lhs => rw [← Module.Basis.sum_repr (Tensor.Coordinates.chartModelBasis E)
-      ((Tensor.Coordinates.chartModelBasis (E × E') i).1)]
+  · conv_lhs => rw [← Module.Basis.sum_repr (Analysis.Multilinear.Coordinates.chartModelBasis E)
+      ((Analysis.Multilinear.Coordinates.chartModelBasis (E × E') i).1)]
     rw [map_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [map_smul]
     rfl
-  · conv_lhs => rw [← Module.Basis.sum_repr (Tensor.Coordinates.chartModelBasis E')
-      ((Tensor.Coordinates.chartModelBasis (E × E') i).2)]
+  · conv_lhs => rw [← Module.Basis.sum_repr (Analysis.Multilinear.Coordinates.chartModelBasis E')
+      ((Analysis.Multilinear.Coordinates.chartModelBasis (E × E') i).2)]
     rw [map_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [map_smul]

@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 
@@ -24,16 +24,16 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Scaling
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
+open DifferentialGeometry.Topology.Ends
 open scoped Manifold ContDiff _root_.Topology
 
 namespace DifferentialGeometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -44,12 +44,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-namespace RicciFlow.Perelman.KappaSolutions
+namespace Geometry.Neck
 
 theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative
-    {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {marks : ℕ → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I) h) :
@@ -72,12 +72,12 @@ theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
   have hends : ¬ HasAtLeastEnds N 2 := by
     intro htwo
-    obtain ⟨C, hC⟩ := exists_metricScalarAt_le_of_nonnegative_ricci_of_two_ends h (W 0).complete
-      (fun x v => BonnetMyers.ricci_nonneg_of_sec h x (hsec x) v) htwo
+    obtain ⟨C, hC⟩ := Comparison.Splitting.exists_metricScalarAt_le_of_nonnegative_ricci_of_two_ends h (W 0).complete
+      (fun x v => Comparison.BonnetMyers.ricci_nonneg_of_sec h x (hsec x) v) htwo
     apply not_bddAbove_of_tendsto_atTop hscalar
     exact ⟨C, by rintro _ ⟨i, rfl⟩; exact hC (centers i)⟩
   obtain ⟨S, _hSne, hScompact, _hconv, _hboundary, r, hrange, hr, _hfix⟩ :=
-    exists_soul_homotopic_retraction h hEnorm hsec
+    Comparison.Soul.exists_soul_homotopic_retraction h hEnorm hsec
   have hrad := Topology.tendsto_dist_atTop_of_continuous_values_atTop hcont hscalar (centers 0)
   obtain ⟨R, hSR⟩ := hScompact.isBounded.subset_closedBall (centers 0)
   have hevent : ∀ᶠ i in atTop,
@@ -128,25 +128,25 @@ theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative
 
 
 theorem not_tendsto_scalar_spatialNeck_centers
-    {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {marks : ℕ → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) h) :
     ¬ Tendsto (fun i => metricScalarAt (I := I) h (centers i)) atTop atTop := by
   exact not_tendsto_scalar_spatialNeck_centers_of_nonnegative W hEnorm hsmall hsec.toNonnegative
 
-end RicciFlow.Perelman.KappaSolutions
+end Geometry.Neck
 
 namespace Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 
 theorem bddAbove_scalar_spatialNeck_centers_of_nonnegative
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I) h) :
@@ -164,32 +164,32 @@ theorem bddAbove_scalar_spatialNeck_centers_of_nonnegative
 
 end Geometry.Neck
 
-namespace RicciFlow.Perelman.KappaSolutions
+namespace Geometry.Neck
 
 theorem bddAbove_scalar_spatialNeck_centers
-    {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {marks : ℕ → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) h) :
     BddAbove (range (fun i => metricScalarAt (I := I) h (centers i))) := by
   exact DifferentialGeometry.Geometry.Neck.bddAbove_scalar_spatialNeck_centers_of_nonnegative W hEnorm hsmall hsec.toNonnegative
 
-end RicciFlow.Perelman.KappaSolutions
+end Geometry.Neck
 
 
 namespace Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 
 universe v
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeck_scalar_upper_bound :
     ∃ eta₀ : ℝ, 0 < eta₀ ∧
       ∀ (M : Type v) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M), RiemannianMetricComplete g →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M), RiemannianMetricComplete g →
         DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g →
         ∃ C : ℝ, ∀ (p : M) (eta : ℝ), eta ≤ eta₀ →
           SpatialNeck g eta p → metricScalarAt g p ≤ C := by
@@ -198,15 +198,15 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeck_scalar_uppe
   refine ⟨eta₀, heta₀, ?_⟩
   intro M _ _ _ _ _ _ g hg hsec
   classical
-  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel M
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
   let _ : T3Space M := inferInstance
-  let _ : RiemannianBundle (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
+  let _ : RiemannianBundle (fun x : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : MetricSpace M := riemMetricSpace (I := Topology.Manifold.ThreeSpaceModel) (M := M)
-  have hEnorm : IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) g := fun x v =>
-    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := Topology.Manifold.ThreeSpaceModel) g x v
+  let _ : MetricSpace M := riemMetricSpace (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)
+  have hEnorm : IsMetricNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g := fun x v =>
+    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x v
   by_contra hbound
   have hlarge (n : ℕ) : ∃ (p : M) (eta : ℝ) (heta : eta ≤ eta₀)
       (nk : SpatialNeck g eta p), (n : ℝ) < metricScalarAt g p := by
@@ -221,8 +221,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeck_scalar_uppe
 
 theorem exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives :
     ∃ eta₀ : ℝ, 0 < eta₀ ∧ ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-      (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M), RiemannianMetricComplete g →
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+      (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M), RiemannianMetricComplete g →
       (∀ x : M, metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone) →
       ∀ {eta C q : ℝ}, eta ≤ eta₀ →
       (∀ x : M, q < metricScalarAt g x →

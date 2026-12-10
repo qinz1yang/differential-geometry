@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -65,4 +65,4 @@ theorem affineFree_unitPole_orbits_le_three (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)
     exact ⟨a, ha, Subtype.ext hfix⟩
   exact finite_twoFixed_orbits_le_three H (unitPoleSet H) htwo hnontrivial
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

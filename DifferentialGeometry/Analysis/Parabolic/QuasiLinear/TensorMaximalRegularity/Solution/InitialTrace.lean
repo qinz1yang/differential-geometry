@@ -51,14 +51,14 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open TensorHeatEquation TensorSpectral TimeSobolev
+open TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 
 variable {ι : Type*} [Fintype ι]
 
 private theorem initial_realization_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)
+    (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T)
     (htrace : timeH1.trace0 _ T u = 0) :
     scalarH1PiToContinuous g (u.toFun 0) = 0 := by
   have hzero : u.toFun 0 = 0 := by
@@ -67,7 +67,7 @@ private theorem initial_realization_eq
 
 theorem iteratedDeriv_initial_realization_add
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)
+    (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T)
     (htrace : timeH1.trace0 _ T u = 0) (f₀ : ℝ → ι → ℝ) (m : ℕ) :
     iteratedDeriv m (fun x : ℝ => f₀ x +
       scalarH1PiToContinuous g (u.toFun 0) (x : AddCircle (1 : ℝ))) =
@@ -76,11 +76,11 @@ theorem iteratedDeriv_initial_realization_add
 
 theorem tendstoUniformly_initial_realization_add
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)
-    (v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2))) T)
+    (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T)
+    (v : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2))) T)
     (hlink : ∀ᵐ t ∂timeMeasure T,
       ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
           (show (1 : ℝ) ≤ (1 : ℝ) + 2 by norm_num)) (v t) = u.toFun t)
     (htrace : timeH1.trace0 _ T u = 0)
     (f₀ : ℝ → ι → ℝ) (hf₀ : Differentiable ℝ f₀) :
@@ -126,26 +126,26 @@ theorem tendstoUniformly_initial_realization_add
 
 private theorem tendstoUniformly_initial_realization_of_compLpL
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)))
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)
-    (v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2))) T)
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)))
+    (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T)
+    (v : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2))) T)
     (hpin : (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (show (1 : ℝ) ≤ (1 : ℝ) + 2 by norm_num))).compLpL 2 (timeMeasure T) v =
           u.toFunL2)
     (htrace : timeH1.trace0 _ T u = 0) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (show (1 : ℝ) ≤ ((2 : ℕ) : ℝ) + 1 by norm_num))
     let f := fun t (x : ℝ) => scalarH1PiToContinuous g (P f₀ + u.toFun t)
       (x : AddCircle (1 : ℝ))
     TendstoUniformly f (f 0) (𝓝[Icc 0 T] 0) ∧
       TendstoUniformly (fun t => deriv (f t)) (deriv (f 0)) (𝓝[Icc 0 T] 0) := by
   intro P f
-  let Q : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+  let Q : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (show (1 : ℝ) ≤ (1 : ℝ) + 2 by norm_num))
   have hlink : ∀ᵐ t ∂timeMeasure T, Q (v t) = u.toFun t := by
     have ha := Q.coeFn_compLpL (p := 2) (μ := timeMeasure T) v
@@ -167,25 +167,25 @@ private theorem tendstoUniformly_initial_realization_of_compLpL
 
 theorem tendstoUniformly_initial_duhamel_realization
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T) :
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (show (1 : ℝ) ≤ ((2 : ℕ) : ℝ) + 1 by norm_num))
     let u := maximalRegularityDuhamelVectorMap hT (0 : PiLp 2 (fun _ : ι =>
-      TensorHs g 0 0 ((1 : ℝ) + 2))) F
+      Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2))) F
     let f := fun t (x : ℝ) => scalarH1PiToContinuous g (P f₀ + u.toFun t)
       (x : AddCircle (1 : ℝ))
     TendstoUniformly f (f 0) (𝓝[Icc 0 T] 0) ∧
       TendstoUniformly (fun t => deriv (f t)) (deriv (f 0)) (𝓝[Icc 0 T] 0) := by
   intro P u f
   let v := maximalRegularityDuhamelVectorField hT (0 : PiLp 2 (fun _ : ι =>
-    TensorHs g 0 0 ((1 : ℝ) + 2))) F
+    Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2))) F
   apply tendstoUniformly_initial_realization_of_compLpL g hT f₀ u v
   · exact maximalRegularityDuhamelVectorField_toFunL2 hT
       (tensorResolventL2_isCompactOperator
         (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0)
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2))) F
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2))) F
   · simp only [u, maximalRegularityDuhamelVectorMap_trace0, map_zero]
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

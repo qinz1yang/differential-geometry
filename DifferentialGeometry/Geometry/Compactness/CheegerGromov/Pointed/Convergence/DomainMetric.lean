@@ -12,10 +12,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle _root_.Manifold Set
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle _root_.Manifold Set
+open DifferentialGeometry.Geometry.Metric.Convergence
 open CanonicalMetricCompactness
 open scoped ContDiff _root_.Manifold _root_.Topology
 
@@ -68,13 +68,13 @@ private local instance fixedMetricTargetT2 (k : ℕ) :
 omit [CompleteSpace E] [I.Boundaryless] in
 private theorem fixedMetric_canonical_inner (k : ℕ)
     (x : MetricSourceDomain (I := I) Phi k) (v w : TangentSpace I x) :
-    (Diffeomorph.pullbackMetric (I := I)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
       ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
       (metricSourceTargetDiffeomorph Phi k)).inner x v w =
       (X.obj (subseq k)).metric.inner (Phi.map k (x : L.M))
         (mfderiv I I (Phi.map k) (x : L.M) v)
         (mfderiv I I (Phi.map k) (x : L.M) w) := by
-  have hpull := Diffeomorph.pullbackMetric_inner
+  have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner
     ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
     (metricSourceTargetDiffeomorph Phi k) x v w
   have hrestrict := SmoothRiemannianMetric.restrictOpen_inner
@@ -129,18 +129,18 @@ theorem canonicalSource_fixedDomain_sup_eq
     metricDerivNormSupOn (I := J) K p
         (Geometry.Metric.immersionInducedMetric (X.obj (subseq k)).metric
           (pointedMaps_restrict_isSmoothEmbedding Phi e U k hU).isImmersion)
-        ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U)
-        ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U) =
+        ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U)
+        ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U) =
       (canonicalSourceData Phi k).derivNormSupOn (I := I)
         (e '' ((Subtype.val : U → S) '' K)) p := by
   let W := metricSourceOpenSubset Phi k
   have hlimit : Geometry.Metric.Convergence.fixedDomainPullbackMetric e U W hU
         (canonicalSourceData Phi k).limitMetric =
-      (Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U :=
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U :=
     Geometry.Metric.Convergence.fixedDomainPullbackMetric_restrict e U W hU L.metric
   have href : Geometry.Metric.Convergence.fixedDomainPullbackMetric e U W hU
         (canonicalSourceData Phi k).referenceMetric =
-      (Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U :=
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U :=
     Geometry.Metric.Convergence.fixedDomainPullbackMetric_restrict e U W hU L.metric
   have himage : ((fun x : U => (⟨e x, hU ⟨x, x.2, rfl⟩⟩ : W)) '' K) =
       metricSourceCompactSet (I := I) Phi k (e '' ((Subtype.val : U → S) '' K)) := by
@@ -173,8 +173,8 @@ theorem pointedMaps_eventually_fixedDomain_metric_close
         (∀ x : U, f x = Phi.map k (e x)) ∧
         metricDerivNormSupOn (I := J) K p
           (Geometry.Metric.immersionInducedMetric (X.obj (subseq k)).metric hf.isImmersion)
-          ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U)
-          ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U) < epsilon := by
+          ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U)
+          ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U) < epsilon := by
   obtain ⟨kb, hkb⟩ := Phi.source_subset (hbuffer.image e.continuous)
   have hKimage : IsCompact (e '' ((Subtype.val : U → S) '' K)) :=
     (hK.image continuous_subtype_val).image e.continuous
@@ -190,6 +190,6 @@ theorem pointedMaps_eventually_fixedDomain_metric_close
   rw [hcanonical k] at hclose
   exact (canonicalSource_fixedDomain_sup_eq Phi e U k hU K p).trans_lt hclose
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

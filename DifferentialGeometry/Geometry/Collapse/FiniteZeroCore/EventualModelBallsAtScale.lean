@@ -13,11 +13,11 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Curvature
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -28,18 +28,18 @@ theorem exists_scale_eventually_model_balls
     (g : ∀ i, SmoothRiemannianMetric I3 (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)
-    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-      curvatureRadius (g i) p) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
+    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+      CurvatureRadius.curvatureRadius (g i) p) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v)
     (hder : ∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
       ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+      ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
         curvatureDerivativeNorm (g i) k y ≤
-          A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
+          A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) (T : ℝ)
     (ρ : ∀ i, X i → ℝ) (hρ : ∀ i x, 0 < ρ i x)
     (hρw : ∀ᶠ i in atTop, ∀ x : X i,
-      ρ i x ≤ 2 * firstVolumeScale (g i) x (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) :
+      ρ i x ≤ 2 * Volume.firstVolumeScale (g i) x (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) :
     ∃ V : ℝ, T ≤ V ∧ ∀ᶠ i in atTop, ∀ p : X i, ∃ s ∈ Icc T V,
       (∀ y ∈ Metric.ball p (400 * (s * ρ i p)),
         SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * (s * ρ i p)⁻¹ ^ 2))) ∧

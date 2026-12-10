@@ -11,8 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open scoped Topology Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry

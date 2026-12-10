@@ -32,19 +32,17 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff ENNReal Matrix BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartMeasureEquiv
+namespace DifferentialGeometry.Analysis.Elliptic.Operator
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 local instance instMeasurableSpaceChartMeasureEquiv : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -58,12 +56,12 @@ theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_of_hasCompactS
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf_cont : Continuous f) (hf_cs : HasCompactSupport f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    ∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+    ∫ x, f x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y in (extChartAt I α).target,
         chartDensity g α ((extChartAt I α).symm y) *
           f ((extChartAt I α).symm y)
         ∂(modelHaar (E := E)) :=
-  integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
+  Integration.Measure.integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
     (I := I) (M := M) g α hf_cs hf_support hf_cont.aestronglyMeasurable
 
 theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget
@@ -71,7 +69,7 @@ theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf_cont : Continuous f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    ∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+    ∫ x, f x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y in (extChartAt I α).target,
         chartDensity g α ((extChartAt I α).symm y) *
           f ((extChartAt I α).symm y)
@@ -84,7 +82,7 @@ theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_indicator_of_h
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf_cont : Continuous f) (hf_cs : HasCompactSupport f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    ∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+    ∫ x, f x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y,
         chartDensity g α ((extChartAt I α).symm y) *
           f ((extChartAt I α).symm y) *
@@ -94,7 +92,7 @@ theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_indicator_of_h
   rw [integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_of_hasCompactSupport
     (I := I) (M := M) g α hf_cont hf_cs hf_support]
   have htgt_meas : MeasurableSet (extChartAt I α).target :=
-    measurableSet_extChartAt_target (I := I) α
+    Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) α
   rw [show
       (∫ y in (extChartAt I α).target,
           chartDensity g α ((extChartAt I α).symm y) *
@@ -118,7 +116,7 @@ theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_indicator
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf_cont : Continuous f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    ∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+    ∫ x, f x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y,
         chartDensity g α ((extChartAt I α).symm y) *
           f ((extChartAt I α).symm y) *
@@ -152,7 +150,7 @@ omit [IsManifold I ∞ M] in
 private lemma chartTargetEuclid_measurableSet (α : M) :
     MeasurableSet (chartTargetEuclid (I := I) (M := M) α) := by
   have htarget_meas : MeasurableSet (extChartAt I α).target :=
-    measurableSet_extChartAt_target (I := I) α
+    Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) α
   change MeasurableSet (toEuclidean '' (extChartAt I α).target)
   exact (toEuclideanMeasurableEquiv (E := E)).measurableEmbedding.measurableSet_image.mpr
     htarget_meas
@@ -162,7 +160,7 @@ theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_of_hasCompactS
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf_cont : Continuous f) (hf_cs : HasCompactSupport f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    ∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+    ∫ x, f x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
           f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
@@ -172,7 +170,7 @@ theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_of_hasCompactS
   rw [integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_of_hasCompactSupport
     (I := I) (M := M) g α hf_cont hf_cs hf_support]
   have htarget_meas : MeasurableSet (extChartAt I α).target :=
-    measurableSet_extChartAt_target (I := I) α
+    Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) α
   have hctE_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_measurableSet (I := I) (M := M) α
   rw [show
@@ -257,7 +255,7 @@ theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf_cont : Continuous f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    ∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+    ∫ x, f x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
           f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
@@ -271,7 +269,7 @@ theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_indicator_of_h
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf_cont : Continuous f) (hf_cs : HasCompactSupport f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    ∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+    ∫ x, f x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y,
         densityOnEuclid (I := I) g α y *
           f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
@@ -310,7 +308,7 @@ theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_indicator
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf_cont : Continuous f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    ∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+    ∫ x, f x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y,
         densityOnEuclid (I := I) g α y *
           f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
@@ -321,7 +319,7 @@ theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_indicator
   exact integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_indicator_of_hasCompactSupport
     (I := I) (M := M) g α hf_cont (HasCompactSupport.of_compactSpace f) hf_support
 
-end ChartMeasureEquiv
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Operator

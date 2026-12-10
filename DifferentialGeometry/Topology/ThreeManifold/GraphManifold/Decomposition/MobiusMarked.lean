@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -17,7 +17,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_mobiusWholeCircleFibration_marked :
-    ∃ F : CircleFibration mobiusBundleCarrier.{u} ⊤,
+    ∃ F : Geometrization.GraphPresentation.CircleFibration mobiusBundleCarrier.{u} ⊤,
       ∃ hbase : F.base = mobiusSurface.{u},
         ∀ p : (Circle × unitInterval) × Circle,
           hbase ▸ F.projection ⟨mobiusRegularTotalCover.{u} p,
@@ -30,12 +30,12 @@ theorem exists_mobiusSinglePieceRaw_marked :
     let : ConnectedSpace mobiusBundleCarrier.{u}.Carrier :=
       mobiusRegularTotalCover_surjective.connectedSpace
         contMDiff_mobiusRegularTotalCover.continuous
-    ∃ F : CircleFibration mobiusBundleCarrier.{u} ⊤,
+    ∃ F : Geometrization.GraphPresentation.CircleFibration mobiusBundleCarrier.{u} ⊤,
       ∃ hbase : F.base = mobiusSurface.{u},
         (∀ p : (Circle × unitInterval) × Circle,
           hbase ▸ F.projection ⟨mobiusRegularTotalCover.{u} p,
             Set.mem_univ (mobiusRegularTotalCover.{u} p)⟩ = mobiusRegularBaseParam.{u} p.1) ∧
-        ∃ G : RawGraphPresentation mobiusBundleCarrier.{u},
+        ∃ G : Geometrization.GraphPresentation.RawGraphPresentation mobiusBundleCarrier.{u},
           G = singlePieceRawPresentation mobiusBundleCarrier.{u} F
             mobiusPresentation.external mobiusPresentation.external_exhausted ∧
           G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 1 := by

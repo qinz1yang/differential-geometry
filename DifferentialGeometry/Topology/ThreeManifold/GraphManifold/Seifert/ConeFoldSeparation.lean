@@ -11,9 +11,9 @@ noncomputable section
 
 open Complex
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -174,6 +174,6 @@ theorem one_le_blendFn_of_wallOne {z : ℂ} (hz : 0 < z.im) (hx : σ.width ≤ z
   unfold blendFn
   linarith
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

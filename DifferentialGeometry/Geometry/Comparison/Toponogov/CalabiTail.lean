@@ -17,9 +17,8 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry
 
-open Geometry.Riemannian
-open Geometry.Riemannian.Exponential
-open Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.ConjugatePoint
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -29,14 +28,14 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_calabiTail_fraction
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {O x : M} {r : Real} (v : TangentSpace I O)
     (hexp : expMapIntrinsic (I := I) g hEnorm O v = x)
     (hlen : Real.sqrt (g.inner O v v) = r)
@@ -47,7 +46,7 @@ theorem exists_calabiTail_fraction
       tail.initialLength = s₀ * r ∧ tail.terminalLength = (1 - s₀) * r := by
   classical
   let z : TangentBundle I M :=
-    intrinsicVelocityLift (I := I) g hEnorm O v s₀
+    DifferentialGeometry.Geometry.Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀
   let u : TangentSpace I z.proj := (1 - s₀) • z.snd
   let zE : E := tangentSpaceModelContinuousLinearEquiv (I := I) z.proj z.snd
   let uE : E := (1 - s₀) • zE
@@ -73,15 +72,15 @@ theorem exists_calabiTail_fraction
       ¬ IsConjVec (I := I) g hEnorm z.proj
         (tangentSpaceModelContinuousLinearEquiv (I := I) z.proj u) := by
     with_unfolding_all
-      exact Geometry.Riemannian.Variation.tail_not_conj_of_min
+      exact DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.tail_not_conj_of_min
         (I := I) g hEnorm v hexp hlen_dist (hr_def ▸ hr) hs₀
   obtain ⟨B, hsource⟩ :=
-    branch_of_not_conj (I := I) g hEnorm hnot
+    DifferentialGeometry.Geometry.Exponential.Inverse.branch_of_not_conj (I := I) g hEnorm hnot
   have hexp_tail :
       expMapIntrinsic (I := I) g hEnorm z.proj u = x := by
     have hcontinue :=
       congrFun
-        (intrinsicGeodesic_continuation
+        (DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_continuation
           (I := I) g hEnorm O v s₀) (1 - s₀)
     have hend :
         intrinsicGeodesic (I := I) g hEnorm O v 1 = x := by
@@ -143,7 +142,7 @@ theorem exists_calabiTail_fraction
       rw [map_smul, map_smul]
     rw [htModel]
     with_unfolding_all
-      exact Geometry.Riemannian.Variation.tail_no_conj
+      exact DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.tail_no_conj
         (I := I) g hEnorm v hexp hlen_dist (hr_def ▸ hr) hs₀ t ht
   have hno :
       ∀ t ∈ Set.Ioo (0 : Real) b,
@@ -155,17 +154,17 @@ theorem exists_calabiTail_fraction
     · exact B.not_conj (hsource_tail t ⟨h1t, ht.2.le⟩)
   have hspeed :
       g.inner z.proj z.snd z.snd = g.inner O v v := by
-    with_unfolding_all exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm O v s₀
+    with_unfolding_all exact DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm O v s₀
   have hu_norm :
       Real.sqrt (g.inner z.proj u u) = ell := by
     dsimp only [u]
-    rw [sqrt_gInner_smul_self (I := I) g z.proj
+    rw [DifferentialGeometry.Geometry.Exponential.sqrt_gInner_smul_self (I := I) g z.proj
       (sub_nonneg.mpr hs₀.2.le) z.snd, hspeed, hlen]
   have hleft :
       riemannianEDist I O z.proj = ENNReal.ofReal left := by
     change riemannianEDist I O
       (intrinsicGeodesic (I := I) g hEnorm O v s₀) = ENNReal.ofReal (s₀ * r)
-    exact Geometry.Riemannian.Variation.minSegment_edist
+    exact DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.minSegment_edist
       (I := I) g hEnorm v hexp hlen hr_def hfin hs₀_closed
   have hleftPos : 0 < left := mul_pos hs₀_pos hr
   refine ⟨{

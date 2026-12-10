@@ -32,16 +32,15 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u w z
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section
 
@@ -54,7 +53,7 @@ theorem exists_cone_at_infinity_package_of_sectional_nonneg_finrank {M : Type u}
     [CompleteSpace M] (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (hsec : ∀ y, SectionalBoundedBelowAt g y 0) (p : M) :
-    ∃ (C : Type u) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+    ∃ (C : Type u) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
       ProperSpace C ∧ CompleteSpace C ∧
       (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
         f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
@@ -65,7 +64,7 @@ theorem exists_cone_at_infinity_package_of_sectional_nonneg_finrank {M : Type u}
   obtain ⟨C, mC, o, hH, hp, hc, hseg, hcompC, hdim, hK⟩ :=
     exists_cone_at_infinity_package_of_sectional_nonneg g hmetric hsec p
   exact ⟨C, mC, o, hH, hp, hc, hseg, hcompC,
-    hdim.trans (dimH_univ_le_finrank_of_riemannian_distance g hmetric), hK⟩
+    hdim.trans (DifferentialGeometry.Geometry.Metric.Approximation.dimH_univ_le_finrank_of_riemannian_distance g hmetric), hK⟩
 
 end
 
@@ -87,13 +86,13 @@ theorem exists_good_annulus_riemannian_cone_scale {M : ℕ → Type u}
     (hsecN : ∀ b y, SectionalBoundedBelowAt (gN b) y 0) (n : ∀ b, N b)
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
-        @PointedGHConverges (fun j => M (a (k j)))
+        @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun j => M (a (k j)))
           (fun j => (mM (a (k j))).rescale (ρ (a (k j)) (z (k j)))⁻¹ (inv_pos.mpr (hρ _ _)))
           (N b) (mN b) (fun j => z (k j)) (n b))
     {δ T : ℝ} (hδ : 0 < δ) (hδone : δ < 1) (hT : 0 < T) :
     ∃ V : ℝ, T ≤ V ∧ ∃ α₀ : ℕ, ∀ α : ℕ, α₀ < α → ∀ p : M α,
       ∃ r : ℝ, ∃ hr : 0 < r, T * ρ α p ≤ r ∧ r ≤ V * ρ α p ∧ ∃ b : ι,
-        ∃ (C : Type z) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+        ∃ (C : Type z) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
           ProperSpace C ∧ CompleteSpace C ∧
           (∀ a c : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
             f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = c ∧
@@ -108,7 +107,7 @@ theorem exists_good_annulus_riemannian_cone_scale {M : ℕ → Type u}
   have hpkg (b : ι) := exists_cone_at_infinity_package_of_sectional_nonneg_finrank
     (gN b) (hmetricN b) (hsecN b) (n b)
   choose C mC o hH hprop hcomp hseg h4 hdim hK using hpkg
-  obtain ⟨V, hTV, α₀, h⟩ := exists_riemannian_bounded_cone_scale g hmetric ρ hρ
+  obtain ⟨V, hTV, α₀, h⟩ := DifferentialGeometry.Geometry.Metric.Approximation.exists_riemannian_bounded_cone_scale g hmetric ρ hρ
     (C := C) (mC := mC) n o hmodel hK hδ hδone hT
   refine ⟨V, hTV, α₀, fun α hα p => ?_⟩
   obtain ⟨s, hs, hTs, hsV, b, hid, hk⟩ := h α hα p

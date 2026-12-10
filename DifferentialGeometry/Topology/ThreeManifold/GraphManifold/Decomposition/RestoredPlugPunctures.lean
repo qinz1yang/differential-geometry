@@ -21,9 +21,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -165,7 +165,7 @@ theorem markedCollarGermOrientation
     (K S : CompactCarrier.{u})
     (hK : K.kind = .withBoundary) (hS : S.kind = .withBoundary)
     [Nonempty K.Carrier] [Nonempty S.Carrier]
-    (Γ : BoundaryTori K 1) (E : BoundaryTori S 1)
+    (Γ : Geometrization.GraphPresentation.BoundaryTori K 1) (E : Geometrization.GraphPresentation.BoundaryTori S 1)
     (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier)
     (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (ρ : ℝ) (hρ : 0 < ρ) (δ : ℝ) (hδ : 0 < δ)
@@ -216,7 +216,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
@@ -229,7 +229,7 @@ variable (C1 C2 S : CompactCarrier.{u})
   (hS : S.kind = .withBoundary)
   [Nonempty C1.Carrier] [Nonempty C2.Carrier] [Nonempty S.Carrier]
   (B : MixedBoundaryCertificate C2) (ht : B.torusCount = 1)
-  (K : RelativeSphereCapping C2 S B) (E1 : BoundaryTori C1 1)
+  (K : RelativeSphereCapping C2 S B) (E1 : Geometrization.GraphPresentation.BoundaryTori C1 1)
   (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hr0 : ReversesBoundaryOrientation (withBoundarySum C1 C2 hC1 hC2)
     (boundaryPortLeftCollar C1 C2 hC1 hC2 E1)
@@ -246,18 +246,18 @@ local notation "core" => boundaryCappingCore C1 C2 S hC1 hC2 hS B ht K E1 f hr0 
 local notation "cap" => boundaryCappingCap C1 C2 S hC1 hS B ht K E1 f hr1
 
 def boundaryCappingFactorLeftPoint : C1.Carrier :=
-  E1.collar 0 (torusBase, halfSpacePoint (1 / 2) (by norm_num))
+  E1.collar 0 (DehnFilling.torusBase, halfSpacePoint (1 / 2) (by norm_num))
 
 omit [Nonempty C1.Carrier] in
 theorem boundaryCappingFactorLeftPoint_interior :
     C1.model.IsInteriorPoint (boundaryCappingFactorLeftPoint C1 E1) := by
-  let p : Torus × EuclideanHalfSpace 1 := (torusBase, halfSpacePoint (1 / 2) (by norm_num))
+  let p : Torus × EuclideanHalfSpace 1 := (DehnFilling.torusBase, halfSpacePoint (1 / 2) (by norm_num))
   have hp : p ∈ (E1.collar 0).source := by
     rw [E1.source_eq]
     change (1 / 2 : ℝ) < 1
     norm_num
   have hi : halfCollarModel.IsInteriorPoint p := by
-    apply DifferentialGeometry.Topology.ThreeManifold.Seifert.halfCollarModel_isInteriorPoint
+    apply DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.halfCollarModel_isInteriorPoint
     change (0 : ℝ) < 1 / 2
     norm_num
   exact ((E1.collar 0).isLocalDiffeomorphAt halfCollarModel C1.model ∞ hp).isInteriorPoint_iff
@@ -277,7 +277,7 @@ theorem boundaryCappingLeftInterior_avoidsClosedCaps (x : C1.Carrier)
   have hr := Quotient.exact he
   change (P0).gluing.rel
     (Sum.inr (B.sphere i (z, halfZero))) (Sum.inl x) at hr
-  have hr' := (TorusPairing.gluing_rel_iff (P0)
+  have hr' := (Geometrization.GraphPresentation.TorusPairing.gluing_rel_iff (P0)
     (Sum.inr (B.sphere i (z, halfZero))) (Sum.inl x)).mp hr
   rcases hr' with he | ⟨j, t, h | h⟩
   · exact Sum.inr_ne_inl he
@@ -296,7 +296,7 @@ theorem boundaryCappingFactorLeftPoint_avoidsClosedCaps :
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -366,7 +366,7 @@ theorem exists_restoredPlugCapBallChart :
     rw [hnorm] at hn0
     norm_num at hn0
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 end
 end
@@ -378,12 +378,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   (hlin : E.IsLinearSeam j)
@@ -403,7 +403,7 @@ local notation "Sᵢ" => E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ 
 local notation "Pᵢ" => E.plugComponentCapBallChart h hlin d hs hI heq hc hn hρ hρ1 havρ i
 
 variable (K : CompactCarrier.{u}) (hK : K.kind = .withBoundary)
-  (ι : K.Carrier → M.Carrier) (Γ : BoundaryTori K 1)
+  (ι : K.Carrier → M.Carrier) (Γ : Geometrization.GraphPresentation.BoundaryTori K 1)
   (hι : ContMDiff K.model (𝓡 3) ∞ ι)
   (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
     ι (Γ.collar 0 p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
@@ -416,7 +416,7 @@ variable (K : CompactCarrier.{u}) (hK : K.kind = .withBoundary)
   (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (ε : Bool)
 
 variable (hrev :
-  let : Nonempty K.Carrier := ⟨Γ.collar 0 (torusBase, halfZero)⟩
+  let : Nonempty K.Carrier := ⟨Γ.collar 0 (DehnFilling.torusBase, halfZero)⟩
   let : Nonempty (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i).Carrier :=
     ⟨(E.plugComponentCapBallChart h hlin d hs hI heq hc hn hρ hρ1 havρ i).chart 0⟩
   ReversesBoundaryOrientation (withBoundarySum K (E.plugComponentCapCarrier h hlin d hs hI heq
@@ -447,7 +447,7 @@ theorem exists_restoredPlugOrientedBallChart :
         (regularFibreRestorationFill M φ ∘ (markedRestorationSolidMap (Sᵢ) g ε).symm) ''
           ((Pᵢ).chart '' A)) ∧
       ∀ t : Torus, φ (ULift.up ((5 / 4 : ℝ) • (t.1 : ℂ)), t.2) ∈ c.toBallChart.interior := by
-  let : Nonempty K.Carrier := ⟨Γ.collar 0 (torusBase, halfZero)⟩
+  let : Nonempty K.Carrier := ⟨Γ.collar 0 (DehnFilling.torusBase, halfZero)⟩
   let : Nonempty (Sᵢ).Carrier := ⟨(E.plugComponentCapBallChart h hlin d hs hI heq hc hn hρ hρ1
     havρ i).chart 0⟩
   obtain ⟨c, hcs, hcx, hcimage, hrad⟩ := E.exists_restoredPlugCapBallChart
@@ -504,7 +504,7 @@ theorem exists_restoredPlugOrientedBallChart :
       preserves_orientation := hpositive }
   exact ⟨c', hcs, hcx, hcimage, hrad⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 end
 end
@@ -514,13 +514,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -575,7 +575,7 @@ theorem plugCapChart_boundary_cap (z : ClosureSphere.{u}) :
 variable (C1 : CompactCarrier.{u}) (hC1 : C1.kind = .withBoundary)
   [Nonempty C1.Carrier] [Nonempty (E.plugComponentCutCarrier h hlin d hs heq hc hn i).Carrier]
     [Nonempty (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i).Carrier]
-  (E1 : BoundaryTori C1 1) (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
+  (E1 : Geometrization.GraphPresentation.BoundaryTori C1 1) (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   (hr0 : ReversesBoundaryOrientation (withBoundarySum C1 (E.plugComponentCutCarrier h hlin d hs
     heq hc hn i) hC1 rfl)
     (boundaryPortLeftCollar C1 (E.plugComponentCutCarrier h hlin d hs heq hc hn i) hC1 rfl E1)
@@ -699,7 +699,7 @@ theorem exists_restoredPlugPuncture :
             h hlin d hs hI heq hc hn hρ hρ1 havρ i z)).symm.trans
             (hcx z.down.val).symm))))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 end
 
 section
@@ -709,13 +709,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
-open SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
@@ -734,7 +733,7 @@ variable (M : ConnectedClosedOrientedManifold.{u} 3)
     (PlaneLift.{u} × Circle) M.Carrier ∞)
   (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
   (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier)
-  (Γ : BoundaryTori K 1) (hK : K.kind = .withBoundary)
+  (Γ : Geometrization.GraphPresentation.BoundaryTori K 1) (hK : K.kind = .withBoundary)
   (hι : IsSmoothEmbedding K.model (𝓡 3) ∞ ι)
   (hr : range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ)
   (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
@@ -768,7 +767,7 @@ theorem exists_canonicalRestoredPlugPuncture :
       (fibrePlugCutSideEquiv.symm t)
     let Ki := E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ
       (fibrePlugCutSideEquiv.symm t)
-    let : Nonempty K.Carrier := ⟨Γ.collar 0 (torusBase, halfZero)⟩
+    let : Nonempty K.Carrier := ⟨Γ.collar 0 (DehnFilling.torusBase, halfZero)⟩
     let : Nonempty S.Carrier := E.plugCoreCapNonempty
       h hlin d hs hI heq hc hn hρ hρ1 havρ (fibrePlugCutSideEquiv.symm t)
     let : Nonempty C.Carrier := E.plugCoreCutNonempty
@@ -800,7 +799,7 @@ theorem exists_canonicalRestoredPlugPuncture :
       (∀ q : Torus, φ (ULift.up ((5 / 4 : ℝ) • (q.1 : ℂ)), q.2) ∈ c.toBallChart.interior) ∧
       ∀ θ : Circle, f (θ, 1) = (1, θ ^ (E.boundedSplitCharts h hlin).e₁)
  := by
-  let : Nonempty K.Carrier := ⟨Γ.collar 0 (torusBase, halfZero)⟩
+  let : Nonempty K.Carrier := ⟨Γ.collar 0 (DehnFilling.torusBase, halfZero)⟩
   let : Nonempty (Sₜ).Carrier := E.plugCoreCapNonempty
     h hlin d hs hI heq hc hn hρ hρ1 havρ (fibrePlugCutSideEquiv.symm t)
   let : Nonempty (Cₜ).Carrier := E.plugCoreCutNonempty
@@ -858,7 +857,7 @@ theorem exists_canonicalRestoredPlugPuncture :
   change (e0 _).val = c0.chart z.down.val at hh
   exact hh.trans (congrFun hchart z.down.val)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 end
 end

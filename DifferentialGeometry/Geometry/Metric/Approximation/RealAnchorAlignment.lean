@@ -14,7 +14,7 @@ noncomputable section
 open Set Metric
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 
 theorem norm_euclideanSpace_fin_one (v : EuclideanSpace ℝ (Fin 1)) : ‖v‖ = |v 0| := by
@@ -24,8 +24,8 @@ variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
 theorem exists_unit_row_alignment_of_splittingCompatible {p : X} {a₀ : A} {b₀ : B} {k : ℕ}
     {δ ε τ : ℝ}
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), a₀)) δ)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), a₀)) δ)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
     (hcomp : SplittingCompatible φ ψ τ) :
     ∃ w : EuclideanSpace ℝ (Fin k), ‖w‖ = 1 ∧ ∀ x ∈ ball p τ⁻¹,
       |⟪w, (ψ.toFun x).fst⟫_ℝ| ≤ τ⁻¹ / 2 →
@@ -100,8 +100,8 @@ theorem exists_unit_row_alignment_of_splittingCompatible {p : X} {a₀ : A} {b�
 
 theorem exists_sign_alignment_of_splittingCompatible_one_one {p : X} {a₀ : A} {b₀ : B}
     {δ ε τ : ℝ}
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), a₀)) δ)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), b₀)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), a₀)) δ)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), b₀)) ε)
     (hcomp : SplittingCompatible φ ψ τ) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ x ∈ ball p τ⁻¹, |(ψ.toFun x).fst 0| ≤ τ⁻¹ / 2 →
       |(φ.toFun x).fst 0 - σ * (ψ.toFun x).fst 0| ≤ 5 * τ := by
@@ -123,7 +123,7 @@ theorem neg_anchor_alignment_example :
     (fun v w _ _ => by rw [show -v - -w = -(v - w) by ring, abs_neg, sub_self, abs_zero])
 
 def unitLineSplitting :
-    KleinerLottApprox (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), ()))
+    KleinerLottApproximation.KleinerLottApprox (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), ()))
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), ())) (1 / 4) :=
   (IsometryEquiv.refl _).toKleinerLottApprox rfl (by norm_num) (by norm_num)
 
@@ -149,4 +149,4 @@ theorem unitLineSplitting_sign_alignment :
   exists_sign_alignment_of_splittingCompatible_one_one unitLineSplitting unitLineSplitting
     unitLineSplitting_compatible
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

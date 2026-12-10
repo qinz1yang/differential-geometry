@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinear
 public section
 
 open DifferentialGeometry.Topology.VectorBundle
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
@@ -18,17 +17,17 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.ProjectiveSpace
 
 open Bundle Manifold Module
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 
 private theorem three_orientation_ne_of_middle_vector_neg
-    (b₀ b₁ : Basis (Fin 3) ℝ ThreeSpace)
+    (b₀ b₁ : Basis (Fin 3) ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
     (hfirst : b₁ 0 = b₀ 0) (hsecond : b₁ 1 = -(b₀ 1))
     (hthird : b₁ 2 = b₀ 2) : b₀.orientation ≠ b₁.orientation := by
   intro horientation
@@ -56,7 +55,7 @@ theorem not_antipodal_product_localDiffeomorphAt_zero
       (f := fun r : ℝ => (sphereEquator r, (0 : ℝ)))
       (sphereEquator_smooth.continuous.prodMk continuous_const).continuousAt
   have hcontinuous : ∀ i : Fin 3, Continuous (fun t =>
-      TotalSpace.mk' ThreeSpace (E := TangentSpace ThreeModel) (γ t) (B t i)) := by
+      TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := TangentSpace ThreeModel) (γ t) (B t i)) := by
     intro i
     apply continuous_iff_continuousAt.mpr
     intro t
@@ -94,7 +93,7 @@ theorem not_antipodal_product_localDiffeomorphAt_zero
         (cylinderHalfTurnBasis 0 1)
     change mfderiv CI ThreeModel q (-sphereEquator 0, (0 : ℝ)) (-v) = -(B 0 1)
     rw [map_neg]
-    apply congrArg (fun z : ThreeSpace => -z)
+    apply congrArg (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => -z)
     exact (hd (sphereEquator 0) (cylinderHalfTurnBasis 0 1)).trans (hB 0 1).symm
   have hthird : B Real.pi 2 = B 0 2 := by
     rw [hB, cylinderHalfTurnBasis_pi_two, sphereEquator_pi]

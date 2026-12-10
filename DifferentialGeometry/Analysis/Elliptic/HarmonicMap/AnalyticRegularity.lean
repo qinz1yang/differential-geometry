@@ -36,8 +36,8 @@ theorem morrey_disk_analytic {P : Set M} (hP : IsOpen P)
   have hΩ : IsOpen Ω := hcont.isOpen_inter_preimage Metric.isOpen_ball (e.open_source.inter hP)
   set V := e '' (P ∩ e.source) with hVdef
   have hV : IsOpen V := e.isOpen_image_of_subset_source (hP.inter e.open_source) inter_subset_right
-  have hΓ : AnalyticOnNhd ℝ (christoffelBilin G e b) V :=
-    analyticOnNhd_christoffelBilin hG hP h𝒜.mem_maximalAtlas he b
+  have hΓ : AnalyticOnNhd ℝ (HarmonicMap.christoffelBilin G e b) V :=
+    HarmonicMap.analyticOnNhd_christoffelBilin hG hP h𝒜.mem_maximalAtlas he b
   have hv : ContDiffOn ℝ ∞ (e ∘ diskExtension u) Ω := by
     intro z hz
     have hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension u) z :=
@@ -48,9 +48,9 @@ theorem morrey_disk_analytic {P : Set M} (hP : IsOpen P)
   have hvV : MapsTo (e ∘ diskExtension u) Ω V := fun z hz =>
     ⟨diskExtension u z, ⟨hz.2.2, hz.2.1⟩, rfl⟩
   have heq : ∀ z ∈ Ω, Laplacian.laplacian (e ∘ diskExtension u) z =
-      -(christoffelBilin G e b ((e ∘ diskExtension u) z)
+      -(HarmonicMap.christoffelBilin G e b ((e ∘ diskExtension u) z)
           (fderiv ℝ (e ∘ diskExtension u) z 1) (fderiv ℝ (e ∘ diskExtension u) z 1) +
-        christoffelBilin G e b ((e ∘ diskExtension u) z)
+        HarmonicMap.christoffelBilin G e b ((e ∘ diskExtension u) z)
           (fderiv ℝ (e ∘ diskExtension u) z Complex.I)
           (fderiv ℝ (e ∘ diskExtension u) z Complex.I)) :=
     fun z hz => laplacian_chart_eq_of_isMorreyDisk hu hemax b hz.1 hz.2.1

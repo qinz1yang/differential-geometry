@@ -21,16 +21,16 @@ theorem transContinuousLinearEquiv_pullbackMetric
     (d : M ≃ₘ⟮I, I⟯ N)
     (dJ : M ≃ₘ⟮I.transContinuousLinearEquiv e, I.transContinuousLinearEquiv e⟯ N)
     (hd : (dJ : M → N) = (d : M → N)) :
-    (Diffeomorph.pullbackMetric g d).transContinuousLinearEquiv e =
-      Diffeomorph.pullbackMetric (g.transContinuousLinearEquiv e) dJ := by
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g d).transContinuousLinearEquiv e =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g.transContinuousLinearEquiv e) dJ := by
   let aM := (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e).symm
   let aN := (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I N e).symm
-  change Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetric g d) aM =
-    Diffeomorph.pullbackMetric (Diffeomorph.pullbackMetricCross g aN) dJ
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric g d,
-    ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric
-      (Diffeomorph.pullbackMetricCross g aN) dJ,
-    Diffeomorph.pullbackMetricCross_trans, Diffeomorph.pullbackMetricCross_trans]
+  change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g d) aM =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g aN) dJ
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric g d,
+    ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g aN) dJ,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
   congr 1
   ext x
   exact (congrFun hd x).symm

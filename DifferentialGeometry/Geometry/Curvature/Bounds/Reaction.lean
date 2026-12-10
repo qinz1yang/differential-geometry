@@ -15,7 +15,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates
 
 open scoped Manifold ContDiff BigOperators
 
@@ -218,7 +218,7 @@ variable [IsManifold I 1 M]
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] in
 theorem compNormSqMulti_eq_compNormSq4
     {n : ℕ} {x₀ : M}
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x₀)
+    (T : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x₀)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x₀)) :
     compNormSqMulti (fun idx : Fin 4 → Fin n => T (fun p => basis (idx p))) =
       compNormSq4 (fun i j k l : Fin n =>

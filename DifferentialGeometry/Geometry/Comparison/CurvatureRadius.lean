@@ -13,9 +13,9 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -34,7 +34,7 @@ theorem curvatureRadius_eq_two_of_sectional_eq_neg_quarter
     obtain ⟨v, hv⟩ : ∃ v : E, v ≠ 0 := @exists_ne E hnt 0
     obtain ⟨w, hvw⟩ := exists_linearIndependent_pair_of_one_lt_finrank (R := ℝ) h1 hv
     have hden : 0 < sectionalCurvatureDenominator g x v w :=
-      sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hvw
+      Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hvw
     have hle := curvatureRadius_le_of_metricRm04StandardAt_le (I := I) g
       (p := x) (q := x) (R := 2) (by norm_num)
       (by rw [riemannianEDistOf_self]; exact bot_le) v w hden ?_

@@ -15,12 +15,12 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 theorem bijective_mfderiv_embedding (x : (discPlanarBase.{u} 1).surface.Carrier) :
-    Bijective (mfderiv (SurfaceModel.model (discPlanarBase.{u} 1).surface.kind) 𝓘(ℝ, ℂ)
+    Bijective (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind) 𝓘(ℝ, ℂ)
       (discPlanarBase.{u} 1).embedding x) := by
   have hinj :=
     ((discPlanarBase.{u} 1).isSmoothEmbedding.isImmersion.isImmersionAt x).mfderiv_injective
@@ -29,17 +29,17 @@ theorem bijective_mfderiv_embedding (x : (discPlanarBase.{u} 1).surface.Carrier)
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = Module.finrank ℝ ℂ := by
     rw [finrank_euclideanSpace_fin, Complex.finrank_real_complex]
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin
-    (f := (mfderiv (SurfaceModel.model (discPlanarBase.{u} 1).surface.kind) 𝓘(ℝ, ℂ)
+    (f := (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind) 𝓘(ℝ, ℂ)
       (discPlanarBase.{u} 1).embedding x : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℂ).toLinearMap)).mp
     hinj
 
 theorem contMDiff_embedding :
-    ContMDiff (SurfaceModel.model (discPlanarBase.{u} 1).surface.kind) 𝓘(ℝ, ℂ) ∞
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind) 𝓘(ℝ, ℂ) ∞
       (discPlanarBase.{u} 1).embedding :=
   (discPlanarBase.{u} 1).isSmoothEmbedding.contMDiff
 
 theorem bijective_mfderiv_embeddingProd (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) :
-    Bijective (mfderiv ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+    Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
       (𝓘(ℝ, ℂ).prod (𝓡 1)) (Prod.map (discPlanarBase.{u} 1).embedding (id : Circle → Circle))
         q) := by
   rw [mfderiv_prodMap (contMDiff_embedding.mdifferentiableAt (by simp))
@@ -63,13 +63,13 @@ theorem embedding_eq_of_mem_target {x : (discPlanarBase.{u} 1).surface.Carrier}
 
 section Chart
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
 
 theorem bijective_mfderiv_cutMap' (x : E.toTorus.cutCarrier.Carrier) :
-    Bijective (mfderiv E.toTorus.cutCarrier.model (NoCuts.carrier Q).model E.toTorus.cutMap x) := by
+    Bijective (mfderiv E.toTorus.cutCarrier.model (Geometrization.carrier Q).model E.toTorus.cutMap x) := by
   obtain ⟨L, hL, -⟩ := E.toTorus.quotient_oriented x
-  have he : (mfderiv E.toTorus.cutCarrier.model (NoCuts.carrier Q).model E.toTorus.cutMap x :
+  have he : (mfderiv E.toTorus.cutCarrier.model (Geometrization.carrier Q).model E.toTorus.cutMap x :
       _ → _) = L := funext fun v => (hL v).symm
   rw [he]
   exact L.bijective
@@ -87,10 +87,10 @@ def collarY (t : Bool) (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) :
 theorem isLocalDiffeomorphAt_collarY (t : Bool)
     {q : (discPlanarBase.{u} 1).surface.Carrier × Circle}
     (hq : q.1 ∈ ((discPlanarBase.{u} 1).collar 0).target) :
-    IsLocalDiffeomorphAt ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+    IsLocalDiffeomorphAt ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
       E.toTorus.cutCarrier.model ∞ (E.collarY h hlin t) q := by
   have a1 : IsLocalDiffeomorphAt
-      ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+      ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
       (circleCollarModel.prod (𝓡 1)) ∞
       (Prod.map ((discPlanarBase.{u} 1).collar 0).symm (id : Circle → Circle)) q :=
     (((discPlanarBase.{u} 1).collar 0).symm.isLocalDiffeomorphAt _ _ ∞ hq).prodMap
@@ -123,7 +123,7 @@ theorem norm_embedding_of_mem_target {x : (discPlanarBase.{u} 1).surface.Carrier
 
 end Chart
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} {E : ElementaryPresentation (NoCuts.carrier Q)}
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} {E : ElementaryPresentation (Geometrization.carrier Q)}
   {j : Fin E.toTorus.pairing.count} {b : Bool} {h : E.IsSplitSeam j b} {hlin : E.IsLinearSeam j}
   {N : ClosedOrientedManifold.{u} 3}
   {K : SphericalCapping Q.toClosedOrientedManifold N (E.splitSeamTube j b h hlin)}
@@ -138,9 +138,9 @@ theorem germSolid_eq_comp (t : Bool) :
 theorem isLocalDiffeomorphAt_germSolid_interior (t : Bool)
     {q : (discPlanarBase.{u} 1).surface.Carrier × Circle}
     (h3 : ‖(discPlanarBase.{u} 1).embedding q.1‖ < 3) :
-    ContMDiffAt ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
+    ContMDiffAt ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
         (germSolid S t) q ∧
-      Bijective (mfderiv ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+      Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
         (𝓡 3) (germSolid S t) q) := by
   have hs := (S t).isLocalDiffeomorphAt_solMap (q := ((discPlanarBase.{u} 1).embedding q.1, q.2)) h3
   rw [germSolid_eq_comp]
@@ -151,9 +151,9 @@ theorem isLocalDiffeomorphAt_germSolid_interior (t : Bool)
 
 theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrier × Circle}
     (h3 : ‖(discPlanarBase.{u} 1).embedding q.1‖ = 3) :
-    ContMDiffAt ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
+    ContMDiffAt ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
         (germSolid S t) q ∧
-      Bijective (mfderiv ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+      Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
         (𝓡 3) (germSolid S t) q) := by
   set C := (discPlanarBase.{u} 1).collar 0 with hC
   set ε := min (1 / 3) (E.splitData h).δ with hεdef
@@ -210,9 +210,9 @@ theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
     rw [← hP]
     exact isLocalDiffeomorphAt_coreMap K ⟨_, liftMap_mem_core hdom hlev1⟩
       (SphericalCapping.isInteriorPoint_core_of_forall_ne K _ fun c z => liftMap_ne_boundarySphere hdom hlev1 c z)
-  have hcut : ContMDiff E.toTorus.cutCarrier.model (NoCuts.carrier Q).model ∞ E.toTorus.cutMap :=
+  have hcut : ContMDiff E.toTorus.cutCarrier.model (Geometrization.carrier Q).model ∞ E.toTorus.cutMap :=
     E.toTorus.quotient_smooth
-  have hcY : ContMDiffAt ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+  have hcY : ContMDiffAt ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
       (𝓡 3) ∞ (E.toTorus.cutMap ∘ E.collarY h hlin t) q :=
     hcut.contMDiffAt.comp q hY.contMDiffAt
   refine ⟨(hc.contMDiffAt.comp q hcY).congr_of_eventuallyEq heq, ?_⟩
@@ -224,23 +224,23 @@ theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
 
 theorem germSolid_smooth_bijective (t : Bool)
     (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) :
-    ContMDiffAt ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
+    ContMDiffAt ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
         (germSolid S t) q ∧
-      Bijective (mfderiv ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+      Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
         (𝓡 3) (germSolid S t) q) := by
   rcases lt_or_eq_of_le (norm_embedding_le q.1) with h3 | h3
   · exact isLocalDiffeomorphAt_germSolid_interior S t h3
   · exact germSolid_boundary S t h3
 
 theorem contMDiff_germSolid (t : Bool) :
-    ContMDiff ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
       (germSolid S t) :=
   fun q => (germSolid_smooth_bijective S t q).1
 
 theorem bijective_mfderiv_germSolid (t : Bool)
     (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) :
-    Bijective (mfderiv ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+    Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
       (𝓡 3) (germSolid S t) q) :=
   (germSolid_smooth_bijective S t q).2
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

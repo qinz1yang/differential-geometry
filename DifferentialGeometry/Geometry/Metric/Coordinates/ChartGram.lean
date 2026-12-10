@@ -16,7 +16,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -29,16 +29,16 @@ def chartGramMatrix (g : SmoothRiemannianMetric I M) (x₀ : M) (x : M) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
   Matrix.of fun i j =>
     g.inner x
-      (chartBasisVecFiber (I := I) x₀ i x)
-      (chartBasisVecFiber (I := I) x₀ j x)
+      (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+      (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x)
 
 @[simp] lemma chartGramMatrix_apply
     (g : SmoothRiemannianMetric I M) (x₀ : M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
     chartGramMatrix g x₀ x i j =
       g.inner x
-        (chartBasisVecFiber (I := I) x₀ i x)
-        (chartBasisVecFiber (I := I) x₀ j x) := rfl
+        (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+        (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x) := rfl
 
 lemma chartGramMatrix_isHermitian
     (g : SmoothRiemannianMetric I M) (x₀ : M) (x : M) :
@@ -48,27 +48,27 @@ lemma chartGramMatrix_isHermitian
   show star (chartGramMatrix g x₀ x j i) = chartGramMatrix g x₀ x i j
   rw [chartGramMatrix_apply, chartGramMatrix_apply, star_trivial]
   exact g.symm x
-    (chartBasisVecFiber (I := I) x₀ j x)
-    (chartBasisVecFiber (I := I) x₀ i x)
+    (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x)
+    (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
 
 lemma chartGramMatrix_dotProduct_mulVec
     (g : SmoothRiemannianMetric I M) (x₀ : M) (x : M)
     (c : Fin (Module.finrank ℝ E) → ℝ) :
     star c ⬝ᵥ (chartGramMatrix g x₀ x) *ᵥ c =
       g.inner x
-        (∑ i, c i • chartBasisVecFiber (I := I) x₀ i x)
-        (∑ j, c j • chartBasisVecFiber (I := I) x₀ j x) := by
+        (∑ i, c i • Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+        (∑ j, c j • Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x) := by
   have hexpand' :
       g.inner x
-          (∑ i, c i • chartBasisVecFiber (I := I) x₀ i x)
-          (∑ j, c j • chartBasisVecFiber (I := I) x₀ j x)
+          (∑ i, c i • Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+          (∑ j, c j • Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x)
         = ∑ i, ∑ j, (c i * c j) *
             g.inner x
-              (chartBasisVecFiber (I := I) x₀ i x)
-              (chartBasisVecFiber (I := I) x₀ j x) := by
+              (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+              (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x) := by
     have hL :
-        g.inner x (∑ i, c i • chartBasisVecFiber (I := I) x₀ i x)
-          = ∑ i, c i • g.inner x (chartBasisVecFiber (I := I) x₀ i x) := by
+        g.inner x (∑ i, c i • Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+          = ∑ i, c i • g.inner x (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x) := by
       rw [map_sum]
       refine Finset.sum_congr rfl ?_
       intro i _
@@ -79,12 +79,12 @@ lemma chartGramMatrix_dotProduct_mulVec
     intro i _
     rw [smul_apply]
     have hR :
-        g.inner x (chartBasisVecFiber (I := I) x₀ i x)
-            (∑ j, c j • chartBasisVecFiber (I := I) x₀ j x)
+        g.inner x (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+            (∑ j, c j • Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x)
           = ∑ j, c j *
               g.inner x
-                (chartBasisVecFiber (I := I) x₀ i x)
-                (chartBasisVecFiber (I := I) x₀ j x) := by
+                (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x)
+                (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j x) := by
       rw [map_sum]
       refine Finset.sum_congr rfl ?_
       intro j _
@@ -110,12 +110,12 @@ lemma chartGramMatrix_posDef
     (chartGramMatrix_isHermitian (I := I) g x₀ x) ?_
   intro c hc
   set w : TangentSpace I x :=
-    ∑ i, c i • chartBasisVecFiber (I := I) x₀ i x with hw_def
+    ∑ i, c i • Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i x with hw_def
   have heq := chartGramMatrix_dotProduct_mulVec (I := I) g x₀ x c
   rw [heq]
   have hwnz : w ≠ 0 := by
     intro hw0
-    have hli := chartBasisFamily_linearIndependent (I := I) x₀ hx
+    have hli := Coordinates.Frame.chartBasisFamily_linearIndependent (I := I) x₀ hx
     rw [Fintype.linearIndependent_iff] at hli
     have : c = 0 := funext (hli c hw0)
     exact hc this
@@ -139,14 +139,14 @@ lemma chartGramMatrix_entry_contMDiffOn
         b (g.inner b))
       (trivializationAt E (TangentSpace I) x₀).baseSet :=
     g.contMDiff.contMDiffOn
-  have hv := chartBasisVec_contMDiffOn (I := I) x₀ i
-  have hw := chartBasisVec_contMDiffOn (I := I) x₀ j
+  have hv := Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x₀ i
+  have hw := Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x₀ j
   have happ :
       ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
         (fun m : M => (⟨m,
             g.inner m
-              (chartBasisVecFiber (I := I) x₀ i m)
-              (chartBasisVecFiber (I := I) x₀ j m)⟩ :
+              (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i m)
+              (Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j m)⟩ :
               TotalSpace ℝ (Bundle.Trivial M ℝ)))
         (trivializationAt E (TangentSpace I) x₀).baseSet :=
     ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
@@ -186,9 +186,9 @@ lemma chartGramMatrix_det_contMDiffOn
   refine contMDiffOn_finsetProd (fun i _ => ?_)
   exact chartGramMatrix_entry_contMDiffOn (I := I) g x₀ (σ i) i
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Metric.Coordinates
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -197,14 +197,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 def chartGramOnE (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) : E → ℝ :=
-  fun y => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm y) i j
+  fun y => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm y) i j
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartGramOnE_def
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) (y : E) :
     chartGramOnE (I := I) g α i j y =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm y) i j := rfl
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm y) i j := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartGramOnE_symm
@@ -212,7 +212,7 @@ lemma chartGramOnE_symm
     (i j : Fin (Module.finrank ℝ E)) (y : E) :
     chartGramOnE (I := I) g α i j y = chartGramOnE (I := I) g α j i y := by
   unfold chartGramOnE
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   exact g.symm _ _ _
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -222,9 +222,9 @@ lemma chartGramOnE_contDiffOn
     ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j) (extChartAt I α).target := by
   classical
   have hbase : ContMDiffOn I 𝓘(ℝ) ∞
-      (fun x : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j)
+      (fun x : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j)
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
   have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I α).symm
       (extChartAt I α).target := contMDiffOn_extChartAt_symm (I := I) α
   have hsubset : (extChartAt I α).target ⊆
@@ -236,7 +236,7 @@ lemma chartGramOnE_contDiffOn
     rw [extChartAt_source] at hsource
     exact hsource
   have hcomp : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      ((fun x : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j) ∘
+      ((fun x : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j) ∘
         (extChartAt I α).symm)
       (extChartAt I α).target := hbase.comp hsymm hsubset
   exact hcomp.contDiffOn
@@ -255,4 +255,4 @@ lemma chartGramOnE_differentiableAt_interior
   have hy_nhd : interior (extChartAt I α).target ∈ 𝓝 y := hop_int.mem_nhds hy
   exact (hcd_int.contDiffAt hy_nhd).differentiableAt (by simp)
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Metric.Coordinates

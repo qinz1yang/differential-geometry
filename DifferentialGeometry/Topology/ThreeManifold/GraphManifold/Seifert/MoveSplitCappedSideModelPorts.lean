@@ -123,10 +123,10 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def hostInv (l : Fin 3) (z : ℂ) : ℂ := if l.val = 0 then z else (z - planarCenter 3 l)⁻¹
 
@@ -137,24 +137,24 @@ theorem hostInv_of_ne {l : Fin 3} (hl : l.val ≠ 0) (z : ℂ) :
     hostInv l z = (z - planarCenter 3 l)⁻¹ := by
   simp [hostInv, hl]
 
-theorem hostChart_hostInv (l : Fin 3) (z : ℂ) : hostChart l (hostInv l z) = z := by
+theorem hostChart_hostInv (l : Fin 3) (z : ℂ) : MoveSplitCappedProfile.hostChart l (hostInv l z) = z := by
   by_cases hl : l.val = 0
-  · simp [hostChart, hostInv, hl]
-  · simp [hostChart, hostInv, hl]
+  · simp [MoveSplitCappedProfile.hostChart, hostInv, hl]
+  · simp [MoveSplitCappedProfile.hostChart, hostInv, hl]
 
-theorem hostInv_hostChart (l : Fin 3) (w : ℂ) : hostInv l (hostChart l w) = w := by
+theorem hostInv_hostChart (l : Fin 3) (w : ℂ) : hostInv l (MoveSplitCappedProfile.hostChart l w) = w := by
   by_cases hl : l.val = 0
-  · simp [hostChart, hostInv, hl]
-  · simp [hostChart, hostInv, hl]
+  · simp [MoveSplitCappedProfile.hostChart, hostInv, hl]
+  · simp [MoveSplitCappedProfile.hostChart, hostInv, hl]
 
-def stripLevel (l : Fin 3) (w : ℂ) : ℝ := (stripInv l w).2
+def stripLevel (l : Fin 3) (w : ℂ) : ℝ := (MoveSplitCappedModel.stripInv l w).2
 
 theorem stripLevel_eq (l : Fin 3) (w : ℂ) : stripLevel l w =
-    (stripCenter l * stripBump w.im - w.re) / (tubeSlope * stripWidth w.im) :=
+    (MoveSplitCappedProfile.stripCenter l * MoveSplitCappedProfile.stripBump w.im - w.re) / (MoveSplitCappedProfile.tubeSlope * MoveSplitCappedProfile.stripWidth w.im) :=
   rfl
 
-theorem stripLevel_strip (l : Fin 3) (q : ℝ × ℝ) : stripLevel l (strip l q) = q.2 := by
-  change ((stripDiffeo l).symm ((stripDiffeo l) q)).2 = q.2
+theorem stripLevel_strip (l : Fin 3) (q : ℝ × ℝ) : stripLevel l (MoveSplitCappedProfile.strip l q) = q.2 := by
+  change ((MoveSplitCappedModel.stripDiffeo l).symm ((MoveSplitCappedModel.stripDiffeo l) q)).2 = q.2
   rw [Diffeomorph.symm_apply_apply]
 
 theorem contDiff_stripLevel (l : Fin 3) : ContDiff ℝ ∞ (stripLevel l) := by
@@ -162,7 +162,7 @@ theorem contDiff_stripLevel (l : Fin 3) : ContDiff ℝ ∞ (stripLevel l) := by
   have hre : ContDiff ℝ ∞ (fun w : ℂ => w.re) := Complex.reCLM.contDiff
   exact ((contDiff_const.mul (contDiff_stripBump.comp him)).sub hre).div
     (contDiff_const.mul (contDiff_stripWidth.comp him))
-    fun w => mul_ne_zero (by norm_num [tubeSlope]) (stripWidth_pos w.im).ne'
+    fun w => mul_ne_zero (by norm_num [MoveSplitCappedProfile.tubeSlope]) (stripWidth_pos w.im).ne'
 
 def sidePort (l : Fin 3) (t : Bool) : Fin 3 :=
   if l.val = 0 then (if t then 2 else 1) else if l.val = 1 then (if t then 2 else 0)
@@ -186,21 +186,21 @@ theorem planarCollarFormula_mem_outerCollarRegion (p : Fin 3) (θ : Circle) {s :
   linarith
 
 theorem three_lt_stripLevel_of_margin (l : Fin 3) (w : ℂ) {σ : ℝ} (hW : |w.im| ≤ 1)
-    (hm : 1 / 100 ≤ σ * (stripCenter l * stripBump w.im - w.re)) :
+    (hm : 1 / 100 ≤ σ * (MoveSplitCappedProfile.stripCenter l * MoveSplitCappedProfile.stripBump w.im - w.re)) :
     3 < σ * stripLevel l w := by
   have hW0 := stripWidth_pos w.im
-  have hW2 : stripWidth w.im ≤ 2 := by linarith [stripWidth_le w.im]
-  have hα : (0 : ℝ) < tubeSlope := by norm_num [tubeSlope]
+  have hW2 : MoveSplitCappedProfile.stripWidth w.im ≤ 2 := by linarith [stripWidth_le w.im]
+  have hα : (0 : ℝ) < MoveSplitCappedProfile.tubeSlope := by norm_num [MoveSplitCappedProfile.tubeSlope]
   rw [stripLevel_eq, mul_div_assoc', lt_div_iff₀ (mul_pos hα hW0)]
-  have h1 : tubeSlope * stripWidth w.im ≤ 2 / 1000 := by
-    rw [tubeSlope]
+  have h1 : MoveSplitCappedProfile.tubeSlope * MoveSplitCappedProfile.stripWidth w.im ≤ 2 / 1000 := by
+    rw [MoveSplitCappedProfile.tubeSlope]
     linarith
   nlinarith
 
 theorem three_lt_of_inv_bound (l : Fin 3) (w : ℂ) {C R σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (h1 : |w.re - C| ≤ R) (h2 : |w.im| ≤ R) (hR : R ≤ 1 / 2)
-    (hm : 1 / 100 + R ≤ σ * (stripCenter l - C)) : 3 < σ * stripLevel l w := by
-  have hB : stripBump w.im = 1 := stripBump_of_le_half (h2.trans hR)
+    (hm : 1 / 100 + R ≤ σ * (MoveSplitCappedProfile.stripCenter l - C)) : 3 < σ * stripLevel l w := by
+  have hB : MoveSplitCappedProfile.stripBump w.im = 1 := stripBump_of_le_half (h2.trans hR)
   refine three_lt_stripLevel_of_margin l w (by linarith) ?_
   rw [hB, mul_one]
   have h1' := abs_le.mp h1
@@ -208,7 +208,7 @@ theorem three_lt_of_inv_bound (l : Fin 3) (w : ℂ) {C R σ : ℝ} (hσ : σ = 1
 
 theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     (hz : z ∈ outerCollarRegion (sidePort l t)) :
-    (l.val ≠ 0 → z ≠ planarCenter 3 l) ∧ 3 < sgnR t * stripLevel l (hostInv l z) := by
+    (l.val ≠ 0 → z ≠ planarCenter 3 l) ∧ 3 < MoveSplitCappedCharts.sgnR t * stripLevel l (hostInv l z) := by
   have hz' : planarSign (sidePort l t) *
       (‖z - planarCenter 3 (sidePort l t)‖ - planarRadius (sidePort l t)) ≤ 1 / 8 := hz
   have hsq : ∀ a : ℂ, ∀ r : ℝ, 0 ≤ r → ‖a‖ ≤ r → Complex.normSq a ≤ r ^ 2 := by
@@ -232,7 +232,7 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     rw [hostInv_of_zero (by simp)]
     refine three_lt_stripLevel_of_margin _ z ?_ ?_
     · linarith [abs_le_of_sq_le_sq (a := z.im) (b := 5 / 8) (by rw [sq, sq]; exact him) (by norm_num)]
-    · simp only [stripCenter, sgnR]
+    · simp only [MoveSplitCappedProfile.stripCenter, MoveSplitCappedCharts.sgnR]
       norm_num
       linarith [hre'.1]
   · simp only [sidePort, planarSign, planarRadius, planarCenter] at hz'
@@ -248,7 +248,7 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     rw [hostInv_of_zero (by simp)]
     refine three_lt_stripLevel_of_margin _ z ?_ ?_
     · linarith [abs_le_of_sq_le_sq (a := z.im) (b := 5 / 8) (by rw [sq, sq]; exact him) (by norm_num)]
-    · simp only [stripCenter, sgnR]
+    · simp only [MoveSplitCappedProfile.stripCenter, MoveSplitCappedCharts.sgnR]
       norm_num
       linarith [hre'.2]
   · simp only [sidePort, planarSign, planarRadius, planarCenter] at hz'
@@ -270,7 +270,7 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     refine ⟨fun _ h => hu (by rw [h, hc]; simp), ?_⟩
     rw [hostInv_of_ne (by simp), hc]
     exact three_lt_of_inv_bound _ _ (Or.inr rfl) hb.1 hb.2 (by norm_num)
-      (by simp [stripCenter, sgnR]; norm_num)
+      (by simp [MoveSplitCappedProfile.stripCenter, MoveSplitCappedCharts.sgnR]; norm_num)
   · simp only [sidePort, planarSign, planarRadius, planarCenter] at hz'
     norm_num at hz'
     have hn := hsq _ _ (by norm_num) (show ‖z - ((-(3 / 2) : ℝ) : ℂ)‖ ≤ 5 / 8 by
@@ -291,7 +291,7 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     refine ⟨fun _ h => hu (by rw [h, hc]; simp), ?_⟩
     rw [hostInv_of_ne (by simp), hc]
     exact three_lt_of_inv_bound _ _ (Or.inl rfl) hb.1 hb.2 (by norm_num)
-      (by simp [stripCenter, sgnR]; norm_num)
+      (by simp [MoveSplitCappedProfile.stripCenter, MoveSplitCappedCharts.sgnR]; norm_num)
   · simp only [sidePort, planarSign, planarRadius, planarCenter] at hz'
     norm_num at hz'
     have hn := hsq _ _ (by norm_num) (show ‖z - ((3 / 2 : ℝ) : ℂ)‖ ≤ 5 / 8 by
@@ -312,7 +312,7 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     refine ⟨fun _ h => hu (by rw [h, hc]; simp), ?_⟩
     rw [hostInv_of_ne (by simp), hc]
     exact three_lt_of_inv_bound _ _ (Or.inr rfl) hb.1 hb.2 (by norm_num)
-      (by simp [stripCenter, sgnR]; norm_num)
+      (by simp [MoveSplitCappedProfile.stripCenter, MoveSplitCappedCharts.sgnR]; norm_num)
   · simp only [sidePort, planarSign, planarRadius, planarCenter] at hz'
     norm_num at hz'
     have hn := hsq' z (23 / 8) (by norm_num) (by linarith)
@@ -332,6 +332,6 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     refine ⟨fun _ h => hu (by rw [h, hc]; simp), ?_⟩
     rw [hostInv_of_ne (by simp), hc]
     exact three_lt_of_inv_bound _ _ (Or.inl rfl) hb.1 hb.2 (by norm_num)
-      (by simp [stripCenter, sgnR]; norm_num)
+      (by simp [MoveSplitCappedProfile.stripCenter, MoveSplitCappedCharts.sgnR]; norm_num)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

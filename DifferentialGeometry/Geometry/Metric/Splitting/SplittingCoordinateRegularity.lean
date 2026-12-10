@@ -35,10 +35,10 @@ noncomputable section
 open Bundle Set Filter _root_.Metric WithLp
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section
 
@@ -55,7 +55,7 @@ theorem exists_contDiffOn_inner_fst_chart
     (e : M ≃ᵢ WithLp 2 (F × Y)) (v : F) (x₀ : M) :
     ∃ U : Set E, IsOpen U ∧ extChartAt I x₀ x₀ ∈ U ∧ U ⊆ (extChartAt I x₀).target ∧
       ContDiffOn ℝ 2 (fun y => inner ℝ (e ((extChartAt I x₀).symm y)).fst v) U := by
-  obtain ⟨U₀, hU₀o, hmem, hsub, hQ⟩ := FiniteSoul.exists_contDiffOn_sq_dist_chart g hr hnorm x₀
+  obtain ⟨U₀, hU₀o, hmem, hsub, hQ⟩ := Comparison.FiniteSoul.exists_contDiffOn_sq_dist_chart g hr hnorm x₀
   set κ := extChartAt I x₀ with hκ
   set u₀ : F := (e x₀).fst with hu₀
   set y₀ : Y := (e x₀).snd with hy₀
@@ -102,7 +102,7 @@ theorem exists_contDiffOn_inner_fst_chart
       (fun y => inner ℝ u₀ v + (Q (y, κ (aM s)) - Q (y, κ (aP s))) / (4 * s)) U :=
     contDiffOn_const.add ((hQM.sub hQP).div_const _)
   refine hrhs.congr fun y _ => ?_
-  have hid := DifferentialGeometry.MetricGeometry.inner_fst_sub_eq_sq_dist_sub e (κ.symm y) u₀ y₀ v hs
+  have hid := DifferentialGeometry.Geometry.Metric.inner_fst_sub_eq_sq_dist_sub e (κ.symm y) u₀ y₀ v hs
   rw [inner_sub_left] at hid
   have hP : κ.symm (κ (aP s)) = aP s := κ.left_inv hPs
   have hM : κ.symm (κ (aM s)) = aM s := κ.left_inv hMs
@@ -148,7 +148,7 @@ theorem exists_affine_inner_fst_geodesicFlow
     (e : M ≃ᵢ WithLp 2 (F × Y)) (v : F) (P : TangentBundle I M)
     (hP : g.inner P.proj P.snd P.snd = 1) (t₀ : ℝ) :
     ∃ a b : ℝ, ∀ᶠ s in 𝓝 t₀, inner ℝ (e (g.geodesicFlow P s).proj).fst v = a + b * s := by
-  obtain ⟨ε, hε, hiso⟩ := FiniteComparison.isometric_proj_geodesicFlow_near g hr hnorm P hP t₀
+  obtain ⟨ε, hε, hiso⟩ := Comparison.FiniteMetric.isometric_proj_geodesicFlow_near g hr hnorm P hP t₀
   set c : ℝ → WithLp 2 (F × Y) := fun s => e (g.geodesicFlow P s).proj with hc
   have hseg : ∀ s ∈ Icc (t₀ - ε) (t₀ + ε), ∀ s' ∈ Icc (t₀ - ε) (t₀ + ε),
       dist (c s) (c s') = 1 * |s - s'| := by
@@ -159,7 +159,7 @@ theorem exists_affine_inner_fst_geodesicFlow
   set B : ℝ := inner ℝ ((c (t₀ + ε)).fst - (c (t₀ - ε)).fst) v / ((t₀ + ε) - (t₀ - ε)) with hB
   refine ⟨inner ℝ (c (t₀ - ε)).fst v - (t₀ - ε) * B, B, ?_⟩
   filter_upwards [Icc_mem_nhds (by linarith : t₀ - ε < t₀) (by linarith : t₀ < t₀ + ε)] with s hs
-  have h := DifferentialGeometry.MetricGeometry.fst_eq_affine_of_dist_eq_mul hab hseg hs
+  have h := DifferentialGeometry.Geometry.Metric.fst_eq_affine_of_dist_eq_mul hab hseg hs
   change inner ℝ (c s).fst v = _
   rw [h, inner_add_left, real_inner_smul_left, hB]
   have hne : (t₀ + ε) - (t₀ - ε) ≠ 0 := by linarith
@@ -176,7 +176,7 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
       (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y w) = 1) :
     fderiv ℝ (fderiv ℝ (fun y => inner ℝ (e ((extChartAt I x₀).symm y)).fst v)) y w w =
       fderiv ℝ (fun y => inner ℝ (e ((extChartAt I x₀).symm y)).fst v) y
-        (MetricKoszul.raisedKoszulOp (g.chartInner x₀ y) (fderiv ℝ (g.chartInner x₀) y) w w) := by
+        (Geodesic.Equation.MetricSpray.raisedKoszulOp (g.chartInner x₀ y) (fderiv ℝ (g.chartInner x₀) y) w w) := by
   have hr1 : 1 ≤ r := one_le_two.trans hr
   let κ := extChartAt I x₀
   let f : E → ℝ := fun y => inner ℝ (e (κ.symm y)).fst v
@@ -208,17 +208,17 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
     have h0 : (g.geodesicFlow P 0).proj = x := by rw [g.geodesicFlow_zero hr1]
     exact hcont.preimage_mem_nhds (by rw [h0]; exact (chartAt H x₀).open_source.mem_nhds hxc)
   have hderZ : ∀ᶠ s in 𝓝 (0 : ℝ),
-      HasDerivAt Z (MetricKoszul.metricSpray G (Z s)) s := by
+      HasDerivAt Z (Geodesic.Equation.MetricSpray.metricSpray G (Z s)) s := by
     filter_upwards [hev] with s hs
     exact g.hasDerivAt_geodesicFlow_chart hr1 (hD s) q hs
   have hc : ∀ᶠ s in 𝓝 (0 : ℝ), HasDerivAt (fun s => (Z s).1) (Z s).2 s := by
     filter_upwards [hderZ] with s hs
     exact (hasFDerivAt_fst (p := Z s)).comp_hasDerivAt s hs
   have hv : HasDerivAt (fun s => (Z s).2)
-      (-MetricKoszul.raisedKoszulOp (G y) (fderiv ℝ G y) (Z 0).2 (Z 0).2) 0 := by
+      (-Geodesic.Equation.MetricSpray.raisedKoszulOp (G y) (fderiv ℝ G y) (Z 0).2 (Z 0).2) 0 := by
     have h := (hasFDerivAt_snd (p := Z 0)).comp_hasDerivAt (0 : ℝ) hderZ.self_of_nhds
     have h1 : (Z 0).1 = y := by rw [hZ0]
-    simp only [MetricKoszul.metricSpray, h1] at h
+    simp only [Geodesic.Equation.MetricSpray.metricSpray, h1] at h
     exact h
   have hfC2 : ContDiffAt ℝ 2 f (Z 0).1 := by
     rw [hZ0]
@@ -237,7 +237,7 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
     simp only [f, h1, κ.left_inv hsrc]
     exact hs
   have hK3 := DifferentialGeometry.Analysis.fderiv_fderiv_apply_self_eq_of_comp_affine
-    (Γ := MetricKoszul.raisedKoszulOp (G y) (fderiv ℝ G y)) hfC2 hc hv haff
+    (Γ := Geodesic.Equation.MetricSpray.raisedKoszulOp (G y) (fderiv ℝ G y)) hfC2 hc hv haff
   rw [hZ0] at hK3
   exact hK3
 
@@ -262,7 +262,7 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self
     (w : E) :
     fderiv ℝ (fderiv ℝ (fun y => inner ℝ (e ((extChartAt I x₀).symm y)).fst v)) y w w =
       fderiv ℝ (fun y => inner ℝ (e ((extChartAt I x₀).symm y)).fst v) y
-        (MetricKoszul.raisedKoszulOp (g.chartInner x₀ y) (fderiv ℝ (g.chartInner x₀) y) w w) := by
+        (Geodesic.Equation.MetricSpray.raisedKoszulOp (g.chartInner x₀ y) (fderiv ℝ (g.chartInner x₀) y) w w) := by
   rcases eq_or_ne w 0 with rfl | hw0
   · simp
   have hinj := mfderiv_extChartAt_symm_injective (I := I) x₀ hy
@@ -314,12 +314,12 @@ theorem contDiffOn_inner_fst_chart
     exact g.contDiffOn_pullback_inner (r := (r : ℕ∞ω) + 1) (s := ∞) le_rfl hrs hU
       (contMDiffOn_extChartAt_symm x₀)
   have hΓ : ContDiffOn ℝ (r : ℕ∞ω)
-      (fun y => MetricKoszul.raisedKoszulOp (G y) (fderiv ℝ G y)) κ.target :=
-    MetricKoszul.raisedOp_contDiffOn_succ hU hGC
+      (fun y => Geodesic.Equation.MetricSpray.raisedKoszulOp (G y) (fderiv ℝ G y)) κ.target :=
+    Geodesic.Equation.raisedOp_contDiffOn_succ hU hGC
       (fun y hy => g.isCoercive_chartInner x₀ hy)
   have hA : ContDiffOn ℝ (r : ℕ∞ω)
       (fun y => DifferentialGeometry.Analysis.symmBilin
-        (MetricKoszul.raisedKoszulOp (G y) (fderiv ℝ G y))) κ.target := by
+        (Geodesic.Equation.MetricSpray.raisedKoszulOp (G y) (fderiv ℝ G y))) κ.target := by
     unfold DifferentialGeometry.Analysis.symmBilin
     exact (hΓ.add (((ContinuousLinearMap.flipₗᵢ ℝ E E E).contDiff).comp_contDiffOn hΓ)).const_smul _
   have hB : ContDiffOn ℝ (r : ℕ∞ω) (fun _ : ℝ => (0 : ℝ →L[ℝ] ℝ →L[ℝ] ℝ)) univ :=
@@ -329,7 +329,7 @@ theorem contDiffOn_inner_fst_chart
   intro y hy w₁ w₂
   have hfy : ContDiffAt ℝ 2 f y := (hfC2 y hy).contDiffAt (hU.mem_nhds hy)
   have h := DifferentialGeometry.Analysis.fderiv_fderiv_eq_of_apply_self hfy
-    (MetricKoszul.raisedKoszulOp (G y) (fderiv ℝ G y))
+    (Geodesic.Equation.MetricSpray.raisedKoszulOp (G y) (fderiv ℝ G y))
     (fun w => fderiv_fderiv_inner_fst_chart_apply_self g hr hnorm e v x₀ hy w) w₁ w₂
   rw [h]
   simp
@@ -466,4 +466,4 @@ theorem mvfderiv_splitting_fst_of_line [FiniteDimensional ℝ F]
 
 end
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

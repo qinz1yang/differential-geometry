@@ -80,7 +80,7 @@ theorem inverseFamily_hasMFDerivWithinAt
         (fun s : ℝ => ((Φ s).symm : M → M) x)
         (Set.Ici (0 : ℝ)) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight
-          (Diffeomorph.pushforward (Φ t).symm (W t)
+          (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Φ t).symm (W t)
             (((Φ t).symm : M → M) x))) := by
   intro x t ht
   let y : M := ((Φ t).symm : M → M) x
@@ -173,7 +173,7 @@ theorem inverseFamily_hasMFDerivWithinAt
         W t ((Φ t : M → M) y) := by
     apply sub_eq_zero.mp
     simpa only [sub_eq_add_neg, add_comm] using hsum'
-  have hinv := Diffeomorph.mfderiv_symm_self (Φ t) y vΦ
+  have hinv := DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.mfderiv_symm_self (Φ t) y vΦ
   have hvΦ0 :
       vΦ = mfderiv I I ((Φ t).symm : M → M) ((Φ t : M → M) y)
         (W t ((Φ t : M → M) y)) := by
@@ -181,19 +181,19 @@ theorem inverseFamily_hasMFDerivWithinAt
     exact hinv.symm
   have hvΦ := hvΦ0
   rw [hΨy] at hvΦ
-  have hvPush : vΦ = Diffeomorph.pushforward (Φ t).symm (W t)
+  have hvPush : vΦ = DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Φ t).symm (W t)
       (((Φ t).symm : M → M) x) :=
-    hvΦ.trans (Diffeomorph.pushforward_image (Φ t).symm (W t) x).symm
+    hvΦ.trans (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image (Φ t).symm (W t) x).symm
   have hderiv := hsymm_diff.hasMFDerivAt
   apply (hderiv.congr_mfderiv ?_).hasMFDerivWithinAt
   apply ContinuousLinearMap.ext_ring
   calc
     mfderiv 𝓘(ℝ, ℝ) I
         (fun s : ℝ => ((Φ s).symm : M → M) x) t (1 : ℝ) = vΦ := rfl
-    _ = Diffeomorph.pushforward (Φ t).symm (W t)
+    _ = DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Φ t).symm (W t)
         (((Φ t).symm : M → M) x) := hvPush
     _ = ((1 : ℝ →L[ℝ] ℝ).smulRight
-        (Diffeomorph.pushforward (Φ t).symm (W t)
+        (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward (Φ t).symm (W t)
           (((Φ t).symm : M → M) x))) (1 : ℝ) := by
       simp
 

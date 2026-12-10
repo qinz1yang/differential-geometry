@@ -15,7 +15,7 @@ open Set Function MeasureTheory
 open scoped Topology ENNReal
 open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 private theorem measurableSet_image_of_partialHomeomorph
     {E M : Type*} [TopologicalSpace E] [MeasurableSpace E] [BorelSpace E]
@@ -174,6 +174,6 @@ theorem mul_measure_le_lintegral_of_localInj
     _ = ∫⁻ x in U, rho x ∂lambda := by
       rw [hPcover]
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end

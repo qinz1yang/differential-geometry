@@ -21,16 +21,16 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def enhancedSurgeryExistence (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def enhancedSurgeryExistence (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
     AntitoneOn δ (Ici 0) ∧
     (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
     hasEnhancedAdmissibility F δ
 
 def enhancedSurgeryExistenceStatement.{v} : Prop :=
-  ∀ (P : OrientedThreeStage.{v}) (g : P.Metric), enhancedSurgeryExistence P g
+  ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{v}) (g : P.Metric), enhancedSurgeryExistence P g
 
-theorem exists_surgery_with_decaying_accuracy_of_enhanced {P : OrientedThreeStage.{u}}
+theorem exists_surgery_with_decaying_accuracy_of_enhanced {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} (h : enhancedSurgeryExistence P g) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
@@ -40,14 +40,14 @@ theorem exists_surgery_with_decaying_accuracy_of_enhanced {P : OrientedThreeStag
   ⟨δ, F, ha, hd, hasAnalyticAdmissibility_of_enhanced hE⟩
 
 theorem a12_of_a12Enhanced (h : enhancedSurgeryExistenceStatement.{u})
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ :=
   exists_surgery_with_decaying_accuracy_of_enhanced (h P g)
 
-theorem commonNeckAccuracy_of_enhanced {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem commonNeckAccuracy_of_enhanced {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (h : enhancedSurgeryExistence P g) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧ hasCommonNeckAccuracy F δ := by
@@ -56,7 +56,7 @@ theorem commonNeckAccuracy_of_enhanced {P : OrientedThreeStage.{u}} {g : P.Metri
 
 section Binders
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem EnhancedSurgeryProfile.hrc (E : EnhancedSurgeryProfile F δ)
@@ -97,7 +97,7 @@ theorem exists_late_canonical_supplies_of_enhanced (h : hasEnhancedAdmissibility
 end Binders
 
 def enhancedFullEventualDerivativeBoundsStatement.{v} : Prop :=
-  ∀ {P : OrientedThreeStage.{v}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ),
+  ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{v}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ),
     lateDerivativeOrder ≤ K → ∀ (δ : ℝ → ℝ), hasEnhancedAdmissibilityFull F δ →
     (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) →
     ∀ (slices : ℕ → RegularSlice F.observation),

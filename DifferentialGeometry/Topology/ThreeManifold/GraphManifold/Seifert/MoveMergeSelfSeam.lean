@@ -13,10 +13,10 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
-  (E : ElementaryPresentation (NoCuts.carrier Q))
+  (E : ElementaryPresentation (Geometrization.carrier Q))
   (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
   (k : Fin E.toTorus.pairing.count)
   (hl : E.toTorus.leftPiece k = E.hostPiece j b)
@@ -149,9 +149,9 @@ theorem selfSeamFold_overlap (x y : (fillingProductCarrier E j).Carrier)
             ((E.toTorus.pairing.rightParam k).apply_symm_apply ⟨x'.val, hx⟩)).symm
 
 def selfSeamCutSystem (B : PlanarBase.{u} 2)
-    (e : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (e : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier) :
-    EmbeddedCutSystem (NoCuts.carrier Q) .withBoundary := by
+    EmbeddedCutSystem (Geometrization.carrier Q) .withBoundary := by
   let C := fillingProductCarrier E j
   letI : ConnectedSpace C.Carrier := e.surjective.connectedSpace e.contMDiff_toFun.continuous
   refine {
@@ -231,12 +231,12 @@ def selfSeamCutSystem (B : PlanarBase.{u} 2)
     · exact Or.inr ⟨0, t, ht⟩
 
 theorem selfSeamCutSystem_pairing_count (B : PlanarBase.{u} 2)
-    (e : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (e : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier) :
     (E.selfSeamCutSystem j b h k hl hr B e).toTorusPresentation.pairing.count = 1 := rfl
 
 theorem selfSeamCutSystem_matching (B : PlanarBase.{u} 2)
-    (e : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (e : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier)
     (c : Fin (E.selfSeamCutSystem j b h k hl hr B e).toTorusPresentation.pairing.count) :
     (E.selfSeamCutSystem j b h k hl hr B e).toTorusPresentation.pairing.matching c =
@@ -244,9 +244,9 @@ theorem selfSeamCutSystem_matching (B : PlanarBase.{u} 2)
 
 include b h k hl hr in
 theorem selfSeamPresentation_of_product (B : PlanarBase.{u} 2)
-    (e : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (e : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity = 1 := by
+    ∃ E' : ElementaryPresentation (Geometrization.carrier Q), E'.complexity = 1 := by
   let S := E.selfSeamCutSystem j b h k hl hr B e
   let T := S.toTorusPresentation
   have hcard (i : Fin T.components.count) : Fintype.card (T.OwnedSide i) = 2 :=
@@ -260,14 +260,14 @@ theorem selfSeamPresentation_of_product (B : PlanarBase.{u} 2)
 
 include b h k hl hr in
 theorem exists_complexity_one_of_selfSeam_of_linearSeam (hlin : E.IsLinearSeam j) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity = 1 := by
+    ∃ E' : ElementaryPresentation (Geometrization.carrier Q), E'.complexity = 1 := by
   obtain ⟨B, ⟨e⟩⟩ := E.exists_fillingProduct_of_hostKind_eq_three_of_linearSeam j b h
     (h.host_sides hl hr).1 hlin
   exact E.selfSeamPresentation_of_product j b h k hl hr B e
 
 include b h k hl hr in
 theorem exists_complexity_one_of_selfSeam_core_of_torusMappingClassLinear (hT : TorusMappingClassLinear) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity = 1 := by
+    ∃ E' : ElementaryPresentation (Geometrization.carrier Q), E'.complexity = 1 := by
   obtain ⟨B, ⟨e⟩⟩ := E.exists_fillingProduct_of_hostKind_eq_three_of_torusMappingClassLinear hT
     j b h (h.host_sides hl hr).1
   exact E.selfSeamPresentation_of_product j b h k hl hr B e
@@ -276,7 +276,7 @@ include b h k hl hr in
 theorem exists_complexity_one_of_selfSeam_redundant_of_linearSeam
     (hH : E.kind (E.hostPiece j b) = 3) (hc : E.toTorus.components.count = 2)
     (hn : E.complexity = 2) (hlin : E.IsLinearSeam j) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity = 1 := by
+    ∃ E' : ElementaryPresentation (Geometrization.carrier Q), E'.complexity = 1 := by
   obtain ⟨B, ⟨e⟩⟩ := E.exists_fillingProduct_of_hostKind_eq_three_of_linearSeam j b h hH hlin
   obtain ⟨E', hE'⟩ := E.selfSeamPresentation_of_product j b h k hl hr B e
   have hcount : E.complexity = E.toTorus.components.count := hn.trans hc.symm
@@ -289,7 +289,7 @@ include b h k hl hr in
 theorem exists_complexity_one_of_selfSeam_redundant_of_torusMappingClassLinear
     (hH : E.kind (E.hostPiece j b) = 3) (hc : E.toTorus.components.count = 2)
     (hn : E.complexity = 2) (hT : TorusMappingClassLinear) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity = 1 := by
+    ∃ E' : ElementaryPresentation (Geometrization.carrier Q), E'.complexity = 1 := by
   obtain ⟨B, ⟨e⟩⟩ :=
     E.exists_fillingProduct_of_hostKind_eq_three_of_torusMappingClassLinear hT j b h hH
   obtain ⟨E', hE'⟩ := E.selfSeamPresentation_of_product j b h k hl hr B e
@@ -299,4 +299,4 @@ theorem exists_complexity_one_of_selfSeam_redundant_of_torusMappingClassLinear
     E'.complexity = E.complexity - 1 := by rw [hE', hcount, hc]
     _ = 1 := by rw [hcount, hc]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

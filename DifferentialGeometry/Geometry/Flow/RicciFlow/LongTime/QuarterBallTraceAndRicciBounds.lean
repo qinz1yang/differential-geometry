@@ -12,8 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
   (metricRicciAt_le_of_sectionalBoundedBelowAt)
@@ -24,11 +23,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem ricci_le_inv_time_of_claim {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (z : M)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (z : M)
     {r s C₀ B₀ : ℝ} (hs : 0 < s) (hsr : s ≤ r ^ 2) (hC₀ : 0 ≤ C₀)
     (hsec : SectionalBoundedBelowAt g z (-(r ^ 2)⁻¹))
-    (hR : metricScalarAt g z ≤ C₀ * (r ^ 2)⁻¹ + B₀ * s⁻¹) (w : TangentSpace ThreeModel z) :
+    (hR : metricScalarAt g z ≤ C₀ * (r ^ 2)⁻¹ + B₀ * s⁻¹) (w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z) :
     ricciTensor g z w w ≤ (C₀ / 2 + B₀ / 2 + 1) / s * g.inner z w w := by
   have hRic := metricRicciAt_le_of_sectionalBoundedBelowAt finrank_euclideanSpace_fin hsec w
   rw [metricRicciAt_apply_eq_ricciTensor] at hRic

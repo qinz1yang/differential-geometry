@@ -65,7 +65,7 @@ theorem positiveMap_eq_cover_comp_of_first_jet (Tr : HyperbolicTruncation H)
       (hPmetric (positiveModel r₀ x) _ _)
   have hb : positiveModel r₀ (basePoint r₀ hr₀) = Hyperboloid.origin :=
     Horospherical.shiftedModel_base r₀
-  apply Geometry.Riemannian.localIso_rigid positiveMetric
+  apply Geodesic.Naturality.LocalIsometry.localIso_rigid positiveMetric
     (scaleMetric (-(-(1 / 4 : ℝ)))
       (neg_pos.mpr (by norm_num : -(1 / 4 : ℝ) < 0)) H.metric)
     (positiveMap_isLocalDiffeomorph Tr i hq hqmetric) hcomp

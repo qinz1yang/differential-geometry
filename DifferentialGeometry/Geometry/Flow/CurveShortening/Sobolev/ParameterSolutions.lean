@@ -16,6 +16,9 @@ import all DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.ReferenceS
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.SpatialRegularity
 import all DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.SpatialRegularity
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
+
 public section
 
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
@@ -24,25 +27,24 @@ open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication extendClo
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion shiftedRemainder)
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates geometric_coefficients_contDiffOn)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev (firstJetCoordinates geometric_coefficients_contDiffOn)
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientCoordinate ambientSobolev tensorHsCongrL_ccTensorToHs ambientFirstJet ambientFirstJet_range hasDerivAt_circleH2Pi)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (ambientCoordinate ambientSobolev tensorHsCongrL_ccTensorToHs ambientFirstJet ambientFirstJet_range hasDerivAt_circleH2Pi)
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (exists_pos_parameterPrincipal_norm_le)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (exists_pos_parameterPrincipal_norm_le)
 
-open DifferentialGeometry.Analysis.Parabolic (scaled_coefficient_radius_bounds circle_shifted_equation_ae referenceCircleSolutionFacts circle_coefficient_threshold_pos reference_jet_add_correction_eq reference_solution_exists_continuousOn_representative)
-open DifferentialGeometry.Analysis.Parabolic (circleCoefficientFacts)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_diffusion_at_sobolev_jet fixedAmbientSobolev continuous_fixedAmbientSobolev exists_isOpen_fixedAmbientSobolev_mem_closedBall)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev (scaled_coefficient_radius_bounds circle_shifted_equation_ae referenceCircleSolutionFacts circle_coefficient_threshold_pos reference_jet_add_correction_eq reference_solution_exists_continuousOn_representative)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev (circleCoefficientFacts)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (reference_diffusion_at_sobolev_jet fixedAmbientSobolev continuous_fixedAmbientSobolev exists_isOpen_fixedAmbientSobolev_mem_closedBall)
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (scalarH1PiToContinuous_fixedAmbientSobolev)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (scalarH1PiToContinuous_fixedAmbientSobolev)
 
 noncomputable section
 
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 
@@ -51,20 +53,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
 
 private theorem continuous_fixedAmbientSobolevExponent
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (σ : ℝ) :
     @Continuous _ _ (smoothImmersionTopology e) inferInstance
       (fixedAmbientSobolevExponent e g₀ σ) := by
   change @Continuous _ _ (ambientJetTopology (N := N)
     (SmoothImmersion (I := I) (M := M)) (fun d y => e.map (d.map y))) inferInstance
       (fun d => WithLp.toLp 2
-        (fun i => ccTensorToHs g₀ 0 σ (scalarCc g₀ (ambientCoordinate d e.map e.smooth i))))
+        (fun i => TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 σ (scalarCc g₀ (ambientCoordinate d e.map e.smooth i))))
   exact continuous_sobolevClass_of_smoothImmersion (D := SmoothImmersion (I := I) (M := M))
     e g₀ σ (fun d => d.map) (fun i d => ambientCoordinate d e.map e.smooth i)
     (fun d => d.smooth) (fun i d y => rfl)
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsInclusion_fixedAmbientSobolevExponent
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+theorem tensorHsInclusion_fixedAmbientSobolevExponent
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {a b : ℝ} (hab : a ≤ b) (d : SmoothImmersion (I := I) (M := M)) :
     (ContinuousLinearMap.piLpMap 2 (fun _ : Fin N =>
@@ -74,25 +76,25 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   apply PiLp.ext
   intro i
   change tensorHsInclusion hab
-    (ccTensorToHs g₀ 0 b (scalarCc g₀ (ambientCoordinate d e.map e.smooth i))) = _
+    (TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 b (scalarCc g₀ (ambientCoordinate d e.map e.smooth i))) = _
   exact tensorHsInclusion_ccTensorToHs g₀ 0 hab _
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolevExponent_eq_fixedAmbientSobolev
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+theorem fixedAmbientSobolevExponent_eq_fixedAmbientSobolev
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (d : SmoothImmersion (I := I) (M := M)) :
     fixedAmbientSobolevExponent e g₀ (((1 : ℕ) : ℝ) + 2) d =
       fixedAmbientSobolev e g₀ d := by
   apply PiLp.ext
   intro i
-  change ccTensorToHs g₀ 0 (((1 : ℕ) : ℝ) + 2)
+  change TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 (((1 : ℕ) : ℝ) + 2)
       (scalarCc g₀ (ambientCoordinate d e.map e.smooth i)) =
     tensorHsCongrL g₀ 0 0 (by norm_num : (3 : ℝ) = ((1 : ℕ) : ℝ) + 2)
-      (ccTensorToHs g₀ 0 3 (scalarCc g₀ (ambientCoordinate d e.map e.smooth i)))
+      (TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 3 (scalarCc g₀ (ambientCoordinate d e.map e.smooth i)))
   exact (tensorHsCongrL_ccTensorToHs g₀ _ _).symm
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsInclusion_fixedAmbientSobolevExponent_eq_fixedAmbientSobolev
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+theorem tensorHsInclusion_fixedAmbientSobolevExponent_eq_fixedAmbientSobolev
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {σ : ℝ} (hσ : ((1 : ℕ) : ℝ) + 2 ≤ σ)
     (d : SmoothImmersion (I := I) (M := M)) :
@@ -101,8 +103,8 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
       (fixedAmbientSobolevExponent e g₀ σ d) = fixedAmbientSobolev e g₀ d := by
   rw [tensorHsInclusion_fixedAmbientSobolevExponent, fixedAmbientSobolevExponent_eq_fixedAmbientSobolev]
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarH1PiToContinuous_fixedAmbientSobolevExponent
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+theorem scalarH1PiToContinuous_fixedAmbientSobolevExponent
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {σ : ℝ} (hσ : 1 ≤ σ) (d : SmoothImmersion (I := I) (M := M))
     (z : AddCircle (1 : ℝ)) :
@@ -113,21 +115,21 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   funext i
   change scalarH1ToContinuous g₀
     (tensorHsInclusion hσ
-      (ccTensorToHs g₀ 0 σ (scalarCc g₀ (ambientCoordinate d e.map e.smooth i)))) z = _
+      (TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 σ (scalarCc g₀ (ambientCoordinate d e.map e.smooth i)))) z = _
   rw [tensorHsInclusion_ccTensorToHs, scalarH1ToContinuous_apply_ccTensorToHs,
     scalar0_scalarCc]
   rfl
 
 variable [IsManifold I ∞ M]
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolevExponent_pullbackMetric
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+theorem fixedAmbientSobolevExponent_pullbackMetric
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (c₀ : SmoothImmersion (I := I) (M := M)) (g : SmoothRiemannianMetric I M) (σ : ℝ) :
     fixedAmbientSobolevExponent e (c₀.pullbackMetric g) σ c₀ =
       ambientSobolev c₀ g e.map e.smooth σ := rfl
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_isOpen_fixedAmbientSobolevExponent_mem_closedBall
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+theorem exists_isOpen_fixedAmbientSobolevExponent_mem_closedBall
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (c₀ : SmoothImmersion (I := I) (M := M)) (g : SmoothRiemannianMetric I M)
     (σ : ℝ) {r : ℝ} (hr : 0 < r) :
     let := smoothImmersionTopology e
@@ -150,7 +152,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   · intro d hd
     exact Metric.ball_subset_closedBall hd
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
@@ -159,15 +161,14 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates_circleFirstJet_deriv
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.firstJetCoordinates_circleFirstJet_deriv
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (v : CircleHsPi g₀ (Fin n) ((1 : ℝ) + 1)) (t x : ℝ) :
@@ -184,7 +185,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJe
   · rfl
   · exact (hasDerivAt_circleH2Pi g₀ v x).deriv.symm
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJet_mem_of_referenceCircleSolutionFacts
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.firstJet_mem_of_referenceCircleSolutionFacts
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -193,7 +194,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJe
     (Ω : Set (ℝ × EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)))
     {δ ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (alpha : Metric.closedBall f₀ δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall f₀ δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1) :
     let K₀ := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
@@ -203,7 +204,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJe
     let J := (circleFirstJet (ι := Fin n) g₀).comp
       (circleHsPiCongr g₀ (Fin n)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    _root_.DifferentialGeometry.Analysis.Parabolic.circleCoefficientFacts g₀ f₀ P J F G
+    _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.circleCoefficientFacts g₀ f₀ P J F G
       (firstJetCoordinates n ⁻¹' Ω) δ ρ alpha reaction →
     ∀ (f : Metric.closedBall f₀ δ)
       (u : timeH1 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
@@ -227,23 +228,23 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJe
   let v : CircleHsPi g₀ (Fin n) ((1 : ℝ) + 1) := K₀ f.val + E (w t)
   let R := circleHsPiInclusion g₀ (Fin n)
     (by norm_num : (1 : ℝ) ≤ (1 : ℝ) + 1)
-  have hcast {a b : ℝ} (hab : a = b) (z : TensorHs g₀ 0 0 a) :
+  have hcast {a b : ℝ} (hab : a = b) (z : Tensor.SobolevScale.TensorHs g₀ 0 0 a) :
       (tensorHsCongrL g₀ 0 0 hab z).coeff = z.coeff := by
     cases hab
     rfl
   have hbase : R (K₀ f.val) = B f.val := by
     apply PiLp.ext
     intro i
-    exact (tensorHsInclusion_trans_apply
+    exact (Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply
       (by norm_num : (1 : ℝ) ≤ (1 : ℝ) + 1)
       (by norm_num : (1 : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2) (f.val i)).symm
   have hstate : R (E (w t)) = S (u.toFun t) := by
     rw [← hwu t ht]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     simp only [R, E, S, circleHsPiInclusion, ContinuousLinearMap.piLpMap_apply,
-      circleHsPiCongr_apply, tensorHsInclusion_coeff, hcast]
+      circleHsPiCongr_apply, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff, hcast]
   have hproject : R v = B f.val + S (u.toFun t) := by
     change R (K₀ f.val + E (w t)) = _
     rw [map_add, hbase, hstate]
@@ -265,7 +266,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJe
       (scalarH1TimeCoordinate g₀ (t, P f.val + J (w t)))
         (x : AddCircle (1 : ℝ))) =
       (t, d.lift x t, deriv (fun y => d.lift y t) x) := by
-    rw [hjet, DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates_circleFirstJet_deriv]
+    rw [hjet, DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.firstJetCoordinates_circleFirstJet_deriv]
     change (t, _, _) = (t, (fun y => d.lift y t) x, deriv (fun y => d.lift y t) x)
     rw [hcurve]
   have hmem := hcoeff.1 f t ⟨ht.1, ht.2.trans hTρ⟩ (w t) (hbound t ht)
@@ -275,7 +276,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJe
       (x : AddCircle (1 : ℝ))) ∈ Ω at hmem
   rwa [hcoordinates] at hmem
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
@@ -283,20 +284,19 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ}
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.sobolev_curve_initial_eq_of_trace_zero
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) n)
+theorem sobolev_curve_initial_eq_of_trace_zero
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) n)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (initial : SmoothImmersion (I := I) (M := M)) {T : ℝ}
     (u : timeH1 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
@@ -319,7 +319,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   change scalarH1PiToContinuous g₀ (B f) z = fun i => e.map (initial.map z) i at hbase
   rw [hbase]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
@@ -328,17 +328,16 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tendsto_timeL2_firstJet_coefficients_of_tendstoUniformlyOn
+theorem tendsto_timeL2_firstJet_coefficients_of_tendstoUniformlyOn
     {E H M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] {n : ℕ} {l : Filter X}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) n)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) n)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (d : X → SmoothImmersion (I := I) (M := M))
     (d₀ : SmoothImmersion (I := I) (M := M))
@@ -349,18 +348,18 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
     (hF : ContDiffOn ℝ ∞ F U) (hG : ContDiffOn ℝ ∞ G U)
     (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (V : X → timeL2
-      (PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (((k + 1 + 2 : ℕ) : ℝ) + 1))) T)
+      (PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 + 2 : ℕ) : ℝ) + 1))) T)
     (V₀ : timeL2
-      (PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (((k + 1 + 2 : ℕ) : ℝ) + 1))) T)
+      (PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 + 2 : ℕ) : ℝ) + 1))) T)
     (W : X → ℝ →
-      PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (((k + 1 + 1 : ℕ) : ℝ) + 1)))
-    (W₀ : ℝ → PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (((k + 1 + 1 : ℕ) : ℝ) + 1)))
-    (a : X → timeL2 (TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
-    (a₀ : timeL2 (TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
+      PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 + 1 : ℕ) : ℝ) + 1)))
+    (W₀ : ℝ → PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 + 1 : ℕ) : ℝ) + 1)))
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
+    (a₀ : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
     (b : X → timeL2
-      (PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2))) T)
+      (PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2))) T)
     (b₀ : timeL2
-      (PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2))) T)
+      (PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2))) T)
     (hV : Tendsto V l (𝓝 V₀)) (hW₀ : ContinuousOn W₀ (Icc 0 T))
     (hW : TendstoUniformlyOn W W₀ l (Icc 0 T)) :
     let f := fun x =>
@@ -411,65 +410,63 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
     hWV hWV₀ hRange hRange₀ hb hb₀
   exact haT.prodMk_nhds hbT
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
 noncomputable section
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.vectorTensorHsNormedSpace
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_curve_shortening_sobolev_coefficients
+theorem exists_curve_shortening_sobolev_coefficients
     (c₀ : SmoothImmersion (I := I) (M := M))
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
     {r : EuclideanSpace ℝ (Fin n) → M} {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
     (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
     (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
-    (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) he hr))
     {ε : ℝ} (hε : 0 < ε) :
     let g₀ := c₀.pullbackMetric (g 0)
-    let f₀ : PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 2)) :=
+    let f₀ : PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 2)) :=
       ambientSobolev c₀ (g 0) e he (((1 : ℕ) : ℝ) + 2)
-    let J : PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (1 + 1)) →L[ℝ]
-      PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1) := circleFirstJet (ι := Fin n) g₀
-    let K : PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
-      PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (1 + 1)) :=
+    let J : PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (1 + 1)) →L[ℝ]
+      PiLp 2 (fun _ : Fin n ⊕ Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 1) := circleFirstJet (ι := Fin n) g₀
+    let K : PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (1 + 1)) :=
         ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
       tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (show (1 : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num))
-    let P : PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
-      PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1) := J.comp K
+    let P : PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : Fin n ⊕ Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 1) := J.comp K
     let F := curveShorteningChartDiffusionCoefficient
-      (fun t => Geometry.Riemannian.retractionMetric (g t) he hr) β ∘ firstJetCoordinates n
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) he hr) β ∘ firstJetCoordinates n
     let G := fun z j => curveShorteningParametricChartReaction
-      (fun t => Geometry.Riemannian.retractionMetric (g t) he hr) β (firstJetCoordinates n z) j
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) he hr) β (firstJetCoordinates n z) j
     let S := firstJetCoordinates n ⁻¹' curveShorteningChartFirstJetDomain D
-      (fun t => Geometry.Riemannian.retractionMetric (g t) he hr) β
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) he hr) β
     ∃ (R δ : ℝ) (hR : 0 < R) (hδ : 0 < δ), ‖P‖ * δ ≤ R ∧
       ∃ Ca Cb : ℝ≥0,
       R ≤ ε ∧ (Ca : ℝ) * R ≤ ε ∧ (Cb : ℝ) * R ≤ ε ∧
       ∃ alpha : Metric.closedBall f₀ δ → ℝ →
-        Metric.closedBall (0 : PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1)) R →
-          TensorHs g₀ 0 0 1,
+        Metric.closedBall (0 : PiLp 2 (fun _ : Fin n ⊕ Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 1)) R →
+          Tensor.SobolevScale.TensorHs g₀ 0 0 1,
       ∃ reaction : Metric.closedBall f₀ δ → ℝ →
-        Metric.closedBall (0 : PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1)) R →
-          PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 1),
+        Metric.closedBall (0 : PiLp 2 (fun _ : Fin n ⊕ Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 1)) R →
+          PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 1),
       (∀ f, LipschitzWith Ca (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1)) R => alpha f p.1 p.2)) ∧
+        (0 : PiLp 2 (fun _ : Fin n ⊕ Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 1)) R => alpha f p.1 p.2)) ∧
       (∀ f, LipschitzWith Cb (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1)) R => reaction f p.1 p.2)) ∧
+        (0 : PiLp 2 (fun _ : Fin n ⊕ Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 1)) R => reaction f p.1 p.2)) ∧
       (∀ f t, t ∈ Set.Icc (-R) R → ∀ v,
         ‖alpha f t v - alpha ⟨f₀, Metric.mem_closedBall_self hδ.le⟩ 0
           ⟨0, Metric.mem_closedBall_self hR.le⟩‖ ≤ (Ca : ℝ) * (2 * R)) ∧
@@ -481,7 +478,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
       (∀ f k t s v, ‖reaction f t v - reaction k s v‖ ≤
         (Cb : ℝ) * max |t - s| ‖P (f.val - k.val)‖) ∧
       (∀ (f : Metric.closedBall f₀ δ) t
-        (v : Metric.closedBall (0 : PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g₀ 0 0 1)) R),
+        (v : Metric.closedBall (0 : PiLp 2 (fun _ : Fin n ⊕ Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 1)) R),
         t ∈ Set.Icc (-R) R →
         Set.range (scalarH1PiToContinuous g₀
           (scalarH1TimeCoordinate g₀ (0 + t, P f.val + v.val))) ⊆ S) ∧
@@ -507,40 +504,36 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   exact exists_scalar_vectorH1_time_composition_on_symmetric_translated_closedBall
     g₀ n P 0 f₀ F G hF hG' hS hreference hε
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
 noncomputable section
 open scoped Manifold ContDiff NNReal
 open MeasureTheory Set Filter
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
 noncomputable section
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ShiftedCoefficients.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients.vectorTensorHsNormedSpace
 open MeasureTheory Filter
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipschitz_shifted_sobolev_solutions
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.exists_lipschitz_shifted_sobolev_solutions
     {ι A V : Type*} [Fintype ι]
     [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -683,39 +676,37 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
   refine ⟨_, u, gforce, hFLip, huLip, ?_⟩
   exact hfacts
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
 noncomputable section
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ShiftedCoefficients.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients.vectorTensorHsNormedSpace
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
   (CircleHsPi maximalRegularityDuhamelVectorField)
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {n : ℕ}
 
-theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipschitz_circle_solutions_of_coefficient_bounds
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.exists_lipschitz_circle_solutions_of_coefficient_bounds
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
     (P : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ] V)
     (J : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →L[ℝ] V)
     {δ R : ℝ} (hδ : 0 ≤ δ) (hR : 0 < R)
-    (a : Metric.closedBall f₀ δ → ℝ → Metric.closedBall (0 : V) R → TensorHs g₀ 0 0 1)
+    (a : Metric.closedBall f₀ δ → ℝ → Metric.closedBall (0 : V) R → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (b : Metric.closedBall f₀ δ → ℝ → Metric.closedBall (0 : V) R → CircleHsPi g₀ (Fin n) 1)
     (Ca Cb : ℝ≥0)
     (halip : ∀ f, LipschitzWith Ca (fun z : ℝ × Metric.closedBall (0 : V) R => a f z.1 z.2))
     (hblip : ∀ f, LipschitzWith Cb (fun z : ℝ × Metric.closedBall (0 : V) R => b f z.1 z.2))
     (hbaseline : a ⟨f₀, Metric.mem_closedBall_self hδ⟩ 0 ⟨0, Metric.mem_closedBall_self hR.le⟩ =
-      ccTensorToHs g₀ 0 1 (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀)))
+      TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 1 (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀)))
     (haclose : ∀ f t, t ∈ Set.Icc (-R) R → ∀ z,
       ‖a f t z - a ⟨f₀, Metric.mem_closedBall_self hδ⟩ 0
         ⟨0, Metric.mem_closedBall_self hR.le⟩‖ ≤ (Ca : ℝ) * (2 * R))
@@ -746,11 +737,11 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
             (fun t z => reaction p.2 ((p.1 : ℝ) + t) z) ρ hT (u p) (gforce p) := by
   let C := tensorHsCongrL g₀ 0 0 (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
   let Cpi := circleHsPiCongr g₀ (Fin n) (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
-  let m : TensorHs g₀ 0 0 ((1 : ℕ) : ℝ) →L[ℝ]
+  let m : Tensor.SobolevScale.TensorHs g₀ 0 0 ((1 : ℕ) : ℝ) →L[ℝ]
       CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ) →L[ℝ]
         CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ) := coordinateMultiplication (ι := Fin n) (scalarHsMul
           g₀ 1 (by norm_num))
-  let q := ccTensorToHs g₀ 0 1 (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀))
+  let q := TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 1 (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀))
   let d : CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ) →L[ℝ]
       CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ) := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
       appHs g₀ 0 0 1 (scalarCc g₀ (AddCircle.laplacianDriftCoefficient g₀)))
@@ -800,7 +791,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
     intro f k t s z
     simpa only [b', ← map_sub, Cpi.norm_map] using hbparam f k t s z
   obtain ⟨ρ, hρ, hJρ, hρeq, hρR, T₀, hT₀, hT₀ρ, hsol⟩ :=
-    DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipschitz_shifted_sobolev_solutions g₀ m Q D₁ d P J (C q) (Cpi (b fref 0 zref)) f₀
+    DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.exists_lipschitz_shifted_sobolev_solutions g₀ m Q D₁ d P J (C q) (Cpi (b fref 0 zref)) f₀
       hδ hR a' b' Ca Cb halip' hblip' haclose'' hbclose' haparam' hbparam' hCa
   let alpha := fun f => extendClosedBall hρ.le (fun t z => a f t (J.closedBallMap hJρ z))
   let reaction := fun f => extendClosedBall hρ.le (fun t z => b f t (J.closedBallMap hJρ z))
@@ -828,7 +819,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
     (maximalRegularityDuhamelVectorField
       (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) (ι := Fin n)
       (g := g₀) (r := 0) (s := 0) (a := ((1 : ℕ) : ℝ)) hT 0 (gforce p)) (gforce p) hstate
-  have hq : C q = ccTensorToHs g₀ 0 ((1 : ℕ) : ℝ)
+  have hq : C q = TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 ((1 : ℕ) : ℝ)
       (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀)) := by
     exact
       tensorHsCongrL_ccTensorToHs
@@ -836,26 +827,24 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
   rw [halpha, hreaction, hq] at hforce
   exact hforce
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
 noncomputable section
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ShiftedCoefficients.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients.vectorTensorHsNormedSpace
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi)
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {n : ℕ}
 
-theorem _root_.DifferentialGeometry.Analysis.Parabolic.circleSymmetricCoefficientFacts_extendClosedBall_comp
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.circleSymmetricCoefficientFacts_extendClosedBall_comp
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
     (P : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ] CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
@@ -865,7 +854,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.circleSymmetricCoefficien
     (S : Set (Option (Fin n ⊕ Fin n) → ℝ))
     {δ R ρ : ℝ} (hρ : 0 < ρ) (hJρ : ‖J‖ * ρ ≤ R) (hρR : ρ ≤ R)
     (a : Metric.closedBall f₀ δ → ℝ → Metric.closedBall (0 : CircleHsPi g₀ (Fin n ⊕ Fin n) 1) R →
-      TensorHs g₀ 0 0 1)
+      Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (b : Metric.closedBall f₀ δ → ℝ → Metric.closedBall (0 : CircleHsPi g₀ (Fin n ⊕ Fin n) 1) R →
       CircleHsPi g₀ (Fin n) 1)
     (hrange : ∀ (f : Metric.closedBall f₀ δ) t
@@ -887,7 +876,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.circleSymmetricCoefficien
       (fun t z => a f t (J.closedBallMap hJρ z))
     let reaction := fun f => extendClosedBall hρ.le
       (fun t z => b f t (J.closedBallMap hJρ z))
-    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction := by
+    DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction := by
   intro alpha reaction
   refine ⟨?_, ?_, ?_⟩
   · intro f t htt z hz
@@ -912,13 +901,13 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.circleSymmetricCoefficien
 private theorem parameter_principal_bounds_of_norm_sub_le
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {ε : ℝ}
-    (hprincipal : ∀ a : TensorHs g₀ 0 0 ((1 : ℕ) : ℝ),
-      ‖a - ccTensorToHs g₀ 0 ((1 : ℕ) : ℝ)
+    (hprincipal : ∀ a : Tensor.SobolevScale.TensorHs g₀ 0 0 ((1 : ℕ) : ℝ),
+      ‖a - TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 ((1 : ℕ) : ℝ)
         (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀))‖ ≤ ε →
       ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ a‖ ≤ (1 / 4 : ℝ) ∧
         ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ a‖ ≤ (1 / 4 : ℝ))
-    (a : TensorHs g₀ 0 0 1)
-    (ha : ‖a - ccTensorToHs g₀ 0 1
+    (a : Tensor.SobolevScale.TensorHs g₀ 0 0 1)
+    (ha : ‖a - TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 1
       (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀))‖ ≤ ε) :
     let E₁ := tensorHsCongrL g₀ 0 0 (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
     ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ (E₁ a)‖ ≤ (1 / 4 : ℝ) ∧
@@ -933,7 +922,7 @@ private theorem parameter_principal_bounds_of_norm_sub_le
   rw [norm_tensorHsCongr]
   exact ha
 
-theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipschitz_circle_solutions_with_coefficient_realization
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.exists_lipschitz_circle_solutions_with_coefficient_realization
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
     (J : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →L[ℝ] CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
@@ -944,7 +933,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
     (S : Set (Option (Fin n ⊕ Fin n) → ℝ))
     {δ R : ℝ} (hδ : 0 ≤ δ) (hR : 0 < R)
     (a : Metric.closedBall f₀ δ → ℝ → Metric.closedBall (0 : CircleHsPi g₀ (Fin n ⊕ Fin n) 1) R →
-      TensorHs g₀ 0 0 1)
+      Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (b : Metric.closedBall f₀ δ → ℝ → Metric.closedBall (0 : CircleHsPi g₀ (Fin n ⊕ Fin n) 1) R →
       CircleHsPi g₀ (Fin n) 1)
     (Ca Cb : ℝ≥0)
@@ -953,7 +942,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
     (hblip : ∀ f, LipschitzWith Cb (fun z : ℝ × Metric.closedBall (0 : CircleHsPi g₀ (Fin n ⊕ Fin
       n) 1) R => b f z.1 z.2))
     (hbaseline : a ⟨f₀, Metric.mem_closedBall_self hδ⟩ 0 ⟨0, Metric.mem_closedBall_self hR.le⟩ =
-      ccTensorToHs g₀ 0 1 (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀)))
+      TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 1 (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀)))
     (haclose : ∀ f t, t ∈ Set.Icc (-R) R → ∀ z,
       ‖a f t z - a ⟨f₀, Metric.mem_closedBall_self hδ⟩ 0
         ⟨0, Metric.mem_closedBall_self hR.le⟩‖ ≤ (Ca : ℝ) * (2 * R))
@@ -984,12 +973,12 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
           | some i => scalarH1ToContinuous g₀ ((P f) i + v.val i) x) j) :
     ∃ (ρ : ℝ), 0 < ρ ∧
       ∃ alpha : Metric.closedBall f₀ δ → ℝ →
-        CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1,
+        CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1,
       ∃ reaction : Metric.closedBall f₀ δ → ℝ →
         CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1,
-      DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction ∧
+      DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction ∧
       (∀ f t, t ∈ Set.Icc (-ρ) ρ → ∀ z, ‖z‖ ≤ ρ →
-        ‖alpha f t z - ccTensorToHs g₀ 0 1
+        ‖alpha f t z - TensorHilbert.CovariantJet.ccTensorToHs g₀ 0 1
           (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀))‖ ≤ (Ca : ℝ) * (2 * R)) ∧
       let Params := Set.Icc (-ρ / 4) (ρ / 4) × Metric.closedBall f₀ δ
       ∃ T₀ : ℝ, 0 < T₀ ∧ T₀ ≤ ρ / 4 ∧
@@ -1001,13 +990,13 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
             (fun t z => alpha p.2 ((p.1 : ℝ) + t) z)
             (fun t z => reaction p.2 ((p.1 : ℝ) + t) z) ρ hT (u p) (gforce p) := by
   obtain ⟨ρ, hρ, hJρ, _, hρR, hsol⟩ :=
-    DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipschitz_circle_solutions_of_coefficient_bounds (n := n)
+    DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.exists_lipschitz_circle_solutions_of_coefficient_bounds (n := n)
       (V := CircleHsPi g₀ (Fin n ⊕ Fin n) 1) g₀ f₀ P J hδ hR a b Ca Cb halip hblip
       hbaseline haclose hbclose haparam hbparam hCa
   let alpha := fun f => extendClosedBall hρ.le (fun t z => a f t (J.closedBallMap hJρ z))
   let reaction := fun f => extendClosedBall hρ.le (fun t z => b f t (J.closedBallMap hJρ z))
   refine ⟨ρ, hρ, alpha, reaction, ?_, ?_, hsol⟩
-  · exact DifferentialGeometry.Analysis.Parabolic.circleSymmetricCoefficientFacts_extendClosedBall_comp g₀ f₀ P J F G S hρ hJρ hρR
+  · exact DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.circleSymmetricCoefficientFacts_extendClosedBall_comp g₀ f₀ P J F G S hρ hJρ hρR
       a b hrange haeval hbeval
   · intro f t ht z hz
     have hz' : z ∈ Metric.closedBall (0 : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1)) ρ := by
@@ -1016,37 +1005,34 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipsch
     rw [extendClosedBall_apply hρ.le _ t z hz', ← hbaseline]
     exact haclose f t ⟨(neg_le_neg hρR).trans ht.1, ht.2.trans hρR⟩ _
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
 noncomputable section
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ShiftedCoefficients.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients.vectorTensorHsNormedSpace
 open scoped Manifold ContDiff NNReal
 open MeasureTheory Set Filter
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_lipschitz_curve_shortening_sobolev_solutions
+theorem exists_lipschitz_curve_shortening_sobolev_solutions
     (c₀ : SmoothImmersion (I := I) (M := M))
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
     {r : EuclideanSpace ℝ (Fin n) → M} {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
     (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
     (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
-    (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr)) :
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) he hr)) :
     let f₀ : CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) (((1 : ℕ) : ℝ) + 2) := ambientSobolev c₀
       (g 0) e he (((1 : ℕ) : ℝ) + 2)
     let J₀ : CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) (1 + 1) →L[ℝ]
@@ -1064,22 +1050,22 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
     let K := circleHsPiInclusion (c₀.pullbackMetric (g 0)) (Fin n)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num)
     let F := curveShorteningChartDiffusionCoefficient
-      (fun t => Geometry.Riemannian.retractionMetric (g t) he hr) β ∘ firstJetCoordinates n
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) he hr) β ∘ firstJetCoordinates n
     let G := fun z j => curveShorteningParametricChartReaction
-      (fun t => Geometry.Riemannian.retractionMetric (g t) he hr) β (firstJetCoordinates n z) j
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) he hr) β (firstJetCoordinates n z) j
     let S := firstJetCoordinates n ⁻¹' curveShorteningChartFirstJetDomain D
-      (fun t => Geometry.Riemannian.retractionMetric (g t) he hr) β
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) he hr) β
     (∀ f v, P f + J (K v) = P (f + v)) ∧
     ∃ δ ρ : ℝ, 0 < δ ∧ 0 < ρ ∧
       ∃ alpha : Metric.closedBall f₀ δ → ℝ →
-        CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs
+        CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs
           (c₀.pullbackMetric (g 0)) 0 0 1,
       ∃ reaction : Metric.closedBall f₀ δ → ℝ →
         CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) (((1 : ℕ) : ℝ) + 1) →
           CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) 1,
-      DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts (c₀.pullbackMetric (g 0)) f₀ P J F G S δ ρ alpha
+      DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts (c₀.pullbackMetric (g 0)) f₀ P J F G S δ ρ alpha
         reaction ∧
-      DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) (c₀.pullbackMetric (g 0)) ρ alpha ∧
+      DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) (c₀.pullbackMetric (g 0)) ρ alpha ∧
       let Params := Set.Icc (-ρ / 4) (ρ / 4) × Metric.closedBall f₀ δ
       ∃ T₀ : ℝ, 0 < T₀ ∧ T₀ ≤ ρ / 4 ∧
         ∀ {T : ℝ} (hT : 0 < T), T ≤ T₀ →
@@ -1122,7 +1108,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
         congr 2
         funext i
         cases i <;> simp only [fref, zref, WithLp.ofLp_zero, Pi.zero_apply, zero_add])
-  have hs0 := DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipschitz_circle_solutions_with_coefficient_realization (n := n)
+  have hs0 := DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.exists_lipschitz_circle_solutions_with_coefficient_realization (n := n)
     (c₀.pullbackMetric (g 0)) (ambientSobolev c₀ (g 0) e he (((1 : ℕ) : ℝ) + 2))
   have hs1 := hs0 J P F G S hδ.le hR
   have hs2 := hs1 a b Ca Cb
@@ -1146,44 +1132,41 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   refine ⟨δ, ρ, hδ, hρ, alpha, reaction, hcoeff, ?_, hsol⟩
   intro f t ht' z hz E₁
   have hraw := halphaClose f t ht' z hz
-  have hsmall : ‖alpha f t z - ccTensorToHs (c₀.pullbackMetric (g 0)) 0 1
+  have hsmall : ‖alpha f t z - TensorHilbert.CovariantJet.ccTensorToHs (c₀.pullbackMetric (g 0)) 0 1
       (scalarCc (c₀.pullbackMetric (g 0))
         (AddCircle.laplacianPrincipalCoefficient (c₀.pullbackMetric (g 0))))‖ ≤ ε :=
     hraw.trans (by linarith only [hCaHalf])
   exact parameter_principal_bounds_of_norm_sub_le (c₀.pullbackMetric (g 0))
     hprincipal (alpha f t z) hsmall
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
 noncomputable section
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ShiftedCoefficients.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients.vectorTensorHsNormedSpace
 open scoped Manifold ContDiff NNReal
 open MeasureTheory Set Filter
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuous_curve_shortening_sobolev_solutions
+theorem exists_continuous_curve_shortening_sobolev_solutions
     (c₀ : SmoothImmersion (I := I) (M := M))
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) n)
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval} (ht : 0 ∈ D.regular)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) n)
     {r : EuclideanSpace ℝ (Fin n) → M} {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
     (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
     (hEU : Set.range e.map ⊆ U) (hleft : ∀ p, r (e.map p) = p) (β : U)
-    (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) e.smooth
       hr)) :
     let _ := smoothImmersionTopology e
     let f₀ : CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) (((1 : ℕ) : ℝ) + 2) := ambientSobolev c₀
@@ -1203,23 +1186,23 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
     let K := circleHsPiInclusion (c₀.pullbackMetric (g 0)) (Fin n)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num)
     let F := curveShorteningChartDiffusionCoefficient
-      (fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth hr) β ∘ firstJetCoordinates n
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) e.smooth hr) β ∘ firstJetCoordinates n
     let G := fun z j => curveShorteningParametricChartReaction
-      (fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth hr) β (firstJetCoordinates n
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) e.smooth hr) β (firstJetCoordinates n
         z) j
     let S := firstJetCoordinates n ⁻¹' curveShorteningChartFirstJetDomain D
-      (fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth hr) β
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) e.smooth hr) β
     (∀ f v, P f + J (K v) = P (f + v)) ∧
     ∃ δ ρ : ℝ, 0 < δ ∧ 0 < ρ ∧
       ∃ alpha : Metric.closedBall f₀ δ → ℝ →
-        CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs
+        CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs
           (c₀.pullbackMetric (g 0)) 0 0 1,
       ∃ reaction : Metric.closedBall f₀ δ → ℝ →
         CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) (((1 : ℕ) : ℝ) + 1) →
           CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) 1,
-      DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts (c₀.pullbackMetric (g 0)) f₀ P J F G S δ ρ alpha
+      DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts (c₀.pullbackMetric (g 0)) f₀ P J F G S δ ρ alpha
         reaction ∧
-      DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) (c₀.pullbackMetric (g 0)) ρ alpha ∧
+      DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) (c₀.pullbackMetric (g 0)) ρ alpha ∧
       ∃ V : Set (SmoothImmersion (I := I) (M := M)),
         IsOpen V ∧ c₀ ∈ V ∧
         ∃ hV : ∀ d ∈ V,
@@ -1264,38 +1247,35 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   exact ⟨u ∘ pull, gforce ∘ pull, huLip.continuous.comp hpull,
     hFLip.continuous.comp hpull, fun p => hfacts (pull p)⟩
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
 noncomputable section
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ShiftedCoefficients.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients.vectorTensorHsNormedSpace
 open scoped Manifold ContDiff NNReal
 open MeasureTheory Set Filter
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuous_curve_shortening_sobolev_solutions_at_time
+theorem exists_continuous_curve_shortening_sobolev_solutions_at_time
     (c₀ : SmoothImmersion (I := I) (M := M))
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
+    (g : ℝ → SmoothRiemannianMetric I M) {D : Analysis.TimeInterval.RealTimeInterval}
     (t₀ : ℝ) (ht : t₀ ∈ D.regular)
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) n)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) n)
     {r : EuclideanSpace ℝ (Fin n) → M} {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
     (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
     (hEU : Set.range e.map ⊆ U) (hleft : ∀ p, r (e.map p) = p) (β : U)
-    (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (g t) e.smooth
       hr)) :
     let gshift : ℝ → SmoothRiemannianMetric I M := fun s => g (t₀ + s)
     let _ := smoothImmersionTopology e
@@ -1316,24 +1296,24 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
     let K := circleHsPiInclusion (c₀.pullbackMetric (gshift 0)) (Fin n)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num)
     let F := curveShorteningChartDiffusionCoefficient
-      (fun t => Geometry.Riemannian.retractionMetric (gshift t) e.smooth hr) β ∘
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (gshift t) e.smooth hr) β ∘
         firstJetCoordinates n
     let G := fun z j => curveShorteningParametricChartReaction
-      (fun t => Geometry.Riemannian.retractionMetric (gshift t) e.smooth hr) β
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (gshift t) e.smooth hr) β
         (firstJetCoordinates n z) j
     let S := firstJetCoordinates n ⁻¹' curveShorteningChartFirstJetDomain (D.timeShift t₀)
-      (fun t => Geometry.Riemannian.retractionMetric (gshift t) e.smooth hr) β
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (gshift t) e.smooth hr) β
     (∀ f v, P f + J (K v) = P (f + v)) ∧
     ∃ δ ρ : ℝ, 0 < δ ∧ 0 < ρ ∧
       ∃ alpha : Metric.closedBall f₀ δ → ℝ →
-        CircleHsPi (c₀.pullbackMetric (gshift 0)) (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs
+        CircleHsPi (c₀.pullbackMetric (gshift 0)) (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs
           (c₀.pullbackMetric (gshift 0)) 0 0 1,
       ∃ reaction : Metric.closedBall f₀ δ → ℝ →
         CircleHsPi (c₀.pullbackMetric (gshift 0)) (Fin n) (((1 : ℕ) : ℝ) + 1) →
           CircleHsPi (c₀.pullbackMetric (gshift 0)) (Fin n) 1,
-      DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts (c₀.pullbackMetric (gshift 0)) f₀ P J F G S δ ρ
+      DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts (c₀.pullbackMetric (gshift 0)) f₀ P J F G S δ ρ
         alpha reaction ∧
-      DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) (c₀.pullbackMetric (gshift 0)) ρ alpha ∧
+      DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) (c₀.pullbackMetric (gshift 0)) ρ alpha ∧
       ∃ V : Set (SmoothImmersion (I := I) (M := M)),
         IsOpen V ∧ c₀ ∈ V ∧
         ∃ hV : ∀ d ∈ V,
@@ -1358,12 +1338,12 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   have hzero : (0 : ℝ) ∈ (D.timeShift t₀).regular := by
     change 0 + t₀ ∈ D.regular
     simpa only [zero_add] using ht
-  have hshift : MetricFamilySmoothOn (D.timeShift t₀)
-      (fun t => Geometry.Riemannian.retractionMetric (gshift t) e.smooth hr) := by
+  have hshift : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (D.timeShift t₀)
+      (fun t => DifferentialGeometry.Geometry.Metric.retractionMetric (gshift t) e.smooth hr) := by
     simpa only [gshift, add_comm] using hG.timeShift t₀
   exact exists_continuous_curve_shortening_sobolev_solutions
     c₀ gshift hzero e hr hEU hleft β hshift
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end

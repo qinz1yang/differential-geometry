@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
 variable {X : Type*} [MetricSpace X]
 
@@ -144,4 +144,4 @@ theorem exists_isometry_of_approximate_opposite_rays [ProperSpace X]
         simpa only [f, ite_eq_right hs, ite_eq_right ht, neg_sub_neg, abs_sub_comm] using
           hbeta (-s) (-t) hns hnt
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting

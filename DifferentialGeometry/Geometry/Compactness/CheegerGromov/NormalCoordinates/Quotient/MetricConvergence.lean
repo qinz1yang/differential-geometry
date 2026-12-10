@@ -10,14 +10,14 @@ section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient
 
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -25,22 +25,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2 CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k, ConnectedSpace (X.obj k).M)
     {R r η : ℝ} (hr : 0 ≤ r) (hrR : r < R) (hη : 0 < η)
     (hjets : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         (X.obj k) (X.obj k).basepoint R p C)
     (hinj : ∀ᶠ k in atTop, ∀ x : (X.obj k).M,
       riemannianEDistOf (I := I) (X.obj k).metric (X.obj k).basepoint x ≤
-        ENNReal.ofReal r → HasInjRadiusAt (I := I) (X.obj k) x η) :
+        ENNReal.ofReal r → CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x η) :
     ∃ phi : ℕ → ℕ, StrictMono phi ∧
       ∃ Q : Type uE, ∃ top : TopologicalSpace Q, letI := top
       ∃ C : ChartedSpace E Q, letI := C
@@ -56,7 +56,7 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
           (G k).inner x v w = (X.obj (phi k)).metric.inner (F k x)
             (mfderiv (modelWithCornersSelf ℝ E) I (F k) (x : Q) v)
             (mfderiv (modelWithCornersSelf ℝ E) I (F k) (x : Q) w)) ∧
-        MetricCInfConvergenceOnCompacts G (gQ.restrictOpen U) (gQ.restrictOpen U) ∧
+        DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (gQ.restrictOpen U) (gQ.restrictOpen U) ∧
         ∀ᶠ k in atTop, ∃ Φ : PartialDiffeomorph (modelWithCornersSelf ℝ E) I Q (X.obj (phi k)).M ∞,
           closure (U : Set Q) ⊆ Φ.source ∧ EqOn Φ (F k) Φ.source ∧
           Φ q = (X.obj (phi k)).basepoint ∧
@@ -83,7 +83,7 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
   let : ∀ k, EMetricSpace (X.obj k).M := fun k => (X.obj k).emetricSpace (I := I)
   let : ∀ k, IsRiemannianManifold I (X.obj k).M := fun _ => ⟨fun _ _ => rfl⟩
   let : ∀ k, CompleteSpace (X.obj k).M :=
-    fun k => MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+    fun k => CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   have hEnorm : ∀ k (x : (X.obj k).M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner x v v)) := by
     intro k x v
@@ -168,7 +168,7 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
     rw [edist_comm]
     exact hupper ((image_mono (hVU.trans subset_closure)) hy)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient
 
 end
 

@@ -7,9 +7,9 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Normal
 open scoped BigOperators ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem two_center_cloud_has_uniform_nearest_normal_projectors :
     dist (center false) (center true) = 1 ∧
@@ -97,4 +97,4 @@ theorem two_center_cloud_has_uniform_nearest_normal_projectors :
   norm_num at hnormal ⊢
   exact hnormal
 
-end DifferentialGeometry.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.Geometry.Metric

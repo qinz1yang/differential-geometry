@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Measure.Isometry
 noncomputable section
 
 open Set Manifold MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -31,7 +31,7 @@ private theorem roundCylinder_ball_isOpen (p : Metric.sphere (0 : E) 1 × ℝ) (
     IsOpen (riemannianBallOf (roundCylinderMetric (E := E) (n := n)) p r) :=
   isOpen_lt (by
     unfold riemannianEDistOf
-    exact Riemannian.continuous_riemannianEDist _ p) continuous_const
+    exact Comparison.Distance.continuous_riemannianEDist _ p) continuous_const
 
 theorem riemannianVolumeMeasure_roundCylinder_ball_eq
     (p q : Metric.sphere (0 : E) 1 × ℝ) (r : ℝ) :
@@ -47,7 +47,7 @@ theorem riemannianVolumeMeasure_roundCylinder_ball_eq
   let G := (E ≃ₗᵢ[ℝ] E) × Multiplicative ℝ
   let μ := riemannianVolumeMeasure I M g
   let smulFun : G → M → M :=
-    fun a x => (sphereDiffeo (n := n) a.1 x.1, a.2.toAdd + x.2)
+    fun a x => (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) a.1 x.1, a.2.toAdd + x.2)
   let action : MulAction G M :=
     { toSMul := ⟨smulFun⟩
       one_smul := by
@@ -55,8 +55,8 @@ theorem riemannianVolumeMeasure_roundCylinder_ball_eq
         change smulFun 1 x = x
         apply Prod.ext
         · apply Subtype.ext
-          change (sphereDiffeo (n := n) (1 : E ≃ₗᵢ[ℝ] E) x.1 : E) = (x.1 : E)
-          rw [sphereDiffeo_coe]
+          change (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (1 : E ≃ₗᵢ[ℝ] E) x.1 : E) = (x.1 : E)
+          rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
           simp
         · change (0 : ℝ) + x.2 = x.2
           simp
@@ -65,9 +65,9 @@ theorem riemannianVolumeMeasure_roundCylinder_ball_eq
         change smulFun (a * b) x = smulFun a (smulFun b x)
         apply Prod.ext
         · apply Subtype.ext
-          change (sphereDiffeo (n := n) (a.1 * b.1) x.1 : E) =
-            (sphereDiffeo (n := n) a.1 (sphereDiffeo (n := n) b.1 x.1) : E)
-          simp only [sphereDiffeo_coe, LinearIsometryEquiv.coe_mul, Function.comp_apply]
+          change (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (a.1 * b.1) x.1 : E) =
+            (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) a.1 (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) b.1 x.1) : E)
+          simp only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, LinearIsometryEquiv.coe_mul, Function.comp_apply]
         · change (a.2 * b.2).toAdd + x.2 = a.2.toAdd + (b.2.toAdd + x.2)
           rw [toAdd_mul, add_assoc] }
   have hiso : ∀ a : G, ∀ y z : M,
@@ -76,13 +76,13 @@ theorem riemannianVolumeMeasure_roundCylinder_ball_eq
     intro a y z
     let Φ := roundCylinderDiffeomorph (n := n) a.1 a.2.toAdd
     have hy : action.smul a y = Φ y := by
-      change (sphereDiffeo (n := n) a.1 y.1, a.2.toAdd + y.2) = Φ y
+      change (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) a.1 y.1, a.2.toAdd + y.2) = Φ y
       rw [roundCylinderDiffeomorph_apply]
     have hz : action.smul a z = Φ z := by
-      change (sphereDiffeo (n := n) a.1 z.1, a.2.toAdd + z.2) = Φ z
+      change (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) a.1 z.1, a.2.toAdd + z.2) = Φ z
       rw [roundCylinderDiffeomorph_apply]
     rw [hy, hz]
-    have h := Diffeomorph.pullbackMetric_edist (I := I) (M := M) g Φ y z
+    have h := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_edist (I := I) (M := M) g Φ y z
     rw [pullback_roundCylinderMetric_roundCylinderDiffeomorph] at h
     exact h.symm
   have hvol : ∀ a : G, MeasurePreserving (fun y : M => action.smul a y) μ μ := by
@@ -90,11 +90,11 @@ theorem riemannianVolumeMeasure_roundCylinder_ball_eq
     let Φ := roundCylinderDiffeomorph (n := n) a.1 a.2.toAdd
     have hfun : (fun y : M => action.smul a y) = ⇑Φ := by
       funext y
-      change (sphereDiffeo (n := n) a.1 y.1, a.2.toAdd + y.2) = Φ y
+      change (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) a.1 y.1, a.2.toAdd + y.2) = Φ y
       rw [roundCylinderDiffeomorph_apply]
     rw [hfun]
     exact measurePreserving_diffeomorph_of_riemannian_distance_eq g g Φ (fun y z => by
-      have h := Diffeomorph.pullbackMetric_edist (I := I) (M := M) g Φ y z
+      have h := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_edist (I := I) (M := M) g Φ y z
       rw [pullback_roundCylinderMetric_roundCylinderDiffeomorph] at h
       exact h.symm)
   have htrans : ∀ x y : M, ∃ a : G, action.smul a x = y := by
@@ -103,8 +103,8 @@ theorem riemannianVolumeMeasure_roundCylinder_ball_eq
     refine ⟨(e, Multiplicative.ofAdd (y.2 - x.2)), ?_⟩
     apply Prod.ext
     · apply Subtype.ext
-      change (sphereDiffeo (n := n) e x.1 : E) = (y.1 : E)
-      rw [sphereDiffeo_coe]
+      change (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e x.1 : E) = (y.1 : E)
+      rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
       exact Submodule.reflection_sub
         ((mem_sphere_zero_iff_norm.mp x.1.property).trans
           (mem_sphere_zero_iff_norm.mp y.1.property).symm)
@@ -162,17 +162,17 @@ namespace DifferentialGeometry.Geometry.Measure
 
 open _root_.Bundle
 
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 
 open scoped FiniteDimensional
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem roundCylinder_ball_volume_mul_cube_le
     (p : Metric.sphere (0 : E) 1 × ℝ) {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
     riemannianVolumeMeasure ((𝓡 2).prod 𝓘(ℝ)) (Metric.sphere (0 : E) 1 × ℝ)

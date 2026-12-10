@@ -14,16 +14,15 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian
+   DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hbarP {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem hbarP {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation) {T₀ θ Dc r τ K c₀ : ℝ} {pp : CutoffParameters}
     (records : ∀ i : Fin (sliceHistory F s).eventCount,
       T₀ - θ ≤ (sliceHistory F s).time i.succ →
@@ -36,12 +35,12 @@ theorem hbarP {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeome
       (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
       ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
         ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-          (x : standardCapWindow pp.modelRadius),
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
           ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dc + 1)
     (hscale : ∀ (j : Fin (sliceHistory F s).eventCount)
       (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
       (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dc + 1 →
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dc + 1 →
       c₀ * ((records j hj).static b).neck.scale ≤
         metricScalarAt ((sliceHistory F s).toHistory.event j).outputMetric
           (((records j hj).static b).window x))
@@ -50,7 +49,7 @@ theorem hbarP {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeome
       (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
         (Fin.last (sliceHistory F s).eventCount) (Fin.le_last _) z)
       (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dc + 1 →
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dc + 1 →
       ((records j hj).static b).window x ∈
         riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
           (B.point j.succ le_rfl (Fin.le_last _)) (20 * r) →
@@ -64,7 +63,7 @@ theorem hbarP {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeome
       (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
         (Fin.last (sliceHistory F s).eventCount) hl z)
       (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
         ‖x.val‖ < Dc + 2 ∧
         s.time - (sliceHistory F s).time j.succ ≤
@@ -96,9 +95,9 @@ theorem hbarP {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeome
 
 variable {δ : ℝ → ℝ}
 
-theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem isTracedRegion_of_seed_and_barrier {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
+    (hFront : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -113,10 +112,10 @@ theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.M
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
     (hshift : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
-      StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (bH TH θH εH : ℝ), 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
       ∀ s : RegularSlice F.observation, TH ≤ s.time → ∀ T₀ : ℝ, TH ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -135,7 +134,7 @@ theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.M
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -144,7 +143,7 @@ theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.M
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -155,7 +154,7 @@ theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.M
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) (Fin.le_last _) q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
             ((records j hj).static b).window x ∈
               riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
                 (B.point j.succ le_rfl (Fin.le_last _)) (20 * (θ' * ρ)) →
@@ -164,7 +163,7 @@ theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.M
             s.time - (sliceHistory F s).time j.succ < τ * (θ' * ρ) ^ 2 →
             40 * (θ' * ρ) * Real.sqrt ((records j hj).static b).neck.scale ≤ 1)
     :
-    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
+    ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap →
       ∀ a₀ c₁ : ℝ, 0 < a₀ → 0 < c₁ →
       ∃ (bS TS T₀' ρ₀ K₀ θ₂ εT : ℝ), 0 < bS ∧ 0 < TS ∧ 0 < T₀' ∧ 0 < ρ₀ ∧ 0 < K₀ ∧ 0 < θ₂ ∧ 0 < εT ∧
       ∀ s : RegularSlice F.observation, TS ≤ s.time → ∀ T₀ : ℝ, TS ≤ T₀ → T₀ ≤ s.time →
@@ -184,7 +183,7 @@ theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.M
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -193,7 +192,7 @@ theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.M
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -204,7 +203,7 @@ theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.M
             ∃ yv : (s.history.stageAt v).Carrier,
               hasSmallParabolicCurvature s.history v yv (a₀ * (θ' * ρ)) ∧
               ENNReal.ofReal (c₁ * (a₀ * (θ' * ρ)) ^ 3) ≤
-                ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a₀ * (θ' * ρ)) ∧
+                DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a₀ * (θ' * ρ)) ∧
               ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
                   (s.history.activeStage (sliceTop s)) (s.history.activeStage_mono
                     (show v ≤ sliceTop s from v.property.2)) q',
@@ -222,7 +221,7 @@ theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.M
     (lt_of_lt_of_le one_pos hΛ) one_pos
   obtain ⟨bH, TH, θH, εH, hbH, hθH, hεH, hHs⟩ :=
     hshift w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap K₀S hK₀S
-  have hte := StandardCap.transitionEnd_pos
+  have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hD3 : 3 < Dcap := by linarith only [hte, hDcap]
   set K₁ : ℝ := K₀S + K₀S / (c₀ * θ) with hK₁
   have hK₁pos : 0 < K₁ := add_pos hK₀S (div_pos hK₀S (mul_pos hc₀ hθ))
@@ -316,7 +315,7 @@ theorem isTracedRegion_of_seed_and_barrier {P : OrientedThreeStage.{u}} {g : P.M
         (Fin.last (sliceHistory F s).eventCount) hl
         (restrictPoint (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s) q'))
       (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
         ‖x.val‖ < (Dcap - 1) + 2 ∧
         s.time - (sliceHistory F s).time j.succ ≤

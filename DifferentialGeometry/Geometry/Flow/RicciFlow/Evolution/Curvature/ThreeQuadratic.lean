@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -21,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 private theorem coord_metric_spacetime_of_carrier_eq_regular
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (hD : D.carrier = D.regular) (x₀ : M) :
     MetricFrameSpacetimeRegularityInFrameOnLocal S D (coordInv S x₀)
       (coordInvDt S D x₀) (coordinateFrameAt (I := I) x₀)
@@ -53,7 +53,7 @@ private theorem coord_metric_spacetime_of_carrier_eq_regular
     rfl
 
 theorem riemann_hasDerivAt_three_quadratic_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (x₀ : M) (t : D.RegularTime)
     (m : Fin 4 → CoordinateIdx (𝕜 := ℝ) E) :
     HasDerivAt
@@ -65,7 +65,7 @@ theorem riemann_hasDerivAt_three_quadratic_of_solution
         rmDrift (ricciOneUpCompInFrame S (coordInv S x₀)
           (coordinateFrameAt (I := I) x₀) t x₀) (rmComp S x₀ t x₀)
           (m 0) (m 1) (m 2) (m 3)) t := by
-  let D' : RealTimeInterval :=
+  let D' : Analysis.TimeInterval.RealTimeInterval :=
     { carrier := D.regular
       regular := D.regular
       initial := t
@@ -85,21 +85,21 @@ theorem riemann_hasDerivAt_three_quadratic_of_solution
   rfl
 
 theorem riemann_hasDerivAt_three_quadratic_raised_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (x₀ : M) (t : D.RegularTime)
     (m : Fin 4 → CoordinateIdx (𝕜 := ℝ) E) :
     HasDerivAt
       (fun s : ℝ => S.rm04 s x₀ (fun q => coordBasisAt (I := I) x₀ (m q)))
-      (roughLap0SField
+      (DifferentialGeometry.Geometry.Operator.roughLap0SField
           (S.metric t) (S.rm04 t) x₀
           (fun q => coordBasisAt (I := I) x₀ (m q)) +
         (∑ p, ∑ q, ∑ r, coordInv S x₀ t x₀ p q *
-          (christoffelCurvCoeffAt (S.connection t) x₀ (m 0) (m 1) p r *
+          (DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (S.connection t) x₀ (m 0) (m 1) p r *
               rmComp S x₀ t x₀ r q (m 2) (m 3) -
-            2 * christoffelCurvCoeffAt (S.connection t) x₀ p (m 0) (m 2) r *
+            2 * DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (S.connection t) x₀ p (m 0) (m 2) r *
               rmComp S x₀ t x₀ (m 1) q r (m 3) +
             2 * rmComp S x₀ t x₀ p (m 0) r (m 3) *
-              christoffelCurvCoeffAt (S.connection t) x₀ (m 1) q (m 2) r)) -
+              DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (S.connection t) x₀ (m 1) q (m 2) r)) -
         ((∑ p, ricciOneUpCompInFrame S (coordInv S x₀)
             (coordinateFrameAt (I := I) x₀) t x₀ (m 0) p *
               rmComp S x₀ t x₀ p (m 1) (m 2) (m 3)) +

@@ -8,7 +8,7 @@ namespace DifferentialGeometry.Topology.Morse
 
 open Manifold Set
 open DifferentialGeometry.Topology.Handle
-open ManifoldCellAttachment CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 open scoped _root_.Topology Manifold ContDiff
 
 noncomputable section

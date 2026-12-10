@@ -14,11 +14,10 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open _root_.Bundle Filter Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
-open DifferentialGeometry.Integral.Measure
+open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Geometry.Neck
 
@@ -26,27 +25,27 @@ universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-variable {X : FlowSequence.{u}} {depthBound : ℝ}
+variable {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
 
-private def mappedMetricQuadraticField (L : StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
-    (V : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x) (i : ℕ) (p : ℝ × L.space.M) : ℝ :=
+private def mappedMetricQuadraticField (L : Compactness.Limits.StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
+    (V : ∀ x : L.space.M, TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) (i : ℕ) (p : ℝ × L.space.M) : ℝ :=
   ((X.term (L.subseq (k i))).S.metric p.1).inner
     (L.maps.partialDiffeomorph (k i) p.2)
-    (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) p.2 (V p.2))
-    (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) p.2 (V p.2))
+    (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) p.2 (V p.2))
+    (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) p.2 (V p.2))
 
 private theorem mappedMetricQuadraticField_continuousOn
-    (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
     (k : ℕ → ℕ) (i : ℕ) {K : Set L.space.M}
     (hsource : K ⊆ (L.maps.partialDiffeomorph (k i)).source)
-    (V : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
-    (hV : ContinuousOn (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
+    (V : ∀ x : L.space.M, TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x)
+    (hV : ContinuousOn (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M)) K) :
     ContinuousOn (mappedMetricQuadraticField L k V i) (Set.Icc a b ×ˢ K) := by
   rw [continuousOn_iff_continuous_domRestrict]
   let P := ↥(Set.Icc a b ×ˢ K)
@@ -57,31 +56,31 @@ private theorem mappedMetricQuadraticField_continuousOn
     continuous_snd.comp continuous_subtype_val
   have hb : Continuous (fun q : P => F (q : ℝ × L.space.M).2) :=
     F.contMDiffOn_toFun.continuousOn.comp_continuous hx (fun q => hsource q.2.2)
-  have hv := DifferentialGeometry.PartialDiffeomorph.continuous_mfderiv_apply F (by simp)
+  have hv := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.continuous_mfderiv_apply F (by simp)
     (fun q : P => (TotalSpace.mk' ThreeSpace (q : ℝ × L.space.M).2
-      (V (q : ℝ × L.space.M).2) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M))
+      (V (q : ℝ × L.space.M).2) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M))
     (hV.comp_continuous hx (fun q => q.2.2)) (fun q => hsource q.2.2)
   have hev := (X.term (L.subseq (k i))).isSolution.smoothMetric.metricTensor_cont.eval_continuous
     (P := P) (τ := fun q => (q : ℝ × L.space.M).1)
     (b := fun q => F (q : ℝ × L.space.M).2) ht
     (fun q => L.window_subset_carrier hle _ (hsub q.2.1)) hb
-    (v := fun _ q => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (q : ℝ × L.space.M).2 (V (q : ℝ × L.space.M).2))
+    (v := fun _ q => mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F (q : ℝ × L.space.M).2 (V (q : ℝ × L.space.M).2))
     (fun _ => hv)
   refine hev.congr (fun q => ?_)
-  exact metricTensorField_apply (I := Topology.Manifold.ThreeSpaceModel)
+  exact metricTensorField_apply (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     ((X.term (L.subseq (k i))).S.metric (q : ℝ × L.space.M).1)
     (F (q : ℝ × L.space.M).2)
-    (fun _ => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (q : ℝ × L.space.M).2 (V (q : ℝ × L.space.M).2))
+    (fun _ => mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F (q : ℝ × L.space.M).2 (V (q : ℝ × L.space.M).2))
 
 private theorem slabComparison_quadraticField_uniform
-    (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
     {K : Set L.space.M} (hK : IsCompact K)
-    (V : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
-    (hV : ContinuousOn (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
+    (V : ∀ x : L.space.M, TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x)
+    (hV : ContinuousOn (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M)) K) :
     TendstoUniformlyOn (mappedMetricQuadraticField L k V)
       (fun p => (g p.1).inner p.2 (V p.2) (V p.2)) atTop (Set.Icc a b ×ˢ K) := by
   obtain ⟨m, hm⟩ := L.maps.source_subset hK
@@ -121,7 +120,7 @@ private theorem slabComparison_quadraticField_uniform
   apply abs_lt.mpr
   constructor <;> nlinarith only [hlo, hhi, hbound, hmul, heta]
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.slabMetricTensor_polarization
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.slabMetricTensor_polarization
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hB : ∀ v w, B v w = B w v) (v w : V) :
     B v w = (B (v + w) (v + w) - B v v - B w w) / 2 := by
@@ -129,23 +128,23 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.slabMetricTensor_polar
   ring
 
 theorem slabComparison_metricPair_continuousOn
-    (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
     {K : Set L.space.M} (hK : IsCompact K)
-    (V W : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
-    (hV : ContMDiffOn Topology.Manifold.ThreeSpaceModel (Topology.Manifold.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
-      (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K)
-    (hW : ContMDiffOn Topology.Manifold.ThreeSpaceModel (Topology.Manifold.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
-      (fun x => (TotalSpace.mk' ThreeSpace x (W x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
+    (V W : ∀ x : L.space.M, TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x)
+    (hV : ContMDiffOn DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
+      (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M)) K)
+    (hW : ContMDiffOn DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
+      (fun x => (TotalSpace.mk' ThreeSpace x (W x) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M)) K) :
     ContinuousOn (fun p : ℝ × L.space.M => (g p.1).inner p.2 (V p.2) (W p.2))
       (Set.Icc a b ×ˢ K) := by
   obtain ⟨m, hm⟩ := L.maps.source_subset hK
-  have hquad (Y : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
+  have hquad (Y : ∀ x : L.space.M, TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x)
       (hY : ContinuousOn
-        (fun x => (TotalSpace.mk' ThreeSpace x (Y x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
+        (fun x => (TotalSpace.mk' ThreeSpace x (Y x) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M)) K) :
       ContinuousOn (fun p : ℝ × L.space.M => (g p.1).inner p.2 (Y p.2) (Y p.2))
         (Set.Icc a b ×ˢ K) := by
     have hcont : ∀ᶠ i in atTop,
@@ -157,33 +156,33 @@ theorem slabComparison_metricPair_continuousOn
       hcont.frequently
   have hsum := hquad (fun x => V x + W x) (hV.add_section hW).continuousOn
   exact ((hsum.sub (hquad V hV.continuousOn)).sub (hquad W hW.continuousOn)).div_const 2 |>.congr
-    (fun p _ => slabMetricTensor_polarization ((g p.1).inner p.2) ((g p.1).symm p.2)
+    (fun p _ => DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.slabMetricTensor_polarization ((g p.1).inner p.2) ((g p.1).symm p.2)
       (V p.2) (W p.2))
 
 theorem slabComparison_metricTensor_cont
-    (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0) :
-    tensor0SFamilyContinuousOnSet (I := Topology.Manifold.ThreeSpaceModel) 2 (Set.Icc a b)
-      (fun t x => metricTensorField (I := Topology.Manifold.ThreeSpaceModel) (g t) x) := by
-  let : LocallyCompactSpace L.space.M := Manifold.locallyCompact_of_finiteDimensional Topology.Manifold.ThreeSpaceModel
-  apply metricTensorCont_of_chartGram (I := Topology.Manifold.ThreeSpaceModel) g
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 2 (Set.Icc a b)
+      (fun t x => metricTensorField (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g t) x) := by
+  let : LocallyCompactSpace L.space.M := Manifold.locallyCompact_of_finiteDimensional DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
+  apply DifferentialGeometry.Geometry.Metric.Family.metricTensorCont_of_chartGram (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g
   intro x0 i j
-  let B := (trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) x0).baseSet
-  have hB : IsOpen B := (trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) x0).open_baseSet
+  let B := (trivializationAt ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0).baseSet
+  have hB : IsOpen B := (trivializationAt ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0).open_baseSet
   have hgram : ContinuousOn
-      (fun p : ℝ × L.space.M => chartGramMatrix (I := Topology.Manifold.ThreeSpaceModel) (g p.1) x0 p.2 i j)
+      (fun p : ℝ × L.space.M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g p.1) x0 p.2 i j)
       (Set.Icc a b ×ˢ B) := by
     intro p hp
     obtain ⟨K, hK, hpK, hKB⟩ := exists_compact_subset hB hp.2
-    have hi := (chartBasisVec_contMDiffOn (I := Topology.Manifold.ThreeSpaceModel) x0 i).mono hKB
-    have hj := (chartBasisVec_contMDiffOn (I := Topology.Manifold.ThreeSpaceModel) x0 j).mono hKB
+    have hi := (chartBasisVec_contMDiffOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0 i).mono hKB
+    have hj := (chartBasisVec_contMDiffOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0 j).mono hKB
     have hc := slabComparison_metricPair_continuousOn L hle hk hcomp hab hsub hK
-      (chartBasisVecFiber (I := Topology.Manifold.ThreeSpaceModel) x0 i) (chartBasisVecFiber (I := Topology.Manifold.ThreeSpaceModel) x0 j) hi hj
+      (chartBasisVecFiber (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0 i) (chartBasisVecFiber (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0 j) hi hj
     have hcGram : ContinuousOn
-        (fun q : ℝ × L.space.M => chartGramMatrix (I := Topology.Manifold.ThreeSpaceModel) (g q.1) x0 q.2 i j)
+        (fun q : ℝ × L.space.M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g q.1) x0 q.2 i j)
         (Set.Icc a b ×ˢ K) := by
       exact hc
     have hmem : Set.Icc a b ×ˢ K ∈ 𝓝[Set.Icc a b ×ˢ B] p := by
@@ -205,11 +204,11 @@ theorem slabComparison_metricTensor_cont
   exact hfinal
 
 theorem IsSlabLimit.metricTensor_cont
-    (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
-    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
+    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
     (hlim : IsSlabLimit L delta hd g) :
-    tensor0SFamilyContinuousOnSet (I := Topology.Manifold.ThreeSpaceModel) 2 (Set.Icc (-delta) 0)
-      (fun t x => metricTensorField (I := Topology.Manifold.ThreeSpaceModel) (g t) x) := by
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 2 (Set.Icc (-delta) 0)
+      (fun t x => metricTensorField (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g t) x) := by
   obtain ⟨_, k, hk, hconv⟩ := hlim
   have hcomp : SlabComparison L delta k g := by
     intro K hK a b hab hsub order eps heps
@@ -227,44 +226,43 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open _root_.Bundle Filter Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
-open DifferentialGeometry.Integral.Measure
+open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 open scoped _root_.Manifold ContDiff
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-variable {X : FlowSequence.{u}} {depthBound : ℝ}
+variable {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
 
-private def mappedRicciQuadraticField (L : StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
-    (V : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x) (i : ℕ) (p : ℝ × L.space.M) : ℝ :=
+private def mappedRicciQuadraticField (L : Compactness.Limits.StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
+    (V : ∀ x : L.space.M, TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) (i : ℕ) (p : ℝ × L.space.M) : ℝ :=
   mappedRicciCoefficient L k p.2 (V p.2) (V p.2) i p.1
 
-private theorem _root_.DifferentialGeometry.Geometry.Curvature.slabRicciTensor_eval_slots
-    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
-    [T2Space N] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) (x : N)
-    (slots : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel x) :
-    metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) g x slots = ricciTensor (I := Topology.Manifold.ThreeSpaceModel) g x (slots 0) (slots 1) := by
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.slabRicciTensor_eval_slots
+    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N]
+    [T2Space N] (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N) (x : N)
+    (slots : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :
+    metricRicciAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x slots = ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x (slots 0) (slots 1) := by
   have hv : slots = vec2 (slots 0) (slots 1) := by funext i; fin_cases i <;> rfl
   rw [hv, metricRicciAt_apply_eq_ricciTensor]
   rfl
 
 private theorem mappedRicciQuadraticField_continuousOn
-    (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
     (k : ℕ → ℕ) (i : ℕ) {K : Set L.space.M}
     (hsource : K ⊆ (L.maps.partialDiffeomorph (k i)).source)
-    (V : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
-    (hV : ContinuousOn (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
+    (V : ∀ x : L.space.M, TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x)
+    (hV : ContinuousOn (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M)) K) :
     ContinuousOn (mappedRicciQuadraticField L k V i) (Set.Icc a b ×ˢ K) := by
   rw [continuousOn_iff_continuous_domRestrict]
   let P := ↥(Set.Icc a b ×ˢ K)
@@ -275,31 +273,31 @@ private theorem mappedRicciQuadraticField_continuousOn
     continuous_snd.comp continuous_subtype_val
   have hb : Continuous (fun q : P => F (q : ℝ × L.space.M).2) :=
     F.contMDiffOn_toFun.continuousOn.comp_continuous hx (fun q => hsource q.2.2)
-  have hv := DifferentialGeometry.PartialDiffeomorph.continuous_mfderiv_apply F (by simp)
+  have hv := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.continuous_mfderiv_apply F (by simp)
     (fun q : P => (TotalSpace.mk' ThreeSpace (q : ℝ × L.space.M).2
-      (V (q : ℝ × L.space.M).2) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M))
+      (V (q : ℝ × L.space.M).2) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M))
     (hV.comp_continuous hx (fun q => q.2.2)) (fun q => hsource q.2.2)
   have hev := (X.term (L.subseq (k i))).isSolution.ricciCont.eval_continuous
     (P := P) (τ := fun q => (q : ℝ × L.space.M).1)
     (b := fun q => F (q : ℝ × L.space.M).2) ht
     (fun q => L.window_subset_carrier hle _ (hsub q.2.1)) hb
-    (v := fun _ q => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (q : ℝ × L.space.M).2 (V (q : ℝ × L.space.M).2))
+    (v := fun _ q => mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F (q : ℝ × L.space.M).2 (V (q : ℝ × L.space.M).2))
     (fun _ => hv)
   refine hev.congr (fun q => ?_)
-  exact slabRicciTensor_eval_slots _ _ _
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.slabRicciTensor_eval_slots _ _ _
 
 private theorem slabComparison_ricciQuadraticField_uniform
-    (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
     {K : Set L.space.M} (hK : IsCompact K)
-    (V : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
-    (hV : ContMDiffOn Topology.Manifold.ThreeSpaceModel (Topology.Manifold.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
-      (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
+    (V : ∀ x : L.space.M, TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x)
+    (hV : ContMDiffOn DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
+      (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M)) K) :
     TendstoUniformlyOn (mappedRicciQuadraticField L k V)
-      (fun p => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2 (V p.2) (V p.2))
+      (fun p => ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g p.1) p.2 (V p.2) (V p.2))
       atTop (Set.Icc a b ×ˢ K) := by
   obtain ⟨C0, hC0⟩ := (isCompact_Icc.prod hK).exists_bound_of_continuousOn
     (slabComparison_metricPair_continuousOn L hle hk hcomp hab hsub hK V V hV hV)
@@ -345,7 +343,7 @@ private theorem slabComparison_ricciQuadraticField_uniform
   have hb := P.ricciQuadratic_sub_le U hU hUK0 le_rfl heps.le heps1 hsmall hp.1
     ⟨p.2, hKU hp.2⟩ (V p.2)
   change |mappedRicciQuadraticField L k V i p -
-      ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2 (V p.2) (V p.2)| ≤
+      ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g p.1) p.2 (V p.2) (V p.2)| ≤
     d * (432 * eps) * (g p.1).inner p.2 (V p.2) (V p.2) at hb
   have hscale : d * (432 * eps) * (g p.1).inner p.2 (V p.2) (V p.2) ≤ A * eps := by
     calc
@@ -355,24 +353,24 @@ private theorem slabComparison_ricciQuadraticField_uniform
   exact hb.trans_lt (hscale.trans_lt hAe)
 
 theorem slabComparison_ricciPair_continuousOn
-    (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
     {K : Set L.space.M} (hK : IsCompact K)
-    (V W : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
-    (hV : ContMDiffOn Topology.Manifold.ThreeSpaceModel (Topology.Manifold.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
-      (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K)
-    (hW : ContMDiffOn Topology.Manifold.ThreeSpaceModel (Topology.Manifold.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
-      (fun x => (TotalSpace.mk' ThreeSpace x (W x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
-    ContinuousOn (fun p : ℝ × L.space.M => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2 (V p.2) (W p.2))
+    (V W : ∀ x : L.space.M, TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x)
+    (hV : ContMDiffOn DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
+      (fun x => (TotalSpace.mk' ThreeSpace x (V x) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M)) K)
+    (hW : ContMDiffOn DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
+      (fun x => (TotalSpace.mk' ThreeSpace x (W x) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M)) K) :
+    ContinuousOn (fun p : ℝ × L.space.M => ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g p.1) p.2 (V p.2) (W p.2))
       (Set.Icc a b ×ˢ K) := by
   obtain ⟨m, hm⟩ := L.maps.source_subset hK
-  have hquad (Y : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x)
-      (hY : ContMDiffOn Topology.Manifold.ThreeSpaceModel (Topology.Manifold.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
-        (fun x => (TotalSpace.mk' ThreeSpace x (Y x) : TangentBundle Topology.Manifold.ThreeSpaceModel L.space.M)) K) :
-      ContinuousOn (fun p : ℝ × L.space.M => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2 (Y p.2) (Y p.2))
+  have hquad (Y : ∀ x : L.space.M, TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x)
+      (hY : ContMDiffOn DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel.prod 𝓘(ℝ, ThreeSpace)) ∞
+        (fun x => (TotalSpace.mk' ThreeSpace x (Y x) : TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M)) K) :
+      ContinuousOn (fun p : ℝ × L.space.M => ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g p.1) p.2 (Y p.2) (Y p.2))
         (Set.Icc a b ×ˢ K) := by
     have hcont : ∀ᶠ i in atTop,
         ContinuousOn (mappedRicciQuadraticField L k Y i) (Set.Icc a b ×ˢ K) := by
@@ -382,42 +380,42 @@ theorem slabComparison_ricciPair_continuousOn
     exact (slabComparison_ricciQuadraticField_uniform L hle hk hcomp hab hsub hK Y hY).continuousOn
       hcont.frequently
   exact DifferentialGeometry.Analysis.continuousOn_bilinear_apply_of_symm
-    (B := fun p : ℝ × L.space.M => ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2)
+    (B := fun p : ℝ × L.space.M => ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g p.1) p.2)
     (v := fun p : ℝ × L.space.M => V p.2)
     (w := fun p : ℝ × L.space.M => W p.2)
     (S := Set.Icc a b ×ˢ K)
-    (fun p v w => ricciTensor_symm (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2 v w)
+    (fun p v w => ricciTensor_symm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g p.1) p.2 v w)
     (hquad V hV) (hquad W hW)
     (hquad (fun x => V x + W x) (hV.add_section hW))
 
 theorem slabComparison_ricciTensor_cont
-    (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
-    {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
     (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
     (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0) :
-    tensor0SFamilyContinuousOnSet (I := Topology.Manifold.ThreeSpaceModel) 2 (Set.Icc a b)
-      (fun t x => metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) (g t) x) := by
-  let : LocallyCompactSpace L.space.M := Manifold.locallyCompact_of_finiteDimensional Topology.Manifold.ThreeSpaceModel
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp
-    (N := fun x0 => (trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) x0).baseSet)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 2 (Set.Icc a b)
+      (fun t x => metricRicciAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g t) x) := by
+  let : LocallyCompactSpace L.space.M := Manifold.locallyCompact_of_finiteDimensional DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
+  apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet_of_chartBasisComp
+    (N := fun x0 => (trivializationAt ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0).baseSet)
     (hN := fun x0 => (Trivialization.open_baseSet _).mem_nhds
-      (FiberBundle.mem_baseSet_trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) x0))
+      (FiberBundle.mem_baseSet_trivializationAt ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0))
   intro x0 idx
-  let B := (trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) x0).baseSet
-  have hB : IsOpen B := (trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) x0).open_baseSet
-  let f : ℝ × L.space.M → ℝ := fun p => metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) (g p.1) p.2
-    (fun q => chartBasisVecFiber (I := Topology.Manifold.ThreeSpaceModel) x0 (idx q) p.2)
+  let B := (trivializationAt ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0).baseSet
+  have hB : IsOpen B := (trivializationAt ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0).open_baseSet
+  let f : ℝ × L.space.M → ℝ := fun p => metricRicciAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g p.1) p.2
+    (fun q => chartBasisVecFiber (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0 (idx q) p.2)
   have hcompOn : ContinuousOn f (Set.Icc a b ×ˢ B) := by
     intro p hp
     obtain ⟨K, hK, hpK, hKB⟩ := exists_compact_subset hB hp.2
-    have hi := (chartBasisVec_contMDiffOn (I := Topology.Manifold.ThreeSpaceModel) x0 (idx 0)).mono hKB
-    have hj := (chartBasisVec_contMDiffOn (I := Topology.Manifold.ThreeSpaceModel) x0 (idx 1)).mono hKB
+    have hi := (chartBasisVec_contMDiffOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0 (idx 0)).mono hKB
+    have hj := (chartBasisVec_contMDiffOn (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0 (idx 1)).mono hKB
     have hc := slabComparison_ricciPair_continuousOn L hle hk hcomp hab hsub hK
-      (chartBasisVecFiber (I := Topology.Manifold.ThreeSpaceModel) x0 (idx 0)) (chartBasisVecFiber (I := Topology.Manifold.ThreeSpaceModel) x0 (idx 1)) hi hj
+      (chartBasisVecFiber (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0 (idx 0)) (chartBasisVecFiber (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) x0 (idx 1)) hi hj
     have hcRic : ContinuousOn f (Set.Icc a b ×ˢ K) := by
       refine hc.congr (fun q _ => ?_)
-      exact slabRicciTensor_eval_slots _ _ _
+      exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.slabRicciTensor_eval_slots _ _ _
     have hmem : Set.Icc a b ×ˢ K ∈ 𝓝[Set.Icc a b ×ˢ B] p := by
       have hn : (Set.univ ×ˢ interior K : Set (ℝ × L.space.M)) ∈ 𝓝 p :=
         prod_mem_nhds Filter.univ_mem (isOpen_interior.mem_nhds hpK)
@@ -437,11 +435,11 @@ theorem slabComparison_ricciTensor_cont
   exact hfinal
 
 theorem IsSlabLimit.ricciTensor_cont
-    (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
-    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
+    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
     (hlim : IsSlabLimit L delta hd g) :
-    tensor0SFamilyContinuousOnSet (I := Topology.Manifold.ThreeSpaceModel) 2 (Set.Icc (-delta) 0)
-      (fun t x => metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) (g t) x) := by
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 2 (Set.Icc (-delta) 0)
+      (fun t x => metricRicciAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g t) x) := by
   obtain ⟨_, k, hk, hconv⟩ := hlim
   have hcomp : SlabComparison L delta k g := by
     intro K hK a b hab hsub order eps heps

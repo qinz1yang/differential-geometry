@@ -476,7 +476,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold.CornerRounding
 open Manifold
 open scoped Manifold ContDiff Topology

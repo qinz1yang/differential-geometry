@@ -19,16 +19,16 @@ noncomputable section
 open Bundle Filter Function Manifold MeasureTheory Set intervalIntegral
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
+
+
+
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -209,7 +209,7 @@ private theorem sum_index_form_integrand_weighted
     {w : ℝ → ℝ} {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) L)
     (hw : DifferentiableAt ℝ w t) :
     (∑ i : Fin (Module.finrank ℝ E - 1),
-        indexFormIntegrand (I := I) g γ
+        Variation.SecondVariation.indexFormIntegrand (I := I) g γ
           ((SectionAlongCurve.smulFun w (e i)).toFun)
           ((SectionAlongCurve.smulFun w (e i)).toFun) t)
       = (Module.finrank ℝ E - 1 : ℝ) * (deriv w t) ^ 2
@@ -220,11 +220,11 @@ private theorem sum_index_form_integrand_weighted
           ((SectionAlongCurve.smulFun w (e i)).toFun) t
         = deriv w t • (e i).toFun t := by
     intro i
-    have hkey := covDerivAlong_smulFun (I := I) g γ w (e i).toFun t
+    have hkey := ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g γ w (e i).toFun t
       hw (heDiff i t ht)
     rwa [hParallel i t ht, smul_zero, add_zero] at hkey
   have h_integrand_i : ∀ i : Fin (Module.finrank ℝ E - 1),
-      indexFormIntegrand (I := I) g γ
+      Variation.SecondVariation.indexFormIntegrand (I := I) g γ
           ((SectionAlongCurve.smulFun w (e i)).toFun)
           ((SectionAlongCurve.smulFun w (e i)).toFun) t
         = (deriv w t) ^ 2
@@ -366,12 +366,12 @@ private theorem sum_index_form_integrand_weighted
         rw [hms, smul_eq_mul]
       rw [hR2, h_gp]
       ring
-    delta indexFormIntegrand
+    delta Variation.SecondVariation.indexFormIntegrand
     dsimp only
     rw [h_ndV, h_V_val, h_inner_ND, h_inner_R]
   have h_sum_split :
       ∑ i : Fin (Module.finrank ℝ E - 1),
-        indexFormIntegrand (I := I) g γ
+        Variation.SecondVariation.indexFormIntegrand (I := I) g γ
             ((SectionAlongCurve.smulFun w (e i)).toFun)
             ((SectionAlongCurve.smulFun w (e i)).toFun) t
         = (∑ _i : Fin (Module.finrank ℝ E - 1), (deriv w t) ^ 2)
@@ -381,7 +381,7 @@ private theorem sum_index_form_integrand_weighted
                 ((e i).toFun t) (uPrime t) (uPrime t))
               ((e i).toFun t) := by
     rw [show (∑ i : Fin (Module.finrank ℝ E - 1),
-            indexFormIntegrand (I := I) g γ
+            Variation.SecondVariation.indexFormIntegrand (I := I) g γ
               ((SectionAlongCurve.smulFun w (e i)).toFun)
               ((SectionAlongCurve.smulFun w (e i)).toFun) t)
           = ∑ i : Fin (Module.finrank ℝ E - 1),
@@ -439,12 +439,12 @@ theorem sum_index_form_weighted_frame_eq_integral
     {w : ℝ → ℝ} (hw : ContDiffOn ℝ 1 w (Set.Icc 0 L))
     (hIntegrandSum : ∀ i : Fin (Module.finrank ℝ E - 1),
       IntervalIntegrable
-        (fun t : ℝ => indexFormIntegrand (I := I) g γ
+        (fun t : ℝ => Variation.SecondVariation.indexFormIntegrand (I := I) g γ
           ((SectionAlongCurve.smulFun w (e i)).toFun)
           ((SectionAlongCurve.smulFun w (e i)).toFun) t)
         MeasureTheory.volume 0 L) :
     (∑ i : Fin (Module.finrank ℝ E - 1),
-        indexForm (I := I) g γ 0 L
+        Variation.SecondVariation.indexForm (I := I) g γ 0 L
           ((SectionAlongCurve.smulFun w (e i)).toFun)
           ((SectionAlongCurve.smulFun w (e i)).toFun))
       = ∫ t in (0 : ℝ)..L,
@@ -452,39 +452,39 @@ theorem sum_index_form_weighted_frame_eq_integral
             - w t ^ 2 * ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t)) := by
   classical
   have hIF : ∀ i : Fin (Module.finrank ℝ E - 1),
-      indexForm (I := I) g γ 0 L
+      Variation.SecondVariation.indexForm (I := I) g γ 0 L
           ((SectionAlongCurve.smulFun w (e i)).toFun)
           ((SectionAlongCurve.smulFun w (e i)).toFun) =
         ∫ t in (0 : ℝ)..L,
-          indexFormIntegrand (I := I) g γ
+          Variation.SecondVariation.indexFormIntegrand (I := I) g γ
             ((SectionAlongCurve.smulFun w (e i)).toFun)
             ((SectionAlongCurve.smulFun w (e i)).toFun) t := by
     intro i
-    exact indexForm_eq_intervalIntegral (I := I) g γ 0 L _ _
+    exact Variation.SecondVariation.indexForm_eq_intervalIntegral (I := I) g γ 0 L _ _
   have hSumEq :
       (∑ i : Fin (Module.finrank ℝ E - 1),
-        indexForm (I := I) g γ 0 L
+        Variation.SecondVariation.indexForm (I := I) g γ 0 L
           ((SectionAlongCurve.smulFun w (e i)).toFun)
           ((SectionAlongCurve.smulFun w (e i)).toFun)) =
       ∫ t in (0 : ℝ)..L,
         ∑ i : Fin (Module.finrank ℝ E - 1),
-          indexFormIntegrand (I := I) g γ
+          Variation.SecondVariation.indexFormIntegrand (I := I) g γ
             ((SectionAlongCurve.smulFun w (e i)).toFun)
             ((SectionAlongCurve.smulFun w (e i)).toFun) t := by
     rw [show (∑ i : Fin (Module.finrank ℝ E - 1),
-              indexForm (I := I) g γ 0 L
+              Variation.SecondVariation.indexForm (I := I) g γ 0 L
                 ((SectionAlongCurve.smulFun w (e i)).toFun)
                 ((SectionAlongCurve.smulFun w (e i)).toFun))
             = ∑ i : Fin (Module.finrank ℝ E - 1),
               ∫ t in (0 : ℝ)..L,
-                indexFormIntegrand (I := I) g γ
+                Variation.SecondVariation.indexFormIntegrand (I := I) g γ
                   ((SectionAlongCurve.smulFun w (e i)).toFun)
                   ((SectionAlongCurve.smulFun w (e i)).toFun) t
         from Finset.sum_congr rfl (fun i _ => hIF i)]
     exact (intervalIntegral.integral_finsetSum
       (s := (Finset.univ : Finset (Fin (Module.finrank ℝ E - 1))))
       (f := fun i t =>
-        indexFormIntegrand (I := I) g γ
+        Variation.SecondVariation.indexFormIntegrand (I := I) g γ
           ((SectionAlongCurve.smulFun w (e i)).toFun)
           ((SectionAlongCurve.smulFun w (e i)).toFun) t)
       (fun i _ => hIntegrandSum i)).symm
@@ -495,10 +495,10 @@ theorem sum_index_form_weighted_frame_eq_integral
     hUnit e heDiff hParallel hON hPerp (show t ∈ Set.Icc 0 L from ⟨ht.1.le, ht.2.le⟩)
     (hw.differentiableOn_one.differentiableAt (Icc_mem_nhds ht.1 ht.2))
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 end
 
@@ -512,10 +512,10 @@ noncomputable section
 open Set Function Filter Manifold Bundle MeasureTheory intervalIntegral
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace BonnetMyers
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -525,12 +525,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Interval
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 omit [SigmaCompactSpace M] in
 theorem ricci_eq_sum_sectional_curvature_of_orthonormal_perp_frame
@@ -884,7 +884,7 @@ theorem sum_index_form_integrand_eval
         DifferentiableAt ℝ (chartRepAt (I := I) γ (e i).toFun t) t :=
       _heDiff i t ht
     have h_leibniz :=
-      covDerivAlong_smulFun (I := I) g γ
+      ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g γ
         (fun s => Real.sin (Real.pi * s / L)) (e i).toFun t h_weight_diff h_chartrep_diff
     rw [_hParallel i t ht, smul_zero, add_zero, h_weight_hasDeriv.deriv] at h_leibniz
     exact h_leibniz
@@ -1259,8 +1259,8 @@ theorem sum_index_form_bound_by_curvature_hypothesis
   nlinarith
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem bonnet_myers_length_le_of_ricci_bound
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) {L : ℝ} (hL : 0 < L)
     (hgeo : IsGeodesicOn (I := I) g γ (Set.Icc 0 L)) {K : ℝ}
@@ -1293,7 +1293,7 @@ theorem bonnet_myers_length_le_of_ricci_bound
       MeasureTheory.volume 0 L)
     (hmin : ∀ η : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Set.Icc 0 L) →
       η 0 = γ 0 → η L = γ L →
-      arcLength (I := I) g γ 0 L ≤ arcLength (I := I) g η 0 L)
+      Variation.Curve.arcLength (I := I) g γ 0 L ≤ Variation.Curve.arcLength (I := I) g η 0 L)
     (hVbundle : ∀ i : Fin (Module.finrank ℝ E - 1),
       ContMDiff 𝓘(ℝ, ℝ) I.tangent (8 : ℕ)
         (fun t : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ t)
@@ -1389,9 +1389,9 @@ theorem bonnet_myers_length_le_of_ricci_bound
     exact mul_neg_of_pos_of_neg h_prod1_pos h_diff_neg
   linarith [h_sum_nonneg, h_upper, h_upper_strict_neg]
 
-end BonnetMyers
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 end

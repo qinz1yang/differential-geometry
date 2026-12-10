@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Exponential.TransferFieldIsotopyWith
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 set_option autoImplicit false
 
@@ -12,11 +11,11 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal Bundle
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -28,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [LocallyCompactSpace M] in
 theorem exp_flow_of_inverse_cocycle (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (X : ∀ p : M, TangentSpace I p) (G : ℝ → M → M)
     {ε : ℝ} :
     let Ψ : ℝ → ℝ → M → M :=
@@ -105,4 +104,4 @@ theorem exp_flow_of_inverse_cocycle (g : SmoothRiemannianMetric I M)
           ≤ 1 * tanLen g (secBundle X (G μ p)) := mul_le_mul_of_nonneg_right hμa h0
         _ ≤ ε := by rw [one_mul]; exact (htan _).le))
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

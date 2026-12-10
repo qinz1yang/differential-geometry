@@ -7,10 +7,10 @@ public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
+open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators ContDiff Manifold
 
-namespace DifferentialGeometry.MetricGeometry.NearestJetsExamples
+namespace DifferentialGeometry.Geometry.Metric
 
 def tangentVector : (EuclideanSpace ℝ (Fin 2)) := EuclideanSpace.single 0 1
 
@@ -179,4 +179,4 @@ theorem two_center_cloud_has_uniform_nearest_jets :
     rw [heq, norm_neg, hnorm] at htri
     linarith
 
-end DifferentialGeometry.MetricGeometry.NearestJetsExamples
+end DifferentialGeometry.Geometry.Metric

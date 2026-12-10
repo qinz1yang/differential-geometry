@@ -10,10 +10,9 @@ public import Mathlib.Topology.ContinuousMap.Algebra
 
 noncomputable section
 open Multiplicative
-open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
 
 abbrev torusBase : Torus := (1, 1)
 
@@ -74,4 +73,4 @@ def primitiveFillingCorrection
     Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus :=
   (φ.trans ψ).trans φ'.symm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling

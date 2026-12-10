@@ -25,9 +25,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Laplacian.Spectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Scalar
+open DifferentialGeometry.Analysis.Spectral.Scalar
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -43,7 +43,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma one_le_one_add_lambda {g : SmoothRiemannianMetric I M}
     (i : EigenIdx (I := I) (M := M) g) :
     (1 : ℝ) ≤ 1 + EigenIdx.lambda (I := I) (M := M) i := by
-  have h := HeatEquation.lambda_nonneg (I := I) (M := M) i
+  have h := Heat.Semigroup.lambda_nonneg (I := I) (M := M) i
   linarith
 
 omit [SigmaCompactSpace M] in

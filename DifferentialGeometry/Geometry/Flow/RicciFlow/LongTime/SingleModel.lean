@@ -14,13 +14,12 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem singleModel {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem singleModel {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (K : ℕ) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ) {T : ℝ} (hT : 0 < T)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)
@@ -64,9 +63,9 @@ theorem singleModel {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differentia
             (f j r hrs p))
     (hthick : ∀ j t (ht : t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1))) (μ : ℝ),
       ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
-        curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (dyadicTime_pos hT j) ht.1))
+        CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (lt_of_lt_of_le (dyadicTime_pos hT j) ht.1))
           (postMetric F.observation t)) (f j t ht (E j (μ, y))) = ENNReal.ofReal r ∧
-        ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+        ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
           (inv_pos.mpr (lt_of_lt_of_le (dyadicTime_pos hT j) ht.1)) (postMetric F.observation t))
           (f j t ht (E j (μ, y))) r) :
     ∃ (start : ℝ) (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
@@ -85,9 +84,9 @@ theorem singleModel {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differentia
         ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
           Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
       (∀ t (ht : start ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint a, ∃ r : ℝ, 0 < r ∧
-        curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
+        CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
           (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
-        ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+        ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
           (inv_pos.mpr (hstart.trans_le ht)) (postMetric F.observation t)) (map t ht y) r) := by
   classical
   obtain ⟨θ, B, hBpos, hθ, -, hθrange, hθ0, hθ1, hθderiv⟩ := exists_smoothingTheta

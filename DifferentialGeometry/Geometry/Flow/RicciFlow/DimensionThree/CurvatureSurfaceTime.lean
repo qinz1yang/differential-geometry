@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem exists_positive_surface_local_product_on_ordConnected
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {J : Set ℝ} (hJ : J.OrdConnected) {t₀ : ℝ} (ht₀ : t₀ ∈ interior J)
     (hreg : J ⊆ D.regular)
@@ -65,10 +65,10 @@ theorem exists_positive_surface_local_product_on_ordConnected
           (-2 * ricciTensor (h a) k u v) (interior J) a) ∧
       (∀ {α β a : ℝ} (ha : a ∈ Ioo α β), Ioo α β ⊆ J →
         IsSolutionOn ({ metric := h } :
-          SolutionFamily (I := perpModel (S.metric t₀) x e) (M := K)) (RealTimeInterval.openInterval α β a ha)) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := perpModel (S.metric t₀) x e) (M := K)) (Analysis.TimeInterval.RealTimeInterval.openInterval α β a ha)) ∧
       (∀ a ∈ J, ∀ k : K, 0 < metricScalarAt (h a) k) ∧
       ∀ a ∈ J, ∀ (k : K) (u v : TangentSpace (perpModel (S.metric t₀) x e) k),
-        LinearIndependent ℝ ![u, v] → 0 < Geometry.Riemannian.sectionalCurvature (h a) k u v := by
+        LinearIndependent ℝ ![u, v] → 0 < Riemann.SectionalCurvature.sectionalCurvature (h a) k u v := by
   let g : ℝ → SmoothRiemannianMetric I M := S.metric
   let g₀ : SmoothRiemannianMetric I M := g t₀
   have hkernel r (hr : r ∈ interior J) :
@@ -103,9 +103,9 @@ theorem exists_positive_surface_local_product_on_ordConnected
   let _ : CompleteSpace P :=
     FiniteDimensional.completeSpace ℝ P
   let _ : SigmaCompactSpace K := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen IP K.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen IP K.isOpen)
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
   let : IsManifold IP ∞ P := inferInstance
   let : IsManifold IP ∞ K := inferInstance
   let : IsManifold 𝓘(ℝ, ℝ) ∞ O := inferInstance
@@ -170,7 +170,7 @@ theorem exists_positive_surface_local_product_on_ordConnected
       hdim (g r) _ (hR r hr _) (hrank r hr _)
   have hHsol {α β a : ℝ} (ha : a ∈ Ioo α β) (hsub : Ioo α β ⊆ J) :
       IsSolutionOn ({ metric := H } :
-        SolutionFamily (I := IP) (M := K)) (RealTimeInterval.openInterval α β a ha) :=
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := IP) (M := K)) (Analysis.TimeInterval.RealTimeInterval.openInterval α β a ha) :=
     isSolutionOn_fst_of_local_product S hS H
       (fun _ => (euclideanMetric (E := ℝ)).restrictOpen O)
       (fun y : K × O => phi (y.1.1, y.2.1)) hPhi (⟨0, hO₀⟩ : O) ha
@@ -178,11 +178,11 @@ theorem exists_positive_surface_local_product_on_ordConnected
   refine ⟨s x, K, O, phi, hPhi, H, hK₀, hO₀, hOconn, hsource, hbase,
     hunit ⟨t₀, ht₀⟩ x hxU, hdimP, hHprod, hHinner, hHevol, hHsol, hpos, ?_⟩
   intro r hr k u v huv
-  exact Geometry.Riemannian.sectionalCurvature_pos_of_metricScalarAt_pos_of_finrank_eq_two
+  exact DifferentialGeometry.Geometry.Curvature.DimensionTwo.sectionalCurvature_pos_of_metricScalarAt_pos_of_finrank_eq_two
     (H r) hdimP k (hpos r hr k) u v huv
 
 theorem exists_positive_surface_local_product_on_interval
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {α β t₀ : ℝ} (ht₀ : t₀ ∈ Ioo α β) (hreg : Ioo α β ⊆ D.regular)
     (hR : ∀ t ∈ Ioo α β, ∀ x,
@@ -219,10 +219,10 @@ theorem exists_positive_surface_local_product_on_interval
         HasDerivWithinAt (fun b => (h b).inner k u v)
           (-2 * ricciTensor (h a) k u v) (Ioo α β) a) ∧
       IsSolutionOn ({ metric := h } :
-        SolutionFamily (I := perpModel (S.metric t₀) x e) (M := K)) (RealTimeInterval.openInterval α β t₀ ht₀) ∧
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := perpModel (S.metric t₀) x e) (M := K)) (Analysis.TimeInterval.RealTimeInterval.openInterval α β t₀ ht₀) ∧
       (∀ a ∈ Ioo α β, ∀ k : K, 0 < metricScalarAt (h a) k) ∧
       ∀ a ∈ Ioo α β, ∀ (k : K) (u v : TangentSpace (perpModel (S.metric t₀) x e) k),
-        LinearIndependent ℝ ![u, v] → 0 < Geometry.Riemannian.sectionalCurvature (h a) k u v := by
+        LinearIndependent ℝ ![u, v] → 0 < Riemann.SectionalCurvature.sectionalCurvature (h a) k u v := by
   obtain ⟨e, K, O, phi, hPhi, h, hK₀, hO₀, hOconn, hsource, hbase, hunit, hdimP,
       hprod, hinner, hevol, hsol, hpos, hsec⟩ :=
     exists_positive_surface_local_product_on_ordConnected S hS hdim ordConnected_Ioo
@@ -233,7 +233,7 @@ theorem exists_positive_surface_local_product_on_interval
 
 theorem exists_positive_surface_local_product_on_interval_of_nonnegative_curvature
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {α β : ℝ} (hreg : Ioo α β ⊆ D.regular)
     {J : Set ℝ} (hJ : J.OrdConnected) (hJsub : J ⊆ Ioo α β)
@@ -273,10 +273,10 @@ theorem exists_positive_surface_local_product_on_interval_of_nonnegative_curvatu
           (-2 * ricciTensor (h a) k u v) J a) ∧
       (∀ {α β a : ℝ} (ha : a ∈ Ioo α β), Ioo α β ⊆ J →
         IsSolutionOn ({ metric := h } :
-          SolutionFamily (I := perpModel (S.metric t₀) x e) (M := K)) (RealTimeInterval.openInterval α β a ha)) ∧
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := perpModel (S.metric t₀) x e) (M := K)) (Analysis.TimeInterval.RealTimeInterval.openInterval α β a ha)) ∧
       (∀ a ∈ J, ∀ k : K, 0 < metricScalarAt (h a) k) ∧
       ∀ a ∈ J, ∀ (k : K) (u v : TangentSpace (perpModel (S.metric t₀) x e) k),
-        LinearIndependent ℝ ![u, v] → 0 < Geometry.Riemannian.sectionalCurvature (h a) k u v := by
+        LinearIndependent ℝ ![u, v] → 0 < Riemann.SectionalCurvature.sectionalCurvature (h a) k u v := by
   let g : ℝ → SmoothRiemannianMetric I M := S.metric
   let g₀ : SmoothRiemannianMetric I M := g t₀
   have hregJ : J ⊆ D.regular := hJsub.trans hreg
@@ -311,9 +311,9 @@ theorem exists_positive_surface_local_product_on_interval_of_nonnegative_curvatu
     simp only [Set.mem_range, Set.mem_univ, iff_true]
     exact ⟨y, rfl⟩
   let _ : SigmaCompactSpace K := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen IP K.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen IP K.isOpen)
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
   let : IsManifold IP ∞ P := inferInstance
   let : IsManifold IP ∞ K := inferInstance
   let : IsManifold 𝓘(ℝ, ℝ) ∞ O := inferInstance
@@ -334,7 +334,7 @@ theorem exists_positive_surface_local_product_on_interval_of_nonnegative_curvatu
       hdim (g r) _ (hRJ r hr _) (hrank r hr _)
   have hsol {a b r : ℝ} (hr : r ∈ Ioo a b) (hsub : Ioo a b ⊆ J) :
       IsSolutionOn ({ metric := h } :
-        SolutionFamily (I := IP) (M := K)) (RealTimeInterval.openInterval a b r hr) :=
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := IP) (M := K)) (Analysis.TimeInterval.RealTimeInterval.openInterval a b r hr) :=
     isSolutionOn_fst_of_local_product S hS h
       (fun _ => (euclideanMetric (E := ℝ)).restrictOpen O)
       (fun y : K × O => phi (y.1.1, y.2.1)) hPhi (⟨0, hO₀⟩ : O) hr
@@ -342,7 +342,7 @@ theorem exists_positive_surface_local_product_on_interval_of_nonnegative_curvatu
   refine ⟨s x, K, O, phi, hPhi, h, hK₀, hO₀, hOconn, hsource, hbase,
     hunit ⟨t₀, ht₀⟩ x hxU, hdimP, hprod, hinner, hevol, hsol, hpos, ?_⟩
   intro r hr k u v huv
-  exact Geometry.Riemannian.sectionalCurvature_pos_of_metricScalarAt_pos_of_finrank_eq_two
+  exact DifferentialGeometry.Geometry.Curvature.DimensionTwo.sectionalCurvature_pos_of_metricScalarAt_pos_of_finrank_eq_two
     (h r) hdimP k (hpos r hr k) u v huv
 
 end DifferentialGeometry.RicciFlow

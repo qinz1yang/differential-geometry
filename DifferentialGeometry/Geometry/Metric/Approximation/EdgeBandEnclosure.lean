@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X : Type*} [MetricSpace X]
 
@@ -98,4 +98,4 @@ theorem edgeBand_buffer_subset {x : X} (hΔ : 1000000 ≤ Δ) (hx : x ∈ ball p
 
 end Chart
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

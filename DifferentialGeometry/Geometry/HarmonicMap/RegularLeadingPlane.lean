@@ -8,7 +8,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -30,7 +30,7 @@ theorem chartLeadingPlaneProjection_regular_normalization_and_split
     let Q := chartGramBilin g p (U a)
     let proj := chartLeadingPlaneProjection g p (U a) (B a)
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * B a i).re)
     proj.comp (fderiv ℝ X a) = ContinuousLinearMap.id ℝ ℂ ∧
     ∃ N : E, Q N N = 1 ∧ proj N = 0 ∧

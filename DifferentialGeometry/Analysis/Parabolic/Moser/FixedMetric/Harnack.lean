@@ -18,10 +18,9 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -551,10 +550,9 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -773,9 +771,9 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
     (hB : 0 ≤ B)
     (houter : ∀ x : M, 1 ≤ outer.toFun x)
     (hmass : 0 < cutoffMass (I := I) (M := M) averagingCutoff)
-    (hcyl : 0 < (D - A) * (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+    (hcyl : 0 < (D - A) * (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
       (I := I) (M := M) g).real Set.univ ∧
-      (D - A) * (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+      (D - A) * (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
         (M := M) g).real Set.univ ≤ 1)
     (hpde : ∀ t ∈ Icc A D, ∀ x : M,
       deriv (fun q ↦ u q x) t =
@@ -794,12 +792,12 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
   have hτc : τ < c := by
     dsimp [τ]
     linarith only [hbc]
-  have hvol_pos : 0 < (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+  have hvol_pos : 0 < (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
     (M := M) g).real Set.univ := by
     have hDA : 0 < D - A := by
       linarith only [hAα, hαβ, hβb, hbc, hcγ, hγδ, hδd, hdD]
     exact pos_of_mul_pos_right hcyl.1 (le_of_lt hDA)
-  have hvol_nonneg : 0 ≤ (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+  have hvol_nonneg : 0 ≤ (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
     (M := M) g).real Set.univ :=
     le_of_lt hvol_pos
   have hcutoff_one : ∀ (k : ℕ) (x : M),
@@ -815,7 +813,7 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
           _ ≤ rho.toFun x := le_trans (le_of_lt hinner) (hrhoLevels x))
   have hcutoffMass : ∀ (k : ℕ),
       cutoffMass (I := I) (M := M) (bombieriGiustiSpatialCutoff rho lower upper k) =
-        (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
           (M := M) g).real Set.univ := by
     intro k
     unfold cutoffMass
@@ -864,9 +862,9 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
     · exact le_of_lt (hA_increasing k)
     · have hinc_le_D : bombieriGiustiIncreasingLevel b τ k ≤ D := le_of_lt (hinc_lt_D k)
       have hmul_le : (bombieriGiustiIncreasingLevel b τ k - A) *
-            (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
               (M := M) g).real Set.univ ≤
-          (D - A) * (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+          (D - A) * (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
             (M := M) g).real Set.univ := by
         exact mul_le_mul_of_nonneg_right (sub_le_sub_right hinc_le_D A) hvol_nonneg
       rw [hcutoffMass k]
@@ -907,9 +905,9 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
       bombieriGiustiDescendingLevel τ c k ≤ D - A := by
         linarith only [hinc_d_lt_D k, hdesc_gt_A k]
       have hmul_le : (bombieriGiustiIncreasingLevel d D k - bombieriGiustiDescendingLevel τ c k) *
-            (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
               (M := M) g).real Set.univ ≤
-          (D - A) * (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+          (D - A) * (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
             (M := M) g).real Set.univ := by
         exact mul_le_mul_of_nonneg_right hlen hvol_nonneg
       rw [hcutoffMass k]
@@ -952,9 +950,9 @@ theorem harnack_on_standard_separated_cylinders_of_global_volume_normalization
           (gradFun (I := I) g rho.toFun x) ≤ B)
     (houter : ∀ x : M, 1 ≤ outer.toFun x)
     (hmass : 0 < cutoffMass (I := I) (M := M) averagingCutoff)
-    (hcyl : 0 < (D - A) * (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+    (hcyl : 0 < (D - A) * (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
       (I := I) (M := M) g).real Set.univ ∧
-      (D - A) * (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+      (D - A) * (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
         (M := M) g).real Set.univ ≤ 1)
     (hpde : ∀ t ∈ Icc A D, ∀ x : M,
       deriv (fun q ↦ u q x) t =
@@ -1026,9 +1024,9 @@ theorem harnack_on_standard_separated_cylinders_of_poincare_inequality
       (fun z : ℝ × M ↦ u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
     {A D : ℝ} (hAD : A < D)
-    (hvol : 0 < (D - A) * (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+    (hvol : 0 < (D - A) * (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
       (I := I) (M := M) g).real Set.univ ∧
-      (D - A) * (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+      (D - A) * (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
         (M := M) g).real Set.univ ≤ 1)
     (hpde : ∀ t ∈ Icc A D, ∀ x : M,
       deriv (fun q ↦ u q x) t =
@@ -1056,7 +1054,7 @@ theorem harnack_on_standard_separated_cylinders_of_poincare_inequality
     rw [hgrad_one x]
     simp
   have hcutoffMass_one : cutoffMass (I := I) (M := M) (SmoothScalar.one g) =
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
         (M := M) g).real Set.univ := by
     simp [cutoffMass, SmoothScalar.one]
   have hmass : 0 < cutoffMass (I := I) (M := M) (SmoothScalar.one g) := by

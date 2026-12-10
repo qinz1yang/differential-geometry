@@ -47,7 +47,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -75,7 +75,7 @@ end DifferentialGeometry.Geometry.Collapse
 
 section
 
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -86,7 +86,7 @@ theorem exists_doubleCusp_standing_sequence_ratio (K : ℕ) :
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
         (∀ n, (B n).count = 2) ∧
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
-        ∀ n, Riemannian.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) := by
+        ∀ n, Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) := by
   obtain ⟨A, hA, hseq⟩ := exists_doubleCusp_standing_sequence.{0} K
   refine ⟨A, hA, fun δ₀ hδ₀ => ?_⟩
   obtain ⟨a, ha, B, hc, hvol, hder⟩ := hseq (fun n => boundaryCounterexampleRatio δ₀ (n + 1))

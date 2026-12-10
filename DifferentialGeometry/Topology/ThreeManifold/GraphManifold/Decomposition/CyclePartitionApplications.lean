@@ -18,7 +18,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -33,7 +33,7 @@ local instance ballSmoothCycleIncidenceApplications : IsManifold (𝓡∂ 3) ∞
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem disjoint_handle_vertex_image_of_ne (h : Fin D.handleCount) {v : Fin D.vertexCount}
     (hv : ∀ b, D.handleEnd h b ≠ v) : Disjoint (range (D.handle h).map) (D.vertex v).image := by
@@ -60,7 +60,7 @@ theorem handle_inter_vertex_image_of_ne (h : Fin D.handleCount) (b : Bool)
 
 end DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 theorem cycle_handle_ball_inter_eq_empty (D : DecompositionCertificate W E) (len : ℕ)
     (ballIdx : Fin len → Fin D.vertexCount) (hbinj : Injective ballIdx)
@@ -93,7 +93,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -108,7 +108,7 @@ local instance ballSmoothCyclePartitionApplications : IsManifold (𝓡∂ 3) ∞
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem exists_complete_cycle_partition (hsph : D.sphereSeamCount = 0)
     (hball : ∀ f, D.faceKind f = .partitioned →

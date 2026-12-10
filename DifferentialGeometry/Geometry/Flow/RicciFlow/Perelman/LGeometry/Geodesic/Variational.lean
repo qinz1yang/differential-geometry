@@ -21,14 +21,9 @@ attribute [-instance] InnerProductSpace.toNormedSpace
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 
 universe u uE uH
 
@@ -39,25 +34,25 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 def HasLEquationAt
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
     (tau : Real) : Prop :=
   MDifferentiableAt 𝓘(Real, Real) I gamma tau ∧
     DifferentiableAt Real
       (chartRepAt (I := I) gamma
-        (fun s : Real => lVelocity (I := I) gamma s) tau) tau ∧
+        (fun s : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) tau) tau ∧
     ∀ Y : TangentSpace I (gamma tau), lEulerPair S T gamma tau Y = 0
 
 def IsLGeodesic
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (gamma : Real → M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (gamma : Real → M)
     (s : Set Real) : Prop :=
   (∀ tau ∈ s, 0 < tau ∧ T - tau ∈ D.regular) ∧
     ∀ tau ∈ s, HasLEquationAt S T gamma tau
 
 def IsLCritical
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
     (a b : Real) : Prop :=
   ContMDiff 𝓘(Real, Real) I (8 : Nat) gamma ∧
     ∀ f : Real → Real → M,
@@ -73,7 +68,7 @@ def IsLCritical
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem isLCritical_of_isLGeodesic
-    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M} {a b : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M} {a b : Real}
     (hgamma : ContMDiff 𝓘(Real, Real) I (8 : Nat) gamma)
     (hS : IsSolutionOn (I := I) S D)
     (ha : 0 < a) (hab : a < b)
@@ -92,23 +87,23 @@ private theorem isLCritical_of_isLGeodesic
   have hres : (∫ tau in a..b,
       (-2 * Real.sqrt tau) *
         lEulerPair S T (f 0) tau
-          (lVelocity (I := I) (fun u : Real => f u tau) 0)) = 0 := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u tau) 0)) = 0 := by
     rw [intervalIntegral.integral_congr_Ioo_of_le hab.le (fun tau htau => by
-      rw [(hgeo0.2 tau htau).2.2 (lVelocity (I := I) (fun u : Real => f u tau) 0)])]
+      rw [(hgeo0.2 tau htau).2.2 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u tau) 0)])]
     simp
-  have hYa : lVelocity (I := I) (fun u : Real => f u a) 0 = 0 := by
+  have hYa : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u a) 0 = 0 := by
     have hconst : (fun u : Real => f u a) = fun _ : Real => gamma a := by
       funext u
       exact hfixa u
     rw [hconst]
-    simp only [lVelocity, mfderiv_const]
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
-  have hYb : lVelocity (I := I) (fun u : Real => f u b) 0 = 0 := by
+  have hYb : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u b) 0 = 0 := by
     have hconst : (fun u : Real => f u b) = fun _ : Real => gamma b := by
       funext u
       exact hfixb u
     rw [hconst]
-    simp only [lVelocity, mfderiv_const]
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   apply (lLength_euler S hS T f hf a b hpos ht).congr_deriv
   rw [hres, hYa, hYb]
@@ -117,7 +112,7 @@ private theorem isLCritical_of_isLGeodesic
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem isLGeodesic_of_isLCritical
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : Real} {gamma : Real → M} {a b : Real}
     (hcrit : IsLCritical S T gamma a b)
     (hS : IsSolutionOn (I := I) S D)
@@ -146,9 +141,9 @@ private theorem isLGeodesic_of_isLCritical
       hgamma.contMDiffAt.mdifferentiableAt (by norm_num)
     have hvel : DifferentiableAt Real
         (chartRepAt (I := I) gamma
-          (fun r : Real => lVelocity (I := I) gamma r) tau0) tau0 := by
-      simpa only [lVelocity] using
-        velocityField_chartRep_differentiableAt
+          (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) tau0) tau0 := by
+      simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+        DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.velocityField_chartRep_differentiableAt
           (I := I) (fun _ : Real => gamma) hfconst tau0
     refine ⟨hmd, hvel, ?_⟩
     intro Y
@@ -185,12 +180,12 @@ private theorem isLGeodesic_of_isLCritical
         (tsupport_smul_subset_left beta (fun _ : Real => w)) htau
       exact hbetasub htau'
     obtain ⟨f0, hf0, hf0central, hf0velocity, _hf0fix⟩ :=
-      exists_chartVar (I := I) c gamma V0 hgamma hV0sm hV0c hV0src
+      DifferentialGeometry.Geometry.Comparison.Variation.Field.exists_chartVar (I := I) c gamma V0 hgamma hV0sm hV0c hV0src
     have hcenter0 : f0 0 = gamma := funext hf0central
     let F : Real → Real := fun tau =>
       (-2 * Real.sqrt tau) *
         lEulerPair S T gamma tau
-          (lVelocity (I := I) (fun u : Real => f0 u tau) 0)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f0 u tau) 0)
     have hFcont : ContinuousOn F (Set.Ioo a b) := by
       have hraw :=
         (lEuler_contOn S hS T f0 hf0 a b hpos htU).mono hIooU
@@ -218,11 +213,11 @@ private theorem isLGeodesic_of_isLCritical
         intro tau htau
         exact hV0src tau ((tsupport_smul_subset_right g V0) htau)
       obtain ⟨fg, hfg, hfgcentral, hfgvel, hfgfix⟩ :=
-        exists_chartVar (I := I) c gamma Vg hgamma hVgsm hVgc hVgsrc
+        DifferentialGeometry.Geometry.Comparison.Variation.Field.exists_chartVar (I := I) c gamma Vg hgamma hVgsm hVgc hVgsrc
       have hcenterg : fg 0 = gamma := funext hfgcentral
       have hfield : ∀ tau,
-          lVelocity (I := I) (fun u : Real => fg u tau) 0 =
-            g tau • lVelocity (I := I) (fun u : Real => f0 u tau) 0 := by
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => fg u tau) 0 =
+            g tau • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f0 u tau) 0 := by
         intro tau
         change ((mfderiv 𝓘(Real, Real) I
             (fun u : Real => fg u tau) 0 (1 : Real)) : E) =
@@ -246,46 +241,46 @@ private theorem isLGeodesic_of_isLCritical
         apply hfgfix u b
         simp only [Vg, hgb, zero_smul]
       have hstat := hstationary fg hfg hcenterg hfixa hfixb
-      have hYa : lVelocity (I := I) (fun u : Real => fg u a) 0 = 0 := by
+      have hYa : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => fg u a) 0 = 0 := by
         have hconst : (fun u : Real => fg u a) = fun _ : Real => gamma a := by
           funext u
           exact hfixa u
         rw [hconst]
-        simp only [lVelocity, mfderiv_const]
+        simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
         rfl
-      have hYb : lVelocity (I := I) (fun u : Real => fg u b) 0 = 0 := by
+      have hYb : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => fg u b) 0 = 0 := by
         have hconst : (fun u : Real => fg u b) = fun _ : Real => gamma b := by
           funext u
           exact hfixb u
         rw [hconst]
-        simp only [lVelocity, mfderiv_const]
+        simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
         rfl
       have hvalue :=
         (lLength_euler S hS T fg hfg a b hpos htU).unique hstat
       have hint : (∫ tau in a..b,
           (-2 * Real.sqrt tau) *
             lEulerPair S T (fg 0) tau
-              (lVelocity (I := I) (fun u : Real => fg u tau) 0)) = 0 := by
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => fg u tau) 0)) = 0 := by
         rw [hYa, hYb] at hvalue
         simpa using hvalue
       have hpoint : ∀ tau,
           (-2 * Real.sqrt tau) *
               lEulerPair S T (fg 0) tau
-                (lVelocity (I := I) (fun u : Real => fg u tau) 0) =
+                (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => fg u tau) 0) =
             g tau * F tau := by
         intro tau
         rw [hcenterg, hfield tau]
         have hlin := lEulerPair_smul (I := I) S T gamma tau (g tau)
-          (lVelocity (I := I) (fun u : Real => f0 u tau) 0 :
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f0 u tau) 0 :
             TangentSpace I (gamma tau))
         calc
           (-2 * Real.sqrt tau) *
                 lEulerPair S T gamma tau
-                  (g tau • lVelocity (I := I)
+                  (g tau • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
                     (fun u : Real => f0 u tau) 0) =
               (-2 * Real.sqrt tau) *
                 (g tau * lEulerPair S T gamma tau
-                  (lVelocity (I := I) (fun u : Real => f0 u tau) 0)) :=
+                  (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f0 u tau) 0)) :=
             congrArg (fun z : Real => (-2 * Real.sqrt tau) * z) hlin
           _ = g tau * F tau := by
             simp only [F]
@@ -296,7 +291,7 @@ private theorem isLGeodesic_of_isLCritical
               ∫ tau in a..b,
                 (-2 * Real.sqrt tau) *
                   lEulerPair S T (fg 0) tau
-                    (lVelocity (I := I) (fun u : Real => fg u tau) 0) := by
+                    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => fg u tau) 0) := by
             apply intervalIntegral.integral_congr
             intro tau _
             exact (hpoint tau).symm
@@ -322,9 +317,9 @@ private theorem isLGeodesic_of_isLCritical
         ((MeasureTheory.ae_restrict_iff' measurableSet_Ioo).mpr hae)
         isOpen_Ioo hFcont continuousOn_const
     have hfield0 :
-        lVelocity (I := I) (fun u : Real => f0 u tau0) 0 = Y := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f0 u tau0) 0 = Y := by
       rw [hf0central tau0]
-      simpa only [lVelocity, hf0velocity, V0, hbetaone, one_smul, e, c] using hw
+      simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, hf0velocity, V0, hbetaone, one_smul, e, c] using hw
     have hFzero : F tau0 = 0 := hzero htau0
     have hpairzero :
         (-2 * Real.sqrt tau0) * lEulerPair S T gamma tau0 Y = 0 := by
@@ -338,12 +333,12 @@ private theorem isLGeodesic_of_isLCritical
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem firstVariation_zero_of_isLGeodesic
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real)
     (hgeo : IsLGeodesic S D T (f 0) (Set.uIcc a b))
-    (hYa : lVelocity (I := I) (fun u : Real => f u a) 0 = 0)
-    (hYb : lVelocity (I := I) (fun u : Real => f u b) 0 = 0) :
+    (hYa : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u a) 0 = 0)
+    (hYb : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u b) 0 = 0) :
     HasDerivAt
       (fun u : Real => lLength S T (fun tau : Real => f u tau) a b)
       0 0 := by
@@ -354,9 +349,9 @@ theorem firstVariation_zero_of_isLGeodesic
   have hres : (∫ tau in a..b,
       (-2 * Real.sqrt tau) *
         lEulerPair S T (f 0) tau
-          (lVelocity (I := I) (fun u : Real => f u tau) 0)) = 0 := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u tau) 0)) = 0 := by
     rw [intervalIntegral.integral_congr (fun tau htau => by
-      rw [(hgeo.2 tau htau).2.2 (lVelocity (I := I) (fun u : Real => f u tau) 0)])]
+      rw [(hgeo.2 tau htau).2.2 (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u tau) 0)])]
     simp
   apply (lLength_euler S hS T f hf a b hpos ht).congr_deriv
   rw [hres, hYa, hYb]
@@ -365,7 +360,7 @@ theorem firstVariation_zero_of_isLGeodesic
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem isLCritical_of_isLGeodesic_uIcc
-    {S : SolutionFamily (I := I) (M := M)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : Real} {gamma : Real → M} {a b : Real}
     (hgeo : IsLGeodesic S D T gamma (Set.uIcc a b))
     (hS : IsSolutionOn (I := I) S D)
@@ -376,26 +371,26 @@ theorem isLCritical_of_isLGeodesic_uIcc
   have hgeo' : IsLGeodesic S D T (f 0) (Set.uIcc a b) := by
     rw [hcentral]
     exact hgeo
-  have hYa : lVelocity (I := I) (fun u : Real => f u a) 0 = 0 := by
+  have hYa : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u a) 0 = 0 := by
     have hconst : (fun u : Real => f u a) = fun _ : Real => gamma a := by
       funext u
       exact hfixa u
     rw [hconst]
-    simp only [lVelocity, mfderiv_const]
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
-  have hYb : lVelocity (I := I) (fun u : Real => f u b) 0 = 0 := by
+  have hYb : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u b) 0 = 0 := by
     have hconst : (fun u : Real => f u b) = fun _ : Real => gamma b := by
       funext u
       exact hfixb u
     rw [hconst]
-    simp only [lVelocity, mfderiv_const]
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   exact firstVariation_zero_of_isLGeodesic S hS T f hf a b hgeo' hYa hYb
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem isLCritical_iff_isLGeodesic
-    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M} {a b : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M} {a b : Real}
     (hgamma : ContMDiff 𝓘(Real, Real) I (8 : Nat) gamma)
     (hS : IsSolutionOn (I := I) S D)
     (ha : 0 < a) (hab : a < b)

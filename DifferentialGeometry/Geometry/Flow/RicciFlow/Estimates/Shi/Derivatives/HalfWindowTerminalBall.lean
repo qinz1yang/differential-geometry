@@ -44,8 +44,8 @@ namespace FILL910
 universe u
 
 open DifferentialGeometry DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 section HalfWindow
 
@@ -55,7 +55,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M]
 
 theorem shi_curvDerivNorm_half_window
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b τ K r₀ : ℝ} (hτ : 0 < τ) (hK : 0 < K) (hr₀ : 0 < r₀)
     (hcarrier : Icc (b - τ) b ⊆ D.carrier) (hregular : Ioo (b - τ) b ⊆ D.regular)
     (x : M) (hcompact : IsCompact (riemannianClosedBallOf (S.metric b) x r₀))
@@ -86,9 +86,9 @@ end HalfWindow
 theorem exists_half_window_curvDerivNorm_bound {τ K r₀ : ℝ} (hτ : 0 < τ) (hr₀ : 0 < r₀) :
     ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (g : ℝ → SmoothRiemannianMetric ThreeModel M),
-        IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := M)) (RealTimeInterval.closed (-τ) 0 (neg_nonpos.mpr hτ.le)) →
+        [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M),
+        IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closed (-τ) 0 (neg_nonpos.mpr hτ.le)) →
         ∀ x : M, IsCompact (riemannianClosedBallOf (g 0) x r₀) →
         (∀ s ∈ Icc (-τ) 0, ∀ y ∈ riemannianClosedBallOf (g 0) x r₀,
           curvDerivNormSq 0 (g s) y ≤ K ^ 2) →
@@ -107,7 +107,7 @@ theorem exists_half_window_curvDerivNorm_bound {τ K r₀ : ℝ} (hτ : 0 < τ) 
     exact pow_le_pow_left₀ (abs_nonneg K) (by linarith) 2
   have h0 : (0 : ℝ) - τ = -τ := by ring
   exact shi_curvDerivNorm_half_window ({ metric := g } :
-      SolutionFamily (I := ThreeModel) (M := M)) hsol (b := 0) hτ hK' hr₀
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M)) hsol (b := 0) hτ hK' hr₀
     (fun v hv => ⟨by linarith [hv.1], hv.2⟩) (fun v hv => ⟨by linarith [hv.1], hv.2⟩) x
     hcompact (fun v hv y hy => (hcurv v ⟨by linarith [hv.1], hv.2⟩ y hy).trans hKK) m s
     ⟨by linarith [hs.1], hs.2⟩

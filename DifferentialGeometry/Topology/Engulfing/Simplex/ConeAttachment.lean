@@ -157,20 +157,20 @@ theorem simplexBoundary_cone_base {m : ℕ} [NeZero m] (v : Fin m → E) :
 variable [DecidableEq E] [DecidableEq (ConeSpace E)]
 
 def coneBaseComplex (K : SimplicialComplex ℝ E) : SimplicialComplex ℝ (ConeSpace E) :=
-  injectiveImageComplex K coneInclusion
+  PiecewiseLinear.Polyhedral.Maps.injectiveImageComplex K coneInclusion
     (fun _ _ => ⟨coneInclusion.toAffineMap, fun _ _ => rfl⟩) coneInclusion_injective.injOn
 
 omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem coneBaseComplex_finite_faces (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) :
     (coneBaseComplex K).faces.Finite := by
   classical
-  exact injectiveImageComplex_finite_faces K hK _ _ _
+  exact PiecewiseLinear.Polyhedral.Maps.injectiveImageComplex_finite_faces K hK _ _ _
 
 omit [DecidableEq E] [FiniteDimensional ℝ E] in
 @[simp] theorem coneBaseComplex_space (K : SimplicialComplex ℝ E) :
     (coneBaseComplex K).space = coneInclusion '' K.space := by
   classical
-  exact injectiveImageComplex_space K _ _ _
+  exact PiecewiseLinear.Polyhedral.Maps.injectiveImageComplex_space K _ _ _
 
 omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem coneBaseComplex_face_card_le (K : SimplicialComplex ℝ E) {d : ℕ}
@@ -225,7 +225,7 @@ theorem exists_attached_cone_membrane {q d : ℕ} {M : Type*} [TopologicalSpace 
     ∃ T J : SimplicialComplex ℝ (ConeSpace E),
       T.faces.Finite ∧ (∀ s ∈ T.faces, s.card ≤ max d (q + 2) + 1) ∧
       J.faces.Finite ∧ J.faces ⊆ T.faces ∧ J.space = coneInclusion '' K.space ∧
-      simplicialRefines J (coneBaseComplex K) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J (coneBaseComplex K) ∧
       ∃ (hspace : T.space = coneInclusion '' K.space ∪ convexHull ℝ (range (coneVertices v)))
         (F : C(T.space, M)),
         (∀ x : K.space, F ⟨coneInclusion x.1,
@@ -327,19 +327,19 @@ omit [FiniteDimensional ℝ E] in
 theorem coneAttachmentComplex_finite_faces {m : ℕ} (K : SimplicialComplex ℝ E)
     (hK : K.faces.Finite) (v : Fin m → E) (hv : AffineIndependent ℝ v)
     (hf : Finset.univ.image v ∈ K.faces) : (coneAttachmentComplex K v hv hf).faces.Finite :=
-  AdjoinSimplexAlongFace.finite_faces _ _ _ _ _ _ _ (coneBaseComplex_finite_faces K hK)
+  Engulfing.Simplex.finite_faces _ _ _ _ _ _ _ (coneBaseComplex_finite_faces K hK)
 
 omit [FiniteDimensional ℝ E] in
 theorem coneAttachmentComplex_old_faces {m : ℕ} (K : SimplicialComplex ℝ E)
     (v : Fin m → E) (hv : AffineIndependent ℝ v) (hf : Finset.univ.image v ∈ K.faces) :
     (coneBaseComplex K).faces ⊆ (coneAttachmentComplex K v hv hf).faces :=
-  AdjoinSimplexAlongFace.old_faces_subset _ _ _ _ _ _ _
+  Engulfing.Simplex.old_faces_subset _ _ _ _ _ _ _
 
 omit [FiniteDimensional ℝ E] in
 theorem coneAttachmentComplex_cone_face {m : ℕ} (K : SimplicialComplex ℝ E)
     (v : Fin m → E) (hv : AffineIndependent ℝ v) (hf : Finset.univ.image v ∈ K.faces) :
     coneVertexSet v ∈ (coneAttachmentComplex K v hv hf).faces :=
-  AdjoinSimplexAlongFace.simplex_mem_faces _ _ _ _ _ _ _
+  Engulfing.Simplex.simplex_mem_faces _ _ _ _ _ _ _
 
 omit [FiniteDimensional ℝ E] in
 @[simp] theorem coneAttachmentComplex_space {m : ℕ} (K : SimplicialComplex ℝ E)
@@ -347,14 +347,14 @@ omit [FiniteDimensional ℝ E] in
     (coneAttachmentComplex K v hv hf).space =
       coneInclusion '' K.space ∪ convexHull ℝ (range (coneVertices v)) := by
   unfold coneAttachmentComplex
-  rw [AdjoinSimplexAlongFace.space, coneBaseComplex_space, convexHull_coneVertexSet]
+  rw [Engulfing.Simplex.space, coneBaseComplex_space, convexHull_coneVertexSet]
 
 omit [FiniteDimensional ℝ E] in
 theorem coneAttachmentComplex_face_card_le {m d : ℕ} (K : SimplicialComplex ℝ E)
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) (v : Fin m → E)
     (hv : AffineIndependent ℝ v) (hf : Finset.univ.image v ∈ K.faces) :
     ∀ s ∈ (coneAttachmentComplex K v hv hf).faces, s.card ≤ max d m + 1 := by
-  apply AdjoinSimplexAlongFace.face_card_le _ _ _ _ _ _ _
+  apply Engulfing.Simplex.face_card_le _ _ _ _ _ _ _
     (coneBaseComplex_face_card_le K hd)
   exact Finset.card_image_le.trans (by simp)
 
@@ -362,9 +362,9 @@ omit [FiniteDimensional ℝ E] in
 theorem coneAttachmentComplex_expansion {m : ℕ} (K : SimplicialComplex ℝ E)
     (v : Fin m → E) (hv : AffineIndependent ℝ v) (hf : Finset.univ.image v ∈ K.faces)
     (s : SimplexSplit (Fin (m + 1))) :
-    FiniteSimplexExpansionIn (coneAttachmentComplex K v hv hf)
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn (coneAttachmentComplex K v hv hf)
       (s.lowerRoof (coneVertices v)) (convexHull ℝ (range (coneVertices v))) := by
-  have hB : ProperSimplexRoof (coneVertexSet v) (s.right.image (coneVertices v)) := by
+  have hB : DifferentialGeometry.Topology.SimplicialComplex.Expansion.ProperSimplexRoof (coneVertexSet v) (s.right.image (coneVertices v)) := by
     refine ⟨Finset.image_subset_image (Finset.subset_univ _), s.right_nonempty.image _, ?_⟩
     obtain ⟨i, hi⟩ := s.left_nonempty
     refine ⟨coneVertices v i, Finset.mem_sdiff.mpr
@@ -374,11 +374,11 @@ theorem coneAttachmentComplex_expansion {m : ℕ} (K : SimplicialComplex ℝ E)
     have heq := (coneVertices_independent v hv).injective hji
     subst j
     exact (Finset.mem_compl.mp hj) hi
-  have h := FiniteSimplexExpansionIn.simplex_of_properRoof
+  have h := DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn.simplex_of_properRoof
     (coneAttachmentComplex_cone_face K v hv hf) hB
   rw [convexHull_coneVertexSet] at h
-  change FiniteSimplexExpansionIn _
-    (simplexRoof (Finset.univ.image (coneVertices v)) (s.right.image (coneVertices v))) _ at h
+  change DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn _
+    (DifferentialGeometry.Topology.SimplicialComplex.Expansion.simplexRoof (Finset.univ.image (coneVertices v)) (s.right.image (coneVertices v))) _ at h
   rw [simplexRoof_image_vertices _ (coneVertices_independent v hv)] at h
   exact h
 

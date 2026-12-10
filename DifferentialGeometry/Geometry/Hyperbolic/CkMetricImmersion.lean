@@ -11,8 +11,8 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.TensorField
 open Set
 open scoped Manifold ContDiff
 
@@ -47,7 +47,7 @@ theorem ckErr0_no_degenerate (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     refine (h0 (c • localPullInner g' f q - H.metric.inner q)).trans ?_
     simp [localPullInner_apply]
   rw [hval] at hCS
-  unfold tensor0SFiberNorm at hq
+  unfold DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm at hq
   have habs : H.metric.inner q v v ≤
       |c * g'.inner (f q) (mfderiv (𝓡 3) (𝓡 3) f q v) (mfderiv (𝓡 3) (𝓡 3) f q v) -
         H.metric.inner q v v| := by

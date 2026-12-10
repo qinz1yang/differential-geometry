@@ -11,10 +11,10 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem HasWeakRiemannianGradLp.ae_eq [CompactSpace M] [T2Space M]
+theorem Lp.HasWeakRiemannianGradLp.ae_eq [CompactSpace M] [T2Space M]
     {g : SmoothRiemannianMetric I M} {u : M → ℝ}
     {G G' : ∀ x : M, TangentSpace I x}
     (hG : HasWeakRiemannianGradLp g u G) (hG' : HasWeakRiemannianGradLp g u G')
@@ -33,7 +33,7 @@ theorem HasWeakRiemannianGradLp.ae_eq [CompactSpace M] [T2Space M]
       (riemannianVolumeMeasure I M g)) :
     G =ᵐ[riemannianVolumeMeasure I M g] G' := by
   classical
-  let S := chartAtlasPOUFinset (I := I) (M := M)
+  let S := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)
   let X (α : S) (i : Fin (Module.finrank ℝ E)) :=
     weightedChartTest g α i (chartAtlasPOU I M α)
       (chartAtlasPOU I M α).contMDiff (chartAtlasPOU_isSubordinate I M α)
@@ -47,7 +47,7 @@ theorem HasWeakRiemannianGradLp.ae_eq [CompactSpace M] [T2Space M]
     ae_all_iff.2 (fun α => ae_all_iff.2 (hpair α))
   filter_upwards [hall] with x hx
   obtain ⟨α, hαpos⟩ := (chartAtlasPOU I M).exists_pos_of_mem (mem_univ x)
-  have hαS : α ∈ S := chartAtlasPOU_finset_mem.mpr ⟨x, hαpos.ne'⟩
+  have hαS : α ∈ S := Integration.Measure.Family.chartAtlasPOU_finset_mem.mpr ⟨x, hαpos.ne'⟩
   have hxsource : x ∈ (chartAt H α).source :=
     chartAtlasPOU_isSubordinate I M α (subset_tsupport _ hαpos.ne')
   have hxB : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
@@ -60,7 +60,7 @@ theorem HasWeakRiemannianGradLp.ae_eq [CompactSpace M] [T2Space M]
     rw [weightedChartTest_apply, map_smul, map_smul, smul_eq_mul, smul_eq_mul,
       ← mul_sub] at hi
     exact sub_eq_zero.mp ((mul_eq_zero.mp hi).resolve_left
-      (div_ne_zero hαpos.ne' (chartDensity_pos g α hxB).ne'))
+      (div_ne_zero hαpos.ne' (Integration.Measure.Chart.chartDensity_pos g α hxB).ne'))
   have hlin : (g.inner x (G x)).toLinearMap = (g.inner x (G' x)).toLinearMap := by
     apply (chartBasisFamily (I := I) α hxB).ext
     intro i
@@ -73,4 +73,4 @@ theorem HasWeakRiemannianGradLp.ae_eq [CompactSpace M] [T2Space M]
   have := g.pos x (G x - G' x) (sub_ne_zero.mpr hne)
   linarith
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

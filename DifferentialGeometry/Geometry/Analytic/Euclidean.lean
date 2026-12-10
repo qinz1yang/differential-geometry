@@ -22,7 +22,6 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Analytic
 
-open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 

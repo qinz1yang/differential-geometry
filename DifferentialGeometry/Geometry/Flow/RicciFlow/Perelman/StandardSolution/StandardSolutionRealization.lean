@@ -11,9 +11,9 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
@@ -21,33 +21,33 @@ namespace DifferentialGeometry.RicciFlow
 theorem uniqueDiffOn_lifetimeInterval (T : ℝ≥0∞) (hT : 0 < T) :
     UniqueDiffOn ℝ (lifetimeInterval T hT).carrier := by
   by_cases htop : T = ⊤
-  · simpa only [lifetimeInterval, htop, dite_true, RealTimeInterval.closedInfinite] using
+  · simpa only [lifetimeInterval, htop, dite_true, Analysis.TimeInterval.RealTimeInterval.closedInfinite] using
       uniqueDiffOn_Ici (0 : ℝ)
-  · simpa only [lifetimeInterval, htop, dite_false, RealTimeInterval.closedOpen] using
+  · simpa only [lifetimeInterval, htop, dite_false, Analysis.TimeInterval.RealTimeInterval.closedOpen] using
       uniqueDiffOn_Ico (0 : ℝ) T.toReal
 
 theorem PartialStandardSolution.metricFamilySmoothOn (S : PartialStandardSolution) :
-    MetricFamilySmoothOn (lifetimeInterval S.lifetime S.lifetime_pos) S.metric :=
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (lifetimeInterval S.lifetime S.lifetime_pos) S.metric :=
   Geometry.Metric.Family.metricFamilySmoothOn_of_cartesian_smooth _ S.metric S.smooth
 
 theorem PartialStandardSolution.ricci_contDiffOn (S : PartialStandardSolution) :
-    ContDiffOn ℝ ∞ (cartesianRicciFamily S.metric)
+    ContDiffOn ℝ ∞ (Family.cartesianRicciFamily S.metric)
       (S.domain ×ˢ (univ : Set (EuclideanSpace ℝ (Fin 3)))) := by
-  apply cartesianRicciFamily_contDiffOn S.metric S.domain
+  apply Family.cartesianRicciFamily_contDiffOn S.metric S.domain
     (uniqueDiffOn_lifetimeInterval S.lifetime S.lifetime_pos) S.smooth
   intro t ht x v w
   exact (S.equation t ht x v w).mono
     (fun s hs => ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mp hs).1)
 
 theorem PartialStandardSolution.ricciFamilyContinuous (S : PartialStandardSolution) :
-    tensor0SFamilyContinuousOnSet (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3)) 2 S.domain
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3)) 2 S.domain
       (fun t x => metricRicci (S.metric t) x) :=
-  ricciFamilyContinuous_of_cartesian S.metric S.domain S.ricci_contDiffOn.continuousOn
+  Family.ricciFamilyContinuous_of_cartesian S.metric S.domain S.ricci_contDiffOn.continuousOn
 
 theorem PartialStandardSolution.scalar_contDiffOn (S : PartialStandardSolution) :
     ContDiffOn ℝ ∞ (fun p : ℝ × EuclideanSpace ℝ (Fin 3) =>
       metricScalarAt (S.metric p.1) p.2) (S.domain ×ˢ univ) :=
-  scalarFamily_contDiffOn S.metric S.domain S.smooth S.ricci_contDiffOn
+  Family.scalarFamily_contDiffOn S.metric S.domain S.smooth S.ricci_contDiffOn
 
 private theorem timeSlice_differentiableWithinAt
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -69,21 +69,21 @@ theorem PartialStandardSolution.scalarTime (S : PartialStandardSolution)
     S.domain S.scalar_contDiffOn ht hK x
 
 theorem PartialStandardSolution.rm04FamilyContinuous (S : PartialStandardSolution) :
-    tensor0SFamilyContinuousOnSet (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3)) 4 S.domain
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3)) 4 S.domain
       (fun t x => metricRm04 (S.metric t) x) :=
   tensor0SFamilyContinuousOn_metricRm04 S.metric S.domain
     (uniqueDiffOn_lifetimeInterval S.lifetime S.lifetime_pos) S.smooth
 
 def PartialStandardSolution.toSolutionOn (S : PartialStandardSolution) :
-    SolutionFamily (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3)) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3)) :=
   { metric := S.metric }
 
 @[simp] theorem PartialStandardSolution.toSolutionOn_metric (S : PartialStandardSolution) (t : ℝ) :
     S.toSolutionOn.metric t = S.metric t := rfl
 
 private theorem actualRicciNorm_smooth (S : PartialStandardSolution) (t : ℝ) :
-    ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (ricciNorm S.toSolutionOn t) := by
-  have h := DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (S.metric t)
+    ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (DifferentialGeometry.Geometry.Metric.Family.ricciNorm S.toSolutionOn t) := by
+  have h := DifferentialGeometry.Geometry.Connection.MetricTrace.contMDiff_normSq_twoTensor (S.metric t)
     (metricRicci (S.metric t))
   exact h.congr (fun _ => rfl)
 
@@ -106,9 +106,9 @@ theorem PartialStandardSolution.isSolutionOn (S : PartialStandardSolution) :
       (lifetimeInterval S.lifetime S.lifetime_pos).regular_subset t.property
     have heq := (S.equation t.val ht x v w).mono
       (fun s hs => ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mp hs).1)
-    simpa only [MetricVariationEquationOn, MetricConnectionFamilyVariationEquationOn,
-      PartialStandardSolution.toSolutionOn, SolutionFamily.family, RicciAtFamily.toTensorField,
-      SolutionFamily.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using heq
+    simpa only [MetricVariationEquationOn, DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyVariationEquationOn,
+      PartialStandardSolution.toSolutionOn, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using heq
   · intro K t ht hK x
     exact S.scalarTime ht hK x
   · exact S.ricciFamilyContinuous.congr (fun _ _ _ => rfl)

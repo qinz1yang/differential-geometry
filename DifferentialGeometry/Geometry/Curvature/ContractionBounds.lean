@@ -8,9 +8,9 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 noncomputable section
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Curvature
 
-namespace CurvatureContraction
+
 
 inductive TensorKind
   | ricci
@@ -86,8 +86,8 @@ theorem abs_eval_le_of_lower_derivative_bounds
       simpa [Fin.prod_univ_three] using hprod 3 Finset.univ ![i, j, k]
         (by simpa [Fin.sum_univ_three] using hw)
         (by simpa [Fin.forall_fin_succ] using And.intro hi (And.intro hj hk)) (by simp)
-    have hab := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g x (Z i) (Z j)
-    have hkw := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g x (Z k) W
+    have hab := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g x (Z i) (Z j)
+    have hkw := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g x (Z k) W
     have hraw : |Term.eval g x Z W T (.inner i j k)| ≤ (N i * N j * N k) * NW := by
       change |g.inner x (Z i) (Z j) * g.inner x (Z k) W| ≤ _
       rw [abs_mul]
@@ -107,7 +107,7 @@ theorem abs_eval_le_of_lower_derivative_bounds
     simp only [Fin.cons_zero, Fin.cons_succ] at hp
     have htensor : |T .ricci j (fun i => Z (v i))| ≤ C * ∏ i, N (v i) := by
       simpa only [N] using hT .ricci j hj (fun i => Z (v i))
-    have hkw := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g x (Z k) W
+    have hkw := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g x (Z k) W
     have hraw : |Term.eval g x Z W T (.ricci j v k)| ≤
         C * (N k * ∏ i, N (v i)) * NW := by
       change |T .ricci j (fun i => Z (v i)) * g.inner x (Z k) W| ≤ _
@@ -151,6 +151,6 @@ theorem abs_eval_le_of_lower_derivative_bounds
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hp hNW) hC0
       _ = _ := by ring
 
-end CurvatureContraction
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature

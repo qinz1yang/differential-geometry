@@ -17,11 +17,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -136,7 +135,7 @@ private theorem integral_chart_cutoff_tensor_of_memLp
   let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
   have hψO : ContDiffOn ℝ (⊤ : ℕ∞) ψ O := by
-    apply (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn α z.smooth).comp
+    apply (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn α z.smooth).comp
       (toEuclidean (E := EuN)).symm.contDiff.contDiffOn
     rintro x ⟨y, hy, rfl⟩
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using interior_subset hy
@@ -179,13 +178,13 @@ theorem exists_timeH1_cutoff_mass_of_weighted_weak_equation
     (hweak : ∀ φ : ℝ × EuStd → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω →
-      (∫ p, r p * (MetricExtension.densityOnEuclid q α p.2 * U p) *
+      (∫ p, r p * (Elliptic.densityOnEuclid q α p.2 * U p) *
         fderiv ℝ φ p (1, 0) ∂μ.prod (volume.restrict Ω)) =
         (∑ j, ∫ p, P j p * fderiv ℝ φ p (0, EuclideanSpace.single j 1)
           ∂μ.prod (volume.restrict Ω)) -
           ∫ p, F p * φ p ∂μ.prod (volume.restrict Ω)) :
     let ν := μ.prod (volume.restrict Ω)
-    let σ := fun p : ℝ × EuStd => MetricExtension.densityOnEuclid q α p.2
+    let σ := fun p : ℝ × EuStd => Elliptic.densityOnEuclid q α p.2
     let C := fun p => (r p)⁻¹ * F p -
       ((r p)⁻¹ * fderiv ℝ r p (1, 0)) * (σ p * U p)
     let Q := fun j p => (η p.2 / r p) * P j p
@@ -223,8 +222,8 @@ theorem exists_timeH1_cutoff_mass_of_weighted_weak_equation
       (Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at h
     exact h
-  have hσsp : MemLp (MetricExtension.densityOnEuclid q α) ∞ (volume.restrict Ω) :=
-    ((MetricExtension.densityOnEuclid_contDiffOn q α).continuousOn.mono
+  have hσsp : MemLp (Elliptic.densityOnEuclid q α) ∞ (volume.restrict Ω) :=
+    ((Elliptic.densityOnEuclid_contDiffOn q α).continuousOn.mono
       (hΩs.trans (image_mono interior_subset))).memLp_top_of_subset_isCompact
         hΩc hΩ.measurableSet subset_closure
   have hσ : MemLp σ ∞ ν := hσsp.comp_snd μ
@@ -352,11 +351,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -391,13 +389,13 @@ theorem exists_timeH1_cutoff_mass_of_joint_weak_partials
     (hweak : ∀ φ : ℝ × EuStd → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω →
-      (∫ p, r p * (MetricExtension.densityOnEuclid q α p.2 * U p) *
+      (∫ p, r p * (Elliptic.densityOnEuclid q α p.2 * U p) *
         fderiv ℝ φ p (1, 0) ∂μ.prod (volume.restrict Ω)) =
         (∑ j, ∫ p, P j p * fderiv ℝ φ p (0, EuclideanSpace.single j 1)
           ∂μ.prod (volume.restrict Ω)) -
           ∫ p, F p * φ p ∂μ.prod (volume.restrict Ω)) :
     let ν := μ.prod (volume.restrict Ω)
-    let σ := fun p : ℝ × EuStd => MetricExtension.densityOnEuclid q α p.2
+    let σ := fun p : ℝ × EuStd => Elliptic.densityOnEuclid q α p.2
     let C := fun p => (r p)⁻¹ * F p -
       ((r p)⁻¹ * fderiv ℝ r p (1, 0)) * (σ p * U p)
     let Q := fun j p => (η p.2 / r p) * P j p

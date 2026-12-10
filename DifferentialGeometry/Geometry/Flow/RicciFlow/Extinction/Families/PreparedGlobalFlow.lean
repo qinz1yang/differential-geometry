@@ -10,18 +10,17 @@ noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 variable {E H Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   [T2Space Q] [CompactSpace Q]
   {P : Type*} [TopologicalSpace P] [CompactSpace P]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_continuous_prepared_ramp_family_on_Icc
     (B : RicciBackground (I := I) (M := Q) D a b)
@@ -29,9 +28,9 @@ theorem exists_continuous_prepared_ramp_family_on_Icc
     {N : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) N)
     (prepared : RegularFamily (I := I) (Q := Q) P)
     (hsmooth : HasContinuousSmoothLoopJets e prepared) :
-    ∃ solutions : P → ProductCurve Q,
-      @Continuous P (ProductCurve Q) inferInstance
-        (smoothProductCylinderTopology e (Icc a b)) solutions ∧
+    ∃ solutions : P → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
+      @Continuous P (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) inferInstance
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductCylinderTopology e (Icc a b)) solutions ∧
       ∀ p, (solutions p).IsSolutionOn B.family.metric lambda (Icc a b) ∧
         (solutions p).IsRampOn B.family.metric lambda (Icc a b) ∧
         (solutions p).degree = 1 ∧
@@ -41,7 +40,7 @@ theorem exists_continuous_prepared_ramp_family_on_Icc
   choose solutions hsol hramp hagree using fun p =>
     (seed p).exists_ramp_solution_on_Icc B lambda hlambda had hdb
       (hseedsol p).1 (hseedsol p).2.1
-  have htrace (p : P) (z : Surgery.Topology.Circle) :
+  have htrace (p : P) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
       (solutions p).map z a = (seed p).map z a := hagree p z a ⟨le_rfl, had.le⟩
   refine ⟨solutions, continuous_product_solution_family_of_initial_agreement B lambda hlambda
     had e seed hseed (fun p => (hseedsol p).1) solutions hsol htrace, ?_⟩

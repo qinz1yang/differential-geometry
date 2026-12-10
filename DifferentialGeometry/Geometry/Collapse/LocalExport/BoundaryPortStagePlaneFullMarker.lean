@@ -13,7 +13,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,8 +20,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
   LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
@@ -52,7 +51,7 @@ theorem FirstStagePlaneFamily.pre_plateau
     (i : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hηp : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i.1
         ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 7)
-    {x y : BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)}
+    {x y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)}
     (hpx : projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (stageTags P.toLocalChartFamilyWithEdgeFamilyOn
         P.zero 0) p =
       x)
@@ -144,7 +143,7 @@ theorem FirstStagePlaneFamily.full_marker
     (i : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset) {p : X}
     (hpi : p ∈ ball i.1 (200 * ρ i.1)) (hηp : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i.1
         ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 7)
-    {x y : BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)}
+    {x y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)}
     (hpx : projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (stageTags P.toLocalChartFamilyWithEdgeFamilyOn
         P.zero 0) p =
       x)
@@ -155,8 +154,8 @@ theorem FirstStagePlaneFamily.full_marker
       A.plane y ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
         (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero (.inl i)) :
-            BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   have hri := hρ i.1
   have hmemt : ∀ t : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero,
       t ∈ stageTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0 := fun t => Finset.mem_univ t
@@ -186,7 +185,7 @@ theorem FirstStagePlaneFamily.full_marker
     exact ((contDiff_piLp' (p := 2) (contDiff_modelComponent _ _ _ _ _ _ _ _ _ _ _)).differentiable (by simp)) _
   change blockMarkerCLM _ (fderiv ℝ (A.prune a ∘ A.model a) (A.coord a q) h) = 0
   rw [fderiv_comp _ (A.prune a).differentiableAt hdiff, (A.prune a).fderiv,
-    ContinuousLinearMap.comp_apply, A.prune_eq a, blockMarkerCLM_apply, blockRestrict_apply]
+    ContinuousLinearMap.comp_apply, A.prune_eq a, blockMarkerCLM_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs with hkeep
   swap
   · rfl
@@ -204,13 +203,13 @@ theorem FirstStagePlaneFamily.full_marker
     change A.prune a (A.model a (A.coord a q)) (.inl i) = _
     have hkeep' : (.inl i : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) ∈
         firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ a.1) := hkeep
-    rw [A.prune_eq a, blockRestrict_apply, ite_eq_left hkeep', A.model_eq a]
+    rw [A.prune_eq a, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ite_eq_left hkeep', A.model_eq a]
     change modelComponent P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1
       (listedBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1) (listedEdgeTags
           P.toLocalChartFamilyWithEdgeFamilyOn a.1)
       (A.Ac a) (A.cc a) (A.scalarBlockLinearMap a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inl i) (A.coord a q) = _
     simp only [modelComponent, hia, hlist, ite_true, ite_false]
-  have hcl := norm_sub_block_of_fullBlock_eq (.inl i) hTG hyt
+  have hcl := DifferentialGeometry.Geometry.Metric.norm_sub_block_of_fullBlock_eq (.inl i) hTG hyt
   rw [hmt] at hcl
   exact scaledCutoffBlock_arg_norm_lt (by positivity) hnum.1 hv.le hcl
     (by simpa using hnum.2)

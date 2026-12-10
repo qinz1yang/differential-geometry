@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Initial
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -18,8 +17,7 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle Filter Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian
+open _root_.Bundle Filter Set DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle BigOperators
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -42,7 +40,7 @@ private theorem sqrt_le_exp_mul_sqrt {a b c : Real}
         rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (Real.exp_nonneg c)]
 
 def ConnectionVariationKoszulOn
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (Z : Real → (y : M) → TangentSpace I y → TangentSpace I y → TangentSpace I y)
     (NR : Real → (y : M) →
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 y) :
@@ -53,7 +51,7 @@ def ConnectionVariationKoszulOn
         + (NR s y) (vec3 (I := I) v u w)
 
 def ConnectionDifferenceTimeIntegralOn
-    (S : SolutionFamily (I := I) (M := M)) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (Z : Real → (y : M) → TangentSpace I y → TangentSpace I y → TangentSpace I y) :
     Prop :=
   ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M, ∀ u w v : TangentSpace I x,
@@ -67,18 +65,18 @@ def ConnectionDifferenceTimeIntegralOn
         ∫ s in (0 : Real)..t, (S.metric 0).inner x (Z s x u w) v
 
 def NablaRicciNormBoundOn
-    (S : SolutionFamily (I := I) (M := M)) (T cn : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T cn : Real)
     (NR : Real → (y : M) →
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 y) :
     Prop :=
   ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
-    Real.sqrt (normSq0S (I := I) (S.metric s) y 3 (NR s y)) ≤
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric s) y 3 (NR s y)) ≤
       cn * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s y)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialConnectionDifferenceBound_of_connectionVariation
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {T K cn : Real} {B : Set M}
     (hslab : Set.Icc 0 T ⊆ D.carrier)
@@ -111,16 +109,16 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
     rw [hCc]
     exact mul_nonneg (mul_nonneg (by norm_num) hcn) (Real.exp_pos _).le
   have hcurv0 : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B,
-      normSq0S (I := I) (S.metric s) y 4 (S.rm04 s y) ≤ K := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric s) y 4 (S.rm04 s y) ≤ K := by
     intro s hs y hy
-    simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
+    simpa only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero,
       Nat.add_zero] using hcurv s hs y hy
   have hricQuad : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B, ∀ v : TangentSpace I y,
       |ricciTensor (I := I) (S.metric s) y v v| ≤
         Lam * (S.metric s).inner y v v := by
     intro s hs y hy v
     rw [hLam, hdR]
-    exact ricci_quadratic_form_bound_of_solution_curvature_bound
+    exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
       (I := I) S y v (hcurv0 s hs y hy)
   have hpde := metricPDE_Icc (I := I) S hS hslab
     (fun _ h => hreg ⟨h.1, h.2.le⟩)

@@ -7,26 +7,23 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 
 public section
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Connection.Laplacian
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
-  tensorInnerPointwise_add_right tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right
-  fiberNormSqComponent tensorInnerPointwise_eq_sum_componentS_mul tensor00Scalar
-  exists_tangent_orthonormalBasisS_with_norm_sum slot0Curry fiberNormSqComponent_slot0Curry
-  tensor0SToTensorRS slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec)
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent tensorInnerPointwise_eq_sum_componentS_mul)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (tensor00Scalar exists_tangent_orthonormalBasisS_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (slot0Curry fiberNormSqComponent_slot0Curry tensor0SToTensorRS slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -68,7 +65,7 @@ theorem rawTensorConnLapSmooth_toSection_eq_parseval_secondCovDeriv_sum
       (fun c u v => by rw [ContinuousLinearMap.map_smul])
   have hframe := rawTensorConnLap_eq_frame_trace (I := I) g 0 k
     (fun z : M => T.toSection z) hT x e horth
-  have hpars := parseval_family_sum_bilin_eq (I := I) (M := M) g x
+  have hpars := DifferentialGeometry.Geometry.Metric.OrthonormalFrame.parseval_family_sum_bilin_eq (I := I) (M := M) g x
     (fun a : Fin N => V a x) (hPar x) e horth B
   have hBval : ∀ u v : TangentSpace I x, B u v = Ψ u v := fun u v => rfl
   have hψa : ∀ a : Fin N, Ψ (V a x) (V a x) =
@@ -139,11 +136,11 @@ theorem tensorInnerPointwise_succ_eq_parseval_sum_slot0
           (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x
             ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from A)
-                (unitZeroSec (I := I) (M := M) x))) (V a x))))
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))) (V a x))))
           (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x
             ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from B)
-                (unitZeroSec (I := I) (M := M) x))) (V a x)))) := by
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))) (V a x)))) := by
   classical
   obtain ⟨n, e, bse, hn, hbse, horth, _hsq, _hexp, _hriemannianFiberNormSq⟩ :=
     exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
@@ -189,10 +186,10 @@ theorem tensorInnerPointwise_succ_eq_parseval_sum_slot0
     · intro h; exact absurd (Finset.mem_univ K₀) h
   set A₀ : Tensor0SSpace (s + 1) I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from A)
-      (unitZeroSec (I := I) (M := M) x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
   set B₀ : Tensor0SSpace (s + 1) I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from B)
-      (unitZeroSec (I := I) (M := M) x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
   set Bmap : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
     LinearMap.mk₂ ℝ (fun u v =>
       tensorInnerPointwise (I := I) (M := M) g 0 s x
@@ -214,7 +211,7 @@ theorem tensorInnerPointwise_succ_eq_parseval_sum_slot0
         rw [map_smul ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) B₀) c v,
           tensor0SAsRS_smul, TensorRSSpace.toModel_smul, tensorInnerPointwise_smul_right,
           smul_eq_mul])
-  have hpars := parseval_family_sum_bilin_eq (I := I) (M := M) g x
+  have hpars := DifferentialGeometry.Geometry.Metric.OrthonormalFrame.parseval_family_sum_bilin_eq (I := I) (M := M) g x
     (fun a : Fin N => V a x) (hPar x) e horth Bmap
   exact hsplit0.trans
     ((Finset.sum_congr rfl (fun i _ => by
@@ -226,8 +223,8 @@ theorem tensorInnerPointwise_succ_eq_parseval_sum_slot0
         (hpars.symm.trans (Finset.sum_congr rfl (fun a _ =>
           Eq.refl (Bmap (V a x) (V a x)))))))
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Connection.Laplacian
 
 end

@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -151,4 +151,4 @@ theorem affineFree_eight_subgroup_dihedral (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     K.subtype Subtype.val_injective r k hr hnZ q hq hfix hnfix
   exact ⟨q, r, k, hq, hr, hk2, hkr, hgen, hfix, hflip⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

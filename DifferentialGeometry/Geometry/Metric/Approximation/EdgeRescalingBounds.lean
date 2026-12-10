@@ -8,7 +8,7 @@ public import Mathlib.Tactic.NormNum
 public section
 
 set_option autoImplicit false
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem edge_recenter_rescale_budgets {Δ Λ q b s b' s' R D : ℝ}
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hq : 0 < q)
@@ -81,4 +81,4 @@ theorem edge_recenter_rescale_budgets {Δ Λ q b s b' s' R D : ℝ}
   have hfinal : 2 * q⁻¹ * D + 3 * q⁻¹ * s ≤ s' / 2 := by nlinarith
   exact ⟨hclow, hchigh, hbudget, hdomb, hendbudget, hdoms, hfinal⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

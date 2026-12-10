@@ -53,11 +53,10 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Neck
 
 noncomputable section
 
@@ -74,10 +73,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
-def ancientTimeInterval : DifferentialGeometry.Geometry.Curvature.RealTimeInterval :=
-  DifferentialGeometry.Geometry.Curvature.RealTimeInterval.infiniteClosed 0 0 le_rfl
+def ancientTimeInterval : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval :=
+  DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl
 
 @[simp] theorem ancientTimeInterval_carrier :
     ancientTimeInterval.carrier = Set.Iic 0 := rfl
@@ -122,7 +121,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 end GoodPointDerivatives
 
@@ -130,7 +129,7 @@ section CurvatureBounds
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+  {I : ModelWithCorners ℝ E H} {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 end CurvatureBounds
 
@@ -140,10 +139,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 end Compactness
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Neck

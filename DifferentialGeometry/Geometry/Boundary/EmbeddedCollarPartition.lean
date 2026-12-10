@@ -12,7 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Topology.Manifold
 
 private def pad {n : ℕ} {α : Type*} (first last : α) (f : Fin n → α) : Fin (n + 2) → α :=

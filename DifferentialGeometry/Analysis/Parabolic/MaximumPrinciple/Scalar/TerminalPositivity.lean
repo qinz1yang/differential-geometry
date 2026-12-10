@@ -53,15 +53,15 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem heatDrift_cubic_cutoff_lower_bound
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (t : ℝ) (X : (x : M) → TangentSpace I x) {f : M → ℝ} {x : M}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D ℓ ρ : ℝ}
     (hℓ : 0 < ℓ) (hρ : 0 < ρ) (hx : 0 ≤ f x)
-    (hL : -D ≤ heatOperatorWithDrift (I := I) G t X f x)
+    (hL : -D ≤ Family.heatOperatorWithDrift (I := I) G t X f x)
     (he : 4 * ℓ * (ρ ^ 2 - f x) ≤
-      (G.metric t).inner x (gradientAt G t f x) (gradientAt G t f x)) :
+      (G.metric t).inner x (Family.gradientAt G t f x) (Family.gradientAt G t f x)) :
     -(localCubicBarrierRate D ℓ ρ) * f x ^ 3 ≤
-      heatOperatorWithDrift (I := I) G t X (fun y => f y ^ 3) x := by
+      Family.heatOperatorWithDrift (I := I) G t X (fun y => f y ^ 3) x := by
   have hderiv : deriv (fun s : ℝ => s ^ 3) = fun s => 3 * s ^ 2 := by
     funext s
     simp
@@ -69,7 +69,7 @@ theorem heatDrift_cubic_cutoff_lower_bound
     intro s
     simp
     ring
-  have hchain := heatDrift_comp (I := I) G t X
+  have hchain := Family.heatDrift_comp (I := I) G t X
     (φ := fun s : ℝ => s ^ 3) (f := f) (x := x)
     (differentiable_id.pow 3)
     (by rw [hderiv]; fun_prop)
@@ -92,7 +92,7 @@ private theorem gradient_sub_mdiffAt
     (gradientFun_sub g hfy hhy)
 
 private theorem parabolic_sub_local
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     {u v : ℝ → M → ℝ} {t : ℝ} {x : M}
     (hut : DifferentiableWithinAt ℝ (fun s => u s x) (Icc 0 T) t)
@@ -112,8 +112,8 @@ private theorem parabolic_sub_local
   have hcov := (G.connection t).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     (gradient_sub_mdiffAt (G.metric t) hus hvs hug hvg)
     (mdifferentiableAt_sub_section hug hvg) Filter.univ_mem heq
-  have hlap : laplacianAt G t (fun y => u t y - v t y) x =
-      laplacianAt G t (u t) x - laplacianAt G t (v t) x := by
+  have hlap : Family.laplacianAt G t (fun y => u t y - v t y) x =
+      Family.laplacianAt G t (u t) x - Family.laplacianAt G t (v t) x := by
     change divergence (G.connection t)
       (fun y => gradientFun (G.metric t) (fun z => u t z - v t z) y) x = _
     calc
@@ -123,22 +123,22 @@ private theorem parabolic_sub_local
             unfold divergence
             rw [hcov]
       _ = _ := divergence_sub (G.connection t) hug hvg
-  unfold parabolicOperatorWithDrift heatOperatorWithDrift
+  unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift
   rw [derivWithin_fun_sub hut hvt, hlap]
-  unfold driftTerm gradientAt
+  unfold Family.driftTerm Family.gradientAt
   rw [gradientFun_sub (G.metric t) hus.self_of_nhds hvs.self_of_nhds]
   simp only [map_sub]
   ring
 
 private theorem exponential_cubic_parabolic
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     {T t : ℝ} (hT : 0 < T) (ht : t ∈ Icc 0 T)
     (X : ℝ → (x : M) → TangentSpace I x) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (ε C : ℝ) (x : M) :
     parabolicOperatorWithDrift G T X
         (fun s y => ε * Real.exp (-C * s) * f y ^ 3) t x =
       ε * Real.exp (-C * t) *
-        (-C * f x ^ 3 - heatOperatorWithDrift G t (X t) (fun y => f y ^ 3) x) := by
+        (-C * f x ^ 3 - Family.heatOperatorWithDrift G t (X t) (fun y => f y ^ 3) x) := by
   have hd : HasDerivAt (fun s : ℝ => ε * Real.exp (-C * s) * f x ^ 3)
       (ε * (Real.exp (-C * t) * -C) * f x ^ 3) t := by
     simpa only [id_eq, mul_one] using
@@ -146,7 +146,7 @@ private theorem exponential_cubic_parabolic
   have hspace : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => f y ^ 3) := hf.pow 3
   unfold parabolicOperatorWithDrift
   rw [hd.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t ht)]
-  have hh := heatOperatorWithDrift_const_smul (I := I) G t (X t)
+  have hh := Family.heatOperatorWithDrift_const_smul (I := I) G t (X t)
     (ε * Real.exp (-C * t)) (f := fun y : M => f y ^ 3) (x := x)
     (fun y => hspace.mdifferentiable (by simp) y)
     (gradientFun_mdiffAt (G.metric t) hspace x)
@@ -157,14 +157,14 @@ private theorem exponential_cubic_parabolic
   ring
 
 theorem exponential_cubic_cutoff_subsolution
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     {T t : ℝ} (hT : 0 < T) (ht : t ∈ Icc 0 T)
     (X : ℝ → (x : M) → TangentSpace I x) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε D ℓ ρ : ℝ} (c : ℝ)
     (hε : 0 ≤ ε) (hℓ : 0 < ℓ) (hρ : 0 < ρ) {x : M} (hx : 0 ≤ f x)
-    (hL : -D ≤ heatOperatorWithDrift G t (X t) f x)
+    (hL : -D ≤ Family.heatOperatorWithDrift G t (X t) f x)
     (he : 4 * ℓ * (ρ ^ 2 - f x) ≤
-      (G.metric t).inner x (gradientAt G t f x) (gradientAt G t f x)) :
+      (G.metric t).inner x (Family.gradientAt G t f x) (Family.gradientAt G t f x)) :
     parabolicOperatorWithDrift G T X
         (fun s y => ε * Real.exp (-(localCubicBarrierRate D ℓ ρ + c) * s) * f y ^ 3) t x ≤
       -c * (ε * Real.exp (-(localCubicBarrierRate D ℓ ρ + c) * t) * f x ^ 3) := by
@@ -177,7 +177,7 @@ theorem exponential_cubic_cutoff_subsolution
     _ = _ := by ring
 
 private def upperSupport_sub_subsolution
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)
     {u v : ℝ → M → ℝ} {t : ℝ} {x : M}
     (U : ParabolicUpperSupportAt G T X u t x)
@@ -203,7 +203,7 @@ private def upperSupport_sub_subsolution
 
 theorem local_cubic_barrier_lower_bound_before_terminal
     [I.Boundaryless]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (X : ℝ → (x : M) → TangentSpace I x) {T ε D ℓ ρ : ℝ}
     (hε : 0 < ε) (hℓ : 0 < ℓ) (hρ : 0 < ρ)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -215,10 +215,10 @@ theorem local_cubic_barrier_lower_bound_before_terminal
     (hsupport : ∀ S ∈ Ioo 0 T, ∀ t ∈ Ioc 0 S, ∀ x,
       Nonempty (ParabolicUpperSupportAt G S X u t x))
     (hL : ∀ t ∈ Ioo 0 T, ∀ x, 0 < f x →
-      -D ≤ heatOperatorWithDrift G t (X t) f x)
+      -D ≤ Family.heatOperatorWithDrift G t (X t) f x)
     (he : ∀ t ∈ Ioo 0 T, ∀ x, 0 < f x →
       4 * ℓ * (ρ ^ 2 - f x) ≤
-        (G.metric t).inner x (gradientAt G t f x) (gradientAt G t f x)) :
+        (G.metric t).inner x (Family.gradientAt G t f x) (Family.gradientAt G t f x)) :
     ∀ t ∈ Ico 0 T, ∀ x,
       ε * Real.exp (-localCubicBarrierRate D ℓ ρ * t) * f x ^ 3 ≤ u t x := by
   classical
@@ -285,7 +285,7 @@ theorem local_cubic_barrier_lower_bound_before_terminal
 
 theorem local_cubic_barrier_positive_at_terminal
     [I.Boundaryless]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (X : ℝ → (x : M) → TangentSpace I x) {T ε D ℓ ρ : ℝ}
     (hT : 0 < T) (hε : 0 < ε) (hℓ : 0 < ℓ) (hρ : 0 < ρ)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -297,10 +297,10 @@ theorem local_cubic_barrier_positive_at_terminal
     (hsupport : ∀ S ∈ Ioo 0 T, ∀ t ∈ Ioc 0 S, ∀ x,
       Nonempty (ParabolicUpperSupportAt G S X u t x))
     (hL : ∀ t ∈ Ioo 0 T, ∀ x, 0 < f x →
-      -D ≤ heatOperatorWithDrift G t (X t) f x)
+      -D ≤ Family.heatOperatorWithDrift G t (X t) f x)
     (he : ∀ t ∈ Ioo 0 T, ∀ x, 0 < f x →
       4 * ℓ * (ρ ^ 2 - f x) ≤
-        (G.metric t).inner x (gradientAt G t f x) (gradientAt G t f x))
+        (G.metric t).inner x (Family.gradientAt G t f x) (Family.gradientAt G t f x))
     {x : M} (hx : 0 < f x)
     (hu_terminal : ContinuousWithinAt (fun s => u s x) (Iio T) T) :
     ε * Real.exp (-localCubicBarrierRate D ℓ ρ * T) * f x ^ 3 ≤ u T x ∧
@@ -340,7 +340,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem pos_at_right_of_nonneg_of_parabolicUpperSupport
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     {T : ℝ} (hT : 0 < T)
     {u : ℝ → M → ℝ}
     (hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (Icc 0 T ×ˢ (univ : Set M)))
@@ -353,10 +353,10 @@ theorem pos_at_right_of_nonneg_of_parabolicUpperSupport
       ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧ 0 < f x ∧
       (∀ y, y ∉ K → f y ≤ 0) ∧ 0 < ℓ ∧ 0 < ρ ∧
       (∀ t ∈ Ioo 0 T, ∀ y, 0 < f y →
-        -D ≤ heatOperatorWithDrift G t (fun _ => 0) f y) ∧
+        -D ≤ Family.heatOperatorWithDrift G t (fun _ => 0) f y) ∧
       (∀ t ∈ Ioo 0 T, ∀ y, 0 < f y →
         4 * ℓ * (ρ ^ 2 - f y) ≤
-          (G.metric t).inner y (gradientAt G t f y) (gradientAt G t f y))) :
+          (G.metric t).inner y (Family.gradientAt G t f y) (Family.gradientAt G t f y))) :
     0 < u T x := by
   obtain ⟨K, f, D, ℓ, ρ, hK, hxK, hu0K, hf, hfx, hfout, hℓ, hρ, hL, he⟩ := hcut
   have hu0K' : ∀ y, y ∈ K → 0 < u 0 y := by

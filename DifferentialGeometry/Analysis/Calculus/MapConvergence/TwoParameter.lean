@@ -6,8 +6,8 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 open scoped ContDiff _root_.Topology
 
@@ -262,5 +262,5 @@ theorem mapCInf_comp_prodMk_pi_pair_tail
     (contDiffOn_pi.mpr fun _ => contDiffOn_id)
     hΦc hmapk hmap hdiag hK hKU p
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

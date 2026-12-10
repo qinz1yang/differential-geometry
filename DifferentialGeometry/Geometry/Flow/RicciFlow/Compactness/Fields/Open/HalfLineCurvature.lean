@@ -15,10 +15,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Bundle Manifold
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -32,20 +31,20 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M] [IsManifold I 1 
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Real E)]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedFlowSeq (I := I)}
-variable {P : PointedRiemannianManifold (I := I)}
+variable {X : Foundations.PointedFlowSeq (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
 variable {subseq : Nat → Nat}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem FlowMetricConvergenceData.ricciCont_window
+theorem ricciCont_window
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -57,19 +56,19 @@ theorem FlowMetricConvergenceData.ricciCont_window
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -78,7 +77,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hkcont : letI : TopologicalSpace P.M := P.topology
@@ -97,7 +96,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
-    tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 (Set.Icc β ψ)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 (Set.Icc β ψ)
       (fun t x => metricRicciAt (I := I) (co.gInf t) x) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -153,7 +152,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
         rw [← extChartAt_source_eq_chartAt_source (I := I)]
         exact (hKcgood hy).1.1
       have hbddSeq : ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ → ∀ y ∈ Kc, ∀ a : Nat, a ≤ 2 →
-          metricCovDerivNorm (I := I) a
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a
             (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) R y ≤ B0 := by
         intro k t ht y hy a ha
         have hgrow : Kc ⊆ bf.grow (co.φ (k + kgrow)) :=
@@ -163,7 +162,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
             ((le_add_of_nonneg_right zero_le_one).trans (le_max_right _ _)))
       have hconv : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
           ∀ t ∈ Set.Icc β ψ,
-            metricDerivNormSupOn (I := I) Kc 2
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) Kc 2
               (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) (co.gInf t) R < ε := by
         intro ε hε
         obtain ⟨k0, hk0⟩ := co.convergence Kc hKcc 2 ε hε
@@ -171,22 +170,22 @@ theorem FlowMetricConvergenceData.ricciCont_window
         exact le_trans hk (Nat.le_add_right k kgrow)
       obtain ⟨kconv, hkconv⟩ := hconv 1 one_pos
       have hbddInf : ∀ (t : Real), t ∈ Set.Icc β ψ → ∀ y ∈ Kc, ∀ a : Nat, a ≤ 2 →
-          metricCovDerivNorm (I := I) a (co.gInf t) R y ≤ B0 := by
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (co.gInf t) R y ≤ B0 := by
         intro t ht y hy a ha
-        have hdiff : metricDerivNorm (I := I) a (co.gInf t)
+        have hdiff : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (co.gInf t)
             (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y < 1 := by
-          rw [metricDerivNorm_symm (I := I) a (co.gInf t)
+          rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_symm (I := I) a (co.gInf t)
             (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y]
-          exact (derivNorm_le_sup (I := I) hKcc ha
+          exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hKcc ha
             (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) (co.gInf t) R hy).trans_lt
               (hkconv kconv le_rfl t ht)
-        have htri := covNorm_le_add (I := I) a (co.gInf t)
+        have htri := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add (I := I) a (co.gInf t)
           (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y
         calc
-          metricCovDerivNorm (I := I) a (co.gInf t) R y
-              ≤ metricCovDerivNorm (I := I) a
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (co.gInf t) R y
+              ≤ DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a
                   (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y +
-                metricDerivNorm (I := I) a (co.gInf t)
+                DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (co.gInf t)
                   (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y := htri
           _ ≤ Cmax + 1 := add_le_add
             ((hC a ha _ t ht y (hkgrow _
@@ -211,11 +210,11 @@ theorem FlowMetricConvergenceData.ricciCont_window
         intro y hy
         exact ⟨hKcgood hy,
           hkgrow _ (le_trans (Nat.le_add_left kgrow k) (co.strictMono.id_le (k + kgrow))) hy⟩
-      exact chartRicciLim_contOn (I := I) R x₀ hKcc hKchart
+      exact DifferentialGeometry.Geometry.Metric.Convergence.Curvature.chartRicciLim_contOn (I := I) R x₀ hKcc hKchart
         (fun k t => gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) (co.gInf)
         β ψ lam B0 hlam hlowSeq hlowInf hbddSeq hbddInf hconv i j hkcontK
   choose Kc hKcc hKcn hKcgood hKch using hric
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp (N := Kc) (hN := hKcn)
+  apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet_of_chartBasisComp (N := Kc) (hN := hKcn)
   intro x₀ idx
   have hmap : ContinuousOn (fun q : {t : ℝ // t ∈ Set.Icc β ψ} × P.M => ((q.1 : ℝ), q.2))
       {q : {t : ℝ // t ∈ Set.Icc β ψ} × P.M | q.2 ∈ Kc x₀} :=
@@ -240,7 +239,7 @@ theorem FlowMetricConvergenceData.ricciCont_window
   exact ricciTensor_chartBasisVec_alpha_eq (I := I) (co.gInf (q.1 : ℝ)) x₀ (idx 0) (idx 1) hq'
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem FlowMetricConvergenceData.rm04Cont_window
+theorem rm04Cont_window
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -252,19 +251,19 @@ theorem FlowMetricConvergenceData.rm04Cont_window
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -273,7 +272,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc β ψ)
     (hkcont : letI : TopologicalSpace P.M := P.topology
@@ -292,7 +291,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
-    tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 4 (Set.Icc β ψ)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 4 (Set.Icc β ψ)
       (fun t x => metricRm04At (I := I) (co.gInf t) x) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
@@ -337,7 +336,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
       ∀ i j : Fin (Module.finrank ℝ E),
         ContinuousOn
           (fun q : ℝ × P.M =>
-            chartGramMatrix (I := I) (co.gInf q.1)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf q.1)
               x₀ q.2 i j)
           (Set.Icc β ψ ×ˢ Kc) := by
       intro x₀
@@ -356,7 +355,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
           rw [← extChartAt_source_eq_chartAt_source (I := I)]
           exact (hKcgood hy).1.1
         have hbddSeq : ∀ (k : Nat) (t : Real), t ∈ Set.Icc β ψ → ∀ y ∈ Kc, ∀ a : Nat, a ≤ 2 →
-            metricCovDerivNorm (I := I) a
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a
               (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) R y ≤ B0 := by
           intro k t ht y hy a ha
           have hgrow : Kc ⊆ bf.grow (co.φ (k + kgrow)) :=
@@ -366,7 +365,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
               ((le_add_of_nonneg_right zero_le_one).trans (le_max_right _ _)))
         have hconv : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
             ∀ t ∈ Set.Icc β ψ,
-              metricDerivNormSupOn (I := I) Kc 2
+              DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) Kc 2
                 (gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) (co.gInf t) R < ε := by
           intro ε hε
           obtain ⟨k0, hk0⟩ := co.convergence Kc hKcc 2 ε hε
@@ -374,22 +373,22 @@ theorem FlowMetricConvergenceData.rm04Cont_window
           exact le_trans hk (Nat.le_add_right k kgrow)
         obtain ⟨kconv, hkconv⟩ := hconv 1 one_pos
         have hbddInf : ∀ (t : Real), t ∈ Set.Icc β ψ → ∀ y ∈ Kc, ∀ a : Nat, a ≤ 2 →
-            metricCovDerivNorm (I := I) a (co.gInf t) R y ≤ B0 := by
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (co.gInf t) R y ≤ B0 := by
           intro t ht y hy a ha
-          have hdiff : metricDerivNorm (I := I) a (co.gInf t)
+          have hdiff : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (co.gInf t)
               (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y < 1 := by
-            rw [metricDerivNorm_symm (I := I) a (co.gInf t)
+            rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_symm (I := I) a (co.gInf t)
               (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y]
-            exact (derivNorm_le_sup (I := I) hKcc ha
+            exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hKcc ha
               (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) (co.gInf t) R hy).trans_lt
                 (hkconv kconv le_rfl t ht)
-          have htri := covNorm_le_add (I := I) a (co.gInf t)
+          have htri := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add (I := I) a (co.gInf t)
             (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y
           calc
-            metricCovDerivNorm (I := I) a (co.gInf t) R y
-                ≤ metricCovDerivNorm (I := I) a
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (co.gInf t) R y
+                ≤ DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a
                     (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y +
-                  metricDerivNorm (I := I) a (co.gInf t)
+                  DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (co.gInf t)
                     (gSeqExt (I := I) Φ R bf hsrc (co.φ (kconv + kgrow)) t) R y := htri
             _ ≤ Cmax + 1 := add_le_add
               ((hC a ha _ t ht y (hkgrow _
@@ -415,11 +414,11 @@ theorem FlowMetricConvergenceData.rm04Cont_window
           intro y hy
           exact ⟨hKcgood hy,
             hkgrow _ (le_trans (Nat.le_add_left kgrow k) (co.strictMono.id_le (k + kgrow))) hy⟩
-        exact chartRiemannLim_contOn (I := I) R x₀ hKcc hKchart
+        exact DifferentialGeometry.Geometry.Metric.Convergence.Curvature.chartRiemannLim_contOn (I := I) R x₀ hKcc hKchart
           (fun k t => gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) (co.gInf)
           β ψ lam B0 hlam hlowSeq hlowInf hbddSeq hbddInf hconv i j k' l hkcontK
       · intro i j
-        refine (chartGramLim_contOn (I := I)
+        refine (DifferentialGeometry.Geometry.Metric.Convergence.Compactness.chartGramLim_contOn (I := I)
           (fun k t => gSeqExt (I := I) Φ R bf hsrc (co.φ (k + kgrow)) t) (co.gInf) R β ψ
           (fun K hK ε hε => ?_) x₀ i j (fun k => ?_)).mono
           (Set.prod_mono Set.Subset.rfl hKcbase)
@@ -429,7 +428,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
         · exact (gSeqExt_gram_cont (I := I) Φ R bf hsrc htgt (co.φ (k + kgrow)) x₀ i j).mono
             (Set.prod_mono hwin Set.Subset.rfl)
   choose Kc hKcc hKcn hKcgood hKch hKcg using hric
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp (N := Kc) (hN := hKcn)
+  apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet_of_chartBasisComp (N := Kc) (hN := hKcn)
   intro x₀ idx
   have hmap : ContinuousOn (fun q : {t : ℝ // t ∈ Set.Icc β ψ} × P.M => ((q.1 : ℝ), q.2))
       {q : {t : ℝ // t ∈ Set.Icc β ψ} × P.M | q.2 ∈ Kc x₀} :=
@@ -443,7 +442,7 @@ theorem FlowMetricConvergenceData.rm04Cont_window
         ∑ l : Fin (Module.finrank ℝ E),
           chartRiemannTensor (I := I) (co.gInf (q.1 : ℝ)) x₀ (idx 2) (idx 0) (idx 1) l
               (extChartAt I x₀ q.2) *
-            chartGramMatrix (I := I) (co.gInf (q.1 : ℝ)) x₀ q.2 (idx 3) l)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (co.gInf (q.1 : ℝ)) x₀ q.2 (idx 3) l)
       (Set.Icc β ψ ×ˢ Kc x₀) := by
     refine continuousOn_finsetSum _ (fun l _ => ?_)
     exact (hKch x₀ (idx 2) (idx 0) (idx 1) l).mul (hKcg x₀ (idx 3) l)
@@ -453,5 +452,5 @@ theorem FlowMetricConvergenceData.rm04Cont_window
   simp only [Function.comp_apply]
   exact coord_eq (I := I) (co.gInf (q.1 : ℝ)) x₀ idx hq'
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData

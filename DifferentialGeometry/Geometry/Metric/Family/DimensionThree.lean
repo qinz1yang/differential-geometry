@@ -13,13 +13,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Family
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 section KulkarniAndTrace
@@ -35,7 +35,7 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_eq_trace_orthonormal_basis
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     {basis : Module.Basis (Fin 3) ℝ (TangentSpace I x)}
     (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis) :
     S.scalar t x =
@@ -51,12 +51,12 @@ theorem scalar_eq_trace_orthonormal_basis
     metricTracePair0SAt_eq_sum_basis (I := I) (S.metric t) basis delta3 hinv (S.ricciAt t x)
   rw [show S.scalar t x =
         metricTracePair0SAt (I := I) (S.metric t) (S.ricciAt t x) from
-      SolutionFamily.scalar_apply (I := I) S t x, h]
+      SolutionBasic.SolutionFamily.scalar_apply (I := I) S t x, h]
   simp [delta3, Fin.sum_univ_three]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rm04_eq_kulkarni_of_orthonormalBasis
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     {basis : Module.Basis (Fin 3) ℝ (TangentSpace I x)}
     (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis)
     (X Y Z W : TangentSpace I x) :
@@ -72,15 +72,15 @@ theorem rm04_eq_kulkarni_of_orthonormalBasis
     (metricRiemannFromRicci3DTraceDataAt (I := I) (S.metric t) x basis horth) X Y Z W
   simp only [neg_apply] at h
   change S.rm04 t x (vec4 (I := I) X Y Z W) = _
-  rw [SolutionFamily.rm04, metricRm04_apply]
+  rw [SolutionBasic.SolutionFamily.rm04, metricRm04_apply]
   change metricRm04At (I := I) (M := M) (S.metric t) x (vec4 (I := I) X Y Z W) = _
   rw [h]
-  simp only [SolutionFamily.ricciAt, SolutionFamily.scalar]
+  simp only [SolutionBasic.SolutionFamily.ricciAt, SolutionBasic.SolutionFamily.scalar]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rm04_eq_kulkarni_of_finrank_three
-    (S : SolutionFamily (I := I) (M := M)) (s : ℝ) (x : M)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (s : ℝ) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3)
     (X Y Z W : TangentSpace I x) :
     S.rm04 s x (vec4 (I := I) X Y Z W) =
@@ -96,7 +96,7 @@ theorem rm04_eq_kulkarni_of_finrank_three
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rm04_apply_eq_kulkarni_of_finrank_three
-    (S : SolutionFamily (I := I) (M := M)) (s : ℝ) (x : M)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (s : ℝ) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3)
     (v : Fin 4 → TangentSpace I x) :
     S.rm04 s x v =
@@ -115,7 +115,7 @@ theorem rm04_apply_eq_kulkarni_of_finrank_three
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rm04_comp_kn_ortho
-    (S : SolutionFamily (I := I) (M := M))
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : ℝ → Tensor04Section (I := I) (M := M))
     (frame : Fin 3 → (x : M) → TangentSpace I x)
     (t : ℝ) (x : M)
@@ -141,7 +141,7 @@ theorem rm04_comp_kn_ortho
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rm04_ortho_basis_eq_dim3_rm
     {x : M}
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3)
     (f : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (horth : ∀ i j : Fin 3, (S.metric t).inner x (f i) (f j) = kd i j)
@@ -157,7 +157,7 @@ theorem rm04_ortho_basis_eq_dim3_rm
     simpa [OrthonormalBasisAt, delta3, kd] using horth i j
   have hsc : metricScalarAt (I := I) (S.metric t) x = sc Rf := by
     have h := scalar_eq_trace_orthonormal_basis (I := I) S t x horth'
-    simpa [Rf, sc, SolutionFamily.scalar] using h
+    simpa [Rf, sc, SolutionBasic.SolutionFamily.scalar] using h
   have hvec : (fun p : Fin 4 => f (I0 p)) =
       vec4 (I := I) (f (I0 0)) (f (I0 1)) (f (I0 2)) (f (I0 3)) := by
     funext p
@@ -166,9 +166,9 @@ theorem rm04_ortho_basis_eq_dim3_rm
   have h := metricRm04StdAt_eq_ricci3 (I := I) (S.metric t) x hdim
     (f (I0 0)) (f (I0 1)) (f (I0 2)) (f (I0 3))
   rw [metricRm04StandardAt_apply] at h
-  rw [SolutionFamily.rm04, metricRm04_apply]
+  rw [SolutionBasic.SolutionFamily.rm04, metricRm04_apply]
   rw [h]
-  simp only [SolutionFamily.ricciAt, Rf, rm, sc, kd, horth, hsc]
+  simp only [SolutionBasic.SolutionFamily.ricciAt, Rf, rm, sc, kd, horth, hsc]
 
 end KulkarniAndTrace
 
@@ -184,7 +184,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 theorem scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
-    (S : SolutionFamily (I := I) (M := M))
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M))
     {t : ℝ} {x : M}
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis) :
@@ -218,7 +218,7 @@ theorem scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
 
 omit [SigmaCompactSpace M] in
 theorem curvatureOperatorMatrixAt_mem_hamiltonIveyConvexMatrixRegion_of_lowerBound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M))
     {t0 K : ℝ} (hK : 0 < K)
     {x : M} (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) (S.metric t0) x basis)
@@ -278,4 +278,4 @@ theorem curvatureOperatorMatrixAt_mem_hamiltonIveyConvexMatrixRegion_of_lowerBou
 
 end Pinching
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Family

@@ -12,26 +12,26 @@ noncomputable section
 
 open Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 protected abbrev Cylinder (Z : Type*) (l : ℝ) := WithLp 2 (Z × AddCircle l)
 
 theorem cylinder_kleinerLottApprox {Z : Type*} (mZ : MetricSpace Z) {l R δ : ℝ}
     (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1) (hl : 4 * R / δ ≤ l)
-    (p : DifferentialGeometry.MetricGeometry.Cylinder Z l) :
-    let mC : MetricSpace (DifferentialGeometry.MetricGeometry.Cylinder Z l) := by
+    (p : DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l) :
+    let mC : MetricSpace (DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l) := by
       letI := mZ
       exact inferInstance
-    let mR : MetricSpace (DifferentialGeometry.MetricGeometry.Cylinder Z l) :=
+    let mR : MetricSpace (DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l) :=
       mC.rescale R⁻¹ (inv_pos.mpr hR)
     letI : MetricSpace Z := mZ.rescale R⁻¹ (inv_pos.mpr hR)
-    Nonempty (@KleinerLottApprox (DifferentialGeometry.MetricGeometry.Cylinder Z l)
+    Nonempty (@KleinerLottApproximation.KleinerLottApprox (DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l)
       (WithLp 2 (ℝ × Z)) mR _ p (WithLp.toLp 2 ((0 : ℝ), p.fst)) δ) := by
   classical
-  let mC : MetricSpace (DifferentialGeometry.MetricGeometry.Cylinder Z l) := by
+  let mC : MetricSpace (DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l) := by
     letI := mZ
     exact inferInstance
-  let mR : MetricSpace (DifferentialGeometry.MetricGeometry.Cylinder Z l) :=
+  let mR : MetricSpace (DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l) :=
     mC.rescale R⁻¹ (inv_pos.mpr hR)
   let mT : MetricSpace Z := mZ.rescale R⁻¹ (inv_pos.mpr hR)
   let mTarget : MetricSpace (WithLp 2 (ℝ × Z)) := by
@@ -41,25 +41,25 @@ theorem cylinder_kleinerLottApprox {Z : Type*} (mZ : MetricSpace Z) {l R δ : �
     have h : 0 < 4 * R / δ := by positivity
     exact ⟨by linarith⟩
   have hl0 : 0 < l := hfact.out
-  let T : DifferentialGeometry.MetricGeometry.Cylinder Z l → ℝ := fun x =>
+  let T : DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l → ℝ := fun x =>
     (AddCircle.equivIoc (p := l) (hp := hfact) (a := -(l / 2)) (x.snd - p.snd) : ℝ)
-  have hTcoe (x : DifferentialGeometry.MetricGeometry.Cylinder Z l) :
+  have hTcoe (x : DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l) :
       ((T x : ℝ) : AddCircle l) = x.snd - p.snd :=
     AddCircle.coe_equivIoc (p := l) (hp := hfact) (a := -(l / 2)) (y := x.snd - p.snd)
-  have hTwindow (x : DifferentialGeometry.MetricGeometry.Cylinder Z l) :
+  have hTwindow (x : DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l) :
       T x ∈ Set.Ioc (-(l / 2)) (l / 2) := by
     have h := (AddCircle.equivIoc (p := l) (hp := hfact) (a := -(l / 2)) (x.snd - p.snd)).2
     rw [Set.mem_Ioc] at h ⊢
     refine ⟨h.1, ?_⟩
     linarith [h.2]
-  have hTabs (x : DifferentialGeometry.MetricGeometry.Cylinder Z l) : |T x| ≤ l / 2 :=
+  have hTabs (x : DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l) : |T x| ≤ l / 2 :=
     abs_le.mpr ⟨(hTwindow x).1.le, (hTwindow x).2⟩
-  have hTnorm (x : DifferentialGeometry.MetricGeometry.Cylinder Z l) :
+  have hTnorm (x : DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l) :
       ‖x.snd - p.snd‖ = |T x| := by
     have h := (AddCircle.norm_coe_eq_abs_iff (p := l) hl0.ne' (x := T x)).mpr
       (by simpa [abs_of_pos hl0] using hTabs x)
     rwa [hTcoe x] at h
-  have hsrc (a b : DifferentialGeometry.MetricGeometry.Cylinder Z l) :
+  have hsrc (a b : DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l) :
       @dist _ mC.toDist a b ^ 2 =
         @dist _ mZ.toDist a.fst b.fst ^ 2 + ‖a.snd - b.snd‖ ^ 2 := by
     have h := @WithLp.prod_dist_sq_eq_add_sq Z (AddCircle l) mZ
@@ -77,7 +77,7 @@ theorem cylinder_kleinerLottApprox {Z : Type*} (mZ : MetricSpace Z) {l R δ : �
       linarith
     rw [← div_eq_mul_inv, div_le_iff₀ hδ]
     nlinarith
-  have hsmall (x : DifferentialGeometry.MetricGeometry.Cylinder Z l)
+  have hsmall (x : DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l)
       (hx : @dist _ mR.toDist x p < δ⁻¹) : |T x| < l / 4 := by
     have h1 : @dist _ mR.toDist x p = R⁻¹ * @dist _ mC.toDist x p :=
       MetricSpace.rescale_dist mC R⁻¹ (inv_pos.mpr hR) x p
@@ -96,7 +96,7 @@ theorem cylinder_kleinerLottApprox {Z : Type*} (mZ : MetricSpace Z) {l R δ : �
       _ ≤ @dist _ mC.toDist x p := h3
       _ < R * δ⁻¹ := h2
       _ ≤ l / 4 := hwin
-  have hbase : (fun x : DifferentialGeometry.MetricGeometry.Cylinder Z l =>
+  have hbase : (fun x : DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l =>
       WithLp.toLp 2 (R⁻¹ * T x, x.fst)) p =
       WithLp.toLp 2 ((0 : ℝ), p.fst) := by
     have h0 : T p = 0 := by
@@ -179,7 +179,7 @@ theorem cylinder_kleinerLottApprox {Z : Type*} (mZ : MetricSpace Z) {l R δ : �
       rw [abs_mul, abs_of_pos hR]
       have h : R * |y.fst| < R * δ⁻¹ := mul_lt_mul_of_pos_left hyabs hR
       linarith
-    let x : DifferentialGeometry.MetricGeometry.Cylinder Z l :=
+    let x : DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l :=
       WithLp.toLp 2 (y.snd, p.snd + ((R * y.fst : ℝ) : AddCircle l))
     have hxsub : x.snd - p.snd = ((R * y.fst : ℝ) : AddCircle l) := by
       simp only [x, WithLp.toLp_snd, add_sub_cancel_left]
@@ -231,16 +231,16 @@ theorem cylinder_kleinerLottApprox {Z : Type*} (mZ : MetricSpace Z) {l R δ : �
       exact WithLp.toLp_ofLp (p := 2) y
     have hmem : (fun x => WithLp.toLp 2 (R⁻¹ * T x, x.fst)) x ∈
         (fun x => WithLp.toLp 2 (R⁻¹ * T x, x.fst)) ''
-          @Metric.ball (DifferentialGeometry.MetricGeometry.Cylinder Z l)
+          @Metric.ball (DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l)
             mR.toPseudoMetricSpace p δ⁻¹ :=
       ⟨x, (@Metric.mem_ball _ mR.toPseudoMetricSpace).mpr hxball, rfl⟩
     have hle := @Metric.infDist_le_dist_of_mem (WithLp 2 (ℝ × Z)) mTarget.toPseudoMetricSpace
       ((fun x => WithLp.toLp 2 (R⁻¹ * T x, x.fst)) ''
-        @Metric.ball (DifferentialGeometry.MetricGeometry.Cylinder Z l)
+        @Metric.ball (DifferentialGeometry.Geometry.Metric.Approximation.Cylinder Z l)
           mR.toPseudoMetricSpace p δ⁻¹)
       ((fun x => WithLp.toLp 2 (R⁻¹ * T x, x.fst)) x)
       ((fun x => WithLp.toLp 2 (R⁻¹ * T x, x.fst)) x) hmem
     rw [hfx, @dist_self _ mTarget.toPseudoMetricSpace y] at hle
     exact le_trans hle hδ.le
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

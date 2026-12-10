@@ -12,8 +12,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Analysis.Calculus.Cutoff DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,8 +21,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -48,7 +48,7 @@ theorem cgpEdgeDomain_eq_edgeBDomain : edgeSmoothDomain L = L.edgeBDomain :=
 theorem contMDiff_cgpGlobalMap_family
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
       (globalBlockMap L Z) :=
   contMDiff_globalBlockMap_of_edge_cutoff_tsupport_subset_ball L Z hΔ he fun _ hj =>
     (L.tsupport_edgeB_cutoff_subset hΛ hΔ hμ hτ hΔΛ hj).2.2
@@ -56,7 +56,7 @@ theorem contMDiff_cgpGlobalMap_family
 theorem row_family
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
         (globalBlockMap L Z) ∧
       (∀ p, (globalBlockMap L Z p (scaleBlockTag L Z)).snd = ρ p) ∧
       (∀ p, ‖(globalBlockMap L Z p (edgeMarkerBlockTag L Z)).fst‖ =
@@ -82,7 +82,7 @@ theorem row_family
 
 end Generic
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section Components
 
@@ -95,7 +95,7 @@ variable {K : ℕ} {β : ℕ → ℝ}
     ζ Λz oM)
 
 theorem intTag_eq_cgpTag :
-    BoundaryMap.IntTag M Bscale F =
+    LocalExport.IntTag M Bscale F =
       (letI := inducedMetricSpace M.metric
        letI := M.complete
        letI := F.instMetricN
@@ -110,7 +110,7 @@ theorem scaleTag_eq_cgpScaleTag :
     letI := F.instMetricN
     letI := F.instChartedN
     letI := F.instMetricC
-    BoundaryMap.scaleTag (M := M) (Bscale := Bscale) (F := F) =
+    LocalExport.scaleTag (M := M) (Bscale := Bscale) (F := F) =
       scaleBlockTag F.toLocalChartFamilyWithEdgeFamilyOn F.zero :=
   rfl
 
@@ -120,7 +120,7 @@ theorem edgeTag_eq_cgpEdgeTag :
     letI := F.instMetricN
     letI := F.instChartedN
     letI := F.instMetricC
-    BoundaryMap.edgeTag (M := M) (Bscale := Bscale) (F := F) =
+    LocalExport.edgeTag (M := M) (Bscale := Bscale) (F := F) =
       edgeMarkerBlockTag F.toLocalChartFamilyWithEdgeFamilyOn F.zero :=
   rfl
 
@@ -130,14 +130,14 @@ theorem interiorMapOn_eq_cgpGlobalMap :
     letI := F.instMetricN
     letI := F.instChartedN
     letI := F.instMetricC
-    BoundaryMap.interiorMapOn M Bscale F =
+    LocalExport.interiorMapOn M Bscale F =
       globalBlockMap F.toLocalChartFamilyWithEdgeFamilyOn F.zero := by
   let _ := inducedMetricSpace M.metric
   let _ := M.complete
   let _ := F.instMetricN
   let _ := F.instChartedN
   let _ := F.instMetricC
-  have hcoord : BoundaryMap.intCoord M Bscale F =
+  have hcoord : LocalExport.intCoord M Bscale F =
       blockCoord F.toLocalChartFamilyWithEdgeFamilyOn F.zero := by
     funext t
     rcases t with j | j | j | i | bb
@@ -150,7 +150,7 @@ theorem interiorMapOn_eq_cgpGlobalMap :
     · rfl
     · rfl
     · cases bb <;> rfl
-  have hrad : BoundaryMap.intRadius M Bscale F =
+  have hrad : LocalExport.intRadius M Bscale F =
       blockRadius F.toLocalChartFamilyWithEdgeFamilyOn F.zero := by
     funext t
     rcases t with j | j | j | i | bb
@@ -159,7 +159,7 @@ theorem interiorMapOn_eq_cgpGlobalMap :
     · rfl
     · rfl
     · cases bb <;> rfl
-  have hcut : BoundaryMap.intCutoff M Bscale F =
+  have hcut : LocalExport.intCutoff M Bscale F =
       blockCutoff F.toLocalChartFamilyWithEdgeFamilyOn F.zero := by
     funext t
     rcases t with j | j | j | i | bb
@@ -169,17 +169,17 @@ theorem interiorMapOn_eq_cgpGlobalMap :
     · rfl
     · cases bb <;> rfl
   funext x
-  change blockMap (BoundaryMap.intRadius M Bscale F) (BoundaryMap.intCutoff M Bscale F)
-      (BoundaryMap.intCoord M Bscale F) x =
-    blockMap (blockRadius F.toLocalChartFamilyWithEdgeFamilyOn F.zero)
+  change DifferentialGeometry.Geometry.Metric.blockMap (LocalExport.intRadius M Bscale F) (LocalExport.intCutoff M Bscale F)
+      (LocalExport.intCoord M Bscale F) x =
+    DifferentialGeometry.Geometry.Metric.blockMap (blockRadius F.toLocalChartFamilyWithEdgeFamilyOn F.zero)
       (blockCutoff F.toLocalChartFamilyWithEdgeFamilyOn F.zero)
       (blockCoord F.toLocalChartFamilyWithEdgeFamilyOn F.zero) x
   rw [hrad, hcut, hcoord]
 
 theorem contMDiff_interiorMapOn (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BoundaryMap.IntTag M Bscale F => ℝ²)) ∞
-      (BoundaryMap.interiorMapOn M Bscale F) := by
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : LocalExport.IntTag M Bscale F => ℝ²)) ∞
+      (LocalExport.interiorMapOn M Bscale F) := by
   let _ := inducedMetricSpace M.metric
   let _ := M.complete
   let _ := F.instMetricN
@@ -190,7 +190,7 @@ theorem contMDiff_interiorMapOn (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 
     hΔΛ he
 
 theorem interiorMapOn_scale (x : W.pieceInterior ⊤) :
-    (BoundaryMap.interiorMapOn M Bscale F x BoundaryMap.scaleTag).snd = Bscale.rho x := by
+    (LocalExport.interiorMapOn M Bscale F x LocalExport.scaleTag).snd = Bscale.rho x := by
   let _ := inducedMetricSpace M.metric
   let _ := M.complete
   let _ := F.instMetricN
@@ -251,7 +251,7 @@ theorem interiorMapOn_eq_cgpGlobalMap :
 
 theorem contMDiff_interiorMapOn (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
       S.interiorMapOn := by
   rw [S.interiorMapOn_eq_component]
   exact Collapse.contMDiff_interiorMapOn S.boundaryCompletion S.scale S.charts hΛ hΔ hμ hτ hΔΛ he

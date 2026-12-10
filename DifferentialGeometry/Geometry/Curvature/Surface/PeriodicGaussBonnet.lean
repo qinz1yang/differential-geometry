@@ -18,7 +18,7 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 section Square
 
@@ -119,8 +119,8 @@ theorem coefficientSectional_eq_zero_of_periodic_of_nonneg (hE : Module.finrank 
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} (hb : ContDiff ℝ 2 b) (hsymm : ∀ y u v, b y u v = b y v u)
     (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂])
     (hper₁ : ∀ y, b (y + v₁) = b y) (hper₂ : ∀ y, b (y + v₂) = b y)
-    (hK : ∀ y, 0 ≤ coefficientSectional b y v₁ v₂) :
-    ∀ y u v, coefficientSectional b y u v = 0 := by
+    (hK : ∀ y, 0 ≤ Coordinates.MetricJet.coefficientSectional b y v₁ v₂) :
+    ∀ y u v, Coordinates.MetricJet.coefficientSectional b y u v = 0 := by
   have hPc := contDiff_surfaceConnectionP hb hsymm hpos hli
   have hQc := contDiff_surfaceConnectionQ hb hsymm hpos hli
   set P := surfaceConnectionP b v₁ v₂ with hPdef
@@ -156,7 +156,7 @@ theorem coefficientSectional_eq_zero_of_periodic_of_nonneg (hE : Module.finrank 
     simp only [L, one_smul, zero_smul, zero_add]
     rw [add_comm]
     exact surfaceConnectionQ_add_period hper₁ v₁ v₂ (t • v₂)
-  have hid : ∀ y, coefficientSectional b y v₁ v₂ * Real.sqrt (surfaceGramDet b v₁ v₂ y) =
+  have hid : ∀ y, Coordinates.MetricJet.coefficientSectional b y v₁ v₂ * Real.sqrt (surfaceGramDet b v₁ v₂ y) =
       fderiv ℝ P y v₂ - fderiv ℝ Q y v₁ :=
     coefficientSectional_mul_sqrt_eq_fderiv_sub hE hb hsymm hpos hli
   have hnn : ∀ z, 0 ≤ A z - B z := fun z => by
@@ -178,7 +178,7 @@ theorem coefficientSectional_eq_zero_of_periodic_of_nonneg (hE : Module.finrank 
     (φ := fun z => A z - B z)
     (fun s t => by simp only [A, B, hL1, hPp₁, hQp₁])
     (fun s t => by simp only [A, B, hL2, hPp₂, hQp₂]) hsq
-  have h0 : ∀ y, coefficientSectional b y v₁ v₂ = 0 := by
+  have h0 : ∀ y, Coordinates.MetricJet.coefficientSectional b y v₁ v₂ = 0 := by
     intro y
     obtain ⟨s, t, rfl⟩ := exists_smul_add_smul_eq_of_finrank_eq_two hE hli y
     have hW := Real.sqrt_pos.mpr (surfaceGramDet_pos hsymm hpos hli (s • v₁ + t • v₂))
@@ -193,14 +193,14 @@ theorem coefficientSectional_eq_zero_of_periodic_of_nonneg (hE : Module.finrank 
         Submodule.span ℝ ({x₁, x₂} : Set E) = ⊤ := fun h => by
       rw [← Matrix.range_cons_cons_empty]
       exact h.span_eq_top_of_card_eq_finrank' (by simp [hE])
-    rw [coefficientSectional_eq_of_span_eq hb.contDiffAt (Eventually.of_forall hsymm)
+    rw [Coordinates.MetricJet.coefficientSectional_eq_of_span_eq hb.contDiffAt (Eventually.of_forall hsymm)
       ((b y).isCoercive_of_posDef (hpos y)) huv ((htop huv).trans (htop hli).symm)]
     exact h0 y
-  · rw [coefficientSectional_def, gram_eq_zero_of_not_linearIndependent huv, div_zero]
+  · rw [Coordinates.MetricJet.coefficientSectional_def, gram_eq_zero_of_not_linearIndependent huv, div_zero]
 
 end Kernel
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface
 
 namespace Bundle.ContMDiffRiemannianMetric
 
@@ -218,7 +218,7 @@ theorem sectionalCurvature_comp_eq_coefficientSectional
     {m : ℕ∞ω} (hm : (3 : ℕ∞ω) ≤ m) {f : E → M} {y : E}
     (hf : IsLocalDiffeomorphAt 𝓘(ℝ, E) I m f y) (v w : E) :
     k.sectionalCurvature (f y) (mfderiv 𝓘(ℝ, E) I f y v) (mfderiv 𝓘(ℝ, E) I f y w) =
-      DifferentialGeometry.Analysis.coefficientSectional
+      DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional
         (fun z => (by exact k.inner (f z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
           (E' := E) (F' := E) (E'' := E) (F'' := E)
           (by exact mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E)
@@ -227,7 +227,7 @@ theorem sectionalCurvature_comp_eq_coefficientSectional
     rw [h] at hm
     exact absurd hm (by decide)
   let Ψ := hf.localInverse
-  let e : PartialDiffeomorph I 𝓘(ℝ, E) M E 3 := DifferentialGeometry.PartialDiffeomorph.ofLE Ψ hm
+  let e : PartialDiffeomorph I 𝓘(ℝ, E) M E 3 := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE Ψ hm
   have hes : ∀ z, e.symm z = Ψ.symm z := fun _ => rfl
   have hp : f y ∈ e.source := hf.localInverse_mem_source
   have hey : e (f y) = y := hf.localInverse_left_inv hf.localInverse_mem_target
@@ -265,7 +265,7 @@ theorem sectionalCurvature_comp_eq_coefficientSectional
     exact h
   rw [sectionalCurvature_eq_coefficientSectional k hn e hp, hinv v, hinv w]
   rw [show e (f y) = y from hey]
-  exact DifferentialGeometry.Analysis.coefficientSectional_congr_of_eventuallyEq' hcoef v w
+  exact DifferentialGeometry.Geometry.Curvature.Surface.coefficientSectional_congr_of_eventuallyEq' hcoef v w
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I 3 M] in
 private theorem mfderiv_add_period {f : E → M} (hf : ContMDiff 𝓘(ℝ, E) I 1 f) {w : E}
@@ -293,7 +293,7 @@ theorem sectionalCurvature_eq_zero_of_periodic_cover (hE : Module.finrank ℝ E 
     (E' := E) (F' := E) (E'' := E) (F'' := E)
     (by exact mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E) (by exact mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E)
   have hF : ∀ y v w, k.sectionalCurvature (cov y) (mfderiv 𝓘(ℝ, E) I cov y v)
-      (mfderiv 𝓘(ℝ, E) I cov y w) = DifferentialGeometry.Analysis.coefficientSectional B y v w :=
+      (mfderiv 𝓘(ℝ, E) I cov y w) = DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional B y v w :=
     fun y v w => sectionalCurvature_comp_eq_coefficientSectional k hn (by decide) (hcov y) v w
   have hsmooth : ContMDiff 𝓘(ℝ, E) I ∞ cov := hcov.contMDiff
   have hB : ContDiff ℝ 2 B := contDiffOn_univ.mp
@@ -314,10 +314,10 @@ theorem sectionalCurvature_eq_zero_of_periodic_cover (hE : Module.finrank ℝ E 
       mfderiv_add_period (hsmooth.of_le (by decide)) hw y
     change G (cov (y + w)) (mfderiv 𝓘(ℝ, E) I cov (y + w)) = G (cov y) (mfderiv 𝓘(ℝ, E) I cov y)
     exact congrArg₂ G (hw y) h2
-  have hK' : ∀ y, 0 ≤ DifferentialGeometry.Analysis.coefficientSectional B y v₁ v₂ := fun y => by
+  have hK' : ∀ y, 0 ≤ DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional B y v₁ v₂ := fun y => by
     have h := hK (cov y) (mfderiv 𝓘(ℝ, E) I cov y v₁) (mfderiv 𝓘(ℝ, E) I cov y v₂)
     exact le_of_le_of_eq h (hF y v₁ v₂)
-  have h0 := DifferentialGeometry.Analysis.coefficientSectional_eq_zero_of_periodic_of_nonneg hE hB
+  have h0 := DifferentialGeometry.Geometry.Curvature.Surface.coefficientSectional_eq_zero_of_periodic_of_nonneg hE hB
     hsymm hpos hli (hper hper₁) (hper hper₂) hK'
   intro x v w
   obtain ⟨y, rfl⟩ := hsurj x

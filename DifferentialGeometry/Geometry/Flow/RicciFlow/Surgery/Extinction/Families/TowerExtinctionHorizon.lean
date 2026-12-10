@@ -25,23 +25,23 @@ universe u
 
 namespace ObservedHistory
 
-def IsExtinctAtHorizon (H : ObservedHistory.{u}) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsExtinctAtHorizon (H : EventData.ObservedHistory.{u}) : Prop :=
   IsEmpty (H.stage (Fin.last H.eventCount)).Carrier
 
-theorem isExtinctAtHorizon_iff_of_samePresentation {H K : ObservedHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation {H K : EventData.ObservedHistory.{u}}
     (R : H.SamePresentation K) : H.IsExtinctAtHorizon ↔ K.IsExtinctAtHorizon := by
   have hstage := R.stage_eq (Fin.last H.eventCount)
   rw [show Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last H.eventCount) =
       Fin.last K.eventCount from
     Fin.ext (by rw [Fin.val_cast, Fin.val_last, Fin.val_last]; exact R.count_eq)] at hstage
-  unfold IsExtinctAtHorizon
+  unfold EventData.ObservedHistory.IsExtinctAtHorizon
   rw [hstage]
 
 end ObservedHistory
 
 namespace ObservationTower
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem observe_eq_history (T : ObservationTower P g) (n : ℕ) :
     (T.observe (n : ℝ) (Nat.cast_nonneg n)).SamePresentation (T.history n) :=
@@ -50,7 +50,7 @@ theorem observe_eq_history (T : ObservationTower P g) (n : ℕ) :
         (by exact_mod_cast le_rfl)).trans (T.integer_restrict n n le_rfl))
 
 theorem towerExtinct_iff_exists_extinct_level (T : ObservationTower P g) :
-    towerExtinct T ↔ ∃ n : ℕ, 0 < n ∧
+    Extinction.Families.towerExtinct T ↔ ∃ n : ℕ, 0 < n ∧
       (T.observe (n : ℝ) (Nat.cast_nonneg n)).IsExtinctAtHorizon := by
   constructor
   · rintro ⟨b, hb, hempty⟩
@@ -64,7 +64,7 @@ theorem towerExtinct_iff_exists_extinct_level (T : ObservationTower P g) :
     exact ⟨(n : ℝ), Nat.cast_nonneg n, h⟩
 
 theorem towerExtinct_iff_exists_eventually_extinct (T : ObservationTower P g) :
-    towerExtinct T ↔ ∃ b : ℝ, 0 < b ∧ ∀ (b' : ℝ) (hb' : 0 ≤ b'),
+    Extinction.Families.towerExtinct T ↔ ∃ b : ℝ, 0 < b ∧ ∀ (b' : ℝ) (hb' : 0 ≤ b'),
       b ≤ b' → (T.observe b' hb').IsExtinctAtHorizon := by
   constructor
   · rintro ⟨b, hb, hempty⟩
@@ -85,7 +85,7 @@ theorem towerExtinct_iff_exists_eventually_extinct (T : ObservationTower P g) :
     exact ⟨b, hb.le, h b hb.le le_rfl⟩
 
 theorem towerExtinct_iff_exists_eventually_extinct_level (T : ObservationTower P g) :
-    towerExtinct T ↔ ∃ n : ℕ, 0 < n ∧
+    Extinction.Families.towerExtinct T ↔ ∃ n : ℕ, 0 < n ∧
       ∀ m : ℕ, n ≤ m → (T.history m).IsExtinctAtHorizon := by
   constructor
   · intro h
@@ -96,18 +96,18 @@ theorem towerExtinct_iff_exists_eventually_extinct_level (T : ObservationTower P
         (by exact_mod_cast (le_trans (Nat.le_succ (Nat.ceil b)) hm))
     have hobs : (T.observe (m : ℝ) (Nat.cast_nonneg m)).IsExtinctAtHorizon :=
       hbnd (m : ℝ) (Nat.cast_nonneg m) hbm
-    exact (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation (observe_eq_history T m)).mp hobs
+    exact (EventData.ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation (observe_eq_history T m)).mp hobs
   · rintro ⟨n, hn, h⟩
     exact (towerExtinct_iff_exists_extinct_level T).mpr
-      ⟨n, hn, (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation (observe_eq_history T n)).mpr
+      ⟨n, hn, (EventData.ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation (observe_eq_history T n)).mpr
         (h n le_rfl)⟩
 
 theorem towerExtinct_of_records_above_threshold (T : ObservationTower P g) {c A : ℝ}
     (h : ∀ (b : ℝ) (hb : 0 < b), extinctionThreshold c A < b →
       ∀ _terminal : ConnectedComponents ((T.observe b hb.le).stage
         (Fin.last (T.observe b hb.le).eventCount)).Carrier,
-        Nonempty (ObservedComparisonRecord (T.observe b hb.le) c A)) :
-    towerExtinct T := by
+        Nonempty (Extinction.Families.ObservedComparisonRecord (T.observe b hb.le) c A)) :
+    Extinction.Families.towerExtinct T := by
   have hpos : 0 < max 1 (extinctionThreshold c A + 1) :=
     lt_of_lt_of_le one_pos (le_max_left _ _)
   refine ⟨max 1 (extinctionThreshold c A + 1), hpos.le, ?_⟩
@@ -115,10 +115,10 @@ theorem towerExtinct_of_records_above_threshold (T : ObservationTower P g) {c A 
     lt_of_lt_of_le (lt_add_one _) (le_max_right _ _)
   exact (T.records_iff_empty_of_threshold_lt _ hpos.le hlt).mp (h _ hpos hlt)
 
-theorem isExtinctAtHorizon_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
+theorem isExtinctAtHorizon_empty (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
     (g : P.Metric) (n : ℕ) :
     ((RetainedCoreObservationTower.empty P g).toObservationTower.history n).IsExtinctAtHorizon := by
-  unfold ObservedHistory.IsExtinctAtHorizon
+  unfold EventData.ObservedHistory.IsExtinctAtHorizon
   change IsEmpty P.Carrier
   exact hP
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
 public section
 
-namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 open Filter
 open scoped Topology
@@ -19,7 +19,7 @@ variable {Y : Type v} [MetricSpace Y] {p : ∀ n, X n} {q : Y}
 
 theorem eventually_kleinerLott_approx (h : PointedGHConverges p q) {δ : ℝ}
     (hδ : 0 < δ) (hδone : δ < 1) :
-    ∀ᶠ n in atTop, Nonempty (KleinerLottApprox (p n) q δ) := by
+    ∀ᶠ n in atTop, Nonempty (KleinerLottApproximation.KleinerLottApprox (p n) q δ) := by
   have hε : 0 < δ / 4 := by linarith
   have hR : δ / 4 < δ⁻¹ + δ := by linarith [inv_pos.mpr hδ]
   filter_upwards [h.eventually_approx hε hR] with n hn
@@ -28,7 +28,7 @@ theorem eventually_kleinerLott_approx (h : PointedGHConverges p q) {δ : ℝ}
 
 theorem of_kleinerLott_sequence [CompleteSpace Y] {δ : ℕ → ℝ}
     (hδ : Tendsto δ atTop (𝓝 0))
-    (happrox : ∀ᶠ n in atTop, Nonempty (KleinerLottApprox (p n) q (δ n))) :
+    (happrox : ∀ᶠ n in atTop, Nonempty (KleinerLottApproximation.KleinerLottApprox (p n) q (δ n))) :
     PointedGHConverges p q := by
   refine ⟨inferInstance, fun R ε hε hεR => ?_⟩
   have hRpos : 0 < R := hε.trans hεR
@@ -46,7 +46,7 @@ theorem of_kleinerLott_sequence [CompleteSpace Y] {δ : ℕ → ℝ}
 theorem exists_kleinerLott_sequence (h : PointedGHConverges p q) :
     ∃ δ : ℕ → ℝ, (∀ n, 0 < δ n ∧ δ n < 1) ∧
       Tendsto δ atTop (𝓝 0) ∧
-      ∀ᶠ n in atTop, Nonempty (KleinerLottApprox (p n) q (δ n)) := by
+      ∀ᶠ n in atTop, Nonempty (KleinerLottApproximation.KleinerLottApprox (p n) q (δ n)) := by
   let ε : ℕ → ℝ := fun k => (1 / ((k : ℝ) + 1)) / 2
   have hε (k : ℕ) : 0 < ε k ∧ ε k < 1 := by
     have hn : 0 ≤ (k : ℝ) := Nat.cast_nonneg k
@@ -65,8 +65,8 @@ theorem iff_exists_kleinerLott_sequence [CompleteSpace Y] :
     PointedGHConverges p q ↔
       ∃ δ : ℕ → ℝ, (∀ n, 0 < δ n ∧ δ n < 1) ∧
         Tendsto δ atTop (𝓝 0) ∧
-        ∀ᶠ n in atTop, Nonempty (KleinerLottApprox (p n) q (δ n)) :=
+        ∀ᶠ n in atTop, Nonempty (KleinerLottApproximation.KleinerLottApprox (p n) q (δ n)) :=
   ⟨exists_kleinerLott_sequence, fun ⟨_, _, hzero, happrox⟩ =>
     of_kleinerLott_sequence hzero happrox⟩
 
-end DifferentialGeometry.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

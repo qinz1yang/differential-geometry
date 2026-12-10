@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle
 open scoped Manifold ContDiff
@@ -52,4 +52,4 @@ theorem exists_basis_of_metric_orthonormal
   intro i
   rw [coe_basisOfLinearIndependentOfCardEqFinrank']
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

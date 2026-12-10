@@ -10,7 +10,7 @@ noncomputable section
 
 open Set Metric DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
@@ -279,4 +279,4 @@ theorem stage_markers_three {A X : Type*}
     fun q a ha => by simpa using h.1 3 le_rfl q a ha, fun a p hζ z hz => ?_⟩
   exact h.2 a p hζ z (by simpa using hz)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

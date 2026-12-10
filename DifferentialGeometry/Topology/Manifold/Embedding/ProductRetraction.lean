@@ -27,7 +27,7 @@ theorem exists_smooth_neighborhood_retraction_prod_of_compact :
   obtain ⟨n, e₀, he₀, hemb, hi⟩ :=
     exists_embedding_euclidean_of_compact (I := I) (M := M)
   obtain ⟨r₀, U₀, hU₀, heU₀, hr₀, hleft⟩ :=
-    Geometry.exists_smooth_neighborhood_retraction_of_isCompact
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_smooth_neighborhood_retraction_of_isCompact
       he₀ hemb.isEmbedding hi (isCompact_univ : IsCompact (univ : Set M))
   have heU : range e₀ ⊆ U₀ := by simpa only [image_univ] using heU₀
   let V := EuclideanSpace ℝ (Fin n) × F

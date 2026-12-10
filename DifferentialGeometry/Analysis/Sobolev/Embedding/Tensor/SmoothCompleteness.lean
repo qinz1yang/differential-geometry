@@ -72,31 +72,26 @@ import all Mathlib.Topology.Order.Real
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise
     tensorInnerPointwise_nonneg)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter Topology DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter Topology DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace Sobolev.Embedding.Tensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
-open DifferentialGeometry.Analysis.Sobolev.EuclideanMorrey
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -119,29 +114,29 @@ local instance SmoothCompleteness.tensorRSRiemannianNormedAddCommGroup
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
 theorem exists_zeroContentR_le_fiberNorm_on_pouKernel
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (S : SmoothCcTensor g r s) {y : EuclN},
-        y ∈ chartPouKernel (I := I) (M := M) α →
+        y ∈ Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α →
         tensorComponentAbsSum (I := I) (M := M) g r s S α y ≤
           C * ‖S.toSection
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   set Tα : Set M := tsupport
     (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hTα_def
   have hTα_source : Tα ⊆ (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
   obtain ⟨Craw, hCraw_nn, hCraw⟩ :=
-    tensorChartComponentRaw_sq_le_const_mul_tensorInner (I := I) (M := M) g r s α
+    Spectral.Tensor.Estimates.ChartComponent.tensorChartComponentRaw_sq_le_const_mul_tensorInner (I := I) (M := M) g r s α
   set Npair : ℝ := (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
     (Fin s → Fin (Module.finrank ℝ E))) : ℝ) with hNpair_def
   have hNpair_nn : 0 ≤ Npair := by positivity
@@ -160,7 +155,7 @@ theorem exists_zeroContentR_le_fiberNorm_on_pouKernel
       Real.sqrt (tensorInnerPointwise (I := I) (M := M) g r s b
         (S.toFun b) (S.toFun b)) := by
     rw [show S.toFun b = TensorRSSpace.toModel (𝕜 := ℝ) (I := I) (S.toSection b) from rfl]
-    exact DifferentialGeometry.TensorMetric.norm_eq_sqrt_tensorInnerPointwise
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.norm_eq_sqrt_tensorInnerPointwise
       (I := I) (M := M) g r s b (S.toSection b)
   have hInner_nn : 0 ≤ tensorInnerPointwise (I := I) (M := M) g r s b
       (S.toFun b) (S.toFun b) :=
@@ -169,7 +164,7 @@ theorem exists_zeroContentR_le_fiberNorm_on_pouKernel
   have h_raw_eq : ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
       (Jdx : Fin s → Fin (Module.finrank ℝ E)),
       tensorComponentEuclideanChart (I := I) (M := M) g r s S α Idx Jdx y =
-        tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b := by
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b := by
     intro Idx Jdx
     rw [tensorComponentEuclideanChart, Function.comp_apply, Function.comp_apply, ← hb_def]
   have h_each : ∀ (q : (Fin r → Fin (Module.finrank ℝ E)) ×
@@ -181,7 +176,7 @@ theorem exists_zeroContentR_le_fiberNorm_on_pouKernel
     have hsq := hCraw S q.1 q.2 b hb_support
     have hroot :
         Real.sqrt
-            ((tensorChartComponentRaw (I := I) (M := M) g r s S α q.1 q.2 b) ^ 2) ≤
+            ((DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α q.1 q.2 b) ^ 2) ≤
           Real.sqrt (Craw * tensorInnerPointwise (I := I) (M := M) g r s b
             (S.toFun b) (S.toFun b)) :=
       Real.sqrt_le_sqrt hsq
@@ -199,38 +194,38 @@ theorem exists_zeroContentR_le_fiberNorm_on_pouKernel
     _ = Npair * Real.sqrt Craw * ‖S.toSection b‖ := by
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hNpair_def]; ring
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P : TensorCompIdx (E := E) r s) (j : ℕ) :
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (j : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (D : SmoothCcTensor g r s) (y : EuclN),
         ‖iteratedFDeriv ℝ j
-            (tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2) y‖ ≤
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2) y‖ ≤
           C * ∑ i ∈ Finset.range (j + 1),
             (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
-            ‖(iteratedCovGrad g r s i D).toSection
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+            ‖(CovariantGradient.iteratedCovGrad g r s i D).toSection
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖) := by
   classical
   obtain ⟨Cpou, hCpou_nn, hCpou⟩ :=
     exists_iteratedFDeriv_norm_bound_on_compactR
-      (chartPushedRaw_chartAtlasPOU_contDiffOn
+      (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.chartPushedRaw_chartAtlasPOU_contDiffOn
         (I := I) (M := M) α)
       (chartTargetEuclid_isOpen (I := I) (M := M) α)
-      (chartImagePOUTsupport_isCompact (I := I) (M := M) α)
-      (chartImagePOUTsupport_subset_target (I := I) (M := M) α) j
+      (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α)
+      (Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α) j
   obtain ⟨Cpeel, hCpeel_nn, hCpeel⟩ :=
     iteratedFDeriv_rawPullR_le_zeroContent_sum (I := I) (M := M) g r s α j j (le_refl j)
   have h_fib : ∀ i : ℕ,
       ∃ Ci : ℝ, 0 ≤ Ci ∧
       ∀ (T : SmoothCcTensor g r (s + i)) {z : EuclN},
-        z ∈ chartPouKernel (I := I) (M := M) α →
+        z ∈ Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α →
         tensorComponentAbsSum (I := I) (M := M) g r (s + i) T α z ≤
           Ci * (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
             ‖T.toSection ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))‖) :=
     fun i => exists_zeroContentR_le_fiberNorm_on_pouKernel (I := I) (M := M) g r (s + i) α
   choose Cfib hCfib_nn hCfib using h_fib
@@ -244,36 +239,36 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
   intro D y
   set fibSum : ℝ := ∑ i ∈ Finset.range (j + 1),
     (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
-    ‖(iteratedCovGrad g r s i D).toSection
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+    ‖(CovariantGradient.iteratedCovGrad g r s i D).toSection
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖) with hfibSum_def
   have hfibSum_nn : 0 ≤ fibSum := by
     rw [hfibSum_def]
     refine Finset.sum_nonneg (fun i _ => ?_)
     let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
     exact norm_nonneg _
-  by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
+  by_cases hyK : y ∈ Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α
   · have hyT : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-      chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α hyK
+      Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α hyK
     set ρ : EuclN → ℝ :=
-      chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hρ_def
+      Integration.Measure.Chart.chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hρ_def
     set raw : EuclN → ℝ :=
-      chartPushedRaw I α (tensorChartComponentRaw (I := I) (M := M) g r s D α P.1 P.2)
+      Integration.Measure.Chart.chartPushedRaw I α (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s D α P.1 P.2)
       with hraw_def
-    have h_evEq : tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2 =ᶠ[nhds y]
+    have h_evEq : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2 =ᶠ[nhds y]
         (fun z => ρ z * raw z) :=
-      tensorChartComponent_eventuallyEq_chartPushedRaw_pou_mul_chartPushedRaw
+      Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.tensorChartComponent_eventuallyEq_chartPushedRaw_pou_mul_chartPushedRaw
         (I := I) (M := M) g r s D α P.1 P.2 hyT
     rw [(Filter.EventuallyEq.iteratedFDeriv ℝ h_evEq j).self_of_nhds]
     have hO_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
       chartTargetEuclid_isOpen (I := I) (M := M) α
     have hρ_cdOn : ContDiffOn ℝ ∞ ρ (chartTargetEuclid (I := I) (M := M) α) :=
-      chartPushedRaw_chartAtlasPOU_contDiffOn
+      Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.chartPushedRaw_chartAtlasPOU_contDiffOn
         (I := I) (M := M) α
     have hraw_cdOn : ContDiffOn ℝ ∞ raw (chartTargetEuclid (I := I) (M := M) α) := by
       refine (rawPullR_contDiffOn (I := I) (M := M) g r s D α P.1 P.2).congr (fun z hz => ?_)
-      rw [hraw_def, chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]; rfl
+      rw [hraw_def, Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]; rfl
     have hLeib := norm_iteratedFDerivWithin_mul_le
       (𝕜 := ℝ) (f := ρ) (g := raw) (n := j) hρ_cdOn hraw_cdOn
       hO_open.uniqueDiffOn hyT (by exact_mod_cast le_top)
@@ -297,18 +292,18 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
         have hraw_evEq : raw =ᶠ[nhds y]
             tensorComponentEuclideanChart (I := I) (M := M) g r s D α P.1 P.2 := by
           filter_upwards [hO_open.mem_nhds hyT] with z hz
-          rw [hraw_def, chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]; rfl
+          rw [hraw_def, Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]; rfl
         rw [(Filter.EventuallyEq.iteratedFDeriv ℝ hraw_evEq (j - l)).self_of_nhds]
         have hpeel := hCpeel D (j - l) (Nat.sub_le j l) 0 (by omega) P.1 P.2 y hyK
-        have h0eq : (iteratedCovGrad g r s 0 D) = D :=
-          DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_zero (I := I) (M := M) g r s D
+        have h0eq : (CovariantGradient.iteratedCovGrad g r s 0 D) = D :=
+          DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero (I := I) (M := M) g r s D
         rw [h0eq] at hpeel
         have hreindex : (∑ i ∈ Finset.range ((j - l) + 1),
               tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-                (iteratedCovGrad g r s (0 + i) D) α y) =
+                (CovariantGradient.iteratedCovGrad g r s (0 + i) D) α y) =
             ∑ i ∈ Finset.range ((j - l) + 1),
               tensorComponentAbsSum (I := I) (M := M) g r (s + i)
-                (iteratedCovGrad g r s i D) α y := by
+                (CovariantGradient.iteratedCovGrad g r s i D) α y := by
           refine Finset.sum_congr rfl (fun i _ => ?_)
           congr 1 <;> rw [Nat.zero_add]
         rw [hreindex] at hpeel
@@ -317,35 +312,35 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
         refine mul_le_mul_of_nonneg_left ?_ hCpeel_nn
         have hstep : ∀ i ∈ Finset.range ((j - l) + 1),
             tensorComponentAbsSum (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad g r s i D) α y ≤
+              (CovariantGradient.iteratedCovGrad g r s i D) α y ≤
               Cfibmax *
                 (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-                  Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
-                ‖(iteratedCovGrad g r s i D).toSection
+                  DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+                ‖(CovariantGradient.iteratedCovGrad g r s i D).toSection
                   ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖) := by
           intro i hi
           have hij : i ≤ j := by
             have := Finset.mem_range.mp hi; omega
-          have hib := hCfib i (iteratedCovGrad g r s i D) hyK
+          have hib := hCfib i (CovariantGradient.iteratedCovGrad g r s i D) hyK
           refine le_trans hib ?_
           let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-            Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+            DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
           exact mul_le_mul_of_nonneg_right
             (Finset.le_sup' Cfib (Finset.mem_range.mpr (by omega))) (norm_nonneg _)
         calc (∑ i ∈ Finset.range ((j - l) + 1),
               tensorComponentAbsSum (I := I) (M := M) g r (s + i)
-                (iteratedCovGrad g r s i D) α y)
+                (CovariantGradient.iteratedCovGrad g r s i D) α y)
             ≤ ∑ i ∈ Finset.range ((j - l) + 1),
                 Cfibmax *
                   (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-                    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
-                  ‖(iteratedCovGrad g r s i D).toSection
+                    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+                  ‖(CovariantGradient.iteratedCovGrad g r s i D).toSection
                     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖) :=
               Finset.sum_le_sum hstep
           _ = Cfibmax * ∑ i ∈ Finset.range ((j - l) + 1),
                 (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-                  Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
-                ‖(iteratedCovGrad g r s i D).toSection
+                  DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+                ‖(CovariantGradient.iteratedCovGrad g r s i D).toSection
                   ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖) := by
               rw [Finset.mul_sum]
           _ ≤ Cfibmax * fibSum := by
@@ -357,7 +352,7 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
                   (lt_of_lt_of_le (Finset.mem_range.mp hi)
                     (Nat.succ_le_succ (Nat.sub_le j l)))
               · let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-                  Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+                  DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
                 exact norm_nonneg _
       have hchoose_nn : 0 ≤ (j.choose l : ℝ) := by positivity
       have hraw_l_nn : 0 ≤ ‖iteratedFDerivWithin ℝ (j - l) raw
@@ -390,12 +385,12 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
       Finset.sum_le_sum hbound_term
     refine hstep_sum.trans (le_of_eq ?_)
     rw [← Finset.sum_mul, ← Finset.sum_mul, hsum_choose]; ring
-  · have h_evZero : tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2 =ᶠ[nhds y]
+  · have h_evZero : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2 =ᶠ[nhds y]
         (fun _ => (0 : ℝ)) := by
-      have hKclosed : IsClosed (chartPouKernel (I := I) (M := M) α) :=
-        (chartPouKernel_isCompact (I := I) (M := M) α).isClosed
+      have hKclosed : IsClosed (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α) :=
+        (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_isCompact (I := I) (M := M) α).isClosed
       filter_upwards [hKclosed.isOpen_compl.mem_nhds hyK] with z hz
-      exact tensorChartComponent_eq_zero_off_chartPouKernel
+      exact Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.tensorChartComponent_eq_zero_off_chartPouKernel
         (I := I) (M := M) g r s D α P.1 P.2 hz
     rw [(Filter.EventuallyEq.iteratedFDeriv ℝ h_evZero j).self_of_nhds,
       iteratedFDeriv_fun_zero]
@@ -406,22 +401,22 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
         (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) j) hCpou_nn)
         hCpeel_nn) hCfibmax_nn) hfibSum_nn
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 theorem tensorChartComponent_allOrder_uniformCauchy
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) (P : TensorCompIdx (E := E) r s) (j : ℕ)
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (j : ℕ)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n n', N ≤ n → N ≤ n' →
       ∀ y : EuclN,
         ‖iteratedFDeriv ℝ j
-            (tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2) y -
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2) y -
           iteratedFDeriv ℝ j
-            (tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2) y‖ ≤ ε := by
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2) y‖ ≤ ε := by
   classical
   set n : ℕ := Module.finrank ℝ E with hn_def
   set k : ℕ := n + 2 * j + 1 with hk_def
@@ -438,52 +433,52 @@ theorem tensorChartComponent_allOrder_uniformCauchy
   refine ⟨N, fun n' n'' hn' hn'' y => ?_⟩
   set D : SmoothCcTensor g r s := F n' - F n'' with hD_def
   have h_comp_sub :
-      (tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2 -
-          tensorChartComponent (I := I) (M := M) g r s (F n'') α P.1 P.2) =
-      tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2 := by
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2 -
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n'') α P.1 P.2) =
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2 := by
     have hsub : D = F n' + (-1 : ℝ) • F n'' := by
       rw [hD_def, neg_one_smul, ← sub_eq_add_neg]
-    rw [hsub, tensorChartComponent_add (I := I) (M := M) g r s (F n') ((-1 : ℝ) • F n'') α P.1 P.2,
-      tensorChartComponent_smul (I := I) (M := M) g r s (-1 : ℝ) (F n'') α P.1 P.2]
+    rw [hsub, DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_add (I := I) (M := M) g r s (F n') ((-1 : ℝ) • F n'') α P.1 P.2,
+      DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_smul (I := I) (M := M) g r s (-1 : ℝ) (F n'') α P.1 P.2]
     funext z
     simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
     ring
   have h_iter_sub :
       iteratedFDeriv ℝ j
-          (tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2) y -
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2) y -
         iteratedFDeriv ℝ j
-          (tensorChartComponent (I := I) (M := M) g r s (F n'') α P.1 P.2) y =
-      iteratedFDeriv ℝ j (tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2) y := by
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n'') α P.1 P.2) y =
+      iteratedFDeriv ℝ j (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2) y := by
     have hcd1 : ContDiff ℝ (j : ℕ∞)
-        (tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2) :=
-      (tensorChartComponent_contDiff_top (I := I) (M := M) g r s (F n') α P.1 P.2).of_le
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2) :=
+      (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.tensorChartComponent_contDiff_top (I := I) (M := M) g r s (F n') α P.1 P.2).of_le
         (by exact_mod_cast le_top)
     have hcd2 : ContDiff ℝ (j : ℕ∞)
-        (tensorChartComponent (I := I) (M := M) g r s (F n'') α P.1 P.2) :=
-      (tensorChartComponent_contDiff_top (I := I) (M := M) g r s (F n'') α P.1 P.2).of_le
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n'') α P.1 P.2) :=
+      (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.tensorChartComponent_contDiff_top (I := I) (M := M) g r s (F n'') α P.1 P.2).of_le
         (by exact_mod_cast le_top)
     rw [← iteratedFDeriv_sub_apply (hcd1.contDiffAt) (hcd2.contDiffAt), h_comp_sub]
   rw [h_iter_sub]
   refine le_trans (hCder D y) ?_
   have hemb := hCemb D ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-  set N2k : ℝ := ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) D‖ with hN2k_def
+  set N2k : ℝ := ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) D‖ with hN2k_def
   have hN2k_nn : 0 ≤ N2k := norm_nonneg _
   have hD_small : N2k < δ := by
     rw [hN2k_def, hD_def,
-      DifferentialGeometry.Analysis.Sobolev.SmoothCcTensor.toHs_sub (g := g) (2 * k) (F n') (F n'')]
+      DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.toHs_sub (g := g) (2 * k) (F n') (F n'')]
     have := hN n' hn' n'' hn''
     rwa [dist_eq_norm] at this
   have h_fibSum_le :
       (∑ i ∈ Finset.range (j + 1),
         (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-          Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
-        ‖(iteratedCovGrad g r s i D).toSection
+          DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+        ‖(CovariantGradient.iteratedCovGrad g r s i D).toSection
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖)) ≤ Cemb * N2k :=
     hemb
   calc Cder * (∑ i ∈ Finset.range (j + 1),
           (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
-            Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
-          ‖(iteratedCovGrad g r s i D).toSection
+            DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
+          ‖(CovariantGradient.iteratedCovGrad g r s i D).toSection
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖))
       ≤ Cder * (Cemb * N2k) :=
         mul_le_mul_of_nonneg_left h_fibSum_le hCder_nn
@@ -505,32 +500,32 @@ theorem exists_chartComponent_limit_smooth_compactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
     (α : M) :
-    ∃ u : TensorCompIdx (E := E) r s → EuclN → ℝ,
+    ∃ u : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s → EuclN → ℝ,
       (∀ P, ContDiffOn ℝ ∞ (u P) (chartTargetEuclid (I := I) (M := M) α)) ∧
       (∀ P, HasCompactSupport (u P) ∧
         tsupport (u P) ⊆ chartTargetEuclid (I := I) (M := M) α) ∧
-      (∀ (P : TensorCompIdx (E := E) r s) (y : EuclN),
+      (∀ (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (y : EuclN),
         Filter.Tendsto
-          (fun n => tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y)
+          (fun n => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y)
           Filter.atTop (𝓝 (u P y))) := by
   classical
-  set gseq : TensorCompIdx (E := E) r s → ℕ → EuclN → ℝ :=
-    fun P n => tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 with hgseq_def
-  have hcauchy : ∀ (P : TensorCompIdx (E := E) r s) (j : ℕ),
+  set gseq : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s → ℕ → EuclN → ℝ :=
+    fun P n => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 with hgseq_def
+  have hcauchy : ∀ (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (j : ℕ),
       ∀ ε > 0, ∃ N : ℕ, ∀ n n', N ≤ n → N ≤ n' → ∀ y : EuclN,
         ‖iteratedFDeriv ℝ j (gseq P n) y - iteratedFDeriv ℝ j (gseq P n') y‖ ≤ ε := by
     intro P j ε hε
     exact tensorChartComponent_allOrder_uniformCauchy
       (I := I) (M := M) g r s F hF_cauchy α P j ε hε
-  have hsmooth : ∀ (P : TensorCompIdx (E := E) r s) (n : ℕ),
+  have hsmooth : ∀ (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (n : ℕ),
       ContDiff ℝ (⊤ : ℕ∞) (gseq P n) := by
     intro P n
-    exact tensorChartComponent_contDiff_top (I := I) (M := M) g r s (F n) α P.1 P.2
+    exact Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.tensorChartComponent_contDiff_top (I := I) (M := M) g r s (F n) α P.1 P.2
   choose u hu_smooth hu_unif using fun P =>
     exists_smooth_limit_of_uniformCauchy_iteratedFDeriv (gseq P) (hsmooth P) (hcauchy P)
-  have h0unif : ∀ P : TensorCompIdx (E := E) r s,
+  have h0unif : ∀ P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
       TendstoUniformly (fun n y => gseq P n y) (u P) atTop := by
     intro P
     have h0 := hu_unif P 0
@@ -546,18 +541,18 @@ theorem exists_chartComponent_limit_smooth_compactSupport
     exact (hu_smooth P).contDiffOn
   · intro P
     refine ⟨HasCompactSupport.of_support_subset_isCompact
-      (chartPouKernel_isCompact (I := I) (M := M) α)
+      (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_isCompact (I := I) (M := M) α)
       ((subset_tsupport _).trans (tsupport_subset_of_tendstoUniformly
-        (chartPouKernel_isCompact (I := I) (M := M) α)
-        (fun n => tensorChartComponent_tsupport_subset_chartPouKernel
+        (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_isCompact (I := I) (M := M) α)
+        (fun n => Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.tensorChartComponent_tsupport_subset_chartPouKernel
           (I := I) (M := M) g r s (F n) α P.1 P.2)
         (h0unif P))), ?_⟩
     exact (tsupport_subset_of_tendstoUniformly
-      (chartPouKernel_isCompact (I := I) (M := M) α)
-      (fun n => tensorChartComponent_tsupport_subset_chartPouKernel
+      (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_isCompact (I := I) (M := M) α)
+      (fun n => Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.tensorChartComponent_tsupport_subset_chartPouKernel
         (I := I) (M := M) g r s (F n) α P.1 P.2)
       (h0unif P)).trans
-      (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
+      (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
   · intro P y
     exact (h0unif P).tendsto_at y
 
@@ -565,9 +560,9 @@ def chartLimitSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
     (α : M) : SmoothCcTensor g r s :=
-  tensorBundleSectionOfChartComponents (I := I) (M := M) g r s α
+  Spectral.Tensor.EllipticBridge.Representation.tensorBundleSectionOfChartComponents (I := I) (M := M) g r s α
     (exists_chartComponent_limit_smooth_compactSupport
       (I := I) (M := M) g r s F hF_cauchy α).choose
     (exists_chartComponent_limit_smooth_compactSupport
@@ -579,17 +574,17 @@ def globalLimitSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n))) :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n))) :
     SmoothCcTensor g r s :=
-  ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
     chartLimitSection (I := I) (M := M) g r s F hF_cauchy α
 
 private def chartLimitComp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) : TensorCompIdx (E := E) r s → EuclN → ℝ :=
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s → EuclN → ℝ :=
   (exists_chartComponent_limit_smooth_compactSupport
     (I := I) (M := M) g r s F hF_cauchy α).choose
 
@@ -598,8 +593,8 @@ private lemma chartLimitComp_tsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) (P : TensorCompIdx (E := E) r s) :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     tsupport (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P) ⊆
       chartTargetEuclid (I := I) (M := M) α :=
   ((exists_chartComponent_limit_smooth_compactSupport
@@ -610,10 +605,10 @@ private lemma chartLimitComp_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) (P : TensorCompIdx (E := E) r s) (y : EuclN) :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (y : EuclN) :
     Tendsto
-      (fun n => tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y)
+      (fun n => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y)
       atTop (𝓝 (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P y)) :=
   (exists_chartComponent_limit_smooth_compactSupport
     (I := I) (M := M) g r s F hF_cauchy α).choose_spec.2.2 P y
@@ -623,17 +618,17 @@ private lemma chartLimitComp_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) (P : TensorCompIdx (E := E) r s) (ε : ℝ) (hε : 0 < ε) :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n, N ≤ n → ∀ y : EuclN,
-      ‖tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y -
+      ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y -
         chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P y‖ ≤ ε := by
   obtain ⟨N, hN⟩ := tensorChartComponent_allOrder_uniformCauchy
     (I := I) (M := M) g r s F hF_cauchy α P 0 (ε / 2) (half_pos hε)
   refine ⟨N, fun n hn y => ?_⟩
   have hcauchy0 : ∀ n', N ≤ n' →
-      ‖tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y -
-        tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2 y‖ ≤ ε / 2 := by
+      ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y -
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2 y‖ ≤ ε / 2 := by
     intro n' hn'
     have hraw := hN n n' hn hn' y
     rwa [iteratedFDeriv_zero_eq_comp, iteratedFDeriv_zero_eq_comp,
@@ -641,14 +636,14 @@ private lemma chartLimitComp_uniform
       LinearIsometryEquiv.norm_map] at hraw
   have htends :
       Tendsto (fun n' =>
-        ‖tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y -
-          tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2 y‖)
-        atTop (𝓝 ‖tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y -
+        ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y -
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n') α P.1 P.2 y‖)
+        atTop (𝓝 ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y -
           chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P y‖) :=
     (continuous_norm.tendsto _).comp
       (tendsto_const_nhds.sub
         (chartLimitComp_tendsto (I := I) (M := M) g r s F hF_cauchy α P y))
-  have hlim_le : ‖tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y -
+  have hlim_le : ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 y -
       chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P y‖ ≤ ε / 2 :=
     le_of_tendsto htends
       (Filter.eventually_atTop.mpr ⟨N, fun n' hn' => hcauchy0 n' hn'⟩)
@@ -659,8 +654,8 @@ private lemma chartLimitComp_continuous
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) (P : TensorCompIdx (E := E) r s) :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     Continuous (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P) := by
   have hcdOn : ContDiffOn ℝ ∞
       (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P)
@@ -679,8 +674,8 @@ private lemma chartLimitComp_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) (P : TensorCompIdx (E := E) r s) :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     HasCompactSupport (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P) :=
   ((exists_chartComponent_limit_smooth_compactSupport
     (I := I) (M := M) g r s F hF_cauchy α).choose_spec.2.1 P).1
@@ -690,8 +685,8 @@ private lemma chartLimitComp_memLp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) (P : TensorCompIdx (E := E) r s) :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     MemLp (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P) 2
       (chartLebesgueMeasure (I := I) (M := M) α) := by
   have : IsFiniteMeasureOnCompacts (chartLebesgueMeasure (I := I) (M := M) α) := by
@@ -705,21 +700,21 @@ private lemma chartComponent_toLp_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) (P : TensorCompIdx (E := E) r s) :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     Tendsto
-      (fun n => (tensorChartComponent_memLp (I := I) (M := M) g r s (F n) α P.1 P.2).toLp
-        (tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2))
+      (fun n => (Integration.L2.Tensor.tensorChartComponent_memLp (I := I) (M := M) g r s (F n) α P.1 P.2).toLp
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2))
       atTop (𝓝 ((chartLimitComp_memLp (I := I) (M := M) g r s F hF_cauchy α P).toLp
         (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P))) := by
   classical
   have : IsFiniteMeasureOnCompacts (chartLebesgueMeasure (I := I) (M := M) α) := by
     rw [chartLebesgueMeasure]; infer_instance
   set μ : Measure EuclN := chartLebesgueMeasure (I := I) (M := M) α with hμ_def
-  set K : Set EuclN := chartPouKernel (I := I) (M := M) α ∪
+  set K : Set EuclN := Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α ∪
     tsupport (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P) with hK_def
   have hK_compact : IsCompact K :=
-    (chartPouKernel_isCompact (I := I) (M := M) α).union
+    (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_isCompact (I := I) (M := M) α).union
       (chartLimitComp_hasCompactSupport (I := I) (M := M) g r s F hF_cauchy α P)
   have hμK_lt : μ K < ⊤ := by
     rw [hμ_def, chartLebesgueMeasure]
@@ -729,10 +724,10 @@ private lemma chartComponent_toLp_tendsto
     rw [hc_def]
     exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hμK_lt.ne
   set dseq : ℕ → EuclN → ℝ := fun n =>
-    tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 -
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2 -
       chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P with hdseq_def
   have hdm (n : ℕ) : AEStronglyMeasurable (dseq n) μ :=
-    ((tensorChartComponent_memLp (I := I) (M := M) g r s (F n) α P.1 P.2).sub
+    ((Integration.L2.Tensor.tensorChartComponent_memLp (I := I) (M := M) g r s (F n) α P.1 P.2).sub
       (chartLimitComp_memLp (I := I) (M := M) g r s F hF_cauchy α P)).aestronglyMeasurable
   have hdsupp : ∀ n, Function.support (dseq n) ⊆ K := by
     intro n z hz
@@ -743,7 +738,7 @@ private lemma chartComponent_toLp_tendsto
     simp only [Pi.sub_apply]
     rw [hK_def, Set.mem_union, not_or] at hzK
     rw [image_eq_zero_of_notMem_tsupport (fun hmem => hzK.1
-        (tensorChartComponent_tsupport_subset_chartPouKernel
+        (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.tensorChartComponent_tsupport_subset_chartPouKernel
           (I := I) (M := M) g r s (F n) α P.1 P.2 hmem)),
       image_eq_zero_of_notMem_tsupport hzK.2, sub_zero]
   have heLp_le : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n, N ≤ n →
@@ -783,8 +778,8 @@ private lemma chartComponent_toLp_tendsto
       rw [ENNReal.ofReal_toReal hdiv_ne_top, ENNReal.mul_div_cancel hc0.ne' hc_ne]
   rw [tendsto_iff_edist_tendsto_0]
   have hedist_eq : ∀ n,
-      edist ((tensorChartComponent_memLp (I := I) (M := M) g r s (F n) α P.1 P.2).toLp
-          (tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2))
+      edist ((Integration.L2.Tensor.tensorChartComponent_memLp (I := I) (M := M) g r s (F n) α P.1 P.2).toLp
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2))
         ((chartLimitComp_memLp (I := I) (M := M) g r s F hF_cauchy α P).toLp
           (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P)) =
         eLpNorm (dseq n) 2 μ := by
@@ -795,37 +790,37 @@ private lemma chartComponent_toLp_tendsto
 
 omit [BoundarylessManifold I M] in
 private lemma tensorL2ChartComponent_eq_chartLimitComp_aeEq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : Integration.L2.Hilbert.TensorL2 r s g)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (hF_L2 : Tendsto (fun n => (F n : TensorL2 r s g)) atTop (𝓝 u))
-    (α : M) (P : TensorCompIdx (E := E) r s) :
-    ((tensorL2ChartComponent (I := I) (M := M) g r s u α P :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (hF_L2 : Tendsto (fun n => (F n : Integration.L2.Hilbert.TensorL2 r s g)) atTop (𝓝 u))
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α P :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P := by
   classical
   have h_chartEq : ∀ n,
-      tensorL2ChartComponent (I := I) (M := M) g r s (F n : TensorL2 r s g) α P =
-        (tensorChartComponent_memLp (I := I) (M := M) g r s (F n) α P.1 P.2).toLp
-          (tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2) :=
-    fun n => tensorL2ChartComponent_smoothToTensorL2_eq (I := I) (M := M) g r s (F n) α P
+      Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s (F n : Integration.L2.Hilbert.TensorL2 r s g) α P =
+        (Integration.L2.Tensor.tensorChartComponent_memLp (I := I) (M := M) g r s (F n) α P.1 P.2).toLp
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α P.1 P.2) :=
+    fun n => Integration.L2.Tensor.tensorL2ChartComponent_smoothToTensorL2_eq (I := I) (M := M) g r s (F n) α P
   have h_lim_chosen :
-      Tendsto (fun n => tensorL2ChartComponent (I := I) (M := M) g r s
-          (F n : TensorL2 r s g) α P)
+      Tendsto (fun n => Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (F n : Integration.L2.Hilbert.TensorL2 r s g) α P)
         atTop (𝓝 ((chartLimitComp_memLp (I := I) (M := M) g r s F hF_cauchy α P).toLp
           (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P))) := by
     simp only [h_chartEq]
     exact chartComponent_toLp_tendsto (I := I) (M := M) g r s F hF_cauchy α P
   have h_lim_abstract :
-      Tendsto (fun n => tensorL2ChartComponent (I := I) (M := M) g r s
-          (F n : TensorL2 r s g) α P)
-        atTop (𝓝 (tensorL2ChartComponent (I := I) (M := M) g r s u α P)) := by
-    have hcont := continuous_tensorL2ChartComponent (I := I) (M := M) g r s α P
+      Tendsto (fun n => Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (F n : Integration.L2.Hilbert.TensorL2 r s g) α P)
+        atTop (𝓝 (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α P)) := by
+    have hcont := Integration.L2.Tensor.continuous_tensorL2ChartComponent (I := I) (M := M) g r s α P
     exact (hcont.tendsto u).comp hF_L2
   have h_eq :
-      tensorL2ChartComponent (I := I) (M := M) g r s u α P =
+      Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α P =
         (chartLimitComp_memLp (I := I) (M := M) g r s F hF_cauchy α P).toLp
           (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P) :=
     tendsto_nhds_unique h_lim_abstract h_lim_chosen
@@ -837,14 +832,14 @@ private lemma tensorChartComponentRaw_chartLimitSection_self
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) (P : TensorCompIdx (E := E) r s)
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    tensorChartComponentRaw (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
         (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
         α P.1 P.2 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
       chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P y :=
-  tensorChartComponentRaw_tensorBundleSectionOfChartComponents
+  Spectral.Tensor.EllipticBridge.Representation.tensorChartComponentRaw_tensorBundleSectionOfChartComponents
     (I := I) (M := M) g r s α
     (exists_chartComponent_limit_smooth_compactSupport
       (I := I) (M := M) g r s F hF_cauchy α).choose
@@ -858,10 +853,10 @@ private lemma chartLimitSection_toSection_eq_zero_off_source
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
     (α : M) {x : M} (hx : x ∉ (chartAt H α).source) :
     (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α).toSection x = 0 :=
-  tensorBundleSectionOfChartComponents_toSection_eq_zero_off_source
+  Spectral.Tensor.EllipticBridge.Representation.tensorBundleSectionOfChartComponents_toSection_eq_zero_off_source
     (I := I) (M := M) g r s α
     (exists_chartComponent_limit_smooth_compactSupport
       (I := I) (M := M) g r s F hF_cauchy α).choose
@@ -875,10 +870,10 @@ private lemma tensorChartComponentRaw_chartLimitSection_eq_zero_off_source
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α β : M) (P : TensorCompIdx (E := E) r s) {x : M}
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α β : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {x : M}
     (hx : x ∉ (chartAt H α).source) :
-    tensorChartComponentRaw (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
         (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
         β P.1 P.2 x = 0 := by
   let : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
@@ -887,9 +882,9 @@ private lemma tensorChartComponentRaw_chartLimitSection_eq_zero_off_source
     tensorRSModelNormedSpace r s
   have hsec : (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α).toSection x = 0 :=
     chartLimitSection_toSection_eq_zero_off_source (I := I) (M := M) g r s F hF_cauchy α hx
-  rw [tensorChartComponentRaw_def, tensorTrivProj, hsec,
+  rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def, DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj, hsec,
     ContinuousLinearMap.map_zero]
-  exact map_zero (tensorChartComponentProjection (E := E) r s P.1 P.2)
+  exact map_zero (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s P.1 P.2)
 
 open Classical in
 omit [BoundarylessManifold I M] in
@@ -897,23 +892,23 @@ private lemma raw_chartLimitSection_eq_ite
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α β : M) (P₀ : TensorCompIdx (E := E) r s)
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α β : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {x : M} (hxβ : x ∈ (chartAt H β).source) :
-    tensorChartComponentRaw (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
         (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
         β P₀.1 P₀.2 x =
       (if x ∈ (chartAt H α).source then
-        ∑ Q : TensorCompIdx (E := E) r s,
-          transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-            tensorChartComponentRaw (I := I) (M := M) g r s
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+          Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
               (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
               α Q.1 Q.2 x
         else 0) := by
   classical
   by_cases hxα : x ∈ (chartAt H α).source
   · rw [ite_eq_left hxα]
-    exact tensorChartComponentRaw_eq_transitionCoeff_sum
+    exact Spectral.Tensor.EllipticBridge.ChartTransition.tensorChartComponentRaw_eq_transitionCoeff_sum
       (E := E) (I := I) (M := M) g r s
       (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
       α β P₀ ⟨hxα, hxβ⟩
@@ -927,26 +922,26 @@ private lemma chartLimitSection_tensorL2ChartComponent_coeFn_aeEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α β : M) (P₀ : TensorCompIdx (E := E) r s) :
-    ((tensorL2ChartComponent (I := I) (M := M) g r s
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α β : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
         (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α :
-          TensorL2 r s g) β P₀ :
+          Integration.L2.Hilbert.TensorL2 r s g) β P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
-      (fun y => chartPushedRaw I β
+      (fun y => Integration.Measure.Chart.chartPushedRaw I β
           (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-        chartPushedRaw I β
+        Integration.Measure.Chart.chartPushedRaw I β
           (fun x => if x ∈ (chartAt H α).source then
-            ∑ Q : TensorCompIdx (E := E) r s,
-              transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-                tensorChartComponentRaw (I := I) (M := M) g r s
+            ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+              Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
                   (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
                   α Q.1 Q.2 x
             else 0) y) := by
   classical
   have h_coeFn :=
-    tensorL2ChartComponent_smoothToTensorL2_coeFn (I := I) (M := M) g r s
+    Integration.L2.Tensor.tensorL2ChartComponent_smoothToTensorL2_coeFn (I := I) (M := M) g r s
       (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α) β P₀
   have h_mem : ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) β),
       y ∈ chartTargetEuclid (I := I) (M := M) β := by
@@ -954,79 +949,79 @@ private lemma chartLimitSection_tensorL2ChartComponent_coeFn_aeEq
     exact ae_restrict_mem (chartTargetEuclid_isOpen (I := I) (M := M) β).measurableSet
   filter_upwards [h_coeFn, h_mem] with y hy_coe hy
   rw [hy_coe]
-  rw [tensorChartComponent_eq_chartPushedRaw_pou_mul_chartPushedRaw_raw_on_target
+  rw [Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.tensorChartComponent_eq_chartPushedRaw_pou_mul_chartPushedRaw_raw_on_target
     (I := I) (M := M) g r s
     (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
     β P₀.1 P₀.2 hy]
   congr 1
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β
-      (tensorChartComponentRaw (I := I) (M := M) g r s
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
         (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
         β P₀.1 P₀.2) hy,
-    chartPushedRaw_apply_of_mem (I := I) (M := M) β
+    Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β
       (fun x => if x ∈ (chartAt H α).source then
-        ∑ Q : TensorCompIdx (E := E) r s,
-          transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-            tensorChartComponentRaw (I := I) (M := M) g r s
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+          Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
               (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
               α Q.1 Q.2 x
         else 0) hy]
   exact raw_chartLimitSection_eq_ite (I := I) (M := M) g r s F hF_cauchy
-    α β P₀ (symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) β hy)
+    α β P₀ (Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) β hy)
 
 private def chartKernelCutoffPushed' (α : M) : EuclN → ℝ :=
-  chartPushedRaw (I := I) (M := M) α
-    (fun x => ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
+  Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
+    (fun x => ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma chartKernelCutoffPushed_eq_one_on_chartPouKernel'
-    (α : M) {y : EuclN} (hy : y ∈ chartPouKernel (I := I) (M := M) α) :
+    (α : M) {y : EuclN} (hy : y ∈ Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α) :
     chartKernelCutoffPushed' (I := I) (M := M) α y = 1 := by
   classical
-  rw [chartPouKernel] at hy
+  rw [Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel] at hy
   obtain ⟨v, ⟨w, hw_support, hwv⟩, hvy⟩ := hy
   have hw_sourceα : w ∈ (chartAt H α).source :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α hw_support
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) α hw_support
   have hw_extsrc : w ∈ (extChartAt I α).source := by
     rw [extChartAt_source (I := I)]; exact hw_sourceα
   have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
+    Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
       ⟨v, ⟨w, hw_support, hwv⟩, hvy⟩
   have hsymm : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) = w := by
     rw [← hvy, ← hwv, (toEuclidean (E := E)).symm_apply_apply,
       (extChartAt I α).left_inv hw_extsrc]
   unfold chartKernelCutoffPushed'
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target, hsymm]
-  exact chartKernelCutoff_eqOn_one (I := I) (M := M) α hw_support
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target, hsymm]
+  exact Spectral.Tensor.EllipticBridge.chartKernelCutoff_eqOn_one (I := I) (M := M) α hw_support
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma chartKernelCutoffPushed_toEuclidean_extChartAt'
     (α : M) {z : M} (hz : z ∈ (chartAt H α).source) :
     chartKernelCutoffPushed' (I := I) (M := M) α
         ((toEuclidean (E := E)) (extChartAt I α z)) =
-      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
+      ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
   unfold chartKernelCutoffPushed'
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _
-      (toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) α hz),
-    symm_toEuclidean_symm_toEuclidean_extChartAt (I := I) (M := M) α hz]
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _
+      (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) α hz),
+    Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.symm_toEuclidean_symm_toEuclidean_extChartAt (I := I) (M := M) α hz]
 
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorL2ChartComponentU_ae_eq_chartKernelCutoffPushed_mul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (u : TensorL2 r s g) (α : M) (Q : TensorCompIdx (E := E) r s) :
-    ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+    (u : Integration.L2.Hilbert.TensorL2 r s g) (α : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       (fun y => chartKernelCutoffPushed' (I := I) (M := M) α y *
-        ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+        ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
   classical
-  have h_off := tensorL2ChartComponent_ae_zero_off_chartPouKernel
+  have h_off := Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.tensorL2ChartComponent_ae_zero_off_chartPouKernel
     (I := I) (M := M) g r s u α Q
   filter_upwards [h_off] with y hy
-  by_cases hk : y ∈ chartPouKernel (I := I) (M := M) α
+  by_cases hk : y ∈ Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α
   · rw [chartKernelCutoffPushed_eq_one_on_chartPouKernel' (I := I) (M := M) α hk,
       one_mul]
   · rw [hy hk, mul_zero]
@@ -1035,15 +1030,15 @@ omit [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorL2ChartComponentU_ae_zero_where_chartPushedPouWeight_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (u : TensorL2 r s g) (α : M) (Q : TensorCompIdx (E := E) r s) :
+    (u : Integration.L2.Hilbert.TensorL2 r s g) (α : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
-      chartPushedPouWeight (I := I) (M := M) α y = 0 →
-        ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+      Spectral.Tensor.EllipticBridge.PouComponentBound.chartPushedPouWeight (I := I) (M := M) α y = 0 →
+        ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 := by
-  filter_upwards [tensorL2ChartComponent_eq_chartPushedPou_mul_cutoff
+  filter_upwards [Spectral.Tensor.EllipticBridge.PouComponentBound.tensorL2ChartComponent_eq_chartPushedPou_mul_cutoff
     (I := I) (M := M) g r s u α Q] with y hy hy_zero
-  rw [show chartPushedPouWeight (I := I) (M := M) α y =
-      chartPushedRaw I α
+  rw [show Spectral.Tensor.EllipticBridge.PouComponentBound.chartPushedPouWeight (I := I) (M := M) α y =
+      Integration.Measure.Chart.chartPushedRaw I α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y from rfl]
     at hy_zero
   rw [hy, hy_zero, zero_mul]
@@ -1053,17 +1048,17 @@ private lemma chartLimitComp_eq_chartKernelCutoffPushed_mul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (α : M) (Q : TensorCompIdx (E := E) r s) (y : EuclN) :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (α : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (y : EuclN) :
     chartLimitComp (I := I) (M := M) g r s F hF_cauchy α Q y =
       chartKernelCutoffPushed' (I := I) (M := M) α y *
         chartLimitComp (I := I) (M := M) g r s F hF_cauchy α Q y := by
-  by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
+  by_cases hy : y ∈ Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.chartPouKernel (I := I) (M := M) α
   · rw [chartKernelCutoffPushed_eq_one_on_chartPouKernel'
       (I := I) (M := M) α hy, one_mul]
   · have hzero : ∀ n,
-        tensorChartComponent (I := I) (M := M) g r s (F n) α Q.1 Q.2 y = 0 :=
-      fun n => tensorChartComponent_eq_zero_off_chartPouKernel
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s (F n) α Q.1 Q.2 y = 0 :=
+      fun n => Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.tensorChartComponent_eq_zero_off_chartPouKernel
         (I := I) (M := M) g r s (F n) α Q.1 Q.2 hy
     have hlim0 : chartLimitComp (I := I) (M := M) g r s F hF_cauchy α Q y = 0 :=
       tendsto_nhds_unique
@@ -1074,44 +1069,44 @@ private lemma chartLimitComp_eq_chartKernelCutoffPushed_mul
 open Classical in
 omit [BoundarylessManifold I M] in
 private lemma chartLimitSection_transport_term_aeEq_on_overlap
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : Integration.L2.Hilbert.TensorL2 r s g)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (hF_L2 : Tendsto (fun n => (F n : TensorL2 r s g)) atTop (𝓝 u))
-    (β α : M) (P₀ Q : TensorCompIdx (E := E) r s) :
-    (fun y => chartPushedRaw I β
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (hF_L2 : Tendsto (fun n => (F n : Integration.L2.Hilbert.TensorL2 r s g)) atTop (𝓝 u))
+    (β α : M) (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    (fun y => Integration.Measure.Chart.chartPushedRaw I β
         (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-      chartPushedRaw I β
+      Integration.Measure.Chart.chartPushedRaw I β
         (fun x => if x ∈ (chartAt H α).source then
-          transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-            tensorChartComponentRaw (I := I) (M := M) g r s
+          Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
               (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
               α Q.1 Q.2 x
           else 0) y)
       =ᵐ[(chartLebesgueMeasure (I := I) (M := M) β).restrict
           (chartOverlapEuclid (I := I) (M := M) β α)]
-    (fun y => chartPushedRaw I β
+    (fun y => Integration.Measure.Chart.chartPushedRaw I β
         (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-      (chartPushedRaw (I := I) (M := M) β
-          (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
-        ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+      (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) β
+          (Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+        ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
           (chartTransitionEuclid (I := I) (M := M) β α y))) := by
   classical
-  set W : EuclN → ℝ := fun y => chartPushedRaw I β
+  set W : EuclN → ℝ := fun y => Integration.Measure.Chart.chartPushedRaw I β
     (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y with hW_def
-  set A : EuclN → ℝ := fun y => chartPushedRaw I β
+  set A : EuclN → ℝ := fun y => Integration.Measure.Chart.chartPushedRaw I β
     (fun x => if x ∈ (chartAt H α).source then
-      transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-        tensorChartComponentRaw (I := I) (M := M) g r s
+      Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
           (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
           α Q.1 Q.2 x
       else 0) y with hA_def
   set RHS : EuclN → ℝ := fun y =>
-    chartPushedRaw (I := I) (M := M) β
-        (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
-      ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) β
+        (Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+      ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
         (chartTransitionEuclid (I := I) (M := M) β α y) with hRHS_def
   change (fun y => W y * A y)
@@ -1135,7 +1130,7 @@ private lemma chartLimitSection_transport_term_aeEq_on_overlap
       y ∈ chartOverlapEuclid (I := I) (M := M) β α :=
     ae_restrict_mem hΩ_meas
   have h_K_overlap :
-      ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+      ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
         =ᵐ[(volume : Measure EuclN).restrict
             (chartOverlapEuclid (I := I) (M := M) α β)]
@@ -1153,14 +1148,14 @@ private lemma chartLimitSection_transport_term_aeEq_on_overlap
   set z : M := (extChartAt I β).symm ((toEuclidean (E := E)).symm y)
     with hz_def
   have hz_sourceβ : z ∈ (chartAt H β).source :=
-    symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) β hy_target
+    Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) β hy_target
   have hz_sourceα : z ∈ (chartAt H α).source :=
-    (mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
+    (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
       (I := I) (M := M) β α hy_target).mp hy_mem
   set zα : EuclN := (toEuclidean (E := E)) (extChartAt I α z) with hzα_def
   have hsymm_target : (toEuclidean (E := E)).symm y ∈
       (extChartAt I β).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
     exact hy_target
   have hy_eq : (toEuclidean (E := E)) (extChartAt I β z) = y := by
     rw [hz_def, (extChartAt I β).right_inv hsymm_target]
@@ -1169,34 +1164,34 @@ private lemma chartLimitSection_transport_term_aeEq_on_overlap
     rw [← hy_eq, hzα_def]
     exact chartTransitionEuclid_eq_chartα_image (I := I) (M := M) β α hz_sourceβ
   have hA_y : A y =
-      transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z *
+      Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z *
         chartLimitComp (I := I) (M := M) g r s F hF_cauchy α Q zα := by
     rw [hA_def]
     simp only
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
       ← hz_def, ite_eq_left hz_sourceα]
     congr 1
     have h_raw := tensorChartComponentRaw_chartLimitSection_self
       (I := I) (M := M) g r s F hF_cauchy α Q
-      (toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) α
+      (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) α
         hz_sourceα)
-    rw [symm_toEuclidean_symm_toEuclidean_extChartAt
+    rw [Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.symm_toEuclidean_symm_toEuclidean_extChartAt
       (I := I) (M := M) α hz_sourceα] at h_raw
     rw [h_raw, hzα_def]
-  set Uα : ℝ := ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+  set Uα : ℝ := ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) zα with hUα_def
   have hRHS_y : RHS y =
-      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
-        ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
-        transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα := by
+      ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
+        ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
+        Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα := by
     rw [hRHS_def]
     simp only
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
-      ← hz_def, transportCoeffManifold_apply, hT_eq, ← hUα_def]
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+      ← hz_def, Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold_apply, hT_eq, ← hUα_def]
     ac_rfl
   rw [hT_eq, ← hUα_def] at hy_cc
   have h_cutα_push : chartKernelCutoffPushed' (I := I) (M := M) α zα =
-      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
+      ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
     rw [hzα_def]
     exact chartKernelCutoffPushed_toEuclidean_extChartAt'
       (I := I) (M := M) α hz_sourceα
@@ -1210,7 +1205,7 @@ private lemma chartLimitSection_transport_term_aeEq_on_overlap
         ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
       rw [hW_def]
       simp only
-      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
         ← hz_def]
     have hz_pou : z ∈ tsupport
         (fun x : M => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) := by
@@ -1218,15 +1213,15 @@ private lemma chartLimitSection_transport_term_aeEq_on_overlap
       rw [Function.mem_support]
       rw [hWy_val] at hWy
       exact hWy
-    have h_cutβ : ((chartKernelCutoff (I := I) (M := M) β :
+    have h_cutβ : ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) β :
         C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 1 :=
-      chartKernelCutoff_eqOn_one (I := I) (M := M) β hz_pou
+      Spectral.Tensor.EllipticBridge.chartKernelCutoff_eqOn_one (I := I) (M := M) β hz_pou
     rw [h_cutβ]
-    have h_key : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
+    have h_key : ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
           M → ℝ) z * 1 *
-          transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα =
-        transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα := by
-      have hcu : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
+          Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα =
+        Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q z * Uα := by
+      have hcu : ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
           M → ℝ) z * Uα = Uα := hy_kc.symm
       rw [mul_one, mul_assoc, mul_left_comm, hcu]
     rw [h_key]
@@ -1234,42 +1229,42 @@ private lemma chartLimitSection_transport_term_aeEq_on_overlap
 open Classical in
 omit [BoundarylessManifold I M] in
 private lemma chartLimitSection_transport_term_eq_off_overlap
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : Integration.L2.Hilbert.TensorL2 r s g)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (β α : M) (P₀ Q : TensorCompIdx (E := E) r s) :
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (β α : M) (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∀ y, y ∉ chartOverlapEuclid (I := I) (M := M) β α →
-      chartPushedRaw I β
+      Integration.Measure.Chart.chartPushedRaw I β
           (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-        chartPushedRaw I β
+        Integration.Measure.Chart.chartPushedRaw I β
           (fun x => if x ∈ (chartAt H α).source then
-            transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-              tensorChartComponentRaw (I := I) (M := M) g r s
+            Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
                 (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
                 α Q.1 Q.2 x
             else 0) y =
-      chartPushedRaw I β
+      Integration.Measure.Chart.chartPushedRaw I β
           (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-        (chartPushedRaw (I := I) (M := M) β
-            (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
-          ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) β
+            (Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+          ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
             (chartTransitionEuclid (I := I) (M := M) β α y)) := by
   classical
-  set W : EuclN → ℝ := fun y => chartPushedRaw I β
+  set W : EuclN → ℝ := fun y => Integration.Measure.Chart.chartPushedRaw I β
     (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y with hW_def
-  set A : EuclN → ℝ := fun y => chartPushedRaw I β
+  set A : EuclN → ℝ := fun y => Integration.Measure.Chart.chartPushedRaw I β
     (fun x => if x ∈ (chartAt H α).source then
-      transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-        tensorChartComponentRaw (I := I) (M := M) g r s
+      Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
           (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
           α Q.1 Q.2 x
       else 0) y with hA_def
   set RHS : EuclN → ℝ := fun y =>
-    chartPushedRaw (I := I) (M := M) β
-        (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
-      ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) β
+        (Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+      ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
         (chartTransitionEuclid (I := I) (M := M) β α y) with hRHS_def
   change ∀ y, y ∉ chartOverlapEuclid (I := I) (M := M) β α →
@@ -1281,81 +1276,81 @@ private lemma chartLimitSection_transport_term_eq_off_overlap
     have hz_notin_sourceα : z ∉ (chartAt H α).source := by
       intro hz_sourceα
       exact hy_notin
-        ((mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
+        ((Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
           (I := I) (M := M) β α hy_target).mpr hz_sourceα)
     have hA_y : A y = 0 := by
       rw [hA_def]
       simp only
-      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
         ← hz_def, ite_eq_right hz_notin_sourceα]
     have hRHS_y : RHS y = 0 := by
       rw [hRHS_def]
       simp only
-      have h_cutα_zero : ((chartKernelCutoff (I := I) (M := M) α :
+      have h_cutα_zero : ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α :
           C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 0 :=
         image_eq_zero_of_notMem_tsupport (fun h =>
           hz_notin_sourceα
-            (chartKernelCutoff_tsupport_subset_source (I := I) (M := M) α h))
-      have h_coeff_zero : chartPushedRaw (I := I) (M := M) β
-          (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y = 0 := by
-        rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
-          ← hz_def, transportCoeffManifold_apply, h_cutα_zero]
+            (Spectral.Tensor.EllipticBridge.chartKernelCutoff_tsupport_subset_source (I := I) (M := M) α h))
+      have h_coeff_zero : Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) β
+          (Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y = 0 := by
+        rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+          ← hz_def, Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold_apply, h_cutα_zero]
         simp only [zero_mul, mul_zero]
       rw [h_coeff_zero, zero_mul]
     rw [hA_y, hRHS_y]
   · have hWy : W y = 0 := by
       rw [hW_def]
       simp only
-      exact chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target
+      exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target
     rw [hWy, zero_mul, zero_mul]
 
 open Classical in
 omit [BoundarylessManifold I M] in
 private lemma chartLimitSection_transport_term_aeEq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : Integration.L2.Hilbert.TensorL2 r s g)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (hF_L2 : Tendsto (fun n => (F n : TensorL2 r s g)) atTop (𝓝 u))
-    (β α : M) (P₀ Q : TensorCompIdx (E := E) r s) :
-    (fun y => chartPushedRaw I β
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (hF_L2 : Tendsto (fun n => (F n : Integration.L2.Hilbert.TensorL2 r s g)) atTop (𝓝 u))
+    (β α : M) (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    (fun y => Integration.Measure.Chart.chartPushedRaw I β
         (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-      chartPushedRaw I β
+      Integration.Measure.Chart.chartPushedRaw I β
         (fun x => if x ∈ (chartAt H α).source then
-          transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-            tensorChartComponentRaw (I := I) (M := M) g r s
+          Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
               (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
               α Q.1 Q.2 x
           else 0) y)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
-    (fun y => chartPushedRaw I β
+    (fun y => Integration.Measure.Chart.chartPushedRaw I β
         (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-      ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-          (tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
+      ((Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
+          (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) := by
   classical
-  set W : EuclN → ℝ := fun y => chartPushedRaw I β
+  set W : EuclN → ℝ := fun y => Integration.Measure.Chart.chartPushedRaw I β
     (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y with hW_def
-  set A : EuclN → ℝ := fun y => chartPushedRaw I β
+  set A : EuclN → ℝ := fun y => Integration.Measure.Chart.chartPushedRaw I β
     (fun x => if x ∈ (chartAt H α).source then
-      transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-        tensorChartComponentRaw (I := I) (M := M) g r s
+      Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
           (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
           α Q.1 Q.2 x
       else 0) y with hA_def
   set B : EuclN → ℝ := fun y =>
-    ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-        (tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
+    ((Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
+        (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y with hB_def
   set RHS : EuclN → ℝ := fun y =>
-    chartPushedRaw (I := I) (M := M) β
-        (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
-      ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) β
+        (Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+      ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
         (chartTransitionEuclid (I := I) (M := M) β α y) with hRHS_def
   have hB_eq : B =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] RHS := by
-    have h := chartTransitionTransportCLM_coeFn_aeEq (I := I) (M := M) r s α β
-      P₀ Q (tensorL2ChartComponent (I := I) (M := M) g r s u α Q)
+    have h := Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM_coeFn_aeEq (I := I) (M := M) r s α β
+      P₀ Q (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q)
     exact h.trans (Filter.EventuallyEq.of_eq rfl)
   have h_goal : (fun y => W y * A y)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] (fun y => W y * RHS y) := by
@@ -1375,61 +1370,61 @@ private lemma chartLimitSection_transport_term_aeEq
 open Classical in
 omit [BoundarylessManifold I M] in
 private lemma chartLimitSection_tensorL2ChartComponent_eq_transport_sum
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : Integration.L2.Hilbert.TensorL2 r s g)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (hF_L2 : Tendsto (fun n => (F n : TensorL2 r s g)) atTop (𝓝 u))
-    (α β : M) (P₀ : TensorCompIdx (E := E) r s) :
-    ((tensorL2ChartComponent (I := I) (M := M) g r s
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (hF_L2 : Tendsto (fun n => (F n : Integration.L2.Hilbert.TensorL2 r s g)) atTop (𝓝 u))
+    (α β : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
         (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α :
-          TensorL2 r s g) β P₀ :
+          Integration.L2.Hilbert.TensorL2 r s g) β P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
-      (fun y => chartPushedRaw I β
+      (fun y => Integration.Measure.Chart.chartPushedRaw I β
           (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-        ∑ Q : TensorCompIdx (E := E) r s,
-          ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-              (tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+          ((Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
+              (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
             EuclN → ℝ) y) := by
   classical
   refine (chartLimitSection_tensorL2ChartComponent_coeFn_aeEq
     (I := I) (M := M) g r s F hF_cauchy α β P₀).trans ?_
   have h_push : ∀ y : EuclN,
-      chartPushedRaw I β
+      Integration.Measure.Chart.chartPushedRaw I β
           (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-        chartPushedRaw I β
+        Integration.Measure.Chart.chartPushedRaw I β
           (fun x => if x ∈ (chartAt H α).source then
-            ∑ Q : TensorCompIdx (E := E) r s,
-              transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-                tensorChartComponentRaw (I := I) (M := M) g r s
+            ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+              Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
                   (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
                   α Q.1 Q.2 x
             else 0) y =
-        ∑ Q : TensorCompIdx (E := E) r s,
-          (chartPushedRaw I β
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+          (Integration.Measure.Chart.chartPushedRaw I β
               (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-            chartPushedRaw I β
+            Integration.Measure.Chart.chartPushedRaw I β
               (fun x => if x ∈ (chartAt H α).source then
-                transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-                  tensorChartComponentRaw (I := I) (M := M) g r s
+                Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+                  DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
                     (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
                     α Q.1 Q.2 x
               else 0) y) := by
     intro y
     have h_ite :
         (fun x => if x ∈ (chartAt H α).source then
-            ∑ Q : TensorCompIdx (E := E) r s,
-              transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-                tensorChartComponentRaw (I := I) (M := M) g r s
+            ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+              Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
                   (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
                   α Q.1 Q.2 x
             else 0) =
-          fun x => ∑ Q : TensorCompIdx (E := E) r s,
+          fun x => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
             (if x ∈ (chartAt H α).source then
-              transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-                tensorChartComponentRaw (I := I) (M := M) g r s
+              Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
                   (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
                   α Q.1 Q.2 x
             else 0) := by
@@ -1437,28 +1432,28 @@ private lemma chartLimitSection_tensorL2ChartComponent_eq_transport_sum
       by_cases hp : x ∈ (chartAt H α).source
       · simp only [ite_eq_left hp]
       · simp only [ite_eq_right hp, Finset.sum_const_zero]
-    rw [h_ite, chartPushedRaw_finsetSum (I := I) (M := M) β
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s)) _ y, Finset.mul_sum]
-  have h_terms : ∀ Q : TensorCompIdx (E := E) r s,
-      (fun y => chartPushedRaw I β
+    rw [h_ite, Spectral.Tensor.EllipticBridge.ChartTransition.chartPushedRaw_finsetSum (I := I) (M := M) β
+      (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)) _ y, Finset.mul_sum]
+  have h_terms : ∀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+      (fun y => Integration.Measure.Chart.chartPushedRaw I β
           (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-        chartPushedRaw I β
+        Integration.Measure.Chart.chartPushedRaw I β
           (fun x => if x ∈ (chartAt H α).source then
-            transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-              tensorChartComponentRaw (I := I) (M := M) g r s
+            Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+              DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
                 (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α)
                 α Q.1 Q.2 x
           else 0) y)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
-      (fun y => chartPushedRaw I β
+      (fun y => Integration.Measure.Chart.chartPushedRaw I β
           (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-        ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-            (tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
+        ((Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
+            (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) :=
     fun Q => chartLimitSection_transport_term_aeEq
       (I := I) (M := M) g r s u F hF_cauchy hF_L2 β α P₀ Q
-  have h_sum := finsetSum_ae_eq (I := I) (M := M) β
-    (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+  have h_sum := Spectral.Tensor.EllipticBridge.ChartTransition.finsetSum_ae_eq (I := I) (M := M) β
+    (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
     (fun Q _ => h_terms Q)
   refine Filter.EventuallyEq.trans (Filter.EventuallyEq.of_eq (funext h_push)) ?_
   refine h_sum.trans (Filter.EventuallyEq.of_eq ?_)
@@ -1467,23 +1462,23 @@ private lemma chartLimitSection_tensorL2ChartComponent_eq_transport_sum
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 lemma transportSum_eq_zero_ae_of_notMem_transportChartCenters
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
-    (α β : M) (P₀ : TensorCompIdx (E := E) r s)
-    (hα : α ∉ transportChartCenters (I := I) (M := M) β) :
-    (fun y => ∑ Q : TensorCompIdx (E := E) r s,
-        ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-            (tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : Integration.L2.Hilbert.TensorL2 r s g)
+    (α β : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
+    (hα : α ∉ Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β) :
+    (fun y => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+        ((Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
+            (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
-  have h_each : ∀ Q : TensorCompIdx (E := E) r s,
-      ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-          (tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
+  have h_each : ∀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+      ((Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
+          (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] (fun _ : EuclN => (0 : ℝ)) := by
     intro Q
-    have h_coeFn := chartTransitionTransportCLM_coeFn_aeEq (I := I) (M := M) r s α β P₀ Q (tensorL2ChartComponent (I := I) (M := M) g r s u α Q)
+    have h_coeFn := Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM_coeFn_aeEq (I := I) (M := M) r s α β P₀ Q (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q)
     refine h_coeFn.trans ?_
     have hΩ_open : IsOpen (chartOverlapEuclid (I := I) (M := M) β α) :=
       chartOverlapEuclid_isOpen (I := I) (M := M) β α
@@ -1498,9 +1493,9 @@ lemma transportSum_eq_zero_ae_of_notMem_transportChartCenters
         Set.inter_eq_left.mpr
           (chartOverlapEuclid_subset_chartTarget (I := I) (M := M) β α)]
     have h_on_overlap :
-        (fun y => chartPushedRaw (I := I) (M := M) β
-            (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
-          ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+        (fun y => Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) β
+            (Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+          ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
             (chartTransitionEuclid (I := I) (M := M) β α y))
           =ᵐ[(chartLebesgueMeasure (I := I) (M := M) β).restrict
@@ -1511,19 +1506,19 @@ lemma transportSum_eq_zero_ae_of_notMem_transportChartCenters
         tensorL2ChartComponentU_ae_zero_where_chartPushedPouWeight_zero
           (I := I) (M := M) g r s u α Q
       have h_gate_ite :
-          (fun y => if chartPushedPouWeight (I := I) (M := M) α y = 0 then
-              ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+          (fun y => if Spectral.Tensor.EllipticBridge.PouComponentBound.chartPushedPouWeight (I := I) (M := M) α y = 0 then
+              ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
             else 0)
             =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
             (fun _ : EuclN => (0 : ℝ)) := by
         filter_upwards [h_gate_target] with y hy
-        by_cases hw : chartPushedPouWeight (I := I) (M := M) α y = 0
+        by_cases hw : Spectral.Tensor.EllipticBridge.PouComponentBound.chartPushedPouWeight (I := I) (M := M) α y = 0
         · rw [ite_eq_left hw]; exact hy hw
         · rw [ite_eq_right hw]
       have h_gate_overlap :
-          (fun y => if chartPushedPouWeight (I := I) (M := M) α y = 0 then
-              ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+          (fun y => if Spectral.Tensor.EllipticBridge.PouComponentBound.chartPushedPouWeight (I := I) (M := M) α y = 0 then
+              ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
             else 0)
             =ᵐ[(volume : Measure EuclN).restrict
@@ -1545,13 +1540,13 @@ lemma transportSum_eq_zero_ae_of_notMem_transportChartCenters
       set z : M := (extChartAt I β).symm ((toEuclidean (E := E)).symm y)
         with hz_def
       have hz_sourceβ : z ∈ (chartAt H β).source :=
-        symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) β hy_target
+        Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) β hy_target
       have hz_sourceα : z ∈ (chartAt H α).source :=
-        (mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
+        (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
           (I := I) (M := M) β α hy_target).mp hy_mem
       have hsymm_target : (toEuclidean (E := E)).symm y ∈
           (extChartAt I β).target := by
-        rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
+        rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
         exact hy_target
       have hy_eq : (toEuclidean (E := E)) (extChartAt I β z) = y := by
         rw [hz_def, (extChartAt I β).right_inv hsymm_target]
@@ -1560,34 +1555,34 @@ lemma transportSum_eq_zero_ae_of_notMem_transportChartCenters
           (toEuclidean (E := E)) (extChartAt I α z) := by
         rw [← hy_eq]
         exact chartTransitionEuclid_eq_chartα_image (I := I) (M := M) β α hz_sourceβ
-      have h_coeff : chartPushedRaw (I := I) (M := M) β
-          (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y =
-          transportCoeffManifold (I := I) (M := M) r s α β P₀ Q z := by
-        rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target, ← hz_def]
-      by_cases hχβ : ((chartKernelCutoff (I := I) (M := M) β :
+      have h_coeff : Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) β
+          (Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y =
+          Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q z := by
+        rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target, ← hz_def]
+      by_cases hχβ : ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) β :
           C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 0
-      · rw [h_coeff, transportCoeffManifold_apply, hχβ]
+      · rw [h_coeff, Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold_apply, hχβ]
         ring
       · have hρα : ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 0 := by
           by_contra hρα_ne
-          exact hα (mem_transportChartCenters_of_pou_cutoff_ne
+          exact hα (Spectral.Tensor.EllipticBridge.ChartTransition.mem_transportChartCenters_of_pou_cutoff_ne
             (I := I) (M := M) β α hρα_ne hχβ)
-        have hw_zero : chartPushedPouWeight (I := I) (M := M) α
+        have hw_zero : Spectral.Tensor.EllipticBridge.PouComponentBound.chartPushedPouWeight (I := I) (M := M) α
             (chartTransitionEuclid (I := I) (M := M) β α y) = 0 := by
-          rw [hT_eq, chartPushedPouWeight_toEuclidean_extChartAt
+          rw [hT_eq, Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.chartPushedPouWeight_toEuclidean_extChartAt
             (I := I) (M := M) α hz_sourceα, hρα]
-        have hy_gate' : (if chartPushedPouWeight (I := I) (M := M) α
+        have hy_gate' : (if Spectral.Tensor.EllipticBridge.PouComponentBound.chartPushedPouWeight (I := I) (M := M) α
               (chartTransitionEuclid (I := I) (M := M) β α y) = 0 then
-            ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+            ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
               (chartTransitionEuclid (I := I) (M := M) β α y)
           else 0) = 0 := hy_gate
         rw [ite_eq_left hw_zero] at hy_gate'
         rw [hy_gate', mul_zero]
     have h_off_overlap : ∀ y, y ∉ chartOverlapEuclid (I := I) (M := M) β α →
-        chartPushedRaw (I := I) (M := M) β
-            (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
-          ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
+        Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) β
+            (Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y *
+          ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
             (chartTransitionEuclid (I := I) (M := M) β α y) = 0 := by
       intro y hy_notin
@@ -1597,24 +1592,24 @@ lemma transportSum_eq_zero_ae_of_notMem_transportChartCenters
         have hz_notin_sourceα : z ∉ (chartAt H α).source := by
           intro hz_sourceα
           exact hy_notin
-            ((mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
+            ((Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
               (I := I) (M := M) β α hy_target).mpr hz_sourceα)
-        have hχα_zero : ((chartKernelCutoff (I := I) (M := M) α :
+        have hχα_zero : ((Spectral.Tensor.EllipticBridge.chartKernelCutoff (I := I) (M := M) α :
             C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 0 :=
           image_eq_zero_of_notMem_tsupport (fun h =>
             hz_notin_sourceα
-              (chartKernelCutoff_tsupport_subset_source (I := I) (M := M) α h))
-        have h_coeff_zero : chartPushedRaw (I := I) (M := M) β
-            (transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y = 0 := by
-          rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
-            ← hz_def, transportCoeffManifold_apply, hχα_zero]
+              (Spectral.Tensor.EllipticBridge.chartKernelCutoff_tsupport_subset_source (I := I) (M := M) α h))
+        have h_coeff_zero : Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) β
+            (Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold (I := I) (M := M) r s α β P₀ Q) y = 0 := by
+          rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
+            ← hz_def, Spectral.Tensor.EllipticBridge.ChartTransition.transportCoeffManifold_apply, hχα_zero]
           ring
         rw [h_coeff_zero, zero_mul]
-      · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target,
+      · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target,
           zero_mul]
     exact Integration.Measure.ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩ_meas h_on_overlap h_off_overlap
-  have h_sum := finsetSum_ae_eq (I := I) (M := M) β
-    (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+  have h_sum := Spectral.Tensor.EllipticBridge.ChartTransition.finsetSum_ae_eq (I := I) (M := M) β
+    (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
     (fun Q _ => h_each Q)
   refine h_sum.trans (Filter.EventuallyEq.of_eq ?_)
   funext y
@@ -1622,149 +1617,148 @@ lemma transportSum_eq_zero_ae_of_notMem_transportChartCenters
 
 omit [BoundarylessManifold I M] in
 theorem globalLimitSection_toL2_eq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : Integration.L2.Hilbert.TensorL2 r s g)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (hF_L2 : Tendsto (fun n => (F n : TensorL2 r s g)) atTop (𝓝 u)) :
-    (globalLimitSection (I := I) (M := M) g r s F hF_cauchy : TensorL2 r s g) = u := by
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (hF_L2 : Tendsto (fun n => (F n : Integration.L2.Hilbert.TensorL2 r s g)) atTop (𝓝 u)) :
+    (globalLimitSection (I := I) (M := M) g r s F hF_cauchy : Integration.L2.Hilbert.TensorL2 r s g) = u := by
   classical
-  refine tensorL2_eq_of_chartComponent_eq (I := I) (M := M) g r s _ u
+  refine Spectral.Tensor.EllipticBridge.Representation.tensorL2_eq_of_chartComponent_eq (I := I) (M := M) g r s _ u
     (fun β P₀ => ?_)
   apply Lp.ext
   have h_coe_sum :
-      (globalLimitSection (I := I) (M := M) g r s F hF_cauchy : TensorL2 r s g) =
-        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      (globalLimitSection (I := I) (M := M) g r s F hF_cauchy : Integration.L2.Hilbert.TensorL2 r s g) =
+        ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
           (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α :
-            TensorL2 r s g) := by
-    rw [globalLimitSection, ← smoothToTensorL2_apply (I := I) (M := M) g r s,
+            Integration.L2.Hilbert.TensorL2 r s g) := by
+    rw [globalLimitSection, ← Integration.L2.Tensor.smoothToTensorL2_apply (I := I) (M := M) g r s,
       map_sum]
     refine Finset.sum_congr rfl (fun α _ => ?_)
-    rw [smoothToTensorL2_apply]
+    rw [Integration.L2.Tensor.smoothToTensorL2_apply]
   have h_lhs_sum :
-      tensorL2ChartComponent (I := I) (M := M) g r s
+      Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
           (globalLimitSection (I := I) (M := M) g r s F hF_cauchy :
-            TensorL2 r s g) β P₀ =
-        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          tensorL2ChartComponent (I := I) (M := M) g r s
+            Integration.L2.Hilbert.TensorL2 r s g) β P₀ =
+        ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
+          Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
             (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α :
-              TensorL2 r s g) β P₀ := by
-    rw [← tensorL2ChartComponentCLM_apply (I := I) (M := M) g r s β P₀,
+              Integration.L2.Hilbert.TensorL2 r s g) β P₀ := by
+    rw [← Integration.L2.Tensor.tensorL2ChartComponentCLM_apply (I := I) (M := M) g r s β P₀,
       h_coe_sum, map_sum]
     refine Finset.sum_congr rfl (fun α _ => ?_)
-    rw [tensorL2ChartComponentCLM_apply]
+    rw [Integration.L2.Tensor.tensorL2ChartComponentCLM_apply]
   rw [h_lhs_sum]
-  refine (coeFn_finsetSum_chartL2 (I := I) (M := M) β
-    (chartAtlasPOUFinset (I := I) (M := M))
-    (fun α => tensorL2ChartComponent (I := I) (M := M) g r s
+  refine (Spectral.Tensor.EllipticBridge.ChartTransition.coeFn_finsetSum_chartL2 (I := I) (M := M) β
+    (Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M))
+    (fun α => Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
       (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α :
-        TensorL2 r s g) β P₀)).trans ?_
+        Integration.L2.Hilbert.TensorL2 r s g) β P₀)).trans ?_
   have h_lhs_terms :
-      (fun y => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        ((tensorL2ChartComponent (I := I) (M := M) g r s
+      (fun y => ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
+        ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
             (chartLimitSection (I := I) (M := M) g r s F hF_cauchy α :
-              TensorL2 r s g) β P₀ :
+              Integration.L2.Hilbert.TensorL2 r s g) β P₀ :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
-      (fun y => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        (chartPushedRaw I β
+      (fun y => ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
+        (Integration.Measure.Chart.chartPushedRaw I β
             (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-          ∑ Q : TensorCompIdx (E := E) r s,
-            ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-                (tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
+          ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+            ((Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
+                (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
               EuclN → ℝ) y)) :=
-    finsetSum_ae_eq (I := I) (M := M) β
-      (chartAtlasPOUFinset (I := I) (M := M))
+    Spectral.Tensor.EllipticBridge.ChartTransition.finsetSum_ae_eq (I := I) (M := M) β
+      (Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M))
       (fun α _ => chartLimitSection_tensorL2ChartComponent_eq_transport_sum
         (I := I) (M := M) g r s u F hF_cauchy hF_L2 α β P₀)
   refine h_lhs_terms.trans ?_
   refine Filter.EventuallyEq.symm
-    ((tensorL2ChartComponent_ae_eq_pou_transport_sum (I := I) (M := M)
+    ((Spectral.Tensor.EllipticBridge.PouComponentBound.tensorL2ChartComponent_ae_eq_pou_transport_sum (I := I) (M := M)
       g r s u β P₀).trans ?_)
-  have h_subset : transportChartCenters (I := I) (M := M) β ⊆
-      chartAtlasPOUFinset (I := I) (M := M) :=
-    transportChartCenters_subset_chartAtlasPOU_finset (I := I) (M := M) β
+  have h_subset : Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β ⊆
+      Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) :=
+    Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.transportChartCenters_subset_chartAtlasPOU_finset (I := I) (M := M) β
   set G : M → EuclN → ℝ := fun α y =>
-    chartPushedRaw I β
+    Integration.Measure.Chart.chartPushedRaw I β
         (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-      ∑ Q : TensorCompIdx (E := E) r s,
-        ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-            (tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
+      ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+        ((Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
+            (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y
     with hG_def
   have h_rhs_eq :
-      (fun y => chartPushedRaw I β
+      (fun y => Integration.Measure.Chart.chartPushedRaw I β
           (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-        ∑ γ ∈ transportChartCenters (I := I) (M := M) β,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            ((chartTransitionTransportCLM (I := I) (M := M) r s γ β P₀ Q
-                (tensorL2ChartComponent (I := I) (M := M) g r s u γ Q) :
+        ∑ γ ∈ Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β,
+          ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+            ((Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s γ β P₀ Q
+                (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u γ Q) :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
               EuclN → ℝ) y) =
-        fun y => ∑ γ ∈ transportChartCenters (I := I) (M := M) β, G γ y := by
+        fun y => ∑ γ ∈ Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β, G γ y := by
     funext y
     rw [Finset.mul_sum]
   rw [h_rhs_eq]
-  have h_union : chartAtlasPOUFinset (I := I) (M := M) =
-      transportChartCenters (I := I) (M := M) β ∪
-        (chartAtlasPOUFinset (I := I) (M := M) \
-          transportChartCenters (I := I) (M := M) β) :=
+  have h_union : Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) =
+      Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β ∪
+        (Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) \
+          Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β) :=
     (Finset.union_sdiff_of_subset h_subset).symm
-  have h_disjoint : Disjoint (transportChartCenters (I := I) (M := M) β)
-      (chartAtlasPOUFinset (I := I) (M := M) \
-        transportChartCenters (I := I) (M := M) β) :=
+  have h_disjoint : Disjoint (Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β)
+      (Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) \
+        Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β) :=
     Finset.disjoint_sdiff
-  have h_split : (fun y => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  have h_split : (fun y => ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         G α y) =
-      fun y => (∑ γ ∈ transportChartCenters (I := I) (M := M) β, G γ y) +
-        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M) \
-            transportChartCenters (I := I) (M := M) β, G α y := by
+      fun y => (∑ γ ∈ Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β, G γ y) +
+        ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) \
+            Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β, G α y := by
     funext y
     conv_lhs => rw [h_union]
     rw [Finset.sum_union h_disjoint]
   rw [h_split]
-  have h_extra : (fun y => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M) \
-          transportChartCenters (I := I) (M := M) β, G α y)
+  have h_extra : (fun y => ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) \
+          Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β, G α y)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] (fun _ : EuclN => (0 : ℝ)) := by
-    have h_each : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M) \
-        transportChartCenters (I := I) (M := M) β,
+    have h_each : ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) \
+        Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β,
         G α =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] (fun _ : EuclN => (0 : ℝ)) := by
       intro α hα
-      have hα_notin : α ∉ transportChartCenters (I := I) (M := M) β :=
+      have hα_notin : α ∉ Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β :=
         (Finset.mem_sdiff.mp hα).2
       have h_zero := transportSum_eq_zero_ae_of_notMem_transportChartCenters
         (I := I) (M := M) g r s u α β P₀ hα_notin
       filter_upwards [h_zero] with y hy
       rw [hG_def]
-      change chartPushedRaw I β
+      change Integration.Measure.Chart.chartPushedRaw I β
           (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-        ∑ Q : TensorCompIdx (E := E) r s,
-          ((chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
-              (tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+          ((Spectral.Tensor.EllipticBridge.ChartTransition.chartTransitionTransportCLM (I := I) (M := M) r s α β P₀ Q
+              (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α Q) :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y =
         (0 : ℝ)
       rw [hy, mul_zero]
-    have h_sum := finsetSum_ae_eq (I := I) (M := M) β
-      (chartAtlasPOUFinset (I := I) (M := M) \
-        transportChartCenters (I := I) (M := M) β)
+    have h_sum := Spectral.Tensor.EllipticBridge.ChartTransition.finsetSum_ae_eq (I := I) (M := M) β
+      (Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) \
+        Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β)
       (fun α hα => h_each α hα)
     refine h_sum.trans (Filter.EventuallyEq.of_eq ?_)
     funext y
     rw [Finset.sum_const_zero]
   filter_upwards [h_extra] with y hy
-  rw [show (∑ α ∈ chartAtlasPOUFinset (I := I) (M := M) \
-        transportChartCenters (I := I) (M := M) β, G α y) = 0 from hy,
+  rw [show (∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) \
+        Spectral.Tensor.EllipticBridge.ChartTransition.transportChartCenters (I := I) (M := M) β, G α y) = 0 from hy,
     add_zero]
 
-end TensorSpectral
-end Parabolic
+
+end Sobolev.Embedding.Tensor
 
 namespace Sobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1775,23 +1769,21 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [BoundarylessManifold I M] in
 theorem exists_smooth_limit_of_allOrder_sobolev_cauchy
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : Integration.L2.Hilbert.TensorL2 r s g)
     (F : ℕ → SmoothCcTensor g r s)
     (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (hF_L2 : Tendsto (fun n => (F n : TensorL2 r s g)) atTop (𝓝 u)) :
-    ∃ T : SmoothCcTensor g r s, (T : TensorL2 r s g) = u :=
+      CauchySeq (fun n => TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
+    (hF_L2 : Tendsto (fun n => (F n : Integration.L2.Hilbert.TensorL2 r s g)) atTop (𝓝 u)) :
+    ∃ T : SmoothCcTensor g r s, (T : Integration.L2.Hilbert.TensorL2 r s g) = u :=
   ⟨globalLimitSection (I := I) (M := M) g r s F hF_cauchy,
     globalLimitSection_toL2_eq (I := I) (M := M) g r s u F hF_cauchy hF_L2⟩
 
 end Sobolev
 
-namespace Parabolic
-namespace TensorSpectral
+namespace Sobolev.Embedding.Tensor
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1800,8 +1792,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M]
 
-end TensorSpectral
-end Parabolic
+
+end Sobolev.Embedding.Tensor
 
 end Analysis
 end DifferentialGeometry

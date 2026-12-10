@@ -19,9 +19,9 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem carriesFundamentalGroupOnto_or_boundsDiskIn_of_disjoint
     {S K G : Set E3} (hS : IsTopologicalSolidTorus S) (hT : IsPLTorus (frontier S))
-    (hK : IsPLSphere 1 K) (hKS : K ⊆ frontier S) (hKgen : CarriesFundamentalGroupOnto K S)
+    (hK : IsPLSphere 1 K) (hKS : K ⊆ frontier S) (hKgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K S)
     (hG : IsPLSphere 1 G) (hGS : G ⊆ frontier S) (hGK : Disjoint G K) :
-    CarriesFundamentalGroupOnto G S ∨ boundsDiskIn G (frontier S) := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto G S ∨ boundsDiskIn G (frontier S) := by
   have hSc : IsClosed S := by
     obtain ⟨φ⟩ := hS
     have : CompactSpace S := φ.symm.compactSpace

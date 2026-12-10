@@ -7,9 +7,9 @@ public section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,8 +27,8 @@ theorem centralVariationAcceleration_eq_of_endpoint_germ
     have hueq : (fun r ↦ f r b) =ᶠ[𝓝 u] beta := hu
     exact congrArg (fun L : TangentSpace 𝓘(ℝ, ℝ) (u : ℝ) →L[ℝ] TangentSpace I (f u b) ↦ L (1 : ℝ))
       (hueq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
-  exact covDerivAlong_congr_curve g
+  exact Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve g
     (fun u ↦ mfderiv 𝓘(ℝ, ℝ) I (fun r ↦ f r b) u (1 : ℝ))
     (fun u ↦ mfderiv 𝓘(ℝ, ℝ) I beta u (1 : ℝ)) heq hvel
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

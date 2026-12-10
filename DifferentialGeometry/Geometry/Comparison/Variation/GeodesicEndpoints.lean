@@ -9,14 +9,14 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -25,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem secondVariation_curveEnergy_geodesicEndpoints
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 < L)
     (hcentral : IsGeodesicOn (I := I) g (f 0) (Icc 0 L))
     (hinitial : HasGeodesicEquationAt (I := I) g (fun s => f s 0) 0)
     (hterminal : HasGeodesicEquationAt (I := I) g (fun s => f s L) 0) :
@@ -35,7 +35,7 @@ theorem secondVariation_curveEnergy_geodesicEndpoints
   have h := secondVariation_curveEnergy_eq_indexForm_add_boundary g f L hf hL hcentral
   have h0 := centralVariationAcceleration_eq_zero_of_geodesicEndpoint g f hf 0 hinitial
   have h1 := centralVariationAcceleration_eq_zero_of_geodesicEndpoint g f hf L hterminal
-  simpa only [DifferentialGeometry.Geometry.Riemannian.Variation.secondVariationBoundary,
+  simpa only [DifferentialGeometry.Geometry.Comparison.Variation.secondVariationBoundary,
     h0, h1, map_zero, zero_apply, add_zero, sub_zero] using h
 
 def centralCurvatureDensity (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (t : ℝ) : ℝ :=
@@ -56,7 +56,7 @@ lemma indexFormIntegrand_eq_neg_centralCurvatureDensity
 
 theorem secondVariation_curveEnergy_parallel_geodesicEndpoints
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 < L)
     (hcentral : IsGeodesicOn (I := I) g (f 0) (Icc 0 L))
     (hinitial : HasGeodesicEquationAt (I := I) g (fun s => f s 0) 0)
     (hterminal : HasGeodesicEquationAt (I := I) g (fun s => f s L) 0)
@@ -79,7 +79,7 @@ theorem secondVariation_curveEnergy_parallel_geodesicEndpoints
 
 theorem secondVariation_curveEnergy_neg_of_parallel_geodesicEndpoints
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 < L)
     (hcentral : IsGeodesicOn (I := I) g (f 0) (Icc 0 L))
     (hinitial : HasGeodesicEquationAt (I := I) g (fun s => f s 0) 0)
     (hterminal : HasGeodesicEquationAt (I := I) g (fun s => f s L) 0)
@@ -102,4 +102,4 @@ theorem secondVariation_curveEnergy_neg_of_parallel_geodesicEndpoints
     hcentral hinitial hterminal hparallel).deriv]
   linarith
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

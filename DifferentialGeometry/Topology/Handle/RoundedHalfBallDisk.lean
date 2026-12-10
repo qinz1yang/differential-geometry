@@ -411,7 +411,7 @@ theorem exists_partialDiffeomorph_roundedHalfBall_disk (n : ℕ) {ε : ℝ}
     exact (hgeq x hx).symm.trans ((congrArg Subtype.val hxy).trans (hgeq y hy))
   have hzero : (0 : E) ∈ U := hball (by change ‖(0 : E)‖ ^ 2 ≤ (1 : ℝ) ^ 2; simp)
   obtain ⟨ψ, hψs, _, hψ⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hg hU ⟨0, hzero⟩ hginj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hg hU ⟨0, hzero⟩ hginj
   refine ⟨D, ψ, hDb, hDs, ?_, ?_⟩
   · rw [hψs]
     intro x hx

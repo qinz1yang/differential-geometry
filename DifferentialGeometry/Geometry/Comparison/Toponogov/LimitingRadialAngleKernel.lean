@@ -54,7 +54,7 @@ def limitingRadialAngleKernel
     (hL : ∀ i, 0 < L i) (hrad : IsRadialFamily z L gamma)
     (hmin : ∀ i, ∀ s ∈ Ioc 0 (L i), ∀ t ∈ Ioc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|)
     (hmono : ∀ i j, i ≠ j → CoordinatewiseNonincreasingOn (L i) (L j) (radialComparisonAngle gamma i j)) :
-    AngleKernel ι where
+    DifferentialGeometry.Topology.MetricSpace.AngleKernel ι where
   angle := limitingRadialAngle L gamma
   nonneg := fun i j => (limitingRadialAngle_mem_Icc gamma (hL i) (hL j)).1
   self := fun i => limitingRadialAngle_self (hL i) (hmin i)

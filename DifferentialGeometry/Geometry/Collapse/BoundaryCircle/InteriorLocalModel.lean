@@ -13,19 +13,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -176,15 +175,15 @@ end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-namespace BoundaryStage
+namespace BoundaryCircle
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -196,25 +195,25 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {M : BoundaryCompletion W g}
   {Bscale : BoundaryScale W g w Λ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
-  {Φ : Slots P M F} {D : AugmentedData P M Bscale F Φ}
-  {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
+  {Φ : BoundaryStage.Slots P M F} {D : BoundaryStage.AugmentedData P M Bscale F Φ}
+  {Γ Sg eg : Fin 3 → ℝ} {DP : BoundaryStage.AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
+local notation "BI" => BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-namespace InteriorLocalModel
+
 
 theorem mem_slimEnd_of_frontier_piece
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
-    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
-        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
-      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (hmap : Φ.stageMap = BoundaryStage.boundaryOriginalMap P M Bscale F)
+    (hcore : ∀ st, ⋃ m ∈ {m : BoundaryStage.MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        BoundaryStage.markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      BoundaryStage.markerCore7 M Bscale F m ⊆ Φ.stageCore st)
     (htr : boundaryTransportBall M Bscale β Δ V b)
     (hztm : boundaryTransportZeroBallMetrics M F)
-    {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    {Bs : BoundaryStage.Bases C.toChain}
+    (WF : BoundaryStage.BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : BoundaryStage.CompactSlimChoice Bs)
     {p : W.Carrier} (hpS : p ∈ frontier Kc.piece) (hpM₁ : p ∉ frontier C.toChain.zeroDomainCuspCoreInteriorComplement)
     (hpM₂ : p ∈ Kc.M₂) :
     ∃ (j : Fin Kc.arcCount) (e : Bool), p ∈ Kc.edgeFaceSet (Sum.inr (Sum.inr (j, e)))  := by
@@ -227,13 +226,13 @@ theorem mem_slimEnd_of_frontier_piece
   obtain ⟨t, ht01, htp⟩ := hj
   by_cases ht0 : t = 0
   · refine ⟨j, false, hpX, ?_⟩
-    change C.toChain.stageMap 2 p = Kc.arc j (CompactSlimChoice.arcEnd false)
-    simp only [CompactSlimChoice.arcEnd, Bool.false_eq_true, ↓reduceIte]
+    change C.toChain.stageMap 2 p = Kc.arc j (BoundaryStage.CompactSlimChoice.arcEnd false)
+    simp only [BoundaryStage.CompactSlimChoice.arcEnd, Bool.false_eq_true, ↓reduceIte]
     rw [← htp, ht0]
   by_cases ht1 : t = 1
   · refine ⟨j, true, hpX, ?_⟩
-    change C.toChain.stageMap 2 p = Kc.arc j (CompactSlimChoice.arcEnd true)
-    simp only [CompactSlimChoice.arcEnd, ↓reduceIte]
+    change C.toChain.stageMap 2 p = Kc.arc j (BoundaryStage.CompactSlimChoice.arcEnd true)
+    simp only [BoundaryStage.CompactSlimChoice.arcEnd, ↓reduceIte]
     rw [← htp, ht1]
   exfalso
   have htI : t ∈ Ioo (0 : ℝ) 1 :=
@@ -263,7 +262,7 @@ theorem mem_slimEnd_of_frontier_piece
   have hpM1 : p ∈ interior C.toChain.zeroDomainCuspCoreInteriorComplement := by
     rw [← self_sdiff_frontier]
     exact ⟨hpM₂.1, hpM₁⟩
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (BoundaryStageChainWithBounds.contMDiff_stageMap C hmap hcore htr hztm 2).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (BoundaryStage.FacesLabelsLayer.BoundaryStageChainWithBounds.contMDiff_stageMap C hmap hcore htr hztm 2).continuous
   have hG : IsOpen (Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.zeroDomainCuspCoreInteriorComplement) :=
     ((Bs.isOpen_source 2 (by decide)).inter (hN.preimage hf₃)).inter isOpen_interior
   have hpG : p ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.zeroDomainCuspCoreInteriorComplement :=
@@ -277,8 +276,8 @@ theorem mem_slimEnd_of_frontier_piece
 
 
 theorem exists_label_of_mem_frontier_M₂
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (hmap : Φ.stageMap = BoundaryStage.boundaryOriginalMap P M Bscale F)
     (hcusp : ∀ (r : ℝ), 0 < r →
       1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
       ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -286,23 +285,23 @@ theorem exists_label_of_mem_frontier_M₂
     (hcircle : boundaryCircleHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hedge : boundaryEdgeHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hslim : boundarySlimHeightAlignment θ P.toBoundaryCollar M Bscale F)
-    (hrow0 : DP.circleRow = circleRow P M Bscale F (h := hcircle))
-    (hrow1 : DP.edgeRow = edgeRow P M Bscale F (h := hedge))
-    (hrow2 : DP.slimRow = slimRow P M Bscale F (h := hslim))
-    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
-        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
-      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
-    (hzt : ∀ (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
-      zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
+    (hrow0 : DP.circleRow = BoundaryStage.circleRow P M Bscale F (h := hcircle))
+    (hrow1 : DP.edgeRow = BoundaryStage.edgeRow P M Bscale F (h := hedge))
+    (hrow2 : DP.slimRow = BoundaryStage.slimRow P M Bscale F (h := hslim))
+    (hcore : ∀ st, ⋃ m ∈ {m : BoundaryStage.MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        BoundaryStage.markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      BoundaryStage.markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (hzt : ∀ (k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
+      BoundaryStage.zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
     (htr : boundaryTransportBall M Bscale β Δ V b)
     (hztm : boundaryTransportZeroBallMetrics M F)
-    {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    {Bs : BoundaryStage.Bases C.toChain}
+    (WF : BoundaryStage.BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryStage.BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) {p : W.Carrier}
+    (hθ : θ < 1 / 100) (Kc : BoundaryStage.CompactSlimChoice Bs) {p : W.Carrier}
     (hp : p ∈ frontier Kc.M₂) (hpM : p ∈ Kc.M₂) : ∃ ℓ, p ∈ Kc.edgeFaceSet ℓ  := by
-  obtain ⟨-, hG2', -⟩ := slimCut_faces Z Kc.slimCut
+  obtain ⟨-, hG2', -⟩ := BoundaryStage.slimCut_faces Z Kc.slimCut
   have hG2 : frontier Kc.M₂ = (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece) ∪
       (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) := hG2'
   have hF4c := C.frontier_M₁ hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ
@@ -319,9 +318,9 @@ theorem exists_label_of_mem_frontier_M₂
 
 
 theorem interiorConfig_localData
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
     (h0 : Φ.stageTags 0 = Finset.univ)
-    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
+    (hmap : Φ.stageMap = BoundaryStage.boundaryOriginalMap P M Bscale F)
     (hcusp : ∀ (r : ℝ), 0 < r →
       1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
       ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -329,41 +328,41 @@ theorem interiorConfig_localData
     (hcircle : boundaryCircleHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hedge : boundaryEdgeHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hslim : boundarySlimHeightAlignment θ P.toBoundaryCollar M Bscale F)
-    (hrow0 : DP.circleRow = circleRow P M Bscale F (h := hcircle))
-    (hrow1 : DP.edgeRow = edgeRow P M Bscale F (h := hedge))
-    (hrow2 : DP.slimRow = slimRow P M Bscale F (h := hslim))
-    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
-        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
-      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
-    (hzt : ∀ (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
-      zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
+    (hrow0 : DP.circleRow = BoundaryStage.circleRow P M Bscale F (h := hcircle))
+    (hrow1 : DP.edgeRow = BoundaryStage.edgeRow P M Bscale F (h := hedge))
+    (hrow2 : DP.slimRow = BoundaryStage.slimRow P M Bscale F (h := hslim))
+    (hcore : ∀ st, ⋃ m ∈ {m : BoundaryStage.MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        BoundaryStage.markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      BoundaryStage.markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (hzt : ∀ (k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
+      BoundaryStage.zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
     (htr : boundaryTransportBall M Bscale β Δ V b)
     (hztm : boundaryTransportZeroBallMetrics M F)
-    {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    {Bs : BoundaryStage.Bases C.toChain}
+    (WF : BoundaryStage.BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryStage.BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
+    (hθ : θ < 1 / 100) (Kc : BoundaryStage.CompactSlimChoice Bs)
     (hsat : Kc.remainder =
       Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder))
     (hRP : Kc.edgePiece ∩ Kc.remainder ⊆ Kc.verticalFace) (hPe : IsClosed Kc.edgePiece)
     {y : BoundaryAmbient BI (Fin P.cusp.count)}
-    (hy : y ∈ C.toChain.stageMap 0 '' Kc.remainder) (hL : circleLabelsAt Kc y = ∅) :
+    (hy : y ∈ C.toChain.stageMap 0 '' Kc.remainder) (hL : BoundaryStage.circleLabelsAt Kc y = ∅) :
     ∃ (U : Set W.Carrier) (O : Set (BoundaryAmbient BI (Fin P.cusp.count)))
-      (φ : CircleFaceLabel Kc →
+      (φ : BoundaryStage.CircleFaceLabel Kc →
         BoundaryAmbient BI (Fin P.cusp.count) → ℝ),
       IsOpen U ∧ Bs.fibre 0 y ⊆ U ∧ IsOpen O ∧ y ∈ O ∧
-      (∀ f ∈ circleLabelsAt Kc y, ContDiffOn ℝ ∞ (φ f) O ∧ φ f y = 0) ∧
+      (∀ f ∈ BoundaryStage.circleLabelsAt Kc y, ContDiffOn ℝ ∞ (φ f) O ∧ φ f y = 0) ∧
       (∀ p ∈ Bs.source 0 ∩ U, p ∈ Kc.remainder ↔
-        ∀ f ∈ circleLabelsAt Kc y, φ f (C.toChain.stageMap 0 p) ≤ 0) ∧
-      (∀ f ∈ circleLabelsAt Kc y, ∀ p ∈ Kc.remainder ∩ U,
-        p ∈ circleFaceSet Kc f ↔ φ f (C.toChain.stageMap 0 p) = 0) ∧
+        ∀ f ∈ BoundaryStage.circleLabelsAt Kc y, φ f (C.toChain.stageMap 0 p) ≤ 0) ∧
+      (∀ f ∈ BoundaryStage.circleLabelsAt Kc y, ∀ p ∈ Kc.remainder ∩ U,
+        p ∈ BoundaryStage.circleFaceSet Kc f ↔ φ f (C.toChain.stageMap 0 p) = 0) ∧
       (∀ p ∈ Bs.fibre 0 y, Surjective fun v : TangentSpace W.model p =>
-        fun f : circleLabelsAt Kc y =>
+        fun f : BoundaryStage.circleLabelsAt Kc y =>
           mvfderiv W.model (fun q => φ f (C.toChain.stageMap 0 q)) p v)  := by
-  have hFM : Bs.fibre 0 y ⊆ Kc.M₂ := circleFibre_subset_M₂ hsat hy
-  have hFR : Bs.fibre 0 y ⊆ Kc.remainder := circleFibre_subset_remainder hsat hy
-  have hdisj := BoundaryStageChainWithBounds.fibre_disjoint_faces_of_labels_empty C h0 hFM hL
+  have hFM : Bs.fibre 0 y ⊆ Kc.M₂ := BoundaryStage.circleFibre_subset_M₂ hsat hy
+  have hFR : Bs.fibre 0 y ⊆ Kc.remainder := BoundaryStage.circleFibre_subset_remainder hsat hy
+  have hdisj := BoundaryStage.fibre_disjoint_faces_of_labels_empty C h0 hFM hL
   have hFint : ∀ q ∈ Bs.fibre 0 y, q ∈ interior Kc.M₂ := by
     intro q hq
     rw [← self_sdiff_frontier]
@@ -373,7 +372,7 @@ theorem interiorConfig_localData
     exact Set.disjoint_left.mp (hdisj (Sum.inl ℓ)) hq hℓ
   have hFP : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.edgePiece := fun q hq hqP =>
     Set.disjoint_left.mp (hdisj (Sum.inr ())) hq (hRP ⟨hqP, hFR hq⟩)
-  have hnone : ∀ f, f ∉ circleLabelsAt Kc y := fun f hf => by
+  have hnone : ∀ f, f ∉ BoundaryStage.circleLabelsAt Kc y := fun f hf => by
     rw [hL] at hf
     exact Finset.notMem_empty f hf
   refine ⟨interior Kc.M₂ ∩ Kc.edgePieceᶜ, univ, fun _ _ => 0,
@@ -387,8 +386,8 @@ theorem interiorConfig_localData
 
 
 
-end InteriorLocalModel
 
-end BoundaryStage
+
+end BoundaryCircle
 
 end DifferentialGeometry.Geometry.Collapse

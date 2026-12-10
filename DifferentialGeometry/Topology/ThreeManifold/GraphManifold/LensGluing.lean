@@ -223,10 +223,10 @@ theorem lensMatrix_det : (lensMatrix p q hpq).det = -1 := by
   linear_combination -(lensCoeff_spec p q hpq)
 
 def lensMatrixUnit : GL (Fin 2) ℤ :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.PrimitiveSlope.unitOfDet (lensMatrix p q hpq) (Or.inr (lensMatrix_det p q hpq))
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.unitOfDet (lensMatrix p q hpq) (Or.inr (lensMatrix_det p q hpq))
 
 def lensMatching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq)
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq)
 
 omit [NeZero p] in
 theorem lensMatching_apply (t : Torus) :
@@ -236,24 +236,24 @@ theorem lensMatching_apply (t : Torus) :
 theorem lensRight_seamMap_lensMatching (t : Torus) {s : ℝ} (h₁ : -1 ≤ s) (h₂ : s ≤ 1) :
     (lensRightCover p q hpq).seamMap (lensMatching p q hpq t, -s) =
       (lensLeftCover p q hpq).seamMap (t, s) := by
-  have hu : (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ p =
+  have hu : (t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ p =
       (lensMatching p q hpq t).2 := by
-    rw [lensMatching_apply, DifferentialGeometry.Analysis.Circle.mul_zpow_pow, DifferentialGeometry.Circle.circleRootOf_pow]
+    rw [lensMatching_apply, DifferentialGeometry.Analysis.Circle.mul_zpow_pow, DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow]
   rw [TwistedCover.seamMap_eq_cover _ (y := (lensMatching p q hpq t, -s)) hu]
-  have hv : (lensMatching p q hpq t).1 * (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q =
-      Circle.circleRootOf p t.2 := by
-    have h := DifferentialGeometry.Analysis.Circle.zpow_mul_zpow_eq_of_bezout p q t.1 (Circle.circleRootOf p t.2) (lensCoeff_spec p q hpq)
-    rw [DifferentialGeometry.Circle.circleRootOf_pow] at h
+  have hv : (lensMatching p q hpq t).1 * (t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q =
+      Analysis.SpecialFunctions.Circle.circleRootOf p t.2 := by
+    have h := DifferentialGeometry.Analysis.Circle.zpow_mul_zpow_eq_of_bezout p q t.1 (Analysis.SpecialFunctions.Circle.circleRootOf p t.2) (lensCoeff_spec p q hpq)
+    rw [DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow] at h
     exact h
   change lensCover p q hpq (sphereSwap (cliffordSeamMap (((lensMatching p q hpq t).1 *
-    (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q,
-    t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq), -s))) =
-    lensCover p q hpq (cliffordSeamMap ((t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq,
-      Circle.circleRootOf p t.2), s))
+    (t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q,
+    t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq), -s))) =
+    lensCover p q hpq (cliffordSeamMap ((t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq,
+      Analysis.SpecialFunctions.Circle.circleRootOf p t.2), s))
   rw [hv]
   exact congrArg (lensCover p q hpq)
-    (sphereSwap_cliffordSeamMap_swap (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq,
-      Circle.circleRootOf p t.2) h₁ h₂)
+    (sphereSwap_cliffordSeamMap_swap (t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq,
+      Analysis.SpecialFunctions.Circle.circleRootOf p t.2) h₁ h₂)
 
 abbrev LensCut : Type := (lensLeftCover p q hpq).pieceSet ⊕ (lensRightCover p q hpq).pieceSet
 

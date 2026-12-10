@@ -14,9 +14,9 @@ open scoped Manifold ContDiff Bundle ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open Riemannian.Exponential (hyperbolicComparison contMDiff_hyperbolicComparison
+open DifferentialGeometry.Geometry.Exponential (hyperbolicComparison contMDiff_hyperbolicComparison
   isLocalDiffeomorph_hyperbolicComparison hyperbolicComparison_inner)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -32,7 +32,7 @@ private theorem mfderiv_proj_comp
     (v : TangentSpace I₃ x) :
     mfderiv I₃ I ((UniversalCover.proj : UniversalCover M → M) ∘ f) x v =
       mfderiv I₃ I f x v := by
-  have hp := Riemannian.Topology.UniversalCover.proj_hasMFDerivAt_id (I := I) (f x)
+  have hp := DifferentialGeometry.Topology.Covering.UniversalCover.proj_hasMFDerivAt_id (I := I) (f x)
   exact (mfderiv_comp_apply x hp.mdifferentiableAt hf v).trans
     (congrArg (fun L : E₃ →L[ℝ] E₃ => L (mfderiv I₃ I f x v)) hp.mfderiv)
 
@@ -45,8 +45,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
     Curvature.metricRm04StandardAt g x X Y Y X =
       κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def normalizedUniversalCoverProjection :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -96,8 +96,8 @@ def normalizedUniversalCoverProjection :
   exact ⟨fun y => UniversalCover.proj (e (J y)),
     UniversalCover.proj_isCoveringMap.continuous.comp (e.continuous.comp J.continuous)⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp] theorem normalizedUniversalCoverProjection_apply :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -127,8 +127,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   intro i y
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def normalizedUniversalCoverProjectiveQuotientHomeomorph :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -153,8 +153,8 @@ def normalizedUniversalCoverProjectiveQuotientHomeomorph :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-      letI := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+      letI := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) σ.range
       MulAction.orbitRel.Quotient σ.range H₃ ≃ₜ M := by
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -182,8 +182,8 @@ def normalizedUniversalCoverProjectiveQuotientHomeomorph :
   exact (Hyperboloid.projectiveQuotientHomeomorph 2 ρ).trans
     (normalizedUniversalCoverQuotientHomeomorph g hg κ hκ x₀ hsec i)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp] theorem normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -208,8 +208,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-      letI := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+      letI := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) σ.range
       ∀ y : H₃, normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i
         (Quotient.mk (MulAction.orbitRel σ.range H₃) y) = normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i y := by
   dsimp only
@@ -221,8 +221,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
     normalizedUniversalCoverQuotientHomeomorph_apply_mk]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp] theorem normalizedUniversalCoverProjectiveQuotientHomeomorph_symm_apply_projection :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -247,8 +247,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-      letI := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+      letI := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) σ.range
       ∀ y : H₃, (normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i).symm
         (UniversalCover.proj (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i
           (Hyperboloid.hUpperIsometryEquiv 3 y))) = Quotient.mk (MulAction.orbitRel σ.range H₃) y := by
@@ -259,8 +259,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   rw [← normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg κ hκ x₀ hsec i y,
     Homeomorph.symm_apply_apply]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedUniversalCoverProjection_isLocalDiffeomorph :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -320,8 +320,8 @@ theorem normalizedUniversalCoverProjection_isLocalDiffeomorph :
   exact isLocalDiffeomorph_comp (UniversalCover.proj_localDiffeo (I := I))
     (isLocalDiffeomorph_comp he (Hyperboloid.hUpperDiffeomorph 3).isLocalDiffeomorph)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedUniversalCoverProjection_inner :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace

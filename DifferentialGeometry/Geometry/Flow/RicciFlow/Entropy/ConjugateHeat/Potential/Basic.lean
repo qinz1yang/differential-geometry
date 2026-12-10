@@ -58,9 +58,7 @@ open scoped Manifold Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Entropy
 
-open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -77,7 +75,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 noncomputable def conjCoeff
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
     C^∞⟮I, M; Real⟯ :=
   ⟨fun x => -metricScalarAt (I := I) (M := M) (S.metric t) x,
     (metricScalar_smooth (I := I) (M := M) (S.metric t)).neg⟩
@@ -86,7 +84,7 @@ omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 @[simp] theorem conjCoeff_apply
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) :
     (conjCoeff (I := I) (M := M) S t : M → Real) x = -S.scalar t x := by
   rfl
@@ -95,7 +93,7 @@ omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem conjCoeff_joint
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) :
     ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
       (modelWithCornersSelf Real Real) ∞
@@ -106,7 +104,7 @@ theorem conjCoeff_joint
     (scalar_joint (I := I) S hS).neg
 
 noncomputable def conjCoeffRev
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) :
     M × Real → Real := fun p =>
   (conjCoeff (I := I) (M := M) S (T - p.2) : M → Real) p.1
 
@@ -114,7 +112,7 @@ omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem conjCoeff_rev
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime) :
     ContMDiffOn (I.prod (modelWithCornersSelf Real Real))
       (modelWithCornersSelf Real Real) ∞
@@ -138,22 +136,22 @@ theorem conjCoeff_rev
     (fun p hp => ⟨hp.2, Set.mem_univ p.1⟩)
 
 noncomputable def conjugateHeatPotentialOperator
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : D.RegularTime) (s : Real) :
-    TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 1 →L[Real]
-      TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0 :=
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 1 →L[Real]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0 :=
   scalarPotH0 (I := I) (M := M) (S.metric (T : Real))
     (conjCoeff (I := I) (M := M) S ((T : Real) - s))
 
 omit [BoundarylessManifold I M] in
 theorem continuousOn_conjugateHeatPotentialOperator
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime) {A : Set Real}
     (hreg : ∀ s ∈ A, (T : Real) - s ∈ D.regular) :
     ContinuousOn (fun s : Real => conjugateHeatPotentialOperator (I := I) (M := M) S T s) A := by
   let : SeminormedAddCommGroup
-      (TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 1 →L[Real]
-        TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0) :=
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 1 →L[Real]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
   intro s0 hs0
   let K : D.RegularTime := ⟨(T : Real) - s0, hreg s0 hs0⟩
@@ -198,7 +196,7 @@ theorem continuousOn_conjugateHeatPotentialOperator
 
 omit [BoundarylessManifold I M] in
 theorem exists_conjugateHeatPotentialOperator_bound_on_small_interval
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime) :
     ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧
       ∃ C1 : NNReal,
@@ -212,8 +210,8 @@ theorem exists_conjugateHeatPotentialOperator_bound_on_small_interval
         ∀ᵐ s ∂timeMeasure tau,
           ‖conjugateHeatPotentialOperator (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
   let : SeminormedAddCommGroup
-      (TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 1 →L[Real]
-        TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0) :=
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 1 →L[Real]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
   have hshift :
       Tendsto (fun s : Real => (T : Real) - s)
@@ -260,7 +258,7 @@ theorem exists_conjugateHeatPotentialOperator_bound_on_small_interval
   have hRcont : Continuous (fun x : M => |S.scalar (T : Real) x|) := by
     have hscalar := metricScalar_smooth (I := I) (M := M)
       (S.metric (T : Real))
-    simpa only [SolutionFamily.scalar, SolutionFamily.family]
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family]
       using hscalar.continuous.abs
   have hcompact : IsCompact (Set.range (fun x : M => |S.scalar (T : Real) x|)) :=
     isCompact_range hRcont
@@ -319,7 +317,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem conjCoeff_bound
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime) :
     ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧
       ∃ C : Real, 0 ≤ C ∧
@@ -361,7 +359,7 @@ theorem conjCoeff_bound
   have hRcont : Continuous (fun x : M => |S.scalar (T : Real) x|) := by
     have hscalar := metricScalar_smooth (I := I) (M := M)
       (S.metric (T : Real))
-    simpa only [SolutionFamily.scalar, SolutionFamily.family]
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family]
       using hscalar.continuous.abs
   obtain ⟨C0, hC0⟩ := (isCompact_range hRcont).bddAbove
   have hC0x (x : M) : |S.scalar (T : Real) x| ≤ C0 :=

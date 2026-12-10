@@ -33,12 +33,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Metric.Comparison
+namespace DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -46,13 +45,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem MetricComparisonOn.jet_contDiffOn_of_solutions
-    {D₁ D₂ : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D₁)
-    (T : SolutionFamily (I := ThreeSpaceModel) (M := M)) (hT : IsSolutionOn T D₂)
+theorem jet_contDiffOn_of_solutions
+    {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D₁)
+    (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (hT : IsSolutionOn T D₂)
     {a₁ a₂ c b : ℝ} (ha₁ : a₁ < c) (ha₂ : a₂ < c) (hcb : c < b)
     (hSdomain : Icc a₁ b ⊆ D₁.carrier) (hSregular : Ioo a₁ b ⊆ D₁.regular)
     (hTdomain : Icc a₂ b ⊆ D₂.carrier) (hTregular : Ioo a₂ b ⊆ D₂.regular)
@@ -70,10 +69,10 @@ theorem MetricComparisonOn.jet_contDiffOn_of_solutions
     exact contDiffOn_const
   · let : Nontrivial E := hE
     let : NeZero (Module.finrank ℝ E) := ⟨ne_of_gt (Module.finrank_pos (R := ℝ) (M := E))⟩
-    let w : Fin 2 → TangentSpace ThreeSpaceModel (F y) := fun j => mfderiv I ThreeSpaceModel F y (v j)
+    let w : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F y) := fun j => mfderiv I DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y (v j)
     have htarget : ContDiffOn ℝ ∞
-        (fun s => metricTensorField (I := ThreeSpaceModel) (T.metric s) (F y) w) (Icc c b) :=
-      (tensor0SEvalCLM (I := ThreeSpaceModel) (x := F y) w).contDiff.comp_contDiffOn
+        (fun s => metricTensorField (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (T.metric s) (F y) w) (Icc c b) :=
+      (tensor0SEvalCLM (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (x := F y) w).contDiff.comp_contDiffOn
         (metricTensor_contDiffOn_time T hT ha₂ hcb hTdomain hTregular (F y))
     have hsource : ContDiffOn ℝ ∞
         (fun s => metricTensorField (I := I) (S.metric s) y v) (Icc c b) :=
@@ -90,6 +89,6 @@ theorem MetricComparisonOn.jet_contDiffOn_of_solutions
       (f := fun b r => C.jet b r y v) (uniqueDiffOn_Icc hcb) hs
       (hzero s hs) (fun b r hr => C.jet_succ b r hr y hy v) q
 
-end DifferentialGeometry.Geometry.Metric.Comparison
+end DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
 end

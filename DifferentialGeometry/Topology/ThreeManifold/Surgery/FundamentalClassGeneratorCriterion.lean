@@ -12,18 +12,16 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Module Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
 
 theorem nonempty_tangentOrientationSection_sphereThree :
-    Nonempty (TangentOrientationSection SphereThree) :=
-  ⟨TangentOrientationSection.ofManifoldOrientation (sphereOrientation 3 (by decide))⟩
+    Nonempty (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection SphereThree) :=
+  ⟨DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection.ofManifoldOrientation (sphereOrientation 3 (by decide))⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

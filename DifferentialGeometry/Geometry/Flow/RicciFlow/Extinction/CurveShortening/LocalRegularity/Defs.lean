@@ -32,7 +32,7 @@ variable [SigmaCompactSpace M] [t2M : T2Space M]
 
 variable [compactM : CompactSpace M] [nonemptyM : Nonempty M] [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 structure CurveShorteningRegularityInput (B : RicciBackground (I := I) (M := M) D a b)
     (L₀ Θ₀ : ℝ) where
@@ -45,7 +45,7 @@ structure CurveShorteningRegularityInput (B : RicciBackground (I := I) (M := M) 
   radius_le_one : radius ≤ 1
   coefficient_pos : ∀ m, 0 < coefficient m
   curve : ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-    ∀ c : CurveMap M, c.IsSolutionOn B.family.metric J →
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M, c.IsSolutionOn B.family.metric J →
       c.length B.family.metric a ≤ L₀ → c.totalCurvature B.family.metric a ≤ Θ₀ →
       ∀ tstar ∈ Ico a T, ∀ r : ℝ, 0 < r → r ≤ radius →
         r ≤ c.length B.family.metric tstar →
@@ -58,7 +58,7 @@ structure CurveShorteningRegularityInput (B : RicciBackground (I := I) (M := M) 
               coefficient m * (t - tstar) ^ (-((m : ℤ) + 1))
   product : ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 →
     ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-    ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
       c.length B.family.metric lambda a ≤ L₀ → c.totalCurvature B.family.metric lambda a ≤ Θ₀ →
       ∀ tstar ∈ Ico a T, ∀ r : ℝ, 0 < r → r ≤ radius →
         r ≤ c.length B.family.metric lambda tstar →
@@ -74,17 +74,17 @@ structure CurveShorteningEnergyInput (B : RicciBackground (I := I) (M := M) D a 
     (L₀ : ℝ) where
   slice_product : ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 →
     ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-    ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
       c.length B.family.metric lambda a ≤ L₀ →
       ∀ t ∈ J, c.SliceRegularity B.family.metric lambda t
   energy : ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-    ∀ c : CurveMap M, c.IsSolutionOn B.family.metric J → c.length B.family.metric a ≤ L₀ →
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M, c.IsSolutionOn B.family.metric J → c.length B.family.metric a ≤ L₀ →
       ∀ s u : ℝ, a ≤ s → s ≤ u → u ∈ J →
         IntegrableOn (c.energy B.family.metric) (Icc s u) ∧
           (∫ v in s..u, c.energy B.family.metric v) ≤ Real.exp (B.B₀ * (b - a)) * L₀
   energy_product : ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 →
     ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-    ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
       c.length B.family.metric lambda a ≤ L₀ →
       ∀ s u : ℝ, a ≤ s → s ≤ u → u ∈ J →
         IntegrableOn (c.energy B.family.metric lambda) (Icc s u) ∧

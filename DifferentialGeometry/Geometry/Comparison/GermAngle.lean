@@ -11,7 +11,7 @@ open Set Filter Topology
 open DifferentialGeometry.Toponogov (positiveRectangleValues CoordinatewiseNonincreasingOn
   tendsto_sSup_positiveRectangle)
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 noncomputable def limitingComparisonAngle {X : Type*} [MetricSpace X]
     (κ R S : ℝ) (γ β : ℝ → X) : ℝ :=
@@ -218,4 +218,4 @@ theorem limitingComparisonAngle_adjacent_sum_le_pi
   rw [limitingComparisonAngle_opposite hκ (hL k) (hL i) hopp] at h
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

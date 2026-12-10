@@ -29,10 +29,10 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.ExactSplitting
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section FiniteSections
 
@@ -290,7 +290,7 @@ private theorem inner_mfderiv_eq_of_l2_dist_sq_manifold
   have hu := (hf (c.symm x)).mdifferentiableAt hr0
   have hv := (hb (c.symm x)).mdifferentiableAt hr0
   have hα := (ha (c.symm x)).mdifferentiableAt hr0
-  have H := FiniteMetricDistance.inner_mfderiv_eq_of_l2_dist_sq g hr hnorm
+  have H := Distance.inner_mfderiv_eq_of_l2_dist_sq g hr hnorm
     (hu.comp x hd) (hv.comp x hd) ((hα.comp x hd).differentiableAt)
     (Filter.Eventually.of_forall (fun y => hdist (c.symm x) (c.symm y))) v w
   rw [mfderiv_comp x hu hd, mfderiv_comp x hv hd, hDc] at H
@@ -372,4 +372,4 @@ theorem real_splittingProductMap_metric :
       (splittingProductMetric_inner (r := 2) realFrameMetric le_rfl
         realFrameMetric_enorm realFrameSplitting.{0} p v w).symm
 
-end DifferentialGeometry.Geometry.ExactSplitting
+end DifferentialGeometry.Geometry.Metric.Splitting

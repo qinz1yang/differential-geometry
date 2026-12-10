@@ -11,7 +11,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
 open scoped Manifold InnerProductSpace Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -46,7 +46,7 @@ theorem leviCivita_const_of_radialBilinearField
   rw [const_flat_eq_nhds g (radialBilinearField a) hg
     (differentiableAt_radialBilinearField ha.differentiableAt hx) u v]
   ext w
-  rw [MetricKoszul.koszul_cov_apply]
+  rw [Geodesic.Equation.koszul_cov_apply]
   rw [fderiv_radialBilinearField_apply ha hx,
     fderiv_radialBilinearField_apply ha hx, fderiv_radialBilinearField_apply ha hx]
   rw [radialBilinearField_apply]
@@ -57,4 +57,4 @@ theorem leviCivita_const_of_radialBilinearField
   field_simp
   ring
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

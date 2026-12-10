@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
@@ -111,4 +111,4 @@ theorem stage_small_marker_near {A X : Type*} (v : A → H →L[ℝ] ℝ) (R : A
   · rw [h, hv0]
   · exact h
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

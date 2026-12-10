@@ -11,12 +11,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.Geometry.Tensor
+namespace DifferentialGeometry.Geometry.Metric.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -35,7 +35,7 @@ private theorem cov_step_pullback_sections (h : SmoothRiemannianMetric J N)
       A y v = B (Φ y) (fun i => mfderiv I J (Φ : M → N) y (v i)))
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (V : Fin r → ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (x : M) :
-    covStep (Diffeomorph.pullbackMetricCross h Φ) r A x (Fin.cons (X x) (fun i => V i x)) =
+    covStep (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ) r A x (Fin.cons (X x) (fun i => V i x)) =
       covStep h r B (Φ x) (Fin.cons (pushFwdSectionCross Φ X (Φ x))
         (fun i => pushFwdSectionCross Φ (V i) (Φ x))) := by
   classical
@@ -47,7 +47,7 @@ private theorem cov_step_pullback_sections (h : SmoothRiemannianMetric J N)
       simpa only [Function.comp_apply, pushFwdSectionCross_apply_at_image] using
         hAB y (fun i => V i y)
     rw [heval]
-    have hsmooth := tensor0SField_eval_smooth_slots_contMDiffAt B
+    have hsmooth := TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt B
       (fun i => pushFwdSectionCross Φ (V i)) (Φ x)
     rw [pushFwdSectionCross_apply_at_image]
     rw [mvfderiv_real_eq_mfderiv, mvfderiv_real_eq_mfderiv]
@@ -73,7 +73,7 @@ theorem cov_step_pullback_metric (h : SmoothRiemannianMetric J N)
     (hAB : ∀ (y : M) (v : Fin r → TangentSpace I y),
       A y v = B (Φ y) (fun i => mfderiv I J (Φ : M → N) y (v i)))
     (x : M) (v : Fin (r + 1) → TangentSpace I x) :
-    covStep (Diffeomorph.pullbackMetricCross h Φ) r A x v =
+    covStep (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ) r A x v =
       covStep h r B (Φ x) (fun i => mfderiv I J (Φ : M → N) x (v i)) := by
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) x (v 0)
@@ -102,12 +102,12 @@ theorem iter_cov_pullback_metric (h : SmoothRiemannianMetric J N)
     (hAB : ∀ (y : M) (v : Fin r → TangentSpace I y),
       A y v = B (Φ y) (fun i => mfderiv I J (Φ : M → N) y (v i))) (k : ℕ) :
     ∀ (x : M) (v : Fin (r + k) → TangentSpace I x),
-      iterCov (Diffeomorph.pullbackMetricCross h Φ) r A k x v =
+      iterCov (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ) r A k x v =
         iterCov h r B k (Φ x) (fun i => mfderiv I J (Φ : M → N) x (v i)) := by
   induction k with
   | zero => exact hAB
   | succ k ih =>
-    exact cov_step_pullback_metric h Φ (iterCov (Diffeomorph.pullbackMetricCross h Φ) r A k)
+    exact cov_step_pullback_metric h Φ (iterCov (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ) r A k)
       (iterCov h r B k) ih
 
 theorem iter_cov_of_metric_isometry (g : SmoothRiemannianMetric I M)
@@ -122,7 +122,7 @@ theorem iter_cov_of_metric_isometry (g : SmoothRiemannianMetric I M)
     (k : ℕ) (x : M) (v : Fin (r + k) → TangentSpace I x) :
     iterCov g r A k x v =
       iterCov h r B k (Φ x) (fun i => mfderiv I J (Φ : M → N) x (v i)) := by
-  have hg : g = Diffeomorph.pullbackMetricCross h Φ := by
+  have hg : g = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     exact hmetric y v w
@@ -166,7 +166,7 @@ theorem cov_step_restrict_open (g : SmoothRiemannianMetric I M)
       change mvfderiv (I := I) (fun y : U => A (y : M) (fun i => V i (y : M)))
         x (X (x : M)) = _
       exact mvfderiv_restrictOpen U (fun y : M => A y (fun i => V i y)) x (X (x : M))
-        ((tensor0SField_eval_smooth_slots_contMDiffAt A V (x : M)).mdifferentiableAt
+        ((TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt A V (x : M)).mdifferentiableAt
           (by simp))
     · apply Finset.sum_congr rfl
       intro i _
@@ -217,4 +217,4 @@ theorem iter_cov_of_metric_isometry_on_opens (g : SmoothRiemannianMetric I M)
   rw [iter_cov_restrict_open, iter_cov_restrict_open] at hlocal
   exact hlocal
 
-end DifferentialGeometry.Geometry.Tensor
+end DifferentialGeometry.Geometry.Metric.Tensor

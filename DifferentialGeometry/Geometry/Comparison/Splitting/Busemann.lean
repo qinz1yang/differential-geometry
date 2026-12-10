@@ -14,12 +14,12 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Topology ContDiff Manifold ENNReal
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Distance
 
@@ -207,7 +207,7 @@ theorem affineZeroLevelMetric_complete (p₀ : {q : M // b q = 0}) :
     simpa only [N, Subtype.range_coe_subtype] using isClosed_eq hb.continuous continuous_const
   exact (completeSpace_iff_isComplete_range hι.isUniformInducing).2 hclosed.isComplete
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 end
 
@@ -222,12 +222,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -285,7 +285,7 @@ theorem affineFunction_splitting
   · exact affineFunctionZeroLevelDiffeomorph_preserves_product_metric
       (I := I) g hEnorm hb hunit hH p₀
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 end
 
@@ -300,12 +300,12 @@ namespace DifferentialGeometry.Geometry.Comparison
 open _root_.Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Splitting
 open scoped _root_.Topology NNReal ContDiff _root_.Manifold
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -320,7 +320,7 @@ theorem timeZero_isometric_product_of_nonnegative_ricci_line
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hRic : ∀ x : M, ∀ v : TangentSpace I x, 0 ≤ ricciTensor (I := I) g x v v)
     {gamma : ℝ → M} (hgamma : Isometry gamma) :
-    let b := busemann (fun t : ℝ≥0 => gamma t)
+    let b := Busemann.Ray.busemann (fun t : ℝ≥0 => gamma t)
     ∃ hb : ContMDiff I 𝓘(ℝ, ℝ) ∞ b,
       ∃ hunit : ∀ p, g.inner p (gradientFun (I := I) g b p)
           (gradientFun (I := I) g b p) = 1,
@@ -354,13 +354,13 @@ theorem timeZero_isometric_product_of_nonnegative_ricci_line
                     F (p, t) (w, c)) =
                   (affineZeroLevelMetric (I := I) g hEnorm hb hunit hH p₀).inner p v w +
                     a * c) := by
-  let b := busemann (fun t : ℝ≥0 => gamma t)
-  have hb : ContMDiff I 𝓘(ℝ, ℝ) ∞ b := busemann_contMDiff g hEnorm hRic hgamma
+  let b := Busemann.Ray.busemann (fun t : ℝ≥0 => gamma t)
+  have hb : ContMDiff I 𝓘(ℝ, ℝ) ∞ b := Busemann.Ray.busemann_contMDiff g hEnorm hRic hgamma
   have hunit (p : M) :
       g.inner p (gradientFun (I := I) g b p) (gradientFun (I := I) g b p) = 1 :=
-    (opposite_busemann_gradient_unit g hEnorm hRic hgamma p).1
+    (Busemann.Ray.opposite_busemann_gradient_unit g hEnorm hRic hgamma p).1
   have hH (p : M) : hessFun (I := I) g b p = 0 :=
-    busemann_hessian_eq_zero g hEnorm hRic hgamma p
+    Busemann.Ray.busemann_hessian_eq_zero g hEnorm hRic hgamma p
   exact ⟨hb, hunit, hH, affineFunction_splitting g hEnorm hb hunit hH⟩
 
 theorem timeZero_busemann_factor_finrank_two
@@ -369,11 +369,11 @@ theorem timeZero_busemann_factor_finrank_two
     (hdim : Module.finrank ℝ E = 3) {gamma : ℝ → M} (hgamma : Isometry gamma)
     (p : M) :
     Module.finrank ℝ (affineFunctionKernel (I := I)
-      (busemann (fun t : ℝ≥0 => gamma t)) p) = 2 := by
-  let b := busemann (fun t : ℝ≥0 => gamma t)
+      (Busemann.Ray.busemann (fun t : ℝ≥0 => gamma t)) p) = 2 := by
+  let b := Busemann.Ray.busemann (fun t : ℝ≥0 => gamma t)
   have hunit (q : M) :
       g.inner q (gradientFun (I := I) g b q) (gradientFun (I := I) g b q) = 1 :=
-    (opposite_busemann_gradient_unit g hEnorm hRic hgamma q).1
+    (Busemann.Ray.opposite_busemann_gradient_unit g hEnorm hRic hgamma q).1
   have h := affineFunction_kernel_finrank (I := I) g b hunit p
   change Module.finrank ℝ (affineFunctionKernel (I := I) b p) + 1 =
     Module.finrank ℝ E at h

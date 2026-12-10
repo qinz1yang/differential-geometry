@@ -5,9 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.F
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -20,13 +18,10 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+open DifferentialGeometry.Geometry.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -208,23 +203,23 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
             ((∑ Idx : Fin r → Fin (Module.finrank ℝ E),
               ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
                 ((‖iteratedFDeriv ℝ 2
-                    (chartPushedRaw I α
+                    (Integration.Measure.Chart.chartPushedRaw I α
                       (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))
                     ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-                  (chartPushedRaw I α
+                  (Integration.Measure.Chart.chartPushedRaw I α
                     (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)
                     ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) + 1) := by
   classical
   set n : ℕ := Module.finrank ℝ E with hn_def
   let pushed : (Fin r → Fin n) → (Fin s → Fin n) →
       EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ := fun Idx Jdx =>
-    chartPushedRaw I α
+    Integration.Measure.Chart.chartPushedRaw I α
       (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)
   obtain ⟨C_H, hC_H_nn, hH⟩ :=
-    riemannianFiberNormSq_le_raw_components_on_pouTsupport
+    Spectral.Tensor.UniformChartBounds.FiberNorm.riemannianFiberNormSq_le_raw_components_on_pouTsupport
       (I := I) (M := M) g r s α
   set S : SmoothCcTensor g r s :=
-    rawTensorConnLapSmooth (I := I) g r s T₀ with hS_def
+    DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀ with hS_def
   have hB_each := fun (Idx : Fin r → Fin n) (Jdx : Fin s → Fin n) =>
     rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport
       (I := I) (M := M) g r s α Idx Jdx T₀
@@ -252,7 +247,7 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
   have hH_at := hH (S := S) (b := b) hb_inter.1
   have hS_value : S.toSection b =
       rawTensorConnLap (I := I) g r s (fun z : M => T₀.toSection z) b := by
-    rw [hS_def]; exact rawTensorConnLapSmooth_toSection_apply (I := I) g r s T₀ b
+    rw [hS_def]; exact DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply (I := I) g r s T₀ b
   have hH_rewritten := hS_value ▸ hH_at
   set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
@@ -263,7 +258,7 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
           (pushed Idx Jdx)) y) ^ 2
   let compSq : (Fin r → Fin n) → (Fin s → Fin n) → ℝ := fun Idx Jdx =>
     (tensorChartComponentRaw (I := I) (M := M) g r s
-      (rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx b) ^ 2
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx b) ^ 2
   let jetSq : (Fin r → Fin n) → (Fin s → Fin n) → ℝ := fun Idx Jdx =>
     ‖iteratedFDeriv ℝ 2 (pushed Idx Jdx) y‖ ^ 2
   let valSq : (Fin r → Fin n) → (Fin s → Fin n) → ℝ := fun Idx Jdx =>
@@ -278,22 +273,22 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
       add_nonneg (hPartialSq_nn Idx Jdx) zero_le_one
     exact (hK_fn_bd Idx Jdx b hb_inter).trans
       (mul_le_mul_of_nonneg_right (hKmax_bd Idx Jdx) h_sum_nn)
-  have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α := by
+  have hy_target : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
     have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α := hb_inter.2
     have hb_source : b ∈ (extChartAt I α).source :=
       chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb_good
     have hb_target : (extChartAt I α) b ∈ (extChartAt I α).target :=
       (extChartAt I α).map_source hb_source
     exact ⟨(extChartAt I α) b, hb_target, rfl⟩
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_y_mem_nhds : chartTargetEuclid (I := I) (M := M) α ∈ nhds y :=
+  have h_open : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
+  have h_y_mem_nhds : Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α ∈ nhds y :=
     h_open.mem_nhds hy_target
   have hPartialSum_le : ∀ Idx : Fin r → Fin n, ∀ Jdx : Fin s → Fin n,
       partialSq Idx Jdx ≤ nSq * jetSq Idx Jdx := by
     intro Idx Jdx
     have h_cd_on :=
-      chartPushedRaw_tensorChartComponentRaw_contDiffOn
+      TensorRegularity.WeakSolution.chartPushedRaw_tensorChartComponentRaw_contDiffOn
         (I := I) (M := M) g r s T₀ α Idx Jdx
     have h_cd_at_inf := h_cd_on.contDiffAt h_y_mem_nhds
     have h_cd_at_2 : ContDiffAt ℝ 2

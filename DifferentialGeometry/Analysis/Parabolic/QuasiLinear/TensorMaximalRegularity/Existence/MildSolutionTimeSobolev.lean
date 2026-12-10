@@ -9,10 +9,10 @@ section TensorSobolevScaleLipschitz
 
 open scoped Manifold ContDiff NNReal BigOperators
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {σ : ℝ}
   {X : Type*} [PseudoMetricSpace X] {K : ℝ≥0}
 
-theorem TensorHs.lipschitzWith_of_coeff_bound
+theorem lipschitzWith_of_coeff_bound
     (f : X → TensorHs (I := I) (M := M) g r s σ)
     (hbound : ∀ x y, (∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
       ((f x).coeff i - (f y).coeff i) ^ 2) ≤ ((K : ℝ) * dist x y) ^ 2) :
@@ -35,7 +35,7 @@ theorem TensorHs.lipschitzWith_of_coeff_bound
     ← Real.sqrt_sq (mul_nonneg K.coe_nonneg dist_nonneg)]
   exact Real.sqrt_le_sqrt hnorm
 
-theorem TensorHs.lipschitzWith_of_l2_coeff_bound
+theorem lipschitzWith_of_l2_coeff_bound
     (f : X → TensorHs (I := I) (M := M) g r s σ)
     (F : X → TensorL2 r s g)
     (hcompact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
@@ -44,7 +44,7 @@ theorem TensorHs.lipschitzWith_of_l2_coeff_bound
       (tensorL2Coeff (I := I) (M := M) hcompact (F x - F y) i) ^ 2) ≤
         ((K : ℝ) * dist x y) ^ 2) :
     LipschitzWith K f := by
-  have hsub (x y : X) (i : TensorEigenIdx (I := I) (M := M) g r s) :
+  have hsub (x y : X) (i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
       tensorL2Coeff (I := I) (M := M) hcompact (F x - F y) i =
         (f x).coeff i - (f y).coeff i := by
     rw [hcoeff x i, hcoeff y i]
@@ -54,11 +54,10 @@ theorem TensorHs.lipschitzWith_of_l2_coeff_bound
   refine TensorHs.lipschitzWith_of_coeff_bound f fun x y => ?_
   simpa only [hsub] using hbound x y
 
-end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.TensorHs
 
 end TensorSobolevScaleLipschitz
 
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
@@ -66,9 +65,7 @@ open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
@@ -83,40 +80,40 @@ variable
 omit [BoundarylessManifold I M] in
 theorem exists_tensor_mild_solution_of_l2_coeff_bound
     (g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (u₀ : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 2))
-    (N_cont : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1) →
-      TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ))
-    (Nsec : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1) →
-      DifferentialGeometry.Integral.L2.SmoothCcTensor g_bg 0 2)
-    (hN_coeff : ∀ (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
-        (i : TensorSpectral.TensorEigenIdx
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 2))
+    (N_cont : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1) →
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ))
+    (Nsec : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1) →
+      DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor g_bg 0 2)
+    (hN_coeff : ∀ (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
+        (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
           (I := I) (M := M) g_bg 0 2),
       (N_cont u).coeff i =
-        tensorL2Coeff (I := I) (M := M)
+        Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g_bg 0 2)
-          (DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 (Nsec u)) i)
-    (hNsec_lip : ∃ K : ℝ≥0, ∀ u u' : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1),
-      Summable (fun i : TensorSpectral.TensorEigenIdx
+          (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2 (Nsec u)) i)
+    (hNsec_lip : ∃ K : ℝ≥0, ∀ u u' : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1),
+      Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
             (I := I) (M := M) g_bg 0 2 =>
-          tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
-            (tensorL2Coeff (I := I) (M := M)
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
+            (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M) g_bg 0 2)
-                (DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 (Nsec u)
-                  - DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 (Nsec u')) i) ^ 2)
-        ∧ (∑' i : TensorSpectral.TensorEigenIdx
+                (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2 (Nsec u)
+                  - DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2 (Nsec u')) i) ^ 2)
+        ∧ (∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
               (I := I) (M := M) g_bg 0 2,
-            tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
-              (tensorL2Coeff (I := I) (M := M)
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a : ℝ) *
+              (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
                   (tensorResolventL2_isCompactOperator (I := I) (M := M) g_bg 0 2)
-                  (DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 (Nsec u)
-                    - DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 (Nsec u')) i) ^ 2)
+                  (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2 (Nsec u)
+                    - DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2 (Nsec u')) i) ^ 2)
             ≤ ((K : ℝ) * dist u u') ^ 2) :
     ∃ T : ℝ, ∃ (hT : 0 < T)
         (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
-        (gforce : timeL2 (TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ)) T),
+        (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ)) T),
         ContinuousOn (timeH1.toFun u) (Set.Icc 0 T) ∧
           timeH1.trace0 _ T u =
-            tensorHsInclusion (I := I) (M := M) (g := g_bg) (r := 0) (s := 2)
+            Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g_bg) (r := 0) (s := 2)
               (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) u₀ ∧
           u = maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT u₀ gforce ∧
           gforce =ᵐ[timeMeasure T]
@@ -126,8 +123,8 @@ theorem exists_tensor_mild_solution_of_l2_coeff_bound
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
   obtain ⟨K, hK⟩ := hNsec_lip
   have hLip : LipschitzWith K N_cont :=
-    TensorHs.lipschitzWith_of_l2_coeff_bound N_cont
-      (fun u => DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 (Nsec u))
+    Tensor.SobolevScale.TensorHs.lipschitzWith_of_l2_coeff_bound N_cont
+      (fun u => DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2 (Nsec u))
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g_bg 0 2)
       hN_coeff (fun u u' => (hK u u').2)
   obtain ⟨T₀, hT₀_pos, hsol⟩ :=

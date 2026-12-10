@@ -11,10 +11,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Matrix Filter
-  DifferentialGeometry.Tensor.Coordinates
+  DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold Topology ContDiff ENNReal Matrix BigOperators
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -366,4 +366,4 @@ theorem first_var_joint
     rw [htrace_eq x]
   exact (hvariation.congr_deriv hvalue).congr_of_eventuallyEq hmass_eq.symm
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Family

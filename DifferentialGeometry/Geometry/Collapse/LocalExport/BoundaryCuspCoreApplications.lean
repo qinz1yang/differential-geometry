@@ -13,9 +13,9 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Analysis
   DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -68,7 +68,7 @@ theorem original {c₃ : ℝ} (hc₃ : 0 ≤ c₃) (b : Fin P.cusp.count) :
   exact mul_nonneg hc₃ (Real.sqrt_nonneg _)
 
 theorem chainBoundary_original_eq {ι : Type*}
-    (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²)) :
+    (Fint : W.Carrier → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) :
     chainBoundaryU (boundaryOriginalMap P Fint) = P.originalBoundaryU ∧
       chainBoundaryV (boundaryOriginalMap P Fint) = P.originalBoundaryV := by
   constructor <;> funext b x <;>

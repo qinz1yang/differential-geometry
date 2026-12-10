@@ -15,8 +15,8 @@ noncomputable section
 open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
-open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 
@@ -52,7 +52,7 @@ theorem recenteringMap_congr {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g
 
 end DifferentialGeometry.Geometry.Neck.normalizedDatum
 
-namespace DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -91,9 +91,9 @@ theorem exists_transfer {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g x₀
   subst he
   exact exists_raiseOrder d' hjk hD w
 
-end DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -124,7 +124,7 @@ theorem exists_linked_upgrade {x : M} {δ c : ℝ} {j₀ k K : ℕ}
   intro dR wU hwU
   exact ⟨dR, wU, hwU⟩
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -139,29 +139,29 @@ namespace MetricCutCapEvent.PresentedStaticCap
 
 universe u
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-  {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+  {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
 
-def hasLinkedCanonicalWindow (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
   ∃ (x₀ : E.incoming.terminalRegularOpen) (δ' : ℝ) (k : ℕ)
     (d : normalizedDatum E.terminal.metric x₀ δ' k)
     (w : StandardCap.CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε),
     metricScalarAt E.terminal.metric x₀ = S.neck.scale ∧
-    (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+    (∀ x (v z : TangentSpace Background.ThreeModel x), w.windowMetric.inner x v z =
       S.neck.scale * E.outputMetric.inner (S.window x)
-        (mfderiv ThreeModel ThreeModel S.window x v)
-        (mfderiv ThreeModel ThreeModel S.window x z)) ∧
-    (∀ z : ThreeBall, ∃ x : standardCapWindow D,
-      ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+        (mfderiv Background.ThreeModel Background.ThreeModel S.window x v)
+        (mfderiv Background.ThreeModel Background.ThreeModel S.window x z)) ∧
+    (∀ z : ThreeBall, ∃ x : StaticCap.standardCapWindow D,
+      ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       S.window x = S.inclusion (S.witness.cap z)) ∧
     δ' ≤ S.delta ∧ 2 * ⌊δ'⁻¹⌋₊ ≤ k
 
-theorem hasLinkedCanonicalWindow.hasCanonicalWindow {S : E.PresentedStaticCap fixed D m ε b}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow.hasCanonicalWindow {S : E.PresentedStaticCap fixed D m ε b}
     (h : S.hasLinkedCanonicalWindow) : S.hasCanonicalWindow := by
   obtain ⟨x₀, δ', k, d, w, h1, h2, h3, -, -⟩ := h
   exact ⟨x₀, δ', k, d, w, h1, h2, h3⟩
 
-theorem hasLinkedCanonicalWindow_of_terminal_window (S : E.PresentedStaticCap fixed D m ε b)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_terminal_window (S : E.PresentedStaticCap fixed D m ε b)
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
     (hG : E.incoming = G) (hL : HEq E.terminal L)
     {x₀ : G.terminalRegularOpen} {δ : ℝ} {k : ℕ}
@@ -169,9 +169,9 @@ theorem hasLinkedCanonicalWindow_of_terminal_window (S : E.PresentedStaticCap fi
     (w : CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε)
     (hscale : S.neck.scale = metricScalarAt L.metric x₀)
     (hmetric : ∀ x v z, w.windowMetric.inner x v z = S.neck.scale *
-      E.outputMetric.inner (S.window x) (mfderiv ThreeModel ThreeModel S.window x v)
-        (mfderiv ThreeModel ThreeModel S.window x z))
-    (hmark : ∀ z : ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
+      E.outputMetric.inner (S.window x) (mfderiv Background.ThreeModel Background.ThreeModel S.window x v)
+        (mfderiv Background.ThreeModel Background.ThreeModel S.window x z))
+    (hmark : ∀ z : ThreeBall, ∃ x : StaticCap.standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
       S.window x = S.inclusion (S.witness.cap z))
     (hδS : δ ≤ S.delta) (hk : 2 * ⌊δ⁻¹⌋₊ ≤ k) : S.hasLinkedCanonicalWindow := by
   cases hG
@@ -187,15 +187,15 @@ universe u
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
 private theorem s10_window_inner_of_map_metric_eq
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g h : SmoothRiemannianMetric ThreeModel M) (hmetric : g = h)
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold Background.ThreeModel ∞ M]
+    (g h : SmoothRiemannianMetric Background.ThreeModel M) (hmetric : g = h)
     {D q r : ℝ} (hq : q = r)
-    (gW gW' : SmoothRiemannianMetric ThreeModel (standardCapWindow D)) (hW : gW = gW')
-    (J K : standardCapWindow D → M) (hJ : J = K)
+    (gW gW' : SmoothRiemannianMetric Background.ThreeModel (StaticCap.standardCapWindow D)) (hW : gW = gW')
+    (J K : StaticCap.standardCapWindow D → M) (hJ : J = K)
     (hinner : ∀ x v z, gW'.inner x v z = r * h.inner (K x)
-      (mfderiv ThreeModel ThreeModel K x v) (mfderiv ThreeModel ThreeModel K x z)) :
+      (mfderiv Background.ThreeModel Background.ThreeModel K x v) (mfderiv Background.ThreeModel Background.ThreeModel K x z)) :
     ∀ x v z, gW.inner x v z = q * g.inner (J x)
-      (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z) := by
+      (mfderiv Background.ThreeModel Background.ThreeModel J x v) (mfderiv Background.ThreeModel Background.ThreeModel J x z) := by
   cases hmetric
   cases hq
   cases hW
@@ -203,35 +203,35 @@ private theorem s10_window_inner_of_map_metric_eq
   exact hinner
 
 private theorem hasLinkedCanonicalWindow_of_terminal_window_metric_congr_C12X
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b)
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
     (hG : E.incoming = G) (hL : HEq E.terminal L)
     {x₀ : G.terminalRegularOpen} {δ : ℝ} {k : ℕ}
     (d : normalizedDatum L.metric x₀ δ k)
     (w : CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε)
-    (gRet : SmoothRiemannianMetric ThreeModel Q.Carrier)
-    (gWindow : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
-    (J : standardCapWindow D → Q.Carrier)
+    (gRet : SmoothRiemannianMetric Background.ThreeModel Q.Carrier)
+    (gWindow : SmoothRiemannianMetric Background.ThreeModel (StaticCap.standardCapWindow D))
+    (J : StaticCap.standardCapWindow D → Q.Carrier)
     (hOutput : E.outputMetric = gRet) (hWindow : w.windowMetric = gWindow)
     (hScale : S.neck.scale = metricScalarAt L.metric x₀)
-    (hMap : (S.window : standardCapWindow D → Q.Carrier) = J)
+    (hMap : (S.window : StaticCap.standardCapWindow D → Q.Carrier) = J)
     (hInner : ∀ x v z, gWindow.inner x v z = metricScalarAt L.metric x₀ *
-      gRet.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
-        (mfderiv ThreeModel ThreeModel J x z))
-    (hMark : ∀ z : ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
+      gRet.inner (J x) (mfderiv Background.ThreeModel Background.ThreeModel J x v)
+        (mfderiv Background.ThreeModel Background.ThreeModel J x z))
+    (hMark : ∀ z : ThreeBall, ∃ x : StaticCap.standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
       S.window x = S.inclusion (S.witness.cap z))
     (hδS : δ ≤ S.delta) (hk : 2 * ⌊δ⁻¹⌋₊ ≤ k) : S.hasLinkedCanonicalWindow := by
   have hmetric := s10_window_inner_of_map_metric_eq E.outputMetric gRet hOutput hScale
     w.windowMetric gWindow hWindow S.window J hMap hInner
-  exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_terminal_window
+  exact EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_terminal_window
     S G L hG hL d w hScale hmetric hMark hδS hk
 
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Riemannian in
+open DifferentialGeometry.Geometry.Metric in
 private theorem hasLinkedCanonicalWindow_of_terminal_witness_isometry_C12X
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b)
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
     (hG : E.incoming = G) (hL : HEq E.terminal L)
@@ -239,34 +239,34 @@ private theorem hasLinkedCanonicalWindow_of_terminal_witness_isometry_C12X
     (d : normalizedDatum L.metric x₀ δ j) (dU : normalizedDatum L.metric x₀ δ k)
     (w : CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε)
     (wU : CanonicalStaticInsertionWitness dU fixed.collarLength fixed.collar_pos D m ε) :
-    letI : ChartedSpace ThreeSpace (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
       DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachmentChartedSpace
         transitionEnd_pos (inv_pos.mpr d.precision_pos)
-    letI : IsManifold ThreeModel ∞ (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
+    letI : IsManifold Background.ThreeModel ∞ (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
       DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachment_isManifold
         transitionEnd_pos (inv_pos.mpr d.precision_pos)
-    ∀ (gRet : SmoothRiemannianMetric ThreeModel Q.Carrier)
+    ∀ (gRet : SmoothRiemannianMetric Background.ThreeModel Q.Carrier)
       (F : InsertionQuotient (inv_pos.mpr d.precision_pos) → Q.Carrier),
-      IsLocalDiffeomorph ThreeModel ThreeModel ∞ F →
+      IsLocalDiffeomorph Background.ThreeModel Background.ThreeModel ∞ F →
       (∀ x v z, gRet.inner (F x)
-        (mfderiv ThreeModel ThreeModel F x v) (mfderiv ThreeModel ThreeModel F x z) =
+        (mfderiv Background.ThreeModel Background.ThreeModel F x v) (mfderiv Background.ThreeModel Background.ThreeModel F x z) =
           w.data.outMetric.inner x v z) →
       E.outputMetric = gRet → wU.windowMetric = w.windowMetric →
       S.neck.scale = metricScalarAt L.metric x₀ →
       (∀ x, S.window x = F (w.window x)) →
-      (∀ z : ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
+      (∀ z : ThreeBall, ∃ x : StaticCap.standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
         S.window x = S.inclusion (S.witness.cap z)) →
       δ ≤ S.delta → 2 * ⌊δ⁻¹⌋₊ ≤ k → S.hasLinkedCanonicalWindow := by
-  let : ChartedSpace ThreeSpace (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
     DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachmentChartedSpace
       transitionEnd_pos (inv_pos.mpr d.precision_pos)
-  let : IsManifold ThreeModel ∞ (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
+  let : IsManifold Background.ThreeModel ∞ (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
     DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachment_isManifold
       transitionEnd_pos (inv_pos.mpr d.precision_pos)
   intro gRet F hF hIso hOutput hWindow hScale hMap hMark hδS hk
   have hInner : ∀ x v z, w.windowMetric.inner x v z = metricScalarAt L.metric x₀ *
-      gRet.inner ((F ∘ w.window) x) (mfderiv ThreeModel ThreeModel (F ∘ w.window) x v)
-        (mfderiv ThreeModel ThreeModel (F ∘ w.window) x z) := by
+      gRet.inner ((F ∘ w.window) x) (mfderiv Background.ThreeModel Background.ThreeModel (F ∘ w.window) x v)
+        (mfderiv Background.ThreeModel Background.ThreeModel (F ∘ w.window) x z) := by
     intro x v z
     exact (w.window_inner x v z).trans
       (congrArg (fun r => metricScalarAt L.metric x₀ * r)
@@ -277,36 +277,36 @@ private theorem hasLinkedCanonicalWindow_of_terminal_witness_isometry_C12X
     (funext hMap) hInner hMark hδS hk
 
 theorem hasLinkedCanonicalWindow_of_finite_metric
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
-    (orientation : SmoothOrientation ThreeModel M)
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold Background.ThreeModel ∞ M] [T2Space M] [CompactSpace M]
+    (orientation : SmoothOrientation Background.ThreeModel M)
     {ι : Type} [Finite ι] {precision : ι → ℝ}
     (hδ : ∀ j, 0 < precision j)
     (f : ∀ j : ι, bufferedCylinder (precision j) → M)
     (hf : ∀ j, _root_.Topology.IsOpenEmbedding (f j))
     (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-    (hs : ∀ j, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f j))
+    (hs : ∀ j, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) Background.ThreeModel ∞ (f j))
     (R : Set (ConnectedComponents (cutCore f)))
-    {t₀ t₁ : ℝ} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} :
+    {t₀ t₁ : ℝ} {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} :
     letI : LocallyPathConnectedSpace M :=
-      originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+      originalModel_locallyPathConnected Background.ThreeModel finrank_threeSpace_eq_three
     let Q := FiniteCapQuotient transitionEnd_pos hδ f
       (fun j => (hf j).injective) hdisj
     let Ret := finiteCapRetained transitionEnd_pos hδ f hf hdisj R
     let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
-    letI : ChartedSpace ThreeSpace Q :=
-      finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-    letI : IsManifold ThreeModel ∞ Q :=
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+      finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
+    letI : IsManifold Background.ThreeModel ∞ Q :=
       finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
     letI : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     letI : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
     letI : CompactSpace Ret :=
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-    ∀ (oRet : SmoothOrientation ThreeModel Ret)
-      (G : (OrientedThreeStage.ofSmoothOrientation M orientation).IncomingSlab t₀ t₁)
+    ∀ (oRet : SmoothOrientation Background.ThreeModel Ret)
+      (G : (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation M orientation).IncomingSlab t₀ t₁)
       (L : G.TerminalLimitMetric)
-      (E : MetricCutCapEvent (OrientedThreeStage.ofSmoothOrientation M orientation)
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁),
+      (E : EventData.MetricCutCapEvent (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation M orientation)
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁),
       E.incoming = G → HEq E.terminal L →
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
           {x : M | x ∈ G.terminalRegularRegion})
@@ -329,7 +329,7 @@ theorem hasLinkedCanonicalWindow_of_finite_metric
           CanonicalStaticInsertionWitness (dU b) fixed.collarLength fixed.collar_pos D m ε),
         (∀ b, (wU b).windowMetric = (w b).windowMetric) →
         (∀ b, 2 * ⌊(c * precision b.val.1)⁻¹⌋₊ ≤ K b) →
-        E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+        E.outputMetric = finiteFullPreparedMetric Background.ThreeModel hδ f hf hdisj hs
           G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
         ∀ (e : E.RetainedBoundaryIndex ≃ Bidx)
@@ -338,54 +338,54 @@ theorem hasLinkedCanonicalWindow_of_finite_metric
           (∀ b, (S b).neck.scale = metricScalarAt L.metric
             ((d₀ (e b).val.1).offsetPoint (cuttingSign_sq (e b).val.2))) →
           (∀ b z, (S b).window z =
-            finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
+            finiteFullWitnessMap Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
               hδ f hf hdisj hs R c hc (e b) ((w (e b)).window z)) →
-          (∀ b (z : ThreeBall), ∃ u : standardCapWindow D, ‖u.val‖ ≤ transitionEnd ∧
+          (∀ b (z : ThreeBall), ∃ u : StaticCap.standardCapWindow D, ‖u.val‖ ≤ transitionEnd ∧
             (S b).window u = (S b).inclusion ((S b).witness.cap z)) →
           ∀ b, (S b).hasLinkedCanonicalWindow := by
   intros Q Ret Bidx oRet G L E hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w K dU wU hwU hK
     hOutput e S hSδ hscale hwindow hcap b
   exact hasLinkedCanonicalWindow_of_terminal_witness_isometry_C12X
     (S b) G L hG hL (d (e b)) (dU (e b)) (w (e b)) (wU (e b))
-    (finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+    (finiteFullPreparedMetric Background.ThreeModel hδ f hf hdisj hs
       G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w)
-    (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
+    (finiteFullWitnessMap Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
       hδ f hf hdisj hs R c hc (e b))
-    (isLocalDiffeomorph_finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
+    (isLocalDiffeomorph_finiteFullWitnessMap Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
       hδ f hf hdisj hs R c hc (e b))
-    (finiteFullPreparedMetric_witness_inner ThreeModel hδ f hf hdisj hs
+    (finiteFullPreparedMetric_witness_inner Background.ThreeModel hδ f hf hdisj hs
       G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w (e b))
     hOutput (hwU (e b)) (hscale b) (hwindow b) (hcap b) (hSδ b) (hK (e b))
 
 theorem hasLinkedCanonicalWindow_of_finite_metric_stage
-    (P : OrientedThreeStage.{u})
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     {ι : Type} [Finite ι] {precision : ι → ℝ}
     (hδ : ∀ j, 0 < precision j)
     (f : ∀ j : ι, bufferedCylinder (precision j) → P.Carrier)
     (hf : ∀ j, _root_.Topology.IsOpenEmbedding (f j))
     (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-    (hs : ∀ j, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f j))
+    (hs : ∀ j, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) Background.ThreeModel ∞ (f j))
     (R : Set (ConnectedComponents (cutCore f)))
-    {t₀ t₁ : ℝ} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} :
+    {t₀ t₁ : ℝ} {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} :
     letI : LocallyPathConnectedSpace P.Carrier :=
-      originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+      originalModel_locallyPathConnected Background.ThreeModel finrank_threeSpace_eq_three
     let Q := FiniteCapQuotient transitionEnd_pos hδ f
       (fun j => (hf j).injective) hdisj
     let Ret := finiteCapRetained transitionEnd_pos hδ f hf hdisj R
     let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
-    letI : ChartedSpace ThreeSpace Q :=
-      finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-    letI : IsManifold ThreeModel ∞ Q :=
+    letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Q :=
+      finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
+    letI : IsManifold Background.ThreeModel ∞ Q :=
       finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
     letI : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     letI : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
     letI : CompactSpace Ret :=
       (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-    ∀ (oRet : SmoothOrientation ThreeModel Ret)
+    ∀ (oRet : SmoothOrientation Background.ThreeModel Ret)
       (G : P.IncomingSlab t₀ t₁)
       (L : G.TerminalLimitMetric)
-      (E : MetricCutCapEvent P
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁),
+      (E : EventData.MetricCutCapEvent P
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁),
       E.incoming = G → HEq E.terminal L →
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → P.Carrier) (retainedCore f R)
           {x : P.Carrier | x ∈ G.terminalRegularRegion})
@@ -408,7 +408,7 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_stage
           CanonicalStaticInsertionWitness (dU b) fixed.collarLength fixed.collar_pos D m ε),
         (∀ b, (wU b).windowMetric = (w b).windowMetric) →
         (∀ b, 2 * ⌊(c * precision b.val.1)⁻¹⌋₊ ≤ K b) →
-        E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+        E.outputMetric = finiteFullPreparedMetric Background.ThreeModel hδ f hf hdisj hs
           G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
         ∀ (e : E.RetainedBoundaryIndex ≃ Bidx)
@@ -417,9 +417,9 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_stage
           (∀ b, (S b).neck.scale = metricScalarAt L.metric
             ((d₀ (e b).val.1).offsetPoint (cuttingSign_sq (e b).val.2))) →
           (∀ b z, (S b).window z =
-            finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
+            finiteFullWitnessMap Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
               hδ f hf hdisj hs R c hc (e b) ((w (e b)).window z)) →
-          (∀ b (z : ThreeBall), ∃ u : standardCapWindow D, ‖u.val‖ ≤ transitionEnd ∧
+          (∀ b (z : ThreeBall), ∃ u : StaticCap.standardCapWindow D, ‖u.val‖ ≤ transitionEnd ∧
             (S b).window u = (S b).inclusion ((S b).witness.cap z)) →
           ∀ b, (S b).hasLinkedCanonicalWindow := by
   revert f

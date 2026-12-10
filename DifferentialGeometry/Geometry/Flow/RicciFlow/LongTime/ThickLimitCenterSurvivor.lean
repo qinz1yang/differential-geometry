@@ -17,21 +17,21 @@ noncomputable section
 open Set Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+  isSigmaCompact_iff_sigmaCompactSpace.mp (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (isScaledSurvivorData exists_isScaledSurvivorData_of_isTracedRegion)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (isScaledSurvivorData exists_isScaledSurvivorData_of_isTracedRegion)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of_mem_window)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_Icc_of_mem_window)
 
-theorem survivor_realizations_of_traced {P : OrientedThreeStage.{u}} {g₀ : P.Metric}
+theorem survivor_realizations_of_traced {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g₀} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation)
     (j : Fin (s.history.eventCount + 1)) (hj : s.history.activeStage (sliceTop s) = j)
@@ -41,16 +41,16 @@ theorem survivor_realizations_of_traced {P : OrientedThreeStage.{u}} {g₀ : P.M
       s.history.isTracedRegion (sliceTop s) p' (2 * (b * Real.sqrt s.time))
         (θ * s.time) (K / s.time)) :
     ∃ (W : Opens (s.history.stage j).Carrier)
-      (g : ℝ → SmoothRiemannianMetric ThreeModel W),
+      (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W),
       (W : Set (s.history.stage j).Carrier) =
         riemannianBallOf (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive)
           (s.history.stageMetric j s.time)) p (2 * b) ∧
-      IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+      IsSolutionOn (flowOn g) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
       g 0 = (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive)
         (s.history.stageMetric j s.time)).restrictOpen W ∧
       (∀ σ ∈ Icc (-θ) 0, ∀ x : W, curvDerivNormSq 0 (g σ) x ≤ K ^ 2) ∧
-      ∀ σ ∈ Icc (-θ) 0, ∃ (X : OrientedThreeStage.{u}) (m : X.Metric)
-        (f : W → X.Carrier) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f),
+      ∀ σ ∈ Icc (-θ) 0, ∃ (X : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (m : X.Metric)
+        (f : W → X.Carrier) (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f),
         Function.Injective f ∧
         g σ = scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) (localPullMetric m f hf) ∧
         (∀ x : X.Carrier, -3 / (2 * (s.time * (1 + σ) + Hp.scalarShift)) ≤
@@ -64,7 +64,7 @@ theorem survivor_realizations_of_traced {P : OrientedThreeStage.{u}} {g₀ : P.M
       (θ / s.time⁻¹) (K * s.time⁻¹) := by
     simpa only [div_inv_eq_mul, div_eq_mul_inv, inv_inv] using htr p HEq.rfl
   obtain ⟨W, g, hW, hsol, hzero, hcurv, -, a, hat, ha, f, hf, hinj, -, -, hpull⟩ :=
-    ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion s.history (sliceTop s) p
+    EventData.ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion s.history (sliceTop s) p
       (inv_pos.mpr ht) htr'
   refine ⟨W, g, ?_, hsol θ hθ.le le_rfl, hzero, hcurv, ?_⟩
   · rw [hW]
@@ -77,7 +77,7 @@ theorem survivor_realizations_of_traced {P : OrientedThreeStage.{u}} {g₀ : P.M
   intro σ hσ
   have htime : s.time + σ / s.time⁻¹ = s.time * (1 + σ) := by
     rw [div_inv_eq_mul]; ring
-  have hwin := ObservedHistory.mem_Icc_of_mem_window (inv_pos.mpr ht) ha hσ
+  have hwin := EventData.ObservedHistory.mem_Icc_of_mem_window (inv_pos.mpr ht) ha hσ
   change (a : ℝ) ≤ s.time + σ / s.time⁻¹ ∧ s.time + σ / s.time⁻¹ ≤ s.time at hwin
   rw [htime] at hwin
   have hpos : 0 < s.time * (1 + σ) := mul_pos ht (by linarith [hσ.1])

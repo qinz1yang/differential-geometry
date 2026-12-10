@@ -12,13 +12,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,11 +24,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-abbrev PrincipalAction.metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2)
+abbrev metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
+  Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2)
 
 def orderOneH2Iso (g : SmoothRiemannianMetric I M) :
-    TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1) ≃ₗᵢ[ℝ]
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1) ≃ₗᵢ[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g := by
   rw [show (1 : ℝ) + 1 = 2 by norm_num]
   exact LinearIsometryEquiv.refl ℝ _
@@ -42,12 +39,12 @@ def lowRegularityStateL2
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
-          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
+          (0 : PrincipalOperator.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
     timeL2 (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) T :=
   (orderOneH2Iso (I := I) (M := M) g).toLinearIsometry.toContinuousLinearMap.compLpL
     2 (timeMeasure T)
@@ -61,21 +58,21 @@ theorem lowRegularityState_ae
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
-          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
+          (0 : PrincipalOperator.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
     lowRegularityStateL2 (I := I) (M := M)
         g hT f hR hball =ᵐ[timeMeasure T]
       fun t => orderOneH2Iso (I := I) (M := M) g
-        (tensorHsInclusion (I := I) (M := M)
+        (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
           (g := g) (r := 0) (s := 2)
           (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M)
             (1 : ℝ) hT
-            (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)) := by
+            (0 : PrincipalOperator.metricThirdOrderSobolev (I := I) (M := M) g) f t)) := by
   have hmap :=
     (orderOneH2Iso (I := I) (M := M) g).toLinearIsometry.toContinuousLinearMap.coeFn_compLpL
       (p := 2) (μ := timeMeasure T)
@@ -101,12 +98,12 @@ theorem lowRegularityState_ae_le
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
-          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
+          (0 : PrincipalOperator.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
     ∀ᵐ t ∂timeMeasure T,
       ‖lowRegularityStateL2 (I := I) (M := M)
         g hT f hR hball t‖ ≤ R := by
@@ -123,13 +120,13 @@ def lowRegularityPrincipalSecondOrderActionTime
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
-          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
-    ℝ → (PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
+          (0 : PrincipalOperator.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
+    ℝ → (PrincipalOperator.rank2H4 (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :=
   timeDependentPrincipalOperatorH2 (I := I) (M := M) g hR
     (lowRegularityStateL2 (I := I) (M := M)
@@ -141,22 +138,22 @@ theorem lowRegularityPrincipalSecondOrderActionTime_ae
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
-          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
+          (0 : PrincipalOperator.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
     lowRegularityPrincipalSecondOrderActionTime (I := I) (M := M)
         g hT f hR hball =ᵐ[timeMeasure T]
       fun t => lowRegularityPrincipalOperatorH2 (I := I) (M := M) g
         (orderOneH2Iso (I := I) (M := M) g
-          (tensorHsInclusion (I := I) (M := M)
+          (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
             (g := g) (r := 0) (s := 2)
             (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
             (maximalRegularityDuhamelSolutionField (I := I) (M := M)
               (1 : ℝ) hT
-              (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t))) := by
+              (0 : PrincipalOperator.metricThirdOrderSobolev (I := I) (M := M) g) f t))) := by
   have hstate := lowRegularityState_ae_le (I := I) (M := M)
     g hT f hR hball
   have hprincipal := timeDependentPrincipalOperatorH2_ae_eq (I := I) (M := M)
@@ -177,12 +174,12 @@ theorem lowRegularityPrincipalSecondOrderActionTime_measurable_bounded_and_ae_eq
         ∀ {T : ℝ} (hT : 0 < T)
           (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T)
           (hball : ∀ᵐ t ∂timeMeasure T,
-            ‖tensorHsInclusion (I := I) (M := M)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
               (g := g) (r := 0) (s := 2)
               (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
               (maximalRegularityDuhamelSolutionField (I := I) (M := M)
                 (1 : ℝ) hT
-                (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R),
+                (0 : PrincipalOperator.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R),
           AEStronglyMeasurable
               (lowRegularityPrincipalSecondOrderActionTime (I := I) (M := M)
                 g hT f hR hball)
@@ -194,12 +191,12 @@ theorem lowRegularityPrincipalSecondOrderActionTime_measurable_bounded_and_ae_eq
                 g hT f hR hball =ᵐ[timeMeasure T]
               fun t => lowRegularityPrincipalOperatorH2 (I := I) (M := M) g
                 (orderOneH2Iso (I := I) (M := M) g
-                  (tensorHsInclusion (I := I) (M := M)
+                  (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
                     (g := g) (r := 0) (s := 2)
                     (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
                     (maximalRegularityDuhamelSolutionField (I := I) (M := M)
                       (1 : ℝ) hT
-                      (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t))) := by
+                      (0 : PrincipalOperator.metricThirdOrderSobolev (I := I) (M := M) g) f t))) := by
   obtain ⟨ρ, C, hρ, hdata⟩ :=
     exists_timeDependentPrincipalOperatorH2_bounds (I := I) (M := M) hDim g
   refine ⟨ρ, C, hρ, ?_⟩
@@ -216,6 +213,6 @@ theorem lowRegularityPrincipalSecondOrderActionTime_measurable_bounded_and_ae_eq
     lowRegularityPrincipalSecondOrderActionTime_ae (I := I) (M := M)
       g hT f hR hball⟩
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 end

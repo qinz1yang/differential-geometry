@@ -21,7 +21,7 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
 
 end DifferentialGeometry.Topology.TorusDecomposition
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston
 
 universe u
 
@@ -65,4 +65,4 @@ theorem geometrizes_of_zeroCut_hyperbolic (M : ConnectedClosedOrientedManifold.{
   obtain ⟨P, hP⟩ := exists_prime_geometric_decomposition_of_zeroCut_hyperbolic M D h i g hg
   exact ⟨{ primeData := P, geometricFactors := fun j => Classical.choice (hP j) }⟩
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston

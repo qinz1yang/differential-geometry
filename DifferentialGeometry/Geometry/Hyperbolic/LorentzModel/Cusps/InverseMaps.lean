@@ -10,11 +10,11 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Matche
 
 noncomputable section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.MatchedCusps
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary CuspCrossSections CuspMaps
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 
 variable {n : ℕ} {hn : 1 ≤ n} {Γ Λ : Subgroup (PO n 1)} {f : Γ ≃* Λ} {r : ℝ}
 
@@ -82,4 +82,4 @@ theorem MatchedTruncation.symm_cuspMap (T : MatchedTruncation hn Γ Λ f r)
   (inverseLocalData T η).inverse_eq.trans
     (congrArg (fun i => (T.cuspMap i).toEquiv.symm) (inverseLocalData_center_eq T η))
 
-end DifferentialGeometry.MatchedCusps
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

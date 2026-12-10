@@ -9,7 +9,6 @@ noncomputable section
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology (cubeSphereFundamentalClass HurewiczLowDegreeHypothesis

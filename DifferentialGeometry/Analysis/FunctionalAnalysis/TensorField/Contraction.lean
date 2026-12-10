@@ -8,31 +8,22 @@ public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearM
 
 public section
 
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply covariantTensorInnerPointwise
-  exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent fiberNormSqSummand
-  fiberNormSqSummand_eq_component_sq lowerAllUpperIndices lowerAllUpperIndices_apply
-  riemannianFiberNormSq riemannianFiberNormSq_eq_sum_componentRS_sq
-  riemannianFiberNormSq_eq_sum_componentS_sq riemannianFiberNormSq_eq_tensorInnerPointwise
-  riemannianFiberNormSq_nonneg tensorInnerPointwise
-  tensorInnerPointwise_0s_eq_diag_sum_orthoFrame tensorS_coframe_expansion)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasisRS_with_norm_sum riemannianFiberNormSq_eq_sum_componentRS_sq riemannianFiberNormSq_eq_sum_componentS_sq tensorS_coframe_expansion)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise lowerAllUpperIndices lowerAllUpperIndices_apply tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqSummand fiberNormSqSummand_eq_component_sq riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
+open DifferentialGeometry.Analysis.Calculus.Manifold
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.TensorMultilinear
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -81,7 +72,7 @@ lemma riemannianFiberNormSq_repr_of_orthoFrame_cb
       ∑ ψ : Fin t → Fin (Module.finrank ℝ (TangentSpace I x)),
         Tensor0SSpace.toModel
             ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from S)
-              (unitZeroSec (I := I) (M := M) x))
+              (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
             (fun k => e (ψ k)) ^ 2 := by
     rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g 0 t x S]
     rw [show tensorInnerPointwise (I := I) (M := M) g 0 t x
@@ -96,13 +87,13 @@ lemma riemannianFiberNormSq_repr_of_orthoFrame_cb
             (TensorRSSpace.toModel S) (fun k => bse (ξ k)) =
           Tensor0SSpace.toModel
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from S)
-                (unitZeroSec (I := I) (M := M) x))
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
               (fun j : Fin t => bse (ξ (Fin.natAdd 0 j))) := by
       intro ξ
       rw [lowerAllUpperIndices_apply (I := I) (M := M) g 0 t x (TensorRSSpace.toModel S)
         (fun k => bse (ξ k))]
-      rw [toModel_tensorRS_apply (I := I) (M := M) 0 t x S (unitZeroSec (I := I) (M := M) x)]
-      rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel]
+      rw [toModel_tensorRS_apply (I := I) (M := M) 0 t x S (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)]
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel]
       rw [separableFormAt_zero (I := I) (M := M) g x
         (fun i : Fin 0 => (fun k => bse (ξ k)) (Fin.castAdd t i))]
     have hstep2 : ∀ ξ : Fin (0 + t) → Fin (Module.finrank ℝ (TangentSpace I x)),
@@ -112,7 +103,7 @@ lemma riemannianFiberNormSq_repr_of_orthoFrame_cb
               (TensorRSSpace.toModel S) (fun k => bse (ξ k)) =
           Tensor0SSpace.toModel
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from S)
-                (unitZeroSec (I := I) (M := M) x))
+                (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
               (fun k => e (ξ (Fin.natAdd 0 k))) ^ 2 := by
       intro ξ
       rw [hkey ξ, ← pow_two]
@@ -138,7 +129,7 @@ lemma riemannianFiberNormSq_repr_of_orthoFrame_cb
     rw [fiberNormSqSummand_eq_component_sq]
     have hweight : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
         (fun k => g.inner x (e ((fun k : Fin 0 => k.elim0) k))) : Tensor0SSpace 0 I x) =
-        unitZeroSec (I := I) (M := M) x := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x := by
       have hcf : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
           (fun k => g.inner x (e ((fun k : Fin 0 => k.elim0) k))) : Tensor0SSpace 0 I x) =
           coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0) := rfl
@@ -156,8 +147,8 @@ lemma riemannianFiberNormSq_repr_of_orthoFrame_cb
         rw [h1, coframeS_apply (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)
           (fun k : Fin 0 => k.elim0)]
         simp
-      have hR : Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) mm = 1 := by
-        rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
+      have hR : Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) mm = 1 := by
+        rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
           ContinuousMultilinearMap.constOfIsEmpty_apply]
       rw [hL, hR]
     rw [fiberNormSqComponent, hweight]
@@ -274,18 +265,18 @@ theorem exists_uniform_riemannianFiberNormSq_operatorFieldApplication_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (Φ : SmoothCcTensor g r s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (W : SmoothCcTensor g 0 r) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g 0 s x
-          ((operatorFieldApply (I := I) (M := M) g r s Φ W).toSection x) ≤
+          ((OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g r s Φ W).toSection x) ≤
         C * riemannianFiberNormSq (I := I) (M := M) g 0 r x (W.toSection x) := by
   obtain ⟨K, hK_nn, hK⟩ := exists_bound_riemannianFiberNormSq_smoothCcTensor g r s Φ
   refine ⟨K, hK_nn, fun W x => ?_⟩
-  rw [operatorFieldApplication_toSection (I := I) (M := M) g r s Φ W x]
+  rw [OperatorField.Defs.Spectral.operatorFieldApplication_toSection (I := I) (M := M) g r s Φ W x]
   refine le_trans (riemannianFiberNormSq_comp_le_mul (I := I) (M := M) g r s x
     (Φ.toSection x) (W.toSection x)) ?_
   exact mul_le_mul_of_nonneg_right (hK x)
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 r x (W.toSection x))
 
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField
 
 end

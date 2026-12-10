@@ -56,7 +56,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def recastCarrier (C : CompactCarrier.{u}) (k : CarrierModel) (h : C.kind = k) :
     CompactCarrier.{u} where
@@ -962,7 +962,7 @@ private theorem mdifferentiableAt_collar {C : CompactCarrier.{u}}
   exact hφd.comp (t, halfZero) hgd
 
 def contractPairing (hext : ∀ i, T.externalPiece i ∉ S) (hk : T.cutCarrier.kind = .withBoundary) :
-    TorusPairing (T.contractCut S hext hk) where
+    Geometrization.GraphPresentation.TorusPairing (T.contractCut S hext hk) where
   count := Fintype.card (T.NonInternal S)
   gluing := T.contractGluing S hext hk
   leftParam := T.contractLeftParam S hext hk
@@ -1028,7 +1028,7 @@ theorem contractExternalCollar_apply (hext : ∀ i, T.externalPiece i ∉ S)
 
 def contractCutExternal (hext : ∀ i, T.externalPiece i ∉ S)
     (hk : T.cutCarrier.kind = .withBoundary) :
-    BoundaryTori (T.contractCut S hext hk) T.externalCount where
+    Geometrization.GraphPresentation.BoundaryTori (T.contractCut S hext hk) T.externalCount where
   collar := T.contractExternalCollar S hext hk
   source_eq i := T.subCollar_source Sᶜ _ (T.externalPiece_mem_compl S hext i)
   boundary_zero i t := by
@@ -1537,7 +1537,7 @@ theorem isLocalDiffeomorphAt_cutMap {y : T.cutCarrier.Carrier}
       T.cutCarrier.interior hne).target
     rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target]
     exact hz
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
     (Φ.isLocalDiffeomorphAt T.cutCarrier.model W.model ∞ (hsrc hy))
   filter_upwards [T.cutCarrier.interior.isOpen.mem_nhds hy] with z hz
   change T.cutMap z = (T.interiorDiffeomorph
@@ -1571,7 +1571,7 @@ theorem isLocalDiffeomorphAt_contractFold_inl (hext : ∀ i, T.externalPiece i �
     T.isLocalDiffeomorphAt_cutMap ha
   have hc1 := hP.comp (K := T.cutCarrier.model) (P := T.cutCarrier.Carrier) hsub'
   have hc := hc1.comp (K := W.model) (P := W.Carrier) hcut'
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ hc
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hc
   filter_upwards [isOpen_range_inl.mem_nhds (Set.mem_range_self a)] with z hz
   obtain ⟨b, rfl⟩ := hz
   rfl
@@ -1597,7 +1597,7 @@ theorem isLocalDiffeomorphAt_contractFold_inr (hext : ∀ i, T.externalPiece i �
   have hreg' : IsLocalDiffeomorphAt T.cutCarrier.model W.model ∞
       (fun z : (T.contractRegion S hext hk).Carrier => z.val) (P.symm (Sum.inr r)) := hreg
   have hc := hP.comp (K := W.model) (P := W.Carrier) hreg'
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ hc
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hc
   filter_upwards [isOpen_range_inr.mem_nhds (Set.mem_range_self r)] with z hz
   obtain ⟨b, rfl⟩ := hz
   rfl
@@ -1736,4 +1736,4 @@ end Contract
 
 end TorusPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

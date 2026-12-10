@@ -12,7 +12,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Mo
 open Convexity.StdSimplex (coordinateSet coordinateEquiv coordinateHomeomorph)
 open scoped Simplicial Topology
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
 universe u
 
@@ -129,7 +129,7 @@ private theorem puncturedTriangleBoundaryChain_inclusion :
 
 private theorem puncturedTriangleBoundaryChain_eq :
     puncturedTriangleBoundaryChain = integralChainHom 1 standardTriangleBoundaryChain.{u} := by
-  apply DifferentialGeometry.Topology.SimplexDegree.integralChainHom_ext
+  apply DifferentialGeometry.Topology.Homology.integralChainHom_ext
   apply integralSingularChainInclusion_injective 1 puncturedPlane
   rw [puncturedTriangleBoundaryChain_inclusion, standardTriangleBoundaryChain_inclusion]
 
@@ -237,7 +237,7 @@ theorem triangleNegativeEdgeChain_boundary :
     triangleNegativeEdgeChain ≫ (integralSingularChains puncturedPlaneNegativeRayComplement.{u}).d 1 0 =
       integralChainHom 0 (integralVertexChain (triangleOverlapVertex 1).val -
         integralVertexChain (triangleOverlapVertex 0).val) := by
-  apply DifferentialGeometry.Topology.SimplexDegree.integralChainHom_ext
+  apply DifferentialGeometry.Topology.Homology.integralChainHom_ext
   apply planeNegativeChainInclusion_injective 0
   change (integralSingularChainMap planeNegativeInclusion).f 0
       ((integralSingularChains puncturedPlaneNegativeRayComplement).d 1 0
@@ -268,4 +268,4 @@ theorem triangleEdgeBoundaryChain_boundary :
     (subspaceIntersection puncturedPlanePositiveRayComplement.{u} puncturedPlaneNegativeRayComplement)).shape
       0 0 (by simp), Limits.comp_zero]
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

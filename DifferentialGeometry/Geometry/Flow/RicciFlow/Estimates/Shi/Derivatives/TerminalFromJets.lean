@@ -37,12 +37,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Estimates.Shi.Derivatives
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -55,7 +54,7 @@ private local instance terminalShiJetsC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem shi_local_curvDerivNorm_terminal_of_solution_jets
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (hdim : 2 ≤ Module.finrank ℝ E)
     {a b K R : ℝ} (hab : a < b) (hK : 0 < K) (hR : 0 < R)
     (hcarrier : Set.Icc a b ⊆ D.carrier) (hregular : Set.Ico a b ⊆ D.regular)
@@ -85,7 +84,7 @@ theorem shi_local_curvDerivNorm_terminal_of_solution_jets
     · exact hnear ⟨ha0lo.trans_le hs.1, hsa.trans_lt hlo.2⟩
     · exact hregular ⟨(lt_of_not_ge hsa).le, hs.2⟩
   let Sr := S
-  have hSr : IsSolutionOn Sr (RealTimeInterval.closedOpen a0 b ha0b) :=
+  have hSr : IsSolutionOn Sr (Analysis.TimeInterval.RealTimeInterval.closedOpen a0 b ha0b) :=
     isSolutionOn_timeRestrict hS (fun s hs => D.regular_subset (hextended hs))
       (fun s hs => hextended ⟨hs.1.le, hs.2⟩)
   let St := timeShiftSolution Sr a
@@ -109,7 +108,7 @@ theorem shi_local_curvDerivNorm_terminal_of_solution_jets
             nablaKRm04NormSqIntrinsic (I := I) St 0 s z ≤ K ^ 2 := by
       intro s hs z hz
       rw [hmetric0] at hz
-      rw [← curvNormSq_eq St 0 s z, hmetric]
+      rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq St 0 s z, hmetric]
       exact hcurv (s + a) ⟨by linarith [hs.1], by linarith [hs.2, ht.2]⟩ z hz
     have hpoint : riemannianEDistOf (I := I) (St.metric 0) p y ≤
         ENNReal.ofReal (R / (2 * Real.sqrt K)) := by
@@ -119,7 +118,7 @@ theorem shi_local_curvDerivNorm_terminal_of_solution_jets
       (sub_neg.mpr ha0a) hK (sub_pos.mpr ht.1) (sub_lt_sub_right ht.2 a) hR
       (by exact ⟨by linarith, by linarith⟩) hball' hcurv'
       m (t - a) ⟨sub_pos.mpr ht.1, le_rfl⟩ y hpoint).2
-    rw [← curvNormSq_eq St m (t - a) y] at h
+    rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq St m (t - a) y] at h
     change curvDerivNorm (I := I) m (St.metric (t - a)) y ≤ _ at h
     rw [hmetric, sub_add_cancel] at h
     apply h.trans
@@ -135,7 +134,7 @@ theorem shi_local_curvDerivNorm_terminal_of_solution_jets
         (𝓝[<] b) (𝓝 (curvDerivNorm (I := I) m (S.metric b) y)) := by
       have hc := solution_nablaKRm04NormSqIntrinsic_continuousWithinAt_terminal
         S hS hab hcarrier (fun s hs => hregular ⟨hs.1.le, hs.2⟩) m y
-      simpa only [curvDerivNorm, curvNormSq_eq] using
+      simpa only [curvDerivNorm, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq] using
         (hc.mono Set.Iio_subset_Iic_self).sqrt.tendsto
     have hright : ContinuousAt (fun s : ℝ =>
         shiLocalUniformBound (Module.finrank ℝ E) m (K * (b - a)) R * K /
@@ -146,6 +145,6 @@ theorem shi_local_curvDerivNorm_terminal_of_solution_jets
     filter_upwards [Ioo_mem_nhdsLT hab] with s hs
     exact hinterior m s hs y hy
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Estimates.Shi.Derivatives
 
 end

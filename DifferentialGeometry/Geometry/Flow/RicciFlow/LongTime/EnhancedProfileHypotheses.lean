@@ -12,7 +12,6 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open Set
 open scoped Manifold ContDiff ENNReal NNReal
@@ -24,7 +23,7 @@ universe u
 
 
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 def hasLinkedCanonicalWindows (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
@@ -74,19 +73,19 @@ theorem late_window_datum (Hp : DifferentialGeometry.RicciFlow.LongTime.Analytic
       ∃ (x₀ : ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen) (δ' : ℝ)
         (k : ℕ) (d : normalizedDatum ((F.tower.history n).toHistory.event i).terminal.metric
           x₀ δ' k)
-        (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness d
+        (w : DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness d
           Hp.parameters.fixed.collarLength Hp.parameters.fixed.collar_pos
           Hp.parameters.modelRadius Hp.parameters.modelOrder Hp.parameters.modelAccuracy),
         metricScalarAt ((F.tower.history n).toHistory.event i).terminal.metric x₀ =
             ((Hp.records n i).static b).neck.scale ∧
-        (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+        (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
           ((Hp.records n i).static b).neck.scale *
             ((F.tower.history n).toHistory.event i).outputMetric.inner
               (((Hp.records n i).static b).window x)
-              (mfderiv ThreeModel ThreeModel ((Hp.records n i).static b).window x v)
-              (mfderiv ThreeModel ThreeModel ((Hp.records n i).static b).window x z)) ∧
-        (∀ z : Manifold.ThreeBall, ∃ x : standardCapWindow Hp.parameters.modelRadius,
-          ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Hp.records n i).static b).window x v)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Hp.records n i).static b).window x z)) ∧
+        (∀ z : Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow Hp.parameters.modelRadius,
+          ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
           ((Hp.records n i).static b).window x =
             ((Hp.records n i).static b).inclusion (((Hp.records n i).static b).witness.cap z)) ∧
         δ' ≤ δ₀ ∧ m ≤ k := by
@@ -154,7 +153,6 @@ def hasLateLargeCapWindows (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
       ∀ i hi b, ((records i hi).static b).hasCanonicalWindow
 
 section P6
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 
 def hasLateCanonicalNeighbourhoods (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   ∀ A : ℝ, 0 < A → ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
@@ -162,13 +160,13 @@ def hasLateCanonicalNeighbourhoods (Hp : DifferentialGeometry.RicciFlow.LongTime
     ∀ (p : (s.history.stageAt ⟨s.time, s.positive.le, le_rfl⟩).Carrier) (r : ℝ),
       2 * r ^ 2 < s.time →
       DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature s.history ⟨s.time, s.positive.le, le_rfl⟩ p r →
-      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (s.history.stageMetric
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
         (s.history.activeStage ⟨s.time, s.positive.le, le_rfl⟩) s.time) p r →
       ∀ y ∈ riemannianBallOf (s.history.stageMetric
         (s.history.activeStage ⟨s.time, s.positive.le, le_rfl⟩) s.time) p (A * r),
         K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (s.history.stageMetric
           (s.history.activeStage ⟨s.time, s.positive.le, le_rfl⟩) s.time) y →
-        ∃ W : SpatialCanonicalWitness (s.history.stageMetric
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (s.history.stageMetric
           (s.history.activeStage ⟨s.time, s.positive.le, le_rfl⟩) s.time)
           Hp.epsilon Hp.C1 Hp.C2 y, W.capTubeHasNeckChart Hp.epsilon
 

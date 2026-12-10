@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
@@ -20,12 +20,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound
-    {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (C : ℝ≥0) {q Mb : ℝ} (hMb : 0 < Mb) (hqMb : q ≤ Mb)
     (hgradient : ∀ y, ∀ t ∈ Ioo a T, q < A.flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           C * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
             Real.sqrt ((A.flow.metric t).inner y v v))
     (p : P.Carrier) (hp : A.flow.scalar T p ≤ Mb) :
@@ -69,7 +69,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball
         A.flow.scalar T z ≤ M) →
       Kc * A.flow.scalar T x.val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ T →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt (A.flow.scalar T x.val) + ∑ k ∈ Finset.range (N + 1), δ k) < D →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.metric T) (p k) (δ k),
@@ -85,7 +85,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball
     (hθ₁ : 0 < θ₁) (hθθ : 4 * max (max B Kc) 1 * θ₁ ≤ θ)
     (hCθ : (Ctime : ℝ) * max (max B Kc) 1 * θ₁ ≤ 1 / 2)
     (hT : θ₁ ≤ A.flow.scalar T x.val * T)
-    (hD : 2 * StandardCap.transitionEnd + Real.sqrt (8 * max (max B Kc) 1) *
+    (hD : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * max (max B Kc) 1) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * max (max B Kc) 1) * θ₁) *
         (lam + (R + ε / 2)) < D) :
     ∃ first : Fin (H.eventCount + 1), H.time first ≤ T - θ₁ / A.flow.scalar T x.val ∧
@@ -123,7 +123,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball
         (H.stage (Fin.last H.eventCount))).metric ⟨z, hU z⟩ = A.flow.scalar T z from
       metricScalarAt_restrictOpen _ _ _] at h
     nlinarith
-  have hbudget : 2 * StandardCap.transitionEnd + Real.sqrt (8 * (M' * Q)) *
+  have hbudget : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * (M' * Q)) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * (M' * Q)) * (θ₁ / Q)) *
         (lam / Real.sqrt Q + ∑ k ∈ Finset.range (0 + 1), (fun _ => (R + ε / 2) / Real.sqrt Q) k)
           < D := by
@@ -140,7 +140,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_scaled_ball
       have : 4 * (M' * Q) * (θ₁ / Q) = 4 * M' * θ₁ := by field_simp
       rw [this]; exact hθθ)
     hbudget 0 le_rfl
-  obtain ⟨first, hfirst, hS⟩ := ObservedHistory.exists_uniform_backwardPointTrace_of_forall
+  obtain ⟨first, hfirst, hS⟩ := EventData.ObservedHistory.exists_uniform_backwardPointTrace_of_forall
     H.toHistory {z | z ∈ riemannianClosedBallOf (A.flow.metric T) x.val (R / Real.sqrt Q)}
     (c := T - θ₁ / Q) (by linarith) (fun z hz => by
       refine htr z ?_
@@ -163,7 +163,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball
         A.flow.scalar T z ≤ M) →
       Kc * A.flow.scalar T x.val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ T →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt (A.flow.scalar T x.val) + ∑ k ∈ Finset.range (N + 1), δ k) < D →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.metric T) (p k) (δ k),
@@ -172,8 +172,8 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball
             (Fin.le_last first) z))
     {q : ℝ}
     (hgradient : ∀ y, ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) T, q < A.flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           Cgrad * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
             Real.sqrt ((A.flow.metric t).inner y v v))
     {N : ℕ} (p : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (hp0 : p 0 = x.val)
@@ -189,7 +189,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball
     (hτT : θ₂ / A.flow.scalar T (p N) ≤ T)
     (hCτ : (Ctime : ℝ) * M * (θ₂ / A.flow.scalar T (p N)) ≤ 1 / 2)
     (h4 : 4 * M * (θ₂ / A.flow.scalar T (p N)) ≤ θ)
-    (hD : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    (hD : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) *
         (θ₂ / A.flow.scalar T (p N))) *
         (lam / Real.sqrt (A.flow.scalar T x.val) +
@@ -226,7 +226,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball
         rw [hδN] at hz
         exact (hlast z hz).trans hMC)
     hMK hM1 hτ0 hτT hCτ h4 (by rw [hsum]; exact hD)
-  obtain ⟨first, hfirst, hS⟩ := ObservedHistory.exists_uniform_backwardPointTrace_of_forall
+  obtain ⟨first, hfirst, hS⟩ := EventData.ObservedHistory.exists_uniform_backwardPointTrace_of_forall
     H.toHistory {z | z ∈ riemannianBallOf (A.flow.metric T) (p N)
       (Real.sqrt (A.flow.scalar T (p N)))⁻¹}
     (c := T - θ₂ / A.flow.scalar T (p N)) (by linarith) (fun z hz => by
@@ -322,7 +322,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
         A.flow.scalar T z ≤ M) →
       Kc * A.flow.scalar T x.val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ T →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt (A.flow.scalar T x.val) + ∑ k ∈ Finset.range (N + 1), δ k) < D →
       ∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.metric T) (p k) (δ k),
@@ -331,13 +331,13 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
             (Fin.le_last first) z))
     {q : ℝ} (hqQ : q ≤ A.flow.scalar T x.val)
     (hgradient : ∀ y, ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) T, q < A.flow.scalar t y →
-      ∀ v : TangentSpace ThreeModel y,
-        |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           Cgrad * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
             Real.sqrt ((A.flow.metric t).inner y v v))
     {eps C1 C2 : ℝ}
     (hW : ∀ y, q < A.flow.scalar T y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.flow.metric T) eps C1 C2 y, W.capTubeHasNeckChart eps)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (A.flow.metric T) eps C1 C2 y, W.capTubeHasNeckChart eps)
     {K L : ℝ} (hK : 1 ≤ K) (hL : 3 ≤ L) {N : ℕ}
     (p : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (hp0 : p 0 = x.val)
     (hpR : ∀ k < N, A.flow.scalar T (p k) ≤ (K + 1) * L * A.flow.scalar T x.val)
@@ -347,7 +347,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
     (hyl : A.flow.scalar T x.val * (L - 1) < A.flow.scalar T (p N))
     (hyu : A.flow.scalar T (p N) < A.flow.scalar T x.val * (L + 1))
     (hT : secondLevelTraceDepth K C2 Kc θ Ctime ≤ A.flow.scalar T x.val * T)
-    (hD : 2 * StandardCap.transitionEnd +
+    (hD : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd +
       Real.sqrt (8 * (secondLevelTraceConstant K C2 Kc * L)) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0)) *
         (3 / 2 * secondLevelTraceConstant K C2 Kc * secondLevelTraceDepth K C2 Kc θ Ctime)) *
@@ -457,10 +457,10 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
         (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))) hsum hpos
         (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) hE)
     rw [hr₀]
-    change 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    change 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (F * M) * (θ₂ / Rn)) *
           (lam / Real.sqrt Q + (N * (r / Real.sqrt Q) + (Real.sqrt Rn)⁻¹)) ≤
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * (K₃ * L)) * E * B
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * (K₃ * L)) * E * B
     refine add_le_add le_rfl (hprod.trans_eq ?_)
     calc Real.sqrt (8 * (K₃ * L)) * Real.sqrt Q * E * (B / Real.sqrt Q) =
         Real.sqrt (8 * (K₃ * L)) * E * ((B / Real.sqrt Q) * Real.sqrt Q) := by ring

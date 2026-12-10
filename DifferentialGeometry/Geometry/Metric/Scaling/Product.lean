@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Scaling
 
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [mY : MetricSpace Y]
 
@@ -25,4 +25,4 @@ theorem rescaleProdIsometryEquiv_apply (c : ℝ) (hc : 0 < c)
   rw [rescaleProdIsometryEquiv, IsometryEquiv.normedProdRescale_apply]
   simp
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Scaling

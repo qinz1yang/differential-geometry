@@ -9,14 +9,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem two_max_r_le {r C x : ℝ} (hr : 0 < r) (hC : 0 ≤ C) (hx : 1 ≤ x) :
     2 * max (3 / r ^ 2) (C * x) ≤ 2 * max (3 / ((1 : ℝ) / 100) ^ 2) ((C + 3 / r ^ 2) * x) := by
@@ -27,14 +29,14 @@ theorem two_max_r_le {r C x : ℝ} (hr : 0 < r) (hC : 0 ≤ C) (hx : 1 ≤ x) :
   linarith
 
 theorem hsepT_eventPrefix_of_drvSep {r : ℝ} (hr : 0 < r)
-    (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (tK : ℕ → ℝ)
+    (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (tK : ℕ → ℝ)
     (hjt : ∀ n, (K n).time (j n).castSucc < tK n) (htj : ∀ n, tK n < (K n).time (j n).succ)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (R : ℕ → ℝ) (hR1 : ∀ᶠ n in atTop, 1 ≤ R n)
     (ts : ∀ n, Icc (0 : ℝ) ((K n).eventPrefix (j n) (tK n) (hjt n) (htj n)).toHistory.horizon)
     (hσ : ∀ n, (ts n : ℝ) = σ n)
-    {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
+    {qK : ℕ → Surgery.Topology.CutoffParameters} {T₀K : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n))
     (hsepK : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
       ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
         (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -61,16 +63,16 @@ theorem hsepT_eventPrefix_of_drvSep {r : ℝ} (hr : 0 < r)
 theorem hsepT_slot_of_drvSep {r : ℝ} (hr : 0 < r)
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (R : ℕ → ℝ)
     (hR1 : ∀ᶠ n in atTop, 1 ≤ R n)
-    (qX : ℕ → CutoffParameters) (T₀X : ℕ → ℝ)
+    (qX : ℕ → Surgery.Topology.CutoffParameters) (T₀X : ℕ → ℝ)
     (recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀X n ≤ (Hs n).time e.succ →
-      GeometricCutoffRecord (Hs n) e (qX n))
-    (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (tK : ℕ → ℝ)
+      Surgery.Topology.GeometricCutoffRecord (Hs n) e (qX n))
+    (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount) (tK : ℕ → ℝ)
     (hjt : ∀ n, (K n).time (j n).castSucc < tK n) (htj : ∀ n, tK n < (K n).time (j n).succ)
     (hHsK : ∀ n, Hs n = ((K n).eventPrefix (j n) (tK n) (hjt n) (htj n)).toHistory)
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (hσ : ∀ n, (ts n : ℝ) = σ n)
-    {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
+    {qK : ℕ → Surgery.Topology.CutoffParameters} {T₀K : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n))
     (hq : qX = qK) (hT₀ : T₀X = T₀K)
     (hrec : HEq recordsX
       (fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recordsK n)))
@@ -88,6 +90,6 @@ theorem hsepT_slot_of_drvSep {r : ℝ} (hr : 0 < r)
   obtain rfl := eq_of_heq hrec
   exact hsepT_eventPrefix_of_drvSep hr K j tK hjt htj σ R hR1 ts hσ recordsK hsepK
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

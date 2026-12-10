@@ -10,9 +10,9 @@ noncomputable section
 
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.FibreOperatorAlgebra
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField
 
-open DifferentialGeometry.Analysis.BanachAlgebraSmoothness
+open DifferentialGeometry.Analysis.Calculus.ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -21,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 abbrev FibreOpL2Algebra (g₀ : SmoothRiemannianMetric I M) : Type _ :=
-  Integral.L2.TensorL2 0 2 g₀ →L[ℝ] Integral.L2.TensorL2 0 2 g₀
+  Integration.L2.Hilbert.TensorL2 0 2 g₀ →L[ℝ] Integration.L2.Hilbert.TensorL2 0 2 g₀
 
 section Neumann
 
@@ -57,6 +57,6 @@ theorem contDiffOn_inverseGram_of_uniform_bound
 
 end Neumann
 
-end DifferentialGeometry.Analysis.FibreOperatorAlgebra
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField
 
 end

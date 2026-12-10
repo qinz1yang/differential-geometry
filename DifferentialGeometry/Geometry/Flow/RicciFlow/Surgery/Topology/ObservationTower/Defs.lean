@@ -25,11 +25,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-structure ObservationTower (P : OrientedThreeStage.{u}) (g : P.Metric) where
-  history : ℕ → ObservedHistory.{u}
+structure ObservationTower (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) where
+  history : ℕ → EventData.ObservedHistory.{u}
   horizon_eq : ∀ n : ℕ, (history n).horizon = (n : ℝ)
   initial : ∀ n : ℕ, InitialIdentification P g (history n)
-  successor : ∀ n : ℕ, ObservedHistory.SamePresentation
+  successor : ∀ n : ℕ, EventData.ObservedHistory.SamePresentation
     ((history (n + 1)).restrict
       ⟨(n : ℝ), Nat.cast_nonneg n, by rw [horizon_eq]; exact_mod_cast Nat.le_succ n⟩)
       (history n)
@@ -39,17 +39,17 @@ structure ObservationTower (P : OrientedThreeStage.{u}) (g : P.Metric) where
       (initial n).map
 
 namespace ObservationTower
-open ObservedHistory
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+open EventData.ObservedHistory
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
 
-def atIndex (n : ℕ) (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : ℝ)) : ObservedHistory.{u} :=
+def atIndex (n : ℕ) (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : ℝ)) : EventData.ObservedHistory.{u} :=
   (T.history n).restrict ⟨b, hb, by rw [T.horizon_eq]; exact hbn⟩
 
 def initialAtIndex (n : ℕ) (b : ℝ) (hb : 0 ≤ b) (hbn : b ≤ (n : ℝ)) :
     InitialIdentification P g (T.atIndex n b hb hbn) :=
   (T.initial n).restrict ⟨b, hb, by rw [T.horizon_eq]; exact hbn⟩
 
-def observe (b : ℝ) (hb : 0 ≤ b) : ObservedHistory.{u} :=
+def observe (b : ℝ) (hb : 0 ≤ b) : EventData.ObservedHistory.{u} :=
   T.atIndex (Nat.ceil b) b hb (Nat.le_ceil b)
 
 def observeInitial (b : ℝ) (hb : 0 ≤ b) : InitialIdentification P g (T.observe b hb) :=
@@ -60,7 +60,7 @@ def eventTimes : Set ℝ := ⋃ n : ℕ, (T.history n).eventTimes
 end ObservationTower
 
 namespace InitialIdentification
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
 
 def sourceComponent (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier) : ConnectedComponents P.Carrier :=
@@ -90,7 +90,7 @@ theorem initial_component_inv_mem (A : InitialIdentification P g H)
 
 def actualComponentDiffeomorph (A : InitialIdentification P g H)
     (c : ConnectedComponents (H.stage 0).Carrier) :
-    (P.component (A.sourceComponent c)).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯
+    (P.component (A.sourceComponent c)).Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯
       ((H.stage 0).component c).Carrier where
   toFun x := ⟨A.map x.1, initial_component_map_mem A c x⟩
   invFun y := ⟨A.map.symm y.1, initial_component_inv_mem A c y⟩

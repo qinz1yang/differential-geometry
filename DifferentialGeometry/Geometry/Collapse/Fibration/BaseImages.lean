@@ -15,15 +15,14 @@ noncomputable section
 
 open Set Metric
 open scoped ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -110,7 +109,7 @@ theorem theta_injOn_circle (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c c
 
 theorem finalBase_circle_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (R : RoughStratumCharts P Ξ S eg cw) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    ∃ ψ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ ψ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * 1)) ∧
       (∀ b ∈ ball (0 : ℝ²) (11 / 2 * 1),
         ψ b ∈ C.finalBase 0 ∩ markedCondition (gafCircleVector P.toLocalChartAtlas j)
@@ -123,7 +122,7 @@ theorem finalBase_circle_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg
   have h07 := C.circle_chart_one_sheet R j
   obtain ⟨φ, hφ, hinv, hmaps, -⟩ := h07.2.2
   have hmain := embedded_piece_of_chart
-    (H := BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (E := ℝ²)
+    (H := DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (E := ℝ²)
     (C.slot 0).zeroSet (gafCircleVector P.toLocalChartAtlas j)
     (gafCircleMarker P.toLocalChartAtlas j) (ρ j.1) 1 (C.laterTransport 0) φ
     (C.finalBase 0) hφ h07.1 hinv hmaps (C.theta_contDiffAt_circlePatch R j)
@@ -142,14 +141,14 @@ theorem finalBase_circle_cover (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg
     exact hj.2.2
 
 def circleBase (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   C.finalBase 0 ∩ ⋃ j : P.toLocalChartFamily.circle.finite_centres.toFinset,
     {w | 9 / 10 * ρ j.1 < gafCircleMarker P.toLocalChartAtlas j w ∧
       ‖gafCircleVector P.toLocalChartAtlas j w‖ < 4 * 1 * gafCircleMarker P.toLocalChartAtlas j w}
 
 theorem circleBase_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (R : RoughStratumCharts P Ξ S eg cw) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
-    ∃ ψ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ ψ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * 1)) ∧
       (∀ b ∈ ball (0 : ℝ²) (11 / 2 * 1),
         ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j) (ψ b) = b) ∧
@@ -165,7 +164,7 @@ theorem circleBase_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
               4 * 1 * gafCircleMarker P.toLocalChartAtlas k w})) := by
   obtain ⟨ψ, hψ, hin, hout⟩ := C.finalBase_circle_chart R j
   have hopen : IsOpen (⋃ k : P.toLocalChartFamily.circle.finite_centres.toFinset,
-      {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) |
+      {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) |
         9 / 10 * ρ k.1 < gafCircleMarker P.toLocalChartAtlas k w ∧
           ‖gafCircleVector P.toLocalChartAtlas k w‖ <
             4 * 1 * gafCircleMarker P.toLocalChartAtlas k w}) :=
@@ -189,7 +188,7 @@ theorem theta_contDiffAt_edgePatch (C : StageChain P.toLocalChartAtlas Kj Ξ Γ 
 
 theorem theta_retains_edgeAxis (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset)
-    (w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
+    (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
     (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (C.laterTransport 1 w) = (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) w ∧
       gafEdgeMarker P.toLocalChartFamily P.zero j (C.laterTransport 1 w) =
         gafEdgeMarker P.toLocalChartFamily P.zero j w :=
@@ -207,7 +206,7 @@ theorem theta_injOn_edge (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
 
 theorem finalBase_edge_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (R : RoughStratumCharts P Ξ S eg cw) (j : P.edge.finite_centres.toFinset) :
-    ∃ ψ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ ψ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * Δ)) ∧
       (∀ b ∈ ball (0 : ℝ) (11 / 2 * Δ),
         ψ b ∈ C.finalBase 1 ∩ markedCondition (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
@@ -250,7 +249,7 @@ theorem finalBase_inter_slim (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c
 
 theorem finalBase_slim_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) :
-    ∃ ψ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ ψ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
       (∀ b ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)),
         ψ b ∈ C.finalBase 2 ∩ markedCondition (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
@@ -275,7 +274,7 @@ theorem finalBase_slim_cover (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c
   exact mem_iUnion.mpr ⟨j, hj.2.1, hj.2.2⟩
 
 def slimBase (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   C.finalBase 2 ∩ ⋃ j : P.slim.finite_centres.toFinset,
     {w | 9 / 10 * ρ j.1 < gafSlimMarker P.toLocalChartFamily P.zero j w ∧
       ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) w‖ <
@@ -283,7 +282,7 @@ def slimBase (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) :
 
 theorem slimBase_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (R : RoughStratumCharts P Ξ S eg cw) (j : P.slim.finite_centres.toFinset) :
-    ∃ ψ : ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+    ∃ ψ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
       (∀ b ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)), ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) (ψ b) = b) ∧
       IsOpen (ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)) ∩ ψ ⁻¹' (⋃ k : P.slim.finite_centres.toFinset,
@@ -298,7 +297,7 @@ theorem slimBase_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
               4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero k w})) := by
   obtain ⟨ψ, hψ, hin, hout⟩ := C.finalBase_slim_chart R j
   have hopen : IsOpen (⋃ k : P.slim.finite_centres.toFinset,
-      {w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) |
+      {w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) |
         9 / 10 * ρ k.1 < gafSlimMarker P.toLocalChartFamily P.zero k w ∧
           ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero k)) w‖ <
             4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero k w}) :=
@@ -321,7 +320,7 @@ def carrier (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) (st : Fin 3)
   gafStagePlateau P.toLocalChartAtlas st ∩ C.stageMap st ⁻¹' C.markedBase st
 
 theorem restricted_fiber_eq_stage_fiber (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) (R : RoughStratumCharts P Ξ S eg cw)
-    (st : Fin 3) {w₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    (st : Fin 3) {w₀ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw₀ : w₀ ∈ C.markedBase st) :
     {p | p ∈ C.carrier st ∧
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.laterTransport st w₀} =
@@ -332,10 +331,10 @@ theorem restricted_fiber_eq_stage_fiber (C : StageChain P.toLocalChartAtlas Kj �
     (fun p _ _ => C.factor st p) hw₀
 
 theorem finalBase_circle_point_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
-    (R : RoughStratumCharts P Ξ S eg cw) {y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    (R : RoughStratumCharts P Ξ S eg cw) {y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hy : y ∈ C.finalBase 0) :
     ∃ (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
-      (ψ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+      (ψ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
       ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * 1)) ∧ ∃ b ∈ ball (0 : ℝ²) (11 / 2 * 1),
         ψ b = y ∧ ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j) y = b := by
   obtain ⟨j, hj⟩ := mem_iUnion.mp (C.finalBase_circle_cover hy)

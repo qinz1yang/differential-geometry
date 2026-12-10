@@ -12,15 +12,12 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime
 open TopologicalSpace Filter
@@ -75,7 +72,7 @@ theorem good_transport (H H' : FiniteVolumeHyperbolicModel.{u})
         (fun x : (⟨(Φ : H.Carrier → H'.Carrier) '' (U' : Set H.Carrier),
           image_opens_isOpen Φ hUΦ⟩ : Opens H'.Carrier) => ψ x) := by
       rw [hW]; exact hemb
-    exact hemb'.comp_diffeomorph (PartialDiffeomorph.toOpensDiffeo Φ hUΦ)
+    exact hemb'.comp_diffeomorph (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hUΦ)
   · have hep : e p ∈ U := hU (hball p hp)
     change Geometry.Hyperbolic.ckErr H gN c (fun q => ψ (e q)) k p < δ
     rw [ckErr_comp_isometry_source H H' e he he' hiso gN U ψ hψ hinj c hc k p hep]
@@ -121,7 +118,7 @@ theorem core_anchor (H H₀ : FiniteVolumeHyperbolicModel.{u})
     (fun k hk p hp => (herr k (hk.trans hK) p (hsub hp)).trans_le hαβ)
   exact ⟨fun x => m (e x), U', e.symm z, hU', hφ, hemb', herr', by simp⟩
 
-theorem anchor_of_levels {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem anchor_of_levels {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (ε₁ R₁ : ℝ) (k₁ : ℕ) (hε₁ : 0 < ε₁) (hR₁ : 0 < R₁)
     (hlev : ∀ n : ℕ, ∃ T : ℝ, ∀ t₂ : ℝ, T ≤ t₂ →
@@ -190,7 +187,7 @@ theorem anchor_of_levels {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun t₂ ht₂ q R'' hR hq hinj herr => ?_⟩
   simpa only [βw] using hT (m t₂) t₂ ((hTm _).trans (haccpass t₂ ht₂)) q R'' hR hq hinj herr
 
-theorem old_case_levels {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem old_case_levels {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -263,7 +260,7 @@ theorem old_case_levels {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 end AnchorCore
 
-theorem hanchor {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hanchor {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)

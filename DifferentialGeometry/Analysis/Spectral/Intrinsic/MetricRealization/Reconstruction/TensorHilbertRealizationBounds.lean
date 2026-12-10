@@ -8,13 +8,13 @@ public section
 section
 
 open Bundle Manifold Set Filter ContinuousLinearMap
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
+
+
+
 
 section LeRadius
 
@@ -29,12 +29,12 @@ theorem metricCauchySchwarzBound_of_le_radius
     (g₀ : SmoothRiemannianMetric I M) {δ R Q : ℝ} (hRQ : R ≤ Q)
     (hrealQ : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
-        metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ) :
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
+          (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ) :
     ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
-        metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ :=
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
+          (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ :=
   fun T hT => hrealQ T (hT.trans hRQ)
 
 end LeRadius
@@ -55,12 +55,12 @@ theorem exists_gFibreOpBound_const_of_ball_realization
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀
           (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
-        gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ) :
+        DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
+          (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ) :
     ∃ C : ℝ, 0 < C ∧
       (∀ T : SmoothCcTensor g₀ 0 2,
-        gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T)
+        DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
+          (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T)
           (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀
             (((1 : ℕ) : ℝ) + 1) T‖)) ∧
       P / 4 ≤ 1 / (2 * C) := by
@@ -68,7 +68,7 @@ theorem exists_gFibreOpBound_const_of_ball_realization
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖
   let B : SmoothCcTensor g₀ 0 2 → (x : M) →
       TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-    fun T => ccTensorBilinSymm (I := I) g₀ T
+    fun T => TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T
   have hν_nonneg : ∀ T : SmoothCcTensor g₀ 0 2, 0 ≤ ν T := fun T => norm_nonneg _
   have hν_pos : ∀ T : SmoothCcTensor g₀ 0 2, T ≠ 0 → 0 < ν T := by
     intro T hT
@@ -94,7 +94,7 @@ theorem exists_gFibreOpBound_const_of_ball_realization
     intro c T x v w
     simpa only [B] using ccTensorBilinSymm_smul (I := I) g₀ c T x v w
   have hball : ∀ T : SmoothCcTensor g₀ 0 2, ν T ≤ P →
-      gFibreOpBound (I := I) (M := M) g₀ (B T) δ := by
+      DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀ (B T) δ := by
     intro T hT
     exact hreal T hT
   obtain ⟨C, hC, hbound, hrecip⟩ :=
@@ -105,9 +105,9 @@ theorem exists_gFibreOpBound_const_of_ball_realization
 
 end BallRealization
 
-end MetricRealization
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
 end

@@ -238,7 +238,7 @@ theorem exists_crossing_height_of_common_outward_field {η : M → ℝ} (hη : C
     rw [map_smul, smul_eq_mul] at htime
     have hdne := (mul_pos (inv_pos.mpr (hpos _ hq₀K)) hfq).ne'
     obtain ⟨τ, W', hW', hy₀W', hτ, hτ0, hroot⟩ :=
-      DifferentialGeometry.Geometry.Topology.exists_smooth_flow_levelTime ϕ hϕ hUp (hf.mono fun z hz => hz.1.1)
+      DifferentialGeometry.Geometry.Comparison.Soul.exists_smooth_flow_levelTime ϕ hϕ hUp (hf.mono fun z hz => hz.1.1)
         (t := ht y₀ - η y₀) hqUp htime hdne
     have hf0q := hf0 _ hq₀ U f hU hqU hf hDU
     have hsumc : ContinuousOn (fun x => η x + τ x) W' := hη.continuousOn.add hτ.continuousOn

@@ -80,11 +80,11 @@ theorem curvatureOperatorImageAt_finrank_pullback_prod_real
     (Φ : M ≃ₘ⟮I, J.prod 𝓘(ℝ, ℝ)⟯ (N × ℝ))
     (hdim : Module.finrank ℝ F = 2) (x : M) :
     Module.finrank ℝ (curvatureOperatorImageAt
-      (Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x
       ⟨metricRm04At
-          (Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x,
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x⟩) =
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x⟩) =
       if metricScalarAt g (Φ x).1 = 0 then 0 else 1 := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
@@ -95,7 +95,7 @@ theorem curvatureOperatorImageAt_finrank_pullback_prod_real
   have hdimM : Module.finrank ℝ (TangentSpace I x) = 3 :=
     (Φ.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv.finrank_eq.trans hdimprod
   rw [← metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank _ x hdimM,
-    Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
     metricCurvatureOperatorRankAt_localPull
       (g.prod (euclideanMetric (E := ℝ))) Φ Φ.isLocalDiffeomorph x hdimM hdimprod,
     metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank]
@@ -106,11 +106,11 @@ theorem curvatureOperatorImageAt_finrank_pullback_prod_real_le_one
     (Φ : M ≃ₘ⟮I, J.prod 𝓘(ℝ, ℝ)⟯ (N × ℝ))
     (hdim : Module.finrank ℝ F = 2) (x : M) :
     Module.finrank ℝ (curvatureOperatorImageAt
-      (Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x
       ⟨metricRm04At
-          (Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x,
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x⟩) ≤ 1 := by
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x⟩) ≤ 1 := by
   rw [curvatureOperatorImageAt_finrank_pullback_prod_real g Φ hdim x]
   split <;> omega
 
@@ -120,11 +120,11 @@ theorem curvatureOperatorImageAt_finrank_pullback_prod_real_eq_one_of_scalar_ne_
     (hdim : Module.finrank ℝ F = 2) (x : M)
     (hscalar : metricScalarAt g (Φ x).1 ≠ 0) :
     Module.finrank ℝ (curvatureOperatorImageAt
-      (Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x
       ⟨metricRm04At
-          (Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x,
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x⟩) = 1 := by
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ))) Φ) x⟩) = 1 := by
   rw [curvatureOperatorImageAt_finrank_pullback_prod_real g Φ hdim x, ite_eq_right hscalar]
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -157,12 +157,12 @@ theorem curvatureOperatorImageAt_finrank_prod_scaled_real_le_one
     (LinearEquiv.smulOfNeZero ℝ ℝ (Real.sqrt ρ) hsqrt).toContinuousLinearEquiv.toDiffeomorph
   let Φ : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), I.prod 𝓘(ℝ, ℝ)⟯ (M × ℝ) :=
     (Diffeomorph.refl I M ∞).prodCongr ψ
-  have hΦ : Diffeomorph.pullbackMetricCross
+  have hΦ : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (g.prod (euclideanMetric (E := ℝ))) Φ =
       g.prod (scaleMetric ρ hρ (euclideanMetric (E := ℝ))) := by
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     simpa only [Φ, ψ, Real.sq_sqrt hρ.le] using
-      Diffeomorph.pullbackMetric_prod_euclidean_smul (E := ℝ) g (Real.sqrt ρ) hsqrt
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prod_euclidean_smul (E := ℝ) g (Real.sqrt ρ) hsqrt
   rw [← hΦ]
   exact curvatureOperatorImageAt_finrank_pullback_prod_real_le_one g Φ hdim x
 

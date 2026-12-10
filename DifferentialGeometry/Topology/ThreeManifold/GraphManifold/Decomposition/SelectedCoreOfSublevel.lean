@@ -34,8 +34,8 @@ open DifferentialGeometry.Manifold (morseHalfSpaceHomeomorphism morseHalfSpaceHo
   contMDiff_chartedSpaceTransHomeomorph_source_iff contMDiff_chartedSpaceTransHomeomorph_iff
   isSmoothEmbedding_chartedSpaceTransHomeomorph_source_iff)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] ballCharts ballSmooth
 
@@ -209,10 +209,10 @@ theorem nonempty_selectedSmoothCore_of_kleinSoulCoreSublevel (h : KleinSoulCoreS
     hT₀, Ψ, hAs, hΨA, Φ, -⟩ := h
   let := discCoreChartedSpace D hd T₀ hT₀
   let S := SolidModel.ofDiscCore D hd T₀ hT₀ Ψ hAs hΨA
-  have e0 : S.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0} :=
+  have e0 : S.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{0} :=
     Diffeomorph.ofMorseSource (M := {x : Nc // ‖(D.symm x).2‖ ≤ T₀}) Φ
-  have e : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleCarrier.{0}.Carrier ≃ₘ⟮
-      DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleCarrier.{0}.model, 𝓡∂ 3⟯ S.Piece :=
+  have e : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleCarrier.{0}.Carrier ≃ₘ⟮
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleCarrier.{0}.model, 𝓡∂ 3⟯ S.Piece :=
     e0.symm
   exact ⟨.twistedIBundle S e⟩
 

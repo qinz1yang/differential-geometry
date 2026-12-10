@@ -45,11 +45,11 @@ public section
 noncomputable section
 
 open Bundle Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -66,15 +66,15 @@ theorem IncomingSlab.exists_terminalRegular_metric_time_lipschitz
   let gRef := G.flow.metric a
   let gSeq : ℕ → ℝ → P.Metric := fun _ t => G.flow.metric t
   obtain ⟨KShi, hKShi, hShiOf⟩ :=
-    exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
-      (I := ThreeModel) (M := P.Carrier) N A
-  have heqV : ∀ t ∈ Ico c s, MetricUniformEquivalentOn V gRef (G.flow.metric t) B :=
+    RicciFlow.exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) N A
+  have heqV : ∀ t ∈ Ico c s, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn V gRef (G.flow.metric t) B :=
     fun t ht => ⟨hB, fun y hy v => (heq t ht).2 y (subset_closure hy) v⟩
   have hjetsV : ∀ r, 1 ≤ r → r ≤ N → ∀ t ∈ Ico c s, ∀ y ∈ V,
-      metricCovDerivNorm r (G.flow.metric t) gRef y ≤ C r := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm r (G.flow.metric t) gRef y ≤ C r := by
     intro r _ _ t ht y hy
     exact hjets r r le_rfl t ht y (subset_closure hy)
-  have hshiW : ∀ ψ ∈ Ico c s, MovingShiBoundOn V c ψ gSeq N KShi := by
+  have hshiW : ∀ ψ ∈ Ico c s, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn V c ψ gSeq N KShi := by
     intro ψ hψ
     exact hShiOf gSeq V c ψ (fun m _ i t ht y hy =>
       hcurv m t ⟨ht.1, ht.2.trans_lt hψ.2⟩ y (subset_closure hy))
@@ -82,17 +82,17 @@ theorem IncomingSlab.exists_terminalRegular_metric_time_lipschitz
       ∀ t ∈ Ico c s, ∀ u ∈ Ico c s, ∀ y ∈ V,
         metricDerivNorm q (G.flow.metric t) (G.flow.metric u) gRef y ≤ L * |t - u| := by
     intro q hq
-    obtain ⟨L, hL, hbound⟩ := exists_metric_time_lipschitz_constant_of_local_evolution
+    obtain ⟨L, hL, hbound⟩ := RicciFlow.exists_metric_time_lipschitz_constant_of_local_evolution
       hV gRef hB N C hKShi q hq
     refine ⟨L, hL, hbound G.flow.metric heqV hjetsV hshiW ?_⟩
     intro t ht y hy slots
-    have he := hevComp_of_solutions (I := ThreeModel) (β := c) (ψ := t) (N := q)
+    have he := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.hevComp_of_solutions (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (β := c) (ψ := t) (N := q)
       (gSeq := gSeq) (gRef := gRef)
-      (fun _ => RealTimeInterval.closedOpen a s G.lt) (fun _ => G.flow)
+      (fun _ => Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt) (fun _ => G.flow)
       (fun _ => G.equation) (fun _ _ => rfl)
       (fun _ r hr => ⟨hc.1.trans_le hr.1, hr.2.trans_lt ht.2⟩)
-      (fun _ p hp V x₀ => solutionTowerSwap_regularity gRef G.flow G.equation q
-        (fun {_} hr => (RealTimeInterval.closedOpen a s G.lt).regular_isOpen.mem_nhds hr)
+      (fun _ p hp V x₀ => DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionTowerSwap_regularity gRef G.flow G.equation q
+        (fun {_} hr => (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular_isOpen.mem_nhds hr)
         p hp V x₀)
     exact he 0 y t ⟨ht.1, le_rfl⟩ slots
   have hall : ∀ q : ℕ, ∃ L : ℝ, 0 ≤ L ∧ (q ≤ N →
@@ -140,16 +140,16 @@ theorem IncomingSlab.exists_metric_time_lipschitz_on_compact_regularRegion
     u ⟨(hdF x hxF).1.trans hu.1, hu.2⟩ y hyV).trans
       (mul_le_mul_of_nonneg_right (Finset.single_le_sum (fun x _ => hL x) hxF) (abs_nonneg _))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
 noncomputable section
 
 open Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -167,7 +167,7 @@ theorem IncomingSlab.exists_metric_time_lipschitz_on_terminalRegularOpen
     (hK.image continuous_subtype_val) (by rintro _ ⟨x, _, rfl⟩; exact x.property) N
   refine ⟨c, hc, L, hL, ?_⟩
   intro q hq t ht u hu y hy
-  rw [metricDerivNorm_restrictOpen]
+  rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
   exact hb q hq t ht u hu y ⟨y, hy, rfl⟩
 
 theorem IncomingSlab.metric_sequence_cauchy_on_compacts
@@ -197,7 +197,7 @@ theorem IncomingSlab.metric_sequence_cauchy_on_compacts
 
 theorem IncomingSlab.metric_sequence_inner_cauchy
     (G : P.IncomingSlab a s) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
-    (x : G.terminalRegularOpen) (v w : TangentSpace ThreeModel x) :
+    (x : G.terminalRegularOpen) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     CauchySeq (fun n => ((G.flow.metric (τ n)).restrictOpen
       G.terminalRegularOpen).inner x v w) := by
   apply metricInner_cauchy _ ((G.flow.metric a).restrictOpen G.terminalRegularOpen) x v w
@@ -206,4 +206,4 @@ theorem IncomingSlab.metric_sequence_inner_cauchy
     (isCompact_singleton (x := x)) 0 ε hε
   exact ⟨n₀, fun m hm n hn => hn₀ m hm n hn 0 le_rfl x (mem_singleton x)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

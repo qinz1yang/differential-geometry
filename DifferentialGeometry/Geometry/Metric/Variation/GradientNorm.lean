@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators Topology
 
@@ -25,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem hasDerivAt_normGradSq {x : M} {t : Real}
     (g : Real -> SmoothRiemannianMetric I M)
     (f : Real -> M -> Real) (ft : M -> Real)
-    (Q : Tensor0SSpace 2 I x)
+    (Q : TensorField.Tensor0SSpace 2 I x)
     (hg : ∀ X Y : TangentSpace I x,
       HasDerivAt
         (fun r : Real => (g r).inner x X Y)
@@ -45,9 +45,9 @@ theorem hasDerivAt_normGradSq {x : M} {t : Real}
         2 * (g t).inner x
           (gradientFun (I := I) (g t) ft x)
           (gradientFun (I := I) (g t) (f t) x)) t := by
-  let A : Real -> Tensor0SSpace 1 I x := fun r =>
+  let A : Real -> TensorField.Tensor0SSpace 1 I x := fun r =>
     differential1FormFun (I := I) (f r) x
-  let Adot : Tensor0SSpace 1 I x := differential1FormFun (I := I) ft x
+  let Adot : TensorField.Tensor0SSpace 1 I x := differential1FormFun (I := I) ft x
   have hA (X : TangentSpace I x) :
       HasDerivAt
         (fun r : Real => A r (fun _ : Fin 1 => X))
@@ -55,21 +55,21 @@ theorem hasDerivAt_normGradSq {x : M} {t : Real}
     simpa only [A, Adot, differential1FormFun_apply_eq_mvfderiv] using hdf X
   have hbase := hasDerivAt_normSq0S_one_of_metric_variation (I := I) g Q A Adot hg hA
   have hsharp (m : SmoothRiemannianMetric I M) (u : M -> Real) :
-      cotangentSharp (I := I) m x (differential1FormFun (I := I) u x) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) m x (differential1FormFun (I := I) u x) =
         gradientFun (I := I) m u x := by
-    apply tangentFlatLinear_injective (I := I) m x
+    apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective (I := I) m x
     ext X
     change m.inner x
-        (cotangentSharp (I := I) m x (differential1FormFun (I := I) u x)) X =
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) m x (differential1FormFun (I := I) u x)) X =
       m.inner x (gradientFun (I := I) m u x) X
-    rw [cotangentSharp_inner, cotangentToDual_apply]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_inner, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
     exact differential1FormFun_apply_eq_inner_gradientFun (I := I) m u x X
   have hnorm (m : SmoothRiemannianMetric I M) (u : M -> Real) :
       normSq0S (I := I) m x 1 (differential1FormFun (I := I) u x) =
         m.inner x
           (gradientFun (I := I) m u x)
           (gradientFun (I := I) m u x) := by
-    rw [normSq0S_eq_inner, inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
+    rw [normSq0S_eq_inner, inner0S_one_eq_cotangent, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner_eq_sharp,
       hsharp]
   have hcross :
       inner0S (I := I) (g t) x 1
@@ -78,7 +78,7 @@ theorem hasDerivAt_normGradSq {x : M} {t : Real}
         (g t).inner x
           (gradientFun (I := I) (g t) ft x)
           (gradientFun (I := I) (g t) (f t) x) := by
-    rw [inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
+    rw [inner0S_one_eq_cotangent, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner_eq_sharp,
       hsharp (g t) ft, hsharp (g t) (f t)]
   dsimp only [A, Adot] at hbase
   rw [hsharp (g t) (f t), hcross] at hbase

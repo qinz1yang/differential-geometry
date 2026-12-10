@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWith
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import Mathlib.Topology.VectorBundle.Riemannian
 
+open DifferentialGeometry.Topology.FiberBundle
+
 public section
 
 set_option autoImplicit false
@@ -18,36 +20,33 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "P2" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
-  SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
-  SlimProductModel.instBundleN SlimProductModel.instRiemannianN SlimProductModel.instMetricW
-  SlimProductModel.instCompactW
+attribute [local instance] Collapse.SlimProductModel.instMetricN Collapse.SlimProductModel.instChartedN
+  Collapse.SlimProductModel.instManifoldN Collapse.SlimProductModel.instProperN Collapse.SlimProductModel.instConnectedN
+  Collapse.SlimProductModel.instBundleN Collapse.SlimProductModel.instRiemannianN Collapse.SlimProductModel.instMetricW
+  Collapse.SlimProductModel.instCompactW
 
-attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
-  SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
+attribute [local instance] Collapse.SlimSurfaceFactor.instMetricS Collapse.SlimSurfaceFactor.instChartedS
+  Collapse.SlimSurfaceFactor.instManifoldS Collapse.SlimSurfaceFactor.instBundleS Collapse.SlimSurfaceFactor.instRiemannianS
 
 theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < σs)
     (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {v : ℝ} (hv : 0 < v) (𝒜 : ℝ → ℝ) {εm : ℝ}
@@ -58,13 +57,13 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
         (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)),
         ManifoldOrientation (𝓡 3) X 3 →
       ∀ (ρ : X → ℝ) (hρpos : ∀ p, 0 < ρ p) (j : X) (a : ℝ), 4 * β₁⁻¹ + 4 < a →
-        (0 < v ∧ v ≤ (ballVolume (normalizedCenterMetric g (ρ j) (hρpos j)) j 1).toReal ∧
-          (∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ j) (hρpos j)) j (a / 4),
-            SectionalBoundedBelowAt (normalizedCenterMetric g (ρ j) (hρpos j)) y
+        (0 < v ∧ v ≤ (DifferentialGeometry.Geometry.Measure.ballVolume (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) j 1).toReal ∧
+          (∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) j (a / 4),
+            Comparison.SectionalBoundedBelowAt (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) y
               (-((a / 4) ^ 2)⁻¹)) ∧
           ∀ R, 0 < R → 2 * R + 2 < a → ∀ k ≤ K,
-            ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ j) (hρpos j)) j R,
-              curvatureDerivativeNorm (normalizedCenterMetric g (ρ j) (hρpos j)) k y ≤ 𝒜 R) →
+            ∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) j R,
+              curvatureDerivativeNorm (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) k y ≤ 𝒜 R) →
         (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           (∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ) ∧
           ∃ αs : @KleinerLottApprox X (WithLp 2 (ℝ × Z))
@@ -72,19 +71,19 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
               (WithLp.toLp 2 ((0 : ℝ), z)) β₁,
           let hMc : CompleteSpace X := complete_of_compact
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-          letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          letI := Collapse.radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           let : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
             Bundle.instIsContinuousRiemannianBundle
               ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-            radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            Collapse.radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : CompleteSpace X :=
             (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
           let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
             scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g
           have hnR : IsMetricNorm (I :=
             𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-          ∃ c : SlimChart gR hnR Δ σs αs,
+          ∃ c : Collapse.SlimChart gR hnR Δ σs αs,
             @ball X mX.toPseudoMetricSpace j (2 * (Δ * ρ j)) ⊆
               (realSlabOpens (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                 c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set X) ∩
@@ -102,19 +101,19 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
             (WithLp.toLp 2 ((0 : ℝ), z)) β₁,
         let hMc : CompleteSpace X := complete_of_compact
         letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-        letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+        letI := Collapse.radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         let : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
           Bundle.instIsContinuousRiemannianBundle
             ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-          radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          Collapse.radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI : CompleteSpace X :=
           (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
         let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
           scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g
         have hnR : IsMetricNorm (I :=
           𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-        ∃ c : SlimChart gR hnR Δ σs αs,
+        ∃ c : Collapse.SlimChart gR hnR Δ σs αs,
           @ball X mX.toPseudoMetricSpace j (2 * (Δ * ρ j)) ⊆
             (realSlabOpens (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set X) ∩
@@ -125,8 +124,8 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set X) ∧
           tsupport c.cutoff ⊆
             @ball X mX.toPseudoMetricSpace j (2000000 * (Δ * ρ j)) ∧
-          (∃ P : SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
-          ∃ P : SlimProductModel c K,
+          (∃ P : Collapse.SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
+          ∃ P : Collapse.SlimProductModel c K,
             closedBall P.q Rm ⊆ P.j.source ∧
             (∀ x y : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ Rm) →
               (|(P.e y).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist y P.q ≤ Rm) →
@@ -141,10 +140,10 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
               ∀ x : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ Rm) →
                 ∃ x' ∈ S, x ∈ (extChartAt 𝓘(ℝ, E3) x').source ∧
                   extChartAt 𝓘(ℝ, E3) x' x ∈ interior (L x')) ∧
-            ∃ Q : SlimSurfaceFactor P,
+            ∃ Q : Collapse.SlimSurfaceFactor P,
               let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                 c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-              let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+              let z₀ : BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
                 ⟨0, zero_mem_normedBallOpens (by positivity)⟩
               let _ := regularFiberChartedSpace f z₀
                 (contMDiff_realSlabMap isOpen_ball
@@ -170,12 +169,12 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
   have hconn0 : ConnectedSpace X := connectedSpace_of_aligned_metric g hmetric j
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+  let bR := Collapse.radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     Bundle.instIsContinuousRiemannianBundle
       ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+    Collapse.radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let kR : CompleteSpace X :=
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
   let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
@@ -184,7 +183,7 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
   have hconn : ConnectedSpace X := hconn0
   have : IsManifold 𝓘(ℝ, E3) 1 X := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have hT2 : T2Space (TangentBundle 𝓘(ℝ, E3) X) := inferInstance
-  have hmeq : normalizedCenterMetric g (ρ j) (hρpos j) = gR := by
+  have hmeq : Collapse.normalizedCenterMetric g (ρ j) (hρpos j) = gR := by
     have key : ∀ (c d : ℝ) (hc : 0 < c) (hd : 0 < d), c = d →
         scaleMetric c hc g = scaleMetric d hd g := by
       rintro c d hc hd rfl
@@ -197,10 +196,10 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
     rw [hmeq] at hvol0
     rw [← hball 1]
     exact (ENNReal.ofReal_le_ofReal hvol0).trans ENNReal.ofReal_toReal_le
-  have hsec : ∀ y ∈ ball j β₁⁻¹, SectionalBoundedBelowAt gR y (-β₁ ^ 2) := by
+  have hsec : ∀ y ∈ ball j β₁⁻¹, Comparison.SectionalBoundedBelowAt gR y (-β₁ ^ 2) := by
     intro y hy
     have hq : β₁⁻¹ ≤ a / 4 := by linarith
-    have hy' : y ∈ riemannianBallOf (normalizedCenterMetric g (ρ j) (hρpos j)) j (a / 4) := by
+    have hy' : y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) j (a / 4) := by
       rw [hmeq, hball]
       exact _root_.Metric.ball_subset_ball hq hy
     have hs := hsec0 y hy'
@@ -212,9 +211,9 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
       rw [inv_le_comm₀ hα4 hβ1]
       exact hq
     exact pow_le_pow_left₀ (inv_pos.mpr hα4).le hinv 2
-  have hcurv : ∀ R, 0 < R → R < β₁⁻¹ → ∀ k ≤ K, ∀ y ∈ ball j R, curvDerivNorm k gR y ≤ 𝒜 R := by
+  have hcurv : ∀ R, 0 < R → R < β₁⁻¹ → ∀ k ≤ K, ∀ y ∈ ball j R, CurvatureOperator.Derivatives.curvDerivNorm k gR y ≤ 𝒜 R := by
     intro R hR hRβ k hk y hy
-    have hy' : y ∈ riemannianBallOf (normalizedCenterMetric g (ρ j) (hρpos j)) j R := by
+    have hy' : y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ j) (hρpos j)) j R := by
       rw [hmeq, hball]
       exact hy
     have hd := hder0 R hR (by linarith) k hk y hy'
@@ -237,7 +236,7 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{u, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{u, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -246,7 +245,7 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ →
       ∀ εm Rm : ℝ, 0 < εm → ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
-        β 3 ≤ threeSplittingExclusionThreshold.{u, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{u, 0} →
       ∀ ζ : ℝ, β 1 < ζ → ζ < 1 →
       ∃ εz δ' Λ' : ℝ, 0 < εz ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ T V : ℝ, 0 < T → 20 * Λ' ≤ T → T ≤ V →
@@ -255,38 +254,38 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
         (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
           ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+          ∀ y ∈ riemannianBallOf (g i) p (C * Comparison.Volume.firstVolumeScale (g i) p v),
             curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+              A C v * (Comparison.Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
         (∀ i, ManifoldOrientation (𝓡 3) (X i) 3) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ρ ∧ LipschitzWith (Real.toNNReal Λ) ρ ∧
-        (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+        (∀ p, Comparison.Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
         (∀ p : X i,
           0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ∧
           w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
-            (ballVolume (normalizedCenterMetric (g i) (ρ p) (hρpos p)) p 1).toReal ∧
-          (∀ y ∈ riemannianBallOf (normalizedCenterMetric (g i) (ρ p) (hρpos p)) p (α i / 4),
-            SectionalBoundedBelowAt (normalizedCenterMetric (g i) (ρ p) (hρpos p)) y
+            (DifferentialGeometry.Geometry.Measure.ballVolume (Collapse.normalizedCenterMetric (g i) (ρ p) (hρpos p)) p 1).toReal ∧
+          (∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric (g i) (ρ p) (hρpos p)) p (α i / 4),
+            Comparison.SectionalBoundedBelowAt (Collapse.normalizedCenterMetric (g i) (ρ p) (hρpos p)) y
               (-((α i / 4) ^ 2)⁻¹)) ∧
           ∀ R, 0 < R → 2 * R + 2 < α i → ∀ k ≤ K,
-            ∀ y ∈ riemannianBallOf (normalizedCenterMetric (g i) (ρ p) (hρpos p)) p R,
-              curvatureDerivativeNorm (normalizedCenterMetric (g i) (ρ p) (hρpos p)) k y ≤
+            ∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric (g i) (ρ p) (hρpos p)) p R,
+              curvatureDerivativeNorm (Collapse.normalizedCenterMetric (g i) (ρ p) (hρpos p)) k y ≤
                 (2 : ℝ) ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
         ∃ Js : Set (X i), Js.Finite ∧
-          Js ⊆ {p | p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1 ∧
+          Js ⊆ {p | p ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρpos β 1 ∧
               (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
                 Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
                 Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × Z))
                   ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
                   (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))} ∧
           Js.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3)) ∧
-          (∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1,
+          (∀ p ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{u, 0} ρ hρpos β 1,
               (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
                 Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
                 Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × Z))
@@ -303,19 +302,19 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
                 (WithLp.toLp 2 ((0 : ℝ), z)) (β 1),
             let hMc : CompleteSpace (X i) := complete_of_compact
             letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-            letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            letI := Collapse.radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             let : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
               Bundle.instIsContinuousRiemannianBundle
                 ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
-              radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+              Collapse.radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : CompleteSpace (X i) :=
               ((mX i).rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
             let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (X i) :=
               scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)
             have hnR : IsMetricNorm (I :=
               𝓘(ℝ, E3)) (M := X i) gR := isMetricNorm_of_riemannianBundle gR
-            ∃ c : SlimChart gR hnR Δ σs αs,
+            ∃ c : Collapse.SlimChart gR hnR Δ σs αs,
               @ball (X i) (mX i).toPseudoMetricSpace j (2 * (Δ * ρ j)) ⊆
                 (realSlabOpens (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                   c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set (X i)) ∩
@@ -326,8 +325,8 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
                   c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set (X i)) ∧
               tsupport c.cutoff ⊆
                 @ball (X i) (mX i).toPseudoMetricSpace j (2000000 * (Δ * ρ j)) ∧
-              (∃ P : SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
-              ∃ P : SlimProductModel c K,
+              (∃ P : Collapse.SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
+              ∃ P : Collapse.SlimProductModel c K,
                 closedBall P.q Rm ⊆ P.j.source ∧
                 (∀ x y : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ Rm) →
                   (|(P.e y).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist y P.q ≤ Rm) →
@@ -342,10 +341,10 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
                   ∀ x : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ Rm) →
                     ∃ x' ∈ S, x ∈ (extChartAt 𝓘(ℝ, E3) x').source ∧
                       extChartAt 𝓘(ℝ, E3) x' x ∈ interior (L x')) ∧
-                ∃ Q : SlimSurfaceFactor P,
+                ∃ Q : Collapse.SlimSurfaceFactor P,
                   let f := realSlabMap (ball j (10 ^ 6 * Δ)) isOpen_ball c.coord
                     c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-                  let z₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+                  let z₀ : BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
                     ⟨0, zero_mem_normedBallOpens (mul_pos (by norm_num)
                       ((div_pos (by norm_num) hβ₂pos).trans hΔβ₂))⟩
                   let _ := regularFiberChartedSpace f z₀
@@ -361,28 +360,28 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
                     Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯
                       (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))))) ∧
         ∃ Je : Set (X i), Je.Finite ∧
-        (∀ j ∈ Je, @isEdgePoint.{u, 0} (X i)
+        (∀ j ∈ Je, @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} (X i)
           ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) j Δ b s) ∧
-        (∀ a : X i, @isEdgePoint.{u, 0} (X i)
+        (∀ a : X i, @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} (X i)
           ((mX i).rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s →
           ∃ j ∈ Je, dist a j < Δ * ρ j) ∧
         ∃ F : X i → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
           ∀ p ∈ Je, ∃ f : X i → ℝ, f p = 0 ∧
             (let hMc : CompleteSpace (X i) := complete_of_compact
             letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-            letI := radialScaledBundle (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            letI := Collapse.radialScaledBundle (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             let : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
               Bundle.instIsContinuousRiemannianBundle
                 ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) (g i)).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
-              radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+              Collapse.radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI : CompleteSpace (X i) :=
               ((mX i).rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).mpr hMc
             let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) (X i) :=
               scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) (g i)
             ∃ O : Set (X i), IsOpen O ∧ closedBall p (100 * Δ) ⊆ O ∧
               ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ f O ∧
-              ball p (3 * Δ) ⊆ edgeDiskDomain p Δ (fun x => f x.val)
+              ball p (3 * Δ) ⊆ DifferentialGeometry.Geometry.Metric.Approximation.edgeDiskDomain p Δ (fun x => f x.val)
                 (fun x => F x / ρ p) (fun x => ρ x / ρ p) ∧
               EqOn ((Subtype.val : ball p (100 * Δ) → X i).extend
                 (fun x => edgeCoordinateProfile (f x.val / Δ) *
@@ -403,7 +402,7 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
       ((Real.continuous_sinh.pow 2).intervalIntegrable _ _) (fun x hx => ?_) zero_lt_one
     exact pow_pos (Real.sinh_pos_iff.mpr hx.1) 2
   refine Exists.elim
-    (eventually_simultaneous_local_cover_with_regular_edge_slabs_and_curvature_modulus.{0, 0, u}
+    (Collapse.eventually_simultaneous_local_cover_with_regular_edge_slabs_and_curvature_modulus.{0, 0, u}
       (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hdim hσs hσs1 K A hA)
     fun a₂ H => ⟨a₂, H.1, fun γ hγ hγ1 => ?_⟩
   refine Exists.elim (H.2 γ hγ hγ1) fun β₀ H =>
@@ -441,4 +440,4 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
         Hm.2 (β 1) hβ1 (hβ1b.trans_le (min_le_right _ _)) (X i) (g i) (hmetric i) (o i) ρ hρpos j
           (α i) hαβ (hi.2.2.2.1 j) (hJ.2.2.2.2.2.1 j hj), hJ.2.2.2.2.2.2⟩⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface

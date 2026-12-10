@@ -14,9 +14,9 @@ open Bundle Set Filter Topology Manifold Metric
 open scoped Manifold ContDiff ENNReal
 open DifferentialGeometry.Topology.Manifold (tangentOrientationEquiv tangentOrientationEquiv_self
   euclideanSmoothOrientation smoothOrientationOfManifoldOrientation)
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section
 
@@ -60,7 +60,7 @@ theorem orientation_map_mfderiv_of_isPreconnected {n : ℕ}
     (key x₀ hx₀).trans h₀
   intro x hx
   exact (key x hx).symm.trans
-    ((DifferentialGeometry.PartialDiffeomorph.tangentOrientationEquiv_eq_iff_of_isPreconnected Φ
+    ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.tangentOrientationEquiv_eq_iff_of_isPreconnected Φ
       (euclideanSmoothOrientation E oE) (smoothOrientationOfManifoldOrientation 𝓘(ℝ, E) o)
       hs hsrc hx₀ hx).mp h₁)
 
@@ -72,7 +72,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 def normalFrameEquiv (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) : E ≃ₗ[ℝ] E :=
-  (normalFrame g x).toLinearEquiv
+  (NormalCoordinates.normalFrame g x).toLinearEquiv
 
 open Classical in
 def orientedNormalRotation {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -90,7 +90,7 @@ theorem orientation_map_orientedNormalRotation {n : ℕ} (g : SmoothRiemannianMe
         o.orientation x := by
   have hcard : Fintype.card (Fin n) = Module.finrank ℝ E :=
     (Fintype.card_fin n).trans o.dimension_eq.symm
-  rw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between
+  rw [← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between
     (orientedNormalRotation g o oE ρ x).toLinearEquiv (normalFrameEquiv g x) oE]
   by_cases h : Orientation.map (Fin n) (normalFrameEquiv g x) oE = o.orientation x
   · have hQ : orientedNormalRotation g o oE ρ x = LinearIsometryEquiv.refl ℝ E := by
@@ -150,12 +150,12 @@ private theorem mfderiv_zero_eq_of_eqOn_intrinsicFramedExp (g : SmoothRiemannian
     (hEnorm : ∀ x : M, ∀ v : TangentSpace 𝓘(ℝ, E) x,
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (z : M) (Q : E ≃ₗᵢ[ℝ] E) (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞) {r : ℝ}
-    (hr : 0 < r) (hΦ : EqOn Φ (intrinsicFramedExp g hEnorm z ∘ Q) (ball 0 r)) :
-    mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ 0 = (intrinsicFrameCLM g z).comp (Q : E →L[ℝ] E) := by
+    (hr : 0 < r) (hΦ : EqOn Φ (Coordinates.intrinsicFramedExp g hEnorm z ∘ Q) (ball 0 r)) :
+    mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ 0 = (Coordinates.intrinsicFrameCLM g z).comp (Q : E →L[ℝ] E) := by
   let L : E →L[ℝ] E := (Q : E →L[ℝ] E)
-  have hev : (Φ : E → M) =ᶠ[𝓝 0] (intrinsicFramedExp g hEnorm z ∘ L) :=
+  have hev : (Φ : E → M) =ᶠ[𝓝 0] (Coordinates.intrinsicFramedExp g hEnorm z ∘ L) :=
     Filter.eventuallyEq_of_mem (Metric.ball_mem_nhds 0 hr) hΦ
-  have hF : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (intrinsicFramedExp g hEnorm z) (L 0) :=
+  have hF : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (Coordinates.intrinsicFramedExp g hEnorm z) (L 0) :=
     (intrinsicFrame_smooth g hEnorm z).contMDiffAt.mdifferentiableAt (by simp)
   have hchain := mfderiv_comp (I := 𝓘(ℝ, E)) (I' := 𝓘(ℝ, E)) (I'' := 𝓘(ℝ, E)) (0 : E) hF
     L.mdifferentiableAt
@@ -170,7 +170,7 @@ private theorem orientation_map_mfderiv_zero_of_eqOn {n : ℕ} (g : SmoothRieman
     (hρ : LinearMap.det (ρ.toLinearEquiv : E →ₗ[ℝ] E) < 0) (z : M)
     (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞) {r : ℝ} (hr : 0 < r)
     (h0 : (0 : E) ∈ Φ.source)
-    (hΦ : EqOn Φ (intrinsicFramedExp g hEnorm z ∘ orientedNormalRotation g o oE ρ z)
+    (hΦ : EqOn Φ (Coordinates.intrinsicFramedExp g hEnorm z ∘ orientedNormalRotation g o oE ρ z)
       (ball 0 r)) :
     Orientation.map (Fin n)
       ((Φ.isLocalDiffeomorphAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ h0).mfderivToContinuousLinearEquiv
@@ -200,7 +200,7 @@ theorem isOrientedChart_of_eqOn_intrinsicFramedExp {n : ℕ}
     (hρ : LinearMap.det (ρ.toLinearEquiv : E →ₗ[ℝ] E) < 0) (z : M)
     (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞) {r : ℝ} (hr : 0 < r)
     (hsrc : Φ.source = ball 0 r)
-    (hΦ : EqOn Φ (intrinsicFramedExp g hEnorm z ∘ orientedNormalRotation g o oE ρ z)
+    (hΦ : EqOn Φ (Coordinates.intrinsicFramedExp g hEnorm z ∘ orientedNormalRotation g o oE ρ z)
       (ball 0 r)) :
     IsOrientedChart o oE Φ := by
   have hsub : ball (0 : E) r ⊆ Φ.source := hsrc.symm.subset
@@ -213,4 +213,4 @@ theorem isOrientedChart_of_eqOn_intrinsicFramedExp {n : ℕ}
 
 end
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed

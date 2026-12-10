@@ -230,7 +230,7 @@ noncomputable section
 open MeasureTheory SchwartzMap
 open scoped FourierTransform RealInnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Fourier
+namespace DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Hessian
 
 variable {E : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -280,7 +280,7 @@ theorem fourier_toLp_two (f : E → ℂ) (hf₁ : Integrable f)
               filter_upwards [hF₂.coeFn_toLp] with ξ hξ
               rw [hξ]
 
-end DifferentialGeometry.Analysis.Fourier
+end DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Hessian
 end
 
 noncomputable section
@@ -850,7 +850,6 @@ theorem dampHeat_fourier {δ : ℝ} (hδ : 0 < δ)
 end DifferentialGeometry.Analysis.Parabolic.Euclidean
 end
 
-open DifferentialGeometry.Analysis.Fourier
 
 namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
@@ -1188,7 +1187,7 @@ private theorem dampConvergence_fourierLp {δ : ℝ} (hδ : 0 < δ) (v w : V)
     Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ
         ((dampConvergence_memLp hδ v w f hf hfc).toLp conv) =
         hFconv.toLp (𝓕 conv) :=
-      fourier_toLp_two conv hconv_int
+      HeatKernel.Hessian.fourier_toLp_two conv hconv_int
         (dampConvergence_memLp hδ v w f hf hfc) hFconv
     _ = hprod.toLp prod := MemLp.toLp_congr hFconv hprod hEq
 

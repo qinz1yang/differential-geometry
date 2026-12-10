@@ -11,20 +11,20 @@ noncomputable section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {U : TopologicalSpace.Opens M} [SigmaCompactSpace U]
   {eps kappa t : ℝ} {x : U}
 
@@ -33,7 +33,7 @@ def WindowedModelWitness.ofRestrictOpen
     (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) D x t) :
     WindowedModelWitness eps kappa S D x.val t := by
   let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-    (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩
+    (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U ⟨x⟩
   let F := W.embedding.trans j
   have hsc : (solutionOnRestrictOpen S U).scalar t x = S.scalar t x.val :=
     scalar_restrictOpen S U t x
@@ -81,9 +81,9 @@ def WindowedModelWitness.ofRestrictOpen
   · exact congrArg Subtype.val W.base_map
   · intro v y hy V
     rw [W.comparison.pullback_eq v y hy V, hmetric]
-    have hder : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F : W.model.M → M) y =
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Subtype.val : U → M) (W.embedding y)).comp
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y) :=
+    have hder : mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : W.model.M → M) y =
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Subtype.val : U → M) (W.embedding y)).comp
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y) :=
       mfderiv_comp y (hasMFDerivAt_subtype_val U (W.embedding y)).mdifferentiableAt
         (W.embedding.mdifferentiableAt (by decide) (hball hy))
     rw [hder]
@@ -120,7 +120,7 @@ theorem WindowedModelWitness.ofRestrictOpen_embedding
     (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) D x t) :
     (W.ofRestrictOpen hU).embedding = W.embedding.trans
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-        (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩) := rfl
+        (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U ⟨x⟩) := rfl
 
 omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.ofRestrictOpen_source
@@ -158,12 +158,12 @@ theorem OrientedWitness.ofRestrictOpen
   have hsrc : y ∈ W.embedding.source := by
     rwa [W.ofRestrictOpen_source hU] at hy
   obtain ⟨hf, hpres⟩ := hO y hsrc
-  have hder : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (W.ofRestrictOpen hU).embedding y =
-      mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y := by
+  have hder : mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W.ofRestrictOpen hU).embedding y =
+      mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y := by
     have hfun : ((W.ofRestrictOpen hU).embedding : W.model.M → M) =
         fun z => (W.embedding z).val := funext (W.ofRestrictOpen_embedding_apply hU)
     rw [hfun]
-    exact DifferentialGeometry.mfderiv_subtypeVal_comp (I := Topology.Manifold.ThreeSpaceModel) (J := Topology.Manifold.ThreeSpaceModel)
+    exact DifferentialGeometry.mfderiv_subtypeVal_comp (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (J := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       (U := U) W.embedding y
   refine ⟨hder.symm ▸ hf, ?_⟩
   unfold PreservesTangentOrientationAt at hpres ⊢

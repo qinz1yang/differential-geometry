@@ -13,14 +13,14 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -112,7 +112,7 @@ theorem exists_mem_le_inner_of_tendsto
     FiberBundle.continuous_proj E (TangentSpace I)
   have hF : ContinuousOn (fun p : TangentBundle I M => g.inner p.proj (Y p.proj) p.snd)
       ((fun p : TangentBundle I M => p.proj) ⁻¹' N) :=
-    DifferentialGeometry.Geometry.Collapse.continuousOn_finiteInner_of_bundle (g := g) (b := fun p : TangentBundle I M => p.proj)
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.continuousOn_finiteInner_of_bundle (g := g) (b := fun p : TangentBundle I M => p.proj)
       (v := fun p => Y p.proj) (w := fun p => p.snd)
       (hY.comp hproj.continuousOn fun _ hp => hp) continuousOn_id
   have hFz : ContinuousAt (fun p : TangentBundle I M => g.inner p.proj (Y p.proj) p.snd)
@@ -235,7 +235,7 @@ theorem exists_contMDiff_outward_field [SigmaCompactSpace M]
         (FiberBundle.mem_baseSet_trivializationAt' x₀) (c := c)
         (by rw [hYx₀]; exact hvout x₀ hx₀)
       have hnormc : ContinuousOn (fun x => g.inner x (Y x) (Y x)) e.baseSet :=
-        DifferentialGeometry.Geometry.Collapse.continuousOn_finiteInner_of_bundle (g := g) (b := id) hYc hYc
+        DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.continuousOn_finiteInner_of_bundle (g := g) (b := id) hYc hYc
       have hnorm : ∀ᶠ y in 𝓝 x₀, g.inner y (Y y) (Y y) < R ^ 2 :=
         (hnormc.continuousAt hbase).eventually (Iio_mem_nhds (by
           change g.inner x₀ (Y x₀) (Y x₀) < R ^ 2
@@ -285,4 +285,4 @@ theorem exists_contMDiff_outward_field_minimizingDirections [SigmaCompactSpace M
 
 end Binding
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

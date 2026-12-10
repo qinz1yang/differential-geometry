@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -24,7 +24,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_fixed_open_terminal_buffer
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (p : M) {R : ℝ} (hR : 0 < R)
     (hcompact : IsCompact (riemannianClosedBallOf (S.metric 0) p R))
     (J : Set ℝ) (B : ℕ → ℝ)
@@ -36,18 +36,18 @@ theorem exists_fixed_open_terminal_buffer
       p ∈ V ∧ IsCompact (closure (V : Set M)) ∧
       closure (V : Set M) ⊆ riemannianClosedBallOf (S.metric 0) p (R/4) ∧
       letI : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (Geometry.isSigmaCompact_of_isOpen I V.isOpen)
-      let T := solutionOnRestrictOpen S V
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
+      let T := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen S V
       IsSolutionOn T D ∧
       (∀ s : ℝ, T.metric s = (S.metric s).restrictOpen V) ∧
       ∀ k : ℕ, ∀ s ∈ J, ∀ y : V,
         curvDerivNorm k (T.metric s) y ≤ B k := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let V : Opens M := ⟨riemannianBallOf (S.metric 0) p (R/4),
-    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.metric 0) p)
+    isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric 0) p)
       continuous_const⟩
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
   have hsub : (V : Set M) ⊆ riemannianClosedBallOf (S.metric 0) p (R/4) := by
     intro y hy
     change riemannianEDistOf (S.metric 0) p y < ENNReal.ofReal (R/4) at hy
@@ -64,7 +64,7 @@ theorem exists_fixed_open_terminal_buffer
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
   refine ⟨V,rfl,hp,hsmall.of_isClosed_subset isClosed_closure hclosure,hclosure,?_,?_,?_⟩
-  · exact isSolutionOn_restrictOpen S hS V
+  · exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen S hS V
   · intro s
     rfl
   · intro k s hs y

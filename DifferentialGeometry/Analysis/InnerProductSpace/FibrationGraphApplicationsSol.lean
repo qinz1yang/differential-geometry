@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace E] [CompleteSpace V]
@@ -28,11 +28,11 @@ theorem hausdorffDist_graph_tangent_closedBall_le_fst
       ((fun v => x + fderiv ℝ (fun z => WithLp.toLp 2 (z, h z)) x.fst v) ''
         (univ : Set E) ∩ closedBall x R) ≤ 3 * (2 * e + B * R ^ 2 / 2) := by
   let P : WithLp 2 (E × V) →L[ℝ] E := WithLp.fstL 2 ℝ E V
-  exact hausdorffDist_graph_tangent_closedBall_le (fun z => WithLp.toLp 2 (z, h z)) P
+  exact Calculus.hausdorffDist_graph_tangent_closedBall_le (fun z => WithLp.toLp 2 (z, h z)) P
     (fun z => WithLp.norm_fst_le E z) (fun _ => rfl) X x hx hR hB he hreg hsecond hforward
     (fun u hu => by obtain ⟨y, hy, hc, hd⟩ := hbackward u hu; exact ⟨y, hy, by simpa only [hc] using hd⟩)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Analysis.InnerProductSpace
 
 namespace ContinuousLinearMap
 

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -19,32 +18,31 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open Surgery.Topology
-open KappaSolutions
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_localCap_diagonal_slab
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
-      localPullMetric (Diffeomorph.pullbackMetricCross (S.metric t) d) cylinderDiagonalQuotientMap
-        cylinderDiagonalQuotientMap_isLocalDiffeomorph =
+      localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) d) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+        DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph =
           Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (p : Neck.Cylinder) (L : ℝ) (hp : |p.2| < L) (hL : eps⁻¹ ≤ L) :
-    let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
-    ∃ cap : LocalCap S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap p)) 0 U,
-      cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
-      cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
-      (∀ z : Neck.Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
+    let U := d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
+    ∃ cap : LocalCap S Neck.ancientTimeInterval eps (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) 0 U,
+      cap.core.carrier = d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
+      cap.tube = d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
+      (∀ z : Neck.Cylinder, cap.tubeMap z = d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
       cap.chain.count = 1 ∧ ∀ i,
-        cap.chain.centers i = d (cylinderDiagonalQuotientMap (p.1, L)) ∧
+        cap.chain.centers i = d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p.1, L)) ∧
         (∀ z : Neck.Cylinder, (cap.chain.necks i).map z =
-          d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
+          d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
         cap.chain.lo i = 0 ∧ cap.chain.hi i = 1 := by
   intro U
   have hwidth : (L + 1) - L < eps⁻¹ := by
@@ -58,13 +56,13 @@ theorem exists_localCap_diagonal_slab
     exists_orderedNeckChain_diagonal_tube S d hmetric heps hsmall p.1 L (L + 1) hL
       (lt_add_one L) hwidth
   have htube_result : ∀ z : Neck.Cylinder,
-      tube z = d (cylinderDiagonalQuotientMap (z.1, L + z.2)) := by
+      tube z = d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, L + z.2)) := by
     intro z
     simpa only [add_sub_cancel_left, one_mul] using hmap z
   have hchain_result : ∀ i,
-      chain.centers i = d (cylinderDiagonalQuotientMap (p.1, L)) ∧
+      chain.centers i = d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p.1, L)) ∧
       (∀ z : Neck.Cylinder, (chain.necks i).map z =
-        d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
+        d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
       chain.lo i = 0 ∧ chain.hi i = 1 := by
     intro i
     obtain ⟨hc, hm, hlo, hhi⟩ := hchain i
@@ -72,8 +70,8 @@ theorem exists_localCap_diagonal_slab
       fun z => congrArg (fun e => e z) hm
     refine ⟨hc, fun z => (hmap_eq z).trans (hneckmap z), hlo, ?_⟩
     simpa only [add_sub_cancel_left] using hhi
-  let V := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1)))
-  let cap : LocalCap S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap p)) 0 U := {
+  let V := d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1)))
+  let cap : LocalCap S Neck.ancientTimeInterval eps (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) 0 U := {
     core := K
     core_inside := hKU
     center_inside := hpK

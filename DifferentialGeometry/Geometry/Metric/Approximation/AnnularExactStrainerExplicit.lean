@@ -8,9 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStr
 set_option autoImplicit false
 
 open Set Metric Real
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 noncomputable def annularStrainerSide (σ : ℝ) : ℝ :=
   2 / sqrt σ * arsinh (sinh (sqrt σ * σ⁻¹) * cos (σ / 2))
@@ -60,7 +59,7 @@ theorem exists_annularStrainer_blueprint_angle {σ : ℝ} (hσ : 0 < σ) (hσone
 
 theorem pi_sub_lt_comparisonAngleNegCurvature_of_annularStrainerSide_lt {σ c : ℝ} (hσ : 0 < σ)
     (hσone : σ < 1) (hc : annularStrainerSide σ < c) :
-    π - σ < comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ c := by
+    π - σ < Comparison.comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ c := by
   have hs : 0 < sqrt σ := sqrt_pos.mpr hσ
   set A : ℝ := sqrt σ * σ⁻¹ with hAdef
   have hA : 0 < A := mul_pos hs (inv_pos.mpr hσ)
@@ -86,7 +85,7 @@ theorem pi_sub_lt_comparisonAngleNegCurvature_of_annularStrainerSide_lt {σ c : 
     rw [div_lt_iff₀ (mul_pos hS hS)]
     have hch : cosh A ^ 2 = S ^ 2 + 1 := cosh_sq A
     nlinarith
-  unfold comparisonAngleNegCurvature
+  unfold Comparison.comparisonAngleNegCurvature
   have hne : ¬ σ = 0 := hσ.ne'
   simp only [hne, ↓reduceIte]
   change π - σ < arccos ((cosh A * cosh A - cosh (sqrt σ * c)) / (sinh A * sinh A))
@@ -97,9 +96,9 @@ theorem pi_sub_lt_comparisonAngleNegCurvature_of_annularStrainerSide_lt {σ c : 
   · rw [arccos_of_le_neg_one (le_of_not_ge hm)]
     linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem annular_exact_scale_strainer_explicit {σ θ : ℝ} (hσ : 0 < σ) (hσone : σ < 1)
     (hθ : 0 < θ) (hθpi : θ < π / 2) (hθside : annularStrainerSide σ < 2 * σ⁻¹ * cos (θ / 2))
@@ -107,17 +106,17 @@ theorem annular_exact_scale_strainer_explicit {σ θ : ℝ} (hσ : 0 < σ) (hσo
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
         ∀ s t, dist (f s) (f t) = dist x y * dist s t)
-    (p : X) (o : C) (H : RadialConeData o) {δ : ℝ} (φ : KleinerLottApprox p o δ)
+    (p : X) (o : C) (H : RadialConeData o) {δ : ℝ} (φ : KleinerLottApproximation.KleinerLottApprox p o δ)
     (hδ : δ < min ((1 / 10) / 60) (min (1 / (4 * 10 + 20)) ((1 / 10) * (1 - cos θ) / 60)))
-    (hcomp : fourPointComparison ((1 / 60) ^ 2) (ball p 21))
+    (hcomp : Comparison.fourPointComparison ((1 / 60) ^ 2) (ball p 21))
     (q : X) (hq1 : 1 / 10 ≤ dist p q) (hq2 : dist p q ≤ 10) (lam : ℝ)
     (hlam : max (2 * σ⁻¹ / (1 / 10)) (max ((1 / 60) / sqrt σ) 2) ≤ lam) :
     ∃ a b z : X,
       dist q z = dist p q ∧ 2 * dist p q - dist p z < 15 * δ ∧
-      π - θ < comparisonAngleNegCurvature ((1 / 60) ^ 2) (dist q p) (dist q z) (dist p z) ∧
+      π - θ < Comparison.comparisonAngleNegCurvature ((1 / 60) ^ 2) (dist q p) (dist q z) (dist p z) ∧
       dist q a = σ⁻¹ / lam ∧ dist q b = σ⁻¹ / lam ∧
       dist q a + dist a p = dist q p ∧ dist q b + dist b z = dist q z ∧
-      π - σ < comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
+      π - σ < Comparison.comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
         (lam * dist a b) := by
   have hδ1 : δ < 1 / 100 := by
     have h := hδ.trans_le (min_le_left _ _)
@@ -148,14 +147,14 @@ theorem exists_annular_exact_scale_strainer_explicit {σ : ℝ} (hσ : 0 < σ)
       (∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
         Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
           ∀ s t, dist (f s) (f t) = dist x y * dist s t) →
-      ∀ (p : X) (o : C), RadialConeData o → ∀ {δ : ℝ}, KleinerLottApprox p o δ →
+      ∀ (p : X) (o : C), RadialConeData o → ∀ {δ : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ →
       δ < min ((1 / 10) / 60) (min (1 / (4 * 10 + 20)) ((1 / 10) * (1 - cos θ) / 60)) →
-      fourPointComparison ((1 / 60) ^ 2) (ball p 21) →
+      Comparison.fourPointComparison ((1 / 60) ^ 2) (ball p 21) →
       ∀ q : X, 1 / 10 ≤ dist p q → dist p q ≤ 10 → ∀ lam : ℝ,
       max (2 * σ⁻¹ / (1 / 10)) (max ((1 / 60) / sqrt σ) 2) ≤ lam →
       ∃ a b : X, dist q a = σ⁻¹ / lam ∧ dist q b = σ⁻¹ / lam ∧
         dist q a + dist a p = dist q p ∧
-        π - σ < comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
+        π - σ < Comparison.comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
           (lam * dist a b) := by
   obtain ⟨θ, hθ, hθpi, hθside⟩ := exists_annularStrainer_blueprint_angle hσ hσone
   refine ⟨θ, hθ, hθpi, ?_⟩
@@ -165,4 +164,4 @@ theorem exists_annular_exact_scale_strainer_explicit {σ : ℝ} (hσ : 0 < σ)
       q hq1 hq2 lam hlam
   exact ⟨a, b, hqa, hqb, hap, hangle⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

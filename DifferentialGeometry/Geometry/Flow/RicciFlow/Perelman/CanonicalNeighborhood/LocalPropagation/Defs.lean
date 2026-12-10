@@ -20,7 +20,7 @@ universe u uE uH
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open Filter
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
@@ -32,12 +32,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-def GoodPointBoundsOn (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (eps kappa CStar : Real) : Prop :=
+def GoodPointBoundsOn (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (eps kappa CStar : Real) : Prop :=
   ∀ (x : M) (t : Real), IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t →
     (∀ v : TangentSpace I x,
-        |scalarDifferential (I := I) S t x v| ≤
+        |Evolution.Curvature.scalarDifferential (I := I) S t x v| ≤
           2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
             Real.sqrt ((S.metric t).inner x v v)) ∧
       |deriv (fun tau : Real => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2
@@ -54,29 +54,29 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 def RmNormLeOfCurvatureOperatorBounds (I : ModelWithCorners Real E H) : Prop :=
   ∃ C : Real, 0 ≤ C ∧
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
       [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-      (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
       OrthonormalBasisAt (I := I) (S.metric t) x basis →
       ∀ a : Real,
         (∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis
             ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
               (I := I) (S.metric t) x⟩ i| ≤ a) →
-          Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ C * a
+          Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (I := I) S t x) ≤ C * a
 
-def RmNormBoundOn (S : SolutionFamily (I := I) (M := M)) (C3 : Real) : Prop :=
+def RmNormBoundOn (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (C3 : Real) : Prop :=
   ∀ (t : Real) (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
     OrthonormalBasisAt (I := I) (S.metric t) x basis →
     ∀ a : Real,
       (∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis
           ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
             (I := I) (S.metric t) x⟩ i| ≤ a) →
-        Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ C3 * a
+        Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (I := I) S t x) ≤ C3 * a
 
 end Pinching
 

@@ -35,12 +35,12 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm
 
-open DifferentialGeometry.Integral.Measure
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E]
@@ -74,14 +74,14 @@ lemma euclidPartial_eq_zero_of_notMem_tsupport
     (l : Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∉ tsupport g) :
-    euclidPartial (E := E) l g y = 0 := by
+    DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l g y = 0 := by
   classical
   have hKc_open : IsOpen ((tsupport g)ᶜ) := (isClosed_tsupport g).isOpen_compl
   have hy_nhds : (tsupport g)ᶜ ∈ 𝓝 y := hKc_open.mem_nhds hy
   have hg_zero_evt : g =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
     Filter.eventually_of_mem hy_nhds
       (fun y' hy' => image_eq_zero_of_notMem_tsupport hy')
-  rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hg_zero_evt,
+  rw [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, Filter.EventuallyEq.fderiv_eq hg_zero_evt,
     fderiv_const_apply, zero_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
@@ -100,12 +100,12 @@ private lemma euclidPartial_contDiffOn_chartTarget
     {f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     (hf : ContDiffOn ℝ ∞ f (chartTargetEuclid (I := I) (M := M) α))
     (l : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (euclidPartial (E := E) l f)
+    ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l f)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   have hU : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hcomp : euclidPartial (E := E) l f =
+  have hcomp : DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l f =
       (fun L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ =>
         L (EuclideanSpace.single l 1)) ∘ (fun y => fderiv ℝ f y) := by
     funext y; rfl
@@ -143,7 +143,7 @@ private lemma contDiff_coeff_mul_partial_test
     (hf : ContDiffOn ℝ ∞ f (chartTargetEuclid (I := I) (M := M) α))
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ContDiff ℝ ∞ (fun y => f y * euclidPartial (E := E) l g y) := by
+    ContDiff ℝ ∞ (fun y => f y * DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l g y) := by
   refine contDiff_of_contDiffOn_of_eq_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub
@@ -158,7 +158,7 @@ lemma contDiff_partial_coeff_mul_test
     (hf : ContDiffOn ℝ ∞ f (chartTargetEuclid (I := I) (M := M) α))
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ContDiff ℝ ∞ (fun y => euclidPartial (E := E) l f y * g y) := by
+    ContDiff ℝ ∞ (fun y => DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l f y * g y) := by
   refine contDiff_of_contDiffOn_of_eq_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub
@@ -178,9 +178,9 @@ private lemma hasCompactSupport_coeff_mul_partial_test
     (l : Fin (Module.finrank ℝ E))
     {f g : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     (hg_support : HasCompactSupport g) :
-    HasCompactSupport (fun y => f y * euclidPartial (E := E) l g y) := by
+    HasCompactSupport (fun y => f y * DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l g y) := by
   classical
-  have hpartial_support : HasCompactSupport (euclidPartial (E := E) l g) := by
+  have hpartial_support : HasCompactSupport (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l g) := by
     refine HasCompactSupport.of_support_subset_isCompact hg_support ?_
     intro y hy
     rw [Function.mem_support] at hy
@@ -197,16 +197,16 @@ theorem chartTarget_integral_byParts
     (hg_support : HasCompactSupport g)
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ∫ y in chartTargetEuclid (I := I) (M := M) α,
-        f y * euclidPartial (E := E) l g y
+        f y * DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l g y
         ∂(MeasureTheory.Measure.map
             (toEuclidean : E → EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
             (modelHaar (E := E))) =
       -∫ y in chartTargetEuclid (I := I) (M := M) α,
-          euclidPartial (E := E) l f y * g y
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l f y * g y
           ∂(MeasureTheory.Measure.map
               (toEuclidean : E → EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
               (modelHaar (E := E))) := by
-  rw [DifferentialGeometry.Integral.Measure.map_toEuclidean_modelHaar_eq_volume (E := E)]
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.map_toEuclidean_modelHaar_eq_volume (E := E)]
   have hg_global : ContDiff ℝ ∞ g :=
     contDiff_of_contDiffOn_chartTarget_of_tsupport_subset (I := I) (M := M) α hg hg_tsub
   have h := integral_mul_fderiv_eq_neg_fderiv_mul_of_contDiffOn
@@ -217,10 +217,10 @@ theorem chartTarget_integral_byParts
     (f := f) (φ := g) (hf.of_le (by exact_mod_cast le_top))
     (hg_global.of_le (by exact_mod_cast le_top)) hg_support hg_tsub
     (EuclideanSpace.single l 1)
-  simpa only [euclidPartial_def] using h
+  simpa only [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def] using h
 
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm

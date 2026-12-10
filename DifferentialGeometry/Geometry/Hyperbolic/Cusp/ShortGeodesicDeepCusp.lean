@@ -24,7 +24,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public section
 
 
-open DifferentialGeometry.Geometry.FlatSurface
+open DifferentialGeometry.Geometry.Exponential.Flat
 
 set_option autoImplicit false
 noncomputable section
@@ -33,7 +33,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geo
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 theorem exists_meridian_deepCusp (H : HyperbolicCusp) :
     ∃ loop : freeLoop Torus,
@@ -42,7 +42,7 @@ theorem exists_meridian_deepCusp (H : HyperbolicCusp) :
       (∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
         e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) ∧
       ∃ b₀ : ℝ, ∀ b : ℝ, b₀ ≤ b →
-        DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+        DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
           (deepCusp H b).torusMetric (loopLift loop) ∧
         ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ s : ℝ,
           let v := mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift loop) s 1;

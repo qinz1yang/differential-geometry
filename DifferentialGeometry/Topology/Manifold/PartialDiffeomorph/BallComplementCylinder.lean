@@ -230,7 +230,7 @@ theorem exists_ball_complement_chart_of_ball_complement_and_cylinder
     rw [mem_sphere_zero_iff_norm] at hHsz
     linarith
   obtain ⟨F, hFball, V, hVo, hSV, hVH, hFH⟩ :=
-    exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph H hHs hHimage hHmap
+    DifferentialGeometry.Topology.Diffeomorph.exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph H hHs hHimage hHmap
   have hFopen : F '' ball (0 : E3) 1 = ball (0 : E3) 1 := by
     have h := congrArg interior hFball
     change interior (F.toHomeomorph '' closedBall (0 : E3) 1) = interior (closedBall (0 : E3) 1) at h

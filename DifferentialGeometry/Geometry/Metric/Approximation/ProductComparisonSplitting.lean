@@ -10,7 +10,7 @@ open Function
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -22,7 +22,7 @@ theorem hasEuclideanSplitting_one_of_bilipschitz_product {X : Type u} [MetricSpa
       (1 - a) * dist x x' ≤ dist (F x) (F x') ∧ dist (F x) (F x') ≤ (1 + a) * dist x x')
     (hcov : ∀ y, dist y (WithLp.toLp 2 ((0 : ℝ), y₀)) ≤ β⁻¹ + β - β / 4 →
       ∃ x, dist x p ≤ β⁻¹ + β ∧ dist y (F x) < β / 4) :
-    HasEuclideanSplitting.{u, v} p 1 β := by
+    SplittingRank.HasEuclideanSplitting.{u, v} p 1 β := by
   have hε : 0 < β / 4 := by positivity
   have hεR : β / 4 < β⁻¹ + β := by
     have := inv_pos.mpr hβ
@@ -48,7 +48,7 @@ theorem hasEuclideanSplitting_of_coordinate_bounds {Xs : Type u} [MetricSpace Xs
         ∃ x, dist x p₀ ≤ β⁻¹ + β ∧ Real.sqrt ((s - Φ x) ^ 2 + (c * dT t (τ x)) ^ 2) < β / 4)
     {Y : Type} [MetricSpace Y] (φT : T → Y) (hφT : Surjective φT)
     (hdY : ∀ t t', dist (φT t) (φT t') = c * dT t t') :
-    HasEuclideanSplitting.{u, 0} p₀ 1 β := by
+    SplittingRank.HasEuclideanSplitting.{u, 0} p₀ 1 β := by
   have hd : ∀ (u u' : ℝ) (t t' : T),
       dist (WithLp.toLp 2 (u, φT t) : WithLp 2 (ℝ × Y)) (WithLp.toLp 2 (u', φT t')) =
         Real.sqrt ((u - u') ^ 2 + (c * dT t t') ^ 2) := by
@@ -72,4 +72,4 @@ theorem hasEuclideanSplitting_of_coordinate_bounds {Xs : Type u} [MetricSpace Xs
     rw [hy', hd]
     exact hxy
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

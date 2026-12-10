@@ -12,10 +12,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Metric.Convergence
 open CanonicalMetricCompactness
 open scoped _root_.Manifold ContDiff
 
@@ -70,23 +70,23 @@ theorem canonicalSource_pullback_eq_global_restrict (k : ℕ)
     (e : Diffeomorph I I L.M (X.obj (subseq k)).M (∞ : WithTop ℕ∞))
     (he : ∀ x : L.M, e x = Phi.map k x) :
     (canonicalSourceData Phi k).pullbackMetric =
-      (Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e).restrictOpen
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e).restrictOpen
         (I := I) (metricSourceOpenSubset Phi k) := by
-  change Diffeomorph.pullbackMetric (I := I)
+  change DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
       ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
       (metricSourceTargetDiffeomorph Phi k) =
-    (Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e).restrictOpen
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e).restrictOpen
       (I := I) (metricSourceOpenSubset Phi k)
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hL :
-      (Diffeomorph.pullbackMetric (I := I)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
         ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
         (metricSourceTargetDiffeomorph Phi k)).inner x v w =
       (X.obj (subseq k)).metric.inner (Phi.map k (x : L.M))
         (mfderiv I I (Phi.map k) (x : L.M) v)
         (mfderiv I I (Phi.map k) (x : L.M) w) := by
-    have hpull := Diffeomorph.pullbackMetric_inner
+    have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner
       ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
       (metricSourceTargetDiffeomorph Phi k) x v w
     have hrestrict := SmoothRiemannianMetric.restrictOpen_inner
@@ -99,15 +99,15 @@ theorem canonicalSource_pullback_eq_global_restrict (k : ℕ)
       (metric_source_target_diffeomorph_mfderiv Phi k x v)
       (metric_source_target_diffeomorph_mfderiv Phi k x w))
   have hR :
-      ((Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e).restrictOpen
+      ((DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e).restrictOpen
         (I := I) (metricSourceOpenSubset Phi k)).inner x v w =
       (X.obj (subseq k)).metric.inner (Phi.map k (x : L.M))
         (mfderiv I I (Phi.map k) (x : L.M) v)
         (mfderiv I I (Phi.map k) (x : L.M) w) := by
     have hrestrict := SmoothRiemannianMetric.restrictOpen_inner
-      (Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e)
       (metricSourceOpenSubset Phi k) x v w
-    have hpull := Diffeomorph.pullbackMetric_inner
+    have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner
       (I := I) (X.obj (subseq k)).metric e (x : L.M) v w
     have hef : (e : L.M → (X.obj (subseq k)).M) = Phi.map k := funext he
     have hmap : (X.obj (subseq k)).metric.inner (e (x : L.M))
@@ -139,22 +139,22 @@ theorem canonicalSource_sup_eq_global_pullback (k : ℕ)
     (K : Set L.M) (p : ℕ) (hKsource : K ⊆ Phi.source k) :
     (canonicalSourceData Phi k).derivNormSupOn (I := I) K p =
       metricDerivNormSupOn (I := I) K p
-        (Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e)
         L.metric L.metric := by
   change metricDerivNormSupOn (I := I) (metricSourceCompactSet (I := I) Phi k K) p
-      (Diffeomorph.pullbackMetric (I := I)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
         ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
         (metricSourceTargetDiffeomorph Phi k))
       (L.metric.restrictOpen (I := I) (metricSourceOpenSubset Phi k))
       (L.metric.restrictOpen (I := I) (metricSourceOpenSubset Phi k)) = _
-  have hpb : Diffeomorph.pullbackMetric (I := I)
+  have hpb : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
       ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
       (metricSourceTargetDiffeomorph Phi k) =
-      (Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e).restrictOpen
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e).restrictOpen
         (I := I) (metricSourceOpenSubset Phi k) :=
     canonicalSource_pullback_eq_global_restrict Phi k e he
   rw [hpb,
-    metricDerivNormSupOn_restrictOpen,
+    DerivativeNorm.Restriction.metricDerivNormSupOn_restrictOpen,
     globalizedMetric_sourceCompact_image Phi k K hKsource]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -173,7 +173,7 @@ theorem compactLimit_global_pullback_metric_convergence
           e k L.basepoint = (X.obj (subseq (k0 + k))).basepoint ∧
           CompactSpace (X.obj (subseq (k0 + k))).M) ∧
         MetricCInfConvergenceOnCompacts (I := I)
-          (fun k => Diffeomorph.pullbackMetric (I := I)
+          (fun k => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
             (X.obj (subseq (k0 + k))).metric (e k)) L.metric L.metric := by
   classical
   obtain ⟨k0, hk0⟩ := compactLimit_eventually_globalizes Phi hcompact hconnected
@@ -193,6 +193,6 @@ theorem compactLimit_global_pullback_metric_convergence
       ((canonicalSource_sup_eq_global_pullback Phi (k0 + k) (e k) (he k).1 K p hc.1).symm.trans
         hnorm.symm) hc.2
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

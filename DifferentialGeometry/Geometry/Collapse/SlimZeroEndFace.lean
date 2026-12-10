@@ -10,8 +10,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,8 +20,8 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -39,7 +38,7 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
 
 theorem slim_zero_end_fibre
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
-    (hεr : εr < 1 / 2) {y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    (hεr : εr < 1 / 2) {y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hy : y ∈ C.slimFacePoints) :
     ∃ k : P.zero.finite_centres.toFinset, C.slimMap ⁻¹' {y} =
       frontier (zspDomain P.toLocalChartFamily P.zero k C.E) := by
@@ -51,7 +50,7 @@ end StageChainWithAdjustmentBound
 
 section Kernel
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {Zr : ZeroDomains W}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Zr : ZeroDomains W}
   {Cu : CuspCores W E}
 
 theorem exists_zeroFace_of_preconnected (i : Fin Zr.count) {s : Set W.Carrier}
@@ -80,7 +79,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem zero_end_face (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (zero : ZeroDomainExit S) {n : ℕ} {E : BoundaryTori W n} {Cu : CuspCores W E}
+    (zero : ZeroDomainExit S) {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Cu : CuspCores W E}
     (hεr : εr < 1 / 2) {y : ClosedChainBlock S} (hy : y ∈ S.chain.slimFacePoints)
     (hs : IsPreconnected (M.ψ '' (S.chain.slimMap ⁻¹' {y})))
     (hne : (M.ψ '' (S.chain.slimMap ⁻¹' {y})).Nonempty) :

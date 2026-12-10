@@ -15,8 +15,8 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi
+
 
 universe u uE uH
 
@@ -28,10 +28,10 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem jacobi_variation_force_le
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     {C0 C1 : Real}
-    (h0 : HasCurvDerivBound (I := I) P 0 C0)
-    (h1 : HasCurvDerivBound (I := I) P 1 C1) :
+    (h0 : CheegerGromov.Pointed.Bounds.HasCurvDerivBound (I := I) P 0 C0)
+    (h1 : CheegerGromov.Pointed.Bounds.HasCurvDerivBound (I := I) P 1 C1) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
@@ -43,12 +43,12 @@ theorem jacobi_variation_force_le
       ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun v : Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : P.M -> Type _))
-            (f 0 v) (Geometry.Riemannian.Variation.varFst (I := I) f 0 v) :
+            (f 0 v) (Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f 0 v) :
               TangentBundle I P.M)) ->
       ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun v : Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : P.M -> Type _))
-            (f 0 v) (Geometry.Riemannian.Variation.varSnd (I := I) f 0 v) :
+            (f 0 v) (Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f 0 v) :
               TangentBundle I P.M)) ->
       ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun v : Real =>
@@ -62,19 +62,19 @@ theorem jacobi_variation_force_le
       ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun s : Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : P.M -> Type _))
-            (f s t) (Geometry.Riemannian.Variation.varSnd (I := I) f s t) :
+            (f s t) (Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f s t) :
               TangentBundle I P.M)) ->
-      let A := Geometry.Riemannian.Variation.varFst (I := I) f 0 t
-      let T := Geometry.Riemannian.Variation.varSnd (I := I) f 0 t
+      let A := Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f 0 t
+      let T := Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f 0 t
       let J := V 0 t
       let K :=
-        Geometry.Riemannian.Variation.covSnd (I := I) P.metric f
-          (fun s v => Geometry.Riemannian.Variation.varFst (I := I) f s v)
+        Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) P.metric f
+          (fun s v => Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f s v)
           0 t
       let DJ :=
-        Geometry.Riemannian.Variation.covSnd (I := I) P.metric f V 0 t
+        Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) P.metric f V 0 t
       let F :=
-        Geometry.Riemannian.Variation.jacobianVarForce (I := I) P.metric f V t
+        Comparison.Variation.Covariant.TwoParameterFields.jacobianVarForce (I := I) P.metric f V t
       let L : TangentSpace I (f 0 t) -> Real :=
         fun z => Real.sqrt (P.metric.inner (f 0 t) z z)
       L F <=
@@ -90,20 +90,20 @@ theorem jacobi_variation_force_le
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let : T2Space P.M := P.t2
   intro f V t hγt hAt hTt hJt hγs hJs hTs
-  exact Geometry.Riemannian.Variation.jacobi_variation_force_le
+  exact Comparison.Variation.Covariant.jacobi_variation_force_le
     (I := I) P.metric (C0 := C0) (C1 := C1)
     (fun x => h0 x) (fun x => h1 x) f V t
     hγt hAt hTt hJt hγs hJs hTs
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem intrinsic_jacobi_force_le
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) P)
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) P)
     {C0 C1 : Real}
-    (h0 : HasCurvDerivBound (I := I) P 0 C0)
-    (h1 : HasCurvDerivBound (I := I) P 1 C1)
+    (h0 : CheegerGromov.Pointed.Bounds.HasCurvDerivBound (I := I) P 0 C0)
+    (h1 : CheegerGromov.Pointed.Bounds.HasCurvDerivBound (I := I) P 1 C1)
     (p : P.M) (u a b : E) (t : Real) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -122,29 +122,29 @@ theorem intrinsic_jacobi_force_le
       P.riemBundle_cont (I := I)
     letI : EMetricSpace P.M := P.emetricSpace (I := I)
     letI : CompleteSpace P.M :=
-      MetricComplete.complete (I := I) P hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
     let hEnorm : ∀ (x : P.M) (v : TangentSpace I x),
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (P.metric.inner x v v)) := by
       intro x v
-      exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) P.metric x v
     let f : Real → Real → P.M := fun s v =>
-      Geometry.Riemannian.Exponential.intrinsicLaunch3
+      Exponential.Intrinsic.Framed.intrinsicLaunch3
         (I := I) P.metric hEnorm p u a b ((s, 0), v)
     let V : ∀ s v : Real, TangentSpace I (f s v) := fun s v =>
-      Geometry.Riemannian.Exponential.intrinsicLaunchJ
+      Exponential.Intrinsic.Framed.intrinsicLaunchJ
         (I := I) P.metric hEnorm p u a b (s, v)
-    let A := Geometry.Riemannian.Variation.varFst (I := I) f 0 t
-    let T := Geometry.Riemannian.Variation.varSnd (I := I) f 0 t
+    let A := Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f 0 t
+    let T := Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f 0 t
     let J := V 0 t
     let K :=
-      Geometry.Riemannian.Variation.covSnd (I := I) P.metric f
-        (fun s v => Geometry.Riemannian.Variation.varFst (I := I) f s v)
+      Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) P.metric f
+        (fun s v => Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f s v)
         0 t
     let DJ :=
-      Geometry.Riemannian.Variation.covSnd (I := I) P.metric f V 0 t
+      Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) P.metric f V 0 t
     let F :=
-      Geometry.Riemannian.Variation.jacobianVarForce (I := I) P.metric f V t
+      Comparison.Variation.Covariant.TwoParameterFields.jacobianVarForce (I := I) P.metric f V t
     let L : TangentSpace I (f 0 t) → Real :=
       fun z => Real.sqrt (P.metric.inner (f 0 t) z z)
     L F <=
@@ -171,17 +171,17 @@ theorem intrinsic_jacobi_force_le
     P.riemBundle_cont (I := I)
   let : EMetricSpace P.M := P.emetricSpace (I := I)
   let : CompleteSpace P.M :=
-    MetricComplete.complete (I := I) P hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) P hcomplete
   let hEnorm : ∀ (x : P.M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (P.metric.inner x v v)) := by
     intro x v
-    exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := I) P.metric x v
   let f : Real → Real → P.M := fun s v =>
-    Geometry.Riemannian.Exponential.intrinsicLaunch3
+    Exponential.Intrinsic.Framed.intrinsicLaunch3
       (I := I) P.metric hEnorm p u a b ((s, 0), v)
   let V : ∀ s v : Real, TangentSpace I (f s v) := fun s v =>
-    Geometry.Riemannian.Exponential.intrinsicLaunchJ
+    Exponential.Intrinsic.Framed.intrinsicLaunchJ
       (I := I) P.metric hEnorm p u a b (s, v)
   let Q := (modelWithCornersSelf Real Real).prod
     (modelWithCornersSelf Real Real)
@@ -195,7 +195,7 @@ theorem intrinsic_jacobi_force_le
           ∞ (fun q : Real × Real => ((q.1, (0 : Real)), q.2)) :=
       (contMDiff_fst.prodMk contMDiff_const).prodMk contMDiff_snd
     exact
-      (Geometry.Riemannian.Exponential.intrinsicLaunch3_smooth
+      (Exponential.Intrinsic.Framed.intrinsicLaunch3_smooth
         (I := I) P.metric hEnorm p u a b).comp hincl
   have hV :
       ContMDiff Q I.tangent ∞
@@ -203,51 +203,51 @@ theorem intrinsic_jacobi_force_le
           (TotalSpace.mk' E (E := (TangentSpace I : P.M → Type _))
             (f q.1 q.2) (V q.1 q.2) : TangentBundle I P.M)) := by
     simpa only [f, V] using
-      Geometry.Riemannian.Exponential.intrinsicLaunchJ_smooth
+      Exponential.Intrinsic.Framed.intrinsicLaunchJ_smooth
         (I := I) P.metric hEnorm p u a b
   have hA :
       ContMDiff Q I.tangent ∞
         (fun q : Real × Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : P.M → Type _))
             (f q.1 q.2)
-            (Geometry.Riemannian.Variation.varFst
+            (Comparison.Variation.Covariant.TwoParameterFields.varFst
               (I := I) f q.1 q.2) : TangentBundle I P.M)) := by
     change ContMDiff Q (I.prod 𝓘(Real, E)) ∞
       (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : P.M → Type _))
           (f q.1 q.2)
-          (Geometry.Riemannian.Variation.varFst
+          (Comparison.Variation.Covariant.TwoParameterFields.varFst
             (I := I) f q.1 q.2) : TangentBundle I P.M))
     refine ContMDiff.congr
-      (Geometry.Riemannian.Exponential.intrinsicLaunchDir_smooth
+      (Exponential.Intrinsic.Framed.intrinsicLaunchDir_smooth
         (I := I) P.metric hEnorm p u a b ((1, 0), 0)) ?_
     intro q
     apply TotalSpace.ext
     · rfl
     · exact heq_of_eq
-        (Geometry.Riemannian.Exponential.intrinsicLaunchA_eq
+        (Exponential.Intrinsic.Framed.intrinsicLaunchA_eq
           (I := I) P.metric hEnorm p u a b q).symm
   have hT :
       ContMDiff Q I.tangent ∞
         (fun q : Real × Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : P.M → Type _))
             (f q.1 q.2)
-            (Geometry.Riemannian.Variation.varSnd
+            (Comparison.Variation.Covariant.TwoParameterFields.varSnd
               (I := I) f q.1 q.2) : TangentBundle I P.M)) := by
     change ContMDiff Q (I.prod 𝓘(Real, E)) ∞
       (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : P.M → Type _))
           (f q.1 q.2)
-          (Geometry.Riemannian.Variation.varSnd
+          (Comparison.Variation.Covariant.TwoParameterFields.varSnd
             (I := I) f q.1 q.2) : TangentBundle I P.M))
     refine ContMDiff.congr
-      (Geometry.Riemannian.Exponential.intrinsicLaunchDir_smooth
+      (Exponential.Intrinsic.Framed.intrinsicLaunchDir_smooth
         (I := I) P.metric hEnorm p u a b ((0, 0), 1)) ?_
     intro q
     apply TotalSpace.ext
     · rfl
     · exact heq_of_eq
-        (Geometry.Riemannian.Exponential.intrinsicLaunchT_eq
+        (Exponential.Intrinsic.Framed.intrinsicLaunchT_eq
           (I := I) P.metric hEnorm p u a b q).symm
   have hzero :
       ContMDiff (modelWithCornersSelf Real Real) Q ∞
@@ -266,7 +266,7 @@ theorem intrinsic_jacobi_force_le
         (fun v : Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : P.M → Type _))
             (f 0 v)
-            (Geometry.Riemannian.Variation.varFst
+            (Comparison.Variation.Covariant.TwoParameterFields.varFst
               (I := I) f 0 v) : TangentBundle I P.M)) :=
     hA.comp hzero
   have hTt :
@@ -274,7 +274,7 @@ theorem intrinsic_jacobi_force_le
         (fun v : Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : P.M → Type _))
             (f 0 v)
-            (Geometry.Riemannian.Variation.varSnd
+            (Comparison.Variation.Covariant.TwoParameterFields.varSnd
               (I := I) f 0 v) : TangentBundle I P.M)) :=
     hT.comp hzero
   have hJt :
@@ -298,15 +298,15 @@ theorem intrinsic_jacobi_force_le
         (fun s : Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : P.M → Type _))
             (f s t)
-            (Geometry.Riemannian.Variation.varSnd
+            (Comparison.Variation.Covariant.TwoParameterFields.varSnd
               (I := I) f s t) : TangentBundle I P.M)) :=
     hT.comp ht
-  exact Geometry.Riemannian.Variation.jacobi_variation_force_le
+  exact Comparison.Variation.Covariant.jacobi_variation_force_le
     (I := I) P.metric (C0 := C0) (C1 := C1)
     (fun x => h0 x) (fun x => h1 x) f V t
     hγt hAt hTt hJt hγs hJs hTs
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi
 
 end

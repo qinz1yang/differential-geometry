@@ -22,7 +22,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
   {N : Type*} [TopologicalSpace N] [ChartedSpace K N]
 
-namespace SeamCollar
+namespace ThreeManifold.ConnectedSum.SeamCollar
 
 abbrev SeamShell (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
   {x | (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ < 3 / 2}
@@ -772,7 +772,7 @@ theorem seamMap_isOpenEmbedding : IsOpenEmbedding (seamMap c d a) :=
   IsOpenEmbedding.of_continuous_injective_isOpenMap (continuous_seamMap c d a)
     (seamMap_injective c d a) (seamMap_isOpenMap c d a)
 
-end SeamCollar
+end ThreeManifold.ConnectedSum.SeamCollar
 
 theorem seamMap_isOpenEmbedding {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -783,7 +783,7 @@ theorem seamMap_isOpenEmbedding {n : ℕ} {E : Type*} [NormedAddCommGroup E] [No
     (c : BallChart n I M) (d : BallChart n J N)
     (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 ≃ₜ
       Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) :
-    IsOpenEmbedding (SeamCollar.seamMap c d a) :=
-  SeamCollar.seamMap_isOpenEmbedding c d a
+    IsOpenEmbedding (ThreeManifold.ConnectedSum.SeamCollar.seamMap c d a) :=
+  ThreeManifold.ConnectedSum.SeamCollar.seamMap_isOpenEmbedding c d a
 
 end DifferentialGeometry.Topology

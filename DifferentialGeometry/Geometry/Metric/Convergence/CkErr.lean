@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -28,11 +28,11 @@ theorem abs_pullback_inner_sub_le_tensor0SFiberNorm_mul
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap.comp
           (c • localPullInner g' f p - h.inner p)).uncurryLeft * h.inner p V V := by
   classical
-  obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) h p
-  let T : Tensor0SBundle.Tensor0SSpace 2 I p :=
+  obtain ⟨basis, hON⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) h p
+  let T : TensorField.Tensor0SSpace 2 I p :=
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap.comp
       (c • localPullInner g' f p - h.inner p)).uncurryLeft
-  have hb := Tensor0SBundle.abs_apply_le_sqrt_normSq0S (I := I) (g := h) (x := p) (s := 2)
+  have hb := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) (g := h) (x := p) (s := 2)
     basis hON T (fun _ : Fin 2 => V)
   have hval : T (fun _ : Fin 2 => V) =
       c * g'.inner (f p) (mfderiv I I' f p V) (mfderiv I I' f p V) - h.inner p V V := by

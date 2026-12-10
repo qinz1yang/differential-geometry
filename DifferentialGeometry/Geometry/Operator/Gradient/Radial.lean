@@ -13,7 +13,7 @@ open scoped Manifold ContDiff BigOperators Topology
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]

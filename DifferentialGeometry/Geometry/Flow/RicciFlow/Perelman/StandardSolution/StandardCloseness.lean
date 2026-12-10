@@ -6,13 +6,15 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarS
 public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 public import DifferentialGeometry.Topology.Manifold.Background
 
+open DifferentialGeometry.Geometry.Metric.Convergence.Time
+
 public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold Topology ContDiff
@@ -28,8 +30,8 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 omit [T2Space M] in
 private theorem edist_embedding_le_of_lt_modelRadius {eps kappa : ℝ} {x : M} {t : ℝ}
@@ -44,9 +46,9 @@ private theorem edist_embedding_le_of_lt_modelRadius {eps kappa : ℝ} {x : M} {
       (modelRadius eps) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith)).trans W.buffered_ball
   have hupper : ∀ z ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
-      (modelRadius eps), ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+      (modelRadius eps), ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
       (rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner (W.embedding z)
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding z v) ≤
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding z v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding z v) ≤
         Real.sqrt (1 + eps) ^ 2 * (W.model.S.metric 0).inner z v v := by
     intro z hz v
     have h0 : (0 : ℝ) ∈ Icc (-modelDepth eps) 0 :=
@@ -71,11 +73,11 @@ end WitnessGeometry
 
 section StandardAge
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 theorem StandardSolution.exists_oriented_witness_of_age {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
-    ∃ τQ : ℝ, 1 ≤ τQ ∧ ∀ (Q : StandardSolution) (o : TangentOrientationSection ThreeSpace)
-      (x : ThreeSpace) (t : ℝ), 0 ≤ t → t < 1 → τQ ≤ t * Q.val.toSolutionOn.scalar t x →
+    ∃ τQ : ℝ, 1 ≤ τQ ∧ ∀ (Q : StandardSolution) (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+      (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (t : ℝ), 0 ≤ t → t < 1 → τQ ≤ t * Q.val.toSolutionOn.scalar t x →
         OrientedWitness Q.val.toSolutionOn (lifetimeInterval Q.val.lifetime Q.val.lifetime_pos) o ε standardModelKappa x t := by
   obtain ⟨α, hα, K, hK, hcurv⟩ := standard_uniform_initial_curvature_control
   obtain ⟨Q₀, hQ₀, hmodel⟩ := exists_standard_high_scalar_model_threshold hε hε1 hα
@@ -121,7 +123,7 @@ section WindowConvergence
 
 private theorem exists_standard_time_lipschitz {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ Q : StandardSolution, ∀ i ≤ 2, ∀ s ∈ Icc 0 Θ, ∀ t ∈ Icc 0 Θ,
-      ∀ x : ThreeSpace, metricDerivNorm i (Q.val.metric s) (Q.val.metric t) Geometry.Neck.StandardCap.metric x ≤
+      ∀ x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm i (Q.val.metric s) (Q.val.metric t) DifferentialGeometry.Geometry.Neck.metric x ≤
         L * |s - t| := by
   have hlt : ENNReal.ofReal Θ < uniformStandardLifetime := by
     rw [uniformStandardLifetime_eq_one]
@@ -138,22 +140,22 @@ theorem StandardSolution.tendsto_scalar_of_close {Θ D T₀ : ℝ} (hΘ : Θ < 1
     {Q : ℕ → StandardSolution} {Q' : StandardSolution}
     (hQ : ∀ K : Set (standardCapWindow D), IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc 0 Θ,
-        metricDerivNormSupOn K p (((Q i).val.metric t).restrictOpen (standardCapWindow D))
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p (((Q i).val.metric t).restrictOpen (standardCapWindow D))
           ((Q'.val.metric t).restrictOpen (standardCapWindow D))
-          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) < e)
     {T : ℕ → ℝ} (hTΘ : ∀ n, T n ∈ Icc 0 Θ) (hT : Tendsto T atTop (𝓝 T₀))
     {g : ℕ → SmoothRiemannianMetric (𝓡 3) (standardCapWindow D)}
     (hclose : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ i ≤ p, ∀ v : standardCapWindow D,
-      metricDerivNorm i (g n) (((Q n).val.metric (T n)).restrictOpen (standardCapWindow D))
-        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm i (g n) (((Q n).val.metric (T n)).restrictOpen (standardCapWindow D))
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) v < e)
     {z : ℕ → standardCapWindow D} {z₀ : standardCapWindow D} (hz : Tendsto z atTop (𝓝 z₀)) :
     Tendsto (fun n => metricScalarAt (g n) (z n)) atTop
       (𝓝 (metricScalarAt (Q'.val.metric T₀) z₀.val)) := by
   have hT₀ : T₀ ∈ Icc 0 Θ := isClosed_Icc.mem_of_tendsto hT (Eventually.of_forall hTΘ)
   obtain ⟨L, hL, hlip⟩ := exists_standard_time_lipschitz (hT₀.1.trans hT₀.2) hΘ
-  rw [← metricScalarAt_restrictOpen (Q'.val.metric T₀) (standardCapWindow D) z₀]
-  refine tendsto_metricScalarAt_of_metricDerivNormSupOn
-    (R := Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) (fun K hK e he => ?_) hz
+  rw [← RicciRestriction.metricScalarAt_restrictOpen (Q'.val.metric T₀) (standardCapWindow D) z₀]
+  refine DifferentialGeometry.Geometry.Metric.Convergence.Curvature.tendsto_metricScalarAt_of_metricDerivNormSupOn
+    (R := DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) (fun K hK e he => ?_) hz
   obtain ⟨j, hj⟩ := hQ K hK 2 (e / 4) (by positivity)
   have hδ : 0 < e / (4 * (L + 1)) := by positivity
   have hsmall : ∀ᶠ n in atTop, |T n - T₀| < e / (4 * (L + 1)) := by
@@ -170,21 +172,21 @@ theorem StandardSolution.tendsto_scalar_of_close {Θ D T₀ : ℝ} (hΘ : Θ < 1
   refine (metricDerivNormSupOn_le_of_forall K 2 _ _ _ (3 * (e / 4)) (by positivity)
     fun i hi v hv => ?_).trans_lt (by linarith)
   have h1 := (hn i hi v).le
-  have h2 := (derivNorm_le_sup hK hi _ _ _ hv).trans (hj n hnj (T n) (hTΘ n)).le
-  have h3 : metricDerivNorm i ((Q'.val.metric (T n)).restrictOpen (standardCapWindow D))
+  have h2 := (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hK hi _ _ _ hv).trans (hj n hnj (T n) (hTΘ n)).le
+  have h3 : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm i ((Q'.val.metric (T n)).restrictOpen (standardCapWindow D))
       ((Q'.val.metric T₀).restrictOpen (standardCapWindow D))
-      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v ≤ e / 4 := by
-    rw [metricDerivNorm_restrictOpen]
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) v ≤ e / 4 := by
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
     exact (hlip Q' i hi _ (hTΘ n) _ hT₀ v.val).trans hLs
-  have t1 := metricDerivNorm_triangle i (g n)
+  have t1 := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_triangle i (g n)
     (((Q n).val.metric (T n)).restrictOpen (standardCapWindow D))
     ((Q'.val.metric T₀).restrictOpen (standardCapWindow D))
-    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v
-  have t2 := metricDerivNorm_triangle i
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) v
+  have t2 := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_triangle i
     (((Q n).val.metric (T n)).restrictOpen (standardCapWindow D))
     ((Q'.val.metric (T n)).restrictOpen (standardCapWindow D))
     ((Q'.val.metric T₀).restrictOpen (standardCapWindow D))
-    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) v
   linarith
 
 end WindowConvergence
@@ -210,17 +212,17 @@ private theorem modelRadius_add_one_lt {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
   linarith
 
 private theorem image_subset_standardCapWindow {Q : StandardSolution} {T₀ : ℝ}
-    (hT₀ : T₀ ∈ Q.val.domain) {x : ThreeSpace} {δ kappa : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
+    (hT₀ : T₀ ∈ Q.val.domain) {x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace} {δ kappa : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
     (W : WindowedModelWitness (δ / 4) kappa
       (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos)
         (parabolicInterval (lifetimeInterval Q.val.lifetime Q.val.lifetime_pos) T₀ 1 hT₀) x 0)
     {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
     (hΛ : ∀ y (v : TangentSpace (𝓡 3) y),
-      Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner y v v ≤ (Q.val.metric T₀).inner y v v)
+      Λ⁻¹ * DifferentialGeometry.Geometry.Neck.metric.inner y v v ≤ (Q.val.metric T₀).inner y v v)
     (hR : 1 ≤ Q.val.toSolutionOn.scalar T₀ x) {r D : ℝ} (hx : ‖x‖ ≤ r)
     (hD : r + 2 * (modelRadius δ + 1) * Real.sqrt Λ ≤ D) :
     W.embedding '' riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
-      (modelRadius δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace) := by
+      (modelRadius δ + 1) ⊆ (standardCapWindow D : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
   rintro _ ⟨y, hy, rfl⟩
   change ‖W.embedding y‖ < D + 1
   have hPs : (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos).scalar 0 x =
@@ -238,7 +240,7 @@ private theorem image_subset_standardCapWindow {Q : StandardSolution} {T₀ : �
   rw [ht, DifferentialGeometry.edistOf_scale, DifferentialGeometry.edistOf_scale,
     Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at h1
   have hΛ0 : 0 < Λ⁻¹ := inv_pos.mpr (by linarith)
-  have h2 := DifferentialGeometry.le_edistOf_of_quad Geometry.Neck.StandardCap.metric (Q.val.metric T₀) hΛ0
+  have h2 := DifferentialGeometry.le_edistOf_of_quad DifferentialGeometry.Geometry.Neck.metric (Q.val.metric T₀) hΛ0
     hΛ x (W.embedding y)
   have h3 := Geometry.Neck.StandardCap.radial_difference_le_edist x (W.embedding y)
   set u := |‖W.embedding y‖ - ‖x‖|
@@ -285,27 +287,27 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem StandardSolution.exists_strict_oriented_witness
     {δ T₀ Λ r D : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) {Q : StandardSolution}
     (hT₀mem : T₀ ∈ Q.val.domain) {x : standardCapWindow D}
-    (hwit : ∀ o : TangentOrientationSection ThreeSpace,
+    (hwit : ∀ o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace,
       OrientedWitness Q.val.toSolutionOn (lifetimeInterval Q.val.lifetime Q.val.lifetime_pos) o (δ / 4) standardModelKappa x.val T₀)
     (hR1 : 1 ≤ Q.val.toSolutionOn.scalar T₀ x.val) (hΛ1 : 1 ≤ Λ)
     (hΛ : ∀ y (v : TangentSpace (𝓡 3) y),
-      Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner y v v ≤ (Q.val.metric T₀).inner y v v)
+      Λ⁻¹ * DifferentialGeometry.Geometry.Neck.metric.inner y v v ≤ (Q.val.metric T₀).inner y v v)
     (hx : ‖x.val‖ ≤ r) (hD : r + 2 * (modelRadius δ + 1) * Real.sqrt Λ ≤ D) :
     ∃ W : WindowedModelWitness δ standardModelKappa
         (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos)
         (parabolicInterval (lifetimeInterval Q.val.lifetime Q.val.lifetime_pos) T₀ 1 hT₀mem) x.val 0,
       (∀ a b, a + 2 * b ≤ modelOrder δ → ∀ s ∈ Icc (-modelDepth δ) 0,
         ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius δ),
-          tensor02CovDerivNormWith a (W.comparison.jet b s)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (W.comparison.jet b s)
             (W.model.S.metric s) (W.model.S.metric s) y < δ) ∧
       ∃ hU : W.embedding '' riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
-          (modelRadius δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace),
-        (∀ o : TangentOrientationSection (standardCapWindow D),
-          ∃ oN : TangentOrientationSection W.model.M,
+          (modelRadius δ + 1) ⊆ (standardCapWindow D : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace),
+        (∀ o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection (standardCapWindow D),
+          ∃ oN : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection W.model.M,
             ∀ y ∈ (W.toRestrictOpen (x := x) hU).embedding.source,
               ∃ hf : Function.Bijective
-                  (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (W.toRestrictOpen (x := x) hU).embedding y),
-                PreservesTangentOrientationAt oN o
+                  (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W.toRestrictOpen (x := x) hU).embedding y),
+                DifferentialGeometry.Topology.Manifold.Background.PreservesTangentOrientationAt oN o
                   (W.toRestrictOpen (x := x) hU).embedding y hf) ∧
         4 * (δ * (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos).scalar 0 x.val)⁻¹ ≤
           T₀ := by
@@ -315,7 +317,7 @@ theorem StandardSolution.exists_strict_oriented_witness
     have ht := ((mem_lifetimeInterval_carrier Q.val.lifetime Q.val.lifetime_pos T₀).mp hT₀mem).2
     rw [Q.lifetime_eq_one] at ht
     exact ENNReal.ofReal_lt_one.mp ht
-  obtain ⟨oE⟩ := nonempty_euclidean_tangentOrientation
+  obtain ⟨oE⟩ := DifferentialGeometry.Topology.Manifold.nonempty_euclidean_tangentOrientation
   have hP : IsSolutionOn P _ :=
     parabolicSolution_isSolutionOn _ Q.val.isSolutionOn T₀ 1 one_pos hT₀mem
   have hwP : OrientedWitness P
@@ -362,12 +364,12 @@ theorem StandardSolution.exists_strict_oriented_witness
   have hlt : δ / 4 < δ := div_lt_self hδ (by norm_num)
   let W := W₄.monoOfRegular hP hlt.le hδ1 hreg4
   have hU : W.embedding '' riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
-      (modelRadius δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace) :=
+      (modelRadius δ + 1) ⊆ (standardCapWindow D : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :=
     image_subset_standardCapWindow hT₀mem hδ hδ1 W₄ hΛ1 hΛ hR1 hx hD
   refine ⟨W, W₄.mono_of_regular_strict_of_lt hP hlt hδ1 hreg4, hU, ?_, ?_⟩
   · let : PreconnectedSpace (standardCapWindow D) :=
       Subtype.preconnectedSpace (by
-        have h : (standardCapWindow D : Set ThreeSpace) = Metric.ball 0 (D + 1) := by
+        have h : (standardCapWindow D : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = Metric.ball 0 (D + 1) := by
           ext x
           simp [standardCapWindow]
         rw [h]

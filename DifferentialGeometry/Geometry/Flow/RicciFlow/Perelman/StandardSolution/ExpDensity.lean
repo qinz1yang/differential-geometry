@@ -9,10 +9,7 @@ set_option autoImplicit false
 
 open Bundle Set
 open DifferentialGeometry
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -26,10 +23,10 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lExpGram_det_pos_of_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
     (hnconj : ¬ IsLConjugate S D T x Z tau) :
@@ -50,17 +47,17 @@ theorem lExpGram_det_pos_of_nonconj
     exact lExpDeriv_inj (I := I) S T x Z tau hdom hnconj hVW
   have hLI : LinearIndependent ℝ
       (fun i : Fin (Module.finrank ℝ E) ↦
-        lExpField S D T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) tau) := by
-    change LinearIndependent ℝ (L ∘ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E))
-    exact (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).linearIndependent.map' L
+        lExpField S D T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) tau) := by
+    change LinearIndependent ℝ (L ∘ (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E))
+    exact (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).linearIndependent.map' L
       (LinearMap.ker_eq_bot.mpr hinj)
   simpa only [lExpGram] using
     lGram_det_pos (I := I) S T (fun q ↦ lExp S D T x Z q)
-      (fun i q ↦ lExpField S D T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) q)
+      (fun i q ↦ lExpField S D T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) q)
       tau hLI
 
 theorem lExpDensity_pos_of_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
     (hnconj : ¬ IsLConjugate S D T x Z tau) :
@@ -69,7 +66,7 @@ theorem lExpDensity_pos_of_nonconj
     (lExpGram_det_pos_of_nonconj S T x Z tau hdom hnconj)
 
 theorem lExpJac_pos_of_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
     (hnconj : ¬ IsLConjugate S D T x Z tau) :
@@ -79,7 +76,7 @@ theorem lExpJac_pos_of_nonconj
     (lSourceDensity_pos S T x)
 
 theorem lExpDensity_hasDeriv_of_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
@@ -98,7 +95,7 @@ theorem lExpDensity_hasDeriv_of_nonconj
   let gamma : ℝ → M := fun q ↦ lExp S D T x Z q
   let Y : Fin (Module.finrank ℝ E) →
       ∀ q, TangentSpace I (gamma q) :=
-    fun i q ↦ lExpField S D T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) q
+    fun i q ↦ lExpField S D T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) q
   let z : E := Z
   have hpair : ContMDiffAt 𝓘(ℝ, ℝ)
       (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) ∞
@@ -113,7 +110,7 @@ theorem lExpDensity_hasDeriv_of_nonconj
   have hJac (i : Fin (Module.finrank ℝ E)) :
       HasLJacobiAt S T gamma (Y i) tau := by
     simpa only [gamma, Y, lExpField] using
-      hasLJacobiAt_lExp S hS T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) tau hdom
+      hasLJacobiAt_lExp S hS T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) tau hdom
   have hY : ∀ i, DifferentiableAt ℝ
       (chartRepAt (I := I) gamma (Y i) tau) tau :=
     fun i ↦ (hJac i).2.1
@@ -125,7 +122,7 @@ theorem lExpDensity_hasDeriv_of_nonconj
   exact hout
 
 theorem lExpJac_hasDeriv_of_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
@@ -142,7 +139,7 @@ theorem lExpJac_hasDeriv_of_nonconj
   exact mul_div_assoc _ _ _
 
 theorem lExpDensity_log_hasDeriv_of_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
@@ -158,7 +155,7 @@ theorem lExpDensity_log_hasDeriv_of_nonconj
   simpa only [mul_div_assoc, div_self hpos.ne', mul_one] using hout
 
 theorem lExpJac_log_hasDeriv_of_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
@@ -174,7 +171,7 @@ theorem lExpJac_log_hasDeriv_of_nonconj
   simpa only [mul_div_assoc, div_self hpos.ne', mul_one] using hout
 
 theorem lExpJac_log_deriv_of_nonconj
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)

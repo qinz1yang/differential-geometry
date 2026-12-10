@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -28,7 +28,7 @@ variable [IsManifold I ∞ M] [T2Space M]
 
 theorem exists_uhlenbeck_hamiltonP_on_interval
     [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {J : Set Real} {s : Real} (hJ : J.OrdConnected) (hs : s ∈ J)
     (hJD : J ⊆ D.regular)

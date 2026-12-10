@@ -38,7 +38,7 @@ public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff
-open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 namespace DifferentialGeometry.Topology.Morse
 

@@ -11,7 +11,7 @@ noncomputable section
 
 open Bundle Manifold Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
 universe u
 
@@ -29,11 +29,11 @@ theorem metricBall_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metr
 theorem ballVolume_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
     (hPQ : P = Q) (hgh : HEq g h) {p : P.Carrier} {q : Q.Carrier}
     (hpq : HEq p q) (r : ℝ) :
-    DifferentialGeometry.Geometry.Collapse.ballVolume g p r =
-      DifferentialGeometry.Geometry.Collapse.ballVolume h q r := by
+    DifferentialGeometry.Geometry.Measure.ballVolume g p r =
+      DifferentialGeometry.Geometry.Measure.ballVolume h q r := by
   subst Q
   cases hgh
   cases hpq
   rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

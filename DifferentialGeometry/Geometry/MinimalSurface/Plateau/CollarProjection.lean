@@ -124,7 +124,7 @@ theorem tsupport_collarField_subset :
 
 theorem lieDerivMetric_collarField [T2Space N] (x : N) (w : TangentSpace 𝓘(ℝ, E) x)
     (hw : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0) :
-    RicciFlow.DeTurck.lieDerivMetric G (collarField G hρ hβ hsupp) x w w =
+    DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric G (collarField G hρ hβ hsupp) x w w =
       2 * ((-β (ρ x) / normGradSqFun G ρ x) * hessFun G ρ x w w) := by
   rw [show collarField G hρ hβ hsupp =
       smulGradSection G ρ (fun y => -β (ρ y) / normGradSqFun G ρ y)
@@ -201,7 +201,7 @@ theorem collarProjection_mfderiv_le
       G.inner y (X y) w = 0)
     {c : ℝ} (hac : a < c) {y : N} (hcy : c ≤ ρ y) (hyb : ρ y < b)
     (hlie : ∀ x, c ≤ ρ x → ρ x ≤ ρ y → ∀ w : TangentSpace 𝓘(ℝ, E) x,
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → RicciFlow.DeTurck.lieDerivMetric G X x w w ≤ 0)
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric G X x w w ≤ 0)
     (ξ : TangentSpace 𝓘(ℝ, E) y) :
     G.inner (collarFlow X hXc (ρ y - c) y)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (fun z => collarFlow X hXc (ρ z - c) z) y ξ)
@@ -270,7 +270,7 @@ theorem exists_collar_levelField (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
       (∀ y (w : TangentSpace 𝓘(ℝ, E) y), mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y w = 0 →
         G.inner y (X y) w = 0) ∧
       ∀ x, lo ≤ ρ x → ρ x ≤ hi → ∀ w : TangentSpace 𝓘(ℝ, E) x,
-        mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → RicciFlow.DeTurck.lieDerivMetric G X x w w ≤ 0 := by
+        mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric G X x w w ≤ 0 := by
   obtain ⟨ε, hε, hεη, hband⟩ := exists_regular_band G hρ hlohi hη hcpt
     (fun x h1 h2 => (hcoll x h1 h2).1)
   let β := collarProfile lo hi ε hlohi hε
@@ -364,7 +364,7 @@ theorem riemannianDiskArea_collarProj_le [T3Space N]
       G.inner y (X y) w = 0)
     {lo hi c : ℝ} (hac : a < c) (hlo : lo ≤ c) (hhi : hi < b)
     (hlie : ∀ x, lo ≤ ρ x → ρ x ≤ hi → ∀ w : TangentSpace 𝓘(ℝ, E) x,
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → RicciFlow.DeTurck.lieDerivMetric G X x w w ≤ 0)
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric G X x w w ≤ 0)
     {V : closedDisk → N} {L : ℝ≥0}
     (hV : ∀ z w, riemannianEDistOf G (V z) (V w) ≤ (L : ℝ≥0∞) * edist z w)
     (hVhi : ∀ z, ρ (V z) ≤ hi)

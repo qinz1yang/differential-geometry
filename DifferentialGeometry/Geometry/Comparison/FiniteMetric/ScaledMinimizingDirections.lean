@@ -17,7 +17,7 @@ open Bundle Set
 open scoped Manifold ContDiff Topology
 
 
-namespace DifferentialGeometry.MetricKoszul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ContinuousDualEquiv E]
   [CompleteSpace E] [CoerciveBilinInverse E]
@@ -45,7 +45,7 @@ private local instance scaledSprayTriNormedSpace :
 
 theorem metricSpray_const_smul_of_isCoercive {c : ℝ} (hc : 0 < c)
     (φ : E → E →L[ℝ] E →L[ℝ] ℝ) (z : E × E) (hφ : IsCoercive (φ z.1)) :
-    metricSpray (fun x => c • φ x) z = metricSpray φ z := by
+    Geodesic.Equation.MetricSpray.metricSpray (fun x => c • φ x) z = Geodesic.Equation.MetricSpray.metricSpray φ z := by
   have hcφ : IsCoercive (c • φ z.1) := by
     obtain ⟨κ, hκ, hκu⟩ := hφ
     refine ⟨c * κ, mul_pos hc hκ, fun u => ?_⟩
@@ -54,22 +54,23 @@ theorem metricSpray_const_smul_of_isCoercive {c : ℝ} (hc : 0 < c)
     nlinarith [mul_le_mul_of_nonneg_left h hc.le]
   have hD : fderiv ℝ (fun x => c • φ x) z.1 = c • fderiv ℝ φ z.1 :=
     congrFun (fderiv_const_smul_field (𝕜 := ℝ) (f := φ) c) z.1
-  rw [metricSpray_eq φ z hφ, metricSpray_eq (fun x => c • φ x) z hcφ]
+  rw [Geodesic.Equation.metricSpray_eq φ z hφ, Geodesic.Equation.metricSpray_eq (fun x => c • φ x) z hcφ]
   congr 2
   rw [hD]
   apply hcφ.bilin_injective
-  rw [apply_koszul_vec]
+  rw [Geodesic.Equation.apply_koszul_vec]
   ext w
-  simp only [smul_apply, apply_koszul_vec, koszul_cov_apply, smul_eq_mul]
+  simp only [smul_apply, Geodesic.Equation.apply_koszul_vec, Geodesic.Equation.koszul_cov_apply, smul_eq_mul]
   ring
 
-end DifferentialGeometry.MetricKoszul
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 section Spray
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-open DifferentialGeometry.MetricKoszul (metricSpray metricSpray_const_smul_of_isCoercive)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (metricSpray)
+open DifferentialGeometry.Geometry.Comparison.FiniteMetric (metricSpray_const_smul_of_isCoercive)
 open Bundle.ContMDiffRiemannianMetric (pullbackCoefficients)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -85,7 +86,7 @@ theorem geodesicSpray_finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
   funext p
   have hco : IsCoercive
       (pullbackCoefficients G (extChartAt I p.proj).symm (extChartAt I p.proj p.proj)) :=
-    DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff G p.proj
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff G p.proj
       (mem_extChartAt_target p.proj)
   have hcoef : pullbackCoefficients (DifferentialGeometry.finiteScaleMetric c hc G)
       (extChartAt I p.proj).symm =

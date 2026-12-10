@@ -92,14 +92,14 @@ private theorem scalar_seed_bound_of_compact_bound
   simpa only [div_eq_mul_inv] using (le_div_iff₀ hr2).mpr hprod
 
 private theorem incoming_early_scalar_bound
-    {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ Icc a ((a + s) / 2),
       ∀ x : P.Carrier, G.flow.scalar t x ≤ M := by
   have hb : (a + s) / 2 < s := by linarith [G.lt]
   have hK : IsCompact (Icc a ((a + s) / 2) ×ˢ (univ : Set P.Carrier)) :=
     isCompact_Icc.prod isCompact_univ
   have hsub : Icc a ((a + s) / 2) ×ˢ (univ : Set P.Carrier) ⊆
-      (RealTimeInterval.closedOpen a s G.lt).carrier ×ˢ univ :=
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier ×ˢ univ :=
     prod_mono (fun _ hz => ⟨hz.1, hz.2.trans_lt hb⟩) subset_rfl
   obtain ⟨B, hB⟩ := hK.bddAbove_image (G.equation.scalarCont.mono hsub)
   refine ⟨max 0 B, le_max_left _ _, ?_⟩
@@ -120,18 +120,18 @@ private theorem terminal_stage_scalar_bound (V : RetainedCoreHistory.{u}) :
     obtain ⟨B, hB⟩ := hK.bddAbove_image G.equation.scalarCont
     refine ⟨max 0 B, le_max_left _ _, ?_⟩
     intro t ht x
-    rw [ObservedHistory.stageMetric_last_of_lt (H := V.toHistory) (h := hfinal)]
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (H := V.toHistory) (h := hfinal)]
     exact (hB ⟨(t, x), ⟨ht, mem_univ x⟩, rfl⟩).trans (le_max_right _ _)
   · have hcont : Continuous (metricScalarAt (V.initialMetric (Fin.last V.eventCount))) :=
       (metricScalar_smooth _).continuous
     obtain ⟨B, hB⟩ := isCompact_univ.bddAbove_image hcont.continuousOn
     refine ⟨max 0 B, le_max_left _ _, ?_⟩
     intro t _ht x
-    rw [ObservedHistory.stageMetric_last_of_le (H := V.toHistory) (le_of_not_gt hfinal)]
+    rw [EventData.ObservedHistory.stageMetric_last_of_le (H := V.toHistory) (le_of_not_gt hfinal)]
     exact (hB ⟨x, mem_univ x, rfl⟩).trans (le_max_right _ _)
 
 theorem exists_finite_history_low_base_scalar_bound
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (V : RetainedCoreHistory.{u}) (IV : InitialIdentification P g V.toHistory)
     (pCut : CutoffParameters)
     (records : ∀ j : Fin V.eventCount, GeometricCutoffRecord V.toHistory j pCut)
@@ -154,7 +154,7 @@ theorem exists_finite_history_low_base_scalar_bound
     (min_le_right _ _).trans_lt (by norm_num)
   have hepsCone : eps ≤ coneAccuracy := min_le_left _ _
   obtain ⟨C, hC, hmodels⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_uniform_canonical_constants_with_cap_neck_charts.{u}
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_uniform_canonical_constants_with_cap_neck_charts.{u}
       heps hepsSmall
   have hCp : 0 < C := zero_lt_one.trans_le hC
   let Cn : ℝ≥0 := ⟨C, hCp.le⟩
@@ -236,14 +236,14 @@ theorem exists_finite_history_low_base_scalar_bound
     | last =>
       intro t ht _p x r hr hrr _hseed _hx
       have ht' : t ∈ Icc (V.time (Fin.last V.eventCount)) V.horizon := by
-        simpa only [ObservedHistory.stageDomain, Fin.lastCases_last] using ht
+        simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last] using ht
       exact scalar_seed_bound_of_compact_bound hMf (hFinal t ht' x) hMfK
         hr (hrr.trans hr01)
     | cast j =>
       intro t ht p x r hr hrr hseed hx
       have ht' : t ∈ Ico (V.time j.castSucc) (V.time j.succ) := by
-        simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using ht
-      rw [ObservedHistory.stageMetric_castSucc_apply] at hseed hx ⊢
+        simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using ht
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hseed hx ⊢
       let G := (V.toHistory.event j).incoming
       change G.flow.scalar t p ≤ 3 * (r ^ 2)⁻¹ at hseed
       change x ∈ riemannianBallOf (G.flow.metric t) p (A * r) at hx
@@ -290,7 +290,7 @@ theorem exists_finite_history_low_base_scalar_bound
         intro v hv y
         exact hpin j v ⟨hv.1, hv.2.trans ht'.2⟩ y
       have hSlW : ∀ y, q < Sl.flow.scalar t y →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (Sl.flow.metric t) eps C C y,
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (Sl.flow.metric t) eps C C y,
             W.capTubeHasNeckChart eps := by
         intro y hRy
         obtain ⟨W, hchart⟩ := hcan j y t ht' hRy
@@ -335,7 +335,7 @@ theorem exists_finite_history_low_base_scalar_bound
     p x r hr hrr hseed hx
 
 theorem exists_finite_history_seed_scalar_bound
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (V : RetainedCoreHistory.{u}) (IV : InitialIdentification P g V.toHistory)
     (pCut : CutoffParameters)
     (records : ∀ j : Fin V.eventCount, GeometricCutoffRecord V.toHistory j pCut)

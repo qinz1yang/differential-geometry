@@ -11,10 +11,10 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -54,7 +54,7 @@ structure SmoothLinearDifferentialOperator (I : ModelWithCorners ℝ E H) (M : T
       ∀ (T : SmoothCcTensor g r s)
         (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))),
         y ∈ chartTargetEuclid (I := I) (M := M) α →
-        chartPushedRaw I α
+        Integration.Measure.Chart.chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r' s' (toFun T) α Idx Jdx) y =
           (∑ I' : Fin r → Fin (Module.finrank ℝ E),
             ∑ J' : Fin s → Fin (Module.finrank ℝ E),
@@ -63,19 +63,19 @@ structure SmoothLinearDifferentialOperator (I : ModelWithCorners ℝ E H) (M : T
               C2 I' J' k l y *
                 euclidPartial (E := E) l
                   (euclidPartial (E := E) k
-                    (chartPushedRaw I α
+                    (Integration.Measure.Chart.chartPushedRaw I α
                       (tensorChartComponentRaw (I := I) (M := M) g r s T α I' J'))) y) +
           (∑ I' : Fin r → Fin (Module.finrank ℝ E),
             ∑ J' : Fin s → Fin (Module.finrank ℝ E),
             ∑ k : Fin (Module.finrank ℝ E),
               C1 I' J' k y *
                 euclidPartial (E := E) k
-                  (chartPushedRaw I α
+                  (Integration.Measure.Chart.chartPushedRaw I α
                     (tensorChartComponentRaw (I := I) (M := M) g r s T α I' J')) y) +
           (∑ I' : Fin r → Fin (Module.finrank ℝ E),
             ∑ J' : Fin s → Fin (Module.finrank ℝ E),
               C0 I' J' y *
-                chartPushedRaw I α
+                Integration.Measure.Chart.chartPushedRaw I α
                   (tensorChartComponentRaw (I := I) (M := M) g r s T α I' J') y)
 
 end DifferentialGeometry.Analysis.Sobolev

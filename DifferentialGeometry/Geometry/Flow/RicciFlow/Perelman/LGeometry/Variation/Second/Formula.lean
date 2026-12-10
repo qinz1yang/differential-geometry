@@ -20,12 +20,8 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 open MeasureTheory
 
 universe u uE uH
@@ -37,12 +33,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lLength_second_variation
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real)
@@ -55,13 +51,13 @@ theorem lLength_second_variation
           lLength S T (fun tau : Real => f v tau) a b) u)
       (2 * lIndex S T (f 0)
         (fun tau : Real =>
-          lVelocity (I := I) (fun u : Real => f u tau) 0)
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u tau) 0)
         (fun tau : Real =>
-          lVelocity (I := I) (fun u : Real => f u tau) 0) a b)
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u tau) 0) a b)
       0 := by
   let gamma : Real → M := f 0
   let Y : (tau : Real) → TangentSpace I (gamma tau) := fun tau =>
-    lVelocity (I := I) (fun u : Real => f u tau) 0
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u tau) 0
   let DY : (tau : Real) → TangentSpace I (gamma tau) :=
     lJacobiVelocity S T gamma Y
   let U : Real → Real := fun tau =>
@@ -82,7 +78,7 @@ theorem lLength_second_variation
   let Eul : Real × Real → Real := fun p =>
     (-2 * Real.sqrt p.2) *
       lEulerPair S T (f p.1) p.2
-        (lVelocity (I := I) (fun u : Real => f u p.2) p.1)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u p.2) p.1)
   let dEul : Real → Real := fun tau =>
     fderiv Real Eul (0, tau) (1, 0)
   have hpos : 0 < min a b :=
@@ -96,8 +92,8 @@ theorem lLength_second_variation
   have hY : ∀ tau ∈ Set.uIcc a b,
       DifferentiableAt Real (chartRepAt (I := I) gamma Y tau) tau := by
     intro tau _
-    simpa only [gamma, Y, lVelocity, varFst] using
-      variationField_chartRep_differentiableAt
+    simpa only [gamma, Y, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields.varFst] using
+      DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.variationField_chartRep_differentiableAt
         (I := I) f hf tau
   have hDY : ∀ tau ∈ Set.uIcc a b,
       DifferentiableAt Real
@@ -152,12 +148,12 @@ theorem lLength_second_variation
       ⟨lt_of_lt_of_le hpos htau.1, ht tau htau⟩
     have hEulAt : DifferentiableAt Real Eul (0, tau) :=
       (hEulDiff (0, tau) hpA).differentiableAt (hAopen.mem_nhds hpA)
-    simpa only [dEul] using TwoParameterDerivative.hasDerivAt_slice_fst
+    simpa only [dEul] using DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.hasDerivAt_slice_fst
       (fun u s : Real => Eul (u, s)) 0 tau hEulAt
   have hdEulEq : ∀ tau ∈ Set.uIcc a b, dEul tau = -2 * J tau := by
     intro tau htau
     let W : (u : Real) → TangentSpace I (f u tau) := fun u =>
-      lVelocity (I := I) (fun v : Real => f v tau) u
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real => f v tau) u
     have hslice : ContMDiffAt 𝓘(Real, Real) I 2
         (fun u : Real => f u tau) 0 := by
       have hincl : ContMDiff 𝓘(Real, Real)
@@ -170,8 +166,8 @@ theorem lLength_second_variation
         (chartRepAt (I := I) (fun u : Real => f u tau) W 0) 0 := by
       change DifferentiableAt Real
         (chartRepAt (I := I) (fun u : Real ↦ f u tau)
-          (fun u : Real ↦ lVelocity (I := I) (fun v : Real ↦ f v tau) u) 0) 0
-      exact differentiableAt_chartRepAt_curveVelocity (I := I) (γ := fun u : Real ↦ f u tau) (t := 0) hslice
+          (fun u : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real ↦ f v tau) u) 0) 0
+      exact ParallelTransport.Derivative.differentiableAt_chartRepAt_curveVelocity (I := I) (γ := fun u : Real ↦ f u tau) (t := 0) hslice
     have hpoint := hasDerivAt_lEulerPair_variation_of_hasLEquationAt (I := I) S hS T f hf tau
       (hgeo.pos htau) (ht tau htau) W hW (hgeo.at htau)
     have hweighted : HasDerivAt (fun u : Real => Eul (u, tau))
@@ -224,7 +220,7 @@ theorem lLength_second_variation
       exact hfixa u
     simp only [Y]
     rw [hconst]
-    simp only [lVelocity, mfderiv_const]
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   have hYb : Y b = 0 := by
     have hconst : (fun u : Real => f u b) = fun _ : Real => f 0 b := by
@@ -232,7 +228,7 @@ theorem lLength_second_variation
       exact hfixb u
     simp only [Y]
     rw [hconst]
-    simp only [lVelocity, mfderiv_const]
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   have hzero := lIndex_eq_neg_integral_lJacobiPair_of_boundary_eq_zero (I := I) S hS T gamma Y Y a b hpos ht
     hgamma hDY hY (by simpa only [P, DY] using hPint)
@@ -259,8 +255,8 @@ theorem lLength_second_variation
       (-2 * Real.sqrt tau) *
         lJacobiPair S T (f 0)
           (fun r : Real =>
-            lVelocity (I := I) (fun u : Real => f u r) 0)
-          tau (lVelocity (I := I) (fun u : Real => f u tau) 0)) =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u r) 0)
+          tau (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real => f u tau) 0)) =
       2 * lIndex S T gamma Y Y a b by
         simpa only [gamma, Y] using hcoef] at hsecond
   simpa only [gamma, Y] using hsecond

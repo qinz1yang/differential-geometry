@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Fini
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.LocallyPathConnected
 
+open DifferentialGeometry.Topology.Manifold.Background
+
 @[expose] public section
 
 section BufferedFiniteCapping
@@ -19,7 +21,9 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (TubeSystem ThreeSpace ThreeModel Sphere)
+open DifferentialGeometry.Topology.ThreeManifold (TubeSystem)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace Sphere)
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel)
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
@@ -82,9 +86,9 @@ private theorem range_bufferedFiniteCapMap (b : ι × Bool) :
 
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-def Capping.ofBufferedFiniteCaps : Capping T Q where
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Capping.ofBufferedFiniteCaps : Capping T Q where
   coreInclusion := bufferedFiniteCoreMap hL hδ hδ1 f hf hdisj
   coreEmbedding := (isClosedEmbedding_finiteCoreInclusion hL hδ f hf hdisj).isEmbedding.comp
     (bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj).isEmbedding
@@ -129,12 +133,12 @@ def Capping.ofBufferedFiniteCaps : Capping T Q where
     rw [range_bufferedFiniteCapMap hL hδ f hf hdisj b, range_bufferedFiniteCapMap hL hδ f hf hdisj c]
     exact finiteCap_ball_images_disjoint hL hδ f hf hdisj hbc
 
-theorem Capping.ofBufferedFiniteCaps_coreInclusion (x : (T).core) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Capping.ofBufferedFiniteCaps_coreInclusion (x : (T).core) :
     (Capping.ofBufferedFiniteCaps hL hδ hδ1 f hf hdisj).coreInclusion x =
       finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
         (bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj x) := rfl
 
-theorem Capping.ofBufferedFiniteCaps_cap (b : ι × Bool) (x : ThreeBall) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Capping.ofBufferedFiniteCaps_cap (b : ι × Bool) (x : ThreeBall) :
     (Capping.ofBufferedFiniteCaps hL hδ hδ1 f hf hdisj).cap b x =
       finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj
         ⟨b, ⟨L • (x : ThreeSpace), by
@@ -142,7 +146,7 @@ theorem Capping.ofBufferedFiniteCaps_cap (b : ι × Bool) (x : ThreeBall) :
           have hx : ‖(x : ThreeSpace)‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
           nlinarith⟩⟩ := rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 end
 end BufferedFiniteCapping
 
@@ -155,9 +159,9 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
+variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
   (hL : 0 < L) (hδ : ∀ i, 0 < δ i) (hδ1 : ∀ i, δ i < 1)
   (f : ∀ i : ι, bufferedCylinder (δ i) → M)
@@ -172,7 +176,7 @@ local notation "Ret" => finiteCapRetained hL hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded hL hδ f hf hdisj R
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 
-noncomputable def CutCapTopology.ofBufferedFiniteCaps
+noncomputable def _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps
     (hnontrivial : Nonempty ι ∨ Nonempty (DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f Rᶜ)) :
     CutCapTopology M Ret Disc Q where
   tubes := T
@@ -182,17 +186,17 @@ noncomputable def CutCapTopology.ofBufferedFiniteCaps
     exact (finiteCapSelectedDiffeomorph ThreeModel (by simp) hL hδ f hf hdisj R).symm.toHomeomorph
   nontrivial := hnontrivial.imp id ((finiteCapRetained_nonempty_iff_core hL hδ f hf hdisj Rᶜ).mpr)
 
-theorem CutCapTopology.ofBufferedFiniteCaps_tubes
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps_tubes
     (hnontrivial : Nonempty ι ∨ Nonempty (DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f Rᶜ)) :
     (CutCapTopology.ofBufferedFiniteCaps hL hδ hδ1 f hf hdisj R hnontrivial).tubes = T := rfl
 
-theorem CutCapTopology.ofBufferedFiniteCaps_presentation
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps_presentation
     (hnontrivial : Nonempty ι ∨ Nonempty (DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f Rᶜ)) :
     letI : ChartedSpace (EuclideanSpace ℝ (Fin 3)) Q := finiteCapChartedSpace ThreeModel (by simp) hL hδ f hf hdisj
     (CutCapTopology.ofBufferedFiniteCaps hL hδ hδ1 f hf hdisj R hnontrivial).presentation =
       (finiteCapSelectedDiffeomorph ThreeModel (by simp) hL hδ f hf hdisj R).symm.toHomeomorph := rfl
 
-theorem CutCapTopology.ofBufferedFiniteCaps_retainedCore
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps_retainedCore
     (hnontrivial : Nonempty ι ∨ Nonempty (DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f Rᶜ)) :
     (CutCapTopology.ofBufferedFiniteCaps hL hδ hδ1 f hf hdisj R hnontrivial).retainedCore =
       (bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj) ⁻¹' DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f R := by
@@ -216,10 +220,10 @@ theorem CutCapTopology.ofBufferedFiniteCaps_retainedCore
       (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
         (bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj x)) hx⟩
 
-theorem CutCapTopology.ofBufferedFiniteCaps_retainedBoundary_iff
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps_retainedBoundary_iff
     (hnontrivial : Nonempty ι ∨ Nonempty (DifferentialGeometry.Topology.ThreeManifold.Surgery.retainedCore f Rᶜ))
     (b : ι × Bool) :
-    (∀ y : Sphere 2, (TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj).coreBoundarySphere b y ∈
+    (∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, (TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj).coreBoundarySphere b y ∈
       (CutCapTopology.ofBufferedFiniteCaps hL hδ hδ1 f hf hdisj R hnontrivial).retainedCore) ↔
       cuttingSphereComponent hδ f hf hdisj b ∈ R := by
   constructor
@@ -239,4 +243,4 @@ theorem CutCapTopology.ofBufferedFiniteCaps_retainedBoundary_iff
     erw [bufferedCutCoreHomeomorph_boundary hδ hδ1 f hf hdisj b y]
     exact (cuttingSphere_mem_retainedCore_iff hδ f hf hdisj R b y).mpr hb
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

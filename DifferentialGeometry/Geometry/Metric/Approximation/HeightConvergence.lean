@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem sq_sub_le_of_norm_sq_bounds {q D u t b r τ Δ η : ℝ} (hΔ : 0 < Δ) (hτ : 0 ≤ τ)
     (hτ1 : τ ≤ 1) (hη : 0 ≤ η) (hηΔ : η ≤ Δ) (hq0 : 0 ≤ q) (hD : D ≤ 100 * Δ)
@@ -128,4 +128,4 @@ theorem eventually_abs_height_sub_axisDist_le {N : Type*} [MetricSpace N] {M : �
     _ ≤ Real.sqrt ((h' * Δ) ^ 2) := Real.sqrt_le_sqrt h7
     _ = h' * Δ := Real.sqrt_sq h8
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Metric.Approximation

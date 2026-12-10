@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Hs.Inclusion
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -27,10 +26,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Laplacian.Spectral
-open DifferentialGeometry.Analysis.SpectralBounds
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Scalar
+open DifferentialGeometry.Analysis.Spectral.Scalar
+open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -51,7 +50,7 @@ private lemma heatHk_weight_term_le {g : SmoothRiemannianMetric I M}
       max 1 (spectralSmoothingConst (b - a) * (min t 1) ^ (-(b - a))) *
         (scalarSobolevWeight (I := I) (M := M) i a * c ^ 2) := by
   set lam := EigenIdx.lambda (I := I) (M := M) i with hlam_def
-  have hlam_nn : 0 ≤ lam := HeatEquation.lambda_nonneg (I := I) (M := M) i
+  have hlam_nn : 0 ≤ lam := Heat.Semigroup.lambda_nonneg (I := I) (M := M) i
   have hbase_pos : (0 : ℝ) < 1 + lam := by linarith
   set K : ℝ :=
     max 1 (spectralSmoothingConst (b - a) * (min t 1) ^ (-(b - a))) with hK_def
@@ -215,7 +214,7 @@ lemma norm_heatHkFun_le_smoothing {a b : ℝ} (hab : a ≤ b) {t : ℝ}
           (scalarSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2) := by
     intro i
     set lam := EigenIdx.lambda (I := I) (M := M) i with hlam_def
-    have hlam_nn : 0 ≤ lam := HeatEquation.lambda_nonneg (I := I) (M := M) i
+    have hlam_nn : 0 ≤ lam := Heat.Semigroup.lambda_nonneg (I := I) (M := M) i
     have hbase_pos : (0 : ℝ) < 1 + lam := by linarith
     have h_weight_split :
         scalarSobolevWeight (I := I) (M := M) i b =
@@ -360,7 +359,7 @@ lemma norm_heatHkFun_le_self {a : ℝ} {t : ℝ} (ht : 0 < t)
       (-(EigenIdx.lambda (I := I) (M := M) i) * t) (T.coeff i)
       (scalarSobolevWeight_nonneg (I := I) (M := M) i a)
       (mul_nonpos_of_nonpos_of_nonneg
-        (neg_nonpos.mpr (HeatEquation.lambda_nonneg (I := I) (M := M) i)) ht.le)
+        (neg_nonpos.mpr (Heat.Semigroup.lambda_nonneg (I := I) (M := M) i)) ht.le)
   exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg T)).mp h_sq
 
 end ScalarHs
@@ -534,7 +533,7 @@ private theorem scalarL2Coeff_heatSemigroup
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (i : EigenIdx (I := I) (M := M) g) :
     scalarL2Coeff (I := I) (M := M)
-        (DifferentialGeometry.Analysis.HeatEquation.heatSemigroup
+        (DifferentialGeometry.Analysis.Heat.Semigroup.heatSemigroup
           (I := I) (M := M) g t u) i =
       Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
         scalarL2Coeff (I := I) (M := M) u i := by
@@ -547,10 +546,10 @@ private theorem scalarL2Coeff_heatSemigroup
     unfold scalarL2Coeff
     exact HilbertBasis.repr_apply_apply _ _ _
   rw [h_coeff_as_inner, h_coeff_as_inner]
-  rw [DifferentialGeometry.Analysis.HeatEquation.heatSemigroup_apply_of_nonneg
+  rw [DifferentialGeometry.Analysis.Heat.Semigroup.heatSemigroup_apply_of_nonneg
         (I := I) (M := M) g ht u]
   have h_summable :=
-    DifferentialGeometry.Analysis.HeatEquation.summable_heatTerm
+    DifferentialGeometry.Analysis.Heat.Semigroup.summable_heatTerm
       (I := I) (M := M) g ht u
   have h_hsum := h_summable.hasSum
   have h_inner_hsum := h_hsum.mapL (innerSL ℝ (b i))
@@ -608,7 +607,7 @@ theorem heatSemigroupHs_zeroEquivL2_apply
     {t : ℝ} (ht : 0 < t) (T : ScalarHs (I := I) (M := M) g 0) :
     scalarHsZeroEquivL2 (I := I) (M := M) g
         (heatSemigroupHs (I := I) (M := M) (g := g) ht (a := 0) (b := 0) T) =
-      DifferentialGeometry.Analysis.HeatEquation.heatSemigroup
+      DifferentialGeometry.Analysis.Heat.Semigroup.heatSemigroup
         (I := I) (M := M) g t
         (scalarHsZeroEquivL2 (I := I) (M := M) g T) := by
   classical
@@ -629,7 +628,7 @@ theorem heatSemigroupHs_zeroEquivL2_apply
     simpa only [scalarL2Coeff] using h
   have hrhs : ((resolventHilbertEigenbasisSigma
         (I := I) (M := M) g).repr
-      (DifferentialGeometry.Analysis.HeatEquation.heatSemigroup
+      (DifferentialGeometry.Analysis.Heat.Semigroup.heatSemigroup
         (I := I) (M := M) g t
         (scalarHsZeroEquivL2 (I := I) (M := M) g T))) i =
       Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
@@ -643,13 +642,13 @@ theorem heatSemigroupHs_zeroEquivL2_apply
 theorem heatSemigroupHs_zeroEquivL2 {g : SmoothRiemannianMetric I M}
     {t : ℝ} (ht : 0 < t) :
     (scalarHsZeroEquivL2 (I := I) (M := M) g).symm.toLinearIsometry.toContinuousLinearMap.comp
-        ((DifferentialGeometry.Analysis.HeatEquation.heatSemigroup
+        ((DifferentialGeometry.Analysis.Heat.Semigroup.heatSemigroup
             (I := I) (M := M) g t).comp
           (scalarHsZeroEquivL2 (I := I) (M := M) g).toLinearIsometry.toContinuousLinearMap) =
       heatSemigroupHs (I := I) (M := M) (g := g) ht (a := 0) (b := 0) := by
   refine ContinuousLinearMap.ext (fun T => ?_)
   change (scalarHsZeroEquivL2 (I := I) (M := M) g).symm
-      (DifferentialGeometry.Analysis.HeatEquation.heatSemigroup
+      (DifferentialGeometry.Analysis.Heat.Semigroup.heatSemigroup
         (I := I) (M := M) g t
         (scalarHsZeroEquivL2 (I := I) (M := M) g T)) =
     heatSemigroupHs (I := I) (M := M) (g := g) ht (a := 0) (b := 0) T

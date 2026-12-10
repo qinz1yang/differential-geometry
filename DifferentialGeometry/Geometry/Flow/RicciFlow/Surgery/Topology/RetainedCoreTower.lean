@@ -29,7 +29,7 @@ universe u
 
 namespace RetainedCoreEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem coreCompatibility (E : RetainedCoreEvent P Q a s) :
     E.toMetricCutCapEvent.coreCompatibility :=
@@ -38,7 +38,7 @@ theorem coreCompatibility (E : RetainedCoreEvent P Q a s) :
 theorem coreInclusion_isSmoothEmbedding (E : RetainedCoreEvent P Q a s) :
     letI : ChartedSpace (EuclideanHalfSpace 3) E.toMetricCutCapEvent.old :=
       E.toMetricCutCapEvent.oldCharts
-    IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+    IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (fun x : E.toMetricCutCapEvent.old =>
         E.transition.trace.capping.coreInclusion x.1) :=
   E.toMetricCutCapEvent.coreInclusion_isSmoothEmbedding_of_coreCompatibility
@@ -58,13 +58,13 @@ end RetainedCoreHistory
 
 namespace RetainedCoreObservationTower
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
 
 theorem hasCoreCompatibleEvents_toObservationTower :
     hasCoreCompatibleEvents T.toObservationTower := by
   intro b hb i
   simp only [ObservationTower.observe, ObservationTower.atIndex]
-  rw [eq_of_heq (ObservedHistory.restrict_event _ _ i)]
+  rw [eq_of_heq (EventData.ObservedHistory.restrict_event _ _ i)]
   exact RetainedCoreEvent.coreCompatibility ((T.history (Nat.ceil b)).coreEvent _)
 
 end RetainedCoreObservationTower
@@ -79,16 +79,16 @@ end RetainedCoreHistory
 
 namespace RetainedCoreObservationTower
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-@[simp] theorem empty_eventCount (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
+@[simp] theorem empty_eventCount (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g : P.Metric) (n : ℕ) : ((empty P g).history n).eventCount = 0 := rfl
 
-private theorem empty_observe_eventCount (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
+private theorem empty_observe_eventCount (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g : P.Metric) (b : ℝ) (hb : 0 ≤ b) :
     ((empty P g).toObservationTower.observe b hb).eventCount = 0 := by
   simp only [ObservationTower.observe, ObservationTower.atIndex]
-  rw [ObservedHistory.restrict_eventCount]
+  rw [EventData.ObservedHistory.restrict_eventCount]
   let t : Icc (0 : ℝ) ((empty P g).toObservationTower.history (Nat.ceil b)).horizon :=
     ⟨b, hb, by rw [ObservationTower.horizon_eq]; exact Nat.le_ceil b⟩
   have hlt := ((empty P g).toObservationTower.history (Nat.ceil b)).activeStage t |>.isLt
@@ -97,18 +97,18 @@ private theorem empty_observe_eventCount (P : OrientedThreeStage.{u}) [IsEmpty P
   change (((empty P g).toObservationTower.history (Nat.ceil b)).activeStage t).val = 0
   omega
 
-theorem towerExtinct_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
+theorem towerExtinct_empty (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
     (g : P.Metric) :
-    towerExtinct (empty P g).toObservationTower :=
+    Extinction.Families.towerExtinct (empty P g).toObservationTower :=
   ⟨0, le_rfl, ⟨fun x => hP.false x⟩⟩
 
-theorem exists_coreCompatible_extinct_tower_of_isEmpty (P : OrientedThreeStage.{u})
+theorem exists_coreCompatible_extinct_tower_of_isEmpty (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     [IsEmpty P.Carrier] (g : P.Metric) :
     ∃ T : RetainedCoreObservationTower P g,
       (∀ (b : ℝ) (hb : 0 ≤ b)
         (i : Fin (T.toObservationTower.observe b hb).eventCount),
         Nonempty
-          (SmoothCutCapCompletion ((T.toObservationTower.observe b hb).event i).transition)) ∧
+          (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion ((T.toObservationTower.observe b hb).event i).transition)) ∧
       hasCoreCompatibleEvents T.toObservationTower ∧
       (∀ (b : ℝ) (hb : 0 ≤ b)
         (i : Fin (T.toObservationTower.observe b hb).eventCount),
@@ -116,7 +116,7 @@ theorem exists_coreCompatible_extinct_tower_of_isEmpty (P : OrientedThreeStage.{
           DifferentialGeometry.Topology.isPoincareStandard
             (((T.toObservationTower.observe b hb).event i).discarded.toClosedOrientedManifold
               |>.component q).Carrier) ∧
-      towerExtinct T.toObservationTower := by
+      Extinction.Families.towerExtinct T.toObservationTower := by
   refine ⟨empty P g, ?_, (empty P g).hasCoreCompatibleEvents_toObservationTower, ?_,
     towerExtinct_empty P g⟩
   · intro b hb i
@@ -138,17 +138,17 @@ theorem hasCoreCompatibleObservationTower_of_retainedCoreTower
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hc : ∀ (b : ℝ) (hb : 0 ≤ b)
       (i : Fin (T.toObservationTower.observe b hb).eventCount),
-      Nonempty (SmoothCutCapCompletion ((T.toObservationTower.observe b hb).event i).transition))
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion ((T.toObservationTower.observe b hb).event i).transition))
     (hctrl : ∀ (b : ℝ) (hb : 0 ≤ b)
       (i : Fin (T.toObservationTower.observe b hb).eventCount),
       ∀ q : ConnectedComponents ((T.toObservationTower.observe b hb).event i).discarded.Carrier,
         DifferentialGeometry.Topology.isPoincareStandard
           (((T.toObservationTower.observe b hb).event i).discarded.toClosedOrientedManifold
             |>.component q).Carrier)
-    (hextinct : towerExtinct T.toObservationTower) :
+    (hextinct : Extinction.Families.towerExtinct T.toObservationTower) :
     hasCoreCompatibleObservationTower M g :=
   ⟨T.toObservationTower, hc, T.hasCoreCompatibleEvents_toObservationTower, hctrl, hextinct⟩
 
@@ -156,17 +156,17 @@ theorem hasExtinctObservationTower_of_retainedCoreTower
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hc : ∀ (b : ℝ) (hb : 0 ≤ b)
       (i : Fin (T.toObservationTower.observe b hb).eventCount),
-      Nonempty (SmoothCutCapCompletion ((T.toObservationTower.observe b hb).event i).transition))
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion ((T.toObservationTower.observe b hb).event i).transition))
     (hctrl : ∀ (b : ℝ) (hb : 0 ≤ b)
       (i : Fin (T.toObservationTower.observe b hb).eventCount),
       ∀ q : ConnectedComponents ((T.toObservationTower.observe b hb).event i).discarded.Carrier,
         DifferentialGeometry.Topology.isPoincareStandard
           (((T.toObservationTower.observe b hb).event i).discarded.toClosedOrientedManifold
             |>.component q).Carrier)
-    (hextinct : towerExtinct T.toObservationTower) :
+    (hextinct : Extinction.Families.towerExtinct T.toObservationTower) :
     hasExtinctObservationTower M g :=
   hasExtinctObservationTower_of_coreCompatible M g
     (hasCoreCompatibleObservationTower_of_retainedCoreTower M g T hc hctrl hextinct)
@@ -175,17 +175,17 @@ theorem exists_poincare_controlled_extinction_of_retainedCoreTower
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hc : ∀ (b : ℝ) (hb : 0 ≤ b)
       (i : Fin (T.toObservationTower.observe b hb).eventCount),
-      Nonempty (SmoothCutCapCompletion ((T.toObservationTower.observe b hb).event i).transition))
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion ((T.toObservationTower.observe b hb).event i).transition))
     (hctrl : ∀ (b : ℝ) (hb : 0 ≤ b)
       (i : Fin (T.toObservationTower.observe b hb).eventCount),
       ∀ q : ConnectedComponents ((T.toObservationTower.observe b hb).event i).discarded.Carrier,
         DifferentialGeometry.Topology.isPoincareStandard
           (((T.toObservationTower.observe b hb).event i).discarded.toClosedOrientedManifold
             |>.component q).Carrier)
-    (hextinct : towerExtinct T.toObservationTower) :
+    (hextinct : Extinction.Families.towerExtinct T.toObservationTower) :
     Nonempty (PoincareControlledExtinction M.toClosedOrientedManifold g) :=
   exists_poincare_controlled_extinction_of_coreCompatible M g
     (hasCoreCompatibleObservationTower_of_retainedCoreTower M g T hc hctrl hextinct)

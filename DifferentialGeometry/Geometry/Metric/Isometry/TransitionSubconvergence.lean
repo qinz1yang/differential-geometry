@@ -9,7 +9,7 @@ set_option autoImplicit false
 open Filter Topology Set
 open scoped ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+namespace DifferentialGeometry.Geometry.Metric.Isometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -45,20 +45,20 @@ theorem exists_transition_cK_subseq (K : ℕ)
     {A : ℝ} (hHb : ∀ i q, 1 ≤ q → q ≤ K → ∀ x ∈ U, ‖iteratedFDeriv ℝ q (H i) x‖ ≤ A)
     (hGb : ∀ i q, 1 ≤ q → q ≤ K → ∀ y ∈ V, ‖iteratedFDeriv ℝ q (G i) y‖ ≤ A) :
     ∃ (φ : ℕ → ℕ) (τinf : E → E), StrictMono φ ∧ ContDiffOn ℝ K τinf U ∧
-      ∀ S : Set E, IsCompact S → S ⊆ U → MapCPConvergenceOn S K (fun k => τ (φ k)) τinf := by
+      ∀ S : Set E, IsCompact S → S ⊆ U → Analysis.Calculus.MapConvergence.MapCPConvergenceOn S K (fun k => τ (φ k)) τinf := by
   exact exists_transition_cK_subseq_of_ellipticity (E := E) K (1 / 2) 2
     (by norm_num) (by norm_num) H G τ hU hV hVb hH hG hτ hmap hiso hGsymm hHell hGell hHb hGb
 
 omit [FiniteDimensional ℝ E] in
 theorem tendsto_of_mapCPConvergenceOn {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {S : Set E} {p : ℕ} {Φ : ℕ → E → F} {Φinf : E → F} (h : MapCPConvergenceOn S p Φ Φinf)
+    {S : Set E} {p : ℕ} {Φ : ℕ → E → F} {Φinf : E → F} (h : Analysis.Calculus.MapConvergence.MapCPConvergenceOn S p Φ Φinf)
     {x : E} (hx : x ∈ S) : Tendsto (fun k => Φ k x) atTop (𝓝 (Φinf x)) := by
   rw [Metric.tendsto_atTop]
   intro ε hε
   obtain ⟨k0, hk0⟩ := h (ε / 2) (half_pos hε)
   refine ⟨k0, fun k hk => ?_⟩
   have h0 := hk0 k hk 0 (Nat.zero_le p) x hx
-  simp only [mapDerivNorm, norm_iteratedFDeriv_zero] at h0
+  simp only [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero] at h0
   rw [dist_eq_norm]
   linarith
 
@@ -66,11 +66,11 @@ omit [FiniteDimensional ℝ E] in
 theorem eqOn_of_mapCPConvergenceOn_of_tendsto {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {U : Set E} {p : ℕ} {τ : ℕ → E → F} {τ₀ τinf : E → F} {φ : ℕ → ℕ}
     (hφ : StrictMono φ)
-    (hconv : ∀ S : Set E, IsCompact S → S ⊆ U → MapCPConvergenceOn S p (fun k => τ (φ k)) τinf)
+    (hconv : ∀ S : Set E, IsCompact S → S ⊆ U → Analysis.Calculus.MapConvergence.MapCPConvergenceOn S p (fun k => τ (φ k)) τinf)
     (hpt : ∀ x ∈ U, Tendsto (fun k => τ k x) atTop (𝓝 (τ₀ x))) : EqOn τinf τ₀ U := by
   intro x hx
   have h1 := tendsto_of_mapCPConvergenceOn
     (hconv {x} isCompact_singleton (singleton_subset_iff.2 hx)) (mem_singleton x)
   exact tendsto_nhds_unique h1 ((hpt x hx).comp hφ.tendsto_atTop)
 
-end DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+end DifferentialGeometry.Geometry.Metric.Isometry

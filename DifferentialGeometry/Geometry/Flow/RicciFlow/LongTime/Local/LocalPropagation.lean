@@ -9,17 +9,14 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
 
 noncomputable section
 
 universe u uE uH
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open Filter
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
@@ -31,27 +28,27 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem scalar_le_on_ball_of_gradient_bound_on_region
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {CStar Q s : ℝ} {z y : M} (hCStar : 0 ≤ CStar) (hQ : 0 < Q) (U : Set M)
     (hU : riemannianBallOf (I := I) (S.metric s) z
-      (2 * (localPropagationRadius CStar / Real.sqrt Q)) ⊆ U)
+      (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius CStar / Real.sqrt Q)) ⊆ U)
     (hgrad : ∀ w ∈ U, 2 * Q ≤ S.scalar s w → ∀ v : TangentSpace I w,
-      |scalarDifferential (I := I) S s w v| ≤
+      |Evolution.Curvature.scalarDifferential (I := I) S s w v| ≤
         2 * CStar * (S.scalar s w * Real.sqrt (S.scalar s w)) *
           Real.sqrt ((S.metric s).inner w v v))
     (hz : S.scalar s z ≤ Q)
     (hy : y ∈ riemannianClosedBallOf (S.metric s) z
-      (localPropagationRadius CStar / Real.sqrt Q)) :
+      (Perelman.CanonicalNeighborhood.localPropagationRadius CStar / Real.sqrt Q)) :
     S.scalar s y ≤ 3 * Q := by
   exact DifferentialGeometry.Geometry.Comparison.scalar_le_on_ball_of_gradient_bound
     (I := I) (S.metric s) (S.scalar s)
     ((scalarSmoothOfSolution (I := I) S s).of_le (by norm_num))
     hCStar hQ U hU
     (fun w hwU hw v => by
-      change |scalarDifferential (I := I) S s w v| ≤
+      change |Evolution.Curvature.scalarDifferential (I := I) S s w v| ≤
         2 * CStar * (S.scalar s w * Real.sqrt (S.scalar s w)) *
           Real.sqrt ((S.metric s).inner w v v)
       exact hgrad w hwU hw v)
@@ -61,4 +58,4 @@ end ScalarBoundP6L
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.LongTime.Local

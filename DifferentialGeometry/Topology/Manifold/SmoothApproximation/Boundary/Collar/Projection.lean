@@ -23,7 +23,7 @@ noncomputable section
 
 open Set Function TopologicalSpace
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
@@ -36,10 +36,10 @@ theorem exists_collar_projection [Nonempty (BoundaryManifold (𝓡∂ (n + 1)) M
     (U : Opens (BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) a))
     (hU : (U : Set (BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) a)) = {q | q.2.val < a})
     (Y : Opens M) (hY : (Y : Set M) = {x | r x < a})
-    (d : Diffeomorph ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+    (d : Diffeomorph ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) U Y ∞) (hd : ∀ q : U, (d q).val = c q.val) :
     ∃ π : M → BoundaryManifold (𝓡∂ (n + 1)) M,
-      ContMDiffOn (𝓡∂ (n + 1)) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ π
+      ContMDiffOn (𝓡∂ (n + 1)) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ π
         {x | r x < a} ∧
       (∀ q : BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) a, q.2.val < a → π (c q) = q.1) ∧
       ∀ x (hx : r x < a), c (π x, ⟨r x, hr0 x, hx.le⟩) = x := by
@@ -55,7 +55,7 @@ theorem exists_collar_projection [Nonempty (BoundaryManifold (𝓡∂ (n + 1)) M
   refine ⟨π, ?_, ?_, ?_⟩
   · intro x hx
     have hxY : x ∈ Y := by rw [← SetLike.mem_coe, hY]; exact hx
-    have hloc : ContMDiffAt (𝓡∂ (n + 1)) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞
+    have hloc : ContMDiffAt (𝓡∂ (n + 1)) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞
         (fun y : Y => π y) ⟨x, hxY⟩ := by
       have hfun : (fun y : Y => π y) = fun y : Y => (d.symm y).val.1 := by
         funext y

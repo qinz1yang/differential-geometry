@@ -15,7 +15,7 @@ open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
 universe u uE uH
 
@@ -27,9 +27,9 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem PointedRiemannianConvergenceMaps.exists_curve_subseq_limit
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem exists_curve_subseq_limit
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) {rho : ℝ} (hrho : 0 < rho)
@@ -114,7 +114,7 @@ theorem PointedRiemannianConvergenceMaps.exists_curve_subseq_limit
     filter_upwards [hmetric C hC] with n hn
     have hordered (s t : ℝ) (hs : s ∈ Icc 0 (τ n)) (ht : t ∈ Icc 0 (τ n)) (hst : s ≤ t) :
         edist (f n s) (f n t) ≤ (C : ℝ≥0∞) * edist s t := by
-      have hb := DifferentialGeometry.PartialDiffeomorph.riemannianEDistOf_symm_le_of_curve_speed L.metric (X.obj (σ n)).metric
+      have hb := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianEDistOf_symm_le_of_curve_speed L.metric (X.obj (σ n)).metric
         (Φ.partialDiffeomorph n) hst C.coe_nonneg
         ((hγ n).mono (Icc_subset_Icc hs.1 (ht.2.trans (hτell n))))
         (fun t ht' => hstay n t ⟨hs.1.trans ht'.1, ht'.2.trans ht.2⟩)
@@ -158,9 +158,9 @@ theorem PointedRiemannianConvergenceMaps.exists_curve_subseq_limit
   rw [heq] at hc
   exact tendsto_nhds_unique hc tendsto_const_nhds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem PointedRiemannianConvergenceMaps.exists_isometric_curve_subseq_limit
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem exists_isometric_curve_subseq_limit
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) {rho : ℝ} (hrho : 0 < rho)
@@ -253,7 +253,7 @@ theorem PointedRiemannianConvergenceMaps.exists_isometric_curve_subseq_limit
   rw [limsup_const] at hlower'
   exact hlower'.trans hlim
 
-theorem PointedRiemannianConvergenceMaps.exists_isometric_segment_subseq_limit
+theorem exists_isometric_segment_subseq_limit
     [I.Boundaryless]
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {σ : ℕ → ℕ}
@@ -290,13 +290,13 @@ theorem PointedRiemannianConvergenceMaps.exists_isometric_segment_subseq_limit
   apply Φ.exists_isometric_curve_subseq_limit hrho r ell hr hell hrconv hellconv
     htarget hlower hupper hcompact γ hγ hstart
   · intro n t ht
-    exact (DifferentialGeometry.Geometry.Riemannian.inner_mfderiv_self_eq_one_of_edist_eq_on_interval
+    exact (DifferentialGeometry.Geometry.Metric.inner_mfderiv_self_eq_one_of_edist_eq_on_interval
       (X.obj (σ n)).metric (hγ n) ht (hmin n)).le
   · intro n s hs t ht
     rw [hmin n s hs t ht]
     simp only [edist_dist, Real.dist_eq, le_refl]
 
-theorem PointedRiemannianConvergenceMaps.exists_isometric_segment_subseq_limit_with_missing_endpoint
+theorem exists_isometric_segment_subseq_limit_with_missing_endpoint
     [I.Boundaryless]
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {σ : ℕ → ℕ}
@@ -346,7 +346,7 @@ theorem PointedRiemannianConvergenceMaps.exists_isometric_segment_subseq_limit_w
     hg.tendsto_cocompact_right_endpoint_of_edist_lt hrho hbound,
     fun x => hg.not_tendsto_right_endpoint_of_edist_lt hrho x (hbound x)⟩
 
-theorem PointedRiemannianConvergenceMaps.tendsto_scalar_of_endpoint_blowup
+theorem tendsto_scalar_of_endpoint_blowup
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {f : ℕ → ℕ}
     {rho : ℝ} {ell : ℕ → ℝ} (hell : Tendsto ell atTop (𝓝 rho))
@@ -374,7 +374,7 @@ theorem PointedRiemannianConvergenceMaps.tendsto_scalar_of_endpoint_blowup
     hCprop (fun n => gamma n (ell n)) ell hell (fun n t => gamma n t)
     (fun t => metricScalarAt L.metric (ray t)) hdist hf htip hgrad
 
-theorem PointedRiemannianConvergenceMaps.exists_isometric_ray_with_missing_endpoint_of_scalar_blowup
+theorem exists_isometric_ray_with_missing_endpoint_of_scalar_blowup
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {f : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L f)
@@ -422,7 +422,7 @@ theorem PointedRiemannianConvergenceMaps.exists_isometric_ray_with_missing_endpo
       (gamma := gamma) (ray := ray) hell hdist hf htip Cprop qbar hCprop hgrad
   exact ⟨phi, ray, hphi, hray, hbase, hconv, hescape, hmissing, hblow⟩
 
-theorem PointedRiemannianConvergenceMaps.tendsto_edist_curve_endpoint_zero
+theorem tendsto_edist_curve_endpoint_zero
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ)
@@ -508,7 +508,7 @@ variable [I.Boundaryless]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {σ : ℕ → ℕ}
 
-theorem PointedRiemannianConvergenceMaps.exists_isometric_segment_subseq_limit_with_missing_endpoint_of_complete
+theorem exists_isometric_segment_subseq_limit_with_missing_endpoint_of_complete
     (Φ : PointedRiemannianConvergenceMaps X L σ)
     (hcomplete : ∀ n, RiemannianMetricComplete (X.obj (σ n)).metric)
     (hconn : ∀ n, PreconnectedSpace (X.obj (σ n)).M)
@@ -570,4 +570,4 @@ theorem PointedRiemannianConvergenceMaps.exists_isometric_segment_subseq_limit_w
 
 end
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps

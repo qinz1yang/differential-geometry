@@ -16,23 +16,23 @@ set_option autoImplicit false
 noncomputable section
 open Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.Geometrization
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization
 
 theorem geometrizes_sphereSummand : Geometrizes sphereSummand.{u} := by
   have h : isStandardFactor sphereSummand.{u} :=
     isStandardFactor_ulift isStandardFactor_sphereTwoTimesCircleLift
   exact geometrizes_of_exists_prime_geometric_decomposition
     (exists_prime_geometric_decomposition_of_isPrime_of_nonempty
-      (isPrime_of_isStandardFactor _ h) (geometricDecomposition_of_isStandardFactor h))
+      (isPrime_of_isStandardFactor _ h) (GraphManifold.Seifert.geometricDecomposition_of_isStandardFactor h))
 
 theorem exists_prime_geometric_decomposition_of_blockPresentation
     (hA : FilledPantsBlockGeometry.{u}) {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation.{u} (NoCuts.carrier Q)) (hcount : 0 < T.pairing.count)
+    (T : TorusPresentation.{u} (Geometrization.carrier Q)) (hcount : 0 < T.pairing.count)
     (hports : ∀ i, (T.pieceBoundaryTori i).incompressible)
     (hpieces : ∀ i,
       (∃ g : T.cutCarrier.InteriorGeometry (T.components.piece i),
@@ -41,7 +41,7 @@ theorem exists_prime_geometric_decomposition_of_blockPresentation
         letI := Manifold.interiorIsManifold T.cutCarrier.model ∞
           (M := T.cutCarrier.pieceInterior (T.components.piece i))
         g.model = .hyperbolic) ∨
-      ∃ (d : SeifertData) (B : SeifertBlock (componentCarrier T.cutCarrier T.components i) d),
+      ∃ (d : Seifert.Data.SeifertData) (B : SeifertBlock (componentCarrier T.cutCarrier T.components i) d),
         B.IsGoodBlock ∧ 0 < d.ports) :
     ∃ P : PrimeDecomposition Q,
       ∀ j : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get j)) := by
@@ -60,19 +60,19 @@ theorem exists_prime_geometric_decomposition_of_blockPresentation
       exact ⟨transportInteriorGeometry
         (componentInteriorDiffeomorph T.cutCarrier T.components i).symm G⟩
   exact exists_prime_geometric_decomposition_of_isPrime_of_geometry Q
-    (isPrime_of_torusPresentation T hports hvert) T.toTorusDecomposition
+    (GraphManifold.Seifert.isPrime_of_torusPresentation T hports hvert) T.toTorusDecomposition
     (T.incompressible_toTorusDecomposition_of_ports hports) fun i => Classical.choice (hgeo i)
 
 theorem exists_prime_geometric_decomposition_of_closedTerminal
-    (hnon : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData)
-      (B : SeifertBlock (NoCuts.carrier Q) d), d.ports = 0 → d.cones.length = 3 →
+    (hnon : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : Seifert.Data.SeifertData)
+      (B : SeifertBlock (Geometrization.carrier Q) d), d.ports = 0 → d.cones.length = 3 →
         d.orbChi ≤ 0 → ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1)
     (hC : ClosedTriangleBlockGeometry.{u}) (hA : FilledPantsBlockGeometry.{u})
     {Q : ConnectedClosedOrientedManifold.{u} 3} (T : TerminalPresentation Q) :
     ∃ P : PrimeDecomposition Q,
       ∀ j : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get j)) :=
   exists_prime_geometric_decomposition_of_isPrime_of_nonempty (T.isPrime_of_nonneg hnon)
-    (geometricDecomposition_of_seifertFactor hC (goodBlockUnionGeometry_of_filledPantsBlock_and_closedTriangleBlock hA hC)
+    (GraphManifold.Seifert.geometricDecomposition_of_seifertFactor hC (GraphManifold.Seifert.goodBlockUnionGeometry_of_filledPantsBlock_and_closedTriangleBlock hA hC)
       T.factor)
 
 theorem exists_prime_geometric_decomposition_of_frozen_of_prot_eq_empty
@@ -92,7 +92,7 @@ theorem exists_prime_geometric_decomposition_of_isTerminal
       σ.prot.Nonempty →
       (∀ k : σ.ProtSeam, ∀ t₀,
         Function.Injective (FundamentalGroup.map (σ.toTorus.seamTorus k.val) t₀)) →
-      ∃ T : TorusPresentation.{u} (NoCuts.carrier Q), 0 < T.pairing.count ∧
+      ∃ T : TorusPresentation.{u} (Geometrization.carrier Q), 0 < T.pairing.count ∧
         (∀ i, (T.pieceBoundaryTori i).incompressible) ∧
         ∀ i, (∃ g : T.cutCarrier.InteriorGeometry (T.components.piece i),
           letI := Manifold.interiorChartedSpace T.cutCarrier.model ∞
@@ -100,10 +100,10 @@ theorem exists_prime_geometric_decomposition_of_isTerminal
           letI := Manifold.interiorIsManifold T.cutCarrier.model ∞
             (M := T.cutCarrier.pieceInterior (T.components.piece i))
           g.model = .hyperbolic) ∨
-        ∃ (d : SeifertData) (B : SeifertBlock (componentCarrier T.cutCarrier T.components i) d),
+        ∃ (d : Seifert.Data.SeifertData) (B : SeifertBlock (componentCarrier T.cutCarrier T.components i) d),
           B.IsGoodBlock ∧ 0 < d.ports)
-    (hnon : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData)
-      (B : SeifertBlock (NoCuts.carrier Q) d), d.ports = 0 → d.cones.length = 3 →
+    (hnon : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : Seifert.Data.SeifertData)
+      (B : SeifertBlock (Geometrization.carrier Q) d), d.ports = 0 → d.cones.length = 3 →
         d.orbChi ≤ 0 → ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1)
     (hC : ClosedTriangleBlockGeometry.{u}) (hA : FilledPantsBlockGeometry.{u})
     {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q) (ht : σ.IsTerminal)
@@ -124,7 +124,7 @@ theorem geometrizes_of_terminalExpansion
       σ.prot.Nonempty →
       (∀ k : σ.ProtSeam, ∀ t₀,
         Function.Injective (FundamentalGroup.map (σ.toTorus.seamTorus k.val) t₀)) →
-      ∃ T : TorusPresentation.{u} (NoCuts.carrier Q), 0 < T.pairing.count ∧
+      ∃ T : TorusPresentation.{u} (Geometrization.carrier Q), 0 < T.pairing.count ∧
         (∀ i, (T.pieceBoundaryTori i).incompressible) ∧
         ∀ i, (∃ g : T.cutCarrier.InteriorGeometry (T.components.piece i),
           letI := Manifold.interiorChartedSpace T.cutCarrier.model ∞
@@ -132,10 +132,10 @@ theorem geometrizes_of_terminalExpansion
           letI := Manifold.interiorIsManifold T.cutCarrier.model ∞
             (M := T.cutCarrier.pieceInterior (T.components.piece i))
           g.model = .hyperbolic) ∨
-        ∃ (d : SeifertData) (B : SeifertBlock (componentCarrier T.cutCarrier T.components i) d),
+        ∃ (d : Seifert.Data.SeifertData) (B : SeifertBlock (componentCarrier T.cutCarrier T.components i) d),
           B.IsGoodBlock ∧ 0 < d.ports)
-    (hnon : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData)
-      (B : SeifertBlock (NoCuts.carrier Q) d), d.ports = 0 → d.cones.length = 3 →
+    (hnon : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : Seifert.Data.SeifertData)
+      (B : SeifertBlock (Geometrization.carrier Q) d), d.ports = 0 → d.cones.length = 3 →
         d.orbChi ≤ 0 → ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1)
     (hC : ClosedTriangleBlockGeometry.{u}) (hA : FilledPantsBlockGeometry.{u}) (s : Stage.{u})
     (E : Expansion Sigma.fst sphereSummand stageProt stagePred (fun t : Stage.{u} => t.2.IsTerminal)
@@ -160,4 +160,4 @@ theorem geometrizes_of_terminalExpansion
   obtain ⟨f⟩ := E.reconstruction
   exact geometrizes_of_orientedDiffeomorph f hsum
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization

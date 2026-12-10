@@ -16,12 +16,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 variable {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -85,9 +85,9 @@ theorem fibreRetainedCollars_reversing (j : Fin G.pairing.count) :
     exact G.fibreRetainedCollar_apply K ι O hO _ (P.right_source j) (hright j)
       (m p.1, p.2) hp
   have hcomp : ReversesBoundaryOrientation G.cutCarrier (ι ∘ l) (ι ∘ r') :=
-    reversesBoundaryOrientation_congrOn (P.reversing j)
+    GraphManifold.reversesBoundaryOrientation_congrOn (P.reversing j)
       (fun p hp => (hlapply p hp).symm) (fun p hp => (hrapply p hp).symm)
-  exact reversesBoundaryOrientation_of_positiveInclusion ι hsm hbij ho l r' hl hr' hcomp
+  exact GraphManifold.reversesBoundaryOrientation_of_positiveInclusion ι hsm hbij ho l r' hl hr' hcomp
 
 def fibreRetainedPairing : TorusPairing K where
   count := G.pairing.count
@@ -108,14 +108,14 @@ def fibreRetainedPairing : TorusPairing K where
     apply hι.injective
     rw [G.fibreRetainedCollar_apply K ι O hO _
       (shrinkHalfCollar_source hδ hδ1 (G.pairing.left_source j))
-        (hleft j) (t, halfZero) (zero_mem_halfCollarSource t)]
+        (hleft j) (t, halfZero) (GraphManifold.zero_mem_halfCollarSource t)]
     rw [shrinkHalfCollar_apply, halfSpaceScale_halfZero, G.pairing.left_zero]
     exact (G.fibreRetainedLeftParam_apply φ h3 hI K ι hι hrange j t).symm
   right_zero j t := by
     apply hι.injective
     rw [G.fibreRetainedCollar_apply K ι O hO _
       (shrinkHalfCollar_source hδ hδ1 (G.pairing.right_source j))
-        (hright j) (t, halfZero) (zero_mem_halfCollarSource t)]
+        (hright j) (t, halfZero) (GraphManifold.zero_mem_halfCollarSource t)]
     rw [shrinkHalfCollar_apply, halfSpaceScale_halfZero, G.pairing.right_zero]
     exact (G.fibreRetainedRightParam_apply φ h3 hI K ι hι hrange j t).symm
   reversing := G.fibreRetainedCollars_reversing K ι hsm hbij ho O hO hδ hδ1 hleft hright
@@ -201,7 +201,7 @@ theorem exists_fibrePairingWidth
       change ‖p.1.down‖ ≤ 1 at hp
       change ‖p.1.down‖ ≤ 3
       linarith)))
-  obtain ⟨δ, hδ, hδ1, ha⟩ := exists_shrinkHalfCollars_avoiding_compact c hc hb
+  obtain ⟨δ, hδ, hδ1, ha⟩ := GraphManifold.exists_shrinkHalfCollars_avoiding_compact c hc hb
     (G.fibrePairingTube_compact φ h3) hKI
   have htarget (a : Fin G.pairing.count × Bool) :
       (shrinkHalfCollar hδ (c a)).target ⊆ O.source := by
@@ -216,7 +216,7 @@ theorem exists_fibrePairingWidth
     exact hOs.symm ▸ hn
   exact ⟨δ, hδ, hδ1, fun j => htarget (j, true), fun j => htarget (j, false)⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 end
 
@@ -226,12 +226,12 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 variable {W : CompactCarrier.{u}} (G : RawGraphPresentation W)
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -718,4 +718,4 @@ theorem fibreRetainedSeam_disjoint_radial
     linarith
   exact G.shrunkSigned_avoids_radiusTwo φ h3 hI hδ hδ1 haL haR j (S.symm y) hs (he ▸ hm)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation

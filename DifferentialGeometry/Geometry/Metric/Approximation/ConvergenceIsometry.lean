@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Filter
 
-namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 theorem comap_source_isometry {X Y : ℕ → Type*} {Z : Type*}
     [∀ n, MetricSpace (X n)] [∀ n, MetricSpace (Y n)] [MetricSpace Z]
@@ -23,4 +23,4 @@ theorem comap_source_isometry {X Y : ℕ → Type*} {Z : Type*}
   obtain ⟨f⟩ := hn
   exact ⟨f.comapSourceIsometryAt (e n) (q n) (he n)⟩
 
-end DifferentialGeometry.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

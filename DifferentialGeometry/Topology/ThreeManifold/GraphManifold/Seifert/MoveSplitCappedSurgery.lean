@@ -37,13 +37,13 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace ElementaryPresentation
+
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-theorem exists_splitSeamSurgery (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem exists_splitSeamSurgery (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsSplitSeam j b)
     (hlin : E.IsLinearSeam j) :
     ∃ (P : ClosedOrientedManifold.{u} 3)
@@ -72,7 +72,7 @@ theorem exists_splitSeamSurgery (E : ElementaryPresentation (NoCuts.carrier Q))
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-theorem seamMap_zero_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem seamMap_zero_ne_cutMap (E : ElementaryPresentation (Geometrization.carrier Q))
     {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b) (t : Torus)
     {k : Fin E.toTorus.components.count} (hkV : k ≠ E.seamPiece j b)
     (hkH : k ≠ E.hostPiece j b) {y : E.toTorus.cutCarrier.Carrier}
@@ -95,9 +95,9 @@ theorem seamMap_zero_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
 
 theorem pieceChart_ne_cutMap {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (i : Fin T.components.count) {k₀ : ℕ} (B : PlanarBase.{u} k₀)
-    (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       T.cutCarrier.model⟯ T.components.piece i) (g : ℂ → B.surface.Carrier) {q : ℂ × Circle}
-    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (SurfaceModel.model B.surface.kind) ∞ g q.1)
+    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind) ∞ g q.1)
     {k : Fin T.components.count} (hk : k ≠ i) {y : T.cutCarrier.Carrier}
     (hy : y ∈ T.components.piece k) : T.pieceChart i B Θ g q ≠ T.cutMap y := by
   intro he
@@ -107,7 +107,7 @@ theorem pieceChart_ne_cutMap {W : CompactCarrier.{u}} (T : TorusPresentation W)
   rw [e] at h1
   exact hk (TorusPresentation.eq_of_mem_piece _ hy h1)
 
-theorem tubeMap_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem tubeMap_ne_cutMap (E : ElementaryPresentation (Geometrization.carrier Q))
     {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
     (hlin : E.IsLinearSeam j) {q : S2 × ℝ} (hq : |q.2| < 3)
     {k : Fin E.toTorus.components.count} (hkV : k ≠ E.seamPiece j b)
@@ -115,20 +115,20 @@ theorem tubeMap_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
     (hy : y ∈ E.toTorus.components.piece k) :
     (E.splitCharts h hlin).tubeMap q ≠ E.toTorus.cutMap y := by
   set C := E.splitCharts h hlin
-  rcases lt_trichotomy (SplitTube.seamHeight (SplitTube.heightOf q.1)) 0 with h1 | h1 | h1
+  rcases lt_trichotomy (MoveSplitCappedProfile.seamHeight (MoveSplitCappedCharts.heightOf q.1)) 0 with h1 | h1 | h1
   · rw [C.tubeMap_of_neg h1]
-    have hn : ‖(SplitTube.capModel C.e₀ (SplitTube.SplitCharts.side q) q).1‖ < 3 := by
-      simp only [SplitTube.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
-      have := (SplitTube.seamHeight_neg_iff q.1).mp h1
+    have hn : ‖(MoveSplitCappedModel.capModel C.e₀ (Seifert.SplitCharts.side q) q).1‖ < 3 := by
+      simp only [MoveSplitCappedModel.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
+      have := (Seifert.seamHeight_neg_iff q.1).mp h1
       linarith
     exact pieceChart_ne_cutMap _ _ _ _ _ (isLocalDiffeomorphAt_clampDisc hn) hkV hy
-  · rw [C.tubeMap_of_zero h1, SplitTube.SplitCharts.seamModel_of_zero h1]
+  · rw [C.tubeMap_of_zero h1, Seifert.SplitCharts.seamModel_of_zero h1]
     exact E.seamMap_zero_ne_cutMap h _ hkV hkH hy
   · rw [C.tubeMap_of_pos h1]
-    have hmem := (SplitTube.hostChart_strip_mem C.host
-      (SplitTube.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
+    have hmem := (Seifert.hostChart_strip_mem C.host
+      (Seifert.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
     exact pieceChart_ne_cutMap _ _ _ _ _ (isLocalDiffeomorphAt_clampPants hmem) hkH hy
 
-end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

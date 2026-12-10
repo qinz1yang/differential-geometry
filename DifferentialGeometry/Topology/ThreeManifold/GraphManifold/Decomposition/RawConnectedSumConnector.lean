@@ -24,7 +24,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping
 open scoped Manifold ContDiff Topology
 universe u
@@ -33,7 +33,7 @@ variable (M0 M1 : ConnectedClosedOrientedManifold.{u} 3)
   (φ0 : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
     (PlaneLift.{u} × Circle) M0.Carrier ∞)
   (h30 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ0.source)
-  (K0 : CompactCarrier.{u}) (ι0 : K0.Carrier → M0.Carrier) (Γ0 : BoundaryTori K0 1)
+  (K0 : CompactCarrier.{u}) (ι0 : K0.Carrier → M0.Carrier) (Γ0 : Geometrization.GraphPresentation.BoundaryTori K0 1)
   (hK0 : K0.kind = .withBoundary) [ConnectedSpace K0.Carrier]
   (hι0 : IsSmoothEmbedding K0.model (𝓡 3) ∞ ι0)
   (hr0 : range ι0 = (φ0 '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ)
@@ -48,7 +48,7 @@ variable (M0 M1 : ConnectedClosedOrientedManifold.{u} 3)
   (φ1 : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
     (PlaneLift.{u} × Circle) M1.Carrier ∞)
   (h31 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ1.source)
-  (K1 : CompactCarrier.{u}) (ι1 : K1.Carrier → M1.Carrier) (Γ1 : BoundaryTori K1 1)
+  (K1 : CompactCarrier.{u}) (ι1 : K1.Carrier → M1.Carrier) (Γ1 : Geometrization.GraphPresentation.BoundaryTori K1 1)
   (hK1 : K1.kind = .withBoundary) [ConnectedSpace K1.Carrier]
   (hι1 : IsSmoothEmbedding K1.model (𝓡 3) ∞ ι1)
   (hr1 : range ι1 = (φ1 '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ)
@@ -63,9 +63,9 @@ variable (M0 M1 : ConnectedClosedOrientedManifold.{u} 3)
 
 include hK0 hK1 h30 h31 hι0 hι1 hr0 hr1 hΓ0 hΓ1 hb0 hb1 hbij0 hbij1 hO0 hO1 in
 theorem exists_rawConnectedSumIdentification
-    (R0 : RawGraphPresentation K0) (R1 : RawGraphPresentation K1) :
+    (R0 : Geometrization.GraphPresentation.RawGraphPresentation K0) (R1 : Geometrization.GraphPresentation.RawGraphPresentation K1) :
     ∃ Q : ConnectedClosedOrientedManifold.{u} 3,
-      Nonempty (RawGraphPresentation (NoCuts.carrier Q)) ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q)) ∧
       ∃ F : Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (connectedSum M0 M1).Carrier,
         F.preservesOrientation Q.orientation (connectedSum M0 M1).orientation := by
   obtain ⟨W, E, j, hconnW, hW, hc, hn, _hext, h, hlin⟩ := exists_connectedFibrePlug.{u}
@@ -127,17 +127,17 @@ theorem exists_rawConnectedSumIdentification
     hsMid.comp (E.plugCutFactor_smooth h hlin d hs heq hc hn 0)
   have hsJ1 : ContMDiff C1.model (𝓡 3) ∞ J1 :=
     hsMid.comp (E.plugCutFactor_smooth h hlin d hs heq hc hn 1)
-  have hpA0 : IsOrientedFold (C := K0) (W := NoCuts.carrier Q) A0 :=
+  have hpA0 : IsOrientedFold (C := K0) (W := Geometrization.carrier Q) A0 :=
     doubleBoundaryLeftMap_positive K0 W K1 N hK0 hW hK1 hN T1 hcut1 T2 hcut2
-  have hpA1 : IsOrientedFold (C := K1) (W := NoCuts.carrier Q) A1 :=
+  have hpA1 : IsOrientedFold (C := K1) (W := Geometrization.carrier Q) A1 :=
     doubleBoundaryRightMap_positive K1 N hK1 hN T2 hcut2
-  have hpMid : IsOrientedFold (C := W) (W := NoCuts.carrier Q) Mid :=
+  have hpMid : IsOrientedFold (C := W) (W := Geometrization.carrier Q) Mid :=
     doubleBoundaryMiddleMap_positive K0 W K1 N hK0 hW hK1 hN T1 hcut1 T2 hcut2
-  have hpJ0 : IsOrientedFold (C := C0) (W := NoCuts.carrier Q) J0 :=
+  have hpJ0 : IsOrientedFold (C := C0) (W := Geometrization.carrier Q) J0 :=
     doubleBoundaryFold_comp_positive hsMid
       (E.plugCutFactor_smooth h hlin d hs heq hc hn 0) hpMid
       (E.plugCutFactor_positive h hlin d hs heq hc hn 0)
-  have hpJ1 : IsOrientedFold (C := C1) (W := NoCuts.carrier Q) J1 :=
+  have hpJ1 : IsOrientedFold (C := C1) (W := Geometrization.carrier Q) J1 :=
     doubleBoundaryFold_comp_positive hsMid
       (E.plugCutFactor_smooth h hlin d hs heq hc hn 1) hpMid
       (E.plugCutFactor_positive h hlin d hs heq hc hn 1)
@@ -152,7 +152,7 @@ theorem exists_rawConnectedSumIdentification
   let : Nonempty C1.Carrier := E.plugCoreCutNonempty h hlin d hs heq hc hn 1
   let : Nonempty S0.Carrier := E.plugCoreCapNonempty h hlin d hs hI heq hc hn hρ hρ1 havρ 0
   let : Nonempty S1.Carrier := E.plugCoreCapNonempty h hlin d hs hI heq hc hn hρ hρ1 havρ 1
-  let EN : BoundaryTori N 1 := hen ▸ T1.external
+  let EN : Geometrization.GraphPresentation.BoundaryTori N 1 := hen ▸ T1.external
   let EW := E.plugCutBoundaryPorts h hc hn hρ hρ1
   obtain ⟨j1, j2, _hj1, _hj2, hqL, hqR, htL, htR, huL, huR⟩ :=
     exists_doubleBoundaryTorusCoordinates K0 W K1 hK0 hW hK1 hN T1 hcut1 Γ0 EW Γ1
@@ -188,14 +188,14 @@ theorem exists_rawConnectedSumIdentification
     exact (congrArg Mid (E.plugCutFactor_collar h hlin d hs hI heq hc hn hρ hρ1 havρ
       1 (f1 t, halfSpacePoint s hs0) hp)).trans (huR t s hs0 hsδ).symm
   have hsL : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fL ∘ c0.toBallChart.interiorToPunctured) :=
-    restoredFactorInterior_isLocalDiffeomorph M0 (NoCuts.carrier Q) φ0 h30 K0 C0 S0 hK0 rfl rfl
+    restoredFactorInterior_isLocalDiffeomorph M0 (Geometrization.carrier Q) φ0 h30 K0 C0 S0 hK0 rfl rfl
       ι0 Γ0 hι0 hbij0 hb0 hΓ0 B0 rfl Ki0 g0 ψ0 ε0 σ0 hσ0 hσ01 hgc0 hrC0 hrS0 H0 c0 e0
       hleft0 hright0 hcore0 hsp0 L A0 J0 hsA0 hsJ0
       (fun x hx => hinjFold hpA0 x) (fun x hx => hinjFold hpJ0 x) hL0 hL1 qL hqL
       (Diffeomorph.refl torusModel Torus ∞) δ1 hδ1 δ1 hδ1
       (fun t s hs0 hsδ => (htL t s hs0 hsδ).symm) hhalf0
   have hsR : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fR ∘ c1.toBallChart.interiorToPunctured) :=
-    restoredFactorInterior_isLocalDiffeomorph M1 (NoCuts.carrier Q) φ1 h31 K1 C1 S1 hK1 rfl rfl
+    restoredFactorInterior_isLocalDiffeomorph M1 (Geometrization.carrier Q) φ1 h31 K1 C1 S1 hK1 rfl rfl
       ι1 Γ1 hι1 hbij1 hb1 hΓ1 B1 rfl Ki1 g1 ψ1 ε1 σ1 hσ1 hσ11 hgc1 hrC1 hrS1 H1 c1 e1
       hleft1 hright1 hcore1 hsp1 R A1 J1 hsA1 hsJ1
       (fun x hx => hinjFold hpA1 x) (fun x hx => hinjFold hpJ1 x) hR0 hR1 qR hqR
@@ -263,7 +263,7 @@ theorem exists_rawConnectedSumIdentification
     intro k
     exact (congrArg L ((congrArg e0.symm (heLeft0 k).symm).trans
       (e0.symm_apply_apply _))).trans (hL0 k)
-  let k0 := Γ0.collar 0 (torusBase, halfSpacePoint (1 / 2) (by norm_num))
+  let k0 := Γ0.collar 0 (DehnFilling.torusBase, halfSpacePoint (1 / 2) (by norm_num))
   have hp0 := restoredFactorPointOrientation M0 Q c0
     (fL ∘ c0.toBallChart.interiorToPunctured) hsL K0 ι0 hι0.contMDiff hO0
       hmem0 A0 hpA0 hphys0 k0
@@ -274,9 +274,9 @@ theorem exists_rawConnectedSumIdentification
 
 theorem rawGraphPresentation_connectedSum
     (M N : ConnectedClosedOrientedManifold.{u} 3)
-    (G : RawGraphPresentation (NoCuts.carrier M))
-    (H : RawGraphPresentation (NoCuts.carrier N)) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier (connectedSum M N))) := by
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M))
+    (H : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier N)) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier (connectedSum M N))) := by
   obtain ⟨φ0, h30, K0, ι0, R0, hK0, hconn0, hι0, hr0, hbij0, hO0,
     he0, Γ0, hΓeq0, hb0, hΓ0⟩ := exists_rawPhysicalExcisionData M G
   obtain ⟨φ1, h31, K1, ι1, R1, hK1, hconn1, hι1, hr1, hbij1, hO1,
@@ -286,6 +286,6 @@ theorem rawGraphPresentation_connectedSum
   obtain ⟨Q, hraw, F, hF⟩ := exists_rawConnectedSumIdentification M N
     φ0 h30 K0 ι0 Γ0 hK0 hι0 hr0 hΓ0 hb0 hbij0 hO0
     φ1 h31 K1 ι1 Γ1 hK1 hι1 hr1 hΓ1 hb1 hbij1 hO1 R0 R1
-  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph (Classical.choice hraw) F
+  exact Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph (Classical.choice hraw) F
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

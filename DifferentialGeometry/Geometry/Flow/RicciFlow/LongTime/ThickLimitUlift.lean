@@ -42,11 +42,11 @@ def uliftModel (M : FiniteVolumeHyperbolicModel.{0}) :
     connected := (Homeomorph.ulift : ULift.{u} M.Carrier ≃ₜ M.Carrier).connectedSpace_iff.mpr
       inferInstance
     orientation := uliftOrientation _ _ M.orientation
-    metric := Diffeomorph.pullbackMetricCross M.metric Φ
+    metric := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross M.metric Φ
     basepoint := ULift.up M.basepoint
     curvature := by
       intro x v w hvw
-      rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_pullbackMetricCross]
+      rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_pullbackMetricCross]
       refine M.curvature _ _ _ ?_
       let f := Φ.mfderivToContinuousLinearEquiv (by simp) x
       have h := hvw.map' (f.toLinearEquiv.toLinearMap)
@@ -61,7 +61,7 @@ def uliftModel (M : FiniteVolumeHyperbolicModel.{0}) :
       have : BorelSpace M.Carrier := ⟨rfl⟩
       let : MeasurableSpace (ULift.{u} M.Carrier) := borel _
       have : BorelSpace (ULift.{u} M.Carrier) := ⟨rfl⟩
-      rw [Integral.Measure.riemannianVolumeMeasure_pullback_cross M.metric Φ,
+      rw [Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_cross M.metric Φ,
         MeasureTheory.Measure.map_apply Φ.symm.continuous.measurable MeasurableSet.univ]
       exact M.finite_volume }
 

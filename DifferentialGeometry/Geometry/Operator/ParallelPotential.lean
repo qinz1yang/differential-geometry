@@ -9,9 +9,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature
+open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Operator
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,13 +27,13 @@ theorem abs_laplacian_le_of_parallel_unit_gradient
     |laplacian (leviCivitaConnection h) h u x| ≤ 24 * (Module.finrank ℝ E : ℝ) * ε := by
   classical
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
-  obtain ⟨B, hB⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis h x
-  have heq : MetricUniformEquivalentOn {x} g h 2 :=
+  obtain ⟨B, hB⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis h x
+  have heq : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn {x} g h 2 :=
     metricUniformEquivalentOn_of_metricDerivNorm_le_half {x} g h (by
       simpa using (hsmall 0 (by norm_num)).trans hε)
   have hb (i : Fin (Module.finrank ℝ E)) : |hessFun h u x (B i) (B i)| ≤ 24 * ε := by
     have hi : g.inner x (B i) (B i) ≤ 2 := by
-      have ht := ((metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) (B i)).2
+      have ht := ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) (B i)).2
       have hBi : h.inner x (B i) (B i) = 1 := (hB i i).trans (ite_eq_left rfl)
       simpa only [hBi, mul_one] using ht
     have ht := abs_hessFun_sub_le_of_small_metric_derivatives g h u hu x ε hε hsmall (B i) (B i)

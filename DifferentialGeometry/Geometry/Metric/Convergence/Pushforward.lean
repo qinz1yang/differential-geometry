@@ -14,8 +14,8 @@ noncomputable section
 open Set Filter Bundle Manifold Metric
 open scoped Manifold ContDiff Topology
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 namespace DifferentialGeometry.Geometry
 
@@ -63,7 +63,7 @@ private theorem pushforward_mfderiv_extChartAt_symm_apply_mfderiv (q : N) {x : N
       ((mfderiv I 𝓘(ℝ, E) (extChartAt I q) x : E →L[ℝ] E) v) = v := by
   have h1 : MDifferentiableAt I 𝓘(ℝ, E) (extChartAt I q) x :=
     mdifferentiableAt_extChartAt (by simpa only [extChartAt_source] using hx)
-  have h2 := mdifferentiableAt_extChartAt_symm_of_mem (I := I) q ((extChartAt I q).map_source hx)
+  have h2 := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.mdifferentiableAt_extChartAt_symm_of_mem (I := I) q ((extChartAt I q).map_source hx)
   have heq : (extChartAt I q).symm ∘ (extChartAt I q) =ᶠ[𝓝 x] id := by
     filter_upwards [(isOpen_extChartAt_source q).mem_nhds hx] with z hz
     exact (extChartAt I q).left_inv hz
@@ -100,7 +100,7 @@ private theorem pushforward_pullbackMetricCoefficients_extChartAt_mfderiv
   have hjd : MDifferentiableAt I I (j : N → M') ((extChartAt I x₀).symm (extChartAt I x₀ y)) := by
     rw [hyφ]; exact j.mdifferentiableAt hK0 hyj
   have hφd : MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I x₀).symm (extChartAt I x₀ y) :=
-    mdifferentiableAt_extChartAt_symm_of_mem x₀ ((extChartAt I x₀).map_source hy)
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.mdifferentiableAt_extChartAt_symm_of_mem x₀ ((extChartAt I x₀).map_source hy)
   have hcξ := mfderiv_comp_apply (extChartAt I x₀ y) hjd hφd
     (mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) y ξ)
   have hcζ := mfderiv_comp_apply (extChartAt I x₀ y) hjd hφd
@@ -162,7 +162,7 @@ theorem tendsto_pushforward_inner {r : ℕ∞} (hr : 1 ≤ r)
   have hzball : ∀ᶠ k in atTop, extChartAt I x₀ (x k) ∈ closedBall (extChartAt I x₀ x₀) ρ :=
     hzlim (closedBall_mem_nhds _ hρ)
   have hccont : ContinuousAt (chartCoeff G x₀) (extChartAt I x₀ x₀) :=
-    ((contDiffOn_chartCoeff G (pushforward_two_le hr) x₀).continuousOn).continuousAt htgt
+    ((DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.contDiffOn_chartCoeff G (pushforward_two_le hr) x₀).continuousOn).continuousAt htgt
   have hBlim : Tendsto (fun k => pullbackMetricCoefficients (g k)
       ((j k : N → M k) ∘ (extChartAt I x₀).symm) (extChartAt I x₀ (x k))) atTop
       (𝓝 (chartCoeff G x₀ (extChartAt I x₀ x₀))) := by

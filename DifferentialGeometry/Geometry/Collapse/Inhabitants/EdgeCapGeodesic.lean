@@ -10,30 +10,23 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHessian
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Manifold Metric Filter
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
-open DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
-open DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
-open DifferentialGeometry.Geometry.Collapse.EdgeCapHessian
+open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 open scoped Manifold ContDiff Topology InnerProductSpace
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapGeodesic
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
   capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.Inhabitants.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 
 def actualComponent (i : Fin 2) : E3 → ℝ := ![capThreeCoord, capExampleF] i
 
@@ -75,7 +68,7 @@ theorem geodesic_deriv2_zero (i : Fin 2) (x : E3) (u : TangentSpace (𝓡 3) x)
     deriv (deriv (actualComponent i ∘
       intrinsicGeodesic capExampleMetric capExampleMetricNorm x u)) t = 0 := by
   have hg := intrinsicGeodesic_contMDiff capExampleMetric capExampleMetricNorm x u
-  have hh := DifferentialGeometry.Geometry.Riemannian.deriv2_comp_geo
+  have hh := DifferentialGeometry.Geometry.Comparison.Hessian.deriv2_comp_geo
     capExampleMetric (actualComponent_smooth i) hg
     (intrinsicGeodesic_isGeodesic capExampleMetric capExampleMetricNorm x u) t
   change deriv (deriv (actualComponent i ∘
@@ -306,4 +299,4 @@ theorem realCollarPoint_derivative_secant_lt_hundredth :
     (by rw [sampleEndpoint_distance]; norm_num) sampleVector
     sampleVector_unit sampleEndpoint_equation
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapGeodesic
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

@@ -59,7 +59,7 @@ theorem prefix_slabs_footprint (k : Fin (K.eventCount + 1)) {a b q : ℝ} {C : �
   let vI : Icc (0 : ℝ) K.toHistory.horizon := ⟨v, hv0, hvH.le⟩
   have hact : K.toHistory.activeStage vI = jK.castSucc :=
     (K.toHistory.mem_stageDomain_iff vI jK.castSucc).mp (by
-      simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+      simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
         (show v ∈ Ico (K.time jK.castSucc) (K.time jK.succ) from ⟨hv.1.le, hv.2⟩))
   let Bk := K.backwardPointTraceOfPrefix k B
   have key : ∀ (m : Fin (K.eventCount + 1)) (hm : K.toHistory.activeStage vI = m)
@@ -75,7 +75,7 @@ theorem prefix_slabs_footprint (k : Fin (K.eventCount + 1)) {a b q : ℝ} {C : �
   have hfK : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) first ≤ jK.castSucc :=
     Fin.le_iff_val_le_val.mpr (Fin.le_iff_val_le_val.mp hf)
   have h := key jK.castSucc hact hfK (jK.castSucc_lt_succ.le.trans hjk) hv.1
-  simp only [ObservedHistory.stageMetric_castSucc_apply] at h
+  simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at h
   exact h hR
 
 theorem incoming_derivative_of_window (i : Fin K.eventCount) {a b q t : ℝ} {C : ℝ≥0}
@@ -102,14 +102,14 @@ theorem incoming_derivative_of_window (i : Fin K.eventCount) {a b q t : ℝ} {C 
   let vI : Icc (0 : ℝ) K.toHistory.horizon := ⟨v, hv0, hvH.le⟩
   have hact : K.toHistory.activeStage vI = i.castSucc :=
     (K.toHistory.mem_stageDomain_iff vI i.castSucc).mp (by
-      simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+      simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
         (show v ∈ Ico (K.time i.castSucc) (K.time i.succ) from ⟨hv.1.le, hvi⟩))
   have h := hK x hx vI
   generalize hm : K.toHistory.activeStage vI = m at h
   obtain rfl : m = i.castSucc := hm.symm.trans hact
   have h2 := h le_rfl hav (hv.2.le.trans htb)
     (BackwardPointTrace.singleton K.toHistory i.castSucc x) hv.1 hvH
-  simp only [ObservedHistory.stageMetric_castSucc_apply] at h2
+  simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at h2
   exact h2 hR
 
 end RetainedCoreHistory

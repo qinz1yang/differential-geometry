@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Metric.Distance
 
 
 open Set
@@ -24,8 +24,8 @@ end ProperMetric
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -34,8 +34,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [CompleteSpace E] in
 theorem exists_anchoredSpatialPointSelection_riemannian
@@ -77,7 +77,7 @@ theorem exists_anchoredSpatialPointSelection_riemannian
       ← riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
   have hqMetric : dist p q < D := by simpa only [hd] using hq
   obtain ⟨w, hw, hsigma, hs, hfw, hweight, hcontrol⟩ :=
-    DifferentialGeometry.Topology.PointSelection.exists_continuous_ball_growth_le_two
+    DifferentialGeometry.Topology.MetricSpace.exists_continuous_ball_growth_le_two
       f hf p q hD hqMetric hfq
   refine ⟨w, ?_, ?_, ?_, hfw, ?_, ?_⟩
   · simpa only [hd] using hw
@@ -105,6 +105,6 @@ theorem exists_anchoredScalarSpatialPointSelection
   exact exists_anchoredSpatialPointSelection_riemannian g hcomplete
     (metricScalar_smooth (I := I) g).continuous p hD q hq hRq
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Metric.Distance
 
 end

@@ -65,7 +65,7 @@ theorem IsForwardInvariantForODEOn.mem_posTangentConeAt_of_contDiffAt
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-theorem IsIntegralCurveOn.inner_nonpos_of_mapsTo_Icc
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.IsIntegralCurveOn.inner_nonpos_of_mapsTo_Icc
     {f : ℝ → V → V} {γ : ℝ → V} {a b : ℝ} {C : Set V} {ν : V}
     (hγ : IsIntegralCurveOn γ f (Icc a b)) (hab : a < b)
     (hC : MapsTo γ (Icc a b) C)

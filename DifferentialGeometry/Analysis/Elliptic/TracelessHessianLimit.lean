@@ -15,12 +15,12 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence
 open _root_.Bundle MeasureTheory Filter Topology Set
 open scoped _root_.Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Elliptic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -35,7 +35,7 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
     (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRiemannianMetric I M)
     (kInf : SmoothRiemannianMetric I M) {lam B : ℝ} (hlam : 0 < lam)
     (hlow : ∀ j x (v : TangentSpace I x), lam * h.inner x v v ≤ (k j).inner x v v)
-    (hbdd : ∀ j x, ∀ q ≤ 2, metricCovDerivNorm q (k j) h x ≤ B)
+    (hbdd : ∀ j x, ∀ q ≤ 2, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (k j) h x ≤ B)
     (hconv : ∀ q ≤ 2, Tendsto (fun j => ⨆ x, metricDerivNorm q (k j) kInf h x) atTop (𝓝 0))
     (f : ℕ → C^∞⟮I, M; ℝ⟯) (fInf : C^∞⟮I, M; ℝ⟯)
     (hf : ∀ j, (∫ x, f j x ∂riemannianVolumeMeasure I M (k j)) = 0 ∧
@@ -77,7 +77,7 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
     rw [sub_sub_sub_cancel_right]
     linarith
   obtain ⟨-, hE⟩ :=
-    DifferentialGeometry.Analysis.Laplacian.tendsto_meanZero_poisson_of_metric_tendsto h kInf k
+    DifferentialGeometry.Analysis.Elliptic.tendsto_meanZero_poisson_of_metric_tendsto h kInf k
       hg q qInf hq f fInf (fun j => (hf j).1) (fun j x => (hf j).2 x) hfInf.1 hfInf.2
   have hfmc : ∀ r : SmoothRiemannianMetric I M,
       IsFiniteMeasureOnCompacts (riemannianVolumeMeasure I M r) :=
@@ -186,4 +186,4 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
   intro x
   exact (normSq0S_eq_zero_iff (I := I) kInf x 2 _).1 (congrFun heq x)
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Elliptic

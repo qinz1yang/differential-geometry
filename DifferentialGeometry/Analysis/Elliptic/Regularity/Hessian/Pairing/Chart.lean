@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.Pre
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -14,18 +13,17 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianPairingChart
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -73,7 +71,7 @@ theorem hessPairingChart_continuous
   classical
   unfold hessPairingChart
   have h1 := chartHessFrobeniusSq_continuous (I := I) g
-    (HessianPairingChart.contMDiff_add (I := I) φ v)
+    (Pairing.contMDiff_add (I := I) φ v)
   have h2 := chartHessFrobeniusSq_continuous (I := I) g
     (contMDiff_sub (I := I) φ v)
   exact (h1.sub h2).div_const 4
@@ -103,9 +101,9 @@ noncomputable def hessPairingSmoothLp
       (hessPairingChart_memLp_two (I := I) g φ
         (smoothScalarToContMDiffMap (I := I) (g := g) v)).toLp _ := rfl
 
-end HessianPairingChart
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
 
 end

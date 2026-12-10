@@ -32,12 +32,11 @@ noncomputable section
 
 open Set Filter Bundle _root_.Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation
 open scoped Topology ContDiff _root_.Manifold
 
-namespace DifferentialGeometry.Geometry.ImmersedDiskDivergence
+namespace DifferentialGeometry.Geometry.MinimalSurface.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -117,7 +116,7 @@ private theorem covariantPartial_add_right
     funext t
     exact map_add (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (z + t • v)) a b
   rw [heq]
-  exact covDerivAlong_add g (U ∘ line) _ _ 0 (hd a) (hd b)
+  exact Connection.ParallelTransport.Derivative.covDerivAlong_add g (U ∘ line) _ _ 0 (hd a) (hd b)
 
 private theorem inner_secondFundamentalForm_eq_covariantPartial
     (N : TopologicalSpace.Opens ℂ) (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -702,13 +701,13 @@ theorem integral_acceleration_eq_zero_of_interior_mean
   exact centralVariationAcceleration_eq_zero_of_eventually_constant g
     (fun t (_ : ℝ) => F (t, z)) 0 (F (0, z)) (hfix z hz)
 
-end DifferentialGeometry.Geometry.ImmersedDiskDivergence
+end DifferentialGeometry.Geometry.MinimalSurface.Variation
 
-namespace DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
+namespace DifferentialGeometry.Geometry.MinimalSurface.Variation
 
 open Set Filter _root_.Bundle _root_.Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -791,8 +790,8 @@ private theorem pairing_contDiff_zero
   exact (contMDiffWithinAt_totalSpace_iff.mp h).2.contDiffWithinAt
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem densityWithin_pos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {S : Set ℂ} {z : ℂ}
     (hi : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U S z)) :
@@ -876,7 +875,7 @@ theorem contDiffOn_stressWithin_of_smooth_interior
         ℂ →L[ℝ] E) = mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q :=
       DifferentialGeometry.mfderiv_restrict_open U N ⟨q, hq⟩
     exact (congrArg (fun L : ℂ →L[ℝ] E => Function.Injective L) hdf).mp (hi ⟨q, hq⟩)
-  have hflux := DifferentialGeometry.Geometry.ImmersedDiskDivergence.smooth_flux g N.isOpen hUon hion
+  have hflux := DifferentialGeometry.Geometry.MinimalSurface.Variation.smooth_flux g N.isOpen hUon hion
     (hY.comp_contMDiffOn hUon)
   refine (hflux.1.prodMk hflux.2).congr ?_
   intro q hq
@@ -885,9 +884,9 @@ theorem contDiffOn_stressWithin_of_smooth_interior
       (mfderivWithin_of_mem_nhds (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) (f := U)
         (mem_interior_iff_mem_nhds.mp (hNS hq)))
   simp only [stressWithin, gramWithin, densityWithin, hw,
-    DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxOne, DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxI,
-    DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
-    DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramC, riemannianAreaDensity, diskMapPartial]
+    DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxOne, DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxI,
+    DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.MinimalSurface.Variation.gramB,
+    DifferentialGeometry.Geometry.MinimalSurface.Variation.gramC, riemannianAreaDensity, diskMapPartial]
 
 theorem complexDivergence_eq_ambientDivergenceWithin_of_mean_zero
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -898,7 +897,7 @@ theorem complexDivergence_eq_ambientDivergenceWithin_of_mean_zero
     (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p)
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun p => TotalSpace.mk' E p (Y p)))
-    (z : N) (hmean : DifferentialGeometry.Geometry.ImmersedDiskDivergence.inducedMeanTrace N g U hU hi z = 0) :
+    (z : N) (hmean : DifferentialGeometry.Geometry.MinimalSurface.Variation.inducedMeanTrace N g U hU hi z = 0) :
     DifferentialGeometry.Analysis.complexDivergence
       (fun q => (stressWithin g U S Y q).1) (fun q => (stressWithin g U S Y q).2) z =
       ambientDivergenceWithin g U S Y z := by
@@ -913,30 +912,30 @@ theorem complexDivergence_eq_ambientDivergenceWithin_of_mean_zero
         (mem_interior_iff_mem_nhds.mp (hNS hq)))
   have hnear (k : ℝ × ℝ → ℝ) :
       (fun q => k (stressWithin g U S Y q)) =ᶠ[𝓝 (z : ℂ)]
-      (fun q => k (DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxOne g U (fun p => Y (U p)) q,
-        DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxI g U (fun p => Y (U p)) q)) := by
+      (fun q => k (DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxOne g U (fun p => Y (U p)) q,
+        DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxI g U (fun p => Y (U p)) q)) := by
     filter_upwards [N.isOpen.mem_nhds z.property] with q hq
     simp only [stressWithin, gramWithin, densityWithin, hw q hq,
-      DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxOne, DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxI,
-      DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
-      DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramC, riemannianAreaDensity, diskMapPartial]
-  have hdiv := DifferentialGeometry.Geometry.ImmersedDiskDivergence.complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
+      DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxOne, DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxI,
+      DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.MinimalSurface.Variation.gramB,
+      DifferentialGeometry.Geometry.MinimalSurface.Variation.gramC, riemannianAreaDensity, diskMapPartial]
+  have hdiv := DifferentialGeometry.Geometry.MinimalSurface.Variation.complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
     N g U hU hi hW z hmean
   unfold DifferentialGeometry.Analysis.complexDivergence
   rw [(hnear Prod.fst).fderiv_eq, (hnear Prod.snd).fderiv_eq]
   change DifferentialGeometry.Analysis.complexDivergence
-    (DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxOne g U (fun p => Y (U p)))
-    (DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxI g U (fun p => Y (U p))) z = _
+    (DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxOne g U (fun p => Y (U p)))
+    (DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxI g U (fun p => Y (U p))) z = _
   rw [hdiv]
   have hzU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U z :=
     (hUon.contMDiffAt (N.isOpen.mem_nhds z.property)).of_le (by simp)
-  simp only [DifferentialGeometry.Geometry.ImmersedDiskDivergence.immersedSectionDivergence,
+  simp only [DifferentialGeometry.Geometry.MinimalSurface.Variation.immersedSectionDivergence,
     ambientDivergenceWithin, gramWithin, densityWithin, ambientPartialWithin, hw z z.property,
     sourceSectionCovariantDerivative_ambient g hzU Y hY,
-    DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
-    DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramC, riemannianAreaDensity, diskMapPartial]
+    DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.MinimalSurface.Variation.gramB,
+    DifferentialGeometry.Geometry.MinimalSurface.Variation.gramC, riemannianAreaDensity, diskMapPartial]
 
-end DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
+end DifferentialGeometry.Geometry.MinimalSurface.Variation
 
 set_option autoImplicit false
 
@@ -945,11 +944,10 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+namespace DifferentialGeometry.Geometry.MinimalSurface.Variation
 
 open Set Filter _root_.Bundle _root_.Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 abbrev upperClosed : Set ℂ := {z | 0 ≤ z.im}
@@ -1283,7 +1281,7 @@ theorem inwardConormalWithin_geometry
     g.inner (U z) (inwardConormalWithin g U S z) (inwardConormalWithin g U S z) = 1 ∧
       g.inner (U z) (inwardConormalWithin g U S z) (partialWithin U S z 1) = 0 ∧
       0 < g.inner (U z) (inwardConormalWithin g U S z) (partialWithin U S z Complex.I) := by
-  have hdet := Real.sqrt_pos.mp (DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within.densityWithin_pos g hi)
+  have hdet := Real.sqrt_pos.mp (DifferentialGeometry.Geometry.MinimalSurface.Variation.densityWithin_pos g hi)
   exact gram_inward_conormal_geometry g (U z) (partialWithin U S z 1)
     (partialWithin U S z Complex.I) (partialWithin_one_ne_zero hi) hdet
 
@@ -1294,7 +1292,7 @@ theorem stressWithin_snd_eq_seamSpeed_inner_inwardConormal
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x) :
     (stressWithin g U S Y z).2 = Real.sqrt (gramWithin g U S z 1 1) *
       g.inner (U z) (Y (U z)) (inwardConormalWithin g U S z) := by
-  have hdet := Real.sqrt_pos.mp (DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within.densityWithin_pos g hi)
+  have hdet := Real.sqrt_pos.mp (DifferentialGeometry.Geometry.MinimalSurface.Variation.densityWithin_pos g hi)
   have h := (gram_stress_eq_inward_and_outward_flux g (U z)
     (partialWithin U S z 1) (partialWithin U S z Complex.I) (Y (U z))
       (partialWithin_one_ne_zero hi) hdet).1
@@ -1319,9 +1317,9 @@ theorem continuousOn_inner_inwardConormalWithin
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun x => TotalSpace.mk' E x (Y x))) :
     ContinuousOn (fun z => g.inner (U z) (Y (U z)) (inwardConormalWithin g U S z)) S := by
-  have hT := DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within.partialWithin_contMDiff_zero hS hU (1 : ℂ)
+  have hT := DifferentialGeometry.Geometry.MinimalSurface.Variation.partialWithin_contMDiff_zero hS hU (1 : ℂ)
   have ha : ContinuousOn (fun z => gramWithin g U S z 1 1) S :=
-    (DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within.pairing_contDiff_zero g
+    (DifferentialGeometry.Geometry.MinimalSurface.Variation.pairing_contDiff_zero g
       (hU.of_le (by simp)) hT hT).continuousOn
   have hρ : ∀ z ∈ S, Real.sqrt (gramWithin g U S z 1 1) ≠ 0 := by
     intro z hz
@@ -1434,7 +1432,7 @@ theorem integral_halfdisk_ambient_divergence_eq_outward_conormal_flux
     (hUinterior : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞
       (fun z : openHalfDisk p r => U z))
     (hmean : ∀ z : openHalfDisk p r,
-      DifferentialGeometry.Geometry.ImmersedDiskDivergence.inducedMeanTrace (openHalfDisk p r) g U
+      DifferentialGeometry.Geometry.MinimalSurface.Variation.inducedMeanTrace (openHalfDisk p r) g U
         hUinterior (injective_restrict_of_closedHalfDisk hi) z = 0)
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x)
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
@@ -1474,4 +1472,4 @@ theorem integral_halfdisk_ambient_divergence_eq_outward_conormal_flux
       (openHalfDisk p r) g U (openHalfDisk_subset_interior p r) hUinterior
         (injective_restrict_of_closedHalfDisk hi) Y hY ⟨z, hz⟩ (hmean ⟨z, hz⟩)).symm
 
-end DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+end DifferentialGeometry.Geometry.MinimalSurface.Variation

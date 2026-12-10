@@ -349,9 +349,9 @@ theorem localSubdivisionOrientationSign_pair_cancel
     (hfcard : f.card = n + 1) (hqcard : q.card = n + 2)
     (hpcard : p.card = n + 2) :
     localSubdivisionOrientationSign o a q *
-        simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) q f +
+        Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) q f +
       localSubdivisionOrientationSign o a p *
-        simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) p f = 0 := by
+        Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) p f = 0 := by
   let r : LinearOrder E := linearOrderOfSTO WellOrderingRel
   let _ : DecidableEq E := Classical.decEq E
   let s := carrierFace K a
@@ -434,15 +434,15 @@ private theorem isOrientable_of_orientationCocycle_isCoboundary
       rwa [faceCofaces_faceStarComplex_self])
     rw [orientedBoundary_eq_sum_faceCofaces, faceCofaces_faceStarComplex_self] at hold
     have hsum : (∑ S ∈ faceCofaces K t (n + 1),
-        localOrientationSign r o t S * simplexBoundaryCoefficient r S t) = 0 := by
+        localOrientationSign r o t S * Homology.simplexBoundaryCoefficient r S t) = 0 := by
       simpa only [ot, CoherentOrientation.changeVertexOrder, localOrientationSign, dite_eq_left ht]
         using hold
     rw [orientedBoundary_eq_sum_faceCofaces]
     calc
-      (∑ S ∈ faceCofaces K t (n + 1), g S * simplexBoundaryCoefficient r S t) =
+      (∑ S ∈ faceCofaces K t (n + 1), g S * Homology.simplexBoundaryCoefficient r S t) =
           (if δ (t.centroid ℝ id) then -1 else 1) *
             (∑ S ∈ faceCofaces K t (n + 1),
-              localOrientationSign r o t S * simplexBoundaryCoefficient r S t) := by
+              localOrientationSign r o t S * Homology.simplexBoundaryCoefficient r S t) := by
         rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro S hS

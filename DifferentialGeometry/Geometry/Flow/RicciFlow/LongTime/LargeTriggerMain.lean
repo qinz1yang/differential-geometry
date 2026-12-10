@@ -12,27 +12,27 @@ section
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem not_sectionalBoundedBelowAt_of_defect (g : SmoothRiemannianMetric ThreeModel M)
+theorem not_sectionalBoundedBelowAt_of_defect (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M)
     (p : M) (hdef : sSup (defectSet g p) < 1 / 4) :
-    ¬ SectionalBoundedBelowAt g p (-(1 / 25 : ℝ)) := by
+    ¬ DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt g p (-(1 / 25 : ℝ)) := by
   intro hsec
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
-  have hric := DifferentialGeometry.Geometry.Riemannian.ricci_lower_of_sectionalBoundedBelowAt
-    (I := ThreeModel) g p hsec
-  obtain ⟨V, hV⟩ : ∃ V : TangentSpace ThreeModel p, V ≠ 0 := by
-    have : Nontrivial (TangentSpace ThreeModel p) :=
-      inferInstanceAs (Nontrivial ThreeSpace)
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
+  have hric := DifferentialGeometry.Geometry.Comparison.ricci_lower_of_sectionalBoundedBelowAt
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g p hsec
+  obtain ⟨V, hV⟩ : ∃ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p, V ≠ 0 := by
+    have : Nontrivial (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) :=
+      inferInstanceAs (Nontrivial DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
     exact exists_ne 0
   have hpos : 0 < g.inner p V V := g.pos p V hV
   have h1 := hric V
@@ -45,11 +45,11 @@ theorem not_sectionalBoundedBelowAt_of_defect (g : SmoothRiemannianMetric ThreeM
   nlinarith [mul_pos hpos (by linarith : (0:ℝ) < 1/4 - sSup (defectSet g p))]
 
 omit [SigmaCompactSpace M] in
-theorem curvatureRadius_le_five_of_defect (g : SmoothRiemannianMetric ThreeModel M)
+theorem curvatureRadius_le_five_of_defect (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M)
     (p : M) (hdef : sSup (defectSet g p) < 1 / 4) :
-    curvatureRadius g p ≤ ENNReal.ofReal 5 := by
+    CurvatureRadius.curvatureRadius g p ≤ ENNReal.ofReal 5 := by
   have hn := not_sectionalBoundedBelowAt_of_defect g p hdef
-  unfold curvatureRadius
+  unfold CurvatureRadius.curvatureRadius
   refine iSup_le fun r => iSup_le fun hr => iSup_le fun hball => ?_
   by_contra hlt
   push Not at hlt
@@ -70,7 +70,7 @@ end DifferentialGeometry.RicciFlow.LongTime
 end
 end
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 set_option autoImplicit false
 
@@ -79,7 +79,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -87,7 +87,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem LateCutFamily.thin_collapse {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem LateCutFamily.thin_collapse {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (c : ConnectedComponents (slices j).stage.Carrier)
@@ -121,7 +121,7 @@ theorem trigger_numeric {v a w' w₁ ρ : ℝ} (hv : 0 < v) (ha : 0 < a) (hw'pos
   have : 0 < v * a ^ 3 := by positivity
   linarith
 
-theorem LateCutFamily.trigger_false {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem LateCutFamily.trigger_false {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices) (j : ℕ)
     (c : ConnectedComponents (slices j).stage.Carrier)
@@ -129,22 +129,22 @@ theorem LateCutFamily.trigger_false {P : OrientedThreeStage.{u}} {g : P.Metric}
     (p : ((L.decomposition j c).component i).Carrier) {v a w' w₁ b r : ℝ}
     (hv : 0 < v) (ha : 0 < a) (hab : a ≤ b) (hbr : b ≤ r) (hw'pos : 0 < w')
     (hw₁ : w₁ = v * a ^ 3 / 125) (hw'₁ : w' ≤ w₁ / 2)
-    (hrR : ENNReal.ofReal r < curvatureRadius (L.metric j c i) p)
-    (hRD : curvatureRadius (L.metric j c i) p <
+    (hrR : ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j c i) p)
+    (hRD : CurvatureRadius.curvatureRadius (L.metric j c i) p <
       distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p)
     (hcol : volumeCollapsedAtCurvatureScale (L.metric j c i) w' p)
-    (hseedvol : ENNReal.ofReal (v * a ^ 3) ≤ Geometry.Collapse.ballVolume (slices j).normalizedMetric
+    (hseedvol : ENNReal.ofReal (v * a ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (slices j).normalizedMetric
       (cutPieceMap (L.decomposition j c) i p).val a)
-    (hR5 : curvatureRadius (slices j).normalizedMetric
+    (hR5 : CurvatureRadius.curvatureRadius (slices j).normalizedMetric
       (cutPieceMap (L.decomposition j c) i p).val ≤ ENNReal.ofReal 5) : False := by
-  have hRp : curvatureRadius (L.metric j c i) p ≤ ENNReal.ofReal 5 := by
+  have hRp : CurvatureRadius.curvatureRadius (L.metric j c i) p ≤ ENNReal.ofReal 5 := by
     rw [← LongTime.LateCutFamily.cutPiece_normalized_radius L j c i p hRD]
     exact hR5
-  have hfin : curvatureRadius (L.metric j c i) p ≠ ⊤ := L.finite_scales j c i hthin p
-  obtain ⟨ρ, hρeq⟩ : ∃ ρ : ℝ, curvatureRadius (L.metric j c i) p = ENNReal.ofReal ρ :=
+  have hfin : CurvatureRadius.curvatureRadius (L.metric j c i) p ≠ ⊤ := L.finite_scales j c i hthin p
+  obtain ⟨ρ, hρeq⟩ : ∃ ρ : ℝ, CurvatureRadius.curvatureRadius (L.metric j c i) p = ENNReal.ofReal ρ :=
     ⟨_, (ENNReal.ofReal_toReal hfin).symm⟩
   have hρpos : 0 < ρ := by
-    have := curvatureRadius_pos (L.metric j c i) p
+    have := CurvatureRadius.curvatureRadius_pos (L.metric j c i) p
     rw [hρeq] at this
     exact ENNReal.ofReal_pos.mp this
   have hρ5 : ρ ≤ 5 := by
@@ -160,14 +160,14 @@ theorem LateCutFamily.trigger_false {P : OrientedThreeStage.{u}} {g : P.Metric}
       distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p :=
     lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (hab.trans hbr)) (hrR.trans hRD)
   obtain ⟨-, hva, -⟩ := LongTime.LateCutFamily.cutPiece_normalized_transfer_hd L j c i p a ha hraD
-  have hlow : ENNReal.ofReal (v * a ^ 3) ≤ Geometry.Collapse.ballVolume (L.metric j c i) p a := by
+  have hlow : ENNReal.ofReal (v * a ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j c i) p a := by
     rw [hva]; exact hseedvol
-  have hmono := Geometry.Collapse.ballVolume_mono (L.metric j c i) p harρ
+  have hmono := DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer.ballVolume_mono (L.metric j c i) p harρ
   have hchain := hlow.trans (hmono.trans hupper)
   rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at hchain
   exact trigger_numeric hv ha hw'pos hw₁ hw'₁ hρpos hρ5 hchain
 
-theorem LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (H : AnalyticSurgeryProfile F δ) (hneg : EventuallyNegativeScalar F)
@@ -181,8 +181,8 @@ theorem LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic {P : Oriente
         ∀ p : ((L.decomposition j c).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p →
-          ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j c i) p →
-            ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume (L.metric j c i) p r → r < b := by
+          ∀ r : ℝ, 0 < r → ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j c i) p →
+            ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j c i) p r → r < b := by
   intro w hw hwω b hb
   obtain ⟨c0, hc0, hseed⟩ := seed_scale_down.{u}
   set a : ℝ := min b 1 with ha
@@ -206,8 +206,8 @@ theorem LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic {P : Oriente
       ∃ p : ((L.decomposition j c).component i).Carrier,
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p ∧
-        ∃ r : ℝ, 0 < r ∧ ENNReal.ofReal r < curvatureRadius (L.metric j c i) p ∧
-          ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume (L.metric j c i) p r ∧ b ≤ r := by
+        ∃ r : ℝ, 0 < r ∧ ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j c i) p ∧
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j c i) p r ∧ b ≤ r := by
     intro ℓ
     obtain ⟨j, hj, c, i, hi, p, hD, r, hr, hrR, hvol, hbr⟩ := hno (max (max N1 N2) ℓ)
     exact ⟨j, hj, c, i, hi, p, hD, r, hr, hrR, hvol, hbr⟩
@@ -236,7 +236,7 @@ theorem LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic {P : Oriente
       (p ℓ) (r ℓ) (hr ℓ) (hrD ℓ)
     have hsec := h1 (hrR ℓ)
     have hvolr : ENNReal.ofReal (w * r ℓ ^ 3) ≤
-        Geometry.Collapse.ballVolume (slices (J ℓ)).normalizedMetric (x ℓ) (r ℓ) := by
+        DifferentialGeometry.Geometry.Measure.ballVolume (slices (J ℓ)).normalizedMetric (x ℓ) (r ℓ) := by
       rw [← h3]; exact hvol ℓ
     exact hseed (slices (J ℓ)).stage.Carrier (slices (J ℓ)).normalizedMetric (x ℓ) w (r ℓ) a hw
       hapos (hab.trans (hbr ℓ)) hsec hvolr
@@ -246,7 +246,7 @@ theorem LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic {P : Oriente
     change riemannianEDistOf _ (x ℓ) (x ℓ) < ENNReal.ofReal 1
     rw [riemannianEDistOf_self]; exact ENNReal.ofReal_pos.mpr one_pos
   have hdefect : NormalizedRicciDefect (S.slices ℓ) (S.point ℓ) < 1 / 4 := hℓ _ hxin
-  have hR5 : curvatureRadius (slices (J ℓ)).normalizedMetric (x ℓ) ≤ ENNReal.ofReal 5 :=
+  have hR5 : CurvatureRadius.curvatureRadius (slices (J ℓ)).normalizedMetric (x ℓ) ≤ ENNReal.ofReal 5 :=
     curvatureRadius_le_five_of_defect _ _ hdefect
   obtain ⟨A⟩ := hN1 (J ℓ) (hN1' ℓ) (c ℓ)
   have hcol := LongTime.LateCutFamily.thin_collapse L (J ℓ) (c ℓ) (i ℓ) w' A (hthin ℓ) (p ℓ) (hD ℓ)

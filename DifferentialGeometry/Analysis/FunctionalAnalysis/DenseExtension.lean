@@ -23,7 +23,7 @@ open scoped NNReal Topology
 
 namespace DifferentialGeometry.Analysis
 
-theorem ContinuousLinearMap.norm_fromCompletion
+theorem FunctionalAnalysis.norm_fromCompletion
     {X Y : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
     (f : X →L[ℝ] Y) : ‖f.fromCompletion‖ = ‖f‖ := by
@@ -241,7 +241,7 @@ theorem ContinuousOn.clm_apply_of_denseRange
     _ < (D + 1) * (ε / (D + 1)) := mul_lt_mul_of_pos_left hi hD
     _ = ε := by field_simp
 
-theorem AEStronglyMeasurable.clm_apply_of_denseRange
+theorem FunctionalAnalysis.clm_apply_of_denseRange
     {𝕜 ι P X Y : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
     [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y]
@@ -259,7 +259,7 @@ theorem AEStronglyMeasurable.clm_apply_of_denseRange
   exact aestronglyMeasurable_of_tendsto_ae atTop (fun m => hFj (i m))
     (Eventually.of_forall fun p => (F p).continuous.continuousAt.tendsto.comp hji)
 
-theorem AEStronglyMeasurable.clm_apply₂_of_denseRange
+theorem FunctionalAnalysis.clm_apply₂_of_denseRange
     {𝕜 ι κ P X Y Z : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
     [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y]
@@ -272,10 +272,10 @@ theorem AEStronglyMeasurable.clm_apply₂_of_denseRange
     AEStronglyMeasurable (fun p ↦ F p x z) μ := by
   have hleft (i : ι) :
       AEStronglyMeasurable (fun p ↦ F p (j i) z) μ :=
-    AEStronglyMeasurable.clm_apply_of_denseRange hk (hFj i) z
+    FunctionalAnalysis.clm_apply_of_denseRange hk (hFj i) z
   have hright :
       AEStronglyMeasurable (fun p ↦ (F p).flip z x) μ :=
-    AEStronglyMeasurable.clm_apply_of_denseRange hj hleft x
+    FunctionalAnalysis.clm_apply_of_denseRange hj hleft x
   simpa only [ContinuousLinearMap.flip_apply] using hright
 
 end DifferentialGeometry.Analysis

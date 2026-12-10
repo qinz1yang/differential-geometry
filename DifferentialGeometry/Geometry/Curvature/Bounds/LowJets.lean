@@ -15,21 +15,15 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature.Bounds
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -67,16 +61,16 @@ theorem uniformRicSup
   have hB0 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) * (Λ - 1) + 2 * Λ :=
     add_nonneg (mul_nonneg (Nat.cast_nonneg _) hΛ1) (by linarith)
   obtain ⟨C, hC0, hC⟩ :=
-    exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope (I := I) (M := M)
+    Analysis.Calculus.MetricPerturbation.exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope (I := I) (M := M)
       gBase (δ₀ := Λ - 1) (by linarith : Λ - 1 < 1)
       ((Module.finrank ℝ E : ℝ) * (Λ - 1) + 2 * Λ) hB0
   refine ⟨Λ * C, mul_nonneg hΛ0.le hC0, ?_⟩
   intro x v
   have hbase := hC g₀ (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) (δ := Λ - 1)
     (le_of_eq (max_eq_left hΛ1).symm)
-    (Geometry.Metric.metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp)
-    (fun y a b => Geometry.Metric.metricDifference_tie (I := I) (M := M) gBase g₀ y a b) x
-    (Geometry.Metric.metricDifference_jetEnvelope_le (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x) v
+    (Analysis.Calculus.MetricPerturbation.metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp)
+    (fun y a b => Analysis.Calculus.MetricPerturbation.metricDifference_tie (I := I) (M := M) gBase g₀ y a b) x
+    (Analysis.Calculus.MetricPerturbation.metricDifference_jetEnvelope_le (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x) v
   set R : TangentSpace I x := ricEndoRaisedFib (I := I) g₀ x v with hR
   have hout : g₀.inner x R R ≤ Λ * gBase.inner x R R := (hcomp x R).2
   have hin : gBase.inner x v v ≤ Λ * g₀.inner x v v :=
@@ -88,13 +82,13 @@ theorem uniformRicSup
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hin (sq_nonneg C)) hΛ0.le
     _ = (Λ * C) ^ 2 * g₀.inner x v v := by ring
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] TensorField.tensorRSSpaceNormedAddCommGroup
+  TensorField.tensorRSSpaceNormedSpace in
 noncomputable def connectionDifferenceZeroC (Λ : ℝ) : ℝ :=
   3 / 2 * Λ ^ 3 * Λ
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] TensorField.tensorRSSpaceNormedAddCommGroup
+  TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem connectionDifferenceSup_le
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -104,19 +98,19 @@ theorem connectionDifferenceSup_le
     (hjet1 : MetricCovDerivOrderBoundOn Set.univ 1 g₀ gBase Λ) :
     ∀ (x : M) (v w : TangentSpace I x),
       Real.sqrt (gBase.inner x
-          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
-          (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x v w)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x v w)) ≤
         connectionDifferenceZeroC Λ * Real.sqrt (gBase.inner x v v) *
           Real.sqrt (gBase.inner x w w) := by
   have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
     ⟨hΛ, fun x _ => hcomp x⟩
   intro x v w
-  have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
-  unfold DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
+  have h := Convergence.connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
+  unfold DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference
   simpa [connectionDifferenceZeroC, mul_assoc, mul_left_comm, mul_comm] using h
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] TensorField.tensorRSSpaceNormedAddCommGroup
+  TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem uniformConnectionDifferenceSup
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -127,21 +121,21 @@ theorem uniformConnectionDifferenceSup
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (x : M) (v w : TangentSpace I x),
         Real.sqrt (gBase.inner x
-            (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)
-            (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference (I := I) g₀ gBase x v w)) ≤
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x v w)
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ gBase x v w)) ≤
           C * Real.sqrt (gBase.inner x v v) * Real.sqrt (gBase.inner x w w) := by
   refine ⟨connectionDifferenceZeroC Λ, ?_, ?_⟩
   · dsimp [connectionDifferenceZeroC]
     positivity
   · exact connectionDifferenceSup_le (I := I) (M := M) gBase g₀ hΛ hcomp hjet1
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] TensorField.tensorRSSpaceNormedAddCommGroup
+  TensorField.tensorRSSpaceNormedSpace in
 noncomputable def connectionDifferenceOneC (Λ : ℝ) : ℝ :=
   3 / 2 * Λ ^ 4 * (Λ + Λ * Λ ^ 2)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] TensorField.tensorRSSpaceNormedAddCommGroup
+  TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 theorem covConnectionDifference_le
@@ -167,11 +161,11 @@ theorem covConnectionDifference_le
     ⟨hΛ, fun x _ => hcomp x⟩
   intro x v w u
   simpa [connectionDifferenceOneC] using
-    covDerivConnectionDifference_gJet_le (I := I) hEq hjet1 hjet2
+    Convergence.covDerivConnectionDifference_gJet_le (I := I) hEq hjet1 hjet2
       (Set.mem_univ x) v w u
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] TensorField.tensorRSSpaceNormedAddCommGroup
+  TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 theorem uniformCovConnectionDifferenceSup
@@ -308,7 +302,7 @@ theorem uniformRicBilin
         |ricciTensor (I := I) g₀ x v w| ≤
           C * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
   obtain ⟨Kb, hKb0, hKb⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
   have hCd0 : 0 ≤ riemannDiffC Λ Λ Λ := by
     unfold riemannDiffC
     positivity
@@ -319,7 +313,7 @@ theorem uniformRicBilin
   · exact ricciBilin_of (I := I) (M := M) gBase g₀ hΛ
       hKb0 hKb hcomp hjet1 hjet2
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.Bounds
 
 end

@@ -17,9 +17,9 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 open DifferentialGeometry.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -43,7 +43,7 @@ theorem exists_shifted_buffered_maps_at_scale {N : Type*} [MetricSpace N] [Chart
         (j (k + i₀)).source,
       ∀ C : Set (⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
         IsCompact C → MetricCPConvergenceOn C 1
-          (fun k => PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
+          (fun k => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
           (g.restrictOpen _) (g.restrictOpen _))
     {R : ℝ} (hR : 0 < R) :
     ∃ i₀ : ℕ, ∃ hsub : ∀ k,
@@ -54,7 +54,7 @@ theorem exists_shifted_buffered_maps_at_scale {N : Type*} [MetricSpace N] [Chart
       (∀ k (x : (⟨Metric.ball n (11 * R), Metric.isOpen_ball⟩ : TopologicalSpace.Opens N))
           (v w : TangentSpace I x),
         (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2)
-          (PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))).inner
+          (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))).inner
             x v w =
           (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (gSeq (k + i₀))).inner
             (((openSubtypePartialDiffeomorph I _ hU).trans (j (k + i₀))) x)
@@ -63,7 +63,7 @@ theorem exists_shifted_buffered_maps_at_scale {N : Type*} [MetricSpace N] [Chart
       (∀ C : Set (⟨Metric.ball n (11 * R), Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
         IsCompact C → MetricCPConvergenceOn C 1
           (fun k => scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2)
-            (PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀))))
+            (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀))))
           ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).restrictOpen _)
           ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).restrictOpen _)) ∧
       Metric.closedBall n (10 * R) ⊆
@@ -87,7 +87,7 @@ theorem exists_shifted_buffered_maps_at_scale {N : Type*} [MetricSpace N] [Chart
       intro u
       rw [hfun, mfderiv_comp x hjd hvd, ContinuousLinearMap.comp_apply,
         mfderiv_subtype_val_apply]
-    rw [scaleMetric_inner, scaleMetric_inner, PartialDiffeomorph.pullbackMetricOn_inner, hmf v,
+    rw [scaleMetric_inner, scaleMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner, hmf v,
       hmf w]
     rfl
   · rw [restrictOpen_scaleMetric g hc U]
@@ -101,16 +101,16 @@ theorem identity_buffered_maps_at_scale {N : Type*} [MetricSpace N] [ChartedSpac
     [IsManifold I ∞ N] (g : SmoothRiemannianMetric I N) (n : N) {R : ℝ} (hR : 0 < R) :
     ∃ hU : Nonempty (⟨Metric.ball n (11 * R), Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
       ((openSubtypePartialDiffeomorph I _ hU).trans
-        (DifferentialGeometry.PartialDiffeomorph.refl (I := I) N)).source = univ ∧
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := I) N)).source = univ ∧
       Metric.closedBall n (10 * R) ⊆ Metric.ball n (11 * R) := by
   obtain ⟨i₀, -, hU, hsrc, -, -, hball⟩ := exists_shifted_buffered_maps_at_scale (M := fun _ => N)
-    g (fun _ => g) n (fun _ => DifferentialGeometry.PartialDiffeomorph.refl (I := I) N)
+    g (fun _ => g) n (fun _ => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := I) N)
     (fun r _ => ⟨0, fun _ => subset_univ _, fun C _ => by
       intro ε hε
       refine ⟨0, fun k _ => ?_⟩
-      simp only [DifferentialGeometry.PartialDiffeomorph.pullbackMetricOn_refl]
+      simp only [DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_refl]
       rw [metricDerivNormSupOn_self]
       exact hε⟩) hR
   exact ⟨hU, hsrc i₀, hball⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

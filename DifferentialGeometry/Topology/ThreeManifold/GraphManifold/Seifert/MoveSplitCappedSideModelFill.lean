@@ -81,9 +81,9 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-theorem le_norm_sub_of_level (l : Fin 3) (t : Bool) {w : ℂ} (hw : sgnR t * stripLevel l w < 3) :
+theorem le_norm_sub_of_level (l : Fin 3) (t : Bool) {w : ℂ} (hw : MoveSplitCappedCharts.sgnR t * stripLevel l w < 3) :
     (sideData l t).famR 3 ≤ ‖w - (sideData l t).famC 3‖ := by
   by_contra hc
   push Not at hc
@@ -92,7 +92,7 @@ theorem le_norm_sub_of_level (l : Fin 3) (t : Bool) {w : ℂ} (hw : sgnR t * str
   · push Not at hw0
     obtain ⟨hl, rfl⟩ := hw0
     have hO : IsOpen {z : ℂ | ‖z - (sideData l t).famC 3‖ < (sideData l t).famR 3 ∧
-        sgnR t * stripLevel l z < 3} :=
+        MoveSplitCappedCharts.sgnR t * stripLevel l z < 3} :=
       (isOpen_lt (continuous_norm.comp (continuous_id.sub continuous_const)) continuous_const).inter
         (isOpen_lt (continuous_const.mul (contDiff_stripLevel l).continuous) continuous_const)
     obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hO 0 ⟨hc, hw⟩
@@ -106,20 +106,20 @@ theorem le_norm_sub_of_level (l : Fin 3) (t : Bool) {w : ℂ} (hw : sgnR t * str
     linarith [three_lt_of_inside_port l t (fun _ => hz0) hm.1.le, hm.2]
 
 theorem three_lt_level_of_ge (l : Fin 3) (t : Bool) {u : Circle} {ρ : ℝ} (h : 5 / 2 ≤ ρ)
-    (h3 : ρ ≤ 3) : 3 < sgnR t * stripLevel l ((sideData l t).point (u, ρ)) := by
+    (h3 : ρ ≤ 3) : 3 < MoveSplitCappedCharts.sgnR t * stripLevel l ((sideData l t).point (u, ρ)) := by
   rw [sideData_point_collar l t h (by linarith)]
   refine (lt_sgnR_mul_stripLevel l t ?_).2
-  exact planarCollarFormula_mem_outerCollarRegion _ _ (by unfold collarDepth; linarith)
-    (by unfold collarDepth; linarith)
+  exact planarCollarFormula_mem_outerCollarRegion _ _ (by unfold MoveSplitCappedSideModelFamily.collarDepth; linarith)
+    (by unfold MoveSplitCappedSideModelFamily.collarDepth; linarith)
 
 def levelDisc (l : Fin 3) (t : Bool) : Set ℂ :=
-  {w | ‖w‖ ≤ vRadius l 0 ∧ sgnR t * stripLevel l w < 2}
+  {w | ‖w‖ ≤ MoveSplitCappedSideModelFamily.vRadius l 0 ∧ MoveSplitCappedCharts.sgnR t * stripLevel l w < 2}
 
 def levelArc (l : Fin 3) (t : Bool) (Y : ℝ) : ℂ :=
-  ((sgnR t * Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2) : ℝ) : ℂ) + Y • Complex.I
+  ((MoveSplitCappedCharts.sgnR t * Real.sqrt (MoveSplitCappedSideModelFamily.vRadius l 0 ^ 2 - Y ^ 2) : ℝ) : ℂ) + Y • Complex.I
 
 theorem levelArc_re (l : Fin 3) (t : Bool) (Y : ℝ) :
-    (levelArc l t Y).re = sgnR t * Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2) := by
+    (levelArc l t Y).re = MoveSplitCappedCharts.sgnR t * Real.sqrt (MoveSplitCappedSideModelFamily.vRadius l 0 ^ 2 - Y ^ 2) := by
   simp [levelArc]
 
 theorem levelArc_im (l : Fin 3) (t : Bool) (Y : ℝ) : (levelArc l t Y).im = Y := by
@@ -138,27 +138,27 @@ theorem stripLevel_affine (l : Fin 3) {w w' : ℂ} (him : w.im = w'.im) {a c : �
   rw [stripLevel_eq, stripLevel_eq, stripLevel_eq, him', hre, ← him, mul_div_assoc',
     mul_div_assoc', ← add_div]
   congr 1
-  linear_combination (-(stripCenter l * stripBump w.im)) * hac
+  linear_combination (-(MoveSplitCappedProfile.stripCenter l * MoveSplitCappedProfile.stripBump w.im)) * hac
 
-theorem levelArc_mem (l : Fin 3) (t : Bool) {Y : ℝ} (hY : |Y| ≤ vRadius l 0) :
+theorem levelArc_mem (l : Fin 3) (t : Bool) {Y : ℝ} (hY : |Y| ≤ MoveSplitCappedSideModelFamily.vRadius l 0) :
     levelArc l t Y ∈ levelDisc l t := by
   have hR := two_le_vRadius l (le_refl 0) (by norm_num)
-  have hY2 : Y ^ 2 ≤ vRadius l 0 ^ 2 := by
+  have hY2 : Y ^ 2 ≤ MoveSplitCappedSideModelFamily.vRadius l 0 ^ 2 := by
     rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg Y) hY 2
   have hs := Real.sq_sqrt (sub_nonneg.mpr hY2)
   refine ⟨?_, ?_⟩
-  · have e : ‖levelArc l t Y‖ ^ 2 = vRadius l 0 ^ 2 := by
+  · have e : ‖levelArc l t Y‖ ^ 2 = MoveSplitCappedSideModelFamily.vRadius l 0 ^ 2 := by
       rw [Complex.sq_norm, Complex.normSq_apply, levelArc_re, levelArc_im]
-      have := sgnR_mul_self t
+      have := MoveSplitCappedCharts.sgnR_mul_self t
       nlinarith only [this, hs, hY2]
-    have hle : 0 ≤ vRadius l 0 := le_trans (by norm_num : (0 : ℝ) ≤ 2) hR
+    have hle : 0 ≤ MoveSplitCappedSideModelFamily.vRadius l 0 := le_trans (by norm_num : (0 : ℝ) ≤ 2) hR
     have hnorm := (pow_left_inj₀ (norm_nonneg _) hle two_ne_zero).mp e
     linarith only [hnorm]
   · rw [stripLevel_eq, levelArc_re, levelArc_im]
     have hW := stripWidth_pos Y
-    have hden : 0 < tubeSlope * stripWidth Y := mul_pos (by norm_num [tubeSlope]) hW
+    have hden : 0 < MoveSplitCappedProfile.tubeSlope * MoveSplitCappedProfile.stripWidth Y := mul_pos (by norm_num [MoveSplitCappedProfile.tubeSlope]) hW
     have key :
-        sgnR t * (stripCenter l * stripBump Y) - Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2) ≤ 0 := by
+        MoveSplitCappedCharts.sgnR t * (MoveSplitCappedProfile.stripCenter l * MoveSplitCappedProfile.stripBump Y) - Real.sqrt (MoveSplitCappedSideModelFamily.vRadius l 0 ^ 2 - Y ^ 2) ≤ 0 := by
       by_cases h1 : 1 ≤ |Y|
       · simp only [stripBump_of_one_le h1, mul_zero, zero_sub, neg_nonpos]
         exact Real.sqrt_nonneg _
@@ -166,26 +166,26 @@ theorem levelArc_mem (l : Fin 3) (t : Bool) {Y : ℝ} (hY : |Y| ≤ vRadius l 0)
         have hc := abs_stripCenter_le l
         have hB0 := stripBump_nonneg Y
         have hB1 := stripBump_le_one Y
-        have hcb : sgnR t * (stripCenter l * stripBump Y) ≤ 1 / 4 := by
-          have : |sgnR t * (stripCenter l * stripBump Y)| ≤ 1 / 4 := by
+        have hcb : MoveSplitCappedCharts.sgnR t * (MoveSplitCappedProfile.stripCenter l * MoveSplitCappedProfile.stripBump Y) ≤ 1 / 4 := by
+          have : |MoveSplitCappedCharts.sgnR t * (MoveSplitCappedProfile.stripCenter l * MoveSplitCappedProfile.stripBump Y)| ≤ 1 / 4 := by
             rw [SplitCharts.abs_sgnR_mul, abs_mul, abs_of_nonneg hB0]
-            nlinarith only [hc, hB0, hB1, abs_nonneg (stripCenter l)]
+            nlinarith only [hc, hB0, hB1, abs_nonneg (MoveSplitCappedProfile.stripCenter l)]
           exact (abs_le.mp this).2
         have hY1 : Y ^ 2 < 1 := by rw [← sq_abs]; nlinarith only [h1, abs_nonneg Y]
-        have hsq : 1 / 4 ≤ Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2) := by
+        have hsq : 1 / 4 ≤ Real.sqrt (MoveSplitCappedSideModelFamily.vRadius l 0 ^ 2 - Y ^ 2) := by
           rw [show (1 / 4 : ℝ) = Real.sqrt ((1 / 4) ^ 2) by rw [Real.sqrt_sq (by norm_num)]]
           exact Real.sqrt_le_sqrt (by nlinarith only [hR, hY1])
         linarith only [hcb, hsq]
     rw [← mul_div_assoc, div_lt_iff₀ hden]
-    have := sgnR_mul_self t
-    have e : sgnR t * (stripCenter l * stripBump Y - sgnR t * Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2)) =
-        sgnR t * (stripCenter l * stripBump Y) - Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2) := by
-      linear_combination (-Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2)) * this
+    have := MoveSplitCappedCharts.sgnR_mul_self t
+    have e : MoveSplitCappedCharts.sgnR t * (MoveSplitCappedProfile.stripCenter l * MoveSplitCappedProfile.stripBump Y - MoveSplitCappedCharts.sgnR t * Real.sqrt (MoveSplitCappedSideModelFamily.vRadius l 0 ^ 2 - Y ^ 2)) =
+        MoveSplitCappedCharts.sgnR t * (MoveSplitCappedProfile.stripCenter l * MoveSplitCappedProfile.stripBump Y) - Real.sqrt (MoveSplitCappedSideModelFamily.vRadius l 0 ^ 2 - Y ^ 2) := by
+      linear_combination (-Real.sqrt (MoveSplitCappedSideModelFamily.vRadius l 0 ^ 2 - Y ^ 2)) * this
     rw [e]
     linarith only [key, hden]
 
 theorem isPreconnected_levelDisc (l : Fin 3) (t : Bool) : IsPreconnected (levelDisc l t) := by
-  let R := vRadius l 0
+  let R := MoveSplitCappedSideModelFamily.vRadius l 0
   have hR := two_le_vRadius l (le_refl 0) (by norm_num)
   let Γ := levelArc l t '' Icc (-R) R
   have hcont : Continuous (levelArc l t) := by
@@ -212,10 +212,10 @@ theorem isPreconnected_levelDisc (l : Fin 3) (t : Bool) : IsPreconnected (levelD
             nlinarith only [hw'm.1, hw.1, ha, hc, hac]
         _ = R := by rw [← add_mul, hac, one_mul]
     · rw [stripLevel_affine l (by rw [hw', levelArc_im]) hac]
-      have hx : sgnR t * stripLevel l w < 2 := hw.2
-      have hy : sgnR t * stripLevel l w' < 2 := hw'm.2
-      have e : sgnR t * (a * stripLevel l w + c * stripLevel l w') =
-          a * (sgnR t * stripLevel l w) + c * (sgnR t * stripLevel l w') := by ring
+      have hx : MoveSplitCappedCharts.sgnR t * stripLevel l w < 2 := hw.2
+      have hy : MoveSplitCappedCharts.sgnR t * stripLevel l w' < 2 := hw'm.2
+      have e : MoveSplitCappedCharts.sgnR t * (a * stripLevel l w + c * stripLevel l w') =
+          a * (MoveSplitCappedCharts.sgnR t * stripLevel l w) + c * (MoveSplitCappedCharts.sgnR t * stripLevel l w') := by ring
       rw [e]
       rcases eq_or_lt_of_le ha with h0 | hpos
       · rw [← h0] at hac ⊢
@@ -230,7 +230,7 @@ theorem isPreconnected_levelDisc (l : Fin 3) (t : Bool) : IsPreconnected (levelD
 
 theorem isPreconnected_levelPoints (l : Fin 3) (t : Bool) :
     IsPreconnected {p : Circle × ℝ | p.2 ∈ Icc (0 : ℝ) 3 ∧
-      sgnR t * stripLevel l ((sideData l t).point p) < 2} := by
+      MoveSplitCappedCharts.sgnR t * stripLevel l ((sideData l t).point p) < 2} := by
   let K : Set (Circle × ℝ) := univ ×ˢ Icc (0 : ℝ) 3
   have hKc : IsCompact K := isCompact_univ.prod isCompact_Icc
   have : CompactSpace K := isCompact_iff_compactSpace.mp hKc
@@ -238,9 +238,9 @@ theorem isPreconnected_levelPoints (l : Fin 3) (t : Bool) :
   have hPc : Continuous P := (sideData l t).continuousOn_point.domRestrict
   have hPi : Injective P := fun k k' he => Subtype.ext ((sideData l t).point_injOn k.2 k'.2 he)
   have hemb : Topology.IsClosedEmbedding P := hPc.isClosedEmbedding hPi
-  let S' : Set K := {k | sgnR t * stripLevel l (P k) < 2}
+  let S' : Set K := {k | MoveSplitCappedCharts.sgnR t * stripLevel l (P k) < 2}
   have h0 : (sideData l t).famC 0 = 0 := (sideData l t).famC_of_le (by norm_num)
-  have hr0 : (sideData l t).famR 0 = vRadius l 0 := by
+  have hr0 : (sideData l t).famR 0 = MoveSplitCappedSideModelFamily.vRadius l 0 := by
     rw [(sideData l t).famR_of_le (by norm_num), mul_zero]
   have himg : P '' S' = levelDisc l t := by
     ext w
@@ -252,7 +252,7 @@ theorem isPreconnected_levelPoints (l : Fin 3) (t : Bool) :
       rw [h0, hr0, sub_zero] at this
       exact this
     · rintro ⟨hw1, hw2⟩
-      have h3 := le_norm_sub_of_level l t (by linarith : sgnR t * stripLevel l w < 3)
+      have h3 := le_norm_sub_of_level l t (by linarith : MoveSplitCappedCharts.sgnR t * stripLevel l w < 3)
       have hw0 : ‖w - (sideData l t).famC 0‖ ≤ (sideData l t).famR 0 := by
         rw [h0, hr0, sub_zero]
         exact hw1
@@ -261,7 +261,7 @@ theorem isPreconnected_levelPoints (l : Fin 3) (t : Bool) :
         (sideData l t).continuousOn_famR (fun _ hρ => (sideData l t).famR_pos hρ)
         (fun _ hρ => (sideData l t).famA_lt' hρ) hw0 h3
       refine ⟨⟨p, ⟨mem_univ _, hp⟩⟩, ?_, hpe⟩
-      change sgnR t * stripLevel l ((sideData l t).point p) < 2
+      change MoveSplitCappedCharts.sgnR t * stripLevel l ((sideData l t).point p) < 2
       change (sideData l t).point p = w at hpe
       rw [hpe]
       exact hw2
@@ -277,13 +277,13 @@ theorem isPreconnected_levelPoints (l : Fin 3) (t : Bool) :
   · rintro ⟨k, hk, rfl⟩
     exact ⟨k.2.2, hk⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
 
 theorem continuousOn_sideLevel (t : Bool) :
@@ -475,4 +475,4 @@ theorem exists_capFill (t : Bool) :
 
 end Lift
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

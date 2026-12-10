@@ -10,8 +10,7 @@ public section
 noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.VectorField
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Operator
@@ -32,7 +31,7 @@ theorem exists_ambient_least_ricci_field_close_to_gradient_from_neck_chart
     (Q : ℝ) (hQ : 0 < Q) {U : Set O} (hU : IsOpen U)
     (ε : ℝ) (hε : ε < 1 / 200000)
     (hsmall : ∀ x ∈ U, ∀ k : ℕ, k ≤ 2 →
-      metricDerivNorm k (Diffeomorph.pullbackMetricCross (scaleMetric Q hQ (g.restrictOpen V)) Φ)
+      metricDerivNorm k (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric Q hQ (g.restrictOpen V)) Φ)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen O)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen O) x ≤ ε) :
     let uV : V → ℝ := fun y ↦ (Real.sqrt Q)⁻¹ * (Φ.symm y : Metric.sphere (0 : E) 1 × ℝ).2
@@ -52,7 +51,7 @@ theorem exists_ambient_least_ricci_field_close_to_gradient_from_neck_chart
     rw [show Module.finrank ℝ E = 2 + 1 from Fact.out]
     norm_num)
   let : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ((𝓡 2).prod 𝓘(ℝ)) O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ((𝓡 2).prod 𝓘(ℝ)) O.isOpen)
   have hrange : range (Φ : O → V) = univ := Φ.surjective.range_eq
   let : SigmaCompactSpace V := isSigmaCompact_univ_iff.mp
     (hrange ▸ isSigmaCompact_range Φ.continuous)
@@ -113,7 +112,7 @@ theorem exists_ambient_least_ricci_field_from_neck_chart
     (Q : ℝ) (hQ : 0 < Q) {U : Set O} (hU : IsOpen U)
     (ε : ℝ) (hε : ε < 1 / 200000)
     (hsmall : ∀ x ∈ U, ∀ k : ℕ, k ≤ 2 →
-      metricDerivNorm k (Diffeomorph.pullbackMetricCross (scaleMetric Q hQ (g.restrictOpen V)) Φ)
+      metricDerivNorm k (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric Q hQ (g.restrictOpen V)) Φ)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen O)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen O) x ≤ ε) :
     let uV : V → ℝ := fun y ↦ (Real.sqrt Q)⁻¹ * (Φ.symm y : Metric.sphere (0 : E) 1 × ℝ).2

@@ -52,11 +52,11 @@ theorem gradFun_restricted_height_eq_restrictedCylinderAxis
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens (M × ℝ)) (x : U) :
     DifferentialGeometry.Geometry.Operator.gradFun ((cylinderMetric g).restrictOpen U)
       (fun y : U ↦ (y : M × ℝ).2) x = restrictedCylinderAxis U x := by
-  apply DifferentialGeometry.Geometry.Operator.metricFlatLinear_injective
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective
     ((cylinderMetric g).restrictOpen U) x
   ext v
-  rw [DifferentialGeometry.Geometry.Operator.metricFlatLinear_apply,
-    DifferentialGeometry.Geometry.Operator.metricFlatLinear_apply,
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply,
+    DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply,
     DifferentialGeometry.Geometry.Operator.inner_gradFun,
     restrictedCylinderAxis_inner]
   rfl

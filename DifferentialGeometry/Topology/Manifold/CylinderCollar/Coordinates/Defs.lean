@@ -31,12 +31,12 @@ namespace DifferentialGeometry.Topology.Manifold
 abbrev SphereCylinder := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ
 abbrev SphereCylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
-abbrev Coordinates.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev Coordinates.S2 := Metric.sphere (0 : Coordinates.E3) 1
+abbrev CylinderCollar.Coordinates.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CylinderCollar.Coordinates.S2 := Metric.sphere (0 : Coordinates.E3) 1
 
-def cylinderExponentialChart (v : Coordinates.S2) : PartialDiffeomorph SphereCylinderModel (𝓡 3) SphereCylinder Coordinates.E3 ∞ :=
+def cylinderExponentialChart (v : CylinderCollar.Coordinates.S2) : PartialDiffeomorph SphereCylinderModel (𝓡 3) SphereCylinder CylinderCollar.Coordinates.E3 ∞ :=
   (sphereProdRealDiffeomorphPunctured (n := 2) v).toPartialDiffeomorph.trans
-    (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) (puncturedSpace Coordinates.E3)
+    (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) (puncturedSpace CylinderCollar.Coordinates.E3)
       ⟨⟨v.val, ne_zero_of_mem_unit_sphere v⟩⟩)
 
 end DifferentialGeometry.Topology.Manifold

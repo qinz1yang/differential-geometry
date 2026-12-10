@@ -10,17 +10,16 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle Filter
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle Filter
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
@@ -158,7 +157,7 @@ theorem exists_pointed_line_of_approximate_opposite_rays
     exact (halphaBall r (2 * r + 1) hr (by linarith)).and
       (hbetaBall r (2 * r + 1) hr (by linarith))
   obtain ⟨gamma, hgamma, hzero⟩ :=
-    DifferentialGeometry.Geometry.Topology.exists_isometry_of_approximate_opposite_rays
+    DifferentialGeometry.Geometry.Comparison.Splitting.exists_isometry_of_approximate_opposite_rays
       a b (K := {L.basepoint}) (isCompact_singleton)
       (fun k => (haCenter k).trans (hbCenter k).symm)
       (fun k => by simpa only [Set.mem_singleton_iff] using haCenter k) ha hb hab
@@ -273,7 +272,7 @@ theorem exists_pointed_line_of_asymptotically_isometric_curves_with_bounded_cent
     filter_upwards [eventually_ge_atTop N] with k hk
     simp only [a, ite_eq_left hk]
   obtain ⟨gamma, hgamma, _⟩ :=
-    DifferentialGeometry.Geometry.Topology.exists_isometry_of_approximate_distance_limits
+    DifferentialGeometry.Geometry.Comparison.Splitting.exists_isometry_of_approximate_distance_limits
       a (by simpa only [one_add_one_eq_two] using hcompact) haCenter ha
   refine ⟨gamma, hgamma, ?_⟩
   intro s t
@@ -378,6 +377,6 @@ theorem exists_pointed_line_of_growing_minimizing_segments
   intro k s hs t ht
   simp only [sub_zero, add_zero, one_mul, hsegment k s hs t ht, le_refl, and_self]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

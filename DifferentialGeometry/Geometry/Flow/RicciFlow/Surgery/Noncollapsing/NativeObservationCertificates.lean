@@ -36,18 +36,18 @@ theorem NativeEstimates.exists_outgoingSlab_of_lt_horizon
   generalize hj : K.toHistory.activeStage t = j at hdom ⊢
   cases j using Fin.lastCases with
   | last =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc] at hdom
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc] at hdom
     have hfinal : K.time (Fin.last K.eventCount) < K.horizon := hdom.1.trans_lt htop
     let G := (K.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl
     refine ⟨K.horizon, G, htop, le_rfl, K.horizon_slab_initial_metric hfinal, ?_, hEst.2 hfinal⟩
     intro v
-    exact (ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfinal) v).symm
+    exact (EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfinal) v).symm
   | cast i =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hdom
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hdom
     refine ⟨K.time i.succ, (K.toHistory.event i).incoming, hdom.2,
       K.toHistory.time_le_horizon_at i.succ, K.event_initial i, ?_, hEst.1 i⟩
     intro v
-    exact (ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i v).symm
+    exact (EventData.ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i v).symm
 
 theorem NativeEstimates.buffered_incoming_certificates
     {K : RetainedCoreHistory.{u}}

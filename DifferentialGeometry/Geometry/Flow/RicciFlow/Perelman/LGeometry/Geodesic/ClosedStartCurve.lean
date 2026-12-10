@@ -11,19 +11,18 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem isLRegularizedGeodesicOn_lPhaseCurve (S : SolutionFamily (I := I) (M := M))
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem isLRegularizedGeodesicOn_lPhaseCurve (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x0 : M) {z : ℝ → E × E} {K : Set ℝ} (hK : IsOpen K)
     (hz : ∀ s ∈ K, HasDerivAt z (lPhaseField S T x0 s (z s)) s ∧ T - s ^ 2 ∈ D.regular ∧
       (z s).1 ∈ interior (extChartAt I x0).target) :
@@ -31,14 +30,14 @@ theorem isLRegularizedGeodesicOn_lPhaseCurve (S : SolutionFamily (I := I) (M := 
   have hq : ∀ s ∈ K, HasDerivAt (fun r : ℝ => (z r).1) (z s).2 s := fun s hs => by
     simpa [lPhaseField, Function.comp_def] using
       hasFDerivAt_fst.comp_hasDerivAt s (hz s hs).1
-  have hvel : EqOn (fun s => lVelocity (I := I) (lPhaseCurve (I := I) x0 z) s)
+  have hvel : EqOn (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x0 z) s)
       (lPhaseVelocity (I := I) x0 z) K := fun s hs =>
     lPhase_velocity (I := I) x0 z s (hq s hs) (hz s hs).2.2
   intro s hs
   obtain ⟨hzs, hreg, hint⟩ := hz s hs
   have hv : HasDerivAt (fun r : ℝ => (z r).2) (lPhaseField S T x0 s (z s)).2 s := by
     simpa [Function.comp_def] using hasFDerivAt_snd.comp_hasDerivAt s hzs
-  have hfield : (fun r => lVelocity (I := I) (lPhaseCurve (I := I) x0 z) r) =ᶠ[𝓝 s]
+  have hfield : (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x0 z) r) =ᶠ[𝓝 s]
       lPhaseVelocity (I := I) x0 z := hvel.eventuallyEq_of_mem (hK.mem_nhds hs)
   refine ⟨hreg, lPhaseCurve_mdiff (I := I) x0 z s (hq s hs).differentiableAt hint, ?_, ?_⟩
   · exact (lPhaseVelocity_diff (I := I) x0 z s (hq s hs).differentiableAt
@@ -46,7 +45,7 @@ theorem isLRegularizedGeodesicOn_lPhaseCurve (S : SolutionFamily (I := I) (M := 
       (chartRepAt_eventuallyEq_of_eventuallyEq (I := I) (lPhaseCurve (I := I) x0 z) hfield)
   · calc
       covDerivAlong (I := I) (S.metric (T - s ^ 2)) (lPhaseCurve (I := I) x0 z)
-          (fun r => lVelocity (I := I) (lPhaseCurve (I := I) x0 z) r) s =
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x0 z) r) s =
         covDerivAlong (I := I) (S.metric (T - s ^ 2)) (lPhaseCurve (I := I) x0 z)
           (lPhaseVelocity (I := I) x0 z) s :=
         covDerivAlong_congr_of_eventuallyEq (I := I) _ _ hfield
@@ -71,9 +70,9 @@ private theorem contDiffAt_chartSeed {α : E × ℝ → M} {Z0 : E} {s0 : ℝ} (
     simpa only [Function.comp_def] using hF.comp Z0 hincl
   exact hpos.prodMk ((hF.fderiv contDiffAt_const (by simp)).clm_apply contDiffAt_const)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_lRegularizedFamily_of_start (S : SolutionFamily (I := I) (M := M))
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem exists_lRegularizedFamily_of_start (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {a c : ℝ} (hac : a < c)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
@@ -83,7 +82,7 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionFamily (I := I) (M := M)
     {T v : ℝ} (hv : 0 < v) (hstart : T - v ^ 2 = a) (x : M) {Z0 : TangentSpace I x}
     (hdom : Ico 0 v ⊆ lRegularizedDomain S D T x Z0) {ξ : TangentBundle I M}
     (hlim : Tendsto (fun s => (TotalSpace.mk' E (lRegularizedCurve S D T x Z0 s)
-      (lVelocity (I := I) (lRegularizedCurve S D T x Z0) s) : TangentBundle I M))
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z0) s) : TangentBundle I M))
       (𝓝[<] v) (𝓝 ξ)) :
     ∃ V : Set E, IsOpen V ∧ Z0 ∈ V ∧ ∃ δ : ℝ, 0 < δ ∧ ∃ β : E × ℝ → M,
       ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) I ∞ β (V ×ˢ Ioo (v - δ) (v + δ)) ∧
@@ -101,7 +100,7 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionFamily (I := I) (M := M)
     rw [(isOpen_extChartAt_target (I := I) x0).interior_eq]
     exact mem_extChartAt_target (I := I) x0
   let st : ℝ → E × E := fun s =>
-    (extChartAt I x0 (γ s), trivToE (I := I) x0 (γ s) (lVelocity (I := I) γ s))
+    (extChartAt I x0 (γ s), trivToE (I := I) x0 (γ s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) γ s))
   have hlim' := (e.tendsto_nhds_iff hξ).mp hlim
   have hproj : Tendsto γ (𝓝[<] v) (𝓝 x0) := hlim'.1
   have hbase : ∀ᶠ s in 𝓝[<] v, γ s ∈ (chartAt H x0).source :=
@@ -140,8 +139,8 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionFamily (I := I) (M := M)
   have hseed0 : sd Z0 = st s₁ := by
     have hgerm : (fun s => α (Z0, s)) =ᶠ[𝓝 s₁] γ :=
       hγα.symm.eventuallyEq_of_mem (hKo.mem_nhds hs₁K)
-    have hvel : lVelocity (I := I) (fun s => α (Z0, s)) s₁ = lVelocity (I := I) γ s₁ := by
-      simp only [lVelocity]
+    have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => α (Z0, s)) s₁ = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) γ s₁ := by
+      simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity]
       rw [hgerm.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I)]
       rfl
     have h := DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0 ((hcurves Z0 hZ0V).2.2 s₁ hs₁K).2.1 hsrcα
@@ -255,13 +254,13 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionFamily (I := I) (M := M)
       (hcurves Z hZ₁.1.1.1) hcurveZ
   have hαβg : (fun s => α (Z, s)) =ᶠ[𝓝 s₁] fun s => β₁ (Z, s) :=
     hαβ.eventuallyEq_of_mem ((hKo.inter hKfo).mem_nhds ⟨hs₁K, hs₁Kf⟩)
-  have hvelαβ : lVelocity (I := I) (fun s => β₁ (Z, s)) s₁ =
-      lVelocity (I := I) (fun s => α (Z, s)) s₁ := by
-    simp only [lVelocity]
+  have hvelαβ : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => β₁ (Z, s)) s₁ =
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => α (Z, s)) s₁ := by
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity]
     rw [hαβg.symm.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I)]
     rfl
-  have hvelη : lVelocity (I := I) (lPhaseCurve (I := I) x0 z) s₁ =
-      lVelocity (I := I) (fun s => α (Z, s)) s₁ := by
+  have hvelη : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x0 z) s₁ =
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => α (Z, s)) s₁ := by
     have hq : HasDerivAt (fun r : ℝ => (z r).1) (z s₁).2 s₁ := by
       simpa [lPhaseField, Function.comp_def] using hasFDerivAt_fst.comp_hasDerivAt s₁
         (hΨd (s₁, sd Z) hsdU s₁ (hwin s₁ hs₁L).1).1
@@ -270,7 +269,7 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionFamily (I := I) (M := M)
       rw [TangentBundle.trivializationAt_baseSet]
       exact hsrcZ
     have hseedZ : (sd Z).2 = trivToE (I := I) x0 (α (Z, s₁))
-        (lVelocity (I := I) (fun s => α (Z, s)) s₁) :=
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s => α (Z, s)) s₁) :=
       DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0 ((hcurves Z hZ₁.1.1.1).2.2 s₁ hs₁K).2.1 hsrcZ
     change trivFromE (I := I) x0 (lPhaseCurve (I := I) x0 z s₁) (z s₁).2 = _
     rw [hηs₁, hzs₁, hseedZ]
@@ -286,9 +285,9 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionFamily (I := I) (M := M)
     _ = lRegularizedCurve S D T x Z s :=
       (lRegularizedCurve_eqOn S hS T hKfo hKfc h0Kf hcurveZ hsKf).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem isOpen_setOf_tendsto_lRegularizedCurve_of_start (S : SolutionFamily (I := I) (M := M))
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem isOpen_setOf_tendsto_lRegularizedCurve_of_start (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {a c : ℝ} (hac : a < c)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
@@ -298,14 +297,14 @@ theorem isOpen_setOf_tendsto_lRegularizedCurve_of_start (S : SolutionFamily (I :
     {T v : ℝ} (hv : 0 < v) (hstart : T - v ^ 2 = a) (x : M) :
     IsOpen {Z : E | Ico 0 v ⊆ lRegularizedDomain S D T x Z ∧ ∃ ξ : TangentBundle I M,
       Tendsto (fun s => (TotalSpace.mk' E (lRegularizedCurve S D T x Z s)
-        (lVelocity (I := I) (lRegularizedCurve S D T x Z) s) : TangentBundle I M))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) s) : TangentBundle I M))
         (𝓝[<] v) (𝓝 ξ)} := by
   rw [isOpen_iff_mem_nhds]
   rintro Z0 ⟨hdom, ξ, hlim⟩
   obtain ⟨V, hVo, hZ0V, δ, hδ, β, hβ, hfam⟩ :=
     exists_lRegularizedFamily_of_start S hS hac hmetric hv hstart x hdom hlim
   refine mem_of_superset (hVo.mem_nhds hZ0V) fun Z hZ => ⟨(hfam Z hZ).1, _,
-    tendsto_lVelocity_lift_of_family hδ ?_ (hfam Z hZ).2⟩
+    DifferentialGeometry.Geometry.Metric.Defs.tendsto_lVelocity_lift_of_family hδ ?_ (hfam Z hZ).2⟩
   have hsec : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) ∞ (fun s : ℝ => (Z, s)) :=
     contMDiff_const.prodMk contMDiff_id
   exact hβ.comp hsec.contMDiffOn fun s hs => ⟨hZ, hs⟩

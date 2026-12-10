@@ -11,8 +11,8 @@ noncomputable section
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry
-namespace Geometry
+namespace DifferentialGeometry.Topology.Manifold.CurveChart
+
 
 variable {H M : Type*} [TopologicalSpace H] [TopologicalSpace M]
   [ChartedSpace H M]
@@ -36,5 +36,5 @@ theorem exists_chart_initial_segment
     hsub ⟨hac.le, le_rfl⟩
   exact ⟨c, hac, hc.2.2, fun s hs ↦ (hsub hs).1⟩
 
-end Geometry
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Manifold.CurveChart

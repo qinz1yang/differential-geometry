@@ -10,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -19,25 +19,25 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-local instance normalizedMetricControlTopology {D : RealTimeInterval}
+local instance normalizedMetricControlTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance normalizedMetricControlCharted {D : RealTimeInterval}
+local instance normalizedMetricControlCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance normalizedMetricControlSmooth {D : RealTimeInterval}
+local instance normalizedMetricControlSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance normalizedMetricControlC1 {D : RealTimeInterval}
+local instance normalizedMetricControlC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance normalizedMetricControlT2 {D : RealTimeInterval}
+private local instance normalizedMetricControlT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance normalizedMetricControlSigma {D : RealTimeInterval}
+private local instance normalizedMetricControlSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance normalizedMetricControlTangentT2 {D : RealTimeInterval}
+private local instance normalizedMetricControlTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
 
 private theorem terminal_scalar_ricci_bound
-    {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
+    {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
     {kappa C s : ℝ} (hK : KLim kappa F) (hs : s ≤ 0)
     (x : F.M) (hC : F.S.scalar 0 x ≤ C) (v : TangentSpace I x) :
     0 ≤ F.S.ricciAt s x (vec2 v v) ∧
@@ -49,7 +49,7 @@ private theorem terminal_scalar_ricci_bound
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := I) (F.S.metric s) x).mpr
     intro n c a b
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hK.nonnegativeCurvatureOperator s hscar x n c a b
   have hv : 0 ≤ (F.S.metric s).inner x v v := by
     by_cases hz : v = 0
@@ -65,7 +65,7 @@ private theorem terminal_scalar_ricci_bound
       (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hR (by norm_num)) hv)
 
 theorem KLim.metric_inner_le_exp_terminal_bound
-    {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
+    {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
     {kappa C s : ℝ} (hK : KLim kappa F) (hs : s ≤ 0)
     (x : F.M) (hC : F.S.scalar 0 x ≤ C) (v : TangentSpace I x) :
     (F.S.metric s).inner x v v ≤
@@ -96,7 +96,7 @@ theorem KLim.metric_inner_le_exp_terminal_bound
       mul_le_mul_of_nonneg_left hraw (Real.exp_pos _).le
 
 theorem KLim.ricci_le_exp_terminal_bound
-    {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
+    {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
     {kappa C s : ℝ} (hK : KLim kappa F) (hs : s ≤ 0)
     (x : F.M) (hC : F.S.scalar 0 x ≤ C) (v : TangentSpace I x) :
     0 ≤ F.S.ricciAt s x (vec2 v v) ∧
@@ -113,7 +113,7 @@ theorem KLim.ricci_le_exp_terminal_bound
     _ = _ := (mul_assoc _ _ _).symm
 
 theorem KLim.ricci_energy_bound_on_backward_slab
-    {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
+    {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
     {kappa C B a s : ℝ} (hK : KLim kappa F) (hs : s ∈ Icc a 0)
     (x : F.M) (hC : F.S.scalar 0 x ≤ C) (v : TangentSpace I x)
     (hB : (F.S.metric 0).inner x v v ≤ B) :
@@ -138,7 +138,7 @@ theorem KLim.ricci_energy_bound_on_backward_slab
 theorem exists_normalized_klim_backward_metric_constants [I.Boundaryless]
     (hdim : Module.finrank ℝ E = 3) (kappa : ℝ) :
     ∃ C : ℝ → ℝ, (∀ A, 0 < C A) ∧
-      ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ A s : ℝ, s ≤ 0 → ∀ y : F.M,
           riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤

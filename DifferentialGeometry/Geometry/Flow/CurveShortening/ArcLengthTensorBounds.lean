@@ -10,13 +10,12 @@ public import DifferentialGeometry.Geometry.Flow.CurveShortening.Evolution.Defs
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -129,7 +128,7 @@ private theorem exists_iterated_ds_tensorTangentJet_bound (c : CurveMap M)
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     {r : ℕ} (A : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) r)
     (hambient : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
-      Real.sqrt (normSq0S (g t) (c.lift x t) (r + j)
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (g t) (c.lift x t) (r + j)
         (iterCov (g t) r (A t) j (c.lift x t))) ≤ C)
     (hjets : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
       Real.sqrt (c.normSq g (c.iteratedDs g j (c.unitTangent g)) x t) ≤ C)
@@ -145,7 +144,7 @@ private theorem exists_iterated_ds_tensorTangentJet_bound (c : CurveMap M)
     refine ⟨max 0 C * ∏ i, P (v i), fun x t ht => ?_⟩
     change |iterCov (g t) r (A t) j (c.lift x t)
       (fun i => c.iteratedDs g (v i) (c.unitTangent g) x t)| ≤ _
-    refine (abs_apply_le_sqrt_normSq_mul_prod (g t) (c.lift x t) (r + j) _ _).trans ?_
+    refine (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod (g t) (c.lift x t) (r + j) _ _).trans ?_
     apply mul_le_mul ((hC x t ht).trans (le_max_right _ _))
     · exact Finset.prod_le_prod₀ (fun _ _ => Real.sqrt_nonneg _)
         (fun i _ => (hB (v i) x t ht).trans (le_max_right _ _))
@@ -176,7 +175,7 @@ theorem exists_iterated_ds_tensor_unitTangent_bound (c : CurveMap M)
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     {r : ℕ} (A : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) r)
     (hambient : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
-      Real.sqrt (normSq0S (g t) (c.lift x t) (r + j)
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (g t) (c.lift x t) (r + j)
         (iterCov (g t) r (A t) j (c.lift x t))) ≤ C)
     (hjets : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
       Real.sqrt (c.normSq g (c.iteratedDs g j (c.unitTangent g)) x t) ≤ C)
@@ -248,10 +247,10 @@ theorem exists_iterated_ds_tensor_unitTangent_bound (c : CurveMap M)
   simpa only [hunit] using hbound x t ht
 
 theorem exists_iterated_ds_ricciTangent_bound (c : CurveMap M)
-    (G : SolutionFamily (I := I) (M := M)) {J : Set ℝ}
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (hambient : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
-      Real.sqrt (normSq0S (G.metric t) (c.lift x t) (2 + j)
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (G.metric t) (c.lift x t) (2 + j)
         (iterCov (G.metric t) 2 (G.ricci t) j (c.lift x t))) ≤ C)
     (hjets : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
       Real.sqrt (c.normSq G.metric (c.iteratedDs G.metric j (c.unitTangent G.metric)) x t) ≤ C)
@@ -264,11 +263,11 @@ theorem exists_iterated_ds_ricciTangent_bound (c : CurveMap M)
       c.ricciTangent G := by
     funext y τ
     unfold ricciTangent
-    rw [SolutionFamily.ricci_apply]
+    rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply]
     congr 1
     funext i
     fin_cases i <;> rfl
   rw [heq] at hbound
   exact hbound x t ht
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

@@ -11,15 +11,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem history_path_slab_estimate (H : ObservedHistory.{u})
+theorem history_path_slab_estimate (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {y : (H.stageAt t).Carrier}
     (Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
     {r B : ℝ} (hr : 0 < r) (hB : 0 ≤ B)
@@ -34,7 +33,7 @@ theorem history_path_slab_estimate (H : ObservedHistory.{u})
     (G : (H.stage j).IncomingSlab (H.time j) b) (L : G.TerminalLimitMetric)
     (hactive : ∀ v : Icc (0 : ℝ) H.horizon, H.time j ≤ v.val → v.val < b → H.activeStage v = j)
     (hmetric : ∀ v ∈ Ico (H.time j) b, H.stageMetric j v = G.flow.metric v)
-    (γ : ℝ → G.terminalRegularOpen) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
+    (γ : ℝ → G.terminalRegularOpen) (hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ)
     (hγ0 : (γ 0).val = Y.point j haj hjt)
     (hlen : metricPathELength L.metric γ 0 1 ≤ ENNReal.ofReal (pathBudget B r t b))
     (hterminal : ∀ z ∈ Icc (0 : ℝ) 1,

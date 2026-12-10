@@ -6,7 +6,7 @@ public section
 
 open Set Function Filter Manifold
 open scoped Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
@@ -20,7 +20,7 @@ theorem exists_smooth_boundary_collar_strip
       let : Fact ((0 : ℝ) < ε) := ⟨hε⟩
       ∃ c : BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) ε → M,
         Topology.IsClosedEmbedding c ∧
-        ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+        ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
           (𝓡∂ (n + 1)) ∞ c ∧
         (∀ p, c (p, ⟨0, ⟨le_rfl, hε.le⟩⟩) = boundaryInclusion (𝓡∂ (n + 1)) M p) ∧
         (∀ p (t : Icc (0 : ℝ) ε), 0 < (t : ℝ) → (𝓡∂ (n + 1)).IsInteriorPoint (c (p, t))) ∧

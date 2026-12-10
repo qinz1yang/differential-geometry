@@ -15,13 +15,15 @@ noncomputable section
 open Set Topology
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 open DifferentialGeometry.Topology.VanKampen in
 theorem childCore_simplyConnected_of_childCarrierSimplyConnected
@@ -30,7 +32,7 @@ theorem childCore_simplyConnected_of_childCarrierSimplyConnected
     SimplyConnectedSpace (E.ChildCore c) := by
   let _ : PathConnectedSpace (E.ChildCore c) := E.pathConnectedSpace_childCore c
   let _ : PathConnectedSpace Topology.Manifold.ThreeBall := isPathConnected_iff_pathConnectedSpace.mp
-    ((convex_closedBall (0 : ThreeSpace) 1).isPathConnected ⟨0, by simp⟩)
+    ((convex_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1).isPathConnected ⟨0, by simp⟩)
   let e := homotopyEquivOfRetraction (E.childCoreInclusionRestrict c d.core_subset_U) d.retraction
     d.retraction_comp_inclusion d.inclusion_comp_retraction_homotopic
   have hUpc : PathConnectedSpace ↥d.U := Topology.pathConnectedSpace_of_homotopyEquiv e
@@ -77,6 +79,6 @@ theorem childSimplicityFrontier_iff_childCollaredStarCoverExists_and_childCarrie
     fun h => ⟨h.1,
       E.componentwisePuncturedCoreOfParent_of_childCollaredStarCoverExists_and_childCarrierSimplyConnected h.1 h.2⟩⟩
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

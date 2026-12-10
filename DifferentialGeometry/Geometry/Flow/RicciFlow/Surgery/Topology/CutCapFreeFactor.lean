@@ -25,7 +25,7 @@ theorem CutCapSumData.capComponent_freeFactor
     (R : CutCapSumData E) (K : ConnectedComponents E.capped.Carrier)
     (x : (E.capped.component K).Carrier) :
     ∃ p : M.Carrier,
-      DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (E.capped.component K).Carrier x)
+      DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup (E.capped.component K).Carrier x)
         (FundamentalGroup M.Carrier p) := by
   let L := fun w => (R.factors w).map E.capped.component ++
     List.replicate (R.sphereProducts w) (sphereTwoTimesCircleLift.ulift.{0, u})
@@ -36,7 +36,7 @@ theorem CutCapSumData.capComponent_freeFactor
       ⟨K, (R.mem_factors w K).mpr rfl, rfl⟩)
   obtain ⟨i, hi⟩ := List.mem_iff_get.mp hmem
   let y : V w := chosenPoint (finiteConnectedSum (L w))
-  have hf : DifferentialGeometry.GroupTheory.IsFreeFactor
+  have hf : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor
       (FundamentalGroup (E.capped.component K).Carrier x)
       (FundamentalGroup (V w) y) := by
     have h := finiteConnectedSum_factor (L w) i
@@ -52,7 +52,7 @@ theorem capComponent_freeFactor
     {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
     (K : ConnectedComponents E.capped.Carrier) (x : (E.capped.component K).Carrier) :
     ∃ p : M.Carrier,
-      DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (E.capped.component K).Carrier x)
+      DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup (E.capped.component K).Carrier x)
         (FundamentalGroup M.Carrier p) := by
   obtain ⟨R⟩ := cutCapSumData E
   exact R.capComponent_freeFactor K x
@@ -67,10 +67,10 @@ def componentFundamentalGroupEquiv (M : ClosedOrientedManifold.{u} 3)
 theorem finiteCutCapTrace_freeFactor (T : FiniteCutCapTrace.{u})
     (j : Fin (T.eventCount + 1)) (q : (T.stage j).Carrier) :
     ∃ p : (T.stage 0).Carrier,
-      DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (T.stage j).Carrier q)
+      DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup (T.stage j).Carrier q)
         (FundamentalGroup (T.stage 0).Carrier p) := by
   induction j using Fin.induction with
-  | zero => exact ⟨q, DifferentialGeometry.GroupTheory.IsFreeFactor.refl _⟩
+  | zero => exact ⟨q, DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor.refl _⟩
   | succ i ih =>
       obtain ⟨p, hp⟩ := retained_freeFactor (T.transition i) q
       obtain ⟨p₀, h₀⟩ := ih p

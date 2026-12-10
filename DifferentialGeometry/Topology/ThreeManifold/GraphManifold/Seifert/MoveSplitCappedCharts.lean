@@ -133,41 +133,41 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold
   (isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv isLocalDiffeomorphAt_of_injective_mfderiv)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem hasDerivAt_hostTheta (h : ℝ) :
-    HasDerivAt hostTheta (tubeSlope / (1 + (tubeSlope * h) ^ 2)) h := by
-  have h1 := (Real.hasDerivAt_arctan (tubeSlope * h)).comp h
-    ((hasDerivAt_id h).const_mul tubeSlope)
-  have h2 : HasDerivAt hostTheta (1 / (1 + (tubeSlope * h) ^ 2) * (tubeSlope * 1)) h :=
+    HasDerivAt MoveSplitCappedProfile.hostTheta (MoveSplitCappedProfile.tubeSlope / (1 + (MoveSplitCappedProfile.tubeSlope * h) ^ 2)) h := by
+  have h1 := (Real.hasDerivAt_arctan (MoveSplitCappedProfile.tubeSlope * h)).comp h
+    ((hasDerivAt_id h).const_mul MoveSplitCappedProfile.tubeSlope)
+  have h2 : HasDerivAt MoveSplitCappedProfile.hostTheta (1 / (1 + (MoveSplitCappedProfile.tubeSlope * h) ^ 2) * (MoveSplitCappedProfile.tubeSlope * 1)) h :=
     h1.const_add (Real.pi / 2)
   convert h2 using 1
   field_simp
 
-theorem contDiff_hostTheta : ContDiff ℝ ∞ hostTheta :=
+theorem contDiff_hostTheta : ContDiff ℝ ∞ MoveSplitCappedProfile.hostTheta :=
   contDiff_const.add (Real.contDiff_arctan.comp (contDiff_const.mul contDiff_id))
 
 theorem contMDiff_tubeFibre (e : ℤ) (s : Bool) :
-    ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞ (tubeFibre e s) :=
+    ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞ (MoveSplitCappedCharts.tubeFibre e s) :=
   contMDiff_circleExp.comp ((contDiff_const.mul contDiff_hostTheta).contMDiff)
 
 theorem isLocalDiffeomorphAt_tubeFibre {e : ℤ} (he : e = 1 ∨ e = -1) (s : Bool) (h : ℝ) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) (𝓡 1) ∞ (tubeFibre e s) h := by
+    IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) (𝓡 1) ∞ (MoveSplitCappedCharts.tubeFibre e s) h := by
   refine isLocalDiffeomorphAt_of_injective_mfderiv (contMDiff_tubeFibre e s).contMDiffOn
     isOpen_univ (mem_univ h) (by simp) ?_
   set c : ℝ := e * (if s then 1 else -1) with hc
   have hc0 : c ≠ 0 := by
     rw [hc]
     rcases he with rfl | rfl <;> split_ifs <;> norm_num
-  have hphase : HasDerivAt (fun t : ℝ => c * hostTheta t)
-      (c * (tubeSlope / (1 + (tubeSlope * h) ^ 2))) h :=
+  have hphase : HasDerivAt (fun t : ℝ => c * MoveSplitCappedProfile.hostTheta t)
+      (c * (MoveSplitCappedProfile.tubeSlope / (1 + (MoveSplitCappedProfile.tubeSlope * h) ^ 2))) h :=
     (hasDerivAt_hostTheta h).const_mul c
-  have hlin : HasDerivAt (fun t : ℝ => (((c * hostTheta t : ℝ)) : ℂ) * Complex.I)
-      (((c * (tubeSlope / (1 + (tubeSlope * h) ^ 2)) : ℝ) : ℂ) * Complex.I) h :=
+  have hlin : HasDerivAt (fun t : ℝ => (((c * MoveSplitCappedProfile.hostTheta t : ℝ)) : ℂ) * Complex.I)
+      (((c * (MoveSplitCappedProfile.tubeSlope / (1 + (MoveSplitCappedProfile.tubeSlope * h) ^ 2)) : ℝ) : ℂ) * Complex.I) h :=
     (hphase.ofReal_comp).mul_const Complex.I
   have hexp := hlin.cexp
-  have hcomp : ((fun z : Circle => (z : ℂ)) ∘ tubeFibre e s) =
-      fun t : ℝ => Complex.exp ((((c * hostTheta t : ℝ)) : ℂ) * Complex.I) := by
+  have hcomp : ((fun z : Circle => (z : ℂ)) ∘ MoveSplitCappedCharts.tubeFibre e s) =
+      fun t : ℝ => Complex.exp ((((c * MoveSplitCappedProfile.hostTheta t : ℝ)) : ℂ) * Complex.I) := by
     funext t
     exact Circle.coe_exp _
   apply DifferentialGeometry.Analysis.injective_mfderiv_of_injective_mfderiv_comp
@@ -176,37 +176,37 @@ theorem isLocalDiffeomorphAt_tubeFibre {e : ℤ} (he : e = 1 ∨ e = -1) (s : Bo
     ((contMDiff_tubeFibre e s).mdifferentiableAt (by simp))
   rw [hcomp, mfderiv_eq_fderiv, hexp.hasFDerivAt.fderiv]
   intro v w hvw
-  have hd : (Complex.exp ((((c * hostTheta h : ℝ)) : ℂ) * Complex.I) *
-      ((((c * (tubeSlope / (1 + (tubeSlope * h) ^ 2))) : ℝ) : ℂ) * Complex.I)) ≠ 0 := by
+  have hd : (Complex.exp ((((c * MoveSplitCappedProfile.hostTheta h : ℝ)) : ℂ) * Complex.I) *
+      ((((c * (MoveSplitCappedProfile.tubeSlope / (1 + (MoveSplitCappedProfile.tubeSlope * h) ^ 2))) : ℝ) : ℂ) * Complex.I)) ≠ 0 := by
     apply mul_ne_zero (Complex.exp_ne_zero _)
     apply mul_ne_zero _ Complex.I_ne_zero
     rw [Complex.ofReal_ne_zero]
     apply mul_ne_zero hc0
-    apply div_ne_zero (by norm_num [tubeSlope]) (by positivity)
+    apply div_ne_zero (by norm_num [MoveSplitCappedProfile.tubeSlope]) (by positivity)
   exact smul_left_injective ℝ hd hvw
 
 theorem abs_arctan_tubeSlope_lt {h : ℝ} (hh : |h| < 3) :
-    |Real.arctan (tubeSlope * h)| < 3 / 1000 := by
+    |Real.arctan (MoveSplitCappedProfile.tubeSlope * h)| < 3 / 1000 := by
   have hA := abs_tubeSlope_mul_lt hh
   rw [abs_lt] at hA ⊢
   constructor
-  · have := Real.arctan_strictMono (show -(3 / 1000 : ℝ) < tubeSlope * h from hA.1)
+  · have := Real.arctan_strictMono (show -(3 / 1000 : ℝ) < MoveSplitCappedProfile.tubeSlope * h from hA.1)
     have h2 : -(3 / 1000 : ℝ) ≤ Real.arctan (-(3 / 1000)) := by
       rw [Real.arctan_neg]
       have := Real.arctan_le_self (show (0 : ℝ) ≤ 3 / 1000 by norm_num)
       linarith
     linarith
-  · have := Real.arctan_strictMono (show tubeSlope * h < 3 / 1000 from hA.2)
+  · have := Real.arctan_strictMono (show MoveSplitCappedProfile.tubeSlope * h < 3 / 1000 from hA.2)
     have h2 := Real.arctan_le_self (show (0 : ℝ) ≤ 3 / 1000 by norm_num)
     linarith
 
 theorem tubeFibre_injOn {e : ℤ} (he : e = 1 ∨ e = -1) {s s' : Bool} {h h' : ℝ} (hh : |h| < 3)
-    (hh' : |h'| < 3) (heq : tubeFibre e s h = tubeFibre e s' h') : s = s' ∧ h = h' := by
+    (hh' : |h'| < 3) (heq : MoveSplitCappedCharts.tubeFibre e s h = MoveSplitCappedCharts.tubeFibre e s' h') : s = s' ∧ h = h' := by
   obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp heq
   have ha := abs_lt.mp (abs_arctan_tubeSlope_lt hh)
   have ha' := abs_lt.mp (abs_arctan_tubeSlope_lt hh')
   have hpi := Real.pi_gt_three
-  simp only [hostTheta] at hm
+  simp only [MoveSplitCappedProfile.hostTheta] at hm
   have hmb : (m : ℝ) * (2 * Real.pi) = 0 ∨ (m : ℝ) * (2 * Real.pi) ≤ -(2 * Real.pi) ∨
       2 * Real.pi ≤ (m : ℝ) * (2 * Real.pi) := by
     rcases lt_trichotomy m 0 with h0 | h0 | h0
@@ -218,9 +218,9 @@ theorem tubeFibre_injOn {e : ℤ} (he : e = 1 ∨ e = -1) {s s' : Bool} {h h' : 
       have : (1 : ℝ) ≤ m := by exact_mod_cast h0
       nlinarith
   have key : ∀ {c c' : ℝ}, (c = 1 ∨ c = -1) → (c' = 1 ∨ c' = -1) →
-      c * (Real.pi / 2 + Real.arctan (tubeSlope * h)) =
-        c' * (Real.pi / 2 + Real.arctan (tubeSlope * h')) + m * (2 * Real.pi) →
-      c = c' ∧ Real.arctan (tubeSlope * h) = Real.arctan (tubeSlope * h') := by
+      c * (Real.pi / 2 + Real.arctan (MoveSplitCappedProfile.tubeSlope * h)) =
+        c' * (Real.pi / 2 + Real.arctan (MoveSplitCappedProfile.tubeSlope * h')) + m * (2 * Real.pi) →
+      c = c' ∧ Real.arctan (MoveSplitCappedProfile.tubeSlope * h) = Real.arctan (MoveSplitCappedProfile.tubeSlope * h') := by
     intro c c' hc hc' hcm
     rcases hc with rfl | rfl <;> rcases hc' with rfl | rfl <;>
       rcases hmb with hm0 | hm0 | hm0 <;>
@@ -237,15 +237,15 @@ theorem tubeFibre_injOn {e : ℤ} (he : e = 1 ∨ e = -1) {s s' : Bool} {h h' : 
     have := mul_left_cancel₀ he0 hcc
     cases s <;> cases s' <;> first | rfl | (norm_num at this)
   · have := Real.arctan_injective harc
-    have h0 : tubeSlope ≠ 0 := by norm_num [tubeSlope]
+    have h0 : MoveSplitCappedProfile.tubeSlope ≠ 0 := by norm_num [MoveSplitCappedProfile.tubeSlope]
     exact mul_left_cancel₀ h0 this
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-theorem abs_heightOf_le (p : S2) : |heightOf p| ≤ 1 := by
-  have h := planeOf_sq_add p
-  rw [← sq_abs (heightOf p)] at h
-  nlinarith [sq_nonneg ‖planeOf p‖, abs_nonneg (heightOf p)]
+theorem abs_heightOf_le (p : S2) : |MoveSplitCappedCharts.heightOf p| ≤ 1 := by
+  have h := MoveSplitCappedCharts.planeOf_sq_add p
+  rw [← sq_abs (MoveSplitCappedCharts.heightOf p)] at h
+  nlinarith [sq_nonneg ‖MoveSplitCappedCharts.planeOf p‖, abs_nonneg (MoveSplitCappedCharts.heightOf p)]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -94,7 +94,7 @@ theorem subspaceSmallChainSquare :
   ((SSet.chainComplexFunctor (ModuleCat.{u} k)).obj R).map_isPushout (subspaceSmallSquare X s t)
 
 abbrev subspaceSmallShortComplex : ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
-  DifferentialGeometry.ShortComplex.pushoutShortComplex (subspaceSmallChainSquare X s t R)
+  DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex (subspaceSmallChainSquare X s t R)
 
 theorem subspaceSmallShortExact : (subspaceSmallShortComplex X s t R).ShortExact := by
   have : Mono (subspaceInclusion X (show s ∩ t ⊆ s from Set.inter_subset_left)) :=
@@ -103,6 +103,6 @@ theorem subspaceSmallShortExact : (subspaceSmallShortComplex X s t R).ShortExact
       (subspaceInclusion X (show s ∩ t ⊆ s from Set.inter_subset_left))) R) := by
     unfold SSet.chainComplexMap
     infer_instance
-  exact DifferentialGeometry.ShortComplex.pushoutShortExact (subspaceSmallChainSquare X s t R)
+  exact DifferentialGeometry.Topology.Homology.Algebra.pushoutShortExact (subspaceSmallChainSquare X s t R)
 
 end DifferentialGeometry.Homology

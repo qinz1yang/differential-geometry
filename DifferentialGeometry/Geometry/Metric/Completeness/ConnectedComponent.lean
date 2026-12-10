@@ -23,8 +23,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.restrict_connectedComponent
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g) (p : M) :
     RiemannianMetricComplete (g.restrictOpen (connectedComponentOpen (I := 𝓘(ℝ, E)) p)) := by
@@ -56,8 +56,8 @@ theorem RiemannianMetricComplete.restrict_connectedComponent
     exact isClosed_connectedComponent
   exact hiso.isUniformInducing.completeSpace hc.isComplete
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.to_canonical [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g) :
     DifferentialGeometry.RiemannianMetricComplete g := by
@@ -86,8 +86,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem sigmaCompactSpace_connectedComponent_of_riemannianMetric
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) :
     SigmaCompactSpace (connectedComponentOpen (I := 𝓘(ℝ, E)) p) := by

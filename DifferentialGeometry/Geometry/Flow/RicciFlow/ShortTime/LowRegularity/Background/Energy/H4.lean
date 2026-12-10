@@ -13,21 +13,14 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Energy
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
-open DifferentialGeometry.Analysis.Spectral
-  (cc_partial_le_norm smoothCcTensorBilinForm_ccTensor02Symm_symm eigenIdxFinset galerkinEnergy spectralNorm_le_iteratedCovGrad_sum
-    iteratedCovGrad_add smoothCcToTensorHs)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (cc_partial_le_norm spectralNorm_le_iteratedCovGrad_sum)
+open DifferentialGeometry.Analysis.Spectral (smoothCcTensorBilinForm_ccTensor02Symm_symm eigenIdxFinset galerkinEnergy iteratedCovGrad_add smoothCcToTensorHs)
 open DifferentialGeometry.Analysis.Parabolic (zero_mem_lowerState)
 open DifferentialGeometry.Analysis.Calculus (mul_four_le_mul_four)
 
@@ -44,17 +37,17 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound_background (hDim 
       0 ≤ Atop ∧ 0 ≤ Ar2 ∧ 0 ≤ Ar1 ∧ 0 ≤ Krem ∧
       ∀ (T : SmoothCcTensor g 0 2)
         (hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
+          TensorHilbertSobolev.ccTensorBilin (I := I) g T x u v =
+            TensorHilbertSobolev.ccTensorBilin (I := I) g T x v u)
         {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
-        (hδg : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
+        (hδg : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
+          (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ)
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
+          (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
         {Cδ : ℝ} (hCδ : 0 ≤ Cδ)
         (hfib : ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g (2 + 2) 2 x
-            ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+            ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
               (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderCoefficient.toSection x) ≤
             Cδ ^ 2)
         {X W Y Z : ℝ} (hW : 0 ≤ W) (hY : 0 ≤ Y) (hZ : 0 ≤ Z)
@@ -67,20 +60,20 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound_background (hDim 
         (h3 : Real.sqrt (∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Z),
         ‖iteratedCovGrad (I := I) g 0 2 3
-            ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+            ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
               (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderAction
                 (I := I) (M := M) T)‖ +
           ‖iteratedCovGrad (I := I) g 0 2 3
-            ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+            ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
               (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).firstOrderAction
                 (I := I) (M := M) T)‖ ≤
           (Atop * Cδ + Ar2 * Z + Ar1 * Z) * X +
             Krem * (1 + Cδ) * ((1 + Y) ^ 3 * (1 + Z) ^ 2) * (1 + W) := by
   classical
   obtain ⟨Cqa, Ka, hCqa, hKa, ha2⟩ :=
-    secondOrderAction_perIndex_linear_bound (I := I) (M := M) hDim g g_bg
+    LowRegularity.Action.secondOrderAction_perIndex_linear_bound (I := I) (M := M) hDim g g_bg
   obtain ⟨Cqb, Kb0, Kb1, hCqb, hKb0, hKb1, ha1⟩ :=
-    firstOrderAction_perIndex_linear_bound_background (I := I) (M := M) hDim g g_bg
+    LowRegularity.Action.firstOrderAction_perIndex_linear_bound_background (I := I) (M := M) hDim g g_bg
   let Krem : ℝ := Cqa 3 * (Ka 1 + Ka 2 + Ka 3) +
     Cqb 3 * (Kb0 0 + Kb0 1 + Kb0 2 + Kb0 3 +
       Kb1 0 + Kb1 1 + Kb1 2 + Kb1 3)
@@ -131,7 +124,7 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound_background (hDim 
   clear hJ3def hJ4def hJ5def hJ6def
   have H23' :
       ‖iteratedCovGrad (I := I) g 0 2 3
-          ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+          ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
             (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderAction
               (I := I) (M := M) T)‖ ≤
         Cqa 3 * (Cδ * J6 + Ka 1 * (1 + J4) * J5 +
@@ -141,7 +134,7 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound_background (hDim 
       _ = _ := by ring
   have H13' :
       ‖iteratedCovGrad (I := I) g 0 2 3
-          ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+          ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
             (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).firstOrderAction
               (I := I) (M := M) T)‖ ≤
         Cqb 3 * ((Kb0 0 + Kb0 2) * (1 + J4) ^ 2 * J4 +
@@ -238,7 +231,7 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound_background (hDim 
   clear_value Q
   have b23 :
       ‖iteratedCovGrad (I := I) g 0 2 3
-          ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+          ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
             (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderAction
               (I := I) (M := M) T)‖ ≤
         Cqa 3 * Cδ * X + Cqa 3 * Ka 3 * Z * X +
@@ -264,7 +257,7 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound_background (hDim 
           Cqa 3 * (Ka 1 + Ka 2 + Ka 3) * Q := by ring
   have b13 :
       ‖iteratedCovGrad (I := I) g 0 2 3
-          ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+          ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
             (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).firstOrderAction
               (I := I) (M := M) T)‖ ≤
         Cqb 3 * Kb1 2 * Z * X +
@@ -336,25 +329,25 @@ theorem exists_galerkin_action_h3_tame_bound_constants_background (hDim : Module
         (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
           ‖smoothCcToTensorHs (I := I) (M := M) g₀
             (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
-            gFibreOpBound (I := I) (M := M) g₀
-              (ccTensorBilinSymm (I := I) g₀ T) δ),
+            DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
+              (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ),
         ∀ {R3 : ℝ}, 0 ≤ R3 →
           ∃ Kmid Kadd : ℝ, 0 ≤ Kmid ∧ 0 ≤ Kadd ∧
-            ∀ (F : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-              (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
+            ∀ (F : Finset (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+              (c : Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
               Real.sqrt (∑ i ∈ F,
-                tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) * (c i) ^ 2) ≤
+                Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) * (c i) ^ 2) ≤
                   R3 →
               Real.sqrt (∑ i ∈ F,
-                tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-                  ((galerkinActionVectorBackground (I := I) (M := M) g₀ g_bg
+                Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
+                  ((Forcing.galerkinActionVectorBackground (I := I) (M := M) g₀ g_bg
                     hR hδ hreal F c).coeff i) ^ 2) ≤
                 (Ctop * (Kcap * (δ / (1 - δ) ^ 2)) + Kr2 * R + Kr1 * R) *
                     Real.sqrt (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i (5 : ℝ) *
+                      Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (5 : ℝ) *
                         (c i) ^ 2) +
                   Kmid * Real.sqrt (∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
+                    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
                       (c i) ^ 2) + Kadd := by
   classical
   obtain ⟨Atop, Ar2, Ar1, Krem, hAtop, hAr2, hAr1, hKrem, hq3⟩ :=
@@ -362,12 +355,12 @@ theorem exists_galerkin_action_h3_tame_bound_constants_background (hDim : Module
   obtain ⟨Ltop, Lr2, Lr1, Lrem, hLtop, hLr2, hLr1, hLrem, hlow⟩ :=
     lowerScaleActions_covariantJetNorm_two_tame_bound_background (I := I) (M := M) hDim g₀ g_bg
   obtain ⟨Kcap, hKcap, hsplit⟩ :=
-    lowData_split (I := I) (M := M) g₀ g_bg
-  obtain ⟨Chs, hChs, hhs⟩ := Analysis.Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g₀ 2 3
-  obtain ⟨C5, hC5, hjet5⟩ := galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 5
-  obtain ⟨C4, hC4, hjet4⟩ := galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 4
-  obtain ⟨C3, hC3, hjet3⟩ := galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 3
-  obtain ⟨CR, hCR, hjetR⟩ := galerkinRepresentation_lowOrder_iteratedCovGrad_sum_le (I := I) (M := M) g₀
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowData_split (I := I) (M := M) g₀ g_bg
+  obtain ⟨Chs, hChs, hhs⟩ := Analysis.Sobolev.TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g₀ 2 3
+  obtain ⟨C5, hC5, hjet5⟩ := Energy.galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 5
+  obtain ⟨C4, hC4, hjet4⟩ := Energy.galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 4
+  obtain ⟨C3, hC3, hjet3⟩ := Energy.galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 3
+  obtain ⟨CR, hCR, hjetR⟩ := Energy.galerkinRepresentation_lowOrder_iteratedCovGrad_sum_le (I := I) (M := M) g₀
   simp only [Nat.cast_ofNat] at hjet5 hjet4 hjet3 hhs
   refine ⟨Chs * C5 * Atop, Chs * C5 * Ar2 * CR,
     Chs * C5 * Ar1 * CR, Kcap,
@@ -384,20 +377,20 @@ theorem exists_galerkin_action_h3_tame_bound_constants_background (hDim : Module
     exact mul_nonneg hKcap (div_nonneg hδ0 (sq_nonneg _))
   have hY : 0 ≤ Y := by dsimp only [Y]; exact mul_nonneg hC3 hR3
   have hZ : 0 ≤ Z := by dsimp only [Z]; exact mul_nonneg hCR hR
-  have hcap : ∀ (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-      (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (x : M),
+  have hcap : ∀ (S : Finset (Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+      (c : Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ (2 + 2) 2 x
-          ((lowerScaleActionCoefficients (I := I) (M := M) g₀ g_bg
-            (ccTensor02Symm (I := I) (M := M) g₀
-              (galerkinCoreRep (I := I) (M := M) g₀ R S c)) hδ
-            (galerkinRepFib (I := I) (M := M) g₀ hR hreal S c)
+          ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g_bg
+            (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+              (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R S c)) hδ
+            (Galerkin.galerkinRepFib (I := I) (M := M) g₀ hR hreal S c)
             (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).secondOrderCoefficient.toSection x) ≤
         Cδ ^ 2 := by
     intro S c x
     exact (hsplit _
       (smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) (M := M)
-        g₀ (galerkinCoreRep (I := I) (M := M) g₀ R S c))
-      hδ3 hδ0 (galerkinRepFib (I := I) (M := M) g₀ hR hreal S c)
+        g₀ (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R S c))
+      hδ3 hδ0 (Galerkin.galerkinRepFib (I := I) (M := M) g₀ hR hreal S c)
       (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).2 x
   let βlow : ℝ := (Ltop * Cδ + Lr2 * Z + Lr1 * Z) * C4
   let γlow : ℝ := Lrem * (1 + Cδ) * ((1 + Y) ^ 2 * (1 + Z) ^ 2)
@@ -429,75 +422,75 @@ theorem exists_galerkin_action_h3_tame_bound_constants_background (hDim : Module
   intro F c hE3
   rw [show Kcap * (δ / (1 - δ) ^ 2) = Cδ by rfl]
   set s5 : ℝ := Real.sqrt (∑ i ∈ F,
-    tensorSobolevWeight (I := I) (M := M) i (5 : ℝ) * (c i) ^ 2) with hs5def
+    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (5 : ℝ) * (c i) ^ 2) with hs5def
   set s4 : ℝ := Real.sqrt (∑ i ∈ F,
-    tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) with hs4def
+    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) with hs4def
   set s3 : ℝ := Real.sqrt (∑ i ∈ F,
-    tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) * (c i) ^ 2) with hs3def
+    Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) * (c i) ^ 2) with hs3def
   have hs5nn : 0 ≤ s5 := by rw [hs5def]; positivity
   have hs4nn : 0 ≤ s4 := by rw [hs4def]; positivity
   have hs3nn : 0 ≤ s3 := by rw [hs3def]; positivity
   have hsym := smoothCcTensorBilinForm_ccTensor02Symm_symm
-    (I := I) (M := M) g₀ (galerkinCoreRep (I := I) (M := M) g₀ R F c)
+    (I := I) (M := M) g₀ (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c)
   have h6 : Real.sqrt (∑ j ∈ Finset.range 6,
       ‖iteratedCovGrad (I := I) g₀ 0 2 j
-        (ccTensor02Symm (I := I) (M := M) g₀
-          (galerkinCoreRep (I := I) (M := M) g₀ R F c))‖ ^ 2) ≤ C5 * s5 :=
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+          (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c))‖ ^ 2) ≤ C5 * s5 :=
     le_trans (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_l2_window_le_l1_window (I := I) (M := M) g₀ 6 _) (hjet5 hR F c)
   have h5 : Real.sqrt (∑ j ∈ Finset.range 5,
       ‖iteratedCovGrad (I := I) g₀ 0 2 j
-        (ccTensor02Symm (I := I) (M := M) g₀
-          (galerkinCoreRep (I := I) (M := M) g₀ R F c))‖ ^ 2) ≤ C4 * s4 :=
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+          (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c))‖ ^ 2) ≤ C4 * s4 :=
     le_trans (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_l2_window_le_l1_window (I := I) (M := M) g₀ 5 _) (hjet4 hR F c)
   have h4raw : Real.sqrt (∑ j ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g₀ 0 2 j
-        (ccTensor02Symm (I := I) (M := M) g₀
-          (galerkinCoreRep (I := I) (M := M) g₀ R F c))‖ ^ 2) ≤ C3 * s3 :=
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+          (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c))‖ ^ 2) ≤ C3 * s3 :=
     le_trans (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_l2_window_le_l1_window (I := I) (M := M) g₀ 4 _) (hjet3 hR F c)
   have h4 : Real.sqrt (∑ j ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g₀ 0 2 j
-        (ccTensor02Symm (I := I) (M := M) g₀
-          (galerkinCoreRep (I := I) (M := M) g₀ R F c))‖ ^ 2) ≤ Y := by
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+          (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c))‖ ^ 2) ≤ Y := by
     refine le_trans h4raw ?_
     dsimp only [Y]
     exact mul_le_mul_of_nonneg_left (by simpa only [hs3def] using hE3) hC3
   have h3 : Real.sqrt (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 2 j
-        (ccTensor02Symm (I := I) (M := M) g₀
-          (galerkinCoreRep (I := I) (M := M) g₀ R F c))‖ ^ 2) ≤ Z := by
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+          (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c))‖ ^ 2) ≤ Z := by
     refine le_trans (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_l2_window_le_l1_window (I := I) (M := M) g₀ 3 _) (hjetR hR F c)
   have hlowb := hlow
-    (ccTensor02Symm (I := I) (M := M) g₀
-      (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hsym hδ0 hδ3
-    (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
+    (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+      (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c)) hsym hδ0 hδ3
+    (Galerkin.galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
     (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal) hCδ (hcap F c)
     hY hZ h5 h4 h3
   have hq3b := hq3
-    (ccTensor02Symm (I := I) (M := M) g₀
-      (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hsym hδ0 hδ3
-    (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
+    (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+      (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c)) hsym hδ0 hδ3
+    (Galerkin.galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
     (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal) hCδ (hcap F c)
     (mul_nonneg hC4 hs4nn) hY hZ h6 h5 h4 h3
   have hsum :
       ∑ q ∈ Finset.range 4,
           (‖iteratedCovGrad (I := I) g₀ 0 2 q
-              ((lowerScaleActionCoefficients (I := I) (M := M) g₀ g_bg
-                (ccTensor02Symm (I := I) (M := M) g₀
-                  (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
-                (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
+              ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g_bg
+                (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+                  (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
+                (Galerkin.galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
                 (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).secondOrderAction
                   (I := I) (M := M)
-                  (ccTensor02Symm (I := I) (M := M) g₀
-                    (galerkinCoreRep (I := I) (M := M) g₀ R F c)))‖ +
+                  (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+                    (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c)))‖ +
             ‖iteratedCovGrad (I := I) g₀ 0 2 q
-              ((lowerScaleActionCoefficients (I := I) (M := M) g₀ g_bg
-                (ccTensor02Symm (I := I) (M := M) g₀
-                  (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
-                (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
+              ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g_bg
+                (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+                  (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
+                (Galerkin.galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
                 (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).firstOrderAction
                   (I := I) (M := M)
-                  (ccTensor02Symm (I := I) (M := M) g₀
-                    (galerkinCoreRep (I := I) (M := M) g₀ R F c)))‖) ≤
+                  (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+                    (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c)))‖) ≤
         (Atop * Cδ + Ar2 * Z + Ar1 * Z) * (C5 * s5) +
           (βlow + β3) * s4 + (γlow + γ3) := by
     rw [Finset.sum_range_succ]
@@ -506,20 +499,20 @@ theorem exists_galerkin_action_h3_tame_bound_constants_background (hDim : Module
     ring_nf
     linarith only [hC4, hs4nn]
   have hmass := cc_partial_le_norm (I := I) (M := M) g₀ 2 (3 : ℝ)
-    ((lowerScaleActionCoefficients (I := I) (M := M) g₀ g_bg
-          (ccTensor02Symm (I := I) (M := M) g₀
-            (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
-          (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
+    ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g_bg
+          (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+            (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
+          (Galerkin.galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
           (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).secondOrderAction
         (I := I) (M := M)
-        (ccTensor02Symm (I := I) (M := M) g₀ (galerkinCoreRep (I := I) (M := M) g₀ R F c)) +
-      (lowerScaleActionCoefficients (I := I) (M := M) g₀ g_bg
-          (ccTensor02Symm (I := I) (M := M) g₀
-            (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
-          (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c)) +
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g₀ g_bg
+          (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀
+            (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
+          (Galerkin.galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
           (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).firstOrderAction
         (I := I) (M := M)
-        (ccTensor02Symm (I := I) (M := M) g₀ (galerkinCoreRep (I := I) (M := M) g₀ R F c))) F
+        (Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ (Galerkin.galerkinCoreRep (I := I) (M := M) g₀ R F c))) F
   refine le_trans (le_trans (Real.sqrt_le_sqrt hmass)
     (le_of_eq (Real.sqrt_sq (norm_nonneg _)))) ?_
   refine le_trans (hhs _) ?_
@@ -541,21 +534,21 @@ private theorem exists_galerkin_energy_four_bound_of_three_bound_parameters_raw_
         (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
         (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
           ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
-            gFibreOpBound (I := I) (M := M) g₀
-              (ccTensorBilinSymm (I := I) g₀ S) δ)
+            DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
+              (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ S) δ)
         (_hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ
-          (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
+          (LowRegularity.Uniform.Bounds.lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
             (ρ := ρ) hP.le hreal)))
-        {U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ}
+        {U : ℕ → ℝ → Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ}
         (_hUcont : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
           ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
         (_hUderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T,
           ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
           HasDerivWithinAt (fun u => U N u i)
-            (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
-              galerkinTameForce (I := I) (M := M) g₀ 1
-                (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
-                (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+            (-(Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+              Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinTameForce (I := I) (M := M) g₀ 1
+                (LowRegularity.Uniform.Bounds.lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
+                (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
                   hδ hCtop hB1 hρ hP hreal)
                 (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t) i)
             (Set.Ici t) t)
@@ -566,8 +559,8 @@ private theorem exists_galerkin_energy_four_bound_of_three_bound_parameters_raw_
             (eigenIdxFinset (I := I) (M := M) g₀ N) (U N) 3 t) ≤ R3)
         {ε : ℝ}, 0 < ε →
           Ctop₃ * (Kcap * (δ / (1 - δ) ^ 2)) +
-              Kr2 * lowRegularityStateRadius Ctop B1 ρ P +
-              Kr1 * lowRegularityStateRadius Ctop B1 ρ P + ε < 1 →
+              Kr2 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P +
+              Kr1 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P + ε < 1 →
           ∃ Φ : ℝ, ∀ N : ℕ, ∀ t ∈ Set.Icc (0 : ℝ) T,
             galerkinEnergy (I := I) (M := M)
               (eigenIdxFinset (I := I) (M := M) g₀ N) (U N) 4 t ≤ Φ := by
@@ -577,28 +570,28 @@ private theorem exists_galerkin_energy_four_bound_of_three_bound_parameters_raw_
   refine ⟨Ctop₃, Kr2, Kr1, Kcap, hCtop₃, hKr2, hKr1, hKcap, ?_⟩
   intro δ Ctop B1 ρ P T R3 hδ hδ0 hδ3 hCtop hB1 hρ hP hreal hcore U
     hUcont hUderiv hUinit hR3 hE3 ε hε hH
-  have hRpos : 0 < lowRegularityStateRadius Ctop B1 ρ P :=
-    lowRegularityStateRadius_pos hCtop hB1 hρ hP
+  have hRpos : 0 < LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P :=
+    LowRegularity.Uniform.Bounds.lowRegularityStateRadius_pos hCtop hB1 hρ hP
   obtain ⟨Kmid, Kadd, hKmid, hKadd, hmass⟩ :=
     hord hRpos.le hδ hδ0 hδ3
-      (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ)
+      (LowRegularity.Uniform.Bounds.lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ)
         hP.le hreal) hR3
   let Cδ : ℝ := Kcap * (δ / (1 - δ) ^ 2)
-  change Ctop₃ * Cδ + Kr2 * lowRegularityStateRadius Ctop B1 ρ P +
-      Kr1 * lowRegularityStateRadius Ctop B1 ρ P + ε < 1 at hH
+  change Ctop₃ * Cδ + Kr2 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P +
+      Kr1 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P + ε < 1 at hH
   obtain ⟨Cseed, hCseed, hseed⟩ :=
     exists_zero_state_deTurck_remainder_spectral_bound (I := I) (M := M) g₀ g_bg hRpos hδ
-      (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
+      (LowRegularity.Uniform.Bounds.lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
         (ρ := ρ) hP.le hreal) hcore
   have hclosure : ∀ N : ℕ, ∀ t ∈ Set.Ico (0 : ℝ) T,
       2 * ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-          tensorSobolevWeight (I := I) (M := M) i 4 *
-            (U N t i * galerkinTameForce (I := I) (M := M) g₀ 1 hRpos.le
-              (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+          Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 4 *
+            (U N t i * Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinTameForce (I := I) (M := M) g₀ 1 hRpos.le
+              (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
                 hδ hCtop hB1 hρ hP hreal)
               (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t) i) ≤
-        (2 * (Ctop₃ * Cδ + Kr2 * lowRegularityStateRadius Ctop B1 ρ P +
-              Kr1 * lowRegularityStateRadius Ctop B1 ρ P) + 2 * ε) *
+        (2 * (Ctop₃ * Cδ + Kr2 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P +
+              Kr1 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P) + 2 * ε) *
             galerkinEnergy (I := I) (M := M)
               (eigenIdxFinset (I := I) (M := M) g₀ N) (U N) (4 + 1) t +
           (Kmid ^ 2 / ε + 0) * galerkinEnergy (I := I) (M := M)
@@ -608,73 +601,73 @@ private theorem exists_galerkin_energy_four_bound_of_three_bound_parameters_raw_
           Kadd ^ 2 / ε := by
     intro N t ht
     have hsplit : ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-        galerkinTameForce (I := I) (M := M) g₀ 1 hRpos.le
-            (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+        Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinTameForce (I := I) (M := M) g₀ 1 hRpos.le
+            (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
               hδ hCtop hB1 hρ hP hreal)
             (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t) i =
-          (galerkinActionVectorBackground (I := I) (M := M) g₀ g_bg hRpos.le hδ
-            (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
+          (Forcing.galerkinActionVectorBackground (I := I) (M := M) g₀ g_bg hRpos.le hδ
+            (LowRegularity.Uniform.Bounds.lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
               (ρ := ρ) hP.le hreal)
             (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t)).coeff i +
-          (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+          (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
             hδ hCtop hB1 hρ hP hreal
             ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hRpos.le⟩).coeff i := by
       intro i hi
-      rw [galerkinForceTermBackground (I := I) (M := M) g₀ g_bg hδ hδ0 hδ3
+      rw [Forcing.galerkinForceTermBackground (I := I) (M := M) g₀ g_bg hδ hδ0 hδ3
         hCtop hB1 hρ hP hreal hcore
         (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t) i, ite_eq_left hi]
-      simp only [galerkinActionVectorBackground]
+      simp only [Forcing.galerkinActionVectorBackground]
       module
     have hstat : ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-        tensorSobolevWeight (I := I) (M := M) i 4 *
-          ((boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+        Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 4 *
+          ((LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
             hδ hCtop hB1 hρ hP hreal
             ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hRpos.le⟩).coeff i) ^ 2
           ≤ Cseed 4 ^ 2 := by
       have h := hseed 4 (eigenIdxFinset (I := I) (M := M) g₀ N)
-      simpa only [boundedDeTurckRemainderOnLowerState, Nat.cast_ofNat] using h
+      simpa only [LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState, Nat.cast_ofNat] using h
     have hladder :
         Real.sqrt (∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-            tensorSobolevWeight (I := I) (M := M) i (4 - 1) *
-              ((galerkinActionVectorBackground (I := I) (M := M) g₀ g_bg hRpos.le hδ
-                (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
+            Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 - 1) *
+              ((Forcing.galerkinActionVectorBackground (I := I) (M := M) g₀ g_bg hRpos.le hδ
+                (LowRegularity.Uniform.Bounds.lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
                   (ρ := ρ) hP.le hreal)
                 (eigenIdxFinset (I := I) (M := M) g₀ N)
                 (U N t)).coeff i) ^ 2) ≤
-          (Ctop₃ * Cδ + Kr2 * lowRegularityStateRadius Ctop B1 ρ P +
-              Kr1 * lowRegularityStateRadius Ctop B1 ρ P) *
+          (Ctop₃ * Cδ + Kr2 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P +
+              Kr1 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P) *
               Real.sqrt (∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-                tensorSobolevWeight (I := I) (M := M) i (4 + 1) *
+                Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (4 + 1) *
                   (U N t i) ^ 2) +
             Kmid * Real.sqrt (∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-              tensorSobolevWeight (I := I) (M := M) i 4 * (U N t i) ^ 2) +
+              Analysis.Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i 4 * (U N t i) ^ 2) +
             Kadd := by
       rw [show (4 - 1 : ℝ) = 3 by norm_num, show (4 + 1 : ℝ) = 5 by norm_num]
       exact hmass (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t)
         (by simpa only [galerkinEnergy] using hE3 N t (Set.Ico_subset_Icc_self ht))
-    have hres := two_sum_ladder_add_le (I := I) (M := M)
+    have hres := Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScaleCauchySchwarz.TensorHeatEquation.two_sum_ladder_add_le (I := I) (M := M)
       (eigenIdxFinset (I := I) (M := M) g₀ N) (4 : ℝ) (U N t)
-      (fun i => (galerkinActionVectorBackground (I := I) (M := M) g₀ g_bg hRpos.le hδ
-        (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ)
+      (fun i => (Forcing.galerkinActionVectorBackground (I := I) (M := M) g₀ g_bg hRpos.le hδ
+        (LowRegularity.Uniform.Bounds.lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ)
           hP.le hreal) (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t)).coeff i)
-      (fun i => (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+      (fun i => (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
         hδ hCtop hB1 hρ hP hreal
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hRpos.le⟩).coeff i)
-      (galerkinTameForce (I := I) (M := M) g₀ 1 hRpos.le
-        (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+      (Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinTameForce (I := I) (M := M) g₀ 1 hRpos.le
+        (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
           hδ hCtop hB1 hρ hP hreal)
         (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t))
       (hCseed 4) hε hsplit hladder hstat
     unfold galerkinEnergy
     simpa only [add_zero] using hres
-  refine galerkin_l1_single (I := I) (M := M) (g := g₀) (r := 0) (s₀ := 2)
+  refine Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkin_l1_single (I := I) (M := M) (g := g₀) (r := 0) (s₀ := 2)
     (U := U) (T := T) (σ := 4)
-    (Fseq := fun N t => galerkinTameForce (I := I) (M := M) g₀ 1 hRpos.le
-      (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal)
+    (Fseq := fun N t => Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinTameForce (I := I) (M := M) g₀ 1 hRpos.le
+      (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal)
       (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t))
     (sseq := fun N => eigenIdxFinset (I := I) (M := M) g₀ N)
-    (Cδ := 2 * (Ctop₃ * Cδ + Kr2 * lowRegularityStateRadius Ctop B1 ρ P +
-      Kr1 * lowRegularityStateRadius Ctop B1 ρ P) + 2 * ε)
+    (Cδ := 2 * (Ctop₃ * Cδ + Kr2 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P +
+      Kr1 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P) + 2 * ε)
     (Cmid := Kmid ^ 2 / ε) (seed := 2 * Cseed 4) (B0 := 0)
     (c₀ := Kadd ^ 2 / ε) (Sbd := 0)
     (A := fun _ _ => 0) (S := fun _ _ => 0)
@@ -700,21 +693,21 @@ def HasGalerkinEnergyFourBoundBackground (g₀ g_bg : SmoothRiemannianMetric I M
       (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
       (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
-          gFibreOpBound (I := I) (M := M) g₀
-            (ccTensorBilinSymm (I := I) g₀ S) δ)
+          DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g₀
+            (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ S) δ)
       (_hcore : Continuous (Analysis.Spectral.deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ
-        (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
+        (LowRegularity.Uniform.Bounds.lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
           (ρ := ρ) hP.le hreal)))
-      {U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ}
+      {U : ℕ → ℝ → Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ}
       (_hUcont : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T))
       (_hUderiv : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T,
         ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         HasDerivWithinAt (fun u => U N u i)
-          (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
-            galerkinTameForce (I := I) (M := M) g₀ 1
-              (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
-              (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
+          (-(Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+            Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.galerkinTameForce (I := I) (M := M) g₀ 1
+              (LowRegularity.Uniform.Bounds.lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
+              (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg
                 hδ hCtop hB1 hρ hP hreal)
               (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t) i)
           (Set.Ici t) t)
@@ -725,8 +718,8 @@ def HasGalerkinEnergyFourBoundBackground (g₀ g_bg : SmoothRiemannianMetric I M
           (eigenIdxFinset (I := I) (M := M) g₀ N) (U N) 3 t) ≤ R3)
       {ε : ℝ}, 0 < ε →
         Ctop₃ * (Kcap * (δ / (1 - δ) ^ 2)) +
-            Kr2 * lowRegularityStateRadius Ctop B1 ρ P +
-            Kr1 * lowRegularityStateRadius Ctop B1 ρ P + ε < 1 →
+            Kr2 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P +
+            Kr1 * LowRegularity.Uniform.Bounds.lowRegularityStateRadius Ctop B1 ρ P + ε < 1 →
         ∃ Φ : ℝ, ∀ N : ℕ, ∀ t ∈ Set.Icc (0 : ℝ) T,
           galerkinEnergy (I := I) (M := M)
             (eigenIdxFinset (I := I) (M := M) g₀ N) (U N) 4 t ≤ Φ
@@ -739,6 +732,6 @@ theorem exists_galerkin_energy_four_bound_parameters_background (hDim : Module.f
     exists_galerkin_energy_four_bound_of_three_bound_parameters_raw_background (I := I) (M := M) hDim g₀ g_bg
   exact ⟨Ctop₃, Kr2, Kr1, Kcap, hCtop₃, hKr2, hKr1, hKcap, hord⟩
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Energy
 
 end

@@ -15,7 +15,7 @@ theorem geometrization_certificate (M : ConnectedClosedOrientedManifold.{u} 3) :
     Nonempty (GeometrizationCertificate M) := by
   obtain ⟨g⟩ := Geometry.nonempty_smoothRiemannianMetric_of_compact (𝓡 3) (M := M.Carrier)
   exact DifferentialGeometry.RicciFlow.LongTime.geometrizes_of_metric
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.a12EnhancedFull_v11fin0 M g
+    DifferentialGeometry.RicciFlow.EventData.ObservedHistory.a12EnhancedFull_v11fin0 M g
 
 theorem _root_.DifferentialGeometry.Topology.geometrization_conjecture (M : ConnectedClosedOrientedManifold.{u} 3) :
     ∃ factors : List (ConnectedClosedOrientedManifold.{u} 3),
@@ -37,7 +37,7 @@ theorem _root_.DifferentialGeometry.Topology.geometrization_conjecture (M : Conn
             (g : SmoothRiemannianMetric (𝓡 3)
               (D.carrier.pieceInterior (D.components.piece j))),
             RiemannianMetricComplete g ∧ DifferentialGeometry.Geometry.HasThurstonAtlas g k ∧
-              (k = .hyperbolic → Integral.Measure.riemannianVolumeMeasure (𝓡 3)
+              (k = .hyperbolic → Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3)
                 (D.carrier.pieceInterior (D.components.piece j)) g Set.univ < ⊤) := by
   obtain ⟨C⟩ := geometrization_certificate M
   refine ⟨C.primeData.factors, C.primeData.factors_nonempty, C.primeData.prime,

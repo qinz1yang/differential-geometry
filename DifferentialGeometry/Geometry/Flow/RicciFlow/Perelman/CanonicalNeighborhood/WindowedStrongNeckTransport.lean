@@ -15,9 +15,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -25,9 +25,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
-    {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
+    {P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval}
     {alpha : ℝ} {y : P.M}
-    (nk : StrongNeck P.S ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) y 0)
+    (nk : StrongNeck P.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) y 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (U : TopologicalSpace.Opens P.M) (hUc : IsCompact (closure (U : Set P.M)))
     {K : Set P.M} (hK : IsCompact K) (hKU : K ⊆ U)
@@ -36,16 +36,16 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     (hUR : (U : Set P.M) ⊆ riemannianClosedBallOf (P.S.metric 0) P.basepoint R) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (delta kappa : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta₀ →
         IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         ∀ hmodel : W.model = P,
           ∃ nk' : StrongNeck S D (2 * alpha) (W.embedding (hmodel.symm ▸ y)) t,
             nk'.map = (hmodel.symm ▸ nk.map).trans W.embedding := by
-  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 P.M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold Topology.Manifold.ThreeSpaceModel 2 P.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 P.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 2 P.M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨eta, beta, heta, hbeta, htransport⟩ :=
     nk.exists_rescaled_transport_tolerances_of_ancient P.isSolution ha hsmall U hUc hK hKU houter
   let n := ⌈(2 * alpha)⁻¹⌉₊
@@ -72,10 +72,10 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   refine ⟨delta₀, hd0, ?_⟩
   intro M _ _ _ _ _ D S delta kappa x t W hd hS hreg hmodel
   subst P
-  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold Topology.Manifold.ThreeSpaceModel 2 M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold Topology.Manifold.ThreeSpaceModel 1 W.model.M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold Topology.Manifold.ThreeSpaceModel 2 W.model.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 2 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 W.model.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 2 W.model.M := IsManifold.of_le (n := ∞) (by decide)
   have hd4 : delta ≤ 1 / 4 := hd.trans (min_le_left _ _)
   have hdrest := hd.trans (min_le_right _ _)
   have hdalpha : delta ≤ 2 * alpha := hdrest.trans (min_le_left _ _)
@@ -114,7 +114,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   have hnorm : metricScalarAt (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
       (W.embedding y) = (S.scalar t x)⁻¹ * S.scalar t (W.embedding y) := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero, metricScalarAt_scaleMetric,
-      SolutionFamily.scalar, SolutionFamily.scalar]
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
   rw [hnorm] at hcomp
   have hconstant := scalarComparisonC_le (n := 3) W.eps_pos.le hd4
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) hH.le)
@@ -163,7 +163,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   have hg : rescaledMetric S t (c * S.scalar t x) (mul_pos hc W.scalar_pos) =
       rescaledMetric S t (S.scalar t (W.embedding y)) hQ := by
     congr 1
-  have C : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric W.model.S 0 c hc)
+  have C : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric W.model.S 0 c hc)
       (rescaledMetric S t (S.scalar t (W.embedding y)) hQ) W.embedding
       U (Icc (-1 : ℝ) 0) n beta := by
     rw [← hg]
@@ -204,22 +204,22 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   exact ⟨nk', hnk⟩
 
 theorem StrongNeck.exists_windowed_transport_tolerance
-    {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
+    {P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval}
     [PreconnectedSpace P.M]
     {alpha : ℝ} {y : P.M}
-    (nk : StrongNeck P.S ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) y 0)
+    (nk : StrongNeck P.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) y 0)
     (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (delta kappa : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta₀ →
         IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         ∀ hmodel : W.model = P,
           ∃ nk' : StrongNeck S D (2 * alpha) (W.embedding (hmodel.symm ▸ y)) t,
             nk'.map = (hmodel.symm ▸ nk.map).trans W.embedding := by
-  let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional Topology.Manifold.ThreeSpaceModel
+  let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
   let _ : RegularSpace P.M := inferInstance
   let _ : PseudoMetricSpace P.M := (P.S.metric 0).toPseudoMetricSpace
   have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=

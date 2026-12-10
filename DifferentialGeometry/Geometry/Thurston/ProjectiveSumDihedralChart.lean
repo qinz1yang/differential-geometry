@@ -72,7 +72,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
@@ -229,7 +229,7 @@ theorem injOn_ballMap : InjOn P.ballMap (Metric.ball 0 (2 / dihedralNeck)) := by
 theorem exists_ballChart : ∃ b : BallChart 3 (𝓡 3) Z, ∀ w, b.chart w = P.ballMap w := by
   have hk := dihedralNeck_pos
   obtain ⟨Φ, hs, -, hf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (fun x => P.isLocalDiffeomorph_ballMap x) Metric.isOpen_ball
       ⟨0, Metric.mem_ball_self (div_pos two_pos hk)⟩ P.injOn_ballMap
   refine ⟨⟨Φ, ?_⟩, fun w => congrFun hf w⟩
@@ -454,15 +454,15 @@ theorem isLocalDiffeomorphAt_core {y : S2} {t : ℝ} (ht : t ∈ dihedralDomain)
     IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (fun p : S2 × ℝ => D.core p.1 p.2)
       (y, t) := by
   have h1 : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞
-      (Prod.map (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) D.rot) dihedralProfile)
+      (Prod.map (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) D.rot) dihedralProfile)
       (y, t) :=
-    ((DifferentialGeometry.Geometry.sphereDiffeo (n := 2) D.rot).isLocalDiffeomorph y).prodMap
+    ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) D.rot).isLocalDiffeomorph y).prodMap
       (isLocalDiffeomorphAt_dihedralProfile ht)
   have h2 : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-      DifferentialGeometry.Geometry.Riemannian.euclideanPolarMap
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) D.rot y, dihedralProfile t) :=
+      DifferentialGeometry.Geometry.Metric.euclideanPolarMap
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) D.rot y, dihedralProfile t) :=
     PartialDiffeomorph.isLocalDiffeomorphAt _ _ _
-      (DifferentialGeometry.Geometry.Riemannian.euclideanPolarDiffeomorph (E := E3) (n := 2))
+      (DifferentialGeometry.Geometry.Metric.euclideanPolarDiffeomorph (E := E3) (n := 2))
       (show 0 < dihedralProfile t from dihedralProfile_pos ht)
   have h3 := (h1.comp (𝓡 3) E3 h2).comp (𝓡 3) S3
     (isLocalDiffeomorph_dihedralStereoInv _)
@@ -471,4 +471,4 @@ theorem isLocalDiffeomorphAt_core {y : S2} {t : ℝ} (ht : t ∈ dihedralDomain)
 
 end DihedralChart
 
-end DifferentialGeometry.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

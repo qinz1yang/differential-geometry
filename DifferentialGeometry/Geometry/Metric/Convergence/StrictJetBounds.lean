@@ -16,10 +16,9 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Manifold Filter Set
 open scoped Manifold ContDiff _root_.DifferentialGeometry.Topology ENNReal
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -38,8 +37,8 @@ theorem scaled_closedBall_eq (g : SmoothRiemannianMetric I M)
     field_simp [ne_of_gt (Real.sqrt_pos.mpr hc)]
   rwa [hcancel] at hh
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem mem_riemannianClosedBallOf_scaleMetric_of_tendsto (g : SmoothRiemannianMetric I M)
     (center y : ℕ → M) {p y₀ : M}
@@ -77,7 +76,7 @@ theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
     {V : Set E} (hV : IsOpen V) (hVt : V ⊆ (extChartAt I p).target)
     {J L : Set ℝ}
     (hgram : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) p i j z.2) (L ×ˢ V))
+      (fun z : ℝ × E => Coordinates.chartGramOnE (I := I) (g z.1) p i j z.2) (L ×ˢ V))
     (hA : ∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
       (fun z : ℝ × E => A z.1 ((extChartAt I p).symm z.2)
         (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z.2))) (J ×ˢ V))
@@ -100,33 +99,33 @@ theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
     {K : Set E} (hK : IsCompact K) (hKV : K ⊆ V)
     (z : ℕ → E) (hzK : ∀ n, z n ∈ K) {z₀ : E} (hz₀ : z₀ ∈ K)
     (hz : Tendsto z atTop (𝓝 z₀)) (a : ℕ) :
-    Tendsto (fun n => tensor02CovDerivNormWith (I := I) a
+    Tendsto (fun n => Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a
       (alpha n • A' (m n) (tau n) - beta n • B (upsilon n))
       (scaleMetric (c n) (hc n) (g (upsilon n)))
       (scaleMetric (c n) (hc n) (g (upsilon n))) ((extChartAt I p).symm (z n)))
-      atTop (𝓝 (tensor02CovDerivNormWith (I := I) a
+      atTop (𝓝 (Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) a
         (alpha₀ • A t - beta₀ • B u)
         (scaleMetric c₀ hc₀ (g u)) (scaleMetric c₀ hc₀ (g u)) ((extChartAt I p).symm z₀))) := by
-  apply tensor02_covariant_norm_tendsto_of_smooth_chart_convergence
+  apply Convergence.CovariantDerivative.Norm.tensor02_covariant_norm_tendsto_of_smooth_chart_convergence
     (fun n => scaleMetric (c n) (hc n) (g (upsilon n))) (scaleMetric c₀ hc₀ (g u))
     (fun n => alpha n • A' (m n) (tau n) - beta n • B (upsilon n))
     (alpha₀ • A t - beta₀ • B u) p hV hVt ?_ ?_ hK hKV z hzK hz₀ hz a
   · intro i j
     convert mapCInfConvergenceOnCompacts_smul_of_tendsto_parameter
-      (G := fun s y => chartGramOnE (I := I) (g s) p i j y)
+      (G := fun s y => Coordinates.chartGramOnE (I := I) (g s) p i j y)
       hV (hgram i j) upsilon hupsilon hu hulim c hclim using 1
     · funext n y
-      simp [chartGramOnE,
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
+      simp [Coordinates.chartGramOnE,
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
     · funext y
-      simp [chartGramOnE,
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
+      simp [Coordinates.chartGramOnE,
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
   · intro slots
     let comp (X : Tensor0SField (I := I) (M := M) (n := ∞) 2) (y : E) : ℝ :=
       X ((extChartAt I p).symm y)
         (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm y))
     have hcomp (X : Tensor0SField (I := I) (M := M) (n := ∞) 2) : ContDiffOn ℝ ∞ (comp X) V :=
-      tensor_field_chart_components_contDiffOn X p hVt slots
+      Tensor.tensor_field_chart_components_contDiffOn X p hVt slots
     let f (s : ℝ) (y : E) := A s ((extChartAt I p).symm y)
       (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm y))
     let k (s : ℝ) (y : E) := B s ((extChartAt I p).symm y)
@@ -158,7 +157,7 @@ theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
         ((contDiffOn_const.mul (hfc t ht)).prodMk (contDiffOn_const.mul (hkc u hu)))
         (fun _ => hsubc) hsubc (mapsTo_univ _ _) (fun _ => mapsTo_univ _ _)
       simpa only [comp, f, k, ContMDiffSection.coe_sub, ContMDiffSection.coe_smul, Pi.sub_apply,
-        Pi.smul_apply, Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using hh
+        Pi.smul_apply, TensorField.Tensor0SSpace.sub_apply, TensorField.Tensor0SSpace.smul_apply, smul_eq_mul] using hh
     have hdiff : MapCInfConvergenceOnCompacts V
         (fun n => comp (A' (m n) (tau n) - A (tau n))) (fun _ => 0) :=
       DifferentialGeometry.Analysis.mapCInfConvergence_zero_of_uniform_sampled_jets hV (fun n s => comp (A' n s - A s))
@@ -171,12 +170,12 @@ theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
         (fun _ => (0 : ℝ)) (fun _ => mem_univ _) (mem_univ _) tendsto_const_nhds alpha halim
     have hprod := mapCInfConvergence_mul hV hweight hdiff (fun _ => contDiffOn_const)
       contDiffOn_const (fun n => hcomp _) contDiffOn_const
-    have hsum := DifferentialGeometry.Analysis.MapCInfConvergenceOnCompacts.add_on_open hV hmain hprod (fun n => hcomp _) (hcomp _)
+    have hsum := DifferentialGeometry.Analysis.Calculus.MapConvergence.add_on_open hV hmain hprod (fun n => hcomp _) (hcomp _)
       (fun n => contDiffOn_const.mul (hcomp _)) (contDiffOn_const.mul contDiffOn_const)
     convert hsum using 1
     · funext n y
       simp only [comp, ContMDiffSection.coe_sub, ContMDiffSection.coe_smul, Pi.sub_apply,
-        Pi.smul_apply, Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+        Pi.smul_apply, TensorField.Tensor0SSpace.sub_apply, TensorField.Tensor0SSpace.smul_apply, smul_eq_mul]
       ring
     · funext y
       simp only [comp, mul_zero, add_zero]
@@ -185,10 +184,9 @@ end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Comparison.Distance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -204,7 +202,7 @@ theorem eventually_strict_weighted_error_norm_on_scaled_ball
     (hregular : ∀ y ∈ K, ∃ V : Set E, IsOpen V ∧ extChartAt I y y ∈ V ∧
       V ⊆ (extChartAt I y).target ∧
       (∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-        (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) y i j z.2) (L ×ˢ V)) ∧
+        (fun z : ℝ × E => Coordinates.chartGramOnE (I := I) (g z.1) y i j z.2) (L ×ˢ V)) ∧
       (∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
         (fun z : ℝ × E => A z.1 ((extChartAt I y).symm z.2)
           (fun j => chartBasisVecFiber (I := I) y (slots j) ((extChartAt I y).symm z.2))) (J ×ˢ V)) ∧
@@ -225,18 +223,18 @@ theorem eventually_strict_weighted_error_norm_on_scaled_ball
     (hmodel₀ : ∀ s ∈ Icc lo hi, s / c₀ ∈ L)
     (hstrict : ∀ s ∈ Icc lo hi,
       ∀ y ∈ riemannianClosedBallOf (scaleMetric c₀ hc₀ (g 0)) p R,
-        tensor02CovDerivNormWith (I := I) order
+        Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) order
           (alpha₀ • A (t₀ + s / Q₀) - beta₀ • B (s / c₀))
           (scaleMetric c₀ hc₀ (g (s / c₀))) (scaleMetric c₀ hc₀ (g (s / c₀))) y < eps) :
     ∀ᶠ n in atTop, ∀ s ∈ Icc lo hi,
       ∀ y ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R,
-        tensor02CovDerivNormWith (I := I) order
+        Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) order
           (alpha n • A (t n + s / Q n) - beta n • B (s / c n))
           (scaleMetric (c n) (hc n) (g (s / c n)))
           (scaleMetric (c n) (hc n) (g (s / c n))) y < eps  := by
   classical
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
-  let f (n : ℕ) (s : ℝ) (y : M) := tensor02CovDerivNormWith (I := I) order
+  let f (n : ℕ) (s : ℝ) (y : M) := Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) order
     (alpha n • A (t n + s / Q n) - beta n • B (s / c n))
     (scaleMetric (c n) (hc n) (g (s / c n))) (scaleMetric (c n) (hc n) (g (s / c n))) y
   change ∀ᶠ n in atTop, ∀ s ∈ Icc lo hi,

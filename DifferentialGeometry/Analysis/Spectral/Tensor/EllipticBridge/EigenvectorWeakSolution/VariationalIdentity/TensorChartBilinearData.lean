@@ -11,18 +11,17 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -111,7 +110,7 @@ lemma memLp_volume_restrict_u_chart {g : SmoothRiemannianMetric I M}
     {K : Set EuclN} (hK_compact : IsCompact K) (hK_meas : MeasurableSet K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
     MemLp D.uChart 2 ((volume : Measure EuclN).restrict K) :=
-  memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
+  Regularity.ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
     D.u_chart_memLp_weighted hK_compact hK_meas hK_in
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
@@ -121,7 +120,7 @@ lemma memLp_volume_restrict_f_chart {g : SmoothRiemannianMetric I M}
     {K : Set EuclN} (hK_compact : IsCompact K) (hK_meas : MeasurableSet K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
     MemLp D.fChart 2 ((volume : Measure EuclN).restrict K) :=
-  memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
+  Regularity.ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
     D.f_chart_memLp_weighted hK_compact hK_meas hK_in
 
 end TensorChartBilinearH1ComplData
@@ -148,9 +147,9 @@ theorem tensor_chart_bilinear_identity_h1Compl
       ∂(volume : Measure EuclN) :=
   D.toChartData.variational_identity ψ hψ hψ_cs hψ_support
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity
 
 end

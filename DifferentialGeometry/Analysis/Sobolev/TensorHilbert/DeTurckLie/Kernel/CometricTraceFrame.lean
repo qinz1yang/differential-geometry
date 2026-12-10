@@ -30,15 +30,15 @@ open DifferentialGeometry.Geometry.Connection
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Geometry.TensorField
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
   (connectionDifferenceCovDerivBiContrFib deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_contMDiff
     deTurckLieFib deTurckLieCoeffField deTurckLieCoeffField_toSection
     deTurckConnectionDifferenceCovDeriv connectionDifference_pairing_mdiffAt connectionDifferenceCovDerivOp deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend)
@@ -49,31 +49,28 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
   (metricPerturbationPath convexPerturbation metricPerturbationPath_inner_of_mem convexPerturbation_gFibreOpBound_abs
     abs_convex_smallConstant_lt_one metricPerturbationPathDomain)
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_cauchy_schwarz_sq)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel)
-open DifferentialGeometry.Geometry.Curvature
-  (exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope
-    abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt)
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-  (g0FlatCLM cotangentToDual_g0FlatCLM g0FlatCLM_apply)
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (covGrad)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference (connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference (exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope)
+open DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField (abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt)
+open DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism (g0FlatCLM)
+open DifferentialGeometry.Geometry.Metric (cotangentToDual_g0FlatCLM g0FlatCLM_apply)
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 
 section DeTurckLieConnectionDifferenceDerivativeGridBrick
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-def _root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation :
+def TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation :
     Equiv.Perm (Fin 6) :=
   ⟨fun i => (![1, 3, 4, 5, 0, 2] : Fin 6 → Fin 6) i,
    fun i => (![4, 0, 5, 1, 2, 3] : Fin 6 → Fin 6) i,
@@ -103,7 +100,7 @@ lemma slotExtendIter_two_toModel_deTurckLieConnectionDifferenceDerivative (g₀ 
     (u : Fin 6 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D)
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D)
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (u i)) =
       Tensor0SSpace.toModel D
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x (u 0),
@@ -115,7 +112,7 @@ lemma slotExtendIter_two_toModel_deTurckLieConnectionDifferenceDerivative (g₀ 
       (v : TangentSpace I x) (vs : Fin n → TangentSpace I x) :
       ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) n x).symm F).eval
           (Fin.cons v vs) = (F v).eval vs := by
-    have h := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := n)
+    have h := Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M) (n := n)
       (T := (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) n x).symm F)
       (v0 := v) (vs := vs)
     rw [ContinuousLinearEquiv.apply_symm_apply] at h
@@ -136,7 +133,7 @@ lemma slotExtendIter_two_toModel_deTurckLieConnectionDifferenceDerivative (g₀ 
   rw [Tensor0SSpace.toModel_apply_tangent]
   change ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 5 x).symm
     ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 5 I x from
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X).toSection x).comp
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 1 X).toSection x).comp
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D))).eval u = _
   conv_lhs => rw [← hu, huncurry 5]
   change ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 4 x).symm
@@ -160,10 +157,10 @@ lemma slotExtendIter_two_toModel_deTurckLieConnectionDifferenceDerivative (g₀ 
         (fun i : Fin 0 => i.elim0) = _
     calc
       _ = D.eval (Fin.cons (u 0) (Fin.cons (u 1) (fun i : Fin 0 => i.elim0))) :=
-        (TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 0)
+        (Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M) (n := 0)
           (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0))
           (v0 := u 1) (vs := fun i : Fin 0 => i.elim0)).trans
-          (TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 1)
+          (Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M) (n := 1)
             (T := D) (v0 := u 0) (vs := Fin.cons (u 1) (fun i : Fin 0 => i.elim0)))
       _ = _ := by
         rw [← Tensor0SSpace.toModel_apply_tangent]
@@ -183,7 +180,7 @@ def cometricDoubleTraceSmoothCcTensor (g₀ g₁ : SmoothRiemannianMetric I M) (
   toSection :=
     { toFun := fun x : M =>
         (show TensorRSSpace (s + 2) s I x from cometricDoubleTraceFib (I := I) g₁ s x)
-      contMDiff_toFun := cometricDoubleTraceFib_contMDiff (I := I) g₁ s }
+      contMDiff_toFun := DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceFib_contMDiff (I := I) g₁ s }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M]

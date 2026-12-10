@@ -8,32 +8,30 @@ import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordin
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Filter Set Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing
+namespace Source
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
 
 universe u uE uH
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 noncomputable local instance sourceCoverModelModelDualNormedAddCommGroup :
     NormedAddCommGroup (E →L[ℝ] ℝ) :=
@@ -52,30 +50,30 @@ noncomputable local instance sourceCoverModelModelBilinearNormedSpace :
   ContinuousLinearMap.toNormedSpace
 
 theorem liveMetric0_close
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (r : Real)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (r : Real)
     {psi : Nat → Nat}
-    {gInf : E → (LiveSlot L inp.pack r → (E →L[Real] E →L[Real] Real))}
-    (hconv : MapCInfConvergenceOnCompacts Set.univ
-      (fun k _ alpha => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-        (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
+    {gInf : E → (CenterMap.LiveSlot L inp.pack r → (E →L[Real] E →L[Real] Real))}
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts Set.univ
+      (fun k _ alpha => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+        (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
       gInf) :
-    ∀ᶠ k in atTop, ∀ alpha : LiveSlot L inp.pack r, ∀ v : E,
-      |normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-          (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 v v -
+    ∀ᶠ k in atTop, ∀ alpha : CenterMap.LiveSlot L inp.pack r, ∀ v : E,
+      |NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+          (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 v v -
         gInf 0 alpha v v| ≤ (1 / 10 : Real) * ‖v‖ ^ 2 := by
-  have htend := tendsto_of_cInf hconv (Set.mem_univ (0 : E))
-  have hcoord : ∀ alpha : LiveSlot L inp.pack r,
+  have htend := Analysis.Calculus.MapConvergence.tendsto_of_cInf hconv (Set.mem_univ (0 : E))
+  have hcoord : ∀ alpha : CenterMap.LiveSlot L inp.pack r,
       Tendsto
-        (fun k => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-          (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
+        (fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+          (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
         atTop (𝓝 (gInf 0 alpha)) :=
     tendsto_pi_nhds.mp htend
-  have hall : ∀ᶠ k in atTop, ∀ alpha : LiveSlot L inp.pack r,
+  have hall : ∀ᶠ k in atTop, ∀ alpha : CenterMap.LiveSlot L inp.pack r,
       dist
-        (normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-          (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
+        (NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+          (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
         (gInf 0 alpha) < (1 / 10 : Real) :=
     Filter.eventually_all.mpr fun alpha =>
       (hcoord alpha).eventually <|
@@ -83,8 +81,8 @@ theorem liveMetric0_close
   filter_upwards [hall] with k hk
   intro alpha v
   have halpha :
-      ‖normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-          (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 -
+      ‖NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+          (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 -
         gInf 0 alpha‖ ≤ (1 / 10 : Real) := by
     have hdist := (hk alpha).le
     let inst : SeminormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
@@ -94,39 +92,39 @@ theorem liveMetric0_close
       rfl
     rw [@dist_eq_norm _ inst, hnorm_eq] at hdist
     exact hdist
-  rw [show normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-      (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 v v -
+  rw [show NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+      (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 v v -
         gInf 0 alpha v v =
-      (normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-        (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 -
+      (NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+        (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 -
           gInf 0 alpha) v v by
     simp only [sub_apply]]
   rw [← Real.norm_eq_abs]
   calc
-    ‖(normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-          (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 -
+    ‖(NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+          (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 -
         gInf 0 alpha) v v‖ ≤
-        ‖normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-            (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 -
+        ‖NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+            (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 -
           gInf 0 alpha‖ * ‖v‖ * ‖v‖ :=
       ContinuousLinearMap.le_opNorm₂ _ v v
     _ ≤ (1 / 10 : Real) * ‖v‖ * ‖v‖ := by gcongr
     _ = (1 / 10 : Real) * ‖v‖ ^ 2 := by ring
 
 theorem liveMetric0_symm
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (r : Real)
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (r : Real)
     {psi : Nat → Nat}
-    {gInf : E → (LiveSlot L inp.pack r → (E →L[Real] E →L[Real] Real))}
-    (hconv : MapCInfConvergenceOnCompacts Set.univ
-      (fun k _ alpha => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-        (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
+    {gInf : E → (CenterMap.LiveSlot L inp.pack r → (E →L[Real] E →L[Real] Real))}
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts Set.univ
+      (fun k _ alpha => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+        (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
       gInf) :
-    ∀ alpha : LiveSlot L inp.pack r, ∀ v w : E,
+    ∀ alpha : CenterMap.LiveSlot L inp.pack r, ∀ v w : E,
       gInf 0 alpha v w = gInf 0 alpha w v := by
   intro alpha v w
-  have htendAll := tendsto_of_cInf hconv (Set.mem_univ (0 : E))
+  have htendAll := Analysis.Calculus.MapConvergence.tendsto_of_cInf hconv (Set.mem_univ (0 : E))
   have htend := (tendsto_pi_nhds.mp htendAll) alpha
   have heval (a b : E) : Continuous
       (fun B : E →L[Real] E →L[Real] Real => B a b) := by
@@ -134,10 +132,10 @@ theorem liveMetric0_symm
   have hvw := (heval v w).tendsto (gInf 0 alpha) |>.comp htend
   have hwv := (heval w v).tendsto (gInf 0 alpha) |>.comp htend
   have hstage :
-      (fun k => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-        (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 v w) =
-      fun k => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-        (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 w v := by
+      (fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+        (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 v w) =
+      fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+        (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 w v := by
     funext k
     let Y := X.obj (L.φ (psi k))
     let : TopologicalSpace Y.M := Y.topology
@@ -145,24 +143,24 @@ theorem liveMetric0_symm
     let : IsManifold I ∞ Y.M := Y.smooth
     let : T2Space Y.M := Y.t2
     let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    rw [normal_coord_metric_apply (I := I), normal_coord_metric_apply (I := I)]
+    rw [NormalCoordinates.Metric.normal_coord_metric_apply (I := I), NormalCoordinates.Metric.normal_coord_metric_apply (I := I)]
     exact Y.metric.symm _ _ _
   have hvw' : Filter.Tendsto
-      (fun k => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-        (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 v w)
+      (fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+        (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 v w)
       Filter.atTop (nhds (gInf 0 alpha v w)) := by
     change Filter.Tendsto
-      (fun k => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-        (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 v w)
+      (fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+        (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 v w)
       Filter.atTop (nhds (gInf 0 alpha v w)) at hvw
     exact hvw
   have hwv' : Filter.Tendsto
-      (fun k => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-        (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 w v)
+      (fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+        (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 w v)
       Filter.atTop (nhds (gInf 0 alpha w v)) := by
     change Filter.Tendsto
-      (fun k => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-        (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 w v)
+      (fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+        (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0 w v)
       Filter.atTop (nhds (gInf 0 alpha w v)) at hwv
     exact hwv
   rw [hstage] at hvw'
@@ -211,21 +209,21 @@ private theorem convex_bilinear_sublevel
       (fun a v w => by rw [map_smul])
   exact DifferentialGeometry.Analysis.Convex.convex_setOf_bilinear_le B' hsymm hnonneg t
 
-theorem MetricCompactnessAssumptions.exists_live_cores
-    (inp : MetricCompactnessAssumptions (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactnessAssumptions.exists_live_cores
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
     (h8 : (8 : Real) < inp.normalRadius.metricCoerciveRatio * inp.D)
-    (hradRatio : 2 * exponentialBallRadiusFactor inp.decay inp.D <
+    (hradRatio : 2 * Covering.exponentialBallRadiusFactor inp.decay inp.D <
       inp.normalRadius.ratio * inp.D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (r : Real) :
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (r : Real) :
     ∃ (psi : Nat → Nat) (_hpsi : StrictMono psi)
         (gInf : E →
-          LiveSlot L inp.pack r → (E →L[Real] E →L[Real] Real))
-        (U C0 C1 : LiveSlot L inp.pack r → Set E),
+          CenterMap.LiveSlot L inp.pack r → (E →L[Real] E →L[Real] Real))
+        (U C0 C1 : CenterMap.LiveSlot L inp.pack r → Set E),
       ContDiffOn Real (∞ : WithTop ℕ∞) gInf Set.univ ∧
-      MapCInfConvergenceOnCompacts Set.univ
-        (fun k _ alpha => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-          (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts Set.univ
+        (fun k _ alpha => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+          (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
         gInf ∧
       (∀ alpha, IsOpen (U alpha)) ∧
       (∀ alpha, U alpha ⊆
@@ -236,7 +234,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       (∀ alpha, C1 alpha ⊆ U alpha) ∧
       (∀ alpha, Convex Real (C0 alpha)) ∧
       (∀ alpha, (0 : E) ∈ C0 alpha) ∧
-      ∃ eta : LiveSlot L inp.pack r → Real,
+      ∃ eta : CenterMap.LiveSlot L inp.pack r → Real,
       (∀ alpha, 0 < eta alpha) ∧
       ∀ᶠ k in atTop,
         let Y := X.obj (L.φ (psi k))
@@ -246,74 +244,74 @@ theorem MetricCompactnessAssumptions.exists_live_cores
         letI : T2Space Y.M := Y.t2
         letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
         letI : MetricSpace Y.M := (P (L.φ (psi k))).ms
-        (∀ alpha : LiveSlot L inp.pack r,
+        (∀ alpha : CenterMap.LiveSlot L inp.pack r,
           U alpha ⊆ Metric.ball 0
               (inp.normalBounds.radius (L.φ (psi k))
-                (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat))) ∧
+                (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat))) ∧
           U alpha ⊆ Metric.ball 0
               (expMapC2Radius (I := I) (X.obj (L.φ (psi k))).metric
-                (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat))) ∧
+                (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat))) ∧
           Set.MapsTo
             (fun z => expMapDiffeo (I := I) (X.obj (L.φ (psi k))).metric
-              (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) z)
+              (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) z)
             (U alpha)
             (L.hatBall inp.decay inp.D P inp.pack r (psi k) alpha.1 ∩
               ⋃ gamma : Fin (inp.pack.A r),
                 L.innerBall inp.decay inp.D P inp.pack r (psi k) gamma)) ∧
         L.hatSourceBall inp.decay P r (psi k) ⊆
-          ⋃ alpha : LiveSlot L inp.pack r,
+          ⋃ alpha : CenterMap.LiveSlot L inp.pack r,
             (fun z => expMapDiffeo (I := I) (X.obj (L.φ (psi k))).metric
-              (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) z) ''
+              (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) z) ''
                 interior (C0 alpha) ∧
         ∀ y ∈ L.hatSourceBall inp.decay P r (psi k),
-          ∃ (alpha : LiveSlot L inp.pack r) (z : E),
+          ∃ (alpha : CenterMap.LiveSlot L inp.pack r) (z : E),
             expMapDiffeo (I := I) (X.obj (L.φ (psi k))).metric
-                (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) z = y ∧
+                (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) z = y ∧
               Metric.closedBall z (eta alpha) ⊆ interior (C0 alpha) := by
   classical
   obtain ⟨psi, gInf, hpsi, hginf, hconv⟩ :=
-    existsLiveMetric0 (I := I) inp.normalBounds P L inp.pack r
-  let U : LiveSlot L inp.pack r → Set E := fun alpha =>
+    AtomWeights.existsLiveMetric0 (I := I) inp.normalBounds P L inp.pack r
+  let U : CenterMap.LiveSlot L inp.pack r → Set E := fun alpha =>
     {v | gInf 0 alpha v v < ((5 / 2 : Real) * L.lamInf (alpha.1 : Nat)) ^ 2}
-  let C0 : LiveSlot L inp.pack r → Set E := fun alpha =>
+  let C0 : CenterMap.LiveSlot L inp.pack r → Set E := fun alpha =>
     {v | gInf 0 alpha v v ≤
       (49 / 8 : Real) * L.lamInf (alpha.1 : Nat) ^ 2}
-  let C1 : LiveSlot L inp.pack r → Set E := fun alpha =>
+  let C1 : CenterMap.LiveSlot L inp.pack r → Set E := fun alpha =>
     {v | gInf 0 alpha v v ≤
       (99 / 16 : Real) * L.lamInf (alpha.1 : Nat) ^ 2}
-  let Cdeep : LiveSlot L inp.pack r → Set E := fun alpha =>
+  let Cdeep : CenterMap.LiveSlot L inp.pack r → Set E := fun alpha =>
     {v | gInf 0 alpha v v ≤
       (243 / 40 : Real) * L.lamInf (alpha.1 : Nat) ^ 2}
-  have hequiv := liveMetric0_equiv (I := I) inp.normalBounds P L inp.pack r hconv
+  have hequiv := AtomWeights.liveMetric0_equiv (I := I) inp.normalBounds P L inp.pack r hconv
   have hsymm := liveMetric0_symm (I := I) inp P L r hconv
   have hclose := liveMetric0_close (I := I) inp P L r hconv
   have hscaled := hpsi.tendsto_atTop.eventually
     (L.scaled_cover inp.decay inp.divisor_pos P inp.realizes inp.pack r (9 / 4 : Real) (by norm_num))
   have halive : ∀ᶠ k in atTop, ∀ gamma ∈ Finset.range (inp.pack.A r),
-      (seqCenter inp.decay inp.D P (L.φ (psi k)) gamma).isSome = L.alive gamma :=
+      (Covering.GoodCovering.Sequence.seqCenter inp.decay inp.D P (L.φ (psi k)) gamma).isSome = L.alive gamma :=
     hpsi.tendsto_atTop.eventually <|
       (Filter.eventually_all_finset _).mpr fun gamma _ => L.alive_eventually gamma
   obtain ⟨hgp, hrad⟩ := inp.exponential_scale_tails h8 hradRatio P L r
   have hgpPsi := hpsi.tendsto_atTop.eventually hgp
   have hradPsi := hpsi.tendsto_atTop.eventually hrad
   have hmetric := inp.normalRadius.metric_scale_tail inp.divisor_pos
-    (exponential_ball_radius_factor_pos inp.decay inp.D) hradRatio
+    (Covering.exponential_ball_radius_factor_pos inp.decay inp.D) hradRatio
     P inp.realizes L inp.pack r
   have hmetricPsi := hpsi.tendsto_atTop.eventually hmetric
-  have hcenters : ∀ᶠ k in atTop, ∀ alpha : LiveSlot L inp.pack r,
-      seqCenter inp.decay inp.D P (L.φ (psi k)) (alpha.1 : Nat) =
-        some (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) :=
+  have hcenters : ∀ᶠ k in atTop, ∀ alpha : CenterMap.LiveSlot L inp.pack r,
+      Covering.GoodCovering.Sequence.seqCenter inp.decay inp.D P (L.φ (psi k)) (alpha.1 : Nat) =
+        some (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) :=
     Filter.eventually_all.mpr fun alpha =>
       hpsi.tendsto_atTop.eventually
-        (seqCenterD_live inp.decay P L (alpha.1 : Nat) alpha.2)
-  have hfactor : (8 : Real) ≤ exponentialBallRadiusFactor inp.decay inp.D := by
+        (CenterMap.seqCenterD_live inp.decay P L (alpha.1 : Nat) alpha.2)
+  have hfactor : (8 : Real) ≤ Covering.exponentialBallRadiusFactor inp.decay inp.D := by
     have hExp : (1 : Real) ≤
         Real.exp (inp.decay.C * (20 * inp.decay.lambda inp.D 0)) := by
       rw [show (1 : Real) = Real.exp 0 from Real.exp_zero.symm]
       exact Real.exp_le_exp.mpr
         (mul_nonneg inp.decay.C_nonneg
           (mul_nonneg (by norm_num) (inp.decay.lambda_pos inp.divisor_pos 0).le))
-    rw [exponentialBallRadiusFactor]
+    rw [Covering.exponentialBallRadiusFactor]
     linarith only [hExp]
   have hopen : ∀ alpha, IsOpen (U alpha) := by
     intro alpha
@@ -447,12 +445,12 @@ theorem MetricCompactnessAssumptions.exists_live_cores
   let : MetricSpace Y.M := (P (L.φ (psi k))).ms
   constructor
   · intro alpha
-    have hcenterk : seqCenter inp.decay inp.D P (L.φ (psi k)) (alpha.1 : Nat) =
-        some (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) :=
+    have hcenterk : Covering.GoodCovering.Sequence.seqCenter inp.decay inp.D P (L.φ (psi k)) (alpha.1 : Nat) =
+        some (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) :=
       hcentersk alpha
     have hUfac : U alpha ⊆
         Metric.ball 0
-          (exponentialBallRadiusFactor inp.decay inp.D * L.lamInf (alpha.1 : Nat)) :=
+          (Covering.exponentialBallRadiusFactor inp.decay inp.D * L.lamInf (alpha.1 : Nat)) :=
       (hU8 alpha).trans <| _root_.Metric.ball_subset_ball <|
         mul_le_mul_of_nonneg_right hfactor
           (inp.decay.lambda_pos inp.divisor_pos (L.rInf (alpha.1 : Nat))).le
@@ -460,27 +458,27 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       (hmetrick alpha.1 _ hcenterk)),
       hUfac.trans (_root_.Metric.ball_subset_ball (hradk alpha.1 _ hcenterk).2), ?_⟩
     intro v hv
-    let c : Y.M := seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)
+    let c : Y.M := CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)
     have hlambda : 0 < L.lamInf (alpha.1 : Nat) :=
       inp.decay.lambda_pos inp.divisor_pos (L.rInf (alpha.1 : Nat))
     have hlower := (hequiv alpha v).1
     have hvlt : gInf 0 alpha v v <
         ((5 / 2 : Real) * L.lamInf (alpha.1 : Nat)) ^ 2 := hv
     have herr := hclosek alpha v
-    have hstage : normalCoordMetric (I := I) Y c 0 v v <
+    have hstage : NormalCoordinates.Metric.normalCoordMetric (I := I) Y c 0 v v <
         (3 * L.lamInf (alpha.1 : Nat)) ^ 2 := by
       rw [abs_le] at herr
       exact metric_lt_of_quadratic_error ‖v‖ (gInf 0 alpha v v)
-        (normalCoordMetric (I := I) Y c 0 v v) (L.lamInf (alpha.1 : Nat))
+        (NormalCoordinates.Metric.normalCoordMetric (I := I) Y c 0 v v) (L.lamInf (alpha.1 : Nat))
         hlower hvlt herr.2
-    rw [normal_coord_metric_zero] at hstage
+    rw [NormalCoordinates.Metric.normal_coord_metric_zero] at hstage
     have hzero : (0 : E) ∈ Metric.ball 0
         (inp.normalBounds.radius (L.φ (psi k)) c) := by
       rw [Metric.mem_ball, dist_self]
       exact inp.normalBounds.radius_pos (L.φ (psi k)) c
     have hstageLower :=
       (inp.normalBounds.metric_equiv (L.φ (psi k)) c 0 hzero v).1
-    rw [normal_coord_metric_zero (I := I) Y c] at hstageLower
+    rw [NormalCoordinates.Metric.normal_coord_metric_zero (I := I) Y c] at hstageLower
     have hstageNonneg : 0 ≤ Y.metric.inner c v v :=
       (mul_nonneg (by norm_num) (sq_nonneg ‖v‖)).trans hstageLower
     have hsqrt : Real.sqrt (Y.metric.inner c v v) <
@@ -503,7 +501,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       expMapDiffeo_apply_eq (I := I) Y.metric c hvsrc
     have hinner : expMapDiffeo (I := I) Y.metric c v ∈
         L.innerBall inp.decay inp.D P inp.pack r (psi k) alpha.1 := by
-      simp only [NetLimitData.innerBall, hcenterk]
+      simp only [Covering.GoodCovering.Sequence.NetLimitData.innerBall, hcenterk]
       change dist (expMapDiffeo (I := I) Y.metric c v) c <
         3 * L.lamInf (alpha.1 : Nat)
       rw [hexp, dist_comm, hdist]
@@ -511,21 +509,21 @@ theorem MetricCompactnessAssumptions.exists_live_cores
     exact ⟨L.innerBall_subset_hat inp.decay inp.divisor_pos P inp.pack r (psi k) alpha.1 hinner,
       mem_iUnion.mpr ⟨alpha.1, hinner⟩⟩
   · have hselect : ∀ y ∈ L.hatSourceBall inp.decay P r (psi k),
-        ∃ (alpha : LiveSlot L inp.pack r) (v : E),
+        ∃ (alpha : CenterMap.LiveSlot L inp.pack r) (v : E),
           v ∈ Cdeep alpha ∧
             expMapDiffeo (I := I) Y.metric
-              (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) v = y := by
+              (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) v = y := by
       intro y hy
       have hydist : dist y Y.basepoint ≤ r := by
-        simpa only [NetLimitData.hatSourceBall, Metric.mem_closedBall] using hy
+        simpa only [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Metric.mem_closedBall] using hy
       obtain ⟨gamma, hgamma, c, hcenter, hyc⟩ := hscaledk y hydist
       have haliveGamma : L.alive gamma = true := by
-        have hsome : (seqCenter inp.decay inp.D P (L.φ (psi k)) gamma).isSome = true := by
+        have hsome : (Covering.GoodCovering.Sequence.seqCenter inp.decay inp.D P (L.φ (psi k)) gamma).isSome = true := by
           simp only [hcenter, Option.isSome_some]
         exact (halivek gamma (Finset.mem_range.mpr hgamma)).symm.trans hsome
-      let alpha : LiveSlot L inp.pack r := ⟨⟨gamma, hgamma⟩, haliveGamma⟩
-      have hcD : seqCenterD inp.decay P L (psi k) gamma = c := by
-        have := seqCenterD_some inp.decay P L (psi k) gamma
+      let alpha : CenterMap.LiveSlot L inp.pack r := ⟨⟨gamma, hgamma⟩, haliveGamma⟩
+      have hcD : CenterMap.seqCenterD inp.decay P L (psi k) gamma = c := by
+        have := CenterMap.seqCenterD_some inp.decay P L (psi k) gamma
           (by simp only [hcenter, Option.isSome_some])
         rw [hcenter] at this
         exact Option.some.inj this.symm
@@ -541,7 +539,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       have hwsrc : w ∈ (expMapDiffeo (I := I) Y.metric c).source := by
         simpa only [normalChartAt_target_eq] using hwtgt
       have herr := hclosek alpha w
-      rw [hcD, normal_coord_metric_zero (I := I) Y c] at herr
+      rw [hcD, NormalCoordinates.Metric.normal_coord_metric_zero (I := I) Y c] at herr
       rw [abs_le] at herr
       have hzero : (0 : E) ∈ Metric.ball 0
           (inp.normalBounds.radius (L.φ (psi k)) c) := by
@@ -549,7 +547,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
         exact inp.normalBounds.radius_pos (L.φ (psi k)) c
       have hlowerMetric :=
         (inp.normalBounds.metric_equiv (L.φ (psi k)) c 0 hzero w).1
-      rw [normal_coord_metric_zero (I := I) Y c] at hlowerMetric
+      rw [NormalCoordinates.Metric.normal_coord_metric_zero (I := I) Y c] at hlowerMetric
       have hmetricNonneg : 0 ≤ Y.metric.inner c w w :=
         (mul_nonneg (by norm_num) (sq_nonneg ‖w‖)).trans hlowerMetric
       have hmetricSq : Y.metric.inner c w w = dist c y ^ 2 := by
@@ -582,21 +580,21 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       exact (Metric.closedBall_subset_cthickening hvdeep (eta alpha)).trans
         (heta_sub alpha)
 
-theorem MetricCompactnessAssumptions.exists_live_source_cover
-    (inp : MetricCompactnessAssumptions (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactnessAssumptions.exists_live_source_cover
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
     (h8 : (8 : Real) < inp.normalRadius.metricCoerciveRatio * inp.D)
-    (hradRatio : 2 * exponentialBallRadiusFactor inp.decay inp.D <
+    (hradRatio : 2 * Covering.exponentialBallRadiusFactor inp.decay inp.D <
       inp.normalRadius.ratio * inp.D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (r : Real) :
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (r : Real) :
     ∃ (psi : Nat → Nat) (_hpsi : StrictMono psi)
         (gInf : E →
-          LiveSlot L inp.pack r → (E →L[Real] E →L[Real] Real))
-        (U : LiveSlot L inp.pack r → Set E),
+          CenterMap.LiveSlot L inp.pack r → (E →L[Real] E →L[Real] Real))
+        (U : CenterMap.LiveSlot L inp.pack r → Set E),
       ContDiffOn Real (∞ : WithTop ℕ∞) gInf Set.univ ∧
-      MapCInfConvergenceOnCompacts Set.univ
-        (fun k _ alpha => normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
-          (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts Set.univ
+        (fun k _ alpha => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (L.φ (psi k)))
+          (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) 0)
         gInf ∧
       (∀ alpha, IsOpen (U alpha)) ∧
       (∀ alpha, U alpha ⊆
@@ -609,24 +607,24 @@ theorem MetricCompactnessAssumptions.exists_live_source_cover
         letI : T2Space Y.M := Y.t2
         letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
         letI : MetricSpace Y.M := (P (L.φ (psi k))).ms
-        (∀ alpha : LiveSlot L inp.pack r,
+        (∀ alpha : CenterMap.LiveSlot L inp.pack r,
           U alpha ⊆ Metric.ball 0
               (inp.normalBounds.radius (L.φ (psi k))
-                (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat))) ∧
+                (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat))) ∧
           U alpha ⊆ Metric.ball 0
               (expMapC2Radius (I := I) (X.obj (L.φ (psi k))).metric
-                (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat))) ∧
+                (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat))) ∧
           Set.MapsTo
             (fun z => expMapDiffeo (I := I) (X.obj (L.φ (psi k))).metric
-              (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) z)
+              (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) z)
             (U alpha)
             (L.hatBall inp.decay inp.D P inp.pack r (psi k) alpha.1 ∩
               ⋃ gamma : Fin (inp.pack.A r),
                 L.innerBall inp.decay inp.D P inp.pack r (psi k) gamma)) ∧
         L.hatSourceBall inp.decay P r (psi k) ⊆
-          ⋃ alpha : LiveSlot L inp.pack r,
+          ⋃ alpha : CenterMap.LiveSlot L inp.pack r,
             (fun z => expMapDiffeo (I := I) (X.obj (L.φ (psi k))).metric
-              (seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) z) '' U alpha := by
+              (CenterMap.seqCenterD inp.decay P L (psi k) (alpha.1 : Nat)) z) '' U alpha := by
   obtain ⟨psi, hpsi, gInf, U, C0, C1, hginf, hconv, hopen, hU8,
       _hC0, _hC1, hC01, hC1U, _hconvex, _hzero,
       _eta, _heta, hcover⟩ :=
@@ -639,5 +637,5 @@ theorem MetricCompactnessAssumptions.exists_live_source_cover
   refine mem_iUnion.mpr ⟨alpha, v, ?_, rfl⟩
   exact hC1U alpha (interior_subset (hC01 alpha (interior_subset hv)))
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end Source
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing

@@ -71,35 +71,35 @@ noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory
 open DifferentialGeometry (SmoothRiemannianMetric)
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Stability
 
 theorem localStabilityCauchyConclusion_of_limitFlowConclusion
     {L : ℕ → ℝ} {v : ℕ → ℝ}
     {γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3))}
-    {ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
+    {ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
     (h : localStabilityLimitFlowConclusion L v γ ℓ) :
     localStabilityCauchyConclusion L v γ ℓ := by
   obtain ⟨γLim, _h0, hlim⟩ := h
   intro A hA m hm ε hε
   obtain ⟨N, hN⟩ := hlim A hA m hm (ε / 2) (half_pos hε)
   refine ⟨N, fun i j hi hj r hr u hu => ?_⟩
-  refine metricDerivNormSupOn_le_of_forall (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r))
+  refine DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r))
     (Subtype.val ⁻¹' A) m _ _ _ ε hε.le (fun a ha x hx => ?_)
   have hr' : r ≤ min (L j) (L i) := by simpa only [min_comm] using hr
   have h1 := hN i j hi hj r hr u hu a ha x hx
   have h2 := hN j i hj hi r hr' u (by simpa only [min_comm] using hu) a ha x hx
-  have hsymm := metricDerivNorm_symm (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
+  have hsymm := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_symm (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
     (((ℓ j).metric u).restrictOpenOfSubset
       (modelBall_mono (le_trans hr (min_le_right (L i) (L j)))))
     ((γLim u).restrictOpen (ModelBall r))
     ((γ.restrictOpen (ModelBall r))) x
-  have htri := metricDerivNorm_triangle (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
+  have htri := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_triangle (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
     (((ℓ i).metric u).restrictOpenOfSubset
       (modelBall_mono (le_trans hr (min_le_left (L i) (L j)))))
     ((γLim u).restrictOpen (ModelBall r))
@@ -178,7 +178,7 @@ private theorem roundSphereShrinkMetric_jointGram (x₀ : SphereShrinkSpace)
     (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
       (fun p : ℝ × SphereShrinkSpace =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (roundSphereShrinkMetric p.1) x₀ p.2 i j)
       (Ico 0 (1 / 4) ×ˢ
         (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet) := by
@@ -188,9 +188,9 @@ private theorem roundSphereShrinkMetric_jointGram (x₀ : SphereShrinkSpace)
   have hstatic (g : SmoothRiemannianMetric (𝓡 3) SphereShrinkSpace) :
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
         (fun p : ℝ × SphereShrinkSpace =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g x₀ p.2 i j)
         (Ico 0 (1 / 4) ×ˢ U) :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn g x₀ i j).comp
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn g x₀ i j).comp
       contMDiffOn_snd (fun _ hp => hp.2)
   have ha : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
       (fun p : ℝ × SphereShrinkSpace => 1 - 8 * p.1) (Ico 0 (1 / 4) ×ˢ U) :=
@@ -201,16 +201,16 @@ private theorem roundSphereShrinkMetric_jointGram (x₀ : SphereShrinkSpace)
   apply ((ha.mul (hstatic g₀)).add (hb.mul (hstatic g₁))).congr
   intro p hp
   dsimp only [Pi.mul_apply, Pi.add_apply]
-  simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   exact roundSphereShrinkMetric_interpolate hp.1.2 p.2 _ _
 
 def roundSphereShrinkSolutionOn :
-    SolutionFamily (I := 𝓡 3) (M := SphereShrinkSpace) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := SphereShrinkSpace) :=
   { metric := roundSphereShrinkMetric }
 
 theorem roundSphereShrinkSolutionOn_isSolutionOn :
     IsSolutionOn roundSphereShrinkSolutionOn
-      (RealTimeInterval.closedOpen (0 : ℝ) (1 / 4) (by norm_num)) := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen (0 : ℝ) (1 / 4) (by norm_num)) := by
   apply solutionOn_of_joint (by norm_num : (0 : ℝ) < 1 / 4) roundSphereShrinkMetric
     roundSphereShrinkMetric_jointGram
   intro t ht x v w
@@ -224,30 +224,30 @@ noncomputable def counterStereographic :
       ↥(Topology.Manifold.stereographicImage counterSphereNorth) :=
   Topology.Manifold.stereographicDiffeomorph counterSphereNorth
 
-def counterShrinkInterval : RealTimeInterval :=
-  RealTimeInterval.closedOpen (0 : ℝ) (1 / 4) (by norm_num)
+def counterShrinkInterval : Analysis.TimeInterval.RealTimeInterval :=
+  Analysis.TimeInterval.RealTimeInterval.closedOpen (0 : ℝ) (1 / 4) (by norm_num)
 
 noncomputable def counterPunctureSolution :
-    SolutionFamily (I := 𝓡 3) (M := ↥(Topology.Manifold.stereographicImage counterSphereNorth)) := by
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := ↥(Topology.Manifold.stereographicImage counterSphereNorth)) := by
   haveI : SigmaCompactSpace ↥(Topology.Manifold.stereographicImage counterSphereNorth) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (isSigmaCompact_of_isOpen (𝓡 3)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3)
         (Topology.Manifold.stereographicImage counterSphereNorth).isOpen)
-  exact solutionOnRestrictOpen roundSphereShrinkSolutionOn
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen roundSphereShrinkSolutionOn
     (Topology.Manifold.stereographicImage counterSphereNorth)
 
 private theorem counterPunctureSolution_isSolutionOn :
     IsSolutionOn counterPunctureSolution counterShrinkInterval := by
   have : SigmaCompactSpace ↥(Topology.Manifold.stereographicImage counterSphereNorth) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (isSigmaCompact_of_isOpen (𝓡 3)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3)
         (Topology.Manifold.stereographicImage counterSphereNorth).isOpen)
-  exact isSolutionOn_restrictOpen roundSphereShrinkSolutionOn
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen roundSphereShrinkSolutionOn
     roundSphereShrinkSolutionOn_isSolutionOn
     (Topology.Manifold.stereographicImage counterSphereNorth)
 
 noncomputable def counterGlobalSolution :
-    SolutionFamily (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3))) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3))) :=
   solutionOnPullback counterPunctureSolution counterStereographic
 
 private theorem counterGlobalSolution_isSolutionOn :
@@ -273,33 +273,33 @@ private theorem counterTime_le_half (i : ℕ) : counterTime i ≤ 1 / 2 := by no
 
 private theorem counterTime_eq (i : ℕ) : counterTime i = 1 / 8 := rfl
 
-private def counterInterval (i : ℕ) : RealTimeInterval :=
-  RealTimeInterval.closed (0 : ℝ) (counterTime i) (le_of_lt (counterTime_pos i))
+private def counterInterval (i : ℕ) : Analysis.TimeInterval.RealTimeInterval :=
+  Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (counterTime i) (le_of_lt (counterTime_pos i))
 
 private noncomputable def counterReferenceMetric : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)) :=
   counterGlobalSolution.metric 0
 
 private noncomputable def counterBallSolution (i : ℕ) :
-    SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (counterBallRadius i))) := by
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (counterBallRadius i))) := by
   haveI : SigmaCompactSpace ↥(ModelBall (counterBallRadius i)) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall (counterBallRadius i)).isOpen)
-  exact solutionOnRestrictOpen (counterGlobalSolution)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall (counterBallRadius i)).isOpen)
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen (counterGlobalSolution)
     (ModelBall (counterBallRadius i))
 
 private theorem counterInterval_carrier_subset (i : ℕ) :
     (counterInterval i).carrier ⊆ counterShrinkInterval.carrier := by
   intro t ht
-  simp only [counterInterval, counterShrinkInterval, RealTimeInterval.closed,
-    RealTimeInterval.closedOpen] at ht ⊢
+  simp only [counterInterval, counterShrinkInterval, Analysis.TimeInterval.RealTimeInterval.closed,
+    Analysis.TimeInterval.RealTimeInterval.closedOpen] at ht ⊢
   refine ⟨ht.1, lt_of_le_of_lt ht.2 ?_⟩
   norm_num [counterTime]
 
 private theorem counterInterval_regular_subset (i : ℕ) :
     (counterInterval i).regular ⊆ counterShrinkInterval.regular := by
   intro t ht
-  simp only [counterInterval, counterShrinkInterval, RealTimeInterval.closed,
-    RealTimeInterval.closedOpen] at ht ⊢
+  simp only [counterInterval, counterShrinkInterval, Analysis.TimeInterval.RealTimeInterval.closed,
+    Analysis.TimeInterval.RealTimeInterval.closedOpen] at ht ⊢
   refine ⟨ht.1, lt_of_lt_of_le ht.2 ?_⟩
   norm_num [counterTime]
 
@@ -307,15 +307,15 @@ private theorem counterBallSolution_isSolutionOn (i : ℕ) :
     IsSolutionOn (counterBallSolution i) (counterInterval i) := by
   have : SigmaCompactSpace ↥(ModelBall (counterBallRadius i)) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall (counterBallRadius i)).isOpen)
-  exact isSolutionOn_restrictOpen _
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall (counterBallRadius i)).isOpen)
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen _
     (isSolutionOn_timeRestrict counterGlobalSolution_isSolutionOn
       (counterInterval_carrier_subset i) (counterInterval_regular_subset i))
     (ModelBall (counterBallRadius i))
 
 theorem exists_roundSphereShrink_curvatureBound :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Set.Icc (1 / 16 : ℝ) (1 / 8), ∀ x : SphereShrinkSpace,
-      Tensor0SBundle.normSq0S (I := 𝓡 3) (M := SphereShrinkSpace)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := 𝓡 3) (M := SphereShrinkSpace)
         (roundSphereShrinkSolutionOn.metric t) x 4
         (metricRm04At (I := 𝓡 3) (M := SphereShrinkSpace)
           (roundSphereShrinkSolutionOn.metric t) x) ≤ C := by
@@ -325,7 +325,7 @@ theorem exists_roundSphereShrink_curvatureBound :
       intro t ht
       exact ⟨lt_of_lt_of_le (by norm_num) ht.1, lt_of_le_of_lt ht.2 (by norm_num)⟩)
   exact ⟨C, hC, fun t ht x => by
-    simpa only [SolutionFamily.family_metric] using hbound t ht x⟩
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hbound t ht x⟩
 
 noncomputable def counterCurvatureConstant : ℝ :=
   Classical.choose exists_roundSphereShrink_curvatureBound + 2
@@ -359,17 +359,17 @@ private theorem counterBall_metricDerivNorm_val (i : ℕ) {u : ℝ} (hu : u < 1 
       (if a = 0 then |1 - 4 * u - 1| * Real.sqrt 3 else 0) := by
   have : SigmaCompactSpace ↥(ModelBall (counterBallRadius i)) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall (counterBallRadius i)).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall (counterBallRadius i)).isOpen)
   have : SigmaCompactSpace ↥(Topology.Manifold.stereographicImage counterSphereNorth) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (isSigmaCompact_of_isOpen (𝓡 3)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3)
         (Topology.Manifold.stereographicImage counterSphereNorth).isOpen)
   simp only [counterBallSolution, counterReferenceMetric, counterGlobalSolution,
-    counterPunctureSolution, roundSphereShrinkSolutionOn, solutionOnRestrictOpen,
+    counterPunctureSolution, roundSphereShrinkSolutionOn, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen,
     solutionOnPullback]
-  rw [metricDerivNorm_restrictOpen]
-  rw [metricDerivNorm_pullback]
-  rw [metricDerivNorm_restrictOpen]
+  rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_pullback]
+  rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
   rw [metricDerivNorm_roundSphereShrinkMetric, roundSphereShrinkScale, ite_eq_left hu]
 
 private theorem counterBall_curvature_le (i : ℕ) (x : ↥(ModelBall (counterBallRadius i))) :
@@ -379,15 +379,15 @@ private theorem counterBall_curvature_le (i : ℕ) (x : ↥(ModelBall (counterBa
       counterCurvatureConstant ^ 2 := by
   have : SigmaCompactSpace ↥(ModelBall (counterBallRadius i)) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall (counterBallRadius i)).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall (counterBallRadius i)).isOpen)
   refine le_trans ?_ counterCurvatureConstant_ge_bound
   simp only [DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureNormSq, counterBallSolution, counterGlobalSolution,
-    counterPunctureSolution, solutionOnRestrictOpen, solutionOnPullback,
+    counterPunctureSolution, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen, solutionOnPullback,
     counterTime_eq]
-  rw [DifferentialGeometry.Tensor0SBundle.normSq0S_restrictOpen_apply,
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply,
     Neck.metricRm04At_restrictOpen]
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, riemannNormSq_cross]
-  rw [DifferentialGeometry.Tensor0SBundle.normSq0S_restrictOpen_apply,
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric, Naturality.riemannNormSq_cross]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply,
     Neck.metricRm04At_restrictOpen]
   exact (Classical.choose_spec exists_roundSphereShrink_curvatureBound).2 (1 / 8)
     ⟨by norm_num, le_rfl⟩ _
@@ -492,8 +492,8 @@ private theorem counterInitialJetHypothesis :
         (counterReferenceMetric.restrictOpen (ModelBall (counterBallRadius i)))
         (counterReferenceMetric.restrictOpen (ModelBall (counterBallRadius i))) = 0 := by
     intro i
-    simp only [counterBallSolution, counterReferenceMetric, solutionOnRestrictOpen]
-    exact metricDerivNormSupOn_self (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))))
+    simp only [counterBallSolution, counterReferenceMetric, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen]
+    exact DerivativeNorm.metricDerivNormSupOn_self (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))))
       (M := ↥(ModelBall (counterBallRadius i))) (Subtype.val ⁻¹' A) p _ _
   rw [show (fun i : ℕ => metricDerivNormSupOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))))
         (M := ↥(ModelBall (counterBallRadius i))) (Subtype.val ⁻¹' A) p
@@ -517,9 +517,9 @@ private theorem counterBallSolution_cauchyConclusion :
         (modelBall_mono
           (le_trans hr (min_le_right (counterBallRadius i) (counterBallRadius j)))))
       ((counterReferenceMetric.restrictOpen (ModelBall r))) = 0 := by
-    simp only [counterBallSolution, counterReferenceMetric, solutionOnRestrictOpen]
+    simp only [counterBallSolution, counterReferenceMetric, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen]
     rw [restrictOpenOfSubset_restrictOpen_eq, restrictOpenOfSubset_restrictOpen_eq]
-    exact metricDerivNormSupOn_self (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r))
+    exact DerivativeNorm.metricDerivNormSupOn_self (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r))
       (Subtype.val ⁻¹' A) m _ _
   rw [hzero]
   exact hε.le
@@ -537,9 +537,9 @@ private theorem counterBallSolution_limitFlowConclusion :
       ((counterLimitMetric u).restrictOpen (ModelBall r))
       ((counterReferenceMetric.restrictOpen (ModelBall r))) x = 0 := by
     simp only [counterBallSolution, counterReferenceMetric, counterLimitMetric,
-      solutionOnRestrictOpen]
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen]
     rw [restrictOpenOfSubset_restrictOpen_eq]
-    exact metricDerivNorm_self (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a _ _ x
+    exact DerivativeNorm.metricDerivNorm_self (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a _ _ x
   rw [hzero]
   exact hε.le
 
@@ -567,8 +567,8 @@ theorem exists_localStabilityRepair_witness :
       ∃ L : ℕ → ℝ, (∀ i, 0 < L i) ∧ Tendsto L atTop atTop ∧
         ∃ (v : ℕ → ℝ) (hv : ∀ i, 0 < v i), (∀ i, v i ≤ θ) ∧
           ∃ γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)),
-            ∃ ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i))),
-              (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) ∧
+            ∃ ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i))),
+              (∀ i, IsSolutionOn (ℓ i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) ∧
               (∀ i, ∀ x : ↥(ModelBall (L i)),
                 DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureNormSq ((ℓ i).metric (v i)) x
                   (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
@@ -587,7 +587,7 @@ theorem exists_localStabilityRepair_witness :
 theorem localStabilityCauchyConclusion_of_staticJetLimit
     {L : ℕ → ℝ} {v : ℕ → ℝ}
     {γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3))}
-    {ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
+    {ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
     (h : ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, 4 ≤ m → ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ i : ℕ, N ≤ i → ∀ r : ℝ, ∀ hr : r ≤ L i,
         ∀ u ∈ Set.Icc (0 : ℝ) (v i), ∀ a : ℕ, a ≤ m →
@@ -612,8 +612,8 @@ def IsLocalStabilityLimitFlowInput : Prop :=
     ∀ (L : ℕ → ℝ) (_hLpos : ∀ i, 0 < L i) (_hLtop : Tendsto L atTop atTop)
       (v : ℕ → ℝ) (hv : ∀ i, 0 < v i) (_hvθ : ∀ i, v i ≤ θ)
       (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-      (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
-      (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
+      (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
+      (∀ i, IsSolutionOn (ℓ i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
       (∀ i, ∀ x : ↥(ModelBall (L i)),
         DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureNormSq ((ℓ i).metric (v i)) x
           (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
@@ -639,7 +639,7 @@ private theorem shortScaledBall_cauchyConclusion :
   refine ⟨N, fun i j hi hj r hr u _hu => ?_⟩
   have hri : r ≤ flatBallRadius i := le_trans hr (min_le_left _ _)
   have hrj : r ≤ flatBallRadius j := le_trans hr (min_le_right _ _)
-  refine metricDerivNormSupOn_le_of_forall (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r))
+  refine DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r))
     (Subtype.val ⁻¹' A) m _ _ _ ε hε.le (fun a _ha x _hx => ?_)
   change metricDerivNorm (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
     (flatBallScaledMetric r (flatBallRescale i) (flatBallRescale_pos i))
@@ -654,12 +654,12 @@ private theorem shortScaledBall_cauchyConclusion :
       (flatBallMetric r)
       (flatBallScaledMetric r (flatBallRescale j) (flatBallRescale_pos j))
       (flatBallMetric r) x ≤ ε / 2 := by
-    rw [← metricDerivNorm_symm (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
+    rw [← DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_symm (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
       (flatBallScaledMetric r (flatBallRescale j) (flatBallRescale_pos j))
       (flatBallMetric r) (flatBallMetric r) x]
     exact (metricDerivNorm_flatBallScaledMetric_le r (flatBallRescale j)
       (flatBallRescale_pos j) a x).trans (le_of_lt (hN j hj))
-  have htri := metricDerivNorm_triangle (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
+  have htri := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_triangle (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
     (flatBallScaledMetric r (flatBallRescale i) (flatBallRescale_pos i))
     (flatBallMetric r)
     (flatBallScaledMetric r (flatBallRescale j) (flatBallRescale_pos j))
@@ -691,7 +691,7 @@ private theorem constantBall_cauchyConclusion :
   have hrj : r ≤ flatBallRadius j := le_trans hr (min_le_right _ _)
   rw [constantBallSolution_base_metric, constantBallSolution_base_metric, flatBallMetric,
     flatBallMetric, restrictOpenOfSubset_restrictOpen_eq, restrictOpenOfSubset_restrictOpen_eq,
-    metricDerivNormSupOn_self]
+    DerivativeNorm.metricDerivNormSupOn_self]
   exact hε.le
 
 private theorem constantBall_limitFlowConclusion :
@@ -701,7 +701,7 @@ private theorem constantBall_limitFlowConclusion :
   intro A _hA m _hm ε hε
   refine ⟨0, fun i _hi j _hj r _hr u _hu a _ha x _hx => ?_⟩
   rw [constantBallSolution_base_metric, flatBallMetric, restrictOpenOfSubset_restrictOpen_eq,
-    metricDerivNorm_self]
+    DerivativeNorm.metricDerivNorm_self]
   exact hε.le
 
 theorem localStabilityRepair_holds_on_knownWitnesses :
@@ -723,4 +723,4 @@ theorem not_isLocalStabilityVanishingInput_of_roundSphereShrink :
     _hcauchy, _hlimit, hnot⟩ := exists_localStabilityRepair_witness
   exact hnot (h θ hθ hθ1 K hK L hLpos hLtop v hv hvθ γ ℓ hsol hcurv hjet)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Stability

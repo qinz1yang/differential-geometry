@@ -14,10 +14,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Set
 open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open MeasureTheory
-open DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 universe u uE uH
 
@@ -27,7 +25,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -35,7 +33,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGaussian_tail_tendsto_zero
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
     Tendsto
       (fun R : Real ↦
         ∫⁻ Z : E in
@@ -92,7 +90,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGaussian_uniform_tail (eps : ENNReal) (heps : 0 < eps) :
     ∃ R : Real, 0 ≤ R ∧
-      ∀ (S : SolutionFamily (I := I) (M := M))
+      ∀ (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
         (T : Real) (x : M),
         (∫⁻ Z : E in
             {Z | R < Real.sqrt ((S.metric T).inner x Z Z)},
@@ -107,8 +105,8 @@ theorem lSourceGaussian_uniform_tail (eps : ENNReal) (heps : 0 < eps) :
       ((Real.pi : Real) ^ ((Module.finrank Real E : Real) / 2))⁻¹ *
         Real.sqrt (Matrix.of fun i k : Fin (Module.finrank Real E) =>
           (S.metric T).inner x
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)).det *
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)).det *
         Real.exp (-(S.metric T).inner x Z Z) := by
     intro Z
     rw [lSourceGaussian_eq_metric_norm]
@@ -122,8 +120,8 @@ theorem lSourceGaussian_uniform_tail (eps : ENNReal) (heps : 0 < eps) :
             (((Real.pi : Real) ^ ((Module.finrank Real E : Real) / 2))⁻¹ *
               Real.sqrt (Matrix.of fun i k : Fin (Module.finrank Real E) =>
                 (S.metric T).inner x
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)).det *
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)).det *
               Real.exp (-(S.metric T).inner x Z Z))
           ∂(modelHaar (E := E)) := by
       refine lintegral_congr fun Z => ?_

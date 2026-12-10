@@ -13,12 +13,13 @@ noncomputable section
 
 open Bundle Manifold Set Function Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Topology
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -171,39 +172,39 @@ def TerminalCorePresentationInput.monoParams {τ ε ε' : ℝ}
 
 section NeckDatum
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def NormalizedNeck.lowerOrder {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k j : ℕ}
-    (N : NormalizedNeck g δ k) (hjk : j ≤ k) : NormalizedNeck g δ j :=
+def _root_.DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck.lowerOrder {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ : ℝ} {k j : ℕ}
+    (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ k) (hjk : j ≤ k) : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ j :=
   { N with
     closeness := lt_of_le_of_lt
-      (metricDerivNormSupOn_mono (isCompact_neckClosedTest δ) hjk
-        N.normalizedMetric (roundCylinderMetric.restrictOpen (neckBuffer δ))
-        (roundCylinderMetric.restrictOpen (neckBuffer δ)))
+      (metricDerivNormSupOn_mono (DifferentialGeometry.Geometry.Neck.isCompact_neckClosedTest δ) hjk
+        N.normalizedMetric (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+        (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)))
       N.closeness }
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem NormalizedNeck.scale_eq_inv_sq_of_scalar {g : SmoothRiemannianMetric ThreeModel M}
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k) {h : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck.scale_eq_inv_sq_of_scalar {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M}
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ k) {h : ℝ}
     (hcenter : metricScalarAt g N.center = (h ^ 2)⁻¹) :
     N.scale = (h ^ 2)⁻¹ :=
   N.scale_scalar.trans hcenter
 
 end NeckDatum
 
-private theorem metricScalarAt_roundCylinderMetric_eq_one (x : NeckCylinder) :
-    metricScalarAt roundCylinderMetric x = 1 := by
-  rw [roundCylinderMetric_eq_geometry]
+private theorem metricScalarAt_roundCylinderMetric_eq_one (x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) :
+    metricScalarAt DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric x = 1 := by
+  rw [DifferentialGeometry.Geometry.Neck.roundCylinderMetric_eq_geometry]
   rw [metricScalarAt_roundCylinder]
   norm_num
 
 theorem exists_center_scalar_inv_sq_roundCylinder :
-    ∃ h : ℝ, 0 < h ∧ ∀ x : NeckCylinder, metricScalarAt roundCylinderMetric x = (h ^ 2)⁻¹ :=
+    ∃ h : ℝ, 0 < h ∧ ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder, metricScalarAt DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric x = (h ^ 2)⁻¹ :=
   ⟨1, by norm_num, fun x => by rw [metricScalarAt_roundCylinderMetric_eq_one]; norm_num⟩
 
 def AdaptedHistoricalNeck.lowerOrder {d h : ℝ} {k j : ℕ}
-    {horn : NeckCylinder → ↥D.slab.terminalRegularOpen}
+    {horn : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder → ↥D.slab.terminalRegularOpen}
     (A : AdaptedHistoricalNeck D horn d h k) (hjk : j ≤ k)
     (hlow : 2 * ⌊d⁻¹⌋₊ + 4 ≤ j) :
     AdaptedHistoricalNeck D horn d h j where
@@ -224,7 +225,7 @@ def AdaptedHistoricalNeck.lowerOrder {d h : ℝ} {k j : ℕ}
   past_closeness := fun t ht m hm => A.past_closeness t ht m (le_trans hm hjk)
 
 theorem AdaptedHistoricalNeck.center_scalar_eq {d h : ℝ} {k : ℕ}
-    {horn : NeckCylinder → ↥D.slab.terminalRegularOpen}
+    {horn : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder → ↥D.slab.terminalRegularOpen}
     (A : AdaptedHistoricalNeck D horn d h k) :
     metricScalarAt D.terminal.metric A.neck.center = (h ^ 2)⁻¹ :=
   A.neck.scale_scalar.symm.trans A.scale_eq
@@ -238,7 +239,7 @@ theorem historicalNeckRecognition.mono_order {τ ε d Λ : ℝ} {k j : ℕ}
   obtain ⟨A⟩ := hrec D P c e h hh0 hhH hτ hscale
   exact ⟨A.lowerOrder hjk hlow⟩
 
-def GlobalStepInputs.monoOrder {p : CutoffParameters} {τ ε d : ℝ} {k j : ℕ}
+def GlobalStepInputs.monoOrder {p : Surgery.Topology.CutoffParameters} {τ ε d : ℝ} {k j : ℕ}
     {DiscardedCutOpen : Type u → Prop}
     (G : GlobalStepInputs.{u} p τ ε d k DiscardedCutOpen) (hjk : j ≤ k)
     (hlow : 2 * ⌊d⁻¹⌋₊ + 4 ≤ j) :
@@ -249,4 +250,4 @@ def GlobalStepInputs.monoOrder {p : CutoffParameters} {τ ε d : ℝ} {k j : ℕ
   cylinderInput := G.cylinderInput
   protectInput := G.protectInput
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

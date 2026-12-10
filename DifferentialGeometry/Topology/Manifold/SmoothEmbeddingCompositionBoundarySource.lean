@@ -40,7 +40,7 @@ open scoped Manifold ContDiff Topology
 
 namespace Manifold
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 section Comp
 

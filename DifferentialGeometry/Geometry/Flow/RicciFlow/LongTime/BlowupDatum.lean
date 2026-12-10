@@ -10,28 +10,27 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTrac
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Volume
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 section
-open Set Filter Manifold MeasureTheory DifferentialGeometry
+open Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
   (metricRicciAt_le_of_sectionalBoundedBelowAt)
 
 
 universe u
 
-theorem ric_of_scal_R (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
+theorem ric_of_scal_R (H : EventData.ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ t) {p : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     {r0 Λ C ρ R0 : ℝ} (hΛ : 0 ≤ Λ)
@@ -51,7 +50,7 @@ theorem ric_of_scal_R (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
           ENNReal.ofReal R0 →
-        ∀ w : TangentSpace ThreeModel z,
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
             C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w := by
   intro v hav hvt hav' z hz w
@@ -79,7 +78,7 @@ theorem ric_of_scal_R (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon}
   exact hRic.trans (mul_le_mul_of_nonneg_right hcoef hgw)
 
 theorem trace_buffer_R
-    (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    (H : EventData.ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {p x q : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
@@ -137,7 +136,7 @@ theorem trace_buffer_R
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
           ENNReal.ofReal R0 →
-        ∀ w : TangentSpace ThreeModel z,
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
             C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w := by
     intro v hav hvt hav' z hz w
@@ -172,7 +171,7 @@ theorem trace_buffer_R
   have h2 : 0 ≤ Real.sqrt (C / 3) := Real.sqrt_nonneg _
   nlinarith
 
-theorem blowup_traced_R (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon}
+theorem blowup_traced_R (H : EventData.ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon}
     (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
     {r0 : ℝ} (hr0 : 0 < r0)
@@ -357,7 +356,7 @@ private theorem kl82_datum_scaled_radius_R_O78 (N r0 Q D : ℝ)
 
 theorem blowup_datum_R (N : ℝ) (hN : 1 ≤ N) :
     ∃ τw : ℝ, 0 < τw ∧ τw ≤ 1 ∧
-      ∀ (w : ℝ) (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
+      ∀ (w : ℝ) (H : EventData.ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
         (x0 : (H.stageAt top).Carrier) (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0),
@@ -375,7 +374,7 @@ theorem blowup_datum_R (N : ℝ) (hN : 1 ≤ N) :
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
             SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r0 ^ 3) ≤ Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+        ENNReal.ofReal (w * r0 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         (∃ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top), (a : ℝ) < v ∧
           ∃ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
@@ -399,7 +398,7 @@ theorem blowup_datum_R (N : ℝ) (hN : 1 ≤ N) :
                 (scaleMetric Q hQ (H.stageMetric (H.activeStage ts) ts)) y D,
             ∀ s : ℝ, 0 < s → s ≤ D →
               ENNReal.ofReal (w / 10 * (2 / 17) ^ 3 / Real.exp (25 / 16) * s ^ 3) ≤
-                Integral.Measure.riemannianVolumeMeasure ThreeModel (H.stageAt ts).Carrier
+                Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt ts).Carrier
                   (scaleMetric Q hQ (H.stageMetric (H.activeStage ts) ts))
                   (riemannianBallOf (scaleMetric Q hQ (H.stageMetric (H.activeStage ts) ts)) x s) := by
   classical

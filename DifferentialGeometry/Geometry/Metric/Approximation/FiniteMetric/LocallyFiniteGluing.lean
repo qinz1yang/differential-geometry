@@ -9,9 +9,9 @@ set_option autoImplicit false
 open Bundle Manifold Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric
 
-open DifferentialGeometry.CheegerGromovCompactness (pullbackForm pullbackForm_apply)
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (pullbackForm pullbackForm_apply)
 
 section Gluing
 
@@ -41,14 +41,14 @@ theorem exists_smoothMetric_glued_finsum (c : ι → M) (ρ : SmoothPartitionOfU
         (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) x w) := by
   classical
   let gm : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ := fun x =>
-    (∑ᶠ i, ρ i x • chartPullbackForm (I := I) (c i) (G i) x : E →L[ℝ] E →L[ℝ] ℝ)
+    (∑ᶠ i, ρ i x • Smoothing.chartPullbackForm (I := I) (c i) (G i) x : E →L[ℝ] E →L[ℝ] ℝ)
   have hfin : ∀ x : M, (support fun i => ρ i x).Finite := fun x =>
     (ρ.locallyFinite.point_finite x).subset fun i hi => hi
   have happ : ∀ (x : M) (v w : TangentSpace I x), gm x v w = ∑ᶠ i, ρ i x * G i
       (extChartAt I (c i) x) (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) x v)
       (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) x w) := by
     intro x v w
-    have hF : (support fun i => ρ i x • chartPullbackForm (I := I) (c i) (G i) x).Finite :=
+    have hF : (support fun i => ρ i x • Smoothing.chartPullbackForm (I := I) (c i) (G i) x).Finite :=
       (hfin x).subset fun i hi =>
         mem_support.mpr fun h0 => (mem_support.mp hi) (by simp only [h0, zero_smul])
     exact (finsum_bilin_apply hF (show E from v) (show E from w)).trans
@@ -93,7 +93,7 @@ theorem exists_smoothMetric_glued_finsum (c : ι → M) (ρ : SmoothPartitionOfU
     intro x₀ k l x hx
     have hsum : (fun x => gm x (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
           (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x)) =
-        fun x => ∑ᶠ i, ρ i x * chartPullbackForm (I := I) (c i) (G i) x
+        fun x => ∑ᶠ i, ρ i x * Smoothing.chartPullbackForm (I := I) (c i) (G i) x
           (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
           (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x) := by
       funext x
@@ -126,9 +126,9 @@ theorem chartCoeff_eq_finset_sum_of_inner (s : Finset ι) (c : ι → M) (ρ : �
         G i (extChartAt I (c i) ((extChartAt I q).symm y))
           (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) ((extChartAt I q).symm y) v)
           (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) ((extChartAt I q).symm y) w)) :
-    chartCoeff h q y = ∑ i ∈ s, ρ i ((extChartAt I q).symm y) •
-      pullbackForm (G i (chartTransition (I := I) (c i) q y),
-        fderiv ℝ (chartTransition (I := I) (c i) q) y) := by
+    Smoothing.chartCoeff h q y = ∑ i ∈ s, ρ i ((extChartAt I q).symm y) •
+      pullbackForm (G i (Smoothing.chartTransition (I := I) (c i) q y),
+        fderiv ℝ (Smoothing.chartTransition (I := I) (c i) q) y) := by
   ext v w
   rw [chartCoeff_apply, hh, _root_.sum_apply, _root_.sum_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -140,10 +140,10 @@ theorem chartCoeff_eq_finset_sum_of_inner (s : Finset ι) (c : ι → M) (ρ : �
     have hc := mfderiv_extChartAt_comp_symm (I := I) (c i) q ⟨hy, hxs⟩
     have hv : (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) ((extChartAt I q).symm y) : E →L[ℝ] E)
         ((mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y : E →L[ℝ] E) v) =
-        fderiv ℝ (chartTransition (I := I) (c i) q) y v := congrArg (fun L => L v) hc
+        fderiv ℝ (Smoothing.chartTransition (I := I) (c i) q) y v := congrArg (fun L => L v) hc
     have hw : (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) ((extChartAt I q).symm y) : E →L[ℝ] E)
         ((mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y : E →L[ℝ] E) w) =
-        fderiv ℝ (chartTransition (I := I) (c i) q) y w := congrArg (fun L => L w) hc
+        fderiv ℝ (Smoothing.chartTransition (I := I) (c i) q) y w := congrArg (fun L => L w) hc
     rw [hv, hw]
     rfl
 
@@ -152,16 +152,16 @@ theorem chartCoeff_eq_finset_sum_transition {n : ℕ∞ω}
     (c : ι → M) (ρ : ι → M → ℝ) (hρ : ∀ i, tsupport (ρ i) ⊆ (extChartAt I (c i)).source)
     (q : M) {y : E} (hy : y ∈ (extChartAt I q).target)
     (hsum : ∑ i ∈ s, ρ i ((extChartAt I q).symm y) = 1) :
-    chartCoeff g q y = ∑ i ∈ s, ρ i ((extChartAt I q).symm y) •
-      pullbackForm (chartCoeff g (c i) (chartTransition (I := I) (c i) q y),
-        fderiv ℝ (chartTransition (I := I) (c i) q) y) := by
+    Smoothing.chartCoeff g q y = ∑ i ∈ s, ρ i ((extChartAt I q).symm y) •
+      pullbackForm (Smoothing.chartCoeff g (c i) (Smoothing.chartTransition (I := I) (c i) q y),
+        fderiv ℝ (Smoothing.chartTransition (I := I) (c i) q) y) := by
   ext v w
   rw [_root_.sum_apply, _root_.sum_apply]
   simp only [_root_.smul_apply, smul_eq_mul]
-  calc chartCoeff g q y v w
-      = (∑ i ∈ s, ρ i ((extChartAt I q).symm y)) * chartCoeff g q y v w := by
+  calc Smoothing.chartCoeff g q y v w
+      = (∑ i ∈ s, ρ i ((extChartAt I q).symm y)) * Smoothing.chartCoeff g q y v w := by
         rw [hsum, one_mul]
-    _ = ∑ i ∈ s, ρ i ((extChartAt I q).symm y) * chartCoeff g q y v w := Finset.sum_mul _ _ _
+    _ = ∑ i ∈ s, ρ i ((extChartAt I q).symm y) * Smoothing.chartCoeff g q y v w := Finset.sum_mul _ _ _
     _ = _ := by
       refine Finset.sum_congr rfl fun i _ => ?_
       by_cases hi : ρ i ((extChartAt I q).symm y) = 0
@@ -172,4 +172,4 @@ theorem chartCoeff_eq_finset_sum_transition {n : ℕ∞ω}
 
 end ChartSums
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric

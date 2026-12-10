@@ -10,7 +10,7 @@ open Set Function
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem surjective_of_right_inverse_perturbation_nu {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -215,4 +215,4 @@ theorem surjective_mfderiv_straightLine_restrict {M : Type*} [TopologicalSpace M
     _ ≤ c * ν v := by rw [one_mul]; exact h1
 
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -15,10 +15,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Topology.Manifold TopologicalSpace
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Connection
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.LongTime
+    TopologicalSpace
+open DifferentialGeometry.Geometry.Hyperbolic
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
@@ -29,7 +28,7 @@ theorem ckErr0_eval (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologi
     (V : TangentSpace (𝓡 3) p) :
     |c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p V) (mfderiv (𝓡 3) (𝓡 3) f p V) -
         H.metric.inner p V V| ≤ Geometry.Hyperbolic.ckErr H g' c f 0 p * H.metric.inner p V V := by
-  let T : Tensor0SBundle.Tensor0SSpace 2 (𝓡 3) p :=
+  let T : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 (𝓡 3) p :=
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
       (c • localPullInner g' f p - H.metric.inner p)).uncurryLeft
   have hck : Geometry.Hyperbolic.ckErr H g' c f 0 p = tensor0SFiberNorm H.metric p 2 T := by
@@ -39,7 +38,7 @@ theorem ckErr0_eval (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologi
   exact DifferentialGeometry.Geometry.Metric.abs_pullback_inner_sub_le_tensor0SFiberNorm_mul
     (I := 𝓡 3) (I' := 𝓡 3) H.metric g' c f p V
 
-theorem hneg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
+theorem hneg {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
     ∃ ε₁ : ℝ, 0 < ε₁ ∧ ∀ (H : FiniteVolumeHyperbolicModel.{u}) (T : ℝ) (ρ : ℕ → ℝ) (η : ℕ → ℝ)
       (ν : ℕ → ℕ)
       (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →

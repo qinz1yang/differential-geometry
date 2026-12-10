@@ -10,14 +10,12 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Coordinates
 
 set_option autoImplicit false
 noncomputable section
 open Set Bundle TopologicalSpace Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
@@ -26,10 +24,10 @@ abbrev InsertionNorm.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : InsertionNorm.E3) 1
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel O.isOpen)
 private local instance (O : Opens InsertionNorm.E3) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)
 
 private theorem fixed_collar_le_old {A B T : ℝ} (hAB : 2 * A < B) (hTB : T < B) :
     Neck.insertionCylinder A T ≤ DifferentialGeometry.Geometry.Neck.openCylinder B := by
@@ -86,13 +84,13 @@ private def collarInterpolation {A B T η : ℝ}
     (collarFactor A T) (smooth_collarFactor A T)
 
 private theorem pullback_cap_fixed_collar (A T : ℝ) :
-    Diffeomorph.pullbackMetricCross (Neck.StandardCap.metric.restrictOpen (Neck.insertionAnnulus A T))
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionAnnulus A T))
       (Neck.insertionChart A T) = collarCap A T := by
   apply SmoothRiemannianMetric.ext_inner
   intro q v w
-  rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
     collarCap, conformalMetricOfContDiff_inner, collarReference, SmoothRiemannianMetric.restrictOpen_inner]
-  have hm := congrArg₂ (fun v w : InsertionNorm.E3 => Neck.StandardCap.metric.inner (Neck.StandardCap.conformalMap q.val) v w)
+  have hm := congrArg₂ (fun v w : InsertionNorm.E3 => DifferentialGeometry.Geometry.Neck.metric.inner (Neck.StandardCap.conformalMap q.val) v w)
     (Neck.StandardCap.conformalChart_mfderiv_eq_ambient q.val v) (Neck.StandardCap.conformalChart_mfderiv_eq_ambient q.val w)
   have hp := hm.symm.trans (Neck.StandardCap.conformalChart_metric_inner_exp q.val v w)
   simpa only [Neck.insertionChart_apply, Neck.insertionChart_mfderiv, collarFactor] using! hp
@@ -100,12 +98,12 @@ private theorem pullback_cap_fixed_collar (A T : ℝ) :
 private theorem pullback_inserted_fixed_collar {A B T η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hT : 0 ≤ T) (hTB : T < B) (hη : 0 < η)
     (h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
-    Diffeomorph.pullbackMetricCross
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       ((Neck.insertedMetric hA hAB hη h).restrictOpenOfSubset (fixed_annulus_le_ball hT hTB))
       (Neck.insertionChart A T) = collarInterpolation hAB hTB hη h := by
   apply SmoothRiemannianMetric.ext_inner
   intro q v w
-  rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictSubset_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictSubset_inner,
     collarInterpolation, conformalMetricOfContDiff_inner, convexComb_inner,
     SmoothRiemannianMetric.restrictSubset_inner, scaleMetric_inner,
     collarReference, SmoothRiemannianMetric.restrictOpen_inner]
@@ -121,14 +119,14 @@ private theorem collar_norm_eq_ball {A B T η : ℝ}
     (j : ℕ) (q : Neck.insertionCylinder A T) :
     metricDerivNorm j (collarInterpolation hAB hTB hη h) (collarCap A T) (collarCap A T) q =
       metricDerivNorm j (Neck.insertedMetric hA hAB hη h)
-        (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B)) (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B))
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B)) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B))
         (Opens.inclusion (fixed_annulus_le_ball hT hTB) (Neck.insertionChart A T q)) := by
-  have hp := metricDerivNorm_pullbackCross
+  have hp := Naturality.metricDerivNorm_pullbackCross
     ((Neck.insertedMetric hA hAB hη h).restrictOpenOfSubset (fixed_annulus_le_ball hT hTB))
-    ((Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B)).restrictOpenOfSubset (fixed_annulus_le_ball hT hTB))
-    ((Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B)).restrictOpenOfSubset (fixed_annulus_le_ball hT hTB))
+    ((DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B)).restrictOpenOfSubset (fixed_annulus_le_ball hT hTB))
+    ((DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B)).restrictOpenOfSubset (fixed_annulus_le_ball hT hTB))
     (Neck.insertionChart A T) j q
-  rw [metricDerivNorm_flat, SmoothRiemannianMetric.restrictOpen_flat,
+  rw [DerivativeNorm.Flat.metricDerivNorm_flat, SmoothRiemannianMetric.restrictOpen_flat,
     pullback_inserted_fixed_collar hA hAB hT hTB hη h, pullback_cap_fixed_collar A T] at hp
   exact hp
 
@@ -136,7 +134,7 @@ private theorem pullback_inner_eq_scale {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
     (h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     (Neck.insertedMetric hA hAB hη h).restrictOpenOfSubset (inner_le_ball hA hAB) =
-      scaleMetric η hη (Neck.StandardCap.metric.restrictOpen (Neck.insertionInner A)) := by
+      scaleMetric η hη (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionInner A)) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [SmoothRiemannianMetric.restrictSubset_inner, scaleMetric_inner,
@@ -149,12 +147,12 @@ private theorem inner_norm {A B η : ℝ}
     (h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (j : ℕ) (x : Neck.insertionBall B) (hx : ‖(x : InsertionNorm.E3)‖ < conformalRadius (-7 * A / 4)) :
     metricDerivNorm j (Neck.insertedMetric hA hAB hη h)
-      (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B)) (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B)) x =
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B)) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B)) x =
       if j = 0 then |η - 1| * Real.sqrt 3 else 0 := by
   let y : Neck.insertionInner A := ⟨x.val, hx⟩
-  have hp := metricDerivNorm_flat (inner_le_ball hA hAB)
-    (Neck.insertedMetric hA hAB hη h) (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B))
-    (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B)) j y
+  have hp := DerivativeNorm.Flat.metricDerivNorm_flat (inner_le_ball hA hAB)
+    (Neck.insertedMetric hA hAB hη h) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B))
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B)) j y
   rw [pullback_inner_eq_scale, SmoothRiemannianMetric.restrictOpen_flat,
     metricDerivNorm_scaleMetric_self] at hp
   simpa [InsertionNorm.E3, y] using hp.symm
@@ -186,7 +184,7 @@ private theorem original_error_bound {A B D T : ℝ} (hA : 0 < A) (hAB : 2 * A <
       ((roundCylinderMetric (E := InsertionNorm.E3) (n := 2)).restrictOpen (DifferentialGeometry.Geometry.Neck.openCylinder B)) := by
   apply (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
   intro j hj q hq
-  have hn := metricDerivNorm_flat (fixed_collar_le_old hAB hTB) h
+  have hn := DerivativeNorm.Flat.metricDerivNorm_flat (fixed_collar_le_old hAB hTB) h
     ((roundCylinderMetric (E := InsertionNorm.E3) (n := 2)).restrictOpen (DifferentialGeometry.Geometry.Neck.openCylinder B))
     ((roundCylinderMetric (E := InsertionNorm.E3) (n := 2)).restrictOpen (DifferentialGeometry.Geometry.Neck.openCylinder B)) j q
   rw [SmoothRiemannianMetric.restrictOpen_flat] at hn
@@ -200,8 +198,8 @@ private theorem exists_insertedMetric_error_bound_of_lt (A : ℝ) (hA : 0 < A) (
     ∃ C : ℝ, 0 < C ∧ ∀ (B : ℝ) (hAB : 2 * A < B), T < B → ∀ (η : ℝ) (hη : 0 < η)
       (h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)),
     metricDerivENormSupOn {x : Neck.insertionBall B | ‖(x : InsertionNorm.E3)‖ ≤ conformalRadius D} k
-      (Neck.insertedMetric hA hAB hη h) (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B))
-      (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B)) ≤
+      (Neck.insertedMetric hA hAB hη h) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B)) ≤
     ENNReal.ofReal C *
       (metricDerivENormSupOn {q : DifferentialGeometry.Geometry.Neck.openCylinder B | q.val.2 ∈ Icc (-2 * A) D} k h
         ((roundCylinderMetric (E := InsertionNorm.E3) (n := 2)).restrictOpen (DifferentialGeometry.Geometry.Neck.openCylinder B))
@@ -279,8 +277,8 @@ theorem exists_insertedMetric_core_error_bound (A : ℝ) (hA : 0 < A) (k : ℕ) 
     ∃ C : ℝ, 0 < C ∧ ∀ (B : ℝ) (hAB : 2 * A < B) (η : ℝ) (hη : 0 < η)
       (h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)),
     metricDerivENormSupOn {x : Neck.insertionBall B | ‖(x : InsertionNorm.E3)‖ ≤ conformalRadius (-A)} k
-      (Neck.insertedMetric hA hAB hη h) (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B))
-      (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B)) ≤
+      (Neck.insertedMetric hA hAB hη h) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B)) ≤
     ENNReal.ofReal C *
       (metricDerivENormSupOn {q : DifferentialGeometry.Geometry.Neck.openCylinder B | q.val.2 ∈ Icc (-2 * A) (-A)} k h
         ((roundCylinderMetric (E := InsertionNorm.E3) (n := 2)).restrictOpen (DifferentialGeometry.Geometry.Neck.openCylinder B))
@@ -296,8 +294,8 @@ theorem exists_insertedMetric_ball_error_bound (A : ℝ) (hA : 0 < A) (D : ℝ) 
     ∃ C : ℝ, 0 < C ∧ ∀ (B : ℝ) (hAB : 2 * A < B), D + 1 < B → ∀ (η : ℝ) (hη : 0 < η)
       (h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)),
     metricDerivENormSupOn {x : Neck.insertionBall B | ‖(x : InsertionNorm.E3)‖ ≤ transitionEnd + D} k
-      (Neck.insertedMetric hA hAB hη h) (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B))
-      (Neck.StandardCap.metric.restrictOpen (Neck.insertionBall B)) ≤
+      (Neck.insertedMetric hA hAB hη h) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (Neck.insertionBall B)) ≤
     ENNReal.ofReal C *
       (metricDerivENormSupOn {q : DifferentialGeometry.Geometry.Neck.openCylinder B | q.val.2 ∈ Icc (-2 * A) D} k h
         ((roundCylinderMetric (E := InsertionNorm.E3) (n := 2)).restrictOpen (DifferentialGeometry.Geometry.Neck.openCylinder B))

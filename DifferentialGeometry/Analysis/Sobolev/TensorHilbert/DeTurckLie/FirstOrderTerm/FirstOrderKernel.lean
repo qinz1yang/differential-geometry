@@ -22,33 +22,25 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 open DifferentialGeometry.RicciFlow
 
 variable
@@ -64,8 +56,8 @@ private local instance : CompleteSpace E :=
 
 private noncomputable def psiLeft
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 1 2 :=
-  cometricRaiseSlot0Field (I := I) (M := M) g 1
-    (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation
+  Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 1
+    (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation
       (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gm g))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -73,9 +65,9 @@ omit [I.Boundaryless] in
 private theorem psi_eq
     (g gm : SmoothRiemannianMetric I M) :
     deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g gm g =
-      ccOperatorFieldComp (I := I) (M := M) g 1 1 2
+      OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 1 2
         (psiLeft (I := I) (M := M) g gm)
-        (sharpFlatEndoCc (I := I) g gm) := by
+        (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g gm) := by
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -84,17 +76,17 @@ private theorem psi_sub_eq
     (g gT gU : SmoothRiemannianMetric I M) :
     deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g gT g -
         deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g gU g =
-      ccOperatorFieldComp (I := I) (M := M) g 1 1 2
+      OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 1 2
           (psiLeft (I := I) (M := M) g gT)
-          (sharpFlatEndoCc (I := I) g gT -
-            sharpFlatEndoCc (I := I) g gU) +
-        ccOperatorFieldComp (I := I) (M := M) g 1 1 2
+          (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g gT -
+            Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g gU) +
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 1 2
           (psiLeft (I := I) (M := M) g gT -
             psiLeft (I := I) (M := M) g gU)
-          (sharpFlatEndoCc (I := I) g gU) := by
+          (Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g gU) := by
   rw [psi_eq (I := I) (M := M) g gT,
     psi_eq (I := I) (M := M) g gU,
-    ccOperatorFieldComp_sub_right, operatorFieldComposition_sub_left]
+    OperatorField.ccOperatorFieldComp_sub_right, OperatorField.operatorFieldComposition_sub_left]
   module
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
@@ -107,7 +99,7 @@ private theorem psiLeft_h2
   unfold psiLeft
   rw [covariantJetNormSq_cometricRaiseSlot0Field (I := I) (M := M) g 1 2,
     covariantJetNormSq_domDomCongrSection (I := I) (M := M) g
-      Geometry.Connection.connectionDifferenceLowOrderPermutation]
+      RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation]
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem psiLeft_sub_h2
@@ -120,15 +112,15 @@ private theorem psiLeft_sub_h2
           deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gU g) := by
   rw [show psiLeft (I := I) (M := M) g gT -
       psiLeft (I := I) (M := M) g gU =
-    cometricRaiseSlot0Field (I := I) (M := M) g 1
-      (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation
+    Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 1
+      (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gT g -
           deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gU g)) by
     simp only [psiLeft]
     rw [domDomCongrSection_sub, raise_sub]]
   rw [covariantJetNormSq_cometricRaiseSlot0Field (I := I) (M := M) g 1 2,
     covariantJetNormSq_domDomCongrSection (I := I) (M := M) g
-      Geometry.Connection.connectionDifferenceLowOrderPermutation]
+      RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation]
 
 private theorem psi_pair_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -152,18 +144,18 @@ private theorem psi_pair_h2
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU),
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ∀ (A D3 : ℝ), 0 ≤ A → 0 ≤ D3 →
         covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
       let N :=
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
       covariantJetNormSq (I := I) (M := M) g 2
           (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g gT g) ≤
           (P * (1 + A)) ^ 2 ∧
@@ -172,13 +164,13 @@ private theorem psi_pair_h2
             deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g gU g) ≤
           (B0 * D3 + B1 * N + B1 * A * N) ^ 2 := by
   obtain ⟨ρs, Cs, hρs, hCs, hsharpPair⟩ :=
-    DifferentialGeometry.Geometry.Metric.sharp_pair_h2 (I := I) (M := M) hDim g hδ₀0 hδ₀
+    DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.sharp_pair_h2 (I := I) (M := M) hDim g hδ₀0 hδ₀
   obtain ⟨M0, M1, hM0, hM1, hmcdPair⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_metricConnectionDifference_pairing_h2_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
   obtain ⟨Mb, hMb, hmcdBdd⟩ :=
     DifferentialGeometry.Analysis.Sobolev.metric_connection_difference_coefficient_sobolev_two_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
   obtain ⟨Ks, hKs, hsharpBdd⟩ :=
-    DifferentialGeometry.Geometry.Metric.sharp_h2_low (I := I) (M := M) g hδ₀0 hδ₀
+    DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.sharp_h2_low (I := I) (M := M) g hδ₀0 hδ₀
   obtain ⟨Ch, hCh, hhs⟩ :=
     hs2_low2 (I := I) (M := M) g 2
   obtain ⟨Ca, hCa, happ⟩ :=
@@ -217,7 +209,7 @@ private theorem psi_pair_h2
     hTHs hUHs A D3 hA hD3 hT3 hTU3
   dsimp only
   let N : ℝ :=
-    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
+    ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
   let KT : SmoothCcTensor g 0 3 :=
     deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gT g
   let KU : SmoothCcTensor g 0 3 :=
@@ -227,9 +219,9 @@ private theorem psi_pair_h2
   let LU : SmoothCcTensor g 1 2 :=
     psiLeft (I := I) (M := M) g gU
   let ST : SmoothCcTensor g 1 1 :=
-    sharpFlatEndoCc (I := I) g gT
+    Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g gT
   let SU : SmoothCcTensor g 1 1 :=
-    sharpFlatEndoCc (I := I) g gU
+    Tensor.CovGrad.ConnectionDifference.sharpFlatEndoCc (I := I) g gU
   let XD : ℝ := M0 R0 * D3 +
     M1 R0 * (Ch * N) + M1 R0 * A * (Ch * N)
   let Z1 : ℝ := H * (Mb R0 * (1 + A)) * (Cs * N)
@@ -239,7 +231,7 @@ private theorem psi_pair_h2
       covariantJetNormSq (I := I) (M := M) g 2 T ≤ R0 ^ 2 := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2 T ≤
-          (Ch * ‖ccTensorToHs (I := I) (M := M) g 2
+          (Ch * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
             (2 : ℝ) T‖) ^ 2 := by
         simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs T
       _ ≤ (Ch * ρ) ^ 2 :=
@@ -251,7 +243,7 @@ private theorem psi_pair_h2
       covariantJetNormSq (I := I) (M := M) g 2 U ≤ R0 ^ 2 := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2 U ≤
-          (Ch * ‖ccTensorToHs (I := I) (M := M) g 2
+          (Ch * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
             (2 : ℝ) U‖) ^ 2 := by
         simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs U
       _ ≤ (Ch * ρ) ^ 2 :=
@@ -335,7 +327,7 @@ private theorem psi_pair_h2
     rw [psi_eq (I := I) (M := M) g gT]
     calc
       covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g 1 1 2 LT ST) ≤
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 1 2 LT ST) ≤
         Ca * covariantJetNormSq (I := I) (M := M) g 2 LT *
           covariantJetNormSq (I := I) (M := M) g 2 ST := by
             simpa only [LT, ST] using happ LT ST
@@ -363,9 +355,9 @@ private theorem psi_pair_h2
   have hZ2 : 0 ≤ Z2 :=
     mul_nonneg (mul_nonneg hH hXD) hBs
   let V1 : SmoothCcTensor g 1 2 :=
-    ccOperatorFieldComp (I := I) (M := M) g 1 1 2 LT (ST - SU)
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 1 2 LT (ST - SU)
   let V2 : SmoothCcTensor g 1 2 :=
-    ccOperatorFieldComp (I := I) (M := M) g 1 1 2 (LT - LU) SU
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 1 2 (LT - LU) SU
   have hV1 :
       covariantJetNormSq (I := I) (M := M) g 2 V1 ≤ Z1 ^ 2 := by
     calc
@@ -690,17 +682,17 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
           gU.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δ : ℝ} (_hδ_le : δ ≤ (1 : ℝ) / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ),
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ∀ (A D3 : ℝ), 0 ≤ A → 0 ≤ D3 →
         covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
       let D2 :=
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
       covariantJetNormSq (I := I) (M := M) g 2
           (deTurckLieFirstOrderCoeff (I := I) (M := M) g gT g -
             deTurckLieFirstOrderCoeff (I := I) (M := M) g gU g) ≤
@@ -757,9 +749,9 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     A D3 hA hD3 hT3 hTU3
   dsimp only
   let N : ℝ :=
-    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
-  let CT : SmoothCcTensor g 1 2 := connectionDifferenceSection (I := I) gT g
-  let CU : SmoothCcTensor g 1 2 := connectionDifferenceSection (I := I) gU g
+    ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
+  let CT : SmoothCcTensor g 1 2 := ConnectionDifference.connectionDifferenceSection (I := I) gT g
+  let CU : SmoothCcTensor g 1 2 := ConnectionDifference.connectionDifferenceSection (I := I) gU g
   let PT : SmoothCcTensor g 1 2 :=
     deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g gT g
   let PU : SmoothCcTensor g 1 2 :=
@@ -772,27 +764,27 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
   let YP : ℝ := Cp *
     (Tb * XP + (Ct * N) * (Pp * (1 + A)))
   have hN : 0 ≤ N := norm_nonneg _
-  have hTHst : ‖ccTensorToHs (I := I) (M := M) g 2
+  have hTHst : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) T‖ ≤ ρt := hTHs.trans (min_le_left _ _)
-  have hUHst : ‖ccTensorToHs (I := I) (M := M) g 2
+  have hUHst : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) U‖ ≤ ρt := hUHs.trans (min_le_left _ _)
-  have hTHsb : ‖ccTensorToHs (I := I) (M := M) g 2
+  have hTHsb : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) T‖ ≤ ρb :=
     hTHs.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hUHsb : ‖ccTensorToHs (I := I) (M := M) g 2
+  have hUHsb : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) U‖ ≤ ρb :=
     hUHs.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hTHsp : ‖ccTensorToHs (I := I) (M := M) g 2
+  have hTHsp : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) T‖ ≤ ρp :=
     hTHs.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hUHsp : ‖ccTensorToHs (I := I) (M := M) g 2
+  have hUHsp : ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) U‖ ≤ ρp :=
     hUHs.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hT2 :
       covariantJetNormSq (I := I) (M := M) g 2 T ≤ R0 ^ 2 := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2 T ≤
-          (Ch * ‖ccTensorToHs (I := I) (M := M) g 2
+          (Ch * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
             (2 : ℝ) T‖) ^ 2 := by
         simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs T
       _ ≤ (Ch * ρ) ^ 2 :=
@@ -804,7 +796,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
       covariantJetNormSq (I := I) (M := M) g 2 U ≤ R0 ^ 2 := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2 U ≤
-          (Ch * ‖ccTensorToHs (I := I) (M := M) g 2
+          (Ch * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2
             (2 : ℝ) U‖) ^ 2 := by
         simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs U
       _ ≤ (Ch * ρ) ^ 2 :=
@@ -833,7 +825,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     have heq :
         deTurckLieTraceCoeff (I := I) (M := M) g gT σ -
             deTurckLieTraceCoeff (I := I) (M := M) g gU σ =
-          reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+          Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 4 2
             (pureTrace (I := I) (M := M) g gT 2 -
               pureTrace (I := I) (M := M) g gU 2) σ := by
       rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gT σ,
@@ -932,14 +924,14 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
               (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g gU g)) ≤
         YC ^ 2 := by
     intro σ r
-    simpa only [CT, CU, bgCcEqConn (I := I) (M := M)] using
+    simpa only [CT, CU, RicciDeTurck.ConnectionDifference.OrderOne.bgCcEqConn (I := I) (M := M)] using
       hConnPiece σ r
   let Z0 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
-        Geometry.Connection.connectionDifferenceLowOrderPermutation
+    lieFirstOrderPiece (I := I) (M := M) g gT RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks
+        RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g gT g) -
-      lieFirstOrderPiece (I := I) (M := M) g gU Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
-        Geometry.Connection.connectionDifferenceLowOrderPermutation
+      lieFirstOrderPiece (I := I) (M := M) g gU RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks
+        RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g gU g)
   let Z1 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaA
@@ -952,24 +944,24 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
       lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaA
         (Equiv.refl (Fin 3)) PU
   let Z3 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
+    lieFirstOrderPiece (I := I) (M := M) g gT RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks
         (Equiv.refl (Fin 3)) CT -
-      lieFirstOrderPiece (I := I) (M := M) g gU Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
+      lieFirstOrderPiece (I := I) (M := M) g gU RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks
         (Equiv.refl (Fin 3)) CU
   let Z4 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaD
-        Geometry.Connection.connectionDifferenceLowOrderPermutation CT -
+        RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation CT -
       lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaD
-        Geometry.Connection.connectionDifferenceLowOrderPermutation CU
+        RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation CU
   let Z5 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT (Equiv.refl (Fin 4))
-        TensorSpectral.deTurckLieFirstOrderKoszulMidPerm CT -
+        RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderKoszulMidPerm CT -
       lieFirstOrderPiece (I := I) (M := M) g gU (Equiv.refl (Fin 4))
-        TensorSpectral.deTurckLieFirstOrderKoszulMidPerm CU
+        RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderKoszulMidPerm CU
   let Z6 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT TensorSpectral.fourTraceSwap13Perm
+    lieFirstOrderPiece (I := I) (M := M) g gT RicciDeTurck.ConnectionDifference.OrderOne.fourTraceSwap13Perm
         (Equiv.refl (Fin 3)) CT -
-      lieFirstOrderPiece (I := I) (M := M) g gU TensorSpectral.fourTraceSwap13Perm
+      lieFirstOrderPiece (I := I) (M := M) g gU RicciDeTurck.ConnectionDifference.OrderOne.fourTraceSwap13Perm
         (Equiv.refl (Fin 3)) CU
   let Z7 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaASwap
@@ -988,24 +980,24 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
         (Equiv.refl (Fin 3)) CU
   let Z10 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaDSwap
-        Geometry.Connection.connectionDifferenceLowOrderPermutation CT -
+        RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation CT -
       lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaDSwap
-        Geometry.Connection.connectionDifferenceLowOrderPermutation CU
+        RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation CU
   let Z11 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation
-        TensorSpectral.deTurckLieFirstOrderKoszulMidPerm CT -
+        RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderKoszulMidPerm CT -
       lieFirstOrderPiece (I := I) (M := M) g gU lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation
-        TensorSpectral.deTurckLieFirstOrderKoszulMidPerm CU
+        RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderKoszulMidPerm CU
   let Z12 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT TensorSpectral.fourTraceCyclePerm123
+    lieFirstOrderPiece (I := I) (M := M) g gT RicciDeTurck.ConnectionDifference.OrderOne.fourTraceCyclePerm123
         (Equiv.refl (Fin 3)) CT -
-      lieFirstOrderPiece (I := I) (M := M) g gU TensorSpectral.fourTraceCyclePerm123
+      lieFirstOrderPiece (I := I) (M := M) g gU RicciDeTurck.ConnectionDifference.OrderOne.fourTraceCyclePerm123
         (Equiv.refl (Fin 3)) CU
   let Z13 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT (Equiv.refl (Fin 4))
-        Geometry.Connection.connectionDifferenceLowOrderPermutation CT -
+        RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation CT -
       lieFirstOrderPiece (I := I) (M := M) g gU (Equiv.refl (Fin 4))
-        Geometry.Connection.connectionDifferenceLowOrderPermutation CU
+        RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation CU
   let Q : ℝ := YC + YP
   have hQ : 0 ≤ Q := add_nonneg hYC hYP
   have hCQ : YC ^ 2 ≤ Q ^ 2 :=
@@ -1014,7 +1006,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     pow_le_pow_left₀ hYP (le_add_of_nonneg_left hYC) 2
   have hZ0 :
       covariantJetNormSq (I := I) (M := M) g 2 Z0 ≤ Q ^ 2 :=
-    (hBackgroundPiece Analysis.Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation).trans hCQ
+    (hBackgroundPiece RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation).trans hCQ
   have hZ1 :
       covariantJetNormSq (I := I) (M := M) g 2 Z1 ≤ Q ^ 2 :=
     (hConnPiece lieFirstOrderSigmaA (Equiv.refl (Fin 3))).trans hCQ
@@ -1023,16 +1015,16 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     (hPsiPiece lieFirstOrderSigmaA (Equiv.refl (Fin 3))).trans hPQ
   have hZ3 :
       covariantJetNormSq (I := I) (M := M) g 2 Z3 ≤ Q ^ 2 :=
-    (hConnPiece Analysis.Spectral.ricciQuadraticPermutationSwapBlocks (Equiv.refl (Fin 3))).trans hCQ
+    (hConnPiece RicciDeTurck.ConnectionDifference.OrderOne.ricciQuadraticPermutationSwapBlocks (Equiv.refl (Fin 3))).trans hCQ
   have hZ4 :
       covariantJetNormSq (I := I) (M := M) g 2 Z4 ≤ Q ^ 2 :=
-    (hConnPiece lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation).trans hCQ
+    (hConnPiece lieFirstOrderSigmaD RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation).trans hCQ
   have hZ5 :
       covariantJetNormSq (I := I) (M := M) g 2 Z5 ≤ Q ^ 2 :=
-    (hConnPiece (Equiv.refl (Fin 4)) TensorSpectral.deTurckLieFirstOrderKoszulMidPerm).trans hCQ
+    (hConnPiece (Equiv.refl (Fin 4)) RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderKoszulMidPerm).trans hCQ
   have hZ6 :
       covariantJetNormSq (I := I) (M := M) g 2 Z6 ≤ Q ^ 2 :=
-    (hConnPiece TensorSpectral.fourTraceSwap13Perm (Equiv.refl (Fin 3))).trans hCQ
+    (hConnPiece RicciDeTurck.ConnectionDifference.OrderOne.fourTraceSwap13Perm (Equiv.refl (Fin 3))).trans hCQ
   have hZ7 :
       covariantJetNormSq (I := I) (M := M) g 2 Z7 ≤ Q ^ 2 :=
     (hConnPiece lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))).trans hCQ
@@ -1044,16 +1036,16 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     (hConnPiece Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3))).trans hCQ
   have hZ10 :
       covariantJetNormSq (I := I) (M := M) g 2 Z10 ≤ Q ^ 2 :=
-    (hConnPiece lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation).trans hCQ
+    (hConnPiece lieFirstOrderSigmaDSwap RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation).trans hCQ
   have hZ11 :
       covariantJetNormSq (I := I) (M := M) g 2 Z11 ≤ Q ^ 2 :=
-    (hConnPiece lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation TensorSpectral.deTurckLieFirstOrderKoszulMidPerm).trans hCQ
+    (hConnPiece lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderKoszulMidPerm).trans hCQ
   have hZ12 :
       covariantJetNormSq (I := I) (M := M) g 2 Z12 ≤ Q ^ 2 :=
-    (hConnPiece TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))).trans hCQ
+    (hConnPiece RicciDeTurck.ConnectionDifference.OrderOne.fourTraceCyclePerm123 (Equiv.refl (Fin 3))).trans hCQ
   have hZ13 :
       covariantJetNormSq (I := I) (M := M) g 2 Z13 ≤ Q ^ 2 :=
-    (hConnPiece (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation).trans hCQ
+    (hConnPiece (Equiv.refl (Fin 4)) RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceLowOrderPermutation).trans hCQ
   have hdecomp :
       deTurckLieFirstOrderCoeff (I := I) (M := M) g gT g -
           deTurckLieFirstOrderCoeff (I := I) (M := M) g gU g =

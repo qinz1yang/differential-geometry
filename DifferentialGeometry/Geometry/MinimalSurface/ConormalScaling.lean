@@ -9,8 +9,8 @@ noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff Pointwise
 
 namespace DifferentialGeometry.Geometry

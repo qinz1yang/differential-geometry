@@ -14,7 +14,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 def gaussianShell (d : ℕ) (decay : ℝ) (k : ℕ) : ℝ :=
   (((k + 1 : ℕ) : ℝ) ^ d) *
@@ -254,14 +254,14 @@ theorem integrable_mul_gaussian_of_exponential_ball_growth
   apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
   exact hx.trans (by simpa only [Real.norm_eq_abs] using le_abs_self K)
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 end
 
 end
 
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 theorem antitone_gaussianTail_decay (d N : ℕ) :
     Antitone (fun decay : ℝ => gaussianTail d decay N) := by
@@ -275,7 +275,7 @@ theorem antitone_gaussianTail_decay (d N : ℕ) :
   exact Real.exp_le_exp.mpr
     (mul_le_mul_of_nonneg_right (neg_le_neg hab) (sq_nonneg _))
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 
 section
@@ -287,7 +287,6 @@ open scoped ENNReal Topology
 
 namespace DifferentialGeometry.Analysis.Integration.Measure
 
-open DifferentialGeometry.Analysis.Measure
 
 universe u
 
@@ -303,14 +302,14 @@ theorem exists_uniform_gaussian_tail_of_ball_growth (n : ℕ) (epsilon : ℝ≥0
   let K : ℝ≥0∞ := ENNReal.ofReal (A * Real.exp B)
   have hK : K ≠ ⊤ := ENNReal.ofReal_ne_top
   have hKC : K * C ≠ ⊤ := ENNReal.mul_ne_top hK hC
-  have hlim : Tendsto (fun N : ℕ => K * (C * gaussianTail n decay N)) atTop (nhds 0) := by
+  have hlim : Tendsto (fun N : ℕ => K * (C * Estimates.gaussianTail n decay N)) atTop (nhds 0) := by
     have h := ENNReal.Tendsto.const_mul
-      (tendsto_gaussianTail n hdecay) (Or.inr hKC)
+      (Estimates.tendsto_gaussianTail n hdecay) (Or.inr hKC)
     simpa only [mul_zero, mul_assoc] using h
   obtain ⟨N, hN⟩ := (hlim.eventually (Iio_mem_nhds hepsilon)).exists
   refine ⟨N, ?_⟩
   intro X _ _ mu p ell hball hEll
-  have hfin := lintegral_gaussian_le_of_ball_growth (μ := mu) (q := p) (d := n)
+  have hfin := Estimates.lintegral_gaussian_le_of_ball_growth (μ := mu) (q := p) (d := n)
     (C := C) hdecay hball N
   have htail : (Metric.ball p (N : ℝ))ᶜ = {x : X | (N : ℝ) ≤ dist p x} := by
     ext x
@@ -337,9 +336,9 @@ theorem exists_uniform_gaussian_tail_of_ball_growth (n : ℕ) (epsilon : ℝ≥0
         ∫⁻ x in {x : X | (N : ℝ) ≤ dist p x},
           ENNReal.ofReal (Real.exp (-decay * dist p x ^ 2)) ∂mu :=
       lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-    _ ≤ ENNReal.ofReal (A * Real.exp B) * (C * gaussianTail n decay N) :=
+    _ ≤ ENNReal.ofReal (A * Real.exp B) * (C * Estimates.gaussianTail n decay N) :=
       mul_le_mul_right hfin _
-    _ = K * (C * gaussianTail n decay N) := rfl
+    _ = K * (C * Estimates.gaussianTail n decay N) := rfl
     _ < epsilon := hN
 
 end DifferentialGeometry.Analysis.Integration.Measure

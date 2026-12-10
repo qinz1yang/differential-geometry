@@ -171,7 +171,7 @@ theorem Lp.multiplicationOperator_const (A : E →L[𝕜] F) :
 end MeasureTheory
 
 
-namespace DifferentialGeometry.Analysis.Lp
+namespace DifferentialGeometry.Analysis.Integration.Lp
 
 open Set MeasureTheory Filter
 open scoped ENNReal NNReal Topology
@@ -254,4 +254,4 @@ theorem multiplicationOperator_weak_tendsto
     sub_add_cancel, zero_add] using
     herr_inner.add hfixed
 
-end DifferentialGeometry.Analysis.Lp
+end DifferentialGeometry.Analysis.Integration.Lp

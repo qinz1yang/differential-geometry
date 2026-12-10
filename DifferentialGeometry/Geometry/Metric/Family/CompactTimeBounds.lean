@@ -8,7 +8,6 @@ public section
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -18,8 +17,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M]
 
 theorem exists_metricFamily_quadratic_deriv_bound_on_compact
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {K : Set M} (hK : IsCompact K) :
     ∃ r C : ℝ, 0 < r ∧ 0 ≤ C ∧ Metric.ball t₀ r ⊆ D.regular ∧
       ∀ t ∈ Metric.ball t₀ r, ∀ x ∈ K, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -72,8 +71,8 @@ theorem exists_metricFamily_quadratic_deriv_bound_on_compact
   simpa only [mul_comm] using mul_le_mul_of_nonneg_left hu ((G t₀).pos x v hv).le
 
 theorem exists_metricFamily_quadratic_time_bounds_on_compact
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {K : Set M} (hK : IsCompact K) :
     ∃ r C : ℝ, 0 < r ∧ 0 ≤ C ∧ Metric.ball t₀ r ⊆ D.regular ∧
       (∀ t ∈ Metric.ball t₀ r, ∀ x ∈ K, ∀ v : TangentSpace 𝓘(ℝ, E) x,

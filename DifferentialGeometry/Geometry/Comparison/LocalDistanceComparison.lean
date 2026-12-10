@@ -21,7 +21,7 @@ noncomputable section
 open Set Filter Bundle Manifold MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem exists_first_level {α : Type*} [LinearOrder α]
     [TopologicalSpace α] [OrderClosedTopology α]
@@ -57,8 +57,8 @@ private def metricPathELength (g : SmoothRiemannianMetric I M)
     (g.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ))))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem pathELength_eq_metricPathELength
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (a b : ℝ) :
     letI : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
@@ -70,8 +70,8 @@ private theorem pathELength_eq_metricPathELength
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem riemannianEDistOf_le_metricPathELength
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ}
     (hab : a ≤ b) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b)) :
@@ -100,8 +100,8 @@ private theorem mul_metricPathELength_le_of_metric_lower
   rw [Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc] at hq
   simpa only [ENNReal.ofReal_mul hc] using ENNReal.ofReal_le_ofReal hq
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem riemannianEDistOf_le_metricPathELength_of_metric_lower_on_ball
     [RegularSpace M]
     (g h : SmoothRiemannianMetric I M) {γ : ℝ → M} (O : M)
@@ -144,8 +144,8 @@ private theorem riemannianEDistOf_le_metricPathELength_of_metric_lower_on_ball
   exact (mul_le_mul_of_nonneg_left hdist (bot_le : (0 : ℝ≥0∞) ≤ ENNReal.ofReal c)).trans
     (mul_metricPathELength_le_of_metric_lower g h hc.le (fun s hs v => hbound (γ s) (hstays s hs) v))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_le_of_metric_lower_on_ball
     [RegularSpace M]
     (g h : SmoothRiemannianMetric I M) (O x : M)
@@ -177,4 +177,4 @@ theorem riemannianEDistOf_le_of_metric_lower_on_ball
     (Or.inl ENNReal.ofReal_ne_top)).2
   simpa only [mul_comm] using hcle
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison

@@ -7,9 +7,9 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData
 
-namespace SeifertData
+
 
 theorem filledPants_cases (d : SeifertData) (hk : d.k = 3) (hport : 0 < d.ports)
     (hχ : d.orbChi < 0) (hfill : 0 < d.fillingCount) :
@@ -48,6 +48,6 @@ theorem filledPants_cases (d : SeifertData) (hk : d.k = 3) (hport : 0 < d.ports)
   · omega
   · omega
 
-end SeifertData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData

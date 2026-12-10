@@ -19,7 +19,7 @@ public section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open _root_.Bundle Curvature Connection
+open _root_.Bundle Curvature
 open scoped Manifold ContDiff
 
 noncomputable section
@@ -34,12 +34,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem divergence_metricCov_pullbackCross [T2Space M]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    divergence (metricCov (Diffeomorph.pullbackMetricCross g Φ)) X x =
+    divergence (metricCov (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ)) X x =
       divergence (metricCov g) (pushFwdSectionCross Φ X) (Φ x) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let e := Φ.mfderivToContinuousLinearEquiv (by simp : (∞ : WithTop ℕ∞) ≠ 0) x
-  let A := (metricCov (Diffeomorph.pullbackMetricCross g Φ) X x).toLinearMap
+  let A := (metricCov (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) X x).toLinearMap
   let B := (metricCov g (pushFwdSectionCross Φ X) (Φ x)).toLinearMap
   have he : B = e.toLinearEquiv.conj A := by
     ext v

@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Entropy
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff
 
 private theorem prefactor_mul_sqrt_pow (n : ℕ) {c tau : ℝ} (hc : 0 < c) (htau : 0 < tau) :

@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -62,4 +62,4 @@ theorem affineFree_eight_subgroup_axis (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   exact crystallographic_normalizer_preserves_axis g.val.linearIsometryEquiv (rho a)
     ho (hpos g) (Or.inl hcL) q hq hfix
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

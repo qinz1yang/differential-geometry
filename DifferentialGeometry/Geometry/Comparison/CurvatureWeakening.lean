@@ -14,14 +14,14 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem hyperbolic_cosine_ge_euclidean {a b c : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hlower : |a - b| ≤ c) (hupper : c ≤ a + b) :
     (a ^ 2 + b ^ 2 - c ^ 2) / (2 * a * b) ≤
       (Real.cosh a * Real.cosh b - Real.cosh c) / (Real.sinh a * Real.sinh b) := by
   let v := (a ^ 2 + b ^ 2 - c ^ 2) / (2 * a * b)
-  have hv : v ∈ Icc (-1 : ℝ) 1 := comparison_cosine_mem_Icc ha hb hlower hupper
+  have hv : v ∈ Icc (-1 : ℝ) 1 := Toponogov.comparison_cosine_mem_Icc ha hb hlower hupper
   have hc : 0 ≤ c := (abs_nonneg _).trans hlower
   have hconv := Real.convexOn_cosh_sqrt.2 (sq_nonneg (a - b)) (sq_nonneg (a + b))
     (show 0 ≤ (1 + v) / 2 by linarith [hv.1])
@@ -43,7 +43,7 @@ private theorem hyperbolic_cosine_ge_euclidean {a b c : ℝ}
 theorem comparisonAngleNegCurvature_le_comparisonAngle {κ a b c : ℝ}
     (hκ : 0 ≤ κ) (ha : 0 < a) (hb : 0 < b)
     (hlower : |a - b| ≤ c) (hupper : c ≤ a + b) :
-    comparisonAngleNegCurvature κ a b c ≤ comparisonAngle a b c := by
+    comparisonAngleNegCurvature κ a b c ≤ Toponogov.comparisonAngle a b c := by
   by_cases hk : κ = 0
   · simp [hk]
   have hs : 0 < Real.sqrt κ := Real.sqrt_pos.mpr (lt_of_le_of_ne hκ (Ne.symm hk))
@@ -54,9 +54,9 @@ theorem comparisonAngleNegCurvature_le_comparisonAngle {κ a b c : ℝ}
     simpa [mul_add] using mul_le_mul_of_nonneg_left hupper hs.le
   have hcos := hyperbolic_cosine_ge_euclidean (mul_pos hs ha) (mul_pos hs hb) hlo hup
   have hangle := Real.arccos_le_arccos hcos
-  change Real.arccos _ ≤ comparisonAngle (Real.sqrt κ * a) (Real.sqrt κ * b)
+  change Real.arccos _ ≤ Toponogov.comparisonAngle (Real.sqrt κ * a) (Real.sqrt κ * b)
     (Real.sqrt κ * c) at hangle
-  rw [comparisonAngle_scale a b c hs] at hangle
+  rw [Toponogov.comparisonAngle_scale a b c hs] at hangle
   simpa only [comparisonAngleNegCurvature, ite_eq_right hk] using hangle
 
 theorem fourPointComparison.of_zero {X : Type*} [MetricSpace X] {s : Set X}
@@ -64,7 +64,7 @@ theorem fourPointComparison.of_zero {X : Type*} [MetricSpace X] {s : Set X}
   intro x hx a ha b hb c hc hax hbx hcx
   have hangle (u v : X) (hu : u ≠ x) (hv : v ≠ x) :
       comparisonAngleNegCurvature κ (dist x u) (dist x v) (dist u v) ≤
-        comparisonAngle (dist x u) (dist x v) (dist u v) := by
+        Toponogov.comparisonAngle (dist x u) (dist x v) (dist u v) := by
     apply comparisonAngleNegCurvature_le_comparisonAngle hκ
       (dist_pos.mpr hu.symm) (dist_pos.mpr hv.symm)
     · simpa only [dist_comm x u, dist_comm x v] using abs_dist_sub_le u v x
@@ -73,7 +73,7 @@ theorem fourPointComparison.of_zero {X : Type*} [MetricSpace X] {s : Set X}
   simp only [comparisonAngleNegCurvature_zero] at hh
   linarith [hangle a b hax hbx, hangle b c hbx hcx, hangle c a hcx hax]
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -81,7 +81,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_closedBall_net_of_bounded_eight_local_curvature_and_dimH
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -152,6 +152,6 @@ theorem exists_closedBall_net_of_bounded_intrinsic_eight_local_curvature_and_dim
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves o
     (by positivity : 0 < 8 * R) ⟨p, hp⟩).mp (hlocal ⟨p, hp⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end

@@ -5,22 +5,20 @@ import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold Set Filter FiberBundle DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter FiberBundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -41,17 +39,17 @@ omit [BoundarylessManifold I M] in
 lemma tensorCovDerivAt_unitEval
     (g : SmoothRiemannianMetric I M) (σ : SmoothCcTensor g 0 1)
     (x : M) (v : TangentSpace I x) :
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
+    (show TensorField.Tensor0SSpace 0 I x →L[ℝ] TensorField.Tensor0SSpace 1 I x from
         tensorRSCovariantDerivative I M 0 1 (leviCivitaConnection (I := I) g)
-          (fun y : M => σ.toSection y) x v) (unitZeroSec (I := I) (M := M) x) =
+          (fun y : M => σ.toSection y) x v) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g)
         (fun y : M =>
-          (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 1 I y from
-            σ.toSection y) (unitZeroSec (I := I) (M := M) y))
+          (show TensorField.Tensor0SSpace 0 I y →L[ℝ] TensorField.Tensor0SSpace 1 I y from
+            σ.toSection y) (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y))
         x v := by
   classical
   have happ := tensorRSCovariantDerivative_apply (I := I) (M := M) 0 1
-    (leviCivitaConnection (I := I) g) σ.toSection (unitZeroSec (I := I) (M := M)) x v
+    (leviCivitaConnection (I := I) g) σ.toSection (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M)) x v
   refine happ.trans ?_
   refine sub_eq_self.mpr ?_
   refine (congrArg (σ.toSection x) ?_).trans (map_zero _)
@@ -63,7 +61,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_one_cotangentToCLM
     (g : SmoothRiemannianMetric I M)
-    (α : Π b : M, Tensor0SSpace 1 I b) {x : M}
+    (α : Π b : M, TensorField.Tensor0SSpace 1 I b) {x : M}
     (hα : TensorSectionMDiffAt (I := I) 1 α x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (v : TangentSpace I x) :
@@ -72,8 +70,8 @@ lemma tensor0SCovariantDerivative_one_cotangentToCLM
       mvfderiv (I := I) (fun b : M => cotangentToCLM (I := I) (α b) (Y b)) x v -
         cotangentToCLM (I := I) (α x) ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) := by
   classical
-  have hCLM : ∀ {b : M} (β : Tensor0SSpace 1 I b) (u : TangentSpace I b),
-      cotangentToCLM (I := I) β u = Tensor0SSpace.eval β (fun _ : Fin 1 => u) := by
+  have hCLM : ∀ {b : M} (β : TensorField.Tensor0SSpace 1 I b) (u : TangentSpace I b),
+      cotangentToCLM (I := I) β u = TensorField.Tensor0SSpace.eval β (fun _ : Fin 1 => u) := by
     intro b β u
     have h := cotangentToDual_apply (I := I) β u
     rw [show cotangentToDual (I := I) β u = cotangentToCLM (I := I) β u from rfl] at h
@@ -88,15 +86,15 @@ lemma tensor0SCovariantDerivative_one_cotangentToCLM
   refine hpeel.trans ?_
   congr 1
   · rw [tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g
-      (fun y : M => curriedSection I M α y (Y y)) x v]
-    have hscalar : Tensor0SNabla.scalarFn I M
-        (fun y : M => curriedSection I M α y (Y y)) =
+      (fun y : M => Connection.Realization.Tensor0SBridge.curriedSection I M α y (Y y)) x v]
+    have hscalar : Connection.Realization.Tensor0SBridge.scalarFn I M
+        (fun y : M => Connection.Realization.Tensor0SBridge.curriedSection I M α y (Y y)) =
         (fun b : M => cotangentToCLM (I := I) (α b) (Y b)) := by
       funext b
       rw [scalarFn_eq_toModel_elim0 (I := I) (M := M)
-        (fun y : M => curriedSection I M α y (Y y)) b]
-      rw [Tensor0SNabla.curriedSection_apply (I := I) (M := M) α b]
-      rw [Tensor0SSpace.toModel_apply_model_vector]
+        (fun y : M => Connection.Realization.Tensor0SBridge.curriedSection I M α y (Y y)) b]
+      rw [Connection.Realization.curriedSection_apply (I := I) (M := M) α b]
+      rw [TensorField.Tensor0SSpace.toModel_apply_model_vector]
       have hempty :
           (fun i : Fin 0 => (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
             (i.elim0 : E)) =
@@ -104,10 +102,10 @@ lemma tensor0SCovariantDerivative_one_cotangentToCLM
         funext i
         exact i.elim0
       rw [hempty]
-      change Tensor0SSpace.eval
-          (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 b (α b) (Y b))
+      change TensorField.Tensor0SSpace.eval
+          (TensorField.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 b (α b) (Y b))
             (fun i : Fin 0 => i.elim0) = cotangentToCLM (I := I) (α b) (Y b)
-      rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+      rw [TensorField.Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
         (T := α b) (v0 := Y b) (vs := fun i : Fin 0 => i.elim0)]
       rw [hCLM]
       congr 1
@@ -128,10 +126,10 @@ theorem cotangentCov_eq_tensorCovDerivAt_ccTensor01
     (v w : TangentSpace I x) :
     cotangentCov (leviCivitaConnection (I := I) g) (ccTensorOneForm g σ) x v w =
       cotangentToCLM (I := I)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
+        ((show TensorField.Tensor0SSpace 0 I x →L[ℝ] TensorField.Tensor0SSpace 1 I x from
             tensorCovDerivAt g 0 1 σ x
               (tangentSpaceModelContinuousLinearEquiv (I := I) x v))
-          (unitZeroSec (I := I) (M := M) x)) w := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) w := by
   classical
   obtain ⟨X, hXx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v

@@ -11,11 +11,11 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
 universe u
 
-namespace OrientedThreeStage
+
 
 theorem simplyConnectedSpace_connectedComponent (P : OrientedThreeStage.{u})
     (x : P.Carrier) [SimplyConnectedSpace (P.component (ConnectedComponents.mk x)).Carrier] :
@@ -28,6 +28,6 @@ theorem simplyConnectedSpace_connectedComponent (P : OrientedThreeStage.{u})
     Homeomorph.setCongr hs
   exact e.symm.toHomotopyEquiv.simplyConnectedSpace
 
-end OrientedThreeStage
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

@@ -13,7 +13,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Subdivision
 
 abbrev Δ (n : ℕ) : Type := StdSimplex ℝ (Fin (n + 1))
 
@@ -468,4 +468,4 @@ lemma dist_wt_map_le {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1)) (hf : Functio
   · simp only [wt, StdSimplex.weights_map, Finsupp.mapDomain_of_notMem_range _ _ hb]
     simp
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Subdivision

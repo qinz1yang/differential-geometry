@@ -382,11 +382,11 @@ theorem integral_rpow_le_of_log_superlevel
     infer_instance
   have hS : MeasurableSet S := measurableSet_lt measurable_const hf.log
   have hf_nonneg : 0 ≤ᵐ[μ] f := ae_of_all μ fun x => (hf_pos x).le
-  have hfp := DifferentialGeometry.Integral.integrable_rpow_of_integrable_rpow
+  have hfp := DifferentialGeometry.Analysis.Integration.Holder.integrable_rpow_of_integrable_rpow
     hp hpq hf.aemeasurable hf_nonneg hfq
   have hratio_nonneg : 0 ≤ p / q := div_nonneg hp hq.le
   have htail_exp_nonneg : 0 ≤ 1 - p / q := sub_nonneg.mpr ((div_le_one hq).2 hpq)
-  have hhigh := DifferentialGeometry.Integral.integral_rpow_le_integral_rpow_mul_measure
+  have hhigh := DifferentialGeometry.Analysis.Integration.Holder.integral_rpow_le_integral_rpow_mul_measure
     (μ := ν) hp hq hpq
     (ae_of_all ν fun x => (hf_pos x).le)
     (hfq.mono_measure Measure.restrict_le_self)
@@ -1109,9 +1109,8 @@ theorem integral_rpow_root_le_exp_bombieriGiustiThreshold_of_dominated
 open Bundle Manifold
 open scoped ContDiff Manifold _root_.Topology
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

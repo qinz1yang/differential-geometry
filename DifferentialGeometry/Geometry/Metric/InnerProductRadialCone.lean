@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped NNReal RealInnerProductSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
@@ -37,4 +37,4 @@ def RadialConeData.ofInnerProductSpace : RadialConeData (0 : V) where
     (RadialConeData.ofInnerProductSpace V).map t x = (t : ℝ) • x :=
   rfl
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

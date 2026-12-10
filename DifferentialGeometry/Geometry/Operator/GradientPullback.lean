@@ -52,7 +52,7 @@ theorem gradientFun_pullback_diffeomorph
     [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (f : N → ℝ) (y : M)
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (Φ y)) :
-    gradientFun (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) (f ∘ (Φ : M → N)) y
+    gradientFun (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ) (f ∘ (Φ : M → N)) y
       = (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y).symm
           (gradientFun (I := I) g f (Φ y)) := by
   let _ := (inferInstance : (SigmaCompactSpace M))
@@ -60,11 +60,11 @@ theorem gradientFun_pullback_diffeomorph
       = ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y :
           TangentSpace I y →L[ℝ] TangentSpace I (Φ y))) :=
     (Φ.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (x := y)).symm
-  apply (metricFlatEquiv (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) y).injective
+  apply (metricFlatEquiv (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ) y).injective
   ext w
-  rw [metricFlatEquiv_apply, metricFlatEquiv_apply, gradientFun_eq, inner_metricSharp,
-    Diffeomorph.pullbackMetric_inner, he, ContinuousLinearEquiv.coe_coe,
-    ContinuousLinearEquiv.apply_symm_apply, gradientFun_eq, inner_metricSharp]
+  rw [metricFlatEquiv_apply, metricFlatEquiv_apply, gradientFun_eq, DifferentialGeometry.Geometry.Metric.inner_metricSharp,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, he, ContinuousLinearEquiv.coe_coe,
+    ContinuousLinearEquiv.apply_symm_apply, gradientFun_eq, DifferentialGeometry.Geometry.Metric.inner_metricSharp]
   change mvfderiv (I := I) (f ∘ (Φ : M → N)) y w =
     mvfderiv (I := I) f (Φ y)
       ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y) w)

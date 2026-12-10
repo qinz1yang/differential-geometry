@@ -11,26 +11,21 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le)
 open DifferentialGeometry.Geometry.Metric.Volume
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -50,7 +45,7 @@ private def invJetGrid
     ∑ e ∈ Finset.Nat.antidiagonalTuple n i,
       ∏ m : Fin n,
         riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
+          ((CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
 
 theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -62,30 +57,30 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
         (∀ a : ℕ, a ≤ 3 →
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
         ∀ (T : SmoothCcTensor g 0 2) (g₁ : SmoothRiemannianMetric I M),
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+          ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
           (∀ (y : M) (v w : TangentSpace I y),
             g₁.inner y v w = g.inner y v w +
               ccTensorBilinSymm (I := I) g T y v w) →
           (∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g 2 2 x
                 ((inverseMetricDifferenceSlotCoefficient (I := I) g g₁).toSection x) ≤
-              (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2) ∧
+              (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2) ∧
             (∑ j ∈ Finset.range 3,
-              ‖iteratedCovGrad (I := I) g 2 2 j
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
                 (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2) ≤
-              (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2 := by
+              (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2 := by
   classical
   obtain ⟨Kcurv, hKcurv⟩ :=
     exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   have hdim : Module.finrank ℝ E / 2 + 2 = 3 := by
     rw [hDim]
   obtain ⟨hCpt, hmorrey⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC_spec (I := I) (M := M) gBase
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC_spec (I := I) (M := M) gBase
       (le_trans zero_le_one hΛ) hdim
   obtain ⟨Cinv, hCinv, hinv⟩ :=
     invDiff_grid_uniform (I := I) (M := M)
       (show (1 / 2 : ℝ) < 1 by norm_num)
-  let Cpt : ℝ := DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ
+  let Cpt : ℝ := DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC (I := I) (M := M) gBase Λ
   let Cop : ℝ := hs2OpActionC Cpt Kcurv.rankTwo
   let Ch : ℝ := h2CovsumC Kcurv.rankTwo
   let ρ : ℝ := min 1 (4 * Cop)⁻¹
@@ -151,9 +146,9 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
   have hmor : ∀ (S : SmoothCcTensor g 0 2) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g 0 2 x (S.toSection x) ≤
         Cpt ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j S‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j S‖ ^ 2 := by
     simpa only [Cpt] using hmorrey g hEq hjet1 hjet2
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
+  let N : ℝ := ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
   let δ : ℝ := Cop * N
   have hN : 0 ≤ N := norm_nonneg _
   have hNρ : N ≤ ρ := by simpa only [N] using hT
@@ -169,7 +164,7 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
       _ = 1 / 4 := by field_simp [ne_of_gt hCop]
   have hδhalf : δ < 1 / 2 := by linarith only [hδfour]
   have hδone : δ < 1 := by linarith only [hδfour]
-  have hbound : gFibreOpBound (I := I) (M := M) g
+  have hbound : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) δ := by
     simpa only [δ, Cop, N] using
       (hs2_op_bound_action (I := I) (M := M) hDim g hact hCpt' hmor T)
@@ -181,12 +176,12 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
     div_nonneg hδ (sub_nonneg.mpr hδone.le)
   have hjetSum :
       ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ≤ Ch * N := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ≤ Ch * N := by
     simpa only [Ch, N] using
       (covsum_hs_two (I := I) (M := M) g 2 hact T)
   have hjetSq :
       (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ (Ch * N) ^ 2 := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ (Ch * N) ^ 2 := by
     exact (Finset.sum_sq_le_sq_sum_of_nonneg
       (fun j _ => norm_nonneg _)).trans
         (pow_le_pow_left₀
@@ -197,7 +192,7 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
       _ = Ch := by ring
   have hjetBall :
       (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Ch ^ 2 :=
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Ch ^ 2 :=
     hjetSq.trans (pow_le_pow_left₀ (mul_nonneg hCh hN) hCN 2)
   have hinv₀_pt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 2 2 x
@@ -221,10 +216,10 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
       _ ≤ (2 * n * Cop * N) ^ 2 :=
         pow_le_pow_left₀ (mul_nonneg hn hratio_nn) hmul 2
       _ = Kpt * N ^ 2 := by dsimp only [Kpt]; ring
-  have hinv₀ : ‖iteratedCovGrad (I := I) g 2 2 0
+  have hinv₀ : ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 0
         (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2 ≤ K₀ * N ^ 2 := by
-    rw [iteratedCovGrad_zero]
-    refine (norm_le_of_pointwise_fiberNormSq_bound_rs
+    rw [CovariantGradient.iteratedCovGrad_zero]
+    refine (Integration.L2.Tensor.norm_le_of_pointwise_fiberNormSq_bound_rs
       (I := I) (M := M) g 2 2
       (inverseMetricDifferenceSlotCoefficient (I := I) g g₁) (Kpt * N ^ 2) hinv₀_pt).trans ?_
     have hvolg := (volumeReal_cross (I := I) (M := M) gBase g hEq).1
@@ -238,17 +233,17 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
         mul_le_mul_of_nonneg_left hvolg' (mul_nonneg hKpt (sq_nonneg N))
       _ = K₀ * N ^ 2 := by dsimp only [K₀]; ring
   have hinv_pos : ∀ i : ℕ, 1 ≤ i → i ≤ 2 →
-      ‖iteratedCovGrad (I := I) g 2 2 i
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 i
           (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2 ≤
         (Cinv i *
           rankTwoGridC (E := E) (I := I) (M := M) gBase Λ i Ch * Ch ^ 2) *
           N ^ 2 := by
     intro i hi1 hi2
     have hi3 : i < 3 := by omega
-    have htop : ‖iteratedCovGrad (I := I) g 0 2 i T‖ ≤ Ch * N :=
+    have htop : ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 i T‖ ≤ Ch * N :=
       (Finset.single_le_sum
         (s := Finset.range 3)
-        (f := fun j : ℕ => ‖iteratedCovGrad (I := I) g 0 2 j T‖)
+        (f := fun j : ℕ => ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖)
         (fun j _ => norm_nonneg _)
         (Finset.mem_range.mpr hi3)).trans hjetSum
     have hgrid := rank_two_grid_uniform (E := E) (I := I) (M := M)
@@ -260,16 +255,16 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
         exact hgrid.1
     have hinv_pt : ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g 2 (2 + i) x
-            ((iteratedCovGrad (I := I) g 2 2 i
+            ((CovariantGradient.iteratedCovGrad (I := I) g 2 2 i
               (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)).toSection x) ≤
           Cinv i * invJetGrid (I := I) (M := M) g T i x := by
       intro x
       simpa only [invJetGrid] using
         (hinv g g₁ T htie hδhalf.le
           hδ hbound i x)
-    have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+    have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
       (I := I) (M := M) g 2 (2 + i)
-      (iteratedCovGrad (I := I) g 2 2 i
+      (CovariantGradient.iteratedCovGrad (I := I) g 2 2 i
         (inverseMetricDifferenceSlotCoefficient (I := I) g g₁))
       (fun x => Cinv i * invJetGrid (I := I) (M := M) g T i x)
       (hgrid_int.const_mul (Cinv i)) hinv_pt
@@ -286,17 +281,17 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
       _ = (Cinv i *
           rankTwoGridC (E := E) (I := I) (M := M) gBase Λ i Ch * Ch ^ 2) *
             N ^ 2 := by ring
-  have hinv₁ : ‖iteratedCovGrad (I := I) g 2 2 1
+  have hinv₁ : ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 1
         (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2 ≤ K₁ * N ^ 2 := by
     simpa only [K₁] using hinv_pos 1 (by norm_num) (by norm_num)
-  have hinv₂ : ‖iteratedCovGrad (I := I) g 2 2 2
+  have hinv₂ : ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 2
         (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2 ≤ K₂ * N ^ 2 := by
     simpa only [K₂] using hinv_pos 2 (by norm_num) (by norm_num)
   have hsum : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g 2 2 j
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
         (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2) ≤
         (K₀ + K₁ + K₂) * N ^ 2 := by
-    let f : ℕ → ℝ := fun j => ‖iteratedCovGrad (I := I) g 2 2 j
+    let f : ℕ → ℝ := fun j => ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
       (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2
     change (∑ j ∈ Finset.range 3, f j) ≤ (K₀ + K₁ + K₂) * N ^ 2
     have hf₀ : f 0 ≤ K₀ * N ^ 2 := by simpa only [f] using hinv₀
@@ -328,7 +323,7 @@ private def invJetGrid3
     ∑ e ∈ Finset.Nat.antidiagonalTuple n 3,
       ∏ m : Fin n,
         riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
+          ((CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
 
 theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -340,18 +335,18 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
         (∀ a : ℕ, a ≤ 3 →
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
         ∀ (T : SmoothCcTensor g 0 2) (g₁ : SmoothRiemannianMetric I M),
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+          ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
           (∀ (y : M) (v w : TangentSpace I y),
             g₁.inner y v w = g.inner y v w +
               ccTensorBilinSymm (I := I) g T y v w) →
           (∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g 2 2 x
                 ((inverseMetricDifferenceSlotCoefficient (I := I) g g₁).toSection x) ≤
-              (C * ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) ^ 2) ∧
+              (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) ^ 2) ∧
             (∑ j ∈ Finset.range 4,
-              ‖iteratedCovGrad (I := I) g 2 2 j
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
                 (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2) ≤
-              (C * ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) ^ 2 := by
+              (C * ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) ^ 2 := by
   classical
   obtain ⟨ρ₂, C₂, hρ₂, hC₂, hinv₂⟩ :=
     exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound (I := I) (M := M) hDim gBase hΛ
@@ -360,12 +355,12 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
   have hdim : Module.finrank ℝ E / 2 + 2 = 3 := by
     rw [hDim]
   obtain ⟨hCpt, hmorrey⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC_spec (I := I) (M := M) gBase
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC_spec (I := I) (M := M) gBase
       (le_trans zero_le_one hΛ) hdim
   obtain ⟨Cinv, hCinv, hinv⟩ :=
     invDiff_grid_uniform (I := I) (M := M)
       (show (1 / 2 : ℝ) < 1 by norm_num)
-  let Cpt : ℝ := DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ
+  let Cpt : ℝ := DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC (I := I) (M := M) gBase Λ
   let Cop : ℝ := hs2OpActionC Cpt Kcurv.rankTwo
   let Ch₂ : ℝ := h2CovsumC Kcurv.rankTwo
   let Ch₃ : ℝ := h3CovsumC Kcurv.rankTwo Kcurv.rankThree
@@ -399,7 +394,7 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
   refine ⟨ρ, Real.sqrt K, hρ, Real.sqrt_nonneg _, ?_⟩
   intro g hEq hjet T g₁ hT₂ htie
   have hT₂base :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ₂ :=
+      ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ₂ :=
     hT₂.trans (by dsimp only [ρ]; exact min_le_left _ _)
   obtain ⟨hpt₂, hjets₂⟩ := hinv₂ g hEq hjet T g₁ hT₂base htie
   have hjet1 := hjet 1 (by norm_num)
@@ -408,16 +403,16 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
   have hmor : ∀ (S : SmoothCcTensor g 0 2) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g 0 2 x (S.toSection x) ≤
         Cpt ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j S‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j S‖ ^ 2 := by
     simpa only [Cpt] using hmorrey g hEq hjet1 hjet2
-  let N₂ : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
-  let N₃ : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
+  let N₂ : ℝ := ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
+  let N₃ : ℝ := ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
   let δ : ℝ := Cop * N₂
   have hN₂ : 0 ≤ N₂ := norm_nonneg _
   have hN₃ : 0 ≤ N₃ := norm_nonneg _
   have hN₂N₃ : N₂ ≤ N₃ := by
     dsimp only [N₂, N₃]
-    exact ccToHs_norm_mono (I := I) (M := M) g 2 (by norm_num) T
+    exact CovariantJet.ccToHs_norm_mono (I := I) (M := M) g 2 (by norm_num) T
   have hN₂ρop : N₂ ≤ ρop := by
     simpa only [N₂] using
       hT₂.trans (by dsimp only [ρ]; exact min_le_right _ _)
@@ -434,23 +429,23 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
       _ = 1 / 4 := by field_simp [ne_of_gt hCop]
   have hδhalf : δ < 1 / 2 := by linarith
   have hδone : δ < 1 := by linarith
-  have hbound : gFibreOpBound (I := I) (M := M) g
+  have hbound : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) δ := by
     simpa only [δ, Cop, N₂] using
       (hs2_op_bound_action (I := I) (M := M) hDim g hact₂ hCpt' hmor T)
   have hjetSum₂ :
       ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ≤ Ch₂ * N₂ := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ≤ Ch₂ * N₂ := by
     simpa only [Ch₂, N₂] using
       (covsum_hs_two (I := I) (M := M) g 2 hact₂ T)
   have hjetSq₂ :
       (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Ch₂ ^ 2 := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Ch₂ ^ 2 := by
     have hsumSq :
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
             (∑ j ∈ Finset.range 3,
-              ‖iteratedCovGrad (I := I) g 0 2 j T‖) ^ 2 :=
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖) ^ 2 :=
       Finset.sum_sq_le_sq_sum_of_nonneg (fun j _ => norm_nonneg _)
     have hChN : Ch₂ * N₂ ≤ Ch₂ := by
       calc
@@ -461,14 +456,14 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
         (pow_le_pow_left₀ (mul_nonneg hCh₂ hN₂) hChN 2))
   have hjetSum₃ :
       ∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ≤ Ch₃ * N₃ := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ≤ Ch₃ * N₃ := by
     simpa only [Ch₃, N₃] using
       (covsum_hs_three (I := I) (M := M) g 2 hact₂ hact₃ T)
   have htop :
-      ‖iteratedCovGrad (I := I) g 0 2 3 T‖ ≤ Ch₃ * N₃ :=
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 3 T‖ ≤ Ch₃ * N₃ :=
     (Finset.single_le_sum
       (s := Finset.range 4)
-      (f := fun j : ℕ => ‖iteratedCovGrad (I := I) g 0 2 j T‖)
+      (f := fun j : ℕ => ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖)
       (fun j _ => norm_nonneg _)
       (show 3 ∈ Finset.range 4 by norm_num)).trans hjetSum₃
   have hgrid := rank_two_grid_uniform (E := E) (I := I) (M := M)
@@ -480,21 +475,21 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
       exact hgrid.1
   have hinv_pt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 2 5 x
-          ((iteratedCovGrad (I := I) g 2 2 3
+          ((CovariantGradient.iteratedCovGrad (I := I) g 2 2 3
             (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)).toSection x) ≤
         Cinv 3 * invJetGrid3 (I := I) (M := M) g T x := by
     intro x
     simpa only [invJetGrid3] using
       (hinv g g₁ T htie (show δ ≤ (1 / 2 : ℝ) by linarith)
         hδ hbound 3 x)
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+  have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g 2 5
-    (iteratedCovGrad (I := I) g 2 2 3
+    (CovariantGradient.iteratedCovGrad (I := I) g 2 2 3
       (inverseMetricDifferenceSlotCoefficient (I := I) g g₁))
     (fun x => Cinv 3 * invJetGrid3 (I := I) (M := M) g T x)
     (hgrid_int.const_mul (Cinv 3)) hinv_pt
   have hinv₃ :
-      ‖iteratedCovGrad (I := I) g 2 2 3
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 3
           (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2 ≤ K₃ * N₃ ^ 2 := by
     refine hsq.trans ?_
     rw [MeasureTheory.integral_const_mul]
@@ -527,7 +522,7 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
         rw [mul_pow, Real.sq_sqrt hK]
   have hlow :
       (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 2 2 j
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
           (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2) ≤
         C₂ ^ 2 * N₃ ^ 2 := by
     calc
@@ -538,13 +533,13 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
   refine ⟨by simpa only [N₃] using hpoint, ?_⟩
   have hsum :
       (∑ j ∈ Finset.range 4,
-        ‖iteratedCovGrad (I := I) g 2 2 j
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
           (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2) ≤ K * N₃ ^ 2 := by
     calc
       _ = (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 2 2 j
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
               (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2) +
-          ‖iteratedCovGrad (I := I) g 2 2 3
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 3
             (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2 := by
         rw [Finset.sum_range_succ]
       _ ≤ C₂ ^ 2 * N₃ ^ 2 + K₃ * N₃ ^ 2 := add_le_add hlow hinv₃
@@ -554,24 +549,24 @@ theorem exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound
     _ = (Real.sqrt K * N₃) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt hK]
     _ = (Real.sqrt K *
-        ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) ^ 2 := rfl
+        ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) ^ 2 := rfl
 
 omit [I.Boundaryless] in
 private theorem idSlotJet
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     (∑ j ∈ Finset.range 4,
-      ‖iteratedCovGrad (I := I) g 2 2 j
-        (slotInsertEndoCc (I := I) (M := M) g 1
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
           (metricComparisonEndomorphismField (I := I) (M := M) g g))‖ ^ 2) ≤
       27 * ((riemannianVolumeMeasure (I := I) (M := M) g) Set.univ).toReal := by
-  have h0 : ‖iteratedCovGrad (I := I) g 2 2 0
-      (slotInsertEndoCc (I := I) (M := M) g 1
+  have h0 : ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 0
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g g))‖ ^ 2 ≤
       27 * ((riemannianVolumeMeasure (I := I) (M := M) g) Set.univ).toReal := by
-    rw [iteratedCovGrad_zero]
-    exact norm_le_of_pointwise_fiberNormSq_bound_rs (I := I) (M := M) g 2 2
-      (slotInsertEndoCc (I := I) (M := M) g 1
+    rw [CovariantGradient.iteratedCovGrad_zero]
+    exact Integration.L2.Tensor.norm_le_of_pointwise_fiberNormSq_bound_rs (I := I) (M := M) g 2 2
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g g)) 27
       (riemannianFiberNormSq_slotInsertEndoCc_metricComparisonEndomorphismField_le (I := I) (M := M) hDim g)
   have h1 := iteratedCovGrad_slotInsertEndoCc_metricComparisonEndomorphismField_succ_eq_zero (I := I) (M := M) hDim g 0
@@ -580,36 +575,36 @@ private theorem idSlotJet
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   rw [h1, h2, h3]
   norm_num
-  simpa only [iteratedCovGrad_zero] using h0
+  simpa only [CovariantGradient.iteratedCovGrad_zero] using h0
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem iteratedCovGradNormSq_add_le (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A B : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range 4,
-        ‖iteratedCovGrad (I := I) g r s j (A + B)‖ ^ 2) ≤
+        ‖CovariantGradient.iteratedCovGrad (I := I) g r s j (A + B)‖ ^ 2) ≤
       2 * ((∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2) +
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2) +
         ∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
   calc
     _ ≤ ∑ j ∈ Finset.range 4,
-          2 * (‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
+          2 * (‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
+            ‖CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
       refine Finset.sum_le_sum fun j _ => ?_
       rw [iteratedCovGrad_add]
       have htri := norm_add_le
-        (iteratedCovGrad (I := I) g r s j A)
-        (iteratedCovGrad (I := I) g r s j B)
+        (CovariantGradient.iteratedCovGrad (I := I) g r s j A)
+        (CovariantGradient.iteratedCovGrad (I := I) g r s j B)
       calc
-        _ ≤ (‖iteratedCovGrad (I := I) g r s j A‖ +
-              ‖iteratedCovGrad (I := I) g r s j B‖) ^ 2 :=
+        _ ≤ (‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ +
+              ‖CovariantGradient.iteratedCovGrad (I := I) g r s j B‖) ^ 2 :=
           pow_le_pow_left₀ (norm_nonneg _) htri 2
-        _ ≤ 2 * (‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
+        _ ≤ 2 * (‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
+            ‖CovariantGradient.iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
           nlinarith [sq_nonneg
-            (‖iteratedCovGrad (I := I) g r s j A‖ -
-              ‖iteratedCovGrad (I := I) g r s j B‖)]
+            (‖CovariantGradient.iteratedCovGrad (I := I) g r s j A‖ -
+              ‖CovariantGradient.iteratedCovGrad (I := I) g r s j B‖)]
     _ = _ := by
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
 
@@ -631,22 +626,22 @@ theorem exists_uniform_slotInsertEndoCc_metricComparisonEndomorphismField_bound
         (∀ a : ℕ, a ≤ 3 →
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
         ∀ (T : SmoothCcTensor g 0 2) (gm : SmoothRiemannianMetric I M),
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+          ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
           (∀ (y : M) (v w : TangentSpace I y),
             gm.inner y v w = g.inner y v w +
               ccTensorBilinSymm (I := I) g T y v w) →
           (∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g 2 2 x
-                ((slotInsertEndoCc (I := I) (M := M) g 1
+                ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
                   (metricComparisonEndomorphismField (I := I) (M := M) g gm)).toSection x) ≤
               (C * (1 +
-                ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖)) ^ 2) ∧
+                ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖)) ^ 2) ∧
             (∑ j ∈ Finset.range 4,
-              ‖iteratedCovGrad (I := I) g 2 2 j
-                (slotInsertEndoCc (I := I) (M := M) g 1
+              ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
+                (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
                   (metricComparisonEndomorphismField (I := I) (M := M) g gm))‖ ^ 2) ≤
               (C * (1 +
-                ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖)) ^ 2 := by
+                ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖)) ^ 2 := by
   classical
   obtain ⟨ρ, Cinv, hρ, hCinv, hinv⟩ :=
     exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound (I := I) (M := M) hDim gBase hΛ
@@ -662,15 +657,15 @@ theorem exists_uniform_slotInsertEndoCc_metricComparisonEndomorphismField_bound
   refine ⟨ρ, Real.sqrt K, hρ, Real.sqrt_nonneg _, ?_⟩
   intro g hEq hjet T gm hT htie
   obtain ⟨hinvPt, hinvJet⟩ := hinv g hEq hjet T gm hT htie
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
+  let N : ℝ := ‖CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
   have hN : 0 ≤ N := norm_nonneg _
   have hvolg :
       ((riemannianVolumeMeasure (I := I) (M := M) g) Set.univ).toReal ≤ vol := by
     simpa only [vol] using
       (volumeReal_cross (I := I) (M := M) gBase g hEq).1
   have hidJet : (∑ j ∈ Finset.range 4,
-      ‖iteratedCovGrad (I := I) g 2 2 j
-        (slotInsertEndoCc (I := I) (M := M) g 1
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
           (metricComparisonEndomorphismField (I := I) (M := M) g g))‖ ^ 2) ≤ 27 * vol := by
     refine (idSlotJet (I := I) (M := M) hDim g).trans ?_
     exact mul_le_mul_of_nonneg_left hvolg (by norm_num)
@@ -688,13 +683,13 @@ theorem exists_uniform_slotInsertEndoCc_metricComparisonEndomorphismField_bound
       _ ≤ 2 * (riemannianFiberNormSq (I := I) (M := M) g 2 2 x
             ((inverseMetricDifferenceSlotCoefficient (I := I) g gm).toSection x) +
           riemannianFiberNormSq (I := I) (M := M) g 2 2 x
-            ((slotInsertEndoCc (I := I) (M := M) g 1
+            ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
               (metricComparisonEndomorphismField (I := I) (M := M) g g)).toSection x)) :=
         by
           simpa only [mul_add] using
             (riemannianFiberNormSq_add_le (I := I) (M := M) g 2 2 x
               ((inverseMetricDifferenceSlotCoefficient (I := I) g gm).toSection x)
-              ((slotInsertEndoCc (I := I) (M := M) g 1
+              ((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
                 (metricComparisonEndomorphismField (I := I) (M := M) g g)).toSection x))
       _ ≤ 2 * ((Cinv * N) ^ 2 + 27) := by
         refine mul_le_mul_of_nonneg_left (add_le_add ?_ ?_) (by norm_num)
@@ -709,11 +704,11 @@ theorem exists_uniform_slotInsertEndoCc_metricComparisonEndomorphismField_bound
   · rw [slotInsertEndoCc_metricComparisonEndomorphismField_eq_inverseMetricDifferenceSlotCoefficient_add_slotInsertEndoCc_self (I := I) (M := M) g gm]
     calc
       _ ≤ 2 * ((∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 2 2 j
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
             (inverseMetricDifferenceSlotCoefficient (I := I) g gm)‖ ^ 2) +
           ∑ j ∈ Finset.range 4,
-            ‖iteratedCovGrad (I := I) g 2 2 j
-              (slotInsertEndoCc (I := I) (M := M) g 1
+            ‖CovariantGradient.iteratedCovGrad (I := I) g 2 2 j
+              (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
                 (metricComparisonEndomorphismField (I := I) (M := M) g g))‖ ^ 2) :=
         iteratedCovGradNormSq_add_le (I := I) (M := M) g _ _
       _ ≤ 2 * ((Cinv * N) ^ 2 + 27 * vol) := by

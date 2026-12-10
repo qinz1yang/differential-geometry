@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -33,11 +33,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance ancientSimplyConnectedSurfaceTopology : TopologicalSpace F.M := F.topology
 local instance ancientSimplyConnectedSurfaceCharted : ChartedSpace H F.M := F.charted
-local instance AncientSimplyConnectedSurface.ancientSimplyConnectedSurfaceSmooth : IsManifold I ∞ F.M := F.smooth
+local instance ancientSimplyConnectedSurfaceSmooth : IsManifold I ∞ F.M := F.smooth
 local instance ancientSimplyConnectedSurfaceC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance ancientSimplyConnectedSurfaceT2 : T2Space F.M := F.t2
@@ -84,8 +84,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -97,7 +97,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance ancientSplitSurfaceBaseTopology : TopologicalSpace F.M := F.topology
 local instance ancientSplitSurfaceBaseCharted : ChartedSpace H F.M := F.charted
@@ -123,7 +123,7 @@ theorem ancientKappa_null_plane_split_surface {kappa : ℝ}
         (F.S.metric t₀).inner x₀ w₀ w₀ -
           ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
     (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth

@@ -9,8 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set Function Metric DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -25,15 +24,15 @@ private theorem orbitRadius_pos {z : EuclideanSpace ℝ (Fin 2)} (hz : ‖z‖ <
 
 private theorem orbitPair_norm {z : EuclideanSpace ℝ (Fin 2)}
     (hz : ‖z‖ < 1) (t : Circle) :
-    ‖orbitRadius z • (t : ℂ)‖ ^ 2 + ‖modelPlaneComplex z‖ ^ 2 = 1 := by
+    ‖orbitRadius z • (t : ℂ)‖ ^ 2 + ‖SolidTorus.modelPlaneComplex z‖ ^ 2 = 1 := by
   rw [norm_smul, orbitRadius, Real.norm_of_nonneg (Real.sqrt_nonneg _),
     Circle.norm_coe, mul_one, Real.sq_sqrt (by nlinarith [norm_nonneg z]),
-    modelPlaneComplex.norm_map]
+    SolidTorus.modelPlaneComplex.norm_map]
   ring
 
 def orbitMap (p : EuclideanSpace ℝ (Fin 2) × Circle) : SphereCarrier.{0} :=
   if hp : ‖p.1‖ < 1 then
-    sphereOfPair (orbitRadius p.1 • (p.2 : ℂ)) (modelPlaneComplex p.1)
+    sphereOfPair (orbitRadius p.1 • (p.2 : ℂ)) (SolidTorus.modelPlaneComplex p.1)
       (by exact orbitPair_norm hp p.2)
   else sphereOfPair 1 0 (by simp)
 
@@ -42,15 +41,15 @@ private theorem orbitMap_first {p : EuclideanSpace ℝ (Fin 2) × Circle}
   simp only [orbitMap, hp, ↓reduceDIte, sphereFirst_sphereOfPair]
 
 private theorem orbitMap_second {p : EuclideanSpace ℝ (Fin 2) × Circle}
-    (hp : ‖p.1‖ < 1) : sphereSecond (orbitMap p) = modelPlaneComplex p.1 := by
+    (hp : ‖p.1‖ < 1) : sphereSecond (orbitMap p) = SolidTorus.modelPlaneComplex p.1 := by
   simp only [orbitMap, hp, ↓reduceDIte, sphereSecond_sphereOfPair]
 
 def orbitInverse (p : SphereCarrier.{0}) : EuclideanSpace ℝ (Fin 2) × Circle :=
-  (modelPlaneComplex.symm (sphereSecond p), unitOf (sphereFirst p))
+  (SolidTorus.modelPlaneComplex.symm (sphereSecond p), unitOf (sphereFirst p))
 
 private theorem orbitInverse_source {p : SphereCarrier.{0}} (hp : sphereFirst p ≠ 0) :
     ‖(orbitInverse p).1‖ < 1 := by
-  rw [orbitInverse, modelPlaneComplex.symm.norm_map]
+  rw [orbitInverse, SolidTorus.modelPlaneComplex.symm.norm_map]
   have h := norm_sphereFirst_sq_add p
   have hn : 0 < ‖sphereFirst p‖ := norm_pos_iff.mpr hp
   nlinarith [norm_nonneg (sphereSecond p)]
@@ -58,7 +57,7 @@ private theorem orbitInverse_source {p : SphereCarrier.{0}} (hp : sphereFirst p 
 private theorem orbitRadius_inverse (p : SphereCarrier.{0}) :
     orbitRadius (orbitInverse p).1 = ‖sphereFirst p‖ := by
   unfold orbitRadius orbitInverse
-  rw [modelPlaneComplex.symm.norm_map]
+  rw [SolidTorus.modelPlaneComplex.symm.norm_map]
   have h := norm_sphereFirst_sq_add p
   have he : 1 - ‖sphereSecond p‖ ^ 2 = ‖sphereFirst p‖ ^ 2 := by linarith
   rw [he, Real.sqrt_sq (norm_nonneg _)]
@@ -80,7 +79,7 @@ private theorem orbitMap_smooth : ContMDiffOn ((𝓡 2).prod (𝓡 1)) (𝓡 3) 
       (contMDiff_circle_coe.comp contMDiff_snd).contMDiffOn).congr
     intro p hp
     exact orbitMap_first hp
-  · apply (modelPlaneComplex.toContinuousLinearEquiv.contDiff.contMDiff.comp
+  · apply (SolidTorus.modelPlaneComplex.toContinuousLinearEquiv.contDiff.contMDiff.comp
       contMDiff_fst).contMDiffOn.congr
     intro p hp
     exact orbitMap_second hp
@@ -88,7 +87,7 @@ private theorem orbitMap_smooth : ContMDiffOn ((𝓡 2).prod (𝓡 1)) (𝓡 3) 
 private theorem orbitInverse_smooth : ContMDiffOn (𝓡 3) ((𝓡 2).prod (𝓡 1)) ∞ orbitInverse
     {p : SphereCarrier.{0} | sphereFirst p ≠ 0} := by
   refine ContMDiffOn.prodMk ?_ ?_
-  · exact (modelPlaneComplex.symm.toContinuousLinearEquiv.contDiff.contMDiff.comp
+  · exact (SolidTorus.modelPlaneComplex.symm.toContinuousLinearEquiv.contDiff.contMDiff.comp
       contMDiff_sphereSecond).contMDiffOn
   · exact contMDiffOn_unitOf.comp contMDiff_sphereFirst.contMDiffOn (fun p hp => hp)
 
@@ -107,7 +106,7 @@ def loopCircleCoordinates : PartialDiffeomorph ((𝓡 2).prod (𝓡 1)) (𝓡 3)
   left_inv' := by
     intro p hp
     refine Prod.ext ?_ ?_
-    · change modelPlaneComplex.symm (sphereSecond (orbitMap p)) = p.1
+    · change SolidTorus.modelPlaneComplex.symm (sphereSecond (orbitMap p)) = p.1
       rw [orbitMap_second hp, LinearIsometryEquiv.symm_apply_apply]
     · change unitOf (sphereFirst (orbitMap p)) = p.2
       rw [orbitMap_first hp]
@@ -118,18 +117,18 @@ def loopCircleCoordinates : PartialDiffeomorph ((𝓡 2).prod (𝓡 1)) (𝓡 3)
     · rw [orbitMap_first (orbitInverse_source hp), orbitRadius_inverse p]
       exact norm_smul_unitOf (sphereFirst p)
     · rw [orbitMap_second (orbitInverse_source hp)]
-      exact modelPlaneComplex.apply_symm_apply (sphereSecond p)
+      exact SolidTorus.modelPlaneComplex.apply_symm_apply (sphereSecond p)
   open_source := DifferentialGeometry.Topology.isOpen_setOf_norm_lt
   open_target := isOpen_ne.preimage contMDiff_sphereFirst.continuous
   contMDiffOn_toFun := by exact orbitMap_smooth
   contMDiffOn_invFun := by exact orbitInverse_smooth
 
 theorem loopCircleCoordinates_second {p : EuclideanSpace ℝ (Fin 2) × Circle}
-    (hp : ‖p.1‖ < 1) : sphereSecond (loopCircleCoordinates p) = modelPlaneComplex p.1 :=
+    (hp : ‖p.1‖ < 1) : sphereSecond (loopCircleCoordinates p) = SolidTorus.modelPlaneComplex p.1 :=
   orbitMap_second hp
 
 theorem loopCircleCoordinates_inverse (p : SphereCarrier.{0}) :
     loopCircleCoordinates.symm p =
-      (modelPlaneComplex.symm (sphereSecond p), unitOf (sphereFirst p)) := rfl
+      (SolidTorus.modelPlaneComplex.symm (sphereSecond p), unitOf (sphereFirst p)) := rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -24,9 +24,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -34,12 +34,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem ancient_kappa_three_exists_escaping_spatial_neck_centers_of_diffeomorph_euclidean
-    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F)
-    (he : Nonempty (F.M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, 𝓡 3⟯ ThreeSpace)) (p : F.M)
+    (he : Nonempty (F.M ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, 𝓡 3⟯ ThreeSpace)) (p : F.M)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) :
-    ∃ (mark : SpatialNeckSphere) (centers : ℕ → F.M),
-      (∀ i, Nonempty (SpatialNeckWitness (F.S.metric 0) mark (centers i) epsilon)) ∧
+    ∃ (mark : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) (centers : ℕ → F.M),
+      (∀ i, Nonempty (Neck.SpatialNeck.SpatialNeckWitness (F.S.metric 0) mark (centers i) epsilon)) ∧
       Tendsto (fun i => (riemannianEDistOf (F.S.metric 0) p (centers i)).toReal)
         atTop atTop ∧
       Tendsto (fun i => Real.sqrt (F.S.scalar 0 (centers i)) *
@@ -59,10 +59,10 @@ theorem ancient_kappa_three_exists_escaping_spatial_neck_centers_of_diffeomorph_
     (hlocal i z hz).trans
       (mul_le_mul_of_nonneg_right (by linarith [(heps i).2]) (hQ i).le)
   have hcanonical : ∀ t ≤ (0 : ℝ),
-      ∃ C : MetricConvergenceData
+      ∃ C : Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData
           (Phi.atTime (X := terminalCurvatureNormalizedFlowSeq F hK x hQ)
             (L := L) (phi := phi) t),
-        ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+        ∀ k, C.domain k = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
           (Phi.atTime (X := terminalCurvatureNormalizedFlowSeq F hK x hQ)
             (L := L) (phi := phi) t) k := by
     intro t ht
@@ -91,15 +91,15 @@ attribute [local instance] PointedFlowData.t2TangentBundle
 
 open scoped _root_.Bundle
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem ancient_kappa_three_exists_escaping_spatial_neck_centers_of_positive_sectional
-    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    (F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (F.S.metric 0))
     (p : F.M) {epsilon : ℝ} (hepsilon : 0 < epsilon) :
-    ∃ (mark : SpatialNeckSphere) (centers : ℕ → F.M),
-      (∀ i, Nonempty (SpatialNeckWitness (F.S.metric 0) mark (centers i) epsilon)) ∧
+    ∃ (mark : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) (centers : ℕ → F.M),
+      (∀ i, Nonempty (Neck.SpatialNeck.SpatialNeckWitness (F.S.metric 0) mark (centers i) epsilon)) ∧
       Tendsto (fun i => (riemannianEDistOf (F.S.metric 0) p (centers i)).toReal)
         atTop atTop ∧
       Tendsto (fun i => Real.sqrt (F.S.scalar 0 (centers i)) *
@@ -108,28 +108,28 @@ theorem ancient_kappa_three_exists_escaping_spatial_neck_centers_of_positive_sec
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NoncompactSpace F.M := hnoncompact
   let g := F.S.metric 0
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
-  let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel F.M
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
+  let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F.M
   let _ : T3Space F.M := inferInstance
-  let _ : Bundle.RiemannianBundle (fun z : F.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) :=
+  let _ : Bundle.RiemannianBundle (fun z : F.M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z) :=
     ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : F.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) :=
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : F.M => TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro z v w; rfl⟩⟩
-  let _ : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric Topology.Manifold.ThreeSpaceModel F.M
+  let _ : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F.M
   let _ : CompleteSpace F.M := hcomplete.complete
-  have hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) g :=
-    fun z v => DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
-      (I := Topology.Manifold.ThreeSpaceModel) g z v
-  let _ : MetricSpace F.M := DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetricSpace
-    (I := Topology.Manifold.ThreeSpaceModel) (M := F.M)
-  let _ : IsRiemannianManifold Topology.Manifold.ThreeSpaceModel F.M := ⟨fun z w => by
-    rw [edist_dist, DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
-      (I := Topology.Manifold.ThreeSpaceModel)]
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g :=
+    fun z v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g z v
+  let _ : MetricSpace F.M := DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace
+    (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := F.M)
+  let _ : IsRiemannianManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F.M := ⟨fun z w => by
+    rw [edist_dist, DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)]
     exact ENNReal.ofReal_toReal
-      (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
-        (I := Topology.Manifold.ThreeSpaceModel) z w)⟩
+      (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
+        (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) z w)⟩
   obtain ⟨soul, e, hsoul⟩ :=
-    DifferentialGeometry.Geometry.Topology.exists_diffeomorph_euclidean_three_of_positiveSectionalCurvature
+    DifferentialGeometry.Geometry.Comparison.Soul.exists_diffeomorph_euclidean_three_of_positiveSectionalCurvature
       g hEnorm hsec (by simp [ThreeSpace])
   exact ancient_kappa_three_exists_escaping_spatial_neck_centers_of_diffeomorph_euclidean
     F hF ⟨e⟩ p hepsilon
@@ -145,25 +145,25 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem exists_spatial_neck_of_noncompact_ancient_oriented_pointed_limit
-    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+    (F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hbase : PointedFlowScalarAtBase F 1)
     (hnoncompact : NoncompactSpace F.M) {subseq : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps X (F.atTime 0) subseq)
-    (orient : ∀ i, TangentOrientationSection (X.obj i).M)
+    (Phi : Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps X (F.atTime 0) subseq)
+    (orient : ∀ i, DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection (X.obj i).M)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) (hsmall : epsilon < 1 / 11) :
     ∃ p : F.M, Nonempty (Neck.SpatialNeck (F.S.metric 0) epsilon p) := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -171,7 +171,7 @@ theorem exists_spatial_neck_of_noncompact_ancient_oriented_pointed_limit
       (ancientKappa_three_dimensional_split_branch F hF hdim) with ⟨hbranch, _⟩
   rcases hbranch with hpositive | ⟨C, hmodel⟩
   · have hsec : HasPositiveSectionalCurvature (F.S.metric 0) :=
-      (hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
+      (Compactness.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
         (F.S.metric 0) hdim).mpr (hpositive 0 le_rfl)
     obtain ⟨mark, centers, necks, _, _⟩ :=
       ancient_kappa_three_exists_escaping_spatial_neck_centers_of_positive_sectional
@@ -185,7 +185,7 @@ theorem exists_spatial_neck_of_noncompact_ancient_oriented_pointed_limit
       obtain ⟨nk, _, _⟩ := hnecks epsilon hepsilon hsmall
       exact ⟨F.basepoint, ⟨nk.toSpatialNeck⟩⟩
     · obtain ⟨d, hd⟩ := hantipodal.1
-      exact (pointedLimit_not_antipodalProduct_diffeomorph Phi orient ⟨d⟩).elim
+      exact (Compactness.CheegerGromov.Pointed.pointedLimit_not_antipodalProduct_diffeomorph Phi orient ⟨d⟩).elim
     · exact exists_spatialNeck_of_shrinkingCylinderCover_diagonalModel
         F C hdiagonal hbase hepsilon hsmall
 
@@ -199,28 +199,28 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem exists_comparable_spatial_neck_centers_of_noncompact_ancient_oriented_pointed_limit
-    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-    (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+    (F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hbase : PointedFlowScalarAtBase F 1)
     (hnoncompact : NoncompactSpace F.M)
     {subseq : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps X (F.atTime 0) subseq)
-    (C : MetricConvergenceData Phi)
-    (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
-    (orient : ∀ i, TangentOrientationSection (X.obj i).M)
+    (Phi : Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps X (F.atTime 0) subseq)
+    (C : Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData Phi)
+    (hcanonical : ∀ i, C.domain i = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi i)
+    (orient : ∀ i, DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection (X.obj i).M)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ (p : F.M) (r c B : ℝ), 0 < r ∧ 0 < c ∧ 0 < B ∧
       ∀ᶠ i in atTop,
@@ -234,16 +234,16 @@ theorem exists_comparable_spatial_neck_centers_of_noncompact_ancient_oriented_po
   obtain ⟨p, ⟨nk⟩⟩ := exists_spatial_neck_of_noncompact_ancient_oriented_pointed_limit
     F hF hbase hnoncompact Phi orient (Neck.neckModelTolerance_pos ha) htol
   let _ : PreconnectedSpace (F.atTime 0).M := hF.connected.toPreconnectedSpace
-  have hcomplete : MetricComplete (F.atTime 0) := hF.complete 0 (by simp)
+  have hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (F.atTime 0) := hF.complete 0 (by simp)
   have href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric := by
     intro i
     rw [hcanonical i]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric Phi i
+    exact Compactness.CheegerGromov.Pointed.canonicalSourceData_referenceMetric_eq_limitMetric Phi i
   obtain ⟨r, hr, hcapture⟩ := Phi.exists_eventually_image_compact_subset_ball
     C href hcomplete (K := {p}) isCompact_singleton
   let q := metricScalarAt (F.S.metric 0) p
   have hq : 0 < q := nk.Q_pos
-  have hscalar := pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical p
+  have hscalar := Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical p
   have hlow : ∀ᶠ i in atTop, q / 2 < metricScalarAt (X.obj (subseq i)).metric (Phi.map i p) :=
     hscalar.eventually (Ioi_mem_nhds (by change q / 2 < q; linarith))
   have hhigh : ∀ᶠ i in atTop, metricScalarAt (X.obj (subseq i)).metric (Phi.map i p) < 2 * q :=
@@ -264,24 +264,24 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa
     (kappa : ℝ) {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ r C : ℝ, 0 < r ∧ 0 < C ∧
-      ∀ F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
+      ∀ F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval,
         IsAncientKappaSolution kappa F → PointedFlowScalarAtBase F 1 →
-        TangentOrientationSection F.M →
+        DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection F.M →
         (CompactSpace F.M ∧ ∀ p : F.M,
           p ∈ riemannianClosedBallOf (F.S.metric 0) F.basepoint r ∧
           C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C) ∨
@@ -289,7 +289,7 @@ theorem exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa
           p ∈ riemannianClosedBallOf (F.S.metric 0) F.basepoint r ∧
           C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C ∧
           Nonempty (Neck.SpatialNeck (F.S.metric 0) (2 * alpha) p) := by
-  let Good (r C : ℝ) (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) : Prop :=
+  let Good (r C : ℝ) (F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval) : Prop :=
     (CompactSpace F.M ∧ ∀ p : F.M,
       p ∈ riemannianClosedBallOf (F.S.metric 0) F.basepoint r ∧
       C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C) ∨
@@ -298,13 +298,13 @@ theorem exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa
       C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C ∧
       Nonempty (Neck.SpatialNeck (F.S.metric 0) (2 * alpha) p)
   change ∃ r C : ℝ, 0 < r ∧ 0 < C ∧
-    ∀ F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
+    ∀ F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval,
       IsAncientKappaSolution kappa F → PointedFlowScalarAtBase F 1 →
-      TangentOrientationSection F.M → Good r C F
+      DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection F.M → Good r C F
   classical
   by_contra hnone
-  have hbad (n : ℕ) : ∃ F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
-      ∃ o : TangentOrientationSection F.M,
+  have hbad (n : ℕ) : ∃ F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.ancientTimeInterval,
+      ∃ o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection F.M,
       IsAncientKappaSolution kappa F ∧ PointedFlowScalarAtBase F 1 ∧
       ¬ Good ((n : ℝ) + 1) ((n : ℝ) + 1) F := by
     by_contra hno
@@ -321,12 +321,12 @@ theorem exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa
   have hthreshold : Tendsto (fun i => (phi i : ℝ) + 1) atTop atTop :=
     (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).comp hphi.tendsto_atTop
   by_cases hcompact : CompactSpace L.M
-  · let _ : PreconnectedSpace (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0).M := hL.connected.toPreconnectedSpace
-    have hcompact0 : CompactSpace (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0).M := hcompact
-    let _ : CompactSpace (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0).M := hcompact0
+  · let _ : PreconnectedSpace (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0).M := hL.connected.toPreconnectedSpace
+    have hcompact0 : CompactSpace (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0).M := hcompact
+    let _ : CompactSpace (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0).M := hcompact0
     obtain ⟨r, c, B, hr, hc, hB, hmodels⟩ :=
-      exists_eventually_scalar_bounds_and_bounded_radius_of_compact_positive_limit
-        (L := L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) F C0 hC0
+      Compactness.CheegerGromov.Pointed.Convergence.exists_eventually_scalar_bounds_and_bounded_radius_of_compact_positive_limit
+        (L := L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) F C0 hC0
         (fun i => (hX (phi i)).connected.toPreconnectedSpace)
         (fun p => ancientKappa_scalar_pos L hL le_rfl p)
     have hlarge : ∀ᶠ i in atTop, max r (max B c⁻¹) ≤ (phi i : ℝ) + 1 :=

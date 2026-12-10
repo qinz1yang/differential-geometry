@@ -9,12 +9,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.RicciIdentity
+namespace DifferentialGeometry.Geometry.Connection.RicciIdentity
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Contraction (contractUpper
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (contractUpper
   contractUpper_commutator_of_second_product_rules contractUpper_second_product_of_first_product_rules)
 open scoped Manifold ContDiff BigOperators
 
@@ -41,7 +41,7 @@ private theorem covariantCurvAction_eq_general
     (R : Idx -> Idx -> Idx -> Idx -> Real) (i j : Idx)
     (A : (Fin n -> Idx) -> Real) (K : Fin n -> Idx) :
     covariantCurvAction R i j A K =
-      DifferentialGeometry.Tensor.Coordinates.covariantCurvAction R i j A K := rfl
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.covariantCurvAction R i j A K := rfl
 
 theorem contractUpper_components_eq_component_applyInput
     {Idx : Type*} [Fintype Idx] {r s : ℕ} {x : M}
@@ -51,12 +51,12 @@ theorem contractUpper_components_eq_component_applyInput
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) r x)
     (K : Fin s -> Idx) :
     contractUpper
-        (fun L : Fin r -> Idx => component0S (I := I) basis theta L)
+        (fun L : Fin r -> Idx => Coordinates.component0S (I := I) basis theta L)
         (fun L : Fin r -> Idx => fun K : Fin s -> Idx =>
-          componentRSField (I := I) basis T L K) K =
-      component0S (I := I) basis (T theta) K := by
+          Coordinates.componentRSField (I := I) basis T L K) K =
+      Coordinates.component0S (I := I) basis (T theta) K := by
   classical
-  rw [Tensor0SBundle.componentRSField_apply_input_eq_sum (I := I) basis T theta K]
+  rw [Coordinates.componentRSField_apply_input_eq_sum (I := I) basis T theta K]
   rfl
 
 @[simp] theorem deltaMulti_self {Idx : Type*} {r : ℕ} [DecidableEq Idx]
@@ -98,7 +98,7 @@ theorem contract_covariantCurvAction_deltaMulti_eq_mixedCurvAction
           R i j (L p) m * beta (Function.update L p m) K) -
         (∑ q : Fin s, ∑ m : Idx,
           R i j m (K q) * beta L (Function.update K q m)) := by
-  exact DifferentialGeometry.Tensor.Coordinates.contract_covariantCurvAction_eq_mixed
+  exact DifferentialGeometry.Analysis.Multilinear.Coordinates.contract_covariantCurvAction_eq_mixed
     (Rm := R) (i := i) (j := j) (L := L) (K := K) (beta := beta)
 
 def mixedCurvAction {Idx : Type*} [Fintype Idx] {r s : ℕ}
@@ -226,33 +226,33 @@ theorem coordDeriv_applyInput_eq_contractUpper
     [IsManifold I (∞ : WithTop ℕ∞) M]
     {r s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (T : TensorRSField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.TensorRSField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
-    (theta : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (theta : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r)
-    (x₀ : M) (K : Fin s -> DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
-    DifferentialGeometry.Tensor.Coordinates.coordDeriv0SAt (I := I) (fun x => X x) x₀
+    (x₀ : M) (K : Fin s -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
+    DifferentialGeometry.Geometry.Coordinates.NablaComponents.coordDeriv0SAt (I := I) (fun x => X x) x₀
         (fun y : M =>
           tensorRSFieldApplyInput (𝕜 := Real) (E := E) (H := H) (I := I)
             (M := M) (∞ : WithTop ℕ∞) T theta y)
         K =
       contractUpper
-        (fun L : Fin r -> DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-          DifferentialGeometry.Tensor.Coordinates.coordDeriv0SAt (I := I) (fun x => X x) x₀
+        (fun L : Fin r -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+          DifferentialGeometry.Geometry.Coordinates.NablaComponents.coordDeriv0SAt (I := I) (fun x => X x) x₀
             (fun x => theta x) L)
-        (fun L : Fin r -> DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-          fun K : Fin s -> DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-            DifferentialGeometry.Tensor.Coordinates.coordComponentRSAt (I := I) (T x₀) L K)
+        (fun L : Fin r -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+          fun K : Fin s -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+            DifferentialGeometry.Geometry.Coordinates.coordComponentRSAt (I := I) (T x₀) L K)
         K +
       contractUpper
-        (fun L : Fin r -> DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-          DifferentialGeometry.Tensor.Coordinates.coordComponent0SAt (I := I) (theta x₀) L)
-        (fun L : Fin r -> DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-          fun K : Fin s -> DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-            DifferentialGeometry.Tensor.Coordinates.coordDerivRSAt (I := I) (fun x => X x) x₀
+        (fun L : Fin r -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+          DifferentialGeometry.Geometry.Coordinates.coordComponent0SAt (I := I) (theta x₀) L)
+        (fun L : Fin r -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+          fun K : Fin s -> DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+            DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.coordDerivRSAt (I := I) (fun x => X x) x₀
               (fun x => T x) L K)
         K := by
-  rw [DifferentialGeometry.Tensor.Coordinates.coordDeriv0SAt_applyInput_eq_sum (I := I) X T theta x₀
+  rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.coordDeriv0SAt_applyInput_eq_sum (I := I) X T theta x₀
     K]
   rfl
 
@@ -341,4 +341,4 @@ theorem mixedRicciIdentityCoord_of_coordinate_second_product
 
 end MixedComponentAlgebra
 
-end DifferentialGeometry.Tensor.RicciIdentity
+end DifferentialGeometry.Geometry.Connection.RicciIdentity

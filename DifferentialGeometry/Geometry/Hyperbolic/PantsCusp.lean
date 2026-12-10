@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 noncomputable section
 
 open UpperHalfPlane Matrix
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped MatrixGroups
 
 namespace DifferentialGeometry.Geometry.Hyperbolic

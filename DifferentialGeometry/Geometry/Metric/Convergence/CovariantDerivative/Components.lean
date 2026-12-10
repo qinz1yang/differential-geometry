@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -16,9 +15,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 open scoped Manifold ContDiff BigOperators
 
@@ -54,7 +53,7 @@ theorem iterCov_realizes
     (gRef : SmoothRiemannianMetric I M) {r : ℕ}
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r) (a : ℕ) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (r + a) (leviCivitaConnection (I := I) gRef)
       (iterCov (I := I) gRef r T a)
       (iterCov (I := I) gRef r T (a + 1)) := by
@@ -66,10 +65,10 @@ theorem iterCov_realizes
       (I := I) (M := M) gRef
   intro X x slots
   rw [iterCov_succ, covStep_apply]
-  exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  exact TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (r + a) (leviCivitaConnection (I := I) gRef)
     (iterCov (I := I) gRef r T a)
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) (r + a)
+    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) (r + a)
       (leviCivitaConnection (I := I) gRef) hcov
       (iterCov (I := I) gRef r T a))
     X x slots

@@ -10,24 +10,24 @@ noncomputable section
 open Bundle Filter Set
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison.Convexity
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section Metric
 
 variable {X : Type*} [MetricSpace X]
 
 def rayValues (p x : X) : Set ℝ :=
-  {a | a = 0 ∨ ∃ c : ℝ≥0 → X, Isometry c ∧ c 0 = p ∧ busemann c x = a}
+  {a | a = 0 ∨ ∃ c : ℝ≥0 → X, Isometry c ∧ c 0 = p ∧ Busemann.Ray.busemann c x = a}
 
 private theorem rayValues_nonempty (p x : X) : (rayValues p x).Nonempty := ⟨0, Or.inl rfl⟩
 
 private theorem rayValues_le_dist (p x : X) : ∀ a ∈ rayValues p x, a ≤ dist x p := by
   rintro a (rfl | ⟨c, hc, hc0, rfl⟩)
   · exact dist_nonneg
-  · simpa only [hc0] using (le_abs_self (busemann c x)).trans (abs_busemann_le hc x)
+  · simpa only [hc0] using (le_abs_self (Busemann.Ray.busemann c x)).trans (Busemann.Ray.abs_busemann_le hc x)
 
 private theorem rayValues_bddAbove (p x : X) : BddAbove (rayValues p x) :=
   ⟨dist x p, rayValues_le_dist p x⟩
@@ -41,14 +41,14 @@ theorem rayExhaustion_le_dist (p x : X) : rayExhaustion p x ≤ dist x p :=
   csSup_le (rayValues_nonempty p x) (rayValues_le_dist p x)
 
 theorem busemann_le_rayExhaustion {c : ℝ≥0 → X} (hc : Isometry c) {p : X} (hc0 : c 0 = p)
-    (x : X) : busemann c x ≤ rayExhaustion p x :=
+    (x : X) : Busemann.Ray.busemann c x ≤ rayExhaustion p x :=
   le_csSup (rayValues_bddAbove p x) (Or.inr ⟨c, hc, hc0, rfl⟩)
 
 @[simp] theorem rayExhaustion_self (p : X) : rayExhaustion p p = 0 :=
   le_antisymm (by simpa only [dist_self] using rayExhaustion_le_dist p p) (rayExhaustion_nonneg p p)
 
 theorem rayExhaustion_le_iff {p x : X} {t : ℝ} (ht : 0 ≤ t) :
-    rayExhaustion p x ≤ t ↔ x ∈ rayBusemannSublevel p t := by
+    rayExhaustion p x ≤ t ↔ x ∈ SoulConvexCore.rayBusemannSublevel p t := by
   constructor
   · intro hx c hc hc0
     exact (busemann_le_rayExhaustion hc hc0 x).trans hx
@@ -63,9 +63,9 @@ private theorem rayExhaustion_le_add_dist (p x y : X) :
   apply csSup_le (rayValues_nonempty p x)
   rintro a (rfl | ⟨c, hc, hc0, rfl⟩)
   · exact add_nonneg (rayExhaustion_nonneg p y) dist_nonneg
-  · have hdist := (lipschitzWith_busemann hc).dist_le_mul x y
+  · have hdist := (Busemann.Ray.lipschitzWith_busemann hc).dist_le_mul x y
     rw [Real.dist_eq, NNReal.coe_one, one_mul] at hdist
-    have hsub := (le_abs_self (busemann c x - busemann c y)).trans hdist
+    have hsub := (le_abs_self (Busemann.Ray.busemann c x - Busemann.Ray.busemann c y)).trans hdist
     have hbound := busemann_le_rayExhaustion hc hc0 y
     linarith only [hsub, hbound]
 
@@ -99,15 +99,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 theorem convexOn_rayExhaustion_intrinsicGeodesic
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     (p q : M) (v : TangentSpace I q) {D : Set ℝ} (hD : Convex ℝ D) :
@@ -125,13 +125,13 @@ theorem convexOn_rayExhaustion_intrinsicGeodesic
 variable [T2Space (TangentBundle I M)]
 
 theorem mem_relBoundary_rayExhaustion_level
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     (p r : M) (hr : 0 < rayExhaustion p r) :
-    r ∈ relBoundary I (rayBusemannSublevel p (rayExhaustion p r)) := by
-  let C := rayBusemannSublevel p (rayExhaustion p r)
-  have hconv : IsTotallyConvex (I := I) g C := isTotallyConvex_rayBusemannSublevel g hEnorm hsec p _
+    r ∈ relBoundary I (SoulConvexCore.rayBusemannSublevel p (rayExhaustion p r)) := by
+  let C := SoulConvexCore.rayBusemannSublevel p (rayExhaustion p r)
+  have hconv : SoulConvexCore.IsTotallyConvex (I := I) g C := isTotallyConvex_rayBusemannSublevel g hEnorm hsec p _
   refine ⟨(rayExhaustion_le_iff hr.le).1 le_rfl, ?_⟩
   intro hrN
   have hslice : IsEmbeddedSlice I (Module.finrank ℝ E) (maxSliceLocus I C) := by
@@ -157,24 +157,24 @@ theorem mem_relBoundary_rayExhaustion_level
   exact (not_le_of_gt hgrowth) ((rayExhaustion_le_iff hr.le).2 (maxSliceLocus_subset htN))
 
 theorem rayExhaustion_separator
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    (p r : M) (hr : r ∉ rayBusemannSublevel p 1) :
-    let C := rayBusemannSublevel p (rayExhaustion p r)
-    IsCompact C ∧ IsTotallyConvex (I := I) g C ∧ r ∈ relBoundary I C ∧
-      rayBusemannSublevel p 1 ⊆ maxSliceLocus I C := by
+    (p r : M) (hr : r ∉ SoulConvexCore.rayBusemannSublevel p 1) :
+    let C := SoulConvexCore.rayBusemannSublevel p (rayExhaustion p r)
+    IsCompact C ∧ SoulConvexCore.IsTotallyConvex (I := I) g C ∧ r ∈ relBoundary I C ∧
+      SoulConvexCore.rayBusemannSublevel p 1 ⊆ maxSliceLocus I C := by
   have hlevel : 1 < rayExhaustion p r := lt_of_not_ge fun h => hr ((rayExhaustion_le_iff zero_le_one).1 h)
   have hpos := zero_lt_one.trans hlevel
   refine ⟨isCompact_rayBusemannSublevel g hEnorm hsec p _,
     isTotallyConvex_rayBusemannSublevel g hEnorm hsec p _,
     mem_relBoundary_rayExhaustion_level g hEnorm hsec p r hpos, ?_⟩
   intro x hx
-  refine ⟨interior (rayBusemannSublevel p (rayExhaustion p r)),
+  refine ⟨interior (SoulConvexCore.rayBusemannSublevel p (rayExhaustion p r)),
     rayBusemannSublevel_subset_interior p hlevel hx, interior_subset, ?_⟩
   rw [maxSliceDim_rayBusemannSublevel (I := I) p hpos]
   exact IsEmbeddedSlice.of_isOpen isOpen_interior
 
 end Geometry
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

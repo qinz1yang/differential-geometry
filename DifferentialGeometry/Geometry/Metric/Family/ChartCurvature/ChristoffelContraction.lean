@@ -11,11 +11,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 theorem chartChristoffelContraction_contDiffOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g)
     (α : M) {s : Set X} {t : X → ℝ} {x v w : X → E}
     (ht : ContDiffOn ℝ ∞ t s) (hx : ContDiffOn ℝ ∞ x s)
@@ -36,10 +34,10 @@ theorem chartChristoffelContraction_contDiffOn
   classical
   have hvi (i : Fin (Module.finrank ℝ E)) :
       ContDiffOn ℝ ∞ (fun p => chartCoord (E := E) i (v p)) s :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.comp_contDiffOn hv
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.comp_contDiffOn hv
   have hwj (j : Fin (Module.finrank ℝ E)) :
       ContDiffOn ℝ ∞ (fun p => chartCoord (E := E) j (w p)) s :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.comp_contDiffOn hw
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.comp_contDiffOn hw
   unfold chartChristoffelContraction
   refine ContDiffOn.sum fun k _ => ContDiffOn.smul ?_ contDiffOn_const
   refine ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => ?_
@@ -48,7 +46,7 @@ theorem chartChristoffelContraction_contDiffOn
   exact (hΓ.mul (hvi i)).mul (hwj j)
 
 theorem chartChristoffelContraction_euclidean_contDiffOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E}
     (hg : MetricFamilySmoothOn D g)
     {s : Set X} {t : X → ℝ} {x v w : X → E}
     (ht : ContDiffOn ℝ ∞ t s) (hx : ContDiffOn ℝ ∞ x s)
@@ -60,7 +58,7 @@ theorem chartChristoffelContraction_euclidean_contDiffOn
     (by intro p hp; simp [chartAt_self_eq])
 
 theorem chartChristoffelContraction_euclidean_joint_contDiffOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E}
     (hg : MetricFamilySmoothOn D g)
     {J : Set ℝ} (hJ : J ⊆ D.regular) (V : Set E) :
     ContDiffOn ℝ ∞
@@ -75,7 +73,7 @@ theorem chartChristoffelContraction_euclidean_joint_contDiffOn
     exact hJ hp.1
 
 theorem chartChristoffelContraction_opens_contDiffOn
-    {U : TopologicalSpace.Opens E} {D : RealTimeInterval}
+    {U : TopologicalSpace.Opens E} {D : Analysis.TimeInterval.RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) U}
     (hg : MetricFamilySmoothOn D g) (α : U)
     {s : Set X} {t : X → ℝ} {x v w : X → E}
@@ -88,7 +86,7 @@ theorem chartChristoffelContraction_opens_contDiffOn
   rwa [extChartAt_opens_target, U.isOpen.interior_eq]
 
 theorem chartChristoffelContraction_opens_joint_contDiffOn
-    {U : TopologicalSpace.Opens E} {D : RealTimeInterval}
+    {U : TopologicalSpace.Opens E} {D : Analysis.TimeInterval.RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) U}
     (hg : MetricFamilySmoothOn D g) (α : U)
     {J : Set ℝ} (hJ : J ⊆ D.regular) {V : Set E} (hV : V ⊆ U) :
@@ -105,4 +103,4 @@ theorem chartChristoffelContraction_opens_joint_contDiffOn
   · intro p hp
     exact hV hp.2.1
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn

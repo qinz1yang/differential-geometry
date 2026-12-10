@@ -9,10 +9,10 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian
+open Bundle DifferentialGeometry
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -62,7 +62,7 @@ theorem metricScalarAt_pos_of_sectionalCurvature_pos
   have hoff (i j : Fin (Module.finrank ℝ E)) (hij : i ≠ j) :
       0 < metricRm04StandardAt g x (B j) (B i) (B i) (B j) := by
     have hs := hpos (B j) (B i) (by simp [hB, hij.symm])
-    rw [sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal g x (B j) (B i)
+    rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal g x (B j) (B i)
       (by simpa using hB j j) (by simpa using hB i i)
       (by simpa only [ite_eq_right hij.symm] using hB j i)] at hs
     exact hs
@@ -89,9 +89,9 @@ theorem metricScalarAt_pos_of_sectionalCurvature_pos
     · exact fun k _ => hnonneg i k
     · exact ⟨j, Finset.mem_univ _, hoff i j (by simp [i, j])⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
@@ -114,4 +114,4 @@ theorem metricScalarAt_eq_two_mul_sum_orderedSectional
     ← curvatureOperatorMatrixAt_trace_eq_sectionalSum,
     curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature

@@ -14,15 +14,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Kernel
 
@@ -34,7 +34,7 @@ theorem exists_sign_raw_alignment_real {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ
         (∀ x y, riemannianEDistOf g x y = ENNReal.ofReal (dist x y)) →
         ∀ (ρ : M → ℝ) (hρ : ∀ p, 0 < ρ p) (i j : M),
         (∀ y ∈ ball i (σ⁻¹ * ρ i), SectionalBoundedBelowAt g y (-((σ⁻¹ * ρ i) ^ 2)⁻¹)) →
-        ¬ @HasEuclideanSplitting.{0, 0} M (m.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) i 2 ν →
+        ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} M (m.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) i 2 ν →
         1 / 2 ≤ ρ j / ρ i → ρ j / ρ i ≤ 2 → dist i j ≤ C * ρ i →
         ∀ (A B : Type) [MetricSpace A] [MetricSpace B] (a : A) (b : B) {ε₁ ε₂ : ℝ},
         ε₁ ≤ η → 3 * ε₂ ≤ σ → ε₂ * (2 * (H + 1)) ≤ 1 →
@@ -50,7 +50,7 @@ theorem exists_sign_raw_alignment_real {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ
             ρ j / ρ i * (@KleinerLottApprox.toFun M _ (m.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j _
               ε₁ φ i).fst| ≤ 50 * τ := by
   have hkn : (1 : ℕ) ≤ Module.finrank ℝ E3 := by rw [finrank_euclideanSpace_fin]; norm_num
-  obtain ⟨σ, hσ, hσ1, hprop⟩ := exists_scaled_raw_coisometry_parameter_riemannian.{0}
+  obtain ⟨σ, hσ, hσ1, hprop⟩ := DifferentialGeometry.Geometry.Metric.Approximation.exists_scaled_raw_coisometry_parameter_riemannian.{0}
     (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) (j := 1) (k := 1) le_rfl le_rfl hkn hτ hτ1 hν hν1
     (by linarith : (0 : ℝ) < H + 1) (by push_cast; linarith) ha2
   refine ⟨σ, hσ, hσ1, fun C hC => ?_⟩
@@ -64,7 +64,7 @@ theorem exists_sign_raw_alignment_real {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ
   have hdR : (ρ i)⁻¹ * dist i j ≤ C := by
     rw [inv_mul_le_iff₀ hri]
     linarith
-  have hmR := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
+  have hmR := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
   set gR : SmoothRiemannianMetric 𝓘(ℝ, E3) M :=
     scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g with hgR
   have hsecR : ∀ y, (ρ i)⁻¹ * dist y i < σ⁻¹ → SectionalBoundedBelowAt gR y (-σ) := by
@@ -257,7 +257,7 @@ theorem reference_tests (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s
             ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (u x) < δ := by
   obtain ⟨Y, mY, q, f, hf⟩ := exists_kleinerLottApprox_fst_eq_egpRaw F hi
   have hri := hρ i
-  obtain ⟨h1, h2, h3⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.distortion_and_coverage_on_ball X Y
+  obtain ⟨h1, h2, h3⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.distortion_and_coverage_on_ball X Y
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i q b δ (1000000 * Δ) (by linarith) f hb
   have hball : ∀ r : ℝ, ∀ x, x ∈ ball i (r * ρ i) ↔
       x ∈ @ball X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace i r := by
@@ -319,8 +319,8 @@ theorem exists_sign_raw_alignment_of_edge_chart {Δ β₂ E : ℝ} (hΔ : 1 ≤ 
     linarith only [this]
   have hβη : β 1 ≤ η := hβ1.trans (min_le_left _ _)
   have hsec := L.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hLc i
-  have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 β₂ :=
-    @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
+  have hno : ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 β₂ :=
+    @DifferentialGeometry.Geometry.Metric.Approximation.not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i Δ b s β₂ (L.edge.strong i hi) hb6 hs hβ₂1
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
@@ -334,7 +334,7 @@ theorem exists_sign_raw_alignment_of_edge_chart {Δ β₂ E : ℝ} (hΔ : 1 ≤ 
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
       refine ⟨y, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith only [mul_pos hΔ0 (hρ j)]
-    obtain ⟨h1, h2, h3, -⟩ := edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm
+    obtain ⟨h1, h2, h3, -⟩ := DifferentialGeometry.Geometry.Metric.edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm
     have hd : dist i j ≤ 1000000 * Δ * ρ i := by nlinarith only [h3, mul_pos hΔ0 hri]
     obtain ⟨Aj, mAj, qj, φ, hφx⟩ := exists_kleinerLottApprox_fst_eq_egpRaw L.edge hjc
     obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno (by linarith only [h1]) (by linarith only [h2]) hd
@@ -347,7 +347,7 @@ theorem exists_sign_raw_alignment_of_edge_chart {Δ β₂ E : ℝ} (hΔ : 1 ≤ 
     have hsl := slim_row L.toLocalChartFamily hΔ0 hjc
     have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
       ⟨y, hsl.1 hy1, hy2⟩
-    obtain ⟨h1, h2, h3, -⟩ := support_meeting_sharp_bounds hρL hri (hρ j) (a := 20 * Δ)
+    obtain ⟨h1, h2, h3, -⟩ := DifferentialGeometry.Geometry.Metric.support_meeting_sharp_bounds hρL hri (hρ j) (a := 20 * Δ)
       (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; nlinarith only [hLΛ, hΔΛ0])
       (by rw [hc]; nlinarith only [hLΛ, hΔΛ0]) hm
     have hd : dist i j ≤ 1000000 * Δ * ρ i := by nlinarith only [h3, mul_pos hΔ0 hri]

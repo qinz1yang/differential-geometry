@@ -71,11 +71,11 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
@@ -86,7 +86,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 theorem exists_local_flow_at_cone_points
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps X L f) (conv : MetricConvergenceData maps)
+    (maps : Convergence.PointedRiemannianConvergenceMaps X L f) (conv : Convergence.MetricConvergenceData maps)
     (hcanonical : ∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i)
     (W : TopologicalSpace.Opens L.M) (x : ℕ → W) {R : ℝ} (hR : 0 < R)
     (hQ : ∀ n, 2 ≤ metricScalarAt L.metric (x n : L.M))
@@ -102,11 +102,11 @@ theorem exists_local_flow_at_cone_points
               metric := scaleMetric (q n) (hq n) (X.obj (f (k n))).metric } }
       ∀ (f₂ : ℕ → ℕ), StrictMono f₂ →
       ∀ (P₂ : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-        (F₂ : PointedRiemannianConvergenceMaps X₂ P₂ f₂) (C₂ : MetricConvergenceData F₂),
+        (F₂ : Convergence.PointedRiemannianConvergenceMaps X₂ P₂ f₂) (C₂ : Convergence.MetricConvergenceData F₂),
         (∀ n, C₂.domain n = CanonicalMetricCompactness.canonicalSourceData F₂ n) →
       ∀ (V : TopologicalSpace.Opens P₂.M) (hp : P₂.basepoint ∈ V) [PathConnectedSpace V],
         (∀ n, (V : Set P₂.M) ⊆ (F₂.partialDiffeomorph n).source) →
-      ∀ {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := ThreeModel) (M := V)),
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := V)),
         (∀ n, IsSolutionOn (S n) D) →
       ∀ {a b : ℝ} (hab : a < b), Icc a b ⊆ D.carrier → Ico a b ⊆ D.regular →
         (∀ n (z : V) (v w : TangentSpace ThreeModel z),
@@ -116,7 +116,7 @@ theorem exists_local_flow_at_cone_points
               (mfderiv ThreeModel ThreeModel (F₂.partialDiffeomorph n) z w)) →
         (∀ K : Set V, IsCompact K → ∀ m : ℕ,
           ∃ Bd : ℝ, 0 ≤ Bd ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ z ∈ K,
-            curvDerivNorm m ((S n).metric t) z ≤ Bd) →
+            CurvatureOperator.Derivatives.curvDerivNorm m ((S n).metric t) z ≤ Bd) →
       ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ Qs : ℕ → ℝ, (∀ n, 0 < Qs n) → Tendsto Qs atTop atTop →
         (∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ z : V,
@@ -129,12 +129,12 @@ theorem exists_local_flow_at_cone_points
       let comparison := fun n => (A n).trans (B (f₂ n)).symm
       ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric ThreeModel V,
         g b = P₂.metric.restrictOpen V ∧
-        IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed a b hab.le) ∧
+        IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) ∧
         (∀ t ∈ Icc a b, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
           algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
         (∀ K : Set V, IsCompact K → ∀ m : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
           ∃ n0 : ℕ, ∀ n ≥ n0, ∀ t ∈ Icc a b,
-            metricDerivNormSupOn K m ((S (rho n)).metric t) (g t)
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K m ((S (rho n)).metric t) (g t)
               (P₂.metric.restrictOpen V) < epsilon) ∧
         ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf (g b) ⟨P₂.basepoint, hp⟩ r) ∧
           (∀ n, comparison n ⟨P₂.basepoint, hp⟩ = x (f₂ n)) ∧
@@ -150,7 +150,7 @@ theorem exists_local_flow_at_cone_points
                     (L.metric.restrictOpen W)) (comparison n y) (comparison n z)).toReal -
                   (riemannianEDistOf (g b) y z).toReal| < eta := by
   obtain ⟨k, hk, q, hq, hq1, hratio, B, hsrc, hcap, hconv⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_secondBlowup_comparison X f L maps conv hcanonical W x hR hQ hcompact
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.exists_secondBlowup_comparison X f L maps conv hcanonical W x hR hQ hcompact
   refine ⟨k, hk, q, hq, hq1, hratio, B, ?_⟩
   intro X₂ f₂ hf₂ P₂ F₂ C₂ hcan₂ V hp _ hsource D S hS a b hab hslab hreg hterminal hcurv
     Phi hPhi Qs hQpos hQs hpinching

@@ -16,26 +16,18 @@ public section
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory intervalIntegral
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory intervalIntegral
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -53,19 +45,19 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
       ccTensorBilin (I := I) g T x v w =
         ccTensorBilin (I := I) g T x w v)
     {delta : Real} (hdelta_lt : delta < 1)
-    (hdelta : gFibreOpBound (I := I) (M := M) g
+    (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) delta)
-    (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+    (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g
         (0 : SmoothCcTensor g 0 2)) delta) :
-    operatorFieldApply (I := I) (M := M) g 2 2
-        (ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g g_bg T 0
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
+        (DeTurckCoefficients.RHS.ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g g_bg T 0
           hdelta_lt hdelta hdelta_lt hdeltaZ) T =
-      operatorFieldApply (I := I) (M := M) g 2 2
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (rhsDecomposition0Int (I := I) (M := M) g g_bg T
             hdelta_lt hdelta hdeltaZ) T +
-        operatorFieldApply (I := I) (M := M) g 2 2
-          (ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T T hdelta_lt
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
+          (Pairing.TopOrder.ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T T hdelta_lt
             hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations
               lieDecompositionQ lieDecompositionEps) T := by
   classical
@@ -79,20 +71,20 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
   let R : Real → SmoothCcTensor g 2 2 :=
     rhsDecomposition0 (I := I) (M := M) g g_bg T hdelta hdeltaZ
   let Q : Real → SmoothCcTensor g 2 2 :=
-    ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T T hdelta hdeltaZ
+    Pairing.TopOrder.ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T T hdelta hdeltaZ
       ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps
-  have hA : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2 A
+  have hA : RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2 A
       (δ := delta) (δ' := delta) := by
     simpa only [A] using ricciDeTurckRemainderZeroOrderCoefficient_path_joint (I := I) (M := M)
       g g_bg T 0 hdelta hdeltaZ
-  have hR : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2 R
+  have hR : RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2 R
       (δ := delta) (δ' := delta) := by
     simpa only [R] using rhsDecomposition0_joint (I := I) (M := M)
       g g_bg T hdelta hdeltaZ
-  have hQ : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2 Q
+  have hQ : RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2 Q
       (δ := delta) (δ' := delta) := by
-    rw [linearizedRicciCovariantJetJointSmoothness]
-    exact ricciDeTurckTopOrderPairingCoefficient_joint_contDiff (I := I) (M := M)
+    rw [RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness]
+    exact Pairing.TopOrder.ricciDeTurckTopOrderPairingCoefficient_joint_contDiff (I := I) (M := M)
       g T T hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations
         lieDecompositionQ lieDecompositionEps
   have hcA : ∀ x : M, ContinuousOn (fun t : Real =>
@@ -105,7 +97,7 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
       TensorRSSpace.toModel ((Q t).toSection x)) S := fun x =>
     jointContMDiff_toModel_continuous_slice (I := I) g 2 2 Q S hQ x
   have hPiA :
-      ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g g_bg T 0
+      DeTurckCoefficients.RHS.ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g g_bg T 0
           hdelta_lt hdelta hdelta_lt hdeltaZ =
         pathIntegralCoeffField (I := I) (M := M) g 2 2
           A S hS hSI hA := rfl
@@ -115,12 +107,12 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
         pathIntegralCoeffField (I := I) (M := M) g 2 2
           R S hS hSI hR := rfl
   have hPiQ :
-      ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T T hdelta_lt
+      Pairing.TopOrder.ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T T hdelta_lt
           hdelta hdeltaZ ricciDecompositionPermutations ricciDecompositionPairedPermutations
             lieDecompositionQ lieDecompositionEps =
         pathIntegralCoeffField (I := I) (M := M) g 2 2
           Q S hS hSI hQ := rfl
-  apply smoothCcTensor_ext_of_unitModel
+  apply Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel
   intro x
   apply ContinuousMultilinearMap.ext
   intro v
@@ -132,13 +124,13 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
     pathIntegralCoeffField_operatorFieldApplication_eq
       (I := I) (M := M) g 2 2 Q T S hS hSI hQ hcQ x v]
   have hIR : IntervalIntegrable (fun s : Real =>
-      unitModel (I := I) (M := M) g 2
-        (operatorFieldApply (I := I) (M := M) g 2 2 (R s) T) x v)
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (R s) T) x v)
       volume 0 1 :=
     coeffApp_integrable (I := I) (M := M) g 2 2 R T S hSI hcR x v
   have hIQ : IntervalIntegrable (fun s : Real =>
-      unitModel (I := I) (M := M) g 2
-        (operatorFieldApply (I := I) (M := M) g 2 2 (Q s) T) x v)
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (Q s) T) x v)
       volume 0 1 :=
     coeffApp_integrable (I := I) (M := M) g 2 2 Q T S hSI hcQ x v
   rw [← intervalIntegral.integral_add hIR hIQ]
@@ -146,25 +138,25 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
   have hsI : s ∈ Set.Icc (0 : Real) 1 := by
     simpa only [Set.uIcc_of_le zero_le_one] using hs
   have hdiag :
-      operatorFieldApply (I := I) (M := M) g 2 2 (Q s) T =
-        operatorFieldApply (I := I) (M := M) g 4 2
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (Q s) T =
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2
           (rhsDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ s)
-          (iteratedCovGrad (I := I) g 0 2 2 T) := by
-    change operatorFieldApply (I := I) (M := M) g 2 2
+          (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 T) := by
+    change OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
         (ricciDeTurckTopOrderPairingCoefficient (I := I) (M := M) g T hdelta hdeltaZ
           ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s) T = _
     simpa only [rhsDecomposition2, ricciDecomposition2, lieDecomposition2] using
       ricciDeTurckTopOrderPairingCoefficient_apply (I := I) (M := M) g T hdelta hdeltaZ
         ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
   have hpoint :
-      operatorFieldApply (I := I) (M := M) g 2 2 (A s) T =
-        operatorFieldApply (I := I) (M := M) g 2 2 (R s) T +
-          operatorFieldApply (I := I) (M := M) g 2 2 (Q s) T := by
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (A s) T =
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (R s) T +
+          OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2 (Q s) T := by
     rw [hdiag]
     have hcoeff :
         ricciDeTurckRemainderZeroOrderCoefficient
             (I := I) (M := M) g g_bg T 0 hdelta hdeltaZ s =
-          DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient
+          DeTurckCoefficients.RHS.LowCoefficient.ricciDeTurckRemainderZeroOrderCoefficient
             (I := I) (M := M) g g_bg T 0 hdelta hdeltaZ s := by
       with_unfolding_all rfl
     dsimp only [A, R]
@@ -172,6 +164,6 @@ theorem low_order_path_integral_eq_decomposition_add_edge_pairing
     exact rhsLow0_decomposition (I := I) (M := M)
       g g_bg T hTsymm hdelta_lt hdelta hdeltaZ hsI
   simpa only [unitModel_add_app] using congrArg
-    (fun W => unitModel (I := I) (M := M) g 2 W x v) hpoint
+    (fun W => Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 W x v) hpoint
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition

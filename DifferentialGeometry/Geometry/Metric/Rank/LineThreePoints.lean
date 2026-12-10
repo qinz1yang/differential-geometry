@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Rank
 
 theorem not_three_points_on_line {s e a b c : ℝ} (hse : s + e < 2 * (s - e))
     (hab₁ : s - e ≤ |a - b|) (hab₂ : |a - b| ≤ s + e)
@@ -43,4 +43,4 @@ theorem no_third_point_at_distance_five (a c : ℝ)
   · rw [abs_sub_comm]; linarith [h₁.1]
   · rw [abs_sub_comm]; linarith [h₁.2]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Rank

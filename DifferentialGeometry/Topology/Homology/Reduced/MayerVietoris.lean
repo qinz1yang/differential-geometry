@@ -36,7 +36,7 @@ def augmentedSmallChainComplex : ChainComplex (ModuleCat.{u} k) ℕ :=
 
 def augmentedSmallChainMap :
     augmentedSmallChainComplex R X U ⟶ augmentedSingularChainComplex R X :=
-  DifferentialGeometry.ChainComplex.augmentMap (d_smallChainAugmentation R X U)
+  DifferentialGeometry.Topology.Homology.Algebra.ChainComplex.augmentMap (d_smallChainAugmentation R X U)
     (d_singularAugmentation R X) (smallChainMap X U R) (𝟙 R)
     (Category.comp_id (smallChainAugmentation R X U)).symm
 
@@ -52,7 +52,7 @@ theorem quasiIso_augmentedSmallChainMap
     QuasiIso (augmentedSmallChainMap R X U) := by
   have hf := quasiIso_smallChainMap X U R hopen hcover
   have hf' : QuasiIso (SSet.chainComplexMap (smallSingularSimplices X U).ι R) := hf
-  exact DifferentialGeometry.ChainComplex.quasiIso_augmentMap
+  exact DifferentialGeometry.Topology.Homology.Algebra.ChainComplex.quasiIso_augmentMap
     (d_smallChainAugmentation R X U) (d_singularAugmentation R X)
     (SSet.chainComplexMap (smallSingularSimplices X U).ι R) (𝟙 R) _
 
@@ -95,14 +95,14 @@ private theorem secondSubspace_augmentation :
 
 def augmentedFirstSubspaceToSmall : augmentedSingularChainComplex R (TopCat.of s) ⟶
     augmentedSmallChainComplex R X (twoSetFamily X s t) :=
-  DifferentialGeometry.ChainComplex.augmentMap (d_singularAugmentation R (TopCat.of s))
+  DifferentialGeometry.Topology.Homology.Algebra.ChainComplex.augmentMap (d_singularAugmentation R (TopCat.of s))
     (d_smallChainAugmentation R X (twoSetFamily X s t))
     (SSet.chainComplexMap (firstSubspaceToSmall X s t) R) (𝟙 R)
     (by simpa using! firstSubspace_augmentation R X s t)
 
 def augmentedSecondSubspaceToSmall : augmentedSingularChainComplex R (TopCat.of t) ⟶
     augmentedSmallChainComplex R X (twoSetFamily X s t) :=
-  DifferentialGeometry.ChainComplex.augmentMap (d_singularAugmentation R (TopCat.of t))
+  DifferentialGeometry.Topology.Homology.Algebra.ChainComplex.augmentMap (d_singularAugmentation R (TopCat.of t))
     (d_smallChainAugmentation R X (twoSetFamily X s t))
     (SSet.chainComplexMap (secondSubspaceToSmall X s t) R) (𝟙 R)
     (by simpa using! secondSubspace_augmentation R X s t)
@@ -152,7 +152,7 @@ theorem augmentedSubspaceSmallSquare :
   · exact (PushoutCocone.isColimitMapCoconeEquiv _ _).symm (hn n).isColimit
 
 abbrev augmentedSubspaceSmallShortComplex : ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
-  DifferentialGeometry.ShortComplex.pushoutShortComplex (augmentedSubspaceSmallSquare R X s t)
+  DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex (augmentedSubspaceSmallSquare R X s t)
 
 theorem augmentedSubspaceSmallShortExact :
     (augmentedSubspaceSmallShortComplex R X s t).ShortExact := by
@@ -169,7 +169,7 @@ theorem augmentedSubspaceSmallShortExact :
         (subspaceInclusion X (show s ∩ t ⊆ s from Set.inter_subset_left))) R).f n)
       unfold SSet.chainComplexMap
       infer_instance
-  exact DifferentialGeometry.ShortComplex.pushoutShortExact (augmentedSubspaceSmallSquare R X s t)
+  exact DifferentialGeometry.Topology.Homology.Algebra.pushoutShortExact (augmentedSubspaceSmallSquare R X s t)
 
 def augmentedSmallConnectingMap (n : ℕ) :
     (augmentedSmallChainComplex R X (twoSetFamily X s t)).homology (n + 2) ⟶
@@ -181,7 +181,7 @@ theorem isZero_middle_homology [ContractibleSpace s] [ContractibleSpace t] (n : 
   IsZero.of_iso ((biprod_isZero_iff _ _).mpr
     ⟨isZero_reducedSingularHomology_of_contractible R (TopCat.of s) n,
       isZero_reducedSingularHomology_of_contractible R (TopCat.of t) n⟩)
-    (DifferentialGeometry.HomologicalComplex.homologyBiprodIso
+    (DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.homologyBiprodIso
       (augmentedSingularChainComplex R (TopCat.of s))
       (augmentedSingularChainComplex R (TopCat.of t)) (n + 1))
 

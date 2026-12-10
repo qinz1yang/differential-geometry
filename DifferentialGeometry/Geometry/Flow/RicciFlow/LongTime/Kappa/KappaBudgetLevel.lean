@@ -12,9 +12,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -232,7 +229,7 @@ theorem weightedMinLevel_le_levelBarrier (A : ℝ) :
     (fun m => weightedMinLevel (fun A => cutoffBarrierConst (max A 1)) (12 * 3 ^ m))
     (fun _ => le_rfl) (fun _ _ _ h hx => (kappaLevel_mono h).trans hx) A
 
-theorem surgeryActionBarrier_of_native_fineCap_level {P : OrientedThreeStage.{u}}
+theorem surgeryActionBarrier_of_native_fineCap_level {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hact : ∀ n i b, CanonicalInsertion ((N.records n i).static b))
@@ -242,12 +239,12 @@ theorem surgeryActionBarrier_of_native_fineCap_level {P : OrientedThreeStage.{u}
   surgeryActionBarrier_of_native_fineCap N hact hδ
     (fun A _ => weightedMinLevel_pos _ (levelRep A)) hfine
 
-def levelBlockDelta (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+def levelBlockDelta (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (Ctime : ℝ≥0) (m ℓ : ℕ) : ℝ :=
   fineCapDeltaBlock P₀ g₀ params
     (weightedMinLevel (fun A => cutoffBarrierConst (max A 1)) (12 * 3 ^ m)) Ctime ℓ
 
-theorem levelBlockDelta_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem levelBlockDelta_pos (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (Ctime : ℝ≥0) (m ℓ : ℕ) :
     0 < levelBlockDelta P₀ g₀ params Ctime m ℓ :=
   fineCapDeltaBlock_pos _ _ _ _ _ _
@@ -280,7 +277,7 @@ theorem kappaLevel_le_dyadicBlock {A s : ℝ} (hs : max 1 (2 ^ kappaLevel A) ≤
     linarith
   linarith
 
-theorem budget_schedule (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem budget_schedule (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (Ctime : ℝ≥0) {δ : ℝ → ℝ}
     (hδ : ∀ s, 0 < s → δ s ≤
       budgetSeq (levelBlockDelta P₀ g₀ params Ctime) (dyadicBlock s + 1)) :
@@ -324,7 +321,7 @@ theorem budget_schedule (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     linarith
   exact lt_min r1 r2
 
-theorem budget_schedule_eventually (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem budget_schedule_eventually (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (Ctime : ℝ≥0) {δ : ℝ → ℝ}
     (hδ : ∀ s, 0 < s → δ s ≤
       budgetSeq (levelBlockDelta P₀ g₀ params Ctime) (dyadicBlock s + 1))

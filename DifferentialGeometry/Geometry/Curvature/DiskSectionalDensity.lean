@@ -13,7 +13,7 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -24,8 +24,8 @@ def diskMapSectionalDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ
   sectionalCurvature g (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I) *
     diskMapConformalCoefficient g U z
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 private theorem contDiffOn_curvaturePairing_of_sections
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -64,8 +64,8 @@ private theorem contDiffOn_curvaturePairing_of_sections
       exact g.contMDiff.contMDiffAt.comp_contMDiffWithinAt z (hU z hz)
     exact (contMDiffWithinAt_totalSpace_iff.mp hscalar).2.contDiffWithinAt
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem contDiffOn_diskMapCurvatureNumerator
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

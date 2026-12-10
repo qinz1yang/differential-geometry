@@ -42,7 +42,7 @@ theorem SmoothDiskExtension.exists_competitor_energy_lt_area_add
   let φ : C(closedDisk, closedDisk) := ⟨H.symm, H.symm.continuous⟩
   have hq : q ∈ weaklyMonotoneDiskCompetitors g γ := ⟨htrace, hQ.lipschitz g⟩
   have hcomp := (mem_weaklyMonotoneDiskCompetitors_comp_of_boundary_reparametrization
-    g hq φ hHiLip ⟨δ, δ.continuous⟩ (isWeaklyMonotoneOnce_homeomorph δ) hδ).1
+    g hq φ hHiLip ⟨δ, δ.continuous⟩ (DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.isWeaklyMonotoneOnce_homeomorph δ) hδ).1
   refine ⟨q.comp φ, hcomp, ?_⟩
   rw [riemannianDiskEnergy_comp_eq_of_extensions g hQ.1 φ hHiψ]
   exact hEn

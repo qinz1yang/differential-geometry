@@ -11,7 +11,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -35,12 +34,12 @@ theorem capNot_mono (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
     (y : (K.stage k).Carrier) (hD : D' ≤ D) (hθ : θ' ≤ θ)
     (hnot : ¬ ∃ (i : Fin K.eventCount) (hi : T₀ ≤ K.time i.succ) (hl : i.succ ≤ k)
       (A : BackwardPointTrace K.toHistory i.succ k hl y)
-      (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point i.succ le_rfl hl = ((records i hi).static b).window x ∧ ‖x.val‖ < D + 1 ∧
         t - K.time i.succ ≤ θ * (((records i hi).static b).neck.scale)⁻¹) :
     ¬ ∃ (i : Fin K.eventCount) (hi : T₀ ≤ K.time i.succ) (hl : i.succ ≤ k)
       (A : BackwardPointTrace K.toHistory i.succ k hl y)
-      (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point i.succ le_rfl hl = ((records i hi).static b).window x ∧ ‖x.val‖ < D' + 1 ∧
         t - K.time i.succ ≤ θ' * (((records i hi).static b).neck.scale)⁻¹ := by
   rintro ⟨i, hi, hl, A, b, x, h1, h2, h3⟩
@@ -54,12 +53,12 @@ theorem hnot_theta0_of_thetaCap (K : RetainedCoreHistory.{u}) (k : Fin (K.eventC
     (y : (K.stage k).Carrier) (hθ₀ : θ₀ ≤ 1 / 2)
     (hnot : ¬ ∃ (i : Fin K.eventCount) (hi : T₀ ≤ K.time i.succ) (hl : i.succ ≤ k)
       (A : BackwardPointTrace K.toHistory i.succ k hl y)
-      (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point i.succ le_rfl hl = ((records i hi).static b).window x ∧ ‖x.val‖ < D + 1 ∧
         t - K.time i.succ ≤ (1 - 1 / ((n : ℝ) + 2)) * (((records i hi).static b).neck.scale)⁻¹) :
     ¬ ∃ (i : Fin K.eventCount) (hi : T₀ ≤ K.time i.succ) (hl : i.succ ≤ k)
       (A : BackwardPointTrace K.toHistory i.succ k hl y)
-      (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point i.succ le_rfl hl = ((records i hi).static b).window x ∧ ‖x.val‖ < D + 1 ∧
         t - K.time i.succ ≤ θ₀ * (((records i hi).static b).neck.scale)⁻¹ :=
   capNot_mono K k records y le_rfl (hθ₀.trans (half_le_thetaCap n)) hnot
@@ -74,7 +73,7 @@ theorem hnot_prefix_of_hnotK {K : ℕ → RetainedCoreHistory.{u}}
         (hl : i.succ ≤ (j n).castSucc)
         (A : BackwardPointTrace (K n).toHistory i.succ (j n).castSucc hl (yG n))
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
           ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
           t n - (K n).time i.succ ≤ θ n * (((recordsK n i hi).static b).neck.scale)⁻¹) :
@@ -84,7 +83,7 @@ theorem hnot_prefix_of_hnotK {K : ℕ → RetainedCoreHistory.{u}}
       (A : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory i.succ
         (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) hl (yG n))
       (b : (((K n).prefixAt (j n).castSucc).toHistory.event i).RetainedBoundaryIndex)
-      (x : standardCapWindow (p n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
       A.point i.succ le_rfl hl =
           (((K n).prefixLateRecords (j n).castSucc (recordsK n) i hi).static b).window x ∧
         ‖x.val‖ < D n + 1 ∧

@@ -6,7 +6,7 @@ public import Mathlib.Topology.Order.Compact
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.Semicontinuity.SemicontinuousInsertion
 
 open Set Filter _root_.Topology
 
@@ -105,4 +105,4 @@ theorem isCompact_lowerEnvelope_hull [CompactSpace X] {f g : X → ℝ}
   isCompact_verticalHullBetween (lowerSemicontinuous_lowerEnvelope hbelow habove) hg
     (bddBelow_range_lowerEnvelope hbelow habove) hgabove
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.Semicontinuity.SemicontinuousInsertion

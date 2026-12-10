@@ -18,15 +18,11 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
-    DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -95,16 +91,16 @@ theorem deTurckRHS_diff_frame_component_contMDiffOn
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>
         (deTurckRicciRHS (I := I) g_bg g₁ x - deTurckRicciRHS (I := I) g_bg g₂ x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
       (chartAt H α).source := by
   have h₁ : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M => deTurckRicciRHS (I := I) g_bg g₁ x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
       (chartAt H α).source :=
     combine_smoothness_of_summands (I := I) g_bg g₁ α i j
   have h₂ : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M => deTurckRicciRHS (I := I) g_bg g₂ x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
       (chartAt H α).source :=
     combine_smoothness_of_summands (I := I) g_bg g₂ α i j
   refine (h₁.sub h₂).congr (fun x _ => ?_)
@@ -114,14 +110,14 @@ attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
   Bundle.continuousMultilinearMap.mixedInstNormedAddCommGroup
   Bundle.continuousMultilinearMap.mixedInstNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem deTurckRHS_diff_gNorm_le_modelNorm_pointwise
     (g₀ : SmoothRiemannianMetric I M) (x₀ : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
     ∃ D : ℝ, 0 < D ∧ ∀ T : TensorRSSpace 0 2 I x₀,
       ‖T‖ ≤ D * ‖TensorRSSpace.toModel (𝕜 := ℝ) (I := I) T‖ :=
   gNorm_le_modelNorm_pointwise (I := I) (M := M) g₀ 0 2 x₀
@@ -148,21 +144,21 @@ theorem exists_chartDeTurckRHSComp_lipschitz_on_compact
     ∃ C : ℝ, 0 < C ∧ ∀ y ∈ K, ∀ i j : Fin (Module.finrank ℝ E),
       |chartDeTurckRHSComp (I := I) g_bg g₁ α i j y -
           chartDeTurckRHSComp (I := I) g_bg g₂ α i j y| ≤
-        C * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y := by
+        C * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y := by
   classical
   obtain ⟨Cric, hCric_pos, hCric⟩ :=
-    DeTurckCoefficients.exists_chartRicciTensor_lipschitz_on_compact
+    Calculus.Manifold.exists_chartRicciTensor_lipschitz_on_compact
       (I := I) (M := M) g₁ g₂ α hK hKsub
   obtain ⟨Clie, hClie_pos, hClie⟩ :=
-    DeTurckCoefficients.exists_chartLieDeTurckComp_lipschitz_on_compact
+    Intrinsic.DeTurckCoefficients.LieCorrection.exists_chartLieDeTurckComp_lipschitz_on_compact
       (I := I) (M := M) g₁ g₂ g_bg α hK hKsub
   refine ⟨2 * Cric + Clie, ?_, ?_⟩
   · have h1 : 0 < 2 * Cric := by positivity
     linarith
   intro y hy i j
-  have hjet2_nn : 0 ≤ DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y :=
-    DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
-  set jet2 : ℝ := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y with hjet2_def
+  have hjet2_nn : 0 ≤ DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y :=
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
+  set jet2 : ℝ := DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y with hjet2_def
   have hsplit :
       chartDeTurckRHSComp (I := I) g_bg g₁ α i j y -
           chartDeTurckRHSComp (I := I) g_bg g₂ α i j y =

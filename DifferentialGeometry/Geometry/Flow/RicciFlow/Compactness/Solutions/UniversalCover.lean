@@ -12,25 +12,25 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 noncomputable section
 open Bundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow
-open Geometry.Riemannian.Topology
-open Tensor.RSTensor
-open Geometry.Riemannian.Topology.UniversalCover
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Connection.MetricTrace
+open DifferentialGeometry.Topology.Covering.UniversalCover
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
-def SolutionFamily.universalCover
-    (S : SolutionFamily (I := I) (M := M)) :
-    SolutionFamily (I := I) (M := UniversalCover M) :=
+def _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.universalCover
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := UniversalCover M) :=
   { metric := fun t => liftedMetric (S.metric t) }
 
-theorem SolutionFamily.universalCover_scalar
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : UniversalCover M) :
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.universalCover_scalar
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : UniversalCover M) :
     S.universalCover.scalar t x = S.scalar t (proj x) :=
   metricScalarAt_lifted (S.metric t) x
 
@@ -54,8 +54,8 @@ private theorem lifted_metricRicci (g : SmoothRiemannianMetric I M) (x : Univers
     (h₁.trans ((lifted_ricci g x _ _).trans
       (h₂.symm.trans (congrArg (metricRicciAt g (proj x)) hslots₂))))
 
-theorem IsSolutionOn.universalCover {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
+theorem IsSolutionOn.universalCover {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
     IsSolutionOn S.universalCover D where
   smoothMetric := by
     apply hS.smoothMetric.of_pullback (fun t => liftedMetric (S.metric t))
@@ -109,7 +109,7 @@ theorem IsSolutionOn.universalCover {D : DifferentialGeometry.Geometry.Curvature
     rw [heq]
     exact hS.scalarTime htK hKsub (proj x)
   ricciCont := by
-    apply tensor0SFamilyContinuousOnSet.congr
+    apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr
       (hS.ricciCont.pullback_of_contMDiff _ proj ((proj_contMDiff (I := I)).of_le (by norm_num)))
     intro t _ x
     ext slots
@@ -119,7 +119,7 @@ theorem IsSolutionOn.universalCover {D : DifferentialGeometry.Geometry.Curvature
     rw [(proj_hasMFDerivAt_id (I := I) x).mfderiv]
     exact (lifted_metricRicci (S.metric t) x slots).symm
   rm04Cont := by
-    apply tensor0SFamilyContinuousOnSet.congr
+    apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr
       (hS.rm04Cont.pullback_of_contMDiff _ proj ((proj_contMDiff (I := I)).of_le (by norm_num)))
     intro t _ x
     ext slots
@@ -130,27 +130,27 @@ theorem IsSolutionOn.universalCover {D : DifferentialGeometry.Geometry.Curvature
     exact (metricRm04At_liftedMetric_apply (S.metric t) x slots).symm
   ricciNormSpace := by
     intro t _ x
-    have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ (ricciNorm S.universalCover t) := by
+    have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ (DifferentialGeometry.Geometry.Metric.Family.ricciNorm S.universalCover t) := by
       refine (contMDiff_normSq_twoTensor (S.universalCover.metric t)
         (metricRicci (S.universalCover.metric t))).congr ?_
       intro y
-      simp only [ricciNorm,
-        SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
+      simp only [DifferentialGeometry.Geometry.Metric.Family.ricciNorm,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicci_apply]
     exact hsm.mdifferentiableAt (by simp)
   ricciNormGrad := by
     intro t _ x
-    have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ (ricciNorm S.universalCover t) := by
+    have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ (DifferentialGeometry.Geometry.Metric.Family.ricciNorm S.universalCover t) := by
       refine (contMDiff_normSq_twoTensor (S.universalCover.metric t)
         (metricRicci (S.universalCover.metric t))).congr ?_
       intro y
-      simp only [ricciNorm,
-        SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
+      simp only [DifferentialGeometry.Geometry.Metric.Family.ricciNorm,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicci_apply]
     exact Geometry.Operator.gradientFun_mdiffAt (S.universalCover.metric t) hsm x
 
 omit [I.Boundaryless] in
-theorem SolutionFamily.universalCover_complete
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.universalCover_complete
     [SigmaCompactSpace M] [ConnectedSpace M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (hcomplete : RiemannianMetricComplete (S.metric t)) :
     let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
     let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
@@ -159,7 +159,7 @@ theorem SolutionFamily.universalCover_complete
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
   exact liftedMetric_complete (S.metric t) hcomplete
 
-def CompleteBoundedCurvatureSolutionOn.universalCover {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+def CompleteBoundedCurvatureSolutionOn.universalCover {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [SigmaCompactSpace M] [ConnectedSpace M]
     (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D)) :
     let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I

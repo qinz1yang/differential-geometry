@@ -40,24 +40,24 @@ universe u
 
 section Translate
 
-theorem normalizedNeck_scale_eq_of_heq {P : OrientedThreeStage.{u}}
+theorem normalizedNeck_scale_eq_of_heq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {h' : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V}
     (hh : HEq h h') {δ δ' : ℝ} {k k' : ℕ} (hδ : δ = δ') (hk : k = k')
-    {N : NormalizedNeck h δ k} {N' : NormalizedNeck h' δ' k'} (hN : HEq N N') :
+    {N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck h δ k} {N' : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck h' δ' k'} (hN : HEq N N') :
     N.scale = N'.scale := by
   subst hUV hδ hk
   obtain rfl := eq_of_heq hh
   obtain rfl := eq_of_heq hN
   rfl
 
-theorem capPoint_eq_of_heq {P Q : OrientedThreeStage.{u}}
+theorem capPoint_eq_of_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {h' : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V}
     (hh : HEq h h') {δ δ' : ℝ} {k k' : ℕ} (hδ : δ = δ') (hk : k = k')
-    {N : NormalizedNeck h δ k} {N' : NormalizedNeck h' δ' k'} (hN : HEq N N')
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
-    {w : StaticCapWitness N fixed D m ε} {w' : StaticCapWitness N' fixed D m ε} (hw : HEq w w')
+    {N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck h δ k} {N' : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck h' δ' k'} (hN : HEq N N')
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {w : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness N fixed D m ε} {w' : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness N' fixed D m ε} (hw : HEq w w')
     {f : C(w.Output, Q.Carrier)} {f' : C(w'.Output, Q.Carrier)} (hf : HEq f f')
     (z : Topology.Manifold.ThreeBall) : f (w.cap z) = f' (w'.cap z) := by
   subst hUV hδ hk
@@ -67,8 +67,8 @@ theorem capPoint_eq_of_heq {P Q : OrientedThreeStage.{u}}
   obtain rfl := eq_of_heq hf
   rfl
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
-  {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
+  {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
   {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
 
 theorem translatePresentedStaticCap_scale
@@ -90,10 +90,10 @@ theorem translatePresentedStaticCap_capPoint
 end Translate
 
 theorem fineCapRealization_of_retention {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext : ℝ}
-    {L : PreparedSpatialState pBase C P g E B} {R : PreparedSpatialState pBase C P g B Bnext}
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {E B Bnext : ℝ}
+    {L : History.PreparedSpatialState pBase C P g E B} {R : History.PreparedSpatialState pBase C P g B Bnext}
     {d eta εcut Dcut : ℝ} {mcut : ℕ}
-    (W : PreparedSpatialStepRetention L R d eta εcut Dcut mcut) (i : Fin R.native.eventCount)
+    (W : History.PreparedSpatial.PreparedSpatialStepRetention L R d eta εcut Dcut mcut) (i : Fin R.native.eventCount)
     (b : (R.native.toHistory.event i).RetainedBoundaryIndex) :
     FineCapRealization
       (translatePresentedStaticCap (R.native.coreEvent i) R.shift
@@ -111,7 +111,7 @@ theorem fineCapRealization_of_retention {pBase : CutoffParameters}
       L.parameters.modelRadius_pos W.full_radius W.full_order W.full_accuracy).static b)
   have hc2 := translatePresentedStaticCap_capPoint (R.native.coreEvent i) R.shift
     ((W.fineRecords i).static b)
-  exact DifferentialGeometry.RicciFlow.StandardCap.fineCapRealization_of_sameCap
+  exact DifferentialGeometry.RicciFlow.Surgery.StandardCap.fineCapRealization_of_sameCap
     (translatePresentedStaticCap (R.native.coreEvent i) R.shift
       (((W.fineRecords i).restrictModelWindow (W.fineWindows i)
         L.parameters.modelRadius_pos W.full_radius W.full_order W.full_accuracy).static b))
@@ -121,20 +121,20 @@ theorem fineCapRealization_of_retention {pBase : CutoffParameters}
 
 section Raw
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
-  {fixed : StaticCapScaffold}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+  {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold}
 
 theorem fineCapRealization_of_raw {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) {Df εf : ℝ} {mf : ℕ}
     (raw : E.PresentedStaticCap fixed Df mf εf b) (hcan : raw.hasCanonicalWindow)
     (hscale : raw.neck.scale = S.neck.scale)
     (hcap : ∀ z, raw.inclusion (raw.witness.cap z) = S.inclusion (S.witness.cap z))
-    {R₀ ε₀ : ℝ} {m₀ : ℕ} (hR₀ : StandardCap.transitionEnd < R₀) (hD : R₀ ≤ Df)
+    {R₀ ε₀ : ℝ} {m₀ : ℕ} (hR₀ : DifferentialGeometry.Geometry.Neck.transitionEnd < R₀) (hD : R₀ ≤ Df)
     (hm : m₀ ≤ mf) (hε : εf ≤ ε₀) : FineCapRealization S R₀ m₀ ε₀ :=
-  DifferentialGeometry.RicciFlow.StandardCap.FineCapRealization.mono
-    (DifferentialGeometry.RicciFlow.StandardCap.fineCapRealization_of_sameCap
+  DifferentialGeometry.RicciFlow.Surgery.StandardCap.FineCapRealization.mono
+    (DifferentialGeometry.RicciFlow.Surgery.StandardCap.fineCapRealization_of_sameCap
       S raw hcan hscale hcap)
-    (StandardCap.transitionEnd_pos.trans hR₀) hD (by linarith) hm hε
+    (DifferentialGeometry.Geometry.Neck.transitionEnd_pos.trans hR₀) hD (by linarith) hm hε
 
 theorem uniformCaps_of_raw {D₀ ε₀ : ℝ} {m₀ : ℕ}
     (S₀ : ∀ c : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D₀ m₀ ε₀ c)
@@ -172,17 +172,17 @@ def k3Request (c : ℝ × ℝ × ℝ × ℕ) : ℝ × ℝ × ℕ × ℝ :=
   (c.2.1, c.2.2.1, c.2.2.2, c.1)
 
 theorem diagonalLargerBallAccuracy_eq {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hq : ∀ t : ℝ, 0 ≤ t →
       q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t)
     (A s : ℝ) : S.diagonalLargerBallAccuracy A = diagonalAccuracy q.delta A s := by
-  unfold PreparedSpatialChain.diagonalLargerBallAccuracy diagonalAccuracy
+  unfold History.PreparedSpatialChain.diagonalLargerBallAccuracy diagonalAccuracy
   rw [hq _ (le_max_left 0 _)]
 
 theorem lt_of_accuracyGuard {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hq : ∀ t : ℝ, 0 ≤ t →
       q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t)
     {s A : ℝ} {m : ℕ} (hA : 0 < A)
@@ -194,21 +194,21 @@ theorem lt_of_accuracyGuard {pBase : CutoffParameters}
 theorem cutoffBarrierConst_mono {A A' : ℝ} (hA : 0 ≤ A) (hAA : A ≤ A') :
     cutoffBarrierConst A ≤ cutoffBarrierConst A' := by
   unfold cutoffBarrierConst
-  have hc : 0 ≤ 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40 := by
+  have hc : 0 ≤ 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40 := by
     positivity
-  exact DifferentialGeometry.Analysis.SingularBarrier.monotoneOn_bound
-    (a := 2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
-    (b := 2 * A' + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+  exact DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.monotoneOn_bound
+    (a := 2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
+    (b := 2 * A' + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40)
     (by
-      change (0 : ℝ) ≤ 2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40
+      change (0 : ℝ) ≤ 2 * A + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40
       linarith)
     (by
-      change (0 : ℝ) ≤ 2 * A' + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40
+      change (0 : ℝ) ≤ 2 * A' + 160 * DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.derivBound ^ 2 + 3 / 40
       linarith)
     (by linarith)
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem tower_of_blockSteps_policy {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (Q : ∀ j (X : BlockState pBase C P g j), BlockLookahead X → BlockRequest →

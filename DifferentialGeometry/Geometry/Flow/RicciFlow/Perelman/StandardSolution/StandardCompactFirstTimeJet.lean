@@ -69,18 +69,17 @@ noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardClosedRicciLipschitz.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem uniformStandardLifetime_ricci_lipschitz_closed
     (τ : ℝ) (hτ : 0 < τ) (hlt : ENNReal.ofReal τ < uniformStandardLifetime) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ S : StandardSolution,
-      ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ (x : StandardClosedRicciLipschitz.E3) (v w : TangentSpace (𝓡 3) x),
+      ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3) (v w : TangentSpace (𝓡 3) x),
         |ricciTensor (S.val.metric s) x v w - ricciTensor (S.val.metric t) x v w| ≤
           L * Real.sqrt ((S.val.metric 0).inner x v v) *
             Real.sqrt ((S.val.metric 0).inner x w w) * |s - t| := by
@@ -113,43 +112,43 @@ theorem uniformStandardLifetime_ricci_lipschitz_closed
 section Maps
 
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}
-  {S : ℕ → StandardSolution} {x : ℕ → StandardClosedRicciLipschitz.E3}
-  {P : PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
+  {S : ℕ → StandardSolution} {x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3}
+  {P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
   (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
 
 private local instance : TopologicalSpace P.M := P.topology
-private local instance : ChartedSpace StandardClosedRicciLipschitz.E3 P.M := P.charted
+private local instance : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3 P.M := P.charted
 private local instance : T2Space P.M := P.t2
 private local instance : IsManifold (𝓡 3) ∞ P.M := P.smooth
 private local instance : SigmaCompactSpace P.M := P.sigmaCompact
 
-variable (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+variable (hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Φ) (htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ)
 
 private local instance (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace StandardClosedRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
 private local instance (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
   sourceDomSigmaOf Φ j (standardClosedPointedMaps_sourceSigma Φ j)
 private local instance (j : ℕ) : TopologicalSpace (TargetDomain Φ j) := targetDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace StandardClosedRicciLipschitz.E3 (TargetDomain Φ j) := targetDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3 (TargetDomain Φ j) := targetDomCharted Φ j
 private local instance (j : ℕ) : T2Space (TargetDomain Φ j) := targetDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (TargetDomain Φ j) := targetDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
   targetDomSigmaOf Φ j (standardClosedPointedMaps_targetSigma Φ j)
 
 private theorem source_ricci_lipschitz_of_original
-    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
+    (hinit : ∀ j, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j 0 = DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j)
     (L : ℝ)
     (hL : ∀ U : StandardSolution,
-      ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ (y : StandardClosedRicciLipschitz.E3) (v w : TangentSpace (𝓡 3) y),
+      ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ (y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3) (v w : TangentSpace (𝓡 3) y),
         |ricciTensor (U.val.metric s) y v w - ricciTensor (U.val.metric t) y v w| ≤
           L * Real.sqrt ((U.val.metric 0).inner y v v) *
             Real.sqrt ((U.val.metric 0).inner y w w) * |s - t|)
     (j : ℕ) (s : ℝ) (hs : s ∈ Icc 0 τ) (t : ℝ) (ht : t ∈ Icc 0 τ)
     (q : SourceDomain Φ j) (v w : TangentSpace (𝓡 3) q) :
-    |ricciTensor (sourceMetric Φ j s) q v w -
-        ricciTensor (sourceMetric Φ j t) q v w| ≤
+    |ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j s) q v w -
+        ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t) q v w| ≤
       L * Real.sqrt (P.metric.inner q.val v v) *
         Real.sqrt (P.metric.inner q.val w w) * |s - t| := by
   have hzero (z : TangentSpace (𝓡 3) q) :
@@ -159,21 +158,21 @@ private theorem source_ricci_lipschitz_of_original
           P.metric.inner q.val z z := by
     have hh := congrArg
       (fun g : SmoothRiemannianMetric (𝓡 3) (SourceDomain Φ j) => g.inner q z z) (hinit j)
-    change (Diffeomorph.pullbackMetric
+    change (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       (((S (φ j)).val.metric 0).restrictOpen (targetOpen Φ j))
       (sourceTargetDiff Φ j)).inner q z z =
         (P.metric.restrictOpen (sourceOpen Φ j)).inner q z z at hh
-    simpa only [Diffeomorph.pullbackMetric_inner,
+    simpa only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner,
       SmoothRiemannianMetric.restrictOpen_inner] using hh
   have hh := hL (S (φ j)) s hs t ht (sourceTargetDiff Φ j q).val
     (mfderiv (𝓡 3) (𝓡 3) (sourceTargetDiff Φ j) q v)
     (mfderiv (𝓡 3) (𝓡 3) (sourceTargetDiff Φ j) q w)
   rw [hzero v, hzero w] at hh
-  change |ricciTensor (Diffeomorph.pullbackMetric
+  change |ricciTensor (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       (((S (φ j)).val.metric s).restrictOpen (targetOpen Φ j)) (sourceTargetDiff Φ j)) q v w -
-    ricciTensor (Diffeomorph.pullbackMetric
+    ricciTensor (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       (((S (φ j)).val.metric t).restrictOpen (targetOpen Φ j)) (sourceTargetDiff Φ j)) q v w| ≤ _
-  simpa only [CheegerGromovCompactness.ricciTensor_pullback,
+  simpa only [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricciTensor_pullback,
     DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen, mfderiv_subtype_val_apply] using hh
 
 end Maps
@@ -181,39 +180,39 @@ end Maps
 theorem standard_closed_source_ricci_lipschitz
     (τ : ℝ) (hτ : 0 < τ) (hlt : ENNReal.ofReal τ < uniformStandardLifetime) :
     ∃ L : ℝ, 0 ≤ L ∧
-      ∀ (S : ℕ → StandardSolution) (x : ℕ → StandardClosedRicciLipschitz.E3)
-        (P : PointedRiemannianManifold (𝓡 3)) (φ : ℕ → ℕ)
+      ∀ (S : ℕ → StandardSolution) (x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3)
+        (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (𝓡 3)) (φ : ℕ → ℕ)
         (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
-        (hsrc : SourceIsSigmaCompact Φ),
-        (∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j) →
+        (hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Φ),
+        (∀ j, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j 0 = DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j) →
         letI : TopologicalSpace P.M := P.topology
-        letI : ChartedSpace StandardClosedRicciLipschitz.E3 P.M := P.charted
+        letI : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3 P.M := P.charted
         letI : T2Space P.M := P.t2
         letI : IsManifold (𝓡 3) ∞ P.M := P.smooth
         letI : SigmaCompactSpace P.M := P.sigmaCompact
         ∀ j : ℕ,
           letI : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-          letI : ChartedSpace StandardClosedRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+          letI : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
           letI : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
           letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
           letI : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)
           ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ,
             ∀ (q : SourceDomain Φ j) (v w : TangentSpace (𝓡 3) q),
-              |ricciTensor (sourceMetric Φ j s) q v w -
-                  ricciTensor (sourceMetric Φ j t) q v w| ≤
+              |ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j s) q v w -
+                  ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t) q v w| ≤
                 L * Real.sqrt (P.metric.inner q.val v v) *
                   Real.sqrt (P.metric.inner q.val w w) * |s - t| := by
   obtain ⟨L, hL, hactual⟩ := uniformStandardLifetime_ricci_lipschitz_closed τ hτ hlt
   refine ⟨L, hL, ?_⟩
   intro S x P φ Φ hsrc hinit
   let : TopologicalSpace P.M := P.topology
-  let : ChartedSpace StandardClosedRicciLipschitz.E3 P.M := P.charted
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3 P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold (𝓡 3) ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
   intro j
   let : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-  let : ChartedSpace StandardClosedRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
   let : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
   let : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
   let : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)
@@ -230,39 +229,38 @@ noncomputable section
 
 open Set Filter Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped Manifold ContDiff Topology BigOperators ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardFirstTimeJet.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.E3 := EuclideanSpace ℝ (Fin 3)
 
 section Maps
 
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}
-  {S : ℕ → StandardSolution} {x : ℕ → StandardFirstTimeJet.E3}
-  {P : PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
+  {S : ℕ → StandardSolution} {x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.E3}
+  {P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
   (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
 
-local instance StandardFirstTimeJet.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNat : TopologicalSpace P.M := P.topology
-local instance StandardFirstTimeJet.instChartedSpaceE3MEuclideanSpaceRealFinOfNatNat : ChartedSpace StandardFirstTimeJet.E3 P.M := P.charted
-local instance StandardFirstTimeJet.instT2SpaceMEuclideanSpaceRealFinOfNatNat : T2Space P.M := P.t2
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNat : TopologicalSpace P.M := P.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.instChartedSpaceE3MEuclideanSpaceRealFinOfNatNat : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.E3 P.M := P.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.instT2SpaceMEuclideanSpaceRealFinOfNatNat : T2Space P.M := P.t2
 local instance instIsManifoldStandardFirstTimeJet : IsManifold (𝓡 3) ∞ P.M := P.smooth
 private local instance : SigmaCompactSpace P.M := P.sigmaCompact
-local instance StandardFirstTimeJet.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfWithTopENatM : IsManifold (𝓡 3) 1 P.M :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfWithTopENatM : IsManifold (𝓡 3) 1 P.M :=
   IsManifold.of_le (I := 𝓡 3) (M := P.M) (n := ∞) (by decide)
 
-variable (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+variable (hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Φ) (htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ)
 
-local instance StandardFirstTimeJet.instTopologicalSpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace StandardFirstTimeJet.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
-local instance StandardFirstTimeJet.instT2SpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.instTopologicalSpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
+private local instance (j : ℕ) : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.instT2SpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
 local instance instIsManifoldSourceDomainStandardFirstTimeJet (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
   sourceDomSigmaOf Φ j (standardClosedPointedMaps_sourceSigma Φ j)
 private local instance (j : ℕ) : TopologicalSpace (TargetDomain Φ j) := targetDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace StandardFirstTimeJet.E3 (TargetDomain Φ j) := targetDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.E3 (TargetDomain Φ j) := targetDomCharted Φ j
 private local instance (j : ℕ) : T2Space (TargetDomain Φ j) := targetDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (TargetDomain Φ j) := targetDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
@@ -271,32 +269,32 @@ private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
 private theorem standard_closed_source_right_equation
     (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ)
     (q : SourceDomain Φ j) (v w : TangentSpace (𝓡 3) q) :
-    HasDerivWithinAt (fun s => (sourceMetric Φ j s).inner q v w)
-      (-2 * ricciTensor (sourceMetric Φ j t) q v w) (Ici 0) t := by
+    HasDerivWithinAt (fun s => (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j s).inner q v w)
+      (-2 * ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t) q v w) (Ici 0) t := by
   have htime : t ∈ (S (φ j)).val.domain :=
     (Icc_subset_lifetimeInterval_iff (S (φ j)).val.lifetime
       (S (φ j)).val.lifetime_pos τ hτ.le).mpr
         (hlt.trans_le (uniformStandardLifetime_le_lifetime (S (φ j)))) ht
   change HasDerivWithinAt
-    (fun s => (Diffeomorph.pullbackMetric
+    (fun s => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       (((S (φ j)).val.metric s).restrictOpen (targetOpen Φ j))
       (sourceTargetDiff Φ j)).inner q v w)
-    (-2 * ricciTensor (Diffeomorph.pullbackMetric
+    (-2 * ricciTensor (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       (((S (φ j)).val.metric t).restrictOpen (targetOpen Φ j))
       (sourceTargetDiff Φ j)) q v w) (Ici 0) t
-  simp_rw [Diffeomorph.pullbackMetric_inner, CheegerGromovCompactness.ricciTensor_pullback,
+  simp_rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricciTensor_pullback,
     DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen,
     SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply]
   exact (S (φ j)).val.equation t htime _ _ _
 
 theorem standard_closed_source_ricci_converges
-    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
-    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ)
+    (hinit : ∀ j, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j 0 = DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j)
+    (bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily Φ) (co : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ)
     (q : P.M) (v w : TangentSpace (𝓡 3) q) :
     ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, ∀ k ≥ k₀,
       ∃ hq : q ∈ Φ.source (co.φ k),
         ∀ t ∈ Icc 0 τ,
-          |ricciTensor (sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w -
+          |ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w -
             ricciTensor (co.gInf t) q v w| < ε := by
   classical
   obtain ⟨Λ, hΛ, _C, _L, _hC, _hL, hb⟩ := standard_closed_reference_bounds τ hτ hlt
@@ -304,27 +302,27 @@ theorem standard_closed_source_ricci_converges
   have hcLow : 0 < Λ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛ)
   have hbound : ∀ j t, t ∈ Icc 0 τ → ∀ (y : SourceDomain Φ j)
       (z : TangentSpace (𝓡 3) y),
-      Λ⁻¹ * P.metric.inner y.val z z ≤ (sourceMetric Φ j t).inner y z z := by
+      Λ⁻¹ * P.metric.inner y.val z z ≤ (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t).inner y z z := by
     intro j t ht y z
     exact (((hbounds.1 j).1 t ht).2 y (mem_univ y) z).1
-  have hcovTail := covTail_of_bounds Φ P.metric bf hsrc 0 τ (by
+  have hcovTail := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.covTail_of_bounds Φ P.metric bf hsrc 0 τ (by
     intro a
     obtain ⟨Ca, hCa, hcov⟩ := hbounds.2.cov a
     exact ⟨Ca, hCa, fun j t ht y _ => hcov j t ht y⟩)
   obtain ⟨kg, hkg⟩ := bf.grow_cover {q} isCompact_singleton
   let gTail : ℕ → ℝ → SmoothRiemannianMetric (𝓡 3) P.M := fun k t =>
-    gSeqExt Φ P.metric bf hsrc (co.φ (max k kg)) t
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt Φ P.metric bf hsrc (co.φ (max k kg)) t
   have hqgrow (k : ℕ) : q ∈ bf.grow (co.φ (max k kg)) :=
     hkg (co.φ (max k kg)) ((le_max_right k kg).trans (co.strictMono.id_le _)) (mem_singleton q)
   have hconv (p : ℕ) (ε : ℝ) (hε : 0 < ε) : ∃ k₀ : ℕ, ∀ k ≥ k₀,
       ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p →
-        metricDerivNorm a (gTail k t) (co.gInf t) P.metric q < ε := by
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (gTail k t) (co.gInf t) P.metric q < ε := by
     obtain ⟨k₀, hk₀⟩ := co.convergencePt {q} isCompact_singleton p ε hε
     exact ⟨k₀, fun k hk t ht a ha =>
       hk₀ (max k kg) (hk.trans (le_max_left k kg)) t ht a ha q (mem_singleton q)⟩
   have hinner (t : ℝ) (ht : t ∈ Icc 0 τ) (z : TangentSpace (𝓡 3) q) :
       Tendsto (fun k => (gTail k t).inner q z z) atTop (𝓝 ((co.gInf t).inner q z z)) := by
-    apply metricInner_tendsto (fun k => gTail k t) (co.gInf t) P.metric q
+    apply DifferentialGeometry.Geometry.Metric.Convergence.metricInner_tendsto (fun k => gTail k t) (co.gInf t) P.metric q
     intro ε hε
     obtain ⟨k₀, hk₀⟩ := hconv 0 ε hε
     exact ⟨k₀, fun k hk => hk₀ k hk t ht 0 le_rfl⟩
@@ -332,7 +330,7 @@ theorem standard_closed_source_ricci_converges
   have hlam : 0 < lam := lt_min hcLow one_pos
   have hlowSeq (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (z : TangentSpace (𝓡 3) q) :
       lam * P.metric.inner q z z ≤ (gTail k t).inner q z z :=
-    gSeqExt_lower Φ P.metric bf hsrc Λ⁻¹ 0 τ hcLow hbound _ t ht q z
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt_lower Φ P.metric bf hsrc Λ⁻¹ 0 τ hcLow hbound _ t ht q z
   have hlowInf (t : ℝ) (ht : t ∈ Icc 0 τ) (z : TangentSpace (𝓡 3) q) :
       lam * P.metric.inner q z z ≤ (co.gInf t).inner q z z :=
     ge_of_tendsto (hinner t ht z) (Eventually.of_forall (fun k => hlowSeq k t ht z))
@@ -346,23 +344,23 @@ theorem standard_closed_source_ricci_converges
     · exact (le_max_left _ _).trans (le_max_right _ _)
     · exact (le_max_right _ _).trans (le_max_right _ _)
   have hbSeqC (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (a : ℕ) :
-      metricCovDerivNorm a (gTail k t) P.metric q ≤ A a :=
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm a (gTail k t) P.metric q ≤ A a :=
     hA a _ t ht q (hqgrow k)
   have hbSeq (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (a : ℕ) (ha : a ≤ 2) :
-      metricCovDerivNorm a (gTail k t) P.metric q ≤ B := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm a (gTail k t) P.metric q ≤ B := by
     have hh := (hbSeqC k t ht a).trans (hAmax a ha)
     exact hh.trans ((le_add_of_nonneg_right zero_le_one).trans (le_max_right _ _))
   have hbInf (t : ℝ) (ht : t ∈ Icc 0 τ) (a : ℕ) (ha : a ≤ 2) :
-      metricCovDerivNorm a (co.gInf t) P.metric q ≤ B := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm a (co.gInf t) P.metric q ≤ B := by
     obtain ⟨k₀, hk₀⟩ := hconv 2 1 one_pos
     have hd := hk₀ k₀ le_rfl t ht a ha
-    have htri := covNorm_le_add a (co.gInf t) (gTail k₀ t) P.metric q
-    rw [metricDerivNorm_symm] at htri
+    have htri := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add a (co.gInf t) (gTail k₀ t) P.metric q
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_symm] at htri
     have hs := (hbSeqC k₀ t ht a).trans (hAmax a ha)
-    have hh : metricCovDerivNorm a (co.gInf t) P.metric q ≤ Cmax + 1 :=
+    have hh : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm a (co.gInf t) P.metric q ≤ Cmax + 1 :=
       htri.trans (by simpa only [add_comm] using add_le_add hs hd.le)
     exact hh.trans (le_max_right _ _)
-  have hRic := ricciConvergence_of_dnConvergence P.metric q gTail co.gInf 0 τ lam B hlam hB
+  have hRic := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ricciConvergence_of_dnConvergence P.metric q gTail co.gInf 0 τ lam B hlam hB
     hlowSeq hlowInf hbSeq hbInf (hconv 2) v w
   intro ε hε
   obtain ⟨kc, hkc⟩ := hRic ε hε
@@ -375,16 +373,16 @@ theorem standard_closed_source_ricci_converges
   intro t ht
   have hh := hkc k ((le_max_left kc kg).trans hk) t ht
   dsimp only [gTail] at hh
-  rw [max_eq_left hkgk, gSeqExt_ricci Φ P.metric bf hsrc (co.φ k) t q hqg v w] at hh
+  rw [max_eq_left hkgk, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt_ricci Φ P.metric bf hsrc (co.φ k) t q hqg v w] at hh
   exact hh
 
 theorem standard_closed_source_first_time_jet_converges
-    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
-    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ)
-    (hgram : ∀ (q : P.M) (i j : Fin (Module.finrank ℝ StandardFirstTimeJet.E3)),
+    (hinit : ∀ j, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j 0 = DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j)
+    (bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily Φ) (co : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ)
+    (hgram : ∀ (q : P.M) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
-        (Icc 0 τ ×ˢ (trivializationAt StandardFirstTimeJet.E3 (TangentSpace (𝓡 3)) q).baseSet))
+        (fun p : ℝ × P.M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
+        (Icc 0 τ ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardFirstTimeJet.E3 (TangentSpace (𝓡 3)) q).baseSet))
     (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : P.M) (v w : TangentSpace (𝓡 3) q),
       HasDerivAt (fun s => (co.gInf s).inner q v w)
         (-2 * ricciTensor (co.gInf t) q v w) t)
@@ -394,13 +392,13 @@ theorem standard_closed_source_first_time_jet_converges
       ∃ hq : q ∈ Φ.source (co.φ k),
         ∀ t ∈ Icc 0 θ,
           HasDerivWithinAt
-            (fun s => (sourceMetric Φ (co.φ k) s).inner ⟨q, hq⟩ v w)
-            (-2 * ricciTensor (sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w) (Ici 0) t ∧
+            (fun s => (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) s).inner ⟨q, hq⟩ v w)
+            (-2 * ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w) (Ici 0) t ∧
           HasDerivWithinAt (fun s => (co.gInf s).inner q v w)
             (-2 * ricciTensor (co.gInf t) q v w) (Ici 0) t ∧
-          |ricciTensor (sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w -
+          |ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w -
             ricciTensor (co.gInf t) q v w| < ε ∧
-          |derivWithin (fun s => (sourceMetric Φ (co.φ k) s).inner ⟨q, hq⟩ v w)
+          |derivWithin (fun s => (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) s).inner ⟨q, hq⟩ v w)
               (Ici 0) t -
             derivWithin (fun s => (co.gInf s).inner q v w) (Ici 0) t| < ε := by
   have hlim (t : ℝ) (ht : t ∈ Icc 0 θ) :
@@ -408,7 +406,7 @@ theorem standard_closed_source_first_time_jet_converges
         (-2 * ricciTensor (co.gInf t) q v w) (Ici 0) t := by
     rcases eq_or_lt_of_le ht.1 with heq | hpos
     · subst t
-      exact hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo hτ co.gInf hgram hpde q v w
+      exact DifferentialGeometry.Geometry.Metric.Family.hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo hτ co.gInf hgram hpde q v w
     · exact (hpde t ⟨hpos, ht.2.trans_lt hθτ⟩ q v w).hasDerivWithinAt
   intro ε hε
   obtain ⟨k₀, hk₀⟩ := standard_closed_source_ricci_converges Φ hsrc hinit bf co q v w
@@ -441,44 +439,43 @@ noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardClosedLimitRicciLipschitz.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedLimitRicciLipschitz.E3 := EuclideanSpace ℝ (Fin 3)
 
 section Maps
 
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}
-  {S : ℕ → StandardSolution} {x : ℕ → StandardClosedLimitRicciLipschitz.E3}
-  {P : PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
+  {S : ℕ → StandardSolution} {x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedLimitRicciLipschitz.E3}
+  {P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
   (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
 
-local instance StandardClosedLimitRicciLipschitz.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNat : TopologicalSpace P.M := P.topology
-local instance StandardClosedLimitRicciLipschitz.instChartedSpaceE3MEuclideanSpaceRealFinOfNatNat : ChartedSpace StandardClosedLimitRicciLipschitz.E3 P.M := P.charted
-local instance StandardClosedLimitRicciLipschitz.instT2SpaceMEuclideanSpaceRealFinOfNatNat : T2Space P.M := P.t2
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedLimitRicciLipschitz.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNat : TopologicalSpace P.M := P.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedLimitRicciLipschitz.instChartedSpaceE3MEuclideanSpaceRealFinOfNatNat : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedLimitRicciLipschitz.E3 P.M := P.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedLimitRicciLipschitz.instT2SpaceMEuclideanSpaceRealFinOfNatNat : T2Space P.M := P.t2
 local instance instIsManifoldStandardClosedLimitRicciLipschitz : IsManifold (𝓡 3) ∞ P.M := P.smooth
 private local instance : SigmaCompactSpace P.M := P.sigmaCompact
 
-variable (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+variable (hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Φ) (htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ)
 
-local instance StandardClosedLimitRicciLipschitz.instTopologicalSpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-local instance instChartedSpaceStandardClosedLimitRicciLipschitz (j : ℕ) : ChartedSpace StandardClosedLimitRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
-local instance StandardClosedLimitRicciLipschitz.instT2SpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedLimitRicciLipschitz.instTopologicalSpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
+local instance instChartedSpaceStandardClosedLimitRicciLipschitz (j : ℕ) : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedLimitRicciLipschitz.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.StandardClosedLimitRicciLipschitz.instT2SpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
 local instance instIsManifoldSourceDomainStandardClosedLimitRicciLipschitz (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
   sourceDomSigmaOf Φ j (standardClosedPointedMaps_sourceSigma Φ j)
 
 theorem standard_closed_source_limit_ricci_lipschitz
-    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
-    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ) :
+    (hinit : ∀ j, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j 0 = DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j)
+    (bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily Φ) (co : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ) :
     ∃ L : ℝ, 0 ≤ L ∧
       (∀ j : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ,
         ∀ (q : SourceDomain Φ j) (v w : TangentSpace (𝓡 3) q),
-          |ricciTensor (sourceMetric Φ j s) q v w -
-              ricciTensor (sourceMetric Φ j t) q v w| ≤
+          |ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j s) q v w -
+              ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t) q v w| ≤
             L * Real.sqrt (P.metric.inner q.val v v) *
               Real.sqrt (P.metric.inner q.val w w) * |s - t|) ∧
       (∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ,
@@ -495,8 +492,8 @@ theorem standard_closed_source_limit_ricci_lipschitz
   obtain ⟨k, hk⟩ := standard_closed_source_ricci_converges Φ hsrc hinit bf co q v w
     (ε / 2) (by positivity)
   obtain ⟨hq, herror⟩ := hk k le_rfl
-  let us : ℝ := ricciTensor (sourceMetric Φ (co.φ k) s) ⟨q, hq⟩ v w
-  let ut : ℝ := ricciTensor (sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w
+  let us : ℝ := ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) s) ⟨q, hq⟩ v w
+  let ut : ℝ := ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) t) ⟨q, hq⟩ v w
   let vs : ℝ := ricciTensor (co.gInf s) q v w
   let vt : ℝ := ricciTensor (co.gInf t) q v w
   have hsClose : |us - vs| < ε / 2 := herror s hs
@@ -524,39 +521,38 @@ noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardCompactFirstTimeJet.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.E3 := EuclideanSpace ℝ (Fin 3)
 
 section Maps
 
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}
-  {S : ℕ → StandardSolution} {x : ℕ → StandardCompactFirstTimeJet.E3}
-  {P : PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
+  {S : ℕ → StandardSolution} {x : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.E3}
+  {P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
   (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
 
-local instance StandardCompactFirstTimeJet.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNat : TopologicalSpace P.M := P.topology
-local instance StandardCompactFirstTimeJet.instChartedSpaceE3MEuclideanSpaceRealFinOfNatNat : ChartedSpace StandardCompactFirstTimeJet.E3 P.M := P.charted
-local instance StandardCompactFirstTimeJet.instT2SpaceMEuclideanSpaceRealFinOfNatNat : T2Space P.M := P.t2
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNat : TopologicalSpace P.M := P.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.instChartedSpaceE3MEuclideanSpaceRealFinOfNatNat : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.E3 P.M := P.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.instT2SpaceMEuclideanSpaceRealFinOfNatNat : T2Space P.M := P.t2
 local instance instIsManifoldStandardCompactFirstTimeJet : IsManifold (𝓡 3) ∞ P.M := P.smooth
 private local instance : SigmaCompactSpace P.M := P.sigmaCompact
-local instance StandardCompactFirstTimeJet.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfWithTopENatM : IsManifold (𝓡 3) 1 P.M :=
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfWithTopENatM : IsManifold (𝓡 3) 1 P.M :=
   IsManifold.of_le (I := 𝓡 3) (M := P.M) (n := ∞) (by decide)
 
-variable (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+variable (hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Φ) (htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ)
 
-local instance StandardCompactFirstTimeJet.instTopologicalSpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace StandardCompactFirstTimeJet.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
-local instance StandardCompactFirstTimeJet.instT2SpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.instTopologicalSpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
+private local instance (j : ℕ) : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.instT2SpaceSourceDomainEuclideanSpaceRealFinOfNatNat (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
 local instance instIsManifoldSourceDomainStandardCompactFirstTimeJet (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
   sourceDomSigmaOf Φ j (standardClosedPointedMaps_sourceSigma Φ j)
 private local instance (j : ℕ) : TopologicalSpace (TargetDomain Φ j) := targetDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace StandardCompactFirstTimeJet.E3 (TargetDomain Φ j) := targetDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.E3 (TargetDomain Φ j) := targetDomCharted Φ j
 private local instance (j : ℕ) : T2Space (TargetDomain Φ j) := targetDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (TargetDomain Φ j) := targetDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
@@ -565,20 +561,20 @@ private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
 private theorem source_right_equation
     (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ)
     (q : SourceDomain Φ j) (v w : TangentSpace (𝓡 3) q) :
-    HasDerivWithinAt (fun s => (sourceMetric Φ j s).inner q v w)
-      (-2 * ricciTensor (sourceMetric Φ j t) q v w) (Ici 0) t := by
+    HasDerivWithinAt (fun s => (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j s).inner q v w)
+      (-2 * ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t) q v w) (Ici 0) t := by
   have htime : t ∈ (S (φ j)).val.domain :=
     (Icc_subset_lifetimeInterval_iff (S (φ j)).val.lifetime
       (S (φ j)).val.lifetime_pos τ hτ.le).mpr
         (hlt.trans_le (uniformStandardLifetime_le_lifetime (S (φ j)))) ht
   change HasDerivWithinAt
-    (fun s => (Diffeomorph.pullbackMetric
+    (fun s => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       (((S (φ j)).val.metric s).restrictOpen (targetOpen Φ j))
       (sourceTargetDiff Φ j)).inner q v w)
-    (-2 * ricciTensor (Diffeomorph.pullbackMetric
+    (-2 * ricciTensor (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       (((S (φ j)).val.metric t).restrictOpen (targetOpen Φ j))
       (sourceTargetDiff Φ j)) q v w) (Ici 0) t
-  simp_rw [Diffeomorph.pullbackMetric_inner, CheegerGromovCompactness.ricciTensor_pullback,
+  simp_rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ricciTensor_pullback,
     DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen,
     SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply]
   exact (S (φ j)).val.equation t htime _ _ _
@@ -587,42 +583,42 @@ private theorem value_error_of_canonical_sup
     (j : ℕ) (K : Set P.M) (hK : IsCompact K) (hKsrc : K ⊆ Φ.source j)
     (g : ℝ → SmoothRiemannianMetric (𝓡 3) P.M) (t η : ℝ) (hη : 0 ≤ η)
     (herr : (SourceDomainMetricData.ofRestrictPullback
-      (Φ := Φ) (k := j) (hsrc j) (fun _ => sourceMetricRestriction Φ P.metric j) g).derivNormSupOn
+      (Φ := Φ) (k := j) (hsrc j) (fun _ => DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j) g).derivNormSupOn
         (I := 𝓡 3) K 0 t < η)
     (q : P.M) (hq : q ∈ K) (v w : TangentSpace (𝓡 3) q)
     (hv : P.metric.inner q v v ≤ 1) (hw : P.metric.inner q w w ≤ 1) :
-    |(sourceMetric Φ j t).inner ⟨q, hKsrc hq⟩ v w - (g t).inner q v w| ≤ η := by
+    |(DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t).inner ⟨q, hKsrc hq⟩ v w - (g t).inner q v w| ≤ η := by
   let qs : SourceDomain Φ j := ⟨q, hKsrc hq⟩
   have hcompact : IsCompact (sourceCompactSet Φ j K) :=
     sourceCompactSet_isCompact Φ j hK hKsrc
   have hqs : qs ∈ sourceCompactSet Φ j K := hq
-  have hs : metricDerivNormSupOn (sourceCompactSet Φ j K) 0
-      (sourceMetric Φ j t) (sourceMetricRestriction Φ (g t) j)
-        (sourceMetricRestriction Φ P.metric j) < η := by
+  have hs : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (sourceCompactSet Φ j K) 0
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ (g t) j)
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j) < η := by
     exact herr
-  have hn := (derivNorm_le_sup hcompact (le_refl 0)
-    (sourceMetric Φ j t) (sourceMetricRestriction Φ (g t) j)
-      (sourceMetricRestriction Φ P.metric j) hqs).trans_lt hs
-  have hpair := metricDifference_abs_le (sourceMetric Φ j t)
-    (sourceMetricRestriction Φ (g t) j) (sourceMetricRestriction Φ P.metric j) qs v w
-  have hres : (sourceMetricRestriction Φ (g t) j).inner qs v w = (g t).inner q v w := rfl
+  have hn := (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hcompact (le_refl 0)
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ (g t) j)
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j) hqs).trans_lt hs
+  have hpair := DifferentialGeometry.Geometry.Metric.Convergence.metricDifference_abs_le (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t)
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ (g t) j) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j) qs v w
+  have hres : (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ (g t) j).inner qs v w = (g t).inner q v w := rfl
   rw [hres] at hpair
-  have hsv : Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs v v) ≤ 1 := by
+  have hsv : Real.sqrt ((DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j).inner qs v v) ≤ 1 := by
     change Real.sqrt (P.metric.inner q v v) ≤ 1
     simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hv
-  have hsw : Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs w w) ≤ 1 := by
+  have hsw : Real.sqrt ((DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j).inner qs w w) ≤ 1 := by
     change Real.sqrt (P.metric.inner q w w) ≤ 1
     simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hw
-  have hfactor : Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs v v) *
-      Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs w w) ≤ 1 := by
+  have hfactor : Real.sqrt ((DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j).inner qs v v) *
+      Real.sqrt ((DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j).inner qs w w) ≤ 1 := by
     simpa only [one_mul] using mul_le_mul hsv hsw (Real.sqrt_nonneg _) zero_le_one
-  calc |(sourceMetric Φ j t).inner ⟨q, hKsrc hq⟩ v w - (g t).inner q v w|
-      ≤ metricDerivNorm 0 (sourceMetric Φ j t) (sourceMetricRestriction Φ (g t) j)
-          (sourceMetricRestriction Φ P.metric j) qs *
-            Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs v v) *
-              Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs w w) := hpair
-    _ ≤ η * Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs v v) *
-        Real.sqrt ((sourceMetricRestriction Φ P.metric j).inner qs w w) :=
+  calc |(DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t).inner ⟨q, hKsrc hq⟩ v w - (g t).inner q v w|
+      ≤ DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm 0 (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j t) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ (g t) j)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j) qs *
+            Real.sqrt ((DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j).inner qs v v) *
+              Real.sqrt ((DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j).inner qs w w) := hpair
+    _ ≤ η * Real.sqrt ((DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j).inner qs v v) *
+        Real.sqrt ((DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j).inner qs w w) :=
       mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right hn.le (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
     _ ≤ η * 1 := by
@@ -630,12 +626,12 @@ private theorem value_error_of_canonical_sup
     _ = η := by ring
 
 theorem standard_closed_source_first_time_jet_converges_on_compacts
-    (hinit : ∀ j, sourceMetric Φ j 0 = sourceMetricRestriction Φ P.metric j)
-    (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ)
-    (hgram : ∀ (q : P.M) (i j : Fin (Module.finrank ℝ StandardCompactFirstTimeJet.E3)),
+    (hinit : ∀ j, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ j 0 = DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction Φ P.metric j)
+    (bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily Φ) (co : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData Φ P.metric bf hsrc 0 τ)
+    (hgram : ∀ (q : P.M) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
-        (Icc 0 τ ×ˢ (trivializationAt StandardCompactFirstTimeJet.E3 (TangentSpace (𝓡 3)) q).baseSet))
+        (fun p : ℝ × P.M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
+        (Icc 0 τ ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCompactFirstTimeJet.E3 (TangentSpace (𝓡 3)) q).baseSet))
     (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : P.M) (v w : TangentSpace (𝓡 3) q),
       HasDerivAt (fun s => (co.gInf s).inner q v w)
         (-2 * ricciTensor (co.gInf t) q v w) t)
@@ -646,13 +642,13 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
           P.metric.inner q v v ≤ 1 → P.metric.inner q w w ≤ 1 →
           ∀ t ∈ Icc 0 θ,
             HasDerivWithinAt
-              (fun s => (sourceMetric Φ (co.φ k) s).inner ⟨q, hKsrc hq⟩ v w)
-              (-2 * ricciTensor (sourceMetric Φ (co.φ k) t) ⟨q, hKsrc hq⟩ v w)
+              (fun s => (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) s).inner ⟨q, hKsrc hq⟩ v w)
+              (-2 * ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) t) ⟨q, hKsrc hq⟩ v w)
               (Ici 0) t ∧
             HasDerivWithinAt (fun s => (co.gInf s).inner q v w)
               (-2 * ricciTensor (co.gInf t) q v w) (Ici 0) t ∧
             |derivWithin
-                (fun s => (sourceMetric Φ (co.φ k) s).inner ⟨q, hKsrc hq⟩ v w)
+                (fun s => (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) s).inner ⟨q, hKsrc hq⟩ v w)
                 (Ici 0) t -
               derivWithin (fun s => (co.gInf s).inner q v w) (Ici 0) t| < ε := by
   obtain ⟨L, hL, hsource, hlimit⟩ :=
@@ -670,7 +666,7 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
     nlinarith
   let η : ℝ := ε * h / 8
   have hη : 0 < η := by positivity
-  obtain ⟨kc, hkc⟩ := restrictPullback_derivNormSupOn_tendsto_zero Φ P.metric bf hsrc
+  obtain ⟨kc, hkc⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.restrictPullback_derivNormSupOn_tendsto_zero Φ P.metric bf hsrc
     0 τ co co.gInf (fun _ _ => rfl) K hK 0 η hη
   obtain ⟨kg, hkg⟩ := bf.grow_cover K hK
   refine ⟨max kc kg, ?_⟩
@@ -682,8 +678,8 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
   refine ⟨hKsrc, ?_⟩
   intro q hq v w hv hw
   let qs : SourceDomain Φ (co.φ k) := ⟨q, hKsrc hq⟩
-  let f : ℝ → ℝ := fun r => (sourceMetric Φ (co.φ k) r).inner qs v w
-  let f' : ℝ → ℝ := fun r => -2 * ricciTensor (sourceMetric Φ (co.φ k) r) qs v w
+  let f : ℝ → ℝ := fun r => (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) r).inner qs v w
+  let f' : ℝ → ℝ := fun r => -2 * ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) r) qs v w
   let g : ℝ → ℝ := fun r => (co.gInf r).inner q v w
   let g' : ℝ → ℝ := fun r => -2 * ricciTensor (co.gInf r) q v w
   have hfdAll (r : ℝ) (hr : r ∈ Icc 0 τ) : HasDerivWithinAt f (f' r) (Ici 0) r :=
@@ -698,7 +694,7 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
   have hgd (r : ℝ) (hr : r ∈ Ico 0 τ) : HasDerivWithinAt g (g' r) (Ici 0) r := by
     rcases eq_or_lt_of_le hr.1 with heq | hpos
     · subst r
-      exact hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo hτ co.gInf hgram hpde q v w
+      exact DifferentialGeometry.Geometry.Metric.Family.hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo hτ co.gInf hgram hpde q v w
     · exact (hpde r ⟨hpos, hr.2⟩ q v w).hasDerivWithinAt
   have hsv : Real.sqrt (P.metric.inner q v v) ≤ 1 := by
     simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hv
@@ -714,8 +710,8 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
       |f' s - f' t| ≤ M * |s - t| := by
     have hr := (hsource (co.φ k) s hs t ht qs v w).trans (hunit |s - t| (abs_nonneg _))
     have hh2 := mul_le_mul_of_nonneg_left hr (by norm_num : (0 : ℝ) ≤ 2)
-    change |-2 * ricciTensor (sourceMetric Φ (co.φ k) s) qs v w -
-      (-2 * ricciTensor (sourceMetric Φ (co.φ k) t) qs v w)| ≤ _
+    change |-2 * ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) s) qs v w -
+      (-2 * ricciTensor (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ (co.φ k) t) qs v w)| ≤ _
     rw [← mul_sub, abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
     simpa only [M, mul_assoc] using hh2
   have hgl (s : ℝ) (hs : s ∈ Icc 0 τ) (t : ℝ) (ht : t ∈ Icc 0 τ) :

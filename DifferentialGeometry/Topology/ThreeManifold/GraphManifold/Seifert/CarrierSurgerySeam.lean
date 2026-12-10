@@ -14,12 +14,12 @@ noncomputable section
 
 open Set Topology TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
 variable {C : CompactCarrier.{u}}
 
@@ -576,4 +576,4 @@ theorem surgerySignedSeam_positive (P : TorusPairing C)
   · rw [P.surgerySignedSeam_apply hd j (t, s) ⟨(by linarith), hs1⟩]
     simp only [surgerySeamMap, hzero, ↓reduceIte, halfSpaceOneLift_eq_halfSpacePoint_of_nonneg s hs]
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing

@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
@@ -25,11 +25,11 @@ universe u
 
 theorem exists_stage_unit_window_jets (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K) :
     ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
-      ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier)
+      ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier)
         (U : TopologicalSpace.Opens P.Carrier),
         (U : Set P.Carrier) = riemannianBallOf g p 1 →
-      ∀ B : SolutionFamily (I := ThreeModel) (M := U),
-        IsSolutionOn B (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) → B.metric 0 = g.restrictOpen U →
+      ∀ B : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+        IsSolutionOn B (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) → B.metric 0 = g.restrictOpen U →
         (∀ s ∈ Icc (-θ) 0, ∀ x : U, curvDerivNormSq 0 (B.metric s) x ≤ K ^ 2) →
       ∃ pU : U, pU.val = p ∧
         (∀ m : ℕ, ∀ s ∈ Icc (-(θ / 2)) 0,
@@ -47,7 +47,7 @@ theorem exists_stage_unit_window_jets (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K) :
   refine ⟨J, fun m => le_max_left _ _, ?_⟩
   intro P g p U hU B hB hzero hRm
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hp : p ∈ U := by
     change p ∈ (U : Set P.Carrier)
     rw [hU]
@@ -73,7 +73,7 @@ theorem exists_stage_unit_window_jets (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K) :
     have hb : curvDerivNorm m (B.metric s) x ≤ D m := by
       have hh := hshi m s (by simpa only [add_zero, neg_div] using hs) x
         (by simpa only [show (1 / 2 : ℝ) / 4 = 1 / 8 by norm_num] using hx)
-      simpa [D, ThreeSpace] using hh
+      simpa [D, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using hh
     exact hb.trans (le_max_right _ _)
   refine ⟨pU, rfl, hinner, ?_⟩
   intro m s hs x hx
@@ -91,12 +91,12 @@ theorem exists_stage_unit_window_jets (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K) :
   exact hxU.le
 
 theorem exists_prepared_traced_window_pinching_and_jets
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ θ K : ℝ, ∀ hθ : 0 < θ, 0 < K →
       ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
         ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-          (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+          (chain : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
           F.tower = chain.tower → ∀ n : ℕ,
         let H := (F.tower.history n).toHistory
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
@@ -110,8 +110,8 @@ theorem exists_prepared_traced_window_pinching_and_jets
             (U : Set (H.stageAt t).Carrier) =
               riemannianBallOf (H.stageMetric (H.activeStage t) t) p (Real.sqrt R)⁻¹ ∧
             (U : Set (H.stageAt t).Carrier) = riemannianBallOf gN p 1 ∧
-          ∃ B : SolutionFamily (I := ThreeModel) (M := U),
-            IsSolutionOn B (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧ B.metric 0 = gN.restrictOpen U ∧
+          ∃ B : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+            IsSolutionOn B (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧ B.metric 0 = gN.restrictOpen U ∧
             (∀ s ∈ Icc (-θ) 0, ∀ x : U,
               curvDerivNormSq 0 (B.metric s) x ≤ K ^ 2 ∧
               curvatureOperatorLowerBoundAt (B.metric s) x
@@ -155,7 +155,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
@@ -165,12 +165,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_local_flow_of_unit_windows
-    (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel)
+    (X : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (θ : ℝ) (hθ : 0 < θ) (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Lambda : ℕ → ℝ)
     (hLambdaTop : Tendsto Lambda atTop atTop)
@@ -179,8 +179,8 @@ theorem exists_local_flow_of_unit_windows
       ∃ U : TopologicalSpace.Opens (X.obj n).M,
         (U : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint 1 ∧
-      ∃ B : SolutionFamily (I := ThreeModel) (M := U),
-        IsSolutionOn B (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧ B.metric 0 = (X.obj n).metric.restrictOpen U ∧
+      ∃ B : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+        IsSolutionOn B (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧ B.metric 0 = (X.obj n).metric.restrictOpen U ∧
         (∀ s ∈ Icc (-θ) 0, ∀ x : U,
           curvatureOperatorLowerBoundAt (B.metric s) x
             (metricAlgebraicCurvatureTensorAt (B.metric s) x)
@@ -189,26 +189,26 @@ theorem exists_local_flow_of_unit_windows
           x.val ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint (1 / 16) →
             curvDerivNorm m (B.metric s) x ≤ J m)
     (f : ℕ → ℕ) (hf : StrictMono f)
-    (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps X Pl f) (M : MetricConvergenceData maps)
+    (Pl : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (maps : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps X Pl f) (M : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData maps)
     (hcanonical : ∀ n, M.domain n =
-      CanonicalMetricCompactness.canonicalSourceData maps n) :
+      DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData maps n) :
     ∃ V : TopologicalSpace.Opens Pl.M, Pl.basepoint ∈ V ∧ PathConnectedSpace V ∧
       IsCompact (closure (V : Set Pl.M)) ∧
       ∃ N : ℕ, (∀ n, closure (V : Set Pl.M) ⊆ maps.source (n + N)) ∧
-      ∃ G : ℝ → SmoothRiemannianMetric ThreeModel V,
+      ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V,
         G 0 = Pl.metric.restrictOpen V ∧
-        IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-(θ / 2)) 0 (neg_nonpos.mpr (half_pos hθ).le)) ∧
+        IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-(θ / 2)) 0 (neg_nonpos.mpr (half_pos hθ).le)) ∧
         ∀ s ∈ Icc (-(θ / 2)) 0, ∀ x : V,
           metricAlgebraicCurvatureTensorAt (G s) x ∈
             algebraicCurvatureOperatorNonnegativeCone := by
   let U : ∀ n, TopologicalSpace.Opens (X.obj n).M := fun n => Classical.choose (hdata n)
-  let B : ∀ n, SolutionFamily (I := ThreeModel) (M := U n) :=
+  let B : ∀ n, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U n) :=
     fun n => Classical.choose ((Classical.choose_spec (hdata n)).2)
   have hUnorm (n : ℕ) : (U n : Set (X.obj n).M) =
       riemannianBallOf (X.obj n).metric (X.obj n).basepoint 1 :=
     (Classical.choose_spec (hdata n)).1
-  have hB (n : ℕ) : IsSolutionOn (B n) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) :=
+  have hB (n : ℕ) : IsSolutionOn (B n) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) :=
     (Classical.choose_spec ((Classical.choose_spec (hdata n)).2)).1
   have hzero (n : ℕ) : (B n).metric 0 = (X.obj n).metric.restrictOpen (U n) :=
     (Classical.choose_spec ((Classical.choose_spec (hdata n)).2)).2.1
@@ -235,7 +235,7 @@ theorem exists_local_flow_of_unit_windows
   let maps' := maps.compSubseq shift hshift
   let M' := M.compSubseq shift hshift
   have hcanonical' (n : ℕ) : M'.domain n =
-      CanonicalMetricCompactness.canonicalSourceData maps' n := by
+      DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData maps' n := by
     change (M.domain (shift n)).compSubseq shift hshift n = _
     rw [hcanonical (shift n)]
     rfl
@@ -250,26 +250,26 @@ theorem exists_local_flow_of_unit_windows
     exact (hsmallImage n x).trans_le
       (ENNReal.ofReal_le_ofReal (by norm_num : (1 / 16 : ℝ) ≤ 1))
   let Ψ (n : ℕ) : V → U (f (shift n)) := fun x => ⟨maps'.map n x.val, hmem n x⟩
-  have hΨ (n : ℕ) : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (Ψ n) := by
+  have hΨ (n : ℕ) : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Ψ n) := by
     intro x
     apply isLocalDiffeomorphAt_subtypeCodRestrict (hmem n)
     exact isLocalDiffeomorph_restrict_open V
       (fun z => (maps'.partialDiffeomorph n).isLocalDiffeomorphAt
-        ThreeModel ThreeModel ∞ (hsource n z.property)) x
+        DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (hsource n z.property)) x
   let S (n : ℕ) := (B (f (shift n))).localPullback (Ψ n) (hΨ n)
-  have hS (n : ℕ) : IsSolutionOn (S n) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) := by
+  have hS (n : ℕ) : IsSolutionOn (S n) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) := by
     let : SigmaCompactSpace (U (f (shift n))) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (U (f (shift n))).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (U (f (shift n))).isOpen)
     exact (hB (f (shift n))).localPullback (Ψ n) (hΨ n)
-  have hterminal (n : ℕ) (x : V) (v w : TangentSpace ThreeModel x) :
+  have hterminal (n : ℕ) (x : V) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
       ((S n).metric 0).inner x v w =
         (X.obj (f (shift n))).metric.inner (maps'.partialDiffeomorph n x)
-          (mfderiv ThreeModel ThreeModel (maps'.partialDiffeomorph n) x v)
-          (mfderiv ThreeModel ThreeModel (maps'.partialDiffeomorph n) x w) := by
-    have hd : mfderiv ThreeModel ThreeModel (Ψ n) x =
-        mfderiv ThreeModel ThreeModel (maps'.partialDiffeomorph n) x := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.partialDiffeomorph n) x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.partialDiffeomorph n) x w) := by
+    have hd : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Ψ n) x =
+        mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (maps'.partialDiffeomorph n) x := by
       rw [← DifferentialGeometry.mfderiv_subtypeVal_comp
-        (I := ThreeModel) (J := ThreeModel) (Ψ n) x]
+        (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (Ψ n) x]
       exact DifferentialGeometry.mfderiv_restrict_open (maps'.partialDiffeomorph n) V x
     change (localPullMetric ((B (f (shift n))).metric 0) (Ψ n) (hΨ n)).inner x v w = _
     rw [hzero (f (shift n)), localPullMetric_inner,
@@ -319,9 +319,9 @@ theorem exists_local_flow_of_unit_windows
     G, hGzero, hGsol, hGnonnegative⟩
 
 theorem guard_stageLocalFlow
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (chain : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = chain.tower) (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K)
     (idx : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (idx n)).toHistory.horizon)
@@ -331,23 +331,23 @@ theorem guard_stageLocalFlow
       (Real.sqrt (R n))⁻¹ (θ / R n) (K * R n))
     (hage : Tendsto (fun n => (t n : ℝ) * R n) atTop atTop)
     (f : ℕ → ℕ) (hf : StrictMono f)
-    (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps
+    (Pl : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (maps : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun n =>
           { M := ((F.tower.history (idx n)).toHistory.stageAt (t n)).Carrier
             basepoint := y n
             metric := scaleMetric (R n) (hR n)
               ((F.tower.history (idx n)).toHistory.stageMetric
                 ((F.tower.history (idx n)).toHistory.activeStage (t n)) (t n)) } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData maps)
-    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) :
+        DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData maps)
+    (hcanonical : ∀ n, M.domain n = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData maps n) :
     ∃ V : TopologicalSpace.Opens Pl.M, Pl.basepoint ∈ V ∧ PathConnectedSpace V ∧
       IsCompact (closure (V : Set Pl.M)) ∧
       ∃ N : ℕ, (∀ n, closure (V : Set Pl.M) ⊆ maps.source (n + N)) ∧
-      ∃ G : ℝ → SmoothRiemannianMetric ThreeModel V,
+      ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V,
         G 0 = Pl.metric.restrictOpen V ∧
-        IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-(θ / 2)) 0 (neg_nonpos.mpr (half_pos hθ).le)) ∧
+        IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed (-(θ / 2)) 0 (neg_nonpos.mpr (half_pos hθ).le)) ∧
         ∀ s ∈ Icc (-(θ / 2)) 0, ∀ x : V,
           metricAlgebraicCurvatureTensorAt (G s) x ∈
             algebraicCurvatureOperatorNonnegativeCone := by
@@ -373,8 +373,8 @@ theorem guard_stageLocalFlow
           riemannianBallOf (scaleMetric (R n) (hR n)
             ((F.tower.history (idx n)).toHistory.stageMetric
               ((F.tower.history (idx n)).toHistory.activeStage (t n)) (t n))) (y n) 1 ∧
-      ∃ B : SolutionFamily (I := ThreeModel) (M := U),
-        IsSolutionOn B (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧ B.metric 0 = (scaleMetric (R n) (hR n)
+      ∃ B : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+        IsSolutionOn B (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧ B.metric 0 = (scaleMetric (R n) (hR n)
             ((F.tower.history (idx n)).toHistory.stageMetric
               ((F.tower.history (idx n)).toHistory.activeStage (t n)) (t n))).restrictOpen U ∧
         (∀ s ∈ Icc (-θ) 0, ∀ x : U,

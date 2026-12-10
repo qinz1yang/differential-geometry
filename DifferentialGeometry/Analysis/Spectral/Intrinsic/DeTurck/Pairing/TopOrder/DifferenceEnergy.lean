@@ -5,20 +5,16 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Ker
 
 public section
 
-open DifferentialGeometry.TensorMetric (
-  riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise
-  riemannianFiberNormSq_nonneg tensorInnerPointwise tensorInnerPointwise_smul_left
-  tensorInnerPointwise_smul_right tensorInnerPointwise_sq_le_mul)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right tensorInnerPointwise_sq_le_mul)
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
@@ -26,14 +22,11 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -50,7 +43,7 @@ theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRieman
         (∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ T y v w) →
-        metricCauchySchwarzBound (I := I) (M := M) g₀
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ →
         ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
@@ -60,9 +53,9 @@ theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRieman
                 ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) := by
   classical
   let Φ : SmoothCcTensor g₀ 4 2 :=
-    DeTurck.cometricDoubleTraceField (I := I) g₀ 2
+    DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g₀ 2
   obtain ⟨K, hK0, hK⟩ :=
-    exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le
+    OperatorField.exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le
       (I := I) (M := M) g₀ 3 4 2 Φ
   obtain ⟨A, hA0, hA⟩ :=
     exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
@@ -80,12 +73,12 @@ theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRieman
   let Λ := metricComparisonDifferenceEndomorphismField (I := I) (M := M) g₀ g₁
   let W : SmoothCcTensor g₀ 3 4 :=
     covGrad (I := I) (M := M) g₀ 3 3
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 Λ)
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 Λ)
   have hgrid := hA g₁ T htie (le_of_lt hδ) hδ0 hbound 1 x
   have hgrid' :
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
           ((covGrad (I := I) (M := M) g₀ 1 1
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) ≤
+            (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) ≤
         A 1 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
           ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) := by
     dsimp only [Λ]
@@ -130,14 +123,14 @@ theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRieman
           fr ^ 2 *
             riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
               ((covGrad (I := I) (M := M) g₀ 1 1
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) := by
+                (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) := by
       simpa [W, fr] using hslot
     calc
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x (W.toSection x)
           ≤ fr ^ 2 *
               riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
                 ((covGrad (I := I) (M := M) g₀ 1 1
-                  (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) := hslot'
+                  (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) := hslot'
       _ ≤ fr ^ 2 *
           (A 1 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
             ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x)) :=
@@ -148,11 +141,11 @@ theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRieman
   have happ := hK W x
   rw [edgeTermCoeff, SmoothCcTensor.toSection_neg]
   change riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
-      (-((ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2 Φ W).toSection x)) ≤ _
+      (-((OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2 Φ W).toSection x)) ≤ _
   rw [riemannianFiberNormSq_neg_fib (I := I) (M := M) g₀ 3 2 x]
   calc
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
-        ((ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2 Φ W).toSection x)
+        ((OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2 Φ W).toSection x)
         ≤ K * riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           (W.toSection x) := happ
     _ ≤ K * (fr ^ 2 * A 1 *
@@ -176,7 +169,7 @@ private theorem edgePair_point_le
     (hC0 : 0 ≤ C) (hδ0 : 0 ≤ δ)
     (hT : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
-          ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) ≤
+          ((Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) ≤
         (Module.finrank ℝ E : ℝ) ^ 2 * δ ^ 2)
     (hF : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
@@ -185,19 +178,19 @@ private theorem edgePair_point_le
           ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x))
     (x : M) :
     |tensorInnerPointwise (I := I) (M := M) g₀ 0 2 x
-        ((ccTensor02Symm (I := I) (M := M) g₀ T).toFun x)
-        ((operatorFieldApply (I := I) (M := M) g₀ 3 2
+        ((Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ T).toFun x)
+        ((OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
           (edgeTermCoeff (I := I) (M := M) g₀ g₁)
           (iteratedCovGrad (I := I) g₀ 0 2 1 T)).toFun x)| ≤
       (Module.finrank ℝ E : ℝ) * C * δ *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
           ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) := by
   classical
-  let S := (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x
+  let S := (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ T).toSection x
   let D := (iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x
   let F := (edgeTermCoeff (I := I) (M := M) g₀ g₁).toSection x
   let U :=
-    (operatorFieldApply (I := I) (M := M) g₀ 3 2
+    (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
       (edgeTermCoeff (I := I) (M := M) g₀ g₁)
       (iteratedCovGrad (I := I) g₀ 0 2 1 T)).toSection x
   let d : ℝ := Module.finrank ℝ E
@@ -214,8 +207,8 @@ private theorem edgePair_point_le
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x U ≤
           riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x F * q := by
       dsimp only [U, F, q]
-      rw [operatorFieldApplication_toSection]
-      exact riemannianFiberNormSq_comp_le_mul
+      rw [OperatorField.Defs.Spectral.operatorFieldApplication_toSection]
+      exact FunctionalAnalysis.TensorField.riemannianFiberNormSq_comp_le_mul
         (I := I) (M := M) g₀ 3 2 x _ _
     calc
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x U
@@ -260,11 +253,11 @@ theorem topOrderDifference_remainder_bound (g₀ : SmoothRiemannianMetric I M) :
         (∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ T y v w) →
-        metricCauchySchwarzBound (I := I) (M := M) g₀
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ →
-        ccTensor02Symm (I := I) (M := M) g₀ T = T →
-        |tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-          (operatorFieldApply (I := I) (M := M) g₀ 3 2
+        Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ T = T →
+        |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
             (edgeTermCoeff (I := I) (M := M) g₀ g₁)
             (iteratedCovGrad (I := I) g₀ 0 2 1 T)).toFun| ≤
           C * δ *
@@ -277,7 +270,7 @@ theorem topOrderDifference_remainder_bound (g₀ : SmoothRiemannianMetric I M) :
   refine ⟨C, hC0, ?_⟩
   intro g₁ T δ hδ hδ0 htie hbound hsymm
   let U : SmoothCcTensor g₀ 0 2 :=
-    operatorFieldApply (I := I) (M := M) g₀ 3 2
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
       (edgeTermCoeff (I := I) (M := M) g₀ g₁)
       (iteratedCovGrad (I := I) g₀ 0 2 1 T)
   let μ := riemannianVolumeMeasure (I := I) (M := M) g₀
@@ -294,10 +287,10 @@ theorem topOrderDifference_remainder_bound (g₀ : SmoothRiemannianMetric I M) :
     rw [hsymm] at h
     simpa [U, C] using h
   have hcross :=
-    DifferentialGeometry.Integral.L2.SmoothCcTensor.integrable_inner_cross
+    DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
       (I := I) (M := M) T U
   have hsqint :=
-    integrable_riemannianFiberNormSq_toSection
+    Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g₀ 0 3
         (iteratedCovGrad (I := I) g₀ 0 2 1 T)
   have hrhsint : Integrable
@@ -305,7 +298,7 @@ theorem topOrderDifference_remainder_bound (g₀ : SmoothRiemannianMetric I M) :
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
           ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x)) μ :=
     hsqint.const_mul (C * δ)
-  unfold tensorL2Inner
+  unfold Integration.L2.Pairing.tensorL2Inner
   calc
     |∫ x, tensorInnerPointwise (I := I) (M := M) g₀ 0 2 x
         (T.toFun x) (U.toFun x) ∂μ|
@@ -322,7 +315,7 @@ theorem topOrderDifference_remainder_bound (g₀ : SmoothRiemannianMetric I M) :
     _ = C * δ *
         ‖SmoothCcTensor.toL2
           (iteratedCovGrad (I := I) g₀ 0 2 1 T)‖ ^ 2 := by
-      rw [← tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+      rw [← Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g₀ 0 3
           (iteratedCovGrad (I := I) g₀ 0 2 1 T)]
       change C * δ *
@@ -337,11 +330,11 @@ theorem topOrderDifference_energy_bound
         (∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ T y v w) →
-        metricCauchySchwarzBound (I := I) (M := M) g₀
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ →
-        ccTensor02Symm (I := I) (M := M) g₀ T = T →
-        tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-            (deTurckPrincipalCometricTerm
+        Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ T = T →
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
+            (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm
               (I := I) (M := M) g₀ g₁ T).toFun ≤
           (δ / (1 - δ) + C * δ) *
             ‖SmoothCcTensor.toL2
@@ -355,23 +348,23 @@ theorem topOrderDifference_energy_bound
   have hres0 := hres g₁ T hδ hδ0 htie hbound hsymm
   have hinner :
       (⟪iteratedCovGrad (I := I) g₀ 0 2 0 T,
-          operatorFieldApply (I := I) (M := M) g₀ 3 2
+          OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
             (edgeTermCoeff (I := I) (M := M) g₀ g₁)
             (iteratedCovGrad (I := I) g₀ 0 2 1 T)⟫_ℝ : ℝ) =
-        tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-          (operatorFieldApply (I := I) (M := M) g₀ 3 2
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
             (edgeTermCoeff (I := I) (M := M) g₀ g₁)
             (iteratedCovGrad (I := I) g₀ 0 2 1 T)).toFun := by
     simpa only [iteratedCovGrad_zero] using
       SmoothCcTensor.inner_def (I := I) (M := M)
       (iteratedCovGrad (I := I) g₀ 0 2 0 T)
-      (operatorFieldApply (I := I) (M := M) g₀ 3 2
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
         (edgeTermCoeff (I := I) (M := M) g₀ g₁)
         (iteratedCovGrad (I := I) g₀ 0 2 1 T))
   rw [hinner] at hibp
   have hresle :
-      tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-          (operatorFieldApply (I := I) (M := M) g₀ 3 2
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
             (edgeTermCoeff (I := I) (M := M) g₀ g₁)
             (iteratedCovGrad (I := I) g₀ 0 2 1 T)).toFun ≤
         C * δ *
@@ -389,13 +382,13 @@ theorem principalDifference_pairing_half_bound
         (∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w +
             ccTensorBilinSymm (I := I) g₀ T y v w) →
-        metricCauchySchwarzBound (I := I) (M := M) g₀
+        DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ →
-        ccTensor02Symm (I := I) (M := M) g₀ T = T →
+        Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ T = T →
         δ / (1 - δ) + C * δ ≤ 1 / 2 →
-        tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-          ((rawTensorConnLapSmooth (I := I) g₀ 0 2 T) +
-            deTurckPrincipalCometricTerm
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
+          ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T) +
+            Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm
               (I := I) (M := M) g₀ g₁ T).toFun ≤
           -(1 / 2 : ℝ) *
             ‖SmoothCcTensor.toL2
@@ -407,53 +400,53 @@ theorem principalDifference_pairing_half_bound
   have hgreen :=
     tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
       (I := I) (M := M) g₀ 0 2 T T
-  have hsym := tensorL2Inner_symm (I := I) (M := M) g₀ 0 2
-    (rawTensorConnLapSmooth (I := I) g₀ 0 2 T).toFun T.toFun
+  have hsym := Integration.L2.Pairing.tensorL2Inner_symm (I := I) (M := M) g₀ 0 2
+    (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T).toFun T.toFun
   have hlap :
-      tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-          (rawTensorConnLapSmooth (I := I) g₀ 0 2 T).toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T).toFun =
         -‖SmoothCcTensor.toL2
           (iteratedCovGrad (I := I) g₀ 0 2 1 T)‖ ^ 2 := by
     have hgrad :
-        tensorL2Inner (I := I) (M := M) g₀ 0 3
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 3
             (covGrad (I := I) (M := M) g₀ 0 2 T).toFun
             (covGrad (I := I) (M := M) g₀ 0 2 T).toFun =
           ‖SmoothCcTensor.toL2
             (covGrad (I := I) (M := M) g₀ 0 2 T)‖ ^ 2 := by
-      rw [← DifferentialGeometry.Integral.L2.SmoothCcTensor.inner_def
+      rw [← DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.inner_def
         (I := I) (M := M)
           (covGrad (I := I) (M := M) g₀ 0 2 T)
           (covGrad (I := I) (M := M) g₀ 0 2 T)]
       rw [real_inner_self_eq_norm_sq, SmoothCcTensor.norm_toL2]
     rw [hgrad, hsym] at hgreen
     have hlap' :
-        tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-            (rawTensorConnLapSmooth (I := I) g₀ 0 2 T).toFun =
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T).toFun =
           -‖SmoothCcTensor.toL2
             (covGrad (I := I) (M := M) g₀ 0 2 T)‖ ^ 2 := by
       linarith
     simpa only [iteratedCovGrad_succ, iteratedCovGrad_zero, Nat.add_zero] using hlap'
   have hadd :
-      tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-          ((rawTensorConnLapSmooth (I := I) g₀ 0 2 T) +
-            deTurckPrincipalCometricTerm
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
+          ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T) +
+            Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm
               (I := I) (M := M) g₀ g₁ T).toFun =
-        tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-            (rawTensorConnLapSmooth (I := I) g₀ 0 2 T).toFun +
-          tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-            (deTurckPrincipalCometricTerm
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T).toFun +
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
+            (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm
               (I := I) (M := M) g₀ g₁ T).toFun := by
     rw [SmoothCcTensor.toFun_add]
-    exact tensorL2Inner_add_right (I := I) (M := M) g₀ 0 2 T.toFun
-      (rawTensorConnLapSmooth (I := I) g₀ 0 2 T).toFun
-      (deTurckPrincipalCometricTerm
+    exact Integration.L2.Pairing.tensorL2Inner_add_right (I := I) (M := M) g₀ 0 2 T.toFun
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T).toFun
+      (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm
         (I := I) (M := M) g₀ g₁ T).toFun
-      (DifferentialGeometry.Integral.L2.SmoothCcTensor.integrable_inner_cross
+      (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
         (I := I) (M := M) T
-          (rawTensorConnLapSmooth (I := I) g₀ 0 2 T))
-      (DifferentialGeometry.Integral.L2.SmoothCcTensor.integrable_inner_cross
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T))
+      (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
         (I := I) (M := M) T
-          (deTurckPrincipalCometricTerm
+          (Intrinsic.DeTurck.PrincipalCometric.deTurckPrincipalCometricTerm
             (I := I) (M := M) g₀ g₁ T))
   rw [hadd, hlap]
   have hnorm0 : 0 ≤

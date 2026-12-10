@@ -33,7 +33,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -43,7 +42,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private def lConjugateModelMFDerivAt (f : E → M) (u : E) : E →L[Real] E :=
   (tangentSpaceModelContinuousLinearEquiv (I := I) (f u)).toContinuousLinearMap.comp
@@ -75,7 +74,7 @@ private theorem lConjugate_hasFDerivAt_chart
 omit [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 def IsLConjugate
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real) : Prop :=
   (Z, tau) ∈ lExpPosDom S D T x ∧
     ¬ Function.Injective fun V : E =>
@@ -84,7 +83,7 @@ def IsLConjugate
 omit [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem isLConjugate_iff
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real) :
     IsLConjugate S D T x Z tau ↔
       (Z, tau) ∈ lExpPosDom S D T x ∧
@@ -120,7 +119,7 @@ theorem isLConjugate_iff
 omit [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem isLConjugate_iff_jacobian
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real) :
     IsLConjugate S D T x Z tau ↔
       (Z, tau) ∈ lExpPosDom S D T x ∧
@@ -139,7 +138,7 @@ theorem isLConjugate_iff_jacobian
 omit [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lExpDeriv_inj
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
     (hconj : ¬ IsLConjugate S D T x Z tau) :
@@ -151,7 +150,7 @@ theorem lExpDeriv_inj
 omit [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lExpDeriv_surj
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
     (hconj : ¬ IsLConjugate S D T x Z tau) :
@@ -174,7 +173,7 @@ theorem lExpDeriv_surj
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExp_localDiffeo
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
     (hconj : ¬ IsLConjugate S D T x Z tau) :
@@ -233,7 +232,7 @@ theorem lExp_localDiffeo
     rw [hwritten.fderiv]
     exact ⟨Dmodel, hmodel⟩
   obtain ⟨Psi, hZPsi, hPsiU, hEqPsi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
       (I := 𝓘(Real, E)) (J := I) (n := 1) le_rfl
       (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤))
       hUopen hZU (hfU.of_le (by exact_mod_cast le_top)) hfdinv
@@ -254,7 +253,7 @@ theorem lExp_localDiffeo
         (by simp)
     exact hfW.isInvertible_mfderiv_iff.mp hmfdinv
   obtain ⟨Phi, hZPhi, _hPhiPsi, hEqPhi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       (I := 𝓘(Real, E)) (J := I) Psi.open_source hZPsi hfPsi hinvPsi
   exact ⟨Phi, hZPhi, hEqPhi⟩
 

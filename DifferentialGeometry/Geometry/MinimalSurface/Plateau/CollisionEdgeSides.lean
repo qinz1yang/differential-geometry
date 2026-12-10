@@ -136,7 +136,7 @@ theorem relative_regular_nbhd_sector {f : C(closedDisk, M)} {F : ℂ → M}
     exact image_mono hLA
   obtain ⟨hman, hbd, hint⟩ := hprep.nbhd_data
   exact ⟨h '' A.space, R, IsRelRegularNbhd.of_collapse
-    ((DifferentialGeometry.Topology.Engulfing.isCompact_space_of_finite_faces A hprep.A_finite).image_of_continuousOn hprep.h_cont)
+    ((DifferentialGeometry.Topology.PiecewiseLinear.Approximation.isCompact_space_of_finite_faces A hprep.A_finite).image_of_continuousOn hprep.h_cont)
     hman hbd hint hLN hRc hRm hRfix H hHc hH0 hH1 hHfix hHm, hsc, rfl⟩
 
 def HasAmbientCollar (Nb : Set M) : Prop :=

@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow
 open Bundle Set
 open scoped Manifold ContDiff
@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem sliceMetric_circleProductFlow (hdim : Module.finrank ℝ E = 2) (θ : S1)
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) :
     sliceMetric hdim θ ((circleProductFlow hdim S).metric t) = S.metric t := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w

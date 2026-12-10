@@ -37,12 +37,10 @@ noncomputable section
 
 open Set Metric Filter MeasureTheory Bundle
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
   (modelVolume euclideanUnitBallVolume euclideanUnitBallVolume_pos)
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -55,8 +53,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {X : ℕ → Type u} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H (X i)]
   [∀ i, IsManifold I ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem dimH_gt_two_of_riemannian_noncollapse (hdim : Module.finrank ℝ E = 3)
@@ -64,20 +62,20 @@ theorem dimH_gt_two_of_riemannian_noncollapse (hdim : Module.finrank ℝ E = 3)
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {p : ∀ i, X i} {Y : Type v} [MetricSpace Y] [ProperSpace Y] {q : Y}
     (hconv : PointedGHConverges p q) {v : ℝ} (hv : 0 < v)
-    (hlower : ∀ᶠ i in atTop, ENNReal.ofReal v ≤ ballVolume (g i) (p i) 2)
+    (hlower : ∀ᶠ i in atTop, ENNReal.ofReal v ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g i) (p i) 2)
     (hsec : ∀ᶠ i in atTop, ∀ y ∈ ball (p i) 5, SectionalBoundedBelowAt (g i) y (-1)) :
     2 < dimH (univ : Set Y) := by
   let : ∀ i, MeasurableSpace (X i) := fun i => borel (X i)
-  let μ := fun i => Integral.Measure.riemannianVolumeMeasure I (X i) (g i)
+  let μ := fun i => Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I (X i) (g i)
   have hball (i : ℕ) (x : X i) (r : ℝ) : riemannianBallOf (g i) x r = ball x r := by
     ext y
     change riemannianEDistOf (g i) x y < ENNReal.ofReal r ↔ dist y x < r
     rw [hmetric, dist_comm]
     exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg
-  have hvol (i : ℕ) (x : X i) (r : ℝ) : μ i (ball x r) = ballVolume (g i) x r := by
-    rw [ballVolume, hball]
+  have hvol (i : ℕ) (x : X i) (r : ℝ) : μ i (ball x r) = DifferentialGeometry.Geometry.Measure.ballVolume (g i) x r := by
+    rw [DifferentialGeometry.Geometry.Measure.ballVolume, hball]
   have hω := euclideanUnitBallVolume_pos 3
-  apply Topology.dimH_gt_two_of_noncollapsed hconv μ hv
+  apply DifferentialGeometry.Geometry.Metric.Approximation.dimH_gt_two_of_noncollapsed hconv μ hv
     (show 0 < euclideanUnitBallVolume 3 * Real.exp 2 by positivity)
   · simpa only [hvol] using hlower
   · filter_upwards [hsec] with i hi
@@ -132,7 +130,7 @@ theorem eventually_almost_euclidean_ball [∀ i, ProperSpace (X i)]
     {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1 / 10) :
     ∃ s : ℝ, 0 < s ∧ s < 1 / 4 ∧ ∀ᶠ i in atTop, ∃ y : X i,
       dist y (p i) < 1 / 2 ∧
-      ENNReal.ofReal ((1 - 9 * θ) * euclideanUnitBallVolume 3 * s ^ 3) ≤ ballVolume (g i) y s := by
+      ENNReal.ofReal ((1 - 9 * θ) * euclideanUnitBallVolume 3 * s ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g i) y s := by
   have : CompleteSpace Y := hconv.complete_space
   have hcurves := hconv.arbitrarily_short_curves (fun i x y ε hε =>
     Geometry.Metric.exists_arbitrarily_short_riemannian_curve (g i) (hmetric i) x y hε)

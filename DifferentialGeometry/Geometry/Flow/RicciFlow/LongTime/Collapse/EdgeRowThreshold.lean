@@ -9,6 +9,8 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowSequence
 
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+
 public section
 
 set_option autoImplicit false
@@ -18,21 +20,19 @@ noncomputable section
 open Bundle Set Function Filter Metric Manifold WithLp
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -49,7 +49,7 @@ theorem edgeSourceSlab_disk_bundle_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥
         [ConnectedSpace M] [RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
         [IsRiemannianManifold 𝓘(ℝ, E3) M]
         [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
-        (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEnorm : IsMetricNorm g),
+        (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g),
         ManifoldOrientation (𝓡 3) M 3 → ∀ p : M,
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) →
         (∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) →
@@ -78,7 +78,7 @@ theorem edgeSourceSlab_disk_bundle_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥
           Real.sqrt (g.inner y (gradFun g (fun z => F z / ρ z) y - gradFun g F y)
             (gradFun g (fun z => F z / ρ z) y - gradFun g F y)) ≤ 100 * Δ * Λ) →
         (∀ x ∈ ball p (20 * Δ), infDist x E < 41 / 4 * Δ →
-          ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeRowHeight Δ F ρ) x) →
+          ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (Collapse.edgeRowHeight Δ F ρ) x) →
         LipschitzWith Λ ρ → ρ p = 1 → ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ρ (ball p (100 * Δ)) →
         IsOpen Of → closedBall p (100 * Δ) ⊆ Of → ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ f Of →
         LipschitzWith (Real.toNNReal (1 + σ)) f →
@@ -89,37 +89,37 @@ theorem edgeSourceSlab_disk_bundle_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥
           |mvfderiv 𝓘(ℝ, E3) f x w - ((α.toFun x').fst - (α.toFun x).fst) / dist x x'| < σ) →
         ∃ O : TopologicalSpace.Opens M,
         (O : Set M) ⊆ ball p (20 * Δ) ∧
-        (∀ y ∈ ball p (100 * Δ), |f y| ≤ 4 * Δ → edgeRowHeight Δ F ρ y ≤ 4 * Δ → y ∈ O) ∧
+        (∀ y ∈ ball p (100 * Δ), |f y| ≤ 4 * Δ → Collapse.edgeRowHeight Δ F ρ y ≤ 4 * Δ → y ∈ O) ∧
         ∀ (a₀ b₀ : ℝ), -(4 * Δ) < a₀ → ∀ (h0 : (0 : ℝ) ∈ Ioo a₀ b₀), b₀ < 4 * Δ →
         letI := chartedSpaceTransHomeomorph (M := O) Manifold.euclideanThreeProdHomeomorph
         letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
         ∃ (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => f y))
           (hB : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞
-            (fun y : O => 4 * Δ - edgeRowHeight Δ F ρ y))
-          (hreg : ∀ y : O, f y = 0 → 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y →
+            (fun y : O => 4 * Δ - Collapse.edgeRowHeight Δ F ρ y))
+          (hreg : ∀ y : O, f y = 0 → 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ F ρ y →
             Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) (fun y : O => f y) y))
-          (hregb : ∀ y : O, f y = 0 → 4 * Δ - edgeRowHeight Δ F ρ y = 0 →
+          (hregb : ∀ y : O, f y = 0 → 4 * Δ - Collapse.edgeRowHeight Δ F ρ y = 0 →
             Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-              (fun y : O => ((f y, 4 * Δ - edgeRowHeight Δ F ρ y) : ℝ × ℝ)) y)),
+              (fun y : O => ((f y, 4 * Δ - Collapse.edgeRowHeight Δ F ρ y) : ℝ × ℝ)) y)),
           letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
           let Q₀ : TopologicalSpace.Opens ℝ := ⟨Ioo a₀ b₀, isOpen_Ioo⟩
           Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯
-            {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y}) ∧
-          CompactSpace {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} ∧
-          ConnectedSpace {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} ∧
-          (∃ Θ' : {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} × Q₀ → O,
+            {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ F ρ y}) ∧
+          CompactSpace {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ F ρ y} ∧
+          ConnectedSpace {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ F ρ y} ∧
+          (∃ Θ' : {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ F ρ y} × Q₀ → O,
             ContMDiff ((𝓡∂ (1 + 1)).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ Θ' ∧
-            (∀ p, f (Θ' p) = p.2 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ (Θ' p)) ∧
+            (∀ p, f (Θ' p) = p.2 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ F ρ (Θ' p)) ∧
             (∀ x, Θ' (x, ⟨0, h0⟩) = x) ∧ Injective Θ' ∧
             ∃ O' : Set O, IsOpen O' ∧
-              (∀ y : O, f y ∈ Ioo a₀ b₀ → 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y → y ∈ O') ∧
+              (∀ y : O, f y ∈ Ioo a₀ b₀ → 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ F ρ y → y ∈ O') ∧
               ∃ R : O → O, ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ R O' ∧
                 ∀ (y : O) (hy : f y ∈ Ioo a₀ b₀),
-                  0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y →
-                  ∃ hR : f (R y) = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ (R y),
+                  0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ F ρ y →
+                  ∃ hR : f (R y) = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ F ρ (R y),
                     Θ' (⟨R y, hR⟩, ⟨f y, hy⟩) = y) ∧
-          ∀ y : {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y},
-            (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔ edgeRowHeight Δ F ρ y = 4 * Δ := by
+          ∀ y : {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - Collapse.edgeRowHeight Δ F ρ y},
+            (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔ Collapse.edgeRowHeight Δ F ρ y = 4 * Δ := by
   have hΔ0 : 0 < Δ := by linarith
   obtain ⟨k, rfl⟩ : ∃ k, K = k + 2 := ⟨K - 2, by omega⟩
   have hk : 3 ≤ k := by omega
@@ -261,4 +261,4 @@ theorem edgeSourceSlab_disk_bundle_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥
   rw [hpt i] at hi
   exact hC (φ i) hi
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

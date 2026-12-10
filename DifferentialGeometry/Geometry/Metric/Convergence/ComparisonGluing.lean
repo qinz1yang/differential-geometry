@@ -9,23 +9,22 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Metric.Comparison
+namespace DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [FiniteDimensional ℝ E'] [CompleteSpace E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
 omit [SigmaCompactSpace N] in
-theorem MetricComparisonOn.jet_eq_on_overlap
+theorem jet_eq_on_overlap
     {h₁ h₂ : ℝ → SmoothRiemannianMetric J N}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {K : Set N}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {F : N → M} {K : Set N}
     {l a s b : ℝ} (hla : l ≤ a) (hsb : s ≤ b)
     {order : ℕ} {eps : ℝ}
     (C₁ : MetricComparisonOn h₁ g F K (Icc l s) order eps)
@@ -50,9 +49,9 @@ theorem MetricComparisonOn.jet_eq_on_overlap
     exact ih r hr y hy v
 
 omit [SigmaCompactSpace N] in
-theorem MetricComparisonOn.glue
+theorem glue
     {h₁ h₂ : ℝ → SmoothRiemannianMetric J N}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {K : Set N}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {F : N → M} {K : Set N}
     {l a c s b : ℝ} (hla : l ≤ a) (hac : a < c) (hcs : c < s) (hsb : s ≤ b)
     {order : ℕ} {eps : ℝ}
     (C₁ : MetricComparisonOn h₁ g F K (Icc l s) order eps)
@@ -112,14 +111,14 @@ theorem MetricComparisonOn.glue
     · exact C₂.close p q hpq t ⟨(hac.trans (lt_of_not_ge htc)).le, ht.2⟩ y hy
 
 omit [SigmaCompactSpace N] in
-theorem MetricComparisonOn.congr_reference
+theorem congr_reference
     {h h' : ℝ → SmoothRiemannianMetric J N}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {F : N → M}
     {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U times order eps)
     (heq : EqOn h' h times) :
     Nonempty (MetricComparisonOn h' g F U times order eps) := by
-  let jet : ℕ → ℝ → Tensor0SField (I := J) (M := N) ∞ 2 := fun b s =>
+  let jet : ℕ → ℝ → TensorField.Coordinates.Field.Tensor0SField (I := J) (M := N) ∞ 2 := fun b s =>
     match b with
     | 0 => C.pullback s - metricTensorField (h' s)
     | b + 1 => C.jet (b + 1) s
@@ -154,4 +153,4 @@ theorem MetricComparisonOn.congr_reference
     rw [hj b s hs, heq hs]
     exact C.close a b hab s hs y hy
 
-end DifferentialGeometry.Geometry.Metric.Comparison
+end DifferentialGeometry.Geometry.Neck.MetricComparisonOn

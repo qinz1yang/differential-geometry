@@ -13,8 +13,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -22,8 +22,8 @@ universe u
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 structure ClosedChainOrientedRowsSource (K : ℕ) {T : ClosedStaticThresholds (earlyDataShared K)}
     (R : ClosedStaticRegister (earlyDataShared K) T) {W : CompactCarrier.{u}}
@@ -36,8 +36,7 @@ structure ClosedChainOrientedRowsSource (K : ℕ) {T : ClosedStaticThresholds (e
 section StaticRegisterChainParameterBounds
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 theorem earlyDataShared_P_eq_max (K : ℕ) :
     (earlyDataShared K).P = max 1 (max cgpProfileBound (max sgpProfileBound zeroProfileBound)) :=

@@ -16,7 +16,7 @@ noncomputable section
 
 open Set Function Filter Metric
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.VectorField
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
@@ -27,15 +27,15 @@ theorem contMDiff_collar_derivWithin {n : ℕ}
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {a : ℝ} [Fact ((0 : ℝ) < a)]
     {c : BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) a → A}
-    (hc : ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+    (hc : ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) ∞ c)
     {k : ℕ} (hk : 2 ≤ k) {g : A → F} {O : Set A} (hO : IsOpen O)
     (hg : ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ, F) k g O)
     (hcO : ∀ p : BoundaryManifold (𝓡∂ (n + 1)) A, c (p, ⟨0, le_rfl, (Fact.out : (0 : ℝ) < a).le⟩) ∈ O) :
-    ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, F) 1
+    ContMDiff (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, F) 1
       (fun p => derivWithin (fun t => g (c (p, projIcc 0 a (Fact.out : (0 : ℝ) < a).le t)))
         (Icc 0 a) 0) := by
-  set J := HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)) with hJ
+  set J := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)) with hJ
   have ha : (0 : ℝ) < a := Fact.out
   intro p₀
   set φ := extChartAt J p₀ with hφ
@@ -240,12 +240,12 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
     (hrAz : ∀ x, rA x = 0 ↔ (𝓡∂ (n + 1)).IsBoundaryPoint x)
     {aA : ℝ} [Fact ((0 : ℝ) < aA)]
     {cA : BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) aA → A}
-    (hcA : ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+    (hcA : ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) ∞ cA)
     (hcA0 : ∀ p, cA (p, ⟨0, le_rfl, (Fact.out : (0 : ℝ) < aA).le⟩) = p)
     (hrcA : ∀ q, rA (cA q) = q.2.val)
     {πA : A → BoundaryManifold (𝓡∂ (n + 1)) A}
-    (hπA : ContMDiffOn (𝓡∂ (n + 1)) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ πA
+    (hπA : ContMDiffOn (𝓡∂ (n + 1)) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ πA
       {x | rA x < aA})
     (hπcA : ∀ q : BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) aA, q.2.val < aA → πA (cA q) = q.1)
     (hcπA : ∀ x (hx : rA x < aA), cA (πA x, ⟨rA x, hrA0 x, hx.le⟩) = x)
@@ -253,34 +253,34 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
     (hrBz : ∀ y, rB y = 0 ↔ (𝓡∂ (n + 1)).IsBoundaryPoint y)
     {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     {cB : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B}
-    (hcB : ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+    (hcB : ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) ∞ cB)
     (hcB0 : ∀ q, cB (q, ⟨0, le_rfl, (Fact.out : (0 : ℝ) < aB).le⟩) = q)
     (hrcB : ∀ q, rB (cB q) = q.2.val)
     {πB : B → BoundaryManifold (𝓡∂ (n + 1)) B}
-    (hπB : ContMDiffOn (𝓡∂ (n + 1)) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ πB
+    (hπB : ContMDiffOn (𝓡∂ (n + 1)) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ πB
       {y | rB y < aB})
     (hπcB : ∀ q : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB, q.2.val < aB → πB (cB q) = q.1)
     (hcπB : ∀ y (hy : rB y < aB), cB (πB y, ⟨rB y, hrB0 y, hy.le⟩) = y)
     {N : ℕ} {e : BoundaryManifold (𝓡∂ (n + 1)) B → EuclideanSpace ℝ (Fin N)}
-    (he : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
+    (he : ContMDiff (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
       ∞ e)
     {ret : EuclideanSpace ℝ (Fin N) → BoundaryManifold (𝓡∂ (n + 1)) B}
     {U : Set (EuclideanSpace ℝ (Fin N))} (hU : IsOpen U) (heU : range e ⊆ U)
     (hret : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
-      (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
+      (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
     (hrete : ∀ q, ret (e q) = q)
     {g : A → EuclideanSpace ℝ (Fin N) × ℝ} (hgdef : ∀ x, g x = (e (πB (h x)), rB (h x)))
     (hg : ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℝ) k g
       (h ⁻¹' {y | rB y < aB}))
     {u : BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N)}
     (hudef : ∀ p, u p = e (πB (h p)))
-    (hu : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
+    (hu : ContMDiff (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
       k u)
-    (hui : ∀ p, Injective (mfderiv (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
+    (hui : ∀ p, Injective (mfderiv (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N)) u p))
     {w : BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N) × ℝ}
-    (hw : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
+    (hw : ContMDiff (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℝ) 1 w)
     (hwg : ∀ p, w p = derivWithin
       (fun t => g (cA (p, projIcc 0 aA (Fact.out : (0 : ℝ) < aA).le t))) (Icc 0 aA) 0)
@@ -305,9 +305,9 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
   have hg1 : ∀ x, (g x).1 = e (πB (h x)) := fun x => by rw [hgdef]
   have hg2 : ∀ x, (g x).2 = rB (h x) := fun x => by rw [hgdef]
   obtain ⟨us, hus, husU, husC⟩ := exists_smooth_seq_chart_tendsto_of_contMDiff_normedSpace
-    (I := HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) k hu
+    (I := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) k hu
   obtain ⟨ws₀, hws₀, hws₀U, hws₀C⟩ := exists_smooth_seq_chart_tendsto_of_contMDiff_normedSpace
-    (I := HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 1 hw
+    (I := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 1 hw
   obtain ⟨lm, hlm, hlmle⟩ := DifferentialGeometry.Topology.exists_pos_lt_norm_of_isCompact
     (isCompact_univ (X := BoundaryManifold (𝓡∂ (n + 1)) A)) (hw.continuous.snd).continuousOn
     (fun p _ => (hlam p).ne')
@@ -595,7 +595,7 @@ theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
   have : T2Space B := h.toHomeomorph.symm.isEmbedding.t2Space
   have : CompactSpace B := h.toHomeomorph.compactSpace
   set I := 𝓡∂ (n + 1) with hI
-  set J := HasSmoothBoundary.boundaryModel I with hJ
+  set J := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I with hJ
   rcases isEmpty_or_nonempty (BoundaryManifold I A) with hA | hA
   · let h1 : A ≃ₘ^1⟮I, I⟯ B :=
       { toEquiv := h.toEquiv
@@ -649,7 +649,7 @@ theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
   set u : BoundaryManifold I A → EuclideanSpace ℝ (Fin N) := fun p => e (πB (h p)) with hudef
   have hu : ContMDiff J 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) k u := by
     have h1 : ContMDiff J I k (fun p : BoundaryManifold I A => h p) :=
-      h.contMDiff.comp ((boundaryInclusion_contMDiff (I := I) (M := A)).of_le
+      h.contMDiff.comp ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := A)).of_le
         (by exact_mod_cast le_top))
     have h2 : ContMDiff J J k (fun p : BoundaryManifold I A => πB (h p)) :=
       (hπB.of_le (by exact_mod_cast le_top)).comp_contMDiff h1 (fun p => by

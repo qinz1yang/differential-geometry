@@ -12,7 +12,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Set Topology
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -26,9 +25,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem eventually_ball_subset_of_terminal_ball
     (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ} {T : ℝ}
     (hT : T ∈ J) (hleft : J ∈ 𝓝[<] T)
-    (hcont : DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet
+    (hcont : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet
       (I := I) (M := M) 2 J
-      (fun t x => DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I) (g t) x))
+      (fun t x => DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     (p : M) (U : Set M) {rho R : ℝ} (hrho : 0 < rho) (hrhoR : rho < R)
     (hcompact : IsCompact (riemannianClosedBallOf (g T) p R))
     (hU : riemannianBallOf (g T) p R ⊆ U) :
@@ -42,7 +41,7 @@ theorem eventually_ball_subset_of_terminal_ball
     rw [div_lt_one (by positivity)]
     linarith
   have hq2 : q ^ 2 < 1 := by nlinarith
-  have hcmp := DifferentialGeometry.Geometry.Curvature.eventually_metric_comparison_on_compact
+  have hcmp := DifferentialGeometry.Geometry.Metric.Family.eventually_metric_comparison_on_compact
     g hcont hT hcompact (c := q ^ 2) (C := 2) hq2 (by norm_num)
   have hcmp' : ∀ᶠ t in 𝓝[<] T,
       ∀ x ∈ riemannianClosedBallOf (g T) p R, ∀ v : TangentSpace I x,
@@ -67,7 +66,7 @@ theorem eventually_ball_subset_of_terminal_ball
       ∀ v : TangentSpace I y, q ^ 2 * (g T).inner y v v ≤ (g t).inner y v v := by
     intro y hy v
     exact hcmp_t y hy v
-  have hlow := DifferentialGeometry.Geometry.Riemannian.riemannianEDistOf_le_of_metric_lower_on_ball
+  have hlow := DifferentialGeometry.Geometry.Comparison.riemannianEDistOf_le_of_metric_lower_on_ball
     (g := g T) (h := g t) p x hq0 hbound hdistq
   have hfin : riemannianEDistOf (g t) p x ≠ ⊤ := ne_top_of_lt hx
   have hreal : (riemannianEDistOf (g t) p x).toReal < rho :=

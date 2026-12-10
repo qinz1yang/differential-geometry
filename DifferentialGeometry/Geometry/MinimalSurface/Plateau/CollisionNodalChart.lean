@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Connection.Christoffel
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
 
+open DifferentialGeometry.Geometry.HarmonicMap
+
 public section
 
 set_option autoImplicit false
@@ -17,7 +19,7 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Analytic DifferentialGeometry.Analysis.Elliptic.HarmonicMap
+open DifferentialGeometry.Geometry.Analytic
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -103,7 +105,7 @@ theorem inner_eq_metricCoeff (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   unfold metricCoeff
   rw [mfderiv_symm_comp he hF hz, mfderiv_symm_comp he hF hz, e.left_inv hz]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic in
+open DifferentialGeometry.Geometry.Geodesic.Equation in
 theorem diskMapTension_eq_zero_of_hzero (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     {z : ℂ} (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 2 U z) {p : M}
     (hsrc : U z ∈ (chartAt E p).source)
@@ -123,7 +125,7 @@ theorem diskMapTension_eq_zero_of_hzero (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     (planarTension g U z) = 0
   exact hchart.trans hzero
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates in
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Analysis.Multilinear.Coordinates in
 theorem chart_transfer (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     {F : ℂ → M} {s : Set ℂ} (hs : IsOpen s) (hFs : ∀ z ∈ s, F z ∈ e.source)
@@ -181,7 +183,7 @@ theorem chart_transfer (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       filter_upwards [isOpen_ball.mem_nhds hz.2] with y hy
       rw [metricCoeff_chartAt_eq_inner]
       exact (hg' y (ball_subset_closedBall hy) ξ η).symm
-    refine diskMapTension_eq_zero_of_hzero g' (hXz.of_le DifferentialGeometry.Topology.MorseExistence.two_le_infty) (p := p)
+    refine diskMapTension_eq_zero_of_hzero g' (hXz.of_le DifferentialGeometry.Topology.Morse.Strip.Foundations.two_le_infty) (p := p)
       (by simp [chartAt_self_eq]) ?_
     rw [hY]
     rw [chartChristoffelContraction_eq_christoffelBilin g' p (by simp [chartAt_self_eq]),

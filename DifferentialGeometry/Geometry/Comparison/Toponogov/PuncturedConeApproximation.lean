@@ -24,7 +24,7 @@ theorem exists_finset_radial_cone_approximation
     (hrad : IsRadialFamily z L gamma) (hL : ∀ i, 0 < L i)
     (hmin : ∀ i, ∀ s ∈ Ioc 0 (L i), ∀ t ∈ Ioc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|)
     (hmono : ∀ i j, CoordinatewiseNonincreasingOn (L i) (L j) (radialComparisonAngle gamma i j))
-    (K : AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L gamma i j)
+    (K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L gamma i j)
     (htb : let _ := K.metricSpace; TotallyBounded (univ : Set (Quotient K.setoid)))
     {a b eps : ℝ} (ha : 0 < a) (hab : a ≤ b) (heps : 0 < eps)
     (P : Finset (ι × ℝ)) (hP : ∀ p ∈ P, p.2 ∈ Icc a b) :
@@ -101,7 +101,7 @@ structure PuncturedConeApproximation {M : Type u} [MetricSpace M]
   ray_end : ∀ i, ray i (dist (i.val : UniformSpace.Completion M) q) = (i.val : UniformSpace.Completion M)
   ray_minimizing : ∀ i, ∀ s ∈ Icc 0 (dist (i.val : UniformSpace.Completion M) q),
     ∀ t ∈ Icc 0 (dist (i.val : UniformSpace.Completion M) q), dist (ray i s) (ray i t) = |s - t|
-  angles : AngleKernel {x : M // dist (x : UniformSpace.Completion M) q ∈ Ioo 0 (r / 3)}
+  angles : DifferentialGeometry.Topology.MetricSpace.AngleKernel {x : M // dist (x : UniformSpace.Completion M) q ∈ Ioo 0 (r / 3)}
   angle_eq : ∀ i j, angles.angle i j = limitingRadialAngle
     (fun x => dist (x.val : UniformSpace.Completion M) q) (fun i => ray i) i j
   directions_totallyBounded : let _ := angles.metricSpace
@@ -151,7 +151,7 @@ private theorem exists_punctured_annulus_cone_approximation_data
     (hdir : ∀ {ι : Type u} (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M)),
       (∀ i, 0 < L i) → (∀ i, L i < r / 3) → (∀ i, gamma i 0 = q) →
       (∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|) →
-      ∃ K : AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
+      ∃ K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
         let _ := K.metricSpace
         TotallyBounded (univ : Set (Quotient K.setoid))) :
     let P := {x : M // dist (x : UniformSpace.Completion M) q ∈ Ioo 0 (r / 3)}
@@ -159,7 +159,7 @@ private theorem exists_punctured_annulus_cone_approximation_data
     ∃ gamma : P → C(ℝ, UniformSpace.Completion M),
       (∀ i, gamma i 0 = q) ∧ (∀ i, gamma i (L i) = (i.val : UniformSpace.Completion M)) ∧
       (∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|) ∧
-      ∃ K : AngleKernel P,
+      ∃ K : DifferentialGeometry.Topology.MetricSpace.AngleKernel P,
         (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
         let _ := K.metricSpace
         TotallyBounded (univ : Set (Quotient K.setoid)) ∧
@@ -252,7 +252,7 @@ theorem exists_punctured_annulus_cone_approximation
     (hdir : ∀ {ι : Type u} (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M)),
       (∀ i, 0 < L i) → (∀ i, L i < r / 3) → (∀ i, gamma i 0 = q) →
       (∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|) →
-      ∃ K : AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
+      ∃ K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
         let _ := K.metricSpace
         TotallyBounded (univ : Set (Quotient K.setoid))) :
     Nonempty (PuncturedConeApproximation q r) := by

@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
@@ -20,13 +20,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 namespace SolutionFamily
-theorem hasDerivAt_rpow_mul_volume (S : SolutionFamily (I := I) (M := M))
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.hasDerivAt_rpow_mul_volume (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (α c : ℝ) {t : ℝ} (ht : t ∈ D.regular)
     (hpos : 0 < t + c) :
     HasDerivAt
@@ -54,7 +54,7 @@ theorem hasDerivAt_rpow_mul_volume (S : SolutionFamily (I := I) (M := M))
   simp only [smul_eq_mul, Measure.real_def, Real.rpow_sub_one hpos.ne']
   ring
 
-theorem antitoneOn_rpow_mul_volume (S : SolutionFamily (I := I) (M := M))
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.antitoneOn_rpow_mul_volume (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (α c : ℝ) {J : Set ℝ} (hJ : Convex ℝ J)
     (hcarrier : J ⊆ D.carrier) (hregular : interior J ⊆ D.regular)
     (hpos : ∀ t ∈ J, 0 < t + c)
@@ -62,7 +62,7 @@ theorem antitoneOn_rpow_mul_volume (S : SolutionFamily (I := I) (M := M))
     AntitoneOn
       (fun t : ℝ => (t + c) ^ (-α) *
         (riemannianVolumeMeasure I M (S.metric t) univ).toReal) J := by
-  apply DifferentialGeometry.Integral.Measure.antitoneOn_rpow_mul_volume_of_scalar_lower_bound
+  apply DifferentialGeometry.Analysis.Integration.Measure.Family.antitoneOn_rpow_mul_volume_of_scalar_lower_bound
     (mu := fun t => riemannianVolumeMeasure I M (S.metric t))
     (V := fun t =>
       (riemannianVolumeMeasure I M (S.metric t) univ).toReal)

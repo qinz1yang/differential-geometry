@@ -15,17 +15,17 @@ open Bundle Manifold Set MeasureTheory Filter Function
 open scoped Manifold Topology ContDiff ENNReal NNReal Matrix BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic
+
+namespace Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -34,43 +34,43 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-noncomputable def SmoothScalar.oneSubLapClassical {g : SmoothRiemannianMetric I M}
-    (u : SmoothScalar g) : SmoothScalar g where
+noncomputable def _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.oneSubLapClassical {g : SmoothRiemannianMetric I M}
+    (u : Regularity.SmoothScalar g) : Regularity.SmoothScalar g where
   toFun := u.toFun - ΔG (I := I) g ⟨u.toFun, u.smooth⟩
   smooth := u.smooth.sub (Δ_g_contMDiff (I := I) g ⟨u.toFun, u.smooth⟩)
 
 omit [CompactSpace M] in
-noncomputable def SmoothScalar.laplacian {g : SmoothRiemannianMetric I M}
-    (u : SmoothScalar g) : SmoothScalar g where
+noncomputable def _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.laplacian {g : SmoothRiemannianMetric I M}
+    (u : Regularity.SmoothScalar g) : Regularity.SmoothScalar g where
   toFun := ΔG (I := I) g ⟨u.toFun, u.smooth⟩
   smooth := Δ_g_contMDiff (I := I) g ⟨u.toFun, u.smooth⟩
 
 omit [CompactSpace M] in
-@[simp] lemma SmoothScalar.oneSubLapClassical_toFun
-    {g : SmoothRiemannianMetric I M} (u : SmoothScalar g) :
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.oneSubLapClassical_toFun
+    {g : SmoothRiemannianMetric I M} (u : Regularity.SmoothScalar g) :
     (u.oneSubLapClassical).toFun =
       u.toFun - ΔG (I := I) g ⟨u.toFun, u.smooth⟩ := rfl
 
 omit [CompactSpace M] in
-@[simp] lemma SmoothScalar.laplacian_toFun
-    {g : SmoothRiemannianMetric I M} (u : SmoothScalar g) :
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.laplacian_toFun
+    {g : SmoothRiemannianMetric I M} (u : Regularity.SmoothScalar g) :
     u.laplacian.toFun = ΔG (I := I) g ⟨u.toFun, u.smooth⟩ := rfl
 
 omit [CompactSpace M] in
-@[simp] lemma SmoothScalar.sub_oneSubLapClassical
-    {g : SmoothRiemannianMetric I M} (u : SmoothScalar g) :
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.sub_oneSubLapClassical
+    {g : SmoothRiemannianMetric I M} (u : Regularity.SmoothScalar g) :
     u - u.oneSubLapClassical = u.laplacian := by
-  apply SmoothScalar.ext
+  apply Regularity.SmoothScalar.ext
   funext x
-  simp [SmoothScalar.oneSubLapClassical_toFun]
+  simp [Regularity.SmoothScalar.oneSubLapClassical_toFun]
 
 theorem smoothScalarH1Inner_eq_integral_oneSubLap_mul
     {g : SmoothRiemannianMetric I M}
-    (u v : SmoothScalar g) :
-    smoothScalarH1Inner (I := I) (M := M) u v =
+    (u v : Regularity.SmoothScalar g) :
+    Regularity.smoothScalarH1Inner (I := I) (M := M) u v =
       ∫ x, (u.toFun x - ΔG (I := I) g ⟨u.toFun, u.smooth⟩ x) * v.toFun x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  unfold smoothScalarH1Inner
+  unfold Regularity.smoothScalarH1Inner
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   have hv_cs : HasCompactSupport v.toFun := HasCompactSupport.of_compactSpace _
@@ -125,20 +125,20 @@ theorem smoothScalarH1Inner_eq_integral_oneSubLap_mul
   ring
 
 theorem smoothScalarH1Inner_eq_lpInner_oneSubLap
-    {g : SmoothRiemannianMetric I M} (u v : SmoothScalar g) :
-    smoothScalarH1Inner (I := I) (M := M) u v =
-      ⟪smoothToLp (I := I) (M := M) g u.oneSubLapClassical,
-        smoothToLp (I := I) (M := M) g v⟫_ℝ := by
+    {g : SmoothRiemannianMetric I M} (u v : Regularity.SmoothScalar g) :
+    Regularity.smoothScalarH1Inner (I := I) (M := M) u v =
+      ⟪Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g u.oneSubLapClassical,
+        Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g v⟫_ℝ := by
   rw [smoothScalarH1Inner_eq_integral_oneSubLap_mul]
   rw [L2.inner_def
-    (smoothToLp (I := I) (M := M) g u.oneSubLapClassical)
-    (smoothToLp (I := I) (M := M) g v)]
-  have hae_lhs : (smoothToLp (I := I) (M := M) g u.oneSubLapClassical :
+    (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g u.oneSubLapClassical)
+    (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g v)]
+  have hae_lhs : (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g u.oneSubLapClassical :
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =ᵐ[
       riemannianVolumeMeasure (I := I) (M := M) g]
       u.oneSubLapClassical.toFun :=
     MemLp.coeFn_toLp u.oneSubLapClassical.memLp_two
-  have hae_rhs : (smoothToLp (I := I) (M := M) g v :
+  have hae_rhs : (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g v :
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =ᵐ[
       riemannianVolumeMeasure (I := I) (M := M) g]
       v.toFun :=
@@ -146,7 +146,7 @@ theorem smoothScalarH1Inner_eq_lpInner_oneSubLap
   refine integral_congr_ae ?_
   filter_upwards [hae_lhs, hae_rhs] with x hl hr
   rw [hl, hr]
-  rw [SmoothScalar.oneSubLapClassical_toFun]
+  rw [Regularity.SmoothScalar.oneSubLapClassical_toFun]
   change (u.toFun x - ΔG (I := I) g ⟨u.toFun, u.smooth⟩ x) * v.toFun x =
     @inner ℝ _ _ ((u.toFun - ΔG (I := I) g ⟨u.toFun, u.smooth⟩) x) (v.toFun x)
   rw [Pi.sub_apply]
@@ -156,68 +156,68 @@ theorem smoothScalarH1Inner_eq_lpInner_oneSubLap
   ring
 
 lemma inner_smoothToH1Compl_smoothToH1Compl
-    {g : SmoothRiemannianMetric I M} (u v : SmoothScalar g) :
-    ⟪smoothToH1Compl (I := I) (M := M) g u,
-        smoothToH1Compl (I := I) (M := M) g v⟫_ℝ =
-      smoothScalarH1Inner (I := I) (M := M) u v := by
-  unfold smoothToH1Compl
-  change ⟪((u : H1Compl g) : H1Compl g),
-        ((v : H1Compl g) : H1Compl g)⟫_ℝ =
-      smoothScalarH1Inner (I := I) (M := M) u v
+    {g : SmoothRiemannianMetric I M} (u v : Regularity.SmoothScalar g) :
+    ⟪Regularity.smoothToH1Compl (I := I) (M := M) g u,
+        Regularity.smoothToH1Compl (I := I) (M := M) g v⟫_ℝ =
+      Regularity.smoothScalarH1Inner (I := I) (M := M) u v := by
+  unfold Regularity.smoothToH1Compl
+  change ⟪((u : Regularity.H1Compl g) : Regularity.H1Compl g),
+        ((v : Regularity.H1Compl g) : Regularity.H1Compl g)⟫_ℝ =
+      Regularity.smoothScalarH1Inner (I := I) (M := M) u v
   rw [UniformSpace.Completion.inner_coe (𝕜 := ℝ) u v]
   rfl
 
 lemma innerSL_smoothToH1Compl_smoothToH1Compl
-    {g : SmoothRiemannianMetric I M} (u v : SmoothScalar g) :
-    (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
-        (smoothToH1Compl (I := I) (M := M) g u)
-        (smoothToH1Compl (I := I) (M := M) g v) =
-      smoothScalarH1Inner (I := I) (M := M) u v := by
+    {g : SmoothRiemannianMetric I M} (u v : Regularity.SmoothScalar g) :
+    (innerSL ℝ : Regularity.H1Compl g →L[ℝ] Regularity.H1Compl g →L[ℝ] ℝ)
+        (Regularity.smoothToH1Compl (I := I) (M := M) g u)
+        (Regularity.smoothToH1Compl (I := I) (M := M) g v) =
+      Regularity.smoothScalarH1Inner (I := I) (M := M) u v := by
   rw [innerSL_apply_apply]
   exact inner_smoothToH1Compl_smoothToH1Compl u v
 
 theorem smoothScalar_bilin_eq_lpFunctional_smooth
     {g : SmoothRiemannianMetric I M}
-    (u v : SmoothScalar g) :
-    (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
-        (smoothToH1Compl (I := I) (M := M) g u)
-        (smoothToH1Compl (I := I) (M := M) g v) =
+    (u v : Regularity.SmoothScalar g) :
+    (innerSL ℝ : Regularity.H1Compl g →L[ℝ] Regularity.H1Compl g →L[ℝ] ℝ)
+        (Regularity.smoothToH1Compl (I := I) (M := M) g u)
+        (Regularity.smoothToH1Compl (I := I) (M := M) g v) =
       lpFunctionalCLM (I := I) (M := M) g
-        (smoothToLp (I := I) (M := M) g u.oneSubLapClassical)
-        (smoothToH1Compl (I := I) (M := M) g v) := by
+        (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g u.oneSubLapClassical)
+        (Regularity.smoothToH1Compl (I := I) (M := M) g v) := by
   rw [innerSL_smoothToH1Compl_smoothToH1Compl,
     smoothScalarH1Inner_eq_lpInner_oneSubLap]
-  rw [lpFunctionalCLM_apply, H1ComplToLp_smoothToH1Compl]
+  rw [lpFunctionalCLM_apply, Regularity.LaplacianDomain.H1ComplToLp_smoothToH1Compl]
   exact real_inner_comm _ _
 
 theorem denseRange_smoothToH1Compl (g : SmoothRiemannianMetric I M) :
-    DenseRange (smoothToH1Compl (I := I) (M := M) g) :=
+    DenseRange (Regularity.smoothToH1Compl (I := I) (M := M) g) :=
   _root_.DifferentialGeometry.Analysis.Sobolev.H1.denseRange_smoothToH1Compl
     (I := I) (M := M) g
 
 theorem smoothToH1Compl_bilin_eq_lpFunctional
     {g : SmoothRiemannianMetric I M}
-    (u : SmoothScalar g) (w : H1Compl g) :
-    (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
-        (smoothToH1Compl (I := I) (M := M) g u) w =
+    (u : Regularity.SmoothScalar g) (w : Regularity.H1Compl g) :
+    (innerSL ℝ : Regularity.H1Compl g →L[ℝ] Regularity.H1Compl g →L[ℝ] ℝ)
+        (Regularity.smoothToH1Compl (I := I) (M := M) g u) w =
       lpFunctionalCLM (I := I) (M := M) g
-        (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) w := by
-  let L : H1Compl g → ℝ := fun w =>
-    (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
-      (smoothToH1Compl (I := I) (M := M) g u) w
-  let R : H1Compl g → ℝ := fun w =>
+        (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g u.oneSubLapClassical) w := by
+  let L : Regularity.H1Compl g → ℝ := fun w =>
+    (innerSL ℝ : Regularity.H1Compl g →L[ℝ] Regularity.H1Compl g →L[ℝ] ℝ)
+      (Regularity.smoothToH1Compl (I := I) (M := M) g u) w
+  let R : Regularity.H1Compl g → ℝ := fun w =>
     lpFunctionalCLM (I := I) (M := M) g
-      (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) w
+      (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g u.oneSubLapClassical) w
   change L w = R w
   have hL_cont : Continuous L :=
-    ((innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
-      (smoothToH1Compl (I := I) (M := M) g u)).continuous
+    ((innerSL ℝ : Regularity.H1Compl g →L[ℝ] Regularity.H1Compl g →L[ℝ] ℝ)
+      (Regularity.smoothToH1Compl (I := I) (M := M) g u)).continuous
   have hR_cont : Continuous R :=
     (lpFunctionalCLM (I := I) (M := M) g
-      (smoothToLp (I := I) (M := M) g u.oneSubLapClassical)).continuous
+      (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g u.oneSubLapClassical)).continuous
   have hLR_smooth :
-      L ∘ (smoothToH1Compl (I := I) (M := M) g) =
-        R ∘ (smoothToH1Compl (I := I) (M := M) g) := by
+      L ∘ (Regularity.smoothToH1Compl (I := I) (M := M) g) =
+        R ∘ (Regularity.smoothToH1Compl (I := I) (M := M) g) := by
     funext v
     exact smoothScalar_bilin_eq_lpFunctional_smooth u v
   exact congrFun
@@ -226,15 +226,15 @@ theorem smoothToH1Compl_bilin_eq_lpFunctional
 
 theorem smoothToH1Compl_eq_resolvent_oneSubLap
     {g : SmoothRiemannianMetric I M}
-    (u : SmoothScalar g) :
-    smoothToH1Compl (I := I) (M := M) g u =
-      Laplacian.resolvent (I := I) (M := M) g
-        (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) := by
+    (u : Regularity.SmoothScalar g) :
+    Regularity.smoothToH1Compl (I := I) (M := M) g u =
+      Operator.resolvent (I := I) (M := M) g
+        (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g u.oneSubLapClassical) := by
   apply ext_inner_right ℝ
   intro w
-  rw [show ⟪smoothToH1Compl (I := I) (M := M) g u, w⟫_ℝ =
-        (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
-          (smoothToH1Compl (I := I) (M := M) g u) w from rfl]
+  rw [show ⟪Regularity.smoothToH1Compl (I := I) (M := M) g u, w⟫_ℝ =
+        (innerSL ℝ : Regularity.H1Compl g →L[ℝ] Regularity.H1Compl g →L[ℝ] ℝ)
+          (Regularity.smoothToH1Compl (I := I) (M := M) g u) w from rfl]
   rw [smoothToH1Compl_bilin_eq_lpFunctional u w]
   rw [resolvent_inner_eq_lpFunctional]
   rw [lpFunctionalCLM_apply]
@@ -242,22 +242,22 @@ theorem smoothToH1Compl_eq_resolvent_oneSubLap
 theorem smoothToH1Compl_eq_resolvent_oneSubLap_of_function
     (g : SmoothRiemannianMetric I M)
     (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    smoothToH1Compl (I := I) (M := M) g
+    Regularity.smoothToH1Compl (I := I) (M := M) g
         ⟨u, hu⟩ =
-      Laplacian.resolvent (I := I) (M := M) g
-        (smoothToLp (I := I) (M := M) g
-          (⟨u, hu⟩ : SmoothScalar g).oneSubLapClassical) :=
+      Operator.resolvent (I := I) (M := M) g
+        (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g
+          (⟨u, hu⟩ : Regularity.SmoothScalar g).oneSubLapClassical) :=
   smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M) ⟨u, hu⟩
 
 theorem resolvent_smoothToLp_oneSubLapClassical
-    {g : SmoothRiemannianMetric I M} (u : SmoothScalar g) :
-    Laplacian.resolvent (I := I) (M := M) g
-        (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) =
-      smoothToH1Compl (I := I) (M := M) g u :=
+    {g : SmoothRiemannianMetric I M} (u : Regularity.SmoothScalar g) :
+    Operator.resolvent (I := I) (M := M) g
+        (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g u.oneSubLapClassical) =
+      Regularity.smoothToH1Compl (I := I) (M := M) g u :=
   (smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M) u).symm
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+end Operator
+
+end DifferentialGeometry.Analysis.Elliptic
 
 end

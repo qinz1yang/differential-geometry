@@ -53,25 +53,26 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [T2Space M] (T : TubeSystem M)
 
 section
 
-variable [IsManifold Manifold.ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [PreconnectedSpace M]
+variable [IsManifold CapCore.ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [PreconnectedSpace M]
 
 private theorem spatial_cap_or_whole_with_domain_of_not_spatial_neck
-    {J : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
+    {J : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel) (M := M)}
     {eps C1 C2 t : ℝ} {x : M}
     (W : CanonicalWitness S J eps C1 C2 x t)
     (hchart : W.capTubeHasNeckChart eps)
     (hx : ¬ Nonempty (Geometry.Neck.SpatialNeck (S.metric t) eps x)) :
     Nonempty (Geometry.Neck.PositiveComponent (M := M) univ) ∨
       (∃ z : M, Nonempty (RoundComponent S eps z t univ)) ∨
-      ∃ K : Set M, Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ W.domain.carrier ∧
+      ∃ K : Set M, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧ K ⊆ W.domain.carrier ∧
         riemannianBallOf (S.metric t) x
           (1000 / Real.sqrt (metricScalarAt (S.metric t) x)) ⊆ interior K := by
   cases htag : W.alternative with
@@ -101,27 +102,27 @@ private theorem spatial_cap_or_whole_with_domain_of_not_spatial_neck
       (div_le_div_of_nonneg_right (by norm_num) (Real.sqrt_nonneg _)))
 
 theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
-    {J : RealTimeInterval} (S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M))
+    {J : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel) (M := M))
     {eps C1 C2 t : ℝ} (heps : eps ≤ 1 / 8646)
-    (b : T.Boundary) (R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
+    (b : T.Boundary) (R : PartialDiffeomorph Geometry.Neck.CylinderModel CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
-    (hRzero : ∀ q : Sphere 2, R (q, 0) = T.boundarySphere b q)
+    (hRzero : ∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 0) = T.boundarySphere b q)
     (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
       (⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
         range (T.boundarySphere b))
     {p : M} (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : ℝ) (ha : |a| ≤ 4)
-    (κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
-    (hRone : ∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a))
+    (κ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮DifferentialGeometry.Geometry.Neck.SphereModel, DifferentialGeometry.Geometry.Neck.SphereModel⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
+    (hRone : ∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 1) = nk.map (κ q, a))
     (W : CanonicalWitness S J eps C1 C2 (nk.map (nk.center, a)) t)
     (hchart : W.capTubeHasNeckChart eps)
     (hstopped : ¬ Nonempty (Geometry.Neck.SpatialNeck (S.metric t) eps (nk.map (nk.center, a)))) :
     Nonempty (Geometry.Neck.PositiveComponent (M := M) univ) ∨
       (∃ z : M, Nonempty (RoundComponent S eps z t univ)) ∨
-      (∃ K : Set M, Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ W.domain.carrier ∧
-        frontier K = range (fun q : Sphere 2 => nk.map (q, a)) ∧
+      (∃ K : Set M, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧ K ⊆ W.domain.carrier ∧
+        frontier K = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, a)) ∧
         R '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ K ∧
         T.tube b.1 '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ interior K) ∨
-      ∃ K : Set M, Nonempty (Geometry.Neck.CapCore K) ∧
+      ∃ K : Set M, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
         frontier K = range (T.boundarySphere b) ∧ Disjoint K (T.removedBand b.1) := by
   rcases spatial_cap_or_whole_with_domain_of_not_spatial_neck W hchart hstopped with
     hpos | hround | ⟨U, hcap, hUW, hball⟩
@@ -131,13 +132,13 @@ theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
   have hlevel : |a| < eps⁻¹ := ha.trans_lt
     ((lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small]))
   obtain ⟨K, hK, _, _, hKfront, hKU⟩ :=
-    Geometry.Neck.CapCore.exists_cap_core_side_of_sphere_embedding hcap.some (fun q : Sphere 2 => nk.map (q, a))
+    DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding hcap.some (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, a))
       (nk.isSmoothEmbedding_level hlevel)
       (by
         rintro z ⟨q, rfl⟩
         exact hslab ⟨(q, a), ⟨mem_univ _, abs_le.mp ha⟩, rfl⟩)
-  have hupperRange : range (fun q : Sphere 2 => R (q, 1)) =
-      range (fun q : Sphere 2 => nk.map (q, a)) := by
+  have hupperRange : range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => R (q, 1)) =
+      range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, a)) := by
     ext y
     constructor
     · rintro ⟨q, rfl⟩
@@ -146,7 +147,7 @@ theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
       refine ⟨κ.symm q, ?_⟩
       change R (κ.symm q, 1) = nk.map (q, a)
       rw [hRone, κ.apply_symm_apply]
-  rcases DifferentialGeometry.Topology.ThreeManifold.TubeSystem.closedBand_subset_or_capCore_union_cylinder_cutting_side T hK.some b R hR hRzero
+  rcases DifferentialGeometry.Topology.ThreeManifold.closedBand_subset_or_capCore_union_cylinder_cutting_side T hK.some b R hR hRzero
       hinter (hKfront.trans hupperRange.symm) with hcaptured | hside
   · exact Or.inr (Or.inr (Or.inl ⟨K, hK, hKU.trans (interior_subset.trans hUW),
       hKfront, hcaptured.1, hcaptured.2⟩))
@@ -154,20 +155,21 @@ theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
 
 end
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
+namespace DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
-  [TopologicalSpace D] [TopologicalSpace N] [ChartedSpace ThreeSpace M]
+  [TopologicalSpace D] [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   (E : CutCapTopology M Q D N)
 
 theorem cylinder_subset_image_compl_retainedCore
-    (b : E.tubes.Boundary) (q₀ : Sphere 2)
+    (b : E.tubes.Boundary) (q₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (hb : E.tubes.coreBoundarySphere b q₀ ∉ E.retainedCore)
-    (R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
+    (R : PartialDiffeomorph Geometry.Neck.CylinderModel CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
-    (hRzero : ∀ q : Sphere 2, R (q, 0) = E.tubes.boundarySphere b q)
+    (hRzero : ∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 0) = E.tubes.boundarySphere b q)
     (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
       (⋃ j, E.tubes.tube j '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
         range (E.tubes.boundarySphere b)) :
@@ -182,9 +184,9 @@ theorem cylinder_subset_image_compl_retainedCore
     have hboundary : z ∈ range (E.tubes.boundarySphere b) := hinter ▸ ⟨hz, hclosed⟩
     obtain ⟨r, hr⟩ := hboundary
     exact E.tubes.boundarySphere_mem_core b r (hr ▸ hnot)
-  let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) zero_le_one)
+  let _ : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]))
+      (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) zero_le_one)
   have hpre : IsPreconnected L :=
     (isPreconnected_univ.prod isPreconnected_Icc).image _
       (R.contMDiffOn_toFun.continuousOn.mono hR)
@@ -200,13 +202,13 @@ theorem cylinder_subset_image_compl_retainedCore
   intro z hz
   exact ⟨⟨z, hcore hz⟩, hdiscard hz, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
+end DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 include G in
@@ -214,7 +216,7 @@ private theorem exists_retained_coreComponent_subset_interior_of_closedBand_subs
     (b : (H.event i).transition.trace.tubes.Index)
     {K : Set (H.stage i.castSucc).Carrier}
     (hband : (H.event i).transition.trace.tubes.tube b ''
-      {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K)
+      {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K)
     (hfront : frontier K ⊆ Subtype.val '' (H.event i).transition.trace.retainedCoreᶜ) :
     ∃ z ∈ (H.event i).transition.trace.retainedCore,
       Subtype.val '' connectedComponent z ⊆ interior K := by
@@ -225,11 +227,11 @@ private theorem exists_retained_coreComponent_subset_interior_of_closedBand_subs
     by_cases h : (H.event i).RetainedBoundary (b, false)
     · exact ⟨false, h⟩
     · exact ⟨true, (G.one_retained_side b).mpr h⟩
-  let q : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
+  let q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
   let z : T.core := T.coreBoundarySphere (b, side) q
   have hzret : z ∈ E.retainedCore := hside q
-  have hzK : z.val ∈ K := hband ⟨(q, TubeSystem.boundaryLevel side),
-    by cases side <;> norm_num [TubeSystem.boundaryLevel], rfl⟩
+  have hzK : z.val ∈ K := hband ⟨(q, ThreeManifold.TubeSystem.boundaryLevel side),
+    by cases side <;> norm_num [ThreeManifold.TubeSystem.boundaryLevel], rfl⟩
   have hcomp : connectedComponent z ⊆ E.retainedCore :=
     E.isClopen_retainedCore.connectedComponent_subset hzret
   have hdis : Disjoint (Subtype.val '' connectedComponent z) (frontier K) := by
@@ -249,14 +251,14 @@ theorem exists_late_not_closedBand_subset_canonical_of_discarded_frontier
     {η : ℝ} (hη : 0 < η) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ t ∈ Ioo d (H.time i.succ), ∀ (eps C1 C2 : ℝ) (x : (H.stage i.castSucc).Carrier),
-        ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t,
+        ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t,
           C2 * (((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ + η) <
             (H.event i).incoming.flow.scalar t x →
           ∀ K ⊆ W.domain.carrier,
             frontier K ⊆ Subtype.val '' (H.event i).transition.trace.retainedCoreᶜ →
             ∀ j : (H.event i).transition.trace.tubes.Index,
               ¬ (H.event i).transition.trace.tubes.tube j ''
-                {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K := by
+                {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K := by
   obtain ⟨d, hd, hgap⟩ := G.exists_late_retained_component_scalar_gap hη
   refine ⟨d, hd, ?_⟩
   intro t ht eps C1 C2 x W hhigh K hKW hfront j hband
@@ -280,7 +282,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters) [PreconnectedSpace (H.stage i.castSucc).Carrier]
 
 include G in
@@ -290,19 +292,19 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
-            (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
+            (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
               (⋃ j, (H.event i).transition.trace.tubes.tube j ''
-                {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
+                {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
               range ((H.event i).transition.trace.tubes.boundarySphere b) →
             ∀ (p : (H.stage i.castSucc).Carrier)
               (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
-              ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-                (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
-                ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2
+              ∀ κ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮DifferentialGeometry.Geometry.Neck.SphereModel, DifferentialGeometry.Geometry.Neck.SphereModel⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
+                (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 1) = nk.map (κ q, a)) →
+                ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2
                     (nk.map (nk.center, a)) t,
                   W.capTubeHasNeckChart eps →
                   ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps
@@ -312,7 +314,7 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder
                   Nonempty (Geometry.Neck.PositiveComponent (M := (H.stage i.castSucc).Carrier) univ) ∨
                     (∃ z : (H.stage i.castSucc).Carrier,
                       Nonempty (RoundComponent (H.event i).incoming.flow eps z t univ)) ∨
-                    ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore K) ∧
+                    ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
                       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
                       Disjoint K ((H.event i).transition.trace.tubes.removedBand b.1) := by
   obtain ⟨d, hd, hexclude⟩ :=
@@ -344,7 +346,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 include G in
@@ -359,7 +361,7 @@ theorem exists_late_not_closedBand_subset_of_scalar_comparison
         frontier K ⊆ Subtype.val '' (H.event i).transition.trace.retainedCoreᶜ →
         ∀ j : (H.event i).transition.trace.tubes.Index,
           ¬ (H.event i).transition.trace.tubes.tube j ''
-            {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K := by
+            {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K := by
   classical
   let A := ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹
   have hmarg (j : (H.event i).transition.trace.tubes.Index) :
@@ -394,7 +396,7 @@ theorem exists_late_not_closedBand_subset_of_scalar_comparison
     (hinside ⟨⟨y.val, hycore⟩, ConnectedComponents.coe_eq_coe'.mp hymk, rfl⟩)
   have hcut : (G.neck j).center.val ∈ K := by
     apply hband
-    let q : TubeDomain := ((G.neck j).sphereMark, ⟨0, by norm_num⟩)
+    let q : ThreeManifold.TubeDomain := ((G.neck j).sphereMark, ⟨0, by norm_num⟩)
     refine ⟨q, by norm_num [q], ?_⟩
     rw [G.tube_eq j q (G.tube_in_buffer j q)]
     exact congrArg Subtype.val (G.neck j).marked
@@ -411,12 +413,12 @@ theorem exists_late_not_closedBand_subset_canonical_of_cutting_scale
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ t ∈ Ioo d (H.time i.succ), ∀ (eps C1 C2 : ℝ), C2 ≤ C →
         ∀ (x : (H.stage i.castSucc).Carrier)
-          (W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t),
+          (W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t),
           ∀ K ⊆ W.domain.carrier,
             frontier K ⊆ Subtype.val '' (H.event i).transition.trace.retainedCoreᶜ →
             ∀ j : (H.event i).transition.trace.tubes.Index,
               ¬ (H.event i).transition.trace.tubes.tube j ''
-                {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K := by
+                {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ K := by
   obtain ⟨d, hd, hexclude⟩ :=
     G.exists_late_not_closedBand_subset_of_scalar_comparison (sq_nonneg C) hscale
   refine ⟨d, hd, ?_⟩
@@ -437,7 +439,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters) [PreconnectedSpace (H.stage i.castSucc).Carrier]
 
 include G in
@@ -449,19 +451,19 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder_of_cutting
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 → C2 ≤ C →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
-            (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
+            (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
               (⋃ j, (H.event i).transition.trace.tubes.tube j ''
-                {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
+                {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
               range ((H.event i).transition.trace.tubes.boundarySphere b) →
             ∀ (p : (H.stage i.castSucc).Carrier)
               (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
-              ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-                (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
-                ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2
+              ∀ κ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮DifferentialGeometry.Geometry.Neck.SphereModel, DifferentialGeometry.Geometry.Neck.SphereModel⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
+                (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 1) = nk.map (κ q, a)) →
+                ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2
                     (nk.map (nk.center, a)) t,
                   W.capTubeHasNeckChart eps →
                   ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps
@@ -469,7 +471,7 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder_of_cutting
                   Nonempty (Geometry.Neck.PositiveComponent (M := (H.stage i.castSucc).Carrier) univ) ∨
                     (∃ z : (H.stage i.castSucc).Carrier,
                       Nonempty (RoundComponent (H.event i).incoming.flow eps z t univ)) ∨
-                    ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore K) ∧
+                    ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
                       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
                       Disjoint K ((H.event i).transition.trace.tubes.removedBand b.1) := by
   obtain ⟨d, hd, hexclude⟩ :=
@@ -499,7 +501,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 include G in
@@ -511,27 +513,27 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps : ℝ, eps ≤ 1 / 8646 →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
-            (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
+            (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
               (⋃ j, (H.event i).transition.trace.tubes.tube j ''
-                {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
+                {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
               range ((H.event i).transition.trace.tubes.boundarySphere b) →
             ∀ (p : (H.stage i.castSucc).Carrier)
               (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
-              ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-                (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
+              ∀ κ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮DifferentialGeometry.Geometry.Neck.SphereModel, DifferentialGeometry.Geometry.Neck.SphereModel⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
+                (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 1) = nk.map (κ q, a)) →
                 ∀ U : Set (H.stage i.castSucc).Carrier,
                   (∀ x ∈ U, ∀ y ∈ U,
                     (H.event i).incoming.flow.scalar t x ≤ C * (H.event i).incoming.flow.scalar t y) →
                   (U = connectedComponent (nk.map (nk.center, a)) ∨
-                    ∃ V : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore V) ∧ V ⊆ U ∧
+                    ∃ V : Set (H.stage i.castSucc).Carrier, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore V) ∧ V ⊆ U ∧
                       riemannianBallOf ((H.event i).incoming.flow.metric t) (nk.map (nk.center, a))
                         (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.metric t)
                           (nk.map (nk.center, a)))) ⊆ interior V) →
-                  ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore K) ∧
+                  ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
                       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
                       Disjoint K ((H.event i).transition.trace.tubes.removedBand b.1) := by
   obtain ⟨d, hd, hexclude⟩ := G.exists_late_not_closedBand_subset_of_scalar_comparison hC hscale
@@ -541,7 +543,7 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
   have hdiscard := (H.event i).transition.trace.cylinder_subset_image_compl_retainedCore
     b q₀ hq₀ R hR hRzero hinter
   let _ : LocallyConnectedSpace (H.stage i.castSucc).Carrier :=
-    ChartedSpace.locallyConnectedSpace ThreeSpace (H.stage i.castSucc).Carrier
+    ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (H.stage i.castSucc).Carrier
   have hwhole : U ≠ connectedComponent (nk.map (nk.center, a)) := by
     intro heq
     apply hexclude t ht U hcomparison _ b.1
@@ -558,13 +560,13 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
   have hlevel : |a| < eps⁻¹ := ha.trans_lt
     ((lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small]))
   obtain ⟨K, hK, _, _, hKfront, hKV⟩ :=
-    Geometry.Neck.CapCore.exists_cap_core_side_of_sphere_embedding hV.some (fun q : Sphere 2 => nk.map (q, a))
+    DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding hV.some (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, a))
       (nk.isSmoothEmbedding_level hlevel)
       (by
         rintro z ⟨q, rfl⟩
         exact hslab ⟨(q, a), ⟨mem_univ _, abs_le.mp ha⟩, rfl⟩)
-  have hupperRange : range (fun q : Sphere 2 => R (q, 1)) =
-      range (fun q : Sphere 2 => nk.map (q, a)) := by
+  have hupperRange : range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => R (q, 1)) =
+      range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q, a)) := by
     ext y
     constructor
     · rintro ⟨q, rfl⟩
@@ -573,7 +575,7 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
       refine ⟨κ.symm q, ?_⟩
       change R (κ.symm q, 1) = nk.map (q, a)
       rw [hRone, κ.apply_symm_apply]
-  rcases DifferentialGeometry.Topology.ThreeManifold.TubeSystem.closedBand_subset_or_capCore_union_cylinder_cutting_side (H.event i).transition.trace.tubes
+  rcases DifferentialGeometry.Topology.ThreeManifold.closedBand_subset_or_capCore_union_cylinder_cutting_side (H.event i).transition.trace.tubes
       hK.some b R hR hRzero hinter (hKfront.trans hupperRange.symm) with hcaptured | hside
   · exfalso
     apply hexclude t ht K (fun x hx y hy =>
@@ -593,24 +595,24 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_cutting_scale
       ∀ t ∈ Ioo d (H.time i.succ), ∀ eps C1 C2 : ℝ, eps ≤ 1 / 8646 → C2 ≤ C →
         ∀ b : (H.event i).transition.trace.tubes.Boundary,
           ¬ (H.event i).RetainedBoundary b →
-          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
+          ∀ R : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder (H.stage i.castSucc).Carrier ∞,
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source →
-            (∀ q : Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
+            (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 0) = (H.event i).transition.trace.tubes.boundarySphere b q) →
             R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
               (⋃ j, (H.event i).transition.trace.tubes.tube j ''
-                {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
+                {q : ThreeManifold.TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
               range ((H.event i).transition.trace.tubes.boundarySphere b) →
             ∀ (p : (H.stage i.castSucc).Carrier)
               (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
-              ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
-                (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
-                ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2
+              ∀ κ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮DifferentialGeometry.Geometry.Neck.SphereModel, DifferentialGeometry.Geometry.Neck.SphereModel⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
+                (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, R (q, 1) = nk.map (κ q, a)) →
+                ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2
                     (nk.map (nk.center, a)) t,
                   W.capTubeHasNeckChart eps →
                   ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps
                     (nk.map (nk.center, a))) →
-                  ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore K) ∧
+                  ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K) ∧
                       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
                       Disjoint K ((H.event i).transition.trace.tubes.removedBand b.1) := by
   obtain ⟨d, hd, hside⟩ :=

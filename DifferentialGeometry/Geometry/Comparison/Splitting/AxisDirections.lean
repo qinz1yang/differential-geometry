@@ -20,8 +20,8 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -322,8 +322,8 @@ noncomputable section
 open Bundle Set Function Filter Metric Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -352,7 +352,7 @@ end DifferentialGeometry.Geometry.Comparison
 variable {S : Type*} [TopologicalSpace S] [ChartedSpace E2 S]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N]
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
 theorem mvfderiv_snd_comp_symm_mfderiv {m : WithTop ℕ∞} (hm : m ≠ 0)
     (Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N m) {F : S → ℝ} (Δ : ℝ)
@@ -377,7 +377,7 @@ theorem mvfderiv_snd_comp_symm_mfderiv {m : WithTop ℕ∞} (hm : m ≠ 0)
   have happ := congrArg (fun A : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) p →L[ℝ] ℝ => A Y) hchain
   exact happ.symm
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -438,7 +438,7 @@ theorem gradient_clause_of_product {N W S : Type} [MetricSpace N]
     exact h
   have hd : mvfderiv 𝓘(ℝ, E3) (fun y => Δ * F (Θ.symm y).2) (Θ p) X =
       Δ * mvfderiv (𝓡 2) F p.2 Y.2 := by
-    rw [← DifferentialGeometry.Geometry.Collapse.mvfderiv_snd_comp_symm_mfderiv hm0 Θ Δ p hFd Y, hXY]
+    rw [← DifferentialGeometry.Geometry.Comparison.Splitting.mvfderiv_snd_comp_symm_mfderiv hm0 Θ Δ p hFd Y, hXY]
   have hi : G.inner (Θ p) v X = κ.inner p.2 u Y.2 := by
     rw [G.symm, ← hXY]
     exact (hinner Y.1 Y.2).trans (κ.symm _ _ _)

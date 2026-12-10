@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Function
 open scoped ContDiff
-open DifferentialGeometry.Topology.SelfAttachment
+open DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
 
 section
 
@@ -113,11 +113,11 @@ def stretchedUpperBand (p : BandCollarMapsDomain n) : Band (n := n) :=
   (a.symm p.1, ⟨min 1 (collarStretch p.2),
     le_min (by norm_num) (by linarith [(collarStretch_mem_Icc p.2.property).1]), min_le_left _ _⟩)
 
-def stretchedLowerCollar (p : BandCollarMapsDomain n) : SelfAttachment.Quotient c d hdisj a :=
+def stretchedLowerCollar (p : BandCollarMapsDomain n) : ThreeManifold.SelfAttachment.Defs.Quotient c d hdisj a :=
   if collarStretch p.2 ≤ 1 then bandInclusion c d hdisj a (stretchedLowerBand p)
   else coreInclusion c d hdisj a (stretchedFirstCore c d hdisj p)
 
-def stretchedUpperCollar (p : BandCollarMapsDomain n) : SelfAttachment.Quotient c d hdisj a :=
+def stretchedUpperCollar (p : BandCollarMapsDomain n) : ThreeManifold.SelfAttachment.Defs.Quotient c d hdisj a :=
   if collarStretch p.2 ≤ 1 then bandInclusion c d hdisj a (stretchedUpperBand a p)
   else coreInclusion c d hdisj a (stretchedSecondCore c d hdisj p)
 
@@ -389,7 +389,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hdisj : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := n) ≃ₜ Sphere (n := n))
 
-def firstCollarExtension : c.DoublePunctured d → SelfAttachment.Quotient c d hdisj a :=
+def firstCollarExtension : c.DoublePunctured d → ThreeManifold.SelfAttachment.Defs.Quotient c d hdisj a :=
   Function.extend (c.firstClosedRadial d hdisj) (stretchedLowerCollar c d hdisj a)
     (coreInclusion c d hdisj a)
 
@@ -409,7 +409,7 @@ private theorem firstCollarExtension_second (p : CoreToBandDomain n) :
   intro hp
   exact disjoint_left.mp (c.disjoint_range_closedRadial d hdisj) hp (mem_range_self p)
 
-def coreToBand : c.DoublePunctured d → SelfAttachment.Quotient c d hdisj a :=
+def coreToBand : c.DoublePunctured d → ThreeManifold.SelfAttachment.Defs.Quotient c d hdisj a :=
   Function.extend (c.secondClosedRadial d hdisj) (stretchedUpperCollar c d hdisj a)
     (firstCollarExtension c d hdisj a)
 
@@ -487,7 +487,7 @@ protected def directRel (x y : c.DoublePunctured d) : Prop :=
 
 protected abbrev DirectQuotient := Quot (DifferentialGeometry.Topology.Attachment.directRel c d hdisj a)
 
-def directToBand : DifferentialGeometry.Topology.Attachment.DirectQuotient c d hdisj a → SelfAttachment.Quotient c d hdisj a :=
+def directToBand : DifferentialGeometry.Topology.Attachment.DirectQuotient c d hdisj a → ThreeManifold.SelfAttachment.Defs.Quotient c d hdisj a :=
   Quot.lift (coreToBand c d hdisj a) (by
     rintro x y ⟨z, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
     · exact (coreToBand_firstBoundary c d hdisj a z).trans
@@ -911,7 +911,7 @@ theorem directToBand_surjective : Surjective (directToBand c d hdisj a) := by
       · exact ⟨Quot.mk _ x, coreToBand_of_not_mem_range c d hdisj a x hxc hxd⟩
 
 protected def directBandHomeomorph [T2Space M] [CompactSpace M] :
-    DifferentialGeometry.Topology.Attachment.DirectQuotient c d hdisj a ≃ₜ SelfAttachment.Quotient c d hdisj a :=
+    DifferentialGeometry.Topology.Attachment.DirectQuotient c d hdisj a ≃ₜ ThreeManifold.SelfAttachment.Defs.Quotient c d hdisj a :=
   IsHomeomorph.homeomorph (directToBand c d hdisj a)
     (isHomeomorph_iff_continuous_bijective.mpr
       ⟨continuous_directToBand c d hdisj a, directToBand_injective c d hdisj a,
@@ -1057,9 +1057,9 @@ protected def directBandComplementHomeomorph
     (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2)
     (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2) :
     Quot (fun p q : ↥(Uᶜ) => DifferentialGeometry.Topology.Attachment.directRel c d hdisj a p.val q.val) ≃ₜ
-      {q : SelfAttachment.Quotient c d hdisj a // q ∉ coreInclusion c d hdisj a '' U} := by
+      {q : ThreeManifold.SelfAttachment.Defs.Quotient c d hdisj a // q ∉ coreInclusion c d hdisj a '' U} := by
   let X := ↥(Uᶜ)
-  let Y := {q : SelfAttachment.Quotient c d hdisj a // q ∉ coreInclusion c d hdisj a '' U}
+  let Y := {q : ThreeManifold.SelfAttachment.Defs.Quotient c d hdisj a // q ∉ coreInclusion c d hdisj a '' U}
   let r := fun p q : X => DifferentialGeometry.Topology.Attachment.directRel c d hdisj a p.val q.val
   have hfmem (x : X) : coreToBand c d hdisj a x.val ∉ coreInclusion c d hdisj a '' U :=
     fun h => x.property ((coreToBand_mem_core_image_iff c d hdisj a U hUc hUd x.val).mp h)

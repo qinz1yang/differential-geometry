@@ -14,14 +14,14 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem esc_subsequence {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem esc_subsequence {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {old : ℕ} {Hold : Fin old → FiniteVolumeHyperbolicModel.{u}}
     {sold : Fin old → ℝ}
     {mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier}
@@ -37,7 +37,7 @@ theorem esc_subsequence {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨J, hJ⟩ := hesc i R
   exact ⟨J, fun j hj => hJ (σ j) (hj.trans (hσ.id_le j))⟩
 
-theorem exists_new_model {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_new_model {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -74,9 +74,9 @@ theorem exists_new_model {P : OrientedThreeStage.{u}} {g : P.Metric}
             ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
               Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
           (∀ t (ht : start ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
-            curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
+            CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
               (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
-            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+            ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
               (inv_pos.mpr (hstart.trans_le ht)) (postMetric F.observation t)) (map t ht y) r) ∧
           (∀ i : Fin old, ∃ T : ℝ, ∀ t (hn : start ≤ t) (hi : sold i ≤ t), T ≤ t →
             map t hn H.basepoint ∉
@@ -107,9 +107,9 @@ theorem exists_new_model {P : OrientedThreeStage.{u}} {g : P.Metric}
           ∀ t (_ht : start ≤ t), ∀ x ∈ sourceSlice Ω' t,
             Nonempty (PersistentModelPatch F H start α (sourceSlice Ω') map t x)) ∧
         (∀ t (ht : start ≤ t), ∀ y ∈ riemannianBallOf H.metric H.basepoint 1, ∃ r : ℝ, 0 < r ∧
-          curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
+          CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
             (postMetric F.observation t)) (map t ht y) = ENNReal.ofReal r ∧
-          ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹
+          ENNReal.ofReal (wstar * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹
             (inv_pos.mpr (hstart.trans_le ht)) (postMetric F.observation t)) (map t ht y) r) ∧
         (∀ i : Fin old, ∃ T : ℝ, ∀ t (hn : start ≤ t) (hi : sold i ≤ t), T ≤ t →
           map t hn H.basepoint ∉

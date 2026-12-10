@@ -21,9 +21,8 @@ noncomputable section
 open Set Metric Real
 open scoped ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X : Type*} [MetricSpace X]
 
@@ -145,7 +144,7 @@ theorem dimH_eq_of_open_bilipschitz_ball
     simpa only [image_univ, Subtype.range_coe] using h.trans_eq hi.symm
   exact le_antisymm hupperdim (hfrange ▸ hchart.trans (dimH_mono (subset_univ _)))
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 
@@ -157,9 +156,9 @@ noncomputable section
 
 open Set Metric Filter Bundle Manifold Real
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -169,8 +168,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem dimH_three_of_sectional_bound_and_chart
     {M : Type*} [MetricSpace M] [CompleteSpace M] [ChartedSpace H M]
@@ -226,7 +225,7 @@ theorem pairedAngleComparison_distanceCoordinates_volume_lower
     let e := min 1 (min (a₀ / 2)
       (min (δ ^ 2 / (4 * cosh (A + 1) / sinh a₀)) (μ * r / 2)))
     0 < e ∧ ENNReal.ofReal ((e / 2) ^ 3 / (3 * sqrt 3)) ≤
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g (ball q (r / 2)) := by
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g (ball q (r / 2)) := by
   obtain ⟨-, he, hcube, hlip⟩ := hpacket.cube_subset_distanceCoordinates_image_three
     (fun a b η hη => exists_arbitrarily_short_riemannian_curve g hmetric a b hη)
     hcomp hV hanchors ha₀ hδ hδm hr isClosed_closedBall.isComplete hbuffer hbounds
@@ -248,7 +247,7 @@ theorem exists_pointed_limit_with_volume_implication
         PointedGHConverges (fun n => p (φ n)) q ∧ dimH (univ : Set Y) ≤ 3 ∧
         fourPointComparison 0 (univ : Set Y) ∧
         (2 < dimH (univ : Set Y) → ∃ v : ℝ, 0 < v ∧ ∀ᶠ n in atTop,
-          ENNReal.ofReal v ≤ ballVolume (g (φ n)) (p (φ n)) 2) := by
+          ENNReal.ofReal v ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g (φ n)) (p (φ n)) 2) := by
   obtain ⟨Y, m, q, φ, hφ, hc, hp, hconv, hd, hcomp, -⟩ :=
     exists_pointed_limit_of_growing_sectional_lower_bound g hmetric p hκ hκzero hρ hsec
   let := m

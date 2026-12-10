@@ -8,16 +8,14 @@ public section
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Connection
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck
 open DifferentialGeometry.Analysis.Spectral
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -34,12 +32,12 @@ theorem deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_eq
     deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gm g_bg -
         deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gm g =
       domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
-        (covGrad (I := I) (M := M) g 0 1
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 1
           (deTurckVectorFieldCovector (I := I) (M := M) g gm g_bg -
             deTurckVectorFieldCovector (I := I) (M := M) g gm g)) := by
   unfold deTurckVectorFieldCovariantDerivativeLoweredBase
   rw [← domDomCongrSection_sub, ← covGrad_sub]
 
-end Connection
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField

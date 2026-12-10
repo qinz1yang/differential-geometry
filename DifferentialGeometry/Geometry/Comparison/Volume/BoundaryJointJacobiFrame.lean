@@ -33,11 +33,11 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -162,7 +162,7 @@ theorem boundaryJointJacobiLinear_jacobi (g : SmoothRiemannianMetric I N)
     have hq : (φ q.1, ψ q.2) ∈ D := hrange ⟨q, rfl⟩
     exact (hFs.contMDiffAt (hDopen.mem_nhds hq)).comp
       (f := fun z : ℝ × ℝ => (φ z.1, ψ z.2)) q hphase.contMDiffAt
-  have hvariation : IsSmoothVariation Fhat := hFhat.of_le ENat.LEInfty.out
+  have hvariation : Variation.Coordinates.IsSmoothVariation Fhat := hFhat.of_le ENat.LEInfty.out
   have hzero : ∀ s : ℝ, covDerivAlong g (fun r => Fhat s r)
       (fun r => mfderiv 𝓘(ℝ) I (fun u => Fhat s u) r 1) t = 0 := by
     intro s
@@ -176,7 +176,7 @@ theorem boundaryJointJacobiLinear_jacobi (g : SmoothRiemannianMetric I N)
     have hgeoHat := HasGeodesicEquationAt.congr_of_eventuallyEq_at hev.eq_of_nhds hev hg
     have hslice : ContMDiffAt 𝓘(ℝ) I 2 (fun r => Fhat s r) t :=
       (hFhat.comp (contMDiff_const.prodMk contMDiff_id)).contMDiffAt.of_le (by norm_num)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g _ t hslice hgeoHat
+    exact Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g _ t hslice hgeoHat
   have hjac := isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
     g Fhat hvariation t hzero
   have hnear : ∀ᶠ r in 𝓝 t, (v, r) ∈ V :=
@@ -200,7 +200,7 @@ theorem boundaryJointJacobiLinear_jacobi (g : SmoothRiemannianMetric I N)
     · exact heq_of_eq hvalue
   exact hjac.congr_of_eventuallyEq hfield
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 section
 
 set_option autoImplicit false
@@ -208,11 +208,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -270,7 +270,7 @@ theorem boundaryBirthJacobi_covariant_pairing
       F (ρ q) ∈ O
     exact ⟨(hall q hq).2.symm ▸ hx, (hpoint q hq).symm ▸ (hall q hq).1.1⟩
   have hη := hρ.contMDiffAt (V.isOpen.mem_nhds hq)
-  have hnat := inner_covDerivAlong_parameter_derivative_map_of_local_isometry_on
+  have hnat := Connection.ParallelTransport.Naturality.inner_covDerivAlong_parameter_derivative_map_of_local_isometry_on
     k G hS hF hmetric hη hsource w z
   have htime : ∀ᶠ r in 𝓝 q.2, (q.1, r) ∈ V :=
     (V.isOpen.preimage (continuous_const.prodMk continuous_id)).mem_nhds hq
@@ -294,7 +294,7 @@ theorem boundaryBirthJacobi_covariant_pairing
         boundaryPoleJacobiLinear (E := E) G y q.1 r w := by
     filter_upwards [htime] with r hr
     exact hcolumn w r hr
-  have hcov := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve G
+  have hcov := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve G
     (fun r => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (fun a => F (ρ (a, r))) q.1 w)
     (fun r => boundaryPoleJacobiLinear (E := E) G y q.1 r w) hcurve hfield
   change G.inner (F (ρ q))
@@ -312,7 +312,7 @@ theorem boundaryBirthJacobi_covariant_pairing
     (boundaryPoleJacobiLinear (E := E) G y q.1 q.2 z)) (hpoint q hq)
   exact hnat.symm.trans (hboth.trans hbase)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 section
@@ -322,12 +322,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -367,17 +367,17 @@ theorem boundaryBirth_phase_continuation (g : SmoothRiemannianMetric I M) :
   dsimp only
   intro V ρ hρ hgeo v₀ a hva
   obtain ⟨σ, W, ε, hv, hε, hσ, hbase, _hvel, hmatch, _hinit⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_geodesicFlowPhase_eqOn
+    DifferentialGeometry.Geometry.Geodesic.Flow.exists_geodesicFlowPhase_eqOn
       (g := k) (V := V) (ρ := ρ) hρ hgeo hva
   refine ⟨σ, W, ε, hv, hε, hσ, hbase, ?_, ?_⟩
   · intro v hv s hs
     obtain ⟨hdom, hpoint, hjac⟩ := hmatch v hv s hs
     exact ⟨hdom, hpoint, hjac⟩
   · intro v hv w t ht
-    exact DifferentialGeometry.Geometry.Riemannian.Geodesic.isJacobiAt_geodesicFlowPhase
+    exact DifferentialGeometry.Geometry.Geodesic.Flow.isJacobiAt_geodesicFlowPhase
       (g := k) (W := W) (σ := σ) hσ hv w t ht
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 section
@@ -387,12 +387,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -419,7 +419,7 @@ theorem boundaryBirth_phase_initial_frame (g : SmoothRiemannianMetric I M) :
             ∀ w : E, (boundaryPhaseJacobiLinear k σ v s w : E) =
               boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ v (s + a) w) ∧
           (∀ u ∈ W, ((σ u).snd : E) =
-            curveVelocity (I := 𝓘(ℝ, E)) (fun r => ρ (u, r)) a) ∧
+            Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E)) (fun r => ρ (u, r)) a) ∧
           ∀ u ∈ W, ∀ w : E,
             (boundaryPhaseJacobiLinear k σ u 0 w : E) =
                 boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u a w ∧
@@ -435,14 +435,14 @@ theorem boundaryBirth_phase_initial_frame (g : SmoothRiemannianMetric I M) :
   dsimp only
   intro V ρ hρ hgeo v₀ a hva
   obtain ⟨σ, W, ε, hv, hε, hσ, hbase, hvel, hmatch, hinit⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_geodesicFlowPhase_eqOn
+    DifferentialGeometry.Geometry.Geodesic.Flow.exists_geodesicFlowPhase_eqOn
       (g := k) (V := V) (ρ := ρ) hρ hgeo hva
   refine ⟨σ, W, ε, hv, hε, hσ, hbase, ?_, hvel, hinit⟩
   intro v hv s hs
   obtain ⟨hdom, hpoint, hjac⟩ := hmatch v hv s hs
   exact ⟨hdom, hpoint, hjac⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 section
@@ -452,12 +452,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -488,8 +487,8 @@ theorem boundaryBirthJacobi_tangent_map
             (boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 q.2 w) : E) =
           boundaryPoleJacobiLinear (E := E) G (extChartAt I p p) q.1 q.2 w) ∧
         ((mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) F (ρ q)
-            (curveVelocity (I := 𝓘(ℝ, E)) (fun r => ρ (q.1, r)) q.2) : E) =
-          curveVelocity (I := 𝓘(ℝ, E))
+            (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E)) (fun r => ρ (q.1, r)) q.2) : E) =
+          Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E))
             (boundaryPoleFlowFamily G (extChartAt I p p) q.1) q.2) ∧
         ∀ w : E, (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) F (ρ q)
             (covDerivAlong k (fun r => ρ (q.1, r))
@@ -561,9 +560,9 @@ theorem boundaryBirthJacobi_tangent_map
     exact hcompApplied.symm.trans hderApplied
   · intro w
     have hfield := boundaryJointJacobiLinear_smoothAt V ρ hρ q.1 w q.2 hq
-    have hdiff := differentiableAt_chartRepAt_of_contMDiffAt_two
+    have hdiff := Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
       (hfield.of_le (by norm_num))
-    have hnat := covDerivAlong_map_of_local_isometry_on k G hS hF hmetric
+    have hnat := Connection.ParallelTransport.Naturality.covDerivAlong_map_of_local_isometry_on k G hS hF hmetric
       (fun r => ρ (q.1, r))
       (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 r w)
       (hsource q hq) hγ hdiff
@@ -573,12 +572,12 @@ theorem boundaryBirthJacobi_tangent_map
           boundaryPoleJacobiLinear (E := E) G y q.1 r w := by
       filter_upwards [htime] with r hr
       exact hmapColumn w r hr
-    have hcov := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve G
+    have hcov := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve G
       (fun r => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) F (ρ (q.1, r))
         (boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 r w))
       (fun r => boundaryPoleJacobiLinear (E := E) G y q.1 r w) hcurve hmapped
     exact hnat.trans hcov
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end

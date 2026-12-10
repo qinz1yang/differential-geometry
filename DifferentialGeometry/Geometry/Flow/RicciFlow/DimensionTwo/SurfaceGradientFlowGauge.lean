@@ -16,13 +16,11 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.DeTurck (lieDerivMetric lieDerivMetric_smul_vectorField)
-open DifferentialGeometry.RicciFlow.Pullback
-  (cartan_formula_for_lie_deriv_metric deTurck_evalForm_chain_hasDerivWithinAt
-    evalFormTwoVar_jointFDeriv)
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.LieDerivative (lieDerivMetric lieDerivMetric_smul_vectorField)
+open DifferentialGeometry.Geometry.Metric.LieDerivative (cartan_formula_for_lie_deriv_metric)
+open DifferentialGeometry.Geometry.Metric.Pullback.Evaluation (deTurck_evalForm_chain_hasDerivWithinAt evalFormTwoVar_jointFDeriv)
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -36,17 +34,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [I.Boundaryless] [CompactSpace M] in
 theorem surfaceFlow_gradient_field_contMDiffOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M => (TotalSpace.mk' E q.2 (gradFun (S.metric q.1) (f q.1) q.2) :
         TangentBundle I M)) (Ioo 0 T ×ˢ univ) :=
-  MetricFamilySmoothOn.gradient_joint_contMDiffOn (D := RealTimeInterval.closedOpen 0 T hT)
+  DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.gradient_joint_contMDiffOn (D := Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)
     hS.smoothMetric (f := fun q : ℝ × M => f q.1 q.2) hf
 
 theorem surfaceFlow_exists_gradient_flow_window
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {t₀ t₁ : ℝ} (h0 : 0 < t₀) (h01 : t₀ < t₁) (h1 : t₁ < T) :
@@ -102,7 +100,7 @@ theorem surfaceFlow_exists_gradient_flow_window
 omit [CompactSpace M] in
 theorem surfaceFlow_pullback_normalized_hasDerivAt
     (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯) {Tst : ℝ} (hTT : T ≤ Tst)
     (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
       ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (Tst - t))
@@ -112,7 +110,7 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt
       ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t) (f t) (ψ t x)))) :
     ∀ t ∈ Ioo t₀ t₁, ∀ x (v w : TangentSpace I x),
       HasDerivAt (fun s => 1 / (2 * (Tst - s)) *
-          (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
         (1 / (Tst - t) * tracelessHessAt (S.metric t) (f t) (ψ t x)
           (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t := by
   intro t ht x v w
@@ -127,8 +125,8 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt
       (Ioo 0 T' ×ˢ univ) :=
     hψ.comp hshift.contMDiffOn (fun q hq =>
       ⟨⟨by linarith [hq.1.1], by linarith [hq.1.2]⟩, mem_univ _⟩)
-  have hmetric := MetricFamilySmoothOn.metricCLMSection_contMDiffOn
-    (D := RealTimeInterval.closedOpen 0 T hT) hS.smoothMetric (J := Ioo 0 T) subset_rfl
+  have hmetric := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.metricCLMSection_contMDiffOn
+    (D := Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) hS.smoothMetric (J := Ioo 0 T) subset_rfl
   have hmetric' : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M => (⟨p.2, (g' p.1).inner p.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -137,7 +135,7 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt
     hmetric.comp hshift.contMDiffOn (fun q hq =>
       ⟨⟨by linarith [hq.1.1], by linarith [hq.1.2]⟩, mem_univ _⟩)
   have hgram' := fun (x₀ : M) (i j : Fin (Module.finrank ℝ E)) =>
-    chartGramMatrix_joint_contMDiffOn g' (Ioo 0 T') hmetric' x₀ i j
+    DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn g' (Ioo 0 T') hmetric' x₀ i j
   have hu : u ∈ Ioo 0 T' := ⟨by linarith [ht.1], by linarith [ht.2]⟩
   let grad' : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun r =>
     ⟨fun y => gradFun (I := I) (g' r) (f (r + t₀)) y,
@@ -163,16 +161,16 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt
       rfl
     rw [hX]
     exact hcomp.congr_mfderiv (by ext; rfl)
-  have hpush := Riemannian.Variation.hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_velocity (g' u) X' T' Φ' hode' hjoint' u hu x v w
+  have hpush := DifferentialGeometry.Geometry.Metric.LieDerivative.hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_velocity (g' u) X' T' Φ' hode' hjoint' u hu x v w
   have hlie : lieDerivMetric (I := I) (g' u) (X' u) ((Φ' u : M → M) x)
       (mfderiv I I (Φ' u : M → M) x v) (mfderiv I I (Φ' u : M → M) x w) =
       -(2 * hessFun (I := I) (g' u) (f (u + t₀)) ((Φ' u : M → M) x)
         (mfderiv I I (Φ' u : M → M) x v) (mfderiv I I (Φ' u : M → M) x w)) := by
     simp only [X']
-    rw [lieDerivMetric_smul_vectorField, lieDerivMetric_gradFun_eq_two_hessFun]
+    rw [lieDerivMetric_smul_vectorField, DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric_gradFun_eq_two_hessFun]
     ring
   rw [hlie, neg_neg] at hpush
-  have hreg : u + t₀ ∈ (RealTimeInterval.closedOpen 0 T hT).regular :=
+  have hreg : u + t₀ ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular :=
     (⟨by linarith [hu.1], by linarith [hu.2]⟩ : u + t₀ ∈ Ioo 0 T)
   have hmd := metricDerivAt S hS ⟨u + t₀, hreg⟩ ((Φ' u : M → M) x)
     (mfderiv I I (Φ' u : M → M) x v) (mfderiv I I (Φ' u : M → M) x w)
@@ -209,12 +207,12 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt
       S.scalar (u + t₀) ((Φ' u : M → M) x) / 2 * (S.metric (u + t₀)).inner
         ((Φ' u : M → M) x) (mfderiv I I (Φ' u : M → M) x v)
         (mfderiv I I (Φ' u : M → M) x w) := by
-    simp only [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor
       ]
     exact ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two _ hdim _ _ _
   rw [hric] at hprod
   have hΔ := hfeq (u + t₀) ⟨h0.trans ht.1, ht.2.trans_le h1⟩ ((ψ (u + t₀) : M → M) x)
-  simp only [Diffeomorph.pullbackMetric_inner]
+  simp only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   convert hprod using 1
   rw [tracelessHessAt_vec2, hΔ]
   simp only [g', Φ']

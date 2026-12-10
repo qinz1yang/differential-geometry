@@ -40,7 +40,7 @@ theorem exists_current_carrier_band_step
     (hout : Disjoint K
       (closure (G (ends e).2 '' CpBd (ends e).2 \ G (ends e).2 '' Bb e)))
     (hkeep : ∀ i : I, Disjoint K (Pg e i.1.val))
-    (hcarry : ∀ i : I, CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e))
+    (hcarry : ∀ i : I, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e))
     (htrace : G (ends e).1 '' CpBd (ends e).1 ∩ Ψ '' (G (ends e).2 '' CpBd (ends e).2) =
       ⋃ i : I, Pg e i.1.val) :
     ∃ (J : Set I) (Φ : M₂ ≃ₜ M₂) (K₁ : Set M₂), Nat.card J < Nat.card I ∧

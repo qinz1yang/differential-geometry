@@ -9,8 +9,8 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -20,8 +20,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [CompleteSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_minimizing_unitInterval_curve
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (x y : M) :
@@ -41,14 +41,14 @@ theorem exists_minimizing_unitInterval_curve
   obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top
     g hEnorm x y (by rw [hdist]; exact ENNReal.ofReal_ne_top)
   rw [hdist, ENNReal.toReal_ofReal dist_nonneg] at hlen
-  let γ := intrinsicGeodesic g hEnorm x v
+  let γ := Intrinsic.Geodesic.intrinsicGeodesic g hEnorm x v
   have hupper (s t : ℝ) (hst : s ≤ t) : dist (γ s) (γ t) ≤ dist x y * (t - s) := by
     have h := intrinsicGeodesic_riemannianEDist_le g hEnorm x v hst
     rw [hdist, hlen, ENNReal.ofReal_le_ofReal_iff
       (mul_nonneg dist_nonneg (sub_nonneg.mpr hst))] at h
     exact h
   let c : unitInterval → M := fun t => γ t
-  have hc0 : c 0 = x := intrinsicGeodesic_zero g hEnorm x v
+  have hc0 : c 0 = x := Intrinsic.Geodesic.intrinsicGeodesic_zero g hEnorm x v
   have hc1 : c 1 = y := hv
   have hLip : LipschitzWith (nndist x y) c := by
     apply LipschitzWith.of_dist_le_mul
@@ -66,8 +66,8 @@ theorem exists_minimizing_unitInterval_curve
   · have h := eVariationOn.edist_le c (mem_univ (0 : unitInterval)) (mem_univ 1)
     simpa only [hc0, hc1, edist_dist] using h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_arbitrarily_short_riemannian_curve
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))

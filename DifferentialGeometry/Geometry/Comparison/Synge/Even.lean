@@ -18,10 +18,10 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.VectorBundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+open DifferentialGeometry.Topology.Orientation.VectorBundle
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Geodesic
 
 namespace DifferentialGeometry.Geometry
 
@@ -95,9 +95,9 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.VectorBundle
+open DifferentialGeometry.Topology.Orientation.VectorBundle
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry
 
@@ -137,7 +137,6 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Covering
 
 namespace DifferentialGeometry.Geometry
@@ -150,16 +149,16 @@ theorem synge_simplyConnected_of_even_dim {n : ℕ} (hdim : Module.finrank ℝ E
     (hn : 2 ≤ n) (heven : Even n) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hsec : HasPositiveSectionalCurvature g)
     (horient : ∃ o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin n),
-      DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o) :
+      DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o) :
     SimplyConnectedSpace M := by
   let : Inhabited M := ⟨Classical.choice inferInstance⟩
   let : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace E M
   let : SemilocallySimplyConnectedSpace M :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.manifold_semilocallySimplyConnectedSpace
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace
       (I := 𝓘(ℝ, E))
   let : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
   let : CompactSpace (UniversalCover M) :=
-    Riemannian.universalCover_compactSpace_of_positiveSectional g hsec (hdim ▸ hn)
+    DifferentialGeometry.Geometry.Metric.UniversalCover.universalCover_compactSpace_of_positiveSectional g hsec (hdim ▸ hn)
   let h := UniversalCover.liftedMetric (I := 𝓘(ℝ, E)) g
   obtain ⟨o, ho⟩ := horient
   let o' := universalCoverOrientation o

@@ -8,11 +8,11 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
 variable {X ι : Type*} [MetricSpace X]
 
-theorem PairedAngleComparison.extend {β : ℝ} {z x y : X} {a b : ι → X}
+theorem extend {β : ℝ} {z x y : X} {a b : ι → X}
     (hpacket : PairedAngleComparison β {z} a b)
     (hnew : Real.pi - β < comparisonAngleNegCurvature 1 (dist z x) (dist z y) (dist x y))
     (hcross : ∀ i, ∀ u ∈ ({a i, b i} : Set X), ∀ v ∈ ({x, y} : Set X),
@@ -42,4 +42,4 @@ theorem PairedAngleComparison.extend {β : ℝ} {z x y : X} {a b : ι → X}
       | some j =>
         exact hpacket.cross z (mem_singleton _) i j (fun h => hij (congrArg some h)) u hu v hv
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.PairedAngleComparison

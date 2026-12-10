@@ -16,9 +16,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance faceSetsCarrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -78,12 +78,12 @@ theorem ballFace_image :
   exact h1
 
 theorem cuspFace_image :
-    RadialBand.cuspPiece.map '' (RadialBand.radialCuspCores.internalModelFace 0).1 =
-      {p | RadialBand.height p = -(1 / 4 : ℝ)} := by
-  change RadialBand.cuspToCarrier '' range (RadialBand.cuspEnd true) = _
+    RadialTorusCusp.cuspPiece.map '' (RadialTorusCores.radialCuspCores.internalModelFace 0).1 =
+      {p | Models.height p = -(1 / 4 : ℝ)} := by
+  change RadialTorusCusp.cuspToCarrier '' range (Models.cuspEnd true) = _
   rw [← range_comp]
-  change range (fun t => RadialBand.cuspPiece.map (RadialBand.cuspEnd true t)) = _
-  rw [RadialBand.cuspEnd_map_range true]
+  change range (fun t => RadialTorusCusp.cuspPiece.map (Models.cuspEnd true t)) = _
+  rw [RadialTorusCores.cuspEnd_map_range true]
   rfl
 
 def ball0 : Fin ballZeroDomainsL.count := ⟨0, Nat.one_pos⟩
@@ -91,13 +91,13 @@ def ball0 : Fin ballZeroDomainsL.count := ⟨0, Nat.one_pos⟩
 local instance ballCountSubsingleton : Subsingleton (Fin ballZeroDomainsL.count) :=
   inferInstanceAs (Subsingleton (Fin 1))
 
-def ballNb : NeighbourFace ballZeroDomainsL RadialBand.radialCuspCores :=
+def ballNb : NeighbourFace ballZeroDomainsL RadialTorusCores.radialCuspCores :=
   .inl ⟨ball0, ballFace⟩
 
-def cuspNb : NeighbourFace ballZeroDomainsL RadialBand.radialCuspCores :=
-  .inr ⟨0, ⟨RadialBand.radialCuspCores.internalModelFace 0, rfl⟩⟩
+def cuspNb : NeighbourFace ballZeroDomainsL RadialTorusCores.radialCuspCores :=
+  .inr ⟨0, ⟨RadialTorusCores.radialCuspCores.internalModelFace 0, rfl⟩⟩
 
-theorem neighbour_cases (F : NeighbourFace ballZeroDomainsL RadialBand.radialCuspCores) :
+theorem neighbour_cases (F : NeighbourFace ballZeroDomainsL RadialTorusCores.radialCuspCores) :
     F = ballNb ∨ F = cuspNb := by
   cases F with
   | inl F =>
@@ -119,18 +119,18 @@ theorem neighbourSet_ball : neighbourSet ballNb = {p | sphereSecondRe p = 4 / 5}
   ballFace_image
 
 theorem neighbourSet_cusp :
-    neighbourSet cuspNb = {p | RadialBand.height p = -(1 / 4 : ℝ)} :=
+    neighbourSet cuspNb = {p | Models.height p = -(1 / 4 : ℝ)} :=
   cuspFace_image
 
-theorem end_false (e : slimPieces.End) : False := e.1.1.elim0
+theorem end_false (e : SolidTorusRows.slimPieces.End) : False := e.1.1.elim0
 
-def ballRes : slimPieces.ResidualFace :=
+def ballRes : SolidTorusRows.slimPieces.ResidualFace :=
   .inl ⟨ballNb, fun e => (end_false e).elim⟩
 
-def cuspRes : slimPieces.ResidualFace :=
+def cuspRes : SolidTorusRows.slimPieces.ResidualFace :=
   .inl ⟨cuspNb, fun e => (end_false e).elim⟩
 
-theorem res_cases (F : slimPieces.ResidualFace) : F = ballRes ∨ F = cuspRes := by
+theorem res_cases (F : SolidTorusRows.slimPieces.ResidualFace) : F = ballRes ∨ F = cuspRes := by
   cases F with
   | inl F =>
     obtain ⟨G, hG⟩ := F
@@ -143,15 +143,15 @@ theorem ballRes_ne_cuspRes : ballRes ≠ cuspRes := by
   intro h
   exact Sum.inl_ne_inr (Subtype.ext_iff.mp (Sum.inl.inj h))
 
-theorem residualSet_ball : slimPieces.residualSet ballRes = {p | sphereSecondRe p = 4 / 5} :=
+theorem residualSet_ball : SolidTorusRows.slimPieces.residualSet ballRes = {p | sphereSecondRe p = 4 / 5} :=
   neighbourSet_ball
 
-theorem residualSet_cusp : slimPieces.residualSet cuspRes =
-    {p | RadialBand.height p = -(1 / 4 : ℝ)} :=
+theorem residualSet_cusp : SolidTorusRows.slimPieces.residualSet cuspRes =
+    {p | Models.height p = -(1 / 4 : ℝ)} :=
   neighbourSet_cusp
 
-theorem slimPieces_boundary_eq : slimPieces.residualBoundary =
-    {p | sphereSecondRe p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} := by
+theorem slimPieces_boundary_eq : SolidTorusRows.slimPieces.residualBoundary =
+    {p | sphereSecondRe p = 4 / 5} ∪ {p | Models.height p = -(1 / 4 : ℝ)} := by
   unfold SlimPieces.residualBoundary
   ext p
   constructor
@@ -166,7 +166,7 @@ theorem slimPieces_boundary_eq : slimPieces.residualBoundary =
     · exact mem_iUnion.2 ⟨ballRes, by rw [residualSet_ball]; exact hp⟩
     · exact mem_iUnion.2 ⟨cuspRes, by rw [residualSet_cusp]; exact hp⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 end
 end
 
@@ -180,9 +180,9 @@ open Set Function Manifold Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance frontierCarrierChartedSpace : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -194,10 +194,10 @@ local instance frontier_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ Wc.Carri
 
 theorem regionOneSet_isClosed : IsClosed regionOneSet :=
   (isClosed_le continuous_uW continuous_const).inter
-    (isClosed_le RadialBand.height_continuous continuous_const)
+    (isClosed_le Models.height_continuous continuous_const)
 
-theorem frontier_regionTwo_eq_sphereSecondRe_level_union_height_level : frontier (cutChoice ballZeroDomainsL).M₂ =
-    {p | sphereSecondRe p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} := by
+theorem frontier_regionTwo_eq_sphereSecondRe_level_union_height_level : frontier (SolidTorusEdgeBase.cutChoice ballZeroDomainsL).M₂ =
+    {p | sphereSecondRe p = 4 / 5} ∪ {p | Models.height p = -(1 / 4 : ℝ)} := by
   rw [regionTwo_eq_regionOneSet]
   have hf_gt : ∀ p, sphereSecondRe p = 4 / 5 → ∃ᶠ y in nhds p, 4 / 5 < sphereSecondRe y := by
     intro p hp
@@ -209,16 +209,16 @@ theorem frontier_regionTwo_eq_sphereSecondRe_level_union_height_level : frontier
     exact hfreq.mono fun y hy => by
       have hy' : ratioBall y = 4 / 5 - sphereSecondRe y := rfl
       linarith only [hy, hy']
-  have hg_gt : ∀ p, RadialBand.height p = -(1 / 4 : ℝ) →
-      ∃ᶠ y in nhds p, -(1 / 4 : ℝ) < RadialBand.height y := by
+  have hg_gt : ∀ p, Models.height p = -(1 / 4 : ℝ) →
+      ∃ᶠ y in nhds p, -(1 / 4 : ℝ) < Models.height y := by
     intro p hp
     have hip : (𝓡∂ 3).IsInteriorPoint p :=
       isInteriorPoint_of_height (by rw [hp]; norm_num)
-    have hreg := RadialBand.carrier_height_regular p
+    have hreg := RadialTorusCores.carrier_height_regular p
       ⟨by rw [hp]; norm_num, by rw [hp]; norm_num⟩
     simpa only [hp] using frequently_gt_of_mfderiv hip hreg
   exact _root_.DifferentialGeometry.frontier_inter_sublevel_eq_union_levels
-    continuous_uW RadialBand.height_continuous
+    continuous_uW Models.height_continuous
     (fun p hp => height_lt_of_uW hp)
     (fun p hp => uW_lt_kap_of_height hp) hf_gt hg_gt
 
@@ -251,8 +251,8 @@ theorem tOf_eq_zero_or_one_iff_sphereSecondRe_eq_four_fifths {w : Wc.Carrier} (h
     · exact Or.inr (by linarith only [h2])
 
 theorem frequently_sphere_above_level {p : Wc.Carrier} (hpu : sphereSecondRe p = 4 / 5)
-    (hh : RadialBand.height p = -(7 / 8 : ℝ)) :
-    ∃ᶠ y in nhds p, sphereSecondRe y = 4 / 5 ∧ -(7 / 8 : ℝ) < RadialBand.height y := by
+    (hh : Models.height p = -(7 / 8 : ℝ)) :
+    ∃ᶠ y in nhds p, sphereSecondRe y = 4 / 5 ∧ -(7 / 8 : ℝ) < Models.height y := by
   have hs : ‖sphereFirst p.val‖ ^ 2 = 1 / 16 := by
     rw [height_eq_of_first] at hh
     linarith only [hh]
@@ -298,7 +298,7 @@ theorem frequently_sphere_above_level {p : Wc.Carrier} (hpu : sphereSecondRe p =
   have hpar := edgeToW_mem_parent hlt
   have hseq := sphereFirst_sq_edgeToW hlt
   rw [hρε] at hseq
-  have hheight : RadialBand.height (edgeToW (radPath x₀ ε)) = (1 + ε) ^ 2 / 8 - 1 := by
+  have hheight : Models.height (edgeToW (radPath x₀ ε)) = (1 + ε) ^ 2 / 8 - 1 := by
     rw [height_eq_of_first]
     simp only [edgeToW] at hseq ⊢
     rw [hseq]
@@ -312,7 +312,7 @@ theorem frequently_sphere_above_level {p : Wc.Carrier} (hpu : sphereSecondRe p =
   · rw [hheight]
     nlinarith only [hε.1, hε.2]
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 end
 end
 
@@ -324,9 +324,9 @@ open Set Function Manifold Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance facesCarrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -340,10 +340,10 @@ attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellCharte
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 def hdisk : Set Wc.Carrier :=
-  {p | sphereSecondRe p = 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)}
+  {p | sphereSecondRe p = 4 / 5 ∧ Models.height p ≤ -(7 / 8 : ℝ)}
 
 theorem mem_edgeParent_of_sphereSecondRe_le_and_height_le {p : Wc.Carrier} (hu : sphereSecondRe p ≤ 4 / 5)
-    (hh : RadialBand.height p ≤ -(7 / 8 : ℝ)) : p ∈ edgeParent := by
+    (hh : Models.height p ≤ -(7 / 8 : ℝ)) : p ∈ edgeParent := by
   have hs : ‖sphereFirst p.val‖ ^ 2 ≤ 1 / 16 := by
     rw [height_eq_of_first] at hh
     linarith
@@ -372,34 +372,34 @@ theorem hdisk_sub_fibreSet {y : Wc.Carrier} (hy : y ∈ hdisk) :
   rw [height_eq_of_first] at h
   linarith
 
-def coordE (c : Base1) : ℝ := (c.val : EuclideanSpace ℝ (Fin 1)) 0
+def coordE (c : SolidTorusEdgeBase.Base1) : ℝ := (c.val : EuclideanSpace ℝ (Fin 1)) 0
 
-theorem rows_disk (c : rows.edge.Base) :
-    rows.edge.disk c = fibreSet (coordE c) :=
-  disk_eq ballZeroDomainsL c
+theorem rows_disk (c : SolidTorusRows.rows.edge.Base) :
+    SolidTorusRows.rows.edge.disk c = fibreSet (coordE c) :=
+  SolidTorusEdgeBundle.disk_eq ballZeroDomainsL c
 
 theorem rows_residualSet_ball :
-    rows.slimPieces.residualSet ballRes = {p | sphereSecondRe p = 4 / 5} :=
+    SolidTorusRows.rows.slimPieces.residualSet ballRes = {p | sphereSecondRe p = 4 / 5} :=
   residualSet_ball
 
 theorem rows_residualSet_cusp :
-    rows.slimPieces.residualSet cuspRes = {p | RadialBand.height p = -(1 / 4 : ℝ)} :=
+    SolidTorusRows.rows.slimPieces.residualSet cuspRes = {p | Models.height p = -(1 / 4 : ℝ)} :=
   residualSet_cusp
 
-theorem edgeEnd_val (e : rows.edge.EdgeEnd) :
+theorem edgeEnd_val (e : SolidTorusRows.rows.edge.EdgeEnd) :
     coordE e.1 = 0 ∨ coordE e.1 = 1 := by
-  have h : e.1 ∈ frontier (Subtype.val ⁻¹' edgeC2 : Set Base1) := e.2
-  rw [frontier_cbase] at h
+  have h : e.1 ∈ frontier (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1) := e.2
+  rw [SolidTorusEdgeBase.frontier_cbase] at h
   exact h
 
-def endAt (τ : ℝ) (hτ : τ = 0 ∨ τ = 1) : rows.edge.EdgeEnd :=
+def endAt (τ : ℝ) (hτ : τ = 0 ∨ τ = 1) : SolidTorusRows.rows.edge.EdgeEnd :=
   ⟨⟨EuclideanSpace.single (0 : Fin 1) τ, trivial⟩, by
-    change (⟨EuclideanSpace.single (0 : Fin 1) τ, trivial⟩ : Base1) ∈
-      frontier (Subtype.val ⁻¹' edgeC2 : Set Base1)
-    rw [frontier_cbase]
+    change (⟨EuclideanSpace.single (0 : Fin 1) τ, trivial⟩ : SolidTorusEdgeBase.Base1) ∈
+      frontier (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1)
+    rw [SolidTorusEdgeBase.frontier_cbase]
     simpa using hτ⟩
 
-theorem horizontalDisks : rows.edge.horizontalDisks = hdisk := by
+theorem horizontalDisks : SolidTorusRows.rows.edge.horizontalDisks = hdisk := by
   unfold EdgeBundle.horizontalDisks
   ext y
   constructor
@@ -414,9 +414,9 @@ theorem horizontalDisks : rows.edge.horizontalDisks = hdisk := by
     simpa using hmem
 
 theorem relInt_hdisk :
-    Topology.relInterior slimPieces.residualBoundary hdisk =
-      {p | p ∈ slimPieces.residualBoundary ∧ sphereSecondRe p = 4 / 5 ∧
-        RadialBand.height p < -(7 / 8 : ℝ)} := by
+    Topology.relInterior SolidTorusRows.slimPieces.residualBoundary hdisk =
+      {p | p ∈ SolidTorusRows.slimPieces.residualBoundary ∧ sphereSecondRe p = 4 / 5 ∧
+        Models.height p < -(7 / 8 : ℝ)} := by
   ext p
   constructor
   · rintro ⟨x, hx, rfl⟩
@@ -424,33 +424,33 @@ theorem relInt_hdisk :
     have hxD : x.val ∈ hdisk := hxD'
     refine ⟨x.2, hxD.1, ?_⟩
     by_contra hlt
-    have heq : RadialBand.height x.val = -(7 / 8 : ℝ) := le_antisymm hxD.2 (not_lt.mp hlt)
+    have heq : Models.height x.val = -(7 / 8 : ℝ) := le_antisymm hxD.2 (not_lt.mp hlt)
     have hfreq := frequently_sphere_above_level hxD.1 heq
-    obtain ⟨V, hV, hVsub⟩ := (mem_nhds_subtype slimPieces.residualBoundary x _).1
+    obtain ⟨V, hV, hVsub⟩ := (mem_nhds_subtype SolidTorusRows.slimPieces.residualBoundary x _).1
       (isOpen_interior.mem_nhds hx)
     obtain ⟨y, ⟨hyu, hyh⟩, hyV⟩ := (hfreq.and_eventually hV).exists
-    have hyA : y ∈ slimPieces.residualBoundary :=
+    have hyA : y ∈ SolidTorusRows.slimPieces.residualBoundary :=
       (Set.ext_iff.1 slimPieces_boundary_eq y).2 (Or.inl hyu)
-    have h1 := interior_subset (hVsub (show (⟨y, hyA⟩ : slimPieces.residualBoundary) ∈ _ from hyV))
-    have h2 : RadialBand.height y ≤ -(7 / 8 : ℝ) := h1.2
+    have h1 := interior_subset (hVsub (show (⟨y, hyA⟩ : SolidTorusRows.slimPieces.residualBoundary) ∈ _ from hyV))
+    have h2 : Models.height y ≤ -(7 / 8 : ℝ) := h1.2
     linarith
   · rintro ⟨hA, hu, hlt⟩
     refine ⟨⟨p, hA⟩, ?_, rfl⟩
-    refine mem_interior.2 ⟨{x : slimPieces.residualBoundary |
-      RadialBand.height x.val < -(7 / 8 : ℝ)}, ?_, ?_, hlt⟩
+    refine mem_interior.2 ⟨{x : SolidTorusRows.slimPieces.residualBoundary |
+      Models.height x.val < -(7 / 8 : ℝ)}, ?_, ?_, hlt⟩
     · intro x hx
-      have hxA : x.val ∈ ({p | sphereSecondRe p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} :
+      have hxA : x.val ∈ ({p | sphereSecondRe p = 4 / 5} ∪ {p | Models.height p = -(1 / 4 : ℝ)} :
           Set Wc.Carrier) := (Set.ext_iff.1 slimPieces_boundary_eq x.val).1 x.2
       rcases hxA with hxu | hxc
       · exact ⟨hxu, hx.le⟩
       · exfalso
-        have : RadialBand.height x.val = -(1 / 4 : ℝ) := hxc
-        have hx' : RadialBand.height x.val < -(7 / 8 : ℝ) := hx
+        have : Models.height x.val = -(1 / 4 : ℝ) := hxc
+        have hx' : Models.height x.val < -(7 / 8 : ℝ) := hx
         linarith
-    · exact isOpen_lt (RadialBand.height_continuous.comp continuous_subtype_val) continuous_const
+    · exact isOpen_lt (Models.height_continuous.comp continuous_subtype_val) continuous_const
 
-def faces : JunctionFaceFacts (stageGeometry ballZeroDomainsL)
-    (cutChoice ballZeroDomainsL) rows where
+def faces : JunctionFaceFacts (SolidTorusEdgeBase.stageGeometry ballZeroDomainsL)
+    (SolidTorusEdgeBase.cutChoice ballZeroDomainsL) SolidTorusRows.rows where
   horizontal _ := ballRes
   horizontal_disk e := by
     intro y hy
@@ -463,7 +463,7 @@ def faces : JunctionFaceFacts (stageGeometry ballZeroDomainsL)
       ext p
       constructor
       · rintro ⟨⟨_, hh⟩, hu⟩
-        have hp : p ∈ rows.edge.horizontalDisks := by
+        have hp : p ∈ SolidTorusRows.rows.edge.horizontalDisks := by
           rw [horizontalDisks]
           exact ⟨hu, hh⟩
         obtain ⟨e, he⟩ := mem_iUnion.1 hp
@@ -471,15 +471,15 @@ def faces : JunctionFaceFacts (stageGeometry ballZeroDomainsL)
       · intro hp
         obtain ⟨e, hp⟩ := mem_iUnion.1 hp
         obtain ⟨-, hp⟩ := mem_iUnion.1 hp
-        have hq : p ∈ rows.edge.horizontalDisks := mem_iUnion.2 ⟨e, hp⟩
+        have hq : p ∈ SolidTorusRows.rows.edge.horizontalDisks := mem_iUnion.2 ⟨e, hp⟩
         rw [horizontalDisks] at hq
         exact ⟨⟨hq.1.le, hq.2⟩, hq.1⟩
     · rw [rows_residualSet_cusp, edgeSet_eq]
       ext p
       constructor
       · rintro ⟨⟨_, h3⟩, h2⟩
-        have h2' : RadialBand.height p = -(1 / 4 : ℝ) := h2
-        have h3' : RadialBand.height p ≤ -(7 / 8 : ℝ) := h3
+        have h2' : Models.height p = -(1 / 4 : ℝ) := h2
+        have h3' : Models.height p ≤ -(7 / 8 : ℝ) := h3
         linarith
       · intro hp
         obtain ⟨e, hp⟩ := mem_iUnion.1 hp
@@ -487,25 +487,25 @@ def faces : JunctionFaceFacts (stageGeometry ballZeroDomainsL)
         exact (ballRes_ne_cuspRes h).elim
   frontier_M₂_eq_residualBoundary := frontier_regionTwo_eq_sphereSecondRe_level_union_height_level.trans slimPieces_boundary_eq.symm
   region_boundary := by
-    change (cutChoice ballZeroDomainsL).M₃ ∩ slimPieces.residualBoundary =
-      slimPieces.residualBoundary \ Topology.relInterior slimPieces.residualBoundary
-        rows.edge.horizontalDisks
+    change (SolidTorusEdgeBase.cutChoice ballZeroDomainsL).M₃ ∩ SolidTorusRows.slimPieces.residualBoundary =
+      SolidTorusRows.slimPieces.residualBoundary \ Topology.relInterior SolidTorusRows.slimPieces.residualBoundary
+        SolidTorusRows.rows.edge.horizontalDisks
     rw [regionThree_eq_sphereSecondRe_le_and_height_mem_Icc, horizontalDisks, relInt_hdisk]
     ext p
     constructor
     · rintro ⟨⟨hu, h1, h2⟩, hbd⟩
       exact ⟨hbd, fun hn => absurd h1 (not_le.2 hn.2.2)⟩
     · rintro ⟨hbd, hn⟩
-      have hbd' : p ∈ ({p | sphereSecondRe p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} :
+      have hbd' : p ∈ ({p | sphereSecondRe p = 4 / 5} ∪ {p | Models.height p = -(1 / 4 : ℝ)} :
           Set Wc.Carrier) := (Set.ext_iff.1 slimPieces_boundary_eq p).1 hbd
       refine ⟨?_, hbd⟩
       rcases hbd' with hu | hc
-      · have hh : RadialBand.height p < -(1 / 4 : ℝ) := height_lt_of_uW hu
+      · have hh : Models.height p < -(1 / 4 : ℝ) := height_lt_of_uW hu
         refine ⟨hu.le, ?_, hh.le⟩
         by_contra hlt
         exact hn ⟨hbd, hu, not_le.1 hlt⟩
       · have hu : sphereSecondRe p < 4 / 5 := uW_lt_kap_of_height hc
-        have hh : RadialBand.height p = -(1 / 4 : ℝ) := hc
+        have hh : Models.height p = -(1 / 4 : ℝ) := hc
         exact ⟨hu.le, by rw [hh]; norm_num, hh.le⟩
   slimSet_inter_M₂_eq_iUnion_endSet := by
     rw [slimSet_eq]
@@ -516,4 +516,4 @@ def faces : JunctionFaceFacts (stageGeometry ballZeroDomainsL)
     exact end_false e.1
   shared_removed σ := (end_false σ.1).elim
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

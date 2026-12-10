@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
@@ -25,7 +25,7 @@ theorem exists_boundary_presentation_of_product {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
-    ∃ G : RawGraphPresentation W,
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation W,
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 2 ∧
       ∃ e' : Fin B.count ≃ Fin G.externalCount,
         ∀ i, Set.range (G.external.torusMap (e' i)) = B.component i := by

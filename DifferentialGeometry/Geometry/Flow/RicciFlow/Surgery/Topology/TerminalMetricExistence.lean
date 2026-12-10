@@ -42,11 +42,11 @@ public section
 noncomputable section
 
 open Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
@@ -55,7 +55,7 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem IncomingSlab.exists_metric_limit_on_terminalRegularOpen
     (G : P.IncomingSlab a s) :
-    ∃ gInf : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen,
+    ∃ gInf : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen,
       ∀ K : Set G.terminalRegularOpen, IsCompact K → ∀ p : ℕ,
         ∀ ε : ℝ, 0 < ε → ∀ᶠ t in 𝓝[<] s, ∀ q ≤ p, ∀ x ∈ K,
           metricDerivNorm q ((G.flow.metric t).restrictOpen G.terminalRegularOpen)
@@ -64,13 +64,13 @@ theorem IncomingSlab.exists_metric_limit_on_terminalRegularOpen
   obtain ⟨τ, hτmono, hτmem, hτlim⟩ := exists_seq_strictMono_tendsto' G.lt
   have hτ : Tendsto τ atTop (𝓝[<] s) :=
     tendsto_nhdsWithin_iff.mpr ⟨hτlim, Eventually.of_forall (fun n => (hτmem n).2)⟩
-  let g : ℝ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
+  let g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen :=
     fun t => (G.flow.metric t).restrictOpen G.terminalRegularOpen
-  let gRef : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
+  let gRef : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen :=
     (G.flow.metric a).restrictOpen G.terminalRegularOpen
   obtain ⟨hbdd, hlow⟩ := G.terminal_metric_sequence_bounds hτ
   have hbdd' : ∀ q : ℕ, ∀ K : Set G.terminalRegularOpen, IsCompact K → ∃ C : ℝ,
-      ∀ n : ℕ, ∀ x ∈ K, metricCovDerivNorm q (g (τ n)) gRef x ≤ C := by
+      ∀ n : ℕ, ∀ x ∈ K, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (g (τ n)) gRef x ≤ C := by
     intro q K hK
     obtain ⟨C, hC⟩ := hbdd q K hK
     exact ⟨C, hC⟩
@@ -98,7 +98,7 @@ theorem IncomingSlab.nonempty_terminalLimitMetric (G : P.IncomingSlab a s) :
   refine ⟨⟨gInf, ?_⟩⟩
   intro K hK p ε hε
   let gRef := (G.flow.metric a).restrictOpen G.terminalRegularOpen
-  obtain ⟨D, hD, hcompare⟩ := exists_metric_deriv_norm_reference_bound hK gRef gInf p
+  obtain ⟨D, hD, hcompare⟩ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.exists_metric_deriv_norm_reference_bound hK gRef gInf p
   let δ : ℝ := ε / (2 * (D + 1) * ((p : ℝ) + 1))
   have hδ : 0 < δ := by dsimp [δ]; positivity
   have hevent : ∀ᶠ t in 𝓝[<] s, ∀ x ∈ K,
@@ -125,7 +125,7 @@ theorem IncomingSlab.nonempty_terminalLimitMetric (G : P.IncomingSlab a s) :
       (by linarith)
   exact (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset G.lt).mp hevent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff BigOperators
@@ -135,34 +135,34 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem inner_sub_le_metricDerivNorm
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g h : SmoothRiemannianMetric ThreeModel M) (x : M)
-    (v w : TangentSpace ThreeModel x) :
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+    (g h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (x : M)
+    (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     |g.inner x v w - h.inner x v w| ≤
-      CheegerGromovCompactness.metricDerivNorm 0 g h h x *
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm 0 g h h x *
         (Real.sqrt (h.inner x v v) * Real.sqrt (h.inner x w w)) := by
-  have hbound := Tensor0SBundle.abs_apply_le_sqrt_normSq_mul_prod (I := ThreeModel) h x 2
-    (CheegerGromovCompactness.metricDiffCovDerivAt 0 g h h x) ![v, w]
-  have heval : CheegerGromovCompactness.metricDiffCovDerivAt 0 g h h x ![v, w] =
+  have hbound := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) h x 2
+    (DifferentialGeometry.Geometry.Metric.Convergence.metricDiffCovDerivAt 0 g h h x) ![v, w]
+  have heval : DifferentialGeometry.Geometry.Metric.Convergence.metricDiffCovDerivAt 0 g h h x ![v, w] =
       g.inner x v w - h.inner x v w := by
-    change (Tensor0SBundle.metricTensorField g x - Tensor0SBundle.metricTensorField h x)
+    change (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField g x - DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField h x)
       ![v, w] = _
-    simp only [sub_apply, Tensor0SBundle.metricTensorField_apply,
+    simp only [sub_apply, DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply,
       Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [heval] at hbound
-  simpa only [CheegerGromovCompactness.metricDerivNorm, Fin.prod_univ_two, Matrix.cons_val_zero,
+  simpa only [DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm, Fin.prod_univ_two, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.head_cons] using hbound
 
 namespace OrientedThreeStage.IncomingSlab
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-theorem terminalLimitMetric_unique (g h : G.TerminalLimitMetric) : g.metric = h.metric := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.terminalLimitMetric_unique (g h : G.TerminalLimitMetric) : g.metric = h.metric := by
   let : SecondCountableTopology P.Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
+    ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier
   let : LocallyCompactSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
+    ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace G.terminalRegularOpen
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   by_contra hne
@@ -184,14 +184,14 @@ theorem terminalLimitMetric_unique (g h : G.TerminalLimitMetric) : g.metric = h.
   have hth := hbh t ⟨(le_max_right dg dh).trans_lt hleft, hright⟩ x (mem_singleton x)
   have hg : |gt.inner x v w - g.metric.inner x v w| < δ / 2 := by
     calc
-      _ ≤ CheegerGromovCompactness.metricDerivNorm 0 gt g.metric g.metric x * Cg :=
+      _ ≤ DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm 0 gt g.metric g.metric x * Cg :=
         inner_sub_le_metricDerivNorm gt g.metric x v w
       _ ≤ εg * Cg := mul_le_mul_of_nonneg_right htg.le hCg
       _ < εg * (Cg + 1) := mul_lt_mul_of_pos_left (lt_add_one Cg) heg
       _ = δ / 2 := by dsimp [εg]; field_simp
   have hh : |gt.inner x v w - h.metric.inner x v w| < δ / 2 := by
     calc
-      _ ≤ CheegerGromovCompactness.metricDerivNorm 0 gt h.metric h.metric x * Ch :=
+      _ ≤ DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm 0 gt h.metric h.metric x * Ch :=
         inner_sub_le_metricDerivNorm gt h.metric x v w
       _ ≤ εh * Ch := mul_le_mul_of_nonneg_right hth.le hCh
       _ < εh * (Ch + 1) := mul_lt_mul_of_pos_left (lt_add_one Ch) heh

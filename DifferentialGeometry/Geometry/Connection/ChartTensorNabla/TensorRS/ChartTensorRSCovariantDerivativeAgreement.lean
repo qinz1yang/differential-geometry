@@ -7,13 +7,12 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basi
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -26,8 +25,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -75,7 +72,7 @@ private lemma chartTensor0SSlotCorrection_chartTensor0SParallelExtend_eq
     (α_input : Tensor0SSpace r I b) (k : Fin r) :
     chartTensor0SSlotCorrection (I := I) r g α
         (chartTensor0SParallelExtend (I := I) r α b α_input) X b k =
-      tensorSlotSubstCLM (I := I) r b
+      SlotSubstitution.tensorSlotSubstCLM (I := I) r b
         (fun i : Fin r => if i = k
             then chartLeviCivitaParallelCLM (I := I) g α b X
             else ContinuousLinearMap.id ℝ (TangentSpace I b)) α_input := by
@@ -86,7 +83,7 @@ private lemma chartTensor0SSlotCorrection_chartTensor0SParallelExtend_eq
       (chartTensor0SSlotCorrection (I := I) r g α
         (chartTensor0SParallelExtend (I := I) r α b α_input) X b k) m =
     Tensor0SSpace.eval
-      (tensorSlotSubstCLM (I := I) r b
+      (SlotSubstitution.tensorSlotSubstCLM (I := I) r b
         (fun i : Fin r => if i = k
           then chartLeviCivitaParallelCLM (I := I) g α b X
           else ContinuousLinearMap.id ℝ (TangentSpace I b)) α_input) m
@@ -361,7 +358,7 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
       (fun b' : M => TotalSpace.mk' E
         (E := fun x : M => TangentSpace I x) b' (X b')) b) :
     chartTensorRSCovariantDerivative (I := I) r s g α T X b =
-      TensorRSNabla.tensorRSCovariantDerivative I M r s
+      TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g) T b (X b) := by
   classical
   let _h_top : TopologicalSpace
@@ -406,7 +403,7 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
     tensorSectionMDiffAt_tensorPartialEval (I := I) r s α T hb α_input
       hT_at
   have hRHS_psi :=
-    TensorRSNabla.tensorRSCovariantDerivative_apply_of_mdifferentiableAt
+    TensorNabla.TensorRS.tensorRSCovariantDerivative_apply_of_mdifferentiableAt
       (I := I) (M := M) r s (leviCivitaConnection (I := I) g) T w X
       (x := b) hT_at hw_at hX_at
   rw [hwb_eq] at hRHS_psi
@@ -419,7 +416,7 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
     funext y; rfl
   rw [hpartialEval_def]
   have hLayerB_first :
-      Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
         (tensorPartialEval (I := I) (M := M) r s T w) b (X b) =
       chartTensor0SCovariantDerivative (I := I) s g α
         (tensorPartialEval (I := I) (M := M) r s T w) X b := by
@@ -432,7 +429,7 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
             X hb hPartialEval_at hX_at).symm
   rw [hLayerB_first]
   have hLayerB_second :
-      Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g) w b
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g) w b
         (X b) =
       chartTensor0SCovariantDerivative (I := I) r g α w X b := by
     rcases r with _ | n
@@ -537,7 +534,7 @@ theorem chartTensorRSCovariantDerivative_eq_abstract_on_chartLeviCivitaGoodSet
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     chartTensorRSCovariantDerivative (I := I) r s g α T.toFun X.toFun b =
-      TensorRSNabla.tensorRSCovariantDerivative I M r s
+      TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g) T.toFun b (X.toFun b) := by
   classical
   let _h_top : TopologicalSpace

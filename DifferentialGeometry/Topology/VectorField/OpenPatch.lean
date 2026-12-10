@@ -56,7 +56,7 @@ theorem patchOnOpen_eventuallyEq_mpullback (U : TopologicalSpace.Opens M)
   filter_upwards [U.isOpen.mem_nhds hx] with y hy
   exact congrArg (fun v : TangentSpace I y ↦ (⟨y, v⟩ : TangentBundle I M))
     ((patchOnOpen_of_mem U V W hy).trans
-      (DifferentialGeometry.Manifold.mpullback_openSubtype_symm I U ⟨⟨x, hx⟩⟩ W hy).symm)
+      (DifferentialGeometry.Topology.VectorField.mpullback_openSubtype_symm I U ⟨⟨x, hx⟩⟩ W hy).symm)
 
 theorem contMDiffAt_patchOnOpen_of_mem [IsManifold I 1 M]
     (U : TopologicalSpace.Opens M) (V : ∀ x : M, TangentSpace I x)

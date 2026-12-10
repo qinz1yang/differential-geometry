@@ -14,8 +14,8 @@ noncomputable section
 open Bundle Filter Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
@@ -26,8 +26,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -47,7 +47,7 @@ private theorem local_direction_test_step (g : SmoothRiemannianMetric I M)
     rw [Metric.infDist_singleton]
     exact dist_pos.mpr hq
   obtain ⟨ρ, u, hρ, hval, hupper, hu, hgrad⟩ :=
-    DifferentialGeometry.Geometry.Collapse.infDist_upper_support_of_isClosed g hEnorm isClosed_singleton (singleton_nonempty q) hpos
+    DifferentialGeometry.Geometry.Comparison.infDist_upper_support_of_isClosed g hEnorm isClosed_singleton (singleton_nonempty q) hpos
   set V : TangentSpace I (c t) := mfderiv 𝓘(ℝ, ℝ) I c t 1 with hV
   have hηl := hasDerivAt_comp_mfderiv_along I η c t hη hc
   have hρl := hasDerivAt_comp_mfderiv_along I ρ c t (hρ.mdifferentiableAt (by simp)) hc

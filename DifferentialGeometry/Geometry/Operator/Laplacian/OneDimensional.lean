@@ -13,7 +13,6 @@ noncomputable section
 open Bundle Manifold Set
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Operator
@@ -64,10 +63,10 @@ private theorem gradientFun_eq_smul_lineField
       g.inner t v w = a t * toR v * toR w)
     (ha : ∀ t, 0 < a t) {f : ℝ → ℝ} {t : ℝ} :
     gradientFun g f t = (deriv f t / a t) • lineField t := by
-  apply metricFlatLinear_injective g t
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective g t
   apply LinearMap.ext
   intro v
-  rw [metricFlatLinear_apply, metricFlatLinear_apply, map_smul, smul_apply]
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply, DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply, map_smul, smul_apply]
   change g.inner t (gradientFun g f t) v =
     (deriv f t / a t) * g.inner t (lineField t) v
   rw [inner_gradientFun]

@@ -395,7 +395,7 @@ theorem norm_fderiv_flow_sub_le [CompleteSpace F] {w₁ w₂ : F → F} (hw₁ :
         (Icc (0 - T) (0 + T)) := by
       rw [zero_sub, zero_add]
       exact hy₁sol
-    have h := IsVariationalSolutionOn.norm_le_exp_of_mem_Icc hT.le M.coe_nonneg hsol'
+    have h := C1Regularity.norm_le_exp_of_mem_Icc hT.le M.coe_nonneg hsol'
       (fun τ hτ => hA₁ x hx' τ (by rw [zero_sub, zero_add] at hτ; exact hτ)) s
       (by rw [zero_sub, zero_add]; exact hs)
     rw [mul_comm]

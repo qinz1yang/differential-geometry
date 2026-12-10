@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Sou
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -14,35 +12,34 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData
 
-open Filter Set Bundle _root_.Manifold
+
+open Filter Set _root_.Bundle _root_.Manifold
 open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M] [T3Space M]
 
-namespace NetLimitData
+
 
 omit [FiniteDimensional ℝ E] in
 theorem hat_source_points_of_composition
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (center : Fin (pb.A r) -> (X.obj (L.φ n)).M)
     (sourceK : Fin (pb.A r) -> Set (X.obj (L.φ n)).M)
@@ -75,9 +72,9 @@ theorem hat_source_points_of_composition
           (center gamma)).source)
     (hVopen : forall gamma : Fin (pb.A r), IsOpen (V gamma))
     (hB : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
     (hA : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
     (hBcont : forall gamma : Fin (pb.A r), ContinuousOn (Binf gamma) (U gamma))
     (hAcont : forall gamma : Fin (pb.A r), ContinuousOn (Ainf gamma) (V gamma))
     (hid : forall gamma : Fin (pb.A r), forall v : E, v ∈ U gamma ->
@@ -157,13 +154,13 @@ theorem hat_source_points_of_composition
   have hKimg : IsCompact (ψ '' sourceK gamma) :=
     (hKsrc gamma).image_of_continuousOn hcont
   have hclose :=
-    mapCInf_comp_pair_dist_tail
+    Analysis.Calculus.MapConvergence.mapCInf_comp_pair_dist_tail
       (E := E) (F := E) (U := U gamma) (V := V gamma)
       (K := ψ '' sourceK gamma) (hVopen gamma) (B gamma) (Binf gamma)
       (A gamma) (Ainf gamma) (hB gamma) (hA gamma) (hBcont gamma)
       (hAcont gamma) (hid gamma) hKimg (hKU gamma) (hKV gamma)
   exact
-    (chart_points_converge_on_source_compact (I := I) (g := (X.obj (L.φ n)).metric)
+    (Gluing.Source.chart_points_converge_on_source_compact (I := I) (g := (X.obj (L.φ n)).metric)
       (p := center gamma)
       (S := NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ∩
         (NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
@@ -176,9 +173,9 @@ theorem hat_source_points_of_composition
 omit [FiniteDimensional ℝ E] in
 theorem hatSupportPointsOfComp
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (n : Nat)
     {s : Set (X.obj (L.φ n)).M} {ι : Type*}
     (mu : (X.obj (L.φ n)).M -> ι -> Real)
@@ -211,9 +208,9 @@ theorem hatSupportPointsOfComp
           (center gamma)).source)
     (hVopen : forall gamma : ι, IsOpen (V gamma))
     (hB : forall gamma : ι,
-      MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
     (hA : forall gamma : ι,
-      MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
     (hBcont : forall gamma : ι, ContinuousOn (Binf gamma) (U gamma))
     (hAcont : forall gamma : ι, ContinuousOn (Ainf gamma) (V gamma))
     (hid : forall gamma : ι, forall v : E, v ∈ U gamma ->
@@ -302,13 +299,13 @@ theorem hatSupportPointsOfComp
       forall a : Nat, a >= N -> forall b : Nat, b >= N -> forall v : E,
         v ∈ psi '' sourceK gamma -> dist (A gamma b (B gamma a v)) v < delta := by
     intro delta hdelta
-    exact mapCInf_comp_pair_dist_tail
+    exact Analysis.Calculus.MapConvergence.mapCInf_comp_pair_dist_tail
       (E := E) (F := E) (U := U gamma) (V := V gamma)
       (K := psi '' sourceK gamma) (hVopen gamma) (B gamma) (Binf gamma)
       (A gamma) (Ainf gamma) (hB gamma) (hA gamma) (hBcont gamma)
       (hAcont gamma) (hid gamma) hKimg (hKU gamma) (hKV gamma) delta hdelta
   obtain ⟨N, hN⟩ :=
-    chart_points_converge_on_source_compact (I := I) (g := (X.obj (L.φ n)).metric)
+    Gluing.Source.chart_points_converge_on_source_compact (I := I) (g := (X.obj (L.φ n)).metric)
       (p := center gamma) (S := S) (Ksrc := sourceK gamma)
       (hKsrc gamma) hSsub (hsrcK gamma)
       (fun a b v => A gamma b (B gamma a v)) (by simpa [psi] using hclose)
@@ -319,9 +316,9 @@ theorem hatSupportPointsOfComp
 omit [Module.Finite ℝ E] in
 theorem hat_source_cage_composition_points
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (center : Fin (pb.A r) -> (X.obj (L.φ n)).M)
     (U V : Fin (pb.A r) -> Set E)
@@ -343,12 +340,12 @@ theorem hat_source_cage_composition_points
         (X.obj (L.φ n)).t2TangentBundle
       forall gamma : Fin (pb.A r),
         4 * L.lamInf (gamma : Nat) <
-          metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric (center gamma))
+          Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric (center gamma))
     (hVopen : forall gamma : Fin (pb.A r), IsOpen (V gamma))
     (hB : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
     (hA : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
     (hBcont : forall gamma : Fin (pb.A r), ContinuousOn (Binf gamma) (U gamma))
     (hAcont : forall gamma : Fin (pb.A r), ContinuousOn (Ainf gamma) (V gamma))
     (hid : forall gamma : Fin (pb.A r), forall v : E, v ∈ U gamma ->
@@ -422,9 +419,9 @@ theorem hat_source_cage_composition_points
 omit [Module.Finite ℝ E] in
 theorem hatPointsCasesComp
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (center : Fin (pb.A r) -> (X.obj (L.φ n)).M)
     (U V : Fin (pb.A r) -> Set E)
@@ -446,12 +443,12 @@ theorem hatPointsCasesComp
         seqCenter hd D P (L.φ n) (gamma : Nat) = some c ->
           c = center gamma ∧
             4 * L.lamInf (gamma : Nat) <
-              metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric c)
+              Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ n)).metric c)
     (hVopen : forall gamma : Fin (pb.A r), IsOpen (V gamma))
     (hB : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
     (hA : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
     (hBcont : forall gamma : Fin (pb.A r), ContinuousOn (Binf gamma) (U gamma))
     (hAcont : forall gamma : Fin (pb.A r), ContinuousOn (Ainf gamma) (V gamma))
     (hid : forall gamma : Fin (pb.A r), forall v : E, v ∈ U gamma ->
@@ -522,9 +519,9 @@ theorem hatPointsCasesComp
 omit [FiniteDimensional ℝ E] in
 theorem hatChartPointsOfComp
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (center : Fin (pb.A r) -> (X.obj (L.φ n)).M)
     (coordK : Fin (pb.A r) -> Set E)
@@ -578,9 +575,9 @@ theorem hatChartPointsOfComp
           (center gamma)) x ∈ coordK gamma)
     (hVopen : forall gamma : Fin (pb.A r), IsOpen (V gamma))
     (hB : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
     (hA : forall gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
     (hBcont : forall gamma : Fin (pb.A r), ContinuousOn (Binf gamma) (U gamma))
     (hAcont : forall gamma : Fin (pb.A r), ContinuousOn (Ainf gamma) (V gamma))
     (hid : forall gamma : Fin (pb.A r), forall v : E, v ∈ U gamma ->
@@ -624,13 +621,13 @@ theorem hatChartPointsOfComp
       (fun gamma a b v => A gamma b (B gamma a v)) hconn hK hKtarget hsource
       hcoord
       (fun gamma δ hδ =>
-        mapCInf_comp_pair_dist_tail
+        Analysis.Calculus.MapConvergence.mapCInf_comp_pair_dist_tail
           (E := E) (F := E) (U := U gamma) (V := V gamma)
           (K := coordK gamma) (hVopen gamma) (B gamma) (Binf gamma) (A gamma)
           (Ainf gamma) (hB gamma) (hA gamma) (hBcont gamma) (hAcont gamma)
           (hid gamma) (hK gamma) (hKU gamma) (hKV gamma) δ hδ)
 
-end NetLimitData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData

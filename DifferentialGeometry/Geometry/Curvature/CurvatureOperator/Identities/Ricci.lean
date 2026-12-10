@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiabi
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -27,8 +26,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -289,10 +286,10 @@ theorem ricciTensor_gradFun_eq_frame_sum_riemannSec [I.Boundaryless]
     (hw : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% w))
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (hB : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i)))
-    (x : M) (hBx : ∀ i, B i x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) :
+    (x : M) (hBx : ∀ i, B i x = DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) :
     ricciTensor (I := I) g x (gradFun (I := I) g f x) (w x) =
       ∑ i : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
           (riemannSec (leviCivitaConnection (I := I) g) (B i) w
             (fun y => gradFun (I := I) g f y) x) i := by
   classical
@@ -309,7 +306,7 @@ theorem ricciTensor_gradFun_eq_frame_sum_riemannSec [I.Boundaryless]
 noncomputable def ricciSharpVec
     (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
     TangentSpace I x :=
-  metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap)
+  DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -318,7 +315,7 @@ lemma inner_ricciSharpVec
     (v w : TangentSpace I x) :
     g.inner x (ricciSharpVec (I := I) g x v) w = ricciTensor (I := I) g x v w := by
   unfold ricciSharpVec
-  exact inner_metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap) w
+  exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap) w
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -337,9 +334,9 @@ lemma ricciSharpVec_unique
     (hW : ∀ w : TangentSpace I x,
       g.inner x W w = ricciTensor (I := I) g x v w) :
     W = ricciSharpVec (I := I) g x v := by
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext w
-  rw [metricFlatLinear_apply, metricFlatLinear_apply]
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply, DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
   rw [hW w]
   exact (inner_ricciSharpVec (I := I) g x v w).symm
 
@@ -495,9 +492,9 @@ lemma vector_eq_iff_inner_eq
     (LHS RHS : TangentSpace I x) :
     LHS = RHS ↔ ∀ w : TangentSpace I x, g.inner x LHS w = g.inner x RHS w := by
   refine ⟨fun h _ => by rw [h], fun h => ?_⟩
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext w
-  rw [metricFlatLinear_apply, metricFlatLinear_apply]
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply, DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
   exact h w
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in

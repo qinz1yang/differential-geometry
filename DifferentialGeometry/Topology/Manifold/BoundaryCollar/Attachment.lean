@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.Attachment.MappingCylinder
 
 open Set Function Manifold Topology
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar

@@ -12,12 +12,12 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -27,7 +27,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X
   [IsManifold I 1 X] [IsManifold I 2 X]
   [VectorBundle ℝ E (TangentSpace I : X → Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : X → Type _) I]
-variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
 omit [I.Boundaryless] [VectorBundle ℝ E (TangentSpace I : X → Type _)]
@@ -43,7 +43,7 @@ theorem eventually_metricDerivNormSupOn_pullbackCross_of_uniform_jets
     (hTU : ∀ n, T ⊆ U n)
     (himage : ∀ᶠ n in atTop, ∀ x ∈ T, (Φ n x).1 ∈ interior K')
     (gSource : ℕ → SmoothRiemannianMetric I X)
-    (hgSource : ∀ n, gSource n = Diffeomorph.pullbackMetricCross
+    (hgSource : ∀ n, gSource n = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       ((gSeq n).restrictOpen (V n)) (Φ n))
     (gRef : SmoothRiemannianMetric I X)
     {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B)
@@ -54,18 +54,18 @@ theorem eventually_metricDerivNormSupOn_pullbackCross_of_uniform_jets
         gRef.inner x v v ≤ C * (gSource n).inner x v v)
     (hjets : ∀ᶠ n in atTop, ∀ x ∈ U n, ∀ j : ℕ, 1 ≤ j → j ≤ p →
       Real.sqrt (normSq0S gRef x (2 + j)
-        (iterCov (gSource n) 2 (metricTensorField gRef) j x)) ≤ B) :
+        (iterCov (gSource n) 2 (Connection.MetricCompatibility.Tensor.metricTensorField gRef) j x)) ≤ B) :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
       metricDerivNormSupOn T p
         (scaleMetric (Q n) (hQ n) (gSource n))
         (scaleMetric (Q n) (hQ n)
-          (Diffeomorph.pullbackMetricCross (gInf.restrictOpen (V n)) (Φ n))) gRef < ε := by
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gInf.restrictOpen (V n)) (Φ n))) gRef < ε := by
   intro ε hε
   have hQmax0 : 0 ≤ Qmax := by
     obtain ⟨n, hn⟩ := hQmax.exists
     exact (hQ n).le.trans hn
   obtain ⟨D, hD, hcompare⟩ :=
-    exists_uniform_metric_deriv_norm_reference_bound (I := I) (M := X) p hC hB
+    Convergence.CovariantDerivative.Norm.exists_uniform_metric_deriv_norm_reference_bound (I := I) (M := X) p hC hB
   let α : ℝ := ε / (2 * ((Qmax + 1) * (D + 1) * ((p : ℝ) + 1)))
   have hα : 0 < α := by dsimp [α]; positivity
   have hsmall : Qmax * (D * (((p : ℝ) + 1) * α)) ≤ ε / 2 := by
@@ -78,15 +78,15 @@ theorem eventually_metricDerivNormSupOn_pullbackCross_of_uniform_jets
   have hsource : ∀ᶠ n in atTop, ∀ y ∈ interior K', ∀ j ≤ p,
       metricDerivNorm j (gSeq n) gInf (gSeq n) y < α := by
     obtain ⟨δ, hδ, hδ1, hδdim, hδbound⟩ :=
-      exists_metric_reference_change_delta (E := ThreeSpace) p (half_pos hα)
+      Convergence.CovariantDerivative.Norm.exists_metric_reference_change_delta (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) p (half_pos hα)
     filter_upwards [hconv δ hδ] with n hn
     intro y hy j hj
     have hpoint : metricDerivNorm j (gSeq n) gInf gInf y < δ :=
       hn j hj y (interior_subset hy)
-    have hbound := metric_deriv_norm_reference_change_le (I := ThreeModel)
+    have hbound := Convergence.CovariantDerivative.Norm.metric_deriv_norm_reference_change_le (I := ThreeModel)
       (u := interior K') isOpen_interior gInf (gSeq n) gInf p hδ.le hδ1.le
       hδdim (by simpa only [α] using hδbound)
-      (by intro z _ k _; rw [metricDerivNorm_self]; exact hδ.le)
+      (by intro z _ k _; rw [DerivativeNorm.metricDerivNorm_self]; exact hδ.le)
       (by intro z hz k hk; exact (hn k hk z (interior_subset hz)).le)
       y hy j hj
     rw [metricDerivNorm_symm] at hbound
@@ -97,16 +97,16 @@ theorem eventually_metricDerivNormSupOn_pullbackCross_of_uniform_jets
     intro j hj y hy
     exact hn y hy j hj
   filter_upwards [hequiv, hjets, himage, hQmax, herr] with n he hjetn hi hq hn
-  let gTerm := Diffeomorph.pullbackMetricCross (gInf.restrictOpen (V n)) (Φ n)
+  let gTerm := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gInf.restrictOpen (V n)) (Φ n)
   have hnorm : ∀ j ≤ p, ∀ x ∈ T,
       metricDerivNorm j (gSource n) gTerm (gSource n) x < α := by
     intro j hj x hx
     let : SigmaCompactSpace (V n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (V n).isOpen)
-    rw [hgSource n, metricDerivNorm_pullbackCross, metricDerivNorm_restrictOpen]
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ThreeModel (V n).isOpen)
+    rw [hgSource n, metricDerivNorm_pullbackCross, DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
     exact hn j hj (Φ n x).1 (hi x hx)
   apply lt_of_le_of_lt
-    (metricDerivNormSupOn_le_of_forall T p _ _ gRef (ε / 2) (half_pos hε).le ?_)
+    (Convergence.Time.metricDerivNormSupOn_le_of_forall T p _ _ gRef (ε / 2) (half_pos hε).le ?_)
     (by linarith)
   intro j hj x hx
   rw [metricDerivNorm_scaleMetric_both_left]
@@ -140,7 +140,7 @@ theorem eventually_metricDerivNorm_pullbackCross_of_uniform_jets
     (hTU : ∀ n, T ⊆ U n)
     (himage : ∀ᶠ n in atTop, ∀ x ∈ T, (Φ n x).1 ∈ interior K')
     (gSource : ℕ → SmoothRiemannianMetric I X)
-    (hgSource : ∀ n, gSource n = Diffeomorph.pullbackMetricCross
+    (hgSource : ∀ n, gSource n = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       ((gSeq n).restrictOpen (V n)) (Φ n))
     (gRef : SmoothRiemannianMetric I X)
     {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B)
@@ -151,12 +151,12 @@ theorem eventually_metricDerivNorm_pullbackCross_of_uniform_jets
         gRef.inner x v v ≤ C * (gSource n).inner x v v)
     (hjets : ∀ᶠ n in atTop, ∀ x ∈ U n, ∀ j : ℕ, 1 ≤ j → j ≤ p →
       Real.sqrt (normSq0S gRef x (2 + j)
-        (iterCov (gSource n) 2 (metricTensorField gRef) j x)) ≤ B) :
+        (iterCov (gSource n) 2 (Connection.MetricCompatibility.Tensor.metricTensorField gRef) j x)) ≤ B) :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ j ≤ p, ∀ x ∈ T,
       metricDerivNorm j
         (scaleMetric (Q n) (hQ n) (gSource n))
         (scaleMetric (Q n) (hQ n)
-          (Diffeomorph.pullbackMetricCross (gInf.restrictOpen (V n)) (Φ n))) gRef x < ε := by
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gInf.restrictOpen (V n)) (Φ n))) gRef x < ε := by
   intro ε hε
   have h := eventually_metricDerivNormSupOn_pullbackCross_of_uniform_jets
     p gSeq gInf hconv V Φ T U hU hTU himage
@@ -176,19 +176,19 @@ theorem eventually_metricDerivNorm_self_of_tendsto
     ∀ ε : ℝ, 0 < ε → ∀ᶠ t in 𝓝[<] s, ∀ j ≤ p, ∀ x ∈ K,
       metricDerivNorm j (g t) gInf (g t) x < ε := by
   intro ε hε
-  let : LocallyCompactSpace N := ChartedSpace.locallyCompactSpace ThreeSpace N
+  let : LocallyCompactSpace N := ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N
   obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
   obtain ⟨δ, hδ, hδ1, hδdim, hδbound⟩ :=
-    exists_metric_reference_change_delta (E := ThreeSpace) p (half_pos hε)
+    Convergence.CovariantDerivative.Norm.exists_metric_reference_change_delta (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) p (half_pos hε)
   filter_upwards [hconv K' hK' δ hδ] with t ht
   intro j hj x hx
-  have hbound := metric_deriv_norm_reference_change_le (I := ThreeModel)
+  have hbound := Convergence.CovariantDerivative.Norm.metric_deriv_norm_reference_change_le (I := ThreeModel)
     (u := interior K') isOpen_interior gInf (g t) gInf p hδ.le hδ1.le
     hδdim hδbound
-    (by intro z _ k _; rw [metricDerivNorm_self]; exact hδ.le)
+    (by intro z _ k _; rw [DerivativeNorm.metricDerivNorm_self]; exact hδ.le)
     (by intro z hz k hk; exact (ht k hk z (interior_subset hz)).le)
     x (hKK' hx) j hj
   rw [metricDerivNorm_symm] at hbound
   exact hbound.trans_lt (by linarith)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Naturality

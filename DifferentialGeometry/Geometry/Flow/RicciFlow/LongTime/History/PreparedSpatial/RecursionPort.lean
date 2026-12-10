@@ -16,15 +16,15 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 
-open DifferentialGeometry.RicciFlow.Surgery (exists_prepared_spatial_step_with_quality_and_native_certificate_and_small_test_margin_with_reserve_quality)
-open DifferentialGeometry.RicciFlow.Surgery (reserve_quality_of_same_prepared_class)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (exists_prepared_spatial_step_with_quality_and_native_certificate_and_small_test_margin_with_reserve_quality)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (reserve_quality_of_same_prepared_class)
 universe u
 
 private theorem preparedClass_Qall_eq_of_heq
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P Q : OrientedThreeStage.{u}} {g : P.Metric} {g' : Q.Metric} {B B' : ℝ}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {g' : Q.Metric} {B B' : ℝ}
     {K : ClosedBirthPreparedClass pBase C P g B}
     {K' : ClosedBirthPreparedClass pBase C Q g' B'}
     (hP : P = Q) (hg : HEq g g') (hB : B = B') (hK : HEq K K') :
@@ -41,13 +41,13 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
     (joinCertificate :
       ∀ {H K J : RetainedCoreHistory.{u}} {c : ℝ},
         H.toHistory.IsPrefixOf J.toHistory →
-        AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
+        Surgery.AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
         certificate H → certificate K → certificate J)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
     (cMax : ℝ) (hcMax : 0 < cMax)
-    (prepareClass : PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
+    (prepareClass : Surgery.PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -59,26 +59,26 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
+        Surgery.NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (base : PreparedSpatialState pBase C P g 0 1)
     (hbase : base.history = RetainedCoreHistory.atZero P g)
     (hbaseFull : certificate base.history) (hbaseNative : certificate base.native)
-    (hbaseExtension : PreparedGeometricObservationExtensionWithNative certificate
+    (hbaseExtension : Surgery.PreparedGeometricObservationExtensionWithNative certificate
       base.nativeStage base.nativeMetric (1 - base.shift)
       base.prepared.epsilonClass base.prepared.kappaClass
       base.prepared.parameters base.prepared.deltaBound base.prepared.radiusBound)
     (hrbase : base.radius ≤ 1)
     (hbaseFit : base.radius * Real.sqrt base.prepared.Qall ≤ 100 * cMax)
     (request : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -100,7 +100,7 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
       S.state 0 = base ∧
       (∀ n, (S.state n).radius * Real.sqrt (S.state n).prepared.Qall ≤ 100 * cMax) ∧
       (∀ n, certificate (S.state n).history ∧ certificate (S.state n).native ∧
-        PreparedGeometricObservationExtensionWithNative certificate
+        Surgery.PreparedGeometricObservationExtensionWithNative certificate
           (S.state n).nativeStage (S.state n).nativeMetric
           (((3 : ℝ) ^ n) - (S.state n).shift)
           (S.state n).prepared.epsilonClass (S.state n).prepared.kappaClass
@@ -116,7 +116,7 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (request n (S.state n) (future n) (r n)).2.2.2) ∧
       Nonempty (∀ n : ℕ, PreparedSpatialStepRetention
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
@@ -125,16 +125,16 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
         (request n (S.state n) (future n) (r n)).2.2.1) := by
   classical
   have extension (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n))
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n))
       (hL : certificate L.history ∧ certificate L.native ∧
-        PreparedGeometricObservationExtensionWithNative certificate
+        Surgery.PreparedGeometricObservationExtensionWithNative certificate
           L.nativeStage L.nativeMetric (((3 : ℝ) ^ n) - L.shift)
           L.prepared.epsilonClass L.prepared.kappaClass
           L.prepared.parameters L.prepared.deltaBound L.prepared.radiusBound) :
       ∃ R : PreparedSpatialState pBase C P g
-          (preparedSpatialHorizon (n + 1)) ((3 : ℝ) ^ (n + 1)),
+          (Surgery.preparedSpatialHorizon (n + 1)) ((3 : ℝ) ^ (n + 1)),
         (certificate R.history ∧ certificate R.native ∧
-          PreparedGeometricObservationExtensionWithNative certificate
+          Surgery.PreparedGeometricObservationExtensionWithNative certificate
             R.nativeStage R.nativeMetric (((3 : ℝ) ^ (n + 1)) - R.shift)
             R.prepared.epsilonClass R.prepared.kappaClass
             R.prepared.parameters R.prepared.deltaBound R.prepared.radiusBound) ∧
@@ -151,7 +151,7 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
             R.offset = L.history.eventCount ∧
             R.nativeStage = L.native.stage (Fin.last L.native.eventCount) ∧
             HEq R.nativeMetric (L.native.initialMetric (Fin.last L.native.eventCount)) ∧
-            d ≤ L.parameters.delta (preparedSpatialHorizon n) / 4 ∧
+            d ≤ L.parameters.delta (Surgery.preparedSpatialHorizon n) / 4 ∧
             d ≤ (request n L future r).2.2.2 ∧
             R.radius * Real.sqrt R.prepared.Qall ≤ 100 * cMax ∧
             Nonempty (PreparedSpatialStepRetention L R d (1 / ((n : ℝ) + 2))
@@ -161,9 +161,9 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
     have hBB : (3 : ℝ) ^ n < 3 ^ (n + 1) := by
       rw [pow_succ]
       nlinarith
-    have hEA : preparedSpatialHorizon n ≤ (5 / 6 : ℝ) * 3 ^ n := by
+    have hEA : Surgery.preparedSpatialHorizon n ≤ (5 / 6 : ℝ) * 3 ^ n := by
       cases n with
-      | zero => norm_num [preparedSpatialHorizon]
+      | zero => norm_num [Surgery.preparedSpatialHorizon]
       | succ n =>
         change (3 : ℝ) ^ n ≤ (5 / 6 : ℝ) * 3 ^ (n + 1)
         rw [pow_succ]
@@ -176,18 +176,18 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
         Dstar εReserve hDstar hεReserve certificate joinCertificate
         pBase C cMax hcMax prepareClass analytic L hL.1 hL.2.1 hL.2.2 hBB hEA hAB heta
     obtain ⟨hε, hD, hδ⟩ := hrequest n L future r hr
-    have hE : 0 ≤ preparedSpatialHorizon n := L.horizon_eq ▸ L.history.horizon_nonneg
-    have hquarter : 0 < L.parameters.delta (preparedSpatialHorizon n) / 4 :=
+    have hE : 0 ≤ Surgery.preparedSpatialHorizon n := L.horizon_eq ▸ L.history.horizon_nonneg
+    have hquarter : 0 < L.parameters.delta (Surgery.preparedSpatialHorizon n) / 4 :=
       div_pos (L.parameters.delta_pos _ hE) (by norm_num)
     let cap := min (1 / ((n : ℝ) + 2))
       (min (request n L future r).2.2.2
-        (L.parameters.delta (preparedSpatialHorizon n) / 4))
+        (L.parameters.delta (Surgery.preparedSpatialHorizon n) / 4))
     have hcap : 0 < cap := lt_min heta (lt_min hδ hquarter)
     obtain ⟨d, hd, hd1, _, hdCap, R, hRradius, hShift, hOffset, hStage, hMetric,
       hRprepared, hRCertificate, hR, hW⟩ :=
       (make (request n L future r).1 (request n L future r).2.1
         (request n L future r).2.2.1 hε hD).2 cap hcap
-    have hdQuarter : d ≤ L.parameters.delta (preparedSpatialHorizon n) / 4 :=
+    have hdQuarter : d ≤ L.parameters.delta (Surgery.preparedSpatialHorizon n) / 4 :=
       hdCap.trans ((min_le_right _ _).trans (min_le_right _ _))
     have hdRequest : d ≤ (request n L future r).2.2.2 :=
       hdCap.trans ((min_le_right _ _).trans (min_le_left _ _))
@@ -201,9 +201,9 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
       future, r, hFutureQuality, hr, hRradius, hRprepared, hShift, hOffset, hStage, hMetric,
       hdQuarter, hdRequest, hRFit, hW⟩
   let Certified (n : ℕ) :=
-    {L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n) //
+    {L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n) //
       certificate L.history ∧ certificate L.native ∧
-        PreparedGeometricObservationExtensionWithNative certificate
+        Surgery.PreparedGeometricObservationExtensionWithNative certificate
           L.nativeStage L.nativeMetric (((3 : ℝ) ^ n) - L.shift)
           L.prepared.epsilonClass L.prepared.kappaClass
           L.prepared.parameters L.prepared.deltaBound L.prepared.radiusBound}
@@ -242,7 +242,7 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
           (S.state n).native.stage (Fin.last (S.state n).native.eventCount) ∧
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount)) ∧
-        S.accuracy n ≤ (S.state n).parameters.delta (preparedSpatialHorizon n) / 4 ∧
+        S.accuracy n ≤ (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4 ∧
         S.accuracy n ≤ (request n (S.state n) future r).2.2.2 ∧
         (S.state (n + 1)).radius * Real.sqrt (S.state (n + 1)).prepared.Qall ≤
           100 * cMax ∧
@@ -286,13 +286,13 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
     (joinCertificate :
       ∀ {H K J : RetainedCoreHistory.{u}} {c : ℝ},
         H.toHistory.IsPrefixOf J.toHistory →
-        AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
+        Surgery.AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
         certificate H → certificate K → certificate J)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
     (cMax : ℝ) (hcMax : 0 < cMax)
-    (prepareClass : PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
+    (prepareClass : Surgery.PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -304,27 +304,27 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
+        Surgery.NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (base : PreparedSpatialState pBase C P g 0 1)
     (hbase : base.history = RetainedCoreHistory.atZero P g)
     (hbaseQuality : base.prepared.HasReserveQuality Dstar εReserve)
     (hbaseFull : certificate base.history) (hbaseNative : certificate base.native)
-    (hbaseExtension : PreparedGeometricObservationExtensionWithNative certificate
+    (hbaseExtension : Surgery.PreparedGeometricObservationExtensionWithNative certificate
       base.nativeStage base.nativeMetric (1 - base.shift)
       base.prepared.epsilonClass base.prepared.kappaClass
       base.prepared.parameters base.prepared.deltaBound base.prepared.radiusBound)
     (hrbase : base.radius ≤ 1)
     (hbaseFit : base.radius * Real.sqrt base.prepared.Qall ≤ 100 * cMax)
     (request : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -345,7 +345,7 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
       S.state 0 = base ∧
       (∀ n, (S.state n).radius * Real.sqrt (S.state n).prepared.Qall ≤ 100 * cMax) ∧
       (∀ n, certificate (S.state n).history ∧ certificate (S.state n).native ∧
-        PreparedGeometricObservationExtensionWithNative certificate
+        Surgery.PreparedGeometricObservationExtensionWithNative certificate
           (S.state n).nativeStage (S.state n).nativeMetric
           (((3 : ℝ) ^ n) - (S.state n).shift)
           (S.state n).prepared.epsilonClass (S.state n).prepared.kappaClass
@@ -361,7 +361,7 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (request n (S.state n) (future n) (r n)).2.2.2) ∧
       Nonempty (∀ n : ℕ, PreparedSpatialStepRetention
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
@@ -380,13 +380,13 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
     (joinCertificate :
       ∀ {H K J : RetainedCoreHistory.{u}} {c : ℝ},
         H.toHistory.IsPrefixOf J.toHistory →
-        AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
+        Surgery.AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
         certificate H → certificate K → certificate J)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
     (cMax : ℝ) (hcMax : 0 < cMax)
-    (prepareClass : PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
+    (prepareClass : Surgery.PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -398,26 +398,26 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
+        Surgery.NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (base : PreparedSpatialState pBase C P g 0 1)
     (hbase : base.history = RetainedCoreHistory.atZero P g)
     (hbaseFull : certificate base.history) (hbaseNative : certificate base.native)
-    (hbaseExtension : PreparedGeometricObservationExtensionWithNative certificate
+    (hbaseExtension : Surgery.PreparedGeometricObservationExtensionWithNative certificate
       base.nativeStage base.nativeMetric (1 - base.shift)
       base.prepared.epsilonClass base.prepared.kappaClass
       base.prepared.parameters base.prepared.deltaBound base.prepared.radiusBound)
     (hrbase : base.radius ≤ 1)
     (hbaseFit : base.radius * Real.sqrt base.prepared.Qall ≤ 100 * cMax)
     (request : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -436,7 +436,7 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
       S.state 0 = base ∧
       (∀ n, (S.state n).radius * Real.sqrt (S.state n).prepared.Qall ≤ 100 * cMax) ∧
       (∀ n, certificate (S.state n).history ∧ certificate (S.state n).native ∧
-        PreparedGeometricObservationExtensionWithNative certificate
+        Surgery.PreparedGeometricObservationExtensionWithNative certificate
           (S.state n).nativeStage (S.state n).nativeMetric
           (((3 : ℝ) ^ n) - (S.state n).shift)
           (S.state n).prepared.epsilonClass (S.state n).prepared.kappaClass
@@ -452,7 +452,7 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (request n (S.state n) (future n) (r n)).2.2.2) ∧
       Nonempty (∀ n : ℕ, PreparedSpatialStepRetention
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
@@ -471,12 +471,12 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
     (joinCertificate :
       ∀ {H K J : RetainedCoreHistory.{u}} {c : ℝ},
         H.toHistory.IsPrefixOf J.toHistory →
-        AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
+        Surgery.AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
         certificate H → certificate K → certificate J)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (prepareClass : PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
+    (prepareClass : Surgery.PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -488,25 +488,25 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
+        Surgery.NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (base : PreparedSpatialState pBase C P g 0 1)
     (hbase : base.history = RetainedCoreHistory.atZero P g)
     (hbaseFull : certificate base.history) (hbaseNative : certificate base.native)
-    (hbaseExtension : PreparedGeometricObservationExtensionWithNative certificate
+    (hbaseExtension : Surgery.PreparedGeometricObservationExtensionWithNative certificate
       base.nativeStage base.nativeMetric (1 - base.shift)
       base.prepared.epsilonClass base.prepared.kappaClass
       base.prepared.parameters base.prepared.deltaBound base.prepared.radiusBound)
     (hrbase : base.radius ≤ 1)
     (request : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -524,7 +524,7 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
       (r : ℕ → ℝ),
       S.state 0 = base ∧
       (∀ n, certificate (S.state n).history ∧ certificate (S.state n).native ∧
-        PreparedGeometricObservationExtensionWithNative certificate
+        Surgery.PreparedGeometricObservationExtensionWithNative certificate
           (S.state n).nativeStage (S.state n).nativeMetric
           (((3 : ℝ) ^ n) - (S.state n).shift)
           (S.state n).prepared.epsilonClass (S.state n).prepared.kappaClass
@@ -540,7 +540,7 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (request n (S.state n) (future n) (r n)).2.2.2) ∧
       Nonempty (∀ n : ℕ, PreparedSpatialStepRetention
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
@@ -565,12 +565,12 @@ private theorem exists_prepared_spatial_chain_with_native_certificate
     (joinCertificate :
       ∀ {H K J : RetainedCoreHistory.{u}} {c : ℝ},
         H.toHistory.IsPrefixOf J.toHistory →
-        AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
+        Surgery.AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount) →
         certificate H → certificate K → certificate J)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (prepareClass : PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
+    (prepareClass : Surgery.PreparedClassProviderWithNative certificate pBase.fixed pBase.recenterConstant)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -582,25 +582,25 @@ private theorem exists_prepared_spatial_chain_with_native_certificate
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
+        Surgery.NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (base : PreparedSpatialState pBase C P g 0 1)
     (hbase : base.history = RetainedCoreHistory.atZero P g)
     (hbaseFull : certificate base.history) (hbaseNative : certificate base.native)
-    (hbaseExtension : PreparedGeometricObservationExtensionWithNative certificate
+    (hbaseExtension : Surgery.PreparedGeometricObservationExtensionWithNative certificate
       base.nativeStage base.nativeMetric (1 - base.shift)
       base.prepared.epsilonClass base.prepared.kappaClass
       base.prepared.parameters base.prepared.deltaBound base.prepared.radiusBound)
     (hrbase : base.radius ≤ 1)
     (budget : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -608,7 +608,7 @@ private theorem exists_prepared_spatial_chain_with_native_certificate
     (hbudget : ∀ n L future r, 0 < budget n L future r) :
     ∃ S : PreparedSpatialChain pBase C P g,
       S.state 0 = base ∧ (∀ n, (certificate (S.state n).history ∧ certificate (S.state n).native ∧
-          PreparedGeometricObservationExtensionWithNative certificate
+          Surgery.PreparedGeometricObservationExtensionWithNative certificate
             (S.state n).nativeStage (S.state n).nativeMetric (((3 : ℝ) ^ n) - (S.state n).shift)
             (S.state n).prepared.epsilonClass (S.state n).prepared.kappaClass
             (S.state n).prepared.parameters (S.state n).prepared.deltaBound (S.state n).prepared.radiusBound)) ∧
@@ -635,10 +635,10 @@ private theorem exists_prepared_spatial_chain_with_native_certificate
 
 theorem exists_prepared_spatial_chain_with_distance_scalars
     (Cdist : ℝ≥0)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (prepareClass : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
+    (prepareClass : Surgery.PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -650,21 +650,21 @@ theorem exists_prepared_spatial_chain_with_distance_scalars
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
+        Surgery.NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (base : PreparedSpatialState pBase C P g 0 1)
     (hbase : base.history = RetainedCoreHistory.atZero P g)
     (hbaseDistance : base.DistanceData Cdist)
     (hrbase : base.radius ≤ 1)
     (budget : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -683,7 +683,7 @@ theorem exists_prepared_spatial_chain_with_distance_scalars
     Fin K.eventCount, (K.toHistory.event i).HasUniformDistanceScalar Cdist)
     (by
       intro H K J c hp A hH hK
-      exact hasUniformDistanceScalar_at_affine_join hp A hH hK) pBase C prepareClass.toNative
+      exact Surgery.hasUniformDistanceScalar_at_affine_join hp A hH hK) pBase C prepareClass.toNative
         analytic P g base hbase hbaseDistance.full hbaseDistance.native hbaseDistance.extension
         hrbase budget hbudget
   obtain ⟨S, distanceProjectionh1⟩ := distanceResult
@@ -699,10 +699,10 @@ theorem exists_prepared_spatial_chain_with_distance_scalars
 theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars_and_small_test_margin_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)
     (Cdist : ℝ≥0) (cMax : ℝ) (hcMax : 0 < cMax)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (prepareClass : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
+    (prepareClass : Surgery.PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -714,15 +714,15 @@ theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars_and_smal
         (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord K.toHistory i p),
         K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         K.NoncollapsedBefore κ C.epsilon K.horizon →
-        NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
+        Surgery.NativeEstimates K C.epsilon C.C1 C.C2 C.C1s C.C2s qcan qs C.tauMin C.Ctime C.Cgrad ∧
         ∀ t : Icc (0 : ℝ) K.toHistory.horizon,
           (t : ℝ) < K.horizon → K.time (K.toHistory.activeStage t) = (t : ℝ) →
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (base : PreparedSpatialState pBase C P g 0 1)
     (hbase : base.history = RetainedCoreHistory.atZero P g)
     (hbaseQuality : base.prepared.HasReserveQuality Dstar εReserve)
@@ -730,7 +730,7 @@ theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars_and_smal
     (hrbase : base.radius ≤ 1)
     (hbaseFit : base.radius * Real.sqrt base.prepared.Qall ≤ 100 * cMax)
     (request : ∀ (n : ℕ)
-      (L : PreparedSpatialState pBase C P g (preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
+      (L : PreparedSpatialState pBase C P g (Surgery.preparedSpatialHorizon n) ((3 : ℝ) ^ n)),
       ClosedBirthPreparedClass pBase C
         (L.native.stage (Fin.last L.native.eventCount))
         (L.native.initialMetric (Fin.last L.native.eventCount))
@@ -761,7 +761,7 @@ theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars_and_smal
         HEq (S.state (n + 1)).nativeMetric
           ((S.state n).native.initialMetric (Fin.last (S.state n).native.eventCount))) ∧
       (∀ n, S.accuracy n ≤
-        (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) ∧
+        (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) ∧
       (∀ n, S.accuracy n ≤ (request n (S.state n) (future n) (r n)).2.2.2) ∧
       Nonempty (∀ n : ℕ, PreparedSpatialStepRetention
         (S.state n) (S.state (n + 1)) (S.accuracy n) (1 / ((n : ℝ) + 2))
@@ -775,11 +775,11 @@ theorem exists_prepared_spatial_chain_with_quality_and_distance_scalars_and_smal
         (K.toHistory.event i).HasUniformDistanceScalar Cdist)
       (by
         intro H K J c hp A hH hK
-        exact hasUniformDistanceScalar_at_affine_join hp A hH hK)
+        exact Surgery.hasUniformDistanceScalar_at_affine_join hp A hH hK)
       pBase C cMax hcMax prepareClass.toNative analytic base hbase hbaseQuality
       hbaseDistance.full hbaseDistance.native hbaseDistance.extension hrbase hbaseFit request hrequest
   exact ⟨S, future, r, hFutureQuality, hStateQuality, hInitial, hFit,
     fun n => ⟨(hCertificate n).1, (hCertificate n).2.1, (hCertificate n).2.2⟩,
     hState, hQuarter, hRequest, hW⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

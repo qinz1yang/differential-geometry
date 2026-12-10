@@ -24,14 +24,14 @@ theorem exists_edge_stellar_refinement_subordinate_to_open_cover
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ (P : SimplicialComplex ℝ E) (I : Finset ι),
       P.faces.Finite ∧ P.space = K.space ∧
-        DifferentialGeometry.Topology.Engulfing.simplicialRefines P K ∧
+        DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧
       (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
-        DifferentialGeometry.Topology.Engulfing.EdgeStellarRefinement K P ∧
+        DifferentialGeometry.Topology.SimplicialComplex.Stellar.EdgeStellarRefinement K P ∧
       ∀ s ∈ P.faces, ∃ i ∈ I, ∀ x : K.space,
         x.1 ∈ convexHull ℝ (s : Set E) → g x ∈ U i := by
   classical
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-    (DifferentialGeometry.Topology.Engulfing.isCompact_space_of_finite_faces K hK)
+    (DifferentialGeometry.Topology.PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   let V : ι → Set K.space := fun i => g ⁻¹' U i
   have hV : ∀ i, IsOpen (V i) := fun i => (hU i).preimage g.continuous
   have hCov : (univ : Set K.space) ⊆ ⋃ i, V i :=
@@ -45,7 +45,7 @@ theorem exists_edge_stellar_refinement_subordinate_to_open_cover
   obtain ⟨δ, hδ, hδcover⟩ := lebesgue_number_lemma_of_metric isCompact_univ
     (fun i : I => hV i) hCovI
   obtain ⟨P, hP, hspace, href, hdim, hmesh, hstellar⟩ :=
-    DifferentialGeometry.Topology.Engulfing.exists_fine_edge_stellar_refinement K hK hd hδ
+    DifferentialGeometry.Topology.SimplicialComplex.Stellar.exists_fine_edge_stellar_refinement K hK hd hδ
   refine ⟨P, I, hP, hspace, href, hdim, hstellar, ?_⟩
   intro s hs
   obtain ⟨a, ha⟩ := P.nonempty_of_mem_faces hs

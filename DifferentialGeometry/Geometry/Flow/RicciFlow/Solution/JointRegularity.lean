@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem isSolutionOn_of_joint_metric
-    (D : RealTimeInterval) (hD : UniqueDiffOn ℝ D.carrier)
+    (D : Analysis.TimeInterval.RealTimeInterval) (hD : UniqueDiffOn ℝ D.carrier)
     (g : ℝ → SmoothRiemannianMetric I M)
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M => (⟨p.2, (g p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -29,10 +29,10 @@ theorem isSolutionOn_of_joint_metric
     (hflow : ∀ t ∈ D.regular, ∀ x (v w : TangentSpace I x),
       HasDerivWithinAt (fun s => (g s).inner x v w)
         (-2 * ricciTensor (I := I) (g t) x v w) D.carrier t) :
-    IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) D := by
+    IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) D := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  have hgram := chartGramMatrix_joint_contMDiffOn g D.carrier hg
-  apply isSolutionOn_of_reg g (metricFamilySmoothOn_of_contMDiffOn D g hg)
+  have hgram := DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn g D.carrier hg
+  apply isSolutionOn_of_reg g (DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_of_contMDiffOn D g hg)
   · intro t ht x v w
     exact (hflow t ht x v w).hasDerivAt (D.regular_mem_nhds ht)
   · exact DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint g D.carrier hgram

@@ -37,7 +37,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -45,8 +45,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -278,7 +278,7 @@ theorem foot_segment_relBoundaryOfOrder
   rw [infDist_zero_of_mem hB] at h0
   linarith [ht.2]
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 end
@@ -291,7 +291,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -299,8 +299,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -349,7 +349,7 @@ theorem maxSliceDimOfOrder_eq_finrank_iff
       (le_maxSliceDimOfOrder ⟨interior C, hint, interior_subset,
         IsEmbeddedSliceOfOrder.of_isOpen isOpen_interior⟩)
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 end
 
@@ -361,7 +361,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -369,8 +369,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -603,7 +603,7 @@ theorem exists_inner_sub_smul
   set d := maxSliceDimOfOrder I (r : ℕ∞ω) C with hddef
   have hZ : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d Z :=
     isEmbeddedSliceOfOrder_maxSliceLocusOfOrder g hr hnorm hconv
-  obtain ⟨ρp, hρp, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
+  obtain ⟨ρp, hρp, hch⟩ := DistanceSmoothing.exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_singleton (x := p))
   obtain ⟨ep, hsrc, htgt, hexpp, -, hbal, h0p, he0, -⟩ := hch p rfl
   set K : Submodule ℝ E := sliceTangent I Z q with hKdef
@@ -841,7 +841,7 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     change e (X + s • W) ∈ Z
     rw [hexp _ hsrc]
     exact h
-  obtain ⟨ρp, hρp, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
+  obtain ⟨ρp, hρp, hch⟩ := DistanceSmoothing.exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_singleton (x := p))
   obtain ⟨ep, -, htgtp, hexpp, -, -, h0p, he0p, hderivp⟩ := hch p rfl
   have hpTp : p ∈ ep.target := by rw [htgtp]; exact mem_ball_self hρp
@@ -1046,7 +1046,7 @@ theorem eventually_expMap_notMem_maxSliceLocusOfOrder_of_foot [NeZero (Module.fi
     rw [← hwflow] at h
     exact h
   have : ProperSpace M := Manifold.properSpace_of_isRiemannianManifold I
-  obtain ⟨ρ, hρ, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
+  obtain ⟨ρ, hρ, hch⟩ := DistanceSmoothing.exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_closedBall p l)
   set r₀ : ℝ := min (l / 2) (ρ / 2) with hr₀def
   have hr₀ : 0 < r₀ := lt_min (by linarith) (by linarith)
@@ -1124,7 +1124,7 @@ theorem expMap_notMem_maxSliceLocusOfOrder_of_foot [NeZero (Module.finrank ℝ E
   obtain ⟨s, hs, hsI⟩ := (hev.and (Ioo_mem_nhdsGT one_pos)).exists
   exact hs (hall s ⟨hsI.1, hsI.2.le⟩)
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 end
@@ -1137,7 +1137,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -1145,8 +1145,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -1341,7 +1341,7 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
   have hxC : x ∈ C := maxSliceLocusOfOrder_subset hx
   obtain ⟨-, hsegZ, -⟩ := foot_segment_relBoundaryOfOrder g hr hnorm hconv hxC hu hfoot
   have hc1 : g.inner x u e ≤ 1 := by
-    have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g x u e
+    have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g x u e
     rw [hu, he, Real.sqrt_one, mul_one] at hcs
     exact (abs_le.mp hcs).2
   obtain ⟨hseg, hτ⟩ := dist_infDist_expMap_smul_of_foot g hr hnorm hu hfoot
@@ -1413,7 +1413,7 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
         hmin _ ⟨hspos.le, hsl⟩
       have hge : h ≤ dist (g.expMap (⟨x, min l (h * c) • u⟩ : TangentBundle I M)) z := by
         rw [dist_comm]; linarith
-      exact Topology.hinge_foot_start_false hspos hh0 hc hge hshc hhinge
+      exact Nonnegative.hinge_foot_start_false hspos hh0 hc hge hshc hhinge
     · exact hposi
   have ht₀l : t₀ < l := by linarith
   have hτ₀Z : τ₀ ∈ Z := by
@@ -1491,7 +1491,7 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
     have hinge1 : dist τ₀ z ^ 2 ≤ t₀ ^ 2 + h ^ 2 - 2 * t₀ * h * c :=
       dist_sq_le_hinge_finite g hr hnorm hsec x ht₀pos hh0 hu he hxt₀ hxz
     rw [hτ₀z] at hinge1
-    have ht₀ge : h * c ≤ t₀ := Topology.hinge_foot_mul_le ht₀pos hinge1 hpyth
+    have ht₀ge : h * c ≤ t₀ := Nonnegative.hinge_foot_mul_le ht₀pos hinge1 hpyth
     have hfoot₀ : g.expMap (⟨τ₀, infDist τ₀ B • V⟩ : TangentBundle I M) ∈ B := by
       rw [hψt₀, hfwd (l - t₀), show t₀ + (l - t₀) = l by ring]
       exact hfoot
@@ -1668,7 +1668,7 @@ theorem exists_upper_support_infDist_relBoundaryOfOrder_of_shift [NeZero (Module
     refine hres.trans (le_of_eq ?_)
     ring
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 end
@@ -1681,7 +1681,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -1689,8 +1689,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -1949,7 +1949,7 @@ theorem exists_relative_orthogonal_shift_of_transverseShift [NeZero (Module.finr
     rw [h3, hξl.2, mul_zero]
   have hlen : g.inner P.proj (h • ξ l) (h • ξ l) < ρ₃ ^ 2 := by
     have h2 : g.inner P.proj (h • ξ l) (h • ξ l) = h ^ 2 * g.inner P.proj (ξ l) (ξ l) :=
-      DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g _ h (ξ l)
+      DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self g _ h (ξ l)
     rw [h2, hξl.1, mul_one]
     have h1 : h < ρ₃ := lt_of_lt_of_le hh.2 hm3
     nlinarith [hh.1]
@@ -1971,7 +1971,7 @@ theorem exists_relative_orthogonal_shift_of_transverseShift [NeZero (Module.finr
     _ = t := by rw [zero_sub, abs_neg, abs_of_nonneg htI.1]
     _ ≤ l := htI.2
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 end
@@ -1984,7 +1984,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -1992,8 +1992,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -2062,7 +2062,7 @@ theorem infDist_relBoundaryOfOrder_step_of_sectional_nonneg [NeZero (Module.finr
     (exists_relative_orthogonal_shift_of_sectional_nonneg g hr hnorm hsec hCcl hconv) hx hu huT hfoot
     he heT
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 end
@@ -2075,7 +2075,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -2083,8 +2083,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -2120,7 +2120,7 @@ theorem concaveOn_infDist_relBoundaryOfOrder_of_transverseShift [NeZero (Module.
     exact g.dist_proj_geodesicFlow_le hr1 hnorm (fun τ _ => by rw [hD]; exact mem_univ _)
   have hshiftZ := fun x (hx : x ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C) =>
     exists_relative_orthogonal_shift_of_transverseShift g hr hnorm hsec hCcl hconv hshift hx
-  refine DifferentialGeometry.Geometry.Topology.concaveOn_of_linear_upper_support (convex_Icc 0 ℓ)
+  refine DifferentialGeometry.Geometry.Comparison.Nonnegative.concaveOn_of_linear_upper_support (convex_Icc 0 ℓ)
     ((continuous_infDist_pt _).comp hγc).continuousOn ?_
   intro s hs
   rw [interior_Icc] at hs
@@ -2149,7 +2149,7 @@ theorem concaveOn_infDist_relBoundaryOfOrder_geodesicFlow [NeZero (Module.finran
   concaveOn_infDist_relBoundaryOfOrder_of_transverseShift g (le_trans (by norm_num) hr) hnorm hsec hCcl
     hconv (relShift_hypothesis_of_sectional_nonneg g hr hnorm hsec hconv) p ℓ hmaps
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 end
@@ -2161,7 +2161,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -2169,8 +2169,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -2213,6 +2213,6 @@ theorem relBoundaryOfOrder_eq_frontier
   rw [relBoundaryOfOrder, maxSliceLocusOfOrder_eq_interior g hr hnorm hconv hd,
     hCcl.frontier_eq]
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

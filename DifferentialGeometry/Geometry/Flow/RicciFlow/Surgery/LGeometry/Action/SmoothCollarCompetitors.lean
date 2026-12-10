@@ -13,7 +13,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -24,18 +25,18 @@ universe u v
 
 theorem smooth_curve_projected_action
     (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
-    {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X]
-    (S : SolutionFamily (I := ThreeModel) (M := X))
-    (f : X → (H.stage j).Carrier) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
-    (T c d : ℝ) (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta)
+    {X : Type v} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X))
+    (f : X → (H.stage j).Carrier) (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f)
+    (T c d : ℝ) (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 eta)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T eta) volume c d)
     (hmetric : ∀ r ∈ uIoo c d, S.metric (T - r ^ 2) =
       localPullMetric (H.stageMetric j (T - r ^ 2)) f hf) :
-    Manifold.absolutelyContinuousOnInterval ThreeModel (f ∘ eta) c d ∧
+    Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f ∘ eta) c d ∧
       IntervalIntegrable (H.stageRegularizedLagrangian j T (f ∘ eta)) volume c d ∧
       H.stageRegularizedAction j T (f ∘ eta) c d = lRegularizedAction S T eta c d := by
-  have hcomp : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (f ∘ eta) :=
+  have hcomp : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (f ∘ eta) :=
     (hf.contMDiff.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)).comp heta
   have heq : EqOn (lRegularizedLagrangian S T eta)
       (H.stageRegularizedLagrangian j T (f ∘ eta)) (uIoo c d) := by
@@ -48,14 +49,14 @@ theorem smooth_curve_projected_action
 
 theorem smooth_survivor_curve_projected_actions
     (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-    {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X]
-    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    {X : Type v} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X))
     (hS : IsSolutionOn S D)
     (oldMap : X → (H.stage i.castSucc).Carrier)
     (newMap : X → (H.stage i.succ).Carrier)
-    (hold : IsLocalDiffeomorph ThreeModel ThreeModel ∞ oldMap)
-    (hnew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ newMap)
+    (hold : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ oldMap)
+    (hnew : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ newMap)
     (hcross : ∀ x, (H.event i).RegularCrossing (oldMap x) (newMap x))
     (T : ℝ) {c w d : ℝ} (hcw : c ≤ w) (hwd : w ≤ d)
     (hclock : ∀ r ∈ Icc c d, T - r ^ 2 ∈ D.carrier)
@@ -63,9 +64,9 @@ theorem smooth_survivor_curve_projected_actions
       localPullMetric (H.stageMetric i.castSucc (T - r ^ 2)) oldMap hold)
     (hmetricNew : ∀ r ∈ Ioo c w, S.metric (T - r ^ 2) =
       localPullMetric (H.stageMetric i.succ (T - r ^ 2)) newMap hnew)
-    (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta) :
-    Manifold.absolutelyContinuousOnInterval ThreeModel (newMap ∘ eta) c w ∧
-      Manifold.absolutelyContinuousOnInterval ThreeModel (oldMap ∘ eta) w d ∧
+    (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 eta) :
+    Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (newMap ∘ eta) c w ∧
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (oldMap ∘ eta) w d ∧
       IntervalIntegrable (H.stageRegularizedLagrangian i.succ T (newMap ∘ eta)) volume c w ∧
       IntervalIntegrable (H.stageRegularizedLagrangian i.castSucc T (oldMap ∘ eta)) volume w d ∧
       (∃ z : (H.event i).old, z.val.val = oldMap (eta w) ∧
@@ -116,17 +117,17 @@ theorem regularizedCost_le_smooth_collar_action
     ∀ (gamma : (j : J) → ℝ → (H.stage j.val).Carrier) (lo hi : J → ℝ),
       (∀ j, H.regularizedStageStart T 0 j.val ≤ lo j ∧ lo j ≤ hi j ∧
         hi j ≤ H.regularizedStageEnd T v j.val) →
-      Manifold.absolutelyContinuousOnInterval ThreeModel (gamma jl) 0 (lo jl) →
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma jl) 0 (lo jl) →
       IntervalIntegrable (H.stageRegularizedLagrangian last T (gamma jl)) volume 0 (lo jl) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
+      (F : (i : E) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (DO : J → RealTimeInterval) (DS : E → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : J) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
-      (SS : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
-      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
-      (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
-      (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => F i z.val))
+      (DO : J → Analysis.TimeInterval.RealTimeInterval) (DS : E → Analysis.TimeInterval.RealTimeInterval) (DT : Analysis.TimeInterval.RealTimeInterval)
+      (SO : (j : J) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
+      (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
+      (hold : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => z.val.val))
+      (hnew : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => F i z.val))
       (ordinary : (j : J) → ℝ → (H.stage j.val).Carrier)
       (survivor : (i : E) → ℝ → W i) (tail : ℝ → (H.stage first).Carrier),
       (∀ j, IsSolutionOn (SO j) (DO j)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
@@ -144,9 +145,9 @@ theorem regularizedCost_le_smooth_collar_action
         (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => F i z.val) (hnew i)) →
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (ordinary j)) →
-      (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (survivor i)) →
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 tail →
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (ordinary j)) →
+      (∀ i, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (survivor i)) →
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 tail →
       ordinary jl (lo jl) = gamma jl (lo jl) →
       (∀ i, ordinary (jo i) (lo (jo i)) = (survivor i (lo (jo i))).val.val) →
       (∀ i, ordinary (jn i) (hi (jn i)) = F i (survivor i (hi (jn i))).val) →
@@ -262,18 +263,18 @@ theorem regularizedCost_le_smooth_collar_action
     jl jo hoinj hone hocover (gamma jl) (fun i r => (survivor i r).val.val)
   obtain ⟨right, hrightFirst, hrightNew⟩ := hfill (fun j => ℝ → (H.stage j.val).Carrier)
     jf jn hninj hnne hncover tail (fun i r => F i (survivor i r).val)
-  have hpiece (j : J) {D : RealTimeInterval}
-      (S : SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+  have hpiece (j : J) {D : Analysis.TimeInterval.RealTimeInterval}
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j.val).Carrier))
       (hS : IsSolutionOn S D) (hmetric : ∀ t, S.metric t = H.stageMetric j.val t)
-      (eta : ℝ → (H.stage j.val).Carrier) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta)
+      (eta : ℝ → (H.stage j.val).Carrier) (heta : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 eta)
       {a b : ℝ} (hab : a ≤ b) (hclock : ∀ r ∈ Icc a b, T - r ^ 2 ∈ D.carrier) :
-      Manifold.absolutelyContinuousOnInterval ThreeModel eta a b ∧
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel eta a b ∧
         IntervalIntegrable (H.stageRegularizedLagrangian j.val T eta) volume a b ∧
         H.stageRegularizedAction j.val T eta a b = lRegularizedAction S T eta a b := by
     have hlag : H.stageRegularizedLagrangian j.val T eta = lRegularizedLagrangian S T eta := by
       funext r
       simp only [stageRegularizedLagrangian, lRegularizedLagrangian,
-        SolutionFamily.scalar, SolutionFamily.scalar, hmetric]
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hmetric]
     have hc := lRegularizedLagrangian_continuousOn_carrier S hS eta heta
     have hcont := hc.comp (s := Icc a b) (f := fun r : ℝ => (T, r))
       (continuous_const.prodMk continuous_id).continuousOn (fun r hr => hclock r hr)
@@ -290,14 +291,14 @@ theorem regularizedCost_le_smooth_collar_action
     (SS i) (hSS i) (fun z : W i => z.val.val) (fun z : W i => F i z.val)
     (hold i) (hnew i) (hcross i) T (hcw i) (hwd i) (hclockS i)
     (hmetricOld i) (hmetricNew i) (survivor i) (hsurvivor i)
-  have hleftAC (j : J) : Manifold.absolutelyContinuousOnInterval ThreeModel (left j)
+  have hleftAC (j : J) : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (left j)
       (H.regularizedStageStart T 0 j.val) (lo j) := by
     rcases hocover j with rfl | ⟨i, rfl⟩
     · rw [hleftLast]
       simpa only [jl, hstart] using hprefixAC
     · rw [hleftOld]
       simpa only [jo, ho i, Function.comp_def] using (hSproj i).2.1
-  have hrightAC (j : J) : Manifold.absolutelyContinuousOnInterval ThreeModel (right j)
+  have hrightAC (j : J) : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (right j)
       (hi j) (H.regularizedStageEnd T v j.val) := by
     rcases hncover j with rfl | ⟨i, rfl⟩
     · rw [hrightFirst]
@@ -347,4 +348,4 @@ theorem regularizedCost_le_smooth_collar_action
   rw [hleftLast, hrightFirst, hOrdAction, hT.2.2] at hcost
   exact hcost
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

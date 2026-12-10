@@ -39,6 +39,8 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 public section
 
 open scoped Manifold ContDiff
@@ -47,7 +49,6 @@ namespace AddCircle
 
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 theorem parameterDerivativeHs_comp_parameterSecondDerivativeHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
@@ -74,7 +75,7 @@ theorem parameterDerivativeHs_comp_parameterSecondDerivativeHs
 
 theorem parameterDerivativeHs_parameterSecondDerivativeHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
-    (u : TensorHs g 0 0 (((n + 1 : ℕ) : ℝ) + 2)) :
+    (u : Tensor.SobolevScale.TensorHs g 0 0 (((n + 1 : ℕ) : ℝ) + 2)) :
     parameterDerivativeHs g n
         (tensorHsInclusion (show (n : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) by norm_num)
           (parameterSecondDerivativeHs g (n + 1) u)) =

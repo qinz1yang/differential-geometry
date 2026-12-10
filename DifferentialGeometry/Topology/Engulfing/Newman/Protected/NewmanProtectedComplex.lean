@@ -26,11 +26,11 @@ theorem exists_image_complex_of_facewise_affine
   classical
   let := hK.fintype
   obtain ⟨T, hT, hspace, href⟩ :=
-    exists_complex_finite_convexHulls (fun s : K.faces => s.1.image f)
+    PiecewiseLinear.Polyhedral.Geometry.exists_complex_finite_convexHulls (fun s : K.faces => s.1.image f)
   have himage (s : K.faces) : convexHull ℝ (s.1.image f : Set F) =
       f '' convexHull ℝ (s.1 : Set E) := by
     obtain ⟨A, hA⟩ := hf s.1 s.2
-    rw [Finset.coe_image, image_convexHull_eq_of_eqOn_affineMap f A hA]
+    rw [Finset.coe_image, PiecewiseLinear.Polyhedral.Maps.image_convexHull_eq_of_eqOn_affineMap f A hA]
   refine ⟨T, hT, ?_, ?_, ?_⟩
   · rw [hspace]
     ext y
@@ -64,7 +64,7 @@ theorem exists_subdivision_preimage_complexes {ι : Type*} [Finite ι]
     (a : ι → ℕ) (ha : ∀ i, ∀ t ∈ (T i).faces, t.card ≤ a i)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ (G : SimplicialComplex ℝ E) (P : ι → SimplicialComplex ℝ E),
-      G.faces.Finite ∧ G.space = K.space ∧ simplicialRefines G K ∧
+      G.faces.Finite ∧ G.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines G K ∧
       (∀ s ∈ G.faces, s.card ≤ d + 1) ∧
       ∀ i, (P i).faces.Finite ∧ (P i).faces ⊆ G.faces ∧
         (P i).space = K.space ∩ f ⁻¹' (T i).space ∧
@@ -73,32 +73,32 @@ theorem exists_subdivision_preimage_complexes {ι : Type*} [Finite ι]
   let : Fintype ι := Fintype.ofFinite ι
   let : ∀ i, Fintype (T i).faces := fun i => (hT i).fintype
   obtain ⟨G, hG, hspace, href, hdim, hrestr⟩ :=
-    exists_subdivision_pullback_simplices_with_card_bound K hK f hf hinj
+    PiecewiseLinear.Polyhedral.Maps.exists_subdivision_pullback_simplices_with_card_bound K hK f hf hinj
       (fun t : Σ i, (T i).faces => t.2.1) (fun t => (T t.1).indep t.2.2) hd
   let J (i : ι) (t : (T i).faces) : SimplicialComplex ℝ E :=
-    vertexRestriction G (f ⁻¹' convexHull ℝ (t.1 : Set F))
+    DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction G (f ⁻¹' convexHull ℝ (t.1 : Set F))
   have hJG (i : ι) (t : (T i).faces) : (J i t).faces ⊆ G.faces := fun _ hs => hs.1
-  let P (i : ι) := subcomplexUnion G (J i) (hJG i)
+  let P (i : ι) := DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion G (J i) (hJG i)
   refine ⟨G, P, hG, hspace, href, hdim, fun i => ?_⟩
-  refine ⟨hG.subset (subcomplexUnion_faces_subset G (J i) (hJG i)),
-    subcomplexUnion_faces_subset G (J i) (hJG i), ?_, ?_⟩
-  · change (subcomplexUnion G (J i) (hJG i)).space = _
-    rw [subcomplexUnion_space]
+  refine ⟨hG.subset (DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_faces_subset G (J i) (hJG i)),
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_faces_subset G (J i) (hJG i), ?_, ?_⟩
+  · change (DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion G (J i) (hJG i)).space = _
+    rw [DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_space]
     ext x
     constructor
     · intro hx
       obtain ⟨t, ht⟩ := mem_iUnion.mp hx
-      change x ∈ (vertexRestriction G (f ⁻¹' convexHull ℝ (t.1 : Set F))).space at ht
+      change x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction G (f ⁻¹' convexHull ℝ (t.1 : Set F))).space at ht
       rw [(hrestr ⟨i, t⟩).1] at ht
       exact ⟨ht.1, (T i).convexHull_subset_space t.2 ht.2⟩
     · rintro ⟨hx, hfx⟩
       obtain ⟨t, ht, hft⟩ := SimplicialComplex.mem_space_iff.mp hfx
       apply mem_iUnion.mpr
       refine ⟨⟨t, ht⟩, ?_⟩
-      change x ∈ (vertexRestriction G (f ⁻¹' convexHull ℝ (t : Set F))).space
+      change x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction G (f ⁻¹' convexHull ℝ (t : Set F))).space
       rw [(hrestr ⟨i, ⟨t, ht⟩⟩).1]
       exact ⟨hx, hft⟩
-  · apply subcomplexUnion_face_card_le
+  · apply DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_face_card_le
     intro t s hs
     exact ((hrestr ⟨i, t⟩).2 s hs).trans (ha i t.1 t.2)
 
@@ -112,7 +112,7 @@ theorem exists_saturated_protected_complex
     (hTd : ∀ t ∈ T.faces, t.card ≤ p + 1) (hCd : ∀ t ∈ C.faces, t.card ≤ q)
     (hqp : q ≤ p + 1) :
     ∃ G D R P : SimplicialComplex ℝ E,
-      G.faces.Finite ∧ G.space = K.space ∧ simplicialRefines G K ∧
+      G.faces.Finite ∧ G.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines G K ∧
       (∀ s ∈ G.faces, s.card ≤ d + 1) ∧
       D.faces.Finite ∧ D.faces ⊆ G.faces ∧
       D.space = K.space ∩ f ⁻¹' (T.space ∪ C.space) ∧
@@ -129,12 +129,12 @@ theorem exists_saturated_protected_complex
     cases b <;> assumption
   obtain ⟨G, J, hG, hspace, href, hdim, hJ⟩ :=
     exists_subdivision_preimage_complexes K hK f hf hinj target ht a ha hd
-  let D := subcomplexUnion G J (fun b => (hJ b).2.1)
+  let D := DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion G J (fun b => (hJ b).2.1)
   have hDfaces : D.faces = (J false).faces ∪ (J true).faces := by
     ext s
-    simp only [D, subcomplexUnion, mem_iUnion, Bool.exists_bool, mem_union]
+    simp only [D, DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion, mem_iUnion, Bool.exists_bool, mem_union]
   have hDspace : D.space = K.space ∩ f ⁻¹' (T.space ∪ C.space) := by
-    rw [show D.space = ⋃ b, (J b).space from subcomplexUnion_space _ _ _]
+    rw [show D.space = ⋃ b, (J b).space from DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_space _ _ _]
     ext x
     simp only [mem_iUnion, Bool.exists_bool]
     rw [(hJ false).2.2.1, (hJ true).2.2.1]
@@ -142,10 +142,10 @@ theorem exists_saturated_protected_complex
     simp only [mem_union, mem_inter_iff, mem_preimage]
     tauto
   refine ⟨G, D, J false, J true, hG, hspace, href, hdim,
-    hG.subset (subcomplexUnion_faces_subset G J _),
-    subcomplexUnion_faces_subset G J _, hDspace, ?_, ?_, ?_, hDfaces,
+    hG.subset (DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_faces_subset G J _),
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_faces_subset G J _, hDspace, ?_, ?_, ?_, hDfaces,
     (hJ false).2.2.1, (hJ true).2.2.1, (hJ true).2.2.2, ?_⟩
-  · apply subcomplexUnion_face_card_le
+  · apply DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_face_card_le
     intro b s hs
     cases b
     · exact (hJ false).2.2.2 s hs
@@ -172,7 +172,7 @@ theorem exists_saturated_protected_complex_of_subcomplex
     (hHd : ∀ s ∈ H.faces, s.card ≤ p + 1) (hCd : ∀ t ∈ C.faces, t.card ≤ q)
     (hqp : q ≤ p + 1) :
     ∃ G D R P : SimplicialComplex ℝ E,
-      G.faces.Finite ∧ G.space = K.space ∧ simplicialRefines G K ∧
+      G.faces.Finite ∧ G.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines G K ∧
       (∀ s ∈ G.faces, s.card ≤ d + 1) ∧ D.faces.Finite ∧ D.faces ⊆ G.faces ∧
       D.space = K.space ∩ f ⁻¹' (f '' H.space ∪ C.space) ∧
       (∀ s ∈ D.faces, s.card ≤ p + 1) ∧

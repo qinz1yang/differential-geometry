@@ -18,8 +18,8 @@ import all Mathlib.Topology.Neighborhoods
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.VectorBundle
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Topology.Orientation.VectorBundle
 
 namespace DifferentialGeometry.Topology.Manifold
 

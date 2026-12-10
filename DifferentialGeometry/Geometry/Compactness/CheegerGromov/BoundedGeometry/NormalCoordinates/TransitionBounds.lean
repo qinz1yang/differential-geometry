@@ -10,21 +10,19 @@ import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordin
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
-namespace MetricIsometry
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates
 
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus.QuadraticForm
+open DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace Real E]
@@ -159,8 +157,8 @@ theorem isom_jet_one
 
 section LoweredJet
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem lowered_jet_next
     (C : F -> F →L[Real] F →L[Real] Real)
@@ -257,8 +255,8 @@ variable {E0 F0 : Type*}
 
 section Gram
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [ContinuousDualEquiv E0] [CoerciveBilinInverse E0]
 
@@ -616,14 +614,14 @@ noncomputable def koszulRieszCLM (u v : E0) :
   (ContinuousDualEquiv.normalizedEquiv E0).symm.toContinuousLinearMap.comp
     ((ContinuousLinearMap.apply Real (E0 →L[Real] Real) v).comp
       ((ContinuousLinearMap.apply Real (E0 →L[Real] E0 →L[Real] Real) u).comp
-        MetricKoszul.koszulCovCLM))
+        Geodesic.Equation.koszulCovCLM))
 
 omit [CoerciveBilinInverse E0] in
 @[simp] private theorem koszulRieszCLM_apply (u v : E0)
     (D : E0 →L[Real] E0 →L[Real] E0 →L[Real] Real) :
     koszulRieszCLM u v D =
       (ContinuousDualEquiv.normalizedEquiv E0).symm
-        (MetricKoszul.koszulCov D u v) := by
+        (Geodesic.Equation.koszulCov D u v) := by
   simp [koszulRieszCLM]
 
 noncomputable def raisedKoszul
@@ -634,14 +632,14 @@ noncomputable def raisedKoszul
 private theorem raisedKoszul_eq [CompleteSpace E0]
     {B : E0 →L[Real] E0 →L[Real] Real} (hB : IsCoercive B)
     (D : E0 →L[Real] E0 →L[Real] E0 →L[Real] Real) (u v : E0) :
-    raisedKoszul B D u v = MetricKoszul.koszulVec hB D u v := by
+    raisedKoszul B D u v = Geodesic.Equation.koszulVec hB D u v := by
   rw [raisedKoszul, gram_inv_eq hB, koszulRieszCLM_apply,
     ContinuousLinearMap.comp_apply, hB.sharpCLM_apply]
   change hB.sharp
       (ContinuousDualEquiv.normalizedEquiv E0
         ((ContinuousDualEquiv.normalizedEquiv E0).symm
-          (MetricKoszul.koszulCov D u v))) =
-    hB.sharp (MetricKoszul.koszulCov D u v)
+          (Geodesic.Equation.koszulCov D u v))) =
+    hB.sharp (Geodesic.Equation.koszulCov D u v)
   rw [(ContinuousDualEquiv.normalizedEquiv E0).apply_symm_apply]
 
 noncomputable def koszulRieszOpCLM :
@@ -651,7 +649,7 @@ noncomputable def koszulRieszOpCLM :
       (E0 →L[Real] E0 →L[Real] Real) (E0 →L[Real] E0)
       (ContinuousLinearMap.compL Real E0 (E0 →L[Real] Real) E0
         (ContinuousDualEquiv.normalizedEquiv E0).symm.toContinuousLinearMap)).comp
-    MetricKoszul.koszulCovCLM
+    Geodesic.Equation.koszulCovCLM
 
 omit [CoerciveBilinInverse E0] in
 @[simp] private theorem koszulRieszOpCLM_apply
@@ -730,21 +728,21 @@ private theorem koszulRieszCLM_le (u v : E0) :
         exact D.le_opNorm a
   calc
     ‖(ContinuousDualEquiv.normalizedEquiv E0).symm
-        (MetricKoszul.koszulCov D u v)‖ ≤
+        (Geodesic.Equation.koszulCov D u v)‖ ≤
         ‖((ContinuousDualEquiv.normalizedEquiv E0).symm :
           (E0 →L[Real] Real) →L[Real] E0)‖ *
-          ‖MetricKoszul.koszulCov D u v‖ :=
+          ‖Geodesic.Equation.koszulCov D u v‖ :=
       ContinuousLinearMap.le_opNorm
         ((ContinuousDualEquiv.normalizedEquiv E0).symm :
           (E0 →L[Real] Real) →L[Real] E0)
-        (MetricKoszul.koszulCov D u v)
-    _ ≤ 1 * ‖MetricKoszul.koszulCov D u v‖ := by
+        (Geodesic.Equation.koszulCov D u v)
+    _ ≤ 1 * ‖Geodesic.Equation.koszulCov D u v‖ := by
       gcongr
       exact ContinuousDualEquiv.normalizedEquiv_symm_norm_le_one E0
-    _ = ‖MetricKoszul.koszulCov D u v‖ := one_mul _
+    _ = ‖Geodesic.Equation.koszulCov D u v‖ := one_mul _
     _ ≤
         (3 / 2 : Real) * ‖D‖ * ‖u‖ * ‖v‖ :=
-      MetricKoszul.koszul_cov_norm_le D (norm_nonneg D) hD u v
+      Geodesic.Equation.koszul_cov_norm_le D (norm_nonneg D) hD u v
     _ = ((3 / 2 : Real) * ‖u‖ * ‖v‖) * ‖D‖ := by ring
 
 private theorem raised_deriv_le
@@ -1491,15 +1489,15 @@ theorem isom_koszul
     (hDAsymm : forall a b : E0, DA a b = DA b a)
     (u v w : E0) :
     C (Phi x) (DA u v) (L w) =
-      MetricKoszul.koszulCov DB u v w -
-        MetricKoszul.koszulCov DC (L u) (L v) (L w) := by
+      Geodesic.Equation.koszulCov DB u v w -
+        Geodesic.Equation.koszulCov DC (L u) (L v) (L w) := by
   have h1 := isom_jet_one B C Phi A DB DC L DA hB hC hPhi hA hiso v w u
   have h2 := isom_jet_one B C Phi A DB DC L DA hB hC hPhi hA hiso u w v
   have h3 := isom_jet_one B C Phi A DB DC L DA hB hC hPhi hA hiso u v w
   rw [hAx] at h1 h2 h3
   rw [hDAsymm u w, hCsymm (L v) (DA w u)] at h1
   rw [hDAsymm v u, hDAsymm v w] at h2
-  rw [MetricKoszul.koszul_cov_apply, MetricKoszul.koszul_cov_apply]
+  rw [Geodesic.Equation.koszul_cov_apply, Geodesic.Equation.koszul_cov_apply]
   linear_combination -(1 / 2 : Real) * h1 - (1 / 2 : Real) * h2 +
     (1 / 2 : Real) * h3
 
@@ -1516,14 +1514,14 @@ theorem second_eq_koszul
     (hisom : forall a b : E0, C (e a) (e b) = B a b)
     (hpair : forall u v w : E0,
       C (DA u v) (e w) =
-        MetricKoszul.koszulCov DB u v w -
-          MetricKoszul.koszulCov DC (e u) (e v) (e w))
+        Geodesic.Equation.koszulCov DB u v w -
+          Geodesic.Equation.koszulCov DC (e u) (e v) (e w))
     (u v : E0) :
     DA u v =
-      e (MetricKoszul.koszulVec hBco DB u v) -
-        MetricKoszul.koszulVec hCco DC (e u) (e v) := by
-  let sourceKoszul := MetricKoszul.koszulVec hBco DB u v
-  let targetKoszul := MetricKoszul.koszulVec hCco DC (e u) (e v)
+      e (Geodesic.Equation.koszulVec hBco DB u v) -
+        Geodesic.Equation.koszulVec hCco DC (e u) (e v) := by
+  let sourceKoszul := Geodesic.Equation.koszulVec hBco DB u v
+  let targetKoszul := Geodesic.Equation.koszulVec hCco DC (e u) (e v)
   calc
     DA u v = hCco.sharp (C (DA u v)) := (hCco.sharp_apply _).symm
     _ = hCco.sharp (C (e sourceKoszul - targetKoszul)) := by
@@ -1534,7 +1532,7 @@ theorem second_eq_koszul
       simp only [map_sub, sub_apply]
       rw [hisom]
       unfold sourceKoszul targetKoszul
-      rw [MetricKoszul.apply_koszul_vec, MetricKoszul.apply_koszul_vec]
+      rw [Geodesic.Equation.apply_koszul_vec, Geodesic.Equation.apply_koszul_vec]
       exact hpair u v w
     _ = e sourceKoszul - targetKoszul := hCco.sharp_apply _
 
@@ -1559,8 +1557,8 @@ theorem second_norm_le
       ‖DC a b c‖ <= CC * ‖a‖ * ‖b‖ * ‖c‖)
     (hEq : forall u v : E0,
       DA u v =
-        e (MetricKoszul.koszulVec hBco DB u v) -
-          MetricKoszul.koszulVec hCco DC (e u) (e v))
+        e (Geodesic.Equation.koszulVec hBco DB u v) -
+          Geodesic.Equation.koszulVec hCco DC (e u) (e v))
     (u v : E0) :
     ‖DA u v‖ <= (6 * CB + 12 * CC) * ‖u‖ * ‖v‖ := by
   have he : ‖(e : E0 →L[Real] F0)‖ <= 2 :=
@@ -1572,9 +1570,9 @@ theorem second_norm_le
     exact (ContinuousLinearMap.le_opNorm (e : E0 →L[Real] F0) v).trans <| by
       gcongr
   have hsource :
-      ‖MetricKoszul.koszulVec hBco DB u v‖ <=
+      ‖Geodesic.Equation.koszulVec hBco DB u v‖ <=
         3 * CB * ‖u‖ * ‖v‖ := by
-    have hraw := MetricKoszul.koszul_vec_norm_le hBco
+    have hraw := Geodesic.Equation.koszul_vec_norm_le hBco
       (c := (1 / 2 : Real)) (by norm_num)
       (fun q => by simpa [pow_two, mul_assoc] using hBlower q)
       DB hCB hDB u v
@@ -1582,9 +1580,9 @@ theorem second_norm_le
     convert hraw using 1
     ring
   have htarget :
-      ‖MetricKoszul.koszulVec hCco DC (e u) (e v)‖ <=
+      ‖Geodesic.Equation.koszulVec hCco DC (e u) (e v)‖ <=
         3 * CC * ‖e u‖ * ‖e v‖ := by
-    have hraw := MetricKoszul.koszul_vec_norm_le hCco
+    have hraw := Geodesic.Equation.koszul_vec_norm_le hCco
       (c := (1 / 2 : Real)) (by norm_num)
       (fun q => by simpa [pow_two, mul_assoc] using hClower q)
       DC hCC hDC (e u) (e v)
@@ -1593,13 +1591,13 @@ theorem second_norm_le
     ring
   rw [hEq]
   calc
-    ‖e (MetricKoszul.koszulVec hBco DB u v) -
-        MetricKoszul.koszulVec hCco DC (e u) (e v)‖ <=
-        ‖e (MetricKoszul.koszulVec hBco DB u v)‖ +
-          ‖MetricKoszul.koszulVec hCco DC (e u) (e v)‖ := norm_sub_le _ _
+    ‖e (Geodesic.Equation.koszulVec hBco DB u v) -
+        Geodesic.Equation.koszulVec hCco DC (e u) (e v)‖ <=
+        ‖e (Geodesic.Equation.koszulVec hBco DB u v)‖ +
+          ‖Geodesic.Equation.koszulVec hCco DC (e u) (e v)‖ := norm_sub_le _ _
     _ <= ‖(e : E0 →L[Real] F0)‖ *
-          ‖MetricKoszul.koszulVec hBco DB u v‖ +
-        ‖MetricKoszul.koszulVec hCco DC (e u) (e v)‖ := by
+          ‖Geodesic.Equation.koszulVec hBco DB u v‖ +
+        ‖Geodesic.Equation.koszulVec hCco DC (e u) (e v)‖ := by
       gcongr
       exact ContinuousLinearMap.le_opNorm (e : E0 →L[Real] F0) _
     _ <= 2 * (3 * CB * ‖u‖ * ‖v‖) +
@@ -1628,8 +1626,8 @@ theorem isom_second_eq
     (hBco : IsCoercive (B x)) (hCco : IsCoercive (C (Phi x)))
     (u v : E0) :
     DA u v =
-      e (MetricKoszul.koszulVec hBco DB u v) -
-        MetricKoszul.koszulVec hCco DC (e u) (e v) := by
+      e (Geodesic.Equation.koszulVec hBco DB u v) -
+        Geodesic.Equation.koszulVec hCco DC (e u) (e v) := by
   apply second_eq_koszul (B x) (C (Phi x)) e DB DC DA hBco hCco
   · intro a b
     have hxiso := mem_of_mem_nhds hiso
@@ -1799,8 +1797,8 @@ private theorem isom_second_on
 
 section IsomBounds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem isom_deriv_on
     [FiniteDimensional Real E0] [CompleteSpace E0]
@@ -1882,7 +1880,7 @@ theorem isom_bounds_on
     (hCB : ∀ i, 0 ≤ CB i) (hCC : ∀ i, 0 ≤ CC i)
     (hDB : ∀ k i, ∀ x ∈ U, ‖iteratedFDeriv Real i (B k) x‖ ≤ CB i)
     (hDC : ∀ k i, ∀ y ∈ V, ‖iteratedFDeriv Real i (C k) y‖ ≤ CC i) :
-    iteratedFDerivBoundsOnCompactsWithin U Phi := by
+    Calculus.MapConvergence.iteratedFDerivBoundsOnCompactsWithin U Phi := by
   intro r K _ hKU
   rcases r with _ | r
   · obtain ⟨Z, hZ⟩ := hVnorm
@@ -1989,8 +1987,8 @@ theorem isom_second_bound
     simpa [pow_two, mul_assoc] using hClower q
   have hEq : forall u v : E0,
       fderiv Real (fderiv Real Phi) x u v =
-        e (MetricKoszul.koszulVec hBco (fderiv Real B x) u v) -
-          MetricKoszul.koszulVec hCco (fderiv Real C (Phi x)) (e u) (e v) := by
+        e (Geodesic.Equation.koszulVec hBco (fderiv Real B x) u v) -
+          Geodesic.Equation.koszulVec hCco (fderiv Real C (Phi x)) (e u) (e v) := by
     intro u v
     apply isom_second_eq B C Phi (fderiv Real Phi)
       (fderiv Real B x) (fderiv Real C (Phi x)) e
@@ -2025,11 +2023,11 @@ variable {E' : Type uE} [NormedAddCommGroup E']
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E' H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E')] in
 theorem normal_transition_isometry
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -2039,17 +2037,17 @@ theorem normal_transition_isometry
       expMapDiffeo (I := I) Y.metric x z ∈
         (normalChartAt (I := I) Y.metric y).source ->
       forall u v : E',
-        normalCoordMetric (I := I) Y y
-            (normalTransition (I := I) Y x y z)
-            (fderiv Real (normalTransition (I := I) Y x y) z u)
-            (fderiv Real (normalTransition (I := I) Y x y) z v) =
-          normalCoordMetric (I := I) Y x z u v := by
+        NormalCoordinates.Metric.normalCoordMetric (I := I) Y y
+            (NormalCoordinates.Metric.normalTransition (I := I) Y x y z)
+            (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z u)
+            (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z v) =
+          NormalCoordinates.Metric.normalCoordMetric (I := I) Y x z u v := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro z hzx hzy u v
-  have hw : normalTransition (I := I) Y x y z ∈
+  have hw : NormalCoordinates.Metric.normalTransition (I := I) Y x y z ∈
       (expMapDiffeo (I := I) Y.metric y).source := by
     rw [← normalChartAt_target_eq (I := I)]
     change normalChartAt (I := I) Y.metric y
@@ -2058,7 +2056,7 @@ theorem normal_transition_isometry
     exact (normalChartAt (I := I) Y.metric y).map_source hzy
   have hbase :
       expMapDiffeo (I := I) Y.metric y
-          (normalTransition (I := I) Y x y z) =
+          (NormalCoordinates.Metric.normalTransition (I := I) Y x y z) =
         expMapDiffeo (I := I) Y.metric x z := by
     change (normalChartAt (I := I) Y.metric y).symm
         (normalChartAt (I := I) Y.metric y
@@ -2077,14 +2075,14 @@ theorem normal_transition_isometry
       one_ne_zero _ hzy).mdifferentiableAt
         ((normalChartAt (I := I) Y.metric y).open_source.mem_nhds hzy)
   have hT : MDifferentiableAt 𝓘(Real, E') 𝓘(Real, E')
-      (normalTransition (I := I) Y x y) z := by
-    rw [show normalTransition (I := I) Y x y =
+      (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z := by
+    rw [show NormalCoordinates.Metric.normalTransition (I := I) Y x y =
       (normalChartAt (I := I) Y.metric y) ∘
         expMapDiffeo (I := I) Y.metric x by rfl]
     exact hcy.comp z hdx
   have hdy : MDifferentiableAt 𝓘(Real, E') I
       (expMapDiffeo (I := I) Y.metric y)
-      (normalTransition (I := I) Y x y z) :=
+      (NormalCoordinates.Metric.normalTransition (I := I) Y x y z) :=
     ((expMapDiffeo (I := I) Y.metric y).contMDiffOn_toFun.mdifferentiableOn
       one_ne_zero _ hw).mdifferentiableAt
         ((expMapDiffeo (I := I) Y.metric y).open_source.mem_nhds hw)
@@ -2095,7 +2093,7 @@ theorem normal_transition_isometry
       ((normalChartAt (I := I) Y.metric y).open_source.mem_nhds hzy)
   have heq :
       (expMapDiffeo (I := I) Y.metric y) ∘
-          (normalTransition (I := I) Y x y) =ᶠ[nhds z]
+          (NormalCoordinates.Metric.normalTransition (I := I) Y x y) =ᶠ[nhds z]
         expMapDiffeo (I := I) Y.metric x := by
     filter_upwards [hnear] with q hq
     change (normalChartAt (I := I) Y.metric y).symm
@@ -2106,30 +2104,30 @@ theorem normal_transition_isometry
   have hcomp :
       (mfderiv 𝓘(Real, E') I
           (fun q : E' => expMapDiffeo (I := I) Y.metric y q)
-          (normalTransition (I := I) Y x y z)).comp
+          (NormalCoordinates.Metric.normalTransition (I := I) Y x y z)).comp
           (mfderiv 𝓘(Real, E') 𝓘(Real, E')
-            (normalTransition (I := I) Y x y) z) =
+            (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z) =
         mfderiv 𝓘(Real, E') I
           (fun q : E' => expMapDiffeo (I := I) Y.metric x q) z := by
     have hderiv := Filter.EventuallyEq.mfderiv_eq
       (I := 𝓘(Real, E')) (I' := I) heq
     rw [mfderiv_comp z hdy hT] at hderiv
     exact hderiv
-  rw [normal_coord_metric_apply (I := I), normal_coord_metric_apply (I := I), hbase]
+  rw [NormalCoordinates.Metric.normal_coord_metric_apply (I := I), NormalCoordinates.Metric.normal_coord_metric_apply (I := I), hbase]
   have hu := DFunLike.congr_fun hcomp u
   have hv := DFunLike.congr_fun hcomp v
   rw [mfderiv_eq_fderiv (𝕜 := Real) (E := E') (E' := E')
-    (f := normalTransition (I := I) Y x y) (x := z)] at hu hv
+    (f := NormalCoordinates.Metric.normalTransition (I := I) Y x y) (x := z)] at hu hv
   change (mfderiv 𝓘(Real, E') I
       (fun q : E' => expMapDiffeo (I := I) Y.metric y q)
-      (normalTransition (I := I) Y x y z))
-        (fderiv Real (normalTransition (I := I) Y x y) z u) =
+      (NormalCoordinates.Metric.normalTransition (I := I) Y x y z))
+        (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z u) =
       mfderiv 𝓘(Real, E') I
         (fun q : E' => expMapDiffeo (I := I) Y.metric x q) z u at hu
   change (mfderiv 𝓘(Real, E') I
       (fun q : E' => expMapDiffeo (I := I) Y.metric y q)
-      (normalTransition (I := I) Y x y z))
-        (fderiv Real (normalTransition (I := I) Y x y) z v) =
+      (NormalCoordinates.Metric.normalTransition (I := I) Y x y z))
+        (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z v) =
       mfderiv 𝓘(Real, E') I
         (fun q : E' => expMapDiffeo (I := I) Y.metric x q) z v at hv
   exact congrArg₂
@@ -2137,8 +2135,8 @@ theorem normal_transition_isometry
 
 omit [NeZero (Module.finrank Real E')] in
 theorem normal_fderiv_bij
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
-    {U : Set E'} (hx : NormalCoordMetricEquivOn (I := I) Y x U) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
+    {U : Set E'} (hx : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Y x U) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -2149,29 +2147,29 @@ theorem normal_fderiv_bij
         (normalChartAt (I := I) Y.metric y).source ->
       z ∈ U ->
       Function.Bijective
-        (fderiv Real (normalTransition (I := I) Y x y) z) := by
+        (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro z hzx hzy hzU
   have hinj : Function.Injective
-      (fderiv Real (normalTransition (I := I) Y x y) z) :=
+      (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z) :=
     isom_injective
-      (normalCoordMetric (I := I) Y x z)
-      (normalCoordMetric (I := I) Y y
-        (normalTransition (I := I) Y x y z))
-      (fderiv Real (normalTransition (I := I) Y x y) z)
+      (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x z)
+      (NormalCoordinates.Metric.normalCoordMetric (I := I) Y y
+        (NormalCoordinates.Metric.normalTransition (I := I) Y x y z))
+      (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z)
       (fun v => (hx z hzU v).1)
       (fun v => normal_transition_isometry Y x y hzx hzy v v)
   exact ⟨hinj, LinearMap.surjective_of_injective hinj⟩
 
 omit [NeZero (Module.finrank Real E')] in
 theorem normal_fderiv_le_two
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
     {U V : Set E'}
-    (hx : NormalCoordMetricEquivOn (I := I) Y x U)
-    (hy : NormalCoordMetricEquivOn (I := I) Y y V) :
+    (hx : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Y x U)
+    (hy : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Y y V) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -2181,31 +2179,31 @@ theorem normal_fderiv_le_two
       expMapDiffeo (I := I) Y.metric x z ∈
         (normalChartAt (I := I) Y.metric y).source ->
       z ∈ U ->
-      normalTransition (I := I) Y x y z ∈ V ->
-      ‖fderiv Real (normalTransition (I := I) Y x y) z‖ <= 2 := by
+      NormalCoordinates.Metric.normalTransition (I := I) Y x y z ∈ V ->
+      ‖fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z‖ <= 2 := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro z hzx hzy hzU hzV
   exact op_norm_le_two
-    (normalCoordMetric (I := I) Y x z)
-    (normalCoordMetric (I := I) Y y
-      (normalTransition (I := I) Y x y z))
-    (fderiv Real (normalTransition (I := I) Y x y) z)
+    (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x z)
+    (NormalCoordinates.Metric.normalCoordMetric (I := I) Y y
+      (NormalCoordinates.Metric.normalTransition (I := I) Y x y z))
+    (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z)
     (fun v => (hx z hzU v).2)
-    (fun w => (hy (normalTransition (I := I) Y x y z) hzV w).1)
+    (fun w => (hy (NormalCoordinates.Metric.normalTransition (I := I) Y x y z) hzV w).1)
     (fun v => normal_transition_isometry Y x y hzx hzy v v)
 
 section NormalBounds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank Real E')] in
 theorem normal_bounds_on
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (h : NormalCoordMetricBounds (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (x y : ∀ k, (X.obj k).M) (U V : Set E')
     (hU : IsOpen U) (hV : IsOpen V)
     (hVnorm : ∃ Z : Real, ∀ z ∈ V, ‖z‖ ≤ Z)
@@ -2230,7 +2228,7 @@ theorem normal_bounds_on
       V ⊆ Metric.ball (0 : E')
         (expMapC2Radius (I := I) (X.obj k).metric (y k)))
     (hPhi : ∀ k, ContDiffOn Real (⊤ : ℕ∞)
-      (normalTransition (I := I) (X.obj k) (x k) (y k)) U)
+      (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) U)
     (hovl : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -2242,35 +2240,35 @@ theorem normal_bounds_on
           expMapDiffeo (I := I) (X.obj k).metric (x k) z ∈
             (normalChartAt (I := I) (X.obj k).metric (y k)).source)
     (hmap : ∀ k, Set.MapsTo
-      (normalTransition (I := I) (X.obj k) (x k) (y k)) U V) :
-    iteratedFDerivBoundsOnCompactsWithin U
-      (fun k => normalTransition (I := I) (X.obj k) (x k) (y k)) := by
+      (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) U V) :
+    Calculus.MapConvergence.iteratedFDerivBoundsOnCompactsWithin U
+      (fun k => NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) := by
   have hBsm : ∀ k, ContDiffOn Real (⊤ : ℕ∞)
-      (normalCoordMetric (I := I) (X.obj k) (x k)) U := by
+      (NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (x k)) U := by
     intro k
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     let : T2Space (TangentBundle I (X.obj k).M) :=
       (X.obj k).t2TangentBundle
-    exact (normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) (x k)).mono
+    exact (NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) (x k)).mono
       (hUexp k)
   have hCsm : ∀ k, ContDiffOn Real (⊤ : ℕ∞)
-      (normalCoordMetric (I := I) (X.obj k) (y k)) V := by
+      (NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (y k)) V := by
     intro k
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     let : T2Space (TangentBundle I (X.obj k).M) :=
       (X.obj k).t2TangentBundle
-    exact (normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) (y k)).mono
+    exact (NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) (y k)).mono
       (hVexp k)
   have hiso : ∀ k, ∀ z ∈ U, ∀ u v : E',
-      normalCoordMetric (I := I) (X.obj k) (x k) z u v =
-        normalCoordMetric (I := I) (X.obj k) (y k)
-          (normalTransition (I := I) (X.obj k) (x k) (y k) z)
-          (fderiv Real (normalTransition (I := I) (X.obj k) (x k) (y k)) z u)
-          (fderiv Real (normalTransition (I := I) (X.obj k) (x k) (y k)) z v) := by
+      NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (x k) z u v =
+        NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (y k)
+          (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k) z)
+          (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) z u)
+          (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) z v) := by
     intro k z hz u v
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -2280,20 +2278,20 @@ theorem normal_bounds_on
     exact (normal_transition_isometry (X.obj k) (x k) (y k)
       (hovl k z hz).1 (hovl k z hz).2 u v).symm
   have hCsymm : ∀ k, ∀ z ∈ V, ∀ a b : E',
-      normalCoordMetric (I := I) (X.obj k) (y k) z a b =
-        normalCoordMetric (I := I) (X.obj k) (y k) z b a := by
+      NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (y k) z a b =
+        NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (y k) z b a := by
     intro k z _ a b
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     let : T2Space (TangentBundle I (X.obj k).M) :=
       (X.obj k).t2TangentBundle
-    rw [normal_coord_metric_apply (I := I), normal_coord_metric_apply (I := I)]
+    rw [NormalCoordinates.Metric.normal_coord_metric_apply (I := I), NormalCoordinates.Metric.normal_coord_metric_apply (I := I)]
     exact (X.obj k).metric.symm _ _ _
   exact isom_bounds_on (E0 := E')
-    (fun k => normalCoordMetric (I := I) (X.obj k) (x k))
-    (fun k => normalCoordMetric (I := I) (X.obj k) (y k))
-    (fun k => normalTransition (I := I) (X.obj k) (x k) (y k))
+    (fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (x k))
+    (fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (y k))
+    (fun k => NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k))
     U V hU hV hVnorm hBsm hCsm hPhi hmap hiso hCsymm
     (fun k z hz q => h.metric_equiv k (x k) z (hUmetric k hz) q)
     (fun k z hz q => h.metric_equiv k (y k) z (hVmetric k hz) q)
@@ -2305,6 +2303,6 @@ end NormalBounds
 
 end
 
-end MetricIsometry
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates

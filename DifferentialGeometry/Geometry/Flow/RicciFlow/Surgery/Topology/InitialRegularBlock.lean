@@ -30,17 +30,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian (edistOf_le_budget integrableOn_inner_mfderiv_self_of_contMDiffOn)
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Comparison (edistOf_le_budget integrableOn_inner_mfderiv_self_of_contMDiffOn)
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_uniform_stage_zero_curvature_bound (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_uniform_stage_zero_curvature_bound (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ η K : ℝ, 0 < η ∧ 0 ≤ K ∧
-      ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
+      ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P g H →
       ∀ (e : ℝ) (G : (H.stage 0).IncomingSlab 0 e),
         G.flow.metric 0 = H.initialMetric 0 →
         ∀ τ, 0 ≤ τ → τ < e → τ ≤ η → ∀ x : (H.stage 0).Carrier,
@@ -53,7 +53,7 @@ theorem exists_uniform_stage_zero_curvature_bound (P : OrientedThreeStage.{u}) (
   have hinit : F.flow.metric 0 = g := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [OrientedThreeStage.IncomingSlab.pullback_metric, Diffeomorph.pullbackMetricCross_inner, hG]
+    rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.pullback_metric, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hG]
     exact A.metric_eq y v w
   obtain ⟨y, rfl⟩ := A.map.surjective x
   have hbound := (hK F hinit τ ⟨hτ0, hτη⟩ hτe y).1
@@ -61,7 +61,7 @@ theorem exists_uniform_stage_zero_curvature_bound (P : OrientedThreeStage.{u}) (
       localPullMetric (G.flow.metric τ) A.map A.map.isLocalDiffeomorph := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
-    rw [OrientedThreeStage.IncomingSlab.pullback_metric, Diffeomorph.pullbackMetricCross_inner,
+    rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.pullback_metric, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
       localPullMetric_inner]
   have hnat := normSq0S_metricRm04At_localPullMetric (G.flow.metric τ) A.map
     A.map.isLocalDiffeomorph y
@@ -126,9 +126,9 @@ private theorem tail_replacement_budget {L a₂ aγ D d ρ l Δ T B K b c : ℝ}
 
 namespace ObservedHistory
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
-theorem exists_head_tail_split_of_mem_regularizedC1ActionValues
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_head_tail_split_of_mem_regularizedC1ActionValues
     {last : Fin (H.eventCount + 1)} (hle : (0 : Fin (H.eventCount + 1)) ≤ last) {T B c L : ℝ}
     (hc0 : 0 ≤ c) (hcb : c ≤ Real.sqrt T) (hcdom : T - c ^ 2 ∈ H.stageDomain 0)
     (hscalar : ∀ (j : Fin (H.eventCount + 1)), ∀ s ∈ H.stageDomain j,
@@ -136,7 +136,7 @@ theorem exists_head_tail_split_of_mem_regularizedC1ActionValues
     (p : (H.stage last).Carrier) (q₀ : (H.stage 0).Carrier)
     (hL : L ∈ H.regularizedC1ActionValues 0 last hle T 0 (Real.sqrt T) p q₀) :
     ∃ (α₀ : ℝ → (H.stage 0).Carrier) (x₁ : ℝ),
-      ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 α₀ (Icc c (Real.sqrt T)) ∧
+      ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 α₀ (Icc c (Real.sqrt T)) ∧
       IntervalIntegrable (H.stageRegularizedLagrangian 0 T α₀) volume c (Real.sqrt T) ∧
       α₀ (Real.sqrt T) = q₀ ∧
       (x₁ : WithTop ℝ) ∈ H.regularizedActionValues 0 last hle T B 0 c p (α₀ c) ∧
@@ -145,7 +145,7 @@ theorem exists_head_tail_split_of_mem_regularizedC1ActionValues
   obtain ⟨b, hbdef⟩ : ∃ b : ℝ, b = Real.sqrt T := ⟨_, rfl⟩
   rw [← hbdef] at hL hcb ⊢
   obtain ⟨-, hb0, hupperIcc, hpast, α, hα, hint, hαp, hαq, hnodes, hsum⟩ := hL
-  have hαAC (j : H.StageInterval 0 last) : Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+  have hαAC (j : H.StageInterval 0 last) : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val) :=
     Manifold.absolutelyContinuousOnInterval_of_contMDiffOn (hα j).contMDiffOn
   have hfloor0 (s : ℝ)
@@ -156,11 +156,11 @@ theorem exists_head_tail_split_of_mem_regularizedC1ActionValues
     rw [H.regularizedExtendedAction_eq_sum_action 0 last le_rfl hb0 hupperIcc hpast α hint
       (fun j => (ae_restrict_mem measurableSet_Ioo).mono fun s hs =>
         hscalar j.val _ (H.mapsTo_regularizedStage_Ioo T 0 b j.val hs) _), hsum]
-  have hsplit := regularizedExtendedAction_eq_add_at_parameter (H := H) (first := 0)
+  have hsplit := EventData.ObservedHistory.regularizedExtendedAction_eq_add_at_parameter (H := H) (first := 0)
     (last := last) 0 le_rfl hle (T := T) (B := B) (u := 0) (v := b) (c := c) le_rfl hc0 hcb
     hcdom hfloor0 α hαAC
   rw [hext] at hsplit
-  have hA₁mem := mem_regularizedActionValues_upper_restrict (H := H) (first := 0) (last := last)
+  have hA₁mem := EventData.ObservedHistory.mem_regularizedActionValues_upper_restrict (H := H) (first := 0) (last := last)
     0 le_rfl hle (T := T) (B := B) (u := 0) (v := b) (c := c) le_rfl hc0 hcb hupperIcc hpast
     hcdom α hαAC hnodes
   let j₀ : H.StageInterval 0 last := ⟨0, le_rfl, hle⟩
@@ -218,12 +218,12 @@ theorem exists_head_tail_split_of_mem_regularizedC1ActionValues
   rw [hx₁, ← hαp]
   exact hA₁mem
 
-theorem coe_stageRegularizedAction_mem_regularizedActionValues_stage_zero
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.coe_stageRegularizedAction_mem_regularizedActionValues_stage_zero
     {T B c b : ℝ} (hc0 : 0 ≤ c) (hcb : c ≤ b) (hb0 : 0 ≤ b)
     (hcdom : T - c ^ 2 ∈ H.stageDomain 0) (hbdom : T - b ^ 2 ∈ H.stageDomain 0)
     (hscalar : ∀ (j : Fin (H.eventCount + 1)), ∀ s ∈ H.stageDomain j,
       ∀ x : (H.stage j).Carrier, -B ≤ metricScalarAt (H.stageMetric j s) x)
-    (γ : ℝ → (H.stage 0).Carrier) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
+    (γ : ℝ → (H.stage 0).Carrier) (hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ)
     (hint : IntervalIntegrable (H.stageRegularizedLagrangian 0 T γ) volume c b) :
     ((H.stageRegularizedAction 0 T γ c b : ℝ) : WithTop ℝ) ∈
       H.regularizedActionValues 0 0 le_rfl T B c b (γ c) (γ b) := by
@@ -266,22 +266,22 @@ end ObservedHistory
 
 section StageZero
 
-variable {P : OrientedThreeStage.{u}} {e : ℝ} (G : P.IncomingSlab 0 e)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {e : ℝ} (G : P.IncomingSlab 0 e)
 
-theorem OrientedThreeStage.IncomingSlab.metric_inner_le_exp_of_curvature_bound {K θ : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.metric_inner_le_exp_of_curvature_bound {K θ : ℝ}
     (hK : 0 ≤ K) (hθ : 0 < θ) (hθe : θ < e)
     (hRm : ∀ τ ∈ Icc 0 θ, ∀ x : P.Carrier,
       normSq0S (G.flow.metric τ) x 4 (G.flow.rm04 τ x) ≤ K ^ 2)
-    (τ : ℝ) (hτ : τ ∈ Icc 0 θ) (x : P.Carrier) (w : TangentSpace ThreeModel x) :
+    (τ : ℝ) (hτ : τ ∈ Icc 0 θ) (x : P.Carrier) (w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     (Real.exp (18 * K * θ))⁻¹ * (G.flow.metric 0).inner x w w ≤
         (G.flow.metric τ).inner x w w ∧
       (G.flow.metric τ).inner x w w ≤
         Real.exp (18 * K * θ) * (G.flow.metric 0).inner x w w := by
-  have hcarrier : Icc (0 : ℝ) θ ⊆ (RealTimeInterval.closedOpen 0 e G.lt).carrier :=
+  have hcarrier : Icc (0 : ℝ) θ ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 e G.lt).carrier :=
     fun τ hτ => ⟨hτ.1, hτ.2.trans_lt hθe⟩
-  have hregular : Ioo (0 : ℝ) θ ⊆ (RealTimeInterval.closedOpen 0 e G.lt).regular :=
+  have hregular : Ioo (0 : ℝ) θ ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 e G.lt).regular :=
     fun τ hτ => ⟨hτ.1, hτ.2.trans hθe⟩
-  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by norm_num [ThreeSpace]
+  have hdim : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hbd := metric_inner_exp_bounds_of_curvature_bound G.flow G.equation hcarrier hregular x
     (fun r hr => hRm r hr x) hτ ⟨le_rfl, hθ.le⟩ w
   rw [hdim, Real.sqrt_sq hK, sub_zero, abs_of_nonneg hτ.1] at hbd
@@ -297,26 +297,26 @@ theorem OrientedThreeStage.IncomingSlab.metric_inner_le_exp_of_curvature_bound {
     apply mul_le_mul_of_nonneg_right _ hnn
     exact Real.exp_le_exp.mpr hexp
 
-theorem OrientedThreeStage.IncomingSlab.scalar_le_of_curvature_bound {K τ : ℝ} (hK : 0 ≤ K)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.scalar_le_of_curvature_bound {K τ : ℝ} (hK : 0 ≤ K)
     (x : P.Carrier)
     (hRm : normSq0S (G.flow.metric τ) x 4 (G.flow.rm04 τ x) ≤ K ^ 2) :
     G.flow.scalar τ x ≤ 9 * K := by
-  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by norm_num [ThreeSpace]
+  have hdim : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hh := scalar_abs_le_rm (G.flow.metric τ) x
   have hn : Real.sqrt (normSq0S (G.flow.metric τ) x 4
       (metricRm04At (G.flow.metric τ) x)) ≤ K := by
     rw [← metricRm04_apply]
     exact Real.sqrt_le_iff.mpr ⟨hK, hRm⟩
   change metricScalarAt (G.flow.metric τ) x ≤ 9 * K
-  have hdim' : (Module.finrank ℝ (TangentSpace ThreeModel x) : ℝ) = 3 := hdim
+  have hdim' : (Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) : ℝ) = 3 := hdim
   rw [hdim'] at hh
   linarith only [hh, hn, le_abs_self (metricScalarAt (G.flow.metric τ) x)]
 
-theorem OrientedThreeStage.IncomingSlab.intervalIntegrable_lRegularizedLagrangian_of_contMDiff
-    (T c b : ℝ) (hcb : c ≤ b) (γ : ℝ → P.Carrier) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.intervalIntegrable_lRegularizedLagrangian_of_contMDiff
+    (T c b : ℝ) (hcb : c ≤ b) (γ : ℝ → P.Carrier) (hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ)
     (hclock : ∀ s ∈ Icc c b, T - s ^ 2 ∈ Ico 0 e) :
     IntervalIntegrable (Perelman.lRegularizedLagrangian G.flow T γ) volume c b := by
-  let _ : TopologicalSpace.MetrizableSpace P.Carrier := Manifold.metrizableSpace ThreeModel _
+  let _ : TopologicalSpace.MetrizableSpace P.Carrier := Manifold.metrizableSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel _
   let _ : PseudoMetricSpace P.Carrier := TopologicalSpace.pseudoMetrizableSpacePseudoMetric _
   exact Perelman.intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier G.flow
     G.equation.smoothMetric ⟨G.equation.scalarCont⟩ T c b hcb γ hγ.contMDiffOn hclock
@@ -325,9 +325,9 @@ end StageZero
 
 namespace ObservedHistory
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
-theorem regularizedCost_le_of_initial_tail_replacement
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.regularizedCost_le_of_initial_tail_replacement
     {last : Fin (H.eventCount + 1)} (hle : (0 : Fin (H.eventCount + 1)) ≤ last)
     {T B K θ e L ρ : ℝ} (hB : 0 ≤ B) (hK : 0 ≤ K) (hθ : 0 < θ) (hθT : θ < T) (hθe : θ < e)
     (hθdom : θ ∈ H.stageDomain 0)
@@ -385,7 +385,7 @@ theorem regularizedCost_le_of_initial_tail_replacement
   have hlag (γ : ℝ → (H.stage 0).Carrier) (s : ℝ) (hs : s ∈ Ioo c b) :
       H.stageRegularizedLagrangian 0 T γ s = Perelman.lRegularizedLagrangian G.flow T γ s := by
     have hτ := hclockIoo s hs
-    unfold stageRegularizedLagrangian Perelman.lRegularizedLagrangian SolutionFamily.scalar
+    unfold EventData.ObservedHistory.stageRegularizedLagrangian Perelman.lRegularizedLagrangian DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar
     rw [hGstage (T - s ^ 2) ⟨hτ.1, hτ.2.trans hθe⟩]
   have hcompare := G.metric_inner_le_exp_of_curvature_bound hK hθ hθe hRm
   rw [hG0, ← hldef] at hcompare
@@ -452,7 +452,7 @@ theorem regularizedCost_le_of_initial_tail_replacement
     (fun s hs z _ => G.scalar_le_of_curvature_bound hK z
       (hRm _ (Ioo_subset_Icc_self (hclockIoo s hs)) z))
   rw [← hΔdef] at hγact
-  have hγC1 : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ := hγ.of_le (by norm_num)
+  have hγC1 : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ := hγ.of_le (by norm_num)
   have hγLagG : IntervalIntegrable (Perelman.lRegularizedLagrangian G.flow T γ) volume c b :=
     G.intervalIntegrable_lRegularizedLagrangian_of_contMDiff T c b hcb.le γ hγC1
       (fun s hs => ⟨(hclockIcc s hs).1, (hclockIcc s hs).2.trans_lt hθe⟩)
@@ -466,7 +466,7 @@ theorem regularizedCost_le_of_initial_tail_replacement
   have haγ : H.stageRegularizedAction 0 T γ c b = Perelman.lRegularizedAction G.flow T γ c b :=
     intervalIntegral.integral_congr_Ioo_of_le hcb.le (fun s hs => hlag γ s hs)
   rw [hγc, hγb, haγ] at hZmem
-  have hcomp := (mem_regularizedActionValues_split_at_parameter (H := H) hle 0 le_rfl hle
+  have hcomp := (EventData.ObservedHistory.mem_regularizedActionValues_split_at_parameter (H := H) hle 0 le_rfl hle
     (T := T) (B := B) (u := 0) (v := b) (c := c)
     (A := ((x₁ + Perelman.lRegularizedAction G.flow T γ c b : ℝ) : WithTop ℝ)) le_rfl hc0
     hcb.le hupperIcc hbdom hcdom0
@@ -498,21 +498,21 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem incomingSlab_cast_metric' {P : OrientedThreeStage.{u}} {a b finish : ℝ}
+private theorem incomingSlab_cast_metric' {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b finish : ℝ}
     (h : a = b) (G : P.IncomingSlab a finish) :
     (h ▸ G : P.IncomingSlab b finish).flow.metric = G.flow.metric := by
   cases h
   rfl
 
-private theorem stageEndTime_zero_ge_min (H : ObservedHistory.{u}) {a : ℝ}
+private theorem stageEndTime_zero_ge_min (H : EventData.ObservedHistory.{u}) {a : ℝ}
     (ha : ∀ i : Fin H.eventCount, a ≤ H.time i.succ) :
     min a H.horizon ≤ H.stageEndTime 0 := by
   cases h : (0 : Fin (H.eventCount + 1)) using Fin.lastCases with
@@ -571,18 +571,18 @@ private theorem sq_le_tail_gap_mul_sqrt {t θ c : ℝ} (ht : 0 < t) (hθt : θ �
     (t := t) (theta := θ) (c := c) ht hθt hct
   simpa [mul_pow, Real.sq_sqrt ht.le] using h
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-private theorem time_succ_ge_of_initialIdentification {P₀ : OrientedThreeStage.{u}}
+private theorem time_succ_ge_of_initialIdentification {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g₀ : P₀.Metric} {aS : ℝ}
-    (hsing : ∀ (H : ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
+    (hsing : ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
       (∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint) →
       ∀ (last : Fin (H.eventCount + 1)) (s : ℝ)
         (G : (H.stage last).IncomingSlab (H.time last) s),
       G.flow.metric (H.time last) = H.initialMetric last →
       G.SingularEndpoint → aS ≤ s)
-    (H : ObservedHistory.{u}) (A : InitialIdentification P₀ g₀ H)
+    (H : EventData.ObservedHistory.{u}) (A : InitialIdentification P₀ g₀ H)
     (hsingH : ∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint)
     (i : Fin H.eventCount) : aS ≤ H.time i.succ := by
   let j : Fin H.eventCount := ⟨0, Nat.zero_lt_of_lt i.isLt⟩
@@ -591,20 +591,20 @@ private theorem time_succ_ge_of_initialIdentification {P₀ : OrientedThreeStage
   exact hfirst.trans (H.time_strictMono.monotone
     (show j.succ ≤ i.succ from Nat.succ_le_succ (Nat.zero_le _)))
 
-theorem exists_stage_zero_window_of_initialIdentification (P₀ : OrientedThreeStage.{u})
+theorem exists_stage_zero_window_of_initialIdentification (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (g₀ : P₀.Metric) {aS η K : ℝ}
-    (hsing : ∀ (H : ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
+    (hsing : ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
       (∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint) →
       ∀ (last : Fin (H.eventCount + 1)) (s : ℝ)
         (G : (H.stage last).IncomingSlab (H.time last) s),
       G.flow.metric (H.time last) = H.initialMetric last →
       G.SingularEndpoint → aS ≤ s)
-    (hcurv : ∀ (H : ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
+    (hcurv : ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
       ∀ (e : ℝ) (G : (H.stage 0).IncomingSlab 0 e),
         G.flow.metric 0 = H.initialMetric 0 →
         ∀ τ, 0 ≤ τ → τ < e → τ ≤ η → ∀ x : (H.stage 0).Carrier,
           normSq0S (G.flow.metric τ) x 4 (G.flow.rm04 τ x) ≤ K ^ 2)
-    (H : ObservedHistory.{u}) (A : InitialIdentification P₀ g₀ H)
+    (H : EventData.ObservedHistory.{u}) (A : InitialIdentification P₀ g₀ H)
     (hsingH : ∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint)
     {t θ : ℝ} (ht : t ≤ H.horizon) (hθ : 0 < θ) (hθt : θ < t) (hθaS : θ < aS) (hθη : θ ≤ η) :
     ∃ (e : ℝ) (G : (H.stage 0).IncomingSlab 0 e), θ < e ∧ θ ∈ H.stageDomain 0 ∧
@@ -617,7 +617,7 @@ theorem exists_stage_zero_window_of_initialIdentification (P₀ : OrientedThreeS
   have hθe : θ < H.stageEndTime 0 := lt_of_lt_of_le (lt_min hθaS (hθt.trans_le ht)) hgap
   have htime0 : H.time 0 = 0 := H.time_zero
   have he0 : H.time 0 < H.stageEndTime 0 := by rw [htime0]; exact hθ.trans hθe
-  obtain ⟨G, hG0, hGstage⟩ := ObservedHistory.exists_incomingSlab_stageMetric (H := H) 0 he0
+  obtain ⟨G, hG0, hGstage⟩ := EventData.ObservedHistory.exists_incomingSlab_stageMetric (H := H) 0 he0
   let G' : (H.stage 0).IncomingSlab 0 (H.stageEndTime 0) := htime0 ▸ G
   have hG'metric : G'.flow.metric = G.flow.metric := incomingSlab_cast_metric' htime0 G
   have hG'0 : G'.flow.metric 0 = H.initialMetric 0 := by
@@ -678,9 +678,9 @@ private theorem ball_volume_eq {κ c t : ℝ} (hκ : 0 ≤ κ) (hc : 0 ≤ c) (h
   norm_num
 
 theorem exists_uniform_initial_regular_block
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ) (hB : 0 < B) :
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ a₀ C κ₀ : ℝ, 0 < a₀ ∧ 0 < κ₀ ∧
-    (∀ (H : ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
+    (∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) ∧
     ∀ (r₀ qcan ρ : ℝ) (Ctime : ℝ≥0), 0 < r₀ → 0 < qcan → 0 < ρ →
@@ -695,7 +695,7 @@ theorem exists_uniform_initial_regular_block
     ∀ (p : (H.toHistory.stageAt t).Carrier), H.toHistory.isParabolicallyRmControlledBall t p r₀ →
     ∃ U : Set (H.stage 0).Carrier, IsOpen U ∧
       ENNReal.ofReal (κ₀ * (t : ℝ) ^ (3 / 2 : ℝ)) ≤
-        riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier (H.initialMetric 0) U ∧
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage 0).Carrier (H.initialMetric 0) U ∧
       ∀ q ∈ U,
         q ∈ H.toHistory.regularMinimizerEndpoints 0 (H.toHistory.activeStage t)
           (Fin.zero_le _) t (3 / a₀) (Real.sqrt t) p ∧
@@ -737,10 +737,10 @@ theorem exists_uniform_initial_regular_block
   refine ⟨a₀, Cmain / 2, κv * c₁ ^ 3, ha₀, mul_pos hκv (pow_pos hc₁ 3), hHI, ?_⟩
   intro r₀ qcan ρ Ctime hr₀ hqcan hρ
   obtain ⟨m₁, R₁, ε₁, δ₁, hR₁, hε₁, hδ₁, hL1⟩ :=
-    ObservedHistory.exists_uniform_initial_spatial_regularizedCost_minimum_lt_three_mul.{u}
+    EventData.ObservedHistory.exists_uniform_initial_spatial_regularizedCost_minimum_lt_three_mul.{u}
       (Real.sqrt B) r₀ qcan a₀ ρ Ctime (Real.sqrt_nonneg _) hr₀ hqcan ha₀ hρ
   obtain ⟨m₂, R₂, ε₂, δ₂, hR₂, hε₂, hδ₂, hA24⟩ :=
-    ObservedHistory.exists_uniform_regularCrossing_minimizer_of_regularizedCost_lt_of_recenter_budget.{u}
+    EventData.ObservedHistory.exists_uniform_regularCrossing_minimizer_of_regularizedCost_lt_of_recenter_budget.{u}
       (Cmain * Real.sqrt B + 1) (Real.sqrt B) r₀ qcan a₀ ρ Ctime (Real.sqrt_nonneg _) hr₀ hqcan
       ha₀ hρ
   refine ⟨min δ₁ δ₂, min ε₁ ε₂, max R₁ R₂, max m₁ m₂, lt_min hδ₁ hδ₂, lt_min hε₁ hε₂,
@@ -793,7 +793,7 @@ theorem exists_uniform_initial_regular_block
       rw [hθdef]
       exact window_radius_sq_le ht htB.le hθ₀ hc₁.le hc₁half hc₁θ)
   refine ⟨riemannianBallOf (H.initialMetric 0) q₀ (c₁ * Real.sqrt t),
-    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ q₀) continuous_const, ?_, ?_⟩
+    isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ q₀) continuous_const, ?_, ?_⟩
   · rw [ball_volume_eq hκv.le hc₁.le t.property.1]
     exact hvol H.toHistory A q₀ _ hρ₁pos (window_radius_le htB.le hB hρv hc₁v)
   · intro q hq
@@ -816,7 +816,7 @@ theorem exists_uniform_initial_regular_block
     have := mul_le_mul_of_nonneg_left htE hCmain0
     linarith
 
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
 private theorem exp_density_mul_volume_eq {t C κ₀ : ℝ} (ht : 0 < t) :
     Real.exp (-C - (3 / 2 : ℝ) * Real.log (Real.sqrt t ^ 2) -
@@ -842,7 +842,7 @@ theorem RetainedCoreHistory.reducedVolume_ge_of_initial_regular_block
     (t : Icc (0 : ℝ) H.toHistory.horizon) (ht : 0 < (t : ℝ))
     (p : (H.toHistory.stageAt t).Carrier) (U : Set (H.stage 0).Carrier) (hU : IsOpen U)
     (hvol : ENNReal.ofReal (κ₀ * (t : ℝ) ^ (3 / 2 : ℝ)) ≤
-      riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier (H.initialMetric 0) U)
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage 0).Carrier (H.initialMetric 0) U)
     (hblock : ∀ q ∈ U,
       q ∈ H.toHistory.regularMinimizerEndpoints 0 (H.toHistory.activeStage t) (Fin.zero_le _)
         t Bf (Real.sqrt t) p ∧
@@ -877,7 +877,7 @@ theorem RetainedCoreHistory.reducedVolume_ge_of_initial_regular_block
     have h := H.toHistory.stageMetric_initial 0
     rwa [show H.toHistory.time 0 = 0 from H.time_zero] at h
   rw [hmetric0]
-  set μ := riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier (H.initialMetric 0)
+  set μ := riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage 0).Carrier (H.initialMetric 0)
   have hsqrt : 0 < Real.sqrt (t : ℝ) := Real.sqrt_pos.mpr ht
   set c := ENNReal.ofReal (Real.exp (-C - (3 / 2 : ℝ) * Real.log (Real.sqrt t ^ 2) -
     (3 / 2 : ℝ) * Real.log (4 * Real.pi))) with hcdef
@@ -928,7 +928,7 @@ theorem RetainedCoreHistory.historyScalarDerivativeBoundBefore_of_eventSlabsDeri
     have hmetric : H.toHistory.stageMetric i.castSucc =
         (H.toHistory.event i).incoming.flow.metric := by
       funext τ
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     rw [H.toHistory.stageEndTime_castSucc] at hs
     rw [hmetric] at hq ⊢
     rcases lt_trichotomy i j with hij | rfl | hji
@@ -984,14 +984,14 @@ theorem RetainedCoreHistory.historyScalarDerivativeBoundBefore_extendHorizon
     have hmetric : (H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG).toHistory.stageMetric
         i.castSucc = (H.toHistory.event i).incoming.flow.metric := by
       funext τ
-      unfold ObservedHistory.stageMetric
+      unfold EventData.ObservedHistory.stageMetric
       erw [Fin.lastCases_castSucc]
       rfl
     rw [hmetric] at hq ⊢
     exact hder i (Fin.castSucc_lt_last i) y r hr hq
 
-theorem historyReducedVolumeInitialLowerBound_holds (P₀ : OrientedThreeStage.{u})
-    (g₀ : P₀.Metric) : HistoryReducedVolumeInitialLowerBound P₀ g₀ := by
+theorem historyReducedVolumeInitialLowerBound_holds (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+    (g₀ : P₀.Metric) : Noncollapsing.HistoryReducedVolumeInitialLowerBound P₀ g₀ := by
   intro B ε C1 C2 τmin Ctime Cgrad phi hB _ _ _ _ _ _
   obtain ⟨a₀, C, κ₀, ha₀, hκ₀, hHI, hblock⟩ := exists_uniform_initial_regular_block P₀ g₀ B hB
   refine ⟨κ₀ * Real.exp (-C) * (4 * Real.pi) ^ (-(3 / 2 : ℝ)), by positivity, ?_⟩
@@ -1023,7 +1023,7 @@ theorem historyReducedVolumeInitialLowerBound_holds (P₀ : OrientedThreeStage.{
     obtain ⟨U, hU, hvol, hUblock⟩ := hstep p₀ δbound ρbound hacc hD hm hbudget hδ hρ H ⟨A⟩
       hhor hrec t ht
       (H.historyScalarDerivativeBoundBefore_of_eventSlabsDerivative hend j hder ht₀.2 hdb htt₀)
-      p (ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀ hr₀r)
+      p (EventData.ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀ hr₀r)
     exact H.reducedVolume_ge_of_initial_regular_block
       (hfloorOf H fun k s hs x => (hpreserve.1 k s hs x).2) t ht p U hU hvol hUblock
   · intro s G hG _ _ hder _ t₀ ht₀ _ hdb _ T hT hTs hTt₀
@@ -1043,7 +1043,7 @@ theorem historyReducedVolumeInitialLowerBound_holds (P₀ : OrientedThreeStage.{
         hG.2) t ht
       (H.historyScalarDerivativeBoundBefore_extendHorizon hend G hG.2 hder hdb T hT hTs hTt₀
         htT)
-      p (ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀ hr₀r)
+      p (EventData.ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀ hr₀r)
     exact H'.reducedVolume_ge_of_initial_regular_block
       (hfloorOf H' fun k s hs x => (hpreserve'.1 k s hs x).2) t ht p U hU hvol hUblock
 

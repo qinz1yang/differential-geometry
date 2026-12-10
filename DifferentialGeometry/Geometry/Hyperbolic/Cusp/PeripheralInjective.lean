@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry
-open DifferentialGeometry.Geometry.FlatSurface
+open DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 

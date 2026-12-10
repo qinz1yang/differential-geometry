@@ -14,7 +14,6 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -27,10 +26,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lCost_pullback_cross
-    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
     (T : ℝ) (x y : M) (tau : ℝ) :
     lCost (S.pullback Φ) T x y tau = lCost S T (Φ x) (Φ y) tau := by
   unfold lCost
@@ -71,8 +70,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -82,10 +80,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ F]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem redDensity_transContinuousLinearEquiv
-    (S : SolutionFamily (I := I) (M := M)) (e : E ≃L[ℝ] F)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (e : E ≃L[ℝ] F)
     (T : ℝ) (x y : M) (tau : ℝ) :
     redDensity (S.pullback (ContinuousLinearEquiv.toTransContinuousLinearEquiv
       (n := ∞) I M e).symm) T x y tau = redDensity S T x y tau := by
@@ -100,7 +98,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem redVolume_transContinuousLinearEquiv [SigmaCompactSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (e : E ≃L[ℝ] F)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (e : E ≃L[ℝ] F)
     (T : ℝ) (x : M) (tau : ℝ) :
     redVolume (S.pullback (ContinuousLinearEquiv.toTransContinuousLinearEquiv
       (n := ∞) I M e).symm) T x tau = redVolume S T x tau := by
@@ -109,6 +107,6 @@ theorem redVolume_transContinuousLinearEquiv [SigmaCompactSpace M]
   change (∫⁻ y, ENNReal.ofReal (redDensity S T x y tau)
     ∂riemannianVolumeMeasure (I := I.transContinuousLinearEquiv e)
       (M := M) ((S.metric (T - tau)).transContinuousLinearEquiv e)) = _
-  rw [riemannianVolumeMeasure_transContinuousLinearEquiv]
+  rw [Analysis.Integration.Measure.riemannianVolumeMeasure_transContinuousLinearEquiv]
 
 end DifferentialGeometry.RicciFlow.Perelman

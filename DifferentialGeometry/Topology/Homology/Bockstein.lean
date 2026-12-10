@@ -15,7 +15,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology
 
 instance ab5_moduleCat_int : AB5 (ModuleCat.{u} ℤ) :=
   ⟨fun J _ _ => HasExactColimitsOfShape.domain_of_functor J (forget₂ _ AddCommGrpCat.{u})⟩
@@ -162,4 +162,4 @@ theorem exists_smul_eq_of_isZero [NeZero d] (k : ℕ) (h : IsZero (singularHomol
   rw [← hg']
   rfl
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology

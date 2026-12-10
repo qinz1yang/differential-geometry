@@ -11,8 +11,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -21,7 +21,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.charted RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
 
 theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, ∃ hc : 0 < c, 0 < epsStar ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -30,8 +30,8 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds
             ∀ H : RealizedFiniteHorn X.toFlowSequence, ∀ x : ℕ → H.space,
               ∀ hQ : ∀ n, 1 ≤ metricScalarAt H.metric (x n),
                 ∃ threshold : ℕ → ℕ, ∀ n j, threshold n ≤ j →
-                  ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term (H.subseq j)).M),
-                    IsSolutionOn S (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)) ∧
+                  ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := (X.term (H.subseq j)).M),
+                    IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-(c / 6)) 0 (by linarith)) ∧
                     (∀ t, S.metric t =
                       scaleMetric (metricScalarAt H.metric (x n))
                         (zero_lt_one.trans_le (hQ n))
@@ -43,11 +43,11 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds
                       y ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
                         (c / Real.sqrt 3) →
                       S.scalar t y ≤ 12 ∧
-                      Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1)) ∧
+                      Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1)) ∧
                     ∀ m : ℕ, ∀ t ∈ Icc (-(c / 24)) 0,
                       ∀ y ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m (S.metric t) y ≤ B m := by
+                      CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) m (S.metric t) y ≤ B m := by
   obtain ⟨epsStar, c, C, hc, hepsStar, hC, hsolutions⟩ :=
     RealizedFiniteHorn.exists_original_source_local_solutions hmod
   refine ⟨epsStar, c, C, hc, hepsStar, hC, ?_⟩
@@ -72,11 +72,11 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds
   have hcurvSq : ∀ s ∈ Icc (-(c / 6)) 0,
       ∀ z ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
         (c / Real.sqrt 3),
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 (S.metric s) z ≤ K ^ 2 := by
+      CurvatureOperator.Derivatives.curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 (S.metric s) z ≤ K ^ 2 := by
     intro s hs z hz
     have hb := (hcurv z s hs hz).2
-    have hnonneg : 0 ≤ FlowMetricBall.rmNormSq S s z :=
-      Tensor0SBundle.normSq0S_nonneg _ _ _ _
+    have hnonneg : 0 ≤ Noncollapsing.FlowMetricBall.rmNormSq S s z :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg _ _ _ _
     have hsq := (sq_le_sq₀ (Real.sqrt_nonneg _) hK.le).2 hb
     rw [Real.sq_sqrt hnonneg] at hsq
     exact hsq

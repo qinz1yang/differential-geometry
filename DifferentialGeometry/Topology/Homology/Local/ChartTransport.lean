@@ -13,7 +13,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -21,7 +21,7 @@ lemma relativeHomologyMap_id_comp_relativeHomologyMap_id {X : TopCat.{u}} {A B C
     (h₂ : Set.MapsTo (𝟙 X) B C) (h₃ : Set.MapsTo (𝟙 X) A C) (k : ℕ) :
     relativeHomologyMap R (𝟙 X) h₁ k ≫ relativeHomologyMap R (𝟙 X) h₂ k = relativeHomologyMap R (𝟙 X) h₃ k := by
   rw [← relativeHomologyMap_comp R (𝟙 X) (𝟙 X) h₁ h₂ ((by simpa using Set.MapsTo.comp h₂ h₁)) k]
-  exact relativeHomologyMap_eq_of_eq R (Category.id_comp (𝟙 X)) _ k
+  exact Relative.relativeHomologyMap_eq_of_eq R (Category.id_comp (𝟙 X)) _ k
 
 lemma iso_inv_comp_eq_comp_inv {𝒞 : Type*} [Category 𝒞] {a b c d : 𝒞} (i : a ≅ b) (i' : c ≅ d)
     {f : a ⟶ c} {g : b ⟶ d} (h : i.hom ≫ g = f ≫ i'.hom) : i.inv ≫ f = g ≫ i'.inv := by
@@ -41,7 +41,7 @@ lemma interior_union_interior_compl_eq_univ {U A : Set X} (hU : IsOpen U) (hA : 
 
 def excisionCompactIso {U A : Set X} (hU : IsOpen U) (hA : IsCompact A) (hAU : A ⊆ U) (k : ℕ) :
     relativeHomology R (TopCat.of U) (Subtype.val ⁻¹' Aᶜ) k ≅ relativeHomology R (TopCat.of X) Aᶜ k :=
-  excisionIso R (X := TopCat.of X) (U := U) (V := Aᶜ)
+  Relative.excisionIso R (X := TopCat.of X) (U := U) (V := Aᶜ)
     (interior_union_interior_compl_eq_univ hU hA hAU) k
 
 lemma excisionCompactIso_hom {U A : Set X} (hU : IsOpen U) (hA : IsCompact A) (hAU : A ⊆ U)
@@ -61,7 +61,7 @@ lemma excisionCompactIso_natural {U A A' : Set X} (hU : IsOpen U) (hA : IsCompac
         relativeHomologyMap R (𝟙 (TopCat.of X)) ((by simpa using (Set.mapsTo_id _).mono_right (Set.compl_subset_compl.2 h))) k =
       relativeHomologyMap R (𝟙 (TopCat.of U)) (mapsTo_id_preimage_val h) k ≫
         (excisionCompactIso R hU hA' hA'U k).hom :=
-  relativeHomologyMap_comp_id R _ _ _ _ _ k
+  Relative.relativeHomologyMap_comp_id R _ _ _ _ _ k
 
 end excisionCompact
 
@@ -122,7 +122,7 @@ def chartTransportIso {A : Set M} (hA : IsCompact A) (hAφ : A ⊆ φ.source) {B
     (hB : chartUp φ '' A = B) (k : ℕ) :
     relativeHomology R (TopCat.of M) Aᶜ k ≅ relativeHomology R (TopCat.of (EuclideanSpaceULift n)) Bᶜ k :=
   (excisionCompactIso R φ.open_source hA hAφ k).symm ≪≫
-    relativeHomologyIsoOfHomeomorphMemIff R (chartLift φ) (chartLift_mem_iff φ hAφ hB) k ≪≫
+    Relative.relativeHomologyIsoOfHomeomorphMemIff R (chartLift φ) (chartLift_mem_iff φ hAφ hB) k ≪≫
       excisionCompactIso R (isOpen_liftedTarget φ) (hB ▸ isCompact_chartUp_image φ hA hAφ)
         (hB ▸ chartUp_image_subset φ hAφ) k
 
@@ -136,18 +136,18 @@ theorem chartTransportIso_natural {A A' : Set M} (hA : IsCompact A) (hAφ : A �
   have e₃ := excisionCompactIso_natural R (isOpen_liftedTarget φ)
     (hB ▸ isCompact_chartUp_image φ hA hAφ) (hB ▸ chartUp_image_subset φ hAφ)
     (hB' ▸ isCompact_chartUp_image φ hA' hA'φ) (hB' ▸ chartUp_image_subset φ hA'φ) h' k
-  have e₂ : (relativeHomologyIsoOfHomeomorphMemIff R (chartLift φ) (chartLift_mem_iff φ hAφ hB) k).hom ≫
+  have e₂ : (Relative.relativeHomologyIsoOfHomeomorphMemIff R (chartLift φ) (chartLift_mem_iff φ hAφ hB) k).hom ≫
       relativeHomologyMap R (𝟙 (TopCat.of (ULift.down ⁻¹' φ.target : Set (EuclideanSpaceULift.{u} n))))
         (mapsTo_id_preimage_val h') k =
       relativeHomologyMap R (𝟙 (TopCat.of φ.source)) (mapsTo_id_preimage_val h) k ≫
-        (relativeHomologyIsoOfHomeomorphMemIff R (chartLift φ) (chartLift_mem_iff φ hA'φ hB') k).hom :=
-    relativeHomologyMap_comp_id R _ _ _ _ _ k
+        (Relative.relativeHomologyIsoOfHomeomorphMemIff R (chartLift φ) (chartLift_mem_iff φ hA'φ hB') k).hom :=
+    Relative.relativeHomologyMap_comp_id R _ _ _ _ _ k
   have e₁ := iso_inv_comp_eq_comp_inv _ _
     (excisionCompactIso_natural R φ.open_source hA hAφ hA' hA'φ h k)
   simp only [chartTransportIso, Iso.trans_hom, Iso.symm_hom, Category.assoc]
   rw [e₃, ← Category.assoc _ (relativeHomologyMap R (𝟙 _) _ k), e₂, Category.assoc,
     ← Category.assoc _ _
-      ((relativeHomologyIsoOfHomeomorphMemIff R (chartLift φ) (chartLift_mem_iff φ hA'φ hB') k).hom ≫ _),
+      ((Relative.relativeHomologyIsoOfHomeomorphMemIff R (chartLift φ) (chartLift_mem_iff φ hA'φ hB') k).hom ≫ _),
     e₁, Category.assoc]
 
 theorem exists_relativeHomologyTransport :
@@ -170,7 +170,7 @@ theorem localGood.of_subset_chart_source (hn : 1 ≤ n) {A : Set M} (hA : IsComp
     (fun k => chartTransportIso R φ hA hAφ rfl k)
     (fun x hx => (chartTransportIso R φ isCompact_singleton
       (Set.singleton_subset_iff.2 (hAφ hx)) Set.image_singleton n).hom)
-    (fun x hx => ?_) (SingularPair.localGood.of_isCompact_euclideanSpace R hn (isCompact_chartUp_image φ hA hAφ))
+    (fun x hx => ?_) (Local.localGood.of_isCompact_euclideanSpace R hn (isCompact_chartUp_image φ hA hAφ))
   exact chartTransportIso_natural R φ hA hAφ isCompact_singleton
     (Set.singleton_subset_iff.2 (hAφ hx)) rfl Set.image_singleton
     (Set.singleton_subset_iff.2 hx) (Set.singleton_subset_iff.2 ⟨x, hx, rfl⟩) n
@@ -287,6 +287,6 @@ theorem exists_chartBall_isIso_ptRes (hn : 1 ≤ n) (x : M) :
 
 end charted
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local
 
 end

@@ -13,20 +13,18 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Neumann
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 
 private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin n)) :=
@@ -428,10 +426,10 @@ noncomputable instance instInnerProductSpaceUnrestrictedSmoothScalar
     {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f h : UnrestrictedSmoothScalar g) :
     @inner ℝ _ _ f h = unrestrictedSmoothScalarH1Inner f h := rfl
 
-end Neumann
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
 
 end

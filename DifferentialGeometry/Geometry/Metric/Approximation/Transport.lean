@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallAppr
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 universe u v
 
@@ -98,4 +98,4 @@ def rescale (f : PointedBallApprox p q R ε) (c : ℝ) (hc : 0 < c)
     rw [hY]
     exact mul_lt_mul_of_pos_left hx hc
 
-end DifferentialGeometry.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

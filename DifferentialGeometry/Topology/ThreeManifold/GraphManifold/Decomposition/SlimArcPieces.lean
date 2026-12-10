@@ -134,7 +134,7 @@ end Torus
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.Ehresmann
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -144,12 +144,12 @@ section Product
 
 variable {W : CompactCarrier.{0}} {X : Type*} [TopologicalSpace X] [ChartedSpace E3 X]
   {ι : Type*} {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-  {Bs : Set H} {Pr : ProperSmoothSurfaceSubmersion (𝓡 3) X ι Bs}
-  {γ : SmoothEmbeddedBaseArc Bs}
+  {Bs : Set H} {Pr : Ehresmann.ProperSmoothSurfaceSubmersion (𝓡 3) X ι Bs}
+  {γ : Ehresmann.SmoothEmbeddedBaseArc Bs}
 
-theorem WholeSurfaceIntervalProduct.exists_slimPiece_sphere74
-    {F₀ : StandardWholeSurfaceFibre Pr (𝓡 2) ClosureSphere.{0} (γ.toFun 0)}
-    (Wp : WholeSurfaceIntervalProduct Pr γ F₀) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
+theorem _root_.DifferentialGeometry.Topology.Ehresmann.WholeSurfaceIntervalProduct.exists_slimPiece_sphere74
+    {F₀ : Ehresmann.StandardWholeSurfaceFibre Pr (𝓡 2) ClosureSphere.{0} (γ.toFun 0)}
+    (Wp : Ehresmann.WholeSurfaceIntervalProduct Pr γ F₀) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
     ∃ (Pc : PieceEmbedding W) (mo : SlimModel Pc), slimModelIsInterval mo ∧
       slimModelEndShape mo = FaceShape.sphere ∧
       range Pc.map = e '' (Pr.toFun ⁻¹' (γ.toFun '' Icc 0 1)) ∧
@@ -165,9 +165,9 @@ theorem WholeSurfaceIntervalProduct.exists_slimPiece_sphere74
       exact F₀.range_eq
     · exact Wp.end_range
 
-theorem WholeSurfaceIntervalProduct.exists_slimPiece_torus74
-    {F₀ : StandardWholeSurfaceFibre Pr torusModel Torus (γ.toFun 0)}
-    (Wp : WholeSurfaceIntervalProduct Pr γ F₀) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
+theorem _root_.DifferentialGeometry.Topology.Ehresmann.WholeSurfaceIntervalProduct.exists_slimPiece_torus74
+    {F₀ : Ehresmann.StandardWholeSurfaceFibre Pr torusModel Torus (γ.toFun 0)}
+    (Wp : Ehresmann.WholeSurfaceIntervalProduct Pr γ F₀) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
     ∃ (Pc : PieceEmbedding W) (mo : SlimModel Pc), slimModelIsInterval mo ∧
       slimModelEndShape mo = FaceShape.torus ∧
       range Pc.map = e '' (Pr.toFun ⁻¹' (γ.toFun '' Icc 0 1)) ∧
@@ -186,4 +186,4 @@ theorem WholeSurfaceIntervalProduct.exists_slimPiece_torus74
 
 end Product
 
-end DifferentialGeometry.Topology.Ehresmann
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

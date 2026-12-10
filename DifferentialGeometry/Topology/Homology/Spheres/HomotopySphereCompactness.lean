@@ -6,7 +6,7 @@ public section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Spheres
 
 open Metric
 open scoped ContinuousMap unitInterval
@@ -42,7 +42,7 @@ theorem injective_homotopyEquiv_of_discrete {X Y : Type*} [TopologicalSpace X]
   simp only [ContinuousMap.comp_apply, ContinuousMap.id_apply] at ha hb
   rw [← ha, ← hb, hab]
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Spheres
 
 namespace DifferentialGeometry.Topology
 
@@ -53,10 +53,10 @@ theorem compactSpace_of_homotopyEquiv_sphere {n : ℕ} {M : Type*} [TopologicalS
     [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
     (e : M ≃ₕ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) : CompactSpace M := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · have : DiscreteTopology M := SingularPair.discreteTopology_of_chartedSpace_zero
+  · have : DiscreteTopology M := Homology.Spheres.discreteTopology_of_chartedSpace_zero
     have : Finite M := Finite.of_injective _
-      (SingularPair.injective_homotopyEquiv_of_discrete e)
+      (Homology.Spheres.injective_homotopyEquiv_of_discrete e)
     infer_instance
-  · exact SingularPair.compactSpace_of_homotopyEquiv_sphere_of_one_le hn e
+  · exact Homology.Local.compactSpace_of_homotopyEquiv_sphere_of_one_le hn e
 
 end DifferentialGeometry.Topology

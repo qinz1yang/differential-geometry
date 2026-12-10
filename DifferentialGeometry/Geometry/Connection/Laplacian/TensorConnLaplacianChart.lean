@@ -11,7 +11,7 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -24,8 +24,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 private noncomputable def smoothOrthoFrameAsSection
     (g : SmoothRiemannianMetric I M) (y : M) (i : Fin (Module.finrank ℝ E)) :
@@ -58,11 +56,11 @@ theorem rawTensorConnLap_eq_chart
     rawTensorConnLap (I := I) g r s T.toFun y =
       ∑ i : Fin (Module.finrank ℝ E),
         (chartTensorRSCovariantDerivative (I := I) r s g α
-            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g))
               (smoothOrthoFrame (I := I) g y i) T.toFun)
             (smoothOrthoFrame (I := I) g y i) y -
-          (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)).toFun T.toFun y
             ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g y i) y

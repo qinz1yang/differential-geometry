@@ -16,7 +16,7 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def sphMoebInv (a w : ℂ) : ℂ := (w + a) / (1 - conj a * w)
 
@@ -443,14 +443,14 @@ theorem exists_p_eq_two_sph : σ.p₁ = 2 ∨ σ.p₂ = 2 ∨ σ.p₃ = 2 := by
   linarith
 
 theorem sphF₁_pos : 0 < σ.sphF₁ :=
-  DifferentialGeometry.Geometry.cos_add_lt_neg_cos_of_pi_lt_sum σ.θ₁_pos σ.θ₁_le σ.θ₂_le σ.θ₃_le (σ.θ_sum_of_sph hs)
+  DifferentialGeometry.Topology.Algebra.Group.cos_add_lt_neg_cos_of_pi_lt_sum σ.θ₁_pos σ.θ₁_le σ.θ₂_le σ.θ₃_le (σ.θ_sum_of_sph hs)
 
 theorem sphF₂_pos : 0 < σ.sphF₂ :=
-  DifferentialGeometry.Geometry.cos_add_lt_neg_cos_of_pi_lt_sum σ.θ₂_pos σ.θ₂_le σ.θ₁_le σ.θ₃_le
+  DifferentialGeometry.Topology.Algebra.Group.cos_add_lt_neg_cos_of_pi_lt_sum σ.θ₂_pos σ.θ₂_le σ.θ₁_le σ.θ₃_le
     (by linarith [σ.θ_sum_of_sph hs])
 
 theorem sphF₃_pos : 0 < σ.sphF₃ :=
-  DifferentialGeometry.Geometry.cos_add_lt_neg_cos_of_pi_lt_sum σ.θ₃_pos σ.θ₃_le σ.θ₁_le σ.θ₂_le
+  DifferentialGeometry.Topology.Algebra.Group.cos_add_lt_neg_cos_of_pi_lt_sum σ.θ₃_pos σ.θ₃_le σ.θ₁_le σ.θ₂_le
     (by linarith [σ.θ_sum_of_sph hs])
 
 theorem sphDelta_pos : 0 < σ.sphDelta := by
@@ -745,4 +745,4 @@ end Spherical
 
 end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -5,12 +5,11 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.Sp
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set DifferentialGeometry
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
@@ -22,7 +21,7 @@ def preparedSpatialHorizon : ℕ → ℝ
 namespace PreparedSpatialChain
 
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport)
-open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (metricScalarAt_eq_of_heq)
 
 end PreparedSpatialChain
 end DifferentialGeometry.RicciFlow.Surgery

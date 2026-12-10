@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -33,4 +33,4 @@ theorem exists_centralDeck_fixedVector (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
     rw [he] at hp' hq'
     exact (affine_axis_vector_unique g.val hp hq hp' hq').symm
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

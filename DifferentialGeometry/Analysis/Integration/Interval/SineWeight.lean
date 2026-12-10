@@ -10,7 +10,7 @@ noncomputable section
 open MeasureTheory Set intervalIntegral
 open scoped Interval
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Interval
 
 theorem interval_integral_sin_sq_mul_ge {L K : ℝ} (hL : 0 < L) {q : ℝ → ℝ}
     (hq : IntervalIntegrable q volume 0 L)
@@ -50,6 +50,6 @@ theorem interval_integral_sin_sq_mul_ge {L K : ℝ} (hL : 0 < L) {q : ℝ → �
       ring
     _ ≤ ∫ t in (0 : ℝ)..L, Real.sin (Real.pi * t / L) ^ 2 * q t := hmono
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Interval
 
 end

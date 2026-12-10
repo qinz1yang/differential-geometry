@@ -9,8 +9,8 @@ open Set Filter
 namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
@@ -64,9 +64,9 @@ theorem ModifiedWithin.morseStrip_of_substrip (hf : MorseStrip I f a b)
       have hng : ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x := hg.regular x (by rwa [hmod.eqOn hx])
       exact ⟨iff_of_false hng hnf, fun h => absurd h hnf⟩
     · have hev := hmod.eventuallyEq_of_notMem_Icc hfc hxI
-      exact ⟨MonotoneShift.isCriticalPointAt_congr_nhds hev, fun _ =>
-        ⟨MonotoneShift.isNondegenerateCriticalPointAt_congr_nhds hev,
-          MonotoneShift.morseIndex_congr_nhds hev⟩⟩
+      exact ⟨Morse.Rearrangement.isCriticalPointAt_congr_nhds hev, fun _ =>
+        ⟨Morse.Rearrangement.isNondegenerateCriticalPointAt_congr_nhds hev,
+          Morse.Rearrangement.morseIndex_congr_nhds hev⟩⟩
   refine ⟨⟨hg.smooth, hf.lt, ?_, fun x hx => ?_, fun x hx hxc => ?_⟩, hoff⟩
   · rw [hmod'.preimage_Icc]
     exact hf.compact

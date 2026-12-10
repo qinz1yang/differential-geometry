@@ -16,10 +16,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -27,10 +26,10 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -376,15 +375,15 @@ end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-namespace BoundaryStage
+namespace BoundaryCircle
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -396,18 +395,18 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {M : BoundaryCompletion W g}
   {Bscale : BoundaryScale W g w Λ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
-  {Φ : Slots P M F} {D : AugmentedData P M Bscale F Φ}
-  {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
+  {Φ : BoundaryStage.Slots P M F} {D : BoundaryStage.AugmentedData P M Bscale F Φ}
+  {Γ Sg eg : Fin 3 → ℝ} {DP : BoundaryStage.AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
+local notation "BI" => BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-namespace CornerZero
+
 
 theorem edgeDisk_subset_edgeFace
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (hmap : Φ.stageMap = BoundaryStage.boundaryOriginalMap P M Bscale F)
     (hcusp : ∀ (r : ℝ), 0 < r →
       1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
       ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -415,42 +414,42 @@ theorem edgeDisk_subset_edgeFace
     (hcircle : boundaryCircleHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hedge : boundaryEdgeHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hslim : boundarySlimHeightAlignment θ P.toBoundaryCollar M Bscale F)
-    (hrow0 : DP.circleRow = circleRow P M Bscale F (h := hcircle))
-    (hrow1 : DP.edgeRow = edgeRow P M Bscale F (h := hedge))
-    (hrow2 : DP.slimRow = slimRow P M Bscale F (h := hslim))
-    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
-        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
-      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
-    (hzt : ∀ (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
-      zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
+    (hrow0 : DP.circleRow = BoundaryStage.circleRow P M Bscale F (h := hcircle))
+    (hrow1 : DP.edgeRow = BoundaryStage.edgeRow P M Bscale F (h := hedge))
+    (hrow2 : DP.slimRow = BoundaryStage.slimRow P M Bscale F (h := hslim))
+    (hcore : ∀ st, ⋃ m ∈ {m : BoundaryStage.MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        BoundaryStage.markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      BoundaryStage.markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (hzt : ∀ (k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
+      BoundaryStage.zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
     (htr : boundaryTransportBall M Bscale β Δ V b)
     (hztm : boundaryTransportZeroBallMetrics M F)
-    {Bs : Bases C.toChain}
-    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+    {Bs : BoundaryStage.Bases C.toChain}
+    (Z : BoundaryStage.BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
-    (er : RelativeEdgeRestriction Kc) {ℓ : Kc.EdgeFaceLabel} {p : W.Carrier}
+    (hθ : θ < 1 / 100) (Kc : BoundaryStage.CompactSlimChoice Bs)
+    (er : BoundaryStage.RelativeEdgeRestriction Kc) {ℓ : Kc.EdgeFaceLabel} {p : W.Carrier}
     (hpX : p ∈ Bs.source 1) (hpM : p ∈ Kc.M₂) (hpℓ : p ∈ Kc.edgeFaceSet ℓ) :
     Bs.fibre 1 (C.toChain.stageMap 1 p) ⊆ Kc.edgeFaceSet ℓ := by
   have hpH : p ∈ Kc.horizontalFace :=
-    ⟨BoundaryStageChainWithBounds.edgeFaceSet_inter_M₂_subset_frontier C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ hpM hpℓ, hpX⟩
+    ⟨BoundaryStage.edgeFaceSet_inter_M₂_subset_frontier C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc ℓ hpM hpℓ, hpX⟩
   intro q hq
-  have hqH := BoundaryStageChainWithBounds.horizontalFace_saturated C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc er p hpH q hq
-  rw [BoundaryStageChainWithBounds.horizontalFace_eq_labelled C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc er] at hqH
+  have hqH := BoundaryStage.horizontalFace_saturated C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc er p hpH q hq
+  rw [BoundaryStage.horizontalFace_eq_labelled C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc er] at hqH
   obtain ⟨⟨hqM, hqX⟩, ℓ', hℓ'⟩ := hqH
   have hqf : C.toChain.stageMap 1 q = C.toChain.stageMap 1 p := hq.2
   have hpℓ' : p ∈ Kc.edgeFaceSet ℓ' := er.face_label ℓ' p ⟨hpM, hpX⟩ (by rw [← hqf]; exact hℓ')
   have hℓℓ' : ℓ' = ℓ := by
     by_contra hne
-    exact Set.disjoint_left.mp (BaseFaces.edgeFaceSet_disjoint_inter_M₂ C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc
+    exact Set.disjoint_left.mp (BoundaryStage.edgeFaceSet_disjoint_inter_M₂ C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc
       ℓ' ℓ hne) ⟨hpℓ', hpM⟩ ⟨hpℓ, hpM⟩
   rw [← hℓℓ']
   exact er.face_label ℓ' q ⟨hqM, hqX⟩ hℓ'
 
 theorem surjective_zeroDefFn_height_at_corner
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (hmap : Φ.stageMap = BoundaryStage.boundaryOriginalMap P M Bscale F)
     (hcusp : ∀ (r : ℝ), 0 < r →
       1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
       ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -458,32 +457,32 @@ theorem surjective_zeroDefFn_height_at_corner
     (hcircle : boundaryCircleHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hedge : boundaryEdgeHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hslim : boundarySlimHeightAlignment θ P.toBoundaryCollar M Bscale F)
-    (hrow0 : DP.circleRow = circleRow P M Bscale F (h := hcircle))
-    (hrow1 : DP.edgeRow = edgeRow P M Bscale F (h := hedge))
-    (hrow2 : DP.slimRow = slimRow P M Bscale F (h := hslim))
-    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
-        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
-      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
-    (hzt : ∀ (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
-      zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
+    (hrow0 : DP.circleRow = BoundaryStage.circleRow P M Bscale F (h := hcircle))
+    (hrow1 : DP.edgeRow = BoundaryStage.edgeRow P M Bscale F (h := hedge))
+    (hrow2 : DP.slimRow = BoundaryStage.slimRow P M Bscale F (h := hslim))
+    (hcore : ∀ st, ⋃ m ∈ {m : BoundaryStage.MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        BoundaryStage.markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      BoundaryStage.markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (hzt : ∀ (k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
+      BoundaryStage.zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
     (htr : boundaryTransportBall M Bscale β Δ V b)
     (hztm : boundaryTransportZeroBallMetrics M F)
-    {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    {Bs : BoundaryStage.Bases C.toChain}
+    (WF : BoundaryStage.BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryStage.BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
-    (er : RelativeEdgeRestriction Kc) (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)) {p : W.Carrier}
+    (hθ : θ < 1 / 100) (Kc : BoundaryStage.CompactSlimChoice Bs)
+    (er : BoundaryStage.RelativeEdgeRestriction Kc) (k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F)) {p : W.Carrier}
     (hpX : p ∈ Bs.source 1) (hpM : p ∈ Kc.M₂) (hpk : p ∈ C.toChain.actualZeroFace k)
     (hT : C.toChain.heightRatio p = 4 * Δ) :
     Surjective fun v : TangentSpace W.model p =>
       (mvfderiv W.model (Z.defFn k) p v, mvfderiv W.model C.toChain.heightRatio p v) :=
-  BoundaryStageChainWithBounds.surjective_zeroDefFn_height_of_disk C WF Z k hpX hT
+  BoundaryStage.surjective_zeroDefFn_height_of_disk C WF Z k hpX hT
     (edgeDisk_subset_edgeFace C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ Kc er (ℓ := Sum.inl k) hpX hpM hpk)
 
 theorem remainder_inter_eq_corner
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (hmap : Φ.stageMap = BoundaryStage.boundaryOriginalMap P M Bscale F)
     (hcusp : ∀ (r : ℝ), 0 < r →
       1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
       ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -491,24 +490,24 @@ theorem remainder_inter_eq_corner
     (hcircle : boundaryCircleHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hedge : boundaryEdgeHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hslim : boundarySlimHeightAlignment θ P.toBoundaryCollar M Bscale F)
-    (hrow0 : DP.circleRow = circleRow P M Bscale F (h := hcircle))
-    (hrow1 : DP.edgeRow = edgeRow P M Bscale F (h := hedge))
-    (hrow2 : DP.slimRow = slimRow P M Bscale F (h := hslim))
-    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
-        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
-      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
-    (hzt : ∀ (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
-      zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
+    (hrow0 : DP.circleRow = BoundaryStage.circleRow P M Bscale F (h := hcircle))
+    (hrow1 : DP.edgeRow = BoundaryStage.edgeRow P M Bscale F (h := hedge))
+    (hrow2 : DP.slimRow = BoundaryStage.slimRow P M Bscale F (h := hslim))
+    (hcore : ∀ st, ⋃ m ∈ {m : BoundaryStage.MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        BoundaryStage.markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      BoundaryStage.markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (hzt : ∀ (k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
+      BoundaryStage.zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
     (htr : boundaryTransportBall M Bscale β Δ V b)
     (hztm : boundaryTransportZeroBallMetrics M F)
-    (h1 : scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags 1)
-    (h2 : scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags 2)
-    {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    (h1 : BoundaryStage.scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags 1)
+    (h2 : BoundaryStage.scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags 2)
+    {Bs : BoundaryStage.Bases C.toChain}
+    (WF : BoundaryStage.BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryStage.BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
-    (er : RelativeEdgeRestriction Kc) (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)) {U : Set W.Carrier}
+    (hθ : θ < 1 / 100) (Kc : BoundaryStage.CompactSlimChoice Bs)
+    (er : BoundaryStage.RelativeEdgeRestriction Kc) (k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F)) {U : Set W.Carrier}
     (hU : IsOpen U) (hUP : U ⊆ Bs.edgeParent) (hUS : Disjoint U Kc.piece)
     (hUM : C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 0 ≤ Z.defFn k p} ∩ U) {p : W.Carrier}
     (hpX : p ∈ Bs.source 0) (hpU : p ∈ U) :
@@ -545,7 +544,7 @@ theorem remainder_inter_eq_corner
     have hTeq : C.toChain.heightRatio p = 4 * Δ := le_antisymm hTle hle
     have hint : W.model.IsInteriorPoint p :=
       (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
-        (not_isBoundaryPoint_of_mem_source WF hpX)
+        (BoundaryStage.not_isBoundaryPoint_of_mem_source WF hpX)
     rcases eq_or_lt_of_le h0 with hg0 | hgpos
     · have hpk : p ∈ C.toChain.actualZeroFace k := by
         rw [Z.face_eq k]
@@ -570,17 +569,17 @@ theorem remainder_inter_eq_corner
         exact (hPe q (hNsub ⟨hq.1, hqM⟩)).trans_eq hTeq.symm
       have hreg : mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p ≠ 0 := by
         intro h0'
-        apply BoundaryStageChainWithBounds.mvfderiv_heightRatio_ne_zero C (hUP hpU) hTeq
+        apply BoundaryStage.FacesLabelsLayer.BoundaryStageChainWithBounds.mvfderiv_heightRatio_ne_zero C (hUP hpU) hTeq
         ext v
         change mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p v = 0
         rw [h0']
         rfl
-      exact not_isBoundaryPoint_of_mem_source WF hpX
+      exact BoundaryStage.not_isBoundaryPoint_of_mem_source WF hpX
         (isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero hmax hreg)
 
 theorem cornerZero_localData
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (hmap : Φ.stageMap = BoundaryStage.boundaryOriginalMap P M Bscale F)
     (hcusp : ∀ (r : ℝ), 0 < r →
       1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
       ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -588,61 +587,61 @@ theorem cornerZero_localData
     (hcircle : boundaryCircleHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hedge : boundaryEdgeHeightAlignment θ P.toBoundaryCollar M Bscale F)
     (hslim : boundarySlimHeightAlignment θ P.toBoundaryCollar M Bscale F)
-    (hrow0 : DP.circleRow = circleRow P M Bscale F (h := hcircle))
-    (hrow1 : DP.edgeRow = edgeRow P M Bscale F (h := hedge))
-    (hrow2 : DP.slimRow = slimRow P M Bscale F (h := hslim))
-    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
-        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
-      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
-    (hzt : ∀ (k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
-      zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
+    (hrow0 : DP.circleRow = BoundaryStage.circleRow P M Bscale F (h := hcircle))
+    (hrow1 : DP.edgeRow = BoundaryStage.edgeRow P M Bscale F (h := hedge))
+    (hrow2 : DP.slimRow = BoundaryStage.slimRow P M Bscale F (h := hslim))
+    (hcore : ∀ st, ⋃ m ∈ {m : BoundaryStage.MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        BoundaryStage.markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      BoundaryStage.markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (hzt : ∀ (k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F)) st,
+      BoundaryStage.zeroTag (M := M) (Bscale := Bscale) (F := F) k ∈ Φ.stageTags st)
     (htr : boundaryTransportBall M Bscale β Δ V b)
     (hztm : boundaryTransportZeroBallMetrics M F)
     (h0 : Φ.stageTags 0 = Finset.univ)
-    (h1 : scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags 1)
-    (h2 : scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags 2)
-    {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    (h1 : BoundaryStage.scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags 1)
+    (h2 : BoundaryStage.scaleTag (M := M) (Bscale := Bscale) (F := F) ∉ Φ.stageTags 2)
+    {Bs : BoundaryStage.Bases C.toChain}
+    (WF : BoundaryStage.BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryStage.BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
-    (er : RelativeEdgeRestriction Kc) (hrem : Kc.remainder ⊆ Bs.source 0)
+    (hθ : θ < 1 / 100) (Kc : BoundaryStage.CompactSlimChoice Bs)
+    (er : BoundaryStage.RelativeEdgeRestriction Kc) (hrem : Kc.remainder ⊆ Bs.source 0)
     (hsat : Kc.remainder =
       Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder))
     {y : BA}
-    (hy : y ∈ C.toChain.stageMap 0 '' Kc.remainder) {k : ZeroIdx (M := M) (Bscale := Bscale) (F := F)}
+    (hy : y ∈ C.toChain.stageMap 0 '' Kc.remainder) {k : BoundaryStage.ZeroIdx (M := M) (Bscale := Bscale) (F := F)}
     (hk : Bs.fibre 0 y ⊆ C.toChain.actualZeroFace k) (hV : Bs.fibre 0 y ⊆ Kc.verticalFace) :
     ∃ (U : Set W.Carrier) (O : Set BA)
-      (φ : CircleFaceLabel Kc → BA → ℝ),
+      (φ : BoundaryStage.CircleFaceLabel Kc → BA → ℝ),
       IsOpen U ∧ Bs.fibre 0 y ⊆ U ∧ IsOpen O ∧ y ∈ O ∧
-      (∀ f ∈ circleLabelsAt Kc y, ContDiffOn ℝ ∞ (φ f) O ∧ φ f y = 0) ∧
+      (∀ f ∈ BoundaryStage.circleLabelsAt Kc y, ContDiffOn ℝ ∞ (φ f) O ∧ φ f y = 0) ∧
       (∀ p ∈ Bs.source 0 ∩ U, p ∈ Kc.remainder ↔
-        ∀ f ∈ circleLabelsAt Kc y, φ f (C.toChain.stageMap 0 p) ≤ 0) ∧
-      (∀ f ∈ circleLabelsAt Kc y, ∀ p ∈ Kc.remainder ∩ U,
-        p ∈ circleFaceSet Kc f ↔ φ f (C.toChain.stageMap 0 p) = 0) ∧
+        ∀ f ∈ BoundaryStage.circleLabelsAt Kc y, φ f (C.toChain.stageMap 0 p) ≤ 0) ∧
+      (∀ f ∈ BoundaryStage.circleLabelsAt Kc y, ∀ p ∈ Kc.remainder ∩ U,
+        p ∈ BoundaryStage.circleFaceSet Kc f ↔ φ f (C.toChain.stageMap 0 p) = 0) ∧
       (∀ p ∈ Bs.fibre 0 y, Surjective fun v : TangentSpace W.model p =>
-        fun f : circleLabelsAt Kc y =>
+        fun f : BoundaryStage.circleLabelsAt Kc y =>
           mvfderiv W.model (fun q => φ f (C.toChain.stageMap 0 q)) p v) := by
-  have hfibM : Bs.fibre 0 y ⊆ Kc.M₂ := circleFibre_subset_M₂ hsat hy
-  obtain ⟨p₀, hp₀⟩ := circleFibre_nonempty hrem hy
+  have hfibM : Bs.fibre 0 y ⊆ Kc.M₂ := BoundaryStage.circleFibre_subset_M₂ hsat hy
+  obtain ⟨p₀, hp₀⟩ := BoundaryStage.circleFibre_nonempty hrem hy
   have hp₀y : C.toChain.stageMap 0 p₀ = y := hp₀.2
-  have hL : ∀ f ∈ circleLabelsAt Kc y, f = Sum.inl (Sum.inl k) ∨ f = Sum.inr () := by
+  have hL : ∀ f ∈ BoundaryStage.circleLabelsAt Kc y, f = Sum.inl (Sum.inl k) ∨ f = Sum.inr () := by
     intro f hf
-    rw [mem_circleLabelsAt] at hf
+    rw [BoundaryStage.mem_circleLabelsAt] at hf
     rcases f with ℓ | u
-    · exact Or.inl (congrArg Sum.inl (CornerLabels.horizontalLabel_unique_of_mem_image C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc
+    · exact Or.inl (congrArg Sum.inl (BoundaryStage.horizontalLabel_unique_of_mem_image C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc
         hprem hθ Kc hrem hsat hy (ℓ₁ := ℓ) (ℓ₂ := Sum.inl k) hf hk))
     · exact Or.inr rfl
-  have hkL : (Sum.inl (Sum.inl k) : CircleFaceLabel Kc) ∈ circleLabelsAt Kc y :=
-    mem_circleLabelsAt.mpr hk
-  have hvL : (Sum.inr () : CircleFaceLabel Kc) ∈ circleLabelsAt Kc y :=
-    mem_circleLabelsAt.mpr hV
+  have hkL : (Sum.inl (Sum.inl k) : BoundaryStage.CircleFaceLabel Kc) ∈ BoundaryStage.circleLabelsAt Kc y :=
+    BoundaryStage.mem_circleLabelsAt.mpr hk
+  have hvL : (Sum.inr () : BoundaryStage.CircleFaceLabel Kc) ∈ BoundaryStage.circleLabelsAt Kc y :=
+    BoundaryStage.mem_circleLabelsAt.mpr hV
   obtain ⟨OW, hOW, hfOW, hOWr⟩ := Z.ratio_near k
-  obtain ⟨Uk, hUk, hfUk, hUkM⟩ := BoundaryStageChainWithBounds.exists_open_M₁_zeroFace C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ k
+  obtain ⟨Uk, hUk, hfUk, hUkM⟩ := BoundaryStage.exists_open_M₁_zeroFace C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ k
   have hSc : IsClosed Kc.piece := by
     rw [← Kc.closure_interior_piece]
     exact isClosed_closure
-  obtain ⟨hG1', -, -⟩ := slimCut_faces (C := C.toChain) Z Kc.slimCut
+  obtain ⟨hG1', -, -⟩ := BoundaryStage.slimCut_faces (C := C.toChain) Z Kc.slimCut
   have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hG1'
   have hF4c := C.frontier_M₁ hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm Z hrd hrd4 hrdc hprem hθ
   have hfS : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.piece := by
@@ -656,10 +655,10 @@ theorem cornerZero_localData
     have h := hk hq
     rw [Z.face_eq k] at h
     exact h
-  have hratio : ∀ q ∈ OW, zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 q) = Z.defFn k q :=
-    fun q hq => by rw [ZeroLocalModel.zeroRatio_comp (C := C) h0]; exact (hOWr q hq).2.symm
+  have hratio : ∀ q ∈ OW, BoundaryStage.zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 q) = Z.defFn k q :=
+    fun q hq => by rw [BoundaryCircle.zeroRatio_comp (C := C) h0]; exact (hOWr q hq).2.symm
   have hcomp : ∀ z, 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 z) =
-      4 * Δ - C.toChain.heightRatio z := fun z => by rw [VerticalLocalModel.circleHeight_comp (C := C) h0]
+      4 * Δ - C.toChain.heightRatio z := fun z => by rw [BoundaryCircle.circleHeight_comp (C := C) h0]
   set U : Set W.Carrier := OW ∩ Uk ∩ Kc.pieceᶜ ∩ Bs.edgeParent with hUdef
   have hUo : IsOpen U :=
     ((hOW.inter hUk).inter hSc.isOpen_compl).inter Bs.parent.isOpen_edgeParent
@@ -674,30 +673,30 @@ theorem cornerZero_localData
       (q ∈ Kc.remainder ↔ 0 ≤ Z.defFn k q ∧ 4 * Δ ≤ C.toChain.heightRatio q) :=
     fun q hqX hqU => remainder_inter_eq_corner C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm h1 h2 WF Z hrd hrd4 hrdc hprem hθ Kc er k hUo
       (fun x hx => hx.2) (Set.disjoint_left.mpr fun x hx => hx.1.2) hUM hqX hqU
-  let φ : CircleFaceLabel Kc → BoundaryAmbient BI (Fin P.cusp.count) → ℝ :=
-    fun f => Sum.elim (fun _ x => -zeroRatio (P := P) M Bscale F k x) (fun _ x => 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) x) f
+  let φ : BoundaryStage.CircleFaceLabel Kc → BoundaryAmbient BI (Fin P.cusp.count) → ℝ :=
+    fun f => Sum.elim (fun _ x => -BoundaryStage.zeroRatio (P := P) M Bscale F k x) (fun _ x => 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) x) f
   refine ⟨U, {x | blockMarkerCLM (V := fun _ : BI ⊕ Fin P.cusp.count => ℝ²)
-      (Sum.inl (zeroTag (M := M) (Bscale := Bscale) (F := F) k)) x ≠ 0} ∩ {x | scaleMarker M Bscale F P x ≠ 0}, φ, hUo,
+      (Sum.inl (BoundaryStage.zeroTag (M := M) (Bscale := Bscale) (F := F) k)) x ≠ 0} ∩ {x | BoundaryStage.scaleMarker M Bscale F P x ≠ 0}, φ, hUo,
     fun q hq => ⟨⟨⟨hfOW (hk hq), hfUk (hk hq)⟩, hfS q hq⟩, hfU₂ q hq⟩,
     (isOpen_ne_fun (blockMarkerCLM (V := fun _ : BI ⊕ Fin P.cusp.count => ℝ²)
-      (Sum.inl (zeroTag (M := M) (Bscale := Bscale) (F := F) k))).continuous continuous_const).inter
-      (isOpen_ne_fun (scaleMarker M Bscale F P).continuous continuous_const), ⟨?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+      (Sum.inl (BoundaryStage.zeroTag (M := M) (Bscale := Bscale) (F := F) k))).continuous continuous_const).inter
+      (isOpen_ne_fun (BoundaryStage.scaleMarker M Bscale F P).continuous continuous_const), ⟨?_, ?_⟩, ?_, ?_, ?_, ?_⟩
   · change blockMarkerCLM (V := fun _ : BI ⊕ Fin P.cusp.count => ℝ²)
-      (Sum.inl (zeroTag (M := M) (Bscale := Bscale) (F := F) k)) y ≠ 0
+      (Sum.inl (BoundaryStage.zeroTag (M := M) (Bscale := Bscale) (F := F) k)) y ≠ 0
     intro hz0
-    rw [← hp₀y, Chain.blockMarker_comp C.toChain h0] at hz0
+    rw [← hp₀y, BoundaryStage.Chain.blockMarker_comp C.toChain h0] at hz0
     have hr := (hOWr p₀ (hfOW (hk hp₀))).2
     rw [hdef p₀ hp₀, hz0, div_zero] at hr
     norm_num at hr
-  · change scaleMarker M Bscale F P y ≠ 0
-    rw [← hp₀y, Chain.stageMap_zero_eq_E C.toChain h0]
-    exact (BoundaryStageChainWithBounds.scale_pos C hmap hcore h1 h2 p₀).2.2.ne'
+  · change BoundaryStage.scaleMarker M Bscale F P y ≠ 0
+    rw [← hp₀y, BoundaryStage.Chain.stageMap_zero_eq_E C.toChain h0]
+    exact (BoundaryStage.CuspZeroLayer.BoundaryStageChainWithBounds.scale_pos C hmap hcore h1 h2 p₀).2.2.ne'
   · intro f hf
     rcases hL f hf with rfl | rfl
-    · refine ⟨((contDiffOn_zeroRatio (P := P) M Bscale F k).neg).mono inter_subset_left, ?_⟩
-      change -zeroRatio (P := P) M Bscale F k y = 0
+    · refine ⟨((BoundaryStage.contDiffOn_zeroRatio (P := P) M Bscale F k).neg).mono inter_subset_left, ?_⟩
+      change -BoundaryStage.zeroRatio (P := P) M Bscale F k y = 0
       rw [← hp₀y, hratio p₀ (hfOW (hk hp₀)), hdef p₀ hp₀, neg_zero]
-    · refine ⟨(contDiffOn_const.sub contDiffOn_circleHeight).mono inter_subset_right, ?_⟩
+    · refine ⟨(contDiffOn_const.sub BoundaryStage.contDiffOn_circleHeight).mono inter_subset_right, ?_⟩
       change 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) y = 0
       rw [← hp₀y, hcomp, hFT p₀ hp₀, sub_self]
   · rintro q ⟨hqX, hqU⟩
@@ -706,14 +705,14 @@ theorem cornerZero_localData
     constructor
     · rintro ⟨h0, hT⟩ f hf
       rcases hL f hf with rfl | rfl
-      · change -zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 q) ≤ 0
+      · change -BoundaryStage.zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 q) ≤ 0
         rw [hratio q hqOW]
         linarith
       · change 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 q) ≤ 0
         rw [hcomp]
         linarith
     · intro h
-      have h1 : -zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 q) ≤ 0 := h _ hkL
+      have h1 : -BoundaryStage.zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 q) ≤ 0 := h _ hkL
       have h2 : 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 q) ≤ 0 := h _ hvL
       rw [hratio q hqOW] at h1
       rw [hcomp] at h2
@@ -721,7 +720,7 @@ theorem cornerZero_localData
   · rintro f hf q ⟨hqR, hqU⟩
     rcases hL f hf with rfl | rfl
     · change q ∈ C.toChain.actualZeroFace k ↔
-        -zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 q) = 0
+        -BoundaryStage.zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 q) = 0
       rw [Z.face_eq k, hratio q hqU.1.1.1, neg_eq_zero]
       rfl
     · change q ∈ Kc.verticalFace ↔ 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 q) = 0
@@ -738,17 +737,17 @@ theorem cornerZero_localData
     have hsurj := surjective_zeroDefFn_height_at_corner C hmap hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt htr hztm WF Z hrd hrd4 hrdc hprem hθ Kc er k
       hqX₂ (hfibM hq) (hk hq) (hFT q hq)
     have hqOW : q ∈ OW := hfOW (hk hq)
-    have heq : (fun z => -zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 z)) =ᶠ[𝓝 q]
+    have heq : (fun z => -BoundaryStage.zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 z)) =ᶠ[𝓝 q]
         fun z => -Z.defFn k z :=
       Filter.eventually_of_mem (hOW.mem_nhds hqOW) fun z hz => by
-        change -zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 z) = -Z.defFn k z
+        change -BoundaryStage.zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 z) = -Z.defFn k z
         rw [hratio z hz]
     have hTd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio q :=
       (C.heightRatio_contMDiff hmap hcore h1 h2 htr hztm q).mdifferentiableAt (by simp)
-    have hd1 : ∀ v, mvfderiv W.model (fun z => -zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 z)) q v =
+    have hd1 : ∀ v, mvfderiv W.model (fun z => -BoundaryStage.zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 z)) q v =
         -mvfderiv W.model (Z.defFn k) q v := by
       intro v
-      change mfderiv W.model 𝓘(ℝ, ℝ) (fun z => -zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 z)) q v =
+      change mfderiv W.model 𝓘(ℝ, ℝ) (fun z => -BoundaryStage.zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 z)) q v =
         -(mfderiv W.model 𝓘(ℝ, ℝ) (Z.defFn k) q v)
       rw [heq.mfderiv_eq, show (fun z => -Z.defFn k z) = -Z.defFn k from rfl, mfderiv_neg]
       rfl
@@ -767,14 +766,14 @@ theorem cornerZero_localData
     refine ⟨v, funext fun f => ?_⟩
     obtain ⟨f, hf⟩ := f
     rcases hL f hf with rfl | rfl
-    · change mvfderiv W.model (fun z => -zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 z)) q v = _
+    · change mvfderiv W.model (fun z => -BoundaryStage.zeroRatio (P := P) M Bscale F k (C.toChain.stageMap 0 z)) q v = _
       rw [hd1, hv1, neg_neg]
     · change mvfderiv W.model
         (fun z => 4 * Δ - circleHeight (P := P) (M := M) (Bscale := Bscale) (F := F) (C.toChain.stageMap 0 z)) q v = _
       rw [hd2, hv2, neg_neg]
 
-end CornerZero
 
-end BoundaryStage
+
+end BoundaryCircle
 
 end DifferentialGeometry.Geometry.Collapse

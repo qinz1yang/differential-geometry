@@ -19,8 +19,8 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 
 omit [FiniteDimensional ℝ F] [T2Space N] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem edistOf_localPullMetric_le
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (x y : M) :
@@ -46,8 +46,8 @@ private theorem edistOf_localPullMetric_le
   exact (not_lt_of_ge hbound) hlen
 
 omit [FiniteDimensional ℝ F] [T2Space N] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem edistOf_le_of_quad_of_localDiffeomorph
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) {c : ℝ} (hc : 0 < c)
@@ -65,14 +65,14 @@ theorem edistOf_le_of_quad_of_localDiffeomorph
 omit [FiniteDimensional ℝ F] [T2Space N] in
 private theorem localPullMetric_eq_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) :
-    localPullMetric g Φ Φ.isLocalDiffeomorph = Diffeomorph.pullbackMetricCross g Φ := by
+    localPullMetric g Φ Φ.isLocalDiffeomorph = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner]
+  rw [localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
 
 private theorem localPullMetric_symm_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) :
-    localPullMetric (Diffeomorph.pullbackMetricCross g Φ) Φ.symm
+    localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) Φ.symm
       Φ.symm.isLocalDiffeomorph = g := by
   apply SmoothRiemannianMetric.ext_inner
   intro p v w
@@ -82,15 +82,15 @@ private theorem localPullMetric_symm_pullbackMetricCross
     congrArg (fun D => D v) hd
   have hw : mfderiv I J Φ (Φ.symm p) (mfderiv J I Φ.symm p w) = w :=
     congrArg (fun D => D w) hd
-  rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner, hv, hw,
+  rw [localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hv, hw,
     Φ.apply_symm_apply]
 
 theorem edistOf_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x y : M) :
-    riemannianEDistOf (Diffeomorph.pullbackMetricCross g Φ) x y =
+    riemannianEDistOf (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x y =
       riemannianEDistOf g (Φ x) (Φ y) := by
   apply le_antisymm
-  · have h := edistOf_localPullMetric_le (Diffeomorph.pullbackMetricCross g Φ)
+  · have h := edistOf_localPullMetric_le (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ)
       Φ.symm Φ.symm.isLocalDiffeomorph (Φ x) (Φ y)
     rw [localPullMetric_symm_pullbackMetricCross, Φ.symm_apply_apply, Φ.symm_apply_apply] at h
     exact h

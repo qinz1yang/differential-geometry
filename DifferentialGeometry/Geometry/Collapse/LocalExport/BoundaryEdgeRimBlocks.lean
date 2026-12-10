@@ -11,9 +11,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Analysis.Calculus.Cutoff
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -21,10 +21,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -33,7 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 theorem abs_proj_blockVector_le {κ : Type*} [Fintype κ] (t : κ)
-    (y : BlockSpace (fun _ : κ => ℝ²)) :
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)) :
     |EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM (V := fun _ : κ => ℝ²) t y)| ≤ ‖y‖ := by
   have h1 : ‖EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM (V := fun _ : κ => ℝ²) t y)‖ ≤
       ‖blockVectorCLM (V := fun _ : κ => ℝ²) t y‖ := by
@@ -48,7 +48,7 @@ theorem abs_proj_blockVector_le {κ : Type*} [Fintype κ] (t : κ)
       _ = _ := one_mul _
   have h2 : ‖blockVectorCLM (V := fun _ : κ => ℝ²) t y‖ ≤ ‖y‖ := by
     have h3 := norm_blockVectorCLM_le (V := fun _ : κ => ℝ²) t
-    calc _ ≤ ‖(blockVectorCLM (V := fun _ : κ => ℝ²) t : BlockSpace (fun _ : κ => ℝ²) →L[ℝ] ℝ²)‖
+    calc _ ≤ ‖(blockVectorCLM (V := fun _ : κ => ℝ²) t : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²) →L[ℝ] ℝ²)‖
           * ‖y‖ := ContinuousLinearMap.le_opNorm _ _
       _ ≤ 1 * ‖y‖ := mul_le_mul_of_nonneg_right h3 (norm_nonneg _)
       _ = _ := one_mul _

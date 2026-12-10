@@ -12,9 +12,8 @@ noncomputable section
 
 open Bundle Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff ENNReal Manifold Topology
@@ -28,13 +27,13 @@ variable {E H M : Type*}
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem redVolume_lint_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
@@ -54,7 +53,7 @@ theorem redVolume_lint_of_rm
     Φ hsource hmap hnull
 
 theorem redVolume_anti_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
@@ -118,18 +117,18 @@ namespace Perelman
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)]
   [ConnectedSpace M] in
 theorem redVolume_congr_base
-    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (h : S' = S) (T : ℝ) (x : M) (tau : ℝ) :
     redVolume S' T x tau = redVolume S T x tau := by
   simp only [redVolume, redDensity, redLength, lCost, lLength, lDensity, lSpeedSq,
-    SolutionFamily.scalar, SolutionFamily.scalar]
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
   rw [h]
 
 omit [T2Space (TangentBundle I M)] in
 theorem redVolume_anti_Ico_of_base_eq
     [CompactSpace M]
-    {D' : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := I) (M := M))
+    {D' : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hbase : S' = S) (hS' : IsSolutionOn (I := I) S' D')
     (T : ℝ) (x : M) {tau₁ tau₂ : ℝ}
     (htau₁ : 0 < tau₁) (h12 : tau₁ ≤ tau₂)
@@ -141,8 +140,8 @@ theorem redVolume_anti_Ico_of_base_eq
   exact h
 
 theorem redVolume_anti_of_rm_Ico_of_base_eq
-    {D' : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := I) (M := M))
+    {D' : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hbase : S' = S) (hS' : IsSolutionOn (I := I) S' D')
     (T : ℝ) (x : M)
     (hg : RiemannianMetricComplete (I := I) (S.metric T))

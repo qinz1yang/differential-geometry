@@ -16,13 +16,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
-    DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Geometry.Metric.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,20 +33,20 @@ theorem abstractRHSFrameComponent_eq_ricci_add_lie
     (g_bg g : SmoothRiemannianMetric I M) (α x : M)
     (i j : Fin (Module.finrank ℝ E)) :
     deTurckRicciRHS (I := I) g_bg g x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       (-2 : ℝ) * ricciTensor (I := I)
           (smoothRiemannianMetricToInfty (I := I) g) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-        + lieDerivMetric (I := I) (smoothRiemannianMetricToInfty (I := I) g)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+        + DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) (smoothRiemannianMetricToInfty (I := I) g)
             (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
               (smoothRiemannianMetricToInfty (I := I) g_bg)) x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) := by
   change ((-2 : ℝ) • ricciTensor (I := I)
           (smoothRiemannianMetricToInfty (I := I) g) x +
         lieDerivMetricClm (I := I) g
           (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
             (smoothRiemannianMetricToInfty (I := I) g_bg)) x)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) = _
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) = _
   rw [add_apply, add_apply,
     smul_apply, smul_apply, smul_eq_mul]
   rfl
@@ -62,21 +58,21 @@ theorem abstractRHSFrameComponent_diff_eq
     (g_bg g₁ g₂ : SmoothRiemannianMetric I M) (α x : M)
     (i j : Fin (Module.finrank ℝ E)) :
     (deTurckRicciRHS (I := I) g_bg g₁ x - deTurckRicciRHS (I := I) g_bg g₂ x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       (-2 : ℝ) * (ricciTensor (I := I)
             (smoothRiemannianMetricToInfty (I := I) g₁) x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
           - ricciTensor (I := I)
             (smoothRiemannianMetricToInfty (I := I) g₂) x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
-        + (lieDerivMetric (I := I) (smoothRiemannianMetricToInfty (I := I) g₁)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
+        + (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) (smoothRiemannianMetricToInfty (I := I) g₁)
               (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g₁)
                 (smoothRiemannianMetricToInfty (I := I) g_bg)) x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-            - lieDerivMetric (I := I) (smoothRiemannianMetricToInfty (I := I) g₂)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+            - DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) (smoothRiemannianMetricToInfty (I := I) g₂)
               (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g₂)
                 (smoothRiemannianMetricToInfty (I := I) g_bg)) x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) := by
   rw [_root_.sub_apply, _root_.sub_apply,
     abstractRHSFrameComponent_eq_ricci_add_lie (I := I) g_bg g₁ α x i j,
     abstractRHSFrameComponent_eq_ricci_add_lie (I := I) g_bg g₂ α x i j]
@@ -89,16 +85,16 @@ theorem abstractLieFrameComponent_eq_chartMatrix
     (g_bg g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
     ∀ x ∈ chartLeviCivitaGoodSet (I := I) α,
-      lieDerivMetric (I := I) (smoothRiemannianMetricToInfty (I := I) g)
+      DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) (smoothRiemannianMetricToInfty (I := I) g)
           (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
             (smoothRiemannianMetricToInfty (I := I) g_bg)) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
-        chartLieDerivMetricMatrix (I := I)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
+        DifferentialGeometry.Geometry.Metric.LieDerivative.chartLieDerivMetricMatrix (I := I)
           (smoothRiemannianMetricToInfty (I := I) g)
           (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
             (smoothRiemannianMetricToInfty (I := I) g_bg)) α i j x := by
   intro x hx
-  exact (chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis (I := I)
+  exact (DeTurckLinearization.LieDerivative.chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis (I := I)
     (smoothRiemannianMetricToInfty (I := I) g)
     (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
       (smoothRiemannianMetricToInfty (I := I) g_bg)) α i j x hx).symm
@@ -111,17 +107,17 @@ theorem abstractRicciFrameComponent_eq_chartRicciSwap_of_basisIdentity
     (i j : Fin (Module.finrank ℝ E))
     (h : chartRiemannBasisIdentity (I := I) (smoothRiemannianMetricToInfty (I := I) g) x) :
     ricciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)) q *
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) p *
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)) q *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) p *
           chartRicciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x p q
             (extChartAt I x x) :=
   ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I)
     (smoothRiemannianMetricToInfty (I := I) g) x h
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -145,8 +141,8 @@ theorem ricciTensor_eq_chartRicciSwap
     ricciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x v w =
       ∑ p : Fin (Module.finrank ℝ E),
         ∑ q : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) q *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) p *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) q *
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) p *
             chartRicciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x p q
               (extChartAt I x x) :=
   ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I)
@@ -187,12 +183,12 @@ theorem abstractRicciFrameComponent_eq_chartRicciSwap
     (g : SmoothRiemannianMetric I M) (α x : M)
     (i j : Fin (Module.finrank ℝ E)) :
     ricciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)) q *
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) p *
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)) q *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) p *
           chartRicciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x p q
             (extChartAt I x x) :=
   abstractRicciFrameComponent_eq_chartRicciSwap_of_basisIdentity (I := I) g α x i j
@@ -207,7 +203,7 @@ theorem abstractRicciFrameComponent_eq_chartRicciAlpha
     (p q : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     ricciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α q x) =
       chartRicciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) α p q
         (extChartAt I α x) := by
   exact ricciTensor_chartBasisVec_alpha_eq (I := I)
@@ -222,7 +218,7 @@ theorem chartCarrierRHSComp_diff_abs_le_jet2
     ∃ C : ℝ, 0 < C ∧ ∀ y ∈ K, ∀ i j : Fin (Module.finrank ℝ E),
       |chartDeTurckRHSComp (I := I) g_bg g₁ α i j y -
           chartDeTurckRHSComp (I := I) g_bg g₂ α i j y| ≤
-        C * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y :=
+        C * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y :=
   exists_chartDeTurckRHSComp_lipschitz_on_compact (I := I) g_bg g₁ g₂ α hK hKsub
 
 omit [CompactSpace M] in
@@ -233,12 +229,12 @@ theorem abstractRHSFrameComponent_eq_chartCarrier
     (i j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     deTurckRicciRHS (I := I) g_bg g x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       chartDeTurckRHSComp (I := I) g_bg g α i j (extChartAt I α x) := by
   rw [abstractRHSFrameComponent_eq_ricci_add_lie (I := I) g_bg g α x i j]
   rw [abstractRicciFrameComponent_eq_chartRicciAlpha (I := I) g α i j hx]
   rw [abstractLieFrameComponent_eq_chartMatrix (I := I) g_bg g α i j x hx]
-  rw [DeTurckCoefficients.chartLieDerivMetricMatrix_deTurckVF_eq_chartLieDeTurckComp
+  rw [Intrinsic.DeTurckCoefficients.LieCorrection.chartLieDerivMetricMatrix_deTurckVF_eq_chartLieDeTurckComp
     (I := I) (smoothRiemannianMetricToInfty (I := I) g)
     (smoothRiemannianMetricToInfty (I := I) g_bg) α i j hx]
   rw [chartDeTurckRHSComp_def]
@@ -252,7 +248,7 @@ theorem abstractRHSFrameComponent_diff_eq_chartCarrier_diff
     (i j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     (deTurckRicciRHS (I := I) g_bg g₁ x - deTurckRicciRHS (I := I) g_bg g₂ x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       chartDeTurckRHSComp (I := I) g_bg g₁ α i j (extChartAt I α x) -
         chartDeTurckRHSComp (I := I) g_bg g₂ α i j (extChartAt I α x) := by
   rw [sub_apply, sub_apply,
@@ -284,9 +280,9 @@ theorem abstractRHSFrameComponent_diff_abs_le_jet2
     ∃ C : ℝ, 0 < C ∧ ∀ y ∈ K, ∀ i j : Fin (Module.finrank ℝ E),
       |(deTurckRicciRHS (I := I) g_bg g₁ ((extChartAt I α).symm y) -
             deTurckRicciRHS (I := I) g_bg g₂ ((extChartAt I α).symm y))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i ((extChartAt I α).symm y))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j ((extChartAt I α).symm y))| ≤
-        C * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i ((extChartAt I α).symm y))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j ((extChartAt I α).symm y))| ≤
+        C * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y := by
   obtain ⟨C, hC_pos, hC⟩ :=
     chartCarrierRHSComp_diff_abs_le_jet2 (I := I) g_bg g₁ g₂ α hK hKsub
   refine ⟨C, hC_pos, ?_⟩
@@ -316,11 +312,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
-    DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS DifferentialGeometry.Analysis.Parabolic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -348,9 +341,9 @@ theorem abstractRHSFrameComponent_diff_abs_le_jet2_chartCenter
     ∃ C : ℝ, 0 < C ∧ ∀ i j : Fin (Module.finrank ℝ E),
       |(deTurckRicciRHS (I := I) g_bg g₁ ((extChartAt I α).symm (extChartAt I α α)) -
             deTurckRicciRHS (I := I) g_bg g₂ ((extChartAt I α).symm (extChartAt I α α)))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i ((extChartAt I α).symm (extChartAt I α α)))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j ((extChartAt I α).symm (extChartAt I α α)))| ≤
-        C * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α (extChartAt I α α) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i ((extChartAt I α).symm (extChartAt I α α)))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j ((extChartAt I α).symm (extChartAt I α α)))| ≤
+        C * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α (extChartAt I α α) := by
   obtain ⟨C, hC_pos, hC⟩ :=
     abstractRHSFrameComponent_diff_abs_le_jet2 (I := I) g_bg g₁ g₂ α
       (K := {extChartAt I α α}) isCompact_singleton
@@ -367,9 +360,9 @@ theorem exists_uniform_const_RHSFrameComponent_diff_jet2_on_finset
     ∃ C : ℝ, 0 < C ∧ ∀ c ∈ t, ∀ y ∈ K c, ∀ i j : Fin (Module.finrank ℝ E),
       |(deTurckRicciRHS (I := I) g_bg g₁ ((extChartAt I (α c)).symm y) -
             deTurckRicciRHS (I := I) g_bg g₂ ((extChartAt I (α c)).symm y))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (α c) i ((extChartAt I (α c)).symm y))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (α c) j ((extChartAt I (α c)).symm y))| ≤
-        C * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ (α c) y := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (α c) i ((extChartAt I (α c)).symm y))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (α c) j ((extChartAt I (α c)).symm y))| ≤
+        C * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ (α c) y := by
   classical
   choose C hC_pos hC using fun (c : ι) (hc : c ∈ t) =>
     abstractRHSFrameComponent_diff_abs_le_jet2 (I := I) g_bg g₁ g₂ (α c)
@@ -380,8 +373,8 @@ theorem exists_uniform_const_RHSFrameComponent_diff_jet2_on_finset
     linarith
   intro c hc y hy i j
   have hbound := hC c hc y hy i j
-  have hjet2_nn : 0 ≤ DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ (α c) y :=
-    DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
+  have hjet2_nn : 0 ≤ DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ (α c) y :=
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
   have hCc_le : C c hc ≤ 1 + ∑ d ∈ t.attach, C d.1 d.2 := by
     have hmem : (⟨c, hc⟩ : {x // x ∈ t}) ∈ t.attach := Finset.mem_attach _ _
     have hsingle : C c hc ≤ ∑ d ∈ t.attach, C d.1 d.2 :=
@@ -391,11 +384,11 @@ theorem exists_uniform_const_RHSFrameComponent_diff_jet2_on_finset
   calc
     |(deTurckRicciRHS (I := I) g_bg g₁ ((extChartAt I (α c)).symm y) -
           deTurckRicciRHS (I := I) g_bg g₂ ((extChartAt I (α c)).symm y))
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (α c) i ((extChartAt I (α c)).symm y))
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (α c) j ((extChartAt I (α c)).symm y))|
-      ≤ C c hc * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ (α c) y := hbound
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (α c) i ((extChartAt I (α c)).symm y))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (α c) j ((extChartAt I (α c)).symm y))|
+      ≤ C c hc * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ (α c) y := hbound
     _ ≤ (1 + ∑ d ∈ t.attach, C d.1 d.2) *
-          DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ (α c) y :=
+          DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ (α c) y :=
         mul_le_mul_of_nonneg_right hCc_le hjet2_nn
 
 end Spectral

@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open MeasureTheory Set _root_.Bundle _root_.Manifold
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -35,8 +35,8 @@ theorem riemannianBallOf_volume_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (x : M) (r : ℝ) :
     riemannianVolumeMeasure (I := I) (M := M)
-        (Diffeomorph.pullbackMetricCross g Phi)
-        (riemannianBallOf (I := I) (Diffeomorph.pullbackMetricCross g Phi) x r) =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi)
+        (riemannianBallOf (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x r) =
       riemannianVolumeMeasure (I := J) (M := N) g
         (riemannianBallOf (I := J) g (Phi x) r) := by
   have hPhi : MeasurableEmbedding (Phi : M → N) :=

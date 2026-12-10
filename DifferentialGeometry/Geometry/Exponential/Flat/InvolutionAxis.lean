@@ -12,7 +12,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -20,7 +20,7 @@ theorem involution_fixedVector_uniqueLine (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 2
     (hne : L ≠ 1) (hpos : 0 < LinearMap.det L.toLinearMap) (q v : E3)
     (hq : q ≠ 0) (hfixq : L q = q) (hfixv : L v = v) : ∃ a : ℝ, v = a • q := by
   obtain ⟨q₀, hq₀, huniq⟩ :=
-    DifferentialGeometry.Geometry.OrthogonalThree.fixedSpace_finrank_one_of_involution
+    DifferentialGeometry.Geometry.Affine.Crystallographic.fixedSpace_finrank_one_of_involution
       L hp hne hpos
   obtain ⟨a, ha⟩ := huniq q hfixq
   obtain ⟨b, hb⟩ := huniq v hfixv
@@ -51,4 +51,4 @@ theorem commuting_involution_preserves_axis (L K : E3 ≃ₗᵢ[ℝ] E3)
     rw [h, neg_one_smul] at ha
     exact ha
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

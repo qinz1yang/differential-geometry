@@ -11,17 +11,15 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
-theorem finiteHorn_endpoint_mem_closure_subend (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem finiteHorn_endpoint_mem_closure_subend (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) (i : ℕ) :
     H.endpoint ∈ closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i) := by
   obtain ⟨d, hd, hdL, htail⟩ := H.cofinal_axial i
@@ -42,7 +40,7 @@ theorem finiteHorn_endpoint_mem_closure_subend (g : SmoothRiemannianMetric Topol
   rw [dist_comm, H.axial.radial s ⟨hs, hsd.trans hdL⟩]
   exact hseta
 
-theorem finiteHorn_unique_endpoint (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) :
+theorem finiteHorn_unique_endpoint (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) :
     (⋂ i, closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i)) =
       {H.endpoint} := by
   ext z
@@ -64,7 +62,7 @@ theorem finiteHorn_unique_endpoint (g : SmoothRiemannianMetric Topology.Manifold
     rcases mem_singleton_iff.mp hz with rfl
     exact mem_iInter.mpr (finiteHorn_endpoint_mem_closure_subend g H)
 
-theorem finiteHorn_isCompact_closure_subend (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+theorem finiteHorn_isCompact_closure_subend (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (H : FiniteHorn g) (i : ℕ) :
     IsCompact (closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i)) := by
   have htb : TotallyBounded ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i) := by
@@ -98,4 +96,4 @@ theorem finiteHorn_isCompact_closure_subend (g : SmoothRiemannianMetric Topology
       exact mem_iUnion.mpr ⟨y, mem_iUnion.mpr ⟨mem_insert_of_mem _ hyT, hxy⟩⟩
   exact isCompact_iff_totallyBounded_isComplete.mpr ⟨htb.closure, isClosed_closure.isComplete⟩
 
-end DifferentialGeometry.Geometry.Neck.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn

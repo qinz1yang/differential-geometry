@@ -13,8 +13,8 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Hyperboloid
 
 open Hyperbolic (HUpper LorVec tc lorB)
-open HyperbolicBoundary (BoundaryH)
-open HyperbolicConvexity (dirVec geodFromTo)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic (dirVec geodFromTo)
 open AsymptoticRays (dirTo rayTo)
 
 variable {n : ℕ}
@@ -36,14 +36,14 @@ theorem dirVec_coordinate_unit {x y : HUpper n} (hxy : x ≠ y) :
       (tc (dirVec x y), WithLp.toLp 2 (fun i : Fin n => dirVec x y (Sum.inl i)))
       (tc (dirVec x y), WithLp.toLp 2 (fun i : Fin n => dirVec x y (Sum.inl i))) = 1 := by
   rw [lorentzForm_coordinate_pair]
-  exact HyperbolicConvexity.lorB_dirVec_self hxy
+  exact DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.lorB_dirVec_self hxy
 
 theorem dirVec_coordinate_orthogonal (x y : HUpper n) :
     lorentzForm (EuclideanSpace ℝ (Fin n))
       ((hUpperIsometryEquiv n x).time, (hUpperIsometryEquiv n x).space)
       (tc (dirVec x y), WithLp.toLp 2 (fun i : Fin n => dirVec x y (Sum.inl i))) = 0 := by
   rw [lorentzForm_upper_coordinate_pair, Hyperbolic.lorB_comm]
-  exact HyperbolicConvexity.lorB_dirVec_left x y
+  exact DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.lorB_dirVec_left x y
 
 theorem dirTo_coordinate_unit (x : HUpper n) (ξ : BoundaryH n) :
     lorentzForm (EuclideanSpace ℝ (Fin n))
@@ -84,13 +84,13 @@ theorem hUpperIsometryEquiv_rayTo (x : HUpper n) (ξ : BoundaryH n) (t : ℝ) :
   rfl
 
 theorem isGeodesic_hUpperIsometryEquiv_geodFromTo (x y : HUpper n) (hxy : x ≠ y) :
-    Geometry.Riemannian.Geodesic.IsGeodesic riemannianMetric
+    DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic riemannianMetric
       (fun t => hUpperIsometryEquiv n (geodFromTo x y hxy t)) := by
   simp_rw [hUpperIsometryEquiv_geodFromTo]
   exact isGeodesic_geodesicLine _ _ _ _
 
 theorem isGeodesic_hUpperIsometryEquiv_rayTo (x : HUpper n) (ξ : BoundaryH n) :
-    Geometry.Riemannian.Geodesic.IsGeodesic riemannianMetric
+    DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic riemannianMetric
       (fun t => hUpperIsometryEquiv n (rayTo x ξ t)) := by
   simp_rw [hUpperIsometryEquiv_rayTo]
   exact isGeodesic_geodesicLine _ _ _ _

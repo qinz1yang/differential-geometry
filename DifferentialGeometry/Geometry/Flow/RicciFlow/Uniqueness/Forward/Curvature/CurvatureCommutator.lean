@@ -11,10 +11,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (raiseAt raiseAt_eq raiseAt_lower sharpFlat)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (raiseAt raiseAt_eq raiseAt_lower sharpFlat)
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -35,9 +34,9 @@ variable {Idx : Type*} [Fintype Idx] {x : M}
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem metField0 (g : SmoothRiemannianMetric I M) (x : M)
     (u Z : TangentSpace I x) :
-    metricTensorField (I := I) g x (fun i : Fin 2 => if i = 0 then u else Z) =
+    MetricCompatibility.Tensor.metricTensorField (I := I) g x (fun i : Fin 2 => if i = 0 then u else Z) =
       g.inner x u Z := by
-  rw [metricTensorField_apply]; simp
+  rw [MetricCompatibility.Tensor.metricTensorField_apply]; simp
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem inner_expand (g : SmoothRiemannianMetric I M)
@@ -45,7 +44,7 @@ private theorem inner_expand (g : SmoothRiemannianMetric I M)
     g.inner x W Z = ∑ p : Idx, basis.repr W p * g.inner x (basis p) Z := by
   classical
   rw [← metField0 (I := I) g x W Z,
-    tensor02_expand (I := I) (metricTensorField (I := I) g x) basis W Z]
+    DifferentialGeometry.Geometry.TensorField.tensor02_expand (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) basis W Z]
   exact Finset.sum_congr rfl fun p _ => by rw [metField0]
 
 
@@ -54,7 +53,7 @@ private theorem vecCurve_deriv
     (g : Real -> SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (V : Real -> TangentSpace I x) (a : Idx -> Real)
-    (Ric : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
+    (Ric : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     {s : Set Real} {t : Real}
     (hPDE : ∀ X Y : TangentSpace I x,
       HasDerivWithinAt (fun r : Real => (g r).inner x X Y)
@@ -103,7 +102,7 @@ private theorem rmVec_deriv
     (g : Real -> SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (X Y Z : TangentSpace I x) (rhs : Idx -> Real)
-    (Ric : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
+    (Ric : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     {s : Set Real} {t : Real}
     (hPDE : ∀ U W : TangentSpace I x,
       HasDerivWithinAt (fun r : Real => (g r).inner x U W)
@@ -129,14 +128,14 @@ private theorem rmVec_deriv
 
 omit [SigmaCompactSpace M] in
 theorem rmVecComp_deriv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (g : Real -> SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 roughLapRm04 B : FourComp M Idx) (ricciOneUp : MatrixComp M Idx)
-    (Ric : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
+    (Ric : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hev : Riemann04BTensorWithRicciDriftEvolutionInFrameOn (D := D)
       Rm04 roughLapRm04 B ricciOneUp)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (i j k : Idx)
     (hPDE : ∀ U W : TangentSpace I x,
       HasDerivWithinAt (fun r : Real => (g r).inner x U W)
@@ -178,7 +177,7 @@ theorem rmDiffVec_deriv
     (g₁ g₂ : Real -> SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (X Y Z : TangentSpace I x) (rhs₁ rhs₂ : Idx -> Real)
-    (Ric₁ Ric₂ : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
+    (Ric₁ Ric₂ : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     {s : Set Real} {t : Real}
     (hPDE₁ : ∀ U W : TangentSpace I x,
       HasDerivWithinAt (fun r : Real => (g₁ r).inner x U W)

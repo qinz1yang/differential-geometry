@@ -9,16 +9,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -32,7 +31,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 theorem gafStageQ_starProjection_edgeTag
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset)
-    (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
+    (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
     (gafStageQ P.toLocalChartFamily P.zero 1).starProjection z
         (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero) =
       z (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero) := by
@@ -40,13 +39,13 @@ theorem gafStageQ_starProjection_edgeTag
   have hmem : (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero) ∈
       gafStageTags P.toLocalChartFamily P.zero 1 :=
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
-  rw [gafStageQ_starProjection, blockRestrict_apply]
+  rw [gafStageQ_starProjection, DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   simp only [hmem, ↓reduceIte]
 
 theorem gafStageQ_edgeMarker
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset)
-    (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
+    (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
     blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inl j)))
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) =
       blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
@@ -56,7 +55,7 @@ theorem gafStageQ_edgeMarker
 theorem gafStageQ_edgeVector
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (j : P.edge.finite_centres.toFinset)
-    (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
+    (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
     blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inl j)))
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) =
       blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
@@ -173,7 +172,7 @@ theorem chain_replacement {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β�
         i ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1 →
         ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
             (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))) →
         ∀ q : X, q ∈ ball i (100 * Δ * ρ i) → |P.edge.coord i q| ≤ 401 / 100 * Δ →
           P.edge.smoothing q / ρ q ≤ 401 / 100 * Δ →

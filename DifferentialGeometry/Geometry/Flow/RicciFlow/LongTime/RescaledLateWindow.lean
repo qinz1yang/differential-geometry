@@ -6,29 +6,28 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Backwa
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open ObservedHistory
+open EventData.ObservedHistory
 
-theorem exists_admissiblePinchingFunction_of_hamiltonIvey {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_admissiblePinchingFunction_of_hamiltonIvey {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hinit : ∀ n, ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ x,
-      InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+      Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
-    (hrecT : ∀ n, ∃ pF : CutoffParameters,
-      Nonempty (∀ i, GeometricCutoffRecord (F.tower.history n).toHistory i pF)) :
+    (hrecT : ∀ n, ∃ pF : Surgery.Topology.CutoffParameters,
+      Nonempty (∀ i, Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i pF)) :
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
       (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ)
         (i' : Fin ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory.eventCount),
@@ -53,7 +52,7 @@ theorem exists_admissiblePinchingFunction_of_hamiltonIvey {P : OrientedThreeStag
   obtain ⟨Phi, hPhi, hP⟩ := hpinch_rescaled_late.{u} (T₁ := 1 / 2) (by norm_num)
   choose a₀ ha₀ hHI using hinit
   choose pF hpF using hrecT
-  have recordsF : ∀ n i, GeometricCutoffRecord (F.tower.history n).toHistory i (pF n) :=
+  have recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i (pF n) :=
     fun n => (hpF n).some
   have hK := fun (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) =>
     hP (fun k => F.tower.history (ind k)) c hc (fun k => pF (ind k)) (fun k => recordsF (ind k))
@@ -62,23 +61,23 @@ theorem exists_admissiblePinchingFunction_of_hamiltonIvey {P : OrientedThreeStag
   exact ⟨Phi, hPhi, fun ind c hc k i' => (hK ind c hc).1 k i',
     fun ind c hc s G hG k => (hK ind c hc).2 s G hG k⟩
 
-theorem exists_admissiblePinchingFunction_with_eventual_slab_control_of_hamiltonIvey {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_admissiblePinchingFunction_with_eventual_slab_control_of_hamiltonIvey {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hinit : ∀ n, ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ x,
-      InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+      Surgery.Topology.InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
-    (hrecT : ∀ n, ∃ pF : CutoffParameters,
-      Nonempty (∀ i, GeometricCutoffRecord (F.tower.history n).toHistory i pF)) :
+    (hrecT : ∀ n, ∃ pF : Surgery.Topology.CutoffParameters,
+      Nonempty (∀ i, Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory i pF)) :
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
       (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -126,7 +125,7 @@ theorem exists_admissiblePinchingFunction_with_eventual_slab_control_of_hamilton
   intros
   exact Eventually.of_forall fun k i' => hev ind c hc k i'
 
-theorem hpinch_slot_threshold {Kh : ObservedHistory.{u}} {phi : ℝ → ℝ}
+theorem hpinch_slot_threshold {Kh : EventData.ObservedHistory.{u}} {phi : ℝ → ℝ}
     (h : ∀ i' : Fin Kh.eventCount, Perelman.PhiAlmostNonnegative (Kh.event i').incoming.flow
       (Ico (Kh.time i'.castSucc) (Kh.time i'.succ) ∩ Ici (1 / 2)) phi) (T₀ : ℝ) :
     ∀ i' : Fin Kh.eventCount, Perelman.PhiAlmostNonnegative (Kh.event i').incoming.flow
@@ -134,4 +133,4 @@ theorem hpinch_slot_threshold {Kh : ObservedHistory.{u}} {phi : ℝ → ℝ}
   fun i' => _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.phiAlmostNonnegative_mono (h i')
     (inter_subset_inter_right _ (Ici_subset_Ici.mpr (le_max_right T₀ (1 / 2))))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

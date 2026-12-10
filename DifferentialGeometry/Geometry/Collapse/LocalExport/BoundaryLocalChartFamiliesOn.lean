@@ -16,9 +16,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,8 +28,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section RegionCircle
 
@@ -83,7 +83,7 @@ structure SlimCentreOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   [instZ : MetricSpace Z]
   z : Z
   factor_dist : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ
-  split : @KleinerLottApprox X (WithLp 2 (ℝ × Z)) (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j
+  split : @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z)) (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j
     (WithLp.toLp 2 ((0 : ℝ), z)) β₁
   zeroLevelChart :
     let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -119,13 +119,13 @@ structure SlimFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   centres_subset : centres ⊆ {p | p ∈ U₁ ∧ p ∈ scaledSplittingStratum.{u, 0} ρ hρ β 1 ∧
     (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+      Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
         (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))}
   disjoint_centres : centres.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3))
   covers : ∀ p ∈ U₁ ∩ scaledSplittingStratum.{u, 0} ρ hρ β 1,
     (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+      Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
         (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))) →
     ∃ j ∈ centres, ball p (Δ * ρ p) ⊆ ball j (2 * (Δ * ρ j))
   centre : (j : X) → j ∈ centres → SlimCentreOn X g hmetric ρ hρ (β 1) Δ σs K j
@@ -141,15 +141,15 @@ structure EdgeFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   finite_centres : centres.Finite
   centres_subset : centres ⊆ U₁
   strong : ∀ j ∈ centres,
-    @isEdgePoint.{u, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) j Δ b s
+    @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) j Δ b s
   disjoint_centres : centres.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3))
   covers_strong : ∀ a ∈ U₁,
-    @isEdgePoint.{u, 0} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))) a Δ b s →
+    @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))) a Δ b s →
     ∃ j ∈ centres, dist a j < Δ * ρ j
   covers_nonslim : ∀ p ∈ U₂ ∩ scaledSplittingStratum.{u, 0} ρ hρ β 1,
     ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+      Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
         (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))) →
     ∃ j ∈ centres, dist p j < 2 * Δ * ρ j
   multiplicity : ∀ x : X, ((centres ∩ {j | x ∈ ball j (2000000 * (Δ * ρ j))}).ncard : ℝ) ≤
@@ -160,11 +160,11 @@ structure EdgeFamilyOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   smoothing_nonneg : ∀ x, 0 ≤ smoothing x
   lipschitz_smoothing : LipschitzWith (Real.toNNReal (1 + ε)) smoothing
   smoothing_value : ∀ p ∈ centres, ∀ x, |smoothing x - infDist x (closure
-    {y | @isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'})| <
+    {y | @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'})| <
       μ * (Δ * ρ p)
   chart : (j : X) → j ∈ centres →
     let A : Set X := closure
-      {y | @isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
+      {y | @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
     let hMc : CompleteSpace X := ‹CompleteSpace X›
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -229,7 +229,7 @@ structure ChartFamilyQOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
       (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
     P.cutoff = P.toSlimChart.formulaCutoff
   sectional_buffer : ∀ L, 0 < L → L ≤ Lmax → ∀ p ∈ U₁, ∀ y ∈ ball p (L * ρ p),
-    SectionalBoundedBelowAt g y (-((L * ρ p) ^ 2)⁻¹)
+    Comparison.SectionalBoundedBelowAt g y (-((L * ρ p) ^ 2)⁻¹)
 
 structure ChartFamilyEOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
@@ -239,7 +239,7 @@ structure ChartFamilyEOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   edge_coarse : ∀ j (hj : j ∈ edge.centres),
     let c := edge.chart j hj
     let A : Set X := closure
-      {y | @isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
+      {y | @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
     let hMc : CompleteSpace X := ‹CompleteSpace X›
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -266,7 +266,7 @@ structure CircleAdaptedCentreOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   Y : Type
   [instY : MetricSpace Y]
   a : Y
-  split : @KleinerLottApprox X (WithLp 2 (ℝ² × Y)) (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j
+  split : @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ² × Y)) (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j
     (WithLp.toLp 2 ((0 : ℝ²), a)) (β 2)
   adapted :
     let c := C.chart j hj

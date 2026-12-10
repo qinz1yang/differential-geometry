@@ -28,6 +28,8 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -35,7 +37,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -995,7 +997,7 @@ private theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarri
       apply (C.rim_source k b).mpr
       obtain ⟨h1, h2⟩ := hfb (8 * (‖q.1‖ - 1))
       exact ⟨abs_lt.mpr ⟨by linarith, by linarith⟩, abs_lt.mpr ⟨hq2, by linarith⟩⟩
-    refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
       (isLocalDiffeomorphAt_rimForm_master (C.rimChart k b) hf hfd hq0 hsrc)
     filter_upwards [(isOpen_lt continuous_const (continuous_norm.comp continuous_fst)).mem_nhds hz]
       with q' hq'
@@ -1013,7 +1015,7 @@ private theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarri
         (p := Prod.map (handleDiskMap A P) (fun s => endCoord b (σ s)) q)
         (norm_handleDiskMap_lt_one A hP hP1 hPpos hPmono (by linarith))
         (endCoord_mem_Ioo_of_mem b hσs)
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hΦ.comp _ _ hR)
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hΦ.comp _ _ hR)
       have hU : IsOpen {q : EuclideanSpace ℝ (Fin 2) × ℝ | ‖q.1‖ < 1 ∧ 0 < q.2 ∧ q.2 < a} :=
         (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
           ((isOpen_lt continuous_const continuous_snd).inter
@@ -1028,7 +1030,7 @@ private theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarri
           (endCoord_mem_Icc b hσs'.1 hσs'.2.le))
     · have hq : q ∈ collarDomain η :=
         ⟨by linarith, abs_lt.mpr ⟨hqη, by linarith [not_lt.mp hs]⟩⟩
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
         (isLocalDiffeomorphAt_ballForm_master Bh hG hGsrc hGd hq)
       filter_upwards [(((isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const)).inter
         (isOpen_lt continuous_snd continuous_const)).mem_nhds ⟨hq, hqa⟩] with q' hq'

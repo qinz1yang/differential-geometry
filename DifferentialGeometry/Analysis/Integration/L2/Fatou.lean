@@ -14,7 +14,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped BigOperators ENNReal Topology
 
-namespace DifferentialGeometry.Integral.L2
+namespace DifferentialGeometry.Analysis.Integration.L2
 
 private theorem euclidean_weighted_norm_sq {ι : Type*} (K : Finset ι)
     (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (v : ℝ → ι → ℝ) (t : ℝ) :
@@ -154,6 +154,6 @@ theorem integral_fatou_sq_mass {ι : Type*}
     exact mul_nonneg (hw i) (integral_nonneg fun _ => sq_nonneg _)
   exact ⟨summable_of_sum_le hnn hpartial, Real.tsum_le_of_sum_le hnn hpartial⟩
 
-end DifferentialGeometry.Integral.L2
+end DifferentialGeometry.Analysis.Integration.L2
 
 end

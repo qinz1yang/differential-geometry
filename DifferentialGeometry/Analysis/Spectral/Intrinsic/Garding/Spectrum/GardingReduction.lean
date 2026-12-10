@@ -24,13 +24,11 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.Weig
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
@@ -38,12 +36,10 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -63,11 +59,11 @@ variable (g : SmoothRiemannianMetric I M)
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 theorem finiteEigenCombo_iterRawConnLap_l2NormSq_le_spectral
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     {j k : ℕ} (hjk : j ≤ k) :
     ‖SmoothCcTensor.toL2
-        (rawTensorConnLapIter (I := I) g 0 2 j
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j
           (finiteEigenCombo (I := I) (M := M) g F c))‖ ^ 2 ≤
       ‖finiteEigenComboHs (I := I) (M := M) g F c ((2 * k : ℕ) : ℝ)‖ ^ 2 := by
   rw [finiteEigenCombo_iteratedRawConnectionLaplacian_l2NormSq_eq_sum
@@ -80,11 +76,11 @@ theorem finiteEigenCombo_iterRawConnLap_l2NormSq_le_spectral
 
 omit [BoundarylessManifold I M] in
 theorem finiteEigenCombo_iterRawConnLap_l2Norm_le_spectral
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     {j k : ℕ} (hjk : j ≤ k) :
     ‖SmoothCcTensor.toL2
-        (rawTensorConnLapIter (I := I) g 0 2 j
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j
           (finiteEigenCombo (I := I) (M := M) g F c))‖ ≤
       ‖finiteEigenComboHs (I := I) (M := M) g F c ((2 * k : ℕ) : ℝ)‖ := by
   have h_sq := finiteEigenCombo_iterRawConnLap_l2NormSq_le_spectral
@@ -94,8 +90,8 @@ theorem finiteEigenCombo_iterRawConnLap_l2Norm_le_spectral
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem finiteEigenComboHs_norm_eq_sqrt_spectral
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ) :
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ) :
     ‖finiteEigenComboHs (I := I) (M := M) g F c ((2 * k : ℕ) : ℝ)‖ =
       Real.sqrt
         (∑ i ∈ F,
@@ -108,21 +104,21 @@ theorem finiteEigenComboHs_norm_eq_sqrt_spectral
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 theorem eigenSpan_pouHs_le_spectral_of_elliptic
-    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ)
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ)
     {C : ℝ} (hC : 0 ≤ C)
     (h_elliptic :
       (tensorPouSobolevHsNorm (I := I) (M := M) g k
           (finiteEigenCombo (I := I) (M := M) g F c)).toReal ≤
         C * ∑ j ∈ Finset.range (k + 1),
           ‖SmoothCcTensor.toL2
-            (rawTensorConnLapIter (I := I) g 0 2 j
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j
               (finiteEigenCombo (I := I) (M := M) g F c))‖) :
     (tensorPouSobolevHsNorm (I := I) (M := M) g k
         (finiteEigenCombo (I := I) (M := M) g F c)).toReal ≤
       (C * (k + 1)) * ‖finiteEigenComboHs (I := I) (M := M) g F c ((2 * k : ℕ) : ℝ)‖ := by
   classical
-  let c' : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  let c' : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => if i ∈ F then c i else 0
   have hc' : (Function.support c').Finite := by
     refine Set.Finite.subset F.finite_toSet ?_
@@ -163,7 +159,7 @@ theorem eigenSpan_pouHs_le_spectral_of_elliptic
           (finiteEigenCombo (I := I) (M := M) g F c)).toReal
         ≤ C * ∑ j ∈ Finset.range (k + 1),
             ‖SmoothCcTensor.toL2
-              (rawTensorConnLapIter (I := I) g 0 2 j
+              (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter (I := I) g 0 2 j
                 (finiteEigenCombo (I := I) (M := M) g F c))‖ := h_elliptic
       _ ≤ C * ∑ j ∈ Finset.range (k + 1),
             ‖finiteEigenComboHs (I := I) (M := M) g F c ((2 * j : ℕ) : ℝ)‖ := by

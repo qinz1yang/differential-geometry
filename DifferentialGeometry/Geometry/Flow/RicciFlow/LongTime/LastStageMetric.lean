@@ -20,7 +20,7 @@ theorem RetainedCoreHistory.stageMetric_last_restrict (K : RetainedCoreHistory.{
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ) :
     K.toHistory.stageMetric (Fin.last K.eventCount) v =
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric v := by
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin) v]
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin) v]
   rfl
 
 theorem RetainedCoreHistory.hbound (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}
@@ -80,7 +80,7 @@ theorem RetainedCoreHistory.hbound (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {
           C * metricScalarAt (K.toHistory.stageMetric m v) (A.point m h1 h2) ^ 2 := by
       intro m hm h1 h2 htm hqm
       subst hm
-      simp only [ObservedHistory.stageMetric_castSucc_apply] at hqm ⊢
+      simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hqm ⊢
       exact hslab e (Fin.castSucc_lt_last e) _ v ⟨htm, hv2⟩ hqm
     exact hgen _ he _ _ htv hq
 

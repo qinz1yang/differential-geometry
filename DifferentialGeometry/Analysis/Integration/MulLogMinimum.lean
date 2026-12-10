@@ -16,7 +16,7 @@ noncomputable section
 
 open Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff
 
 section FiniteMeasure

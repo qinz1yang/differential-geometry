@@ -15,11 +15,11 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis (coefficientRm04 coefficientSectional coefficientSectional_def
-  bilin_gram_pos_of_linearIndependent bilin_gram_nonneg coefficientRm04_change_of_basis)
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (coefficientRm04)
+open DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet (coefficientSectional coefficientSectional_def bilin_gram_pos_of_linearIndependent bilin_gram_nonneg coefficientRm04_change_of_basis)
 
 section Coordinates
 
@@ -67,9 +67,9 @@ omit [FiniteDimensional ℝ E] in
 theorem chartCoeff_mfderiv {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (q : M) {x : M}
     (hx : x ∈ (extChartAt I q).source) (v w : TangentSpace I x) :
-    chartCoeff g q (extChartAt I q x) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v)
+    Smoothing.chartCoeff g q (extChartAt I q x) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v)
       (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x w) = g.inner x v w := by
-  calc chartCoeff g q (extChartAt I q x) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v)
+  calc Smoothing.chartCoeff g q (extChartAt I q x) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x w)
       = (g.inner ((extChartAt I q).symm (extChartAt I q x)) : E →L[ℝ] E →L[ℝ] ℝ) v w :=
         congrArg₂ (fun a b : E =>
@@ -81,28 +81,28 @@ theorem chartCoeff_mfderiv {n : ℕ∞ω}
 
 theorem isCoercive_chartCoeff {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (q : M) {y : E}
-    (hy : y ∈ (extChartAt I q).target) : IsCoercive (chartCoeff g q y) :=
+    (hy : y ∈ (extChartAt I q).target) : IsCoercive (Smoothing.chartCoeff g q y) :=
   ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv => chartCoeff_pos g q hy hv
 
 theorem sectionalCurvature_eq_chart {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (q : M) {x : M} (hx : x ∈ (extChartAt I q).source) (v w : TangentSpace I x) :
-    g.sectionalCurvature x v w = coefficientSectional (chartCoeff g q) (extChartAt I q x)
+    g.sectionalCurvature x v w = coefficientSectional (Smoothing.chartCoeff g q) (extChartAt I q x)
       (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x w) :=
   Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_coefficientSectional g hn
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 q) hx v w
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 q) hx v w
 
 theorem metricRm04StandardAt_eq_chart [T2Space M] (h : SmoothRiemannianMetric I M) (q : M)
     {x : M} (hx : x ∈ (extChartAt I q).source) (v w : TangentSpace I x) :
     DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt h x v w w v =
-      coefficientRm04 (chartCoeff h q) (extChartAt I q x)
+      coefficientRm04 (Smoothing.chartCoeff h q) (extChartAt I q x)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x w)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x w) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v) := by
   have hy := (extChartAt I q).map_source hx
-  have hcy : ContDiffAt ℝ 2 (chartCoeff h q) (extChartAt I q x) :=
+  have hcy : ContDiffAt ℝ 2 (Smoothing.chartCoeff h q) (extChartAt I q x) :=
     (contDiffOn_chartCoeff h (by simp) q).contDiffAt ((isOpen_extChartAt_target q).mem_nhds hy)
   have hsy : ∀ᶠ z in 𝓝 (extChartAt I q x), ∀ u v : E,
-      chartCoeff h q z u v = chartCoeff h q z v u :=
+      Smoothing.chartCoeff h q z u v = Smoothing.chartCoeff h q z v u :=
     Eventually.of_forall fun z u v => chartCoeff_symm h q z u v
   have hco := isCoercive_chartCoeff h q hy
   by_cases hind : LinearIndependent ℝ ![v, w]
@@ -112,10 +112,10 @@ theorem metricRm04StandardAt_eq_chart [T2Space M] (h : SmoothRiemannianMetric I 
         (ContinuousLinearMap.isCoercive_of_posDef _ fun a ha => h.pos x a ha) hind
     have e1 := Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth h x v w
     rw [sectionalCurvature_eq_chart h (by simp) q hx v w,
-      DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_def,
-      DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureNumerator_eq_metricRm04StandardAt,
-      DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator_def] at e1
-    unfold DifferentialGeometry.Analysis.coefficientSectional at e1
+      DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_def,
+      DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureNumerator_eq_metricRm04StandardAt,
+      DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def] at e1
+    unfold DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional at e1
     rw [chartCoeff_mfderiv h q hx, chartCoeff_mfderiv h q hx, chartCoeff_mfderiv h q hx] at e1
     exact ((div_left_inj₀ hden.ne').mp e1).symm
   · have hdep : ¬LinearIndependent ℝ ![mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v,
@@ -136,12 +136,12 @@ theorem coefficientRm04_chart_nonneg_of_sectional {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (q : M) {x : M} (hx : x ∈ (extChartAt I q).source)
     (hsec : ∀ v w : TangentSpace I x, 0 ≤ g.sectionalCurvature x v w) (V W : E) :
-    0 ≤ coefficientRm04 (chartCoeff g q) (extChartAt I q x) V W W V := by
+    0 ≤ coefficientRm04 (Smoothing.chartCoeff g q) (extChartAt I q x) V W W V := by
   have hy := (extChartAt I q).map_source hx
-  have hcy : ContDiffAt ℝ 2 (chartCoeff g q) (extChartAt I q x) :=
+  have hcy : ContDiffAt ℝ 2 (Smoothing.chartCoeff g q) (extChartAt I q x) :=
     (contDiffOn_chartCoeff g hn q).contDiffAt ((isOpen_extChartAt_target q).mem_nhds hy)
   have hsy : ∀ᶠ z in 𝓝 (extChartAt I q x), ∀ u v : E,
-      chartCoeff g q z u v = chartCoeff g q z v u :=
+      Smoothing.chartCoeff g q z u v = Smoothing.chartCoeff g q z v u :=
     Eventually.of_forall fun z u v => chartCoeff_symm g q z u v
   have hco := isCoercive_chartCoeff g q hy
   by_cases hind : LinearIndependent ℝ ![V, W]
@@ -155,11 +155,11 @@ theorem coefficientRm04_chart_nonneg_of_sectional {n : ℕ∞ω}
     let w : TangentSpace I x :=
       (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm (extChartAt I q x) : E →L[ℝ] E) W
     have e : g.sectionalCurvature x v w =
-        coefficientSectional (chartCoeff g q) (extChartAt I q x) V W :=
+        coefficientSectional (Smoothing.chartCoeff g q) (extChartAt I q x) V W :=
       (sectionalCurvature_eq_chart g hn q hx v w).trans
-        (congrArg₂ (fun a b : E => coefficientSectional (chartCoeff g q) (extChartAt I q x) a b)
+        (congrArg₂ (fun a b : E => coefficientSectional (Smoothing.chartCoeff g q) (extChartAt I q x) a b)
           (hsurj V) (hsurj W))
-    have hK : 0 ≤ coefficientSectional (chartCoeff g q) (extChartAt I q x) V W :=
+    have hK : 0 ≤ coefficientSectional (Smoothing.chartCoeff g q) (extChartAt I q x) V W :=
       e ▸ hsec v w
     have hden := bilin_gram_pos_of_linearIndependent
       (fun a b => chartCoeff_symm g q (extChartAt I q x) a b) hco hind
@@ -172,13 +172,13 @@ theorem sectionalCurvature_nonneg_iff_chart_numerator_nonneg {n : ℕ∞ω}
     {g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)} (hn : (2 : ℕ∞ω) ≤ n) :
     (∀ x (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) ↔
       ∀ q x : M, x ∈ (extChartAt I q).source → ∀ V W : E,
-        0 ≤ coefficientRm04 (chartCoeff g q) (extChartAt I q x) V W W V := by
+        0 ≤ coefficientRm04 (Smoothing.chartCoeff g q) (extChartAt I q x) V W W V := by
   constructor
   · intro hsec q x hx V W
     exact coefficientRm04_chart_nonneg_of_sectional g hn q hx (hsec x) V W
   · intro hnum x v w
     rw [sectionalCurvature_eq_chart g hn x (mem_extChartAt_source x) v w]
-    unfold DifferentialGeometry.Analysis.coefficientSectional
+    unfold DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional
     refine div_nonneg (hnum x x (mem_extChartAt_source x) _ _) ?_
     refine bilin_gram_nonneg (fun a b => chartCoeff_symm g x _ a b) (fun u => ?_) _ _
     by_cases hu : u = 0
@@ -187,10 +187,10 @@ theorem sectionalCurvature_nonneg_iff_chart_numerator_nonneg {n : ℕ∞ω}
 
 theorem sectionalBoundedBelowAt_of_chart [T2Space M] (h : SmoothRiemannianMetric I M) (q : M)
     {x : M} (hx : x ∈ (extChartAt I q).source) {κ : ℝ}
-    (hk : ∀ V W : E, κ * (chartCoeff h q (extChartAt I q x) V V *
-        chartCoeff h q (extChartAt I q x) W W - (chartCoeff h q (extChartAt I q x) V W) ^ 2) ≤
-      coefficientRm04 (chartCoeff h q) (extChartAt I q x) V W W V) :
-    DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt h x κ := by
+    (hk : ∀ V W : E, κ * (Smoothing.chartCoeff h q (extChartAt I q x) V V *
+        Smoothing.chartCoeff h q (extChartAt I q x) W W - (Smoothing.chartCoeff h q (extChartAt I q x) V W) ^ 2) ≤
+      coefficientRm04 (Smoothing.chartCoeff h q) (extChartAt I q x) V W W V) :
+    DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt h x κ := by
   intro v w
   have hvw := hk (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x w)
   rw [chartCoeff_mfderiv h q hx, chartCoeff_mfderiv h q hx, chartCoeff_mfderiv h q hx] at hvw
@@ -200,15 +200,15 @@ theorem sectionalBoundedBelowAt_of_chart [T2Space M] (h : SmoothRiemannianMetric
 theorem sqrt_normSq0S_metricRm04_le_of_chart [T2Space M] (h : SmoothRiemannianMetric I M)
     (q : M) {x : M} (hx : x ∈ (extChartAt I q).source) {C lam : ℝ} (hC : 0 ≤ C)
     (hlam : 0 < lam)
-    (hk : ∀ V W : E, |coefficientRm04 (chartCoeff h q) (extChartAt I q x) V W W V| ≤
+    (hk : ∀ V W : E, |coefficientRm04 (Smoothing.chartCoeff h q) (extChartAt I q x) V W W V| ≤
       C * ‖V‖ ^ 2 * ‖W‖ ^ 2)
-    (hco : ∀ V : E, lam * ‖V‖ ^ 2 ≤ chartCoeff h q (extChartAt I q x) V V) :
-    Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S h x 4
+    (hco : ∀ V : E, lam * ‖V‖ ^ 2 ≤ Smoothing.chartCoeff h q (extChartAt I q x) V V) :
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S h x 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04 h x)) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * (18 * C * lam⁻¹ ^ 2) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis h x
-  have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal h basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis h x
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal h basis hON
   have hB : DifferentialGeometry.Geometry.Curvature.IsAlgCurvForm
       (fun a b c d : TangentSpace I x =>
         DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt h x a b c d) := by
@@ -246,7 +246,7 @@ theorem sqrt_normSq0S_metricRm04_le_of_chart [T2Space M] (h : SmoothRiemannianMe
   have hr4 : Real.sqrt lam⁻¹ ^ 4 = lam⁻¹ ^ 2 := by
     rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, Real.sq_sqrt (inv_nonneg.mpr hlam.le)]
   have hcomp : ∀ slots : Fin 4 → Fin (Module.finrank ℝ (TangentSpace I x)),
-      |DifferentialGeometry.Tensor0SBundle.component0S basis
+      |DifferentialGeometry.Geometry.TensorField.Coordinates.component0S basis
         (DifferentialGeometry.Geometry.Curvature.metricRm04 h x) slots| ≤
         18 * C * lam⁻¹ ^ 2 := by
     intro slots
@@ -254,16 +254,16 @@ theorem sqrt_normSq0S_metricRm04_le_of_chart [T2Space M] (h : SmoothRiemannianMe
         (basis (slots 0)) (basis (slots 1)) (basis (slots 2)) (basis (slots 3)) := by
       funext a
       fin_cases a <;> rfl
-    have hval : DifferentialGeometry.Tensor0SBundle.component0S basis
+    have hval : DifferentialGeometry.Geometry.TensorField.Coordinates.component0S basis
         (DifferentialGeometry.Geometry.Curvature.metricRm04 h x) slots =
         DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt h x
           (basis (slots 0)) (basis (slots 1)) (basis (slots 2)) (basis (slots 3)) := by
-      rw [DifferentialGeometry.Tensor0SBundle.component0S,
+      rw [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S,
         DifferentialGeometry.Geometry.Curvature.metricRm04_apply, hvec]
       rfl
     rw [hval, ← hr4]
     exact hB.abs_le_of_abs_sectional_le N hN hNadd hC hk' (hr _) (hr _) (hr _) (hr _)
-  have hbound := DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_le_card_of_component_bound
+  have hbound := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sqrt_normSq0S_le_card_of_component_bound
     h x 4 basis hinv (DifferentialGeometry.Geometry.Curvature.metricRm04 h x)
     (18 * C * lam⁻¹ ^ 2) (by positivity) hcomp
   have hcard : Real.sqrt (Fintype.card (Fin 4 → Fin (Module.finrank ℝ (TangentSpace I x))) : ℝ) =
@@ -290,26 +290,26 @@ theorem eventually_curvature_control {n : ℕ∞ω}
     (t : Finset M) (L : t → Set E) (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hL : ∀ i : t, IsCompact (L i) ∧ L i ⊆ (extChartAt I (i : M)).target)
     (hcover : ∀ x : M, ∃ i : t, x ∈ (extChartAt I (i : M)).source ∧ extChartAt I (i : M) x ∈ L i)
-    (hconv : ∀ i : t, MapCPConvergenceOn (L i) 2 (fun k => chartCoeff (gSeq k) (i : M))
-      (chartCoeff g (i : M)))
+    (hconv : ∀ i : t, MapCPConvergenceOn (L i) 2 (fun k => Smoothing.chartCoeff (gSeq k) (i : M))
+      (Smoothing.chartCoeff g (i : M)))
     (hsec : ∀ x (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) :
     (∀ δ : ℝ, 0 < δ → ∀ᶠ k in atTop,
-      DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow (gSeq k) (-δ)) ∧
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow (gSeq k) (-δ)) ∧
     ∃ B : ℝ, ∀ᶠ k in atTop, ∀ x : M,
-      Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (gSeq k) x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (gSeq k) x 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04 (gSeq k) x)) ≤ B := by
   have hU : ∀ i : t, IsOpen (extChartAt I (i : M)).target := fun i => isOpen_extChartAt_target _
-  have hc : ∀ i : t, ∀ k, ContDiffOn ℝ 2 (chartCoeff (gSeq k) (i : M))
+  have hc : ∀ i : t, ∀ k, ContDiffOn ℝ 2 (Smoothing.chartCoeff (gSeq k) (i : M))
       (extChartAt I (i : M)).target := fun i k => contDiffOn_chartCoeff (gSeq k) (by simp) _
-  have hc₀ : ∀ i : t, ContDiffOn ℝ 2 (chartCoeff g (i : M)) (extChartAt I (i : M)).target :=
+  have hc₀ : ∀ i : t, ContDiffOn ℝ 2 (Smoothing.chartCoeff g (i : M)) (extChartAt I (i : M)).target :=
     fun i => contDiffOn_chartCoeff g hn _
   have hsymm : ∀ i : t, ∀ k, ∀ y ∈ (extChartAt I (i : M)).target, ∀ v w : E,
-      chartCoeff (gSeq k) (i : M) y v w = chartCoeff (gSeq k) (i : M) y w v :=
+      Smoothing.chartCoeff (gSeq k) (i : M) y v w = Smoothing.chartCoeff (gSeq k) (i : M) y w v :=
     fun i k y _ v w => chartCoeff_symm _ _ y v w
   have hpos : ∀ i : t, ∀ y ∈ (extChartAt I (i : M)).target, ∀ v : E, v ≠ 0 →
-      0 < chartCoeff g (i : M) y v v := fun i y hy v hv => chartCoeff_pos g _ hy hv
+      0 < Smoothing.chartCoeff g (i : M) y v v := fun i y hy v hv => chartCoeff_pos g _ hy hv
   have hnonneg : ∀ i : t, ∀ y ∈ L i, ∀ v w : E,
-      0 ≤ coefficientRm04 (chartCoeff g (i : M)) y v w w v := by
+      0 ≤ coefficientRm04 (Smoothing.chartCoeff g (i : M)) y v w w v := by
     intro i y hy v w
     have hyt := (hL i).2 hy
     have h := coefficientRm04_chart_nonneg_of_sectional g hn (i : M)
@@ -318,22 +318,22 @@ theorem eventually_curvature_control {n : ℕ∞ω}
   constructor
   · intro δ hδ
     have hev : ∀ i : t, ∀ᶠ k in atTop, ∀ y ∈ L i, ∀ v w : E,
-        -δ * (chartCoeff (gSeq k) (i : M) y v v * chartCoeff (gSeq k) (i : M) y w w -
-          (chartCoeff (gSeq k) (i : M) y v w) ^ 2) ≤
-          coefficientRm04 (chartCoeff (gSeq k) (i : M)) y v w w v := fun i =>
-      DifferentialGeometry.Analysis.eventually_coefficientRm04_lower (hU i) (hL i).1 (hL i).2
+        -δ * (Smoothing.chartCoeff (gSeq k) (i : M) y v v * Smoothing.chartCoeff (gSeq k) (i : M) y w w -
+          (Smoothing.chartCoeff (gSeq k) (i : M) y v w) ^ 2) ≤
+          coefficientRm04 (Smoothing.chartCoeff (gSeq k) (i : M)) y v w w v := fun i =>
+      DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.eventually_coefficientRm04_lower (hU i) (hL i).1 (hL i).2
         (hc i) (hc₀ i) (hsymm i) (hpos i) (hconv i) (hnonneg i) δ hδ
     filter_upwards [Filter.eventually_all.2 hev] with k hk x
     obtain ⟨i, hxi, hxL⟩ := hcover x
     exact sectionalBoundedBelowAt_of_chart (gSeq k) (i : M) hxi
       (fun V W => hk i _ hxL V W)
   · have hup : ∀ i : t, ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ k in atTop, ∀ y ∈ L i, ∀ v w : E,
-        |coefficientRm04 (chartCoeff (gSeq k) (i : M)) y v w w v| ≤ C * ‖v‖ ^ 2 * ‖w‖ ^ 2 :=
-      fun i => DifferentialGeometry.Analysis.exists_eventually_abs_coefficientRm04_le (hU i)
+        |coefficientRm04 (Smoothing.chartCoeff (gSeq k) (i : M)) y v w w v| ≤ C * ‖v‖ ^ 2 * ‖w‖ ^ 2 :=
+      fun i => DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.exists_eventually_abs_coefficientRm04_le (hU i)
         (hL i).1 (hL i).2 (hc i) (hc₀ i) (hpos i) (hconv i)
     have hco : ∀ i : t, ∃ lam : ℝ, 0 < lam ∧ ∀ᶠ k in atTop, ∀ y ∈ L i, ∀ v : E,
-          lam * ‖v‖ ^ 2 ≤ chartCoeff (gSeq k) (i : M) y v v := fun i => by
-      obtain ⟨lam, hlam, -, hev⟩ := DifferentialGeometry.Analysis.exists_eventually_coercive
+          lam * ‖v‖ ^ 2 ≤ Smoothing.chartCoeff (gSeq k) (i : M) y v v := fun i => by
+      obtain ⟨lam, hlam, -, hev⟩ := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.exists_eventually_coercive
         (hL i).1 (hL i).2 (hc₀ i) (hconv i) (hpos i)
       exact ⟨lam, hlam, hev⟩
     choose C hC hCev using hup
@@ -361,10 +361,10 @@ theorem exists_smooth_approximants_of_sectional_nonneg {n : ℕ∞ω}
     (hsec : ∀ x (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) :
     ∃ (gSeq : ℕ → SmoothRiemannianMetric I M) (B : ℝ) (ε : ℕ → ℝ)
       (gRef : SmoothRiemannianMetric I M) (Λ : ℝ),
-      (∀ k (x : M), Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (gSeq k) x 4
+      (∀ k (x : M), Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (gSeq k) x 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04 (gSeq k) x)) ≤ B) ∧
       (∀ k, 0 ≤ ε k) ∧ Tendsto ε atTop (𝓝 0) ∧
-      (∀ k, DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow (gSeq k) (-ε k)) ∧
+      (∀ k, DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow (gSeq k) (-ε k)) ∧
       0 < Λ ∧ (∀ k (x : M) (w : TangentSpace I x),
         (gSeq k).inner x w w ≤ Λ * gRef.inner x w w ∧
           gRef.inner x w w ≤ Λ * (gSeq k).inner x w w) ∧
@@ -372,19 +372,19 @@ theorem exists_smooth_approximants_of_sectional_nonneg {n : ℕ∞ω}
         (∀ i : t, IsCompact (L i) ∧ L i ⊆ (extChartAt I (i : M)).target) ∧
         (∀ x : M, ∃ i : t, x ∈ (extChartAt I (i : M)).source ∧
           extChartAt I (i : M) x ∈ L i) ∧
-        ∀ i : t, MapCPConvergenceOn (L i) 2 (fun k => chartCoeff (gSeq k) (i : M))
-          (chartCoeff g (i : M)) := by
+        ∀ i : t, MapCPConvergenceOn (L i) 2 (fun k => Smoothing.chartCoeff (gSeq k) (i : M))
+          (Smoothing.chartCoeff g (i : M)) := by
   obtain ⟨t, L, gSeq, Λ, hL, hcover, hconv, hΛ, hbil⟩ := exists_smooth_metric_approximation g hn
   obtain ⟨hlow, B, hB⟩ := eventually_curvature_control g hn t L gSeq hL hcover hconv hsec
   obtain ⟨N, hN⟩ := eventually_atTop.1 ((hlow 1 one_pos).and hB)
   let S : ℕ → Set ℝ := fun k => {δ | 0 ≤ δ ∧
-    DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow (gSeq (k + N)) (-δ)}
+    DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow (gSeq (k + N)) (-δ)}
   have hS1 : ∀ k, (1 : ℝ) ∈ S k := fun k => ⟨zero_le_one, (hN (k + N) (by omega)).1⟩
   have hSbdd : ∀ k, BddBelow (S k) := fun k => ⟨0, fun δ hδ => hδ.1⟩
   let ε : ℕ → ℝ := fun k => sInf (S k)
   have hε0 : ∀ k, 0 ≤ ε k := fun k => Real.sInf_nonneg fun δ hδ => hδ.1
   have hεsec : ∀ k,
-      DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow (gSeq (k + N)) (-ε k) := by
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow (gSeq (k + N)) (-ε k) := by
     intro k x v w
     obtain ⟨u, -, hu, huS⟩ := exists_seq_tendsto_sInf ⟨1, hS1 k⟩ (hSbdd k)
     have hlim : Tendsto (fun j => -u j * ((gSeq (k + N)).inner x v v *
@@ -408,4 +408,4 @@ theorem exists_smooth_approximants_of_sectional_nonneg {n : ℕ∞ω}
 
 end Main
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric

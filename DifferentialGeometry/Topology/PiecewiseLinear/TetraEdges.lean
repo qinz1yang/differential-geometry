@@ -54,7 +54,7 @@ theorem CutFrame.mem_segment_of_mem_claw_of_mem_claw
     · exact hsegt hc hb h
   have hpp' : p ≠ p' := by
     rintro rfl
-    exact SimplicialComplex.not_mem_claw_and_mem_claw ht ha hb hc hd hab hac had hbc hbd hcd hp hp'
+    exact TetraClaws.not_mem_claw_and_mem_claw ht ha hb hc hd hab hac had hbc hbd hcd hp hp'
   have hinc : Incident e.1 t := by
     intro z hz
     have hpair : ({p, p'} : Finset Ea) = e.1 := Finset.eq_of_subset_of_card_le
@@ -73,7 +73,7 @@ theorem CutFrame.mem_segment_of_mem_claw_of_mem_claw
       (q ∈ segment ℝ a b ∨ (q ∈ segment ℝ a c ∧ q ≠ c) ∨ (q ∈ segment ℝ b d ∧ q ≠ d)) →
       (q ∈ segment ℝ d c ∨ (q ∈ segment ℝ d a ∧ q ≠ a) ∨ (q ∈ segment ℝ c b ∧ q ≠ b)) →
       False := fun h₁ h₂ =>
-        SimplicialComplex.not_mem_claw_and_mem_claw ht ha hb hc hd hab hac had hbc hbd hcd h₁ h₂
+        TetraClaws.not_mem_claw_and_mem_claw ht ha hb hc hd hab hac had hbc hbd hcd h₁ h₂
   have hsab : convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ a b → False := fun h =>
     hnot (Or.inl (hq hp'e h)) hp'
   have hscd : convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ d c → False := fun h =>

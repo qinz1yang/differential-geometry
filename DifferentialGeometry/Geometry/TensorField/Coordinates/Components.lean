@@ -7,10 +7,10 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBa
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Coordinates
 
-open Bundle Module
+
+open _root_.Bundle Module
 open scoped Manifold BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
@@ -141,5 +141,5 @@ theorem extRS_basis
 
 end Mixed
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Coordinates

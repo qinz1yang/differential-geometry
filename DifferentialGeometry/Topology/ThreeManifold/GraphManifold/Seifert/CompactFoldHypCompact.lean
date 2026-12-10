@@ -13,9 +13,9 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace HypFold
+
 
 def klein (z : ℂ) : ℂ := (2 / (1 + normSq z) : ℝ) * z
 
@@ -88,16 +88,16 @@ theorem wallSide_two_klein (z : ℂ) : σ.wallSide 2 z = (1 + normSq z) / 2 *
     (2 * CompactShape.sideTanTwo σ * Real.sin σ.θ₂ - (1 + CompactShape.sideTanTwo σ ^ 2) * Real.sin σ.θ₂ *
       (klein z).re - (1 - CompactShape.sideTanTwo σ ^ 2) * Real.cos σ.θ₂ * (klein z).im) := by
   have hp : (1 + normSq z) ≠ 0 := by linarith [Complex.normSq_nonneg z]
-  rw [wallSide_two_apply h, klein, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
+  rw [CompactFoldHypShape.wallSide_two_apply h, klein, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
   field_simp
 
 theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     ‖z‖ ≤ max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) := by
-  have hz1 := norm_lt_one_of_mem h hz
-  have t10 := sideOneThree_pos h
-  have t11 := sideOneThree_lt_one h
-  have t20 := sideTwoThree_pos h
-  have t21 := sideTwoThree_lt_one h
+  have hz1 := CompactFoldHypShape.norm_lt_one_of_mem h hz
+  have t10 := CompactFoldHypShape.sideOneThree_pos h
+  have t11 := CompactFoldHypShape.sideOneThree_lt_one h
+  have t20 := CompactFoldHypShape.sideTwoThree_pos h
+  have t21 := CompactFoldHypShape.sideTwoThree_lt_one h
   have hd₁ : 0 < 1 + CompactShape.sideTanOne σ ^ 2 :=
     add_pos_of_pos_of_nonneg zero_lt_one (sq_nonneg _)
   have hd₂ : 0 < 1 + CompactShape.sideTanTwo σ ^ 2 :=
@@ -110,7 +110,7 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   have hcs := Real.sin_sq_add_cos_sq σ.θ₃
   have hw2 := hz.2 2
   rw [wallSide_two_klein h] at hw2
-  have hv := wallSide_two_vertexOne h
+  have hv := CompactFoldHypTriangle.wallSide_two_vertexOne h
   rw [wallSide_two_klein h] at hv
   have hv1re : σ.vertexOne.re = CompactShape.sideTanOne σ * Real.cos σ.θ₃ := by
     rw [σ.vertexOne_eq_ray, exp_ofReal_mul_I]
@@ -135,7 +135,7 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     exact mul_nonneg hk hzi
   have hw1 : 0 ≤ Real.sin σ.θ₃ * (klein z).re - Real.cos σ.θ₃ * (klein z).im := by
     have := hz.2 1
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_one_eq] at this
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.wallSide_one_eq] at this
     rw [klein, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
     convert mul_nonneg hk this using 1
     ring
@@ -182,7 +182,7 @@ theorem triangle_eq_closed : σ.triangle =
     refine ⟨?_, h2⟩
     rw [CompactShape.plane_hyp h]
     have : ‖z‖ ≤ max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) := by simpa using h1
-    simpa using lt_of_le_of_lt this (max_lt (sideOneThree_lt_one h) (sideTwoThree_lt_one h))
+    simpa using lt_of_le_of_lt this (max_lt (CompactFoldHypShape.sideOneThree_lt_one h) (CompactFoldHypShape.sideTwoThree_lt_one h))
 
 theorem isCompact_triangle : IsCompact σ.triangle := by
   rw [triangle_eq_closed h]
@@ -195,6 +195,6 @@ theorem isCompact_triangle : IsCompact σ.triangle := by
 
 end Hyp
 
-end HypFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

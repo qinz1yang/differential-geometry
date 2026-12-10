@@ -17,7 +17,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
@@ -25,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_prescribedCuspMeridianTop_of_loop_and_short_geodesic
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
@@ -53,7 +53,7 @@ theorem exists_prescribedCuspMeridianTop_of_loop_and_short_geodesic
           (q' : Fin (E'.truncation i').count) (loop : freeLoop Torus),
           Topology.IsEmbedding loop ∧
           ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop) ∧
-          DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+          DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
             ((E'.truncation i').cusp q').torusMetric (loopLift loop) ∧
           (∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
             e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) ∧
@@ -68,7 +68,7 @@ theorem exists_prescribedCuspMeridianTop_of_loop_and_short_geodesic
         (q' : Fin (E'.truncation i').count) (loop : freeLoop Torus),
         Topology.IsEmbedding loop →
         ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop) →
-        DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+        DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
           ((E'.truncation i').cusp q').torusMetric (loopLift loop) →
         (∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
           e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) →

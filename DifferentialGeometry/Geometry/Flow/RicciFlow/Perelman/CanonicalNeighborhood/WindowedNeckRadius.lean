@@ -13,9 +13,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -26,14 +25,14 @@ theorem exists_windowed_neck_transfer_threshold {alpha : ℝ}
     (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
         IsSolutionOn S D → ∀ (delta kappa : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S D x t),
         delta ≤ delta₀ →
         (∀ s ∈ Ioo (-modelDepth delta) 0,
           parabolicTime t (S.scalar t x) s ∈ D.regular) →
-        ∀ nk : StrongNeck W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (Geometry.Neck.neckModelTolerance alpha) W.model.basepoint 0,
+        ∀ nk : StrongNeck W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (Geometry.Neck.neckModelTolerance alpha) W.model.basepoint 0,
           ∃ nk' : StrongNeck S D (2 * alpha) x t,
             nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding := by
   have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
@@ -68,10 +67,10 @@ theorem exists_windowed_neck_transfer_threshold {alpha : ℝ}
     simp only [rescaledMetric, scaleMetric_inner, hscalar, parabolicTime, div_one, zero_add,
       one_mul]
   have houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-      nk.map y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
+      nk.map y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0)
         W.model.basepoint (modelRadius delta) := by
     intro y hy
-    have hh := hR W.model.M ancientTimeInterval W.model.S W.model.basepoint 0 nk y hy
+    have hh := hR W.model.M DifferentialGeometry.Geometry.Neck.ancientTimeInterval W.model.S W.model.basepoint 0 nk y hy
     rw [hmodel] at hh
     exact hh.trans (ENNReal.ofReal_le_ofReal hrad)
   exact W.exists_strongNeck_of_model hS hreg nk ha (by linarith) hdtol horder houter

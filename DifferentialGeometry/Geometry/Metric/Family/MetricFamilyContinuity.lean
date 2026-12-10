@@ -71,7 +71,7 @@ end DifferentialGeometry.Geometry.Metric
 namespace DifferentialGeometry
 
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 theorem exists_metricDerivNorm_le_of_metricSmoothUpTo {E H M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -94,10 +94,10 @@ theorem exists_metricDerivNorm_le_of_metricSmoothUpTo {E H M : Type*}
         {q : ℝ × M | metricDerivNorm j (normalizedMetricFamily G q.1)
           (normalizedMetricFamily G a) (normalizedMetricFamily G a) q.2 < ε} ∈
           𝓝[Icc a (a + ε0)] a ×ˢ 𝓝 x := by
-      have h := (continuousOn_metricDerivNorm_of_smoothMetricFamily b hNorm
+      have h := (DerivativeNorm.continuousOn_metricDerivNorm_of_smoothMetricFamily b hNorm
         (normalizedMetricFamily G a) (normalizedMetricFamily G a) j
         (a, x) ⟨⟨le_rfl, by linarith⟩, mem_univ x⟩).eventually_lt_const
-        (by simpa only [metricDerivNorm_self] using hε)
+        (by simpa only [DerivativeNorm.metricDerivNorm_self] using hε)
       simp only [nhdsWithin_prod_eq, nhdsWithin_univ] at h
       exact h
     have hprod : ∀ᶠ q in 𝓝[Icc a (a + ε0)] a ×ˢ 𝓝ˢ (univ : Set M),
@@ -155,7 +155,7 @@ theorem ricciTensor_eq_zero_of_tendsto_ricciTensor
 
 omit [IsManifold I 1 M] [CompleteSpace E] [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_ricciTensor_limit_of_locally_uniform_deriv
-    (D : RealTimeInterval)
+    (D : Analysis.TimeInterval.RealTimeInterval)
     (g : Nat -> Real -> SmoothRiemannianMetric I M) (gInf : Real -> SmoothRiemannianMetric I M)
     {x : M} (X Y : TangentSpace I x) {t0 : Real} (ht0 : t0 ∈ D.regular)
     {dInf : Real}
@@ -191,7 +191,7 @@ theorem hasDerivWithinAt_ricciTensor_limit_of_locally_uniform_deriv
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [IsManifold I 1 M] in
 theorem hasDerivWithinAt_ricciTensor_limit_of_stationary_sequence
-    (D : RealTimeInterval) {t0 : Real} (ht0 : t0 ∈ D.regular)
+    (D : Analysis.TimeInterval.RealTimeInterval) {t0 : Real} (ht0 : t0 ∈ D.regular)
     (hSeq : Nat -> SmoothRiemannianMetric I M) (hInf : SmoothRiemannianMetric I M)
     {x : M} (X Y : TangentSpace I x)
     (hfun : Tendsto (fun k : Nat => (hSeq k).inner x X Y) atTop (nhds (hInf.inner x X Y)))

@@ -18,10 +18,10 @@ variable {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)] [NeZero n]
 
 end DifferentialGeometry.Geometry.RoundSphereQuotient
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -30,10 +30,10 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private theorem sphereDiffeo_one_apply (q : Sphere 3) :
-    sphereDiffeo (n := 3)
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
       (1 : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)) q = q := by
   apply Subtype.ext
-  rw [sphereDiffeo_coe]
+  rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
   simp
 
 noncomputable def trivialRoundSphereQuotientSphereThree :
@@ -57,13 +57,13 @@ noncomputable def trivialRoundSphereQuotientSphereThree :
     (Diffeomorph.refl (𝓡 3) (Sphere 3) ∞).isLocalDiffeomorph x
 
 noncomputable def sphericalSpaceFormQuotientModelSphereThree :
-    SphericalSpaceFormQuotientModel Manifold.ThreeSpaceModel (Sphere 3) where
+    SphericalSpaceFormQuotientModel ThreeManifold.CapCore.ThreeSpaceModel (Sphere 3) where
   quotient := trivialRoundSphereQuotientSphereThree
   equiv := Diffeomorph.refl (𝓡 3) (Sphere 3) ∞
 
 theorem exists_subsingleton_deckGroup_sphericalSpaceFormQuotientModel_sphereThree :
-    ∃ P : SphericalSpaceFormQuotientModel Manifold.ThreeSpaceModel (Sphere 3), Subsingleton P.quotient.Γ :=
+    ∃ P : SphericalSpaceFormQuotientModel ThreeManifold.CapCore.ThreeSpaceModel (Sphere 3), Subsingleton P.quotient.Γ :=
   ⟨sphericalSpaceFormQuotientModelSphereThree,
     inferInstanceAs (Subsingleton PUnit)⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

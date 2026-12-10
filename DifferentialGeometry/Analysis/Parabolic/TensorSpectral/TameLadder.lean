@@ -5,13 +5,13 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.TameInterpolat
 public section
 
 noncomputable section
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
-open _root_.DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open _root_.DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open _root_.DifferentialGeometry.Analysis.Spectral
 open _root_.DifferentialGeometry.Analysis.Sobolev
 
@@ -31,15 +31,15 @@ theorem exists_secondOrderOperator_all_order_tame_ladder
       ∃ C : ℝ → ℕ → ℝ, (∀ R m, 0 ≤ C R m) ∧
         ∀ (T A : SmoothCcTensor g 0 2) (C₂ : SmoothCcTensor g 4 2) (R : ℝ),
           ‖smoothCcToTensorHs (I := I) (M := M) g ((a : ℝ) + 2) T‖ ≤ R →
-          A = operatorFieldApply (I := I) (M := M) g 4 2 C₂
-              (iteratedCovGrad (I := I) g 0 2 2 T) →
+          A = DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 C₂
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 T) →
           (∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g 4 2 x (C₂.toSection x) ≤
               (k₂ * (δ / (1 - δ) ^ 2)) ^ 2) →
           (∀ i : ℕ,
-            ‖iteratedCovGrad (I := I) g 4 2 i C₂‖ ^ 2 ≤
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 4 2 i C₂‖ ^ 2 ≤
               K₂ i * (1 + ∑ j ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) →
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) →
           ∀ m : ℕ,
             ‖smoothCcToTensorHs (I := I) (M := M) g (m : ℝ) A‖ ≤
               k₂ * (δ / (1 - δ) ^ 2) *

@@ -26,7 +26,7 @@ local instance closedCellDiskIsManifoldLift : IsManifold (𝓡∂ 2) ∞ (Closed
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 section General
@@ -68,7 +68,7 @@ theorem mfderiv_core_sideLift_comp_bijective
     let f : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
       (mfderiv IM X.C.model (X.sideLift j ∘ m) q).comp (L.symm : EuclideanSpace ℝ (Fin 3) →L[ℝ] EM)
     have hf : Injective f := hinj.comp L.symm.injective
-    have hfb := DifferentialGeometry.Analysis.ContinuousLinearMap.bijective_of_injective hf
+    have hfb := DifferentialGeometry.Analysis.FiniteDimensional.bijective_of_injective hf
     refine ⟨hinj, fun w => ?_⟩
     obtain ⟨v, hv⟩ := hfb.2 w
     exact ⟨L.symm v, hv⟩

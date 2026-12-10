@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped ENNReal Topology RealInnerProductSpace InnerProductSpace ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -134,7 +134,7 @@ theorem laplacian_lift {Ω : Set E2} (hΩ : IsOpen Ω) {v : E2 → ℝ} (hv : Co
       Real.contDiff_cos.contDiffAt.comp x
         ((contDiff_const.mul (EuclideanSpace.proj (2 : Fin 3) : E3 →L[ℝ] ℝ).contDiff).contDiffAt)
     exact h1.mul h2
-  rw [laplacian_eq_sum_euclidean_fderiv hlift, laplacian_eq_sum_euclidean_fderiv hvx,
+  rw [Sobolev.Euclidean.laplacian_eq_sum_euclidean_fderiv hlift, Sobolev.Euclidean.laplacian_eq_sum_euclidean_fderiv hvx,
     Fin.sum_univ_three, Fin.sum_univ_two]
   rw [(hasFDerivAt_fderiv_lift_apply hΩ hv k hx (EuclideanSpace.single 0 1)).fderiv,
     (hasFDerivAt_fderiv_lift_apply hΩ hv k hx (EuclideanSpace.single 1 1)).fderiv,
@@ -185,4 +185,4 @@ theorem eq_zero_of_nonneg {Ω : Set E2} (hΩ : IsOpen Ω) (hΩc : IsPreconnected
     {p : E2} (hp : p ∈ Ω) (hz : v p = 0) : ∀ x ∈ Ω, v x = 0 := by
   exact eq_zero_of_nonneg_of_laplacian_eq_mul hΩ hΩc hv hv0 hcM hlap hp hz
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean

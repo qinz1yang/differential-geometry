@@ -12,7 +12,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -20,20 +19,20 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
 theorem zero_base_function_smooth {κ : Type} [Fintype κ] (t : κ)
-    (w : BlockSpace (fun _ : κ => ℝ²)) (hw : (w t).snd ≠ 0) :
-    ContDiffAt ℝ ∞ (fun z : BlockSpace (fun _ : κ => ℝ²) => ((z t).fst : ℝ²) 0 / (z t).snd - 2 / 5)
+    (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)) (hw : (w t).snd ≠ 0) :
+    ContDiffAt ℝ ∞ (fun z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²) => ((z t).fst : ℝ²) 0 / (z t).snd - 2 / 5)
       w := by
-  have hu : ContDiffAt ℝ ∞ (fun z : BlockSpace (fun _ : κ => ℝ²) => ((z t).fst : ℝ²) 0) w :=
+  have hu : ContDiffAt ℝ ∞ (fun z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²) => ((z t).fst : ℝ²) 0) w :=
     (((EuclideanSpace.proj (0 : Fin 2)).comp
       (blockVectorCLM (V := fun _ : κ => ℝ²) t)).contDiff).contDiffAt
-  have hv : ContDiffAt ℝ ∞ (fun z : BlockSpace (fun _ : κ => ℝ²) => (z t).snd) w :=
+  have hv : ContDiffAt ℝ ∞ (fun z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²) => (z t).snd) w :=
     ((blockMarkerCLM (V := fun _ : κ => ℝ²) t).contDiff).contDiffAt
   exact (hu.div hv hw).sub contDiffAt_const
 
@@ -122,7 +121,7 @@ theorem StageChain.zero_face_saturated
         ((C.E q (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 ≤
           2 / 5 * (C.E q (.inr (.inr (.inr (.inl k))))).snd)) := by
   have hk : C.E p (.inr (.inr (.inr (.inl k)))) = C.E q (.inr (.inr (.inr (.inl k)))) := by
-    have := congrArg (fun z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) =>
+    have := congrArg (fun z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) =>
       z (.inr (.inr (.inr (.inl k))))) hpq
     simp only [gafStageQ_starProjection_zeroTag P st k] at this
     exact this

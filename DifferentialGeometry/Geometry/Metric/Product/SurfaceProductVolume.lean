@@ -38,7 +38,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric
 
 open MeasureTheory Set
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -87,7 +87,7 @@ end DifferentialGeometry.Geometry.Metric
 namespace DifferentialGeometry.Geometry.Metric
 
 open MeasureTheory Set
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

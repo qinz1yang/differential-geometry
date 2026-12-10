@@ -19,8 +19,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -49,7 +49,7 @@ theorem eventually_dist_expMap_smul_le (hr : 1 ≤ r)
     ∀ᶠ s in 𝓝[>] (0 : ℝ), dist (g.expMap (⟨o, s • u⟩ : TangentBundle I M))
         (g.expMap (⟨o, s • v⟩ : TangentBundle I M)) ≤
       s * (Real.sqrt (g.inner o (u - v) (u - v)) + ε) := by
-  set N := DifferentialGeometry.Geometry.Collapse.finiteMetricSeminormAt g o with hN
+  set N := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finiteMetricSeminormAt g o with hN
   have hNapp (w : E) : N w = Real.sqrt (g.inner o w w) := rfl
   rw [← hNapp]
   set L := N (u - v) with hL
@@ -70,7 +70,7 @@ theorem eventually_dist_expMap_smul_le (hr : 1 ≤ r)
       nlinarith
     nlinarith
   obtain ⟨ρ, hρ, -, hlip⟩ :=
-    DifferentialGeometry.Geometry.Collapse.exists_ball_dist_chart_symm_le_finite g hnorm o hκ1
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_ball_dist_chart_symm_le_finite g hnorm o hκ1
   have hf := g.hasFDerivAt_extChartAt_expMap_zero hr o
   have hexp0 : g.expMap (⟨o, 0⟩ : TangentBundle I M) = o := g.expMap_zero hr o
   have hray (w : E) : HasDerivAt
@@ -91,7 +91,7 @@ theorem eventually_dist_expMap_smul_le (hr : 1 ≤ r)
     simpa only [zero_add, hD0, sub_zero] using h
   have hNev : ∀ᶠ s in 𝓝[>] (0 : ℝ), N (s⁻¹ • D s) < L + ε₁ := by
     have hNc : Continuous fun w : E => N w :=
-      DifferentialGeometry.Geometry.Collapse.continuous_finiteMetricSeminormAt g o
+      DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.continuous_finiteMetricSeminormAt g o
     exact ((hNc.tendsto _).comp hslope).eventually (gt_mem_nhds (by linarith))
   have hsmul (w : E) : Tendsto (fun s : ℝ => s • w) (𝓝[>] 0) (𝓝 0) := by
     have h : Tendsto (fun s : ℝ => s • w) (𝓝 0) (𝓝 ((0 : ℝ) • w)) :=

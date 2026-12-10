@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 public section
 
 open Set Function
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Geometry.Boundary
 open scoped Manifold ContDiff Topology
 

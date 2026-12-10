@@ -6,17 +6,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Ham
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -24,18 +20,18 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hcapS_restrict_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hcapS_restrict_of_records {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (records : CutoffRecords F q)
     (hwin : ∀ n i b, ((records n i).static b).hasCanonicalWindow) {ε₀ : ℝ}
     (hacc : q.modelAccuracy ≤ ε₀) (hord : 2 ≤ q.modelOrder)
-    (hD : 4 * StandardCap.transitionEnd + 6 ≤ q.modelRadius) :
+    (hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ q.modelRadius) :
     ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex),
-        ∃ (fixed : StaticCapScaffold) (m : ℕ) (η : ℝ)
-          (S : (H.event i).PresentedStaticCap fixed (4 * StandardCap.transitionEnd + 6) m η b),
+        ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (m : ℕ) (η : ℝ)
+          (S : (H.event i).PresentedStaticCap fixed (4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6) m η b),
           η ≤ ε₀ ∧ 2 ≤ m ∧ S.hasCanonicalWindow := by
-  have hte := StandardCap.transitionEnd_pos
-  have hD' : 0 < 4 * StandardCap.transitionEnd + 6 := by positivity
+  have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
+  have hD' : 0 < 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 := by positivity
   intro n H i b
   exact ⟨q.fixed, 2, ε₀,
     ((records n i).static b).restrictCanonicalWindow (hwin n i b) hD' hD hord hacc, le_rfl,
@@ -45,7 +41,7 @@ theorem hcapS_restrict_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem smallVolWindow_of_hext (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
       {pBase q : CutoffParameters} {A : ℝ}, 0 < A →
       CollarWindowSupply.{u} pBase → ModelConstraintsSupply pBase εProf.{u} →
       q.modelRadius = pBase.modelRadius → q.modelOrder = pBase.modelOrder →
@@ -57,11 +53,11 @@ theorem smallVolWindow_of_hext (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
       LocalKappaWideSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius →
       ∃ κ'' : ℝ, 0 < κ'' ∧ LocalKappaWindowAt F (fun _ => 0) A κ'' := by
   obtain ⟨ε₀, hε₀, hE⟩ := localKappaWindow_zero_of_wide_window_late.{u}
-    (4 * StandardCap.transitionEnd + 6) le_rfl ε C1 C2 N hN
+    (4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6) le_rfl ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F pBase q A hA hP3 hprof hrad hord hacc hacc₀ records hlink hδanti hρanti hcanon hdeg
     hwide
-  have hD : 4 * StandardCap.transitionEnd + 6 ≤ q.modelRadius := by
+  have hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ q.modelRadius := by
     rw [hrad]
     exact four_transitionEnd_le_modelRadius hP3
   have hord2 : 2 ≤ q.modelOrder := by

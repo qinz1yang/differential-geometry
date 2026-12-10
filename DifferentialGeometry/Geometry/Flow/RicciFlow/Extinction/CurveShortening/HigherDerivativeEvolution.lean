@@ -3,25 +3,27 @@ module
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.IteratedDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
 public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] {D : RealTimeInterval} {a b s u : ℝ}
+    [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
-namespace CurveMap
+
 
 theorem iteratedDs_curvature_forcing_succ
-    (B : RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (m : ℕ) (x t : ℝ) (ht : t ∈ Icc s u) :
     let g := B.family.metric
@@ -66,14 +68,14 @@ theorem iteratedDs_curvature_forcing_succ
     rw [hc.equation x t ht, hX, riemannVector_eq_riemannOp, riemannVector_eq_riemannOp, map_smul, smul_apply]
   have hP : connectionVariation B.family (Icc s u) t (c.lift x t) (c.X x t) (V m x t) =
       c.speed g x t • connectionVariation B.family (Icc a b) t (c.lift x t) (c.unitTangent g x t) (V m x t) := by
-    rw [connectionVariation_congr_set B hsu hwindow t ht, hX,
-      (connectionVariation_tensor B t (hwindow ht) (c.lift x t)).2.2]
+    rw [RicciFlow.Extinction.CurveShortening.connectionVariation_congr_set B hsu hwindow t ht, hX,
+      (RicciFlow.Extinction.CurveShortening.connectionVariation_tensor B t (hwindow ht) (c.lift x t)).2.2]
   rw [hRm, hP, ← smul_add, smul_smul, inv_mul_cancel₀ hvpos.ne', one_smul] at hcomm
   rw [hsucc m, hsucc (m + 2), hcomm, hsum]
   module
 
 theorem iteratedDs_curvature_forcing_pairing_succ
-    (B : RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (W : c.Field (I := I)) (hW : W.SmoothOn (I := I) (Icc s u))
     (m : ℕ) (x t : ℝ) (ht : t ∈ Icc s u) :
@@ -107,10 +109,10 @@ theorem iteratedDs_curvature_forcing_pairing_succ
   have hforce := c.iteratedDs_curvature_forcing_succ B hsu hwindow hc m x t ht
   have hh := congrArg (fun Z => (g t).inner (c.lift x t) Z (W x t)) hforce
   simp only [map_add, add_apply, map_smul, smul_apply, smul_eq_mul] at hh
-  rw [inner_riemannVector_eq_rm04 B.family, rfs_csf_connection B t (hwindow ht)] at hh
+  rw [inner_riemannVector_eq_rm04 B.family, RicciFlow.Extinction.CurveShortening.rfs_csf_connection B t (hwindow ht)] at hh
   change (g t).inner (c.lift x t) (R (m + 1) x t) (W x t) = _
   rw [hh, hds]
   ring
 
-end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

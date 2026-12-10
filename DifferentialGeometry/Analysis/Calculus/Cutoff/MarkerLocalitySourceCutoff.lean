@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff BigOperators
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Analysis.Calculus.Cutoff
 
 section Gate
 
@@ -388,4 +388,4 @@ theorem markerLocalitySourceCutoff_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ �
 
 end Row
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Analysis.Calculus.Cutoff

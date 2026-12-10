@@ -9,33 +9,33 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.ProjectiveSpace
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Cylinder" => SphereTwo × ℝ
 
 abbrev cylinderDiagonalSetoid : Setoid Cylinder :=
-  MulAction.orbitRel Geometry.cylinderDiagonalGroup Cylinder
+  MulAction.orbitRel CylinderQuotient.cylinderDiagonalGroup Cylinder
 
-abbrev CylinderDiagonalQuotient := Geometry.CylinderDiagonalQuotient
+abbrev CylinderDiagonalQuotient := CylinderQuotient.CylinderDiagonalQuotient
 
 namespace CylinderDiagonalQuotient
 
-def proj : Cylinder → CylinderDiagonalQuotient := Geometry.cylinderDiagonalQuotientMap
+def proj : Cylinder → CylinderDiagonalQuotient := CylinderQuotient.cylinderDiagonalQuotientMap
 
 theorem proj_eq_iff (p q : Cylinder) : proj p = proj q ↔ q = p ∨ q = (-p.1, -p.2) := by
-  change Geometry.cylinderDiagonalQuotientMap p = Geometry.cylinderDiagonalQuotientMap q ↔ _
-  rw [eq_comm, Geometry.cylinderDiagonalQuotientMap_eq_iff]
+  change CylinderQuotient.cylinderDiagonalQuotientMap p = CylinderQuotient.cylinderDiagonalQuotientMap q ↔ _
+  rw [eq_comm, ProjectiveSpace.cylinderDiagonalQuotientMap_eq_iff]
   rfl
 
 theorem continuous_proj : Continuous proj :=
-  Geometry.cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff.continuous
+  ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff.continuous
 
 theorem surjective_proj : Function.Surjective proj :=
-  Geometry.cylinderDiagonalQuotientMap_surjective
+  ProjectiveSpace.cylinderDiagonalQuotientMap_surjective
 
 theorem isOpenMap_proj : IsOpenMap proj :=
-  Geometry.cylinderDiagonalQuotientMap_isLocalDiffeomorph.isOpenMap
+  ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph.isOpenMap
 
 theorem exists_homeomorph {M : Type*} [TopologicalSpace M]
     (pi : Cylinder → M) (hcontinuous : Continuous pi) (hopen : IsOpenMap pi)
@@ -53,6 +53,6 @@ theorem exists_homeomorph {M : Type*} [TopologicalSpace M]
 
 end CylinderDiagonalQuotient
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.ProjectiveSpace
 
 end

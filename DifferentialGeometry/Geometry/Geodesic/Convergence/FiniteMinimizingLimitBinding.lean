@@ -12,14 +12,14 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -102,7 +102,7 @@ theorem exists_finite_cheeger_gromov_limit_with_direction_limits
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R) :
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
       letI := mN
@@ -148,7 +148,7 @@ theorem exists_finite_cheeger_gromov_limit_with_direction_limits
                 ((j (ψ i)).symm : X (φ (ψ i)) → N) (j (ψ i) (x (ψ i))) (w (ψ i))⟩ :
                 TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N)) atTop (𝓝 v) := by
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
-      hcov⟩ := exists_finite_cheeger_gromov_limit n K hn (by omega) hr hv A hA g hmetric p hvol hcurv
+      hcov⟩ := Compactness.CheegerGromov.Finite.exists_finite_cheeger_gromov_limit n K hn (by omega) hr hv A hA g hmetric p hvol hcurv
   let := mN
   let := cN
   have := hMN
@@ -206,4 +206,4 @@ theorem exists_subseq_basepoint_direction_limit_of_finite_cheeger_gromov {n K : 
       rw [(hpt i).2]
       exact hw i)
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

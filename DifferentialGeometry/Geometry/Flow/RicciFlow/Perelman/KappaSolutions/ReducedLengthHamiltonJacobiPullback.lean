@@ -12,13 +12,13 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
@@ -89,7 +89,7 @@ private theorem hamiltonian_rescaled_pullback
       intro v
       rfl
     exact congrArg (fun A : TangentSpace J x →L[ℝ] ℝ =>
-      metricSharp g x A.toLinearMap) hmv
+      DifferentialGeometry.Geometry.Metric.metricSharp g x A.toLinearMap) hmv
   change g.inner x
     (gradientFun g (fun y => phi theta (Φ.symm (Φ y))) x)
     (gradientFun g (fun y => phi theta (Φ.symm (Φ y))) x) = _ at hnorm
@@ -324,7 +324,7 @@ theorem ancient_redLength_hamilton_jacobi_upper_test_of_local_pullback_metric
     have h := metricScalarAt_eq_of_partialDiffeomorph_inner g
       (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.metric (-(c * theta)))) Φ U hU
       (by intro y hy v w; rw [scaleMetric_inner]; exact hg y hy v w) hx
-    simpa only [metricScalarAt_scaleMetric, inv_inv, SolutionFamily.scalar] using h
+    simpa only [metricScalarAt_scaleMetric, inv_inv, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using h
   have h := ancient_redLength_hamilton_jacobi_upper_test_pullback
     F hF p Φ (hU hx) hc htheta g (hg x hx) phi hphi htest
   rw [hscalar]
@@ -352,7 +352,7 @@ theorem ancient_redLength_hamilton_jacobi_lower_test_of_local_pullback_metric
     have h := metricScalarAt_eq_of_partialDiffeomorph_inner g
       (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.metric (-(c * theta)))) Φ U hU
       (by intro y hy v w; rw [scaleMetric_inner]; exact hg y hy v w) hx
-    simpa only [metricScalarAt_scaleMetric, inv_inv, SolutionFamily.scalar] using h
+    simpa only [metricScalarAt_scaleMetric, inv_inv, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using h
   have h := ancient_redLength_hamilton_jacobi_lower_test_pullback
     F hF p Φ (hU hx) hc htheta g (hg x hx) phi hphi htest
   rw [hscalar]

@@ -18,7 +18,7 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem discAngle_sector {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ Real.pi / 2)
     (hpos : 0 < ‖w‖ + w.re) (h1 : 0 ≤ w.im) (h2 : 0 ≤ -(exp (-((θ : ℂ) * I)) * w).im) :
@@ -28,7 +28,7 @@ theorem discAngle_sector {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ Rea
       (-(exp (-((θ : ℂ) * I)) * w).im = 0 → discAngle w = θ) := by
   have hw0 := Complex.ne_zero_of_pos_norm_add_re hpos
   have hS : 0 < ‖w‖ := norm_pos_iff.2 hw0
-  have hm : discAngle w ∈ Set.Ioo (-Real.pi) Real.pi := halfArg_mem _ _ _
+  have hm : discAngle w ∈ Set.Ioo (-Real.pi) Real.pi := Analysis.Complex.halfArg_mem _ _ _
   have hp := halfArg_polar_self hw0 hpos
   set φ := discAngle w with hφ
   have him : w.im = ‖w‖ * Real.sin φ := by
@@ -76,12 +76,12 @@ theorem discAngle_sector {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ Rea
     rw [him2] at h
     nlinarith
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -427,6 +427,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.mem_goodSet {
 
 end DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -10,24 +10,23 @@ public import DifferentialGeometry.Topology.Homotopy.LoopModel.Defs
 public section
 
 noncomputable section
-open DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
-theorem SmoothWeaklyMonotoneCircleMap.exists_angle_parameter
+theorem exists_angle_parameter
     (sigma : SmoothWeaklyMonotoneCircleMap) :
     ∃ φ : ℝ → ℝ, ContDiff ℝ ∞ φ ∧ Monotone φ ∧
       (∀ θ, φ (θ + 2 * Real.pi) = φ θ + 1) ∧
-      (∀ θ, (φ θ : Surgery.Topology.Circle) =
-        sigma.map ((θ / (2 * Real.pi) : ℝ) : Surgery.Topology.Circle)) := by
+      (∀ θ, (φ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
+        sigma.map ((θ / (2 * Real.pi) : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
   refine ⟨fun θ => sigma.lift (θ / (2 * Real.pi)),
     sigma.smooth_lift.comp (contDiff_id.div_const _), ?_, ?_, ?_⟩
   · intro a b hab
@@ -39,6 +38,6 @@ theorem SmoothWeaklyMonotoneCircleMap.exists_angle_parameter
     rw [hθ, sigma.increment]
   · intro θ
     exact (sigma.lift_eq (θ / (2 * Real.pi))).symm.trans (congrArg (fun r : ℝ =>
-      sigma.map (r : Surgery.Topology.Circle)) (by ring))
+      sigma.map (r : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (by ring))
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap

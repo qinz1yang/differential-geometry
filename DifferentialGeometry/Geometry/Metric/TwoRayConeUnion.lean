@@ -7,14 +7,14 @@ public import DifferentialGeometry.Topology.MetricSpace.IsometryEquiv
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.TwoRayConeData
 
 open Set
 open scoped NNReal InnerProductSpace
 
 variable {X : Type*} [MetricSpace X]
 
-namespace TwoRayConeData
+
 
 variable {p : X} (C : TwoRayConeData p)
 
@@ -83,5 +83,5 @@ noncomputable def ofPairUnionIsometries (p : X) (rays : Set (ℝ≥0 → X))
     rw [heγ, heη] at hh
     exact hh.symm
 
-end TwoRayConeData
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.TwoRayConeData

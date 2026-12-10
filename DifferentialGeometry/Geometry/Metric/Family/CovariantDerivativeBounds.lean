@@ -12,15 +12,13 @@ public section
 noncomputable section
 
 open Set Filter Bundle Manifold
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Coordinates
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff BigOperators Topology
 
-namespace DifferentialGeometry.Geometry.Tensor
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -31,9 +29,9 @@ private theorem tensor_iterCov_components_contMDiffOn
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    {r : ℕ} (A : Tensor0SField (I := I) (M := M) ∞ r)
+    {r : ℕ} (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ r)
     (x₀ : M) (k : ℕ) (n : Fin (r + k) → CoordinateIdx (𝕜 := ℝ) E) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => iterCov (g p.1) r A k p.2
@@ -48,7 +46,7 @@ private theorem tensor_iterCov_components_contMDiffOn
     intro n p hp
     have hx : p.2 ∈ coordinateFrameSet (I := I) x₀ :=
       chartLeviCivitaGoodSet_mem_baseSet hp.2
-    have he := DifferentialGeometry.TensorMultilinear.contMDiffAt_section_apply
+    have he := DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiffAt_section_apply
       (T := fun y : M => A y) (A.contMDiff p.2)
       (fun a : Fin r => coordinateFrameAt (I := I) x₀ (n a))
       (fun a => (coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffAt
@@ -57,7 +55,7 @@ private theorem tensor_iterCov_components_contMDiffOn
   have hc := Metric.Convergence.iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
     (chartLeviCivitaGoodSet_isOpen (I := I) x₀) (coordinateFrameAt (I := I) x₀)
     (fun i => ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn i).mono hsub)
-    (fun t x => christoffelSymbolInFrame (leviCivitaConnection (g t))
+    (fun t x => Connection.christoffelSymbolInFrame (leviCivitaConnection (g t))
       (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x)
     (fun _ => frameComp0S A (coordinateFrameAt (I := I) x₀))
     (fun i j l => _root_.DifferentialGeometry.Geometry.Metric.connectionComponents_contMDiffOn g J hgram hJ x₀ i j l)
@@ -72,9 +70,9 @@ private theorem tensor_iterCov_normSq_contMDiffOn
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    {r : ℕ} (A : Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ) :
+    {r : ℕ} (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => normSq0S (g p.1) p.2 (r + k)
         (iterCov (g p.1) r A k p.2))
@@ -84,7 +82,7 @@ private theorem tensor_iterCov_normSq_contMDiffOn
   let u := chartLeviCivitaGoodSet (I := I) p.2
   let frame := coordinateFrameAt (I := I) p.2
   let inv := fun q : ℝ × M => fun i j : CoordinateIdx (𝕜 := ℝ) E =>
-    inverseMetricFlatModelInChartComponent (g q.1) p.2 i j (extChartAt I p.2 q.2)
+    MetricCompatibility.inverseMetricFlatModelInChartComponent (g q.1) p.2 i j (extChartAt I p.2 q.2)
   let comp := fun q : ℝ × M => fun n : Fin (r + k) → CoordinateIdx (𝕜 := ℝ) E =>
     iterCov (g q.1) r A k q.2
       (frameTuple frame q.2 n)
@@ -105,7 +103,7 @@ private theorem tensor_iterCov_normSq_contMDiffOn
     intro q hq
     have hx := chartLeviCivitaGoodSet_mem_baseSet hq.2
     rw [normSq0S_eq_coord (g q.1) q.2 (r + k) (coordinateFrameAtBasis (I := I) p.2 hx)
-      (inv q) (gInvBasisAt (g q.1) p.2 hx)]
+      (inv q) (MetricCompatibility.gInvBasisAt (g q.1) p.2 hx)]
     have hb (slots : Fin (r + k) → CoordinateIdx (𝕜 := ℝ) E) :
         (fun j => coordinateFrameAtBasis (I := I) p.2 hx (slots j)) = frameTuple frame q.2 slots := by
       funext j
@@ -120,9 +118,9 @@ private theorem tensor_iterCov_normSq_contMDiffOn
   exact ⟨hq.1, hqu⟩
 
 theorem contMDiffOn_normSq_iterCov
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
-    {r : ℕ} (A : Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ) :
+    {r : ℕ} (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M =>
         normSq0S (g p.1) p.2 (r + k) (iterCov (g p.1) r A k p.2))
@@ -139,9 +137,9 @@ theorem contMDiffOn_normSq_iterCov
   exact tensor_iterCov_normSq_contMDiffOn g D.regular D.regular_isOpen.uniqueDiffOn hgram A k
 
 theorem exists_pos_bound_iterCov_on_compact_time
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
-    {r : ℕ} (A : Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ)
+    {r : ℕ} (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ)
     {K : Set ℝ} {L : Set M} (hK : IsCompact K) (hL : IsCompact L)
     (hKreg : K ⊆ D.regular) :
     ∃ C : ℝ, 0 < C ∧ ∀ t ∈ K, ∀ x ∈ L,
@@ -157,14 +155,14 @@ theorem exists_pos_bound_iterCov_on_compact_time
   exact hh.trans (le_max_right _ _)
 
 theorem exists_pos_bound_iterCov_scalar_on_compact
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (k : ℕ)
     {K : Set ℝ} {L : Set M} (hK : IsCompact K) (hL : IsCompact L)
     (hKreg : K ⊆ D.regular) :
     ∃ C : ℝ, 0 < C ∧ ∀ t ∈ K, ∀ x ∈ L,
       Real.sqrt (normSq0S (g t) x (0 + k)
-        (iterCov (g t) 0 (Tensor0SField.fromScalarField ∞ f hf) k x)) ≤ C :=
-  exists_pos_bound_iterCov_on_compact_time hg (Tensor0SField.fromScalarField ∞ f hf) k hK hL hKreg
+        (iterCov (g t) 0 (TensorField.Coordinates.Field.Tensor0SField.fromScalarField ∞ f hf) k x)) ≤ C :=
+  exists_pos_bound_iterCov_on_compact_time hg (TensorField.Coordinates.Field.Tensor0SField.fromScalarField ∞ f hf) k hK hL hKreg
 
-end DifferentialGeometry.Geometry.Tensor
+end DifferentialGeometry.Geometry.Metric.Family

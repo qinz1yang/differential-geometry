@@ -45,7 +45,7 @@ theorem locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
     LocallyLipschitzOn (Ioi (0 : ℝ) ×ˢ (extChartAt I α).target)
       (fun q : ℝ × E => perelmanDensity n q.1
         (fun x => ell (x, projIcc a b hab q.1)) ((extChartAt I α).symm q.2)) := by
-  have h := Geometry.Riemannian.locallyLipschitzOn_comp_extChartAt_symm_of_spacetime_bounds g p hab ell hell α
+  have h := DifferentialGeometry.Geometry.Metric.ChartLipschitz.locallyLipschitzOn_comp_extChartAt_symm_of_spacetime_bounds g p hab ell hell α
   exact locallyLipschitzOn_perelmanDensity LipschitzWith.prod_fst.locallyLipschitz.locallyLipschitzOn
     (h.mono (Set.prod_mono (subset_univ _) Subset.rfl)) (fun _ hx => hx.1) n
 

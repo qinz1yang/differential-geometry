@@ -13,12 +13,12 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.SmoothPullbackMetricTensor
 
-open Bundle
+
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
@@ -30,7 +30,7 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ 
   [T2Space (TangentBundle I N)]
 
 omit [Module.Finite ℝ E] in
-theorem SmoothPullbackMetricTensor.tensor_sub_metricTensorField_apply_le_of_normalChartAt
+theorem tensor_sub_metricTensorField_apply_le_of_normalChartAt
     [Module.Finite ℝ E] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
     {F : M → N} {p : M}
@@ -50,13 +50,13 @@ theorem SmoothPullbackMetricTensor.tensor_sub_metricTensorField_apply_le_of_norm
     (hB : ∀ v' w' : E,
       |h.inner (F p) v' w' - g.inner p v' w'| ≤ η * (‖v'‖ * ‖w'‖))
     (v w : TangentSpace I p) :
-    |(hpb.tensor p - Tensor0SBundle.metricTensorField (I := I) g p)
+    |(hpb.tensor p - Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g p)
         (fun a : Fin 2 => if a = 0 then v else w)| ≤
       ((‖h.inner (F p)‖ * ε * (2 + ε)) + η) * (‖v‖ * ‖w‖) := by
-  have hsub : (hpb.tensor p - Tensor0SBundle.metricTensorField (I := I) g p)
+  have hsub : (hpb.tensor p - Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g p)
       (fun a : Fin 2 => if a = 0 then v else w) =
         hpb.tensor p (fun a : Fin 2 => if a = 0 then v else w) -
-          Tensor0SBundle.metricTensorField (I := I) g p
+          Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g p
             (fun a : Fin 2 => if a = 0 then v else w) := rfl
   have hpba := hpb.tensor_apply p (fun a : Fin 2 => if a = 0 then v else w)
   norm_num at hpba
@@ -68,9 +68,9 @@ theorem SmoothPullbackMetricTensor.tensor_sub_metricTensorField_apply_le_of_norm
   have hmw : mfderiv I I F p w = A w :=
     DFunLike.congr_fun
       (NormalCoordinates.mfderiv_eq_fderiv_normalChartAt (I := I) g h F p hF heq) w
-  rw [hsub, hpba, hmv, hmw, Tensor0SBundle.metricTensorField_apply]
+  rw [hsub, hpba, hmv, hmw, Connection.MetricCompatibility.Tensor.metricTensorField_apply]
   norm_num
-  have h1 := bilinPerturb (B := h.inner (F p)) (A := A) v w
+  have h1 := Analysis.Estimates.bilinPerturb (B := h.inner (F p)) (A := A) v w
   have h2 := hB v w
   have hAle : ‖A‖ ≤ 1 + ε := by
     calc
@@ -98,7 +98,7 @@ theorem SmoothPullbackMetricTensor.tensor_sub_metricTensorField_apply_le_of_norm
     _ = ((‖h.inner (F p)‖ * ε * (2 + ε)) + η) * (‖v‖ * ‖w‖) := by ring
 
 omit [Module.Finite ℝ E] in
-theorem SmoothPullbackMetricTensor.metricTensorErrorNorm_le_of_normalChartAt
+theorem metricTensorErrorNorm_le_of_normalChartAt
     [Module.Finite ℝ E] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
     {F : M → N} {p : M}
@@ -118,26 +118,26 @@ theorem SmoothPullbackMetricTensor.metricTensorErrorNorm_le_of_normalChartAt
       - ContinuousLinearMap.id ℝ E‖ ≤ ε)
     (hB : ∀ v' w' : E,
       |h.inner (F p) v' w' - g.inner p v' w'| ≤ η * (‖v'‖ * ‖w'‖)) :
-    metricTensorErrorNorm (I := I) hpb.tensor g p ≤
+    DifferentialGeometry.Geometry.Metric.Convergence.metricTensorErrorNorm (I := I) hpb.tensor g p ≤
       (Module.finrank ℝ (TangentSpace I p) : ℝ) *
         (((‖h.inner (F p)‖ * ε * (2 + ε)) + η) *
           ((Real.sqrt c)⁻¹ * (Real.sqrt c)⁻¹)) := by
   obtain ⟨basis, hON, hbd⟩ :=
-    Tensor0SBundle.exists_orthonormal_basis_norm_le_of_coercive
+    DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.exists_orthonormal_basis_norm_le_of_coercive
       (I := I) g p hc hlow
-  have hinv := Tensor0SBundle.metricInverseInBasis_of_orthonormal
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
     (I := I) g basis hON
   have hε0 : 0 ≤ ε := le_trans (norm_nonneg _) hA
   have hs0 : (0 : ℝ) ≤ (Real.sqrt c)⁻¹ := inv_nonneg.mpr (Real.sqrt_nonneg _)
   have hc0 : 0 ≤ (((‖h.inner (F p)‖ * ε * (2 + ε)) + η) *
       ((Real.sqrt c)⁻¹ * (Real.sqrt c)⁻¹)) := by positivity
-  have hmain := Tensor0SBundle.sqrt_normSq0S_le_card_of_component_bound
+  have hmain := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sqrt_normSq0S_le_card_of_component_bound
     (I := I) g p 2 basis hinv
-    (hpb.tensor p - Tensor0SBundle.metricTensorField (I := I) g p)
+    (hpb.tensor p - Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g p)
     (((‖h.inner (F p)‖ * ε * (2 + ε)) + η) *
       ((Real.sqrt c)⁻¹ * (Real.sqrt c)⁻¹)) hc0 (by
         intro slots
-        rw [Tensor0SBundle.component0S_apply]
+        rw [TensorField.Coordinates.component0S_apply]
         have hslots :
             (fun a : Fin 2 => if a = 0 then basis (slots 0) else basis (slots 1)) =
               fun a : Fin 2 => basis (slots a) := by
@@ -152,9 +152,9 @@ theorem SmoothPullbackMetricTensor.metricTensorErrorNorm_le_of_normalChartAt
           mul_le_mul (hbd (slots 0)) (hbd (slots 1)) (norm_nonneg _) hs0
         have hcoefnn : 0 ≤ (‖h.inner (F p)‖ * ε * (2 + ε)) + η := by positivity
         exact happly.trans (mul_le_mul_of_nonneg_left hbb hcoefnn))
-  change Real.sqrt (Tensor0SBundle.normSq0S (I := I) g p 2
-      (hpb.tensor p - Tensor0SBundle.metricTensorField (I := I) g p)) ≤ _
+  change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g p 2
+      (hpb.tensor p - Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g p)) ≤ _
   simpa [Fintype.card_congr, Nat.cast_pow, Real.sqrt_sq_eq_abs] using hmain
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.SmoothPullbackMetricTensor

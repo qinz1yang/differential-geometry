@@ -97,8 +97,8 @@ theorem gradFun_height_eq_cylinderAxis (g : SmoothRiemannianMetric I M) (x : M �
     exact (ne_of_gt (m.pos x z hn)) hz
   exact sub_eq_zero.mp he
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem cylinder_height_enorm_le (g : SmoothRiemannianMetric I M)
     (q : M × ℝ) (v : TangentSpace (I.prod 𝓘(ℝ)) q) :
     letI : RiemannianBundle (TangentSpace (I.prod 𝓘(ℝ)) : M × ℝ → Type _) :=
@@ -125,8 +125,8 @@ private theorem cylinder_height_enorm_le (g : SmoothRiemannianMetric I M)
       rw [← ofReal_norm, norm_eq_sqrt_real_inner]
       rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem edist_snd_le_riemannianEDist_cylinderMetric (g : SmoothRiemannianMetric I M)
     (x y : M × ℝ) :
     edist x.2 y.2 ≤ riemannianEDistOf (cylinderMetric g) x y := by

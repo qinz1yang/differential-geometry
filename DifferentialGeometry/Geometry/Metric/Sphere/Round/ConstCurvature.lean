@@ -35,17 +35,17 @@ theorem metricRm04_round_invariant
     (e : E ≃ₗᵢ[ℝ] E) (x : sphere (0 : E) 1)
     (X Y Z W : TangentSpace (𝓡 n) x) :
     metricRm04StandardAt (roundMetric (E := E) (n := n)) x X Y Z W
-      = metricRm04StandardAt (roundMetric (E := E) (n := n)) (sphereDiffeo (n := n) e x)
-          (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) x X)
-          (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) x Y)
-          (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) x Z)
-          (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) x W) := by
+      = metricRm04StandardAt (roundMetric (E := E) (n := n)) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e x)
+          (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) x X)
+          (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) x Y)
+          (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) x Z)
+          (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) x W) := by
   by_cases hn : n = 0
   · subst n
     let : Subsingleton (TangentSpace (𝓡 0) x) := by
       change Subsingleton (EuclideanSpace ℝ (Fin 0))
       infer_instance
-    let : Subsingleton (TangentSpace (𝓡 0) (sphereDiffeo (n := 0) e x)) := by
+    let : Subsingleton (TangentSpace (𝓡 0) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 0) e x)) := by
       change Subsingleton (EuclideanSpace ℝ (Fin 0))
       infer_instance
     have hX : X = 0 := Subsingleton.elim _ _
@@ -60,18 +60,18 @@ theorem metricRm04_round_invariant
       funext i
       exact Subsingleton.elim _ _
     have hvy : vec4 (I := 𝓡 0)
-        (0 : TangentSpace (𝓡 0) (sphereDiffeo (n := 0) e x)) 0 0 0 = 0 := by
+        (0 : TangentSpace (𝓡 0) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 0) e x)) 0 0 0 = 0 := by
       funext i
       exact Subsingleton.elim _ _
-    have hmf : mfderiv (𝓡 0) (𝓡 0) (sphereDiffeo (n := 0) e) x
+    have hmf : mfderiv (𝓡 0) (𝓡 0) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 0) e) x
         (0 : TangentSpace (𝓡 0) x) = 0 :=
-      (mfderiv (𝓡 0) (𝓡 0) (sphereDiffeo (n := 0) e) x).map_zero
+      (mfderiv (𝓡 0) (𝓡 0) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 0) e) x).map_zero
     unfold metricRm04StandardAt tensor04StandardAt
     rw [hmf, hvx, hvy]
     exact ((metricRm04At (I := 𝓡 0) (M := sphere (0 : E) 1)
       (roundMetric (E := E) (n := 0)) x).map_coord_zero 0 rfl).trans
         ((metricRm04At (I := 𝓡 0) (M := sphere (0 : E) 1)
-          (roundMetric (E := E) (n := 0)) (sphereDiffeo (n := 0) e x)).map_coord_zero 0 rfl).symm
+          (roundMetric (E := E) (n := 0)) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 0) e x)).map_coord_zero 0 rfl).symm
   · let : NeZero n := ⟨hn⟩
     have : NeZero (finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
       rw [finrank_euclideanSpace_fin]
@@ -81,7 +81,7 @@ theorem metricRm04_round_invariant
     have : IsManifold (𝓡 n) ((∞ : WithTop ℕ∞) + 1) (sphere (0 : E) 1) :=
       EuclideanSpace.instIsManifoldSphere.of_le le_top
     have h := metricRm04Standard_pullback (roundMetric (E := E) (n := n))
-      (sphereDiffeo (n := n) e) x X Y Z W
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) x X Y Z W
     rwa [pullbackMetric_round_eq] at h
 
 omit [NeZero n] in
@@ -179,7 +179,7 @@ theorem roundMetric_ricciTensor
     v w
   simpa [finrank_euclideanSpace_fin] using h
 
-namespace Curvature
+namespace Metric.Sphere.Round
 
 theorem constantPositiveSectionalCurvatureMetric_roundMetric_sphereThree :
     constantPositiveSectionalCurvatureMetric
@@ -190,15 +190,15 @@ theorem constantPositiveSectionalCurvatureMetric_roundMetric_sphereThree :
   have hden : 0 < (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).inner x v v *
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).inner x w w -
       ((roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).inner x v w) ^ 2 := by
-    simpa only [DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator_def]
-      using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
+    simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def]
+      using Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
         (I := 𝓡 3) (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
         (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) x v w hLI
-  rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+  rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div,
     DifferentialGeometry.Geometry.roundMetric_sec_value]
   field_simp [ne_of_gt hden]
 
-end Curvature
+end Metric.Sphere.Round
 
 end Geometry
 end DifferentialGeometry

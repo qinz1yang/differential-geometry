@@ -9,7 +9,6 @@ public section
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology
 open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
@@ -19,8 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
 theorem continuous_of_riemannian_lipschitz {X : Type*} [PseudoEMetricSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : X → M} {C : ℝ≥0}

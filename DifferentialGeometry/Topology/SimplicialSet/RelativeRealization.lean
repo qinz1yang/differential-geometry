@@ -16,7 +16,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology Topology
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 variable {A B X Y : _root_.SSet.{u}}
 
@@ -79,12 +79,12 @@ theorem quasiIso_relativeRealizationChainMap (f : A ⟶ X) [Mono f]
   have : IsIso (realizationToRange f) := isIso_realizationToRange f hf
   have : QuasiIso (realizationChainMap A R) := hA
   unfold relativeRealizationChainMap
-  exact DifferentialGeometry.HomologicalComplex.quasiIso_cokernel_map _ _ _ _ _
+  exact DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.quasiIso_cokernel_map _ _ _ _ _
     (quasiIso_comp (realizationChainMap A R)
       (((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).map (realizationToRange f))) hX
 
 def relativeRealizationShortComplexMap (f : A ⟶ X) :
-    DifferentialGeometry.HomologicalComplex.cokernelSequence (_root_.SSet.chainComplexMap f R) ⟶
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.cokernelSequence (_root_.SSet.chainComplexMap f R) ⟶
       DifferentialGeometry.Homology.relativeShortComplex (_root_.SSet.toTop.obj X)
         (Set.range (_root_.SSet.toTop.map f)) R where
   τ₁ := realizationChainMap A R ≫
@@ -139,4 +139,4 @@ theorem relativeRealizationChainMap_naturality :
   exact congrArg (fun v ↦ v ≫ DifferentialGeometry.Homology.relativeProjection (_root_.SSet.toTop.obj Y)
       (Set.range (_root_.SSet.toTop.map g)) R) (realizationChainMap_naturality b R)
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

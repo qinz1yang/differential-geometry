@@ -15,20 +15,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open scoped InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 section Pair
 
@@ -113,7 +111,7 @@ theorem slim_edge_saturation_of_meeting_ball
     slim_raw_of_mem L.slim hjc
   let Sj := L.slim.centre j hjc
   let _ := Sj.instZ
-  have hb0 : 0 < β 1 := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Sj.Z))
+  have hb0 : 0 < β 1 := @Approximation.KleinerLottApproximation.KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Sj.Z))
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ j _ (β 1) Sj.split
   have hbinv : 1000 * (1000000 * Δ) ≤ (β 1)⁻¹ := by
     rw [le_inv_comm₀ (by positivity) hb0]
@@ -125,7 +123,7 @@ theorem slim_edge_saturation_of_meeting_ball
   have hb1 : 5 * β 1 ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
   set Lw : ℝ := 1000000 * Δ with hLw
   have hL10 : |10 * Lw| = 10 * Lw := abs_of_pos (by positivity)
-  obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_offset_lift X Sj.Z
+  obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_offset_lift X Sj.Z
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) Sj.instZ j Sj.z (β 1) Sj.split x (10 * Lw) (by
       change |10 * Lw| + 2 * ((ρ j)⁻¹ * dist x j) + 5 * β 1 < (β 1)⁻¹
       rw [hL10]
@@ -226,7 +224,7 @@ theorem slim_edge_saturation_of_meeting_ball
     have := mul_le_mul_of_nonneg_right (show 2 * Lw ≤ (β 1)⁻¹ by linarith only [hbinv, hLw, hΔ0]) hrj.le
     linarith only [this, h']
   have hyjB : (ρ j)⁻¹ * dist y j < (β 1)⁻¹ := by linarith only [hyjR, hbinv, hLw, hΔ0]
-  have hdist := @KleinerLottApprox.distortion X (WithLp 2 (ℝ × Sj.Z))
+  have hdist := @Approximation.KleinerLottApproximation.KleinerLottApprox.distortion X (WithLp 2 (ℝ × Sj.Z))
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ j _ (β 1) Sj.split y hyjB z hzjR
   change |dist (splitMap Sj y) (splitMap Sj z) - (ρ j)⁻¹ * dist y z| ≤ β 1 at hdist
   have hfst := WithLp.dist_fst_le (splitMap Sj y) (splitMap Sj z)

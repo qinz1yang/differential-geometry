@@ -43,7 +43,7 @@ theorem exists_riemannianEDistOf_localPullMetric_eq_of_ball_subset_range
     (hp : riemannianEDistOf g (f z) p < ENNReal.ofReal ρ) :
     ∃ w : N, f w = p ∧
       riemannianEDistOf (localPullMetric g f hf) z w = riemannianEDistOf g (f z) p := by
-  obtain ⟨Φ, hs, ht, hΦ⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨Φ, hs, ht, hΦ⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hf.isLocalDiffeomorphOn univ) isOpen_univ ⟨z, trivial⟩ hinj.injOn
   have hΦf : (Φ : N → M) = f := hΦ
   have hsrc : Φ.source = univ := hs

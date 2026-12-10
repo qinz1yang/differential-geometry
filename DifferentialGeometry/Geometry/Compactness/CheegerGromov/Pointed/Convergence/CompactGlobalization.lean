@@ -8,11 +8,10 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 noncomputable section
 
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -84,4 +83,4 @@ theorem compactLimit_eventually_globalizes
 
 end
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

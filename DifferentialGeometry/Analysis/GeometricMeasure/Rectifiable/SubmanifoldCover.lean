@@ -23,7 +23,7 @@ section
 open Filter MeasureTheory Metric Set Topology
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 private theorem exists_isClosed_continuousOn_volume_sdiff_lt
     {n m : ℕ} {S : Set (EuclideanSpace ℝ (Fin n))}
@@ -342,7 +342,7 @@ theorem exists_contDiff_one_approx_measure_ne_lt_of_lipschitzWith
     _ = ENNReal.ofReal ε := by
         rw [← ENNReal.ofReal_add (half_pos hε).le (half_pos hε).le, add_halves]
 
-end DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz
+end DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 end
 
 open Filter MeasureTheory Module Set
@@ -351,7 +351,6 @@ open scoped CompactlySupported ENNReal NNReal Topology
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
-open DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz
 
 section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

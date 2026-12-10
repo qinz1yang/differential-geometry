@@ -14,15 +14,15 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+   DifferentialGeometry.Geometry.Metric.Scaling
+  DifferentialGeometry.Geometry.Measure
+  DifferentialGeometry.RicciFlow DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 theorem blowup_volume_of_local {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p y : M) {Q c D r1 r2 : ℝ} (hQ : 0 < Q)
     (hy : riemannianEDistOf g p y < ENNReal.ofReal (r1 - D / Real.sqrt Q))
     (hDr2 : D / Real.sqrt Q ≤ r2)
@@ -30,7 +30,7 @@ theorem blowup_volume_of_local {M : Type*} [TopologicalSpace M]
       ENNReal.ofReal (c * ρ ^ 3) ≤ ballVolume g x ρ) :
     ∀ x ∈ riemannianClosedBallOf (scaleMetric Q hQ g) y D, ∀ s : ℝ, 0 < s → s ≤ D →
       ENNReal.ofReal (c * s ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel M (scaleMetric Q hQ g)
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure ThreeModel M (scaleMetric Q hQ g)
           (riemannianBallOf (scaleMetric Q hQ g) x s) := by
   intro x hx s hs hsD
   set σ : ℝ := Real.sqrt Q with hσdef
@@ -63,4 +63,4 @@ theorem blowup_volume_of_local {M : Type*} [TopologicalSpace M]
   rw [hsσ] at h'
   exact h'
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

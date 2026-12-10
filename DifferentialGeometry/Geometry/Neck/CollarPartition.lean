@@ -13,7 +13,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Boundary
 
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1

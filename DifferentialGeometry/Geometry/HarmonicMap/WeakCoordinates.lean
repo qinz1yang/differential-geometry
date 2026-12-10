@@ -9,7 +9,6 @@ public section
 noncomputable section
 
 open Set Filter MeasureTheory Manifold
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Topology ContDiff Manifold ENNReal
 
@@ -35,7 +34,7 @@ theorem exists_weak_chart_coordinates_of_continuousOn
     ∃ ρ : ℝ, 0 < ρ ∧ Metric.closedBall x₀ ρ ⊆ Ω ∧
       MapsTo (r ∘ f) (Metric.closedBall x₀ ρ) (extChartAt 𝓘(ℝ, E) p).source ∧
       MapsTo v (Metric.closedBall x₀ ρ)
-        (DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid
+        (DifferentialGeometry.Analysis.Elliptic.chartTargetEuclid
           (I := 𝓘(ℝ, E)) p) ∧
       ContinuousOn v (Metric.closedBall x₀ ρ) ∧
       (∀ x ∈ Metric.closedBall x₀ ρ,
@@ -59,7 +58,7 @@ theorem exists_weak_chart_coordinates_of_continuousOn
   have hrmaps : MapsTo (r ∘ f) (Metric.closedBall x₀ ρ) chart.source :=
     fun x hx => (hmaps hx).2
   have hvmaps : MapsTo (χ ∘ f) (Metric.closedBall x₀ ρ)
-      (DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid
+      (DifferentialGeometry.Analysis.Elliptic.chartTargetEuclid
         (I := 𝓘(ℝ, E)) p) := by
     intro x hx
     exact ⟨chart (r (f x)), chart.toOpenPartialHomeomorph.map_source (hrmaps hx), rfl⟩

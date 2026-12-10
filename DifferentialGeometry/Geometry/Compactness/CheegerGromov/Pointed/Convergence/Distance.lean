@@ -10,9 +10,9 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Set Filter Bundle
+open Set Filter _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u v uE uH
@@ -28,8 +28,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eventually_riemannianEDistOf_map_lt_of_metric_convergence
     (C : MetricConvergenceData F)
     (href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
@@ -44,14 +44,14 @@ theorem eventually_riemannianEDistOf_map_lt_of_metric_convergence
   let : ∀ k, IsContinuousRiemannianBundle E
       (fun x : (X.obj (subseq k)).M => TangentSpace I x) :=
     fun k => (X.obj (subseq k)).riemBundle_cont
-  have hnorm := Geometry.Riemannian.isMetricNorm_of_riemannianBundle L.metric
-  have hnorms (k : ℕ) := Geometry.Riemannian.isMetricNorm_of_riemannianBundle (X.obj (subseq k)).metric
+  have hnorm := DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle L.metric
+  have hnorms (k : ℕ) := DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (X.obj (subseq k)).metric
   have hupper : ∀ K : Set L.M, IsCompact K → ∀ B : ℝ, 1 < B →
       ∀ᶠ k in atTop, (∀ z ∈ K, ContMDiffAt I I 1 (F.map k) z) ∧
         ∀ z ∈ K, ∀ v : TangentSpace I z,
           ‖mfderiv I I (F.map k) z v‖ₑ ≤ ENNReal.ofReal B * ‖v‖ₑ := by
     intro K hK B hB
-    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
+    obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
       C href K hK (B ^ 2 - 1) (by nlinarith)
     filter_upwards [eventually_ge_atTop N] with k hk
     refine ⟨?_, ?_⟩
@@ -71,7 +71,7 @@ theorem eventually_riemannianEDistOf_map_lt_of_metric_convergence
         _ = _ := by rw [Real.sqrt_mul (sq_nonneg B), Real.sqrt_sq hb]
   have hxy' : Manifold.riemannianEDist I x y < ENNReal.ofReal r := by
     exact (riemannianEDistOf_eq_riemannianEDist L.metric hnorm x y).symm.trans_lt hxy
-  have h := Geometry.Riemannian.eventually_riemannianEDist_map_lt F.map hupper x y hxy'
+  have h := DifferentialGeometry.Geometry.Metric.Comparison.eventually_riemannianEDist_map_lt F.map hupper x y hxy'
   filter_upwards [h] with k hk
   rwa [riemannianEDistOf_eq_riemannianEDist (X.obj (subseq k)).metric (hnorms k)]
 
@@ -98,7 +98,7 @@ theorem PointedRiemannianConvergenceMaps.exists_precompact_neighborhood_with_ima
     hcompact.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _)
       (riemannianClosedBallOf_mono _ _ hdR)
   let V : TopologicalSpace.Opens P.M := ⟨riemannianBallOf P.metric P.basepoint d,
-    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist P.metric P.basepoint) continuous_const⟩
+    isOpen_lt (Comparison.Distance.continuous_riemannianEDist P.metric P.basepoint) continuous_const⟩
   have hclosure : closure (V : Set P.M) ⊆ riemannianClosedBallOf P.metric P.basepoint d := by
     apply closure_minimal
     · intro x hx
@@ -125,7 +125,7 @@ theorem PointedRiemannianConvergenceMaps.exists_precompact_neighborhood_with_ima
         simp only [hv, map_zero, mul_zero, le_refl]
       · let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
         obtain ⟨N, hN⟩ :=
-          DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
+          DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
             C hreference _ hdcompact 3 (by norm_num)
         filter_upwards [eventually_ge_atTop N] with n hn
         refine ⟨(hN n hn).1, ?_⟩
@@ -145,9 +145,9 @@ theorem PointedRiemannianConvergenceMaps.exists_precompact_neighborhood_with_ima
       exact ENNReal.mul_lt_mul_right (by norm_num) ENNReal.ofReal_ne_top hx
     exact (hh.trans_lt hb).trans ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 universe u uE uH
 
@@ -282,4 +282,4 @@ theorem PointedRiemannianConvergenceMaps.limsup_edist_le
         ENNReal.limsup_add_of_left_tendsto_zero ha]
     _ ≤ _ := hfixed
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

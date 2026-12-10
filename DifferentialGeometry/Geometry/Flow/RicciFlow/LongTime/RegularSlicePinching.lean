@@ -11,8 +11,6 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Curvature.DimensionThree
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff
 
@@ -22,7 +20,7 @@ universe u
 
 section Slice
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem hpinchS {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
     (Hp : AnalyticSurgeryProfile F δ) :
@@ -36,7 +34,7 @@ theorem hpinchS {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ 
       Hp.pinchingShift_pos
   refine ⟨Phi, hPhi, fun s v _ x => ?_⟩
   have ha : Hp.pinchingShift ≤ Hp.pinchingShift + v := le_add_of_nonneg_right v.2.1
-  exact Perelman.curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion hPhi hbound _ ha x
+  exact Surgery.Topology.curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion hPhi hbound _ ha x
     (DifferentialGeometry.RicciFlow.LongTime.slice_history_mem_fixedHamiltonIveyRegion Hp s v x)
 
 end Slice

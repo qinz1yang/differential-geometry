@@ -15,7 +15,6 @@ open scoped CompactlySupported ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
-open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 open DifferentialGeometry.Analysis.GeometricMeasure.Coarea
 
 private theorem cone_slab_subset_two_cones : ∀ (N : ℕ) (P : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)) (s R : ℝ) (S : Set (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)), 0 < s → (∃ y ∈ S, ‖P (y - x)‖ < s / 4 * ‖y - x‖) → (∀ y ∈ S, ‖y - x‖ ≤ R) → ∃ h : ℝ, 0 < h ∧ h ≤ R ∧ ∃ x' ∈ S, S ∩ {z | ‖P (z - x)‖ < s * h / 4} ⊆ insert x ({y | ‖P (y - x)‖ < s * ‖y - x‖} ∩ Metric.ball x (3 * h) ∪ {y | ‖P (y - x')‖ < s * ‖y - x'‖} ∩ Metric.ball x' (3 * h)) := by

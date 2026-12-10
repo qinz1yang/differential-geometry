@@ -24,16 +24,13 @@ public section
 section
 
 open DifferentialGeometry.Analysis.Sobolev
-open Bundle Manifold MeasureTheory Set Filter Topology DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter Topology
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative
   (eigenvectorSmooth)
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -51,14 +48,14 @@ theorem scalarEig_jet_le
     {K : Set EuclN} (hK : IsCompact K)
     (hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0) (y : EuclN),
+      ∀ (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 0) (y : EuclN),
         y ∈ K →
           ‖iteratedFDerivWithin ℝ m
               (tensorComponentEuclideanChart (I := I) (M := M) g 0 0
                 (eigenvectorSmooth (I := I) (M := M) g 0 0 i) α
                 Fin.elim0 Fin.elim0)
               (chartTargetEuclid (I := I) (M := M) α) y‖ ≤
-            C * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k) := by
+            C * (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k) := by
   classical
   obtain ⟨Cjet, hCjet_nn, hjet⟩ :=
     rawPullR_jet_le (I := I) (M := M) g 0 0 α
@@ -76,15 +73,15 @@ theorem scalarEig_jet_le
           (eigenvectorSmooth (I := I) (M := M) g 0 0 i) α
           Fin.elim0 Fin.elim0) y‖
         ≤ Cjet *
-            ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
+            ‖DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.toHs
               (g := g) (r := 0) (s := 0) (2 * k)
               (eigenvectorSmooth (I := I) (M := M) g 0 0 i)‖ :=
           hjet (eigenvectorSmooth (I := I) (M := M) g 0 0 i) y hy
     _ ≤ Cjet *
-          (Ceig * (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k)) :=
+          (Ceig * (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k)) :=
       mul_le_mul_of_nonneg_left (heig i) hCjet_nn
     _ = (Cjet * Ceig) *
-          (1 + Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k) := by
+          (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * k) := by
       ring
 
 end DifferentialGeometry.Analysis.Spectral

@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private def lensUnitDiscChangeUniverse : UnitDisc.{u} ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ UnitDisc.{v} :=
   (uliftDiffeomorph (𝓡∂ 2) unitDiscSet).symm.trans
@@ -43,4 +43,4 @@ theorem SolidTorusPiece.exists_lensUnitDisc_germ {W : CompactCarrier.{u}}
     Θ (lensUnitDiscChangeUniverse (cliffordDiscCollarMap (p.1.1, p.2)), p.1.2)
   rw [lensUnitDiscChangeUniverse_collar]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

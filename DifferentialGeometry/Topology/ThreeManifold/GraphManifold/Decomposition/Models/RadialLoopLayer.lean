@@ -12,7 +12,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 local instance radialLoopBaseCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -21,19 +21,19 @@ local instance radialLoopBase_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ ca
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-def radialLoopSeam (c : Circle) : radialNegativeSeam :=
+def radialLoopSeam (c : Circle) : RadialEdgeBundle.radialNegativeSeam :=
   ⟨((1, c), -(1 / 2 : ℝ)), by constructor <;> norm_num⟩
 
 theorem radialLoopSeam_smooth : ContMDiff (𝓡 1) signedCollarModel ∞ radialLoopSeam := by
   apply (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
-    radialNegativeSeam radialLoopSeam).mp
+    RadialEdgeBundle.radialNegativeSeam radialLoopSeam).mp
   exact (contMDiff_const.prodMk contMDiff_id).prodMk contMDiff_const
 
 def radialLoopCarrier (c : Circle) : carrier.Carrier :=
-  negativeSeamToCarrier (radialLoopSeam c)
+  RadialEdgeBundle.negativeSeamToCarrier (radialLoopSeam c)
 
 theorem radialLoopCarrier_height (c : Circle) : height (radialLoopCarrier c) =
-    -(1 / 2 : ℝ) := height_negativeSeam _
+    -(1 / 2 : ℝ) := RadialEdgeBundle.height_negativeSeam _
 
 def radialLoopPoint (c : Circle) : radialCircleDomain :=
   ⟨radialLoopCarrier c, by
@@ -44,7 +44,7 @@ def radialLoopPoint (c : Circle) : radialCircleDomain :=
 theorem radialLoopPoint_smooth : ContMDiff (𝓡 1) (𝓡∂ 3) ∞ radialLoopPoint := by
   apply (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
     radialCircleDomain radialLoopPoint).mp
-  exact negativeSeamToCarrier_smooth.comp radialLoopSeam_smooth
+  exact RadialEdgeBundle.negativeSeamToCarrier_smooth.comp radialLoopSeam_smooth
 
 def radialLoopBase (c : Circle) : radialCircleBase := radialCircleProjection (radialLoopPoint c)
 
@@ -58,11 +58,11 @@ theorem radialLoopBase_norm (c : Circle) : ‖(radialLoopBase c).val.val‖ ^ 2 
   linarith
 
 theorem radialLoopBase_complex (c : Circle) :
-    modelPlaneComplex (radialLoopBase c).val.val = seamSecond (-(1 / 2 : ℝ)) • (c : ℂ) := by
+    SolidTorus.modelPlaneComplex (radialLoopBase c).val.val = seamSecond (-(1 / 2 : ℝ)) • (c : ℂ) := by
   rw [radialLoopBase,
-    show modelPlaneComplex (radialCircleProjection (radialLoopPoint c)).val.val =
+    show SolidTorus.modelPlaneComplex (radialCircleProjection (radialLoopPoint c)).val.val =
         sphereSecond (radialLoopPoint c).val.val from
-      modelPlaneComplex.apply_symm_apply _]
+      SolidTorus.modelPlaneComplex.apply_symm_apply _]
   change sphereSecond (cliffordSeamMap ((1, c), -(1 / 2 : ℝ))) = _
   exact sphereSecond_cliffordSeamMap _
 
@@ -78,14 +78,14 @@ theorem radialLoopBase_defining (c : Circle) : radialCircleDefining (0 : Fin 2)
   rw [radialLoopBase_norm]
   ring
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 attribute [local instance] finrank_real_complex_fact'
 
 def radialLoopScale : ℂ ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ ℂ where
@@ -103,13 +103,13 @@ def radialLoopScale : ℂ ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ ℂ where
       (fun z : ℂ => (seamSecond (-(1 / 2 : ℝ)))⁻¹ • z)
     exact (contDiff_const_smul ((seamSecond (-(1 / 2 : ℝ)))⁻¹)).contMDiff
 
-def radialBaseComplex (b : radialCircleBase) : ℂ := modelPlaneComplex b.val.val
+def radialBaseComplex (b : radialCircleBase) : ℂ := SolidTorus.modelPlaneComplex b.val.val
 
 theorem radialBaseComplex_smooth : ContMDiff (𝓡 2) 𝓘(ℝ, ℂ) ∞ radialBaseComplex :=
-  modelPlaneComplex.contDiff.contMDiff.comp (contMDiff_subtype_val.comp contMDiff_subtype_val)
+  SolidTorus.modelPlaneComplex.contDiff.contMDiff.comp (contMDiff_subtype_val.comp contMDiff_subtype_val)
 
 theorem radialBaseComplex_embedding : Topology.IsEmbedding radialBaseComplex :=
-  modelPlaneComplex.toHomeomorph.isEmbedding.comp
+  SolidTorus.modelPlaneComplex.toHomeomorph.isEmbedding.comp
     (Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal)
 
 theorem radialLoop_complex_eq : radialBaseComplex ∘ radialLoopBase =
@@ -152,17 +152,17 @@ theorem radialLoopBase_range : range radialLoopBase =
     exact radialLoopBase_norm c
   · intro hb
     change ‖b.val.val‖ ^ 2 = (3 / 4 : ℝ) at hb
-    let z : ℂ := modelPlaneComplex b.val.val
+    let z : ℂ := SolidTorus.modelPlaneComplex b.val.val
     have hn : ‖z‖ = Real.sqrt (3 / 4 : ℝ) := by
       rw [← hb, Real.sqrt_sq (norm_nonneg b.val.val)]
-      exact modelPlaneComplex.norm_map _
+      exact SolidTorus.modelPlaneComplex.norm_map _
     have hr : seamSecond (-(1 / 2 : ℝ)) = Real.sqrt (3 / 4 : ℝ) := by
       rw [seamSecond, seamClamp_of_mem (by norm_num) (by norm_num)]
       norm_num
     refine ⟨unitOf z, ?_⟩
     apply Subtype.ext
     apply Subtype.ext
-    apply modelPlaneComplex.injective
+    apply SolidTorus.modelPlaneComplex.injective
     rw [radialLoopBase_complex, hr, ← hn]
     exact norm_smul_unitOf z
 
@@ -190,14 +190,14 @@ theorem radialLoopFace_eq : Subtype.val '' (radialCircleProjection ⁻¹' range 
     rw [hp] at hh
     linarith
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 theorem radialPartitionedFace {f : Fin 4} (hf : radialFaces.faceKind f = .partitioned) :
     f = 3 := by
@@ -274,4 +274,4 @@ def radialLoopLayer : ArcLayer carrier radialEdgeLayer radialCircleRegion
   arcAnnulus_end := fun j => Fin.elim0 j
   arcBase_end := fun j => Fin.elim0 j
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

@@ -11,11 +11,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology BigOperators ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -25,7 +26,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     (hball : H.isParabolicallyRmControlledBall t p r)
     (hv : 0 ≤ v) (hvr : v ≤ r)
     (hclock : (a : ℝ) = (t : ℝ) - v ^ 2)
-    (trace : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+    (trace : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) p)
     (core L : ℝ) (hL : 0 < L)
     (hdistortion : Real.exp (2 * (3 / r ^ 2) * v ^ 2) ≤ L ^ 2)
@@ -37,7 +38,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
       (b : ℝ) = (t : ℝ) - r ^ 2 ∧
       ∀ y : (H.stage first).Carrier,
         riemannianEDistOf g O y < ENNReal.ofReal core →
-        ∃ A : BackwardPointTrace H (H.activeStage b) first
+        ∃ A : Surgery.Topology.BackwardPointTrace H (H.activeStage b) first
           (H.activeStage_mono hba) y,
           A.isRmControlled (hat := hba) r := by
   classical
@@ -59,7 +60,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
   let pU : U := ⟨p, hpU⟩
-  let sourceTrace : BackwardPointTrace H (H.activeStage a0) (H.activeStage t)
+  let sourceTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage a0) (H.activeStage t)
       (H.activeStage_mono ha0t) p :=
     { point := fun k hk hl => f ⟨k, hk, hl⟩ pU
       endpoint_eq := hlast pU
@@ -79,9 +80,9 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     rw [← hclock]
     exact hmetric j a ⟨ha0a, hat⟩ (H.activeStage_mem a)
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hRic (s : ℝ) (hs : s ∈ Icc (a0 : ℝ) (t : ℝ)) (x : U)
-      (z : TangentSpace ThreeModel x) :
+      (z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
       |ricciTensor (S.metric s) x z z| ≤
         (3 / r ^ 2) * (S.metric s).inner x z z := by
     have hnorm := DifferentialGeometry.Analysis.Calculus.sqrt_le_inv_sq_of_pow_four_mul_le hr
@@ -89,7 +90,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
       (hRm s hs x)
     have hraw := abs_ricciTensor_apply_le_finrank_mul_norm
       (g := S.metric s) (x := x) z
-    have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     calc
       _ ≤ 3 * Real.sqrt (normSq0S (S.metric s) x 4
@@ -100,7 +101,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
   have htime : (t : ℝ) - (a : ℝ) = v ^ 2 := by rw [hclock]; ring
   have hexp : Real.exp (2 * (3 / r ^ 2) * ((t : ℝ) - (a : ℝ))) ≤ L ^ 2 := by
     simpa only [htime] using hdistortion
-  have hcompare (x : U) (z : TangentSpace ThreeModel x) :
+  have hcompare (x : U) (z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
       (S.metric t).inner x z z ≤
         L ^ 2 * (localPullMetric g (f j) (hf j)).inner x z z := by
     have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.metric
@@ -121,10 +122,10 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
         exact hz.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith)))
     simpa only [localPullMetric_subtype_val, ← hterminal] using hc
   let V := (hf j).image
-  let e : U ≃ₘ⟮ThreeModel, ThreeModel⟯ V :=
+  let e : U ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V :=
     DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage (f j) (hf j) (hinj j)
-  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V ⟨e pU⟩
-  let Φ : PartialDiffeomorph ThreeModel ThreeModel U (H.stage first).Carrier ∞ :=
+  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel V ⟨e pU⟩
+  let Φ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (H.stage first).Carrier ∞ :=
     e.toPartialDiffeomorph.trans iV
   have hΦ : (Φ : U → (H.stage first).Carrier) = f j := rfl
   have hsource : Φ.source = univ := by
@@ -151,7 +152,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     change x.val ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r
     rw [← hU]
     exact x.property)
-  let mapTrace : BackwardPointTrace H (H.activeStage a0) (H.activeStage t)
+  let mapTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage a0) (H.activeStage t)
       (H.activeStage_mono ha0t) x.val :=
     { point := fun k hk hl => f ⟨k, hk, hl⟩ x
       endpoint_eq := hlast x
@@ -174,7 +175,7 @@ private theorem ricci_le_on_past_seed_core_of_metric_distortion
     (hball : H.isParabolicallyRmControlledBall t p r)
     (hv : 0 < v) (hvr : v ≤ r)
     (hclock : (a : ℝ) = (t : ℝ) - v ^ 2)
-    (trace : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+    (trace : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) p)
     (core L : ℝ) (hL : 0 < L)
     (hdistortion : Real.exp (2 * (3 / r ^ 2) * v ^ 2) ≤ L ^ 2)
@@ -184,7 +185,7 @@ private theorem ricci_le_on_past_seed_core_of_metric_distortion
     let g := H.stageMetric first ((t : ℝ) - v ^ 2)
     ∀ y : (H.stage first).Carrier,
       riemannianEDistOf g O y < ENNReal.ofReal core →
-      ∀ w : TangentSpace ThreeModel y,
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
         ricciTensor g y w w ≤ (3 / r ^ 2) * g.inner y w w := by
   classical
   intro first O g y hy w
@@ -202,7 +203,7 @@ private theorem ricci_le_on_past_seed_core_of_metric_distortion
   have hnorm := DifferentialGeometry.Analysis.Calculus.sqrt_le_inv_sq_of_pow_four_mul_le hr (normSq0S_nonneg g y 4 _) hRmY
   have hraw := abs_ricciTensor_apply_le_finrank_mul_norm
     (g := g) (x := y) w
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [hdim, Nat.cast_ofNat] at hraw
   apply (le_abs_self _).trans (hraw.trans ?_)
   apply mul_le_mul_of_nonneg_right _ (metric_inner_self_nonneg _ _ _)
@@ -214,14 +215,14 @@ theorem isParabolicallyRmControlledBall.ricci_le_on_past_seed_ball
     (hball : H.isParabolicallyRmControlledBall t p r)
     (hv : 0 < v) (hvr : v ≤ r / 2)
     (hclock : (a : ℝ) = (t : ℝ) - v ^ 2)
-    (trace : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+    (trace : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) p) :
     let first := H.activeStage a
     let O := trace.point first le_rfl (H.activeStage_mono hat)
     let g := H.stageMetric first ((t : ℝ) - v ^ 2)
     ∀ y : (H.stage first).Carrier,
       riemannianEDistOf g O y < ENNReal.ofReal (r / 4) →
-      ∀ w : TangentSpace ThreeModel y,
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
         ricciTensor g y w w ≤ (3 / r ^ 2) * g.inner y w w := by
   have hr : 0 < r := hball.1
   have hvrFull : v ≤ r := hvr.trans (by linarith)
@@ -250,14 +251,14 @@ theorem isParabolicallyRmControlledBall.ricci_le_on_past_seed_core_on_half_clock
     (hball : H.isParabolicallyRmControlledBall t p r)
     (hv : 0 < v) (hhalf : v ^ 2 ≤ r ^ 2 / 2)
     (hclock : (a : ℝ) = (t : ℝ) - v ^ 2)
-    (trace : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+    (trace : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) p) :
     let first := H.activeStage a
     let O := trace.point first le_rfl (H.activeStage_mono hat)
     let g := H.stageMetric first ((t : ℝ) - v ^ 2)
     ∀ y : (H.stage first).Carrier,
       riemannianEDistOf g O y < ENNReal.ofReal (r / 40) →
-      ∀ w : TangentSpace ThreeModel y,
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
         ricciTensor g y w w ≤ (3 / r ^ 2) * g.inner y w w := by
   have hr : 0 < r := hball.1
   have hvrFull : v ≤ r := (sq_le_sq₀ hv.le hr.le).mp (by nlinarith [sq_nonneg r])
@@ -285,4 +286,4 @@ theorem isParabolicallyRmControlledBall.ricci_le_on_past_seed_core_on_half_clock
   exact ricci_le_on_past_seed_core_of_metric_distortion H t a hat p r v hball hv
     hvrFull hclock trace (r / 40) (Real.exp 2) (Real.exp_pos 2) hdistortion hmargin
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

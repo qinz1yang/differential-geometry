@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdiv
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision
 
 open Set
 open scoped BigOperators
@@ -13,8 +13,8 @@ open scoped BigOperators
 variable {E : Type*} [DecidableEq E] [AddCommGroup E] [Module ℝ E]
 
 omit [DecidableEq E] in
-theorem isFaceChain.convexHull_chainCentroids_subset {C : Finset (Finset E)}
-    (hC : isFaceChain C) (V : Finset E) (hCV : ∀ s ∈ C, s ⊆ V) :
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.convexHull_chainCentroids_subset {C : Finset (Finset E)}
+    (hC : Coordinates.isFaceChain C) (V : Finset E) (hCV : ∀ s ∈ C, s ⊆ V) :
     convexHull ℝ (chainCentroids id C : Set E) ⊆ convexHull ℝ (V : Set E) := by
   classical
   apply convexHull_min _ (convex_convexHull ℝ (V : Set E))
@@ -22,9 +22,9 @@ theorem isFaceChain.convexHull_chainCentroids_subset {C : Finset (Finset E)}
   obtain ⟨s, hs, rfl⟩ := mem_chainCentroids.mp hx
   exact convexHull_mono (hCV s hs) (s.centroid_mem_convexHull (hC.1 s hs))
 
-theorem isFaceChain.convexHull_chainCentroids_inter_of_complex
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.convexHull_chainCentroids_inter_of_complex
     (K : Geometry.SimplicialComplex ℝ E) {C D : Finset (Finset E)}
-    (hC : isFaceChain C) (hD : isFaceChain D) (hCne : C.Nonempty) (hDne : D.Nonempty)
+    (hC : Coordinates.isFaceChain C) (hD : Coordinates.isFaceChain D) (hCne : C.Nonempty) (hDne : D.Nonempty)
     (hCK : ∀ s ∈ C, s ∈ K.faces) (hDK : ∀ s ∈ D, s ∈ K.faces) :
     convexHull ℝ (chainCentroids id C : Set E) ∩ convexHull ℝ (chainCentroids id D : Set E) =
       convexHull ℝ (chainCentroids id (C ∩ D) : Set E) := by
@@ -36,8 +36,8 @@ theorem isFaceChain.convexHull_chainCentroids_inter_of_complex
   let T := V ∩ W
   let C' := C.filter (fun s => s ⊆ T)
   let D' := D.filter (fun s => s ⊆ T)
-  have hC' : isFaceChain C' := hC.mono (Finset.filter_subset _ C)
-  have hD' : isFaceChain D' := hD.mono (Finset.filter_subset _ D)
+  have hC' : Coordinates.isFaceChain C' := hC.mono (Finset.filter_subset _ C)
+  have hD' : Coordinates.isFaceChain D' := hD.mono (Finset.filter_subset _ D)
   have hC'T : ∀ s ∈ C', s ⊆ T := fun s hs => (Finset.mem_filter.mp hs).2
   have hD'T : ∀ s ∈ D', s ⊆ T := fun s hs => (Finset.mem_filter.mp hs).2
   have hT : AffineIndependent ℝ ((↑) : T → E) :=
@@ -71,7 +71,7 @@ theorem isFaceChain.convexHull_chainCentroids_inter_of_complex
 
 noncomputable def barycentricSubdivision (K : Geometry.SimplicialComplex ℝ E) :
     Geometry.SimplicialComplex ℝ E where
-  faces := {s | ∃ C : Finset (Finset E), C.Nonempty ∧ isFaceChain C ∧
+  faces := {s | ∃ C : Finset (Finset E), C.Nonempty ∧ Coordinates.isFaceChain C ∧
     (∀ t ∈ C, t ∈ K.faces) ∧ chainCentroids id C = s}
   isRelLowerSet_faces := by
     classical
@@ -140,4 +140,4 @@ theorem barycentricSubdivision_finite_faces (K : Geometry.SimplicialComplex ℝ 
   intro t ht
   exact hK.mem_toFinset.mpr (hCK t ht)
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision

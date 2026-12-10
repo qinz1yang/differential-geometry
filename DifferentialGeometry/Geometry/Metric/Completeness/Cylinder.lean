@@ -20,8 +20,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace RiemannianMetricComplete
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem cylinderMetric_of_compact [CompactSpace M] (g : SmoothRiemannianMetric I M) :
     RiemannianMetricComplete (DifferentialGeometry.Geometry.Metric.cylinderMetric g) := by
   let : IsManifold I 1 M :=

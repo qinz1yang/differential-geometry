@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open Set TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -28,9 +28,9 @@ theorem localPullMetric_affineRicci_of_initial
     (h0 : localPullMetric ((G 0).restrictOpen V) f hf = (G 0).restrictOpen U) :
     localPullMetric ((G t).restrictOpen V) f hf = (G t).restrictOpen U := by
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (isSigmaCompact_of_isOpen I V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hric : ricciTensor (G 0) (f x)

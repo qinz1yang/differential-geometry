@@ -83,7 +83,7 @@ theorem hasDerivWithinAt_fderiv_slice_fst_comm
       (D (0, 1) (1, 0)) J t := hmain.congr_of_eventuallyEq hPid hx_eq
   refine hfin.congr_deriv ?_
   rw [← hfin.derivWithin (huniqJ t htJ),
-    DifferentialGeometry.Geometry.Riemannian.Variation.mixed_partialFderivWithin_comm
+    DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.mixed_partialFderivWithin_comm
       F x t huniqJ htJ hcl hF, fderiv_apply_one_eq_deriv]
 
 theorem hasDerivAt_derivWithin_slice
@@ -165,7 +165,7 @@ theorem hasDerivAt_derivWithin_slice
     filter_upwards [hQid] with u hu
     rw [derivWithin, hu]
   have hmain := hQderiv.congr_of_eventuallyEq (hQid2)
-  have hcl := DifferentialGeometry.Geometry.Riemannian.Variation.mixed_partialFderivWithin_comm
+  have hcl := DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.mixed_partialFderivWithin_comm
     F x t huniqJ htJ hcl (by rw [← hS]; exact hF)
   have hderiv_eq : deriv (fun u : ℝ => fderivWithin ℝ (fun v : ℝ => F (u, v)) J t 1) x
       = D (1, 0) (0, 1) := (Filter.EventuallyEq.deriv_eq hQid).symm.trans hQderiv.deriv

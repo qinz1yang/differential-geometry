@@ -22,9 +22,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def MetricCutCapEvent.HasUniformDistanceScalar
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) (C : ℝ≥0) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.HasUniformDistanceScalar
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) (C : ℝ≥0) : Prop :=
   ∀ (p : E.incoming.terminalRegularOpen) (N : ℝ≥0),
     ∃ G : Q.Carrier → ℝ,
       (∀ z : E.old, G (E.oldOutput z) =
@@ -34,8 +34,8 @@ def MetricCutCapEvent.HasUniformDistanceScalar
         edist (G y) (G z) ≤ (C : ℝ≥0∞) * riemannianEDistOf E.outputMetric y z
 
 private theorem distanceScalar_toRetainedCoreEvent
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {C : ℝ≥0}
-    (E : MetricCutCapEvent P Q a s)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {C : ℝ≥0}
+    (E : EventData.MetricCutCapEvent P Q a s)
     (hOld : E.old = E.transition.trace.retainedCore)
     (hscalar : E.HasUniformDistanceScalar C) :
     (E.toRetainedCoreEvent hOld).toMetricCutCapEvent.HasUniformDistanceScalar C := by
@@ -46,8 +46,8 @@ private theorem distanceScalar_toRetainedCoreEvent
   exact hG (E.retainedOldDiffeomorph hOld z)
 
 private theorem distanceScalar_of_retainedEvent_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ} {C : ℝ≥0}
-    (E : MetricCutCapEvent P Q a s)
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ} {C : ℝ≥0}
+    (E : EventData.MetricCutCapEvent P Q a s)
     (hOld : E.old = E.transition.trace.retainedCore)
     (E' : RetainedCoreEvent P' Q' a' s')
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s)
@@ -61,9 +61,9 @@ private theorem distanceScalar_of_retainedEvent_heq
   cases eq_of_heq hE
   exact distanceScalar_toRetainedCoreEvent E hOld hscalar
 
-theorem MetricCutCapEvent.HasUniformDistanceScalar.of_coreEvent_heq
-    {P Q : OrientedThreeStage.{u}} {H : RetainedCoreHistory.{u}} {i : Fin H.eventCount}
-    {a s : ℝ} {C : ℝ≥0} (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.HasUniformDistanceScalar.of_coreEvent_heq
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {H : RetainedCoreHistory.{u}} {i : Fin H.eventCount}
+    {a s : ℝ} {C : ℝ≥0} (E : EventData.MetricCutCapEvent P Q a s)
     (hOld : E.old = E.transition.trace.retainedCore)
     (hP : H.stage i.castSucc = P) (hQ : H.stage i.succ = Q)
     (ha : H.time i.castSucc = a) (hs : H.time i.succ = s)

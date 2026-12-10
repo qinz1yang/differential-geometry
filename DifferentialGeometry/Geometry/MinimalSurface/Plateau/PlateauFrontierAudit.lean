@@ -10,13 +10,11 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.De
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -30,7 +28,7 @@ section StandardEuclideanConstDisk
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
 
-theorem SmoothDisk.const_isHarmonic (g : SmoothRiemannianMetric 𝓘(ℝ, F) M) (q : M) :
+theorem const_isHarmonic (g : SmoothRiemannianMetric 𝓘(ℝ, F) M) (q : M) :
     (SmoothDisk.const (I := 𝓘(ℝ, F)) (Q := M) q).IsHarmonic g :=
   SmoothDisk.isHarmonic_of_diskMapTension_eq_zero_on_ball
     (SmoothDisk.const (I := 𝓘(ℝ, F)) (Q := M) q) g (Geometry.smoothDiskExtension_const q)
@@ -38,4 +36,4 @@ theorem SmoothDisk.const_isHarmonic (g : SmoothRiemannianMetric 𝓘(ℝ, F) M) 
 
 end StandardEuclideanConstDisk
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk

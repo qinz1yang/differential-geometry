@@ -6,20 +6,17 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamil
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] sphereCompact
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
@@ -47,14 +44,14 @@ def slimA (K : ℕ) (R : ℝ) : ℝ → ℝ := fun _ => R ^ (K + 2) * slimCurvA 
 end Data
 
 theorem ballVolume_normalizedCenterMetric (ℓ : LoopLen) {R : ℝ} (hR : 0 < R) (j : LoopC ℓ) :
-    ballVolume (normalizedCenterMetric (loopMetric3 ℓ) R hR) j 1 =
+    DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric (loopMetric3 ℓ) R hR) j 1 =
       ENNReal.ofReal R⁻¹ ^ 3 *
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ)
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ)
           (riemannianBallOf (loopMetric3 ℓ) j R) := by
-  unfold ballVolume
+  unfold DifferentialGeometry.Geometry.Measure.ballVolume
   rw [normalizedCenterMetric_ball, one_mul]
   unfold normalizedCenterMetric
-  rw [Integral.Measure.volume_scale_apply]
+  rw [Analysis.Integration.Measure.Riemannian.volume_scale_apply]
   have hs : Real.sqrt ((R ^ 2)⁻¹) = R⁻¹ := by
     rw [Real.sqrt_inv, Real.sqrt_sq_eq_abs, abs_of_pos hR]
   rw [hs]
@@ -62,10 +59,10 @@ theorem ballVolume_normalizedCenterMetric (ℓ : LoopLen) {R : ℝ} (hR : 0 < R)
   rw [hfin]
 
 theorem loopVolume_lt_top (ℓ : LoopLen) (S : Set (LoopC ℓ)) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ) S < ⊤ := by
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (LoopC ℓ) (loopMetric3 ℓ) S < ⊤ := by
   let _ : MeasurableSpace (LoopC ℓ) := borel _
   have _ : BorelSpace (LoopC ℓ) := ⟨rfl⟩
-  have := Integral.Measure.riemannianVolumeMeasure_isLocallyFiniteMeasure (I := 𝓡 3)
+  have := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isLocallyFiniteMeasure (I := 𝓡 3)
     (loopMetric3 ℓ)
   exact (measure_mono (subset_univ S)).trans_lt isCompact_univ.measure_lt_top
 

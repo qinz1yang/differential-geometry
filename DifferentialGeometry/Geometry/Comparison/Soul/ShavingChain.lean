@@ -10,9 +10,9 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section Sequence
 
@@ -84,8 +84,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -99,9 +99,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)] in
 theorem shavingSequence_spec {g : SmoothRiemannianMetric I M}
     (hconc : ShavingConcavity (I := I) g) {C : Set M}
-    (hCcomp : IsCompact C) (hCne : C.Nonempty) (hCconv : IsTotallyConvex (I := I) g C)
+    (hCcomp : IsCompact C) (hCne : C.Nonempty) (hCconv : SoulConvexCore.IsTotallyConvex (I := I) g C)
     (n : ℕ) : IsCompact (shavingSequence I C n) ∧ (shavingSequence I C n).Nonempty ∧
-      IsTotallyConvex (I := I) g (shavingSequence I C n) := by
+      SoulConvexCore.IsTotallyConvex (I := I) g (shavingSequence I C n) := by
   induction n with
   | zero => exact ⟨hCcomp, hCne, hCconv⟩
   | succ n ih =>
@@ -115,10 +115,10 @@ theorem shavingSequence_spec {g : SmoothRiemannianMetric I M}
 theorem exists_shavingSequence_terminal (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (hconc : ShavingConcavity (I := I) g)
     {C : Set M} (hCcomp : IsCompact C) (hCne : C.Nonempty)
-    (hCconv : IsTotallyConvex (I := I) g C) :
+    (hCconv : SoulConvexCore.IsTotallyConvex (I := I) g C) :
     ∃ n ≤ maxSliceDim I C, relBoundary I (shavingSequence I C n) = ∅ := by
   suffices H : ∀ d : ℕ, ∀ D : Set M, maxSliceDim I D = d → IsCompact D → D.Nonempty →
-      IsTotallyConvex (I := I) g D →
+      SoulConvexCore.IsTotallyConvex (I := I) g D →
       ∃ n ≤ d, relBoundary I (shavingSequence I D n) = ∅ by
     exact H _ C rfl hCcomp hCne hCconv
   intro d
@@ -136,7 +136,7 @@ theorem exists_shavingSequence_terminal (g : SmoothRiemannianMetric I M)
 
 theorem deepest_subset_maxSliceLocus (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {C : Set M}
-    (hCconv : IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
+    (hCconv : SoulConvexCore.IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
     (hCne : C.Nonempty) (hBne : (relBoundary I C).Nonempty) :
     deepest I C ⊆ maxSliceLocus I C := by
   intro x hx
@@ -147,7 +147,7 @@ theorem deepest_subset_maxSliceLocus (g : SmoothRiemannianMetric I M)
 
 theorem shavingSuperlevel_dim_and_deepest (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {C : Set M}
-    (hCconv : IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
+    (hCconv : SoulConvexCore.IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
     (hCne : C.Nonempty) (hBne : (relBoundary I C).Nonempty)
     {t : ℝ} (ht : t < boundaryDistanceMax I C) :
     maxSliceDim I (shavingSuperlevel (I := I) C t) = maxSliceDim I C ∧
@@ -174,7 +174,7 @@ theorem shavingSuperlevel_dim_and_deepest (g : SmoothRiemannianMetric I M)
 
 theorem mem_relBoundary_shavingSuperlevel (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {C : Set M}
-    (hCconv : IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
+    (hCconv : SoulConvexCore.IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
     (hCne : C.Nonempty) (hBne : (relBoundary I C).Nonempty)
     {r : M} (hr : r ∈ C) (hrout : r ∉ deepest I C) :
     r ∈ relBoundary I (shavingSuperlevel (I := I) C (Metric.infDist r (relBoundary I C))) := by
@@ -202,10 +202,10 @@ theorem mem_relBoundary_shavingSuperlevel (g : SmoothRiemannianMetric I M)
 theorem shavingSuperlevel_separator (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (hconc : ShavingConcavity (I := I) g)
     {C : Set M} (hCcomp : IsCompact C) (hCne : C.Nonempty)
-    (hCconv : IsTotallyConvex (I := I) g C) {r : M} (hr : r ∈ C)
+    (hCconv : SoulConvexCore.IsTotallyConvex (I := I) g C) {r : M} (hr : r ∈ C)
     (hrout : r ∉ deepest I C) :
     let D := shavingSuperlevel (I := I) C (Metric.infDist r (relBoundary I C))
-    IsCompact D ∧ IsTotallyConvex (I := I) g D ∧ r ∈ relBoundary I D ∧
+    IsCompact D ∧ SoulConvexCore.IsTotallyConvex (I := I) g D ∧ r ∈ relBoundary I D ∧
       deepest I C ⊆ maxSliceLocus I D := by
   have hBne : (relBoundary I C).Nonempty := by
     rcases eq_empty_or_nonempty (relBoundary I C) with hB | hB
@@ -222,12 +222,12 @@ theorem shavingSuperlevel_separator (g : SmoothRiemannianMetric I M)
 theorem shavingSequence_separator (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (hconc : ShavingConcavity (I := I) g)
     {C : Set M} (hCcomp : IsCompact C) (hCne : C.Nonempty)
-    (hCconv : IsTotallyConvex (I := I) g C) {r : M} (hr : r ∈ C)
+    (hCconv : SoulConvexCore.IsTotallyConvex (I := I) g C) {r : M} (hr : r ∈ C)
     {n : ℕ} (hrout : r ∉ shavingSequence I C n) :
     ∃ k < n,
       let D := shavingSuperlevel (I := I) (shavingSequence I C k)
         (Metric.infDist r (relBoundary I (shavingSequence I C k)))
-      IsCompact D ∧ IsTotallyConvex (I := I) g D ∧ r ∈ relBoundary I D ∧
+      IsCompact D ∧ SoulConvexCore.IsTotallyConvex (I := I) g D ∧ r ∈ relBoundary I D ∧
         shavingSequence I C n ⊆ maxSliceLocus I D := by
   obtain ⟨k, hkn, hrk, hrkout⟩ := exists_shavingSequence_exit hr hrout
   have hk := shavingSequence_spec hconc hCcomp hCne hCconv k
@@ -241,13 +241,13 @@ theorem exists_soul_shavingSequence [NoncompactSpace M]
     (hsec : ∀ z : M, metricRm04At (I := I) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
     ∃ n ≤ Module.finrank ℝ E,
-      let S := shavingSequence I (rayBusemannSublevel p 1) n
-      S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex (I := I) g S ∧
+      let S := shavingSequence I (SoulConvexCore.rayBusemannSublevel p 1) n
+      S.Nonempty ∧ IsCompact S ∧ SoulConvexCore.IsTotallyConvex (I := I) g S ∧
         relBoundary I S = ∅ ∧ maxSliceDim I S < Module.finrank ℝ E := by
-  let C := rayBusemannSublevel p 1
+  let C := SoulConvexCore.rayBusemannSublevel p 1
   have hcomp : IsCompact C := isCompact_rayBusemannSublevel g hEnorm hsec p 1
   have hne : C.Nonempty := ⟨p, self_mem_rayBusemannSublevel p zero_le_one⟩
-  have hconv : IsTotallyConvex (I := I) g C := isTotallyConvex_rayBusemannSublevel g hEnorm hsec p 1
+  have hconv : SoulConvexCore.IsTotallyConvex (I := I) g C := isTotallyConvex_rayBusemannSublevel g hEnorm hsec p 1
   have hconc := shavingConcavity_of_sec_nonneg' g hEnorm hsec
   obtain ⟨n, hn, hterm⟩ := exists_shavingSequence_terminal g hEnorm hconc hcomp hne hconv
   have hBne : (relBoundary I C).Nonempty := relBoundary_rayBusemannSublevel_nonempty g hEnorm hsec p one_pos
@@ -265,4 +265,4 @@ theorem exists_soul_shavingSequence [NoncompactSpace M]
 
 end Geometry
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

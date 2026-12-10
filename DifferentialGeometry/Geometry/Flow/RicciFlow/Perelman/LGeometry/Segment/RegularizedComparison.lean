@@ -16,15 +16,14 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter MeasureTheory Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
+  [RegularSpace M] [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem isFiniteActionLCurve_squareRootReparametrization
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (alpha : ℝ → M) (halpha : ContMDiffOn 𝓘(ℝ, ℝ) I 1 alpha (Icc a b))
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)
@@ -74,7 +73,7 @@ theorem isFiniteActionLCurve_squareRootReparametrization
       hΩ (Real.sqrt tau) hroot
 
 theorem isFiniteActionLCurve_squareRootReparametrization_of_contMDiff
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)
@@ -92,18 +91,17 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff Interval
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
+  [RegularSpace M] [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem isFiniteActionLCurve.exists_timeH1_chart_partition
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) (Ω : Set (M × ℝ))
     (gamma : ℝ → M) (hgamma : isFiniteActionLCurve S T Ω (a ^ 2) (b ^ 2) gamma)
@@ -139,17 +137,16 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open MeasureTheory Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
+  [RegularSpace M] [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lSegmentValue_le_lRegularizedAction
-    (S : SolutionFamily (I := I) (M := M)) (T K : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T K : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (x y : M) (alpha : ℝ → M)
@@ -170,7 +167,7 @@ theorem lSegmentValue_le_lRegularizedAction
   rwa [lLength_squareRootReparametrization_sq S T alpha a b ha hb] at hle
 
 theorem lSegmentValue_le_lRegularizedAction_of_contMDiff
-    (S : SolutionFamily (I := I) (M := M)) (T K : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T K : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (x y : M) (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
@@ -183,7 +180,7 @@ theorem lSegmentValue_le_lRegularizedAction_of_contMDiff
     halpha.contMDiffOn hLag hΩ hxa hyb
 
 theorem lSegmentValue_le_lRegularizedCostC1_of_intervalIntegrable
-    (S : SolutionFamily (I := I) (M := M)) (T K a b : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T K a b : ℝ)
     (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (x y : M)
@@ -225,11 +222,11 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [PreconnectedSpace M] {D : RealTimeInterval}
+  [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lSegmentValue_le_lRegularizedCostC1
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T K a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
@@ -255,11 +252,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
+  [RegularSpace M] [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T K a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
@@ -320,8 +317,8 @@ theorem lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
     exact hcost.trans_eq hlen.symm
 
 theorem lSegmentValue_eq_lRegularizedCostC1_of_contMDiffOn
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T K a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)

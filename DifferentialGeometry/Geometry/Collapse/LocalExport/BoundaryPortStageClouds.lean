@@ -12,15 +12,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -46,10 +45,10 @@ def stageCore : Fin 3 → Set X := ![circleCoreSet L Z 7, edgeCoreSet L 7,
 def stageEnlargement : Fin 3 → Set X := ![circleCoreSet L Z 8, edgeCoreSet L 8,
     slimCoreSet L 8]
 
-def stageCloud (st : Fin 3) : Set (BlockSpace (fun _ : BlockTag L Z => ℝ²)) :=
+def stageCloud (st : Fin 3) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) :=
   projectedGlobalMap L Z (stageTags L Z st) '' stageCore L Z st
 
-def stageCloudEnlarged (st : Fin 3) : Set (BlockSpace (fun _ : BlockTag L Z => ℝ²)) :=
+def stageCloudEnlarged (st : Fin 3) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) :=
   projectedGlobalMap L Z (stageTags L Z st) '' stageEnlargement L Z st
 
 theorem cloud_subset_enlarged (hΔ : 0 ≤ Δ) (st : Fin 3) :
@@ -67,7 +66,7 @@ theorem stage_cloud_metric_comparability
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
-    (sel : BlockSpace (fun _ : BlockTag L Z => ℝ²) → X)
+    (sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) → X)
     (hsel : ∀ x ∈ stageCloudEnlarged L Z st, projectedGlobalMap L Z (stageTags L Z st)
         (sel x) = x)
     {sg L' : ℝ} (hsg : 0 ≤ sg) (hL' : 0 ≤ L') (hLsg : L' * sg ≤ 1 / 5) :
@@ -82,10 +81,10 @@ theorem stage_cloud_metric_comparability
     have hy' : globalBlockMap L Z (sel y) = y :=
       (congrFun huniv (sel y)).symm.trans (hsel y hy)
     obtain ⟨hr, -, hmc⟩ := first_cloud_scale_control L Z hsg hLsg
-    have hrx : scaleRadius (scaleBlockTag L Z) sg x = sg * ρ (sel x) :=
-      (congrArg (scaleRadius (scaleBlockTag L Z) sg) hx').symm.trans (hr (sel x))
-    have hry : scaleRadius (scaleBlockTag L Z) sg y = sg * ρ (sel y) :=
-      (congrArg (scaleRadius (scaleBlockTag L Z) sg) hy').symm.trans (hr (sel y))
+    have hrx : DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg x = sg * ρ (sel x) :=
+      (congrArg (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg) hx').symm.trans (hr (sel x))
+    have hry : DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg y = sg * ρ (sel y) :=
+      (congrArg (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag L Z) sg) hy').symm.trans (hr (sel y))
     have h := hmc x ⟨sel x, hx'⟩ y ⟨sel y, hy'⟩ (by rw [hrx, hry]; exact hd)
     rwa [hrx, hry] at h
   · exact edge_cloud_selected_radius_control L Z hΔ hΛ hsmall sel hsel hsg hL' hLsg

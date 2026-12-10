@@ -196,7 +196,7 @@ theorem isOpen_image_of_injOn {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSp
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by simpa using hdim
   exact isOpen_image_of_continuousOn_injOn_of_finrank_eq hdim' hU hf hinj
 
-namespace IsOpenMapOn
+
 
 theorem image_of_injective_immersion
     {E H F G M N : Type*}
@@ -221,6 +221,6 @@ theorem image_of_injective_immersion
   exact isOpen_image_of_continuousOn_injOn_of_finrank_eq_of_isInterior (I := I) (J := J)
     hdim hU hUint hf.continuousOn hinj hint
 
-end IsOpenMapOn
+
 
 end DifferentialGeometry.Topology.Manifold

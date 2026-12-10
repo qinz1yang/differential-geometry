@@ -60,7 +60,7 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 
 namespace DifferentialGeometry
 namespace Geometry
-namespace FiniteSoul
+namespace Exponential
 
 section Param
 
@@ -72,7 +72,7 @@ def sliceTubeParam {n k : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (Tangen
     (c : PartialDiffeomorph I 𝓘(ℝ, E) M E k) (y₀ : E) (D : Submodule ℝ E)
     [D.HasOrthogonalProjection] (z : E) : TangentBundle I M :=
   ⟨c.symm (y₀ + D.starProjection z), mfderiv 𝓘(ℝ, E) I c.symm (y₀ + D.starProjection z)
-    (normalRaiseFinite (slicePullbackFinite g c (y₀ + D.starProjection z)) (z - D.starProjection z))⟩
+    (Comparison.FiniteSoul.normalRaiseFinite (Comparison.FiniteSoul.slicePullbackFinite g c (y₀ + D.starProjection z)) (z - D.starProjection z))⟩
 
 theorem contMDiffAt_sliceTubeParam {n k m : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
@@ -84,16 +84,16 @@ theorem contMDiffAt_sliceTubeParam {n k m : ℕ∞ω}
   have hσd : ContDiff ℝ m (fun z : E => y₀ + P z) := contDiff_const.add P.contDiff
   have hcs : ContMDiffAt 𝓘(ℝ, E) I k c.symm (y₀ + P z) :=
     c.symm.contMDiffOn.contMDiffAt (c.open_target.mem_nhds hz)
-  have hNc := contDiffOn_normalRaiseFinite (contDiffOn_slicePullbackFinite g c hmn hmk)
-    (fun y hy => isCoercive_slicePullbackFinite g hk hy)
-  have hNσ : ContDiffAt ℝ m (fun z : E => normalRaiseFinite (slicePullbackFinite g c (y₀ + P z)))
+  have hNc := Comparison.FiniteSoul.contDiffOn_normalRaiseFinite (Comparison.FiniteSoul.contDiffOn_slicePullbackFinite g c hmn hmk)
+    (fun y hy => Comparison.FiniteSoul.isCoercive_slicePullbackFinite g hk hy)
+  have hNσ : ContDiffAt ℝ m (fun z : E => Comparison.FiniteSoul.normalRaiseFinite (Comparison.FiniteSoul.slicePullbackFinite g c (y₀ + P z)))
       z :=
-    ContDiffAt.comp (g := fun y => normalRaiseFinite (slicePullbackFinite g c y))
+    ContDiffAt.comp (g := fun y => Comparison.FiniteSoul.normalRaiseFinite (Comparison.FiniteSoul.slicePullbackFinite g c y))
       (f := fun z : E => y₀ + P z) z (hNc.contDiffAt (c.open_target.mem_nhds hz)) hσd.contDiffAt
   have ha : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) m
-      (fun z : E => normalRaiseFinite (slicePullbackFinite g c (y₀ + P z)) (z - P z)) z :=
+      (fun z : E => Comparison.FiniteSoul.normalRaiseFinite (Comparison.FiniteSoul.slicePullbackFinite g c (y₀ + P z)) (z - P z)) z :=
     (hNσ.clm_apply (contDiff_id.sub P.contDiff).contDiffAt).contMDiffAt
-  exact contMDiffAt_mk_mfderiv_apply hcs hmk hσd.contMDiff.contMDiffAt ha
+  exact Comparison.FiniteSoul.contMDiffAt_mk_mfderiv_apply hcs hmk hσd.contMDiff.contMDiffAt ha
 
 end Param
 
@@ -104,8 +104,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -146,10 +146,10 @@ private theorem normalTube_ray_derivatives
     let L : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I T 0
     let dcs : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I c.symm y₀
     (∀ u ∈ D, L u = dcs u) ∧
-      (∀ w ∈ Dᗮ, L w = dcs (normalRaiseFinite (slicePullbackFinite g c y₀) w)) := by
+      (∀ w ∈ Dᗮ, L w = dcs (Comparison.FiniteSoul.normalRaiseFinite (Comparison.FiniteSoul.slicePullbackFinite g c y₀) w)) := by
   set P : E →L[ℝ] E := D.starProjection with hP
-  set B : E → E →L[ℝ] E →L[ℝ] ℝ := slicePullbackFinite g c with hB
-  set N : E → E →L[ℝ] E := fun y => normalRaiseFinite (B y) with hN
+  set B : E → E →L[ℝ] E →L[ℝ] ℝ := Comparison.FiniteSoul.slicePullbackFinite g c with hB
+  set N : E → E →L[ℝ] E := fun y => Comparison.FiniteSoul.normalRaiseFinite (B y) with hN
   set J : E → TangentBundle I M := sliceTubeParam g c y₀ D with hJ
   set T : E → M := fun z => g.expMap (J z) with hT
   set dcs : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I c.symm y₀ with hdcs
@@ -176,7 +176,7 @@ private theorem normalTube_ray_derivatives
       change g.expMap (sliceTubeParam g c y₀ D (h • u)) = c.symm (y₀ + h • u)
       simp only [sliceTubeParam]
       rw [hPu, sub_self]
-      exact (congrArg g.expMap (tangentBundle_mk_eq rfl
+      exact (congrArg g.expMap (Comparison.FiniteSoul.tangentBundle_mk_eq rfl
         (by rw [map_zero]; exact map_zero _))).trans (g.expMap_zero hr1 _)
     have hcsd : MDifferentiableAt 𝓘(ℝ, E) I c.symm y₀ := c.symm.mdifferentiableAt hk0 hy₀t
     have hlin : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun h : ℝ => y₀ + h • u) 0
@@ -209,7 +209,7 @@ private theorem normalTube_ray_derivatives
       simp only [sliceTubeParam]
       rw [hPw, add_zero, sub_zero]
       congr 1
-      refine tangentBundle_mk_eq hcy₀ ?_
+      refine Comparison.FiniteSoul.tangentBundle_mk_eq hcy₀ ?_
       change dcs (N y₀ (h • w)) = h • X
       rw [map_smul, map_smul]
     have hexp0 := g.hasMFDerivAt_expMap_zero hr1 s₀
@@ -233,9 +233,9 @@ private theorem normalTube_linear_injective
     (hBco : IsCoercive B) (dcs L : E →L[ℝ] E)
     (hdcs_inj : ∀ a : E, dcs a = 0 → a = 0)
     (hLD : ∀ u ∈ D, L u = dcs u)
-    (hLN : ∀ w ∈ Dᗮ, L w = dcs (normalRaiseFinite B w)) : Function.Injective L := by
+    (hLN : ∀ w ∈ Dᗮ, L w = dcs (Comparison.FiniteSoul.normalRaiseFinite B w)) : Function.Injective L := by
   set P : E →L[ℝ] E := D.starProjection with hP
-  set N : E →L[ℝ] E := normalRaiseFinite B with hN
+  set N : E →L[ℝ] E := Comparison.FiniteSoul.normalRaiseFinite B with hN
   rw [injective_iff_map_eq_zero]
   intro z hz
   set a := P z with ha
@@ -249,7 +249,7 @@ private theorem normalTube_linear_injective
   have hab : a + N w = 0 := hdcs_inj _ hsum
   have hNw : N w = -a := eq_neg_of_add_eq_zero_right hab
   have hBNN : B (N w) (N w) = 0 := by
-    rw [apply_normalRaiseFinite (hBco), hNw, inner_neg_right,
+    rw [Comparison.FiniteSoul.apply_normalRaiseFinite (hBco), hNw, inner_neg_right,
       Submodule.inner_left_of_mem_orthogonal haD hwD, neg_zero]
   obtain ⟨κ, hκ, hcoer⟩ := hBco
   have hb0 : N w = 0 := by
@@ -259,8 +259,8 @@ private theorem normalTube_linear_injective
     have hpos : 0 < ‖N w‖ := norm_pos_iff.mpr hne
     nlinarith only [h, mul_pos (mul_pos hκ hpos) hpos]
   have hw0 : w = 0 := by
-    have h := gramOpFinite_normalRaiseFinite ⟨κ, hκ, hcoer⟩ w
-    change gramOpFinite (B) (N w) = w at h
+    have h := Comparison.FiniteSoul.gramOpFinite_normalRaiseFinite ⟨κ, hκ, hcoer⟩ w
+    change Comparison.FiniteSoul.gramOpFinite (B) (N w) = w at h
     rw [hb0, map_zero] at h
     exact h.symm
   have ha0 : a = 0 := by
@@ -275,23 +275,23 @@ private theorem continuousAt_normalTube_param
     (hr1 : 1 ≤ r) (c : PartialDiffeomorph I 𝓘(ℝ, E) M E (r : ℕ∞ω))
     {s₀ : M} (hs₀c : s₀ ∈ c.source) (y₀ : E) :
     ContinuousAt (fun v : TangentBundle I M =>
-      (c v.proj - y₀) + gramOpFinite (slicePullbackFinite g c (c v.proj))
+      (c v.proj - y₀) + Comparison.FiniteSoul.gramOpFinite (Comparison.FiniteSoul.slicePullbackFinite g c (c v.proj))
         (mfderiv I 𝓘(ℝ, E) c v.proj v.snd)) (⟨s₀, 0⟩ : TangentBundle I M) := by
   have hproj : ContinuousAt (fun v : TangentBundle I M => v.proj) (⟨s₀, 0⟩ : TangentBundle I M) :=
     (FiberBundle.continuous_proj E (TangentSpace I)).continuousAt
   have hcv : ContinuousAt (fun v : TangentBundle I M => c v.proj) (⟨s₀, 0⟩ : TangentBundle I M) :=
     (c.contMDiffOn.continuousOn.continuousAt (c.open_source.mem_nhds hs₀c)).comp hproj
   have hBv : ContinuousAt (fun v : TangentBundle I M =>
-      gramOpFinite (slicePullbackFinite g c (c v.proj))) (⟨s₀, 0⟩ : TangentBundle I M) := by
-    have hBc := (contDiffOn_slicePullbackFinite g c (m := 0) zero_le
+      Comparison.FiniteSoul.gramOpFinite (Comparison.FiniteSoul.slicePullbackFinite g c (c v.proj))) (⟨s₀, 0⟩ : TangentBundle I M) := by
+    have hBc := (Comparison.FiniteSoul.contDiffOn_slicePullbackFinite g c (m := 0) zero_le
       (by rw [zero_add]; exact_mod_cast hr1)).continuousOn
-    have hB0 : ContinuousAt (slicePullbackFinite g c) (c s₀) :=
+    have hB0 : ContinuousAt (Comparison.FiniteSoul.slicePullbackFinite g c) (c s₀) :=
       hBc.continuousAt (c.open_target.mem_nhds (c.toPartialEquiv.map_source hs₀c))
-    have hBv' : ContinuousAt (fun v : TangentBundle I M => slicePullbackFinite g c (c v.proj))
+    have hBv' : ContinuousAt (fun v : TangentBundle I M => Comparison.FiniteSoul.slicePullbackFinite g c (c v.proj))
         (⟨s₀, 0⟩ : TangentBundle I M) :=
-      ContinuousAt.comp (g := slicePullbackFinite g c)
+      ContinuousAt.comp (g := Comparison.FiniteSoul.slicePullbackFinite g c)
         (f := fun v : TangentBundle I M => c v.proj) hB0 hcv
-    exact ((gramCLMFinite (E := E)).continuous.continuousAt.comp hBv' :)
+    exact ((Comparison.FiniteSoul.gramCLMFinite (E := E)).continuous.continuousAt.comp hBv' :)
   have hcsm : ContMDiffAt I 𝓘(ℝ, E) (r : ℕ∞ω) c s₀ :=
     c.contMDiffOn.contMDiffAt (c.open_source.mem_nhds hs₀c)
   have hsec : ContMDiffAt I.tangent (I.prod 𝓘(ℝ, E)) 0
@@ -331,7 +331,7 @@ private theorem normalTube_localDiffeomorph
     IsLocalDiffeomorphAt 𝓘(ℝ, E) I (m : ℕ∞ω) T 0 := by
   have : IsManifold I (1 : ℕ∞ω) M := IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
   have hT1 : IsLocalDiffeomorphAt 𝓘(ℝ, E) I 1 T 0 :=
-    DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv le_rfl
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv le_rfl
       (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤)) ((hTs 0 h0V₀).of_le hm_ge) hLinv
   obtain ⟨Φ₁, h0Φ₁, hEq₁⟩ := hT1
   set U₁ : Set E := Φ₁.source ∩ V₀ with hU₁
@@ -353,26 +353,26 @@ private theorem normalTube_reconstruct
     (hk0 : (r : ℕ∞ω) ≠ 0) (y₀ : E) (D : Submodule ℝ E) [D.HasOrthogonalProjection]
     (v : TangentBundle I M) (hvc : v.proj ∈ c.source)
     (huD : c v.proj - y₀ ∈ D)
-    (hnormal : ∀ t ∈ D, slicePullbackFinite g c (c v.proj)
+    (hnormal : ∀ t ∈ D, Comparison.FiniteSoul.slicePullbackFinite g c (c v.proj)
       (mfderiv I 𝓘(ℝ, E) c v.proj v.snd) t = 0) :
     sliceTubeParam g c y₀ D
-      ((c v.proj - y₀) + gramOpFinite (slicePullbackFinite g c (c v.proj))
+      ((c v.proj - y₀) + Comparison.FiniteSoul.gramOpFinite (Comparison.FiniteSoul.slicePullbackFinite g c (c v.proj))
         (mfderiv I 𝓘(ℝ, E) c v.proj v.snd)) = v := by
   set y : E := c v.proj with hy
   set u : E := y - y₀ with hu
   set a : E := mfderiv I 𝓘(ℝ, E) c v.proj v.snd with ha
-  set B : E → E →L[ℝ] E →L[ℝ] ℝ := slicePullbackFinite g c with hB
+  set B : E → E →L[ℝ] E →L[ℝ] ℝ := Comparison.FiniteSoul.slicePullbackFinite g c with hB
   set P : E →L[ℝ] E := D.starProjection with hP
-  set w' : E := gramOpFinite (B y) a with hw'
+  set w' : E := Comparison.FiniteSoul.gramOpFinite (B y) a with hw'
   set prm : E := u + w' with hprm
   have hyt : y ∈ c.target := c.toPartialEquiv.map_source hvc
   have hcyx : c.symm y = v.proj := c.toPartialEquiv.left_inv hvc
   have hdcsa : mfderiv 𝓘(ℝ, E) I c.symm y a = v.snd :=
-    mfderiv_symm_apply_mfderiv_ofOrder hk0 hvc v.snd
+    Comparison.FiniteSoul.mfderiv_symm_apply_mfderiv_ofOrder hk0 hvc v.snd
   have hw'D : w' ∈ Dᗮ := by
     rw [Submodule.mem_orthogonal]
     intro t ht
-    rw [real_inner_comm, hw', inner_gramOpFinite]
+    rw [real_inner_comm, hw', Comparison.FiniteSoul.inner_gramOpFinite]
     exact hnormal t ht
   have hPprm : P prm = u :=
     Submodule.eq_starProjection_of_mem_orthogonal huD
@@ -382,18 +382,18 @@ private theorem normalTube_reconstruct
   simp only [sliceTubeParam]
   rw [hσ]
   have hres : prm - P prm = w' := by rw [hPprm, hprm, add_sub_cancel_left]
-  rw [hres, hw', normalRaiseFinite_gramOpFinite
-    (isCoercive_slicePullbackFinite g hk0 hyt), hdcsa]
-  exact tangentBundle_mk_eq hcyx rfl
+  rw [hres, hw', Comparison.FiniteSoul.normalRaiseFinite_gramOpFinite
+    (Comparison.FiniteSoul.isCoercive_slicePullbackFinite g hk0 hyt), hdcsa]
+  exact Comparison.FiniteSoul.tangentBundle_mk_eq hcyx rfl
 
 private theorem exists_local_normal_tube_aux
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    {S : Set M} {d : ℕ} (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d S) {s₀ : M} (hs₀ : s₀ ∈ S) :
+    {S : Set M} {d : ℕ} (hS : Comparison.FiniteSoul.IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d S) {s₀ : M} (hs₀ : s₀ ∈ S) :
     ∃ U : Set M, IsOpen U ∧ s₀ ∈ U ∧ ∃ ψ₀ : M → TangentBundle I M,
       ContMDiffOn I I.tangent ((r - 1 : ℕ∞) : ℕ∞ω) ψ₀ U ∧
-      ∃ δ > 0, ∀ v ∈ normalSetFinite g S, dist s₀ v.proj < δ →
+      ∃ δ > 0, ∀ v ∈ Comparison.FiniteSoul.normalSetFinite g S, dist s₀ v.proj < δ →
         g.inner v.proj v.snd v.snd < δ ^ 2 → g.expMap v ∈ U ∧ ψ₀ (g.expMap v) = v := by
   classical
   have hr1 : 1 ≤ r := one_le_two.trans hr
@@ -417,10 +417,10 @@ private theorem exists_local_normal_tube_aux
   have hcy₀ : c.symm y₀ = s₀ := c.toPartialEquiv.left_inv hs₀c
   set D : Submodule ℝ E := A.direction with hD
   set P : E →L[ℝ] E := D.starProjection with hP
-  set B : E → E →L[ℝ] E →L[ℝ] ℝ := slicePullbackFinite g c with hB
-  set N : E → E →L[ℝ] E := fun y => normalRaiseFinite (B y) with hN
+  set B : E → E →L[ℝ] E →L[ℝ] ℝ := Comparison.FiniteSoul.slicePullbackFinite g c with hB
+  set N : E → E →L[ℝ] E := fun y => Comparison.FiniteSoul.normalRaiseFinite (B y) with hN
   have hBco : ∀ y ∈ c.target, IsCoercive (B y) := fun y hy =>
-    isCoercive_slicePullbackFinite g hk0 hy
+    Comparison.FiniteSoul.isCoercive_slicePullbackFinite g hk0 hy
   set J : E → TangentBundle I M := sliceTubeParam g c y₀ D with hJ
   set T : E → M := fun z => g.expMap (J z) with hT
   set V₀ : Set E := (fun z => y₀ + P z) ⁻¹' c.target with hV₀
@@ -439,7 +439,7 @@ private theorem exists_local_normal_tube_aux
   obtain ⟨hLD, hLN⟩ := normalTube_ray_derivatives g hr1 c hk0 y₀ hy₀t hcy₀ D hTd
   have hdcs_inj : ∀ a : E, dcs a = 0 → a = 0 := by
     intro a ha
-    have h := mfderiv_apply_mfderiv_symm_tube hk0 hy₀t a
+    have h := Comparison.FiniteSoul.mfderiv_apply_mfderiv_symm_tube hk0 hy₀t a
     have h' : mfderiv I 𝓘(ℝ, E) c (c.symm y₀) (dcs a) = 0 := by
       rw [ha]
       exact map_zero _
@@ -463,10 +463,10 @@ private theorem exists_local_normal_tube_aux
       Φ.symm.contMDiffOn.contMDiffAt (Φ.open_target.mem_nhds hx.1)
     exact ((hJs _ hx.2.2).comp x hsymm).contMDiffWithinAt
   set prm : TangentBundle I M → E := fun v =>
-    (c v.proj - y₀) + gramOpFinite (B (c v.proj)) (mfderiv I 𝓘(ℝ, E) c v.proj v.snd) with hprm
+    (c v.proj - y₀) + Comparison.FiniteSoul.gramOpFinite (B (c v.proj)) (mfderiv I 𝓘(ℝ, E) c v.proj v.snd) with hprm
   have hprm0 : prm (⟨s₀, 0⟩ : TangentBundle I M) = 0 := by
     have h1 : mfderiv I 𝓘(ℝ, E) c s₀ (0 : TangentSpace I s₀) = 0 := map_zero _
-    change (c s₀ - y₀) + gramOpFinite (B (c s₀)) (mfderiv I 𝓘(ℝ, E) c s₀ 0) = 0
+    change (c s₀ - y₀) + Comparison.FiniteSoul.gramOpFinite (B (c s₀)) (mfderiv I 𝓘(ℝ, E) c s₀ 0) = 0
     rw [h1, sub_self, zero_add]
     exact map_zero _
   have hprmc : ContinuousAt prm (⟨s₀, 0⟩ : TangentBundle I M) :=
@@ -478,8 +478,8 @@ private theorem exists_local_normal_tube_aux
       exact (Φ.open_source.inter hV₀o).mem_nhds ⟨h0Φ, h0V₀⟩
     · exact (FiberBundle.continuous_proj E (TangentSpace I)).continuousAt.preimage_mem_nhds
         (c.open_source.mem_nhds hs₀c)
-  obtain ⟨δ, hδ, hδO⟩ := exists_forall_mem_of_mem_nhds_zero g s₀ hO
-  have hgood : ∀ v ∈ normalSetFinite g S, dist s₀ v.proj < δ →
+  obtain ⟨δ, hδ, hδO⟩ := Comparison.FiniteSoul.exists_forall_mem_of_mem_nhds_zero g s₀ hO
+  have hgood : ∀ v ∈ Comparison.FiniteSoul.normalSetFinite g S, dist s₀ v.proj < δ →
       g.inner v.proj v.snd v.snd < δ ^ 2 →
         g.expMap v ∈ W ∧ ψ₀ (g.expMap v) = v := by
     intro v hv hvd hvg
@@ -495,21 +495,21 @@ private theorem exists_local_normal_tube_aux
     have huD : u ∈ D := A.vsub_mem_direction hyA hy₀A
     set a : E := mfderiv I 𝓘(ℝ, E) c x v.snd with ha
     have hdcsa : mfderiv 𝓘(ℝ, E) I c.symm y a = v.snd :=
-      mfderiv_symm_apply_mfderiv_ofOrder hk0 hxc v.snd
+      Comparison.FiniteSoul.mfderiv_symm_apply_mfderiv_ofOrder hk0 hxc v.snd
     have hnormal : ∀ t ∈ D, B y a t = 0 := by
       intro t ht
       have hxS' : c.symm y ∈ S := by rw [hcyx]; exact hxS
       have hxc' : c.symm y ∈ c.source := c.toPartialEquiv.map_target hyt
       have htan : (mfderiv 𝓘(ℝ, E) I c.symm y t : TangentSpace I (c.symm y)) ∈
           sliceTangent I S (c.symm y) := by
-        refine (mem_sliceTangent_chart_iff_ofOrder hk0 hxS' hA hxc' himage).2 ?_
-        rw [mfderiv_apply_mfderiv_symm_tube hk0 hyt t]
+        refine (Comparison.FiniteSoul.mem_sliceTangent_chart_iff_ofOrder hk0 hxS' hA hxc' himage).2 ?_
+        rw [Comparison.FiniteSoul.mfderiv_apply_mfderiv_symm_tube hk0 hyt t]
         exact ht
       have key : ∀ x' : M, x' = x → ∀ X : E, X ∈ sliceTangent I S x' →
           g.inner x' v.snd X = 0 := by
         rintro x' rfl X hX
         exact hv.2 X hX
-      rw [hB, slicePullbackFinite_apply, hdcsa]
+      rw [hB, Comparison.FiniteSoul.slicePullbackFinite_apply, hdcsa]
       exact key _ hcyx _ htan
     have hJv : J (prm v) = v :=
       normalTube_reconstruct g c hk0 y₀ D v hvc huD hnormal
@@ -529,8 +529,8 @@ private theorem exists_local_normal_tube_aux
     refine ⟨hexpW, ?_⟩
     change J ((Φ.symm : M → E) (g.expMap v)) = v
     rw [← hΦv, hl, hJv]
-  have hzero : (⟨s₀, 0⟩ : TangentBundle I M) ∈ normalSetFinite g S :=
-    zero_mem_normalSetFinite g hs₀
+  have hzero : (⟨s₀, 0⟩ : TangentBundle I M) ∈ Comparison.FiniteSoul.normalSetFinite g S :=
+    Comparison.FiniteSoul.zero_mem_normalSetFinite g hs₀
   have hd0 : dist s₀ (⟨s₀, 0⟩ : TangentBundle I M).proj < δ := by
     simpa using hδ
   have hg0 : g.inner (⟨s₀, 0⟩ : TangentBundle I M).proj
@@ -542,9 +542,9 @@ private theorem exists_local_normal_tube_aux
   exact ⟨W, hWo, hsW, ψ₀, hψ₀s, δ, hδ, hgood⟩
 
 end Local
-end FiniteSoul
+end Exponential
 
-open FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section
 
@@ -553,8 +553,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -567,7 +567,7 @@ theorem exists_local_normal_tube
       ContMDiffOn I I.tangent ((r - 1 : ℕ∞) : ℕ∞ω) ψ₀ U ∧
       ∃ δ > 0, ∀ v ∈ normalSetFinite g S, dist s₀ v.proj < δ →
         g.inner v.proj v.snd v.snd < δ ^ 2 → g.expMap v ∈ U ∧ ψ₀ (g.expMap v) = v := by
-  exact exists_local_normal_tube_aux g hr hnorm hS hs₀
+  exact Exponential.exists_local_normal_tube_aux g hr hnorm hS hs₀
 
 end
 

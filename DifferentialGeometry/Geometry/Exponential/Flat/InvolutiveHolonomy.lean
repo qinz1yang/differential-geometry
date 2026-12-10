@@ -14,7 +14,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -110,4 +110,4 @@ theorem finite_involutive_rotation_classification (H : Subgroup (E3 ≃ₗᵢ[�
           exponent_two := by simp [Monoid.exponent_prod] }
       exact Or.inr IsKleinFour.nonempty_mulEquiv
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

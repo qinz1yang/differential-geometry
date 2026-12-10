@@ -43,9 +43,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -57,10 +57,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 local instance instMeasurableSpaceWeakLaplacian : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-namespace Geometry.Operator
+namespace Analysis.Elliptic
 
 
-namespace IsLaplacianLEDistributionalOn
+namespace WeakLaplacian.IsLaplacianLEDistributionalOn
 
 theorem mono
     {g : SmoothRiemannianMetric I M} {u b : M → Real} {U V : Set M}
@@ -73,7 +73,7 @@ theorem mono
   test_le φ hφ hφV hφ_nonneg :=
     h.test_le φ hφ (hφV.trans hVU) hφ_nonneg
 
-end IsLaplacianLEDistributionalOn
+end WeakLaplacian.IsLaplacianLEDistributionalOn
 
 omit [SigmaCompactSpace M] in
 private theorem tsupport_laplacian_subset
@@ -105,7 +105,7 @@ private theorem hasCompactSupport_laplacian
   refine HasCompactSupport.of_support_subset_isCompact hφ_cs ?_
   exact (subset_tsupport _).trans (tsupport_laplacian_subset (I := I) g φ)
 
-namespace IsLaplacianLEDistributionalOn
+namespace WeakLaplacian.IsLaplacianLEDistributionalOn
 
 theorem add
     {g : SmoothRiemannianMetric I M} {u₁ u₂ b₁ b₂ : M → Real} {U : Set M}
@@ -419,6 +419,6 @@ theorem laplacian_le
     exact sub_nonpos.mpr hpair
   exact (not_lt_of_ge hqχ_nonpos) hqχ_pos
 
-end IsLaplacianLEDistributionalOn
-end Geometry.Operator
+end WeakLaplacian.IsLaplacianLEDistributionalOn
+end Analysis.Elliptic
 end DifferentialGeometry

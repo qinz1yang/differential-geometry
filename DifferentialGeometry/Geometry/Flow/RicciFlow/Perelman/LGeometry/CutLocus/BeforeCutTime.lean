@@ -16,7 +16,6 @@ open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -26,7 +25,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
@@ -36,19 +35,19 @@ private theorem lVelocity_eq_of_eqOn
     (halpha : MDifferentiableAt (modelWithCornersSelf Real Real) I alpha s)
     (hbeta : MDifferentiableAt (modelWithCornersSelf Real Real) I beta s)
     (heq : EqOn alpha beta A) (hs : s ∈ A) :
-    lVelocity (I := I) alpha s = lVelocity (I := I) beta s := by
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s := by
   have hder := mfderivWithin_congr_of_mem
     (I := modelWithCornersSelf Real Real) (I' := I) heq hs
   rw [mfderivWithin_eq_mfderiv hA halpha,
     mfderivWithin_eq_mfderiv hA hbeta] at hder
-  unfold lVelocity
+  unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
   rw [hder]
   rfl
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
 private theorem lRegularizedLag_int_of_eqOn
-    (S : SolutionFamily (I := I) (M := M)) (T a b : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T a b : Real)
     (alpha beta : Real -> M)
     (heq : EqOn alpha beta (uIoo a b))
     (hbeta : IntervalIntegrable (lRegularizedLagrangian S T beta) volume a b) :
@@ -68,15 +67,15 @@ private theorem lRegularizedLag_int_of_eqOn
       mfderiv (modelWithCornersSelf Real Real) I alpha s =
         mfderiv (modelWithCornersSelf Real Real) I beta s :=
     hev.mfderiv_eq (I := modelWithCornersSelf Real Real) (I' := I)
-  have hvel : lVelocity (I := I) alpha s = lVelocity (I := I) beta s := by
-    unfold lVelocity
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hmf]
     rfl
   simp only [lRegularizedLagrangian]
   rw [hval, hvel]
 
 theorem lMinimizingVector_unique_lt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z W : TangentSpace I x} {sigma tau : Real}
     (hZ : (Z, tau) ∈ lMinDomain S D T x)
     (hsigma : 0 < sigma) (hlt : sigma < tau)
@@ -169,7 +168,7 @@ theorem lMinimizingVector_unique_lt
   have hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     simpa only [b] using lExpPosDom_regularity S T x Z hZvec.1 hs
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
+  have hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
   have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hWint := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hMet hSc T 0 c hc0.le gammaW hWc1
@@ -315,19 +314,19 @@ theorem lMinimizingVector_unique_lt
       (contMDiff_const.prodMk contMDiff_id).contMDiffAt
     exact ((lRegularizedCurve_smooth S hS T x hcZDom).comp c hpair).mdifferentiableAt
       (by norm_num)
-  have hvelW : lVelocity (I := I) gammaW c = lVelocity (I := I) gamma c := by
+  have hvelW : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gammaW c = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c := by
     apply lVelocity_eq_of_eqOn
       ((uniqueDiffOn_Icc hc0) c ⟨hc0.le, le_rfl⟩).uniqueMDiffWithinAt
       hWDiff hgammaDiff
     · exact fun s hs => (hgammaW hs).symm
     · exact ⟨hc0.le, le_rfl⟩
-  have hvelZ : lVelocity (I := I) gamma c = lVelocity (I := I) gammaZ c := by
+  have hvelZ : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gammaZ c := by
     apply lVelocity_eq_of_eqOn
       ((uniqueDiffOn_Icc hcb) c ⟨le_rfl, hcb.le⟩).uniqueMDiffWithinAt
       hgammaDiff hZDiff
     · exact hgammaZ
     · exact ⟨le_rfl, hcb.le⟩
-  have hnodeVelocity : lVelocity (I := I) gammaW c = lVelocity (I := I) gammaZ c :=
+  have hnodeVelocity : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gammaW c = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gammaZ c :=
     hvelW.trans hvelZ
   obtain ⟨JW, hJWopen, hJWconn, h0JW, hcJW, hchosenW⟩ :=
     lRegularizedChosen_spec S T x W hcWDom
@@ -345,14 +344,14 @@ theorem lMinimizingVector_unique_lt
     exact heqZ hr
   have hposChosen : alphaW c = alphaZ c := by
     exact hWgerm.eq_of_nhds.symm.trans (hnode.trans hZgerm.eq_of_nhds)
-  have hvelChosen : lVelocity (I := I) alphaW c = lVelocity (I := I) alphaZ c := by
+  have hvelChosen : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaW c = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaZ c := by
     have hWval : alphaW c = gammaW c := hWgerm.eq_of_nhds.symm
     have hZval : alphaZ c = gammaZ c := hZgerm.eq_of_nhds.symm
     have hderW := hWgerm.symm.mfderiv_eq
       (I := modelWithCornersSelf Real Real) (I' := I)
     have hderZ := hZgerm.symm.mfderiv_eq
       (I := modelWithCornersSelf Real Real) (I' := I)
-    unfold lVelocity
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hWval, hZval]
     rw [hderW, hderZ]
     exact hnodeVelocity
@@ -361,20 +360,20 @@ theorem lMinimizingVector_unique_lt
   have heq0 : Filter.EventuallyEq (nhds (0 : Real)) alphaW alphaZ := by
     filter_upwards [(hJWopen.inter hJZopen).mem_nhds ⟨h0JW, h0JZ⟩] with r hr
     exact hsolEq hr
-  have hvel0 : lVelocity (I := I) alphaW 0 = lVelocity (I := I) alphaZ 0 := by
-    unfold lVelocity
+  have hvel0 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaW 0 = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaZ 0 := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [heq0.mfderiv_eq (I := modelWithCornersSelf Real Real) (I' := I)]
     rfl
-  have hW2 : lVelocity (I := I) alphaW 0 = (2 : Real) • W :=
+  have hW2 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaW 0 = (2 : Real) • W :=
     hchosenW.2.1.trans (Nat.cast_smul_eq_nsmul Real 2 W).symm
-  have hZ2 : lVelocity (I := I) alphaZ 0 = (2 : Real) • Z :=
+  have hZ2 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaZ 0 = (2 : Real) • Z :=
     hchosenZ.2.1.trans (Nat.cast_smul_eq_nsmul Real 2 Z).symm
   apply smul_right_injective (TangentSpace I x) (by norm_num : (2 : Real) ≠ 0)
   exact hW2.symm.trans (hvel0.trans hZ2)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lMinimizingVector_nconj_lt
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {sigma tau : Real}
     (hmin : (Z, tau) ∈ lMinDomain S D T x)

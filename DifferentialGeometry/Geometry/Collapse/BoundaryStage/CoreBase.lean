@@ -8,22 +8,21 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.connectedSpace_pieceInterior_top
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -37,7 +36,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
   {Φ : Slots P M F}
 
-namespace BoundarySupplyCore
+
 
 theorem rho_le_of_dist_lt (hΛ : 0 ≤ Λ) {C : ℝ} (hΛC : Λ * C ≤ 1 / 2)
     {q a : W.pieceInterior ⊤}
@@ -47,7 +46,7 @@ theorem rho_le_of_dist_lt (hΛ : 0 ≤ Λ) {C : ℝ} (hΛC : Λ * C ≤ 1 / 2)
   let _ := inducedMetricSpace M.metric
   have hlip := Bscale.lipschitz q.val a.val
   have hd : riemannianEDistOf g q.val a.val ≤ ENNReal.ofReal (dist q a) := by
-    have h1 := riemannianEDistOf_val_le_completion W g M.metric M.inner_le q a
+    have h1 := DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g M.metric M.inner_le q a
     rwa [inducedMetricSpace_hmetric M.metric q a] at h1
   have h1 : ENNReal.ofReal |Bscale.rho q - Bscale.rho a| ≤
       ENNReal.ofReal (Λ * (C * Bscale.rho a)) := by
@@ -80,20 +79,20 @@ theorem rho_lt_of_mem_tsupport_block {rd : ℝ} (hrd : 0 < rd)
   rw [← hqx]
   exact h
 
-end BoundarySupplyCore
 
-namespace BoundarySupply
+
+
 
 theorem riemannianEDistOf_le_ofReal_dist (q a : W.pieceInterior ⊤) :
     riemannianEDistOf g q.val a.val ≤
       ENNReal.ofReal (letI := inducedMetricSpace M.metric; dist q a) := by
   let _ := inducedMetricSpace M.metric
-  have h1 := riemannianEDistOf_val_le_completion W g M.metric M.inner_le q a
+  have h1 := DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g M.metric M.inner_le q a
   rwa [inducedMetricSpace_hmetric M.metric q a] at h1
 
-end BoundarySupply
 
-namespace BoundaryStageChain
+
+
 
 theorem budgets {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
     {bcut bder κ : ℝ} (C : Chain D Kj Ξ Sg eg c cw bcut bder κ) :
@@ -125,9 +124,9 @@ theorem c_two_pos {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw 
   have hc1 : 0 < c 1 := by nlinarith
   nlinarith
 
-end BoundaryStageChain
 
-namespace BoundarySupplyCore
+
+
 
 def zeroIndex : Type :=
   letI := inducedMetricSpace M.metric
@@ -142,9 +141,9 @@ def edgeSmoothing : W.pieceInterior ⊤ → ℝ :=
   letI := M.complete
   F.edgeB.smoothing
 
-end BoundarySupplyCore
 
-namespace BoundaryStageChain
+
+
 
 theorem c_pos_mono {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
     {bcut bder κ : ℝ} (C : Chain D Kj Ξ Sg eg c cw bcut bder κ) :
@@ -166,6 +165,6 @@ theorem c_pos_mono {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw
     linarith only [h2, h3, h4, hc0, hc01]
   exact ⟨hc0, hc01, hc12⟩
 
-end BoundaryStageChain
+
 
 end DifferentialGeometry.Geometry.Collapse.BoundaryStage

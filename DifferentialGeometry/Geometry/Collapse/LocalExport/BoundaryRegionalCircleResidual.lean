@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegiona
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
 public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 public section
 
 set_option autoImplicit false
@@ -14,10 +16,9 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Calculus
 
@@ -27,8 +28,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_circleChart_with_tests_residual_at_scale_complete :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -38,7 +39,7 @@ theorem exists_circleChart_with_tests_residual_at_scale_complete :
         (j : X) (r : ℝ) (hr : 0 < r) {σ β : ℝ}, σ ≤ a₂ → β ≤ β₀ →
       (∃ (C : Type) (mC : MetricSpace C) (c : C), letI := mC
         CompleteSpace C ∧ ProperSpace C ∧ dimH (univ : Set C) ≤ 2 ∧
-        fourPointComparison 0 (univ : Set C) ∧
+        Comparison.fourPointComparison 0 (univ : Set C) ∧
         (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
@@ -47,7 +48,7 @@ theorem exists_circleChart_with_tests_residual_at_scale_complete :
         (F : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y))
           (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ j
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a)) β),
-      (∀ y ∈ ball j (β⁻¹ * r), SectionalBoundedBelowAt g y (-(β ^ 2 * r⁻¹ ^ 2))) →
+      (∀ y ∈ ball j (β⁻¹ * r), Comparison.SectionalBoundedBelowAt g y (-(β ^ 2 * r⁻¹ ^ 2))) →
       ∃ c : (letI := mX.rescale r⁻¹ (inv_pos.mpr hr); CircleChart 𝓘(ℝ, E3) X), ∃ ζc : X → ℝ,
         (letI := mX.rescale r⁻¹ (inv_pos.mpr hr);
           c.center = j ∧ (∀ x ∈ ball j 200, ‖c.coord x‖ ≤ 8 → ζc x = 1) ∧
@@ -112,15 +113,15 @@ theorem exists_regional_circleFamily_residual :
       ∀ (U₁ U₂ Kc : Set X), IsCompact Kc → U₁ ⊆ Kc →
       (∀ p ∈ U₁, ∃ (C : Type) (mC : MetricSpace C) (c : C), letI := mC
         CompleteSpace C ∧ ProperSpace C ∧ dimH (univ : Set C) ≤ 2 ∧
-        fourPointComparison 0 (univ : Set C) ∧
+        Comparison.fourPointComparison 0 (univ : Set C) ∧
         (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
         Nonempty (@KleinerLottApprox X C (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
       (∀ p ∈ U₁, ∀ y ∈ ball p ((β 2)⁻¹ * ρ p),
-        SectionalBoundedBelowAt g y (-(β 2 ^ 2 * (ρ p)⁻¹ ^ 2))) →
+        Comparison.SectionalBoundedBelowAt g y (-(β 2 ^ 2 * (ρ p)⁻¹ ^ 2))) →
       (∀ p ∈ U₁, ∀ y ∈ ball p ((3 * 2000000 + 2 / 3) * ρ p),
-        SectionalBoundedBelowAt g y (-((2000000 * ρ p) ^ 2)⁻¹)) →
+        Comparison.SectionalBoundedBelowAt g y (-((2000000 * ρ p) ^ 2)⁻¹)) →
       ∃ C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁,
         (∀ j (hj : j ∈ C.centres),
           let c := C.chart j hj
@@ -155,7 +156,7 @@ theorem exists_regional_circleFamily_residual :
     exact hΛs
   obtain ⟨J, hJS, hJfin, hJdisj, hJcov, hJmult⟩ :=
     exists_simultaneous_support_cover_proper g hEnorm finrank_euclideanSpace_fin hKc
-      (U₁ ∩ scaledSplittingStratum.{0, 0} ρ hρpos β 2)
+      (U₁ ∩ SplittingRankStrata.scaledSplittingStratum.{0, 0} ρ hρpos β 2)
       (fun x hx => hU₁ hx.1) hρlip hρpos hΛ' (fun p hp => hsec2 p hp.1)
   have hcdata : ∀ j ∈ J, ∃ c : (letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
       CircleChart 𝓘(ℝ, E3) X), ∃ ζc : X → ℝ,
@@ -252,15 +253,15 @@ theorem exists_regional_circleFamily_residual_dist :
       ∀ (U₁ U₂ Kc : Set X), IsCompact Kc → U₁ ⊆ Kc →
       (∀ p ∈ U₁, ∃ (C : Type) (mC : MetricSpace C) (c : C), letI := mC
         CompleteSpace C ∧ ProperSpace C ∧ dimH (univ : Set C) ≤ 2 ∧
-        fourPointComparison 0 (univ : Set C) ∧
+        Comparison.fourPointComparison 0 (univ : Set C) ∧
         (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
         Nonempty (@KleinerLottApprox X C (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
       (∀ p ∈ U₁, ∀ y ∈ ball p ((β 2)⁻¹ * ρ p),
-        SectionalBoundedBelowAt g y (-(β 2 ^ 2 * (ρ p)⁻¹ ^ 2))) →
+        Comparison.SectionalBoundedBelowAt g y (-(β 2 ^ 2 * (ρ p)⁻¹ ^ 2))) →
       (∀ p ∈ U₁, ∀ y ∈ ball p ((3 * 2000000 + 2 / 3) * ρ p),
-        SectionalBoundedBelowAt g y (-((2000000 * ρ p) ^ 2)⁻¹)) →
+        Comparison.SectionalBoundedBelowAt g y (-((2000000 * ρ p) ^ 2)⁻¹)) →
       ∃ C : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁,
         ∀ j (hj : j ∈ C.centres), ∀ x, dist x j < 200 * ρ j →
           (let c := C.chart j hj; letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));

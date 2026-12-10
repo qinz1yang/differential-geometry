@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
@@ -45,4 +45,4 @@ theorem flat_zeroSet_subset {H : Type*} [NormedAddCommGroup H] [InnerProductSpac
       (fun _ => L)) : O.zeroSet ⊆ L :=
   O.zeroSet_subset_stageQ L (fun _ hx => hx.1) (fun _ _ => le_rfl)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

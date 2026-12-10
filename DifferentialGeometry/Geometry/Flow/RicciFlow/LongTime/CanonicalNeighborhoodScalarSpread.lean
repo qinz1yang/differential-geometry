@@ -9,9 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+  DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -19,9 +17,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem cn_scalar_spread {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M) {ε C1 C2 : ℝ} (hC2 : 1 ≤ C2) {N : ℝ}
-    (hcn : ∀ y, N < metricScalarAt g y → Nonempty (Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 y))
+    [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M) {ε C1 C2 : ℝ} (hC2 : 1 ≤ C2) {N : ℝ}
+    (hcn : ∀ y, N < metricScalarAt g y → Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 y))
     (x : M) {Mb : ℝ} (hMb : 0 < Mb) (hNM : N ≤ Mb) (hx : metricScalarAt g x ≤ Mb) :
     ∀ y ∈ riemannianBallOf g x (Real.sqrt (2 * C2 * Mb))⁻¹,
       metricScalarAt g y < 2 * C2 * Mb := by

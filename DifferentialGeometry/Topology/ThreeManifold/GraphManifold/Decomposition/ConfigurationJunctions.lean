@@ -23,7 +23,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConfigurationJunctions
 
 def sphereJunctions :=
   junctionsOfCutGeometry sphereStageGeometry sphereCutChoice sphereCutGeometry
@@ -48,4 +48,4 @@ theorem slimLoopJunctions_cover : (⋃ a, allPieces slimLoopCutGeometry.rows.sli
     slimLoopCutGeometry.rows.edge slimLoopCutGeometry.rows.circle a) = univ :=
   slimLoopJunctions.cover
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConfigurationJunctions

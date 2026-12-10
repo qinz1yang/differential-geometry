@@ -14,13 +14,11 @@ set_option autoImplicit false
 
 noncomputable section
 open Bundle
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
 universe u
 
@@ -33,12 +31,12 @@ theorem metricDerivNorm_eq_sqrt_normSq_iterCov {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     (A B R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
     metricDerivNorm q A B R x =
-      Real.sqrt (normSq0S R x (2 + q)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S R x (2 + q)
         (iterCov R 2 (metricTensorField A - metricTensorField B) q x)) := by
   classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis R x
-  exact metricDerivNorm_eq_iterCov A B R q b
-    (metricInverseInBasis_identity_of_orthonormal R b hb)
+  obtain ⟨b, hb⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis R x
+  exact DerivativeNorm.metricDerivNorm_eq_iterCov A B R q b
+    (TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal R b hb)
 
 theorem exists_manifold_uniform_metric_deriv_norm_reference_bound
     (p : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B) :
@@ -49,7 +47,7 @@ theorem exists_manifold_uniform_metric_deriv_norm_reference_bound
         C⁻¹ * gRef.inner x v v ≤ g.inner x v v ∧
           g.inner x v v ≤ C * gRef.inner x v v) →
       (∀ x ∈ u, ∀ j : ℕ, 1 ≤ j → j ≤ p →
-        Real.sqrt (normSq0S g x (2 + j)
+        Real.sqrt (TensorInner.FiberMetric.normSq0S g x (2 + j)
           (iterCov gRef 2 (metricTensorField g) j x)) ≤ B) →
       ∀ (A B : SmoothRiemannianMetric I M), ∀ r : ℕ, r ≤ p → ∀ x ∈ u,
         metricDerivNorm r A B g x ≤
@@ -76,7 +74,7 @@ theorem exists_manifold_uniform_metric_deriv_norm_reference_bound
     Real.sqrt_le_sqrt (pow_le_pow_right₀ hC (by omega))
   by_cases hr0 : r = 0
   · subst r
-    have hzero := diffNorm_zero_change A B g gRef x hC (heq x hx)
+    have hzero := DerivativeNorm.diffNorm_zero_change A B g gRef x hC (heq x hx)
     calc
       metricDerivNorm 0 A B g x ≤
           Real.sqrt (C ^ 2) * metricDerivNorm 0 A B gRef x := hzero
@@ -96,4 +94,4 @@ theorem exists_manifold_uniform_metric_deriv_norm_reference_bound
             (Finset.sum_nonneg fun k _ => hn k))) hF
       _ = (F * (1 + Cc)) * S := by ring
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm

@@ -48,7 +48,7 @@ universe u
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 theorem exists_compact_neighborhood_comparison_supports
@@ -58,11 +58,11 @@ theorem exists_compact_neighborhood_comparison_supports
         (⟨x.1, (Kc c).support_terminal x hx⟩ :
           (H.event i).incoming.terminalRegularOpen) ∈ interior K := by
   let : SecondCountableTopology (H.stage i.castSucc).Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (H.stage i.castSucc).Carrier
+    ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (H.stage i.castSucc).Carrier
   let : LocallyCompactSpace (H.event i).incoming.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace (H.event i).incoming.terminalRegularOpen
+    ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (H.event i).incoming.terminalRegularOpen
   let : LocallyConnectedSpace (H.stage i.succ).Carrier :=
-    ChartedSpace.locallyConnectedSpace ThreeSpace (H.stage i.succ).Carrier
+    ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (H.stage i.succ).Carrier
   let S : ConnectedComponents (H.stage i.succ).Carrier →
       Set (H.event i).incoming.terminalRegularOpen := fun c =>
     (fun x : (Kc c).support.region =>
@@ -93,7 +93,7 @@ theorem exists_comparison_support_neighborhood_quad_bound
           (∀ y ∈ U, y.1 ∈ (H.event i).incoming.terminalRegularRegion) ∧
           ∀ t ∈ Ioo d (H.time i.succ), ∀ y ∈ U,
             ∀ hy : y.1 ∈ (H.event i).incoming.terminalRegularRegion,
-            ∀ v : TangentSpace ThreeModel
+            ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                 (⟨y.1, hy⟩ : (H.event i).incoming.terminalRegularOpen),
               (H.event i).terminal.metric.inner ⟨y.1, hy⟩ v v ≤ (1 + ε) *
                 (((H.event i).incoming.flow.metric t).restrictOpen
@@ -129,14 +129,14 @@ theorem exists_compact_comparison_support_quad_modulus
       ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ t ∈ Ioo d (H.time i.succ), 1 ≤ ell t) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
-        ∀ t ∈ Ioo d (H.time i.succ), ∀ x ∈ K, ∀ v : TangentSpace ThreeModel x,
+        ∀ t ∈ Ioo d (H.time i.succ), ∀ x ∈ K, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
           (H.event i).terminal.metric.inner x v v ≤ (ell t) ^ 2 *
             (((H.event i).incoming.flow.metric t).restrictOpen
               (H.event i).incoming.terminalRegularOpen).inner x v v := by
   obtain ⟨K, hK, hsupport⟩ := G.exists_compact_neighborhood_comparison_supports Kc
   obtain ⟨d, hd, ell, hell, htend, hbound⟩ :=
     DifferentialGeometry.Analysis.exists_scaling_of_uniform_quad_bound
-      (α := Σ x : K, TangentSpace ThreeModel x.1)
+      (α := Σ x : K, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x.1)
       (P := fun _ a => (H.event i).terminal.metric.inner a.1.1 a.2 a.2)
       (Q := fun t a => (((H.event i).incoming.flow.metric t).restrictOpen
         (H.event i).incoming.terminalRegularOpen).inner a.1.1 a.2 a.2)
@@ -163,7 +163,7 @@ theorem exists_comparison_support_neighborhood_quad_modulus
           (∀ y ∈ U, y.1 ∈ (H.event i).incoming.terminalRegularRegion) ∧
           ∀ t ∈ Ioo d (H.time i.succ), ∀ y ∈ U,
             ∀ hy : y.1 ∈ (H.event i).incoming.terminalRegularRegion,
-            ∀ v : TangentSpace ThreeModel
+            ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                 (⟨y.1, hy⟩ : (H.event i).incoming.terminalRegularOpen),
               (H.event i).terminal.metric.inner ⟨y.1, hy⟩ v v ≤ (ell t) ^ 2 *
                 (((H.event i).incoming.flow.metric t).restrictOpen
@@ -209,7 +209,7 @@ universe u
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 def LocalLengthComparison
@@ -310,7 +310,7 @@ theorem local_length_comparison
       (show EqOn (Subtype.val ∘ γT) (Subtype.val ∘ γ) (Icc a b) from hγeq)
     rw [hcongr]
     unfold DifferentialGeometry.Geometry.riemannianCurveVariation
-    simp only [OrientedThreeStage.edistOf_componentMetric]
+    simp only [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.edistOf_componentMetric]
     rfl
   exact hlength.trans (by simpa only [hincoming] using hmetric)
 
@@ -330,10 +330,10 @@ theorem child_comparison_metric
   obtain ⟨s₀, hs₀, ell, hell, htend, hloc⟩ := G.local_length_comparison Kc
   refine ⟨fun c => (Kc c).canonicalWholeParentMap, fun c => rfl, s₀, hs₀, ell, hell, htend, ?_⟩
   intro c s hs x y
-  let gs : SmoothRiemannianMetric ThreeModel (G.Parent c).Carrier :=
+  let gs : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G.Parent c).Carrier :=
     (H.stage i.castSucc).componentMetric ((H.event i).incoming.flow.metric s)
       (G.transition.childParent c)
-  let hc : SmoothRiemannianMetric ThreeModel (G.Child c).Carrier :=
+  let hc : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G.Child c).Carrier :=
     (H.stage i.succ).componentMetric (H.event i).outputMetric c
   have hL : (0 : ℝ) ≤ ell s := le_trans zero_le_one (hell s hs)
   have hlocFull : ∀ x : (G.Parent c).Carrier, ∃ U ∈ 𝓝 x,
@@ -357,9 +357,9 @@ theorem child_comparison_metric
       rw [hzero]
       exact bot_le
   let : SecondCountableTopology (G.Parent c).Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (G.Parent c).Carrier
+    ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (G.Parent c).Carrier
   let : SecondCountableTopology (G.Child c).Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (G.Child c).Carrier
+    ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (G.Child c).Carrier
   by_cases hfin : riemannianEDistOf gs x y = ⊤
   · rw [hfin, ENNReal.mul_top (ne_of_gt (ENNReal.ofReal_pos.mpr
       (lt_of_lt_of_le (zero_lt_one : (0 : ℝ) < 1) (hell s hs))))]
@@ -400,7 +400,7 @@ universe u
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
     (G : GeometricCutoffRecord H i parameters)
 
 namespace ComparisonSupport
@@ -466,7 +466,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem rfs_simply_connected_history (H : ObservedHistory.{u})
+theorem rfs_simply_connected_history (H : EventData.ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier) :
     ∀ j : Fin (H.eventCount + 1), ∀ c : ConnectedComponents (H.stage j).Carrier,
@@ -479,7 +479,7 @@ theorem rfs_simply_connected_history (H : ObservedHistory.{u})
     let := ih ((H.event j).transition.childParent c)
     exact (H.event j).transition.child_simplyConnected c
 
-theorem rfs_finite_ancestry (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+theorem rfs_finite_ancestry (H : EventData.ObservedHistory.{u}) (parameters : CutoffParameters)
     (cutoff : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
@@ -492,9 +492,9 @@ theorem rfs_finite_ancestry (H : ObservedHistory.{u}) (parameters : CutoffParame
       letI : SimplyConnectedSpace P.Carrier := hSC j (chain.component j)
       ∀ q : P.Carrier,
         Function.Injective (fun z : ℤ => Topology.ThreeManifold.positiveHomotopyClass P.orientation q ^ z) ∧
-        Topology.positiveFreeContractibleClass P.orientation ≠ FreeHomotopyClass.mk
-          (ContinuousMap.const (Sphere 2)
-            (⟨constantLoops q, isContractibleLoop_constant q⟩ : ContractibleContinuousLoop P.Carrier))) ∧
+        Topology.positiveFreeContractibleClass P.orientation ≠ DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.mk
+          (ContinuousMap.const (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
+            (⟨DifferentialGeometry.Topology.Homotopy.LoopModel.constantLoops q, DifferentialGeometry.Topology.Homotopy.isContractibleLoop_constant q⟩ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContractibleContinuousLoop P.Carrier))) ∧
     (∀ j : Fin H.eventCount,
       let G := cutoff j
       let child := chain.component j.succ
@@ -509,7 +509,7 @@ theorem rfs_finite_ancestry (H : ObservedHistory.{u}) (parameters : CutoffParame
         (∀ p : P.Carrier, Topology.basedHomotopyMap K.canonicalWholeParentMap p
           (Topology.ThreeManifold.positiveHomotopyClass P.orientation p) =
             Topology.ThreeManifold.positiveHomotopyClass Q.orientation (K.canonicalWholeParentMap p)) ∧
-        FreeHomotopyClass.map (contractibleLoopPostcompose K.canonicalWholeParentMap)
+        DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.map (DifferentialGeometry.Topology.Homotopy.LoopModel.contractibleLoopPostcompose K.canonicalWholeParentMap)
           (Topology.positiveFreeContractibleClass P.orientation) = Topology.positiveFreeContractibleClass Q.orientation) := by
   let chain := finiteAncestorChain H terminal
   let hSC := rfs_simply_connected_history H h0
@@ -542,7 +542,7 @@ theorem rfs_finite_ancestry (H : ObservedHistory.{u}) (parameters : CutoffParame
     simpa only [hd, zpow_one] using
       Topology.ThreeManifold.rfs_degree_class_transport P.orientation Q.orientation K.canonicalWholeParentMap p
 
-structure AncestorRestrictionData (short long : ObservedHistory.{u}) where
+structure AncestorRestrictionData (short long : EventData.ObservedHistory.{u}) where
   count_le : short.eventCount ≤ long.eventCount
   stage_eq : ∀ j : Fin (short.eventCount + 1), short.stage j =
     long.stage (Fin.castLE (Nat.add_le_add_right count_le 1) j)
@@ -555,7 +555,7 @@ structure AncestorRestrictionData (short long : ObservedHistory.{u}) where
 
 namespace AncestorRestrictionData
 
-variable {short long : ObservedHistory.{u}} (R : AncestorRestrictionData short long)
+variable {short long : EventData.ObservedHistory.{u}} (R : AncestorRestrictionData short long)
 
 def componentToLong (j : Fin (short.eventCount + 1)) :
     ConnectedComponents (short.stage j).Carrier →
@@ -567,7 +567,7 @@ private theorem componentToLong_parent (j : Fin short.eventCount)
     R.componentToLong j.castSucc ((short.event j).transition.childParent c) =
       (long.event (Fin.castLE R.count_le j)).transition.childParent
         (R.componentToLong j.succ c) :=
-  SmoothCutCapTransition.childParent_congr (short.event j).transition
+  DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.childParent_congr (short.event j).transition
     (long.event (Fin.castLE R.count_le j)).transition
     (R.stage_eq j.castSucc) (R.stage_eq j.succ) (R.discarded_eq j) (R.capped_eq j)
     (R.transition_eq j) c

@@ -72,14 +72,13 @@ section MoveSlimEndCoordinates
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Geometry.Collapse
 
-theorem exit_cover_of_rel {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem exit_cover_of_rel {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
     {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
     (Dc : SmoothCompactOneDomain Bs) (comp : Component D.D₃ ≃ Component Dc.carrier)
@@ -110,7 +109,7 @@ theorem exit_cover_of_rel {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W
     have h3 : jx' = jx := hinj h2
     exact Or.inr ⟨j, h3 ▸ hP⟩
 
-theorem slimPieceExit_endCoord {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem slimPieceExit_endCoord {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {Z : ZeroDomains W} {C : CuspCores W E} {Hs : Type*} [NormedAddCommGroup Hs]
     [NormedSpace ℝ Hs] (f : W.Carrier → Hs) (x : SlimPieceExit Z C)
     (hx : (∃ a : SphereArcExit Z C, x = .sphereArc a ∧ ∀ b : Bool, a.ends.kind b = none →
@@ -132,12 +131,12 @@ theorem slimPieceExit_endCoord {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryT
   · exact h.elim
   · exact h.elim
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace ClosedChainOrientedRowsSource
 
@@ -155,14 +154,13 @@ section MoveSlimEndKind
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Geometry.Collapse
 
-theorem exit_cover_comp_of_rel {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem exit_cover_comp_of_rel {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
     {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
     (Dc : SmoothCompactOneDomain Bs) (comp : Component D.D₃ ≃ Component Dc.carrier)
@@ -196,7 +194,7 @@ theorem exit_cover_comp_of_rel {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryT
     subst h3
     exact Or.inr ⟨j, h1, hP⟩
 
-theorem slimPieceExit_noEnd {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem slimPieceExit_noEnd {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {Z : ZeroDomains W} {C : CuspCores W E} (x : SlimPieceExit Z C)
     (hx : (∃ l : SphereLoopExit W, x = .sphereLoop l) ∨ ∃ l : TorusLoopExit W,
       x = .torusLoop l) (h : slimModelIsInterval x.model) : False := by
@@ -204,7 +202,7 @@ theorem slimPieceExit_noEnd {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori
   · exact h.elim
   · exact h.elim
 
-theorem slimPieceExit_slice_endKind {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem slimPieceExit_slice_endKind {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     {Z : ZeroDomains W} {C : CuspCores W E} (x : SlimPieceExit Z C)
     (Sl : Bool → Set W.Carrier) (Pb : Bool → Prop)
     (hx : (∃ a : SphereArcExit Z C, x = .sphereArc a ∧
@@ -219,12 +217,12 @@ theorem slimPieceExit_slice_endKind {W : CompactCarrier.{0}} {n : ℕ} {E : Boun
   · exact ⟨hsl b, hiff b⟩
   · exact ⟨hsl b, hiff b⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace ClosedChainOrientedRowsSource
 
@@ -242,15 +240,14 @@ section MoveSlimEndFunctionFibre
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem endFn_fibreConst_of_coord {α β : Type*} {f : α → β} {fn : α → ℝ} {N : Set α}
     {e : β → ℝ} (h : ∀ y ∈ N, fn y = e (f y)) {y y' : α} (hy : y ∈ N) (hy' : y' ∈ N)

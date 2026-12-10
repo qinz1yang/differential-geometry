@@ -16,7 +16,6 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
@@ -25,10 +24,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -52,7 +51,7 @@ def slimF : W.pieceInterior ⊤ → BoundaryAmbient S.IntTag
 theorem contMDiff_slimF :
     ContMDiff (𝓡 3) 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞
       C.slimF :=
-  (C.contMDiff_stageMap 2).comp (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
+  (C.contMDiff_stageMap 2).comp (Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
 
 theorem mem_source_of_stageMap_mem_base (dec : BoundaryDecompositionSourceBufferedFive C.toChain)
     {p : W.Carrier} (h : C.toChain.stageMap 2 p ∈ dec.bases.base 2) :
@@ -98,7 +97,7 @@ theorem mfderiv_slimF_ne_zero (dec : BoundaryDecompositionSourceBufferedFive C.t
     {x : W.pieceInterior ⊤} (hx : x.1 ∈ dec.bases.source 2) :
     mfderiv (𝓡 3) 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       C.slimF x ≠ 0 := by
-  have hloc := isLocalDiffeomorph_pieceInterior_val W ⊤
+  have hloc := Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤
   have hn : (∞ : ℕ∞ω) ≠ 0 := by simp
   have hsurj : Surjective (mfderiv (𝓡 3) W.model
       (Subtype.val : W.pieceInterior ⊤ → W.Carrier) x) :=

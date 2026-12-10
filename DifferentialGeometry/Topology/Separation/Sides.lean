@@ -47,7 +47,7 @@ end TwoSidedSeparation
 
 end Separation
 
-namespace TwoSidedSeparation
+namespace Separation
 
 variable {X : Type*} [TopologicalSpace X] {S U A B : Set X}
 
@@ -104,6 +104,6 @@ theorem subset_opposite_sides_of_open_cover
   · exact Or.inr ⟨hA, hB⟩
   · exact absurd (Or.inr ⟨hA, hB⟩) (not_same_side_of_open_cover d hSne hUopen hSU hcover)
 
-end TwoSidedSeparation
+end Separation
 
 end DifferentialGeometry.Topology

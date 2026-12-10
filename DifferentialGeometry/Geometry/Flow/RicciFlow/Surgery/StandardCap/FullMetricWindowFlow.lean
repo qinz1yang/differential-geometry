@@ -34,19 +34,15 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -87,14 +83,14 @@ theorem finiteFullPreparedMetric_exists_window_pullback_solution [SigmaCompactSp
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace ModelGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace ModelGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (ModelGRet).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (ModelGRet).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Φ := F ∘ (w b).window
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := 𝓡 3) (M := ModelGRet)),
+    ∀ (Δ : Analysis.TimeInterval.RealTimeInterval) (S : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := ModelGRet)),
       IsSolutionOn S Δ → S.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
-      ∃ L : SolutionFamily (I := 𝓡 3) (M := standardCapWindow D),
+      ∃ L : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := standardCapWindow D),
         IsSolutionOn L Δ ∧ L.metric 0 = (w b).windowMetric ∧
         (∀ t (x : standardCapWindow D) (v z : TangentSpace (𝓡 3) x),
           (L.metric t).inner x v z = (S.metric t).inner (Φ x)
@@ -103,12 +99,12 @@ theorem finiteFullPreparedMetric_exists_window_pullback_solution [SigmaCompactSp
           (∀ (p : ModelGRet) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
               (fun q : ℝ × ModelGRet =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric q.1) p q.2 i j)
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric q.1) p q.2 i j)
               (J ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) p).baseSet)) →
           ∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
               (fun q : ℝ × standardCapWindow D =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
               (J ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) p).baseSet)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
@@ -116,7 +112,7 @@ theorem finiteFullPreparedMetric_exists_window_pullback_solution [SigmaCompactSp
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace ModelGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace ModelGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (ModelGRet).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) (ModelGRet).isOpen)
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   let Φ := F ∘ (w b).window
@@ -143,4 +139,4 @@ theorem finiteFullPreparedMetric_exists_window_pullback_solution [SigmaCompactSp
   · intro J hgram p i j
     exact S.localPullback_chartGramMatrix_joint_contMDiffOn Φ hΦ J hgram p i j
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

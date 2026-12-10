@@ -2,17 +2,18 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Coordinates
 
 open Set
 open scoped Manifold ContDiff _root_.Topology BigOperators
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,8 +31,8 @@ theorem uniform_chartGram_jets_of_metricDerivNormSupOn {T : Type*}
     (p : M) {Q : Set E} (hQ : IsCompact Q) (hQt : Q ⊆ (extChartAt I p).target)
     (r : ℕ) (i j : Fin (Module.finrank ℝ E)) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ Q,
-      ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G n t) p i j) y -
-        iteratedFDeriv ℝ r (chartGramOnE (I := I) (g t) p i j) y‖ ≤ ε := by
+      ‖iteratedFDeriv ℝ r (Coordinates.chartGramOnE (I := I) (G n t) p i j) y -
+        iteratedFDeriv ℝ r (Coordinates.chartGramOnE (I := I) (g t) p i j) y‖ ≤ ε := by
   classical
   let K : Set M := (extChartAt I p).symm '' Q
   have hK : IsCompact K :=
@@ -40,7 +41,7 @@ theorem uniform_chartGram_jets_of_metricDerivNormSupOn {T : Type*}
     rintro x ⟨y, hy, rfl⟩
     rw [← extChartAt_source (I := I)]
     exact (extChartAt I p).map_target (hQt hy)
-  obtain ⟨C, hC, hjet⟩ := chartJet_sub_le (I := I) gRef p hK hKchart r
+  obtain ⟨C, hC, hjet⟩ := Compactness.chartJet_sub_le (I := I) gRef p hK hKchart r
   let B : ℝ := C * (r + 1 : ℕ)
   have hB : 0 ≤ B := by dsimp only [B]; positivity
   intro ε hε
@@ -72,4 +73,4 @@ theorem uniform_chartGram_jets_of_metricDerivNormSupOn {T : Type*}
       dsimp only [δ]
       rw [mul_div_cancel₀ _ (by positivity : B + 1 ≠ 0)]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Coordinates

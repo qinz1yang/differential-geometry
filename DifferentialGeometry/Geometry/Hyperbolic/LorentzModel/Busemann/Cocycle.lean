@@ -8,12 +8,12 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Bas
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter Topology
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal Filter Topology
 
-namespace DifferentialGeometry.BusemannCocycle
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicAction DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary DifferentialGeometry.HyperbolicGeometry DifferentialGeometry.AsymptoticRays
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.AsymptoticRays
 open DifferentialGeometry.Busemann
 open Matrix
 
@@ -197,7 +197,7 @@ theorem confFactor_center_left (hn : 1 ≤ n) (z g : LorGrp n)
     confFactor (z * g) ξ = confFactor g ξ := by
   change |tc (matOf (z * g) *ᵥ ξ.val)| = |tc (matOf g *ᵥ ξ.val)|
   rw [matOf_mul, ← Matrix.mulVec_mulVec]
-  rcases DifferentialGeometry.ProjectiveOrthogonalGroup.Center.center_coe_eq hn hz with h1 | h1
+  rcases DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.center_coe_eq hn hz with h1 | h1
   · have hm : matOf z = (1 : Matrix (Fin n ⊕ Fin 1) (Fin n ⊕ Fin 1) ℝ) := h1
     rw [hm, Matrix.one_mulVec]
   · have hm : matOf z = (-1 : Matrix (Fin n ⊕ Fin 1) (Fin n ⊕ Fin 1) ℝ) := h1
@@ -257,4 +257,4 @@ theorem po_smul_mem_horoball_iff (hn : 1 ≤ n) (g : PO n 1)
   rw [po_busemann_smul]
   exact sub_le_sub_iff_right _
 
-end DifferentialGeometry.BusemannCocycle
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann

@@ -12,6 +12,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSecondDerivativeBernstein
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSolution
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
 @[expose] public section
 
 noncomputable section
@@ -20,10 +22,7 @@ section HigherDerivativeBernstein
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -65,17 +64,17 @@ private theorem bernstein_scaled_coefficient_step
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] {J : RealTimeInterval} {a b s u : ℝ}
+    [SigmaCompactSpace M] {J : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 namespace CurveMap
 
-theorem iteratedDs_curvature_bernstein_bound
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.iteratedDs_curvature_bernstein_bound
     (B : RicciBackground (I := I) (M := M) J a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     {m : ℕ} (hm : 2 ≤ m) {C D ρ α : ℝ} (hC : 1 ≤ C) (hD : 1 ≤ D) (hρ : 1 ≤ ρ)
     (hcoeff : ∀ j ∈ ({m, m + 1} : Set ℕ),
-      2 * (curvatureForcingConstant j C D) ^ 2 + 2 * curvatureForcingConstant j C D + 2 * C ≤ α)
+      2 * (DifferentialGeometry.Geometry.Flow.CurveShortening.curvatureForcingConstant j C D) ^ 2 + 2 * DifferentialGeometry.Geometry.Flow.CurveShortening.curvatureForcingConstant j C D + 2 * C ≤ α)
     (hlen : u - s = ((1 + α) * ρ ^ 2)⁻¹)
-    (hambient : ∀ x t, t ∈ Icc s u → ∀ (kind : CurvatureTensorKind) (j : ℕ), j ≤ m + 2 →
+    (hambient : ∀ x t, t ∈ Icc s u → ∀ (kind : DifferentialGeometry.Geometry.Flow.CurveShortening.CurvatureContractions.CurvatureTensorKind) (j : ℕ), j ≤ m + 2 →
       Real.sqrt (normSq0S (B.family.metric t) (c.lift x t) (kind.arity + j)
         (kind.field B.family j t (c.lift x t))) ≤ C)
     (hjets : ∀ x t, t ∈ Icc s u → ∀ j ≤ m,
@@ -85,10 +84,10 @@ theorem iteratedDs_curvature_bernstein_bound
       (c.iteratedDs B.family.metric (m + 1) (c.curvatureVector B.family.metric)) x u ≤
       (3 + 2 * D ^ 2 * (1 + 2 * α)) * ρ ^ (2 * m + 4) := by
   have hα : 0 ≤ α := by
-    have hK : 0 ≤ curvatureForcingConstant m C D :=
-      (zero_le_one.trans hC).trans (le_curvatureForcingConstant m (zero_le_one.trans hC) hD)
+    have hK : 0 ≤ DifferentialGeometry.Geometry.Flow.CurveShortening.curvatureForcingConstant m C D :=
+      (zero_le_one.trans hC).trans (DifferentialGeometry.Geometry.Flow.CurveShortening.le_curvatureForcingConstant m (zero_le_one.trans hC) hD)
     have ha := hcoeff m (by simp)
-    nlinarith only [ha, hK, hC, sq_nonneg (curvatureForcingConstant m C D)]
+    nlinarith only [ha, hK, hC, sq_nonneg (DifferentialGeometry.Geometry.Flow.CurveShortening.curvatureForcingConstant m C D)]
   let g := B.family.metric
   let V := fun j => c.iteratedDs g j (c.curvatureVector g)
   let f := fun j => c.normSq g (V j)
@@ -108,7 +107,7 @@ theorem iteratedDs_curvature_bernstein_bound
         (hZper : Function.Periodic (fun x => Z x t) 1) :
         Function.Periodic (fun x => c.Ds g Z x t) 1 := by
       intro x
-      dsimp only [CurveMap.Ds]
+      dsimp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.Ds]
       rw [c.speed_add_period g t x (hγ (x + 1)), c.Dx_add_period g t x Z hZper hZ (hγ (x + 1))]
       rfl
     have hVper (k : ℕ) : Function.Periodic (fun x => V k x t) 1 := by
@@ -118,7 +117,7 @@ theorem iteratedDs_curvature_bernstein_bound
           (c.unitTangent_contMDiff g (Icc s u) hc.smooth hc.immersed t ht)
           (fun x => c.unitTangent_add_period g t x (hγ (x + 1)))
       | succ k ih =>
-        simpa only [V, CurveMap.iteratedDs, Function.iterate_succ_apply'] using
+        simpa only [V, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.iteratedDs, Function.iterate_succ_apply'] using
           hDs (V k)
             (c.iteratedDs_contMDiff g hc.smooth hc.immersed (c.curvatureVector g) t ht
               (c.curvatureVector_contMDiff g (Icc s u) hc.smooth hc.immersed t ht) k) ih
@@ -155,7 +154,7 @@ theorem iteratedDs_curvature_bernstein_bound
     refine h0.trans ?_
     have hmult := mul_le_mul_of_nonneg_right (hcoeff j hj) (mul_nonneg (sq_nonneg ρ) (hn j x t))
     change -f (j + 1) x t +
-      (2 * (curvatureForcingConstant j C D) ^ 2 + 2 * curvatureForcingConstant j C D + 2 * C) *
+      (2 * (DifferentialGeometry.Geometry.Flow.CurveShortening.curvatureForcingConstant j C D) ^ 2 + 2 * DifferentialGeometry.Geometry.Flow.CurveShortening.curvatureForcingConstant j C D + 2 * C) *
       ρ ^ 2 * f j x t + ρ ^ (2 * j + 4) ≤ _
     nlinarith only [hmult]
   have hpde0 (x t : ℝ) (ht : t ∈ Icc s u) :
@@ -195,14 +194,14 @@ theorem iteratedDs_curvature_bernstein_bound
   rw [hlen] at hh
   exact hh.trans (bernstein_scaled_coefficient_step m (D ^ 2) α ρ (sq_nonneg D) hα hρ0).2
 
-theorem iteratedDs_curvature_bernstein_bound_of_normSq_le_div
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.iteratedDs_curvature_bernstein_bound_of_normSq_le_div
     (B : RicciBackground (I := I) (M := M) J a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     {m : ℕ} (hm : 2 ≤ m) {C D α : ℝ} (hC : 1 ≤ C) (hD : 1 ≤ D)
     (hcoeff : ∀ j ∈ ({m, m + 1} : Set ℕ),
-      2 * (curvatureForcingConstant j C D) ^ 2 + 2 * curvatureForcingConstant j C D + 2 * C ≤ α)
+      2 * (DifferentialGeometry.Geometry.Flow.CurveShortening.curvatureForcingConstant j C D) ^ 2 + 2 * DifferentialGeometry.Geometry.Flow.CurveShortening.curvatureForcingConstant j C D + 2 * C ≤ α)
     (hlen : u - s ≤ 1)
-    (hambient : ∀ x t, t ∈ Icc s u → ∀ (kind : CurvatureTensorKind) (j : ℕ), j ≤ m + 2 →
+    (hambient : ∀ x t, t ∈ Icc s u → ∀ (kind : DifferentialGeometry.Geometry.Flow.CurveShortening.CurvatureContractions.CurvatureTensorKind) (j : ℕ), j ≤ m + 2 →
       Real.sqrt (normSq0S (B.family.metric t) (c.lift x t) (kind.arity + j)
         (kind.field B.family j t (c.lift x t))) ≤ C)
     (hjets : ∀ x t, t ∈ Ioc s u → ∀ j ≤ m,
@@ -213,10 +212,10 @@ theorem iteratedDs_curvature_bernstein_bound_of_normSq_le_div
       (c.iteratedDs B.family.metric (m + 1) (c.curvatureVector B.family.metric)) x u ≤
       ((3 + 2 * D ^ 2 * (1 + 2 * α)) * 2 ^ (m + 2)) / (u - s) ^ (m + 2) := by
   have hα : 0 ≤ α := by
-    have hK : 0 ≤ curvatureForcingConstant m C D :=
-      (zero_le_one.trans hC).trans (le_curvatureForcingConstant m (zero_le_one.trans hC) hD)
+    have hK : 0 ≤ DifferentialGeometry.Geometry.Flow.CurveShortening.curvatureForcingConstant m C D :=
+      (zero_le_one.trans hC).trans (DifferentialGeometry.Geometry.Flow.CurveShortening.le_curvatureForcingConstant m (zero_le_one.trans hC) hD)
     have ha := hcoeff m (by simp)
-    nlinarith only [ha, hK, hC, sq_nonneg (curvatureForcingConstant m C D)]
+    nlinarith only [ha, hK, hC, sq_nonneg (DifferentialGeometry.Geometry.Flow.CurveShortening.curvatureForcingConstant m C D)]
   obtain ⟨ρ, v, hρ, hsv, hvu, hvlen, hρsq, htau⟩ :=
     exists_bernstein_subinterval hsu hlen hα
   have hsub : Icc v u ⊆ Icc s u := Icc_subset_Icc hsv.le le_rfl
@@ -267,10 +266,10 @@ section ProductHigherDerivativeBernstein
 
 open Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.Tensor0SBundle (normSq0S)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric (normSq0S)
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -279,7 +278,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [T2Space M] [CompactSpace M] {T : RealTimeInterval} {a b : ℝ}
 
 theorem exists_uniform_iteratedDs_curvature_bound_of_lower_derivative_bounds
-    (B : RicciBackground (I := I) (M := M) T a b) {m : ℕ} (hm : 2 ≤ m)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) T a b) {m : ℕ} (hm : 2 ≤ m)
     {D : ℝ} (hD : 1 ≤ D) :
     ∃ A : ℝ, 0 < A ∧ ∀ lambda : ℝ, 0 < lambda → ∀ c : ProductCurve M,
       ∀ J : Set ℝ, UniqueDiffOn ℝ J → c.IsSolutionOn B.family.metric lambda J →
@@ -312,7 +311,7 @@ theorem exists_uniform_iteratedDs_curvature_bound_of_lower_derivative_bounds
   intro lambda hlambda c J hJ hc s u hsu hwindow hinterval hlen hjets
   let _ := Q.charts
   let _ := Q.smoothManifold
-  obtain ⟨T', _, _, hBG⟩ := exists_quotientProduct_ricciBackground_on_regular Q B
+  obtain ⟨T', _, _, hBG⟩ := RicciFlow.Extinction.CurveShortening.exists_quotientProduct_ricciBackground_on_regular Q B
   obtain ⟨Bhat, hfamily, _, _, _, _⟩ := hBG lambda hlambda
   have hmtr : Bhat.family.metric =
       fun t => quotientProductMetric Q (B.family.metric t) lambda hlambda :=
@@ -321,7 +320,7 @@ theorem exists_uniform_iteratedDs_curvature_bound_of_lower_derivative_bounds
     rw [hmtr]
     exact (c.isSolutionOn_map Q B.family.metric lambda hlambda hJ hc).mono hinterval
       (fun t ht => (uniqueDiffOn_Icc hsu t ht).uniqueMDiffWithinAt)
-  have hambient : ∀ x t, t ∈ Icc s u → ∀ (kind : CurvatureTensorKind) (j : ℕ), j ≤ m + 2 →
+  have hambient : ∀ x t, t ∈ Icc s u → ∀ (kind : CurvatureContractions.CurvatureTensorKind) (j : ℕ), j ≤ m + 2 →
       Real.sqrt (normSq0S (Bhat.family.metric t) (c.map.lift x t) (kind.arity + j)
         (kind.field Bhat.family j t (c.map.lift x t))) ≤ C := by
     intro x t ht kind j hj
@@ -344,7 +343,7 @@ theorem exists_uniform_iteratedDs_curvature_bound_of_lower_derivative_bounds
   rwa [c.map_iteratedDs_curvature_normSq Q B.family.metric lambda hlambda hc.smooth hc.immersed
     x u (hinterval ⟨hsu.le, le_rfl⟩) (m + 1)] at hhx
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 end ProductHigherDerivativeBernstein
 
 section ProductAllOrderDerivativeBernstein
@@ -352,9 +351,9 @@ section ProductAllOrderDerivativeBernstein
 
 open Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 private theorem exists_one_le_sq_bound {ι : Type*} [Finite ι] (A : ι → ℝ) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ j, A j ≤ D ^ 2 := by
@@ -370,7 +369,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [T2Space M] [CompactSpace M] {T : RealTimeInterval} {a b : ℝ}
 
 theorem exists_uniform_iteratedDs_curvature_bounds
-    (B : RicciBackground (I := I) (M := M) T a b) (L₀ Θ₀ : ℝ)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) T a b) (L₀ Θ₀ : ℝ)
     (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
     ∃ δ r₀ : ℝ, ∃ A : ℕ → ℝ,
       0 < δ ∧ δ < 1 ∧ 0 < r₀ ∧ r₀ ≤ 1 ∧ (∀ m, 0 < A m) ∧
@@ -462,13 +461,13 @@ theorem exists_uniform_iteratedDs_curvature_bounds
   intro lambda hlambda c J hJ hc hlen htot s u r has hsu hub hI hr hrr hlenr htime hsmall m x
   exact hGood m lambda hlambda c J hJ hc hlen htot s u r has hsu hub hI hr hrr hlenr htime hsmall x
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 end ProductAllOrderDerivativeBernstein
 
 section ProductCurveRegularityInput
 
 open Manifold Set
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
 open scoped Manifold ContDiff
 private theorem inverse_time_power_eq (A t s : ℝ) (m : ℕ) :
     A / (t - s) ^ (m + 1) = A * (t - s) ^ (-((m : ℤ) + 1)) := by
@@ -488,7 +487,7 @@ theorem nonempty_curveShorteningRegularityInput
     (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
     Nonempty (CurveShorteningRegularityInput B L₀ Θ₀) := by
   obtain ⟨δ, r₀, A, hδ, hδ1, hr₀, hr₀1, hA, hprod⟩ :=
-    ProductCurve.exists_uniform_iteratedDs_curvature_bounds B L₀ Θ₀ hL₀ hΘ₀
+    DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.exists_uniform_iteratedDs_curvature_bounds B L₀ Θ₀ hL₀ hΘ₀
   refine ⟨⟨δ, r₀, A, hδ, hδ1, hr₀, hr₀1, hA, ?_, ?_⟩⟩
   · intro T hT hTb J hJ c hc hlen hcurv tstar htstar r hr hrr₀ hlenr harc m x t htJ hts htime
     have huniq : UniqueDiffOn ℝ J := by
@@ -544,7 +543,7 @@ end ProductCurveRegularityInput
 section ProductRegularity
 
 open Manifold
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -571,9 +570,9 @@ section CurvatureDerivativeBounds
 
 open Manifold Set MeasureTheory
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -584,7 +583,7 @@ variable [T2Space M] [CompactSpace M] [I.Boundaryless]
 variable {D : RealTimeInterval} {a b : ℝ}
 
 theorem exists_iteratedDs_curvature_bounds_on_Ico_of_curvature_le
-    (B : RicciBackground (I := I) (M := M) D a b) {T : ℝ}
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T : ℝ}
     (haT : a < T) (hTb : T ≤ b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Ico a T)) {K : ℝ}
     (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K)
@@ -601,7 +600,7 @@ theorem exists_iteratedDs_curvature_bounds_on_Ico_of_curvature_le
   have htotal : c.totalCurvature B.family.metric a ≤ K₁ * L :=
     c.totalCurvature_le_mul_length_of_curvature_le B.family.metric hc.smooth hc.immersed
       ⟨le_rfl, haT⟩ (fun x => hcurv' x a ⟨le_rfl, haT⟩)
-  let R := curveShorteningRegularityInput B L (K₁ * L) hL.le (mul_nonneg hK₁ hL.le)
+  let R := RicciFlow.Extinction.CurveShortening.curveShorteningRegularityInput B L (K₁ * L) hL.le (mul_nonneg hK₁ hL.le)
   obtain ⟨ell, hell, hellbound⟩ := c.exists_length_lower_bound_of_curvature_le_Ico B haT hTb hc hcurv'
   let r := min R.radius (min ell (R.delta / (K₁ + 1)))
   have hr : 0 < r := lt_min R.radius_pos (lt_min hell (div_pos R.delta_pos (by linarith)))
@@ -633,5 +632,5 @@ theorem exists_iteratedDs_curvature_bounds_on_Ico_of_curvature_le
     (by linarith) (by linarith)
   simpa only [sub_sub_cancel] using hh
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 end CurvatureDerivativeBounds

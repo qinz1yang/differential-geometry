@@ -17,21 +17,21 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Integral.Measure DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Topology.Manifold
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
-open DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.NormalCoordinates in
+open DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed in
 theorem isOrientedChart_of_eqOn_pointed {n : ℕ} (hn : 2 ≤ n)
-    (P : PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
-    (hcomplete : MetricComplete P)
+    (P : CheegerGromov.Pointed.PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete P)
     (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M) :
     letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
       ⟨by simpa using (show n ≠ 0 by omega)⟩
@@ -53,7 +53,7 @@ theorem isOrientedChart_of_eqOn_pointed {n : ℕ} (hn : 2 ≤ n)
       P.riemBundle_cont (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
     letI : EMetricSpace P.M := P.emetricSpace (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
     letI : CompleteSpace P.M :=
-      MetricComplete.complete (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) P hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) P hcomplete
     letI : ConnectedSpace P.M := hconn
     letI : MetricSpace P.M :=
       HopfRinow.riemMetricSpace (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (M := P.M)
@@ -62,7 +62,7 @@ theorem isOrientedChart_of_eqOn_pointed {n : ℕ} (hn : 2 ≤ n)
       (o : ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) P.M n) (z : P.M)
       (Φ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
         (EuclideanSpace ℝ (Fin n)) P.M ∞) {ρ : ℝ}, 0 < ρ → Φ.source = ball 0 ρ →
-      EqOn Φ (intrinsicFramedExp P.metric hEnorm z ∘
+      EqOn Φ (Coordinates.intrinsicFramedExp P.metric hEnorm z ∘
         orientedEuclideanNormalRotation (show 0 < n by omega) P.metric o z) (ball 0 ρ) →
       IsOrientedChart o (stdEuclideanOrientation n) Φ := by
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
@@ -82,7 +82,7 @@ theorem isOrientedChart_of_eqOn_pointed {n : ℕ} (hn : 2 ≤ n)
     P.riemBundle_cont (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
   let _ : EMetricSpace P.M := P.emetricSpace (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
   let _ : CompleteSpace P.M :=
-    MetricComplete.complete (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) P hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) P hcomplete
   let _ : ConnectedSpace P.M := hconn
   let _ : MetricSpace P.M :=
     HopfRinow.riemMetricSpace (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (M := P.M)
@@ -91,7 +91,7 @@ theorem isOrientedChart_of_eqOn_pointed {n : ℕ} (hn : 2 ≤ n)
     (stdEuclideanOrientation n) (firstCoordinateReflection (show 0 < n by omega))
     (det_firstCoordinateReflection_neg (show 0 < n by omega)) z Φ hρ hsrc hΦ
 
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates in
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed in
 theorem det_fderiv_trans_symm_pos_of_orientedCharts
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {Y : Type*} [TopologicalSpace Y] {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)]
@@ -103,7 +103,7 @@ theorem det_fderiv_trans_symm_pos_of_orientedCharts
     (he : ContDiffOn ℝ 1 (e.trans e'.symm) (e.trans e'.symm).source)
     (he' : ContDiffOn ℝ 1 (e'.trans e.symm) (e'.trans e.symm).source)
     {u : E} (hu : u ∈ (e.trans e'.symm).source)
-    (hconv : MapCPConvergenceOn {u} 1 (fun i x => (Ψ i).symm (Φ i x)) (e.trans e'.symm))
+    (hconv : Analysis.Calculus.MapConvergence.MapCPConvergenceOn {u} 1 (fun i x => (Ψ i).symm (Φ i x)) (e.trans e'.symm))
     (hev : ∀ᶠ i in atTop, u ∈ ((Φ i).trans (Ψ i).symm).source) :
     0 < (fderiv ℝ (e.trans e'.symm) u).det := by
   have hTd : DifferentiableAt ℝ (e.trans e'.symm) u :=
@@ -135,7 +135,7 @@ theorem exists_finite_limit_chart_data_oriented
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R) :
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
       letI := mN
@@ -164,11 +164,11 @@ theorem exists_finite_limit_chart_data_oriented
         (∀ a, IsOpen (D a) ∧ Convex ℝ (D a) ∧ (σ a).source ⊆ D a ∧ ∀ i, D a ⊆ (d a i).source) ∧
         (∀ a c (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ ((σ a).trans (σ c).symm).source →
-          MapCPConvergenceOn L K (fun i x => (d c i).symm (d a i x)) ((σ a).trans (σ c).symm) ∧
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L K (fun i x => (d c i).symm (d a i x)) ((σ a).trans (σ c).symm) ∧
           ∀ᶠ i in atTop, L ⊆ ((d a i).trans (d c i).symm).source) ∧
         (∀ a, ContDiffOn ℝ (K - 1 : ℕ) (b a) (D a) ∧
           ∀ S : Set (EuclideanSpace ℝ (Fin n)), IsCompact S → S ⊆ D a →
-            MapCPConvergenceOn S (K - 1)
+            Analysis.Calculus.MapConvergence.MapCPConvergenceOn S (K - 1)
               (fun i => pullbackMetricCoefficients (g (φ i)) (d a i)) (b a)) ∧
         (∀ a, ∀ u ∈ (σ a).source, ∀ v w : EuclideanSpace ℝ (Fin n),
           G.inner (σ a u)
@@ -193,20 +193,20 @@ theorem exists_finite_limit_chart_data_oriented
             (o (φ i)).orientation (d a i u)) := by
   classical
   refine Exists.elim
-    (exists_pointed_finite_metric_subsequence_of_curvature_bounds.{u} n K hn hK hr hv A hA)
+    (CheegerGromov.Limit.exists_pointed_finite_metric_subsequence_of_curvature_bounds.{u} n K hn hK hr hv A hA)
     (fun rad hradData => ?_)
   refine Exists.elim hradData (fun C hCData => ?_)
   refine Exists.elim hCData (fun hrad hmainData => ?_)
   have hmain := hmainData.2
-  let P : ℕ → PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) := fun i =>
+  let P : ℕ → CheegerGromov.Pointed.PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) := fun i =>
     { M := X i, basepoint := p i, metric := g i }
-  have hcomplete : ∀ i, MetricComplete (P i) := fun i =>
+  have hcomplete : ∀ i, CheegerGromov.Pointed.MetricComplete (P i) := fun i =>
     metricComplete_aligned (g i) (hmetric i) (p i)
   have hconn : ∀ i, letI : TopologicalSpace (P i).M := (P i).topology; ConnectedSpace (P i).M :=
     fun i => inferInstanceAs (ConnectedSpace (X i))
   refine Exists.elim
     (hmain P hcomplete hconn
-      (fun i => Riemannian.NormalCoordinates.orientedEuclideanNormalRotation (M := X i)
+      (fun i => Exponential.Intrinsic.Framed.orientedEuclideanNormalRotation (M := X i)
         (show 0 < n by omega) (g i) (o i)) hvol hcurv)
     (fun φ hstep₁ => ?_)
   refine Exists.elim hstep₁ (fun Y hstep₂ => ?_)
@@ -239,8 +239,8 @@ theorem exists_finite_limit_chart_data_oriented
   have h7 := hdata.2.2.2.2.2.2.1
   obtain ⟨hM, G, ⟨hGb, hRiem⟩, -⟩ := hdata.2.2.2.2.2.2.2.2.2
   have horient : ∀ (j : Option (ℕ × ℕ)) (i : ℕ),
-      Riemannian.NormalCoordinates.IsOrientedChart (o (φ (ν i)))
-        (Riemannian.NormalCoordinates.stdEuclideanOrientation n) (Φ j i) := by
+      Exponential.Intrinsic.Framed.IsOrientedChart (o (φ (ν i)))
+        (Exponential.Intrinsic.Framed.stdEuclideanOrientation n) (Φ j i) := by
     intro j i
     have hchart := (h5 j).2.2.2.2.1 i
     exact isOrientedChart_of_eqOn_pointed hn (P (φ (ν i))) (hcomplete (φ (ν i)))
@@ -252,14 +252,14 @@ theorem exists_finite_limit_chart_data_oriented
     obtain ⟨hconvK, s, hs0, hs1, hev⟩ :=
       (h7 j d).2 {u} isCompact_singleton (singleton_subset_iff.mpr hu)
     exact det_fderiv_trans_symm_pos_of_orientedCharts (M := fun i => X (φ (ν (τ i))))
-      (fun i => o (φ (ν (τ i)))) (Riemannian.NormalCoordinates.stdEuclideanOrientation n)
+      (fun i => o (φ (ν (τ i)))) (Exponential.Intrinsic.Framed.stdEuclideanOrientation n)
       (fun i => Φ j (τ i)) (fun i => Φ d (τ i)) (fun i => horient j (τ i))
       (fun i => horient d (τ i)) ((h7 j d).1.of_le (by exact_mod_cast hK))
       ((h7 d j).1.of_le (by exact_mod_cast hK)) hu (hconvK.mono_order hK)
       (hev.mono fun i hi => hi.1 (mem_singleton u))
   refine Exists.elim
-    (SmoothCarrier.exists_of_contDiff_atlas_oriented hK ψ hcover (fun j d => (h7 j d).1) hM
-      finrank_euclideanSpace_fin hposψ (Riemannian.NormalCoordinates.stdEuclideanOrientation n)
+    (CheegerGromov.Limit.SmoothCarrier.exists_of_contDiff_atlas_oriented hK ψ hcover (fun j d => (h7 j d).1) hM
+      finrank_euclideanSpace_fin hposψ (Exponential.Intrinsic.Framed.stdEuclideanOrientation n)
       G hRiem) (fun 𝒜 hatlas₁ => ?_)
   refine Exists.elim hatlas₁ (fun κ hatlas => ?_)
   have hchart := hatlas.1
@@ -285,10 +285,10 @@ theorem exists_finite_limit_chart_data_oriented
     (riemMetricSpace_aligned_eq (g (φ (ν (τ i)))) (hmetric (φ (ν (τ i))))) (F (τ i))
   choose F₁ hF₁ using hFex
   let σ : Option (ℕ × ℕ) → PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin n)) (SmoothCarrier 𝒜) K :=
+      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin n)) (CheegerGromov.Limit.SmoothCarrier 𝒜) K :=
     fun a => carrierChartParam 𝒜 (ψ a) a (κ a) (hchart a) (hreg a).1 (hreg a).2
-  refine ⟨fun i => φ (ν (τ i)), hφ.comp (hν.comp hτ), SmoothCarrier 𝒜, inferInstance,
-    inferInstance, inferInstance, G', SmoothCarrier.ofBase 𝒜 q, σ, fun a i => Φ a (τ i),
+  refine ⟨fun i => φ (ν (τ i)), hφ.comp (hν.comp hτ), CheegerGromov.Limit.SmoothCarrier 𝒜, inferInstance,
+    inferInstance, inferInstance, G', CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜 q, σ, fun a i => Φ a (τ i),
     fun a => ball 0 (rad (a.elim 0 Prod.fst)), b, fun i => R (τ i), fun i => ε (τ i),
     fun i => (F₁ i).mapTargetIsometry (smoothCarrierOfBaseIsometryEquiv 𝒜),
     inferInstance, inferInstanceAs (ConnectedSpace Y), hRiemN, ?_,
@@ -299,7 +299,7 @@ theorem exists_finite_limit_chart_data_oriented
   · change (0 : EuclideanSpace ℝ (Fin n)) ∈ (ψ none).source
     rw [hψsrc none]
     exact mem_ball_self (div_pos (hrad _) (by norm_num))
-  · change SmoothCarrier.ofBase 𝒜 (ψ none 0) = SmoothCarrier.ofBase 𝒜 q
+  · change CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜 (ψ none 0) = CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜 q
     rw [hψ0 none, hq]
   · intro a
     refine ⟨isOpen_ball, convex_ball _ _, ?_, fun i => ?_⟩
@@ -323,7 +323,7 @@ theorem exists_finite_limit_chart_data_oriented
     let _ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 Y :=
       IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK)
     have hT : MDifferentiable 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-        (SmoothCarrier.toBase 𝒜) := by
+        (CheegerGromov.Limit.SmoothCarrier.toBase 𝒜) := by
       rw [← hf]
       exact f.mdifferentiable hK0
     exact carrierChartParam_inner 𝒜 hK (ψ a) a (κ a) (hchart a) (hreg a).1 (hreg a).2
@@ -350,7 +350,7 @@ theorem exists_finite_limit_chart_data_oriented
           (hi ⟨u, hLcb u hu⟩)
     · have key := hunif.comp (fun u : L => (⟨u, hLcb u u.2⟩ :
           closedBall (0 : EuclideanSpace ℝ (Fin n)) (rad (a.elim 0 Prod.fst) / 8)))
-      have e2 : ((σ a) ∘ Subtype.val : L → SmoothCarrier 𝒜) =
+      have e2 : ((σ a) ∘ Subtype.val : L → CheegerGromov.Limit.SmoothCarrier 𝒜) =
           fun u : L => smoothCarrierOfBaseIsometryEquiv 𝒜 (gg a ⟨u, hLcb u u.2⟩) :=
         funext fun u => congrArg (smoothCarrierOfBaseIsometryEquiv 𝒜) (hψg ⟨u, hLball u u.2⟩)
       have key₁ : TendstoUniformly
@@ -366,10 +366,10 @@ theorem exists_finite_limit_chart_data_oriented
         (fun i (x : L) => Φ a (τ i) (x : EuclideanSpace ℝ (Fin n)))
         ((smoothCarrierOfBaseIsometryEquiv 𝒜).isometry.uniformContinuous.comp_tendstoUniformly
           key₁)
-  · exact ⟨Riemannian.NormalCoordinates.stdEuclideanOrientation n, O,
+  · exact ⟨Exponential.Intrinsic.Framed.stdEuclideanOrientation n, O,
       fun a u hu => orientation_map_mfderiv_carrierChartParam 𝒜 hK (ψ a) a (κ a) (hchart a)
         (hreg a).1 (hreg a).2 (hdet a) hpos O
-        (Riemannian.NormalCoordinates.stdEuclideanOrientation n) hO hu,
+        (Exponential.Intrinsic.Framed.stdEuclideanOrientation n) hO hu,
       fun a i u hu => horient a (τ i) u hu⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

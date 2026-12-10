@@ -10,12 +10,11 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Integral.L2
+namespace DifferentialGeometry.Analysis.Integration.L2.Tensor
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -59,4 +58,4 @@ theorem tensorL2Norm_le_of_fibreNormSq_le {g : SmoothRiemannianMetric I M} {r s 
   rwa [Real.sqrt_sq (norm_nonneg S),
     Real.sqrt_sq (mul_nonneg hK (Real.sqrt_nonneg _))] at hsqrt
 
-end DifferentialGeometry.Analysis.Integral.L2
+end DifferentialGeometry.Analysis.Integration.L2.Tensor

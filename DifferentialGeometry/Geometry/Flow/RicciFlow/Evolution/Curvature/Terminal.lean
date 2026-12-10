@@ -35,9 +35,8 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -50,7 +49,7 @@ private local instance terminalEvolutionC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (x : M)
     (m : Fin 4 → CoordinateIdx (𝕜 := ℝ) E) :
@@ -62,7 +61,7 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
   classical
   let basis := coordinateFrameAtToBasis (I := I) x
   let gInv := fun t => coordInv S x t x
-  have hinv (t : ℝ) : MetricInverseInBasis (S.metric t) x basis (gInv t) :=
+  have hinv (t : ℝ) : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (S.metric t) x basis (gInv t) :=
     coordInvReal S x t
   have hb : b ∈ D.carrier := hslab ⟨hab.le, le_rfl⟩
   have hnear : D.carrier ∈ 𝓝[<] b :=
@@ -77,7 +76,7 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
       (hc b hb).mono_of_mem_nhdsWithin hnear
   have hRm (v : Fin 4 → TangentSpace I x) :
       ContinuousWithinAt (fun t => S.rm04 t x v) (Set.Iio b) b := by
-    simpa only [nablaKRm04Field_zero] using
+    simpa only [DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero] using
       (solution_nablaKRm04_eval_continuousWithinAt_terminal
         S hS hab hslab hreg 0 x v).mono Set.Iio_subset_Iic_self
   have hRic (v w : TangentSpace I x) :
@@ -94,9 +93,9 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
       (S.rm04 t) x (fun q => basis (m q))) (Set.Iio b) b := by
     have heq (t : ℝ) : roughLap0SField (S.metric t) (S.rm04 t) x
         (fun q => basis (m q)) =
-        ∑ i, ∑ j, gInv t i j * nablaKRm04Field S t 2 x
+        ∑ i, ∑ j, gInv t i j * DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S t 2 x
           (metricTraceInput (basis i) (basis j) (fun q => basis (m q))) := by
-      change roughLap0STensor (S.metric t) (nablaKRm04Field S t 2 x) _ = _
+      change roughLap0STensor (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S t 2 x) _ = _
       rw [roughLap0STensor_apply, metricTraceFirstTwo0SAt_eq_sum_basis
         (S.metric t) basis (gInv t) (hinv t)]
       rfl
@@ -108,7 +107,7 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
       (S.metric t) (S.rm04 t) x (fun q => basis (m q))) (Set.Iio b) b := by
     have heq (t : ℝ) := curvatureQuadraticCombination_component
       (S.metric t) basis (gInv t) (hinv t) (S.rm04 t) m
-    simp only [component0S_apply] at heq
+    simp only [Coordinates.component0S_apply] at heq
     simp_rw [heq]
     refine ((ContinuousWithinAt.sub ?_ ?_).add ?_).sub ?_
     all_goals
@@ -135,7 +134,7 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
   convert (hL.sub (continuousWithinAt_const.mul hQ)).sub hDrift using 1 <;> rfl
 
 theorem riemann_tensor_hasDerivWithinAt_terminal_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (x : M) :
     HasDerivWithinAt (fun t => S.rm04 t x)
@@ -158,7 +157,7 @@ theorem riemann_tensor_hasDerivWithinAt_terminal_of_solution
     have hcont : ContinuousWithinAt (fun t => S.rm04 t x v) (Set.Ioo a b) b := by
       have h := solution_nablaKRm04_eval_continuousWithinAt_terminal
         S hS hab hslab hreg 0 x v
-      simpa only [nablaKRm04Field_zero] using h.mono
+      simpa only [DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero] using h.mono
         (fun _ ht => ht.2.le : Set.Ioo a b ⊆ Set.Iic b)
     refine hasDerivWithinAt_Iic_of_tendsto_deriv (s := Set.Ioo a b)
       (fun t ht => (hint t ht).differentiableAt.differentiableWithinAt)
@@ -170,7 +169,7 @@ theorem riemann_tensor_hasDerivWithinAt_terminal_of_solution
   exact e.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt b hd
 
 theorem riemann_hasDerivWithinAt_terminal_of_solution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (x : M) (v : Fin 4 → TangentSpace I x) :
     HasDerivWithinAt (fun t => S.rm04 t x v)

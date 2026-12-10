@@ -4,12 +4,12 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Te
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity
+
 
 noncomputable section
 
-open Bundle Set DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set
 open scoped Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -25,9 +25,9 @@ noncomputable def nabla0SSmooth (s : ℕ)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
-    Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s :=
   nabla0S (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s cov X α
     (nabla0S_regularity (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s cov hcov X α)
@@ -37,9 +37,9 @@ noncomputable def nablaRSSmooth (r s : ℕ)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s) :
-    TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s :=
   nablaRS (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s cov X T
     (nablaRS_regularity (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s cov hcov X T)
@@ -49,7 +49,7 @@ noncomputable def nablaRSSmooth (r s : ℕ)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) :
     nabla0SSmooth (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -62,7 +62,7 @@ noncomputable def nablaRSSmooth (r s : ℕ)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
     (x : M) :
     nablaRSSmooth (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -72,5 +72,5 @@ noncomputable def nablaRSSmooth (r s : ℕ)
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity

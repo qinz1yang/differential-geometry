@@ -17,7 +17,6 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -27,11 +26,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lMinCurve_c1_of_spatial_derivatives
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b) (p : Fin m → M)
@@ -46,10 +45,10 @@ theorem lMinCurve_c1_of_spatial_derivatives
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ U)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ p : M, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
+      (fun y : E => Operator.Family.Gram.chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hScalFd : ∀ p : M, ContinuousOn (fun z : Real × E => fderiv Real
-      (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) p (S.scalar z.1)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hmin : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
@@ -85,17 +84,16 @@ open DifferentialGeometry.Analysis.Parabolic
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [TopologicalSpace.PseudoMetrizableSpace M] {D : RealTimeInterval}
+  [T2Space M] [TopologicalSpace.PseudoMetrizableSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lMinCurve_c1_of_absolutelyContinuousOnInterval_of_spatial_derivatives
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (hab : a < b) (gamma : ℝ → M)
     (hgamma : Manifold.absolutelyContinuousOnInterval I gamma a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume a b)
@@ -103,10 +101,10 @@ theorem lMinCurve_c1_of_absolutelyContinuousOnInterval_of_spatial_derivatives
     (htime : ∀ r ∈ Icc a b, T - r ^ 2 ∈ U)
     (hreg : ∀ r ∈ Ioo a b, T - r ^ 2 ∈ D.regular)
     (hGramFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
+      (fun y : E => DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hScalFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) p (S.scalar z.1)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hmin : ∀ delta : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 delta →
       delta a = gamma a → delta b = gamma b →
@@ -131,7 +129,7 @@ theorem lMinCurve_c1_of_absolutelyContinuousOnInterval_of_spatial_derivatives
     have hv := hn.self_of_nhds
     have hder := hn.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I)
     rw [hv] at hder
-    unfold lRegularizedLagrangian lVelocity
+    unfold lRegularizedLagrangian DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hv, hder]
     with_unfolding_all rfl
   have hetaInt := hint.congr_uIoo hlag

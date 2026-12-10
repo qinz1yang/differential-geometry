@@ -8,16 +8,15 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace ProductCurve.IsSolutionOn
+namespace IsSolutionOn
 
 omit [CompleteSpace E] in
 theorem mono {g : ℝ → SmoothRiemannianMetric I M} {lambda : ℝ} {J K : Set ℝ}
@@ -56,9 +55,9 @@ theorem mono_Icc {g : ℝ → SmoothRiemannianMetric I M} {lambda : ℝ} {a a' b
   mono (Icc_subset_Icc ha hb)
     (fun t ht => ((uniqueDiffOn_Icc hab) t ht).uniqueMDiffWithinAt) h
 
-end ProductCurve.IsSolutionOn
+end IsSolutionOn
 
-namespace ProductCurve.IsRampOn
+namespace IsRampOn
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem mono {g : ℝ → SmoothRiemannianMetric I M} {lambda : ℝ} {J K : Set ℝ}
@@ -66,14 +65,14 @@ theorem mono {g : ℝ → SmoothRiemannianMetric I M} {lambda : ℝ} {J K : Set 
     c.IsRampOn g lambda K :=
   ⟨fun x t ht => h.1 x t (hK ht), fun x t ht => h.2 x t (hK ht)⟩
 
-end ProductCurve.IsRampOn
+end IsRampOn
 
 variable [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
 
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 namespace RampExistenceInput
 
 end RampExistenceInput
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

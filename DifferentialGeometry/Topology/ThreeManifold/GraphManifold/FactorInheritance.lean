@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPr
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -16,12 +16,12 @@ universe u
 
 def RawPresentationFactorInheritance : Prop :=
   ∀ (M A B : ConnectedClosedOrientedManifold.{u} 3),
-    RawGraphPresentation (NoCuts.carrier M) →
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M) →
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (connectedSum A B).toClosedOrientedManifold M.toClosedOrientedManifold) →
     Nontrivial (FundamentalGroup A.Carrier (chosenPoint A)) →
     Nontrivial (FundamentalGroup B.Carrier (chosenPoint B)) →
-    Nonempty (RawGraphPresentation (NoCuts.carrier A)) ∧
-      Nonempty (RawGraphPresentation (NoCuts.carrier B))
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier A)) ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier B))
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

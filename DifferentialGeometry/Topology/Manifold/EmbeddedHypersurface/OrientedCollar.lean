@@ -25,9 +25,9 @@ theorem nonempty_smoothTwoSidedCollar_of_orientations {e : S → M}
     (he : Manifold.IsSmoothEmbedding I J ∞ e) (hK : IsCompact (range e))
     (oS : ∀ s : S, _root_.Orientation ℝ (TangentSpace I s) (Fin m))
     (oM : ∀ y : M, _root_.Orientation ℝ (TangentSpace J y) (Fin (m + 1)))
-    (hS : DifferentialGeometry.VectorBundle.IsCompatibleOrientation
+    (hS : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation
       (F := MorseModel m) (TangentSpace I) oS)
-    (hM : DifferentialGeometry.VectorBundle.IsCompatibleOrientation
+    (hM : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation
       (F := MorseModel (m + 1)) (TangentSpace J) oM) :
     Nonempty (SmoothTwoSidedCollar I J e) := by
   let _ : T2Space S := he.isEmbedding.t2Space

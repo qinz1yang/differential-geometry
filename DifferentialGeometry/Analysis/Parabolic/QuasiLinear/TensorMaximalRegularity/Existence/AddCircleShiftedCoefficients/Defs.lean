@@ -25,9 +25,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
 
 def coordinateMultiplication
     {ι X : Type*} [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -57,13 +54,10 @@ open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 abbrev CircleHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :=
-  TensorHs g 0 0 a
+  Spectral.Tensor.SobolevScale.TensorHs g 0 0 a
 
 abbrev CircleHsPi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (ι : Type*) (a : ℝ) :=
@@ -73,7 +67,7 @@ def circleHsPiInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (ι : Type*) {a b : ℝ} (hab : a ≤ b) :
     CircleHsPi g ι b →L[ℝ] CircleHsPi g ι a :=
-  ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion (g := g)
+  ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g)
     (r := 0) (s := 0) hab)
 
 def shiftedRemainder
@@ -116,14 +110,13 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 def circleHsPiCongr
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (ι : Type*) [Fintype ι] {a b : ℝ} (h : a = b) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 a) ≃ₗᵢ[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 b) :=
-  LinearIsometryEquiv.piLpCongrRight 2 (fun _ : ι => tensorHsCongr g 0 0 h)
+    PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g 0 0 a) ≃ₗᵢ[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g 0 0 b) :=
+  LinearIsometryEquiv.piLpCongrRight 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Basic.tensorHsCongr g 0 0 h)
 
 end DifferentialGeometry.Analysis.Parabolic
 end
@@ -134,16 +127,12 @@ open MeasureTheory Set Filter
 open scoped Manifold NNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-local instance AddCircleShiftedCoefficients.scalarTensorHsNormedSpaceDefs
+local instance TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients.scalarTensorHsNormedSpaceDefs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
-    NormedSpace ℝ (TensorHs g 0 0 a) := inferInstance
+    NormedSpace ℝ (Tensor.SobolevScale.TensorHs g 0 0 a) := inferInstance
 variable {ι : Type*} [Fintype ι]
-local instance AddCircleShiftedCoefficients.vectorTensorHsNormedSpaceDefs
+local instance TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients.vectorTensorHsNormedSpaceDefs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
-    NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
+    NormedSpace ℝ (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 a)) := inferInstance
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

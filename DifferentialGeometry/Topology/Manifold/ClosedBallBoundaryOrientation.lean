@@ -43,8 +43,8 @@ public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 set_option autoImplicit false
 noncomputable section
 open Set Function Module Manifold DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 abbrev ClosedBallBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
@@ -136,7 +136,7 @@ theorem boundary_ambient_smooth {L : ℝ} (hL : 0 < L) :
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   exact (isSmoothEmbedding_closedBall_inclusion hL).contMDiff.comp
-    (boundaryInclusion_contMDiff (I := 𝓡∂ 3) (M := ClosedBallBoundaryOrientation.Ball L))
+    (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := 𝓡∂ 3) (M := ClosedBallBoundaryOrientation.Ball L))
 theorem boundary_normal_continuous {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
     Continuous (closedBallBoundaryRadialNormal hL) := by

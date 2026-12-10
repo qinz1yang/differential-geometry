@@ -190,7 +190,7 @@ private theorem leviCivita_exponential_realBaseField (b : ℝ)
   let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
   let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
   let : ContMDiffVectorBundle (⊤ : ℕ∞) E (TangentSpace I : M → Type _) I := inferInstance
-  apply SmoothRiemannianMetric.eq_of_inner_eq (x := p) G
+  apply LeviCivita.Koszul.eq_of_inner_eq (x := p) G
   intro w
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) p.2 v.2

@@ -12,9 +12,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -22,8 +19,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -46,11 +43,11 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
 theorem slim_free_end_tube_descent
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (D₃ : SmoothCompactOneDomain C.slimBs)
-    {y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hy : ∃ k : Fin D₃.m, y = D₃.arc k 0 ∨ y = D₃.arc k 1)
     (hyC : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs)) :
     ∃ (U : Set X) (h : X → ℝ)
-      (a : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ),
+      (a : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ),
       IsOpen U ∧ C.slimMap ⁻¹' {y} ⊆ U ∧ U ⊆ (interior C.zeroUnion)ᶜ ∧
       ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ h U ∧
       (∀ x ∈ U, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) h x)) ∧
@@ -75,16 +72,16 @@ theorem edge_slim_face_descent
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hSD : C.slimPiece K₃.carrier = C.slimMap ⁻¹' D₃.carrier)
-    {y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hy : ∃ k : Fin D₃.m, y = D₃.arc k 0 ∨ y = D₃.arc k 1)
     (hyC : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs))
     {x : X} (hxy : C.slimMap x = y) :
     (∀ z : X, (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E z) =
         (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E x) →
       z ∈ C.toStageChainWithPlanes.outsideSlimPieceInterior K₃.carrier) ∧
-    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E x) ∈ N ∧
-      ∃ hh : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
+      ∃ hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
         ContDiff ℝ ∞ hh ∧
         (∀ z : X, (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E z) ∈ N →
           (z ∈ C.toStageChainWithPlanes.outsideSlimPieceInterior K₃.carrier ↔
@@ -101,7 +98,7 @@ theorem edge_slim_face_descent
     exact hside
   have hM2 : C.toStageChainWithPlanes.outsideSlimPieceInterior K₃.carrier ∩ U = {z | z ∈ U ∧ 0 ≤ h z} :=
     sdiff_interior_eq_nonneg_of_submersion hUo hUM hh hsurj hS
-  have hQ3 : ∀ w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+  have hQ3 : ∀ w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection w) =
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection w :=

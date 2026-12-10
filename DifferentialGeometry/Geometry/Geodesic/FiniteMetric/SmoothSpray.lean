@@ -15,10 +15,10 @@ open scoped Manifold ContDiff Topology
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-open DifferentialGeometry.MetricKoszul (metricSpray koszulCov raisedKoszulOp_eq apply_koszul_vec)
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-  (geodesicVectorField maximalGeodesicInterval maximalGeodesic IsGeodesicOnWithInitial
-    maximalGeodesic_eqOn)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (metricSpray)
+open DifferentialGeometry.Geometry.Geodesic.Equation (koszulCov raisedKoszulOp_eq apply_koszul_vec)
+open DifferentialGeometry.Geometry.Geodesic.Equation (geodesicVectorField)
+open DifferentialGeometry.Geometry.Geodesic.Maximal (maximalGeodesicInterval maximalGeodesic IsGeodesicOnWithInitial maximalGeodesic_eqOn)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -26,7 +26,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem chartGramBilin_extChartAt_symm_eq (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (α : M) {y : E} (hy : y ∈ (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramBilin g α ((extChartAt I α).symm y) =
+    DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g α ((extChartAt I α).symm y) =
       DifferentialGeometry.Geometry.pullbackMetricCoefficients g (extChartAt I α).symm y := by
   have hx : (extChartAt I α).symm y ∈ (chartAt H α).source := by
     simpa only [extChartAt_source] using (extChartAt I α).map_target hy
@@ -35,7 +35,7 @@ theorem chartGramBilin_extChartAt_symm_eq (g : DifferentialGeometry.SmoothRieman
     rw [TangentBundle.symmL_trivializationAt hx]
     rw [(extChartAt I α).right_inv hy, I.range_eq_univ, mfderivWithin_univ]
   refine ContinuousLinearMap.ext fun u => ContinuousLinearMap.ext fun w => ?_
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramBilin_eq_innerJinv]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_eq_innerJinv]
   change (g.inner ((extChartAt I α).symm y) : E →L[ℝ] E →L[ℝ] ℝ)
       ((trivializationAt E (TangentSpace I) α).symmL ℝ ((extChartAt I α).symm y) u)
       ((trivializationAt E (TangentSpace I) α).symmL ℝ ((extChartAt I α).symm y) w) = _
@@ -59,7 +59,7 @@ theorem geodesicSpray_eq_geodesicVectorField
   let v : E := p.snd
   have hy : y ∈ (extChartAt I α).target := mem_extChartAt_target α
   have hnhds : (extChartAt I α).target ∈ 𝓝 y := (isOpen_extChartAt_target α).mem_nhds hy
-  have heq : (fun u => DifferentialGeometry.Tensor.Coordinates.chartGramBilin g α
+  have heq : (fun u => DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin g α
       ((extChartAt I α).symm u)) =ᶠ[𝓝 y] b := by
     filter_upwards [hnhds] with u hu
     exact chartGramBilin_extChartAt_symm_eq g α hu
@@ -80,7 +80,7 @@ theorem geodesicSpray_eq_geodesicVectorField
       ((mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm y : E →L[ℝ] E) a)
     rw [hid a]
     exact hpos
-  have hR : b y (DifferentialGeometry.MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) v v) =
+  have hR : b y (DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) v v) =
       koszulCov (fderiv ℝ b y) v v := by
     rw [raisedKoszulOp_eq hco, apply_koszul_vec]
   have hΓ := hco.bilin_injective (hR.trans hK.symm)

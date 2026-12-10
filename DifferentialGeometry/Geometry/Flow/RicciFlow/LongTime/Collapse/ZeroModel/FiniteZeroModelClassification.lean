@@ -22,7 +22,7 @@ noncomputable section
 open Bundle Manifold Set Function Module
 open scoped ContDiff Topology Manifold
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.Manifold
@@ -69,7 +69,7 @@ theorem surface_soul_twisted [CompactSpace B] [ConnectedSpace B] [T2Space B]
       (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
         (0 : EuclideanSpace ℝ (Fin 3)) (r := 1) (by norm_num))
   obtain ⟨-, -, hS⟩ := oriented_finite_soul_bundle_types.{0, 0, 0, uB, uF, uV}
-  obtain ⟨-, -, -, -, h5⟩ := twisted_core_identifications_and_ends.{0, uB, uF, uV, uN, 0}
+  obtain ⟨-, -, -, -, h5⟩ := Collapse.ZeroModel.twisted_core_identifications_and_ends.{0, uB, uF, uV, uN, 0}
   rcases hS hd oN hn k hK with ⟨-, Ψ, hΨ, -⟩ | ⟨-, -, Ψ, hΨ, -⟩ |
       ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc, -⟩ | ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc, -⟩
   · exfalso
@@ -81,7 +81,7 @@ theorem surface_soul_twisted [CompactSpace B] [ConnectedSpace B] [T2Space B]
   · exact Or.inl ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩
   · exact Or.inr ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 
 end
 end
@@ -94,7 +94,7 @@ open Bundle Manifold Set Function Module
 open scoped ContDiff Topology Manifold
 open DifferentialGeometry.Topology.Morse
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.Manifold
@@ -173,8 +173,8 @@ theorem finite_zero_model_classification :
         range f = {y | y ∉ c.chart '' Metric.ball (0 : E3) 1} ∧
         ∀ x, f x ∈ c.chart '' Metric.sphere (0 : E3) 1 ↔ ‖(e.symm x.val).2‖ = T) ∨
       ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-          {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
-        ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0) ∧
+          {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} ∞,
+        ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction (Φ x).val = 0) ∧
     (∀ (P : ConnectedClosedOrientedManifold.{u} 3) {n : ℕ∞ω}, (2 : ℕ∞ω) ≤ n →
       ∀ (g : Bundle.ContMDiffRiemannianMetric (𝓡 3) n E3
         (TangentSpace (𝓡 3) : P.Carrier → Type _)),
@@ -182,7 +182,7 @@ theorem finite_zero_model_classification :
       Collapse.IsCompactNonnegativeType P) := by
   obtain ⟨hP, hC, -⟩ := discCore_types.{u, uEB, uHB, uB, uF, uV, uEN, uHN, uN}
   refine ⟨?_, fun hF oV e T hT => hC hF oV e T hT, ?_,
-    fun P _ hn g hsec => Collapse.isCompactNonnegativeType_of_finite_metric P hn g hsec⟩
+    fun P _ hn g hsec => FiniteZeroCore.isCompactNonnegativeType_of_finite_metric P hn g hsec⟩
   · intro EB _ _ _ HB _ IB _ B _ _ _ F _ _ _ V _ _ _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ hd h0 e T hT
     let csCore_LFR54ROW := discCoreChartedSpace e hd T hT
     obtain ⟨Ψ, hΨ⟩ := hP (IB := IB) (V := V) hd h0 e T hT
@@ -194,7 +194,7 @@ theorem finite_zero_model_classification :
     · intro h
       rw [h, mul_one]
   · intro F _ _ _ B _ _ _ V _ _ _ _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ _ hd oN n hn k hK e hLC77 T hT
-    exact discCore_surface_soul_types_of_unit_map_dichotomy.{u} e hd
+    exact Collapse.FiniteZeroCore.VectorBundle.discCore_surface_soul_types_of_unit_map_dichotomy.{u} e hd
       (surface_soul_twisted hd oN hn k hK e.toHomeomorph hLC77) T hT
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel

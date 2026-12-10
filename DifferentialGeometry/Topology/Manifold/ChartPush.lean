@@ -172,7 +172,7 @@ theorem isLocalDiffeomorphAt_radialPush {B η : ℝ} (hB : ∀ x, |deriv Real.sm
     letI : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) := ⟨by simp⟩
     isLocalDiffeomorphAt_sphere_smul (n := n) _ hpos
   have htot := (h1.comp _ _ h2).comp _ _ h3
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ htot
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ htot
   filter_upwards [isOpen_compl_singleton.mem_nhds hv] with w hw
   rw [radialPush_eq_polar η z₀ hw]
   rfl
@@ -267,7 +267,7 @@ theorem isLocalDiffeomorphAt_chartPush [T2Space Y]
     have h3 : IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1)))
         (𝓡 (n + 1)) ∞ c (radialPush η (c.symm (c v))) := c.isLocalDiffeomorphAt _ _ _ hρs
     have htot := (h1.comp _ _ h2).comp _ _ h3
-    refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ htot
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ htot
     filter_upwards [(isOpen_chart_image_ball hc).mem_nhds ⟨v, hv, rfl⟩] with z hz
     obtain ⟨w, hw, rfl⟩ := hz
     rw [chartPush_chart hc η (mem_ball_zero_iff.mp hw)]
@@ -279,7 +279,7 @@ theorem isLocalDiffeomorphAt_chartPush [T2Space Y]
       hin (image_mono (Metric.closedBall_subset_ball (by norm_num)) h)
     have hid : IsLocalDiffeomorphAt (𝓡 (n + 1)) (𝓡 (n + 1)) ∞ (id : Y → Y) y :=
       (Diffeomorph.refl (𝓡 (n + 1)) Y ∞).isLocalDiffeomorph y
-    refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hid
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hid
     filter_upwards [
       (((isCompact_closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) (3 / 2)).image_of_continuousOn
         (c.contMDiffOn.continuousOn.mono

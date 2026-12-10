@@ -10,8 +10,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 universe u uE uH
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
+
 open scoped _root_.Manifold ContDiff
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -31,15 +31,15 @@ theorem MetricCPConvergenceOn.eventually_pairwise_metric_deriv_norm
         metricDerivNorm (I := I) a (G m) (G l) (G l) x < eps := by
   let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨δ, hδpos, hδlt, hδdim, hδbudget⟩ :=
-    exists_metric_reference_change_delta (E := E) p (show 0 < eps / 2 by positivity)
+    Convergence.CovariantDerivative.Norm.exists_metric_reference_change_delta (E := E) p (show 0 < eps / 2 by positivity)
   obtain ⟨N, hN⟩ := hconv δ hδpos
   have hsmall : ∀ j : Nat, N ≤ j → ∀ y ∈ interior L, ∀ q : Nat, q ≤ p →
       metricDerivNorm (I := I) q (G j) gInf gInf y ≤ δ := by
     intro j hj y hy q hq
-    exact ((derivNorm_le_sup (I := I) hL hq (G j) gInf gInf
+    exact ((Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hL hq (G j) gInf gInf
       (interior_subset hy)).trans_lt (hN j hj)).le
   refine ⟨N, fun m hm l hl a ha x hx => ?_⟩
-  have hchange := metric_deriv_norm_reference_change_le (I := I) isOpen_interior
+  have hchange := Convergence.CovariantDerivative.Norm.metric_deriv_norm_reference_change_le (I := I) isOpen_interior
     (G m) (G l) gInf p hδpos.le hδlt.le hδdim hδbudget
     (hsmall m hm) (hsmall l hl) x (hKL hx) a ha
   exact hchange.trans_lt (half_lt_self heps)
@@ -59,5 +59,5 @@ theorem MetricCInfConvergenceOnCompacts.eventually_pairwise_metric_deriv_norm
   exact MetricCPConvergenceOn.eventually_pairwise_metric_deriv_norm G gInf hL hKL p
     (hconv L hL p) heps
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence

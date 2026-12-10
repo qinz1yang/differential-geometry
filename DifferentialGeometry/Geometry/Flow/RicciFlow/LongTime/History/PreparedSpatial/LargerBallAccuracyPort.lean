@@ -12,50 +12,50 @@ noncomputable section
 open Set
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (diagonal_delta_antitone)
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (state_delta_compat)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain (diagonal_delta_antitone)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain (state_delta_compat)
 
 private theorem diagonal_delta_eq_state
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) (n : ℕ) (s : ℝ)
-    (hs : s ≤ preparedSpatialHorizon n) :
+    (hs : s ≤ Surgery.preparedSpatialHorizon n) :
     (CutoffParameters.diagonal (fun k => (S.observation k).parameters)).delta s =
       (S.state n).parameters.delta s := by
   change (S.state (Nat.ceil s + 1)).parameters.delta s =
     (S.state n).parameters.delta s
-  have hceil : s ≤ preparedSpatialHorizon (Nat.ceil s + 1) :=
+  have hceil : s ≤ Surgery.preparedSpatialHorizon (Nat.ceil s + 1) :=
     (Nat.le_ceil s).trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow (Nat.ceil s)).le
   exact (state_delta_compat S (Nat.ceil s + 1) (max n (Nat.ceil s + 1))
     (le_max_right _ _) s hceil).symm.trans
       (state_delta_compat S n (max n (Nat.ceil s + 1)) (le_max_left _ _) s hs)
 
 def diagonalLargerBallAccuracy
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) (A : ℝ) : ℝ :=
   2 * (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta
     (max 0 (A / 4))
 
 theorem diagonal_delta_eq_accuracy_on_block
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) (n : ℕ) (s : ℝ)
-    (hs : preparedSpatialHorizon n < s) (hsB : s ≤ (3 : ℝ) ^ n) :
+    (hs : Surgery.preparedSpatialHorizon n < s) (hsB : s ≤ (3 : ℝ) ^ n) :
     (CutoffParameters.diagonal (fun k => (S.observation k).parameters)).delta s =
       S.accuracy n := by
   rw [diagonal_delta_eq_state S (n + 1) s hsB]
   exact (S.successor n).delta_after s hs
 
 theorem diagonal_delta_quarter_lag
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (hdrop : ∀ n : ℕ, S.accuracy n ≤
-      (S.state n).parameters.delta (preparedSpatialHorizon n) / 4)
+      (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4)
     (s : ℝ) (hs : 0 ≤ s) :
     (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta
         (3 * max 1 s) ≤
@@ -71,19 +71,19 @@ theorem diagonal_delta_quarter_lag
   | zero =>
     have hs1 : s ≤ 1 := by simpa only [pow_zero] using hn
     have hthree : q.delta 3 = S.accuracy 1 := by
-      exact diagonal_delta_eq_accuracy_on_block S 1 3 (by norm_num [preparedSpatialHorizon])
+      exact diagonal_delta_eq_accuracy_on_block S 1 3 (by norm_num [Surgery.preparedSpatialHorizon])
         (by norm_num)
     have hone : (S.state 1).parameters.delta 1 = q.delta 1 :=
-      (diagonal_delta_eq_state S 1 1 (by norm_num [preparedSpatialHorizon])).symm
+      (diagonal_delta_eq_state S 1 1 (by norm_num [Surgery.preparedSpatialHorizon])).symm
     have hdrop1 : S.accuracy 1 ≤ q.delta 1 / 4 := by
-      simpa only [preparedSpatialHorizon, pow_zero, hone] using hdrop 1
+      simpa only [Surgery.preparedSpatialHorizon, pow_zero, hone] using hdrop 1
     have hanti : q.delta 1 ≤ q.delta s := diagonal_delta_antitone S hs (by norm_num) hs1
     rw [max_eq_left hs1, mul_one, hthree]
     linarith
   | succ n =>
     have hsLower : (3 : ℝ) ^ n < s := lt_of_not_ge (hmin n (Nat.lt_succ_self n))
     have hs1 : 1 ≤ s := (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 3)).trans hsLower.le
-    have hafter : preparedSpatialHorizon (n + 2) < 3 * s := by
+    have hafter : Surgery.preparedSpatialHorizon (n + 2) < 3 * s := by
       change (3 : ℝ) ^ (n + 1) < 3 * s
       rw [pow_succ]
       nlinarith
@@ -104,16 +104,16 @@ theorem diagonal_delta_quarter_lag
       have hp : (0 : ℝ) < 3 ^ n := pow_pos (by norm_num) n
       nlinarith
     have hstep : S.accuracy (n + 2) ≤ S.accuracy (n + 1) / 4 := by
-      simpa only [preparedSpatialHorizon, hcheckpoint] using hdrop (n + 2)
+      simpa only [Surgery.preparedSpatialHorizon, hcheckpoint] using hdrop (n + 2)
     rw [max_eq_right hs1, htarget, hsource]
     exact hstep
 
 theorem diagonalLargerBallAccuracy_spec
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (hdrop : ∀ n : ℕ, S.accuracy n ≤
-      (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) :
+      (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4) :
     (∀ A t : ℝ, 0 < A → 0 ≤ t → 0 < S.diagonalLargerBallAccuracy A) ∧
     (∀ A : ℝ, 0 < A → AntitoneOn (fun _ : ℝ => S.diagonalLargerBallAccuracy A) (Ici 0)) ∧
     (∀ t : ℝ, 0 ≤ t →
@@ -151,11 +151,11 @@ theorem diagonalLargerBallAccuracy_spec
       (diagonal_delta_quarter_lag S hdrop) A s hs hsmall
 
 theorem diagonalLargerBallAccuracy_birth_block_bound
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
     (hdrop : ∀ n : ℕ, S.accuracy n ≤
-      (S.state n).parameters.delta (preparedSpatialHorizon n) / 4)
+      (S.state n).parameters.delta (Surgery.preparedSpatialHorizon n) / 4)
     (m : ℕ) (A s : ℝ) (hA : 0 < A) (hs : 0 ≤ s) (hsB : s ≤ (3 : ℝ) ^ m)
     (hsmall :
       (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta s <
@@ -166,4 +166,4 @@ theorem diagonalLargerBallAccuracy_birth_block_bound
     max_le (one_le_pow₀ (by norm_num)) hsB
   exact hAblock.trans_le (mul_le_mul_of_nonneg_left hmax (by norm_num))
 
-end DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain

@@ -13,14 +13,13 @@ public section
 noncomputable section
 open Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.Naturality
+open DifferentialGeometry.Topology.Manifold.Background
 
 namespace DifferentialGeometry.Geometry.Curvature
 
 theorem metricScalarAt_restrictOpenOfSubset {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     {U V : TopologicalSpace.Opens M} (hUV : U ≤ V) (g : SmoothRiemannianMetric ThreeModel V)
     (x : U) :
     metricScalarAt (g.restrictOpenOfSubset hUV) x =
@@ -52,11 +51,11 @@ theorem metricScalarAt_eq_of_eventuallyEq {E : Type*} [NormedAddCommGroup E]
     rw [SmoothRiemannianMetric.restrictOpen_inner, SmoothRiemannianMetric.restrictOpen_inner]
     have h := hVsub x.2
     exact congrArg (fun B => B v w) h
-  have h1 := DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen G V'
+  have h1 := DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricScalarAt_restrictOpen G V'
     ⟨y, hyV⟩
-  have h2 := DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen
+  have h2 := DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricScalarAt_restrictOpen
     (g.restrictOpen U) V' ⟨y, hyV⟩
-  have h3 := DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen g U y
+  have h3 := DifferentialGeometry.Geometry.Curvature.RicciRestriction.metricScalarAt_restrictOpen g U y
   rw [hres] at h1
   exact h1.symm.trans (h2.trans h3)
 
@@ -74,7 +73,7 @@ variable {E F H H' M N : Type*}
 theorem metricScalarAt_pullback_scaleMetricCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (c : ℝ) (hc : 0 < c) (x : M) :
-    metricScalarAt (Diffeomorph.pullbackMetricCross (scaleMetric c hc g) Φ) x =
+    metricScalarAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric c hc g) Φ) x =
       metricScalarAt g (Φ x) / c := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
@@ -87,12 +86,12 @@ theorem metricScalarAt_pullback_scaleMetric_restrictOpenCross [SigmaCompactSpace
     (g : SmoothRiemannianMetric J N) (V : TopologicalSpace.Opens N)
     (Φ : M ≃ₘ⟮I, J⟯ V) (c : ℝ) (hc : 0 < c) (x : M) :
     metricScalarAt
-        (Diffeomorph.pullbackMetricCross (scaleMetric c hc (g.restrictOpen V)) Φ) x =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric c hc (g.restrictOpen V)) Φ) x =
       metricScalarAt g (Φ x : N) / c := by
   let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hrange : Set.range Φ = Set.univ := Φ.surjective.range_eq
   let : SigmaCompactSpace V := isSigmaCompact_univ_iff.mp
     (hrange ▸ isSigmaCompact_range Φ.continuous)
-  rw [metricScalarAt_pullback_scaleMetricCross, metricScalarAt_restrictOpen]
+  rw [metricScalarAt_pullback_scaleMetricCross, RicciRestriction.metricScalarAt_restrictOpen]
 
 end DifferentialGeometry.Geometry.Curvature

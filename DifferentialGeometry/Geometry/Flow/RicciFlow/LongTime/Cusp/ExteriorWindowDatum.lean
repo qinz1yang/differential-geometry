@@ -15,7 +15,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem contMDiff_restrictDom (H : ObservedHistory.{u}) {F L F' L' : Fin (H.eventCount + 1)}
+theorem contMDiff_restrictDom (H : EventData.ObservedHistory.{u}) {F L F' L' : Fin (H.eventCount + 1)}
     (hFL : F ≤ L) (hFL' : F' ≤ L') (hF : F ≤ F') (hL : L' ≤ L) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (restrictDom H hFL hFL' hF hL) :=
   (ContMDiff.subtypeVal_comp_iff _ _).mp
@@ -23,7 +23,7 @@ theorem contMDiff_restrictDom (H : ObservedHistory.{u}) {F L F' L' : Fin (H.even
 
 section Datum
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
   {H : FiniteVolumeHyperbolicModel.{u}} (T₀ : ℝ)
   (m : ∀ t : ℝ, T₀ ≤ t → H.Carrier → (postStage T t).Carrier)
 
@@ -101,7 +101,7 @@ end Datum
 
 section Patch
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}

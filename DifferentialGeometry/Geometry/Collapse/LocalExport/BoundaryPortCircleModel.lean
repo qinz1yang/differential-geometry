@@ -15,14 +15,13 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -43,19 +42,19 @@ variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K
 
 open Classical in
 theorem tcpPrunedModel_marker_fderiv (j : L.circle.finite_centres.toFinset)
-    {y : BlockSpace (fun _ : BlockTag L Z => ℝ²)} {η u : ℝ²} {eg : ℝ}
+    {y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)} {η u : ℝ²} {eg : ℝ}
     (hs : 99 / 100 ≤ ρ j.1 / ρ i) (heg0 : 0 ≤ eg) (heg : eg < 1 / 100)
     (hη : ‖η‖ ≤ 351 / 49 * 1)
     (hy : y (.inl j) = WithLp.toLp 2 ((ρ j.1 * 1) • η, ρ j.1 * 1))
     (hTG : ‖(ρ i)⁻¹ • y - tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ u‖ < eg) (h : ℝ²) :
     blockMarkerCLM (.inl j : BlockTag L Z)
       (fderiv ℝ (tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ) u h) = 0 := by
-  let F : ℝ² → BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
+  let F : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
     blockModelGraph L Z i (listedBlockTags L Z i)
       (listedEdgeTags L i) Ac cc A1 c1 Bτ cτ
-  let Kp : BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ]
-      BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
-    blockRestrict (V := fun _ : BlockTag L Z => ℝ²)
+  let Kp : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ]
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
+    DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : BlockTag L Z => ℝ²)
       (firstStageKeepTags L Z (ρ i))
   have hdiff : DifferentiableAt ℝ F u :=
     (contDiff_piLp' (p := 2) (contDiff_modelComponent L Z i (listedBlockTags L Z i)
@@ -65,7 +64,7 @@ theorem tcpPrunedModel_marker_fderiv (j : L.circle.finite_centres.toFinset)
     (Kp.hasFDerivAt.comp u hdiff.hasFDerivAt).fderiv
   rw [hderiv, ContinuousLinearMap.comp_apply, blockMarkerCLM_apply]
   dsimp only [Kp]
-  rw [blockRestrict_apply]
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs with hkeep
   swap
   · rfl
@@ -77,12 +76,12 @@ theorem tcpPrunedModel_marker_fderiv (j : L.circle.finite_centres.toFinset)
         (Ac (.inl j) u + cc (.inl j)) := by
     change (Kp (F u)) (.inl j) = _
     dsimp only [Kp]
-    simp only [blockRestrict_apply, hkeep, ite_true]
+    simp only [DifferentialGeometry.Geometry.Metric.blockRestrict_apply, hkeep, ite_true]
     change modelComponent L Z i (listedBlockTags L Z i) (listedEdgeTags L i)
       Ac cc A1 c1 Bτ cτ (.inl j) u = _
     simp only [modelComponent, hji, hlist, ite_true, ite_false]
   have hnum := plateau_numbers le_rfl hs heg0 heg
-  have hcl := norm_sub_block_of_fullBlock_eq (κ := BlockTag L Z) (V := fun _ => ℝ²)
+  have hcl := DifferentialGeometry.Geometry.Metric.norm_sub_block_of_fullBlock_eq (κ := BlockTag L Z) (V := fun _ => ℝ²)
     (y := y) (m := tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ u)
     (r := ρ i) (e := eg) (R := ρ j.1) (.inl j) (η := η) hTG hy
   rw [hmt] at hcl
@@ -95,7 +94,7 @@ theorem tcpPrunedModel_zero_of_not_listed (k : Z.finite_centres.toFinset)
     (u : ℝ²) :
     tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ u (.inr (.inr (.inr (.inl k)))) = 0 := by
   unfold tcpPrunedModel
-  rw [Function.comp_apply, blockRestrict_apply]
+  rw [Function.comp_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs
   · change modelComponent L Z i (listedBlockTags L Z i) (listedEdgeTags L i)
       Ac cc A1 c1 Bτ cτ (.inr (.inr (.inr (.inl k)))) u = 0

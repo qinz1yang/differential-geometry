@@ -25,7 +25,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Euler
 
@@ -44,7 +44,7 @@ def carrierFiberScale (p : ℝ × TotalSpace F V) : TotalSpace F V :=
 omit [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
 theorem contMDiff_carrierFiberScale :
     ContMDiff (𝓘(ℝ, ℝ).prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) ∞ (carrierFiberScale F V) :=
-  DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul
+  DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul
 
 omit [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace (TotalSpace F V)] [∀ s, TopologicalSpace (V s)] [ChartedSpace HB B]
@@ -246,7 +246,7 @@ theorem exists_smooth_carrierLift [IsContMDiffRiemannianBundle IB ∞ F V]
 
 end Radial
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section
 
@@ -257,7 +257,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Topology (TransportedCarrier)
 
@@ -267,8 +267,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -285,5 +285,5 @@ theorem finiteSoul_transportedCarrier_lift_eq_zero_of_norm_le
   change carrierRadialCoeff prof (inner ℝ z.snd z.snd) • _ = _
   rw [carrierRadialCoeff, hq, hprof0 _ hz, zero_div, zero_smul]
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end

@@ -15,8 +15,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -37,9 +36,9 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem rm04NormSqInFrame_orthoBasis_eq_normSq0S
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (frame : Fin n → (x : M) → TangentSpace I x)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x₀))
@@ -69,9 +68,9 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaCurvatureNormSqInFrame_orthonormalBasis_eq_normSq
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (frame : Fin n → (x : M) → TangentSpace I x)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x₀))
@@ -113,9 +112,9 @@ omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem abs_spatialCommNablaRm_intrinsic_le
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x₀ : M) :
     ∃ (n : ℕ) (frame : Fin n → (x : M) → TangentSpace I x),
       (∀ i j : Fin n,
@@ -137,7 +136,7 @@ theorem abs_spatialCommNablaRm_intrinsic_le
   obtain ⟨n, frame, hortho, hinv, hbnd⟩ :=
     abs_spatialCommNablaRm_orthoFrame_le (I := I) S t x₀
   obtain ⟨n', frame', basis, hframe', horth'⟩ :=
-    SolutionFamily.exists_orthonormal_basis_at (I := I) S (t : Real) x₀
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.exists_orthonormal_basis_at (I := I) S (t : Real) x₀
   refine ⟨n', frame', ?_, deltaInvMetric_orthonormal (M := M) (t : Real) x₀, ?_⟩
   · intro i j; rw [hframe' i, hframe' j]; exact horth' i j
   intro c m
@@ -173,7 +172,7 @@ theorem abs_spatialCommNablaRm_intrinsic_le
       simp only [DifferentialGeometry.Geometry.Curvature.rm04Comp]
       rw [hframe' i, hframe' j, hframe' k, hframe' l]
     have hNab :
-        compNormSqMulti (fun idx : Fin 5 → Fin n' =>
+        DifferentialGeometry.Geometry.TensorField.Coordinates.compNormSqMulti (fun idx : Fin 5 → Fin n' =>
             nablaRm04Field (I := I) S (t : Real) x₀ (fun p => basis (idx p))) =
           nablaRm04NormSqInFrame (M := M)
             (fun s y i j k l p =>

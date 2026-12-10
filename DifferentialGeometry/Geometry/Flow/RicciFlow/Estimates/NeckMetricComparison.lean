@@ -47,7 +47,7 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow
@@ -58,17 +58,17 @@ abbrev Space := EuclideanSpace ℝ (Fin 3)
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace Space M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} (S : SolutionFamily (I := 𝓡 3) (M := M))
+  {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := 𝓡 3) (M := M))
   {g : SmoothRiemannianMetric (𝓡 3) M} {δ : ℝ} {k : ℕ} {x₀ : M}
   (d : normalizedDatum g x₀ δ k)
 
 def cylinderBufferSolution (δ : ℝ) :
-    SolutionFamily (I := Model) (M := bufferedCylinder δ) :=
+    SolutionBasic.SolutionFamily (I := Model) (M := bufferedCylinder δ) :=
   ({ metric := shrinkingCylinderMetric (E := Space) } :
-    SolutionFamily (I := Model) (M := Metric.sphere (0 : Space) 1 × ℝ)).localPullback
+    SolutionBasic.SolutionFamily (I := Model) (M := Metric.sphere (0 : Space) 1 × ℝ)).localPullback
         Subtype.val (DifferentialGeometry.isLocalDiffeomorph_subtype_val (bufferedCylinder δ))
 
-theorem cylinderBufferSolution_isSolutionOn (δ : ℝ) : IsSolutionOn (cylinderBufferSolution δ) (RealTimeInterval.closedOpen (-2) 1 (by norm_num)) := by
+theorem cylinderBufferSolution_isSolutionOn (δ : ℝ) : IsSolutionOn (cylinderBufferSolution δ) (Analysis.TimeInterval.RealTimeInterval.closedOpen (-2) 1 (by norm_num)) := by
   have : IsManifold Model ∞ (Metric.sphere (0 : Space) 1 × ℝ) := inferInstance
   have : T2Space (Metric.sphere (0 : Space) 1 × ℝ) := inferInstance
   have : IsManifold Model ∞ (bufferedCylinder δ) := inferInstance
@@ -90,25 +90,25 @@ theorem cylinderBufferSolution_metric_zero (δ : ℝ) :
   rfl
 
 private theorem cylinder_metric_error_from_terminal
-    {D : RealTimeInterval} (U : SolutionFamily (I := Model) (M := bufferedCylinder δ))
+    {D : Analysis.TimeInterval.RealTimeInterval} (U : SolutionBasic.SolutionFamily (I := Model) (M := bufferedCylinder δ))
     (hU : IsSolutionOn U D) (hc : Icc (-1 : ℝ) 0 ⊆ D.carrier)
     (hr : Ioo (-1 : ℝ) 0 ⊆ D.regular) (q : ℕ) (x : bufferedCylinder δ) {L : ℝ}
     (hb : ∀ t ∈ Ioo (-1 : ℝ) 0,
       Real.sqrt (normSq0S (referenceMetric δ) x (q + 2)
-        ((covDerivOfField (referenceMetric δ) (solutionRicField U t) q) x -
-         (covDerivOfField (referenceMetric δ) (solutionRicField (cylinderBufferSolution δ) t) q) x)) ≤ L)
+        ((Convergence.CovariantDerivative.covDerivOfField (referenceMetric δ) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionRicField U t) q) x -
+         (Convergence.CovariantDerivative.covDerivOfField (referenceMetric δ) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionRicField (cylinderBufferSolution δ) t) q) x)) ≤ L)
     {t : ℝ} (ht : t ∈ Ioc (-1 : ℝ) 0) :
     metricDerivNorm q (U.metric t) ((cylinderBufferSolution δ).metric t) (referenceMetric δ) x ≤
       metricDerivNorm q (U.metric 0) (referenceMetric δ) (referenceMetric δ) x + 2 * L * (-t) := by
   let : SigmaCompactSpace (bufferedCylinder δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Model (bufferedCylinder δ).isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen Model (bufferedCylinder δ).isOpen)
   have : IsManifold Model ∞ (bufferedCylinder δ) := inferInstance
   have : IsManifold Model 1 (bufferedCylinder δ) := inferInstance
   have : T2Space (bufferedCylinder δ) := inferInstance
-  have hmc : Icc (-1 : ℝ) 0 ⊆ (RealTimeInterval.closedOpen (-2) 1 (by norm_num)).carrier := by
+  have hmc : Icc (-1 : ℝ) 0 ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen (-2) 1 (by norm_num)).carrier := by
     intro t ht
     exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
-  have hmr : Ioo (-1 : ℝ) 0 ⊆ (RealTimeInterval.closedOpen (-2) 1 (by norm_num)).regular := by
+  have hmr : Ioo (-1 : ℝ) 0 ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen (-2) 1 (by norm_num)).regular := by
     intro t ht
     exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
   calc
@@ -117,7 +117,7 @@ private theorem cylinder_metric_error_from_terminal
       exact metricDerivNorm_le_terminal_add_of_ricci_difference_bound
         (E := Param) (I := Model)
         (M := bufferedCylinder δ) (D := D)
-        (D' := RealTimeInterval.closedOpen (-2) 1 (by norm_num))
+        (D' := Analysis.TimeInterval.RealTimeInterval.closedOpen (-2) 1 (by norm_num))
         U (cylinderBufferSolution δ) hU (cylinderBufferSolution_isSolutionOn δ)
         (referenceMetric δ) q x (by norm_num : (-1 : ℝ) < 0) hc hmc hr hmr hb ht
     _ = _ := by rw [cylinderBufferSolution_metric_zero,zero_sub]
@@ -132,15 +132,15 @@ theorem fixed_neck_chart_metric_error_le_of_ricci_difference
     {L : ℝ}
     (hbound : ∀ v ∈ Ioo (-1 : ℝ) 0,
       Real.sqrt (normSq0S (referenceMetric δ) x (q + 2)
-        ((covDerivOfField (referenceMetric δ) (solutionRicField (S.localPullback Phi hPhi) v) q) x -
-         (covDerivOfField (referenceMetric δ) (solutionRicField (cylinderBufferSolution δ) v) q) x)) ≤ L)
+        ((Convergence.CovariantDerivative.covDerivOfField (referenceMetric δ) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionRicField (S.localPullback Phi hPhi) v) q) x -
+         (Convergence.CovariantDerivative.covDerivOfField (referenceMetric δ) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionRicField (cylinderBufferSolution δ) v) q) x)) ≤ L)
     {v : ℝ} (hv : v ∈ Ioc (-1 : ℝ) 0) :
     metricDerivNorm q ((S.localPullback Phi hPhi).metric v)
       ((cylinderBufferSolution δ).metric v) (referenceMetric δ) x < δ + 2 * L * (-v) := by
   have : IsManifold Model ∞ (bufferedCylinder δ) := inferInstance
   have : IsManifold Model 1 (bufferedCylinder δ) := inferInstance
   have : T2Space (bufferedCylinder δ) := inferInstance
-  let SPB : SolutionFamily (I := Model) (M := bufferedCylinder δ) := S.localPullback Phi hPhi
+  let SPB : SolutionBasic.SolutionFamily (I := Model) (M := bufferedCylinder δ) := S.localPullback Phi hPhi
   have hb := cylinder_metric_error_from_terminal SPB
     (hS.localPullback Phi hPhi) hcarrier hregular q x hbound hv
   have hzero : metricDerivNorm q (SPB.metric 0)

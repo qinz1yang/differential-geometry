@@ -16,24 +16,20 @@ import all Mathlib.Order.Notation
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -47,19 +43,19 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
-  (i : TensorEigenIdx (I := I) (M := M) g r s)
+  (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem eigenvectorSmooth_toL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     (eigenvectorSmooth (I := I) (M := M) g r s i : TensorL2 r s g) =
-      tensorResolventEigenbasisVec (I := I) (M := M)
+      Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i :=
-  tensorL2_eq_of_chartComponent_eq (I := I) (M := M) g r s
+  EllipticBridge.Representation.tensorL2_eq_of_chartComponent_eq (I := I) (M := M) g r s
     (eigenvectorSmooth (I := I) (M := M) g r s i : TensorL2 r s g)
-    (tensorResolventEigenbasisVec (I := I) (M := M)
+    (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
     (fun β P₀ => eigenvectorSmooth_tensorL2ChartComponent_eq
       (I := I) (M := M) g r s i β P₀)
@@ -68,10 +64,10 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem exists_smooth_tensorEigenvector
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    ∃ T : SmoothCcTensor g r s,
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
+    ∃ T : Integration.L2.SmoothSections.SmoothCcTensor g r s,
       (T : TensorL2 r s g) =
-        tensorResolventEigenbasisVec (I := I) (M := M)
+        Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i :=
   ⟨eigenvectorSmooth (I := I) (M := M) g r s i,
     eigenvectorSmooth_toL2 (I := I) (M := M) g r s i⟩
@@ -79,7 +75,7 @@ theorem exists_smooth_tensorEigenvector
 omit [CompleteSpace E] in
 theorem eigenvectorSmooth_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun x : M =>
         TotalSpace.mk' (TensorRSModel r s ℝ E) x
@@ -89,19 +85,19 @@ theorem eigenvectorSmooth_contMDiff
 omit [CompleteSpace E] in
 theorem eigenvectorSmooth_weak_eigen
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (S : SmoothCcTensorH1 g r s) :
-    ⟪eigenvectorResolvent (I := I) (M := M) g r s i,
-        (smoothToTensorH1Compl (I := I) (M := M) g r s S)⟫_ℝ =
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (S : Variational.SmoothCcTensorH1 g r s) :
+    ⟪ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i,
+        (Variational.H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s S)⟫_ℝ =
       ⟪(S.toCcTensor : TensorL2 r s g),
         (eigenvectorSmooth (I := I) (M := M) g r s i :
           TensorL2 r s g)⟫_ℝ := by
   rw [eigenvectorSmooth_toL2 (I := I) (M := M) g r s i]
-  exact eigenWeakEquation (I := I) (M := M) g r s i S
+  exact ChartPartial.eigenWeakEquation (I := I) (M := M) g r s i S
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative
 
 end

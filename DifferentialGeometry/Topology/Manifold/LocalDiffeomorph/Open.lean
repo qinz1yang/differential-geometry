@@ -16,7 +16,7 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open Set Topology TopologicalSpace
+open Set _root_.Topology TopologicalSpace
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

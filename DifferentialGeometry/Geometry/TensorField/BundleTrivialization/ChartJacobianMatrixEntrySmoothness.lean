@@ -19,8 +19,8 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff
 
-namespace DifferentialGeometry
-namespace Tensor
+namespace DifferentialGeometry.Geometry.TensorField.BundleTrivialization
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -56,7 +56,7 @@ private lemma contMDiffOn_coordChangeL_tangent (α β : M) :
     (E := (TangentSpace I : M → Type _))
     (trivializationAt E (TangentSpace I) α)
     (trivializationAt E (TangentSpace I) β)
-  rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source, Coordinates.trivializationAt_baseSet_eq_chartAt_source] at h
+  rw [Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source, Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source] at h
   exact h
 
 omit [Module.Finite ℝ E] in
@@ -68,9 +68,9 @@ private lemma coordChangeL_apply_eq_clmAt_symmL
       (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ b
         ((trivializationAt E (TangentSpace I) α).symmL ℝ b v) := by
   have hbα' : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source]; exact hbα
+    rw [Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]; exact hbα
   have hbβ' : b ∈ (trivializationAt E (TangentSpace I) β).baseSet := by
-    rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source]; exact hbβ
+    rw [Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]; exact hbβ
   change ((trivializationAt E (TangentSpace I) α).coordChangeL ℝ
       (trivializationAt E (TangentSpace I) β) b) v =
     (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ b
@@ -177,7 +177,7 @@ theorem tangentCoordChangeL_entry_eq_continuousLinearMapAt_entry_self
   rw [h]
   rfl
 
-end Tensor
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.BundleTrivialization
 
 end

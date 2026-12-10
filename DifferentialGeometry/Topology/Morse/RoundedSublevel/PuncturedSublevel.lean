@@ -22,7 +22,7 @@ private theorem critical_postcomp_iff {f : M → ℝ}
     DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓡 n) (ρ ∘ f) x ↔ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓡 n) f x := by
   rw [← isCriticalPointAt_morseModelI_iff,
     ← isCriticalPointAt_morseModelI_iff]
-  exact MonotoneShift.isCriticalPointAt_comp_iff (contMDiff_morseModelI_iff.mpr hf) hρ hρ'
+  exact Morse.Rearrangement.isCriticalPointAt_comp_iff (contMDiff_morseModelI_iff.mpr hf) hρ hρ'
 
 theorem exists_punctured_sublevel_strip (hn : 1 ≤ n) {G : M → ℝ}
     (hG : ContMDiff (𝓡 n) 𝓘(ℝ, ℝ) ∞ G) (hne : (G ⁻¹' Iio 0).Nonempty)
@@ -111,7 +111,7 @@ theorem exists_punctured_sublevel_strip (hn : 1 ≤ n) {G : M → ℝ}
         filter_upwards [hU.mem_nhds hxU] with y hy
         change ρ (G y) + f y / 4 = -1 / 2 + f y / 4
         rw [hflat y hy]
-      rw [MonotoneShift.isCriticalPointAt_congr_nhds hev]
+      rw [Morse.Rearrangement.isCriticalPointAt_congr_nhds hev]
       rw [critical_postcomp_iff hf (by fun_prop) (by
         have hd : HasDerivAt (fun s : ℝ => -1 / 2 + s / 4) (1 / 4) (f x) := by
           convert ((hasDerivAt_id (f x)).div_const 4).const_add (-1 / 2) using 1
@@ -132,7 +132,7 @@ theorem exists_punctured_sublevel_strip (hn : 1 ≤ n) {G : M → ℝ}
           by_contra hne
           exact hy (subset_closure (show y ∈ Function.support f from hne))
         simp only [F, hfy, zero_div, add_zero, Function.comp_apply]
-      rw [MonotoneShift.isCriticalPointAt_congr_nhds hev]
+      rw [Morse.Rearrangement.isCriticalPointAt_congr_nhds hev]
       rw [critical_postcomp_iff hG hρ (by
         obtain ⟨d, hd, hder⟩ := sublevelProfile_hasDerivAt_pos hδ
         change deriv (sublevelProfile δ) (G x) ≠ 0

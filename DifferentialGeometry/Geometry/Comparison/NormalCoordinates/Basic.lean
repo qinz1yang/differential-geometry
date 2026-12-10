@@ -10,17 +10,17 @@ noncomputable section
 open Set Filter Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 section NormalChart
 
@@ -197,7 +197,7 @@ private lemma mfderiv_expMapDiffeo_at_zero_eq_id
     mfderiv 𝓘(ℝ, E) I (expMapDiffeo (I := I) g p) (0 : E) =
       ContinuousLinearMap.id ℝ E := by
   rw [mfderiv_expMapDiffeo_at_zero (I := I) g p]
-  exact mfderiv_expMap_at_zero (I := I) g p
+  exact Smoothness.AtZero.mfderiv_expMap_at_zero (I := I) g p
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma mfderiv_normalChartAt_comp_expMapDiffeo
@@ -284,8 +284,8 @@ section MapCoordinateRepresentation
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
   [IsManifold I ∞ N] [T2Space (TangentBundle I N)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] [IsManifold I ∞ N] [T2Space (TangentBundle I N)] in
 private lemma mfderiv_eq_fderiv_of_identity_coordinate_maps
     (c : M → E) (d : E → N) (f : E → E) (F : M → N) (p : M)
@@ -321,8 +321,8 @@ private lemma mfderiv_eq_fderiv_of_identity_coordinate_maps
   ext v
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem mfderiv_eq_fderiv_normalChartAt
     [Module.Finite ℝ E]
@@ -540,9 +540,9 @@ theorem polarization_of_symm_quadratic_eventually_zero
 
 end NormalChart
 
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
 end

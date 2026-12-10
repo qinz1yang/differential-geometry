@@ -17,8 +17,7 @@ open scoped Manifold Topology ContDiff BigOperators
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 namespace DifferentialGeometry.Analysis.Estimates
 
@@ -36,22 +35,22 @@ theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
     (T Y : SmoothCcTensor g 0 2)
     {eta D R : ℝ}
     (heta : 0 < eta) (hR1 : R ≤ 1)
-    (hT2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R)
+    (hT2 : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R)
     (hY :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
-        D * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
-          (1 + ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2)) :
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+        D * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
+          (1 + ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2)) :
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2 T)).toFun
         (oneMinusConnLapSmooth (I := I) g 0 2 Y).toFun| ≤
-      eta * ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
+      eta * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
         (eta / 2)⁻¹ * D ^ 2 *
-          (‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 +
-            ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 4) := by
-  let x : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
-  let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
-  let z : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
+          (‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 +
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 4) := by
+  let x : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
+  let y : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
+  let z : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
   let e : ℝ := eta / 2
   let LT : SmoothCcTensor g 0 2 :=
     oneMinusConnLapSmooth (I := I) g 0 2 T
@@ -66,15 +65,15 @@ theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
   have hxR : x ≤ R := by simpa only [x] using hT2
   have hx1 : x ≤ 1 := hxR.trans hR1
   have hxy : x ≤ y := by
-    let S3 := ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T
-    have hinc := tensorHsInclusion_norm_le (I := I) (M := M)
+    let S3 := TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T
+    have hinc := Tensor.SobolevScale.Embedding.tensorHsInclusion_norm_le (I := I) (M := M)
       (g := g) (r := 0) (s := 2) (show (2 : ℝ) ≤ 3 by norm_num) S3
     have heq :
-        tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
             (show (2 : ℝ) ≤ 3 by norm_num) S3 =
-          ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T := by
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T := by
       ext i
-      simp only [S3, tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+      simp only [S3, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
     simpa only [x, y, S3, heq] using hinc
   have hL2T : ‖L2T‖ = z := by
     have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
@@ -84,7 +83,7 @@ theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
     rw [SmoothCcTensor.norm_toL2] at heven
     simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
   have hLY : ‖LY‖ =
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
     have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 1 Y
     change ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) Y‖ =
@@ -92,12 +91,12 @@ theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
     rw [SmoothCcTensor.norm_toL2] at heven
     simpa only [norm_ccHs_eq_smoothHs] using heven.symm
   have hpair :
-      |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
         ‖L2T‖ * ‖LY‖ := by
     rw [← SmoothCcTensor.inner_def (I := I) (M := M) L2T LY]
     exact abs_real_inner_le_norm L2T LY
   have hY' :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
         D * x + D * x * y ^ 2 := by
     simpa only [x, y] using hY.trans_eq (by ring)
   have hfirst : 2 * z * (D * x) ≤
@@ -127,10 +126,10 @@ theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
         simpa only [mul_assoc] using add_le_add le_rfl
           (mul_le_mul_of_nonneg_left hprod (inv_nonneg.mpr he.le))
   change
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤ _
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤ _
   calc
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
-        2 * (z * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖) := by
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
+        2 * (z * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖) := by
       rw [← hL2T, ← hLY]
       exact mul_le_mul_of_nonneg_left hpair (by norm_num)
     _ ≤ 2 * z * (D * x + D * x * y ^ 2) := by
@@ -152,26 +151,26 @@ theorem fourth_order_energy_pairing_bound_of_h2_action_bound
     {eta C D R : ℝ}
     (heta : 0 < eta) (hC : 0 ≤ C)
     (hR : 0 ≤ R) (hR1 : R ≤ 1)
-    (hT2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R)
+    (hT2 : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R)
     (hY :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
-        D * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
-            (1 + ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) +
-          C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
-            ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ *
-            (1 + ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖)) :
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+        D * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
+            (1 + ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) +
+          C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ *
+            (1 + ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖)) :
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2 T)).toFun
         (oneMinusConnLapSmooth (I := I) g 0 2 Y).toFun| ≤
-      eta * ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
+      eta * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
         ((eta / 2)⁻¹ * (D ^ 2 + (D + C) ^ 2)) *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 +
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 +
         2 * C * R ^ 2 *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 := by
-  let x : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
-  let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
-  let z : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 := by
+  let x : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
+  let y : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
+  let z : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
   let e : ℝ := eta / 2
   let LT : SmoothCcTensor g 0 2 :=
     oneMinusConnLapSmooth (I := I) g 0 2 T
@@ -187,15 +186,15 @@ theorem fourth_order_energy_pairing_bound_of_h2_action_bound
   have hxR : x ≤ R := by simpa only [x] using hT2
   have hx1 : x ≤ 1 := hxR.trans hR1
   have hxy : x ≤ y := by
-    let S3 := ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T
-    have hinc := tensorHsInclusion_norm_le (I := I) (M := M)
+    let S3 := TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T
+    have hinc := Tensor.SobolevScale.Embedding.tensorHsInclusion_norm_le (I := I) (M := M)
       (g := g) (r := 0) (s := 2) (show (2 : ℝ) ≤ 3 by norm_num) S3
     have heq :
-        tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
             (show (2 : ℝ) ≤ 3 by norm_num) S3 =
-          ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T := by
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T := by
       ext i
-      simp only [S3, tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+      simp only [S3, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
     simpa only [x, y, S3, heq] using hinc
   have hinterp : y ^ 2 ≤ x * z := by
     dsimp only [x, y, z]
@@ -209,7 +208,7 @@ theorem fourth_order_energy_pairing_bound_of_h2_action_bound
     rw [SmoothCcTensor.norm_toL2] at heven
     simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
   have hLY : ‖LY‖ =
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
     have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 1 Y
     change ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) Y‖ =
@@ -217,12 +216,12 @@ theorem fourth_order_energy_pairing_bound_of_h2_action_bound
     rw [SmoothCcTensor.norm_toL2] at heven
     simpa only [norm_ccHs_eq_smoothHs] using heven.symm
   have hpair :
-      |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
         ‖L2T‖ * ‖LY‖ := by
     rw [← SmoothCcTensor.inner_def (I := I) (M := M) L2T LY]
     exact abs_real_inner_le_norm L2T LY
   have hY' :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
         D * x + (D + C) * x * y + C * x * y ^ 2 := by
     simpa only [x, y] using hY.trans_eq (by ring)
   have hfirst : 2 * z * (D * x) ≤
@@ -264,10 +263,10 @@ theorem fourth_order_energy_pairing_bound_of_h2_action_bound
           nlinarith
     nlinarith [mul_nonneg hC hz, mul_nonneg hR hR]
   change
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤ _
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤ _
   calc
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
-        2 * (z * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖) := by
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
+        2 * (z * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖) := by
       rw [← hL2T, ← hLY]
       exact mul_le_mul_of_nonneg_left hpair (by norm_num)
     _ ≤ 2 * z * (D * x + (D + C) * x * y + C * x * y ^ 2) := by
@@ -292,25 +291,25 @@ theorem fourth_order_energy_pairing_bound_of_affine_h2_action_bound
     {eta C D R : ℝ}
     (heta : 0 < eta) (hC : 0 ≤ C)
     (hR : 0 ≤ R) (hR1 : R ≤ 1)
-    (hT2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R)
+    (hT2 : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R)
     (hY :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
-        D * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
-            (1 + ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) +
-          C * ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ *
-            (1 + ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖)) :
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+        D * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
+            (1 + ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) +
+          C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ *
+            (1 + ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖)) :
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2 T)).toFun
         (oneMinusConnLapSmooth (I := I) g 0 2 Y).toFun| ≤
-      eta * ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
+      eta * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
         ((eta / 2)⁻¹ * (D ^ 2 + 2 * (D ^ 2 + C ^ 2))) *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 +
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 +
         2 * C * R *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 := by
-  let x : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
-  let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
-  let z : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 := by
+  let x : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
+  let y : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
+  let z : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
   let e : ℝ := eta / 2
   let LT : SmoothCcTensor g 0 2 :=
     oneMinusConnLapSmooth (I := I) g 0 2 T
@@ -327,15 +326,15 @@ theorem fourth_order_energy_pairing_bound_of_affine_h2_action_bound
   have hxR : x ≤ R := by simpa only [x] using hT2
   have hx1 : x ≤ 1 := hxR.trans hR1
   have hxy : x ≤ y := by
-    let S3 := ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T
-    have hinc := tensorHsInclusion_norm_le (I := I) (M := M)
+    let S3 := TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T
+    have hinc := Tensor.SobolevScale.Embedding.tensorHsInclusion_norm_le (I := I) (M := M)
       (g := g) (r := 0) (s := 2) (show (2 : ℝ) ≤ 3 by norm_num) S3
     have heq :
-        tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
             (show (2 : ℝ) ≤ 3 by norm_num) S3 =
-          ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T := by
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T := by
       ext i
-      simp only [S3, tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+      simp only [S3, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
     simpa only [x, y, S3, heq] using hinc
   have hinterp : y ^ 2 ≤ x * z := by
     dsimp only [x, y, z]
@@ -349,7 +348,7 @@ theorem fourth_order_energy_pairing_bound_of_affine_h2_action_bound
     rw [SmoothCcTensor.norm_toL2] at heven
     simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
   have hLY : ‖LY‖ =
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
     have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 1 Y
     change ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) Y‖ =
@@ -357,12 +356,12 @@ theorem fourth_order_energy_pairing_bound_of_affine_h2_action_bound
     rw [SmoothCcTensor.norm_toL2] at heven
     simpa only [norm_ccHs_eq_smoothHs] using heven.symm
   have hpair :
-      |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
         ‖L2T‖ * ‖LY‖ := by
     rw [← SmoothCcTensor.inner_def (I := I) (M := M) L2T LY]
     exact abs_real_inner_le_norm L2T LY
   have hY' :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
         D * x + (D * x + C) * y + C * y ^ 2 := by
     simpa only [x, y] using hY.trans_eq (by ring)
   have hfirst : 2 * z * (D * x) ≤
@@ -402,10 +401,10 @@ theorem fourth_order_energy_pairing_bound_of_affine_h2_action_bound
       exact mul_le_mul_of_nonneg_right hxR hz)
     nlinarith [mul_nonneg hC hz, mul_nonneg hR hz]
   change
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤ _
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤ _
   calc
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
-        2 * (z * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖) := by
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
+        2 * (z * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖) := by
       rw [← hL2T, ← hLY]
       exact mul_le_mul_of_nonneg_left hpair (by norm_num)
     _ ≤ 2 * z * (D * x + (D * x + C) * y + C * y ^ 2) := by
@@ -430,25 +429,25 @@ theorem fourth_order_energy_pairing_bound_of_linear_quadratic_h2_action_bound
     {eta C D E R : ℝ}
     (heta : 0 < eta) (hC : 0 ≤ C)
     (hR : 0 ≤ R) (hR1 : R ≤ 1)
-    (hT2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R)
+    (hT2 : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R)
     (hY :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
-        D * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
-            (1 + ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) +
-          E * ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ +
-          C * ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2) :
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+        D * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
+            (1 + ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) +
+          E * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ +
+          C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2) :
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2 T)).toFun
         (oneMinusConnLapSmooth (I := I) g 0 2 Y).toFun| ≤
-      eta * ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
+      eta * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
         ((eta / 3)⁻¹ * (2 * D ^ 2 + E ^ 2)) *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 +
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 +
         2 * C * R *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 := by
-  let x : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
-  let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
-  let z : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 := by
+  let x : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
+  let y : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
+  let z : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
   let e : ℝ := eta / 3
   let LT : SmoothCcTensor g 0 2 :=
     oneMinusConnLapSmooth (I := I) g 0 2 T
@@ -465,15 +464,15 @@ theorem fourth_order_energy_pairing_bound_of_linear_quadratic_h2_action_bound
   have hxR : x ≤ R := by simpa only [x] using hT2
   have hx1 : x ≤ 1 := hxR.trans hR1
   have hxy : x ≤ y := by
-    let S3 := ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T
-    have hinc := tensorHsInclusion_norm_le (I := I) (M := M)
+    let S3 := TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T
+    have hinc := Tensor.SobolevScale.Embedding.tensorHsInclusion_norm_le (I := I) (M := M)
       (g := g) (r := 0) (s := 2) (show (2 : ℝ) ≤ 3 by norm_num) S3
     have heq :
-        tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
             (show (2 : ℝ) ≤ 3 by norm_num) S3 =
-          ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T := by
+          TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T := by
       ext i
-      simp only [S3, tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+      simp only [S3, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
     simpa only [x, y, S3, heq] using hinc
   have hinterp : y ^ 2 ≤ x * z := by
     dsimp only [x, y, z]
@@ -487,7 +486,7 @@ theorem fourth_order_energy_pairing_bound_of_linear_quadratic_h2_action_bound
     rw [SmoothCcTensor.norm_toL2] at heven
     simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
   have hLY : ‖LY‖ =
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
     have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 1 Y
     change ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) Y‖ =
@@ -495,12 +494,12 @@ theorem fourth_order_energy_pairing_bound_of_linear_quadratic_h2_action_bound
     rw [SmoothCcTensor.norm_toL2] at heven
     simpa only [norm_ccHs_eq_smoothHs] using heven.symm
   have hpair :
-      |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
         ‖L2T‖ * ‖LY‖ := by
     rw [← SmoothCcTensor.inner_def (I := I) (M := M) L2T LY]
     exact abs_real_inner_le_norm L2T LY
   have hY' :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
         D * x + D * x * y + E * y + C * y ^ 2 := by
     simpa only [x, y] using hY.trans_eq (by ring)
   have hfirst : 2 * z * (D * x) ≤
@@ -538,10 +537,10 @@ theorem fourth_order_energy_pairing_bound_of_linear_quadratic_h2_action_bound
       (mul_le_mul_of_nonneg_right hxR hz)
     nlinarith [mul_nonneg hC hz, mul_nonneg hR hz]
   change
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤ _
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤ _
   calc
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
-        2 * (z * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖) := by
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
+        2 * (z * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖) := by
       rw [← hL2T, ← hLY]
       exact mul_le_mul_of_nonneg_left hpair (by norm_num)
     _ ≤ 2 * z * (D * x + D * x * y + E * y + C * y ^ 2) := by
@@ -563,29 +562,29 @@ theorem fifth_order_energy_pairing_bound_of_h3_action_bound
     (g : SmoothRiemannianMetric I M)
     (T Y : SmoothCcTensor g 0 2) {eta D : ℝ}
     (heta : 0 < eta)
-    (hT2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ 1)
-    (hY : ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ ≤
+    (hT2 : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ 1)
+    (hY : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ ≤
       D *
-        (‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ +
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
-            ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ +
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
-            ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ *
-            ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖)) :
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2
+        (‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ +
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ +
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ *
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖)) :
+    2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2
             (oneMinusConnLapSmooth (I := I) g 0 2 T))).toFun
         (oneMinusConnLapSmooth (I := I) g 0 2 Y).toFun| ≤
-      eta * ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ ^ 2 +
+      eta * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ ^ 2 +
         8 * eta⁻¹ * D ^ 2 *
-          (‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
-            ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 *
-              ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2) := by
-  let x : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
-  let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
-  let q : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
-  let z : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖
+          (‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 *
+              ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2) := by
+  let x : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
+  let y : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
+  let q : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
+  let z : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖
   let P : ℝ := y + x * q + x * y * q
   have hx : 0 ≤ x := norm_nonneg _
   have hy : 0 ≤ y := norm_nonneg _
@@ -594,7 +593,7 @@ theorem fifth_order_energy_pairing_bound_of_h3_action_bound
   have hxone : x ≤ 1 := by simpa only [x] using hT2
   have hyq : y ≤ q := by
     dsimp only [y, q]
-    exact ccToHs_norm_mono (I := I) (M := M) g 2 (by norm_num) T
+    exact TensorHilbert.CovariantJet.ccToHs_norm_mono (I := I) (M := M) g 2 (by norm_num) T
   have hPsmall : P ≤ 2 * q + y * q := by
     dsimp only [P]
     have hxq : x * q ≤ q := by
@@ -612,7 +611,7 @@ theorem fifth_order_energy_pairing_bound_of_h3_action_bound
   have hpair := oneMinusConnLapSmooth_pair_h5_h3
     (I := I) (M := M) g T Y
   have hraw :
-      2 * |tensorL2Inner (I := I) (M := M) g 0 2
+      2 * |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2
             (oneMinusConnLapSmooth (I := I) g 0 2
               (oneMinusConnLapSmooth (I := I) g 0 2 T))).toFun
@@ -620,7 +619,7 @@ theorem fifth_order_energy_pairing_bound_of_h3_action_bound
         2 * z * (D * P) := by
     calc
       _ ≤ 2 * (z *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖) :=
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖) :=
         mul_le_mul_of_nonneg_left (by simpa only [z] using hpair) (by norm_num)
       _ ≤ 2 * (z * (D * P)) := by
         exact mul_le_mul_of_nonneg_left
@@ -650,11 +649,11 @@ theorem fifth_order_energy_pairing_bound_of_h3_action_bound
     _ ≤ eta * z ^ 2 +
         eta⁻¹ * (8 * D ^ 2 * (q ^ 2 + y ^ 2 * q ^ 2)) :=
       add_le_add le_rfl (mul_le_mul_of_nonneg_left hDP2 hinv)
-    _ = eta * ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ ^ 2 +
+    _ = eta * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ ^ 2 +
         8 * eta⁻¹ * D ^ 2 *
-          (‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
-            ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 *
-              ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2) := by
+          (‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 *
+              ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2) := by
       dsimp only [z, y, q]
       ring
 end DifferentialGeometry.Analysis.Estimates

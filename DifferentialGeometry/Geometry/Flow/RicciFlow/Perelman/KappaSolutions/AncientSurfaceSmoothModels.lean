@@ -18,8 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -30,7 +29,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance ancientSurfaceModelsTopology : TopologicalSpace F.M := F.topology
 local instance ancientSurfaceModelsCharted : ChartedSpace H F.M := F.charted
@@ -47,8 +46,8 @@ theorem ancientKappaSurface_fixed_smooth_models
           (2 * (T - t)) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner
             x v w) ∧
       ((∃ d : SphereTwo ≃ₘ⟮𝓡 2, I⟯ F.M, ∀ x : SphereTwo, d x = pi x) ∨
-        ∃ d : SphereAntipodalQuotient ≃ₘ⟮𝓡 2, I⟯ F.M,
-          ∀ x : SphereTwo, d (SphereAntipodalQuotient.proj x) = pi x) ∧
+        ∃ d : DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient ≃ₘ⟮𝓡 2, I⟯ F.M,
+          ∀ x : SphereTwo, d (DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.proj x) = pi x) ∧
       (∀ d : SphereTwo ≃ₜ SphereTwo, pi ∘ d = pi →
         d = Homeomorph.refl SphereTwo ∨ ∀ x : SphereTwo, d x = -x) := by
   let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim

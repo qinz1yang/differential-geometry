@@ -69,15 +69,15 @@ theorem exists_rescaled_scalar_point_selection_in_component
       (hcompact n)
   obtain ⟨x,r,hr,hQ,hQr,hcompactr,hbound⟩ := exists_rescaled_scalar_point_selection gc pc yc A hA hD hcpt
     (fun n => by rw [hdscaled]; exact hy n)
-    (fun n => by rw [CheegerGromovCompactness.metricScalarAt_restrictOpen]; exact hfy n)
-    (by simpa only [gc,CheegerGromovCompactness.metricScalarAt_restrictOpen] using hlim)
+    (fun n => by rw [RicciRestriction.metricScalarAt_restrictOpen]; exact hfy n)
+    (by simpa only [gc,RicciRestriction.metricScalarAt_restrictOpen] using hlim)
   refine ⟨fun n => (x n).val,r,?_,?_,?_,?_,?_⟩
   · intro n
     have hh := hr n
-    rw [hdist,CheegerGromovCompactness.metricScalarAt_restrictOpen] at hh
+    rw [hdist,RicciRestriction.metricScalarAt_restrictOpen] at hh
     exact hh
-  · simpa only [gc,CheegerGromovCompactness.metricScalarAt_restrictOpen] using hQ
-  · simpa only [gc,CheegerGromovCompactness.metricScalarAt_restrictOpen] using hQr
+  · simpa only [gc,RicciRestriction.metricScalarAt_restrictOpen] using hQ
+  · simpa only [gc,RicciRestriction.metricScalarAt_restrictOpen] using hQr
   · intro n
     have himg : (Subtype.val : U n → M n) '' riemannianClosedBallOf (gc n) (x n) (r n) =
         riemannianClosedBallOf (g n) (x n).val (r n) := by
@@ -111,8 +111,8 @@ theorem exists_rescaled_scalar_point_selection_in_component
       change riemannianEDistOf (gc n) (x n) ⟨z,hzC⟩ ≤ ENNReal.ofReal (r n)
       rw [hdist]
       exact hz)
-    rw [hdist,CheegerGromovCompactness.metricScalarAt_restrictOpen,
-      CheegerGromovCompactness.metricScalarAt_restrictOpen] at hb
+    rw [hdist,RicciRestriction.metricScalarAt_restrictOpen,
+      RicciRestriction.metricScalarAt_restrictOpen] at hb
     exact hb
 
 end DifferentialGeometry.Geometry.Curvature

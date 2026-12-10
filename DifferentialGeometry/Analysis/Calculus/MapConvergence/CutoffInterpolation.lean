@@ -7,8 +7,8 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 open Filter Set _root_.Topology
 open scoped ContDiff
@@ -100,5 +100,5 @@ theorem mapCInfConvergence_cutoffInterpolation
       (R (ln m) (safe (F (kn m) y)) - y)) (fun y : X => y)
   simpa only [safeF, safeFinf, back, backInf, targets, targetsInf, outer] using hconv
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

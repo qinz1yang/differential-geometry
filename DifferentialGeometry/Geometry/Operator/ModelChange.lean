@@ -21,8 +21,8 @@ theorem normGradSqFun_transContinuousLinearEquiv
     (f : M → ℝ) (x : M) (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) :
     normGradSqFun (g.transContinuousLinearEquiv e) f x = normGradSqFun g f x := by
   let Φ := (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e).symm
-  change normGradSqFun (Diffeomorph.pullbackMetricCross g Φ) (f ∘ Φ) x = _
-  rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric]
+  change normGradSqFun (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) (f ∘ Φ) x = _
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric]
   exact normGradSqFun_localPull g Φ Φ.isLocalDiffeomorph f x hf
 
 theorem mfderiv_gradientFun_transContinuousLinearEquiv
@@ -32,7 +32,7 @@ theorem mfderiv_gradientFun_transContinuousLinearEquiv
       gradientFun g f x := by
   let Φ := (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e).symm
   change mfderiv (I.transContinuousLinearEquiv e) I Φ x
-    (gradientFun (Diffeomorph.pullbackMetricCross g Φ) (f ∘ Φ) x) = _
+    (gradientFun (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) (f ∘ Φ) x) = _
   rw [gradientFun_pullbackCross g Φ f x hf,
     ← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
   exact (Φ.mfderivToContinuousLinearEquiv (by simp) x).apply_symm_apply _

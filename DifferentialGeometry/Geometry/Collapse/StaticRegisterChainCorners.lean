@@ -11,16 +11,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def JunctionRimExitWithCharts.ofCornerData {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
@@ -49,7 +48,7 @@ theorem closed_strongCertificate_of_corner_data {K : ℕ}
     (rims : JunctionRimFacts P.A P.cut (P.rows slim edge final))
     (hdesc : ∀ e, CornerDescent faces.facts rims e)
     (hrank : ∀ e, ∃ K : CornerRank faces.facts rims e, Nonempty (CornerDescended K)) :
-    Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
+    Nonempty (StrongCertificate W (Geometrization.GraphPresentation.BoundaryTori.empty W)) :=
   closed_strongCertificate_of_exports S
     ⟨choice, zero, P, slim, edge, final, faces,
       JunctionRimExitWithCharts.ofCornerData faces rims hdesc hrank⟩

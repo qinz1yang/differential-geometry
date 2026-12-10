@@ -10,20 +10,20 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport)
-open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (metricScalarAt_eq_of_heq)
 
-private theorem PreparedSpatialStepRetention.exists_spatialWitness_at_own_threshold
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+private theorem History.PreparedSpatial.PreparedSpatialStepRetention.exists_spatialWitness_at_own_threshold
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext d eta εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
@@ -33,7 +33,7 @@ private theorem PreparedSpatialStepRetention.exists_spatialWitness_at_own_thresh
     (y : (W.oldNative.toHistory.stageAt t).Carrier)
     (hR : L.prepared.Qall < metricScalarAt
       (W.oldNative.toHistory.stageMetric (W.oldNative.toHistory.activeStage t) t) y) :
-    ∃ V : Geometry.Neck.SpatialCanonicalWitness
+    ∃ V : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
       (W.oldNative.toHistory.stageMetric (W.oldNative.toHistory.activeStage t) t)
       C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) y,
       V.capTubeHasNeckChart C.epsilon := by
@@ -81,7 +81,7 @@ private theorem PreparedSpatialStepRetention.exists_spatialWitness_at_own_thresh
       change L.prepared.qs < metricScalarAt (G.flow.metric t) y
       rw [hmetric t]
       exact hqsBirth.trans_lt (hBirthAll.trans_lt hR)
-    have hsource : ∃ V : Geometry.Neck.SpatialCanonicalWitness
+    have hsource : ∃ V : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         (K.toHistory.stageMetric (K.toHistory.activeStage t) t) C.epsilon C.C1s C.C2s y,
         V.capTubeHasNeckChart C.epsilon := by
       rw [← hmetric t]
@@ -91,7 +91,7 @@ private theorem PreparedSpatialStepRetention.exists_spatialWitness_at_own_thresh
       hV.enlarge_constants (le_max_left _ _) (le_max_left _ _)⟩
 
 private theorem seed_scalar_le_three_div_sq
-    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+    (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) {r : ℝ}
     (hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H t p r) :
     metricScalarAt (H.stageMetric (H.activeStage t) t) p ≤ 3 / r ^ 2 := by
@@ -127,25 +127,25 @@ private theorem seed_scalar_le_three_div_sq
     have h := (le_abs_self (metricScalarAt (H.stageMetric (H.activeStage t) t) p)).trans
       (scalar_abs_le_rm (H.stageMetric (H.activeStage t) t) p)
     change metricScalarAt (H.stageMetric (H.activeStage t) t) p ≤
-      (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt N at h
-    norm_num [ThreeSpace] at h
+      (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt N at h
+    norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] at h
     exact h
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   have hmul := mul_le_mul_of_nonneg_right hscalar (sq_nonneg r)
   nlinarith only [hmul, hnorm]
 
 theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_quality
-    (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
+    (Dstar : ℝ) (hDstar : DifferentialGeometry.Geometry.Neck.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (C : ClosedBirthConstants),
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (C : Surgery.ClosedBirthConstants),
     ∃ cMax : ℝ, 0 < cMax ∧
     ∀ A : ℝ, 0 < A →
     ∃ κ : ℝ, 0 < κ ∧
     ∀ {pBase : CutoffParameters}
-      (S : PreparedSpatialChain pBase C P g)
+      (S : History.PreparedSpatialChain pBase C P g)
       (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (_hTower : F.tower = S.tower)
       (j : ℕ) {εcut Dcut : ℝ} {mcut : ℕ}
-      (W : PreparedSpatialStepRetention (S.state j) (S.state (j + 1))
+      (W : History.PreparedSpatial.PreparedSpatialStepRetention (S.state j) (S.state (j + 1))
         (S.accuracy j) (1 / ((j : ℝ) + 2)) εcut Dcut mcut)
       (_hshift : (S.state (j + 1)).shift =
         (S.state j).history.time (Fin.last (S.state j).history.eventCount))
@@ -167,7 +167,7 @@ theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_qual
       (r : ℝ)
       (_hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (F.observation.observe U hU) T p r)
       (_hseedVolume : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel ((F.observation.observe U hU).stageAt T).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F.observation.observe U hU).stageAt T).Carrier
           ((F.observation.observe U hU).stageMetric
             ((F.observation.observe U hU).activeStage T) T)
           (riemannianBallOf ((F.observation.observe U hU).stageMetric
@@ -178,7 +178,7 @@ theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_qual
     ∀ ρ : ℝ, ρ < r →
       (F.observation.observe U hU).isParabolicallyRmControlledBall T x ρ →
       ENNReal.ofReal (κ * ρ ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel ((F.observation.observe U hU).stageAt T).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F.observation.observe U hU).stageAt T).Carrier
           ((F.observation.observe U hU).stageMetric
             ((F.observation.observe U hU).activeStage T) T)
           (riemannianBallOf ((F.observation.observe U hU).stageMetric
@@ -186,19 +186,19 @@ theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_qual
       ∃ ρ' : ℝ, (S.state j).radius / 100 ≤ ρ' ∧ ρ' < r ∧ ρ ≤ ρ' ∧
         (F.observation.observe U hU).isParabolicallyRmControlledBall T x ρ' ∧
         ENNReal.ofReal (cBG * (ρ / ρ') ^ 3) *
-            riemannianVolumeMeasure ThreeModel ((F.observation.observe U hU).stageAt T).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F.observation.observe U hU).stageAt T).Carrier
               ((F.observation.observe U hU).stageMetric
                 ((F.observation.observe U hU).activeStage T) T)
               (riemannianBallOf ((F.observation.observe U hU).stageMetric
                 ((F.observation.observe U hU).activeStage T) T) x ρ') ≤
-          riemannianVolumeMeasure ThreeModel ((F.observation.observe U hU).stageAt T).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F.observation.observe U hU).stageAt T).Carrier
             ((F.observation.observe U hU).stageMetric
               ((F.observation.observe U hU).activeStage T) T)
             (riemannianBallOf ((F.observation.observe U hU).stageMetric
               ((F.observation.observe U hU).activeStage T) T) x ρ) := by
   classical
   obtain ⟨εcap, hεcap, reserve⟩ :=
-    exists_same_native_reserve_ball_control_of_retained_class_quality.{u} Dstar hDstar
+    History.PreparedSpatial.exists_same_native_reserve_ball_control_of_retained_class_quality.{u} Dstar hDstar
   obtain ⟨cBG, hcBG, hBG⟩ := DifferentialGeometry.Geometry.Comparison.exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
   refine ⟨εcap, cBG, hεcap, hcBG, ?_⟩
   intro P g C
@@ -224,9 +224,9 @@ theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_qual
   have ratio (ρ' : ℝ) (hρρ' : ρ ≤ ρ')
       (hball : H.isParabolicallyRmControlledBall T x ρ') :
       ENNReal.ofReal (cBG * (ρ / ρ') ^ 3) *
-          riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier gT
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier gT
             (riemannianBallOf gT x ρ') ≤
-        riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier gT
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt T).Carrier gT
           (riemannianBallOf gT x ρ) :=
     hBG gT x hρ hρρ' (fun z hz => hball.terminal_curvature_bound H z hz)
   by_cases hlargeTest : b ≤ ρ
@@ -275,4 +275,4 @@ theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_qual
       exact hwholeVolume gT p x r ρ hr hρ hρr.le hx
         (seed_scalar_le_three_div_sq H T p hseed) hseedVolume V hwhole
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime

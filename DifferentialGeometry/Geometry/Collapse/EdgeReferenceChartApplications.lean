@@ -20,16 +20,16 @@ noncomputable section
 
 open Set Metric Bundle Manifold DifferentialGeometry.Analysis
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Collapse
 
 def planeReferenceIsometry : WithLp 2 (ℝ × ℝ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) where
   toLinearEquiv := (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).toLinearEquiv.trans
@@ -70,7 +70,7 @@ theorem exists_planeReference_rankTwo_source (hΔ : 0 < Δ) (hν : 0 < ν) (hν1
       z.snd ∈ Icc 0 (100 * Δ) → ∃ y ∈ ball p (200 * Δ), dist (Q y) z ≤ τ * Δ)
     (hx : x ∈ ball p (15 * Δ)) (hlow : 8 / 100 * Δ ≤ (Q x).snd)
     (hhigh : (Q x).snd ≤ 102 / 10 * Δ) :
-    ∃ F : KleinerLottApprox x
+    ∃ F : KleinerLottApproximation.KleinerLottApprox x
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), (PUnit.unit : PUnit.{1}))) ν,
       (∀ y, (F.toFun y).fst = planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y)) ∧
       ∃ A B : Fin 2 → X,
@@ -130,7 +130,7 @@ theorem exists_planeReference_rankTwo_source (hΔ : 0 < Δ) (hν : 0 < ν) (hν1
   exact ⟨F, hfst, A, B, fun j => ⟨hAp j, hAx j, hAQ j, hAF j⟩,
     fun j => ⟨hBp j, hBx j, hBQ j, hBF j⟩⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -147,7 +147,7 @@ theorem exists_coarse_edge_reference_parameters {β ε R : ℝ}
         [SigmaCompactSpace M] [CompleteSpace M]
         [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-        (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+        (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
         (Q : M → WithLp 2 (ℝ × ℝ)) (p : M) (A : Set M),
       (∀ y ∈ ball p (10000 * Δ), SectionalBoundedBelowAt g y (-κ ^ 2)) →
       Q p = 0 →
@@ -185,7 +185,7 @@ theorem exists_coarse_edge_reference_parameters {β ε R : ℝ}
             (if i = j then 1 else 0)| < ε ^ 2 / 40 + 2 * ε + ε ^ 2) ∧
         ∀ q : ℝ, (hq : 99 / 100 ≤ q) → q ≤ 101 / 100 →
           (letI := mM.rescale q⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq));
-            ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+            ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
               ∀ y, Φ.toFun y = @planeComparisonMap M mM Q p x Δ q y)
     := by
   obtain ⟨s₀, hs₀, ν₀, hν₀, hparams⟩ :=

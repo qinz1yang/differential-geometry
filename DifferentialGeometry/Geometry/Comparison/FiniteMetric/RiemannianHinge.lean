@@ -29,7 +29,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -40,8 +40,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -127,7 +127,7 @@ theorem comparisonAngle_le_arccos_inner_finite
   exact hhinge.trans (germComparisonAngle_expMap_le_arccos g hr hnorm
     (fourPointComparison_zero_univ_finite g hn hnorm hsec) o u v ha hb hu hv hminA hminB)
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 section RiemannianHingeSmooth
 
@@ -138,17 +138,17 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem sectionalCurvature_nonneg_of_mem_cone
@@ -158,18 +158,18 @@ theorem sectionalCurvature_nonneg_of_mem_cone
     (y : M) (w₁ w₂ : TangentSpace I y) :
     0 ≤ Bundle.ContMDiffRiemannianMetric.sectionalCurvature g y w₁ w₂ := by
   rw [Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth,
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div]
   exact div_nonneg
     ((DifferentialGeometry.Geometry.Curvature.metricRm04At_mem_tensor04SectionalNonnegativeCone_iff
       g y).mp (hsec y) w₁ w₂)
-    (DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator_nonneg g y w₁ w₂)
+    (DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_nonneg g y w₁ w₂)
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 theorem complete_triangle_angle_of_finite
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (hsec : ∀ y : M, DifferentialGeometry.Geometry.Curvature.metricRm04At g y ∈
       DifferentialGeometry.tensor04SectionalNonnegativeCone)
     (o : M) (u v : TangentSpace I o) (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
@@ -191,7 +191,7 @@ theorem complete_triangle_angle_of_finite
   exact comparisonAngle_le_arccos_inner_finite (r := ⊤) g le_top hEnorm o u v ha hb hu hv
     hminA hminB (sectionalCurvature_nonneg_of_mem_cone g hsec)
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 end
 

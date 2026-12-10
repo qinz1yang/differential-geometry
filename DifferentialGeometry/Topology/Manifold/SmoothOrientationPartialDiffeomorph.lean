@@ -30,9 +30,9 @@ def reindexManifoldOrientationBy {E : Type*} [NormedAddCommGroup E] [NormedSpace
   locally_constant p x hx := by
     obtain ⟨U, hUo, hxU, hU, h⟩ := o.locally_constant p x hx
     refine ⟨U, hUo, hxU, hU, fun y hy => ?_⟩
-    have h1 := ThreeManifold.ConnectedSum.SeamOrientation.orientation_reindex_map_comm (R := ℝ) (M := TangentSpace I y) (N := E) e
+    have h1 := DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_reindex_map_comm (R := ℝ) (M := TangentSpace I y) (N := E) e
       (DifferentialGeometry.tangentChartEquiv I M' p y (hU hy)) (o.orientation y)
-    have h2 := ThreeManifold.ConnectedSum.SeamOrientation.orientation_reindex_map_comm (R := ℝ) (M := TangentSpace I x) (N := E) e
+    have h2 := DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_reindex_map_comm (R := ℝ) (M := TangentSpace I x) (N := E) e
       (DifferentialGeometry.tangentChartEquiv I M' p x hx) (o.orientation x)
     exact h1.symm.trans ((congrArg (Orientation.reindex ℝ E e) (h y hy)).trans h2)
 
@@ -107,7 +107,7 @@ theorem orientation_map_chartTangentEquiv_of_pullbackSmoothOrientation_eq
         (Orientation.map (Fin n) D.toLinearEquiv (standardOrientation x))
       = Orientation.map (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))
           D.toLinearEquiv (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) (finCongr (by simp)) (standardOrientation 0)) := by
-    have h1 := ThreeManifold.ConnectedSum.SeamOrientation.orientation_reindex_map_comm (R := ℝ)
+    have h1 := DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_reindex_map_comm (R := ℝ)
       (M := TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x)
       (N := EuclideanSpace ℝ (Fin n)) csIdx D.toLinearEquiv (standardOrientation x)
     have hstd' : Orientation.reindex ℝ

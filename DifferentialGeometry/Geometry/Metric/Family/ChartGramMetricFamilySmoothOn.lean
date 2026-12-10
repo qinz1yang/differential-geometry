@@ -9,10 +9,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 open _root_.Bundle
-open DifferentialGeometry.RicciFlow (SolutionFamily)
+open DifferentialGeometry.Geometry.Metric.SolutionBasic (SolutionFamily)
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -24,20 +24,20 @@ theorem metricFamilySmoothOn_of_chartGram
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
-    DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen a b hab)
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab)
       ({ metric := g } :
         SolutionFamily (I := I) (M := M)).metric := by
   have hcontTensor :
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
-        (Set.Ico a b) (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x) := by
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+        (Set.Ico a b) (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x) := by
     apply metricTensorCont_of_chartGram (K := Set.Ico a b) g
     intro x₀ i j
     have hincl : ContinuousOn
@@ -81,7 +81,7 @@ theorem metricFamilySmoothOn_of_chartGram
   · intro x X Y
     have hbase :
         ContinuousOn
-          (fun s : ℝ => Tensor0SBundle.metricTensorField (I := I) (g s) x
+          (fun s : ℝ => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g s) x
             (DifferentialGeometry.Geometry.Curvature.vec2 X Y))
           (Set.Ico a b) := by
       rw [continuousOn_iff_continuous_domRestrict]
@@ -91,9 +91,9 @@ theorem metricFamilySmoothOn_of_chartGram
         (v := fun i _ => DifferentialGeometry.Geometry.Curvature.vec2 X Y i)
         (fun _ => continuous_const)
     refine hbase.congr (fun s _ => ?_)
-    simp [Tensor0SBundle.metricTensorField_apply, DifferentialGeometry.Geometry.Curvature.vec2]
+    simp [Connection.MetricCompatibility.Tensor.metricTensorField_apply, DifferentialGeometry.Geometry.Curvature.vec2]
   · exact hcontTensor
   · intro Idx _ frame u hframe i j
     exact DifferentialGeometry.Geometry.Metric.metricFrameComp_jointContMDiffOn_of_chartGram (I := I) g a b hsmooth frame hframe i j
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

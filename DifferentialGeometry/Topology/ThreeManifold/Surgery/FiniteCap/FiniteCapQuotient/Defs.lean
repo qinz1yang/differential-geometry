@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Pair
 
 set_option autoImplicit false
 noncomputable section
-open Set Function TopologicalSpace DifferentialGeometry.Topology
+open Set Function TopologicalSpace
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FiniteCapQuotient.E3 := EuclideanSpace ℝ (Fin 3)

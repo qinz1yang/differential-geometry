@@ -27,9 +27,8 @@ section
 namespace DifferentialGeometry.Analysis.Spectral
 
 open MeasureTheory Filter
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -40,20 +39,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem tensorHsInclusion_ccTensorToHs (g : SmoothRiemannianMetric I M)
     (s : ℕ) {τ σ : ℝ} (h : τ ≤ σ) (S : SmoothCcTensor g 0 s) :
-    tensorHsInclusion h (ccTensorToHs (I := I) (M := M) g s σ S) =
-      ccTensorToHs (I := I) (M := M) g s τ S := by
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion h (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s σ S) =
+      Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s τ S := by
   ext i
-  rw [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff, ccTensorToHs_coeff]
+  rw [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_coeff, Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_coeff]
 
 theorem tensorHsToL2_ccTensorToHs (g : SmoothRiemannianMetric I M)
     (s : ℕ) {σ : ℝ} (hσ : 0 ≤ σ) (S : SmoothCcTensor g 0 s) :
-    tensorHsToL2 (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s) hσ
-      (ccTensorToHs (I := I) (M := M) g s σ S) = SmoothCcTensor.toL2 S := by
+    Tensor.SobolevScale.tensorHsToL2 (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s) hσ
+      (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s σ S) = SmoothCcTensor.toL2 S := by
   apply (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)).repr.injective
   ext i
-  change tensorL2Coeff _ (tensorHsToL2 _ hσ (ccTensorToHs g s σ S)) i = _
-  rw [tensorHsToL2_tensorL2Coeff, ccTensorToHs_coeff]
+  change Tensor.SobolevScale.tensorL2Coeff _ (Tensor.SobolevScale.tensorHsToL2 _ hσ (Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g s σ S)) i = _
+  rw [Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff, Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_coeff]
   rfl
 
 end DifferentialGeometry.Analysis.Spectral
@@ -64,9 +63,9 @@ section
 
 open MeasureTheory Filter
 open scoped Manifold ENNReal ContDiff
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -81,13 +80,13 @@ theorem tensorHsPi_ae_eq_of_inclusion
     (Z : Lp (PiLp 2 (fun _ : ι => TensorHs g r s b)) p μ)
     (W : Ω → PiLp 2 (fun _ : ι => TensorHs g r s a)) :
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := r) (s := s) hab)
+      SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := r) (s := s) hab)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := r) (s := s) hcd)
+      SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := r) (s := s) hcd)
     let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := r) (s := s) hca)
+      SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := r) (s := s) hca)
     let U := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := r) (s := s) hdb)
+      SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := r) (s := s) hdb)
     (fun t => P (Z t)) =ᵐ[μ] W →
     (fun t => Q ((U.compLpL p μ Z) t)) =ᵐ[μ] (fun t => L (W t)) := by
   intro P Q L U hZW
@@ -98,7 +97,7 @@ theorem tensorHsPi_ae_eq_of_inclusion
   apply TensorHs.ext
   rfl
 
-end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding
 
 end
 

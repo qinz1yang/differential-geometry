@@ -11,9 +11,9 @@ section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Integral.L2.SmoothCcTensor
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -219,4 +219,4 @@ theorem scalarCompParamOn_add [CompactSpace M]
   rw [scalar0_scalarCompParamOn, scalar0_scalarCompOn]
   rfl
 
-end DifferentialGeometry.Integral.L2.SmoothCcTensor
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor

@@ -22,17 +22,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
 universe u
 
-namespace DifferentialGeometry.Geometry.QuaternionPrismConjugateRaw
+namespace DifferentialGeometry.Geometry.Thurston
 
-open DifferentialGeometry.Geometry.QuaternionPrism
-open DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRaw
 
 def prismConjugateLiftDiffeomorph (n : ℕ) [NeZero n]
     (φ : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)) :
@@ -45,11 +43,11 @@ def prismConjugateLiftDiffeomorph (n : ℕ) [NeZero n]
 
 theorem nonempty_rawGraphPresentation_conjugatePrism (n : ℕ) [NeZero n]
     (φ : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier
       (conjSphericalSpaceFormGroup (spaceForm n) φ).manifold.ulift.{0, u})) :=
 by
   obtain ⟨R⟩ := prismHopfRawPresentation_ulift n
-  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph R
+  exact Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph R
     (prismConjugateLiftDiffeomorph n φ)
 
-end DifferentialGeometry.Geometry.QuaternionPrismConjugateRaw
+end DifferentialGeometry.Geometry.Thurston

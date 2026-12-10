@@ -80,7 +80,7 @@ theorem eLpNorm_withDensity_le_of_le_on_support
     rw [eLpNorm_of_not_aestronglyMeasurable hf1,
       eLpNorm_of_not_aestronglyMeasurable hf2, ENNReal.mul_top hfactor_ne_zero]
 
-namespace Measure
+namespace Integration.Measure
 
 theorem eLpNorm_le_const_mul_eLpNorm_of_density_bounds
     {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
@@ -309,6 +309,6 @@ theorem eLpNorm_le_const_mul_eLpNorm_of_map_density_bounds
         rw [hC'_eq, hmap, smul_eq_mul]
   exact ⟨by rw [hmap]; exact h_upper', h_lower'⟩
 
-end Measure
+end Integration.Measure
 end Analysis
 end DifferentialGeometry

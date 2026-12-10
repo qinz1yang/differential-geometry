@@ -17,8 +17,8 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem normalSystemLoopConjugacyClass_eq_conjugacyClass {X : Type*} [TopologicalSpace X]
     [PathConnectedSpace X] {x : X} (γ : freeLoop X) (q : Path x (γ 0)) :
-    normalSystemLoopConjugacyClass x γ q = FreeLoop.conjugacyClass γ x :=
-  (FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q ⟨γ, rfl⟩).symm
+    normalSystemLoopConjugacyClass x γ q = DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ x :=
+  (DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q ⟨γ, rfl⟩).symm
 
 section General
 

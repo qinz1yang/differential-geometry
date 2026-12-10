@@ -9,8 +9,7 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -75,7 +74,7 @@ theorem exists_unit_ricciTensor_bound_of_small_metric_derivatives_on_restricted_
     (g : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ)) U)
     (x : U) {ε : ℝ} (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
-      DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm k g
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm k g
         ((Geometry.Metric.roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((Geometry.Metric.roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε) :
     ∃ v : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) x,

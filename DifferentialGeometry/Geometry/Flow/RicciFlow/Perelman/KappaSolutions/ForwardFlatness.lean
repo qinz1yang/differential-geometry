@@ -11,8 +11,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 noncomputable section
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -21,10 +20,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem complete_forward_flatness
-    (F : PointedFlowData.{u, uE, uH} (I := I) D)
+    (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
     {a b : Real} (hab : a < b)
     (hcarrier : Set.Icc a b ⊆ D.carrier)
     (hregular : Set.Ico a b ⊆ D.regular)
@@ -40,12 +39,12 @@ theorem complete_forward_flatness
   let : T2Space F.M := F.t2
   obtain ⟨K, hK⟩ := hcurv
   have hbound : ∃ K' : Real, 0 ≤ K' ∧ ∀ t ∈ Set.Icc a b, ∀ x : F.M,
-      DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
         (F.S.metric t) x 4 (F.S.rm04 t x) ≤ K' :=
     ⟨max K 0, le_max_right _ _,
       fun t ht x => (hK t ht x).trans (le_max_left _ _)⟩
   have hflat' : ∀ x : F.M,
-      DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
         (F.S.metric a) x 4 (F.S.rm04 a x) = 0 := hflat
   have hcomplete' : DifferentialGeometry.RiemannianMetricComplete (I := I)
       (F.S.metric a) :=

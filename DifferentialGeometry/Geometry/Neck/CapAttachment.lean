@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -21,7 +21,7 @@ theorem CompactDomain.exists_union_cylinder_slab
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [T2Space M]
     (K : CompactDomain M) {c : ℝ} (hc : 0 < c) {U : Set M}
-    {F : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) Topology.Manifold.ThreeSpaceModel (Sphere 2 × ℝ) M ∞}
+    {F : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Sphere 2 × ℝ) M ∞}
     (hsrc : Set.univ ×ˢ Set.Icc (0 : ℝ) c ⊆ F.source)
     (hzero : F '' (Set.univ ×ˢ ({0} : Set ℝ)) = frontier K.carrier)
     (hside : ∀ z t, t ∈ Set.Ioo (0 : ℝ) c → F (z, t) ∉ K.carrier)

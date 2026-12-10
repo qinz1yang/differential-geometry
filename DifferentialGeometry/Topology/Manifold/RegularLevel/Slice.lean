@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold

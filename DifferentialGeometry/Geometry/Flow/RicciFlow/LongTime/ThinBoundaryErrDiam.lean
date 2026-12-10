@@ -22,7 +22,7 @@ noncomputable section
 open Set Function Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
@@ -41,7 +41,7 @@ abbrev stageCarrier (Q : ClosedOrientedManifold.{u} 3) : CompactCarrier.{u} wher
 
 section Err
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem phi_err (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
     (D : TruncatedCutData B.toCores t)
@@ -53,7 +53,7 @@ theorem phi_err (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
     (hφ : ∀ p ∈ cuspDomain, (φ p).val =
       B.toCores.map x.1.1 t ht ((D.truncation x.1.1).cuspMap x.1.2 p))
     (hsm : ContMDiffOn halfCollarModel (𝓡 3) ∞ φ cuspDomain) :
-    cuspMetricErrorBound (W := NoCuts.carrier (sliceM C))
+    cuspMetricErrorBound (W := Geometrization.carrier (sliceM C))
       ((scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t)).restrictOpen
         ((postStage F.observation t).toClosedOrientedManifold.componentOpen C))
       K (B.accuracy t) ((D.truncation x.1.1).cusp x.1.2) φ := by
@@ -105,7 +105,7 @@ theorem phi_err (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
     cuspMetricErrorBound_of_H (W := W) (D.truncation x.1.1) x.1.2 gs K (B.accuracy t)
       (B.toCores.map x.1.1 t ht) (B.toCores.domain x.1.1 t) hrange hf himm herr
   refine cuspMetricErrorBound_transfer (W₀ := W)
-    (P := NoCuts.carrier (sliceM C)) gs Subtype.val ?_ _ ?_ K (B.accuracy t)
+    (P := Geometrization.carrier (sliceM C)) gs Subtype.val ?_ _ ?_ K (B.accuracy t)
     ((D.truncation x.1.1).cusp x.1.2) φ _ hsm (fun p hp => hφ p hp) hstage
   · exact contMDiff_subtype_val
   · intro y v w
@@ -145,7 +145,7 @@ theorem exists_torus_diam {n : ℕ} {H : Fin n → FiniteVolumeHyperbolicModel.{
     (Finset.single_le_sum (f := D) (fun a _ => hD0 a) (Finset.mem_univ (⟨i, q⟩ : Σ i : Fin n, Fin (base i).count)))
     (Real.exp_pos _).le))
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem truncCusp_diam (cores : PersistentHyperbolicCores F K)
     (base : ∀ i : Fin cores.count, HyperbolicTruncation (cores.model i)) :

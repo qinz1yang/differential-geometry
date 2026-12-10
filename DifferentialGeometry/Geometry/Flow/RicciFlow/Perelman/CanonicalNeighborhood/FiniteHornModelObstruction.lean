@@ -18,21 +18,19 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Neck.FiniteHorn
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
 
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
   [SigmaCompactSpace W]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.not_scalarBoundedAbove_conformalCylinderMetric {delta : ℝ} (hdelta : 0 < delta)
-    (hsmall : delta ^ 2 < 1 / 2) : ¬ ScalarBoundedAbove (conformalCylinderMetric delta) := by
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.not_scalarBoundedAbove_conformalCylinderMetric {delta : ℝ} (hdelta : 0 < delta)
+    (hsmall : delta ^ 2 < 1 / 2) : ¬ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndFrontier.ScalarBoundedAbove (conformalCylinderMetric delta) := by
   rintro ⟨C, hC⟩
-  obtain ⟨x, hx⟩ := DifferentialGeometry.Geometry.Neck.exists_metricScalarAt_conformalCylinderMetric_gt hdelta hsmall C
+  obtain ⟨x, hx⟩ := DifferentialGeometry.Geometry.Metric.exists_metricScalarAt_conformalCylinderMetric_gt hdelta hsmall C
   exact absurd (hC x) (not_le.mpr hx)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

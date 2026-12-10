@@ -16,7 +16,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Euclidean
 
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -66,7 +66,7 @@ theorem norm_iteratedFDeriv_comp_continuousLinearMap_le
     _ = ‖iteratedFDeriv ℝ n f (L x)‖ * ‖(L : G →L[ℝ] E)‖ ^ n := by
       rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Euclidean
 
 end
 
@@ -76,7 +76,6 @@ noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
 open scoped Manifold ContDiff ENNReal NNReal
-open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry
 namespace Analysis
@@ -95,9 +94,9 @@ theorem chartPushedRaw_sq_eq_compositionSq
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α) :
-    (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α u y) ^ 2 =
+    (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α u y) ^ 2 =
       (u ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2 := by
-  rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
     (I := I) (M := M) α u hy]
 
 omit [IsManifold I ∞ M] in
@@ -108,7 +107,7 @@ theorem fderiv_chartPushedRaw_sq_le_compFderivSq
     (hy : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α) :
     ‖fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α u) y‖
+        (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α u) y‖
       ^ 2 ≤
       ‖((toEuclidean (E := E)).symm : EuclN ≃L[ℝ] E).toContinuousLinearMap‖
           ^ 2 *
@@ -124,19 +123,19 @@ theorem fderiv_chartPushedRaw_sq_le_compFderivSq
   have h_nhds_y : DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α ∈ nhds y := h_open.mem_nhds hy
   have h_eventuallyEq :
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α u =ᶠ[nhds y]
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α u =ᶠ[nhds y]
         (f ∘ (L : EuclN → E)) := by
     filter_upwards [h_nhds_y] with z hz
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+    rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
       (I := I) (M := M) α u hz]
     rfl
   have h_fderiv_eq :
       fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α u) y =
+          (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α u) y =
         fderiv ℝ (f ∘ (L : EuclN → E)) y :=
     Filter.EventuallyEq.fderiv_eq h_eventuallyEq
   rw [h_fderiv_eq]
-  have hcomp := norm_iteratedFDeriv_comp_continuousLinearEquiv_le L f 1 y
+  have hcomp := ConnectionLaplacian.ChartRepresentationBounds.Euclidean.norm_iteratedFDeriv_comp_continuousLinearEquiv_le L f 1 y
   rw [norm_iteratedFDeriv_one, pow_one] at hcomp
   have hsq := pow_le_pow_left₀ (norm_nonneg _) hcomp 2
   have hsq' : ‖fderiv ℝ (f ∘ (L : EuclN → E)) y‖ ^ 2 ≤
@@ -157,7 +156,7 @@ theorem iteratedFDeriv_two_chartPushedRaw_sq_le_compIterSq
     (hy : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α) :
     ‖iteratedFDeriv ℝ 2
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α u) y‖
+        (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α u) y‖
       ^ 2 ≤
       ‖((toEuclidean (E := E)).symm : EuclN ≃L[ℝ] E).toContinuousLinearMap‖
           ^ 4 *
@@ -174,19 +173,19 @@ theorem iteratedFDeriv_two_chartPushedRaw_sq_le_compIterSq
   have h_nhds_y : DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α ∈ nhds y := h_open_target.mem_nhds hy
   have h_eventuallyEq :
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α u =ᶠ[nhds y]
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α u =ᶠ[nhds y]
         (f ∘ (L : EuclN → E)) := by
     filter_upwards [h_nhds_y] with z hz
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+    rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
       (I := I) (M := M) α u hz]
     rfl
   have h_iter_eq :
       iteratedFDeriv ℝ 2
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α u) y =
+          (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α u) y =
         iteratedFDeriv ℝ 2 (f ∘ (L : EuclN → E)) y :=
     (Filter.EventuallyEq.iteratedFDeriv ℝ h_eventuallyEq 2).eq_of_nhds
   rw [h_iter_eq]
-  have hcomp := norm_iteratedFDeriv_comp_continuousLinearEquiv_le L f 2 y
+  have hcomp := ConnectionLaplacian.ChartRepresentationBounds.Euclidean.norm_iteratedFDeriv_comp_continuousLinearEquiv_le L f 2 y
   have hsq := pow_le_pow_left₀ (norm_nonneg _) hcomp 2
   have hsq' : ‖iteratedFDeriv ℝ 2 (f ∘ (L : EuclN → E)) y‖ ^ 2 ≤
       ‖(L : EuclN →L[ℝ] E)‖ ^ 4 * ‖iteratedFDeriv ℝ 2 f (L y)‖ ^ 2 := by

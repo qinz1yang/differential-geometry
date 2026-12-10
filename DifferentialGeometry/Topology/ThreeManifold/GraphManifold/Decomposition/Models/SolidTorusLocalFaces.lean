@@ -13,9 +13,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusLocalFaces
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance carrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -27,31 +27,31 @@ local instance carrierSmooth : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
 
 local instance localFacesDecEqLab : DecidableEq Lab := Classical.decEq _
 
-theorem eq_of_phi_zero {c : rows.circle.Base} {f : Lab}
+theorem eq_of_phi_zero {c : SolidTorusRows.rows.circle.Base} {f : Lab}
     (h : ∀ g : Lab, g ≠ f → phiL g c < 0) :
     ∀ g : Lab, phiL g c = 0 → g = f := by
   intro g hg
   by_contra hne
   exact (h g hne).ne hg
 
-theorem exists_localFaces_single_of_phiL_eq_zero_and_mfderiv_ne_zero (c : rows.circle.Base) (f : Lab)
-    (U : TopologicalSpace.Opens rows.circle.Base) (hcU : c ∈ U) (hz : phiL f c = 0)
+theorem exists_localFaces_single_of_phiL_eq_zero_and_mfderiv_ne_zero (c : SolidTorusRows.rows.circle.Base) (f : Lab)
+    (U : TopologicalSpace.Opens SolidTorusRows.rows.circle.Base) (hcU : c ∈ U) (hz : phiL f c = 0)
     (hreg : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (phiL f) c ≠ 0)
-    (hcb : ∀ c' ∈ U, (c' ∈ rows.circle.cbase ↔ phiL f c' ≤ 0))
+    (hcb : ∀ c' ∈ U, (c' ∈ SolidTorusRows.rows.circle.cbase ↔ phiL f c' ≤ 0))
     (hother : ∀ g : Lab, g ≠ f → phiL g c < 0) :
-    ∃ U : TopologicalSpace.Opens rows.circle.Base, c ∈ U ∧
-      ∃ (L : Finset Lab) (φ : Lab → rows.circle.Base → ℝ),
+    ∃ U : TopologicalSpace.Opens SolidTorusRows.rows.circle.Base, c ∈ U ∧
+      ∃ (L : Finset Lab) (φ : Lab → SolidTorusRows.rows.circle.Base → ℝ),
         1 ≤ L.card ∧ L.card ≤ 2 ∧
         (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f c = 0 ∧
-          {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧ φ f c' = 0} =
-            {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧
-              rows.circle.fibre c' ⊆ circleFaceSet rows.slimPieces rows.edge f}) ∧
+          {c' | c' ∈ U ∧ c' ∈ SolidTorusRows.rows.circle.cbase ∧ φ f c' = 0} =
+            {c' | c' ∈ U ∧ c' ∈ SolidTorusRows.rows.circle.cbase ∧
+              SolidTorusRows.rows.circle.fibre c' ⊆ circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge f}) ∧
         (Surjective fun w : TangentSpace (𝓡 2) c =>
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
-        rows.circle.cbase ∩ (U : Set rows.circle.Base) =
+        SolidTorusRows.rows.circle.cbase ∩ (U : Set SolidTorusRows.rows.circle.Base) =
           {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0} ∧
-        (∀ g : Lab, rows.circle.fibre c ⊆
-          circleFaceSet rows.slimPieces rows.edge g → g ∈ L) := by
+        (∀ g : Lab, SolidTorusRows.rows.circle.fibre c ⊆
+          circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge g → g ∈ L) := by
   refine ⟨U, hcU, {f}, phiL, by simp, by simp, ?_, ?_, ?_, ?_⟩
   · intro g hg
     have hgf : g = f := Finset.mem_singleton.mp hg
@@ -78,27 +78,27 @@ theorem exists_localFaces_single_of_phiL_eq_zero_and_mfderiv_ne_zero (c : rows.c
     · rintro ⟨hU, hle⟩
       exact ⟨(hcb c' hU).2 (hle f (Finset.mem_singleton_self f)), hU⟩
   · intro g hg
-    have hcm : c ∈ rows.circle.cbase := (hcb c hcU).2 hz.le
+    have hcm : c ∈ SolidTorusRows.rows.circle.cbase := (hcb c hcU).2 hz.le
     exact Finset.mem_singleton.2 (eq_of_phi_zero hother g ((fibre_subset_circleFaceSet_iff_phiL_eq_zero hcm).1 hg))
 
-theorem exists_localFaces_corner_of_phiVert_phiBall_eq_zero_and_phiCusp_lt_zero (c : rows.circle.Base) (hV : phiVert c = 0)
+theorem exists_localFaces_corner_of_phiVert_phiBall_eq_zero_and_phiCusp_lt_zero (c : SolidTorusRows.rows.circle.Base) (hV : phiVert c = 0)
     (hB : phiBall c = 0) (hA : phiCusp c < 0) :
-    ∃ U : TopologicalSpace.Opens rows.circle.Base, c ∈ U ∧
-      ∃ (L : Finset Lab) (φ : Lab → rows.circle.Base → ℝ),
+    ∃ U : TopologicalSpace.Opens SolidTorusRows.rows.circle.Base, c ∈ U ∧
+      ∃ (L : Finset Lab) (φ : Lab → SolidTorusRows.rows.circle.Base → ℝ),
         L = {labVert, labBall} ∧ 1 ≤ L.card ∧ L.card ≤ 2 ∧
         (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f c = 0 ∧
-          {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧ φ f c' = 0} =
-            {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧
-              rows.circle.fibre c' ⊆ circleFaceSet rows.slimPieces rows.edge f}) ∧
+          {c' | c' ∈ U ∧ c' ∈ SolidTorusRows.rows.circle.cbase ∧ φ f c' = 0} =
+            {c' | c' ∈ U ∧ c' ∈ SolidTorusRows.rows.circle.cbase ∧
+              SolidTorusRows.rows.circle.fibre c' ⊆ circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge f}) ∧
         (Surjective fun w : TangentSpace (𝓡 2) c =>
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
-        rows.circle.cbase ∩ (U : Set rows.circle.Base) =
+        SolidTorusRows.rows.circle.cbase ∩ (U : Set SolidTorusRows.rows.circle.Base) =
           {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0} ∧
-        (∀ g : Lab, rows.circle.fibre c ⊆
-          circleFaceSet rows.slimPieces rows.edge g → g ∈ L) := by
+        (∀ g : Lab, SolidTorusRows.rows.circle.fibre c ⊆
+          circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge g → g ∈ L) := by
   obtain ⟨U, hcU, L, φ, hL, h1, h2, h3, h4, h5⟩ := localFaces_corner c hV hB hA
   refine ⟨U, hcU, L, φ, hL, h1, h2, h3, h4, h5, fun g hg => ?_⟩
-  have hcm : c ∈ rows.circle.cbase := mem_cbase_L.2 ⟨hA.le, hV.le, hB.le⟩
+  have hcm : c ∈ SolidTorusRows.rows.circle.cbase := mem_cbase_L.2 ⟨hA.le, hV.le, hB.le⟩
   have hz : phiL g c = 0 := (fibre_subset_circleFaceSet_iff_phiL_eq_zero hcm).1 hg
   rw [hL]
   rcases lab_cases g with rfl | rfl | rfl
@@ -106,20 +106,20 @@ theorem exists_localFaces_corner_of_phiVert_phiBall_eq_zero_and_phiCusp_lt_zero 
   · exact absurd hz hA.ne
   · exact Finset.mem_insert_self _ _
 
-theorem exists_localFaces_of_mem_frontier : ∀ c ∈ frontier rows.circle.cbase,
-    ∃ U : TopologicalSpace.Opens rows.circle.Base, c ∈ U ∧
-      ∃ (L : Finset Lab) (φ : Lab → rows.circle.Base → ℝ),
+theorem exists_localFaces_of_mem_frontier : ∀ c ∈ frontier SolidTorusRows.rows.circle.cbase,
+    ∃ U : TopologicalSpace.Opens SolidTorusRows.rows.circle.Base, c ∈ U ∧
+      ∃ (L : Finset Lab) (φ : Lab → SolidTorusRows.rows.circle.Base → ℝ),
         1 ≤ L.card ∧ L.card ≤ 2 ∧
         (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f c = 0 ∧
-          {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧ φ f c' = 0} =
-            {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧
-              rows.circle.fibre c' ⊆ circleFaceSet rows.slimPieces rows.edge f}) ∧
+          {c' | c' ∈ U ∧ c' ∈ SolidTorusRows.rows.circle.cbase ∧ φ f c' = 0} =
+            {c' | c' ∈ U ∧ c' ∈ SolidTorusRows.rows.circle.cbase ∧
+              SolidTorusRows.rows.circle.fibre c' ⊆ circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge f}) ∧
         (Surjective fun w : TangentSpace (𝓡 2) c =>
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c w) ∧
-        rows.circle.cbase ∩ (U : Set rows.circle.Base) =
+        SolidTorusRows.rows.circle.cbase ∩ (U : Set SolidTorusRows.rows.circle.Base) =
           {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0} ∧
-        (∀ g : Lab, rows.circle.fibre c ⊆
-          circleFaceSet rows.slimPieces rows.edge g → g ∈ L) := by
+        (∀ g : Lab, SolidTorusRows.rows.circle.fibre c ⊆
+          circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge g → g ∈ L) := by
   intro c hc
   obtain ⟨hcm, hact⟩ := frontier_active c hc
   obtain ⟨h1, h2, h3⟩ := mem_cbase_L.1 hcm
@@ -132,7 +132,7 @@ theorem exists_localFaces_of_mem_frontier : ∀ c ∈ frontier rows.circle.cbase
       simp only [phiVert, gVert]
       simp only [phiCusp, gCusp] at hA
       linarith
-    have hB : phiBall c < 0 := cusp_ball c hA h3'
+    have hB : phiBall c < 0 := SolidTorusRims.cusp_ball c hA h3'
     refine exists_localFaces_single_of_phiL_eq_zero_and_mfderiv_ne_zero c labCusp (negOpen labVert labBall)
       ⟨hV, hB⟩ hA (mfderiv_phiCusp_ne c) ?_ ?_
     · intro c' hU
@@ -191,20 +191,20 @@ theorem exists_localFaces_of_mem_frontier : ∀ c ∈ frontier rows.circle.cbase
         · exact hV'
 
 theorem exists_corner_rimBase_localFaces_card_two :
-    ∃ (e : rows.edge.EdgeEnd) (U : TopologicalSpace.Opens rows.circle.Base),
+    ∃ (e : SolidTorusRows.rows.edge.EdgeEnd) (U : TopologicalSpace.Opens SolidTorusRows.rows.circle.Base),
       rimBase e.1 ∈ U ∧
-      ∃ (L : Finset Lab) (φ : Lab → rows.circle.Base → ℝ),
+      ∃ (L : Finset Lab) (φ : Lab → SolidTorusRows.rows.circle.Base → ℝ),
         L.card = 2 ∧
         (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f (rimBase e.1) = 0 ∧
-          {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧ φ f c' = 0} =
-            {c' | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧
-              rows.circle.fibre c' ⊆ circleFaceSet rows.slimPieces rows.edge f}) ∧
+          {c' | c' ∈ U ∧ c' ∈ SolidTorusRows.rows.circle.cbase ∧ φ f c' = 0} =
+            {c' | c' ∈ U ∧ c' ∈ SolidTorusRows.rows.circle.cbase ∧
+              SolidTorusRows.rows.circle.fibre c' ⊆ circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge f}) ∧
         (Surjective fun w : TangentSpace (𝓡 2) (rimBase e.1) =>
           fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) (rimBase e.1) w) ∧
-        rows.circle.cbase ∩ (U : Set rows.circle.Base) =
+        SolidTorusRows.rows.circle.cbase ∩ (U : Set SolidTorusRows.rows.circle.Base) =
           {c' | c' ∈ U ∧ ∀ f ∈ L, φ f c' ≤ 0} ∧
-        (∀ g : Lab, rows.circle.fibre (rimBase e.1) ⊆
-          circleFaceSet rows.slimPieces rows.edge g → g ∈ L) := by
+        (∀ g : Lab, SolidTorusRows.rows.circle.fibre (rimBase e.1) ⊆
+          circleFaceSet SolidTorusRows.rows.slimPieces SolidTorusRows.rows.edge g → g ∈ L) := by
   obtain ⟨e, -⟩ := corner_incidences
   obtain ⟨hB, hV, hA, -⟩ := corner_labels e
   obtain ⟨U, hcU, L, φ, hL, -, -, rest⟩ := exists_localFaces_corner_of_phiVert_phiBall_eq_zero_and_phiCusp_lt_zero (rimBase e.1) hV hB hA
@@ -212,4 +212,4 @@ theorem exists_corner_rimBase_localFaces_card_two :
   rw [hL]
   exact Finset.card_pair labVert_ne_labBall
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusLocalFaces

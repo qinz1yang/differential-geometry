@@ -13,10 +13,10 @@ open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Inverse
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -25,8 +25,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem smooth_calabi_unit_upper_support_of_complete_metric
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (hRic : ∀ y : M, ∀ v : TangentSpace I y, 0 ≤ ricciTensor g y v v)
@@ -74,8 +74,8 @@ private theorem smooth_calabi_unit_upper_support_of_complete_metric
   · simpa only [rho, hed, mul_zero, add_zero] using hlap
   · simpa only [rho] using hunit
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem busemannFunction_exists_smooth_unit_upper_support
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
@@ -124,7 +124,7 @@ theorem busemannFunction_exists_smooth_unit_upper_support
     have h' := (abs_le.mp h).2
     linarith
   obtain ⟨sigma, _hsmooth, _hgeo, hzero, hmin, hcalib⟩ :=
-    exists_calibrated_ray_of_complete_metric g hcomplete gamma hgamma x
+    CalibratedRay.exists_calibrated_ray_of_complete_metric g hcomplete gamma hgamma x
   let N : ℝ := ((Module.finrank ℝ E - 1 : ℕ) : ℝ)
   let R : ℝ := 2 * N / epsilon + 1
   have hN : 0 ≤ N := Nat.cast_nonneg _
@@ -181,6 +181,6 @@ theorem busemannFunction_exists_smooth_unit_upper_support
   · rw [hphiGrad]
     exact hunit
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end

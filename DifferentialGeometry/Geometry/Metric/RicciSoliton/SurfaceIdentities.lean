@@ -137,9 +137,9 @@ theorem normalizedGradientRicciSoliton_gradient_scalar_of_finrank_eq_two
         (fun y : M => metricScalarAt (I := I) (M := M) g y) x =
       metricScalarAt (I := I) (M := M) g x •
         gradientFun (I := I) g f x := by
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext v
-  rw [metricFlatLinear_apply, metricFlatLinear_apply,
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply, DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply,
     (g.inner x).map_smul, smul_apply, smul_eq_mul,
     inner_gradientFun, inner_gradientFun]
   have hscalar :=

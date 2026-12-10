@@ -145,10 +145,10 @@ private theorem radialProfile_lipschitz_of_bound {R : loopCircle → ℝ} {K B :
   have hbound (c : Circle) : ‖b c - 0‖ ≤ B := by
     simp only [b, sub_zero, norm_smul, Circle.norm_coe, mul_one]
     exact hB _
-  have hcone := radialCone_lipschitz hb hbound
-  have heq : radialCone (0 : ℂ) b = radialProfile R := by
+  have hcone := Analysis.Calculus.Interpolation.radialCone_lipschitz hb hbound
+  have heq : Analysis.Calculus.Interpolation.radialCone (0 : ℂ) b = radialProfile R := by
     funext z
-    simp only [radialCone, sub_zero, zero_add, b, radialProfile, polarAnnulusCoordinates]
+    simp only [Analysis.Calculus.Interpolation.radialCone, sub_zero, zero_add, b, radialProfile, polarAnnulusCoordinates]
     rw [smul_comm, radialDirection_reconstruct]
   rwa [heq] at hcone
 

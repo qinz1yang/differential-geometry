@@ -18,7 +18,7 @@ universe u
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
 
 theorem exists_retainedSide (Rc : GeometricCutoffRecord H i pp)
     (α : (H.event i).transition.trace.tubes.Index) :
@@ -39,7 +39,7 @@ theorem protected_component_meets_tube (Rc : GeometricCutoffRecord H i pp)
       ¬ Disjoint (connectedComponent x.1)
         (Set.range ((H.event i).transition.trace.tubes.tube α)) := by
   obtain ⟨b, hb⟩ := Rc.exists_retainedSide α
-  obtain ⟨y⟩ : Nonempty (Sphere 2) :=
+  obtain ⟨y⟩ : Nonempty (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :=
     (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
   let T := (H.event i).transition.trace.tubes
   obtain ⟨z, hzdef⟩ : ∃ z : T.core, z = T.coreBoundarySphere (α, b) y := ⟨_, rfl⟩
@@ -53,7 +53,7 @@ theorem protected_component_meets_tube (Rc : GeometricCutoffRecord H i pp)
   rw [← connectedComponent_eq h2]
   refine Set.not_disjoint_iff.mpr ⟨z.1, mem_connectedComponent, ?_⟩
   subst hzdef
-  exact ⟨(y, TubeSystem.boundaryLevel b), rfl⟩
+  exact ⟨(y, DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b), rfl⟩
 
 theorem htube_forces_noCrossing (Rc : GeometricCutoffRecord H i pp)
     (htube : ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier),

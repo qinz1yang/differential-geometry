@@ -8,10 +8,10 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 theorem isInteriorPoint_halfCollar_iff (q : CuspHalfSpace) :
     halfCollarModel.IsInteriorPoint q ↔ 0 < q.2.val 0 := by
@@ -62,4 +62,4 @@ theorem exists_interior_partialDiffeomorph {N : Type*} [TopologicalSpace N]
     exact Set.disjoint_left.mp (halfCollarModel.disjoint_interior_boundary (M := CuspHalfSpace))
       hint hb
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Hyperbolic.Truncation

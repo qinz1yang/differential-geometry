@@ -314,7 +314,7 @@ theorem retracted_periodicLoopCone_homeomorph_filling
     (T : F → F) (hT : Differentiable ℝ T) {LT : ℝ≥0}
     (hLT : ∀ y, ‖fderiv ℝ T y‖ ≤ LT) (hmap : MapsTo T U K)
     (hfix : ∀ y ∈ K, T y = y) :
-    let q : ℂ → F := T ∘ periodicLoopCone p ha ∘ e.symm
+    let q : ℂ → F := T ∘ Calculus.Interpolation.periodicLoopCone p ha ∘ e.symm
     LipschitzWith (LT * (2 * La + Real.toNNReal ε) * B) q ∧
       MapsTo q (e '' closedBall (0 : ℂ) 1) K ∧ q (e 0) = p ∧
       (∀ t, q (e (circleMap 0 1 (2 * Real.pi * t - Real.pi))) = a t) ∧
@@ -324,36 +324,36 @@ theorem retracted_periodicLoopCone_homeomorph_filling
           ((Real.pi / 2) * (∫ t in Icc (0 : ℝ) 1, ‖a t - p‖ ^ 2) +
             (1 / (8 * Real.pi)) * (∫ t in Icc (0 : ℝ) 1, ‖deriv a t‖ ^ 2)) := by
   have hε : 0 ≤ ε := (norm_nonneg (a 0 - p)).trans (haε 0)
-  have hcircle (z : Circle) : ‖periodicCircleMap ha z - p‖ ≤ ε := by
+  have hcircle (z : Circle) : ‖Calculus.Interpolation.periodicCircleMap ha z - p‖ ≤ ε := by
     let ξ : loopCircle := (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm z +
       ((1 / 2 : ℝ) : loopCircle)
     obtain ⟨t, ht⟩ := QuotientAddGroup.mk_surjective ξ
     change ‖ha.lift ξ - p‖ ≤ ε
     rw [← ht, Function.Periodic.lift_coe]
     exact haε t
-  have hcone : LipschitzWith (2 * La + Real.toNNReal ε) (periodicLoopCone p ha) :=
-    radialCone_lipschitz (periodicCircleMap_lipschitz ha hLip)
+  have hcone : LipschitzWith (2 * La + Real.toNNReal ε) (Calculus.Interpolation.periodicLoopCone p ha) :=
+    Calculus.Interpolation.radialCone_lipschitz (Calculus.Interpolation.periodicCircleMap_lipschitz ha hLip)
       (fun z => (hcircle z).trans (Real.le_coe_toNNReal ε))
-  have hconeU : MapsTo (periodicLoopCone p ha) (closedBall (0 : ℂ) 1) U := by
+  have hconeU : MapsTo (Calculus.Interpolation.periodicLoopCone p ha) (closedBall (0 : ℂ) 1) U := by
     intro z hz
     apply hεU
     rw [mem_closedBall, dist_eq_norm]
-    change ‖(p + ‖z‖ • (periodicCircleMap ha (radialDirection z) - p)) - p‖ ≤ ε
+    change ‖(p + ‖z‖ • (Calculus.Interpolation.periodicCircleMap ha (radialDirection z) - p)) - p‖ ≤ ε
     rw [add_sub_cancel_left, norm_smul, norm_norm]
     have hz1 : ‖z‖ ≤ 1 := by simpa only [mem_closedBall, dist_zero_right] using hz
     exact (mul_le_mul_of_nonneg_left (hcircle _) (norm_nonneg _)).trans
       (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hz1 hε)
   have hTLip : LipschitzWith LT T := lipschitzWith_of_nnNorm_fderiv_le hT hLT
-  let q : ℂ → F := T ∘ periodicLoopCone p ha ∘ e.symm
+  let q : ℂ → F := T ∘ Calculus.Interpolation.periodicLoopCone p ha ∘ e.symm
   refine ⟨(hTLip.comp hcone).comp hei, ?_, ?_, ?_, ?_⟩
   · rintro z ⟨y, hy, rfl⟩
     exact hmap (by simpa only [Function.comp_apply, e.symm_apply_apply] using hconeU hy)
-  · change T (periodicLoopCone p ha (e.symm (e 0))) = p
+  · change T (Calculus.Interpolation.periodicLoopCone p ha (e.symm (e 0))) = p
     rw [e.symm_apply_apply]
-    exact (congrArg T (radialCone_zero p (periodicCircleMap ha))).trans (hfix p hp)
+    exact (congrArg T (Calculus.Interpolation.radialCone_zero p (Calculus.Interpolation.periodicCircleMap ha))).trans (hfix p hp)
   · intro t
-    change T (periodicLoopCone p ha (e.symm (e _))) = a t
-    rw [e.symm_apply_apply, periodicLoopCone_boundary]
+    change T (Calculus.Interpolation.periodicLoopCone p ha (e.symm (e _))) = a t
+    rw [e.symm_apply_apply, Calculus.Interpolation.periodicLoopCone_boundary]
     exact hfix _ (haK t)
   · have hpre : e.symm ⁻¹' closedBall (0 : ℂ) 1 = e '' closedBall (0 : ℂ) 1 := by
       ext z
@@ -404,7 +404,7 @@ theorem exists_retracted_periodicLoopCone_boundaryLens_filling
       LipschitzWith (Real.toNNReal (12 / ρ)) e.symm ∧
       e '' closedBall (0 : ℂ) 1 = boundaryLens ρ ∧
       e '' sphere (0 : ℂ) 1 = frontier (boundaryLens ρ) ∧
-      let q : ℂ → F := T ∘ periodicLoopCone p ha ∘ e.symm
+      let q : ℂ → F := T ∘ Calculus.Interpolation.periodicLoopCone p ha ∘ e.symm
       LipschitzWith (LT * (2 * La + Real.toNNReal ε) * Real.toNNReal (12 / ρ)) q ∧
       MapsTo q (boundaryLens ρ) K ∧ q (e 0) = p ∧
       (∀ t, q (e (circleMap 0 1 (2 * Real.pi * t - Real.pi))) = a t) ∧
@@ -460,7 +460,7 @@ theorem retracted_joinedLoop_affine_arc_homeomorph_filling
     (hLT : ∀ y, ‖fderiv ℝ T y‖ ≤ LT) (hmap : MapsTo T U K)
     (hfix : ∀ y ∈ K, T y = y) :
     let b : ℝ → F := fun t => Γ ((1 - t) * p₀ + t * p₁)
-    let q : ℂ → F := T ∘ periodicLoopCone (a 0) (joinedLoop_periodic a b) ∘ e.symm
+    let q : ℂ → F := T ∘ Calculus.Interpolation.periodicLoopCone (a 0) (joinedLoop_periodic a b) ∘ e.symm
     LipschitzWith
       (LT * (2 * max (2 * Ka) (2 * (KΓ * Real.nnabs (p₁ - p₀))) + Real.toNNReal η) * B) q ∧
       MapsTo q (e '' closedBall (0 : ℂ) 1) K ∧ q (e 0) = a 0 ∧

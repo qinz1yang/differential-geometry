@@ -10,9 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -20,13 +17,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem regionalKappa_of_window_center {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regionalKappa_of_window_center {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A κ : ℝ} (hκ : 0 ≤ κ)
     (hW : LocalKappaWindowAt F (fun _ => 0) A κ) :
     ∃ T : ℝ, 0 < T ∧ ∀ n, let H := (F.tower.history n).toHistory;
     ∀ (t₀ : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t₀).Carrier) (r : ℝ),
       T ≤ (t₀ : ℝ) → 2 * r ^ 2 < (t₀ : ℝ) → hasSmallParabolicCurvature H t₀ p r →
-      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t₀) t₀) p r →
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t₀) t₀) p r →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t₀), (aSeed : ℝ) = (t₀ : ℝ) - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t₀)
         (H.activeStage_mono haT) p,
@@ -67,13 +64,13 @@ theorem regionalKappa_of_window_center {P : OrientedThreeStage.{u}} {g : P.Metri
   rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem regionalKappa_of_window_center_half {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem regionalKappa_of_window_center_half {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A κ : ℝ} (hκ : 0 ≤ κ)
     (hW : LocalKappaWindowAt F (fun _ => 0) A κ) :
     ∃ T : ℝ, 0 < T ∧ ∀ n, let H := (F.tower.history n).toHistory;
     ∀ (t₀ : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t₀).Carrier) (r : ℝ),
       T ≤ (t₀ : ℝ) → 2 * r ^ 2 < (t₀ : ℝ) → hasSmallParabolicCurvature H t₀ p r →
-      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t₀) t₀) p r →
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t₀) t₀) p r →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t₀), (aSeed : ℝ) = (t₀ : ℝ) - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t₀)
         (H.activeStage_mono haT) p,

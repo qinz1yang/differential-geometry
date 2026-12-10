@@ -23,8 +23,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem Embeddedness.morrey_oriented_forward_phase_splice
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : freeLoop M} {q : C(closedDisk, M)} (hq : IsMorreyDisk G γ q)
@@ -57,7 +57,7 @@ theorem Embeddedness.morrey_oriented_forward_phase_splice
         Set.range aForward = Set.range aOrig ∧
         (∀ z w : closedDisk, riemannianEDistOf G (aForward z) (aForward w) ≤
           (La : ℝ≥0∞) * edist z w) ∧
-        let H := ForwardPhaseAnnulus.map r2 b hφ hp
+        let H := Calculus.Interpolation.map r2 b hφ hp
         ∃ (F : C(closedDisk, M)) (KF : ℝ≥0),
           (∀ z : closedDisk, F z =
             if ‖(z : ℂ)‖ ≤ r2 then diskExtension aForward (r2⁻¹ • (z : ℂ))

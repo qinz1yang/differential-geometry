@@ -23,9 +23,9 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -412,14 +412,14 @@ theorem angleTwoConeC_le_angleOneCone (hθ : 0 < σ.θ₂) {z : ℂ} (hz1 : z �
       rw [this]
     · exact (σ.bridgeOne_im_pos hz1 h).le
   have hI2 := σ.bridgeTwoC_im_nonneg hθ hz2 hw2
-  have hΘ1 : 0 ≤ σ.angleOneCone z := le_of_lt negHalfArg_mem.1
+  have hΘ1 : 0 ≤ σ.angleOneCone z := le_of_lt Analysis.Complex.negHalfArg_mem.1
   have hΘ2π : σ.angleTwoConeC z ≤ Real.pi := by
-    unfold angleTwoConeC halfArg
+    unfold angleTwoConeC DifferentialGeometry.Geometry.Euclidean.halfArg
     have := Real.arctan_lt_pi_div_two ((σ.bridgeTwoC z).im /
       (coneProfile σ.constK (σ.etaOne z) + ((σ.bridgeTwoC z).re + 3 / 2)))
     linarith
-  have hc1 := negHalfArg_cos hG hp1 h1
-  have hc2 := halfArg_cos hG hp2 h2
+  have hc1 := Analysis.Complex.negHalfArg_cos hG hp1 h1
+  have hc2 := DifferentialGeometry.Geometry.Euclidean.halfArg_cos hG hp2 h2
   have hR : (σ.bridgeOne z).re < (σ.bridgeTwoC z).re := by
     have n1 := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne hz1)
     have n2 : (σ.bridgeTwoC z).re ^ 2 + (σ.bridgeTwoC z).im ^ 2 < 4 := by
@@ -441,7 +441,7 @@ theorem angleTwoConeC_le_angleOneCone (hθ : 0 < σ.θ₂) {z : ℂ} (hz1 : z �
 theorem angleTwoConeC_refl_two {z : ℂ} (hz : 0 < z.im) :
     σ.angleTwoConeC (σ.refl 2 z) = -σ.angleTwoConeC z := by
   rw [angleTwoConeC, angleTwoConeC, σ.bridgeTwoC_refl_two hz, σ.etaOne_refl_two hz, conj_re,
-    conj_im, halfArg_neg]
+    conj_im, Analysis.Complex.halfArg_neg]
 
 theorem angleConeC_refl_one (p : ℕ) {a b φa φb : ℝ} (hφ : φa < φb) (z : ℂ)
     (hl : |discAngle (σ.discOne z)| ≤ φa) :
@@ -485,6 +485,6 @@ theorem cornerConeC_refl_two {p : ℕ} (hp : σ.θ₁ * p = Real.pi) {a b φa φ
     map_add, map_mul, Complex.conj_ofReal, ← exp_neg_ofReal_mul_I_eq_conj]
   simp [map_neg, map_div₀, map_ofNat]
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

@@ -10,17 +10,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -57,7 +55,7 @@ theorem edge_disk_bundle_partial_row
               (C.toChain.E x)) / C.toChain.scale x = 4 * Δ}) ∧
     type_of% (C.toStageChainWithPlanes.edgeBase_subset_image hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
       hβc1) ∧
-    (∀ K' : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsCompact K' →
+    (∀ K' : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsCompact K' →
       IsCompact ({x | (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
           (C.toChain.E x) ∈ K'} ∩
         {x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero

@@ -10,11 +10,11 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
 variable {X ι : Type*} [MetricSpace X] [Fintype ι] [Nonempty ι]
 
-theorem PairedAngleComparison.isOpenMap_distanceCoordinates_one
+theorem isOpenMap_distanceCoordinates_one
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
@@ -55,7 +55,7 @@ theorem PairedAngleComparison.isOpenMap_distanceCoordinates_one
   obtain ⟨zV, hzU, rfl⟩ := hεW ((ball_subset_ball (show r ≤ ε by linarith)) hz)
   exact ⟨zV, hzU, hfz⟩
 
-theorem PairedAngleComparison.isOpenMap_distanceCoordinates
+theorem isOpenMap_distanceCoordinates
     (hcurves : ∀ p u : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = p ∧ c 1 = u ∧
         eVariationOn c univ < ENNReal.ofReal (dist p u + η))
@@ -73,4 +73,4 @@ theorem PairedAngleComparison.isOpenMap_distanceCoordinates
       ha₀ hδ hδm hcomplete hbounds)
   exact h
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.PairedAngleComparison

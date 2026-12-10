@@ -10,9 +10,8 @@ noncomputable section
 
 open Bundle Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -21,18 +20,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem isGeodesic_scaleMetric_of_isGeodesic
     (c : ℝ) (hc : 0 < c) {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
-    (hγ : IsGeodesic (I := I) g γ) :
-    IsGeodesic (I := I) (scaleMetric (I := I) c hc g) γ := by
-  unfold IsGeodesic HasGeodesicEquationAt at hγ ⊢
+    (hγ : Equation.IsGeodesic (I := I) g γ) :
+    Equation.IsGeodesic (I := I) (scaleMetric (I := I) c hc g) γ := by
+  unfold Equation.IsGeodesic Equation.HasGeodesicEquationAt at hγ ⊢
   simpa only [DifferentialGeometry.Geometry.chartChristoffelContraction_scaleMetric (I := I) c hc g] using hγ
 
 variable [I.Boundaryless]
 
 theorem exists_scale_geodesic_speed_lt
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (hsm : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hgeo : IsGeodesic (I := I) g γ) :
+    (hsm : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hgeo : Equation.IsGeodesic (I := I) g γ) :
     ∃ c₀ > 0, ∀ c (hc : 0 < c), c ≤ c₀ →
-      IsGeodesic (I := I) (scaleMetric c hc g) γ ∧
+      Equation.IsGeodesic (I := I) (scaleMetric c hc g) γ ∧
       ∃ L, 0 < L ∧ L < 1 ∧ ∀ s,
         (scaleMetric c hc g).inner (γ s)
           (mfderiv 𝓘(ℝ, ℝ) I γ s 1) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) ≤ L ^ 2 := by
@@ -40,7 +39,7 @@ theorem exists_scale_geodesic_speed_lt
   have hspeed : ∀ s : ℝ,
       g.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) =
         g.inner (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1) :=
-    fun s => DifferentialGeometry.Geometry.Riemannian.HopfRinow.geodesic_speed_constant
+    fun s => DifferentialGeometry.Geometry.Comparison.HopfRinow.geodesic_speed_constant
       g hgeo hC1 s 0
   let B := g.inner (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1)
   have hB0 : 0 ≤ B := DifferentialGeometry.metric_inner_self_nonneg g (γ 0) _
@@ -58,4 +57,4 @@ theorem exists_scale_geodesic_speed_lt
   norm_num
   exact hcB
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

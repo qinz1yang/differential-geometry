@@ -10,7 +10,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -18,8 +17,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -32,7 +31,7 @@ structure CircleBasesSpec
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (chart : P.toLocalChartFamily.circle.finite_centres.toFinset → ℝ² →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) : Prop where
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) : Prop where
   patch : ∀ j, BijOn ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j)
       (C.circlePatch j) (ball 0 (11 / 2 * 1)) ∧
     ContDiffOn ℝ ∞ (chart j) (ball 0 (11 / 2 * 1)) ∧
@@ -73,7 +72,7 @@ structure CircleBases
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) : Type where
   chart : P.toLocalChartFamily.circle.finite_centres.toFinset → ℝ² →
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
   spec : CircleBasesSpec C chart
 
 structure EdgeBasesSpec
@@ -81,7 +80,7 @@ structure EdgeBasesSpec
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (chart : P.edge.finite_centres.toFinset → ℝ →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) : Prop where
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) : Prop where
   patch : ∀ j, BijOn ((ρ j.1)⁻¹ • axisCoordCLM.comp
       (gafEdgeVector P.toLocalChartFamily P.zero j)) (C.edgePatch j) (ball 0 (11 / 2 * Δ)) ∧
     ContDiffOn ℝ ∞ (chart j) (ball 0 (11 / 2 * Δ)) ∧
@@ -131,7 +130,7 @@ structure EdgeBases
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) : Type where
   chart : P.edge.finite_centres.toFinset → ℝ →
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
   spec : EdgeBasesSpec C chart
 
 structure SlimBasesSpec
@@ -139,7 +138,7 @@ structure SlimBasesSpec
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (chart : P.slim.finite_centres.toFinset → ℝ →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) : Prop where
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) : Prop where
   patch : ∀ j, BijOn ((ρ j.1)⁻¹ • axisCoordCLM.comp
       (gafSlimVector P.toLocalChartFamily P.zero j)) (C.slimPatch j)
       (ball 0 (11 / 2 * (10 ^ 5 * Δ))) ∧
@@ -192,7 +191,7 @@ structure SlimBases
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) : Type where
   chart : P.slim.finite_centres.toFinset → ℝ →
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
   spec : SlimBasesSpec C chart
 
 structure LaterStageBases
@@ -206,11 +205,11 @@ structure LaterStageBases
   later_injOn : ∀ st, InjOn (C.laterTransport st) (C.markedBase st)
   later_contDiffAt : ∀ st, ∀ w ∈ C.markedBase st, ContDiffAt ℝ ∞ (C.laterTransport st) w
   contMDiff_projection : ∀ st, ContMDiff 𝓘(ℝ, E3)
-    𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+    𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
     (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p))
   mapsTo_base : ∀ st, MapsTo (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
     (C.E p)) (gafStageDomain5 P.toLocalChartAtlas st) (C.finalBase st)
-  rf : ∀ st {w₀ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)},
+  rf : ∀ st {w₀ : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)},
     w₀ ∈ C.markedBase st →
     {p | p ∈ C.carrier st ∧
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) = C.laterTransport st w₀} =

@@ -12,20 +12,20 @@ open scoped Topology Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact RealizedFiniteHorn.metricSpace
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact RealizedFiniteHorn.metricSpace
   RealizedFiniteHorn.charted RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
-  Geometry.Neck.FiniteHorn.ambientMetric
+  DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.ambientMetric
 
-theorem RealizedFiniteHorn.scalar_tendsto {X : FlowSequence.{u}}
+theorem RealizedFiniteHorn.scalar_tendsto {X : Compactness.Foundations.FlowSequence.{u}}
     (H : RealizedFiniteHorn X) (x : H.space) :
     Tendsto (fun i => metricScalarAt ((X.term (H.subseq i)).S.metric 0) (H.maps i x))
       atTop (nhds (metricScalarAt H.metric x)) := by
@@ -33,7 +33,7 @@ theorem RealizedFiniteHorn.scalar_tendsto {X : FlowSequence.{u}}
   obtain ⟨K, hK, hxK⟩ := exists_compact_mem_nhds x
   obtain ⟨U, hUK, hUopen, hxU⟩ := mem_nhds_iff.1 hxK
   let V : TopologicalSpace.Opens H.space := ⟨U, hUopen⟩
-  apply Geometry.Metric.Comparison.tendsto_metricScalarAt_of_comparisons (fun _ => H.metric)
+  apply DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tendsto_metricScalarAt_of_comparisons (fun _ => H.metric)
     (fun i _ => (X.term (H.subseq i)).S.metric 0) H.maps V
     (s := 0) (times := {0}) (by simp) (order := 2) le_rfl hxU
   · filter_upwards [H.convergence K hK 2 1 one_pos] with i hi
@@ -52,7 +52,7 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -61,7 +61,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.sigmaCompact
 
 theorem RealizedFiniteHorn.exists_center_scalar_threshold
-    {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) (x : ℕ → H.space)
+    {X : Compactness.Foundations.FlowSequence.{u}} (H : RealizedFiniteHorn X) (x : ℕ → H.space)
     (hQ : ∀ n, 0 < metricScalarAt H.metric (x n)) (error : ℕ → ℝ)
     (herror : ∀ n, 0 < error n) :
     ∃ threshold : ℕ → ℕ, ∀ n j, threshold n ≤ j →

@@ -18,7 +18,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.Cutoff
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -26,8 +26,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -196,9 +196,9 @@ theorem mean_deriv
     (hq : ∀ y ∈ J, q y ∈ circleCloudSet P.toLocalChartFamily P.zero 8 ∧
       (closedBall (cgpGlobalMap P.toLocalChartFamily P.zero (q y)) (80 * εc⁻¹ * (σ * ρ (q y))) ∩
         ball (cgpGlobalMap P.toLocalChartFamily P.zero px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty)
-    (w : ι → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ)
-    (w' : ι → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
-    {z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    (w : ι → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ)
+    (w' : ι → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ)
+    {z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hw : ∀ y ∈ J, HasFDerivAt (w y) (w' y) z) (hpart : ∀ᶠ z' in 𝓝 z, ∑ y ∈ J, w y z' = 1)
     {cw : ℝ} (hw' : ∀ y ∈ J, ‖w' y‖ ≤ cw / (σ * ρ px)) :
     HasFDerivAt (fun z' => ∑ y ∈ J, w y z' * ρ (q y)) (∑ y ∈ J, ρ (q y) • w' y) z ∧

@@ -12,13 +12,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
-namespace DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -34,7 +33,7 @@ private theorem nablaEval_ker
     {nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3}
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (V : Fin 2 ->
@@ -51,7 +50,7 @@ private theorem nablaEval_ker
     rw [hV q]
     fin_cases q <;> simp [vec2, DifferentialGeometry.Geometry.Curvature.vec2]
   have h :=
-    TotalNabla0SRealizes.eval_smooth_slots (I := I)
+    Connection.TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots (I := I)
       hreal Y V x
   rw [hslots] at h
   rw [h]
@@ -102,7 +101,7 @@ private theorem nablaEval_ker_tangent
     {nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3}
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (Vsec : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     {x : M} {v : TangentSpace I x}
@@ -133,7 +132,7 @@ private theorem deriv_eval_zero_left_C1
     {nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3}
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (X V : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -171,7 +170,7 @@ private theorem deriv_eval_zero_left_C1
       vec2 (I := I) (0 : TangentSpace I x) v := by
     funext q
     fin_cases q <;> simp [U, hA, hV, vec2, DifferentialGeometry.Geometry.Curvature.vec2]
-  have h := TotalNabla0SRealizes.eval_C1_slots (I := I) hreal X U x hU_at
+  have h := Connection.TensorNabla.Iterated.TotalNabla0SRealizes.eval_C1_slots (I := I) hreal X U x hU_at
   rw [hslots] at h
   have hfun :
       (fun p : M => B p (fun a : Fin 2 => U a p)) =
@@ -235,7 +234,7 @@ private theorem deriv_eval_zero_right_C1
     {nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3}
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (X V : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -273,7 +272,7 @@ private theorem deriv_eval_zero_right_C1
       vec2 (I := I) v (0 : TangentSpace I x) := by
     funext q
     fin_cases q <;> simp [U, hA, hV, vec2, DifferentialGeometry.Geometry.Curvature.vec2]
-  have h := TotalNabla0SRealizes.eval_C1_slots (I := I) hreal X U x hU_at
+  have h := Connection.TensorNabla.Iterated.TotalNabla0SRealizes.eval_C1_slots (I := I) hreal X U x hU_at
   rw [hslots] at h
   have hfun :
       (fun p : M => B p (fun a : Fin 2 => U a p)) =
@@ -337,7 +336,7 @@ theorem nabla2_eval_eq_deriv_of_parallel_slots
     {nabla2B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4}
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov nablaB nabla2B)
     (X Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -366,7 +365,7 @@ theorem nabla2_eval_eq_deriv_of_parallel_slots
     | succ q =>
         simp [W, hV q, vec2, DifferentialGeometry.Geometry.Curvature.vec2, Fin.cons_succ]
   have h :=
-    TotalNabla0SRealizes.eval_smooth_slots (I := I)
+    Connection.TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots (I := I)
       hreal X W x
   rw [hslots] at h
   rw [h]
@@ -410,7 +409,7 @@ private theorem nabla2Eval_extDeriv_oneSec_correction
     {nabla2B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4}
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov nablaB nabla2B)
     (X Y Vsec : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -437,7 +436,7 @@ private theorem nabla2Eval_extDeriv_oneSec_correction
     | succ q =>
         simp [W, hV, vec2, DifferentialGeometry.Geometry.Curvature.vec2, Fin.cons_succ]
   have h :=
-    TotalNabla0SRealizes.eval_smooth_slots (I := I)
+    Connection.TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots (I := I)
       hreal X W x
   rw [hslots] at h
   rw [h]
@@ -520,10 +519,10 @@ private theorem nabla2Eval_extDeriv_oneSec_correction_phi
     {nabla2B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4}
     (hreal1 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (hreal2 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov nablaB nabla2B)
     (X Y Vsec : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -582,10 +581,10 @@ theorem nabla2_eval_self_eq_iterated_deriv_sub_correction
     {nabla2B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4}
     (hreal1 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (hreal2 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov nablaB nabla2B)
     (X Y V : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -645,7 +644,7 @@ theorem nabla2_eval_self_eq_iterated_deriv_sub_correction
       fin_cases a
       · simpa [Slots] using hA_at'
       · simpa [Slots] using hV_at
-    have hraw := tensor0SField_eval_C1_slots_mdiffAt
+    have hraw := Connection.TensorNabla.Regularity.tensor0SField_eval_C1_slots_mdiffAt
       (I := I) (M := M) B Slots x hSlots
     have hfun :
         (fun p : M => B p (fun a : Fin 2 => Slots a p)) = correctionL := by
@@ -667,7 +666,7 @@ theorem nabla2_eval_self_eq_iterated_deriv_sub_correction
       fin_cases a
       · simpa [Slots] using hV_at
       · simpa [Slots] using hA_at'
-    have hraw := tensor0SField_eval_C1_slots_mdiffAt
+    have hraw := Connection.TensorNabla.Regularity.tensor0SField_eval_C1_slots_mdiffAt
       (I := I) (M := M) B Slots x hSlots
     have hfun :
         (fun p : M => B p (fun a : Fin 2 => Slots a p)) = correctionR := by
@@ -686,7 +685,7 @@ theorem nabla2_eval_self_eq_iterated_deriv_sub_correction
         ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
       fun _ => V
     have hprod :=
-      TotalNabla0SRealizes.eval_smooth_slots (I := I) hreal1 Y Slots p
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots (I := I) hreal1 Y Slots p
     have hslots : (fun a : Fin 2 => Slots a p) =
         vec2 (I := I) (V p) (V p) := by
       funext a
@@ -776,12 +775,12 @@ theorem nabla2_eval_self_eq_hessian_at
     {du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1}
     {Hess : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y}
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y}
     (hreal1 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (hreal2 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov nablaB nabla2B)
     (X Y V : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -823,7 +822,7 @@ theorem nabla2_eval_self_eq_hessian_at
           x (X x) -
         du x (fun _ : Fin 1 => (cov (fun y : M => Y y) x) (X x)) := by
     simpa [nablaDuAt] using
-      DifferentialGeometry.Tensor.Coordinates.nabla0SFun_one_eval_smooth_slots (I := I) cov X Y du x
+      DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.nabla0SFun_one_eval_smooth_slots (I := I) cov X Y du x
   have hdu_fun :
       (fun y : M => du y (fun _ : Fin 1 => Y y)) =
         (fun y : M => mvfderiv (I := I) phi y (Y y)) := by
@@ -865,12 +864,12 @@ theorem nabla2_eval_self_eq_hessian
     {du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1}
     {Hess : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y}
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y}
     (hreal1 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (hreal2 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov nablaB nabla2B)
     (V : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -903,7 +902,7 @@ theorem nabla2_eval_self_eq_hessian
     let Slots : Fin 2 ->
         ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
       fun _ => V
-    have hraw := TensorMultilinear.contMDiff_tensor0SField_apply
+    have hraw := TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply
       (I := I) (M := M) B Slots
     simpa [phi, Slots, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const] using hraw
   intro U W
@@ -939,4 +938,4 @@ theorem nabla2_eval_self_eq_hessian
     _ = Hess x (vec2 (I := I) U W) := by
         rw [hXsec, hYsec]
 
-end DifferentialGeometry.Geometry.Connection
+end DifferentialGeometry.Geometry.Operator

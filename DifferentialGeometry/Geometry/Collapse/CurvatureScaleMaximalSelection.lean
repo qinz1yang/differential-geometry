@@ -35,16 +35,16 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Topology
 open Bundle Set
 open scoped Manifold ContDiff ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Inner
 
@@ -62,26 +62,26 @@ theorem closedThreeManifold_maximal_curvatureScale_selection
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)
     (hneg : ¬ SectionalBoundedBelow g 0) (S : Set M.Carrier) :
     (∃ J : Set M.Carrier, Maximal (fun K : Set M.Carrier => K ⊆ S ∧
-      K.PairwiseDisjoint (fun i => riemannianBallOf g i ((curvatureRadius g i).toReal / 300))) J) ∧
+      K.PairwiseDisjoint (fun i => riemannianBallOf g i ((Curvature.CurvatureRadius.curvatureRadius g i).toReal / 300))) J) ∧
     ∀ J : Set M.Carrier, Maximal (fun K : Set M.Carrier => K ⊆ S ∧
-      K.PairwiseDisjoint (fun i => riemannianBallOf g i ((curvatureRadius g i).toReal / 300))) J →
-      J.Finite ∧ S ⊆ ⋃ i ∈ J, riemannianBallOf g i ((curvatureRadius g i).toReal / 75) ∧
+      K.PairwiseDisjoint (fun i => riemannianBallOf g i ((Curvature.CurvatureRadius.curvatureRadius g i).toReal / 300))) J →
+      J.Finite ∧ S ⊆ ⋃ i ∈ J, riemannianBallOf g i ((Curvature.CurvatureRadius.curvatureRadius g i).toReal / 75) ∧
       ∀ x : M.Carrier,
-        ((J ∩ {i | x ∈ riemannianBallOf g i ((curvatureRadius g i).toReal / 100)}).ncard : ℝ) ≤
+        ((J ∩ {i | x ∈ riemannianBallOf g i ((Curvature.CurvatureRadius.curvatureRadius g i).toReal / 100)}).ncard : ℝ) ≤
           modelVolume (-((3 / 11 : ℝ) ^ 2)) 3 (11 / 3) /
             modelVolume (-((3 / 11 : ℝ) ^ 2)) 3 (1 / 3) := by
   have := ClosedOrientedManifold.t2Space_tangentBundle M.toClosedOrientedManifold
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
-  have hfin := curvatureRadius_ne_top_of_not_sectionalBoundedBelow hneg
+  have hfin := Curvature.CurvatureRadius.curvatureRadius_ne_top_of_not_sectionalBoundedBelow hneg
   have h := DifferentialGeometry.Geometry.Metric.exists_maximal_disjoint_ball_selection g hfin S
     (c := 1 / 100) (a := 1 / 3) (C := 1) (by norm_num) (by norm_num) zero_le_one
     (by norm_num) (by norm_num)
-  have h1 (p : M.Carrier) : 1 / 3 * (1 / 100 * (curvatureRadius g p).toReal) =
-      (curvatureRadius g p).toReal / 300 := by ring
-  have h2 (p : M.Carrier) : 4 * (1 / 3) * (1 / 100 * (curvatureRadius g p).toReal) =
-      (curvatureRadius g p).toReal / 75 := by ring
-  have h3 (p : M.Carrier) : 1 * (1 / 100 * (curvatureRadius g p).toReal) =
-      (curvatureRadius g p).toReal / 100 := by ring
+  have h1 (p : M.Carrier) : 1 / 3 * (1 / 100 * (Curvature.CurvatureRadius.curvatureRadius g p).toReal) =
+      (Curvature.CurvatureRadius.curvatureRadius g p).toReal / 300 := by ring
+  have h2 (p : M.Carrier) : 4 * (1 / 3) * (1 / 100 * (Curvature.CurvatureRadius.curvatureRadius g p).toReal) =
+      (Curvature.CurvatureRadius.curvatureRadius g p).toReal / 75 := by ring
+  have h3 (p : M.Carrier) : 1 * (1 / 100 * (Curvature.CurvatureRadius.curvatureRadius g p).toReal) =
+      (Curvature.CurvatureRadius.curvatureRadius g p).toReal / 100 := by ring
   have hD : (3 : ℝ) * 1 + 2 * (1 / 3) = 11 / 3 := by norm_num
   have hq : ((11 : ℝ) / 3)⁻¹ = 3 / 11 := by norm_num
   simp only [h1, h2, h3, hD, hq, finrank_euclideanSpace, Fintype.card_fin] at h

@@ -10,9 +10,9 @@ noncomputable section
 open Set Filter Topology Manifold Metric
 open scoped ContDiff NNReal
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
 
 private theorem antilipschitzWith_source_of_ball
     {E X : Type*} [NormedAddCommGroup E] [MetricSpace X]
@@ -173,4 +173,4 @@ theorem exists_limit_atlas_of_pointed_chart_limits
   · exact DifferentialGeometry.Topology.Manifold.isManifold_chartedSpaceOfOpenCover
       (fun a => (ψ a).symm) hcover hfullC'
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits

@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteArcAncientLimit
 public import DifferentialGeometry.Analysis.TimeInterval
 
+open DifferentialGeometry.Analysis.TimeInterval
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -13,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -56,10 +58,10 @@ theorem arcInterval_regular_subset {A T : Real} (hA : 0 < A) (hAT : A ≤ T) :
   exact ⟨by linarith [ht.1], ht.2⟩
 
 theorem not_arcInterval_eq_ancient (A : Real) (hA : 0 < A) :
-    arcInterval A ≠ CanonicalNeighborhood.ancientTimeInterval := by
+    arcInterval A ≠ DifferentialGeometry.Geometry.Neck.ancientTimeInterval := by
   intro h
   have hmem : (-A - 1) ∈ (arcInterval A).carrier := by
-    rw [congrArg RealTimeInterval.carrier h, CanonicalNeighborhood.ancientTimeInterval_carrier]
+    rw [congrArg RealTimeInterval.carrier h, DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
     exact Set.mem_Iic.mpr (by linarith)
   rw [arcInterval_carrier hA] at hmem
   have := hmem.1
@@ -71,23 +73,23 @@ theorem arcInterval_initial (T : Real) (hT : 0 < T) : (arcInterval T).initial = 
 theorem not_openInterval_carrier_subset_ancient {α b : Real}
     (h0 : (0 : Real) ∈ Set.Ioo α b) :
     ¬ ((RealTimeInterval.openInterval α b 0 h0).carrier ⊆
-      CanonicalNeighborhood.ancientTimeInterval.carrier) := by
+      DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier) := by
   intro h
   have hb : 0 < b := h0.2
   have hmem : b / 2 ∈ (RealTimeInterval.openInterval α b 0 h0).carrier :=
     ⟨by linarith [h0.1], by linarith⟩
   have hanc := h hmem
-  rw [CanonicalNeighborhood.ancientTimeInterval_carrier] at hanc
+  rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier] at hanc
   have : b / 2 ≤ 0 := Set.mem_Iic.mp hanc
   linarith
 
 theorem not_ancient_carrier_subset_openInterval {α b : Real}
     (h0 : (0 : Real) ∈ Set.Ioo α b) :
-    ¬ (CanonicalNeighborhood.ancientTimeInterval.carrier ⊆
+    ¬ (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier ⊆
       (RealTimeInterval.openInterval α b 0 h0).carrier) := by
   intro h
-  have hmem : α - 1 ∈ CanonicalNeighborhood.ancientTimeInterval.carrier := by
-    rw [CanonicalNeighborhood.ancientTimeInterval_carrier]
+  have hmem : α - 1 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+    rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
     exact Set.mem_Iic.mpr (by linarith [h0.1])
   have hlow : α < α - 1 := (h hmem).1
   linarith
@@ -272,7 +274,7 @@ theorem exists_strictMono_forall_shift_windowConverges
 
 structure FiniteArcEstimates (X : FiniteArcFlowSeq.{u, uE, uH} (I := I)) : Prop where
   complete : ∀ k : Nat, ∀ t : Real, t ∈ (arcInterval (X.horizon k)).carrier →
-    MetricComplete (I := I) ((X.term k).atTime t)
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) ((X.term k).atTime t)
   curvature : ∀ A : Real, 0 < A → ∃ C : Real, 0 ≤ C ∧ ∀ k : Nat,
     ∀ t : Real, t ∈ Set.Icc (-A) 0 → ∀ x : (X.term k).M,
       (X.term k).rmNormSq (I := I) t x ≤ C
@@ -340,18 +342,18 @@ theorem window_D_ne_openInterval (X : FiniteArcFlowSeq.{u, uE, uH} (I := I))
 
 theorem window_D_ne_ancient (X : FiniteArcFlowSeq.{u, uE, uH} (I := I))
     (A : Real) (hA : 0 < A) (hcov : ∀ k : Nat, A ≤ X.horizon k) :
-    (X.window A hA hcov).D ≠ CanonicalNeighborhood.ancientTimeInterval :=
+    (X.window A hA hcov).D ≠ DifferentialGeometry.Geometry.Neck.ancientTimeInterval :=
   not_arcInterval_eq_ancient A hA
 
 section Blowup
 
 variable {M : Type u}
-variable [TopologicalSpace M] [ChartedSpace Surgery.Topology.ThreeSpace M]
-variable [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+variable [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem highCurvatureInterval_eq_arcInterval
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     (x : Nat → M) (t : Nat → Real) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : Nat) :
     CanonicalNeighborhood.highCurvatureInterval S x t htpos hpos i =
@@ -366,11 +368,11 @@ theorem highCurvatureInterval_eq_arcInterval
     rfl
 
 noncomputable def highCurvatureArcSeq {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : Nat → M) (t : Nat → Real)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : Real) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) :
-    FiniteArcFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) where
+    FiniteArcFlowSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) where
   horizon i := t i * S.scalar (t i) (x i)
   horizon_pos i := mul_pos (htpos i) (hpos i)
   term i := (highCurvatureInterval_eq_arcInterval S x t htpos hpos i) ▸
@@ -378,7 +380,7 @@ noncomputable def highCurvatureArcSeq {T : Real} (hT : 0 < T)
       hpos).term i
 
 theorem highCurvatureArcSeq_horizon {T : Real} (hT : 0 < T)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : Nat → M) (t : Nat → Real)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : Real) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) :
@@ -386,7 +388,7 @@ theorem highCurvatureArcSeq_horizon {T : Real} (hT : 0 < T)
       fun i => t i * S.scalar (t i) (x i) := rfl
 
 theorem highCurvatureArcSeq_horizon_tendsto {T theta : Real} (hT : 0 < T) (htheta : 0 < theta)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : Nat → M) (t : Nat → Real)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : Real) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (htle : ∀ i, theta ≤ t i)

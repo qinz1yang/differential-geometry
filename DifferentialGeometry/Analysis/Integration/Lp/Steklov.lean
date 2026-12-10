@@ -16,7 +16,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+namespace DifferentialGeometry.Analysis.Integration.Lp
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
@@ -31,7 +31,7 @@ theorem steklovAverage_comp_continuousLinearMap {Y : Type*} [NormedAddCommGroup 
     steklovAverage h (fun s => L (f s)) t = L (steklovAverage h f t) := by
   simp only [steklovAverage, map_smul, L.intervalIntegral_comp_comm hf]
 
-end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+end DifferentialGeometry.Analysis.Integration.Lp
 
 namespace MeasureTheory.Lp
 
@@ -182,7 +182,7 @@ private theorem coeFn_intervalIntegral_translate (u : Lp X 2 (volume : Measure �
 
 theorem coeFn_steklovAverage (h : ℝ) (u : Lp X 2 (volume : Measure ℝ)) :
     steklovAverage h u =ᵐ[volume]
-      fun t => DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage h u t := by
+      fun t => DifferentialGeometry.Analysis.Integration.Lp.steklovAverage h u t := by
   rw [steklovAverage]
   filter_upwards [coeFn_smul (h⁻¹) (∫ r in (0 : ℝ)..h, translate r u),
     coeFn_intervalIntegral_translate u 0 h] with t hsmul hint
@@ -194,7 +194,7 @@ end MeasureTheory.Lp
 
 open scoped NNReal
 
-namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+namespace DifferentialGeometry.Analysis.Integration.Lp
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
@@ -324,9 +324,9 @@ theorem integral_mul_bilinear_diffQuot_ge
   simp only [neg_apply, mul_neg, integral_neg] at h
   linarith
 
-end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+end DifferentialGeometry.Analysis.Integration.Lp
 
-namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+namespace DifferentialGeometry.Analysis.Integration.Lp
 
 variable {X Y Z : Type*}
   [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -379,4 +379,4 @@ theorem integral_bilinear_le_of_cutoff_steklov_identity
   exact add_le_add_right
     (integral_mul_bilinear_diffQuot_le B hB hBpos (Lp.memLp u) hζ hζpos hζlip hs) _
 
-end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+end DifferentialGeometry.Analysis.Integration.Lp

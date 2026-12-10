@@ -174,7 +174,6 @@ theorem
     isSphereHurewiczIsomorphism_liftedHomotopySphere_of_cubeSphereFundamentalClass_of_nullhomotopic
       hgen hnull x
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology in
 theorem hurewiczThree_liftedHomotopySphere_bijective_of_cubeSphereFundamentalClass_of_nullhomotopic
     (hgen : IsSphereHomologyGenerator.{u} 2 cubeSphereFundamentalClass)
     (hnull : HurewiczThreeSphereNullhomotopic (liftedHomotopySphere.{u} 2))
@@ -187,7 +186,6 @@ theorem hurewiczThree_liftedHomotopySphere_bijective_of_cubeSphereFundamentalCla
     (isSphereHurewiczIsomorphism_liftedHomotopySphere_of_cubeSphereFundamentalClass_of_nullhomotopic
       hgen hnull x).1
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology in
 theorem
     hurewiczThree_standardThreeSphereLift_bijective_of_cubeSphereFundamentalClass_of_nullhomotopic
     (hgen : IsSphereHomologyGenerator.{u} 2 cubeSphereFundamentalClass)

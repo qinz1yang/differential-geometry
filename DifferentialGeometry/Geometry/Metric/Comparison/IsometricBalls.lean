@@ -10,10 +10,10 @@ public section
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
 universe u
 
@@ -52,7 +52,7 @@ theorem image_riemannianClosedBall_eq_of_isometric_on_compact_ball
       simpa only [ENNReal.ofReal_one, one_mul] using hle
     exact hle'.trans hx
   · intro y hy
-    obtain ⟨hyt, hx⟩ := symm_mem_riemannianClosedBall_of_metric_lower h g F p hr
+    obtain ⟨hyt, hx⟩ := Comparison.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower h g F p hr
       (show (0 : ℝ) < 1 by norm_num) (by simpa using hbuffer) hcpt hsource hlower y hy
     exact ⟨F.symm y, by simpa only [one_mul] using hx, F.right_inv' hyt⟩
 
@@ -97,7 +97,7 @@ theorem image_riemannianBall_eq_of_isometric_on_compact_ball
     refine ⟨x, ?_, hxy⟩
     exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hdr)
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
 namespace DifferentialGeometry.Geometry
 
@@ -111,8 +111,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [SigmaCompactSpace N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : N => TangentSpace I x)]
   [IsRiemannianManifold I N] [CompleteSpace N]
@@ -139,7 +139,7 @@ theorem buffered_embedding_of_complete (h : SmoothRiemannianMetric I N)
       edist_dist, ENNReal.ofReal_le_ofReal_iff hL.le, Metric.mem_closedBall, dist_comm]
   have hcpt : IsCompact (riemannianClosedBallOf h n L) := by
     rw [hball]
-    exact DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall (I := I) h hEnorm n L
+    exact DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall (I := I) h hEnorm n L
   exact ⟨riemannianBallOf_subset_image_ball_of_buffered h g j n hlam1 hcpt hsrc hlower,
     fun x hx => ⟨le_riemannianEDistOf_map_of_buffered h g j n hlam1 hcpt hsrc hlower hx,
       riemannianEDistOf_map_le_of_buffered h g j n hL hlam0 hsrc hupper hx⟩⟩
@@ -155,7 +155,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 omit [FiniteDimensional ℝ E] [T2Space N] in
 private theorem closedBall_subset_ball {h : SmoothRiemannianMetric I N} {p : N} {R r : ℝ}
@@ -212,7 +212,7 @@ theorem mem_target_and_symm_mem_riemannianBallOf_of_isometricOn [CompactSpace N]
   have hy' : y ∈ riemannianClosedBallOf g (Φ p) s := by
     change riemannianEDistOf g (Φ p) y ≤ ENNReal.ofReal s
     rw [hsdef, ENNReal.ofReal_toReal hfin]
-  obtain ⟨ht, hball⟩ := DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
+  obtain ⟨ht, hball⟩ := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
     h g Φ p hs0 one_pos (by rw [one_mul, hRdef]; linarith) hcpt (hsub.trans hsource)
     (fun x hx v => by rw [one_pow, one_mul, hmetric x (hsub hx) v]) y hy'
   refine ⟨ht, ?_⟩
@@ -236,11 +236,11 @@ private theorem closedBall_subset_ball_of_mem_quarter {h : SmoothRiemannianMetri
     _ = ENNReal.ofReal (r / 4 + ρ) := (ENNReal.ofReal_add hr.le hρ).symm
     _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hρr
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 omit [FiniteDimensional ℝ F] in
 theorem image_riemannianBallOf_eq_of_isometricOn [CompactSpace N]
@@ -305,7 +305,7 @@ theorem riemannianEDistOf_map_eq_of_isometricOn [CompactSpace N]
   have hΦy : Φ y ∈ riemannianClosedBallOf g (Φ x) s := by
     change riemannianEDistOf g (Φ x) (Φ y) ≤ ENNReal.ofReal s
     rw [hsdef, ENNReal.ofReal_toReal hfin]
-  obtain ⟨-, hball⟩ := DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
+  obtain ⟨-, hball⟩ := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
     h g Φ x hs0 one_pos (by rw [one_mul]; linarith only [hsr, hr]) hcpt (hsubx.trans hsource)
     (fun z hz v => by rw [one_pow, one_mul, hmetric z (hsubx hz) v]) (Φ y) hΦy
   have hyx : y ∈ riemannianBallOf h p r := closedBall_subset_ball hr4.le (by linarith only [hr]) hy'

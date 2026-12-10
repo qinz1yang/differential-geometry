@@ -13,13 +13,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Manifold
+open DifferentialGeometry DifferentialGeometry.Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open DifferentialGeometry.Analysis (coefficientSectional coefficientRm04 coefficientGram
-  jet2_congr_of_eventuallyEq)
+open DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet (coefficientSectional)
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (coefficientRm04 coefficientGram jet2_congr_of_eventuallyEq)
 
 section Germ
 
@@ -60,7 +60,7 @@ theorem sectionalCurvature_finitePullback_interiorAtlas {n m : ℕ∞ω}
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) p).symm y a) =
       mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm y a := by
     intro y hy a
-    have hs := mdifferentiableAt_extChartAt_symm_of_mem (I := 𝓘(ℝ, E)) p hy
+    have hs := FiniteMetric.mdifferentiableAt_extChartAt_symm_of_mem (I := 𝓘(ℝ, E)) p hy
     have hc := mfderiv_comp y (hΨ ((extChartAt 𝓘(ℝ, E) p).symm y)) hs
     exact (congrArg (fun L => L a) hc).symm
   have hvec : ∀ u : TangentSpace 𝓘(ℝ, E) p,
@@ -78,7 +78,7 @@ theorem sectionalCurvature_finitePullback_interiorAtlas {n m : ℕ∞ω}
       (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p (mfderiv 𝓘(ℝ, E) I Ψ p v))
       (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p (mfderiv 𝓘(ℝ, E) I Ψ p w))
   rw [hvec v, hvec w]
-  apply DifferentialGeometry.Analysis.coefficientSectional_congr_of_eventuallyEq'
+  apply DifferentialGeometry.Geometry.Curvature.Surface.coefficientSectional_congr_of_eventuallyEq'
   filter_upwards [hO] with y hy
   ext a b
   change g'.inner ((extChartAt 𝓘(ℝ, E) p).symm y)
@@ -97,11 +97,10 @@ universe u uE uH
 
 end Main
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Geometry.MetricSmoothing
 
 universe v
 

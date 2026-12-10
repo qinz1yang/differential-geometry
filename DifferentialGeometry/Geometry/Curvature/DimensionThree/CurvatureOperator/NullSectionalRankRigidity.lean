@@ -15,7 +15,7 @@ open scoped Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric
 
 theorem map_eq_zero_of_inner_map_self_eq_zero
     {V : Type*} [AddCommGroup V] [Module ℝ V]
@@ -126,9 +126,9 @@ theorem metricCurvatureOperatorRankAt_eq_zero_or_one_of_null_sectional
       funext i
       fin_cases i <;> simp [vec2]
     rw [hvec]
-    exact Geometry.Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+    exact Curvature.Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
       (I := I) g x a b
-      (by simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using hgram)
+      (by simpa only [Curvature.Riemann.sectionalCurvatureDenominator_def] using hgram)
   have hne : metricCurvatureOperatorRankAt (I := I) g x hdim ≠ 3 := by
     intro hthree
     have hpos := metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnegative

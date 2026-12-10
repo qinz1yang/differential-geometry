@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 section Descent
 
@@ -148,9 +148,9 @@ theorem nonempty_diffeomorph_addCircle_prod_of_periodic_cover (hdim : Module.fin
 
 end Descent
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 open Connection Curvature
 
@@ -160,8 +160,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -169,13 +169,13 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 theorem exists_periodic_cover_of_flat (hdim : Module.finrank ℝ E = 2) [CompactSpace M]
     [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
     ∃ (cov : E → M) (v₁ v₂ : E), IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ cov ∧ IsCoveringMap cov ∧
       Surjective cov ∧ LinearIndependent ℝ ![v₁, v₂] ∧
       ∀ y z : E, cov y = cov z ↔ ∃ m n : ℤ, z - y = m • v₁ + n • v₂ := by
   obtain ⟨p⟩ : Nonempty M := inferInstance
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
   obtain ⟨hloc, -, hcovF, hsurj⟩ :=
     flat_expMapIntrinsic_isLocalIsometry_isCoveringMap (I := I) g hEnorm hR p
   obtain ⟨Λ, hdisc, hfibΛ⟩ := flat_exists_translationLattice (I := I) hdim o g hEnorm hR p
@@ -197,7 +197,7 @@ theorem exists_periodic_cover_of_flat (hdim : Module.finrank ℝ E = 2) [Compact
     exact (mem_ball_zero_iff.mp hz).le
   have : DiscreteTopology Λ.toIntSubmodule := hdisc
   obtain ⟨b, hb⟩ :=
-    DifferentialGeometry.Geometry.FlatSurface.exists_basis_span_eq_of_discrete_of_cocompact
+    DifferentialGeometry.Geometry.Exponential.Flat.exists_basis_span_eq_of_discrete_of_cocompact
       Λ.toIntSubmodule hcocpt
   let b₂ := b.reindex (finCongr hdim)
   have hrange : Set.range b = {b₂ 0, b₂ 1} := by
@@ -224,17 +224,17 @@ theorem exists_periodic_cover_of_flat (hdim : Module.finrank ℝ E = 2) [Compact
 
 theorem nonempty_diffeomorph_addCircle_prod_of_flat (hdim : Module.finrank ℝ E = 2)
     [CompactSpace M] [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
     Nonempty (M ≃ₘ⟮I, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) := by
   obtain ⟨cov, v₁, v₂, hloc, -, hsurj, hli, hfib⟩ :=
     exists_periodic_cover_of_flat hdim o g hEnorm hR
-  exact DifferentialGeometry.Geometry.FlatSurface.nonempty_diffeomorph_addCircle_prod_of_periodic_cover
+  exact DifferentialGeometry.Geometry.Exponential.Flat.nonempty_diffeomorph_addCircle_prod_of_periodic_cover
     hdim hloc hsurj hli hfib
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.Flat
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 open Connection Curvature
 
@@ -244,8 +244,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -253,7 +253,7 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 theorem exists_periodic_cover_add_zsmul_of_flat (hdim : Module.finrank ℝ E = 2) [CompactSpace M]
     [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
     ∃ (cov : E → M) (v₁ v₂ : E), Surjective cov ∧ LinearIndependent ℝ ![v₁, v₂] ∧
       ∀ (y : E) (m n : ℤ), cov (y + (m • v₁ + n • v₂)) = cov y := by
@@ -263,10 +263,10 @@ theorem exists_periodic_cover_add_zsmul_of_flat (hdim : Module.finrank ℝ E = 2
 
 theorem nonempty_homeomorph_addCircle_prod_of_flat (hdim : Module.finrank ℝ E = 2)
     [CompactSpace M] [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
     Nonempty (M ≃ₜ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) := by
   obtain ⟨Φ⟩ := nonempty_diffeomorph_addCircle_prod_of_flat hdim o g hEnorm hR
   exact ⟨Φ.toHomeomorph⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.Flat

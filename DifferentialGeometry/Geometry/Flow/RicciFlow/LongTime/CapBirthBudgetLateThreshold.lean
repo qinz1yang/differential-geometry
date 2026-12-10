@@ -11,11 +11,12 @@ noncomputable section
 open Set Filter Function
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_lateLambda (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0)) :
+theorem exists_lateLambda (q : Surgery.Topology.CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0)) :
     ∃ T : ℝ, ∀ τ : ℝ, T ≤ τ → q.recenterConstant * q.delta τ ≤ 1 / 2 := by
   have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
   obtain ⟨T, hT⟩ := Filter.eventually_atTop.mp
@@ -25,15 +26,15 @@ theorem exists_lateLambda (q : CutoffParameters) (hδq : Tendsto q.delta atTop (
   rw [le_div_iff₀ (by positivity)] at h
   nlinarith
 
-def lateLambdaThr (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0)) : ℝ :=
+def lateLambdaThr (q : Surgery.Topology.CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0)) : ℝ :=
   Classical.choose (exists_lateLambda q hδq)
 
-theorem lateLambda_of_thr (q : CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
+theorem lateLambda_of_thr (q : Surgery.Topology.CutoffParameters) (hδq : Tendsto q.delta atTop (𝓝 0))
     {τ : ℝ} (hτ : lateLambdaThr q hδq ≤ τ) : q.recenterConstant * q.delta τ ≤ 1 / 2 :=
   Classical.choose_spec (exists_lateLambda q hδq) τ hτ
 
-theorem capBirthScaleBound_of_kernel_delta_and_late_recenter {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+theorem capBirthScaleBound_of_kernel_delta_and_late_recenter {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (hδq : Tendsto q.delta atTop (𝓝 0))
     {Cb δ₀ : ℕ → ℝ} (hδ₀Cb : ∀ n, 2 * δ₀ n ^ 2 ≤ Cb n)
     (hpc : SurgeryParamCompat q 2) (ind : ℕ → ℕ)
@@ -44,10 +45,10 @@ theorem capBirthScaleBound_of_kernel_delta_and_late_recenter {P : OrientedThreeS
     (hc : ∀ n, 0 < c n) (hTno : ∀ n, Tno n = c n * Tn n) (hTno0 : ∀ n, 0 ≤ Tno n)
     (h2c : ∀ n, 2 * c n < Tno n) (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
     (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (hRρ' : ∀ n, R n ≤ c n * (q.neckRadius (Tno n) ^ 2)⁻¹)
-    (hlt : ∀ n : ℕ, (n : ℝ) + 1 < R n) {p : ℕ → CutoffParameters}
+    (hlt : ∀ n : ℕ, (n : ℝ) + 1 < R n) {p : ℕ → Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (F.tower.history (ind n)).eventCount),
       max (T₀ n) (c n * (σ n - L n / R n)) ≤ (F.tower.history (ind n)).time i.succ →
-        GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n))
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n))
     (hsc : ∀ n i hi b, ((recordsK n i hi).static b).neck.scale =
       ((records (ind n) i).static b).neck.scale)
     (hJ7b : ∀ n i hi b, max (0 : ℝ) 1 ≤ Cb n * ((recordsK n i hi).static b).neck.scale) :
@@ -77,4 +78,4 @@ theorem capBirthScaleBound_of_kernel_delta_and_late_recenter {P : OrientedThreeS
     (deltaRho_le_window_two hpc hτ0 (hTno0 n) hw) hCb
     (scale_gt_of_params (records (ind n) i) hΛ b)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

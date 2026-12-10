@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-abbrev Gauge.Euc (n : Type*) := EuclideanSpace Real n
+abbrev BallInterior.Schauder.Gauge.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n]
   [NormedAddCommGroup F] [NormedSpace Real F]
@@ -54,12 +54,12 @@ def parabolicCutoffC2HolderGaugeConst
       Kchi KdtimeChi Ku KdtimeU Mchi MdtimeChi Mu MdtimeU
 
 theorem norm_parabolicCutoffSpatialJet1_le
-    (chi : ParabolicPoint (Gauge.Euc n) → Real)
-    (dchi : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] Real)
-    (u : Real → Gauge.Euc n → F)
-    (du : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] F)
+    (chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (dchi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] F)
     (Mchi Mdchi Mu Mdu : NNReal)
-    (p : ParabolicPoint (Gauge.Euc n))
+    (p : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))
     (hchiNorm : ‖chi p‖ ≤ Mchi)
     (hdchiNorm : ‖dchi p‖ ≤ Mdchi)
     (huNorm : ‖u p.time p.space‖ ≤ Mu)
@@ -76,16 +76,16 @@ theorem norm_parabolicCutoffSpatialJet1_le
       (norm_nonneg _) Mdchi.coe_nonneg
 
 theorem norm_parabolicCutoffSpatialJet2_le
-    (chi : ParabolicPoint (Gauge.Euc n) → Real)
-    (dchi : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Gauge.Euc n) →
-      Gauge.Euc n →L[Real] Gauge.Euc n →L[Real] Real)
-    (u : Real → Gauge.Euc n → F)
-    (du : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Gauge.Euc n) →
-      Gauge.Euc n →L[Real] Gauge.Euc n →L[Real] F)
+    (chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (dchi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) →
+      BallInterior.Schauder.Gauge.Euc n →L[Real] BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) →
+      BallInterior.Schauder.Gauge.Euc n →L[Real] BallInterior.Schauder.Gauge.Euc n →L[Real] F)
     (Mchi Mdchi Md2chi Mu Mdu Md2u : NNReal)
-    (p : ParabolicPoint (Gauge.Euc n))
+    (p : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))
     (hchiNorm : ‖chi p‖ ≤ Mchi)
     (hdchiNorm : ‖dchi p‖ ≤ Mdchi)
     (hd2chiNorm : ‖d2chi p‖ ≤ Md2chi)
@@ -94,20 +94,20 @@ theorem norm_parabolicCutoffSpatialJet2_le
     (hd2uNorm : ‖d2u p‖ ≤ Md2u) :
     ‖parabolicCutoffSpatialJet2 chi dchi d2chi u du d2u p‖ ≤
       cutoffJet2SupConst Mchi Mdchi Md2chi Mu Mdu Md2u := by
-  let L₁ := ContinuousLinearMap.smulRightL Real (Gauge.Euc n)
-    (Gauge.Euc n →L[Real] F)
-  let L₂ := ContinuousLinearMap.precompR (Gauge.Euc n)
-    (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)
-  let L₃ := ContinuousLinearMap.precompL (Gauge.Euc n)
-    (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)
+  let L₁ := ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n)
+    (BallInterior.Schauder.Gauge.Euc n →L[Real] F)
+  let L₂ := ContinuousLinearMap.precompR (BallInterior.Schauder.Gauge.Euc n)
+    (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)
+  let L₃ := ContinuousLinearMap.precompL (BallInterior.Schauder.Gauge.Euc n)
+    (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)
   have hL₁ : ‖L₁‖ ≤ 1 := ContinuousLinearMap.norm_smulRightL_le
   have hL₂ : ‖L₂‖ ≤ 1 :=
-    (ContinuousLinearMap.norm_precompR_le (Gauge.Euc n)
-      (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)).trans
+    (ContinuousLinearMap.norm_precompR_le (BallInterior.Schauder.Gauge.Euc n)
+      (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)).trans
         ContinuousLinearMap.norm_smulRightL_le
   have hL₃ : ‖L₃‖ ≤ 1 :=
-    (ContinuousLinearMap.norm_precompL_le (Gauge.Euc n)
-      (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)).trans
+    (ContinuousLinearMap.norm_precompL_le (BallInterior.Schauder.Gauge.Euc n)
+      (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)).trans
         ContinuousLinearMap.norm_smulRightL_le
   have hfirst : ‖chi p • d2u p‖ ≤ (Mchi * Md2u : NNReal) := by
     rw [norm_smul]
@@ -139,11 +139,11 @@ theorem norm_parabolicCutoffSpatialJet2_le
 
 omit [Fintype n] in
 theorem norm_parabolicCutoffTimeDerivative_le
-    (chi dtimeChi : ParabolicPoint (Gauge.Euc n) → Real)
-    (u : Real → Gauge.Euc n → F)
-    (dtimeU : ParabolicPoint (Gauge.Euc n) → F)
+    (chi dtimeChi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (dtimeU : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → F)
     (Mchi MdtimeChi Mu MdtimeU : NNReal)
-    (p : ParabolicPoint (Gauge.Euc n))
+    (p : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))
     (hchiNorm : ‖chi p‖ ≤ Mchi)
     (hdtimeChiNorm : ‖dtimeChi p‖ ≤ MdtimeChi)
     (huNorm : ‖u p.time p.space‖ ≤ Mu)
@@ -160,12 +160,12 @@ theorem norm_parabolicCutoffTimeDerivative_le
       (norm_nonneg _) MdtimeChi.coe_nonneg
 
 theorem parabolicCutoffSpatialJet1_holderWith_restrict
-    {Q : Set (ParabolicPoint (Gauge.Euc n))}
+    {Q : Set (ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))}
     {alpha Kchi Kdchi Ku Kdu Mchi Mdchi Mu Mdu : NNReal}
-    (chi : ParabolicPoint (Gauge.Euc n) → Real)
-    (dchi : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] Real)
-    (u : Real → Gauge.Euc n → F)
-    (du : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] F)
+    (chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (dchi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] F)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
     (hdchi : HolderWith Kdchi alpha (Q.domRestrict dchi))
     (hu : HolderWith Ku alpha
@@ -178,7 +178,7 @@ theorem parabolicCutoffSpatialJet1_holderWith_restrict
     HolderWith (parabolicCutoffSpatialJet1HolderConst
       Kchi Kdchi Ku Kdu Mchi Mdchi Mu Mdu) alpha
       (Q.domRestrict (parabolicCutoffSpatialJet1 chi dchi u du)) := by
-  let L := ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F
+  let L := ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F
   have hfirst : HolderWith (Mchi * Kdu + Mdu * Kchi) alpha
       (fun p : Q ↦ chi p.1 • du p.1) :=
     holderWith_smul_of_norm_le hchi hdu
@@ -196,12 +196,12 @@ theorem parabolicCutoffSpatialJet1_holderWith_restrict
     add_assoc, edist_dist, L, ContinuousLinearMap.smulRightL_apply_apply] using hsum p q
 
 theorem parabolicCutoffSpatialJet1_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Gauge.Euc n))}
+    {Q U : Set (ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))}
     {alpha Kchi Kdchi Ku Kdu Mchi Mdchi Mu Mdu : NNReal}
-    (chi : ParabolicPoint (Gauge.Euc n) → Real)
-    (dchi : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] Real)
-    (u : Real → Gauge.Euc n → F)
-    (du : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] F)
+    (chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (dchi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] F)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
     (hdchi : HolderWith Kdchi alpha (Q.domRestrict dchi))
     (hu : HolderWith Ku alpha
@@ -216,7 +216,7 @@ theorem parabolicCutoffSpatialJet1_holderWith_restrict_of_eq_zero_outside
     HolderWith (parabolicCutoffSpatialJet1HolderConst
       Kchi Kdchi Ku Kdu Mchi Mdchi Mu Mdu) alpha
       (Q.domRestrict (parabolicCutoffSpatialJet1 chi dchi u du)) := by
-  let L := ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F
+  let L := ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F
   have hfirst : HolderWith (Mchi * Kdu + Mdu * Kchi) alpha
       (Q.domRestrict (fun p ↦ chi p • du p)) :=
     holderWith_smul_of_eq_zero_outside chi du hchi hdu
@@ -236,17 +236,17 @@ theorem parabolicCutoffSpatialJet1_holderWith_restrict_of_eq_zero_outside
     add_assoc, edist_dist, L, ContinuousLinearMap.smulRightL_apply_apply] using hsum p q
 
 theorem parabolicCutoffSpatialJet2_holderWith_restrict
-    {Q : Set (ParabolicPoint (Gauge.Euc n))}
+    {Q : Set (ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))}
     {alpha Kchi Kdchi Kd2chi Ku Kdu Kd2u
       Mchi Mdchi Md2chi Mu Mdu Md2u : NNReal}
-    (chi : ParabolicPoint (Gauge.Euc n) → Real)
-    (dchi : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Gauge.Euc n) →
-      Gauge.Euc n →L[Real] Gauge.Euc n →L[Real] Real)
-    (u : Real → Gauge.Euc n → F)
-    (du : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Gauge.Euc n) →
-      Gauge.Euc n →L[Real] Gauge.Euc n →L[Real] F)
+    (chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (dchi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) →
+      BallInterior.Schauder.Gauge.Euc n →L[Real] BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) →
+      BallInterior.Schauder.Gauge.Euc n →L[Real] BallInterior.Schauder.Gauge.Euc n →L[Real] F)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
     (hdchi : HolderWith Kdchi alpha (Q.domRestrict dchi))
     (hd2chi : HolderWith Kd2chi alpha (Q.domRestrict d2chi))
@@ -265,12 +265,12 @@ theorem parabolicCutoffSpatialJet2_holderWith_restrict
       Mchi Mdchi Md2chi Mu Mdu Md2u) alpha
       (Q.domRestrict
         (parabolicCutoffSpatialJet2 chi dchi d2chi u du d2u)) := by
-  let L₁ := ContinuousLinearMap.smulRightL Real (Gauge.Euc n)
-    (Gauge.Euc n →L[Real] F)
-  let L₂ := ContinuousLinearMap.precompR (Gauge.Euc n)
-    (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)
-  let L₃ := ContinuousLinearMap.precompL (Gauge.Euc n)
-    (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)
+  let L₁ := ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n)
+    (BallInterior.Schauder.Gauge.Euc n →L[Real] F)
+  let L₂ := ContinuousLinearMap.precompR (BallInterior.Schauder.Gauge.Euc n)
+    (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)
+  let L₃ := ContinuousLinearMap.precompL (BallInterior.Schauder.Gauge.Euc n)
+    (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)
   have hfirst : HolderWith (Mchi * Kd2u + Md2u * Kchi) alpha
       (fun p : Q ↦ chi p.1 • d2u p.1) :=
     holderWith_smul_of_norm_le hchi hd2u
@@ -284,16 +284,16 @@ theorem parabolicCutoffSpatialJet2_holderWith_restrict
   have hthird : HolderWith (Mdchi * Kdu + Mdu * Kdchi) alpha
       (fun p : Q ↦ L₂ (dchi p.1) (du p.1)) := by
     apply holderWith_bilinear_of_opNorm_le_one L₂
-      ((ContinuousLinearMap.norm_precompR_le (Gauge.Euc n)
-        (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)).trans
+      ((ContinuousLinearMap.norm_precompR_le (BallInterior.Schauder.Gauge.Euc n)
+        (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)).trans
           ContinuousLinearMap.norm_smulRightL_le) hdchi hdu
     · exact fun p ↦ hdchiNorm p.1 p.2
     · exact fun p ↦ hduNorm p.1 p.2
   have hfourth : HolderWith (Md2chi * Ku + Mu * Kd2chi) alpha
       (fun p : Q ↦ L₃ (d2chi p.1) (u p.1.time p.1.space)) := by
     apply holderWith_bilinear_of_opNorm_le_one L₃
-      ((ContinuousLinearMap.norm_precompL_le (Gauge.Euc n)
-        (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)).trans
+      ((ContinuousLinearMap.norm_precompL_le (BallInterior.Schauder.Gauge.Euc n)
+        (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)).trans
           ContinuousLinearMap.norm_smulRightL_le) hd2chi hu
     · exact fun p ↦ hd2chiNorm p.1 p.2
     · exact fun p ↦ huNorm p.1 p.2
@@ -310,17 +310,17 @@ theorem parabolicCutoffSpatialJet2_holderWith_restrict
     Set.domRestrict_apply, Pi.add_apply, two_mul, add_assoc, edist_dist] using hall p q
 
 theorem parabolicCutoffSpatialJet2_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Gauge.Euc n))}
+    {Q U : Set (ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))}
     {alpha Kchi Kdchi Kd2chi Ku Kdu Kd2u
       Mchi Mdchi Md2chi Mu Mdu Md2u : NNReal}
-    (chi : ParabolicPoint (Gauge.Euc n) → Real)
-    (dchi : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Gauge.Euc n) →
-      Gauge.Euc n →L[Real] Gauge.Euc n →L[Real] Real)
-    (u : Real → Gauge.Euc n → F)
-    (du : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Gauge.Euc n) →
-      Gauge.Euc n →L[Real] Gauge.Euc n →L[Real] F)
+    (chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (dchi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) →
+      BallInterior.Schauder.Gauge.Euc n →L[Real] BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) →
+      BallInterior.Schauder.Gauge.Euc n →L[Real] BallInterior.Schauder.Gauge.Euc n →L[Real] F)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
     (hdchi : HolderWith Kdchi alpha (Q.domRestrict dchi))
     (hd2chi : HolderWith Kd2chi alpha (Q.domRestrict d2chi))
@@ -342,12 +342,12 @@ theorem parabolicCutoffSpatialJet2_holderWith_restrict_of_eq_zero_outside
       Mchi Mdchi Md2chi Mu Mdu Md2u) alpha
       (Q.domRestrict
         (parabolicCutoffSpatialJet2 chi dchi d2chi u du d2u)) := by
-  let L₁ := ContinuousLinearMap.smulRightL Real (Gauge.Euc n)
-    (Gauge.Euc n →L[Real] F)
-  let L₂ := ContinuousLinearMap.precompR (Gauge.Euc n)
-    (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)
-  let L₃ := ContinuousLinearMap.precompL (Gauge.Euc n)
-    (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)
+  let L₁ := ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n)
+    (BallInterior.Schauder.Gauge.Euc n →L[Real] F)
+  let L₂ := ContinuousLinearMap.precompR (BallInterior.Schauder.Gauge.Euc n)
+    (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)
+  let L₃ := ContinuousLinearMap.precompL (BallInterior.Schauder.Gauge.Euc n)
+    (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)
   have hfirst : HolderWith (Mchi * Kd2u + Md2u * Kchi) alpha
       (Q.domRestrict (fun p ↦ chi p • d2u p)) :=
     holderWith_smul_of_eq_zero_outside chi d2u hchi hd2u
@@ -362,8 +362,8 @@ theorem parabolicCutoffSpatialJet2_holderWith_restrict_of_eq_zero_outside
   have hthird : HolderWith (Mdchi * Kdu + Mdu * Kdchi) alpha
       (Q.domRestrict (fun p ↦ L₂ (dchi p) (du p))) := by
     apply holderWith_bilinear_of_opNorm_le_one_of_eq_zero_outside
-      L₂ ((ContinuousLinearMap.norm_precompR_le (Gauge.Euc n)
-        (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)).trans
+      L₂ ((ContinuousLinearMap.norm_precompR_le (BallInterior.Schauder.Gauge.Euc n)
+        (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)).trans
           ContinuousLinearMap.norm_smulRightL_le) dchi du hdchi hdu
     · exact hdchiNorm
     · exact hduNorm
@@ -371,8 +371,8 @@ theorem parabolicCutoffSpatialJet2_holderWith_restrict_of_eq_zero_outside
   have hfourth : HolderWith (Md2chi * Ku + Mu * Kd2chi) alpha
       (Q.domRestrict (fun p ↦ L₃ (d2chi p) (u p.time p.space))) := by
     apply holderWith_bilinear_of_opNorm_le_one_of_eq_zero_outside
-      L₃ ((ContinuousLinearMap.norm_precompL_le (Gauge.Euc n)
-        (ContinuousLinearMap.smulRightL Real (Gauge.Euc n) F)).trans
+      L₃ ((ContinuousLinearMap.norm_precompL_le (BallInterior.Schauder.Gauge.Euc n)
+        (ContinuousLinearMap.smulRightL Real (BallInterior.Schauder.Gauge.Euc n) F)).trans
           ContinuousLinearMap.norm_smulRightL_le) d2chi
         (fun p ↦ u p.time p.space) hd2chi hu
     · exact hd2chiNorm
@@ -391,12 +391,12 @@ theorem parabolicCutoffSpatialJet2_holderWith_restrict_of_eq_zero_outside
     Set.domRestrict_apply, Pi.add_apply, two_mul, add_assoc, edist_dist] using hall p q
 
 theorem parabolicCutoffTimeDerivative_holderWith_restrict
-    {Q : Set (ParabolicPoint (Gauge.Euc n))}
+    {Q : Set (ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))}
     {alpha Kchi KdtimeChi Ku KdtimeU
       Mchi MdtimeChi Mu MdtimeU : NNReal}
-    (chi dtimeChi : ParabolicPoint (Gauge.Euc n) → Real)
-    (u : Real → Gauge.Euc n → F)
-    (dtimeU : ParabolicPoint (Gauge.Euc n) → F)
+    (chi dtimeChi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (dtimeU : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → F)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
     (hdtimeChi : HolderWith KdtimeChi alpha (Q.domRestrict dtimeChi))
     (hu : HolderWith Ku alpha
@@ -425,12 +425,12 @@ theorem parabolicCutoffTimeDerivative_holderWith_restrict
     edist_dist] using hsum p q
 
 theorem parabolicCutoffTimeDerivative_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Gauge.Euc n))}
+    {Q U : Set (ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))}
     {alpha Kchi KdtimeChi Ku KdtimeU
       Mchi MdtimeChi Mu MdtimeU : NNReal}
-    (chi dtimeChi : ParabolicPoint (Gauge.Euc n) → Real)
-    (u : Real → Gauge.Euc n → F)
-    (dtimeU : ParabolicPoint (Gauge.Euc n) → F)
+    (chi dtimeChi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (dtimeU : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → F)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
     (hdtimeChi : HolderWith KdtimeChi alpha (Q.domRestrict dtimeChi))
     (hu : HolderWith Ku alpha
@@ -464,18 +464,18 @@ theorem parabolicCutoffTimeDerivative_holderWith_restrict_of_eq_zero_outside
     edist_dist] using hsum p q
 
 theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le
-    {Q : Set (ParabolicPoint (Gauge.Euc n))}
+    {Q : Set (ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))}
     {alpha Kchi KdtimeChi Kdchi Kd2chi Ku KdtimeU Kdu Kd2u
       Mchi MdtimeChi Mdchi Md2chi Mu MdtimeU Mdu Md2u : NNReal}
-    (chi dtimeChi : ParabolicPoint (Gauge.Euc n) → Real)
-    (dchi : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Gauge.Euc n) →
-      Gauge.Euc n →L[Real] Gauge.Euc n →L[Real] Real)
-    (u : Real → Gauge.Euc n → F)
-    (dtimeU : ParabolicPoint (Gauge.Euc n) → F)
-    (du : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Gauge.Euc n) →
-      Gauge.Euc n →L[Real] Gauge.Euc n →L[Real] F)
+    (chi dtimeChi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (dchi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) →
+      BallInterior.Schauder.Gauge.Euc n →L[Real] BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (dtimeU : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) →
+      BallInterior.Schauder.Gauge.Euc n →L[Real] BallInterior.Schauder.Gauge.Euc n →L[Real] F)
     (hchiSpatial : ∀ p ∈ Q, ∀ x,
       HasFDerivAt (fun y ↦ chi (parabolicPoint p.time y))
         (dchi (parabolicPoint p.time x)) x)
@@ -513,7 +513,7 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le
       parabolicCutoffC2HolderGaugeConst
         Kchi KdtimeChi Kdchi Kd2chi Ku KdtimeU Kdu Kd2u
         Mchi MdtimeChi Mdchi Md2chi Mu MdtimeU Mdu Md2u := by
-  let e := hessianCurryEquiv (Gauge.Euc n) F
+  let e := hessianCurryEquiv (BallInterior.Schauder.Gauge.Euc n) F
   let Cspatial : Nat → NNReal
     | 0 => Mchi * Mu
     | 1 => parabolicCutoffSpatialJet1SupConst Mchi Mdchi Mu Mdu
@@ -606,18 +606,18 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le
     zero_add] using hgauge
 
 theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Gauge.Euc n))}
+    {Q U : Set (ParabolicPoint (BallInterior.Schauder.Gauge.Euc n))}
     {alpha Kchi KdtimeChi Kdchi Kd2chi Ku KdtimeU Kdu Kd2u
       Mchi MdtimeChi Mdchi Md2chi Mu MdtimeU Mdu Md2u : NNReal}
-    (chi dtimeChi : ParabolicPoint (Gauge.Euc n) → Real)
-    (dchi : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Gauge.Euc n) →
-      Gauge.Euc n →L[Real] Gauge.Euc n →L[Real] Real)
-    (u : Real → Gauge.Euc n → F)
-    (dtimeU : ParabolicPoint (Gauge.Euc n) → F)
-    (du : ParabolicPoint (Gauge.Euc n) → Gauge.Euc n →L[Real] F)
-    (d2u : ParabolicPoint (Gauge.Euc n) →
-      Gauge.Euc n →L[Real] Gauge.Euc n →L[Real] F)
+    (chi dtimeChi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → Real)
+    (dchi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) →
+      BallInterior.Schauder.Gauge.Euc n →L[Real] BallInterior.Schauder.Gauge.Euc n →L[Real] Real)
+    (u : Real → BallInterior.Schauder.Gauge.Euc n → F)
+    (dtimeU : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) → BallInterior.Schauder.Gauge.Euc n →L[Real] F)
+    (d2u : ParabolicPoint (BallInterior.Schauder.Gauge.Euc n) →
+      BallInterior.Schauder.Gauge.Euc n →L[Real] BallInterior.Schauder.Gauge.Euc n →L[Real] F)
     (hchiSpatial : ∀ p ∈ Q, ∀ x,
       HasFDerivAt (fun y ↦ chi (parabolicPoint p.time y))
         (dchi (parabolicPoint p.time x)) x)
@@ -660,7 +660,7 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le_of_eq_zero_outside
       parabolicCutoffC2HolderGaugeConst
         Kchi KdtimeChi Kdchi Kd2chi Ku KdtimeU Kdu Kd2u
         Mchi MdtimeChi Mdchi Md2chi Mu MdtimeU Mdu Md2u := by
-  let e := hessianCurryEquiv (Gauge.Euc n) F
+  let e := hessianCurryEquiv (BallInterior.Schauder.Gauge.Euc n) F
   let Cspatial : Nat → NNReal
     | 0 => Mchi * Mu
     | 1 => parabolicCutoffSpatialJet1SupConst Mchi Mdchi Mu Mdu
@@ -793,14 +793,14 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-abbrev Schauder.Euc (n : Type*) := EuclideanSpace Real n
+abbrev BallInterior.Schauder.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
 
 def parabolicBallInteriorSchauderConst
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
     (alpha : NNReal) (aTime t₀ t₁ bTime r R : Real)
     (Ksource Kcomm Bsource Bcomm X : NNReal)
@@ -815,8 +815,8 @@ def parabolicBallInteriorSchauderConst
       X * parabolicMatrixFreezeSupConst omega) T
 
 def parabolicBallInteriorAbsorbedSchauderConst
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
     (alpha : NNReal) (aTime t₀ t₁ bTime r R : Real)
     (Ksource Kcomm Bsource Bcomm : NNReal)
@@ -833,8 +833,8 @@ def parabolicBallInteriorAbsorbedSchauderConst
 omit [Nonempty n] in
 theorem parabolicBallInteriorAbsorbedSchauderConst_add
     {alpha : NNReal} (halpha1 : alpha < 1)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
     (aTime t₀ t₁ bTime r R : Real)
     (Ksource₁ Ksource₂ Kcomm₁ Kcomm₂ Bsource₁ Bsource₂ Bcomm₁ Bcomm₂ : NNReal)
@@ -870,8 +870,8 @@ theorem parabolicBallInteriorAbsorbedSchauderConst_add
 omit [Nonempty n] in
 theorem parabolicBallInteriorAbsorbedSchauderConst_nnreal_mul
     (d alpha : NNReal)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
     (aTime t₀ t₁ bTime r R : Real)
     (Ksource Kcomm Bsource Bcomm : NNReal)
@@ -906,7 +906,7 @@ def parabolicBallCutoffOperatorCommutatorSupConst
     (parabolicBallCutoffSpatialFDeriv2SupConst r R) Mu
 
 def parabolicBallCutoffOperatorCommutatorHolderConst
-    (aTime t₀ t₁ bTime : Real) (center : Schauder.Euc n)
+    (aTime t₀ t₁ bTime : Real) (center : BallInterior.Schauder.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (A Ka : n → n → NNReal) (Kdu Ku Mdu Mu : NNReal) : NNReal :=
   parabolicCutoffOperatorCommutatorHolderConst A Ka
@@ -957,7 +957,7 @@ theorem parabolicBallCutoffOperatorCommutatorSupConst_nnreal_mul
 omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
   [NormedSpace Real F] [CompleteSpace F] in
 theorem parabolicBallCutoffOperatorCommutatorHolderConst_add
-    (aTime t₀ t₁ bTime : Real) (center : Schauder.Euc n)
+    (aTime t₀ t₁ bTime : Real) (center : BallInterior.Schauder.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R) (A Ka : n → n → NNReal)
     (Kdu₁ Kdu₂ Ku₁ Ku₂ Mdu₁ Mdu₂ Mu₁ Mu₂ : NNReal) :
     parabolicBallCutoffOperatorCommutatorHolderConst aTime t₀ t₁ bTime
@@ -982,7 +982,7 @@ theorem parabolicBallCutoffOperatorCommutatorHolderConst_add
 omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
   [NormedSpace Real F] [CompleteSpace F] in
 theorem parabolicBallCutoffOperatorCommutatorHolderConst_nnreal_mul
-    (d : NNReal) (aTime t₀ t₁ bTime : Real) (center : Schauder.Euc n)
+    (d : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInterior.Schauder.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R) (A Ka : n → n → NNReal)
     (Kdu Ku Mdu Mu : NNReal) :
     parabolicBallCutoffOperatorCommutatorHolderConst aTime t₀ t₁ bTime
@@ -1001,7 +1001,7 @@ theorem parabolicBallCutoffOperatorCommutatorHolderConst_nnreal_mul
     (parabolicBallCutoffSpatialFDeriv2SupConst r R) Mu
 
 def parabolicBallCutoffC2HolderGaugeConst
-    (aTime t₀ t₁ bTime : Real) (center : Schauder.Euc n)
+    (aTime t₀ t₁ bTime : Real) (center : BallInterior.Schauder.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Ku KdtimeU Kdu Kd2u Mu MdtimeU Mdu Md2u : NNReal) : NNReal :=
   parabolicCutoffC2HolderGaugeConst
@@ -1019,10 +1019,10 @@ def parabolicBallCutoffC2HolderGaugeConst
     Mu MdtimeU Mdu Md2u
 
 def parabolicVariableCoefficientBallInteriorSchauderConst
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : Schauder.Euc n)
+    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInterior.Schauder.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Ksource Ku KdtimeU Kdu Kd2u Bsource Mu MdtimeU Mdu Md2u : NNReal)
     (A Ka omega : n → n → NNReal) (T : Real) : NNReal :=
@@ -1039,10 +1039,10 @@ def parabolicVariableCoefficientBallInteriorSchauderConst
     Ka omega T
 
 def parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : Schauder.Euc n)
+    (alpha : NNReal) (aTime t₀ t₁ bTime : Real) (center : BallInterior.Schauder.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Ksource Kdu Ku Bsource Mdu Mu : NNReal)
     (A Ka omega : n → n → NNReal) (T : Real) : NNReal :=
@@ -1058,10 +1058,10 @@ def parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
 omit [Nonempty n] in
 theorem parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst_add
     {alpha : NNReal} (halpha1 : alpha < 1)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (aTime t₀ t₁ bTime : Real) (center : Schauder.Euc n)
+    (aTime t₀ t₁ bTime : Real) (center : BallInterior.Schauder.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Ksource₁ Ksource₂ Kdu₁ Kdu₂ Ku₁ Ku₂ Bsource₁ Bsource₂
       Mdu₁ Mdu₂ Mu₁ Mu₂ : NNReal)
@@ -1087,10 +1087,10 @@ theorem parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst_add
 omit [Nonempty n] in
 theorem parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst_nnreal_mul
     (d alpha : NNReal)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (aTime t₀ t₁ bTime : Real) (center : Schauder.Euc n)
+    (aTime t₀ t₁ bTime : Real) (center : BallInterior.Schauder.Euc n)
     {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (Ksource Kdu Ku Bsource Mdu Mu : NNReal)
     (A Ka omega : n → n → NNReal) (T : Real) :
@@ -1113,16 +1113,16 @@ theorem eParabolicC2HolderGaugeOn_parabolicBallCutoff_le
     (halpha1 : alpha ≤ 1)
     (aTime t₀ t₁ bTime : Real) (hat₀ : aTime < t₀)
     (ht₀t₁ : t₀ ≤ t₁) (ht₁b : t₁ < bTime)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (u dtimeU : Real → BoundedContinuousFunction (Schauder.Euc n) F)
-    (du : Real → BoundedContinuousFunction (Schauder.Euc n) (Schauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Schauder.Euc n)
-      (Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] F))
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n) F)
+    (du : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n) (BallInterior.Schauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n)
+      (BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ J, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : Schauder.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.Schauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (du s : Schauder.Euc n → Schauder.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.Schauder.Euc n → BallInterior.Schauder.Euc n →L[Real] F) (d2u s x) x)
     (huHolder : HolderWith Ku alpha
       ((parabolicCylinder J Set.univ).domRestrict
         (fun p ↦ u p.time p.space)))
@@ -1150,30 +1150,30 @@ theorem eParabolicC2HolderGaugeOn_parabolicBallCutoff_le
       parabolicBallCutoffC2HolderGaugeConst
         aTime t₀ t₁ bTime center hr hrR
         Ku KdtimeU Kdu Kd2u Mu MdtimeU Mdu Md2u := by
-  let Q := parabolicCylinder J (Set.univ : Set (Schauder.Euc n))
-  let chi : ParabolicPoint (Schauder.Euc n) → Real := fun p ↦
+  let Q := parabolicCylinder J (Set.univ : Set (BallInterior.Schauder.Euc n))
+  let chi : ParabolicPoint (BallInterior.Schauder.Euc n) → Real := fun p ↦
     parabolicBallCutoff
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         p.time p.space
-  let dtimeChi : ParabolicPoint (Schauder.Euc n) → Real := fun p ↦
+  let dtimeChi : ParabolicPoint (BallInterior.Schauder.Euc n) → Real := fun p ↦
     parabolicBallCutoffTimeDerivative
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         p.time p.space
-  let dchi : ParabolicPoint (Schauder.Euc n) → Schauder.Euc n →L[Real] Real := fun p ↦
+  let dchi : ParabolicPoint (BallInterior.Schauder.Euc n) → BallInterior.Schauder.Euc n →L[Real] Real := fun p ↦
     parabolicBallCutoffSpatialFDeriv
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         p.time p.space
-  let d2chi : ParabolicPoint (Schauder.Euc n) →
-      Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] Real := fun p ↦
+  let d2chi : ParabolicPoint (BallInterior.Schauder.Euc n) →
+      BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] Real := fun p ↦
     parabolicBallCutoffSpatialFDeriv2
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         p.time p.space
-  let dtimeUPoint : ParabolicPoint (Schauder.Euc n) → F := fun p ↦
+  let dtimeUPoint : ParabolicPoint (BallInterior.Schauder.Euc n) → F := fun p ↦
     dtimeU p.time p.space
-  let duPoint : ParabolicPoint (Schauder.Euc n) → Schauder.Euc n →L[Real] F := fun p ↦
+  let duPoint : ParabolicPoint (BallInterior.Schauder.Euc n) → BallInterior.Schauder.Euc n →L[Real] F := fun p ↦
     du p.time p.space
-  let d2uPoint : ParabolicPoint (Schauder.Euc n) →
-      Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] F := fun p ↦ d2u p.time p.space
+  let d2uPoint : ParabolicPoint (BallInterior.Schauder.Euc n) →
+      BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] F := fun p ↦ d2u p.time p.space
   have hchiSpatial : ∀ p ∈ Q, ∀ x,
       HasFDerivAt (fun y ↦ chi (parabolicPoint p.time y))
         (dchi (parabolicPoint p.time x)) x := by
@@ -1257,16 +1257,16 @@ theorem eParabolicC2HolderGaugeOn_parabolicBallCutoff_le_of_local_solution
     (halpha1 : alpha ≤ 1)
     (aTime t₀ t₁ bTime : Real) (hat₀ : aTime < t₀)
     (ht₀t₁ : t₀ ≤ t₁) (ht₁b : t₁ < bTime)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (u dtimeU : Real → BoundedContinuousFunction (Schauder.Euc n) F)
-    (du : Real → BoundedContinuousFunction (Schauder.Euc n) (Schauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Schauder.Euc n)
-      (Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] F))
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n) F)
+    (du : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n) (BallInterior.Schauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n)
+      (BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ J, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (u s : Schauder.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.Schauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ J, ∀ x,
-      HasFDerivAt (du s : Schauder.Euc n → Schauder.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.Schauder.Euc n → BallInterior.Schauder.Euc n →L[Real] F) (d2u s x) x)
     (huHolder : HolderWith Ku alpha
       ((parabolicCylinder J (Metric.ball center R)).domRestrict
         (fun p ↦ u p.time p.space)))
@@ -1294,31 +1294,31 @@ theorem eParabolicC2HolderGaugeOn_parabolicBallCutoff_le_of_local_solution
       parabolicBallCutoffC2HolderGaugeConst
         aTime t₀ t₁ bTime center hr hrR
         Ku KdtimeU Kdu Kd2u Mu MdtimeU Mdu Md2u := by
-  let Q := parabolicCylinder J (Set.univ : Set (Schauder.Euc n))
+  let Q := parabolicCylinder J (Set.univ : Set (BallInterior.Schauder.Euc n))
   let U := parabolicCylinder J (Metric.ball center R)
-  let chi : ParabolicPoint (Schauder.Euc n) → Real := fun p ↦
+  let chi : ParabolicPoint (BallInterior.Schauder.Euc n) → Real := fun p ↦
     parabolicBallCutoff
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         p.time p.space
-  let dtimeChi : ParabolicPoint (Schauder.Euc n) → Real := fun p ↦
+  let dtimeChi : ParabolicPoint (BallInterior.Schauder.Euc n) → Real := fun p ↦
     parabolicBallCutoffTimeDerivative
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         p.time p.space
-  let dchi : ParabolicPoint (Schauder.Euc n) → Schauder.Euc n →L[Real] Real := fun p ↦
+  let dchi : ParabolicPoint (BallInterior.Schauder.Euc n) → BallInterior.Schauder.Euc n →L[Real] Real := fun p ↦
     parabolicBallCutoffSpatialFDeriv
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         p.time p.space
-  let d2chi : ParabolicPoint (Schauder.Euc n) →
-      Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] Real := fun p ↦
+  let d2chi : ParabolicPoint (BallInterior.Schauder.Euc n) →
+      BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] Real := fun p ↦
     parabolicBallCutoffSpatialFDeriv2
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         p.time p.space
-  let dtimeUPoint : ParabolicPoint (Schauder.Euc n) → F := fun p ↦
+  let dtimeUPoint : ParabolicPoint (BallInterior.Schauder.Euc n) → F := fun p ↦
     dtimeU p.time p.space
-  let duPoint : ParabolicPoint (Schauder.Euc n) → Schauder.Euc n →L[Real] F := fun p ↦
+  let duPoint : ParabolicPoint (BallInterior.Schauder.Euc n) → BallInterior.Schauder.Euc n →L[Real] F := fun p ↦
     du p.time p.space
-  let d2uPoint : ParabolicPoint (Schauder.Euc n) →
-      Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] F := fun p ↦ d2u p.time p.space
+  let d2uPoint : ParabolicPoint (BallInterior.Schauder.Euc n) →
+      BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] F := fun p ↦ d2u p.time p.space
   have hUQ : U ⊆ Q := fun p hp ↦ ⟨hp.1, Set.mem_univ p.space⟩
   have hQU : Q ∩ U = U := Set.inter_eq_right.mpr hUQ
   have hchiSpatial : ∀ p ∈ Q, ∀ x,
@@ -1423,10 +1423,10 @@ theorem norm_parabolicBallCutoffOperatorCommutator_le
     {J : Set Real}
     (aTime t₀ t₁ bTime : Real) (hat₀ : aTime < t₀)
     (ht₀t₁ : t₀ ≤ t₁) (ht₁b : t₁ < bTime)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (u : Real → Schauder.Euc n → F)
-    (du : ParabolicPoint (Schauder.Euc n) → Schauder.Euc n →L[Real] F)
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (u : Real → BallInterior.Schauder.Euc n → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Euc n) → BallInterior.Schauder.Euc n →L[Real] F)
     (A : n → n → NNReal) (Mdu Mu : NNReal)
     (haNorm : ∀ i j p,
       p ∈ parabolicCylinder J Set.univ → ‖a i j p‖ ≤ A i j)
@@ -1434,7 +1434,7 @@ theorem norm_parabolicBallCutoffOperatorCommutator_le
       p ∈ parabolicCylinder J Set.univ → ‖du p‖ ≤ Mdu)
     (huNorm : ∀ p,
       p ∈ parabolicCylinder J Set.univ → ‖u p.time p.space‖ ≤ Mu)
-    (p : ParabolicPoint (Schauder.Euc n))
+    (p : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hp : p ∈ parabolicCylinder J Set.univ) :
     ‖parabolicCutoffOperatorCommutator a
       (fun q ↦ parabolicBallCutoffTimeDerivative
@@ -1485,10 +1485,10 @@ theorem parabolicBallCutoffOperatorCommutator_holderWith_restrict
     (halpha1 : alpha ≤ 1)
     (aTime t₀ t₁ bTime : Real) (hat₀ : aTime < t₀)
     (ht₀t₁ : t₀ ≤ t₁) (ht₁b : t₁ < bTime)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (u : Real → Schauder.Euc n → F)
-    (du : ParabolicPoint (Schauder.Euc n) → Schauder.Euc n →L[Real] F)
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (u : Real → BallInterior.Schauder.Euc n → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Euc n) → BallInterior.Schauder.Euc n →L[Real] F)
     (A Ka : n → n → NNReal) (Mdu Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha
       ((parabolicCylinder J Set.univ).domRestrict (a i j)))
@@ -1561,10 +1561,10 @@ theorem norm_parabolicBallCutoffOperatorCommutator_le_of_local_solution
     {J : Set Real}
     (aTime t₀ t₁ bTime : Real) (hat₀ : aTime < t₀)
     (ht₀t₁ : t₀ ≤ t₁) (ht₁b : t₁ < bTime)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (u : Real → Schauder.Euc n → F)
-    (du : ParabolicPoint (Schauder.Euc n) → Schauder.Euc n →L[Real] F)
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (u : Real → BallInterior.Schauder.Euc n → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Euc n) → BallInterior.Schauder.Euc n →L[Real] F)
     (A : n → n → NNReal) (Mdu Mu : NNReal)
     (haNorm : ∀ i j p,
       p ∈ parabolicCylinder J Set.univ → ‖a i j p‖ ≤ A i j)
@@ -1573,7 +1573,7 @@ theorem norm_parabolicBallCutoffOperatorCommutator_le_of_local_solution
     (huNorm : ∀ p,
       p ∈ parabolicCylinder J (Metric.ball center R) →
         ‖u p.time p.space‖ ≤ Mu)
-    (p : ParabolicPoint (Schauder.Euc n))
+    (p : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hp : p ∈ parabolicCylinder J Set.univ) :
     ‖parabolicCutoffOperatorCommutator a
       (fun q ↦ parabolicBallCutoffTimeDerivative
@@ -1588,7 +1588,7 @@ theorem norm_parabolicBallCutoffOperatorCommutator_le_of_local_solution
       u du p‖ ≤
         parabolicBallCutoffOperatorCommutatorSupConst
           aTime t₀ t₁ bTime r R A Mdu Mu := by
-  let Q := parabolicCylinder J (Set.univ : Set (Schauder.Euc n))
+  let Q := parabolicCylinder J (Set.univ : Set (BallInterior.Schauder.Euc n))
   let U := parabolicCylinder J (Metric.ball center R)
   apply norm_parabolicCutoffOperatorCommutator_le_of_eq_zero_outside
     (Q := Q) (U := U) a
@@ -1638,10 +1638,10 @@ theorem parabolicBallCutoffOperatorCommutator_holderWith_restrict_of_local_solut
     (halpha1 : alpha ≤ 1)
     (aTime t₀ t₁ bTime : Real) (hat₀ : aTime < t₀)
     (ht₀t₁ : t₀ ≤ t₁) (ht₁b : t₁ < bTime)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (u : Real → Schauder.Euc n → F)
-    (du : ParabolicPoint (Schauder.Euc n) → Schauder.Euc n →L[Real] F)
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (u : Real → BallInterior.Schauder.Euc n → F)
+    (du : ParabolicPoint (BallInterior.Schauder.Euc n) → BallInterior.Schauder.Euc n →L[Real] F)
     (A Ka : n → n → NNReal) (Mdu Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha
       ((parabolicCylinder J Set.univ).domRestrict (a i j)))
@@ -1672,7 +1672,7 @@ theorem parabolicBallCutoffOperatorCommutator_holderWith_restrict_of_local_solut
             aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
               q.time q.space)
           u du)) := by
-  let Q := parabolicCylinder J (Set.univ : Set (Schauder.Euc n))
+  let Q := parabolicCylinder J (Set.univ : Set (BallInterior.Schauder.Euc n))
   let U := parabolicCylinder J (Metric.ball center R)
   have hUQ : U ⊆ Q := fun p hp ↦ ⟨hp.1, Set.mem_univ p.space⟩
   have hQU : Q ∩ U = U := Set.inter_eq_right.mpr hUQ
@@ -1735,20 +1735,20 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_cutoff
     (haTime : 0 ≤ aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (ht₁T : t₁ ≤ T)
     (hT : 0 ≤ T) (hTS : T < S)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (Schauder.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (Schauder.Euc n) (Schauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Schauder.Euc n)
-      (Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.Schauder.Euc n) (BallInterior.Schauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n)
+      (BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : Schauder.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.Schauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : Schauder.Euc n → Schauder.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.Schauder.Euc n → BallInterior.Schauder.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) Set.univ).domRestrict
@@ -1807,21 +1807,21 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_cutoff
     aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
   let d2chi := parabolicBallCutoffSpatialFDeriv2
     aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (Schauder.Euc n))
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.Schauder.Euc n))
   let U := parabolicCylinder (Ioo t₀ t₁) (Metric.ball center r)
-  let W : Real → Schauder.Euc n → F := fun t x ↦ chi t x • u t x
+  let W : Real → BallInterior.Schauder.Euc n → F := fun t x ↦ chi t x • u t x
   have hchiTime : ∀ s ∈ Icc (0 : Real) S,
       HasDerivAt chi (dtimeChi s) s := by
     intro s _hs
     exact parabolicBallCutoff_hasDerivAt
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR s
   have hchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (chi s : Schauder.Euc n → Real) (dchi s x) x := by
+      HasFDerivAt (chi s : BallInterior.Schauder.Euc n → Real) (dchi s x) x := by
     intro s _hs x
     exact parabolicBallCutoff_hasFDerivAt
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR s x
   have hdchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (dchi s : Schauder.Euc n → Schauder.Euc n →L[Real] Real)
+      HasFDerivAt (dchi s : BallInterior.Schauder.Euc n → BallInterior.Schauder.Euc n →L[Real] Real)
         (d2chi s x) x := by
     intro s _hs x
     exact parabolicBallCutoffSpatialFDeriv_hasFDerivAt
@@ -1894,20 +1894,20 @@ theorem parabolic_ball_schauder_estimate_of_commutator_bounds_of_small_defect
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (Schauder.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (Schauder.Euc n) (Schauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Schauder.Euc n)
-      (Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.Schauder.Euc n) (BallInterior.Schauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n)
+      (BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : Schauder.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.Schauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : Schauder.Euc n → Schauder.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.Schauder.Euc n → BallInterior.Schauder.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) Set.univ).domRestrict
@@ -1968,10 +1968,10 @@ theorem parabolic_ball_schauder_estimate_of_commutator_bounds_of_small_defect
     aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
   let d2chi := parabolicBallCutoffSpatialFDeriv2
     aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (Schauder.Euc n))
-  let QT := parabolicCylinder (Ioc (0 : Real) T) (Set.univ : Set (Schauder.Euc n))
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.Schauder.Euc n))
+  let QT := parabolicCylinder (Ioc (0 : Real) T) (Set.univ : Set (BallInterior.Schauder.Euc n))
   let U := parabolicCylinder (Ioo t₀ t₁) (Metric.ball center r)
-  let W : Real → Schauder.Euc n → F := fun t x ↦ chi t x • u t x
+  let W : Real → BallInterior.Schauder.Euc n → F := fun t x ↦ chi t x • u t x
   have haTlt : aTime < T :=
     (hat₀.trans_le ht₀t₁).trans (ht₁b.trans hbT)
   have hT : 0 ≤ T := (haTime.trans haTlt).le
@@ -1982,12 +1982,12 @@ theorem parabolic_ball_schauder_estimate_of_commutator_bounds_of_small_defect
     exact parabolicBallCutoff_hasDerivAt
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR s
   have hchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (chi s : Schauder.Euc n → Real) (dchi s x) x := by
+      HasFDerivAt (chi s : BallInterior.Schauder.Euc n → Real) (dchi s x) x := by
     intro s _hs x
     exact parabolicBallCutoff_hasFDerivAt
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR s x
   have hdchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (dchi s : Schauder.Euc n → Schauder.Euc n →L[Real] Real)
+      HasFDerivAt (dchi s : BallInterior.Schauder.Euc n → BallInterior.Schauder.Euc n →L[Real] Real)
         (d2chi s x) x := by
     intro s _hs x
     exact parabolicBallCutoffSpatialFDeriv_hasFDerivAt
@@ -2026,7 +2026,7 @@ theorem parabolic_ball_schauder_estimate_of_commutator_bounds_of_small_defect
       exact zero_smul Real (u p.time x)
     unfold parabolicSpatialJet
     rw [hWZero]
-    change iteratedFDeriv Real j (fun _ : Schauder.Euc n ↦ (0 : F)) p.space = 0
+    change iteratedFDeriv Real j (fun _ : BallInterior.Schauder.Euc n ↦ (0 : F)) p.space = 0
     rw [iteratedFDeriv_fun_zero]
     rfl
   have htimeSupport : ∀ p,
@@ -2137,20 +2137,20 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_source
     (haTime : 0 ≤ aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (ht₁T : t₁ ≤ T)
     (hT : 0 ≤ T) (hTS : T < S)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (Schauder.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (Schauder.Euc n) (Schauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Schauder.Euc n)
-      (Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.Schauder.Euc n) (BallInterior.Schauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n)
+      (BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : Schauder.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.Schauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : Schauder.Euc n → Schauder.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.Schauder.Euc n → BallInterior.Schauder.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) Set.univ).domRestrict
@@ -2195,17 +2195,17 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_source
         (parabolicBallCutoffOperatorCommutatorSupConst
           aTime t₀ t₁ bTime r R A Mdu Mu)
         X Ka omega T := by
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (Schauder.Euc n))
-  let dtimeChi : ParabolicPoint (Schauder.Euc n) → Real := fun q ↦
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.Schauder.Euc n))
+  let dtimeChi : ParabolicPoint (BallInterior.Schauder.Euc n) → Real := fun q ↦
     parabolicBallCutoffTimeDerivative
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
-  let dchi : ParabolicPoint (Schauder.Euc n) → Schauder.Euc n →L[Real] Real := fun q ↦
+  let dchi : ParabolicPoint (BallInterior.Schauder.Euc n) → BallInterior.Schauder.Euc n →L[Real] Real := fun q ↦
     parabolicBallCutoffSpatialFDeriv
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
-  let d2chi : ParabolicPoint (Schauder.Euc n) →
-      Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] Real := fun q ↦
+  let d2chi : ParabolicPoint (BallInterior.Schauder.Euc n) →
+      BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] Real := fun q ↦
     parabolicBallCutoffSpatialFDeriv2
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
@@ -2243,20 +2243,20 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate
     (haTime : 0 ≤ aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (ht₁T : t₁ ≤ T)
     (hT : 0 ≤ T) (hTS : T < S)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (Schauder.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (Schauder.Euc n) (Schauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Schauder.Euc n)
-      (Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.Schauder.Euc n) (BallInterior.Schauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n)
+      (BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : Schauder.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.Schauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : Schauder.Euc n → Schauder.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.Schauder.Euc n → BallInterior.Schauder.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) Set.univ).domRestrict
@@ -2329,20 +2329,20 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_small_
     {aTime t₀ t₁ bTime S T : Real}
     (haTime : 0 < aTime) (hat₀ : aTime < t₀) (ht₀t₁ : t₀ ≤ t₁)
     (ht₁b : t₁ < bTime) (hbT : bTime < T) (hTS : T < S)
-    (center : Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → ParabolicPoint (Schauder.Euc n) → Real)
-    (p0 : ParabolicPoint (Schauder.Euc n))
+    (center : BallInterior.Schauder.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → ParabolicPoint (BallInterior.Schauder.Euc n) → Real)
+    (p0 : ParabolicPoint (BallInterior.Schauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u dtimeU : Real → BoundedContinuousFunction (Schauder.Euc n) F)
+    (u dtimeU : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (Schauder.Euc n) (Schauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Schauder.Euc n)
-      (Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] F))
+      BoundedContinuousFunction (BallInterior.Schauder.Euc n) (BallInterior.Schauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (BallInterior.Schauder.Euc n)
+      (BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Icc (0 : Real) S, HasDerivAt u (dtimeU s) s)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : Schauder.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : BallInterior.Schauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : Schauder.Euc n → Schauder.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : BallInterior.Schauder.Euc n → BallInterior.Schauder.Euc n →L[Real] F) (d2u s x) x)
     (huCont : Continuous u)
     (hsourceHolder : HolderWith Ksource alpha
       ((parabolicCylinder (Icc (0 : Real) S) Set.univ).domRestrict
@@ -2391,17 +2391,17 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_small_
       parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
         a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
         Ksource Kdu Ku Bsource Mdu Mu A Ka omega T := by
-  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (Schauder.Euc n))
-  let dtimeChi : ParabolicPoint (Schauder.Euc n) → Real := fun q ↦
+  let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInterior.Schauder.Euc n))
+  let dtimeChi : ParabolicPoint (BallInterior.Schauder.Euc n) → Real := fun q ↦
     parabolicBallCutoffTimeDerivative
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
-  let dchi : ParabolicPoint (Schauder.Euc n) → Schauder.Euc n →L[Real] Real := fun q ↦
+  let dchi : ParabolicPoint (BallInterior.Schauder.Euc n) → BallInterior.Schauder.Euc n →L[Real] Real := fun q ↦
     parabolicBallCutoffSpatialFDeriv
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space
-  let d2chi : ParabolicPoint (Schauder.Euc n) →
-      Schauder.Euc n →L[Real] Schauder.Euc n →L[Real] Real := fun q ↦
+  let d2chi : ParabolicPoint (BallInterior.Schauder.Euc n) →
+      BallInterior.Schauder.Euc n →L[Real] BallInterior.Schauder.Euc n →L[Real] Real := fun q ↦
     parabolicBallCutoffSpatialFDeriv2
       aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR
         q.time q.space

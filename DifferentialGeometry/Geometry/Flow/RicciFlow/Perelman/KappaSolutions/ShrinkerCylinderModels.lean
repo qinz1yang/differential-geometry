@@ -25,7 +25,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u uE uH
 
@@ -37,19 +37,19 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-private theorem cylinder_antipodal_scalar_one (x : CylinderAntipodalQuotient) :
+private theorem cylinder_antipodal_scalar_one (x : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderAntipodalQuotient) :
     metricScalarAt cylinderAntipodalQuotientMetric x = 1 := by
-  obtain ⟨y, rfl⟩ := cylinderAntipodalQuotientMap_surjective x
+  obtain ⟨y, rfl⟩ := DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_surjective x
   rw [← metricScalarAt_localPull cylinderAntipodalQuotientMetric
-    cylinderAntipodalQuotientMap cylinderAntipodalQuotientMap_isLocalDiffeomorph,
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph,
     localPullMetric_cylinderAntipodalQuotientMetric]
   exact roundThreeCylinderShrinkerMetric_scalarCurvature y
 
-private theorem cylinder_diagonal_scalar_one (x : DifferentialGeometry.Geometry.CylinderDiagonalQuotient) :
+private theorem cylinder_diagonal_scalar_one (x : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient) :
     metricScalarAt cylinderDiagonalQuotientMetric x = 1 := by
-  obtain ⟨y, rfl⟩ := cylinderDiagonalQuotientMap_surjective x
+  obtain ⟨y, rfl⟩ := DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_surjective x
   rw [← metricScalarAt_localPull cylinderDiagonalQuotientMetric
-    cylinderDiagonalQuotientMap cylinderDiagonalQuotientMap_isLocalDiffeomorph,
+    DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph,
     localPullMetric_cylinderDiagonalQuotientMetric]
   exact roundThreeCylinderShrinkerMetric_scalarCurvature y
 
@@ -57,17 +57,17 @@ theorem NoncompactShrinkerIsometryModels.scalar_eq_one
     {g : SmoothRiemannianMetric I L.M} {f : C^∞⟮I, L.M; ℝ⟯}
     (h : NoncompactShrinkerIsometryModels L g f) (x : L.M) : metricScalarAt g x = 1 := by
   rcases h with ⟨e, he, _hf⟩ | ⟨e, he, _hf⟩ | ⟨e, he, _hf⟩
-  · have hh := metricScalar_cross g e (e.symm x)
+  · have hh := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross g e (e.symm x)
     rw [e.apply_symm_apply, he] at hh
     exact hh.symm.trans (roundThreeCylinderShrinkerMetric_scalarCurvature _)
   · let d := cylinderAntipodalQuotientDiffeomorph.trans e
-    have hd : Diffeomorph.pullbackMetricCross g d = cylinderAntipodalQuotientMetric := by
-      rw [← Diffeomorph.pullbackMetricCross_trans, he,
+    have hd : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g d = cylinderAntipodalQuotientMetric := by
+      rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, he,
         cylinderAntipodalQuotientDiffeomorph_pullbackMetric]
-    have hh := metricScalar_cross g d (d.symm x)
+    have hh := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross g d (d.symm x)
     rw [d.apply_symm_apply, hd] at hh
     exact hh.symm.trans (cylinder_antipodal_scalar_one _)
-  · have hh := metricScalar_cross g e (e.symm x)
+  · have hh := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross g e (e.symm x)
     rw [e.apply_symm_apply, he] at hh
     exact hh.symm.trans (cylinder_diagonal_scalar_one _)
 
@@ -88,7 +88,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u uE uH
 
@@ -106,38 +106,38 @@ theorem NoncompactShrinkerIsometryModels.exists_shrinking_quotient_models
     (h : NoncompactShrinkerIsometryModels L (g 0) f)
     (hflow : ∀ t : ℝ, t ≤ 0 → ∀ x : L.M, ∀ v w : TangentSpace I x,
       (g t).inner x v w = (g 0).inner x v w - 2 * t * ricciTensor (g 0) x v w) :
-    (∃ d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M,
-      (∀ t : ℝ, ∀ ht : t ≤ 0, Diffeomorph.pullbackMetricCross (g t) d =
+    (∃ d : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, I⟯ L.M,
+      (∀ t : ℝ, ∀ ht : t ≤ 0, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) d =
         Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
-      ∀ x : SpatialNeckCylinder, f (d x) = 1 + x.2 ^ 2 / 4) ∨
-    (∃ d : (DifferentialGeometry.RealProjectivePlane × ℝ) ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M,
+      ∀ x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder, f (d x) = 1 + x.2 ^ 2 / 4) ∨
+    (∃ d : (DifferentialGeometry.RealProjectivePlane × ℝ) ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, I⟯ L.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0,
-        localPullMetric (Diffeomorph.pullbackMetricCross (g t)
-          (cylinderAntipodalQuotientDiffeomorph.trans d)) cylinderAntipodalQuotientMap
-          cylinderAntipodalQuotientMap_isLocalDiffeomorph =
+        localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t)
+          (cylinderAntipodalQuotientDiffeomorph.trans d)) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalQuotientMap
+          DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalQuotientMap_isLocalDiffeomorph =
             Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       ∀ x : DifferentialGeometry.RealProjectivePlane × ℝ, f (d x) = 1 + x.2 ^ 2 / 4) ∨
-    (∃ d : DifferentialGeometry.Geometry.CylinderDiagonalQuotient ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M,
+    (∃ d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, I⟯ L.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0,
-        localPullMetric (Diffeomorph.pullbackMetricCross (g t) d) cylinderDiagonalQuotientMap
-          cylinderDiagonalQuotientMap_isLocalDiffeomorph =
+        localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) d) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+          DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph =
             Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
-      ∀ x : DifferentialGeometry.Geometry.CylinderDiagonalQuotient,
+      ∀ x : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient,
         f (d x) = cylinderDiagonalQuotientPotential x) := by
   rcases h with ⟨d, hd, hf⟩ | ⟨d, hd, hf⟩ | ⟨d, hd, hf⟩
   · exact Or.inl ⟨d, fun t ht =>
-      pullbackMetric_eq_shrinkingCylinderMetric_of_affine_ricci g hflow d hd t ht, hf⟩
-  · have hzero : Diffeomorph.pullbackMetricCross (g 0)
+      DifferentialGeometry.Geometry.Metric.Cylinder.pullbackMetric_eq_shrinkingCylinderMetric_of_affine_ricci g hflow d hd t ht, hf⟩
+  · have hzero : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g 0)
         (cylinderAntipodalQuotientDiffeomorph.trans d) = cylinderAntipodalQuotientMetric :=
-      (Diffeomorph.pullbackMetricCross_trans ..).symm.trans
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans ..).symm.trans
         ((congrArg
-          (fun metric => Diffeomorph.pullbackMetricCross metric cylinderAntipodalQuotientDiffeomorph)
+          (fun metric => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross metric cylinderAntipodalQuotientDiffeomorph)
           hd).trans cylinderAntipodalQuotientDiffeomorph_pullbackMetric)
     exact Or.inr (Or.inl ⟨d, fun t ht =>
-      pullback_antipodalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_ricci
+      DifferentialGeometry.Geometry.Metric.Cylinder.pullback_antipodalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_ricci
         g hflow (cylinderAntipodalQuotientDiffeomorph.trans d) hzero t ht, hf⟩)
   · exact Or.inr (Or.inr ⟨d, fun t ht =>
-      pullback_diagonalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_ricci g hflow d hd t ht, hf⟩)
+      DifferentialGeometry.Geometry.Metric.Cylinder.pullback_diagonalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_ricci g hflow d hd t ht, hf⟩)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -158,8 +158,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -173,7 +173,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (L : PointedRiemannianManifold.{u, uE, uH} (I := I))
 
 local instance classifiedShrinkerTopology : TopologicalSpace L.M := L.topology
@@ -194,7 +194,7 @@ theorem noncompact_backward_three_shrinker_classification
     (hdim : Module.finrank ℝ E = 3)
     (hnoncompact : @NoncompactSpace F.M F.topology)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
     (hcomplete : MetricComplete (I := I) L) (hconnected : ConnectedSpace L.M)
     (f : C^∞⟮I, L.M; ℝ⟯) (hsoliton : gradientRicciSoliton (I := I) L.metric f 1)
     (hnonflat : ∃ x : L.M, metricScalarAt (I := I) L.metric x ≠ 0) :
@@ -204,11 +204,11 @@ theorem noncompact_backward_three_shrinker_classification
           (UniversalCover.liftedMetric (I := I) L.metric).inner (Psi (y, s))
               (mfderiv CI I Psi (y, s) (v, a)) (mfderiv CI I Psi (y, s) (w, b)) =
             2 * (gS).inner y v w + a * b) ∧
-        ProjectiveSpace.CylinderQuotientModels (I := I)
+        DifferentialGeometry.Topology.Covering.CylinderQuotientModels (I := I)
           (fun p : Cylinder => UniversalCover.proj (Psi p)) ∧
         ∀ p : L.M, DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) L.metric p = 0 := by
   let _ : ConnectedSpace L.M := hconnected
-  have hlimitNoncompact := pointedLimit_noncompact_of_connected_noncompact_sources Phi
+  have hlimitNoncompact := Convergence.pointedLimit_noncompact_of_connected_noncompact_sources Phi
     (fun _ => hF.connected) (fun _ => hnoncompact)
   let _ : NoncompactSpace L.M := hlimitNoncompact
   have hmetricComplete : RiemannianMetricComplete (I := I) L.metric := ⟨hcomplete⟩
@@ -234,7 +234,7 @@ theorem noncompact_backward_three_shrinker_classification
     exact ⟨Psi.symm u, congrArg (UniversalCover.proj : UniversalCover L.M → L.M)
       (Psi.apply_symm_apply u)⟩
   refine ⟨hlimitNoncompact, Psi, hproduct',
-    ProjectiveSpace.cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres, ?_⟩
+    DifferentialGeometry.Topology.Covering.cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres, ?_⟩
   let h : SmoothRiemannianMetric (𝓡 2) S := scaleMetric 2 (by norm_num) gS
   have hprod : ∀ (y : S) (s : ℝ) (v w : TangentSpace (𝓡 2) y) (a b : ℝ),
       (UniversalCover.liftedMetric (I := I) L.metric).inner (Psi (y, s))
@@ -243,7 +243,7 @@ theorem noncompact_backward_three_shrinker_classification
     intro y s v w a b
     simpa only [h, scaleMetric_inner] using hproduct' y s v w a b
   intro p
-  exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.cylinderCover_asymptoticVolumeRatio_eq_zero L.metric hdim h Psi hprod p
+  exact DifferentialGeometry.Geometry.Comparison.Volume.cylinderCover_asymptoticVolumeRatio_eq_zero L.metric hdim h Psi hprod p
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

@@ -17,7 +17,6 @@ open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology Interval NNReal
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -27,19 +26,19 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 theorem lChartAction_eq_kinetic_add_potential_of_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a : Real) (p : M) {L : Real} (hL : 0 ≤ L) (u : timeH1 E L)
     (htar : ∀ r ∈ Icc (0 : Real) L, u.toFun r ∈ (extChartAt I p).target)
     (hreg : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ D.carrier) :
     lChartAction S D T a p u =
       (∫ r in (0 : Real)..L, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) (S.family D) p
+        (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
           (T - (a + r) ^ 2, u.toFun r) (u.deriv r)) (u.deriv r)) +
       ∫ r in (0 : Real)..L, 2 * (a + r) ^ 2 *
         S.scalar (T - (a + r) ^ 2) ((extChartAt I p).symm (u.toFun r)) := by
@@ -58,17 +57,17 @@ theorem lChartAction_eq_kinetic_add_potential_of_carrier
     rintro _ ⟨r, hr, rfl⟩
     exact htar r hr
   let A : Real → E →L[Real] E := fun r ↦
-    (1 / 2 : Real) • chartGramOp (I := I) (S.family D) p (τ r, u.toFun r)
+    (1 / 2 : Real) • DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p (τ r, u.toFun r)
   have hpair : ContinuousOn (fun r ↦ (τ r, u.toFun r)) (Icc (0 : Real) L) :=
     hτc.prodMk u.continuousOn_toFun
   have hAc : ContinuousOn A (Icc (0 : Real) L) := by
-    have h := (chartGramOp_continuousOn_of_carrier (I := I) hMet hJreg p hKchart).comp hpair
+    have h := (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_continuousOn_of_carrier (I := I) hMet hJreg p hKchart).comp hpair
       fun r hr ↦ ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩
     exact (h.const_smul (1 / 2 : Real)).congr fun _ _ ↦ rfl
   have hAmeas : AEStronglyMeasurable A (timeMeasure L) := by
     simpa only [timeMeasure] using
       hAc.aestronglyMeasurable measurableSet_Icc
-  obtain ⟨C, hCraw⟩ := chartGramOp_bound_of_carrier (I := I) hMet hJreg hJc p
+  obtain ⟨C, hCraw⟩ := DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_bound_of_carrier (I := I) hMet hJreg hJc p
     hKchart hKc
   have hC : ∀ᵐ r ∂timeMeasure L, ‖A r‖ ≤ (C : Real) := by
     filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
@@ -114,8 +113,8 @@ theorem lChartAction_eq_kinetic_add_potential_of_carrier
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 theorem lRegularizedAction_eq_sum_lChartAction_of_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
@@ -206,8 +205,8 @@ theorem lRegularizedAction_eq_sum_lChartAction_of_carrier
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer_of_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
@@ -226,7 +225,7 @@ theorem lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer_of_carrier
       lRegularizedAction S T gamma a b ≤ lRegularizedAction S T delta a b)
     (i : Fin m) (hpos : t i.castSucc < t i.succ) :
     IsLocalMinOn (lChartAction S D T (t i.castSucc) (p i))
-      (sameTimeEnds (u i)) (u i) := by
+      (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u i)) (u i) := by
   classical
   let F : (j : Fin m) → timeH1 E (partitionIntervalLength t j) → Real :=
     fun j v => lChartAction S D T (t j.castSucc) (p j) v
@@ -241,7 +240,7 @@ theorem lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer_of_carrier
         (fun r => extChartAt I (p j) (alpha (t j.castSucc + r)))
         (Icc (0 : Real) (partitionIntervalLength t j)))}
   refine DifferentialGeometry.Analysis.Calculus.Variation.isLocalMinOn_of_isMinOn_additiveAction
-    (F := F) (A := A) (u := u) (i := i) (s := sameTimeEnds (u i)) (C1 := C1) ?_ ?_ ?_
+    (F := F) (A := A) (u := u) (i := i) (s := Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u i)) (C1 := C1) ?_ ?_ ?_
   · intro v
     rfl
   · intro v hv
@@ -313,7 +312,7 @@ theorem lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer_of_carrier
           dsimp only [eps]
           exact mul_div_cancel₀ d hc.ne'
     obtain ⟨gammaV, _hgammaV, hVa0, hVab, hsrcV, hrepV⟩ :=
-      Topology.Manifold.exists_continuous_curve_of_chartH1_segment_replacement (I := I) t htmono p gamma hgamma u hsrc hrep i hpos v
+      Analysis.Parabolic.TimeSobolev.Curve.exists_continuous_curve_of_chartH1_segment_replacement (I := I) t htmono p gamma hgamma u hsrc hrep i hpos v
         hvends (by simpa only [L] using hvtar)
     have hVa : gammaV a = gamma a := by
       rw [← ht0]

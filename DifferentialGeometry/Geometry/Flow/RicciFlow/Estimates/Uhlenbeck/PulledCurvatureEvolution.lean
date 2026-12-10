@@ -12,9 +12,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -25,19 +24,19 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem riemann_pullback_hasDerivWithinAt_of_evolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hRm : HasDerivWithinAt (fun s => S.rm04 s x)
-      (roughLap0SField (S.metric t) (S.rm04 t) x -
+      (DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x -
         ricciDrift (S.metric t) x) J t)
     (hι : ∀ v, HasDerivWithinAt (fun s => ι s v)
       (ricciSharp (I := I) (S.metric t) x (ι t v)) J t)
     (v : Fin 4 → F) :
     HasDerivWithinAt (fun s => S.rm04 s x (fun q => ι s (v q)))
-      (roughLap0SField (S.metric t) (S.rm04 t) x (fun q => ι t (v q)) -
+      (DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x (fun q => ι t (v q)) -
         2 * curvatureQuadraticCombination (S.metric t) (S.rm04 t) x
           (fun q => ι t (v q))) J t := by
   let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x
@@ -70,7 +69,7 @@ theorem riemann_pullback_hasDerivWithinAt_of_evolution
     rw [← hw, ricciDrift_apply]
     rfl
   apply hd.congr_deriv
-  change ((roughLap0SField (S.metric t) (S.rm04 t) x -
+  change ((DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x -
       (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x -
       ricciDrift (S.metric t) x) w +
       ∑ q : Fin 4, S.rm04 t x (Function.update w q (R (w q)))) = _
@@ -79,7 +78,7 @@ theorem riemann_pullback_hasDerivWithinAt_of_evolution
   ring
 
 theorem riemann_pullback_hasDerivWithinAt_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
@@ -87,14 +86,14 @@ theorem riemann_pullback_hasDerivWithinAt_of_ricci_ode
       (ricciSharp (I := I) (S.metric t) x (ι t v)) J t)
     (v : Fin 4 → F) :
     HasDerivWithinAt (fun s => S.rm04 s x (fun q => ι s (v q)))
-      (roughLap0SField (S.metric t) (S.rm04 t) x (fun q => ι t (v q)) -
+      (DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x (fun q => ι t (v q)) -
         2 * curvatureQuadraticCombination (S.metric t) (S.rm04 t) x
           (fun q => ι t (v q))) J t :=
   riemann_pullback_hasDerivWithinAt_of_evolution S t x ι
     (riemann_tensor_hasDerivAt_of_solution S hS t x).hasDerivWithinAt hι v
 
 theorem riemann_pullback_components_hasDerivWithinAt_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -109,7 +108,7 @@ theorem riemann_pullback_components_hasDerivWithinAt_of_ricci_ode
       (∑ k, h (b i) (b k) * hInv k j) = (if i = j then 1 else 0))
     (m : Fin 4 → Idx) :
     HasDerivWithinAt (fun s => S.rm04 s x (fun q => ι s (b (m q))))
-      (roughLap0SField (S.metric t) (S.rm04 t) x
+      (DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x
           (fun q => ι t (b (m q))) +
         2 * ((-bComp hInv (fun a b' c d => S.rm04 t x
               (vec4 (ι t (b a)) (ι t (b b')) (ι t (b c)) (ι t (b d))))
@@ -130,12 +129,12 @@ theorem riemann_pullback_components_hasDerivWithinAt_of_ricci_ode
   exact hderiv.congr_deriv (by ring)
 
 theorem riemann_pullback_tensor_hasDerivWithinAt_of_evolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hRm : HasDerivWithinAt (fun s => S.rm04 s x)
-      (roughLap0SField (S.metric t) (S.rm04 t) x -
+      (DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x -
         ricciDrift (S.metric t) x) J t)
     (hι : ∀ v, HasDerivWithinAt (fun s => ι s v)
@@ -144,7 +143,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_of_evolution
       (fun s => (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x (S.rm04 s x)).compContinuousLinearMap
         (fun _ => (ι s).toContinuousLinearMap))
       ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x
-        (roughLap0SField (S.metric t) (S.rm04 t) x -
+        (DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x -
           (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x)).compContinuousLinearMap
         (fun _ => (ι t).toContinuousLinearMap)) J t := by
   let b := (coordBasisAt (I := I) x).map (ι t).symm.toLinearEquiv
@@ -157,7 +156,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_of_evolution
     Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using hd
 
 theorem riemann_pullback_tensor_hasDerivWithinAt_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
@@ -167,7 +166,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_of_ricci_ode
       (fun s => (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x (S.rm04 s x)).compContinuousLinearMap
         (fun _ => (ι s).toContinuousLinearMap))
       ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x
-        (roughLap0SField (S.metric t) (S.rm04 t) x -
+        (DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x -
           (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x)).compContinuousLinearMap
         (fun _ => (ι t).toContinuousLinearMap)) J t :=
   riemann_pullback_tensor_hasDerivWithinAt_of_evolution S t x ι
@@ -180,7 +179,7 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -196,7 +195,7 @@ variable {V : M → Type*} [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace
 
 omit [I.Boundaryless] in
 private theorem rawBundleConnLap_pullback_riemann
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) 1
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι x).toContinuousLinearMap))
@@ -217,14 +216,14 @@ private theorem rawBundleConnLap_pullback_riemann
     (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top)
 
 theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_evolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) 1
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι t x).toContinuousLinearMap))
     (x : M)
     (hRm : HasDerivWithinAt (fun s => S.rm04 s x)
-      (roughLap0SField (S.metric t) (S.rm04 t) x -
+      (DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x -
         (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x -
         ricciDrift (S.metric t) x) J t)
     (hode : ∀ v, HasDerivWithinAt (fun s => ι s x v)
@@ -249,7 +248,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_evolution
   have hrough : rawBundleConnLap (S.metric t)
       ((leviCivitaConnection (S.metric t)).multilinear 4)
       (fun y => S.rm04 t y) x =
-      roughLap0SField (S.metric t) (S.rm04 t) x := by
+      DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x := by
     exact
       rawBundleConnLap_multilinear_eq_roughLap0SField (S.metric t)
         (S.rm04 t) x
@@ -257,7 +256,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_evolution
   rfl
 
 theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) 1
@@ -281,7 +280,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_ricci_ode
     (riemann_tensor_hasDerivAt_of_solution S hS t x).hasDerivWithinAt hode
 
 theorem riemann_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (t : D.RegularTime)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) 1
@@ -316,7 +315,7 @@ theorem riemann_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
   have hrough : rawBundleConnLap (S.metric t)
       ((leviCivitaConnection (S.metric t)).multilinear 4)
       (fun y => S.rm04 t y) x =
-      roughLap0SField (S.metric t) (S.rm04 t) x := by
+      DifferentialGeometry.Geometry.Operator.roughLap0SField (S.metric t) (S.rm04 t) x := by
     exact
       rawBundleConnLap_multilinear_eq_roughLap0SField (S.metric t)
         (S.rm04 t) x
@@ -324,7 +323,7 @@ theorem riemann_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
   rfl
 
 theorem exists_uhlenbeck_isometry_with_pulled_curvature_evolution
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D)
     {J : Set ℝ} {t₀ : ℝ} (hJ : J.OrdConnected) (ht₀ : t₀ ∈ J)
     (hJD : J ⊆ D.regular)
@@ -364,7 +363,7 @@ theorem exists_uhlenbeck_isometry_with_pulled_curvature_evolution
                 (S.rm04 t) x).compContinuousLinearMap
                   (fun _ => (ι t x).toContinuousLinearMap)) J t ∧
           ∀ (d : ℕ) (b : Module.Basis (Fin d) ℝ (V x)),
-            let hInv := basisInvMetric (S.metric t₀) x
+            let hInv := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (S.metric t₀) x
               (b.map (ι₀ x).toLinearEquiv)
             (∀ i j,
               (∑ k, hInv i k * h.inner x (b k) (b j)) = (if i = j then 1 else 0) ∧
@@ -398,12 +397,12 @@ theorem exists_uhlenbeck_isometry_with_pulled_curvature_evolution
   refine ⟨riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_ricci_ode S hS
     ⟨t, hJD ht⟩ ι hιt x (fun v => hderiv x v t ht), ?_⟩
   intro d b
-  let hInv := basisInvMetric (S.metric t₀) x (b.map (ι₀ x).toLinearEquiv)
+  let hInv := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (S.metric t₀) x (b.map (ι₀ x).toLinearEquiv)
   have hinv : ∀ i j,
       (∑ k, hInv i k * h.inner x (b k) (b j)) = (if i = j then 1 else 0) ∧
       (∑ k, h.inner x (b i) (b k) * hInv k j) = (if i = j then 1 else 0) := by
     intro i j
-    have hz := basisInvMetric_isInverse (I := I) (S.metric t₀) x
+    have hz := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (S.metric t₀) x
       (b.map (ι₀ x).toLinearEquiv) i j
     change (∑ k, hInv i k * (S.metric t₀).inner x
         (ι₀ x (b k)) (ι₀ x (b j))) = _ ∧

@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
+  DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Hyperbolic
@@ -137,8 +137,8 @@ private theorem isOpen_cuspDomain_hyperbolic : IsOpen cuspDomain := by
 theorem iterated_norm_congr (H : HyperbolicCusp) {s : ℕ}
     (A A' : (x : CuspHalfSpace) → Tensor0SSpace s halfCollarModel x)
     (hAA : ∀ z ∈ cuspDomain, A z = A' z) (k : ℕ) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
-    tensor0SFiberNorm H.metric p (s + k) (iteratedMetricCovariantDerivative H.metric s A k p) =
-      tensor0SFiberNorm H.metric p (s + k) (iteratedMetricCovariantDerivative H.metric s A' k p) := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm H.metric p (s + k) (iteratedMetricCovariantDerivative H.metric s A k p) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm H.metric p (s + k) (iteratedMetricCovariantDerivative H.metric s A' k p) := by
   let U : Opens CuspHalfSpace := ⟨cuspDomain, isOpen_cuspDomain_hyperbolic⟩
   have h1 := tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen H.metric
     U A k ⟨p, hp⟩

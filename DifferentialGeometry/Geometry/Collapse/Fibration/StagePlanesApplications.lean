@@ -10,16 +10,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN LocalChartAtlas.instMetricC
 
@@ -58,11 +56,11 @@ theorem FirstStagePlanes.model_graph_properties
   refine ⟨(A.prune a).contDiff.comp (by rw [A.model_eq a]; exact hsm), fun u => ?_,
     A.model_bounds a, A.model_tg a, fun u v => ?_, fun c hc u v => ?_⟩
   · change A.prune a (A.model a u) (.inl a) = _
-    rw [A.prune_eq a, A.model_eq a, blockRestrict_apply,
+    rw [A.prune_eq a, A.model_eq a, DifferentialGeometry.Geometry.Metric.blockRestrict_apply,
       ite_eq_left (firstKeep_own P.toLocalChartFamily P.zero a)]
     exact tcpModelGraph_own _ _ _ _ _ _ _ _ _ _ _ a rfl u
   · rw [hD, ContinuousLinearMap.comp_apply, A.prune_eq a, blockMarkerCLM_apply,
-      blockRestrict_apply]
+      DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
     split_ifs
     · rw [A.model_eq a, tcpModelGraph_scale_fderiv]
       rfl
@@ -85,8 +83,8 @@ theorem FirstStagePlanes.stage_plane_inputs
         A.plane x ≤ LinearMap.ker ((blockMarkerCLM
           (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
   ⟨A.toStagePlaneData.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 
@@ -105,8 +103,8 @@ theorem EdgeStagePlanes.stage_plane_inputs
         A.plane x ≤ LinearMap.ker ((blockMarkerCLM
           (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
   ⟨A.toStagePlaneData.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 
@@ -125,8 +123,8 @@ theorem SlimStagePlanes.stage_plane_inputs
         A.plane x ≤ LinearMap.ker ((blockMarkerCLM
           (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-              BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) :=
   ⟨A.toStagePlaneData.rsel_spec x₀ _ fun x => (A.rpre_spec x).2,
     fun x hx => (A.dimension x hx).2, A.small_pp⟩
 

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,30 +14,27 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartAtlas.instMetricSpaceNFamilyFibres
+attribute [local instance] Collapse.LocalChartAtlas.instMetricSpaceNFamilyFibres
 
-attribute [local instance] LocalChartAtlas.instChartedSpaceNFamilyFibres
+attribute [local instance] Collapse.LocalChartAtlas.instChartedSpaceNFamilyFibres
 
-attribute [local instance] LocalChartAtlas.instMetricSpaceCFamilyFibres
+attribute [local instance] Collapse.LocalChartAtlas.instMetricSpaceCFamilyFibres
 
 theorem simultaneous_interior_choice
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
@@ -53,7 +49,7 @@ theorem simultaneous_interior_choice
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -62,7 +58,7 @@ theorem simultaneous_interior_choice
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → b < bd₀ →
       ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} →
       ∀ ζ : ℝ, β 1 < ζ → ζ < 1 →
       ∃ εr δ' Λ' : ℝ, 0 < εr ∧ εr < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
       ∀ T : ℝ, 0 < T → 20 * Λ' ≤ T → ∀ e : ℝ, 0 < e → e < 1 / 40 →
@@ -72,27 +68,27 @@ theorem simultaneous_interior_choice
         (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
         (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
           ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+          ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
             curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+              A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
         (∀ i, ManifoldOrientation (𝓡 3) (X i) 3) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ i in atTop,
         ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
-        (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
-        ∃ P : LocalChartAtlasWithEdgeDisk (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
+        (∀ p, Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+        ∃ P : Collapse.LocalChartAtlasWithEdgeDisk (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
           σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V,
             (∀ c (hc : c ∈ P.zero.centres), ∀ y ∈ ball c (400 * (P.zero.zero c hc).radius),
               SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * ((P.zero.zero c hc).radius)⁻¹ ^ 2))) ∧
             (∀ c (hc : c ∈ P.zero.centres), ∀ q, (P.zero.zero c hc).radius / 10 ≤ dist c q →
               dist c q ≤ 10 * (P.zero.zero c hc).radius →
-              @HasEuclideanSplitting.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q 1
+              @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q 1
                 (β 1) ∧
-              @splittingRank.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0) ∧
+              @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.splittingRank.{0, 0} (X i) ((mX i).rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0) ∧
             (∀ c (hc : c ∈ P.zero.centres), ∀ q, (P.zero.zero c hc).radius / 10 ≤ dist c q →
               dist c q ≤ 10 * (P.zero.zero c hc).radius →
               ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
@@ -113,18 +109,18 @@ theorem simultaneous_interior_choice
               let η := (P.zero.zero c hc).radial
               let mr := (mX i).rescale R⁻¹ (inv_pos.mpr hR)
               let gr := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (g i)
-              let hmr := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i)
+              let hmr := DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i)
                 (hmetric i) hR
               let := mr.rescale lam hlam
               letI := (mr.rescale_completeSpace_iff lam hlam).mpr
                 (((mX i).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr
                   (@complete_of_compact (X i) (mX i).toUniformSpace _))
-              letI := radialScaledBundle gr lam hlam
+              letI := Collapse.radialScaledBundle gr lam hlam
               letI  : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
-              letI := radialScaledManifold (m := mr) gr hmr lam hlam
+              letI := Collapse.radialScaledManifold (m := mr) gr hmr lam hlam
               let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
               let ψ := fun x => lam * (η x - η q)
-              ∃ hEnorm : IsMetricNorm h,
+              ∃ hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h,
                 ∃ (Zf : Type) (mZ : MetricSpace Zf), letI := mZ
                   ∃ (z : Zf) (κ : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)),
                   (∀ x, (κ.toFun x).fst = lam *
@@ -173,7 +169,7 @@ theorem simultaneous_interior_choice
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   have hEA := h β hβ2 hβ1 hβ1b hβone hβ3
   obtain ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5, h5⟩ :=
-    exists_uniform_zeroModelFamily_with_radialCutoffs hβ1 hβone hβζ hζone
+    Collapse.exists_uniform_zeroModelFamily_with_radialCutoffs hβ1 hβone hβζ hζone
   refine ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5,
     fun T hT hTΛ e he he1 Lmax hLmax X _ _ _ _ g hmetric α hα hstand hder hor => ?_⟩
   obtain ⟨V, hTV, δ, hδ0, hδδ', h5⟩ := h5 T hT hTΛ e he he1 X g hmetric
@@ -194,4 +190,4 @@ theorem simultaneous_interior_choice
     zero := Z
     edgeDisk := hDisk }, hZ⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

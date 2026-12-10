@@ -17,7 +17,7 @@ noncomputable section
 open Set Filter Topology Metric
 open scoped NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {X : Type*} [MetricSpace X] {Φ : ℝ → X → X} {η : X → ℝ} {U : Set X} {a b κ : ℝ}
 
@@ -167,7 +167,7 @@ theorem locallyLipschitz_hittingTime_comp (hΦ : Continuous (fun p : ℝ × X =>
     _ ≤ K * (Kσ * dist w w') := mul_le_mul_of_nonneg_left h2 K.coe_nonneg
     _ = ↑(K * Kσ) * dist w w' := by push_cast; ring
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 end LipschitzHittingTime
@@ -179,15 +179,15 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -216,14 +216,14 @@ theorem locallyLipschitz_of_contMDiff_prod_finite [NeZero (Module.finrank ℝ E)
     rwa [ModelWithCorners.Boundaryless.range_eq_univ, contDiffWithinAt_univ] at h2
   obtain ⟨K₁, T, hT, hlip⟩ := hG.exists_lipschitzOnWith
   obtain ⟨c₀, hc₀, hc₀N⟩ :=
-    DifferentialGeometry.Geometry.Collapse.exists_mul_norm_le_finiteMetricSeminormAt g x₀
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_mul_norm_le_finiteMetricSeminormAt g x₀
   obtain ⟨r₀, hr₀, hr₀src, hchart⟩ :=
     g.exists_ball_finiteSeminormAt_chart_sub_le hr hnorm x₀
       (κ := 2) one_lt_two
   obtain ⟨ρ, hρ, hρtgt, hsymm⟩ :=
-    DifferentialGeometry.Geometry.Collapse.exists_ball_dist_chart_symm_le_finite g hnorm y₀
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_ball_dist_chart_symm_le_finite g hnorm y₀
       (κ := 2) one_lt_two
-  set C₂ := Real.sqrt ‖DifferentialGeometry.Geometry.Collapse.finiteMetricFormAt g y₀‖ with hC₂
+  set C₂ := Real.sqrt ‖DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finiteMetricFormAt g y₀‖ with hC₂
   have hFc : ContinuousAt F (t₀, x₀) := hFat.1
   have hψc : ContinuousAt (fun q => ψ (F q)) (t₀, x₀) :=
     (continuousAt_extChartAt y₀).comp hFc
@@ -249,7 +249,7 @@ theorem locallyLipschitz_of_contMDiff_prod_finite [NeZero (Module.finrank ℝ E)
     have h := hsymm _ hq2 _ hq2'
     rw [ψ.left_inv hq3, ψ.left_inv hq3'] at h
     refine h.trans ?_
-    have := DifferentialGeometry.Geometry.Collapse.finiteMetricSeminormAt_le_mul_norm g y₀
+    have := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finiteMetricSeminormAt_le_mul_norm g y₀
       (ψ (F q) - ψ (F q'))
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left this (by norm_num)
@@ -336,4 +336,4 @@ theorem exists_outward_band_field_lipschitz [NeZero (Module.finrank ℝ E)] [Sig
       (locallyLipschitz_of_contMDiff_prod_finite g hr hnorm hΦ1) hσ hσband hs,
     e, he1⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -129,7 +129,7 @@ theorem CompactCutFrame.faceArc_subset_outerFace_iff
       exact hoV
     have hoBd := source_subset_boundary_of_ne hcut hoV' (by simp)
     obtain ⟨f, g, -, -, -, -, -, -, -, hall⟩ :=
-      CompactSourceFaceProbe.vertex_ball_boundary_thin hcut a.1.2 (.faceArc a) rfl hABd
+      PiecewiseLinear.vertex_ball_boundary_thin hcut a.1.2 (.faceArc a) rfl hABd
     have hA := hall (.patch (p t ht)) rfl (hAp t ht) (hpBd t ht)
     have hB := hall (.patch (p u hu)) rfl (hAp u hu) (hpBd u hu)
     have hO := hall (.outerFace o) rfl hAO hoBd
@@ -145,7 +145,7 @@ theorem CompactCutFrame.faceArc_subset_outerFace_iff
   · rintro ⟨hwo, hs⟩
     obtain ⟨t, ht⟩ := hex a.1.1
     obtain ⟨f, g, hfg, hdf, hdg, hAf, hf, hAg, hg, hall⟩ :=
-      CompactSourceFaceProbe.vertex_ball_boundary_thin hcut a.1.2 (.faceArc a) rfl hABd
+      PiecewiseLinear.vertex_ball_boundary_thin hcut a.1.2 (.faceArc a) rfl hABd
     obtain ⟨c, hcP, hdc, hAc, hcBd⟩ : ∃ c : CompactLabelOf K K',
         c ≠ .patch (p t ht) ∧ boundedDim c = 2 ∧
           src (.faceArc a) ⊆ src c ∧ src c ⊆ srcBd (.vertexBall a.1.2) := by
@@ -211,7 +211,7 @@ theorem CompactCutFrame.markedPoint_subset_outerArc_iff
     by_contra hs
     obtain ⟨t, u, htu, ht, hu⟩ := hcut.exists_tetra_pair_of_not_boundary_triangle p.1.1 hs
     obtain ⟨f, g, -, -, -, -, -, -, -, hall⟩ :=
-      CompactSourceFaceProbe.split_disk_boundary_thin hcut p.1.2 p (hPQ.trans hQBd)
+      PiecewiseLinear.split_disk_boundary_thin hcut p.1.2 p (hPQ.trans hQBd)
     have hA := hall (.edgeArc (i t ht)) rfl (hPi t ht) (hiBd t ht)
     have hB := hall (.edgeArc (i u hu)) rfl (hPi u hu) (hiBd u hu)
     have hO := hall (.outerArc q) rfl hPQ hQBd
@@ -227,7 +227,7 @@ theorem CompactCutFrame.markedPoint_subset_outerArc_iff
   · rintro ⟨he, hs⟩
     obtain ⟨t, ht⟩ := hex p.1.1
     obtain ⟨f, g, hfg, hdf, hdg, hPf, hf, hPg, hg, hall⟩ :=
-      CompactSourceFaceProbe.split_disk_boundary_thin hcut p.1.2 p ((hPi t ht).trans (hiBd t ht))
+      PiecewiseLinear.split_disk_boundary_thin hcut p.1.2 p ((hPi t ht).trans (hiBd t ht))
     obtain ⟨c, hci, hdc, hPc, hcBd⟩ : ∃ c : CompactLabelOf K K',
         c ≠ .edgeArc (i t ht) ∧ boundedDim c = 1 ∧
           src (.markedPoint p) ⊆ src c ∧ src c ⊆ srcBd (.splitDisk p.1.2) := by

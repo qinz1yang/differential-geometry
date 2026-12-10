@@ -8,8 +8,6 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamo
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Calculus
   (angular_hasDerivAt_zero image_radialDist_le_intervalIntegral_of_slope_le psd_sqrt_lipschitz)
 
@@ -18,13 +16,10 @@ noncomputable section
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Exponential.GaussLemma
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -39,8 +34,8 @@ private lemma real_eq_zero_of_sqrt_eq_zero {y : ℝ} (hy : 0 ≤ y) (h : Real.sq
 
 section RadialMinimizerConvention
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
@@ -127,24 +122,24 @@ variable [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)]
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem radialDist_endpoint_le_pathELength
     (g : SmoothRiemannianMetric I M) (p : M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b) (hγa : γ a = p)
     (hγ : CMDiff[Set.Icc a b] 1 γ)
     (hsrc : ∀ t ∈ Set.Icc a b,
-      γ t ∈ (NormalCoordinates.normalChartAt (I := I) g p).source)
+      γ t ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).source)
     (hbball : ∀ t ∈ Set.Icc a b,
-      ‖NormalCoordinates.normalChartAt (I := I) g p (γ t)‖ <
+      ‖Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t)‖ <
         expMapC2Radius (I := I) g p)
     (hdom : ∀ t ∈ Set.Icc a b,
       (show TangentSpace I p from
-          NormalCoordinates.normalChartAt (I := I) g p (γ t))
+          Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t))
         ∈ expDomain (I := I) g p) :
     ENNReal.ofReal (Real.sqrt
-        (g.inner p (NormalCoordinates.normalChartAt (I := I) g p (γ b))
-          (NormalCoordinates.normalChartAt (I := I) g p (γ b)))) ≤
+        (g.inner p (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ b))
+          (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ b)))) ≤
       pathELength I γ a b := by
   classical
-  set ψ := NormalCoordinates.normalChartAt (I := I) g p with hψ_def
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g p with hψ_def
   set B : E →L[ℝ] E →L[ℝ] ℝ := g.inner p with hB_def
   have hBsym : ∀ x y : E, B x y = B y x := g.symm p
   have hBnn : ∀ x : E, 0 ≤ B x x := fun x => by
@@ -160,13 +155,13 @@ private theorem radialDist_endpoint_le_pathELength
     with hφ_def
   have hγcont : ContinuousOn γ (Set.Icc a b) := hγ.continuousOn
   have hψcont : ContinuousOn ψ ψ.source :=
-    ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
+    ((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
   have hccont : ContinuousOn c (Set.Icc a b) := hψcont.comp hγcont hsrc
   have hρc : ContinuousOn ρ (Set.Icc a b) :=
     ((psd_sqrt_lipschitz B hBsym hBnn).continuous.comp_continuousOn hccont)
   have hca : c a = 0 := by
     rw [hc_def]; simp only; rw [hγa, hψ_def]
-    exact NormalCoordinates.normalChartAt_centre (I := I) g p
+    exact Comparison.NormalCoordinates.normalChartAt_centre (I := I) g p
   have hρa : ρ a ≤ 0 := by
     rw [hρ_def]; simp only [hca, map_zero, Real.sqrt_zero, le_refl]
   have hρb : ρ b = Real.sqrt (g.inner p (ψ (γ b)) (ψ (γ b))) := rfl
@@ -191,7 +186,7 @@ private theorem radialDist_endpoint_le_pathELength
   have hφc : ContinuousOn φ (Set.Icc a b) := by
     rw [hφ_def]
     exact Real.continuous_sqrt.comp_continuousOn
-      (Variation.continuousOn_g_inner_along_curve (I := I) g hVelocity hVelocity)
+      (Comparison.Variation.SecondVariation.continuousOn_g_inner_along_curve (I := I) g hVelocity hVelocity)
   have hφnn : ∀ t ∈ Set.Icc a b, 0 ≤ φ t := fun t _ => Real.sqrt_nonneg _
   have hφint : MeasureTheory.IntegrableOn φ (Set.Icc a b) MeasureTheory.volume :=
     hφc.integrableOn_compact isCompact_Icc
@@ -216,7 +211,7 @@ private theorem radialDist_endpoint_le_pathELength
       have hγdiff : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ (Set.Icc a b) x :=
         (hγ.mdifferentiableOn (by norm_num)) x hxIcc
       have hψdiff : MDifferentiableWithinAt I 𝓘(ℝ, E) ψ ψ.source (γ x) :=
-        ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
+        ((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
           one_ne_zero (γ x) (hsrc x hxIcc)
       have hcomp : MDifferentiableWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c (Set.Icc a b) x :=
         hψdiff.comp x hγdiff (fun t ht => hsrc t ht)
@@ -262,9 +257,9 @@ private theorem radialDist_endpoint_le_pathELength
         have hγx_p : γ x = p := by
           have hcx' : ψ (γ x) = 0 := hcx
           have hpsrc : p ∈ ψ.source := by
-            rw [hψ_def]; exact NormalCoordinates.normalChartAt_source (I := I) g p
+            rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_source (I := I) g p
           have hψp : ψ p = 0 := by
-            rw [hψ_def]; exact NormalCoordinates.normalChartAt_centre (I := I) g p
+            rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_centre (I := I) g p
           exact ψ.injOn (hsrc x hxIcc) hpsrc (by rw [hcx', hψp])
         have hcv_eq : cv = mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc a b) x 1 := by
           rw [hcv_def]
@@ -274,7 +269,7 @@ private theorem radialDist_endpoint_le_pathELength
           have hγdiff : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ (Set.Icc a b) x :=
             (hγ.mdifferentiableOn (by norm_num)) x hxIcc
           have hψdiff : MDifferentiableWithinAt I 𝓘(ℝ, E) ψ ψ.source (γ x) :=
-            ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
+            ((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
               one_ne_zero (γ x) (hsrc x hxIcc)
           have hchain := mfderivWithin_comp (I := 𝓘(ℝ, ℝ)) (I' := I) (I'' := 𝓘(ℝ, E))
             (f := γ) (g := ψ) (s := Set.Icc a b) (u := ψ.source) x hψdiff hγdiff
@@ -283,9 +278,9 @@ private theorem radialDist_endpoint_le_pathELength
           rw [hcomp_eq, hchain]
           simp only [Function.comp_apply]
           have hsource_nhds : ψ.source ∈ nhds (γ x) :=
-            (NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc x hxIcc)
+            (Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc x hxIcc)
           rw [mfderivWithin_of_mem_nhds hsource_nhds, hγx_p,
-            NormalCoordinates.mfderiv_normalChartAt_self]
+            Comparison.NormalCoordinates.mfderiv_normalChartAt_self]
           rfl
         simp only [hφ_def]
         rw [hcv_eq, hγx_p, hB_def]; rfl
@@ -298,9 +293,9 @@ private theorem radialDist_endpoint_le_pathELength
       have hγdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ x :=
         ((hγ.mdifferentiableOn (by norm_num)) x hxIcc).mdifferentiableAt hmem
       have hψdiff : MDifferentiableAt I 𝓘(ℝ, E) ψ (γ x) :=
-        (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
+        (((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
           one_ne_zero (γ x) (hsrc x hxIcc)).mdifferentiableAt
-          ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc x hxIcc))
+          ((Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc x hxIcc))
       have hcdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c x := hψdiff.comp x hγdiff
       set cv₂ : E := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c x 1 with hcv₂_def
       have hcHDA : HasDerivAt c cv₂ x := by
@@ -364,17 +359,17 @@ private theorem mfderiv_expMap_injective_of_norm_lt_radius
       (mfderiv 𝓘(ℝ, E) I
         (fun y : E => (expMap (I := I) g p (show TangentSpace I p from y) : M)) u) := by
   classical
-  set Φ := NormalCoordinates.expMapDiffeo (I := I) g p with hΦ_def
-  set ψ := NormalCoordinates.normalChartAt (I := I) g p with hψ_def
+  set Φ := Comparison.NormalCoordinates.expMapDiffeo (I := I) g p with hΦ_def
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g p with hψ_def
   have hsrc : u ∈ Φ.source := by
     have := ball_subset_normalChartAt_target (I := I) g p hu
-    rw [NormalCoordinates.normalChartAt_target_eq] at this
+    rw [Comparison.NormalCoordinates.normalChartAt_target_eq] at this
     exact this
   have hΦ_exp : Φ =ᶠ[nhds u]
       (fun y : E => (expMap (I := I) g p (show TangentSpace I p from y) : M)) := by
     refine Filter.eventuallyEq_of_mem (Φ.open_source.mem_nhds hsrc) ?_
     intro y hy
-    exact NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p hy
+    exact Comparison.NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p hy
   set A : E →L[ℝ] TangentSpace I (expMap (I := I) g p (show TangentSpace I p from u)) :=
     mfderiv 𝓘(ℝ, E) I
       (fun y : E => (expMap (I := I) g p (show TangentSpace I p from y) : M)) u with hA_def
@@ -383,7 +378,7 @@ private theorem mfderiv_expMap_injective_of_norm_lt_radius
     ext w
     rfl
   have hΦu : Φ u = expMap (I := I) g p (show TangentSpace I p from u) :=
-    NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p hsrc
+    Comparison.NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p hsrc
   have hψΦ_id : (ψ ∘ Φ) =ᶠ[nhds u] (_root_.id : E → E) := by
     refine Filter.eventuallyEq_of_mem (Φ.open_source.mem_nhds hsrc) ?_
     intro y hy
@@ -393,12 +388,12 @@ private theorem mfderiv_expMap_injective_of_norm_lt_radius
     (Φ.contMDiffOn_toFun.mdifferentiableOn one_ne_zero u hsrc).mdifferentiableAt
       (Φ.open_source.mem_nhds hsrc)
   have hΦu_target : Φ u ∈ ψ.source := by
-    rw [hψ_def, NormalCoordinates.normalChartAt_source_eq]
+    rw [hψ_def, Comparison.NormalCoordinates.normalChartAt_source_eq]
     exact Φ.map_source hsrc
   have hψ_diff : MDifferentiableAt I 𝓘(ℝ, E) ψ (Φ u) :=
-    (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
+    (((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
       one_ne_zero (Φ u) hΦu_target).mdifferentiableAt
-      ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds hΦu_target)
+      ((Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds hΦu_target)
   have hchain := mfderiv_comp (I := 𝓘(ℝ, E)) (I' := I) (I'' := 𝓘(ℝ, E))
     (f := Φ) (g := ψ) (x := u) hψ_diff hΦ_diff
   have hid : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (ψ ∘ Φ) u
@@ -418,15 +413,15 @@ private theorem mfderiv_expMap_injective_of_norm_lt_radius
 
 theorem normalBall_radial_length_le_riemannianEDist
     (g : SmoothRiemannianMetric I M) (p : M) {v : E}
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hball : v ∈ (NormalCoordinates.normalChartAt (I := I) g p).target)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hball : v ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).target)
     (hsmall_g : Real.sqrt (g.inner p v v) < metricCoerciveExpRadius (I := I) g p) :
     ENNReal.ofReal (Real.sqrt (g.inner p v v)) ≤
       riemannianEDist I p
         (expMap (I := I) g p (show TangentSpace I p from v)) := by
   set q := expMap (I := I) g p (show TangentSpace I p from v) with hq_def
   classical
-  set ψ := NormalCoordinates.normalChartAt (I := I) g p with hψ_def
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g p with hψ_def
   set S : ℝ := Real.sqrt (g.inner p v v) with hS_def
   have hS_nn : 0 ≤ S := Real.sqrt_nonneg _
   set Rₑ : ℝ := expMapC2Radius (I := I) g p with hRₑ_def
@@ -450,18 +445,18 @@ theorem normalBall_radial_length_le_riemannianEDist
   have hγ1' : γ 1 = q := by simp [hq_def, hγ1]
   set hM : M → ℝ := fun x => nE (ψ x) with hhM_def
   have hψcont : ContinuousOn ψ ψ.source :=
-    ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
+    ((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
   have hhM_cont : ContinuousOn hM ψ.source := hnE_cont.comp_continuousOn hψcont
   have hγcont : Continuous γ := hγ_smooth.continuous
-  have hψp : ψ p = 0 := by rw [hψ_def]; exact NormalCoordinates.normalChartAt_centre (I := I) g p
+  have hψp : ψ p = 0 := by rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_centre (I := I) g p
   have hpsrc : p ∈ ψ.source := by
-    rw [hψ_def]; exact NormalCoordinates.normalChartAt_source (I := I) g p
+    rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_source (I := I) g p
   have hψq : ψ q = v := by
     rw [hψ_def, hq_def]
     have hsource : v ∈ ψ.symm.source := hball
-    have hsymm := NormalCoordinates.normalChartAt_symm_apply (I := I) g p (v := v) hsource
+    have hsymm := Comparison.NormalCoordinates.normalChartAt_symm_apply (I := I) g p (v := v) hsource
     rw [← hψ_def, hψ_def, ← hsymm]
-    exact NormalCoordinates.normalChartAt_right_inv (I := I) g p hball
+    exact Comparison.NormalCoordinates.normalChartAt_right_inv (I := I) g p hball
   obtain ⟨δ, hSδ, hδR⟩ := exists_between hsmall_g
   have hδ_pos : 0 < δ := lt_of_le_of_lt hS_nn hSδ
   set D : Set E := {w : E | nE w ≤ δ} with hD_def
@@ -502,7 +497,7 @@ theorem normalBall_radial_length_le_riemannianEDist
         _ ≤ 2 * cδ := by linarith
     exact Metric.isCompact_of_isClosed_isBounded hD_closed hD_bdd
   have hψsymm_cont : ContinuousOn ψ.symm ψ.target :=
-    (NormalCoordinates.normalChartAt_symm_contMDiffOn (I := I) g p).continuousOn
+    (Comparison.NormalCoordinates.normalChartAt_symm_contMDiffOn (I := I) g p).continuousOn
   set K : Set M := ψ.symm '' D with hK_def
   have hK_compact : IsCompact K :=
     hD_compact.image_of_continuousOn (hψsymm_cont.mono hD_sub_target)
@@ -525,7 +520,7 @@ theorem normalBall_radial_length_le_riemannianEDist
     have hsymm_source : ψ.symm v ∈ ψ.source := ψ.mapsTo_symm hball
     have hqeq : ψ.symm v = q := by
       rw [hq_def, hψ_def]
-      exact NormalCoordinates.normalChartAt_symm_apply (I := I) g p hball
+      exact Comparison.NormalCoordinates.normalChartAt_symm_apply (I := I) g p hball
     rwa [hqeq] at hsymm_source
   set Z : Set ℝ := {t ∈ Set.Icc (0 : ℝ) 1 | γ t ∉ K} with hZ_def
   by_cases hZ : Z = ∅
@@ -547,7 +542,7 @@ theorem normalBall_radial_length_le_riemannianEDist
     have hlb := radialDist_endpoint_le_pathELength (I := I) g p hEnorm
       (a := (0 : ℝ)) (b := (1 : ℝ)) zero_le_one hγ0 hγ_smooth.contMDiffOn
       hsrc' hbball' hdom'
-    rw [show (NormalCoordinates.normalChartAt (I := I) g p (γ 1)) = v by
+    rw [show (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ 1)) = v by
       rw [← hψ_def, hγ1', hψq]] at hlb
     have hSeq : Real.sqrt (g.inner p v v) = S := rfl
     rw [hSeq] at hlb
@@ -591,7 +586,7 @@ theorem normalBall_radial_length_le_riemannianEDist
       by_contra hcon
       rw [not_le] at hcon
       have hopenW : IsOpen (ψ.source ∩ hM ⁻¹' (Set.Iio δ)) := by
-        have h1 : IsOpen ψ.source := NormalCoordinates.normalChartAt_open_source (I := I) g p
+        have h1 : IsOpen ψ.source := Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g p
         exact hhM_cont.isOpen_inter_preimage h1 isOpen_Iio
       have ht₀_mem : γ t₀ ∈ ψ.source ∩ hM ⁻¹' (Set.Iio δ) := ⟨ht₀_source, hcon⟩
       have hpre : γ ⁻¹' (ψ.source ∩ hM ⁻¹' (Set.Iio δ)) ∈ nhds t₀ :=
@@ -678,19 +673,19 @@ theorem normalBall_radial_length_le_riemannianEDist
 
 private theorem minimizer_confined_to_C2_ball
     (g : SmoothRiemannianMetric I M) (p : M) {v : E}
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hsmall_g : Real.sqrt (g.inner p v v) < metricCoerciveExpRadius (I := I) g p)
     {γ : ℝ → M} {a b : ℝ}
     (hγ : CMDiff[Set.Icc a b] 1 γ) (hγa : γ a = p)
     (hγ_inBall : ∀ t ∈ Set.Icc a b,
-      γ t ∈ (NormalCoordinates.normalChartAt (I := I) g p).source)
+      γ t ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).source)
     (hlen_le : pathELength I γ a b ≤
       ENNReal.ofReal (Real.sqrt (g.inner p v v))) :
     ∀ t ∈ Set.Icc a b,
-      ‖NormalCoordinates.normalChartAt (I := I) g p (γ t)‖ <
+      ‖Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t)‖ <
         expMapC2Radius (I := I) g p := by
   classical
-  set ψ := NormalCoordinates.normalChartAt (I := I) g p with hψ_def
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g p with hψ_def
   set B : E →L[ℝ] E →L[ℝ] ℝ := g.inner p with hB_def
   have hBsym : ∀ x y : E, B x y = B y x := g.symm p
   have hBnn : ∀ x : E, 0 ≤ B x x := fun x => by
@@ -703,7 +698,7 @@ private theorem minimizer_confined_to_C2_ball
   set ρ : ℝ → ℝ := fun t => Real.sqrt (B (c t) (c t)) with hρ_def
   have hγcont : ContinuousOn γ (Set.Icc a b) := hγ.continuousOn
   have hψcont : ContinuousOn ψ ψ.source :=
-    ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
+    ((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
   have hccont : ContinuousOn c (Set.Icc a b) := hψcont.comp hγcont hγ_inBall
   have hρc : ContinuousOn ρ (Set.Icc a b) :=
     ((psd_sqrt_lipschitz B hBsym hBnn).continuous.comp_continuousOn hccont)
@@ -751,7 +746,7 @@ private theorem minimizer_confined_to_C2_ball
     · rw [← h0]
       have hca : c a = 0 := by
         rw [hc_def]; simp only; rw [hγa, hψ_def]
-        exact NormalCoordinates.normalChartAt_centre (I := I) g p
+        exact Comparison.NormalCoordinates.normalChartAt_centre (I := I) g p
       rw [hρ_def]; simp only [hca, map_zero, Real.sqrt_zero]; exact hδ_pos.le
     · have htend : Filter.Tendsto ρ (nhdsWithin t₀ (Set.Iio t₀)) (nhds (ρ t₀)) :=
         (hρc.continuousWithinAt ht₀Icc).mono_of_mem_nhdsWithin (by
@@ -802,35 +797,35 @@ private theorem minimizer_confined_to_C2_ball
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem radial_minimizer_radiality
     (g : SmoothRiemannianMetric I M) (p : M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hγ : CMDiff[Set.Icc a b] 1 γ) (hγa : γ a = p)
     (hγ_inBall : ∀ t ∈ Set.Icc a b,
-      γ t ∈ (NormalCoordinates.normalChartAt (I := I) g p).source)
+      γ t ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).source)
     (hbball : ∀ t ∈ Set.Icc a b,
-      ‖NormalCoordinates.normalChartAt (I := I) g p (γ t)‖ <
+      ‖Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t)‖ <
         expMapC2Radius (I := I) g p)
     (hlen : pathELength I γ a b =
       ENNReal.ofReal (Real.sqrt
-        (g.inner p (NormalCoordinates.normalChartAt (I := I) g p (γ b))
-          (NormalCoordinates.normalChartAt (I := I) g p (γ b))))) :
+        (g.inner p (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ b))
+          (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ b))))) :
     (∀ s t : ℝ, s ∈ Set.Icc a b → t ∈ Set.Icc a b → s ≤ t →
-        Real.sqrt (g.inner p (NormalCoordinates.normalChartAt (I := I) g p (γ s))
-            (NormalCoordinates.normalChartAt (I := I) g p (γ s)))
-          ≤ Real.sqrt (g.inner p (NormalCoordinates.normalChartAt (I := I) g p (γ t))
-            (NormalCoordinates.normalChartAt (I := I) g p (γ t)))) ∧
+        Real.sqrt (g.inner p (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ s))
+            (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ s)))
+          ≤ Real.sqrt (g.inner p (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t))
+            (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t)))) ∧
     (∀ t ∈ Set.Ioo a b,
-      NormalCoordinates.normalChartAt (I := I) g p (γ t) ≠ 0 →
+      Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t) ≠ 0 →
       mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-          (fun s => NormalCoordinates.normalChartAt (I := I) g p (γ s)) t (1:ℝ)
-        = (g.inner p (NormalCoordinates.normalChartAt (I := I) g p (γ t))
+          (fun s => Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ s)) t (1:ℝ)
+        = (g.inner p (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t))
               (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-                (fun s => NormalCoordinates.normalChartAt (I := I) g p (γ s)) t (1:ℝ))
-            / g.inner p (NormalCoordinates.normalChartAt (I := I) g p (γ t))
-                (NormalCoordinates.normalChartAt (I := I) g p (γ t)))
-          • NormalCoordinates.normalChartAt (I := I) g p (γ t)) := by
+                (fun s => Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ s)) t (1:ℝ))
+            / g.inner p (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t))
+                (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t)))
+          • Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t)) := by
   classical
-  set ψ := NormalCoordinates.normalChartAt (I := I) g p with hψ_def
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g p with hψ_def
   set B : E →L[ℝ] E →L[ℝ] ℝ := g.inner p with hB_def
   have hBsym : ∀ x y : E, B x y = B y x := g.symm p
   have hBnn : ∀ x : E, 0 ≤ B x x := fun x => by
@@ -849,13 +844,13 @@ private theorem radial_minimizer_radiality
     fun t ht => mem_expDomain_of_norm_lt_radius (I := I) g p (hbball t ht)
   have hγcont : ContinuousOn γ (Set.Icc a b) := hγ.continuousOn
   have hψcont : ContinuousOn ψ ψ.source :=
-    ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
+    ((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
   have hccont : ContinuousOn c (Set.Icc a b) := hψcont.comp hγcont hγ_inBall
   have hρc : ContinuousOn ρ (Set.Icc a b) :=
     ((psd_sqrt_lipschitz B hBsym hBnn).continuous.comp_continuousOn hccont)
   have hca : c a = 0 := by
     rw [hc_def]; simp only; rw [hγa, hψ_def]
-    exact NormalCoordinates.normalChartAt_centre (I := I) g p
+    exact Comparison.NormalCoordinates.normalChartAt_centre (I := I) g p
   have hρa0 : ρ a = 0 := by rw [hρ_def]; simp only [hca, map_zero, Real.sqrt_zero]
   rcases eq_or_lt_of_le hab with hab_eq | hab_lt
   · subst hab_eq
@@ -880,7 +875,7 @@ private theorem radial_minimizer_radiality
   have hφc : ContinuousOn φ (Set.Icc a b) := by
     rw [hφ_def]
     exact Real.continuous_sqrt.comp_continuousOn
-      (Variation.continuousOn_g_inner_along_curve (I := I) g hVelocity hVelocity)
+      (Comparison.Variation.SecondVariation.continuousOn_g_inner_along_curve (I := I) g hVelocity hVelocity)
   have hφnn : ∀ t ∈ Set.Icc a b, 0 ≤ φ t := fun t _ => Real.sqrt_nonneg _
   have hφint : MeasureTheory.IntegrableOn φ (Set.Icc a b) MeasureTheory.volume :=
     hφc.integrableOn_compact isCompact_Icc
@@ -906,7 +901,7 @@ private theorem radial_minimizer_radiality
       have hγdiff : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ (Set.Icc a b) x :=
         (hγ.mdifferentiableOn (by norm_num)) x hxIcc
       have hψdiff : MDifferentiableWithinAt I 𝓘(ℝ, E) ψ ψ.source (γ x) :=
-        ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
+        ((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
           one_ne_zero (γ x) (hsrc x hxIcc)
       have hcomp : MDifferentiableWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c (Set.Icc a b) x :=
         hψdiff.comp x hγdiff (fun t ht => hsrc t ht)
@@ -952,9 +947,9 @@ private theorem radial_minimizer_radiality
         have hγx_p : γ x = p := by
           have hcx' : ψ (γ x) = 0 := hcx
           have hpsrc : p ∈ ψ.source := by
-            rw [hψ_def]; exact NormalCoordinates.normalChartAt_source (I := I) g p
+            rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_source (I := I) g p
           have hψp : ψ p = 0 := by
-            rw [hψ_def]; exact NormalCoordinates.normalChartAt_centre (I := I) g p
+            rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_centre (I := I) g p
           exact ψ.injOn (hsrc x hxIcc) hpsrc (by rw [hcx', hψp])
         have hcv_eq : cv = mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc a b) x 1 := by
           rw [hcv_def]
@@ -964,7 +959,7 @@ private theorem radial_minimizer_radiality
           have hγdiff : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ (Set.Icc a b) x :=
             (hγ.mdifferentiableOn (by norm_num)) x hxIcc
           have hψdiff : MDifferentiableWithinAt I 𝓘(ℝ, E) ψ ψ.source (γ x) :=
-            ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
+            ((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
               one_ne_zero (γ x) (hsrc x hxIcc)
           have hchain := mfderivWithin_comp (I := 𝓘(ℝ, ℝ)) (I' := I) (I'' := 𝓘(ℝ, E))
             (f := γ) (g := ψ) (s := Set.Icc a b) (u := ψ.source) x hψdiff hγdiff
@@ -973,9 +968,9 @@ private theorem radial_minimizer_radiality
           rw [hcomp_eq, hchain]
           simp only [Function.comp_apply]
           have hsource_nhds : ψ.source ∈ nhds (γ x) :=
-            (NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc x hxIcc)
+            (Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc x hxIcc)
           rw [mfderivWithin_of_mem_nhds hsource_nhds, hγx_p,
-            NormalCoordinates.mfderiv_normalChartAt_self]
+            Comparison.NormalCoordinates.mfderiv_normalChartAt_self]
           rfl
         simp only [hφ_def]
         rw [hcv_eq, hγx_p, hB_def]; rfl
@@ -988,9 +983,9 @@ private theorem radial_minimizer_radiality
       have hγdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ x :=
         ((hγ.mdifferentiableOn (by norm_num)) x hxIcc).mdifferentiableAt hmem
       have hψdiff : MDifferentiableAt I 𝓘(ℝ, E) ψ (γ x) :=
-        (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
+        (((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
           one_ne_zero (γ x) (hsrc x hxIcc)).mdifferentiableAt
-          ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc x hxIcc))
+          ((Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc x hxIcc))
       have hcdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c x := hψdiff.comp x hγdiff
       set cv₂ : E := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c x 1 with hcv₂_def
       have hcHDA : HasDerivAt c cv₂ x := by
@@ -1128,9 +1123,9 @@ private theorem radial_minimizer_radiality
     have hγdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t :=
       ((hγ.mdifferentiableOn (by norm_num)) t htIcc).mdifferentiableAt hmem
     have hψdiff : MDifferentiableAt I 𝓘(ℝ, E) ψ (γ t) :=
-      (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
+      (((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
         one_ne_zero (γ t) (hsrc t htIcc)).mdifferentiableAt
-        ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc t htIcc))
+        ((Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc t htIcc))
     have hcdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c t := hψdiff.comp t hγdiff
     set cv₂ : E := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c t 1 with hcv₂_def
     have hcHDA : HasDerivAt c cv₂ t := by
@@ -1215,22 +1210,22 @@ private theorem radial_minimizer_radiality
 
 theorem normalBall_radial_minimizer_equality_engine
     (g : SmoothRiemannianMetric I M) (p : M) {v : E}
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hball : v ∈ (NormalCoordinates.normalChartAt (I := I) g p).target)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hball : v ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).target)
     (hsmall_g : Real.sqrt (g.inner p v v) < metricCoerciveExpRadius (I := I) g p)
     {γ : ℝ → M} {a b : ℝ} (hab : a < b)
     (hγ : CMDiff[Set.Icc a b] 1 γ)
     (hγa : γ a = p)
     (hγb : γ b = expMap (I := I) g p (show TangentSpace I p from v))
     (hγ_inBall : ∀ t ∈ Set.Icc a b,
-      γ t ∈ (NormalCoordinates.normalChartAt (I := I) g p).source)
+      γ t ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).source)
     (hlen : pathELength I γ a b =
       ENNReal.ofReal (Real.sqrt (g.inner p v v))) :
     ∃ φ : ℝ → ℝ, MonotoneOn φ (Set.Icc a b) ∧ φ a = 0 ∧ φ b = 1 ∧
       ∀ t ∈ Set.Icc a b,
         γ t = expMap (I := I) g p (show TangentSpace I p from (φ t • v)) := by
   classical
-  set ψ := NormalCoordinates.normalChartAt (I := I) g p with hψ_def
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g p with hψ_def
   set B : E →L[ℝ] E →L[ℝ] ℝ := g.inner p with hB_def
   have hBsym : ∀ x y : E, B x y = B y x := g.symm p
   have hBnn : ∀ x : E, 0 ≤ B x x := fun x => by
@@ -1243,10 +1238,10 @@ theorem normalBall_radial_minimizer_equality_engine
   set ρ : ℝ → ℝ := fun t => Real.sqrt (B (c t) (c t)) with hρ_def
   have hca : c a = 0 := by
     rw [hc_def]; simp only; rw [hγa, hψ_def]
-    exact NormalCoordinates.normalChartAt_centre (I := I) g p
+    exact Comparison.NormalCoordinates.normalChartAt_centre (I := I) g p
   have hcb : c b = v := by
-    have hsymm := NormalCoordinates.normalChartAt_symm_apply (I := I) g p (v := v) hball
-    have hrinv := NormalCoordinates.normalChartAt_right_inv (I := I) g p hball
+    have hsymm := Comparison.NormalCoordinates.normalChartAt_symm_apply (I := I) g p (v := v) hball
+    have hrinv := Comparison.NormalCoordinates.normalChartAt_right_inv (I := I) g p hball
     change ψ (γ b) = v
     rw [hγb, hψ_def, ← hsymm, hrinv]
   have hρa : ρ a = 0 := by rw [hρ_def]; simp only [hca, map_zero, Real.sqrt_zero]
@@ -1259,11 +1254,11 @@ theorem normalBall_radial_minimizer_equality_engine
   have hbball : ∀ t ∈ Set.Icc a b,
       ‖ψ (γ t)‖ < expMapC2Radius (I := I) g p :=
     minimizer_confined_to_C2_ball (I := I) g p hEnorm hsmall_g hγ hγa hγ_inBall (le_of_eq hlen)
-  have hψγb : NormalCoordinates.normalChartAt (I := I) g p (γ b) = v := by
+  have hψγb : Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ b) = v := by
     rw [← hψ_def]; exact hcb
   have hlen' : pathELength I γ a b = ENNReal.ofReal (Real.sqrt
-      (g.inner p (NormalCoordinates.normalChartAt (I := I) g p (γ b))
-        (NormalCoordinates.normalChartAt (I := I) g p (γ b)))) := by
+      (g.inner p (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ b))
+        (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ b)))) := by
     rw [hlen, hψγb]
   obtain ⟨hmono, hradial⟩ :=
     radial_minimizer_radiality (I := I) g p hEnorm (le_of_lt hab) hγ hγa hγ_inBall hbball hlen'
@@ -1299,15 +1294,15 @@ theorem normalBall_radial_minimizer_equality_engine
       have hγtp : γ t = p := by
         have : ψ (γ t) = ψ p := by
           rw [show ψ (γ t) = c t from rfl, hctz, hψ_def,
-            NormalCoordinates.normalChartAt_centre (I := I) g p]
+            Comparison.NormalCoordinates.normalChartAt_centre (I := I) g p]
         exact ψ.injOn (hγ_inBall t ht)
-          (by rw [hψ_def]; exact NormalCoordinates.normalChartAt_source (I := I) g p) this
+          (by rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_source (I := I) g p) this
       rw [hγtp, hvz, smul_zero]
-      have h0tgt : (0 : E) ∈ (NormalCoordinates.normalChartAt (I := I) g p).target :=
-        NormalCoordinates.zero_mem_normalChartAt_target (I := I) g p
-      have hsymm := NormalCoordinates.normalChartAt_symm_apply (I := I) g p
+      have h0tgt : (0 : E) ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).target :=
+        Comparison.NormalCoordinates.zero_mem_normalChartAt_target (I := I) g p
+      have hsymm := Comparison.NormalCoordinates.normalChartAt_symm_apply (I := I) g p
         (v := (0 : E)) h0tgt
-      rw [NormalCoordinates.normalChartAt_symm_zero (I := I) g p] at hsymm
+      rw [Comparison.NormalCoordinates.normalChartAt_symm_zero (I := I) g p] at hsymm
       exact hsymm
   · have hSpos' : 0 < S := hSpos
     have hcderiv : ∀ t ∈ Set.Ioo a b,
@@ -1318,9 +1313,9 @@ theorem normalBall_radial_minimizer_equality_engine
       have hγdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t :=
         ((hγ.mdifferentiableOn (by norm_num)) t htIcc).mdifferentiableAt hmem
       have hψdiff : MDifferentiableAt I 𝓘(ℝ, E) ψ (γ t) :=
-        (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
+        (((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
           one_ne_zero (γ t) (hγ_inBall t htIcc)).mdifferentiableAt
-          ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hγ_inBall t htIcc))
+          ((Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hγ_inBall t htIcc))
       have hcdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c t := hψdiff.comp t hγdiff
       have hmf : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c t (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c t) :=
         hcdiff.hasMFDerivAt
@@ -1328,7 +1323,7 @@ theorem normalBall_radial_minimizer_equality_engine
       exact @HasFDerivAt.hasDerivAt ℝ _ E _ _ _ c t
         IsBoundedSMul.continuousSMul _ hmf
     have hccont : ContinuousOn c (Set.Icc a b) :=
-      (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn).comp
+      (((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn).comp
         hγ.continuousOn hγ_inBall
     have hρc : ContinuousOn ρ (Set.Icc a b) :=
       ((psd_sqrt_lipschitz B hBsym hBnn).continuous.comp_continuousOn hccont)
@@ -1349,7 +1344,7 @@ theorem normalBall_radial_minimizer_equality_engine
       have hrad' : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c t 1
           = (B (c t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c t 1) / B (c t) (c t)) • (c t) :=
         hradial t ht (by
-          show NormalCoordinates.normalChartAt (I := I) g p (γ t) ≠ 0
+          show Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t) ≠ 0
           rw [← hψ_def]; exact hct_ne)
       have hρtsq : ρ t ^ 2 = B (c t) (c t) := by
         rw [hρ_def]; simp only; rw [Real.sq_sqrt (hBnn (c t))]
@@ -1411,16 +1406,16 @@ theorem normalBall_radial_minimizer_equality_engine
       have hctf := hc_formula t ht
       have hγt_symm : γ t = ψ.symm (c t) := by
         rw [hc_def]; simp only
-        exact (NormalCoordinates.normalChartAt_left_inv (I := I) g p (hγ_inBall t ht)).symm
+        exact (Comparison.NormalCoordinates.normalChartAt_left_inv (I := I) g p (hγ_inBall t ht)).symm
       rw [hγt_symm, hctf]
       have hwtgt : ((ρ t / S) • v) ∈
-          (NormalCoordinates.normalChartAt (I := I) g p).symm.source := by
-        change ((ρ t / S) • v) ∈ (NormalCoordinates.normalChartAt (I := I) g p).target
+          (Comparison.NormalCoordinates.normalChartAt (I := I) g p).symm.source := by
+        change ((ρ t / S) • v) ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).target
         rw [← hctf, hc_def]; simp only
-        exact (NormalCoordinates.normalChartAt (I := I) g p).map_source (hγ_inBall t ht)
+        exact (Comparison.NormalCoordinates.normalChartAt (I := I) g p).map_source (hγ_inBall t ht)
       change ψ.symm ((ρ t / S) • v) = _
       rw [hψ_def]
-      exact NormalCoordinates.normalChartAt_symm_apply (I := I) g p hwtgt
+      exact Comparison.NormalCoordinates.normalChartAt_symm_apply (I := I) g p hwtgt
 
 end RadialUniqueMinimizer
 
@@ -1448,7 +1443,7 @@ private lemma radialCurve_contMDiffOn_Icc
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma radialCurve_pathELength_eq
     (g : SmoothRiemannianMetric I M) (p : M) (a : E)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (ha : ‖a‖ < expMapC2Radius (I := I) g p) :
     pathELength I
         (fun u : ℝ => (expMap (I := I) g p (show TangentSpace I p from (u • a)) : M)) 0 1
@@ -1472,7 +1467,7 @@ private lemma radialCurve_pathELength_eq
 omit [NeZero (Module.finrank ℝ E)] in
 theorem edist_exp_le_radius
     (g : SmoothRiemannianMetric I M) (p : M) (a : E)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (ha : ‖a‖ < expMapC2Radius (I := I) g p) :
     riemannianEDist I p
         (expMap (I := I) g p (show TangentSpace I p from a)) ≤
@@ -1505,16 +1500,16 @@ theorem edist_exp_le_radius_of_metric
       ENNReal.ofReal (Real.sqrt (g.inner p a a)) := by
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro x v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   have h := edist_exp_le_radius (I := I) (M := M) g p a hEnorm ha
   simpa [riemannianEDistOf] using h
 
 private theorem radial_riemannianEDist_eq_radius
     (g : SmoothRiemannianMetric I M) (p : M) {a : E}
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (ha_ball : a ∈ (NormalCoordinates.normalChartAt (I := I) g p).target)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (ha_ball : a ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).target)
     (ha_small : Real.sqrt (g.inner p a a) < metricCoerciveExpRadius (I := I) g p) :
     riemannianEDist I p (expMap (I := I) g p (show TangentSpace I p from a))
       = ENNReal.ofReal (Real.sqrt (g.inner p a a)) := by
@@ -1545,7 +1540,7 @@ private theorem radial_riemannianEDist_eq_radius
 
 theorem edist_exp_eq_radius
     (g : SmoothRiemannianMetric I M) (p : M) {a : E}
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (ha_small : Real.sqrt (g.inner p a a) < metricCoerciveExpRadius (I := I) g p) :
     riemannianEDist I p (expMap (I := I) g p (show TangentSpace I p from a))
       = ENNReal.ofReal (Real.sqrt (g.inner p a a)) := by
@@ -1562,9 +1557,9 @@ theorem edist_exp_eq_radius_of_metric
       = ENNReal.ofReal (Real.sqrt (g.inner p a a)) := by
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro x v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   have h := edist_exp_eq_radius (I := I) (M := M) g p hEnorm ha_small
   simpa [riemannianEDistOf] using h
 
@@ -1575,14 +1570,14 @@ private theorem exists_forward_confinement_to_smallBall
     {q : M} (hq : γ t₀ = q) :
     ∃ δ : ℝ, 0 < δ ∧ t₀ + δ ≤ b ∧
       (∀ t ∈ Set.Icc t₀ (t₀ + δ),
-        γ t ∈ (NormalCoordinates.normalChartAt (I := I) g q).source) ∧
+        γ t ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g q).source) ∧
       (∀ t ∈ Set.Icc t₀ (t₀ + δ),
         Real.sqrt (g.inner q
-            (NormalCoordinates.normalChartAt (I := I) g q (γ t))
-            (NormalCoordinates.normalChartAt (I := I) g q (γ t)))
+            (Comparison.NormalCoordinates.normalChartAt (I := I) g q (γ t))
+            (Comparison.NormalCoordinates.normalChartAt (I := I) g q (γ t)))
           < metricCoerciveExpRadius (I := I) g q) := by
   classical
-  set ψ := NormalCoordinates.normalChartAt (I := I) g q with hψ_def
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g q with hψ_def
   set B : E →L[ℝ] E →L[ℝ] ℝ := g.inner q with hB_def
   have hBsym : ∀ x y : E, B x y = B y x := g.symm q
   have hBnn : ∀ x : E, 0 ≤ B x x := fun x => by
@@ -1592,19 +1587,19 @@ private theorem exists_forward_confinement_to_smallBall
   have hγcont : ContinuousOn γ (Set.Icc a b) := hγ.continuousOn
   have ht₀Icc : t₀ ∈ Set.Icc a b := ⟨ht₀.1.le, ht₀.2.le⟩
   have hqsrc : q ∈ ψ.source := by
-    rw [hψ_def]; exact NormalCoordinates.normalChartAt_source (I := I) g q
+    rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_source (I := I) g q
   have hψq : ψ q = 0 := by
-    rw [hψ_def]; exact NormalCoordinates.normalChartAt_centre (I := I) g q
+    rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_centre (I := I) g q
   set ρ : ℝ → ℝ := fun t => Real.sqrt (B (ψ (γ t)) (ψ (γ t))) with hρ_def
   have hγt₀_source : γ t₀ ∈ ψ.source := by rw [hq]; exact hqsrc
   have hopen_source : IsOpen ψ.source := by
-    rw [hψ_def]; exact NormalCoordinates.normalChartAt_open_source (I := I) g q
+    rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g q
   have hpre_nhds : γ ⁻¹' ψ.source ∈ nhdsWithin t₀ (Set.Icc a b) :=
     (hγcont t₀ ht₀Icc).preimage_mem_nhdsWithin (hopen_source.mem_nhds hγt₀_source)
   have hρt₀ : ρ t₀ = 0 := by
     rw [hρ_def]; simp only [hq, hψq, map_zero, Real.sqrt_zero]
   have hψcont : ContinuousOn ψ ψ.source := by
-    rw [hψ_def]; exact ((NormalCoordinates.normalChartAt (I := I) g q).contMDiffOn_toFun).continuousOn
+    rw [hψ_def]; exact ((Comparison.NormalCoordinates.normalChartAt (I := I) g q).contMDiffOn_toFun).continuousOn
   have hρ_contWithin : ContinuousWithinAt ρ (Set.Icc a b ∩ γ ⁻¹' ψ.source) t₀ := by
     have hcomp : ContinuousWithinAt (fun t => ψ (γ t))
         (Set.Icc a b ∩ γ ⁻¹' ψ.source) t₀ := by
@@ -1657,7 +1652,7 @@ private theorem exists_forward_confinement_to_smallBall
 
 theorem local_radial_identification_of_minimizer_engine
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {γ : ℝ → M} {a b : ℝ}
     (hγ : CMDiff[Icc a b] 1 γ)
     (hmin : riemannianEDist I (γ a) (γ b) = pathELength I γ a b)
@@ -1675,7 +1670,7 @@ theorem local_radial_identification_of_minimizer_engine
   have ht₀_ge_a : a ≤ t₀ := ht₀.1.le
   have h_subset : Icc t₀ (t₀ + δ) ⊆ Icc a b :=
     Icc_subset_Icc ht₀_ge_a hδ_le_b
-  set ψ := NormalCoordinates.normalChartAt (I := I) g q with hψ_def
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g q with hψ_def
   set v : E := ψ (γ (t₀ + δ)) with hv_def
   have hδ_endIcc : t₀ + δ ∈ Set.Icc t₀ (t₀ + δ) := ⟨by linarith, le_rfl⟩
   have hγ_sub : CMDiff[Set.Icc t₀ (t₀ + δ)] 1 γ := hγ.mono h_subset
@@ -1695,10 +1690,10 @@ theorem local_radial_identification_of_minimizer_engine
   have hend_eq : γ (t₀ + δ) = expMap (I := I) g q (show TangentSpace I q from v) := by
     have hround : ψ.symm (ψ (γ (t₀ + δ))) = γ (t₀ + δ) := by
       rw [hψ_def]
-      exact NormalCoordinates.normalChartAt_left_inv (I := I) g q hγend_source
+      exact Comparison.NormalCoordinates.normalChartAt_left_inv (I := I) g q hγend_source
     have hsymm : ψ.symm v = expMap (I := I) g q (show TangentSpace I q from v) := by
       rw [hψ_def]
-      exact NormalCoordinates.normalChartAt_symm_apply (I := I) g q
+      exact Comparison.NormalCoordinates.normalChartAt_symm_apply (I := I) g q
         (show v ∈ ψ.symm.source from hv_ball)
     rw [← hround, ← hv_def, hsymm]
   have hdist_eq : riemannianEDist I q (expMap (I := I) g q (show TangentSpace I q from v))
@@ -1749,21 +1744,21 @@ lemma norm_le_sqrt_inner_div_sqrt_metricCoerciveConst
 
 private theorem path_confined_to_normalBall
     (g : SmoothRiemannianMetric I M) (c : M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {γ : ℝ → M} (hγ : CMDiff[Set.Icc (0 : ℝ) 1] 1 γ) (hγ0 : γ 0 = c)
     (hlen : pathELength I γ 0 1 < ENNReal.ofReal (metricCoerciveExpRadius (I := I) g c)) :
     ∀ t ∈ Set.Icc (0 : ℝ) 1,
-      γ t ∈ (NormalCoordinates.normalChartAt (I := I) g c).source ∧
+      γ t ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g c).source ∧
       Real.sqrt (g.inner c
-          (NormalCoordinates.normalChartAt (I := I) g c (γ t))
-          (NormalCoordinates.normalChartAt (I := I) g c (γ t)))
+          (Comparison.NormalCoordinates.normalChartAt (I := I) g c (γ t))
+          (Comparison.NormalCoordinates.normalChartAt (I := I) g c (γ t)))
         < metricCoerciveExpRadius (I := I) g c := by
   classical
   have : T2Space M := gauss_t2Space_base (I := I) (M := M)
   have : ProperSpace E := FiniteDimensional.proper_rclike (K := ℝ) (E := E)
   set R : ℝ := metricCoerciveExpRadius (I := I) g c with hR_def
   have hR_pos : 0 < R := metricCoerciveExpRadius_pos (I := I) g c
-  set ψ := NormalCoordinates.normalChartAt (I := I) g c with hψ_def
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g c with hψ_def
   set B : E →L[ℝ] E →L[ℝ] ℝ := g.inner c with hB_def
   have hBsym : ∀ x y : E, B x y = B y x := g.symm c
   have hBnn : ∀ x : E, 0 ≤ B x x := fun x => by
@@ -1777,13 +1772,13 @@ private theorem path_confined_to_normalBall
     rw [hL₀_def]; exact (ENNReal.lt_ofReal_iff_toReal_lt hlen_ne_top).mp hlen
   have hL₀_nn : 0 ≤ L₀ := ENNReal.toReal_nonneg
   have hcsrc : c ∈ ψ.source := by
-    rw [hψ_def]; exact NormalCoordinates.normalChartAt_source (I := I) g c
-  have hψc : ψ c = 0 := by rw [hψ_def]; exact NormalCoordinates.normalChartAt_centre (I := I) g c
+    rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_source (I := I) g c
+  have hψc : ψ c = 0 := by rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_centre (I := I) g c
   have hopen_source : IsOpen ψ.source := by
-    rw [hψ_def]; exact NormalCoordinates.normalChartAt_open_source (I := I) g c
+    rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g c
   have hγcont : ContinuousOn γ (Set.Icc (0 : ℝ) 1) := hγ.continuousOn
   have hψcont : ContinuousOn ψ ψ.source := by
-    rw [hψ_def]; exact ((NormalCoordinates.normalChartAt (I := I) g c).contMDiffOn_toFun).continuousOn
+    rw [hψ_def]; exact ((Comparison.NormalCoordinates.normalChartAt (I := I) g c).contMDiffOn_toFun).continuousOn
   set S : Set ℝ := {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1 ∧
       ∀ s ∈ Set.Icc (0 : ℝ) t, γ s ∈ ψ.source ∧ ρ s ≤ L₀} with hS_def
   suffices hS1 : (1 : ℝ) ∈ S by
@@ -1866,7 +1861,7 @@ private theorem path_confined_to_normalBall
       refine (isCompact_closedBall (0 : E) r₀).image_of_continuousOn ?_
       have hψsymm_cont : ContinuousOn ψ.symm ψ.target := by
         rw [hψ_def]
-        exact (NormalCoordinates.normalChartAt_symm_contMDiffOn (I := I) g c).continuousOn
+        exact (Comparison.NormalCoordinates.normalChartAt_symm_contMDiffOn (I := I) g c).continuousOn
       exact hψsymm_cont.mono hball_target
     have hKclosed : IsClosed K := hKcompact.isClosed
     have hKsub : K ⊆ ψ.source := by
@@ -1888,7 +1883,7 @@ private theorem path_confined_to_normalBall
         rw [hr₀_def]
         refine le_trans hnb ?_
         exact div_le_div_of_nonneg_right hρle hsc_pos.le
-      · rw [hψ_def]; exact NormalCoordinates.normalChartAt_left_inv (I := I) g c hsrc
+      · rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_left_inv (I := I) g c hsrc
     have hγt₀_source : γ t₀ ∈ ψ.source := by
       rcases eq_or_lt_of_le ht₀_lb with ht₀0 | ht₀0
       · rw [← ht₀0, hγ0]; exact hcsrc
@@ -2006,16 +2001,16 @@ private theorem path_confined_to_normalBall
 
 theorem metricBall_subset_normalBall_of_exp
     (g : SmoothRiemannianMetric I M) (c : M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {y : M} (hfin : riemannianEDist I c y ≠ ⊤)
     (hy : (riemannianEDist I c y).toReal < metricCoerciveExpRadius (I := I) g c) :
-    ∃ v : E, v ∈ (NormalCoordinates.normalChartAt (I := I) g c).target ∧
+    ∃ v : E, v ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g c).target ∧
         (show TangentSpace I c from v) ∈ expDomain (I := I) g c ∧
         Real.sqrt (g.inner c (show TangentSpace I c from v) (show TangentSpace I c from v))
           = (riemannianEDist I c y).toReal ∧
         y = expMap (I := I) g c v := by
   classical
-  set ψ := NormalCoordinates.normalChartAt (I := I) g c with hψ_def
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g c with hψ_def
   have hlt : riemannianEDist I c y < ENNReal.ofReal (metricCoerciveExpRadius (I := I) g c) :=
     (ENNReal.lt_ofReal_iff_toReal_lt hfin).mpr hy
   obtain ⟨γ, hγ0, hγ1, hγ, hγlen⟩ := exists_lt_of_riemannianEDist_lt hlt
@@ -2032,10 +2027,10 @@ theorem metricBall_subset_normalBall_of_exp
     mem_expDomain_of_norm_lt_radius (I := I) g c hv_eucl
   have hy_eq : y = expMap (I := I) g c (show TangentSpace I c from v) := by
     have hround : ψ.symm (ψ y) = y := by
-      rw [hψ_def]; exact NormalCoordinates.normalChartAt_left_inv (I := I) g c hy_source
+      rw [hψ_def]; exact Comparison.NormalCoordinates.normalChartAt_left_inv (I := I) g c hy_source
     have hsymm : ψ.symm v = expMap (I := I) g c (show TangentSpace I c from v) := by
       rw [hψ_def]
-      exact NormalCoordinates.normalChartAt_symm_apply (I := I) g c
+      exact Comparison.NormalCoordinates.normalChartAt_symm_apply (I := I) g c
         (show v ∈ ψ.symm.source from hv_ball)
     rw [← hround, ← hv_def, hsymm]
   have hdist_eq : riemannianEDist I c (expMap (I := I) g c (show TangentSpace I c from v))
@@ -2051,55 +2046,55 @@ theorem metricBall_subset_normalBall_of_metric
     (g : SmoothRiemannianMetric I M) (c : M)
     {y : M} (hfin : riemannianEDistOf (I := I) g c y ≠ ⊤)
     (hy : (riemannianEDistOf (I := I) g c y).toReal < metricCoerciveExpRadius (I := I) g c) :
-    ∃ v : E, v ∈ (NormalCoordinates.normalChartAt (I := I) g c).target ∧
+    ∃ v : E, v ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g c).target ∧
         (show TangentSpace I c from v) ∈ expDomain (I := I) g c ∧
         Real.sqrt (g.inner c (show TangentSpace I c from v) (show TangentSpace I c from v))
           = (riemannianEDistOf (I := I) g c y).toReal ∧
         y = expMap (I := I) g c v := by
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro x v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   have hfin' : riemannianEDist I c y ≠ ⊤ := by
     simpa [riemannianEDistOf] using hfin
   have hy' : (riemannianEDist I c y).toReal < metricCoerciveExpRadius (I := I) g c := by
     simpa [riemannianEDistOf] using hy
-  have h := DifferentialGeometry.Geometry.Riemannian.metricBall_subset_normalBall_of_exp (I := I) (M := M) g c hEnorm hfin' hy'
+  have h := DifferentialGeometry.Geometry.Exponential.GaussLemma.metricBall_subset_normalBall_of_exp (I := I) (M := M) g c hEnorm hfin' hy'
   simpa [riemannianEDistOf] using h
 
 theorem mem_normalChartAt_source_of_dist_engine
     (g : SmoothRiemannianMetric I M) (c : M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {y : M} (hfin : riemannianEDist I c y ≠ ⊤)
     (hy : (riemannianEDist I c y).toReal < metricCoerciveExpRadius (I := I) g c) :
-    y ∈ (NormalCoordinates.normalChartAt (I := I) g c).source := by
+    y ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g c).source := by
   obtain ⟨v, hv_target, _hv_dom, _hv_len, hy_eq⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.metricBall_subset_normalBall_of_exp (I := I) g c hEnorm hfin hy
-  set ψ := NormalCoordinates.normalChartAt (I := I) g c with hψ_def
+    DifferentialGeometry.Geometry.Exponential.GaussLemma.metricBall_subset_normalBall_of_exp (I := I) g c hEnorm hfin hy
+  set ψ := Comparison.NormalCoordinates.normalChartAt (I := I) g c with hψ_def
   have hv_symm_source : v ∈ ψ.symm.source := by
     rw [hψ_def]
     exact hv_target
   have hy_symm : ψ.symm v = y := by
     rw [hy_eq]
     rw [hψ_def]
-    exact NormalCoordinates.normalChartAt_symm_apply (I := I) g c hv_symm_source
+    exact Comparison.NormalCoordinates.normalChartAt_symm_apply (I := I) g c hv_symm_source
   have hsrc : ψ.symm v ∈ ψ.source := by
     exact ψ.symm.map_source hv_symm_source
   rw [← hy_symm]
   exact hsrc
 
-theorem NormalCoordinates.metricBall_subset_normalChartAt_source
+theorem metricBall_subset_normalChartAt_source
     (g : SmoothRiemannianMetric I M) (c : M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {y : M} (hfin : riemannianEDist I c y ≠ ⊤)
     (hy : (riemannianEDist I c y).toReal < metricCoerciveExpRadius (I := I) g c) :
-    y ∈ (NormalCoordinates.normalChartAt (I := I) g c).source ∧
-      ∃ v : E, v ∈ (NormalCoordinates.normalChartAt (I := I) g c).target ∧
+    y ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g c).source ∧
+      ∃ v : E, v ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g c).target ∧
         y = expMap (I := I) g c v ∧
         Real.sqrt (g.inner c v v) = (riemannianEDist I c y).toReal := by
   obtain ⟨v, hv_target, _hv_dom, hv_len, hy_eq⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.metricBall_subset_normalBall_of_exp (I := I) g c hEnorm hfin hy
+    DifferentialGeometry.Geometry.Exponential.GaussLemma.metricBall_subset_normalBall_of_exp (I := I) g c hEnorm hfin hy
   exact ⟨mem_normalChartAt_source_of_dist_engine (I := I) g c hEnorm hfin hy,
     v, hv_target, hy_eq, hv_len⟩
 
@@ -2108,12 +2103,12 @@ theorem mem_normalChartAt_source_of_dist_of_metric
     (g : SmoothRiemannianMetric I M) (c : M)
     {y : M} (hfin : riemannianEDistOf (I := I) g c y ≠ ⊤)
     (hy : (riemannianEDistOf (I := I) g c y).toReal < metricCoerciveExpRadius (I := I) g c) :
-    y ∈ (NormalCoordinates.normalChartAt (I := I) g c).source := by
+    y ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g c).source := by
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro x v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   have hfin' : riemannianEDist I c y ≠ ⊤ := by
     simpa [riemannianEDistOf] using hfin
   have hy' : (riemannianEDist I c y).toReal < metricCoerciveExpRadius (I := I) g c := by
@@ -2124,6 +2119,6 @@ end LocalRadialIdentification
 
 end RadialMinimizerConvention
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Exponential.GaussLemma

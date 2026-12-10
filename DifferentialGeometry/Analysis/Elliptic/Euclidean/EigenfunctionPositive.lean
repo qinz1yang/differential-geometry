@@ -10,9 +10,8 @@ noncomputable section
 
 open MeasureTheory Filter Set
 open scoped ENNReal Topology RealInnerProductSpace InnerProductSpace ContDiff
-open DifferentialGeometry.Analysis.Spectral.Dirichlet
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
@@ -33,7 +32,7 @@ theorem exists_positive_first_eigenfunction_core
           (∫ x in Ω, ‖hv.weakGrad x‖ ^ 2) + ∫ x in Ω, W x * v x ^ 2 := by
   have hρm0 : Measurable ρ := hρm
   have hWm0 : Measurable W := hWm
-  exact _root_.DifferentialGeometry.Analysis.Spectral.Dirichlet.exists_positive_first_eigenfunction (d := 2) hΩ hΩb hΩc hne hU hΩU hρs hWs hρpos hstab
+  exact _root_.DifferentialGeometry.Analysis.Elliptic.Euclidean.PositiveFirstEigenfunction.exists_positive_first_eigenfunction (d := 2) hΩ hΩb hΩc hne hU hΩU hρs hWs hρpos hstab
 
 theorem exists_positive_first_eigenfunction
     {Ω U : Set E2} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hΩc : IsPreconnected Ω)
@@ -49,10 +48,10 @@ theorem exists_positive_first_eigenfunction
       ∀ v : E2 → ℝ, DeGiorgi.MemW01p 2 v Ω → ∀ hv : DeGiorgi.MemW1pWitness 2 v Ω,
         μ * (∫ x in Ω, ρ x * v x ^ 2) ≤
           (∫ x in Ω, ‖hv.weakGrad x‖ ^ 2) + ∫ x in Ω, W x * v x ^ 2 := by
-  exact _root_.DifferentialGeometry.Analysis.Spectral.Dirichlet.exists_positive_first_eigenfunction (d := 2) hΩ hΩb hΩc hne hU hΩU hρs hWs hρpos hstab
+  exact _root_.DifferentialGeometry.Analysis.Elliptic.Euclidean.PositiveFirstEigenfunction.exists_positive_first_eigenfunction (d := 2) hΩ hΩb hΩc hne hU hΩU hρs hWs hρpos hstab
 
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive
 
 section
 
@@ -62,7 +61,7 @@ noncomputable section
 
 open MeasureTheory
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive
 
 local notation "D" => Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1
 
@@ -86,7 +85,7 @@ theorem exists_positive_dirichlet_eigenfunction_ball :
     simpa only [zero_mul, add_zero, one_mul, mul_one] using hEq x hx
   exact hPointwise
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive
 
 end
 

@@ -10,6 +10,9 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding
+
 public section
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
@@ -23,9 +26,9 @@ open scoped Manifold ContDiff _root_.Topology ENNReal BigOperators
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
+open TimeSobolev QuasiLinear
 
-attribute [local instance] ShiftedCoefficients.vectorTensorHsNormedSpace
+attribute [local instance] TensorMaximalRegularity.Existence.ShiftedCoefficients.vectorTensorHsNormedSpace
 
 variable {n : ℕ}
 
@@ -47,7 +50,7 @@ private theorem reference_shifted_coefficients_continuousOn
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hG : ContDiffOn ℝ ∞ G S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
     (hcoeff : circleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction)
@@ -55,9 +58,9 @@ private theorem reference_shifted_coefficients_continuousOn
     ContinuousOn (fun t => alpha f (σ + t) (W t)) (Icc 0 T) ∧
       ContinuousOn (fun t => reaction f (σ + t) (W t)) (Icc 0 T) := by
   classical
-  let A := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+  let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
     (by norm_num : (1 : ℝ) ≤ ((0 : ℕ) : ℝ) + 1)
-  let U := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+  let U := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
     (by norm_num : ((0 : ℕ) : ℝ) + 1 ≤ (1 : ℝ))
   let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => A)
   let E := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => U)
@@ -71,7 +74,7 @@ private theorem reference_shifted_coefficients_continuousOn
   have hproject (t : ℝ) : Q (qraw t) = q t := by
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have htime (t : ℝ) (ht : t ∈ Icc 0 T) : σ + t ∈ Icc (-ρ) ρ :=
     by exact ⟨hσlo.trans (le_add_of_nonneg_right ht.1),
@@ -137,7 +140,7 @@ theorem tendstoUniformlyOn_principalCoefficient
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
     (hcoeff : circleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction)
@@ -185,16 +188,16 @@ theorem tendstoUniformlyOn_principalCoefficient
     cases i with
     | none => exact scalarH1TimeCoordinate_eval_none g₀ _ _
     | some i => rfl
-  let E := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+  let E := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
     (by norm_num : ((0 : ℕ) : ℝ) + 1 ≤ (1 : ℝ))
-  let R := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+  let R := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
     (by norm_num : (1 : ℝ) ≤ ((0 : ℕ) : ℝ) + 1)
   let EP := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => E)
   let RP := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => R)
-  have hRE (y : TensorHs g₀ 0 0 1) : R (E y) = y := by
-    apply TensorHs.ext
+  have hRE (y : Tensor.SobolevScale.TensorHs g₀ 0 0 1) : R (E y) = y := by
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
-  have hREP (y : PiLp 2 (fun _ : Option (Fin n ⊕ Fin n) => TensorHs g₀ 0 0 1)) :
+  have hREP (y : PiLp 2 (fun _ : Option (Fin n ⊕ Fin n) => Tensor.SobolevScale.TensorHs g₀ 0 0 1)) :
       RP (EP y) = y := by
     apply PiLp.ext
     intro i
@@ -261,7 +264,7 @@ theorem tendsto_top_principalCoefficient
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
     (hcoeff : circleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction)
@@ -269,8 +272,8 @@ theorem tendsto_top_principalCoefficient
       ∀ t ∈ Icc 0 T, ‖w x t‖ ≤ ρ)
     (hσlo : -ρ ≤ σ₀) (hσhi : σ₀ + T ≤ ρ)
     (hbound₀ : ∀ t ∈ Icc 0 T, ‖w₀ t‖ ≤ ρ)
-    (aTop : X → Lp (TensorHs g₀ 0 0 1) ∞ (timeMeasure T))
-    (aTop₀ : Lp (TensorHs g₀ 0 0 1) ∞ (timeMeasure T))
+    (aTop : X → Lp (Tensor.SobolevScale.TensorHs g₀ 0 0 1) ∞ (timeMeasure T))
+    (aTop₀ : Lp (Tensor.SobolevScale.TensorHs g₀ 0 0 1) ∞ (timeMeasure T))
     (haTop : ∀ x, aTop x =ᵐ[timeMeasure T]
       (fun t => alpha (f x) (σ x + t) (w x t)))
     (haTop₀ : aTop₀ =ᵐ[timeMeasure T] (fun t => alpha f₀ (σ₀ + t) (w₀ t))) :
@@ -302,7 +305,7 @@ theorem exists_continuousOn_principal_coefficient
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hG : ContDiffOn ℝ ∞ G S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
     (hcoeff : circleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction)
@@ -314,7 +317,7 @@ theorem exists_continuousOn_principal_coefficient
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
     (∀ x, W₂ x =ᵐ[timeMeasure T] fun t =>
       K (maximalRegularityDuhamelVectorField hT 0 (gforce x) t)) →
-    ∃ aTop₁ : X → Lp (TensorHs g₀ 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T),
+    ∃ aTop₁ : X → Lp (Tensor.SobolevScale.TensorHs g₀ 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T),
       (∀ x, aTop₁ x =ᵐ[timeMeasure T] fun t => E₁ (alpha (f x) (σ x + t) (W₂ x t))) ∧
       ContinuousOn aTop₁ U ∧
       (∀ x, ∀ᵐ t ∂timeMeasure T,
@@ -371,11 +374,11 @@ private theorem circleFirstJet_eq_normalized_firstJetHs
     (u : CircleHsPi g ι (1 + 1)) :
     circleFirstJet g u =
       ContinuousLinearMap.piLpMap 2 (fun _ : ι ⊕ ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
         (AddCircle.firstJetHs g 1
           (circleHsPiCongr g ι (by norm_num : (1 : ℝ) + 1 = ((1 : ℕ) : ℝ) + 1) u)) := by
-  have hcongr {a b : ℝ} (h : a = b) (v : TensorHs g 0 0 a) :
+  have hcongr {a b : ℝ} (h : a = b) (v : Tensor.SobolevScale.TensorHs g 0 0 a) :
       (tensorHsCongrL g 0 0 h v).coeff = v.coeff := by
     cases h
     rfl
@@ -383,13 +386,13 @@ private theorem circleFirstJet_eq_normalized_firstJetHs
   intro j
   cases j with
   | inl i =>
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     change (u i).coeff =
       (tensorHsCongrL g 0 0 (by norm_num : (1 : ℝ) + 1 = ((1 : ℕ) : ℝ) + 1)
         (u i)).coeff
     rw [hcongr]
   | inr i =>
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     change (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
       ((AddCircle.parameterDerivativeHs g 1)
         (tensorHsCongrL g 0 0
@@ -403,7 +406,7 @@ private theorem circle_firstJetHs_normalized
     circleFirstJet g
       (circleHsPiCongr g ι (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1) u) =
       ContinuousLinearMap.piLpMap 2 (fun _ : ι ⊕ ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))) (AddCircle.firstJetHs g 1 u) := by
   have hc {a b : ℝ} (h : a = b) (v : CircleHsPi g ι a) :
       circleHsPiCongr g ι h.symm (circleHsPiCongr g ι h v) = v := by
@@ -476,7 +479,7 @@ private theorem reference_scalarHsTimeFirstJet_projection
       (by have hm' : (2 : ℝ) ≤ m := by exact_mod_cast hm
           norm_num; linarith : ((1 : ℕ) : ℝ) + 1 ≤ (m : ℝ) + 1)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by have hm' : (2 : ℝ) ≤ m := by exact_mod_cast hm
             linarith : (1 : ℝ) ≤ (m : ℝ)))
     let K₀ := circleHsPiInclusion g₀ (Fin n)
@@ -489,7 +492,7 @@ private theorem reference_scalarHsTimeFirstJet_projection
     Q (AddCircle.scalarHsTimeFirstJet g₀ m (t, fHigh + v)) =
       scalarH1TimeCoordinate g₀ (t, P f + J w) := by
   intro R K Q K₀ P C J hf hv
-  have hcongr {a b : ℝ} (h : a = b) (u : TensorHs g₀ 0 0 a) :
+  have hcongr {a b : ℝ} (h : a = b) (u : Tensor.SobolevScale.TensorHs g₀ 0 0 a) :
       (tensorHsCongrL g₀ 0 0 h u).coeff = u.coeff := by
     cases h
     rfl
@@ -497,16 +500,16 @@ private theorem reference_scalarHsTimeFirstJet_projection
     rw [← hf]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rw [circleHsPiCongr_apply, hcongr]
     rfl
   let Qjet := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n ⊕ Fin n =>
-    tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have hm' : (2 : ℝ) ≤ m := by exact_mod_cast hm
           linarith : (1 : ℝ) ≤ (m : ℝ)))
   have hj : Qjet (AddCircle.firstJetHs g₀ m (fHigh + v)) = P f + J w := by
     let Qone := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n ⊕ Fin n =>
-      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
     have hjet := congrArg (fun A => A (fHigh + v))
       (AddCircle.firstJetHs_comp_tensorHsInclusion (ι := Fin n) g₀
@@ -518,7 +521,7 @@ private theorem reference_scalarHsTimeFirstJet_projection
       rw [hjet]
       apply PiLp.ext
       intro i
-      apply TensorHs.ext
+      apply Tensor.SobolevScale.TensorHs.ext
       rfl
     rw [hraw, ← hnormalized, map_add, hv, map_add, hbase, map_add]
     rfl
@@ -540,12 +543,12 @@ private theorem reference_shifted_timeFirstJet_h2
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let A₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
     let E := circleHsPiInclusion g₀ (Fin n)
       (by norm_num : ((2 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
     let PH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by norm_num : (2 : ℝ) ≤ ((2 : ℕ) : ℝ)))
     let Hjet := PH.comp ((AddCircle.scalarHsTimeFirstJet g₀ 2).comp
       ((ContinuousLinearMap.fst ℝ ℝ _).prod
@@ -575,14 +578,14 @@ private theorem reference_shifted_timeFirstJet_h2
         (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 1) (E f) = f := by
       apply PiLp.ext
       intro i
-      apply TensorHs.ext
+      apply Tensor.SobolevScale.TensorHs.ext
       rfl
     have hw : circleHsPiInclusion g₀ (Fin n)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((2 : ℕ) : ℝ) + 1) (E (V t)) = W t := by
       rw [hwt]
       apply PiLp.ext
       intro i
-      apply TensorHs.ext
+      apply Tensor.SobolevScale.TensorHs.ext
       rfl
     have hj := reference_scalarHsTimeFirstJet_projection g₀ 2 (by omega) (σ + t)
       (E f) (E (V t)) f (W t) hf hw
@@ -591,7 +594,7 @@ private theorem reference_shifted_timeFirstJet_h2
     rw [map_add]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   exact ⟨hmemHigh, hproject⟩
 
@@ -607,24 +610,24 @@ private theorem reference_exists_h2_coefficients_of_timeFirstJet
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hG : ContDiffOn ℝ ∞ G S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
-    (qHigh : ℝ → PiLp 2 (fun _ : Option (Fin n ⊕ Fin n) => TensorHs g₀ 0 0 2))
+    (qHigh : ℝ → PiLp 2 (fun _ : Option (Fin n ⊕ Fin n) => Tensor.SobolevScale.TensorHs g₀ 0 0 2))
     (hmemHigh : MemLp qHigh 2 (timeMeasure T)) :
     let K₀ := circleHsPiInclusion g₀ (Fin n)
       (by norm_num : (1 : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let A₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
     let QH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => A₂)
     circleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
     (fun t => QH (qHigh t)) =ᵐ[timeMeasure T]
       (fun t => scalarH1TimeCoordinate g₀ (σ + t, P f.val + J (W t))) →
     -ρ ≤ σ → σ + T ≤ ρ → (∀ t ∈ Icc 0 T, ‖W t‖ ≤ ρ) →
-    ∃ (a₂ : timeL2 (TensorHs g₀ 0 0 2) T)
+    ∃ (a₂ : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 2) T)
       (b₂ : timeL2 (CircleHsPi g₀ (Fin n) 2) T),
       (fun t => A₂ (a₂ t)) =ᵐ[timeMeasure T] (fun t => alpha f (σ + t) (W t)) ∧
       (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A₂) (b₂ t))
@@ -701,12 +704,12 @@ private theorem reference_exists_h2_coefficients_of_timeFirstJet
       (hEval.mono fun _ ht => ht.1)
   have hbcoord (j : Fin n) := AddCircle.exists_lp_scalarH2_composition_of_h1_bound
     (timeMeasure T) g₀ (fun z => G z j) (contDiffOn_pi.mp hG j) hS hK hKS hmemHigh
-      ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g₀ 0 0 1) j).comp_aestronglyMeasurable
+      ((PiLp.continuous_apply 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 1) j).comp_aestronglyMeasurable
         hb)
       hRange hBound (hEval.mono fun _ ht => fun z => ht.2 z j)
   choose bcoord hbcoord using hbcoord
-  let E₂ := Lp.piLpEquiv (𝕜 := ℝ) (X := fun _ : Fin n => TensorHs g₀ 0 0 2) (timeMeasure T)
-  let bpi : PiLp 2 (fun _ : Fin n => timeL2 (TensorHs g₀ 0 0 2) T) := WithLp.toLp 2 bcoord
+  let E₂ := Lp.piLpEquiv (𝕜 := ℝ) (X := fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 2) (timeMeasure T)
+  let bpi : PiLp 2 (fun _ : Fin n => timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 2) T) := WithLp.toLp 2 bcoord
   let b₂ := E₂.symm bpi
   refine ⟨a₂, b₂, ha₂, ?_⟩
   filter_upwards [Lp.piLpEquiv_symm_apply (𝕜 := ℝ) (timeMeasure T) bpi,
@@ -732,7 +735,7 @@ private theorem reference_exists_h2_coefficients_timeShift
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hG : ContDiffOn ℝ ∞ G S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1) :
     let B := circleHsPiInclusion g₀ (Fin n)
@@ -742,12 +745,12 @@ private theorem reference_exists_h2_coefficients_timeShift
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let A₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
     circleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
     W =ᵐ[timeMeasure T] (fun t => B (V t)) →
     -ρ ≤ σ → σ + T ≤ ρ → (∀ t ∈ Icc 0 T, ‖W t‖ ≤ ρ) →
-    ∃ (a₂ : timeL2 (TensorHs g₀ 0 0 2) T)
+    ∃ (a₂ : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 2) T)
       (b₂ : timeL2 (CircleHsPi g₀ (Fin n) 2) T),
       (fun t => A₂ (a₂ t)) =ᵐ[timeMeasure T] (fun t => alpha f (σ + t) (W t)) ∧
       (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A₂) (b₂ t))
@@ -756,7 +759,7 @@ private theorem reference_exists_h2_coefficients_timeShift
   let E := circleHsPiInclusion g₀ (Fin n)
     (by norm_num : ((2 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
   let PH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-    tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : (2 : ℝ) ≤ ((2 : ℕ) : ℝ)))
   let Hjet := PH.comp ((AddCircle.scalarHsTimeFirstJet g₀ 2).comp
     ((ContinuousLinearMap.fst ℝ ℝ _).prod
@@ -788,25 +791,25 @@ private theorem reference_shifted_successor_timeFirstJet
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let AH := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
     let PH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by push_cast; rfl :
           ((k + 1 : ℕ) : ℝ) + 2 ≤ ((k + 1 + 2 : ℕ) : ℝ)))
     let Hjet := PH.comp (AddCircle.scalarHsTimeFirstJet (ι := Fin n) g₀ (k + 1 + 2))
     let qHigh := fun t => Hjet (σ + t, fHigh + V t)
-    let AL := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let AL := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by linarith : ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 1 : ℕ) : ℝ) + 2)
     let PL := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by push_cast; rfl :
           ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 1 + 1 : ℕ) : ℝ)))
     let qLow := fun t => PL (AddCircle.scalarHsTimeFirstJet g₀ (k + 1 + 1)
       (σ + t, B fHigh + W t))
     let QH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => AH)
-    let Aone := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let Aone := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 1)
     let QL := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => Aone)
@@ -832,7 +835,7 @@ private theorem reference_shifted_successor_timeFirstJet
   have hHighLow : (fun t => ContinuousLinearMap.piLpMap 2
       (fun _ : Option (Fin n ⊕ Fin n) => AL) (qHigh t)) =ᵐ[timeMeasure T] qLow := by
     filter_upwards [hWV] with t hwt
-    let Jraw := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let Jraw := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by push_cast; linarith only : ((k + 1 + 1 : ℕ) : ℝ) ≤ ((k + 1 + 2 : ℕ) : ℝ))
     have hraw := congrArg (fun A => A (fHigh + V t))
       (AddCircle.firstJetHs_comp_tensorHsInclusion (ι := Fin n) g₀
@@ -848,7 +851,7 @@ private theorem reference_shifted_successor_timeFirstJet
     refine Eq.trans ?_ (congrArg PL htime)
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hqLow : ContinuousOn qLow (Icc 0 T) :=
     PL.continuous.comp_continuousOn
@@ -862,21 +865,21 @@ private theorem reference_shifted_successor_timeFirstJet
       refine Eq.trans ?_ hf
       apply PiLp.ext
       intro i
-      apply TensorHs.ext
+      apply Tensor.SobolevScale.TensorHs.ext
       rfl
     have h := reference_scalarHsTimeFirstJet_projection g₀ (k + 1 + 1)
       (by omega) (σ + t) (B fHigh) (W t) f (L (W t)) hbase rfl
     refine Eq.trans ?_ h
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hHighPhys : (fun t => QH (qHigh t)) =ᵐ[timeMeasure T] qPhys := by
     filter_upwards [hHighLow] with t ht
     rw [← hLowPhys, ← ht]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   exact ⟨hqHigh, hHighLow, hqLow, hLowPhys, hHighPhys⟩
 
@@ -891,16 +894,16 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hG : ContDiffOn ℝ ∞ G S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
-    (a₂ : ℝ → TensorHs g₀ 0 0 2) (b₂ : ℝ → CircleHsPi g₀ (Fin n) 2)
+    (a₂ : ℝ → Tensor.SobolevScale.TensorHs g₀ 0 0 2) (b₂ : ℝ → CircleHsPi g₀ (Fin n) 2)
     (ha₂ : AEStronglyMeasurable a₂ (timeMeasure T))
     (hb₂ : AEStronglyMeasurable b₂ (timeMeasure T))
     (qHigh : ℝ → PiLp 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-      TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)))
+      Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)))
     (qLow : ℝ → PiLp 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-      TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
+      Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 1)))
     (hqHigh : MemLp qHigh 2 (timeMeasure T))
     (hqLow : ContinuousOn qLow (Icc 0 T)) :
     let K₀ := circleHsPiInclusion g₀ (Fin n)
@@ -908,17 +911,17 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let A₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
-    let P₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let P₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (2 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
-    let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let AH := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
-    let AL := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let AL := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by linarith : ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 1 : ℕ) : ℝ) + 2)
-    let Aone := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let Aone := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 1)
     let QL := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => Aone)
@@ -931,7 +934,7 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
       (fun t => alpha f (σ + t) (w t)) →
     (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A₂) (b₂ t)) =ᵐ[timeMeasure T]
       (fun t => reaction f (σ + t) (w t)) →
-    ∃ (aHigh : timeL2 (TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
+    ∃ (aHigh : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
       (bHigh : timeL2 (CircleHsPi g₀ (Fin n) (((k + 1 : ℕ) : ℝ) + 2)) T),
       (fun t => P₂ (aHigh t)) =ᵐ[timeMeasure T] a₂ ∧
       (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P₂) (bHigh t))
@@ -950,7 +953,7 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
     rw [← hLowPhys, ← ht]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hqPhys : ContinuousOn qPhys (Icc 0 T) := by
     exact (QL.continuous.comp_continuousOn hqLow).congr (fun t _ => (hLowPhys t).symm)
@@ -1013,11 +1016,11 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
       rw [hh, ht, hcoords]
       exact hcoeff.2.2 f (σ + t) (htime t htt) (w t) (hbound t htt) z j
   have liftScalar (H : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
-      (hH : ContDiffOn ℝ ∞ H S) (c₂ : ℝ → TensorHs g₀ 0 0 2)
+      (hH : ContDiffOn ℝ ∞ H S) (c₂ : ℝ → Tensor.SobolevScale.TensorHs g₀ 0 0 2)
       (hc₂ : AEStronglyMeasurable c₂ (timeMeasure T))
       (hEval₂ : ∀ᵐ t ∂timeMeasure T, ∀ z, scalarH1ToContinuous g₀ (A₂ (c₂ t)) z =
         H (scalarH1PiToContinuous g₀ (QH (qHigh t)) z)) :
-      ∃ cHigh : timeL2 (TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T,
+      ∃ cHigh : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T,
         (fun t => P₂ (cHigh t)) =ᵐ[timeMeasure T] c₂ := by
     obtain ⟨C, hC, hc⟩ := AddCircle.exists_scalarHs_composition_bound_of_lower_order_bound
       g₀ (k + 1) H hH hS hK hKS Rbound
@@ -1026,7 +1029,7 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
       ((memLp_const (1 : ℝ)).add
         (hqHigh.norm.const_mul (Fintype.card (Option (Fin n ⊕ Fin n)) : ℝ))).const_mul C
     have hlift : ∀ᵐ t ∂timeMeasure T,
-        ∃ v : TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2), P₂ v = c₂ t ∧ ‖v‖ ≤ bnorm t := by
+        ∃ v : Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2), P₂ v = c₂ t ∧ ‖v‖ ≤ bnorm t := by
       filter_upwards [hRange, hBound, hEval₂] with t hrt hbt het
       obtain ⟨v, hv, hve⟩ := hc (qHigh t) hrt hbt
       refine ⟨v, ?_, ?_⟩
@@ -1035,7 +1038,7 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
         apply ContinuousMap.ext
         intro z
         have hinc : A₂ (P₂ v) = AH v := by
-          apply TensorHs.ext
+          apply Tensor.SobolevScale.TensorHs.ext
           rfl
         rw [hinc]
         exact (hve z).trans (het z).symm
@@ -1054,14 +1057,14 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
   obtain ⟨aHigh, haHigh⟩ := liftScalar F hF a₂ ha₂ (hEval.mono fun _ ht => ht.1)
   have hbcoord (j : Fin n) := liftScalar (fun z => G z j) (contDiffOn_pi.mp hG j)
     (fun t => b₂ t j)
-    ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g₀ 0 0 2) j).comp_aestronglyMeasurable
+    ((PiLp.continuous_apply 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 2) j).comp_aestronglyMeasurable
       hb₂)
     (hEval.mono fun _ ht => fun z => ht.2 z j)
   choose bcoord hbcoord using hbcoord
   let E := Lp.piLpEquiv (𝕜 := ℝ)
-    (X := fun _ : Fin n => TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) (timeMeasure T)
+    (X := fun _ : Fin n => Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) (timeMeasure T)
   let bpi : PiLp 2 (fun _ : Fin n => timeL2
-      (TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T) := WithLp.toLp 2 bcoord
+      (Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T) := WithLp.toLp 2 bcoord
   let bHigh := E.symm bpi
   have hbHigh : (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P₂) (bHigh t))
       =ᵐ[timeMeasure T] b₂ := by
@@ -1077,7 +1080,7 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
   refine ⟨aHigh, bHigh, haHigh, hbHigh, ?_, ?_⟩
   · filter_upwards [haHigh, hae] with t ht hat
     calc
-      AH (aHigh t) = A₂ (P₂ (aHigh t)) := by apply TensorHs.ext; rfl
+      AH (aHigh t) = A₂ (P₂ (aHigh t)) := by apply Tensor.SobolevScale.TensorHs.ext; rfl
       _ = A₂ (a₂ t) := congrArg A₂ ht
       _ = _ := hat
   · filter_upwards [hbHigh, hbe] with t ht hbt
@@ -1086,7 +1089,7 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
           (ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P₂) (bHigh t)) := by
       apply PiLp.ext
       intro j
-      apply TensorHs.ext
+      apply Tensor.SobolevScale.TensorHs.ext
       rfl
     rw [hinc, ht]
     exact hbt
@@ -1105,10 +1108,10 @@ private theorem reference_exists_successor_coefficients_timeShift
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hG : ContDiffOn ℝ ∞ G S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
-    (a₂ : ℝ → TensorHs g₀ 0 0 2) (b₂ : ℝ → CircleHsPi g₀ (Fin n) 2)
+    (a₂ : ℝ → Tensor.SobolevScale.TensorHs g₀ 0 0 2) (b₂ : ℝ → CircleHsPi g₀ (Fin n) 2)
     (ha₂ : AEStronglyMeasurable a₂ (timeMeasure T))
     (hb₂ : AEStronglyMeasurable b₂ (timeMeasure T)) :
     let R := circleHsPiInclusion g₀ (Fin n)
@@ -1125,12 +1128,12 @@ private theorem reference_exists_successor_coefficients_timeShift
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let A₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
-    let P₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let P₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (2 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
-    let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let AH := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
     circleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
@@ -1140,7 +1143,7 @@ private theorem reference_exists_successor_coefficients_timeShift
       (fun t => alpha f (σ + t) (L (W t))) →
     (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A₂) (b₂ t)) =ᵐ[timeMeasure T]
       (fun t => reaction f (σ + t) (L (W t))) →
-    ∃ (aHigh : timeL2 (TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
+    ∃ (aHigh : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
       (bHigh : timeL2 (CircleHsPi g₀ (Fin n) (((k + 1 : ℕ) : ℝ) + 2)) T),
       (fun t => P₂ (aHigh t)) =ᵐ[timeMeasure T] a₂ ∧
       (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P₂) (bHigh t))
@@ -1151,13 +1154,13 @@ private theorem reference_exists_successor_coefficients_timeShift
         =ᵐ[timeMeasure T] (fun t => reaction f (σ + t) (L (W t))) := by
   intro R L B K₀ P J A₂ P₂ AH hcoeff hf hWV hσlo hσhi hbound hae hbe
   let PH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-    tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by push_cast; rfl :
         ((k + 1 : ℕ) : ℝ) + 2 ≤ ((k + 1 + 2 : ℕ) : ℝ)))
   let Hjet := PH.comp (AddCircle.scalarHsTimeFirstJet (ι := Fin n) g₀ (k + 1 + 2))
   let qHigh := fun t => Hjet (σ + t, fHigh + V t)
   let PL := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-    tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by push_cast; rfl :
         ((k + 1 : ℕ) : ℝ) + 1 ≤ ((k + 1 + 1 : ℕ) : ℝ)))
   let qLow := fun t => PL (AddCircle.scalarHsTimeFirstJet g₀ (k + 1 + 1)
@@ -1285,11 +1288,11 @@ private theorem reference_h2_time_first_jet_ae
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let AH := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num :
         (1 : ℝ) ≤ ((0 : ℕ) : ℝ) + 2)
     let PH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by norm_num :
           ((0 : ℕ) : ℝ) + 2 ≤ ((0 + 2 : ℕ) : ℝ)))
     let Hjet := PH.comp (AddCircle.scalarHsTimeFirstJet (ι := Fin n) g₀ (0 + 2))
@@ -1307,7 +1310,7 @@ private theorem reference_h2_time_first_jet_ae
     rw [hwt, hRt]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hseed := (reference_shifted_timeFirstJet_h2 g₀ T σ fLow Vlow
     (fun t => L (W t)) hWVlow).2
@@ -1321,21 +1324,21 @@ private theorem reference_h2_time_first_jet_ae
       rw [← hf, hRt]
       apply PiLp.ext
       intro i
-      apply TensorHs.ext
+      apply Tensor.SobolevScale.TensorHs.ext
       rfl
     refine Eq.trans ?_ ht
     change QH (Hjet (σ + t, fHigh + V t)) =
       ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-        tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
           (by norm_num : (1 : ℝ) ≤ 2))
         (ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-          tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
             (by norm_num : (2 : ℝ) ≤ ((2 : ℕ) : ℝ)))
           (AddCircle.scalarHsTimeFirstJet g₀ 2 (σ + t, E (fLow + Vlow t))))
     rw [hstate]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   exact hjet
 
@@ -1351,10 +1354,10 @@ private theorem reference_h2_coefficients_eval_timeShift_ae
     (G : (Option (Fin n ⊕ Fin n) → ℝ) → Fin n → ℝ)
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
-    (a : timeL2 (TensorHs g₀ 0 0 (((0 : ℕ) : ℝ) + 2)) T)
+    (a : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((0 : ℕ) : ℝ) + 2)) T)
     (b : timeL2 (CircleHsPi g₀ (Fin n) (((0 : ℕ) : ℝ) + 2)) T) :
     let R := circleHsPiInclusion g₀ (Fin n)
       (by norm_num :
@@ -1370,11 +1373,11 @@ private theorem reference_h2_coefficients_eval_timeShift_ae
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let AH := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num :
         (1 : ℝ) ≤ ((0 : ℕ) : ℝ) + 2)
     let PH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by norm_num :
           ((0 : ℕ) : ℝ) + 2 ≤ ((0 + 2 : ℕ) : ℝ)))
     let Hjet := PH.comp (AddCircle.scalarHsTimeFirstJet (ι := Fin n) g₀ (0 + 2))
@@ -1439,7 +1442,7 @@ private theorem reference_selected_h2_coefficients_tendsto_timeShift
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hG : ContDiffOn ℝ ∞ G S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
     (V : X → timeL2
@@ -1447,8 +1450,8 @@ private theorem reference_selected_h2_coefficients_tendsto_timeShift
     (V₀ : timeL2 (CircleHsPi g₀ (Fin n) (((0 + 2 : ℕ) : ℝ) + 1)) T)
     (W : X → ℝ → CircleHsPi g₀ (Fin n) (((0 + 1 : ℕ) : ℝ) + 1))
     (W₀ : ℝ → CircleHsPi g₀ (Fin n) (((0 + 1 : ℕ) : ℝ) + 1))
-    (a : X → timeL2 (TensorHs g₀ 0 0 (((0 : ℕ) : ℝ) + 2)) T)
-    (a₀ : timeL2 (TensorHs g₀ 0 0 (((0 : ℕ) : ℝ) + 2)) T)
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((0 : ℕ) : ℝ) + 2)) T)
+    (a₀ : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((0 : ℕ) : ℝ) + 2)) T)
     (b : X → timeL2 (CircleHsPi g₀ (Fin n) (((0 : ℕ) : ℝ) + 2)) T)
     (b₀ : timeL2 (CircleHsPi g₀ (Fin n) (((0 : ℕ) : ℝ) + 2)) T)
     (hV : Tendsto V l (𝓝 V₀))
@@ -1468,7 +1471,7 @@ private theorem reference_selected_h2_coefficients_tendsto_timeShift
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let AH := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num :
         (1 : ℝ) ≤ ((0 : ℕ) : ℝ) + 2)
     circleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
@@ -1512,7 +1515,7 @@ private theorem reference_selected_h2_coefficients_tendsto_timeShift
     reference_shifted_firstJet_exists_compact_range g₀ T P J σ σ₀ hσ
       (fun x => (f x).val) f₀.val w w₀ hfLow hw₀ hw S hS hmap₀
   let PH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-    tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num :
         ((0 : ℕ) : ℝ) + 2 ≤ ((0 + 2 : ℕ) : ℝ)))
   let Hjet := PH.comp (AddCircle.scalarHsTimeFirstJet (ι := Fin n) g₀ (0 + 2))
@@ -1558,10 +1561,10 @@ private theorem reference_high_coefficients_eval_timeShift_ae
     (G : (Option (Fin n ⊕ Fin n) → ℝ) → Fin n → ℝ)
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
-    (a : timeL2 (TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
+    (a : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
     (b : timeL2 (CircleHsPi g₀ (Fin n) (((k + 1 : ℕ) : ℝ) + 2)) T) :
     let R := circleHsPiInclusion g₀ (Fin n)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
@@ -1577,11 +1580,11 @@ private theorem reference_high_coefficients_eval_timeShift_ae
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let AH := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
     let PH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-      tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by push_cast; rfl :
           ((k + 1 : ℕ) : ℝ) + 2 ≤ ((k + 1 + 2 : ℕ) : ℝ)))
     let Hjet := PH.comp (AddCircle.scalarHsTimeFirstJet (ι := Fin n) g₀ (k + 1 + 2))
@@ -1609,7 +1612,7 @@ private theorem reference_high_coefficients_eval_timeShift_ae
     rw [ht]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hjet : (fun t => QH (Hjet (σ + t, fHigh + V t))) =ᵐ[timeMeasure T]
       fun t => scalarH1TimeCoordinate g₀ (σ + t, P f.val + J (L (W t))) := by
@@ -1619,7 +1622,7 @@ private theorem reference_high_coefficients_eval_timeShift_ae
     refine Eq.trans ?_ h
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hcoords (s : ℝ) (v : CircleHsPi g₀ (Fin n ⊕ Fin n) 1) (z : AddCircle (1 : ℝ)) :
       scalarH1PiToContinuous g₀ (scalarH1TimeCoordinate g₀ (s, v)) z =
@@ -1659,7 +1662,7 @@ private theorem reference_selected_coefficients_tendsto_timeShift
     {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
     (hF : ContDiffOn ℝ ∞ F S) (hG : ContDiffOn ℝ ∞ G S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
+      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
     (V : X → timeL2
@@ -1667,8 +1670,8 @@ private theorem reference_selected_coefficients_tendsto_timeShift
     (V₀ : timeL2 (CircleHsPi g₀ (Fin n) (((k + 1 + 2 : ℕ) : ℝ) + 1)) T)
     (W : X → ℝ → CircleHsPi g₀ (Fin n) (((k + 1 + 1 : ℕ) : ℝ) + 1))
     (W₀ : ℝ → CircleHsPi g₀ (Fin n) (((k + 1 + 1 : ℕ) : ℝ) + 1))
-    (a : X → timeL2 (TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
-    (a₀ : timeL2 (TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
+    (a : X → timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
+    (a₀ : timeL2 (Tensor.SobolevScale.TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
     (b : X → timeL2 (CircleHsPi g₀ (Fin n) (((k + 1 : ℕ) : ℝ) + 2)) T)
     (b₀ : timeL2 (CircleHsPi g₀ (Fin n) (((k + 1 : ℕ) : ℝ) + 2)) T)
     (hV : Tendsto V l (𝓝 V₀))
@@ -1688,7 +1691,7 @@ private theorem reference_selected_coefficients_tendsto_timeShift
     let P := (circleFirstJet (ι := Fin n) g₀).comp K₀
     let J := (circleFirstJet (ι := Fin n) g₀).comp (circleHsPiCongr g₀ (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    let AH := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
     circleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
@@ -1732,7 +1735,7 @@ private theorem reference_selected_coefficients_tendsto_timeShift
     reference_shifted_firstJet_exists_compact_range g₀ T P J σ σ₀ hσ
       (fun x => (f x).val) f₀.val w w₀ hfLow hw₀ hw S hS hmap₀
   let PH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) =>
-    tensorHsInclusion (g := g₀) (r := 0) (s := 0)
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by push_cast; rfl :
         ((k + 1 : ℕ) : ℝ) + 2 ≤ ((k + 1 + 2 : ℕ) : ℝ)))
   let Hjet := PH.comp (AddCircle.scalarHsTimeFirstJet (ι := Fin n) g₀ (k + 1 + 2))
@@ -1782,10 +1785,10 @@ theorem exists_continuousOn_selected_coefficient_family
     (hdiffusion : ContDiffOn ℝ ∞ diffusion S)
     (hdrift : ContDiffOn ℝ ∞ drift S) (hS : IsOpen S)
     (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
+      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → Tensor.SobolevScale.TensorHs g 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1)
-    (a₂ : X → ℝ → TensorHs g 0 0 2)
+    (a₂ : X → ℝ → Tensor.SobolevScale.TensorHs g 0 0 2)
     (b₂ : X → ℝ → CircleHsPi g (Fin n) 2)
     (ha₂ : ∀ x, AEStronglyMeasurable (a₂ x) (timeMeasure T))
     (hb₂ : ∀ x, AEStronglyMeasurable (b₂ x) (timeMeasure T)) :
@@ -1802,12 +1805,12 @@ theorem exists_continuousOn_selected_coefficient_family
     let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
     let J₀ := (circleFirstJet (ι := Fin n) g).comp (circleHsPiCongr g (Fin n)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ 2)
-    let P₂ := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let P₂ := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
         (2 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let A := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
         (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
     let U := fun x => maximalRegularityDuhamelVectorField hT 0 (force x)
@@ -1819,7 +1822,7 @@ theorem exists_continuousOn_selected_coefficient_family
       (fun t => alpha (f x) (σ x + t) (L (W x t)))) →
     (∀ x, (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A₂) (b₂ x t))
       =ᵐ[timeMeasure T] (fun t => reaction (f x) (σ x + t) (L (W x t)))) →
-    ∃ (a : X → timeL2 (TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) T)
+    ∃ (a : X → timeL2 (Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) T)
       (b : X → timeL2 (CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ)) T),
       (∀ x, (fun t => P₂ (a x t)) =ᵐ[timeMeasure T] a₂ x) ∧
       (∀ x, (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P₂) (b x t))
@@ -1857,12 +1860,12 @@ theorem exists_continuousOn_selected_coefficient_family
   have hRF (v : CircleHsPi g (Fin n) (((k + 3 : ℕ) : ℝ) + 2)) : Rr (BF v) = R v := by
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hLW (v : CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ)) : Lr (BW v) = L v := by
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hWraw (x : X) : ContinuousOn (Wr x) (Icc 0 T) :=
     BW.continuous.comp_continuousOn (hW x)
@@ -1874,7 +1877,7 @@ theorem exists_continuousOn_selected_coefficient_family
     rw [hwt, hvt]
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   have hgoodraw (x : X) :
       -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖Lr (Wr x t)‖ ≤ ρ := by
@@ -1896,7 +1899,7 @@ theorem exists_continuousOn_selected_coefficient_family
         =ᵐ[timeMeasure T] (fun t => reaction (f x) (σ x + t) (Lr (Wr x t)))
       simpa only [Wr, hLW] using hb₂physical x)
   choose ar br har₂ hbr₂ har hbr using hex
-  let C := tensorHsInclusion (g := g) (r := 0) (s := 0)
+  let C := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
   let CP := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => C)
   let a := fun x => C.compLpL 2 (timeMeasure T) (ar x)
@@ -1908,7 +1911,7 @@ theorem exists_continuousOn_selected_coefficient_family
     change P₂ (C.compLpL 2 (timeMeasure T) (ar x) t) = a₂ x t
     rw [hct]
     convert ht using 1
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   · intro x
     filter_upwards [CP.coeFn_compLpL (p := 2) (μ := timeMeasure T) (br x), hbr₂ x]
@@ -1919,7 +1922,7 @@ theorem exists_continuousOn_selected_coefficient_family
     convert ht using 1
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   · intro x
     filter_upwards [C.coeFn_compLpL (p := 2) (μ := timeMeasure T) (ar x), har x]
@@ -1929,7 +1932,7 @@ theorem exists_continuousOn_selected_coefficient_family
     change _ = alpha (f x) (σ x + t) (Lr (Wr x t)) at ht
     simp only [Wr, hLW] at ht
     convert ht using 1
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   · intro x
     filter_upwards [CP.coeFn_compLpL (p := 2) (μ := timeMeasure T) (br x), hbr x]
@@ -1942,7 +1945,7 @@ theorem exists_continuousOn_selected_coefficient_family
     convert ht using 1
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     rfl
   · intro l x₀ hσ hfHigh hforce hWlim
     let D := maximalRegularityVectorFieldL
@@ -1987,6 +1990,6 @@ open scoped Manifold ContDiff _root_.Topology
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
+open TimeSobolev QuasiLinear
 
 end DifferentialGeometry.Analysis.Parabolic

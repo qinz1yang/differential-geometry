@@ -8,7 +8,7 @@ public section
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev.BoundedSmoothSolutionSequence
@@ -34,7 +34,7 @@ private lemma exists_grad_component_bound
     have h_cs : HasCompactSupport
         (fun x : E => (fderiv ℝ u x) (EuclideanSpace.single j 1)) :=
       hu_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
-    exact NirenbergCrossBoundsNonSmooth.exists_bound_of_continuous_compactSupport h_cont h_cs
+    exact Nirenberg.CrossTermBoundsNonSmooth.exists_bound_of_continuous_compactSupport h_cont h_cs
   let N_fun : Fin d → ℝ := fun j => Classical.choose (h_each j)
   have hN_fun_nn : ∀ j, 0 ≤ N_fun j := fun j =>
     (Classical.choose_spec (h_each j)).1
@@ -64,12 +64,12 @@ protected theorem exists_const
   classical
   have hu_smooth := h_sws.1
   obtain ⟨M_u, hM_u_nn, hM_u_le⟩ :=
-    NirenbergCrossBoundsNonSmooth.exists_bound_of_continuous_compactSupport
+    Nirenberg.CrossTermBoundsNonSmooth.exists_bound_of_continuous_compactSupport
       (hf_cont := hu_smooth.continuous) (hf_support := hu_cs)
   obtain ⟨N_grad, hN_grad_nn, hN_grad_le⟩ :=
     exists_grad_component_bound (u := u) hu_smooth hu_cs
   obtain ⟨M_f, hM_f_nn, hM_f_le⟩ :=
-    NirenbergCrossBoundsNonSmooth.exists_bound_of_continuous_compactSupport
+    Nirenberg.CrossTermBoundsNonSmooth.exists_bound_of_continuous_compactSupport
       (hf_cont := hf_cont) (hf_support := hf_cs)
   set D : ℝ := M_u ^ 2 + (Fintype.card (Fin d) : ℝ) * N_grad ^ 2 + M_f ^ 2
     with hD_def

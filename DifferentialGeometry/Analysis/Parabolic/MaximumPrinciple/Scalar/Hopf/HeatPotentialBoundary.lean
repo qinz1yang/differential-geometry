@@ -11,10 +11,8 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -24,12 +22,12 @@ variable [FiniteDimensional Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-variable [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+variable [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 theorem heat_pot_hopf_boundary_point_of_subsolution_barrier
     [CompactSpace M] [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    {D : RealTimeInterval} {V u v : Real → M → Real}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
+    {D : TimeInterval.RealTimeInterval} {V u v : Real → M → Real}
     (hu : IsHeatPotSupersolutionOn D G V u)
     (hv : IsHeatPotSubsolutionOn D G V v)
     {T : Real} (hT : 0 < T)
@@ -43,10 +41,10 @@ theorem heat_pot_hopf_boundary_point_of_subsolution_barrier
     (heq : u T (p : M) = v T (p : M))
     (hv_inward : 0 < (G.metric T).inner (p : M)
       (gradientFun (I := I) (G.metric T) (v T) (p : M))
-      (inwardCoord (M := M) p))
+      (DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord (M := M) p))
     (hmin : IsLocalMin
       (fun q : BoundaryManifold I M ↦ u T (q : M)) p) :
-    outwardNormalDerivative (M := M) (G.metric T) (u T) p < 0 := by
+    DifferentialGeometry.Geometry.Boundary.Normal.outwardNormalDerivative (M := M) (G.metric T) (u T) p < 0 := by
   let w : Real → M → Real := fun t x ↦ u t x - v t x
   let X : Real → (x : M) → TangentSpace I x := fun _ x ↦ 0
   have hw : IsHeatPotSupersolutionOn D G V w := hu.sub hv
@@ -76,9 +74,9 @@ theorem heat_pot_hopf_boundary_point_of_subsolution_barrier
     have hpot : 0 ≤ V t x * w t x :=
       mul_nonneg_of_nonpos_of_nonpos (hV t ⟨htpos, ht.2⟩ x hx) hwneg.le
     have heqge := hw.equation_ge t htregular x
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift X
+    unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift X
     rw [hderiv]
-    simp only [driftTerm_zero_drift, add_zero]
+    simp only [Family.driftTerm_zero_drift, add_zero]
     linarith only [heqge, hpot]
   have hTcarrier : T ∈ D.carrier := hcarrier ⟨hT.le, le_rfl⟩
   exact scalar_hopf_boundary_point_of_barrier_with_boundary
@@ -97,8 +95,8 @@ theorem heat_pot_hopf_boundary_point_of_subsolution_barrier
 
 theorem heat_hopf_boundary_point_of_subsolution_barrier
     [CompactSpace M] [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    {D : RealTimeInterval} {u v : Real → M → Real}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
+    {D : TimeInterval.RealTimeInterval} {u v : Real → M → Real}
     (hu : IsHeatSupersolutionOn D G u)
     (hv : IsHeatSubsolutionOn D G v)
     {T : Real} (hT : 0 < T)
@@ -111,10 +109,10 @@ theorem heat_hopf_boundary_point_of_subsolution_barrier
     (heq : u T (p : M) = v T (p : M))
     (hv_inward : 0 < (G.metric T).inner (p : M)
       (gradientFun (I := I) (G.metric T) (v T) (p : M))
-      (inwardCoord (M := M) p))
+      (DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord (M := M) p))
     (hmin : IsLocalMin
       (fun q : BoundaryManifold I M ↦ u T (q : M)) p) :
-    outwardNormalDerivative (M := M) (G.metric T) (u T) p < 0 := by
+    DifferentialGeometry.Geometry.Boundary.Normal.outwardNormalDerivative (M := M) (G.metric T) (u T) p < 0 := by
   exact heat_pot_hopf_boundary_point_of_subsolution_barrier
     (I := I) G hu hv hT hcarrier hregular (by simp) hinit hboundary
     heq hv_inward hmin

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -14,10 +14,9 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,7 +30,7 @@ noncomputable def tensorChartComp
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx
+  Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 @[simp] lemma tensorChartComp_def
@@ -40,7 +39,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     tensorChartComp (I := I) (M := M) g r s S α Idx Jdx =
-      tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx := rfl
+      Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma tensorChartComp_apply_of_mem
@@ -51,10 +50,10 @@ lemma tensorChartComp_apply_of_mem
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     tensorChartComp (I := I) (M := M) g r s S α Idx Jdx y =
-      tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx
+      Components.tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx
         ((extChartAt I α).symm (toEuclidean.symm y)) := by
   rw [tensorChartComp_def, tensorChartComponent_def]
-  exact chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy
+  exact Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma tensorChartComp_apply_of_notMem
@@ -66,7 +65,7 @@ lemma tensorChartComp_apply_of_notMem
     (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
     tensorChartComp (I := I) (M := M) g r s S α Idx Jdx y = 0 := by
   rw [tensorChartComp_def, tensorChartComponent_def]
-  exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy
+  exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartComp_add
@@ -203,7 +202,7 @@ noncomputable def tensorChartPushed
     (S : SmoothCcTensor g r s) (α : M)
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     TensorRSModel r s ℝ E :=
-  tensorChartPushedRawModel (I := I) (M := M) g r s S α y
+  Components.tensorChartPushedRawModel (I := I) (M := M) g r s S α y
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 @[simp] lemma tensorChartPushed_def
@@ -211,7 +210,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
     (S : SmoothCcTensor g r s) (α : M)
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     tensorChartPushed (I := I) (M := M) g r s S α y =
-      tensorChartPushedRawModel (I := I) (M := M) g r s S α y := rfl
+      Components.tensorChartPushedRawModel (I := I) (M := M) g r s S α y := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartPushed_eq_sum_tensorChartComp
@@ -222,7 +221,7 @@ theorem tensorChartPushed_eq_sum_tensorChartComp
       ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
         ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
           tensorChartComp (I := I) (M := M) g r s S α Idx Jdx y •
-            tensorChartBasisElement (E := E) r s Idx Jdx := by
+            Components.tensorChartBasisElement (E := E) r s Idx Jdx := by
   simp only [tensorChartPushed_def, tensorChartComp_def]
   exact chartPushedRaw_eq_sum_tensorChartComponent
     (I := I) (M := M) g r s S α y

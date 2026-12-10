@@ -12,18 +12,19 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
-namespace ObservedHistory
 
-theorem selection_step_retained (H : ObservedHistory.{u}) (q : CutoffParameters)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem selection_step_retained (H : ObservedHistory.{u}) (q : Surgery.Topology.CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -40,7 +41,7 @@ theorem selection_step_retained (H : ObservedHistory.{u}) (q : CutoffParameters)
     (T : Icc (0 : ℝ) H.horizon) (p : (H.stageAt T).Carrier) (r A : ℝ) (hr : 0 < r) (hA : 0 < A)
     (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ T)
     (haSeed : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (x : (H.stageAt T).Carrier)
     (hx : x ∈ riemannianBallOf (H.stageMetric (H.activeStage T) T) p (A * r))
@@ -85,7 +86,7 @@ theorem selection_step_retained (H : ObservedHistory.{u}) (q : CutoffParameters)
   exact ⟨s, has, hsT, y, hbad', hQ, hRQ, hQρ, hwin, hball, hgood⟩
 
 theorem selection_of_bad_sequence_retained {Kh : ℕ → ObservedHistory.{u}}
-    (q : ℕ → CutoffParameters)
+    (q : ℕ → Surgery.Topology.CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : ∀ n, AntitoneOn (q n).neckRadius (Ici 0))
@@ -103,7 +104,7 @@ theorem selection_of_bad_sequence_retained {Kh : ℕ → ObservedHistory.{u}}
     (r : ℕ → ℝ) (A : ℝ) (hr : ∀ n, 0 < r n) (hA : 0 < A)
     (aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (haSeed : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (x : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (hx : ∀ n, x n ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n))
@@ -176,6 +177,6 @@ theorem selection_of_bad_sequence_retained {Kh : ℕ → ObservedHistory.{u}}
     have := (hr n).le
     nlinarith [Real.sqrt_nonneg (R0 n)]
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

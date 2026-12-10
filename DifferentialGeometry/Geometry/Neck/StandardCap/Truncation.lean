@@ -59,14 +59,14 @@ theorem SmoothRiemannianMetric.metricTruncation_complete
   exact SmoothRiemannianMetric.convexComb_inner_lower g h chi hchi hchi01 hlower x v
 end DifferentialGeometry
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 theorem exists_uniform_metricDerivNorm_convexComb_bound
     (h : SmoothRiemannianMetric I M) (k : ℕ) {K : Set M} (hK : IsCompact K)
@@ -76,7 +76,7 @@ theorem exists_uniform_metricDerivNorm_convexComb_bound
       (∀ j ≤ k, ∀ x ∈ K, metricDerivNorm j g h h x ≤ B) →
       ∀ j ≤ k, ∀ x ∈ K,
         metricDerivNorm j (g.convexComb h chi hchi hchi01) h h x ≤ C * B := by
-  obtain ⟨C, hC, hbound⟩ := exists_metricDerivENormSupOn_conformal_convexComb_bound
+  obtain ⟨C, hC, hbound⟩ := DifferentialGeometry.Geometry.Metric.exists_metricDerivENormSupOn_conformal_convexComb_bound
     h h (fun _ => 0) contMDiff_const chi hchi hchi01 hK k
   refine ⟨C, hC, ?_⟩
   intro g B hB hg j hj x hx
@@ -85,26 +85,25 @@ theorem exists_uniform_metricDerivNorm_convexComb_bound
     intro y v w
     simp only [scaleMetric_inner, one_mul]
   have hbase := hbound g 1 zero_lt_one
-  rw [hscale, conformalMetricOfContDiff_zero, conformalMetricOfContDiff_zero,
+  rw [hscale, DifferentialGeometry.Geometry.Metric.conformalMetricOfContDiff_zero, DifferentialGeometry.Geometry.Metric.conformalMetricOfContDiff_zero,
     sub_self, abs_zero, ENNReal.ofReal_zero, add_zero] at hbase
-  have hsup : metricDerivENormSupOn K k g h h ≤ ENNReal.ofReal B :=
-    (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
+  have hsup : DifferentialGeometry.Geometry.Metric.metricDerivENormSupOn K k g h h ≤ ENNReal.ofReal B :=
+    (DifferentialGeometry.Geometry.Metric.metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
       (fun i hi y hy => ENNReal.ofReal_le_ofReal (hg i hi y hy))
-  have hsup' : metricDerivENormSupOn K k (g.convexComb h chi hchi hchi01) h h ≤
+  have hsup' : DifferentialGeometry.Geometry.Metric.metricDerivENormSupOn K k (g.convexComb h chi hchi hchi01) h h ≤
       ENNReal.ofReal (C * B) := by
     calc
-      _ ≤ ENNReal.ofReal C * metricDerivENormSupOn K k g h h := hbase
+      _ ≤ ENNReal.ofReal C * DifferentialGeometry.Geometry.Metric.metricDerivENormSupOn K k g h h := hbase
       _ ≤ ENNReal.ofReal C * ENNReal.ofReal B := by
         exact mul_le_mul' le_rfl hsup
       _ = ENNReal.ofReal (C * B) := (ENNReal.ofReal_mul hC.le).symm
-  have hp := (ofReal_metricDerivNorm_le_sup K k
+  have hp := (DifferentialGeometry.Geometry.Metric.ofReal_metricDerivNorm_le_sup K k
     (g.convexComb h chi hchi hchi01) h h hj hx).trans hsup'
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hC.le hB)).mp hp
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Neck.StandardCap
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev Truncation.E3 := EuclideanSpace ℝ (Fin 3)
 

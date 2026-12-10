@@ -9,7 +9,7 @@ noncomputable section
 open Metric Set WithLp
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Splitting
 
 theorem dist_splitting_shift {N : Type*} [MetricSpace N] {W : Type*} [MetricSpace W]
     (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (x : N) {ℓ : ℝ} (hℓ : 0 ≤ ℓ) :
@@ -23,4 +23,4 @@ theorem dist_splitting_shift {N : Type*} [MetricSpace N] {W : Type*} [MetricSpac
   have := dist_nonneg (x := Φ x) (y := toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))
   nlinarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Splitting

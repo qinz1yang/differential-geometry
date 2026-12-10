@@ -51,7 +51,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -98,17 +98,17 @@ private theorem lt_ofReal_mul_of_ofReal_inv_mul_lt {r ρ : ℝ} (hr : 0 < r) {e 
     one_mul] at hle'
   exact (lt_irrefl _) (h.trans_le hle')
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem unit_lRegularizedCurve_mem_ball
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (x : M) (hreg : Ioo (-1 : ℝ) 0 ⊆ D.regular)
     (h0 : (0 : ℝ) ∈ D.regular)
     (hcpt : IsCompact {y | riemannianEDistOf (S.metric 0) x y ≤ ENNReal.ofReal (1 / 2)})
     (hRm : ∀ t ∈ Icc (-1 : ℝ) 0, ∀ y,
       riemannianEDistOf (S.metric 0) x y < ENNReal.ofReal 1 →
-        FlowMetricBall.rmNormSq S t y ≤ 1)
+        Noncollapsing.FlowMetricBall.rmNormSq S t y ≤ 1)
     {b R : ℝ} (hb : 0 < b) (hb2 : b ≤ 1 / 2)
     (hreach : b * Real.sqrt (Real.exp ((Module.finrank ℝ E : ℝ) ^ 2) *
       (Real.exp ((1 + 2 * ((Module.finrank ℝ E : ℝ) ^ 2 *
@@ -157,7 +157,7 @@ private theorem unit_lRegularizedCurve_mem_ball
   · intro q hq y hy w
     have htq : (0 : ℝ) - q ^ 2 ∈ Icc (-(1 / 2) : ℝ) 0 :=
       ⟨by linarith [hq2 q hq], by nlinarith [sq_nonneg q]⟩
-    have hc := inner_le_exp_mul_inner_of_rmNormSq_le hS one_pos hcar hreg2
+    have hc := Noncollapsing.inner_le_exp_mul_inner_of_rmNormSq_le hS one_pos hcar hreg2
       (y := y) (fun u hu => by
         rw [one_pow, one_mul]
         exact hRm u ⟨by linarith [hu.1], hu.2⟩ y (hsmall y hy))
@@ -186,25 +186,25 @@ private theorem unit_lRegularizedCurve_mem_ball
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hnabla hn2)
           (Real.sqrt_nonneg _)
   · intro q hq y hy w
-    have hcurv : Tensor0SBundle.normSq0S (S.metric (0 - q ^ 2)) y 4
+    have hcurv : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric (0 - q ^ 2)) y 4
         (S.rm04 (0 - q ^ 2) y) ≤ 1 :=
       hRm _ ⟨by linarith [hq2 q hq], by nlinarith [sq_nonneg q]⟩ y (hsmall y hy)
-    have hquad := ricci_quadratic_form_bound_of_solution_curvature_bound S y w hcurv
+    have hquad := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S y w hcurv
     rw [← metricRicciAt_apply_eq_ricciTensor, Real.sqrt_one, mul_one] at hquad
-    simpa only [SolutionFamily.ricciAt] using hquad
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using hquad
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound (R : ℝ) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-        [SigmaCompactSpace M] {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)),
+        [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
         IsSolutionOn S D → ∀ (T r : ℝ) (x : M), 0 < r → Ioo (T - r ^ 2) T ⊆ D.regular →
         T ∈ D.regular →
         IsCompact {y | riemannianEDistOf (S.metric T) x y ≤ ENNReal.ofReal (r / 2)} →
         (∀ t ∈ Icc (T - r ^ 2) T, ∀ y,
           riemannianEDistOf (S.metric T) x y < ENNReal.ofReal r →
-            r ^ 4 * FlowMetricBall.rmNormSq S t y ≤ 1) →
+            r ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S t y ≤ 1) →
         ∀ Z : TangentSpace I x, (S.metric T).inner x Z Z ≤ R ^ 2 →
           σ * r ∈ lRegularizedDomain S D T x Z ∧ ∀ s ∈ Icc 0 (σ * r),
             riemannianEDistOf (S.metric T) x (lRegularizedCurve S D T x Z s) <
@@ -272,13 +272,13 @@ theorem exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound (R : ℝ) :
   have hRmR : ∀ t ∈ Icc (-1 : ℝ) 0, ∀ y,
       riemannianEDistOf ((parabolicSolution S T (r ^ 2)⁻¹ hlam).metric 0) x y <
         ENNReal.ofReal 1 →
-      FlowMetricBall.rmNormSq (parabolicSolution S T (r ^ 2)⁻¹ hlam) t y ≤ 1 := by
+      Noncollapsing.FlowMetricBall.rmNormSq (parabolicSolution S T (r ^ 2)⁻¹ hlam) t y ≤ 1 := by
     intro t ht y hy
     rw [hedist] at hy
     have hy' := lt_ofReal_mul_of_ofReal_inv_mul_lt hr hy
     rw [mul_one] at hy'
     have h := hRm (T + t * r ^ 2) ⟨by nlinarith [ht.1], by nlinarith [ht.2]⟩ y hy'
-    unfold FlowMetricBall.rmNormSq at h ⊢
+    unfold Noncollapsing.FlowMetricBall.rmNormSq at h ⊢
     rw [parabolicRmNormSq, inv_inv, htime, show (r ^ 2) ^ 2 = r ^ 4 by ring]
     exact h
   have hZ' : ((parabolicSolution S T (r ^ 2)⁻¹ hlam).metric 0).inner x

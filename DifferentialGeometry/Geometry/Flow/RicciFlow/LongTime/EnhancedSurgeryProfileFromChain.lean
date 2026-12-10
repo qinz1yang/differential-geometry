@@ -17,17 +17,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def EnhancedSurgeryProfile.toFull {P : OrientedThreeStage.{u}} {g : P.Metric}
+def EnhancedSurgeryProfile.toFull {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (E : EnhancedSurgeryProfile F δ)
     (h : hasFrontierCollarFull E.toAnalyticSurgeryProfile) : EnhancedSurgeryProfileFull F δ :=
   { toEnhancedSurgeryProfile := E
     frontier_collar_full := h }
 
 theorem enhanced_surgery_full_existence_of_chain {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
-    (hext : ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
+    (hext : ∃ S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g,
       ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
         (records : CutoffRecords F q) (ε C1 C2 : ℝ),
         F.tower = S.tower ∧ ε = C.epsilon ∧

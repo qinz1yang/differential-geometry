@@ -14,7 +14,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open Filter Function Set
 open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 universe u uE uH
 

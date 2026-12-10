@@ -35,7 +35,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -71,7 +71,7 @@ theorem exists_interior_core_mem {M Q : ClosedOrientedManifold.{u} 3}
 theorem mergeDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifold.{u} 3}
     {Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
-    (K : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (PairedBallGluing.mergeFactor E.capped.component
+    (K : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (ThreeManifold.mergeFactor E.capped.component
         E.cutCapVertex (fun a t => E.capComponentBallChart (a, t)) a boundaryAttachment
           none).Carrier)
     (hK : ∀ (y : E.tubes.core) (x : (E.capComponentBallChart (a, false)).interior),
@@ -80,7 +80,7 @@ theorem mergeDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifo
           K y.val = ConnectedSumQuotient.interiorLeft (E.capComponentBallChart (a,
               false)).toBallChart
             (E.capComponentBallChart (a, true)).toBallChart boundaryAttachment.1 x) :
-    K.preservesOrientation M.orientation (PairedBallGluing.mergeFactor E.capped.component
+    K.preservesOrientation M.orientation (ThreeManifold.mergeFactor E.capped.component
         E.cutCapVertex (fun a t => E.capComponentBallChart (a, t)) a boundaryAttachment
           none).orientation := by
   classical
@@ -179,7 +179,7 @@ theorem mergeDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifo
   refine Diffeomorph.preservesOrientation_of_eq_at K _ _ y.val ?_
   change Orientation.map (Fin 3) eK (M.orientation.orientation y.val : Orientation ℝ E3 (Fin 3)) =
     (s.orientation.orientation (K y.val) : Orientation ℝ E3 (Fin 3))
-  let O : (PairedBallGluing.mergeFactor E.capped.component E.cutCapVertex
+  let O : (ThreeManifold.mergeFactor E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) a boundaryAttachment none).Carrier →
         Orientation ℝ E3 (Fin 3) := fun q => s.orientation.orientation q
   have hO : (s.orientation.orientation (K y.val) : Orientation ℝ E3 (Fin 3)) =
@@ -211,7 +211,7 @@ theorem orientedSingleSphere_of_ne {M : ConnectedClosedOrientedManifold.{u} 3}
     (E.capComponentBallChart (a, true))
     (orientedBallChart (E.capped.component (E.cutCapVertex a true))) boundaryAttachment
   let K' : ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
-      (PairedBallGluing.mergeFactor E.capped.component E.cutCapVertex
+      (ThreeManifold.mergeFactor E.capped.component E.cutCapVertex
         (fun a t => E.capComponentBallChart (a, t)) a boundaryAttachment
           none).toClosedOrientedManifold := ⟨K, hKo⟩
   exact ⟨(K'.trans F).symm⟩
@@ -221,9 +221,9 @@ theorem loopDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifol
     (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
     (hloop : E.cutCapVertex a false = E.cutCapVertex a true)
     (S : SmoothSelfAttachment (E.capComponentBallChart (a, false))
-        (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+        (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
           (fun a t => E.capComponentBallChart (a, t)) a hloop.symm)
-        (PairedBallGluing.disjoint_loop_charts E.capped.component E.cutCapVertex
+        (ThreeManifold.disjoint_loop_charts E.capped.component E.cutCapVertex
           (fun a t => E.capComponentBallChart (a, t)) a hloop.symm
           E.pairwise_disjoint_capComponentBallChart_image) boundaryAttachment)
     (F : ClosedOrientedManifold.OrientedDiffeomorph
@@ -234,20 +234,20 @@ theorem loopDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifol
           sphereTwoTimesCircleLift).Carrier)
     (hK : ∀ (y : E.tubes.core) (x : SelfAttachment.coreInterior
           (E.capComponentBallChart (a, false)).toBallChart
-          (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+          (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
             (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart),
         (x : (E.capped.component (E.cutCapVertex a false)).Carrier).val =
             E.capping.coreInclusion y →
           K y.val = F.val (SelfAttachment.coreToBand (E.capComponentBallChart (a,
               false)).toBallChart
-            (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+            (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
               (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart
-            (PairedBallGluing.disjoint_loop_charts E.capped.component E.cutCapVertex
+            (ThreeManifold.disjoint_loop_charts E.capped.component E.cutCapVertex
               (fun a t => E.capComponentBallChart (a, t)) a hloop.symm
               E.pairwise_disjoint_capComponentBallChart_image)
             boundaryAttachment.val.toHomeomorph
             (SelfAttachment.coreInteriorToCore (E.capComponentBallChart (a, false)).toBallChart
-              (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+              (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
                 (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart x))) :
     K.preservesOrientation M.orientation (connectedSum (E.capped.component (E.cutCapVertex a false))
       sphereTwoTimesCircleLift).orientation := by
@@ -259,27 +259,27 @@ theorem loopDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifol
       (h : ConnectedComponents.mk (E.capping.coreInclusion y') = E.cutCapVertex a false),
       (⟨E.capping.coreInclusion y', h⟩ : (E.capped.component (E.cutCapVertex a false)).Carrier) ∈
         SelfAttachment.coreInterior (E.capComponentBallChart (a, false)).toBallChart
-            (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+            (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart := by
     rintro y' h (⟨z, hz, hzy⟩ | ⟨z, hz, hzy⟩)
     · exact capComponentBallChart_ne_core E y' (a, false) h
         (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz) hzy
-    · have hs := PairedBallGluing.incidenceChart_sigma_apply E.capped.component E.cutCapVertex
+    · have hs := ThreeManifold.incidenceChart_sigma_apply E.capped.component E.cutCapVertex
         (fun a t => E.capComponentBallChart (a, t)) (E.cutCapVertex a false)
         ⟨(a, true), hloop.symm⟩ z
       refine flagMap_ne_core E y' h (a, true) (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz) ?_
       rw [← hs]
-      change (⟨E.cutCapVertex a false, (PairedBallGluing.loopSecondChart E.capped.component
+      change (⟨E.cutCapVertex a false, (ThreeManifold.loopSecondChart E.capped.component
           E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).chart z⟩ :
         Σ v, (E.capped.component v).Carrier) = _
       rw [hzy]
   let x₀ : SelfAttachment.coreInterior (E.capComponentBallChart (a, false)).toBallChart
-      (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+      (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart :=
     ⟨⟨E.capping.coreInclusion y, hyA⟩, hmem y hyA⟩
   let g : E.tubes.core → SelfAttachment.coreInterior (E.capComponentBallChart (a,
-      false)).toBallChart (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+      false)).toBallChart (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart := fun y' =>
     if h : ConnectedComponents.mk (E.capping.coreInclusion y') = E.cutCapVertex a false then
       ⟨⟨E.capping.coreInclusion y', h⟩, hmem y' h⟩ else x₀
@@ -297,16 +297,16 @@ theorem loopDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifol
   let _ := S.charts
   let _ := S.smooth
   let B := SelfAttachment.coreToBand (E.capComponentBallChart (a, false)).toBallChart
-      (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+      (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart
-    (PairedBallGluing.disjoint_loop_charts E.capped.component E.cutCapVertex
+    (ThreeManifold.disjoint_loop_charts E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) a hloop.symm
       E.pairwise_disjoint_capComponentBallChart_image) boundaryAttachment.val.toHomeomorph ∘
     SelfAttachment.coreInteriorToCore (E.capComponentBallChart (a, false)).toBallChart
-        (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+        (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart
   let B' : SelfAttachment.coreInterior (E.capComponentBallChart (a, false)).toBallChart
-      (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+      (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
         (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart →
       S.toConnectedClosedOrientedManifold.toClosedOrientedManifold.Carrier := B
   let b₀ : S.toConnectedClosedOrientedManifold.toClosedOrientedManifold.Carrier := B' (g y)
@@ -329,7 +329,7 @@ theorem loopDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifol
     rw [mdifferentiableAt_subtypeVal_comp_iff] at h1
     exact (mdifferentiableAt_subtypeVal_comp_iff
       (SelfAttachment.coreInterior (E.capComponentBallChart (a, false)).toBallChart
-          (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+          (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart) g y).mp h1
   have hBl := S.coreToBand_isLocalDiffeomorph (g y)
   have hBd : MDifferentiableAt (𝓡 3) (𝓡 3) B' (g y) := hBl.mdifferentiableAt (by simp)
@@ -349,7 +349,7 @@ theorem loopDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifol
     rw [hjg.mfderiv_eq, Topology.mfderiv_subtypeVal_comp]
     exact Topology.mfderiv_subtypeVal_comp
       (SelfAttachment.coreInterior (E.capComponentBallChart (a, false)).toBallChart
-          (PairedBallGluing.loopSecondChart E.capped.component E.cutCapVertex
+          (ThreeManifold.loopSecondChart E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) a hloop.symm).toBallChart) g y
   have hKy : K y.val = F.val b₀ := hK y (g y) (by rw [hgy])
   have hlin : ∀ v : E3, mfderiv (𝓡 3) (𝓡 3) K y.val (mfderiv (𝓡∂ 3) (𝓡 3) Subtype.val y v) =
@@ -430,4 +430,4 @@ theorem orientedSingleSphere : OrientedSingleSphere.{u} := by
   intro M P X a hsub
   exact ⟨fun h => orientedSingleSphere_of_ne X a h, fun h => orientedSingleSphere_of_eq X a h⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

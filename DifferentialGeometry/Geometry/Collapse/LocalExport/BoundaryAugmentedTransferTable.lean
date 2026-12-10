@@ -14,7 +14,6 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
@@ -23,10 +22,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section Generic
 
@@ -34,52 +33,52 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι κ : Type*} 
   [Fintype κ]
 
 theorem augmentedPrune_eq_self_of_mem_boundary
-    (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
-    {v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)}
-    (hv : v ∈ (augmentedBoundarySubmodule : Submodule ℝ (BlockSpace (fun _ : ι ⊕ κ => ℝ²)))) :
+    (Kint : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
+    {v : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)}
+    (hv : v ∈ (augmentedBoundarySubmodule : Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)))) :
     augmentedPrune Kint v = v :=
   augmentedPrune_eq_self_of_proj_eq_zero Kint (PiLp.ext fun i => hv i)
 
 theorem range_fderiv_augmented_le_ker_marker
-    (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
-    {Φint : E → BlockSpace (fun _ : ι => ℝ²)} {J : Set κ} {Φb : κ → E → ℝ × ℝ} {z : E}
+    (Kint : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
+    {Φint : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)} {J : Set κ} {Φb : κ → E → ℝ × ℝ} {z : E}
     (hint : DifferentiableAt ℝ (Kint ∘ Φint) z) (hb : ∀ b ∈ J, DifferentiableAt ℝ (Φb b) z)
     (t : ι) (h : ∀ v, ((fderiv ℝ (Kint ∘ Φint) z v) t).snd = 0) :
     LinearMap.range (fderiv ℝ (augmentedPrune Kint ∘ augmentedModel Φint J Φb) z :
-        E →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ≤
+        E →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ≤
       LinearMap.ker ((blockMarkerCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inl t) :
-        BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] ℝ) : BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] ℝ) := by
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] ℝ) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] ℝ) := by
   classical
   rw [fderiv_augmented_pruned Kint hint hb]
   exact range_augDeriv_le_ker_marker _ _ t h
 
 theorem range_fderiv_augmented_le_ker_block
-    (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
-    {Φint : E → BlockSpace (fun _ : ι => ℝ²)} {J : Set κ} {Φb : κ → E → ℝ × ℝ} {z : E}
+    (Kint : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
+    {Φint : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)} {J : Set κ} {Φb : κ → E → ℝ × ℝ} {z : E}
     (hint : DifferentiableAt ℝ (Kint ∘ Φint) z) (hb : ∀ b ∈ J, DifferentiableAt ℝ (Φb b) z)
     (t : ι) (h : ∀ v, fderiv ℝ (Kint ∘ Φint) z v t = 0) :
     LinearMap.range (fderiv ℝ (augmentedPrune Kint ∘ augmentedModel Φint J Φb) z :
-        E →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ≤
+        E →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ≤
       LinearMap.ker ((blockProjCLM (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inl t) :
-        BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
-          BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
   classical
   rw [fderiv_augmented_pruned Kint hint hb]
   exact range_augDeriv_le_ker_block _ _ t h
 
 theorem augmented_plane_dimension_range [DecidableEq ι] [DecidableEq κ]
-    (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
-    (Φint : E → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ) (Φb : κ → E → ℝ × ℝ) {z : E}
-    (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E) (hPc : ∀ u, Pc ((Kint ∘ Φint) u) = u)
-    (s : Finset ι) (hQ : ∀ u, blockRestrict s ((Kint ∘ Φint) u) = (Kint ∘ Φint) u)
+    (Kint : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
+    (Φint : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (J : Set κ) (Φb : κ → E → ℝ × ℝ) {z : E}
+    (Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E) (hPc : ∀ u, Pc ((Kint ∘ Φint) u) = u)
+    (s : Finset ι) (hQ : ∀ u, DifferentialGeometry.Geometry.Metric.blockRestrict s ((Kint ∘ Φint) u) = (Kint ∘ Φint) u)
     (hint : DifferentiableAt ℝ (Kint ∘ Φint) z) (hb : ∀ b ∈ J, DifferentiableAt ℝ (Φb b) z) :
     Module.finrank ℝ (LinearMap.range (fderiv ℝ (augmentedPrune Kint ∘
-        augmentedModel Φint J Φb) z : E →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²))) =
+        augmentedModel Φint J Φb) z : E →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))) =
       Module.finrank ℝ E ∧
     LinearMap.range (fderiv ℝ (augmentedPrune Kint ∘
-        augmentedModel Φint J Φb) z : E →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ≤
-      LinearMap.range (blockRestrict (V := fun _ : ι ⊕ κ => ℝ²) (s.disjSum Finset.univ) :
-        BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)) := by
+        augmentedModel Φint J Φb) z : E →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ≤
+      LinearMap.range (DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : ι ⊕ κ => ℝ²) (s.disjSum Finset.univ) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) := by
   have h := augmented_plane_dimension Kint Φint J Φb Pc hPc s hQ hint hb
   exact And.intro h.1 (fun w hw => LinearMap.mem_range.mpr ⟨w, h.2 w hw⟩)
 
@@ -97,9 +96,9 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots S) (st : Fin 3) {E : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
   (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ)
-  (Ψ : W.pieceInterior ⊤ → E → BlockSpace (fun _ : S.IntTag => ℝ²))
-  (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
-    BlockSpace (fun _ : S.IntTag => ℝ²))
+  (Ψ : W.pieceInterior ⊤ → E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+  (Kint : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
   (rpre : Φ.stageCloudEnlarged st → W.pieceInterior ⊤)
   (pre ref : Φ.stageCloud st → W.pieceInterior ⊤)
 
@@ -160,11 +159,11 @@ theorem portTable_prune_slot (a : W.pieceInterior ⊤)
   augmentedPrune_apply_inr (Kint a) v i
 
 theorem portTable_dimension (hdim : Module.finrank ℝ E = gafStageDim st)
-    (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] E)
+    (Pc : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] E)
     (hM : ∀ a ∈ S.stageCentres st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
     (hOWN : ∀ a ∈ S.stageCentres st, ∀ u, Pc a ((Kint a ∘ Ψ a) u) = u)
     (hQ : ∀ a ∈ S.stageCentres st, ∀ u,
-      blockRestrict (Φ.stageTags st) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) :
+      DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) :
     ∀ x ∈ Φ.stageCloud st,
       Module.finrank ℝ
           ((portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x) =
@@ -419,10 +418,10 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM}
 
 theorem portTable_circle_fields (hΔ : 0 ≤ Δ) {sg : ℝ} (hsg : 0 < sg)
-    (Ψ : W.pieceInterior ⊤ → ℝ² → BlockSpace (fun _ : S.IntTag => ℝ²))
-    (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
-      BlockSpace (fun _ : S.IntTag => ℝ²))
-    (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ²)
+    (Ψ : W.pieceInterior ⊤ → ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+    (Kint : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+    (Pc : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ²)
     (rpre : (actualSlots S).stageCloudEnlarged 0 → W.pieceInterior ⊤)
     (pre ref : (actualSlots S).stageCloud 0 → W.pieceInterior ⊤)
     (href : ∀ x, ref x ∈ S.stageCentres 0)
@@ -433,7 +432,7 @@ theorem portTable_circle_fields (hΔ : 0 ≤ Δ) {sg : ℝ} (hsg : 0 < sg)
     (hM : ∀ a ∈ S.stageCentres 0, ContDiff ℝ 2 (Kint a ∘ Ψ a))
     (hOWN : ∀ a ∈ S.stageCentres 0, ∀ u, Pc a ((Kint a ∘ Ψ a) u) = u)
     (hQ : ∀ a ∈ S.stageCentres 0, ∀ u,
-      blockRestrict (S.stageTags 0) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) :
+      DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 0) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) :
     (∀ a v i, (portTable (actualSlots S) 0 S.circleEta S.circleRow Ψ Kint
         rpre pre ref href hrpre hpre).planes.prune a v (Sum.inr i) = v (Sum.inr i)) ∧
     (actualSlots S).stageCore 0 ⊆ (actualSlots S).stageEnlargement 0 ∧

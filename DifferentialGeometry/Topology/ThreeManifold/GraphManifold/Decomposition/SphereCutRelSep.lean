@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -17,7 +17,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_rawGraphPresentation_of_separatingPlacement (W : CompactCarrier.{u})
-    [ConnectedSpace W.Carrier] {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+    [ConnectedSpace W.Carrier] {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h2 : DQ.count = 2)
     (F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞)
     (hFs : F.source = (⋃ j, range (X.capping.cap j))ᶜ)
@@ -31,7 +31,7 @@ theorem exists_rawGraphPresentation_of_separatingPlacement (W : CompactCarrier.{
     (hφI : ∀ t, (φ t).target ⊆ X.Q.interior)
     (hφo : ∀ t, (φ t).target ⊆ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm t)))
     (L : Fin 2 → CompactCarrier.{u}) (hLk : ∀ t, (L t).kind = .withBoundary)
-    (hLc : ∀ t, ConnectedSpace (L t).Carrier) (hLR : ∀ t, Nonempty (RawGraphPresentation (L t)))
+    (hLc : ∀ t, ConnectedSpace (L t).Carrier) (hLR : ∀ t, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (L t)))
     (η : ∀ t, (L t).Carrier → X.Q.Carrier)
     (hη : ∀ t, IsSmoothEmbedding (L t).model X.Q.model ∞ (η t))
     (hηb : ∀ t x, Bijective (mfderiv (L t).model X.Q.model (η t) x))
@@ -46,7 +46,7 @@ theorem exists_rawGraphPresentation_of_separatingPlacement (W : CompactCarrier.{
     (hLb : ∀ t, η t '' (L t).model.boundary (L t).Carrier =
       (X.Q.model.boundary X.Q.Carrier ∩ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm t))) ∪
         range (fun τ : Torus => φ t (ULift.up (τ.1 : ℂ), τ.2)))
-    (P : CompactCarrier.{u}) (hPR : Nonempty (RawGraphPresentation P)) (Pc : PieceFold W)
+    (P : CompactCarrier.{u}) (hPR : Nonempty (Geometrization.GraphPresentation.RawGraphPresentation P)) (Pc : PieceFold W)
     (e : P.Carrier ≃ₘ⟮P.model, 𝓡∂ 3⟯ Pc.Piece) (ν : ℝ) (hν : 0 < ν)
     (lift : Fin 2 → PartialDiffeomorph halfCollarModel (𝓡∂ 3)
       (Torus × EuclideanHalfSpace 1) Pc.Piece ∞)
@@ -59,7 +59,7 @@ theorem exists_rawGraphPresentation_of_separatingPlacement (W : CompactCarrier.{
       range (fun z => S.collar (z, 0)))
     (hcap : ∀ t, range (X.capping.cap (Fin.cast X.h2.symm t)) ⊆
       Ψ.symm '' (φ t '' {p | ‖p.1.down‖ < 1 - ν})) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   have hcc : ∀ j : Fin X.B.sphereCount, Fin.cast X.h2.symm (Fin.cast X.h2 j) = j :=
     fun j => Fin.ext rfl
   let O : Fin 2 → Set X.Q.Carrier :=

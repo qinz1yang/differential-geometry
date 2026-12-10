@@ -52,7 +52,7 @@ end DifferentialGeometry.Analysis
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
@@ -132,7 +132,7 @@ open scoped ContDiff ENNReal Topology
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open DifferentialGeometry.Topology
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
@@ -151,7 +151,7 @@ theorem IsSolution.injOn_pair_of_coordinate_boundary_stream
   have hv := hu.contDiffOn_of_continuousOn_ae_eq Metric.isOpen_ball B hAB
     (hc.mono Metric.ball_subset_closedBall) huv
   have hn := hu.fderiv_ne_zero_of_coordinate_boundary hR B hAB hdet hc huv hbd
-  have hrange := mapsTo_Ioo_of_noncritical_coordinate_boundary hc 0 hbd hn
+  have hrange := LevelSet.Disk.mapsTo_Ioo_of_noncritical_coordinate_boundary hc 0 hbd hn
   intro x hx y hy hxy
   have hvxy : v x = v y := congrArg Prod.fst hxy
   have hsxy : s x = s y := congrArg Prod.snd hxy

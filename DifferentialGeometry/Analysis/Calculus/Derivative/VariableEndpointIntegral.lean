@@ -15,7 +15,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 variable {G V : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedAddCommGroup V] [NormedSpace ℝ V]

@@ -9,11 +9,11 @@ public section
 open Set
 open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Operator
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData (I := I) ancientTimeInterval)
+  (F : PointedFlowData (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
@@ -52,7 +52,7 @@ theorem normGradSqFun_ancient_redLength_le
     rw [ENNReal.ofReal_mul K.coe_nonneg,
       ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (F.S.metric (-tau)) y z)] at he
     simpa only [edist_dist, Real.dist_eq, ENNReal.coe_nnreal_eq] using he
-  have h := Geometry.Riemannian.grad_norm_sq_le_of_sqrt_lipschitz
+  have h := DifferentialGeometry.Geometry.Operator.Gradient.grad_norm_sq_le_of_sqrt_lipschitz
     (F.S.metric (-tau)) (ancient_length_nonneg F hF p · htau) hLip x
   calc
     _ ≤ 4 * (K : ℝ) ^ 2 * redLength F.S 0 p x tau := h

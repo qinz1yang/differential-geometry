@@ -29,7 +29,7 @@ theorem isLocalDiffeomorph_subtypeMap
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
       (fun x : U => (⟨Φd (x : M), hUV x⟩ : V)) := by
   simpa only using
-    (DifferentialGeometry.IsLocalDiffeomorph.subtypeMap (I := (𝓡 3)) Φd U V
+    (DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorph.subtypeMap (I := (𝓡 3)) Φd U V
       (fun x hx => hUV ⟨x, hx⟩) (fun y hy => hVU ⟨y, hy⟩))
 
 end SubtypeMap

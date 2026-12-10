@@ -25,11 +25,11 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Compactness.Fields
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -38,20 +38,20 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_eventually_pointed_extension_metric_bounds_on_compact
-    (X : PointedFlowSeq.{u, uE, uH} (I := I))
-    (hD : X.D = ancientTimeInterval) (hcomplete : FlowMetricComplete X)
+    (X : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I))
+    (hD : X.D = ancientTimeInterval) (hcomplete : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.FlowMetricComplete X)
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} [ConnectedSpace P.M]
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
-    (F : PointedRiemannianConvergenceMaps (X.atZero (I := I)) P phi)
-    (C : MetricConvergenceData F)
+    (F : Convergence.PointedRiemannianConvergenceMaps (X.atZero (I := I)) P phi)
+    (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i)
     (hPcomplete : MetricComplete P)
     (G : ℕ → ℝ → SmoothRiemannianMetric I P.M)
@@ -72,9 +72,9 @@ theorem exists_eventually_pointed_extension_metric_bounds_on_compact
     ∀ T : ℝ, 0 < T → ∀ p : ℕ, ∀ K : Set P.M, IsCompact K →
       ∃ C L : ℝ, 0 ≤ C ∧ 0 ≤ L ∧ ∀ᶠ i in atTop,
         (∀ q ≤ p, ∀ t ∈ Icc (-T) 0, ∀ x ∈ K,
-          metricCovDerivNorm q (G i t) P.metric x ≤ C) ∧
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (G i t) P.metric x ≤ C) ∧
         (∀ q ≤ p, ∀ s ∈ Icc (-T) 0, ∀ t ∈ Icc (-T) 0, ∀ x ∈ K,
-          metricDerivNorm q (G i s) (G i t) P.metric x ≤ L * |s - t|) := by
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm q (G i s) (G i t) P.metric x ≤ L * |s - t|) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro T hT p K hK
   have hP : RiemannianMetricComplete P.metric := ⟨MetricComplete.complete P hPcomplete⟩
@@ -87,7 +87,7 @@ theorem exists_eventually_pointed_extension_metric_bounds_on_compact
   have hreg : Ico (-T) 0 ⊆ X.D.regular := by
     rw [hD, ancientTimeInterval_regular]
     exact Ico_subset_Iio_self
-  have hjet := exists_eventually_curvDerivNorm_le_on_window_of_local_curvature_bound
+  have hjet := Bounds.Curvature.exists_eventually_curvDerivNorm_le_on_window_of_local_curvature_bound
     X hD hcomplete hlocal hlower
   obtain ⟨C₀, L, hC₀, hL, hbound⟩ := exists_eventually_pointed_extension_metric_bounds
     hphi F C hcanonical hPcomplete G hG (neg_neg_of_pos hT) hcar hreg p
@@ -96,4 +96,4 @@ theorem exists_eventually_pointed_extension_metric_bounds_on_compact
   exact ⟨fun q hq t ht x hx => hi.1 q hq t ht x (hKA hx),
     fun q hq s hs t ht x hx => hi.2 q hq s hs t ht x (hKA hx)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Compactness.Fields

@@ -16,26 +16,22 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianTensorChartSmooth
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.HessianLpClass
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingLapDom
-open DifferentialGeometry.Analysis.Laplacian.HessianBridge
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -65,8 +61,8 @@ noncomputable def chartPushedChristoffelCorrection
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g)
     (k l : Fin (Module.finrank ℝ E)) (y : EuclN) : ℝ :=
   ∑ m : Fin (Module.finrank ℝ E),
-    chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y) *
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α v.toFun)
+    ChartBridge.Christoffel.chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y) *
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α v.toFun)
         ((toEuclidean (E := E)).symm y)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -76,8 +72,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     (k l : Fin (Module.finrank ℝ E)) (y : EuclN) :
     chartPushedChristoffelCorrection (I := I) (M := M) g α v k l y =
       ∑ m : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α v.toFun)
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α v.toFun)
             ((toEuclidean (E := E)).symm y) := rfl
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -85,7 +81,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem chartHessianVOnEuclid_eq_plain_minus_chris_on_chart_target
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g)
     (k l : Fin (Module.finrank ℝ E)) {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     chartHessianVOnEuclid (I := I) (M := M) g α v k l y =
       chartIteratedPartialDeriv (I := I) α v.toFun k l ((toEuclidean (E := E)).symm y) -
         chartPushedChristoffelCorrection (I := I) (M := M) g α v k l y := by
@@ -106,7 +102,7 @@ theorem chartPushedChristoffelCorrection_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g)
     (k l : Fin (Module.finrank ℝ E)) :
     ContinuousOn (chartPushedChristoffelCorrection (I := I) (M := M) g α v k l)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   unfold chartPushedChristoffelCorrection
   refine continuousOn_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
@@ -115,7 +111,7 @@ theorem chartPushedChristoffelCorrection_continuousOn
     (toEuclidean (E := E)).symm.continuous
   have h_int_eq_target : interior (extChartAt I α).target = (extChartAt I α).target :=
     (isOpen_extChartAt_target (I := I) α).interior_eq
-  have h_chris_cont : ContinuousOn (chartChristoffel (I := I) g α k l m)
+  have h_chris_cont : ContinuousOn (ChartBridge.Christoffel.chartChristoffel (I := I) g α k l m)
       (extChartAt I α).target := by
     rw [← h_int_eq_target]
     exact (chartChristoffel_contDiffOn_interior (I := I) g α k l m).continuousOn
@@ -123,9 +119,9 @@ theorem chartPushedChristoffelCorrection_continuousOn
       (extChartAt I α).target :=
     scalarOnE_contDiffOn (I := I) α v.smooth
   have h_pd_cont : ContinuousOn
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α v.toFun))
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α v.toFun))
       (extChartAt I α).target := by
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     rw [← h_int_eq_target]
     have h_smooth_int : ContDiffOn ℝ ∞ (scalarOnE (I := I) α v.toFun)
         (interior (extChartAt I α).target) := h_smooth_target.mono interior_subset
@@ -136,17 +132,17 @@ theorem chartPushedChristoffelCorrection_continuousOn
         (by rw [ENat.coe_top_add_one])
     exact (h_fder.clm_apply contDiffOn_const).continuousOn
   have h_maps : MapsTo (fun y : EuclN => (toEuclidean (E := E)).symm y)
-      (chartTargetEuclid (I := I) (M := M) α) (extChartAt I α).target := fun y hy =>
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) (extChartAt I α).target := fun y hy =>
     toEuclidean_symm_mem_target (I := I) hy
   have h_chris_comp : ContinuousOn
-      (fun y : EuclN => chartChristoffel (I := I) g α k l m
+      (fun y : EuclN => ChartBridge.Christoffel.chartChristoffel (I := I) g α k l m
         ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     h_chris_cont.comp h_toE_cont.continuousOn h_maps
   have h_pd_comp : ContinuousOn
-      (fun y : EuclN => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α v.toFun)
+      (fun y : EuclN => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α v.toFun)
         ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     h_pd_cont.comp h_toE_cont.continuousOn h_maps
   exact h_chris_comp.mul h_pd_comp
 
@@ -156,9 +152,9 @@ theorem chartHessianVOnEuclid_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g)
     (k l : Fin (Module.finrank ℝ E)) :
     ContinuousOn (chartHessianVOnEuclid (I := I) (M := M) g α v k l)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have hrewrite : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
+  have hrewrite : ∀ y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       chartHessianVOnEuclid (I := I) (M := M) g α v k l y =
         chartIteratedPartialDeriv (I := I) α v.toFun k l
           ((toEuclidean (E := E)).symm y) -
@@ -176,7 +172,7 @@ theorem chartHessianVOnEuclid_continuousOn
     have h_smooth_iter : ContDiffOn ℝ ∞
         (chartIteratedPartialDeriv (I := I) α v.toFun k l)
         (extChartAt I α).target := by
-      unfold chartIteratedPartialDeriv DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      unfold chartIteratedPartialDeriv DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
       have h_fder1 : ContDiffOn ℝ ∞
           (fderiv ℝ (scalarOnE (I := I) α v.toFun))
           (extChartAt I α).target :=
@@ -184,18 +180,18 @@ theorem chartHessianVOnEuclid_continuousOn
           (by rw [ENat.coe_top_add_one])
       have h_pd_j : ContDiffOn ℝ ∞
           (fun z : E => fderiv ℝ (scalarOnE (I := I) α v.toFun) z
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l))
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l))
           (extChartAt I α).target :=
         h_fder1.clm_apply contDiffOn_const
       have h_fder2 : ContDiffOn ℝ ∞
           (fderiv ℝ (fun z : E => fderiv ℝ (scalarOnE (I := I) α v.toFun) z
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)))
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l)))
           (extChartAt I α).target :=
         h_pd_j.fderiv_of_isOpen (isOpen_extChartAt_target (I := I) α)
           (by rw [ENat.coe_top_add_one])
       exact h_fder2.clm_apply contDiffOn_const
     have h_maps : MapsTo (fun y : EuclN => (toEuclidean (E := E)).symm y)
-        (chartTargetEuclid (I := I) (M := M) α) (extChartAt I α).target := fun y hy =>
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) (extChartAt I α).target := fun y hy =>
       toEuclidean_symm_mem_target (I := I) hy
     exact h_smooth_iter.continuousOn.comp h_toE_cont.continuousOn h_maps
   · exact chartPushedChristoffelCorrection_continuousOn (I := I) (M := M) g α v k l
@@ -233,7 +229,7 @@ private lemma invGramOnEuclid_continuousOn_chartTargetEuclid
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (invGramOnEuclid (I := I) g α i j)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   unfold invGramOnEuclid
   have h_toE_cont : Continuous (fun y : EuclN => (toEuclidean (E := E)).symm y) :=
@@ -244,11 +240,11 @@ private lemma invGramOnEuclid_continuousOn_chartTargetEuclid
   have h_invGram_cont : ContinuousOn (chartInvGramOnE (I := I) g α i j)
       (extChartAt I α).target := h_invGram_smooth.continuousOn
   have h_maps : MapsTo (fun y : EuclN => (toEuclidean (E := E)).symm y)
-      (chartTargetEuclid (I := I) (M := M) α) (extChartAt I α).target := fun y hy =>
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) (extChartAt I α).target := fun y hy =>
     toEuclidean_symm_mem_target (I := I) hy
   have hcomp : ContinuousOn (fun y : EuclN => chartInvGramOnE (I := I) g α i j
       ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     h_invGram_cont.comp h_toE_cont.continuousOn h_maps
   refine hcomp.congr ?_
   intro y _hy
@@ -260,7 +256,7 @@ theorem smoothTensorPairingChart_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     ContinuousOn (smoothTensorPairingChart (I := I) (M := M) g α φ v)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   unfold smoothTensorPairingChart
   refine continuousOn_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
@@ -272,16 +268,16 @@ theorem smoothTensorPairingChart_continuousOn
   refine continuousOn_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
     (fun l _ => ?_)
   have h_G_ik : ContinuousOn (invGramOnEuclid (I := I) g α i k)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     invGramOnEuclid_continuousOn_chartTargetEuclid (I := I) (M := M) g α i k
   have h_G_jl : ContinuousOn (invGramOnEuclid (I := I) g α j l)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     invGramOnEuclid_continuousOn_chartTargetEuclid (I := I) (M := M) g α j l
   have h_Hphi : ContinuousOn (chartHessianPhiOnEuclid (I := I) (M := M) g α φ i j)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     chartHessianPhiOnEuclid_continuousOn (I := I) (M := M) g α φ i j
   have h_Hv : ContinuousOn (chartHessianVOnEuclid (I := I) (M := M) g α v k l)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     chartHessianVOnEuclid_continuousOn (I := I) (M := M) g α v k l
   exact (((h_G_ik.mul h_G_jl).mul h_Hphi).mul h_Hv)
 
@@ -320,7 +316,7 @@ theorem cutoffHessianV_continuous
     Continuous (cutoffHessianV (I := I) (M := M) g α v k l) := by
   classical
   set η := chartCutoffα (I := I) (M := M) α with hη_def
-  set Ω := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   set Kη : Set EuclN := tsupport η with hKη_def
   have hη_cont : Continuous η :=
     (chartCutoffα_smooth (I := I) (M := M) α).continuous
@@ -328,7 +324,7 @@ theorem cutoffHessianV_continuous
     chartCutoffα_compactSupport (I := I) (M := M) α
   have hKη_sub_Ω : Kη ⊆ Ω := chartCutoffα_tsupport (I := I) (M := M) α
   have hΩ_open : IsOpen Ω :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_zero_off : ∀ y : EuclN, y ∉ Kη →
       cutoffHessianV (I := I) (M := M) g α v k l y = 0 := by
     intro y hy
@@ -361,7 +357,7 @@ theorem cutoffHessianPhiPub_continuous
     Continuous (cutoffHessianPhiPub (I := I) (M := M) g α φ i j) := by
   classical
   set η := chartCutoffα (I := I) (M := M) α with hη_def
-  set Ω := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   set Kη : Set EuclN := tsupport η with hKη_def
   have hη_cont : Continuous η :=
     (chartCutoffα_smooth (I := I) (M := M) α).continuous
@@ -369,7 +365,7 @@ theorem cutoffHessianPhiPub_continuous
     chartCutoffα_compactSupport (I := I) (M := M) α
   have hKη_sub_Ω : Kη ⊆ Ω := chartCutoffα_tsupport (I := I) (M := M) α
   have hΩ_open : IsOpen Ω :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_zero_off : ∀ y : EuclN, y ∉ Kη →
       cutoffHessianPhiPub (I := I) (M := M) g α φ i j y = 0 := by
     intro y hy
@@ -557,7 +553,7 @@ theorem cutoffSmoothTensorPairingChart_memLp_two
     (g : SmoothRiemannianMetric I M) (α : M)
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     MemLp (cutoffSmoothTensorPairingChart (I := I) (M := M) g α φ v) 2
-      ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)) := by
+      ((volume : Measure EuclN).restrict (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   have h_cont : Continuous (cutoffSmoothTensorPairingChart (I := I) (M := M) g α φ v) :=
     cutoffSmoothTensorPairingChart_continuous (I := I) (M := M) g α φ v
@@ -569,7 +565,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem cutoffHessianV_eq_chartHessianVOnEuclid_on_kernel
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g)
     (k l : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∈ chartImagePOUTsupport (I := I) (M := M) α) :
+    {y : EuclN} (hy : y ∈ Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :
     cutoffHessianV (I := I) (M := M) g α v k l y =
       chartHessianVOnEuclid (I := I) (M := M) g α v k l y := by
   classical
@@ -582,7 +578,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem cutoffHessianPhiPub_eq_chartHessianPhiOnEuclid_on_kernel
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     (i j : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∈ chartImagePOUTsupport (I := I) (M := M) α) :
+    {y : EuclN} (hy : y ∈ Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :
     cutoffHessianPhiPub (I := I) (M := M) g α φ i j y =
       chartHessianPhiOnEuclid (I := I) (M := M) g α φ i j y := by
   classical
@@ -595,7 +591,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem cutoffSmoothTensorPairingChart_eq_on_kernel
     (g : SmoothRiemannianMetric I M) (α : M)
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    {y : EuclN} (hy : y ∈ chartImagePOUTsupport (I := I) (M := M) α) :
+    {y : EuclN} (hy : y ∈ Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :
     cutoffSmoothTensorPairingChart (I := I) (M := M) g α φ v y =
       smoothTensorPairingChart (I := I) (M := M) g α φ v y := by
   classical
@@ -634,10 +630,10 @@ theorem smoothEuclidHessianPairingChart_eq_tensor_plus_diff
   rw [smoothPairingChristoffelDiff_def]
   ring
 
-end HessianTensorChartSmooth
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
 
 end
 end HessianTensorChartSmoothSource
@@ -652,27 +648,22 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianChartInvariance
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.HessianLpClass
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingLapDom
-open DifferentialGeometry.Analysis.Laplacian.HessianBridge
-open DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -703,7 +694,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 theorem smoothTensorPairingChart_eq_hessPairingByChartα_pullback
     (g : SmoothRiemannianMetric I M) (α : M)
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    {y : EuclN} (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     smoothTensorPairingChart (I := I) (M := M) g α φ v y =
       hessPairingByChartα (I := I) (M := M) g α φ v
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -843,7 +834,7 @@ lemma chartHessianTensor_add_of_smooth
       (fun y : M => f y + f' y) i j z =
       chartIteratedPartialDeriv (I := I) α f i j z +
         chartIteratedPartialDeriv (I := I) α f' i j z := by
-    unfold chartIteratedPartialDeriv DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold chartIteratedPartialDeriv DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     rw [scalarOnE_add_pointwise (I := I) α f f']
     have h_inner_pointwise : ∀ y ∈ interior ((extChartAt I α).target : Set E),
         fderiv ℝ (fun w : E => u w + u' w) y =
@@ -851,22 +842,22 @@ lemma chartHessianTensor_add_of_smooth
       intro y hy
       exact fderiv_fun_add (hf_int_diff y hy) (hf'_int_diff y hy)
     have h_eq_eventually : (fun y : E => fderiv ℝ (fun w : E => u w + u' w) y
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) =ᶠ[𝓝 z]
-        (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) +
-          fderiv ℝ u' y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := by
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) =ᶠ[𝓝 z]
+        (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) +
+          fderiv ℝ u' y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) := by
       have h_nbd : interior ((extChartAt I α).target : Set E) ∈ 𝓝 z :=
         hopen_int.mem_nhds hx_int
       filter_upwards [h_nbd] with y hy
       rw [h_inner_pointwise y hy]
       rfl
     have h_LHS_fderiv : fderiv ℝ (fun y : E => fderiv ℝ
-        (fun w : E => u w + u' w) y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) z =
-        fderiv ℝ (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) +
-          fderiv ℝ u' y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) z :=
+        (fun w : E => u w + u' w) y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) z =
+        fderiv ℝ (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) +
+          fderiv ℝ u' y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) z :=
       Filter.EventuallyEq.fderiv_eq h_eq_eventually
     rw [h_LHS_fderiv]
     have h_a_diff_at_z : DifferentiableAt ℝ
-        (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) z := by
+        (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) z := by
       have hf_fder_int : ContDiffOn ℝ ∞ (fderiv ℝ u)
           (interior ((extChartAt I α).target : Set E)) := by
         have hf_int : ContDiffOn ℝ ∞ u
@@ -874,15 +865,15 @@ lemma chartHessianTensor_add_of_smooth
           hf_smooth_target.mono interior_subset
         exact hf_int.fderiv_of_isOpen hopen_int (by rw [ENat.coe_top_add_one])
       have hf_pd : ContDiffOn ℝ ∞
-          (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+          (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
           (interior ((extChartAt I α).target : Set E)) :=
         hf_fder_int.clm_apply contDiffOn_const
       have hf_pd_at : ContDiffAt ℝ ∞
-          (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) z :=
+          (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) z :=
         hf_pd.contDiffAt (hopen_int.mem_nhds hx_int)
       exact hf_pd_at.differentiableAt (by simp)
     have h_b_diff_at_z : DifferentiableAt ℝ
-        (fun y : E => fderiv ℝ u' y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) z := by
+        (fun y : E => fderiv ℝ u' y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) z := by
       have hf'_fder_int : ContDiffOn ℝ ∞ (fderiv ℝ u')
           (interior ((extChartAt I α).target : Set E)) := by
         have hf'_int : ContDiffOn ℝ ∞ u'
@@ -890,28 +881,28 @@ lemma chartHessianTensor_add_of_smooth
           hf'_smooth_target.mono interior_subset
         exact hf'_int.fderiv_of_isOpen hopen_int (by rw [ENat.coe_top_add_one])
       have hf'_pd : ContDiffOn ℝ ∞
-          (fun y : E => fderiv ℝ u' y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+          (fun y : E => fderiv ℝ u' y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
           (interior ((extChartAt I α).target : Set E)) :=
         hf'_fder_int.clm_apply contDiffOn_const
       have hf'_pd_at : ContDiffAt ℝ ∞
-          (fun y : E => fderiv ℝ u' y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) z :=
+          (fun y : E => fderiv ℝ u' y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) z :=
         hf'_pd.contDiffAt (hopen_int.mem_nhds hx_int)
       exact hf'_pd_at.differentiableAt (by simp)
     have h_outer_add : fderiv ℝ
-        (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) +
-          fderiv ℝ u' y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) z =
-        fderiv ℝ (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) z +
-          fderiv ℝ (fun y : E => fderiv ℝ u' y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) z := by
+        (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) +
+          fderiv ℝ u' y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) z =
+        fderiv ℝ (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) z +
+          fderiv ℝ (fun y : E => fderiv ℝ u' y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) z := by
       exact fderiv_fun_add h_a_diff_at_z h_b_diff_at_z
     rw [h_outer_add]
     rfl
   have h_chris_add : ∀ k : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
           (scalarOnE (I := I) α (fun y : M => f y + f' y)) z =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) z +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f') z := by
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) z +
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f') z := by
     intro k
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     rw [scalarOnE_add_pointwise (I := I) α f f']
     have hu_diff : DifferentiableAt ℝ u z := hf_int_diff z hx_int
     have hu'_diff : DifferentiableAt ℝ u' z := hf'_int_diff z hx_int
@@ -923,15 +914,15 @@ lemma chartHessianTensor_add_of_smooth
     rfl
   have h_chris_sum :
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k z *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
             (scalarOnE (I := I) α (fun y : M => f y + f' y)) z =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k z *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) z +
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) z +
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k z *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f') z := by
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f') z := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl ?_
     intro k _
@@ -964,11 +955,11 @@ lemma chartHessianTensor_neg_of_smooth
   rw [chartHessianTensor_def, chartHessianTensor_def]
   have h_iter_neg : chartIteratedPartialDeriv (I := I) α
       (fun y : M => -f y) i j z = -chartIteratedPartialDeriv (I := I) α f i j z := by
-    unfold chartIteratedPartialDeriv DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold chartIteratedPartialDeriv DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     rw [scalarOnE_neg_pointwise (I := I) α f]
     have h_fderiv_neg_fn : (fun y : E => fderiv ℝ (fun w : E => -u w) y
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) =
-        fun y : E => -fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) =
+        fun y : E => -fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := by
       funext y
       have h1 : fderiv ℝ (fun w : E => -u w) y = -fderiv ℝ u y := by
         change fderiv ℝ (-u) y = -fderiv ℝ u y
@@ -976,17 +967,17 @@ lemma chartHessianTensor_neg_of_smooth
       rw [h1]
       rfl
     rw [h_fderiv_neg_fn]
-    have h_outer_neg : fderiv ℝ (fun y : E => -(fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))) z =
-        -fderiv ℝ (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) z := by
-      change fderiv ℝ (-(fun y : E => fderiv ℝ u y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))) z = _
+    have h_outer_neg : fderiv ℝ (fun y : E => -(fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))) z =
+        -fderiv ℝ (fun y : E => fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) z := by
+      change fderiv ℝ (-(fun y : E => fderiv ℝ u y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))) z = _
       rw [fderiv_neg]
     rw [h_outer_neg]
     rfl
   have h_chris_neg : ∀ k : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α (fun y : M => -f y)) z =
-        -DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) z := by
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α (fun y : M => -f y)) z =
+        -DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) z := by
     intro k
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     rw [scalarOnE_neg_pointwise (I := I) α f]
     have h_fderiv_neg : fderiv ℝ (fun y : E => -u y) z = -fderiv ℝ u z := by
       change fderiv ℝ (-u) z = -fderiv ℝ u z
@@ -995,11 +986,11 @@ lemma chartHessianTensor_neg_of_smooth
     rfl
   have h_chris_sum :
       ∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k z *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α (fun y : M => -f y)) z =
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α (fun y : M => -f y)) z =
       -∑ k : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k z *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) z := by
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k z *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) z := by
     rw [← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl ?_
     intro k _
@@ -1064,8 +1055,8 @@ theorem chartHessFrobeniusPairOnChartAlpha_eq_polarization_of_smooth
   have h_Gsymm : ∀ i k : Fin (Module.finrank ℝ E), G i k = G k i := by
     intro i k
     change chartInvGramMatrix (I := I) g α x i k = chartInvGramMatrix (I := I) g α x k i
-    have hHerm : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).IsHermitian :=
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g α x
+    have hHerm : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x).IsHermitian :=
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_isHermitian (I := I) g α x
     have hHermInv : (chartInvGramMatrix (I := I) g α x).IsHermitian := by
       unfold chartInvGramMatrix
       exact hHerm.inv
@@ -1190,7 +1181,7 @@ def chartAlphaMatrixIdentity
     (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ) (x : M) : Prop :=
   ∀ i j : Fin (Module.finrank ℝ E),
     abstractHessian (I := I) g f x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
       chartHessianTensor (I := I) g α f i j x
 
 omit [CompactSpace M] in
@@ -1201,8 +1192,8 @@ omit [T2Space M] [SigmaCompactSpace M] in
     chartAlphaMatrixIdentity (I := I) (M := M) g α f x ↔
       ∀ i j : Fin (Module.finrank ℝ E),
         abstractHessian (I := I) g f x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
           chartHessianTensor (I := I) g α f i j x := Iff.rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -1211,9 +1202,9 @@ private lemma chartBasisVecFiber_baseSet
     (α : M) (i : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     (trivializationAt E (TangentSpace I) α
-        ⟨x, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x⟩).2 =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i :=
-  DifferentialGeometry.Tensor.Coordinates.trivializationAt_chartBasisVec_snd (I := I) α i hx
+        ⟨x, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x⟩).2 =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i :=
+  DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_chartBasisVec_snd (I := I) α i hx
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -1229,11 +1220,11 @@ theorem chartHessFrobeniusSqOnChartAlpha_eq_abstractHessian
               chartInvGramMatrix (I := I) g α x i k *
                 chartInvGramMatrix (I := I) g α x j l *
                 abstractHessian (I := I) g f x
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) *
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) *
                 abstractHessian (I := I) g f x
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x) := by
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l x) := by
   classical
   rw [chartHessFrobeniusSqOnChartAlpha_def]
   refine Finset.sum_congr rfl ?_
@@ -1261,11 +1252,11 @@ theorem chartHessFrobeniusPairOnChartAlpha_eq_abstractHessian
               chartInvGramMatrix (I := I) g α x i k *
                 chartInvGramMatrix (I := I) g α x j l *
                 abstractHessian (I := I) g f x
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) *
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) *
                 abstractHessian (I := I) g f' x
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x) := by
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l x) := by
   classical
   rw [chartHessFrobeniusPairOnChartAlpha_def]
   refine Finset.sum_congr rfl ?_
@@ -1381,7 +1372,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem smoothTensorPairingChart_eq_hessPairingChart_of_invariance
     (g : SmoothRiemannianMetric I M) (α : M)
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
+    {y : EuclN} (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (h_inv_add : chartFrobeniusInvariance (I := I) (M := M) g α
       (fun z : M => (φ : M → ℝ) z + v.toFun z)
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
@@ -1453,7 +1444,7 @@ theorem smoothTensorPairingChart_eq_hessPairingChart_of_invariance
       rw [h_toE_inv, h_chart_inv]
     have h_HphiOnEuclid : chartHessianPhiOnEuclid (I := I) (M := M) g α φ i j y' =
         chartHessianTensor (I := I) g α (φ : M → ℝ) i j x_y := by
-      rw [HessianPairingLapDom.chartHessianPhiOnEuclid_def]
+      rw [Pairing.chartHessianPhiOnEuclid_def]
       rw [h_toE_inv, h_chart_inv]
     have h_HvOnEuclid : chartHessianVOnEuclid (I := I) (M := M) g α v k l y' =
         chartHessianTensor (I := I) g α v.toFun k l x_y := by
@@ -1505,7 +1496,7 @@ omit [SigmaCompactSpace M] in
 theorem smoothTensorPairingChart_eq_hessPairingChart_of_gradVectorBridge
     (g : SmoothRiemannianMetric I M) (α : M)
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
+    {y : EuclN} (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (h_HS_add : chartFrobeniusSqGradVectorBridge (I := I) (M := M) g α
       (fun z : M => (φ : M → ℝ) z + v.toFun z)
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
@@ -1549,9 +1540,9 @@ theorem smoothTensorPairingChart_eq_hessPairingChart_of_gradVectorBridge
   exact smoothTensorPairingChart_eq_hessPairingChart_of_invariance
     (I := I) (M := M) g α φ v hy h_inv_add h_inv_sub h_swap_aux
 
-end HessianChartInvariance
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart
 
 end

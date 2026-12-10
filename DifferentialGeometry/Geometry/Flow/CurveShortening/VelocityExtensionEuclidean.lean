@@ -13,15 +13,15 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 theorem loopFamilyVelocityExtension_modelSpace (a b : ℝ) (γ : ℝ → ContinuousFreeLoop E)
-    (hemb : ∀ t, Function.Injective (fun z : Surgery.Topology.Circle => γ t z))
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)))
+    (hemb : ∀ t, Function.Injective (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => γ t z))
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     (hi : ∀ q : ℝ × ℝ, Function.Injective (fderiv ℝ (Geometry.VectorField.graphLift γ) q)) :
     LoopFamilyVelocityExtension (I := 𝓘(ℝ, E)) a b γ := by
   obtain ⟨X, hX, hXeq⟩ := Geometry.VectorField.exists_contDiff_loopFamilyVelocity a b γ hemb hγ hi
@@ -36,7 +36,7 @@ omit [FiniteDimensional ℝ E] in
 private theorem deriv_loopSlice_ne_zero_of_immersedOn {γ : ℝ → ContinuousFreeLoop E}
     {J : Set ℝ} {x t : ℝ} (ht : t ∈ J)
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := 𝓘(ℝ, E)) J) :
-    deriv (fun y : ℝ => γ t (y : Surgery.Topology.Circle)) x ≠ 0 := by
+    deriv (fun y : ℝ => γ t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x ≠ 0 := by
   intro hzero
   refine hi x t ht ?_
   simp only [CurveMap.X, CurveMap.lift, curveOfLoopFamily, mfderiv_eq_fderiv]
@@ -44,7 +44,7 @@ private theorem deriv_loopSlice_ne_zero_of_immersedOn {γ : ℝ → ContinuousFr
 
 omit [FiniteDimensional ℝ E] in
 theorem injective_fderiv_graphLift_of_immersedOn {γ : ℝ → ContinuousFreeLoop E}
-    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)))
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     {J : Set ℝ} (hi : (curveOfLoopFamily γ).ImmersedOn (I := 𝓘(ℝ, E)) J)
     {x t : ℝ} (ht : t ∈ J) :
     Function.Injective (fderiv ℝ (Geometry.VectorField.graphLift γ) (t, x)) :=
@@ -53,8 +53,8 @@ theorem injective_fderiv_graphLift_of_immersedOn {γ : ℝ → ContinuousFreeLoo
 omit [FiniteDimensional ℝ E] in
 private theorem contDiff_translationLoops (v : E) :
     ContDiff ℝ ∞ (fun q : ℝ × ℝ =>
-      (ContinuousMap.const (Surgery.Topology.Circle) (q.1 • v))
-        (q.2 : Surgery.Topology.Circle)) := by
+      (ContinuousMap.const (DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (q.1 • v))
+        (q.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
   have h : ContDiff ℝ ∞ (fun q : ℝ × ℝ => q.1 • v) :=
     (contDiff_fst : ContDiff ℝ ∞ (fun q : ℝ × ℝ => q.1)).smul contDiff_const
   simpa only [ContinuousMap.const_apply] using h
@@ -62,7 +62,7 @@ private theorem contDiff_translationLoops (v : E) :
 omit [FiniteDimensional ℝ E] in
 theorem loopFamilyVelocityExtension_translation (a b : ℝ) (v : E) :
     LoopFamilyVelocityExtension (I := 𝓘(ℝ, E)) a b
-      (fun t : ℝ => ContinuousMap.const (Surgery.Topology.Circle) (t • v)) := by
+      (fun t : ℝ => ContinuousMap.const (DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (t • v)) := by
   refine ⟨fun _ p => (v : TangentSpace 𝓘(ℝ, E) p), ?_, ?_, ?_⟩
   · exact DifferentialGeometry.Geometry.Bundle.contMDiff_tangentSection_of_contDiff (X := fun _ _ => v) contDiff_const
   · intro t ht z
@@ -74,4 +74,4 @@ theorem loopFamilyVelocityExtension_translation (a b : ℝ) (v : E) :
       simpa only [id_eq, one_smul] using ((hasDerivAt_id t).smul_const v).hasDerivWithinAt
     exact _root_.HasFDerivWithinAt.hasMFDerivWithinAt hd.hasFDerivWithinAt
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

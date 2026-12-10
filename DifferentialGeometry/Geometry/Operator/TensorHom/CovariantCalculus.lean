@@ -9,16 +9,15 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Connection
+namespace DifferentialGeometry.Geometry.Operator.TensorHom
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,7 +31,7 @@ def homTensorRSDirCovDeriv (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) (x : M)
       (v : TangentSpace I x) :
     TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x :=
-  homTensorRSCovariantDerivative I M r a c (leviCivitaConnection (I := I) g) Ψ x v
+  Connection.homTensorRSCovariantDerivative I M r a c (Connection.leviCivitaConnection (I := I) g) Ψ x v
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -41,7 +40,7 @@ lemma homTensorRSCovDirHom_continuous (g : SmoothRiemannianMetric I M) (r a c : 
     (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) (x : M) :
     Continuous (fun v : TangentSpace I x => homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x
       v) :=
-  (homTensorRSCovariantDerivative I M r a c (leviCivitaConnection (I := I) g) Ψ x).continuous
+  (Connection.homTensorRSCovariantDerivative I M r a c (Connection.leviCivitaConnection (I := I) g) Ψ x).continuous
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -52,8 +51,8 @@ lemma homTensorRSCovDirHom_add (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x (v + v') =
       homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x v +
         homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x v' := by
-  exact (homTensorRSCovariantDerivative I M r a c
-    (leviCivitaConnection (I := I) g) Ψ x).map_add v v'
+  exact (Connection.homTensorRSCovariantDerivative I M r a c
+    (Connection.leviCivitaConnection (I := I) g) Ψ x).map_add v v'
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -63,8 +62,8 @@ lemma homTensorRSCovDirHom_smul (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (v : TangentSpace I x) :
     homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x (k • v) =
       k • homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x v := by
-  exact (homTensorRSCovariantDerivative I M r a c
-    (leviCivitaConnection (I := I) g) Ψ x).map_smul k v
+  exact (Connection.homTensorRSCovariantDerivative I M r a c
+    (Connection.leviCivitaConnection (I := I) g) Ψ x).map_smul k v
 
 noncomputable def homTensorRSCovGradDirCLM (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) (x : M)
@@ -96,17 +95,17 @@ noncomputable def homTensorRSCovGradFib (g : SmoothRiemannianMetric I M) (r a c 
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun d =>
-        covGradBundleEquiv (I := I) (M := M) r c x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r c x
           (homTensorRSCovGradDirCLM (I := I) (M := M) g r a c Ψ x d)
       map_add' := fun d₁ d₂ => by
-        rw [← map_add (covGradBundleEquiv (I := I) (M := M) r c x)]
-        refine congrArg (covGradBundleEquiv (I := I) (M := M) r c x) ?_
+        rw [← map_add (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r c x)]
+        refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r c x) ?_
         refine ContinuousLinearMap.ext (fun v => ?_)
         rw [add_apply, homTensorRSCovGradDirCLM_apply,
           homTensorRSCovGradDirCLM_apply, homTensorRSCovGradDirCLM_apply, map_add]
       map_smul' := fun k d => by
-        rw [RingHom.id_apply, ← map_smul (covGradBundleEquiv (I := I) (M := M) r c x)]
-        refine congrArg (covGradBundleEquiv (I := I) (M := M) r c x) ?_
+        rw [RingHom.id_apply, ← map_smul (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r c x)]
+        refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r c x) ?_
         refine ContinuousLinearMap.ext (fun v => ?_)
         rw [smul_apply, homTensorRSCovGradDirCLM_apply,
           homTensorRSCovGradDirCLM_apply, map_smul] }
@@ -129,12 +128,12 @@ lemma homTensorRSCovGradFieldFib_apply_eval (g : SmoothRiemannianMetric I M) (r 
   have hval : (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
         homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x d) =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
-        covGradBundleEquiv (I := I) (M := M) r c x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r c x
           (homTensorRSCovGradDirCLM (I := I) (M := M) g r a c Ψ x d)) := by
     rw [homTensorRSCovGradFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
       AddHom.coe_mk]
   rw [hval]
-  rw [covGradBundleEquiv_apply_eval (I := I) (M := M) r c x
+  rw [Reindexing.covGradBundleEquiv_apply_eval (I := I) (M := M) r c x
     (homTensorRSCovGradDirCLM (I := I) (M := M) g r a c Ψ x d) Dlow (Fin.cons v0 vs)]
   have htail : Matrix.vecTail (Fin.cons v0 vs : Fin (c + 1) → TangentSpace I x) = vs := by
     funext j; simp [Matrix.vecTail, Fin.cons_succ]
@@ -160,12 +159,12 @@ lemma homTensorRSCovGradFieldFib_apply_toModel (g : SmoothRiemannianMetric I M) 
   have hval : (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
         homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x d) =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
-        covGradBundleEquiv (I := I) (M := M) r c x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r c x
           (homTensorRSCovGradDirCLM (I := I) (M := M) g r a c Ψ x d)) := by
     rw [homTensorRSCovGradFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
       AddHom.coe_mk]
   rw [hval]
-  rw [covGradBundleEquiv_apply_toModel (I := I) (M := M) r c x
+  rw [Reindexing.covGradBundleEquiv_apply_toModel (I := I) (M := M) r c x
     (homTensorRSCovGradDirCLM (I := I) (M := M) g r a c Ψ x d) Dlow (Fin.cons v0 vs)]
   have htail : Matrix.vecTail (Fin.cons v0 vs : Fin (c + 1) → E) = vs := by
     funext j
@@ -190,11 +189,11 @@ private theorem homTensorRSCovGradDirCLM_apply_apply_contMDiff
       (fun x : M => TotalSpace.mk' (TensorRSModel r c ℝ E)
         (E := fun z : M => TensorRSSpace r c I z) x
         ((show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from
-          ((homTensorRSCovariantDerivative I M r a c (leviCivitaConnection (I := I) g)).toFun
-            (fun y : M => (Ψ y : HomTensorRSSpace r a c I y)) x) (Y x)) (Z x))) := by
+          ((Connection.homTensorRSCovariantDerivative I M r a c (Connection.leviCivitaConnection (I := I) g)).toFun
+            (fun y : M => (Ψ y : Connection.HomTensorRSSpace r a c I y)) x) (Y x)) (Z x))) := by
   intro Z Y
-  have hgrad := homTensorRSCovariantDerivative_section_contMDiffOn I M r a c
-    (leviCivitaConnection (I := I) g) Ψ hΨ
+  have hgrad := Connection.homTensorRSCovariantDerivative_section_contMDiffOn I M r a c
+    (Connection.leviCivitaConnection (I := I) g) Ψ hΨ
   have hstep1 := ContMDiffOn.clm_bundle_apply (b := id) hgrad Y.contMDiff.contMDiffOn
   have hstep2 := ContMDiffOn.clm_bundle_apply (b := id) hstep1 Z.contMDiff.contMDiffOn
   rw [← contMDiffOn_univ]
@@ -260,7 +259,7 @@ theorem tensorCovDerivAt_homTensorRSApply_eq (g : SmoothRiemannianMetric I M) (r
         tensorCovDerivAt (I := I) (M := M) g r c (homTensorRSApply (I := I) (M := M) g r a c Ψ hΨ W)
           x v) =
       (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from
-          homTensorRSCovariantDerivative I M r a c (leviCivitaConnection (I := I) g) Ψ x
+          Connection.homTensorRSCovariantDerivative I M r a c (Connection.leviCivitaConnection (I := I) g) Ψ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)) (W.toSection x) +
         (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from Ψ x)
           (show TensorRSSpace r a I x from tensorCovDerivAt (I := I) (M := M) g r a W x v) := by
@@ -288,12 +287,12 @@ theorem tensorCovDerivAt_homTensorRSApply_eq (g : SmoothRiemannianMetric I M) (r
     (homTensorRSApply (I := I) (M := M) g r a c Ψ hΨ W) x v, hval]
   rw [tensorCovDerivAt_def (I := I) (M := M) g r a W x v]
   change _ =
-    (homTensorRSCovariantDerivative I M r a c (leviCivitaConnection (I := I) g) Ψ x vx)
+    (Connection.homTensorRSCovariantDerivative I M r a c (Connection.leviCivitaConnection (I := I) g) Ψ x vx)
         (W.toSection x) +
-      Ψ x (TensorRSNabla.tensorRSCovariantDerivative I M r a (leviCivitaConnection (I := I) g)
+      Ψ x (Connection.TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a (Connection.leviCivitaConnection (I := I) g)
         (fun y : M => W.toSection y) x vx)
-  have hprod := homTensorRSCovariantDerivative_apply_of_mdifferentiableAt I M r a c
-    (leviCivitaConnection (I := I) g) Ψ (fun y : M => W.toSection y) (fun y : M => Vsec y)
+  have hprod := Connection.homTensorRSCovariantDerivative_apply_of_mdifferentiableAt I M r a c
+    (Connection.leviCivitaConnection (I := I) g) Ψ (fun y : M => W.toSection y) (fun y : M => Vsec y)
     hΨ_diff hW_diff hV_diff
   rw [eq_sub_iff_add_eq] at hprod
   simpa only [hVx] using hprod.symm
@@ -302,7 +301,7 @@ omit [BoundarylessManifold I M] in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem covGradBundleEquiv_symm_covGrad_homTensorRSApply_eq (g : SmoothRiemannianMetric I M) (r a : ℕ)
     (W : SmoothCcTensor g r a) (x : M) (v0 : TangentSpace I x) :
-    (covGradBundleEquiv (I := I) (M := M) r a x).symm
+    (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r a x).symm
         ((covGrad (I := I) (M := M) g r a W).toSection x) v0 =
       (show TensorRSSpace r a I x from tensorCovDerivAt (I := I) (M := M) g r a W x
         (tangentSpaceModelContinuousLinearEquiv (I := I) x v0)) := by
@@ -332,10 +331,10 @@ theorem covGrad_homTensorRSApply_eq (g : SmoothRiemannianMetric I M) (r a c : �
       slotInsertHomTensorRSFib (I := I) (M := M) r a c x (Ψ x)
         ((covGrad (I := I) (M := M) g r a W).toSection x)
   have hgrad : homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x (W.toSection x) =
-      covGradBundleEquiv (I := I) (M := M) r c x
+      Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r c x
         (homTensorRSCovGradDirCLM (I := I) (M := M) g r a c Ψ x (W.toSection x)) := rfl
   rw [hgrad, slotInsertHomTensorRSFib_apply]
-  apply (covGradBundleEquiv (I := I) (M := M) r c x).symm.injective
+  apply (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r c x).symm.injective
   rw [map_add, ContinuousLinearEquiv.symm_apply_apply,
     ContinuousLinearEquiv.symm_apply_apply]
   refine ContinuousLinearMap.ext (fun v0 => ?_)
@@ -345,8 +344,8 @@ theorem covGrad_homTensorRSApply_eq (g : SmoothRiemannianMetric I M) (r a c : �
   rw [tensorCovDerivAt_homTensorRSApply_eq, ContinuousLinearEquiv.symm_apply_apply]
   rfl
 
-end Connection
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Operator.TensorHom
 
 end

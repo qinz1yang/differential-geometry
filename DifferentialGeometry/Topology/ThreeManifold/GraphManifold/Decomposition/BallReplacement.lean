@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Metric Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v
@@ -34,7 +33,7 @@ theorem exists_ballReplacement_preserving_torusCollars
     (hboundary : P '' (b '' sphere (0 : ClosureE3) 1) = G '' sphere (0 : ClosureE3) 1)
     (hinter : P '' (Ω \ b '' ball (0 : ClosureE3) 1) ∩ G '' closedBall (0 : ClosureE3) 1 ⊆
       G '' sphere (0 : ClosureE3) 1)
-    (C : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori C n) (embed : C.Carrier → Z)
+    (C : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori C n) (embed : C.Carrier → Z)
     (hports : ∀ i p, p ∈ halfCollarSource →
       embed (E.collar i p) ∈ Ω \ b '' ball (0 : ClosureE3) 1) :
     ∃ (J : PartialDiffeomorph (𝓡 3) (𝓡 3) Z M ∞)

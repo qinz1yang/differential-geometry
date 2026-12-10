@@ -12,7 +12,6 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -25,7 +24,7 @@ theorem HyperbolicOrCollapsed.hyperbolicOrGraph_or_closedGeometric
     (piece : HyperbolicOrCollapsed g D K A w₀ i)
     (collapse : ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
       (h : SmoothRiemannianMetric V.model V.Carrier),
-      staticCollapseHypotheses V h K A w₀ → Nonempty (RawGraphPresentation V)) :
+      staticCollapseHypotheses V h K A w₀ → Nonempty (Geometrization.GraphPresentation.RawGraphPresentation V)) :
     Nonempty (HyperbolicOrGraph D.carrier D.components i) ∨
       ((D.component i).model.boundary (D.component i).Carrier = ∅ ∧
         ∃ G : DifferentialGeometry.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier,
@@ -47,7 +46,7 @@ theorem HyperbolicOrCollapsed.nonempty_hyperbolicOrGraph_of_boundary_nonempty
     (piece : HyperbolicOrCollapsed g D K A w₀ i)
     (collapse : ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
       (h : SmoothRiemannianMetric V.model V.Carrier),
-      staticCollapseHypotheses V h K A w₀ → Nonempty (RawGraphPresentation V))
+      staticCollapseHypotheses V h K A w₀ → Nonempty (Geometrization.GraphPresentation.RawGraphPresentation V))
     (hbd : ((D.component i).model.boundary (D.component i).Carrier).Nonempty) :
     Nonempty (HyperbolicOrGraph D.carrier D.components i) :=
   (piece.hyperbolicOrGraph_or_closedGeometric collapse).resolve_right

@@ -40,12 +40,12 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u v
 
@@ -110,12 +110,12 @@ open DifferentialGeometry.Topology.Manifold
 
 variable {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace X]
 
-def smoothCarrierOfBaseIsometryEquiv (𝒜 : SmoothCompatibleAtlas E X ι) : X ≃ᵢ SmoothCarrier 𝒜 where
-  toEquiv := (SmoothCarrier.equivBase 𝒜).symm
+def smoothCarrierOfBaseIsometryEquiv (𝒜 : SmoothCompatibleAtlas E X ι) : X ≃ᵢ CheegerGromov.Limit.SmoothCarrier 𝒜 where
+  toEquiv := (CheegerGromov.Limit.SmoothCarrier.equivBase 𝒜).symm
   isometry_toFun := fun _ _ => rfl
 
 theorem coe_smoothCarrierOfBaseIsometryEquiv (𝒜 : SmoothCompatibleAtlas E X ι) :
-    ⇑(smoothCarrierOfBaseIsometryEquiv 𝒜) = SmoothCarrier.ofBase 𝒜 :=
+    ⇑(smoothCarrierOfBaseIsometryEquiv 𝒜) = CheegerGromov.Limit.SmoothCarrier.ofBase 𝒜 :=
   rfl
 
 end Carrier
@@ -129,9 +129,9 @@ variable {n : ℕ} {M : Type u} [MetricSpace M] [ChartedSpace (EuclideanSpace �
 theorem metricComplete_aligned [CompleteSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (p : M) :
-    MetricComplete ({ M := M, basepoint := p, metric := g } :
-      PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) := by
-  let P : PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) :=
+    CheegerGromov.Pointed.MetricComplete ({ M := M, basepoint := p, metric := g } :
+      CheegerGromov.Pointed.PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) := by
+  let P : CheegerGromov.Pointed.PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) :=
     { M := M, basepoint := p, metric := g }
   have hem : (P.emetricSpace (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))).toPseudoEMetricSpace =
       (inferInstance : PseudoEMetricSpace M) := by
@@ -154,7 +154,7 @@ theorem riemMetricSpace_aligned_eq [ConnectedSpace M]
     letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin n))
         (fun x : M => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) :=
       ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-    Geometry.Riemannian.HopfRinow.riemMetricSpace (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
       (M := M) = ‹MetricSpace M› := by
   let _ : RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) :=
     ⟨g.toRiemannianMetric⟩
@@ -163,10 +163,10 @@ theorem riemMetricSpace_aligned_eq [ConnectedSpace M]
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   apply MetricSpace.ext
   ext x y
-  rw [Geometry.Riemannian.HopfRinow.riemMetric_dist_eq (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) x y]
+  rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) x y]
   change (riemannianEDistOf g x y).toReal = dist x y
   rw [hmetric, ENNReal.toReal_ofReal dist_nonneg]
 
 end Aligned
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

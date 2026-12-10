@@ -17,13 +17,12 @@ open scoped Topology Manifold ContDiff
 open TangentBundle
   (chartFiberCoord chartFiberCoord_self_zero extChartAt_tangent_zero_apply_chartFiber)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
+
+open DifferentialGeometry.Geometry.Geodesic.Reparametrization
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -36,37 +35,37 @@ variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 section DiagonalExponentialLocalInverse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def chartedDiagExp
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) : E × E → E × E :=
-  extChartAt (I.prod I) (diagExp (I := I) g hEnorm (⟨p, (0 : E)⟩ : TangentBundle I M)) ∘
-    diagExp (I := I) g hEnorm ∘
+  extChartAt (I.prod I) (Variation.Smoothness.diagExp (I := I) g hEnorm (⟨p, (0 : E)⟩ : TangentBundle I M)) ∘
+    Variation.Smoothness.diagExp (I := I) g hEnorm ∘
     (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def diagExpZeroPt (p : M) : E × E :=
   extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)
     (⟨p, (0 : E)⟩ : TangentBundle I M)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private lemma chartedDiagExp_contDiffAt
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (n : ℕ) :
     ContDiffAt ℝ (n : ℕ∞) (chartedDiagExp (I := I) g hEnorm p)
       (diagExpZeroPt (I := I) p) := by
   classical
-  have hmd := diagExp_contMDiffAt_zero (I := I) g hEnorm p n
+  have hmd := Variation.diagExp_contMDiffAt_zero (I := I) g hEnorm p n
   rw [contMDiffAt_iff] at hmd
   obtain ⟨_, hcd⟩ := hmd
   have hrange : range (I.tangent) = (univ : Set (E × E)) :=
@@ -74,22 +73,22 @@ private lemma chartedDiagExp_contDiffAt
   rw [hrange] at hcd
   exact contDiffWithinAt_univ.mp hcd
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private lemma diagExp_zero_eq
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
-    diagExp (I := I) g hEnorm (⟨p, (0 : E)⟩ : TangentBundle I M) = (p, p) := by
-  rw [diagExp_apply]
+    Variation.Smoothness.diagExp (I := I) g hEnorm (⟨p, (0 : E)⟩ : TangentBundle I M) = (p, p) := by
+  rw [Variation.diagExp_apply]
   refine Prod.ext rfl ?_
-  change expMapIntrinsic (I := I) g hEnorm p 0 = p
+  change Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p 0 = p
   exact expMapIntrinsic_zero (I := I) g hEnorm p
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)] in
 private lemma diagExpZeroPt_eq (p : M) :
@@ -102,21 +101,21 @@ private lemma diagExpZeroPt_eq (p : M) :
     = ((extChartAt I p p, (0 : E)) : E × E)
   rw [chartFiberCoord_self_zero (I := I) p]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private lemma exists_chartedDiagExp_contDiffOn
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ U : Set (E × E), IsOpen U ∧ diagExpZeroPt (I := I) p ∈ U ∧
       ContDiffOn ℝ ∞ (chartedDiagExp (I := I) g hEnorm p) U := by
   classical
   obtain ⟨Φ, ρ, T, t', hρ_pos, hT_pos, ht'_Ioo, ht'_pos, hG_cd,
     hΦ_initial, hΦ_ode, hΦ_target, _hΦ_cd⟩ :=
-    exists_chartExp_jointContDiffOn_infty (I := I) g p
+    Smoothness.AwayFromZero.exists_chartExp_jointContDiffOn_infty (I := I) g p
   set ctr : E × E := ((extChartAt I p p, (0 : E)) : E × E) with hctr_def
   set R : E × E → E × E := fun z => (z.1, t'⁻¹ • z.2) with hR_def
   set G : E × E → E := fun z => (Φ ((z, t') : (E × E) × ℝ)).1 with hG_def
@@ -162,11 +161,11 @@ private lemma exists_chartedDiagExp_contDiffOn
     (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm z with hu_def
   have hu_proj_source : u.proj ∈ (chartAt H p).source := by
     rw [hu_def]
-    exact chartAt_source_of_extChartAt_tangent_zero_symm (I := I) p hz_target
+    exact ChartFlow.Orbit.chartAt_source_of_extChartAt_tangent_zero_symm (I := I) p hz_target
   have hchart_u :
       extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M) u = z := by
     rw [hu_def]
-    exact extChartAt_tangent_zero_apply_symm (I := I) p hz_target
+    exact ChartFlow.Orbit.extChartAt_tangent_zero_apply_symm (I := I) p hz_target
   have hscaled : chartFiberCoord (I := I) p
         (⟨u.proj, t'⁻¹ • u.snd⟩ : TangentBundle I M) =
       t'⁻¹ • chartFiberCoord (I := I) p u :=
@@ -178,18 +177,18 @@ private lemma exists_chartedDiagExp_contDiffOn
       extChartAt_tangent_zero_apply_chartFiber (I := I) p (p := u) hu_proj_source, hR_def]
   have hG_cd_one : ContDiffOn ℝ (1 : ℕ∞) G (Metric.ball ctr ρ) :=
     hG_cd.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))
-  have hbridge := expMapIntrinsic_eq_chartFlow_proj_residual (I := I) g hEnorm p
+  have hbridge := Variation.expMapIntrinsic_eq_chartFlow_proj_residual (I := I) g hEnorm p
     1 Φ ρ T t'
     ⟨hρ_pos, hT_pos, ht'_Ioo, ht'_pos, hG_cd_one, hΦ_initial, hΦ_ode, hΦ_target⟩
     u.proj hu_proj_source u.snd (hphase.symm ▸ hRz_ball)
   rw [hphase] at hbridge
   have hu_proj : u.proj = (extChartAt I p).symm z.1 := by
     rw [hu_def]
-    exact extChartAt_tangent_zero_symm_proj (I := I) p hz_target
+    exact ChartFlow.Orbit.extChartAt_tangent_zero_symm_proj (I := I) p hz_target
   rw [hu_proj] at hbridge
-  have hdiag : diagExp (I := I) g hEnorm u =
+  have hdiag : Variation.Smoothness.diagExp (I := I) g hEnorm u =
       ((extChartAt I p).symm z.1, (extChartAt I p).symm (G (R z))) := by
-    rw [diagExp_apply, hu_proj]
+    rw [Variation.diagExp_apply, hu_proj]
     exact Prod.ext rfl (by simpa [hG_def] using hbridge)
   have ht'_Icc : t' ∈ Set.Icc (-T) T := Set.Ioo_subset_Icc_self ht'_Ioo
   have hG_target : G (R z) ∈ (extChartAt I p).target := by
@@ -218,8 +217,8 @@ private lemma chartFiberCoord_mk_zero (p q : M)
       (⟨q, (0 : TangentSpace I q)⟩ : TangentBundle I M)).2 = 0
   rw [hzero']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)] in
 private lemma extChartAt_tangent_zero_symm_zero_fiber
@@ -245,11 +244,11 @@ private lemma extChartAt_tangent_zero_symm_zero_fiber
     (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm hchart_zero
   rw [(extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).left_inv
     (by rw [extChartAt_source];
-        exact (mem_chartAt_modelProd_zero_source_iff (I := I) p _).mpr hq_source)] at hsymm
+        exact (ChartFlow.Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) p _).mpr hq_source)] at hsymm
   rw [← hsymm]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)] in
 private lemma extChartAt_tangent_zero_symm_at_base
@@ -262,12 +261,12 @@ private lemma extChartAt_tangent_zero_symm_at_base
   set u : TangentBundle I M :=
     (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm z with hu_def
   have hproj : u.proj = p := by
-    rw [hu_def, extChartAt_tangent_zero_symm_proj (I := I) p hz, hz1]
+    rw [hu_def, ChartFlow.Orbit.extChartAt_tangent_zero_symm_proj (I := I) p hz, hz1]
     exact (extChartAt I p).left_inv (mem_extChartAt_source (I := I) p)
   have hsrc : u.proj ∈ (chartAt H p).source := by
     rw [hproj]; exact mem_chart_source H p
   have happly : extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M) u = z :=
-    extChartAt_tangent_zero_apply_symm (I := I) p hz
+    ChartFlow.Orbit.extChartAt_tangent_zero_apply_symm (I := I) p hz
   have hpair := extChartAt_tangent_zero_apply_chartFiber (I := I) p (p := u) hsrc
   rw [happly] at hpair
   have hfib : chartFiberCoord (I := I) p u = z.2 := by
@@ -275,7 +274,7 @@ private lemma extChartAt_tangent_zero_symm_at_base
     exact this.symm
   have hu_eq : u = (⟨u.proj, u.snd⟩ : TangentBundle I M) := rfl
   have hmk : chartFiberCoord (I := I) p (⟨p, u.snd⟩ : TangentBundle I M) = u.snd :=
-    chartFiberCoord_mk_self (I := I) p u.snd
+    Geodesic.Maximal.chartFiberCoord_mk_self (I := I) p u.snd
   have hsnd : u.snd = z.2 := by
     have hfib' : chartFiberCoord (I := I) p (⟨p, u.snd⟩ : TangentBundle I M) = z.2 := by
       rw [← hfib]; congr 1; rw [← hproj]
@@ -283,24 +282,24 @@ private lemma extChartAt_tangent_zero_symm_at_base
   calc u = (⟨u.proj, u.snd⟩ : TangentBundle I M) := rfl
     _ = (⟨p, z.2⟩ : TangentBundle I M) := by rw [hproj, hsnd]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private def chartedExpIntrinsic
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) : E → E :=
-  fun v => extChartAt I p (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v))
+  fun v => extChartAt I p (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private lemma chartedExpIntrinsic_hasFDerivAt_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     HasFDerivAt (chartedExpIntrinsic (I := I) g hEnorm p)
       (ContinuousLinearMap.id ℝ E) (0 : E) := by
@@ -308,26 +307,26 @@ private lemma chartedExpIntrinsic_hasFDerivAt_zero
   have : Nontrivial E :=
     Module.nontrivial_of_finrank_pos (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
   have hdiff : MDifferentiableAt 𝓘(ℝ, E) I
-      (fun v : E => (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v) : M))
+      (fun v : E => (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v) : M))
       (0 : E) := by
     by_contra hcon
-    have h0 := mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm p
+    have h0 := Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm p
     rw [mfderiv_zero_of_not_mdifferentiableAt hcon] at h0
     obtain ⟨v, hv⟩ := exists_ne (0 : E)
     have hvzT := DFunLike.congr_fun h0 v
-    change (0 : TangentSpace I (intrinsicGeodesic (I := I) g hEnorm p 0 1)) =
-      (show TangentSpace I (intrinsicGeodesic (I := I) g hEnorm p 0 1) from v) at hvzT
+    change (0 : TangentSpace I (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p 0 1)) =
+      (show TangentSpace I (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p 0 1) from v) at hvzT
     have hvz : (0 : E) = v := congrArg
-      (fun w : TangentSpace I (intrinsicGeodesic (I := I) g hEnorm p 0 1) => (w : E)) hvzT
+      (fun w : TangentSpace I (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p 0 1) => (w : E)) hvzT
     exact hv hvz.symm
   have hexp_mfd : HasMFDerivAt 𝓘(ℝ, E) I
-      (fun v : E => (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v) : M))
+      (fun v : E => (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v) : M))
       (0 : E) (ContinuousLinearMap.id ℝ E) := by
     have h := hdiff.hasMFDerivAt
-    rwa [mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm p] at h
-  have hpt : (fun v : E => (expMapIntrinsic (I := I) g hEnorm p
+    rwa [Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm p] at h
+  have hpt : (fun v : E => (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
       (show TangentSpace I p from v) : M)) 0 = p := by
-    change expMapIntrinsic (I := I) g hEnorm p 0 = p
+    change Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p 0 = p
     exact expMapIntrinsic_zero (I := I) g hEnorm p
   have hext_hasMFD : HasMFDerivAt I 𝓘(ℝ, E) (extChartAt I p) p
       (ContinuousLinearMap.id ℝ E) := by
@@ -336,12 +335,12 @@ private lemma chartedExpIntrinsic_hasFDerivAt_zero
     rw [mfderiv_extChartAt_self (I := I) (x := p)] at hm
     exact hm
   have hext_at_pt : HasMFDerivAt I 𝓘(ℝ, E) (extChartAt I p)
-      ((fun v : E => (expMapIntrinsic (I := I) g hEnorm p
+      ((fun v : E => (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from v) : M)) 0) (ContinuousLinearMap.id ℝ E) := by
     rw [hpt]; exact hext_hasMFD
   have hcomp_mfd : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, E)
       ((extChartAt I p) ∘
-        (fun v : E => (expMapIntrinsic (I := I) g hEnorm p
+        (fun v : E => (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from v) : M)))
       (0 : E) ((ContinuousLinearMap.id ℝ E).comp (ContinuousLinearMap.id ℝ E)) :=
     hext_at_pt.comp (0 : E) hexp_mfd
@@ -349,14 +348,14 @@ private lemma chartedExpIntrinsic_hasFDerivAt_zero
     hcomp_mfd.congr_mfderiv (ContinuousLinearMap.id_comp _)
   exact hasMFDerivAt_iff_hasFDerivAt.mp hcomp_mfd'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem diagExp_hasFDerivAt_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (n : ℕ) (hn : 1 ≤ n) :
     HasFDerivAt (chartedDiagExp (I := I) g hEnorm p)
       ((ContinuousLinearMap.fst ℝ E E).prod
@@ -368,7 +367,7 @@ theorem diagExp_hasFDerivAt_zero
   have hc_int : c ∈ interior (extChartAt I p).target := by
     rw [hc_def]
     exact
-      Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+      DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
       (I := I) p ((extChartAt I p).map_source (mem_extChartAt_source (I := I) p))
   have hcd := chartedDiagExp_contDiffAt (I := I) g hEnorm p n
   rw [diagExpZeroPt_eq (I := I) p] at hcd
@@ -383,10 +382,10 @@ theorem diagExp_hasFDerivAt_zero
     have hz1t : z₁ ∈ (extChartAt I p).target := interior_subset hz₁int
     have hz : ((z₁, (0 : E)) : E × E) ∈
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E) := ⟨hz₁int, Set.mem_univ _⟩
-    have hinner : diagExp (I := I) g hEnorm
+    have hinner : Variation.Smoothness.diagExp (I := I) g hEnorm
           ((extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm ((z₁, (0 : E)) : E × E))
         = ((extChartAt I p).symm z₁, (extChartAt I p).symm z₁) := by
-      rw [extChartAt_tangent_zero_symm_zero_fiber (I := I) p hz rfl, diagExp_apply]
+      rw [extChartAt_tangent_zero_symm_zero_fiber (I := I) p hz rfl, Variation.diagExp_apply]
       exact Prod.ext rfl (expMapIntrinsic_zero (I := I) g hEnorm _)
     simp only [chartedDiagExp, Function.comp_apply]
     rw [hinner, diagExp_zero_eq (I := I) g hEnorm p, extChartAt_prod]
@@ -397,10 +396,10 @@ theorem diagExp_hasFDerivAt_zero
     filter_upwards with z₂
     have hz : ((c, z₂) : E × E) ∈
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E) := ⟨hc_int, Set.mem_univ _⟩
-    have hinner : diagExp (I := I) g hEnorm
+    have hinner : Variation.Smoothness.diagExp (I := I) g hEnorm
           ((extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm ((c, z₂) : E × E))
-        = (p, expMapIntrinsic (I := I) g hEnorm p z₂) := by
-      rw [extChartAt_tangent_zero_symm_at_base (I := I) p hz hc_def, diagExp_apply]
+        = (p, Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p z₂) := by
+      rw [extChartAt_tangent_zero_symm_at_base (I := I) p hz hc_def, Variation.diagExp_apply]
     simp only [chartedDiagExp, Function.comp_apply]
     rw [hinner, diagExp_zero_eq (I := I) g hEnorm p, extChartAt_prod]
     simp only [PartialEquiv.prod_coe]
@@ -440,14 +439,14 @@ theorem diagExp_hasFDerivAt_zero
     simp
   rw [← hDL]; exact hD
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem diagExp_hasFDerivAt_zero_linearEquiv
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (n : ℕ) (hn : 1 ≤ n) :
     HasFDerivAt (chartedDiagExp (I := I) g hEnorm p)
       (DifferentialGeometry.PhaseFlow.freeDiagCLE (E := E) :
@@ -455,26 +454,26 @@ theorem diagExp_hasFDerivAt_zero_linearEquiv
   rw [DifferentialGeometry.PhaseFlow.freeDiagCLE_coe]
   exact diagExp_hasFDerivAt_zero (I := I) g hEnorm p n hn
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 lemma chartedDiagExp_cdaOne
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ContDiffAt ℝ 1 (chartedDiagExp (I := I) g hEnorm p) (diagExpZeroPt (I := I) p) := by
   simpa using chartedDiagExp_contDiffAt (I := I) g hEnorm p 1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def chartedDiagExpOpenPartialHomeomorph
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) : OpenPartialHomeomorph (E × E) (E × E) :=
   ContDiffAt.toOpenPartialHomeomorph (𝕂 := ℝ)
     (f := chartedDiagExp (I := I) g hEnorm p)
@@ -483,25 +482,25 @@ def chartedDiagExpOpenPartialHomeomorph
     (diagExp_hasFDerivAt_zero_linearEquiv (I := I) g hEnorm p 1 le_rfl)
     one_ne_zero
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private lemma chartedDiagExpOpenPartialHomeomorph_coe
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ⇑(chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p) = chartedDiagExp (I := I) g hEnorm p := rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private lemma exists_chartedDiagExpOpenPartialHomeomorph_symm_contDiffOn
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ V : Set (E × E), IsOpen V ∧
       chartedDiagExp (I := I) g hEnorm p (diagExpZeroPt (I := I) p) ∈ V ∧
@@ -607,8 +606,8 @@ private lemma exists_chartedDiagExpOpenPartialHomeomorph_symm_contDiffOn
   have hxgood := hW hy.2
   exact ⟨hy.1, hxgood.2.2.1⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)] in
 private lemma inner_symm_zeroPt (p : M) :
@@ -618,43 +617,43 @@ private lemma inner_symm_zeroPt (p : M) :
   exact (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).left_inv
     (mem_extChartAt_source (I := I.tangent) (⟨p, (0 : E)⟩ : TangentBundle I M))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private lemma outer_center
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     extChartAt (I.prod I) (p, p) (p, p) =
       chartedDiagExp (I := I) g hEnorm p (diagExpZeroPt (I := I) p) := by
   change extChartAt (I.prod I) (p, p) (p, p)
-    = extChartAt (I.prod I) (diagExp (I := I) g hEnorm (⟨p, (0 : E)⟩ : TangentBundle I M))
-        (diagExp (I := I) g hEnorm
+    = extChartAt (I.prod I) (Variation.Smoothness.diagExp (I := I) g hEnorm (⟨p, (0 : E)⟩ : TangentBundle I M))
+        (Variation.Smoothness.diagExp (I := I) g hEnorm
           ((extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
             (diagExpZeroPt (I := I) p)))
   rw [inner_symm_zeroPt (I := I) p, diagExp_zero_eq (I := I) g hEnorm p]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def diagExpInv
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) : M × M → TangentBundle I M :=
   fun y => (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
     ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) y))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem diagExpInv_center
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     diagExpInv (I := I) g hEnorm p (p, p) = (⟨p, (0 : E)⟩ : TangentBundle I M) := by
   have hsrc : diagExpZeroPt (I := I) p ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
@@ -667,14 +666,14 @@ theorem diagExpInv_center
   rw [outer_center (I := I) g hEnorm p, ← chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p,
     (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).left_inv hsrc, inner_symm_zeroPt (I := I) p]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem diagExpInv_contMDiffAt
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ContMDiffAt (I.prod I) I.tangent 1 (diagExpInv (I := I) g hEnorm p) (p, p) := by
   have hsrc : diagExpZeroPt (I := I) p ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
@@ -712,14 +711,14 @@ theorem diagExpInv_contMDiffAt
     exact hsm
   exact h_inner.comp (p, p) (h_mid.comp (p, p) h_outer)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem diagExpInv_contMDiffAt_order
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (n : ℕ) (hn : 1 ≤ n) :
     ContMDiffAt (I.prod I) I.tangent (n : ℕ∞) (diagExpInv (I := I) g hEnorm p) (p, p) := by
   have hn0 : ((n : ℕ∞) : WithTop ℕ∞) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
@@ -758,17 +757,17 @@ theorem diagExpInv_contMDiffAt_order
     exact hsm
   exact h_inner.comp (p, p) (h_mid.comp (p, p) h_outer)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem diagExp_diagExpInv
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∀ᶠ y in nhds (p, p),
-      diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y := by
+      Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y := by
   have hsrc : diagExpZeroPt (I := I) p ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
     ContDiffAt.mem_toOpenPartialHomeomorph_source
       (chartedDiagExp_cdaOne (I := I) g hEnorm p)
@@ -786,18 +785,18 @@ theorem diagExp_diagExpInv
   have hev_y : ∀ᶠ y in nhds (p, p), y ∈ (extChartAt (I.prod I) (p, p)).source :=
     extChartAt_source_mem_nhds (I := I.prod I) (p, p)
   have hcont : ContinuousAt
-      (fun y => diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y)) (p, p) := by
+      (fun y => Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y)) (p, p) := by
     have h1 : ContinuousAt (diagExpInv (I := I) g hEnorm p) (p, p) :=
       (diagExpInv_contMDiffAt (I := I) g hEnorm p).continuousAt
-    have h2 : ContinuousAt (diagExp (I := I) g hEnorm)
+    have h2 : ContinuousAt (Variation.Smoothness.diagExp (I := I) g hEnorm)
         (diagExpInv (I := I) g hEnorm p (p, p)) := by
       rw [diagExpInv_center (I := I) g hEnorm p]
-      exact (diagExp_contMDiffAt_zero (I := I) g hEnorm p 1).continuousAt
+      exact (Variation.diagExp_contMDiffAt_zero (I := I) g hEnorm p 1).continuousAt
     exact h2.comp h1
-  have hfx : diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p (p, p)) = (p, p) := by
+  have hfx : Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p (p, p)) = (p, p) := by
     rw [diagExpInv_center (I := I) g hEnorm p, diagExp_zero_eq (I := I) g hEnorm p]
   have hev_d : ∀ᶠ y in nhds (p, p),
-      diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y)
+      Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y)
         ∈ (extChartAt (I.prod I) (p, p)).source := by
     refine hcont.eventually_mem ?_
     rw [hfx]
@@ -811,22 +810,22 @@ theorem diagExp_diagExpInv
   rw [e1] at hy1
   have e2 : chartedDiagExp (I := I) g hEnorm p ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
       (extChartAt (I.prod I) (p, p) y)) =
-      extChartAt (I.prod I) (diagExp (I := I) g hEnorm (⟨p, (0 : E)⟩ : TangentBundle I M))
-        (diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y)) := rfl
+      extChartAt (I.prod I) (Variation.Smoothness.diagExp (I := I) g hEnorm (⟨p, (0 : E)⟩ : TangentBundle I M))
+        (Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y)) := rfl
   rw [e2, diagExp_zero_eq (I := I) g hEnorm p] at hy1
   exact (extChartAt (I.prod I) (p, p)).injOn hy3 hy2 hy1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem diagExpInv_diagExp
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∀ᶠ u in nhds (⟨p, (0 : E)⟩ : TangentBundle I M),
-      diagExpInv (I := I) g hEnorm p (diagExp (I := I) g hEnorm u) = u := by
+      diagExpInv (I := I) g hEnorm p (Variation.Smoothness.diagExp (I := I) g hEnorm u) = u := by
   have hsrc : diagExpZeroPt (I := I) p ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
     ContDiffAt.mem_toOpenPartialHomeomorph_source
       (chartedDiagExp_cdaOne (I := I) g hEnorm p)
@@ -857,7 +856,7 @@ theorem diagExpInv_diagExp
       (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)
           (extChartAt I.tangent
             (⟨p, (0 : E)⟩ : TangentBundle I M) u) =
-        extChartAt (I.prod I) (p, p) (diagExp (I := I) g hEnorm u) := by
+        extChartAt (I.prod I) (p, p) (Variation.Smoothness.diagExp (I := I) g hEnorm u) := by
     rw [chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p]
     simp only [chartedDiagExp, Function.comp_apply]
     rw [hinner, diagExp_zero_eq (I := I) g hEnorm p]
@@ -865,55 +864,55 @@ theorem diagExpInv_diagExp
   change (extChartAt I.tangent
       (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
         ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
-          (extChartAt (I.prod I) (p, p) (diagExp (I := I) g hEnorm u))) = u
+          (extChartAt (I.prod I) (p, p) (Variation.Smoothness.diagExp (I := I) g hEnorm u))) = u
   rw [hu, hinner]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem diagExpInv_proj
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∀ᶠ y in nhds (p, p), (diagExpInv (I := I) g hEnorm p y).proj = y.1 := by
   filter_upwards [diagExp_diagExpInv (I := I) g hEnorm p] with y hy
   have h := congrArg Prod.fst hy
-  rwa [diagExp_fst] at h
+  rwa [Variation.diagExp_fst] at h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem expIntr_diagExpInv
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∀ᶠ y in nhds (p, p),
-      expMapIntrinsic (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y).proj
+      Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y).proj
         (diagExpInv (I := I) g hEnorm p y).snd = y.2 := by
   filter_upwards [diagExp_diagExpInv (I := I) g hEnorm p] with y hy
   have h := congrArg Prod.snd hy
-  rwa [diagExp_snd] at h
+  rwa [Variation.diagExp_snd] at h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_diagInvDom
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (n : ℕ) (hn : 1 ≤ n) :
     ∃ U : Set (M × M), IsOpen U ∧ (p, p) ∈ U ∧
       ∀ y ∈ U,
         ContMDiffAt (I.prod I) I.tangent (n : ℕ∞)
           (diagExpInv (I := I) g hEnorm p) y ∧
-        diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y ∧
+        Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y ∧
         (diagExpInv (I := I) g hEnorm p y).proj = y.1 ∧
-        expMapIntrinsic (I := I) g hEnorm y.1
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y.1
           (diagExpInv (I := I) g hEnorm p y).snd = y.2 := by
   have hfinite : (n : WithTop ℕ∞) ≠ ∞ := by simp
   have hsmooth : ∀ᶠ y in nhds (p, p),
@@ -928,30 +927,30 @@ theorem exists_diagInvDom
   obtain ⟨hsm, hri⟩ := hU hy
   have hproj : (diagExpInv (I := I) g hEnorm p y).proj = y.1 := by
     have h := congrArg Prod.fst hri
-    rwa [diagExp_fst] at h
-  have hexp : expMapIntrinsic (I := I) g hEnorm y.1
+    rwa [Variation.diagExp_fst] at h
+  have hexp : Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y.1
       (diagExpInv (I := I) g hEnorm p y).snd = y.2 := by
     have h := congrArg Prod.snd hri
-    rw [diagExp_snd, hproj] at h
+    rw [Variation.diagExp_snd, hproj] at h
     exact h
   exact ⟨hsm, hri, hproj, hexp⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_diagonalInverse_smooth_domain
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ U : Set (M × M), IsOpen U ∧ (p, p) ∈ U ∧
       ContMDiffOn (I.prod I) I.tangent ∞
         (diagExpInv (I := I) g hEnorm p) U ∧
       ∀ y ∈ U,
-        diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y ∧
+        Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y ∧
         (diagExpInv (I := I) g hEnorm p y).proj = y.1 ∧
-        expMapIntrinsic (I := I) g hEnorm y.1
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y.1
           (diagExpInv (I := I) g hEnorm p y).snd = y.2 := by
   classical
   obtain ⟨V, hV_open, hcenterV, hsymmV, hVprop⟩ :=
@@ -970,7 +969,7 @@ theorem exists_diagonalInverse_smooth_domain
   have hgood : ∀ᶠ y in 𝓝 (p, p),
       extChartAt (I.prod I) (p, p) y ∈ V ∧
       y ∈ (extChartAt (I.prod I) (p, p)).source ∧
-      diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y := by
+      Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y := by
     filter_upwards [hcoordV, hchart_source, hright] with y hyV hysrc hyright
     exact ⟨hyV, hysrc, hyright⟩
   obtain ⟨U, hU, hU_open, hpU⟩ := _root_.mem_nhds_iff.mp hgood
@@ -1012,22 +1011,22 @@ theorem exists_diagonalInverse_smooth_domain
   have hri := (hU hy).2.2
   have hproj : (diagExpInv (I := I) g hEnorm p y).proj = y.1 := by
     have h := congrArg Prod.fst hri
-    rwa [diagExp_fst] at h
-  have hexp : expMapIntrinsic (I := I) g hEnorm y.1
+    rwa [Variation.diagExp_fst] at h
+  have hexp : Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y.1
       (diagExpInv (I := I) g hEnorm p y).snd = y.2 := by
     have h := congrArg Prod.snd hri
-    rw [diagExp_snd, hproj] at h
+    rw [Variation.diagExp_snd, hproj] at h
     exact h
   exact ⟨hri, hproj, hexp⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private def diagExpHome
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) : OpenPartialHomeomorph (TangentBundle I M) (M × M) :=
   let cO : OpenPartialHomeomorph (TangentBundle I M) (E × E) :=
     { toPartialEquiv :=
@@ -1044,27 +1043,27 @@ private def diagExpHome
       continuousOn_invFun := continuousOn_extChartAt_symm _ }
   (cO.trans (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)).trans dO.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem diagExpHome_inv
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ⇑(diagExpHome (I := I) g hEnorm p).symm =
       diagExpInv (I := I) g hEnorm p := by
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_standardDiagonalInverseBranch
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ B : DiagonalInverseBranch (I := I) g hEnorm p,
       B.inv = diagExpInv (I := I) g hEnorm p := by
@@ -1146,7 +1145,7 @@ theorem exists_standardDiagonalInverseBranch
         diagExpHome_inv (I := I) g hEnorm p]
       exact diagExpInv_center (I := I) g hEnorm p
     rwa [hR0] at hmap
-  have hhomEq : EqOn (fun u ↦ H u) (diagExp (I := I) g hEnorm) H.source := by
+  have hhomEq : EqOn (fun u ↦ H u) (Variation.Smoothness.diagExp (I := I) g hEnorm) H.source := by
     intro u hu
     have hy : H u ∈ H.target := H.map_source hu
     have hleft := H.left_inv hu
@@ -1167,25 +1166,25 @@ theorem exists_standardDiagonalInverseBranch
   refine ⟨B, ?_⟩
   exact hHinv
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def standardDiagonalInverseBranch
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) : DiagonalInverseBranch (I := I) g hEnorm p :=
   Classical.choose (exists_standardDiagonalInverseBranch (I := I) g hEnorm p)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem standardDiagonalInverseBranch_inv
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     (standardDiagonalInverseBranch (I := I) g hEnorm p).inv =
       diagExpInv (I := I) g hEnorm p :=
@@ -1193,9 +1192,9 @@ theorem standardDiagonalInverseBranch_inv
 
 end DiagonalExponentialLocalInverse
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 
 end

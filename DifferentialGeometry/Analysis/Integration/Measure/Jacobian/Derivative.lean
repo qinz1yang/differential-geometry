@@ -15,9 +15,9 @@ noncomputable section
 open Matrix
 open scoped Matrix BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Jacobian
+
+
 
 section Jacobi
 
@@ -269,6 +269,6 @@ theorem hasDerivAt_sqrt_det_eq_half_trace_inv_mul
 
 end Jacobi
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Jacobian

@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split)
 
 noncomputable section
@@ -21,14 +21,14 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
-namespace ModelField
+namespace Morse.Cancellation.Setup
 
 theorem modelField_index_zero_apply {k : ℕ} (hk : k = 0) (r₀ : ℝ) (y : Fin n → ℝ) (i : Fin n) :
-    modelField k r₀ y i = -(theta r₀ y * y i) := by
+    Strip.Foundations.modelField k r₀ y i = -(Strip.Foundations.theta r₀ y * y i) := by
   subst hk
-  simp [modelField, modelDesc]
+  simp [Strip.Foundations.modelField, Strip.Foundations.modelDesc]
 
-end ModelField
+end Morse.Cancellation.Setup
 
 namespace MorseNormalChart
 
@@ -55,7 +55,7 @@ theorem abs_f_sub_le_of_mem_closedSmallBall {p' : M} {hp' : p' ∈ crit} {x : M}
   have hy' : morseNorm n y ≤ (D.chart p' hp').r₀ := hy
   have h := (D.chart p' hp').abs_f_chart_sub_le (hy'.trans (D.r₀_lt_R p' hp').le)
   have h2 : morseNorm n y ^ 2 ≤ (D.chart p' hp').r₀ ^ 2 :=
-    pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hy' 2
+    pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) hy' 2
   linarith
 
 variable [T2Space M] [I.Boundaryless]
@@ -74,7 +74,7 @@ theorem flow_ray_of_index_zero {p : M} {hp : p ∈ crit} (hk : (D.chart p hp).k 
     fun s hs =>
       image_mono (fun z hz => by exact lt_of_le_of_lt hz hy) (hstay s hs)
   set γ : ℝ → Fin n → ℝ := fun s => d.χ.symm (D.flow s x) with hγ
-  have hγ' : ∀ s ∈ Icc 0 t, HasDerivAt γ (ModelField.modelField d.k d.r₀ (γ s)) s :=
+  have hγ' : ∀ s ∈ Icc 0 t, HasDerivAt γ (Morse.Strip.Foundations.modelField d.k d.r₀ (γ s)) s :=
     hasDerivAt_symm_flow_Icc hp hmodel
   have hγ0 : γ 0 = y := by
     change d.χ.symm (D.flow 0 x) = y
@@ -88,28 +88,28 @@ theorem flow_ray_of_index_zero {p : M} {hp : p ∈ crit} (hk : (D.chart p hp).k 
   have hχγ : ∀ s ∈ Icc 0 t, d.χ (γ s) = D.flow s x := fun s hs =>
     d.symm_image_eq (D.modelBall_subset_image_ball p hp (hmodel s hs))
   have hcoord : ∀ s ∈ Icc 0 t, ∀ i,
-      HasDerivAt (fun s => γ s i) (-(ModelField.theta d.r₀ (γ s) * γ s i)) s := by
+      HasDerivAt (fun s => γ s i) (-(Morse.Strip.Foundations.theta d.r₀ (γ s) * γ s i)) s := by
     intro s hs i
     have := hasDerivAt_pi.1 (hγ' s hs) i
-    rwa [ModelField.modelField_index_zero_apply hk] at this
-  obtain ⟨C, -, hC⟩ := ModelField.exists_theta_bound hr₀ hγ'
+    rwa [Morse.Cancellation.Setup.modelField_index_zero_apply hk] at this
+  obtain ⟨C, -, hC⟩ := Morse.Strip.Foundations.exists_theta_bound hr₀ hγ'
   have hminor : ∀ s ∈ Icc 0 t, ∀ i j, γ s i * y j = γ s j * y i := by
     intro s hs i j
     set g : ℝ → ℝ := fun s => γ s i * y j - γ s j * y i with hg
-    have hg' : ∀ s ∈ Icc 0 t, HasDerivAt g (-(ModelField.theta d.r₀ (γ s) * g s)) s := by
+    have hg' : ∀ s ∈ Icc 0 t, HasDerivAt g (-(Morse.Strip.Foundations.theta d.r₀ (γ s) * g s)) s := by
       intro s hs
       have h := ((hcoord s hs i).mul_const (y j)).sub ((hcoord s hs j).mul_const (y i))
       convert h using 1
       simp only [hg]; ring
     have hcont : ContinuousOn g (Icc 0 t) := HasDerivAt.continuousOn hg'
     have hbound := norm_le_gronwallBound_of_norm_deriv_right_le (f := g)
-      (f' := fun s => -(ModelField.theta d.r₀ (γ s) * g s)) (δ := 0) (K := C) (ε := 0) (a := 0)
+      (f' := fun s => -(Morse.Strip.Foundations.theta d.r₀ (γ s) * g s)) (δ := 0) (K := C) (ε := 0) (a := 0)
       (b := t) hcont (fun s hs => (hg' s (Ico_subset_Icc_self hs)).hasDerivWithinAt)
       (by
         change ‖γ 0 i * y j - γ 0 j * y i‖ ≤ 0
         rw [hγ0, mul_comm (y i), sub_self, norm_zero])
       (fun s hs => by
-        rw [norm_neg, norm_mul, Real.norm_eq_abs, abs_of_pos (ModelField.theta_pos hr₀ _),
+        rw [norm_neg, norm_mul, Real.norm_eq_abs, abs_of_pos (Morse.Strip.Foundations.theta_pos hr₀ _),
           add_zero]
         exact mul_le_mul_of_nonneg_right (hC s (Ico_subset_Icc_self hs)) (norm_nonneg _)) s hs
     rw [gronwallBound_ε0_δ0, norm_le_zero_iff] at hbound
@@ -150,9 +150,9 @@ theorem flow_ray_of_index_zero {p : M} {hp : p ∈ crit} (hk : (D.chart p hp).k 
     rw [this]
     exact div_pos hpos (by positivity)
   · have h1 := hγle t htI
-    rw [hray t htI, CancelModel.morseNorm_smul] at h1
-    have hny : 0 < morseNorm n y := lt_of_le_of_ne (ModelField.morseNorm_nonneg y)
-      fun h => hy0 ((ModelField.morseNorm_eq_zero_iff y).1 h.symm)
+    rw [hray t htI, Morse.Cancellation.Setup.morseNorm_smul] at h1
+    have hny : 0 < morseNorm n y := lt_of_le_of_ne (Morse.Strip.Foundations.morseNorm_nonneg y)
+      fun h => hy0 ((Morse.Strip.Foundations.morseNorm_eq_zero_iff y).1 h.symm)
     have : |γ t i₀ / y i₀| ≤ 1 := le_of_mul_le_mul_right (by linarith) hny
     exact (abs_le.1 this).2
   · exact (hχγ t htI).symm.trans (congrArg d.χ (hray t htI))
@@ -390,12 +390,12 @@ theorem flow_z₀_ray {s : ℝ} (hs₁ : c.transitTime ≤ s) (hs₂ : s < c.tra
   have hf1 : f (c.D.flow s c.z₀) = f q - c.ε - s :=
     c.f_flow_z₀' (c.transitTime_pos.le.trans hs₁) hs₂
   have hnorm : morseNorm n (l • c.y₀) ≤ c.e.R := by
-    rw [CancelModel.morseNorm_smul, abs_of_pos hl0]
+    rw [Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos hl0]
     have := c.morseNorm_y₀_lt.le.trans (c.D.hrm p c.hp).2
-    have := ModelField.morseNorm_nonneg c.y₀
+    have := Morse.Strip.Foundations.morseNorm_nonneg c.y₀
     nlinarith
   have hf2 := c.f_chart_p hnorm
-  rw [← hl, hf1, CancelModel.morseNorm_smul, abs_of_pos hl0, mul_pow, c.morseNorm_y₀_sq] at hf2
+  rw [← hl, hf1, Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos hl0, mul_pow, c.morseNorm_y₀_sq] at hf2
   have hsq : l ^ 2 = (2 * c.ε - 2 * (s - c.transitTime)) / (2 * c.ε) := by
     have hε := c.hε
     have hT : c.transitTime = f q - f p - 2 * c.ε := rfl
@@ -577,8 +577,8 @@ theorem m_pos : 0 < c.m := by
   linarith
 
 theorem theta_mul_lt_m_p {y : Fin n → ℝ} (hy : c.e.r₀ / 2 ≤ morseNorm n y) :
-    ModelField.theta c.e.r₀ y * morseNorm n y < c.m := by
-  rw [ModelField.theta_eq c.e.hr₀ hy]
+    Morse.Strip.Foundations.theta c.e.r₀ y * morseNorm n y < c.m := by
+  rw [Morse.Strip.Foundations.theta_eq c.e.hr₀ hy]
   have hr := c.e.hr₀
   have hpos : 0 < morseNorm n y := by linarith
   have h1 : (morseNorm n y ^ 2)⁻¹ * morseNorm n y = 1 / morseNorm n y := by
@@ -589,8 +589,8 @@ theorem theta_mul_lt_m_p {y : Fin n → ℝ} (hy : c.e.r₀ / 2 ≤ morseNorm n 
     _ < c.m := c.two_div_r₀p_lt_m
 
 theorem theta_mul_lt_m_q {y : Fin n → ℝ} (hy : c.d.r₀ / 2 ≤ morseNorm n y) :
-    ModelField.theta c.d.r₀ y * morseNorm n y < c.m := by
-  rw [ModelField.theta_eq c.d.hr₀ hy]
+    Morse.Strip.Foundations.theta c.d.r₀ y * morseNorm n y < c.m := by
+  rw [Morse.Strip.Foundations.theta_eq c.d.hr₀ hy]
   have hr := c.d.hr₀
   have hpos : 0 < morseNorm n y := by linarith
   have h1 : (morseNorm n y ^ 2)⁻¹ * morseNorm n y = 1 / morseNorm n y := by

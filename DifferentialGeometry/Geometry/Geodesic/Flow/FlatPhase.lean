@@ -9,10 +9,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Flow
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 
@@ -59,7 +59,7 @@ theorem flatPhase_is_var
     rw [hfd t]
     exact flatPhaseFlow_hasDerivAt δ t
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Flow

@@ -288,7 +288,7 @@ theorem rmapK_rightCollar (i : Fin F.count) {y : Torus × EuclideanHalfSpace 1}
   change F.collar i (y.1, collarStretchSymm (smoothSideParam 1 (y.2.val 0))) = _
   rw [this, rho_psi]
 
-def cutPairing : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing (cutCarrier F) where
+def cutPairing : DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing (cutCarrier F) where
   count := F.count
   gluing := (cutGluing F).gluing
   leftParam := (cutGluing F).leftParam

@@ -20,7 +20,7 @@ set_option autoImplicit false
 open Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 theorem tendsto_bilin_of_quadratic_bounds
     {E : Type*} [normE : NormedAddCommGroup E] [spaceE : NormedSpace ℝ E]
@@ -57,7 +57,7 @@ theorem tendsto_bilin_of_quadratic_bounds
   rw [heq, hp B hB u v]
   exact h
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 end HingeInnerLimit
 
@@ -70,14 +70,13 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [groupE : NormedAddCommGroup E] [innerE : InnerProductSpace ℝ E]
   [finiteE : FiniteDimensional ℝ E] [rankE : NeZero (Module.finrank ℝ E)]
@@ -106,7 +105,7 @@ theorem exists_buffered_local_hinge_approximants
         SectionalBoundedBelowAt (gSeq (φ j)) y (-1 / ((j : ℝ) + 1)) := by
   obtain ⟨ρ, hρA, hρR⟩ := exists_between hR
   have hρ : 0 < ρ := lt_trans (by linarith) hρA
-  obtain ⟨gSeq, hbil, hconv⟩ := exists_smooth_approximants_sigmaCompact_chart g hn
+  obtain ⟨gSeq, hbil, hconv⟩ := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.exists_smooth_approximants_sigmaCompact_chart g hn
   have hlow (x : M) (w : TangentSpace I x) :
       (1 - 1 / ((0 : ℕ) + 2 : ℝ)) ^ 2 * g.inner x w w ≤ (gSeq 0).inner x w w :=
     (hbil 0 x w).1
@@ -114,7 +113,7 @@ theorem exists_buffered_local_hinge_approximants
       (gSeq 0).inner x w w ≤ (1 + 1 / ((0 : ℕ) + 2 : ℝ)) ^ 2 * g.inner x w w :=
     (hbil 0 x w).2
   have properM : ProperSpace M :=
-    properSpace_of_bilipschitz_smooth g hnorm (gSeq 0)
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.properSpace_of_bilipschitz_smooth g hnorm (gSeq 0)
       (by norm_num) (by norm_num) hlow hup
   have hcompact : IsCompact (Metric.closedBall o ρ) := isCompact_closedBall o ρ
   have hsecC : ∀ y ∈ Metric.closedBall o ρ, ∀ v w : TangentSpace I y,
@@ -124,14 +123,14 @@ theorem exists_buffered_local_hinge_approximants
       ∀ y ∈ Metric.closedBall o ρ,
         SectionalBoundedBelowAt (gSeq k) y (-1 / ((j : ℝ) + 1)) := by
     intro j
-    have hcurv := eventually_sectionalBoundedBelowAt_of_chartCoeff_tendsto g hn gSeq
+    have hcurv := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.eventually_sectionalBoundedBelowAt_of_chartCoeff_tendsto g hn gSeq
       hconv hcompact (κ := 0) (ε := 1 / ((j : ℝ) + 1)) (by positivity) hsecC
     exact (eventually_ge_atTop 2).and (by simpa only [zero_sub, neg_div] using hcurv)
   obtain ⟨φ, hφ, hφP⟩ := extraction_forall_of_eventually hev
   exact ⟨ρ, gSeq, φ, hρ, hρA, hρR, hφ, fun j => (hφP j).1,
     hbil, hconv, fun j => (hφP j).2⟩
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 end
 
@@ -144,7 +143,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -156,8 +155,8 @@ variable {E : Type*} [groupE : NormedAddCommGroup E] [innerE : InnerProductSpace
   [sigmaM : SigmaCompactSpace M] [bundleM : RiemannianBundle (fun x : M => TangentSpace I x)]
   [riemannianM : IsRiemannianManifold I M] [completeM : CompleteSpace M] {r : ℕ∞}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem local_hinge_for_strict_prefixes
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -258,7 +257,7 @@ theorem local_hinge_for_strict_prefixes
     have hk : 0 < 1 / ((τ j : ℝ) + 1) :=
       div_pos one_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg (τ j)) one_pos)
     have hlocal : ∀ y ∈ Metric.closedBall o ρ,
-        DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt
           (gSeq (φ (τ j))) y (-(Real.sqrt (1 / ((τ j : ℝ) + 1))) ^ 2) := by
       intro y hy
       rw [Real.sq_sqrt hk.le]
@@ -361,10 +360,10 @@ theorem sq_dist_expMap_le_finite_of_sectional_nonneg_on_ball
   have hupper := dist_triangle (g.expMap (⟨o, a • u⟩ : TangentBundle I M)) o
     (g.expMap (⟨o, b • v⟩ : TangentBundle I M))
   rw [dist_comm _ o, hminA, hminB] at hupper
-  have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g o u v
+  have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g o u v
   rw [hu, hv, Real.sqrt_one, one_mul] at hcs
   have hsquare := DifferentialGeometry.Toponogov.sq_le_cos_of_comparisonAngle_le ha hb hlower hupper
     (Real.arccos_le_pi (g.inner o u v)) hangle
   rwa [Real.cos_arccos (abs_le.mp hcs).1 (abs_le.mp hcs).2] at hsquare
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

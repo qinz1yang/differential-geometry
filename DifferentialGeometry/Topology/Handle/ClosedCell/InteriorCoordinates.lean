@@ -11,7 +11,7 @@ open scoped Manifold
 
 namespace DifferentialGeometry.Topology.Handle
 
-local instance InteriorCoordinates.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
+local instance ClosedCell.InteriorCoordinates.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 

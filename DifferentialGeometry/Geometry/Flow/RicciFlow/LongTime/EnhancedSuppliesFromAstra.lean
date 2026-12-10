@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def EnhancedDataSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
+def EnhancedDataSupplies {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) : Prop :=
   LinkedWindowsSupply records ∧ TimeDerivativeSupply F q.neckRadius Ctime ∧
@@ -31,7 +31,7 @@ def EnhancedDataSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     strongCanonicalSupply F q.neckRadius ε C1 C2 ∧ CompatibleCapsSupply F q records ∧
     ModelConstraintsSupply q εProf.{u} ∧ FrontierCollarSupply F q
 
-theorem canonicalWindowsSupply_of_linked {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalWindowsSupply_of_linked {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {records : CutoffRecords F q}
     (h : LinkedWindowsSupply records) : CanonicalWindowsSupply records :=
   fun n i b => linkedCanonicalWindow_hasCanonicalWindow _ (h n i b)
@@ -43,7 +43,7 @@ theorem coneEpsilonSupply_of_le_coneAccuracy {ε : ℝ} (h : ε ≤ coneAccuracy
     ConeEpsilonSupply ε :=
   h
 
-theorem enhancedFields_profileOfSupplies_iff {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem enhancedFields_profileOfSupplies_iff {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : CutoffRecords F q} {eps C1 C2 : ℝ} (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ)
     (hrad : RadiusAntitoneSupply q) (hwin : CanonicalWindowsSupply records)
@@ -57,7 +57,7 @@ theorem enhancedFields_profileOfSupplies_iff {P : OrientedThreeStage.{u}} {g : P
       hnc hacc hLB hrcs) Ctime ↔ EnhancedDataSupplies F q records eps C1 C2 Ctime :=
   Iff.rfl
 
-def enhancedProfileOfSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
+def enhancedProfileOfSupplies {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : CutoffRecords F q) (eps C1 C2 : ℝ) (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ)
     (Ctime : ℝ≥0) (hrad : RadiusAntitoneSupply q)
@@ -73,7 +73,7 @@ def enhancedProfileOfSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     (profileOfSupplies F q records eps C1 C2 κ α hrad
       (canonicalWindowsSupply_of_linked hE.1) hconst hcan hnc hacc hLB hrcs) Ctime hE
 
-def EnhancedSurgerySupplies (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def EnhancedSurgerySupplies (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : CutoffRecords F q) (ε C1 C2 : ℝ) (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (Ctime : ℝ≥0),
     (AccuracyDecaySupply q.delta ∧ RadiusAntitoneSupply q ∧
@@ -83,21 +83,21 @@ def EnhancedSurgerySupplies (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :
     EnhancedDataSupplies F q records ε C1 C2 Ctime
 
 theorem exists_surgery_with_decaying_accuracy_enhanced_of_supplies
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (h : EnhancedSurgerySupplies P g) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (h : EnhancedSurgerySupplies P g) :
     enhancedSurgeryExistence P g := by
   obtain ⟨F, q, records, eps, C1, C2, κ, α, Ctime,
     ⟨hδ, hrad, hconst, hcan, hnc, hacc, hLB, hrcs⟩, hE⟩ := h
   exact ⟨q.delta, F, hδ.1, hδ.2, ⟨enhancedProfileOfSupplies F q records eps C1 C2 κ α Ctime
     hrad hconst hcan hnc hacc hLB hrcs hE⟩⟩
 
-theorem surgerySupplies_of_enhanced {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgerySupplies_of_enhanced {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (h : EnhancedSurgerySupplies P g) : SurgerySupplies P g := by
   obtain ⟨F, q, records, eps, C1, C2, κ, α, _,
     ⟨hδ, hrad, hconst, hcan, hnc, hacc, hLB, hrcs⟩, hE⟩ := h
   exact ⟨F, q, records, eps, C1, C2, κ, α, hδ, hrad, canonicalWindowsSupply_of_linked hE.1,
     hconst, hcan, hnc, hacc, hLB, hrcs⟩
 
-theorem enhancedSurgerySupplies_of_conclusion {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem enhancedSurgerySupplies_of_conclusion {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (h : enhancedSurgeryExistence P g) : EnhancedSurgerySupplies P g := by
   obtain ⟨δ, F, hanti, hdec, ⟨E⟩⟩ := h
   obtain ⟨Hp, Ctime, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ := E
@@ -108,7 +108,7 @@ theorem enhancedSurgerySupplies_of_conclusion {P : OrientedThreeStage.{u}} {g : 
       ⟨hαpos, hαt, hαr, hdiag⟩, fun A hA => hlb A (one_pos.trans hA), hrcs⟩,
     h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
 
-theorem enhancedSurgerySupplies_iff {P : OrientedThreeStage.{u}} {g : P.Metric} :
+theorem enhancedSurgerySupplies_iff {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} :
     EnhancedSurgerySupplies P g ↔ enhancedSurgeryExistence P g :=
   ⟨exists_surgery_with_decaying_accuracy_enhanced_of_supplies P g,
     enhancedSurgerySupplies_of_conclusion⟩
@@ -123,11 +123,11 @@ def sampleEnhancedParameters.{v} : CutoffParameters where
     linarith
   neckRadius_pos := fun t ht => by positivity
   protectedRadius_pos := fun _ _ => one_pos
-  fixed := StaticCapScaffold.ofCollarLength (exists_collarLength.{v}).choose
+  fixed := DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold.ofCollarLength (exists_collarLength.{v}).choose
     (exists_collarLength.{v}).choose_spec.choose
   modelRadius := capWindowRadius + 1
   modelRadius_pos := by
-    have := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
+    have := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
     unfold capWindowRadius
     positivity
   modelOrder := 2
@@ -142,11 +142,11 @@ theorem sampleEnhancedParameters_supplies :
       CollarWindowSupply.{u} sampleEnhancedParameters.{u} ∧
       ModelConstraintsSupply sampleEnhancedParameters.{u} εProf.{u} ∧
       CanonicalConstantsSupply Surgery.Topology.coneAccuracy 1 1 ∧ ConeEpsilonSupply Surgery.Topology.coneAccuracy := by
-  have hT := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
+  have hT := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   refine ⟨sampleParameters_accuracyDecay, sampleParameters_radiusAntitone,
     ⟨(exists_collarLength.{u}).choose_spec.choose_spec.2, le_rfl⟩,
     ⟨le_rfl, le_rfl, ?_⟩, ⟨coneAccuracy_pos, coneAccuracy_lt, le_rfl, le_rfl⟩, le_rfl⟩
-  change DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1 ≤
+  change DifferentialGeometry.Geometry.Neck.transitionEnd + 1 ≤
     capWindowRadius + 1
   unfold capWindowRadius
   linarith
@@ -180,7 +180,7 @@ theorem collarWindowSupply_of_static {q p : CutoffParameters}
     intro A A' _ _ e h
     subst e
     exact h
-  refine ⟨key _ _ _ _ (congrArg StaticCapScaffold.collarLength hfixed.symm) h.1, ?_⟩
+  refine ⟨key _ _ _ _ (congrArg DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold.collarLength hfixed.symm) h.1, ?_⟩
   rw [hrad]
   exact h.2
 
@@ -193,8 +193,8 @@ theorem modelConstraintsSupply_of_static {q p : CutoffParameters} {ε₀ : ℝ}
   exact h
 
 theorem w1_params_of_preparedSpatialChain {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g)
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u}) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
@@ -224,7 +224,7 @@ theorem w1_params_of_preparedSpatialChain {pBase : CutoffParameters}
   change q.delta t = ((S.observation (Nat.ceil t)).parameters).delta t
   exact (hpref (Nat.ceil t) t ⟨ht, Nat.le_ceil t⟩).1
 
-theorem timeDerivativeSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem timeDerivativeSupply_of_diagonal {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ρ : ℝ → ℝ) (Ctime : ℝ≥0)
     (hdiag : ∀ (n : ℕ) (v : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
       (z : ((F.tower.history n).toHistory.stageAt v).Carrier),
@@ -239,7 +239,7 @@ theorem timeDerivativeSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.Met
     TimeDerivativeSupply F ρ Ctime := by
   constructor
   · intro n j y t ht hR
-    let H : ObservedHistory.{u} := (F.tower.history n).toHistory
+    let H : EventData.ObservedHistory.{u} := (F.tower.history n).toHistory
     have ht' : t ∈ Ioo (H.time j.castSucc) (H.time j.succ) := ht
     have hlt : t < H.horizon := ht'.2.trans_le (H.time_le_horizon_at _)
     let v : Icc (0 : ℝ) H.horizon :=
@@ -255,10 +255,10 @@ theorem timeDerivativeSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.Met
       subst hk
       exact fun z h1 h2 => hdiag n v z h1 hlt h2
     have hmain := key j.castSucc hact y ht'.1
-    simp only [ObservedHistory.stageMetric_castSucc_apply] at hmain
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hmain
     exact hmain hR
   · intro n h y t ht hR
-    let H : ObservedHistory.{u} := (F.tower.history n).toHistory
+    let H : EventData.ObservedHistory.{u} := (F.tower.history n).toHistory
     have ht' : t ∈ Ioo (H.time (Fin.last H.eventCount)) H.horizon := ht
     let v : Icc (0 : ℝ) H.horizon :=
       ⟨t, (H.time_nonneg _).trans ht'.1.le, ht'.2.le⟩
@@ -274,10 +274,10 @@ theorem timeDerivativeSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.Met
       exact fun z h1 h2 => hdiag n v z h1 ht'.2 h2
     have h' : H.time (Fin.last H.eventCount) < H.horizon := h
     have hmain := key (Fin.last H.eventCount) hact y ht'.1
-    simp only [ObservedHistory.stageMetric_last_of_lt (h := h')] at hmain
+    simp only [EventData.ObservedHistory.stageMetric_last_of_lt (h := h')] at hmain
     exact hmain hR
 
-theorem regularOpenBackwardTrace_iff_le_survivorDomain {H : ObservedHistory.{u}}
+theorem regularOpenBackwardTrace_iff_le_survivorDomain {H : EventData.ObservedHistory.{u}}
     {first : Fin (H.eventCount + 1)} {U : Opens (H.stage (Fin.last H.eventCount)).Carrier} :
     Nonempty (RegularOpenBackwardTrace H first U) ↔
       U ≤ H.backwardSurvivorDomain first (Fin.last H.eventCount) (Fin.le_last first) := by
@@ -286,7 +286,7 @@ theorem regularOpenBackwardTrace_iff_le_survivorDomain {H : ObservedHistory.{u}}
     exact E.survive x hx
   · intro hU
     refine ⟨⟨fun x hx => hU hx, fun j hj hl => ?_⟩⟩
-    have hinc : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (Opens.inclusion hU) := by
+    have hinc : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Opens.inclusion hU) := by
       apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
         (contMDiff_inclusion hU) _ rfl
       intro x
@@ -297,10 +297,10 @@ theorem regularOpenBackwardTrace_iff_le_survivorDomain {H : ObservedHistory.{u}}
         (Fin.le_last first) j hj hl) hinc
 
 theorem a12Enhanced_of_chain {pBase : CutoffParameters}
-    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
-    (hext : ∃ S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g,
+    (hext : ∃ S : DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialChain pBase C P g,
       ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
         (records : CutoffRecords F q) (ε C1 C2 : ℝ),
         F.tower = S.tower ∧ ε = C.epsilon ∧

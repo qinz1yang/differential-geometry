@@ -16,7 +16,6 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
@@ -24,10 +23,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
 
@@ -39,7 +38,7 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topolog
 
 variable {IM}
 
-theorem SmoothDiskChartAt.toProductChart {k : ℕ} {f : M → H} {T : M → ℝ} {a : ℝ}
+theorem LocalExport.toProductChart {k : ℕ} {f : M → H} {T : M → ℝ} {a : ℝ}
     {X : Set M} {B : Set H} {y : H} (h : SmoothDiskChartAt IM k f T a X B y) :
     SmoothProductChartAt IM (𝓡∂ 2) (F := ClosedCell 2) k f X B y := by
   obtain ⟨σ, φ, O, h0, hs, he, hd, hO, hrσ, hφ, hr, hf, -⟩ := h

@@ -55,7 +55,7 @@ theorem CutFrame.splitDiskImage_subset_frontier_clawBall
       (q ∈ segment ℝ a b ∨ (q ∈ segment ℝ a c ∧ q ≠ c) ∨ (q ∈ segment ℝ b d ∧ q ≠ d)) →
       (q ∈ segment ℝ d c ∨ (q ∈ segment ℝ d a ∧ q ≠ a) ∨ (q ∈ segment ℝ c b ∧ q ≠ b)) →
       False := fun h₁ h₂ =>
-        SimplicialComplex.not_mem_claw_and_mem_claw ht ha hb hc hd hab hac had hbc hbd hcd h₁ h₂
+        TetraClaws.not_mem_claw_and_mem_claw ht ha hb hc hd hab hac had hbc hbd hcd h₁ h₂
   have hww : w ≠ w' := by
     intro h
     have hpp : p = p' := by
@@ -159,7 +159,7 @@ theorem CutFrame.clawBall_inter_clawBall
     intro h
     rw [h, hw'] at hw
     rw [Finset.singleton_injective hw] at hp'
-    exact SimplicialComplex.not_mem_claw_and_mem_claw ht ha hb hc hd hab hac had hbc hbd hcd hp hp'
+    exact TetraClaws.not_mem_claw_and_mem_claw ht ha hb hc hd hab hac had hbc hbd hcd hp hp'
   obtain ⟨e, hze⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁.injOn hww hzw hzw'
   have hpe : p ∈ e.1 := hcut.subset_of_mem_splitDiskImage hf₁.injOn hze hzw
     (by rw [hw]; exact Finset.mem_singleton_self p)
@@ -194,7 +194,7 @@ theorem vertexBallImage_subset_clawBall_union_of_map_eq (hmap : 𝒦'.map = 𝒦
   obtain ⟨x, hx, y, hy, hpxy⟩ :=
     exists_mem_segment_of_mem_convexHull_of_map_mem_graphSkeleton ht (hw hpw) hpg
   intro z hz
-  rcases SimplicialComplex.mem_claw_or_mem_claw_of_mem_segment htabcd hx hy hpxy with h | h
+  rcases TetraClaws.mem_claw_or_mem_claw_of_mem_segment htabcd hx hy hpxy with h | h
   · exact Or.inl (mem_iUnion₂.mpr ⟨w, ⟨p, hp, h⟩, hz⟩)
   · exact Or.inr (mem_iUnion₂.mpr ⟨w, ⟨p, hp, h⟩, hz⟩)
 

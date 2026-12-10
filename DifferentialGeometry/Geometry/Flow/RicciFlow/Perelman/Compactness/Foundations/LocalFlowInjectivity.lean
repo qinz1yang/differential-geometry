@@ -10,15 +10,14 @@ public section
 
 
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations
 
 open _root_.Bundle _root_.Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
@@ -29,8 +28,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted
+  Compactness.Foundations.PointedFlowData.smooth Compactness.Foundations.PointedFlowData.t2 Compactness.Foundations.PointedFlowData.sigmaCompact
 
 private theorem curvature_control_radius {C : ℝ} (hC : 0 ≤ C) :
     0 < 1 / (C + 1) ∧ 1 / (C + 1) ≤ 1 ∧ (1 / (C + 1)) ^ 4 * C ≤ 1 := by
@@ -49,7 +48,7 @@ private theorem curvature_control_radius {C : ℝ} (hC : 0 ≤ C) :
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem smallBall_volume_of_unit_curvature
-    {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
     (hzero : 0 ∈ D.carrier) {kappa C rho s : ℝ}
     (hnc : PointedFlowNoncollapsedAllScales F kappa)
     (hC : 0 ≤ C) (hrhoOne : rho ≤ 1) (hcontrol : rho ^ 4 * C ≤ 1)
@@ -60,7 +59,7 @@ private theorem smallBall_volume_of_unit_curvature
       riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
         {z : F.M | riemannianEDistOf (F.S.metric 0) F.basepoint z <
           ENNReal.ofReal s} := by
-  let B := PointedFlowData.baseFlowBall (I := I) F hzero s hs
+  let B := Compactness.Foundations.PointedFlowData.baseFlowBall (I := I) F hzero s hs
   have hcurvature : B.IsSpatiallyRmControlled := by
     intro z hz
     change riemannianEDistOf (F.S.metric 0) F.basepoint z < ENNReal.ofReal s at hz
@@ -73,10 +72,10 @@ private theorem smallBall_volume_of_unit_curvature
       _ ≤ 1 := hcontrol
   exact (hnc ⟨0, hzero⟩ B hcurvature).2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem nonempty_flowScaleInjectivityBound_of_noncollapsed_unit_curvature
-    (X : PointedFlowSeq.{u, uE, uH} (I := I))
+    (X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I))
     (hzero : 0 ∈ X.D.carrier) {kappa C : ℝ} (hkappa : 0 < kappa) (hC : 0 ≤ C)
     (hconn : ∀ i, ConnectedSpace (X.term i).M)
     (hnc : ∀ i, PointedFlowNoncollapsedAllScales (X.term i) kappa)
@@ -84,7 +83,7 @@ theorem nonempty_flowScaleInjectivityBound_of_noncollapsed_unit_curvature
     (hunit : ∀ i, ∀ z : (X.term i).M,
       riemannianEDistOf ((X.term i).S.metric 0) (X.term i).basepoint z <
         ENNReal.ofReal 1 → (X.term i).rmNormSq (I := I) 0 z ≤ C) :
-    Nonempty (FlowScaleInjectivityBound (I := I) X) := by
+    Nonempty (Compactness.Foundations.FlowScaleInjectivityBound (I := I) X) := by
   classical
   let rho : ℝ := 1 / (C + 1)
   obtain ⟨hrho, hrhoOne, hcontrol⟩ := curvature_control_radius hC
@@ -123,14 +122,14 @@ theorem nonempty_flowScaleInjectivityBound_of_noncollapsed_unit_curvature
     (Y.obj i).riemBundle_cont (I := I)
   let _ : EMetricSpace (Y.obj i).M := (Y.obj i).emetricSpace (I := I)
   have : IsRiemannianManifold I (Y.obj i).M := ⟨fun _ _ => rfl⟩
-  let _ : CompleteSpace (Y.obj i).M := MetricComplete.complete (I := I) (Y.obj i) hcomplete
+  let _ : CompleteSpace (Y.obj i).M := Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) (Y.obj i) hcomplete
   let _ : ConnectedSpace (Y.obj i).M := hconn i
   let hEnorm : IsMetricNorm (I := I) (Y.obj i).metric := by
     intro y v
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) (Y.obj i).metric y v
   have hRm : ∀ y : (Y.obj i).M,
       riemannianEDist I (Y.obj i).basepoint y < ENNReal.ofReal rho →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) (Y.obj i).metric y 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (Y.obj i).metric y 4
         (metricRm04At (I := I) (Y.obj i).metric y)) ≤ K := by
     intro y hy
     have hyOf : riemannianEDistOf (I := I) (Y.obj i).metric
@@ -171,7 +170,7 @@ theorem nonempty_flowScaleInjectivityBound_of_noncollapsed_unit_curvature
           (Y.obj i).basepoint y < ENNReal.ofReal (R / 8)} at hvolOf
     simpa only [riemannianEDistOf_eq_riemannianEDist (I := I) (Y.obj i).metric hEnorm]
       using hvolOf
-  have hcgt := intrInj_ge_vol_of_ball (I := I) (Y.obj i).metric hEnorm
+  have hcgt := Comparison.CheegerGromovTaylor.InjectivityRadius.intrInj_ge_vol_of_ball (I := I) (Y.obj i).metric hEnorm
     (Y.obj i).basepoint hK hR hRrho hRpi hRm
     (fun a ha haR => herror a ha (haR.trans hRj))
     (r₀ := R / 8) (s := R / 8) hs hs (by linarith) (by linarith)
@@ -180,6 +179,6 @@ theorem nonempty_flowScaleInjectivityBound_of_noncollapsed_unit_curvature
   have hadd : R / 8 + R / 8 = R / 4 := by ring
   rw [hhalf, hadd] at hcgt
   have hinj := (selectedCGTInjRadius_le_quotient (E := E) hkappa.le hR).trans hcgt
-  simpa only [Y, PointedRiemannianManifold.intrinsicInjRadius] using hinj
+  simpa only [Y, Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.intrinsicInjRadius] using hinj
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations

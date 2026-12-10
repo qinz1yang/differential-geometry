@@ -10,7 +10,7 @@ section StaticInterface
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
@@ -19,18 +19,18 @@ theorem exists_common_control_closedCollapseHypotheses_iff (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]
     (W : (j : ℕ) → ι j → CompactCarrier.{u})
     (g : (j : ℕ) → (i : ι j) → SmoothRiemannianMetric (W j i).model (W j i).Carrier)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (i : ι j) (p : (W j i).Carrier) (r : ℝ), 0 < r →
-          ENNReal.ofReal r < curvatureRadius (g j i) p →
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j i) p r →
+          ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j i) p →
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j i) p r →
           ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (g j i) p r,
             curvatureDerivativeNorm (g j i) k q ≤ C * (r ^ (k + 2))⁻¹) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < w → 0 < A w) ∧
       ∀ j (i : ι j) (w₀ : ℝ), 0 < w₀ →
         (closedCollapseHypotheses (W j i) (g j i) K A w₀ ↔
           (W j i).model.boundary (W j i).Carrier = ∅ ∧
-            ∀ p, Riemannian.volumeCollapsedAtCurvatureScale (g j i) w₀ p) := by
+            ∀ p, CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale (g j i) w₀ p) := by
   obtain ⟨A, hA, hcontrol⟩ :=
     exists_common_curvature_derivative_bound_of_eventual K ι W g eventual_bound
   refine ⟨A, hA, fun j i w₀ hw₀ => ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, ?_⟩⟩⟩
@@ -40,22 +40,22 @@ theorem exists_threshold_closed_components_rawGraph (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]
     (W : (j : ℕ) → ι j → CompactCarrier.{u}) [∀ j i, ConnectedSpace (W j i).Carrier]
     (g : (j : ℕ) → (i : ι j) → SmoothRiemannianMetric (W j i).model (W j i).Carrier)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (i : ι j) (p : (W j i).Carrier) (r : ℝ), 0 < r →
-          ENNReal.ofReal r < curvatureRadius (g j i) p →
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j i) p r →
+          ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j i) p →
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j i) p r →
           ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (g j i) p r,
             curvatureDerivativeNorm (g j i) k q ≤ C * (r ^ (k + 2))⁻¹)
-    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) →
-      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w) →
+      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
         ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
           (h : SmoothRiemannianMetric V.model V.Carrier),
-          closedCollapseHypotheses V h K A w₀ → Nonempty (RawGraphPresentation V)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+          closedCollapseHypotheses V h K A w₀ → Nonempty (Geometrization.GraphPresentation.RawGraphPresentation V)) :
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
       ∀ j (i : ι j), (W j i).model.boundary (W j i).Carrier = ∅ →
-        (∀ p, Riemannian.volumeCollapsedAtCurvatureScale (g j i) w₀ p) →
-        Nonempty (RawGraphPresentation (W j i)) := by
+        (∀ p, CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale (g j i) w₀ p) →
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (W j i)) := by
   obtain ⟨A, hA, hiff⟩ := exists_common_control_closedCollapseHypotheses_iff K ι W g eventual_bound
   obtain ⟨w₀, hw₀, hwc, hstatic⟩ := static A fun w hw _ => hA w hw
   exact ⟨w₀, hw₀, hwc, fun j i hb hv =>
@@ -71,7 +71,7 @@ section StaticInterfaceApplications
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
@@ -81,7 +81,7 @@ theorem boundary_localization_of_hyperbolic_plane (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {i x : W.Carrier} {r : ℝ} (hr : 0 < r)
     (v w : TangentSpace W.model x)
     (hplane : 0 < g.inner x v v * g.inner x w w - g.inner x v w ^ 2)
-    (hlower : SectionalBoundedBelowAt g x (-(1 / (60 * r) ^ 2)))
+    (hlower : Comparison.SectionalBoundedBelowAt g x (-(1 / (60 * r) ^ 2)))
     (hcusp : metricRm04StandardAt (I := W.model) (M := W.Carrier) g x v w w v =
       -(1 / 4) * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2))
     (hi : ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g i) :
@@ -95,8 +95,8 @@ theorem eventual_bound_of_fixed_family (K : ℕ) (ι : Type*) [Finite ι]
     ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j : ℕ, N ≤ j → ∀ (i : ι) (p : (W i).Carrier) (r : ℝ), 0 < r →
-          ENNReal.ofReal r < curvatureRadius (g i) p →
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g i) p r →
+          ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g i) p →
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g i) p r →
           ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (g i) p r,
             curvatureDerivativeNorm (g i) k q ≤ C * (r ^ (k + 2))⁻¹ := by
   classical
@@ -127,11 +127,11 @@ theorem exists_threshold_fixed_closed_family_rawGraph (K : ℕ) (ι : Type*) [Fi
       ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
         ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
           (h : SmoothRiemannianMetric V.model V.Carrier),
-          closedCollapseHypotheses V h K A w₀ → Nonempty (RawGraphPresentation V)) :
+          closedCollapseHypotheses V h K A w₀ → Nonempty (Geometrization.GraphPresentation.RawGraphPresentation V)) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ i : ι, (W i).model.boundary (W i).Carrier = ∅ →
         (∀ p, volumeCollapsedAtCurvatureScale (g i) w₀ p) →
-        Nonempty (RawGraphPresentation (W i)) := by
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (W i)) := by
   obtain ⟨w₀, hw₀, hwc, h⟩ := exists_threshold_closed_components_rawGraph K (fun _ => ι)
     (fun _ i => W i) (fun _ i => g i) (eventual_bound_of_fixed_family K ι W g) static
   exact ⟨w₀, hw₀, hwc, fun i => h 0 i⟩

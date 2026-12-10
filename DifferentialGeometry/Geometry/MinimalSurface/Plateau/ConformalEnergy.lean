@@ -36,10 +36,10 @@ theorem DiskMapConformalAt.energy_le_sum_sub_smul
       g.inner (U z) (diskMapPartial U z 1 - a • t) (diskMapPartial U z 1 - a • t) +
         g.inner (U z) (diskMapPartial U z Complex.I - b • t)
           (diskMapPartial U z Complex.I - b • t) := by
-  have hB : (Tensor0SBundle.tangentFlatLinear g (U z)).IsPosSemidef :=
+  have hB : (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear g (U z)).IsPosSemidef :=
     ⟨⟨g.symm (U z)⟩, ⟨metric_inner_self_nonneg g (U z)⟩⟩
   have hbound := hB.apply_self_le_sum_sub_smul_of_orthogonal h.1 h.2 t a b
-  simp only [Tensor0SBundle.tangentFlatLinear_apply] at hbound
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply] at hbound
   unfold diskMapEnergyDensity
   rw [← h.2, add_self_div_two]
   exact hbound

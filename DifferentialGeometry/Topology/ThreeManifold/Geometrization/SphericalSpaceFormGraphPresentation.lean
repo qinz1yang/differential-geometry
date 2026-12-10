@@ -15,14 +15,14 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 open scoped InnerProductSpace
 open scoped EuclideanSpace
 
 universe u
 
-namespace DifferentialGeometry.Geometry.SphericalCyclic
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 private def rotationCircle (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) : Circle :=
   ⟨⟨c, s⟩, by
@@ -144,7 +144,7 @@ theorem exists_free_lens_rotation (G : SphericalSpaceFormGroup) (γ : G.group)
       φ * γ.val * φ.symm = ThreeManifold.lensPairRotation u v ∧
       IsPrimitiveRoot u (orderOf γ) ∧ IsPrimitiveRoot v (orderOf γ) := by
   obtain ⟨b, c, s, d, t, hs, ht, hcs, hdt, ha0, ha1, ha2, ha3⟩ :=
-    exists_free_rotation_basis G γ horder
+    DifferentialGeometry.Geometry.Metric.Sphere.Quotient.exists_free_rotation_basis G γ horder
   obtain ⟨u, v, hconj⟩ := rotation_basis_lens_conjugacy
     γ.val b c s d t hcs hdt ha0 ha1 ha2 ha3
   exact ⟨u, v, b.repr, hconj, lens_conjugacy_primitive_roots G γ u v b.repr hconj⟩
@@ -174,7 +174,7 @@ theorem exists_free_lens_rotation_all_orders (G : SphericalSpaceFormGroup) (γ :
       lens_conjugacy_primitive_roots G γ 1 1 (LinearIsometryEquiv.refl ℝ _) hc⟩
   · have hγ : γ ≠ 1 := by intro h; simp [h] at htwo
     have hpow : γ ^ 2 = 1 := by rw [← htwo]; exact pow_orderOf_eq_one γ
-    have hn := free_involution_eq_neg G γ hγ hpow
+    have hn := DifferentialGeometry.Geometry.Metric.Sphere.Quotient.free_involution_eq_neg G γ hγ hpow
     have hc : (LinearIsometryEquiv.refl ℝ _) * γ.val *
         (LinearIsometryEquiv.refl ℝ _).symm = ThreeManifold.lensPairRotation (-1) (-1) := by
       change 1 * γ.val * 1 = ThreeManifold.lensPairRotation (-1) (-1)
@@ -216,9 +216,9 @@ theorem exists_cyclic_lens_group_conjugacy (G : SphericalSpaceFormGroup)
       MonoidHom.map_zpowers (MulAut.conj φ).toMonoidHom γ.val
     _ = (lensSpaceFormGroup (orderOf γ) q hpq).group := by rw [hc', hroots]
 
-end DifferentialGeometry.Geometry.SphericalCyclic
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
@@ -228,7 +228,7 @@ variable (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q)
   (φ : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4))
 
 def conjugateLensLiftDiffeomorph :
-    (lensSpaceLift.{u} p q hpq).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
+    (GraphManifold.lensSpaceLift.{u} p q hpq).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
       (conjSphericalSpaceFormGroup (lensSpaceFormGroup p q hpq) φ).manifold.ulift.{0, u}.Carrier :=
   ((uliftDiffeomorph.{0, u} (𝓡 3) (lensSpaceFormGroup p q hpq).manifold.Carrier).symm.trans
     (conjOrbitDiffeomorph (lensSpaceFormGroup p q hpq) φ)).trans
@@ -236,20 +236,20 @@ def conjugateLensLiftDiffeomorph :
         (conjSphericalSpaceFormGroup (lensSpaceFormGroup p q hpq) φ).manifold.Carrier)
 
 theorem exists_rawGraphPresentation_conjSphericalSpaceForm_lensSpaceFormGroup :
-    ∃ R : RawGraphPresentation
-      (NoCuts.carrier
+    ∃ R : GraphPresentation.RawGraphPresentation
+      (Geometrization.carrier
         (conjSphericalSpaceFormGroup (lensSpaceFormGroup p q hpq) φ).manifold.ulift.{0, u}),
       R.components.count = 2 ∧ R.pairing.count = 1 ∧ R.externalCount = 0 := by
   obtain ⟨R, he, hc, ht, hx⟩ := exists_rawGraphPresentation_of_carrierDiffeomorph
-    (W' := NoCuts.carrier
+    (W' := Geometrization.carrier
       (conjSphericalSpaceFormGroup (lensSpaceFormGroup p q hpq) φ).manifold.ulift.{0, u})
-    (lensSpaceLiftRawGraphPresentation.{u} p q hpq) (conjugateLensLiftDiffeomorph p q hpq φ)
-  obtain ⟨hc₀, ht₀, he₀⟩ := lensSpaceLiftRawGraphPresentation_counts.{u} p q hpq
+    (GraphManifold.lensSpaceLiftRawGraphPresentation.{u} p q hpq) (conjugateLensLiftDiffeomorph p q hpq φ)
+  obtain ⟨hc₀, ht₀, he₀⟩ := GraphManifold.lensSpaceLiftRawGraphPresentation_counts.{u} p q hpq
   exact ⟨R, hc.trans hc₀, ht.trans ht₀, he.trans he₀⟩
 
 theorem rawGraphPresentation_of_sphericalSpaceForm_lensConjugate :
-    Nonempty (RawGraphPresentation
-      (NoCuts.carrier
+    Nonempty (GraphPresentation.RawGraphPresentation
+      (Geometrization.carrier
         (conjSphericalSpaceFormGroup (lensSpaceFormGroup p q hpq) φ).manifold.ulift.{0, u})) := by
   obtain ⟨R, hR⟩ :=
     exists_rawGraphPresentation_conjSphericalSpaceForm_lensSpaceFormGroup.{u} p q hpq φ
@@ -259,22 +259,22 @@ end Lens
 
 theorem exists_rawGraphPresentation_of_sphericalSpaceForm_cyclic (G : SphericalSpaceFormGroup)
     [cyclic : IsCyclic G.group] :
-    ∃ R : RawGraphPresentation (NoCuts.carrier G.manifold.ulift.{0, u}),
+    ∃ R : GraphPresentation.RawGraphPresentation (Geometrization.carrier G.manifold.ulift.{0, u}),
       R.components.count = 2 ∧ R.pairing.count = 1 ∧ R.externalCount = 0 := by
   obtain ⟨p, hp, q, hpq, φ, hc⟩ :=
-    DifferentialGeometry.Geometry.SphericalCyclic.exists_cyclic_lens_group_conjugacy G
+    DifferentialGeometry.Topology.ThreeManifold.Geometrization.exists_cyclic_lens_group_conjugacy G
   have lensOrderNonzero : NeZero p := hp
   let d : G.manifold.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (lensSpaceFormGroup p q hpq).manifold.Carrier := by
     rw [← hc]
     exact conjOrbitDiffeomorph G φ
-  let e : G.manifold.ulift.{0, u}.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (lensSpaceLift.{u} p q hpq).Carrier :=
+  let e : G.manifold.ulift.{0, u}.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (GraphManifold.lensSpaceLift.{u} p q hpq).Carrier :=
     ((uliftDiffeomorph.{0, u} (𝓡 3) G.manifold.Carrier).symm.trans d).trans
       (uliftDiffeomorph.{0, u} (𝓡 3) (lensSpaceFormGroup p q hpq).manifold.Carrier)
-  exact exists_rawGraphPresentation_of_lensSpaceLift_diffeomorph p q hpq e
+  exact GraphManifold.exists_rawGraphPresentation_of_lensSpaceLift_diffeomorph p q hpq e
 
 theorem rawGraphPresentation_of_sphericalSpaceForm_cyclic (G : SphericalSpaceFormGroup)
     [cyclic : IsCyclic G.group] :
-    Nonempty (RawGraphPresentation (NoCuts.carrier G.manifold.ulift.{0, u})) := by
+    Nonempty (GraphPresentation.RawGraphPresentation (Geometrization.carrier G.manifold.ulift.{0, u})) := by
   obtain ⟨R, hR⟩ := exists_rawGraphPresentation_of_sphericalSpaceForm_cyclic.{u} G
   exact ⟨R⟩
 
@@ -335,21 +335,21 @@ theorem lensSpaceFormGroup_two_one_eq_antipodal (hpq : IsCoprime (2 : ℤ) 1) :
   rfl
 
 theorem nonempty_rawGraphPresentation_antipodal :
-    Nonempty (RawGraphPresentation
-      (NoCuts.carrier SphericalSpaceFormGroup.antipodal.manifold)) := by
+    Nonempty (GraphPresentation.RawGraphPresentation
+      (Geometrization.carrier SphericalSpaceFormGroup.antipodal.manifold)) := by
   have h := lensSpaceFormGroup_two_one_eq_antipodal isCoprime_one_right
-  exact h ▸ (⟨lensSpaceRawGraphPresentation 2 1 isCoprime_one_right⟩ :
-    Nonempty (RawGraphPresentation
-      (NoCuts.carrier (lensSpaceFormGroup 2 1 isCoprime_one_right).manifold)))
+  exact h ▸ (⟨GraphManifold.lensSpaceRawGraphPresentation 2 1 isCoprime_one_right⟩ :
+    Nonempty (GraphPresentation.RawGraphPresentation
+      (Geometrization.carrier (lensSpaceFormGroup 2 1 isCoprime_one_right).manifold)))
 
 theorem nonempty_rawGraphPresentation_projectiveThreeSpaceLift :
-    Nonempty (RawGraphPresentation (NoCuts.carrier projectiveThreeSpaceLift.{u})) := by
+    Nonempty (GraphPresentation.RawGraphPresentation (Geometrization.carrier projectiveThreeSpaceLift.{u})) := by
   obtain ⟨R⟩ := nonempty_rawGraphPresentation_antipodal
-  exact nonempty_rawGraphPresentation_transport_universe
+  exact GraphManifold.nonempty_rawGraphPresentation_transport_universe
     (ClosedOrientedManifold.uliftDiffeomorph.{0, u}
       SphericalSpaceFormGroup.antipodal.manifold.toClosedOrientedManifold)
     (ClosedOrientedManifold.uliftDiffeomorph_preservesOrientation.{0, u}
       SphericalSpaceFormGroup.antipodal.manifold.toClosedOrientedManifold)
     ⟨R⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization

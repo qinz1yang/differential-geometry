@@ -9,11 +9,11 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.Homology
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I]
+  (I : ModelWithCorners ℝ E H) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
 theorem finiteHomologyType_intrinsicBoundary (K : Type) [Field K] :

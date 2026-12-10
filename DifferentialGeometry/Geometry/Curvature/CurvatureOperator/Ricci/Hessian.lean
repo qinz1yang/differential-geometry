@@ -14,7 +14,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.TensorTrace
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -26,7 +25,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.InnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -48,7 +47,7 @@ theorem ricHess_eq_inner
     (x : M) :
     LinearMap.trace Real (TangentSpace I x)
         ((cotangentSharpLinear (I := I) g x).comp
-          ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
+          ((TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
               (metricRicciAt (I := I) g x)).toLinearMap.comp
             (cov (fun y : M => gradientFun (I := I) g f y) x).toLinearMap)) =
       inner02 (I := I) g x (metricRicciAt (I := I) g x)
@@ -60,10 +59,10 @@ theorem ricHess_eq_inner
   let Ric := metricRicciAt (I := I) g x
   let S : TangentSpace I x →ₗ[Real] TangentSpace I x :=
     (cotangentSharpLinear (I := I) g x).comp
-      ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x Ric).toLinearMap)
+      ((TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x Ric).toLinearMap)
   let T : TangentSpace I x → TangentSpace I x → Real :=
     fun v w => Ric (vec2 (I := I) v w)
-  let D0 := (tangentMetricData (I := I) g x).metric
+  let D0 := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let _ : InnerProductSpace.Core ℝ (TangentSpace I x) := D0.toCore
   let _ : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D0.toCore
@@ -73,9 +72,9 @@ theorem ricHess_eq_inner
     intro v w
     change g.inner x (S v) w = T v w
     rw [show S v = cotangentSharp (I := I) g x
-      ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x Ric) v) by rfl]
+      ((TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x Ric) v) by rfl]
     rw [cotangentSharp_inner_eval]
-    rw [tensor0S_curry_apply_cons]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons]
     have hcons : (Fin.cons v (fun _ : Fin 1 => w) : Fin 2 → TangentSpace I x) =
         vec2 (I := I) v w := by
       funext a
@@ -84,12 +83,12 @@ theorem ricHess_eq_inner
   have hTsym : ∀ v w, T v w = T w v := by
     intro v w
     exact metricRicciAt_symm (I := I) g x v w
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   let delta : Fin (Module.finrank Real (TangentSpace I x)) ->
       Fin (Module.finrank Real (TangentSpace I x)) -> Real :=
     fun i j => if i = j then 1 else 0
   have hinv : MetricInverseInBasis (I := I) g x basis delta :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have horth : Orthonormal ℝ basis := by
     rw [orthonormal_iff_ite]
     intro i j
@@ -100,7 +99,7 @@ theorem ricHess_eq_inner
   have hb : b.toBasis = basis := Module.Basis.toBasis_toOrthonormalBasis basis horth
   have hrepr (i j : Fin (Module.finrank Real (TangentSpace I x))) :
       basis.repr (D (basis i)) j = g.inner x (D (basis i)) (basis j) := by
-    rw [basis_repr_eq_sum_inv_inner (I := I) g x basis delta hinv]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g x basis delta hinv]
     simp [delta]
   have hD (i : Fin (Module.finrank Real (TangentSpace I x))) :
       D (basis i) =
@@ -126,18 +125,18 @@ theorem ricHess_eq_inner
         ∑ j, g.inner x (D (basis i)) (basis j) *
           Ric (vec2 (I := I) (basis j) (basis i)) := by
     unfold vec2
-    rw [← tensor0S_curry_one_apply (I := I) Ric (D (basis i)) (basis i)]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_one_apply (I := I) Ric (D (basis i)) (basis i)]
     conv_lhs => rw [hD i]
     rw [map_sum, sum_apply]
     simp only [map_smul]
     apply Finset.sum_congr rfl
     intro j _
-    rw [Tensor0SSpace.smul_apply, smul_eq_mul]
-    rw [tensor0S_curry_one_apply]
+    rw [TensorField.Tensor0SSpace.smul_apply, smul_eq_mul]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_one_apply]
   calc
     LinearMap.trace Real (TangentSpace I x)
         ((cotangentSharpLinear (I := I) g x).comp
-          ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
+          ((TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
               (metricRicciAt (I := I) g x)).toLinearMap.comp
             (cov (fun y : M => gradientFun (I := I) g f y) x).toLinearMap)) =
         LinearMap.trace Real (TangentSpace I x) (S.comp D.toLinearMap) := by

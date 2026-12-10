@@ -11,7 +11,7 @@ noncomputable section
 
 universe u uE uF uH
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -26,21 +26,21 @@ private theorem metricDerivNormSupOn_model_change
     [T2Space M] [SigmaCompactSpace M]
     (e : E ≃L[ℝ] F) (K : Set M) (p : ℕ)
     (gk gInf gRef : SmoothRiemannianMetric I M) :
-    metricDerivNormSupOn (I := I.transContinuousLinearEquiv e) K p
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I.transContinuousLinearEquiv e) K p
         (gk.transContinuousLinearEquiv e) (gInf.transContinuousLinearEquiv e)
         (gRef.transContinuousLinearEquiv e) =
-      metricDerivNormSupOn (I := I) K p gk gInf gRef := by
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) K p gk gInf gRef := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
-  change metricDerivNormSupOn (I := I.transContinuousLinearEquiv e) K p
-      (Diffeomorph.pullbackMetricCross gk
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I.transContinuousLinearEquiv e) K p
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gk
         (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm)
-      (Diffeomorph.pullbackMetricCross gInf
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gInf
         (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm)
-      (Diffeomorph.pullbackMetricCross gRef
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gRef
         (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm) = _
   rw [Geometry.Metric.Convergence.metricDerivNormSupOn_pullbackCross_image]
-  change metricDerivNormSupOn (I := I) ((id : M → M) '' K) p gk gInf gRef = _
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) ((id : M → M) '' K) p gk gInf gRef = _
   rw [Set.image_id]
 
 attribute [local instance] PointedRiemannianManifold.topology
@@ -70,13 +70,13 @@ theorem canonicalSourceData_derivNormSupOn_transContinuousLinearEquiv
   have hd : (d' : U → V) = d := by
     funext x
     rfl
-  change metricDerivNormSupOn (I := J) (Subtype.val ⁻¹' K : Set U) p
-      (Diffeomorph.pullbackMetric
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := J) (Subtype.val ⁻¹' K : Set U) p
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
         (((X.obj (phi k)).metric.transContinuousLinearEquiv e).restrictOpen V) d')
       ((P.metric.transContinuousLinearEquiv e).restrictOpen U)
       ((P.metric.transContinuousLinearEquiv e).restrictOpen U) =
-    metricDerivNormSupOn (I := I) (Subtype.val ⁻¹' K : Set U) p
-      (Diffeomorph.pullbackMetric old d)
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) (Subtype.val ⁻¹' K : Set U) p
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric old d)
       (P.metric.restrictOpen U) (P.metric.restrictOpen U)
   rw [SmoothRiemannianMetric.restrictOpen_transContinuousLinearEquiv
       (X.obj (phi k)).metric e V,
@@ -144,4 +144,4 @@ theorem exists_canonicalMetricConvergenceData_of_transContinuousLinearEquiv
     (Phi.ofTransContinuousLinearEquiv e) e k K p
   exact heq.symm.trans_lt h
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

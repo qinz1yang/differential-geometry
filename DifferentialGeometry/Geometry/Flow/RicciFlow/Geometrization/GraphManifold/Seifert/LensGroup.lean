@@ -12,10 +12,10 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert
 
 theorem isPrime_lensSpaceFormGroup (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q) :
-    DifferentialGeometry.Topology.ThreeManifold.IsPrime (lensSpaceFormGroup p q hpq).manifold :=
-  DifferentialGeometry.Topology.ThreeManifold.isPrime_of_isStandardFactor _ (isStandardFactor_lensSpaceFormGroup p q hpq)
+    DifferentialGeometry.Topology.ThreeManifold.IsPrime (ThreeManifold.lensSpaceFormGroup p q hpq).manifold :=
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.isPrime_of_isStandardFactor _ (ThreeManifold.isStandardFactor_lensSpaceFormGroup p q hpq)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert

@@ -24,15 +24,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 structure BoundaryLocalChartFamilyWithZeroSublevelTypes (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [hXc : CompleteSpace X] [SigmaCompactSpace X]
@@ -49,10 +48,10 @@ structure BoundaryLocalChartFamilyWithZeroSublevelTypes (X : Type) [mX : MetricS
     CircleSoulCoreSublevel (N (zero.zero c hc).model) {x | (zero.zero c hc).radial x ≤ a} ∨
     ProjectiveSoulCoreSublevel (N (zero.zero c hc).model) {x | (zero.zero c hc).radial x ≤ a} ∨
     KleinSoulCoreSublevel (N (zero.zero c hc).model) {x | (zero.zero c hc).radial x ≤ a}
-  weak_edge_density : ∀ p ∈ U₁, p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1 →
+  weak_edge_density : ∀ p ∈ U₁, p ∈ SplittingRankStrata.scaledSplittingStratum.{0, 0} ρ hρ β 1 →
     ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
         (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))) →
     ∀ q : X, @isEdgePoint.{0, 0} X (mX.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q Δ b' s' →
       dist q p < 10 * Δ * ρ p →
@@ -121,10 +120,10 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.zero_sublevel_carrier
 theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.weak_edge_centre
     (P : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) {p : X} (hpU : p ∈ U₁)
-    (hp : p ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1)
+    (hp : p ∈ SplittingRankStrata.scaledSplittingStratum.{0, 0} ρ hρ β 1)
     (hns : ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
         (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))))
     {q : X} (hq : @isEdgePoint.{0, 0} X (mX.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q Δ b' s')
     (hqp : dist q p < 10 * Δ * ρ p)
@@ -146,19 +145,19 @@ noncomputable section
 
 open Set Function Metric Manifold Bundle Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem ofReal_twenty_lt_of_near (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (v z : W.pieceInterior ⊤) {ρv V m n : ℝ} (hρv : 0 < ρv) (hV : 0 ≤ V) (hm : 0 < m)
     (hVn : 23 * V ≤ m * n)
     (hbcp : n * (distanceToBoundary W g v).toReal / ((distanceToBoundary W g v).toReal + 3) <
@@ -189,7 +188,7 @@ theorem ofReal_twenty_lt_of_near (W : CompactCarrier.{0}) [ConnectedSpace W.Carr
     have hn : 0 < n := by nlinarith
     nlinarith
   have : Nonempty (W.pieceInterior ⊤) := ⟨v⟩
-  have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle v z).trans_lt hvz
+  have hdist := (DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g ĝ hle v z).trans_lt hvz
   have htri := distanceToBoundary_le_add W g z.val v.val
   rw [riemannianEDistOf_comm] at htri
   have hlt : distanceToBoundary W g z < ENNReal.ofReal (20 + m) := by
@@ -206,7 +205,7 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.weak_edge_eligible (W : Co
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ} (hn : 2 ≤ n)
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -223,10 +222,10 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.weak_edge_eligible (W : Co
         {x | ENNReal.ofReal 20 < distanceToBoundary W g x}
         {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM)
       (p : W.pieceInterior ⊤), ENNReal.ofReal 10 < distanceToBoundary W g p →
-      p ∈ scaledSplittingStratum.{0, 0} (fun x : W.pieceInterior ⊤ => ρ x) (fun x => hρ x) β 1 →
+      p ∈ SplittingRankStrata.scaledSplittingStratum.{0, 0} (fun x : W.pieceInterior ⊤ => ρ x) (fun x => hρ x) β 1 →
       ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
         Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-        Nonempty (@KleinerLottApprox (W.pieceInterior ⊤) (WithLp 2 (ℝ × Z))
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (W.pieceInterior ⊤) (WithLp 2 (ℝ × Z))
           ((inducedMetricSpace ĝ).rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) _ p
           (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))) →
       ∀ q : W.pieceInterior ⊤, @isEdgePoint.{0, 0} (W.pieceInterior ⊤)

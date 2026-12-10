@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.Tensor0SBundle.MetricFiberData
+namespace DifferentialGeometry.Geometry.Metric.MetricFiberData
 
 section Topological
 
@@ -101,4 +101,4 @@ def riemannianMetric (D : ∀ b, MetricFiberData (V b)) : Bundle.RiemannianMetri
 
 end Families
 
-end DifferentialGeometry.Tensor0SBundle.MetricFiberData
+end DifferentialGeometry.Geometry.Metric.MetricFiberData

@@ -16,13 +16,12 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 open _root_.Bundle
 open DifferentialGeometry
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry.Topology.Covering
 open scoped _root_.Manifold ContDiff
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -46,14 +45,14 @@ private theorem lineMul_mfderiv (c : ℝ) (hc : c ≠ 0) (s : ℝ) :
       ℝ →L[ℝ] ℝ) : ℝ → ℝ) s = _
   exact ((LinearEquiv.smulOfNeZero ℝ ℝ c hc).toContinuousLinearEquiv.toContinuousLinearMap).fderiv
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem lineMul_pullback_euclidean (c : ℝ) (hc : c ≠ 0) :
-    Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) (((LinearEquiv.smulOfNeZero ℝ ℝ c hc).toContinuousLinearEquiv.toDiffeomorph)) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) (((LinearEquiv.smulOfNeZero ℝ ℝ c hc).toContinuousLinearEquiv.toDiffeomorph)) =
       scaleMetric (c ^ 2) (sq_pos_of_ne_zero hc) (euclideanMetric (E := ℝ)) := by
   apply SmoothRiemannianMetric.ext_inner
   intro s v w
-  rw [Diffeomorph.pullbackMetric_inner, lineMul_mfderiv, scaleMetric_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, lineMul_mfderiv, scaleMetric_inner,
     euclideanMetric_inner, euclideanMetric_inner]
   change inner ℝ (c • v) (c • w) = c ^ 2 * inner ℝ v w
   rw [real_inner_smul_left, real_inner_smul_right]
@@ -61,13 +60,13 @@ private theorem lineMul_pullback_euclidean (c : ℝ) (hc : c ≠ 0) :
 
 private theorem lineScale_pullback_prod (c : ℝ) (hc : c ≠ 0)
     (g : SmoothRiemannianMetric (𝓡 2) SphereTwo) :
-    Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := ℝ))) (lineScale c hc) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g.prod (euclideanMetric (E := ℝ))) (lineScale c hc) =
       g.prod (scaleMetric (c ^ 2) (sq_pos_of_ne_zero hc) (euclideanMetric (E := ℝ))) := by
-  rw [lineScale, Diffeomorph.pullbackMetric_prodCongr, Diffeomorph.pullbackMetric_refl,
+  rw [lineScale, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prodCongr, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl,
     lineMul_pullback_euclidean]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 private theorem scaleMetric_prod {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
     [FiniteDimensional ℝ E₂] {H₂ : Type*} [TopologicalSpace H₂]
@@ -116,10 +115,10 @@ private theorem localPullMetric_comp_diffeomorph
     (g : SmoothRiemannianMetric I M) (Phi : N₁ → M) (hPhi : IsLocalDiffeomorph I₁ I ∞ Phi)
     (e : Cylinder ≃ₘ⟮CylinderI, I₁⟯ N₁) :
     localPullMetric g (Phi ∘ e) (isLocalDiffeomorph_comp hPhi e.isLocalDiffeomorph) =
-      Diffeomorph.pullbackMetricCross (localPullMetric g Phi hPhi) e := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (localPullMetric g Phi hPhi) e := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  simp only [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner,
+  simp only [localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     mfderiv_comp (x := x) (f := (e : Cylinder → N₁)) (g := Phi)
       (hPhi.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))
       (e.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))]
@@ -136,44 +135,44 @@ theorem mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b : X) :
     exact MulAction.mem_orbit_self b
 
 theorem mem_orbit_cylinderAntipodalGroup_iff {a b : Cylinder} :
-    a ∈ MulAction.orbit cylinderAntipodalGroup b ↔
-      a = b ∨ a = DifferentialGeometry.Geometry.cylinderAntipodalDiffeomorph b := by
+    a ∈ MulAction.orbit DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup b ↔
+      a = b ∨ a = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph b := by
   constructor
   · rintro ⟨g, rfl⟩
-    rcases cylinderAntipodalGroup_eq_one_or_generator g with h | h
+    rcases DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup_eq_one_or_generator g with h | h
     · left
       change g.1 b = b
       rw [h]
       rfl
     · right
-      change g.1 b = DifferentialGeometry.Geometry.cylinderAntipodalDiffeomorph b
+      change g.1 b = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph b
       rw [h]
       rfl
   · rintro (ha | h)
     · rw [ha]
       exact MulAction.mem_orbit_self b
     · rw [h]
-      exact ⟨cylinderAntipodalGroupGenerator, cylinderAntipodalGroupGenerator_smul b⟩
+      exact ⟨DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroupGenerator, DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodalGroupGenerator_smul b⟩
 
 theorem mem_orbit_cylinderDiagonalGroup_iff {a b : Cylinder} :
-    a ∈ MulAction.orbit cylinderDiagonalGroup b ↔
-      a = b ∨ a = DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph b := by
+    a ∈ MulAction.orbit DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup b ↔
+      a = b ∨ a = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph b := by
   constructor
   · rintro ⟨g, rfl⟩
-    rcases cylinderDiagonalGroup_eq_one_or_generator g with h | h
+    rcases DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup_eq_one_or_generator g with h | h
     · left
       change g.1 b = b
       rw [h]
       rfl
     · right
-      change g.1 b = DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph b
+      change g.1 b = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph b
       rw [h]
       rfl
   · rintro (ha | h)
     · rw [ha]
       exact MulAction.mem_orbit_self b
     · rw [h]
-      exact ⟨cylinderDiagonalGroupGenerator, cylinderDiagonalGroupGenerator_smul b⟩
+      exact ⟨DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroupGenerator, DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalGroupGenerator_smul b⟩
 
 omit [NoncompactSpace M] [CompleteSpace E] in
 set_option backward.isDefEq.respectTransparency false in
@@ -227,13 +226,13 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
   have hcoverCov : IsCoveringMap cover :=
     ((UniversalCover.proj_isCoveringMap (X := M)).comp_homeomorph
       Psi.toHomeomorph).comp_homeomorph down.toHomeomorph
-  have hPsi_pull : Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi =
+  have hPsi_pull : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi =
       (scaleMetric (2 / sigma) (by positivity) (gS)).prod (euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     rintro ⟨a, s⟩ ⟨v₁, v₂⟩ ⟨w₁, w₂⟩
     have hline : inner ℝ v₂ w₂ = v₂ * w₂ := by
       simp [RCLike.inner_apply, mul_comm]
-    rw [Diffeomorph.pullbackMetricCross_inner, hmetric a s v₁ w₁ v₂ w₂,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hmetric a s v₁ w₁ v₂ w₂,
       SmoothRiemannianMetric.prod_inner, scaleMetric_inner, euclideanMetric_inner, hline]
   have hproj_pull : localPullMetric (scaleMetric sigma hsigma g)
       (UniversalCover.proj (X := M))
@@ -247,7 +246,7 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
       (UniversalCover.liftedMetric_inner_eq (I := I) g x v w)
   have hPsiM_pull : localPullMetric (scaleMetric sigma hsigma g) PsiM hPsiM =
       scaleMetric sigma hsigma
-        (Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi) := by
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi) := by
     have h := localPullMetric_comp_diffeomorph (I := I) (M := M) (g := scaleMetric sigma hsigma g)
       (Phi := (UniversalCover.proj (X := M))) (UniversalCover.proj_localDiffeo (I := I)) Psi
     rw [hproj_pull, Diffeomorph.pullbackMetricCross_scaleMetric] at h
@@ -263,8 +262,8 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
       rw [inv_pow, Real.sq_sqrt hsigma.le]
       field_simp
     dsimp only [down, lineScale] at h
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-      Diffeomorph.pullbackMetric_prodCongr, Diffeomorph.pullbackMetric_refl,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prodCongr, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl,
       lineMul_pullback_euclidean, scaleMetric_prod, scaleMetric_scaleMetric,
       scaleMetric_scaleMetric] at h
     simp only [hcoef, hcoef2] at h
@@ -334,7 +333,7 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
         have huq : up q = (q.1, Real.sqrt sigma * q.2) := by
           dsimp only [up]
           simp only [lineScale_apply]
-        rw [hup, huq, cylinderAntipodalDiffeomorph_apply, cylinderAntipodal_apply] at h
+        rw [hup, huq, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph_apply, DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodal_apply] at h
         have hf := congrArg Prod.fst h
         have hs := congrArg Prod.snd h
         apply Prod.ext
@@ -348,11 +347,11 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
         rw [h]
         apply Prod.ext
         · dsimp only [up]
-          simp only [lineScale_apply, cylinderAntipodalDiffeomorph_apply,
-            cylinderAntipodal_apply, neg_neg]
+          simp only [lineScale_apply, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph_apply,
+            DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodal_apply, neg_neg]
         · dsimp only [up]
-          simp only [lineScale_apply, cylinderAntipodalDiffeomorph_apply,
-            cylinderAntipodal_apply]
+          simp only [lineScale_apply, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalDiffeomorph_apply,
+            DifferentialGeometry.Topology.ProjectiveSpace.cylinderAntipodal_apply]
   · refine ⟨Psi, hmetric, Or.inr (Or.inr ?_)⟩
     intro p q
     rw [← hcover_up p, ← hcover_up q,
@@ -369,8 +368,8 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
         have huq : up q = (q.1, Real.sqrt sigma * q.2) := by
           dsimp only [up]
           simp only [lineScale_apply]
-        rw [hup, huq, DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph_apply,
-          DifferentialGeometry.Geometry.cylinderDiagonal_apply] at h
+        rw [hup, huq, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply,
+          DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonal_apply] at h
         have hf := congrArg Prod.fst h
         have hs := congrArg Prod.snd h
         apply Prod.ext
@@ -389,11 +388,11 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
         rw [h]
         apply Prod.ext
         · dsimp only [up]
-          simp only [lineScale_apply, DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph_apply,
-            DifferentialGeometry.Geometry.cylinderDiagonal_apply, neg_neg]
+          simp only [lineScale_apply, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply,
+            DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonal_apply, neg_neg]
         · dsimp only [up]
-          simp only [lineScale_apply, DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph_apply,
-            DifferentialGeometry.Geometry.cylinderDiagonal_apply]
+          simp only [lineScale_apply, DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalDiffeomorph_apply,
+            DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonal_apply]
           ring
 
 omit [NoncompactSpace M] [CompleteSpace E] in
@@ -403,7 +402,7 @@ theorem cylinderQuotientModels_of_classification
     (hcomplete : RiemannianMetricComplete (I := I) g)
     (hclass : NoncompactShrinkerCylinderClassification (I := I) (M := M) g f sigma) :
     ∃ Psi : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover M,
-      ProjectiveSpace.CylinderQuotientModels (I := I) (fun p : Cylinder => UniversalCover.proj (Psi p)) := by
+      DifferentialGeometry.Topology.Covering.CylinderQuotientModels (I := I) (fun p : Cylinder => UniversalCover.proj (Psi p)) := by
   obtain ⟨Psi, _hmetric, hfibres⟩ :=
     complete_noncompact_three_shrinker_universal_cover_fibres_of_classification
       g f hsigma hcomplete hclass
@@ -419,8 +418,8 @@ theorem cylinderQuotientModels_of_classification
       (PathConnectedSpace.somePath (default : M) x)⟩,
       congrArg (UniversalCover.proj (X := M))
         (Psi.apply_symm_apply _)⟩
-  exact ⟨Psi, ProjectiveSpace.cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres⟩
+  exact ⟨Psi, DifferentialGeometry.Topology.Covering.cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 end

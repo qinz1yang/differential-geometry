@@ -74,12 +74,12 @@ def CutoffParameters.rescale (p : CutoffParameters) (μ : ℝ) (hμ : 0 < μ) :
 
 section Neck
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def NormalizedNeck.rescale {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck h δ k) (μ : ℝ) (hμ : 0 < μ) :
-    NormalizedNeck (scaleMetric μ⁻¹ (inv_pos.mpr hμ) h) δ k where
+def _root_.DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck.rescale {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ : ℝ} {k : ℕ}
+    (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck h δ k) (μ : ℝ) (hμ : 0 < μ) :
+    DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (scaleMetric μ⁻¹ (inv_pos.mpr hμ) h) δ k where
   delta_pos := N.delta_pos
   delta_lt_one := N.delta_lt_one
   sphereMark := N.sphereMark
@@ -102,90 +102,90 @@ end Neck
 
 namespace OrientedThreeStage.IncomingSlab
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
-private theorem cast_val_heq_P6N {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
-    (q : ∀ U : TopologicalSpace.Opens P.Carrier, SmoothRiemannianMetric ThreeModel U → Prop)
-    (g : {g : SmoothRiemannianMetric ThreeModel U // q U g}) : HEq (h ▸ g).1 g.1 := by
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.cast_val_heq_P6N {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
+    (q : ∀ U : TopologicalSpace.Opens P.Carrier, SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U → Prop)
+    (g : {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U // q U g}) : HEq (h ▸ g).1 g.1 := by
   cases h
   rfl
 
-theorem TerminalLimitMetric.rescale_metric_heq (L : G.TerminalLimitMetric) (μ : ℝ)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.rescale_metric_heq (L : G.TerminalLimitMetric) (μ : ℝ)
     (hμ : 0 < μ) :
     HEq (L.rescale μ hμ).metric (scaleMetric μ⁻¹ (inv_pos.mpr hμ) L.metric) :=
-  cast_val_heq_P6N (G.rescale_terminalRegularOpen μ hμ).symm
+  DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.cast_val_heq_P6N (G.rescale_terminalRegularOpen μ hμ).symm
     (fun U gbar => ∀ K : Set U, IsCompact K → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ d ∈ Ico (a / μ) (s / μ), ∀ t ∈ Ioo d (s / μ), ∀ x ∈ K,
-        DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm j
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j
           (((G.rescale μ hμ).flow.metric t).restrictOpen U) gbar gbar x < ε)
     ⟨scaleMetric μ⁻¹ (inv_pos.mpr hμ) L.metric, L.rescale_converges μ hμ⟩
 
-def castNeck {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
-    {g : SmoothRiemannianMetric ThreeModel U} {g' : SmoothRiemannianMetric ThreeModel V}
-    (hg : HEq g g') {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k) : NormalizedNeck g' δ k := by
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g' : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V}
+    (hg : HEq g g') {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ k) : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g' δ k := by
   subst h
   exact (eq_of_heq hg) ▸ N
 
-theorem castNeck_chart_val {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
-    {g : SmoothRiemannianMetric ThreeModel U} {g' : SmoothRiemannianMetric ThreeModel V}
-    (hg : HEq g g') {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k) (x : neckBuffer δ) :
-    ((castNeck h hg N).chart x).1 = (N.chart x).1 := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck_chart_val {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g' : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V}
+    (hg : HEq g g') {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ k) (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :
+    ((DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck h hg N).chart x).1 = (N.chart x).1 := by
   subst h
   obtain rfl := eq_of_heq hg
   rfl
 
-theorem castNeck_normalizedMetric {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
-    {g : SmoothRiemannianMetric ThreeModel U} {g' : SmoothRiemannianMetric ThreeModel V}
-    (hg : HEq g g') {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k) :
-    (castNeck h hg N).normalizedMetric = N.normalizedMetric := by
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck_normalizedMetric {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g' : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V}
+    (hg : HEq g g') {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ k) :
+    (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck h hg N).normalizedMetric = N.normalizedMetric := by
   subst h
   obtain rfl := eq_of_heq hg
   rfl
 
-def TerminalLimitMetric.rescaleNeck (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck L.metric δ k) (μ : ℝ) (hμ : 0 < μ) :
-    NormalizedNeck (L.rescale μ hμ).metric δ k :=
-  castNeck (G.rescale_terminalRegularOpen μ hμ).symm
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.rescaleNeck (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ}
+    (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k) (μ : ℝ) (hμ : 0 < μ) :
+    DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (L.rescale μ hμ).metric δ k :=
+  DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck (G.rescale_terminalRegularOpen μ hμ).symm
     (L.rescale_metric_heq μ hμ).symm (N.rescale μ hμ)
 
-theorem TerminalLimitMetric.rescaleNeck_chart_val (L : G.TerminalLimitMetric) {δ : ℝ}
-    {k : ℕ} (N : NormalizedNeck L.metric δ k) (μ : ℝ) (hμ : 0 < μ) (x : neckBuffer δ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.rescaleNeck_chart_val (L : G.TerminalLimitMetric) {δ : ℝ}
+    {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k) (μ : ℝ) (hμ : 0 < μ) (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :
     ((L.rescaleNeck N μ hμ).chart x).1 = (N.chart x).1 :=
-  castNeck_chart_val _ _ (N.rescale μ hμ) x
+  DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck_chart_val _ _ (N.rescale μ hμ) x
 
-theorem TerminalLimitMetric.rescaleNeck_normalizedMetric (L : G.TerminalLimitMetric)
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k) (μ : ℝ) (hμ : 0 < μ) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.rescaleNeck_normalizedMetric (L : G.TerminalLimitMetric)
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k) (μ : ℝ) (hμ : 0 < μ) :
     (L.rescaleNeck N μ hμ).normalizedMetric = N.normalizedMetric :=
-  castNeck_normalizedMetric _ _ (N.rescale μ hμ)
+  DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.castNeck_normalizedMetric _ _ (N.rescale μ hμ)
 
 end OrientedThreeStage.IncomingSlab
 
 namespace ObservedHistory
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
 
-private theorem rescale_time_mul_P6N {μ T r v : ℝ} (hμ : 0 < μ) :
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.rescale_time_mul_P6N {μ T r v : ℝ} (hμ : 0 < μ) :
     μ * (T / μ + (r / Real.sqrt μ) ^ 2 * v) = T + r ^ 2 * v := by
   rw [div_pow, Real.sq_sqrt hμ.le]
   field_simp
 
-private theorem rescale_le_iff_P6N {μ T r v c : ℝ} (hμ : 0 < μ) :
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.rescale_le_iff_P6N {μ T r v c : ℝ} (hμ : 0 < μ) :
     c / μ ≤ T / μ + (r / Real.sqrt μ) ^ 2 * v ↔ c ≤ T + r ^ 2 * v := by
   rw [div_pow, Real.sq_sqrt hμ.le, show T / μ + r ^ 2 / μ * v = (T + r ^ 2 * v) / μ by ring]
   exact div_le_div_iff_of_pos_right hμ
 
-private theorem rescale_lt_iff_P6N {μ T r v c : ℝ} (hμ : 0 < μ) :
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.rescale_lt_iff_P6N {μ T r v c : ℝ} (hμ : 0 < μ) :
     T / μ + (r / Real.sqrt μ) ^ 2 * v < c / μ ↔ T + r ^ 2 * v < c := by
   rw [div_pow, Real.sq_sqrt hμ.le, show T / μ + r ^ 2 / μ * v = (T + r ^ 2 * v) / μ by ring]
   exact div_lt_div_iff_of_pos_right hμ
 
-private theorem rescale_coeff_P6N {μ r : ℝ} (hμ : 0 < μ) (hr : 0 < r) (X : ℝ) :
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.rescale_coeff_P6N {μ r : ℝ} (hμ : 0 < μ) (hr : 0 < r) (X : ℝ) :
     ((r / Real.sqrt μ) ^ 2)⁻¹ * (μ⁻¹ * X) = (r ^ 2)⁻¹ * X := by
   rw [div_pow, Real.sq_sqrt hμ.le]
   field_simp
 
-def IncomingBackwardNeck.rescale {δ : ℝ} {k : ℕ}
-    {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
+def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IncomingBackwardNeck.rescale {δ : ℝ} {k : ℕ}
+    {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
     (B : IncomingBackwardNeck H i neck r) (μ : ℝ) (hμ : 0 < μ) :
     IncomingBackwardNeck (H.rescale μ hμ) i
       ((H.event i).terminal.rescaleNeck neck μ hμ) (r / Real.sqrt μ) where
@@ -199,7 +199,7 @@ def IncomingBackwardNeck.rescale {δ : ℝ} {k : ℕ}
   terminal_chart := by
     intro ha x
     exact (B.terminal_chart _ x).trans
-      (OrientedThreeStage.IncomingSlab.TerminalLimitMetric.rescaleNeck_chart_val _ _ _ _ x).symm
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.rescaleNeck_chart_val _ _ _ _ x).symm
   crossing := by
     intro j hj next ha hn x
     exact B.crossing j hj ((DifferentialGeometry.Analysis.rescale_left_lt_iff hμ).mp ha)
@@ -207,19 +207,19 @@ def IncomingBackwardNeck.rescale {δ : ℝ} {k : ℕ}
   metric := B.metric
   terminal_metric := by
     rw [B.terminal_metric]
-    exact (OrientedThreeStage.IncomingSlab.TerminalLimitMetric.rescaleNeck_normalizedMetric
+    exact (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.rescaleNeck_normalizedMetric
       _ _ _ _).symm
   metric_on_slab := by
     intro j hj ha v hv h1 h2 x V W
-    have h1' := (rescale_le_iff_P6N hμ).mp h1
-    have h2' := (rescale_lt_iff_P6N hμ).mp h2
+    have h1' := (EventData.ObservedHistory.rescale_le_iff_P6N hμ).mp h1
+    have h2' := (EventData.ObservedHistory.rescale_lt_iff_P6N hμ).mp h2
     rw [B.metric_on_slab j hj ((DifferentialGeometry.Analysis.rescale_left_lt_iff hμ).mp ha) v hv h1' h2' x V W]
     change _ = ((r / Real.sqrt μ) ^ 2)⁻¹ *
       (((H.event j).rescale μ hμ).incoming.flow.metric
         (H.time i.succ / μ + (r / Real.sqrt μ) ^ 2 * v)).inner _ _ _
-    rw [MetricCutCapEvent.rescale_incoming_metric, rescale_time_mul_P6N hμ]
+    rw [EventData.MetricCutCapEvent.rescale_incoming_metric, EventData.ObservedHistory.rescale_time_mul_P6N hμ]
     change _ = ((r / Real.sqrt μ) ^ 2)⁻¹ * (μ⁻¹ * _)
-    exact (rescale_coeff_P6N hμ B.radius_pos _).symm
+    exact (EventData.ObservedHistory.rescale_coeff_P6N hμ B.radius_pos _).symm
   timeDifferenceJet := B.timeDifferenceJet
   timeDifferenceJet_eq := B.timeDifferenceJet_eq
   parabolic_closeness := B.parabolic_closeness

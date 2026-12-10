@@ -10,7 +10,7 @@ namespace DifferentialGeometry.RicciFlow
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator (gradientFun)
-open DifferentialGeometry.RicciFlow.Perelman (FlowMetricBall)
+open DifferentialGeometry.RicciFlow.Noncollapsing (FlowMetricBall)
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
@@ -23,20 +23,20 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_uniform_scalar_gradient_bound_on_Icc
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D) {a b c K : ℝ} (hac : a < c)
     (hreg : Icc a b ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc a b,
       RiemannianMetricComplete (I := I) (S.metric t))
     (hRm : ∀ t ∈ Icc a b, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4
         (S.rm04 t x) ≤ K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc c b, ∀ x (v : TangentSpace I x),
       |(S.metric t).inner x
         (gradientFun (S.metric t) (S.scalar t) x) v| ≤
           C * Real.sqrt ((S.metric t).inner x v v) := by
   obtain ⟨theta, A, htheta, hthetaOne, hA, hgrad⟩ :=
-    Perelman.FlowMetricBall.scalar_gradient_estimate (E := E) (I := I) (M := M)
+    Noncollapsing.FlowMetricBall.scalar_gradient_estimate (E := E) (I := I) (M := M)
   have h₂ : ContinuousAt (fun rho : ℝ => rho ^ 2) 0 :=
     continuousAt_id.pow 2
   have h₄ : ContinuousAt (fun rho : ℝ => rho ^ 4 * K) 0 :=
@@ -64,7 +64,7 @@ theorem exists_uniform_scalar_gradient_bound_on_Icc
       exact D.regular_subset (hreg (hballSlab hq))
     · intro q hq y _
       change rho ^ 4 *
-        Tensor0SBundle.normSq0S (I := I) (S.metric q) y 4
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric q) y 4
           (S.rm04 q y) ≤ 1
       exact (mul_le_mul_of_nonneg_left (hRm q (hballSlab hq) y)
         (pow_nonneg hrho.le 4)).trans hrhoRm.le

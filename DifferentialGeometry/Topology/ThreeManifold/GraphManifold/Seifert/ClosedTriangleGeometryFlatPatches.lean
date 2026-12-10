@@ -126,11 +126,10 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
 
-namespace ClosedTriangle
 
-open TwoConeFold
+
 
 variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
@@ -138,26 +137,26 @@ variable (σ) in
 def intT : Set ℂ := {z | ∀ i, 0 < σ.wallSide i z}
 
 def patchZero : Set ℂ :=
-  {z | z ∈ D.V 0 ∧ kap D < σ.wallSide 1 z ∧ kap D < σ.wallSide 2 z ∧
-    kap D < σ.wallSide 1 (σ.refl 0 z) ∧ kap D < σ.wallSide 2 (σ.refl 0 z) ∧
+  {z | z ∈ D.V 0 ∧ ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 1 z ∧ ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 2 z ∧
+    ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 1 (σ.refl 0 z) ∧ ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 2 (σ.refl 0 z) ∧
     (D.f z).re < -(3 / 2) ∧
-    (radTwo D < ‖σ.rotTwo z‖ ∨ exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)) ∧
-    (radThree D < ‖z‖ ∨ z ∈ wedgeSet (σ.θ₃ / 2))}
+    (ClosedTriangleGeometryFlatDiscs.radTwo D < ‖σ.rotTwo z‖ ∨ exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)) ∧
+    (ClosedTriangleGeometryFlatDiscs.radThree D < ‖z‖ ∨ z ∈ wedgeSet (σ.θ₃ / 2))}
 
 def patchOne : Set ℂ :=
-  {z | z ∈ D.V 1 ∧ kap D < σ.wallSide 0 z ∧ kap D < σ.wallSide 2 z ∧
-    kap D < σ.wallSide 0 (σ.refl 1 z) ∧ kap D < σ.wallSide 2 (σ.refl 1 z) ∧
+  {z | z ∈ D.V 1 ∧ ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 0 z ∧ ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 2 z ∧
+    ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 0 (σ.refl 1 z) ∧ ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 2 (σ.refl 1 z) ∧
     3 / 2 < (D.f z).re ∧
-    (radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)) ∧
-    (radThree D < ‖z‖ ∨ exp (-((σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (σ.θ₃ / 2))}
+    (ClosedTriangleGeometryFlatDiscs.radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)) ∧
+    (ClosedTriangleGeometryFlatDiscs.radThree D < ‖z‖ ∨ exp (-((σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (σ.θ₃ / 2))}
 
 def patchTwo : Set ℂ :=
-  {z | z ∈ D.V 2 ∧ kap D < σ.wallSide 0 z ∧ kap D < σ.wallSide 1 z ∧
-    kap D < σ.wallSide 0 (σ.refl 2 z) ∧ kap D < σ.wallSide 1 (σ.refl 2 z) ∧
+  {z | z ∈ D.V 2 ∧ ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 0 z ∧ ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 1 z ∧
+    ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 0 (σ.refl 2 z) ∧ ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 1 (σ.refl 2 z) ∧
     -(3 / 2) < (D.f z).re ∧ (D.f z).re < 3 / 2 ∧ normSq (D.f z) < 25 / 4 ∧
-    (radOne D < ‖σ.rotOne z‖ ∨
+    (ClosedTriangleGeometryFlatDiscs.radOne D < ‖σ.rotOne z‖ ∨
       exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)) ∧
-    (radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2))}
+    (ClosedTriangleGeometryFlatDiscs.radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2))}
 
 def mainSet : Set ℂ := intT σ ∪ patchZero D ∪ patchOne D ∪ patchTwo D
 
@@ -191,21 +190,21 @@ private theorem and_perm_ten {a b c d e f g h i j : Prop} :
 theorem isOpen_patchZero : IsOpen (patchZero D) := by
   have h1 := isOpen_preimage_f D 0 (isOpen_lt continuous_re continuous_const :
     IsOpen {u : ℂ | u.re < -(3 / 2)})
-  have hw : ∀ i : Fin 3, IsOpen {z : ℂ | kap D < σ.wallSide i z} := fun i =>
+  have hw : ∀ i : Fin 3, IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide i z} := fun i =>
     isOpen_lt continuous_const (σ.continuous_wallSide i)
-  have hwr : ∀ i : Fin 3, IsOpen {z : ℂ | kap D < σ.wallSide i (σ.refl 0 z)} := fun i =>
+  have hwr : ∀ i : Fin 3, IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide i (σ.refl 0 z)} := fun i =>
     isOpen_lt continuous_const ((σ.continuous_wallSide i).comp (σ.continuous_refl 0))
-  have hd2 : IsOpen {z : ℂ | radTwo D < ‖σ.rotTwo z‖ ∨
+  have hd2 : IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.radTwo D < ‖σ.rotTwo z‖ ∨
       exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} :=
     ((isOpen_lt continuous_const (continuous_norm.comp (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le)).preimage (continuous_const.mul (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)))))
-  have hd3 : IsOpen {z : ℂ | radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)} :=
+  have hd3 : IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)} :=
     ((isOpen_lt continuous_const (continuous_norm.comp (continuous_id))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le)).preimage (continuous_id)))
   have e : patchZero D = {z | z ∈ D.V 0 ∧ D.f z ∈ {u : ℂ | u.re < -(3 / 2)}} ∩
-      {z | kap D < σ.wallSide 1 z} ∩ {z | kap D < σ.wallSide 2 z} ∩
-      {z | kap D < σ.wallSide 1 (σ.refl 0 z)} ∩ {z | kap D < σ.wallSide 2 (σ.refl 0 z)} ∩
-      {z | radTwo D < ‖σ.rotTwo z‖ ∨
+      {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 1 z} ∩ {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 2 z} ∩
+      {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 1 (σ.refl 0 z)} ∩ {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 2 (σ.refl 0 z)} ∩
+      {z | ClosedTriangleGeometryFlatDiscs.radTwo D < ‖σ.rotTwo z‖ ∨
         exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} ∩
-      {z | radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)} := by
+      {z | ClosedTriangleGeometryFlatDiscs.radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)} := by
     ext z
     simp only [patchZero, mem_inter_iff, mem_ofPred_eq, id]
     exact and_perm_eight
@@ -215,20 +214,20 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
 theorem isOpen_patchOne : IsOpen (patchOne D) := by
   have h1 := isOpen_preimage_f D 1 (isOpen_lt continuous_const continuous_re :
     IsOpen {u : ℂ | 3 / 2 < u.re})
-  have hw : ∀ i : Fin 3, IsOpen {z : ℂ | kap D < σ.wallSide i z} := fun i =>
+  have hw : ∀ i : Fin 3, IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide i z} := fun i =>
     isOpen_lt continuous_const (σ.continuous_wallSide i)
-  have hwr : ∀ i : Fin 3, IsOpen {z : ℂ | kap D < σ.wallSide i (σ.refl 1 z)} := fun i =>
+  have hwr : ∀ i : Fin 3, IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide i (σ.refl 1 z)} := fun i =>
     isOpen_lt continuous_const ((σ.continuous_wallSide i).comp (σ.continuous_refl 1))
-  have hd1 : IsOpen {z : ℂ | radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} :=
+  have hd1 : IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} :=
     ((isOpen_lt continuous_const (continuous_norm.comp (σ.continuous_rotOne))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le)).preimage (σ.continuous_rotOne)))
-  have hd3 : IsOpen {z : ℂ | radThree D < ‖id z‖ ∨
+  have hd3 : IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.radThree D < ‖id z‖ ∨
       exp (-((σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (σ.θ₃ / 2)} :=
     ((isOpen_lt continuous_const (continuous_norm.comp (continuous_id))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le)).preimage (continuous_const.mul continuous_id)))
   have e : patchOne D = {z | z ∈ D.V 1 ∧ D.f z ∈ {u : ℂ | 3 / 2 < u.re}} ∩
-      {z | kap D < σ.wallSide 0 z} ∩ {z | kap D < σ.wallSide 2 z} ∩
-      {z | kap D < σ.wallSide 0 (σ.refl 1 z)} ∩ {z | kap D < σ.wallSide 2 (σ.refl 1 z)} ∩
-      {z | radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} ∩
-      {z | radThree D < ‖id z‖ ∨ exp (-((σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (σ.θ₃ / 2)} := by
+      {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 0 z} ∩ {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 2 z} ∩
+      {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 0 (σ.refl 1 z)} ∩ {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 2 (σ.refl 1 z)} ∩
+      {z | ClosedTriangleGeometryFlatDiscs.radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} ∩
+      {z | ClosedTriangleGeometryFlatDiscs.radThree D < ‖id z‖ ∨ exp (-((σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (σ.θ₃ / 2)} := by
     ext z
     simp only [patchOne, mem_inter_iff, mem_ofPred_eq, id]
     exact and_perm_eight
@@ -240,22 +239,22 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
     ((isOpen_lt continuous_re continuous_const).inter
       (isOpen_lt Complex.continuous_normSq continuous_const)) :
     IsOpen {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4})
-  have hw : ∀ i : Fin 3, IsOpen {z : ℂ | kap D < σ.wallSide i z} := fun i =>
+  have hw : ∀ i : Fin 3, IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide i z} := fun i =>
     isOpen_lt continuous_const (σ.continuous_wallSide i)
-  have hwr : ∀ i : Fin 3, IsOpen {z : ℂ | kap D < σ.wallSide i (σ.refl 2 z)} := fun i =>
+  have hwr : ∀ i : Fin 3, IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide i (σ.refl 2 z)} := fun i =>
     isOpen_lt continuous_const ((σ.continuous_wallSide i).comp (σ.continuous_refl 2))
-  have hd1 : IsOpen {z : ℂ | radOne D < ‖σ.rotOne z‖ ∨
+  have hd1 : IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.radOne D < ‖σ.rotOne z‖ ∨
       exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} :=
     ((isOpen_lt continuous_const (continuous_norm.comp (σ.continuous_rotOne))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le)).preimage (continuous_const.mul σ.continuous_rotOne)))
-  have hd2 : IsOpen {z : ℂ | radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} :=
+  have hd2 : IsOpen {z : ℂ | ClosedTriangleGeometryFlatDiscs.radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} :=
     ((isOpen_lt continuous_const (continuous_norm.comp (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le)).preimage (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ))))
   have e : patchTwo D = {z | z ∈ D.V 2 ∧ D.f z ∈
       {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4}} ∩
-      {z | kap D < σ.wallSide 0 z} ∩ {z | kap D < σ.wallSide 1 z} ∩
-      {z | kap D < σ.wallSide 0 (σ.refl 2 z)} ∩ {z | kap D < σ.wallSide 1 (σ.refl 2 z)} ∩
-      {z | radOne D < ‖σ.rotOne z‖ ∨
+      {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 0 z} ∩ {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 1 z} ∩
+      {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 0 (σ.refl 2 z)} ∩ {z | ClosedTriangleGeometryFlatDiscs.kap D < σ.wallSide 1 (σ.refl 2 z)} ∩
+      {z | ClosedTriangleGeometryFlatDiscs.radOne D < ‖σ.rotOne z‖ ∨
         exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} ∩
-      {z | radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} := by
+      {z | ClosedTriangleGeometryFlatDiscs.radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} := by
     ext z
     simp only [patchTwo, mem_inter_iff, mem_ofPred_eq]
     exact and_perm_ten
@@ -297,7 +296,7 @@ theorem mainSet_subset_U : mainSet D ⊆ D.U := by
 
 theorem refl_mem_intT_of_patchZero {z : ℂ} (hz : z ∈ patchZero D) (hT : z ∉ σ.triangle) :
     σ.refl 0 z ∈ intT σ := by
-  have hk := kap_pos D
+  have hk := ClosedTriangleGeometryFlatDiscs.kap_pos D
   have h0 : σ.wallSide 0 z < 0 := by
     by_contra h
     apply hT
@@ -316,7 +315,7 @@ theorem refl_mem_intT_of_patchZero {z : ℂ} (hz : z ∈ patchZero D) (hT : z �
 
 theorem refl_mem_intT_of_patchOne {z : ℂ} (hz : z ∈ patchOne D) (hT : z ∉ σ.triangle) :
     σ.refl 1 z ∈ intT σ := by
-  have hk := kap_pos D
+  have hk := ClosedTriangleGeometryFlatDiscs.kap_pos D
   have h1 : σ.wallSide 1 z < 0 := by
     by_contra h
     apply hT
@@ -335,7 +334,7 @@ theorem refl_mem_intT_of_patchOne {z : ℂ} (hz : z ∈ patchOne D) (hT : z ∉ 
 
 theorem refl_mem_intT_of_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) (hT : z ∉ σ.triangle) :
     σ.refl 2 z ∈ intT σ := by
-  have hk := kap_pos D
+  have hk := ClosedTriangleGeometryFlatDiscs.kap_pos D
   have h2 : σ.wallSide 2 z < 0 := by
     by_contra h
     apply hT
@@ -381,7 +380,7 @@ theorem refl_mem_patchZero {z : ℂ} (hz : z ∈ patchZero D) : σ.refl 0 z ∈ 
       exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le) h
   · rcases hw3 with h | h
     · left
-      change radThree D < ‖conj z‖
+      change ClosedTriangleGeometryFlatDiscs.radThree D < ‖conj z‖
       rwa [Complex.norm_conj]
     · right
       exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le) h
@@ -405,7 +404,7 @@ theorem refl_mem_patchOne {z : ℂ} (hz : z ∈ patchOne D) : σ.refl 1 z ∈ pa
       ring
     rcases hw3 with h | h
     · left
-      change radThree D < ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖
+      change ClosedTriangleGeometryFlatDiscs.radThree D < ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖
       rw [norm_mul, Complex.norm_conj,
         show 2 * (σ.θ₃ : ℂ) * I = ((2 * σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
         Complex.norm_exp_ofReal_mul_I, one_mul]
@@ -446,6 +445,6 @@ theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ pa
 
 end Basic
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches

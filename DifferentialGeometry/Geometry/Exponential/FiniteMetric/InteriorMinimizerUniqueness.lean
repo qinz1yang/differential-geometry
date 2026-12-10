@@ -14,8 +14,8 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [groupE : NormedAddCommGroup E] [spaceE : NormedSpace ℝ E]
   [finiteE : FiniteDimensional ℝ E]

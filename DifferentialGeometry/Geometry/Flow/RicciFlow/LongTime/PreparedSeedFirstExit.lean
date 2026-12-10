@@ -22,10 +22,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_seed_firstExit (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_prepared_seed_firstExit (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -77,8 +77,8 @@ theorem exists_prepared_seed_firstExit (P : OrientedThreeStage.{u}) (g : P.Metri
                 (B.point (H.activeStage w) (H.activeStage_mono haw)
                   (H.activeStage_mono hwt)) (2 * ℓ)) →
             qcan < metricScalarAt (H.stageMetric (H.activeStage w) w) z →
-            ∀ ξ : TangentSpace ThreeModel z,
-              |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
+            ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
+              |(show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ)
                 (metricScalarAt (H.stageMetric (H.activeStage w) w)) z ξ)| ≤
                 C2.toNNReal * metricScalarAt (H.stageMetric (H.activeStage w) w) z *
                   Real.sqrt (metricScalarAt (H.stageMetric (H.activeStage w) w) z) *
@@ -96,10 +96,10 @@ theorem exists_prepared_seed_firstExit (P : OrientedThreeStage.{u}) (g : P.Metri
     exists_records_of_prepared_chain S F hTower q hdiag
   have hacc' : params.modelAccuracy ≤ ε₀ := by rwa [hmodelA]
   have hord' : 2 ≤ params.modelOrder := by rwa [hmodelO]
-  have hrad' : StandardCap.transitionEnd + 10 < params.modelRadius := by
+  have hrad' : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < params.modelRadius := by
     rw [hmodelR]
     unfold capWindowRadius at hrad
-    linarith [StandardCap.transitionEnd_pos]
+    linarith [DifferentialGeometry.Geometry.Neck.transitionEnd_pos]
   intro L
   obtain ⟨T₀, hT₀, hscale⟩ := exists_late_seed_record_scale
     (fun n => (F.tower.history n).toHistory) params records hdecay hrecent L

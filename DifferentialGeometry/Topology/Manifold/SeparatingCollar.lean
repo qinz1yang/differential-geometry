@@ -91,7 +91,7 @@ theorem finiteTime_neg_iff_mem_negativeSide_of_disconnected (x : h.neighborhood)
     h.finiteTime x < 0 ↔ h.rescaledTime x < 0 := h.finiteTime_neg_iff_rescaledTime_neg x
     _ ↔ h.toTwoSidedCollar.toFun ((h.toDiffeomorph.symm x).1, h.rescaledTime x) ∈
         h.toTwoSidedCollar.negativeSide :=
-      (DifferentialGeometry.Topology.Collar.TwoSidedCollar.toFun_mem_negativeSide_iff
+      (DifferentialGeometry.Topology.Collar.toFun_mem_negativeSide_iff
         h.toTwoSidedCollar hsep _ _).symm
     _ ↔ x.val ∈ h.toTwoSidedCollar.negativeSide := by
       rw [h.toTwoSidedCollar_toFun_rescaledTime x]
@@ -102,7 +102,7 @@ theorem finiteTime_pos_iff_mem_positiveSide_of_disconnected (x : h.neighborhood)
     0 < h.finiteTime x ↔ 0 < h.rescaledTime x := h.finiteTime_pos_iff_rescaledTime_pos x
     _ ↔ h.toTwoSidedCollar.toFun ((h.toDiffeomorph.symm x).1, h.rescaledTime x) ∈
         h.toTwoSidedCollar.positiveSide :=
-      (DifferentialGeometry.Topology.Collar.TwoSidedCollar.toFun_mem_positiveSide_iff
+      (DifferentialGeometry.Topology.Collar.toFun_mem_positiveSide_iff
         h.toTwoSidedCollar hsep _ _).symm
     _ ↔ x.val ∈ h.toTwoSidedCollar.positiveSide := by
       rw [h.toTwoSidedCollar_toFun_rescaledTime x]
@@ -128,7 +128,7 @@ theorem sideDefiningFunction_pos_iff_of_disconnected (x : M) :
     by_cases hxneg : x ∈ h.toTwoSidedCollar.negativeSide
     · have hxnotpos : x ∉ h.toTwoSidedCollar.positiveSide := fun hxpos =>
         Set.disjoint_left.mp
-          (DifferentialGeometry.Topology.Collar.TwoSidedCollar.disjoint_negativeSide_positiveSide_of_disconnected
+          (DifferentialGeometry.Topology.Collar.disjoint_negativeSide_positiveSide_of_disconnected
             h.toTwoSidedCollar hsep) hxneg hxpos
       simp [hxneg, hxnotpos]
     · have hxcomp : x ∈ ((Set.range e)ᶜ : Set M) := by
@@ -147,7 +147,7 @@ theorem sideDefiningFunction_pos_iff_of_disconnected (x : M) :
 theorem sideDefiningFunction_nonpos_set_of_disconnected :
     {x : M | h.sideDefiningFunction x ≤ 0} =
       closure h.toTwoSidedCollar.negativeSide := by
-  rw [DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_negativeSide_of_disconnected
+  rw [DifferentialGeometry.Topology.Collar.closure_negativeSide_of_disconnected
     h.toTwoSidedCollar hsep]
   ext x
   constructor
@@ -163,7 +163,7 @@ theorem sideDefiningFunction_nonpos_set_of_disconnected :
 theorem sideDefiningFunction_nonneg_set_of_disconnected :
     {x : M | 0 ≤ h.sideDefiningFunction x} =
       closure h.toTwoSidedCollar.positiveSide := by
-  rw [DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_positiveSide_of_disconnected
+  rw [DifferentialGeometry.Topology.Collar.closure_positiveSide_of_disconnected
     h.toTwoSidedCollar hsep]
   ext x
   constructor
@@ -229,7 +229,7 @@ theorem sideDefiningFunction_eq_one_of_mem_positiveSide_diff_centralCore_of_disc
     exact smoothSignedClamp_eq_one_of_two_thirds_le h.radius h.radius_pos hqge
   · have hxnotneg : x ∉ h.toTwoSidedCollar.negativeSide := fun hxneg =>
       Set.disjoint_left.mp
-        (DifferentialGeometry.Topology.Collar.TwoSidedCollar.disjoint_negativeSide_positiveSide_of_disconnected
+        (DifferentialGeometry.Topology.Collar.disjoint_negativeSide_positiveSide_of_disconnected
           h.toTwoSidedCollar hsep) hxneg hxpos
     simp [sideDefiningFunction, hxN, hxnotneg]
 

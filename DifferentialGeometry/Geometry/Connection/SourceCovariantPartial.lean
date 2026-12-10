@@ -13,9 +13,9 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -65,11 +65,11 @@ theorem sourceCovariantPartial_chart
     ((hF.fderiv_right (m := 1) (by norm_num)).clm_apply contDiffAt_const).differentiableAt
       (by norm_num)
   have hrepderiv := (hdpartial.hasFDerivAt.comp_hasDerivAt_of_eq (x := 0) hl hl0.symm).congr_of_eventuallyEq hrep
-  have hcurvederiv : HasDerivAt (chartCurve (I := 𝓘(ℝ, E)) (U z) (U ∘ line))
+  have hcurvederiv : HasDerivAt (AlongCurve.chartCurve (I := 𝓘(ℝ, E)) (U z) (U ∘ line))
       (fderiv ℝ F z v) 0 :=
     (hF.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq
       (x := 0) hl hl0.symm
-  have hcov := covDerivAlong_chartCoord g (U ∘ line)
+  have hcov := Derivative.covDerivAlong_chartCoord g (U ∘ line)
     (fun t => mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) U (line t) w) 0
   have hchartCoord_self : ∀ (p : M) (X : TangentSpace 𝓘(ℝ, E) p),
       (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ p X = X :=

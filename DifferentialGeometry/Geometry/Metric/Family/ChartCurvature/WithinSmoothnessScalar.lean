@@ -10,15 +10,11 @@ public section
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.ChartCurvature
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -34,30 +30,30 @@ theorem chartScalar_contDiffOn_of_contMDiffOn
       (J ×ˢ (univ : Set M)))
     (p : M) :
     ContDiffOn ℝ ∞ (fun z : ℝ × E =>
-      scalarOnE (I := I) p (fun x => metricScalarAt (g z.1) x) z.2)
+      scalarOnE (I := I) p (fun x => Curvature.metricScalarAt (g z.1) x) z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
   have hgram := chartGramFamilySmoothWithinOn_of_contMDiffOn g p
     (chartGramMatrix_joint_contMDiffOn g J hg p)
   have hricci (i j : Fin (Module.finrank ℝ E)) :
-      ContDiffOn ℝ ∞ (fun z : ℝ × E => chartRicciTensor (g z.1) p i j z.2)
+      ContDiffOn ℝ ∞ (fun z : ℝ × E => Curvature.chartRicciTensor (g z.1) p i j z.2)
         (J ×ˢ interior (extChartAt I p).target) := by
     rintro ⟨t, y⟩ ⟨ht, hy⟩
     exact chartRicciTensor_contDiffWithinAt g p hgram i j ht hy
   have htrace : ContDiffOn ℝ ∞
       (fun z : ℝ × E => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (g z.1) p i j z.2 * chartRicciTensor (g z.1) p i j z.2)
+        chartInvGramOnE (g z.1) p i j z.2 * Curvature.chartRicciTensor (g z.1) p i j z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
     exact ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ =>
-      (chartInvGramOnE_contDiffOn_of_contMDiffOn g hg p i j).mul (hricci i j)
+      (Regularity.chartInvGramOnE_contDiffOn_of_contMDiffOn g hg p i j).mul (hricci i j)
   have hscalar : ContDiffOn ℝ ∞
-      (fun z : ℝ × E => scalarOnE (I := I) p (fun x => metricScalarAt (g z.1) x) z.2)
+      (fun z : ℝ × E => scalarOnE (I := I) p (fun x => Curvature.metricScalarAt (g z.1) x) z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
     apply htrace.congr
     rintro ⟨t, y⟩ ⟨_, hy⟩
     have hx : (extChartAt I p).symm y ∈ chartLeviCivitaGoodSet (I := I) p := by
       rw [chartLeviCivitaGoodSet_eq_extChartAt_source]
       exact (extChartAt I p).map_target (interior_subset hy)
-    change metricScalarAt (g t) ((extChartAt I p).symm y) = _
+    change Curvature.metricScalarAt (g t) ((extChartAt I p).symm y) = _
     rw [DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq (g t) p hx]
     simp only [(extChartAt I p).right_inv (interior_subset hy)]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
@@ -75,12 +71,12 @@ theorem chartScalar_spatial_fderiv_continuousOn_of_contMDiffOn
       (J ×ˢ (univ : Set M)))
     (p : M) :
     ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (scalarOnE (I := I) p (fun x => metricScalarAt (g z.1) x)) z.2)
+      (scalarOnE (I := I) p (fun x => Curvature.metricScalarAt (g z.1) x)) z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
   exact ((chartScalar_contDiffOn_of_contMDiffOn g hg p).fderiv_snd
-    (G := fun t => scalarOnE (I := I) p (fun x => metricScalarAt (g t) x))
+    (G := fun t => scalarOnE (I := I) p (fun x => Curvature.metricScalarAt (g t) x))
     isOpen_interior (m := 0) (by simp)).continuousOn
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.ChartCurvature
 
 end

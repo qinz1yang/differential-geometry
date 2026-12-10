@@ -12,8 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
@@ -22,7 +21,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance backwardBoundTopology : TopologicalSpace F.M := F.topology
 local instance backwardBoundCharted : ChartedSpace H F.M := F.charted
@@ -52,10 +51,10 @@ theorem ancientKappa_scalar_bounded_of_universal_mixed_jet_bound {C0 C1 C2 : ℝ
     (h00 : UniversalMixedJetBound.{u} 0 0 C0)
     (h10 : UniversalMixedJetBound.{u} 1 0 C1)
     (h20 : UniversalMixedJetBound.{u} 2 0 C2) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)
-        ancientTimeInterval),
-      IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F →
-        (∀ y : F.M, F.S.scalar 0 y ≤ 1) → PointedFlowScalarBounded (I := Topology.Manifold.ThreeSpaceModel) F 1 := by
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+        DifferentialGeometry.Geometry.Neck.ancientTimeInterval),
+      IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F →
+        (∀ y : F.M, F.S.scalar 0 y ≤ 1) → PointedFlowScalarBounded (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) F 1 := by
   obtain ⟨eta, heta1, hb⟩ := exists_universal_scalarDifferentialBounds.{u} h00 h10 h20
   refine ⟨eta, lt_of_lt_of_le zero_lt_one heta1, ?_⟩
   intro kappa F' hanc hzero

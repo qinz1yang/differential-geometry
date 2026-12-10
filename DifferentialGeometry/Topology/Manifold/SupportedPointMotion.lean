@@ -22,7 +22,7 @@ theorem exists_supported_diffeomorph_apply_eq_of_mem_nhds
       ∃ (F : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ M) (K : Set M),
         IsCompact K ∧ K ⊆ U ∧ F.preservesOrientation o o ∧ F x = z ∧
         ∀ y ∉ K, F y = y ∧ F.symm y = y := by
-  let φ := DifferentialGeometry.PartialDiffeomorph.extChartAt (𝓡 3) ∞ x
+  let φ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt (𝓡 3) ∞ x
   let e := φ.toOpenPartialHomeomorph
   have hxsrc : x ∈ e.source := mem_extChartAt_source x
   have hxt : e x ∈ e.target ∩ e.symm ⁻¹' U := by
@@ -64,7 +64,7 @@ theorem exists_supported_diffeomorph_apply_eq_of_mem_nhds
     rwa [e.left_inv hy.1] at hmem
   refine ⟨V, hV.mem_nhds hxV, hVU, ?_⟩
   intro z hz
-  obtain ⟨D, hmove, hfix⟩ := DifferentialGeometry.Analysis.exists_compact_diffeomorph_translate_on_closedBall
+  obtain ⟨D, hmove, hfix⟩ := DifferentialGeometry.Topology.Manifold.exists_compact_diffeomorph_translate_on_closedBall
     (e x) (e z) (r := 0) (R := R) le_rfl (by
       have h := Metric.mem_ball.mp hz.2
       simpa only [zero_add, dist_eq_norm] using h)

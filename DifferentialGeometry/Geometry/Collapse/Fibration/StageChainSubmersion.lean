@@ -26,7 +26,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -36,8 +36,8 @@ section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem stage_rank_small {Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
     (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hCu : Cu ≤ 3 * Ω) (he : e ≤ 1) :
@@ -100,7 +100,7 @@ theorem circle_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
     have h := h06 v hv
     rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
     linarith
-  obtain ⟨Tm, hQT, hTdim, hcof⟩ := _root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe O ⟨_, hx⟩ (mem_ball_self hrx)
+  obtain ⟨Tm, hQT, hTdim, hcof⟩ := _root_.DifferentialGeometry.Geometry.Metric.CloudManifold.ambient_tangent_coframe O ⟨_, hx⟩ (mem_ball_self hrx)
     (gafCircleVector P.toLocalChartAtlas j) (norm_blockVectorCLM_le _) hm
     (R.eps_lt_margin 0).2
   have hm0 : 0 < 1 / (2 * gafGraphOmega) - Ξ 0 / 3 := by
@@ -268,7 +268,7 @@ theorem edge_stage_finish (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
   have hεos := (R.os 1).1
   have he2 := (R.os 1).2.2
   have hQ := (O.ambient_value_deriv hx hz).2.2
-  refine (_root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe O ⟨_, hx⟩ hz
+  refine (_root_.DifferentialGeometry.Geometry.Metric.CloudManifold.ambient_tangent_coframe O ⟨_, hx⟩ hz
     (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (norm_edgeAxis_le j) hm
     (R.eps_lt_margin 1).2).elim fun Tm hT => ?_
   have hm0 : 0 < 1 / (2 * gafGraphOmega) - Ξ 1 / 3 := by
@@ -388,8 +388,8 @@ section
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem slim_rank_small {δ Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
     (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hCu : Cu ≤ 3 * Ω) (he : e ≤ 1) (hδ : δ ≤ 1 / 512) :
@@ -527,7 +527,7 @@ theorem slim_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   have hΞ0 := (C.numbers.1 2).1
   have hQ := (O.ambient_value_deriv hx hz).2.2
   obtain ⟨Tm, hQT, hTdim, hcof⟩ :=
-    _root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe O ⟨_, hx⟩ hz
+    _root_.DifferentialGeometry.Geometry.Metric.CloudManifold.ambient_tangent_coframe O ⟨_, hx⟩ hz
       (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
       (norm_slimCoord_le j) hm (R.eps_lt_margin 2).2
   have hm0 : 0 < 1 / (2 * gafGraphOmega) - Ξ 2 / 3 := by
@@ -685,8 +685,8 @@ end
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

@@ -13,27 +13,27 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 def HasConformalMinimizingSmoothInteriorDisk
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q) : Prop :=
-  ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q) : Prop :=
+  ∃ u : MinimalSurface.Plateau.PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q),
     u.IsConformal g ∧ u.IsHarmonic g ∧
-      IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
+      MinimalSurface.Plateau.IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
       IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      ∀ v : SmoothDisk (I := I) (Q := Q),
+      ∀ v : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
         (∀ theta, v.map (diskBoundary theta) = γ theta) →
           diskArea g u.map ≤ diskArea g v.map
 
 def HasMinimizingConformalInteriorDisk
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q) : Prop :=
-  ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q) : Prop :=
+  ∃ u : MinimalSurface.Plateau.PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q),
     u.IsConformal g ∧ u.IsHarmonic g ∧
-      IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
+      MinimalSurface.Plateau.IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
       IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
       ∀ v : DiskCompetitor g γ.toContinuousLoop,
         diskArea g u.map ≤ diskArea g v.1.map
@@ -41,26 +41,26 @@ def HasMinimizingConformalInteriorDisk
 variable [boundarylessI : I.Boundaryless] [t2Q : T2Space Q] [compactQ : CompactSpace Q]
 
 theorem hasConformalMinimizingSmoothInteriorDisk_of_minimizingConformalInteriorDisk
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (h : HasMinimizingConformalInteriorDisk (I := I) (Q := Q) g γ) :
     HasConformalMinimizingSmoothInteriorDisk (I := I) (Q := Q) g γ := by
   obtain ⟨u, hconf, hharm, htrace, hfinite, hmin⟩ := h
   exact ⟨u, hconf, hharm, htrace, hfinite,
-    smoothDisk_minimization_of_lipschitzDisk_minimization g
-      (lipschitzDisk_minimization_of_diskCompetitor_minimization g hmin)⟩
+    MinimalSurface.Plateau.smoothDisk_minimization_of_lipschitzDisk_minimization g
+      (MinimalSurface.Plateau.lipschitzDisk_minimization_of_diskCompetitor_minimization g hmin)⟩
 
 omit boundarylessI t2Q compactQ in
 theorem hasMinimizingConformalInteriorDisk_of_hasConformalMinimizingInteriorDisk
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
-    (h : HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ) :
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (h : MinimalSurface.Plateau.HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ) :
     HasMinimizingConformalInteriorDisk (I := I) (Q := Q) g γ := by
   obtain ⟨u, hconf, hharm, htrace, hfinite, hmin, _⟩ := h
   exact ⟨u, hconf, hharm, htrace, hfinite,
-    diskCompetitor_minimization_of_lipschitzDisk_minimization g hmin⟩
+    MinimalSurface.Plateau.diskCompetitor_minimization_of_lipschitzDisk_minimization g hmin⟩
 
 omit boundarylessI t2Q compactQ in
 theorem minimizingConformalInteriorDisk_of_hasConformalMinimizingSmoothInteriorDisk
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hdensity : PlateauDiskDensity (I := I) (Q := Q) g γ.toContinuousLoop)
     (h : HasConformalMinimizingSmoothInteriorDisk (I := I) (Q := Q) g γ) :
     HasMinimizingConformalInteriorDisk (I := I) (Q := Q) g γ := by
@@ -70,68 +70,68 @@ theorem minimizingConformalInteriorDisk_of_hasConformalMinimizingSmoothInteriorD
   exact ge_of_tendsto' hlim fun j => hminS (wj j) (htrj j)
 
 theorem hasMinimizingConformalInteriorDisk_of_smoothInteriorDisk_of_density
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hdensity : PlateauDiskDensity (I := I) (Q := Q) g γ.toContinuousLoop)
     (h : HasConformalMinimizingSmoothInteriorDisk (I := I) (Q := Q) g γ) :
-    HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ := by
+    MinimalSurface.Plateau.HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ := by
   obtain ⟨u, hconf, hharm, htrace, hfinite, hmin⟩ :=
     minimizingConformalInteriorDisk_of_hasConformalMinimizingSmoothInteriorDisk
       g γ hdensity h
   exact ⟨u, hconf, hharm, htrace, hfinite,
-    lipschitzDisk_minimization_of_diskCompetitor_minimization g hmin,
-    smoothDisk_minimization_of_lipschitzDisk_minimization g
-      (lipschitzDisk_minimization_of_diskCompetitor_minimization g hmin)⟩
+    MinimalSurface.Plateau.lipschitzDisk_minimization_of_diskCompetitor_minimization g hmin,
+    MinimalSurface.Plateau.smoothDisk_minimization_of_lipschitzDisk_minimization g
+      (MinimalSurface.Plateau.lipschitzDisk_minimization_of_diskCompetitor_minimization g hmin)⟩
 
 theorem hasConformalMinimizingInteriorDisk_iff_smoothCompetitors_of_density
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (hdensity : PlateauDiskDensity (I := I) (Q := Q) g γ.toContinuousLoop) :
-    HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ ↔
+    MinimalSurface.Plateau.HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ ↔
       HasConformalMinimizingSmoothInteriorDisk (I := I) (Q := Q) g γ :=
    ⟨fun h => hasConformalMinimizingSmoothInteriorDisk_of_minimizingConformalInteriorDisk g γ
       (hasMinimizingConformalInteriorDisk_of_hasConformalMinimizingInteriorDisk g γ h),
     hasMinimizingConformalInteriorDisk_of_smoothInteriorDisk_of_density g γ hdensity⟩
 
 theorem hasConformalMinimizingInteriorDisk_of_minimizingConformalInteriorDisk
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (h : HasMinimizingConformalInteriorDisk (I := I) (Q := Q) g γ) :
-    HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ := by
+    MinimalSurface.Plateau.HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ := by
   obtain ⟨u, hconf, hharm, htrace, hfinite, hmin⟩ := h
   exact ⟨u, hconf, hharm, htrace, hfinite,
-    lipschitzDisk_minimization_of_diskCompetitor_minimization g hmin,
-    smoothDisk_minimization_of_lipschitzDisk_minimization g
-      (lipschitzDisk_minimization_of_diskCompetitor_minimization g hmin)⟩
+    MinimalSurface.Plateau.lipschitzDisk_minimization_of_diskCompetitor_minimization g hmin,
+    MinimalSurface.Plateau.smoothDisk_minimization_of_lipschitzDisk_minimization g
+      (MinimalSurface.Plateau.lipschitzDisk_minimization_of_diskCompetitor_minimization g hmin)⟩
 
 theorem hasConformalMinimizingInteriorDisk_iff_minimizingConformalInteriorDisk
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q) :
-    HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ ↔
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q) :
+    MinimalSurface.Plateau.HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ ↔
       HasMinimizingConformalInteriorDisk (I := I) (Q := Q) g γ :=
   ⟨hasMinimizingConformalInteriorDisk_of_hasConformalMinimizingInteriorDisk g γ,
     hasConformalMinimizingInteriorDisk_of_minimizingConformalInteriorDisk g γ⟩
 
 theorem exists_conformal_harmonic_minimizing_disk_of_minimizingConformalInteriorDisk
-    (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3) (γ : RegularLoop I Q)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))
-    (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → Q))
-    (himm : ∀ t : ℝ, loopVelocity (I := I) γ.toContinuousLoop t ≠ 0)
+    (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ.toContinuousLoop))
+    (hemb : Topology.IsEmbedding (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q))
+    (himm : ∀ t : ℝ, DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := I) γ.toContinuousLoop t ≠ 0)
     (h : HasMinimizingConformalInteriorDisk (I := I) (Q := Q) g γ) :
-    ∃ u : SmoothDisk (I := I) (Q := Q), ∃ σ : SmoothWeaklyMonotoneCircleMap,
+    ∃ u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q), ∃ σ : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap,
       (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧ u.IsConformal g ∧ u.IsHarmonic g ∧
-      ∀ v : SmoothDisk (I := I) (Q := Q),
+      ∀ v : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
         (∀ θ, v.map (diskBoundary θ) = γ θ) →
           diskArea g u.map ≤ diskArea g v.map :=
-  exists_conformal_harmonic_minimizing_disk_of_hasConformalMinimizingInteriorDisk g hdim γ hγ hemb himm
+  MinimalSurface.Plateau.exists_conformal_harmonic_minimizing_disk_of_hasConformalMinimizingInteriorDisk g hdim γ hγ hemb himm
     (hasConformalMinimizingInteriorDisk_of_minimizingConformalInteriorDisk g γ h)
 
 theorem exists_conformal_harmonic_minimizing_disk_of_smoothInteriorDisk_and_density
-    (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3) (γ : RegularLoop I Q)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))
-    (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → Q))
-    (himm : ∀ t : ℝ, loopVelocity (I := I) γ.toContinuousLoop t ≠ 0)
+    (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ.toContinuousLoop))
+    (hemb : Topology.IsEmbedding (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q))
+    (himm : ∀ t : ℝ, DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := I) γ.toContinuousLoop t ≠ 0)
     (hdensity : PlateauDiskDensity (I := I) (Q := Q) g γ.toContinuousLoop)
     (h : HasConformalMinimizingSmoothInteriorDisk (I := I) (Q := Q) g γ) :
-    ∃ u : SmoothDisk (I := I) (Q := Q), ∃ σ : SmoothWeaklyMonotoneCircleMap,
+    ∃ u : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q), ∃ σ : MinimalSurface.Plateau.SmoothWeaklyMonotoneCircleMap,
       (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧ u.IsConformal g ∧ u.IsHarmonic g ∧
-      ∀ v : SmoothDisk (I := I) (Q := Q),
+      ∀ v : MinimalSurface.Plateau.SmoothDisk (I := I) (Q := Q),
         (∀ θ, v.map (diskBoundary θ) = γ θ) →
           diskArea g u.map ≤ diskArea g v.map :=
   exists_conformal_harmonic_minimizing_disk_of_minimizingConformalInteriorDisk g hdim γ hγ hemb himm
@@ -158,4 +158,4 @@ theorem hasConformalMinimizingSmoothInteriorDisk_constLoops_of_analytic
     g (regularLoopConst (I := I) (Q := Q) q)
     (hasMinimizingConformalInteriorDisk_constLoops_of_analytic g q hharm hfinite)
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea

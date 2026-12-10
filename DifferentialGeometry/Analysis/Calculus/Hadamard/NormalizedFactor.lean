@@ -43,9 +43,9 @@ theorem contDiffOn_hadamardFactor_param
       (hasDerivAt_const p.2 p.1).prodMk (hasDerivAt_id p.2)
     have hdif := (hf.contDiffAt ((hS.prod hU).mem_nhds hp)).differentiableAt (by simp)
     exact (hdif.hasFDerivAt.comp_hasDerivAt p.2 hd).deriv
-  have hint := DifferentialGeometry.Integral.contDiffOn_radialIntegral_joint (⊤ : ℕ∞) 0
+  have hint := DifferentialGeometry.Analysis.Integration.contDiffOn_radialIntegral_joint (⊤ : ℕ∞) 0
     hS hU hstar (f := fun p r => deriv (fun t => f (p, t)) r) hder
-  simpa only [hadamardFactor, DifferentialGeometry.Integral.radialIntegral,
+  simpa only [hadamardFactor, DifferentialGeometry.Analysis.Integration.radialIntegral,
     sub_zero, zero_add, smul_eq_mul, pow_zero, one_smul] using hint
 
 omit [CompleteSpace F] in
@@ -59,17 +59,17 @@ theorem contDiff_hadamardFactor_param
     exact deriv_snd_eq_fderiv f hf p
   have hshift : ContDiff ℝ ∞ (fun p : E × ℝ => deriv (fun t => f (p.1, t)) (a + p.2)) :=
     hder.comp (contDiff_fst.prodMk (contDiff_const.add contDiff_snd))
-  have hint := DifferentialGeometry.Integral.contDiffOn_radialIntegral_joint (⊤ : ℕ∞) 0
+  have hint := DifferentialGeometry.Analysis.Integration.contDiffOn_radialIntegral_joint (⊤ : ℕ∞) 0
     isOpen_univ isOpen_univ (starConvex_univ (𝕜 := ℝ) (x := (0 : ℝ)))
     (f := fun p r => deriv (fun t => f (p, t)) (a + r)) hshift.contDiffOn
   have hint' : ContDiff ℝ ∞
-      (fun p : E × ℝ => DifferentialGeometry.Integral.radialIntegral 0
+      (fun p : E × ℝ => DifferentialGeometry.Analysis.Integration.radialIntegral 0
         (fun r => deriv (fun t => f (p.1, t)) (a + r)) p.2) := by
     simpa only [univ_prod_univ, contDiffOn_univ] using hint
   have hfinal := hint'.comp (contDiff_fst.prodMk (contDiff_snd.sub (contDiff_const (c := a))))
-  change ContDiff ℝ ∞ (fun p : E × ℝ => DifferentialGeometry.Integral.radialIntegral 0
+  change ContDiff ℝ ∞ (fun p : E × ℝ => DifferentialGeometry.Analysis.Integration.radialIntegral 0
     (fun r => deriv (fun t => f (p.1, t)) (a + r)) (p.2 - a)) at hfinal
-  simpa only [DifferentialGeometry.Integral.radialIntegral, hadamardFactor,
+  simpa only [DifferentialGeometry.Analysis.Integration.radialIntegral, hadamardFactor,
     pow_zero, one_smul, smul_eq_mul] using hfinal
 
 theorem hadamardFactor_zero (f : ℝ → F) :
@@ -108,7 +108,6 @@ noncomputable section
 
 open Set Filter
 open scoped ContDiff Topology
-open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Analysis.Calculus.Hadamard
 

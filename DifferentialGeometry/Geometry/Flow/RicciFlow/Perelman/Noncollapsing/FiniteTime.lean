@@ -5,6 +5,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerBound.InteriorTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedVolumeLimit
 
+open DifferentialGeometry.Analysis.TimeInterval
+open DifferentialGeometry.RicciFlow.Noncollapsing
+open DifferentialGeometry.Geometry.Metric.SolutionBasic
+
 @[expose] public section
 
 noncomputable section
@@ -14,8 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Set
 open scoped ContDiff _root_.Manifold
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open MeasureTheory
 
 universe u uE uH
@@ -75,14 +78,14 @@ theorem no_local_collapsing
         simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_smul] using
           hmeasure Set.univ
       _ = B.volume := by
-        simp only [FlowMetricBall.volume, volumeMeasureOn_eq_metric,
+        simp only [FlowMetricBall.volume, Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric,
           hset]
   let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : MetricSpace M := TopologicalSpace.metrizableSpaceMetric M
   let : T2Space (TangentBundle I M) := inferInstance
   obtain ⟨tauE, kappaE, htauE, htauEomega, hkappaE, hearly⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.family_vol_low
+    DifferentialGeometry.Geometry.Comparison.Volume.Family.family_vol_low
       (I := I) (M := M) (rho := rho) h0omega S.metric hS.smoothMetric
   let a₀ : Real := tauE / 4
   let a : Real := tauE / 2
@@ -172,7 +175,7 @@ theorem no_local_collapsing
     have hvol' : ENNReal.ofReal kappaE *
         ENNReal.ofReal B.radius ^ Module.finrank Real E ≤ B.volume := by
       simpa only [FlowMetricBall.volume, FlowMetricBall.set,
-        FlowMetricBall.setAt, volumeMeasureOn_eq_metric,
+        FlowMetricBall.setAt, Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric,
         SolutionFamily.family_metric] using hvol
     exact (mul_le_mul'
       (ENNReal.ofReal_le_ofReal (min_le_left kappaE kappaL)) le_rfl).trans hvol'

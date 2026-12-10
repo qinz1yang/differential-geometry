@@ -32,18 +32,18 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Soul
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -132,7 +132,7 @@ theorem exists_outward_field_two_targets_finite [NeZero (Module.finrank ℝ E)]
   refine ⟨A₀, A₁, hA₀, hA₀₁, hSball, Xf, ?_, fun q => ?_, fun q hq => ?_, fun q hq u hu => ?_⟩
   · exact ContMDiff.smul_section (f := fun x => χ x) (s := V) χ.contMDiff hVs
   · change g.inner q (χ q • V q) (χ q • V q) < 4
-    rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self]
+    rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self]
     have h0 := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g q (V q)
     have hR := hVR q
     obtain ⟨hc0, hc1⟩ := hχI q
@@ -168,18 +168,18 @@ theorem exists_two_target_outward_field
       ∃ α B : ℝ, 0 < α ∧ 0 < B ∧ ∃ U : Set M', IsOpen U ∧
         {q | A₁ ≤ dist p q ∧ dist p q ≤ A₁ + 1} ⊆ U ∧ IsCompact (closure U) ∧
         ∀ q ∈ closure U, g.inner q (X q) (X q) ≤ B ^ 2 ∧
-          ∀ v ∈ DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections (I := I') g hEnorm p q, g.inner q (X q) v ≤ -(2 * α) := by
+          ∀ v ∈ DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections (I := I') g hEnorm p q, g.inner q (X q) v ≤ -(2 * α) := by
   obtain ⟨A₀, A₁, hA₀, hA₀₁, hSball, X, -, hX0, hX⟩ :=
     DifferentialGeometry.Geometry.Comparison.Soul.exists_smooth_outward_field_two_targets
       (I := I') g hEnorm hsec p
-      (DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall (I := I') g hEnorm p 1)
+      (DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall (I := I') g hEnorm p 1)
   have hA₁ : 0 < A₁ := hA₀.trans hA₀₁
   let C₀ : Set M' := {q | A₁ ≤ dist p q ∧ dist p q ≤ A₁ + 1}
   have hC₀closed : IsClosed C₀ :=
     (isClosed_le continuous_const (continuous_const.dist continuous_id)).inter
       (isClosed_le (continuous_const.dist continuous_id) continuous_const)
   have hC₀ : IsCompact C₀ :=
-    (DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall (I := I') g hEnorm p (A₁ + 1)).of_isClosed_subset hC₀closed
+    (DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall (I := I') g hEnorm p (A₁ + 1)).of_isClosed_subset hC₀closed
       (fun q hq => by rw [mem_closedBall, dist_comm]; exact hq.2)
   have hC₀n : C₀ ⊆ ball p (A₁ + 2) \ {p} := by
     intro q hq
@@ -224,4 +224,4 @@ theorem exists_outward_field_point_margin_finite [NeZero (Module.finrank ℝ E)]
   rw [← h4]
   exact Real.sqrt_le_sqrt (hX4 q).le
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H]
@@ -132,4 +132,4 @@ theorem exists_extension_by_identity (Φ : PartialDiffeomorph I I M M n)
         (contMDiffOn_id.congr hGi) Φ.open_target hV }
   exact ⟨Ψ, rfl, rfl, hF, hFi, hG, hGi⟩
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

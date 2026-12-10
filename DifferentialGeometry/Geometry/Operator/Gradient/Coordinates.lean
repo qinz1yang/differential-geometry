@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff BigOperators Topology
 namespace DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -47,7 +47,7 @@ theorem inner_gradFun_eq_chartInvGram_sum
   · by_cases hh : MDifferentiableAt I 𝓘(ℝ, ℝ) h x
     · rw [inner_gradFun, ← gradChartLocal_eq_gradFun g α hh hx hxint]
       change (mfderiv I 𝓘(ℝ, ℝ) f x) (∑ i : Fin (Module.finrank ℝ E),
-        gradChartCoeff g α h i x • chartBasisVecFiber α i x) = _
+        gradChartCoeff g α h i x • Coordinates.Frame.chartBasisVecFiber α i x) = _
       rw [map_sum]
       apply Finset.sum_congr rfl
       intro i _

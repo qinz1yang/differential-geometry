@@ -173,7 +173,7 @@ theorem productTangentBasis_orientation_map {E E' F F' : Type*}
     prodBasis_reindex_map b c A B]
 
 set_option backward.isDefEq.respectTransparency false in
-theorem Diffeomorph.prodCongr_preservesOrientation
+theorem Topology.Manifold.Diffeomorph.prodCongr_preservesOrientation
     {E E' F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -336,7 +336,7 @@ theorem productOrientation_opposite_opposite {E E' H H' M N : Type*} [NormedAddC
   rw [← DifferentialGeometry.productOrientation_right_opposite, ← productOrientation_opposite,
     ManifoldOrientation.opposite_opposite]
 
-theorem Diffeomorph.prodCongr_preservesOrientation_opposite
+theorem Topology.Manifold.Diffeomorph.prodCongr_preservesOrientation_opposite
     {E E' F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [NormedAddCommGroup F] [NormedSpace ℝ F]

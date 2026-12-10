@@ -64,7 +64,7 @@ theorem exists_band_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] 
       hK (subset_univ _) Y hY.contMDiffOn hpos
   have hΦ0' : ∀ x, Φ 0 x = x := fun x => by rw [hΦ0]; rfl
   have hrega : ∀ x, f x = a → ¬ IsCriticalPointAt I f x :=
-    not_isCriticalPointAt_of_vertical_chart hf hk hj hvert hlevel
+    Collar.not_isCriticalPointAt_of_vertical_chart hf hk hj hvert hlevel
   have hregband : ∀ x, f x ∈ Icc a b → ¬ IsCriticalPointAt I f x := by
     intro x hx hcrit
     have h := hpos x hx
@@ -82,7 +82,7 @@ theorem exists_band_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] 
   have hregg : ∀ x, g x = 0 → ¬ IsCriticalPointAt I g x := fun x hx =>
     DifferentialGeometry.Morse.bandDefiningFunction_regular hab ((hf x).mdifferentiableAt (by simp)) hx
       (hregband x ((hgband x).mp hx.le))
-  obtain ⟨σ⟩ := nonempty_diffeomorph_levelSet_of_vertical_chart hdim hf hrega hk hj hjinj hjd
+  obtain ⟨σ⟩ := Collar.nonempty_diffeomorph_levelSet_of_vertical_chart hdim hf hrega hk hj hjinj hjd
     hvert hcross hlevel
   rw [← DifferentialGeometry.Morse.sublevel_bandDefiningFunction f hab.le]
   let _ : ChartedSpace (MorseModel m) (LevelSetSpace f a) :=
@@ -248,7 +248,7 @@ theorem exists_band_diffeomorph_of_interior_vertical_chart [T2Space M] [SigmaCom
       image_univ]
     exact e.surjective.range_eq
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   have hval₀ : ContMDiff 𝓘(ℝ, E) I ∞ (Subtype.val : U → M) :=
     contMDiff_intrinsicInterior_val I ∞ (show (∞ : ℕ∞ω) ≠ 0 from by simp)
   have hval : ContMDiff IJ I ∞ (Subtype.val : U → M) := by

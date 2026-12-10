@@ -14,18 +14,18 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -36,7 +36,7 @@ omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem exists_lipschitzWith_of_contMDiff_hasCompactSupport (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) [ConnectedSpace M] {ψ : M → ℝ} (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ)
     (hcs : HasCompactSupport ψ) : ∃ K : ℝ≥0, LipschitzWith K ψ := by
-  obtain ⟨K, hK⟩ := exists_lipschitz_constant_of_smooth_compact_support g
+  obtain ⟨K, hK⟩ := Operator.Gradient.exists_lipschitz_constant_of_smooth_compact_support g
     (riemannianMetricComplete_of_isMetricNorm g hEnorm) hψ hcs
   refine ⟨K, fun x y => ?_⟩
   have h := hK x y
@@ -61,7 +61,7 @@ theorem exists_smoothing_of_local_approximations (g : SmoothRiemannianMetric I M
       fun x => (IsEmpty.false x).elim, fun x _ => rfl, fun x => (IsEmpty.false x).elim,
       fun x => (IsEmpty.false x).elim⟩
   have : ConnectedSpace M := connectedSpace_of_riemannian g hEnorm
-  have : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
+  have : ProperSpace M := ⟨Exponential.soul_isCompact_closedBall (I := I) g hEnorm⟩
   choose! W hWo hbW hWU hWc happ using hloc
   obtain ⟨C', hC'c, hCC', hC'U⟩ := exists_compact_between hC hU hCU
   obtain ⟨t, ht⟩ := hC'c.elim_finite_subcover (fun b : U => W b) (fun b => hWo b b.2)
@@ -243,4 +243,4 @@ theorem exists_smoothing_of_local_approximations (g : SmoothRiemannianMetric I M
     have := hL.dist_le_mul x y
     rwa [Real.dist_eq, Real.coe_toNNReal _ (by positivity)] at this
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

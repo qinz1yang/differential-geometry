@@ -24,7 +24,7 @@ open Bundle Set Filter Function Module Metric
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
+namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
@@ -106,7 +106,7 @@ theorem rp_projection_neg (x : S3) : rpGroup.projection (-x) = rpGroup.projectio
   rw [SphericalSpaceFormGroup.projection_eq_iff]
   refine ⟨⟨LinearIsometryEquiv.neg ℝ, antipodal_neg_mem⟩, ?_⟩
   apply Subtype.ext
-  simp [DifferentialGeometry.Geometry.sphereDiffeo_coe]
+  simp [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
 
 theorem eq_or_eq_neg_of_rp_projection_eq {x y : S3} (h : rpGroup.projection x = rpGroup.projection y) :
     y = x ∨ y = -x := by
@@ -115,12 +115,12 @@ theorem eq_or_eq_neg_of_rp_projection_eq {x y : S3} (h : rpGroup.projection x = 
   · left
     rw [← hγ]
     apply Subtype.ext
-    rw [DifferentialGeometry.Geometry.sphereDiffeo_coe, h1]
+    rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, h1]
     rfl
   · right
     rw [← hγ]
     apply Subtype.ext
-    rw [DifferentialGeometry.Geometry.sphereDiffeo_coe, h1]
+    rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, h1]
     rfl
 
 def rpUp (q : rpGroup.Orbit) : projectiveThreeSpaceLift.{u}.Carrier :=
@@ -421,7 +421,7 @@ theorem contMDiffAt_projInvMap (ν : S2 → TotalSpace F V)
   have hm : ContMDiffAt (𝓡 3) (IB.prod 𝓘(ℝ, F)) ∞
       (fun x : S3 => rankOneParam ν (unitS2 (e4Head (x : E4)), (x : E4) 3 / ‖e4Head (x : E4)‖))
       x :=
-    (DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul _).comp x
+    (DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul _).comp x
       (ht.prodMk ((hν _).comp x hu))
   have hcont : Continuous fun x : S3 => e4Head (x : E4) := hhead.continuous
   have hs : ContMDiffAt (𝓡 3) (IB.prod 𝓘(ℝ, F)) ∞ (projSphereMap ν) x := by
@@ -488,4 +488,4 @@ theorem abs_coord_le_one_of_bandFn_le {x : S3}
   rw [abs_div, abs_of_pos hn, div_le_one hn, ← sq_le_sq₀ (abs_nonneg _) hn.le, sq_abs]
   linarith
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
+end DifferentialGeometry.Geometry.Collapse.ZeroModel

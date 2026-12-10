@@ -7,13 +7,12 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter Topology Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem agrees_cast {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
+theorem agrees_cast {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
     {Hm : Type*} [TopologicalSpace Hm] {T₀ : ℝ}
     {m : ∀ t : ℝ, T₀ ≤ t → Hm → (postStage T t).Carrier} {N : ℕ} {J : Set ℝ} {U : Set Hm}
     {Fs Ls : Fin ((T.history N).eventCount + 1)} {hFL : Fs ≤ Ls}
@@ -27,7 +26,7 @@ theorem agrees_cast {P : OrientedThreeStage.{u}} {g : P.Metric} (T : Observation
   subst hj
   exact (carrierHomeo_eq_of_heq _ _ _ (D.agrees u hu y hy).symm).symm
 
-theorem exists_event_split (H : ObservedHistory.{u}) {τ : ℝ} (hτ0 : 0 < τ) (h0 : 0 ≤ τ)
+theorem exists_event_split (H : EventData.ObservedHistory.{u}) {τ : ℝ} (hτ0 : 0 < τ) (h0 : 0 ≤ τ)
     (h1 : τ ≤ H.horizon) (k : Fin (H.eventCount + 1)) (hk : H.time k = τ) :
     ∃ j : Fin H.eventCount, H.time j.succ = τ ∧ H.activeStage ⟨τ, h0, h1⟩ = j.succ ∧
       ∀ (t : ℝ) (h0' : 0 ≤ t) (h1' : t ≤ H.horizon), H.time j.castSucc < t → t < τ →

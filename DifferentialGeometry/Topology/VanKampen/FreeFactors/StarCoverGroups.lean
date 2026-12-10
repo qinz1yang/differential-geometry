@@ -9,7 +9,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry.Topology
+open Set
 open DifferentialGeometry.Topology.VanKampen
 universe u v
 namespace DifferentialGeometry.Topology

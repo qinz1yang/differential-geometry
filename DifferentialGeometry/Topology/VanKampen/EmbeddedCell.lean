@@ -17,9 +17,8 @@ open scoped ContinuousMap Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
-open DifferentialGeometry.Topology
 
 instance cellInteriorNonempty (n : ℕ) : Nonempty (CellInterior n) :=
   ⟨⟨0, by simp⟩⟩
@@ -154,7 +153,7 @@ theorem connectedSpace_embeddedCellComplement
     ConnectedSpace (embeddedCellComplement c) := by
   rw [connectedSpace_iff_connectedComponent]
   let z₀ : embeddedCellComplement c :=
-    embeddedCellBoundaryMap c hc DifferentialGeometry.Topology.CellAttachment.cellBoundaryThreeNorth
+    embeddedCellBoundaryMap c hc DifferentialGeometry.Topology.VanKampen.cellBoundaryThreeNorth
   refine ⟨z₀, Set.eq_univ_of_forall fun x => ?_⟩
   by_contra hx
   have hne : connectedComponent x ≠ connectedComponent z₀ := by
@@ -165,10 +164,10 @@ theorem connectedSpace_embeddedCellComplement
   have hdisj : Disjoint (connectedComponent x) (connectedComponent z₀) :=
     connectedComponent_disjoint hne
   let _ : SimplyConnectedSpace (CellBoundary 3) :=
-    DifferentialGeometry.Topology.CellAttachment.simplyConnectedSpace_cellBoundaryThree
+    DifferentialGeometry.Topology.VanKampen.simplyConnectedSpace_cellBoundaryThree
   have hboundary : Set.range (embeddedCellBoundaryMap c hc) ⊆ connectedComponent z₀ :=
     (isPreconnected_range (continuous_embeddedCellBoundaryMap c hc hcont)).subset_connectedComponent
-      ⟨DifferentialGeometry.Topology.CellAttachment.cellBoundaryThreeNorth, rfl⟩
+      ⟨DifferentialGeometry.Topology.VanKampen.cellBoundaryThreeNorth, rfl⟩
   let C : Set M := Subtype.val '' connectedComponent x
   have hCrange : C ⊆ (Set.range c)ᶜ := by
     rintro y ⟨q, hqC, rfl⟩ ⟨d, hd⟩
@@ -244,7 +243,7 @@ theorem fundamentalGroup_embeddedCellComplementInclusion_bijective
       (FundamentalGroup.map (embeddedCellComplementInclusion c) x) :=
   @DifferentialGeometry.Topology.fundamental_group_embedded_cell_complement_inclusion_bijective
     3 (by norm_num) M _ _ c hc hcont hopen
-    (show PathConnectedSpace (DifferentialGeometry.Topology.EmbeddedCell.embeddedCellComplement c) from
+    (show PathConnectedSpace (DifferentialGeometry.Topology.Manifold.embeddedCellComplement c) from
       ‹PathConnectedSpace (embeddedCellComplement c)›) x
 
 noncomputable def fundamentalGroupEmbeddedCellComplementEquiv
@@ -357,4 +356,4 @@ theorem fundamentalGroupEmbeddedCellComplementEquivOfSmoothEmbedding_toMonoidHom
       FundamentalGroup.map (embeddedCellComplementInclusion c) x := by
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

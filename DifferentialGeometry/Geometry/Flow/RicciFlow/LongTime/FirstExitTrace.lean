@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaF
 
 public section
 
-open DifferentialGeometry.Analysis.Order
 
 set_option autoImplicit false
 
@@ -18,30 +17,31 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (haS : aSeed ≤ a) (haσ : a ≤ σ) (hσT : σ ≤ Tn)
     {z : (H.stageAt σ).Carrier}
-    (A : BackwardPointTrace H (H.activeStage a) (H.activeStage σ) (H.activeStage_mono haσ) z)
+    (A : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage σ) (H.activeStage_mono haσ) z)
     (hUSCtop : (σ : ℝ) = H.horizon → ∀ (hfT : H.time (Fin.last H.eventCount) < H.horizon)
       (p q : (H.stage (Fin.last H.eventCount)).Carrier) (X' : ℝ≥0∞),
       riemannianEDistOf ((H.finalSlab hfT).flow.metric σ) p q < X' →
       ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ (σ : ℝ),
         riemannianEDistOf ((H.finalSlab hfT).flow.metric s') p q < X')
     {ℓ : ℝ} (hℓ : 0 < ℓ) {X : ℝ≥0∞}
-    {q : CutoffParameters} {T₀ : ℝ} (hT₀ : T₀ ≤ (a : ℝ))
-    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q)
+    {q : Surgery.Topology.CutoffParameters} {T₀ : ℝ} (hT₀ : T₀ ≤ (a : ℝ))
+    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e q)
     (hOld : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ →
       (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcan : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b,
       ((records e he).static b).hasCanonicalWindow)
-    (hacc : q.modelAccuracy ≤ 1 / 2) (hDm : StandardCap.transitionEnd + 10 < q.modelRadius)
+    (hacc : q.modelAccuracy ≤ 1 / 2) (hDm : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < q.modelRadius)
     (hprotC : ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
         (h2 : e.succ ≤ H.activeStage Tn) (h3 : H.activeStage a ≤ e.castSucc)
         (h4 : e.succ ≤ H.activeStage σ) (he : T₀ ≤ H.time e.succ),
@@ -53,10 +53,10 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
             X) → ∀ b,
         seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
             ((records e he).static b).window ''
-              {w : standardCapWindow q.modelRadius | ‖w.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+              {w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖w.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
           A.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
             ((records e he).static b).window ''
-              {w : standardCapWindow q.modelRadius | ‖w.val‖ ≤ StandardCap.transitionEnd + 10})
+              {w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖w.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hRicC : ∀ (k : Fin (H.eventCount + 1)) (hka : H.activeStage a ≤ k)
         (hkσ : k ≤ H.activeStage σ) (t : ℝ), H.time k < t →
         (∀ e : Fin H.eventCount, k = e.castSucc → t < H.time e.succ) → (a : ℝ) < t → t < σ →
@@ -66,7 +66,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
                 (H.activeStage_mono (hvσ.trans hσT)))
               (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvσ)) <
             X) →
-        ∀ w : (H.stage k).Carrier, ∀ ξ : TangentSpace ThreeModel w,
+        ∀ w : (H.stage k).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel w,
           (riemannianEDistOf (H.stageMetric k t)
               (seedTrace.point k ((H.activeStage_mono haS).trans hka)
                 (hkσ.trans (H.activeStage_mono hσT))) w < ENNReal.ofReal ℓ ∨
@@ -209,7 +209,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
               (seedTrace.point (Fin.last H.eventCount) g1 g2)
               (A.point (Fin.last H.eventCount) g3 g4) < X := by
           rcases hsH'.lt_or_eq with hsH | hsH
-          · exact edist_lt_near_left (H.finalSlab hfT).flow
+          · exact LongTime.Local.edist_lt_near_left (H.finalSlab hfT).flow
               (H.finalSlab hfT).equation hlo
               (fun r hr => ⟨hlo1.trans_le hr.1, hr.2.trans_lt hsH⟩) _ _ hX
           · have hsσ : s = (σ : ℝ) := le_antisymm hs.2 (hsH ▸ σ.2.2)
@@ -243,7 +243,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
             (seedTrace.point e.castSucc g1 g2) (A.point e.castSucc g3 g4) < X := by
           rw [← hfin s hs.1.le hlte.le le_rfl, hfv v hav hvσ]
           exact hfs
-        obtain ⟨s₁, hlo₁, hs₁, hnear⟩ := edist_lt_near_left (H.event e).incoming.flow
+        obtain ⟨s₁, hlo₁, hs₁, hnear⟩ := LongTime.Local.edist_lt_near_left (H.event e).incoming.flow
           (H.event e).incoming.equation hlo
           (fun r hr => ⟨hlo1.trans_le hr.1, hr.2.trans_lt hvs⟩) _ _ hX
         refine ⟨s₁, ⟨(le_max_left _ _).trans hlo₁, hs₁⟩, fun s' hs' => ?_⟩
@@ -317,4 +317,4 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
       · rw [hs'eq, hfv v hav hvσ]
         exact hfs
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

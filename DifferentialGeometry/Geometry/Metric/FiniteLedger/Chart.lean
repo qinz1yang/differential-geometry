@@ -34,10 +34,10 @@ theorem contDiffOn_chart_inner_derivatives {n : ℕ∞ω} {K : ℕ}
         (by exact mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
     ContDiffOn ℝ K b e.target ∧
       ContDiffOn ℝ ((K - 1 : ℕ) : ℕ∞ω)
-        (fun y => DifferentialGeometry.MetricKoszul.raisedKoszulOp (E := E)
+        (fun y => DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.raisedKoszulOp (E := E)
           (b y) (fderiv ℝ b y)) e.target ∧
       ∀ X Y Z W : E, ContDiffOn ℝ ((K - 2 : ℕ) : ℕ∞ω)
-        (fun y => DifferentialGeometry.Analysis.coefficientRm04 b y X Y Z W) e.target := by
+        (fun y => DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b y X Y Z W) e.target := by
   let φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ((K + 1 : ℕ) : ℕ∞ω) :=
     { toPartialEquiv := e.symm.toPartialEquiv
       open_source := e.open_target

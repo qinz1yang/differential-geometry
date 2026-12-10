@@ -11,9 +11,9 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal
@@ -26,7 +26,7 @@ variable {X : Type u} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fi
   [IsManifold (𝓡 3) ∞ X] [T2Space X]
 
 theorem inner_equiv_of_half (G g : SmoothRiemannianMetric (𝓡 3) X) (y : X)
-    (h : metricDerivNorm 0 g G G y ≤ 1 / 2) (v : TangentSpace (𝓡 3) y) :
+    (h : Convergence.metricDerivNorm 0 g G G y ≤ 1 / 2) (v : TangentSpace (𝓡 3) y) :
     (2 : ℝ)⁻¹ * G.inner y v v ≤ g.inner y v v ∧ g.inner y v v ≤ 2 * G.inner y v v := by
   obtain ⟨hl, hu⟩ := inner_bounds_of_metricDerivNorm_le G g y h v
   have h0 := metric_inner_self_nonneg G y v
@@ -36,28 +36,28 @@ theorem inner_equiv_of_half (G g : SmoothRiemannianMetric (𝓡 3) X) (y : X)
   nlinarith only [h0]
 
 theorem sqrt_iterCov_eq_curvDerivNorm (g : SmoothRiemannianMetric (𝓡 3) X) (s : ℕ) (y : X) :
-    Real.sqrt (normSq0S g y (4 + s) (iterCov g 4 (metricRm04 g) s y)) = curvDerivNorm s g y := by
-  unfold curvDerivNorm curvDerivNormSq
-  rw [curvCovDeriv_normSq_eq]
+    Real.sqrt (normSq0S g y (4 + s) (iterCov g 4 (metricRm04 g) s y)) = CurvatureOperator.Derivatives.curvDerivNorm s g y := by
+  unfold CurvatureOperator.Derivatives.curvDerivNorm CurvatureOperator.Derivatives.curvDerivNormSq
+  rw [CurvatureOperator.Derivatives.curvCovDeriv_normSq_eq]
 
 theorem exists_initCurv [BoundarylessManifold (𝓡 3) X] (j : ℕ) (A : ℝ) (hA : 0 ≤ A) :
     ∃ C : ℝ, 0 < C ∧ ∀ (G g : SmoothRiemannianMetric (𝓡 3) X) (x : X),
-      metricDerivNorm 0 g G G x ≤ 1 / 2 → (∀ s ≤ j + 2, metricDerivNorm s g G G x ≤ 1) →
+      Convergence.metricDerivNorm 0 g G G x ≤ 1 / 2 → (∀ s ≤ j + 2, Convergence.metricDerivNorm s g G G x ≤ 1) →
       (∀ s ≤ j, Real.sqrt (normSq0S G x (4 + s) (iterCov G 4 (metricRm04 G) s x)) ≤ A) →
       Real.sqrt (normSq0S g x (4 + j) (iterCov g 4 (metricRm04 g) j x)) ≤ C := by
   obtain ⟨C, hC, hbound⟩ := exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets
     (I := 𝓡 3) (M := X) j 2 (Real.sqrt 3 + 1) A (by norm_num) (by positivity) hA
   refine ⟨C, hC, ?_⟩
   intro G g x h0 hs hR
-  have hjets : ∀ s ≤ j + 2, metricCovDerivNorm s g G x ≤ Real.sqrt 3 + 1 := by
+  have hjets : ∀ s ≤ j + 2, Bounds.metricCovDerivNorm s g G x ≤ Real.sqrt 3 + 1 := by
     intro s hs'
-    have hself : metricCovDerivNorm s G G x ≤ Real.sqrt 3 := by
+    have hself : Bounds.metricCovDerivNorm s G G x ≤ Real.sqrt 3 := by
       cases s with
       | zero =>
         rw [metricCovDerivNorm_self_zero]
         simp
       | succ s => rw [covNorm_self_succ]; exact Real.sqrt_nonneg _
-    have herr : metricDerivNorm s g G G x ≤ 1 := hs s hs'
+    have herr : Convergence.metricDerivNorm s g G G x ≤ 1 := hs s hs'
     exact (covNorm_le_add s g G G x).trans (add_le_add hself herr)
   exact hbound G g x (fun v => inner_equiv_of_half G g x h0 v) hjets hR
 

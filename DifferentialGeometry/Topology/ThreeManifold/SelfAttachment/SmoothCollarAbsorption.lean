@@ -47,13 +47,13 @@ open Set Function Filter
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Topology.SelfAttachment
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
 
 
-def stretchedCollarInterior : TopologicalSpace.Opens (Sphere (n := 3) × ℝ) :=
+def stretchedCollarInterior : TopologicalSpace.Opens (Defs.Sphere (n := 3) × ℝ) :=
   ⟨univ ×ˢ Ioo (1 : ℝ) 2, isOpen_univ.prod isOpen_Ioo⟩
 
-private def radialClosed (p : stretchedCollarInterior) : Sphere (n := 3) × Icc (1 : ℝ) 2 :=
+private def radialClosed (p : stretchedCollarInterior) : Defs.Sphere (n := 3) × Icc (1 : ℝ) 2 :=
   (p.val.1, ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩)
 
 private theorem profile_mem (p : stretchedCollarInterior) :
@@ -87,13 +87,13 @@ private theorem local_comp_open
       (I := J) (J := J) (K := K) (f := (Subtype.val : U → Y)) (g := e) (x := ⟨φ x, hx⟩)
       (by simpa only [Function.comp_def, hext] using hg) (DifferentialGeometry.isLocalDiffeomorph_subtype_val U ⟨φ x, hx⟩)
   have h := hφ.comp K Z hl
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ h
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ h
   filter_upwards [hφ.contMDiffAt.continuousAt (U.isOpen.mem_nhds hx)] with y hy
   exact (he y hy).trans (congrFun hext ⟨φ y, hy⟩).symm
 
-private def profileCylinder : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) (Sphere (n := 3) × ℝ)
-    (Sphere (n := 3) × ℝ) ∞ :=
-  (Diffeomorph.refl (𝓡 2) (Sphere (n := 3)) ∞).prodCongr collarStretchDiffeomorph
+private def profileCylinder : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) (Defs.Sphere (n := 3) × ℝ)
+    (Defs.Sphere (n := 3) × ℝ) ∞ :=
+  (Diffeomorph.refl (𝓡 2) (Defs.Sphere (n := 3)) ∞).prodCongr collarStretchDiffeomorph
 
 private def reflectionOne : ℝ ≃ₘ[ℝ] ℝ where
   toFun r := 1 - r
@@ -103,9 +103,9 @@ private def reflectionOne : ℝ ≃ₘ[ℝ] ℝ where
   contMDiff_toFun := (contDiff_const.sub contDiff_id).contMDiff
   contMDiff_invFun := (contDiff_const.sub contDiff_id).contMDiff
 
-private def lowerCylinder : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) (Sphere (n := 3) × ℝ)
-    (Sphere (n := 3) × ℝ) ∞ :=
-  profileCylinder.trans ((Diffeomorph.refl (𝓡 2) (Sphere (n := 3)) ∞).prodCongr reflectionOne)
+private def lowerCylinder : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) (Defs.Sphere (n := 3) × ℝ)
+    (Defs.Sphere (n := 3) × ℝ) ∞ :=
+  profileCylinder.trans ((Diffeomorph.refl (𝓡 2) (Defs.Sphere (n := 3)) ∞).prodCongr reflectionOne)
 
 private theorem local_lowerCylinder (p : stretchedCollarInterior) :
     IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ (fun p : stretchedCollarInterior =>
@@ -125,7 +125,7 @@ private theorem local_radialChart
     IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (fun q : stretchedCollarInterior => c.chart (Attachment.collarStretch q.val.2 • q.val.1.val)) p := by
   have hp : 0 < Attachment.collarStretch p.val.2 := lt_trans (by norm_num) (profile_mem p).1
-  have hpolar := (Geometry.Riemannian.euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).isLocalDiffeomorphAt
+  have hpolar := (DifferentialGeometry.Geometry.Metric.euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).isLocalDiffeomorphAt
     ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (x := (p.val.1, Attachment.collarStretch p.val.2)) hp
   have hcsrc : Attachment.collarStretch p.val.2 • p.val.1.val ∈ c.chart.source := by
     apply c.closedBall_subset_source
@@ -205,7 +205,7 @@ private theorem lower_local_of_gt (p : stretchedCollarInterior) (hp : 1 < Attach
       exact h)
     (DifferentialGeometry.isLocalDiffeomorph_subtype_val U ⟨p, hp⟩)
 
-private def collarOpen : TopologicalSpace.Opens (Sphere (n := 3) × ℝ) :=
+private def collarOpen : TopologicalSpace.Opens (Defs.Sphere (n := 3) × ℝ) :=
   ⟨univ ×ˢ (ConnectedSumQuotient.collarInterval : Set ℝ),
     isOpen_univ.prod ConnectedSumQuotient.collarInterval.isOpen⟩
 
@@ -256,19 +256,19 @@ private theorem lower_local_of_eq (p : stretchedCollarInterior) (hp : Attachment
         have hs0 : 1 - Attachment.collarStretch (radialClosed q).2 = 0 := by
           change 1 - Attachment.collarStretch q.val.2 = 0
           rw [← he, sub_self]
-        convert (seam_eq c.toBallChart d.toBallChart hcd a.val.toHomeomorph (false, q.val.1)) using 1
-        · apply congrArg (bandInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
+        convert (Defs.seam_eq c.toBallChart d.toBallChart hcd a.val.toHomeomorph (false, q.val.1)) using 1
+        · apply congrArg (Defs.bandInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
           refine Prod.ext (by rfl) ?_
           apply Subtype.ext
           exact hs0
         · symm
-          apply congrArg (coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
+          apply congrArg (Defs.coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
           apply Subtype.ext
           change c.chart q.val.1.val = c.chart ((1 - (1 - Attachment.collarStretch q.val.2)) • q.val.1.val)
           rw [← he]
           simp
       · rw [stretchedLowerCollar_of_gt _ _ _ _ (radialClosed q) hg]
-        apply congrArg (coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
+        apply congrArg (Defs.coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
         apply Subtype.ext
         change c.chart (Attachment.collarStretch q.val.2 • q.val.1.val) =
           c.chart ((1 - (1 - Attachment.collarStretch q.val.2)) • q.val.1.val)
@@ -384,7 +384,7 @@ private theorem upper_local_of_eq (p : stretchedCollarInterior) (hp : Attachment
     by_cases h : Attachment.collarStretch q.val.2 < 1
     · rw [stretchedUpperCollar_of_le _ _ _ _ (radialClosed q) h.le,
         upperCollar_of_neg _ _ _ _ _ (by change Attachment.collarStretch q.val.2 - 1 < 0; linarith)]
-      apply congrArg (bandInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
+      apply congrArg (Defs.bandInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
       refine Prod.ext (by rfl) ?_
       apply Subtype.ext
       change Attachment.collarStretch q.val.2 = 1 + (Attachment.collarStretch q.val.2 - 1)
@@ -394,20 +394,20 @@ private theorem upper_local_of_eq (p : stretchedCollarInterior) (hp : Attachment
       rcases eq_or_lt_of_le hn with he | hg
       · rw [stretchedUpperCollar_of_le _ _ _ _ (radialClosed q) he.symm.le]
         have hs1 : Attachment.collarStretch (radialClosed q).2 = 1 := he.symm
-        convert (seam_eq c.toBallChart d.toBallChart hcd a.val.toHomeomorph (true, a.val.symm q.val.1)) using 1
-        · apply congrArg (bandInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
+        convert (Defs.seam_eq c.toBallChart d.toBallChart hcd a.val.toHomeomorph (true, a.val.symm q.val.1)) using 1
+        · apply congrArg (Defs.bandInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
           refine Prod.ext (by rfl) ?_
           apply Subtype.ext
           exact hs1
         · symm
-          apply congrArg (coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
+          apply congrArg (Defs.coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
           apply Subtype.ext
           change d.chart (a.val (a.val.symm q.val.1)).val =
             d.chart ((1 + (Attachment.collarStretch q.val.2 - 1)) • (a.val (a.val.symm q.val.1)).val)
           rw [← he]
           simp
       · rw [stretchedUpperCollar_of_gt _ _ _ _ (radialClosed q) hg]
-        apply congrArg (coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
+        apply congrArg (Defs.coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
         apply Subtype.ext
         change d.chart (Attachment.collarStretch q.val.2 • q.val.1.val) =
           d.chart ((1 + (Attachment.collarStretch q.val.2 - 1)) • (a.val (a.val.symm q.val.1)).val)
@@ -429,9 +429,9 @@ theorem stretchedUpperCollar_isLocalDiffeomorph :
   · exact upper_local_of_eq s p hp
   · exact upper_local_of_gt s p hp
 
-end DifferentialGeometry.Topology.SelfAttachment
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
 
-namespace DifferentialGeometry.Topology.SelfAttachment
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
   (c d : BallChart 3 (𝓡 3) M)
@@ -472,7 +472,7 @@ omit [T2Space M] in
 private theorem radial_chart_isLocalDiffeomorph (p : stretchedCollarInterior) :
     IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (fun q : stretchedCollarInterior => c.chart (q.val.2 • q.val.1.val)) p := by
-  have hpolar := (Geometry.Riemannian.euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).isLocalDiffeomorphAt
+  have hpolar := (DifferentialGeometry.Geometry.Metric.euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).isLocalDiffeomorphAt
     ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (x := p.val) (lt_trans zero_lt_one p.property.2.1)
   have hsrc : p.val.2 • p.val.1.val ∈ c.chart.source := by
     apply c.closedBall_subset_source
@@ -507,9 +507,9 @@ private theorem exists_radial_preimage {x : M}
     by_contra h
     exact hx1 ⟨v, mem_closedBall_zero_iff.mpr (not_lt.mp h), rfl⟩
   have hv0 : v ≠ 0 := norm_pos_iff.mp (lt_trans zero_lt_one hv1)
-  let e := Geometry.Riemannian.euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)
+  let e := DifferentialGeometry.Geometry.Metric.euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)
   have he : (e.symm v).2 = ‖v‖ :=
-    Geometry.Riemannian.euclideanPolarDiffeomorph_symm_snd hv0
+    DifferentialGeometry.Geometry.Metric.euclideanPolarDiffeomorph_symm_snd hv0
   have hp : e.symm v ∈ stretchedCollarInterior := by
     refine ⟨mem_univ _, ?_⟩
     change (e.symm v).2 ∈ Ioo (1 : ℝ) 2
@@ -531,14 +531,14 @@ theorem exists_secondRadialInteriorMap (x : coreInterior c d)
   obtain ⟨p, hp⟩ := exists_radial_preimage d hx (fun h => x.property (Or.inr h))
   exact ⟨p, Subtype.ext hp⟩
 
-end DifferentialGeometry.Topology.SelfAttachment
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
 
-namespace DifferentialGeometry.Topology.SelfAttachment
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [T2Space X]
   {c d : BallChart 3 (𝓡 3) X}
   {hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2)}
-  {a : Sphere (n := 3) ≃ₜ Sphere (n := 3)}
+  {a : Defs.Sphere (n := 3) ≃ₜ Defs.Sphere (n := 3)}
 
 theorem coreToBand_eventually_eq_coreInteriorInclusion
     (x : coreInterior c d)
@@ -564,7 +564,7 @@ theorem coreToBand_eventually_eq_coreInteriorInclusion
     (fun h => hy (Or.inl (Set.image_mono Metric.ball_subset_closedBall h)))
     (fun h => hy (Or.inr (Set.image_mono Metric.ball_subset_closedBall h)))
 
-end DifferentialGeometry.Topology.SelfAttachment
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
 
 namespace DifferentialGeometry.Topology.SmoothSelfAttachment
 
@@ -577,10 +577,10 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
 
 include hcd in
 private theorem exists_coreInterior_exterior :
-    ∃ x : SelfAttachment.coreInterior c.toBallChart d.toBallChart,
+    ∃ x : ThreeManifold.SelfAttachment.coreInterior c.toBallChart d.toBallChart,
       x.val ∉ c.chart '' Metric.closedBall 0 (7 / 4) ∧
       x.val ∉ d.chart '' Metric.closedBall 0 (7 / 4) := by
-  let z : SelfAttachment.Sphere (n := 3) := Classical.choice (ConnectedSumQuotient.nonempty_sphere_of_neZero (n := 3))
+  let z : ThreeManifold.SelfAttachment.Defs.Sphere (n := 3) := Classical.choice (ConnectedSumQuotient.nonempty_sphere_of_neZero (n := 3))
   have hz : (2 : ℝ) • z.val ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 := by
     rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial z (by norm_num)]
   have hc : c.chart ((2 : ℝ) • z.val) ∉ c.chart '' Metric.closedBall 0 (7 / 4) := by
@@ -604,67 +604,67 @@ variable (s : SmoothSelfAttachment c d hcd a)
 theorem coreToBand_isLocalDiffeomorph :
     let _ := s.charts
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-      (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘
-        SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart) := by
+      (ThreeManifold.SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘
+        ThreeManifold.SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart) := by
   let _ := s.charts
   dsimp only
   intro x
   by_cases hc : x.val ∈ c.chart '' Metric.ball 0 2
-  · obtain ⟨p, rfl⟩ := SelfAttachment.exists_firstRadialInteriorMap c.toBallChart d.toBallChart hcd x hc
-    have heq : (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘
-        SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart) ∘
-        SelfAttachment.firstRadialInteriorMap c.toBallChart d.toBallChart hcd =
-        (fun q : SelfAttachment.stretchedCollarInterior =>
-          SelfAttachment.stretchedLowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph
+  · obtain ⟨p, rfl⟩ := ThreeManifold.SelfAttachment.exists_firstRadialInteriorMap c.toBallChart d.toBallChart hcd x hc
+    have heq : (ThreeManifold.SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘
+        ThreeManifold.SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart) ∘
+        ThreeManifold.SelfAttachment.firstRadialInteriorMap c.toBallChart d.toBallChart hcd =
+        (fun q : ThreeManifold.SelfAttachment.stretchedCollarInterior =>
+          ThreeManifold.SelfAttachment.stretchedLowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph
             (q.val.1, ⟨q.val.2, q.property.2.1.le, q.property.2.2.le⟩)) := by
       funext q
-      change SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
+      change ThreeManifold.SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
         (c.toBallChart.firstClosedRadial d.toBallChart hcd (q.val.1, ⟨q.val.2, q.property.2.1.le, q.property.2.2.le⟩)) = _
-      exact SelfAttachment.coreToBand_first c.toBallChart d.toBallChart hcd a.val.toHomeomorph _
+      exact ThreeManifold.SelfAttachment.coreToBand_first c.toBallChart d.toBallChart hcd a.val.toHomeomorph _
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp
-      (by rw [heq]; exact SelfAttachment.stretchedLowerCollar_isLocalDiffeomorph s p)
-      (SelfAttachment.firstRadialInteriorMap_isLocalDiffeomorph c.toBallChart d.toBallChart hcd p)
+      (by rw [heq]; exact ThreeManifold.SelfAttachment.stretchedLowerCollar_isLocalDiffeomorph s p)
+      (ThreeManifold.SelfAttachment.firstRadialInteriorMap_isLocalDiffeomorph c.toBallChart d.toBallChart hcd p)
   · by_cases hd : x.val ∈ d.chart '' Metric.ball 0 2
-    · obtain ⟨p, rfl⟩ := SelfAttachment.exists_secondRadialInteriorMap c.toBallChart d.toBallChart hcd x hd
-      have heq : (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘
-          SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart) ∘
-          SelfAttachment.secondRadialInteriorMap c.toBallChart d.toBallChart hcd =
-          (fun q : SelfAttachment.stretchedCollarInterior =>
-            SelfAttachment.stretchedUpperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph
+    · obtain ⟨p, rfl⟩ := ThreeManifold.SelfAttachment.exists_secondRadialInteriorMap c.toBallChart d.toBallChart hcd x hd
+      have heq : (ThreeManifold.SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘
+          ThreeManifold.SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart) ∘
+          ThreeManifold.SelfAttachment.secondRadialInteriorMap c.toBallChart d.toBallChart hcd =
+          (fun q : ThreeManifold.SelfAttachment.stretchedCollarInterior =>
+            ThreeManifold.SelfAttachment.stretchedUpperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph
               (q.val.1, ⟨q.val.2, q.property.2.1.le, q.property.2.2.le⟩)) := by
         funext q
-        change SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
+        change ThreeManifold.SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
           (c.toBallChart.secondClosedRadial d.toBallChart hcd (q.val.1, ⟨q.val.2, q.property.2.1.le, q.property.2.2.le⟩)) = _
-        exact SelfAttachment.coreToBand_second c.toBallChart d.toBallChart hcd a.val.toHomeomorph _
+        exact ThreeManifold.SelfAttachment.coreToBand_second c.toBallChart d.toBallChart hcd a.val.toHomeomorph _
       exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp
-        (by rw [heq]; exact SelfAttachment.stretchedUpperCollar_isLocalDiffeomorph s p)
-        (SelfAttachment.secondRadialInteriorMap_isLocalDiffeomorph c.toBallChart d.toBallChart hcd p)
-    · have heq := SelfAttachment.coreToBand_eventually_eq_coreInteriorInclusion
+        (by rw [heq]; exact ThreeManifold.SelfAttachment.stretchedUpperCollar_isLocalDiffeomorph s p)
+        (ThreeManifold.SelfAttachment.secondRadialInteriorMap_isLocalDiffeomorph c.toBallChart d.toBallChart hcd p)
+    · have heq := ThreeManifold.SelfAttachment.coreToBand_eventually_eq_coreInteriorInclusion
         (hcd := hcd) (a := a.val.toHomeomorph) x
         (fun h => hc (Set.image_mono (Metric.closedBall_subset_ball (by norm_num)) h))
         (fun h => hd (Set.image_mono (Metric.closedBall_subset_ball (by norm_num)) h))
-      exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq heq (s.core_localDiffeomorph x)
+      exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq (s.core_localDiffeomorph x)
 
 private theorem coreToBand_preserves_orientation_of_isLocalDiffeomorph :
     let _ := s.charts
     let _ := s.smooth
     ∀ (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-      (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘
-        SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart))
-    (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart),
+      (ThreeManifold.SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘
+        ThreeManifold.SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart))
+    (x : ThreeManifold.SelfAttachment.coreInterior c.toBallChart d.toBallChart),
     Orientation.map (Fin 3) ((hf x).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
       (M.orientation.orientation x.val) = s.orientation.orientation
-        (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
-          (SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart x)) := by
+        (ThreeManifold.SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
+          (ThreeManifold.SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart x)) := by
   let _ := s.charts
   let _ := s.smooth
   dsimp only
   intro hf x
-  let _ := SelfAttachment.coreInterior_connected c d hcd
+  let _ := ThreeManifold.SelfAttachment.coreInterior_connected c d hcd
   have hloc := hf.orientation_agreement_isLocallyConstant
-    (M.orientation.restrictOpen (SelfAttachment.coreInterior c.toBallChart d.toBallChart)) s.orientation
+    (M.orientation.restrictOpen (ThreeManifold.SelfAttachment.coreInterior c.toBallChart d.toBallChart)) s.orientation
   obtain ⟨x₀, hc, hd⟩ := exists_coreInterior_exterior (hcd := hcd)
-  have heq := SelfAttachment.coreToBand_eventually_eq_coreInteriorInclusion (hcd := hcd) (a := a.val.toHomeomorph) x₀ hc hd
+  have heq := ThreeManifold.SelfAttachment.coreToBand_eventually_eq_coreInteriorInclusion (hcd := hcd) (a := a.val.toHomeomorph) x₀ hc hd
   have hder : ((hf x₀).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv =
       ((s.core_localDiffeomorph x₀).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv := by
     apply LinearEquiv.ext
@@ -672,12 +672,12 @@ private theorem coreToBand_preserves_orientation_of_isLocalDiffeomorph :
     exact congrArg (fun L : (EuclideanSpace ℝ (Fin 3)) →L[ℝ] (EuclideanSpace ℝ (Fin 3)) => L v) heq.mfderiv_eq
   have hbase : Orientation.map (Fin 3) ((hf x₀).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
       (M.orientation.orientation x₀.val) = s.orientation.orientation
-        (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
-          (SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart x₀)) := by
+        (ThreeManifold.SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
+          (ThreeManifold.SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart x₀)) := by
     rw [hder]
-    have hpoint : SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
-        (SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart x₀) =
-        SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph x₀ :=
+    have hpoint : ThreeManifold.SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
+        (ThreeManifold.SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart x₀) =
+        ThreeManifold.SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph x₀ :=
       heq.eq_of_nhds
     rw [hpoint]
     exact s.core_preserves_orientation x₀
@@ -696,12 +696,12 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
 theorem coreToBand_preserves_orientation :
     let _ := s.charts
     let _ := s.smooth
-    ∀ x : SelfAttachment.coreInterior c.toBallChart d.toBallChart,
+    ∀ x : ThreeManifold.SelfAttachment.coreInterior c.toBallChart d.toBallChart,
       Orientation.map (Fin 3)
         ((s.coreToBand_isLocalDiffeomorph x).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
         (M.orientation.orientation x.val) = s.orientation.orientation
-          (SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
-            (SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart x)) := by
+          (ThreeManifold.SelfAttachment.coreToBand c.toBallChart d.toBallChart hcd a.val.toHomeomorph
+            (ThreeManifold.SelfAttachment.coreInteriorToCore c.toBallChart d.toBallChart x)) := by
   let _ := s.charts
   let _ := s.smooth
   exact coreToBand_preserves_orientation_of_isLocalDiffeomorph s s.coreToBand_isLocalDiffeomorph

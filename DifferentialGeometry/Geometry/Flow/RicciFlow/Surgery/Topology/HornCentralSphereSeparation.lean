@@ -17,7 +17,7 @@ open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -33,15 +33,15 @@ open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-private theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M)
+private theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M) (x : M)
     (r : ℝ) : IsClosed (riemannianClosedBallOf g x r) := by
   have hdist : Continuous (fun z => riemannianEDistOf g x z) := continuous_riemannianEDist g x
   exact isClosed_le hdist continuous_const
@@ -51,7 +51,7 @@ private theorem ofReal_le_of_le_add {a b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c)
   rw [← ENNReal.ofReal_add hb hc] at h
   exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg hb hc)).mp h
 
-private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemannianMetric ThreeSpaceModel M)
+private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M)
     {x y : M} {ell r : ℝ} (hell : 0 < ell) (hy : ENNReal.ofReal ell ≤ riemannianEDistOf g x y)
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) :
@@ -59,7 +59,7 @@ private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemanni
       riemannianEDistOf g x y = ENNReal.ofReal a.length ∧
       ∀ s ∈ Icc 0 a.length, riemannianEDistOf g x (a.point s) = ENNReal.ofReal s := by
   obtain ⟨γ, h0, h1, _, hmin⟩ :=
-    exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall g x y hy' hK
+    Distance.exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall g x y hy' hK
   have hfin : riemannianEDistOf g x y ≠ ⊤ := ne_top_of_lt hy'
   set L := (riemannianEDistOf g x y).toReal with hL
   have hellL : ell ≤ L := (ENNReal.ofReal_le_iff_le_toReal hfin).mp hy
@@ -78,7 +78,7 @@ private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemanni
   rw [h0, zero_sub, abs_neg, abs_of_nonneg hs.1] at h
   exact h
 
-private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
+private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {D r : ℝ} (hD : 7 < D)
     (hK : IsCompact (riemannianClosedBallOf g x r)) {W W' : Set M} (hW : IsOpen W)
     (hW' : IsOpen W') (hWW' : Disjoint W W')
@@ -120,7 +120,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpace
   · exact absurd (hT hyT) (disjoint_left.mp hWW' hyW)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D r : ℝ} (hD : 28 ≤ D) (hr : 3 * (D / Real.sqrt (metricScalarAt g x)) < r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) {U V : Set M} (hU : IsOpen U)
     (hV : IsOpen V) (hUV : Disjoint U V)
@@ -139,11 +139,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_minimizingA
     (M := M) nk hD hr hK nk.central_sphere_subset_closedBall hU hV hUV hcover
     hyU hzV hy hy' hz hz'
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Distance
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -157,9 +158,9 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
         (x : P.Carrier) (t : ℝ), t < s → Q₀ ≤ G.flow.scalar t x →
         a ≤ t - theta / G.flow.scalar t x →
-        Perelman.PhiAlmostNonnegative G.flow (Icc (t - theta / G.flow.scalar t x) t) Phi →
-        (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-          (B : Perelman.FlowMetricBall G.flow τ),
+        RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Icc (t - theta / G.flow.scalar t x) t) Phi →
+        (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+          (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t x ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
         ∀ {eps : ℝ} (nk : Geometry.Neck.SpatialNeck (G.flow.metric t) eps x), eps ≤ 1 / 252 →
@@ -175,7 +176,7 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
             riemannianEDistOf (G.flow.metric t) x z →
           riemannianEDistOf (G.flow.metric t) x z <
             ENNReal.ofReal (4 * D / Real.sqrt (G.flow.scalar t x)) →
-          Nonempty (StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) delta x t) := by
+          Nonempty (StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) delta x t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_minimizing_arms.{u} hdelta hdelta1 Real.pi_div_two_pos
       hkappa hrho hPhi
@@ -208,11 +209,12 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
         hcover hyU hzV hy hy' hz hz'
     exact hthr P a s G x t hts hQ hwin hpinch hnc arms ell hell hlen hang
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Distance
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology.SphereSeparation
 
@@ -294,7 +296,7 @@ theorem exists_deep_horn_centralSphere_sides :
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
         ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →
         ∀ e : P.hornIndex c, ∃ Q : ℝ, 0 < Q ∧
-        ∀ {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
+        ∀ {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
           ⌊ε⁻¹⌋₊ + 1 ≤ k → N.center ∈ hornHalfRange P c e → Q < N.scale →
           ∃ U V : Set D.slab.terminalRegularOpen, IsOpen U ∧ IsOpen V ∧ Disjoint U V ∧
             U ∪ V = (N.chart '' {z | z.val.2 = 0})ᶜ ∧ P.core c ⊆ U ∧
@@ -309,7 +311,7 @@ theorem exists_deep_horn_centralSphere_sides :
   obtain ⟨Θ, -, hmap, -, p, R, -, -, hfr, -, hclr, -, -, hlo, hhi, -⟩ :=
     hQdeep N hδ hk hcenter hscale
   obtain ⟨hVo, hsub, -, hSV, hcore⟩ := P.horn_sides_of_complementPair c e p hclr hlo
-  have hSig : N.chart '' {z | z.val.2 = 0} = P.positiveHornMap c e '' range (fun q : Sphere 2 =>
+  have hSig : N.chart '' {z | z.val.2 = 0} = P.positiveHornMap c e '' range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       Θ ⟨(q, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),
         inv_pos.mpr N.delta_pos⟩) := by
     ext w
@@ -324,7 +326,7 @@ theorem exists_deep_horn_centralSphere_sides :
       exact ⟨_, rfl, (hmap _).symm⟩
   have hcont : Continuous (P.positiveHornMap c e) :=
     (P.positiveHornMap_local c e).contMDiff.continuous
-  have hSsub : P.positiveHornMap c e '' range (fun q : Sphere 2 =>
+  have hSsub : P.positiveHornMap c e '' range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       Θ ⟨(q, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),
         inv_pos.mpr N.delta_pos⟩) ⊆ closure (P.positiveHornMap c e '' p.right) := by
     refine (image_mono ?_).trans (image_closure_subset_closure_image hcont)
@@ -398,7 +400,7 @@ theorem exists_minimizingArms_of_horn_point :
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
         ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →
         ∀ e : P.hornIndex c, ∃ Q : ℝ, 0 < Q ∧
-        ∀ {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
+        ∀ {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
           ⌊ε⁻¹⌋₊ + 1 ≤ k → N.center ∈ hornHalfRange P c e → Q < N.scale →
           ∀ {A Cb : ℝ}, 28 ≤ A →
           (∀ w ∈ frontier (P.core c), ENNReal.ofReal
@@ -412,7 +414,7 @@ theorem exists_minimizingArms_of_horn_point :
             (∀ j, Real.sqrt (metricScalarAt D.terminal.metric N.center) * ell j ∈
               Icc A (2 * A)) ∧
             Real.pi / 2 ≤ comparisonAngle (ell 0) (ell 1)
-              (Geometry.Metric.metricDistance D.terminal.metric ((arms 0).point (ell 0))
+              (DifferentialGeometry.Geometry.Neck.metricDistance D.terminal.metric ((arms 0).point (ell 0))
                 ((arms 1).point (ell 1))) := by
   obtain ⟨eta, heta, hdeep⟩ := exists_deep_horn_neck_end_separation_tolerance.{u}
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
@@ -489,4 +491,4 @@ theorem exists_minimizingArms_of_horn_point :
     (fun hcl => disjoint_left.mp hleft ⟨a, ha, rfl⟩ hcl) ⟨b, hb, rfl⟩
     (hda ▸ hlo2) (hda ▸ hhi2) (hdb ▸ hlo2) (hdb ▸ hhi2)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

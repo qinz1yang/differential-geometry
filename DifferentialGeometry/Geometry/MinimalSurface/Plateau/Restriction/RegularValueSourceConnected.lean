@@ -55,7 +55,7 @@ theorem Embeddedness.proper_restriction_regular_value_source_connected
   have hqval (z : closedDisk) : qRest z = u (φ z) := diskExtension_coe u (φ z)
   have hsingle (z : closedDisk) (hz : ‖(z : ℂ)‖ = 1)
       (w : closedDisk) (hw : qRest w = qRest z) : w = z := by
-    obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one hz
+    obtain ⟨θ, hθ⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one hz
     have hθz : diskBoundary θ = z := Subtype.ext hθ
     have hvalue : u (φ w) = diskTrace qRest θ :=
       (hqval w).symm.trans (hw.trans (congrArg qRest hθz).symm)
@@ -88,7 +88,7 @@ theorem Embeddedness.proper_restriction_regular_value_source_connected
         by_contra hnot
         have heq : ‖(z : ℂ)‖ = 1 :=
           le_antisymm (mem_closedBall_zero_iff.mp z.property) (le_of_not_gt hnot)
-        obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one heq
+        obtain ⟨θ, hθ⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one heq
         exact haway ⟨θ, congrArg qRest (Subtype.ext hθ)⟩
       refine ⟨mem_ball_zero_iff.mpr hnorm, ?_⟩
       rintro ⟨w, hw, heq⟩
@@ -106,7 +106,7 @@ theorem Embeddedness.proper_restriction_regular_value_source_connected
         rw [hzθ, hnormθ] at hxnorm
         exact (lt_irrefl 1) hxnorm
       · exact hnot ⟨z, hKz, rfl⟩
-  have hconnected := isConnected_openDisk_diff_countable hS
+  have hconnected := ClosedBall.isConnected_openDisk_diff_countable hS
   have hpre : IsPreconnected (qRest ⁻¹' V) := by
     apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
     rw [himage]

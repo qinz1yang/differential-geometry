@@ -8,9 +8,8 @@ public import DifferentialGeometry.Analysis.Integration.Lp.SpacetimeDual
 noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold NNReal Topology InnerProductSpace
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -338,4 +337,4 @@ theorem exists_lp_chart_divergence_dual_integral_integral
     exact hid.trans (integral_congr_ae (Eventually.of_forall fun t =>
       integral_congr_ae (Eventually.of_forall fun x => mul_comm _ _)))
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

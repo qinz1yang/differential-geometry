@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace Y]
 
@@ -59,4 +59,4 @@ theorem pointedGHConverges_rescaled_normed_product [CompleteSpace E]
   filter_upwards [hdlim.eventually (eventually_lt_nhds hε)] with n hn
   exact ⟨rescaledProductFstApprox p q hY (c n) (hc n) hε hεR hn⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

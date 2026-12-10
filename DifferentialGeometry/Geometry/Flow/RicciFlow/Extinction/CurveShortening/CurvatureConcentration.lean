@@ -10,27 +10,26 @@ public section
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable [CompleteSpace E] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {a b s u : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
 theorem exists_arcTotalCurvature_ge_of_curvatureSq_le_div
-    (B : RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (C K : ℝ) (hC : B.C ≤ C) (hK : 1 ≤ K) (hlen : u - s ≤ 1)
     (hk : ∀ x t, t ∈ Ioc s u → c.curvatureSq B.family.metric x t ≤ K / (t - s))
     (hDR : ∀ x t, t ∈ Icc s u → normSq0S (B.family.metric t) (c.lift x t) 5
-      (totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) (c.lift x t)) ≤ C ^ 2)
+      (Connection.TensorNabla.Iterated.totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) (c.lift x t)) ≤ C ^ 2)
     (hDDRic : ∀ x t, t ∈ Icc s u → normSq0S (B.family.metric t) (c.lift x t) 4
-      (totalNabla0SFun 3 (B.family.connection t)
+      (Connection.TensorNabla.Iterated.totalNabla0SFun 3 (B.family.connection t)
         (covStep (B.family.metric t) 2 (B.family.ricci t)) (c.lift x t)) ≤ C ^ 2)
     {p q : ℝ} (hpq : p ≤ q)
     (harc : 1 / (64 * (1 + 64 * (1 + C)) * Real.sqrt (K / (u - s))) ≤ c.arcLength B.family.metric p q u)
@@ -42,7 +41,7 @@ theorem exists_arcTotalCurvature_ge_of_curvatureSq_le_div
   let Λ := K / (u - s)
   let β := 4 * b ^ 2
   have hC0 : 0 ≤ C := by
-    dsimp only [RicciBackground.C] at hC
+    dsimp only [RicciFlow.Extinction.CurveShortening.RicciBackground.C] at hC
     linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hb : 0 < b := by dsimp only [b]; positivity
   have hΛ : 0 < Λ := div_pos (lt_of_lt_of_le zero_lt_one hK) (sub_pos.mpr hsu)
@@ -77,4 +76,4 @@ theorem exists_arcTotalCurvature_ge_of_curvatureSq_le_div
     dsimp only [b]
     ring
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

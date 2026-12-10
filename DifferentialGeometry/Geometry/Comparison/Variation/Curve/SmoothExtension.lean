@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 theorem exists_contMDiff_eqOn_of_contMDiffOn
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -47,4 +47,4 @@ theorem exists_contMDiff_eqOn_of_contMDiffOn
   change γ (m + χ s * (s - m)) = γ s
   rw [χ.one_of_mem_closedBall hin, one_mul, add_sub_cancel]
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Curve

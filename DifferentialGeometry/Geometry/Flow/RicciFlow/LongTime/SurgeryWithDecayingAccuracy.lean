@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter
 open scoped Topology
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_surgery_with_decaying_accuracy_of_largerBallAccuracy
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
     (records : CutoffRecords F q) (ε C1 C2 : ℝ)
     (hconst : CanonicalConstantsSupply ε C1 C2)
@@ -44,7 +44,7 @@ theorem exists_surgery_with_decaying_accuracy_of_largerBallAccuracy
     (supply9_of_astra records hrecent)
 
 theorem exists_surgery_with_decaying_accuracy_of_diagonalAccuracy
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
     (records : CutoffRecords F q) (ε C1 C2 : ℝ)
     (hconst : CanonicalConstantsSupply ε C1 C2)
@@ -65,7 +65,7 @@ theorem exists_surgery_with_decaying_accuracy_of_diagonalAccuracy
     hκ hκanti hδanti hρanti hcan hwin hnc hδlim hrecent _ (largerBallAccuracySupply_diagonal q hδanti) hP6
 
 theorem exists_surgery_with_decaying_accuracy_of_largerBallSupply
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hflow : ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : CutoffRecords F q) (ε C1 C2 : ℝ),
       CanonicalConstantsSupply ε C1 C2 ∧ (∀ t : ℝ, 0 < κ t) ∧ Antitone κ ∧
@@ -85,7 +85,7 @@ theorem exists_surgery_with_decaying_accuracy_of_largerBallSupply
   exact exists_surgery_with_decaying_accuracy_of_diagonalAccuracy F q κ records ε C1 C2 hconst
     hκ hκanti hδanti hρanti hcan hwin hnc hδlim hrecent hP6
 
-theorem surgerySupplies_of_canonical_constants (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem surgerySupplies_of_canonical_constants (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (hflow : ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : CutoffRecords F q) (ε C1 C2 : ℝ),
       CanonicalConstantsSupply ε C1 C2 ∧ (∀ t : ℝ, 0 < κ t) ∧ Antitone κ ∧

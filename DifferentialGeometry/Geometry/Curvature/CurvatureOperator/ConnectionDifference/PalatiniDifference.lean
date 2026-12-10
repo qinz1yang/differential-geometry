@@ -19,12 +19,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Connection
   (leviCivitaConnection connectionDifference_koszul_deriv
    leviCivitaConnection_contMDiffCovariantDerivativeLocally)
@@ -61,20 +58,20 @@ theorem curvJet1_normSq_le_of_op
         K * Real.sqrt (g.inner x D D) * Real.sqrt (g.inner x X X) *
           Real.sqrt (g.inner x Y Y) * Real.sqrt (g.inner x Z Z))
     (x : M) :
-    Real.sqrt (normSq0S (I := I) g x 5
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 5
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) 1 x)) ≤
       Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * K := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
     simpa [identityInvMetric, diagonalInvMetric] using h i j
   have hunit : ∀ i, g.inner x (basis i) (basis i) = 1 := by
     intro i; rw [hON i i]; simp
   have hcompB : ∀ slots : Fin 5 → Fin (Module.finrank Real (TangentSpace I x)),
-      |component0S (I := I) basis
+      |TensorField.Coordinates.component0S (I := I) basis
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) 1 x) slots| ≤ K := by
     intro slots
     have hvec : (fun a : Fin 5 => basis (slots a)) =
@@ -82,12 +79,12 @@ theorem curvJet1_normSq_le_of_op
           (basis (slots 3)) (basis (slots 4)) := by
       funext a
       fin_cases a <;> simp [vec5]
-    have hval : component0S (I := I) basis
+    have hval : TensorField.Coordinates.component0S (I := I) basis
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) 1 x) slots =
         g.inner x (basis (slots 4))
           (nablaRiemannOp (I := I) g x (basis (slots 0)) (basis (slots 1))
             (basis (slots 2)) (basis (slots 3))) := by
-      rw [component0S, hvec]
+      rw [TensorField.Coordinates.component0S, hvec]
       exact curvJet1_eval (I := I) (M := M) g x _ _ _ _ _
     rw [hval]
     set N : TangentSpace I x :=
@@ -114,7 +111,7 @@ theorem curvJet1_normSq_le_of_op
     push_cast
     ring
   rw [hcardval] at hcard
-  calc Real.sqrt (normSq0S (I := I) g x 5
+  calc Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 5
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) 1 x))
       ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5 * K ^ 2) := Real.sqrt_le_sqrt hcard
     _ = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * K := by
@@ -149,7 +146,7 @@ theorem covDerivConnectionDifference_congr
     intro Z
     have h1 := connectionDifference_koszul_deriv (I := I) g₁ g₂ W X Y Z x
     have h2 := connectionDifference_koszul_deriv (I := I) g₁ g₂ W' X' Y' Z x
-    simp only [← Tensor0SBundle.totalNabla0SFun_apply_section] at h1 h2
+    simp only [← Connection.TensorNabla.Iterated.totalNabla0SFun_apply_section] at h1 h2
     rw [hW, hX, hY] at h1
     have h3 := h1.trans h2.symm
     linarith [h3]

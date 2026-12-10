@@ -7,6 +7,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.Attachment.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -72,7 +74,7 @@ def sphereBallsAntipodal (b : Bool) : (Metric.sphere (0 : EuclideanSpace ℝ (Fi
   if b then sphereAntipodalDiffeomorph else Diffeomorph.refl (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞
 
 def standardS3HemispherePiece (b : Bool) :
-    PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{u}) where
+    PieceEmbedding (Geometrization.carrier standardThreeSphereLift.{u}) where
   Piece := ULift.{u} (ClosedCell 3)
   map := uliftDiffeomorph (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∘ sphereBallsAntipodal b ∘ sphereBallsMap ∘
     (uliftDiffeomorph (𝓡∂ 3) (ClosedCell 3)).symm
@@ -215,17 +217,17 @@ theorem standardS3HemispherePiece_range (b : Bool) :
         exact neg_neg x.down
 
 theorem exists_standardS3HemisphereBall :
-    ∃ P : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{u}),
+    ∃ P : PieceEmbedding (Geometrization.carrier standardThreeSphereLift.{u}),
       Nonempty (P.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) ∧
         range P.map = {x | (x.down.val : (EuclideanSpace ℝ (Fin 4))) 0 ≤ 0} :=
   ⟨standardS3HemispherePiece false, ⟨standardS3HemisphereBall false⟩,
     standardS3HemispherePiece_range false⟩
 
 def standardS3EquatorMap (z : ClosureSphere.{u}) :
-    (NoCuts.carrier standardThreeSphereLift.{u}).Carrier :=
+    (Geometrization.carrier standardThreeSphereLift.{u}).Carrier :=
   ULift.up ((stereographic' 3 sphereBallsPole).symm ((2 : ℝ) • z.down.val))
 
-def standardS3Equator : Set (NoCuts.carrier standardThreeSphereLift.{u}).Carrier :=
+def standardS3Equator : Set (Geometrization.carrier standardThreeSphereLift.{u}).Carrier :=
   range standardS3EquatorMap
 
 private theorem sphereBallsMap_height_zero {x : ClosedCell 3} :
@@ -337,7 +339,7 @@ def sphereBallsCylinderParameters :
     contMDiff_fst).prodMk (contMDiff_snd.sub contMDiff_const)
 
 def standardS3SphereTubeMap (p : ClosureSphere.{u} × ℝ) :
-    (NoCuts.carrier standardThreeSphereLift.{u}).Carrier :=
+    (Geometrization.carrier standardThreeSphereLift.{u}).Carrier :=
   uliftDiffeomorph (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
     (stereographicCylinderMap sphereBallsPole (sphereBallsCylinderParameters p))
 
@@ -356,7 +358,7 @@ private theorem sphereBallsTube_injective : Injective standardS3SphereTubeMap.{u
 
 theorem sphereBallsTube_exists :
     ∃ D : PartialDiffeomorph sphereSignedCollarModel (𝓡 3)
-        (ClosureSphere.{u} × ℝ) (NoCuts.carrier standardThreeSphereLift.{u}).Carrier ∞,
+        (ClosureSphere.{u} × ℝ) (Geometrization.carrier standardThreeSphereLift.{u}).Carrier ∞,
       D.source = sphereSignedCollarSource ∧
         ∀ p, D p = standardS3SphereTubeMap p := by
   have ho : IsOpen (sphereSignedCollarSource : Set (ClosureSphere.{u} × ℝ)) :=
@@ -369,7 +371,7 @@ theorem sphereBallsTube_exists :
       ho hn sphereBallsTube_injective.injOn
   exact ⟨D, hD, fun p => congrFun he p⟩
 
-def standardS3EquatorSeam : SphereSeam (NoCuts.carrier standardThreeSphereLift.{u}) where
+def standardS3EquatorSeam : SphereSeam (Geometrization.carrier standardThreeSphereLift.{u}) where
   collar := sphereBallsTube_exists.choose
   source_eq := sphereBallsTube_exists.choose_spec.1
   target_interior := by
@@ -410,7 +412,7 @@ private theorem sphereBallsPiece_image (b : Bool) :
 theorem standardS3HemispherePiece_interiors_disjoint :
     Disjoint (interior (range (standardS3HemispherePiece.{u} false).map))
       (interior (range (standardS3HemispherePiece.{u} true).map)) := by
-  let L : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ≃ₜ (NoCuts.carrier standardThreeSphereLift.{u}).Carrier :=
+  let L : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ≃ₜ (Geometrization.carrier standardThreeSphereLift.{u}).Carrier :=
     Homeomorph.ulift.symm
   have hfalse : range (standardS3HemispherePiece.{u} false).map =
       L '' ((stereographic' 3 sphereBallsPole).symm '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2) := by

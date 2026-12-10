@@ -6,8 +6,8 @@ public import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
 
 open scoped BigOperators
 
-namespace DifferentialGeometry
-namespace Combinatorics
+namespace DifferentialGeometry.Analysis.Sobolev
+
 
 noncomputable def boundedFactorGrid (b : ℕ → ℝ) (K k : ℕ) : ℝ :=
   ∑ n ∈ Finset.range (k + 1),
@@ -40,7 +40,7 @@ lemma antidiagonalTupleGrid_eq_boundedFactorGrid (b : ℕ → ℝ) {K k : ℕ} (
 
 lemma boundedFactorGrid_zero (b : ℕ → ℝ) (K : ℕ) : boundedFactorGrid b K 0 = 1 := by
   rw [← antidiagonalTupleGrid_eq_boundedFactorGrid b (Nat.zero_le K)]
-  exact compositionGrid_zero b
+  exact Combinatorics.compositionGrid_zero b
 
 lemma boundedFactorGrid_mono_bound (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {K K' : ℕ}
     (hK : K ≤ K') (k : ℕ) :
@@ -439,5 +439,5 @@ theorem boundedFactorGridWindow_convolution_le
   refine le_of_eq (Finset.sum_congr rfl (fun w hw => ?_))
   ring
 
-end Combinatorics
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Sobolev

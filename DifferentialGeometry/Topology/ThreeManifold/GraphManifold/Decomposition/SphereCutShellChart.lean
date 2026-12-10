@@ -14,7 +14,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
@@ -35,11 +35,11 @@ def shellAffine (a b : ℝ) (hb : 0 < b) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ
 
 def shellPolar : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
     (EuclideanSpace ℝ (Fin 3)) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) ∞ :=
-  (DifferentialGeometry.Geometry.Riemannian.euclideanPolarDiffeomorph (n := 2)).symm
+  (DifferentialGeometry.Geometry.Metric.euclideanPolarDiffeomorph (n := 2)).symm
 
 theorem shellPolar_smul (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r : ℝ}
     (hr : 0 < r) : shellPolar (r • (z : EuclideanSpace ℝ (Fin 3))) = (z, r) := by
-  have h := (DifferentialGeometry.Geometry.Riemannian.euclideanPolarDiffeomorph
+  have h := (DifferentialGeometry.Geometry.Metric.euclideanPolarDiffeomorph
     (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).left_inv (x := (z, r)) hr
   exact h
 
@@ -407,9 +407,9 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
   have hHloc : IsLocalDiffeomorphOn (𝓡 3) (𝓡 3) ∞ Hm O := by
     intro x
     rcases hcase x (mem_ball_zero_iff.mp x.property) with hg | ⟨h1, hf⟩
-    · exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hHG x hg)
+    · exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hHG x hg)
         (G.isLocalDiffeomorph x)
-    · exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hHF x h1)
+    · exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (hHF x h1)
         (F.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ hf)
   have hGin : ∀ x, ‖x‖ < 1 → G x ∈ U := fun x hx =>
     hGU ▸ ⟨x, mem_ball_zero_iff.mpr hx, rfl⟩

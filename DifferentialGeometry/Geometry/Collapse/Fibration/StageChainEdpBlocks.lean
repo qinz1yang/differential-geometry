@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.Cutoff
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -22,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem proj_planeAxis (t : ℝ) : EuclideanSpace.proj (0 : Fin 2) (planeAxis t) = t := by
   simp [planeAxis_apply]
@@ -35,9 +35,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private theorem mvfderiv_proj_block_sub_le {κ : Type*} [Fintype κ] (i : κ)
-    {f f' : M → BlockSpace (fun _ : κ => ℝ²)} {p : M}
-    (hf : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : κ => ℝ²)) f p)
-    (hf' : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : κ => ℝ²)) f' p)
+    {f f' : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)} {p : M}
+    (hf : MDifferentiableAt I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)) f p)
+    (hf' : MDifferentiableAt I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)) f' p)
     (W : TangentSpace I p) :
     |mvfderiv I (fun y => EuclideanSpace.proj (0 : Fin 2)
         (blockVectorCLM (V := fun _ : κ => ℝ²) i (f y))) p W -
@@ -277,7 +277,7 @@ theorem edgeAxis_value (C : StageChain P Kj Ξ Γ S eg c cw)
   linarith
 
 theorem globalMap_smooth (C : StageChain P Kj Ξ Γ S eg c cw) :
-    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       (cgpGlobalMap P.toLocalChartFamily P.zero) := by
   obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, -, he, -⟩ := C.conditions.std
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Δ) hΛ]

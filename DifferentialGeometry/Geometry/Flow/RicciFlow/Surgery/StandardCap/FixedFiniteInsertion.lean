@@ -47,22 +47,22 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 universe u v w z
-abbrev FixedFiniteInsertion.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
-local instance FixedFiniteInsertion.instChartedSpaceUniformE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace StaticWitness.E3 (InsertionQuotient hB) :=
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedFiniteInsertion.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedFiniteInsertion.instChartedSpaceUniformE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace StaticWitness.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldInsertionQuotientFixedFiniteInsertion {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-theorem FixedFiniteInsertion.actualNeck_local
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedFiniteInsertion.actualNeck_local
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     (U : Opens M) {g : SmoothRiemannianMetric I U} {x₀ : U} {δ : ℝ} {k : ℕ}
-    (d : normalizedDatum g x₀ δ k) : IsLocalDiffeomorph FixedFiniteInsertion.CylinderModel I ∞ (neckAmbientMap U d) := by
+    (d : normalizedDatum g x₀ δ k) : IsLocalDiffeomorph DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedFiniteInsertion.CylinderModel I ∞ (neckAmbientMap U d) := by
   apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
     (contMDiff_neckAmbientMap U d) _ (by simpa using (Fact.out : Module.finrank ℝ E = 3).symm)
   intro x
@@ -77,7 +77,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FixedFiniteInsertion.CylinderModel I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedFiniteInsertion.CylinderModel I ∞ (f i))
 variable (R : Set (ConnectedComponents (cutCore f))) (c : ℝ) (hc : 4 ≤ c)
 local notation "OriginalQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
@@ -129,7 +129,7 @@ def FixedStaticInsertionProcedure (C : ℕ → ℝ) (A : ℝ) (hA : 0 < A)
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k),
         ∃ w : CanonicalStaticInsertionWitness (d.lowerOrder hk) A hA 1 4 1,
-          FixedStaticInsertionProperties C w ∧
+          DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedStaticInsertionProperties C w ∧
           ∀ P : StaticRequest, δ ≤ δRequest P → max 8 P.order ≤ k →
             P.IsSatisfied w.data.outMetric (metricScalarAt g x₀) d.scalar_pos
               (insertionBall δ⁻¹) (wideModelMap (inv_pos.mpr d.precision_pos))
@@ -157,7 +157,7 @@ theorem exists_fixed_finite_insertion :
         (k : ℕ) (hk : 8 ≤ k) (d₀ : ∀ i, normalizedDatum g (x₀ i) (precision i) k),
       let f := fun i => neckAmbientMap U (d₀ i)
       let hf := fun i => isOpenEmbedding_neckAmbientMap U (d₀ i)
-      let hs := fun i => FixedFiniteInsertion.actualNeck_local U (d₀ i)
+      let hs := fun i => DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedFiniteInsertion.actualNeck_local U (d₀ i)
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U),
@@ -176,7 +176,7 @@ theorem exists_fixed_finite_insertion :
         ∃ w : ∀ b : B, CanonicalStaticInsertionWitness ((d b).lowerOrder hk) A hA 1 4 1,
           (∀ b : B, |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
             metricScalarAt g (x₀ b.val.1) - 1| ≤ c * precision b.val.1) ∧
-          (∀ b : B, FixedStaticInsertionProperties C (w b)) ∧
+          (∀ b : B, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedStaticInsertionProperties C (w b)) ∧
         ∃ gRet : SmoothRiemannianMetric (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
           (gRet = finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
             x₀ (fun _ => k) d₀ (fun _ => rfl) hrec (fun b => (d b).lowerOrder hk) hmap hside w ∧
@@ -224,7 +224,7 @@ theorem exists_fixed_finite_insertion :
               (F ((w b).data.tip)) := by
   obtain ⟨c, δrec, hc, hδrec, hrecenter⟩ := exists_fixed_offset_recentering.{u, v, w}
   obtain ⟨C, hC, A, hA, hsmall, δLocal, hLocal, hLocalHalf, δLocalRequest, hLocalRequest, hfactory⟩ :=
-    exists_fixed_static_insertion.{u, v, w}
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.exists_fixed_static_insertion.{u, v, w}
   have hcpos : 0 < c := lt_of_lt_of_le (by norm_num) hc
   let δBase := min δrec (min (δLocal / c) (1 / 8))
   have hBase : 0 < δBase := lt_min hδrec (lt_min (div_pos hLocal hcpos) (by norm_num))
@@ -238,7 +238,7 @@ theorem exists_fixed_finite_insertion :
   intro hdisj R hRet hnontrivial
   let f := fun i => neckAmbientMap U (d₀ i)
   let hf := fun i => isOpenEmbedding_neckAmbientMap U (d₀ i)
-  let hs := fun i => FixedFiniteInsertion.actualNeck_local U (d₀ i)
+  let hs := fun i => DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedFiniteInsertion.actualNeck_local U (d₀ i)
   let B := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
   let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -289,4 +289,4 @@ theorem exists_fixed_finite_insertion :
       (wideModelMap_isLocalDiffeomorph (inv_pos.mpr (d b).precision_pos))
       (wideModelMap_isSmoothEmbedding (inv_pos.mpr (d b).precision_pos)).isEmbedding.injective
       (w b).data.tip
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

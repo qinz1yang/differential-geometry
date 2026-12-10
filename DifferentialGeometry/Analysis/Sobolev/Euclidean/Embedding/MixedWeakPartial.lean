@@ -168,7 +168,7 @@ theorem exists_contDiffOn_ae_eq_of_mixed_weak_partial_trees
     have hp : 1 ≤ (2 : ℝ≥0∞) := by norm_num
     have hreg := memWkp_comp_spaceTimeEquiv_of_mixed_weak_partial_trees hJ hΩ hp N P hPw hPt
     exact (MemWkp_congr_ae hp hO (hν.quasiMeasurePreserving.ae hP)).mp hreg
-  obtain ⟨v, hv, huv⟩ := EuclideanIteratedEmbedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two hO hsob
+  obtain ⟨v, hv, huv⟩ := Sobolev.Euclidean.Embedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two hO hsob
   refine ⟨fun p => v (e.symm p), ?_, ?_⟩
   · exact hv.comp e.symm.contDiff.contDiffOn (fun p hp => by
       change e (e.symm p) ∈ J ×ˢ Ω

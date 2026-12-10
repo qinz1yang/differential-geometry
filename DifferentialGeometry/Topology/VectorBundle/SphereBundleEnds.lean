@@ -41,7 +41,7 @@ theorem exists_homeomorph_outside_disc (Q : TotalSpace F V → ℝ)
         ((Θ.symm (u, t)) : TotalSpace F V) = ⟨u.1.proj, (t : ℝ) • u.1.snd⟩ := by
   have hsmul : Continuous (fun z : ℝ × TotalSpace F V =>
       (⟨z.2.proj, z.1 • z.2.snd⟩ : TotalSpace F V)) :=
-    (DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul (IB := IB) (F := F) (V := V)).continuous
+    (DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul (IB := IB) (F := F) (V := V)).continuous
   have hQc : Continuous Q := hQ.continuous
   have hR2 : 0 ≤ R ^ 2 := sq_nonneg R
   have hpos (z : {z : TotalSpace F V // R ^ 2 < Q z}) : 0 < Q z.1 := lt_of_le_of_lt hR2 z.2

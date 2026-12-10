@@ -13,25 +13,25 @@ open Set Filter
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
 theorem strongNeckNormalizedMetric_eq_affine {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) {ε δ uc lam : ℝ} {hlam : lam ≠ 0}
-    {W : TopologicalSpace.Opens (neckBuffer δ)}
-    {hW : ∀ z : spatialNeckBuffer ε, ∃ h : cylinderAxialAffine uc lam hlam z.val ∈ neckBuffer δ,
-      (⟨cylinderAxialAffine uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W}
-    (Ψ : W → M) (hΨ : IsLocalDiffeomorph NeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ Ψ)
-    (f : C(spatialNeckBuffer ε, M))
-    (hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) {ε δ uc lam : ℝ} {hlam : lam ≠ 0}
+    {W : TopologicalSpace.Opens (Neck.StaticCap.neckBuffer δ)}
+    {hW : ∀ z : Neck.SpatialNeck.spatialNeckBuffer ε, ∃ h : cylinderAxialAffine uc lam hlam z.val ∈ Neck.StaticCap.neckBuffer δ,
+      (⟨cylinderAxialAffine uc lam hlam z.val, h⟩ : Neck.StaticCap.neckBuffer δ) ∈ W}
+    (Ψ : W → M) (hΨ : IsLocalDiffeomorph Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Ψ)
+    (f : C(Neck.SpatialNeck.spatialNeckBuffer ε, M))
+    (hf : _root_.Manifold.IsSmoothEmbedding DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f)
     (hfΨ : ∀ z, f z = Ψ (cylinderAxialAffineInto ε δ uc lam hlam W hW z))
     (x₀ : M) (t : ℝ) (hQ : 0 < S.scalar t x₀) {Q₀ κ T' s : ℝ} (hQ₀ : 0 < Q₀) (hκ : 0 < κ)
     (hR : S.scalar t x₀ = κ * Q₀) (htime : t + s / S.scalar t x₀ = T') :
@@ -42,14 +42,14 @@ theorem strongNeckNormalizedMetric_eq_affine {M : Type u} [TopologicalSpace M]
   apply SmoothRiemannianMetric.ext_inner
   intro z a b
   let A := cylinderAxialAffineInto ε δ uc lam hlam W hW
-  have hA : MDifferentiableAt SpatialNeckCylinderModel NeckCylinderModel A z :=
+  have hA : MDifferentiableAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel Neck.StaticCap.NeckCylinderModel A z :=
     (cylinderAxialAffineInto_isLocalDiffeomorph (hW := hW) z).mdifferentiableAt (by decide)
-  have hΨd : MDifferentiableAt NeckCylinderModel Topology.Manifold.ThreeSpaceModel Ψ (A z) :=
+  have hΨd : MDifferentiableAt Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Ψ (A z) :=
     (hΨ (A z)).mdifferentiableAt (by decide)
-  have hfun : (f : spatialNeckBuffer ε → M) = Ψ ∘ A := funext hfΨ
-  have hd (c : TangentSpace SpatialNeckCylinderModel z) :
-      mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f z c =
-        mfderiv NeckCylinderModel Topology.Manifold.ThreeSpaceModel Ψ (A z) (mfderiv SpatialNeckCylinderModel NeckCylinderModel
+  have hfun : (f : Neck.SpatialNeck.spatialNeckBuffer ε → M) = Ψ ∘ A := funext hfΨ
+  have hd (c : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel z) :
+      mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f z c =
+        mfderiv Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Ψ (A z) (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel Neck.StaticCap.NeckCylinderModel
           A z c) := by
     rw [hfun]
     exact mfderiv_comp_apply z hΨd hA c
@@ -59,20 +59,20 @@ theorem strongNeckNormalizedMetric_eq_affine {M : Type u} [TopologicalSpace M]
   ring
 
 private theorem s16h_frame_close {ε δ uc lam η : ℝ} {hlam : lam ≠ 0}
-    {W : TopologicalSpace.Opens (neckBuffer δ)}
-    {hW : ∀ z : spatialNeckBuffer ε, ∃ h : cylinderAxialAffine uc lam hlam z.val ∈ neckBuffer δ,
-      (⟨cylinderAxialAffine uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W}
-    (G C : SmoothRiemannianMetric NeckCylinderModel W) {κ : ℝ} (hκ : 0 < κ)
-    (T Cyl : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer ε))
+    {W : TopologicalSpace.Opens (Neck.StaticCap.neckBuffer δ)}
+    {hW : ∀ z : Neck.SpatialNeck.spatialNeckBuffer ε, ∃ h : cylinderAxialAffine uc lam hlam z.val ∈ Neck.StaticCap.neckBuffer δ,
+      (⟨cylinderAxialAffine uc lam hlam z.val, h⟩ : Neck.StaticCap.neckBuffer δ) ∈ W}
+    (G C : SmoothRiemannianMetric Neck.StaticCap.NeckCylinderModel W) {κ : ℝ} (hκ : 0 < κ)
+    (T Cyl : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (Neck.SpatialNeck.spatialNeckBuffer ε))
     (hT : T = localPullMetric (scaleMetric κ hκ G) (cylinderAxialAffineInto ε δ uc lam hlam W hW)
       cylinderAxialAffineInto_isLocalDiffeomorph)
     (hC : Cyl = localPullMetric (scaleMetric κ hκ C) (cylinderAxialAffineInto ε δ uc lam hlam W hW)
       cylinderAxialAffineInto_isLocalDiffeomorph)
-    (m : ℕ) (x : spatialNeckBuffer ε)
+    (m : ℕ) (x : Neck.SpatialNeck.spatialNeckBuffer ε)
     (hcl : metricDerivNorm m G C C (cylinderAxialAffineInto ε δ uc lam hlam W hW x) ≤ η) :
     metricDerivNorm m T Cyl Cyl x ≤ Real.sqrt (κ⁻¹ ^ m) * η := by
   subst hT hC
-  rw [metricDerivNorm_localPullMetric_scale]
+  rw [DerivativeNorm.metricDerivNorm_localPullMetric_scale]
   exact mul_le_mul_of_nonneg_left hcl (Real.sqrt_nonneg _)
 
 private theorem s16h_small_arith {η δ₂ K κ a b : ℝ} {p : ℕ} (hη : 0 < η) (hK : 0 < K)
@@ -95,28 +95,28 @@ private theorem s16h_small_arith {η δ₂ K κ a b : ℝ} {p : ℕ} (hη : 0 < 
 
 theorem exists_strongNeck_of_two_frames {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     (hμ : 0 < μ) (hΘ : Θ < 1) :
-    ∃ η : ℝ, 0 < η ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
-      ∀ {δ : ℝ} (W : TopologicalSpace.Opens (neckBuffer δ)) (Ψ : W → M)
-        (hΨ : IsLocalDiffeomorph NeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ Ψ), Function.Injective Ψ →
+    ∃ η : ℝ, 0 < η ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
+      ∀ {δ : ℝ} (W : TopologicalSpace.Opens (Neck.StaticCap.neckBuffer δ)) (Ψ : W → M)
+        (hΨ : IsLocalDiffeomorph Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Ψ), Function.Injective Ψ →
       ∀ (t₀ r q τt θ : ℝ) (hr : 0 < r) (hq : 0 < q) (u : W), τt ∈ Icc 0 Θ →
       |q * r ^ 2 - 1| ≤ η →
-      (∀ x : NeckCylinder, |x.2 - ((u : neckBuffer δ) : NeckCylinder).2| ≤ 2 * (ε⁻¹ + 1) →
-        ∃ h : x ∈ neckBuffer δ, (⟨x, h⟩ : neckBuffer δ) ∈ W) →
+      (∀ x : Neck.StaticCap.NeckCylinder, |x.2 - ((u : Neck.StaticCap.neckBuffer δ) : Neck.StaticCap.NeckCylinder).2| ≤ 2 * (ε⁻¹ + 1) →
+        ∃ h : x ∈ Neck.StaticCap.neckBuffer δ, (⟨x, h⟩ : Neck.StaticCap.neckBuffer δ) ∈ W) →
       (∀ v ∈ Icc (-θ) 0, ∀ m ≤ p, ∀ w : W,
-        |((w : neckBuffer δ) : NeckCylinder).2 - ((u : neckBuffer δ) : NeckCylinder).2| ≤
+        |((w : Neck.StaticCap.neckBuffer δ) : Neck.StaticCap.NeckCylinder).2 - ((u : Neck.StaticCap.neckBuffer δ) : Neck.StaticCap.NeckCylinder).2| ≤
           2 * (ε⁻¹ + 1) →
         metricDerivNorm m (localPullMetric (scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos hr 2))
           (S.metric (t₀ + r ^ 2 * v))) Ψ hΨ)
-          (((cylFam v).restrictOpen (neckBuffer δ)).restrictOpen W)
-          (((cylFam v).restrictOpen (neckBuffer δ)).restrictOpen W) w ≤ η) →
+          (((cylFam v).restrictOpen (Neck.StaticCap.neckBuffer δ)).restrictOpen W)
+          (((cylFam v).restrictOpen (Neck.StaticCap.neckBuffer δ)).restrictOpen W) w ≤ η) →
       (∀ τ ∈ Icc 0 τt, ∀ m ≤ p, ∀ w : W,
-        |((w : neckBuffer δ) : NeckCylinder).2 - ((u : neckBuffer δ) : NeckCylinder).2| ≤
+        |((w : Neck.StaticCap.neckBuffer δ) : Neck.StaticCap.NeckCylinder).2 - ((u : Neck.StaticCap.neckBuffer δ) : Neck.StaticCap.NeckCylinder).2| ≤
           2 * (ε⁻¹ + 1) →
         metricDerivNorm m (localPullMetric (scaleMetric q hq (S.metric (t₀ + τ / q))) Ψ hΨ)
-          (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen W)
-          (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen W) w ≤ η) →
+          (((cylFam τ).restrictOpen (Neck.StaticCap.neckBuffer δ)).restrictOpen W)
+          (((cylFam τ).restrictOpen (Neck.StaticCap.neckBuffer δ)).restrictOpen W) w ≤ η) →
       0 < S.scalar (t₀ + τt / q) (Ψ u) →
       |q⁻¹ * S.scalar (t₀ + τt / q) (Ψ u) - (1 - τt)⁻¹| ≤ η →
       Icc (t₀ + τt / q - (1 + μ) * (S.scalar (t₀ + τt / q) (Ψ u))⁻¹) (t₀ + τt / q) ⊆
@@ -161,9 +161,9 @@ theorem exists_strongNeck_of_two_frames {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 :
     rw [show (2 : ℝ)⁻¹ = Real.sqrt (1 / 4) by
       rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]; norm_num]
     exact Real.sqrt_le_sqrt (by linarith only [hκlo])
-  set uc : ℝ := ((u : neckBuffer δ) : NeckCylinder).2 with hucdef
-  have hWA : ∀ z : spatialNeckBuffer ε, ∃ h : cylinderAxialAffine uc lam hlam z.val ∈ neckBuffer δ,
-      (⟨cylinderAxialAffine uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W := by
+  set uc : ℝ := ((u : Neck.StaticCap.neckBuffer δ) : Neck.StaticCap.NeckCylinder).2 with hucdef
+  have hWA : ∀ z : Neck.SpatialNeck.spatialNeckBuffer ε, ∃ h : cylinderAxialAffine uc lam hlam z.val ∈ Neck.StaticCap.neckBuffer δ,
+      (⟨cylinderAxialAffine uc lam hlam z.val, h⟩ : Neck.StaticCap.neckBuffer δ) ∈ W := by
     intro z
     apply hband
     have hz := z.2
@@ -172,8 +172,8 @@ theorem exists_strongNeck_of_two_frames {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 :
     rw [add_sub_cancel_left, abs_mul, abs_of_pos hlam0]
     have hza : |z.val.2| ≤ ε⁻¹ + 1 := abs_le.mpr ⟨by linarith only [hz.1], hz.2.le⟩
     exact mul_le_mul hlam_le hza (abs_nonneg _) (by norm_num)
-  have hbandA : ∀ x : spatialNeckBuffer ε,
-      |((cylinderAxialAffineInto ε δ uc lam hlam W hWA x : neckBuffer δ) : NeckCylinder).2 - uc| ≤
+  have hbandA : ∀ x : Neck.SpatialNeck.spatialNeckBuffer ε,
+      |((cylinderAxialAffineInto ε δ uc lam hlam W hWA x : Neck.StaticCap.neckBuffer δ) : Neck.StaticCap.NeckCylinder).2 - uc| ≤
         2 * (ε⁻¹ + 1) := by
     intro z
     have hz := z.2
@@ -183,27 +183,27 @@ theorem exists_strongNeck_of_two_frames {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 :
     have hza : |z.val.2| ≤ ε⁻¹ + 1 := abs_le.mpr ⟨by linarith only [hz.1], hz.2.le⟩
     exact mul_le_mul hlam_le hza (abs_nonneg _) (by norm_num)
   let A := cylinderAxialAffineInto ε δ uc lam hlam W hWA
-  have hAloc : IsLocalDiffeomorph SpatialNeckCylinderModel NeckCylinderModel ∞ A :=
+  have hAloc : IsLocalDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel Neck.StaticCap.NeckCylinderModel ∞ A :=
     cylinderAxialAffineInto_isLocalDiffeomorph
-  have hfloc : IsLocalDiffeomorph SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ (Ψ ∘ A) :=
+  have hfloc : IsLocalDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Ψ ∘ A) :=
     DifferentialGeometry.isLocalDiffeomorph_comp hΨ hAloc
   have hAinj : Function.Injective A := by
     intro z₁ z₂ h
     have h' : cylinderAxialAffine uc lam hlam z₁.val = cylinderAxialAffine uc lam hlam z₂.val :=
-      congrArg (fun w : W => ((w : neckBuffer δ) : NeckCylinder)) h
+      congrArg (fun w : W => ((w : Neck.StaticCap.neckBuffer δ) : Neck.StaticCap.NeckCylinder)) h
     exact Subtype.ext ((cylinderAxialAffine uc lam hlam).injective h')
-  let f : C(spatialNeckBuffer ε, M) := ⟨Ψ ∘ A, hfloc.contMDiff.continuous⟩
-  have hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f :=
+  let f : C(Neck.SpatialNeck.spatialNeckBuffer ε, M) := ⟨Ψ ∘ A, hfloc.contMDiff.continuous⟩
+  have hf : _root_.Manifold.IsSmoothEmbedding DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
       hfloc (hinj.comp hAinj)
-  set yStar : SpatialNeckSphere := ((u : neckBuffer δ) : NeckCylinder).1 with hyStar
-  have hcenter : A (spatialNeckCentralPoint ε hε yStar) = u := by
+  set yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere := ((u : Neck.StaticCap.neckBuffer δ) : Neck.StaticCap.NeckCylinder).1 with hyStar
+  have hcenter : A (Neck.SpatialNeck.spatialNeckCentralPoint ε hε yStar) = u := by
     apply Subtype.ext
     apply Subtype.ext
-    change cylinderAxialAffine uc lam hlam (yStar, 0) = ((u : neckBuffer δ) : NeckCylinder)
+    change cylinderAxialAffine uc lam hlam (yStar, 0) = ((u : Neck.StaticCap.neckBuffer δ) : Neck.StaticCap.NeckCylinder)
     simp only [cylinderAxialAffine_apply, mul_zero, add_zero]
     rfl
-  have hx₀ : f (spatialNeckCentralPoint ε hε yStar) = Ψ u := by
+  have hx₀ : f (Neck.SpatialNeck.spatialNeckCentralPoint ε hε yStar) = Ψ u := by
     change Ψ (A _) = Ψ u
     rw [hcenter]
   have he0 : |1 - κ * (1 - τt)| ≤ η := by
@@ -336,4 +336,4 @@ theorem exists_strongNeck_of_two_frames {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 :
         (hpost τ hτ m (hm.trans le_rfl) (A x) (hbandA x))
       exact hcl.trans_lt (hfac κ (by linarith only [hκlo]) m hm)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

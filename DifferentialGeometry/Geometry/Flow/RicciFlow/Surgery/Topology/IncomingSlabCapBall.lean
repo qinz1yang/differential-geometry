@@ -46,6 +46,8 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.NhdsWithin
 import all Mathlib.Topology.Order.OrderClosed
 
+open DifferentialGeometry.Topology.ThreeManifold.EventData
+
 public section
 
 set_option autoImplicit false
@@ -54,7 +56,7 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry
@@ -117,33 +119,33 @@ private theorem standardCapShift_lt_four : standardCapShift < 4 := by
   linarith [Real.pi_lt_four]
 
 theorem standardCapClosedCore_eq_riemannianClosedBallOf :
-    standardCapClosedCore = riemannianClosedBallOf Geometry.Neck.StandardCap.standardCapMetric 0 Geometry.Neck.StandardCap.standardCapL := by
-  have hL : 0 < Geometry.Neck.StandardCap.standardCapL := by
+    DifferentialGeometry.Geometry.Neck.StaticCap.standardCapClosedCore = riemannianClosedBallOf DifferentialGeometry.Geometry.Neck.standardCapMetric 0 DifferentialGeometry.Geometry.Neck.standardCapL := by
+  have hL : 0 < DifferentialGeometry.Geometry.Neck.standardCapL := by
     have hpi : 0 < Real.pi / Real.sqrt 2 :=
       div_pos Real.pi_pos (Real.sqrt_pos.2 (by norm_num))
-    rw [Geometry.Neck.StandardCap.standardCapL, standardCapShift]
+    rw [DifferentialGeometry.Geometry.Neck.standardCapL, standardCapShift]
     linarith
   ext y
-  rw [standardCapClosedCore, Metric.mem_closedBall, riemannianClosedBallOf, Set.mem_ofPred_eq,
-    standardCap_edist_zero]
+  rw [DifferentialGeometry.Geometry.Neck.StaticCap.standardCapClosedCore, Metric.mem_closedBall, riemannianClosedBallOf, Set.mem_ofPred_eq,
+    DifferentialGeometry.Geometry.Neck.standardCap_edist_zero]
   simp only [dist_eq_norm, sub_zero]
   exact (ENNReal.ofReal_le_ofReal_iff hL.le).symm
 
 theorem riemannianBallOf_standardCapMetric {r : ℝ} (hr : 0 < r) :
-    riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric 0 r = Metric.ball (0 : ThreeSpace) r := by
+    riemannianBallOf DifferentialGeometry.Geometry.Neck.standardCapMetric 0 r = Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) r := by
   ext y
-  rw [riemannianBallOf, Set.mem_ofPred_eq, Metric.mem_ball, standardCap_edist_zero]
+  rw [riemannianBallOf, Set.mem_ofPred_eq, Metric.mem_ball, DifferentialGeometry.Geometry.Neck.standardCap_edist_zero]
   simp only [dist_eq_norm, sub_zero]
   exact ENNReal.ofReal_lt_ofReal_iff hr
 
 theorem riemannianBallOf_sandwich_of_quadratic_close
-    (h : SmoothRiemannianMetric ThreeModel ThreeSpace) {ε R s : ℝ} (hε0 : 0 ≤ ε)
+    (h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) {ε R s : ℝ} (hε0 : 0 ≤ ε)
     (hε : ε < 1 / 200) (hR₁ : 1 ≤ R) (hR₂ : R ≤ 200) (hs : 0 < s)
-    (hupper : ∀ x v, h.inner x v v ≤ (1 + ε) * Geometry.Neck.StandardCap.standardCapMetric.inner x v v)
-    (hlower : ∀ x v, (1 - ε) * Geometry.Neck.StandardCap.standardCapMetric.inner x v v ≤ h.inner x v v)
-    (p : ThreeSpace) :
-    riemannianBallOf h p ((R - 1) * s) ⊆ riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p (R * s) ∧
-      riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p (R * s) ⊆
+    (hupper : ∀ x v, h.inner x v v ≤ (1 + ε) * DifferentialGeometry.Geometry.Neck.standardCapMetric.inner x v v)
+    (hlower : ∀ x v, (1 - ε) * DifferentialGeometry.Geometry.Neck.standardCapMetric.inner x v v ≤ h.inner x v v)
+    (p : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    riemannianBallOf h p ((R - 1) * s) ⊆ riemannianBallOf DifferentialGeometry.Geometry.Neck.standardCapMetric p (R * s) ∧
+      riemannianBallOf DifferentialGeometry.Geometry.Neck.standardCapMetric p (R * s) ⊆
         riemannianClosedBallOf h p ((R + 1) * s) := by
   have hc₁ : (0 : ℝ) < 1 - ε :=
     sub_pos.mpr (lt_trans hε (by norm_num))
@@ -168,23 +170,23 @@ theorem riemannianBallOf_sandwich_of_quadratic_close
       nlinarith
     rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_right hbase hs.le
-  exact ⟨Set.Subset.trans (riemannianBallOf_mono (I := ThreeModel) h p hlow)
-      (riemannianBallOf_subset_of_mul_inner_le (I := ThreeModel)
-        Geometry.Neck.StandardCap.standardCapMetric h hc₁ hlower p (R * s)),
+  exact ⟨Set.Subset.trans (riemannianBallOf_mono (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) h p hlow)
+      (riemannianBallOf_subset_of_mul_inner_le (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        DifferentialGeometry.Geometry.Neck.standardCapMetric h hc₁ hlower p (R * s)),
     Set.Subset.trans
-      (riemannianBallOf_subset_riemannianClosedBallOf_of_inner_le_mul (I := ThreeModel)
-        Geometry.Neck.StandardCap.standardCapMetric h hc₂ hupper p (R * s))
-      (riemannianClosedBallOf_mono (I := ThreeModel) h p hup)⟩
+      (riemannianBallOf_subset_riemannianClosedBallOf_of_inner_le_mul (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        DifferentialGeometry.Geometry.Neck.standardCapMetric h hc₂ hupper p (R * s))
+      (riemannianClosedBallOf_mono (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) h p hup)⟩
 
 theorem standardCapBall_sandwich_of_quadratic_close
-    (h : SmoothRiemannianMetric ThreeModel ThreeSpace) {ε s : ℝ} (hε0 : 0 ≤ ε)
+    (h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) {ε s : ℝ} (hε0 : 0 ≤ ε)
     (hε : ε < 1 / 200) (hs : 0 < s)
-    (hupper : ∀ x v, h.inner x v v ≤ (1 + ε) * Geometry.Neck.StandardCap.standardCapMetric.inner x v v)
-    (hlower : ∀ x v, (1 - ε) * Geometry.Neck.StandardCap.standardCapMetric.inner x v v ≤ h.inner x v v)
-    (p : ThreeSpace) :
+    (hupper : ∀ x v, h.inner x v v ≤ (1 + ε) * DifferentialGeometry.Geometry.Neck.standardCapMetric.inner x v v)
+    (hlower : ∀ x v, (1 - ε) * DifferentialGeometry.Geometry.Neck.standardCapMetric.inner x v v ≤ h.inner x v v)
+    (p : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
     riemannianBallOf h p ((standardCapShift + 3) * s) ⊆
-        riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p ((standardCapShift + 4) * s) ∧
-      riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p ((standardCapShift + 4) * s) ⊆
+        riemannianBallOf DifferentialGeometry.Geometry.Neck.standardCapMetric p ((standardCapShift + 4) * s) ∧
+      riemannianBallOf DifferentialGeometry.Geometry.Neck.standardCapMetric p ((standardCapShift + 4) * s) ⊆
         riemannianClosedBallOf h p ((standardCapShift + 5) * s) := by
   have h1 := standardCapShift_gt_neg_three
   have h2 := standardCapShift_lt_four
@@ -201,26 +203,26 @@ namespace IncomingSlab
 
 variable {a s : ℝ} (G : P.IncomingSlab a s)
 
-theorem continuousOn_riemannNorm :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.continuousOn_riemannNorm :
     ContinuousOn (fun q : ℝ × P.Carrier =>
       Real.sqrt (normSq0S (G.flow.metric q.1) q.2 4 (G.flow.rm04 q.1 q.2)))
       (Ico a s ×ˢ univ) :=
   (P.tensorFamily_normSq_continuousOn G.equation.smoothMetric.metricTensor_cont
     G.equation.rm04Cont).sqrt
 
-theorem continuousOn_riemannNorm_apply (x : P.Carrier) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.continuousOn_riemannNorm_apply (x : P.Carrier) :
     ContinuousOn (fun t : ℝ => G.riemannNorm t x) (Ico a s) := by
   have hpair : ContinuousOn (fun t : ℝ => (t, x)) (Ico a s) :=
     continuousOn_id.prodMk continuousOn_const
   have hmaps : MapsTo (fun t : ℝ => (t, x)) (Ico a s) (Ico a s ×ˢ (univ : Set P.Carrier)) :=
     fun _ ht => ⟨ht, mem_univ x⟩
   have hcomp := (G.continuousOn_riemannNorm).comp hpair hmaps
-  simpa [riemannNorm, Function.comp_def] using hcomp
+  simpa [OrientedThreeStage.IncomingSlab.riemannNorm, Function.comp_def] using hcomp
 
-theorem continuousOn_ricciAt (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.continuousOn_ricciAt (x : P.Carrier) (X Y : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     ContinuousOn (fun t => G.flow.ricciAt t x (vec2 X Y)) (Ico a s) := by
-  have heval := tensor0SFamilyContinuousOnSet.eval_continuous
-    (I := ThreeModel) (M := P.Carrier) (s := 2) G.equation.ricciCont
+  have heval := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.eval_continuous
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.Carrier) (s := 2) G.equation.ricciCont
     (P := Ico a s) (τ := fun t => t.1) (b := fun _ => x)
     continuous_subtype_val (fun t => t.2) continuous_const
     (v := fun i _ => vec2 X Y i) (fun _ => continuous_const)
@@ -229,7 +231,7 @@ theorem continuousOn_ricciAt (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
 
 end IncomingSlab
 
-private theorem hasDerivWithinAt_of_continuousOn_Ico
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.hasDerivWithinAt_of_continuousOn_Ico
     {a s : ℝ} (has : a < s) {f F : ℝ → ℝ}
     (hf : ContinuousOn f (Ico a s)) (hF : ContinuousOn F (Ico a s))
     (hderiv : ∀ t ∈ Ioo a s, HasDerivWithinAt f (F t) (Ico a s) t) :
@@ -247,10 +249,10 @@ namespace IncomingSlab
 
 variable {a s : ℝ} (G : P.IncomingSlab a s)
 
-theorem hasDerivWithinAt_inner_at_start (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.hasDerivWithinAt_inner_at_start (x : P.Carrier) (X Y : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     HasDerivWithinAt (fun t => (G.flow.metric t).inner x X Y)
       (-2 * G.flow.ricciAt a x (vec2 X Y)) (Ici a) a := by
-  refine hasDerivWithinAt_of_continuousOn_Ico
+  refine OrientedThreeStage.hasDerivWithinAt_of_continuousOn_Ico
     (f := fun t : ℝ => (G.flow.metric t).inner x X Y)
     (F := fun t : ℝ => -2 * G.flow.ricciAt t x (vec2 X Y)) G.lt ?_ ?_ ?_
   · have h : ContinuousOn (fun t : ℝ => (G.flow.metric t).inner x X Y) (Ico a s) :=
@@ -260,7 +262,7 @@ theorem hasDerivWithinAt_inner_at_start (x : P.Carrier) (X Y : TangentSpace Thre
   · intro t ht
     exact G.equation.equation ⟨t, ht⟩ x X Y
 
-theorem not_exists_closedSlab_of_singularEndpoint (h : G.SingularEndpoint) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.not_exists_closedSlab_of_singularEndpoint (h : G.SingularEndpoint) :
     ¬ ∃ H : P.ClosedSlab a s, H.flow = G.flow := by
   rintro ⟨H, hbase⟩
   obtain ⟨K, hK, hbound⟩ := H.curvature_bound P
@@ -270,7 +272,7 @@ theorem not_exists_closedSlab_of_singularEndpoint (h : G.SingularEndpoint) :
   refine ⟨univ, isOpen_univ, mem_univ x, a, ⟨le_rfl, G.lt⟩, K, hK, ?_⟩
   intro y _ t ht
   have hy := hbound t ⟨ht.1, ht.2.le⟩ y
-  simpa only [riemannNorm, ← hbase] using hy
+  simpa only [OrientedThreeStage.IncomingSlab.riemannNorm, ← hbase] using hy
 
 end IncomingSlab
 

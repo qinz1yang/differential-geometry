@@ -22,7 +22,7 @@ noncomputable section
 
 open Set Filter Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Topology.Flow.FlowBand (hittingTime)
 
@@ -316,7 +316,7 @@ theorem exists_translation_band_product :
     (fun x t _ _ => by simp only [id, one_mul]; linarith)
   exact ⟨e, heη⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 section
 
 set_option autoImplicit false
@@ -326,15 +326,14 @@ noncomputable section
 open Bundle Manifold Set Metric Function Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Surface
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Topology
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Kernels
 
@@ -391,7 +390,7 @@ theorem exists_homeomorph_level_of_hittingTime {Φ : ℝ → X → X}
 
 end Kernels
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end
 

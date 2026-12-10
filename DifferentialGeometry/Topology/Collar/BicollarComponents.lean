@@ -8,10 +8,10 @@ set_option autoImplicit false
 open Set
 open scoped Topology
 
-namespace DifferentialGeometry.Topology.Collar.TwoSidedCollar
+namespace DifferentialGeometry.Topology.Collar
 
 variable {S X : Type*} [TopologicalSpace S] [TopologicalSpace X]
-  {e : S → X} (h : DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar e)
+  {e : S → X} (h : DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar e)
 
 theorem negative_component_ne_positive_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
@@ -279,4 +279,4 @@ noncomputable def positiveFrontierHomeomorph :
     (Homeomorph.setCongr ((frontier_closure_positiveSide h) hsep).symm)
 
 end Separated
-end DifferentialGeometry.Topology.Collar.TwoSidedCollar
+end DifferentialGeometry.Topology.Collar

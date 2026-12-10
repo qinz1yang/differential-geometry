@@ -19,23 +19,23 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Real
 open scoped Topology ContDiff Manifold InnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -68,7 +68,7 @@ theorem sqrt_gInner_sub_lt_of_angle_gt {M : Type*} [TopologicalSpace M] [Charted
 
 theorem exists_outward_unit_direction_of_kleinerLottApprox (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ a b κ τ : ℝ}
-    (φ : KleinerLottApprox p o δ) (H : RadialConeData o) (ha : 0 < a) (hab : a ≤ b)
+    (φ : KleinerLottApprox p o δ) (H : DifferentialGeometry.Geometry.Metric.RadialConeData o) (ha : 0 < a) (hab : a ≤ b)
     (hκ : 0 ≤ κ) (hκb : κ * b ≤ 1 / 3)
     (hsec : ∀ y ∈ Metric.ball p (20 * b), SectionalBoundedBelowAt g y (-κ ^ 2))
     (hτ : 0 < τ) (hτπ : τ < π / 2) (hδa : δ < a / 30) (hδb : δ < 1 / (4 * b + 20))
@@ -87,9 +87,9 @@ theorem exists_outward_unit_direction_of_kleinerLottApprox (g : SmoothRiemannian
     (exists_riemannian_metric_segment g hEnorm) ha hab (by linarith) hδb hq
   set ℓ := dist q q' with hℓ_def
   have hℓ : 0 < ℓ := hr.trans_le hq'lo
-  obtain ⟨w, hw, hwend⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm q q'
-    (by rw [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hℓ)
-  rw [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian] at hwend
+  obtain ⟨w, hw, hwend⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm q q'
+    (by rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hℓ)
+  rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian] at hwend
   set k : ℝ := 1 / (3 * b) with hk_def
   have hk : 0 < k := by positivity
   have hκk : κ ≤ k := by
@@ -123,9 +123,9 @@ theorem exists_outward_unit_direction_of_kleinerLottApprox (g : SmoothRiemannian
     obtain ⟨hvu, hvend⟩ := hv
     rw [Metric.infDist_singleton, mem_singleton_iff, dist_comm] at hvend
     have hminA : (riemannianEDist I q (intrinsicGeodesic g hEnorm q v r)).toReal = r := by
-      rw [hvend, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian, dist_comm]
+      rw [hvend, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian, dist_comm]
     have hminB : (riemannianEDist I q (intrinsicGeodesic g hEnorm q w ℓ)).toReal = ℓ := by
-      rw [hwend, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian]
+      rw [hwend, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian]
     have hlens : ∀ s ∈ Icc (0 : ℝ) r, ∀ t ∈ Icc (0 : ℝ) ℓ, ∀ y : M,
         riemannianEDist I (intrinsicGeodesic g hEnorm q v s) y +
           riemannianEDist I y (intrinsicGeodesic g hEnorm q w t) =
@@ -154,7 +154,7 @@ theorem exists_outward_unit_direction_of_kleinerLottApprox (g : SmoothRiemannian
       nlinarith [hs.2, ht.2, hq.2]
     have h := hyperbolicComparisonAngle_le_arccos_inner_of_sectional_lower_bound_on_minimizing_lenses
       g hEnorm q v w hk hr hℓ hvu hw hminA hminB hlens
-    rw [hvend, hwend, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian, hq'2] at h
+    rw [hvend, hwend, DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian, hq'2] at h
     exact hmodel.trans_le h
   refine ⟨w, hw, hmain, fun v hv => ?_, fun v hv v' hv' => ?_, ?_⟩
   · by_contra hcon

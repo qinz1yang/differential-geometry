@@ -19,7 +19,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Geometry.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -81,4 +81,4 @@ theorem isSmoothEmbedding_torus_comp_diffeomorph {X : Type*} [TopologicalSpace X
       simp at h1)
     (fun v => prod_shift_range (fun w => modelWithCornersSelf_shift_range _)) ψ hφ
 
-end DifferentialGeometry.Geometry.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization

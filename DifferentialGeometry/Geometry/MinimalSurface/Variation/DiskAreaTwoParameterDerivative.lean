@@ -9,7 +9,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
@@ -21,8 +20,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem SmoothDiskExtension.hasDerivAt_area_two_parameter
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hT : IsOpen T) (hT₀ : t₀ ∈ T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
@@ -45,10 +44,10 @@ theorem SmoothDiskExtension.hasDerivAt_area_two_parameter
   have h1 := (hu.hasDerivAt_area_metric hG ht₀ hconf).2
   have h3 := (hu.hasDerivAt_area_isotopy_flux hG ht₀ hT hT₀ hΦ hΦ₀ hconf hharm).2.2
   have hi : t₀ ∈ Ioo (t₀ - 1) (t₀ + 1) := ⟨by linarith, by linarith⟩
-  let D' := RealTimeInterval.openInterval (t₀ - 1) (t₀ + 1) t₀ hi
+  let D' := Analysis.TimeInterval.RealTimeInterval.openInterval (t₀ - 1) (t₀ + 1) t₀ hi
   have hD' : D'.regular ∈ 𝓝 t₀ := isOpen_Ioo.mem_nhds hi
   have h2 := (hu.hasDerivAt_area_isotopy_flux (D := D') (G := fun _ => G t₀)
-    (metricFamilySmoothOn_stationary (G t₀) D') hD' hT hT₀ hΦ hΦ₀ hconf hharm).2.2
+    (DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_stationary (G t₀) D') hD' hT hT₀ hΦ hΦ₀ hconf hharm).2.2
   have hzero : (∫ z in Metric.closedBall (0 : ℂ) 1,
       diskMapMetricVariationDensity (fun _ => G t₀) t₀ U z) = 0 := by
     simp [diskMapMetricVariationDensity]
@@ -67,8 +66,8 @@ theorem eventually_right_lt_of_hasDerivAt_lt {f : ℝ → ℝ} {d b t₀ : ℝ}
 
 theorem SmoothDiskExtension.area_two_parameter_right_upper
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hT : IsOpen T) (hT₀ : t₀ ∈ T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞

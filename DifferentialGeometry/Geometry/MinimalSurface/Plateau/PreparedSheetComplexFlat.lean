@@ -47,7 +47,7 @@ theorem flatDisk_prepared :
     rw [bipyramidRealization, flat, pz_flat, zero_smul, add_zero]
   bdry_frontier := fun θ => by
     rw [realization_image]
-    exact flat_mem_frontier (DifferentialGeometry.Geometry.diskBoundary_norm_coe θ)
+    exact flat_mem_frontier (DifferentialGeometry.Analysis.Calculus.diskBoundary_norm_coe θ)
   int_interior := fun z hz => by
     rw [realization_image]
     exact flat_mem_interior hz

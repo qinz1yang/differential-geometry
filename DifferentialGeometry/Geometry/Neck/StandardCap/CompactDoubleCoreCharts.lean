@@ -25,8 +25,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
 
 set_option autoImplicit false
 
@@ -45,7 +43,7 @@ def compactDoubleCorePartialDiffeomorph (north : CompactDoubleCoreCharts.S3) (R 
   have hsrc : Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (R - 2) ⊆ Φ.source := by
     change Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (R - 2) ⊆ Metric.ball 0 (R + 1)
     exact _root_.Metric.ball_subset_ball (by linarith)
-  exact PartialDiffeomorph.ofOpenPartialHomeomorphRestr
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofOpenPartialHomeomorphRestr
     Φ.toOpenPartialHomeomorph
     (Metric.ball 0 (R - 2)) Metric.isOpen_ball hsrc
     (Φ.contMDiffOn_toFun.mono hsrc)

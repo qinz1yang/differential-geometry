@@ -15,10 +15,10 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -34,10 +34,10 @@ private lemma abs_sqrt_inner_sub_le (g : SmoothRiemannianMetric I M) (x : M)
   have hsym : Real.sqrt (g.inner x (w - v) (w - v)) =
       Real.sqrt (g.inner x (v - w) (v - w)) := by
     have heq : w - v = (-1 : ℝ) • (v - w) := by simp
-    rw [heq, Geometry.Riemannian.sqrt_inner_smul]
+    rw [heq, DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul]
     norm_num
-  have hv := Geometry.Riemannian.sqrt_inner_add_le g x (v - w) w
-  have hw := Geometry.Riemannian.sqrt_inner_add_le g x (w - v) v
+  have hv := DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le g x (v - w) w
+  have hw := DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le g x (w - v) v
   rw [sub_add_cancel] at hv hw
   rw [hsym] at hw
   exact abs_le.mpr ⟨by linarith, by linarith⟩
@@ -81,7 +81,7 @@ theorem tendsto_eLpNorm_metric_norm_sub_of_metricL2_tendsto
   simpa only [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)] using
     abs_sqrt_inner_sub_le g x (V n x) (G x)
 
-theorem HasWeakRiemannianGradLp.of_metricL2_limit [I.Boundaryless]
+theorem Lp.HasWeakRiemannianGradLp.of_metricL2_limit [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {f : ℕ → M → ℝ} {u : M → ℝ}
     (V : ℕ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {G : ∀ x : M, TangentSpace I x}
@@ -141,7 +141,7 @@ theorem HasWeakRiemannianGradLp.of_metricL2_limit [I.Boundaryless]
       (TangentBundle.continuous_g_inner_of_smooth_sections g (V n) X).integrable_of_hasCompactSupport
         (isClosed_tsupport _).isCompact) hpair1
   have hdiv : MemLp (divergenceG g X) 2 μ :=
-    (divergence_g_contMDiff g X).continuous.memLp_of_hasCompactSupport
+    (Integration.DivergenceTheorem.Local.divergence_g_contMDiff g X).continuous.memLp_of_hasCompactSupport
       (isClosed_tsupport _).isCompact
   have hright := (Integration.tendsto_integral_mul_of_eLpNorm_two hf hu hdiv hscalar).neg
   have heq : (fun n => ∫ x, g.inner x (V n x) (X x) ∂μ) =
@@ -178,4 +178,4 @@ theorem tendsto_integral_metric_energy_of_smooth_limit (g : SmoothRiemannianMetr
   simpa only [Real.sq_sqrt (hnonneg _ _)] using
     Integration.tendsto_integral_sq_of_eLpNorm_two hV hG hnorm
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

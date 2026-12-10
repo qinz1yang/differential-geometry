@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def snoc {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} (i : Fin H.eventCount)
+def snoc {H : EventData.ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} (i : Fin H.eventCount)
     (hfi : first ≤ i.castSucc) {y : (H.stage i.castSucc).Carrier}
     (A : BackwardPointTrace H first i.castSucc hfi y) {y' : (H.stage i.succ).Carrier}
     (hc : (H.event i).RegularCrossing y y') :
@@ -43,7 +43,7 @@ def snoc {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} (i : Fin H.e
       rw [hy]
       exact hc
 
-theorem forward_trace_exists (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
+theorem forward_trace_exists (H : EventData.ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     (Φ : ∀ m : Fin (H.eventCount + 1), (H.stage m).Carrier → Prop)
     {y₀ : (H.stage j).Carrier} (h0 : Φ j y₀)
     (hstep : ∀ i : Fin H.eventCount, j ≤ i.castSucc → ∀ y : (H.stage i.castSucc).Carrier,

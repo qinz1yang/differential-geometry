@@ -126,7 +126,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -135,12 +135,12 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_rawPhysicalExcisionData
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    (G : RawGraphPresentation (NoCuts.carrier M)) :
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M)) :
     ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
         (PlaneLift.{u} × Circle) M.Carrier ∞,
       {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source ∧
       ∃ (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier)
-        (R : RawGraphPresentation K),
+        (R : Geometrization.GraphPresentation.RawGraphPresentation K),
         K.kind = .withBoundary ∧
         ConnectedSpace K.Carrier ∧
         IsSmoothEmbedding K.model (𝓡 3) ∞ ι ∧
@@ -150,7 +150,7 @@ theorem exists_rawPhysicalExcisionData
           D.toContinuousLinearMap = mfderiv K.model (𝓡 3) ι x ∧
           Orientation.map (Fin 3) D.toLinearEquiv (K.orientation.orientation x) =
             M.orientation.orientation (ι x)) ∧
-        ∃ (he : R.externalCount = 1) (Γ : BoundaryTori K 1),
+        ∃ (he : R.externalCount = 1) (Γ : Geometrization.GraphPresentation.BoundaryTori K 1),
           (∀ i : Fin 1, Γ.collar i = R.external.collar (Fin.cast he.symm i)) ∧
           K.model.boundary K.Carrier = Γ.image ∧
           ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
@@ -162,7 +162,7 @@ theorem exists_rawPhysicalExcisionData
   have he : R.externalCount = 1 := hInner.choose_spec.choose_spec.choose
   have hrad := hInner.choose_spec.choose_spec.choose_spec.choose_spec.2.2.2.2.2.2.2
   let φ := G.transportRegularFibreTube ψ h3 hI
-  let Γ : BoundaryTori K 1 := he ▸ R.external
+  let Γ : Geometrization.GraphPresentation.BoundaryTori K 1 := he ▸ R.external
   have hΓ : ∀ a : Fin 1, Γ.collar a = R.external.collar (Fin.cast he.symm a) :=
     R.external.collar_cast he
   have hb : K.model.boundary K.Carrier = Γ.image :=

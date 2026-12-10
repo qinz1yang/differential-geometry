@@ -14,9 +14,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -27,12 +26,12 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (hC1 : 0 ≤ C1) (hC2 : 1 ≤ C2) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (delta kappa eps : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S D x t),
         delta ≤ delta₀ →
-        ∀ K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0,
+        ∀ K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eps C1 C2 W.model.basepoint 0,
         ∀ y ∈ K.domain.carrier,
         ∀ nk : Geometry.Neck.SpatialNeck (W.model.S.metric 0) (Geometry.Neck.neckModelTolerance alpha) y,
           (∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
@@ -94,8 +93,8 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -108,8 +107,8 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
     (hrho : 0 ≤ rho) (hK : 1 ≤ K) :
     ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (delta kappa : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S D x t),
         delta ≤ delta0 → ∀ y : W.model.M,
@@ -121,7 +120,7 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
             nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding ∧
             (2 * K)⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧
             S.scalar t (W.embedding y) ≤ (2 * K) * S.scalar t x ∧
-            Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.metric t) x (W.embedding y) ≤
+            Real.sqrt (S.scalar t x) * DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x (W.embedding y) ≤
               2 * rho := by
   have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
     (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
@@ -209,7 +208,7 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
   have hdistance := (W.metricDistance_bounds_on_model_ball hdquarter hrho hdistbuffer
     W.model.basepoint hp y hy).2
   rw [W.base_map] at hdistance
-  have hyreal : Geometry.Metric.metricDistance (W.model.S.metric 0) W.model.basepoint y ≤ rho :=
+  have hyreal : DifferentialGeometry.Geometry.Neck.metricDistance (W.model.S.metric 0) W.model.basepoint y ≤ rho :=
     ENNReal.toReal_le_of_le_ofReal hrho hy
   have hsqrt : Real.sqrt (1 + delta) ≤ 2 := by
     apply (Real.sqrt_le_iff).mpr

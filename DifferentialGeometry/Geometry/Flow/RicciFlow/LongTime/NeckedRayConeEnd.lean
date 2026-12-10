@@ -10,10 +10,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -26,8 +24,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem coneEnd_of_operatorNonneg_neckedRay
-    {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (metric : SmoothRiemannianMetric ThreeModel M)
+    {M : Type u} [MetricSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    (metric : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M)
     (hmetric : ∀ a b : M, edist a b = riemannianEDistOf metric a b)
     (hnonnegative : ∀ z : M, metricAlgebraicCurvatureTensorAt metric z ∈
       algebraicCurvatureOperatorNonnegativeCone)
@@ -73,18 +71,18 @@ theorem coneEnd_of_operatorNonneg_neckedRay
           Nonempty (DifferentialGeometry.Toponogov.PuncturedConeApproximation qW delta) ∧
           ∃ K : ℝ, 1 ≤ K ∧ ∀ᶠ n in atTop, ∀ s : Ico 0 b, (s : ℝ) ≤ times n →
             metricScalarAt metric (ray s) ≤ K * metricScalarAt metric (ray (times n)) := by
-  have hsec : ∀ (z : M) (v w : TangentSpace ThreeModel z),
+  have hsec : ∀ (z : M) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z),
       0 ≤ metricRm04StandardAt metric z v w w v := by
     intro z v w
     exact (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-      metric z (by simp [ThreeSpace])).mp (hnonnegative z) v w
+      metric z (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])).mp (hnonnegative z) v w
   obtain ⟨qc, hqc, _⟩ := Geometry.exists_completion_endpoint_of_isometry hb hray
   exact ⟨qc, hqc,
     Geometry.Neck.exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound metric hmetric hb
       (by norm_num) (by norm_num) hsec ray hray hblow qc hqc hnecks⟩
 
 theorem exists_puncturedConeApproximation_of_neckedRay :
-    ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (rho : ℝ)
+    ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (rho : ℝ)
       (hrho : 0 < rho),
       (let _ : EMetricSpace Pl.M := Pl.emetricSpace
        ∃ ray : C(Ico (0 : ℝ) rho, Pl.M),
@@ -127,11 +125,11 @@ theorem exists_puncturedConeApproximation_of_neckedRay :
       Pl rho hrho ray hten
 
 theorem guard_neckedRay_coneEnd
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -140,13 +138,13 @@ theorem guard_neckedRay_coneEnd
         ε ≤ coneAccuracy →
       ∀ A : ℝ, 0 < A → ∃ Hbase : ℝ, 4 ≤ Hbase ∧
       ∀ idx : ℕ → ℕ,
-      let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+      let H : ℕ → EventData.ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
       ∀ (t : ∀ i, Icc (0 : ℝ) (H i).horizon)
         (p x : ∀ i, ((H i).stageAt (t i)).Carrier) (r : ℕ → ℝ),
         (∀ i, 2 * r i ^ 2 < (t i : ℝ)) →
         (∀ i, hasSmallParabolicCurvature (H i) (t i) (p i) (r i)) →
         (∀ i, ENNReal.ofReal (A⁻¹ * r i ^ 3) ≤
-          ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
+          DifferentialGeometry.Geometry.Measure.ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i)) →
         (∀ i, x i ∈ riemannianBallOf
           ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (A * r i)) →
         Tendsto (fun i => (t i : ℝ)) atTop atTop →
@@ -155,7 +153,7 @@ theorem guard_neckedRay_coneEnd
         (∀ i, q.neckRadius (t i) ≤ r i) →
         Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       ∃ (rho : ℝ) (hrho : 0 < rho), rho + 2 ≤ A * Real.sqrt Hbase + 3 ∧
-        ∃ Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel,
+        ∃ Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel,
         ∃ ray : C(Ico (0 : ℝ) rho, Pl.M),
           (let _ : EMetricSpace Pl.M := Pl.emetricSpace;
           metricScalarAt Pl.metric Pl.basepoint = 1 ∧

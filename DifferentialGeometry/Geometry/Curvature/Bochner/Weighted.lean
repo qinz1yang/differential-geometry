@@ -49,8 +49,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 open DifferentialGeometry.Analysis.Integration
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
@@ -60,10 +59,10 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
+open Filter MeasureTheory DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff
 
 universe u uE uH
@@ -260,7 +259,7 @@ theorem weighted_bochner [I.Boundaryless] [CompactSpace M]
       let basis := Module.finBasis Real (TangentSpace I x)
       let gInv : Fin (Module.finrank Real (TangentSpace I x)) ->
           Fin (Module.finrank Real (TangentSpace I x)) -> Real := fun _ _ => 0
-      have hinv : MetricInverseInBasis (I := I) g x basis gInv := by
+      have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv := by
         intro i _
         have hi : i.val < 0 := by simpa only [htang] using i.isLt
         exact (Nat.not_lt_zero _ hi).elim
@@ -284,7 +283,7 @@ theorem weighted_bochner [I.Boundaryless] [CompactSpace M]
         have hi : i.val < 0 := by simpa only [hdim] using i.isLt
         exact (Nat.not_lt_zero _ hi).elim
       have hLap : ΔG (I := I) g ⟨_, hf⟩ x = 0 := by
-        change divergenceG (I := I) g
+        change Formula.divergenceG (I := I) g
           (gradG (I := I) g (⟨f, hf⟩ : C^∞⟮I, M; Real⟯)) x = 0
         rw [divergence_g_def, localDivergence_def, hunivE]
         simp
@@ -564,19 +563,19 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
         intro i _
         have hi : i.val < 0 := by simpa only [hdim] using i.isLt
         exact (Nat.not_lt_zero _ hi).elim
-      change divergenceG (I := I) g
+      change Formula.divergenceG (I := I) g
         (gradG (I := I) g (⟨a, ha⟩ : C^∞⟮I, M; Real⟯)) x = 0
       rw [divergence_g_def, localDivergence_def, hunivE]
       simp
     have hNorm0 (x : M)
-        (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+        (A : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 2 x) :
         normSq0S (I := I) g x 2 A = 0 := by
       have htang : Module.finrank Real (TangentSpace I x) = 0 := hdim
       let basis := Module.finBasis Real (TangentSpace I x)
       let gInv : Fin (Module.finrank Real (TangentSpace I x)) ->
           Fin (Module.finrank Real (TangentSpace I x)) -> Real := fun _ _ => 0
-      have hinv : MetricInverseInBasis (I := I) g x basis gInv := by
+      have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv := by
         intro i _
         have hi : i.val < 0 := by simpa only [htang] using i.isLt
         exact (Nat.not_lt_zero _ hi).elim
@@ -593,7 +592,7 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
       let basis := Module.finBasis Real (TangentSpace I x)
       let gInv : Fin (Module.finrank Real (TangentSpace I x)) ->
           Fin (Module.finrank Real (TangentSpace I x)) -> Real := fun _ _ => 0
-      have hinv : MetricInverseInBasis (I := I) g x basis gInv := by
+      have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv := by
         intro i _
         have hi : i.val < 0 := by simpa only [htang] using i.isLt
         exact (Nat.not_lt_zero _ hi).elim
@@ -801,12 +800,12 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
   have hZf : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) Zf := by
     simpa only [Zf] using hZGsm f hf
   have hmetric (x : M) :
-      metricTensorField (I := I) g x = metricTensor0S (I := I) g x := by
+      MetricCompatibility.Tensor.metricTensorField (I := I) g x = metricTensor0S (I := I) g x := by
     ext v
-    rw [metricTensorField_apply, metricTensor0S_apply]
-  let K : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    rw [MetricCompatibility.Tensor.metricTensorField_apply, metricTensor0S_apply]
+  let K : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
-    Ric + Hess - (1 / (2 * s)) • metricTensorField (I := I) g
+    Ric + Hess - (1 / (2 * s)) • MetricCompatibility.Tensor.metricTensorField (I := I) g
   have hSq : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) Sq := by
     have hK := contMDiff_normSq_twoTensor (I := I) g K
     refine hK.congr ?_
@@ -815,7 +814,7 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
       normSq0S (I := I) g x 2
           (Ric x + Hess x - (1 / (2 * s)) • metricTensor0S (I := I) g x) =
         normSq0S (I := I) g x 2
-          (Ric x + Hess x - (1 / (2 * s)) • metricTensorField (I := I) g x)
+          (Ric x + Hess x - (1 / (2 * s)) • MetricCompatibility.Tensor.metricTensorField (I := I) g x)
     rw [hmetric x]
   have hmc : IsMetricCompatible (I := I)
       (metricCov (I := I) (M := M) g) g := by
@@ -841,7 +840,7 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
     simpa only [Ric, R, metricRicci_apply] using
       (metricScalarAt_def (I := I) (M := M) g x).symm
   have hsq (x : M) :=
-    normSq0S_add_sub_smul_metricTensor0S (I := I) g (Ric x) (Hess x)
+    DifferentialGeometry.Geometry.Metric.Tensor.normSq0S_add_sub_smul_metricTensor0S (I := I) g (Ric x) (Hess x)
       (a := 1 / (2 * s)) (r := R x) (l := L x) (hRtrace x) (hHtrace x)
   have hHBzero : (∫ x, HB x ∂μw) = 0 := by
     simpa only [HB, RicGrad, Ric, Hess, q, L, z, μw,

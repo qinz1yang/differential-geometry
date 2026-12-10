@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-namespace MonotoneShift
+namespace Morse.Cancellation.Setup
 
 theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (lo + d))
     (hhi : max hi (hi + d) < c₁) (hlohi : lo ≤ hi) :
@@ -142,13 +142,13 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
       simp only [hT, hb1, mul_one, Nat.cast_succ]
       ring
   have hderiv : ∀ t, ∃ d', 0 < d' ∧ HasDerivAt T^[k] d' t :=
-    fun t => exists_pos_hasDerivAt_iterate hT_deriv hT_pos k t
+    fun t => Rearrangement.exists_pos_hasDerivAt_iterate hT_deriv hT_pos k t
   have hderiv_pos : ∀ t, 0 < deriv T^[k] t := by
     intro t
     obtain ⟨d', hd, hdiff⟩ := hderiv t
     rwa [hdiff.deriv]
   have hmono : StrictMono T^[k] := strictMono_of_deriv_pos hderiv_pos
-  refine ⟨T^[k], contDiff_iterate hT_smooth k, hderiv_pos, hmono, ?_, ?_, ?_⟩
+  refine ⟨T^[k], Rearrangement.contDiff_iterate hT_smooth k, hderiv_pos, hmono, ?_, ?_, ?_⟩
   · intro t ht
     exact Function.iterate_fixed (hT_id t ht) k
   · intro t ht
@@ -158,7 +158,7 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
   · intro t ht
     rw [hstep t ht k le_rfl, hks]
 
-end MonotoneShift
+end Morse.Cancellation.Setup
 
 section Rearrange'
 
@@ -166,7 +166,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} [I.Boundaryless] [IsManifold I ∞ M]
   {f : M → ℝ} {a b : ℝ}
 
-open Rearrange MonotoneShift
+open DifferentialGeometry.Topology.Morse.Rearrangement DifferentialGeometry.Topology.Morse.Rearrangement
 
 theorem rearrange' (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') (hab' : a' < b')
     (hb : b' ≤ b) (hreg : ∀ x, f x = a' ∨ f x = b' → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {crit : Finset M}
@@ -271,7 +271,7 @@ theorem rearrange' (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') (hab'
 end Rearrange'
 
 open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split morseNorm_piNorm_le recombine)
 
 noncomputable section
@@ -337,7 +337,7 @@ section Rescale
 
 variable [I.Boundaryless]
 
-open Rearrange MonotoneShift
+open DifferentialGeometry.Topology.Morse.Rearrangement DifferentialGeometry.Topology.Morse.Rearrangement
 
 theorem deriv_eq_one_of_notMem {ρ : ℝ → ℝ} {a₃ b₃ : ℝ} (hρid : ∀ t, t ∉ Ioo a₃ b₃ → ρ t = t)
     {t : ℝ} (ht : t < a₃ ∨ b₃ < t) : deriv ρ t = 1 := by
@@ -769,7 +769,7 @@ theorem morseNorm_le_succ_mul_norm (y : Fin n → ℝ) : morseNorm n y ≤ (n + 
   have h2 : morseNorm n y ^ 2 ≤ ((n + 1) * ‖y‖) ^ 2 := by
     have : (n : ℝ) ≤ (n + 1) ^ 2 := by nlinarith [Nat.cast_nonneg (α := ℝ) n]
     nlinarith [sq_nonneg ‖y‖]
-  exact (pow_le_pow_iff_left₀ (ModelField.morseNorm_nonneg y)
+  exact (pow_le_pow_iff_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y)
     (by positivity) two_ne_zero).1 h2
 
 theorem deriv_eq_one_of_translation {ρ : ℝ → ℝ} {lo hi d : ℝ}
@@ -863,7 +863,7 @@ theorem mem_bottomAt_or_exists_basin (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a�
       rw [← hyx, (D.chart p hp).hnorm y (hy'.le.trans (D.hrm p hp).2), morseNormalForm_split]
       have h1 := morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk y
       have h2 : morseNorm n y ^ 2 < D.rm p hp ^ 2 :=
-        pow_lt_pow_left₀ hy' (ModelField.morseNorm_nonneg y) two_ne_zero
+        pow_lt_pow_left₀ hy' (Morse.Strip.Foundations.morseNorm_nonneg y) two_ne_zero
       constructor <;> nlinarith [sq_nonneg ‖negPart (D.chart p hp).hk y‖,
         sq_nonneg ‖posPart (D.chart p hp).hk y‖]
     have h1 := f_flow_le (D := D) hf x hs.1
@@ -935,7 +935,7 @@ theorem armPt_negPart_coord {q : M} (d : MorseNormalChart I f q) (hk : d.k = 1) 
     negPart d.hk (d.armPt hk ε i) ⟨0, by omega⟩ =
       (if i = 0 then 1 else -1) * Real.sqrt (2 * ε) := by
   unfold MorseNormalChart.armPt
-  rw [Morse.CellAttachment.negPart_recombine, PiLp.smul_apply, PiLp.single_apply,
+  rw [Morse.Attachment.ModelCell.negPart_recombine, PiLp.smul_apply, PiLp.single_apply,
     ite_eq_left rfl, smul_eq_mul, mul_one]
 
 end MorseNormalChart
@@ -1140,7 +1140,7 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
   have hzR : morseNorm n z ≤ d.R := hzrm.le.trans (D.hrm q hq).2
   have hzx : d.χ z = D.flow t x := d.symm_image_eq (D.modelBall_subset_image_ball q hq htO)
   have hzv : posPart d.hk z = 0 := by
-    have hanti := ModelField.normSq_posPart_antitoneOn d.hk d.hr₀ hγ (left_mem_Icc.2 ht0)
+    have hanti := Morse.Strip.Foundations.normSq_posPart_antitoneOn d.hk d.hr₀ hγ (left_mem_Icc.2 ht0)
       (right_mem_Icc.2 ht0) ht0
     beta_reduce at hanti
     rw [hγ0, hyv, norm_zero] at hanti
@@ -1175,9 +1175,9 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
       rw [hi j]
       exact hus
     have hγ' : ∀ s' ∈ Icc s t, HasDerivAt (fun s => d.χ.symm (D.flow s x))
-        (ModelField.modelField d.k d.r₀ (d.χ.symm (D.flow s' x))) s' :=
+        (Morse.Strip.Foundations.modelField d.k d.r₀ (d.χ.symm (D.flow s' x))) s' :=
       fun s' hs' => hγ s' ⟨hs.1.trans hs'.1, hs'.2⟩
-    have := ModelField.negPart_eq_zero_of_left d.hk d.hr₀ hγ' hneg hs.2 t (right_mem_Icc.2 hs.2)
+    have := Morse.Strip.Foundations.negPart_eq_zero_of_left d.hk d.hr₀ hγ' hneg hs.2 t (right_mem_Icc.2 hs.2)
     rw [← hz] at this
     rw [this, norm_zero] at hzu
     linarith only [hzu, hε]
@@ -1457,7 +1457,7 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hEV' : ∀ x, x ∉ D.halfBalls → E.V x = D.V x := fun x hx =>
     hEV x fun r hr h => hx (D.mem_halfBalls_iff.2 ⟨r, hr, h⟩)
   obtain ⟨ρ₂, hρ₂, hρ₂', -, hρ₂id, hρ₂maps₃, hρ₂tr⟩ :=
-    MonotoneShift.exists_translationShift (c₀ := a₃) (c₁ := b₃) (lo := f q - ε) (hi := f q + ε)
+    Morse.Cancellation.Setup.exists_translationShift (c₀ := a₃) (c₁ := b₃) (lo := f q - ε) (hi := f q + ε)
       (d := y₂ - f q) (lt_min (by linarith only [hy₂.1, hy₂.2]) (by linarith only [hy₂.1]))
       (max_lt hq₃ (by linarith only [hy₂.2, hq₃])) (by linarith only [hε])
   have hρ₂maps : MapsTo ρ₂ (Ioo a₂ b₂) (Ioo a₂ b₂) := by
@@ -1504,7 +1504,7 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     filter_upwards [hO.mem_nhds ((D.chart r hr).p_mem_image_lt (hρpos r hr))] with y hy
     rw [hμconst r hr hrI y hy, hμconst r hr hrI r ((D.chart r hr).p_mem_image_lt (hρpos r hr))]
   have hab₂ : a₂ < b₂ := hqI.1.trans hqI.2
-  set g₁ := Rearrange.rearranged f μ ρ₂ with hg₁
+  set g₁ := Morse.Rearrangement.rearranged f μ ρ₂ with hg₁
   obtain ⟨-, -, hmod, hstrip, hcritIff, hidxEq, hval, -⟩ :=
     rearrange' hf ha₂ hab₂ hb₂ hreg E hcrit μ hμ hμ01 hμVE hμcrit ρ₂ hρ₂ hρ₂' hρ₂id h₃ hρ₂maps
   set Rn : ∀ r ∈ crit, ℝ := fun r hr => if f r ∈ Ioo a₂ b₂ then ρ r hr / 2 else (D.chart r hr).R
@@ -1721,7 +1721,7 @@ theorem exists_raise_p (hf : MorseStrip I f a b)
     · right; linarith
   obtain ⟨μ, hμ, hμ01, hμV, hμ1, hμ0, -⟩ := exists_basinCutoff hfs ha₁ hb₁ hsep' hidx0 hp hpI
   obtain ⟨ρ₁, hρ₁, hρ₁', -, hρ₁id, hρ₁maps₃, hρ₁tr⟩ :=
-    MonotoneShift.exists_translationShift (c₀ := a₃) (c₁ := b₃) (lo := f p - D.rm p hp ^ 2 / 2)
+    Morse.Cancellation.Setup.exists_translationShift (c₀ := a₃) (c₁ := b₃) (lo := f p - D.rm p hp ^ 2 / 2)
       (hi := f p + D.rm p hp ^ 2 / 2) (d := y₁ - f p) (lt_min hplat.1 (by linarith [hplat.1]))
       (max_lt (by linarith [hplat.2]) (by linarith [hplat.2])) (by linarith [sq_nonneg (D.rm p hp)])
   have hρ₁maps : MapsTo ρ₁ (Ioo a₁ b₁) (Ioo a₁ b₁) := by
@@ -1742,7 +1742,7 @@ theorem exists_raise_p (hf : MorseStrip I f a b)
       rw [hμ1 y hy, hμ1 r (crit_mem_basin r hr)]
     · filter_upwards [(D.isOpen_basin r hr).mem_nhds (crit_mem_basin r hr)] with y hy
       rw [hμ0 r hr hrp hrI y hy, hμ0 r hr hrp hrI r (crit_mem_basin r hr)]
-  set g₂ := Rearrange.rearranged f μ ρ₁ with hg₂
+  set g₂ := Morse.Rearrangement.rearranged f μ ρ₁ with hg₂
   obtain ⟨-, -, hmod, hstrip, hcritIff, hidxEq, hval, -⟩ :=
     rearrange' hf ha₁ hab₁ hb₁ hreg D hcrit μ hμ hμ01 hμV hμcrit ρ₁ hρ₁ hρ₁' hρ₁id h₃ hρ₁maps
   set Rn : ∀ r ∈ crit, ℝ := fun r hr =>

@@ -14,12 +14,11 @@ open DifferentialGeometry.Geometry.Curvature
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -45,21 +44,21 @@ theorem barrierDerivs
       nablaS nabla2S := by
   constructor
   · intro t
-    let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
-    let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3
+    let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
+    let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3
     have hmetric :
         TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          2 (cov t) (Tensor0SBundle.metricTensorField (I := I) (G t))
-          (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          2 (cov t) (MetricCompatibility.Tensor.metricTensorField (I := I) (G t))
+          (0 : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (n := (∞ : WithTop ℕ∞)) 3) :=
-      Tensor0SBundle.zero_realizes_metric (I := I) (cov t) (G t) (hmc t)
+      MetricCompatibility.Tensor.zero_realizes_metric (I := I) (cov t) (G t) (hmc t)
     have hscaled :
         TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 (cov t)
           ((epsilon * (delta + t - t0)) •
-            Tensor0SBundle.metricTensorField (I := I) (G t))
+            MetricCompatibility.Tensor.metricTensorField (I := I) (G t))
           ((epsilon * (delta + t - t0)) •
-            (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            (0 : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
               (n := (∞ : WithTop ℕ∞)) 3)) :=
       TotalNabla0SRealizes.smul (I := I) (M := M)
         (epsilon * (delta + t - t0)) hmetric

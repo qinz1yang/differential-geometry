@@ -10,8 +10,6 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -55,7 +53,7 @@ end Curvature
 
 section Product
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -70,10 +68,10 @@ theorem normSq0S_iterCov_ricci_prod_of_ricciFlat [BoundarylessManifold I M]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (hflat : ∀ (y : N) (w : Fin 2 → TangentSpace J y), metricRicciAt h y w = 0)
     (m : ℕ) (p : M × N) :
-    normSq0S (g.prod h) p (2 + m) (DifferentialGeometry.CheegerGromovCompactness.iterCov (g.prod h) 2 (metricRicci (g.prod h)) m p) =
-      normSq0S g p.1 (2 + m) (DifferentialGeometry.CheegerGromovCompactness.iterCov g 2 (metricRicci g) m p.1) :=
-  DifferentialGeometry.CheegerGromovCompactness.normSq0S_prod_of_forall_fst (I := I) (J := J) g h p (2 + m) _ _
-    (fun slots => DifferentialGeometry.CheegerGromovCompactness.iterCov_ricci_prod_flat_apply (I := I) (J := J) g h hflat m p slots)
+    normSq0S (g.prod h) p (2 + m) (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (g.prod h) 2 (metricRicci (g.prod h)) m p) =
+      normSq0S g p.1 (2 + m) (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov g 2 (metricRicci g) m p.1) :=
+  DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.normSq0S_prod_of_forall_fst (I := I) (J := J) g h p (2 + m) _ _
+    (fun slots => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_ricci_prod_flat_apply (I := I) (J := J) g h hflat m p slots)
 
 end Product
 

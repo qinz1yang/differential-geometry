@@ -22,7 +22,6 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -30,10 +29,10 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -41,12 +40,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.Chart
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
+open DifferentialGeometry.Analysis.Elliptic
+
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -59,13 +54,13 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedStep_memWkp_K_two
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m K : ℕ)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m K : ℕ)
     (dirs : Fin m → Fin (Module.finrank ℝ E))
     {fChartEffectivePrev : EuclN → ℝ}
     (l : Fin (Module.finrank ℝ E))
     (h_comp : MemWkp (d := Module.finrank ℝ E) (m + 2 + K) 2
-      (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α))
     (h_prev_memWkp_succ :
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2 fChartEffectivePrev
@@ -80,7 +75,7 @@ theorem eigenvectorChartIteratedStep_memWkp_K_two
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set Q : EuclN → ℝ := fun y =>
-    eigenvectorChartRHSDiffNumerator (I := I) (M := M)
+    RightHandSide.Differentiated.eigenvectorChartRHSDiffNumerator (I := I) (M := M)
       g r s i α P₀ m (Fin.snoc dirs l) fChartEffectivePrev y /
     densityOnEuclid (I := I) g α y with hQ_def
   have h_step_eq :
@@ -95,14 +90,14 @@ theorem eigenvectorChartIteratedStep_memWkp_K_two
     rw [h_num]
   have hQ_memWkp : MemWkp (d := Module.finrank ℝ E) K 2 Q
       (chartTargetEuclid (I := I) (M := M) α) :=
-    eigenvectorChartRHSDiffNumerator_div_density_memWkp (I := I) (M := M)
+    RightHandSide.Differentiated.Sobolev.eigenvectorChartRHSDiffNumerator_div_density_memWkp (I := I) (M := M)
       g r s i α P₀ m K (Fin.snoc dirs l)
       h_comp h_prev_memWkp_succ h_prev_ae_zero
   have hQ_ae_zero : Q =ᵐ[(volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) α \
         chartPouKernel (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) :=
-    eigenvectorChartRHSDiffNumerator_div_density_ae_zero_off_chartPouKernel
+    RightHandSide.Differentiated.Sobolev.eigenvectorChartRHSDiffNumerator_div_density_ae_zero_off_chartPouKernel
       (I := I) (M := M) g r s i α P₀ m (Fin.snoc dirs l)
       h_prev_ae_zero
   have h_indicator_mem : MemWkp (d := Module.finrank ℝ E) K 2
@@ -118,13 +113,13 @@ theorem eigenvectorChartIteratedStep_memWkp_K_two
 omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedStep_memW1p_two
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (dirs : Fin m → Fin (Module.finrank ℝ E))
     {fChartEffectivePrev : EuclN → ℝ}
     (l : Fin (Module.finrank ℝ E))
     (h_comp : MemWkp (d := Module.finrank ℝ E) (m + 3) 2
-      (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α))
     (h_prev_memWkp_two :
       MemWkp (d := Module.finrank ℝ E) 2 2 fChartEffectivePrev
@@ -142,7 +137,7 @@ theorem eigenvectorChartIteratedStep_memW1p_two
     have h_eq : (1 + 1 : ℕ) = 2 := by norm_num
     rw [h_eq]; exact h_prev_memWkp_two
   have h_comp' : MemWkp (d := Module.finrank ℝ E) (m + 2 + 1) 2
-      (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α) := by
     have h_eq : m + 2 + 1 = m + 3 := by ring
     rw [h_eq]; exact h_comp
@@ -152,9 +147,9 @@ theorem eigenvectorChartIteratedStep_memW1p_two
   rw [MemWkp.one_iff_memW1p] at h_mem
   exact h_mem
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity
 
 end

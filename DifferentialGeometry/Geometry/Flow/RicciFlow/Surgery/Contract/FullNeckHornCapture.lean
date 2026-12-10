@@ -11,14 +11,16 @@ noncomputable section
 open Set Function TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem neckBuffer_le_centralOpen {δ δ₀ : ℝ} (hfit : δ⁻¹ + 1 < δ₀⁻¹) :
-    neckBuffer δ ≤ neckCentralOpen δ₀ := by
+    DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ ≤ neckCentralOpen δ₀ := by
   intro q hq
   exact ⟨mem_univ _, by linarith [hq.1], by linarith [hq.2]⟩
 
 namespace TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -30,13 +32,13 @@ theorem exists_scale_threshold_full_neck_in_horn
     (c : ConnectedComponents D.slab.terminalRegularOpen) (hc : c ∈ P.component)
     (e : P.hornIndex c) (r : ℝ) :
     ∃ Q : ℝ, 0 < Q ∧ ∀ {δ₀ : ℝ} {k : ℕ}
-      (N : NormalizedNeck D.terminal.metric δ₀ k),
+      (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ₀ k),
       2 ≤ k → δ₀ ≤ 1 / 8646 → N.center ∈ hornHalfRange P c e → Q < N.scale →
       ∀ {δ : ℝ} (hδ : δ₀ ≤ δ) (hδ1 : δ < 1), δ⁻¹ + 1 < δ₀⁻¹ →
-      ∃ Θ : neckBuffer δ → positiveHornDomain,
-        IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ ∧
-        (∀ q : neckBuffer δ, P.horn c e (Θ q).val = (N.monoDelta hδ hδ1).chart q) ∧
-        (∀ q : neckBuffer δ, r < (Θ q).val.2) ∧
+      ∃ Θ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → positiveHornDomain,
+        IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ Θ ∧
+        (∀ q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, P.horn c e (Θ q).val = (N.monoDelta hδ hδ1).chart q) ∧
+        (∀ q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, r < (Θ q).val.2) ∧
         ∃ K : Set D.slab.terminalRegularOpen, IsCompact K ∧
           range (N.monoDelta hδ hδ1).chart ⊆ K ∧
           K ⊆ P.horn c e '' (univ ×ˢ Ioi r) := by
@@ -46,13 +48,13 @@ theorem exists_scale_threshold_full_neck_in_horn
   obtain ⟨Θ, hΘ, hΘeq, hΘdepth⟩ := hcoords N hk hδ₀ hcenter hscale
   let j := Opens.inclusion (neckBuffer_le_centralOpen hfit)
   let Θ' := Θ ∘ j
-  have hj : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ j :=
+  have hj : IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ j :=
     Geometry.Neck.isSmoothEmbedding_opens_inclusion (neckBuffer_le_centralOpen hfit)
-  have hΘ' : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ' :=
+  have hΘ' : IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ Θ' :=
     IsSmoothEmbedding.comp hΘ hj (by simp)
-  have hΘ'eq (q : neckBuffer δ) : P.horn c e (Θ' q).val = (N.monoDelta hδ hδ1).chart q :=
+  have hΘ'eq (q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) : P.horn c e (Θ' q).val = (N.monoDelta hδ hδ1).chart q :=
     hΘeq (j q)
-  let B : Set NeckCylinder := univ ×ˢ Icc (-(δ⁻¹ + 1)) (δ⁻¹ + 1)
+  let B : Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := univ ×ˢ Icc (-(δ⁻¹ + 1)) (δ⁻¹ + 1)
   have hBc : IsCompact B := isCompact_univ.prod isCompact_Icc
   have hBsub : B ⊆ neckCentralOpen δ₀ := by
     rintro q ⟨_, hq⟩
@@ -73,4 +75,4 @@ theorem exists_scale_threshold_full_neck_in_horn
 
 end TerminalCorePresentation
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

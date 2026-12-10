@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.Ve
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -14,19 +13,18 @@ open scoped Topology NNReal Manifold ContDiff
 open TangentBundle
   (chartFiberCoord)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Geodesic.Flow
 
 section UniformConfinement
 
@@ -166,7 +164,7 @@ theorem exists_chartFlow_uniform_orbit
     extChartAt_target_subset_interior_of_boundaryless (I := I) p hx₀_target
   obtain ⟨b, r, ε, ρ_V4, T_V4, Φ, hr, hε, hρ_V4_pos, hT_V4_pos, hb_sub, hΦ_ILF,
     hΦ_cd, hΦ_initial0⟩ :=
-    Geodesic.exists_chartPhase_contDiffOn_isLocalFlow_combined
+    Geodesic.Flow.exists_chartPhase_contDiffOn_isLocalFlow_combined
       (I := I) (g := g) (α := p) (x₀ := x₀) (v₀ := (0 : E)) hx₀_interior
   obtain ⟨ρ, T, hρ_pos, hT_pos, _hρ_le_V4, _hT_lt_V4, h_orbit_in⟩ :=
     exists_uniform_orbit_in_inner_ball
@@ -356,20 +354,20 @@ lemma per_v_orbit_proj_eq_lift_proj_eventually
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E)) :
     ∃ (f : ℝ → TangentBundle I M),
       f 0 = (⟨p, v⟩ : TangentBundle I M) ∧
-      IsMIntegralCurveAt f (geodesicVectorFieldChart (I := I) g p) 0 ∧
+      IsMIntegralCurveAt f (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) 0 ∧
       ∀ᶠ s in 𝓝 (0 : ℝ),
         (f s).proj = (extChartAt I p).symm (Φ (((x₀, v) : E × E), s)).1 := by
   classical
   obtain ⟨f, hf0, hf_int⟩ :=
-    Geodesic.exists_isMIntegralCurveAt_geodesicVectorFieldChart
+    Geodesic.Local.exists_isMIntegralCurveAt_geodesicVectorFieldChart
       (I := I) (g := g) (p := p) (v := v)
   refine ⟨f, hf0, hf_int, ?_⟩
   have hf0_proj : (f 0).proj = p := by rw [hf0]
   have hd_lift :=
-    chartPushLift_eventually_hasDerivAt_chartPhaseVF_and_target_interior
+    Coordinates.chartPushLift_eventually_hasDerivAt_chartPhaseVF_and_target_interior
       (I := I) (g := g) (α := p) (f := f) hf0_proj hf_int
-  have hc0 : chartPushLift (I := I) f 0 0 = ((x₀, v) : E × E) := by
-    have h := chartPushLift_self_pair (I := I) f 0
+  have hc0 : Geodesic.Local.chartPushLift (I := I) f 0 0 = ((x₀, v) : E × E) := by
+    have h := Coordinates.chartPushLift_self_pair (I := I) f 0
     rw [h]
     have hproj0 : (f 0).proj = p := hf0_proj
     have hfiber0 : chartFiberCoord (I := I) p (f 0) = v := by
@@ -414,7 +412,7 @@ lemma per_v_orbit_proj_eq_lift_proj_eventually
     rw [hx₀_def]
     exact extChartAt_target_subset_interior_of_boundaryless (I := I) p h_target
   have hcd_eq := chartPhaseVF_orbit_uniqueness (I := I) (g := g) (α := p)
-    (c₁ := chartPushLift (I := I) f 0)
+    (c₁ := Geodesic.Local.chartPushLift (I := I) f 0)
     (c₂ := fun s' : ℝ => Φ (((x₀, v) : E × E), s'))
     (z₀ := ((x₀, v) : E × E))
     hbase_interior hc0 hΦorbit_zero hd_lift hΦ_chart_phase
@@ -434,7 +432,7 @@ lemma per_v_orbit_proj_eq_lift_proj_eventually
   filter_upwards [hcd_eq, hsrc_nhds] with s hs_eq hs_source
   have h_fst_eq :
       extChartAt I p (f s).proj = (Φ (((x₀, v) : E × E), s)).1 := by
-    have hpair := chartPushLift_fst (I := I) (f := f) 0 s (by
+    have hpair := Coordinates.chartPushLift_fst (I := I) (f := f) 0 s (by
       rw [hf0_proj]; exact hs_source)
     rw [hf0_proj] at hpair
     have := congrArg Prod.fst hs_eq
@@ -474,7 +472,7 @@ theorem exists_uniform_existence_interval
       (∀ v ∈ Metric.ball (0 : E) ρ,
         ∃ (f : ℝ → TangentBundle I M),
           f 0 = (⟨p, v⟩ : TangentBundle I M) ∧
-          IsMIntegralCurveAt f (geodesicVectorFieldChart (I := I) g p) 0 ∧
+          IsMIntegralCurveAt f (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) 0 ∧
           ∀ᶠ s in 𝓝 (0 : ℝ),
             (f s).proj =
               (extChartAt I p).symm
@@ -521,9 +519,9 @@ theorem exists_uniform_existence_interval
 
 end HeadlineUniformExistence
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
 
 end

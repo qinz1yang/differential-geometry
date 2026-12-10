@@ -13,28 +13,27 @@ noncomputable section
 open Set Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe v
 
 theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitness :
     ∃ D : ℝ, 0 < D ∧ ∀ {M N : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [TopologicalSpace N]
-      [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N]
-      (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (h0 : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) {f : N → M}
-      (hf : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ f), Injective f → ∀ (z : N) {r L eps C1 C2 : ℝ},
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [TopologicalSpace N]
+      [ChartedSpace ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N] [T2Space N]
+      (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (h0 : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N) {f : N → M}
+      (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f), Injective f → ∀ (z : N) {r L eps C1 C2 : ℝ},
       0 < r → 0 < L → IsCompact (riemannianClosedBallOf h0 z r) →
-      (∀ y ∈ riemannianClosedBallOf h0 z r, ∀ u : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      (∀ y ∈ riemannianClosedBallOf h0 z r, ∀ u : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
         h0.inner y u u ≤ L ^ 2 * (localPullMetric g f hf).inner y u u) →
-      ∀ W : SpatialCanonicalWitness g eps C1 C2 (f z), W.capTubeHasNeckChart eps →
+      ∀ W : Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g eps C1 C2 (f z), W.capTubeHasNeckChart eps →
       L * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) * Real.sqrt (max (2 * |C1|) C2)) <
         r * Real.sqrt (metricScalarAt g (f z)) →
-      Nonempty (SpatialNeck (localPullMetric g f hf) eps z) ∨
-        (∃ w : N, Nonempty (SpatialNeck (localPullMetric g f hf) eps w) ∧
+      Nonempty (Neck.SpatialNeck (localPullMetric g f hf) eps z) ∨
+        (∃ w : N, Nonempty (Neck.SpatialNeck (localPullMetric g f hf) eps w) ∧
           metricScalarAt (localPullMetric g f hf) z ≤
             max (2 * |C1|) C2 * metricScalarAt (localPullMetric g f hf) w ∧
           metricScalarAt (localPullMetric g f hf) w ≤
@@ -43,7 +42,7 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
             ENNReal.ofReal (max (2 * |C1|) C2 /
               Real.sqrt (metricScalarAt (localPullMetric g f hf) z))) ∨
         IsCompact (connectedComponent z) := by
-  obtain ⟨D, hD, hwin⟩ := exists_spatialNeck_window_edist_le.{v}
+  obtain ⟨D, hD, hwin⟩ := Neck.exists_spatialNeck_window_edist_le.{v}
   refine ⟨D, hD, ?_⟩
   intro M N _ _ _ _ _ _ _ _ _ g h0 f hf hinj z r L eps C1 C2 hr hL hcpt hlower Wt hWt hsmall
   set C := max (2 * |C1|) C2 with hCdef
@@ -52,13 +51,13 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
   set gp := localPullMetric g f hf with hgp
   set Q := metricScalarAt g (f z) with hQdef
   have hQ : 0 < Q := Wt.Q_pos
-  obtain ⟨Φ, hs, ht, hΦ⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨Φ, hs, ht, hΦ⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hf.isLocalDiffeomorphOn univ) isOpen_univ ⟨z, trivial⟩ hinj.injOn
   have hΦf : (Φ : N → M) = f := hΦ
   have hsrc : Φ.source = univ := hs
   have htgt : Φ.target = range f := by rw [← image_univ]; exact ht
-  have hiso : ∀ y ∈ Φ.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-      g.inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w) = gp.inner y v w := by
+  have hiso : ∀ y ∈ Φ.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+      g.inner (Φ y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Φ y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Φ y w) = gp.inner y v w := by
     intro y _ v w
     rw [hgp, localPullMetric_inner, hΦf]
   have hisoS := Metric.isometryOn_symm_of_isometryOn Φ hiso
@@ -68,7 +67,7 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
   have hsc : ∀ y : N, metricScalarAt gp y = metricScalarAt g (f y) := fun y =>
     metricScalarAt_localPull g f hf y
   have himg : riemannianBallOf g (f z) (r / L) ⊆ f '' riemannianClosedBallOf h0 z r := by
-    have h1 := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower h0 g Φ z hr hL hcpt
+    have h1 := Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower h0 g Φ z hr hL hcpt
       (by rw [hsrc]; exact subset_univ _) (fun y hy u => by
         rw [hΦf]
         have h2 := hlower y hy u
@@ -77,9 +76,9 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
     exact h1
   have hcap : riemannianBallOf g (f z) (r / L) ⊆ range f :=
     himg.trans (image_subset_range _ _)
-  have hpull : ∀ {p : M} (nk : SpatialNeck g eps p),
+  have hpull : ∀ {p : M} (nk : Neck.SpatialNeck g eps p),
       (∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, nk.map y ∈ range f) →
-        Nonempty (SpatialNeck gp eps ((Φ.symm : M → N) p)) := fun nk hw =>
+        Nonempty (Neck.SpatialNeck gp eps ((Φ.symm : M → N) p)) := fun nk hw =>
     ⟨nk.pushforward Φ.symm hisoS (fun y hy => by
       change _ ∈ Φ.target
       rw [htgt]
@@ -180,4 +179,4 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
       exact hy'
     exact hcpt.of_isClosed_subset isClosed_connectedComponent hsub
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology

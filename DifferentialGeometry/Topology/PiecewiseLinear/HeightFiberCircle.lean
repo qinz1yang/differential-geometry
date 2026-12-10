@@ -461,7 +461,7 @@ theorem isPreconnected_inter_affine_lt_of_preconnected_lower_links [FiniteDimens
   classical
   let G := SimplicialComplex.edgeGraph K
   let _ : Finite K.vertices := (SimplicialComplex.finite_vertices K).to_subtype
-  have hG : G.Preconnected := edgeGraph_preconnected_of_isPreconnected_space K hK
+  have hG : G.Preconnected := DifferentialGeometry.Topology.SimplicialComplex.edgeGraph_preconnected_of_isPreconnected_space K hK
   have hf : Function.Injective (fun v : K.vertices => a v) :=
     fun u v huv => Subtype.ext (hinj u.2 v.2 huv)
   apply isPreconnected_inter_affine_lt_of_edgeGraph_preconnected K a r
@@ -470,7 +470,7 @@ theorem isPreconnected_inter_affine_lt_of_preconnected_lower_links [FiniteDimens
   let L := restrict (SimplicialComplex.geometricLink K {p.val}) {x | a x < a p}
   let _ : Finite L.faces := (restrict_faces_finite _ _).to_subtype
   have hL : (SimplicialComplex.edgeGraph L).Preconnected :=
-    edgeGraph_preconnected_of_isPreconnected_space L
+    DifferentialGeometry.Topology.SimplicialComplex.edgeGraph_preconnected_of_isPreconnected_space L
       (isPreconnected_restrict_affine_lt_of_isPreconnected _ a (a p) (hlinks p p.2))
   have hmem (w : {x : K.vertices | a x < a p}) (hpw : G.Adj p w) : (w.1 : E) ∈ L.vertices := by
     apply (mem_restrict_affine_lt_vertices_iff _ a (a p)).mpr

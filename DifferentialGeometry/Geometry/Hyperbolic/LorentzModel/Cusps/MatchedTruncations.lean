@@ -12,14 +12,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Trunca
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.MatchedCusps
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary
-open Busemann BusemannCocycle BoundaryStabilizer OrbifoldStrata
-open OrbifoldThinRegions CuspCrossSections CuspHoroballs CuspTruncation
-open CuspCorrespondence CuspMaps
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 
 variable {n : ℕ}
 
@@ -153,7 +152,7 @@ theorem exists_matched_truncation (hn : 1 ≤ n) (hdim : 3 ≤ n)
   let φ := centerEquiv hn hdim Γ Λ hΓ hΛ hcovΓ hcovΛ f
   let η (i : I) : BoundaryH n := (φ (z i)).val
   let iso (i : I) : endStabilizer hn Γ {i.val} ≃* endStabilizer hn Λ {η i} :=
-    CuspCorrespondence.peripheralIso hn hdim Γ Λ hΓ hΛ hcovΓ hcovΛ f (z i)
+    Cusps.peripheralIso hn hdim Γ Λ hΓ hΛ hcovΓ hcovΛ f (z i)
   let M (i : I) : CuspMap hn (iso i) i.val (η i) :=
     Classical.choice (exists_cuspMap_for_iso hn hdim Γ Λ hΓ hΛ hcovΓ hcovΛ f (z i))
   have hηT (i : I) : (thinRegion hn Λ r {η i}).Nonempty :=
@@ -257,7 +256,7 @@ theorem exists_matched_truncation (hn : 1 ≤ n) (hdim : 3 ≤ n)
       target := U
       centersEquiv := e
       peripheralIso := iso
-      peripheralIso_coe := fun i g => CuspCorrespondence.peripheralIso_coe
+      peripheralIso_coe := fun i g => Cusps.peripheralIso_coe
         hn hdim Γ Λ hΓ hΛ hcovΓ hcovΛ f (z i) g
       cuspMap := M
       level_match := ?_ }⟩
@@ -265,4 +264,4 @@ theorem exists_matched_truncation (hn : 1 ≤ n) (hdim : 3 ≤ n)
   change s (e.symm (e i)) + (M (e.symm (e i))).shift = s i + (M i).shift
   rw [e.symm_apply_apply]
 
-end DifferentialGeometry.MatchedCusps
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

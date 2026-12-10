@@ -11,14 +11,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
+variable (H : EventData.ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
 
 def restrictIndex (j : Fin ((H.restrict cut).eventCount + 1)) : Fin (H.eventCount + 1) :=
   Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (H.activeStage cut).isLt) 1) j
@@ -90,7 +90,7 @@ theorem traceReindex_point {first last first' last' : Fin (H.eventCount + 1)}
 
 def restrictPoint (t : Icc (0 : ℝ) (H.restrict cut).horizon)
     (x : ((H.restrict cut).stageAt t).Carrier) : (H.stageAt (restrictTime H cut t)).Carrier :=
-  cast (congrArg OrientedThreeStage.Carrier (H.restrict_stageAt cut t)) x
+  cast (congrArg ThreeManifold.EventData.OrientedThreeStage.Carrier (H.restrict_stageAt cut t)) x
 
 theorem restrictPoint_heq (t : Icc (0 : ℝ) (H.restrict cut).horizon)
     (x : ((H.restrict cut).stageAt t).Carrier) : HEq (restrictPoint H cut t x) x :=
@@ -145,7 +145,7 @@ theorem traceAtOfRestriction_point_heq
     (restrictIndex H cut ((H.restrict cut).activeStage v))
     ((H.restrict cut).activeStage_mono hav) ((H.restrict cut).activeStage_mono hvt) hf hl
 
-theorem rmNormSq_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
+theorem rmNormSq_heq {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
     (hPQ : P = Q) (hgh : HEq g h) {x : P.Carrier} {y : Q.Carrier} (hxy : HEq x y) :
     normSq0S g x 4 (metricRm04At g x) = normSq0S h y 4 (metricRm04At h y) := by
   subst Q

@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 open Set Function
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Ends
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -249,4 +249,4 @@ theorem hasExactlyEnds_prod_real_of_compact [T2Space X] [ConnectedSpace X]
       exact ⟨(z, min R 0 - 1), ⟨trivial, by change min R 0 - 1 < 0; linarith [min_le_right R 0]⟩,
         by dsimp; linarith [min_le_left R 0]⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Ends

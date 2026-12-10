@@ -9,8 +9,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Reparametrization
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
@@ -22,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [SigmaCompactSpace M] [T2Space M] [T2Space (TangentBundle I M)]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
@@ -34,7 +34,7 @@ private theorem exists_contMDiffOn_expMapIntrinsic_at (g : SmoothRiemannianMetri
       ContMDiffOn I.tangent I ∞ (fun u : TangentBundle I M =>
         expMapIntrinsic (I := I) g hg u.proj u.2) W := by
   obtain ⟨Φ, ρ, T, t, hρ, hT, ht, htpos, hG, hinit, hode, htarget, _⟩ :=
-    exists_chartExp_jointContDiffOn_infty (I := I) g p
+    Exponential.Smoothness.AwayFromZero.exists_chartExp_jointContDiffOn_infty (I := I) g p
   let c := extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)
   let R : E × E → E × E := fun z => (z.1, t⁻¹ • z.2)
   let G : E × E → E := fun z => (Φ (z, t)).1
@@ -67,14 +67,14 @@ private theorem exists_contMDiffOn_expMapIntrinsic_at (g : SmoothRiemannianMetri
   refine ⟨W, hW, hpW, hfinal.congr ?_⟩
   intro u hu
   have hubase : u.proj ∈ (chartAt H p).source :=
-    (mem_chartAt_modelProd_zero_source_iff (I := I) p u).mp
+    (Exponential.ChartFlow.Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) p u).mp
       (by simpa only [c, extChartAt_source] using! hu.1)
   have hphase : (extChartAt I p u.proj,
       TangentBundle.chartFiberCoord (I := I) p (TotalSpace.mk' E u.proj (t⁻¹ • u.2))) = R (c u) := by
     rw [chartFiberCoord_fiberScale (I := I) p t⁻¹ hubase]
     dsimp only [R, c]
     rw [TangentBundle.extChartAt_tangent_zero_apply_chartFiber (I := I) p hubase]
-  have hb := expMapIntrinsic_eq_chartFlow_proj_residual (I := I) g hg p 1 Φ ρ T t
+  have hb := Exponential.Variation.expMapIntrinsic_eq_chartFlow_proj_residual (I := I) g hg p 1 Φ ρ T t
     ⟨hρ, hT, ht, htpos, hG.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤)),
       hinit, hode, htarget⟩ u.proj hubase u.2 (hphase.symm ▸ hu.2)
   simpa only [hphase, G] using hb

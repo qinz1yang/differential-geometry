@@ -4,7 +4,6 @@ public import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
 
 public section
 
-open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 

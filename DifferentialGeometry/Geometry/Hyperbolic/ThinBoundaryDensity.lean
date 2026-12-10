@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Topology TopologicalSpace DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+open Set Filter Topology TopologicalSpace DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic

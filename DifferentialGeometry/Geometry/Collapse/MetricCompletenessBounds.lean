@@ -41,8 +41,8 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -57,7 +57,7 @@ theorem inducedMetricSpace_rescale_segments_of_riemannianMetricComplete
     ∀ x y : M, ∃ f : Icc (0 : ℝ) 1 → M,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
         ∀ s t, dist (f s) (f t) = dist x y * dist s t :=
-  DifferentialGeometry.MetricGeometry.rescale_segments (inducedMetricSpace g) hc
+  DifferentialGeometry.Geometry.Metric.Approximation.rescale_segments (inducedMetricSpace g) hc
     (inducedMetricSpace_segments_of_complete hg)
 
 end DifferentialGeometry.Geometry.Collapse
@@ -69,22 +69,22 @@ section MoveBasepointInjectivity
 open Set Metric
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse.FiniteCategory
+namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Curvature
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 @[reducible] noncomputable def alignedPointed {n : ℕ} (M : Type u) [MetricSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
     [T2Space (TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M)] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M) (p : M) :
-    PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) :=
+    Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) :=
   { M := M, basepoint := p, metric := g }
 
 theorem exists_uniform_injRadius_of_basepoint_volume (n : ℕ) (hn : 2 ≤ n) {r v S A : ℝ}
@@ -97,9 +97,9 @@ theorem exists_uniform_injRadius_of_basepoint_volume (n : ℕ) (hn : 2 ≤ n) {r
       [T2Space (TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M)] [SigmaCompactSpace M]
       [CompleteSpace M] (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M),
       (∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) →
-      ∀ p : M, ENNReal.ofReal v ≤ ballVolume g p r →
+      ∀ p : M, ENNReal.ofReal v ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p r →
       (∀ y ∈ ball p (2 * S + r + 2),
-        Real.sqrt (Tensor0SBundle.normSq0S g y 4 (metricRm04At g y)) ≤ A) →
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g y 4 (metricRm04At g y)) ≤ A) →
       ∀ x ∈ ball p S, HasInjRadiusAt (alignedPointed M g p) x ι := by
   let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
     ⟨by simpa using (show n ≠ 0 by omega)⟩
@@ -128,18 +128,18 @@ theorem exists_uniform_injRadius_of_basepoint_volume_seq (n : ℕ) (hn : 2 ≤ n
     [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
     (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    (p : ∀ i, X i) (hvol : ∀ i, ENNReal.ofReal v ≤ ballVolume (g i) (p i) r) :
+    (p : ∀ i, X i) (hvol : ∀ i, ENNReal.ofReal v ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g i) (p i) r) :
     letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
       ⟨by simpa using (show n ≠ 0 by omega)⟩
     (∀ i, ∀ y ∈ ball (p i) (2 * S + r + 2),
-      Real.sqrt (Tensor0SBundle.normSq0S (g i) y 4 (metricRm04At (g i) y)) ≤ A) →
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (g i) y 4 (metricRm04At (g i) y)) ≤ A) →
     ∃ ι : ℝ, 0 < ι ∧ ∀ i, ∀ x ∈ ball (p i) S,
       HasInjRadiusAt (alignedPointed (X i) (g i) (p i)) x ι := by
   intro hRm
   obtain ⟨ι, hι, h⟩ := exists_uniform_injRadius_of_basepoint_volume.{u} n hn hr hv hS hA
   exact ⟨ι, hι, fun i => h (X i) (g i) (hmetric i) (p i) (hvol i) (hRm i)⟩
 
-end DifferentialGeometry.Geometry.Collapse.FiniteCategory
+end DifferentialGeometry.Geometry.Collapse
 
 end MoveBasepointInjectivity
 

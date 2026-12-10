@@ -20,18 +20,18 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 theorem discardedCoreCollar_mfderiv_bijective
     (b : (H.event i).transition.trace.tubes.Boundary)
     (hb : (H.event i).transition.trace.capDiscarded b)
-    (q : Sphere 2 × Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1))) :
+    (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1))) :
     let : ChartedSpace (EuclideanHalfSpace 1)
         (Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1))) :=
       DifferentialGeometry.Topology.Manifold.halfClosedIntervalChartedSpace
         (cuttingCollarWidth_pos (G.delta_pos b.1))
-    Function.Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) ThreeModel
+    Function.Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (G.discardedCoreCollar b hb) q) := by
   let : ChartedSpace (EuclideanHalfSpace 1)
       (Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1))) :=
@@ -43,14 +43,14 @@ theorem discardedCoreCollar_mfderiv_bijective
   let j := T.trace.capping.coreInclusion
   let p := T.presentation
   have hc : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) ∞ c := G.coreCollar_contMDiff b
-  have hj : ContMDiff (𝓡∂ 3) ThreeModel ∞ j := T.core_inclusion_smooth.contMDiff
+  have hj : ContMDiff (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ j := T.core_inclusion_smooth.contMDiff
   have hcB : Function.Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) c q) :=
     ((G.coreCollar_isLocalDiffeomorph b q).mfderivToContinuousLinearEquiv (by simp)).bijective
-  have hjB : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel j (c q)) :=
+  have hjB : Function.Bijective (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel j (c q)) :=
     DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isImmersionAt
-      (𝓡∂ 3) ThreeModel j (c q)
-      (T.core_inclusion_smooth.isImmersion.isImmersionAt (c q)) (by simp [ThreeSpace])
-  have hpB : Function.Bijective (mfderiv ThreeModel ThreeModel p (j (c q))) :=
+      (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel j (c q)
+      (T.core_inclusion_smooth.isImmersion.isImmersionAt (c q)) (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
+  have hpB : Function.Bijective (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel p (j (c q))) :=
     (p.mfderivToContinuousLinearEquiv (by simp) (j (c q))).bijective
   have heq : (Sum.inr : (H.event i).discarded.Carrier →
         (H.stage i.succ).Carrier ⊕ (H.event i).discarded.Carrier) ∘ G.discardedCoreCollar b hb =
@@ -58,7 +58,7 @@ theorem discardedCoreCollar_mfderiv_bijective
     funext z
     simp only [Function.comp_apply]
     rw [G.inr_discardedCoreCollar, T.presentation_eq]
-  have hB : Function.Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) ThreeModel
+  have hB : Function.Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((Sum.inr : (H.event i).discarded.Carrier →
         (H.stage i.succ).Carrier ⊕ (H.event i).discarded.Carrier) ∘
         G.discardedCoreCollar b hb) q) := by
@@ -73,14 +73,14 @@ theorem discardedCoreCollar_mfderiv_bijective
 theorem exists_discardedTwoSidedCollar
     (b : (H.event i).transition.trace.tubes.Boundary)
     (hb : (H.event i).transition.trace.capDiscarded b) :
-    ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-        (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)),
+    ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)),
       ∃ hwidth : c.radius ≤ cuttingCollarWidth (G.delta b.1),
         ∀ q (hq : 0 ≤ q.2.val), c.toFun q = G.discardedCoreCollar b hb
           ((H.event i).transition.trace.capping.attaching b q.1,
             ⟨q.2.val, hq, q.2.property.2.trans_le hwidth⟩) := by
   have hw := cuttingCollarWidth_pos (G.delta_pos b.1)
-  have hinj : Function.Injective (fun y : Sphere 2 =>
+  have hinj : Function.Injective (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       G.discardedCoreCollar b hb (y, ⟨0, le_rfl, hw⟩)) := by
     intro x y hxy
     exact congrArg Prod.fst ((G.discardedCoreCollar_isEmbedding b hb).injective hxy)
@@ -88,8 +88,8 @@ theorem exists_discardedTwoSidedCollar
     DifferentialGeometry.Topology.exists_smoothTwoSidedCollar_of_halfClosedInterval
       hw (G.discardedCoreCollar b hb) (G.discardedCoreCollar_contMDiff b hb) hinj
       (fun s => G.discardedCoreCollar_mfderiv_bijective b hb (s, ⟨0, le_rfl, hw⟩))
-  let c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-      (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)) := {
+  let c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)) := {
     radius := d.radius
     radius_pos := d.radius_pos
     neighborhood := d.neighborhood
@@ -109,13 +109,13 @@ theorem exists_discardedTwoSidedCollar
 theorem exists_pos_negative_half_collar_mem_discardedCap
     (b : (H.event i).transition.trace.tubes.Boundary)
     (hb : (H.event i).transition.trace.capDiscarded b) {r : ℝ} (hr : 0 < r)
-    {f : Sphere 2 × Ioo (-r) r → (H.event i).discarded.Carrier}
+    {f : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ioo (-r) r → (H.event i).discarded.Carrier}
     (hf : Continuous f) (hinj : Injective f)
-    (hmatch : ∀ (s : Sphere 2) (t : Ioo (-r) r) (ht : 0 ≤ t.val)
+    (hmatch : ∀ (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (t : Ioo (-r) r) (ht : 0 ≤ t.val)
       (htw : t.val < cuttingCollarWidth (G.delta b.1)),
       f (s, t) = G.discardedCoreCollar b hb (s, ⟨t.val, ht, htw⟩)) :
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ r ∧
-      ∀ (s : Sphere 2) (t : Ioo (-r) r), -ε < t.val → t.val < 0 →
+      ∀ (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (t : Ioo (-r) r), -ε < t.val → t.val < 0 →
         f (s, t) ∈ range ((H.event i).transition.trace.discardedCap b hb) \
           range (H.event i).transition.trace.discardedCoreInclusion := by
   classical
@@ -129,7 +129,7 @@ theorem exists_pos_negative_half_collar_mem_discardedCap
   have hk : _root_.Topology.IsClosedEmbedding E.discardedCoreInclusion :=
     E.discardedCoreInclusion.continuous.isClosedEmbedding
       E.discardedCoreInclusion_isEmbedding.injective
-  let c : Sphere 2 × Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1)) →
+  let c : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1)) →
       {x : E.tubes.core // x ∉ E.retainedCore} := fun q =>
     ⟨G.coreCollar b q, G.coreCollar_not_mem_retainedCore_of_capDiscarded b hb Topology.SphericalCapping.sphereNorth q⟩
   have hc : IsOpenMap c := by
@@ -148,7 +148,7 @@ theorem exists_pos_negative_half_collar_mem_discardedCap
     ⋃ d : B, range (E.discardedCap d.1.1 d.1.2)
   have hT : IsClosed T := isClosed_iUnion_of_finite fun d =>
     (isCompact_range (E.discardedCap d.1.1 d.1.2).continuous).isClosed
-  have hzero (s : Sphere 2) : f (s, ⟨0, neg_lt_zero.mpr hr, hr⟩) ∉ T := by
+  have hzero (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : f (s, ⟨0, neg_lt_zero.mpr hr, hr⟩) ∉ T := by
     intro hx
     obtain ⟨d, hd⟩ := mem_iUnion.mp hx
     have hselected : f (s, ⟨0, neg_lt_zero.mpr hr, hr⟩) ∈
@@ -181,10 +181,10 @@ theorem exists_pos_negative_half_collar_mem_discardedCap
 theorem exists_discardedCapCollar
     (b : (H.event i).transition.trace.tubes.Boundary)
     (hb : (H.event i).transition.trace.capDiscarded b) :
-    ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-        (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)),
+    ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)),
       ∃ hwidth : c.radius ≤ cuttingCollarWidth (G.delta b.1),
-      ∃ capSide : C({q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
+      ∃ capSide : C({q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
           q.2.val ≤ 0}, Topology.Manifold.ThreeBall),
         (∀ q (hq : 0 ≤ q.2.val), c.toFun q = G.discardedCoreCollar b hb
           ((H.event i).transition.trace.capping.attaching b q.1,
@@ -196,7 +196,7 @@ theorem exists_discardedCapCollar
   let a := (H.event i).transition.trace.capping.attaching b
   let A := a.symm.prodCongr (Homeomorph.refl (Ioo (-d.radius) d.radius))
   let f := d.toFun ∘ A
-  have hmatch : ∀ (s : Sphere 2) (t : Ioo (-d.radius) d.radius) (ht : 0 ≤ t.val)
+  have hmatch : ∀ (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (t : Ioo (-d.radius) d.radius) (ht : 0 ≤ t.val)
       (htw : t.val < cuttingCollarWidth (G.delta b.1)),
       f (s, t) = G.discardedCoreCollar b hb (s, ⟨t.val, ht, htw⟩) := by
     intro s t ht htw
@@ -217,7 +217,7 @@ theorem exists_discardedCapCollar
     change d.toFun (q.1, ⟨q.2.val,
       (Ioo_subset_Ioo (neg_le_neg hεr) hεr) q.2.property⟩) = _
     exact hd _ hq
-  have hcap : ∀ q : {q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
+  have hcap : ∀ q : {q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
       q.2.val ≤ 0}, c.toFun q.val ∈ range ((H.event i).transition.trace.discardedCap b hb) := by
     rintro ⟨q, hq⟩
     by_cases ht : q.2.val = 0
@@ -235,7 +235,7 @@ theorem exists_discardedCapCollar
           range ((H.event i).transition.trace.discardedCap b hb) := by
         simpa only [a.symm_apply_apply] using h
       exact hdmem
-  let g : {q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
+  let g : {q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
       q.2.val ≤ 0} → Topology.Manifold.ThreeBall := fun q => Classical.choose (hcap q)
   have hg : ∀ q, (H.event i).transition.trace.discardedCap b hb (g q) = c.toFun q.val :=
     fun q => Classical.choose_spec (hcap q)
@@ -250,11 +250,11 @@ theorem exists_discardedCapCollar
 theorem exists_discardedCapCollars :
     ∃ c : ∀ b : {b : (H.event i).transition.trace.tubes.Boundary //
         (H.event i).transition.trace.capDiscarded b},
-      DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-        (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b.1 b.2
+      DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (H.event i).transition.trace.discardedCap b.1 b.2
           (Topology.Manifold.sphereToThreeBall y)),
       ∃ hwidth : ∀ b, (c b).radius ≤ cuttingCollarWidth (G.delta b.1.1),
-      ∃ capSide : ∀ b, C({q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval
+      ∃ capSide : ∀ b, C({q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval
           (c b).radius // q.2.val ≤ 0}, Topology.Manifold.ThreeBall),
         (∀ b q (hq : 0 ≤ q.2.val), (c b).toFun q = G.discardedCoreCollar b.1 b.2
           ((H.event i).transition.trace.capping.attaching b.1 q.1,

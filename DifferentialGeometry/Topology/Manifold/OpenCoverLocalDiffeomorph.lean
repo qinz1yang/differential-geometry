@@ -28,7 +28,7 @@ theorem isLocalDiffeomorphAt_of_comp_right
     (hgf : IsLocalDiffeomorphAt I K n (g ∘ f) x) :
     IsLocalDiffeomorphAt I J n f x := by
   have h := hgf.comp (K := J) (P := N) hg.localInverse_isLocalDiffeomorphAt
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ h
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ h
   filter_upwards [hf (hg.localInverse.open_target.mem_nhds hg.localInverse_mem_target)] with y hy
   exact (hg.localInverse_left_inv hy).symm
 
@@ -58,7 +58,7 @@ theorem contMDiffOn_transition_of_localDiffeomorph
     change f (b (b.symm (a y))) = f (a y)
     exact congrArg f (b.right_inv (show a y ∈ b.target from hy.2))
   have hcomp : IsLocalDiffeomorphAt I K n ((f ∘ b) ∘ (a.trans b.symm)) x :=
-    DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq heq (ha ⟨x, hx.1⟩)
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq (ha ⟨x, hx.1⟩)
   have h := DifferentialGeometry.isLocalDiffeomorphAt_of_comp_right
     ((a.trans b.symm).continuousOn.continuousAt ((a.trans b.symm).open_source.mem_nhds hx))
     (hb ⟨b.symm (a x), hbx⟩) hcomp

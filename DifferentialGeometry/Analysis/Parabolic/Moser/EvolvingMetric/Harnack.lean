@@ -20,11 +20,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -47,7 +46,7 @@ theorem localizedSpacetimeMeasure_real_superlevel_le_evolvingLocalizedSuperlevel
     (hg : MetricFamilyRegularAt (I := I) g)
     (C : ℝ≥0∞) (hC : C ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a b,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         C • riemannianMeasureFamily (I := I) (M := M) g t) :
     (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b).real
         {z | level < u z.1 z.2} ≤
@@ -56,7 +55,7 @@ theorem localizedSpacetimeMeasure_real_superlevel_le_evolvingLocalizedSuperlevel
           (I := I) (M := M) g cutoff.toFun u t level := by
   let fixed : ℝ → ℝ := fun t =>
     ∫ x in {x : M | level < u t x}, cutoff.toFun x ^ 2
-      ∂(riemannianVolumeMeasure (I := I) (M := M) q)
+      ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q)
   let moving : ℝ → ℝ := fun t =>
     evolvingLocalizedSuperlevelMass
       (I := I) (M := M) g cutoff.toFun u t level
@@ -77,11 +76,11 @@ theorem localizedSpacetimeMeasure_real_superlevel_le_evolvingLocalizedSuperlevel
     let f : M → ℝ := fun x => cutoff.toFun x ^ 2
     let : IsFiniteMeasure μ := by
       dsimp only [μ, riemannianMeasureFamily]
-      exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
         (I := I) (M := M) (g t)
     let : IsFiniteMeasure (C • μ) := μ.smul_finite hC
-    let : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) q) :=
-      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    let : IsFiniteMeasure (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q) :=
+      Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
         (I := I) (M := M) q
     have hS : MeasurableSet S :=
       measurableSet_lt measurable_const
@@ -90,7 +89,7 @@ theorem localizedSpacetimeMeasure_real_superlevel_le_evolvingLocalizedSuperlevel
       cutoff.smooth.continuous.pow 2 |>.integrable_of_hasCompactSupport
         (HasCompactSupport.of_compactSpace _)
     have hmono := MeasureTheory.integral_le_mul_integral_of_measure_le
-      (μ := μ) (ν := riemannianVolumeMeasure (I := I) (M := M) q)
+      (μ := μ) (ν := Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q)
         (C := C) (hvolume t ht) (f := S.indicator f)
         (hf_int.indicator hS) (ae_of_all _ fun x => by
           by_cases hx : x ∈ S
@@ -120,7 +119,7 @@ theorem localizedSpacetimeMeasure_real_sublevel_le_evolvingLocalizedSublevelMass
     (hg : MetricFamilyRegularAt (I := I) g)
     (C : ℝ≥0∞) (hC : C ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a b,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         C • riemannianMeasureFamily (I := I) (M := M) g t) :
     (localizedSpacetimeMeasure (I := I) (M := M) cutoff a b).real
         {z | u z.1 z.2 < level} ≤
@@ -150,7 +149,7 @@ theorem exists_localizedSpacetimeMeasure_real_superlevel_le_evolvingLocalizedSup
         C.toReal * ∫ t in a..b,
           evolvingLocalizedSuperlevelMass
             (I := I) (M := M) g cutoff.toFun u t level := by
-  obtain ⟨C, hCzero, hCtop, hvolume⟩ := volume_uniform_equiv
+  obtain ⟨C, hCzero, hCtop, hvolume⟩ := Integration.Measure.Riemannian.volume_uniform_equiv
     (I := I) (M := M) q g isCompact_Icc (fun x₀ i j =>
       (hg.continuousOn_chartGramMatrix x₀ i j).mono
         (Set.prod_mono (Set.subset_univ (Icc a b)) Set.Subset.rfl))
@@ -175,7 +174,7 @@ theorem exists_localizedSpacetimeMeasure_real_sublevel_le_evolvingLocalizedSuble
         C.toReal * ∫ t in a..b,
           evolvingLocalizedSublevelMass
             (I := I) (M := M) g cutoff.toFun u t level := by
-  obtain ⟨C, hCzero, hCtop, hvolume⟩ := volume_uniform_equiv
+  obtain ⟨C, hCzero, hCtop, hvolume⟩ := Integration.Measure.Riemannian.volume_uniform_equiv
     (I := I) (M := M) q g isCompact_Icc (fun x₀ i j =>
       (hg.continuousOn_chartGramMatrix x₀ i j).mono
         (Set.prod_mono (Set.subset_univ (Icc a b)) Set.Subset.rfl))
@@ -197,13 +196,13 @@ theorem early_localizedSpacetimeMeasure_centered_log_superlevel_tail_of_evolving
     (hg : MetricFamilyRegularAt (I := I) g)
     (Cvolume : ℝ≥0∞) (hCvolume : Cvolume ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a τ,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         Cvolume • riemannianMeasureFamily (I := I) (M := M) g t)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
     (hne : ∃ x, averagingCutoff x ≠ 0)
@@ -263,13 +262,13 @@ theorem late_localizedSpacetimeMeasure_centered_log_sublevel_tail_of_evolving_su
     (hg : MetricFamilyRegularAt (I := I) g)
     (Cvolume : ℝ≥0∞) (hCvolume : Cvolume ≠ ⊤)
     (hvolume : ∀ t ∈ Icc τ b,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         Cvolume • riemannianMeasureFamily (I := I) (M := M) g t)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
     (hne : ∃ x, averagingCutoff x ≠ 0)
@@ -329,13 +328,13 @@ theorem early_localizedSpacetimeMeasure_rescaled_log_tail_of_evolving_supersolut
     (hg : MetricFamilyRegularAt (I := I) g)
     (Cvolume : ℝ≥0∞) (hCvolume : Cvolume ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a τ,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         Cvolume • riemannianMeasureFamily (I := I) (M := M) g t)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
     (hne : ∃ x, averagingCutoff x ≠ 0)
@@ -393,13 +392,13 @@ theorem late_localizedSpacetimeMeasure_log_sublevel_tail_of_exponentialTimeResca
     (hg : MetricFamilyRegularAt (I := I) g)
     (Cvolume : ℝ≥0∞) (hCvolume : Cvolume ≠ ⊤)
     (hvolume : ∀ t ∈ Icc τ b,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         Cvolume • riemannianMeasureFamily (I := I) (M := M) g t)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
     (hne : ∃ x, averagingCutoff x ≠ 0)
@@ -461,11 +460,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -499,7 +497,7 @@ def canonicalEvolvingEarlyBombieriGiustiStepPolynomialCoefficient
     (V : ℝ≥0∞) (p₀ A b τ G B lower upper : ℝ) : ℝ :=
   max 1 (V.toReal * evolvingForwardMoserStepCoefficientEnvelope p₀ A τ
     (4 / (τ - b))
-    (576 * CutoffProfile.derivBound ^ 2 * G / (upper - lower) ^ 2) B)
+    (576 * Calculus.Cutoff.Profile.derivBound ^ 2 * G / (upper - lower) ^ 2) B)
 
 theorem canonicalEvolvingEarlyBombieriGiustiStepEnvelope_le_polynomial
     (V : ℝ≥0∞) {p₀ A b τ G B lower upper : ℝ}
@@ -517,7 +515,7 @@ theorem canonicalEvolvingEarlyBombieriGiustiStepEnvelope_le_polynomial
   let m : ℝ := k + 1
   let T : ℝ := 4 / (τ - b)
   let K : ℝ :=
-    576 * CutoffProfile.derivBound ^ 2 * G / (upper - lower) ^ 2
+    576 * Calculus.Cutoff.Profile.derivBound ^ 2 * G / (upper - lower) ^ 2
   let Q : ℝ := max 1 (p₀ / (2 * (1 - p₀)))
   let R : ℝ := 2 * p₀ / (1 - p₀)
   let localTime := 2 / (bombieriGiustiIncreasingLevel b τ (k + 1) -
@@ -562,8 +560,8 @@ theorem canonicalEvolvingEarlyBombieriGiustiStepEnvelope_le_polynomial
         bombieriGiustiDescendingLevel lower upper (2 * k + 2) = gap by rfl,
       div_eq_mul_inv, ← inv_pow]
     calc
-      CutoffProfile.derivBound ^ 2 * G * (16 * gap⁻¹ ^ 2) ≤
-          CutoffProfile.derivBound ^ 2 * G *
+      Calculus.Cutoff.Profile.derivBound ^ 2 * G * (16 * gap⁻¹ ^ 2) ≤
+          Calculus.Cutoff.Profile.derivBound ^ 2 * G *
             (16 * ((36 / (upper - lower) ^ 2) * m ^ 4)) := by
         apply mul_le_mul_of_nonneg_left _
           (mul_nonneg (sq_nonneg _) hG)
@@ -797,7 +795,7 @@ theorem localizedSpacetimeRpowNorm_le_canonicalEvolvingEarlyBombieriGiustiRevers
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc A τ,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -814,8 +812,8 @@ theorem localizedSpacetimeRpowNorm_le_canonicalEvolvingEarlyBombieriGiustiRevers
     (hVtop : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc A τ,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-          V • riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
-        riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+          V • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
+        Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
           V • riemannianMeasureFamily (I := I) (M := M) g t) :
     ∀ k {p : ℝ}, 0 < p → p < p₀ →
       localizedSpacetimeRpowNorm (I := I) (M := M)
@@ -871,7 +869,7 @@ theorem localizedSpacetimeRpowNorm_le_canonicalEvolvingEarlyBombieriGiustiRevers
 
 def evolvingBombieriGiustiReciprocalGradientCost
     (G lower upper : ℝ) (k : ℕ) : ℝ :=
-  16 * CutoffProfile.derivBound ^ 2 *
+  16 * Calculus.Cutoff.Profile.derivBound ^ 2 *
     (bombieriGiustiDescendingLevel lower upper (2 * k + 1) -
       bombieriGiustiDescendingLevel lower upper (2 * k + 2))⁻¹ ^ 2 * G
 
@@ -927,7 +925,7 @@ theorem spatialMoserCutoff_bombieriGiustiReciprocalLocalizer_gradient_le
           (spatialMoserCutoff localizer (2 * j + 1)).toFun x)
         (gradientFun (I := I) g
           (spatialMoserCutoff localizer (2 * j + 1)).toFun x) ≤
-      (CutoffProfile.derivBound ^ 2 * K /
+      (Calculus.Cutoff.Profile.derivBound ^ 2 * K /
           moserCutoffWidth (2 * j + 1) ^ 2) *
         (spatialMoserCutoff localizer (2 * j)).toFun x ^ 2 := hcutoff
     _ = evolvingMoserSpatialGradientCost
@@ -957,7 +955,7 @@ theorem one_le_canonicalEvolvingLateBombieriGiustiReverseCost
 
 def canonicalEvolvingLateBombieriGiustiStepPolynomialCoefficient
     (G B τ c D lower upper : ℝ) : ℝ :=
-  let K := 576 * CutoffProfile.derivBound ^ 2 * G / (upper - lower) ^ 2
+  let K := 576 * Calculus.Cutoff.Profile.derivBound ^ 2 * G / (upper - lower) ^ 2
   max 1 ((D - τ + 1) *
     (8 * timeCutoffDerivConstant / (c - τ) + 4 * K + (1 / 2) * B) + K)
 
@@ -980,7 +978,7 @@ theorem evolvingMoserStepConstant_bombieriGiustiLate_le_polynomial
     bombieriGiustiDescendingLevel lower upper (2 * k + 2)
   let localGradient :=
     evolvingBombieriGiustiReciprocalGradientCost G lower upper k
-  let K := 576 * CutoffProfile.derivBound ^ 2 * G / (upper - lower) ^ 2
+  let K := 576 * Calculus.Cutoff.Profile.derivBound ^ 2 * G / (upper - lower) ^ 2
   let T := 8 * timeCutoffDerivConstant / (c - τ)
   have hm : 1 ≤ m := by norm_num [m]
   have hm_nonneg : 0 ≤ m := zero_le_one.trans hm
@@ -1001,8 +999,8 @@ theorem evolvingMoserStepConstant_bombieriGiustiLate_le_polynomial
       hlowerUpper k
     unfold localGradient evolvingBombieriGiustiReciprocalGradientCost
     calc
-      16 * CutoffProfile.derivBound ^ 2 * spaceGap⁻¹ ^ 2 * G ≤
-          16 * CutoffProfile.derivBound ^ 2 *
+      16 * Calculus.Cutoff.Profile.derivBound ^ 2 * spaceGap⁻¹ ^ 2 * G ≤
+          16 * Calculus.Cutoff.Profile.derivBound ^ 2 *
             ((36 / (upper - lower) ^ 2) * m ^ 4) * G := by
         exact mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left
@@ -1314,7 +1312,7 @@ theorem evolving_bombieri_giusti_reciprocal_reverse_bound_of_cutoff_gradient_bou
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc τ D,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -1342,11 +1340,11 @@ theorem evolving_bombieri_giusti_reciprocal_reverse_bound_of_cutoff_gradient_bou
     (hVfixedTop : Vfixed ≠ ⊤)
     (hVmovingZero : Vmoving ≠ 0) (hVmovingTop : Vmoving ≠ ⊤)
     (hfixedVolume : ∀ t ∈ Icc τ D,
-      riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
         Vfixed • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmovingVolume : ∀ t ∈ Icc τ D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-        Vmoving • riemannianVolumeMeasure (I := I) (M := M) qMetric)
+        Vmoving • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric)
     (hmeasure : ∀ k,
       localizedSpacetimeMeasure (I := I) (M := M)
         (bombieriGiustiSpatialCutoff rho lower upper k)
@@ -1498,7 +1496,7 @@ theorem localizedSpacetimeRpowNorm_inv_le_canonicalEvolvingLateBombieriGiustiRev
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc τ D,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -1515,11 +1513,11 @@ theorem localizedSpacetimeRpowNorm_inv_le_canonicalEvolvingLateBombieriGiustiRev
     (hVfixedTop : Vfixed ≠ ⊤)
     (hVmovingZero : Vmoving ≠ 0) (hVmovingTop : Vmoving ≠ ⊤)
     (hfixedVolume : ∀ t ∈ Icc τ D,
-      riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
         Vfixed • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmovingVolume : ∀ t ∈ Icc τ D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-        Vmoving • riemannianVolumeMeasure (I := I) (M := M) qMetric)
+        Vmoving • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric)
     (hmeasure : ∀ k,
       localizedSpacetimeMeasure (I := I) (M := M)
         (bombieriGiustiSpatialCutoff rho lower upper k)
@@ -1569,7 +1567,7 @@ theorem evolving_bombieri_giusti_early_bound_of_log_tail
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc A τ,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -1586,8 +1584,8 @@ theorem evolving_bombieri_giusti_early_bound_of_log_tail
     (hVtop : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc A τ,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-          V • riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
-        riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+          V • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
+        Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
           V • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmeasure : ∀ k,
       localizedSpacetimeMeasure (I := I) (M := M)
@@ -1687,7 +1685,7 @@ theorem evolving_bombieri_giusti_late_reciprocal_bound_of_log_tail
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc τ D,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -1704,11 +1702,11 @@ theorem evolving_bombieri_giusti_late_reciprocal_bound_of_log_tail
     (hVfixedTop : Vfixed ≠ ⊤)
     (hVmovingZero : Vmoving ≠ 0) (hVmovingTop : Vmoving ≠ ⊤)
     (hfixedVolume : ∀ t ∈ Icc τ D,
-      riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
         Vfixed • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmovingVolume : ∀ t ∈ Icc τ D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-        Vmoving • riemannianVolumeMeasure (I := I) (M := M) qMetric)
+        Vmoving • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric)
     (hmeasure : ∀ k,
       localizedSpacetimeMeasure (I := I) (M := M)
         (bombieriGiustiSpatialCutoff rho lower upper k)
@@ -1836,7 +1834,7 @@ theorem evolving_bombieri_giusti_late_reciprocal_bound_of_log_tail_at_level
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc τ D,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -1853,11 +1851,11 @@ theorem evolving_bombieri_giusti_late_reciprocal_bound_of_log_tail_at_level
     (hVfixedTop : Vfixed ≠ ⊤)
     (hVmovingZero : Vmoving ≠ 0) (hVmovingTop : Vmoving ≠ ⊤)
     (hfixedVolume : ∀ t ∈ Icc τ D,
-      riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
         Vfixed • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmovingVolume : ∀ t ∈ Icc τ D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-        Vmoving • riemannianVolumeMeasure (I := I) (M := M) qMetric)
+        Vmoving • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric)
     (hmeasure : ∀ k,
       localizedSpacetimeMeasure (I := I) (M := M)
         (bombieriGiustiSpatialCutoff rho lower upper k)
@@ -2003,7 +2001,7 @@ theorem inv_le_evolvingBombieriGiustiLatePointwiseFactor_mul_localizedSpacetimeR
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc τ D,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -2020,8 +2018,8 @@ theorem inv_le_evolvingBombieriGiustiLatePointwiseFactor_mul_localizedSpacetimeR
     (hVzero : V ≠ 0) (hVtop : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc τ D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-          V • riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
-        riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+          V • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
+        Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
           V • riemannianMeasureFamily (I := I) (M := M) g t) :
     ∀ t ∈ Icc c d, ∀ x : M,
       (bombieriGiustiSpatialCutoff rho lower upper 0).toFun x ≠ 0 →
@@ -2107,7 +2105,7 @@ theorem inv_le_evolvingBombieriGiustiLatePointwiseFactor_mul_localizedSpacetimeR
       _ = (u s y)⁻¹ ^ p := Real.rpow_neg_eq_inv_rpow _ _
   have hfixed_eq :
       (∫ s in aOuter..bOuter, ∫ y, cutoff.toFun y ^ 2 * f s y ^ p
-        ∂(riemannianVolumeMeasure (I := I) (M := M) qMetric)) = Pfixed := by
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric)) = Pfixed := by
     dsimp only [Pfixed]
     rw [localizedSpacetimeRpowMoment_eq_intervalIntegral_of_continuous_pos
       (I := I) (M := M) cutoff f hf.continuous hfpos
@@ -2123,7 +2121,7 @@ theorem inv_le_evolvingBombieriGiustiLatePointwiseFactor_mul_localizedSpacetimeR
           ∂(riemannianMeasureFamily (I := I) (M := M) g s) := hD_eq
       _ ≤ V.toReal *
           (∫ s in aOuter..bOuter, ∫ y, cutoff.toFun y ^ 2 * f s y ^ p
-            ∂(riemannianVolumeMeasure (I := I) (M := M) qMetric)) := hcompare
+            ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric)) := hcompare
       _ = V.toReal * Pfixed := congrArg (fun z => V.toReal * z) hfixed_eq
   have hVreal : 0 < V.toReal := ENNReal.toReal_pos hVzero hVtop
   have hroot : Dmoving ^ (1 / p) ≤ V.toReal ^ (1 / p) * Pfixed ^ (1 / p) := by
@@ -2209,7 +2207,7 @@ theorem evolving_bombieri_giusti_early_bound_exponentialTimeRescale
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞
       averagingCutoff)
@@ -2240,8 +2238,8 @@ theorem evolving_bombieri_giusti_early_bound_exponentialTimeRescale
     (hVtop : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc A τ,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-          V • riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
-        riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+          V • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
+        Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
           V • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmeasure : ∀ k,
       localizedSpacetimeMeasure (I := I) (M := M)
@@ -2328,7 +2326,7 @@ theorem evolving_bombieri_giusti_late_reciprocal_bound_exponentialTimeRescale
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞
       averagingCutoff)
@@ -2359,8 +2357,8 @@ theorem evolving_bombieri_giusti_late_reciprocal_bound_exponentialTimeRescale
     (hVzero : V ≠ 0) (hVtop : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc τ D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-          V • riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
-        riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+          V • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
+        Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
           V • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmeasure : ∀ k,
       localizedSpacetimeMeasure (I := I) (M := M)
@@ -2585,7 +2583,7 @@ theorem localizedSpacetimeRpowNorm_mul_inv_le_canonicalEvolvingBombieriGiustiCro
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞
       averagingCutoff)
@@ -2618,8 +2616,8 @@ theorem localizedSpacetimeRpowNorm_mul_inv_le_canonicalEvolvingBombieriGiustiCro
     (hVzero : V ≠ 0) (hVtop : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc A D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-          V • riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
-        riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+          V • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
+        Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
           V • riemannianMeasureFamily (I := I) (M := M) g t)
     (hearlyMeasure : ∀ k,
       localizedSpacetimeMeasure (I := I) (M := M)
@@ -2734,7 +2732,7 @@ theorem localizedSpacetimeRpowNorm_le_canonicalEvolvingBombieriGiustiWeakHarnack
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞
       averagingCutoff)
@@ -2767,8 +2765,8 @@ theorem localizedSpacetimeRpowNorm_le_canonicalEvolvingBombieriGiustiWeakHarnack
     (hVzero : V ≠ 0) (hVtop : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc A D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-          V • riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
-        riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+          V • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
+        Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
           V • riemannianMeasureFamily (I := I) (M := M) g t)
     (hearlyMeasure : ∀ k,
       localizedSpacetimeMeasure (I := I) (M := M)
@@ -2924,11 +2922,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -3103,7 +3100,7 @@ theorem evolving_local_boundedness_of_subsolution_of_lt_two_of_volume_le
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc τ D,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -3119,11 +3116,11 @@ theorem evolving_local_boundedness_of_subsolution_of_lt_two_of_volume_le
           (gradFun (I := I) (g t) rho.toFun x) ≤ G)
     (hVfixedTop : Vfixed ≠ ⊤) (hVmovingTop : Vmoving ≠ ⊤)
     (hfixedVolume : ∀ t ∈ Icc τ D,
-      riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
         Vfixed • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmovingVolume : ∀ t ∈ Icc τ D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-        Vmoving • riemannianVolumeMeasure (I := I) (M := M) qMetric) :
+        Vmoving • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric) :
     ∀ t ∈ Icc c d, ∀ x : M,
       (bombieriGiustiSpatialCutoff rho lower upper 0).toFun x ≠ 0 →
       u t x ≤
@@ -3447,7 +3444,7 @@ private theorem evolving_local_boundedness_of_subsolution_of_two_le_of_volume_le
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc τ D,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -3463,11 +3460,11 @@ private theorem evolving_local_boundedness_of_subsolution_of_two_le_of_volume_le
           (gradFun (I := I) (g t) rho.toFun x) ≤ G)
     (hVfixedTop : Vfixed ≠ ⊤) (hVmovingTop : Vmoving ≠ ⊤)
     (hfixedVolume : ∀ t ∈ Icc τ D,
-      riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
         Vfixed • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmovingVolume : ∀ t ∈ Icc τ D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-        Vmoving • riemannianVolumeMeasure (I := I) (M := M) qMetric) :
+        Vmoving • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric) :
     ∀ t ∈ Icc c d, ∀ x : M,
       (bombieriGiustiSpatialCutoff rho lower upper 0).toFun x ≠ 0 →
       u t x ≤
@@ -3666,7 +3663,7 @@ theorem evolving_local_boundedness_of_subsolution_rpow_of_volume_le
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc τ D,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -3682,11 +3679,11 @@ theorem evolving_local_boundedness_of_subsolution_rpow_of_volume_le
           (gradFun (I := I) (g t) rho.toFun x) ≤ G)
     (hVfixedTop : Vfixed ≠ ⊤) (hVmovingTop : Vmoving ≠ ⊤)
     (hfixedVolume : ∀ t ∈ Icc τ D,
-      riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
         Vfixed • riemannianMeasureFamily (I := I) (M := M) g t)
     (hmovingVolume : ∀ t ∈ Icc τ D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-        Vmoving • riemannianVolumeMeasure (I := I) (M := M) qMetric) :
+        Vmoving • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric) :
     ∀ t ∈ Icc c d, ∀ x : M,
       (bombieriGiustiSpatialCutoff rho lower upper 0).toFun x ≠ 0 →
       u t x ≤
@@ -3727,11 +3724,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -3801,7 +3797,7 @@ theorem evolving_harnack_on_separated_cylinders
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞
       averagingCutoff)
@@ -3834,8 +3830,8 @@ theorem evolving_harnack_on_separated_cylinders
     (hVzero : V ≠ 0) (hVtop : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc A D,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-          V • riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
-        riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
+          V • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ∧
+        Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) qMetric ≤
           V • riemannianMeasureFamily (I := I) (M := M) g t)
     (hearlyMeasure : ∀ k,
       localizedSpacetimeMeasure (I := I) (M := M)

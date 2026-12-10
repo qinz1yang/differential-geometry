@@ -8,21 +8,21 @@ set_option autoImplicit false
 
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.RicciFlow.Surgery.Topology
+   DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem tracedRegion_mono_radius {H : ObservedHistory.{u}} {u : Icc (0 : ℝ) H.horizon}
+theorem tracedRegion_mono_radius {H : EventData.ObservedHistory.{u}} {u : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt u).Carrier} {r0 τ K : ℝ} (h : H.isTracedRegion u p (r0 / 8) τ K)
     (hr0 : 0 < r0) : H.isTracedRegion u p (r0 / 40) τ K :=
   h.mono_radius (by positivity) (by linarith)
 
-theorem tracedRegion_radius_fortieth_of_eighth {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tracedRegion_radius_fortieth_of_eighth {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hG2c : ∃ ε C₁ K τ₁ τ₂ b T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < b ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -40,7 +40,7 @@ theorem tracedRegion_radius_fortieth_of_eighth {P : OrientedThreeStage.{u}} {g :
             (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
         ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)
@@ -67,7 +67,7 @@ theorem tracedRegion_radius_fortieth_of_eighth {P : OrientedThreeStage.{u}} {g :
             (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
         ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)
@@ -84,7 +84,7 @@ theorem tracedRegion_radius_fortieth_of_eighth {P : OrientedThreeStage.{u}} {g :
   obtain ⟨a, hat, X, haeq, hTF⟩ := hc s hs x0 r0 hr0 hrb hrec hsec hvol
   exact ⟨a, hat, X, haeq, fun u hau hut => tracedRegion_mono_radius (hTF u hau hut) hr0⟩
 
-theorem tracedRegion_radius_fortieth_of_eighth_of_neckRadius {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tracedRegion_radius_fortieth_of_eighth_of_neckRadius {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (h86 : ∃ ε C₁ K τ₁ τ₂ T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -102,7 +102,7 @@ theorem tracedRegion_radius_fortieth_of_eighth_of_neckRadius {P : OrientedThreeS
             (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
         ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)
@@ -129,7 +129,7 @@ theorem tracedRegion_radius_fortieth_of_eighth_of_neckRadius {P : OrientedThreeS
             (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
         ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)

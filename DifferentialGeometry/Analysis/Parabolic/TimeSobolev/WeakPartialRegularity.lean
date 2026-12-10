@@ -44,7 +44,7 @@ theorem exists_contDiffOn_ae_eq_toFun_of_weak_partial_tree
       ContDiffOn ℝ (∞ : WithTop ℕ∞) v Ω ∧
         ((W 0 (fun i => Fin.elim0 i)).toFun t : (EuclideanSpace ℝ (Fin d)) → ℝ) =ᵐ[volume.restrict Ω] v := by
   intro t ht
-  exact Sobolev.EuclideanIteratedEmbedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two hΩ
+  exact Sobolev.Euclidean.Embedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two hΩ
     (memWkp_toFun_of_weak_partial_tree hT hΩ W hweak t ht)
 
 theorem tendsto_wkpNorm_sub_toFun_of_weak_partial_tree

@@ -4,9 +4,8 @@ public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity
+namespace DifferentialGeometry.Analysis.Calculus.Retraction
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -227,4 +226,4 @@ theorem lowScaleCutoff_cont (hι : Function.Injective ι) {ρ : ℝ} (hρ : 0 < 
 
 end NormedDifference
 
-end DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity
+end DifferentialGeometry.Analysis.Calculus.Retraction

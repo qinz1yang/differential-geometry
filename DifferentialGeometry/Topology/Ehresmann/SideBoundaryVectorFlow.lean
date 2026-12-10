@@ -136,7 +136,7 @@ private theorem exists_sideBoundary_profileLift {P : M → G} {B : M → ℝ}
           sideBoundaryProfileField V (p.1, sideProfile r p.2)
         have hw : ContDiff ℝ ∞ W := (sideBoundaryProfileField_contDiff hV).comp
           (contDiff_fst.prodMk ((contDiff_sideProfile r).comp contDiff_snd))
-        obtain ⟨U, hu, L, hl, he, hz⟩ := DifferentialGeometry.Geometry.Submersion.exists_local_vector_field_lift_of_surjective
+        obtain ⟨U, hu, L, hl, he, hz⟩ := DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective
           (fun y => (P y, B y)) (hP.prodMk_space hB) W
           (contMDiff_vectorSpace_iff_contDiff.mpr hw) x (hsPB x hp hnear)
         refine ⟨U, hu, L, hl, ?_, hz⟩
@@ -157,7 +157,7 @@ private theorem exists_sideBoundary_profileLift {P : M → G} {B : M → ℝ}
           rcases hab with hab | hab <;> linarith
         let W : G → G := fun p => sideBoundaryProfileBump (1 / 2) • V p
         have hw : ContDiff ℝ ∞ W := contDiff_const.smul hV
-        obtain ⟨U, hu, L, hl, he, hz⟩ := DifferentialGeometry.Geometry.Submersion.exists_local_vector_field_lift_of_surjective
+        obtain ⟨U, hu, L, hl, he, hz⟩ := DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective
           P hP W (contMDiff_vectorSpace_iff_contDiff.mpr hw) x (hsP x hp (by linarith))
         have ho : IsOpen {y | r / 2 < B y} := isOpen_lt continuous_const hB.continuous
         refine ⟨U ∩ {y | r / 2 < B y}, inter_mem hu (ho.mem_nhds hbfar), L,
@@ -184,7 +184,7 @@ private theorem exists_sideBoundary_profileLift {P : M → G} {B : M → ℝ}
         exact (image_eq_zero_of_notMem_tsupport hy).symm
       · intro y hy hz
         rfl
-  obtain ⟨X, hx, hsupport⟩ := DifferentialGeometry.Geometry.Submersion.exists_vector_field_lift_of_local Q hQ.continuous
+  obtain ⟨X, hx, hsupport⟩ := DifferentialGeometry.Geometry.Manifold.Submersion.exists_vector_field_lift_of_local Q hQ.continuous
     (sideBoundaryProfileField V) hlocal
   refine ⟨X, hC.of_isClosed_subset (isClosed_tsupport X) ?_, hx⟩
   intro x hxt

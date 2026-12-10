@@ -15,7 +15,6 @@ public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 @[expose] public section
 
 section
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -26,16 +25,15 @@ universe u
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
 
-theorem stageMetricAssertion_of_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric}
+theorem stageMetricAssertion_of_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {h : Q.Metric} (hP : P = Q) (hg : HEq g h)
-    (A : (S : OrientedThreeStage.{u}) → S.Metric → Prop) (ha : A P g) : A Q h := by
+    (A : (S : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) → S.Metric → Prop) (ha : A P g) : A Q h := by
   cases hP
   cases hg
   exact ha
 
-theorem postStage_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem postStage_prefix {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (O : ObservationTower P g) (t : ℝ) (ht : 0 ≤ t) :
     DifferentialGeometry.RicciFlow.LongTime.postStage O t = (O.history (Nat.ceil t)).stage
       ((O.history (Nat.ceil t)).activeStage
@@ -46,12 +44,12 @@ theorem postStage_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact congrArg (fun a : {s : ℝ // 0 ≤ s} => O.observe a.val a.property) hsub
   change (O.observe (max t 0) (le_max_right t 0)).stage
     (Fin.last (O.observe (max t 0) (le_max_right t 0)).eventCount) = _
-  refine (congrArg (fun H : ObservedHistory.{u} => H.stage (Fin.last H.eventCount)) he).trans ?_
+  refine (congrArg (fun H : EventData.ObservedHistory.{u} => H.stage (Fin.last H.eventCount)) he).trans ?_
   change (O.history (Nat.ceil t)).stage
     (Fin.castLE _ (Fin.last (O.observe t ht).eventCount)) = _
   congr 1
 
-theorem postMetric_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem postMetric_prefix {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (O : ObservationTower P g) (t : ℝ) (ht : 0 ≤ t) :
     HEq (DifferentialGeometry.RicciFlow.LongTime.postMetric O t) ((O.history (Nat.ceil t)).stageMetric
       ((O.history (Nat.ceil t)).activeStage
@@ -59,7 +57,7 @@ theorem postMetric_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
   let H := O.history (Nat.ceil t)
   let a : Icc (0 : ℝ) H.horizon := ⟨t, ht, by rw [O.horizon_eq]; exact Nat.le_ceil t⟩
   have hmem : t ∈ (H.restrict a).stageDomain (Fin.last (H.restrict a).eventCount) := by
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc]
     change H.time (H.activeStage a) ≤ t ∧ t ≤ t
     exact ⟨H.activeStage_time_le a, le_rfl⟩
   have hm := H.restrict_stageMetric a (Fin.last (H.restrict a).eventCount) t hmem
@@ -73,7 +71,7 @@ theorem postMetric_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hsub : (⟨max t 0, le_max_right t 0⟩ : {s : ℝ // 0 ≤ s}) = ⟨t, ht⟩ :=
       Subtype.ext (max_eq_left ht)
     exact congrArg (fun a : {s : ℝ // 0 ≤ s} => O.observe a.val a.property) hsub
-  have hmetric : ∀ (J J' : ObservedHistory.{u}), J = J' → ∀ s τ : ℝ, s = τ →
+  have hmetric : ∀ (J J' : EventData.ObservedHistory.{u}), J = J' → ∀ s τ : ℝ, s = τ →
       HEq (J.stageMetric (Fin.last J.eventCount) s)
         (J'.stageMetric (Fin.last J'.eventCount) τ) := by
     intro J J' hJ s τ hs
@@ -82,7 +80,7 @@ theorem postMetric_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
     rfl
   exact (hmetric _ _ he (max t 0) t (max_eq_left ht)).trans hm
 
-theorem _root_.DifferentialGeometry.RicciFlow.LongTime.stageMetric_scalar_lower_bound (H : ObservedHistory.{u}) {p : CutoffParameters}
+theorem _root_.DifferentialGeometry.RicciFlow.LongTime.stageMetric_scalar_lower_bound (H : EventData.ObservedHistory.{u}) {p : CutoffParameters}
     (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p) {c : ℝ} (hc : 0 < c)
     (h0 : ∀ y : (H.stage 0).Carrier, -3 / (2 * c) ≤ metricScalarAt (H.initialMetric 0) y) :
     ∀ j : Fin (H.eventCount + 1), ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
@@ -93,8 +91,8 @@ theorem _root_.DifferentialGeometry.RicciFlow.LongTime.stageMetric_scalar_lower_
   cases j using Fin.lastCases with
   | last =>
     intro t ht x
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc] at ht
-    simp only [ObservedHistory.stageMetric, Fin.lastCases_last]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc] at ht
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last]
     split_ifs with h
     · apply closedSlab_scalarLowerBarrier_le h (H.time_nonneg _) hc (H.finalSlab h)
       · intro y
@@ -107,14 +105,14 @@ theorem _root_.DifferentialGeometry.RicciFlow.LongTime.stageMetric_scalar_lower_
       exact hi _ x
   | cast i =>
     intro t ht x
-    simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     apply incomingSlab_scalarLowerBarrier_le (H.time_nonneg _) hc (H.event i).incoming
     · intro y
       rw [H.event_initial i]
       exact hi _ y
-    · simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using ht
+    · simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using ht
 
-theorem _root_.DifferentialGeometry.RicciFlow.LongTime.postMetric_scalar_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem _root_.DifferentialGeometry.RicciFlow.LongTime.postMetric_scalar_lower_bound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (records : ∀ n (i : Fin (F.tower.history n).eventCount),
       GeometricCutoffRecord (F.tower.history n).toHistory i (p n))
@@ -128,7 +126,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.LongTime.postMetric_scalar_lower_b
   have hinit : ∀ y : (H.stage 0).Carrier,
       -3 / (2 * c) ≤ metricScalarAt (H.initialMetric 0) y := by
     have hi := (O.initial (Nat.ceil t)).stageZero_scalarLowerBound h0
-    simpa only [ObservedHistory.time_zero, zero_add] using hi
+    simpa only [EventData.ObservedHistory.time_zero, zero_add] using hi
   have hb := LongTime.stageMetric_scalar_lower_bound H (records (Nat.ceil t)) hc hinit
     (H.activeStage a) t (H.activeStage_mem a)
   exact stageMetricAssertion_of_heq (postStage_prefix O t ht).symm
@@ -155,7 +153,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem history_curvatureLower_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem history_curvatureLower_of_records {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) :
     ∃ a : ℝ, 0 < a ∧ ∀ n, let H := (F.tower.history n).toHistory;
@@ -177,12 +175,12 @@ theorem history_curvatureLower_of_records {P : OrientedThreeStage.{u}} {g : P.Me
     LongTime.stageMetric_scalar_lower_bound H (records n) (half_pos ha) hscalarZero
       (H.activeStage t) t (H.activeStage_mem t) x⟩
 
-def curvatureShift {P : OrientedThreeStage.{u}} {g : P.Metric}
+def curvatureShift {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) : ℝ :=
   (history_curvatureLower_of_records F records).choose
 
-def nativeDataOfSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
+def nativeDataOfSupplies {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (hρanti : AntitoneOn q.neckRadius (Ici 0))
     (hδanti : AntitoneOn q.delta (Ici 0)) (hδlim : Tendsto q.delta atTop (𝓝 0))
@@ -219,7 +217,7 @@ def nativeDataOfSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     ((history_curvatureLower_of_records F records).choose_spec.2 n t x).1
   recent_cutoff_smallness := hrecent
 
-theorem nativeDataOfSupplies_params {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nativeDataOfSupplies_params {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (hρanti : AntitoneOn q.neckRadius (Ici 0))
     (hδanti : AntitoneOn q.delta (Ici 0)) (hδlim : Tendsto q.delta atTop (𝓝 0))
@@ -239,7 +237,7 @@ theorem blockKappa_pos : ∀ A : ℝ, 0 < A → 0 < ureBlockKappa A := by
   unfold ureBlockKappa
   positivity
 
-theorem hsmallScale_of_wideSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
+theorem hsmallScale_of_wideSupply (ε C1 C2 : ℝ) (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {A : ℝ}, 0 < A →
       CollarWindowSupply.{u} q → ModelConstraintsSupply q εProf.{u} →
@@ -254,7 +252,7 @@ theorem hsmallScale_of_wideSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) 
           T ≤ (t : ℝ) →
           2 * r ^ 2 < (t : ℝ) →
           hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
           ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
             (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
           ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -267,13 +265,13 @@ theorem hsmallScale_of_wideSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) 
           ∀ ρ' : ℝ, 0 < ρ' → ρ' < q.neckRadius v / 100 → ρ' < r / 100 →
             H.isParabolicallyRmControlledBall v x ρ' →
             ENNReal.ofReal (κ' * ρ' ^ 3) ≤
-              ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
+              DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ' := by
   obtain ⟨N, hN, hdeg⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_uniform_stageDegreeBound.{u} P
   obtain ⟨ε₀, hε₀, hE⟩ := hsmall_of_wide_window_late.{u}
-    (4 * StandardCap.transitionEnd + 6) le_rfl ε C1 C2 N hN
+    (4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6) le_rfl ε C1 C2 N hN
   refine ⟨ε₀, hε₀, ?_⟩
   intro g F q A hA hP3 hprof hq records hwin hδanti hρanti hcanon hwide
-  have hD : 4 * StandardCap.transitionEnd + 6 ≤ q.modelRadius :=
+  have hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ q.modelRadius :=
     four_transitionEnd_le_modelRadius hP3
   have hS7 := largerBallAccuracySupply_diagonal q hδanti
   obtain ⟨c, c', hc, hc', hHI, hlow⟩ := history_hamiltonIvey_and_scalar_lower_bound_of_records records
@@ -299,10 +297,10 @@ theorem hsmallScale_of_wideSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) 
   exact hK n t p r hTt hr hsm hvol aSeed haT hclock seedTrace v hav hvt hv x hx ρ' hρ'
     (by simpa only [hmax] using hρnr) hρr hball
 
-def modelAccuracyThreshold (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) : ℝ :=
+def modelAccuracyThreshold (ε C1 C2 : ℝ) (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : ℝ :=
   (hsmallScale_of_wideSupply.{u} ε C1 C2 P).choose
 
-theorem modelAccuracyThreshold_pos (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
+theorem modelAccuracyThreshold_pos (ε C1 C2 : ℝ) (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) :
     0 < modelAccuracyThreshold ε C1 C2 P :=
   (hsmallScale_of_wideSupply.{u} ε C1 C2 P).choose_spec.1
 
@@ -326,7 +324,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kappa_noncollapsing_data_of_canonical_supplies (ε C1 C2 : ℝ) {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem kappa_noncollapsing_data_of_canonical_supplies (ε C1 C2 : ℝ) {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Cw Db : ℝ → ℝ} {Ctime : ℝ≥0}
     (records : CutoffRecords F q)
     (hP3 : CollarWindowSupply.{u} q) (hprof : ModelConstraintsSupply q εProf.{u})
@@ -353,7 +351,7 @@ theorem kappa_noncollapsing_data_of_canonical_supplies (ε C1 C2 : ℝ) {P : Ori
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
@@ -405,11 +403,11 @@ def chainC2 (Γ : ClosedBirthConstants) : ℝ :=
   max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))
 
 theorem tupleData_of_chain {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase Γ P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pBase Γ P g)
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -437,11 +435,11 @@ theorem tupleData_of_chain {pBase : CutoffParameters} {Γ : ClosedBirthConstants
       (diagonal_neckRadius_of_prefix S q (fun n t ht => (hpref n t ht).2.1))⟩
 
 theorem kappa_noncollapsing_data_of_chain {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase Γ P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pBase Γ P g)
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -464,7 +462,7 @@ theorem kappa_noncollapsing_data_of_chain {pBase : CutoffParameters} {Γ : Close
       (∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
         (r n)) →
       (∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-        ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+        DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
           ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n)) →
       ∀ (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (haT : ∀ n, aSeed n ≤ t n), (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →

@@ -15,7 +15,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology NNReal
 
@@ -23,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 theorem quality_prefix_stage
-    {H K : ObservedHistory.{u}} (hp : H.IsPrefixOf K)
+    {H K : EventData.ObservedHistory.{u}} (hp : H.IsPrefixOf K)
     (hn : H.eventCount ≤ K.eventCount) (j : Fin (H.eventCount + 1)) :
     H.time j = K.time (j.castLE (Nat.succ_le_succ hn)) ∧
     H.stage j = K.stage (j.castLE (Nat.succ_le_succ hn)) ∧
@@ -46,7 +45,7 @@ theorem quality_prefix_stage
     exact (R.metric_heq j t ht).trans (K.restrict_stageMetric a k t (hdom t ht))
 
 private theorem quality_common_prefix_open_stage
-    {H J K : ObservedHistory.{u}} (hH : H.IsPrefixOf K) (hJ : J.IsPrefixOf K)
+    {H J K : EventData.ObservedHistory.{u}} (hH : H.IsPrefixOf K) (hJ : J.IsPrefixOf K)
     (j : Fin (H.eventCount + 1)) (s : ℝ)
     (hs : s ∈ Ioo (H.time j) (H.stageEndTime j)) (hsJ : s < J.horizon) :
     ∃ k : Fin (J.eventCount + 1), k.val = j.val ∧ H.stage j = J.stage k ∧
@@ -82,7 +81,7 @@ private theorem quality_common_prefix_open_stage
     cases k using Fin.lastCases with
     | last => simpa only [J.stageEndTime_last] using hsJ
     | cast i =>
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hd
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hd
       simpa only [J.stageEndTime_castSucc] using hd.2
   refine ⟨k, hkval, hstage, hsk, ?_⟩
   filter_upwards [Ioo_mem_nhds hs.1 hs.2, Ioo_mem_nhds hsk.1 hsk.2] with t htH htJ

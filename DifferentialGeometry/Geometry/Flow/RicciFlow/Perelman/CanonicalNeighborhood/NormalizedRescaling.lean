@@ -12,18 +12,18 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 universe u
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
 abbrev normalizedTerminalCurvatureRescale
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : FlowSequence.{u})
+    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : Compactness.Foundations.FlowSequence.{u})
     (depth scale : ℕ → ℝ) (hdepth : ∀ i, 0 < depth i) (hscale : ∀ i, 0 < scale i)
     (hcarrier : ∀ i, (X.interval i).carrier = Icc (-(2 * depth i)) 0)
     (hregular : ∀ i, (X.interval i).regular = Ioo (-(2 * depth i)) 0)
@@ -32,7 +32,7 @@ abbrev normalizedTerminalCurvatureRescale
     (hcomplete : ∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t))
     (hsource : ∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C)
     (hnoncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
-      (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma))
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma))
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
       (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi))
     (hgood : ∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
@@ -57,14 +57,14 @@ abbrev normalizedTerminalCurvatureRescale
   scale_tendsto := hscalelim
   carrier_eq i := by
     ext s
-    simp only [FlowSequence.terminalCurvatureRescale, parabolicInterval_carrier, mem_ofPred_eq, hcarrier, mem_Icc,
+    simp only [Compactness.Foundations.FlowSequence.terminalCurvatureRescale, parabolicInterval_carrier, mem_ofPred_eq, hcarrier, mem_Icc,
       parabolicTime, zero_add]
     have hp := lt_of_lt_of_le zero_lt_one (hQ i)
     rw [le_div_iff₀ hp, div_le_iff₀ hp]
     ring_nf
   regular_eq i := by
     ext s
-    simp only [FlowSequence.terminalCurvatureRescale, parabolicInterval_regular, mem_ofPred_eq, hregular, mem_Ioo,
+    simp only [Compactness.Foundations.FlowSequence.terminalCurvatureRescale, parabolicInterval_regular, mem_ofPred_eq, hregular, mem_Ioo,
       parabolicTime, zero_add]
     have hp := lt_of_lt_of_le zero_lt_one (hQ i)
     rw [lt_div_iff₀ hp, div_lt_iff₀ hp]
@@ -111,8 +111,8 @@ abbrev normalizedTerminalCurvatureRescale
       exact (by linarith [hQ i] : 2 ≤ 2 * (X.term i).S.scalar 0 (x i)).trans hy
  }
 
-theorem FlowSequence.exists_normalized_terminalCurvatureRescale_of_pos_lower_bounds
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : FlowSequence.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.Compactness.Foundations.FlowSequence.exists_normalized_terminalCurvatureRescale_of_pos_lower_bounds
+    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : Compactness.Foundations.FlowSequence.{u})
     (depth scale : ℕ → ℝ) {H0 S0 : ℝ} (hH0 : 0 < H0) (hS0 : 0 < S0)
     (hdepth : ∀ i, H0 ≤ depth i) (hscale : ∀ i, S0 ≤ scale i)
     (hcarrier : ∀ i, (X.interval i).carrier = Icc (-(2 * depth i)) 0)
@@ -122,7 +122,7 @@ theorem FlowSequence.exists_normalized_terminalCurvatureRescale_of_pos_lower_bou
     (hcomplete : ∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t))
     (hsource : ∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C)
     (hnoncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
-      (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma))
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma))
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
       (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi))
     (hgood : ∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,

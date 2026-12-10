@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -13,18 +12,16 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem curvatureBoundedWithin_of_terminalParabolicScalarBallBoundAtSameTime
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
@@ -36,12 +33,12 @@ theorem curvatureBoundedWithin_of_terminalParabolicScalarBallBoundAtSameTime
   refine hb i 0 ⟨hstart, le_rfl⟩ y ?_
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
   refine (ENNReal.le_ofReal_iff_toReal_le
-    (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
+    (riemannianEDistOf_ne_top (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0)
       (X.term i).basepoint y) hρ).mpr ?_
-  simpa only [Geometry.Metric.metricDistance] using hy.le
+  simpa only [DifferentialGeometry.Geometry.Neck.metricDistance] using hy.le
 
 theorem exists_pos_curvatureBoundedWithin_of_modelScale {kappa : ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -53,7 +50,7 @@ theorem exists_pos_curvatureBoundedWithin_of_modelScale {kappa : ℝ}
       (hprop eps heps hle sigma hsigma Phi hPhi X r hr le_rfl)⟩
 
 theorem positiveDistanceCurvatureEscape_of_not_boundedAtDistance_of_modelScale
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -92,7 +89,7 @@ theorem distanceCurvatureEscape_of_finiteControlledRadius {eps kappa sigma : ℝ
   refine ⟨h.radius, h.radius_pos.le, fun r hr hlt => h.inner_bound r hr hlt, ?_⟩
   intro r hr C
   have hclose : ∀ᶠ i in Filter.atTop,
-      Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) < r :=
+      DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) < r :=
     h.distance_limit.eventually (eventually_lt_nhds hr)
   have hlarge : ∀ᶠ i in Filter.atTop, C < (X.term i).S.scalar 0 (h.points i) :=
     h.curvature_limit.eventually_gt_atTop C

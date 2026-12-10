@@ -36,7 +36,7 @@ def piThreeLoopFamilyEquiv (q : Q) [Subsingleton (HomotopyGroup (Fin 2) Q q)] :
     (homotopyGroupFreeSphereEquiv 1 (ContractibleLoop.constants q))
 
 theorem piThreeLoopFamilyEquiv_one (q : Q) [Subsingleton (HomotopyGroup (Fin 2) Q q)] :
-    piThreeLoopFamilyEquiv q 1 = LoopFamily.nullClass q := by
+    piThreeLoopFamilyEquiv q 1 = DifferentialGeometry.Topology.LoopSpace.nullClass q := by
   change homotopyGroupToFreeSphere 1 (ContractibleLoop.constants q)
     (piThreeContractibleLoopPiTwoMulEquiv q 1) = _
   rw [map_one]
@@ -44,7 +44,7 @@ theorem piThreeLoopFamilyEquiv_one (q : Q) [Subsingleton (HomotopyGroup (Fin 2) 
 
 theorem piThreeLoopFamilyEquiv_ne_null_iff (q : Q)
     [Subsingleton (HomotopyGroup (Fin 2) Q q)] (a : HomotopyGroup (Fin 3) Q q) :
-    piThreeLoopFamilyEquiv q a ≠ LoopFamily.nullClass q ↔ a ≠ 1 := by
+    piThreeLoopFamilyEquiv q a ≠ DifferentialGeometry.Topology.LoopSpace.nullClass q ↔ a ≠ 1 := by
   rw [← piThreeLoopFamilyEquiv_one q]
   exact not_congr (piThreeLoopFamilyEquiv q).injective.eq_iff
 
@@ -73,7 +73,7 @@ theorem piThreeLoopFamilyEquiv_natural (f : C(P, Q)) (p : P)
     [Subsingleton (HomotopyGroup (Fin 2) P p)]
     [Subsingleton (HomotopyGroup (Fin 2) Q (f p))] (a : HomotopyGroup (Fin 3) P p) :
     piThreeLoopFamilyEquiv (f p) (homotopyGroupMap f p a) =
-      LoopFamily.postcompose f (piThreeLoopFamilyEquiv p a) := by
+      DifferentialGeometry.Topology.LoopSpace.postcompose f (piThreeLoopFamilyEquiv p a) := by
   change homotopyGroupToFreeSphere 1 (ContractibleLoop.constants (f p))
       (piThreeContractibleLoopPiTwoMulEquiv (f p) (homotopyGroupMap f p a)) = _
   rw [piThreeContractibleLoopPiTwoMulEquiv_natural]

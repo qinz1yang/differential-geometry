@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
@@ -118,4 +118,4 @@ theorem plane_affineFlat_scalar_marker (K : ℕ) (ε : ℝ) (hε : 0 < ε)
   exact affineFlat_scalar_marker planeAxisZero _ O (EuclideanSpace.proj (1 : Fin 2))
     planeAxisZero_le_ker (by simp) x hx z hz
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

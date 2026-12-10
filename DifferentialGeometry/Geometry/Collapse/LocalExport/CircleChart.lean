@@ -15,7 +15,7 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -45,16 +45,16 @@ structure CircleChart where
       contMDiffOn_coord.continuousOn 100 ⁻¹' {z})
   trivial : ∀ R (hR : 0 < R) (hRr : R < 100),
     let f := diskPreimageMap (ball center 200) isOpen_ball coord contMDiffOn_coord.continuousOn 100
-    let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+    let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
     let _ := regularFiberChartedSpace f y₀ (contMDiff_diskPreimageMap isOpen_ball contMDiffOn_coord 100)
       (fun x _ ↦ surjective_mfderiv_diskPreimageMap isOpen_ball contMDiffOn_coord rank 100 x)
     let U : TopologicalSpace.Opens
         (diskPreimageOpens (ball center 200) isOpen_ball coord contMDiffOn_coord.continuousOn 100) :=
-      ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
-        (normedBallInner (F := ℝ²) 100 R).isOpen.preimage (continuous_diskPreimageMap isOpen_ball _ 100)⟩
-    ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
+      ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+        (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage (continuous_diskPreimageMap isOpen_ball _ 100)⟩
+    ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
         (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-        ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
+        ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
       (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)
 
 variable {I M}
@@ -74,7 +74,7 @@ theorem surjective_mfderiv_restrict (c : CircleChart I M)
   surjective_mfderiv_diskPreimageMap isOpen_ball c.contMDiffOn_coord c.rank 100 x
 
 theorem nonempty_circle_diffeomorph (c : CircleChart I M) (hdim : Module.finrank ℝ E = 3)
-    (z : normedBallOpens (F := ℝ²) 100) :
+    (z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100) :
     let f := diskPreimageMap (ball c.center 200) isOpen_ball c.coord
       c.contMDiffOn_coord.continuousOn 100
     letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball c.contMDiffOn_coord 100)
@@ -98,8 +98,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]

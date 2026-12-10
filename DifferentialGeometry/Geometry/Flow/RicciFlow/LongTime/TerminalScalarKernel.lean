@@ -7,40 +7,39 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 
-theorem witness_heq {A B : OrientedThreeStage.{u}} (hAB : A = B) {gA : A.Metric}
+theorem witness_heq {A B : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hAB : A = B) {gA : A.Metric}
     {gB : B.Metric} (hg : HEq gA gB) {a : A.Carrier} {b : B.Carrier} (hab : HEq a b)
     {ε C1 C2 : ℝ}
-    (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness gA ε C1 C2 a, W.capTubeHasNeckChart ε) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness gB ε C1 C2 b, W.capTubeHasNeckChart ε := by
+    (h : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness gA ε C1 C2 a, W.capTubeHasNeckChart ε) :
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness gB ε C1 C2 b, W.capTubeHasNeckChart ε := by
   subst hAB
   cases eq_of_heq hg
   cases eq_of_heq hab
   exact h
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventually_witness_of_hwin (K : Surgery.Topology.RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
     {pT : (K.toHistory.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
+    (seedTrace : Surgery.Topology.BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
       (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) (hσ : (σ : ℝ) = K.time j.succ)
     (y : (K.toHistory.stageAt σ).Carrier) {R L : ℝ} (hR : 0 < R) (hL : 0 < L)
@@ -71,7 +70,7 @@ theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.even
       riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) p' x' <
           ENNReal.ofReal r →
       q < (K.toHistory.event j).incoming.flow.scalar t x' →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric t)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric t)
         ε C1 C2 x', W.capTubeHasNeckChart ε := by
   have hs : K.time j.castSucc < K.time j.succ := K.time_strictMono Fin.castSucc_lt_succ
   have hLR : 0 < L ^ (2 : ℕ) / R := by positivity
@@ -103,7 +102,7 @@ theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.even
       riemannianEDistOf (K.toHistory.stageMetric j.castSucc t)
         (seedTrace.point j.castSucc h1 h2) x' :=
     edist_heq (congrArg K.toHistory.stage hact)
-      (ObservedHistory.stageMetric_heq_of_idx K.toHistory hact t)
+      (EventData.ObservedHistory.stageMetric_heq_of_idx K.toHistory hact t)
       (seedTrace.point_heq hact _ _ _ _) hxx
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hhalf : L / (2 * Real.sqrt R) + L / (2 * Real.sqrt R) = L / Real.sqrt R := by
@@ -112,7 +111,7 @@ theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.even
   have hLh : 0 ≤ L / (2 * Real.sqrt R) := by positivity
   have hx'' : riemannianEDistOf (K.toHistory.stageMetric j.castSucc t) p' x' <
       ENNReal.ofReal r := by
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact hx'
   have hdist : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage t') t')
       (seedTrace.point (K.toHistory.activeStage t') (K.toHistory.activeStage_mono hav)
@@ -136,19 +135,19 @@ theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.even
       _ = _ := by rw [add_assoc, ← ENNReal.ofReal_add hLh hLh, hhalf]
   have hsc : metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t') t') x'' =
       (K.toHistory.event j).incoming.flow.scalar t x' :=
-    DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq (congrArg K.toHistory.stage hact)
-      (ObservedHistory.stageMetric_slab_heq j (t := t') ht1.1.le ht1.2) hxx
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.metricScalarAt_eq_of_heq (congrArg K.toHistory.stage hact)
+      (EventData.ObservedHistory.stageMetric_slab_heq j (t := t') ht1.1.le ht1.2) hxx
   have hgood := hwin t' hav hvs hwinT x'' hdist (by rw [hsc]; exact hq.trans hqx.le)
   exact witness_heq (congrArg K.toHistory.stage hact)
-    (ObservedHistory.stageMetric_slab_heq j (t := t') ht1.1.le ht1.2) hxx hgood.1
+    (EventData.ObservedHistory.stageMetric_slab_heq j (t := t') ht1.1.le ht1.2) hxx hgood.1
 
-theorem terminal_scalar_bound {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.terminal_scalar_bound {ε : ℝ} (hεle : ε ≤ Surgery.Topology.coneAccuracy) (κ C1 C2 : ℝ)
     (hκ : 0 < κ) (Cder Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A) (Cq : ℝ) :
     ∃ Q Λ Dcap Rrad ζ₀ Rad Bw : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ 0 < ζ₀ ∧ 0 < Bw ∧
-    ∀ (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) {p : CutoffParameters} (T₀ : ℝ)
+    ∀ (K : Surgery.Topology.RetainedCoreHistory.{u}) (j : Fin K.eventCount) {p : Surgery.Topology.CutoffParameters} (T₀ : ℝ)
       (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
-        GeometricCutoffRecord K.toHistory i p),
+        Surgery.Topology.GeometricCutoffRecord K.toHistory i p),
       (∀ i hT b, ((records i hT).static b).hasCanonicalWindow) →
       Rrad ≤ p.modelRadius → 2 ≤ p.modelOrder → p.modelAccuracy ≤ ζ₀ →
       (∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
@@ -166,24 +165,24 @@ theorem terminal_scalar_bound {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2
         ∀ (zz : (K.toHistory.stageAt τ).Carrier) (b : ℝ), 0 < b → b ≤ ρ →
           K.toHistory.isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
               (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
               (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b)) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ∀ x' : (K.stage j.castSucc).Carrier,
         riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) x.1 x' <
             ENNReal.ofReal (2 * Rad / Real.sqrt Rk) →
         q < (K.toHistory.event j).incoming.flow.scalar t x' →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric t)
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric t)
           ε C1 C2 x', W.capTubeHasNeckChart ε) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ¬ ∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ)
-        (hl : i.succ ≤ j.castSucc) (B : BackwardPointTrace K.toHistory i.succ j.castSucc hl x.1)
-        (b : (K.toHistory.event i).RetainedBoundaryIndex) (w : standardCapWindow p.modelRadius),
+        (hl : i.succ ≤ j.castSucc) (B : Surgery.Topology.BackwardPointTrace K.toHistory i.succ j.castSucc hl x.1)
+        (b : (K.toHistory.event i).RetainedBoundaryIndex) (w : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
         B.point i.succ le_rfl hl = ((records i hT).static b).window w ∧ ‖w.val‖ < Dcap + 1 ∧
           t - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹) →
       ∀ z ∈ riemannianBallOf (K.toHistory.event j).terminal.metric x (A / Real.sqrt Rk),
         metricScalarAt (K.toHistory.event j).terminal.metric z ≤ 2 * Q * Rk := by
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, -, -, hζ₀, hBw, hmain⟩ :=
-    RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch hεle κ C1
+    Surgery.Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch hεle κ C1
       C2 hκ Cder Cgrad hphi (2 * A) (by positivity) (2 * Cq)
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hζ₀, hBw, ?_⟩
   intro K j p T₀ records hcan hRr hord hacc hpinch x Rk q qd ρ hRx hRk hq hqC hqd hΛR hΛt hΛρ
@@ -276,4 +275,4 @@ theorem terminal_scalar_bound {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

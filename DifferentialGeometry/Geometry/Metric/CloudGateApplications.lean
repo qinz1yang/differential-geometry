@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {M H : Type*} [TopologicalSpace M] [CompactSpace M] [NormedAddCommGroup H]
 
@@ -105,4 +105,4 @@ theorem exists_uniform_ball_of_norm_bound :
   have hp := hproduce f (by intro q; simpa only [sub_zero, mul_one] using hf q) p
   exact hp.choose
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

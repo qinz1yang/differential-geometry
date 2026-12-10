@@ -40,7 +40,7 @@ variable [T2Space M]
 theorem weightedDensity_pullback
     {g : ℝ → SmoothRiemannianMetric I N} (Φ : M ≃ₘ⟮I, I⟯ N)
     (f : ℝ → N → ℝ) (γ : ℝ → M) (t : ℝ) :
-    weightedDensity (fun s => Diffeomorph.pullbackMetric (g s) Φ)
+    weightedDensity (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g s) Φ)
         (fun s x => f s (Φ x)) γ t =
       weightedDensity g f (Φ ∘ γ) t := by
   have hvel : mfderiv 𝓘(ℝ, ℝ) I (Φ ∘ γ) t (1 : ℝ) =
@@ -48,13 +48,13 @@ theorem weightedDensity_pullback
     rw [Φ.mfderiv_comp (by decide)]
     rfl
   unfold weightedDensity
-  rw [Diffeomorph.pullbackMetric_inner, hvel]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hvel]
   rfl
 
 theorem weightedLength_pullback
     {g : ℝ → SmoothRiemannianMetric I N} (Φ : M ≃ₘ⟮I, I⟯ N)
     (f : ℝ → N → ℝ) (γ : ℝ → M) (a b : ℝ) :
-    weightedLength (fun s => Diffeomorph.pullbackMetric (g s) Φ)
+    weightedLength (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g s) Φ)
         (fun s x => f s (Φ x)) γ a b =
       weightedLength g f (Φ ∘ γ) a b := by
   unfold weightedLength
@@ -74,7 +74,7 @@ variable [T2Space M]
 theorem weightedDensity_pullback_cross
     {g : ℝ → SmoothRiemannianMetric J N'} (Φ : M ≃ₘ⟮I, J⟯ N')
     (f : ℝ → N' → ℝ) (γ : ℝ → M) (t : ℝ) :
-    weightedDensity (fun s => Diffeomorph.pullbackMetricCross (g s) Φ)
+    weightedDensity (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) Φ)
         (fun s x => f s (Φ x)) γ t =
       weightedDensity g f (Φ ∘ γ) t := by
   have hvel : mfderiv 𝓘(ℝ, ℝ) J (Φ ∘ γ) t (1 : ℝ) =
@@ -82,13 +82,13 @@ theorem weightedDensity_pullback_cross
     rw [Φ.mfderiv_comp (by decide)]
     rfl
   unfold weightedDensity
-  rw [Diffeomorph.pullbackMetricCross_inner, hvel]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hvel]
   rfl
 
 theorem weightedLength_pullback_cross
     {g : ℝ → SmoothRiemannianMetric J N'} (Φ : M ≃ₘ⟮I, J⟯ N')
     (f : ℝ → N' → ℝ) (γ : ℝ → M) (a b : ℝ) :
-    weightedLength (fun s => Diffeomorph.pullbackMetricCross (g s) Φ)
+    weightedLength (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) Φ)
         (fun s x => f s (Φ x)) γ a b =
       weightedLength g f (Φ ∘ γ) a b := by
   unfold weightedLength

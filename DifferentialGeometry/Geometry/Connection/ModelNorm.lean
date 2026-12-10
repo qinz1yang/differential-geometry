@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.HomModelNorm
 noncomputable section
 
 open Bundle
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 open scoped Manifold ContDiff
 
 namespace CovariantDerivative

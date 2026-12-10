@@ -13,15 +13,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem pair_complete {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j : ℕ}
     (hj : 1 ≤ j) (hj2 : j ≤ 2) :
@@ -67,7 +67,7 @@ theorem pair_complete {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν 
     rw [h'] at h
     exact h.trans_lt (half_lt_self hE)
   obtain ⟨σ₀, hσ₀, hσ₀1, hprop⟩ :=
-    exists_scaled_raw_coisometry_parameter_riemannian.{0} (E := E3) (H := E3)
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_scaled_raw_coisometry_parameter_riemannian.{0} (E := E3) (H := E3)
       (I := 𝓘(ℝ, E3)) hj hj2 (by simp) hτ
       (lt_of_le_of_lt hτ1 (by norm_num)) hν hν1 (by norm_num : (0 : ℝ) < 1001)
       ha ha2
@@ -80,7 +80,7 @@ theorem pair_complete {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν 
   have hs : 0 < rj / ri := div_pos hrj hri
   have hmetR : ∀ a b, riemannianEDistOf (scaleMetric (ri⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g)
       a b = ENNReal.ofReal (@dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist a b) :=
-    riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
+    DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
   have hcR : @CompleteSpace X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toUniformSpace :=
     (mX.rescale_completeSpace_iff ri⁻¹ (inv_pos.mpr hri)).mpr hXc
   have hsecR : ∀ y ∈ @ball X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace pi σ₀⁻¹,
@@ -103,7 +103,7 @@ theorem pair_complete {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν 
   have hm : (mX.rescale ri⁻¹ (inv_pos.mpr hri)).rescale (rj / ri)⁻¹ (inv_pos.mpr hs) =
       mX.rescale rj⁻¹ (inv_pos.mpr hrj) :=
     MetricSpace.rescale_inv_ratio mX hri hrj
-  obtain ⟨φ', hφ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_kleinerLott_of_metric_eq hm.symm φ
+  obtain ⟨φ', hφ'⟩ := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_kleinerLott_of_metric_eq hm.symm φ
   have hdR : @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist pi pj ≤ C := by
     rw [MetricSpace.rescale_dist, inv_mul_le_iff₀ hri]
     simpa only [mul_comm] using hd
@@ -148,8 +148,8 @@ theorem CircleFamilyOn.no_three (Cf : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρ β U
       ∃ w : W, Nonempty (@KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin (2 + 1)) × W))
         (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i (WithLp.toLp 2 (0, w)) ν) := by
   rintro ⟨W, mW, w, ⟨f⟩⟩
-  have hrank : scaledSplittingRank ρ hρ β i = ((2 : Fin 4) : ℕ) := (Cf.centres_subset hi).2
-  have h := (scaledSplittingRank_eq_iff.mp hrank).2.2 3 (by decide) le_rfl
+  have hrank : DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingRank ρ hρ β i = ((2 : Fin 4) : ℕ) := (Cf.centres_subset hi).2
+  have h := (DifferentialGeometry.Geometry.Metric.Approximation.scaledSplittingRank_eq_iff.mp hrank).2.2 3 (by decide) le_rfl
   exact h ⟨W, mW, w, ⟨@KleinerLottApprox.weaken X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i)))
     _ _ _ _ _ _ f hν hβ3⟩⟩
 
@@ -203,7 +203,7 @@ theorem circle_value_of_split {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 
   have hjU : j ∈ U₁ := (F.circle.centres_subset hj).1
   let Ad := F.circleAdapted j hj
   let _ := Ad.instY
-  obtain ⟨φ', hφ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split φ
+  obtain ⟨φ', hφ'⟩ := DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.exists_finOne_split φ
   have hsec := F.sectional hσ (by linarith) hσL hjU
   have hno := F.circle.no_three hj hν3 hβ3
   have hr1 : ρ j / ρ j = 1 := div_self hρj.ne'

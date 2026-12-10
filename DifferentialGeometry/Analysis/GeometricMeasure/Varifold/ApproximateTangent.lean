@@ -21,7 +21,7 @@ noncomputable section
 open MeasureTheory Metric Set Filter Topology Module
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 
 open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 
@@ -40,7 +40,7 @@ theorem exists_continuousOn_approximateTangent_image_ball {n m : ℕ}
     (hlow : ∀ v ∈ ball c ρ, ∀ w ∈ ball c ρ, σ * ‖v - w‖ ≤ ‖G v - G w‖) :
     ∃ T : EuclideanSpace ℝ (Fin m) → Submodule ℝ (EuclideanSpace ℝ (Fin m)),
       ContinuousOn (fun x => (T x).starProjection) (G '' ball c ρ) ∧
-      ∀ x ∈ G '' ball c ρ, HasApproximateTangentSpaceAt n (G '' ball c ρ) x (T x) := by
+      ∀ x ∈ G '' ball c ρ, Rectifiable.HasApproximateTangentSpaceAt n (G '' ball c ρ) x (T x) := by
   have hinj : ∀ v ∈ ball c ρ, Function.Injective (fderiv ℝ G v) := by
     intro v hv s t hst
     have h := chart_fderiv_lower_bound m n G (ball c ρ) σ v isOpen_ball hv
@@ -78,7 +78,7 @@ theorem exists_continuousOn_approximateTangent_image_ball {n m : ℕ}
     exact chart_approx_tangent m n G (ball c ρ) isOpen_ball hG ⟨σ, hσ, hlow⟩ w hw
 
 theorem exists_c1_immersion_ball_cover_of_countablyRectifiable {n ℓ : ℕ}
-    {M : Set (EuclideanSpace ℝ (Fin (n + ℓ)))} (hM : CountablyRectifiable n M) :
+    {M : Set (EuclideanSpace ℝ (Fin (n + ℓ)))} (hM : Rectifiable.CountablyRectifiable n M) :
     ∃ Z₀ : Set (EuclideanSpace ℝ (Fin (n + ℓ))), MeasurableSet Z₀ ∧ μHE[n] Z₀ = 0 ∧
       ∃ (G : ℕ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + ℓ)))
         (c : ℕ → EuclideanSpace ℝ (Fin n)) (r σ : ℕ → ℝ),
@@ -182,12 +182,12 @@ theorem exists_c1_immersion_ball_cover_of_countablyRectifiable {n ℓ : ℕ}
       ⟨(hGc j i).differentiable one_ne_zero y, hd⟩, rfl⟩⟩)))
 
 theorem exists_tangent_chart_cover_of_countablyRectifiable {n ℓ : ℕ}
-    {M : Set (EuclideanSpace ℝ (Fin (n + ℓ)))} (hM : CountablyRectifiable n M) :
+    {M : Set (EuclideanSpace ℝ (Fin (n + ℓ)))} (hM : Rectifiable.CountablyRectifiable n M) :
     ∃ (N : ℕ → Set (EuclideanSpace ℝ (Fin (n + ℓ))))
       (T : ℕ → EuclideanSpace ℝ (Fin (n + ℓ)) → Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))),
       (∀ k, MeasurableSet (N k)) ∧ (∀ k, μHE[n] (N k) < ∞) ∧
       (∀ k, ContinuousOn (fun x => (T k x).starProjection) (N k)) ∧
-      (∀ k, ∀ x ∈ N k, HasApproximateTangentSpaceAt n (N k) x (T k x)) ∧
+      (∀ k, ∀ x ∈ N k, Rectifiable.HasApproximateTangentSpaceAt n (N k) x (T k x)) ∧
       μHE[n] (M \ ⋃ k, N k) = 0 := by
   obtain ⟨Z₀, -, hZ₀, G, c, r, σ, hG, -, hσ, -, hlow, hcov⟩ :=
     exists_c1_immersion_ball_cover_of_countablyRectifiable hM
@@ -202,7 +202,7 @@ theorem exists_tangent_chart_cover_of_countablyRectifiable {n ℓ : ℕ}
   · exact h
   · exact absurd h hx.2
 
-end DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
+end DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 
 end
 end
@@ -216,7 +216,7 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 
 open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 variable {n ℓ : ℕ}
 

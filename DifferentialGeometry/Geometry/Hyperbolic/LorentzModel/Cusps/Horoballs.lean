@@ -11,14 +11,14 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossS
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.CuspHoroballs
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary HyperbolicFaithful
-open AsymptoticRays Busemann BusemannCocycle BoundaryStabilizer
-open OrbifoldStrata ElementaryEnds OrbifoldThinRegions HorosphereProjection CuspCrossSections
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open AsymptoticRays DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds ElementaryEnds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 
 variable {n : ℕ}
 
@@ -55,7 +55,7 @@ theorem rayTo_mem_interior_thinRegion (hn : 1 ≤ n)
     intro g hg
     have hf := hfix ⟨g, Subgroup.subset_closure hg⟩
     have hc : Continuous (fun y : HUpper n => dist ((poMulAction hn).smul g y) y) := by
-      simpa only [dist_comm] using LatticeCompactness.continuous_displacement hn g
+      simpa only [dist_comm] using Lattices.continuous_displacement hn g
     exact (hc.tendsto _).eventually (Iio_mem_nhds
       (displacement_rayTo_lt hn g ξ hf.1 hf.2 p hr ht hg.2))
   apply mem_interior_iff_mem_nhds.mpr
@@ -228,4 +228,4 @@ theorem exists_compact_cuspCollar_core (hn : 1 ≤ n) (hdim : 2 ≤ n)
       rw [hb]
       exact hp.2
 
-end DifferentialGeometry.CuspHoroballs
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

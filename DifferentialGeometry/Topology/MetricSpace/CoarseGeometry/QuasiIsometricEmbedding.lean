@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricSpace
+namespace DifferentialGeometry.Topology.CoarseGeometry.MetricSpace
 
 structure IsQuasiIsometricEmbedding {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
     (K C : ℝ) (f : X → Y) : Prop where
@@ -86,4 +86,4 @@ theorem IsQuasiIsometricEmbedding.of_upper_and_coarseInverse {X Y : Type*}
         _ = C + 2 * E := one_mul _
     linarith
 
-end DifferentialGeometry.MetricSpace
+end DifferentialGeometry.Topology.CoarseGeometry.MetricSpace

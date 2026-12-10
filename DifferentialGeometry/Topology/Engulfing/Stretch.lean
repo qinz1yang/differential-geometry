@@ -47,10 +47,10 @@ omit [FiniteDimensional ℝ E] in
 private theorem convexHull_filter_subset_vertexRestriction (K : SimplicialComplex ℝ E)
     (S : Set E) [DecidablePred (fun x => x ∈ S)] {s : Finset E} (hs : s ∈ K.faces) :
     convexHull ℝ ((s.filter (fun x => x ∈ S) : Finset E) : Set E) ⊆
-      (vertexRestriction K S).space := by
+      (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K S).space := by
   classical
   by_cases hne : (s.filter (fun x => x ∈ S)).Nonempty
-  · exact (vertexRestriction K S).convexHull_subset_space
+  · exact (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K S).convexHull_subset_space
       ⟨K.down_closed hs (Finset.filter_subset _ _) hne,
         fun _ hv => (Finset.mem_filter.mp hv).2⟩
   · have hempty := Finset.not_nonempty_iff_eq_empty.mp hne
@@ -64,14 +64,14 @@ theorem exists_homeomorph_engulfing_of_vertex_coloring {M : Type*}
     (hinterior : ∀ s : Finset E, s ∈ K.faces →
       (convexHull ℝ (s : Set E) ∩ R).Nonempty →
       convexHull ℝ (s : Set E) ⊆ interior K.space)
-    (hlow : j '' (vertexRestriction K C).space ⊆ U)
-    (hhigh : j '' (vertexRestriction K Cᶜ).space ⊆ V) :
+    (hlow : j '' (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K C).space ⊆ U)
+    (hhigh : j '' (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K Cᶜ).space ⊆ V) :
     ∃ H : M ≃ₜ M, (∀ x ∉ j '' interior K.space, H x = x) ∧
       j '' R ⊆ H '' U ∪ V ∧
       ∀ s ∈ K.faces, H '' (j '' convexHull ℝ (s : Set E)) =
         j '' convexHull ℝ (s : Set E) := by
   classical
-  apply exists_stretch_cover_in_chart hj K hK hconv (stretchWeight K C)
+  apply DifferentialGeometry.Topology.SimplicialComplex.Weights.exists_stretch_cover_in_chart hj K hK hconv (stretchWeight K C)
     (fun v _ => stretchWeight_nonneg K C v)
     (fun _ _ hv => stretchWeight_boundary K C hv)
     {s : Finset E | s ∈ K.faces ∧ (convexHull ℝ (s : Set E) ∩ R).Nonempty}

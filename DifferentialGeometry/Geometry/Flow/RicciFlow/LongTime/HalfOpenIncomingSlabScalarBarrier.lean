@@ -21,18 +21,18 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem flow_scalar_tendsto_of_regularCrossing {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier} (h : E.RegularCrossing p q) :
+theorem flow_scalar_tendsto_of_regularCrossing {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) {p : P.Carrier} {q : Q.Carrier} (h : E.RegularCrossing p q) :
     Tendsto (fun t => E.incoming.flow.scalar t p) (𝓝[<] s)
       (𝓝 (metricScalarAt E.outputMetric q)) := by
-  let x : E.incoming.terminalRegularOpen := ⟨p, MetricCutCapEvent.RegularCrossing.mem_terminalRegularRegion E h⟩
+  let x : E.incoming.terminalRegularOpen := ⟨p, EventData.MetricCutCapEvent.RegularCrossing.mem_terminalRegularRegion E h⟩
   have h1 := E.terminal.tendsto_metricScalarAt x
   have h2 : metricScalarAt E.terminal.metric x = metricScalarAt E.outputMetric q :=
-    MetricCutCapEvent.RegularCrossing.scalar_eq E (p := x) h
+    EventData.MetricCutCapEvent.RegularCrossing.scalar_eq E (p := x) h
   rw [h2] at h1
   exact h1
 
-theorem incoming_scalar_backward_barrier {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem incoming_scalar_backward_barrier {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) {θ : ℝ → ℝ} {C : ℝ} (hC : 0 < C)
     (hP2 : ∀ t ∈ Ioo a s, θ t < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
@@ -110,30 +110,29 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Operator DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem scalar_continuousWithinAt_initial {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem scalar_continuousWithinAt_initial {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) :
     ContinuousWithinAt (fun v => G.flow.scalar v y) (Ico a s) a := by
-  set φ := extChartAt ThreeModel y with hφ
+  set φ := extChartAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel y with hφ
   set W := interior φ.target with hWdef
-  let F : ℝ × ThreeSpace → ℝ := fun z =>
-    DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
+  let F : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → ℝ := fun z =>
+    DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) y
       (metricScalarAt (G.flow.metric z.1)) z.2
   have hF : ContDiffOn ℝ ∞ F (Ico a s ×ˢ W) :=
-    scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn _ y
+    DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn _ y
       (G.chartGramFamilySmoothWithinOn_Ico y)
   have hW : W = φ.target := (isOpen_extChartAt_target y).interior_eq
   have hya : (a, φ y) ∈ Ico a s ×ˢ W :=
     ⟨⟨le_rfl, G.lt⟩, by rw [hW]; exact mem_extChartAt_target y⟩
   have hfun : (fun v => G.flow.scalar v y) = fun v => F (v, φ y) := by
     funext v
-    exact (DifferentialGeometry.Tensor.Coordinates.scalarOnE_extChartAt y _
+    exact (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_extChartAt y _
       (mem_extChartAt_source y)).symm
   rw [hfun]
   have hpair : ContinuousWithinAt (fun v : ℝ => (v, φ y)) (Ico a s) a :=
@@ -143,7 +142,7 @@ theorem scalar_continuousWithinAt_initial {P : OrientedThreeStage.{u}} {a s : �
   exact ContinuousWithinAt.comp (g := F) (f := fun v : ℝ => (v, φ y))
     (hF.continuousOn.continuousWithinAt hya) hpair hmaps
 
-theorem incoming_scalar_backward_barrier_Ico {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem incoming_scalar_backward_barrier_Ico {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (y : P.Carrier) {θ : ℝ → ℝ} {C : ℝ} (hC : 0 < C)
     (hP2 : ∀ t ∈ Ioo a s, θ t < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
@@ -157,7 +156,7 @@ theorem incoming_scalar_backward_barrier_Ico {P : OrientedThreeStage.{u}} {a s :
   · have hmem : Ico c s ∈ 𝓝[>] c :=
       mem_of_superset (Ioo_mem_nhdsGT hcs) Ioo_subset_Ico_self
     have hT : Tendsto (fun v => G.flow.scalar v y) (𝓝[>] c) (𝓝 (G.flow.scalar c y)) :=
-      ((OrientedThreeStage.IncomingSlab.continuousWithinAt_scalar_time G y ⟨hac, hcs⟩).mono (Ico_subset_Ico_left hac)).tendsto.mono_left
+      ((DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.continuousWithinAt_scalar_time G y ⟨hac, hcs⟩).mono (Ico_subset_Ico_left hac)).tendsto.mono_left
         (nhdsWithin_le_of_mem hmem)
     have hψ : Tendsto (fun v => (β - 2 * C * (σ0 + (s - v)))⁻¹) (𝓝[>] c)
         (𝓝 ((β - 2 * C * (σ0 + (s - c)))⁻¹)) := by

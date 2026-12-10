@@ -11,12 +11,12 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.De
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.LorentzAveraging
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful LorentzExtremal
+open DifferentialGeometry.Hyperbolic
 
 variable {n : ℕ}
 
@@ -25,7 +25,7 @@ def timelikeCone : Set (LorVec n) :=
 
 theorem isOpen_timelikeCone : IsOpen (timelikeCone (n := n)) :=
   (isOpen_lt continuous_const (continuous_apply (Sum.inr 0))).inter
-    (isOpen_lt HyperbolicGeometry.continuous_lorB_self continuous_const)
+    (isOpen_lt LorentzModel.continuous_lorB_self continuous_const)
 
 protected def normalize (v : LorVec n) (hv : v ∈ timelikeCone) : HUpper n where
   val := (Real.sqrt (-lorB v v))⁻¹ • v
@@ -44,7 +44,7 @@ protected def normalize (v : LorVec n) (hv : v ∈ timelikeCone) : HUpper n wher
     exact mul_pos (inv_pos.mpr (Real.sqrt_pos.mpr (neg_pos.mpr hv.2))) hv.1
 
 theorem normalize_rescale (v : LorVec n) (hv : v ∈ timelikeCone) :
-    Real.sqrt (-lorB v v) • (LorentzAveraging.normalize v hv).val = v := by
+    Real.sqrt (-lorB v v) • (LorentzModel.normalize v hv).val = v := by
   change Real.sqrt (-lorB v v) • ((Real.sqrt (-lorB v v))⁻¹ • v) = v
   rw [smul_smul, mul_inv_cancel₀ (Real.sqrt_pos.mpr (neg_pos.mpr hv.2)).ne', one_smul]
 
@@ -61,7 +61,7 @@ theorem smul_val_mem_timelikeCone (p : HUpper n) {a : ℝ} (ha : 0 < a) :
 
 theorem normalize_smul_val (p : HUpper n) {a : ℝ} (ha : 0 < a)
     (hv : a • p.val ∈ timelikeCone) :
-    LorentzAveraging.normalize (a • p.val) hv = p := by
+    LorentzModel.normalize (a • p.val) hv = p := by
   apply HUpper.ext
   change (Real.sqrt (-lorB (a • p.val) (a • p.val)))⁻¹ • (a • p.val) = p.val
   have he : -lorB (a • p.val) (a • p.val) = a ^ 2 := by
@@ -70,19 +70,19 @@ theorem normalize_smul_val (p : HUpper n) {a : ℝ} (ha : 0 < a)
   rw [he, Real.sqrt_sq ha.le, smul_smul, inv_mul_cancel₀ ha.ne', one_smul]
 
 theorem continuous_normalize :
-    Continuous (fun v : timelikeCone (n := n) => LorentzAveraging.normalize v.val v.property) := by
-  apply StratumDeformation.continuous_of_val
+    Continuous (fun v : timelikeCone (n := n) => LorentzModel.normalize v.val v.property) := by
+  apply Orbifolds.continuous_of_val
   have hc : Continuous (fun v : timelikeCone (n := n) => -lorB v.val v.val) :=
-    (HyperbolicGeometry.continuous_lorB_self.comp continuous_subtype_val).neg
+    (LorentzModel.continuous_lorB_self.comp continuous_subtype_val).neg
   exact (hc.sqrt.inv₀ (fun v => (Real.sqrt_pos.mpr (neg_pos.mpr v.property.2)).ne')).smul
     continuous_subtype_val
 
 def normalizeOrBase (v : LorVec n) : HUpper n := by
   classical
-  exact if hv : v ∈ timelikeCone then LorentzAveraging.normalize v hv else basepointH
+  exact if hv : v ∈ timelikeCone then LorentzModel.normalize v hv else basepointH
 
 theorem normalizeOrBase_eq (v : LorVec n) (hv : v ∈ timelikeCone) :
-    normalizeOrBase v = LorentzAveraging.normalize v hv := dite_eq_left hv
+    normalizeOrBase v = LorentzModel.normalize v hv := dite_eq_left hv
 
 theorem continuousAt_normalizeOrBase {v : LorVec n} (hv : v ∈ timelikeCone) :
     ContinuousAt normalizeOrBase v := by
@@ -198,4 +198,4 @@ theorem finsum_mem_timelikeCone {ι : Type*} (a : ι → ℝ) (p : ι → HUpper
     (show Function.support a ⊆ ↑hfin.toFinset from fun i hi => hfin.mem_toFinset.mpr hi)] at hpos
   exact sum_mem_timelikeCone _ a p (fun i _ => ha i) hpos
 
-end DifferentialGeometry.LorentzAveraging
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel

@@ -14,7 +14,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open Connection Curvature Operator
+open Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -59,20 +59,20 @@ theorem exists_solitonModelCovering_of_isGaussianGradientRicciSoliton
   let fShift : C^∞⟮I, M; Real⟯ :=
     f + ContMDiffMap.const (I := I)
       (I' := modelWithCornersSelf Real Real) (M := M) (n := ∞) b
-  have hmetric' : Diffeomorph.pullbackMetricCross euclideanMetric Ψ = g := by
+  have hmetric' : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric Ψ = g := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    have hxy := Diffeomorph.pullbackMetricCross_inner euclideanMetric Ψ x v w
+    have hxy := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner euclideanMetric Ψ x v w
     rw [hmetric] at hxy
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     simpa only [scaleMetric_inner, one_mul] using hxy.symm
   have hpull : localPullMetric g Ψ.symm Ψ.symm.isLocalDiffeomorph =
       euclideanMetric := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [localPullMetric_inner]
-    have hxy := Diffeomorph.pullbackMetricCross_inner g Ψ.symm x v w
-    rw [Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hmetric'] at hxy
+    have hxy := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g Ψ.symm x v w
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hmetric'] at hxy
     exact hxy.symm
   have hshift : normalizedGradientRicciSoliton (I := I) g fShift := by
     apply normalizedGradientRicciSoliton_of_surjective_localPullMetric
@@ -98,8 +98,8 @@ theorem exists_solitonModelCovering_of_isGaussianGradientRicciSoliton
     Ψ.symm.isLocalDiffeomorph, Ψ.symm.surjective,
     diffeomorph_isCoveringMap Ψ.symm, ?_, ?_⟩
   · intro x v w
-    have hxy := Diffeomorph.pullbackMetricCross_inner g Ψ.symm x v w
-    rw [Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hmetric'] at hxy
+    have hxy := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g Ψ.symm x v w
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hmetric'] at hxy
     simpa only [cover] using hxy
   · intro x
     have hx := congrArg (fun q : C^∞⟮I, M; Real⟯ => q (Ψ.symm x)) hpotential

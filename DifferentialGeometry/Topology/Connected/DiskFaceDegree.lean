@@ -70,17 +70,17 @@ theorem disk_face_count_torus_of_boundary_equiv (φ : Y ≃ₜ Circle × Circle)
 
 end Degree
 
-namespace Manifold.OneManifold
+namespace Connected
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (EuclideanHalfSpace 1) M] [IsManifold (𝓡∂ 1) ∞ M]
 
 theorem base_components :
     Finite (ConnectedComponents M) ∧ ∀ x : M,
-      Nonempty (componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) ∨
-        Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ componentOpens x) :=
-  finite_connectedComponents_and_Icc_or_circle
+      Nonempty (DifferentialGeometry.Topology.Manifold.OneManifold.componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) ∨
+        Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ DifferentialGeometry.Topology.Manifold.OneManifold.componentOpens x) :=
+  DifferentialGeometry.Topology.Manifold.OneManifold.finite_connectedComponents_and_Icc_or_circle
 
-end Manifold.OneManifold
+end Connected
 
 end DifferentialGeometry.Topology

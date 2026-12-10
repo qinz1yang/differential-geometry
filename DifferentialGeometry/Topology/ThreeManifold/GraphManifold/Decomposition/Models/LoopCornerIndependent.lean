@@ -7,8 +7,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set Function Filter Metric Manifold DifferentialGeometry
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 

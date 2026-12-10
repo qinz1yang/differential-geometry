@@ -32,8 +32,8 @@ def diskMapMetricVariationDensity (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, 
     deriv (fun r => (G r).inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I)) t) / 2
 
 theorem contDiffOn_metricFamilyDiskPairing
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {T : Set ℝ} (hT : IsOpen T) (hTD : T ⊆ D.regular)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {T : Set ℝ} (hT : IsOpen T) (hTD : T ⊆ D.regular)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) (v w : ℂ) :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℂ =>
@@ -49,8 +49,8 @@ theorem contDiffOn_metricFamilyDiskPairing
   exact h.contDiffAt.contDiffWithinAt
 
 theorem hasDerivAt_diskMapAreaDensity_metric
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {U : ℂ → M} {z : ℂ} (hconf : DiskMapConformalAt (G t) U z) :
     HasDerivAt (fun r => riemannianAreaDensity (G r) U z) (diskMapMetricVariationDensity G t U z) t := by
   have hpair (v w : TangentSpace 𝓘(ℝ, E) (U z)) :=
@@ -58,8 +58,8 @@ theorem hasDerivAt_diskMapAreaDensity_metric
   exact hasDerivAt_tangentTwoJacobian_at_conformal (hpair _ _) (hpair _ _) (hpair _ _) hconf.1 hconf.2
 
 theorem contDiffOn_diskMapMetricVariationDensity
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) :
     ContDiffOn ℝ ∞ (diskMapMetricVariationDensity G t U) s := by
@@ -106,7 +106,6 @@ section
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry MeasureTheory Filter
-open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry

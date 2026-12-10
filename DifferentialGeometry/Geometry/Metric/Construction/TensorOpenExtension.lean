@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-open Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_tensor0SField_eqOn_openSubtype (s : ℕ)
     (U : TopologicalSpace.Opens M) {K : Set M} (hK : IsCompact K) (hKU : K ⊆ U)
-    (A : Tensor0SField (I := I) (M := U) (n := ∞) s) :
-    ∃ B : Tensor0SField (I := I) (M := M) (n := ∞) s,
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := U) (n := ∞) s) :
+    ∃ B : Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) s,
       ∀ x : U, (x : M) ∈ K → ∀ v : Fin s → TangentSpace I x, B (x : M) v = A x v := by
   classical
   let l (x : M) : Tensor0SSpace s I x :=

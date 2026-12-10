@@ -9,20 +9,21 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem scalar_deriv_le_of_good_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (y : (H.stageAt σ).Carrier) (R L : ℝ)
     (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
@@ -67,9 +68,9 @@ theorem scalar_deriv_le_of_good_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R) :=
-    (edist_stage_eq j hact τ _ xm _ x hs hxm).trans_le hd
+    (LongTime.Local.edist_stage_eq j hact τ _ xm _ x hs hxm).trans_le hd
   have hRm : Cg * R ≤ metricScalarAt (H.stageMetric (H.activeStage τI) τI) xm :=
-    hR.trans_eq (scalar_stage_eq j hact τ xm x hxm).symm
+    hR.trans_eq (LongTime.Local.scalar_stage_eq j hact τ xm x hxm).symm
   have htv : H.time (H.activeStage τI) < (τI : ℝ) := by
     rw [hact]
     exact hτ1
@@ -87,6 +88,6 @@ theorem scalar_deriv_le_of_good_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
     exact h
   exact aux hact xm hxm hctl
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

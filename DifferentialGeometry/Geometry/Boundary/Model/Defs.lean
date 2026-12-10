@@ -17,10 +17,10 @@ noncomputable section
 open Set Function Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Geometry.Boundary.Model
+
+
+
 
 universe uE uH
 
@@ -119,7 +119,7 @@ abbrev boundaryModel
 
 end HasSmoothBoundary
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Boundary.Model

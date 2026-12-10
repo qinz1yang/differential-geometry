@@ -18,7 +18,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Spectral
 open scoped _root_.Manifold ContDiff BigOperators
@@ -47,11 +47,11 @@ def hamiltonBlockExactEvolution
   hamiltonBlockPreSquare K P M U W
 
 def hamiltonShiftedM
-    (clock : HarnackClock) (M Ric : Idx -> Idx -> Real) : Idx -> Idx -> Real :=
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (M Ric : Idx -> Idx -> Real) : Idx -> Idx -> Real :=
   fun a b => M a b + (1 / (2 * clock.elapsed) : Real) * Ric a b
 
 def hamiltonShiftedBlockQuadratic
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
     (M Ric : Idx -> Idx -> Real)
@@ -77,7 +77,7 @@ def hamiltonCoordinateTwoForm
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
-    (U : HamiltonHarnackTwoForm (TangentSpace I x))
+    (U : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x))
     (a b : Idx) : Real :=
   U (vec2 (I := I) (basis a) (basis b))
 

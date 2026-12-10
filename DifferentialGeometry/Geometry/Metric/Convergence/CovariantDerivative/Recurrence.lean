@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -17,9 +16,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Analysis.Estimates.IteratedCovariant
 
 open scoped Manifold ContDiff BigOperators
 
@@ -905,17 +904,17 @@ theorem christoffel_difference_contraction_eq_of_levi_civita {u : Set M} (hu : I
           (fun z => christoffelSymbolInFrame covH frame hframe z)
           (frameComp0S (I := I) (metricTensorField (I := I) g) frame) 1 y
           (fun j => idx (P j)) =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 covH S
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 covH S
           (metricTensorField (I := I) g) y
           (fun q : Fin 2 => if q = 0 then frame (idx (P 1)) y else frame (idx (P 2)) y) := by
     intro P S hS
     rw [iterCovComp_eq_iterCov gRef (metricTensorField (I := I) g) frame hframe hu 1 hy
       (fun j => idx (P j))]
-    rw [show iterCov (I := I) gRef 2 (metricTensorField (I := I) g) 1 =
-        covStep (I := I) gRef 2 (metricTensorField (I := I) g) from rfl]
-    rw [covStep_apply]
+    rw [show Convergence.CovariantDerivative.iterCov (I := I) gRef 2 (metricTensorField (I := I) g) 1 =
+        Convergence.CovariantDerivative.covStep (I := I) gRef 2 (metricTensorField (I := I) g) from rfl]
+    rw [Convergence.CovariantDerivative.covStep_apply]
     rw [frameTuple_eq_cons, ← hS]
-    rw [totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    rw [TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       2 covH S (metricTensorField (I := I) g) y _]
     congr 1
     funext q
@@ -926,7 +925,7 @@ theorem christoffel_difference_contraction_eq_of_levi_civita {u : Set M} (hu : I
       have hq' : q' = 0 := Subsingleton.elim q' 0
       rw [hq']
       rfl
-  have hK := Tensor0SBundle.koszul_difference (I := I) covG covH g
+  have hK := LeviCivita.Koszul.koszul_difference (I := I) covG covH g
     (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) g)
     ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree

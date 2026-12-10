@@ -182,6 +182,6 @@ theorem flow_neg_apply {M : Type*} [TopologicalSpace M]
     {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
     (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) (t : ℝ) (q : M) :
     Φ (-t) (Φ t q) = q := by
-  rw [← hΦadd, neg_add_cancel, DifferentialGeometry.Geometry.Manifold.flow_zero hΦadd]
+  rw [← hΦadd, neg_add_cancel, DifferentialGeometry.Topology.Diffeomorph.flow_zero hΦadd]
 
 end Diffeomorph

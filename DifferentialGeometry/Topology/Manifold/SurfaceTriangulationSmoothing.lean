@@ -37,7 +37,7 @@ theorem exists_diffeomorph_of_planar_triangulation
   have hgΩ : IsLocalDiffeomorphOn 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g
       (a.symm '' interior K.space)ᶜ := by
     intro x
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ (hout x)
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ (hout x)
     filter_upwards [hL.isClosed.isOpen_compl.mem_nhds (fun hxL => x.property (hLΩ hxL))] with y hy
     exact hgout hy
   let F := {s : K.faces // s.val.card = 3}

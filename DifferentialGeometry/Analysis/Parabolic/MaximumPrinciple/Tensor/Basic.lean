@@ -28,7 +28,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -135,11 +135,11 @@ theorem tensorBarrierSec_apply
   change
     (S t x (vec2 (I := I) v w) +
         (epsilon * (delta + t - t0)) *
-          (Tensor0SBundle.metricTensorField (I := I) (G t) x)
+          (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (G t) x)
             (vec2 (I := I) v w)) =
       S t x (vec2 (I := I) v w) +
         epsilon * (delta + t - t0) * (G t).inner x v w
-  rw [Tensor0SBundle.metricTensorField_apply]
+  rw [DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply]
   have h0 : vec2 (I := I) v w 0 = v := by
     simp [DifferentialGeometry.Geometry.Curvature.vec2]
   have h1 : vec2 (I := I) v w 1 = w := by
@@ -375,13 +375,13 @@ theorem metricFamQuadCont
       Continuous (fun q : {t : Real // t ∈ K} × TangentBundle I M =>
         TotalSpace.mk' (Tensor0SModel 2 Real E)
           (E := fun x : M => Tensor0SSpace 2 I x) q.2.proj
-          (metricTensorField (I := I) (G q.1.1) q.2.proj))) :
+          (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (G q.1.1) q.2.proj))) :
     Continuous (metricBundleQuad (I := I) (M := M) G K) := by
   let b : ({t : Real // t ∈ K} × TangentBundle I M) -> M := fun q => q.2.proj
   let T : (q : {t : Real // t ∈ K} × TangentBundle I M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 (b q) :=
-    fun q => metricTensorField (I := I) (G q.1.1) (b q)
+    fun q => DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (G q.1.1) (b q)
   let v : Fin 2 -> (q : {t : Real // t ∈ K} × TangentBundle I M) ->
       TangentSpace I (b q) :=
     fun _ q => q.2.2
@@ -399,7 +399,7 @@ theorem metricFamQuadCont
     simpa [b, v] using (continuous_snd :
       Continuous (fun q : {t : Real // t ∈ K} × TangentBundle I M =>
         (q.2 : TangentBundle I M)))
-  have hEval := TensorMultilinear.continuous_section_apply_base
+  have hEval := Multilinear.Bundle.continuous_section_apply_base
     (𝕜 := Real) (I := I) (M := M)
     (P := {t : Real // t ∈ K} × TangentBundle I M) (n := 2)
     b hb T hT v hv
@@ -437,7 +437,7 @@ theorem tensorQuadCont
     simpa [b, v] using (continuous_snd :
       Continuous (fun q : {t : Real // t ∈ K} × TangentBundle I M =>
         (q.2 : TangentBundle I M)))
-  have hEval := TensorMultilinear.continuous_section_apply_base
+  have hEval := Multilinear.Bundle.continuous_section_apply_base
     (𝕜 := Real) (I := I) (M := M)
     (P := {t : Real // t ∈ K} × TangentBundle I M) (n := 2)
     b hb T hT v hv

@@ -29,7 +29,7 @@ universe u
 
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
-namespace SimplicialComplex
+namespace TetraFaces
 
 variable {K : Geometry.SimplicialComplex ℝ Ea}
 
@@ -82,7 +82,7 @@ theorem not_incident_of_notMem_right {e s : Finset Ea} (hs : s ∈ K.faces)
   rw [Finset.coe_singleton, convexHull_singleton] at h''
   exact hxu h''
 
-end SimplicialComplex
+end TetraFaces
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 : LocallyFinitePLPieceIn Ea 3 M U}

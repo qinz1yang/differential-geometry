@@ -13,16 +13,15 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -45,10 +44,10 @@ theorem metricCPConvergenceOn_zero_of_one {X : Type*} [TopologicalSpace X] [Char
   intro epsilon hepsilon
   obtain ⟨i0, hi0⟩ := hconv (epsilon / 2) (half_pos hepsilon)
   refine ⟨i0, fun i hi => lt_of_le_of_lt ?_ (half_lt_self hepsilon)⟩
-  apply metricDerivNormSupOn_le_of_forall D 0 (hSeq i) hInf hInf
+  apply DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall D 0 (hSeq i) hInf hInf
     (epsilon / 2) (half_pos hepsilon).le
   intro a ha x hx
-  exact (derivNorm_le_sup hD (by omega : a ≤ 1) (hSeq i) hInf hInf hx).trans (hi0 i hi).le
+  exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hD (by omega : a ≤ 1) (hSeq i) hInf hInf hx).trans (hi0 i hi).le
 
 theorem eventually_pushed_field_collar_margin
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
@@ -156,11 +155,11 @@ theorem eventually_pushed_field_collar_margin
   exact ⟨hi q hq, hi' q hq⟩
 
 theorem real_inwardMinimizingDirections_one {v : TangentSpace 𝓘(ℝ, ℝ) (1 : ℝ)}
-    (hv : v ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) Geodesic.isMetricNorm_euclideanMetric 0 1) :
+    (hv : v ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) Convergence.isMetricNorm_euclideanMetric 0 1) :
     (v : ℝ) = -1 := by
   obtain ⟨hunit, hend⟩ := hv
   let g := euclideanMetric (E := ℝ)
-  let γ : ℝ → ℝ := intrinsicGeodesic g Geodesic.isMetricNorm_euclideanMetric (1 : ℝ) v
+  let γ : ℝ → ℝ := intrinsicGeodesic g Convergence.isMetricNorm_euclideanMetric (1 : ℝ) v
   let x : ℝ := v
   have hpm : x = 1 ∨ x = -1 := by
     have h : inner ℝ x x = 1 := hunit
@@ -172,22 +171,22 @@ theorem real_inwardMinimizingDirections_one {v : TangentSpace 𝓘(ℝ, ℝ) (1 
     rw [hunit, Real.sqrt_one]
   have hbound : ∀ t ∈ Icc (0 : ℝ) 1, γ t + t ≤ 1 := by
     intro t ht
-    have h := dist_intrinsicGeodesic_le_mul g Geodesic.isMetricNorm_euclideanMetric (1 : ℝ) v ht.2
+    have h := dist_intrinsicGeodesic_le_mul g Convergence.isMetricNorm_euclideanMetric (1 : ℝ) v ht.2
     rw [hsqrt, one_mul] at h
     change dist (γ t) (γ 1) ≤ 1 - t at h
     have h1 : γ 1 = 0 := hend
     rw [h1, Real.dist_eq, sub_zero] at h
     linarith [le_abs_self (γ t)]
   have hdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) γ 0 :=
-    ((intrinsicGeodesic_contMDiffOn g Geodesic.isMetricNorm_euclideanMetric (1 : ℝ) v).contMDiffAt
+    ((intrinsicGeodesic_contMDiffOn g Convergence.isMetricNorm_euclideanMetric (1 : ℝ) v).contMDiffAt
       univ_mem).mdifferentiableAt one_ne_zero
   have hvel : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) γ 0 : ℝ →L[ℝ] ℝ) 1 = x :=
-    intrinsicGeodesic_mfderiv_zero g Geodesic.isMetricNorm_euclideanMetric (1 : ℝ) v
+    intrinsicGeodesic_mfderiv_zero g Convergence.isMetricNorm_euclideanMetric (1 : ℝ) v
   have hderiv : deriv γ 0 = x := by
     rw [← hvel, mfderiv_eq_fderiv]
     rfl
   have hD : HasDerivAt γ x 0 := hderiv ▸ hdiff.differentiableAt.hasDerivAt
-  have h0 : γ 0 = 1 := intrinsicGeodesic_zero g Geodesic.isMetricNorm_euclideanMetric (1 : ℝ) v
+  have h0 : γ 0 = 1 := intrinsicGeodesic_zero g Convergence.isMetricNorm_euclideanMetric (1 : ℝ) v
   have hslope : Tendsto (slope γ 0) (𝓝[>] 0) (𝓝 x) := by
     have h := hasDerivWithinAt_iff_tendsto_slope.mp (hD.hasDerivWithinAt (s := Ioi 0))
     have hs : Ioi (0 : ℝ) \ {0} = Ioi 0 := sdiff_singleton_eq_self (lt_irrefl (0 : ℝ))
@@ -210,7 +209,7 @@ theorem realOpen_pushed_field_collar_margin :
     ∀ᶠ _i : ℕ in atTop,
       √((euclideanMetric (E := ℝ)).inner (j q) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (j : U → ℝ) q (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (j : U → ℝ) q (1 : ℝ))) ≤ (2 : ℝ) * 1 ∧
-      ∀ w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) Geodesic.isMetricNorm_euclideanMetric (j n) (j q),
+      ∀ w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) Convergence.isMetricNorm_euclideanMetric (j n) (j q),
         (euclideanMetric (E := ℝ)).inner (j q)
           (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (j : U → ℝ) q (1 : ℝ)) w ≤ -(1 / 2) := by
   intro U n q j
@@ -221,9 +220,9 @@ theorem realOpen_pushed_field_collar_margin :
     exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
   have hV : ContinuousOn (fun x : U => (⟨x, (1 : ℝ)⟩ : TangentBundle 𝓘(ℝ, ℝ) U)) {q} :=
     continuousOn_singleton _ _
-  filter_upwards [eventually_pushed_field_collar_margin (M := fun _i : ℕ => ℝ) g Geodesic.isMetricNorm_euclideanMetric U n
+  filter_upwards [eventually_pushed_field_collar_margin (M := fun _i : ℕ => ℝ) g Convergence.isMetricNorm_euclideanMetric U n
     hbuffer (fun _i : ℕ => g.restrictOpen U) (fun _i : ℕ => g)
-    (fun _i : ℕ => Geodesic.isMetricNorm_euclideanMetric) (fun _i : ℕ => j) (fun _i : ℕ => rfl)
+    (fun _i : ℕ => Convergence.isMetricNorm_euclideanMetric) (fun _i : ℕ => j) (fun _i : ℕ => rfl)
     (fun _i x v u => by
       change g.inner (x : ℝ) v u = g.inner (x : ℝ)
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (Subtype.val : U → ℝ) x v)
@@ -231,7 +230,7 @@ theorem realOpen_pushed_field_collar_margin :
       rw [DifferentialGeometry.mfderiv_subtype_val_apply,
         DifferentialGeometry.mfderiv_subtype_val_apply])
     (fun C _hC epsilon hepsilon => ⟨0, fun _i _hi => by
-      rw [metricDerivNormSupOn_self]; exact hepsilon⟩)
+      rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩)
     (C := {q}) isCompact_singleton
     (fun x hx => by rw [mem_singleton_iff] at hx; subst x; norm_num [Metric.mem_ball, n, q])
     (fun x hx => by rw [mem_singleton_iff] at hx; subst x; norm_num [n, q])
@@ -249,4 +248,4 @@ theorem realOpen_pushed_field_collar_margin :
       exact key v hv')] with i hi
   exact hi q (mem_singleton q)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Geodesic.Convergence

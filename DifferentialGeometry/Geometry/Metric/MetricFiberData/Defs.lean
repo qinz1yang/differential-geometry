@@ -12,7 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 @[expose] public section
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric
 
 noncomputable section
 
@@ -421,4 +421,4 @@ end MetricFiberData
 
 end
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Metric

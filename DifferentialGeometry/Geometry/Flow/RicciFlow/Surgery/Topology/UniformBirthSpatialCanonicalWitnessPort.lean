@@ -25,7 +25,6 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -41,7 +40,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
     ∃ εbar : ℝ, 0 < εbar ∧
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
     ∃ Cbirth : ℝ, 1 ≤ Cbirth ∧
-    ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
       (κ ρ C1s C2s : ℝ) (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ) (Q : ℝ),
       0 < κ → 0 < ρ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → 1 ≤ Q →
     ∃ (Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -71,10 +70,10 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
       G.DerivativeBoundBefore Ctime Q s → G.GradientBoundBefore Cgrad Q s →
     ∀ y : (H.toHistory.stageAt t).Carrier,
       Qbirth < metricScalarAt (H.initialMetric (H.toHistory.activeStage t)) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
         ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
   obtain ⟨epsW, hepsW, hclosed⟩ :=
-    ObservedHistory.exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_time.{u}
+    EventData.ObservedHistory.exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_time.{u}
   refine ⟨min coneAccuracy (min epsW
     (min crossingNeckAccuracy.{u} crossingWindowNeckAccuracy.{u})),
     lt_min coneAccuracy_pos (lt_min hepsW
@@ -123,7 +122,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
         H.EventSlabsGradient Cgrad (q n) (H.toHistory.activeStage t)) ∧
       H.NoncollapsedBefore κ ρ (t : ℝ) ∧
       ¬ H.CapWindowPoint records (H.toHistory.activeStage t) y t (D n) (θcap n) ∧
-      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
+      ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
           ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
     intro n
     have hD : 0 < D n := by dsimp [D]; positivity
@@ -163,7 +162,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
     have hGi : G.flow.metric (H.time (H.toHistory.activeStage t)) =
         H.initialMetric (H.toHistory.activeStage t) :=
       (hG _).trans (H.toHistory.stageMetric_initial _)
-    have hbad : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
+    have hbad : ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))
         ε Cbirth (max Cbirth (Cgrad : ℝ)) y, W.capTubeHasNeckChart ε := by
       simpa only [not_exists] using hfail
     have hnot : ¬ H.CapWindowPoint records (H.toHistory.activeStage t) y t (D n) (θcap n) := by
@@ -208,7 +207,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
     hphi hinit hrec hq hbirth hne hpar hscale (fun _ => le_rfl) hpinch hlast hnot
     hεcone hκ hρ hslabs hnc hRscalar hε hεN hεWN id strictMono_id
   have hall' : ∀ T : ℝ, 0 < T →
-      ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R σ T := by
+      EventData.ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R σ T := by
     simpa only [Function.id_comp] using hall
   have hgap : Tendsto (fun n => R (σ n) * ((t (σ n) : ℝ) - (t (σ n) : ℝ)))
       atTop (𝓝 0) := by
@@ -235,7 +234,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
         v hv hvk z hz)
   obtain ⟨i, W, hW⟩ := hev.exists
   have h2 : Cclosed ≤ max Cbirth (Cgrad : ℝ) := hCclosedB.trans (le_max_left _ _)
-  have hout : ∃ Wt : Geometry.Neck.SpatialCanonicalWitness
+  have hout : ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
       ((H (σ (ψ i))).toHistory.stageMetric
         ((H (σ (ψ i))).toHistory.activeStage (t (σ (ψ i)))) (t (σ (ψ i))))
       ε Cbirth (max Cbirth (Cgrad : ℝ)) (y (σ (ψ i))), Wt.capTubeHasNeckChart ε :=

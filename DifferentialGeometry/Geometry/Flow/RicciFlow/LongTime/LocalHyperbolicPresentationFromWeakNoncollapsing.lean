@@ -17,25 +17,25 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Geometry.Hyperbolic
+   DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem defect_pt_eq {A : OrientedThreeStage.{u}} (g : A.Metric) {x y : A.Carrier} (h : x = y)
+theorem defect_pt_eq {A : ThreeManifold.EventData.OrientedThreeStage.{u}} (g : A.Metric) {x y : A.Carrier} (h : x = y)
     (c η : ℝ)
-    (hx : ∀ V : TangentSpace ThreeModel x,
+    (hx : ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
       |2 * c * ricciTensor g x V V + g.inner x V V| ≤ η * g.inner x V V) :
-    ∀ V : TangentSpace ThreeModel y,
+    ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
       |2 * c * ricciTensor g y V V + g.inner y V V| ≤ η * g.inner y V V := by
   subst h
   exact hx
 
 theorem ioo_of_ico {X : Type*} [TopologicalSpace X]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (K : ObservedHistory.{u}) {pp : CutoffParameters}
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (K : EventData.ObservedHistory.{u}) {pp : CutoffParameters}
     (records : ∀ i : Fin K.eventCount, GeometricCutoffRecord K i pp) {t : ℝ}
     (hscale : ∀ i : Fin K.eventCount, K.time i.succ = t →
       ∀ (b : (K.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
@@ -86,8 +86,7 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
@@ -95,14 +94,14 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_local_hyperbolic_presentation_of_weak_noncollapsing {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem exists_local_hyperbolic_presentation_of_weak_noncollapsing {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar F)
     (hLTF03 : ∀ (S : LatePointSequence F) (a v L : ℝ),
       SeedHyperbolicOnFixedBallsSeq Hp hdec hneg S a v L)
     (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
-      2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
+      2 ≤ Hp.parameters.modelOrder ∧ DifferentialGeometry.Geometry.Neck.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε η₀ : ℝ), 0 < R → 0 < ε → 0 < η₀ →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)
         (U : TopologicalSpace.Opens H.Carrier)
@@ -138,7 +137,7 @@ theorem exists_local_hyperbolic_presentation_of_weak_noncollapsing {P : Oriented
             ∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
               (r : ℝ) ∈ Icc t (2 * t) →
               ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-                ∀ V : TangentSpace ThreeModel
+                ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                     ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                       ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
                       (φ p)),

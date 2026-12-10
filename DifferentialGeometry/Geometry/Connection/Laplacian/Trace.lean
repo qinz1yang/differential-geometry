@@ -12,7 +12,7 @@ open Bundle
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Connection
-open HomConnectionGen
+open DifferentialGeometry.Geometry.Connection.HomBundle.General
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -44,7 +44,7 @@ theorem trace_rawBundleEndomorphismConnLap_of_isMetricCompatible
         (fun y => (⟨y, B y⟩ : TotalSpace (F →L[ℝ] F) (fun y => V y →L[ℝ] V y))))
       (y : M) (v : TangentSpace I y) :
       CovariantDerivative.trivial I M ℝ (fun z => φ z (B z)) y v = φ y (D B y v) := by
-    exact mvfderiv_trace_of_isMetricCompatible cov ((hB y).mdifferentiableAt one_ne_zero) v
+    exact TensorNabla.mvfderiv_trace_of_isMetricCompatible cov ((hB y).mdifferentiableAt one_ne_zero) v
   exact (CovariantDerivative.rawBundleConnLap_map D inferInstance
     (CovariantDerivative.trivial I M ℝ) φ hm g A hA x).symm
 

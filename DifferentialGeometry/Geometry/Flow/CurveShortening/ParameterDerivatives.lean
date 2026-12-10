@@ -7,13 +7,13 @@ public section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace CurveMap
+
 
 theorem iterate_ds_eq_weightedDeriv (c : CurveMap M)
     (g : ℝ → SmoothRiemannianMetric I M) (f : ℝ → ℝ → ℝ) (k : ℕ) (t : ℝ) :
@@ -52,5 +52,5 @@ theorem exists_iteratedDeriv_bound_of_iterate_ds (c : CurveMap M)
   obtain ⟨C, hC, hb⟩ := hb
   exact ⟨C, hC, fun p hp => hb ⟨p, hp⟩⟩
 
-end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

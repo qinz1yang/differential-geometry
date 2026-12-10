@@ -9,30 +9,28 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-def SurvAt (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+def SurvAt (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) (s : ℝ) : Prop :=
   ∃ h : j0 ≤ actS K s, ∀ x ∈ B, ∃ z, TrackedAt K h J x z
 
-def DefectAllAt (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+def DefectAllAt (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) (η s : ℝ) : Prop :=
   ∀ (h : j0 ≤ actS K s), ∀ x ∈ B, ∀ z, TrackedAt K h J x z →
-    ∀ V : TangentSpace ThreeModel z, DefectAt K (actS K s) z V η s
+    ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z, DefectAt K (actS K s) z V η s
 
-def WeakAt (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+def WeakAt (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) (η s : ℝ) : Prop :=
   SurvAt K j0 J B s ∧ DefectAllAt K j0 J B η s
 
-theorem defectAt_mono (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
-    (z : (K.stage j).Carrier) (V : TangentSpace ThreeModel z) {η η' : ℝ} (r : ℝ) (h : η ≤ η')
+theorem defectAt_mono (K : EventData.ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
+    (z : (K.stage j).Carrier) (V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z) {η η' : ℝ} (r : ℝ) (h : η ≤ η')
     (hd : DefectAt K j z V η r) : DefectAt K j z V η' r := by
   unfold DefectAt at *
   have hnn : 0 ≤ (K.stageMetric j r).inner z V V := by
@@ -41,13 +39,13 @@ theorem defectAt_mono (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     · exact ((K.stageMetric j r).pos z V hV).le
   exact hd.trans (mul_le_mul_of_nonneg_right h hnn)
 
-theorem weak_of_strong (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem weak_of_strong (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η : ℝ} (hη : 0 ≤ η) (s : ℝ)
     (h : WeakAt K j0 J B (η / 2) s) : WeakAt K j0 J B η s :=
   ⟨h.1, fun hle x hx z hz V =>
     defectAt_mono K _ z V s (by linarith) (h.2 hle x hx z hz V)⟩
 
-theorem survAt_of_actS_eq (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem survAt_of_actS_eq (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {r s : ℝ} (hact : actS K r = actS K s)
     (h : SurvAt K j0 J B r) : SurvAt K j0 J B s := by
   unfold SurvAt at *
@@ -55,15 +53,15 @@ theorem survAt_of_actS_eq (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)
   subst hact
   exact h
 
-theorem defectAllAt_transport (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem defectAllAt_transport (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η r : ℝ} {j : Fin (K.eventCount + 1)}
     (hact : actS K r = j) (hr : DefectAllAt K j0 J B η r) :
     ∀ (h : j0 ≤ j), ∀ x ∈ B, ∀ z : (K.stage j).Carrier, TrackedAt K h J x z →
-      ∀ V : TangentSpace ThreeModel z, DefectAt K j z V η r := by
+      ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z, DefectAt K j z V η r := by
   subst hact
   exact hr
 
-theorem weak_closed_regular (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem weak_closed_regular (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) (η : ℝ) {t s : ℝ} (ht0 : 0 ≤ t) (hts : t < s)
     (hs : s ≤ K.horizon) {ε : ℝ} (hε : 0 < ε)
     (hact : ∀ r ∈ Icc (s - ε) s, actS K r = actS K s)

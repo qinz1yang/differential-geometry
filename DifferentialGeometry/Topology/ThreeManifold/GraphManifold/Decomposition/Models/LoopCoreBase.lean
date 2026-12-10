@@ -8,8 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.Immersion
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set Function Metric Manifold DifferentialGeometry
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -25,7 +24,7 @@ def loopCoreBaseCircle (θ : Circle) : loopCircleBase :=
     nlinarith [hs]⟩
 
 private def coreBaseInverse (z : loopCircleBase) : Circle :=
-  unitOf (modelPlaneComplex z.val)
+  unitOf (SolidTorus.modelPlaneComplex z.val)
 
 theorem loopCoreBaseCircle_norm (θ : Circle) : ‖(loopCoreBaseCircle θ).val‖ ^ 2 = 1 / 8 := by
   have hr : (0 : ℝ) < coreBaseRadius := Real.sqrt_pos.mpr (by norm_num)
@@ -40,14 +39,14 @@ theorem loopCoreBaseCircle_smooth : ContMDiff (𝓡 1) (𝓡 2) ∞ loopCoreBase
   have hr : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun _ : Circle => coreBaseRadius) :=
     contMDiff_const
   exact hr.smul
-    (modelPlaneComplex.symm.toContinuousLinearEquiv.contDiff.contMDiff.comp
+    (SolidTorus.modelPlaneComplex.symm.toContinuousLinearEquiv.contDiff.contMDiff.comp
       contMDiff_circle_coe)
 
 theorem loopCoreBaseCircle_embedding : IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ loopCoreBaseCircle := by
   have hi (θ : Circle) : coreBaseInverse (loopCoreBaseCircle θ) = θ := by
     have hr : (0 : ℝ) < coreBaseRadius := Real.sqrt_pos.mpr (by norm_num)
-    change unitOf (modelPlaneComplex (coreBaseRadius • planeOfCircle θ)) = θ
-    rw [map_smul, modelPlaneComplex, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
+    change unitOf (SolidTorus.modelPlaneComplex (coreBaseRadius • planeOfCircle θ)) = θ
+    rw [map_smul, SolidTorus.modelPlaneComplex, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
     exact unitOf_smul hr θ
   have hc : coreBaseInverse ∘ loopCoreBaseCircle = id := funext hi
   have hinj : Injective loopCoreBaseCircle := by
@@ -58,16 +57,16 @@ theorem loopCoreBaseCircle_embedding : IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ l
     (by simp) loopCoreBaseCircle_smooth ?_,
     loopCoreBaseCircle_smooth.continuous.isClosedEmbedding hinj |>.isEmbedding⟩
   intro θ
-  have hne : modelPlaneComplex (loopCoreBaseCircle θ).val ≠ 0 := by
-    rw [← modelPlaneComplex.map_zero]
-    apply modelPlaneComplex.injective.ne
+  have hne : SolidTorus.modelPlaneComplex (loopCoreBaseCircle θ).val ≠ 0 := by
+    rw [← SolidTorus.modelPlaneComplex.map_zero]
+    apply SolidTorus.modelPlaneComplex.injective.ne
     have hn := loopCoreBaseCircle_norm θ
     intro hz
     rw [hz, norm_zero] at hn
     norm_num at hn
   have hzSmooth : ContMDiff (𝓡 2) 𝓘(ℝ, ℂ) ∞
-      (fun z : loopCircleBase => modelPlaneComplex z.val) :=
-    modelPlaneComplex.toContinuousLinearEquiv.contDiff.contMDiff.comp contMDiff_subtype_val
+      (fun z : loopCircleBase => SolidTorus.modelPlaneComplex z.val) :=
+    SolidTorus.modelPlaneComplex.toContinuousLinearEquiv.contDiff.contMDiff.comp contMDiff_subtype_val
   have hd : ContMDiffAt (𝓡 2) (𝓡 1) ∞ coreBaseInverse (loopCoreBaseCircle θ) :=
     (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hne)).comp
       (loopCoreBaseCircle θ) hzSmooth.contMDiffAt
@@ -88,12 +87,12 @@ theorem loopCoreBaseCircle_image : Subtype.val '' Set.range loopCoreBaseCircle =
       have hs : coreBaseRadius ^ 2 = 1 / 8 := Real.sq_sqrt (by norm_num)
       change ‖z‖ ^ 2 = 1 / 8 at hz
       nlinarith [norm_nonneg z]
-    refine ⟨loopCoreBaseCircle (unitOf (modelPlaneComplex z)), mem_range_self _, ?_⟩
-    change coreBaseRadius • planeOfCircle (unitOf (modelPlaneComplex z)) = z
-    apply modelPlaneComplex.injective
-    rw [map_smul, modelPlaneComplex, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
-    rw [← hn, ← modelPlaneComplex.norm_map]
-    exact norm_smul_unitOf (modelPlaneComplex z)
+    refine ⟨loopCoreBaseCircle (unitOf (SolidTorus.modelPlaneComplex z)), mem_range_self _, ?_⟩
+    change coreBaseRadius • planeOfCircle (unitOf (SolidTorus.modelPlaneComplex z)) = z
+    apply SolidTorus.modelPlaneComplex.injective
+    rw [map_smul, SolidTorus.modelPlaneComplex, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
+    rw [← hn, ← SolidTorus.modelPlaneComplex.norm_map]
+    exact norm_smul_unitOf (SolidTorus.modelPlaneComplex z)
 
 theorem loopComplementFace_projection :
     loopComplementFace = loopCircleLift (Set.range loopCoreBaseCircle) := by
@@ -110,14 +109,14 @@ theorem loopComplementFace_projection :
     refine ⟨loopCircleCoordinates.symm p, ⟨?_, trivial⟩,
       loopCircleCoordinates.right_inv hne⟩
     rw [loopCircleCoordinates_inverse]
-    change ‖modelPlaneComplex.symm (sphereSecond p)‖ ^ 2 = 1 / 8
-    rw [modelPlaneComplex.symm.norm_map, norm_sphereSecond_sq_eq, hp]
+    change ‖SolidTorus.modelPlaneComplex.symm (sphereSecond p)‖ ^ 2 = 1 / 8
+    rw [SolidTorus.modelPlaneComplex.symm.norm_map, norm_sphereSecond_sq_eq, hp]
     norm_num
   · rintro ⟨⟨z, θ⟩, hz, rfl⟩
     have hnorm : ‖z‖ ^ 2 = 1 / 8 := hz.1
     have hs : ‖z‖ < 1 := by nlinarith [norm_nonneg z]
     have hh := norm_sphereSecond_sq_eq (loopCircleCoordinates (z, θ))
-    rw [loopCircleCoordinates_second (p := (z, θ)) hs, modelPlaneComplex.norm_map] at hh
+    rw [loopCircleCoordinates_second (p := (z, θ)) hs, SolidTorus.modelPlaneComplex.norm_map] at hh
     change cliffordHeight (loopCircleCoordinates (z, θ)) = 3 / 4
     dsimp only [Prod.fst] at hh
     linarith

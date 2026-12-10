@@ -15,7 +15,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -26,20 +25,20 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem integrableOn_inner_lVelocity_lRegularizedCurve
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (g : SmoothRiemannianMetric I M)
     {a b : Real} (hdom : Icc a b ⊆ lRegularizedDomain S D T x Z) :
     IntegrableOn (fun s ↦ g.inner (lRegularizedCurve S D T x Z s)
-      (lVelocity (I := I) (lRegularizedCurve S D T x Z) s)
-      (lVelocity (I := I) (lRegularizedCurve S D T x Z) s)) (Icc a b) := by
-  apply Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) s)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) s)) (Icc a b) := by
+  apply DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
   intro s hs
   have hpair : ContMDiffAt 𝓘(Real, Real) (𝓘(Real, E).prod 𝓘(Real, Real)) ∞
       ((fun r : Real ↦ (Z, r)) : Real → E × Real) s :=
@@ -47,12 +46,12 @@ theorem integrableOn_inner_lVelocity_lRegularizedCurve
   exact (((lRegularizedCurve_smooth S hS T x (hdom hs)).comp s hpair).of_le
     (by norm_num)).contMDiffWithinAt
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem intervalIntegrable_lRegularizedSpeedSq_lRegularizedCurve
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {B : Real}
     (hB : 0 < B) (hdom : B ∈ lRegularizedDomain S D T x Z) :
@@ -70,12 +69,12 @@ theorem intervalIntegrable_lRegularizedSpeedSq_lRegularizedCurve
     simpa only [Set.uIcc_of_le hB.le] using hcontinuous
   simpa only [alpha] using hcontinuous'.intervalIntegrable
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {B : Real}
     (hB : 0 < B) (hdom : B ∈ lRegularizedDomain S D T x Z) :

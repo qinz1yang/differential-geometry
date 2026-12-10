@@ -50,8 +50,8 @@ section MoveLocalVolumeRescaledCubes
 
 open Set Metric Filter Real
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation
 namespace DifferentialGeometry.Geometry.Collapse
 universe u v
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -198,7 +198,7 @@ theorem exists_uniform_rescaled_volume_cubes_of_dimH_gt_two
       (fun R => 4 * (2 : ℝ) ^ 2 * Real.sqrt (Module.finrank ℝ E) * Real.sinh (2 * R))
       (fun R hR => by positivity)
       (fun R hR η hη _ =>
-        DifferentialGeometry.Geometry.Riemannian.VolumeComparison.eventually_rescaled_ceil_nets
+        DifferentialGeometry.Geometry.Comparison.Volume.eventually_rescaled_ceil_nets
           (mX := mZ) g hmetric p hρ hL hsec R hR η hη)
     rwa [hdim, Nat.cast_ofNat] at h
   have : CompleteSpace Y := hconv.complete_space
@@ -217,12 +217,11 @@ end MoveLocalVolumeRescaledCubes
 section MoveSmallZeroRows
 
 open DifferentialGeometry DifferentialGeometry.Manifold
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.MetricSmoothing DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry Set Filter Bundle
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.Approximation Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -261,13 +260,13 @@ theorem finite_joint_zero_compactness_smallSources
          IsRiemannianManifold I3 N) ∧
         (∀ (x : N) (v w : TangentSpace I3 x), 0 ≤ G.sectionalCurvature x v w) ∧
         PointedGHConverges (fun j => p (k j)) q ∧
-        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
           (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
-            Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
+            Nonempty (@KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
         ∃ (Ns : Type) (_modelTopology : TopologicalSpace Ns) (_modelCharts : ChartedSpace E3 Ns)
           (_modelSmooth : IsManifold I3 ∞ Ns) (_modelHomeomorph : Ns ≃ₜ N),
         ∀ᶠ j in atTop,
-          Nonempty (@KleinerLottApprox (X (k j)) C
+          Nonempty (@KleinerLottApproximation.KleinerLottApprox (X (k j)) C
             ((mX (k j)).rescale R⁻¹ (inv_pos.mpr hR)) mC (p (k j)) o δ) ∧
           (letI _sourceRescaled := (mX (k j)).rescale R⁻¹ (inv_pos.mpr hR)
           let gR := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (g (k j))
@@ -316,7 +315,7 @@ theorem finite_joint_zero_compactness_smallSources
   let pY := fun i => (S i).diffeo.symm (p i)
   have hm : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b) :=
     fun i => (S i).metric_aligned (g i) (hmetric i)
-  have hvY : ∀ᶠ i in atTop, ENNReal.ofReal v ≤ ballVolume (gY i) (pY i) r := by
+  have hvY : ∀ᶠ i in atTop, ENNReal.ofReal v ≤ DifferentialGeometry.Geometry.Measure.ballVolume (gY i) (pY i) r := by
     filter_upwards [hvol] with i hi
     rw [smallModel_ballVolume, Diffeomorph.apply_symm_apply]
     exact hi
@@ -333,7 +332,7 @@ theorem finite_joint_zero_compactness_smallSources
       SectionalBoundedBelowAt (gY i) y (-η i) := by
     filter_upwards [hsec] with i hi
     intro y hy
-    apply sectionalBoundedBelowAt_pullbackMetricCross (g i) (S i).diffeo y
+    apply Naturality.Pullback.sectionalBoundedBelowAt_pullbackMetricCross (g i) (S i).diffeo y
     apply hi ((S i).diffeo y)
     rw [smallModel_ball_preimage] at hy
     simpa only [mem_preimage, pY, Diffeomorph.apply_symm_apply] using hy
@@ -380,19 +379,19 @@ theorem uniform_joint_zero_witnesses_smallSources
     (g : ∀ i, SmoothRiemannianMetric I3 (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)
-    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-      curvatureRadius (g i) p) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
+    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+      CurvatureRadius.curvatureRadius (g i) p) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v)
     (hder : ∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
       ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+      ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
         curvatureDerivativeNorm (g i) k y ≤
-          A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
+          A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
     {ε δ' e T : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ' : 0 < δ') (he : 0 < e)
     (he1 : e < 1 / 40) :
     ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ i in atTop, ∀ (p : X i) (r : ℝ) (hr : 0 < r),
-      r ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
+      r ≤ 2 * Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
       ∃ s ∈ Icc T V, ∃ hs : 0 < s,
       ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace E3 N),
         letI := cN
@@ -407,15 +406,15 @@ theorem uniform_joint_zero_witnesses_smallSources
           fourPointComparison 0 (univ : Set N) ∧
           (∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N, Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧
             f ⟨1, by norm_num⟩ = y ∧ ∀ t₁ t₂, dist (f t₁) (f t₂) = dist x y * dist t₁ t₂) ∧
-          ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+          ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (DifferentialGeometry.Geometry.Metric.RadialConeData o) ∧
             ProperSpace C ∧
             (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
-              Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
+              Nonempty (@KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
           ∃ (Ns : Type) (_modelTopology : TopologicalSpace Ns) (_modelCharts : ChartedSpace E3 Ns)
             (_modelSmooth : IsManifold I3 ∞ Ns) (_modelHomeomorph : Ns ≃ₜ N),
             (∀ y ∈ Metric.ball p (400 * (s * r)),
               SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2))) ∧
-            Nonempty (@KleinerLottApprox (X i) C
+            Nonempty (@KleinerLottApproximation.KleinerLottApprox (X i) C
               ((mX i).rescale (s * r)⁻¹ (inv_pos.mpr (mul_pos hs hr))) mC p o δ) ∧
             (letI _sourceRescaled := (mX i).rescale (s * r)⁻¹ (inv_pos.mpr (mul_pos hs hr))
             let gR := scaleMetric ((s * r)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (mul_pos hs hr)) 2) (g i)
@@ -459,16 +458,16 @@ theorem uniform_joint_zero_witnesses_smallSources
   have hm : ∀ i a b, riemannianEDistOf (gY i) a b = ENNReal.ofReal (dist a b) :=
     fun i => (S i).metric_aligned (g i) (hmetric i)
   have hs : ∀ i (p : Y i),
-      ENNReal.ofReal (α i * firstVolumeScale (gY i) p (α i)⁻¹) ≤
-        curvatureRadius (gY i) p := by
+      ENNReal.ofReal (α i * Volume.firstVolumeScale (gY i) p (α i)⁻¹) ≤
+        CurvatureRadius.curvatureRadius (gY i) p := by
     intro i p
     rw [smallModel_firstVolumeScale, smallModel_curvatureRadius]
     exact hstand i ((S i).diffeo p)
   have hd : ∀ i (p : Y i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
       ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (gY i) p (C * firstVolumeScale (gY i) p v),
+      ∀ y ∈ riemannianBallOf (gY i) p (C * Volume.firstVolumeScale (gY i) p v),
         curvatureDerivativeNorm (gY i) k y ≤
-          A C v * (firstVolumeScale (gY i) p v ^ (k + 2))⁻¹ := by
+          A C v * (Volume.firstVolumeScale (gY i) p v ^ (k + 2))⁻¹ := by
     intro i p v hv hvc hav C hC hCa k hk y hy
     rw [smallModel_curvatureDerivativeNorm, smallModel_firstVolumeScale]
     apply hder i ((S i).diffeo p) v hv hvc hav C hC hCa k hk ((S i).diffeo y)
@@ -480,7 +479,7 @@ theorem uniform_joint_zero_witnesses_smallSources
   refine ⟨V, hTV, δ, hδ, hδδ', ?_⟩
   refine hpackets.mono ?_
   intro i hi p r hr hbound
-  have hboundY : r ≤ 2 * firstVolumeScale (gY i) ((S i).diffeo.symm p)
+  have hboundY : r ≤ 2 * Volume.firstVolumeScale (gY i) ((S i).diffeo.symm p)
       (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) := by
     rw [smallModel_firstVolumeScale, Diffeomorph.apply_symm_apply]
     exact hbound
@@ -504,12 +503,12 @@ theorem uniform_joint_zero_witnesses_smallSources
       exact ((S i).isometryEquiv.symm.dist_eq y p).le.trans_lt hy
     have hb := hcurvature ((S i).diffeo.symm y) hyS
     have hmetricBack :
-        Diffeomorph.pullbackMetricCross (gY i) (S i).diffeo.symm = g i := by
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gY i) (S i).diffeo.symm = g i := by
       dsimp only [gY]
-      rw [SmallManifoldModel.metric, Diffeomorph.pullbackMetricCross_trans,
-        Diffeomorph.symm_trans_self, Diffeomorph.pullbackMetricCross_refl]
+      rw [SmallManifoldModel.metric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans,
+        Diffeomorph.symm_trans_self, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
     exact hmetricBack ▸
-      sectionalBoundedBelowAt_pullbackMetricCross (gY i) (S i).diffeo.symm y hb
+      Naturality.Pullback.sectionalBoundedBelowAt_pullbackMetricCross (gY i) (S i).diffeo.symm y hb
   · rcases happrox with ⟨approx⟩
     have transported := smallModelBackKleinerLottApprox (mM := mX i) (S i)
       ((S i).diffeo.symm p) (scale * r)⁻¹ (inv_pos.mpr (mul_pos hscalePos hr)) approx

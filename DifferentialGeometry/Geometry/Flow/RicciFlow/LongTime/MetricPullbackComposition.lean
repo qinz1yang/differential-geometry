@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
@@ -86,7 +86,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -119,13 +119,13 @@ theorem exists_metricPullbackError_comp_lt (H : FiniteVolumeHyperbolicModel.{u})
     fun y hy => (ckErr0_immersion H g' c f y (hlt y hy)).2
   have habs' : ∀ A gHat gBase : SmoothRiemannianMetric (𝓡 3) U,
       (∀ x : U, ∀ q : ℕ, q ≤ k →
-        CheegerGromovCompactness.metricDerivNorm (I := 𝓡 3) q gHat gBase gBase x ≤
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) q gHat gBase gBase x ≤
           min δa (1 / 2)) →
       (∀ x : U, ∀ q : ℕ, q ≤ k →
-        CheegerGromovCompactness.metricDerivNorm (I := 𝓡 3) q A gHat gHat x ≤
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) q A gHat gHat x ≤
           min δa (1 / 2)) →
       ∀ x : U, ∀ q : ℕ, q ≤ k →
-        CheegerGromovCompactness.metricDerivNorm (I := 𝓡 3) q A gBase gBase x ≤ ε / 2 :=
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) q A gBase gBase x ≤ ε / 2 :=
     fun A gHat gBase h1 h2 x q hq =>
       habs (N := U) isOpen_univ A gHat gBase
         (fun y _ r hr => (h1 y r hr).trans (min_le_left _ _))

@@ -30,7 +30,7 @@ theorem exists_contMDiff_approx_of_riemannian_lipschitz
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   have hlocal (x : M) := exists_contMDiffOn_approx_of_riemannian_lipschitz g hf x
   obtain ⟨F, hF, happrox, hderiv⟩ :=
-    Operator.exists_contMDiff_approx_with_mvfderiv_bound_of_local g f 2 (fun x => by
+    DifferentialGeometry.Geometry.Metric.exists_contMDiff_approx_with_mvfderiv_bound_of_local g f 2 (fun x => by
       obtain ⟨U, hx, hu⟩ := hlocal x
       refine ⟨U, U.isOpen, hx, ?_⟩
       intro δ hδ
@@ -50,8 +50,8 @@ theorem exists_contMDiff_riemannianDistance_approx
     (riemannianDistance_toReal_lipschitz g p) hε
   exact ⟨ρ, happ, hd, fun x => grad_norm_le_of_mvfderiv_bound g (by norm_num) (hd x)⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiff_riemannianDistance_approx_isCompact_sublevel
     [PreconnectedSpace M] [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)

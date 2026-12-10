@@ -14,7 +14,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.Integral.Measure
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry

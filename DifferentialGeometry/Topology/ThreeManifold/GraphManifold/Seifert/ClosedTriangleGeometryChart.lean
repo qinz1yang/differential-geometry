@@ -60,13 +60,13 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 def closedDomain : Set (ℂ × Circle) := {y | ‖y.1‖ < 7 / 2 ∧ y.1 ≠ 3 / 2 ∧ y.1 ≠ -(3 / 2)}
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
 variable (C : SeifertBlockCharts W d)
 
@@ -100,7 +100,7 @@ theorem seamModel_eq_outerSeamDir :
     simp [planarCenter, hj0]
   apply Prod.ext
   · simp only [seamModel, linearTorusMap, h00, h01, hrad, hcen, hj0, ite_true, outerSeamDir,
-      outerFwd, SeifertData.fillingOrder]
+      outerFwd, Seifert.Data.SeifertData.fillingOrder]
     push_cast
     ring
   · simp only [seamModel, linearTorusMap, h10, h11, outerSeamDir, outerFwd]
@@ -600,7 +600,7 @@ theorem isLocalDiffeomorphAt_closedChart {y : ℂ × Circle} (hy : y ∈ closedD
       (fillingOrder_pos hp).ne' (C.bezout m) hne'
     have ht := C.isLocalDiffeomorphAt_tubeMap (m := m)
       (C.norm_seamInv_lt_of_collar hp (by rw [hcen]; exact hm))
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
     filter_upwards [hopen.mem_nhds hm] with z hz
     exact C.closedChart_of_innerCollar_one hc h3 hz
   · set m := C.closedHoleEquiv hc h3 2 with hmdef
@@ -615,7 +615,7 @@ theorem isLocalDiffeomorphAt_closedChart {y : ℂ × Circle} (hy : y ∈ closedD
       (fillingOrder_pos hp).ne' (C.bezout m) hne'
     have ht := C.isLocalDiffeomorphAt_tubeMap (m := m)
       (C.norm_seamInv_lt_of_collar hp (by rw [hsub]; exact hm))
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
     filter_upwards [hopen.mem_nhds hm] with z hz
     exact C.closedChart_of_innerCollar_two hc h3 hz
   · set m := C.closedHoleEquiv hc h3 0 with hmdef
@@ -631,12 +631,12 @@ theorem isLocalDiffeomorphAt_closedChart {y : ℂ × Circle} (hy : y ∈ closedD
       (p := (d.fillingSlope m).1) (q := (d.fillingSlope m).2) (a := C.a m) (b := C.b m)
       (fillingOrder_pos hp).ne' (C.bezout m) hy0 h7
     have ht := C.isLocalDiffeomorphAt_tubeMap (m := m) (C.norm_outerSeamInv_lt_of_collar hp ho h7)
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
     filter_upwards [hopen.mem_nhds ho] with z hz
     exact C.closedChart_of_outerCollar hc h3 hz
 
 end Closed
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

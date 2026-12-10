@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -122,7 +122,7 @@ theorem zero_mem_fiberHamiltonIveyRegion
       (0 : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) = 0 := by
     ext i j
     change (0 : Tensor04At (I := I) (M := M) x) _ = 0
-    exact Tensor0SSpace.zero_apply 4 x _
+    exact TensorField.Tensor0SSpace.zero_apply 4 x _
   rw [hzero]
   exact zero_mem_hamiltonIveyConvexMatrixRegion hK hτ
 
@@ -392,7 +392,7 @@ private lemma inner0S_sub_right
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B C : Tensor04At (I := I) (M := M) x) :
     inner0S (I := I) g x 4 A (B - C) = inner0S (I := I) g x 4 A B - inner0S (I := I) g x 4 A C := by
-  unfold inner0S MetricFiberData.inner
+  unfold inner0S DifferentialGeometry.Geometry.Metric.MetricFiberData.inner
   exact map_sub ((tensor0SMetricData (I := I) g x 4).flat A) B C
 
 omit [CompleteSpace E] [IsManifold I 2 M]

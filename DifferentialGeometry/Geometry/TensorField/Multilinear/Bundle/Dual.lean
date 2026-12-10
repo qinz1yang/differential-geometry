@@ -15,7 +15,7 @@ public import DifferentialGeometry.Analysis.Multilinear.PredualBasis
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 noncomputable section
 

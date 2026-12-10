@@ -10,7 +10,7 @@ public import Mathlib.Topology.Category.TopCat.Limits.Products
 set_option autoImplicit false
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Opposite
-namespace DifferentialGeometry.TopCat
+namespace DifferentialGeometry.Topology.Category.TopCat
 universe u
 variable {ι : Type u} (X : ι → TopCat.{u})
 
@@ -46,4 +46,4 @@ def singularSigmaCofanIsColimit : IsColimit (singularSigmaCofan X) := by
     change (ContinuousMap.sigmaMk (X := fun i => ↥(X i)) i).comp ((X i).toSSetObjEquiv n (((X i).toSSetObjEquiv n).symm g)) = _
     rw [Equiv.apply_symm_apply]
     exact hg.symm
-end DifferentialGeometry.TopCat
+end DifferentialGeometry.Topology.Category.TopCat

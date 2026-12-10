@@ -10,10 +10,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Geometry.Collapse (coarseBorder_nearest_directions_low edgeProfile_core_clauses)
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Metric.Approximation (coarseBorder_nearest_directions_low edgeProfile_core_clauses)
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -22,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -48,7 +48,7 @@ theorem exists_shared_low_collar_smoothing (g : SmoothRiemannianMetric I M)
         dist (Q p a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p))
     (hκ : 0 ≤ κ) (hκΔ : κ * Δ ≤ 1 / 100)
     (hsec : ∀ p ∈ P, ∀ z ∈ ball p (1000 * (Δ * ρ p)),
-      SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2))
+      Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1 / 100) (hμ : 0 < μ) (hμ1 : μ < 1 / 1000)
     (hθ : 140 * Real.sqrt τ < ε ^ 2 / 20)
     {Λ : ℝ≥0} (hρ : LipschitzWith Λ ρ)
@@ -86,7 +86,7 @@ theorem exists_shared_low_collar_smoothing (g : SmoothRiemannianMetric I M)
     ((isOpen_lt continuous_const (continuous_infDist_pt A)).inter
       (isOpen_lt (continuous_infDist_pt A) continuous_const))
   have hC : IsCompact C := P.isCompact_biUnion fun p _ =>
-    (soul_isCompact_closedBall (I := I) g hEnorm p _).inter_right
+    (Exponential.soul_isCompact_closedBall (I := I) g hEnorm p _).inter_right
       ((isClosed_le continuous_const (continuous_infDist_pt A)).inter
         (isClosed_le (continuous_infDist_pt A) continuous_const))
   have hCpU (p : M) (hp : p ∈ P) : Cp p ⊆ U := fun x hx =>

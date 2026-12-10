@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScal
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -16,20 +15,18 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 
 namespace MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier} {ηout C1 C2 m : ℝ} {k : ℕ}
 
 theorem isEmpty_footprintData_of_scalar_nonpos
@@ -41,7 +38,7 @@ theorem recoveryFootprint_of_footprintData
     (D : E.BufferedFootprintData p q ηout C1 C2 m k) {C : ℝ}
     (hC : 2 * C + 1 ≤ 8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) :
     ∀ᶠ n in atTop, ∃ hQn : 0 < metricScalarAt (E.incoming.flow.metric (D.v n)) p,
-      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
+      riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
         (DifferentialGeometry.scaleMetric (metricScalarAt (E.incoming.flow.metric (D.v n)) p)
           hQn (E.incoming.flow.metric (D.v n))) p (2 * C + 1) ⊆ (D.U : Set P.Carrier) := by
   have hpos : ∀ᶠ n in atTop, 0 < metricScalarAt (E.incoming.flow.metric (D.v n)) p :=
@@ -50,7 +47,7 @@ theorem recoveryFootprint_of_footprintData
   refine ⟨hn, ?_⟩
   have hs : 0 < Real.sqrt (metricScalarAt (E.incoming.flow.metric (D.v n)) p) :=
     Real.sqrt_pos.mpr hn
-  have h := riemannianClosedBallOf_scaleMetric (I := Topology.Manifold.ThreeSpaceModel) _ hn
+  have h := riemannianClosedBallOf_scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) _ hn
     (E.incoming.flow.metric (D.v n)) p
     ((2 * C + 1) / Real.sqrt (metricScalarAt (E.incoming.flow.metric (D.v n)) p))
   have hmul : Real.sqrt (metricScalarAt (E.incoming.flow.metric (D.v n)) p) *
@@ -65,7 +62,7 @@ theorem recoveryFootprint_of_footprintData_le
     (D : E.BufferedFootprintData p q ηout C1 C2 m k) {C : ℝ} (hη0 : 0 < ηout)
     (hC : C ≤ C1) :
     ∀ᶠ n in atTop, ∃ hQn : 0 < metricScalarAt (E.incoming.flow.metric (D.v n)) p,
-      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
+      riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
         (DifferentialGeometry.scaleMetric (metricScalarAt (E.incoming.flow.metric (D.v n)) p)
           hQn (E.incoming.flow.metric (D.v n))) p (2 * C + 1) ⊆ (D.U : Set P.Carrier) := by
   have h1 : 0 < (ηout / 2)⁻¹ := inv_pos.mpr (by linarith)
@@ -77,6 +74,7 @@ theorem recoveryFootprint_of_footprintData_le
 end MetricCutCapEvent
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem not_good_of_scalar_nonpos (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier}
@@ -92,7 +90,7 @@ theorem nonempty_bufferedFootprintData_of_terminal_scalar_bound (H : ObservedHis
     {p' : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier}
     (hcross : (H.event i).RegularCrossing p' q)
     (hQ : 0 < metricScalarAt (H.event i).outputMetric q)
-    (hBCD : ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord H i pp) (Lb R' : ℝ),
+    (hBCD : ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord H i pp) (Lb R' : ℝ),
       (∀ j, Rc.delta j ≤ 1 / 2) ∧ (∀ j, Lb < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) ∧
       17 / 16 * ((8 * C1f + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt C2f) /
         Real.sqrt (metricScalarAt (H.event i).outputMetric q)) < R' ∧
@@ -105,7 +103,7 @@ theorem nonempty_bufferedFootprintData_of_terminal_scalar_bound (H : ObservedHis
     (p := ⟨p', hcross.mem_terminalRegularRegion (H.event i)⟩) hε0 hε hC1f hC2f hm0 hm1 hkk hδ hsc
     hcross hQ hR' hLb
 
-theorem scalar_pos_of_hfoot {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem scalar_pos_of_hfoot {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hfoot :
       ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
@@ -125,7 +123,7 @@ theorem scalar_pos_of_hfoot {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hP : H.stageAt (H.stageTime i.succ) = H.stage i.succ :=
     congrArg H.stage (H.activeStage_stageTime i.succ)
   obtain ⟨y, hq⟩ : ∃ y : (H.stageAt (H.stageTime i.succ)).Carrier, HEq y q :=
-    ⟨cast (congrArg OrientedThreeStage.Carrier hP).symm q, cast_heq _ _⟩
+    ⟨cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier hP).symm q, cast_heq _ _⟩
   have hle : metricScalarAt (H.stageMetric (H.activeStage (H.stageTime i.succ))
       (H.stageTime i.succ)) y ≤ 0 :=
     (H.scalar_eq_of_heq i rfl hq).trans_le (not_lt.mp hneg)
@@ -133,7 +131,7 @@ theorem scalar_pos_of_hfoot {P : OrientedThreeStage.{u}} {g : P.Metric}
     (H.not_good_of_scalar_nonpos hle) p' q hq hcross
   exact hneg D.Q_pos
 
-theorem hfoot_of_selection {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hfoot_of_selection {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
     (hm1 : m ≤ 1 / 2) (hkk : max 2 ⌈ε⁻¹⌉₊ ≤ kk)
@@ -150,7 +148,7 @@ theorem hfoot_of_selection {P : OrientedThreeStage.{u}} {g : P.Metric}
         (σ : ℝ) = H.time i.succ → ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y →
         ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier), HEq y q →
           ∀ hcross : (H.event i).RegularCrossing p' q,
-          ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord H i pp) (Lb R' : ℝ),
+          ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord H i pp) (Lb R' : ℝ),
             (∀ j, Rc.delta j ≤ 1 / 2) ∧
             (∀ j, Lb < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) ∧
             17 / 16 * ((8 * C1f + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt C2f) /
@@ -169,7 +167,7 @@ theorem hfoot_of_selection {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact H.nonempty_bufferedFootprintData_of_terminal_scalar_bound i hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (hQF nn cc hcc i p' q hcross) (hBCDF nn cc hcc i σ y hσ hsel p' q hq hcross)
 
-theorem eventually_nonempty_bufferedFootprintData_of_terminal_scalar_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_nonempty_bufferedFootprintData_of_terminal_scalar_bound {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m : ℝ} {kk : ℕ}
     (hε0 : 0 < ε) (hε : ε < 1 / 11) (hC1f : 1 ≤ C1f) (hC2f : 1 ≤ C2f) (hm0 : 0 < m)
     (hm1 : m ≤ 1 / 2) (hkk : max 2 ⌈ε⁻¹⌉₊ ≤ kk)
@@ -182,7 +180,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_terminal_scalar_bound {P : 
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -211,7 +209,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_terminal_scalar_bound {P : 
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ∀ hcross : ((Kh k).event (i k)).RegularCrossing p' q,
-          ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp) (Lb R' : ℝ),
+          ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp) (Lb R' : ℝ),
             (∀ j, Rc.delta j ≤ 1 / 2) ∧
             (∀ j, Lb < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) ∧
             17 / 16 * ((8 * C1f + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt C2f) / Real.sqrt (R k)) < R' ∧
@@ -226,7 +224,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_terminal_scalar_bound {P : 
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -269,7 +267,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_terminal_scalar_bound {P : 
   exact (Kh k).nonempty_bufferedFootprintData_of_terminal_scalar_bound (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (lt_of_lt_of_eq (hRpos k) hRq) ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩
 
-theorem terminal_scalar_bound_of_local_scalar_bound_and_scale_separation {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem terminal_scalar_bound_of_local_scalar_bound_and_scale_separation {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f : ℝ}
     (hlocBCD :
       ∀ A : ℝ, 0 < A → ∃ QA : ℝ, 0 < QA ∧
@@ -281,7 +279,7 @@ theorem terminal_scalar_bound_of_local_scalar_bound_and_scale_separation {P : Or
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -323,7 +321,7 @@ theorem terminal_scalar_bound_of_local_scalar_bound_and_scale_separation {P : Or
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -349,7 +347,7 @@ theorem terminal_scalar_bound_of_local_scalar_bound_and_scale_separation {P : Or
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ j, Rc.delta j ≤ 1 / 2) ∧
           ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -360,7 +358,7 @@ theorem terminal_scalar_bound_of_local_scalar_bound_and_scale_separation {P : Or
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -389,7 +387,7 @@ theorem terminal_scalar_bound_of_local_scalar_bound_and_scale_separation {P : Or
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ∀ hcross : ((Kh k).event (i k)).RegularCrossing p' q,
-          ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp) (Lb R' : ℝ),
+          ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp) (Lb R' : ℝ),
             (∀ j, Rc.delta j ≤ 1 / 2) ∧
             (∀ j, Lb < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) ∧
             17 / 16 * ((8 * C1f + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt C2f) / Real.sqrt (R k)) < R' ∧
@@ -417,4 +415,4 @@ theorem terminal_scalar_bound_of_local_scalar_bound_and_scale_separation {P : Or
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData

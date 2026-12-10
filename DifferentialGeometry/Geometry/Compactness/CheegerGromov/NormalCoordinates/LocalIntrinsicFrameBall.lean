@@ -10,18 +10,17 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates
 
-open Bundle Set _root_.Manifold Metric Filter
+
+open _root_.Bundle Set _root_.Manifold _root_.Metric Filter
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -31,12 +30,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
 theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hinj : BaseInjBound (I := I) X)
+    (hinj : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X)
     (hjets : ∀ A : ℝ, 0 < A → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
@@ -46,7 +45,7 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+            ENNReal.ofReal A → CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
     (A : ℝ) (hA : 0 < A) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ A / 2 ∧
       ∀ᶠ i in atTop,
@@ -68,7 +67,7 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
         letI : EMetricSpace (X.obj i).M := (X.obj i).emetricSpace (I := I)
         letI : IsRiemannianManifold I (X.obj i).M := ⟨fun _ _ => rfl⟩
         letI : CompleteSpace (X.obj i).M :=
-          MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
+          CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
         letI : ConnectedSpace (X.obj i).M := hconn i
         let hEnorm : ∀ (y : (X.obj i).M) (v : TangentSpace I y),
             ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((X.obj i).metric.inner y v v)) := by
@@ -79,7 +78,7 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
             ENNReal.ofReal (A / 2) →
-          Nonempty (IntrinsicBallChart (I := I) (X.obj i).metric hEnorm x ρ) ∧
+          Nonempty (Exponential.Intrinsic.Framed.IntrinsicBallChart (I := I) (X.obj i).metric hEnorm x ρ) ∧
           (∀ z ∈ Metric.ball (0 : E) ρ, ∀ v : E,
             (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤
                 intrinsicFrameMetric (I := I) (X.obj i).metric hEnorm x z v v ∧
@@ -88,7 +87,7 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
   classical
   obtain ⟨C₀, hC₀, hjets₀⟩ := hjets A hA 0
   obtain ⟨ρ₁, hρ₁, hinj₁⟩ :=
-    exists_uniform_injectivity_radius_on_ball_of_local_jets
+    BoundedGeometry.InjectivityRadiusDecay.exists_uniform_injectivity_radius_on_ball_of_local_jets
       (I := I) X hcomplete hconn hinj hjets A hA
   have hA2 : 0 < A / 2 := by linarith only [hA]
   obtain ⟨rCtrl, hrCtrl, hrCtrlLe, herror⟩ :=
@@ -128,15 +127,15 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
   let : EMetricSpace (X.obj i).M := (X.obj i).emetricSpace (I := I)
   let : IsRiemannianManifold I (X.obj i).M := ⟨fun _ _ => rfl⟩
   let : CompleteSpace (X.obj i).M :=
-    MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
   let : ConnectedSpace (X.obj i).M := hconn i
   intro hEnorm x hx
   have hx' : edist (X.obj i).basepoint x ≤ ENNReal.ofReal (A / 2) := by
-    rw [PointedRiemannianManifold.riemannianEDistOf_eq_edist (I := I) (X.obj i)] at hx
+    rw [CheegerGromov.Pointed.PointedRiemannianManifold.riemannianEDistOf_eq_edist (I := I) (X.obj i)] at hx
     exact hx
   have hRmBall : ∀ y : (X.obj i).M,
       riemannianEDist I x y < ENNReal.ofReal (A / 2) →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) (X.obj i).metric y 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (X.obj i).metric y 4
         (metricRm04At (I := I) (M := (X.obj i).M) (X.obj i).metric y)) ≤ C₀ := by
     intro y hy
     have hyE : edist x y < ENNReal.ofReal (A / 2) := by
@@ -144,14 +143,14 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
       exact hy
     have hbase : riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint y ≤
         ENNReal.ofReal A := by
-      rw [PointedRiemannianManifold.riemannianEDistOf_eq_edist (I := I) (X.obj i)]
+      rw [CheegerGromov.Pointed.PointedRiemannianManifold.riemannianEDistOf_eq_edist (I := I) (X.obj i)]
       calc edist (X.obj i).basepoint y
           ≤ edist (X.obj i).basepoint x + edist x y := edist_triangle _ _ _
         _ ≤ ENNReal.ofReal (A / 2) + ENNReal.ofReal (A / 2) := add_le_add hx' hyE.le
         _ = ENNReal.ofReal A := by
             have h2 : (A / 2 : ℝ) + A / 2 = A := by ring
             rw [← ENNReal.ofReal_add (by linarith only [hA]) (by linarith only [hA]), h2]
-    exact (normSq0S_metricRm04At_le_curvDerivNorm (I := I) (X.obj i).metric y).trans
+    exact (BoundedGeometry.InjectivityRadiusDecay.normSq0S_metricRm04At_le_curvDerivNorm (I := I) (X.obj i).metric y).trans
       (hN₀ i (le_trans (le_max_left _ _) hi) y hbase)
   have hmetric : ∀ z ∈ Metric.ball (0 : E) rCtrl, ∀ v : E,
       (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤
@@ -178,17 +177,17 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
     (hN₁ i (le_trans (le_max_right _ _) hi) x
       (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith only [hA])))).injOn_ball
       (hcomplete.complete i) hρ_lt
-  exact ⟨⟨Classical.choice (exists_intrinsic_ball_chart (I := I) (X.obj i).metric
+  exact ⟨⟨Classical.choice (Exponential.Intrinsic.Framed.exists_intrinsic_ball_chart (I := I) (X.obj i).metric
       hEnorm x hlocρ hinjρ)⟩,
     fun z hz v => hmetric z (_root_.Metric.ball_subset_ball hρ_le hz) v⟩
 
 theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball_of_local_jets
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hinj : BaseInjBound (I := I) X)
+    (hinj : CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) X)
     (hjets : ∀ A : ℝ, 0 < A → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
@@ -198,7 +197,7 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball_of
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+            ENNReal.ofReal A → CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
     (A : ℝ) (hA : 0 < A) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ A / 2 ∧ ∃ C : ℕ → ℝ, (∀ p : ℕ, 0 ≤ C p) ∧
       ∀ p : ℕ, ∀ᶠ i in atTop,
@@ -220,7 +219,7 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball_of
         letI : EMetricSpace (X.obj i).M := (X.obj i).emetricSpace (I := I)
         letI : IsRiemannianManifold I (X.obj i).M := ⟨fun _ _ => rfl⟩
         letI : CompleteSpace (X.obj i).M :=
-          MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
+          CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
         letI : ConnectedSpace (X.obj i).M := hconn i
         let hEnorm : ∀ (y : (X.obj i).M) (v : TangentSpace I y),
             ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((X.obj i).metric.inner y v v)) := by
@@ -239,7 +238,7 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball_of
     exists_uniform_intrinsicBallChart_on_ball_of_local_jets
       (I := I) X hcomplete hconn hinj hjets A hA
   have hjet := fun p : ℕ =>
-    exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_of_edist_le_of_curvDerivNorm_eventually
+    NormalCoordinates.Metric.exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_of_edist_le_of_curvDerivNorm_eventually
       (I := I) X hcomplete hconn hjets A hA p (U := ρ) hρA
   choose C hCnonneg hCev using hjet
   refine ⟨ρ, hρ, hρA, C, hCnonneg, fun p => ?_⟩
@@ -264,17 +263,17 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball_of
   let : EMetricSpace (X.obj i).M := (X.obj i).emetricSpace (I := I)
   let : IsRiemannianManifold I (X.obj i).M := ⟨fun _ _ => rfl⟩
   let : CompleteSpace (X.obj i).M :=
-    MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
   let : ConnectedSpace (X.obj i).M := hconn i
   intro hEnorm x hx z hz
-  have hc : IntrinsicBallChart (I := I) (X.obj i).metric hEnorm x ρ :=
+  have hc : Exponential.Intrinsic.Framed.IntrinsicBallChart (I := I) (X.obj i).metric hEnorm x ρ :=
     Classical.choice (hN₁ i (le_trans (le_max_left _ _) hi) x hx).1
   have hzball : z ∈ Metric.ball (0 : E) ρ := hz
   have hle : ‖z‖ ≤ ρ := le_of_lt (by simpa only [Metric.mem_ball, dist_zero_right] using hzball)
   exact hN₂ i (le_trans (le_max_right _ _) hi) x hx z hle
     (hc.contDiffAt_intrinsicFrameMetric (I := I) (X.obj i).metric hEnorm x hρ hzball)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates
 
 end

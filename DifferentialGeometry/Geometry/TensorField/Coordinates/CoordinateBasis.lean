@@ -6,14 +6,14 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Coordinates
 
-open Bundle Module
+
+open _root_.Bundle Module
 open scoped Manifold BigOperators
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -252,5 +252,5 @@ theorem hasDerivWithinAt_of_forall_component0S_hasDerivWithinAt
 
 end ComponentDerivative
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Coordinates

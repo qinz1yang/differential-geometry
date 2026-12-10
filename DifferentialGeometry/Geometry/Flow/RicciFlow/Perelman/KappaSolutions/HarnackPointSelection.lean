@@ -16,8 +16,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -26,7 +26,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance harnackSelectionTopology : TopologicalSpace F.M := F.topology
 local instance harnackSelectionCharted : ChartedSpace H F.M := F.charted
@@ -40,7 +40,7 @@ variable {kappa : ℝ}
 abbrev terminalCurvatureNormalizedFlowSeq (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) :
     PointedFlowSeq.{u, uE, uH} (I := I) where
-  D := ancientTimeInterval
+  D := DifferentialGeometry.Geometry.Neck.ancientTimeInterval
   term i := curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq
     0 (F.S.scalar 0 (x i)) (hQ i)
     (by simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)) (x i)
@@ -62,7 +62,7 @@ theorem terminalCurvatureNormalizedFlowSeq_atZero_eq (hK : KLim kappa F)
   congr 1
   funext i
   dsimp only [terminalCurvatureNormalizedFlowSeq, curvatureNormalizedFlow,
-    PointedFlowData.atTime, curvatureNormalizedSolution, SolutionFamily.family, parabolicSolution]
+    PointedFlowData.atTime, curvatureNormalizedSolution, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, parabolicSolution]
   simp only [parabolicTime_zero, Real.sq_sqrt (hQ i).le]
 
 theorem terminalCurvatureNormalizedFlowSeq_scalar (hK : KLim kappa F)
@@ -228,7 +228,7 @@ theorem exists_harnack_terminal_blowup_sequence (hK : KLim kappa F)
     ⟨hK.complete 0 (by
       simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0))⟩
   obtain ⟨x, r, hpositive, hQescape, hQr, hdist, hratio, hlocal⟩ :=
-    Geometry.Metric.exists_scalarSpatialPointSelection (I := I) (F.S.metric 0) hcomplete
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.exists_scalarSpatialPointSelection (I := I) (F.S.metric 0) hcomplete
       (hK.scalar_nonneg le_rfl) hunbounded p
   let hQ : ∀ i, 0 < F.S.scalar 0 (x i) := fun i => (hpositive i).2.2
   have hsqrt : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i))) atTop atTop :=

@@ -39,9 +39,8 @@ noncomputable section
 
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -58,7 +57,7 @@ theorem exists_uniform_metric_model (hdim : Module.finrank ℝ E = 3) {σ : ℝ}
         (g : SmoothRiemannianMetric I M),
         (∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) →
         ∀ (p : M) (ρ w r : ℝ) (hρ : 0 < ρ), 0 < w → w < w₀ → 0 < r → r ≤ 2 * ρ →
-          ballVolume g p r = ENNReal.ofReal (w * r ^ 3) →
+          DifferentialGeometry.Geometry.Measure.ballVolume g p r = ENNReal.ofReal (w * r ^ 3) →
           (∀ y ∈ riemannianBallOf g p (L₀ * ρ),
             SectionalBoundedBelowAt g y (-((L₀ * ρ) ^ 2)⁻¹)) →
           ∃ (Y : Type) (mY : MetricSpace Y),
@@ -96,15 +95,15 @@ section
 
 open _root_.Bundle _root_.Manifold Set Real Filter
 open scoped _root_.Topology ContDiff _root_.Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -124,15 +123,15 @@ theorem exists_uniform_scale_zero_model_data {mdim : ℕ}
     [∀ b, CompleteSpace (N b)]
     [∀ b, IsContinuousRiemannianBundle E (fun x : N b => TangentSpace I x)]
     [∀ b, T2Space (TangentBundle I (N b))] [mC : ∀ b, MetricSpace (C b)]
-    (gN : ∀ b, SmoothRiemannianMetric I (N b)) (hgN : ∀ b, IsMetricNorm (I := I) (gN b))
+    (gN : ∀ b, SmoothRiemannianMetric I (N b)) (hgN : ∀ b, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (gN b))
     (hsecN : ∀ b x, SectionalBoundedBelowAt (gN b) x 0)
-    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, RadialConeData (o b))
+    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, DifferentialGeometry.Geometry.Metric.RadialConeData (o b))
     (hcone : ∀ b : ι, ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
       Nonempty (@KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
         (n b) (o b) τ))
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
-        @PointedGHConverges (fun j => M (a (k j)))
+        @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun j => M (a (k j)))
           (fun j => (mM (a (k j))).rescale (ρ (a (k j)) (z (k j)))⁻¹ (inv_pos.mpr (hρ _ _)))
           (N b) (mN b) (fun j => z (k j)) (n b) ∧
         (∃ jm : ∀ j, PartialDiffeomorph I I (N b) (M (a (k j))) ∞, (∀ j, jm j (n b) = z (k j)) ∧
@@ -141,7 +140,7 @@ theorem exists_uniform_scale_zero_model_data {mdim : ℕ}
               Set (N b)) ⊆ (jm (l + i₀)).source,
             ∀ K : Set (⟨Metric.ball (n b) r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens (N b)),
               IsCompact K → MetricCPConvergenceOn K 1
-                (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i₀)) _ (hsub l)
+                (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i₀)) _ (hsub l)
                   (scaleMetric ((ρ (a (k (l + i₀))) (z (k (l + i₀))))⁻¹ ^ 2)
                     (pow_pos (inv_pos.mpr (hρ _ _)) 2) (g (a (k (l + i₀))))))
                 ((gN b).restrictOpen _) ((gN b).restrictOpen _)) ∧

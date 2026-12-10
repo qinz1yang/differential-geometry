@@ -8,8 +8,8 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -17,15 +17,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
   {Y : Type*} [PseudoMetricSpace Y]
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 section Complete
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 private theorem radial_translation_smooth_of_complete
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : TensorInner.Tangent.IsMetricNorm (I := I) g)
     (e : OpenPartialHomeomorph M (ℝ × Y))
     (hpositive : ∀ z ∈ e.target, 0 < z.1)
     (hdist : ∀ x ∈ e.source, ∀ y ∈ e.source,
@@ -75,7 +75,7 @@ private theorem radial_translation_smooth_of_complete
         (f v) (e.map_target (hradial z.2 hxW v hv)), hfeq s hs, hfeq v hv,
         Metric.coneDistance_same_direction]
       rw [add_sub_add_left_eq_sub]
-    have hsegment := eqOn_intrinsicGeodesic_of_metric_segment g hEnorm f hδ hfdist hz.1
+    have hsegment := Geodesic.Minimizing.eqOn_intrinsicGeodesic_of_metric_segment g hEnorm f hδ hfdist hz.1
     have hgradient := gradient_radius_eq_radial_velocity_of_coneDistance
       g hmetric e hpositive hdist hz.2.2
     change (G z.2 : E) = (mfderiv 𝓘(ℝ, ℝ) I f 0 1 : E) at hgradient
@@ -92,7 +92,7 @@ private theorem radial_translation_smooth_of_complete
   have hsection : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun z : ℝ × M => (⟨z.2, z.1 • G z.2⟩ : TangentBundle I M)) z :=
     contMDiffAt_fst.smul_bundle (hG.comp z contMDiffAt_snd)
-  have h := (intrinsicExp_smooth g hEnorm).contMDiffAt.comp z hsection
+  have h := (Exponential.Intrinsic.intrinsicExp_smooth g hEnorm).contMDiffAt.comp z hsection
   exact h.contMDiffWithinAt.congr (fun y hy => heq hy) (heq hz)
 
 end Complete
@@ -139,8 +139,8 @@ theorem exists_contMDiffOn_radial_translation_of_coneDistance
     (fun x y => (Manifold.riemannianEDist_lt_top (I := I) x y).ne)
   let : CompleteSpace M := hcomplete.complete
   let : IsRiemannianManifold I M := ⟨fun x y => rfl⟩
-  have hEnorm : IsMetricNorm (I := I) g' :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g' x v
+  have hEnorm : TensorInner.Tangent.IsMetricNorm (I := I) g' :=
+    fun x v => TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g' x v
   have hd (x y : M) (hx : x ∈ B) (hy : y ∈ B) : dist x y = d x y := by
     change (riemannianEDistOf g' x y).toReal = d x y
     rw [hlocal x hx y hy, ENNReal.toReal_ofReal (hd_nonneg x y)]
@@ -223,7 +223,7 @@ theorem exists_smooth_dilation_of_coneDistance
   have hD : MDifferentiableAt I I D z.2 :=
     ((hsmooth.contMDiffAt (hΩ.mem_nhds hz)).comp z.2
       (contMDiffAt_const.prodMk contMDiffAt_id)).mdifferentiableAt (by decide)
-  apply inner_mfderiv_eq_mul_of_eventually_riemannian_distance_eq g g D z.2 z.1 hD ?_ v w
+  apply Distance.inner_mfderiv_eq_mul_of_eventually_riemannian_distance_eq g g D z.2 z.1 hD ?_ v w
   have hev : ∀ᶠ x in 𝓝 z.2, (z.1, x) ∈ Ω :=
     (continuousAt_const.prodMk continuousAt_id) (hΩ.mem_nhds hz)
   filter_upwards [hev] with x hx
@@ -235,4 +235,4 @@ theorem exists_smooth_dilation_of_coneDistance
   rw [e.right_inv (hmaps hx), e.right_inv (hmaps hz), Metric.coneDistance_radial_mul,
     abs_of_pos (hsub hz).1, hdist x (hsub hx).2 z.2 (hsub hz).2]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

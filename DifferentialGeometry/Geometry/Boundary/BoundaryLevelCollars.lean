@@ -39,13 +39,12 @@ open scoped ContDiff
 namespace DifferentialGeometry.Geometry.Boundary
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Gradient DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Boundary.Manifold
+open DifferentialGeometry.Geometry.Operator.Gradient DifferentialGeometry.Topology.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  [T2Space M] {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I]
+  [T2Space M] {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
   [IsManifold I ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -60,7 +59,7 @@ private theorem collar_of_embedded_flow
     (hcurve : ∀ y ∈ U, IsMIntegralCurveOn (fun t ↦ Φ (y, t)) v (Icc 0 τ))
     (hembed : IsClosedEmbedding (fun z : S × Icc (0 : ℝ) τ ↦ Φ (z.1.1, z.2.1)))
     (hinward : ∀ x ∈ K, ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-      v x.1 = boundaryInclusionMfderiv x w + c • inwardCoord x) :
+      v x.1 = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) :
     ∃ ε > 0, ε < τ ∧
       ∃ d : PartialDiffeomorph (hI.boundaryI.prod (𝓡∂ 1)) I
           (BoundaryManifold I M × EuclideanHalfSpace 1) M ∞,
@@ -68,7 +67,7 @@ private theorem collar_of_embedded_flow
         (∀ z, d z = Φ (z.1.1, z.2.1 0)) ∧ (Subtype.val '' K) ⊆ d.target := by
   let φ : BoundaryManifold I M × ℝ → M := fun z ↦ Φ (z.1.1, z.2)
   have hφ : ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) I ∞ φ (K ×ˢ Icc 0 τ) :=
-    hΦ.comp ((boundaryInclusion_contMDiff.comp contMDiff_fst).prodMk contMDiff_snd).contMDiffOn
+    hΦ.comp ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff.comp contMDiff_fst).prodMk contMDiff_snd).contMDiffOn
       (fun z hz ↦ ⟨hSU (hKS z.1 hz.1), hz.2⟩)
   apply exists_uniform_collar_of_one_sided hK hKo hKne hτ hφ
     (fun y hy ↦ hzero y.1 (hSU (hKS y hy)))
@@ -155,13 +154,13 @@ theorem exists_disjoint_adapted_endpoint_collars [CompactSpace M]
     hΦ₀, hΦ₁, hcurve₀, hcurve₁, hheight₀, hheight₁, hembed₀, hembed₁, _, hinside₀, hinside₁⟩ :=
     exists_disjoint_adapted_endpoint_strips g hab hu hreg hboundary
   have hin₀ : ∀ x ∈ K₀, ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-      normalizedGradient g u x.1 = boundaryInclusionMfderiv x w + c • inwardCoord x := by
+      normalizedGradient g u x.1 = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x := by
     intro x hx
     apply (exists_pos_inward_decomposition_iff g x _).2
     exact normalizedGradient_inner_outwardNormal_neg_of_isLocalMin g (hmin x.1 hx)
       (hu.mdifferentiableAt (by simp)) (hreg x.1)
   have hin₁ : ∀ x ∈ K₁, ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-      (-normalizedGradient g u) x.1 = boundaryInclusionMfderiv x w + c • inwardCoord x := by
+      (-normalizedGradient g u) x.1 = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x := by
     intro x hx
     apply (exists_pos_inward_decomposition_iff g x _).2
     rw [Pi.neg_apply, map_neg, neg_apply]

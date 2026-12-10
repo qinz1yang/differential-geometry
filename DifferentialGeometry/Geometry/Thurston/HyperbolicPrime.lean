@@ -19,7 +19,7 @@ noncomputable section
 open Set Function Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Thurston
 
 open DifferentialGeometry DifferentialGeometry.Topology
 
@@ -52,10 +52,10 @@ theorem isIrreducible_of_hyperbolicStructure (P : ConnectedClosedOrientedManifol
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
     ThreeManifold.IsIrreducible P := by
   obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_hyperbolic P g hg
-  exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
+  exact ThreeManifold.isIrreducible_of_isCoveringMap P hp hsurj hlocal
 
 def HyperbolicStructurePrime : Prop :=
   ∀ P : ConnectedClosedOrientedManifold.{u} 3,
-    ∀ g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .hyperbolic → IsPrime P
+    ∀ g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier, g.model = .hyperbolic → ThreeManifold.IsPrime P
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Thurston

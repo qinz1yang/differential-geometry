@@ -47,7 +47,7 @@ theorem finite_jets_zero_extended_comp_converge_uniformly
     (hf₀ : ContDiffOn ℝ (p : ℕ∞) f₀ e.target)
     (hfs : ∀ n, tsupport (f n) ⊆ K) (hf₀s : tsupport f₀ ⊆ K)
     (hconv : ∀ S : Set F, IsCompact S → S ⊆ e.target →
-      CheegerGromovCompactness.MapCPConvergenceOn S p f f₀) :
+      Calculus.MapConvergence.MapCPConvergenceOn S p f f₀) :
     (∀ n, ContDiff ℝ (p : ℕ∞) (e.source.indicator (f n ∘ e))) ∧
       ContDiff ℝ (p : ℕ∞) (e.source.indicator (f₀ ∘ e)) ∧
       (∀ n, tsupport (e.source.indicator (f n ∘ e)) ⊆ e.symm '' K) ∧
@@ -78,9 +78,9 @@ theorem finite_jets_zero_extended_comp_converge_uniformly
       e.open_source (hs.trans hLs)
   refine ⟨fun n => hregular (hcomp n) (hsupport n),
     hregular hcomp₀ hsupport₀, hsupport, hsupport₀, ?_⟩
-  have hfixed : CheegerGromovCompactness.MapCPConvergenceOn L p
+  have hfixed : Calculus.MapConvergence.MapCPConvergenceOn L p
       (fun _ : ℕ => (e : E → F)) e :=
-    CheegerGromovCompactness.mapCInfConvergence_const (U := e.source) (e : E → F) L hL hLs p
+    Calculus.MapConvergence.mapCInfConvergence_const (U := e.source) (e : E → F) L hL hLs p
   have hcompose := hfixed.comp_finite e.open_source e.open_target hL hLs
     hconv (fun _ => he) he hf hf₀ e.mapsTo (fun _ => e.mapsTo)
   have hjet_eq (a : F → G) (j : ℕ) {x : E} (hx : x ∈ e.source) :
@@ -142,8 +142,8 @@ theorem exists_smooth_chart_approx_with_original_finite_jets
     exists_smooth_approx_supported_in_open_of_contDiff k hf hfc e.open_target hfs
   have hgk (n : ℕ) : ContDiff ℝ k (g n) := (hg n).of_le (by exact_mod_cast le_top)
   have hmapconv (S : Set F) :
-      CheegerGromovCompactness.MapCPConvergenceOn S k g f :=
-    CheegerGromovCompactness.mapCPConvergenceOn_of_tendstoUniformly (p := k) hgk hf
+      Calculus.MapConvergence.MapCPConvergenceOn S k g f :=
+    Calculus.MapConvergence.mapCPConvergenceOn_of_tendstoUniformly (p := k) hgk hf
       (fun j hj => (hconv j hj).tendstoUniformlyOn)
   exact ⟨K, hK, hKt, hfK, g, hg, hgK,
     finite_jets_zero_extended_comp_converge_uniformly e k he hK hKt

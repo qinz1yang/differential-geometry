@@ -12,20 +12,18 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem clampT_val (K : ObservedHistory.{u}) {r : ℝ} (hr : r ∈ Icc (0 : ℝ) K.horizon) :
+theorem clampT_val (K : EventData.ObservedHistory.{u}) {r : ℝ} (hr : r ∈ Icc (0 : ℝ) K.horizon) :
     (clampT K r : ℝ) = r := by
   change max 0 (min r K.horizon) = r
   rw [min_eq_left hr.2, max_eq_right hr.1]
 
-theorem tracked_unique (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
+theorem tracked_unique (K : EventData.ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
     (hle : j0 ≤ j) {X : Type v} (J : X → (K.stage j0).Carrier) (p : X)
     {z z' : (K.stage j).Carrier} (h : TrackedAt K hle J p z) (h' : TrackedAt K hle J p z') :
     z = z' := by
@@ -33,7 +31,7 @@ theorem tracked_unique (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
   obtain ⟨x', rfl, hx'⟩ := h'
   rw [K.backwardSurvivorMap_injective j0 j hle j0 le_rfl hle (hx.trans hx'.symm)]
 
-theorem tracked_succ (K : ObservedHistory.{u}) {j0 : Fin (K.eventCount + 1)}
+theorem tracked_succ (K : EventData.ObservedHistory.{u}) {j0 : Fin (K.eventCount + 1)}
     {i : Fin K.eventCount} (hle : j0 ≤ i.castSucc) {X : Type v}
     (J : X → (K.stage j0).Carrier) (p : X) {z : (K.stage i.castSucc).Carrier}
     {q : (K.stage i.succ).Carrier} (hz : TrackedAt K hle J p z)
@@ -47,7 +45,7 @@ theorem tracked_succ (K : ObservedHistory.{u}) {j0 : Fin (K.eventCount + 1)}
     (hA.append q hcross), BackwardPointTrace.append_point_before hA q hcross j0 le_rfl hle,
     ← hx, K.backwardSurvivorMap_eq_point j0 i.castSucc hle j0 le_rfl hle x hA]
 
-theorem tracked_survives_event (K : ObservedHistory.{u}) {i : Fin K.eventCount}
+theorem tracked_survives_event (K : EventData.ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {r Λ Kc : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * (9 * Kc) < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646) (hnom : ∀ h, Λ * R.nominalRadius h ≤ r)
@@ -62,15 +60,15 @@ theorem tracked_survives_event (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     (hz₀ : TrackedAt K hle J x₀ z₀)
     (hflow : ∀ᶠ t in 𝓝[<] (K.time i.succ),
       metricScalarAt ((K.event i).incoming.flow.metric t) z₀ ≤ 0) :
-    ∃ E : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (K.event i).incoming.terminalRegularOpen (K.stage i.succ).Carrier ∞,
       (∀ x ∈ B, ∀ z, TrackedAt K hle J x z →
         ∃ h : z ∈ (K.event i).incoming.terminalRegularRegion,
           (⟨z, h⟩ : (K.event i).incoming.terminalRegularOpen) ∈ E.source ∧
           TrackedAt K (hle.trans i.castSucc_lt_succ.le) J x (E ⟨z, h⟩)) ∧
-      ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+      ∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (K.event i).outputMetric.inner (E z)
-          (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
           (K.event i).terminal.metric.inner z v w := by
   obtain ⟨E, hEY, hcross, hmetric⟩ := survivor_chart_of_rm_bound R hr hΛ hKΛ hδ hnom hY hV
     (fun z hz => hz) ha' hB (x := z₀) ⟨x₀, hx₀, hz₀⟩ hflow

@@ -25,12 +25,12 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 def IsLinearSystemSolutionOn
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {n : ℕ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {n : ℕ}
     (C : ℝ → M → Fin n → Fin n → ℝ)
     (u : ℝ → M → Fin n → ℝ) (s T : ℝ) : Prop :=
   ∀ i : Fin n, ∀ t : ℝ, t ∈ Ioo s T → ∀ x : M,
     HasDerivAt (fun r : ℝ => u r x i)
-      (laplacianAt (I := I) G t (fun y : M => u t y i) x +
+      (Family.laplacianAt (I := I) G t (fun y : M => u t y i) x +
         ∑ j : Fin n, C t x i j * u t x j) t
 
 def euclideanNormSq {n : ℕ} (v : Fin n → ℝ) : ℝ :=
@@ -64,24 +64,24 @@ theorem hasDerivAt_component_sum_sq {n : ℕ} {f : Fin n → ℝ → ℝ} {f' : 
   exact hsum
 
 theorem laplacianAt_univ_sum
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {n : ℕ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {n : ℕ}
     (f : Fin n → M → ℝ) (t : ℝ) (x : M)
     (hf : ∀ i : Fin n, ∀ y : M, MDifferentiableAt I 𝓘(ℝ, ℝ) (f i) y)
     (hgrad : ∀ i : Fin n,
       MDiffAt (T% fun y : M => gradientFun (I := I) (G.metric t) (f i) y) x) :
-    laplacianAt (I := I) G t (fun y : M => ∑ i : Fin n, f i y) x =
-      ∑ i : Fin n, laplacianAt (I := I) G t (f i) x := by
-  simp only [laplacianAt_eq]
+    Family.laplacianAt (I := I) G t (fun y : M => ∑ i : Fin n, f i y) x =
+      ∑ i : Fin n, Family.laplacianAt (I := I) G t (f i) x := by
+  simp only [Family.laplacianAt_eq]
   exact laplacian_finset_sum_at (I := I) (G.connection t) (G.metric t)
     (Finset.univ : Finset (Fin n)) (f := f) (x := x)
     (fun i _ => Filter.Eventually.of_forall (hf i)) (fun i _ => hgrad i)
 
 theorem laplacianAt_sum_sq
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {n : ℕ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {n : ℕ}
     (u : M → Fin n → ℝ) (t : ℝ) (x : M)
     (hu : ∀ i : Fin n, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => u y i)) :
-    laplacianAt (I := I) G t (fun y : M => ∑ i : Fin n, u y i ^ 2) x =
-      ∑ i : Fin n, laplacianAt (I := I) G t (fun y : M => u y i ^ 2) x := by
+    Family.laplacianAt (I := I) G t (fun y : M => ∑ i : Fin n, u y i ^ 2) x =
+      ∑ i : Fin n, Family.laplacianAt (I := I) G t (fun y : M => u y i ^ 2) x := by
   refine laplacianAt_univ_sum (I := I) G (fun i : Fin n => fun y : M => u y i ^ 2) t x
     (fun i y => ((hu i).pow 2).contMDiffAt.mdifferentiableAt (by simp)) ?_
   intro i
@@ -89,37 +89,37 @@ theorem laplacianAt_sum_sq
 
 theorem deriv_le_laplacianAt_of_linear_system
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {n : ℕ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {n : ℕ}
     (C : ℝ → M → Fin n → Fin n → ℝ) (u : ℝ → M → Fin n → ℝ)
     {t : ℝ} {x : M} {Λ : ℝ}
     (hu : ∀ i : Fin n, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => u t y i))
     (hsys : ∀ i : Fin n, HasDerivAt (fun s : ℝ => u s x i)
-      (laplacianAt (I := I) G t (fun y : M => u t y i) x +
+      (Family.laplacianAt (I := I) G t (fun y : M => u t y i) x +
         ∑ j : Fin n, C t x i j * u t x j) t)
     (hC : ∀ v : Fin n → ℝ,
       2 * (∑ i : Fin n, v i * (∑ j : Fin n, C t x i j * v j)) ≤ Λ * euclideanNormSq v) :
     deriv (fun s : ℝ => ∑ i : Fin n, u s x i ^ 2) t ≤
-      laplacianAt (I := I) G t (fun y : M => ∑ i : Fin n, u t y i ^ 2) x +
+      Family.laplacianAt (I := I) G t (fun y : M => ∑ i : Fin n, u t y i ^ 2) x +
         Λ * (∑ i : Fin n, u t x i ^ 2) := by
   have hderiv : deriv (fun s : ℝ => ∑ i : Fin n, u s x i ^ 2) t =
-      ∑ i : Fin n, 2 * u t x i * (laplacianAt (I := I) G t (fun y : M => u t y i) x +
+      ∑ i : Fin n, 2 * u t x i * (Family.laplacianAt (I := I) G t (fun y : M => u t y i) x +
         ∑ j : Fin n, C t x i j * u t x j) :=
     (hasDerivAt_component_sum_sq (f := fun i : Fin n => fun s : ℝ => u s x i)
-      (f' := fun i : Fin n => laplacianAt (I := I) G t (fun y : M => u t y i) x +
+      (f' := fun i : Fin n => Family.laplacianAt (I := I) G t (fun y : M => u t y i) x +
         ∑ j : Fin n, C t x i j * u t x j) hsys).deriv
-  have hlap : laplacianAt (I := I) G t (fun y : M => ∑ i : Fin n, u t y i ^ 2) x =
-      ∑ i : Fin n, (2 * u t x i * laplacianAt (I := I) G t (fun y : M => u t y i) x +
-        2 * (G.metric t).inner x (gradientAt (I := I) G t (fun y : M => u t y i) x)
-          (gradientAt (I := I) G t (fun y : M => u t y i) x)) := by
+  have hlap : Family.laplacianAt (I := I) G t (fun y : M => ∑ i : Fin n, u t y i ^ 2) x =
+      ∑ i : Fin n, (2 * u t x i * Family.laplacianAt (I := I) G t (fun y : M => u t y i) x +
+        2 * (G.metric t).inner x (Family.gradientAt (I := I) G t (fun y : M => u t y i) x)
+          (Family.gradientAt (I := I) G t (fun y : M => u t y i) x)) := by
     rw [laplacianAt_sum_sq (I := I) G (u t) t x hu]
     exact Finset.sum_congr rfl (fun i _ =>
-      laplacianAt_sq_of_scalarRegular (I := I) (G := G) (t := t)
+      Family.laplacianAt_sq_of_scalarRegular (I := I) (G := G) (t := t)
         (f := fun y : M => u t y i) (x := x)
         (fun y => ((hu i).contMDiffAt (x := y)).mdifferentiableAt (by simp))
         (fun y => gradientFun_mdiffAt (I := I) (G.metric t) (hu i) y))
   rw [hderiv, hlap]
-  let lap : Fin n → ℝ := fun i => laplacianAt (I := I) G t (fun y : M => u t y i) x
-  let grad : Fin n → TangentSpace I x := fun i => gradientAt (I := I) G t (fun y : M => u t y i) x
+  let lap : Fin n → ℝ := fun i => Family.laplacianAt (I := I) G t (fun y : M => u t y i) x
+  let grad : Fin n → TangentSpace I x := fun i => Family.gradientAt (I := I) G t (fun y : M => u t y i) x
   change (∑ i : Fin n, 2 * u t x i * (lap i + ∑ j : Fin n, C t x i j * u t x j)) ≤
     (∑ i : Fin n, (2 * u t x i * lap i + 2 * (G.metric t).inner x (grad i) (grad i))) +
       Λ * (∑ i : Fin n, u t x i ^ 2)
@@ -148,7 +148,7 @@ theorem deriv_le_laplacianAt_of_linear_system
 theorem linear_system_eq_zero_of_initial_eq_zero
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {T : ℝ} (hT : 0 ≤ T) {n : ℕ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {T : ℝ} (hT : 0 ≤ T) {n : ℕ}
     (C : ℝ → M → Fin n → Fin n → ℝ) (u : ℝ → M → Fin n → ℝ)
     (huSmooth : ∀ i : Fin n, ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => u q.1 q.2 i) (Ioo 0 T ×ˢ (univ : Set M)))
@@ -163,7 +163,7 @@ theorem linear_system_eq_zero_of_initial_eq_zero
     ∀ t ∈ Icc 0 T, ∀ x : M, ∀ i : Fin n, u t x i = 0 := by
   obtain ⟨Λ, hΛ⟩ := hC
   let w : ℝ → M → ℝ := fun t x => ∑ i : Fin n, u t x i ^ 2
-  have hw : IsHeatPotSubsolutionOn (RealTimeInterval.closed 0 T hT) G (fun _ _ => Λ) w :=
+  have hw : IsHeatPotSubsolutionOn (TimeInterval.RealTimeInterval.closed 0 T hT) G (fun _ _ => Λ) w :=
     { jointSmooth := contMDiffOn_finsetSum (t := Finset.univ)
         (fun i _ => (huSmooth i).pow 2)
       jointCont := continuousOn_finsetSum Finset.univ (fun i _ => (huCont i).pow 2)
@@ -174,17 +174,17 @@ theorem linear_system_eq_zero_of_initial_eq_zero
       equation_le := fun t ht x =>
         deriv_le_laplacianAt_of_linear_system (I := I) (t := t) (x := x) (Λ := Λ) G C u
           (fun i => huSlice i t
-            (RealTimeInterval.regular_subset (RealTimeInterval.closed 0 T hT) ht))
-          (fun i => hsys i t ht x) (fun v => hΛ t (RealTimeInterval.regular_subset
-            (RealTimeInterval.closed 0 T hT) ht) x v) }
-  have hzero : IsHeatPotSupersolutionOn (RealTimeInterval.closed 0 T hT) G
+            (TimeInterval.RealTimeInterval.regular_subset (TimeInterval.RealTimeInterval.closed 0 T hT) ht))
+          (fun i => hsys i t ht x) (fun v => hΛ t (TimeInterval.RealTimeInterval.regular_subset
+            (TimeInterval.RealTimeInterval.closed 0 T hT) ht) x v) }
+  have hzero : IsHeatPotSupersolutionOn (TimeInterval.RealTimeInterval.closed 0 T hT) G
       (fun _ _ => Λ) (fun _ _ => (0 : ℝ)) :=
     { jointSmooth := contMDiffOn_const
       jointCont := continuousOn_const
       sliceSmooth := fun _ _ => contMDiff_const
       timeDiff := fun _ _ _ => differentiableAt_const 0
       equation_ge := fun t ht x => by
-        rw [laplacianAt_eq, DifferentialGeometry.Geometry.Operator.laplacian_const]
+        rw [Family.laplacianAt_eq, DifferentialGeometry.Geometry.Operator.laplacian_const]
         simp }
   have hle := heat_pot_comparison (I := I) G hT (fun _ _ => Λ) w (fun _ _ => (0 : ℝ))
     hw hzero Λ (fun t ht x => le_rfl) (fun x => by
@@ -260,7 +260,7 @@ theorem exists_quadratic_bound_of_continuousOn
 
 theorem exists_isLinearSystemSolutionOn_with_quadratic_bound
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {T : ℝ} {n : ℕ} {v₀ : Fin n → ℝ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {T : ℝ} {n : ℕ} {v₀ : Fin n → ℝ}
     (hv₀ : v₀ ≠ 0) :
     ∃ (C : ℝ → M → Fin n → Fin n → ℝ) (u : ℝ → M → Fin n → ℝ),
       IsLinearSystemSolutionOn (I := I) (M := M) G C u 0 T ∧
@@ -271,15 +271,15 @@ theorem exists_isLinearSystemSolutionOn_with_quadratic_bound
   refine ⟨fun _ _ _ _ => 0, fun _ _ => v₀, ?_,
     ⟨0, le_rfl, fun t ht x v => by simp [euclideanNormSq]⟩, rfl, hv₀⟩
   intro i t ht x
-  have hlap : laplacianAt (I := I) G t (fun y : M => v₀ i) x = 0 := by
-    rw [laplacianAt_eq, DifferentialGeometry.Geometry.Operator.laplacian_const]
+  have hlap : Family.laplacianAt (I := I) G t (fun y : M => v₀ i) x = 0 := by
+    rw [Family.laplacianAt_eq, DifferentialGeometry.Geometry.Operator.laplacian_const]
   rw [hlap]
   simp [hasDerivAt_const]
 
 theorem linear_system_eq_zero_of_initial_eq_zero_Icc
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {s T : ℝ} (hsT : s ≤ T) {n : ℕ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {s T : ℝ} (hsT : s ≤ T) {n : ℕ}
     (C : ℝ → M → Fin n → Fin n → ℝ) (u : ℝ → M → Fin n → ℝ)
     (huSmooth : ∀ i : Fin n, ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => u q.1 q.2 i) (Ioo s T ×ˢ (univ : Set M)))
@@ -293,7 +293,7 @@ theorem linear_system_eq_zero_of_initial_eq_zero_Icc
     (hinit : ∀ x : M, ∀ i : Fin n, u s x i = 0) :
     ∀ t ∈ Icc s T, ∀ x : M, ∀ i : Fin n, u t x i = 0 := by
   have hlen : 0 ≤ T - s := by linarith
-  let G' : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G' : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun τ => G.metric (s + τ)
       connection := fun τ => G.connection (s + τ)
       metricCompatible := fun τ => G.metricCompatible (s + τ) }
@@ -337,11 +337,11 @@ theorem linear_system_eq_zero_of_initial_eq_zero_Icc
   have hsys' : IsLinearSystemSolutionOn (I := I) (M := M) G' C' u' 0 (T - s) := by
     intro i τ hτ x
     have hbase : HasDerivAt (fun r : ℝ => u r x i)
-        (laplacianAt (I := I) G (s + τ) (fun y : M => u (s + τ) y i) x +
+        (Family.laplacianAt (I := I) G (s + τ) (fun y : M => u (s + τ) y i) x +
           ∑ j : Fin n, C (s + τ) x i j * u (s + τ) x j) (s + τ) :=
       hsys i (s + τ) ⟨by linarith [hτ.1], by linarith [hτ.2]⟩ x
     refine HasDerivAt.comp_const_add (f := fun r : ℝ => u r x i)
-      (f' := laplacianAt (I := I) G' τ (fun y : M => u' τ y i) x +
+      (f' := Family.laplacianAt (I := I) G' τ (fun y : M => u' τ y i) x +
         ∑ j : Fin n, C' τ x i j * u' τ x j) s τ ?_
     exact hbase
   have hC' : ∃ Λ : ℝ, ∀ t ∈ Icc 0 (T - s), ∀ x : M, ∀ v : Fin n → ℝ,
@@ -364,7 +364,7 @@ theorem linear_system_eq_zero_of_initial_eq_zero_Icc
 theorem linear_system_eq_zero_of_initial_eq_zero_of_continuousOn
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) {s T : ℝ} (hsT : s ≤ T) {n : ℕ}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) {s T : ℝ} (hsT : s ≤ T) {n : ℕ}
     (C : ℝ → M → Fin n → Fin n → ℝ) (u : ℝ → M → Fin n → ℝ)
     (huSmooth : ∀ i : Fin n, ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => u q.1 q.2 i) (Ioo s T ×ˢ (univ : Set M)))

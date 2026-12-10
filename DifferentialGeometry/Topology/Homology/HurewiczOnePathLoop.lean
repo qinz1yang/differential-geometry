@@ -56,7 +56,7 @@ theorem integralHomologyClass_eq_integralSingularCycleClass (n : ℕ)
     have hy : (K.sc' (n + 2) (n + 1) n).moduleCatCyclesIso.hom y =
         (⟨c, hc⟩ : integralSingularCycles n X) := by
       apply Subtype.ext
-      rw [SimplexDegree.moduleCatCyclesIso_hom_val]
+      rw [Homology.moduleCatCyclesIso_hom_val]
       have hi : (K.sc' (n + 2) (n + 1) n).iCycles y = K.iCycles (n + 1) x := by
         have h := congrArg ModuleCat.Hom.hom
           (HomologicalComplex.cyclesIsoSc'_hom_iCycles K (n + 2) (n + 1) n (by simp) (by simp))
@@ -69,7 +69,7 @@ theorem integralHomologyClass_eq_integralSingularCycleClass (n : ℕ)
           (by rw [integralChainHom_d n c, hc, integralChainHom_zero]))
       simp only [ModuleCat.hom_comp] at hli
       have hli2 := LinearMap.congr_fun hli (ULift.up 1)
-      rw [SimplexDegree.integralChainHom_apply_one] at hli2
+      rw [Homology.integralChainHom_apply_one] at hli2
       exact hli2
     rw [hy]
     rfl

@@ -11,18 +11,13 @@ noncomputable section
 open Bundle Set Manifold
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates
+namespace Metric.LocalJetBounds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-open Geometry.Riemannian
 
-open Geometry.Riemannian.CovariantDerivativeAlong
-open Geometry.Riemannian.Exponential
-open Geometry.Riemannian.NormalCoordinates
-open Geometry.Riemannian.Variation
 
 universe u uE uH
 
@@ -41,7 +36,7 @@ private local instance ljbFormNormedSpace :
   ContinuousLinearMap.toNormedSpace
 
 def HasLocalCurvDerivBound
-    (X : PointedRiemannianManifold.{u, uE, uH} (I := I)) (p : X.M) (A : Real)
+    (X : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (p : X.M) (A : Real)
     (k : Nat) (C : Real) : Prop :=
   letI : TopologicalSpace X.M := X.topology
   letI : ChartedSpace H X.M := X.charted
@@ -49,18 +44,18 @@ def HasLocalCurvDerivBound
   letI : SigmaCompactSpace X.M := X.sigmaCompact
   letI : T2Space X.M := X.t2
   ∀ x : X.M, riemannianEDistOf (I := I) X.metric p x ≤ ENNReal.ofReal A →
-    curvDerivNorm (I := I) k X.metric x ≤ C
+    Curvature.CurvatureOperator.Derivatives.curvDerivNorm (I := I) k X.metric x ≤ C
 
 structure LocalBoundedGeometryOn
-    (X : PointedRiemannianManifold.{u, uE, uH} (I := I)) (p : X.M) (A : Real) where
+    (X : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (p : X.M) (A : Real) where
   C : Nat → Real
   nonneg : ∀ k : Nat, 0 ≤ C k
   bound : ∀ k : Nat, HasLocalCurvDerivBound (I := I) X p A k (C k)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 def LocalBoundedGeometryOn.ofBoundedGeometry
-    (X : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hX : BoundedGeometry (I := I) X) (p : X.M) (A : Real) :
+    (X : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hX : CheegerGromov.Pointed.Bounds.BoundedGeometry (I := I) X) (p : X.M) (A : Real) :
     LocalBoundedGeometryOn (I := I) X p A where
   C := hX.C
   nonneg := hX.nonneg
@@ -74,7 +69,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable [RiemannianBundle fun x : M => TangentSpace I x]
 
-def CurvatureJetTerm.curvOrderAtMost (N : Nat) : CurvatureJetTerm → Prop
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJetTerm.curvOrderAtMost (N : Nat) : NormalCoordinates.Jacobi.CurvatureJetTerm → Prop
   | .zero => True
   | .atom _ => True
   | .add x y => x.curvOrderAtMost N ∧ y.curvOrderAtMost N
@@ -83,5 +78,5 @@ def CurvatureJetTerm.curvOrderAtMost (N : Nat) : CurvatureJetTerm → Prop
 
 end
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end Metric.LocalJetBounds
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates

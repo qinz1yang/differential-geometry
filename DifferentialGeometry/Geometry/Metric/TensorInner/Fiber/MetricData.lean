@@ -17,8 +17,8 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
+
 
 noncomputable section
 
@@ -33,13 +33,13 @@ omit [FiniteDimensional ℝ E] in
 @[simp] theorem tangentFlatLinear_apply
     (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
-    tangentFlatLinear (I := I) g x v w = g.inner x v w := by
+    MetricData.tangentFlatLinear (I := I) g x v w = g.inner x v w := by
   rfl
 
 omit [FiniteDimensional ℝ E] in
 theorem tangentFlatLinear_injective
     (g : SmoothRiemannianMetric I M) (x : M) :
-    Function.Injective (tangentFlatLinear (I := I) g x) := by
+    Function.Injective (MetricData.tangentFlatLinear (I := I) g x) := by
   intro v w hvw
   have hzero : forall z : TangentSpace I x, g.inner x (v - w) z = 0 := by
     intro z
@@ -58,7 +58,7 @@ theorem tangentFlatLinear_injective
 def tangentFlatEquiv (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x ≃ₗ[Real] Module.Dual Real (TangentSpace I x) :=
   LinearMap.linearEquivOfInjective
-    (tangentFlatLinear (I := I) g x)
+    (MetricData.tangentFlatLinear (I := I) g x)
     (tangentFlatLinear_injective (I := I) g x)
     Subspace.dual_finrank_eq.symm
 
@@ -69,7 +69,7 @@ def tangentFlatEquiv (g : SmoothRiemannianMetric I M) (x : M) :
   rfl
 
 def tangentMetricData (g : SmoothRiemannianMetric I M) (x : M) :
-    TangentMetricData (I := I) g x where
+    MetricData.TangentMetricData (I := I) g x where
   metric :=
     { flat := tangentFlatEquiv (I := I) g x
       symm := by
@@ -84,11 +84,11 @@ def tangentMetricData (g : SmoothRiemannianMetric I M) (x : M) :
     intro X Y
     rfl
 
-namespace TangentMetricData
+namespace MetricData.TangentMetricData
 
-end TangentMetricData
+end MetricData.TangentMetricData
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Fiber

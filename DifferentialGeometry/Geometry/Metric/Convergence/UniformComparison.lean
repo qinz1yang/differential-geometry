@@ -8,8 +8,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
+
 
 open Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -65,5 +65,5 @@ theorem exists_uniform_inner_lower_of_tendsto
     have := mul_le_mul_of_nonneg_right hm hg0
     nlinarith
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence

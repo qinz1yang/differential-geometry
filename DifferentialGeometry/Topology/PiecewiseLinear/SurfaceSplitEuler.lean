@@ -31,7 +31,7 @@ theorem eulerChar_eq_zero_of_isPLHomeomorphOn_prod_Icc
   let c : Icc a b := ⟨a, le_rfl, hab⟩
   let e : ContinuousMap.HomotopyEquiv (J.space ×ˢ Icc a b) J.space :=
     (Homeomorph.Set.prod J.space (Icc a b)).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex J.space (convex_Icc a b) c)
+      (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex J.space (convex_Icc a b) c)
   calc
     eulerChar A = Homology.eulerChar ℚ (TopCat.of A.space) := eulerChar_eq_singular A ℚ
     _ = Homology.eulerChar ℚ (TopCat.of (J.space ×ˢ Icc a b)) :=

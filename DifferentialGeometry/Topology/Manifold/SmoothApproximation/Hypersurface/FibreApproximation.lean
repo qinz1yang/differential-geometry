@@ -15,9 +15,9 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES]
   {HS : Type*} [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS}
@@ -122,7 +122,7 @@ theorem exists_smooth_approx_fibre_lipschitz [IS.Boundaryless] [CompactSpace S] 
       rw [hKe] at this
       exact absurd this (notMem_empty _)
   obtain ⟨N, m, e, r, V, hKN, he, -, -, -, hV, heV, hr, hre⟩ :=
-    DifferentialGeometry.Geometry.exists_contMDiff_embedding_retraction_near_isCompact
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_contMDiff_embedding_retraction_near_isCompact
       (I := I) hKc hKne
   set V' := V ∩ r ⁻¹' U with hV'def
   have hV' : IsOpen V' := hr.continuousOn.isOpen_inter_preimage hV hU
@@ -208,4 +208,4 @@ theorem exists_smooth_approx_fibre_lipschitz [IS.Boundaryless] [CompactSpace S] 
   rw [Real.norm_eq_abs, Real.norm_eq_abs] at hmvt
   exact hmvt.trans (mul_le_mul_of_nonneg_right hεB (abs_nonneg _))
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

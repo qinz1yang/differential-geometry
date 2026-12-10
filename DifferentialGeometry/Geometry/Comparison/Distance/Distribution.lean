@@ -59,14 +59,14 @@ noncomputable section
 open Bundle Function Manifold MeasureTheory Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+open DifferentialGeometry.Analysis.Integration.L2
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz
 open DifferentialGeometry.Geometry.Operator
-open Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [finiteE : FiniteDimensional Real E]
@@ -77,8 +77,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [sigmaM : SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local instance instMeasurableSpaceDistribution : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -173,7 +173,7 @@ theorem dist_green_identity
     [ConnectedSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (φ : C^∞⟮I, M; Real⟯)
     (hφ : φ ∈ compactlySupportedSmoothFunctions I M) :
     let ρ : M → Real := fun y => (riemannianEDist I p y).toReal
@@ -207,9 +207,9 @@ theorem dist_green_identity
     -∫ x, tangentSectionAction (I := I) X ρ x
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)
   have hdiv : ∀ x : M,
-      divergenceG (I := I) g X x = ΔG (I := I) g φ x := by
+      Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x = ΔG (I := I) g φ x := by
     intro x
-    change divergenceG (I := I) g (gradG (I := I) g φ) x = _
+    change Analysis.Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g (gradG (I := I) g φ) x = _
     rfl
   rw [integral_congr_ae (Filter.Eventually.of_forall fun x =>
     congrArg (fun z : Real => ρ x * z) (hdiv x))] at hgreen
@@ -256,22 +256,22 @@ theorem exists_dist_bounds_on_tsupport
     have : False := (Set.mem_empty_iff_false y).mp hy
     exact this.elim
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Distance
 
 section
 
 noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Exponential
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_contMDiffAt_dist_of_metric_segment
     (g : SmoothRiemannianMetric I M)
@@ -311,8 +311,8 @@ theorem exists_contMDiffAt_dist_of_metric_segment
     (fun x y => (Manifold.riemannianEDist_lt_top (I := I) x y).ne)
   let : CompleteSpace M := hcomplete.complete
   let : IsRiemannianManifold I M := ⟨fun x y => rfl⟩
-  have hEnorm : IsMetricNorm (I := I) g' :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g' x v
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g' :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g' x v
   have hd (x y : M) (hx : x ∈ B) (hy : y ∈ B) : dist x y = d x y := by
     change (riemannianEDistOf g' x y).toReal = d x y
     rw [hlocal x hx y hy, ENNReal.toReal_ofReal (hd_nonneg x y)]
@@ -356,7 +356,7 @@ theorem exists_contMDiffAt_dist_of_metric_segment
   filter_upwards [hB] with x hx
   exact (hd x (f s) hx hsB).symm
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Distance
 
 end
 end

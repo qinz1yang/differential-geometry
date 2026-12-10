@@ -15,11 +15,10 @@ open Bundle Manifold Set Function Module
 open scoped ContDiff Topology Manifold
 open DifferentialGeometry.Topology.Morse
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.ProjectiveSpace
-open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 open DifferentialGeometry.Topology.Manifold
 
 universe u uEB uHB uB uF uV uEN uHN uN
@@ -103,8 +102,8 @@ theorem discCore_types :
         range f = {y | y ∉ c.chart '' Metric.ball (0 : E3) 1} ∧
         ∀ x, f x ∈ c.chart '' Metric.sphere (0 : E3) 1 ↔ ‖(e.symm x.val).2‖ = T) ∨
       ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-          {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
-        ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0) := by
+          {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} ∞,
+        ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction (Φ x).val = 0) := by
   obtain ⟨hP, hC, hS⟩ := oriented_finite_soul_bundle_types.{u, uEB, uHB, uB, uF, uV}
   refine ⟨?_, ?_, ?_⟩
   · intro EB _ _ _ HB _ IB _ B _ _ _ F _ _ _ V _ _ _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ hd h0 e T hT
@@ -157,10 +156,10 @@ theorem discCore_types :
       rw [h, hΨ]
       rfl
     · right; right; left
-      exact exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map.{u} e hd ν hν hνS hνinj
+      exact Collapse.FiniteZeroCore.VectorBundle.exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map.{u} e hd ν hν hνS hνinj
         hνsurj hνneg hνloc T hT
     · right; right; right
-      exact exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map.{u} e hd ν hν hνS hνinj
+      exact Collapse.FiniteZeroCore.VectorBundle.exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map.{u} e hd ν hν hνS hνinj
         hνsurj hνneg hνloc T hT
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel

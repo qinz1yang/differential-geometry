@@ -15,6 +15,8 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.Ehresmann
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -22,7 +24,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -58,7 +60,7 @@ theorem finrank_halfCollarTangent (q : Torus × EuclideanHalfSpace 1) :
 
 end DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.Manifold
 
 def addCircleOrientation : ManifoldOrientation 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) 1 :=
   DifferentialGeometry.Topology.Manifold.manifoldOrientationPullback 𝓘(ℝ, ℝ) (𝓡 1)
@@ -66,7 +68,7 @@ def addCircleOrientation : ManifoldOrientation 𝓘(ℝ, ℝ) (AddCircle (1 : �
     (fun t => (AddCircle.diffeomorphCircle.isInvertible_mfderiv (by simp)).bijective)
     DifferentialGeometry.Topology.Manifold.circlePositiveOrientation
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -76,7 +78,7 @@ def lineOrientation : ManifoldOrientation 𝓘(ℝ, ℝ) ℝ 1 :=
   DifferentialGeometry.Topology.Manifold.manifoldOrientationPullback 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
     (Module.finrank_self ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) AddCircle.contMDiff_coe
     AddCircle.bijective_mfderiv_coe
-      _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.addCircleOrientation
+      _root_.DifferentialGeometry.Topology.Manifold.addCircleOrientation
 
 def lineShift : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   toEquiv := Equiv.subRight 1
@@ -88,7 +90,7 @@ theorem lineShift_preservesOrientation :
   DifferentialGeometry.Topology.preservesOrientation_pullback_of_comp_eq (Module.finrank_self ℝ)
     (fun t : ℝ => (t : AddCircle (1 : ℝ))) AddCircle.contMDiff_coe
     AddCircle.bijective_mfderiv_coe
-      _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.addCircleOrientation
+      _root_.DifferentialGeometry.Topology.Manifold.addCircleOrientation
       lineShift (fun t => by
         change ((t - 1 : ℝ) : AddCircle (1 : ℝ)) = t
         rw [AddCircle.coe_sub, AddCircle.coe_period, sub_zero])
@@ -108,7 +110,7 @@ theorem false_of_neg_monodromy_lift {S : Type u} [TopologicalSpace S]
     (hneg : ∀ t : ℝ, φ (t : AddCircle (1 : ℝ)) = -(F t : AddCircle (1 : ℝ))) : False := by
   obtain ⟨t₀, hfix, hdφ⟩ := exists_fixed_point_mfderiv_neg φ F hF1 hneg
   let oA :=
-    _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.addCircleOrientation
+    _root_.DifferentialGeometry.Topology.Manifold.addCircleOrientation
   have hrev : φ.preservesOrientation oA oA.opposite := by
     rcases Diffeomorph.preservesOrientation_or_preservesOrientation_opposite_of_preconnected_source
         φ oA oA with h | h
@@ -370,7 +372,7 @@ end Interpolation
 
 section TorusParam
 
-open DifferentialGeometry.Topology.Ehresmann.CircleFibre
+open DifferentialGeometry.Topology.Ehresmann
 
 private theorem contMDiff_cut_param {S : Type u} [TopologicalSpace S]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
@@ -619,7 +621,7 @@ theorem exists_torus_param_of_circle_fibred_surface {S : Type u} [TopologicalSpa
     ∃ e : Torus ≃ₘ⟮torusModel, 𝓡 2⟯ S, ∀ t, p (e t) = t.1 := by
   obtain ⟨f, hf, hr⟩ := exists_addCircle_fibre_embedding p hp hsub (hfib 1)
   obtain ⟨Ψ, φ, hΨ, -, hpΨ, hper, hinj, hsurj, hstrip⟩ :=
-    DifferentialGeometry.Topology.Ehresmann.CircleFibre.exists_circleCut p hp hsub f hf hr
+    DifferentialGeometry.Topology.Ehresmann.exists_circleCut p hp hsub f hf hr
   have hΨbij : ∀ q, Bijective (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) Ψ q) := by
     intro q
     obtain ⟨d, hds, hdf⟩ := hstrip 0 1 (q.2 - 1 / 2) (q.2 + 1 / 2) one_pos (by linarith only)

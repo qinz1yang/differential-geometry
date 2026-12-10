@@ -121,8 +121,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Set
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -131,50 +130,50 @@ universe u
 
 abbrev scaleChartModel := 𝓘(ℝ, ℝ).prod (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
 
-def circleScale (a t : ℝ) : Circle := AnnulusStraightening.cexp (a⁻¹ * t)
+def circleScale (a t : ℝ) : Circle := Seifert.cexp (a⁻¹ * t)
 
 theorem isLocalDiffeomorph_circleScale {a : ℝ} (ha : a ≠ 0) :
     IsLocalDiffeomorph 𝓘(ℝ, ℝ) (𝓡 1) ∞ (circleScale a) := by
   let D := (ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (M₁ := ℝ)
     (Units.mk0 a⁻¹ (inv_ne_zero ha))).toDiffeomorph
-  have he : AnnulusStraightening.cexp ∘ D = circleScale a := by
+  have he : Seifert.cexp ∘ D = circleScale a := by
     funext t
     rfl
   rw [← he]
-  exact isLocalDiffeomorph_comp AnnulusStraightening.isLocalDiffeomorph_cexp D.isLocalDiffeomorph
+  exact isLocalDiffeomorph_comp Seifert.isLocalDiffeomorph_cexp D.isLocalDiffeomorph
 
 theorem mfderiv_circleScale (a t u : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale a) t u =
-      mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp (a⁻¹ * t) (a⁻¹ * u) := by
+      mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Seifert.cexp (a⁻¹ * t) (a⁻¹ * u) := by
   have hl : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => a⁻¹ * s) t
       (a⁻¹ • ContinuousLinearMap.id ℝ ℝ) :=
     hasMFDerivAt_iff_hasFDerivAt.mpr ((hasFDerivAt_id t).const_smul a⁻¹)
-  have hc : HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp (a⁻¹ * t)
-      (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp (a⁻¹ * t)) :=
-    (AnnulusStraightening.contMDiff_cexp.mdifferentiableAt (by simp)).hasMFDerivAt
+  have hc : HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡 1) Seifert.cexp (a⁻¹ * t)
+      (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Seifert.cexp (a⁻¹ * t)) :=
+    (Seifert.contMDiff_cexp.mdifferentiableAt (by simp)).hasMFDerivAt
   have h := hc.comp t hl
-  change mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (AnnulusStraightening.cexp ∘ fun s : ℝ => a⁻¹ * s) t u = _
+  change mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (Seifert.cexp ∘ fun s : ℝ => a⁻¹ * s) t u = _
   rw [h.mfderiv]
   rfl
 
 theorem standardCuspCircleMetric_inner_cexp (s u u' : ℝ) :
-    Hyperbolic.standardCuspCircleMetric.inner (AnnulusStraightening.cexp s)
-      (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp s u)
-      (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp s u') = u * u' := by
-  have h1 : AddCircle.diffeomorphCircle.symm ∘ AnnulusStraightening.cexp =
+    Hyperbolic.standardCuspCircleMetric.inner (Seifert.cexp s)
+      (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Seifert.cexp s u)
+      (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Seifert.cexp s u') = u * u' := by
+  have h1 : AddCircle.diffeomorphCircle.symm ∘ Seifert.cexp =
       (fun t : ℝ => (t : AddCircle (1 : ℝ))) := by
     funext t
     exact AddCircle.diffeomorphCircle.symm_apply_apply _
   have h2 (v : ℝ) : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) AddCircle.diffeomorphCircle.symm
-      (AnnulusStraightening.cexp s) (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp s v) =
+      (Seifert.cexp s) (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Seifert.cexp s v) =
       mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) s v := by
     rw [← h1, mfderiv_comp s (AddCircle.diffeomorphCircle.symm.contMDiff.mdifferentiableAt
-      (by simp)) (AnnulusStraightening.contMDiff_cexp.mdifferentiableAt (by simp))]
+      (by simp)) (Seifert.contMDiff_cexp.mdifferentiableAt (by simp))]
     rfl
-  have h3 : AddCircle.diffeomorphCircle.symm (AnnulusStraightening.cexp s) =
+  have h3 : AddCircle.diffeomorphCircle.symm (Seifert.cexp s) =
       (s : AddCircle (1 : ℝ)) :=
     AddCircle.diffeomorphCircle.symm_apply_apply _
-  rw [Hyperbolic.standardCuspCircleMetric, Diffeomorph.pullbackMetricCross_inner, h2, h2, h3]
+  rw [Hyperbolic.standardCuspCircleMetric, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, h2, h2, h3]
   exact AddCircle.flatMetric_inner_mfderiv_coe s u u'
 
 def doubleCuspScaleChart (a : ℝ) : ℝ × (ℝ × ℝ) → ℝ × Topology.Torus :=
@@ -265,11 +264,11 @@ theorem exists_doubleCuspRealMetric_derivative_bound (K : ℕ) :
   refine ⟨∑ k ∈ Finset.range (K + 1), max 0 (C k),
     Finset.sum_nonneg fun k _ => le_max_left _ _, ?_⟩
   intro a ha k hk p hp
-  obtain ⟨s₁, hs₁⟩ := AnnulusStraightening.cexp_surjective p.2.1
-  obtain ⟨s₂, hs₂⟩ := AnnulusStraightening.cexp_surjective p.2.2
+  obtain ⟨s₁, hs₁⟩ := Seifert.cexp_surjective p.2.1
+  obtain ⟨s₂, hs₂⟩ := Seifert.cexp_surjective p.2.2
   have hq : doubleCuspScaleChart a (p.1, (a * s₁, a * s₂)) = p := by
-    change (p.1, (AnnulusStraightening.cexp (a⁻¹ * (a * s₁)),
-      AnnulusStraightening.cexp (a⁻¹ * (a * s₂)))) = p
+    change (p.1, (Seifert.cexp (a⁻¹ * (a * s₁)),
+      Seifert.cexp (a⁻¹ * (a * s₂)))) = p
     rw [inv_mul_cancel_left₀ ha.ne', inv_mul_cancel_left₀ ha.ne', hs₁, hs₂]
   rw [← hq, doubleCuspRealMetric_derivative_eq]
   refine (hC k (doubleCuspScaleChart 1 (p.1, (a * s₁, a * s₂))) ⟨hp, mem_univ _⟩).trans ?_
@@ -308,7 +307,7 @@ theorem doubleCuspMetric_derivative_interior (a : ℝ) (ha : 0 < a) (k : ℕ)
   let x : doubleCuspInteriorDomain.{u} := ⟨p, hp⟩
   let : SigmaCompactSpace doubleCuspInteriorDomain.{u} :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡∂ 3)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡∂ 3)
         doubleCuspInteriorDomain.{u}.isOpen)
   have h1 := curvatureDerivativeNorm_localPullMetric (doubleCuspMetric.{u} a ha)
     (Subtype.val : doubleCuspInteriorDomain.{u} → productSet.{u} 2)

@@ -13,7 +13,7 @@ open DifferentialGeometry Manifold
 open DifferentialGeometry.Topology.Manifold.AddCircle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.Manifold
 
 theorem exists_circleIsotopy_from_refl_of_preservesOrientation
     (o : ManifoldOrientation (𝓡 1) Circle 1)
@@ -30,4 +30,4 @@ theorem exists_circleIsotopy_from_refl_of_preservesOrientation
     fun t x ht => hhi (1 - t) x (by linarith),
     fun t x ht => hlo (1 - t) x (by linarith)⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.Manifold

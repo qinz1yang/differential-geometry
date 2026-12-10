@@ -15,7 +15,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold
 open scoped ContDiff Topology Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Embed
 
@@ -172,7 +171,7 @@ def sgpModelTag (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) :
   | _ => fun _ => 0
 
 def sgpModelGraph (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) :
-    ℝ → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
+    ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
   orthogonalBlocks (sgpModelTag L Z i sgn c)
 
 def sgpFullTag (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
@@ -182,7 +181,7 @@ def sgpFullTag (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) 
   | _ => fun _ => 0
 
 def sgpFullGraph (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
-    ℝ → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
+    ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
   orthogonalBlocks (sgpFullTag L Z i sgn c zsgn zc)
 
 theorem sgpModelGraph_apply (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) (a : ℝ)

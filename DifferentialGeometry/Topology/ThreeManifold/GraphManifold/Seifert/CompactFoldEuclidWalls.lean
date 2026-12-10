@@ -26,7 +26,7 @@ end DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -37,9 +37,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerOn
   obtain ⟨h0, h1, h2⟩ := σ.ne_of_interior hpos
   obtain ⟨d1, d2, hψ, hp1, hp2, -⟩ := σ.validOne_of hz h0 h1 h2 hd
   have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeOne_nonneg hz) hp1
-  have a1' := halfArg_pos hp1 (σ.im_bridgeOne_pos d1 (hpos 1))
+  have a1' := Analysis.Complex.halfArg_pos hp1 (σ.im_bridgeOne_pos d1 (hpos 1))
   have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeTwo_nonneg hz) hp2
-  have a2' := negHalfArg_lt_pi hp2 (σ.im_bridgeTwo_pos d2 (hpos 2))
+  have a2' := Analysis.Complex.negHalfArg_lt_pi hp2 (σ.im_bridgeTwo_pos d2 (hpos 2))
   have w1 := hpos 1
   have w2 := hpos 2
   rw [Geometry.Euclidean.EuclidShape.wallSide_one_eq_im_rotOne] at w1
@@ -72,9 +72,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTw
   obtain ⟨h0, h1, h2⟩ := σ.ne_of_interior hpos
   obtain ⟨d2, d0, hψ, hp2, hp0, -⟩ := σ.validTwo_of hz h0 h1 h2 hd
   have a2 := DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeTwo_nonneg hz) hp2
-  have a2' := halfArg_pos hp2 (σ.im_bridgeTwo_pos d2 (hpos 2))
+  have a2' := Analysis.Complex.halfArg_pos hp2 (σ.im_bridgeTwo_pos d2 (hpos 2))
   have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeZero_nonneg hz) hp0
-  have a0' := negHalfArg_lt_pi hp0 (σ.im_bridgeZero_pos d0 (hpos 0))
+  have a0' := Analysis.Complex.negHalfArg_lt_pi hp0 (σ.im_bridgeZero_pos d0 (hpos 0))
   have w2 := hpos 2
   have w0 := hpos 0
   rw [Geometry.Euclidean.EuclidShape.wallSide_zero_eq_rotTwo] at w0
@@ -100,9 +100,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTh
   have hp1 : 0 < σ.modThree z + (σ.bridgeOne z).re := by linarith [σ.re_bridgeOne_pos hz]
   have hp0 : 0 < σ.modThree z - (σ.bridgeZero z).re := by linarith [σ.re_bridgeZero_neg hz]
   have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeOne_nonneg hz) hp1
-  have a1' := halfArg_pos hp1 (σ.im_bridgeOne_pos d1 (hpos 1))
+  have a1' := Analysis.Complex.halfArg_pos hp1 (σ.im_bridgeOne_pos d1 (hpos 1))
   have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeZero_nonneg hz) hp0
-  have a0' := negHalfArg_lt_pi hp0 (σ.im_bridgeZero_pos d0 (hpos 0))
+  have a0' := Analysis.Complex.negHalfArg_lt_pi hp0 (σ.im_bridgeZero_pos d0 (hpos 0))
   have hψ := σ.discAngle_mem hz h0
   have hψ0 := hψ.2.2.1 (hpos 0)
   have hψ1 := hψ.2.2.2.1 (hpos 1)

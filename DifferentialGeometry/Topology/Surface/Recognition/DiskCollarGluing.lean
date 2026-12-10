@@ -12,7 +12,6 @@ open Set Metric Function
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 variable {m : ℕ}
 

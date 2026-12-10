@@ -12,8 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 theorem iterL_pair_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -23,7 +22,7 @@ theorem iterL_pair_le
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (s a r : ℕ) (hr : r ≤ a) (A B : SmoothCcTensor g 0 s) :
-    |tensorL2Inner (I := I) (M := M) g 0 s
+    |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 s
         (oneMinusConnLapSmoothIter (I := I) g 0 s a A).toFun B.toFun| ≤
       ‖oneMinusConnLapSmoothIter (I := I) g 0 s (a - r) A‖ *
         ‖oneMinusConnLapSmoothIter (I := I) g 0 s r B‖ := by

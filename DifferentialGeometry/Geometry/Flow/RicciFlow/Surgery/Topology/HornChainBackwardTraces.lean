@@ -16,7 +16,8 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -31,8 +32,8 @@ theorem TerminalLimitMetric.eventually_forall_scalar_bounds_of_scalar_mem_Ioc
   have hm : 0 < m := by linarith
   have hMx : 0 < Mx := hm.trans_le hmM
   obtain ⟨Phi, hPhi, hpinch⟩ :=
-    Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+    RicciFlow.Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   have hwdt0 : 0 < 1 / (4 * Mx * ((Ctime : ℝ) + 1)) := by positivity
   filter_upwards [Ioo_mem_nhdsLT G.lt, Ioo_mem_nhdsLT (sub_lt_self s hwdt0)] with τ hτ hτw
   intro w hw1 hw2
@@ -105,9 +106,10 @@ theorem TerminalLimitMetric.eventually_forall_scalar_bounds_of_scalar_mem_Ioc
     change metricScalarAt (G.flow.metric t) w ≤ 2 * Mx
     exact (le_max_right _ _).trans hle.le
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -151,13 +153,13 @@ theorem subset_hornHalfRange_of_isPreconnected_of_scalar_gt (P : TerminalCorePre
   subst hee
   exact he'
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-private theorem lt_scalar_of_mem_closedBall_of_gradientBoundBefore {P : OrientedThreeStage.{u}}
+private theorem lt_scalar_of_mem_closedBall_of_gradientBoundBefore {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {a s : ℝ} {G : P.IncomingSlab a s} {Cgrad : ℝ≥0} {qcan Dr τ : ℝ}
     (hgrad : G.GradientBoundBefore Cgrad qcan s) (hτ : τ ∈ Ioo a s) (hDr : 0 ≤ Dr)
     {x w : P.Carrier} (hx : 0 < G.flow.scalar τ x)
@@ -209,7 +211,7 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint) (parameters : CutoffParameters)
       {εP Λ : ℝ}
-      (P : TerminalCorePresentation
+      (P : Contract.TerminalCorePresentation
         { stage := H.stage (Fin.last H.eventCount)
           startTime := H.time (Fin.last H.eventCount)
           endTime := s
@@ -272,7 +274,7 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
   have hBc : IsCompact B := by
     refine (L.isCompact_scalar_sublevel (2 * Mmax)).of_isClosed_subset ?_ fun w hw => hw.2.2
     have hhorn : IsClosed (P.hornHalfRange c e) := by
-      simpa only [TerminalCorePresentation.hornHalfRange] using (P.horn_proper c e).isClosed_range
+      simpa only [Contract.TerminalCorePresentation.hornHalfRange] using (P.horn_proper c e).isClosed_range
     exact hhorn.inter
       ((isClosed_le continuous_const hcont).inter (isClosed_le hcont continuous_const))
   have hsnB := hsn H (Fin.last H.eventCount) G L hsing parameters P hεP c e hBc

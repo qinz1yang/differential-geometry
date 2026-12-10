@@ -16,17 +16,16 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_regional_chartFamily_withCircleAdaptedCentres
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) :
@@ -40,7 +39,7 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentres
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -48,7 +47,7 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentres
       ∀ v : ℝ, 0 < v → ∀ Aprof : ℝ → ℝ,
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} →
       ∀ Lmax : ℝ, ∃ L₀ : ℝ, 0 < L₀ ∧ ∀ Lbig : ℝ, L₀ ≤ Lbig → Lmax ≤ Lbig →
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompleteSpace X] [SigmaCompactSpace X] [ProperSpace X] [ConnectedSpace X]
@@ -65,23 +64,23 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentres
         (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
-        Nonempty (@KleinerLottApprox X C (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
+        Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X C (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
       (∀ p ∈ U₁, ∀ L, 0 < L → L ≤ Lbig → ∀ y ∈ ball p (L * ρ p),
         SectionalBoundedBelowAt g y (-((L * ρ p) ^ 2)⁻¹)) →
-      (∀ p ∈ U₁, v ≤ (DifferentialGeometry.Geometry.Collapse.ballVolume
-        (normalizedCenterMetric g (ρ p) (hρpos p)) p 1).toReal) →
+      (∀ p ∈ U₁, v ≤ (DifferentialGeometry.Geometry.Measure.ballVolume
+        (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) p 1).toReal) →
       (∀ p ∈ U₁, ∀ R, 0 < R → R ≤ Lbig → ∀ k ≤ K,
-        ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρpos p)) p R,
-          curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R) →
-      ∃ L : ChartFamilyEOn X g hmetric ρ hρpos Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ U₁ U₂,
+        ∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) p R,
+          curvatureDerivativeNorm (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R) →
+      ∃ L : Collapse.ChartFamilyEOn X g hmetric ρ hρpos Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ U₁ U₂,
         Nonempty (∀ j (hj : j ∈ L.circle.centres),
-          CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ L.circle j hj) := by
+          Collapse.CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ L.circle j hj) := by
   classical
-  obtain ⟨a₂, ha₂, hC⟩ := exists_regional_circleFamily
+  obtain ⟨a₂, ha₂, hC⟩ := Collapse.exists_regional_circleFamily
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hC⟩ := hC γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hE⟩ := exists_regional_edgeFamily hβc hβγ hγc hγc1
+  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hE⟩ := Collapse.exists_regional_edgeFamily hβc hβγ hγc hγc1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
     have hβ₂lt : β₂ < 1 := hβ₂small.trans (by norm_num)
@@ -106,7 +105,7 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentres
       (10000 * Δ + κ₀⁻¹) + b⁻¹ + (β 1)⁻¹ + (β 2)⁻¹, by positivity,
     fun Lbig hL₀ hLmax X mX _ _ _ _ _ _ g hmetric o ρ hρpos hρsm hρlip U₁ U₂ Kc hKc hU₁ hU₂
     hmargin hmodel hsecL hvol hder => ?_⟩
-  have hforms := fun p (hp : p ∈ U₁) => regional_sectional_forms g (hρpos p) hΔ1 hκ₀ hb hβ1
+  have hforms := fun p (hp : p ∈ U₁) => Collapse.regional_sectional_forms g (hρpos p) hΔ1 hκ₀ hb hβ1
     hβ2pos (fun L hL hLL => hsecL p hp L hL (hLL.trans hL₀))
   have hβ1L : (β 1)⁻¹ ≤ Lbig := by
     refine le_trans ?_ hL₀
@@ -122,8 +121,8 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentres
   obtain ⟨circle, hcut, ⟨hAd⟩⟩ := hC X g hmetric ρ hρpos hΛ.le hρlip hΛ2 β hσa hβ2b U₁ U₂ Kc
     hKc hU₁ hmodel (fun p hp => (hforms p hp).1) (fun p hp => (hforms p hp).2.1)
   have hder' : ∀ p ∈ U₁, ∀ R, 0 < R → R < (β 1)⁻¹ → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρpos p)) p R,
-        curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R :=
+      ∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) p R,
+        curvatureDerivativeNorm (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R :=
     fun p hp R hR hRβ => hder p hp R hR (hRβ.le.trans hβ1L)
   obtain ⟨slim, hslimcut⟩ := hS X g hmetric o ρ hρpos hΛ.le hρlip hΛΔ β hβ1 hβ1S U₁ U₂ Kc hKc hU₁
     (fun p hp => (hforms p hp).2.2.1) hvol hder' (fun p hp => (hforms p hp).2.2.2.1)
@@ -138,9 +137,9 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentres
     have hx1 : x ∈ U₁ := hU₂ hx
     obtain ⟨C, mC, c, hCc, -, hCdim, hCcomp, hCseg, ⟨f⟩⟩ := hmodel x hx1
     have hrank : scaledSplittingRank.{0, 0} ρ hρpos β x ≤ 2 :=
-      @splittingRank_le_two_of_no_three.{0, 0} X
+      @DifferentialGeometry.Geometry.Metric.Approximation.splittingRank_le_two_of_no_three.{0, 0} X
         (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x β
-        (@threeSplittingExclusionThreshold_excludes.{0, 0} X
+        (@Collapse.threeSplittingExclusionThreshold_excludes.{0, 0} X
           (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x C mC hCc c hCseg hCdim hCcomp σ
           (β 3) hση hβ3 f)
     rcases Nat.lt_or_ge (scaledSplittingRank.{0, 0} ρ hρpos β x) 1 with h0 | h1
@@ -153,7 +152,7 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentres
         exact le_antisymm (Nat.le_of_lt_succ h1') h1
       by_cases hsl : (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
             (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) _ x (WithLp.toLp 2 ((0 : ℝ), z)) (β 1)))
       · obtain ⟨j, hj, hsub⟩ := slim.covers x ⟨hx1, hZ1⟩ hsl
         exact Or.inr (Or.inr (Or.inl ⟨j, hj, hsub (mem_ball_self (mul_pos hΔpos (hρpos x)))⟩))
@@ -186,7 +185,7 @@ theorem exists_regional_chartFamily_withCentres
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -194,7 +193,7 @@ theorem exists_regional_chartFamily_withCentres
       ∀ v : ℝ, 0 < v → ∀ Aprof : ℝ → ℝ,
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} →
       ∀ Lmax : ℝ, ∃ L₀ : ℝ, 0 < L₀ ∧ ∀ Lbig : ℝ, L₀ ≤ Lbig → Lmax ≤ Lbig →
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompleteSpace X] [SigmaCompactSpace X] [ProperSpace X] [ConnectedSpace X]
@@ -211,15 +210,15 @@ theorem exists_regional_chartFamily_withCentres
         (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
-        Nonempty (@KleinerLottApprox X C (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
+        Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X C (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) →
       (∀ p ∈ U₁, ∀ L, 0 < L → L ≤ Lbig → ∀ y ∈ ball p (L * ρ p),
         SectionalBoundedBelowAt g y (-((L * ρ p) ^ 2)⁻¹)) →
-      (∀ p ∈ U₁, v ≤ (DifferentialGeometry.Geometry.Collapse.ballVolume
-        (normalizedCenterMetric g (ρ p) (hρpos p)) p 1).toReal) →
+      (∀ p ∈ U₁, v ≤ (DifferentialGeometry.Geometry.Measure.ballVolume
+        (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) p 1).toReal) →
       (∀ p ∈ U₁, ∀ R, 0 < R → R ≤ Lbig → ∀ k ≤ K,
-        ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρpos p)) p R,
-          curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R) →
-      ∃ L : ChartFamilyEOn X g hmetric ρ hρpos Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ U₁ U₂,
+        ∀ y ∈ riemannianBallOf (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) p R,
+          curvatureDerivativeNorm (Collapse.normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R) →
+      ∃ L : Collapse.ChartFamilyEOn X g hmetric ρ hρpos Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ U₁ U₂,
         L.circle.centres ∪ L.slim.centres ∪ L.edge.centres ⊆ U₁
       := by
   obtain ⟨a₂, ha₂, h⟩ := exists_regional_chartFamily_withCircleAdaptedCentres hσs hσs1 K hK
@@ -249,4 +248,4 @@ theorem exists_regional_chartFamily_withCentres
   · exact (L.slim.centres_subset hx).1
   · exact L.edge.centres_subset hx
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem not_four_half_plane_border_directions {q₁p q₁m q₂p q₂m : WithLp 2 (ℝ × ℝ)} {e : ℝ}
     (he : 0 ≤ e) (hesmall : e ≤ 1 / 1000)
@@ -31,7 +31,7 @@ theorem not_four_half_plane_border_directions {q₁p q₁m q₂p q₂m : WithLp 
   · intro s t
     cases s <;> cases t <;> simpa [q]
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 variable {Y : Type*} [MetricSpace Y] {q : Y} {C s Δ : ℝ}
 
@@ -48,7 +48,7 @@ theorem exists_endpoint_extension_strict (hC : 0 ≤ C)
     (show 200 * Δ < 200 * Δ + s by linarith).trans_le (le_max_right _ _),
     G.enlargeIntervalTarget hC hCL hLC hs, fun y => rfl⟩
 
-end KleinerLottApprox
+end KleinerLottApproximation.KleinerLottApprox
 
 universe u v
 variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
@@ -57,9 +57,9 @@ theorem isEdgePoint_of_physical_lipschitz_scale {p a : X} {q : Y}
     {Δ C β σ β' σ' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x)
     (hΔ : 1 ≤ Δ) (hC : 0 ≤ C)
-    (F : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
+    (F : @KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Y)) (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
       p (WithLp.toLp 2 ((0 : ℝ), q)) β)
-    (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ)
+    (G : KleinerLottApproximation.KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) σ)
     (hβ' : 0 < β') (hσ' : 0 < σ')
     (hsmallβ' : β' < 1 / 10000) (hsmallσ' : σ' < 1 / 10000)
     (hscale : (Λ : ℝ) < 1 / (1000000 * Δ))
@@ -68,11 +68,11 @@ theorem isEdgePoint_of_physical_lipschitz_scale {p a : X} {q : Y}
     (hσβ : σ < β' / 100000) (hσσ : σ < σ' / 100000)
     (hβσ : β < σ / 100000) (hββ : β < β' / 100000)
     (hlength : 200 * Δ ≤ C) (ha : dist a p ≤ 101 * Δ * ρ p)
-    (hqa : dist (@KleinerLottApprox.toFun X (WithLp 2 (ℝ × Y))
+    (hqa : dist (@KleinerLottApproximation.KleinerLottApprox.toFun X (WithLp 2 (ℝ × Y))
       (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p _ β F a).snd q < 2 * β) :
     @isEdgePoint.{u, v} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ β' σ' := by
   have hrpos : 0 < ρ a / ρ p := div_pos (hρpos a) (hρpos p)
-  have hr := @lipschitzWith_normalized_scale X mX ρ Λ hρ p (hρpos p)
+  have hr := @Scaling.lipschitzWith_normalized_scale X mX ρ Λ hρ p (hρpos p)
   have hra : @dist X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toDist a p ≤ 101 * Δ := by
     rw [MetricSpace.rescale_dist, ← div_eq_inv_mul, div_le_iff₀ (hρpos p)]
     exact ha
@@ -88,9 +88,9 @@ theorem isEdgePoint_of_physical_lipschitz_scale {p a : X} {q : Y}
 theorem coarse_border_of_physical_lipschitz_scale {p : X} {q : Y} {C b s : ℝ} {hC : 0 ≤ C}
     {Δ τ b' s' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x)
-    (F : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
+    (F : @KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Y)) (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
       p (WithLp.toLp 2 ((0 : ℝ), q)) b)
-    (G : KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) s)
+    (G : KleinerLottApproximation.KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) s)
     (hΔ : 1 ≤ Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000)
     (hscale : (Λ : ℝ) < 1 / (1000000 * Δ))
     (hend : (Λ : ℝ) < s' / (100000000 * Δ ^ 2))
@@ -110,8 +110,8 @@ theorem coarse_border_of_physical_lipschitz_scale {p : X} {q : Y} {C b s : ℝ} 
       (∀ a ∈ closure E ∩ ball p (190 * Δ), (F.stripMap G a).snd ≤ τ * Δ) ∧
       ∀ t : ℝ, |t| ≤ 100 * Δ → ∃ a ∈ E ∩ ball p (190 * Δ),
         dist (F.stripMap G a) (WithLp.toLp 2 (t, (0 : ℝ))) < τ * Δ := by
-  have hr := @lipschitzWith_normalized_scale X mX ρ Λ hρ p (hρpos p)
-  have h := @KleinerLottApprox.coarse_border_of_lipschitz_scale X Y
+  have hr := @Scaling.lipschitzWith_normalized_scale X mX ρ Λ hρ p (hρpos p)
+  have h := @KleinerLottApproximation.KleinerLottApprox.coarse_border_of_lipschitz_scale X Y
     (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p q C b s hC Δ τ b' s'
     Λ (fun x => ρ x / ρ p) F G hr (fun x => div_pos (hρpos x) (hρpos p))
     (div_self (hρpos p).ne') hΔ hτ hτsmall hscale hend hb'domain hs'domain hb'error hs'error
@@ -224,4 +224,4 @@ theorem exists_coarse_border_chart_of_isEdgePoint {Δ τ b s b' s' : ℝ} {Λ : 
     have h2 := mul_le_mul_of_nonneg_left hy0t' hc.le
     linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

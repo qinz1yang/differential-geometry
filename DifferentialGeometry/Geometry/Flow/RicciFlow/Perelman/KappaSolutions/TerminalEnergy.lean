@@ -12,15 +12,15 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter Function MeasureTheory Set
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.Comparison
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 local instance terminalEnergyTopology : TopologicalSpace F.M := F.topology
 local instance terminalEnergyCharted : ChartedSpace H F.M := F.charted
 local instance terminalEnergySmooth : IsManifold I ∞ F.M := F.smooth
@@ -34,11 +34,11 @@ private theorem lagrangian_continuousOn_terminal_interval
   apply (lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha).comp
     (continuous_const.prodMk continuous_id).continuousOn
   intro r hr
-  change (0 : ℝ) - r ^ 2 ∈ ancientTimeInterval.carrier
-  simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using neg_nonpos.mpr (sq_nonneg r)
+  change (0 : ℝ) - r ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier
+  simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using neg_nonpos.mpr (sq_nonneg r)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem curveEnergy_terminal_le_two_mul_action_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
@@ -46,12 +46,12 @@ theorem curveEnergy_terminal_le_two_mul_action_of_ancient
     curveEnergy (F.S.metric 0) alpha a b ≤ 2 * lRegularizedAction F.S 0 alpha a b := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hE := by
-    simpa only [lVelocity] using
-      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+      DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
         (g := F.S.metric 0) (gamma := alpha) (a := a) (b := b)
         (hgamma := halpha.contMDiffOn)
   have hEint : IntervalIntegrable (fun s => (F.S.metric 0).inner (alpha s)
-      (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume a b := by
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
     exact hE
   have hLag : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume a b := by
@@ -59,14 +59,14 @@ theorem curveEnergy_terminal_le_two_mul_action_of_ancient
     rw [uIcc_of_le hab]
     exact lagrangian_continuousOn_terminal_interval F alpha halpha a b
   have hpoint : ∀ s ∈ Icc a b,
-      (F.S.metric 0).inner (alpha s) (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) ≤
+      (F.S.metric 0).inner (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) ≤
         2 * lRegularizedLagrangian F.S 0 alpha s := by
     intro s hs
     have hcomp := ancientModel_metric_zero_le F hF (neg_nonpos.mpr (sq_nonneg s))
-      (alpha s) (lVelocity (I := I) alpha s)
+      (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
     have hscalar : 0 ≤ F.S.scalar (-s ^ 2) (alpha s) := by
       obtain ⟨C, hC⟩ := hF.globalScalarBound
-      exact (hC (-s^2) (by simpa only [ancientTimeInterval_carrier, mem_Iic] using neg_nonpos.mpr (sq_nonneg s)) (alpha s)).1
+      exact (hC (-s^2) (by simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic] using neg_nonpos.mpr (sq_nonneg s)) (alpha s)).1
     dsimp only [lRegularizedLagrangian]
     rw [zero_sub]
     nlinarith [mul_nonneg (sq_nonneg s) hscalar]
@@ -74,8 +74,8 @@ theorem curveEnergy_terminal_le_two_mul_action_of_ancient
   rw [intervalIntegral.integral_const_mul] at hint
   exact hint
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDist_terminal_le_of_action_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
@@ -84,8 +84,8 @@ theorem riemannianEDist_terminal_le_of_action_le
     riemannianEDistOf (F.S.metric 0) (alpha s) (alpha t) ≤
       ENNReal.ofReal (Real.sqrt (t-s) * Real.sqrt (2*A)) := by
   have hE := by
-    simpa only [lVelocity] using
-      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+      DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
         (g := F.S.metric 0) (gamma := alpha) (a := a) (b := b)
         (hgamma := halpha.contMDiffOn)
   have henergy := (curveEnergy_terminal_le_two_mul_action_of_ancient F hF alpha halpha
@@ -104,10 +104,10 @@ theorem exists_compact_range_of_ancient_action_le
   let _ : T2Space (TangentBundle I F.M) := F.t2TangentBundle
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) x (by norm_num : 0 < 4) _ hx⟩
   have hg : RiemannianMetricComplete (F.S.metric 0) :=
-    ⟨hF.complete 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl])⟩
+    ⟨hF.complete 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl])⟩
   refine ⟨{y | riemannianEDistOf (F.S.metric 0) x y ≤
       ENNReal.ofReal (Real.sqrt (b-a) * Real.sqrt (2*A))},
     hg.closedEBall_isCompact x (Real.sqrt (b-a) * Real.sqrt (2*A)), ?_⟩
@@ -145,7 +145,7 @@ theorem exists_uniform_subseq_of_ancient_action_le_of_tendsto_endpoint
     exact (curveEnergy_terminal_le_two_mul_action_of_ancient F hF (alpha n) (halpha n) hab).trans
       (mul_le_mul_of_nonneg_left (hA n) (by norm_num))
   obtain ⟨phi, g, hphi, hconv⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_strictMono_tendstoUniformly_of_curveEnergy_le
+    DifferentialGeometry.Geometry.Metric.Comparison.exists_strictMono_tendstoUniformly_of_curveEnergy_le
       (I := I) (F.S.metric 0) a b B alpha
       (fun n => (halpha n).contMDiffOn) henergy K hK
       (fun n s => hKrange n ⟨s.1, s.2, rfl⟩)

@@ -16,9 +16,9 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 
@@ -28,8 +28,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -44,7 +44,7 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [ConnectedSpace M] [CompactSpace M]
 
 theorem ncard_disjoint_family_balls_le (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
     {ρ : M → ℝ} {Λ : NNReal} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ : ℝ}
     (hΔ : 0 < Δ) (hbudget : (Λ : ℝ) * (2000000 * Δ) ≤ 1 / 4) {Je : Set M} (hfin : Je.Finite)
     (hdisj : Je.PairwiseDisjoint fun j => ball j (Δ * ρ j / 3))
@@ -61,7 +61,7 @@ theorem ncard_disjoint_family_balls_le (g : SmoothRiemannianMetric I M)
     convert hdisj using 2 with j
     simp only [id]
     ring_nf
-  have h := ncard_supports_meeting_ball_le_of_scaled_ricci_bound g hEnorm hfin.toFinset id
+  have h := Volume.ncard_supports_meeting_ball_le_of_scaled_ricci_bound g hEnorm hfin.toFinset id
     (fun j => ball j (2000000 * (Δ * ρ j))) hρ hρpos (Δ := Δ) (R := 1) (C := 2000000)
     (a := 1 / 3) (q := 1 / (4 * (1 + 2 * 2000000 + 1 / 3))) hΔ zero_le_one (by norm_num)
     (by norm_num) (by positivity) (by
@@ -71,7 +71,7 @@ theorem ncard_disjoint_family_balls_le (g : SmoothRiemannianMetric I M)
       linarith) hdisj' x (fun j hj _ => by
       have h2 : ((3 - 1 : ℕ) : ℝ) = 2 := by norm_num
       rw [hdim, h2]
-      apply ricciBoundedBelowOn_of_sectional_three g hdim
+      apply Volume.ricciBoundedBelowOn_of_sectional_three g hdim
       intro y hy
       have hj' : j ∈ Je := hfin.mem_toFinset.mp hj
       have h := hsec j hj' y (by simpa only [id] using hy)
@@ -113,12 +113,12 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
         (g : ∀ i, SmoothRiemannianMetric I (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          Curvature.CurvatureRadius.curvatureRadius (g i) p) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧ LipschitzWith (Real.toNNReal Λ) ρ ∧
-        (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+        (∀ p, Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
         (∀ L : ℝ, 0 < L → 2 * L < α i → ∀ (p : X i), ∀ y ∈ ball p (L * ρ p),
           SectionalBoundedBelowAt (g i) y (-((L * ρ p) ^ 2)⁻¹)) ∧
         (∀ s : ℝ, 0 < s → 800 * s < α i → ∀ (p : X i), ∀ y ∈ ball p (400 * (s * ρ p)),
@@ -129,7 +129,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
             (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
               f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
               ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
-            Nonempty (@KleinerLottApprox (X i) C
+            Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) C
               ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) ∧
         (∀ p : X i, scaledSplittingRank.{u, 0} ρ hρpos β p ≤ 2) ∧
         (∀ p : X i, p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 0 ∨
@@ -139,10 +139,10 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
           ∃ (C : Type) (mC : MetricSpace C) (c : C), letI := mC
           CompleteSpace C ∧ ProperSpace C ∧ dimH (univ : Set C) ≤ 2 ∧
           fourPointComparison 0 (univ : Set C) ∧
-          Nonempty (@KleinerLottApprox (X i) C
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) C
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ) ∧
           ∃ (Y : Type) (mY : MetricSpace Y) (a : Y), letI := mY
-            ∃ F : @KleinerLottApprox (X i) _ ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
+            ∃ F : @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) _ ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
               p (WithLp.toLp 2 ((0 : ℝ²), a)) (β 2),
             let hmet := hmetric i
             let hMc : CompleteSpace (X i) := complete_of_compact
@@ -163,20 +163,20 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
                 (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
                 (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
                 ∀ R (hR : 0 < R) (hRr : R < 100),
-                  let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+                  let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
                   letI := regularFiberChartedSpace f y₀
                     (contMDiff_diskPreimageMap isOpen_ball hη 100)
                     (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
                   let U : TopologicalSpace.Opens
                       (diskPreimageOpens (ball p 200) isOpen_ball η hη.continuousOn 100) :=
-                    ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
-                      (normedBallInner (F := ℝ²) 100 R).isOpen.preimage
+                    ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+                      (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage
                         (continuous_diskPreimageMap isOpen_ball hη.continuousOn 100)⟩
-                  ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
+                  ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
                       (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-                      ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
+                      ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
                     (∀ z, f (Θ z).1 = z.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
-              (Module.finrank ℝ E = 3 → ∀ z : normedBallOpens (F := ℝ²) 100,
+              (Module.finrank ℝ E = 3 → ∀ z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100,
                 let f := diskPreimageMap (ball p 200) isOpen_ball η hη.continuousOn 100
                 letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
                   (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
@@ -204,14 +204,14 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
             Js ⊆ {p | p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1 ∧
               (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
                 Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-                Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+                Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
                   ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
                   (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)))} ∧
             Js.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3)) ∧
             (∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1,
               (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
                 Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-                Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+                Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
                   ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
                   (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
               ∃ j ∈ Js, ball p (Δ * ρ p) ⊆ ball j (2 * (Δ * ρ j))) ∧
@@ -219,16 +219,16 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
               modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
                 modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)) ∧
             Je.Finite ∧
-            (∀ j ∈ Je, @isEdgePoint.{u, 0} (X i)
+            (∀ j ∈ Je, @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} (X i)
               ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) j Δ b s) ∧
             Je.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3)) ∧
-            (∀ a : X i, @isEdgePoint.{u, 0} (X i)
+            (∀ a : X i, @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} (X i)
               ((mX i).rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s →
               ∃ j ∈ Je, dist a j < Δ * ρ j) ∧
             (∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1,
               ¬ (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
                   Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-                  Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+                  Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
                     ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
                     (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
               ∃ j ∈ Je, dist p j < 2 * Δ * ρ j) ∧
@@ -242,7 +242,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
             ∀ r : X i → ℝ, ∀ hlower : ∀ p, T * ρ p ≤ r p, (∀ p, r p ≤ V * ρ p) →
             ∀ (N C : X i → Type v) [mN : ∀ j, MetricSpace (N j)] [∀ j, ProperSpace (N j)]
               [mC : ∀ j, MetricSpace (C j)] [∀ j, ProperSpace (C j)]
-              (n₀ : ∀ j, N j) (o : ∀ j, C j), (∀ j, RadialConeData (o j)) →
+              (n₀ : ∀ j, N j) (o : ∀ j, C j), (∀ j, DifferentialGeometry.Geometry.Metric.RadialConeData (o j)) →
             ∀ (δ : X i → ℝ) (η : X i → X i → ℝ) (O : X i → Set (X i)) {e : ℝ}, e < 1 / 40 →
             ∃ J₀ : Set (X i), J₀.Finite ∧ J₀.PairwiseDisjoint (fun j => ball j (r j)) ∧
               ((∀ j ∈ J₀,
@@ -251,10 +251,10 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
                 Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
                 ∀ s t, dist (f s) (f t) = dist x y * dist s t) ∧
               (∀ δ₁ : ℝ, 0 < δ₁ → δ₁ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ,
-                R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApprox (N j) (C j)
+                R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (N j) (C j)
                   ((mN j).rescale R⁻¹ (inv_pos.mpr hR)) (mC j) (n₀ j) (o j) δ₁)) ∧
               δ j < δ' ∧
-              Nonempty (@KleinerLottApprox (X i) (C j)
+              Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (C j)
                 ((mX i).rescale (r j)⁻¹ (inv_pos.mpr ((mul_pos hT (hρpos j)).trans_le (hlower j))))
                 (mC j) j (o j) (δ j)) ∧
               ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (η j)
@@ -339,7 +339,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
     intro a b
     change edist a b = riemannianEDistOf (g i) a b
     rw [edist_dist, hmetric]
-  have hEnorm : IsMetricNorm (I := I) (g i) := isMetricNorm_of_riemannianBundle (g i)
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (g i) := DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (g i)
   have : IsManifold I 1 (X i) := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have : T2Space (TangentBundle I (X i)) := inferInstance
   have hrlip : LipschitzWith (Real.toNNReal (Δ * Λ)) (fun p => Δ * ρ p) := by
@@ -356,7 +356,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
   have hsecs : ∀ p ∈ {p | p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1 ∧
         (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
           Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
             (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)))}, ∀ y ∈ ball p ((3 * 2000000 + 2 / 3) * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) y (-((2000000 * (Δ * ρ p)) ^ 2)⁻¹) := by
@@ -376,7 +376,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
       {p | p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1 ∧
         (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
           Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
             (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)))} hrlip
       (fun p => mul_pos hΔpos (hρpos p)) hsmall hsecs
@@ -386,7 +386,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
   have hns : ∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1,
       ¬ (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
           Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
             (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
       ∃ j ∈ Je, dist p j < 2 * Δ * ρ j := by
@@ -411,7 +411,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
     · exact Or.inl h0
     · by_cases hsl : (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
           Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
             ((mX i).rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) _ x
             (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)))
       · obtain ⟨j, hj, hsub⟩ := hJscov x ⟨h1, hsl⟩

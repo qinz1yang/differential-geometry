@@ -38,7 +38,7 @@ import all Mathlib.Topology.Order.OrderClosed
 open Set
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {B X : Type*} [TopologicalSpace B] [TopologicalSpace X]
   {e : B → X} (c : TwoSidedCollar e)
@@ -214,4 +214,4 @@ theorem intermediateDomainHomotopyEquiv_apply [CompactSpace B] [T2Space X]
     (hAi : interior K ⊆ A) (hAK : A ⊆ K) (x : A) :
     (c.intermediateDomainHomotopyEquiv hfront hside hAi hAK x : X) = x.val := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

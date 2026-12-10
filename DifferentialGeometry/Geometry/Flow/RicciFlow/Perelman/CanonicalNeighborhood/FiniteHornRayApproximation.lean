@@ -13,20 +13,20 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approximation_in_subend_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_finiteHorn_ray_approximation_in_subend_depth :
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) → (∀ k, lo k ≤ hi k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-          ∃ A : Geometry.Neck.FiniteHorn.RayApproximation H a b lo hi, A.connectorIndex = outer := by
+          ∃ A : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.RayApproximation H a b lo hi, A.connectorIndex = outer := by
   classical
-  obtain ⟨H₀, hH₀, hpairs⟩ := Geometry.Neck.exists_finiteHorn_approximate_pair_depth (W := W)
+  obtain ⟨H₀, hH₀, hpairs⟩ := DifferentialGeometry.Geometry.Comparison.Ends.exists_finiteHorn_approximate_pair_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth outer
   obtain ⟨target, middle, D, hD, htarget, hmiddle, hcapture, hpair⟩ := hpairs g H hdepth outer
@@ -142,13 +142,13 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approxim
       constructor <;> linarith
   }, rfl⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approximation_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_finiteHorn_ray_approximation_depth :
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) → (∀ k, lo k ≤ hi k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-          Nonempty (Geometry.Neck.FiniteHorn.RayApproximation H a b lo hi) := by
-  obtain ⟨H₀, hH₀, happ⟩ := Geometry.Neck.exists_finiteHorn_ray_approximation_in_subend_depth (W := W)
+          Nonempty (DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.RayApproximation H a b lo hi) := by
+  obtain ⟨H₀, hH₀, happ⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_finiteHorn_ray_approximation_in_subend_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth
   obtain ⟨d, hd, hlocal⟩ := happ g H hdepth 0
@@ -158,18 +158,18 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approxim
   exact ⟨A⟩
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
     (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-          ∃ A : Geometry.Neck.FiniteHorn.RayApproximation H a b lo hi, A.connectorIndex = outer := by
+          ∃ A : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.RayApproximation H a b lo hi, A.connectorIndex = outer := by
   classical
   intro outer
   obtain ⟨target, middle, D, hD, htarget, hmiddle, hcapture, hpair⟩ :=
-    Geometry.Neck.FiniteHorn.approximate_pair_of_endRay_dist_lt_sum g H hsave outer
+    DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.approximate_pair_of_endRay_dist_lt_sum g H hsave outer
   refine ⟨D / 4, by positivity, ?_⟩
   intro a b lo hi hlo hia hib hid
   let ray : Fin 2 → Geometry.EndRay H.endpoint := ![a, b]

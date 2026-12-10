@@ -28,7 +28,7 @@ open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}}
 
 theorem fillingComparison_orientation_at (T : TorusPresentation W)
@@ -129,4 +129,4 @@ theorem fillingComparison_oriented_of_cutPoint [PreconnectedSpace W.Carrier]
   fillingDiffeomorph_preservesOrientation_of_eq_at F (T.cutMap x)
     (fillingComparison_orientation_at T D H F hcomm x hx)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -54,30 +54,25 @@ import all Mathlib.Topology.Metrizable.Basic
 @[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
-open DifferentialGeometry.TensorMetric (coframeS coframeS_zero_eq_unitZeroSec
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent fiberNormSqSummand
-  fiberNormSqSummand_eq_component_sq riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (coframeS_zero_eq_unitZeroSec)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqSummand fiberNormSqSummand_eq_component_sq riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
 
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Laplacian
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -110,7 +105,7 @@ private lemma tensor03_component_eq_eval
     fiberNormSqComponent (I := I) (M := M) g₀ x 0 3 W n e K₀ J =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from W)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (fun i : Fin 3 => e (J i)) := by
   classical
   unfold fiberNormSqComponent
@@ -120,27 +115,27 @@ private lemma tensor03_component_eq_eval
   rw [coframeS_zero_eq_unitZeroSec (I := I) (M := M) g₀ x e K₀]
   rfl
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem abs_tensor03_unit_eval_le_fibreNorm_mul_sqrt
     (g₀ : SmoothRiemannianMetric I M) (x : M)
     (W : TensorRSSpace 0 3 I x) (a b c : TangentSpace I x) :
     letI : Bundle.RiemannianBundle
-        (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
     |Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from W)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons a (Fin.cons b ![c]))| ≤
-      ‖(W : Tensor0SBundle.TensorRSSpace 0 3 I x)‖ *
+      ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ *
         Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) *
           Real.sqrt (g₀.inner x c c) := by
   classical
   let instTens : Bundle.RiemannianBundle
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   let cd : InnerProductSpace.Core ℝ (TangentSpace I x) := g₀.toRiemannianMetric.toCore x
   have hc : ContinuousAt (fun v : TangentSpace I x => cd.inner v v) 0 :=
     g₀.toRiemannianMetric.continuousAt x
@@ -165,18 +160,18 @@ theorem abs_tensor03_unit_eval_le_fibreNorm_mul_sqrt
   set Bcmm : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => TangentSpace I x) ℝ :=
     tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from W)
-        (unitZeroSec (I := I) (M := M) x)) with hBcmm_def
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) with hBcmm_def
   set comp : (Fin 3 → Fin n) → ℝ :=
     fun J => Bcmm (fun i : Fin 3 => e (J i)) with hcomp_def
   have hBval : Tensor0SSpace.eval
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from W)
-        (unitZeroSec (I := I) (M := M) x))
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
       (Fin.cons a (Fin.cons b ![c])) = Bcmm vec := by
     rw [hBcmm_def]
     congr 1
   rw [hBval]
   have hcompsq : (∑ J : Fin 3 → Fin n, comp J ^ 2) =
-      ‖(W : Tensor0SBundle.TensorRSSpace 0 3 I x)‖ ^ 2 := by
+      ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ ^ 2 := by
     rw [← riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 3 x W]
     rw [hriemannianFiberNormSq W]
     rw [Fintype.sum_unique (fun K : Fin 0 → Fin n =>
@@ -190,14 +185,14 @@ theorem abs_tensor03_unit_eval_le_fibreNorm_mul_sqrt
   have hop : ‖Bcmm‖ ^ 2 ≤
       ∑ J : Fin 3 → Fin n, |Bcmm (fun i => e (J i))| ^ 2 :=
     ContinuousMultilinearMap.opNorm_sq_le_sum_sq_basisEval e Bcmm
-  have hBnorm_le : ‖Bcmm‖ ≤ ‖(W : Tensor0SBundle.TensorRSSpace 0 3 I x)‖ := by
-    have hsq : ‖Bcmm‖ ^ 2 ≤ ‖(W : Tensor0SBundle.TensorRSSpace 0 3 I x)‖ ^ 2 := by
+  have hBnorm_le : ‖Bcmm‖ ≤ ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ := by
+    have hsq : ‖Bcmm‖ ^ 2 ≤ ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ ^ 2 := by
       calc
         ‖Bcmm‖ ^ 2 ≤ ∑ J : Fin 3 → Fin n, |Bcmm (fun i => e (J i))| ^ 2 := hop
         _ = ∑ J : Fin 3 → Fin n, comp J ^ 2 := by
           refine Finset.sum_congr rfl (fun J _ => ?_)
           rw [hcomp_def, sq_abs]
-        _ = ‖(W : Tensor0SBundle.TensorRSSpace 0 3 I x)‖ ^ 2 := hcompsq
+        _ = ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ ^ 2 := hcompsq
     exact abs_le_of_sq_le_sq' hsq (norm_nonneg _) |>.2
   have hvec_norm : ∀ i : Fin 3,
       ‖vec i‖ = Real.sqrt (g₀.inner x (vec i) (vec i)) := by
@@ -210,13 +205,13 @@ theorem abs_tensor03_unit_eval_le_fibreNorm_mul_sqrt
   calc
     |Bcmm vec| = ‖Bcmm vec‖ := (Real.norm_eq_abs _).symm
     _ ≤ ‖Bcmm‖ * ∏ i : Fin 3, ‖vec i‖ := Bcmm.le_opNorm vec
-    _ ≤ ‖(W : Tensor0SBundle.TensorRSSpace 0 3 I x)‖ *
+    _ ≤ ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ *
           ∏ i : Fin 3, Real.sqrt (g₀.inner x (vec i) (vec i)) := by
         refine mul_le_mul hBnorm_le ?_ ?_ (norm_nonneg _)
         · gcongr with i _
           exact le_of_eq (hvec_norm i)
         · exact Finset.prod_nonneg (fun i _ => Real.sqrt_nonneg _)
-    _ = ‖(W : Tensor0SBundle.TensorRSSpace 0 3 I x)‖ *
+    _ = ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ *
           Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) *
             Real.sqrt (g₀.inner x c c) := by
         rw [Fin.prod_univ_three]
@@ -231,8 +226,8 @@ private def covGrad3Eval
     (P Q R : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) : ℝ :=
   Tensor0SSpace.eval
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-      (covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T)).toSection x)
-      (unitZeroSec (I := I) (M := M) x))
+      (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 (RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T)).toSection x)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
     (Fin.cons (P x) (Fin.cons (Q x) ![R x]))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -245,12 +240,12 @@ private lemma covGrad3Eval_eq_metricDiff
       metricDiffCovDeriv (I := I) g₁ g₀
         (fun b => P b) (fun b => Q b) (fun b => R b) x := by
   have hbil : ∀ (b : M) (u w : TangentSpace I b),
-      smoothCcTensorBilinForm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T) b u w =
+      Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ (RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T) b u w =
         g₁.inner b u w - g₀.inner b u w :=
-    smoothCcTensorBilinForm_ccTensor02Symm_eq_metric_sub (I := I) (M := M) g₀ g₁ T hg₁
+    RicciDeTurck.SectionDifference.smoothCcTensorBilinForm_ccTensor02Symm_eq_metric_sub (I := I) (M := M) g₀ g₁ T hg₁
   rw [covGrad3Eval,
     covGrad_unitModel_eval_eq_metricDifferenceCovariantDerivative_sub (I := I) (M := M) g₀ g₁ g₀
-      (ccTensor02Symm (I := I) g₀ T) hbil P Q R x]
+      (RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T) hbil P Q R x]
   have hzero : metricDiffCovDeriv (I := I) g₀ g₀
       (fun b => P b) (fun b => Q b) (fun b => R b) x = 0 := by
     unfold metricDiffCovDeriv; rw [sub_self]
@@ -262,7 +257,7 @@ private lemma connectionDifference_inner_eq_half_covGrad3Eval
     (hg₁ : ∀ (b : M) (u w : TangentSpace I b),
       g₁.inner b u w = g₀.inner b u w + ccTensorBilinSymm (I := I) g₀ T b u w)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    2 * g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
+    2 * g₁.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
       covGrad3Eval (I := I) (M := M) g₀ T X Y Z x
         + covGrad3Eval (I := I) (M := M) g₀ T Y X Z x
         - covGrad3Eval (I := I) (M := M) g₀ T Z X Y x := by
@@ -272,8 +267,8 @@ private lemma connectionDifference_inner_eq_half_covGrad3Eval
   exact connectionDifference_koszul_metricDiff (I := I) g₁ g₀
     X.mdifferentiableAt Y.mdifferentiableAt Z.mdifferentiableAt
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -281,85 +276,85 @@ private lemma abs_covGrad3Eval_le
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (P Q R : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     letI : Bundle.RiemannianBundle
-        (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
     |covGrad3Eval (I := I) (M := M) g₀ T P Q R x| ≤
-      ‖((covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T)).toSection x :
-          Tensor0SBundle.TensorRSSpace 0 3 I x)‖ *
+      ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 (RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T)).toSection x :
+          DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ *
         Real.sqrt (g₀.inner x (P x) (P x)) *
           Real.sqrt (g₀.inner x (Q x) (Q x)) *
             Real.sqrt (g₀.inner x (R x) (R x)) := by
   let instTens : Bundle.RiemannianBundle
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   exact abs_tensor03_unit_eval_le_fibreNorm_mul_sqrt (I := I) (M := M) g₀ x
-    ((covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T)).toSection x)
+    ((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 (RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T)).toSection x)
     (P x) (Q x) (R x)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma norm_covGrad_ccTensor02Symm_le
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) (x : M) :
     letI : Bundle.RiemannianBundle
-        (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-    ‖((covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T)).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 3 I x)‖ ≤
-      ‖((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
-          Tensor0SBundle.TensorRSSpace 0 3 I x)‖ := by
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+    ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 (RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T)).toSection x :
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ ≤
+      ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
+          DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ := by
   let instTens : Bundle.RiemannianBundle
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   set Tsw : SmoothCcTensor g₀ 0 2 :=
-    domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) T with hTsw_def
-  have hsymm : ccTensor02Symm (I := I) g₀ T = (1 / 2 : ℝ) • (T + Tsw) := rfl
-  have hcovGrad_eq : covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T) =
-      (1 / 2 : ℝ) • (covGrad (I := I) (M := M) g₀ 0 2 T +
-        covGrad (I := I) (M := M) g₀ 0 2 Tsw) := by
-    rw [hsymm, covGrad_smul, covGrad_add]
-  have htoSec : ((covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T)).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 3 I x) =
-      (1 / 2 : ℝ) • ((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x +
-        (covGrad (I := I) (M := M) g₀ 0 2 Tsw).toSection x) := by
+    RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) T with hTsw_def
+  have hsymm : RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T = (1 / 2 : ℝ) • (T + Tsw) := rfl
+  have hcovGrad_eq : CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 (RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T) =
+      (1 / 2 : ℝ) • (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T +
+        CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 Tsw) := by
+    rw [hsymm, CovariantGradient.covGrad_smul, CovariantGradient.covGrad_add]
+  have htoSec : ((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 (RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T)).toSection x :
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x) =
+      (1 / 2 : ℝ) • ((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T).toSection x +
+        (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 Tsw).toSection x) := by
     rw [hcovGrad_eq]
     rfl
-  have hsw_norm : ‖((covGrad (I := I) (M := M) g₀ 0 2 Tsw).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 3 I x)‖ =
-      ‖((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
-          Tensor0SBundle.TensorRSSpace 0 3 I x)‖ := by
-    have hfib := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
+  have hsw_norm : ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 Tsw).toSection x :
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ =
+      ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
+          DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ := by
+    have hfib := RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
       (I := I) (M := M) g₀ (s := 2) (Equiv.swap 0 1) T 1 x
-    have hiter : iteratedCovGrad (I := I) g₀ 0 2 1 T =
-        covGrad (I := I) (M := M) g₀ 0 2 T := by
-      rw [iteratedCovGrad_succ, iteratedCovGrad_zero]
-    have hiter_sw : iteratedCovGrad (I := I) g₀ 0 2 1
-          (domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) T) =
-        covGrad (I := I) (M := M) g₀ 0 2 Tsw := by
-      rw [iteratedCovGrad_succ, iteratedCovGrad_zero, hTsw_def]
+    have hiter : CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T =
+        CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T := by
+      rw [CovariantGradient.iteratedCovGrad_succ, CovariantGradient.iteratedCovGrad_zero]
+    have hiter_sw : CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1
+          (RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) T) =
+        CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 Tsw := by
+      rw [CovariantGradient.iteratedCovGrad_succ, CovariantGradient.iteratedCovGrad_zero, hTsw_def]
     rw [hiter_sw, hiter] at hfib
     rw [riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 3 x,
         riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 3 x] at hfib
-    have hnn1 : (0 : ℝ) ≤ ‖((covGrad (I := I) (M := M) g₀ 0 2 Tsw).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 3 I x)‖ := norm_nonneg _
-    have hnn2 : (0 : ℝ) ≤ ‖((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 3 I x)‖ := norm_nonneg _
+    have hnn1 : (0 : ℝ) ≤ ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 Tsw).toSection x :
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ := norm_nonneg _
+    have hnn2 : (0 : ℝ) ≤ ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ := norm_nonneg _
     exact eq_of_nonneg_of_sq_eq_sq hnn1 hnn2 hfib
   rw [htoSec, norm_smul]
   have habs : ‖(1 / 2 : ℝ)‖ = 1 / 2 := by
     rw [Real.norm_eq_abs]; norm_num
   rw [habs]
   have htri := norm_add_le
-    ((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)
-    ((covGrad (I := I) (M := M) g₀ 0 2 Tsw).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)
+    ((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)
+    ((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 Tsw).toSection x :
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)
   rw [hsw_norm] at htri
-  nlinarith only [htri, norm_nonneg ((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
-    Tensor0SBundle.TensorRSSpace 0 3 I x)]
+  nlinarith only [htri, norm_nonneg ((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
+    DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem connectionDifference_gFibreNorm_le_iteratedCovGrad
     (g₀ : SmoothRiemannianMetric I M) :
@@ -368,20 +363,20 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad
       (_h : ∀ y v w, g₁.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w)
       {δ : ℝ} (_hδ : δ < 1 / 2) (_hδ0 : 0 ≤ δ)
-      (_hbound : metricCauchySchwarzBound (I := I) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+      (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
       (x : M) (v w : TangentSpace I x),
       letI : Bundle.RiemannianBundle
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)) ≤
-        C * ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-            Tensor0SBundle.TensorRSSpace 0 3 I x)‖ *
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v w)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v w)) ≤
+        C * ‖((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
+            DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ *
           Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
   classical
   let instTens : Bundle.RiemannianBundle
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   refine ⟨3, by norm_num, ?_⟩
   intro g₁ T h δ hδ hδ0 hbound x v w
   have hcoeff : 0 < 1 - δ := by linarith
@@ -398,17 +393,17 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad
       (F := E) (V := (TangentSpace I : M → Type _)) x w).choose_spec
   have hYx : Y x = v := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
       (F := E) (V := (TangentSpace I : M → Type _)) x v).choose_spec
-  set u : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w with hu_def
-  have hu_eq : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) = u := by
+  set u : TangentSpace I x := DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v w with hu_def
+  have hu_eq : DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) = u := by
     rw [hXx, hYx]
-  set θ : Tensor0SSpace 1 I x := koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x
+  set θ : Tensor0SSpace 1 I x := RicciDeTurck.SectionDifference.koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x
     with hθ_def
   have hu_sharp : u = inverseMetricSharpFib (I := I) g₁ x θ := by
     rw [← hu_eq, hθ_def]
-    exact connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ X Y x
+    exact RicciDeTurck.SectionDifference.connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ X Y x
   set p : TangentSpace I x := inverseMetricSharpFib (I := I) g₀ x θ with hp_def
-  have hθ_flat : θ = g0FlatCLM (I := I) g₀ x p := by
-    rw [hp_def, g0FlatCLM_inverseMetricSharpFib (I := I) g₀ x θ]
+  have hθ_flat : θ = DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x p := by
+    rw [hp_def, DifferentialGeometry.Geometry.Metric.g0FlatCLM_inverseMetricSharpFib (I := I) g₀ x θ]
   set Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
       (F := E) (V := (TangentSpace I : M → Type _)) x p).choose with hZ_def
@@ -417,21 +412,21 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad
   set Nv : ℝ := Real.sqrt (g₀.inner x v v) with hNv_def
   set Nw : ℝ := Real.sqrt (g₀.inner x w w) with hNw_def
   set Np : ℝ := Real.sqrt (g₀.inner x p p) with hNp_def
-  set Gnorm : ℝ := ‖((covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T)).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hGnorm_def
+  set Gnorm : ℝ := ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 (RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T)).toSection x :
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ with hGnorm_def
   have hNv_nn : 0 ≤ Nv := Real.sqrt_nonneg _
   have hNw_nn : 0 ≤ Nw := Real.sqrt_nonneg _
   have hNp_nn : 0 ≤ Np := Real.sqrt_nonneg _
   have hGnorm_nn : 0 ≤ Gnorm := norm_nonneg _
   have hpp_eq : g₀.inner x p p = g₁.inner x u (Z x) := by
     have h1 : g₀.inner x p p =
-        cotangentToDualLinear (I := I) θ p := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) θ p := by
       rw [hp_def, inverseMetricSharpFib_inner (I := I) g₀ x θ p]
-    rw [h1, cotangentToDualLinear_apply]
-    rw [show cotangentToDual (I := I) θ p = cotangentToDual (I := I) θ (Z x) from by
+    rw [h1, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply]
+    rw [show DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) θ p = DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) θ (Z x) from by
       rw [hZx]]
     rw [hθ_def]
-    rw [koszulCovGradCovec_dual_apply (I := I) (M := M) g₀ g₁ X Y x (Z x)]
+    rw [RicciDeTurck.SectionDifference.koszulCovGradCovec_dual_apply (I := I) (M := M) g₀ g₁ X Y x (Z x)]
     rw [hu_eq]
   have hkoszul : 2 * g₁.inner x u (Z x) =
       covGrad3Eval (I := I) (M := M) g₀ T X Y Z x
@@ -481,24 +476,24 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad
     rw [← hNp_def] at hsfib
     have huu : g₀.inner x u u =
         g₀.inner x (inverseMetricSharpFib (I := I) g₁ x
-            (g0FlatCLM (I := I) g₀ x p))
-          (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x p)) := by
+            (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x p))
+          (inverseMetricSharpFib (I := I) g₁ x (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x p)) := by
       rw [hu_sharp, ← hθ_flat]
     rw [huu]
     exact hsfib
   have hsymmnorm := norm_covGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T x
   rw [← hGnorm_def] at hsymmnorm
-  have hiter_norm : ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)‖ =
-      ‖((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 3 I x)‖ := by
-    have hiter : iteratedCovGrad (I := I) g₀ 0 2 1 T =
-        covGrad (I := I) (M := M) g₀ 0 2 T := by
-      rw [iteratedCovGrad_succ, iteratedCovGrad_zero]
+  have hiter_norm : ‖((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ =
+      ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ := by
+    have hiter : CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T =
+        CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T := by
+      rw [CovariantGradient.iteratedCovGrad_succ, CovariantGradient.iteratedCovGrad_zero]
     rw [hiter]
   rw [hiter_norm]
-  set Gt : ℝ := ‖((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hGt_def
+  set Gt : ℝ := ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ with hGt_def
   have hGt_nn : 0 ≤ Gt := norm_nonneg _
   have hGle : Gnorm ≤ Gt := hsymmnorm
   have hinv_le : 1 / (1 - δ) ≤ 2 := by
@@ -554,8 +549,8 @@ private lemma le_of_coercive_triple {δ N G nv nw : ℝ}
     apply (le_div_iff₀ (mul_pos (by norm_num) hc)).2
     simpa only [mul_comm] using hlin
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -564,20 +559,20 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
       (_h : ∀ y v w, g₁.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w)
       {δ : ℝ} (_hδ : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-      (_hbound : metricCauchySchwarzBound (I := I) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+      (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
       (x : M) (v w : TangentSpace I x),
       letI : Bundle.RiemannianBundle
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w)) ≤
-        C * ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-            Tensor0SBundle.TensorRSSpace 0 3 I x)‖ *
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v w)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v w)) ≤
+        C * ‖((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
+            DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ *
           Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
   classical
   let instTens : Bundle.RiemannianBundle
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I y) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   have hceil0 : 0 < 1 - δ₀ := sub_pos.mpr hδ₀
   refine ⟨(1 / (1 - δ₀)) * (3 / 2), by positivity, ?_⟩
   intro g₁ T h δ hδ hδ0 hbound x v w
@@ -595,8 +590,8 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
       (F := E) (V := (TangentSpace I : M → Type _)) x w).choose_spec
   have hYx : Y x = v := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
       (F := E) (V := (TangentSpace I : M → Type _)) x v).choose_spec
-  set u : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x v w with hu_def
-  have hu_eq : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) = u := by
+  set u : TangentSpace I x := DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v w with hu_def
+  have hu_eq : DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) = u := by
     rw [hXx, hYx]
   set Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
@@ -606,8 +601,8 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
   set Nv : ℝ := Real.sqrt (g₀.inner x v v) with hNv_def
   set Nw : ℝ := Real.sqrt (g₀.inner x w w) with hNw_def
   set Nu : ℝ := Real.sqrt (g₀.inner x u u) with hNu_def
-  set Gnorm : ℝ := ‖((covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T)).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hGnorm_def
+  set Gnorm : ℝ := ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 (RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) g₀ T)).toSection x :
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ with hGnorm_def
   have hNv_nn : 0 ≤ Nv := Real.sqrt_nonneg _
   have hNw_nn : 0 ≤ Nw := Real.sqrt_nonneg _
   have hNu_nn : 0 ≤ Nu := Real.sqrt_nonneg _
@@ -645,17 +640,17 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
     le_of_coercive_triple (lt_of_le_of_lt hδ hδ₀) hGnorm_nn hNv_nn hNw_nn hscaled
   have hsymmnorm := norm_covGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T x
   rw [← hGnorm_def] at hsymmnorm
-  have hiter_norm : ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)‖ =
-      ‖((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 3 I x)‖ := by
-    have hiter : iteratedCovGrad (I := I) g₀ 0 2 1 T =
-        covGrad (I := I) (M := M) g₀ 0 2 T := by
-      rw [iteratedCovGrad_succ, iteratedCovGrad_zero]
+  have hiter_norm : ‖((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ =
+      ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ := by
+    have hiter : CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T =
+        CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T := by
+      rw [CovariantGradient.iteratedCovGrad_succ, CovariantGradient.iteratedCovGrad_zero]
     rw [hiter]
   rw [hiter_norm]
-  set Gt : ℝ := ‖((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hGt_def
+  set Gt : ℝ := ‖((CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ with hGt_def
   have hGt_nn : 0 ≤ Gt := norm_nonneg _
   have hGle : Gnorm ≤ Gt := hsymmnorm
   have hinv_le : 1 / (1 - δ) ≤ 1 / (1 - δ₀) := by
@@ -685,9 +680,9 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
       (1 / (1 - δ₀)) * (3 / 2) * Gt * Nv * Nw := by ring
   rw [hfinal]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
 
 end

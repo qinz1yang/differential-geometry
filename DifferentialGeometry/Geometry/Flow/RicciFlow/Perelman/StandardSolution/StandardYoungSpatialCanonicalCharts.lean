@@ -15,7 +15,6 @@ open Set
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem StandardSolution.exists_youngSpatiallyCanonical_of_le_initial_time
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
@@ -56,7 +55,7 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_
       ∃ C : ℝ, 1 ≤ C ∧ StandardSolution.BoundedCurvatureSpatiallyCanonical Θ eps τ₀ Λ C) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (S : StandardSolution) (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ),
       t ∈ Icc 0 Θ →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps :=
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps :=
   StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_young heps hsmall hΘ
     (fun τmin _ => StandardSolution.youngSpatiallyCanonical_of_bounded_curvature heps hsmall hΘ hband τmin)
 

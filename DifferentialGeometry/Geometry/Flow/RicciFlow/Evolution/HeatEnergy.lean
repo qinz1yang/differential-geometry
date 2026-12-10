@@ -16,28 +16,28 @@ noncomputable section
 open Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Evolution
   (compact_ricciFlow_volumeVariation_on_regular)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.SolutionFamily
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasDerivAt_integral_sq_of_heat_potential
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    {V u : ℝ → M → ℝ} (hu : IsHeatPotOn D (flowG S) V u)
+    (S : SolutionFamily (I := I) (M := M)) (hS : RicciFlow.IsSolutionOn S D)
+    {V u : ℝ → M → ℝ} (hu : IsHeatPotOn D (Family.flowG S) V u)
     {t : ℝ} (ht : t ∈ D.regular) (hV : Continuous (V t)) :
     HasDerivAt
       (fun s : ℝ => ∫ x, (u s x) ^ 2
@@ -73,7 +73,7 @@ theorem hasDerivAt_integral_sq_of_heat_potential
         2 * (u t x * ΔG g U x) + (2 * V t x - S.scalar t x) * (u t x) ^ 2 := by
     intro x
     have hd := (hu.equation t ht x).fun_pow 2
-    rw [hd.deriv, laplacianAt_eq_delta (flowG S) t hut rfl x]
+    rw [hd.deriv, laplacianAt_eq_delta (Family.flowG S) t hut rfl x]
     change (2 : ℝ) * (u t x) ^ (2 - 1) *
         (ΔG g U x + V t x * u t x) - S.scalar t x * (u t x) ^ 2 = _
     ring
@@ -92,7 +92,7 @@ theorem hasDerivAt_integral_sq_of_heat_potential
       rw [integral_add (hULint.const_mul 2) hpotentialInt, integral_const_mul, hGreen]
       ring
 
-end DifferentialGeometry.RicciFlow.SolutionFamily
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 noncomputable section
 
@@ -104,9 +104,8 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -114,13 +113,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasDerivAt_integral_normGradSqFun_of_finrank_eq_two
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2)
     {u : ℝ → M → ℝ} {ut : M → ℝ} {t : ℝ} (ht : t ∈ D.regular)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -210,8 +209,8 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -219,15 +218,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasDerivAt_integral_normGradSqFun_of_isHeatPotOn_of_finrank_eq_two
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2)
-    {V u : ℝ → M → ℝ} (hu : IsHeatPotOn D (flowG S) V u)
+    {V u : ℝ → M → ℝ} (hu : IsHeatPotOn D (DifferentialGeometry.Geometry.Metric.Family.flowG S) V u)
     {t : ℝ} (ht : t ∈ D.regular)
     (hV : ContMDiff I 𝓘(ℝ, ℝ) ∞ (V t)) :
     HasDerivAt
@@ -252,10 +251,10 @@ theorem hasDerivAt_integral_normGradSqFun_of_isHeatPotOn_of_finrank_eq_two
       HasDerivAt (fun s => u s x) (L x + V t x * u t x) t :=
     hu.equation t ht x
   have hLL : Integrable (fun x => (L x) ^ 2) μ :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (S.metric t) (hL.continuous.pow 2) (HasCompactSupport.of_compactSpace _)
   have hVuL : Integrable (fun x => V t x * u t x * L x) μ :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (S.metric t) ((hV.continuous.mul husmooth.continuous).mul hL.continuous)
       (HasCompactSupport.of_compactSpace _)
   have hsplit : (∫ x, (L x + V t x * u t x) * L x ∂μ) =

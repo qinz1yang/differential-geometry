@@ -25,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem not_intrinsic_line_of_compact_cylinder_cover_reflection
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (proj : M × ℝ → N) (hproj : IsLocalDiffeomorph (I.prod 𝓘(ℝ, ℝ)) J ∞ proj)

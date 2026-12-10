@@ -12,10 +12,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 def spatialNeckCoreRadiusConstant (epsilon : ℝ) : ℝ :=
   13 / 12 * Real.sqrt 2 * Real.sqrt (Real.pi ^ 2 + (epsilon⁻¹) ^ 2)
@@ -25,8 +25,8 @@ theorem spatialNeckCoreRadiusConstant_pos (epsilon : ℝ) :
   unfold spatialNeckCoreRadiusConstant
   positivity
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -38,8 +38,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I N]
 
 omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
-theorem SpatialNeckWitness.core_dist_le
-    {h : SmoothRiemannianMetric I N} {mark : SpatialNeckSphere} {p : N} {epsilon : ℝ}
+theorem SpatialNeck.SpatialNeckWitness.core_dist_le
+    {h : SmoothRiemannianMetric I N} {mark : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere} {p : N} {epsilon : ℝ}
     (W : SpatialNeckWitness h mark p epsilon) (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon) {q : N} (hq : q ∈ W.core) :
     dist p q ≤ spatialNeckCoreRadiusConstant epsilon /
@@ -70,9 +70,9 @@ theorem SpatialNeckWitness.core_dist_le
 
 omit [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)] in
 theorem eventually_spatialNeck_core_subset_ball
-    {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {marks : ℕ → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
-    (W : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) epsilon)
+    (W : ∀ i : ℕ, SpatialNeck.SpatialNeckWitness h (marks i) (centers i) epsilon)
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hscalar : Tendsto (fun i => metricScalarAt (I := I) h (centers i)) atTop atTop)
@@ -96,7 +96,7 @@ theorem eventually_spatialNeck_core_subset_ball
   rw [Metric.mem_ball, dist_comm q (centers i)]
   exact ((W i).core_dist_le hEnorm hsmall hq).trans_lt hsmallRadius
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 
 end
 
@@ -105,7 +105,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -115,8 +115,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem SpatialNeckWitness.core_edist_le
-    {h : SmoothRiemannianMetric I M} {mark : SpatialNeckSphere} {p : M} {epsilon : ℝ}
+theorem SpatialNeck.SpatialNeckWitness.core_edist_le
+    {h : SmoothRiemannianMetric I M} {mark : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere} {p : M} {epsilon : ℝ}
     (W : SpatialNeckWitness h mark p epsilon) (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     {q : M} (hq : q ∈ W.core) :
     riemannianEDistOf h q p ≤ ENNReal.ofReal (spatialNeckCoreRadiusConstant epsilon /
@@ -145,7 +145,7 @@ theorem SpatialNeckWitness.core_edist_le
       dsimp only [spatialNeckCoreRadiusConstant, spatialNeckScale]
       ring
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 
 end
 

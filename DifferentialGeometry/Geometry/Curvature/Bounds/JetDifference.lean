@@ -15,18 +15,13 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature.Bounds
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -68,8 +63,8 @@ theorem uniformRm04Sup
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ x : M,
         Real.sqrt (normSq0S (I := I) g₀ x 4
@@ -78,25 +73,25 @@ theorem uniformRm04Sup
   obtain ⟨F, hF0, hF⟩ :=
     uniformCurvSup (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2
   refine ⟨(Module.finrank ℝ E : ℝ) ^ 2 * F, by positivity, fun x => ?_⟩
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₀ x
-  have hinv : MetricInverseInBasis (I := I) g₀ x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₀ x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g₀ x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   have hcompB : ∀ slots : Fin 4 → Fin (Module.finrank Real (TangentSpace I x)),
-      |component0S (I := I) basis (metricRm04 (I := I) (M := M) g₀ x) slots| ≤ F := by
+      |TensorField.Coordinates.component0S (I := I) basis (metricRm04 (I := I) (M := M) g₀ x) slots| ≤ F := by
     intro slots
     have hvec : (fun a : Fin 4 => basis (slots a)) =
         vec4 (I := I) (basis (slots 0)) (basis (slots 1)) (basis (slots 2))
           (basis (slots 3)) := by
       funext a
       fin_cases a <;> simp [vec4]
-    have hval : component0S (I := I) basis (metricRm04 (I := I) (M := M) g₀ x) slots =
+    have hval : TensorField.Coordinates.component0S (I := I) basis (metricRm04 (I := I) (M := M) g₀ x) slots =
         g₀.inner x (basis (slots 3))
           (riemannOp (cov := leviCivitaConnection (I := I) g₀) x
             (basis (slots 0)) (basis (slots 1)) (basis (slots 2))) := by
-      rw [component0S, hvec]
+      rw [TensorField.Coordinates.component0S, hvec]
       rw [show metricRm04 (I := I) (M := M) g₀ x = metricRm04At (I := I) (M := M) g₀ x from rfl]
       rw [← metricRm04StandardAt_apply (I := I) (M := M) g₀ x]
       exact metricRm04StandardAt_eq_inner_riemannOp (I := I) (M := M) g₀ x _ _ _ _
@@ -117,7 +112,7 @@ theorem uniformRm04Sup
       _ = Real.sqrt (g₀.inner x R R) := by rw [hunit (slots 3)]; simp
       _ ≤ Real.sqrt (F ^ 2) := Real.sqrt_le_sqrt hRR
       _ = F := Real.sqrt_sq hF0
-  have hcard := normSq0S_le_card_of_component_bound (I := I) g₀ x 4 basis hinv
+  have hcard := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_le_card_of_component_bound (I := I) g₀ x 4 basis hinv
     (metricRm04 (I := I) (M := M) g₀ x) F hF0 hcompB
   have hfr : Module.finrank Real (TangentSpace I x) = Module.finrank ℝ E := rfl
   have hcardval :
@@ -140,8 +135,8 @@ theorem uniformCurvJet1Conn
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
+    (hjet1 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ x : M,
         Real.sqrt (normSq0S (I := I) g₀ x 5
@@ -151,7 +146,7 @@ theorem uniformCurvJet1Conn
   have hΛ0 : (0 : ℝ) < Λ := lt_of_lt_of_le one_pos hΛ
   obtain ⟨C0, hC00, hC0⟩ :=
     uniformRm04Sup (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2
-  have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
+  have hEq : Bounds.MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
     ⟨hΛ, fun x _ v => hcomp x v⟩
   refine ⟨(4 : ℝ) * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) *
     ((3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ)) * C0, by positivity, fun x => ?_⟩
@@ -159,7 +154,7 @@ theorem uniformCurvJet1Conn
       -(diffStep (I := I) gBase g₀ 4 (metricRm04 (I := I) (M := M) g₀) x) := by
     simp only [diffStep, ContMDiffSection.coe_sub, Pi.sub_apply]
     abel
-  rw [hneg, DifferentialGeometry.Tensor0SBundle.normSq0S_neg]
+  rw [hneg, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_neg]
   refine le_trans
     (diffStep_jet_one_le (I := I) (M := M) gBase g₀ 4
       (metricRm04 (I := I) (M := M) g₀) hEq hjet1 (Set.mem_univ x)) ?_
@@ -169,5 +164,5 @@ theorem uniformCurvJet1Conn
   refine le_trans (le_of_eq ?_) hstep
   norm_num
 
-end RicciFlow
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.Bounds

@@ -10,14 +10,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Pair
 
@@ -89,7 +89,7 @@ theorem edgeB_derivative_region {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
     i hi j hj
   exact ⟨a, ha, fun x hx w hw => (hEC x hx).2 w hw⟩
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem edgeB_derivative {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
@@ -126,9 +126,9 @@ theorem edgeB_derivative {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
     U₂ Ue₁ Ue₂ oM ĝ hMc F
   let hSigma : SigmaCompactSpace (W.pieceInterior ⊤) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen W.model (W.pieceInterior ⊤).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen W.model (W.pieceInterior ⊤).isOpen)
   exact @hregion (W.pieceInterior ⊤) (inducedMetricSpace ĝ)
-    (interiorCharted W) (interiorManifold W) hMc hSigma
+    (DifferentialGeometry.Geometry.Boundary.interiorCharted W) (DifferentialGeometry.Geometry.Boundary.interiorManifold W) hMc hSigma
     ĝ (inducedMetricSpace_hmetric ĝ) (fun x => ρ x) (fun x => hρ x) Λ β σs K σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     {x | ENNReal.ofReal 10 < distanceToBoundary W g x} U₂ Ue₁ Ue₂ oM F

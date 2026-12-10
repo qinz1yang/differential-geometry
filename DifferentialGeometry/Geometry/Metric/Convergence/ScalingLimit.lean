@@ -8,7 +8,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Filter Set
 open DifferentialGeometry.Geometry.Metric
@@ -97,4 +97,4 @@ theorem MetricCInfConvergenceOnCompacts.scaleMetric_of_tendsto_one
   intro K hK p
   exact (hconv K hK p).scaleMetric_of_tendsto_one hK hc hscale
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

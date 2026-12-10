@@ -14,9 +14,9 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -85,16 +85,16 @@ theorem not_compact_space_of_positive_scalar_limit_of_source_scalar_tendsto_zero
   obtain ⟨i, hi, hsmalli⟩ := (hbound.and hsmall).exists
   exact not_lt_of_ge (hi (x i)) hsmalli
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -155,4 +155,4 @@ theorem exists_eventually_scalar_bounds_and_bounded_radius_of_compact_positive_l
   · rw [← hxy]
     exact (le_abs_self _).trans (hu.2 y (mem_univ y))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

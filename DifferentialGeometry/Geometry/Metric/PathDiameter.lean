@@ -25,7 +25,7 @@ theorem exists_uniform_speed_path (g : SmoothRiemannianMetric I M) :
   classical
   obtain ⟨p0⟩ := (inferInstance : Nonempty M)
   have hcont : Continuous (fun q : M => riemannianEDistOf (I := I) g p0 q) :=
-    DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g p0
+    DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g p0
   obtain ⟨q0, -, hmax⟩ :=
     (isCompact_univ (X := M)).exists_isMaxOn (Set.univ_nonempty) hcont.continuousOn
   have hq0 : riemannianEDistOf (I := I) g p0 q0 ≠ ⊤ :=
@@ -72,7 +72,7 @@ theorem exists_uniform_speed_path (g : SmoothRiemannianMetric I M) :
   have hclosed : ∀ x : M, IsClosed (riemannianClosedBallOf (I := I) g x D₁) := by
     intro x
     change IsClosed {y : M | riemannianEDistOf (I := I) g x y ≤ ENNReal.ofReal D₁}
-    exact isClosed_le (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g x)
+    exact isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g x)
       continuous_const
   have hcompact : ∀ x : M, IsCompact (riemannianClosedBallOf (I := I) g x D₁) :=
     fun x => (isCompact_univ (X := M)).of_isClosed_subset (hclosed x) (Set.subset_univ _)
@@ -107,7 +107,7 @@ theorem exists_uniform_speed_path (g : SmoothRiemannianMetric I M) :
   refine ⟨K * D₁, mul_nonneg hK0 hD₁0, ?_⟩
   intro x y
   obtain ⟨γ, hγ, hγ0, hγ1, -, hspeed⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_minimizer_in_riemannianClosedBall
+    DifferentialGeometry.Geometry.Metric.CurveEnergy.exists_contMDiff_minimizer_in_riemannianClosedBall
       (I := I) g x y (hR x y) (hcompact x)
   let τ : ℝ → ℝ := Real.smoothTransition
   have hτ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ τ :=

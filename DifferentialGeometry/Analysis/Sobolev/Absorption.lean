@@ -47,8 +47,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
 open DifferentialGeometry.Analysis.Spectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -68,35 +68,35 @@ theorem exists_absorption_bound_scalarMul
       ((Set.univ : Set M) ×ˢ R)) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ t, t ∈ K →
-        ∀ U : SmoothCcTensor q 0 0,
+        ∀ U : Integration.L2.SmoothSections.SmoothCcTensor q 0 0,
           2 * tensorL2Inner (I := I) (M := M) q 0 0
               (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
               (scalarSmul (I := I) (M := M) q 0 0 (ζ t) U).toFun ≤
             ((1 : ℝ) / 4) *
-                ‖ccTensorToHs (I := I) (M := M) q 0 ((n + 1 : ℕ) : ℝ) U‖ ^ 2 +
-              C * ‖ccTensorToHs (I := I) (M := M) q 0 (n : ℝ) U‖ ^ 2 := by
+                ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((n + 1 : ℕ) : ℝ) U‖ ^ 2 +
+              C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (n : ℝ) U‖ ^ 2 := by
   classical
   obtain ⟨P, hP_nn, hpair⟩ :=
     iterL_smul_uniform (I := I) (M := M) q n ζ hK hKR hζ
-  obtain ⟨Clo, hClo_nn, hlo⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) q 0 n
-  obtain ⟨Chi, hChi_nn, hhi⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) q 0 (n + 1)
+  obtain ⟨Clo, hClo_nn, hlo⟩ := TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) q 0 n
+  obtain ⟨Chi, hChi_nn, hhi⟩ := TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) q 0 (n + 1)
   let Q : ℝ := P * Chi * Clo
   have hQ_nn : 0 ≤ Q := by
     dsimp only [Q]
     positivity
   refine ⟨4 * Q ^ 2, by positivity, ?_⟩
   intro t ht U
-  let A : SmoothCcTensor q 0 0 :=
+  let A : Integration.L2.SmoothSections.SmoothCcTensor q 0 0 :=
     scalarSmul (I := I) (M := M) q 0 0 (ζ t) U
   let Jhi : ℝ :=
     ∑ j ∈ Finset.range (n + 2),
-      ‖iteratedCovGrad (I := I) q 0 0 j U‖
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 j U‖
   let Jlo : ℝ :=
     ∑ j ∈ Finset.range (n + 1),
-      ‖iteratedCovGrad (I := I) q 0 0 j U‖
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) q 0 0 j U‖
   let Hhi : ℝ :=
-    ‖ccTensorToHs (I := I) (M := M) q 0 ((n + 1 : ℕ) : ℝ) U‖
-  let Hlo : ℝ := ‖ccTensorToHs (I := I) (M := M) q 0 (n : ℝ) U‖
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((n + 1 : ℕ) : ℝ) U‖
+  let Hlo : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (n : ℝ) U‖
   have hpairU :
       |tensorL2Inner (I := I) (M := M) q 0 0
           (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun A.toFun| ≤

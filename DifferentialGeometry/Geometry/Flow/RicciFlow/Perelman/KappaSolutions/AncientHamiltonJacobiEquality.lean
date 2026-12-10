@@ -51,8 +51,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -61,7 +60,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance AncientHamiltonJacobiEquality.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance AncientHamiltonJacobiEquality.instChartedSpaceM : ChartedSpace H F.M := F.charted
@@ -129,7 +128,7 @@ theorem ancient_lCost_hamilton_jacobi_eq_of_mdifferentiableAt
     rw [hcost, sub_self]
     exact hbound.mono fun _ ha ↦ sub_nonneg.mpr ha
   have hcontact := hmin.hasDerivAt_eq_zero (hact.sub hcurve)
-  let v : TangentSpace I q := lVelocity (I := I) alpha b
+  let v : TangentSpace I q := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b
   have hpair : dt + g.inner q w v =
       (1 / 2 : ℝ) * g.inner q v v + 2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q := by
     have hmetric : g.inner (alpha b) = g.inner q := congrArg _ hend

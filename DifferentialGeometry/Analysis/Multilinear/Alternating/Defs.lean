@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Multilinear.Alternating
 
 open scoped BigOperators
 
@@ -65,4 +65,4 @@ theorem normalizedWedge_apply (A B : StrongDual Real V) (v : Fin 2 -> V) :
   simp [normalizedWedge, ContinuousAlternatingMap.alternatizeUncurryFin_apply,
     Fin.sum_univ_two, Fin.removeNth, sub_eq_add_neg]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Multilinear.Alternating

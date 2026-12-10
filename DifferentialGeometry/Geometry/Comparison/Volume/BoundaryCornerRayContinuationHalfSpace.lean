@@ -16,14 +16,12 @@ noncomputable section
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayContinuationHalfSpace
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 
 
@@ -34,11 +32,11 @@ private abbrev halfVC_OX124 : EuclideanSpace ℝ (Fin 3) :=
   HasSmoothBoundary.inwardCoordE (𝓡∂ 3)
 
 theorem halfSpace_corner_ray_frame_continuation :
-    let := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace.halfSpaceInterior)
-    let := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace.halfSpaceInterior)
-    let k := boundaryInteriorAtlasMetric DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace.halfSpaceMetric
+    let := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := DifferentialGeometry.Geometry.Comparison.Volume.halfSpaceInterior)
+    let := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := DifferentialGeometry.Geometry.Comparison.Volume.halfSpaceInterior)
+    let k := boundaryInteriorAtlasMetric DifferentialGeometry.Geometry.Comparison.Volume.halfSpaceMetric
     ∃ a T : ℝ, 0 < a ∧ 0 < T ∧
-    ∃ σ : EuclideanSpace ℝ (Fin 3) → TangentBundle (𝓡 3) DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace.halfSpaceInterior,
+    ∃ σ : EuclideanSpace ℝ (Fin 3) → TangentBundle (𝓡 3) DifferentialGeometry.Geometry.Comparison.Volume.halfSpaceInterior,
     ∃ v : EuclideanSpace ℝ (Fin 3),
     ∃ F : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - 1) → ∀ r : ℝ,
       TangentSpace (𝓡 3) (boundaryPhasePoint k σ v r),
@@ -50,9 +48,9 @@ theorem halfSpace_corner_ray_frame_continuation :
       (∀ r, r ∈ Ioo (-a) T → ∀ i,
         k.inner (boundaryPhasePoint k σ v r) (F i r)
           (curveVelocity (I := 𝓡 3) (fun q => boundaryPhasePoint k σ v q) r) = 0) := by
-  let := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace.halfSpaceInterior)
-  let := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace.halfSpaceInterior)
-  let k := boundaryInteriorAtlasMetric DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace.halfSpaceMetric
+  let := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := DifferentialGeometry.Geometry.Comparison.Volume.halfSpaceInterior)
+  let := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := DifferentialGeometry.Geometry.Comparison.Volume.halfSpaceInterior)
+  let k := boundaryInteriorAtlasMetric DifferentialGeometry.Geometry.Comparison.Volume.halfSpaceMetric
   dsimp only
   have hp : (𝓡∂ 3).IsBoundaryPoint (0 : EuclideanHalfSpace 3) := by
     simp [ModelWithCorners.IsBoundaryPoint, extChartAt,
@@ -63,7 +61,7 @@ theorem halfSpace_corner_ray_frame_continuation :
     exact hp
   obtain ⟨b, hb⟩ := hparam
   obtain ⟨G, _hcomplete, O, _hpO, _hG, V, ρ, _hρ, _hall, hlaunch⟩ :=
-    exists_boundary_corner_ray_frame DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace.halfSpaceMetric 0 b hb.symm
+    exists_boundary_corner_ray_frame DifferentialGeometry.Geometry.Comparison.Volume.halfSpaceMetric 0 b hb.symm
   have hVne : halfVC_OX124 ≠ 0 := by
     intro hz
     have hh := congrArg (fun x : EuclideanSpace ℝ (Fin 3) => x 0) hz
@@ -106,6 +104,6 @@ theorem halfSpace_corner_ray_frame_continuation :
   obtain ⟨F, _hFeq, _hFsm', hFpar', hFON', hFperp'⟩ := hcont ((L - a) / 2) hT hdomT
   exact ⟨a, (L - a) / 2, ha.1, hT, σ, v, F, hdomT, hFpar', hFON', hFperp'⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayContinuationHalfSpace
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

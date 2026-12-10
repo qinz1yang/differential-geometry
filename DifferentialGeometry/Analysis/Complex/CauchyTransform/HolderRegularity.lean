@@ -168,7 +168,6 @@ open scoped Topology ContDiff Convolution NNReal RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 

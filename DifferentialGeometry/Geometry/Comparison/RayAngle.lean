@@ -10,11 +10,11 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem comparisonAngle_self_dist_eq_zero_iff {X : Type*} [MetricSpace X] {s : ℝ} (hs : 0 < s)
-    (x y : X) : comparisonAngle s s (dist x y) = 0 ↔ x = y := by
-  rw [comparisonAngle, comparisonCosine, Real.arccos_eq_zero]
+    (x y : X) : Toponogov.comparisonAngle s s (dist x y) = 0 ↔ x = y := by
+  rw [Toponogov.comparisonAngle, Toponogov.comparisonCosine, Real.arccos_eq_zero]
   have hden : 0 < 2 * s * s := by positivity
   rw [le_div_iff₀ hden]
   constructor
@@ -26,9 +26,9 @@ theorem comparisonAngle_self_dist_eq_zero_iff {X : Type*} [MetricSpace X] {s : �
     rw [h, dist_self]
     nlinarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.Geometry.Comparison.EndAngles
+namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -91,4 +91,4 @@ theorem angle_eq_zero_iff_eventuallyEqual (a b : Geometry.EndRay E) {θ : ℝ}
     by_contra hne
     exact lt_irrefl _ (hsmall |θ| (abs_pos.mpr hne))
 
-end DifferentialGeometry.Geometry.Comparison.EndAngles
+end DifferentialGeometry.Geometry.Comparison

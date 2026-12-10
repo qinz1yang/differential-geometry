@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem exists_positive_surface_local_product_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -52,7 +52,7 @@ theorem exists_positive_surface_local_product_at_later_time
           h.prod ((euclideanMetric (E := ℝ)).restrictOpen O)) ∧
       (∀ k : K, 0 < metricScalarAt h k) ∧
       (∀ (k : K) (v w : TangentSpace (perpModel (S.metric t) x e) k),
-        LinearIndependent ℝ ![v, w] → 0 < Geometry.Riemannian.sectionalCurvature h k v w) ∧
+        LinearIndependent ℝ ![v, w] → 0 < Riemann.SectionalCurvature.sectionalCurvature h k v w) ∧
       ∀ k ∈ K, ∀ r ∈ O, ∀ v : TangentSpace I (phi (k, r)),
         (v ∈ curvatureOperatorImageAnnihilatorAt (S.metric t) (phi (k, r))
           ⟨metricRm04At (S.metric t) (phi (k, r)),

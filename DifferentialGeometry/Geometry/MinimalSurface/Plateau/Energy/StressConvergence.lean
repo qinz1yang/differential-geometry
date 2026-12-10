@@ -152,21 +152,21 @@ theorem tendsto_radialDiskEnergyFirstVariation_to_weak_stress_of_energy_tendsto
     {ψ : ℝ → ℝ} {C : ℝ≥0} (hψ : LipschitzWith C ψ) :
     Tendsto (fun n => radialDiskEnergyFirstVariation g (u n) ψ) atTop
       (𝓝 (∑ i : Fin 2, ∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
-        radialDiskStressCoefficient ψ (Complex.orthonormalBasisOneI.repr.symm x) i j *
+        Analysis.Complex.radialDiskStressCoefficient ψ (Complex.orthonormalBasisOneI.repr.symm x) i j *
           pullbackMetricCoefficients g r (w x)
           (WithLp.toLp 2 (fun k => (hw k).weakGrad x i))
           (WithLp.toLp 2 (fun k => (hw k).weakGrad x j)))) := by
   let e := Complex.orthonormalBasisOneI.repr.symm
   have ht (i j : Fin 2) := tendsto_integral_pullback_gradient_pair_of_disk_energy_tendsto
     g hΦ hN hr hΦN hleft u hu w hs hw hrep hweak hae henergy
-    (fun x => radialDiskStressCoefficient ψ (e x) i j)
-    (((measurable_radialDiskStressCoefficient ψ i j).comp e.continuous.measurable).aestronglyMeasurable)
-    (Eventually.of_forall fun x => norm_radialDiskStressCoefficient_le hψ (e x) i j) i j
+    (fun x => Analysis.Complex.radialDiskStressCoefficient ψ (e x) i j)
+    (((Analysis.Complex.measurable_radialDiskStressCoefficient ψ i j).comp e.continuous.measurable).aestronglyMeasurable)
+    (Eventually.of_forall fun x => Analysis.Complex.norm_radialDiskStressCoefficient_le hψ (e x) i j) i j
   have hsum := tendsto_finsetSum Finset.univ fun i _ =>
     tendsto_finsetSum Finset.univ fun j _ => ht i j
   have heq (n : ℕ) : radialDiskEnergyFirstVariation g (u n) ψ =
       ∑ i : Fin 2, ∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
-        radialDiskStressCoefficient ψ (e x) i j *
+        Analysis.Complex.radialDiskStressCoefficient ψ (e x) i j *
           pullbackMetricCoefficients g r (Φ (diskExtension (u n) (e x)))
             (fderiv ℝ (fun y => Φ (diskExtension (u n) (e y))) x (EuclideanSpace.single i 1))
             (fderiv ℝ (fun y => Φ (diskExtension (u n) (e y))) x (EuclideanSpace.single j 1)) := by

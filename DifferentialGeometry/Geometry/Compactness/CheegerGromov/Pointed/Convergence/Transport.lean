@@ -22,13 +22,11 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology
@@ -36,10 +34,10 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-def PointedRiemannianConvergenceMaps.pullback {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
-    {L N : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel} {σ : ℕ → ℕ}
+def PointedRiemannianConvergenceMaps.pullback {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel}
+    {L N : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ)
-    (e : N.M ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint) :
+    (e : N.M ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint) :
     PointedRiemannianConvergenceMaps X N σ where
   partialDiffeomorph n := e.toPartialDiffeomorph.trans (Φ.partialDiffeomorph n)
   source_exhausts := by
@@ -60,21 +58,21 @@ def PointedRiemannianConvergenceMaps.pullback {X : PointedRiemannianSeq.{u, 0, 0
     change Φ.map n (e N.basepoint) = (X.obj (σ n)).basepoint
     rw [hp]; exact Φ.basepoint_map n
 
-theorem PointedRiemannianConvergenceMaps.source_pullback {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
-    {L N : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel} {σ : ℕ → ℕ}
+theorem PointedRiemannianConvergenceMaps.source_pullback {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel}
+    {L N : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ)
-    (e : N.M ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint) (n : ℕ) :
+    (e : N.M ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint) (n : ℕ) :
     (Φ.pullback e hp).source n = e ⁻¹' Φ.source n := by
   ext x
   change (x ∈ univ ∧ e x ∈ Φ.source n) ↔ e x ∈ Φ.source n
   simp
 
-theorem PointedRiemannianConvergenceMaps.exists_metricConvergenceData_canonicalSourceData_pullback {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
-    {L N : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel} {σ : ℕ → ℕ}
+theorem PointedRiemannianConvergenceMaps.exists_metricConvergenceData_canonicalSourceData_pullback {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel}
+    {L N : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) (C : MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
-    (e : N.M ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint)
-    (hg : N.metric = Diffeomorph.pullbackMetricCross L.metric e) :
+    (e : N.M ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint)
+    (hg : N.metric = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e) :
     ∃ C' : MetricConvergenceData (Φ.pullback e hp),
       ∀ n, C'.domain n = CanonicalMetricCompactness.canonicalSourceData (Φ.pullback e hp) n := by
   let Ψ := Φ.pullback e hp
@@ -91,15 +89,15 @@ theorem PointedRiemannianConvergenceMaps.exists_metricConvergenceData_canonicalS
       exact (show x ∈ e ⁻¹' Φ.source n from (Φ.source_pullback e hp n) ▸ hx)
     let A := Geometry.Metric.immersionInducedMetric (X.obj (σ n)).metric
       (pointedMaps_restrict_isSmoothEmbedding Φ e U n hU).isImmersion
-    have hA : ∀ (x : U) (v w : TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel x),
+    have hA : ∀ (x : U) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         A.inner x v w = (X.obj (σ n)).metric.inner (Ψ.map n x)
-          (mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (Ψ.map n) x v)
-          (mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (Ψ.map n) x w) := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Ψ.map n) x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Ψ.map n) x w) := by
       intro x v w
       rw [Geometry.Metric.immersionInducedMetric_inner]
-      have hd : mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (fun y : U => Φ.map n (e y)) x =
-          mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (Ψ.map n) (x : N.M) :=
-        mfderiv_restrict_open (I := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel) (J := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel) (Ψ.map n) U x
+      have hd : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y : U => Φ.map n (e y)) x =
+          mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Ψ.map n) (x : N.M) :=
+        mfderiv_restrict_open (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (Ψ.map n) U x
       rw [hd]
       rfl
     rw [canonicalSourceData_derivNormSupOn_eq_of_open_pullback Ψ n U (Subset.refl _) A K hsrc p hA, hg]
@@ -112,8 +110,8 @@ theorem PointedRiemannianConvergenceMaps.exists_metricConvergenceData_canonicalS
     exact (hn₀ n hn).2)
   exact ⟨C', hC'⟩
 
-def PointedRiemannianConvergenceMaps.subseq {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
-    {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel} {σ : ℕ → ℕ}
+def PointedRiemannianConvergenceMaps.subseq {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel}
+    {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) :
     PointedRiemannianConvergenceMaps (X.subseq σ) L id where
   partialDiffeomorph := Φ.partialDiffeomorph
@@ -122,8 +120,8 @@ def PointedRiemannianConvergenceMaps.subseq {X : PointedRiemannianSeq.{u, 0, 0} 
   basepoint_map := Φ.basepoint_map
 
 theorem exists_canonical_subseq_convergence
-    {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
-    {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel} {σ : ℕ → ℕ}
+    {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel}
+    {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) (C : MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) :
     ∃ C' : MetricConvergenceData Φ.subseq,
@@ -138,4 +136,4 @@ theorem exists_canonical_subseq_convergence
       exact (hn₀ n hn).2)
   exact ⟨C', hC'⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

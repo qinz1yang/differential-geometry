@@ -11,26 +11,24 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section Generic
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-def chainBoundaryUContinuousLinearMap (b : κ) : BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] ℝ :=
+def chainBoundaryUContinuousLinearMap (b : κ) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] ℝ :=
   (EuclideanSpace.proj (0 : Fin 2)).comp ((ContinuousLinearMap.fst ℝ ℝ² ℝ).comp
     (((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ : WithLp 2 (ℝ² × ℝ) ≃L[ℝ] ℝ² × ℝ) :
       WithLp 2 (ℝ² × ℝ) →L[ℝ] ℝ² × ℝ).comp
@@ -38,8 +36,8 @@ def chainBoundaryUContinuousLinearMap (b : κ) : BlockSpace (fun _ : ι ⊕ κ =
 
 theorem contMDiff_chainBoundaryU {E' H' M : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M]
-    [ChartedSpace H' M] {E : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)}
-    (hE : ContMDiff I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ∞ E) (b : κ) :
+    [ChartedSpace H' M] {E : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)}
+    (hE : ContMDiff I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ∞ E) (b : κ) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (chainBoundaryU E b) := by
   have h := (chainBoundaryUContinuousLinearMap (ι := ι) b).contDiff.comp_contMDiff hE
   exact h

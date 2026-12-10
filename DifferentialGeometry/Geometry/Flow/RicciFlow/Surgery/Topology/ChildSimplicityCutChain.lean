@@ -10,15 +10,18 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace TubeSystem
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type u} [TopologicalSpace M] (T : TubeSystem M)
 
 namespace PuncturedCoreCutChain
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def ofSimplyConnectedComponent (c : ConnectedComponents ↥T.core)
     (h : SimplyConnectedSpace ↥(T.puncturedCoreComponent c)) : T.PuncturedCoreCutChain c where
@@ -47,9 +50,10 @@ end PuncturedCoreCutChain
 
 end TubeSystem
 
-namespace SmoothCutCapTransition
+namespace Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem puncturedCoreCutChainExists_iff_componentwisePuncturedCoreOfParent :
     E.HasPuncturedCoreCutChain ↔ E.ComponentwisePuncturedCoreOfParent :=
@@ -77,8 +81,8 @@ theorem not_nonempty_childCarrierCollaredStarCover_of_capRange_eq_univ
     (hcore : SimplyConnectedSpace (E.ChildCore c)) :
     ¬ Nonempty (E.ChildCarrierCollaredStarCover c) :=
   E.not_nonempty_childCarrierCollaredStarCover_of_not_simplyConnectedSpace c hcore
-    (not_simplyConnectedSpace_childCarrier_of_capRange_eq_univ E c hne huniv)
+    (RicciFlow.Surgery.Topology.not_simplyConnectedSpace_childCarrier_of_capRange_eq_univ E c hne huniv)
 
-end SmoothCutCapTransition
+end Surgery.SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

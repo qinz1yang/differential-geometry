@@ -10,10 +10,10 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Measure
+namespace DifferentialGeometry.Analysis.Calculus.Rademacher
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -53,6 +53,6 @@ theorem riemannianVolumeMeasure_nondiff_null
     exact hnd (hx (Set.mem_univ x))
   · simpa only [preimage_univ, inter_univ] using hf
 
-end DifferentialGeometry.Geometry.Measure
+end DifferentialGeometry.Analysis.Calculus.Rademacher
 
 end

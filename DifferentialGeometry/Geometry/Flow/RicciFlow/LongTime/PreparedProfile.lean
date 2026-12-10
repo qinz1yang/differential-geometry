@@ -18,9 +18,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem chainState_delta_eq_accuracy (S : PreparedSpatialChain pBase C P g) (N : ℕ) :
+theorem chainState_delta_eq_accuracy (S : History.PreparedSpatialChain pBase C P g) (N : ℕ) :
     ∀ t : ℝ, 0 < t → ∃ n : ℕ, n ≤ N ∧ (S.state (N + 1)).parameters.delta t = S.accuracy n := by
   induction N with
   | zero =>
@@ -37,7 +37,7 @@ theorem chainState_delta_eq_accuracy (S : PreparedSpatialChain pBase C P g) (N :
       refine ⟨n, hn.trans (Nat.le_succ N), ?_⟩
       rw [((S.successor (N + 1)).parameters_past t (not_lt.mp hE)).1, h]
 
-theorem chainDiagonal_delta_eq_accuracy (S : PreparedSpatialChain pBase C P g) {t : ℝ}
+theorem chainDiagonal_delta_eq_accuracy (S : History.PreparedSpatialChain pBase C P g) {t : ℝ}
     (ht : 0 < t) : ∃ n : ℕ, (chainDiagonal S).delta t = S.accuracy n := by
   obtain ⟨n, -, h⟩ := chainState_delta_eq_accuracy S (Nat.ceil t) t ht
   exact ⟨n, h⟩
@@ -102,7 +102,7 @@ theorem exists_recenter_bad_twin (q : CutoffParameters) :
   rw [inv_mul_cancel₀ hd.ne'] at h1
   linarith
 
-theorem not_obsLink_global (S : PreparedSpatialChain pBase C P g)
+theorem not_obsLink_global (S : History.PreparedSpatialChain pBase C P g)
     (hlim : Tendsto (chainDiagonal S).delta atTop (𝓝 0)) :
     ¬ ∀ (n : ℕ) (t : ℝ), 0 ≤ t →
       (S.observation n).parameters.delta t = (chainDiagonal S).delta t := by
@@ -148,7 +148,7 @@ theorem recenter_q0_iff_base {pB : CutoffParameters} {Γ : ClosedBirthConstants}
   exact recenter_global_iff_base T q₀ (fun t ht => (hdiag t ht).1)
     (by linarith [pB.recenterConstant_ge_four])
 
-theorem hacc_of_chainDiagonal (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
+theorem hacc_of_chainDiagonal (S : History.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
       q.neckRadius t = (chainDiagonal S).neckRadius t)
     (hD : ∀ u : ℝ, 0 ≤ u → (chainDiagonal S).delta u ^ 2 *

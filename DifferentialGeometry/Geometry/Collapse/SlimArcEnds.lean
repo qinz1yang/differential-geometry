@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -47,18 +47,18 @@ end Free
 
 section Arcs
 
-variable {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W} {Cu : CuspCores W E}
+variable {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : GraphManifold.Decomposition.ZeroDomains W} {Cu : GraphManifold.Decomposition.CuspCores W E}
 
-theorem ArcEnds.exists_of_ends {pieceSet : Set W.Carrier} {slice : Bool → Set W.Carrier}
-    (h : ∀ b : Bool, ∃ (k : Option (NeighbourFace Z Cu)) (fn : W.Carrier → ℝ)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcEnds.exists_of_ends {pieceSet : Set W.Carrier} {slice : Bool → Set W.Carrier}
+    (h : ∀ b : Bool, ∃ (k : Option (GraphManifold.Decomposition.NeighbourFace Z Cu)) (fn : W.Carrier → ℝ)
         (near : TopologicalSpace.Opens W.Carrier),
-      (∀ F, k = some F → slice b = neighbourSet F) ∧
+      (∀ F, k = some F → slice b = GraphManifold.Decomposition.neighbourSet F) ∧
       (k = none → (near : Set W.Carrier) ⊆ W.interior) ∧
       (k = none → ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ fn near) ∧
       (k = none → ∀ x ∈ near, fn x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) fn x ≠ 0) ∧
       (k = none → slice b = {x | x ∈ near ∧ fn x = 0}) ∧
       (k = none → pieceSet ∩ near = {x | x ∈ near ∧ fn x ≤ 0})) :
-    Nonempty (ArcEnds Z Cu pieceSet slice) := by
+    Nonempty (GraphManifold.Decomposition.ArcEnds Z Cu pieceSet slice) := by
   choose k fn near h1 h2 h3 h4 h5 h6 using h
   exact ⟨{
     kind := k
@@ -72,12 +72,12 @@ theorem ArcEnds.exists_of_ends {pieceSet : Set W.Carrier} {slice : Bool → Set 
     fn_eq := fun b hk => h6 b hk }⟩
 
 omit [IsManifold I3 ∞ X] in
-def SphereArcExit.ofProduct (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereArcExit.ofProduct (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m)
-    (ends : ArcEnds Z Cu (range (φ ∘ m)) fun b => range fun z => (φ ∘ m) (z, iccEnd b)) :
-    SphereArcExit Z Cu where
+    (ends : GraphManifold.Decomposition.ArcEnds Z Cu (range (φ ∘ m)) fun b => range fun z => (φ ∘ m) (z, iccEnd b)) :
+    GraphManifold.Decomposition.SphereArcExit Z Cu where
   F := φ ∘ m
   smooth := φ.contMDiff.comp hm
   injective := φ.injective.comp hinj
@@ -85,12 +85,12 @@ def SphereArcExit.ofProduct (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
   ends := ends
 
 omit [IsManifold I3 ∞ X] in
-def TorusArcExit.ofProduct (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusArcExit.ofProduct (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : Torus × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m)
-    (ends : ArcEnds Z Cu (range (φ ∘ m)) fun b => range fun z => (φ ∘ m) (z, iccEnd b)) :
-    TorusArcExit Z Cu where
+    (ends : GraphManifold.Decomposition.ArcEnds Z Cu (range (φ ∘ m)) fun b => range fun z => (φ ∘ m) (z, iccEnd b)) :
+    GraphManifold.Decomposition.TorusArcExit Z Cu where
   F := φ ∘ m
   smooth := φ.contMDiff.comp hm
   injective := φ.injective.comp hinj
@@ -138,34 +138,34 @@ theorem wholeSurfaceIntervalProduct_range_comp
 
 end Product
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Geometry.Collapse
 
 section SlimArcEndsWithNeighbourFacesMoved
 
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-variable {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W}
-  {Cu : CuspCores W E}
+variable {W : CompactCarrier.{0}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : GraphManifold.Decomposition.ZeroDomains W}
+  {Cu : GraphManifold.Decomposition.CuspCores W E}
 
-theorem ArcEnds.exists_of_ends3 {pieceSet : Set W.Carrier}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcEnds.exists_of_ends3 {pieceSet : Set W.Carrier}
     {slice : Bool → Set W.Carrier}
-    (Q : Bool → Option (NeighbourFace Z Cu) → (W.Carrier → ℝ) → Prop)
-    (h : ∀ b : Bool, ∃ (k : Option (NeighbourFace Z Cu)) (fn : W.Carrier → ℝ)
+    (Q : Bool → Option (GraphManifold.Decomposition.NeighbourFace Z Cu) → (W.Carrier → ℝ) → Prop)
+    (h : ∀ b : Bool, ∃ (k : Option (GraphManifold.Decomposition.NeighbourFace Z Cu)) (fn : W.Carrier → ℝ)
         (near : TopologicalSpace.Opens W.Carrier),
-      (∀ F, k = some F → slice b = neighbourSet F) ∧
+      (∀ F, k = some F → slice b = GraphManifold.Decomposition.neighbourSet F) ∧
       (k = none → (near : Set W.Carrier) ⊆ W.interior) ∧
       (k = none → ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ fn near) ∧
       (k = none → ∀ x ∈ near, fn x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) fn x ≠ 0) ∧
       (k = none → slice b = {x | x ∈ near ∧ fn x = 0}) ∧
       (k = none → pieceSet ∩ near = {x | x ∈ near ∧ fn x ≤ 0}) ∧
       Q b k fn) :
-    ∃ ends : ArcEnds Z Cu pieceSet slice, ∀ b, Q b (ends.kind b) (ends.fn b) := by
+    ∃ ends : GraphManifold.Decomposition.ArcEnds Z Cu pieceSet slice, ∀ b, Q b (ends.kind b) (ends.fn b) := by
   choose k fn near h1 h2 h3 h4 h5 h6 h7 using h
   exact ⟨{
     kind := k
@@ -178,7 +178,7 @@ theorem ArcEnds.exists_of_ends3 {pieceSet : Set W.Carrier}
     fn_level := fun b hk => h5 b hk
     fn_eq := fun b hk => h6 b hk }, fun b => h7 b⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Geometry.Collapse
 
 end SlimArcEndsWithNeighbourFacesMoved
 
@@ -187,7 +187,7 @@ section SlimArcFreeEndsMoved
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -216,20 +216,20 @@ end FreeMoved
 
 section ArcsMoved
 
-variable {n : ℕ} {E : BoundaryTori W n} {Z : ZeroDomains W} {Cu : CuspCores W E}
+variable {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : GraphManifold.Decomposition.ZeroDomains W} {Cu : GraphManifold.Decomposition.CuspCores W E}
 
-theorem ArcEnds.exists_of_ends2 {pieceSet : Set W.Carrier}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcEnds.exists_of_ends2 {pieceSet : Set W.Carrier}
     {slice : Bool → Set W.Carrier} (Q : Bool → (W.Carrier → ℝ) → Prop)
-    (h : ∀ b : Bool, ∃ (k : Option (NeighbourFace Z Cu)) (fn : W.Carrier → ℝ)
+    (h : ∀ b : Bool, ∃ (k : Option (GraphManifold.Decomposition.NeighbourFace Z Cu)) (fn : W.Carrier → ℝ)
         (near : TopologicalSpace.Opens W.Carrier),
-      (∀ F, k = some F → slice b = neighbourSet F) ∧
+      (∀ F, k = some F → slice b = GraphManifold.Decomposition.neighbourSet F) ∧
       (k = none → (near : Set W.Carrier) ⊆ W.interior) ∧
       (k = none → ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ fn near) ∧
       (k = none → ∀ x ∈ near, fn x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) fn x ≠ 0) ∧
       (k = none → slice b = {x | x ∈ near ∧ fn x = 0}) ∧
       (k = none → pieceSet ∩ near = {x | x ∈ near ∧ fn x ≤ 0}) ∧
       (k = none → Q b fn)) :
-    ∃ ends : ArcEnds Z Cu pieceSet slice, ∀ b, ends.kind b = none → Q b (ends.fn b) := by
+    ∃ ends : GraphManifold.Decomposition.ArcEnds Z Cu pieceSet slice, ∀ b, ends.kind b = none → Q b (ends.fn b) := by
   choose k fn near h1 h2 h3 h4 h5 h6 h7 using h
   exact ⟨{
     kind := k
@@ -244,6 +244,6 @@ theorem ArcEnds.exists_of_ends2 {pieceSet : Set W.Carrier}
 
 end ArcsMoved
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Geometry.Collapse
 
 end SlimArcFreeEndsMoved

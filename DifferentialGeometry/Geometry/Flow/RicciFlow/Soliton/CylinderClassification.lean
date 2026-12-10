@@ -29,16 +29,16 @@ theorem normalizedGradientRicciSoliton_isometry_trichotomy_of_rank_one
     {x₀ : M} (hrank : metricCurvatureOperatorRankAt g x₀ hdim = 1) :
     (∃ e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
         (𝓡 2).prod 𝓘(Real, Real), I⟯ M,
-      Diffeomorph.pullbackMetricCross g e = roundThreeCylinderShrinkerMetric ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e = roundThreeCylinderShrinkerMetric ∧
       ∀ x, f (e x) = 1 + x.2 ^ 2 / 4) ∨
     (∃ e : (RealProjectivePlane × Real) ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), I⟯ M,
-      Diffeomorph.pullbackMetricCross g e =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e =
         (scaleMetric 2 (by norm_num)
           (roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))).prod
             (euclideanMetric (E := Real)) ∧
       ∀ x, f (e x) = 1 + x.2 ^ 2 / 4) ∨
     (∃ e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, I⟯ M,
-      Diffeomorph.pullbackMetricCross g
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g
         (cylinderDiagonalQuotientDiffeomorph.trans e) = cylinderDiagonalQuotientMetric ∧
       ∀ x, f (e (cylinderDiagonalQuotientDiffeomorph x)) =
         cylinderDiagonalQuotientPotential x) := by
@@ -58,10 +58,10 @@ theorem normalizedGradientRicciSoliton_isometry_dichotomy_of_rank_one_of_exists_
     (hΩ : ∃ Ω : DifferentialForm I M 3, ∀ x, Ω x ≠ 0) :
     (∃ e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
         (𝓡 2).prod 𝓘(Real, Real), I⟯ M,
-      Diffeomorph.pullbackMetricCross g e = roundThreeCylinderShrinkerMetric ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e = roundThreeCylinderShrinkerMetric ∧
       ∀ x, f (e x) = 1 + x.2 ^ 2 / 4) ∨
     (∃ e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, I⟯ M,
-      Diffeomorph.pullbackMetricCross g
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g
         (cylinderDiagonalQuotientDiffeomorph.trans e) = cylinderDiagonalQuotientMetric ∧
       ∀ x, f (e (cylinderDiagonalQuotientDiffeomorph x)) =
         cylinderDiagonalQuotientPotential x) := by
@@ -81,7 +81,7 @@ theorem normalizedGradientRicciSoliton_exists_roundThreeCylinder_solitonModelCov
       solitonModelCovering roundThreeCylinderShrinkerMetric
         roundThreeCylinderShrinkerPotential g f cover ∧
       ((∃ Ω : DifferentialForm I M 3, ∀ x, Ω x ≠ 0) ↔
-        coveringDeckGroup cover ≠ cylinderAntipodalGroup) := by
+        coveringDeckGroup cover ≠ DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup) := by
   obtain ⟨cover, hcover⟩ := exists_roundThreeCylinder_solitonModelCovering_of_rank_one (I := I) (g := g) (f := f) h hdim hrank
   exact ⟨cover, hcover, solitonModelCovering_roundThreeCylinder_exists_nonvanishing_top_form_iff (I := I) hcover⟩
 
@@ -102,10 +102,10 @@ theorem gradientRicciSoliton_isometry_dichotomy_of_rank_one_of_exists_nonvanishi
       normalizedGradientRicciSoliton (I := I) gnorm fnorm ∧
     ((∃ e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
         (𝓡 2).prod 𝓘(Real, Real), I⟯ M,
-      Diffeomorph.pullbackMetricCross gnorm e = roundThreeCylinderShrinkerMetric ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm e = roundThreeCylinderShrinkerMetric ∧
       ∀ x, fnorm (e x) = 1 + x.2 ^ 2 / 4) ∨
     (∃ e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, I⟯ M,
-      Diffeomorph.pullbackMetricCross gnorm
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm
         (cylinderDiagonalQuotientDiffeomorph.trans e) = cylinderDiagonalQuotientMetric ∧
       ∀ x, fnorm (e (cylinderDiagonalQuotientDiffeomorph x)) =
         cylinderDiagonalQuotientPotential x)) := by

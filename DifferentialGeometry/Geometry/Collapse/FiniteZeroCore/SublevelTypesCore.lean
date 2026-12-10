@@ -27,15 +27,13 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.VectorBundle
 open DifferentialGeometry.Topology.Manifold
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -124,8 +122,8 @@ def KleinSoulCoreSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] (N
       A ⊆ Ψ.source ∧ Ψ '' A = {y | ‖(D.symm y).2‖ ≤ T₀} ∧
       letI := discCoreChartedSpace D hd T₀ hT₀
       ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-          {y : Nc // ‖(D.symm y).2‖ ≤ T₀} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0} ∞,
-        ∀ y, ‖(D.symm y.val).2‖ = T₀ ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ y).val = 0
+          {y : Nc // ‖(D.symm y).2‖ ≤ T₀} DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{0} ∞,
+        ∀ y, ‖(D.symm y.val).2‖ = T₀ ↔ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction (Φ y).val = 0
 
 end DifferentialGeometry.Geometry.Collapse
 
@@ -138,12 +136,11 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VectorBundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
@@ -303,24 +300,24 @@ protected theorem ProjectiveSoulCoreSublevel.frontier_sphere (hA : IsClosed A)
   exact ⟨e1.trans (e2.trans (e3.trans e4))⟩
 
 def mobiusBundleLevelHomeomorph :
-    {w : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0} | DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction w.val = 0} ≃ₜ
+    {w : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{0} | DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction w.val = 0} ≃ₜ
       (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) := by
-  let τ : DifferentialGeometry.Topology.Torus → DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0} := fun t =>
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, DifferentialGeometry.Topology.ThreeManifold.halfZero)
-  have hsrc : ∀ t, (t, DifferentialGeometry.Topology.ThreeManifold.halfZero) ∈ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0}.source :=
+  let τ : DifferentialGeometry.Topology.Torus → DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{0} := fun t =>
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar.{0} (t, DifferentialGeometry.Topology.ThreeManifold.halfZero)
+  have hsrc : ∀ t, (t, DifferentialGeometry.Topology.ThreeManifold.halfZero) ∈ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar.{0}.source :=
     fun t => by
-      rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar_source]
+      rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar_source]
       exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
   have hcont : Continuous τ :=
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0}.contMDiffOn.comp_contMDiff
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar.{0}.contMDiffOn.comp_contMDiff
       (contMDiff_id.prodMk contMDiff_const) hsrc).continuous
   have hinj : Injective τ := fun t t' h => congrArg Prod.fst
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0}.toOpenPartialHomeomorph.injOn (hsrc t) (hsrc t') h)
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusExternalCollar.{0}.toOpenPartialHomeomorph.injOn (hsrc t) (hsrc t') h)
   have hr : range τ =
-      {w : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0} | DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction w.val = 0} := by
+      {w : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{0} | DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction w.val = 0} := by
     ext w
-    exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.isBoundaryPoint_iff_external w).symm.trans
-      (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet_isBoundaryPoint_iff w)
+    exact (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.isBoundaryPoint_iff_external w).symm.trans
+      (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet_isBoundaryPoint_iff w)
   exact (((hcont.isClosedEmbedding hinj).isEmbedding.toHomeomorph.trans
     (Homeomorph.setCongr hr)).symm).trans
     (Homeomorph.prodCongr (AddCircle.homeomorphCircle one_ne_zero).symm
@@ -337,7 +334,7 @@ theorem KleinSoulCoreSublevel.frontier_torus (hA : IsClosed A)
   let := discCoreChartedSpace D hd T₀ hT₀
   have e3 := homeomorphSetOfIff Φ.toHomeomorph
     (P := fun z : {y : Nc // ‖(D.symm y).2‖ ≤ T₀} => ‖(D.symm z.val).2‖ = T₀)
-    (Q := fun w : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0} => DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction w.val = 0)
+    (Q := fun w : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{0} => DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction w.val = 0)
     (fun z => hΦ z)
   exact ⟨e1.trans (e2.trans (e3.trans mobiusBundleLevelHomeomorph))⟩
 

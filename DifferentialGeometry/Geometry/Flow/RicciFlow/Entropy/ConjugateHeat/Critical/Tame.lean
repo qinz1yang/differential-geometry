@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat
 public section
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -16,10 +15,9 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Entropy
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -30,23 +28,23 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M]
 
 theorem scalar_crit_tame
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime) :
     ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧
       ∃ Cmid : ℕ → Real, (∀ n, 0 ≤ Cmid n) ∧
         ∀ (n : ℕ) s, s ∈ Set.Icc (0 : Real) tau →
           ∀ (F : Finset
-              (Analysis.Parabolic.TensorSpectral.TensorEigenIdx
+              (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
                 (I := I) (M := M)
                 (S.metric (T : Real)) 0 0))
-            (v : TensorHs (I := I) (M := M)
+            (v : Tensor.SobolevScale.TensorHs (I := I) (M := M)
               (S.metric (T : Real)) 0 0 0)
             (hv : (Function.support v.coeff).Finite),
             hv.toFinset ⊆ F →
               2 * ∑ i ∈ F,
-                  tensorSobolevWeight (I := I) (M := M) i (n : Real) *
+                  Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : Real) *
                     (v.coeff i *
-                      tensorL2Coeff (I := I) (M := M)
+                      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
                         (tensorResolventL2_isCompactOperator
                           (I := I) (M := M)
                           (S.metric (T : Real)) 0 0)
@@ -55,18 +53,18 @@ theorem scalar_crit_tame
                               (S.metric (T : Real))
                               (S.metric ((T : Real) - s))
                               (tensorHsSmoothRepr (I := I) (M := M) v hv) +
-                            scalarSmul (I := I) (M := M)
+                            Tensor.CovGrad.Product.scalarSmul (I := I) (M := M)
                               (S.metric (T : Real)) 0 0
                               (conjCoeff (I := I) (M := M) S
                                 ((T : Real) - s))
                               (tensorHsSmoothRepr (I := I) (M := M) v hv))) i) ≤
                 ((23 : Real) / 12) *
                     (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i
+                      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i
                           ((n + 1 : ℕ) : Real) * (v.coeff i) ^ 2) +
                   Cmid n *
                     (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i (n : Real) *
+                      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : Real) *
                         (v.coeff i) ^ 2) := by
   classical
   obtain ⟨tau, htau, htau_one, hreg, hA2⟩ :=
@@ -99,31 +97,31 @@ theorem scalar_crit_tame
     scalarLapDiffCc (I := I) (S.metric (T : Real))
       (S.metric ((T : Real) - s)) U
   let A1 : SmoothCcTensor (S.metric (T : Real)) 0 0 :=
-    scalarSmul (I := I) (M := M) (S.metric (T : Real)) 0 0
+    Tensor.CovGrad.Product.scalarSmul (I := I) (M := M) (S.metric (T : Real)) 0 0
       (zeta s) U
   let L2 : Real :=
-    ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (n : Real) *
-      (v.coeff i * tensorL2Coeff (I := I) (M := M)
+    ∑ i ∈ F, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : Real) *
+      (v.coeff i * Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
           (S.metric (T : Real)) 0 0)
         (SmoothCcTensor.toL2 A2) i)
   let L1 : Real :=
-    ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (n : Real) *
-      (v.coeff i * tensorL2Coeff (I := I) (M := M)
+    ∑ i ∈ F, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : Real) *
+      (v.coeff i * Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
           (S.metric (T : Real)) 0 0)
         (SmoothCcTensor.toL2 A1) i)
   let L : Real :=
-    ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (n : Real) *
-      (v.coeff i * tensorL2Coeff (I := I) (M := M)
+    ∑ i ∈ F, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : Real) *
+      (v.coeff i * Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
           (S.metric (T : Real)) 0 0)
         (SmoothCcTensor.toL2 (A2 + A1)) i)
   let Ehi : Real :=
-    ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i
+    ∑ i ∈ F, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i
       ((n + 1 : ℕ) : Real) * (v.coeff i) ^ 2
   let Elo : Real :=
-    ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (n : Real) *
+    ∑ i ∈ F, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : Real) *
       (v.coeff i) ^ 2
   have h2 : 2 * L2 ≤ ((5 : Real) / 3) * Ehi + C2 n * Elo := by
     simpa only [L2, Ehi, Elo, A2, U] using hC2 n s hs F v hv hsub
@@ -136,7 +134,7 @@ theorem scalar_crit_tame
   have hsplit : L = L2 + L1 := by
     simp only [L, L2, L1]
     rw [htoL2]
-    simp only [tensorL2Coeff_add, mul_add, Finset.sum_add_distrib]
+    simp only [Tensor.SobolevScale.tensorL2Coeff_add, mul_add, Finset.sum_add_distrib]
   have htotal :
       2 * L ≤ ((23 : Real) / 12) * Ehi + (C2 n + C1 n) * Elo := by
     rw [hsplit]

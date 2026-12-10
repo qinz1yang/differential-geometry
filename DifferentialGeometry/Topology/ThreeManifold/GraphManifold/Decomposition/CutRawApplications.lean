@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -17,15 +17,15 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem exists_rawGraphPresentation_of_torusProduct_pieces {W : CompactCarrier.{u}} {n : ℕ}
-    {E : BoundaryTori W n} (D : RegularCutData W E)
+    {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : RegularCutData W E)
     (he : ∀ j, Nonempty (annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, 𝓡∂ 3⟯
       (D.piece j).Piece)) :
-    Nonempty (RawGraphPresentation W) :=
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) :=
   exists_rawGraphPresentation_of_regularCutData D fun j =>
     ⟨annulusCircleCarrier.{u}, ⟨annulusRawPresentation.{u}⟩, he j⟩
 
 theorem exists_rawGraphPresentation_of_basicModel_pieces {W : CompactCarrier.{u}} {n : ℕ}
-    {E : BoundaryTori W n} (D : RegularCutData W E)
+    {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : RegularCutData W E)
     (he : ∀ j,
       Nonempty (solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, 𝓡∂ 3⟯
         (D.piece j).Piece) ∨
@@ -33,7 +33,7 @@ theorem exists_rawGraphPresentation_of_basicModel_pieces {W : CompactCarrier.{u}
         (D.piece j).Piece) ∨
       Nonempty (annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, 𝓡∂ 3⟯
         (D.piece j).Piece)) :
-    Nonempty (RawGraphPresentation W) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   refine exists_rawGraphPresentation_of_regularCutData D fun j => ?_
   rcases he j with h | h | h
   · exact ⟨solidTorusCarrier.{u}, ⟨solidTorusRawPresentation.{u}⟩, h⟩
@@ -41,11 +41,11 @@ theorem exists_rawGraphPresentation_of_basicModel_pieces {W : CompactCarrier.{u}
   · exact ⟨annulusCircleCarrier.{u}, ⟨annulusRawPresentation.{u}⟩, h⟩
 
 theorem exists_rawGraphPresentation_of_selfSeam_torusProduct {W : CompactCarrier.{u}}
-    (D : RegularCutData W (BoundaryTori.empty W)) (h1 : D.count = 1) (hs : D.seamCount = 1)
+    (D : RegularCutData W (Geometrization.GraphPresentation.BoundaryTori.empty W)) (h1 : D.count = 1) (hs : D.seamCount = 1)
     (hself : ∀ c, D.side c true = D.side c false)
     (he : ∀ j, Nonempty (annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, 𝓡∂ 3⟯
       (D.piece j).Piece)) :
-    Nonempty (RawGraphPresentation W) ∧ ∃ T : TorusPresentation W,
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∧ ∃ T : TorusPresentation W,
       T.components.count = 1 ∧ T.pairing.count = 1 ∧ T.externalCount = 0 ∧
       (∀ c, T.leftPiece c = T.rightPiece c) ∧
       ∀ i, Nonempty ((T.Component i).Carrier ≃ₘ⟮(T.Component i).model,
@@ -55,17 +55,17 @@ theorem exists_rawGraphPresentation_of_selfSeam_torusProduct {W : CompactCarrier
     fun i => ⟨((he i).some.trans (D.pieceDiffeomorph i)).symm⟩⟩
 
 def annulusSelfPiece : PieceFold annulusCircleCarrier.{u} where
-  Piece := DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2
-  charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 3) (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2))
-  manifold := (inferInstance : IsManifold (𝓡∂ 3) ∞ (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2))
+  Piece := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.productSet.{u} 2
+  charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 3) (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.productSet.{u} 2))
+  manifold := (inferInstance : IsManifold (𝓡∂ 3) ∞ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.productSet.{u} 2))
   compact := annulusCircleCarrier.{u}.compact
   connected := annulusCircleCarrierConnected
   map := id
   smooth := by
-    change ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ (id : DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2 → DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2)
+    change ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ (id : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.productSet.{u} 2 → DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.productSet.{u} 2)
     exact contMDiff_id
   mfderiv_bijective q := by
-    change Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) (id : DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2 → DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2) q)
+    change Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) (id : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.productSet.{u} 2 → DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.productSet.{u} 2) q)
     rw [mfderiv_id]
     exact bijective_id
 
@@ -116,7 +116,7 @@ theorem annulusRegularCutData_toTorusPresentation_and_rawGraphPresentation :
       (∀ i p, p ∈ halfCollarSource →
         annulusRegularCutData.{u}.toTorusPresentation.external.collar i p =
           annulusRawPresentation.{u}.external.collar i p) ∧
-      Nonempty (RawGraphPresentation annulusCircleCarrier.{u}) :=
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation annulusCircleCarrier.{u}) :=
   ⟨rfl, rfl, rfl, fun i _ hp => annulusRegularCutData.toTorusPresentation_external_collar i hp,
     exists_rawGraphPresentation_of_torusProduct_pieces annulusRegularCutData.{u} fun _ =>
       ⟨Diffeomorph.refl annulusCircleCarrier.{u}.model annulusCircleCarrier.{u}.Carrier ∞⟩⟩

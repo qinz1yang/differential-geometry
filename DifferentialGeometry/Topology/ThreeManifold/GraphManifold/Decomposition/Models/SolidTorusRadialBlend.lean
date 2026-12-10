@@ -9,10 +9,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 def lam1 (q : ℂ) : ℝ := 2 * ‖q‖ / ((‖q‖ - q.re) * (‖q‖ + kap))
 
@@ -171,4 +171,4 @@ theorem contDiff_lamMix : ContDiff ℝ ∞ lamMix := by
       ring
     exact contDiffAt_const.congr_of_eventuallyEq hev
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

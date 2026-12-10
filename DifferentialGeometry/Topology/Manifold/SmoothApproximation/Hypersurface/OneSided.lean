@@ -53,9 +53,9 @@ noncomputable section
 open Set Filter Function Manifold TopologicalSpace
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison.Soul
 
 theorem fibre_conditions_of_approx {φ : ℝ → ℝ} {a b η : ℝ} (hb : 0 < b) (hba : b < a)
     (hηb : η ≤ b) (hη1 : η < 1) (hd : ∀ t ∈ Ioo (-a) a, DifferentiableAt ℝ φ t)
@@ -375,4 +375,4 @@ theorem exists_smooth_hypersurface_one_sided [T2Space Sc] {d : ℕ}
         (fun s => hmemŜ _) }
   exact ⟨β, h, hh, hanti, hhδ, fun v => hOR _ _ (hvs _), hNPb⟩
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

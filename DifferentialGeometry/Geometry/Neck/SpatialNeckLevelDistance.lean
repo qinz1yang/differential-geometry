@@ -15,14 +15,12 @@ open scoped Manifold ContDiff _root_.Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open _root_.DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {eta : ℝ} {v : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eta : ℝ} {v : M}
 
 omit [T2Space M] in
 theorem SpatialNeck.edist_axial_le (nk : SpatialNeck g eta v) (heta : eta ≤ 1 / 50)

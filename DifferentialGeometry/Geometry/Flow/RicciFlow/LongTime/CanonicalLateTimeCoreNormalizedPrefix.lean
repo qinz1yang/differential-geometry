@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLat
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -14,16 +13,13 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
 
@@ -53,7 +49,7 @@ theorem noGood_castRescale (H : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
       (t := H.rescaleTime hc v) (z := H.castRescale hc v x) (Ctime := Ctime)).mp
       (hD hlo' hhi')
     rw [H.mul_rescaleTime hc v] at h1
-    exact (carrier_transfer (S := H.stage)
+    exact (LongTime.carrier_transfer (S := H.stage)
       (Pr := fun j z => |derivWithin (fun s => metricScalarAt (H.toHistory.stageMetric j s) z)
           (Iic (v : ℝ)) v| ≤ Ctime * metricScalarAt (H.toHistory.stageMetric j v) z ^ 2)
       hj (H.heq_castRescale hc v x)).mp h1
@@ -67,16 +63,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-theorem lateTimeCoreAt_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateTimeCoreAt_mono {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {A A' : ℝ}
     (h :
       ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
         ∀ n, let H := (F.tower.history n).toHistory;
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
           T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A'⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          ENNReal.ofReal (A'⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
           ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A' * r),
             K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
             H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime t y)
@@ -85,13 +80,13 @@ theorem lateTimeCoreAt_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
           K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
           H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime t y := by
   obtain ⟨K₁, T, hK₁, hT, hB⟩ := h
   refine ⟨K₁, T, hK₁, hT, fun n t p r hTt ht hs hv y hy hK => ?_⟩
-  have hv' : ENNReal.ofReal (A'⁻¹ * r ^ 3) ≤ ballVolume
+  have hv' : ENNReal.ofReal (A'⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
       ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) p r := by
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) hv
@@ -102,7 +97,7 @@ theorem lateTimeCoreAt_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hr : 0 < r := hs.1
   exact hB n t p r hTt ht hs hv' y (riemannianBallOf_mono _ _ (by nlinarith) hy) hK
 
-theorem lateTimeCoreAt_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateTimeCoreAt_of_normalized_prefix {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
@@ -114,12 +109,12 @@ theorem lateTimeCoreAt_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
         let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
-        let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
           (Ho k).castRescale (hc k) (Tno k) (pTo k)
@@ -168,7 +163,7 @@ theorem lateTimeCoreAt_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
           K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
           H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime t y := by
@@ -178,7 +173,7 @@ theorem lateTimeCoreAt_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.
       (x : ((F.tower.history n).toHistory.stageAt t).Carrier),
       (k : ℝ) + 1 ≤ (t : ℝ) ∧ 2 * T₀ k ≤ (t : ℝ) ∧ 2 * r ^ 2 < (t : ℝ) ∧
       hasSmallParabolicCurvature (F.tower.history n).toHistory t p r ∧
-      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((F.tower.history n).toHistory.stageMetric
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) p r ∧
       x ∈ riemannianBallOf ((F.tower.history n).toHistory.stageMetric
         ((F.tower.history n).toHistory.activeStage t) t) p (A * r) ∧
@@ -265,7 +260,7 @@ theorem lateTimeCoreAt_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.
     tendsto_atTop_mono (fun k : ℕ => by rw [one_pow, mul_one]; linarith [hRx0 k])
       tendsto_natCast_atTop_atTop
   have hA0 : 0 < A := zero_lt_one.trans hA
-  have hsel := ObservedHistory.selection_of_bad_sequence_retained
+  have hsel := EventData.ObservedHistory.selection_of_bad_sequence_retained
     (Kh := fun k => ((F.tower.history (ind k)).rescale (r k ^ 2) (hc k)).toHistory)
     (fun k => q.rescale (r k ^ 2) (hc k)) le_rfl le_rfl le_rfl
     (fun k => RetainedCoreHistory.neckRadius_rescale_antitone (hc k) hanti)
@@ -284,7 +279,7 @@ theorem lateTimeCoreAt_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.
     hdiv
   obtain ⟨σ, y, R, hsT, has, L, ⟨hRdef, hRpos, hRle, hQρ, hL, hbad, hgood, hwin, hwin', hroomT,
     hradii⟩, hLdef, hroom, hball⟩ := hsel
-  have hdistσ := ObservedHistory.hdistσ_of_retained (Aκ := A + 3)
+  have hdistσ := EventData.ObservedHistory.hdistσ_of_retained (Aκ := A + 3)
     (haT := fun k => (F.tower.history (ind k)).rescaleTime_mono (hc k) (haT k)) (hsT := hsT)
     (has := has) hA0 le_rfl (fun _ => one_pos) hRpos0 hRle hLdef hdiv hball
   have hsmallR : ∀ k, hasSmallParabolicCurvature
@@ -313,7 +308,7 @@ theorem lateTimeCoreAt_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.
   rw [le_sub_iff_add_le, le_div_iff₀ (hc k)]
   linarith [htime k]
 
-theorem canonicalLateTimeCore_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalLateTimeCore_of_normalized_prefix {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hcan : HistoryCanonicalSupply F q.neckRadius ε C1 C2)
@@ -325,12 +320,12 @@ theorem canonicalLateTimeCore_of_normalized_prefix {P : OrientedThreeStage.{u}} 
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
         let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
-        let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
           (Ho k).castRescale (hc k) (Tno k) (pTo k)

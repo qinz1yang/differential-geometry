@@ -16,12 +16,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection.MetricTrace
+open DifferentialGeometry.Geometry.Coordinates
 open Bundle Filter Topology
 open Set
 open scoped Manifold ContDiff
@@ -32,7 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local notation "TF " k => Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+local notation "TF " k => TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
   (n := (∞ : WithTop ℕ∞)) k
 
 def IterCovCtl (g : ℝ → SmoothRiemannianMetric I M) (ρ : ℝ → ℝ) (J : Set ℝ)
@@ -75,20 +74,20 @@ theorem iterCov_zero_field (g : SmoothRiemannianMetric I M) {k : ℕ} :
 
 theorem covStep_domDomCongr_frontExtend (g : SmoothRiemannianMetric I M) {s s' : ℕ}
     (e : Fin s ≃ Fin s') (Z : TF s) :
-    covStep g s' (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z) =
-      Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (frontExtendEquiv e) (covStep g s Z) := by
+    covStep g s' (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z) =
+      TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Naturality.frontExtendEquiv e) (covStep g s Z) := by
   refine DFunLike.ext _ _ fun x => ?_
-  rw [covStep_apply, Tensor0SField.domDomCongr_apply, covStep_apply,
-    totalNabla0SFun_domDomCongr]
+  rw [covStep_apply, TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, covStep_apply,
+    TensorNabla.Naturality.totalNabla0SFun_domDomCongr]
 
 def iterFrontExtend {s s' : ℕ} (e : Fin s ≃ Fin s') : (p : ℕ) → (Fin (s + p) ≃ Fin (s' + p))
   | 0 => e
-  | p + 1 => frontExtendEquiv (iterFrontExtend e p)
+  | p + 1 => TensorNabla.Naturality.frontExtendEquiv (iterFrontExtend e p)
 
 theorem iterCov_domDomCongr_iterFrontExtend (g : SmoothRiemannianMetric I M) {s s' : ℕ}
     (e : Fin s ≃ Fin s') (Z : TF s) :
-    ∀ p : ℕ, iterCov g s' (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z) p =
-      Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (iterFrontExtend e p) (iterCov g s Z p)
+    ∀ p : ℕ, iterCov g s' (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z) p =
+      TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (iterFrontExtend e p) (iterCov g s Z p)
   | 0 => rfl
   | p + 1 => by
     rw [iterCov_succ, iterCov_succ, iterCov_domDomCongr_iterFrontExtend g e Z p,
@@ -98,27 +97,27 @@ theorem iterCov_domDomCongr_iterFrontExtend (g : SmoothRiemannianMetric I M) {s 
 omit [T2Space M] in
 theorem normSq0S_domDomCongr' (g : SmoothRiemannianMetric I M) (x : M) {s s' : ℕ}
     (e : Fin s ≃ Fin s')
-    (A : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x) :
+    (A : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x) :
     normSq0S g x s' (A.domDomCongr e) = normSq0S g x s A := by
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  exact normSq0S_domDomCongr g x b (metricInverseInBasis_of_orthonormal g b hb) e A
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_domDomCongr g x b (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal g b hb) e A
 
 omit [T2Space M] in
 theorem normSq0S_product' (g : SmoothRiemannianMetric I M) (x : M) {s q : ℕ} (A : TF s)
     (B : TF q) :
-    normSq0S g x (s + q) (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x) =
+    normSq0S g x (s + q) (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x) =
       normSq0S g x s (A x) * normSq0S g x q (B x) := by
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  exact normSq0S_product g x b (metricInverseInBasis_of_orthonormal g b hb) A B
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_product g x b (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal g b hb) A B
 
 theorem covStep_product (g : SmoothRiemannianMetric I M) {s q : ℕ} (A : TF s) (B : TF q) :
-    covStep g (s + q) (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) =
-      Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizLeftEquiv s q)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) (covStep g s A) B) +
-        Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv s q)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) A (covStep g q B)) :=
-  totalNabla0SRealizes_unique (Metric.Convergence.iterCov_realizes g (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) 0)
-    (nabla0S_product_realizes _ A B _ _ (Metric.Convergence.iterCov_realizes g A 0) (Metric.Convergence.iterCov_realizes g B 0))
+    covStep g (s + q) (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) =
+      TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv s q)
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (covStep g s A) B) +
+        TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv s q)
+          (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A (covStep g q B)) :=
+  TensorNabla.Naturality.totalNabla0SRealizes_unique (Metric.Convergence.iterCov_realizes g (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) 0)
+    (TensorNabla.Tensor0S.Algebra.nabla0S_product_realizes _ A B _ _ (Metric.Convergence.iterCov_realizes g A 0) (Metric.Convergence.iterCov_realizes g B 0))
 
 def traceShiftEquiv (s : ℕ) : Fin (s + 2 + 1) ≃ Fin (s + 1 + 2) :=
   (Equiv.swap (0 : Fin (s + 2 + 1)) (Fin.succ 0)).trans
@@ -155,19 +154,19 @@ theorem traceShiftEquiv_comp {α : Type*} {s : ℕ} (X Y Z : α) (tail : Fin s �
 
 theorem covStep_metricTrace (g : SmoothRiemannianMetric I M) {s : ℕ} (C : TF (s + 2)) :
     covStep g s (metricTraceFirstTwoField g C) =
-      metricTraceFirstTwoField g (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceShiftEquiv s)
+      metricTraceFirstTwoField g (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceShiftEquiv s)
         (covStep g (s + 2) C)) := by
   classical
-  refine DFunLike.ext _ _ fun x => tensor0SSpace_ext (s + 1) x fun v => ?_
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  have hinv := metricInverseInBasis_of_orthonormal g b hb
+  refine DFunLike.ext _ _ fun x => TensorField.tensor0SSpace_ext (s + 1) x fun v => ?_
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal g b hb
   rw [← Fin.cons_self_tail v, covStep_apply,
     nabla_metricTraceFirstTwo0S _ g (leviCivitaConnection_isMetricCompatible g) C b _ hinv,
     metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
     metricTraceFirstTwo0SAt_eq_sum_basis g b _ hinv]
   unfold metricTrace0S2InBasis
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply, covStep_apply]
+  rw [TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply, covStep_apply]
   congr 2
   have h := traceShiftEquiv_comp (v 0) (b i) (b j) (Fin.tail v)
   simp only [metricTraceInput]
@@ -176,27 +175,27 @@ theorem covStep_metricTrace (g : SmoothRiemannianMetric I M) {s : ℕ} (C : TF (
 theorem iterCov_metricTrace (g : SmoothRiemannianMetric I M) {s : ℕ} (C : TF (s + 2)) :
     ∀ p : ℕ, ∃ σ : Fin (s + 2 + p) ≃ Fin (s + p + 2),
       iterCov g s (metricTraceFirstTwoField g C) p =
-        metricTraceFirstTwoField g (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
+        metricTraceFirstTwoField g (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ
           (iterCov g (s + 2) C p))
-  | 0 => ⟨Equiv.refl _, by rw [Tensor0SField.domDomCongr_refl]; rfl⟩
+  | 0 => ⟨Equiv.refl _, by rw [TensorField.Coordinates.Field.Tensor0SField.domDomCongr_refl]; rfl⟩
   | p + 1 => by
     obtain ⟨σ, hσ⟩ := iterCov_metricTrace g C p
-    refine ⟨(frontExtendEquiv σ).trans (traceShiftEquiv (s + p)), ?_⟩
+    refine ⟨(TensorNabla.Naturality.frontExtendEquiv σ).trans (traceShiftEquiv (s + p)), ?_⟩
     rw [iterCov_succ, hσ, covStep_metricTrace, covStep_domDomCongr_frontExtend,
-      Tensor0SField.domDomCongr_trans]
+      TensorField.Coordinates.Field.Tensor0SField.domDomCongr_trans]
     rfl
 
 omit [T2Space M] in
 theorem smulByFun_eq_domDomCongr_product {k : ℕ} (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ)
     (A : TF k) :
-    tensor0SFieldSmulByFun (∞ : WithTop ℕ∞) φ hφ A =
-      Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (finCongr (Nat.zero_add k))
-        (tensor0SFieldProduct (∞ : WithTop ℕ∞) (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) φ hφ)
+    TensorField.Coordinates.tensor0SFieldSmulByFun (∞ : WithTop ℕ∞) φ hφ A =
+      TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (finCongr (Nat.zero_add k))
+        (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (TensorField.Coordinates.Field.Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) φ hφ)
           A) := by
-  refine DFunLike.ext _ _ fun x => tensor0SSpace_ext k x fun v => ?_
-  rw [tensor0SField_smulByFun_apply, Tensor0SField.domDomCongr_apply,
-    Tensor0SSpace.domDomCongr_apply, tensor0SField_product_apply,
-    Tensor0SField.fromScalarField_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+  refine DFunLike.ext _ _ fun x => TensorField.tensor0SSpace_ext k x fun v => ?_
+  rw [TensorField.Coordinates.tensor0SField_smulByFun_apply, TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply,
+    TensorField.Tensor0SSpace.domDomCongr_apply, TensorNabla.Tensor0S.Algebra.tensor0SField_product_apply,
+    TensorField.Coordinates.Field.Tensor0SField.fromScalarField_apply, TensorField.Tensor0SSpace.smul_apply, smul_eq_mul]
   congr 2
   funext j
   simp only [Function.comp_apply, finCongr_apply]
@@ -264,7 +263,7 @@ theorem smul {w m k : ℕ} {A : ℝ → TF k} (c : ℝ) (hA : IterCovCtl g ρ J 
   intro p
   obtain ⟨K, hK⟩ := hA p
   refine ⟨c ^ 2 * K, fun t ht x => ?_⟩
-  rw [iterCov_const_smul, ContMDiffSection.coe_smul, Pi.smul_apply, normSq0S_smul]
+  rw [iterCov_const_smul, ContMDiffSection.coe_smul, Pi.smul_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul]
   calc ρ t ^ (w + p) * (c ^ 2 * normSq0S (g t) x (k + p) (iterCov (g t) k (A t) p x))
       = c ^ 2 * (ρ t ^ (w + p) * normSq0S (g t) x (k + p) (iterCov (g t) k (A t) p x)) := by
         ring
@@ -333,7 +332,7 @@ theorem timeSmul (hρ : ∀ t ∈ J, 0 ≤ ρ t) (hU0 : ∀ n t x, 0 ≤ U n t x
   have hK' : ρ t ^ (w + p) * normSq0S (g t) x (k + p) (iterCov (g t) k (A t) p x) ≤
       max K 0 * U (m + p) t x := by
     exact (hK t ht x).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hU0 _ _ _))
-  rw [iterCov_const_smul, ContMDiffSection.coe_smul, Pi.smul_apply, normSq0S_smul,
+  rw [iterCov_const_smul, ContMDiffSection.coe_smul, Pi.smul_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul,
     show w + 2 + p = (w + p) + 2 by omega, pow_add]
   calc ρ t ^ (w + p) * ρ t ^ 2 * (a t ^ 2 * normSq0S (g t) x (k + p) (iterCov (g t) k (A t) p x))
       = (a t * ρ t) ^ 2 * (ρ t ^ (w + p) *
@@ -344,11 +343,11 @@ theorem timeSmul (hρ : ∀ t ∈ J, 0 ≤ ρ t) (hU0 : ∀ n t x, 0 ≤ U n t x
 
 theorem domDomCongr {w m s s' : ℕ} {A : ℝ → TF s} (e : Fin s ≃ Fin s')
     (hA : IterCovCtl g ρ J U w m A) :
-    IterCovCtl g ρ J U w m (fun t => Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e (A t)) := by
+    IterCovCtl g ρ J U w m (fun t => TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e (A t)) := by
   intro p
   obtain ⟨K, hK⟩ := hA p
   refine ⟨K, fun t ht x => ?_⟩
-  rw [iterCov_domDomCongr_iterFrontExtend, Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr']
+  rw [iterCov_domDomCongr_iterFrontExtend, TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr']
   exact hK t ht x
 
 theorem trace (hρ : ∀ t ∈ J, 0 ≤ ρ t) {w m s : ℕ} {A : ℝ → TF (s + 2)}
@@ -362,10 +361,10 @@ theorem trace (hρ : ∀ t ∈ J, 0 ≤ ρ t) {w m s : ℕ} {A : ℝ → TF (s +
   have hN : 0 ≤ (Module.finrank ℝ E : ℝ) ^ (s + p + 2) := pow_nonneg (Nat.cast_nonneg _) _
   rw [hσ, metricTraceFirstTwoField_apply]
   have htr := trace_normSq_rank_le (g t)
-    ((Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ (iterCov (g t) (s + 2) (A t) p)) x)
-  rw [Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr'] at htr
+    ((TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ (iterCov (g t) (s + 2) (A t) p)) x)
+  rw [TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr'] at htr
   calc ρ t ^ (w + p) * normSq0S (g t) x (s + p) (metricTraceFirstTwo0STensor (g t)
-        ((Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ (iterCov (g t) (s + 2) (A t) p)) x))
+        ((TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ (iterCov (g t) (s + 2) (A t) p)) x))
       ≤ ρ t ^ (w + p) * ((Module.finrank ℝ E : ℝ) ^ (s + p + 2) *
           normSq0S (g t) x (s + 2 + p) (iterCov (g t) (s + 2) (A t) p x)) :=
         mul_le_mul_of_nonneg_left htr hw
@@ -385,7 +384,7 @@ private theorem product_aux (hρ : ∀ t ∈ J, 0 ≤ ρ t) (hU0 : ∀ n t x, 0 
     ∀ p : ℕ, ∀ {c w m c₀ k : ℕ} (P : ℝ → TF c₀) (A : ℝ → TF k),
       IterCovCtl g ρ J (fun _ _ _ => (1 : ℝ)) c 0 P → IterCovCtl g ρ J U w m A →
       ∃ K : ℝ, ∀ t ∈ J, ∀ x : M, ρ t ^ (c + w + p) * normSq0S (g t) x (c₀ + k + p)
-        (iterCov (g t) (c₀ + k) (tensor0SFieldProduct (∞ : WithTop ℕ∞) (P t) (A t)) p x) ≤
+        (iterCov (g t) (c₀ + k) (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (P t) (A t)) p x) ≤
           K * U (m + p) t x := by
   intro p
   induction p with
@@ -398,7 +397,7 @@ private theorem product_aux (hρ : ∀ t ∈ J, 0 ≤ ρ t) (hU0 : ∀ n t x, 0 
     have h2 := hK₂ t ht x
     simp only [Nat.add_zero, mul_one] at h1 h2
     change ρ t ^ (c + w) * normSq0S (g t) x (c₀ + k)
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) (P t) (A t) x) ≤ max K₁ 0 * K₂ * U m t x
+      (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (P t) (A t) x) ≤ max K₁ 0 * K₂ * U m t x
     change ρ t ^ c * normSq0S (g t) x c₀ (P t x) ≤ K₁ at h1
     change ρ t ^ w * normSq0S (g t) x k (A t x) ≤ K₂ * U m t x at h2
     rw [normSq0S_product', pow_add]
@@ -421,15 +420,15 @@ private theorem product_aux (hρ : ∀ t ∈ J, 0 ≤ ρ t) (hU0 : ∀ n t x, 0 
     rw [← normSq0S_iterCov_covStep, covStep_product, iterCov_add, ContMDiffSection.coe_add,
       Pi.add_apply, iterCov_domDomCongr_iterFrontExtend, iterCov_domDomCongr_iterFrontExtend]
     have hle := normSq0S_add_le (g t) x _
-      ((Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (iterFrontExtend (leibnizLeftEquiv c₀ k) p)
-        (iterCov (g t) (c₀ + 1 + k) (tensor0SFieldProduct (∞ : WithTop ℕ∞)
+      ((TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (iterFrontExtend (TensorNabla.Tensor0S.Algebra.leibnizLeftEquiv c₀ k) p)
+        (iterCov (g t) (c₀ + 1 + k) (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
           (covStep (g t) c₀ (P t)) (A t)) p)) x)
-      ((Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (iterFrontExtend (leibnizRightEquiv c₀ k) p)
-        (iterCov (g t) (c₀ + (k + 1)) (tensor0SFieldProduct (∞ : WithTop ℕ∞)
+      ((TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (iterFrontExtend (TensorNabla.Tensor0S.Algebra.leibnizRightEquiv c₀ k) p)
+        (iterCov (g t) (c₀ + (k + 1)) (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
           (P t) (covStep (g t) k (A t))) p)) x)
-    rw [Tensor0SField.domDomCongr_apply, Tensor0SField.domDomCongr_apply,
+    rw [TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply,
       normSq0S_domDomCongr', normSq0S_domDomCongr'] at hle
-    rw [Tensor0SField.domDomCongr_apply, Tensor0SField.domDomCongr_apply]
+    rw [TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply]
     have e1 := hK₁ t ht x
     have e2 := hK₂ t ht x
     rw [show c + 1 + w + p = c + w + (p + 1) by omega] at e1
@@ -439,16 +438,16 @@ private theorem product_aux (hρ : ∀ t ∈ J, 0 ≤ ρ t) (hU0 : ∀ n t x, 0 
     have hUp : 0 ≤ U (m + p) t x := hU0 _ t x
     calc ρ t ^ (c + w + (p + 1)) * normSq0S (g t) x (c₀ + k + 1 + p) _
         ≤ ρ t ^ (c + w + (p + 1)) * (2 * normSq0S (g t) x (c₀ + 1 + k + p)
-            (iterCov (g t) (c₀ + 1 + k) (tensor0SFieldProduct (∞ : WithTop ℕ∞)
+            (iterCov (g t) (c₀ + 1 + k) (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
               (covStep (g t) c₀ (P t)) (A t)) p x) +
           2 * normSq0S (g t) x (c₀ + (k + 1) + p)
-            (iterCov (g t) (c₀ + (k + 1)) (tensor0SFieldProduct (∞ : WithTop ℕ∞)
+            (iterCov (g t) (c₀ + (k + 1)) (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
               (P t) (covStep (g t) k (A t))) p x)) := mul_le_mul_of_nonneg_left hle hw
       _ = 2 * (ρ t ^ (c + w + (p + 1)) * normSq0S (g t) x (c₀ + 1 + k + p)
-            (iterCov (g t) (c₀ + 1 + k) (tensor0SFieldProduct (∞ : WithTop ℕ∞)
+            (iterCov (g t) (c₀ + 1 + k) (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
               (covStep (g t) c₀ (P t)) (A t)) p x)) +
           2 * (ρ t ^ (c + w + (p + 1)) * normSq0S (g t) x (c₀ + (k + 1) + p)
-            (iterCov (g t) (c₀ + (k + 1)) (tensor0SFieldProduct (∞ : WithTop ℕ∞)
+            (iterCov (g t) (c₀ + (k + 1)) (TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
               (P t) (covStep (g t) k (A t))) p x)) := by ring
       _ ≤ 2 * (max K₁ 0 * U (m + (p + 1)) t x) + 2 * (max K₂ 0 * U (m + (p + 1)) t x) := by
           refine add_le_add (mul_le_mul_of_nonneg_left ?_ zero_le_two)
@@ -462,17 +461,17 @@ theorem product (hρ : ∀ t ∈ J, 0 ≤ ρ t) (hU0 : ∀ n t x, 0 ≤ U n t x)
     (hUm : ∀ n t x, U n t x ≤ U (n + 1) t x) {c w m c₀ k : ℕ} {P : ℝ → TF c₀} {A : ℝ → TF k}
     (hP : IterCovCtl g ρ J (fun _ _ _ => (1 : ℝ)) c 0 P) (hA : IterCovCtl g ρ J U w m A) :
     IterCovCtl g ρ J U (c + w) m
-      (fun t => tensor0SFieldProduct (∞ : WithTop ℕ∞) (P t) (A t)) :=
+      (fun t => TensorField.Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) (P t) (A t)) :=
   fun p => product_aux hρ hU0 hUm p P A hP hA
 
 theorem smulByFun (hρ : ∀ t ∈ J, 0 ≤ ρ t) (hU0 : ∀ n t x, 0 ≤ U n t x)
     (hUm : ∀ n t x, U n t x ≤ U (n + 1) t x) {c w m k : ℕ} (φ : ℝ → M → ℝ)
     (hφ : ∀ t, ContMDiff I 𝓘(ℝ, ℝ) ∞ (φ t)) {A : ℝ → TF k}
     (hP : IterCovCtl g ρ J (fun _ _ _ => (1 : ℝ)) c 0
-      (fun t => Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) (φ t) (hφ t)))
+      (fun t => TensorField.Coordinates.Field.Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) (φ t) (hφ t)))
     (hA : IterCovCtl g ρ J U w m A) :
     IterCovCtl g ρ J U (c + w) m
-      (fun t => tensor0SFieldSmulByFun (∞ : WithTop ℕ∞) (φ t) (hφ t) (A t)) :=
+      (fun t => TensorField.Coordinates.tensor0SFieldSmulByFun (∞ : WithTop ℕ∞) (φ t) (hφ t) (A t)) :=
   ((product hρ hU0 hUm hP hA).domDomCongr (finCongr (Nat.zero_add k))).congr fun t _ =>
     (smulByFun_eq_domDomCongr_product (φ t) (hφ t) (A t)).symm
 
@@ -486,7 +485,7 @@ theorem iterCov_family_components_contMDiffOn
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {r : ℕ} (A : ℝ → TF r) (x₀ : M)
     (hbase : ∀ n : Fin r → CoordinateIdx (𝕜 := ℝ) E,
@@ -503,7 +502,7 @@ theorem iterCov_family_components_contMDiffOn
   have hc := Metric.Convergence.iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
     (chartLeviCivitaGoodSet_isOpen (I := I) x₀) (coordinateFrameAt (I := I) x₀)
     (fun i => ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn i).mono hsub)
-    (fun t x => christoffelSymbolInFrame (leviCivitaConnection (g t))
+    (fun t x => Connection.christoffelSymbolInFrame (leviCivitaConnection (g t))
       (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x)
     (fun t => frameComp0S (A t) (coordinateFrameAt (I := I) x₀))
     (fun i j l => DifferentialGeometry.Geometry.Metric.connectionComponents_contMDiffOn g J hgram hJ x₀ i j l)
@@ -519,7 +518,7 @@ theorem family_normSq_contMDiffOn
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {s : ℕ} (B : ℝ → TF s)
     (hB : ∀ (x₀ : M) (n : Fin s → CoordinateIdx (𝕜 := ℝ) E),
@@ -533,7 +532,7 @@ theorem family_normSq_contMDiffOn
   let u := chartLeviCivitaGoodSet (I := I) p.2
   let frame := coordinateFrameAt (I := I) p.2
   let inv := fun q : ℝ × M => fun i j : CoordinateIdx (𝕜 := ℝ) E =>
-    inverseMetricFlatModelInChartComponent (g q.1) p.2 i j (extChartAt I p.2 q.2)
+    MetricCompatibility.inverseMetricFlatModelInChartComponent (g q.1) p.2 i j (extChartAt I p.2 q.2)
   let comp := fun q : ℝ × M => fun n : Fin s → CoordinateIdx (𝕜 := ℝ) E =>
     B q.1 q.2 (frameTuple frame q.2 n)
   have hs : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -551,7 +550,7 @@ theorem family_normSq_contMDiffOn
     intro q hq
     have hx := chartLeviCivitaGoodSet_mem_baseSet hq.2
     rw [normSq0S_eq_coord (g q.1) q.2 s (coordinateFrameAtBasis (I := I) p.2 hx)
-      (inv q) (gInvBasisAt (g q.1) p.2 hx)]
+      (inv q) (MetricCompatibility.gInvBasisAt (g q.1) p.2 hx)]
     have hb (slots : Fin s → CoordinateIdx (𝕜 := ℝ) E) :
         (fun j => coordinateFrameAtBasis (I := I) p.2 hx (slots j)) =
           frameTuple frame q.2 slots := by

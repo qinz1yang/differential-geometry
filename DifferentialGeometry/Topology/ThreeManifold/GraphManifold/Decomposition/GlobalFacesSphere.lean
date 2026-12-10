@@ -11,14 +11,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem sphere_exists_prepared :
-    ∃ Pr : PreparedGraphManifoldRows sphereW (BoundaryTori.empty sphereW), Pr.rows = sphereRowsW sphereJunctions :=
+    ∃ Pr : PreparedGraphManifoldRows sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW), Pr.rows = sphereRowsW sphereJunctions :=
   exists_prepared (sphereRowsW sphereJunctions)
 
 theorem sphere_generalGlobalFaces_card :

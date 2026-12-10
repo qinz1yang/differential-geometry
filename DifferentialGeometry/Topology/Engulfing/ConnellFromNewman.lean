@@ -26,10 +26,10 @@ theorem exists_two_cells_cover_three_cores_of_relativeNewman (hn : 5 ≤ n)
   classical
   let R := w ⁻¹' C
   have hR : IsCompact R := hw.isEmbedding.isInducing.isCompact_preimage' hC hCw
-  obtain ⟨b, hb⟩ := exists_bounded_subset_interior_simplex hR.isBounded
-  let K := barycentricComplex b b.ind
-  have hK : K.faces.Finite := barycentricComplex_finite_faces b b.ind
-  have hKspace : K.space = convexHull ℝ (range b) := barycentricComplex_space_eq b b.ind
+  obtain ⟨b, hb⟩ := PiecewiseLinear.Polyhedral.Geometry.exists_bounded_subset_interior_simplex hR.isBounded
+  let K := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex b b.ind
+  have hK : K.faces.Finite := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex_finite_faces b b.ind
+  have hKspace : K.space = convexHull ℝ (range b) := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex_space_eq b b.ind
   have hKconv : Convex ℝ K.space := hKspace.symm ▸ convex_convexHull ℝ _
   have hRK : R ⊆ interior K.space := by rw [hKspace]; exact hb
   obtain ⟨D, hD, hDspace, _, hinterior, hPA, hPB, hPAu, hPBv⟩ :=
@@ -40,24 +40,24 @@ theorem exists_two_cells_cover_three_cores_of_relativeNewman (hn : 5 ≤ n)
     simpa only [Fintype.card_coe, finrank_euclideanSpace_fin] using
       (D.indep hs).card_le_finrank_succ.trans
         (Nat.add_le_add_right (Submodule.finrank_le _) 1)
-  have hlowFinite : (skeleton D (n - 3)).faces.Finite := hD.subset (fun _ hs => hs.1)
-  have hlowDim : ∀ s ∈ (skeleton D (n - 3)).faces, s.card ≤ n - 3 + 1 :=
+  have hlowFinite : (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton D (n - 3)).faces.Finite := hD.subset (fun _ hs => hs.1)
+  have hlowDim : ∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton D (n - 3)).faces, s.card ≤ n - 3 + 1 :=
     fun _ hs => hs.2
   have hhighFinite :
-      (vertexRestriction (barycentricSubdivision D) (lowCentroids D (n - 3))ᶜ).faces.Finite :=
-    (barycentricSubdivision_finite_faces D hD).subset (fun _ hs => hs.1)
+      (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) (DifferentialGeometry.Topology.SimplicialComplex.Weights.lowCentroids D (n - 3))ᶜ).faces.Finite :=
+    (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_finite_faces D hD).subset (fun _ hs => hs.1)
   have hhighDim : ∀ s ∈
-      (vertexRestriction (barycentricSubdivision D) (lowCentroids D (n - 3))ᶜ).faces,
+      (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) (DifferentialGeometry.Topology.SimplicialComplex.Weights.lowCentroids D (n - 3))ᶜ).faces,
       s.card ≤ n - 3 + 1 := by
     intro s hs
-    have hcard := vertexRestriction_dual_face_card_le D (n - 3) hDdim s hs
+    have hcard := DifferentialGeometry.Topology.SimplicialComplex.Weights.vertexRestriction_dual_face_card_le D (n - 3) hDdim s hs
     omega
   obtain ⟨u₁, hu₁, hAu₁, hlow⟩ := exists_cell_engulfing_retaining_compact
     (by omega : n - 3 + 3 ≤ n) eM hnewman hu hw hPA hPAu
-    (skeleton D (n - 3)) hlowFinite hlowDim
+    (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton D (n - 3)) hlowFinite hlowDim
   obtain ⟨v₁, hv₁, hBv₁, hhigh⟩ := exists_cell_engulfing_retaining_compact
     (by omega : n - 3 + 3 ≤ n) eM hnewman hv hw hPB hPBv
-    (vertexRestriction (barycentricSubdivision D) (lowCentroids D (n - 3))ᶜ)
+    (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) (DifferentialGeometry.Topology.SimplicialComplex.Weights.lowCentroids D (n - 3))ᶜ)
     hhighFinite hhighDim
   have hRinside : R ⊆ D.space := by rw [hDspace]; exact hRK.trans interior_subset
   have hDconv : Convex ℝ D.space := hDspace.symm ▸ hKconv

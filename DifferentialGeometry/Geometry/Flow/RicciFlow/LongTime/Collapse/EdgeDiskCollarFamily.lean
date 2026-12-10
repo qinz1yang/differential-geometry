@@ -15,20 +15,17 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Approximation DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 universe w
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -61,17 +58,17 @@ theorem exists_edgeDiskCollar_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
       J.Nonempty →
       (∀ p ∈ J, @isEdgePoint.{0, 0} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s) →
       (∀ p ∈ J, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
-      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), Comparison.SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ρ →
       (∀ p ∈ J,
         have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-        letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+        letI := Collapse.radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x) :=
           Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) M :=
-          radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+          Collapse.radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) M :=
           scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g
         ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M gR (ball p r) ∧
@@ -82,17 +79,17 @@ theorem exists_edgeDiskCollar_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
         ∀ p ∈ J, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
           (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-          letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+          letI := Collapse.radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x) :=
             Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) M :=
-            radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            Collapse.radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : CompleteSpace M :=
             (m.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).mpr hM
           let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) M :=
             scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g
           have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := M) gR := isMetricNorm_of_riemannianBundle gR
-          ∃ c : EdgeChart gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
+          ∃ c : Collapse.EdgeChart gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
             c.center = p ∧
             (c.Qn p = 0 ∧
             (∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -103,9 +100,9 @@ theorem exists_edgeDiskCollar_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
             (∀ a ∈ A ∩ ball p (190 * Δ), (c.Qn a).snd ≤ τ * Δ) ∧
             (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball p (190 * Δ),
               dist (c.Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)) ∧
-            ∃ P : EdgeDiskCollarModel gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
+            ∃ P : Collapse.EdgeDiskCollarModel gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
               P.toEdgeChart = c) := by
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hQF⟩ := exists_edgeCharts_at_edge_points_with_low_collar_smoothing
+  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hQF⟩ := Collapse.exists_edgeCharts_at_edge_points_with_low_collar_smoothing
     hβ hβγ hγ hγ1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun Δ hΔ hΔ1 => ?_⟩
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, hQFΔ⟩ := hQF Δ hΔ hΔ1
@@ -124,17 +121,17 @@ theorem exists_edgeDiskCollar_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
     E3 E3 𝓘(ℝ, E3) M g hEnorm ρ hρpos J hJ hJE hsec hsecb hρ hρs
   refine ⟨F, hF0, hFL, fun p hp => ⟨(hcent p hp).1, ?_⟩⟩
   have hr : 0 < ρ p := hρpos p
-  have hsecbR := radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
-  have hρR := lipschitzWith_normalized_scale hρ hr
+  have hsecbR := Curvature.CurvatureRadius.radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
+  have hρR := DifferentialGeometry.Geometry.Metric.Scaling.lipschitzWith_normalized_scale hρ hr
   have hsig : SigmaCompactSpace M := inferInstance
   obtain ⟨hvol, hcurv⟩ := hanal p hp
   have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   let _ := m.rescale (ρ p)⁻¹ (inv_pos.mpr hr)
-  let _ := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr hr)
+  let _ := Collapse.radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ : IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x) :=
     Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) M :=
-    radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr hr)
+    Collapse.radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ : CompleteSpace M := (m.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr hr)).mpr hM
   let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) M :=
     scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g
@@ -148,4 +145,4 @@ theorem exists_edgeDiskCollar_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
     isClosed_closure hborder hbordercover hL1 hOF hCO hFs hL3 hL4 hL5 hρR
     ((hρs.div_const (ρ p)).contMDiffOn)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

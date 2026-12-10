@@ -38,7 +38,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Topology
 open scoped ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Topology.Manifold
 universe u v
 
 structure LocalCompactProductRestriction {M : Type u} {N : Type v}
@@ -185,4 +185,4 @@ theorem exists_localCompactProductRestriction_of_isSubmersionAt
   exact ⟨F, instNorm, instSpace, inferInstance,
     exists_localCompactProductRestriction_of_localProjection p z e hz he⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Topology.Manifold

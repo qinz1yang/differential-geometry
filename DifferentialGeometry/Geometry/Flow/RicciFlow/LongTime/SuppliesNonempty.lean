@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem surgerySupplies_of_conclusion (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem surgerySupplies_of_conclusion (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (h : ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
@@ -27,7 +27,7 @@ theorem surgerySupplies_of_conclusion (P : OrientedThreeStage.{u}) (g : P.Metric
   exact ⟨F, q, records, eps, C1, C2, κ, α, ⟨hanti, hdec⟩, hrad, hwin, ⟨heps, hsmall, hC1, hC2⟩,
     hcan, ⟨hκ, hκa, hnc⟩, ⟨hαpos, hαt, hαr, hdiag⟩, fun A hA => hlb A (one_pos.trans hA), hrcs⟩
 
-theorem surgerySupplies_iff_exists_surgery_with_decaying_accuracy {P : OrientedThreeStage.{u}} {g : P.Metric} :
+theorem surgerySupplies_iff_exists_surgery_with_decaying_accuracy {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} :
     SurgerySupplies P g ↔
       ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         AntitoneOn δ (Ici 0) ∧
@@ -46,7 +46,7 @@ def sampleParameters : CutoffParameters where
     linarith
   neckRadius_pos := fun t ht => by positivity
   protectedRadius_pos := fun _ _ => one_pos
-  fixed := StaticCapScaffold.ofCollarLength 1 one_pos
+  fixed := DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold.ofCollarLength 1 one_pos
   modelRadius := 1
   modelRadius_pos := one_pos
   modelOrder := 0

@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology
 
@@ -31,13 +31,13 @@ local instance ballSmoothFaces : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
 local instance boundaryCharts {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :
     ChartedSpace (EuclideanSpace ℝ (Fin 2))
-      (Integral.DivergenceTheorem.WithBoundary.BoundaryManifold (𝓡∂ 3) M) :=
-  Integral.DivergenceTheorem.WithBoundary.BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
+      (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ 3) M) :=
+  DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
 
 local instance boundarySmooth {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :
-    IsManifold (𝓡 2) ∞ (Integral.DivergenceTheorem.WithBoundary.BoundaryManifold (𝓡∂ 3) M) :=
-  Integral.DivergenceTheorem.WithBoundary.BoundaryManifold.isManifold (I := 𝓡∂ 3)
+    IsManifold (𝓡 2) ∞ (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ 3) M) :=
+  DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.isManifold (I := 𝓡∂ 3)
 
 def sphereSlimEnd (b : Bool) : sphereSlimPieces.End :=
   ⟨((0 : Fin 1), b), trivial⟩

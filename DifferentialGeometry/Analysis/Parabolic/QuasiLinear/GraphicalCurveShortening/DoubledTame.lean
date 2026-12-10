@@ -8,19 +8,17 @@ import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegu
 noncomputable section
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic (shifted_tame_estimate)
 
 abbrev GraphDoubledJetHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (n : ℕ) (σ : ℝ) := PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g 0 0 σ)
+    (n : ℕ) (σ : ℝ) := PiLp 2 (fun _ : Fin n ⊕ Fin n => Spectral.Tensor.SobolevScale.TensorHs g 0 0 σ)
 
 noncomputable def graphDoubledJetInclusion
     {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     GraphDoubledJetHs g n 2 →L[ℝ] GraphDoubledJetHs g n 1 :=
   ContinuousLinearMap.piLpMap 2 (fun _ : Fin n ⊕ Fin n =>
-    tensorHsInclusion (r := 0) (s := 0) (show (1 : ℝ) ≤ 2 by norm_num))
+    Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (r := 0) (s := 0) (show (1 : ℝ) ≤ 2 by norm_num))
 
 abbrev GraphDoubledJetState
     {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (R : ℝ) :=

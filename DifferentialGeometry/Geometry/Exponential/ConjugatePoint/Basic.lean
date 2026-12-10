@@ -3,9 +3,10 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.JacobiReparam
 public import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -14,14 +15,13 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+namespace ConjugatePoint
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,19 +32,19 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
   [CompleteSpace E]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 private theorem intrinsicGeodesic_smooth
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) :
     ContMDiff 𝓘(ℝ, ℝ) I ∞
       (intrinsicGeodesic (I := I) g hEnorm p u) := by
-  have hvar := intrinsicVar_smooth (I := I) g hEnorm p (u : E) 0
+  have hvar := Exponential.Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p (u : E) 0
   have hincl : ContMDiff 𝓘(ℝ, ℝ)
       (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ (fun t : ℝ => ((0 : ℝ), t)) :=
     contMDiff_const.prodMk contMDiff_id
@@ -58,20 +58,20 @@ private theorem intrinsicGeodesic_smooth
   exact hcomp
 
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicGeo_reverse
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) :
-    let z := intrinsicVelocityLift (I := I) g hEnorm p u 1
+    let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p u 1
     intrinsicGeodesic (I := I) g hEnorm z.proj (-z.snd) =
       fun t => intrinsicGeodesic (I := I) g hEnorm p u (1 - t) := by
   let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p u
-  let z := intrinsicVelocityLift (I := I) g hEnorm p u 1
+  let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p u 1
   let δ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm z.proj (-z.snd)
   let rev : ℝ → M := fun t => γ ((-1 : ℝ) * t + 1)
   have hγ_inf : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=
@@ -83,22 +83,22 @@ theorem intrinsicGeo_reverse
         (fun t : ℝ => (-1 : ℝ) * t + 1) :=
       contMDiff_const.mul contMDiff_id |>.add contMDiff_const
     exact hγ_inf.comp ha
-  have hδ_geo : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+  have hδ_geo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
       (I := I) g δ :=
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm z.proj (-z.snd)
-  have hγ_geo : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+  have hγ_geo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
       (I := I) g γ :=
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm p u
-  have hrev_geo : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+  have hrev_geo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
       (I := I) g rev := by
     intro t
     exact
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.hasGeodesicEquationAt_comp_affine
+      DifferentialGeometry.Geometry.Geodesic.Equation.hasGeodesicEquationAt_comp_affine
         (I := I) (hγ_geo ((-1 : ℝ) * t + 1))
   have hfoot : δ 0 = rev 0 := by
     dsimp only [δ, rev]
     rw [intrinsicGeodesic_zero]
-    dsimp only [z, γ, intrinsicVelocityLift]
+    dsimp only [z, γ, Exponential.Intrinsic.intrinsicVelocityLift]
     norm_num
   have hδvelocity :
       (curveVelocity (I := I) δ 0 : E) = (-z.snd : E) := by
@@ -131,8 +131,8 @@ theorem intrinsicGeo_reverse
   ring
 
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicGeo_rev_velocity
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -141,13 +141,13 @@ theorem intrinsicGeo_rev_velocity
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) (u : TangentSpace I p) :
-    let z := intrinsicVelocityLift (I := I) g hEnorm p u 1
+    let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p u 1
     let δ := intrinsicGeodesic (I := I) g hEnorm z.proj (-z.snd)
     tangentSpaceModelContinuousLinearEquiv (I := I) (δ 1)
         (mfderiv 𝓘(ℝ, ℝ) I δ 1 (1 : ℝ)) =
       -tangentSpaceModelContinuousLinearEquiv (I := I) p u := by
   let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p u
-  let z := intrinsicVelocityLift (I := I) g hEnorm p u 1
+  let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p u 1
   let δ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm z.proj (-z.snd)
   have hδ : δ = fun t => γ (1 - t) := by
     simpa only [δ, γ, z] using intrinsicGeo_reverse (I := I) g hEnorm p u
@@ -193,17 +193,17 @@ theorem intrinsicGeo_rev_velocity
 namespace Exponential
 
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem inner_mfderiv_expMap_reverse
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem _root_.DifferentialGeometry.Geometry.Exponential.ConjugatePoint.inner_mfderiv_expMap_reverse
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a : TangentSpace I p)
     (b : E) :
-    let z := intrinsicVelocityLift (I := I) g hEnorm p u 1
+    let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p u 1
     g.inner z.proj
         (mfderiv 𝓘(ℝ, E) I
           (fun w : E => expMapIntrinsic (I := I) g hEnorm p
@@ -216,7 +216,7 @@ theorem inner_mfderiv_expMap_reverse
             (show TangentSpace I z.proj from w))
           (-z.snd : E) b) := by
   let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p u
-  let z := intrinsicVelocityLift (I := I) g hEnorm p u 1
+  let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p u 1
   let uE : E := tangentSpaceModelContinuousLinearEquiv (I := I) p u
   let aE : E := tangentSpaceModelContinuousLinearEquiv (I := I) p a
   let zE : E := tangentSpaceModelContinuousLinearEquiv (I := I) z.proj (-z.snd)
@@ -257,15 +257,15 @@ theorem inner_mfderiv_expMap_reverse
       ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
         (fun q : ℝ × ℝ => F q.1 q.2) := by
     simpa only [F] using
-      intrinsicVar_smooth (I := I) g hEnorm p uE aE
+      Exponential.Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p uE aE
   have hG_inf :
       ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
         (fun q : ℝ × ℝ => G q.1 q.2) := by
     simpa only [G] using
-      intrinsicVar_smooth (I := I) g hEnorm z.proj zE b
-  have hF_smooth : IsSmoothVariation (I := I) F :=
+      Exponential.Intrinsic.intrinsicVar_smooth (I := I) g hEnorm z.proj zE b
+  have hF_smooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F :=
     hF_inf.of_le ENat.LEInfty.out
-  have hG_smooth : IsSmoothVariation (I := I) G :=
+  have hG_smooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) G :=
     hG_inf.of_le ENat.LEInfty.out
   have hγ_inf : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=
     intrinsicGeodesic_smooth (I := I) g hEnorm p u
@@ -273,7 +273,7 @@ theorem inner_mfderiv_expMap_reverse
     intrinsicGeodesic_smooth (I := I) g hEnorm z.proj (-z.snd)
   have hJdiff (t : ℝ) :
       DifferentiableAt ℝ (chartRepAt (I := I) γ J t) t := by
-    have h := variationField_chartRep_differentiableAt
+    have h := Comparison.Variation.FirstVariation.variationField_chartRep_differentiableAt
       (I := I) F hF_smooth t
     have hF0 : (fun v => F 0 v) = γ := by
       funext v
@@ -285,7 +285,7 @@ theorem inner_mfderiv_expMap_reverse
       DifferentiableAt ℝ
         (chartRepAt (I := I) γ
           (fun s => covDerivAlong (I := I) g γ J s) t) t := by
-    have h := variationField_covDeriv_chartRep_differentiableAt
+    have h := Comparison.Variation.FirstVariation.variationField_covDeriv_chartRep_differentiableAt
       (I := I) g F hF_smooth t
     have hF0 : (fun v => F 0 v) = γ := by
       funext v
@@ -295,7 +295,7 @@ theorem inner_mfderiv_expMap_reverse
     simpa only [F, J] using h
   have hKdiff (t : ℝ) :
       DifferentiableAt ℝ (chartRepAt (I := I) δ K t) t := by
-    have h := variationField_chartRep_differentiableAt
+    have h := Comparison.Variation.FirstVariation.variationField_chartRep_differentiableAt
       (I := I) G hG_smooth t
     have hG0 : (fun v => G 0 v) = δ := by
       funext v
@@ -307,7 +307,7 @@ theorem inner_mfderiv_expMap_reverse
       DifferentiableAt ℝ
         (chartRepAt (I := I) δ
           (fun s => covDerivAlong (I := I) g δ K s) t) t := by
-    have h := variationField_covDeriv_chartRep_differentiableAt
+    have h := Comparison.Variation.FirstVariation.variationField_covDeriv_chartRep_differentiableAt
       (I := I) g G hG_smooth t
     have hG0 : (fun v => G 0 v) = δ := by
       funext v
@@ -321,7 +321,7 @@ theorem inner_mfderiv_expMap_reverse
           (show TangentSpace I p from uE) t) = γ := by
       funext t
       rw [huE]
-    have h := intrinsic_jacobi (I := I) g hEnorm p uE aE
+    have h := Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p uE aE
     rw [hcurve] at h
     simpa only [γ, J, F] using h
   have hJacobianK : IsJacobiAlong (I := I) g δ K := by
@@ -330,7 +330,7 @@ theorem inner_mfderiv_expMap_reverse
           (show TangentSpace I z.proj from zE) t) = δ := by
       funext t
       rw [hzE]
-    have h := intrinsic_jacobi (I := I) g hEnorm z.proj zE b
+    have h := Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm z.proj zE b
     rw [hcurve] at h
     simpa only [δ, K, G] using h
   cases hδrev
@@ -347,11 +347,11 @@ theorem inner_mfderiv_expMap_reverse
       contMDiff_fst.prodMk
         (contMDiff_const.mul contMDiff_snd |>.add contMDiff_const)
     exact hF_inf.comp hflip
-  have hHrev_smooth : IsSmoothVariation (I := I) Hrev :=
+  have hHrev_smooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) Hrev :=
     hHrev_inf.of_le ENat.LEInfty.out
   have hJRdiff (t : ℝ) :
       DifferentiableAt ℝ (chartRepAt (I := I) δ JR t) t := by
-    have h := variationField_chartRep_differentiableAt
+    have h := Comparison.Variation.FirstVariation.variationField_chartRep_differentiableAt
       (I := I) Hrev hHrev_smooth t
     have hH0 : (fun v => Hrev 0 v) = δ := by
       rw [← hrev_def]
@@ -364,7 +364,7 @@ theorem inner_mfderiv_expMap_reverse
       DifferentiableAt ℝ
         (chartRepAt (I := I) δ
           (fun s => covDerivAlong (I := I) g δ JR s) t) t := by
-    have h := variationField_covDeriv_chartRep_differentiableAt
+    have h := Comparison.Variation.FirstVariation.variationField_covDeriv_chartRep_differentiableAt
       (I := I) g Hrev hHrev_smooth t
     have hH0 : (fun v => Hrev 0 v) = δ := by
       rw [← hrev_def]
@@ -411,7 +411,7 @@ theorem inner_mfderiv_expMap_reverse
     have hp0 : intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from uE) 0 = γ 0 := by
       rw [huE]
-    have h := intrinsic_jacobi_d0 (I := I) g hEnorm p uE aE
+    have h := Exponential.Variation.intrinsic_jacobi_d0 (I := I) g hEnorm p uE aE
     have htransport := hp0 ▸ h
     rw [hcurve] at htransport
     have h' : covDerivAlong (I := I) g γ J 0 =
@@ -419,7 +419,7 @@ theorem inner_mfderiv_expMap_reverse
       with_unfolding_all
         simpa only [γ, J, F] using htransport
     exact h'.trans haE
-  have hJ1 := intrinsic_jacobi_one (I := I) g hEnorm p uE aE
+  have hJ1 := Exponential.Variation.intrinsic_jacobi_one (I := I) g hEnorm p uE aE
   have hK0 : K 0 = 0 := by
     have hconst :
         (fun s : ℝ => G s 0) = fun _ : ℝ => z.proj := by
@@ -438,7 +438,7 @@ theorem inner_mfderiv_expMap_reverse
     have hp0 : intrinsicGeodesic (I := I) g hEnorm z.proj
         (show TangentSpace I z.proj from zE) 0 = δ 0 := by
       rw [hzE]
-    have h := intrinsic_jacobi_d0 (I := I) g hEnorm z.proj zE b
+    have h := Exponential.Variation.intrinsic_jacobi_d0 (I := I) g hEnorm z.proj zE b
     have htransport := hp0 ▸ h
     rw [hcurve] at htransport
     have h' : covDerivAlong (I := I) g δ K 0 =
@@ -446,7 +446,7 @@ theorem inner_mfderiv_expMap_reverse
       with_unfolding_all
         simpa only [δ, K, G] using htransport
     exact h'.trans hbT
-  have hK1 := intrinsic_jacobi_one (I := I) g hEnorm z.proj zE b
+  have hK1 := Exponential.Variation.intrinsic_jacobi_one (I := I) g hEnorm z.proj zE b
   have hDJR (t : ℝ) :
       covDerivAlong (I := I) g δ JR t =
         (-1 : ℝ) • covDerivAlong (I := I) g γ J ((-1 : ℝ) * t + 1) := by
@@ -545,14 +545,14 @@ theorem inner_mfderiv_expMap_reverse
 
 end Exponential
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def IsConjVec
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (x : E) : Prop :=
   ¬ Function.Injective fun w : E =>
       mfderiv 𝓘(ℝ, E) I
@@ -560,15 +560,15 @@ def IsConjVec
           ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm b)) x
         ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm w)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem isConjVec_iff
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (x : E) :
     IsConjVec (I := I) g hEnorm p x ↔
       ∃ w : E, w ≠ 0 ∧
@@ -607,21 +607,21 @@ theorem isConjVec_iff
   · rintro ⟨w, hwne, hw0⟩
     exact ⟨w, hw0, hwne⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem conjVec_reverse
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) :
     IsConjVec (I := I) g hEnorm p (u : E) ↔
-      let z := intrinsicVelocityLift (I := I) g hEnorm p u 1
+      let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p u 1
       IsConjVec (I := I) g hEnorm z.proj (-z.snd : E) := by
   classical
-  let z := intrinsicVelocityLift (I := I) g hEnorm p u 1
+  let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p u 1
   let A : E →L[ℝ] E :=
     mfderiv 𝓘(ℝ, E) I
       (fun w : E => expMapIntrinsic (I := I) g hEnorm p
@@ -648,7 +648,7 @@ theorem conjVec_reverse
             g.inner z.proj (A a) (x - y) := by rw [ha]
         _ = g.inner p a (B (x - y)) := by
           with_unfolding_all
-            exact (Exponential.inner_mfderiv_expMap_reverse (I := I) g hEnorm p u
+            exact (Exponential.ConjugatePoint.inner_mfderiv_expMap_reverse (I := I) g hEnorm p u
               (show TangentSpace I p from a) (x - y))
         _ = 0 := by
           rw [hB0]
@@ -671,7 +671,7 @@ theorem conjVec_reverse
         _ = g.inner z.proj (A (x - y)) b := by
           symm
           with_unfolding_all
-            exact (Exponential.inner_mfderiv_expMap_reverse (I := I) g hEnorm p u
+            exact (Exponential.ConjugatePoint.inner_mfderiv_expMap_reverse (I := I) g hEnorm p u
               (show TangentSpace I p from x - y) b)
         _ = 0 := by
           rw [hA0]
@@ -686,14 +686,14 @@ theorem conjVec_reverse
     exact sub_eq_zero.mp hsub
 
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isConjVec_iff_jacobi
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (x : E) :
     IsConjVec (I := I) g hEnorm p x ↔
       ∃ w : E, w ≠ 0 ∧
@@ -702,18 +702,18 @@ theorem isConjVec_iff_jacobi
             (show TangentSpace I p from x + s • w) 1) 0 (1 : ℝ) = 0 := by
   rw [isConjVec_iff (I := I) g hEnorm p x]
   refine exists_congr fun w => and_congr_right fun _ => ?_
-  rw [intrinsic_jacobi_one (I := I) g hEnorm p x w]
+  rw [Exponential.Variation.intrinsic_jacobi_one (I := I) g hEnorm p x w]
   with_unfolding_all rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem jacobiVar_zero
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (x w : E) :
     mfderiv 𝓘(ℝ, ℝ) I
       (fun s : ℝ => intrinsicGeodesic (I := I) g hEnorm p
@@ -725,15 +725,15 @@ theorem jacobiVar_zero
   rw [hconst, mfderiv_const]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem jacobiVar_smul
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : E) {c : ℝ} (hc : c ≠ 0) :
     mfderiv 𝓘(ℝ, ℝ) I
         (fun s : ℝ => intrinsicGeodesic (I := I) g hEnorm p
@@ -768,14 +768,14 @@ theorem jacobiVar_smul
   rfl
 
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem conjVec_jacobi_at
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : E) {c : ℝ} (hc : c ≠ 0)
     (hconj : IsConjVec (I := I) g hEnorm p (c • u)) :
     ∃ z : E, z ≠ 0 ∧
@@ -788,6 +788,6 @@ theorem conjVec_jacobi_at
   rw [jacobiVar_smul (I := I) g hEnorm p u w hc]
   exact hwend
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+end ConjugatePoint
+
+end DifferentialGeometry.Geometry

@@ -9,7 +9,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -40,8 +40,8 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
     ∃ f : ℕ → ℕ, StrictMono f ∧ ∃ radius : ℕ → ℝ,
       (∀ k, 0 < radius k ∧ radius k < rho) ∧ Tendsto radius atTop (𝓝 rho) ∧
       ∃ L : PointedRiemannianManifold (𝓡 3), ∃ _ : PathConnectedSpace L.M,
-      ∃ maps : PointedRiemannianConvergenceMaps X L f,
-      ∃ C : PointedRiemannianConverges X L f maps,
+      ∃ maps : Convergence.PointedRiemannianConvergenceMaps X L f,
+      ∃ C : Convergence.PointedRiemannianConverges X L f maps,
         (∀ k, C.metrics.domain k = CanonicalMetricCompactness.canonicalSourceData maps k) ∧
         (∀ k, maps.target k = riemannianBallOf ((S (f k)).metric (time (f k)))
           (point (f k)) (radius k)) ∧
@@ -131,7 +131,7 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
           (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v)
           (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v) ≤ D ^ 2 * L.metric.inner x v v := by
     intro K hK D hD
-    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control C.metrics
+    obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control C.metrics
       (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro x hx v
@@ -177,7 +177,7 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
   have hlimit (t : Ico 0 rho) : Tendsto
       (fun n => metricScalarAt ((S (f (phi n))).metric (time (f (phi n)))) (gamma (phi n) t))
       atTop (𝓝 (metricScalarAt L.metric (g t))) :=
-    pointedScalar_tendsto_of_inverse_tendsto (C.metrics.compSubseq phi hphi) hcanonical'
+    Convergence.pointedScalar_tendsto_of_inverse_tendsto (C.metrics.compSubseq phi hphi) hcanonical'
       (fun n => gamma (phi n) t) (hstay t)
       ((hconv {t} isCompact_singleton).tendsto_at (mem_singleton t))
   have hdistend (t : Ico 0 rho) : ∀ᶠ n in atTop,

@@ -13,11 +13,11 @@ noncomputable section
 
 open Manifold Set Function
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry.Thurston DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 attribute [local instance] DifferentialGeometry.Geometry.Collapse.sphereCompact
 
 open private slimSphere_factor_bound from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
@@ -27,7 +27,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem dihedralFold_invariant {γ : CylinderIsometry} (hγ : γ ∈ dihedralGroup 0 (1 / 2)) :
+theorem dihedralFold_invariant {γ : SphereLine.CylinderIsometry} (hγ : γ ∈ dihedralGroup 0 (1 / 2)) :
     ∀ t : ℝ, ‖(γ.2 t : AddCircle (1 : ℝ))‖ = ‖(t : AddCircle (1 : ℝ))‖ := by
   induction hγ using Subgroup.closure_induction with
   | mem a ha =>
@@ -201,7 +201,7 @@ theorem dihedralTips_distance_ge (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) :
   simpa only [dihedralAxis_leftTip, dihedralAxis_rightTip, zero_sub, abs_neg,
     abs_of_pos hL] using h
 
-private theorem dihedralAct_projection (γ : CylinderIsometry)
+private theorem dihedralAct_projection (γ : SphereLine.CylinderIsometry)
     (hγ : γ ∈ dihedralGroup 0 (1 / 2)) (p : sphereCylinder) :
     dihedralProjection.{u} (sphereCylinderRechartDiffeomorph (cylinderAct γ p)) =
       dihedralProjection (sphereCylinderRechartDiffeomorph p) := by
@@ -218,9 +218,9 @@ theorem exists_dihedralCanonicalLift
   let t := p.2
   have haxis (L : ℝ) : dihedralAxis L x = 2 * L * ‖(t : AddCircle (1 : ℝ))‖ :=
     (congrArg (dihedralAxis L) hq).symm.trans (dihedralAxis_projection L q)
-  let a : CylinderIsometry :=
+  let a : SphereLine.CylinderIsometry :=
     (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ 0)
-  let b : CylinderIsometry :=
+  let b : SphereLine.CylinderIsometry :=
     (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ (1 / 2))
   have ha : a ∈ dihedralGroup 0 (1 / 2) := Subgroup.subset_closure (Or.inl rfl)
   have hb : b ∈ dihedralGroup 0 (1 / 2) := Subgroup.subset_closure (Or.inr rfl)
@@ -241,7 +241,7 @@ theorem exists_dihedralCanonicalLift
         (sphereCylinderRechartDiffeomorph.apply_symm_apply q)).trans hq)
   have ht' : p'.2 = t - (round t : ℝ) := by
     change ((c ^ n).2) t = _
-    rw [Prod.pow_snd, line_zpow_apply hcLine n t]
+    rw [Prod.pow_snd, SphereLine.line_zpow_apply hcLine n t]
     simp only [n, Int.cast_neg, mul_one, sub_eq_add_neg]
   have hnorm : ‖(t : AddCircle (1 : ℝ))‖ = |p'.2| := by
     rw [ht', AddCircle.norm_eq]

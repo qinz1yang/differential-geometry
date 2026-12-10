@@ -26,7 +26,7 @@ section ClosedSurfaceTypeApplications
 open DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.DimensionTwo
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -54,11 +54,11 @@ theorem not_nonempty_diffeomorph_torus_sphere :
     exists_linearIndependent_pair_of_finrank_eq_two (I := 𝓡 2) finrank_euclideanSpace_fin x
   have hflat :=
     Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_zero_of_diffeomorph_addCircle_prod
-      finrank_euclideanSpace_fin (MetricSmoothing.SmoothRiemannianMetric.toMetric2 roundTwoSphereShrinkerMetric)
+      finrank_euclideanSpace_fin (DifferentialGeometry.Geometry.Metric.Approximation.toMetric2 roundTwoSphereShrinkerMetric)
       le_rfl Φ
-      (fun y a b => (MetricSmoothing.sectionalCurvature_toMetric2 roundTwoSphereShrinkerMetric y a b).symm ▸
-        MetricSmoothing.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero
-          roundTwoSphereShrinkerMetric roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero y a b)
+      (fun y a b => (DifferentialGeometry.Geometry.Metric.Approximation.sectionalCurvature_toMetric2 roundTwoSphereShrinkerMetric y a b).symm ▸
+        DifferentialGeometry.Geometry.Metric.Approximation.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero
+          roundTwoSphereShrinkerMetric Comparison.roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero y a b)
   exact (DifferentialGeometry.Geometry.roundTwoSphereShrinkerMetric_sectionalCurvature_pos x hvw).ne' (hflat x v w)
 
 omit [IsManifold (𝓡 2) ∞ Z] [T2Space Z] [CompactSpace Z] [ConnectedSpace Z] in
@@ -79,8 +79,8 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]

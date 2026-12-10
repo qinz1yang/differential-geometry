@@ -11,7 +11,7 @@ noncomputable section
 open Manifold MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -24,7 +24,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private theorem exists_smooth_approximation_H1ComplDirichletToLp
     (g : SmoothRiemannianMetric I_hs M) (u : H1ComplDirichlet g) :
@@ -94,7 +94,7 @@ private theorem exists_smooth_approximation_H1ComplDirichletToLp
       (n := n) (M := M) h2 h2ne
       α hzlim
     have humeasure :=
-      DifferentialGeometry.Analysis.Sobolev.WithBoundary.EquivalenceReverse.tendstoInMeasure_chartPushed_of_tendsto_eLpNorm
+      DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.tendstoInMeasure_chartPushed_of_tendsto_eLpNorm
         (n := n) (M := M) g α h2 h2ne
         (fun k => (s k).smooth.continuous.measurable)
         (Lp.stronglyMeasurable (H1ComplDirichletToLp g u)).measurable heLp
@@ -269,4 +269,4 @@ theorem norm_dirichletChartWeakPartialLp_apply_le
     (Nat.le_refl 1) α (fun _ => i) (H1ComplDirichletToChartWkp g u)).trans
       ((H1ComplDirichletToChartWkp g).le_opNorm u)
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

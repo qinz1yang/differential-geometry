@@ -10,20 +10,22 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem scalar_le_of_normSq_le {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (x : M) {C : ℝ}
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (x : M) {C : ℝ}
     (h : normSq0S g x 4 (metricRm04At g x) ≤ C ^ 2) : metricScalarAt g x ≤ 9 * |C| := by
-  have hfin : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
+  have hfin : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) = 3 := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
     simp
   have h1 := scalar_abs_le_rm g x
@@ -42,7 +44,7 @@ theorem scalar_le_crossEvent_of_isTracedRegion (H : ObservedHistory.{u})
     (x : (H.stageAt s).Carrier)
     (hx : x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y r)
     (v : Icc (0 : ℝ) H.horizon) (hvs : v ≤ s) (hvθ : (s : ℝ) - θ ≤ v)
-    (tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x)
+    (tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x)
     (e : Fin H.eventCount) (h3 : H.activeStage v ≤ e.castSucc)
     (h4 : e.succ ≤ H.activeStage s) (t' : ℝ)
     (hvt : (v : ℝ) < t') (hlo : H.time e.castSucc < t') (hhi : t' < H.time e.succ)
@@ -75,7 +77,7 @@ theorem hscal_crossEvent_of_traced {Hs : ℕ → ObservedHistory.{u}}
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
@@ -119,7 +121,7 @@ theorem exists_hscal_of_isTracedRegion {Hs : ℕ → ObservedHistory.{u}}
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h3 : (Hs n).activeStage v ≤ e.castSucc)
           (h4 : e.succ ≤ (Hs n).activeStage (s n)) (t' : ℝ),
@@ -132,15 +134,16 @@ theorem exists_hscal_of_isTracedRegion {Hs : ℕ → ObservedHistory.{u}}
   exists_hscal_of_isTracedRegion_of_crossEvent (aSeed := aSeed) (C₂ := 9 * K) hR hK hℓ₀ hℓD
     htr (hscal_crossEvent_of_traced (aSeed := aSeed) hR hK hℓ₀ hℓD htr)
 
-end ObservedHistory
+
 
 section UniformTracedScalarControl
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold NNReal _root_.Topology ContDiff ENNReal
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem scalar_le_of_traced_region_twoStep (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier) {ρ θ K r ℓ₁ ℓ₂ : ℝ}
@@ -149,7 +152,7 @@ theorem scalar_le_of_traced_region_twoStep (H : ObservedHistory.{u})
     (x₁ : (H.stageAt σ).Carrier)
     (hx₁ : x₁ ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) σ) y r)
     (j : Fin H.eventCount) (hjσ : j.castSucc ≤ H.activeStage σ)
-    (tr : BackwardPointTrace H j.castSucc (H.activeStage σ) hjσ x₁)
+    (tr : Surgery.Topology.BackwardPointTrace H j.castSucc (H.activeStage σ) hjσ x₁)
     (v : ℝ) (hvθ : (σ : ℝ) - θ ≤ v) (hvσ : v ≤ σ) (hv1 : H.time j.castSucc ≤ v)
     (hv2 : v < H.time j.succ) (x : (H.stage j.castSucc).Carrier)
     (hx : riemannianEDistOf ((H.event j).incoming.flow.metric v)
@@ -200,13 +203,13 @@ theorem scalar_le_of_traced_region_twoStep (H : ObservedHistory.{u})
   rw [abs_of_nonneg hK, ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-end ObservedHistory
 
-theorem ObservedHistory.j16_of_uniformK (Kh : ℕ → ObservedHistory.{u})
+
+theorem j16_of_uniformK (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) (R L : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (huni : ∀ θ : ℝ, 0 < θ → ∃ K : ℝ, 0 ≤ K ∧ ∀ A : ℝ, 0 < A → ∀ᶠ n in atTop,
@@ -218,7 +221,7 @@ theorem ObservedHistory.j16_of_uniformK (Kh : ℕ → ObservedHistory.{u})
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
+          (tr : Surgery.Topology.BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
           riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
@@ -313,7 +316,7 @@ theorem ObservedHistory.j16_of_uniformK (Kh : ℕ → ObservedHistory.{u})
     rw [hexp]
     apply le_of_eq
     ring
-  have hsc := Topology.ObservedHistory.scalar_le_of_traced_region_twoStep (Kh n) (σ n) (y n) htrn
+  have hsc := EventData.ObservedHistory.scalar_le_of_traced_region_twoStep (Kh n) (σ n) (y n) htrn
     (mul_nonneg hK hRn.le) (div_pos (by linarith) hsR) (div_pos one_pos hsR) hrad x₁ hx₁ j' hjσ
     tr v hvθ hvσ hv1.le hv2 x hzx s hsθ (hsv.trans hvσ) hs1.le (lt_of_le_of_lt hsv hv2) z hz'
   calc ((Kh n).event j').incoming.flow.scalar s z ≤ 9 * (K * R n) := hsc
@@ -323,4 +326,4 @@ theorem ObservedHistory.j16_of_uniformK (Kh : ℕ → ObservedHistory.{u})
 
 end UniformTracedScalarControl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

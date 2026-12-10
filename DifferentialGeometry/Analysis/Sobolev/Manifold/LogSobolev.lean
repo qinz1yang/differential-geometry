@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Analysis.Sobolev
 section
 
 open MeasureTheory Set
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Integration
 open scoped _root_.Manifold ContDiff ENNReal
 

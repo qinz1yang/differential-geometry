@@ -27,11 +27,11 @@ open Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem continuousOn_lDensity
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (gamma : ℝ → M) {s : Set ℝ}
-    (hs : IsOpen s) (hG : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (gamma : ℝ → M) {s : Set ℝ}
+    (hs : IsOpen s) (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hR : ContinuousOn (fun q : ℝ × M => S.scalar q.1 q.2) (D.carrier ×ˢ univ))
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I 1 gamma s)
     (hback : MapsTo (fun tau : ℝ => T - tau) s D.carrier) :
@@ -39,7 +39,7 @@ theorem continuousOn_lDensity
   let g : ℝ → SmoothRiemannianMetric I M := fun tau => S.metric (T - tau)
   let R : ℝ → M → ℝ := fun tau x => S.scalar (T - tau) x
   have hquad0 : Continuous (metricTimeBundleQuad S.metric D.carrier) :=
-    metricTimeBundleQuad_cont_of_metricFamilySmoothOn S.metric hG
+    DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn S.metric hG
       (K := D.carrier) Subset.rfl
   have hquad : Continuous (metricTimeBundleQuad g s) := by
     let timeLift : s → {t : ℝ // t ∈ D.carrier} :=
@@ -69,8 +69,8 @@ theorem continuousOn_lDensity
   exact h
 
 theorem aestronglyMeasurable_lDensity
-    (S : SolutionFamily (I := I) (M := M)) (T a b : ℝ) (gamma : ℝ → M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T a b : ℝ) (gamma : ℝ → M)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hR : ContinuousOn (fun q : ℝ × M => S.scalar q.1 q.2) (D.carrier ×ˢ univ))
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I 1 gamma (Ioo a b))
     (hback : MapsTo (fun tau : ℝ => T - tau) (Ioo a b) D.carrier) :
@@ -87,12 +87,13 @@ end
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action
 
 open Filter MeasureTheory Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman (lDensity lLength lSpeedSq lVelocity)
+open DifferentialGeometry.RicciFlow.Perelman (lDensity lLength lSpeedSq)
+open DifferentialGeometry.Geometry.Metric.Defs (lVelocity)
 
 universe u uE uH
 
@@ -103,11 +104,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-theorem PointedCGHMaps.tendsto_lLength_map_of_tendsto_ae
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps.tendsto_lLength_map_of_tendsto_ae
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (Phi : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq)
     (T a b : Real) (alpha : Real → L.M) :
     let scalarSeq : Nat → Real → Real := fun k s =>
       let : TopologicalSpace (X.term (subseq k)).M :=
@@ -278,9 +279,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-open DifferentialGeometry.RicciFlow (SolutionFamily)
+open DifferentialGeometry.Geometry.Metric.SolutionBasic (SolutionFamily)
 open DifferentialGeometry.RicciFlow.Perelman (lSpeedSq_contOn aestronglyMeasurable_lDensity)
-open Geometry.Curvature (metricScalarAt)
+open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
 
 variable [I.Boundaryless]
 
@@ -297,7 +298,7 @@ private theorem density_ae_bound
   obtain ⟨C, hC⟩ := isCompact_Icc.bddAbove_image (hrc.add hqc).norm
   obtain ⟨Cs, hCs⟩ := isCompact_Icc.bddAbove_image
     Real.continuous_sqrt.norm.continuousOn
-  have hseq := TendstoUniformlyOn.eventually_norm_le (hr.add hq)
+  have hseq := Analysis.Calculus.MapConvergence.TendstoUniformlyOn.eventually_norm_le (hr.add hq)
     (fun s hs => hC ⟨s, hs, rfl⟩)
   refine ⟨max Cs 0 * (C + 1), ?_⟩
   filter_upwards [hseq] with k hk
@@ -307,35 +308,35 @@ private theorem density_ae_bound
   exact mul_le_mul ((hCs ⟨s, hsIcc, rfl⟩).trans (le_max_left _ _))
     (hk s hsIcc) (norm_nonneg _) (le_max_right _ _)
 
-theorem FlowMetricConvergenceData.tendsto_lLength_map
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.tendsto_lLength_map
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (Phi : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq)
     (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
+    (bf : Compactness.Fields.BumpFamily (I := I) Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
     (beta psi : Real) (cLow : Real) (hcLow : 0 < cLow)
     (hbound : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
-        ∀ (y : SourceDomain (I := I) Phi k)
-          (v : let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
-              sourceDomTop (I := I) Phi k
-            let : ChartedSpace H (SourceDomain (I := I) Phi k) :=
-              sourceDomCharted (I := I) Phi k
+        ∀ (y : Compactness.Foundations.SourceDomain (I := I) Phi k)
+          (v : let : TopologicalSpace (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomTop (I := I) Phi k
+            let : ChartedSpace H (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomCharted (I := I) Phi k
             TangentSpace I y),
           cLow * R.inner (y : (L.atTime 0).M) v v ≤
-            let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
-              sourceDomTop (I := I) Phi k
-            let : ChartedSpace H (SourceDomain (I := I) Phi k) :=
-              sourceDomCharted (I := I) Phi k
-            let : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
-              sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi k t).inner y v v)
+            let : TopologicalSpace (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomTop (I := I) Phi k
+            let : ChartedSpace H (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomCharted (I := I) Phi k
+            let : IsManifold I ∞ (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomSmooth (I := I) Phi k
+            (Compactness.Fields.sourceMetric (I := I) Phi k t).inner y v v)
     (hcovTail : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : T2Space (L.atTime 0).M := (L.atTime 0).t2
@@ -343,9 +344,9 @@ theorem FlowMetricConvergenceData.tendsto_lLength_map
         let : SigmaCompactSpace (L.atTime 0).M := (L.atTime 0).sigmaCompact
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
         ∀ z : (L.atTime 0).M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi R bf hsrc k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hsrc beta psi)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+            (Compactness.Fields.gSeqExt (I := I) Phi R bf hsrc k t) R z ≤ C)
+    (co : Compactness.Fields.FlowMetricConvergenceData (I := I) Phi R bf hsrc beta psi)
     (htime : Icc beta psi ⊆ X.D.carrier)
     (hLmetric : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
@@ -470,7 +471,7 @@ theorem FlowMetricConvergenceData.tendsto_lLength_map
         metricScalarAt (I := I) (L.S.metric (T - s)) (alpha s)
       rw [hLmetric (T - s) (hback hs)]
       rfl
-  have hKineticRaw := FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity_map (I := I) Phi R bf hsrc
+  have hKineticRaw := Compactness.Fields.FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity_map (I := I) Phi R bf hsrc
     beta psi co T (min a b) (max a b) alpha halpha hback
   have hKinetic : TendstoUniformlyOn kineticSeq kineticLim atTop (uIcc a b) := by
     simpa only [kineticSeq, kineticLim, Function.comp_apply, Set.uIcc] using
@@ -541,7 +542,7 @@ theorem FlowMetricConvergenceData.tendsto_lLength_map
         (fun r => Phi.map (co.φ k) (alpha r))) (volume.restrict (uIoc a b))
     exact hmeas
   have hfinal := Phi'.tendsto_lLength_map_of_tendsto_ae T a b alpha
-  apply (by simpa only [Phi', PointedCGHMaps.compSubseq_map, Function.comp_apply] using hfinal)
+  apply (by simpa only [Phi', Compactness.Foundations.PointedCGHMaps.compSubseq_map, Function.comp_apply] using hfinal)
   · filter_upwards [ae_restrict_mem measurableSet_uIoc] with s hs
     exact hScalar.tendsto_at ⟨hs.1.le, hs.2⟩
   · filter_upwards [ae_restrict_mem measurableSet_uIoc] with s hs
@@ -579,35 +580,35 @@ private theorem regularized_metric_inner_nonneg
     exact le_rfl
   · exact (g.pos x v hv).le
 
-theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (Phi : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq)
     (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
+    (bf : Compactness.Fields.BumpFamily (I := I) Phi) (hSrc : Compactness.Fields.SourceIsSigmaCompact Phi) (hTgt : Compactness.Fields.TargetIsSigmaCompact Phi)
     (beta psi cLow : Real) (hcLow : 0 < cLow)
     (hBound : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
-        ∀ (y : SourceDomain (I := I) Phi k)
-          (v : let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
-              sourceDomTop (I := I) Phi k
-            let : ChartedSpace H (SourceDomain (I := I) Phi k) :=
-              sourceDomCharted (I := I) Phi k
+        ∀ (y : Compactness.Foundations.SourceDomain (I := I) Phi k)
+          (v : let : TopologicalSpace (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomTop (I := I) Phi k
+            let : ChartedSpace H (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomCharted (I := I) Phi k
             TangentSpace I y),
           cLow * R.inner (y : (L.atTime 0).M) v v ≤
-            let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
-              sourceDomTop (I := I) Phi k
-            let : ChartedSpace H (SourceDomain (I := I) Phi k) :=
-              sourceDomCharted (I := I) Phi k
-            let : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
-              sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi k t).inner y v v)
+            let : TopologicalSpace (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomTop (I := I) Phi k
+            let : ChartedSpace H (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomCharted (I := I) Phi k
+            let : IsManifold I ∞ (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomSmooth (I := I) Phi k
+            (Compactness.Fields.sourceMetric (I := I) Phi k t).inner y v v)
     (hCovTail : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : T2Space (L.atTime 0).M := (L.atTime 0).t2
@@ -615,9 +616,9 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
         let : SigmaCompactSpace (L.atTime 0).M := (L.atTime 0).sigmaCompact
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
         ∀ z : (L.atTime 0).M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi R bf hSrc k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+            (Compactness.Fields.gSeqExt (I := I) Phi R bf hSrc k t) R z ≤ C)
+    (co : Compactness.Fields.FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (hReg : Icc beta psi ⊆ X.D.regular)
     (hLMetric : let : TopologicalSpace L.M := L.topology
         let : ChartedSpace H L.M := L.charted
@@ -744,22 +745,22 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     simpa only [Function.comp_apply, hrepInv, hrepInvLim] using hc
   let len : Real := b - a
   let tau : Real → Real := fun r ↦ T - (a + r) ^ 2
-  let GSeq : Nat → MetricConnectionFamilyOn (I := I) (M := (L.atTime 0).M) X.D := fun n ↦
-    (lcMetricFamily (I := I) (M := (L.atTime 0).M)
-      (fun t ↦ gSeqExt (I := I) Phi R bf hSrc (co.φ n) t)).restrict X.D
-  let GInf : MetricConnectionFamilyOn (I := I) (M := (L.atTime 0).M) X.D :=
-    (lcMetricFamily (I := I) (M := (L.atTime 0).M) co.gInf).restrict X.D
+  let GSeq : Nat → DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := (L.atTime 0).M) X.D := fun n ↦
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) (M := (L.atTime 0).M)
+      (fun t ↦ Compactness.Fields.gSeqExt (I := I) Phi R bf hSrc (co.φ n) t)).restrict X.D
+  let GInf : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := (L.atTime 0).M) X.D :=
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) (M := (L.atTime 0).M) co.gInf).restrict X.D
   let mapped (n : Nat) : Real → (X.term (subseq (co.φ n))).M :=
     fun s ↦ Phi.map (co.φ n) (alpha n s)
   let chartIntegrand : Nat → Real → Real := fun n r ↦
     (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) (GSeq n) p
+      (Operator.Family.Gram.chartGramOp (I := I) (GSeq n) p
         (tau r, (u n).toFun r) ((u n).deriv r)) ((u n).deriv r)
   let kinChart : Nat → Real := fun n ↦
     ∫ r in (0 : Real)..len, chartIntegrand n r
   let kinLimChart : Real :=
     ∫ r in (0 : Real)..len, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) GInf p
+      (Operator.Family.Gram.chartGramOp (I := I) GInf p
         (tau r, uLim.toFun r) (uLim.deriv r)) (uLim.deriv r)
   let kinFun : Nat → Real → Real := fun n ↦
     letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
@@ -830,7 +831,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     curve_cont_local I p (alpha n) (u n) hab (hChart n) (hRep n)
   have hLimCont : ContinuousOn alphaLim (Icc a b) :=
     curve_cont_local I p alphaLim uLim hab hLimChart hLimRep
-  have hKinRaw := FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf (I := I) (X := X)
+  have hKinRaw := Compactness.Fields.FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf (I := I) (X := X)
     Phi R bf hSrc hTgt beta psi co hTime p hLen tau hTauCont hTau
     hKc hKChart u uLim huK huLimK hu hdu
   have hKinRaw' : kinLimChart ≤ liminf kinChart atTop := by
@@ -851,7 +852,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       rfl
     dsimp only [kinLim]
     rw [hMetricEq]
-    have hChange := integral_mul_inner_mfderiv_eq_integral_chartGramOp_of_timeH1
+    have hChange := Operator.Family.Gram.integral_mul_inner_mfderiv_eq_integral_chartGramOp_of_timeH1
       GInf (fun s ↦ T - s ^ 2) (fun _ => (1 / 2 : ℝ))
       alphaLim p a b hab uLim hLimChart hLimRep
     exact hChange
@@ -864,18 +865,18 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
   have hKinEqInt : ∀ᶠ n in atTop, kinChart n = kin n ∧
       IntervalIntegrable (kinFun n) volume a b := by
     filter_upwards [hGrow] with n hn
-    let : TopologicalSpace (SourceDomain (I := I) Phi (co.φ n)) :=
-      sourceDomTop (I := I) Phi (co.φ n)
-    let : ChartedSpace H (SourceDomain (I := I) Phi (co.φ n)) :=
-      sourceDomCharted (I := I) Phi (co.φ n)
-    let : T2Space (SourceDomain (I := I) Phi (co.φ n)) :=
-      sourceDomT2 (I := I) Phi (co.φ n)
-    let : IsManifold I ∞ (SourceDomain (I := I) Phi (co.φ n)) :=
-      sourceDomSmooth (I := I) Phi (co.φ n)
-    let : SigmaCompactSpace (SourceDomain (I := I) Phi (co.φ n)) :=
-      sourceDomSigmaOf (I := I) Phi (co.φ n) (hSrc (co.φ n))
+    let : TopologicalSpace (Compactness.Foundations.SourceDomain (I := I) Phi (co.φ n)) :=
+      Compactness.Foundations.sourceDomTop (I := I) Phi (co.φ n)
+    let : ChartedSpace H (Compactness.Foundations.SourceDomain (I := I) Phi (co.φ n)) :=
+      Compactness.Foundations.sourceDomCharted (I := I) Phi (co.φ n)
+    let : T2Space (Compactness.Foundations.SourceDomain (I := I) Phi (co.φ n)) :=
+      Compactness.Foundations.sourceDomT2 (I := I) Phi (co.φ n)
+    let : IsManifold I ∞ (Compactness.Foundations.SourceDomain (I := I) Phi (co.φ n)) :=
+      Compactness.Foundations.sourceDomSmooth (I := I) Phi (co.φ n)
+    let : SigmaCompactSpace (Compactness.Foundations.SourceDomain (I := I) Phi (co.φ n)) :=
+      Compactness.Foundations.sourceDomSigmaOf (I := I) Phi (co.φ n) (hSrc (co.φ n))
     let : TopologicalSpace (TotalSpace E
-        (TangentSpace I : SourceDomain (I := I) Phi (co.φ n) → Type uE)) :=
+        (TangentSpace I : Compactness.Foundations.SourceDomain (I := I) Phi (co.φ n) → Type uE)) :=
       inferInstance
     let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
@@ -888,7 +889,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     let : SigmaCompactSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).sigmaCompact
     obtain ⟨W, _hWOpen, hGrowW, hOne⟩ := bf.chi_one (co.φ n)
-    have hChartAE := chartGramOp_inner_deriv_ae_of_timeH1 (GSeq n) (fun s ↦ T - s ^ 2)
+    have hChartAE := Operator.Family.Gram.chartGramOp_inner_deriv_ae_of_timeH1 (GSeq n) (fun s ↦ T - s ^ 2)
       (alpha n) p a b (u n) (hChart n) (hRep n)
     have hMem : ∀ᵐ r ∂timeMeasure len, r ∈ Ioo (0 : Real) len := by
       unfold timeMeasure
@@ -913,11 +914,11 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
         hOne _ (hGrowW hGrowAt)
       have hDiffR' : MDiffAt (alpha n) (r + a) := by
         simpa only [add_comm r a] using hDiffR
-      have hExt := gSeqExt_inner_of_mem (I := I) Phi R bf hSrc
+      have hExt := Compactness.Fields.gSeqExt_inner_of_mem (I := I) Phi R bf hSrc
         (co.φ n) (T - (r + a) ^ 2) (alpha n (r + a)) hSource
         (lVelocity (I := I) (alpha n) (r + a))
         (lVelocity (I := I) (alpha n) (r + a))
-      have hMap := PointedCGHMaps.sourceMetric_inner_lVelocity (I := I) Phi hSrc
+      have hMap := Compactness.Foundations.PointedCGHMaps.sourceMetric_inner_lVelocity (I := I) Phi hSrc
         (co.φ n) (T - (r + a) ^ 2)
         (alpha n) (r + a) hSource hDiffR'
       have hExt' := by
@@ -925,16 +926,16 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       have hPhys := hExt'.trans hMap
       dsimp only [chartIntegrand, tau]
       rw [add_comm a r] at hChartR ⊢
-      simpa only [kinFun, mapped, SolutionFamily.family_metric] using
+      simpa only [kinFun, mapped, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
         congrArg ((1 / 2 : Real) * ·) (hChartR.trans hPhys)
     have hInt : kinChart n = ∫ r in (0 : Real)..len, kinFun n (r + a) := by
       apply intervalIntegral.integral_congr_ae_restrict
       simpa only [timeMeasure, uIoc_of_le hLen,
         restrict_Ioc_eq_restrict_Icc] using hPoint
     let A : ℝ → E →L[ℝ] E := fun r =>
-      (1 / 2 : ℝ) • chartGramOp (I := I) (GSeq n) p (tau r, (u n).toFun r)
+      (1 / 2 : ℝ) • Operator.Family.Gram.chartGramOp (I := I) (GSeq n) p (tau r, (u n).toFun r)
     have hACont : ContinuousOn A (Icc (0 : ℝ) len) := by
-      have h := (continuousOn_chartGramOp_gSeqExt (I := I) (X := X)
+      have h := (Compactness.Fields.continuousOn_chartGramOp_gSeqExt (I := I) (X := X)
         Phi R bf hSrc hTgt (co.φ n) p hKChart).comp
         (hTauCont.prodMk (u n).continuousOn_toFun)
         (fun r hr => ⟨hTime (hTau hr), huK n ⟨r, hr⟩⟩)
@@ -981,7 +982,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     (X.term (subseq (co.φ n))).S.scalar (T - s.1 ^ 2) (mapped n s.1)
   let scalarLim : Icc a b → Real := fun s ↦
     L.S.scalar (T - s.1 ^ 2) (alphaLim s.1)
-  have hScalarRaw := FlowMetricConvergenceData.tendstoUniformly_scalar (I := I) Phi R bf hSrc hTgt
+  have hScalarRaw := Compactness.Fields.FlowMetricConvergenceData.tendstoUniformly_scalar (I := I) Phi R bf hSrc hTgt
     beta psi cLow hcLow hBound hCovTail co
     (fun s : Icc a b ↦ T - s.1 ^ 2) (fun n s ↦ alpha n s.1) (fun s ↦ alphaLim s.1)
     uP hTop halphaLim Q hQc (Eventually.of_forall hQ) hLimQ
@@ -1130,16 +1131,16 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     isBoundedUnder_of_eventually_ge (Eventually.of_forall hKinNonneg)
   have hKinHi : IsBoundedUnder (· ≤ ·) atTop kin := by
     let A : ℕ → ℝ → E →L[ℝ] E := fun n r =>
-      (1 / 2 : ℝ) • chartGramOp (I := I) (GSeq n) p (tau r, (u n).toFun r)
+      (1 / 2 : ℝ) • Operator.Family.Gram.chartGramOp (I := I) (GSeq n) p (tau r, (u n).toFun r)
     let ALim : ℝ → E →L[ℝ] E := fun r =>
-      (1 / 2 : ℝ) • chartGramOp (I := I) GInf p (tau r, uLim.toFun r)
+      (1 / 2 : ℝ) • Operator.Family.Gram.chartGramOp (I := I) GInf p (tau r, uLim.toFun r)
     have hACont (n : ℕ) : ContinuousOn (A n) (Icc (0 : ℝ) len) := by
-      have h := (continuousOn_chartGramOp_gSeqExt (I := I) (X := X)
+      have h := (Compactness.Fields.continuousOn_chartGramOp_gSeqExt (I := I) (X := X)
         Phi R bf hSrc hTgt (co.φ n) p hKChart).comp
         (hTauCont.prodMk (u n).continuousOn_toFun)
         (fun r hr => ⟨hTime (hTau hr), huK n ⟨r, hr⟩⟩)
       exact h.fun_const_smul (1 / 2 : ℝ)
-    have hGInfCont : ContinuousOn (chartGramOp (I := I) GInf p) (Icc beta psi ×ˢ K) :=
+    have hGInfCont : ContinuousOn (Operator.Family.Gram.chartGramOp (I := I) GInf p) (Icc beta psi ×ˢ K) :=
       co.continuousOn_chartGramOp Phi R bf hSrc hTgt beta psi p hKChart hKc hTime
     have hALimCont : ContinuousOn ALim (Icc (0 : ℝ) len) := by
       have h := hGInfCont.comp (hTauCont.prodMk uLim.continuousOn_toFun)
@@ -1147,8 +1148,8 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       exact h.fun_const_smul (1 / 2 : ℝ)
     have hGramUnif : TendstoUniformly
         (fun n (r : Icc (0 : ℝ) len) =>
-          chartGramOp (I := I) (GSeq n) p (tau r.1, (u n).toFun r.1))
-        (fun r => chartGramOp (I := I) GInf p (tau r.1, uLim.toFun r.1)) atTop := by
+          Operator.Family.Gram.chartGramOp (I := I) (GSeq n) p (tau r.1, (u n).toFun r.1))
+        (fun r => Operator.Family.Gram.chartGramOp (I := I) GInf p (tau r.1, uLim.toFun r.1)) atTop := by
       exact co.tendstoUniformly_chartGramOp Phi R bf hSrc beta psi p hKChart hKc hGInfCont
         (tau := fun r : Icc (0 : ℝ) len => tau r.1)
         (u := fun n r => (u n).toFun r.1) (uLim := fun r => uLim.toFun r.1)
@@ -1241,4 +1242,4 @@ where
 
 end Sobolev
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action

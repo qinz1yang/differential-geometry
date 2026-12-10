@@ -11,7 +11,7 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry
@@ -44,9 +44,9 @@ theorem ae_mdifferentiableAt_of_locallyLipschitzOn_charts
   rw [hset]
   change riemannianMeasure (I := I) g (chartAtlasPOU I M)
     {x : M | x ∈ U ∧ ¬ MDifferentiableAt I 𝓘(ℝ, ℝ) f x} = 0
-  apply DifferentialGeometry.Geometry.Measure.riemannianMeasure_null_of_chartLocalMeasure
+  apply DifferentialGeometry.Analysis.Integration.Measure.Chart.riemannianMeasure_null_of_chartLocalMeasure
   intro α
-  apply DifferentialGeometry.Geometry.Measure.chartLocalMeasure_null_of_chart_image_null
+  apply DifferentialGeometry.Analysis.Integration.Measure.Chart.chartLocalMeasure_null_of_chart_image_null
   rw [measure_eq_zero_iff_ae_notMem]
   filter_upwards [LocallyLipschitzOn.ae_differentiableWithinAt_of_mem (hf α)] with y hy
   rintro ⟨x, ⟨⟨hxU, hx⟩, hxs⟩, rfl⟩

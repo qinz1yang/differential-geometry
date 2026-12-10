@@ -10,30 +10,28 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Geodesic.Minimizing
 
-namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 theorem endRay_smooth_geodesic
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g) :
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ a : EndRay H.endpoint,
-      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ a.point (Ioo 0 (min a.length d)) ∧
-      Geodesic.IsGeodesicOn g a.point (Ioo 0 (min a.length d)) := by
+      ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ a.point (Ioo 0 (min a.length d)) ∧
+      Geodesic.Equation.IsGeodesicOn g a.point (Ioo 0 (min a.length d)) := by
   have hmetric : ∀ x y : W, edist x y = riemannianEDistOf g x y := fun x y =>
     (edist_dist x y).trans (edist_eq_ofReal_dist g H x y).symm
   refine ⟨1, zero_lt_one, ?_⟩
   intro a
   have hpoint (t : ℝ) (ht : t ∈ Ioo 0 (min a.length 1)) :
-      ContMDiffAt 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ a.point t ∧
-      Geodesic.HasGeodesicEquationAt g a.point t := by
+      ContMDiffAt 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ a.point t ∧
+      Geodesic.Equation.HasGeodesicEquationAt g a.point t := by
     have htlength : t < a.length := ht.2.trans_le (min_le_left _ _)
     let R : ℝ := min t (min (a.length - t) 1) / 2
     have hmin : 0 < min t (min (a.length - t) 1) :=
@@ -54,4 +52,4 @@ theorem endRay_smooth_geodesic
       id And.left
   exact ⟨fun t ht => (hpoint t ht).1.contMDiffWithinAt, fun t ht => (hpoint t ht).2⟩
 
-end DifferentialGeometry.Geometry.Neck.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn

@@ -15,9 +15,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle _root_.Manifold Filter
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -28,7 +26,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-  (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
+  (Φ : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
 attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalLimitTopology
 attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalLimitCharted
@@ -60,13 +58,13 @@ variable {Φ}
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricci_nonnegative_of_pointed_canonical_convergence
     (hconv : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn (I := I) Φ (CanonicalMetricCompactness.canonicalSourceData Φ) K 2)
+      Convergence.metricSourceConvergesOn (I := I) Φ (CanonicalMetricCompactness.canonicalSourceData Φ) K 2)
     (hsec : ∀ᶠ k in atTop, ∀ y : L.M, y ∈ Φ.source k →
       metricRm04At (I := I) (X.obj (subseq k)).metric (Φ.map k y) ∈
         tensor04SectionalNonnegativeCone (I := I)) :
     ∀ x : L.M, ∀ v : TangentSpace I x, 0 ≤ ricciTensor (I := I) L.metric x v v := by
   intro x v
-  exact Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec L.metric x
+  exact DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricci_nonneg_of_sec L.metric x
     (DifferentialGeometry.Geometry.Curvature.sectional_nonnegative_of_pointed_canonical_convergence hconv hsec x) v
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -98,7 +96,7 @@ theorem sectional_nonnegative_in_canonicalMetricCompactness
       CanonicalMetricCompactness.canonicalSourceData C.compactness.maps :=
     funext C.domain_eq_canonical
   have hc : ∀ K : Set P.M, IsCompact K →
-      metricSourceConvergesOn (I := I) C.compactness.maps
+      Convergence.metricSourceConvergesOn (I := I) C.compactness.maps
         (CanonicalMetricCompactness.canonicalSourceData C.compactness.maps) K 2 := by
     intro K hK
     have ht := C.compactness.convergence.metrics.converges K hK 2
@@ -109,7 +107,7 @@ theorem sectional_nonnegative_in_canonicalMetricCompactness
     (fun k y _hy => hsec (C.compactness.subseq k) (C.compactness.maps.map k y))
 
 theorem sectional_nonnegative_in_metricCompactness
-    (inp : MetricCompactnessAssumptions (I := I) X)
+    (inp : Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactnessAssumptions (I := I) X)
     (hcomplete : SeqMetricComplete (I := I) X)
     (hconn : ∀ k : ℕ,
       let _ : TopologicalSpace (X.obj k).M := (X.obj k).topology

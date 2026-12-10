@@ -13,19 +13,19 @@ noncomputable section
 open Set Function Filter Bundle
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
-namespace PerpendicularFrameConstruction
+section
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -57,7 +57,7 @@ private theorem bGramSchmidt_mem
   simpa [bGramSchmidt] using
     GramSchmidt.mem_span (B := bilinLinear B) v W hv i
 
-end PerpendicularFrameConstruction
+end
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_perp_pos
@@ -100,11 +100,11 @@ theorem exists_perp_pos
     have hb_li : LinearIndependent ℝ (fun i => bW i) := bW.linearIndependent
     exact hb_li.map' W.subtype (Submodule.ker_subtype W)
   let e : Fin (Module.finrank ℝ E - 1) → E :=
-    fun i => PerpendicularFrameConstruction.bGramSchmidt B v i
+    fun i => PerpendicularFrame.bGramSchmidt B v i
   have he_on : ∀ i j, B (e i) (e j) = if i = j then 1 else 0 :=
-    fun i j => PerpendicularFrameConstruction.bGramSchmidt_orthonormal B hBsymm hBpos v hv_li i j
+    fun i j => PerpendicularFrame.bGramSchmidt_orthonormal B hBsymm hBpos v hv_li i j
   have he_mem : ∀ i, e i ∈ W :=
-    fun i => PerpendicularFrameConstruction.bGramSchmidt_mem B v W hv_mem i
+    fun i => PerpendicularFrame.bGramSchmidt_mem B v W hv_mem i
   have he_perp : ∀ i, B (e i) u = 0 := by
     intro i
     have hker : φ (e i) = 0 := (LinearMap.mem_ker).mp (he_mem i)
@@ -138,7 +138,7 @@ theorem perp_to_velocity_preserved_of_parallel
     (hPerp0 : g.inner (γ 0) (V 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) = 0) :
     ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t) (V t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) : E) = 0 := by
-  exact inner_velocity_eq_zero_of_parallel_of_geodesic (I := I) g γ hγ
+  exact Geodesic.inner_velocity_eq_zero_of_parallel_of_geodesic (I := I) g γ hγ
     (fun t _ => hgeo t) V hVdiff hVpar hPerp0
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
@@ -170,7 +170,7 @@ theorem exists_parallel_orthonormal_perp_frame_along_geodesic
       (∀ t ∈ Set.Icc (0 : ℝ) L, DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) L, covDerivAlong (I := I) g γ V t = 0) := by
     intro i
-    exact DifferentialGeometry.Geometry.Riemannian.Variation.exists_parallel_transport_on_Icc
+    exact DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.exists_parallel_transport_on_Icc
       (I := I) g γ (N := 2) le_rfl (hγ.of_le (by exact_mod_cast le_top)) hL (seed i)
   choose Vfun hV0 hVdiff hVpar using htransport
   refine ⟨fun i => ⟨fun t => Vfun i t⟩, ?_, ?_, ?_, ?_⟩
@@ -178,7 +178,7 @@ theorem exists_parallel_orthonormal_perp_frame_along_geodesic
   · intro i t ht; exact hVpar i t ht
   · intro t ht i j
     have hconst :=
-      DifferentialGeometry.Geometry.Riemannian.Variation.parallel_transport_preserves_inner_product
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.parallel_transport_preserves_inner_product
         (I := I) g γ (N := 2) le_rfl (hγ.of_le (by exact_mod_cast le_top))
         (Vfun i) (Vfun j)
         (hVdiff i) (hVdiff j) (hVpar i) (hVpar j) t ht
@@ -237,12 +237,12 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
 theorem chartCovDerivAlong_movingFoot_eq_zero_of_isParallelChart_centered
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) {X : ℝ → E} {s : Set ℝ} {t : ℝ}
     (hX : IsParallelChart (I := I) g (γ t) γ
-      (fun τ => deriv (AlongCurve.chartCurve (I := I) (γ t) γ) τ) X s)
+      (fun τ => deriv (Connection.ParallelTransport.AlongCurve.chartCurve (I := I) (γ t) γ) τ) X s)
     (ht : t ∈ s) :
     chartCovDerivAlong (I := I) g (γ t) γ X t = 0 := by
   have hd := hX.hasDerivAt ht
   have hderiv := hd.deriv
-  rw [chartCovDerivAlong_def, hderiv]
+  rw [Connection.ParallelTransport.chartCovDerivAlong_def, hderiv]
   abel
 
 end PerpFrame
@@ -303,11 +303,11 @@ theorem velocity_chartRepAt_differentiableAt
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (t : ℝ) :
     DifferentiableAt ℝ
       (chartRepAt (I := I) γ (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E)) t) t := by
-  exact differentiableAt_chartRepAt_curveVelocity
+  exact Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_curveVelocity
     (hγ.contMDiffAt.of_le (WithTop.coe_le_coe.2 le_top))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_perp_par_pos
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -378,7 +378,7 @@ theorem exists_perp_par_pos
       covDerivAlong (I := I) g γ
         (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ) : E)) t = 0 := by
     intro t ht
-    exact (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt (I := I) g γ t hγ).mpr
+    exact (Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt (I := I) g γ t hγ).mpr
       (hgeo.hasGeodesicEquationAt ht)
   have hvel_diff : ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ
@@ -402,7 +402,7 @@ theorem exists_perp_par_pos
     exact (((hχ_cd i).differentiable (by simp)).differentiableAt).smul (hVdiff i t ht)
   · intro i t ht
     change covDerivAlong (I := I) g γ (fun s => χ i s • Vfun i s) t = 0
-    rw [covDerivAlong_smulFun (I := I) g γ (χ i) (Vfun i) t
+    rw [Connection.ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g γ (χ i) (Vfun i) t
       (((hχ_cd i).differentiable (by simp)).differentiableAt) (hVdiff i t ht)]
     rw [hχ_deriv_zero i t ht, hχ_one i ht, hVpar i t ht]
     simp
@@ -422,7 +422,7 @@ theorem exists_perp_par_pos
     have hχi : χ i t = 1 := by have := hχ_one i ht; simpa using this
     rw [hχi, one_smul]
     have hperp :=
-      inner_velocity_eq_zero_of_parallel_of_geodesic (I := I) g γ hγ hgeo (Vfun i)
+      Geodesic.inner_velocity_eq_zero_of_parallel_of_geodesic (I := I) g γ hγ hgeo (Vfun i)
         (hVdiff i) (hVpar i)
         (by rw [hV0 i]; exact hseed_perp i)
         t ht
@@ -502,8 +502,8 @@ theorem exists_perp_par_pos
         exact this
       exact hzs
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_parallel_perp_frame
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -530,6 +530,6 @@ theorem exists_parallel_perp_frame
 
 end SmoothPerpFrame
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
 
 end

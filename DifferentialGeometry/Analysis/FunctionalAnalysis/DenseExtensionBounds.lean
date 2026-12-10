@@ -9,7 +9,7 @@ section
 
 open Set
 
-namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis
 
 theorem dense_lipschitz
     {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
@@ -73,7 +73,7 @@ theorem mixed_of_dense
     trivial
   exact hxy
 
-end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+end DifferentialGeometry.Analysis.FunctionalAnalysis
 
 end
 

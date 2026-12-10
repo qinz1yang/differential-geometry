@@ -14,10 +14,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem exists_uniform_identified_initial_pinching_and_static_cap_scale
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     {c ρ q₀ C₀ : ℝ} (hc : 0 < c) (hρ : 0 < ρ) (hC₀ : 0 < C₀) :
     ∃ a₀ δ₀ : ℝ, 0 < a₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
+      ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P g H →
       ∀ p : CutoffParameters, p.recenterConstant ≤ c →
       ∀ records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p,
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧

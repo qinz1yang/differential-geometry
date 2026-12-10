@@ -14,11 +14,11 @@ open DifferentialGeometry.Topology.Handle
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
-private abbrev SphericalTransitionBridge.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev SphericalCutCapTransition.E3 := EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
@@ -45,9 +45,9 @@ theorem threeBallDiffeomorph_symm_apply_val (x : Topology.Manifold.ThreeBall) :
     (threeBallDiffeomorph.symm x).1 = x.1 := rfl
 
 theorem isSmoothEmbedding_threeBall_inclusion :
-    IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) := by
+    IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) := by
   have h := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp
-    (I := 𝓡∂ 3) (J := ThreeModel)
+    (I := 𝓡∂ 3) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (M := DifferentialGeometry.Topology.ClosedCell 3) (N := ThreeSpace) (P := Topology.Manifold.ThreeBall)
     (Subtype.val : DifferentialGeometry.Topology.ClosedCell 3 → ThreeSpace)
     (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 2)
@@ -61,10 +61,10 @@ theorem range_sphereToThreeBall :
   ext x
   constructor
   · rintro ⟨y, rfl⟩
-    change ‖(y : SphericalTransitionBridge.E3)‖ = 1
+    change ‖(y : SphericalCutCapTransition.E3)‖ = 1
     simpa only [Metric.mem_sphere, dist_eq_norm, sub_zero] using y.2
   · intro hx
-    change ‖(x : SphericalTransitionBridge.E3)‖ = 1 at hx
+    change ‖(x : SphericalCutCapTransition.E3)‖ = 1 at hx
     exact ⟨⟨x.1, by simpa only [Metric.mem_sphere, dist_eq_norm, sub_zero] using hx⟩,
       Subtype.ext rfl⟩
 
@@ -79,7 +79,7 @@ theorem threeBall_boundary_eq_sphere :
     rw [threeBallDiffeomorph_apply_val]
     exact hy
   · intro hx
-    change ‖(x : SphericalTransitionBridge.E3)‖ = 1 at hx
+    change ‖(x : SphericalCutCapTransition.E3)‖ = 1 at hx
     exact ⟨⟨x.1, by rw [hx]⟩, hx, Subtype.ext rfl⟩
 
 variable {M Q : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3}
@@ -100,9 +100,9 @@ theorem sphericalCutCap_subtype_eq (x : Topology.Manifold.ThreeBall) :
 theorem sphericalCutCap_cap_smooth
     (E : DifferentialGeometry.Topology.SphericalCutCapTransition M Q)
     (b : E.tubes.Boundary) :
-    IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (⇑((E.capping.toTopological).cap b)) := by
+    IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (⇑((E.capping.toTopological).cap b)) := by
   have h := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp
-    (I := 𝓡∂ 3) (J := ThreeModel)
+    (I := 𝓡∂ 3) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (M := DifferentialGeometry.Topology.ClosedCell 3) (N := E.capped.Carrier) (P := Topology.Manifold.ThreeBall)
     (E.capping.cap b) (E.capping.cap_embedding b) threeBallDiffeomorph.symm
   rw [sphericalCutCap_capmap_eq E b]

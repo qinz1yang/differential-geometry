@@ -16,7 +16,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped CompactlySupported Topology
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem tendsto_mass_of_integral_tendsto_of_tight
     {X ι : Type*} [MeasurableSpace X] [TopologicalSpace X]
@@ -82,13 +82,13 @@ theorem tendsto_mass_of_integral_tendsto_of_tight
   · have hlocal_upper := (abs_lt.1 hlocal_i).2
     linarith [hmass_le (mus i), hhigh mu, htail_i]
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open MeasureTheory Set
 open scoped ENNReal
@@ -139,13 +139,13 @@ theorem lintegral_le_lintegral_mul_add_compl
         ∫⁻ y in Bᶜ, density y ∂mu := (lintegral_add_compl density hB).symm
     _ ≤ _ := add_le_add hBint le_rfl
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
@@ -172,13 +172,13 @@ theorem tendsto_measure_univ_of_map_restrict_and_compl
   · filter_upwards [hf, hBT] with i hi hBi
     exact measure_univ_le_map_restrict_univ_add_compl (mu i) hi hBi
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
@@ -205,13 +205,13 @@ theorem exists_isCompact_map_restrict_compl_le_of_ball_tails
     exact hy' (Metric.mem_closedBall.mpr h)
   exact lt_of_not_ge hle
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
@@ -232,6 +232,6 @@ theorem exists_isCompact_map_restrict_compl_le_of_tails
   obtain ⟨B, hBK, hB⟩ := hk
   exact (map_restrict_compl_le_of_mapsTo (mu k) hK.measurableSet hkmeas hBK).trans hB
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end

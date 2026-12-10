@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallAppr
 
 @[expose] public section
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 open PointedBallApprox
 
 universe u v w
@@ -48,4 +48,4 @@ theorem noApprox_atEqualRadius : ¬ Nonempty (PointedBallApprox (0 : ℝ) (0 : �
   rintro ⟨f⟩
   exact (lt_irrefl (2 : ℝ)) f.error_lt_radius
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

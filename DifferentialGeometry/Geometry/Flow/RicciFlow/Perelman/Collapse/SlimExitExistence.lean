@@ -23,22 +23,20 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
-  LocalChartAtlas.instMetricC
+attribute [local instance] Collapse.LocalChartAtlas.instMetricN Collapse.LocalChartAtlas.instChartedN
+  Collapse.LocalChartAtlas.instMetricC
 
 namespace StageChainWithAdjustmentBound
 
@@ -49,14 +47,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : Collapse.LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem slim_arc_exit2
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.slim_arc_exit2
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) {W : CompactCarrier.{0}}
     (φ : X ≃ₘ⟮𝓘(ℝ, E3), W.model⟯ W.Carrier) (hW : W.model.boundary W.Carrier = ∅) {n : ℕ}
-    {E : BoundaryTori W n} {Z : ZeroDomains W} {Cu : CuspCores W E}
+    {E : Geometrization.GraphPresentation.BoundaryTori W n} {Z : ZeroDomains W} {Cu : CuspCores W E}
     (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hD : D₃.carrier = K₃.carrier ∩ C.slimC3)
     (hKs : C.toChain.slimSlabImage ∪ C.slimFacePoints ⊆
@@ -85,8 +83,8 @@ theorem slim_arc_exit2
           (∀ b, range (fun z => a.F (z, iccEnd b)) =
             φ '' (C.slimMap ⁻¹' {D₃.arc k (iccEnd b)})) ∧
           ∀ b : Bool, a.ends.kind b = none →
-            ∃ (Ne : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
-              (e : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ),
+            ∃ (Ne : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+              (e : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ),
               IsOpen Ne ∧ ContDiffOn ℝ ∞ e Ne ∧
               (∀ y ∈ (a.ends.near b : Set W.Carrier), C.slimMap (φ.symm y) ∈ Ne) ∧
               ∀ y ∈ (a.ends.near b : Set W.Carrier),
@@ -96,8 +94,8 @@ theorem slim_arc_exit2
           (∀ b, range (fun z => a.F (z, iccEnd b)) =
             φ '' (C.slimMap ⁻¹' {D₃.arc k (iccEnd b)})) ∧
           ∀ b : Bool, a.ends.kind b = none →
-            ∃ (Ne : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
-              (e : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ),
+            ∃ (Ne : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+              (e : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ),
               IsOpen Ne ∧ ContDiffOn ℝ ∞ e Ne ∧
               (∀ y ∈ (a.ends.near b : Set W.Carrier), C.slimMap (φ.symm y) ∈ Ne) ∧
               ∀ y ∈ (a.ends.near b : Set W.Carrier),
@@ -109,8 +107,8 @@ theorem slim_arc_exit2
     let a : SphereArcExit Z Cu :=
       SphereArcExit.ofProduct φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
     refine ⟨.sphereArc a, (range_sphereIntervalPiece a.F a.smooth (sphereArc_bijective74 a)
-      a.injective).trans (wholeSurfaceIntervalProduct_range_comp Wp φ), Or.inl ⟨a, rfl, fun z => ?_,
-      fun b => wholeSurfaceIntervalProduct_range_end_comp Wp φ b, fun b hb => ?_⟩⟩
+      a.injective).trans (Collapse.wholeSurfaceIntervalProduct_range_comp Wp φ), Or.inl ⟨a, rfl, fun z => ?_,
+      fun b => Collapse.wholeSurfaceIntervalProduct_range_end_comp Wp φ b, fun b hb => ?_⟩⟩
     · exact (congrArg C.slimMap (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z)
     · obtain ⟨e, he, hfe⟩ := hends b hb
       exact ⟨univ, e, isOpen_univ, he.contDiffOn, fun y _ => mem_univ _, fun y _ => hfe y⟩
@@ -119,15 +117,15 @@ theorem slim_arc_exit2
     let a : TorusArcExit Z Cu :=
       TorusArcExit.ofProduct φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
     refine ⟨.torusArc a, (range_torusIntervalPiece a.F a.smooth (torusArc_bijective74 a)
-      a.injective).trans (wholeSurfaceIntervalProduct_range_comp Wp φ), Or.inr ⟨a, rfl, fun z => ?_,
-      fun b => wholeSurfaceIntervalProduct_range_end_comp Wp φ b, fun b hb => ?_⟩⟩
+      a.injective).trans (Collapse.wholeSurfaceIntervalProduct_range_comp Wp φ), Or.inr ⟨a, rfl, fun z => ?_,
+      fun b => Collapse.wholeSurfaceIntervalProduct_range_end_comp Wp φ b, fun b hb => ?_⟩⟩
     · exact (congrArg C.slimMap (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z)
     · obtain ⟨e, he, hfe⟩ := hends b hb
       exact ⟨univ, e, isOpen_univ, he.contDiffOn, fun y _ => mem_univ _, fun y _ => hfe y⟩
 
 end StageChainWithAdjustmentBound
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse
 end
 end SlimArcExitWithSmoothEnds
 
@@ -137,30 +135,29 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace ClosedChainOrientedRowsSource
 
-variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
-  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
+variable {K : ℕ} {T : Collapse.ClosedStaticThresholds (Collapse.earlyDataShared K)}
+  {R : Collapse.ClosedStaticRegister (Collapse.earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 section At
 
-variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
-  (P : ClosedStageGeometry (S.goodCut hT hεr) zero)
+variable (S : Collapse.ClosedChainOrientedRowsSource K R M δ εr Λz)
+  (hT : Collapse.ClosedStrategyBelow T (Collapse.closedStrategyCompleteC (Collapse.earlyDataShared K)))
+  (hεr : εr < 1 / 2) (zero : Collapse.ZeroDomainExit S)
+  (P : Collapse.ClosedStageGeometry (S.goodCut hT hεr) zero)
 
-theorem exists_slimArcExit2 (hK : 5 ≤ K) (k : Fin (S.chain.slimD₃ hεr).m) :
+theorem _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.exists_slimArcExit2 (hK : 5 ≤ K) (k : Fin (S.chain.slimD₃ hεr).m) :
     ∃ x : SlimPieceExit P.A.zero P.A.cusp,
       range x.piece.map = M.ψ '' (S.chain.slimMap ⁻¹'
         ((S.chain.slimD₃ hεr).arc k '' Icc 0 1)) ∧
@@ -194,7 +191,7 @@ theorem exists_slimArcExit2 (hK : 5 ≤ K) (k : Fin (S.chain.slimD₃ hεr).m) :
     (S.goodCut_D₃_reg hT hεr) (S.goodCut_D₃_bdry hT hεr)
     (fun y hy hs hne => S.zero_end_face zero hεr hy hs hne) k
 
-theorem exists_slimLoopExit (hK : 5 ≤ K) (j : Fin (S.chain.slimD₃ hεr).l) :
+theorem _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.exists_slimLoopExit (hK : 5 ≤ K) (j : Fin (S.chain.slimD₃ hεr).l) :
     ∃ x : SlimPieceExit P.A.zero P.A.cusp,
       range x.piece.map = M.ψ '' (S.chain.slimMap ⁻¹'
         range ((S.chain.slimD₃ hεr).loop j)) ∧
@@ -210,7 +207,7 @@ theorem exists_slimLoopExit (hK : 5 ≤ K) (j : Fin (S.chain.slimD₃ hεr).l) :
             S.chain.slimMap (M.ψ.symm y) = (S.chain.slimD₃ hεr).loop j t)) :=
   S.chain.exists_slimLoopExitWithCoordinates hK M.ψ M.boundary_empty (S.chain.slimD₃ hεr) j
 
-theorem exists_slimExit_rel2 (hK : 5 ≤ K) :
+theorem _root_.DifferentialGeometry.Geometry.Collapse.ClosedChainOrientedRowsSource.exists_slimExit_rel2 (hK : 5 ≤ K) :
     ∃ Xe : SlimExit P.A P.cut,
       (∀ k : Fin (S.chain.slimD₃ hεr).m, ∃ jx : Fin Xe.count,
         (P.comp (Xe.componentEquiv jx)).1 = (S.chain.slimD₃ hεr).arc k '' Icc 0 1 ∧
@@ -250,7 +247,7 @@ theorem exists_slimExit_rel2 (hK : 5 ≤ K) :
               range ((S.chain.slimD₃ hεr).loop j)) ∧
             ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
               S.chain.slimMap (M.ψ.symm y) = (S.chain.slimD₃ hεr).loop j t)) :=
-  exists_slimExit_of_exits P.slim_ident (S.chain.slimD₃ hεr) P.comp P.comp_eq
+  Collapse.exists_slimExit_of_exits P.slim_ident (S.chain.slimD₃ hεr) P.comp P.comp_eq
     _ _
     (fun k => S.exists_slimArcExit2 hT hεr zero P hK k)
     (fun j => S.exists_slimLoopExit hT hεr zero P hK j)
@@ -259,4 +256,4 @@ end At
 
 end ClosedChainOrientedRowsSource
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse

@@ -121,7 +121,7 @@ theorem exists_partialDiffeomorph_sphereChartComp
     apply F.injOn hx.2 hy.2
     exact (heq x hx).symm.trans ((congrArg Subtype.val hxy).trans (heq y hy))
   obtain ⟨ψ, hψs, _, hψ⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hg hU hne hinj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hg hU hne hinj
   refine ⟨ψ, hψs, ?_⟩
   intro x hx
   change (ψ.toFun x).val = _

@@ -22,13 +22,12 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorMetric
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffAt metricDiffAt_self metricDiffSq metricDiffSq_def traceNormSq_le)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -46,9 +45,9 @@ private theorem onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (b : Module.Basis Idx Real (TangentSpace I x))
     (hON : ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x b (identityInvMetric (Idx := Idx)) := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x b (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) := by
   intro i j
-  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+  constructor <;> simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 private theorem tensor02_expand_eval {Idx : Type*} [Fintype Idx] {x : M}
@@ -67,10 +66,10 @@ omit [SigmaCompactSpace M] [T2Space M] in
 private theorem normSq0S_reindex (g : SmoothRiemannianMetric I M) {x : M} {s s' : ℕ}
     (e : Fin s ≃ Fin s')
     (N : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x) :
-    normSq0S (I := I) g x s' (N.domDomCongr e) = normSq0S (I := I) g x s N := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x s' (N.domDomCongr e) = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x s N := by
   classical
-  obtain ⟨b, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  exact normSq0S_domDomCongr (I := I) g x b (onFrame_inv (I := I) g b hON) e N
+  obtain ⟨b, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_domDomCongr (I := I) g x b (onFrame_inv (I := I) g b hON) e N
 
 end Frame
 
@@ -86,7 +85,7 @@ private theorem comp_lowerBilin {Idx : Type*} {x : M}
     (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x)
     (i j k : Idx) :
-    component0S (I := I) b (lowerBilin (I := I) q A)
+    Coordinates.component0S (I := I) b (lowerBilin (I := I) q A)
         (fun a : Fin 3 => if a = 0 then i else if a = 1 then j else k) =
       Tensor0SSpace.eval q
         (fun a : Fin 2 => if a = 0 then (A (b j)) (b i) else b k) := by
@@ -101,32 +100,32 @@ end Contraction
 section Carrier
 
 def IsRmDiffField (g₁ g₂ : SmoothRiemannianMetric I M)
-    (S : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) : Prop :=
   ∀ x : M, S x = rmDiffLowAt (I := I) g₁ g₂ x
 
 def nablaRmDiff (g₁ : SmoothRiemannianMetric I M)
-    (S : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 5 :=
   metricNabla0S (I := I) g₁ S
 
 def nablaRmDiffSq (g₁ : SmoothRiemannianMetric I M)
-    (S : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (x : M) : Real :=
-  normSq0S (I := I) g₁ x 5 (nablaRmDiff (I := I) g₁ S x)
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 5 (nablaRmDiff (I := I) g₁ S x)
 
 omit [SigmaCompactSpace M] in
 theorem nablaRmDiffSq_nonneg (g₁ : SmoothRiemannianMetric I M)
-    (S : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (x : M) :
     0 ≤ nablaRmDiffSq (I := I) g₁ S x :=
-  normSq0S_nonneg (I := I) g₁ x 5 _
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) g₁ x 5 _
 
 omit [SigmaCompactSpace M] in
 theorem nablaRmDiffSq_self (g : SmoothRiemannianMetric I M)
-    (S : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (hS : IsRmDiffField (I := I) g g S) (x : M) :
     nablaRmDiffSq (I := I) g S x = 0 := by
   have hzero : S = 0 := by
@@ -138,9 +137,9 @@ theorem nablaRmDiffSq_self (g : SmoothRiemannianMetric I M)
     simpa using metricNabla0S_smul (I := I) (s := 4) g (0 : Real) 0
   have hfield : nablaRmDiff (I := I) g S = 0 := hn
   have hz : nablaRmDiff (I := I) g S x = 0 := by rw [hfield]; rfl
-  change normSq0S (I := I) g x 5 (nablaRmDiff (I := I) g S x) = 0
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 5 (nablaRmDiff (I := I) g S x) = 0
   rw [hz]
-  simpa using normSq0S_smul (I := I) g (0 : Real)
+  simpa using DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul (I := I) g (0 : Real)
     (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
 
 end Carrier
@@ -154,86 +153,86 @@ section TraceCommute
 omit [SigmaCompactSpace M] in
 private theorem nabla_trace_field {s : ℕ}
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2)) :
     metricNabla0S (I := I) g
-        (DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField
+        (DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceFirstTwoField
           (I := I) (M := M) g A) =
-      DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g
+      DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceFirstTwoField (I := I) (M := M) g
         (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
           (E := TangentSpace I) (∞ : WithTop ℕ∞)
-          (DifferentialGeometry.Tensor.RSTensor.traceNablaShuffle s)
+          (DifferentialGeometry.Geometry.Connection.MetricTrace.traceNablaShuffle s)
           (metricNabla0S (I := I) g A)) := by
   have hmc :=
     DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) g
-  exact totalNabla0SRealizes_unique
-    (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+  exact TensorNabla.Naturality.totalNabla0SRealizes_unique
+    (TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
       (metricCov (I := I) g)
-      (DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField
+      (DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceFirstTwoField
         (I := I) (M := M) g A) _)
-    (DifferentialGeometry.Tensor.RSTensor.nablaRealizes_metricTraceFirstTwo
+    (DifferentialGeometry.Geometry.Connection.MetricTrace.nablaRealizes_metricTraceFirstTwo
       (I := I) (M := M) (metricCov (I := I) g) g hmc A (metricNabla0S (I := I) g A)
-      (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2)
+      (TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2)
         (metricCov (I := I) g) A _))
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem traceShuffle_normSq_le {s : ℕ}
     (g : SmoothRiemannianMetric I M) (x : M)
-    (N : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (N : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2 + 1)) :
-    normSq0S (I := I) g x (s + 1)
-        (DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 1)
+        (DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceFirstTwoField (I := I) (M := M) g
           (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
             (E := TangentSpace I) (∞ : WithTop ℕ∞)
-            (DifferentialGeometry.Tensor.RSTensor.traceNablaShuffle s) N) x) ≤
+            (DifferentialGeometry.Geometry.Connection.MetricTrace.traceNablaShuffle s) N) x) ≤
       (Module.finrank Real E : Real) ^ (s + 2 + 1) *
-        normSq0S (I := I) g x (s + 2 + 1) (N x) := by
-  have hle : normSq0S (I := I) g x (s + 1)
-        (DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 2 + 1) (N x) := by
+  have hle : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 1)
+        (DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceFirstTwoField (I := I) (M := M) g
           (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
             (E := TangentSpace I) (∞ : WithTop ℕ∞)
-            (DifferentialGeometry.Tensor.RSTensor.traceNablaShuffle s) N) x) ≤
+            (DifferentialGeometry.Geometry.Connection.MetricTrace.traceNablaShuffle s) N) x) ≤
       (Module.finrank Real E : Real) ^ (s + 2 + 1) *
-        normSq0S (I := I) g x (s + 2 + 1)
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 2 + 1)
           ((MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
             (E := TangentSpace I) (∞ : WithTop ℕ∞)
-            (DifferentialGeometry.Tensor.RSTensor.traceNablaShuffle s) N) x) :=
+            (DifferentialGeometry.Geometry.Connection.MetricTrace.traceNablaShuffle s) N) x) :=
     traceNormSq_le (I := I) (s := s + 1) g x
       ((MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
         (E := TangentSpace I) (∞ : WithTop ℕ∞)
-        (DifferentialGeometry.Tensor.RSTensor.traceNablaShuffle s) N) x)
-  have hiso : normSq0S (I := I) g x (s + 2 + 1)
+        (DifferentialGeometry.Geometry.Connection.MetricTrace.traceNablaShuffle s) N) x)
+  have hiso : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 2 + 1)
         ((MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
           (E := TangentSpace I) (∞ : WithTop ℕ∞)
-          (DifferentialGeometry.Tensor.RSTensor.traceNablaShuffle s) N) x) =
-      normSq0S (I := I) g x (s + 2 + 1) (N x) :=
+          (DifferentialGeometry.Geometry.Connection.MetricTrace.traceNablaShuffle s) N) x) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 2 + 1) (N x) :=
     normSq0S_reindex (I := I) g _ (N x)
   rwa [hiso] at hle
 
 omit [SigmaCompactSpace M] in
 private theorem nablaTracePerm_normSq_le {s : ℕ}
     (g : SmoothRiemannianMetric I M) (e : Equiv.Perm (Fin (s + 2)))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2)) (x : M) :
-    normSq0S (I := I) g x (s + 1)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 1)
         (metricNabla0S (I := I) g
-          (DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g
+          (DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceFirstTwoField (I := I) (M := M) g
             (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
               (E := TangentSpace I) (∞ : WithTop ℕ∞) e A)) x) ≤
       (Module.finrank Real E : Real) ^ (s + 2 + 1) *
-        normSq0S (I := I) g x (s + 2 + 1) (metricNabla0S (I := I) g A x) := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 2 + 1) (metricNabla0S (I := I) g A x) := by
   have hna : metricNabla0S (I := I) g
         (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
           (E := TangentSpace I) (∞ : WithTop ℕ∞) e A) x =
-      ContinuousMultilinearMap.domDomCongr (frontExtendEquiv e)
+      ContinuousMultilinearMap.domDomCongr (TensorNabla.Naturality.frontExtendEquiv e)
         (metricNabla0S (I := I) g A x) :=
-    totalNabla0SFun_domDomCongr (I := I) (metricCov (I := I) g) e A x
-  have hiso : normSq0S (I := I) g x (s + 2 + 1)
+    TensorNabla.Naturality.totalNabla0SFun_domDomCongr (I := I) (metricCov (I := I) g) e A x
+  have hiso : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 2 + 1)
         (metricNabla0S (I := I) g
           (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
             (E := TangentSpace I) (∞ : WithTop ℕ∞) e A) x) =
-      normSq0S (I := I) g x (s + 2 + 1) (metricNabla0S (I := I) g A x) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x (s + 2 + 1) (metricNabla0S (I := I) g A x) := by
     rw [hna]
     exact normSq0S_reindex (I := I) g _ (metricNabla0S (I := I) g A x)
   rw [nabla_trace_field (I := I) g
@@ -248,18 +247,18 @@ private theorem nablaTracePerm_normSq_le {s : ℕ}
 omit [SigmaCompactSpace M] in
 theorem nablaRicDiff_trace_le
     (g₁ g₂ : SmoothRiemannianMetric I M)
-    (S : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (hS : IsRmDiffField (I := I) g₁ g₂ S)
-    (Ric₁ Ric₂ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Ric₁ Ric₂ : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (hRic₁ : ∀ y : M, Ric₁ y = metricRicciAt (I := I) g₁ y)
     (hRic₂ : ∀ y : M, Ric₂ y = metricRicciAt (I := I) g₂ y)
     (x : M) :
-    normSq0S (I := I) g₁ x 3 (metricNabla0S (I := I) g₁ (Ric₁ - Ric₂) x) ≤
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g₁ x 3 (metricNabla0S (I := I) g₁ (Ric₁ - Ric₂) x) ≤
       (Module.finrank Real E : Real) ^ 5 * nablaRmDiffSq (I := I) g₁ S x := by
   have hfield : Ric₁ - Ric₂ =
-      DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g₁
+      DifferentialGeometry.Geometry.Connection.MetricTrace.metricTraceFirstTwoField (I := I) (M := M) g₁
         (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
           (E := TangentSpace I) (∞ : WithTop ℕ∞) Geometry.Curvature.curvatureRicciContractionSlots S) := by
     refine DFunLike.ext _ _ fun y => ?_
@@ -311,15 +310,15 @@ theorem connSpeedLow_eq
     (hΓ : ∀ i j k : Idx,
       HasDerivAt
         (fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₂ r)) frame hframe x i j k)
         (c₁ i j k - c₂ i j k) t) :
-    lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x) (Adot x) =
-      lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x)
+    lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x) (Adot x) =
+      lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x)
           (bilinOfComp (I := I) (hframe.toBasisAt hx) c₁) -
-        lowerBilin (I := I) (metricTensorField (I := I) (g₂ t) x)
+        lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x)
           (bilinOfComp (I := I) (hframe.toBasisAt hx) c₂) -
         lowerBilin (I := I) (metricDiffAt (I := I) (g₁ t) (g₂ t) x)
           (bilinOfComp (I := I) (hframe.toBasisAt hx) c₂) := by
@@ -340,11 +339,11 @@ theorem connSpeedLow_eq
     exact h
   refine tensor0SSpace_ext (𝕜 := Real) 3 x fun w => ?_
   set L : Tensor0SSpace 3 I x :=
-    lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x) (Adot x) with hLdef
+    lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x) (Adot x) with hLdef
   set R : Tensor0SSpace 3 I x :=
-      lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x)
+      lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x)
           (bilinOfComp (I := I) b c₁) -
-        lowerBilin (I := I) (metricTensorField (I := I) (g₂ t) x)
+        lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x)
           (bilinOfComp (I := I) b c₂) -
         lowerBilin (I := I) (metricDiffAt (I := I) (g₁ t) (g₂ t) x)
           (bilinOfComp (I := I) b c₂) with hRdef
@@ -360,10 +359,10 @@ theorem connSpeedLow_eq
     Tensor0SSpace.eval R (fun a : Fin 3 => b (v a))
   have hRval : Tensor0SSpace.eval R (fun a : Fin 3 => b (v a)) =
       Tensor0SSpace.eval
-        (lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x)
+        (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x)
           (bilinOfComp (I := I) b c₁)) (fun a : Fin 3 => b (v a)) -
       Tensor0SSpace.eval
-        (lowerBilin (I := I) (metricTensorField (I := I) (g₂ t) x)
+        (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x)
           (bilinOfComp (I := I) b c₂)) (fun a : Fin 3 => b (v a)) -
       Tensor0SSpace.eval
         (lowerBilin (I := I) (metricDiffAt (I := I) (g₁ t) (g₂ t) x)
@@ -375,8 +374,8 @@ theorem connSpeedLow_eq
     ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [hrepr (v 0) (v 1) m, repr_bilinOfComp (I := I) b c₁, repr_bilinOfComp (I := I) b c₂,
-    metricTensorField_eval, metricTensorField_eval, metricDiffAt,
-    Tensor0SSpace.eval_sub, metricTensorField_eval, metricTensorField_eval]
+    MetricCompatibility.Tensor.metricTensorField_eval, MetricCompatibility.Tensor.metricTensorField_eval, metricDiffAt,
+    Tensor0SSpace.eval_sub, MetricCompatibility.Tensor.metricTensorField_eval, MetricCompatibility.Tensor.metricTensorField_eval]
   simp only []
   ring
 
@@ -385,27 +384,27 @@ theorem lowerHamRHS_comp [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M)
     (b : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x b gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x b gInv)
     (L : Idx -> Idx -> Idx -> Real) (i j k : Idx) :
-    component0S (I := I) b
-        (lowerBilin (I := I) (metricTensorField (I := I) g x)
+    Coordinates.component0S (I := I) b
+        (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
           (bilinOfComp (I := I) b (fun i' j' m => ∑ l : Idx, gInv m l * L i' j' l)))
         (fun s : Fin 3 => if s = 0 then i else if s = 1 then j else k) =
       L i j k := by
   classical
   rw [comp_lowerBilin (I := I) b _ (bilinOfComp (I := I) b
       (fun i' j' m => ∑ l : Idx, gInv m l * L i' j' l)) i j k,
-    tensor02_expand_eval (I := I) (metricTensorField (I := I) g x) b _ (b k)]
+    tensor02_expand_eval (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x) b _ (b k)]
   have hterm : ∀ m : Idx,
       b.repr ((bilinOfComp (I := I) b
           (fun i' j' m' => ∑ l : Idx, gInv m' l * L i' j' l) (b j)) (b i)) m *
-        Tensor0SSpace.eval (metricTensorField (I := I) g x)
+        Tensor0SSpace.eval (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
           (fun a : Fin 2 => if a = 0 then b m else b k) =
       (∑ l : Idx, gInv m l * L i j l) * g.inner x (b m) (b k) := by
     intro m
-    have hg : Tensor0SSpace.eval (metricTensorField (I := I) g x)
+    have hg : Tensor0SSpace.eval (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
         (fun a : Fin 2 => if a = 0 then b m else b k) = g.inner x (b m) (b k) := by
-      rw [metricTensorField_eval]; simp
+      rw [MetricCompatibility.Tensor.metricTensorField_eval]; simp
     rw [repr_bilinOfComp (I := I) b
       (fun i' j' m' => ∑ l : Idx, gInv m' l * L i' j' l) i j m, hg]
   rw [Finset.sum_congr rfl fun m _ => hterm m]
@@ -433,7 +432,7 @@ omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem normSq0S_reindexCovariantThreeTensor (g : SmoothRiemannianMetric I M) (e : Equiv.Perm (Fin 3))
     (N : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    normSq0S (I := I) g x 3 (reindexCovariantThreeTensor (I := I) e N) = normSq0S (I := I) g x 3 N :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 (reindexCovariantThreeTensor (I := I) e N) = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 N :=
   normSq0S_reindex (I := I) g e N
 
 def hamiltonConnectionDifferenceCombination (N : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
@@ -446,20 +445,20 @@ theorem lower_connection_difference_eq_hamilton_combination [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M)
     (b : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x b gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x b gInv)
     (N : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (nr : Idx -> Idx -> Idx -> Real)
     (hnr : ∀ d a c : Idx, nr d a c =
-      component0S (I := I) b N
+      Coordinates.component0S (I := I) b N
         (fun s : Fin 3 => if s = 0 then d else if s = 1 then a else c)) :
-    lowerBilin (I := I) (metricTensorField (I := I) g x)
+    lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
         (bilinOfComp (I := I) b (fun i j m =>
           ∑ l : Idx, gInv m l * (-nr i j l - nr j i l + nr l i j))) =
       hamiltonConnectionDifferenceCombination (I := I) N := by
   classical
   refine tensor0SSpace_ext (𝕜 := Real) 3 x fun w => ?_
   set LHS : Tensor0SSpace 3 I x :=
-      lowerBilin (I := I) (metricTensorField (I := I) g x)
+      lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g x)
         (bilinOfComp (I := I) b (fun i j m =>
           ∑ l : Idx, gInv m l * (-nr i j l - nr j i l + nr l i j))) with hLdef
   set RHS : Tensor0SSpace 3 I x :=
@@ -479,7 +478,7 @@ theorem lower_connection_difference_eq_hamilton_combination [DecidableEq Idx]
     rw [hLdef]
     have h := lowerHamRHS_comp (I := I) g b gInv hinv
       (fun i j l => -nr i j l - nr j i l + nr l i j) (v 0) (v 1) (v 2)
-    rw [component0S_apply] at h
+    rw [Coordinates.component0S_apply] at h
     have hslots : (fun a : Fin 3 =>
         b ((fun s : Fin 3 => if s = 0 then v 0 else if s = 1 then v 1 else v 2) a)) =
         fun a : Fin 3 => b (v a) := by
@@ -538,20 +537,20 @@ theorem hamiltonConnectionDifferenceCombination_sub (A B : Tensor0SSpace (𝕜 :
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem hamiltonConnectionDifferenceCombination_norm_sq_le (g : SmoothRiemannianMetric I M)
     (N : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    normSq0S (I := I) g x 3 (hamiltonConnectionDifferenceCombination (I := I) N) ≤ 10 * normSq0S (I := I) g x 3 N := by
-  have hp1 : normSq0S (I := I) g x 3 (reindexCovariantThreeTensor (I := I) (Equiv.swap (0 : Fin 3) 1) N) =
-      normSq0S (I := I) g x 3 N := normSq0S_reindexCovariantThreeTensor (I := I) g _ N
-  have hp2 : normSq0S (I := I) g x 3 (reindexCovariantThreeTensor (I := I) hamiltonConnectionDifferencePermutation N) =
-      normSq0S (I := I) g x 3 N := normSq0S_reindexCovariantThreeTensor (I := I) g _ N
-  have hs1 : normSq0S (I := I) g x 3 ((-1 : Real) • N) = normSq0S (I := I) g x 3 N := by
-    rw [normSq0S_smul]; norm_num
-  have hs2 : normSq0S (I := I) g x 3
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 (hamiltonConnectionDifferenceCombination (I := I) N) ≤ 10 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 N := by
+  have hp1 : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 (reindexCovariantThreeTensor (I := I) (Equiv.swap (0 : Fin 3) 1) N) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 N := normSq0S_reindexCovariantThreeTensor (I := I) g _ N
+  have hp2 : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 (reindexCovariantThreeTensor (I := I) hamiltonConnectionDifferencePermutation N) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 N := normSq0S_reindexCovariantThreeTensor (I := I) g _ N
+  have hs1 : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 ((-1 : Real) • N) = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 N := by
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul]; norm_num
+  have hs2 : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3
       ((-1 : Real) • reindexCovariantThreeTensor (I := I) (Equiv.swap (0 : Fin 3) 1) N) =
-      normSq0S (I := I) g x 3 N := by
-    rw [normSq0S_smul, hp1]; norm_num
-  have hinner := normSq0S_add_le (I := I) g x 3 ((-1 : Real) • N)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 N := by
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul, hp1]; norm_num
+  have hinner := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_add_le (I := I) g x 3 ((-1 : Real) • N)
     ((-1 : Real) • reindexCovariantThreeTensor (I := I) (Equiv.swap (0 : Fin 3) 1) N)
-  have houter := normSq0S_add_le (I := I) g x 3
+  have houter := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_add_le (I := I) g x 3
     ((-1 : Real) • N + (-1 : Real) • reindexCovariantThreeTensor (I := I) (Equiv.swap (0 : Fin 3) 1) N)
     (reindexCovariantThreeTensor (I := I) hamiltonConnectionDifferencePermutation N)
   rw [hamiltonConnectionDifferenceCombination]
@@ -650,41 +649,41 @@ theorem connectionDifferenceDot_le_speed
     (Adot : (y : M) →
       TangentSpace I y →L[Real] TangentSpace I y →L[Real] TangentSpace I y)
     (t : Real) (x : M) {Λric : Real}
-    (hΛric : normSq0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x) ≤ Λric) :
-    normSq0S (I := I) (g₁ t) x 3 (connectionDifferenceDot (I := I) g₁ g₂ Adot t x) ≤
+    (hΛric : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x) ≤ Λric) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 3 (connectionDifferenceDot (I := I) g₁ g₂ Adot t x) ≤
       8 * Λric * connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x +
-        2 * normSq0S (I := I) (g₁ t) x 3
-          (lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x) (Adot x)) := by
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 3
+          (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x) (Adot x)) := by
   have hdef : connectionDifferenceDot (I := I) g₁ g₂ Adot t x =
       (-2 : Real) • lowerBilin (I := I) (metricRicciAt (I := I) (g₁ t) x)
           (CovariantDerivative.difference (metricCov (I := I) (g₁ t))
             (metricCov (I := I) (g₂ t)) x) +
-        lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x) (Adot x) := rfl
+        lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x) (Adot x) := rfl
   rw [hdef]
-  refine le_trans (normSq0S_add_le (I := I) (g₁ t) x 3 _ _) ?_
-  have hsmul : normSq0S (I := I) (g₁ t) x 3
+  refine le_trans (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_add_le (I := I) (g₁ t) x 3 _ _) ?_
+  have hsmul : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 3
       ((-2 : Real) • lowerBilin (I := I) (metricRicciAt (I := I) (g₁ t) x)
         (CovariantDerivative.difference (metricCov (I := I) (g₁ t))
           (metricCov (I := I) (g₂ t)) x)) =
-      4 * normSq0S (I := I) (g₁ t) x 3
+      4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 3
         (lowerBilin (I := I) (metricRicciAt (I := I) (g₁ t) x)
           (CovariantDerivative.difference (metricCov (I := I) (g₁ t))
             (metricCov (I := I) (g₂ t)) x)) := by
-    rw [normSq0S_smul]; norm_num
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul]; norm_num
   rw [hsmul]
-  have hreact : normSq0S (I := I) (g₁ t) x 3
+  have hreact : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 3
       (lowerBilin (I := I) (metricRicciAt (I := I) (g₁ t) x)
         (CovariantDerivative.difference (metricCov (I := I) (g₁ t))
           (metricCov (I := I) (g₂ t)) x)) ≤
       Λric * connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x := by
     refine le_trans (DifferentialGeometry.Geometry.normSq_lowerBilin_le_tensor (I := I) (g₁ t) x _ _) ?_
     rw [connectionDifferenceSq_def, connectionDifferenceLow_eq_lower]
-    exact mul_le_mul_of_nonneg_right hΛric (normSq0S_nonneg (I := I) (g₁ t) x 3 _)
+    exact mul_le_mul_of_nonneg_right hΛric (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) (g₁ t) x 3 _)
   linarith
 
 omit [SigmaCompactSpace M] in
 theorem connSpeedRHS_self (g₁ g₂ : Real → SmoothRiemannianMetric I M) {t : Real} (x : M)
-    (S : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (hS : IsRmDiffField (I := I) (g₁ t) (g₂ t) S)
     (hg : g₁ t = g₂ t) (Λ B₁ B₃ : Real) :
@@ -694,9 +693,9 @@ theorem connSpeedRHS_self (g₁ g₂ : Real → SmoothRiemannianMetric I M) {t :
             (metricDiffSq (I := I) (g₁ t) (g₂ t) x +
               connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x)) = 0 := by
   have hzero : ∀ s : Nat,
-      normSq0S (I := I) (g₂ t) x s
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₂ t) x s
           (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x) = 0 :=
-    fun s => ((tensor0SMetricData (I := I) (g₂ t) x s).inner_self_eq_zero_iff 0).2 rfl
+    fun s => ((DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) (g₂ t) x s).inner_self_eq_zero_iff 0).2 rfl
   rw [hg] at hS ⊢
   rw [nablaRmDiffSq_self (I := I) (g₂ t) S hS x, metricDiffSq_def, connectionDifferenceSq_def,
     metricDiffAt_self, connectionDifferenceLowAt_self, hzero, hzero]
@@ -711,34 +710,34 @@ theorem connSpeedLow_normSq_le
     {t : Real} {x : M}
     (frame : Idx -> (y : M) -> TangentSpace I y)
     (hframe : IsLocalFrameOn I E 1 frame u) (hu : IsOpen u) (hx : x ∈ u)
-    (S : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (hS : IsRmDiffField (I := I) (g₁ t) (g₂ t) S)
-    (Ric₁ Ric₂ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Ric₁ Ric₂ : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (hRic₁ : ∀ y : M, Ric₁ y = metricRicciAt (I := I) (g₁ t) y)
     (hRic₂ : ∀ y : M, Ric₂ y = metricRicciAt (I := I) (g₂ t) y)
     (gInv₁ gInv₂ : Real ->
-      DifferentialGeometry.Integral.Connection.InverseMetricComponents M Idx)
-    (hgInv₁ : MetricInverseInBasis (I := I) (g₁ t) x (hframe.toBasisAt hx)
+      DifferentialGeometry.Geometry.Curvature.Riemann.InverseMetricComponents M Idx)
+    (hgInv₁ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (g₁ t) x (hframe.toBasisAt hx)
       (fun i j : Idx => gInv₁ t x i j))
-    (hgInv₂ : MetricInverseInBasis (I := I) (g₂ t) x (hframe.toBasisAt hx)
+    (hgInv₂ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (g₂ t) x (hframe.toBasisAt hx)
       (fun i j : Idx => gInv₂ t x i j))
     (nablaRic₁ nablaRic₂ : Real -> M -> Idx -> Idx -> Idx -> Real)
     (hNR₁ : ∀ d a b : Idx, nablaRic₁ t x d a b =
-      component0S (I := I) (hframe.toBasisAt hx)
+      Coordinates.component0S (I := I) (hframe.toBasisAt hx)
         (metricNabla0S (I := I) (g₁ t) Ric₁ x)
         (fun s : Fin 3 => if s = 0 then d else if s = 1 then a else b))
     (hNR₂ : ∀ d a b : Idx, nablaRic₂ t x d a b =
-      component0S (I := I) (hframe.toBasisAt hx)
+      Coordinates.component0S (I := I) (hframe.toBasisAt hx)
         (metricNabla0S (I := I) (g₂ t) Ric₂ x)
         (fun s : Fin 3 => if s = 0 then d else if s = 1 then a else b))
     (hΓ : ∀ i j k : Idx,
       HasDerivAt
         (fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₂ r)) frame hframe x i j k)
         (christoffelEvolutionRHSInFrame (M := M) gInv₁ nablaRic₁ t x i j k -
           christoffelEvolutionRHSInFrame (M := M) gInv₂ nablaRic₂ t x i j k) t)
@@ -750,10 +749,10 @@ theorem connSpeedLow_normSq_le
         ((Adot x Y) X) t)
     {Λ B₁ B₃ : Real} (hΛ0 : 0 ≤ Λ)
     (hΛ : ∀ v : TangentSpace I x, (g₁ t).inner x v v ≤ Λ * (g₂ t).inner x v v)
-    (hB₁ : normSq0S (I := I) (g₁ t) x 3 (metricNabla0S (I := I) (g₂ t) Ric₂ x) ≤ B₁)
-    (hB₃ : normSq0S (I := I) (g₁ t) x 2 (Ric₂ x) ≤ B₃) :
-    normSq0S (I := I) (g₁ t) x 3
-        (lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x) (Adot x)) ≤
+    (hB₁ : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 3 (metricNabla0S (I := I) (g₂ t) Ric₂ x) ≤ B₁)
+    (hB₃ : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 2 (Ric₂ x) ≤ B₃) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 3
+        (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x) (Adot x)) ≤
       200 * ((Module.finrank Real E : Real) ^ 6 + 1) *
         (nablaRmDiffSq (I := I) (g₁ t) S x +
           (1 + Λ) ^ 2 * (B₁ + B₃) *
@@ -763,14 +762,14 @@ theorem connSpeedLow_normSq_le
   rw [connSpeedLow_eq (I := I) g₁ g₂ frame hframe hu hx Adot hA
     (fun i j k => christoffelEvolutionRHSInFrame (M := M) gInv₁ nablaRic₁ t x i j k)
     (fun i j k => christoffelEvolutionRHSInFrame (M := M) gInv₂ nablaRic₂ t x i j k) hΓ]
-  refine le_trans (normSq0S_sub_le (I := I) (g₁ t) x 3 _ _) ?_
-  have hT₁ : lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x)
+  refine le_trans (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_sub_le (I := I) (g₁ t) x 3 _ _) ?_
+  have hT₁ : lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₁ t) x)
       (bilinOfComp (I := I) (hframe.toBasisAt hx)
         (fun i j k => christoffelEvolutionRHSInFrame (M := M) gInv₁ nablaRic₁ t x i j k)) =
       hamiltonConnectionDifferenceCombination (I := I) (metricNabla0S (I := I) (g₁ t) Ric₁ x) :=
     lower_connection_difference_eq_hamilton_combination (I := I) (g₁ t) (hframe.toBasisAt hx) (fun i j => gInv₁ t x i j) hgInv₁
       (metricNabla0S (I := I) (g₁ t) Ric₁ x) (fun d a c => nablaRic₁ t x d a c) hNR₁
-  have hT₂ : lowerBilin (I := I) (metricTensorField (I := I) (g₂ t) x)
+  have hT₂ : lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x)
       (bilinOfComp (I := I) (hframe.toBasisAt hx)
         (fun i j k => christoffelEvolutionRHSInFrame (M := M) gInv₂ nablaRic₂ t x i j k)) =
       hamiltonConnectionDifferenceCombination (I := I) (metricNabla0S (I := I) (g₂ t) Ric₂ x) :=
@@ -790,8 +789,8 @@ theorem connSpeedLow_normSq_le
   have hd2 := DifferentialGeometry.Geometry.normSq_lowerBilin_le (I := I) (g₁ t) (g₂ t) x hΛ
     (bilinOfComp (I := I) (hframe.toBasisAt hx)
       (fun i j k => christoffelEvolutionRHSInFrame (M := M) gInv₂ nablaRic₂ t x i j k))
-  have hd3 : normSq0S (I := I) (g₁ t) x 3
-      (lowerBilin (I := I) (metricTensorField (I := I) (g₂ t) x)
+  have hd3 : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 3
+      (lowerBilin (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x)
         (bilinOfComp (I := I) (hframe.toBasisAt hx)
           (fun i j k => christoffelEvolutionRHSInFrame (M := M) gInv₂ nablaRic₂ t x i j k)))
       ≤ 10 * B₁ := by
@@ -814,9 +813,9 @@ theorem connSpeedLow_normSq_le
       exact (pow_le_pow_right₀ hn1 ha).trans
         (le_add_of_nonneg_right (show (0 : Real) ≤ 1 by norm_num))
   exact connSpeed_arith hnnn (nablaRmDiffSq_nonneg (I := I) (g₁ t) S x)
-    (normSq0S_nonneg (I := I) (g₁ t) x 2 _) (normSq0S_nonneg (I := I) (g₁ t) x 3 _)
-    (le_trans (normSq0S_nonneg (I := I) (g₁ t) x 3 _) hB₁)
-    (le_trans (normSq0S_nonneg (I := I) (g₁ t) x 2 _) hB₃) hΛ0
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) (g₁ t) x 2 _) (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) (g₁ t) x 3 _)
+    (le_trans (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) (g₁ t) x 3 _) hB₁)
+    (le_trans (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) (g₁ t) x 2 _) hB₃) hΛ0
     hham hsplit htrace hB₃ hd1 hd2 hd3 (hpow 5 (by norm_num)) (hpow 3 (by norm_num))
 
 omit [SigmaCompactSpace M] in
@@ -828,34 +827,34 @@ theorem connectionDifferenceDot_normSq_le
     {t : Real} {x : M}
     (frame : Idx -> (y : M) -> TangentSpace I y)
     (hframe : IsLocalFrameOn I E 1 frame u) (hu : IsOpen u) (hx : x ∈ u)
-    (S : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (hS : IsRmDiffField (I := I) (g₁ t) (g₂ t) S)
-    (Ric₁ Ric₂ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Ric₁ Ric₂ : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (hRic₁ : ∀ y : M, Ric₁ y = metricRicciAt (I := I) (g₁ t) y)
     (hRic₂ : ∀ y : M, Ric₂ y = metricRicciAt (I := I) (g₂ t) y)
     (gInv₁ gInv₂ : Real ->
-      DifferentialGeometry.Integral.Connection.InverseMetricComponents M Idx)
-    (hgInv₁ : MetricInverseInBasis (I := I) (g₁ t) x (hframe.toBasisAt hx)
+      DifferentialGeometry.Geometry.Curvature.Riemann.InverseMetricComponents M Idx)
+    (hgInv₁ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (g₁ t) x (hframe.toBasisAt hx)
       (fun i j : Idx => gInv₁ t x i j))
-    (hgInv₂ : MetricInverseInBasis (I := I) (g₂ t) x (hframe.toBasisAt hx)
+    (hgInv₂ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (g₂ t) x (hframe.toBasisAt hx)
       (fun i j : Idx => gInv₂ t x i j))
     (nablaRic₁ nablaRic₂ : Real -> M -> Idx -> Idx -> Idx -> Real)
     (hNR₁ : ∀ d a b : Idx, nablaRic₁ t x d a b =
-      component0S (I := I) (hframe.toBasisAt hx)
+      Coordinates.component0S (I := I) (hframe.toBasisAt hx)
         (metricNabla0S (I := I) (g₁ t) Ric₁ x)
         (fun s : Fin 3 => if s = 0 then d else if s = 1 then a else b))
     (hNR₂ : ∀ d a b : Idx, nablaRic₂ t x d a b =
-      component0S (I := I) (hframe.toBasisAt hx)
+      Coordinates.component0S (I := I) (hframe.toBasisAt hx)
         (metricNabla0S (I := I) (g₂ t) Ric₂ x)
         (fun s : Fin 3 => if s = 0 then d else if s = 1 then a else b))
     (hΓ : ∀ i j k : Idx,
       HasDerivAt
         (fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₂ r)) frame hframe x i j k)
         (christoffelEvolutionRHSInFrame (M := M) gInv₁ nablaRic₁ t x i j k -
           christoffelEvolutionRHSInFrame (M := M) gInv₂ nablaRic₂ t x i j k) t)
@@ -866,12 +865,12 @@ theorem connectionDifferenceDot_normSq_le
             (metricCov (I := I) (g₂ r)) x Y X)
         ((Adot x Y) X) t)
     {Λric Λ B₁ B₃ : Real}
-    (hΛric : normSq0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x) ≤ Λric)
+    (hΛric : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x) ≤ Λric)
     (hΛ0 : 0 ≤ Λ)
     (hΛ : ∀ v : TangentSpace I x, (g₁ t).inner x v v ≤ Λ * (g₂ t).inner x v v)
-    (hB₁ : normSq0S (I := I) (g₁ t) x 3 (metricNabla0S (I := I) (g₂ t) Ric₂ x) ≤ B₁)
-    (hB₃ : normSq0S (I := I) (g₁ t) x 2 (Ric₂ x) ≤ B₃) :
-    normSq0S (I := I) (g₁ t) x 3 (connectionDifferenceDot (I := I) g₁ g₂ Adot t x) ≤
+    (hB₁ : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 3 (metricNabla0S (I := I) (g₂ t) Ric₂ x) ≤ B₁)
+    (hB₃ : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 2 (Ric₂ x) ≤ B₃) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g₁ t) x 3 (connectionDifferenceDot (I := I) g₁ g₂ Adot t x) ≤
       8 * Λric * connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x +
         2 * (200 * ((Module.finrank Real E : Real) ^ 6 + 1) *
           (nablaRmDiffSq (I := I) (g₁ t) S x +

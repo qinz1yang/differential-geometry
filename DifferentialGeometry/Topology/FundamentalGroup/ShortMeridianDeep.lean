@@ -23,11 +23,11 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 
 public section
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology
@@ -79,13 +79,13 @@ theorem exists_meridian_deepCusp_of_class (H : HyperbolicCusp) (γ : freeLoop To
       (∃ β : Path (loop 0) (γ 0),
         fundamentalGroupChangeBasepoint β (loopDegreeClass γ 1) = loopDegreeClass loop 1) ∧
       ∃ b₀ : ℝ, ∀ b : ℝ, b₀ ≤ b →
-        DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+        DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
           (deepCusp H b).torusMetric (loopLift loop) ∧
         ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ s : ℝ,
           let v := mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift loop) s 1;
           (deepCusp H b).torusMetric.inner (loopLift loop s) v v ≤ L ^ 2 := by
   obtain ⟨loop, hemb, hsm, hgeo, hprim', hβ⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.exists_closed_geodesic_of_primitive_class
+    DifferentialGeometry.Geometry.Exponential.Flat.exists_closed_geodesic_of_primitive_class
       H.torusMetric H.torus_flat γ hprim
   obtain ⟨c₀, hc₀, hc⟩ := exists_scale_short_geodesic H.torusMetric loop hsm hgeo
   refine ⟨loop, hemb, hsm, hprim', hβ, -Real.log c₀, fun b hb => ?_⟩

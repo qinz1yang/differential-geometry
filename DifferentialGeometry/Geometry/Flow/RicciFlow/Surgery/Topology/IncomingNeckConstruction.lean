@@ -28,9 +28,9 @@ section IncomingBackwardNeckConstructionSource
 noncomputable section
 
 open Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology
@@ -39,10 +39,10 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
 
 private theorem stage_index_eq_of_backward_window
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k)
     (hleft : N.scale⁻¹ ≤ H.time i.succ - H.time i.castSucc)
     (j : Fin H.eventCount) (hj : j.val ≤ i.val)
     (ha : H.time i.succ - N.scale⁻¹ < H.time j.succ) : j = i := by
@@ -54,7 +54,7 @@ private theorem stage_index_eq_of_backward_window
   linarith
 
 private abbrev cylinderJet (δ : ℝ) (q : ℕ) (v : ℝ) :
-    Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2 :=
   shrinkingCylinderTimeJet δ q v
 
 theorem eventually_nonempty_incomingBackwardNeck
@@ -62,12 +62,12 @@ theorem eventually_nonempty_incomingBackwardNeck
     (x : (H.event i).incoming.terminalRegularOpen)
     (hx : 0 < metricScalarAt (H.event i).terminal.metric x)
     {eps δ : ℝ} (hδ : δ < 1 / 4) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (nk : ∀ n, StrongNeck (H.event i).incoming.flow (RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps x.1 (τ n))
-    (N : ℕ → NormalizedNeck (H.event i).terminal.metric δ k)
+    (nk : ∀ n, StrongNeck (H.event i).incoming.flow (Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps x.1 (τ n))
+    (N : ℕ → DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k)
     (hcenter : ∀ n, (N n).center = x) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
-    (hmap : ∀ n, ∀ z : neckBuffer δ, ((N n).chart z).1 = (nk n).map z.1)
+    (hmap : ∀ n, ∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, ((N n).chart z).1 = (nk n).map z.1)
     {K : Set (H.event i).incoming.terminalRegularOpen} (hK : IsCompact K)
-    (hcapture : ∀ᶠ n in atTop, ∀ z ∈ neckClosedTest δ, (N n).chart z ∈ K)
+    (hcapture : ∀ᶠ n in atTop, ∀ z ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ, (N n).chart z ∈ K)
     (hbudget : 2 * Real.sqrt ((3 : ℝ) ^ (k + 2)) * eps < δ) :
     ∀ᶠ n in atTop, Nonempty (IncomingBackwardNeck H i (N n)
       (Real.sqrt ((N n).scale⁻¹))) := by
@@ -88,14 +88,14 @@ theorem eventually_nonempty_incomingBackwardNeck
   have hrsq : r ^ 2 = (N n).scale⁻¹ := Real.sq_sqrt (inv_nonneg.mpr (N n).scale_pos.le)
   have hQ : (r ^ 2)⁻¹ = (N n).scale := by rw [hrsq, inv_inv]
   let chart : (j : Fin H.eventCount) → j.val ≤ i.val →
-      H.time i.succ - r^2 < H.time j.succ → C(neckBuffer δ, (H.stage j.castSucc).Carrier) :=
+      H.time i.succ - r^2 < H.time j.succ → C(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, (H.stage j.castSucc).Carrier) :=
     fun j hj ha => by
       have hji := stage_index_eq_of_backward_window (N n) (hleft n) j hj (by rwa [← hrsq])
       subst j
       exact ⟨fun z => ((N n).chart z).1, continuous_subtype_val.comp (N n).chart.continuous⟩
-  let metric : ℝ → SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) := L.neckMetric (N n)
+  let metric : ℝ → SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) := L.neckMetric (N n)
   let jets : (b : ℕ) → (v : Icc (-1 : ℝ) 0) →
-      Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
+      DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2 :=
     fun q (v : Icc (-1 : ℝ) 0) =>
       ((N n).scale * (N n).scale⁻¹ ^ q) •
       (N n).tensorPullback (B q (H.time i.succ + v.1 / (N n).scale)) - cylinderJet δ q v.1
@@ -116,7 +116,7 @@ theorem eventually_nonempty_incomingBackwardNeck
     have hji := stage_index_eq_of_backward_window (N n) (hleft n) j hj (by rwa [← hrsq])
     subst j
     exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_fromOpen
-      NeckCylinderModel ThreeModel G.terminalRegularOpen (N n).chart (N n).chart_smooth
+      DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel G.terminalRegularOpen (N n).chart (N n).chart_smooth
   · intro ha z
     rfl
   · intro j hj next ha
@@ -130,10 +130,10 @@ theorem eventually_nonempty_incomingBackwardNeck
     have htime : H.time i.succ + r ^ 2 * v = H.time i.succ + v / (N n).scale := by
       rw [hrsq, div_eq_mul_inv, mul_comm]
     have hh := L.neckMetric_inner_before (N n) hv.2 z V W
-    have hd := DifferentialGeometry.mfderiv_subtypeVal_comp (I := NeckCylinderModel)
-      (J := ThreeModel) (N n).chart z
-    have hde : mfderiv NeckCylinderModel ThreeModel (chart i hj ha) z =
-        mfderiv NeckCylinderModel ThreeModel (N n).chart z := hd
+    have hd := DifferentialGeometry.mfderiv_subtypeVal_comp (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel)
+      (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (N n).chart z
+    have hde : mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (chart i hj ha) z =
+        mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (N n).chart z := hd
     simp only [← htime] at hh
     simp only [← hQ] at hh
     rw [← hde] at hh
@@ -144,14 +144,14 @@ theorem eventually_nonempty_incomingBackwardNeck
   · refine ⟨η, hη, ?_⟩
     intro a b hab v z hz
     have hh := hn a b hab v.1 v.2 z hz
-    have hbg := OrientedThreeStage.IncomingSlab.strongNeckBackgroundMetric_eq_shrinkingCylinderMetric δ v.1
+    have hbg := DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.strongNeckBackgroundMetric_eq_shrinkingCylinderMetric δ v.1
     have hbg' : strongNeckBackgroundMetric δ v.1 =
-        (shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
-          (neckBuffer δ) := by
+        (DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
+          (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) := by
       simpa only [min_eq_left v.2.2] using hbg
     dsimp only
     rw [cylinderTensorCovDeriv_eq_tensor02CovDeriv]
-    dsimp only [tensor02CovDerivNormWith] at hh
+    dsimp only [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith] at hh
     have hs := hscale n
     rw [← hbg']
     dsimp only [jets]
@@ -167,11 +167,12 @@ noncomputable section
 
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -180,11 +181,11 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
   (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
   (K : Set (H.event i).incoming.terminalRegularOpen)
-  (G : ℝ → SmoothRiemannianMetric ThreeModel
+  (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
     (H.backwardSurvivorFootprintInterior first i hle K))
   (Q : ℝ) (hQ : 0 < Q)
   (Phi : M → H.backwardSurvivorFootprintInterior first i hle K)
-  (hPhi : IsLocalDiffeomorph I ThreeModel ∞ Phi)
+  (hPhi : IsLocalDiffeomorph I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Phi)
 
 private theorem localPullMetric_scale_backwardSurvivorSlabMetric_inner
     (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc)
@@ -197,13 +198,13 @@ private theorem localPullMetric_scale_backwardSurvivorSlabMetric_inner
       Q * ((H.event j).incoming.flow.metric t).inner
         (H.backwardSurvivorMap first i.castSucc hle j.castSucc hf
           (j.castSucc_lt_succ.le.trans hl) (Phi x).val.val)
-        (mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
+        (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
           j.castSucc hf (j.castSucc_lt_succ.le.trans hl) (Phi y).val.val) x v)
-        (mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
+        (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
           j.castSucc hf (j.castSucc_lt_succ.le.trans hl) (Phi y).val.val) x w) := by
-  let hF := isLocalDiffeomorph_subtype_val (I := ThreeModel)
+  let hF := isLocalDiffeomorph_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (H.backwardSurvivorTerminalFace first i hle)
-  let hP := isLocalDiffeomorph_subtype_val (I := ThreeModel)
+  let hP := isLocalDiffeomorph_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (H.backwardSurvivorFootprintInterior first i hle K)
   let hFP := isLocalDiffeomorph_comp hF hP
   let hmapFP := isLocalDiffeomorph_comp
@@ -227,21 +228,21 @@ private theorem localPullMetric_scale_backwardSurvivorTerminalFaceMetric_inner
     (localPullMetric (scaleMetric Q hQ (G t)) Phi hPhi).inner x v w =
       Q * ((H.event i).incoming.flow.metric t).inner
         (H.backwardSurvivorMap first i.castSucc hle i.castSucc hle le_rfl (Phi x).val.val)
-        (mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
+        (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
           i.castSucc hle le_rfl (Phi y).val.val) x v)
-        (mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
+        (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
           i.castSucc hle le_rfl (Phi y).val.val) x w) := by
   have he : H.backwardSurvivorMap first i.castSucc hle i.castSucc hle le_rfl =
       Subtype.val := by
     funext z
     exact H.backwardSurvivorMap_last first i.castSucc hle z
-  have hd : mfderiv I ThreeModel (fun y => (Phi y).val.val.val) x =
-      mfderiv I ThreeModel Phi x := by
-    exact (mfderiv_subtypeVal_comp (I := I) (J := ThreeModel)
+  have hd : mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y => (Phi y).val.val.val) x =
+      mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel Phi x := by
+    exact (mfderiv_subtypeVal_comp (I := I) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (fun y => (Phi y).val.val) x).trans
-      ((mfderiv_subtypeVal_comp (I := I) (J := ThreeModel)
+      ((mfderiv_subtypeVal_comp (I := I) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
         (fun y => (Phi y).val) x).trans
-          (mfderiv_subtypeVal_comp (I := I) (J := ThreeModel) Phi x))
+          (mfderiv_subtypeVal_comp (I := I) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Phi x))
   simp only [localPullMetric_inner, scaleMetric_inner, hGt,
     H.backwardSurvivorTerminalFaceMetric_before first i hle ht]
   conv_rhs =>
@@ -249,21 +250,21 @@ private theorem localPullMetric_scale_backwardSurvivorTerminalFaceMetric_inner
     rw [hd]
   rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
+variable {H : EventData.ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
   {i : Fin H.eventCount} {hle : first ≤ i.castSucc}
 
 private theorem footprint_lift_isSmoothEmbedding
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k)
     (K : Set (H.event i).incoming.terminalRegularOpen)
-    (Φ : neckBuffer δ → H.backwardSurvivorFootprintInterior first i hle K)
-    (hΦ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ)
+    (Φ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → H.backwardSurvivorFootprintInterior first i hle K)
+    (hΦ : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ)
     (hmap : H.backwardSurvivorFootprintMap first i hle K ∘ Φ = N.chart) :
-    IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ Φ := by
+    IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ := by
   apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hΦ
   intro x y hxy
   apply N.chart_smooth.isEmbedding.injective
@@ -271,30 +272,30 @@ private theorem footprint_lift_isSmoothEmbedding
   exact congrArg (H.backwardSurvivorFootprintMap first i hle K) hxy
 
 private theorem footprint_lift_to_domain_isSmoothEmbedding
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k)
     (K : Set (H.event i).incoming.terminalRegularOpen)
-    (Φ : neckBuffer δ → H.backwardSurvivorFootprintInterior first i hle K)
-    (hΦ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ)
+    (Φ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → H.backwardSurvivorFootprintInterior first i hle K)
+    (hΦ : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ)
     (hmap : H.backwardSurvivorFootprintMap first i hle K ∘ Φ = N.chart) :
-    IsSmoothEmbedding NeckCylinderModel ThreeModel ∞
-      (fun x => (Φ x).val.val : neckBuffer δ → H.backwardSurvivorDomain first i.castSucc hle) := by
+    IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
+      (fun x => (Φ x).val.val : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → H.backwardSurvivorDomain first i.castSucc hle) := by
   apply DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_fromOpen
-    NeckCylinderModel ThreeModel (H.backwardSurvivorTerminalFace first i hle)
+    DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorTerminalFace first i hle)
   exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_fromOpen
-    NeckCylinderModel ThreeModel (H.backwardSurvivorFootprintInterior first i hle K)
+    DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorFootprintInterior first i hle K)
       Φ (footprint_lift_isSmoothEmbedding N K Φ hΦ hmap)
 
-theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k)
     (K : Set (H.event i).incoming.terminalRegularOpen)
-    (Φ : neckBuffer δ → H.backwardSurvivorFootprintInterior first i hle K)
-    (hΦ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ)
+    (Φ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → H.backwardSurvivorFootprintInterior first i hle K)
+    (hΦ : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ)
     (hmap : H.backwardSurvivorFootprintMap first i hle K ∘ Φ = N.chart)
-    (G : ℝ → SmoothRiemannianMetric ThreeModel
+    (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.backwardSurvivorFootprintInterior first i hle K))
     {θ : ℝ} (hθ : 1 < θ)
-    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ))
-    (hS : IsSolutionOn S (RealTimeInterval.closed (-θ) 0 (by linarith)))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (by linarith)))
     (hterminal : S.metric 0 = N.normalizedMetric)
     (hmetric : ∀ t ∈ Ico (-1 : ℝ) 0, S.metric t = localPullMetric
       (scaleMetric N.scale N.scale_pos (G (H.time i.succ + t / N.scale))) Φ hΦ)
@@ -308,22 +309,22 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
         (H.backwardSurvivorFootprintInterior first i hle K))
     (hstart : H.time first ≤ H.time i.succ - N.scale⁻¹)
     (Z : (b : ℕ) → (v : Icc (-1 : ℝ) 0) →
-      Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2)
+      DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2)
     (hZ : ∀ b v x, Z b v x = iteratedDerivWithin b
       (fun t => metricTensorField (S.metric t) x -
-        metricTensorField ((shrinkingCylinderMetric
-          ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)) x)
+        metricTensorField ((DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric
+          ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) x)
       (Icc (-1 : ℝ) 0) v.1)
     (hclose : ∃ η : ℝ, η < δ ∧ ∀ a b : ℕ, a + 2*b ≤ k →
-      ∀ v : Icc (-1 : ℝ) 0, ∀ x ∈ neckClosedTest δ,
-        let g := (shrinkingCylinderMetric
-          ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)
-        Real.sqrt (normSq0S g x (a + 2) (cylinderTensorCovDeriv g (Z b v) a x)) ≤ η) :
+      ∀ v : Icc (-1 : ℝ) 0, ∀ x ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ,
+        let g := (DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric
+          ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x (a + 2) (cylinderTensorCovDeriv g (Z b v) a x)) ≤ η) :
     ∃ B : IncomingBackwardNeck H i N (Real.sqrt N.scale⁻¹),
       B.metric = S.metric ∧ B.timeDifferenceJet = Z ∧
       ∀ (j : Fin H.eventCount) (hj : j.val ≤ i.val)
         (ha : H.time i.succ - (Real.sqrt N.scale⁻¹)^2 < H.time j.succ)
-        (hf : first ≤ j.castSucc) (x : neckBuffer δ),
+        (hf : first ≤ j.castSucc) (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ),
         B.stageChart j hj ha x =
           H.backwardSurvivorMap first i.castSucc hle j.castSucc hf hj (Φ x).val.val := by
   let r := Real.sqrt N.scale⁻¹
@@ -331,11 +332,11 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
   have hf (j : Fin H.eventCount) (ha : H.time i.succ - r^2 < H.time j.succ) :
       first ≤ j.castSucc :=
     first_le_stage_of_time_lt (by rwa [hrsq]) j ha
-  let Ψ : neckBuffer δ → H.backwardSurvivorDomain first i.castSucc hle := fun x => (Φ x).val.val
-  have hΨ : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ Ψ :=
+  let Ψ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → H.backwardSurvivorDomain first i.castSucc hle := fun x => (Φ x).val.val
+  have hΨ : IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ :=
     footprint_lift_to_domain_isSmoothEmbedding N K Φ hΦ hmap
   let chart : (j : Fin H.eventCount) → j.val ≤ i.val →
-      H.time i.succ - r^2 < H.time j.succ → C(neckBuffer δ, (H.stage j.castSucc).Carrier) :=
+      H.time i.succ - r^2 < H.time j.succ → C(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, (H.stage j.castSucc).Carrier) :=
     fun j hj ha => ⟨H.backwardSurvivorMap first i.castSucc hle j.castSucc (hf j ha) hj ∘ Ψ,
       ((H.backwardSurvivorMap_isSmoothEmbedding first i.castSucc hle j.castSucc (hf j ha) hj).contMDiff.comp
         hΨ.contMDiff).continuous⟩
@@ -386,14 +387,14 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
       exact H.localPullMetric_scale_backwardSurvivorSlabMetric_inner first i hle K G
         N.scale N.scale_pos Φ hΦ j (hf j ha) hl hthi
         (hslabs j (hf j ha) hl _ ⟨htlo, hthi.le⟩) x V W
-  · let _ : SigmaCompactSpace (neckBuffer δ) :=
+  · let _ : SigmaCompactSpace (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :=
       isSigmaCompact_iff_sigmaCompactSpace.mp
-        (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ).isOpen)
     intro p t ht
     have hg := solution_metricCLMSection_contMDiffOn_closed S hS
       (show -θ < (-1 : ℝ) by linarith) (show (-1 : ℝ) < 0 by norm_num)
-      (show Icc (-θ) 0 ⊆ (RealTimeInterval.closed (-θ) 0 (by linarith)).carrier from Subset.rfl)
-      (show Ioo (-θ) 0 ⊆ (RealTimeInterval.closed (-θ) 0 (by linarith)).regular from Subset.rfl)
+      (show Icc (-θ) 0 ⊆ (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (by linarith)).carrier from Subset.rfl)
+      (show Ioo (-θ) 0 ⊆ (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (by linarith)).regular from Subset.rfl)
     obtain ⟨U, hU, hp, hUb, A, hA, hEq⟩ :=
       Geometry.Metric.exists_local_metric_coefficient_extension S.metric
         (by norm_num : (-1 : ℝ) < 0) hg p
@@ -408,7 +409,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
@@ -417,20 +418,20 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem eventually_exists_incomingBackwardNeck_of_historical_spatial_convergence
-    (H : ℕ → ObservedHistory.{u}) (i : ∀ n, Fin (H n).eventCount)
+    (H : ℕ → EventData.ObservedHistory.{u}) (i : ∀ n, Fin (H n).eventCount)
     (first : ∀ n, Fin ((H n).eventCount + 1)) (hle : ∀ n, first n ≤ (i n).castSucc)
     {δ θ : ℝ} {k : ℕ} (hθ : 1 < θ)
-    (N : ∀ n, NormalizedNeck ((H n).event (i n)).terminal.metric δ k)
+    (N : ∀ n, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck ((H n).event (i n)).terminal.metric δ k)
     (K : ∀ n, Set ((H n).event (i n)).incoming.terminalRegularOpen)
-    (Φ : ∀ n, neckBuffer δ → (H n).backwardSurvivorFootprintInterior
+    (Φ : ∀ n, DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → (H n).backwardSurvivorFootprintInterior
       (first n) (i n) (hle n) (K n))
-    (hΦ : ∀ n, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (Φ n))
+    (hΦ : ∀ n, IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Φ n))
     (hmap : ∀ n, (H n).backwardSurvivorFootprintMap (first n) (i n) (hle n) (K n) ∘ Φ n =
       (N n).chart)
-    (G : ∀ n, ℝ → SmoothRiemannianMetric ThreeModel
+    (G : ∀ n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((H n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) (K n)))
-    (S : ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ))
-    (hS : ∀ n, IsSolutionOn (S n) (RealTimeInterval.closed (-θ) 0 (by linarith)))
+    (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+    (hS : ∀ n, IsSolutionOn (S n) (Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (by linarith)))
     (hterminal : ∀ n, (S n).metric 0 = (N n).normalizedMetric)
     (hmetric : ∀ n t, t ∈ Ico (-1 : ℝ) 0 → (S n).metric t = localPullMetric
       (scaleMetric (N n).scale (N n).scale_pos
@@ -444,17 +445,17 @@ theorem eventually_exists_incomingBackwardNeck_of_historical_spatial_convergence
       G n t = ((H n).backwardSurvivorTerminalFaceMetric (first n) (i n) (hle n) t).restrictOpen
         ((H n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) (K n)))
     (hstart : ∀ n, (H n).time (first n) ≤ (H n).time (i n).succ - (N n).scale⁻¹)
-    (hconv : ∀ A : Set (neckBuffer δ), IsCompact A → ∀ r : ℕ,
+    (hconv : ∀ A : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), IsCompact A → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ t ∈ Icc (-1 : ℝ) 0,
         metricDerivNormSupOn A r ((S n).metric t)
-          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
-          (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
+          ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+          (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) < ε) :
     ∀ᶠ n in atTop,
       ∃ B : IncomingBackwardNeck (H n) (i n) (N n) (Real.sqrt (N n).scale⁻¹),
         B.metric = (S n).metric ∧
         ∀ (j : Fin (H n).eventCount) (hj : j.val ≤ (i n).val)
           (ha : (H n).time (i n).succ - (Real.sqrt (N n).scale⁻¹)^2 < (H n).time j.succ)
-          (hf : first n ≤ j.castSucc) (x : neckBuffer δ),
+          (hf : first n ≤ j.castSucc) (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ),
           B.stageChart j hj ha x =
             (H n).backwardSurvivorMap (first n) (i n).castSucc (hle n) j.castSucc hf hj
               (Φ n x).val.val := by
@@ -470,21 +471,21 @@ theorem eventually_exists_incomingBackwardNeck_of_historical_spatial_convergence
 
 open scoped NNReal in
 theorem exists_subsequence_incomingBackwardNeck_of_historical_scalar_bounds
-    (H : ℕ → ObservedHistory.{u}) (event : ∀ i, Fin (H i).eventCount)
+    (H : ℕ → EventData.ObservedHistory.{u}) (event : ∀ i, Fin (H i).eventCount)
     (first : ∀ i, Fin ((H i).eventCount + 1))
     (hle : ∀ i, first i ≤ (event i).castSucc)
     (δ : ℕ → ℝ) (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
-    {k : ℕ} (N : ∀ i, NormalizedNeck ((H i).event (event i)).terminal.metric (δ 0) k)
+    {k : ℕ} (N : ∀ i, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck ((H i).event (event i)).terminal.metric (δ 0) k)
     (K : ∀ i, Set ((H i).event (event i)).incoming.terminalRegularOpen)
-    (Phi : ∀ i, neckBuffer (δ 0) → (H i).backwardSurvivorFootprintInterior
+    (Phi : ∀ i, DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ 0) → (H i).backwardSurvivorFootprintInterior
       (first i) (event i) (hle i) (K i))
-    (hPhi : ∀ i, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (Phi i))
+    (hPhi : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Phi i))
     (hmap : ∀ i, (H i).backwardSurvivorFootprintMap (first i) (event i) (hle i) (K i) ∘ Phi i =
       (N i).chart)
-    (G : ∀ i, ℝ → SmoothRiemannianMetric ThreeModel
+    (G : ∀ i, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       ((H i).backwardSurvivorFootprintInterior (first i) (event i) (hle i) (K i)))
-    (S : ∀ n, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
-    (hS : ∀ n i, IsSolutionOn (S n i) (RealTimeInterval.closed (-2) 0 (by norm_num)))
+    (S : ∀ n, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
+    (hS : ∀ n i, IsSolutionOn (S n i) (Analysis.TimeInterval.RealTimeInterval.closed (-2) 0 (by norm_num)))
     (hzero : ∀ i, (S 0 i).metric 0 = (N i).normalizedMetric)
     (hmetric : ∀ i t, t ∈ Ico (-1 : ℝ) 0 → (S 0 i).metric t = localPullMetric
       (scaleMetric (N i).scale (N i).scale_pos
@@ -502,17 +503,17 @@ theorem exists_subsequence_incomingBackwardNeck_of_historical_scalar_bounds
     (hstart : ∀ i, (H i).time (first i) ≤ (H i).time (event i).succ - (N i).scale⁻¹)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
       (fun i => (S n i).metric 0)
-      (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
-      (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
+      (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
+      (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n))))
     (offset : ℕ → ℕ) (hoffset : offset 0 = 0)
     (hcompat : ∀ n m t, t ∈ Icc (-2 : ℝ) 0 →
       (fun i => ((S n (i - offset n)).metric t).restrictOpenOfSubset
-        (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
+        (inf_le_left : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n) ⊓ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ m) ≤ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n))) =ᶠ[atTop]
       (fun i => ((S m (i - offset m)).metric t).restrictOpenOfSubset
-        (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
+        (inf_le_right : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n) ⊓ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ m) ≤ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ m))))
     (C : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ᶠ i in atTop, q i ≤ 1)
     (hscale : Tendsto (fun i => (N i).scale) atTop atTop)
-    (hderiv : ∀ n, ∀ A : Set (neckBuffer (δ n)), IsCompact A → ∀ᶠ i in atTop,
+    (hderiv : ∀ n, ∀ A : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)), IsCompact A → ∀ᶠ i in atTop,
       ∀ x ∈ A, ∀ t ∈ Ioo (-2 : ℝ) 0,
         q (i + offset n) < (S n i).scalar t x →
         |derivWithin (fun s => (S n i).scalar s x) (Iic t) t| ≤
@@ -527,7 +528,7 @@ theorem exists_subsequence_incomingBackwardNeck_of_historical_scalar_bounds
         ∀ (j : Fin (H (rho i)).eventCount) (hj : j.val ≤ (event (rho i)).val)
           (ha : (H (rho i)).time (event (rho i)).succ - (Real.sqrt (N (rho i)).scale⁻¹)^2 <
             (H (rho i)).time j.succ)
-          (hf : first (rho i) ≤ j.castSucc) (x : neckBuffer (δ 0)),
+          (hf : first (rho i) ≤ j.castSucc) (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ 0)),
           B.stageChart j hj ha x =
             (H (rho i)).backwardSurvivorMap (first (rho i)) (event (rho i)).castSucc
               (hle (rho i)) j.castSucc hf hj (Phi (rho i) x).val.val := by
@@ -562,9 +563,9 @@ section IncomingNeckBandCylinderComparisonSource
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Filter
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
@@ -572,27 +573,27 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
-  {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
+  {neck : Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
 theorem IncomingBackwardNeck.derivNorm_le (B : IncomingBackwardNeck H i neck r)
     (hk : 2 ≤ k) :
-    ∃ η : ℝ, η < δ ∧ ∀ v : ℝ, v ∈ Icc (-1 : ℝ) 0 → ∀ x ∈ neckClosedTest δ, ∀ m : ℕ, m ≤ 2 →
+    ∃ η : ℝ, η < δ ∧ ∀ v : ℝ, v ∈ Icc (-1 : ℝ) 0 → ∀ x ∈ Neck.StaticCap.neckClosedTest δ, ∀ m : ℕ, m ≤ 2 →
       metricDerivNorm m (B.metric v)
-        ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
-          (neckBuffer δ))
-        ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
-          (neckBuffer δ)) x ≤ η := by
+        ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) v).restrictOpen
+          (Neck.StaticCap.neckBuffer δ))
+        ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) v).restrictOpen
+          (Neck.StaticCap.neckBuffer δ)) x ≤ η := by
   obtain ⟨η, hη, hbound⟩ := B.parabolic_closeness
   refine ⟨η, hη, fun v hv x hx m hm => ?_⟩
   have h := hbound m 0 (by omega) ⟨v, hv⟩ x hx
   have hv1 : v < 1 := hv.2.trans_lt zero_lt_one
-  have hgc : shrinkingCylinderMetric ⟨v, hv1⟩ =
-      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v :=
+  have hgc : Neck.StaticCap.shrinkingCylinderMetric ⟨v, hv1⟩ =
+      DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) v :=
     shrinkingCylinderMetric_eq_flow ⟨v, hv1⟩
   have hD : B.timeDifferenceJet 0 ⟨v, hv⟩ = metricTensorField (B.metric v) -
-      metricTensorField ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
-        (neckBuffer δ)) := by
+      metricTensorField ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) v).restrictOpen
+        (Neck.StaticCap.neckBuffer δ)) := by
     ext y w
     rw [B.timeDifferenceJet_eq]
     simp only [iteratedDerivWithin_zero, min_eq_left hv.2, hgc]
@@ -601,8 +602,8 @@ theorem IncomingBackwardNeck.derivNorm_le (B : IncomingBackwardNeck H i neck r)
   rw [cylinderTensorCovDeriv_eq_tensor02CovDeriv, hD] at h
   rw [hgc] at h
   have h2 := tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm (B.metric v)
-    ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer δ))
-    ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen (neckBuffer δ))
+    ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) v).restrictOpen (Neck.StaticCap.neckBuffer δ))
+    ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) v).restrictOpen (Neck.StaticCap.neckBuffer δ))
     m x
   rw [← h2]
   exact h
@@ -618,41 +619,41 @@ private theorem real_aux (a b W U p : ℝ) (hb : 0 ≤ b) (hW : 2 * a ≤ W) (hU
     have hmul : 0 < (4 * U - W) * U := mul_pos (by linarith only [hn]) hpos
     nlinarith only [h4, hmul]
 
-theorem ricciSharp_shrinkingCylinder_norm_le {δ v : ℝ} (hv : v ≤ 0) (x : neckBuffer δ)
-    (w : TangentSpace NeckCylinderModel x) :
-    let gRef := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
-      (neckBuffer δ)
+theorem ricciSharp_shrinkingCylinder_norm_le {δ v : ℝ} (hv : v ≤ 0) (x : Neck.StaticCap.neckBuffer δ)
+    (w : TangentSpace Neck.StaticCap.NeckCylinderModel x) :
+    let gRef := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) v).restrictOpen
+      (Neck.StaticCap.neckBuffer δ)
     Real.sqrt (gRef.inner x (ricciSharp gRef x w) (ricciSharp gRef x w)) ≤
       (1 / 2 : ℝ) * Real.sqrt (gRef.inner x w w) := by
   intro gRef
   have hv1 : v < 1 := hv.trans_lt zero_lt_one
   set u := ricciSharp gRef x w with hu
   have hUdef : gRef.inner x u u =
-      (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 w.1 u.1 := by
+      (Geometry.roundMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).inner x.1.1 w.1 u.1 := by
     rw [hu, inner_ricciSharp]
     have h1 := Curvature.ricciTensor_restrictOpen
-      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v) (neckBuffer δ) x w
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) v) (Neck.StaticCap.neckBuffer δ) x w
       (ricciSharp gRef x w)
     rw [mfderiv_subtype_val_apply, mfderiv_subtype_val_apply] at h1
     exact h1.trans (DifferentialGeometry.RicciFlow.ricciTensor_shrinkingCylinderMetric v x.1 w _)
-  have hinner : ∀ y : TangentSpace NeckCylinderModel x, gRef.inner x y y =
-      2 * (1 - v) * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 y.1 y.1 +
+  have hinner : ∀ y : TangentSpace Neck.StaticCap.NeckCylinderModel x, gRef.inner x y y =
+      2 * (1 - v) * (Geometry.roundMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).inner x.1.1 y.1 y.1 +
         y.2 * y.2 := fun y => DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner hv1 x.1 y y
   have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-    (Geometry.roundMetric (E := ThreeSpace) (n := 2)) x.1.1 w.1 u.1
-  have ha := metric_inner_self_nonneg (Geometry.roundMetric (E := ThreeSpace) (n := 2))
+    (Geometry.roundMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)) x.1.1 w.1 u.1
+  have ha := metric_inner_self_nonneg (Geometry.roundMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2))
     x.1.1 w.1
-  have hb := metric_inner_self_nonneg (Geometry.roundMetric (E := ThreeSpace) (n := 2))
+  have hb := metric_inner_self_nonneg (Geometry.roundMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2))
     x.1.1 u.1
   have hW0 : 0 ≤ gRef.inner x w w := metric_inner_self_nonneg gRef x w
   have hU0 : 0 ≤ gRef.inner x u u := metric_inner_self_nonneg gRef x u
   have hcoeff : (2 : ℝ) ≤ 2 * (1 - v) := by linarith only [hv]
-  have hW : 2 * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 w.1 w.1 ≤
+  have hW : 2 * (Geometry.roundMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).inner x.1.1 w.1 w.1 ≤
       gRef.inner x w w := by
     rw [hinner]
     exact (mul_le_mul_of_nonneg_right hcoeff ha).trans
       (le_add_of_nonneg_right (mul_self_nonneg w.2))
-  have hU : 2 * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 u.1 u.1 ≤
+  have hU : 2 * (Geometry.roundMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).inner x.1.1 u.1 u.1 ≤
       gRef.inner x u u := by
     rw [hinner]
     exact (mul_le_mul_of_nonneg_right hcoeff hb).trans
@@ -664,17 +665,17 @@ theorem ricciSharp_shrinkingCylinder_norm_le {δ v : ℝ} (hv : v ≤ 0) (x : ne
 
 theorem IncomingBackwardNeck.band_cyl (B : IncomingBackwardNeck H i neck r) (hk : 2 ≤ k)
     (hδ : δ ≤ 1 / 40000) :
-    ∀ v : ℝ, v ∈ Icc (-1 / 2 : ℝ) 0 → ∀ x : neckBuffer δ, x ∈ neckClosedTest δ →
+    ∀ v : ℝ, v ∈ Icc (-1 / 2 : ℝ) 0 → ∀ x : Neck.StaticCap.neckBuffer δ, x ∈ Neck.StaticCap.neckClosedTest δ →
       3 / 5 ≤ metricScalarAt (B.metric v) x ∧
-      ∀ w : TangentSpace NeckCylinderModel x,
-        (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x w) ^ 2 ≤
+      ∀ w : TangentSpace Neck.StaticCap.NeckCylinderModel x,
+        (show ℝ from mfderiv Neck.StaticCap.NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : Neck.StaticCap.neckBuffer δ => y.1.2) x w) ^ 2 ≤
           2 * (B.metric v).inner x w w := by
   obtain ⟨η, hη, hbound⟩ := B.derivNorm_le hk
   intro v hv x hx
   have hv' : v ∈ Icc (-1 : ℝ) 0 := ⟨by linarith only [hv.1], hv.2⟩
   have hv1 : v < 1 := hv.2.trans_lt zero_lt_one
-  set gRef := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
-    (neckBuffer δ) with hgRef
+  set gRef := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) v).restrictOpen
+    (Neck.StaticCap.neckBuffer δ) with hgRef
   have hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m (B.metric v) gRef gRef x ≤ η :=
     fun m hm => hbound v hv' x hx m hm
   have hηs : η ≤ 1 / 40000 := hη.le.trans hδ
@@ -685,7 +686,7 @@ theorem IncomingBackwardNeck.band_cyl (B : IncomingBackwardNeck H i neck r) (hk 
     have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
     rw [hdim] at h
     have hR : metricScalarAt gRef x = (1 - v)⁻¹ := by
-      rw [hgRef, metricScalarAt_restrictOpen]
+      rw [hgRef, RicciRestriction.metricScalarAt_restrictOpen]
       exact DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_scalar hv1 x.1
     rw [hR] at h
     have h23 : (2 : ℝ) / 3 ≤ (1 - v)⁻¹ := by
@@ -707,16 +708,16 @@ theorem IncomingBackwardNeck.band_cyl (B : IncomingBackwardNeck H i neck r) (hk 
     rw [mul_pow, Real.sq_sqrt (by linarith only [hηs]), Real.sq_sqrt hA,
       Real.sq_sqrt hB'] at hsq
     have hinner : gRef.inner x w w =
-        2 * (1 - v) * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 w.1 w.1 +
+        2 * (1 - v) * (Geometry.roundMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2)).inner x.1.1 w.1 w.1 +
           w.2 * w.2 := DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner hv1 x.1 w w
-    have hround := metric_inner_self_nonneg (Geometry.roundMetric (E := ThreeSpace) (n := 2))
+    have hround := metric_inner_self_nonneg (Geometry.roundMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (n := 2))
       x.1.1 w.1
     have hlow : w.2 ^ 2 ≤ gRef.inner x w w := by
       rw [hinner]
       nlinarith only [mul_nonneg (by linarith only [hv.2] : (0 : ℝ) ≤ 2 * (1 - v)) hround]
     have hhalf : (1 / 2 : ℝ) * gRef.inner x w w ≤ (B.metric v).inner x w w :=
       (mul_le_mul_of_nonneg_right (by linarith only [hηs]) hA).trans hsq
-    rw [mfderiv_height_apply]
+    rw [Neck.mfderiv_height_apply]
     linarith only [hlow, hhalf]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

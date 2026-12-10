@@ -9,7 +9,7 @@ public section
 open Filter
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v w z
 variable {X : ℕ → Type u} {E : Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -19,7 +19,7 @@ variable {p : ∀ i, X i} {a : E} {q : Y} {b : ∀ i, Z i} {δ : ℕ → ℝ}
 
 theorem exists_controlled_product_limit_of_approximate_products
     (h : PointedGHConverges p q)
-    (f : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) :
     ∃ (W : Type) (m : MetricSpace W), letI := m
       ∃ (w : W) (φ : ℕ → ℕ), StrictMono φ ∧ ProperSpace W ∧ CompleteSpace W ∧
@@ -81,4 +81,4 @@ theorem exists_controlled_product_limit_of_approximate_products
   rw [hB (ψ i) x] at hh
   exact hh
 
-end DifferentialGeometry.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

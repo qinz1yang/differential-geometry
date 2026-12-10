@@ -35,7 +35,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Algebra
 
@@ -58,8 +58,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -132,9 +132,9 @@ theorem holonomy_eq_one_of_orientation
         T.continuousOn.comp_continuous hcurve fun t => by
           rw [T.mem_source]; exact hVsub t.2
       exact (continuous_snd.comp hT).congr fun t => (hcapp t i).symm
-    let _ := DifferentialGeometry.VectorBundle.orientationTopology (V := E) (n := 2)
+    let _ := DifferentialGeometry.Topology.Orientation.VectorBundle.orientationTopology (V := E) (n := 2)
     have hdisc : DiscreteTopology (Orientation ℝ E (Fin 2)) := ⟨rfl⟩
-    have hcc := DifferentialGeometry.VectorBundle.continuous_basis_orientation hdim c hcvec
+    have hcc := DifferentialGeometry.Topology.Orientation.VectorBundle.continuous_basis_orientation hdim c hcvec
     set t₀' : X := ⟨t₀, ht₀X⟩ with ht₀'
     set W : Set X := (fun t => (c t).orientation) ⁻¹' {(c t₀').orientation} with hW
     have hWo : IsOpen W := hcc.isOpen_preimage _ (isOpen_discrete _)
@@ -192,7 +192,7 @@ theorem holonomy_eq_one_of_orientation
     rw [h'] at h0
     exact Module.Ray.ne_neg_self O₀ h0
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 
 set_option autoImplicit false
@@ -202,7 +202,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 theorem holonomyPow_one_left (k : ℤ) : holonomyPow 1 k = 1 := by
   simp [holonomyPow]
@@ -278,8 +278,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -328,7 +328,7 @@ theorem exists_closedGeodesic_cylinderTube_of_orientation [CompleteSpace M]
   · rw [Homeomorph.trans_apply, he]
     rfl
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 
 set_option autoImplicit false
@@ -337,7 +337,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Glue
 
@@ -586,7 +586,7 @@ theorem exists_cylinder_halfBand_product {a : ℝ} (ha : 0 < a) :
 
 end Radial
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 end
 
 set_option autoImplicit false
@@ -596,15 +596,15 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -743,4 +743,4 @@ theorem nonempty_homeomorph_plane_or_cylinder_of_soul [SigmaCompactSpace M] [Com
       hper hinj o hout
     exact Or.inr ⟨F.symm⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

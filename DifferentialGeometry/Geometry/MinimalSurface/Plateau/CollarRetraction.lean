@@ -107,7 +107,7 @@ theorem area_koProj_le [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (hperp : ∀ y (w : TangentSpace 𝓘(ℝ, E) y), mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ y w = 0 →
       G.inner y (X y) w = 0)
     {lo : ℝ} (hlie : ∀ x, lo ≤ ρ x → ρ x ≤ hi → ∀ w : TangentSpace 𝓘(ℝ, E) x,
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → RicciFlow.DeTurck.lieDerivMetric G X x w w ≤ 0)
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0 → DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric G X x w w ≤ 0)
     (hhib' : hi < b) {c : ℝ} (hac : a < c) (hlo : lo ≤ c) {v : C(closedDisk, Ko)} {L : ℝ≥0}
     (hv : ∀ z w, riemannianEDistOf (G.restrictOpen Ko) (v z) (v w) ≤ (L : ℝ≥0∞) * edist z w)
     (hnull : volume ({z : ℂ | ρ (diskExtension (Subtype.val ∘ v) z) = c} ∩
@@ -122,8 +122,8 @@ theorem area_koProj_le [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (fun z w => (riemannianEDistOf_le_restrictOpen G Ko (v z) (v w)).trans (hv z w))
     (fun z => rho_le_of_mem_Ko hKρ Ko hKo (v z)) hnull
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lipschitz_koProj_comp [T3Space N] (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {c : ℝ} (hac : a ≤ c) {v : C(closedDisk, Ko)} {L : ℝ≥0}
     (hv : ∀ z w, riemannianEDistOf (G.restrictOpen Ko) (v z) (v w) ≤ (L : ℝ≥0∞) * edist z w) :

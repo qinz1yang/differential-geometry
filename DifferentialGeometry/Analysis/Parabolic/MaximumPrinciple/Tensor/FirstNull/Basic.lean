@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Operator.TensorQuadraticForm
 
 
 
-open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 
@@ -20,7 +19,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -60,7 +59,7 @@ private theorem fin2_update_one {x : M} (u w : TangentSpace I x) :
   fin_cases i <;> simp [Function.update, vec2]
 
 private def tensor02BilinForm {x : M}
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
+    (A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     LinearMap.BilinForm ℝ (TangentSpace I x) :=
   LinearMap.mk₂ ℝ (fun u w => A (vec2 u w))
     (fun u v w => by
@@ -93,7 +92,7 @@ theorem firstNullKernel_left
         epsilon delta t0 d.t1 d.x1 d.v w = 0 := by
   let Bsec : TwoTensorSecFamily (I := I) (M := M) :=
     tensorBarrierSecFamily (I := I) (M := M) G S epsilon delta t0
-  let A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 d.x1 :=
+  let A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 d.x1 :=
     Bsec d.t1 d.x1
   have ht1_slab : d.t1 ∈ Set.Icc t0 (t0 + delta) :=
     ⟨le_of_lt d.t1_mem.1, d.t1_mem.2⟩
@@ -339,7 +338,7 @@ theorem nablaEval_extDeriv
     {nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3}
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (V : Fin 2 ->
@@ -356,7 +355,7 @@ theorem nablaEval_extDeriv
     rw [hV q]
     fin_cases q <;> simp [vec2, DifferentialGeometry.Geometry.Curvature.vec2]
   have h :=
-    TotalNabla0SRealizes.eval_smooth_slots (I := I)
+    TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots (I := I)
       hreal Y V x
   rw [hslots] at h
   rw [h]
@@ -386,12 +385,12 @@ theorem nabla2Eval_hess_slots
     {du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1}
     {Hess : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y}
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y}
     (hreal1 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (hreal2 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         3 cov nablaB nabla2B)
     (V : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -418,7 +417,7 @@ theorem nabla2Eval_hess_slots
     ∀ U W : TangentSpace I x,
       nabla2B x (metricTraceInput (I := I) U W (vec2 (I := I) v v)) =
         Hess x (vec2 (I := I) U W) := by
-  exact DifferentialGeometry.Geometry.Connection.nabla2_eval_self_eq_hessian
+  exact DifferentialGeometry.Geometry.Operator.nabla2_eval_self_eq_hessian
     hreal1 hreal2 V hV hcovV hkerL hkerR hdu hHess hAreg
 
 theorem nablaEval_zero
@@ -428,7 +427,7 @@ theorem nablaEval_zero
     {nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3}
     (hreal :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B nablaB)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (V : Fin 2 ->

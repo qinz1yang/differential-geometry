@@ -7,7 +7,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Tenso
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -15,10 +14,10 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -26,10 +25,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
@@ -116,17 +113,17 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) 2 2
-            (eigenvectorTensorChartBilinearData (I := I) (M := M)
+            (VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
               g r s i α P₀).uChart
             (chartTargetEuclid (I := I) (M := M) α)
           ≤ ENNReal.ofReal (C * (i.fst.val)⁻¹) *
             ENNReal.ofReal
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
+              ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖ := by
   classical
@@ -213,7 +210,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
       (d := Module.finrank ℝ E) hK_η_compact hΩ_η_open hK_η_in_Ω_η
   obtain ⟨N, hN_pos, h_fderiv_eta⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.exists_grad_bound_of_compactSupport_smooth
+    DifferentialGeometry.Analysis.Sobolev.Approximation.Density.exists_grad_bound_of_compactSupport_smooth
       hη_smooth hη_support
   have hN_nn : 0 ≤ N := hN_pos.le
   have hη_one_on_K_η : ∀ x ∈ K_η, η x = 1 := fun x hx =>
@@ -295,15 +292,15 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
         (Finset.mem_univ i')
     exact h_inner.trans h_outer
   choose Cwp hCwp_nn hCwp_bd using fun k : Fin (Module.finrank ℝ E) =>
-    eigenvectorChartWeakPartial_eLpNorm_le (I := I) (M := M)
+    EnergyBound.eigenvectorChartWeakPartial_eLpNorm_le (I := I) (M := M)
       g r s α P₀ k
   obtain ⟨Cf, hCf_nn, hCf_bd⟩ :=
-    eigenvectorChartRHS_eLpNorm_le_energy (I := I) (M := M)
+    RightHandSide.Chart.eigenvectorChartRHS_eLpNorm_le_energy (I := I) (M := M)
       g r s α P₀
   obtain ⟨Ccomp, hCcomp_nn, hCcomp_bd⟩ :=
-    eLpNorm_tensorL2ChartComponent_le_uniform (I := I) (M := M) g r s α P₀
+    RightHandSide.Chart.eLpNorm_tensorL2ChartComponent_le_uniform (I := I) (M := M) g r s α P₀
   obtain ⟨c_dom, _hc_dom_pos, h_dom_le⟩ :=
-    volume_restrict_compact_le_chartPulledWeightedMeasure (I := I) (M := M)
+    Elliptic.Regularity.ChartBilinear.volume_restrict_compact_le_chartPulledWeightedMeasure (I := I) (M := M)
       (g := g) α hΩ'_compact_closure
       hΩ'_compact_closure.isClosed.measurableSet h_closureΩ'_in_chart
   set c_d : ℝ := ((ENNReal.ofReal c_dom) ^ ((1 / 2 : ℝ≥0∞).toReal)).toReal
@@ -385,34 +382,34 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     rw [hC_def]
     exact add_nonneg (mul_nonneg hK_prom_pos.le hCint_nn) zero_le_one
   refine ⟨C, hC_nn, fun i => ?_⟩
-  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
-    eigenvectorTensorChartBilinearData (I := I) (M := M)
+  set D : VariationalIdentity.TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
+    VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
       g r s i α P₀
     with hD_def
   set vec :=
-    tensorResolventEigenbasisVec (I := I) (M := M)
+    Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i
     with hvec_def
   have hD_f_chart : D.fChart =
-      eigenvectorChartRHS (I := I) (M := M) g r s i α P₀ := rfl
+      RightHandSide.Chart.eigenvectorChartRHS (I := I) (M := M) g r s i α P₀ := rfl
   have hD_weak_partial : ∀ k, D.weakPartial k =
-      eigenvectorChartWeakPartial (I := I) (M := M)
+      ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
         g r s i α P₀ k :=
     fun _ => rfl
   have hD_u_chart : D.uChart =
-      ((tensorL2ChartComponent (I := I) (M := M) g r s vec α P₀ :
+      ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s vec α P₀ :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) := rfl
   set φnorm : ℝ := ‖vec‖ with hφnorm_def
   have hφnorm_nn : 0 ≤ φnorm := norm_nonneg _
   have hφnorm_eq_one : φnorm = 1 := by
     rw [hφnorm_def, hvec_def]
-    exact (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
+    exact (Spectrum.tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
       (g := g) (r := r) (s := s)
       (tensorResolventL2_isCompactOperator (I := I) (M := M)
         g r s)).norm_eq_one i
   have hμ_Ioc : 0 < i.fst.val ∧ i.fst.val ≤ 1 :=
-    tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-      (tensorResolventEigenbasisVec_mem (I := I) (M := M)
+    Spectrum.tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
+      (Spectrum.tensorResolventEigenbasisVec_mem (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
           g r s) i)
       (by
@@ -600,7 +597,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     refine hg_norm.trans ?_
     exact ENNReal.ofReal_le_ofReal (by rw [← hDATA_def]; exact h_real_le)
   obtain ⟨h_uChart_memW1p, h_wp_memW1p⟩ :=
-    tensorChartBilinear_chartComponent_and_weakPartials_memW1p
+    IteratedRegularity.tensorChartBilinear_chartComponent_and_weakPartials_memW1p
       (g := g) (α := α) D
       hΩ''_open hΩ''_compact_closure hR₀_pos h_room
   have h_uChart_memWkp_two_Ω'' :
@@ -727,7 +724,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
         y ∉ chartPouKernel (I := I) (M := M) α →
           D.uChart y = 0 := by
       rw [hD_u_chart]
-      exact tensorL2ChartComponent_ae_zero_off_chartPouKernel
+      exact EnergyBound.tensorL2ChartComponent_ae_zero_off_chartPouKernel
         (I := I) (M := M) g r s vec α P₀
     have hV_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α \
         chartPouKernel (I := I) (M := M) α) :=
@@ -774,9 +771,9 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     _ = ENNReal.ofReal (C * (i.fst.val)⁻¹) * ENNReal.ofReal φnorm := by
         rw [← ENNReal.ofReal_mul (mul_nonneg hC_nn hμinv_pos.le)]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component
 
 end

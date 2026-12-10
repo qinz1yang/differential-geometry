@@ -11,7 +11,6 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
@@ -22,12 +21,12 @@ universe u
 def p6CoarseC (η : ℝ) : ℝ :=
   if h : 0 < η ∧ η < 1 / 11 then
     Classical.choose
-      ((Classical.choose_spec ObservedHistory.ancientWitness_decoupled.{u}).2 η h.1 h.2)
+      ((Classical.choose_spec EventData.ObservedHistory.ancientWitness_decoupled.{u}).2 η h.1 h.2)
   else 1
 
 theorem p6CoarseC_eq {η : ℝ} (h : 0 < η ∧ η < 1 / 11) :
     p6CoarseC.{u} η = Classical.choose
-      ((Classical.choose_spec ObservedHistory.ancientWitness_decoupled.{u}).2 η h.1 h.2) := by
+      ((Classical.choose_spec EventData.ObservedHistory.ancientWitness_decoupled.{u}).2 η h.1 h.2) := by
   unfold p6CoarseC
   rw [dite_eq_left h]
 
@@ -35,33 +34,33 @@ theorem one_le_p6CoarseC (η : ℝ) : 1 ≤ p6CoarseC.{u} η := by
   by_cases h : 0 < η ∧ η < 1 / 11
   · rw [p6CoarseC_eq h]
     exact (Classical.choose_spec
-      ((Classical.choose_spec ObservedHistory.ancientWitness_decoupled.{u}).2 η h.1 h.2)).1
+      ((Classical.choose_spec EventData.ObservedHistory.ancientWitness_decoupled.{u}).2 η h.1 h.2)).1
   · unfold p6CoarseC
     rw [dite_eq_right h]
 
 def p6CapCs (η : ℝ) : ℝ :=
   if h : 0 < η ∧ η < 1 / 11 then
     Classical.choose
-      (MetricCutCapEvent.PresentedStaticCap.exists_capWitness_of_standardClose.{u} h.1 h.2)
+      (EventData.MetricCutCapEvent.PresentedStaticCap.exists_capWitness_of_standardClose.{u} h.1 h.2)
   else 1
 
 theorem p6CapCs_spec {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 1 ≤ p6CapCs.{u} ε ∧ 0 < εcap ∧
-    ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
-      {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    ∀ {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+      {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m →
       ∀ C1 C2 : ℝ, p6CapCs.{u} ε ≤ C1 → p6CapCs.{u} ε ≤ C2 → ∀ x : Topology.Manifold.ThreeBall,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.inclusion (S.witness.cap x)),
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.inclusion (S.witness.cap x)),
         W.capTubeHasNeckChart ε := by
   unfold p6CapCs
   rw [dite_eq_left ⟨hε, hε'⟩]
   exact Classical.choose_spec
-    (MetricCutCapEvent.PresentedStaticCap.exists_capWitness_of_standardClose.{u} hε hε')
+    (EventData.MetricCutCapEvent.PresentedStaticCap.exists_capWitness_of_standardClose.{u} hε hε')
 
 def p6FineEta (η : ℝ) : ℝ :=
   min (η / 2) (min (Geometry.Neck.neckModelTolerance (η / 2) / 13000)
-    (Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈η⁻¹⌉₊))
+    (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ⌈η⁻¹⌉₊))
 
 theorem p6FineEta_pos {η : ℝ} (hη : 0 < η) : 0 < p6FineEta η :=
   lt_min (by linarith) (lt_min (div_pos (Geometry.Neck.neckModelTolerance_pos (by linarith)) (by norm_num))
@@ -75,13 +74,13 @@ def p6FineC (η : ℝ) : ℝ :=
     (max (p6CapCs.{u} (p6FineEta η)) (capCollarCs.{u} η))
 
 def p6BadC (Γ : ClosedBirthConstants) : ℝ :=
-  max (p6FineC.{u} Γ.epsilon) (max (surgeryFirstCeiling.{u} Γ) (surgerySecondCeiling.{u} Γ))
+  max (p6FineC.{u} Γ.epsilon) (max (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ) (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ))
 
 def firstClosedTermCeiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) : ℝ :=
-  max (surgeryFirstCeiling.{u} Γ) (X Γ)
+  max (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ) (X Γ)
 
 def secondClosedTermCeiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) : ℝ :=
-  max (surgerySecondCeiling.{u} Γ) (X Γ)
+  max (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ) (X Γ)
 
 def firstStandardAdditionalCeiling (Γ : ClosedBirthConstants) : ℝ :=
   max (p6CoarseC.{u} Γ.epsilon)
@@ -120,11 +119,11 @@ theorem smallEtaCeiling_mul_le_secondStandardAdditionalCeiling (Γ : ClosedBirth
   linarith
 
 theorem first_ceiling_le_first_closed_term_ceiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
-    surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} X Γ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} X Γ :=
   le_max_left _ _
 
 theorem second_ceiling_le_second_closed_term_ceiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
-    surgerySecondCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} X Γ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} X Γ :=
   le_max_left _ _
 
 theorem X_le (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
@@ -137,19 +136,19 @@ theorem additional_term_le_second_closed_term_ceiling (X : ClosedBirthConstants 
 
 theorem oldC1_le (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     max Γ.C1s Γ.Cbirth ≤ firstClosedTermCeiling.{u} X Γ :=
-  (Surgery.oldC1_le.{u} Γ).trans (first_ceiling_le_first_closed_term_ceiling X Γ)
+  (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.oldC1_le.{u} Γ).trans (first_ceiling_le_first_closed_term_ceiling X Γ)
 
 theorem oldC2_le (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ)) ≤ secondClosedTermCeiling.{u} X Γ :=
-  (Surgery.oldC2_le.{u} Γ).trans (second_ceiling_le_second_closed_term_ceiling X Γ)
+  (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.oldC2_le.{u} Γ).trans (second_ceiling_le_second_closed_term_ceiling X Γ)
 
 theorem one_le_firstClosedTermCeiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     1 ≤ firstClosedTermCeiling.{u} X Γ :=
-  (one_le_first_ceiling.{u} Γ).trans (first_ceiling_le_first_closed_term_ceiling X Γ)
+  (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.one_le_first_ceiling.{u} Γ).trans (first_ceiling_le_first_closed_term_ceiling X Γ)
 
 theorem one_le_secondClosedTermCeiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     1 ≤ secondClosedTermCeiling.{u} X Γ :=
-  (one_le_second_ceiling.{u} Γ).trans (second_ceiling_le_second_closed_term_ceiling X Γ)
+  (DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.one_le_second_ceiling.{u} Γ).trans (second_ceiling_le_second_closed_term_ceiling X Γ)
 
 theorem coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard (Γ : ClosedBirthConstants) :
     p6CoarseC.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ :=
@@ -196,11 +195,11 @@ theorem epsilon_mem (Γ : ClosedBirthConstants) : 0 < Γ.epsilon ∧ Γ.epsilon 
 
 theorem exists_cap_witness_at_canonical_ceiling (Γ : ClosedBirthConstants) :
     ∃ (Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 0 < εcap ∧
-    ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
-      {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    ∀ {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+      {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m → ∀ x : Topology.Manifold.ThreeBall,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric Γ.epsilon
           (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)
           (S.inclusion (S.witness.cap x)),
         W.capTubeHasNeckChart Γ.epsilon := by

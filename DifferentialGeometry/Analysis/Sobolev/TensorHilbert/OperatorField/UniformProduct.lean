@@ -31,17 +31,17 @@ public section
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -58,11 +58,11 @@ theorem operatorFieldApply_tame
         0 ≤ A →
         (∀ i, i ≤ n → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-            ((iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ A ^ 2) →
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ A ^ 2) →
         ∀ W : SmoothCcTensor g 0 b,
-          ‖ccTensorToHs (I := I) (M := M) g c (n : ℝ)
-              (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
-            C * A * ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (n : ℝ)
+              (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
+            C * A * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
   classical
   obtain ⟨C0, hC0, hC0bound⟩ :=
     DifferentialGeometry.Analysis.Spectral.app_hs_const
@@ -76,7 +76,7 @@ theorem operatorFieldApply_tame
   have hB_nn : ∀ i, i ≤ n → 0 ≤ B i := fun _ _ => sq_nonneg A
   have hB : ∀ i, i ≤ n → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-        ((iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i := by
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i := by
     intro i hi x
     exact hPhi i hi x
   have hbound := hC0bound Φ B hB_nn hB W
@@ -89,11 +89,11 @@ theorem operatorFieldApply_tame
         Real.sqrt ((n + 1 : ℕ) : ℝ) * A := by
     rw [Real.sqrt_mul (Nat.cast_nonneg (n + 1)), Real.sqrt_sq hA]
   calc
-    ‖ccTensorToHs (I := I) (M := M) g c (n : ℝ)
-        (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (n : ℝ)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
         C0 * Real.sqrt (∑ i ∈ Finset.range (n + 1), B i) *
-          ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := hbound
-    _ = C * A * ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := hbound
+    _ = C * A * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
       rw [hsum, hsqrt]
       dsimp only [C]
       ring
@@ -132,18 +132,18 @@ theorem operatorFieldApplication_grad_uniform
           (V : SmoothCcTensor g 0 (s + 1)) (A B : ℝ),
           0 ≤ A → 0 ≤ B →
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2) ≤ A ^ 2 →
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2) ≤ A ^ 2 →
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2) ≤ B ^ 2 →
-          ‖operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
-              (covGrad (I := I) (M := M) g (s + 2) c Φ)
-              (covGrad (I := I) (M := M) g 0 (s + 1) V)‖ ≤
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2) ≤ B ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g (s + 2) c Φ)
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g 0 (s + 1) V)‖ ≤
             C * A * B := by
   obtain ⟨CS, hCS, hMorS⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ (s + 2) c
   obtain ⟨CT, hCT, hMorT⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ 0 (s + 1)
   let Cg : ℝ := gridRSClassC (E := E) (I := I) (M := M) gBase Λ 2 *
     (CT ^ 2 + CS ^ 2)
@@ -158,23 +158,23 @@ theorem operatorFieldApplication_grad_uniform
         (V : SmoothCcTensor g 0 (s + 1)) (A B : ℝ),
         0 ≤ A → 0 ≤ B →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2) ≤ A ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2) ≤ A ^ 2 →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2) ≤ B ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2) ≤ B ^ 2 →
         MeasureTheory.Integrable
             (fun x => ∑ i ∈ Finset.range 3,
               riemannianFiberNormSq (I := I) (M := M) g (s + 2) (c + i) x
-                  ((iteratedCovGrad (I := I) g (s + 2) c i Φ).toSection x) *
+                  ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) c i Φ).toSection x) *
                 ∑ l ∈ Finset.range (3 - i),
                   riemannianFiberNormSq (I := I) (M := M) g 0 ((s + 1) + l) x
-                    ((iteratedCovGrad (I := I) g 0 (s + 1) l V).toSection x))
+                    ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 (s + 1) l V).toSection x))
             (riemannianVolumeMeasure (I := I) (M := M) g) ∧
           (∫ x, (∑ i ∈ Finset.range 3,
               riemannianFiberNormSq (I := I) (M := M) g (s + 2) (c + i) x
-                  ((iteratedCovGrad (I := I) g (s + 2) c i Φ).toSection x) *
+                  ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) c i Φ).toSection x) *
                 ∑ l ∈ Finset.range (3 - i),
                   riemannianFiberNormSq (I := I) (M := M) g 0 ((s + 1) + l) x
-                    ((iteratedCovGrad (I := I) g 0 (s + 1) l V).toSection x))
+                    ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 (s + 1) l V).toSection x))
               ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
             Cg * A ^ 2 * B ^ 2 := by
     intro g hEq hjet1 hjet2 Φ V A B hA hB hΦjet hVjet
@@ -185,7 +185,7 @@ theorem operatorFieldApplication_grad_uniform
       calc
         riemannianFiberNormSq (I := I) (M := M) g (s + 2) c x (Φ.toSection x)
             ≤ CS ^ 2 * ∑ j ∈ Finset.range 3,
-                ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2 :=
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2 :=
           hMorS g hEq hjet1 hjet2 Φ x
         _ ≤ CS ^ 2 * A ^ 2 := mul_le_mul_of_nonneg_left hΦjet (sq_nonneg _)
         _ = (CS * A) ^ 2 := by ring
@@ -196,7 +196,7 @@ theorem operatorFieldApplication_grad_uniform
       calc
         riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x (V.toSection x)
             ≤ CT ^ 2 * ∑ j ∈ Finset.range 3,
-                ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2 :=
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2 :=
           hMorT g hEq hjet1 hjet2 V x
         _ ≤ CT ^ 2 * B ^ 2 := mul_le_mul_of_nonneg_left hVjet (sq_nonneg _)
         _ = (CT * B) ^ 2 := by ring
@@ -209,9 +209,9 @@ theorem operatorFieldApplication_grad_uniform
     · exact gridRSClassC_nonneg (E := E) (I := I) (M := M) gBase Λ 2
     · exact grid_rs_const_le (I := I) (M := M) gBase g hEq 2
     · exact Finset.sum_nonneg (fun j _ => sq_nonneg
-        ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖)
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (s + 2) c j Φ‖)
     · exact Finset.sum_nonneg (fun j _ => sq_nonneg
-        ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖)
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 (s + 1) j V‖)
     · exact hΦjet
     · exact hVjet
   refine ⟨Real.sqrt Cg, Real.sqrt_nonneg _, ?_⟩
@@ -261,12 +261,12 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
             riemannianFiberNormSq (I := I) (M := M) g p r x
               (W.toSection x) ≤ B ^ 2) →
           (∑ j ∈ Finset.range 4,
-            ‖iteratedCovGrad (I := I) g p c j
-              (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c j
+              (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
             C * (B ^ 2 * ∑ j ∈ Finset.range 4,
-                ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 +
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 +
               A ^ 2 * ∑ j ∈ Finset.range 4,
-                ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) := by
+                ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) := by
   classical
   let D : ℝ := ∑ i ∈ Finset.range 4, operatorFieldApplicationGdiag (E := E) i
   let Cg : ℝ := gridRSClassC (E := E) (I := I) (M := M) gBase Λ 3
@@ -283,10 +283,10 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
   let grid : M → ℝ := fun x =>
     ∑ n ∈ Finset.range 4,
       riemannianFiberNormSq (I := I) (M := M) g r (c + n) x
-          ((iteratedCovGrad (I := I) g r c n Φ).toSection x) *
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c n Φ).toSection x) *
         ∑ l ∈ Finset.range (4 - n),
           riemannianFiberNormSq (I := I) (M := M) g p (r + l) x
-            ((iteratedCovGrad (I := I) g p r l W).toSection x)
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r l W).toSection x)
   obtain ⟨hgridInt, hgridBd⟩ :=
     (grid_rs_bound (I := I) (M := M) g r p c r 3).2
       Φ W A B hA hB hΦpt hWpt
@@ -294,9 +294,9 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
     simpa only [grid] using hgridInt
   let SΦ : ℝ := ∑ j ∈ Finset.range 4,
-    ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2
   let SW : ℝ := ∑ j ∈ Finset.range 4,
-    ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2
   have hinner : 0 ≤ B ^ 2 * SΦ + A ^ 2 * SW := by
     exact add_nonneg
       (mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun j _ => sq_nonneg _))
@@ -314,15 +314,15 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
             grid_rs_const_le (I := I) (M := M) gBase g hEq 3)
           hinner
   have hterm : ∀ i ∈ Finset.range 4,
-      ‖iteratedCovGrad (I := I) g p c i
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c i
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 ≤
         operatorFieldApplicationGdiag (E := E) i *
           ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     intro i hi
     have hpoint : ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g p (c + i) x
-            ((iteratedCovGrad (I := I) g p c i
-              (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)).toSection x) ≤
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c i
+              (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)).toSection x) ≤
           operatorFieldApplicationGdiag (E := E) i * grid x := by
       intro x
       refine (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
@@ -331,18 +331,18 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
       simpa only [grid] using
         (triGrid4_le
           (fun n => riemannianFiberNormSq (I := I) (M := M) g r (c + n) x
-            ((iteratedCovGrad (I := I) g r c n Φ).toSection x))
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c n Φ).toSection x))
           (fun l => riemannianFiberNormSq (I := I) (M := M) g p (r + l) x
-            ((iteratedCovGrad (I := I) g p r l W).toSection x))
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r l W).toSection x))
           (fun n => riemannianFiberNormSq_nonneg
             (I := I) (M := M) g r (c + n) x _)
           (fun l => riemannianFiberNormSq_nonneg
             (I := I) (M := M) g p (r + l) x _)
           (Finset.mem_range.mp hi))
-    have hkey := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+    have hkey := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
       (I := I) (M := M) g p (c + i)
-      (iteratedCovGrad (I := I) g p c i
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W))
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c i
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W))
       (fun x => operatorFieldApplicationGdiag (E := E) i * grid x)
       (hgridInt'.const_mul (operatorFieldApplicationGdiag (E := E) i)) hpoint
     calc
@@ -353,8 +353,8 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
         rw [MeasureTheory.integral_const_mul]
   calc
     (∑ i ∈ Finset.range 4,
-        ‖iteratedCovGrad (I := I) g p c i
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c i
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
         ∑ i ∈ Finset.range 4, operatorFieldApplicationGdiag (E := E) i *
           ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
       Finset.sum_le_sum hterm
@@ -368,9 +368,9 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
       dsimp only [C]
       ring
     _ = C * (B ^ 2 * ∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 +
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 +
         A ^ 2 * ∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) := rfl
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) := rfl
 
 theorem operatorFieldComposition_h1_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -384,20 +384,20 @@ theorem operatorFieldComposition_h1_uniform_bound
         ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
           0 ≤ A → 0 ≤ B →
           (∑ j ∈ Finset.range 2,
-            ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
-          ‖(⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
+          ‖(⟨DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
               SmoothCcTensorH1 g p c)‖ ≤ C * A * B := by
   classical
   obtain ⟨Cpt, hCpt, hpt⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ p r
   obtain ⟨CΦ, hCΦ, hΦ6⟩ :=
-    DifferentialGeometry.RicciFlow.h1Lp6RS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.h1Lp6RS_uniform
       (I := I) (M := M) hDim gBase hΛ r c
   obtain ⟨CG6, hCG6, hG6⟩ :=
-    DifferentialGeometry.RicciFlow.h1Lp6RS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.h1Lp6RS_uniform
       (I := I) (M := M) hDim gBase hΛ p (r + 1)
   obtain ⟨CV, hCV, h63⟩ :=
     DifferentialGeometry.Analysis.Spectral.fiber_lp_three_le_uniform_constant_mul_lp_six
@@ -413,7 +413,7 @@ theorem operatorFieldComposition_h1_uniform_bound
     positivity, ?_⟩
   intro g hEq hjet1 hjet2 Φ W A B hA hB hΦjet hWjet
   have hΦ6' : ∀ S : SmoothCcTensorH1 g r c,
-      lpNorm (fiberLpFun g r c S.toCcTensor) 6
+      lpNorm (Integration.L2.Tensor.FiberNormProduct.fiberLpFun g r c S.toCcTensor) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CΦ * ‖S‖ := by
     intro S
     change lpNorm (fun x => Real.sqrt
@@ -422,11 +422,11 @@ theorem operatorFieldComposition_h1_uniform_bound
       (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CΦ * ‖S‖
     exact hΦ6 g hEq hjet1 S
   have hG3 : ∀ S : SmoothCcTensorH1 g p (r + 1),
-      lpNorm (fiberLpFun g p (r + 1) S.toCcTensor) 3
+      lpNorm (Integration.L2.Tensor.FiberNormProduct.fiberLpFun g p (r + 1) S.toCcTensor) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CG3 * ‖S‖ := by
     intro S
     calc
-      _ ≤ CV * lpNorm (fiberLpFun g p (r + 1) S.toCcTensor) 6
+      _ ≤ CV * lpNorm (Integration.L2.Tensor.FiberNormProduct.fiberLpFun g p (r + 1) S.toCcTensor) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) :=
         h63 g hEq p (r + 1) S.toCcTensor
       _ ≤ CV * (CG6 * ‖S‖) := by
@@ -456,20 +456,20 @@ theorem operatorFieldComposition_h2_uniform_bound
         ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
           0 ≤ A → 0 ≤ B →
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
           (∑ j ∈ Finset.range 2,
-            ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
-          ‖(⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
+          ‖(⟨DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
               SmoothCcTensorH1 g p c)‖ ≤ C * A * B := by
   classical
   obtain ⟨Cpt, hCpt, hpt⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ r c
   obtain ⟨CG, hCG, hG6⟩ :=
-    DifferentialGeometry.RicciFlow.h1Lp6RS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.h1Lp6RS_uniform
       (I := I) (M := M) hDim gBase hΛ r (c + 1)
   obtain ⟨CW, hCW, hW6⟩ :=
-    DifferentialGeometry.RicciFlow.h1Lp6RS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.h1Lp6RS_uniform
       (I := I) (M := M) hDim gBase hΛ p r
   obtain ⟨CV, hCV, h63⟩ :=
     DifferentialGeometry.Analysis.Spectral.fiber_lp_three_le_uniform_constant_mul_lp_six
@@ -485,7 +485,7 @@ theorem operatorFieldComposition_h2_uniform_bound
     positivity, ?_⟩
   intro g hEq hjet1 hjet2 Φ W A B hA hB hΦjet hWjet
   have hG6' : ∀ S : SmoothCcTensorH1 g r (c + 1),
-      lpNorm (fiberLpFun g r (c + 1) S.toCcTensor) 6
+      lpNorm (Integration.L2.Tensor.FiberNormProduct.fiberLpFun g r (c + 1) S.toCcTensor) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CG * ‖S‖ := by
     intro S
     change lpNorm (fun x => Real.sqrt
@@ -494,11 +494,11 @@ theorem operatorFieldComposition_h2_uniform_bound
       (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CG * ‖S‖
     exact hG6 g hEq hjet1 S
   have hW3 : ∀ S : SmoothCcTensorH1 g p r,
-      lpNorm (fiberLpFun g p r S.toCcTensor) 3
+      lpNorm (Integration.L2.Tensor.FiberNormProduct.fiberLpFun g p r S.toCcTensor) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CW3 * ‖S‖ := by
     intro S
     calc
-      _ ≤ CV * lpNorm (fiberLpFun g p r S.toCcTensor) 6
+      _ ≤ CV * lpNorm (Integration.L2.Tensor.FiberNormProduct.fiberLpFun g p r S.toCcTensor) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) :=
         h63 g hEq p r S.toCcTensor
       _ ≤ CV * (CW * ‖S‖) := by
@@ -552,16 +552,16 @@ theorem operatorFieldComposition_h2_h2_to_h2_uniform_bound
         ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
           0 ≤ A → 0 ≤ B →
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c j Φ‖ ^ 2) ≤ A ^ 2 →
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r j W‖ ^ 2) ≤ B ^ 2 →
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g p c j
-              (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c j
+              (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
             (C * A * B) ^ 2 := by
   classical
   obtain ⟨Cg, hCg, hgrid⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.grid_rs_uniform
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.grid_rs_uniform
       (I := I) (M := M) hDim gBase hΛ r p c r
   let D : ℝ := ∑ i ∈ Finset.range 3, operatorFieldApplicationGdiag (E := E) i
   have hD : 0 ≤ D := by
@@ -577,25 +577,25 @@ theorem operatorFieldComposition_h2_h2_to_h2_uniform_bound
   let grid : M → ℝ := fun x =>
     ∑ n ∈ Finset.range 3,
       riemannianFiberNormSq (I := I) (M := M) g r (c + n) x
-          ((iteratedCovGrad (I := I) g r c n Φ).toSection x) *
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c n Φ).toSection x) *
         ∑ l ∈ Finset.range (3 - n),
           riemannianFiberNormSq (I := I) (M := M) g p (r + l) x
-            ((iteratedCovGrad (I := I) g p r l W).toSection x)
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r l W).toSection x)
   obtain ⟨hgridInt, hgridBd⟩ :=
     hgrid g hEq hjet1 hjet2 Φ W A B hA hB hΦ hW
   have hgridInt' : Integrable grid
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
     simpa only [grid] using hgridInt
   have hterm : ∀ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g p c i
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c i
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 ≤
         operatorFieldApplicationGdiag (E := E) i *
           ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     intro i hi
     have hpoint : ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g p (c + i) x
-            ((iteratedCovGrad (I := I) g p c i
-              (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)).toSection x) ≤
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c i
+              (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)).toSection x) ≤
           operatorFieldApplicationGdiag (E := E) i * grid x := by
       intro x
       refine (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
@@ -604,18 +604,18 @@ theorem operatorFieldComposition_h2_h2_to_h2_uniform_bound
       simpa only [grid] using
         (triGrid_le
           (fun n => riemannianFiberNormSq (I := I) (M := M) g r (c + n) x
-            ((iteratedCovGrad (I := I) g r c n Φ).toSection x))
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r c n Φ).toSection x))
           (fun l => riemannianFiberNormSq (I := I) (M := M) g p (r + l) x
-            ((iteratedCovGrad (I := I) g p r l W).toSection x))
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p r l W).toSection x))
           (fun n => riemannianFiberNormSq_nonneg
             (I := I) (M := M) g r (c + n) x _)
           (fun l => riemannianFiberNormSq_nonneg
             (I := I) (M := M) g p (r + l) x _)
           (Finset.mem_range.mp hi))
-    have hkey := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+    have hkey := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
       (I := I) (M := M) g p (c + i)
-      (iteratedCovGrad (I := I) g p c i
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W))
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c i
+        (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W))
       (fun x => operatorFieldApplicationGdiag (E := E) i * grid x)
       (hgridInt'.const_mul (operatorFieldApplicationGdiag (E := E) i)) hpoint
     calc
@@ -626,8 +626,8 @@ theorem operatorFieldComposition_h2_h2_to_h2_uniform_bound
         rw [MeasureTheory.integral_const_mul]
   calc
     (∑ i ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g p c i
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g p c i
+          (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
         ∑ i ∈ Finset.range 3, operatorFieldApplicationGdiag (E := E) i *
           ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
       Finset.sum_le_sum hterm

@@ -12,8 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 open _root_.Bundle Filter MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH

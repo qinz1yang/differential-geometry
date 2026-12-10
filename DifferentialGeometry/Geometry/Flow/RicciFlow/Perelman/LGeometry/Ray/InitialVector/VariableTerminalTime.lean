@@ -18,7 +18,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
 
 universe u uE uH
 
@@ -29,15 +29,15 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E]
   [SigmaCompactSpace M] [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lRegularizedInitialVector_inner_le_of_action_bound
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) (B eps C R A Cp : Real)
     (hB : 0 < B) (hepsB : eps ≤ B) (hBR : B ≤ R) (hC : 0 ≤ C)
@@ -84,11 +84,11 @@ private theorem lRegularizedInitialVector_inner_le_of_action_bound
   · intro s hs
     simpa only [alpha, lRegularizedSpeedSq] using
       hgrad (T - s ^ 2) (hback s hs) (alpha s)
-        (lVelocity (I := I) alpha s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
   · intro s hs
     simpa only [alpha, lRegularizedSpeedSq] using
       hric (T - s ^ 2) (hback s hs) (alpha s)
-        (lVelocity (I := I) alpha s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
   · exact hkinLe
 
 omit [InnerProductSpace Real E]
@@ -131,7 +131,7 @@ private theorem isBounded_range_of_metric_inner_le
 omit [InnerProductSpace Real E]
   [SigmaCompactSpace M] in
 theorem isBounded_range_initialVector_of_lRegularizedAction_le
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (Z : Nat → TangentSpace I x) (B : Nat → Real)
     (eps R A : Real) (heps : 0 < eps)

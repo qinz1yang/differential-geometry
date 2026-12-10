@@ -5,16 +5,15 @@ public import DifferentialGeometry.Analysis.Calculus.SeparationConstants
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -32,10 +31,10 @@ theorem neck_scale_separated_of_small_coefficient {θ₀ η R s Qb cs age : ℝ}
   have h4 : 2 * (2 * (Qb * R)) = 4 * Qb * R := by ring
   exact ⟨h.1, by simpa only [h4] using h.2⟩
 
-theorem eventually_neck_scale_separated_of_small_coefficient {K : ℕ → RetainedCoreHistory.{u}}
-    {j : ∀ n, Fin (K n).eventCount} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem eventually_neck_scale_separated_of_small_coefficient {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
+    {j : ∀ n, Fin (K n).eventCount} {T₀ : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
     {t R : ℕ → ℝ} {θ₀ Cg : ℝ} {Ctime' : ℝ≥0} (hθ₀ : 0 < θ₀) (hθ1 : θ₀ ≤ 1)
     (hSN : ∀ η : ℝ, 0 < η → ∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount)
       (hi : T₀ n ≤ (K n).time i.succ) (b : ((K n).toHistory.event i).RetainedBoundaryIndex),
@@ -70,10 +69,10 @@ theorem eventually_neck_scale_separated_of_small_coefficient {K : ℕ → Retain
   exact neck_scale_separated_of_small_coefficient hθ₀ hθ1 ((recordsK n i hi).static b).neck.scale_pos hQb hη4
     hηT hage (hn i hi b hl)
 
-theorem eventually_neck_scale_separated_of_smallness {K : ℕ → RetainedCoreHistory.{u}}
-    {j : ∀ n, Fin (K n).eventCount} {T₀ Q : ℕ → ℝ} {p : ℕ → CutoffParameters}
+theorem eventually_neck_scale_separated_of_smallness {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
+    {j : ∀ n, Fin (K n).eventCount} {T₀ Q : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)}
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n)}
     {t Tn r R ρn : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htT : ∀ n, t n ≤ Tn n)
     (hhalf : ∀ n, Tn n - r n ^ 2 / 2 ≤ t n) (htime : ∀ n, 2 * r n ^ 2 < Tn n)
@@ -97,4 +96,4 @@ theorem eventually_neck_scale_separated_of_smallness {K : ℕ → RetainedCoreHi
   eventually_neck_scale_separated_of_small_coefficient hθ₀ hθ1 fun _ hη =>
     sepK_eventually_of_smallAtTn hjt htT hhalf htime hRpos hsel4 hTn0 hscaleK hδ hsm hη
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

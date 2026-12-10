@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open scoped ContDiff Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Normal
 
 namespace DifferentialGeometry.Geometry
 

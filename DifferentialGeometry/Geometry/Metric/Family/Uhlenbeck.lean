@@ -92,7 +92,7 @@ end ODE
 
 section Metric
 
-open Geometry.Operator
+open DifferentialGeometry.Geometry.Metric
 
 variable [FiniteDimensional ℝ E]
 

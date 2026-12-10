@@ -12,16 +12,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Model
 
@@ -62,10 +60,10 @@ theorem edge_pp_point (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * �
     ∀ q, cgpProjMap L Z (cgpEdgeProjectionTags L Z) q = cgpProjMap L Z (cgpEdgeProjectionTags L Z) p →
       ∀ a : RetainedMarkerIndex L, ρ (cgpMarkerCentre L a) < ρ q / 5 →
         LinearMap.range (fderiv ℝ (egpModelGraph L Z j.1 sgn c) (L.edge.coord j.1 p) :
-            ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ≤
+            ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) ≤
           LinearMap.ker ((blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (cgpMarkerTag L Z a) :
-            BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ) :
-              BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →ₗ[ℝ] ℝ) := by
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ) :
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →ₗ[ℝ] ℝ) := by
   intro q hq a ha
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have h1 := edge_witness_scale L Z hΔ hΛ hsmall j hp hη ht hq
@@ -138,12 +136,12 @@ theorem edge_test_pp {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ →
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        ∃ plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
             Module.finrank ℝ (plane x) = gafStageDim 1 ∧
               plane x ≤ gafStageQ P.toLocalChartFamily P.zero 1) ∧
-          (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+          (∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1,
               cgpProjMap P.toLocalChartFamily P.zero
                 (gafStageTags P.toLocalChartFamily P.zero 1) (sel x) = x) →
@@ -151,7 +149,7 @@ theorem edge_test_pp {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
               hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 1 ∩
                   ball x (Sg * ρ (sel x) / Γ))
                 ((AffineSubspace.mk' x (plane x) :
-                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball x (Sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (Sg * ρ (sel x)))) ∧
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∃ i ∈ P.edge.centres,
             ∀ q : X,
@@ -182,8 +180,8 @@ theorem edge_test_pp {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
               plane x ≤ LinearMap.ker ((blockMarkerCLM
                 (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
                 (cgpMarkerTag P.toLocalChartFamily P.zero a) :
-                  BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-                BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
+                  DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+                DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   refine exists_thresholds_imp (edge_cloud_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin) ?_
   intro Lc η₀ hLc hη₀ hrow
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
@@ -213,11 +211,11 @@ theorem edge_test_pp {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
     have ht8 : cgpHeight P.toLocalChartFamily p ≤ 8 * Δ := htp.trans h78
     refine ⟨LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn c)
         (P.edge.coord j.1 p) : ℝ →ₗ[ℝ]
-          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), ⟨?_, ?_⟩, ?_,
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), ⟨?_, ?_⟩, ?_,
       ⟨j.1, hj, ?_⟩, edge_pp_point P.toLocalChartFamily P.zero hΔ hΛ hLΛ j sgn c hp hηp htp⟩
     · exact DifferentialGeometry.Analysis.finrank_range_fderiv_eq_one_of_norm_le _ _ (hlow _)
     · classical
-      exact range_fderiv_le_range_blockRestrict _ _ hQ2 _
+      exact DifferentialGeometry.Geometry.Metric.range_fderiv_le_range_blockRestrict _ _ hQ2 _
     · intro sel hsel
       have hpx : cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) p ∈
           gafCloudEnlarged P.toLocalChartFamily P.zero 1 :=

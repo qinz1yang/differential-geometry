@@ -61,11 +61,11 @@ theorem componentwiseStandardFactor_of_isEmpty (D : ClosedOrientedManifold.{u} 3
 namespace SphericalSpaceFormGroup
 
 private theorem sphereDiffeo_one :
-    DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
         (1 : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)) =
       Diffeomorph.refl (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞ := by
   ext x
-  simp [DifferentialGeometry.Geometry.sphereDiffeo_coe]
+  simp [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
 
 protected def trivial : SphericalSpaceFormGroup where
   group := ⊥

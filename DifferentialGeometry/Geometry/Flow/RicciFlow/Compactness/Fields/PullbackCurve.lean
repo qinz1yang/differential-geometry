@@ -7,12 +7,12 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 
-open DifferentialGeometry.RicciFlow.Perelman (lVelocity)
+open DifferentialGeometry.Geometry.Metric.Defs (lVelocity)
 
 universe u uE uH
 
@@ -23,7 +23,7 @@ variable {I : ModelWithCorners Real E H}
 
 theorem SourceDomainMetricData.pullbackMetric_inner_lVelocity
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
     {Phi : PointedCGHMaps (I := I) X P subseq} {k : Nat}
     (D : SourceDomainMetricData (I := I) Phi k)
@@ -112,10 +112,10 @@ theorem SourceDomainMetricData.pullbackMetric_inner_lVelocity
 
 theorem PointedCGHMaps.sourceMetric_inner_lVelocity
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
     (Phi : PointedCGHMaps (I := I) X P subseq)
-    (hsrc : SourceIsSigmaCompact Phi)
+    (hsrc : Fields.SourceIsSigmaCompact Phi)
     (k : Nat) (t : Real) (alpha : Real → P.M) (s : Real)
     (hs : let : TopologicalSpace P.M := P.topology
       alpha s ∈ Phi.source k)
@@ -146,7 +146,7 @@ theorem PointedCGHMaps.sourceMetric_inner_lVelocity
       (X.term (subseq k)).smooth
     let : SigmaCompactSpace (X.term (subseq k)).M :=
       (X.term (subseq k)).sigmaCompact
-    (sourceMetric (I := I) Phi k t).inner ⟨alpha s, hs⟩
+    (Fields.sourceMetric (I := I) Phi k t).inner ⟨alpha s, hs⟩
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) =
       ((X.term (subseq k)).S.metric t).inner
         (Phi.map k (alpha s))
@@ -183,12 +183,12 @@ theorem PointedCGHMaps.sourceMetric_inner_lVelocity
     (X.term (subseq k)).sigmaCompact
   let D : SourceDomainMetricData (I := I) Phi k :=
     SourceDomainMetricData.ofRestrictPullback (I := I) (hsrc k)
-      (fun _ ↦ sourceMetricRestriction (I := I) Phi P.metric k) (fun _ ↦ P.metric)
+      (fun _ ↦ Fields.sourceMetricRestriction (I := I) Phi P.metric k) (fun _ ↦ P.metric)
   have hmetric :
-      sourceMetric (I := I) Phi k t = D.pullbackMetric t := by
-    simpa only [sourceMetric] using
-      sourceFlow_metric_eq (I := I) Phi k (hsrc k)
-        (fun _ ↦ sourceMetricRestriction (I := I) Phi P.metric k) (fun _ ↦ P.metric) t
+      Fields.sourceMetric (I := I) Phi k t = D.pullbackMetric t := by
+    simpa only [Fields.sourceMetric] using
+      Solutions.sourceFlow_metric_eq (I := I) Phi k (hsrc k)
+        (fun _ ↦ Fields.sourceMetricRestriction (I := I) Phi P.metric k) (fun _ ↦ P.metric) t
   have hmap : MDifferentiableAt I I (fun x : P.M ↦ Phi.map k x) (alpha s) := by
     exact ((Phi.partialDiffeomorph k).contMDiffOn_toFun.contMDiffAt
       ((Phi.partialDiffeomorph k).open_source.mem_nhds hs)).mdifferentiableAt (by simp)
@@ -238,4 +238,4 @@ theorem PointedCGHMaps.sourceMetric_inner_lVelocity
             ⟨alpha s, hs⟩ (lVelocity (I := I) alpha s)) := hpull
     _ = _ := by rw [hsub, hvel]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations

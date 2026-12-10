@@ -15,16 +15,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology NNReal
 
 noncomputable section
 open Set Filter Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a b : ℝ} (G : P.ClosedSlab a b)
@@ -34,12 +35,13 @@ theorem scalar_gradient_norm_sq_continuousOn :
       (gradientFun (G.flow.metric p.1) (G.flow.scalar p.1) p.2)
       (gradientFun (G.flow.metric p.1) (G.flow.scalar p.1) p.2))
       (Icc a b ×ˢ univ) :=
-  scalar_gradient_norm_sq_continuousOn_of_joint_metric G.flow.metric
+  DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.scalar_gradient_norm_sq_continuousOn_of_joint_metric G.flow.metric
     G.smoothUpTo.jointContMDiffOn
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
@@ -47,7 +49,7 @@ variable {P : OrientedThreeStage.{u}} {a b : ℝ}
 theorem ClosedSlab.scalar_derivWithin_Ici_eq
     (G : P.ClosedSlab a b) {t : ℝ} (ht : t ∈ Ico a b) (x : P.Carrier) :
     derivWithin (fun r => G.flow.scalar r x) (Ici t) t =
-      laplacianAt (flowG G.flow) t (G.flow.scalar t) x +
+      Family.laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG G.flow) t (G.flow.scalar t) x +
         2 * normSq0S (G.flow.metric t) x 2 (G.flow.ricci t x) :=
   (DifferentialGeometry.RicciFlow.scalar_hasDerivWithinAt_Ici G ht x).derivWithin
     (uniqueDiffWithinAt_Ici t)
@@ -62,9 +64,10 @@ theorem ClosedSlab.scalar_derivWithin_Ici_continuousOn
   exact (DifferentialGeometry.RicciFlow.scalar_hasDerivWithinAt_Ici G
     ⟨hp.1.1, hp.1.2.trans_lt hc⟩ p.2).derivWithin (uniqueDiffWithinAt_Ici p.1)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
@@ -75,7 +78,7 @@ theorem eventually_birth_scalar_derivative_bounds
     (hgrad : (G.flow.metric a).inner x
       (gradientFun (G.flow.metric a) (G.flow.scalar a) x)
       (gradientFun (G.flow.metric a) (G.flow.scalar a) x) < C ^ 2 * G.flow.scalar a x ^ 3)
-    (hJ : |laplacianAt (flowG G.flow) a (G.flow.scalar a) x +
+    (hJ : |Family.laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG G.flow) a (G.flow.scalar a) x +
         2 * normSq0S (G.flow.metric a) x 2 (G.flow.ricci a x)| < C * G.flow.scalar a x ^ 2) :
     ∃ (c : ℝ) (hac : a < c), c < b ∧
       ∀ᶠ p : Icc a c × P.Carrier in 𝓝 (⟨a,le_rfl,hac.le⟩,x),
@@ -119,10 +122,11 @@ theorem eventually_birth_scalar_derivative_bounds
     with p hp hg hd
   exact ⟨hp,hg,hd⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab
 end
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -130,8 +134,8 @@ theorem abs_scalarDifferential_le_at_birth_of_gradientBoundBefore
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Cgrad : ℝ≥0} {q : ℝ} (hq : 0 < q)
     (hgrad : G.GradientBoundBefore Cgrad q s)
-    (y : P.Carrier) (hRy : q < G.flow.scalar a y) (v : TangentSpace ThreeModel y) :
-    |Perelman.CanonicalNeighborhood.scalarDifferential G.flow a y v| ≤
+    (y : P.Carrier) (hRy : q < G.flow.scalar a y) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) :
+    |RicciFlow.Evolution.Curvature.scalarDifferential G.flow a y v| ≤
       Cgrad * G.flow.scalar a y * Real.sqrt (G.flow.scalar a y) *
         Real.sqrt ((G.flow.metric a).inner y v v) := by
   obtain ⟨c, hac, hcs⟩ := exists_between G.lt
@@ -170,4 +174,4 @@ theorem abs_scalarDifferential_le_at_birth_of_gradientBoundBefore
   exact G.abs_scalarDifferential_le_of_inner_gradientFun_le_sq y (by positivity)
     (sub_nonpos.mp hle) v
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

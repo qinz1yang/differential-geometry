@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauClassical
 
 def translateChart (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
     OpenPartialHomeomorph (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin n)) :=

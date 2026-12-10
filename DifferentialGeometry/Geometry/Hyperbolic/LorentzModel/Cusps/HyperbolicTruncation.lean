@@ -12,27 +12,27 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
-open Horospherical (Horizontal)
-open HorosphereProjection (quotientHorosphereCoordinates)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere (Horizontal)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere (quotientHorosphereCoordinates)
 open Geometry.Hyperbolic
 open DifferentialGeometry.Topology.ThreeManifold
 
 local instance HyperbolicTruncation.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) Δ
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     ContinuousConstSMul Δ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) ∞ Δ (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 variable {Γ : Subgroup (PO (2 + 1) 1)} [DiscreteTopology Γ]
   [IsCancelSMul Γ (HUpper (2 + 1))] {r : ℝ}
@@ -48,7 +48,7 @@ local notation "S" ξ =>
 
 local instance HyperbolicTruncation.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper (ξ : D.centers) :
     IsCancelSMul (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val)) (HUpper (2 + 1)) :=
-  EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2)
+  LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 2)
     (show endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val) ≤ Γ from inf_le_left)
 
 local instance HyperbolicTruncation.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel (ξ : D.centers) : ChartedSpace (Fin 2 → ℝ) (S ξ) :=
@@ -66,8 +66,8 @@ private theorem exists_hyperbolicTruncation_of_horoball_cylinders
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w))
     (F : ∀ ξ : D.centers, Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Topology.Torus (S ξ) ∞)
     (a : D.centers → PO 3 1)
-    (ha : ∀ ξ, (HyperbolicBoundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul
-      (a ξ) ξ.val = MobiusBoundary.ptInfty)
+    (ha : ∀ ξ, (LorentzModel.Boundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul
+      (a ξ) ξ.val = LorentzModel.Boundary.MobiusTransformations.ptInfty)
     {n : ℕ} (σ : Fin n ≃ D.centers) (R : D.centers → ℝ) (hR : ∀ ξ, 0 < R ξ) :
     ∃ Tr : HyperbolicTruncation H, ∃ hn : Tr.count = n,
       Set.range Tr.inclusion =
@@ -147,8 +147,8 @@ theorem exists_hyperbolicTruncation_of_translation_lattices
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w))
     (a : D.centers → PO 3 1)
-    (ha : ∀ ξ, (HyperbolicBoundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul
-      (a ξ) ξ.val = MobiusBoundary.ptInfty)
+    (ha : ∀ ξ, (LorentzModel.Boundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul
+      (a ξ) ξ.val = LorentzModel.Boundary.MobiusTransformations.ptInfty)
     (Λ : D.centers → Submodule ℤ (Horizontal 2))
     [∀ ξ, DiscreteTopology (Λ ξ)] [∀ ξ, IsZLattice ℝ (Λ ξ)]
     (hP : ∀ ξ,
@@ -178,10 +178,10 @@ theorem exists_hyperbolicTruncation_of_translation_lattices
               Quotient.mk (MulAction.orbitRel
                 (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val))
                 (HUpper (2 + 1)))
-                ((HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul (a ξ)⁻¹
-                  (Horospherical.ofCoords (((b ξ).ofZLatticeBasis ℝ (Λ ξ)).equivFunL.symm t)
+                ((LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul (a ξ)⁻¹
+                  (Horosphere.ofCoords (((b ξ).ofZLatticeBasis ℝ (Λ ξ)).equivFunL.symm t)
                     (Real.exp (Real.log
-                      (BusemannCocycle.poConfFactor (Nat.le_add_left 1 2) (a ξ) ξ.val) -
+                      (Busemann.poConfFactor (Nat.le_add_left 1 2) (a ξ) ξ.val) -
                         D.level ξ)) (Real.exp_pos _)))) ∧
           (∀ (ξ : D.centers) (x : Horizontal 2),
             (F ξ).symm (quotientHorosphereCoordinates
@@ -205,4 +205,4 @@ theorem exists_hyperbolicTruncation_of_translation_lattices
   rw [hcast] at h
   exact h
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

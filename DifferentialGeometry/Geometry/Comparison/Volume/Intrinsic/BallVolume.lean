@@ -13,15 +13,14 @@ noncomputable section
 
 open scoped ContDiff ENNReal Manifold Matrix
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic
+
+
+
 
 open _root_.Bundle MeasureTheory _root_.Metric Set
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
 universe u uE uH
 
@@ -54,7 +53,7 @@ theorem modelCoeffMin_le
     (v : EuclideanSpace Real (Fin (Module.finrank Real E)))
     (hv : ‖v‖ = 1) :
     modelCoeffMin (E := E) ≤
-      ‖∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i‖ := by
+      ‖∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i‖ := by
   let L : E →L[Real] EuclideanSpace Real (Fin (Module.finrank Real E)) :=
     (toEuclidean (E := E)).toContinuousLinearMap
   let K : Real := ‖L‖ + 1
@@ -75,7 +74,7 @@ theorem modelCoeffMin_le
       (div_le_iff₀ hK).2 (by simpa [mul_comm] using hone)
     simpa only [one_div] using hdiv
   have hw :
-      w = ∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
+      w = ∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
     have hvsum :
         v = ∑ i, v i • EuclideanSpace.single i (1 : Real) := by
       let b :=
@@ -92,15 +91,15 @@ theorem modelCoeffMin_le
             (EuclideanSpace.single i (1 : Real)) := by
             rw [map_sum]
             simp only [map_smul]
-      _ = ∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
-            simp only [DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
+      _ = ∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
+            simp only [DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis_apply]
   simpa [modelCoeffMin, K, L, hw] using hmin
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] [T2Space (TangentBundle I M)] in
 theorem param_dens_ge
     (g : SmoothRiemannianMetric I M) {p : M}
-    (c : NormalBallChart (I := I) p)
+    (c : Exponential.NormalBall.NormalBallChart (I := I) p)
     (heq : c.MetricEquivOn g (Metric.ball (0 : E) c.radius))
     {z : E} (hz : z ∈ Metric.ball (0 : E) c.radius) :
     Real.sqrt
@@ -119,7 +118,7 @@ theorem param_dens_ge
           (star (⇑v) ⬝ᵥ
             (paramGramMatrix (I := I) g c.hom z) *ᵥ (⇑v)) := by
     intro v hv
-    let w : E := ∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i
+    let w : E := ∑ i, v i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i
     have hcoeff : modelCoeffMin (E := E) ≤ ‖w‖ :=
       modelCoeffMin_le (E := E) v hv
     have haw : a ≤ (1 / 2 : Real) * ‖w‖ ^ 2 := by
@@ -130,15 +129,15 @@ theorem param_dens_ge
           g.inner (c.hom z)
             (∑ i, v i •
               mfderiv (modelWithCornersSelf Real E) I c.hom z
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
             (∑ i, v i •
               mfderiv (modelWithCornersSelf Real E) I c.hom z
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) := by
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) := by
       have hD :
           mfderiv (modelWithCornersSelf Real E) I c.hom z w =
             ∑ i, v i •
               mfderiv (modelWithCornersSelf Real E) I c.hom z
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
         have hD' :
             (mfderiv (modelWithCornersSelf Real E) I c.hom z)
                 ((tangentSpaceModelContinuousLinearEquiv
@@ -147,10 +146,10 @@ theorem param_dens_ge
                 (mfderiv (modelWithCornersSelf Real E) I c.hom z)
                   ((tangentSpaceModelContinuousLinearEquiv
                     (I := modelWithCornersSelf Real E) z).symm
-                    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) := by
+                    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) := by
           simp only [w, map_sum, map_smul]
         simpa only [tangentSpaceModelContinuousLinearEquiv_symm_apply] using hD'
-      rw [NormalBallChart.metric_apply]
+      rw [Exponential.NormalBall.NormalBallChart.metric_apply]
       exact congrArg₂ (fun a b => g.inner (c.hom z) a b) hD hD
     have hquad :=
       paramGramMatrix_dotProduct_mulVec (I := I) g c.hom z (⇑v)
@@ -163,10 +162,10 @@ theorem param_dens_ge
       _ = g.inner (c.hom z)
           (∑ i, v i •
             mfderiv (modelWithCornersSelf Real E) I c.hom z
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
           (∑ i, v i •
             mfderiv (modelWithCornersSelf Real E) I c.hom z
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) := hmetric
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) := hmetric
       _ = star (⇑v) ⬝ᵥ
           (paramGramMatrix (I := I) g c.hom z) *ᵥ (⇑v) := hquad.symm
     simpa using hfinal
@@ -176,8 +175,8 @@ theorem param_dens_ge
       (A := paramGramMatrix (I := I) g c.hom z) (a := a)
       hgram.posSemidef ha hray)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicBall_vol_ge
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -190,20 +189,20 @@ theorem intrinsicBall_vol_ge
     (c : IntrinsicBallChart (I := I) g hEnorm p r)
     (hmetric : ∀ z ∈ Metric.ball (0 : E) r, ∀ v : E,
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤
-          intrinsicFrameMetric (I := I) g hEnorm p z v v ∧
-        intrinsicFrameMetric (I := I) g hEnorm p z v v ≤
+          Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z v v ∧
+        Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z v v ≤
           2 * ‖v‖ ^ 2) :
     ENNReal.ofReal
         (Real.sqrt
           (((1 / 2 : Real) * modelCoeffMin (E := E) ^ 2) ^
             Module.finrank Real E)) *
-        (modelHaar (E := E)) (Metric.ball (0 : E) r) ≤
-      riemannianVolumeMeasure (I := I) (M := M) g
-        (smallNormalBall (I := I) p r) := by
-  have hMetricNorm : IsMetricNorm (I := I) (M := M) g := by
-    unfold IsMetricNorm
+        (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (Metric.ball (0 : E) r) ≤
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
+        (Comparison.Convexity.smallNormalBall (I := I) p r) := by
+  have hMetricNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
+    unfold DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
     exact hEnorm
-  let nc : NormalBallChart (I := I) p :=
+  let nc : Exponential.NormalBall.NormalBallChart (I := I) p :=
     c.toNormalBallChart (I := I) g hEnorm p hr
   have hnc_radius : nc.radius = r := by
     dsimp only [nc]
@@ -215,13 +214,13 @@ theorem intrinsicBall_vol_ge
     change z ∈ Metric.ball (0 : E) r at hz
     have hev :
         c.hom =ᶠ[nhds z]
-          intrinsicFramedExp (I := I) g hEnorm p :=
+          Coordinates.intrinsicFramedExp (I := I) g hEnorm p :=
       Filter.eventuallyEq_of_mem (Metric.isOpen_ball.mem_nhds hz)
         (fun q hq => c.hom_eq hq)
     have hD :
         mfderiv (modelWithCornersSelf Real E) I c.hom z =
           mfderiv (modelWithCornersSelf Real E) I
-            (intrinsicFramedExp (I := I) g hEnorm p) z :=
+            (Coordinates.intrinsicFramedExp (I := I) g hEnorm p) z :=
       Filter.EventuallyEq.mfderiv_eq
         (I := modelWithCornersSelf Real E) (I' := I) hev
     change
@@ -240,8 +239,8 @@ theorem intrinsicBall_vol_ge
           (Real.sqrt
             (((1 / 2 : Real) * modelCoeffMin (E := E) ^ 2) ^
               Module.finrank Real E)) *
-          (modelHaar (E := E)) (Metric.ball (0 : E) r) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g
+          (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (Metric.ball (0 : E) r) ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
           (nc.hom '' Metric.ball (0 : E) r) := by
     apply param_vol_ge (I := I) g nc.hom measurableSet_ball
     · rw [← hnc_radius]
@@ -252,16 +251,16 @@ theorem intrinsicBall_vol_ge
       exact hz
   have himage :
       nc.hom '' Metric.ball (0 : E) r ⊆
-        smallNormalBall (I := I) p r := by
+        Comparison.Convexity.smallNormalBall (I := I) p r := by
     rintro y ⟨z, hz, rfl⟩
-    change c.hom z ∈ smallNormalBall (I := I) p r
+    change c.hom z ∈ Comparison.Convexity.smallNormalBall (I := I) p r
     rw [c.hom_eq hz, intrinsicFrame_apply]
-    apply smallNormalBall_radial_confined (I := I) g hMetricNorm p
-    · simpa only [normalFrame_sqrt, Metric.mem_ball, dist_zero_right] using hz
+    apply Comparison.Convexity.smallNormalBall_radial_confined (I := I) g hMetricNorm p
+    · simpa only [Exponential.NormalCoordinates.normalFrame_sqrt, Metric.mem_ball, dist_zero_right] using hz
     · exact ⟨zero_le_one, le_rfl⟩
   exact hparam.trans (measure_mono himage)
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic

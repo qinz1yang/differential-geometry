@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -17,42 +16,42 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M]
     [nonemptyM : Nonempty M] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM
   hBoundary in
-private theorem curveMap_length_nonneg (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M)
+private theorem curveMap_length_nonneg (g : ℝ → SmoothRiemannianMetric I M) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (t : ℝ) : 0 ≤ c.length g t := by
-  rw [CurveMap.length, CurveMap.integral]
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral]
   exact intervalIntegral.integral_nonneg zero_le_one
     (fun x _ => mul_nonneg zero_le_one (c.speed_nonneg g x t))
 
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 private theorem curveMap_totalCurvature_nonneg (g : ℝ → SmoothRiemannianMetric I M)
-    (c : CurveMap M) (t : ℝ) : 0 ≤ c.totalCurvature g t := by
-  rw [CurveMap.totalCurvature, CurveMap.integral]
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (t : ℝ) : 0 ≤ c.totalCurvature g t := by
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.totalCurvature, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral]
   exact intervalIntegral.integral_nonneg zero_le_one
     (fun x _ => mul_nonneg (c.curvature_nonneg g x t) (c.speed_nonneg g x t))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM
   hBoundary in
 private theorem productCurve_length_nonneg (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
-    (c : ProductCurve M) (t : ℝ) : 0 ≤ c.length g lambda t := by
-  rw [ProductCurve.length, ProductCurve.integral]
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (t : ℝ) : 0 ≤ c.length g lambda t := by
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.integral]
   exact intervalIntegral.integral_nonneg zero_le_one
     (fun x _ => mul_nonneg zero_le_one (c.speed_nonneg g lambda x t))
 
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 private theorem productCurve_totalCurvature_nonneg (g : ℝ → SmoothRiemannianMetric I M)
-    (lambda : ℝ) (c : ProductCurve M) (t : ℝ) : 0 ≤ c.totalCurvature g lambda t := by
-  rw [ProductCurve.totalCurvature, ProductCurve.integral]
+    (lambda : ℝ) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (t : ℝ) : 0 ≤ c.totalCurvature g lambda t := by
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.totalCurvature, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.integral]
   exact intervalIntegral.integral_nonneg zero_le_one
     (fun x _ => mul_nonneg (Real.sqrt_nonneg _) (c.speed_nonneg g lambda x t))
 
 abbrev CurveDerivativeEstimate (B : RicciBackground (I := I) (M := M) D a b)
     (L₀ Θ₀ delta radius : ℝ) (coefficient : ℕ → ℝ) : Prop :=
   ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-    ∀ c : CurveMap M, c.IsSolutionOn B.family.metric J →
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M, c.IsSolutionOn B.family.metric J →
       c.length B.family.metric a ≤ L₀ → c.totalCurvature B.family.metric a ≤ Θ₀ →
         ∀ tstar ∈ Ico a T, ∀ r : ℝ, 0 < r → r ≤ radius →
           r ≤ c.length B.family.metric tstar →
@@ -68,7 +67,7 @@ abbrev ProductCurveDerivativeEstimate (B : RicciBackground (I := I) (M := M) D a
     (L₀ Θ₀ delta radius : ℝ) (coefficient : ℕ → ℝ) : Prop :=
   ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 →
     ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-      ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
+      ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Θ₀ →
           ∀ tstar ∈ Ico a T, ∀ r : ℝ, 0 < r → r ≤ radius →

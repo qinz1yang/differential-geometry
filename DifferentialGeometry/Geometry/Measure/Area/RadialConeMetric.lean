@@ -25,8 +25,8 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 private theorem periodicLoopCone_mapsTo_convex
     (p : F) {a : ℝ → F} (ha : Function.Periodic a 1)
     {S : Set F} (hS : Convex ℝ S) (hp : p ∈ S) (hmap : ∀ t, a t ∈ S) :
-    MapsTo (periodicLoopCone p ha) (closedBall (0 : ℂ) 1) S := by
-  have hb (z : Circle) : periodicCircleMap ha z ∈ S := by
+    MapsTo (Analysis.Calculus.Interpolation.periodicLoopCone p ha) (closedBall (0 : ℂ) 1) S := by
+  have hb (z : Circle) : Analysis.Calculus.Interpolation.periodicCircleMap ha z ∈ S := by
     let ξ : loopCircle := (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm z +
       ((1 / 2 : ℝ) : loopCircle)
     obtain ⟨t, ht⟩ := QuotientAddGroup.mk_surjective ξ
@@ -35,9 +35,9 @@ private theorem periodicLoopCone_mapsTo_convex
     exact hmap t
   intro z hz
   have hz1 : ‖z‖ ≤ 1 := mem_closedBall_zero_iff.mp hz
-  change p + ‖z‖ • (periodicCircleMap ha (radialDirection z) - p) ∈ S
-  have he : p + ‖z‖ • (periodicCircleMap ha (radialDirection z) - p) =
-      (1 - ‖z‖) • p + ‖z‖ • periodicCircleMap ha (radialDirection z) := by
+  change p + ‖z‖ • (Analysis.Calculus.Interpolation.periodicCircleMap ha (radialDirection z) - p) ∈ S
+  have he : p + ‖z‖ • (Analysis.Calculus.Interpolation.periodicCircleMap ha (radialDirection z) - p) =
+      (1 - ‖z‖) • p + ‖z‖ • Analysis.Calculus.Interpolation.periodicCircleMap ha (radialDirection z) := by
     rw [sub_smul, one_smul, smul_sub]
     abel
   rw [he]
@@ -46,8 +46,8 @@ private theorem periodicLoopCone_mapsTo_convex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem coordinate_edist_le_of_pullback_norm_bound
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {φ : F → M} {U S : Set F} {L : ℝ≥0}
     (hU : IsOpen U) (hφ : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 φ U)
@@ -122,7 +122,7 @@ theorem riemannianDiskArea_periodicLoopCone_le_radius_mul_length
         (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) φ x v) (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) φ x v) ∧
       g.inner (φ x) (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) φ x v)
         (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) φ x v) ≤ A * ‖v‖ ^ 2) :
-    riemannianDiskArea g (fun z : closedDisk => φ (periodicLoopCone p ha z)) ≤
+    riemannianDiskArea g (fun z : closedDisk => φ (Analysis.Calculus.Interpolation.periodicLoopCone p ha z)) ≤
       (A / (2 * Real.sqrt m)) * R * riemannianCurveLength g (φ ∘ a) 0 1 := by
   have hA : 0 ≤ A := hm.le.trans hmA
   have hR0 : 0 ≤ R := (norm_nonneg (a 0 - p)).trans (hR 0)
@@ -164,9 +164,9 @@ theorem riemannianDiskArea_periodicLoopCone_le_radius_mul_length
     apply (le_div_iff₀ hsqrt).mpr
     simpa only [mul_comm] using hlength
   have hcone := periodicLoopCone_mapsTo_convex p ha (convex_closedBall c ρ) hp haBall
-  obtain ⟨C, hC⟩ := exists_lipschitzWith_periodicLoopCone p ha hLip
+  obtain ⟨C, hC⟩ := Analysis.Calculus.Interpolation.exists_lipschitzWith_periodicLoopCone p ha hLip
   have hu (x y : closedDisk) : riemannianEDistOf (standardEuclideanMetric F)
-      (periodicLoopCone p ha x) (periodicLoopCone p ha y) ≤ (C : ℝ≥0∞) * edist x y := by
+      (Analysis.Calculus.Interpolation.periodicLoopCone p ha x) (Analysis.Calculus.Interpolation.periodicLoopCone p ha y) ≤ (C : ℝ≥0∞) * edist x y := by
     rw [riemannianEDistOf_standardEuclideanMetric]
     exact hC (x : ℂ) (y : ℂ)
   have hfstd (x y : F) : riemannianEDistOf g (f x) (f y) ≤
@@ -174,18 +174,18 @@ theorem riemannianDiskArea_periodicLoopCone_le_radius_mul_length
     rw [riemannianEDistOf_standardEuclideanMetric]
     exact hf x y
   have harea := riemannianDiskArea_comp_le (standardEuclideanMetric F) g
-    (u := fun z : closedDisk => periodicLoopCone p ha z) (f := f) hu hfstd
-  have hcomp : (f ∘ fun z : closedDisk => periodicLoopCone p ha z) =
-      (fun z : closedDisk => φ (periodicLoopCone p ha z)) := by
+    (u := fun z : closedDisk => Analysis.Calculus.Interpolation.periodicLoopCone p ha z) (f := f) hu hfstd
+  have hcomp : (f ∘ fun z : closedDisk => Analysis.Calculus.Interpolation.periodicLoopCone p ha z) =
+      (fun z : closedDisk => φ (Analysis.Calculus.Interpolation.periodicLoopCone p ha z)) := by
     funext z
     exact hfeq _ (hcone z.property)
   rw [hcomp, riemannianDiskArea_standardEuclideanMetric, hLsq] at harea
-  have hEuclidean : euclideanDiskArea (fun z : closedDisk => periodicLoopCone p ha z) ≤
+  have hEuclidean : euclideanDiskArea (fun z : closedDisk => Analysis.Calculus.Interpolation.periodicLoopCone p ha z) ≤
       (R / 2) * (∫ t in Icc (0 : ℝ) 1, ‖deriv a t‖) := by
-    rw [euclideanDiskArea_eq_of_extension _ (periodicLoopCone p ha) (fun _ => rfl)]
+    rw [euclideanDiskArea_eq_of_extension _ (Analysis.Calculus.Interpolation.periodicLoopCone p ha) (fun _ => rfl)]
     exact euclideanArea_periodicLoopCone_le_radius_mul_length p ha hLip hR
   calc
-    _ ≤ A * euclideanDiskArea (fun z : closedDisk => periodicLoopCone p ha z) := harea
+    _ ≤ A * euclideanDiskArea (fun z : closedDisk => Analysis.Calculus.Interpolation.periodicLoopCone p ha z) := harea
     _ ≤ A * ((R / 2) * (∫ t in Icc (0 : ℝ) 1, ‖deriv a t‖)) :=
       mul_le_mul_of_nonneg_left hEuclidean hA
     _ ≤ A * ((R / 2) * (riemannianCurveLength g (φ ∘ a) 0 1 / Real.sqrt m)) :=

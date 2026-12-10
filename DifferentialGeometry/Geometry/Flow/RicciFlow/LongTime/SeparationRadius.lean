@@ -17,7 +17,8 @@ noncomputable section
 open Set Filter Function
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -35,8 +36,8 @@ theorem late_of_Ldomain {c Tno Tn σ R L t : ℝ} (hc : 0 < c) (hTn : Tn = Tno /
       _ ≤ 1 / 4 := div_le_self (by norm_num) hR
   nlinarith [mul_le_mul_of_nonneg_left hq hc.le, h, ht]
 
-theorem neck_scale_half_le_static {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem neck_scale_half_le_static {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2) :
     (R.neck b.1.1).scale / 2 ≤ (R.static b).neck.scale := by
@@ -56,8 +57,8 @@ theorem neck_scale_half_le_static {H : ObservedHistory.{u}} {i : Fin H.eventCoun
   rw [le_div_iff₀ hNpos] at hhalf
   linarith
 
-theorem sepRhoPlus'_of_recent {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem sepRhoPlus'_of_recent {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex)
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     {ρT η N : ℝ} (hρT : 0 < ρT)
@@ -87,8 +88,8 @@ theorem sepRhoPlus'_of_recent {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   rw [h3] at h2
   exact h2.trans hS
 
-theorem sepRhoPlus'_of_construction {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem sepRhoPlus'_of_construction {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     {c T N : ℝ} (hc : 0 < c) (hT : 0 < T) (hlate : T < 2 * H.time i.succ) (hN : N ≤ c * T)
@@ -103,7 +104,7 @@ theorem sepRhoPlus'_of_construction {H : ObservedHistory.{u}} {i : Fin H.eventCo
     (p.neckRadius_pos T hT.le) (p.neckRadius_pos _ hti.le) (p.delta_pos _ hti.le)
     hanti hc hT hti hlate.le hN hPC hS.le
 
-theorem c127c_of_accuracy {p : CutoffParameters} (hanti : AntitoneOn p.neckRadius (Ici 0))
+theorem c127c_of_accuracy {p : Surgery.Topology.CutoffParameters} (hanti : AntitoneOn p.neckRadius (Ici 0))
     {c : ℝ} (hc : 0 < c)
     (hacc : ∀ u : ℝ, 0 ≤ u →
       p.delta u ^ 2 * p.neckRadius u < p.neckRadius (2 * u) / (c * u + 1)) :
@@ -112,7 +113,7 @@ theorem c127c_of_accuracy {p : CutoffParameters} (hanti : AntitoneOn p.neckRadiu
   exact DifferentialGeometry.Analysis.profile_sq_le_of_delta_sq_mul_lt
     p.neckRadius_pos p.delta_pos hanti hc hacc
 
-theorem hacc_rescale {q : CutoffParameters} {c : ℝ} (hc : 0 < c)
+theorem hacc_rescale {q : Surgery.Topology.CutoffParameters} {c : ℝ} (hc : 0 < c)
     (hacc : ∀ u : ℝ, 0 ≤ u →
       q.delta u ^ 2 * q.neckRadius u < q.neckRadius (2 * u) / (u + 1)) :
     ∀ u : ℝ, 0 ≤ u → (q.rescale c hc).delta u ^ 2 * (q.rescale c hc).neckRadius u <
@@ -129,7 +130,7 @@ theorem hacc_rescale {q : CutoffParameters} {c : ℝ} (hc : 0 < c)
     _ < q.neckRadius (2 * (c * u)) / (c * u + 1) / Real.sqrt c := h'
     _ = q.neckRadius (2 * (c * u)) / Real.sqrt c / (c * u + 1) := by ring
 
-theorem anti_rescale {q : CutoffParameters} {c : ℝ} (hc : 0 < c)
+theorem anti_rescale {q : Surgery.Topology.CutoffParameters} {c : ℝ} (hc : 0 < c)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) :
     AntitoneOn (q.rescale c hc).neckRadius (Ici 0) := by
   intro a ha b hb hab
@@ -138,7 +139,7 @@ theorem anti_rescale {q : CutoffParameters} {c : ℝ} (hc : 0 < c)
     (hanti (mem_Ici.mpr (mul_nonneg hc.le ha)) (mem_Ici.mpr (mul_nonneg hc.le hb))
       (mul_le_mul_of_nonneg_left hab hc.le)) (Real.sqrt_nonneg c)
 
-theorem hacc_anti_of_link {p q : CutoffParameters}
+theorem hacc_anti_of_link {p q : Surgery.Topology.CutoffParameters}
     (hlink : ∀ t : ℝ, 0 ≤ t → p.delta t = q.delta t ∧ p.neckRadius t = q.neckRadius t)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hacc : ∀ u : ℝ, 0 ≤ u →
@@ -151,15 +152,15 @@ theorem hacc_anti_of_link {p q : CutoffParameters}
   · rw [(hlink u hu).1, (hlink u hu).2, (hlink (2 * u) (by linarith)).2]
     exact hacc u hu
 
-theorem sepRhoPlus_old_of_new {q : CutoffParameters}
+theorem sepRhoPlus_old_of_new {q : Surgery.Topology.CutoffParameters}
     (hanti : AntitoneOn q.neckRadius (Ici 0)) {t T N S : ℝ} (ht : 0 ≤ t) (htT : t ≤ T)
     (hN : 0 ≤ N) (h : N * max N (q.neckRadius T ^ 2)⁻¹ ≤ S) :
     N * max N (q.neckRadius t ^ 2)⁻¹ ≤ S :=
   (mul_le_mul_of_nonneg_left
     (max_le_max le_rfl (inv_sq_neckRadius_le hanti ht htT)) hN).trans h
 
-theorem youngCap_age_lt {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem youngCap_age_lt {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2) {θ₀ t : ℝ} (hθ₀ : 0 ≤ θ₀)
     (hage : t - H.time i.succ ≤ θ₀ * ((R.static b).neck.scale)⁻¹) :
@@ -191,10 +192,10 @@ theorem youngCap_age_lt {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     rwa [inv_inv] at this
   exact hage.trans (mul_le_mul_of_nonneg_left hinv hθ₀)
 
-theorem neck_scale_lower_bound_of_accuracy {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem neck_scale_lower_bound_of_accuracy {H : Surgery.Topology.RetainedCoreHistory.{u}} {p : Surgery.Topology.CutoffParameters}
     {T₀ σ N c : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-      GeometricCutoffRecord H.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (hanti : AntitoneOn p.neckRadius (Ici 0)) (hσ0 : 0 ≤ σ) (hN : 0 < N) (hc : 0 < c)
     (hρc : p.neckRadius σ ^ 2 ≤ c / N) (hlate : σ ≤ 2 * T₀) (hNσ : N ≤ σ)
     (hacc : ∀ u : ℝ, 0 ≤ u →
@@ -236,11 +237,11 @@ theorem neck_scale_lower_bound_of_accuracy {H : RetainedCoreHistory.{u}} {p : Cu
       _ = 1 := mul_inv_cancel₀ hd2pos.ne'
   exact sepRhoPlus'_of_recent (records i hi) b (hΛδ i hi) hρ hrec hηN
 
-theorem j6_of_accuracy {Ho : ℕ → RetainedCoreHistory.{u}} {p : ℕ → CutoffParameters}
-    {q : CutoffParameters} {T₀ c σ L R Tno Tn : ℕ → ℝ}
+theorem j6_of_accuracy {Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {p : ℕ → Surgery.Topology.CutoffParameters}
+    {q : Surgery.Topology.CutoffParameters} {T₀ c σ L R Tno Tn : ℕ → ℝ}
     (recordsK : ∀ n (i : Fin (Ho n).eventCount),
       max (T₀ n) (c n * (σ n - L n / R n)) ≤ (Ho n).time i.succ →
-        GeometricCutoffRecord (Ho n).toHistory i (p n))
+        Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n))
     (hc : ∀ n, 0 < c n) (hTn : ∀ n, Tn n = Tno n / c n) (h2 : ∀ n, 2 * c n < Tno n)
     (hNT : ∀ n : ℕ, (n : ℝ) + 1 ≤ Tno n) (hR1 : ∀ n, 1 ≤ R n)
     (hL : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
@@ -269,8 +270,8 @@ theorem j6_of_accuracy {Ho : ℕ → RetainedCoreHistory.{u}} {p : ℕ → Cutof
     hρc' hlate (hNT n) haccp (hΛδ n) i hi b
   rwa [hρeq] at h
 
-theorem nominal_le_ceiling_of_recent {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem nominal_le_ceiling_of_recent {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (hanti : AntitoneOn p.neckRadius (Ici 0)) {η Tr T : ℝ} (hη : 0 ≤ η) (hT : 0 ≤ T)
     (hTr : Tr ≤ T) (hlate : T ≤ 2 * H.time i.succ)
     (hrec : ∀ t : ℝ, Tr ≤ t → H.time i.succ ∈ Icc (t / 2) t →
@@ -279,8 +280,8 @@ theorem nominal_le_ceiling_of_recent {H : ObservedHistory.{u}} {i : Fin H.eventC
   fun h => DifferentialGeometry.Analysis.le_mul_of_recent_window hanti hη hT hTr hlate
     (fun t ht hmem => hrec t ht hmem h)
 
-theorem sepRhoPlus'_of_recentSupply {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem sepRhoPlus'_of_recentSupply {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
     (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
     {η Tr T N : ℝ} (hη : 0 ≤ η) (hηN : 2 * η ^ 2 * N ≤ 1) (hT : 0 ≤ T) (hTr : Tr ≤ T)
@@ -292,10 +293,10 @@ theorem sepRhoPlus'_of_recentSupply {H : ObservedHistory.{u}} {i : Fin H.eventCo
     (fun h => DifferentialGeometry.Analysis.le_mul_of_recent_window hanti hη hT hTr hlate
       (fun t ht hmem => hrec t ht hmem h)) hηN
 
-theorem hscaleK_of_recent {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
-    {p : ℕ → CutoffParameters}
+theorem hscaleK_of_recent {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
+    {p : ℕ → Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n))
     {Tn Tr η : ℕ → ℝ} (hTn0 : ∀ n, 0 ≤ Tn n) (hT₀ : ∀ n, Tn n ≤ 2 * T₀ n)
     (hanti : ∀ n, AntitoneOn (p n).neckRadius (Ici 0))
     (hΛδ : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -313,11 +314,11 @@ theorem hscaleK_of_recent {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → 
   exact sepRhoPlus'_of_recentSupply (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hη n)
     (hηN n) (hTn0 n) (hTr n) ((hT₀ n).trans (by linarith)) (hrec n i hi)
 
-theorem sepRhoPlusK_branch_of_recent {K : ℕ → RetainedCoreHistory.{u}}
+theorem sepRhoPlusK_branch_of_recent {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
-    {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+    {T₀ : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (p n))
     {c Tno Tn R Tr η : ℕ → ℝ} {θ₀ : ℝ} (hθ₀ : 0 ≤ θ₀) (hR : ∀ n, 0 < R n)
     (hc : ∀ n, 0 < c n) (hTn : ∀ n, Tn n = Tno n / c n) (h2 : ∀ n, 2 * c n < Tno n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, Tn n - 1 ^ 2 / 2 ≤ t n - T / R n)
@@ -356,10 +357,10 @@ theorem sepRhoPlusK_branch_of_recent {K : ℕ → RetainedCoreHistory.{u}}
   exact sepRhoPlus'_of_recentSupply (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hη n)
     (hηN n) (by linarith) (hTr n) hlate (hrec n i hi)
 
-theorem retained_boundary_scale_ge_of_recent_window {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+theorem retained_boundary_scale_ge_of_recent_window {H : Surgery.Topology.RetainedCoreHistory.{u}} {p : Surgery.Topology.CutoffParameters}
     {T₀ σ N c Tr η : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-      GeometricCutoffRecord H.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (hanti : AntitoneOn p.neckRadius (Ici 0)) (hσ0 : 0 ≤ σ) (hN : 0 < N) (hc : 0 < c)
     (hρc : p.neckRadius σ ^ 2 ≤ c / N) (hlate : σ ≤ 2 * T₀)
     (hη : 0 ≤ η) (hηN : 2 * η ^ 2 * N ≤ 1) (hTr : Tr ≤ σ)
@@ -379,10 +380,10 @@ theorem retained_boundary_scale_ge_of_recent_window {H : RetainedCoreHistory.{u}
   exact sepRhoPlus'_of_recentSupply (records i hi) b hanti (hΛδ i hi) hη hηN hσ0 hTr hl
     (hrec i hi)
 
-theorem recent_rescale {K : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
-    {q : CutoffParameters} {T₀ Tr η : ℝ}
+theorem recent_rescale {K : Surgery.Topology.RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
+    {q : Surgery.Topology.CutoffParameters} {T₀ Tr η : ℝ}
     (recs : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
-      GeometricCutoffRecord K.toHistory i q)
+      Surgery.Topology.GeometricCutoffRecord K.toHistory i q)
     (hrec : ∀ i hi (t : ℝ), Tr ≤ t → K.time i.succ ∈ Icc (t / 2) t →
       ∀ h, (recs i hi).nominalRadius h ≤ η * q.neckRadius t)
     (i : Fin (K.rescale c hc).eventCount)
@@ -413,4 +414,4 @@ theorem recent_rescale {K : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
   rw [← mul_div_assoc]
   exact div_le_div_of_nonneg_right hb hs.le
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

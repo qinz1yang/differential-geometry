@@ -7,32 +7,25 @@ public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basi
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg riemannianFiberNormSq_zero)
 
 noncomputable section
 set_option autoImplicit false
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Metric.Contraction
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad covGrad_zero unitTensor unitModel
-    reindexCoefficientInputSlots reindexCoefficientInputSlots_toSection reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply)
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open TensorMultilinear
+open DifferentialGeometry.Geometry.OperatorField.Defs.Connection
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (covGrad covGrad_zero)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel (unitTensor unitModel)
+open DifferentialGeometry.Geometry.Operator.Tensor (reindexCoefficientInputSlots reindexCoefficientInputSlots_toSection reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply)
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -50,9 +43,9 @@ noncomputable def interiorProductCoefficient (g : SmoothRiemannianMetric I M) :
 
 noncomputable def interiorProductCoefficientTensor (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g 0 1) :
     SmoothCcTensor g 2 1 :=
-  ccOperatorFieldComp (I := I) (M := M) g 2 3 1
+  OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 3 1
     (interiorProductCoefficient (I := I) (M := M) g)
-    (slotExtend (I := I) (M := M) g 1 2 (slotExtend (I := I) (M := M) g 0 1 om))
+    (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2 (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 om))
 
 section Eval
 
@@ -162,27 +155,27 @@ private lemma ipjb_slotExt2_toModel (g : SmoothRiemannianMetric I M)
     (om : SmoothCcTensor g 0 1) (x : M) (A : Tensor0SSpace 2 I x) (u0 u1 u2 : E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (slotExtend (I := I) (M := M) g 1 2
-            (slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A)
         ![u0, u1, u2] =
       Tensor0SSpace.toModel A ![u0, u1] *
         unitModel (I := I) (M := M) g 1 om x ![u2] := by
   have h0 : Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (slotExtend (I := I) (M := M) g 1 2
-          (slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A) ![u0, u1, u2] =
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A) ![u0, u1, u2] =
       Tensor0SSpace.toModel
         (slotExtendFib (I := I) (M := M) 1 2 x
           (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (slotExtend (I := I) (M := M) g 0 1 om).toSection x) A)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 om).toSection x) A)
         (Fin.cons u0 ![u1, u2]) := rfl
   rw [h0]
-  rw [DifferentialGeometry.Integral.Connection.slotExtendFib_apply_eval (I := I) (M := M) 1 2 x
+  rw [DifferentialGeometry.Geometry.OperatorField.Basic.Connection.slotExtendFib_apply_eval (I := I) (M := M) 1 2 x
     (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (slotExtend (I := I) (M := M) g 0 1 om).toSection x) A u0 ![u1, u2]]
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 om).toSection x) A u0 ![u1, u2]]
   have h1 : Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (slotExtend (I := I) (M := M) g 0 1 om).toSection x)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 om).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x A
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm u0))) ![u1, u2] =
       Tensor0SSpace.toModel
@@ -192,7 +185,7 @@ private lemma ipjb_slotExt2_toModel (g : SmoothRiemannianMetric I M)
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm u0)))
         (Fin.cons u1 ![u2]) := rfl
   rw [h1]
-  rw [DifferentialGeometry.Integral.Connection.slotExtendFib_apply_eval (I := I) (M := M) 0 1 x
+  rw [DifferentialGeometry.Geometry.OperatorField.Basic.Connection.slotExtendFib_apply_eval (I := I) (M := M) 0 1 x
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from om.toSection x)
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x A
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm u0)) u1 ![u2]]
@@ -257,7 +250,7 @@ theorem interiorProduct_eq_cometricDoubleTrace_slotExtend (g : SmoothRiemannianM
         g.inner x V z) :
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 1 I x from
         (interiorProductCoefficientTensor (I := I) (M := M) g om).toSection x) =
-      Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x V := by
+      TensorField.Algebra.interiorProduct (𝕜 := ℝ) (I := I) 1 x V := by
   classical
   apply ContinuousLinearMap.ext
   intro A
@@ -265,12 +258,12 @@ theorem interiorProduct_eq_cometricDoubleTrace_slotExtend (g : SmoothRiemannianM
   apply ContinuousMultilinearMap.ext
   intro m
   have hRHS : Tensor0SSpace.toModel
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x V A) m =
+      (TensorField.Algebra.interiorProduct (𝕜 := ℝ) (I := I) 1 x V A) m =
       Tensor0SSpace.toModel A
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x V) (fun k => m k)) := by
     have h1 : Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x V A) =
-        Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) 1
+        (TensorField.Algebra.interiorProduct (𝕜 := ℝ) (I := I) 1 x V A) =
+        TensorField.Algebra.modelInteriorProduct (𝕜 := ℝ) (E := E) 1
           (tangentSpaceModelContinuousLinearEquiv (I := I) x V)
           (Tensor0SSpace.toModel A) := rfl
     rw [h1]
@@ -282,12 +275,12 @@ theorem interiorProduct_eq_cometricDoubleTrace_slotExtend (g : SmoothRiemannianM
         (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
           (cometricDoubleTraceField (I := I) g 1).toSection x)
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (slotExtend (I := I) (M := M) g 1 2
-            (slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A) from rfl]
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A) from rfl]
   set S : Tensor0SSpace 3 I x :=
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
-      (slotExtend (I := I) (M := M) g 1 2
-        (slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A with hS_def
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A with hS_def
   rw [reindexCoefficientInputSlotsFiber_apply (I := I) 3 1 interiorProductTracePerm x
     (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
       (cometricDoubleTraceField (I := I) g 1).toSection x) S]

@@ -6,9 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basi
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -18,14 +16,12 @@ open scoped Manifold Topology ContDiff
 open TangentBundle
   (chartFiberCoord chartFiberCoord_def extChartAt_tangent_zero_apply_chartFiber)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Reparametrization
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+
+
+open DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,26 +31,26 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartChristoffelContraction_smul_left_right
     (g : SmoothRiemannianMetric I M) (α : M) (a : ℝ) (v w : E) (y : E) :
-    chartChristoffelContraction (I := I) g α (a • v) (a • w) y
-      = (a * a) • chartChristoffelContraction (I := I) g α v w y := by
+    Equation.chartChristoffelContraction (I := I) g α (a • v) (a • w) y
+      = (a * a) • Equation.chartChristoffelContraction (I := I) g α v w y := by
   classical
-  unfold chartChristoffelContraction
+  unfold Equation.chartChristoffelContraction
   rw [Finset.smul_sum]
   refine Finset.sum_congr rfl ?_
   intro k _
   rw [smul_smul]
   congr 1
-  calc ∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-          chartCoord (E := E) i (a • v) * chartCoord (E := E) j (a • w)
-      = ∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-          (a * chartCoord (E := E) i v) * (a * chartCoord (E := E) j w) := by
+  calc ∑ i, ∑ j, ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
+          Equation.chartCoord (E := E) i (a • v) * Equation.chartCoord (E := E) j (a • w)
+      = ∑ i, ∑ j, ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
+          (a * Equation.chartCoord (E := E) i v) * (a * Equation.chartCoord (E := E) j w) := by
         refine Finset.sum_congr rfl ?_
         intro i _
         refine Finset.sum_congr rfl ?_
         intro j _
-        rw [chartCoord_smul, chartCoord_smul]
-    _ = (a * a) * ∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-          chartCoord (E := E) i v * chartCoord (E := E) j w := by
+        rw [Equation.chartCoord_smul, Equation.chartCoord_smul]
+    _ = (a * a) * ∑ i, ∑ j, ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
+          Equation.chartCoord (E := E) i v * Equation.chartCoord (E := E) j w := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl ?_
         intro i _
@@ -100,24 +96,24 @@ theorem hasDerivWithinAt_chartPhaseVF_at_zero_section_within
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : ℝ → TangentBundle I M} {S : Set ℝ} {t : ℝ}
     (ht : t ∈ S) (hsrc : (f t).proj ∈ (chartAt H α).source)
-    (hf : IsMIntegralCurveOn f (geodesicVectorFieldChart (I := I) g α) S) :
+    (hf : IsMIntegralCurveOn f (Equation.geodesicVectorFieldChart (I := I) g α) S) :
     HasDerivWithinAt
       (fun s' : ℝ => extChartAt I.tangent
         (⟨α, (0 : E)⟩ : TangentBundle I M) (f s'))
-      (chartPhaseVF (I := I) g α
+      (Geodesic.Flow.chartPhaseVF (I := I) g α
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (f t)))
       S t := by
   classical
   set q₀ : TangentBundle I M := (⟨α, (0 : E)⟩ : TangentBundle I M) with hq₀_def
   have hf_chsrc : f t ∈ (chartAt (ModelProd H E) q₀).source :=
-    (mem_chartAt_modelProd_zero_source_iff (I := I) α (f t)).mpr hsrc
+    (Exponential.ChartFlow.Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) α (f t)).mpr hsrc
   rw [hasDerivWithinAt_iff_hasFDerivWithinAt]
   have hchart : HasMFDerivWithinAt I.tangent 𝓘(ℝ, E × E)
       (extChartAt I.tangent q₀) Set.univ (f t)
       (tangentLinearMapOfModel (I := I.tangent) (I' := 𝓘(ℝ, E × E))
         (x := f t) (y := I.tangent (chartAt (ModelProd H E) q₀ (f t)))
         (tangentCoordChange I.tangent (f t) q₀ (f t))) := by
-    have hchartRaw := (ModelWithCorners.hasMFDerivAt_model I.tangent).comp (f t)
+    have hchartRaw := (DifferentialGeometry.Geometry.Bundle.ModelWithCorners.hasMFDerivAt_model I.tangent).comp (f t)
       (((mdifferentiable_chart q₀).mdifferentiableAt hf_chsrc).hasMFDerivAt)
     refine hchartRaw.hasMFDerivWithinAt.congr_mfderiv ?_
     apply tangentLinearMapToModel_injective
@@ -133,7 +129,7 @@ theorem hasDerivWithinAt_chartPhaseVF_at_zero_section_within
         (x := t) (y := f t)
         (ContinuousLinearMap.toSpanSingleton ℝ
           (tangentSpaceModelContinuousLinearEquiv (I := I.tangent) (f t)
-            (geodesicVectorFieldChart (I := I) g α (f t))))) := by
+            (Equation.geodesicVectorFieldChart (I := I) g α (f t))))) := by
     refine (hf t ht).congr_mfderiv ?_
     apply tangentLinearMapToModel_injective
     rw [tangentLinearMapToModel_ofModel]
@@ -144,11 +140,11 @@ theorem hasDerivWithinAt_chartPhaseVF_at_zero_section_within
   have hval :
       (tangentCoordChange I.tangent (f t) (⟨α, (0 : E)⟩ : TangentBundle I M) (f t))
           (tangentSpaceModelContinuousLinearEquiv (I := I.tangent) (f t)
-            (geodesicVectorFieldChart (I := I) g α (f t))) =
-        chartPhaseVF (I := I) g α
+            (Equation.geodesicVectorFieldChart (I := I) g α (f t))) =
+        Geodesic.Flow.chartPhaseVF (I := I) g α
           (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (f t)) := by
-    trans (geodesicVectorFieldChartFiber (I := I) g α (f t))
-    · exact tangentCoordChange_tangent_geodesicVF (I := I) g α (f t) hsrc
+    trans (Equation.geodesicVectorFieldChartFiber (I := I) g α (f t))
+    · exact Exponential.ChartFlow.Coordinates.tangentCoordChange_tangent_geodesicVF (I := I) g α (f t) hsrc
     · symm
       rw [extChartAt_tangent_zero_apply_chartFiber (I := I) α hsrc]
       rfl
@@ -157,7 +153,7 @@ theorem hasDerivWithinAt_chartPhaseVF_at_zero_section_within
       (tangentLinearMapOfModel (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, E × E))
         (x := t) (y := I.tangent (chartAt (ModelProd H E) q₀ (f t)))
         (ContinuousLinearMap.toSpanSingleton ℝ
-          (chartPhaseVF (I := I) g α
+          (Geodesic.Flow.chartPhaseVF (I := I) g α
             (extChartAt I.tangent q₀ (f t))))) := by
     refine hcomp.congr_mfderiv ?_
     apply ContinuousLinearMap.ext
@@ -167,9 +163,9 @@ theorem hasDerivWithinAt_chartPhaseVF_at_zero_section_within
     change tangentCoordChange I.tangent (f t) q₀ (f t)
         (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) t r •
           tangentSpaceModelContinuousLinearEquiv (I := I.tangent) (f t)
-            (geodesicVectorFieldChart (I := I) g α (f t))) =
+            (Equation.geodesicVectorFieldChart (I := I) g α (f t))) =
       tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) t r •
-        chartPhaseVF (I := I) g α (extChartAt I.tangent q₀ (f t))
+        Geodesic.Flow.chartPhaseVF (I := I) g α (extChartAt I.tangent q₀ (f t))
     rw [map_smul, hq₀_def, hval]
   exact _root_.HasMFDerivWithinAt.hasFDerivWithinAt hcompClean
 
@@ -190,7 +186,7 @@ theorem hasMFDerivWithinAt_of_chartPhase_at_zero_section
   set q₀ : TangentBundle I M := (⟨α, (0 : E)⟩ : TangentBundle I M) with hq₀
   have hcs0_mem_extq0 : c s₀ ∈ (extChartAt I.tangent q₀).source := by
     rw [extChartAt_source]
-    exact (mem_chartAt_modelProd_zero_source_iff (I := I) α (c s₀)).mpr hsrc
+    exact (Exponential.ChartFlow.Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) α (c s₀)).mpr hsrc
   have hcs0_mem_extself : c s₀ ∈ (extChartAt I.tangent (c s₀)).source :=
     mem_extChartAt_source (c s₀)
   have hUnhds : c ⁻¹' (extChartAt I.tangent q₀).source ∈ 𝓝[S'] s₀ :=
@@ -274,12 +270,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem geodesicVectorFieldChart_eq_zero_of_notMem_source
     (g : SmoothRiemannianMetric I M) (α : M) (p : TangentBundle I M)
     (hp : p.proj ∉ (chartAt H α).source) :
-    geodesicVectorFieldChart (I := I) g α p = 0 := by
-  unfold geodesicVectorFieldChart
+    Equation.geodesicVectorFieldChart (I := I) g α p = 0 := by
+  unfold Equation.geodesicVectorFieldChart
   have hbase : p ∉ (trivializationAt (E × E) (TangentSpace I.tangent)
       (⟨α, (0 : E)⟩ : TangentBundle I M)).baseSet := by
-    rw [← geodesicChartDomain_eq_trivBaseSet]
-    exact fun hh => hp (proj_mem_chartAt_source_of_mem_geodesicChartDomain (I := I) hh)
+    rw [← Equation.geodesicChartDomain_eq_trivBaseSet]
+    exact fun hh => hp (Equation.proj_mem_chartAt_source_of_mem_geodesicChartDomain (I := I) hh)
   rw [Bundle.Trivialization.symmL_apply_of_notMem _ hbase]
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -301,11 +297,11 @@ theorem tangentCoordChange_zero_section_geodesicVF
     (hq : q.proj ∈ (chartAt H α).source) :
     tangentCoordChange I.tangent
         (⟨α, (0 : TangentSpace I α)⟩ : TangentBundle I M) q q
-      (geodesicVectorFieldChartFiber (I := I) g α q)
+      (Equation.geodesicVectorFieldChartFiber (I := I) g α q)
       = tangentSpaceModelContinuousLinearEquiv (I := I.tangent) q
-          (geodesicVectorFieldChart (I := I) g α q) := by
+          (Equation.geodesicVectorFieldChart (I := I) g α q) := by
   classical
-  have hfwd := tangentCoordChange_tangent_geodesicVF (I := I) g α q hq
+  have hfwd := Exponential.ChartFlow.Coordinates.tangentCoordChange_tangent_geodesicVF (I := I) g α q hq
   rw [← hfwd]
   rw [tangentCoordChange_comp (I := I.tangent)
     (w := q) (x := (⟨α, (0 : TangentSpace I α)⟩ : TangentBundle I M))
@@ -314,16 +310,16 @@ theorem tangentCoordChange_zero_section_geodesicVF
   · have hself : q ∈ (extChartAt I.tangent q).source := mem_extChartAt_source q
     have hα : q ∈ (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).source := by
       rw [extChartAt_source]
-      exact (mem_chartAt_modelProd_zero_source_iff (I := I) α q).mpr hq
+      exact (Exponential.ChartFlow.Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) α q).mpr hq
     exact ⟨⟨hself, hα⟩, hself⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartPhaseVF_extChartAt_zero_section
     (g : SmoothRiemannianMetric I M) (α : M)
     {p : TangentBundle I M} (hp : p.proj ∈ (chartAt H α).source) :
-    chartPhaseVF (I := I) g α
+    Geodesic.Flow.chartPhaseVF (I := I) g α
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) p)
-      = geodesicVectorFieldChartFiber (I := I) g α p := by
+      = Equation.geodesicVectorFieldChartFiber (I := I) g α p := by
   rw [extChartAt_tangent_zero_apply_chartFiber (I := I) α hp]
   rfl
 
@@ -348,13 +344,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem inchart_rescaledLift_chartPhase
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : ℝ → TangentBundle I M} {S : Set ℝ}
-    (hf : IsMIntegralCurveOn f (geodesicVectorFieldChart (I := I) g α) S) (c d : ℝ)
+    (hf : IsMIntegralCurveOn f (Equation.geodesicVectorFieldChart (I := I) g α) S) (c d : ℝ)
     {s₀ : ℝ} (hs₀ : c * s₀ + d ∈ S)
     (hsrc : (f (c * s₀ + d)).proj ∈ (chartAt H α).source) :
     HasDerivWithinAt
       (fun s : ℝ => extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)
         (⟨(f (c * s + d)).proj, c • (f (c * s + d)).snd⟩ : TangentBundle I M))
-      (chartPhaseVF (I := I) g α
+      (Geodesic.Flow.chartPhaseVF (I := I) g α
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)
           (⟨(f (c * s₀ + d)).proj, c • (f (c * s₀ + d)).snd⟩ : TangentBundle I M)))
       {s : ℝ | c * s + d ∈ S} s₀ := by
@@ -367,44 +363,44 @@ private theorem inchart_rescaledLift_chartPhase
   have haff_s0 : aff s₀ = a := rfl
   have hfwd : HasDerivWithinAt
       (fun s' : ℝ => extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (f s'))
-      (chartPhaseVF (I := I) g α
+      (Geodesic.Flow.chartPhaseVF (I := I) g α
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (f a))) S a :=
     hasDerivWithinAt_chartPhaseVF_at_zero_section_within (I := I) g α hs₀ hsrc hf
   have hcomp : HasDerivWithinAt
       ((fun s' : ℝ => extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (f s')) ∘ aff)
-      (c • chartPhaseVF (I := I) g α
+      (c • Geodesic.Flow.chartPhaseVF (I := I) g α
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (f a)))
       {s : ℝ | c * s + d ∈ S} s₀ :=
     HasDerivWithinAt.scomp (x := s₀) (haff_s0 ▸ hfwd) haff_deriv hmaps
   have hcomp2 : HasDerivWithinAt
       (fun s => fiberRescaleCLM (E := E) c
         ((fun s' : ℝ => extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (f s')) (aff s)))
-      (fiberRescaleCLM (E := E) c (c • chartPhaseVF (I := I) g α
+      (fiberRescaleCLM (E := E) c (c • Geodesic.Flow.chartPhaseVF (I := I) g α
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (f a))))
       {s : ℝ | c * s + d ∈ S} s₀ :=
     (fiberRescaleCLM (E := E) c).hasFDerivAt.comp_hasDerivWithinAt s₀ hcomp
   have hderiv_eq :
-      fiberRescaleCLM (E := E) c (c • chartPhaseVF (I := I) g α
+      fiberRescaleCLM (E := E) c (c • Geodesic.Flow.chartPhaseVF (I := I) g α
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (f a)))
-      = chartPhaseVF (I := I) g α
+      = Geodesic.Flow.chartPhaseVF (I := I) g α
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)
           (⟨(f a).proj, c • (f a).snd⟩ : TangentBundle I M)) := by
     rw [extChartAt_tangent_zero_fiberScale (I := I) α c hsrc]
     set z : E × E := extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (f a) with hz
     rw [fiberRescaleCLM_apply, rescaleChartOrbit_apply]
-    have hpvf : chartPhaseVF (I := I) g α z =
-        (z.2, -chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
-    have hrhs : chartPhaseVF (I := I) g α (z.1, c • z.2) =
-        (c • z.2, -(c * c) • chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := by
-      have h0 : chartPhaseVF (I := I) g α (z.1, c • z.2) =
-          (c • z.2, -chartChristoffelContraction (I := I) g α (c • z.2) (c • z.2) z.1) := rfl
+    have hpvf : Geodesic.Flow.chartPhaseVF (I := I) g α z =
+        (z.2, -Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
+    have hrhs : Geodesic.Flow.chartPhaseVF (I := I) g α (z.1, c • z.2) =
+        (c • z.2, -(c * c) • Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := by
+      have h0 : Geodesic.Flow.chartPhaseVF (I := I) g α (z.1, c • z.2) =
+          (c • z.2, -Equation.chartChristoffelContraction (I := I) g α (c • z.2) (c • z.2) z.1) := rfl
       rw [h0]
       refine Prod.ext rfl ?_
-      have hΓ : chartChristoffelContraction (I := I) g α (c • z.2) (c • z.2) z.1 =
-          (c * c) • chartChristoffelContraction (I := I) g α z.2 z.2 z.1 :=
+      have hΓ : Equation.chartChristoffelContraction (I := I) g α (c • z.2) (c • z.2) z.1 =
+          (c * c) • Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1 :=
         chartChristoffelContraction_smul_left_right (I := I) g α c z.2 z.2 z.1
-      change -chartChristoffelContraction (I := I) g α (c • z.2) (c • z.2) z.1 =
-          -(c * c) • chartChristoffelContraction (I := I) g α z.2 z.2 z.1
+      change -Equation.chartChristoffelContraction (I := I) g α (c • z.2) (c • z.2) z.1 =
+          -(c * c) • Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1
       rw [hΓ, neg_smul]
     rw [hrhs, hpvf]
     simp only [Prod.smul_mk, smul_neg, smul_smul]
@@ -449,7 +445,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem offchart_rescaledLift_chartDeriv_self
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : ℝ → TangentBundle I M} {S : Set ℝ}
-    (hf : IsMIntegralCurveOn f (geodesicVectorFieldChart (I := I) g α) S) (c d : ℝ)
+    (hf : IsMIntegralCurveOn f (Equation.geodesicVectorFieldChart (I := I) g α) S) (c d : ℝ)
     {s₀ : ℝ} (hs₀ : c * s₀ + d ∈ S)
     (hoff : (f (c * s₀ + d)).proj ∉ (chartAt H α).source) :
     HasDerivWithinAt
@@ -469,13 +465,13 @@ private theorem offchart_rescaledLift_chartDeriv_self
   have hfwd : HasDerivWithinAt (fun s' => extChartAt I.tangent (f a) (f s'))
       (tangentCoordChange I.tangent (f a) (f a) (f a)
         (tangentSpaceModelContinuousLinearEquiv (I := I.tangent) (f a)
-          (geodesicVectorFieldChart (I := I) g α (f a)))) S a :=
+          (Equation.geodesicVectorFieldChart (I := I) g α (f a)))) S a :=
     hf.hasDerivWithinAt (t₀ := a) hs₀ hself_source
-  have hVzero : geodesicVectorFieldChart (I := I) g α (f a) = 0 :=
+  have hVzero : Equation.geodesicVectorFieldChart (I := I) g α (f a) = 0 :=
     geodesicVectorFieldChart_eq_zero_of_notMem_source (I := I) g α (f a) hoff
   have hVzero_model :
       tangentSpaceModelContinuousLinearEquiv (I := I.tangent) (f a)
-          (geodesicVectorFieldChart (I := I) g α (f a)) = 0 := by
+          (Equation.geodesicVectorFieldChart (I := I) g α (f a)) = 0 := by
     rw [hVzero, map_zero]
   have hfwd0 : HasDerivWithinAt (fun s' => extChartAt I.tangent (f a) (f s'))
       (0 : E × E) S a := hfwd.congr_deriv (by rw [hVzero_model, map_zero])
@@ -525,7 +521,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem rescaledLift_continuousWithinAt
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : ℝ → TangentBundle I M} {S : Set ℝ}
-    (hf : IsMIntegralCurveOn f (geodesicVectorFieldChart (I := I) g α) S) (c d : ℝ)
+    (hf : IsMIntegralCurveOn f (Equation.geodesicVectorFieldChart (I := I) g α) S) (c d : ℝ)
     {s₀ : ℝ} (hs₀ : c * s₀ + d ∈ S) :
     ContinuousWithinAt
       (fun s => (⟨(f (c * s + d)).proj, c • (f (c * s + d)).snd⟩ : TangentBundle I M))
@@ -560,12 +556,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem scaledTangentLift_transport
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : ℝ → TangentBundle I M} {S : Set ℝ}
-    (hf : IsMIntegralCurveOn f (geodesicVectorFieldChart (I := I) g α) S)
+    (hf : IsMIntegralCurveOn f (Equation.geodesicVectorFieldChart (I := I) g α) S)
     (c d : ℝ) :
     IsMIntegralCurveOn
       (fun s : ℝ =>
         (⟨(f (c * s + d)).proj, c • (f (c * s + d)).snd⟩ : TangentBundle I M))
-      (geodesicVectorFieldChart (I := I) g α)
+      (Equation.geodesicVectorFieldChart (I := I) g α)
       {s : ℝ | c * s + d ∈ S} := by
   classical
   set L : ℝ → TangentBundle I M :=
@@ -578,22 +574,22 @@ theorem scaledTangentLift_transport
   · have hdin := inchart_rescaledLift_chartPhase (I := I) g α hf c d hs₀' hsrc
     have hLsrc : (L s₀).proj ∈ (chartAt H α).source := hsrc
     have hrev := hasMFDerivWithinAt_of_chartPhase_at_zero_section (I := I) α (c := L) (s₀ := s₀)
-      (w := chartPhaseVF (I := I) g α
+      (w := Geodesic.Flow.chartPhaseVF (I := I) g α
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (L s₀)))
       hLcont hLsrc hdin
-    have heq : geodesicVectorFieldChart (I := I) g α (L s₀)
+    have heq : Equation.geodesicVectorFieldChart (I := I) g α (L s₀)
         = (tangentSpaceModelContinuousLinearEquiv (I := I.tangent) (L s₀)).symm
             (tangentCoordChange I.tangent
               (⟨α, (0 : TangentSpace I α)⟩ : TangentBundle I M) (L s₀) (L s₀)
-              (chartPhaseVF (I := I) g α
+              (Geodesic.Flow.chartPhaseVF (I := I) g α
                 (extChartAt I.tangent
                   (⟨α, (0 : TangentSpace I α)⟩ : TangentBundle I M) (L s₀)))) := by
       apply (tangentSpaceModelContinuousLinearEquiv (I := I.tangent) (L s₀)).injective
       rw [ContinuousLinearEquiv.apply_symm_apply]
-      have hphase : chartPhaseVF (I := I) g α
+      have hphase : Geodesic.Flow.chartPhaseVF (I := I) g α
           (extChartAt I.tangent
             (⟨α, (0 : TangentSpace I α)⟩ : TangentBundle I M) (L s₀)) =
-          geodesicVectorFieldChartFiber (I := I) g α (L s₀) :=
+          Equation.geodesicVectorFieldChartFiber (I := I) g α (L s₀) :=
         chartPhaseVF_extChartAt_zero_section (I := I) g α hLsrc
       rw [hphase]
       exact (tangentCoordChange_zero_section_geodesicVF
@@ -603,9 +599,9 @@ theorem scaledTangentLift_transport
   · have hdoff := offchart_rescaledLift_chartDeriv_self (I := I) g α hf c d hs₀' hsrc
     have hrev := hasMFDerivWithinAt_of_chartDeriv_self (I := I) (c := L) (s₀ := s₀) (w := 0)
       hLcont hdoff
-    have hVzero : geodesicVectorFieldChart (I := I) g α (L s₀) = 0 :=
+    have hVzero : Equation.geodesicVectorFieldChart (I := I) g α (L s₀) = 0 :=
       geodesicVectorFieldChart_eq_zero_of_notMem_source (I := I) g α (L s₀) hsrc
-    have heq : geodesicVectorFieldChart (I := I) g α (L s₀)
+    have heq : Equation.geodesicVectorFieldChart (I := I) g α (L s₀)
         = (tangentSpaceModelContinuousLinearEquiv (I := I.tangent) (L s₀)).symm
             (tangentCoordChange I.tangent (L s₀) (L s₀) (L s₀) (0 : E × E)) := by
       rw [tangentCoordChange_self (I := I.tangent) (mem_extChartAt_source (L s₀)) (v := 0),
@@ -619,12 +615,12 @@ open Filter in
 theorem isMIntegralCurveOn_geodesicVectorField_comp_affine [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     {f : ℝ → TangentBundle I M} {S : Set ℝ}
-    (hf : IsMIntegralCurveOn f (geodesicVectorField (I := I) g) S)
+    (hf : IsMIntegralCurveOn f (Equation.geodesicVectorField (I := I) g) S)
     (c d : ℝ) :
     IsMIntegralCurveOn
       (fun s : ℝ =>
         (⟨(f (c * s + d)).proj, c • (f (c * s + d)).snd⟩ : TangentBundle I M))
-      (geodesicVectorField (I := I) g) {s : ℝ | c * s + d ∈ S} := by
+      (Equation.geodesicVectorField (I := I) g) {s : ℝ | c * s + d ∈ S} := by
   classical
   intro s₀ hs₀
   let u₀ : ℝ := c * s₀ + d
@@ -646,8 +642,8 @@ theorem isMIntegralCurveOn_geodesicVectorField_comp_affine [I.Boundaryless]
   have hTsrc : ∀ t ∈ T, (f t).proj ∈ (chartAt H α).source :=
     fun _ ht => ht.2
   have hf_chart :
-      IsMIntegralCurveOn f (geodesicVectorFieldChart (I := I) g α) T := by
-    apply (isMIntegralCurveOn_geodesicVectorFieldChart_iff (I := I) g α hTsrc).mpr
+      IsMIntegralCurveOn f (Equation.geodesicVectorFieldChart (I := I) g α) T := by
+    apply (Geodesic.Flow.isMIntegralCurveOn_geodesicVectorFieldChart_iff (I := I) g α hTsrc).mpr
     exact hf.mono inter_subset_left
   have hscaled := scaledTangentLift_transport (I := I) g α hf_chart c d
   have hs₀T : c * s₀ + d ∈ T := by
@@ -666,7 +662,7 @@ theorem isMIntegralCurveOn_geodesicVectorField_comp_affine [I.Boundaryless]
         TangentBundle I M)).proj ∈ (chartAt H α).source := by
     change (f u₀).proj ∈ (chartAt H α).source
     exact hu₀src
-  simpa only [geodesicVectorFieldChart_eq_geodesicVectorField
+  simpa only [Geodesic.Flow.geodesicVectorFieldChart_eq_geodesicVectorField
     (I := I) g α hLsrc] using hderiv'
 
 section AffinePathELengthReparam
@@ -716,7 +712,7 @@ theorem pathELength_comp_affineHomeo
 
 end AffinePathELengthReparam
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Reparametrization

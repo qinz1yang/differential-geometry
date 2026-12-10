@@ -8,10 +8,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 @[expose] public section
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.Manifold
 
 section
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -20,33 +18,31 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle _root_.MeasureTheory
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open _root_.MeasureTheory
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 
 
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem canonicalAlternative_cap_of_tube_disjoint_ball [PreconnectedSpace M]
-    {eps C : ℝ} {x : M} {t : ℝ} {U : Set M} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+    {eps C : ℝ} {x : M} {t : ℝ} {U : Set M} {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     (L : LocalCap S D eps x t U) {r : ℝ}
     (hr : 10000 / Real.sqrt (S.scalar t x) ≤ r)
-    (havoid : ∀ y ∈ L.tube, y ∉ riemannianBallOf (I := ThreeSpaceModel) (S.metric t) x r) :
+    (havoid : ∀ y ∈ L.tube, y ∉ riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x r) :
     Nonempty (CanonicalAlternative S D eps C x t U) :=
   ⟨CanonicalAlternative.cap L fun y hy =>
     hr.trans (DifferentialGeometry.Geometry.Metric.metricDistance_ge_of_not_mem_riemannianBallOf (S.metric t) (havoid y hy))⟩
 
 section NeckChain
 
-variable {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+variable {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.tube_window_subset_source {eps : ℝ} {x : M} {t : ℝ}
@@ -180,19 +176,17 @@ open Set
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {p : M} {U : Set M}
 
 omit [T2Space M] in
 theorem LocalCap.tube_depth_of_ball_subset_core_interior
-    (cap : LocalCap S D eps p t U) (g : SmoothRiemannianMetric ThreeSpaceModel M) {r : ℝ}
+    (cap : LocalCap S D eps p t U) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {r : ℝ}
     (hball : riemannianBallOf g p r ⊆ interior cap.core.carrier) :
     ∀ y ∈ cap.tube, r ≤ metricDistance g p y := by
   intro y hy
@@ -209,10 +203,8 @@ end
 end
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -234,10 +226,8 @@ open Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 

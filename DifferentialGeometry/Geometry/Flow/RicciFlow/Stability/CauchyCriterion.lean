@@ -13,14 +13,14 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open DifferentialGeometry (SmoothRiemannianMetric euclideanMetric)
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry
   (euclideanMetric_ricciTensor euclideanMetric_metricRm04At_eq_zero)
 open DifferentialGeometry.Geometry.Metric (metricDerivNorm_scaleMetric_self)
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Stability
 
 private theorem sSup_image_Icc_eq_max {g : ℝ → ℝ} {v δ : ℝ} (hv : 0 < v) (hδ : 0 < δ)
     (hA : BddAbove (g '' Set.Ioc (0 : ℝ) (min v δ)))
@@ -66,7 +66,7 @@ private theorem sSup_eq_of_const_on_nonempty {s : Set ℝ} (hs : s.Nonempty) {c 
 def localStabilityTimeZeroJetControl
     (L : ℕ → ℝ)
     (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-    (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
+    (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
   ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, 4 ≤ m →
     Tendsto (fun i : ℕ => metricDerivNormSupOn (Subtype.val ⁻¹' A) m ((ℓ i).metric 0)
       (γ.restrictOpen (ModelBall (L i))) (γ.restrictOpen (ModelBall (L i)))) atTop (𝓝 0)
@@ -74,7 +74,7 @@ def localStabilityTimeZeroJetControl
 def localStabilityInitialWindowJetControl
     (L : ℕ → ℝ) (v : ℕ → ℝ)
     (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-    (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) (δ : ℝ) : Prop :=
+    (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) (δ : ℝ) : Prop :=
   ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, 4 ≤ m →
     Tendsto (fun i : ℕ => sSup {r : ℝ | ∃ u ∈ Set.Ioc (0 : ℝ) (min (v i) δ),
       metricDerivNormSupOn (Subtype.val ⁻¹' A) m ((ℓ i).metric u)
@@ -84,7 +84,7 @@ def localStabilityInitialWindowJetControl
 def localStabilityPositiveSlabJetControl
     (L : ℕ → ℝ) (v : ℕ → ℝ)
     (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-    (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) (δ : ℝ) : Prop :=
+    (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) (δ : ℝ) : Prop :=
   ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, 4 ≤ m →
     Tendsto (fun i : ℕ => sSup {r : ℝ | ∃ u ∈ Set.Icc (min (v i) δ) (v i),
       metricDerivNormSupOn (Subtype.val ⁻¹' A) m ((ℓ i).metric u)
@@ -94,7 +94,7 @@ def localStabilityPositiveSlabJetControl
 def localStabilitySlabDerivativeBound
     (L : ℕ → ℝ) (v : ℕ → ℝ)
     (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-    (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
+    (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
   ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, 4 ≤ m →
     ∃ C : ℝ, 0 ≤ C ∧ ∀ i : ℕ, ∀ u ∈ Set.Icc (0 : ℝ) (v i),
       metricDerivNormSupOn (Subtype.val ⁻¹' A) m ((ℓ i).metric u)
@@ -103,7 +103,7 @@ def localStabilitySlabDerivativeBound
 def localStabilityConclusion
     (L : ℕ → ℝ) (v : ℕ → ℝ)
     (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-    (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
+    (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
   ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, 4 ≤ m →
     Tendsto (fun i : ℕ => sSup {r : ℝ | ∃ u ∈ Set.Icc (0 : ℝ) (v i),
       metricDerivNormSupOn (Subtype.val ⁻¹' A) m ((ℓ i).metric u)
@@ -115,8 +115,8 @@ def IsLocalStabilityVanishingInput : Prop :=
     ∀ (L : ℕ → ℝ) (_hLpos : ∀ i, 0 < L i) (_hLtop : Tendsto L atTop atTop)
       (v : ℕ → ℝ) (hv : ∀ i, 0 < v i) (_hvθ : ∀ i, v i ≤ θ)
       (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-      (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
-      (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
+      (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
+      (∀ i, IsSolutionOn (ℓ i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
       (∀ i, ∀ x : ↥(ModelBall (L i)),
         curvatureNormSq ((ℓ i).metric (v i)) x
           (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
@@ -129,8 +129,8 @@ def IsLocalStabilitySlabDerivativeBoundInput : Prop :=
     ∀ (L : ℕ → ℝ) (_hLpos : ∀ i, 0 < L i) (_hLtop : Tendsto L atTop atTop)
       (v : ℕ → ℝ) (hv : ∀ i, 0 < v i) (_hvθ : ∀ i, v i ≤ θ)
       (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-      (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
-      (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
+      (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
+      (∀ i, IsSolutionOn (ℓ i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
       (∀ i, ∀ x : ↥(ModelBall (L i)),
         curvatureNormSq ((ℓ i).metric (v i)) x
           (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
@@ -143,8 +143,8 @@ def IsLocalStabilityWindowSlabInput (δ : ℝ) : Prop :=
     ∀ (L : ℕ → ℝ) (_hLpos : ∀ i, 0 < L i) (_hLtop : Tendsto L atTop atTop)
       (v : ℕ → ℝ) (hv : ∀ i, 0 < v i) (_hvθ : ∀ i, v i ≤ θ)
       (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-      (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
-      (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
+      (ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
+      (∀ i, IsSolutionOn (ℓ i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
       (∀ i, ∀ x : ↥(ModelBall (L i)),
         curvatureNormSq ((ℓ i).metric (v i)) x
           (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
@@ -156,7 +156,7 @@ def IsLocalStabilityWindowSlabInput (δ : ℝ) : Prop :=
 theorem localStabilityTimeZeroJetControl_of_initialJetHypothesis
     {L : ℕ → ℝ}
     {γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3))}
-    {ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
+    {ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
     (h : localStabilityInitialJetHypothesis L γ ℓ) :
     localStabilityTimeZeroJetControl L γ ℓ :=
   fun A hA m _ => h A hA m
@@ -164,7 +164,7 @@ theorem localStabilityTimeZeroJetControl_of_initialJetHypothesis
 theorem localStabilityIntervalSup_eq_max
     {L : ℕ → ℝ} {v : ℕ → ℝ} (hv : ∀ i, 0 < v i)
     {γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3))}
-    {ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
+    {ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
     (hb : localStabilitySlabDerivativeBound L v γ ℓ) {δ : ℝ} (hδ : 0 < δ)
     (A : Set (EuclideanSpace ℝ (Fin 3))) (hA : IsCompact A) (m : ℕ) (hm : 4 ≤ m) (i : ℕ) :
     sSup {r : ℝ | ∃ u ∈ Set.Icc (0 : ℝ) (v i),
@@ -196,7 +196,7 @@ theorem localStabilityIntervalSup_eq_max
 theorem bddAbove_localStabilityIccValues
     {L : ℕ → ℝ} {v : ℕ → ℝ}
     {γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3))}
-    {ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
+    {ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
     (hb : localStabilitySlabDerivativeBound L v γ ℓ)
     (A : Set (EuclideanSpace ℝ (Fin 3))) (hA : IsCompact A) (m : ℕ) (hm : 4 ≤ m) (i : ℕ) :
     BddAbove {r : ℝ | ∃ u ∈ Set.Icc (0 : ℝ) (v i),
@@ -210,7 +210,7 @@ theorem bddAbove_localStabilityIccValues
 theorem localStabilityConclusion_iff_of_slabDerivativeBound
     {L : ℕ → ℝ} {v : ℕ → ℝ} (hv : ∀ i, 0 < v i)
     {γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3))}
-    {ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
+    {ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
     (hb : localStabilitySlabDerivativeBound L v γ ℓ) {δ : ℝ} (hδ : 0 < δ) :
     localStabilityConclusion L v γ ℓ ↔
       localStabilityTimeZeroJetControl L γ ℓ ∧
@@ -297,8 +297,8 @@ theorem tendsto_shortEuclideanBallTime : Tendsto shortEuclideanBallTime atTop (�
   exact hbase.comp (tendsto_add_atTop_nat 1)
 
 noncomputable abbrev constantBallSolution (i : ℕ) :
-    SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i))) :=
-  SolutionFamily.const (flatBallMetric (flatBallRadius i))
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i))) :=
+  DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (flatBallMetric (flatBallRadius i))
 
 
 @[simp] theorem constantBallSolution_base_metric (i : ℕ) (u : ℝ) :
@@ -306,10 +306,10 @@ noncomputable abbrev constantBallSolution (i : ℕ) :
   rfl
 
 theorem isSolutionOn_constantBallSolution (i : ℕ) :
-    IsSolutionOn (constantBallSolution i) (RealTimeInterval.closed (0 : ℝ) (flatBallTime i) (le_of_lt (flatBallTime_pos i))) :=
+    IsSolutionOn (constantBallSolution i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (flatBallTime i) (le_of_lt (flatBallTime_pos i))) :=
   isSolutionOn_const_of_ricciTensor_eq_zero (flatBallMetric (flatBallRadius i))
     (fun x v w => ricciTensor_flatBallMetric_eq_zero (flatBallRadius i) x v w)
-    (RealTimeInterval.closed (0 : ℝ) (flatBallTime i) (le_of_lt (flatBallTime_pos i)))
+    (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (flatBallTime i) (le_of_lt (flatBallTime_pos i)))
 
 theorem curvatureNormSq_constantBallSolution_le (i : ℕ)
     (x : ↥(ModelBall (flatBallRadius i))) :
@@ -324,7 +324,7 @@ theorem metricDerivNormSupOn_constantBallSolution_eq_zero (i : ℕ) (A : Set (Eu
       (Subtype.val ⁻¹' A) m ((constantBallSolution i).metric u)
       (flatBallMetric (flatBallRadius i)) (flatBallMetric (flatBallRadius i)) = 0 := by
   rw [constantBallSolution_base_metric]
-  exact metricDerivNormSupOn_self (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i)))
+  exact DerivativeNorm.metricDerivNormSupOn_self (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i)))
     (Subtype.val ⁻¹' A) m _ _
 
 theorem constantBall_metricDerivNormSupOn_tendsto_zero :
@@ -389,8 +389,8 @@ theorem constantBall_localStabilitySlabDerivativeBound :
   norm_num
 
 noncomputable abbrev shortScaledBallSolution (i : ℕ) :
-    SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i))) :=
-  SolutionFamily.const (flatBallScaledMetric (flatBallRadius i) (flatBallRescale i)
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i))) :=
+  DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (flatBallScaledMetric (flatBallRadius i) (flatBallRescale i)
       (flatBallRescale_pos i))
 
 
@@ -402,13 +402,13 @@ noncomputable abbrev shortScaledBallSolution (i : ℕ) :
 
 theorem isSolutionOn_shortScaledBallSolution (i : ℕ) :
     IsSolutionOn (shortScaledBallSolution i)
-      (RealTimeInterval.closed (0 : ℝ) (shortEuclideanBallTime i)
+      (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (shortEuclideanBallTime i)
         (le_of_lt (shortEuclideanBallTime_pos i))) :=
   isSolutionOn_const_of_ricciTensor_eq_zero
     (flatBallScaledMetric (flatBallRadius i) (flatBallRescale i) (flatBallRescale_pos i))
     (fun x v w => ricciTensor_flatBallScaledMetric_eq_zero (flatBallRadius i)
       (flatBallRescale i) (flatBallRescale_pos i) x v w)
-    (RealTimeInterval.closed (0 : ℝ) (shortEuclideanBallTime i)
+    (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (shortEuclideanBallTime i)
       (le_of_lt (shortEuclideanBallTime_pos i)))
 
 theorem curvatureNormSq_shortScaledBallSolution_le (i : ℕ)
@@ -417,11 +417,11 @@ theorem curvatureNormSq_shortScaledBallSolution_le (i : ℕ)
       (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i)))
         ((shortScaledBallSolution i).metric (shortEuclideanBallTime i)) x)
       ≤ (1 : ℝ) ^ 2 := by
-  have hz : Tensor0SBundle.normSq0S (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))))
+  have hz : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))))
       (M := ↥(ModelBall (flatBallRadius i)))
       (flatBallScaledMetric (flatBallRadius i) (flatBallRescale i) (flatBallRescale_pos i)) x 4
-      (0 : Tensor0SBundle.Tensor0SSpace 4 (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) x) = 0 :=
-    (Tensor0SBundle.normSq0S_eq_zero_iff _ _ _ _).mpr rfl
+      (0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) x) = 0 :=
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff _ _ _ _).mpr rfl
   rw [shortScaledBallSolution_base_metric, metricRm04At_flatBallScaledMetric_eq_zero,
     curvatureNormSq, hz]
   norm_num
@@ -534,8 +534,8 @@ theorem shortScaledBall_conclusion_sup_pos (i : ℕ) :
   exact lt_of_lt_of_le hpos (le_csSup hbdd hmem)
 
 noncomputable abbrev twoScaledBallSolution (i : ℕ) :
-    SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i))) :=
-  SolutionFamily.const (flatBallScaledMetric (flatBallRadius i) 2 (by norm_num))
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i))) :=
+  DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (flatBallScaledMetric (flatBallRadius i) 2 (by norm_num))
 
 
 @[simp] theorem twoScaledBallSolution_base_metric (i : ℕ) (u : ℝ) :
@@ -544,23 +544,23 @@ noncomputable abbrev twoScaledBallSolution (i : ℕ) :
   rfl
 
 theorem isSolutionOn_twoScaledBallSolution (i : ℕ) :
-    IsSolutionOn (twoScaledBallSolution i) (RealTimeInterval.closed (0 : ℝ) (flatBallTime i) (le_of_lt (flatBallTime_pos i))) :=
+    IsSolutionOn (twoScaledBallSolution i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (flatBallTime i) (le_of_lt (flatBallTime_pos i))) :=
   isSolutionOn_const_of_ricciTensor_eq_zero
     (flatBallScaledMetric (flatBallRadius i) 2 (by norm_num))
     (fun x v w => ricciTensor_flatBallScaledMetric_eq_zero (flatBallRadius i) 2
       (by norm_num) x v w)
-    (RealTimeInterval.closed (0 : ℝ) (flatBallTime i) (le_of_lt (flatBallTime_pos i)))
+    (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (flatBallTime i) (le_of_lt (flatBallTime_pos i)))
 
 theorem curvatureNormSq_twoScaledBallSolution_le (i : ℕ)
     (x : ↥(ModelBall (flatBallRadius i))) :
     curvatureNormSq ((twoScaledBallSolution i).metric (flatBallTime i)) x
       (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i)))
         ((twoScaledBallSolution i).metric (flatBallTime i)) x) ≤ (1 : ℝ) ^ 2 := by
-  have hz : Tensor0SBundle.normSq0S (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))))
+  have hz : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))))
       (M := ↥(ModelBall (flatBallRadius i)))
       (flatBallScaledMetric (flatBallRadius i) 2 (by norm_num)) x 4
-      (0 : Tensor0SBundle.Tensor0SSpace 4 (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) x) = 0 :=
-    (Tensor0SBundle.normSq0S_eq_zero_iff _ _ _ _).mpr rfl
+      (0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) x) = 0 :=
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff _ _ _ _).mpr rfl
   rw [twoScaledBallSolution_base_metric, metricRm04At_flatBallScaledMetric_eq_zero,
     curvatureNormSq, hz]
   norm_num
@@ -609,8 +609,8 @@ theorem exists_localStability_input_witness :
       ∃ L : ℕ → ℝ, (∀ i, 0 < L i) ∧ Tendsto L atTop atTop ∧
         ∃ (v : ℕ → ℝ) (hv : ∀ i, 0 < v i), (∀ i, v i ≤ θ) ∧
           ∃ γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)),
-            ∃ ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i))),
-              (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) ∧
+            ∃ ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i))),
+              (∀ i, IsSolutionOn (ℓ i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) ∧
               (∀ i, ∀ x : ↥(ModelBall (L i)),
                 curvatureNormSq ((ℓ i).metric (v i)) x
                   (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
@@ -634,8 +634,8 @@ theorem exists_localStability_vanishingDuration_witness :
         ∃ (v : ℕ → ℝ) (hv : ∀ i, 0 < v i),
           (∀ i, v i ≤ θ) ∧ Tendsto v atTop (𝓝 0) ∧
           ∃ γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)),
-            ∃ ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i))),
-              (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) ∧
+            ∃ ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i))),
+              (∀ i, IsSolutionOn (ℓ i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) ∧
               (∀ i, ∀ x : ↥(ModelBall (L i)),
                 curvatureNormSq ((ℓ i).metric (v i)) x
                   (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
@@ -672,8 +672,8 @@ theorem exists_localStability_hypotheses_not_conclusion :
       ∃ L : ℕ → ℝ, (∀ i, 0 < L i) ∧ Tendsto L atTop atTop ∧
         ∃ (v : ℕ → ℝ) (hv : ∀ i, 0 < v i), (∀ i, v i ≤ θ) ∧
           ∃ γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)),
-            ∃ ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i))),
-              (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) ∧
+            ∃ ℓ : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i))),
+              (∀ i, IsSolutionOn (ℓ i) (Analysis.TimeInterval.RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) ∧
               (∀ i, ∀ x : ↥(ModelBall (L i)),
                 curvatureNormSq ((ℓ i).metric (v i)) x
                   (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
@@ -702,4 +702,4 @@ theorem exists_localStability_hypotheses_not_conclusion :
       (s := Set.Icc (0 : ℝ) (flatBallTime i))
       ⟨0, ⟨le_rfl, (flatBallTime_pos i).le⟩⟩
       (fun u _ => metricDerivNormSupOn_twoScaledBallSolution_eq_sqrt_three_four i u)
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Stability

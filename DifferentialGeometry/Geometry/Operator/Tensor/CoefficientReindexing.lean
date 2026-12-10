@@ -11,15 +11,15 @@ public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Geometry.Operator.Tensor
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldApplication_toSection)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (operatorFieldApply operatorFieldApplication_toSection)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -128,34 +128,34 @@ theorem unitModel_operatorFieldApply_reindexCoefficientInputSlots
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (R : SmoothCcTensor g₀ r s) (σ' : Equiv.Perm (Fin r))
     (W W' : SmoothCcTensor g₀ 0 r)
-    (hWW' : ∀ x : M, unitModel (I := I) (M := M) g₀ r W' x =
-      ContinuousMultilinearMap.domDomCongr σ' (unitModel (I := I) (M := M) g₀ r W x))
+    (hWW' : ∀ x : M, Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ r W' x =
+      ContinuousMultilinearMap.domDomCongr σ' (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ r W x))
     (x : M) :
-    unitModel (I := I) (M := M) g₀ s
+    Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ s
         (operatorFieldApply (I := I) (M := M) g₀ r s
           (reindexCoefficientInputSlots (I := I) (M := M) g₀ r s R σ') W) x =
-      unitModel (I := I) (M := M) g₀ s
+      Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ s
         (operatorFieldApply (I := I) (M := M) g₀ r s R W') x := by
-  rw [unitModel, unitModel, operatorFieldApplication_toSection,
+  rw [Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel, Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel, operatorFieldApplication_toSection,
     operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.comp_apply, reindexCoefficientInputSlots_toSection]
   rw [reindexCoefficientInputSlotsFiber_apply (I := I) r s σ' x
     (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from R.toSection x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
-      W.toSection x) (unitTensor (I := I) (M := M) x))]
+      W.toSection x) (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x))]
   have hWu : Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
-        W.toSection x) (unitTensor (I := I) (M := M) x)) =
-      unitModel (I := I) (M := M) g₀ r W x := rfl
+        W.toSection x) (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)) =
+      Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ r W x := rfl
   have hW'u :
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
-        W'.toSection x) (unitTensor (I := I) (M := M) x) =
-      Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g₀ r W' x) := by
-    rw [show unitModel (I := I) (M := M) g₀ r W' x =
+        W'.toSection x) (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x) =
+      Tensor0SSpace.ofModel (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ r W' x) := by
+    rw [show Analysis.Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ r W' x =
         Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
-            W'.toSection x) (unitTensor (I := I) (M := M) x)) from rfl,
+            W'.toSection x) (Analysis.Spectral.Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x)) from rfl,
       Tensor0SSpace.ofModel_toModel]
   rw [hWu, ← hWW' x, hW'u]
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Geometry.Operator.Tensor

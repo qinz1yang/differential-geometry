@@ -11,9 +11,8 @@ open scoped Topology Manifold ContDiff ENNReal EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 theorem CylinderReference.closedBall_subset_slab (C : CylinderReference)
     (p : Cylinder) {R : ℝ} (hR : 0 ≤ R) :
@@ -35,13 +34,13 @@ theorem CylinderReference.isCompact_closedBall (C : CylinderReference)
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem collar_ball_subset_image (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps R : ℝ}
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : eps ≤ 1 / 2) (hzero : 0 ∈ times) (hR : 0 < R)
     (hsource : U ⊆ F.source) (hslab : univ ×ˢ Icc (-R) R ⊆ U)
     (p : Sphere 2) :
@@ -49,21 +48,21 @@ theorem collar_ball_subset_image (C : CylinderReference)
   have hball : riemannianClosedBallOf (C.metric 0) (p, 0) R ⊆
       univ ×ˢ Icc (-R) R := by
     simpa only [zero_sub, zero_add] using C.closedBall_subset_slab (p, 0) hR.le
-  apply (PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (C.metric 0) (g 0) F (p, 0)
+  apply (Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (C.metric 0) (g 0) F (p, 0)
     (L := 2) hR (by norm_num) (C.isCompact_closedBall (p, 0) hR.le)
     (hball.trans (hslab.trans hsource)) ?_).trans (image_mono hball)
   intro y hy v
   have hlower := (cmp.equivalence 0 hzero y (hslab (hball hy)) v).1
   rw [hmetric, cmp.pullback_eq 0 y (hslab (hball hy))] at hlower
   have hh := DifferentialGeometry.metric_inner_self_nonneg (I := CylinderModel) (C.metric 0) y v
-  have hg := DifferentialGeometry.metric_inner_self_nonneg (I := Topology.Manifold.ThreeSpaceModel) (g 0) (F y) (mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel (F : Cylinder → M) y v)
+  have hg := DifferentialGeometry.metric_inner_self_nonneg (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g 0) (F y) (mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : Cylinder → M) y v)
   nlinarith [mul_nonneg (sub_nonneg.mpr heps) hh]
 
 theorem collar_isCompact_closedBall (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps R r : ℝ}
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : eps ≤ 1 / 2) (hzero : 0 ∈ times) (hR : 0 < R) (hr : r < R / 2)
     (hsource : U ⊆ F.source) (hslab : univ ×ˢ Icc (-R) R ⊆ U)
     (p : Sphere 2) :
@@ -79,14 +78,14 @@ theorem collar_isCompact_closedBall (C : CylinderReference)
     ((ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < R / 2)).mpr hr)
 
 theorem collar_short_curve_stays (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps R : ℝ}
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : eps ≤ 1 / 2) (hzero : 0 ∈ times) (hR : 0 < R)
     (hsource : U ⊆ F.source) (hslab : univ ×ˢ Icc (-R) R ⊆ U)
     (p : Sphere 2) {gamma : ℝ → M} {a b : ℝ}
-    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc a b))
+    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc a b))
     (hstart : gamma a = F (p, 0))
     (hlen : metricPathELength (g 0) gamma a b < ENNReal.ofReal (R / 2)) :
     ∀ s ∈ Icc a b, gamma s ∈ F '' (univ ×ˢ Icc (-R) R) := by
@@ -98,14 +97,14 @@ theorem collar_short_curve_stays (C : CylinderReference)
   exact (hdist.trans (metricPathELength_mono (g 0) gamma le_rfl hs.2)).trans_lt hlen
 
 theorem collar_length_lower_of_leaves (C : CylinderReference)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps R : ℝ}
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}
-    (cmp : Metric.Comparison.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
+    (cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn h g F U times order eps) (hmetric : h 0 = C.metric 0)
     (heps : eps ≤ 1 / 2) (hzero : 0 ∈ times) (hR : 0 < R)
     (hsource : U ⊆ F.source) (hslab : univ ×ˢ Icc (-R) R ⊆ U)
     (p : Sphere 2) {gamma : ℝ → M} {a b : ℝ}
-    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc a b))
+    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc a b))
     (hstart : gamma a = F (p, 0))
     (hleave : ∃ s ∈ Icc a b, gamma s ∉ F '' (univ ×ˢ Icc (-R) R)) :
     ENNReal.ofReal (R / 2) ≤ metricPathELength (g 0) gamma a b := by

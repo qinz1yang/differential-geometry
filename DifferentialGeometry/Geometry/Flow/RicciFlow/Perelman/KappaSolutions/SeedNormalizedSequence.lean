@@ -14,8 +14,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.Manifold Filter Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
@@ -25,28 +25,28 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-local instance seedFlowTopology {T : RealTimeInterval}
+local instance seedFlowTopology {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : TopologicalSpace F.M := F.topology
-local instance seedFlowCharted {T : RealTimeInterval}
+local instance seedFlowCharted {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : ChartedSpace H F.M := F.charted
-local instance seedFlowSmooth {T : RealTimeInterval}
+local instance seedFlowSmooth {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : IsManifold I ∞ F.M := F.smooth
-local instance seedFlowC1 {T : RealTimeInterval}
+local instance seedFlowC1 {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance seedFlowT2 {T : RealTimeInterval}
+local instance seedFlowT2 {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : T2Space F.M := F.t2
-local instance seedFlowSigma {T : RealTimeInterval}
+local instance seedFlowSigma {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance seedFlowTangentT2 {T : RealTimeInterval}
+private local instance seedFlowTangentT2 {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-local instance seedFlowMeasurable {T : RealTimeInterval}
+local instance seedFlowMeasurable {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : MeasurableSpace F.M := borel F.M
-private local instance seedFlowBorel {T : RealTimeInterval}
+private local instance seedFlowBorel {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : BorelSpace F.M := ⟨rfl⟩
 
-abbrev seedTerminalUnitVolume {T : RealTimeInterval}
+abbrev seedTerminalUnitVolume {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : ℝ≥0∞ :=
   riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
     (riemannianBallOf (I := I) (F.S.metric 0) F.basepoint 1)
@@ -54,7 +54,7 @@ abbrev seedTerminalUnitVolume {T : RealTimeInterval}
 theorem exists_seed_local_curvature_constants [I.Boundaryless]
     (hdim : Module.finrank ℝ E = 3) (kappa : ℝ) :
     ∃ C : ℝ → ℝ, (∀ A, 0 < C A) ∧
-      ∀ (T : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
+      ∀ (T : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
         KLim (I := I) kappa F →
         seedTerminalUnitVolume F = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 →
         ∀ (A : ℝ) (x : F.M),
@@ -95,7 +95,7 @@ abbrev seedFlowTail (N : ℕ) : PointedFlowSeq.{u, uE, uH} (I := I) where
 abbrev seedRescaledFlowSeq (hK : ∀ i, KLim (I := I) kappa (X.term i))
     (delta : ℕ → ℝ) (hdelta : ∀ i, 0 < delta i) :
     PointedFlowSeq.{u, uE, uH} (I := I) where
-  D := ancientTimeInterval
+  D := DifferentialGeometry.Geometry.Neck.ancientTimeInterval
   term i := curvatureNormalizedFlow (X.term i) (hK i).carrier_eq (hK i).regular_eq
     0 ((delta i) ^ 2)⁻¹ (inv_pos.mpr (pow_pos (hdelta i) 2))
     (by simpa only [(hK i).carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0))
@@ -196,7 +196,7 @@ theorem exists_seedNormalizedSequence [I.Boundaryless]
   obtain ⟨N, hN⟩ := eventually_atTop.1
     (hcollapse.eventually (Iio_mem_nhds hhalfpos))
   let Z := seedFlowTail X N
-  have hcomplete : SeqMetricComplete (I := I) (Z.atZero (I := I)) :=
+  have hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) (Z.atZero (I := I)) :=
     ⟨fun i => (hK (i + N)).complete 0
       (by simpa only [(hK (i + N)).carrier_eq, Set.mem_Iic] using
         (le_rfl : (0 : ℝ) ≤ 0))⟩

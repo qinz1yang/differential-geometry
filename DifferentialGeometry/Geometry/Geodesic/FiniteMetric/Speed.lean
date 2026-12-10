@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.MetricKoszul
+namespace DifferentialGeometry.Geometry.Geodesic.FiniteMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ContinuousDualEquiv E]
@@ -25,23 +25,23 @@ local instance speedBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] 
 
 theorem metricSpray_snd_apply (B : E → E →L[ℝ] E →L[ℝ] ℝ) (y u w : E)
     (hco : IsCoercive (B y)) :
-    B y (metricSpray B (y, u)).2 w =
+    B y (Equation.MetricSpray.metricSpray B (y, u)).2 w =
       -(fderiv ℝ B y u u w - (1 / 2 : ℝ) * fderiv ℝ B y w u u) := by
-  have h := apply_koszul_vec hco (fderiv ℝ B y) u u
+  have h := Equation.apply_koszul_vec hco (fderiv ℝ B y) u u
   have h' := congrArg (fun φ : E →L[ℝ] ℝ => φ w) h
-  simp only [koszul_cov_apply] at h'
-  change B y (-raisedKoszulOp (B y) (fderiv ℝ B y) u u) w = _
-  rw [raisedKoszulOp_eq hco, map_neg, neg_apply, h']
+  simp only [Equation.koszul_cov_apply] at h'
+  change B y (-Equation.MetricSpray.raisedKoszulOp (B y) (fderiv ℝ B y) u u) w = _
+  rw [Equation.raisedKoszulOp_eq hco, map_neg, neg_apply, h']
   ring
 
 theorem hasDerivAt_quadratic_metricSpray {B : E → E →L[ℝ] E →L[ℝ] ℝ} {Z : ℝ → E × E} {τ : ℝ}
-    (hZ : HasDerivAt Z (metricSpray B (Z τ)) τ) (hB : DifferentiableAt ℝ B (Z τ).1)
+    (hZ : HasDerivAt Z (Equation.MetricSpray.metricSpray B (Z τ)) τ) (hB : DifferentiableAt ℝ B (Z τ).1)
     (hco : IsCoercive (B (Z τ).1)) (hsym : ∀ v w, B (Z τ).1 v w = B (Z τ).1 w v) :
     HasDerivAt (fun σ => B (Z σ).1 (Z σ).2 (Z σ).2) 0 τ := by
   have hy : HasDerivAt (fun σ => (Z σ).1) (Z τ).2 τ := by
     have h := (ContinuousLinearMap.fst ℝ E E).hasFDerivAt.comp_hasDerivAt τ hZ
-    simpa [metricSpray, Function.comp_def] using h
-  have hη : HasDerivAt (fun σ => (Z σ).2) (metricSpray B (Z τ)).2 τ :=
+    simpa [Equation.MetricSpray.metricSpray, Function.comp_def] using h
+  have hη : HasDerivAt (fun σ => (Z σ).2) (Equation.MetricSpray.metricSpray B (Z τ)).2 τ :=
     (ContinuousLinearMap.snd ℝ E E).hasFDerivAt.comp_hasDerivAt τ hZ
   have hBy : HasDerivAt (fun σ => B (Z σ).1) (fderiv ℝ B (Z τ).1 (Z τ).2) τ :=
     hB.hasFDerivAt.comp_hasDerivAt τ hy
@@ -49,13 +49,13 @@ theorem hasDerivAt_quadratic_metricSpray {B : E → E →L[ℝ] E →L[ℝ] ℝ}
   convert h2 using 1
   have hk := metricSpray_snd_apply B (Z τ).1 (Z τ).2 (Z τ).2 hco
   simp only [add_apply]
-  rw [hsym (Z τ).2 (metricSpray B (Z τ)).2]
+  rw [hsym (Z τ).2 (Equation.MetricSpray.metricSpray B (Z τ)).2]
   have hZ' : ((Z τ).1, (Z τ).2) = Z τ := rfl
   rw [hZ'] at hk
   rw [hk]
   ring
 
-end DifferentialGeometry.MetricKoszul
+end DifferentialGeometry.Geometry.Geodesic.FiniteMetric
 
 namespace Bundle.ContMDiffRiemannianMetric
 
@@ -137,7 +137,7 @@ theorem hasDerivAt_inner_geodesicFlow (hr : 1 ≤ r) {p : TangentBundle I M} {τ
     IsCoercive.continuousDualEquivOfFiniteDimensional
   set q := g.geodesicFlow p τ with hq
   set Z : ℝ → E × E := fun σ => extChartAt I.tangent q (g.geodesicFlow p σ) with hZ
-  have hZd : HasDerivAt Z (DifferentialGeometry.MetricKoszul.metricSpray (g.chartInner q.proj)
+  have hZd : HasDerivAt Z (DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.metricSpray (g.chartInner q.proj)
       (Z τ)) τ :=
     g.hasDerivAt_geodesicFlow_chart hr hτ q (mem_chart_source H q.proj)
   have hZτ1 : (Z τ).1 = extChartAt I q.proj q.proj := by
@@ -150,7 +150,7 @@ theorem hasDerivAt_inner_geodesicFlow (hr : 1 ≤ r) {p : TangentBundle I M} {τ
     ((g.contDiffOn_chartInner q.proj).contDiffAt
       ((isOpen_extChartAt_target q.proj).mem_nhds htarget)).differentiableAt
       (fun h => (zero_lt_one.trans_le hr).ne' (WithTop.coe_injective h))
-  have hker := DifferentialGeometry.MetricKoszul.hasDerivAt_quadratic_metricSpray hZd hB
+  have hker := DifferentialGeometry.Geometry.Geodesic.FiniteMetric.hasDerivAt_quadratic_metricSpray hZd hB
     (g.isCoercive_chartInner q.proj htarget) (fun v w => g.chartInner_symm q.proj _ v w)
   apply hker.congr_of_eventuallyEq
   have hcont : ContinuousAt (fun σ => (g.geodesicFlow p σ).proj) τ :=

@@ -17,7 +17,7 @@ universe u
 
 theorem exists_twoPiece_solidCapPlug :
     ∃ (P : CompactCarrier.{u}) (Y : SolidCapPlug P),
-      Nonempty (RawGraphPresentation P) ∧ P.kind = .withBoundary ∧ ConnectedSpace P.Carrier ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation P) ∧ P.kind = .withBoundary ∧ ConnectedSpace P.Carrier ∧
         Y.cut.B.torusCount = 2 ∧
         (∀ t : Fin 2, (Y.piece t : Set Y.cut.Q.Carrier).Nonempty) ∧
         ∀ t : Fin 2, Y.capChart t 0 ∈ (Y.piece t : Set Y.cut.Q.Carrier) ∩ Y.cut.Q.interior := by

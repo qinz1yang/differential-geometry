@@ -13,7 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
 
-open Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -37,6 +37,6 @@ theorem scaled_pullback_inner_bounds_of_tensor0SFiberNorm_le
         (1 + ε) * g.inner x v v := by
   simpa only [smul_apply, smul_eq_mul, localPullInner_apply,
     scaleMetric_inner] using
-    bilinear_apply_bounds_of_tensor0SFiberNorm_sub_le g x (c • localPullInner h f x) herror v
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.bilinear_apply_bounds_of_tensor0SFiberNorm_sub_le g x (c • localPullInner h f x) herror v
 
 end DifferentialGeometry

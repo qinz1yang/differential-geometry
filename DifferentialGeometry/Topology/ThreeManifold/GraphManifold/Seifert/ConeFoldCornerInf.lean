@@ -18,19 +18,19 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 export DifferentialGeometry.Analysis (contDiffAt_halfArg_comp contDiffAt_negHalfArg_comp)
 
 variable (σ : ConeShape)
 
 def angleZeroInf (z : ℂ) : ℝ :=
-  halfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeZero z).re (σ.bridgeZero z).im
+  DifferentialGeometry.Geometry.Euclidean.halfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeZero z).re (σ.bridgeZero z).im
 
 def angleOneInf (z : ℂ) : ℝ :=
-  negHalfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeOne z).re (σ.bridgeOne z).im
+  Analysis.Complex.negHalfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeOne z).re (σ.bridgeOne z).im
 
 theorem bridgeZero_sq {z : ℂ} (hz : 0 < z.im) :
     (σ.bridgeZero z).re ^ 2 + (σ.bridgeZero z).im ^ 2 =
@@ -55,7 +55,7 @@ theorem bridgeZero_polar {z : ℂ} (hz : 0 < z.im) :
 theorem bridgeOne_polar {z : ℂ} (hz : z ∈ σ.domOne) :
     σ.bridgeOne z = ((3 / 2 + coneProfile σ.constK z.im : ℝ) : ℂ) *
       exp ((σ.angleOneInf z : ℂ) * I) := by
-  have h := negHalfArg_polar (σ.outerModulus_pos z)
+  have h := Analysis.Complex.negHalfArg_polar (σ.outerModulus_pos z)
     (by linarith [σ.outerModulus_pos z, σ.bridgeOne_re_neg hz.1]) (σ.bridgeOne_sq hz)
   rw [angleOneInf, ← h]
 
@@ -70,7 +70,7 @@ theorem angleZeroInf_mem {z : ℂ} (hz : 0 < z.im) :
   have h2 := Real.arctan_strictMono h.1
   rw [Real.arctan_one] at h1
   rw [Real.arctan_neg, Real.arctan_one] at h2
-  constructor <;> unfold angleZeroInf halfArg <;> linarith
+  constructor <;> unfold angleZeroInf DifferentialGeometry.Geometry.Euclidean.halfArg <;> linarith
 
 theorem angleOneInf_mem {z : ℂ} (hz : z ∈ σ.domOne) :
     σ.angleOneInf z ∈ Set.Ioo (Real.pi / 2) (3 * Real.pi / 2) := by
@@ -89,7 +89,7 @@ theorem angleOneInf_mem {z : ℂ} (hz : z ∈ σ.domOne) :
   have e : 3 / 2 + coneProfile σ.constK z.im + -(σ.bridgeOne z).re =
       3 / 2 + coneProfile σ.constK z.im - (σ.bridgeOne z).re := by ring
   rw [e] at h1 h2
-  constructor <;> unfold angleOneInf negHalfArg <;> linarith
+  constructor <;> unfold angleOneInf Analysis.Complex.negHalfArg <;> linarith
 
 theorem contDiffAt_outerModulus (z : ℂ) :
     ContDiffAt ℝ ∞ (fun u : ℂ => 3 / 2 + coneProfile σ.constK u.im) z :=
@@ -167,7 +167,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
     linarith
   have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_aux (a := 0) (b := 3 / 2) (by norm_num) hA₀pos hG hw hPd
     hP0 hH hpos
-  have he : (fun t : ℝ => σ.angleZeroInf (z + t)) = fun t : ℝ => halfArg A₀
+  have he : (fun t : ℝ => σ.angleZeroInf (z + t)) = fun t : ℝ => DifferentialGeometry.Geometry.Euclidean.halfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
         (outerCofactor K (3 / 2) z.im (η t) (1 / z.im))).re - 0)
       (DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
@@ -330,7 +330,7 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
     linarith
   have h := DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_aux (a := 0) (b := -(3 / 2)) (by norm_num) hA₀pos hG
     hw hPd hP0 hH hpos
-  have he : (fun t : ℝ => σ.angleOneInf (z + t)) = fun t : ℝ => negHalfArg A₀
+  have he : (fun t : ℝ => σ.angleOneInf (z + t)) = fun t : ℝ => Analysis.Complex.negHalfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))
         (outerCofactor K (-(3 / 2)) z.im (η t) (σ.cofOne (z + t)))).re - 0)
       (DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))
@@ -369,6 +369,6 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
     have : 0 < -κ := by linarith
     positivity
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

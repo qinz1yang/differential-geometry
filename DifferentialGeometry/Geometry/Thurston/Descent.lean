@@ -130,7 +130,7 @@ def GeometricStructure.descend (G : GeometricStructure I M) {π : M → N}
     (hsurj : Function.Surjective π) (gQ : SmoothRiemannianMetric J N)
     (hpull : localPullMetric gQ π hπ = G.metric)
     (hvol : G.model = .hyperbolic →
-      Integral.Measure.riemannianVolumeMeasure J N gQ Set.univ < ⊤) :
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure J N gQ Set.univ < ⊤) :
     GeometricStructure J N where
   model := G.model
   metric := gQ
@@ -144,7 +144,7 @@ def GeometricStructure.descendOfCompact [CompactSpace N] (G : GeometricStructure
     (hsurj : Function.Surjective π) (gQ : SmoothRiemannianMetric J N)
     (hpull : localPullMetric gQ π hπ = G.metric) : GeometricStructure J N :=
   G.descend hπ hcover hsurj gQ hpull fun _ => by
-    have := Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    have := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := J) (M := N) gQ
     exact MeasureTheory.measure_lt_top _ _
 
@@ -160,7 +160,7 @@ variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 def GeometricStructure.descendMetric (G : GeometricStructure I M) {π : M → N}
     (hπ : IsLocalDiffeomorph I I ∞ π) (hcover : IsCoveringMap π)
     (hsurj : Function.Surjective π) (hcompat : metricFiberCompatible G.metric π hπ)
-    (hvol : G.model = .hyperbolic → Integral.Measure.riemannianVolumeMeasure I N
+    (hvol : G.model = .hyperbolic → Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I N
       (descendedMetric G.metric π hπ hsurj hcompat) Set.univ < ⊤) :
     GeometricStructure I N :=
   G.descend hπ hcover hsurj _ (localPullMetric_descendedMetric G.metric π hπ hsurj hcompat) hvol
@@ -168,7 +168,7 @@ def GeometricStructure.descendMetric (G : GeometricStructure I M) {π : M → N}
 theorem GeometricStructure.descendMetric_metric (G : GeometricStructure I M) {π : M → N}
     (hπ : IsLocalDiffeomorph I I ∞ π) (hcover : IsCoveringMap π)
     (hsurj : Function.Surjective π) (hcompat : metricFiberCompatible G.metric π hπ)
-    (hvol : G.model = .hyperbolic → Integral.Measure.riemannianVolumeMeasure I N
+    (hvol : G.model = .hyperbolic → Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I N
       (descendedMetric G.metric π hπ hsurj hcompat) Set.univ < ⊤) :
     (G.descendMetric hπ hcover hsurj hcompat hvol).metric =
       descendedMetric G.metric π hπ hsurj hcompat :=
@@ -177,7 +177,7 @@ theorem GeometricStructure.descendMetric_metric (G : GeometricStructure I M) {π
 theorem GeometricStructure.descendMetric_model (G : GeometricStructure I M) {π : M → N}
     (hπ : IsLocalDiffeomorph I I ∞ π) (hcover : IsCoveringMap π)
     (hsurj : Function.Surjective π) (hcompat : metricFiberCompatible G.metric π hπ)
-    (hvol : G.model = .hyperbolic → Integral.Measure.riemannianVolumeMeasure I N
+    (hvol : G.model = .hyperbolic → Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I N
       (descendedMetric G.metric π hπ hsurj hcompat) Set.univ < ⊤) :
     (G.descendMetric hπ hcover hsurj hcompat hvol).model = G.model :=
   rfl
@@ -195,14 +195,14 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 variable (Γ) in
 def quotientMetric (g : SmoothRiemannianMetric I M)
     (hinv : ∀ γ : Γ,
-      Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
     SmoothRiemannianMetric I (MulAction.orbitRel.Quotient Γ M) :=
   descendedMetric g Quotient.mk'' (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I) Quotient.mk''_surjective
     (metricFiberCompatible_quotientMk_of_invariant g hinv)
 
 theorem localPullMetric_quotientMetric (g : SmoothRiemannianMetric I M)
     (hinv : ∀ γ : Γ,
-      Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
     localPullMetric (quotientMetric Γ g hinv) Quotient.mk''
       (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I) = g :=
   localPullMetric_descendedMetric g _ _ _ _
@@ -210,7 +210,7 @@ theorem localPullMetric_quotientMetric (g : SmoothRiemannianMetric I M)
 theorem HasThurstonAtlas.quotient {g : SmoothRiemannianMetric I M} {k : ThurstonModel}
     (hg : HasThurstonAtlas g k)
     (hinv : ∀ γ : Γ,
-      Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
     HasThurstonAtlas (quotientMetric Γ g hinv) k :=
   hg.descend (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I) Quotient.mk''_surjective
     (localPullMetric_quotientMetric g hinv)
@@ -218,7 +218,7 @@ theorem HasThurstonAtlas.quotient {g : SmoothRiemannianMetric I M} {k : Thurston
 theorem RiemannianMetricComplete.quotient [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} (hg : RiemannianMetricComplete g)
     (hinv : ∀ γ : Γ,
-      Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
     RiemannianMetricComplete (quotientMetric Γ g hinv) :=
   RiemannianMetricComplete.of_coveringMap_localPullMetric g _ (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I)
     (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M) Quotient.mk''_surjective (localPullMetric_quotientMetric g hinv)
@@ -229,8 +229,8 @@ variable [SigmaCompactSpace M]
 variable (Γ) in
 def GeometricStructure.quotient (G : GeometricStructure I M)
     (hinv : ∀ γ : Γ,
-      Diffeomorph.pullbackMetric G.metric (MulAction.smulDiffeomorph (n := ∞) I γ) = G.metric)
-    (hvol : G.model = .hyperbolic → Integral.Measure.riemannianVolumeMeasure I
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric G.metric (MulAction.smulDiffeomorph (n := ∞) I γ) = G.metric)
+    (hvol : G.model = .hyperbolic → Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I
       (MulAction.orbitRel.Quotient Γ M) (quotientMetric Γ G.metric hinv) Set.univ < ⊤) :
     GeometricStructure I (MulAction.orbitRel.Quotient Γ M) :=
   G.descend (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I) (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M)
@@ -239,16 +239,16 @@ def GeometricStructure.quotient (G : GeometricStructure I M)
 
 theorem GeometricStructure.quotient_model (G : GeometricStructure I M)
     (hinv : ∀ γ : Γ,
-      Diffeomorph.pullbackMetric G.metric (MulAction.smulDiffeomorph (n := ∞) I γ) = G.metric)
-    (hvol : G.model = .hyperbolic → Integral.Measure.riemannianVolumeMeasure I
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric G.metric (MulAction.smulDiffeomorph (n := ∞) I γ) = G.metric)
+    (hvol : G.model = .hyperbolic → Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I
       (MulAction.orbitRel.Quotient Γ M) (quotientMetric Γ G.metric hinv) Set.univ < ⊤) :
     (G.quotient Γ hinv hvol).model = G.model :=
   rfl
 
 theorem GeometricStructure.quotient_metric (G : GeometricStructure I M)
     (hinv : ∀ γ : Γ,
-      Diffeomorph.pullbackMetric G.metric (MulAction.smulDiffeomorph (n := ∞) I γ) = G.metric)
-    (hvol : G.model = .hyperbolic → Integral.Measure.riemannianVolumeMeasure I
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric G.metric (MulAction.smulDiffeomorph (n := ∞) I γ) = G.metric)
+    (hvol : G.model = .hyperbolic → Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I
       (MulAction.orbitRel.Quotient Γ M) (quotientMetric Γ G.metric hinv) Set.univ < ⊤) :
     (G.quotient Γ hinv hvol).metric = quotientMetric Γ G.metric hinv :=
   rfl
@@ -257,7 +257,7 @@ variable (Γ) in
 def GeometricStructure.quotientOfCompact [CompactSpace (MulAction.orbitRel.Quotient Γ M)]
     (G : GeometricStructure I M)
     (hinv : ∀ γ : Γ,
-      Diffeomorph.pullbackMetric G.metric (MulAction.smulDiffeomorph (n := ∞) I γ) =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric G.metric (MulAction.smulDiffeomorph (n := ∞) I γ) =
         G.metric) :
     GeometricStructure I (MulAction.orbitRel.Quotient Γ M) :=
   G.descendOfCompact (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I) (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M)
@@ -279,14 +279,14 @@ def euclideanGeometricStructure : GeometricStructure (𝓡 3) E3 where
 
 theorem euclideanModelMetric_pullback_affine (Φ : E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ E3) (A : E3 ≃ₗᵢ[ℝ] E3)
     (c : E3) (hΦ : ∀ x, Φ x = A x + c) :
-    Diffeomorph.pullbackMetric euclideanModelMetric Φ = euclideanModelMetric := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric euclideanModelMetric Φ = euclideanModelMetric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hfun : (Φ : E3 → E3) = fun y => A y + c := funext hΦ
   have hder : mfderiv (𝓡 3) (𝓡 3) Φ x = (A : E3 →L[ℝ] E3) := by
     rw [mfderiv_eq_fderiv, hfun]
     exact (A.toContinuousLinearEquiv.hasFDerivAt.add_const c).fderiv
-  rw [Diffeomorph.pullbackMetric_inner, hder]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hder]
   exact A.inner_map_map v w
 
 section Affine
@@ -295,7 +295,7 @@ variable {Γ : Type*} [Group Γ] [MulAction Γ E3]
 
 theorem euclideanModelMetric_invariant_of_affine [ContMDiffConstSMul (𝓡 3) ∞ Γ E3]
     (A : Γ → E3 ≃ₗᵢ[ℝ] E3) (c : Γ → E3) (hact : ∀ γ x, γ • x = A γ x + c γ) (γ : Γ) :
-    Diffeomorph.pullbackMetric euclideanModelMetric
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric euclideanModelMetric
       (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) γ) = euclideanModelMetric :=
   euclideanModelMetric_pullback_affine _ (A γ) (c γ) (hact γ)
 

@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology Set Function
+open DifferentialGeometry Set Function
 open scoped ContinuousMap
 namespace DifferentialGeometry.Topology
 

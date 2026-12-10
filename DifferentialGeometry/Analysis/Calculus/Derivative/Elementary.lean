@@ -274,10 +274,10 @@ theorem derivWithin_abs_Icc_inter_Iic_ne_derivWithin_abs_Icc :
   norm_num
 
 theorem derivWithin_id_closedOpen_leftEndpoint (T : ℝ) (hT : 0 < T) :
-    derivWithin (fun s : ℝ => s) ((DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT).carrier ∩ Set.Iic 0) 0 =
+    derivWithin (fun s : ℝ => s) ((DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).carrier ∩ Set.Iic 0) 0 =
         0 ∧
-      derivWithin (fun s : ℝ => s) (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT).carrier 0 = 1 := by
-  refine ⟨DifferentialGeometry.Geometry.Curvature.derivWithin_closedOpen_inter_Iic_leftEndpoint (fun s : ℝ => s) hT, ?_⟩
+      derivWithin (fun s : ℝ => s) (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).carrier 0 = 1 := by
+  refine ⟨DifferentialGeometry.Analysis.derivWithin_closedOpen_inter_Iic_leftEndpoint (fun s : ℝ => s) hT, ?_⟩
   exact ((hasDerivAt_id (0 : ℝ)).hasDerivWithinAt).derivWithin
     (uniqueDiffOn_Ico (0 : ℝ) T 0 ⟨le_rfl, hT⟩)
 

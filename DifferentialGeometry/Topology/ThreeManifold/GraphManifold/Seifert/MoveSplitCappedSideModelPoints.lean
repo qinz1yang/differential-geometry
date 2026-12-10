@@ -50,7 +50,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
@@ -105,7 +105,7 @@ theorem not_isInteriorPoint_sideCollar (s : T.Side) (τ : Torus) :
 
 end TorusPresentation
 
-namespace SplitTube
+section
 
 theorem continuousOn_blaschke_comp {X : Type*} [TopologicalSpace X] {α : X → ℝ} {β : X → Circle}
     {s : Set X} (hα : ContinuousOn α s) (hβ : ContinuousOn β s) (h : ∀ x ∈ s, |α x| < 1) :
@@ -124,7 +124,7 @@ theorem continuousOn_blaschke_comp {X : Type*} [TopologicalSpace X] {α : X → 
     exact zero_ne_one hn
   exact contMDiffOn_unitOf.continuousOn.comp hval hne
 
-namespace CollarData
+namespace MoveSplitCappedSideModelFamily.CollarData
 
 variable {l : Fin 3} (D : CollarData l)
 
@@ -155,13 +155,13 @@ theorem continuousOn_point : ContinuousOn D.point (univ ×ˢ Icc 0 3) := by
     continuous_subtype_val.comp_continuousOn (hm.mul hb)
   exact hc.add ((Complex.continuous_ofReal.comp_continuousOn hr).mul hmb)
 
-end CollarData
+end MoveSplitCappedSideModelFamily.CollarData
 
-end SplitTube
+end
 
 namespace ElementaryPresentation
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
 
 def solidPt (z : ℂ) (w : Circle) : E.toTorus.cutCarrier.Carrier :=
@@ -189,7 +189,7 @@ theorem solidPt_isInteriorPoint {z : ℂ} (hz : ‖z‖ < 3) (w : Circle) :
   (E.toTorus.pieceChart_isInteriorPoint _ _ (E.splitData h).ΘV clampDisc (q := (z, w))
     (isLocalDiffeomorphAt_clampDisc hz)).1
 
-theorem hostPt_isInteriorPoint {z : ℂ} (hz : z ∈ SplitTube.pantsInterior) (ν : Circle) :
+theorem hostPt_isInteriorPoint {z : ℂ} (hz : z ∈ MoveSplitCappedProfile.pantsInterior) (ν : Circle) :
     E.toTorus.cutCarrier.model.IsInteriorPoint (E.hostPt h z ν) :=
   (E.toTorus.pieceChart_isInteriorPoint _ _ (E.splitData h).ΘH clampPants (q := (z, ν))
     (isLocalDiffeomorphAt_clampPants hz)).1
@@ -235,12 +235,12 @@ theorem splitCharts_seam_zero (hlin : E.IsLinearSeam j) (τ : Torus) :
 
 section Lift
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
 
 variable (hlin : E.IsLinearSeam j)
 
 def sideDom (t : Bool) (q : ℂ × Circle) : Prop :=
-  ‖q.1‖ ≤ 3 ∧ -3 < sgnR t * stripLevel (E.hostSide h)
+  ‖q.1‖ ≤ 3 ∧ -3 < MoveSplitCappedCharts.sgnR t * stripLevel (E.hostSide h)
     ((sideData (E.hostSide h) t).point (q.2, ‖q.1‖))
 
 def liftFib (q : ℂ × Circle) : Circle :=
@@ -280,10 +280,10 @@ theorem hostChart_point_mem_pantsInterior {t : Bool} {q : ℂ × Circle} (hq : E
     ((le_norm_point_sub _ t (q := (q.2, ‖q.1‖)) (norm_nonneg _) hq.1).2 h3) hq.2
 
 theorem isOpen_sideDom_interior (t : Bool) :
-    IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 ∧ -3 < sgnR t * stripLevel (E.hostSide h)
+    IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 ∧ -3 < MoveSplitCappedCharts.sgnR t * stripLevel (E.hostSide h)
       ((sideData (E.hostSide h) t).point (q.2, ‖q.1‖))} := by
   have hcn : Continuous fun q : ℂ × Circle => ‖q.1‖ := continuous_norm.comp continuous_fst
-  have hc : ContinuousOn (fun q : ℂ × Circle => sgnR t * stripLevel (E.hostSide h)
+  have hc : ContinuousOn (fun q : ℂ × Circle => MoveSplitCappedCharts.sgnR t * stripLevel (E.hostSide h)
       ((sideData (E.hostSide h) t).point (q.2, ‖q.1‖))) {q | ‖q.1‖ < 3} := by
     refine continuousOn_const.mul ((contDiff_stripLevel _).continuous.comp_continuousOn ?_)
     refine (sideData (E.hostSide h) t).continuousOn_point.comp
@@ -359,7 +359,7 @@ theorem liftPt_of_three (t : Bool) {q : ℂ × Circle} (h3 : ‖q.1‖ = 3) :
   unfold liftPt
   rw [ite_eq_right_of_eq_false _ _ (eq_false (by rw [h3]; norm_num)), h3,
     sideData_point_collar _ t (by norm_num) (by norm_num), hostChart_hostInv]
-  rw [show collarDepth 3 = 0 by simp [collarDepth]]
+  rw [show MoveSplitCappedSideModelFamily.collarDepth 3 = 0 by simp [MoveSplitCappedSideModelFamily.collarDepth]]
   exact E.hostPt_collar h _ _ _
 
 theorem liftPt_isInteriorPoint_of_lt (t : Bool) {q : ℂ × Circle} (h32 : ‖q.1‖ < 3 / 2) :
@@ -381,4 +381,4 @@ end Lift
 
 end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

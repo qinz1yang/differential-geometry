@@ -109,7 +109,7 @@ theorem exists_sideCopy_eq (j : Fin 2) : ∃ b, sideCopy b = j := by
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem openHalf_subset_image (c : Fin D.sphereSeamCount) (b : Bool) :
     (D.sphereSeam c).openHalf (sideCopy b) ⊆ (D.vertex (D.sphereSide c b)).image := by

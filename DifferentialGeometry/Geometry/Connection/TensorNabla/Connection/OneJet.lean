@@ -5,13 +5,13 @@ public import DifferentialGeometry.Analysis.Multilinear.Composition
 
 public section
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla
+
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap Filter Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap Filter Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -63,5 +63,5 @@ end TangentOneJet
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla

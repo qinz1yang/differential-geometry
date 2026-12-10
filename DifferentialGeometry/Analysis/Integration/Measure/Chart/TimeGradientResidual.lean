@@ -41,7 +41,7 @@ noncomputable section
 open Filter Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -109,13 +109,13 @@ theorem hasCompactSupport_time_spatial_residual_slice
 
 theorem inner_gradientFun_eq_mvfderiv
     (g : SmoothRiemannianMetric I M) (f ψ : M → ℝ) (x : M) :
-    g.inner x (gradientFun g f x) (gradientFun g ψ x) =
-      mvfderiv I ψ x (gradientFun g f x) := by
-  rw [g.symm, inner_gradientFun]
+    g.inner x (DifferentialGeometry.Geometry.Operator.gradientFun g f x) (DifferentialGeometry.Geometry.Operator.gradientFun g ψ x) =
+      mvfderiv I ψ x (DifferentialGeometry.Geometry.Operator.gradientFun g f x) := by
+  rw [g.symm, DifferentialGeometry.Geometry.Operator.inner_gradientFun]
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Analysis.Integration.Measure.Chart
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 open Geometry.Operator MeasureTheory
 
@@ -154,11 +154,11 @@ theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
       Integrable (fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
         (g t).inner x (gradientFun (g t) (fun y => f (t, y)) x)
           (gradientFun (g t) (fun y => ψ (t, y)) x)))
-        (riemannianVolumeMeasure (I := I) (M := M) (g t)) ∧
+        (Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) ∧
       (∫ x, u (t, x) * (deriv (fun s => ψ (s, x)) t +
         (g t).inner x (gradientFun (g t) (fun y => f (t, y)) x)
           (gradientFun (g t) (fun y => ψ (t, y)) x))
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) =
+        ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) =
       ∫ y in W, chartDensity (g t) α ((extChartAt I α).symm y) *
         (u (t, (extChartAt I α).symm y) *
           (deriv (fun s => ψ (s, (extChartAt I α).symm y)) t +
@@ -213,26 +213,26 @@ theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
       R (t, (extChartAt I α).symm y)) W (modelHaar (E := E)) :=
     (hit ht).congr hEq.symm
   have hIntT := hIntW.of_forall_sdiff_eq_zero
-    (measurableSet_extChartAt_target (I := I) α) hzero
+    (Riemannian.measurableSet_extChartAt_target (I := I) α) hzero
   have hLocal : Integrable (fun x => R (t, x)) (chartLocalMeasure (g t) α) := by
     apply (integrable_chartLocalMeasure_iff (g t) α).mpr
     simpa only [IntegrableOn, smul_eq_mul] using hIntT
   have hIntrinsic : Integrable (fun x => R (t, x))
-      (riemannianVolumeMeasure (I := I) (M := M) (g t)) :=
+      (Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) :=
     (integrable_riemannianVolumeMeasure_iff_chartLocalMeasure_of_tsupport_subset
       (g t) α (hRc t) (by simpa only [extChartAt_source] using hRs t)).mpr hLocal
   have hcoord := integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
     (g t) α (hRc t) (hRs t) hLocal.aestronglyMeasurable
   refine ⟨hIntrinsic, ?_⟩
   calc
-    (∫ x, R (t, x) ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) =
+    (∫ x, R (t, x) ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) =
         ∫ y in (extChartAt I α).target,
           chartDensity (g t) α ((extChartAt I α).symm y) *
             R (t, (extChartAt I α).symm y) ∂modelHaar := hcoord
     _ = ∫ y in W, chartDensity (g t) α ((extChartAt I α).symm y) *
           R (t, (extChartAt I α).symm y) ∂modelHaar :=
       (setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-        (measurableSet_extChartAt_target (I := I) α) hWt hzero)
+        (Riemannian.measurableSet_extChartAt_target (I := I) α) hWt hzero)
     _ = _ := integral_congr_ae hEq
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Chart

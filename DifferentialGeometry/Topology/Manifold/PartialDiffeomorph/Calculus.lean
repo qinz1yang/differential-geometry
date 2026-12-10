@@ -12,8 +12,8 @@ noncomputable section
 open Set Topology Manifold Function
 open scoped ContDiff
 
-namespace DifferentialGeometry
-namespace PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+
 
 variable {E F G H K L M P N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -85,5 +85,5 @@ theorem contMDiffAt_of_comp
       obtain ⟨a, ha⟩ := hd.surjective v
       exact ⟨mfderiv I J e p a, ha⟩
 
-end PartialDiffeomorph
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

@@ -50,17 +50,17 @@ theorem ricci_flow_prod_real_pullback_eq_of_initial_isometry
       HasDerivWithinAt (fun s : ℝ => (g s).inner x v w)
         (-2 * ricciTensor (g t) x v w) (Ici a) t)
     (Φ : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), I.prod 𝓘(ℝ, ℝ)⟯ (M × ℝ))
-    (hinit : Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) Φ =
+    (hinit : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) Φ =
       (g a).prod (euclideanMetric (E := ℝ))) :
     ∀ t ∈ Ico a b,
-      Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) Φ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) Φ =
         (g t).prod (euclideanMetric (E := ℝ)) := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   obtain ⟨φ, ψ, rfl, hφ, hψ⟩ :=
-    exists_prod_isometries_of_scalar_ne_zero (g a) hdim hscalar Φ hinit
+    DifferentialGeometry.Geometry.Metric.exists_prod_isometries_of_scalar_ne_zero (g a) hdim hscalar Φ hinit
   intro t ht
-  rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    Diffeomorph.pullbackMetric_prodCongr, hψ,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prodCongr, hψ,
     ricci_flow_pullback_eq_of_initial_isometry g hab hjoint hpde φ hφ t ht]
 
 end DifferentialGeometry.RicciFlow

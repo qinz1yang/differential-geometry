@@ -13,7 +13,6 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Filter
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Matrix _root_.Topology
 
 private theorem matrix_eval_continuous (v : Fin 3 → ℝ) :

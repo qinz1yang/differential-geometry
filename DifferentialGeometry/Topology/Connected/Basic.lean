@@ -13,8 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u v
 
@@ -22,7 +21,7 @@ theorem isPreconnected_frontier_image_of_injective {P : Type (max u v)}
     [TopologicalSpace P] [ChartedSpace ThreeSpace P] [T2Space P]
     {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [T2Space N]
     {f : N → P}
-    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {D : Set N}
+    (hf : IsLocalDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {D : Set N}
     (hD : IsCompact D) (h : IsPreconnected (frontier D)) : IsPreconnected (frontier (f '' D)) := by
   have he : Topology.IsOpenEmbedding f :=
     Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap hf.contMDiff.continuous hinj

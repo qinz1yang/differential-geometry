@@ -60,14 +60,14 @@ private theorem orientation_map_coordinates_comp_model {o : ManifoldOrientation 
       = Orientation.map (Fin n) T' (Orientation.map (Fin n)
           (T.symm.trans (R.mfderivToContinuousLinearEquiv (by simp) x₀).toLinearEquiv)
           (Orientation.map (Fin n) T (o.orientation x₀))) :=
-        (DifferentialGeometry.VectorBundle.map_orientation_trans_between
+        (DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between
           (T.symm.trans (R.mfderivToContinuousLinearEquiv (by simp) x₀).toLinearEquiv) T'
           (Orientation.map (Fin n) T (o.orientation x₀))).symm
     _ = Orientation.map (Fin n) T'
           (Orientation.map (Fin n) (R.mfderivToContinuousLinearEquiv (by simp) x₀).toLinearEquiv
             (o.orientation x₀)) := by
         congr 1
-        rw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between T.symm
+        rw [← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between T.symm
           (R.mfderivToContinuousLinearEquiv (by simp) x₀).toLinearEquiv
           (Orientation.map (Fin n) T (o.orientation x₀)), hsymm]
 

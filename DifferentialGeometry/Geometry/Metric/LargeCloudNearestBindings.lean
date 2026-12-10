@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Filter DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_uniform_large_cloud_nearest_blueprint_budget
@@ -72,7 +72,7 @@ theorem exists_uniform_large_cloud_nearest_blueprint_budget
                        (ε / 3) * r x * ((r x)⁻¹) ^ j) ∧
                 (∀ z : Z, ∀ hz : (z : H) ∈ Ω, p ⟨(z : H), hz⟩ = z) ∧
                 (∀ x : S, ∀ z : Z, (z : H) ∈ ball (x : H) (r x) →
-                  ‖actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
+                  ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
           (let N : Set H := ⋃ x ∈ S, ball x (r x);
             IsProperMap (Subtype.val : {z : N | (z : H) ∈ Z} → N)) ∧
           (Z ⊆ ⋃ q ∈ T, ball q (ε * r q)) ∧
@@ -112,4 +112,4 @@ theorem exists_uniform_large_cloud_nearest_blueprint_budget
   exact hproduce H S T hST hS r P hdim rmin R δ hrmin hlower hupper hδ
     (hδsmall.trans (min_le_left _ _)) hi hscale hcloud
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function TopologicalSpace DifferentialGeometry.Topology
+open Set Function TopologicalSpace
 namespace DifferentialGeometry.Topology.Manifold.Attachment
 variable {A B X : Type*}
 

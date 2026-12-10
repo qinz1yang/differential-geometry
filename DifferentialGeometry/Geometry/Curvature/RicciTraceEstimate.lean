@@ -7,8 +7,8 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Curvature
 

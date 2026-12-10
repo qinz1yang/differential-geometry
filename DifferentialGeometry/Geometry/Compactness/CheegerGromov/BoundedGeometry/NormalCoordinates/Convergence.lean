@@ -11,11 +11,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData
+
 
 universe u uE uH
 
@@ -25,13 +24,13 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-namespace BoundedGeometryNormalChartData
+
 
 theorem limit_accel_bounds
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) (R : Real)
     (c : ∀ n : Nat, (X.obj n).M)
@@ -41,14 +40,14 @@ theorem limit_accel_bounds
       (Metric.ball 0 (d.phaseRadius R)))
     (hgInf_lo : ∀ z ∈ Metric.ball (0 : E) (d.phaseRadius R), ∀ v : E,
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf z v v)
-    (hg_convergence : MapCInfConvergenceOnCompacts
+    (hg_convergence : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball 0 (d.phaseRadius R))
       (fun n ↦ d.chartMetric n (c n)) gInf)
     (V : NNReal) :
-    let aInf : E × E → E := fun z ↦ (MetricKoszul.metricSpray gInf z).2
+    let aInf : E × E → E := fun z ↦ (Geodesic.Equation.MetricSpray.metricSpray gInf z).2
     LipschitzOnWith (d.phaseK V) aInf
-        (normalPhaseBox (d.phaseRadius R) V) ∧
-      ∀ z ∈ normalPhaseBox (d.phaseRadius R) V,
+        (NormalCoordinates.Phase.normalPhaseBox (d.phaseRadius R) V) ∧
+      ∀ z ∈ NormalCoordinates.Phase.normalPhaseBox (d.phaseRadius R) V,
         ‖aInf z‖ ≤ 3 * d.metricC 1 * (V : Real) ^ 2 := by
   let U : Set E := Metric.ball 0 (d.phaseRadius R)
   let g : Nat → E → E →L[Real] E →L[Real] Real :=
@@ -63,7 +62,7 @@ theorem limit_accel_bounds
       letI : T2Space (TangentBundle I (X.obj n).M) :=
         (X.obj n).t2TangentBundle
       exact (d.chart n (c n)).accel (X.obj n).metric
-  let aInf : E × E → E := fun z ↦ (MetricKoszul.metricSpray gInf z).2
+  let aInf : E × E → E := fun z ↦ (Geodesic.Equation.MetricSpray.metricSpray gInf z).2
   have hg_cd : ∀ n, ContDiffOn Real ∞ (g n) U := by
     intro n
     let : TopologicalSpace (X.obj n).M := (X.obj n).topology
@@ -92,20 +91,20 @@ theorem limit_accel_bounds
     refine ⟨1 / 2, by norm_num, ?_⟩
     intro v
     simpa only [pow_two, mul_assoc] using hgInf_lo z hz v
-  have hspray : MapCInfConvergenceOnCompacts (U ×ˢ (Set.univ : Set E))
-      (fun n ↦ MetricKoszul.metricSpray (g n))
-      (MetricKoszul.metricSpray gInf) :=
-    normalGeodesicSpray_convergence Metric.isOpen_ball hg_cd hgInf_cd hg_co
+  have hspray : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U ×ˢ (Set.univ : Set E))
+      (fun n ↦ Geodesic.Equation.MetricSpray.metricSpray (g n))
+      (Geodesic.Equation.MetricSpray.metricSpray gInf) :=
+    Exponential.NormalCoordinates.normalGeodesicSpray_convergence Metric.isOpen_ball hg_cd hgInf_cd hg_co
       hgInf_co (by simpa only [U, g] using hg_convergence)
-  have hacc_tendsto : ∀ z ∈ normalPhaseBox (d.phaseRadius R) V,
+  have hacc_tendsto : ∀ z ∈ NormalCoordinates.Phase.normalPhaseBox (d.phaseRadius R) V,
       Tendsto (fun n ↦ a n z) atTop (nhds (aInf z)) := by
     intro z hz
-    have hspray_z := tendsto_of_cInf hspray ⟨hz.1, Set.mem_univ z.2⟩
+    have hspray_z := Analysis.Calculus.MapConvergence.tendsto_of_cInf hspray ⟨hz.1, Set.mem_univ z.2⟩
     have hsnd : Tendsto
-        (fun n ↦ (MetricKoszul.metricSpray (g n) z).2) atTop
-        (nhds (MetricKoszul.metricSpray gInf z).2) :=
+        (fun n ↦ (Geodesic.Equation.MetricSpray.metricSpray (g n) z).2) atTop
+        (nhds (Geodesic.Equation.MetricSpray.metricSpray gInf z).2) :=
       (continuous_snd.tendsto _).comp hspray_z
-    have heq : (fun n ↦ (MetricKoszul.metricSpray (g n) z).2) =
+    have heq : (fun n ↦ (Geodesic.Equation.MetricSpray.metricSpray (g n) z).2) =
         fun n ↦ a n z := by
       funext n
       let : TopologicalSpace (X.obj n).M := (X.obj n).topology
@@ -120,7 +119,7 @@ theorem limit_accel_bounds
       have hco : IsCoercive (g n z.1) :=
         (d.metricBounds n (c n)).equiv.coercive
           (X.obj n).metric hmetric
-      rw [MetricKoszul.metricSpray_eq (g n) z hco]
+      rw [Geodesic.Equation.metricSpray_eq (g n) z hco]
       simpa only [g, a, BoundedGeometryNormalChartData.chartMetric] using
         ((d.chart n (c n)).accel_eq (X.obj n).metric z hquarter
           ((d.metricBounds n (c n)).equiv.coercive
@@ -142,7 +141,7 @@ theorem limit_accel_bounds
     let : T2Space (X.obj n).M := (X.obj n).t2
     let : T2Space (TangentBundle I (X.obj n).M) :=
       (X.obj n).t2TangentBundle
-    have hlip := chartAccel_lip (I := I) (X.obj n).metric
+    have hlip := NormalCoordinates.Phase.chartAccel_lip (I := I) (X.obj n).metric
       (d.chart n (c n)) (d.metricBounds n (c n))
       (d.phaseRadius_metric (hc n)) (d.phaseRadius_chart (hc n)) V
     rw [lipschitzOnWith_iff_dist_le_mul] at hlip
@@ -159,13 +158,13 @@ theorem limit_accel_bounds
       let : T2Space (TangentBundle I (X.obj n).M) :=
         (X.obj n).t2TangentBundle
       simpa only [a, BoundedGeometryNormalChartData.metricBounds] using
-        chartAccel_norm (I := I) (X.obj n).metric
+        NormalCoordinates.Phase.chartAccel_norm (I := I) (X.obj n).metric
           (d.chart n (c n)) (d.metricBounds n (c n))
           (d.phaseRadius_metric (hc n)) (d.phaseRadius_chart (hc n))
           V z hz)
 
 theorem exists_limit_phase
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) (R : Real)
     (c : ∀ n : Nat, (X.obj n).M)
@@ -175,7 +174,7 @@ theorem exists_limit_phase
       (Metric.ball 0 (d.phaseRadius R)))
     (hgInf_lo : ∀ z ∈ Metric.ball (0 : E) (d.phaseRadius R), ∀ v : E,
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf z v v)
-    (hg_convergence : MapCInfConvergenceOnCompacts
+    (hg_convergence : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball 0 (d.phaseRadius R))
       (fun n ↦ d.chartMetric n (c n)) gInf)
     (q : NNReal) (hq : 0 < q)
@@ -185,7 +184,7 @@ theorem exists_limit_phase
       (∀ z ∈ Metric.closedBall (0 : E × E) q, ΦInf z 0 = z) ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q,
         IsIntegralCurveOn (ΦInf z)
-          (fun _ ↦ MetricKoszul.metricSpray gInf) (Icc 0 1)) ∧
+          (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray gInf) (Icc 0 1)) ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q,
         ∀ t ∈ Icc (0 : Real) 1,
           (ΦInf z t).1 ∈ Metric.ball 0 (d.phaseRadius R)) ∧
@@ -197,7 +196,7 @@ theorem exists_limit_phase
         (Metric.ball (0 : E × E) q) := by
   let U : Set E := Metric.ball 0 (d.phaseRadius R)
   let phaseU : Set (E × E) := U ×ˢ (Set.univ : Set E)
-  let aInf : E × E → E := fun z ↦ (MetricKoszul.metricSpray gInf z).2
+  let aInf : E × E → E := fun z ↦ (Geodesic.Equation.MetricSpray.metricSpray gInf z).2
   let P : NNReal := 4 * q
   let V : NNReal := 2 * q
   let half : NNReal := 1 / 2
@@ -210,7 +209,7 @@ theorem exists_limit_phase
   obtain ⟨haLipFull, haNormFull⟩ :=
     d.limit_accel_bounds R c hc hgInf_cd hgInf_lo hg_convergence V
   have hbox : PhaseFlow.phaseBox (E := E) P V ⊆
-      normalPhaseBox (d.phaseRadius R) V := by
+      NormalCoordinates.Phase.normalPhaseBox (d.phaseRadius R) V := by
     intro z hz
     refine ⟨?_, hz.2⟩
     rw [mem_ball_zero_iff]
@@ -267,11 +266,11 @@ theorem exists_limit_phase
     exact ⟨by linarith [ht.1], ht.2⟩
   have hcurve : ∀ z ∈ Metric.closedBall (0 : E × E) q,
       IsIntegralCurveOn (ΦInf z)
-        (fun _ ↦ MetricKoszul.metricSpray gInf) (Icc 0 1) := by
+        (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray gInf) (Icc 0 1) := by
     intro z hz t ht
     have hder := (hwithin z hz t (hsmall ht)).mono hsmall
     simpa only [aInf, PhaseFlow.phaseField,
-      MetricKoszul.metricSpray] using hder
+      Geodesic.Equation.MetricSpray.metricSpray] using hder
   have hstay : ∀ z ∈ Metric.closedBall (0 : E × E) q,
       ∀ t ∈ Icc (0 : Real) 1,
         (ΦInf z t).1 ∈ U := by
@@ -293,13 +292,13 @@ theorem exists_limit_phase
   have hzeroMem : (0 : E × E) ∈ Metric.closedBall (0 : E × E) q := by
     simp only [Metric.mem_closedBall, dist_self, q.coe_nonneg]
   have hzeroCurve : IsIntegralCurveOn (fun _ : Real ↦ (0 : E × E))
-      (fun _ ↦ MetricKoszul.metricSpray gInf) (Icc 0 1) := by
+      (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray gInf) (Icc 0 1) := by
     intro t _ht
     convert hasDerivWithinAt_const (x := t) (s := Icc (0 : Real) 1)
-      (c := (0 : E × E)) using 1 ; simp [MetricKoszul.metricSpray]
-  have hspraySmooth : ContDiffOn Real ∞ (MetricKoszul.metricSpray gInf)
+      (c := (0 : E × E)) using 1 ; simp [Geodesic.Equation.MetricSpray.metricSpray]
+  have hspraySmooth : ContDiffOn Real ∞ (Geodesic.Equation.MetricSpray.metricSpray gInf)
       phaseU := by
-    apply MetricKoszul.metricSpray_contDiffOn Metric.isOpen_ball hgInf_cd
+    apply Geodesic.Equation.metricSpray_contDiffOn Metric.isOpen_ball hgInf_cd
     intro z hz
     refine ⟨1 / 2, by norm_num, ?_⟩
     intro v
@@ -336,7 +335,7 @@ theorem exists_limit_phase
   exact ⟨ΦInf, hinit, hcurve, hstay, hzeroEnd, happ, hendSmooth⟩
 
 theorem exists_limit_diag
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) (R : Real)
     (c : ∀ n : Nat, (X.obj n).M)
@@ -346,7 +345,7 @@ theorem exists_limit_diag
       (Metric.ball 0 (d.phaseRadius R)))
     (hgInf_lo : ∀ z ∈ Metric.ball (0 : E) (d.phaseRadius R), ∀ v : E,
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf z v v)
-    (hg_convergence : MapCInfConvergenceOnCompacts
+    (hg_convergence : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball 0 (d.phaseRadius R))
       (fun n ↦ d.chartMetric n (c n)) gInf)
     (q : NNReal) (hq : 0 < q)
@@ -362,7 +361,7 @@ theorem exists_limit_diag
       (∀ z ∈ Metric.closedBall (0 : E × E) q, ΦInf z 0 = z) ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q,
         IsIntegralCurveOn (ΦInf z)
-          (fun _ ↦ MetricKoszul.metricSpray gInf) (Icc 0 1)) ∧
+          (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray gInf) (Icc 0 1)) ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q,
         ∀ t ∈ Icc (0 : Real) 1,
           (ΦInf z t).1 ∈ Metric.ball 0 (d.phaseRadius R)) ∧
@@ -441,15 +440,15 @@ theorem exists_limit_diag
       change max (dist z (0 : E)) (dist (0 : E) 0) < (q : Real)
       simpa only [dist_self, max_eq_left dist_nonneg] using hz
     have hconstCurve : IsIntegralCurveOn (fun _ : Real ↦ (z, 0))
-        (fun _ ↦ MetricKoszul.metricSpray gInf) (Icc 0 1) := by
+        (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray gInf) (Icc 0 1) := by
       intro t _ht
       convert hasDerivWithinAt_const (x := t) (s := Icc (0 : Real) 1)
-        (c := (z, (0 : E))) using 1 ; simp [MetricKoszul.metricSpray]
+        (c := (z, (0 : E))) using 1 ; simp [Geodesic.Equation.MetricSpray.metricSpray]
     let phaseU : Set (E × E) :=
       Metric.ball (0 : E) (d.phaseRadius R) ×ˢ Set.univ
-    have hspraySmooth : ContDiffOn Real ∞ (MetricKoszul.metricSpray gInf)
+    have hspraySmooth : ContDiffOn Real ∞ (Geodesic.Equation.MetricSpray.metricSpray gInf)
         phaseU := by
-      apply MetricKoszul.metricSpray_contDiffOn Metric.isOpen_ball hgInf_cd
+      apply Geodesic.Equation.metricSpray_contDiffOn Metric.isOpen_ball hgInf_cd
       intro w hw
       refine ⟨1 / 2, by norm_num, ?_⟩
       intro v
@@ -487,10 +486,10 @@ theorem exists_limit_diag
     hdiagInv, hinvApprox⟩
 
 private theorem exists_stage_flow
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -510,14 +509,14 @@ private theorem exists_stage_flow
         (E × E) →L[Real] (E × E))‖₊⁻¹ -
           PhaseFlow.phaseErr (d.phaseK (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) ∧
-      IsNormalDiag (I := I) (X.obj n) (hcomplete.complete n)
+      NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj n) (hcomplete.complete n)
         x q delta e (c := d.chart n x) ∧
-      NormalDiagFence (I := I) (X.obj n) x q e
+      NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj n) x q e
         (c := d.chart n x) ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q, Φ z 0 = z) ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q,
         IsIntegralCurveOn (Φ z)
-          (fun _ ↦ MetricKoszul.metricSpray (d.chartMetric n x))
+          (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray (d.chartMetric n x))
           (Icc 0 1)) ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q,
         ∀ t ∈ Icc (0 : Real) 1,
@@ -558,7 +557,7 @@ private theorem exists_stage_flow
     (X.obj n).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj n).M := (X.obj n).emetricSpace (I := I)
   let : CompleteSpace (X.obj n).M :=
-    MetricComplete.complete (I := I) (X.obj n) (hcomplete.complete n)
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj n) (hcomplete.complete n)
   let c := d.chart n x
   let b := d.metricBounds n x
   have hrMetric : Metric.ball (0 : E) (d.phaseRadius R) ⊆
@@ -572,13 +571,13 @@ private theorem exists_stage_flow
         (2 / 3 : Real) * (q : Real) := by
     simpa only [b, BoundedGeometryNormalChartData.metricBounds] using hqAcc
   have herr' : PhaseFlow.phaseErr
-      (chartPhaseK (X.obj n).metric b (2 * q)) <
+      (NormalCoordinates.Phase.chartPhaseK (X.obj n).metric b (2 * q)) <
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹ := by
     simpa only [b, d.chartPhaseK_eq] using herr
   obtain ⟨Φ, hΦ0, hΦcont, hΦwithin, _hΦat, hΦbox, hΦzero,
       happrox, hΦsmooth⟩ :=
-    exists_chartBiflow (I := I) (X.obj n).metric c b
+    NormalCoordinates.Phase.exists_chartBiflow (I := I) (X.obj n).metric c b
       hrMetric hrQuarter q hq hqWide hqAcc'
   obtain ⟨e, delta, hdelta, hsource, hcoe, htarget, hdeltaEq,
       hinvApprox⟩ :=
@@ -587,7 +586,7 @@ private theorem exists_stage_flow
       (fun z ↦ (z.1, (Φ z 1).1))
       (PhaseFlow.freeDiagCLE (E := E) : (E × E) →L[Real] (E × E))
       (Metric.ball (0 : E × E) q)
-      (PhaseFlow.phaseErr (chartPhaseK (X.obj n).metric b (2 * q))) := by
+      (PhaseFlow.phaseErr (NormalCoordinates.Phase.chartPhaseK (X.obj n).metric b (2 * q))) := by
     simpa only [PhaseFlow.freeDiagCLE_coe] using
       happrox.mono_set Metric.ball_subset_closedBall
   have hinvSmooth : ContDiffOn Real ∞ e.symm e.target :=
@@ -605,17 +604,17 @@ private theorem exists_stage_flow
   have htarget' : Metric.closedBall (0 : E × E) delta ⊆ e.target := by
     simpa only [heZero] using htargetE
   have hdiag : ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) (X.obj n) x (e z) (c := c) =
+      NormalCoordinates.Phase.normalPair (I := I) (X.obj n) x (e z) (c := c) =
         diagExp (I := I) (X.obj n).metric
-          (normal_enorm (I := I) (X.obj n))
-          (normalTangent (I := I) (X.obj n) x z (c := c)) := by
+          (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj n))
+          (NormalCoordinates.Phase.normalTangent (I := I) (X.obj n) x z (c := c)) := by
     intro z hz
-    have hzdiag := chart_end_eq_diag (I := I) (X.obj n)
+    have hzdiag := NormalCoordinates.Phase.chart_end_eq_diag (I := I) (X.obj n)
       (hcomplete.complete n) (hconn n) x c
       hrQuarter (hΦcont z hz) (hΦwithin z hz) (hΦbox z hz)
     rw [hcoe]
     simpa only [hΦ0 z hz] using hzdiag
-  have hIsDiag : IsNormalDiag (I := I) (X.obj n)
+  have hIsDiag : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj n)
       (hcomplete.complete n) x q delta e (c := c) := by
     change e.source = Metric.ball (0 : E × E) q ∧
       e 0 = 0 ∧
@@ -623,17 +622,17 @@ private theorem exists_stage_flow
       Metric.closedBall (0 : E × E) delta ⊆ e.target ∧
       ContDiffOn Real ∞ e.symm e.target ∧
       ∀ z ∈ Metric.closedBall (0 : E × E) q,
-        normalPair (I := I) (X.obj n) x (e z) (c := c) =
+        NormalCoordinates.Phase.normalPair (I := I) (X.obj n) x (e z) (c := c) =
           diagExp (I := I) (X.obj n).metric
-            (normal_enorm (I := I) (X.obj n))
-            (normalTangent (I := I) (X.obj n) x z (c := c))
+            (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj n))
+            (NormalCoordinates.Phase.normalTangent (I := I) (X.obj n) x z (c := c))
     exact ⟨hsource, heZero, heSmooth, htarget', hinvSmooth, hdiag⟩
   have hrChart : Metric.ball (0 : E) (d.phaseRadius R) ⊆
       Metric.ball (0 : E) c.radius := by
     intro z hz
     exact _root_.Metric.ball_subset_ball (by nlinarith [c.radius_pos])
       (hrQuarter hz)
-  have hfence : NormalDiagFence (I := I) (X.obj n) x q e
+  have hfence : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj n) x q e
       (c := c) := by
     intro z hz
     have hzNorm : ‖z‖ ≤ (q : Real) := by
@@ -653,7 +652,7 @@ private theorem exists_stage_flow
     exact ⟨by linarith [ht.1], ht.2⟩
   have hcurve : ∀ z ∈ Metric.closedBall (0 : E × E) q,
       IsIntegralCurveOn (Φ z)
-        (fun _ ↦ MetricKoszul.metricSpray (d.chartMetric n x))
+        (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray (d.chartMetric n x))
         (Icc 0 1) := by
     intro z hz t ht
     have hder := (hΦwithin z hz t (hsmall ht)).mono hsmall
@@ -664,8 +663,8 @@ private theorem exists_stage_flow
       exact b.equiv.coercive (X.obj n).metric hmetric
     have hfield :
         PhaseFlow.phaseField (c.accel (X.obj n).metric) (Φ z t) =
-          MetricKoszul.metricSpray (d.chartMetric n x) (Φ z t) := by
-      rw [MetricKoszul.metricSpray_eq _ _ hco]
+          Geodesic.Equation.MetricSpray.metricSpray (d.chartMetric n x) (Φ z t) := by
+      rw [Geodesic.Equation.metricSpray_eq _ _ hco]
       apply Prod.ext
       · rfl
       · simpa only [c, b, BoundedGeometryNormalChartData.chartMetric,
@@ -685,10 +684,10 @@ private theorem exists_stage_flow
     by simpa only [b, d.chartPhaseK_eq] using hinvApprox⟩
 
 theorem exists_diagInv_convergence
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (R : Real) (c : ∀ n : Nat, (X.obj n).M)
     (hc : ∀ n, hd.dist n (c n) (X.obj n).basepoint ≤ R)
     (qStage qInf : NNReal) (hqInf : 0 < qInf)
@@ -699,7 +698,7 @@ theorem exists_diagInv_convergence
       (Metric.ball 0 (d.phaseRadius R)))
     (hgInf_lo : ∀ z ∈ Metric.ball (0 : E) (d.phaseRadius R), ∀ v : E,
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf z v v)
-    (hg_convergence : MapCInfConvergenceOnCompacts
+    (hg_convergence : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball 0 (d.phaseRadius R))
       (fun n ↦ d.chartMetric n (c n)) gInf)
     {Φ : Nat → (E × E) → Real → E × E}
@@ -709,12 +708,12 @@ theorem exists_diagInv_convergence
     (hΦ : ∀ n z, z ∈ Metric.closedBall (0 : E × E) qStage →
       Φ n z 0 = z ∧
       IsIntegralCurveOn (Φ n z)
-        (fun _ ↦ MetricKoszul.metricSpray (d.chartMetric n (c n)))
+        (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray (d.chartMetric n (c n)))
         (Icc 0 1))
     (hΦInf : ∀ z, z ∈ Metric.closedBall (0 : E × E) qInf →
       ΦInf z 0 = z ∧
       IsIntegralCurveOn (ΦInf z)
-        (fun _ ↦ MetricKoszul.metricSpray gInf) (Icc 0 1))
+        (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray gInf) (Icc 0 1))
     (hstay : ∀ n z, z ∈ Metric.closedBall (0 : E × E) qStage →
       ∀ t ∈ Icc (0 : Real) 1,
         (Φ n z t).1 ∈ Metric.ball 0 (d.phaseRadius R))
@@ -725,7 +724,7 @@ theorem exists_diagInv_convergence
       fun z ↦ (z.1, (Φ n z 1).1))
     (heInf : (eInf : E × E → E × E) =
       fun z ↦ (z.1, (ΦInf z 1).1))
-    (hdiag : ∀ n, IsNormalDiag (I := I) (X.obj n)
+    (hdiag : ∀ n, NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj n)
       (hcomplete.complete n) (c n) qStage delta (e n)
       (c := d.chart n (c n)))
     (hInf_source : eInf.source = Metric.ball (0 : E × E) qInf)
@@ -735,7 +734,7 @@ theorem exists_diagInv_convergence
     (hInf_target : Metric.closedBall (0 : E × E) deltaInf ⊆
       eInf.target)
     (hInf_symm_cd : ContDiffOn Real ∞ eInf.symm eInf.target) :
-    MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
         (fun n ↦ (e n : E × E → E × E)) eInf ∧
       ∃ delta₀ : Real,
         0 < delta₀ ∧ delta₀ < min delta deltaInf ∧
@@ -745,7 +744,7 @@ theorem exists_diagInv_convergence
           (fun n : Nat ↦ Set.MapsTo (e n).symm
             (Metric.closedBall 0 delta₀)
             (Metric.ball 0 qInf)) Filter.atTop ∧
-        MapCInfConvergenceOnCompacts (Metric.ball 0 delta₀)
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 delta₀)
           (fun n ↦ ((e n).symm : E × E → E × E)) eInf.symm := by
   let U : Set E := Metric.ball 0 (d.phaseRadius R)
   let Q : Set (E × E) := Metric.ball 0 qInf
@@ -790,7 +789,7 @@ theorem exists_diagInv_convergence
   have hQInf : Q ⊆ Metric.closedBall (0 : E × E) qInf := by
     intro z hz
     exact Metric.ball_subset_closedBall hz
-  have hforwardFormula := normalDiag_end_convergence
+  have hforwardFormula := Exponential.NormalCoordinates.normalDiag_end_convergence
     (Metric.isOpen_ball : IsOpen U) (Metric.isOpen_ball : IsOpen Q)
     hg_cd hgInf_cd hg_co hgInf_co
     (by simpa only [U] using hg_convergence)
@@ -798,7 +797,7 @@ theorem exists_diagInv_convergence
     (fun z hz ↦ hΦInf z (hQInf hz))
     (fun n z hz ↦ hstay n z (hQStage hz))
     (fun z hz ↦ hstayInf z (hQInf hz))
-  have hforward : MapCInfConvergenceOnCompacts Q
+  have hforward : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts Q
       (fun n ↦ (e n : E × E → E × E)) eInf :=
     hforwardFormula.congr Metric.isOpen_ball
       (fun n z _hz ↦ congrFun (he n) z)
@@ -850,10 +849,10 @@ theorem exists_diagInv_convergence
     hInf_cd' hInf_symm_cd' hbase
 
 theorem exists_diagPair_at
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -878,15 +877,15 @@ theorem exists_diagPair_at
       (Metric.ball 0 (d.phaseRadius R)))
     (hgInf_lo : ∀ z ∈ Metric.ball (0 : E) (d.phaseRadius R), ∀ v : E,
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf z v v)
-    (hg_convergence : MapCInfConvergenceOnCompacts
+    (hg_convergence : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball 0 (d.phaseRadius R))
       (fun n ↦ d.chartMetric n (c n)) gInf) :
     ∃ (deltaStage deltaInf : Real)
         (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
         (eInf : OpenPartialHomeomorph (E × E) (E × E)),
-      HasDiagPairConvergence (I := I) hcomplete c q (q / 2)
+      NormalCoordinates.DiagonalInverse.HasDiagPairConvergence (I := I) hcomplete c q (q / 2)
         deltaStage deltaInf e eInf (chart := d.chart) ∧
-      ∀ n, NormalDiagFence (I := I) (X.obj n) (c n) q (e n)
+      ∀ n, NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj n) (c n) q (e n)
           (c := d.chart n (c n)) ∧
         ApproximatesLinearOn
           ((e n).symm : E × E → E × E)
@@ -931,7 +930,7 @@ theorem exists_diagPair_at
     let : T2Space Y.M := Y.t2
     let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     simpa only [Y, x₀, d.chartPhaseK_eq] using
-      chartPhaseK_mono (I := I) Y.metric (d.metricBounds 0 x₀) hqInfTwo
+      NormalCoordinates.Phase.chartPhaseK_mono (I := I) Y.metric (d.metricBounds 0 x₀) hqInfTwo
   have herrLe : PhaseFlow.phaseErr (d.phaseK (2 * qInf)) ≤
       PhaseFlow.phaseErr (d.phaseK (2 * q)) :=
     PhaseFlow.phaseErr_mono hphaseK
@@ -947,14 +946,14 @@ theorem exists_diagPair_at
           (E × E) →L[Real] (E × E))‖₊⁻¹ -
             PhaseFlow.phaseErr (d.phaseK (2 * q)) : NNReal) : Real) *
           ((q : Real) / 2) ∧
-        IsNormalDiag (I := I) (X.obj n) (hcomplete.complete n)
+        NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj n) (hcomplete.complete n)
           (c n) q delta e (c := d.chart n (c n)) ∧
-        NormalDiagFence (I := I) (X.obj n) (c n) q e
+        NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj n) (c n) q e
           (c := d.chart n (c n)) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, Φ z 0 = z) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q,
           IsIntegralCurveOn (Φ z)
-            (fun _ ↦ MetricKoszul.metricSpray (d.chartMetric n (c n)))
+            (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray (d.chartMetric n (c n)))
             (Icc 0 1)) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q,
           ∀ t ∈ Icc (0 : Real) 1,
@@ -983,7 +982,7 @@ theorem exists_diagPair_at
       ((q : Real) / 2)
   have hdeltaStage : 0 < deltaStage := by
     simpa only [deltaStage, hdeltaEq 0] using hdelta 0
-  have hdiagStage : ∀ n, IsNormalDiag (I := I) (X.obj n)
+  have hdiagStage : ∀ n, NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj n)
       (hcomplete.complete n) (c n) q deltaStage (e n)
       (c := d.chart n (c n)) := by
     intro n
@@ -1026,7 +1025,7 @@ theorem exists_diagPair_at
     simpa only [η, N, cInf] using hInfApprox
   refine ⟨deltaStage, deltaInf, e, eInf, ?_, ?_⟩
   · simpa only [qInf] using
-      (show HasDiagPairConvergence (I := I) hcomplete c q qInf
+      (show NormalCoordinates.DiagonalInverse.HasDiagPairConvergence (I := I) hcomplete c q qInf
         deltaStage deltaInf e eInf (chart := d.chart) from
         ⟨hq, hqInf, hqInfStage, hdeltaStage, hdeltaInf, hdiagStage,
           hInfSource, hInfZero, hInfTarget, hInfSmooth, hInfSymmSmooth,
@@ -1035,7 +1034,7 @@ theorem exists_diagPair_at
   · intro n
     exact ⟨hfence n, hinvStage n⟩
 
-end BoundedGeometryNormalChartData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData

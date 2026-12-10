@@ -58,7 +58,7 @@ theorem exists_smooth_retraction_near_interior_compact {e : M → F}
     _root_.Topology.IsEmbedding.subtypeVal.isCompact_preimage_iff
       (by rw [Subtype.range_coe]; exact hCi) |>.mpr hC
   obtain ⟨rY, U, hU, hKU, hrY, hleft⟩ :=
-    DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction_of_isCompact
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_smooth_neighborhood_retraction_of_isCompact
       heY' hembY hiY hK
   let r : F → M := fun z => (rY z : M)
   have hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U :=

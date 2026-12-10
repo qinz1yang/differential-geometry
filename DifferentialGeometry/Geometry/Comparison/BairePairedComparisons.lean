@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_dense_isGδ_all_paired_qualities
     {X : Type*} [MetricSpace X] [BaireSpace X] {m : ℕ}
@@ -59,4 +59,4 @@ theorem exists_dense_isGδ_all_paired_qualities
   have hUP : ∀ k : ℕ, U k ⊆ P (δ k) := fun _ => interior_subset
   exact Metric.exists_dense_isGδ_forall_of_dense_of_open_refinement hδ hδcof hmono hUopen hUdense hUP
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

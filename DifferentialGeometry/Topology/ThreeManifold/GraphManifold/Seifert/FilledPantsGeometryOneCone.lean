@@ -13,10 +13,10 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem filledPantsBlockGeometry_of_twoCone
-    (htwo : ∀ (W : CompactCarrier.{u}) (d : SeifertData) (_ : SeifertBlock W d)
+    (htwo : ∀ (W : CompactCarrier.{u}) (d : Seifert.Data.SeifertData) (_ : SeifertBlock W d)
       (p₁ : ℕ) (q₁ : ℤ) (p₂ : ℕ) (q₂ : ℤ), d.ports = 1 → d.cones = [(p₁, q₁), (p₂, q₂)] →
       ¬ (p₁ = 2 ∧ p₂ = 2) →
       ∃ G : W.InteriorGeometry ⊤,
@@ -27,4 +27,4 @@ theorem filledPantsBlockGeometry_of_twoCone
   filledPantsBlockGeometry_of_families
     (fun p q hp hpq => oneConeBlock_interiorGeometry p q hp hpq) htwo
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

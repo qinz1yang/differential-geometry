@@ -146,7 +146,7 @@ attribute [local instance] diskChartsBase
 
 variable (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
 
-theorem neighbourSet_mapCarrier {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀}
+theorem neighbourSet_mapCarrier {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} {Z : ZeroDomains W₀}
     {C : CuspCores W₀ E} (F : NeighbourFace Z C) :
     neighbourSet (Z := Z.mapCarrier e) (C := C.mapCarrier e) F = e '' neighbourSet F := by
   cases F with
@@ -160,7 +160,7 @@ def slimEndToMap {count : ℕ} {piece : Fin count → PieceEmbedding W₀}
 
 section Slim
 
-variable {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
+variable {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
   (S : SlimPieces W₀ Z C)
 
 private theorem endSet_mapCarrier (x : S.End) :
@@ -249,7 +249,7 @@ end Slim
 
 section Regions
 
-variable {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
+variable {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
 
 private theorem CuspCores.mapCarrier_union (C : CuspCores W₀ E) :
     (⋃ b, range ((C.mapCarrier e).piece b).map) = e '' ⋃ b, range (C.piece b).map := by
@@ -308,7 +308,7 @@ theorem EdgeBundle.mapCarrier_horizontalDisks (P : EdgeBundle W₀) :
   rw [EdgeBundle.horizontalDisks, EdgeBundle.horizontalDisks, image_iUnion]
   exact iUnion_congr fun x => Decomposition.EdgeBundle.mapCarrier_disk e P x.1
 
-def circleFaceLabelEquiv {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀}
+def circleFaceLabelEquiv {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} {Z : ZeroDomains W₀}
     {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) (P : EdgeBundle W₀) :
     CircleFaceLabel S.ResidualFace P.EdgeBaseComponent ≃
       CircleFaceLabel (S.mapCarrier e).ResidualFace (P.mapCarrier e).EdgeBaseComponent where
@@ -327,7 +327,7 @@ def circleFaceLabelEquiv {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀}
     | horizontal F => exact congrArg CircleFaceLabel.horizontal ((S.residualFaceEquiv e).right_inv F)
     | vertical c => rfl
 
-theorem circleFaceSet_mapCarrier {E : BoundaryTori W₀ n}
+theorem circleFaceSet_mapCarrier {E : Geometrization.GraphPresentation.BoundaryTori W₀ n}
     {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) (P : EdgeBundle W₀)
     (f : CircleFaceLabel S.ResidualFace P.EdgeBaseComponent) :
     circleFaceSet (S.mapCarrier e) (P.mapCarrier e) (circleFaceLabelEquiv e S P f) =
@@ -336,7 +336,7 @@ theorem circleFaceSet_mapCarrier {E : BoundaryTori W₀ n}
   | horizontal F => exact residualSet_mapCarrier e S F
   | vertical c => exact EdgeBundle.mapCarrier_wholeVertical e P c
 
-theorem allPieces_mapCarrier {E : BoundaryTori W₀ n}
+theorem allPieces_mapCarrier {E : Geometrization.GraphPresentation.BoundaryTori W₀ n}
     {Z : ZeroDomains W₀} {C : CuspCores W₀ E} (S : SlimPieces W₀ Z C) (P : EdgeBundle W₀)
     (R : CircleBundle W₀) (a : S.RowIndex ⊕ Bool) :
     allPieces (S.mapCarrier e) (P.mapCarrier e) (R.mapCarrier e) a =
@@ -354,7 +354,7 @@ section JunctionsTransport
 attribute [local instance] diskChartsBase
 
 def Junctions.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
+    {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
     {S : SlimPieces W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
     (J : Junctions W₀ E Z C S P R) :
     Junctions W₁ (E.mapCarrier e) (Z.mapCarrier e) (C.mapCarrier e) (S.mapCarrier e)
@@ -466,7 +466,7 @@ def Junctions.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
     exact image_mono h
 
 def LabelledCornerTubes.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
+    {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
     {S : SlimPieces W₀ Z C} {P : EdgeBundle W₀} {R : CircleBundle W₀}
     {J : Junctions W₀ E Z C S P R} (T : LabelledCornerTubes J) :
     LabelledCornerTubes (J.mapCarrier e) where
@@ -524,7 +524,7 @@ section RowsTransport
 attribute [local instance] diskChartsBase diskChartsEdges
 
 def Rows.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {E : BoundaryTori W₀ n} (Rw : Rows W₀ E) : Rows W₁ (E.mapCarrier e) where
+    {E : Geometrization.GraphPresentation.BoundaryTori W₀ n} (Rw : Rows W₀ E) : Rows W₁ (E.mapCarrier e) where
   zero := Rw.zero.mapCarrier e
   cusp := Rw.cusp.mapCarrier e
   slim := Rw.slim.mapCarrier e

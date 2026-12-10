@@ -21,14 +21,14 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
 def componentGeometry (i : Fin D.components.count)
     (g : D.carrier.InteriorGeometry (D.components.piece i)) :
     (componentCarrier D.carrier D.components i).InteriorGeometry ⊤ :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.transportInteriorGeometry
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.componentInteriorDiffeomorph D.carrier D.components i) g
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.transportInteriorGeometry
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.componentInteriorDiffeomorph D.carrier D.components i) g
 
 def pieceGeometry (i : Fin D.components.count)
     (g : (componentCarrier D.carrier D.components i).InteriorGeometry ⊤) :
     D.carrier.InteriorGeometry (D.components.piece i) :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.transportInteriorGeometry
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.componentInteriorDiffeomorph D.carrier D.components i).symm g
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.transportInteriorGeometry
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.componentInteriorDiffeomorph D.carrier D.components i).symm g
 
 theorem componentGeometry_model (i : Fin D.components.count)
     (g : D.carrier.InteriorGeometry (D.components.piece i)) :

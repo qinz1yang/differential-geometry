@@ -38,7 +38,7 @@ structure RelativeSphereCapping (C Q : CompactCarrier.{u})
   core_cap_intersection : ∀ i, range core ∩ range (cap i) =
     range fun z => core (B.sphere i (z, halfZero))
   cap_disjoint : Pairwise fun i j => Disjoint (range (cap i)) (range (cap j))
-  retained : BoundaryTori Q B.torusCount
+  retained : Geometrization.GraphPresentation.BoundaryTori Q B.torusCount
   retained_collar : ∀ i p, p ∈ halfCollarSource →
     retained.collar i p = core (B.tori.collar i p)
   boundary_exhausted : Q.model.boundary Q.Carrier = retained.image

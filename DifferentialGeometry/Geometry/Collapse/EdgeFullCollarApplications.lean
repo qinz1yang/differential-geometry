@@ -10,15 +10,14 @@ noncomputable section
 
 open Set Metric Bundle Manifold
 open scoped Manifold ContDiff Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH uM uY
 
@@ -36,7 +35,7 @@ theorem exists_low_collar_smoothing_with_rankTwo_collar :
         [SigmaCompactSpace M] [CompleteSpace M]
         [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-        (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+        (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
         (Y : Type uY) [MetricSpace Y] (p : M) (y₀ : Y)
         (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
         (Q : M → WithLp 2 (ℝ × ℝ)) (A : Set M) (ρ : M → ℝ),
@@ -83,7 +82,7 @@ theorem exists_low_collar_smoothing_with_rankTwo_collar :
   have hτsmall : τ < 1 / 10000 :=
     (hττ₀.trans (min_le_right _ _)).trans_lt (by norm_num)
   obtain ⟨F, O, hO, hCO, hFO, hF0, hFL, hval, -, -, hgrad, -⟩ :=
-    exists_edge_low_collar_smoothing g hEnorm hA hΔpos hτ hτsmall hQp hdist hheight hcover hpA
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_edge_low_collar_smoothing g hEnorm hA hΔpos hτ hτsmall hQp hdist hheight hcover hpA
       hborder hbordercover hκ hκΔ (fun z hz => hsecκ z (_root_.Metric.ball_subset_ball (by linarith) hz))
       hε hε1 hμ (by linarith) hθ hρ hρp hρs.contMDiffOn (by linarith)
   refine ⟨F, hF0, hFL, hval, fun f hfs hfL hfval htest x hx hfx hη hη' y hy => ?_⟩

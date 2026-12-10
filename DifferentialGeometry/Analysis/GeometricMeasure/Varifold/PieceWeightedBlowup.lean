@@ -28,7 +28,7 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 open DifferentialGeometry.Analysis.GeometricMeasure.Varifold.RectifiableVarifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 noncomputable section
 

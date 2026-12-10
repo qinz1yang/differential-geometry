@@ -92,7 +92,7 @@ theorem mfderiv_iccHalfMap_bijective (b : Bool) (t : Icc (0 : ℝ) 1) :
       ((hL (X v)).symm.trans h3).trans (hL (X w))
     have h5 : x₁ = x₂ := mul_right_cancel₀ (by norm_num : (1 / 2 : ℝ) ≠ 0) h4
     exact h5
-  exact DifferentialGeometry.Analysis.ContinuousLinearMap.bijective_of_injective (V := EuclideanSpace ℝ (Fin 1)) hinj
+  exact DifferentialGeometry.Analysis.FiniteDimensional.bijective_of_injective (V := EuclideanSpace ℝ (Fin 1)) hinj
 
 theorem injective_iccHalfMap (b : Bool) : Injective (iccHalfMap b) := by
   intro t t' h
@@ -684,7 +684,7 @@ end CircleRegion
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem disjoint_interior_image_vertex {j k : Fin D.vertexCount} (hjk : j ≠ k) :
     Disjoint (interior (D.vertex k).image) (D.vertex j).image := by

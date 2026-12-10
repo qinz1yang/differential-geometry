@@ -19,7 +19,7 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
 
 end DifferentialGeometry.Topology.TorusDecomposition
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization
 
 universe u
 
@@ -35,6 +35,6 @@ theorem exists_prime_geometric_decomposition_of_zeroCut_of_hyperbolic
     ∃ P : PrimeDecomposition M,
       ∀ j : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get j)) := by
   obtain ⟨g, hg⟩ := hyperbolic
-  exact exists_prime_geometric_decomposition_of_zeroCut_hyperbolic M D h i g hg
+  exact Thurston.exists_prime_geometric_decomposition_of_zeroCut_hyperbolic M D h i g hg
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization

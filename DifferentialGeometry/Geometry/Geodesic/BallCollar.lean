@@ -13,10 +13,10 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,10 +37,10 @@ theorem exists_unit_speed_geodesic_parallel_frame_in_ball
       ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧
       γ 0 = x ∧
       (∀ i, P i 0 = e i) ∧
-      IsGeodesic (I := I) g γ ∧
+      Equation.IsGeodesic (I := I) g γ ∧
       (∀ s ∈ Icc (0 : ℝ) ρ,
         ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ s ∧
-        HasGeodesicEquationAt (I := I) g γ s ∧
+        Equation.HasGeodesicEquationAt (I := I) g γ s ∧
         mfderiv 𝓘(ℝ, ℝ) I γ s 1 = P a s) ∧
       (∀ i, ∀ s ∈ Icc (0 : ℝ) ρ,
         DifferentiableAt ℝ (chartRepAt (I := I) γ (P i) s) s) ∧
@@ -55,12 +55,12 @@ theorem exists_unit_speed_geodesic_parallel_frame_in_ball
   have hv : g.inner x (e a) (e a) = 1 := by
     simpa using he a a
   obtain ⟨Γ, hΓsm, hΓgeo, hΓ0, hΓv, hdist⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_complete_unit_geodesic
+    DifferentialGeometry.Geometry.Geodesic.exists_complete_unit_geodesic
       (I := I) g hcomplete x (e a) hv
   have hΓ2 : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) Γ :=
     hΓsm.of_le (by exact_mod_cast le_top)
   obtain ⟨P, hP0, hPdiff, hPpar, hPON⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame_on_Icc
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.exists_parallel_frame_on_Icc
       (I := I) g Γ (U := univ) (a := 0) (b := ρ) hΓ2.contMDiffOn
       isOpen_univ hρ.le (by simp) e (by
         intro i m
@@ -103,4 +103,4 @@ theorem exists_unit_speed_geodesic_parallel_frame_in_ball
   intro s hs
   exact ⟨hΓ2.contMDiffAt, hΓgeo s, (hPvel s hs).symm⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

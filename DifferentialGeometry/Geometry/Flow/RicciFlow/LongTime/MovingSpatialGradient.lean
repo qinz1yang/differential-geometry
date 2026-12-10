@@ -16,9 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -26,11 +24,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem pair_ball_gradient_of_spatial
-    {P : OrientedThreeStage.{u}} (g : P.Metric) (p x : P.Carrier)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric) (p x : P.Carrier)
     {ε C1 C2 q B ℓ ρ : ℝ} (hℓ : 0 < ℓ)
     (hd : riemannianEDistOf g p x < ENNReal.ofReal B) (hregion : B + 2 * ℓ ≤ ρ)
     (hspatial : ∀ z ∈ riemannianBallOf g p ρ, q ≤ metricScalarAt g z →
-      Nonempty (Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 z))
+      Nonempty (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 z))
     (z : P.Carrier)
     (hz : z ∈ riemannianBallOf g p (2 * ℓ) ∨ z ∈ riemannianBallOf g x (2 * ℓ))
     (hR : q < metricScalarAt g z) (ξ : TangentSpace ThreeModel z) :

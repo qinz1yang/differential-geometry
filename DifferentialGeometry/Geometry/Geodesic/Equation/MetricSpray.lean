@@ -11,8 +11,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace MetricKoszul
+namespace DifferentialGeometry.Geometry.Geodesic.Equation
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [ContinuousDualEquiv E]
 noncomputable local instance sprayDualNormedGroup :
@@ -76,20 +76,20 @@ noncomputable local instance sprayTriFiniteDim
 
 @[simp] private theorem koszulRieszOp_apply
     (D : E →L[Real] E →L[Real] E →L[Real] Real) (u v : E) :
-    koszulRieszOp D u v =
+    MetricSpray.koszulRieszOp D u v =
       (ContinuousDualEquiv.equiv (E := E)).symm (koszulCov D u v) := by
-  simp [koszulRieszOp]
+  simp [MetricSpray.koszulRieszOp]
 
 @[simp] private theorem gramCLM_apply
     (B : E →L[Real] E →L[Real] Real) :
-    gramCLM B =
+    MetricSpray.gramCLM B =
       (ContinuousDualEquiv.equiv (E := E)).symm.toContinuousLinearMap.comp B := by
   rfl
 
 private theorem gramCLM_isUnit
     [CompleteSpace E] [CoerciveBilinInverse E]
     {B : E →L[Real] E →L[Real] Real} (hB : IsCoercive B) :
-    IsUnit (gramCLM B) := by
+    IsUnit (MetricSpray.gramCLM B) := by
   let eB : E ≃L[Real] (E →L[Real] Real) :=
     ContinuousLinearEquiv.ofBijective B
       (LinearMap.ker_eq_bot.mpr hB.bilin_injective)
@@ -97,14 +97,14 @@ private theorem gramCLM_isUnit
   let e : E ≃L[Real] E := eB.trans (ContinuousDualEquiv.equiv (E := E)).symm
   refine ⟨e.toUnit, ?_⟩
   change (ContinuousDualEquiv.equiv (E := E)).symm.toContinuousLinearMap.comp B =
-    gramCLM B
+    MetricSpray.gramCLM B
   rfl
 
 @[simp] theorem raisedKoszulOp_apply
     (B : E →L[Real] E →L[Real] Real)
     (D : E →L[Real] E →L[Real] E →L[Real] Real) (u v : E) :
-    raisedKoszulOp B D u v =
-      Ring.inverse (gramCLM B)
+    MetricSpray.raisedKoszulOp B D u v =
+      Ring.inverse (MetricSpray.gramCLM B)
         ((ContinuousDualEquiv.equiv (E := E)).symm (koszulCov D u v)) := by
   rfl
 
@@ -112,7 +112,7 @@ theorem raisedKoszulOp_eq
     [CompleteSpace E] [CoerciveBilinInverse E]
     {B : E →L[Real] E →L[Real] Real} (hB : IsCoercive B)
     (D : E →L[Real] E →L[Real] E →L[Real] Real) (u v : E) :
-    raisedKoszulOp B D u v = koszulVec hB D u v := by
+    MetricSpray.raisedKoszulOp B D u v = koszulVec hB D u v := by
   rw [raisedKoszulOp_apply]
   let eB : E ≃L[Real] (E →L[Real] Real) :=
     ContinuousLinearEquiv.ofBijective B
@@ -135,12 +135,12 @@ theorem metricSpray_eq
     [CompleteSpace E] [CoerciveBilinInverse E]
     (g : E → E →L[Real] E →L[Real] Real) (z : E × E)
     (hg : IsCoercive (g z.1)) :
-    metricSpray g z =
+    MetricSpray.metricSpray g z =
       (z.2, -koszulVec hg (fderiv Real g z.1) z.2 z.2) := by
-  rw [metricSpray, raisedKoszulOp_eq hg]
+  rw [MetricSpray.metricSpray, raisedKoszulOp_eq hg]
 
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open scoped ContDiff
 
 private theorem invGram_smooth
@@ -150,10 +150,10 @@ private theorem invGram_smooth
     (hg_cd : ContDiffOn Real (∞ : WithTop ℕ∞) g U)
     (hg_co : ∀ x, x ∈ U → IsCoercive (g x)) :
     ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun x => Ring.inverse (gramCLM (g x))) U := by
+      (fun x => Ring.inverse (MetricSpray.gramCLM (g x))) U := by
   have hgram : ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun x => gramCLM (g x)) U := by
-    simpa [Function.comp_def] using gramCLM.contDiff.comp_contDiffOn hg_cd
+      (fun x => MetricSpray.gramCLM (g x)) U := by
+    simpa [Function.comp_def] using MetricSpray.gramCLM.contDiff.comp_contDiffOn hg_cd
   exact ContDiffOn.comp
     (contDiffOn_ringInverse (R := E →L[Real] E) (𝕜 := Real)
       (∞ : WithTop ℕ∞)) hgram (fun x hx => gramCLM_isUnit (hg_co x hx))
@@ -169,20 +169,20 @@ private theorem invGram_convergence
     (hgInf_co : ∀ x, x ∈ U → IsCoercive (gInf x))
     (hg_convergence : MapCInfConvergenceOnCompacts U g gInf) :
     MapCInfConvergenceOnCompacts U
-      (fun n x => Ring.inverse (gramCLM (g n x)))
-      (fun x => Ring.inverse (gramCLM (gInf x))) := by
+      (fun n x => Ring.inverse (MetricSpray.gramCLM (g n x)))
+      (fun x => Ring.inverse (MetricSpray.gramCLM (gInf x))) := by
   let : ProperSpace (E →L[Real] E) := FiniteDimensional.proper Real _
   have hgram_cd : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun x => gramCLM (g n x)) U := fun n => by
-    simpa [Function.comp_def] using gramCLM.contDiff.comp_contDiffOn (hg_cd n)
+      (fun x => MetricSpray.gramCLM (g n x)) U := fun n => by
+    simpa [Function.comp_def] using MetricSpray.gramCLM.contDiff.comp_contDiffOn (hg_cd n)
   have hgramInf_cd : ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun x => gramCLM (gInf x)) U := by
-    simpa [Function.comp_def] using gramCLM.contDiff.comp_contDiffOn hgInf_cd
+      (fun x => MetricSpray.gramCLM (gInf x)) U := by
+    simpa [Function.comp_def] using MetricSpray.gramCLM.contDiff.comp_contDiffOn hgInf_cd
   have hgram_convergence : MapCInfConvergenceOnCompacts U
-      (fun n x => gramCLM (g n x)) (fun x => gramCLM (gInf x)) :=
+      (fun n x => MetricSpray.gramCLM (g n x)) (fun x => MetricSpray.gramCLM (gInf x)) :=
     mapCInfConvergence_clm (E' := E)
       (F' := E →L[Real] E →L[Real] Real) (G' := E →L[Real] E)
-      hU (gramCLM (E := E)) hg_convergence hg_cd hgInf_cd
+      hU (MetricSpray.gramCLM (E := E)) hg_convergence hg_cd hgInf_cd
   exact MapCInfConvergenceOnCompacts.ringInv (E := E) (R := E →L[Real] E)
     hU hgram_convergence hgram_cd hgramInf_cd
     (fun n x hx => gramCLM_isUnit (hg_co n x hx))
@@ -193,8 +193,8 @@ private theorem koszulRiesz_smooth
     {g : E → E →L[Real] E →L[Real] Real}
     (hg_cd : ContDiffOn Real (∞ : WithTop ℕ∞) g U) :
     ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun x => koszulRieszOp (fderiv Real g x)) U := by
-  exact (koszulRieszOp (E := E)).contDiff.comp_contDiffOn
+      (fun x => MetricSpray.koszulRieszOp (fderiv Real g x)) U := by
+  exact (MetricSpray.koszulRieszOp (E := E)).contDiff.comp_contDiffOn
     (hg_cd.fderiv_of_isOpen hU
       (by rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl]))
 
@@ -206,8 +206,8 @@ private theorem koszulRiesz_convergence
     (hgInf_cd : ContDiffOn Real (∞ : WithTop ℕ∞) gInf U)
     (hg_convergence : MapCInfConvergenceOnCompacts U g gInf) :
     MapCInfConvergenceOnCompacts U
-      (fun n x => koszulRieszOp (fderiv Real (g n) x))
-      (fun x => koszulRieszOp (fderiv Real gInf x)) := by
+      (fun n x => MetricSpray.koszulRieszOp (fderiv Real (g n) x))
+      (fun x => MetricSpray.koszulRieszOp (fderiv Real gInf x)) := by
   have hderiv : MapCInfConvergenceOnCompacts U
       (fun n x => fderiv Real (g n) x) (fun x => fderiv Real gInf x) :=
     MapCInfConvergenceOnCompacts.fderivOn (E := E)
@@ -215,7 +215,7 @@ private theorem koszulRiesz_convergence
   exact mapCInfConvergence_clm (E' := E)
     (F' := E →L[Real] E →L[Real] E →L[Real] Real)
     (G' := E →L[Real] E →L[Real] E)
-    hU (koszulRieszOp (E := E)) hderiv
+    hU (MetricSpray.koszulRieszOp (E := E)) hderiv
     (fun n => (hg_cd n).fderiv_of_isOpen hU
       (by rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl]))
     (hgInf_cd.fderiv_of_isOpen hU
@@ -228,9 +228,9 @@ theorem raisedOp_smooth
     (hg_cd : ContDiffOn Real (∞ : WithTop ℕ∞) g U)
     (hg_co : ∀ x, x ∈ U → IsCoercive (g x)) :
     ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun x => raisedKoszulOp (g x) (fderiv Real g x)) U := by
-  simpa [raisedKoszulOp] using
-    (postBilin (E := E)).isBoundedBilinearMap.contDiff.comp₂_contDiffOn
+      (fun x => MetricSpray.raisedKoszulOp (g x) (fderiv Real g x)) U := by
+  simpa [MetricSpray.raisedKoszulOp] using
+    (MetricSpray.postBilin (E := E)).isBoundedBilinearMap.contDiff.comp₂_contDiffOn
       (invGram_smooth hg_cd hg_co) (koszulRiesz_smooth hU hg_cd)
 
 theorem raisedKoszulOp_convergence
@@ -244,8 +244,8 @@ theorem raisedKoszulOp_convergence
     (hgInf_co : ∀ x, x ∈ U → IsCoercive (gInf x))
     (hg_convergence : MapCInfConvergenceOnCompacts U g gInf) :
     MapCInfConvergenceOnCompacts U
-      (fun n x => raisedKoszulOp (g n x) (fderiv Real (g n) x))
-      (fun x => raisedKoszulOp (gInf x) (fderiv Real gInf x)) := by
+      (fun n x => MetricSpray.raisedKoszulOp (g n x) (fderiv Real (g n) x))
+      (fun x => MetricSpray.raisedKoszulOp (gInf x) (fderiv Real gInf x)) := by
   let : ProperSpace
       ((E →L[Real] E) × (E →L[Real] E →L[Real] E)) :=
     FiniteDimensional.proper Real _
@@ -258,10 +258,10 @@ theorem raisedKoszulOp_convergence
   have hpair := mapCInfConvergence_prodMk hU hinv hkoszul hinv_cd hinvInf_cd
     hkoszul_cd hkoszulInf_cd
   let postEval : (E →L[Real] E) × (E →L[Real] E →L[Real] E) →
-      E →L[Real] E →L[Real] E := fun q => postBilin (E := E) q.1 q.2
+      E →L[Real] E →L[Real] E := fun q => MetricSpray.postBilin (E := E) q.1 q.2
   have hpost : ContDiff Real (∞ : WithTop ℕ∞) postEval :=
-    (postBilin (E := E)).isBoundedBilinearMap.contDiff
-  simpa [raisedKoszulOp, postEval] using
+    (MetricSpray.postBilin (E := E)).isBoundedBilinearMap.contDiff
+  simpa [MetricSpray.raisedKoszulOp, postEval] using
     (MapCInfConvergenceOnCompacts.comp hU isOpen_univ hpair
       (mapCInfConvergence_const (U := Set.univ) postEval)
       (fun n => (hinv_cd n).prodMk (hkoszul_cd n))
@@ -323,9 +323,9 @@ theorem metricSpray_contDiffOn
     {g : E → E →L[Real] E →L[Real] Real}
     (hg_cd : ContDiffOn Real (∞ : WithTop ℕ∞) g U)
     (hg_co : ∀ x, x ∈ U → IsCoercive (g x)) :
-    ContDiffOn Real (∞ : WithTop ℕ∞) (metricSpray g) (U ×ˢ Set.univ) := by
+    ContDiffOn Real (∞ : WithTop ℕ∞) (MetricSpray.metricSpray g) (U ×ˢ Set.univ) := by
   let R : E → E →L[Real] E →L[Real] E :=
-    fun x => raisedKoszulOp (g x) (fderiv Real g x)
+    fun x => MetricSpray.raisedKoszulOp (g x) (fderiv Real g x)
   have hR : ContDiffOn Real (∞ : WithTop ℕ∞) R U :=
     raisedOp_smooth hU hg_cd hg_co
   have hdiag : ContDiffOn Real (∞ : WithTop ℕ∞)
@@ -333,7 +333,7 @@ theorem metricSpray_contDiffOn
     (((hR.comp contDiffOn_fst Set.mapsTo_fst_prod).clm_apply
       contDiffOn_snd).clm_apply contDiffOn_snd)
   change ContDiffOn Real (∞ : WithTop ℕ∞)
-    (fun q : E × E => (q.2, -raisedKoszulOp (g q.1) (fderiv Real g q.1) q.2 q.2))
+    (fun q : E × E => (q.2, -MetricSpray.raisedKoszulOp (g q.1) (fderiv Real g q.1) q.2 q.2))
     (U ×ˢ Set.univ)
   exact contDiffOn_snd.prodMk hdiag.neg
 
@@ -348,11 +348,11 @@ theorem metricSpray_convergence
     (hgInf_co : ∀ x, x ∈ U → IsCoercive (gInf x))
     (hg_convergence : MapCInfConvergenceOnCompacts U g gInf) :
     MapCInfConvergenceOnCompacts (U ×ˢ Set.univ)
-      (fun n => metricSpray (g n)) (metricSpray gInf) := by
+      (fun n => MetricSpray.metricSpray (g n)) (MetricSpray.metricSpray gInf) := by
   let R : ℕ → E → E →L[Real] E →L[Real] E :=
-    fun n x => raisedKoszulOp (g n x) (fderiv Real (g n) x)
+    fun n x => MetricSpray.raisedKoszulOp (g n x) (fderiv Real (g n) x)
   let RInf : E → E →L[Real] E →L[Real] E :=
-    fun x => raisedKoszulOp (gInf x) (fderiv Real gInf x)
+    fun x => MetricSpray.raisedKoszulOp (gInf x) (fderiv Real gInf x)
   have hR_cd : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞) (R n) U :=
     fun n => raisedOp_smooth hU (hg_cd n) (hg_co n)
   have hRInf_cd : ContDiffOn Real (∞ : WithTop ℕ∞) RInf U :=
@@ -381,9 +381,9 @@ theorem metricSpray_convergence
     (mapCInfConvergence_const (U := U ×ˢ Set.univ) (fun q : E × E => q.2)) hneg
     (fun _ => contDiffOn_snd) contDiffOn_snd hneg_cd hnegInf_cd
   change MapCInfConvergenceOnCompacts (U ×ˢ Set.univ)
-    (fun n q => (q.2, -raisedKoszulOp (g n q.1) (fderiv Real (g n) q.1) q.2 q.2))
-    (fun q => (q.2, -raisedKoszulOp (gInf q.1) (fderiv Real gInf q.1) q.2 q.2)) at hmain
+    (fun n q => (q.2, -MetricSpray.raisedKoszulOp (g n q.1) (fderiv Real (g n) q.1) q.2 q.2))
+    (fun q => (q.2, -MetricSpray.raisedKoszulOp (gInf q.1) (fderiv Real gInf q.1) q.2 q.2)) at hmain
   exact hmain
 
-end MetricKoszul
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Geodesic.Equation

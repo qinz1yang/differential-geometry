@@ -8,7 +8,7 @@ public section
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X Z : Type*} [MetricSpace X] [MetricSpace Z]
 
@@ -45,4 +45,4 @@ theorem tsupport_slim_chart_cutoff_subset {p : X} {Δ : ℝ} (hΔ : 0 < Δ) (z�
   change dist y.val p ≤ 901002 * Δ
   linarith [hfactor (φ y).snd]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

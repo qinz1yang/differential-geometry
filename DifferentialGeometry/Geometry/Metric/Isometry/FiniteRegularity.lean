@@ -12,7 +12,7 @@ noncomputable section
 open Set
 open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.MetricIsometry
+namespace DifferentialGeometry.Geometry.Metric.Isometry
 
 theorem contDiffOn_of_metric_pullback
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -30,13 +30,13 @@ theorem contDiffOn_of_metric_pullback
     ContDiffOn ℝ ((m : ℕ∞ω) + 2) Φ U := by
   have hc1 : ContDiffOn ℝ 1 c V := hc.of_le (le_add_of_nonneg_left zero_le)
   have hbco : ∀ y ∈ U, IsCoercive (b y) :=
-    DifferentialGeometry.Analysis.isCoercive_of_pullback hcco hΦUV hΦinv hpull
-  have hΓb := DifferentialGeometry.MetricKoszul.raisedOp_contDiffOn_succ hU hb hbco
-  have hΓc := DifferentialGeometry.MetricKoszul.raisedOp_contDiffOn_succ hV hc hcco
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.isCoercive_of_pullback hcco hΦUV hΦinv hpull
+  have hΓb := DifferentialGeometry.Geometry.Geodesic.Equation.raisedOp_contDiffOn_succ hU hb hbco
+  have hΓc := DifferentialGeometry.Geometry.Geodesic.Equation.raisedOp_contDiffOn_succ hV hc hcco
   apply DifferentialGeometry.Analysis.contDiffOn_of_fderiv_fderiv_eq_enat
     hU hΦ hΦUV hΓb hΓc
   intro y hy X u
-  exact DifferentialGeometry.Analysis.fderiv_fderiv_eq_raisedKoszulOp_of_pullback
+  exact DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.fderiv_fderiv_eq_raisedKoszulOp_of_pullback
     hU hV hc1 hcsymm hcco hΦ hΦUV hΦinv hpull hy X u
 
-end DifferentialGeometry.Geometry.MetricIsometry
+end DifferentialGeometry.Geometry.Metric.Isometry

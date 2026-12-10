@@ -13,24 +13,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal Pointwise
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace SubstitutionNonSmoothChartBilinear
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -81,7 +76,7 @@ lemma uChart_memLp_volume_restrict
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     MemLp D.uChart 2 ((volume : Measure EuclN).restrict K_0) :=
-  memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
+  Regularity.ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
     (D.u_chart_memLp_weighted) hK_0_compact
     hK_0_compact.isClosed.measurableSet hK_0_in
 
@@ -93,7 +88,7 @@ lemma fChart_memLp_volume_restrict
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     MemLp D.fChart 2 ((volume : Measure EuclN).restrict K_0) :=
-  memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
+  Regularity.ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
     (D.f_chart_memLp_weighted) hK_0_compact
     hK_0_compact.isClosed.measurableSet hK_0_in
 
@@ -122,7 +117,7 @@ lemma weightedInvGramOnEuclid_bounded_on_cthickening
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ y ∈ Metric.cthickening |h| K_0,
         |weightedInvGramOnEuclid (I := I) g α i j y| ≤ C :=
-  weightedInvGramOnEuclid_bounded_on_compact (I := I) (M := M) g α i j
+  Regularity.ChartBilinear.weightedInvGramOnEuclid_bounded_on_compact (I := I) (M := M) g α i j
     (cthickening_compact_of_compact (E := E) hK_0_compact) h_thick
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -134,7 +129,7 @@ lemma densityOnEuclid_bounded_above_on_cthickening
       Metric.cthickening |h| K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ y ∈ Metric.cthickening |h| K_0, densityOnEuclid (I := I) g α y ≤ C :=
-  densityOnEuclid_bounded_above_on_compact (I := I) (M := M) g α
+  Regularity.ChartBilinear.densityOnEuclid_bounded_above_on_compact (I := I) (M := M) g α
     (cthickening_compact_of_compact (E := E) hK_0_compact) h_thick
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -395,7 +390,7 @@ lemma densityOnEuclid_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M)
     {K_0 : Set EuclN} (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContinuousOn (densityOnEuclid (I := I) g α) K_0 :=
-  (Laplacian.ChartBilinearH1Compl.densityOnEuclid_continuousOn (I := I) g α).mono hK_0_in
+  (Regularity.ChartBilinear.densityOnEuclid_continuousOn (I := I) g α).mono hK_0_in
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma weightedInvGramOnEuclid_continuousOn
@@ -508,7 +503,7 @@ lemma nirenbergTestFunction_smooth_admissible
     · subst h
       rw [nirenbergTestFunction_zero_h]
       exact contDiff_const
-    · exact NirenbergTestFunction.contDiff_nirenbergTestFunction
+    · exact Nirenberg.TestFunction.contDiff_nirenbergTestFunction
         (d := Module.finrank ℝ E) hη hu_chart_smooth k hh
   · exact hasCompactSupport_nirenbergTestFunction
       (d := Module.finrank ℝ E) hη_support k h
@@ -597,7 +592,7 @@ lemma nirenbergTestFunction_eq_diffQuot_neg_h
       (fun y => (η y)^2 * DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k h D.uChart y) := rfl
 
-end SubstitutionNonSmoothChartBilinear
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity

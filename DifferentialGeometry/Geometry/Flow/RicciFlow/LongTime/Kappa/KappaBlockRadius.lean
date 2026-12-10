@@ -17,8 +17,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem neckRadius_pow_eq_stateRadius {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hobs : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (S.observation n).parameters.neckRadius t) (k : ℕ) :
     q.neckRadius ((3 : ℝ) ^ k) = (S.state (k + 1)).radius := by
@@ -42,8 +42,8 @@ theorem neckRadius_pow_eq_stateRadius {pBase : CutoffParameters}
   exact hstate (3 ^ k + 1) (by omega)
 
 theorem nrBlockRatio_of_stateRadii {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hobs : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (S.observation n).parameters.neckRadius t)
     (hrad : ∃ C' : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
@@ -57,7 +57,7 @@ theorem nrBlockRatio_of_stateRadii {pBase : CutoffParameters}
   exact h k hk
 
 theorem nrBlockRatio_of_lookahead {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : NNReal} {cMax Dstar εReserve : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : NNReal} {cMax Dstar εReserve : ℝ}
     (T : BlockTower pBase C P g Cdist cMax Dstar εReserve) (q : CutoffParameters)
     (hobs : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (T.toChain.observation n).parameters.neckRadius t)

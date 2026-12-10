@@ -25,7 +25,7 @@ theorem exists_dyadic_subball_volume_drop
         (2 : ℝ) ^ (n + 1) *
           (mu (Metric.eball p (ENNReal.ofReal ((r / (2 : ℝ) ^ j) / 2)))).toReal := by
   obtain ⟨j, hbase, hdrop⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_dyadic_ball_volume_drop
+    DifferentialGeometry.Geometry.Comparison.Volume.exists_dyadic_ball_volume_drop
       mu p hr n ⟨ε, hε, hlower⟩
   refine ⟨j, hbase, ?_⟩
   simpa only [pow_succ, div_div] using hdrop

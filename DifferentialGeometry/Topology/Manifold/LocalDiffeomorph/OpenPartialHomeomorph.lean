@@ -27,7 +27,7 @@ def toPartialDiffeomorph (e : OpenPartialHomeomorph M N)
   contMDiffOn_invFun := by
     by_cases hne : e.source.Nonempty
     · obtain ⟨Φ, hs, ht, hf⟩ :=
-        DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+        DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
           he e.open_source hne e.injOn
       have htarget : Φ.target = e.target := ht.trans e.image_source_eq_target
       rw [← htarget]

@@ -10,15 +10,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem pathState_prepend_ball {H : ObservedHistory.{u}}
+theorem pathState_prepend_ball {H : EventData.ObservedHistory.{u}}
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {y x : (H.stageAt t).Carrier}
     {Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y}
     {B r : ℝ} (hr : 0 < r) (hB : 0 ≤ B)
@@ -31,7 +30,7 @@ theorem pathState_prepend_ball {H : ObservedHistory.{u}}
     (i : Fin H.eventCount) (hai : H.activeStage a ≤ i.castSucc)
     (S : PathState H a t hat Y x B r i.succ)
     (hprotect : ∀ γ : ℝ → (H.stage i.succ).Carrier,
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ →
       (∀ z, γ z = γ (projIcc (0 : ℝ) 1 zero_le_one z)) →
       (∀ z ∈ Icc (0 : ℝ) 1,
         Real.sqrt (normSq0S (H.event i).outputMetric (γ z) 4
@@ -41,7 +40,7 @@ theorem pathState_prepend_ball {H : ObservedHistory.{u}}
       ∀ q : (H.event i).incoming.terminalRegularOpen,
         (H.event i).RegularCrossing q.val (γ 0) →
       ∃ η : ℝ → (H.event i).incoming.terminalRegularOpen,
-        ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η ∧
+        ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 η ∧
         (∀ z, η z = η (projIcc (0 : ℝ) 1 zero_le_one z)) ∧ η 0 = q ∧
         (∀ z ∈ Icc (0 : ℝ) 1, (H.event i).RegularCrossing (η z).val (γ z)) ∧
         metricPathELength (H.event i).terminal.metric η 0 1 =
@@ -58,7 +57,7 @@ theorem pathState_prepend_ball {H : ObservedHistory.{u}}
   have hbirth : H.time i.succ ∈ Ico (max a.val (H.time i.succ)) S.top :=
     ⟨max_le hatime.le le_rfl, S.slab.lt⟩
   let γ : ℝ → (H.stage i.succ).Carrier := Subtype.val ∘ S.curve
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ := (contMDiff_subtype_val (n := 1)).comp S.smooth
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ := (contMDiff_subtype_val (n := 1)).comp S.smooth
   have hclip : ∀ z, γ z = γ (projIcc (0 : ℝ) 1 zero_le_one z) :=
     fun z => congrArg Subtype.val (S.clip z)
   have hmetric : S.slab.flow.metric (H.time i.succ) = (H.event i).outputMetric := by
@@ -111,7 +110,7 @@ theorem pathState_prepend_ball {H : ObservedHistory.{u}}
     slab := (H.event i).incoming
     terminal := (H.event i).terminal
     active := fun v hv hv' => activeStage_on_event H i v ⟨hv, hv'⟩
-    metric := fun v _ => by simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+    metric := fun v _ => by simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     trace := A
     curve := η
     smooth := hη
@@ -155,7 +154,7 @@ theorem pathState_prepend_ball {H : ObservedHistory.{u}}
       have hp := htail k.castSucc hik (k.castSucc_lt_succ.le.trans hl)
       exact (terminalRmNormSq_congr H k _ _ hp).trans_le (S.seams k hik hl)
 
-theorem bounded_trace_of_seed_path_ball (H : ObservedHistory.{u})
+theorem bounded_trace_of_seed_path_ball (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} (hat : a < t)
     (hregular : H.time (H.activeStage t) < t.val)
     {y p : (H.stageAt t).Carrier}
@@ -170,7 +169,7 @@ theorem bounded_trace_of_seed_path_ball (H : ObservedHistory.{u})
         (metricRm04At (H.stageMetric (H.activeStage v) v) q)) ≤ B)
     (hprotect : ∀ (i : Fin H.eventCount) (hai' : H.activeStage a ≤ i.castSucc) (hli : i.succ ≤ H.activeStage t),
       ∀ γ : ℝ → (H.stage i.succ).Carrier,
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ →
       (∀ z, γ z = γ (projIcc (0 : ℝ) 1 zero_le_one z)) →
       (∀ z ∈ Icc (0 : ℝ) 1,
         Real.sqrt (normSq0S (H.event i).outputMetric (γ z) 4
@@ -180,7 +179,7 @@ theorem bounded_trace_of_seed_path_ball (H : ObservedHistory.{u})
       ∀ q : (H.event i).incoming.terminalRegularOpen,
         (H.event i).RegularCrossing q.val (γ 0) →
       ∃ η : ℝ → (H.event i).incoming.terminalRegularOpen,
-        ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η ∧
+        ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 η ∧
         (∀ z, η z = η (projIcc (0 : ℝ) 1 zero_le_one z)) ∧ η 0 = q ∧
         (∀ z ∈ Icc (0 : ℝ) 1, (H.event i).RegularCrossing (η z).val (γ z)) ∧
         metricPathELength (H.event i).terminal.metric η 0 1 =
@@ -228,7 +227,7 @@ theorem bounded_trace_of_seed_path_ball (H : ObservedHistory.{u})
   obtain ⟨S⟩ := pathState_initial H hat hregular Y hr htop γ hγ0 hγ1 hγ hclip hlen.le
   exact hfinish _ S
 
-theorem record_seed_tracedRegion_ball (H : ObservedHistory.{u})
+theorem record_seed_tracedRegion_ball (H : EventData.ObservedHistory.{u})
     {a t : Icc (0 : ℝ) H.horizon} {τ r K : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K)
     (hexp : Real.exp (9 * K * τ) < 2)

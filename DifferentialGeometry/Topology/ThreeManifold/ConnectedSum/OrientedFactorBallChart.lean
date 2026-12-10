@@ -47,33 +47,33 @@ namespace DifferentialGeometry.Topology
 
 universe u v u' v'
 
-abbrev OrientedFactorBallChart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ThreeManifold.ConnectedSum.OrientedFactorBallChart.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_disjointOrientedBallChart_closedBall {M : ClosedOrientedManifold.{u} 3}
     (c : OrientedBallChart M) :
     ∃ d δ : OrientedBallChart M,
-      (∀ x ∈ Metric.closedBall (0 : OrientedFactorBallChart.E3) 2,
-        d.chart x ∉ δ.chart '' Metric.closedBall (0 : OrientedFactorBallChart.E3) 1) ∧
-      (∀ x ∈ Metric.closedBall (0 : OrientedFactorBallChart.E3) 2,
-        δ.chart x ∉ d.chart '' Metric.closedBall (0 : OrientedFactorBallChart.E3) 1) := by
+      (∀ x ∈ Metric.closedBall (0 : ThreeManifold.ConnectedSum.OrientedFactorBallChart.E3) 2,
+        d.chart x ∉ δ.chart '' Metric.closedBall (0 : ThreeManifold.ConnectedSum.OrientedFactorBallChart.E3) 1) ∧
+      (∀ x ∈ Metric.closedBall (0 : ThreeManifold.ConnectedSum.OrientedFactorBallChart.E3) 2,
+        δ.chart x ∉ d.chart '' Metric.closedBall (0 : ThreeManifold.ConnectedSum.OrientedFactorBallChart.E3) 1) := by
   classical
-  set s₁ : OrientedFactorBallChart.E3 := (3 / 2 : ℝ) • EuclideanSpace.single 0 1 with hs₁
+  set s₁ : ThreeManifold.ConnectedSum.OrientedFactorBallChart.E3 := (3 / 2 : ℝ) • EuclideanSpace.single 0 1 with hs₁
   have hnorm : ‖s₁‖ = 3 / 2 := by
     rw [hs₁, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
     simp
   have hs : ‖s₁‖ + 2 * (1 / 8) ≤ 2 := by
     rw [hnorm]; norm_num
-  have h0 : ‖(0 : OrientedFactorBallChart.E3)‖ + 2 * (1 / 8) ≤ 2 := by norm_num
-  have hsc : ∀ u : OrientedFactorBallChart.E3, ‖(1 / 8 : ℝ) • u‖ = 1 / 8 * ‖u‖ := by
+  have h0 : ‖(0 : ThreeManifold.ConnectedSum.OrientedFactorBallChart.E3)‖ + 2 * (1 / 8) ≤ 2 := by norm_num
+  have hsc : ∀ u : ThreeManifold.ConnectedSum.OrientedFactorBallChart.E3, ‖(1 / 8 : ℝ) • u‖ = 1 / 8 * ‖u‖ := by
     intro u
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)]
-  have hfar : ∀ u : OrientedFactorBallChart.E3, ‖u‖ ≤ 2 → ‖s₁ + (1 / 8 : ℝ) • u‖ ≤ 2 := by
+  have hfar : ∀ u : ThreeManifold.ConnectedSum.OrientedFactorBallChart.E3, ‖u‖ ≤ 2 → ‖s₁ + (1 / 8 : ℝ) • u‖ ≤ 2 := by
     intro u hu
     calc ‖s₁ + (1 / 8 : ℝ) • u‖ ≤ ‖s₁‖ + ‖(1 / 8 : ℝ) • u‖ :=
         norm_add_le _ _
       _ = 3 / 2 + 1 / 8 * ‖u‖ := by rw [hnorm, hsc]
       _ ≤ 2 := by nlinarith
-  have hnear : ∀ u : OrientedFactorBallChart.E3, ‖u‖ ≤ 2 → ‖(1 / 8 : ℝ) • u‖ ≤ 2 := by
+  have hnear : ∀ u : ThreeManifold.ConnectedSum.OrientedFactorBallChart.E3, ‖u‖ ≤ 2 → ‖(1 / 8 : ℝ) • u‖ ≤ 2 := by
     intro u hu
     rw [hsc]
     nlinarith
@@ -197,7 +197,7 @@ theorem exists_orientedBallChart_inr
       rightChart c.toBallChart d.toBallChart a.1.toHomeomorph hn3 g
     have hLmem : L.symm ∈ atlas csModel
         (ConnectedSumQuotient c.toBallChart d.toBallChart a.1.toHomeomorph) :=
-      ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_rightChart c.toBallChart d.toBallChart a.1.toHomeomorph g hgmem
+      DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.mem_atlas_rightChart c.toBallChart d.toBallChart a.1.toHomeomorph g hgmem
     have hLon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
       contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
     have hLsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
@@ -214,7 +214,7 @@ theorem exists_orientedBallChart_inr
       have hmap : MapsTo L.symm (g.trans L).target g.target := fun z hz => hz.2
       exact hgsymm.comp (hLsymm.mono inter_subset_left) hmap
     have hm : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (fun y => L (g y)) (d'.chart x) :=
-      OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn hTLon hTLsymm hqT
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn hTLon hTLsymm hqT
     have hcomp : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
         (fun y => L (g (d'.chart y))) x :=
       (PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ d'.chart hxsrc).comp
@@ -232,7 +232,7 @@ theorem exists_orientedBallChart_inr
     have hgcont : ContinuousAt d'.chart x :=
       d'.chart.contMDiffOn_toFun.continuousOn.continuousAt
         (d'.chart.open_source.mem_nhds hxsrc)
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
     have h1 : W ∈ 𝓝 x := hWopen.mem_nhds hxW
     have h2 : d'.chart ⁻¹' (g.source ∩ (d.interior : Set N.Carrier)) ∈ 𝓝 x :=
       hgcont.preimage_mem_nhds ((g.open_source.inter d.interior.isOpen).mem_nhds ⟨hqg, hxint⟩)
@@ -240,7 +240,7 @@ theorem exists_orientedBallChart_inr
     rw [huW y hyW]
     exact (hLg ⟨d'.chart y, hmemW hyW⟩ hyg.1 hyW.2).symm
   obtain ⟨Ψ, hsrc, -, hfun⟩ :=
-    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hWopen hne hinj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hWopen hne hinj
   have hval : ∀ x (hx : x ∈ W), Ψ x =
       interiorRight c.toBallChart d.toBallChart a.1 ⟨d'.chart x, hx.2⟩ := by
     intro x hx
@@ -318,12 +318,12 @@ theorem exists_orientedBallChart_inr
         Filter.EventuallyEq.mfderiv_eq hι]
       rfl
     erw [hkey]
-    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
+    erw [← DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_map_map_trans
       ((PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
           d'.chart hx').mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
       (((smoothConnectedSum M N c d a).interiorRight_localDiffeomorph.mfderivToContinuousLinearEquiv
-        (by simp) ⟨d'.chart x, hxW.2⟩)).toLinearEquiv (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)]
-    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv d' hx']
+        (by simp) ⟨d'.chart x, hxW.2⟩)).toLinearEquiv (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x)]
+    erw [← DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_eq_map_chartTangentEquiv d' hx']
     rw [hval x hxW]
     exact (smoothConnectedSum M N c d a).interiorRight_preserves_orientation ⟨d'.chart x, hxW.2⟩
   · intro x hx
@@ -392,7 +392,7 @@ theorem exists_orientedBallChart_inl
       leftChart c.toBallChart d.toBallChart a.1.toHomeomorph hn3 g
     have hLmem : L.symm ∈ atlas csModel
         (ConnectedSumQuotient c.toBallChart d.toBallChart a.1.toHomeomorph) :=
-      ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_leftChart c.toBallChart d.toBallChart a.1.toHomeomorph g hgmem
+      DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.mem_atlas_leftChart c.toBallChart d.toBallChart a.1.toHomeomorph g hgmem
     have hLon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
       contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
     have hLsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
@@ -409,7 +409,7 @@ theorem exists_orientedBallChart_inl
       have hmap : MapsTo L.symm (g.trans L).target g.target := fun z hz => hz.2
       exact hgsymm.comp (hLsymm.mono inter_subset_left) hmap
     have hm : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (fun y => L (g y)) (c'.chart x) :=
-      OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn hTLon hTLsymm hqT
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn hTLon hTLsymm hqT
     have hcomp : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
         (fun y => L (g (c'.chart y))) x :=
       (PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ c'.chart hxsrc).comp
@@ -427,7 +427,7 @@ theorem exists_orientedBallChart_inl
     have hgcont : ContinuousAt c'.chart x :=
       c'.chart.contMDiffOn_toFun.continuousOn.continuousAt
         (c'.chart.open_source.mem_nhds hxsrc)
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
     have h1 : W ∈ 𝓝 x := hWopen.mem_nhds hxW
     have h2 : c'.chart ⁻¹' (g.source ∩ (c.interior : Set M.Carrier)) ∈ 𝓝 x :=
       hgcont.preimage_mem_nhds ((g.open_source.inter c.interior.isOpen).mem_nhds ⟨hqg, hxint⟩)
@@ -435,7 +435,7 @@ theorem exists_orientedBallChart_inl
     rw [huW y hyW]
     exact (hLg ⟨c'.chart y, hmemW hyW⟩ hyg.1 hyW.2).symm
   obtain ⟨Ψ, hsrc, -, hfun⟩ :=
-    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hWopen hne hinj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc hWopen hne hinj
   have hval : ∀ x (hx : x ∈ W), Ψ x =
       interiorLeft c.toBallChart d.toBallChart a.1 ⟨c'.chart x, hx.2⟩ := by
     intro x hx
@@ -513,12 +513,12 @@ theorem exists_orientedBallChart_inl
         Filter.EventuallyEq.mfderiv_eq hι]
       rfl
     erw [hkey]
-    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_map_map_trans
+    erw [← DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_map_map_trans
       ((PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
           c'.chart hx').mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
       (((smoothConnectedSum M N c d a).interiorLeft_localDiffeomorph.mfderivToContinuousLinearEquiv
-        (by simp) ⟨c'.chart x, hxW.2⟩)).toLinearEquiv (ThreeManifold.ConnectedSum.SeamOrientation.stdOrientation x)]
-    erw [← ThreeManifold.ConnectedSum.SeamOrientation.orientation_eq_map_chartTangentEquiv c' hx']
+        (by simp) ⟨c'.chart x, hxW.2⟩)).toLinearEquiv (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x)]
+    erw [← DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_eq_map_chartTangentEquiv c' hx']
     rw [hval x hxW]
     exact (smoothConnectedSum M N c d a).interiorLeft_preserves_orientation ⟨c'.chart x, hxW.2⟩
   · intro x hx

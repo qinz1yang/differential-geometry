@@ -16,10 +16,8 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -32,7 +30,7 @@ def RemotePointTriangle {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
       [SigmaCompactSpace M] [ConnectedSpace M] (g : SmoothRiemannianMetric I M),
     ¬ CompactSpace M →
       RiemannianMetricComplete (I := I) g →
-        Geometry.Riemannian.SectionalBoundedBelow (I := I) g 0 →
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow (I := I) g 0 →
           ∀ p : M, ∃ Dray : ℝ, ∀ y : M,
             Dray < (riemannianEDistOf (I := I) g p y).toReal →
               ∃ w : M,
@@ -45,8 +43,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section CompatibleMetric
 
@@ -61,7 +59,7 @@ private theorem exists_unit_minimizing_initial_vector
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p q : M) (hd : 0 < (riemannianEDist I p q).toReal) :
     ∃ u : TangentSpace I p, g.inner p u u = 1 ∧
-      intrinsicGeodesic (I := I) g hEnorm p u (riemannianEDist I p q).toReal = q := by
+      Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u (riemannianEDist I p q).toReal = q := by
   obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q
     (riemannianEDist_ne_top (I := I) p q)
   let d : ℝ := (riemannianEDist I p q).toReal
@@ -77,9 +75,9 @@ private theorem exists_unit_minimizing_initial_vector
     rw [smul_smul, mul_inv_cancel₀ hd.ne', one_smul]
   refine ⟨u, hunit, ?_⟩
   calc
-    _ = expMapIntrinsic (I := I) g hEnorm p (d • u) := by
-      rw [expMapIntrinsic_def]
-      exact (intrinsicGeodesic_smul (I := I) g hEnorm p u d).symm
+    _ = Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (d • u) := by
+      rw [Intrinsic.Geodesic.expMapIntrinsic_def]
+      exact (Intrinsic.Geodesic.intrinsicGeodesic_smul (I := I) g hEnorm p u d).symm
     _ = q := by rw [hsmul, hv]
 
 theorem remote_point_triangle_of_compatible_metric
@@ -114,11 +112,11 @@ theorem remote_point_triangle_of_compatible_metric
   choose v hunit hend using fun n =>
     exists_unit_minimizing_initial_vector (I := I) g hEnorm p (y n) (hdpos n)
   have hmin (n : ℕ) : (riemannianEDist I p
-      (intrinsicGeodesic (I := I) g hEnorm p (v n) (d n))).toReal = d n := by
+      (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p (v n) (d n))).toReal = d n := by
     rw [hend n]
   obtain ⟨u, hu, phi, hphi, hlim, hray⟩ :=
     exists_minimizing_ray_subsequence (I := I) g hEnorm p v d hunit hdpos hmin hd
-  let gamma : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p u
+  let gamma : ℝ → M := Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u
   have hrayReal (L : ℝ) (hL : 0 ≤ L) :
       (riemannianEDist I p (gamma L)).toReal = L := by
     rw [hray L hL, ENNReal.toReal_ofReal hL]
@@ -151,8 +149,8 @@ theorem remote_point_triangle_of_compatible_metric
   have hf : Continuous f := by
     have hc := radialDistToReal_continuous (I := I) g hEnorm p (y j) u
     have h := hc.comp (continuous_const_add (d j))
-    simpa only [f, gamma, Function.comp_def, expMapIntrinsic_def,
-      intrinsicGeodesic_smul, riemannianEDist_comm] using h
+    simpa only [f, gamma, Function.comp_def, Intrinsic.Geodesic.expMapIntrinsic_def,
+      Intrinsic.Geodesic.intrinsicGeodesic_smul, riemannianEDist_comm] using h
   have hf0 : f 0 < d j := by
     change (riemannianEDist I (y j) (gamma (d j + 0))).toReal < d j
     rw [add_zero]
@@ -221,7 +219,6 @@ end
 end
 
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 set_option autoImplicit false
 noncomputable section
@@ -231,7 +228,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 private theorem comparisonAngle_lower_of_perturbed_equal_arms
     {R D a b c : ℝ} (hR : 0 < R) (hRD : 10 * D < R)

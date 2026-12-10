@@ -32,11 +32,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Intrinsic
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
 
 private lemma gradFun_eq_zero_off_tsupport_smooth
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
@@ -87,18 +82,18 @@ private lemma gradFun_eq_sum_gradFun_pou_mul
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) (x : M) :
     DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x =
-      ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
-          (fun y : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          (fun y : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) y * u y) x := by
   classical
   set S : Finset M :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M) with hS_def
+    DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) with hS_def
   set h : M → M → ℝ := fun α y =>
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) y * u y with hh_def
   have hh_smooth : ∀ α ∈ S, ContMDiff I 𝓘(ℝ, ℝ) ∞ (h α) := fun α _ =>
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯).contMDiff.mul hu
   have hh_diff : ∀ α ∈ S, ∀ x : M, MDifferentiableAt I 𝓘(ℝ, ℝ) (h α) x :=
     fun α hα x => (hh_smooth α hα).mdifferentiable (by simp) x
@@ -106,11 +101,11 @@ private lemma gradFun_eq_sum_gradFun_pou_mul
     refine Filter.Eventually.of_forall (fun y => ?_)
     change u y = ∑ α ∈ S, h α y
     have h_sum : (∑ α ∈ S, h α y) = (∑ α ∈ S,
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+        ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) * u y := by
       rw [Finset.sum_mul]
     rw [h_sum]
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one
+    rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one
       (I := I) (M := M) y, one_mul]
   have h_mfderiv_eq : mfderiv I 𝓘(ℝ, ℝ) u x =
       mfderiv I 𝓘(ℝ, ℝ) (fun y => ∑ α ∈ S, h α y) x :=
@@ -120,7 +115,7 @@ private lemma gradFun_eq_sum_gradFun_pou_mul
       DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
         (fun y => ∑ α ∈ S, h α y) x := by
     unfold DifferentialGeometry.Geometry.Operator.gradFun
-    unfold DifferentialGeometry.Geometry.Operator.metricSharp
+    unfold DifferentialGeometry.Geometry.Metric.metricSharp
     rw [h_mfderiv_eq]
   rw [h_gradFun_eq]
   have heq : (fun y => ∑ i ∈ S, h i y) = ∑ i ∈ S, h i := by
@@ -134,19 +129,19 @@ lemma gNormGrad_le_finset_sum_pou_mul
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) (x : M) :
     gNormGrad (I := I) (M := M) g u x ≤
-      ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         gNormGrad (I := I) (M := M) g
-          (fun y : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          (fun y : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) y * u y) x := by
   classical
   unfold gNormGrad
   rw [gradFun_eq_sum_gradFun_pou_mul (I := I) (M := M) g hu x]
   set v : M → TangentSpace I x := fun α =>
     DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
-      (fun y : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      (fun y : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) y * u y) x with hv_def
   set S : Finset M :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M) with hS_def
+    DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) with hS_def
   have hg_ip : ∀ v : TangentSpace I x, 0 ≤ g.inner x v v := by
     intro v
     by_cases hv : v = 0

@@ -16,19 +16,19 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
 
 universe u
 
 theorem raw_or_closedGeometric_of_raw_or_aux_nonneg (W : CompactCarrier.{u})
     [ConnectedSpace W.Carrier]
-    (h : Nonempty (RawGraphPresentation W) ∨
+    (h : Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
       (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
-        Riemannian.SectionalBoundedBelow g' 0)) :
-    Nonempty (RawGraphPresentation W) ∨
+        Comparison.SectionalBoundedBelow g' 0)) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
       (W.model.boundary W.Carrier = ∅ ∧
         ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
           G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) := by
@@ -40,14 +40,14 @@ theorem raw_or_closedGeometric_of_raw_or_aux_nonneg (W : CompactCarrier.{u})
 theorem finite_scales_disj_of_raw_or_aux_nonneg {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (hDI : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier),
-      (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
-        Nonempty (RawGraphPresentation W) ∨
+      (∀ p, Curvature.CurvatureRadius.curvatureRadius g p ≠ ⊤) → Collapse.closedCollapseHypotheses W g K A w₀ →
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
-            Riemannian.SectionalBoundedBelow g' 0))
+            Comparison.SectionalBoundedBelow g' 0))
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
-    (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (hcol : closedCollapseHypotheses W g K A w₀) :
-    Nonempty (RawGraphPresentation W) ∨
+    (hfin : ∀ p, Curvature.CurvatureRadius.curvatureRadius g p ≠ ⊤) (hcol : Collapse.closedCollapseHypotheses W g K A w₀) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
       ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
         G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean :=
   (raw_or_closedGeometric_of_raw_or_aux_nonneg W (hDI W g hfin hcol)).imp id fun h => h.2
@@ -55,46 +55,46 @@ theorem finite_scales_disj_of_raw_or_aux_nonneg {K : ℕ} {A : ℝ → ℝ} {w�
 theorem closed_threshold_disj_of_finite_scales_disj {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (hfinite : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier),
-      (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
-        Nonempty (RawGraphPresentation W) ∨
+      (∀ p, Curvature.CurvatureRadius.curvatureRadius g p ≠ ⊤) → Collapse.closedCollapseHypotheses W g K A w₀ →
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
           ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
             G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-    (g : SmoothRiemannianMetric W.model W.Carrier) (hcol : closedCollapseHypotheses W g K A w₀) :
-    Nonempty (RawGraphPresentation W) ∨
+    (g : SmoothRiemannianMetric W.model W.Carrier) (hcol : Collapse.closedCollapseHypotheses W g K A w₀) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
       ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
         G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
-  by_cases hsec : Riemannian.SectionalBoundedBelow g 0
+  by_cases hsec : Comparison.SectionalBoundedBelow g 0
   · exact Or.inr
       (DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification W g hcol.1 hsec)
-  · exact hfinite W g (fun p hp => hsec ((curvatureRadius_eq_top_iff p).mp hp)) hcol
+  · exact hfinite W g (fun p hp => hsec ((Curvature.CurvatureRadius.curvatureRadius_eq_top_iff p).mp hp)) hcol
 
 theorem exists_closed_graph_threshold_disj_of_finite_scales_disj {K : ℕ} {A : ℝ → ℝ}
     (hfinite : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
-        (∀ p, curvatureRadius g p ≠ ⊤) → closedCollapseHypotheses W g K A w₀ →
-          Nonempty (RawGraphPresentation W) ∨
+        (∀ p, Curvature.CurvatureRadius.curvatureRadius g p ≠ ⊤) → Collapse.closedCollapseHypotheses W g K A w₀ →
+          Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
             ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier),
-        closedCollapseHypotheses W g K A w₀ →
-          Nonempty (RawGraphPresentation W) ∨
+        Collapse.closedCollapseHypotheses W g K A w₀ →
+          Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
             ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   obtain ⟨w₀, hw₀, hwupper, hfin⟩ := hfinite
   exact ⟨w₀, hw₀, hwupper, fun W _ g hcol => closed_threshold_disj_of_finite_scales_disj hfin W g hcol⟩
 
-theorem HyperbolicOrCollapsed.hyperbolicOrGraph_or_closedGeometric_disj
+theorem _root_.DifferentialGeometry.Geometry.Collapse.HyperbolicOrCollapsed.hyperbolicOrGraph_or_closedGeometric_disj
     {M : ConnectedClosedOrientedManifold.{u} 3} {g : SmoothRiemannianMetric (𝓡 3) M.Carrier}
     {D : TorusDecomposition M} {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ} {i : Fin D.components.count}
-    (piece : HyperbolicOrCollapsed g D K A w₀ i)
+    (piece : Collapse.HyperbolicOrCollapsed g D K A w₀ i)
     (collapse : ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
       (h : SmoothRiemannianMetric V.model V.Carrier),
-      staticCollapseHypotheses V h K A w₀ →
-        Nonempty (RawGraphPresentation V) ∨
+      Collapse.staticCollapseHypotheses V h K A w₀ →
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation V) ∨
           (V.model.boundary V.Carrier = ∅ ∧
             ∃ G : DifferentialGeometry.Geometry.GeometricStructure V.model V.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)) :
@@ -117,14 +117,14 @@ theorem geometrizes_of_closedGeometric_cut_piece (M : ConnectedClosedOrientedMan
     (G : DifferentialGeometry.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier)
     (hG : G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :
     Geometrizes M := by
-  obtain ⟨e, -⟩ := exists_diffeomorph_of_closed_cut_component M D i hclosed
+  obtain ⟨e, -⟩ := Collapse.exists_diffeomorph_of_closed_cut_component M D i hclosed
   have hmodel : (G.pullback e.symm).model = G.model := rfl
   rcases hG with hG | hG | hG
-  · exact geometrizes_of_sphericalStructure M (G.pullback e.symm) (hmodel.trans hG)
-  · exact geometrizes_of_sphericalProductStructure
-      DifferentialGeometry.Geometry.SphericalProduct.sphericalProductStandardConnectedSum
+  · exact Geometrization.Thurston.geometrizes_of_sphericalStructure M (G.pullback e.symm) (hmodel.trans hG)
+  · exact Geometrization.Thurston.geometrizes_of_sphericalProductStructure
+      DifferentialGeometry.Geometry.Thurston.sphericalProductStandardConnectedSum
       M (G.pullback e.symm) (hmodel.trans hG)
-  · exact geometrizes_of_euclideanStructure flatStructurePrime M (G.pullback e.symm)
+  · exact Thurston.geometrizes_of_euclideanStructure Geometrization.Thurston.flatStructurePrime M (G.pullback e.symm)
       (hmodel.trans hG)
 
 theorem geometrizes_of_hyperbolicOrGraph_or_closedGeometric
@@ -145,7 +145,7 @@ theorem geometrizes_of_hyperbolicOrGraph_or_closedGeometric
   · have hraw : ∀ i : Fin D.components.count,
         Nonempty (HyperbolicOrGraph D.carrier D.components i) := fun i =>
       (pieces i).resolve_right fun h => hgeom ⟨i, h⟩
-    exact geometrizes_of_hyperbolicOrGraph M D incompressible fun i => Classical.choice (hraw i)
+    exact Geometrization.GraphManifold.geometrizes_of_hyperbolicOrGraph M D incompressible fun i => Classical.choice (hraw i)
 
 theorem geometrizes_of_hyperbolicOrCollapsed_disj
     (M : ConnectedClosedOrientedManifold.{u} 3)
@@ -153,15 +153,15 @@ theorem geometrizes_of_hyperbolicOrCollapsed_disj
     (D : TorusDecomposition M) (K : ℕ) (A : ℝ → ℝ) (w₀ : ℝ)
     (collapse : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (h : SmoothRiemannianMetric W.model W.Carrier),
-      staticCollapseHypotheses W h K A w₀ →
-        Nonempty (RawGraphPresentation W) ∨
+      Collapse.staticCollapseHypotheses W h K A w₀ →
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧
             ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean))
     (incompressible : D.reconstructionAtlas.Incompressible D.reconstruction)
-    (pieces : (i : Fin D.components.count) → HyperbolicOrCollapsed g D K A w₀ i) :
+    (pieces : (i : Fin D.components.count) → Collapse.HyperbolicOrCollapsed g D K A w₀ i) :
     Geometrizes M :=
   geometrizes_of_hyperbolicOrGraph_or_closedGeometric M D incompressible fun i =>
     (pieces i).hyperbolicOrGraph_or_closedGeometric_disj collapse
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

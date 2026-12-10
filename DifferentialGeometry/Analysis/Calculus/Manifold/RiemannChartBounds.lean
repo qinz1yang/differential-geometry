@@ -17,14 +17,11 @@ noncomputable section
 open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Analysis.Calculus.Manifold
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -53,31 +50,31 @@ theorem chartRiemannTensor_contDiffOn_interior
   classical
   set U : Set E := interior ((extChartAt I α).target : Set E) with hU_def
   have hΓ : ∀ p q r : Fin (Module.finrank ℝ E),
-      ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α p q r) U :=
+      ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α p q r) U :=
     fun p q r => chartChristoffel_contDiffOn_interior (I := I) g α p q r
   have hdΓ1 : ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartChristoffel (I := I) g α i k l)) U :=
-    Spectral.DeTurckCoefficients.partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α (hΓ i k l) j
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (ChartBridge.Christoffel.chartChristoffel (I := I) g α i k l)) U :=
+    Spectral.Intrinsic.DeTurckCoefficients.Christoffel.partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α (hΓ i k l) j
   have hdΓ2 : ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartChristoffel (I := I) g α i j l)) U :=
-    Spectral.DeTurckCoefficients.partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α (hΓ i j l) k
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l)) U :=
+    Spectral.Intrinsic.DeTurckCoefficients.Christoffel.partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α (hΓ i j l) k
   have hΓΓ : ContDiffOn ℝ ∞
       (fun y : E => ∑ m : Fin (Module.finrank ℝ E),
-        (chartChristoffel (I := I) g α j m l y *
-            chartChristoffel (I := I) g α i k m y -
-          chartChristoffel (I := I) g α k m l y *
-            chartChristoffel (I := I) g α i j m y)) U := by
+        (ChartBridge.Christoffel.chartChristoffel (I := I) g α j m l y *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α i k m y -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α k m l y *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α i j m y)) U := by
     refine ContDiffOn.sum (fun m _ => ?_)
     exact ((hΓ j m l).mul (hΓ i k m)).sub ((hΓ k m l).mul (hΓ i j m))
   have hrw : (chartRiemannTensor (I := I) g α i j k l) =
       fun y : E =>
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartChristoffel (I := I) g α i k l) y -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartChristoffel (I := I) g α i j l) y) +
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (ChartBridge.Christoffel.chartChristoffel (I := I) g α i k l) y -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l) y) +
         (∑ m : Fin (Module.finrank ℝ E),
-          (chartChristoffel (I := I) g α j m l y *
-              chartChristoffel (I := I) g α i k m y -
-            chartChristoffel (I := I) g α k m l y *
-              chartChristoffel (I := I) g α i j m y)) := by
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g α j m l y *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α i k m y -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α k m l y *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α i j m y)) := by
     funext y; rw [chartRiemannTensor_def]
   rw [hrw]
   exact (hdΓ1.sub hdΓ2).add hΓΓ
@@ -87,7 +84,7 @@ theorem chartRiemannEuclid_contDiffOn [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j k l : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (chartRiemannEuclid (I := I) g α i j k l)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   have hE_int : ContDiffOn ℝ ∞ (chartRiemannTensor (I := I) g α i j k l)
       (interior ((extChartAt I α).target : Set E)) :=
@@ -105,11 +102,11 @@ theorem chartRiemannEuclid_contDiffOn [I.Boundaryless]
         (chartRiemannTensor (I := I) g α i j k l ∘
           (toEuclidean.symm :
             EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → E))
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
     refine hE.comp ?_ ?_
     · exact (toEuclidean (E := E)).symm.contDiff.contDiffOn
     · intro y hy
-      exact DifferentialGeometry.Analysis.Laplacian.MetricExtension.toEuclidean_symm_mem_target
+      exact DifferentialGeometry.Analysis.Elliptic.toEuclidean_symm_mem_target
         (I := I) (M := M) hy
   exact hcomp
 
@@ -131,7 +128,7 @@ theorem exists_chartRiemannData_uniform_bound_pouTsupport
     with hK_set_def
   have hK_compact : IsCompact K_set :=
     pouTsupport_image_isCompact (I := I) (M := M) α
-  have hK_sub : K_set ⊆ chartTargetEuclid (I := I) (M := M) α :=
+  have hK_sub : K_set ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
     pouTsupport_image_subset_chartTargetEuclid (I := I) (M := M) α
   have h_each : ∀ q : (Fin n × Fin n) × (Fin n × Fin n), ∃ C : ℝ, 0 ≤ C ∧
       ∀ y ∈ K_set,
@@ -172,7 +169,7 @@ theorem exists_chartRiemannData_uniform_bound_compact
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) :
     ∃ C_g : ℝ, 0 ≤ C_g ∧
-      ∀ {α : M}, α ∈ chartAtlasPOUFinset (I := I) (M := M) →
+      ∀ {α : M}, α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) →
         ∀ {b : M},
           b ∈ tsupport (fun x : M =>
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
@@ -190,7 +187,7 @@ theorem exists_chartRiemannData_uniform_bound_compact
           |chartRiemannTensor (I := I) g α i j k l ((extChartAt I α) b)| ≤ C :=
     fun α => exists_chartRiemannData_uniform_bound_pouTsupport (I := I) (M := M) g α
   choose C_fn hC_fn_nn hC_fn_bd using h_each
-  set S : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hS_def
+  set S : Finset M := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) with hS_def
   set C_g : ℝ := ∑ α ∈ S, C_fn α with hC_g_def
   have hC_g_nn : 0 ≤ C_g :=
     Finset.sum_nonneg (fun α _ => hC_fn_nn α)
@@ -204,8 +201,8 @@ theorem exists_chartRiemannData_uniform_bound_compact
     exact Finset.single_le_sum (f := C_fn) (fun a _ => hC_fn_nn a) hα_S
   exact hbd.trans h_le
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.Manifold
 
 end

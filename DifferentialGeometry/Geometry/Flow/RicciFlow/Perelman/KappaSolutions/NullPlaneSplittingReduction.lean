@@ -13,8 +13,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -24,7 +24,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance nullPlaneSplittingReductionTopology : TopologicalSpace F.M := F.topology
 local instance nullPlaneSplittingReductionCharted : ChartedSpace H F.M := F.charted
@@ -44,7 +44,7 @@ local instance nullPlaneSplittingReductionSemilocallySimplyConnected :
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
 
 def NegativeTimeUniversalCoverMetricProduct : Prop :=
-  ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+  ∃ G : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
     let _ : TopologicalSpace G.M := G.topology
     let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
     let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -239,12 +239,12 @@ private theorem rmNormSq_eq_zero_of_image_finrank_eq_zero
         metricRm04At (I := I) (F.S.metric t) x := rfl
     rw [h1]
     exact hrm
-  rw [show F.rmNormSq (I := I) t x = Tensor0SBundle.normSq0S (I := I)
+  rw [show F.rmNormSq (I := I) t x = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
       (F.S.metric t) x 4 (F.S.rm04 t x) from by
-    simp only [PointedFlowData.rmNormSq]]
+    simp only [DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.rmNormSq]]
   rw [hrm']
-  simp only [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S,
-    Tensor0SBundle.MetricFiberData.inner, map_zero]
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S,
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_zero]
 
 theorem nullPlane_curvatureOperatorImageAt_finrank_eq_one_on_past
     (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
@@ -285,17 +285,17 @@ theorem nullPlane_curvatureOperatorImageAt_finrank_eq_one_on_past
     fun r hr => nullPlane_curvatureOperatorImageAt_finrank_cone_membership F hcurvature r hr
   intro t ht x
   rcases lt_or_eq_of_le ht with hlt | rfl
-  · have hreg : Set.Icc t t₀ ⊆ ancientTimeInterval.regular := by
+  · have hreg : Set.Icc t t₀ ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
       intro r hr
-      simp only [ancientTimeInterval_regular, Set.mem_Iio]
+      simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio]
       exact lt_of_le_of_lt hr.2 ht₀
     have hmono := curvatureOperatorImageAt_finrank_le_at_later_time (S := F.S)
       F.isSolution hdim hlt hreg (fun r hr => hconeOf r (le_of_lt (lt_of_le_of_lt hr.2 ht₀)))
       x x₀
     rw [hsliceF x₀] at hmono
-    have hreg' : Set.Icc (t - 1) t ⊆ ancientTimeInterval.regular := by
+    have hreg' : Set.Icc (t - 1) t ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
       intro r hr
-      simp only [ancientTimeInterval_regular, Set.mem_Iio]
+      simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio]
       exact lt_of_le_of_lt hr.2 (lt_of_lt_of_le hlt ht₀.le)
     have hcone' : ∀ r ∈ Set.Icc (t - 1) t, ∀ y : F.M,
         (⟨metricRm04At (I := I) (F.S.metric r) y,
@@ -320,21 +320,21 @@ theorem nullPlane_curvatureOperatorImageAt_finrank_eq_one_on_past
       obtain ⟨K, hK0, hK⟩ := hbounded t t₀ hlt ht₀.le
       have hflatAll := complete_forward_flatness F hlt
         (fun r hr => by
-          simp only [ancientTimeInterval_carrier, Set.mem_Iic]
+          simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic]
           exact le_of_lt (lt_of_le_of_lt hr.2 ht₀))
         (fun r hr => by
-          simp only [ancientTimeInterval_regular, Set.mem_Iio]
+          simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio]
           exact lt_of_lt_of_le hr.2 ht₀.le)
         (fun r hr => hcomplete r (le_of_lt (lt_of_le_of_lt hr.2 ht₀)))
         ⟨K, fun r hr y => hK r hr y⟩ hflat
       have hrm04 : metricRm04At (I := I) (F.S.metric t₀) x₀ = 0 := by
         have h1 : F.S.rm04 t₀ x₀ = 0 :=
-          (Tensor0SBundle.normSq0S_eq_zero_iff (I := I) (F.S.metric t₀) x₀ 4
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff (I := I) (F.S.metric t₀) x₀ 4
             (F.S.rm04 t₀ x₀)).mp
             (by
-              simpa only [PointedFlowData.rmNormSq, SolutionFamily.family_metric] using
+              simpa only [DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
                 hflatAll t₀ ⟨ht, le_rfl⟩ x₀)
-        simpa only [SolutionFamily.rm04, metricRm04_apply] using h1
+        simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h1
       have hsc : metricScalarAt (I := I) (F.S.metric t₀) x₀ = 0 :=
         metricScalarAt_eq_zero_of_metricRm04At_eq_zero (I := I) (F.S.metric t₀) x₀ hrm04
       rw [hsc] at hscalar
@@ -375,7 +375,7 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_metricProduct
     (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0)
     (hmetric : NegativeTimeUniversalCoverMetricProduct (I := I) F) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -415,7 +415,7 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_rankOnePastSplitt
     (hnull₁ : F.S.rm04 t₁ x₁ (vec4 (I := I) a b b a) = 0)
     (hsplitting : RankOnePastMetricProductSplitting (I := I) F) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -458,7 +458,7 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_terminalPropagati
     (hpropagation : AncientNullPlaneNegativeTimePropagation (I := I) F)
     (hsplitting : RankOnePastMetricProductSplitting (I := I) F) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth

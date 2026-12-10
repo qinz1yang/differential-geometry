@@ -24,8 +24,8 @@ open DifferentialGeometry.Topology.Manifold.SmoothApproximation
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
@@ -128,7 +128,7 @@ theorem edgeSourceSlab_disk_bundle_of_model_Hpreserving
   have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := Manifold.edgeSource_isManifold
   have _ : LocallyCompactSpace O := O.isOpen.locallyCompactSpace
   have _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, E3) O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen 𝓘(ℝ, E3) O.isOpen)
   have hUne : Nonempty (edgeModelCylinder z₀ Δ) :=
     ⟨⟨((0 : ℝ), z₀), ⟨⟨by linarith, by linarith⟩, by rw [dist_self]; norm_num⟩⟩⟩
   obtain ⟨J, hJs, hJ, hJt⟩ :=

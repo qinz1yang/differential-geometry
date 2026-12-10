@@ -10,13 +10,13 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter Topology
+open Filter Topology
 
 namespace DifferentialGeometry.Busemann
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicAction DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary DifferentialGeometry.HyperbolicGeometry DifferentialGeometry.AsymptoticRays
-open DifferentialGeometry.HyperbolicConvexity
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.AsymptoticRays
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 open Matrix
 
 variable {n : ℕ}
@@ -80,7 +80,7 @@ theorem tendsto_dist_rayTo_sub (x o : HUpper n) (ξ : BoundaryH n) :
   have hAB : 0 < (- lorB x.val o.val) + (- lorB x.val (dirTo o ξ)) := by
     rw [hABeq]
     exact mul_pos (inv_pos.mpr hlam) (neg_lorB_upper_boundary_pos x ξ)
-  have hlim := DifferentialGeometry.HyperbolicFunctions.tendsto_sub_log_of_cosh
+  have hlim := DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.tendsto_sub_log_of_cosh
     (- lorB x.val o.val) (- lorB x.val (dirTo o ξ)) hAB
     (fun t => dist_nonneg) (fun t => cosh_dist_rayTo x o ξ t)
   have hlog : Real.log ((- lorB o.val ξ.val)⁻¹ * (- lorB x.val ξ.val))
@@ -97,7 +97,7 @@ theorem busemann_lipschitz (ξ : BoundaryH n) (x y : HUpper n) :
     apply Isometry.of_dist_eq
     intro t s
     rw [dist_rayTo, Real.dist_eq]
-  have hfun : busemann ξ = DifferentialGeometry.Geometry.Metric.busemannFunction
+  have hfun : busemann ξ = DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemannFunction
       (rayTo (basepointH : HUpper n) ξ) := by
     funext z
     exact tendsto_nhds_unique
@@ -105,10 +105,10 @@ theorem busemann_lipschitz (ξ : BoundaryH n) (x y : HUpper n) :
         have h := tendsto_dist_rayTo_sub z basepointH ξ
         rw [lorB_basepointH_boundary, neg_neg, Real.log_one, sub_zero] at h
         exact h)
-      (DifferentialGeometry.Geometry.Metric.busemannFunction_tendsto hiso z)
+      (DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemannFunction_tendsto hiso z)
   rw [hfun]
   simpa only [Real.dist_eq, NNReal.coe_one, one_mul] using
-    (DifferentialGeometry.Geometry.Metric.busemannFunction_lipschitz hiso).dist_le_mul x y
+    (DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemannFunction_lipschitz hiso).dist_le_mul x y
 
 def horoball (ξ : BoundaryH n) (c : ℝ) : Set (HUpper n) :=
   { x | busemann ξ x ≤ c }
@@ -217,7 +217,7 @@ theorem mem_horoball_geodFromTo (ξ : BoundaryH n) {c : ℝ} {x y : HUpper n}
   have hst0 : 0 ≤ Real.sinh t := Real.sinh_nonneg_iff.mpr ht0
   have hsTt : 0 ≤ Real.sinh (T - t) := Real.sinh_nonneg_iff.mpr (by linarith [htT])
   have hsum : Real.sinh (T - t) + Real.sinh t ≤ Real.sinh T :=
-    DifferentialGeometry.HyperbolicFunctions.sinh_sub_add_sinh_le (le_of_lt hTpos) ht0 (by rwa [hTdef])
+    DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.sinh_sub_add_sinh_le (le_of_lt hTpos) ht0 (by rwa [hTdef])
   have h1 : Real.sinh (T - t) * a ≥ Real.sinh (T - t) * (- Real.exp c) :=
     mul_le_mul_of_nonneg_left (by linarith [hg0]) hsTt
   have h2 : Real.sinh t * (Real.cosh T * a + Real.sinh T * b) ≥ Real.sinh t * (- Real.exp c) :=

@@ -9,16 +9,16 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Function
-namespace DifferentialGeometry.Topology.SphereUnitFilling
+namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum
 
-lemma hasFDerivAt_norm {x : E3} (hx : x ≠ 0) :
-    HasFDerivAt (fun v : E3 => ‖v‖) ((‖x‖)⁻¹ • innerSL ℝ x) x :=
+lemma hasFDerivAt_norm {x : SphereUnitFilling.E3} (hx : x ≠ 0) :
+    HasFDerivAt (fun v : SphereUnitFilling.E3 => ‖v‖) ((‖x‖)⁻¹ • innerSL ℝ x) x :=
   DifferentialGeometry.Analysis.hasFDerivAt_norm hx
 
-lemma hasFDerivAt_smul_norm {h : ℝ → ℝ} {h' : ℝ} {x : E3} (hx : x ≠ 0)
+lemma hasFDerivAt_smul_norm {h : ℝ → ℝ} {h' : ℝ} {x : SphereUnitFilling.E3} (hx : x ≠ 0)
     (hh : HasDerivAt h h' ‖x‖) :
-    HasFDerivAt (fun v : E3 => h ‖v‖ • v)
-      (h ‖x‖ • (1 : E3 →L[ℝ] E3)
+    HasFDerivAt (fun v : SphereUnitFilling.E3 => h ‖v‖ • v)
+      (h ‖x‖ • (1 : SphereUnitFilling.E3 →L[ℝ] SphereUnitFilling.E3)
         + (h' * (‖x‖)⁻¹) • ((innerSL ℝ x).smulRight x)) x :=
   DifferentialGeometry.Analysis.hasFDerivAt_smul_norm hx hh
 
@@ -100,9 +100,9 @@ lemma mul_deriv_capRadialScaleFun_add_ne_zero {s : ℝ} (hs : 0 < s) :
   refine neg_ne_zero.mpr (mul_ne_zero (ne_of_lt hneg) ?_)
   exact div_ne_zero (by norm_num) (ne_of_gt (pow_pos hs 2))
 
-lemma hasFDerivAt_capRadialMap {x : E3} (hx : x ≠ 0) :
+lemma hasFDerivAt_capRadialMap {x : SphereUnitFilling.E3} (hx : x ≠ 0) :
     HasFDerivAt capRadialMap
-      (capRadialScaleFun ‖x‖ • (1 : E3 →L[ℝ] E3)
+      (capRadialScaleFun ‖x‖ • (1 : SphereUnitFilling.E3 →L[ℝ] SphereUnitFilling.E3)
         + (deriv capRadialScaleFun ‖x‖ * (‖x‖)⁻¹) • ((innerSL ℝ x).smulRight x)) x := by
   have hxs : (0 : ℝ) < ‖x‖ := norm_pos_iff.mpr hx
   have h := hasFDerivAt_smul_norm hx (hasDerivAt_capRadialScaleFun hxs)
@@ -110,16 +110,16 @@ lemma hasFDerivAt_capRadialMap {x : E3} (hx : x ≠ 0) :
   exact capRadialMap_eq_smul v
 
 theorem isLocalDiffeomorph_capRadialMap :
-    IsLocalDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ capRadialMap := by
-  have h := DifferentialGeometry.Analysis.isLocalDiffeomorph_radialMap (E := E3)
+    IsLocalDiffeomorph 𝓘(ℝ, SphereUnitFilling.E3) 𝓘(ℝ, SphereUnitFilling.E3) ∞ capRadialMap := by
+  have h := DifferentialGeometry.Analysis.isLocalDiffeomorph_radialMap (E := SphereUnitFilling.E3)
     (h := capRadialScaleFun) (c := -capRadius 2)
     contDiffOn_capRadialScaleFun eventually_capRadialScaleFun_eq
     (neg_ne_zero.mpr (ne_of_gt (capRadius_pos 2)))
     (fun s hs => capRadialScaleFun_ne_zero (s := s) hs)
     (fun s hs => mul_deriv_capRadialScaleFun_add_ne_zero (s := s) hs)
-  have hfun : (fun v : E3 => capRadialScaleFun ‖v‖ • v) = capRadialMap := by
+  have hfun : (fun v : SphereUnitFilling.E3 => capRadialScaleFun ‖v‖ • v) = capRadialMap := by
     funext v
     exact (capRadialMap_eq_smul v).symm
   rwa [hfun] at h
 
-end DifferentialGeometry.Topology.SphereUnitFilling
+end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum

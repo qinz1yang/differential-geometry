@@ -17,7 +17,8 @@ open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -84,7 +85,7 @@ theorem TerminalLimitMetric.isCompact_scalar_sublevel_of_time_derivative_bound
 theorem TerminalLimitMetric.exists_compact_containing_canonical_domains
     (L : G.TerminalLimitMetric) {q eps C1 C2 : ℝ} {Ctime : ℝ≥0} (hq : 0 < q)
     (hcanonical : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
-      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t))
+      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t))
     (hbound : ∀ y : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
@@ -92,8 +93,8 @@ theorem TerminalLimitMetric.exists_compact_containing_canonical_domains
     (x : G.terminalRegularOpen) (hx : q < metricScalarAt L.metric x) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
       ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
-        Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.1 t) ∧
-          ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.1 t,
+        Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.1 t) ∧
+          ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.1 t,
             W.domain.carrier ⊆ Subtype.val '' K := by
   have hhigh : ∀ᶠ t in 𝓝[<] s, q < G.flow.scalar t x.1 :=
     (L.tendsto_metricScalarAt x).eventually (Ioi_mem_nhds hx)
@@ -135,4 +136,4 @@ theorem TerminalLimitMetric.exists_compact_containing_canonical_domains
       (hcenter' ht').1.le hC2))
   exact ⟨⟨y, hKregular hyK⟩, hyK, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

@@ -52,7 +52,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 universe u
 
@@ -137,19 +137,19 @@ theorem tubeMap_mem_core {q : S2 × ℝ} (h1 : 1 ≤ |q.2|) (h3 : |q.2| < 3) :
   linarith
 
 theorem boundarySphere_eq (b : C.tubeSystem.Boundary) (z : S2) :
-    C.tubeSystem.boundarySphere b z = C.tubeMap (z, sgnR b.2) := by
+    C.tubeSystem.boundarySphere b z = C.tubeMap (z, MoveSplitCappedCharts.sgnR b.2) := by
   change C.tubeMap (z, (SphericalTubeSystem.boundaryLevel b.2 : ℝ)) = _
-  cases b.2 <;> simp [SphericalTubeSystem.boundaryLevel, sgnR]
+  cases b.2 <;> simp [SphericalTubeSystem.boundaryLevel, MoveSplitCappedCharts.sgnR]
 
 theorem tubeMap_ne_boundarySphere {q : S2 × ℝ} (h1 : 1 < |q.2|) (h3 : |q.2| < 3)
     (b : C.tubeSystem.Boundary) (z : S2) : C.tubeSystem.boundarySphere b z ≠ C.tubeMap q := by
   rw [boundarySphere_eq]
   intro he
-  have hb : |sgnR b.2| < 3 := by rcases sgnR_eq b.2 with h | h <;> rw [h] <;> norm_num
+  have hb : |MoveSplitCappedCharts.sgnR b.2| < 3 := by rcases MoveSplitCappedCharts.sgnR_eq b.2 with h | h <;> rw [h] <;> norm_num
   have hq' := congrArg Prod.snd (C.tubeMap_injOn hb h3 he)
   simp only at hq'
   rw [← hq'] at h1
-  rcases sgnR_eq b.2 with h | h <;> rw [h] at h1 <;> norm_num at h1
+  rcases MoveSplitCappedCharts.sgnR_eq b.2 with h | h <;> rw [h] at h1 <;> norm_num at h1
 
 variable {N : ClosedOrientedManifold.{u} 3} (K : SphericalCapping Q N C.tubeSystem)
 
@@ -177,24 +177,24 @@ theorem coreMap_tubeMap_ne_cap {q : S2 × ℝ} (h1 : 1 < |q.2|) (h3 : |q.2| < 3)
   exact K.coreInclusion_ne_cap_of_forall_ne _
     (fun b' z => C.tubeMap_ne_boundarySphere h1 h3 b' z) b w
 
-theorem sgnR_ne_zero (t : Bool) : sgnR t ≠ 0 := by
-  rcases sgnR_eq t with h | h <;> rw [h] <;> norm_num
+theorem sgnR_ne_zero (t : Bool) : MoveSplitCappedCharts.sgnR t ≠ 0 := by
+  rcases MoveSplitCappedCharts.sgnR_eq t with h | h <;> rw [h] <;> norm_num
 
-theorem abs_sgnR_mul (t : Bool) (a : ℝ) : |sgnR t * a| = |a| := by
-  rcases sgnR_eq t with h | h <;> rw [h] <;> simp
+theorem abs_sgnR_mul (t : Bool) (a : ℝ) : |MoveSplitCappedCharts.sgnR t * a| = |a| := by
+  rcases MoveSplitCappedCharts.sgnR_eq t with h | h <;> rw [h] <;> simp
 
 
-theorem sideFlip_apply (t : Bool) (q : S2 × ℝ) : (Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph q = (q.1, sgnR t * q.2) :=
+theorem sideFlip_apply (t : Bool) (q : S2 × ℝ) : (Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (MoveSplitCappedCharts.sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph q = (q.1, MoveSplitCappedCharts.sgnR t * q.2) :=
   rfl
 
 theorem tube_projIcc (t : Bool) (z : S2) {a : ℝ} (ha : |a| ≤ 2) :
     C.tubeSystem.tube () (z, projIcc (-2) 2 (by norm_num) (if t then a else -a)) =
-      C.tubeMap (z, sgnR t * a) := by
+      C.tubeMap (z, MoveSplitCappedCharts.sgnR t * a) := by
   have hmem : (if t then a else -a) ∈ Icc (-2 : ℝ) 2 := by
     have h := abs_le.mp ha
     cases t <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> constructor <;> linarith
   rw [tubeSystem_tube, projIcc_of_mem _ hmem]
-  cases t <;> simp [sgnR]
+  cases t <;> simp [MoveSplitCappedCharts.sgnR]
 
 theorem exists_sideBall (t : Bool) :
     ∃ r : ℝ, 0 < r ∧ r ≤ 1 / 2 ∧ ∃ Φ : E3 → N.Carrier,
@@ -202,14 +202,14 @@ theorem exists_sideBall (t : Bool) :
       InjOn Φ (ball 0 (5 / 2)) ∧
       (∀ x, ‖x‖ ≤ 1 → ∃ w : ClosedCell 3, Φ x = K.cap ((), t) w) ∧
       (∀ w : ClosedCell 3, ∃ x, ‖x‖ ≤ 1 ∧ Φ x = K.cap ((), t) w) ∧
-      (∀ x, 1 ≤ ‖x‖ → ‖x‖ < 5 / 2 → ∃ z : S2, Φ x = coreMap K (C.tubeMap (z, sgnR t * ‖x‖))) ∧
+      (∀ x, 1 ≤ ‖x‖ → ‖x‖ < 5 / 2 → ∃ z : S2, Φ x = coreMap K (C.tubeMap (z, MoveSplitCappedCharts.sgnR t * ‖x‖))) ∧
       ∀ x, 1 + r / 2 ≤ ‖x‖ → ‖x‖ < 5 / 2 →
-        Φ x = coreMap K (C.tubeMap (Manifold.sphereDirection poleS2 x, sgnR t * ‖x‖)) := by
+        Φ x = coreMap K (C.tubeMap (Manifold.sphereDirection poleS2 x, MoveSplitCappedCharts.sgnR t * ‖x‖)) := by
   obtain ⟨r, hr, hr2, Φ₀, hloc, hinj, hin, hsurj, hshell, hshell'⟩ := exists_cap_ball K ((), t)
   set G : E3 → N.Carrier := fun x =>
-    coreMap K (C.tubeMap (Manifold.sphereDirection poleS2 x, sgnR t * ‖x‖)) with hG
+    coreMap K (C.tubeMap (Manifold.sphereDirection poleS2 x, MoveSplitCappedCharts.sgnR t * ‖x‖)) with hG
   have hsh : ∀ x : E3, 1 ≤ ‖x‖ → ‖x‖ < 1 + r →
-      ∃ z : S2, Φ₀ x = coreMap K (C.tubeMap (z, sgnR t * ‖x‖)) := by
+      ∃ z : S2, Φ₀ x = coreMap K (C.tubeMap (z, MoveSplitCappedCharts.sgnR t * ‖x‖)) := by
     intro x h1 h2
     obtain ⟨z, y, hy, hΦ⟩ := hshell x h1 h2
     refine ⟨z, ?_⟩
@@ -228,7 +228,7 @@ theorem exists_sideBall (t : Bool) :
     by_cases h : ‖x‖ < 1 + r
     · rw [hΦin x h, hsh' x hx h]
     · exact ite_eq_right h
-  have hlev : ∀ x : E3, 1 ≤ ‖x‖ → ‖x‖ < 3 → 1 ≤ |sgnR t * ‖x‖| ∧ |sgnR t * ‖x‖| < 3 := by
+  have hlev : ∀ x : E3, 1 ≤ ‖x‖ → ‖x‖ < 3 → 1 ≤ |MoveSplitCappedCharts.sgnR t * ‖x‖| ∧ |MoveSplitCappedCharts.sgnR t * ‖x‖| < 3 := by
     intro x h1 h3
     rw [abs_sgnR_mul, abs_of_nonneg (norm_nonneg x)]
     exact ⟨h1, h3⟩
@@ -238,27 +238,27 @@ theorem exists_sideBall (t : Bool) :
     have hp : IsLocalDiffeomorphAt (𝓡 3) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞
         (Manifold.spherePolarChart (n := 2) poleS2).symm x :=
       (Manifold.spherePolarChart (n := 2) poleS2).symm.isLocalDiffeomorphAt _ _ ∞ hx0
-    have hf := ((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph).isLocalDiffeomorph
+    have hf := ((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (MoveSplitCappedCharts.sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph).isLocalDiffeomorph
       ((Manifold.spherePolarChart (n := 2) poleS2).symm x)
-    have hl1 : 1 < |(((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph) ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| := by
+    have hl1 : 1 < |(((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (MoveSplitCappedCharts.sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph) ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| := by
       rw [sideFlip_apply, Manifold.spherePolarChart_symm_apply, abs_sgnR_mul,
         abs_of_nonneg (norm_nonneg x)]
       exact h1
-    have hl3 : |(((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph) ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| < 3 := by
+    have hl3 : |(((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (MoveSplitCappedCharts.sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph) ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| < 3 := by
       rw [sideFlip_apply, Manifold.spherePolarChart_symm_apply, abs_sgnR_mul,
         abs_of_nonneg (norm_nonneg x)]
       exact h3
     have hc := C.isLocalDiffeomorphAt_coreMap_tubeMap K hl1 hl3
     exact (hp.comp _ _ hf).comp _ _ hc
   have hGshell : ∀ x : E3, 1 ≤ ‖x‖ → ‖x‖ < 5 / 2 →
-      ∃ z : S2, Φ x = coreMap K (C.tubeMap (z, sgnR t * ‖x‖)) := by
+      ∃ z : S2, Φ x = coreMap K (C.tubeMap (z, MoveSplitCappedCharts.sgnR t * ‖x‖)) := by
     intro x h1 h2
     by_cases h : ‖x‖ < 1 + r
     · rw [hΦin x h]
       exact hsh x h1 h
     · exact ⟨_, ite_eq_right h⟩
   have hlevinj : ∀ x y : E3, 1 ≤ ‖x‖ → ‖x‖ < 5 / 2 → 1 ≤ ‖y‖ → ‖y‖ < 5 / 2 → ∀ z z' : S2,
-      coreMap K (C.tubeMap (z, sgnR t * ‖x‖)) = coreMap K (C.tubeMap (z', sgnR t * ‖y‖)) →
+      coreMap K (C.tubeMap (z, MoveSplitCappedCharts.sgnR t * ‖x‖)) = coreMap K (C.tubeMap (z', MoveSplitCappedCharts.sgnR t * ‖y‖)) →
         z = z' ∧ ‖x‖ = ‖y‖ := by
     intro x y hx1 hx2 hy1 hy2 z z' he
     have hx := hlev x hx1 (by linarith)
@@ -282,11 +282,11 @@ theorem exists_sideBall (t : Bool) :
   refine ⟨r, hr, hr2, Φ, ?_, ?_, ?_, ?_, hGshell, fun x h1 h2 => hΦout x h1⟩
   · intro x hx
     by_cases h : ‖x‖ < 1 + r
-    · refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hloc x h)
+    · refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hloc x h)
       exact Filter.eventuallyEq_of_mem ((isOpen_lt continuous_norm continuous_const).mem_nhds h)
         fun y hy => hΦin y hy
     · have h' : 1 + r / 2 < ‖x‖ := by push Not at h; linarith
-      refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hGloc x (by linarith) (by linarith))
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hGloc x (by linarith) (by linarith))
       exact Filter.eventuallyEq_of_mem ((isOpen_lt continuous_const continuous_norm).mem_nhds h')
         fun y hy => hΦout y (le_of_lt hy)
   · intro x hx y hy hxy
@@ -315,9 +315,9 @@ end SideBall
 
 end SplitCharts
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -326,7 +326,7 @@ universe u
 def OnSolidBoundary (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) : Prop :=
   ∃ p : Torus, q = ((discPlanarBase.{u} 1).collar 0 (p.1, halfZero), p.2)
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   {T : SphericalTubeSystem Q.toClosedOrientedManifold} {N : ClosedOrientedManifold.{u} 3}
   (K : SphericalCapping Q.toClosedOrientedManifold N T) (a : T.Index)
@@ -341,22 +341,22 @@ structure SideData (δ₂ : ℝ) where
   port_false_ne_true : port false ≠ port true
   holonomy : Bool → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   solid : Bool → (discPlanarBase.{u} 1).surface.Carrier × Circle → N.Carrier
-  smooth : ∀ t, ContMDiff ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+  smooth : ∀ t, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
     (𝓡 3) ∞ (solid t)
   mfderiv_bijective : ∀ t q, Function.Bijective (mfderiv
-    ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
+    ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
   injective : ∀ t, Function.Injective (solid t)
   collar : ∀ t (p : Torus) (s : ℝ) (hs : 0 ≤ s), s < 1 →
     solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
-      SplitTube.coreMap K (E.hostMap h (planarCollarFormula 3 (port t)
+      Seifert.coreMap K (E.hostMap h (planarCollarFormula 3 (port t)
         (((holonomy t p).1 : ℂ), δ₂ * s), (holonomy t p).2))
   cap_mem : ∀ t w, ∃ q, solid t q = K.cap (a, t) w
   core_mem : ∀ y : E.toTorus.cutCarrier.Carrier, E.InSplitRegion (j := j) (b := b) y →
-    E.toTorus.cutMap y ∈ T.core → ∃ t q, solid t q = SplitTube.coreMap K (E.toTorus.cutMap y)
+    E.toTorus.cutMap y ∈ T.core → ∃ t q, solid t q = Seifert.coreMap K (E.toTorus.cutMap y)
   image : ∀ t q, (∃ w, solid t q = K.cap (a, t) w) ∨ ∃ y : E.toTorus.cutCarrier.Carrier,
     E.InSplitRegion (j := j) (b := b) y ∧ E.toTorus.cutMap y ∈ T.core ∧
-      solid t q = SplitTube.coreMap K (E.toTorus.cutMap y)
+      solid t q = Seifert.coreMap K (E.toTorus.cutMap y)
   boundary_of_eq : ∀ q q', solid false q = solid true q' →
     OnSolidBoundary q ∧ OnSolidBoundary q'
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

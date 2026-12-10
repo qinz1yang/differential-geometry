@@ -11,12 +11,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe uM uEM uHM
 
@@ -27,11 +24,11 @@ variable {HM : Type uHM} [TopologicalSpace HM]
 variable {IM : ModelWithCorners Real EM HM} [IM.Boundaryless]
 variable {MM : Type uM} [PseudoMetricSpace MM] [ChartedSpace HM MM]
   [IsManifold IM ∞ MM] [T2Space MM] [SigmaCompactSpace MM]
-variable {DM : RealTimeInterval}
+variable {DM : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ EM)] [SigmaCompactSpace MM] in
 theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_le_index
-    (S : SolutionFamily (I := IM) (M := MM))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := IM) (M := MM))
     (hS : IsSolutionOn (I := IM) S DM) (K T : Real) (x : MM)
     {Z : TangentSpace IM x} {tau s0 : Real}
     (hmin : (Z, tau) ∈ lMinDomain (E := EM) (I := IM) S DM T x)
@@ -47,7 +44,7 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_le_index
           (∀ y ∈ U, lCost S T x y tau ≤ F y) ∧
           gradientFun (I := IM) (S.metric (T - tau)) F
             (lExp S DM T x Z tau) =
-              lVelocity (I := IM) (lRegularizedCurve S DM T x Z) (Real.sqrt tau) ∧
+              DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := IM) (lRegularizedCurve S DM T x Z) (Real.sqrt tau) ∧
           ∀ (W : ∀ s, TangentSpace IM (lRegularizedCurve S DM T x Z s))
             (Omega : Set Real), IsOpen Omega →
             Icc (0 : Real) (Real.sqrt tau) ⊆ Omega →
@@ -64,7 +61,7 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_le_index
   let gamma : Real → MM := lRegularizedCurve S DM T x Z
   let b : Real := Real.sqrt tau
   let x0 : MM := gamma s0
-  let A0 : TangentSpace IM x0 := lVelocity (I := IM) gamma s0
+  let A0 : TangentSpace IM x0 := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := IM) gamma s0
   have htau : 0 < tau := lMinDomain_pos S T x Z tau hmin
   have hb0 : 0 < b := by
     simpa only [b] using Real.sqrt_pos.2 htau
@@ -117,7 +114,7 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_le_index
     calc
       alpha (A0, b) = gamma b := hcenterEq ⟨hbK, hbJ⟩
       _ = lExp S DM T x Z tau := by simp only [gamma, b, lExp]
-  let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective
+  let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective
     hVopen hA0V hbK halpha hinj
   have hregFamily : ∀ q ∈ V ×ˢ Ktime, T - q.2 ^ 2 ∈ DM.regular := by
     intro q hq
@@ -220,15 +217,15 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_le_index
   have hgrad0 := hbranchGrad (alpha (A0, b)) hcenterG
   change gradientFun (I := IM) (S.metric (T - b ^ 2))
     (fun y ↦ lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) s0 b)
-    (alpha (A0, b)) = lVelocity (I := IM)
+    (alpha (A0, b)) = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := IM)
       (fun s ↦ alpha (hloc.localInverse (alpha (A0, b)), s)) b at hgrad0
   rw [hloc.localInverse_left_inv hloc.localInverse_mem_target] at hgrad0
   rw [hb2, hcenterEnd] at hgrad0
   have hcenterGerm : (fun s ↦ alpha (A0, s)) =ᶠ[nhds b] gamma :=
     hcenterEq.eventuallyEq_of_mem ((hKopen.inter hJopen).mem_nhds ⟨hbK, hbJ⟩)
-  have hvelocity : lVelocity (I := IM) (fun s ↦ alpha (A0, s)) b =
-      lVelocity (I := IM) gamma b := by
-    unfold lVelocity
+  have hvelocity : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := IM) (fun s ↦ alpha (A0, s)) b =
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := IM) gamma b := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hcenterGerm.mfderiv_eq (I := 𝓘(Real, Real)) (I' := IM)]
     rfl
   have hF0germ : F0 =ᶠ[nhds (lExp S DM T x Z tau)]
@@ -253,13 +250,13 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_le_index
         hF0germ.mfderiv_eq (I := IM) (I' := 𝓘(Real, Real))]
       rw [hF0germ.self_of_nhds]
       simp [tangentSpaceCast]
-    exact congrArg (metricSharp (I := IM) (S.metric (T - tau))
+    exact congrArg (DifferentialGeometry.Geometry.Metric.metricSharp (I := IM) (S.metric (T - tau))
       (lExp S DM T x Z tau)) hmv
   have hF0diff : MDifferentiableAt IM 𝓘(Real, Real) F0 (lExp S DM T x Z tau) :=
     (hF0smooth (lExp S DM T x Z tau) hzU0).contMDiffAt (hU0open.mem_nhds hzU0)
       |>.mdifferentiableAt (by simp)
   have hgradF : gradientFun (I := IM) (S.metric (T - tau)) F
-      (lExp S DM T x Z tau) = lVelocity (I := IM) gamma b := by
+      (lExp S DM T x Z tau) = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := IM) gamma b := by
     change gradientFun (I := IM) (S.metric (T - tau))
       (fun y ↦ lRegularizedAction S T gamma 0 s0 + F0 y) (lExp S DM T x Z tau) = _
     rw [gradientFun_add _ mdifferentiableAt_const hF0diff,
@@ -375,7 +372,7 @@ theorem exists_contMDiffOn_lCost_upper_support_gradient_hess_le_index
 
 omit [NeZero (Module.finrank ℝ EM)] [SigmaCompactSpace MM] in
 theorem exists_contMDiffOn_lCost_upper_support_hess_le_index
-    (S : SolutionFamily (I := IM) (M := MM))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := IM) (M := MM))
     (hS : IsSolutionOn (I := IM) S DM) (K T : Real) (x : MM)
     {Z : TangentSpace IM x} {tau s0 : Real}
     (hmin : (Z, tau) ∈ lMinDomain (E := EM) (I := IM) S DM T x)

@@ -10,8 +10,8 @@ noncomputable section
 
 open Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -22,17 +22,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [T2Space M] [CompactSpace M] {D : RealTimeInterval} {a b : ℝ}
 
 theorem RicciBackground.exists_uniform_product_curvature_bounds
-    (A : QuotientProductAtlas I M) (B : RicciBackground (I := I) (M := M) D a b) (m : ℕ) :
+    (A : DifferentialGeometry.Geometry.Flow.CurveShortening.QuotientProductAtlas I M) (B : RicciBackground (I := I) (M := M) D a b) (m : ℕ) :
     ∃ C : ℝ, 1 ≤ C ∧
-      (∀ t ∈ Icc a b, ∀ p : M, ∀ kind : CurvatureTensorKind, ∀ j ≤ m,
+      (∀ t ∈ Icc a b, ∀ p : M, ∀ kind : DifferentialGeometry.Geometry.Flow.CurveShortening.CurvatureContractions.CurvatureTensorKind, ∀ j ≤ m,
         Real.sqrt (normSq0S (B.family.metric t) p (kind.arity + j)
           (kind.field B.family j t p)) ≤ C) ∧
       (∀ lambda : ℝ, ∀ hlambda : 0 < lambda,
         letI := A.charts
         letI := A.smoothManifold
-        let G := quotientProductFamily A B.family lambda hlambda
-        ∀ t ∈ Icc a b, ∀ q : M × Surgery.Topology.Circle,
-          ∀ kind : CurvatureTensorKind, ∀ j ≤ m,
+        let G := DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductFamily A B.family lambda hlambda
+        ∀ t ∈ Icc a b, ∀ q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
+          ∀ kind : DifferentialGeometry.Geometry.Flow.CurveShortening.CurvatureContractions.CurvatureTensorKind, ∀ j ≤ m,
             Real.sqrt (normSq0S (G.metric t) q (kind.arity + j)
               (kind.field G j t q)) ≤ C) := by
   classical
@@ -57,8 +57,8 @@ theorem RicciBackground.exists_uniform_product_curvature_bounds
     let _ := A.smoothManifold
     dsimp only
     intro t ht q kind j hj
-    have hbound : normSq0S ((quotientProductFamily A B.family lambda hlambda).metric t) q
-        (kind.arity + j) (kind.field (quotientProductFamily A B.family lambda hlambda) j t q) ≤
+    have hbound : normSq0S ((DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductFamily A B.family lambda hlambda).metric t) q
+        (kind.arity + j) (kind.field (DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductFamily A B.family lambda hlambda) j t q) ≤
         (K j) ^ 2 := by
       cases kind with
       | ricci => exact (hprod j lambda hlambda t ht q).2

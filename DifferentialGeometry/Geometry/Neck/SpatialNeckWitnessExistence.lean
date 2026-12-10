@@ -15,6 +15,8 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Geometry.Neck.SpatialNeck
+
 public section
 
 set_option autoImplicit false
@@ -24,10 +26,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Metric.Scaling
+open DifferentialGeometry.Geometry.Metric.Product
 
 private theorem cylinderReference_zero_eq_double (C : Geometry.Neck.CylinderReference) :
     C.metric 0 = Geometry.Metric.Cylinder.doubleSphereCylinderMetric := by
@@ -40,8 +41,8 @@ private theorem cylinderReference_zero_eq_double (C : Geometry.Neck.CylinderRefe
   have hr : (DifferentialGeometry.Geometry.roundMetric
       (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner z.1 v.1 w.1 =
       inner ℝ
-        (show ThreeSpace from mfderiv (𝓡 2) Topology.Manifold.ThreeSpaceModel (fun y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 => (y : ThreeSpace)) z.1 v.1)
-        (show ThreeSpace from mfderiv (𝓡 2) Topology.Manifold.ThreeSpaceModel (fun y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 => (y : ThreeSpace)) z.1 w.1) := rfl
+        (show ThreeSpace from mfderiv (𝓡 2) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 => (y : ThreeSpace)) z.1 v.1)
+        (show ThreeSpace from mfderiv (𝓡 2) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 => (y : ThreeSpace)) z.1 w.1) := rfl
   rw [hr] at hD
   exact hD.symm
 
@@ -49,7 +50,7 @@ private theorem metricDerivNorm_eq_tensor02_error
     {N : Type*} [TopologicalSpace N] [ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) N]
     [IsManifold SpatialNeckCylinderModel ∞ N] [T2Space N]
     (g h : SmoothRiemannianMetric SpatialNeckCylinderModel N) (a : ℕ) (z : N) :
-    metricDerivNorm a g h h z = tensor02CovDerivNormWith a
+    metricDerivNorm a g h h z = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a
       (metricTensorField g - metricTensorField h) h h z := by
   exact (tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm
     g h h a z).symm
@@ -63,11 +64,11 @@ private theorem cylinderReference_axial_normalized_inner (C : Geometry.Neck.Cyli
       (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel
         (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)) w v') := by
   let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
-  let gD := DifferentialGeometry.Diffeomorph.pullbackMetricCross (C.metric 0) D
+  let gD := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (C.metric 0) D
   have href : scaleMetric (1 / 2) (by norm_num) gD = unitCylinderMetric := by
     dsimp only [gD]
     rw [cylinderReference_zero_eq_double,
-      DifferentialGeometry.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact Geometry.Metric.Cylinder.cylinderAxialScale_normalized_doubleSphereCylinderMetric
   calc
     unitCylinderMetric.inner w v v' =
@@ -75,12 +76,12 @@ private theorem cylinderReference_axial_normalized_inner (C : Geometry.Neck.Cyli
       congrArg (fun h => h.inner w v v') href.symm
     _ = (1 / 2) * gD.inner w v v' := scaleMetric_inner _ _ _ _ _ _
     _ = _ := congrArg (fun q => (1 / 2 : ℝ) * q)
-      (DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner (C.metric 0) D w v v')
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (C.metric 0) D w v v')
 
 private theorem spatialNeck_axial_embedding_deriv
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eta eps : ℝ}
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {eta eps : ℝ}
     (nk : SpatialNeck g eta p)
     (Phi : C(spatialNeckBuffer eps, M))
     (hPhi : ∀ z : spatialNeckBuffer eps,
@@ -89,8 +90,8 @@ private theorem spatialNeck_axial_embedding_deriv
       Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val ∈
         univ ×ˢ Ioo (-eta⁻¹) eta⁻¹)
     (w : spatialNeckBuffer eps) (v : TangentSpace SpatialNeckCylinderModel w) :
-    mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel Phi w v =
-      mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel nk.map
+    mfderiv SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Phi w v =
+      mfderiv SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map
         (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) w.val)
         (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel
           (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)) w.val v) := by
@@ -107,11 +108,11 @@ private theorem spatialNeck_axial_embedding_deriv
 
 private theorem spatialNeck_normalized_error
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eta eps : ℝ}
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {eta eps : ℝ}
     (nk : SpatialNeck g eta p)
     (Phi : C(spatialNeckBuffer eps, M))
-    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ Phi)
+    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Phi)
     (hPhi : ∀ z : spatialNeckBuffer eps,
       Phi z = nk.map (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
     (hdomain : ∀ z : spatialNeckBuffer eps,
@@ -141,11 +142,11 @@ private theorem spatialNeck_normalized_error
 
 private theorem spatialNeck_normalized_derivNorm
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {p : M} {eta eps : ℝ}
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {eta eps : ℝ}
     (nk : SpatialNeck g eta p)
     (Phi : C(spatialNeckBuffer eps, M))
-    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ Phi)
+    (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Phi)
     (hPhi : ∀ z : spatialNeckBuffer eps,
       Phi z = nk.map (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
     (hdomain : ∀ z : spatialNeckBuffer eps,
@@ -156,35 +157,35 @@ private theorem spatialNeck_normalized_derivNorm
         (unitCylinderMetric.restrictOpen (spatialNeckBuffer eps))
         (unitCylinderMetric.restrictOpen (spatialNeckBuffer eps)) z =
       (Real.sqrt (2 ^ (a + 2)) * (1 / 2)) *
-        tensor02CovDerivNormWith a (nk.comparison.jet 0 0)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (nk.comparison.jet 0 0)
           (nk.cylinder.metric 0) (nk.cylinder.metric 0)
           (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val) := by
   let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
   let U := spatialNeckBuffer eps
   let G := spatialNeckNormalizedMetric g p nk.Q_pos hemb
-  let gD := DifferentialGeometry.Diffeomorph.pullbackMetricCross (nk.cylinder.metric 0) D
+  let gD := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (nk.cylinder.metric 0) D
   have href : scaleMetric (1 / 2) (by norm_num) gD = unitCylinderMetric := by
     dsimp only [gD]
     rw [cylinderReference_zero_eq_double,
-      DifferentialGeometry.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact Geometry.Metric.Cylinder.cylinderAxialScale_normalized_doubleSphereCylinderMetric
   let A := (1 / 2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross D (nk.comparison.jet 0 0)
   have herror := spatialNeck_normalized_error nk Phi hemb hPhi hdomain
   calc
     metricDerivNorm a G (unitCylinderMetric.restrictOpen U)
         (unitCylinderMetric.restrictOpen U) z =
-      tensor02CovDerivNormWith a (restrictOpen0S 2 (V := U) A)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (restrictOpen0S 2 (V := U) A)
         (unitCylinderMetric.restrictOpen U) (unitCylinderMetric.restrictOpen U) z := by
           rw [metricDerivNorm_eq_tensor02_error, herror]
-    _ = tensor02CovDerivNormWith a A unitCylinderMetric unitCylinderMetric z.val :=
+    _ = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a A unitCylinderMetric unitCylinderMetric z.val :=
       Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S U unitCylinderMetric unitCylinderMetric A a z
     _ = _ := by
       rw [← href]
-      change tensor02CovDerivNormWith a
+      change DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a
         ((1 / 2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross D (nk.comparison.jet 0 0))
         (scaleMetric (1 / 2) (by norm_num) gD)
         (scaleMetric (1 / 2) (by norm_num) gD) z.val = _
-      rw [tensor02CovDerivNormWith_smul_scaleMetric]
+      rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.tensor02CovDerivNormWith_smul_scaleMetric]
       norm_num only [one_div, inv_inv, abs_inv, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
       exact congrArg (fun v => (Real.sqrt (2 ^ (a + 2)) * (1 / 2)) * v)
         (Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross
@@ -193,8 +194,8 @@ private theorem spatialNeck_normalized_derivNorm
 theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
     ∃ eta₀ : ℝ, 0 < eta₀ ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M), RiemannianMetricComplete g →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M), RiemannianMetricComplete g →
         ∀ (p : M) (eta : ℝ), eta ≤ eta₀ →
         ∀ nk : SpatialNeck g eta p,
         ∃ W : SpatialNeckWitness g nk.center p eps,
@@ -229,7 +230,7 @@ theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
       dsimp only [D, Geometry.Metric.Cylinder.cylinderAxialScale_apply] <;> nlinarith
   let P := D.toPartialDiffeomorph.trans nk.map
   have hUsource (z : U) : z.val ∈ P.source := ⟨mem_univ _, nk.domain (hdomain z)⟩
-  have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : U => nk.map (D z.val)) :=
+  have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => nk.map (D z.val)) :=
     isLocalDiffeomorph_restrict_open U (fun z => ⟨P, hUsource z, fun _ _ => rfl⟩)
   have hinj : Function.Injective (fun z : U => nk.map (D z.val)) := by
     intro z w hzw
@@ -237,7 +238,7 @@ theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
       (nk.domain (hdomain z)) (nk.domain (hdomain w)) hzw))
   have hemb := Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hlocal hinj
   let Phi : C(U, M) := ⟨fun z => nk.map (D z.val), hemb.contMDiff.continuous⟩
-  have hemb' : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ Phi := hemb
+  have hemb' : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Phi := hemb
   let G := spatialNeckNormalizedMetric g p nk.Q_pos (Phi := Phi) hemb'
   have hnorm (a : ℕ) (z : U) :=
     spatialNeck_normalized_derivNorm nk Phi hemb' (fun _ => rfl) hdomain a z
@@ -249,7 +250,7 @@ theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
     nlinarith [Real.sqrt_nonneg ((2 : ℝ) ^ (a + 2))]
   have hclose : metricDerivNormSupOn (I := SpatialNeckCylinderModel) (spatialNeckClosedCore eps) n
       G (unitCylinderMetric.restrictOpen U) (unitCylinderMetric.restrictOpen U) < eps := by
-    apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall _ _ _ _ _ (B * eta)
+    apply lt_of_le_of_lt (DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall _ _ _ _ _ (B * eta)
       (mul_nonneg hB.le nk.eps_pos.le) ?_) ?_
     · intro a ha z _hz
       rw [hnorm]

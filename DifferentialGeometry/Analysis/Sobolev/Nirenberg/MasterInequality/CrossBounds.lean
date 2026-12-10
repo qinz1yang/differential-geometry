@@ -10,13 +10,10 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitution
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCoercivity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -1044,7 +1041,7 @@ private theorem nirenbergTestFunction_sq_integral_le
     (hη_range : Set.range η ⊆ Set.Icc (0 : ℝ) 1)
     {N : ℝ} (h_fderiv_eta : ∀ x : E, ‖fderiv ℝ η x‖ ≤ N)
     (k : Fin d) {h : ℝ} (hh : h ≠ 0) :
-    ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+    ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
         k h η u x)^2 ∂(volume : Measure E) ≤
       8 * N^2 *
         ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) +
@@ -1089,11 +1086,11 @@ private theorem nirenbergTestFunction_sq_integral_le
   have h_local := integral_sq_diffQuot_le_local (d := d) hg_smooth k hnh
     h_thick_int
   have h_v_test_eq : (fun x : E =>
-      (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
         k h η u x)^2) =
       fun x : E => (diffQuot k (-h) g x)^2 := by
     funext x
-    unfold DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+    unfold DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
     rfl
   rw [h_v_test_eq]
   have h_lhs : ∫ x, (diffQuot k (-h) g x)^2 ∂(volume : Measure E) ≤
@@ -1203,7 +1200,7 @@ theorem c_term_bound
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : E → ℝ}, ContDiff ℝ (⊤ : ℕ∞) u →
       ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
       |∫ x in Ω, B.c x * u x *
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x| ≤
         ε * ∫ x, (η x)^2 *
             ∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
@@ -1226,13 +1223,13 @@ theorem c_term_bound
   intro u hu h hh hh_le
   have h_thick_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω' := hh_support_in_Ω' hh_le
   set v_test : E → ℝ :=
-    DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+    DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
       k h η u with hv_test_def
   have h_v_test_support : tsupport v_test ⊆ Ω' :=
     nirenbergTestFunction_tsupport_subset_of_thickening hh_support_in_Ω' k hh_le
   have h_v_test_in_Ω : tsupport v_test ⊆ Ω := fun x hx =>
     hΩ'_closure (subset_closure (h_v_test_support hx))
-  have h_v_test_cont : Continuous v_test := (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.contDiff_nirenbergTestFunction hη hu k hh).continuous
+  have h_v_test_cont : Continuous v_test := (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.contDiff_nirenbergTestFunction hη hu k hh).continuous
   have h_v_test_support_cmp : HasCompactSupport v_test :=
     hasCompactSupport_v_test (d := d) hη_support k h
   have h_c_cont : Continuous B.c := B.continuous_c
@@ -1508,7 +1505,7 @@ theorem f_term_bound
       ∀ {u : E → ℝ}, ContDiff ℝ (⊤ : ℕ∞) u →
       ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
       |∫ x in Ω, f x *
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x| ≤
         ε * ∫ x, (η x)^2 *
             ∑ i : Fin d, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
@@ -1529,11 +1526,11 @@ theorem f_term_bound
   intro f hf_l2_local u hu h hh hh_le
   have h_thick_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω' := hh_support_in_Ω' hh_le
   set v_test : E → ℝ :=
-    DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+    DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
       k h η u with hv_test_def
   have h_v_test_support : tsupport v_test ⊆ Ω' :=
     nirenbergTestFunction_tsupport_subset_of_thickening hh_support_in_Ω' k hh_le
-  have h_v_test_cont : Continuous v_test := (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.contDiff_nirenbergTestFunction hη hu k hh).continuous
+  have h_v_test_cont : Continuous v_test := (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.contDiff_nirenbergTestFunction hη hu k hh).continuous
   have h_v_test_support_cmp : HasCompactSupport v_test :=
     hasCompactSupport_v_test (d := d) hη_support k h
   have h_v_test_zero_outside : ∀ x ∉ Ω, v_test x = 0 := fun x hx =>
@@ -1861,10 +1858,10 @@ theorem nirenberg_master_inequality_after_young
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x
             ∂(volume : Measure E)| +
           |∫ x in Ω, f x *
-              DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+              DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
                 k h η u x| +
           |∫ x in Ω, B.c x * u x *
-              DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+              DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
                 k h η u x| ≤
         (ε_effective * I + C1 * G) + (ε_effective * I + C2 * G) + (C3 * G) +
           (ε_effective * I + Cf * (G + F)) + (ε_effective * I + Cc * (G + U)) := by
@@ -1936,4 +1933,4 @@ theorem nirenberg_master_inequality_after_young
   have h_C_dist : C * (G + U + F) = C * G + C * U + C * F := by ring
   linarith
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality

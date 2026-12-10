@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Incidence
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.Homology
 
 variable {E : Type*}
 
@@ -232,15 +232,15 @@ private theorem sum_simplexBoundaryCoefficient_mul_comp_eq_zero
       tauto
     _ = 0 := sum_doubleFaceTerm_eq_zero r s u
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.Homology
 
-namespace DifferentialGeometry.Topology.SimplicialComplex
+namespace DifferentialGeometry.Topology.Homology
 
 noncomputable def orderedBoundary {A V : Type*} [AddCommGroup A] [LinearOrder V]
     (K : PreAbstractSimplicialComplex V) [Finite K.faces] (n : ℕ)
     (c : Finset V → A) (t : Finset V) : A :=
-  ∑ s ∈ facesOfCard K (n + 1),
-    (DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+  ∑ s ∈ DifferentialGeometry.Topology.SimplicialComplex.facesOfCard K (n + 1),
+    (DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
       (E := V) (inferInstance : LinearOrder V) s t) • c s
 
 theorem orderedBoundary_boundary {A V : Type*} [AddCommGroup A] [LinearOrder V]
@@ -254,50 +254,50 @@ theorem orderedBoundary_boundary {A V : Type*} [AddCommGroup A] [LinearOrder V]
   rw [Finset.sum_comm]
   apply Finset.sum_eq_zero
   intro s hs
-  obtain ⟨hsK, hscard⟩ := (mem_facesOfCard K).mp hs
+  obtain ⟨hsK, hscard⟩ := (DifferentialGeometry.Topology.SimplicialComplex.mem_facesOfCard K).mp hs
   calc
-    (∑ t ∈ facesOfCard K (n + 1),
-        (DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+    (∑ t ∈ DifferentialGeometry.Topology.SimplicialComplex.facesOfCard K (n + 1),
+        (DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
           (E := V) (inferInstance : LinearOrder V) t u) •
-          ((DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+          ((DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
             (E := V) (inferInstance : LinearOrder V) s t) • c s)) =
-        ∑ t ∈ facesOfCard K (n + 1),
-          ((DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+        ∑ t ∈ DifferentialGeometry.Topology.SimplicialComplex.facesOfCard K (n + 1),
+          ((DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
             (E := V) (inferInstance : LinearOrder V) t u) *
-            (DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+            (DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
               (E := V) (inferInstance : LinearOrder V) s t)) • c s := by
       apply Finset.sum_congr rfl
       intro t ht
       rw [smul_smul]
-    _ = (∑ t ∈ facesOfCard K (n + 1),
-          (DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+    _ = (∑ t ∈ DifferentialGeometry.Topology.SimplicialComplex.facesOfCard K (n + 1),
+          (DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
             (E := V) (inferInstance : LinearOrder V) t u) *
-            (DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+            (DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
               (E := V) (inferInstance : LinearOrder V) s t)) • c s := by
       rw [Finset.sum_smul]
     _ = 0 := by
       have hzero :
-          (∑ t ∈ facesOfCard K (n + 1),
-            DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+          (∑ t ∈ DifferentialGeometry.Topology.SimplicialComplex.facesOfCard K (n + 1),
+            DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
               (E := V) (inferInstance : LinearOrder V) s t *
-              DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+              DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
                 (E := V) (inferInstance : LinearOrder V) t u) = 0 :=
-        DifferentialGeometry.Topology.PiecewiseLinear.sum_simplexBoundaryCoefficient_mul_comp_eq_zero
+        DifferentialGeometry.Topology.Homology.sum_simplexBoundaryCoefficient_mul_comp_eq_zero
           (inferInstance : LinearOrder V) K hsK hscard (u := u)
       rw [show
-        (∑ t ∈ facesOfCard K (n + 1),
-          DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+        (∑ t ∈ DifferentialGeometry.Topology.SimplicialComplex.facesOfCard K (n + 1),
+          DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
             (E := V) (inferInstance : LinearOrder V) t u *
-            DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+            DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
               (E := V) (inferInstance : LinearOrder V) s t) =
-        (∑ t ∈ facesOfCard K (n + 1),
-          DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+        (∑ t ∈ DifferentialGeometry.Topology.SimplicialComplex.facesOfCard K (n + 1),
+          DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
             (E := V) (inferInstance : LinearOrder V) s t *
-            DifferentialGeometry.Topology.PiecewiseLinear.simplexBoundaryCoefficient
+            DifferentialGeometry.Topology.Homology.simplexBoundaryCoefficient
               (E := V) (inferInstance : LinearOrder V) t u) by
         apply Finset.sum_congr rfl
         intro t ht
         ring]
       rw [hzero, zero_smul]
 
-end DifferentialGeometry.Topology.SimplicialComplex
+end DifferentialGeometry.Topology.Homology

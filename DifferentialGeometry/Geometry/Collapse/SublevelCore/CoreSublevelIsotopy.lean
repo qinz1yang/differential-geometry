@@ -57,15 +57,13 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Metric.Comparison
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private lemma one_mem_Ioo_oneEighth_three : (1 : ℝ) ∈ Ioo (1 / 8 : ℝ) 3 :=
   ⟨by norm_num1, by norm_num1⟩
@@ -118,7 +116,7 @@ theorem exists_core_sublevel_isotopy_with_regular_boundary {N : Type*} [Topologi
     (hZB : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
       √(g.inner x (modelPushedField j V x) (modelPushedField j V x)) ≤ B)
     (hdir : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
-      ∀ u ∈ inwardMinimizingDirections (I := I) g hEnorm (j n) x,
+      ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm (j n) x,
         g.inner x (modelPushedField j V x) u ≤ -α)
     (hmargin : ε * B < α) :
     ∃ Hs : ℝ → Diffeomorph I I M M ∞,
@@ -180,7 +178,7 @@ theorem exists_core_sublevel_isotopy_of_source_collar {N : Type*} [TopologicalSp
     (hWcO : Wc ⊆ (j : N → M) '' (O ∩ j.source)) (hpWc : j n ∉ Wc)
     {α B : ℝ}
     (hZB : ∀ x ∈ Wc, √(g.inner x (modelPushedField j V x) (modelPushedField j V x)) ≤ B)
-    (hdir : ∀ x ∈ Wc, ∀ u ∈ inwardMinimizingDirections (I := I) g hEnorm (j n) x,
+    (hdir : ∀ x ∈ Wc, ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm (j n) x,
       g.inner x (modelPushedField j V x) u ≤ -α)
     (hmargin : ε * B < α) :
     ∃ Hs : ℝ → Diffeomorph I I M M ∞,
@@ -260,13 +258,13 @@ theorem eventually_exists_core_sublevel_representation
     (hdef : ∀ q ∈ frontier D, ∃ L : Set N, IsOpen L ∧ q ∈ L ∧ ∃ f : N → ℝ,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ D ∩ L = {x | f x ≤ 0} ∩ L ∧
         0 < mvfderiv (I := I) f q (V q))
-    (hneg : ∀ q ∈ frontier D, ∀ v ∈ inwardMinimizingDirections g hNorm (n : N) q,
+    (hneg : ∀ q ∈ frontier D, ∀ v ∈ Comparison.Soul.inwardMinimizingDirections g hNorm (n : N) q,
       g.inner q (V q) v < 0) :
     ∃ α B : ℝ, 0 < α ∧ 0 < B ∧ ∃ W : Set N, IsOpen W ∧ frontier D ⊆ W ∧
       (∀ᶠ i in atTop, ∀ q ∈ (Subtype.val ⁻¹' W : Set U),
         √((gSeq i).inner (j i q) (mfderiv I I (j i : U → M i) q (V q))
             (mfderiv I I (j i : U → M i) q (V q))) ≤ 2 * B ∧
-        ∀ w ∈ inwardMinimizingDirections (gSeq i) (hSeqNorm i) (j i n) (j i q),
+        ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (gSeq i) (hSeqNorm i) (j i n) (j i q),
           (gSeq i).inner (j i q) (mfderiv I I (j i : U → M i) q (V q)) w ≤ -α) ∧
       ∀ ε : ℝ≥0, (ε : ℝ) < 1 → (ε : ℝ) * (2 * B) < α →
       ∀ (η : ∀ i, M i → ℝ) (e : ℕ → ℝ),

@@ -42,16 +42,16 @@ open DifferentialGeometry.Topology (BallChart)
 open DifferentialGeometry.Topology.Manifold
   (exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset)
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
-private def modelBasisOrientation (x : ThreeSpace) :
-    Orientation ℝ (TangentSpace ThreeModel x) (Fin 3) :=
+private def modelBasisOrientation (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+    Orientation ℝ (TangentSpace Background.ThreeModel x) (Fin 3) :=
   ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.map
     (NormedSpace.fromTangentSpace x).symm.toLinearEquiv).orientation
 
-private theorem modelBasisOrientation_eq (x y : ThreeSpace) :
+private theorem modelBasisOrientation_eq (x y : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
     modelBasisOrientation x = modelBasisOrientation y := by
   have hx : modelBasisOrientation x =
       ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis).orientation := by
@@ -63,13 +63,13 @@ private theorem modelBasisOrientation_eq (x y : ThreeSpace) :
     congr 1
   rw [hx, hy]
 
-theorem OrientedBallEmbedding.transition_fderiv_det_pos {U : Type u} [TopologicalSpace U]
-    [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    {o : ManifoldOrientation ThreeModel U 3} (b b' : OrientedBallEmbedding U o)
+theorem Reconstruction.OrientedBallEmbedding.transition_fderiv_det_pos {U : Type u} [TopologicalSpace U]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U] [IsManifold Background.ThreeModel ∞ U]
+    {o : ManifoldOrientation Background.ThreeModel U 3} (b b' : OrientedBallEmbedding U o)
     (h0t : b.chart 0 ∈ b'.chart.target) :
-    0 < (fderiv ℝ (fun x : ThreeSpace => b'.chart.symm (b.chart x)) 0).det := by
+    0 < (fderiv ℝ (fun x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => b'.chart.symm (b.chart x)) 0).det := by
   refine DifferentialGeometry.Topology.Manifold.det_fderiv_symm_comp_pos
-    (E := ThreeSpace) (M := U) (n := 3) o (modelBasisOrientation 0)
+    (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (M := U) (n := 3) o (modelBasisOrientation 0)
     (Φ := b.chart) (Ψ := b'.chart) ?_ ?_ ?_
   · intro x hx
     rw [modelBasisOrientation_eq]
@@ -77,18 +77,18 @@ theorem OrientedBallEmbedding.transition_fderiv_det_pos {U : Type u} [Topologica
   · intro x hx
     rw [modelBasisOrientation_eq]
     exact b'.preserves_orientation x hx
-  · change (0 : ThreeSpace) ∈
+  · change (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈
       (b.chart.toPartialEquiv.trans b'.chart.symm.toPartialEquiv).source
     rw [PartialEquiv.trans_source]
     exact ⟨b.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num)), h0t⟩
 
-theorem OrientedBallEmbedding.transition_fderiv_det_pos_self {U : Type u} [TopologicalSpace U]
-    [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    {o : ManifoldOrientation ThreeModel U 3} (b : OrientedBallEmbedding U o) :
-    0 < (fderiv ℝ (fun x : ThreeSpace => b.chart.symm (b.chart x)) 0).det :=
+theorem Reconstruction.OrientedBallEmbedding.transition_fderiv_det_pos_self {U : Type u} [TopologicalSpace U]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U] [IsManifold Background.ThreeModel ∞ U]
+    {o : ManifoldOrientation Background.ThreeModel U 3} (b : OrientedBallEmbedding U o) :
+    0 < (fderiv ℝ (fun x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => b.chart.symm (b.chart x)) 0).det :=
   b.transition_fderiv_det_pos b (by
-    have h0 : (0 : ThreeSpace) ∈ b.chart.source :=
+    have h0 : (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ b.chart.source :=
       b.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
     simpa using PartialEquiv.map_source b.chart.toPartialEquiv h0)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold

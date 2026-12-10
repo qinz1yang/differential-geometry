@@ -155,7 +155,7 @@ theorem exists_uniform_intrinsic_boundary_dyadic_limsup_energy_bound
   have henergy (n : ℕ) : riemannianDiskEnergy g (u n) ≤ B :=
     (hB₀ (mem_range_self n)).trans (le_max_right _ _)
   let ζ : ℝ → Circle := fun d => Circle.exp (2 * Real.pi * d)
-  let v : ℝ → ℕ → C(closedDisk, M) := fun d n => rotatedDiskMap (u n) (ζ d)
+  let v : ℝ → ℕ → C(closedDisk, M) := fun d n => MinimalSurface.Plateau.Energy.rotatedDiskMap (u n) (ζ d)
   let Ψ : ℝ → ℕ → CircleDeg1Lift := fun d n =>
     ψ n * (CircleDeg1Lift.translate (Multiplicative.ofAdd d) : CircleDeg1Lift)
   have hΨcont (d : ℝ) (n : ℕ) : Continuous (Ψ d n) :=
@@ -165,7 +165,7 @@ theorem exists_uniform_intrinsic_boundary_dyadic_limsup_energy_bound
     riemannian_lipschitz_rotatedDiskMap g (hL n) (ζ d) x y
   have hvtrace (d : ℝ) (n : ℕ) (t : ℝ) :
       v d n (diskBoundary (t : loopCircle)) = γ ((Ψ d n t : ℝ) : loopCircle) :=
-    rotatedDiskMap_trace_lift (u n) γ (ψ n) (htrace n) d t
+    MinimalSurface.Plateau.Energy.rotatedDiskMap_trace_lift (u n) γ (ψ n) (htrace n) d t
   have hvtotal (d : ℝ) (n : ℕ) :
       riemannianDiskEnergy g (v d n) = riemannianDiskEnergy g (u n) :=
     integral_diskMapEnergyDensity_rotatedDiskMap g (u n) (ζ d)

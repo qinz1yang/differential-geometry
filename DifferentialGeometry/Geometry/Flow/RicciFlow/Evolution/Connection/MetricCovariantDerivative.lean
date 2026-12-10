@@ -31,8 +31,8 @@ variable {u : Set M}
 omit [NeZero (Module.finrank ℝ E)] [Fintype Idx] [DecidableEq Idx] in
 omit [SigmaCompactSpace M] in
 theorem metricFrameComp_fixedBaseSwap_of_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (a b : Idx)
@@ -59,8 +59,8 @@ theorem metricFrameComp_fixedBaseSwap_of_solution
 omit [NeZero (Module.finrank ℝ E)] [Fintype Idx] [DecidableEq Idx] in
 omit [SigmaCompactSpace M] in
 theorem metricCovDerivDeriv_of_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hSmooth : ∀ a b : Idx, ∀ t, t ∈ D.regular -> ∀ x : M, x ∈ u ->
@@ -88,14 +88,14 @@ theorem metricCovDerivDeriv_of_solution
   have hval :
       mvfderiv (I := I)
             (fun y : M => -2 * ricciCompInFrame (I := I) S frame (t : Real) y a b) x (frame d x) -
-          (-2 : Real) * RicciAtFamily.toTensorField (I := I) S.ricciAt (t : Real) x
+          (-2 : Real) * DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := I) S.ricciAt (t : Real) x
             ((S.connection (t : Real) (frame a) x) (frame d x)) (frame b x) -
-          (-2 : Real) * RicciAtFamily.toTensorField (I := I) S.ricciAt (t : Real) x
+          (-2 : Real) * DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := I) S.ricciAt (t : Real) x
             (frame a x) ((S.connection (t : Real) (frame b) x) (frame d x)) =
         (-2 : Real) * ricciCovDerivCompInFrame (I := I) S frame (t : Real) x d a b := by
     rw [mvfderiv_const_mul (I := I) (-2 : Real)
       (hFtdiff a b (t : Real) t.2 x hx)]
-    simp only [ricciCovDerivCompInFrame, RicciAtFamily.toTensorField_apply,
+    simp only [ricciCovDerivCompInFrame, DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField_apply,
       smul_apply, smul_eq_mul]
     ring
   change HasDerivWithinAt
@@ -105,8 +105,8 @@ theorem metricCovDerivDeriv_of_solution
   exact hval ▸ hcomb
 
 def connectionVariationDataOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hSmooth : ∀ a b : Idx, ∀ t, t ∈ D.regular -> ∀ x : M, x ∈ u ->
@@ -131,8 +131,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem christoffelEvolution_of_solution
     [DecidableEq Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (gInvDt : Real -> M -> Idx -> Idx -> Real)

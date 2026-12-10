@@ -11,16 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -41,7 +39,7 @@ def slimOrZeroTags : Finset (BlockTag L Z) :=
 
 theorem cgpProjMap_apply_of_notMem {t : Finset (BlockTag L Z)} {a : BlockTag L Z}
     (ha : a ∉ t) (p : X) : DifferentialGeometry.Geometry.Collapse.projectedGlobalMap L Z t p a = 0 := by
-  simp only [DifferentialGeometry.Geometry.Collapse.projectedGlobalMap, blockRestrict_apply, ha, ite_false]
+  simp only [DifferentialGeometry.Geometry.Collapse.projectedGlobalMap, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ha, ite_false]
 
 theorem slimTag_mem_slimOrZeroTags (j : L.slim.finite_centres.toFinset) :
     (.inr (.inl j) : BlockTag L Z) ∈ slimOrZeroTags L Z := by

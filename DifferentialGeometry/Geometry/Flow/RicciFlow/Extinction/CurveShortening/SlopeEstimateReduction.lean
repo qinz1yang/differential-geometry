@@ -11,21 +11,20 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 def curveShorteningTotalCurvatureSlope (B : RicciBackground (I := I) (M := M) D a b) : Prop :=
-  ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve M,
+  ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
     c.IsSolutionOn B.family.metric lambda (Icc a b) →
     ContinuousOn (fun t => c.totalCurvature B.family.metric lambda t +
       c.length B.family.metric lambda t) (Icc a b) ∧
@@ -55,7 +54,7 @@ theorem curveShorteningTotalCurvatureBound_of_slope
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem totalCurvature_add_length_le_exp_at_left_endpoint
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (c : ProductCurve M) :
+    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) :
     c.totalCurvature B.family.metric lambda a + c.length B.family.metric lambda a ≤
       Real.exp ((B.C + B.B₀) * (a - a)) *
         (c.totalCurvature B.family.metric lambda a + c.length B.family.metric lambda a) := by
@@ -63,7 +62,7 @@ theorem totalCurvature_add_length_le_exp_at_left_endpoint
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem totalCurvature_add_length_le_of_curvature_zero
-    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (c : ProductCurve M)
+    (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M)
     (hlength : ∀ t ∈ Icc a b, c.length B.family.metric lambda t ≤
       Real.exp (B.B₀ * (t - a)) * c.length B.family.metric lambda a)
     (hcurv : ∀ t ∈ Icc a b, c.totalCurvature B.family.metric lambda t = 0) :
@@ -75,7 +74,7 @@ theorem totalCurvature_add_length_le_of_curvature_zero
     rw [RicciBackground.C]
     nlinarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hLnn : ∀ t, 0 ≤ c.length B.family.metric lambda t :=
-    fun t => ProductCurve.length_nonneg B.family.metric lambda t c
+    fun t => DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length_nonneg B.family.metric lambda t c
   intro t ht
   have hexp : Real.exp (B.B₀ * (t - a)) ≤ Real.exp ((B.C + B.B₀) * (t - a)) := by
     rw [Real.exp_le_exp]
@@ -97,13 +96,13 @@ theorem totalCurvature_add_length_le_of_curvature_zero
 def curveShorteningLeastAreaIntegratedBound
     (B : RicciBackground (I := I) (M := M) D a b) : Prop :=
   ∀ (γ : ℝ → ContinuousFreeLoop M),
-    (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) →
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) →
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) →
+    ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) →
     ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-      loopFamilyLeastArea B.family.metric γ t ≤
+      DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤
         Real.exp (2 * B.B₀ * (t - s)) *
-          (loopFamilyLeastArea B.family.metric γ s +
-            ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v)
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s +
+            ∫ v in s..t, (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v)
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem curveShorteningLeastAreaIntegratedBound_of_slope
@@ -119,17 +118,17 @@ theorem curveShorteningLeastAreaSlope_of_integratedBound
     curveShorteningLeastAreaSlope (I := I) (M := M) B := by
   intro γ hγ hcont t ht ε hε
   have hJnn : ∀ v ∈ Icc a b,
-      0 ≤ (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v :=
-    fun v _ => CurveMap.sweptDensity_nonneg (curveOfLoopFamily γ) B.family.metric (Icc a b) v
+      0 ≤ (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v :=
+    fun v _ => DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.sweptDensity_nonneg (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ) B.family.metric (Icc a b) v
   have hint : ∀ s ∈ Icc a b, ∀ u ∈ Icc s b,
-      loopFamilyLeastArea B.family.metric γ u ≤
+      DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ u ≤
         Real.exp (2 * B.B₀ * (u - s)) *
-          (loopFamilyLeastArea B.family.metric γ s +
-            ∫ v in s..u, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) :=
+          (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s +
+            ∫ v in s..u, (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) :=
     fun s hs u hu => h γ hγ hcont s hs u hu
   exact DifferentialGeometry.Analysis.right_slope_le_of_exp_integral_bound
-    (fun u => loopFamilyLeastArea B.family.metric γ u)
-    (fun v => (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v)
+    (fun u => DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ u)
+    (fun v => (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v)
     (k := 2 * B.B₀) (mul_nonneg (by norm_num) B.B₀_nonneg) hJnn
     (continuousOn_sweptDensity B γ hγ) hint ht hε
 
@@ -147,9 +146,9 @@ theorem curveShorteningLeastAreaSlope_of_subsingleton [Subsingleton M]
     curveShorteningLeastAreaSlope (I := I) (M := M) B := by
   intro γ hγ hcont t ht ε hε
   refine ⟨1, one_pos, fun h hh hb => ?_⟩
-  rw [loopFamilyLeastArea_eq_zero_of_subsingleton B.family.metric γ (t + h),
-    loopFamilyLeastArea_eq_zero_of_subsingleton B.family.metric γ t,
-    sweptDensity_eq_zero_of_subsingleton B.family.metric γ (Icc a b) t]
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.loopFamilyLeastArea_eq_zero_of_subsingleton B.family.metric γ (t + h),
+    DifferentialGeometry.Geometry.Flow.CurveShortening.loopFamilyLeastArea_eq_zero_of_subsingleton B.family.metric γ t,
+    DifferentialGeometry.Geometry.Flow.CurveShortening.sweptDensity_eq_zero_of_subsingleton B.family.metric γ (Icc a b) t]
   simp only [sub_self, zero_div, mul_zero, zero_add]
   linarith [hε]
 

@@ -8,21 +8,19 @@ public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public section
 
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
 open Set
-open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -33,13 +31,13 @@ theorem riemannianEDistOf_isometry (H H' : FiniteVolumeHyperbolicModel.{u})
     riemannianEDistOf H'.metric (e p) (e q) = riemannianEDistOf H.metric p q := by
   set Φ := isoDiffeo e he he'
   have hinner : ∀ (x : H.Carrier) (v w : TangentSpace (𝓡 3) x),
-      (Diffeomorph.pullbackMetricCross H'.metric Φ).inner x v w = H.metric.inner x v w := by
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross H'.metric Φ).inner x v w = H.metric.inner x v w := by
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     have h := congrArg (fun L => L v w) (hiso x)
     simp only [localPullInner_apply] at h
     exact h
-  have hmetric : Diffeomorph.pullbackMetricCross H'.metric Φ = H.metric := by
+  have hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross H'.metric Φ = H.metric := by
     ext x v w
     exact hinner x v w
   have h1 := riemannianEDistOf_pullbackMetricCross H'.metric Φ p q
@@ -137,4 +135,4 @@ theorem exists_isometric_equivalence_close_on_compact
     hOR.trans ((riemannianBallOf_mono H.metric o (by linarith)).trans (hball2.trans hU))
   exact ⟨e, he, he', hiso, he'.comp_contMDiffOn (hf.mono hOU), h1, h2, h3, h4, h5, h6⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

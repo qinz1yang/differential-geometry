@@ -6,14 +6,14 @@ public section
 
 open Set Function Filter Manifold Topology
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.Boundary
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 theorem extChartAt_boundary_eq_proj (p q : BoundaryManifold I M)
     (hq : (q : M) ∈ (chartAt H (p : M)).source) :
@@ -35,7 +35,7 @@ theorem contMDiffWithinAt_boundary_iff {k : ℕ∞ω} (hk : k ≤ ∞)
       ContMDiffWithinAt J I k (fun y => (f y : M)) s x := by
   constructor
   · intro h
-    exact ((boundaryInclusion_contMDiff (I := I) (M := M)).of_le hk).contMDiffAt.comp_contMDiffWithinAt x h
+    exact ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).of_le hk).contMDiffAt.comp_contMDiffWithinAt x h
   · intro h
     apply contMDiffWithinAt_iff_target.mpr
     refine ⟨IsInducing.subtypeVal.continuousWithinAt_iff.mpr h.continuousWithinAt, ?_⟩

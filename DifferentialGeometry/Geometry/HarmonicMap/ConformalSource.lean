@@ -13,7 +13,7 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open Riemannian.Geodesic Riemannian.AlongCurve Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -67,10 +67,10 @@ private theorem christoffel_trace_mul (g : SmoothRiemannianMetric I M) (a : M)
       chartChristoffelContraction g a (D Complex.I) (D Complex.I) x) := by
   let B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] E := LinearMap.mk₂ ℝ
     (fun v w => chartChristoffelContraction g a (D v) (D w) x)
-    (by intros; rw [map_add, ChartChristoffel.contraction_add_left])
-    (by intros; rw [map_smul, ChartChristoffel.contraction_smul_left])
-    (by intros; rw [map_add, ChartChristoffel.contraction_add_right])
-    (by intros; rw [map_smul, ChartChristoffel.contraction_smul_right])
+    (by intros; rw [map_add, Connection.ParallelTransport.contraction_add_left])
+    (by intros; rw [map_smul, Connection.ParallelTransport.contraction_smul_left])
+    (by intros; rw [map_add, Connection.ParallelTransport.contraction_add_right])
+    (by intros; rw [map_smul, Connection.ParallelTransport.contraction_smul_right])
   exact Analysis.bilinear_trace_complex_eq_normSq_smul B d
 
 theorem planarTension_comp_holomorphic [I.Boundaryless]

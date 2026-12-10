@@ -12,9 +12,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH uP
@@ -25,10 +23,10 @@ variable {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
   [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-  {D : Fin (n + 1) → RealTimeInterval}
+  {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
 
 theorem hasDerivAt_finiteJointAction_line
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I (8 : ℕ) (f i))
@@ -48,16 +46,16 @@ theorem hasDerivAt_finiteJointAction_line
     (hvelocity : ∀ i : Fin n,
       (mfderiv I I (Phi i : M i.castSucc → M i.succ)
         (f i.castSucc (0, b i.castSucc))
-        (lVelocity (I := I) (fun r => f i.castSucc (0, r)) (b i.castSucc)) : E) =
-          lVelocity (I := I) (fun r => f i.succ (0, r)) (a i.succ))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f i.castSucc (0, r)) (b i.castSucc)) : E) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f i.succ (0, r)) (a i.succ))
     (p : M 0)
     (hfirst : (fun z => f 0 (z, a 0)) =ᶠ[𝓝 (0 : P)] fun _ => p)
     (ξ : P) :
     HasDerivAt (fun u : ℝ => finiteJointAction S T f a b (u • ξ, b (Fin.last n)))
       (((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2)).inner
         (f (Fin.last n) (0, b (Fin.last n)))
-        (lVelocity (I := I) (fun u => f (Fin.last n) (u • ξ, b (Fin.last n))) 0)
-        (lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) (b (Fin.last n)))) 0 := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f (Fin.last n) (u • ξ, b (Fin.last n))) 0)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) (b (Fin.last n)))) 0 := by
   let beta : (i : Fin (n + 1)) → ℝ → ℝ → M i := fun i u r => f i (u • ξ, r)
   have hbeta (i : Fin (n + 1)) : IsSmoothVariation (I := I) (beta i) :=
     (hf i).comp ((contMDiff_fst.smul contMDiff_const).prodMk contMDiff_snd)
@@ -73,8 +71,8 @@ theorem hasDerivAt_finiteJointAction_line
     hline.eventually hjoin
   let pair (i : Fin (n + 1)) (r : ℝ) :=
     ((S i).metric (T - r ^ 2)).inner (beta i 0 r)
-      (lVelocity (I := I) (fun u => beta i u r) 0)
-      (lVelocity (I := I) (beta i 0) r)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => beta i u r) 0)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (beta i 0) r)
   have hmatch (i : Fin n) : pair i.castSucc (b i.castSucc) = pair i.succ (a i.succ) := by
     let left : ℝ → M i.castSucc := fun u => beta i.castSucc u (b i.castSucc)
     let right : ℝ → M i.succ := fun u => beta i.succ u (a i.succ)
@@ -86,29 +84,29 @@ theorem hasDerivAt_finiteJointAction_line
     have hl : MDifferentiableAt 𝓘(ℝ, ℝ) I left 0 :=
       (((hbeta i.castSucc : ContMDiff _ _ (8 : ℕ) _).comp
         (contMDiff_id.prodMk contMDiff_const)).contMDiffAt).mdifferentiableAt (by norm_num)
-    have hvar : (lVelocity (I := I) right 0 : E) =
+    have hvar : (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) right 0 : E) =
         mfderiv I I (Phi i : M i.castSucc → M i.succ) (left 0)
-          (lVelocity (I := I) left 0) := by
-      unfold lVelocity
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) left 0) := by
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       rw [heq.mfderiv_eq,
         mfderiv_comp 0 ((Phi i).mdifferentiableAt (by simp) hj.self_of_nhds.1) hl]
       rfl
     have hvel : (mfderiv I I (Phi i : M i.castSucc → M i.succ) (left 0)
-        (lVelocity (I := I) (beta i.castSucc 0) (b i.castSucc)) : E) =
-          lVelocity (I := I) (beta i.succ 0) (a i.succ) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (beta i.castSucc 0) (b i.castSucc)) : E) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (beta i.succ 0) (a i.succ) := by
       simp only [left, beta]
       rw [zero_smul]
       exact hvelocity i
     change ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner (left 0)
-        (lVelocity (I := I) left 0) (lVelocity (I := I) (beta i.castSucc 0) (b i.castSucc)) =
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) left 0) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (beta i.castSucc 0) (b i.castSucc)) =
       ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (right 0)
-        (lVelocity (I := I) right 0) (lVelocity (I := I) (beta i.succ 0) (a i.succ))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) right 0) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (beta i.succ 0) (a i.succ))
     rw [hmetric i (left 0) hj.self_of_nhds.1, hvel, hpoint, hvar]
     rfl
   have hfirstBeta : (fun u => beta 0 u (a 0)) =ᶠ[𝓝 (0 : ℝ)] fun _ => p :=
     hfirst.comp_tendsto hline
-  have hfirstVel : lVelocity (I := I) (fun u => beta 0 u (a 0)) 0 = 0 := by
-    unfold lVelocity
+  have hfirstVel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => beta 0 u (a 0)) 0 = 0 := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hfirstBeta.mfderiv_eq, mfderiv_const]
     rfl
   have hfirstPair : pair 0 (a 0) = 0 := by
@@ -121,9 +119,9 @@ theorem hasDerivAt_finiteJointAction_line
     ring
   have hEuler (i : Fin (n + 1)) :
       (∫ r in (a i)..(b i), lRegularizedEulerPair (S i) T (beta i 0) r
-        (lVelocity (I := I) (fun u => beta i u r) 0)) = 0 := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => beta i u r) 0)) = 0 := by
     have heq : (∫ r in (a i)..(b i), lRegularizedEulerPair (S i) T (beta i 0) r
-        (lVelocity (I := I) (fun u => beta i u r) 0)) = ∫ _r in (a i)..(b i), (0 : ℝ) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => beta i u r) 0)) = ∫ _r in (a i)..(b i), (0 : ℝ) := by
       apply intervalIntegral.integral_congr
       intro r hr
       simp only [lRegularizedEulerPair, (hgeoBeta i r hr).2.2.2, sub_self, map_zero]
@@ -149,7 +147,7 @@ theorem hasDerivAt_finiteJointAction_line
   exact h
 
 theorem hasFDerivAt_finiteJointAction
-    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I (8 : ℕ) (f i))
@@ -169,8 +167,8 @@ theorem hasFDerivAt_finiteJointAction
     (hvelocity : ∀ i : Fin n,
       (mfderiv I I (Phi i : M i.castSucc → M i.succ)
         (f i.castSucc (0, b i.castSucc))
-        (lVelocity (I := I) (fun r => f i.castSucc (0, r)) (b i.castSucc)) : E) =
-          lVelocity (I := I) (fun r => f i.succ (0, r)) (a i.succ))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f i.castSucc (0, r)) (b i.castSucc)) : E) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f i.succ (0, r)) (a i.succ))
     (p : M 0)
     (hfirst : (fun z => f 0 (z, a 0)) =ᶠ[𝓝 (0 : P)] fun _ => p)
     (K : Fin (n + 1) → Set ℝ) (hK : ∀ i, IsOpen (K i))
@@ -180,7 +178,7 @@ theorem hasFDerivAt_finiteJointAction
     HasFDerivAt (finiteJointAction S T f a b)
       (((((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2)).inner
         (f (Fin.last n) (0, b (Fin.last n)))
-        (lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) (b (Fin.last n)))).comp
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) (b (Fin.last n)))).comp
         (mfderiv 𝓘(ℝ, P) I (fun z => f (Fin.last n) (z, b (Fin.last n))) 0)).comp
           (ContinuousLinearMap.fst ℝ P ℝ) +
         (lRegularizedLagrangian (S (Fin.last n)) T
@@ -191,7 +189,7 @@ theorem hasFDerivAt_finiteJointAction
   let v := b last
   let endMap : P → M last := fun z => f last (z, v)
   let g := (S last).metric (T - v ^ 2)
-  let velocity := lVelocity (I := I) (fun r => f last (0, r)) v
+  let velocity := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => f last (0, r)) v
   let Lsp : P →L[ℝ] ℝ := (g.inner (f last (0, v)) velocity).comp
     (mfderiv 𝓘(ℝ, P) I endMap 0)
   let lag : ℝ → ℝ := lRegularizedLagrangian (S last) T (fun r => f last (0, r))
@@ -212,9 +210,9 @@ theorem hasFDerivAt_finiteJointAction
     have hlineAct : HasDerivAt (fun u : ℝ => Act (u • ξ, v))
         (fderiv ℝ Act (0, v) (ξ, 0)) 0 := by
       exact hbase.comp_hasDerivAt_of_eq 0 hincl (by simp only [zero_smul])
-    have hvelocityLine : lVelocity (I := I) (fun u => f last (u • ξ, v)) 0 =
+    have hvelocityLine : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => f last (u • ξ, v)) 0 =
         mfderiv 𝓘(ℝ, P) I endMap 0 ξ := by
-      unfold lVelocity
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       have hendAt : HasMFDerivAt 𝓘(ℝ, P) I endMap ((0 : ℝ) • ξ)
           (mfderiv 𝓘(ℝ, P) I endMap 0) := by
         rw [zero_smul]

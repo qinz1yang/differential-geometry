@@ -11,16 +11,16 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem curveEnergyDensity_contDiff (g : SmoothRiemannianMetric I M)
     (f : ℝ × ℝ → M) (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ f) :
     ContDiff ℝ ∞ (fun p : ℝ × ℝ => g.inner (f p)
@@ -106,4 +106,4 @@ theorem curveEnergy_contDiffOn_of_smooth_near_strip (g : SmoothRiemannianMetric 
     rfl
   exact ((curveEnergy_contDiff g d hd L).contDiffAt.congr_of_eventuallyEq heqE.symm).contDiffWithinAt
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

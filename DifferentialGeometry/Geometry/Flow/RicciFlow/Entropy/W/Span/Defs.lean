@@ -6,9 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 namespace DifferentialGeometry.RicciFlow.Entropy
 
@@ -31,7 +30,7 @@ local instance instMeasurableSpaceSpanDefs : MeasurableSpace M := borel M
 private local instance instBorelSpaceSpanDefs : BorelSpace M := ⟨rfl⟩
 
 noncomputable def flowW
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t theta : Real) (v : M → Real) : Real :=
   let g := S.metric t
   let f := perelmanPotential (Module.finrank Real E) theta v

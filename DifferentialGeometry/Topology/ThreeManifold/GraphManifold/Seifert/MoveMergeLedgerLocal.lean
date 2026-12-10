@@ -9,8 +9,8 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
-namespace MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
+
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
 theorem sidePiece_pairSide (j : Fin σ.toTorus.pairing.count) (b : Bool) :
@@ -181,7 +181,7 @@ def selectedRestrictDiffeomorph (j : Fin σ.toTorus.pairing.count)
     have heq : T.restrictAlongMap S {j} (σ.selectedInternal j) ∘ e.symm = Subtype.val := by
       funext x
       exact congrArg Subtype.val (e.apply_symm_apply x)
-    have hs : ContMDiffOn (𝓡∂ 3) (NoCuts.carrier Q).model ∞
+    have hs : ContMDiffOn (𝓡∂ 3) (Geometrization.carrier Q).model ∞
         (T.restrictAlongMap S {j} (σ.selectedInternal j) ∘ e.symm) Set.univ := by
       rw [heq]
       exact (T.contMDiff_restrictCarrier_val S hext).contMDiffOn
@@ -212,5 +212,5 @@ def selectedRegionDiffeomorph (j : Fin σ.toTorus.pairing.count)
         T.cutCarrier.kind hk.symm e.symm).mpr e.symm.contMDiff }
   exact d.symm
 
-end MixedStage
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

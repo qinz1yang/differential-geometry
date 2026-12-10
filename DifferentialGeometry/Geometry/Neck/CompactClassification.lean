@@ -13,9 +13,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.DoubleCylinder
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Topology.ThreeManifold.SelfAttachment
   (nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs)
 
 universe u
@@ -24,11 +23,11 @@ theorem exists_spatial_neck_sphereTwoTimesCircle_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [ConnectedSpace M] [CompactSpace M]
-          (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M),
-          DifferentialGeometry.Topology.Manifold.SmoothOrientation Topology.Manifold.ThreeSpaceModel M →
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [ConnectedSpace M] [CompactSpace M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M),
+          DifferentialGeometry.Topology.Manifold.SmoothOrientation DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M →
           (∀ x : M, Nonempty (SpatialNeck g eps x)) →
-          Nonempty (Diffeomorph Topology.Manifold.ThreeSpaceModel ((𝓡 2).prod (𝓡 1)) M
+          Nonempty (Diffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ((𝓡 2).prod (𝓡 1)) M
             DifferentialGeometry.Topology.SphereTwoTimesCircle ∞) := by
   obtain ⟨eta, heta, htubes⟩ := exists_spatial_neck_two_cylinders_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
@@ -54,24 +53,22 @@ theorem exists_spatial_neck_sphereTwoTimesCircle_tolerance :
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Neck
 
 universe u
 
 theorem exists_spatial_neck_standard_factor_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
-      ∀ M : ConnectedClosedOrientedManifold.{u} 3,
+      ∀ M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3,
         ∀ g : SmoothRiemannianMetric (𝓡 3) M.Carrier,
-          (∀ x : M.Carrier, Nonempty (SpatialNeck g eps x)) → isStandardFactor M := by
+          (∀ x : M.Carrier, Nonempty (SpatialNeck g eps x)) → DifferentialGeometry.Topology.isStandardFactor M := by
   obtain ⟨eta, heta, hprod⟩ := exists_spatial_neck_sphereTwoTimesCircle_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M g hall
-  let o : Manifold.SmoothOrientation (𝓡 3) M.Carrier :=
-    Manifold.smoothOrientationOfManifoldOrientation (𝓡 3) (by simpa using M.orientation)
+  let o : DifferentialGeometry.Topology.Manifold.SmoothOrientation (𝓡 3) M.Carrier :=
+    DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation (𝓡 3) (by simpa using M.orientation)
   obtain ⟨D⟩ := hprod eps heps M.Carrier g o hall
-  exact isStandardFactor_of_diffeomorph_sphereTwoTimesCircle M D
+  exact DifferentialGeometry.Topology.isStandardFactor_of_diffeomorph_sphereTwoTimesCircle M D
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Geometry.Neck

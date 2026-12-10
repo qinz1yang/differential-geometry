@@ -18,7 +18,7 @@ universe u
 namespace RetainedCoreHistory
 
 private theorem emptyExtension_restrict_adapter
-    (H : ObservedHistory.{u}) [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
+    (H : EventData.ObservedHistory.{u}) [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
     (B : ℝ) (hB : H.horizon ≤ B)
     (t : Icc (0 : ℝ) H.horizon) :
     ((H.emptyExtension B hB).restrict
@@ -26,9 +26,9 @@ private theorem emptyExtension_restrict_adapter
   let b : Icc (0 : ℝ) (H.emptyExtension B hB).horizon :=
     ⟨H.horizon, H.horizon_nonneg, hB⟩
   have hp := (H.isPrefixOf_emptyExtension B hB).presentation
-  have hs := ObservedHistory.SamePresentation.restrict
+  have hs := EventData.ObservedHistory.SamePresentation.restrict
     ((H.emptyExtension B hB).restrict b) hp t
-  have hr := ObservedHistory.restrict_restrict (H.emptyExtension B hB) b t
+  have hr := EventData.ObservedHistory.restrict_restrict (H.emptyExtension B hB) b t
   exact hr.symm.trans hs
 
 theorem successor_empty_empty
@@ -44,14 +44,14 @@ theorem successor_empty_empty
   have hp : H.toHistory.IsPrefixOf (E₁.restrict
       ⟨(n : ℝ), Nat.cast_nonneg n, by
         change (n : ℝ) ≤ E₁.horizon
-        simp only [E₁, ObservedHistory.emptyExtension_horizon]
+        simp only [E₁, EventData.ObservedHistory.emptyExtension_horizon]
         exact_mod_cast Nat.le_succ n⟩) :=
-    ObservedHistory.IsPrefixOf.restrict_prefix
-      (ObservedHistory.isPrefixOf_emptyExtension _ _ hnext) (by simpa using hn)
-  have hu := ObservedHistory.emptyExtension_unique H.toHistory (n : ℝ) hn
+    EventData.ObservedHistory.IsPrefixOf.restrict_prefix
+      (EventData.ObservedHistory.isPrefixOf_emptyExtension _ _ hnext) (by simpa using hn)
+  have hu := EventData.ObservedHistory.emptyExtension_unique H.toHistory (n : ℝ) hn
     (E₁.restrict ⟨(n : ℝ), Nat.cast_nonneg n, by
       change (n : ℝ) ≤ E₁.horizon
-      simp only [E₁, ObservedHistory.emptyExtension_horizon]
+      simp only [E₁, EventData.ObservedHistory.emptyExtension_horizon]
       exact_mod_cast Nat.le_succ n⟩) hp rfl
   simpa only [RetainedCoreHistory.toHistory_emptyExtension] using hu.symm
 
@@ -85,7 +85,7 @@ theorem successor_restrict_restrict
     ⟨s0.1, s0.2.1, by
       change (n : ℝ) ≤ ((n + 1 : ℕ) : ℝ)
       exact_mod_cast Nat.le_succ n⟩
-  have hr := ObservedHistory.restrict_restrict H.toHistory t s
+  have hr := EventData.ObservedHistory.restrict_restrict H.toHistory t s
   simpa only [RetainedCoreHistory.restrict_toHistory] using hr
 
 end RetainedCoreHistory
@@ -100,7 +100,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 namespace RetainedCoreHistory
-variable {P : OrientedThreeStage.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
 
 def absorbingHistory (H : RetainedCoreHistory.{u})
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier] (n : ℕ) :
@@ -127,18 +127,18 @@ theorem absorbingHistory_horizon (H : RetainedCoreHistory.{u})
   unfold absorbingHistory
   split_ifs <;> rfl
 
-private theorem restrict_samePresentation_of_eq {J K : ObservedHistory.{u}}
+private theorem restrict_samePresentation_of_eq {J K : EventData.ObservedHistory.{u}}
     (h : J = K) (p : Icc (0 : ℝ) J.horizon) (q : Icc (0 : ℝ) K.horizon)
     (hpq : p.1 = q.1) : (J.restrict p).SamePresentation (K.restrict q) := by
   subst K
   have hp : p = q := Subtype.ext hpq
   subst q
-  exact ObservedHistory.SamePresentation.refl _
+  exact EventData.ObservedHistory.SamePresentation.refl _
 
-private theorem samePresentation_of_eq {J K : ObservedHistory.{u}} (h : J = K) :
+private theorem samePresentation_of_eq {J K : EventData.ObservedHistory.{u}} (h : J = K) :
     J.SamePresentation K := by
   subst K
-  exact ObservedHistory.SamePresentation.refl _
+  exact EventData.ObservedHistory.SamePresentation.refl _
 
 theorem absorbingHistory_successor (H : RetainedCoreHistory.{u})
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier] (n : ℕ)
@@ -189,7 +189,7 @@ theorem absorbingHistory_initialMetric_zero (H : RetainedCoreHistory.{u})
   by_cases h : (n : ℝ) < H.horizon
   · rw [absorbingHistory_eq_restrict H n h]
     simp only [RetainedCoreHistory.restrict_toHistory]
-    exact heq_of_eq (ObservedHistory.restrict_initialMetric_zero H.toHistory _)
+    exact heq_of_eq (EventData.ObservedHistory.restrict_initialMetric_zero H.toHistory _)
   · rw [absorbingHistory_eq_emptyExtension H n (le_of_not_gt h)]
     rfl
 
@@ -221,7 +221,7 @@ def absorbingTower {g : P.Metric} (H : RetainedCoreHistory.{u})
 theorem towerExtinct_of_absorbingTower {g : P.Metric} (H : RetainedCoreHistory.{u})
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
     (A : InitialIdentification P g H.toHistory) :
-    towerExtinct (H.absorbingTower A).toObservationTower := by
+    Extinction.Families.towerExtinct (H.absorbingTower A).toObservationTower := by
   apply (ObservationTower.towerExtinct_iff_exists_extinct_level
     (H.absorbingTower A).toObservationTower).mpr
   let n : ℕ := Nat.ceil H.horizon + 1
@@ -233,7 +233,7 @@ theorem towerExtinct_of_absorbingTower {g : P.Metric} (H : RetainedCoreHistory.{
     dsimp [n]
     exact Nat.succ_pos _
   refine ⟨n, hnpos, ?_⟩
-  apply (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation
+  apply (EventData.ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation
     ((H.absorbingTower A).toObservationTower.observe_eq_history n)).mpr
   change (H.absorbingHistory n).toHistory.IsExtinctAtHorizon
   rw [H.absorbingHistory_eq_emptyExtension n hn]

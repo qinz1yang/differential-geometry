@@ -34,15 +34,15 @@ private noncomputable def modelToPlane
 private lemma modelToPlane_measurePreserving
     (hdim : Module.finrank Real E = 2) :
     MeasurePreserving (modelToPlane (E := E) hdim)
-      (DifferentialGeometry.Integral.Measure.modelHaar (E := E)) volume := by
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)) volume := by
   let e := LinearIsometryEquiv.piLpCongrLeft 2 Real Real (finCongr hdim)
   have hfirst : MeasurePreserving (toEuclidean (E := E))
-      (DifferentialGeometry.Integral.Measure.modelHaar (E := E)) volume := by
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)) volume := by
     refine ⟨(toEuclidean (E := E)).continuous.measurable, ?_⟩
-    exact DifferentialGeometry.Integral.Measure.map_toEuclidean_modelHaar_eq_volume
+    exact DifferentialGeometry.Analysis.Integration.Measure.Chart.map_toEuclidean_modelHaar_eq_volume
   refine ⟨(modelToPlane (E := E) hdim).continuous.measurable, ?_⟩
   change Measure.map (e ∘ toEuclidean (E := E))
-      (DifferentialGeometry.Integral.Measure.modelHaar (E := E)) = volume
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)) = volume
   rw [← Measure.map_map
     e.continuous.measurable (toEuclidean (E := E)).continuous.measurable,
     hfirst.map_eq, e.measurePreserving.map_eq]
@@ -51,9 +51,9 @@ private lemma modelToPlane_symm_basis
     (hdim : Module.finrank Real E = 2) (i : Fin 2) :
     (modelToPlane (E := E) hdim).symm
         ((EuclideanSpace.basisFun (Fin 2) Real).toBasis i) =
-      DifferentialGeometry.Tensor.Coordinates.chartModelBasis E ((finCongr hdim).symm i) := by
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E ((finCongr hdim).symm i) := by
   simp [modelToPlane, EuclideanSpace.basisFun_apply,
-    DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis_apply]
 
 end Model
 
@@ -123,9 +123,9 @@ namespace DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -142,7 +142,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private def planeGram (hdim : Module.finrank Real E = 2)
     (g : SmoothRiemannianMetric I M) (p : M) (z : Plane) :
     Matrix (Fin 2) (Fin 2) Real :=
-  fun i j => chartGramOnE (I := I) g p
+  fun i j => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g p
     ((finCongr hdim).symm i) ((finCongr hdim).symm j)
     ((modelToPlane (E := E) hdim).symm z)
 
@@ -167,7 +167,7 @@ private lemma planeGram_posDef (hdim : Module.finrank Real E = 2)
   have hxbase : x ∈ (trivializationAt E (TangentSpace I) p).baseSet := by
     rw [extChartAt_source_eq_chartAt_source (I := I)] at hxsource
     rwa [trivializationAt_baseSet_eq_chartAt_source]
-  have hpos := chartGramMatrix_posDef (I := I) g p hxbase
+  have hpos := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) g p hxbase
   exact hpos.submatrix (finCongr hdim).symm.injective
 
 private lemma planeGradientCoordinates_hasFDerivAt
@@ -297,14 +297,14 @@ private lemma planeGradientCoordinates_at_critical
       mfderiv_scalar_eq_chart_fderiv
         (I := I) p f hpsource hy₀int
           (f.contMDiff.mdifferentiable (by simp) p)
-          (centeredChartTangentBasis (I := I) p j)
+          (Coordinates.Frame.centeredChartTangentBasis (I := I) p j)
     have hzero : mvfderiv (I := I) f p
-        (centeredChartTangentBasis (I := I) p j) = 0 := by
+        (Coordinates.Frame.centeredChartTangentBasis (I := I) p j) = 0 := by
       change (mfderiv I 𝓘(Real, Real) f p)
-        (centeredChartTangentBasis (I := I) p j) = 0
+        (Coordinates.Frame.centeredChartTangentBasis (I := I) p j) = 0
       rw [hcrit]
       rfl
-    rw [hzero, trivToE_self_apply, centeredChartTangentBasis_apply,
+    rw [hzero, trivToE_self_apply, Coordinates.Frame.centeredChartTangentBasis_apply,
       ContinuousLinearEquiv.apply_symm_apply] at hbridge
     unfold partialDeriv scalarOnE
     simpa [Function.comp_def, y₀] using hbridge.symm
@@ -368,14 +368,14 @@ private lemma choleskyPlaneGram_entry_contDiffAt
   have hentry : ∀ i j : Fin 2, ContDiffAt Real ∞
       (fun z : Plane => planeGram (I := I) hdim g p z i j) z₀ := by
     intro i j
-    have hbase := chartGramOnE_contDiffOn (I := I) g p
+    have hbase := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g p
       ((finCongr hdim).symm i) ((finCongr hdim).symm j)
     have hat : ContDiffAt Real ∞
-        (chartGramOnE (I := I) g p ((finCongr hdim).symm i)
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g p ((finCongr hdim).symm i)
           ((finCongr hdim).symm j)) y₀ :=
       (hbase.mono interior_subset).contDiffAt (isOpen_interior.mem_nhds hy₀int)
     have hat' : ContDiffAt Real ∞
-        (chartGramOnE (I := I) g p ((finCongr hdim).symm i)
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g p ((finCongr hdim).symm i)
           ((finCongr hdim).symm j)) (e.symm z₀) := by
       simpa only [z₀, y₀, ContinuousLinearEquiv.symm_apply_apply] using hat
     simpa only [Function.comp_def, planeGram, e] using
@@ -463,10 +463,10 @@ private lemma choleskyPlaneGram_entry_contDiffAt_of_mem_target
   have hentry : ∀ k l : Fin 2, ContDiffAt Real ∞
       (fun w : Plane => planeGram (I := I) hdim g p w k l) z := by
     intro k l
-    have hbase := chartGramOnE_contDiffOn (I := I) g p
+    have hbase := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g p
       ((finCongr hdim).symm k) ((finCongr hdim).symm l)
     have hat : ContDiffAt Real ∞
-        (chartGramOnE (I := I) g p ((finCongr hdim).symm k)
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g p ((finCongr hdim).symm k)
           ((finCongr hdim).symm l)) y :=
       (hbase.mono interior_subset).contDiffAt (isOpen_interior.mem_nhds hyint)
     simpa only [Function.comp_def, planeGram, e, y] using
@@ -770,7 +770,7 @@ private lemma choleskyGradientCoordinates_norm_sq
       star (WithLp.ofLp (planeGradientCoordinates (I := I) hdim g p f z)) ⬝ᵥ
           (planeGram (I := I) hdim g p z *ᵥ
             WithLp.ofLp (planeGradientCoordinates (I := I) hdim g p f z)) =
-        star c ⬝ᵥ (chartGramMatrix (I := I) g p x *ᵥ c) := by
+        star c ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g p x *ᵥ c) := by
     simp only [dotProduct, Matrix.mulVec, planeGradientCoordinates,
       planeGram, WithLp.ofLp_toLp, Pi.star_apply, star_trivial, c, y, x]
     rw [← (finCongr hdim).sum_comp]
@@ -778,12 +778,12 @@ private lemma choleskyGradientCoordinates_norm_sq
     intro i _
     rw [← (finCongr hdim).sum_comp]
     rfl
-  rw [hreindex, chartGramMatrix_dotProduct_mulVec]
+  rw [hreindex, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec]
   have hc : ∀ i, c i = gradChartCoeff (I := I) g p f i x := by
     intro i
     simp only [c, gradChartCoeffOnE, gradChartCoeff, chartInvGramOnE, y, x]
     rw [hchartx]
-  rw [show (∑ i, c i • chartBasisVecFiber (I := I) p i x) =
+  rw [show (∑ i, c i • Coordinates.Frame.chartBasisVecFiber (I := I) p i x) =
       gradChartLocal (I := I) g p f x by
         unfold gradChartLocal
         exact Finset.sum_congr rfl fun i _ => by rw [hc i], hgrad]
@@ -827,10 +827,10 @@ private lemma planeGram_det
     (hdim : Module.finrank Real E = 2)
     (g : SmoothRiemannianMetric I M) (p : M) (z : Plane) :
     (planeGram (I := I) hdim g p z).det =
-      (chartGramMatrix (I := I) g p
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g p
         ((extChartAt I p).symm ((modelToPlane (E := E) hdim).symm z))).det := by
   change (Matrix.submatrix
-      (chartGramMatrix (I := I) g p
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g p
         ((extChartAt I p).symm ((modelToPlane (E := E) hdim).symm z)))
       (finCongr hdim).symm (finCongr hdim).symm).det = _
   exact Matrix.det_submatrix_equiv_self (finCongr hdim).symm _
@@ -850,11 +850,11 @@ private lemma integral_chartLocalMeasure_eq_plane
   let q : Plane → Real := fun z =>
     chartDensity g p ((extChartAt I p).symm (e.symm z)) *
       F ((extChartAt I p).symm (e.symm z))
-  rw [integral_chartLocalMeasure (I := I) g p F hF]
+  rw [Analysis.Integration.Measure.Family.integral_chartLocalMeasure (I := I) g p F hF]
   have ht : MeasurableSet t :=
-    (measurableSet_extChartAt_target (I := I) p).preimage e.symm.continuous.measurable
+    (Analysis.Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) p).preimage e.symm.continuous.measurable
   have htarget : MeasurableSet (extChartAt I p).target :=
-    measurableSet_extChartAt_target (I := I) p
+    Analysis.Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) p
   calc
     ∫ y in (extChartAt I p).target,
         chartDensity g p ((extChartAt I p).symm y) *
@@ -892,7 +892,7 @@ theorem exists_nhds_tendsto_integral_regularized_normGradSqFun_inv_sq_mul_of_hes
         Tendsto
           (fun ε : Real => ∫ x,
             ε * b x * (normGradSqFun (I := I) g f x + ε)⁻¹ ^ 2
-              ∂riemannianVolumeMeasure (I := I) (M := M) g)
+              ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)
           (𝓝[>] 0) (𝓝 (Real.pi / c ^ 2 * b p)) := by
   let e := modelToPlane (E := E) hdim
   let z₀ : Plane := e (extChartAt I p p)
@@ -995,7 +995,7 @@ theorem exists_nhds_tendsto_integral_regularized_normGradSqFun_inv_sq_mul_of_hes
     exact (continuousOn_extChartAt_symm (I := I) p).comp
       e.symm.continuous.continuousOn hsTarget
   have hAContinuous : ContinuousOn A s := by
-    exact ((chartDensity_continuousOn (I := I) g p).comp
+    exact ((Analysis.Integration.Measure.Riemannian.chartDensity_continuousOn (I := I) g p).comp
       hxOfContinuous hxOfMapsBase).mul (hb.comp_continuousOn hxOfContinuous)
   have hJContinuous : ContinuousOn J s := by
     intro z hz
@@ -1116,7 +1116,7 @@ theorem exists_nhds_tendsto_integral_regularized_normGradSqFun_inv_sq_mul_of_hes
         chartDensity g p (xOf z) * Fε (xOf z)) =
       ∫ z in s, chartDensity g p (xOf z) * Fε (xOf z) :=
     setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-      ((measurableSet_extChartAt_target (I := I) p).preimage
+      ((Analysis.Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) p).preimage
         e.symm.continuous.measurable)
       hsSubsetPlaneTarget hzeroOutside
   have hpoint : ∀ z ∈ s,
@@ -1149,8 +1149,8 @@ theorem exists_nhds_tendsto_integral_regularized_normGradSqFun_inv_sq_mul_of_hes
   symm
   calc
     (∫ x, ε * b x * (normGradSqFun (I := I) g f x + ε)⁻¹ ^ 2
-        ∂riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, Fε x ∂riemannianVolumeMeasure (I := I) (M := M) g := rfl
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
+        ∫ x, Fε x ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := rfl
     _ = ∫ x, Fε x ∂chartLocalMeasure (I := I) g p := hglobal
     _ = ∫ z in e.symm ⁻¹' (extChartAt I p).target,
         chartDensity g p (xOf z) * Fε (xOf z) := by
@@ -1168,7 +1168,7 @@ theorem isNondegenerateCriticalPointAt_of_hessFun_eq_smul_metric
     IsNondegenerateCriticalPointAt I f x := by
   let F : E → Real := f ∘ (extChartAt I x).symm
   let y : E := extChartAt I x x
-  let e := centeredChartTangentEquiv (I := I) x
+  let e := Coordinates.Frame.centeredChartTangentEquiv (I := I) x
   have hxsrc : x ∈ (chartAt H x).source := mem_chart_source H x
   have hxsrc_ext : x ∈ (extChartAt I x).source := by
     rw [extChartAt_source_eq_chartAt_source]
@@ -1191,14 +1191,14 @@ theorem isNondegenerateCriticalPointAt_of_hessFun_eq_smul_metric
       mfderiv_scalar_eq_chart_fderiv
         (I := I) x f hxsrc hyint
           (f.contMDiff.mdifferentiable (by simp) x)
-          (centeredChartTangentBasis (I := I) x k)
+          (Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
     have hzero : mvfderiv (I := I) f x
-        (centeredChartTangentBasis (I := I) x k) = 0 := by
+        (Coordinates.Frame.centeredChartTangentBasis (I := I) x k) = 0 := by
       change (mfderiv I 𝓘(Real, Real) f x)
-        (centeredChartTangentBasis (I := I) x k) = 0
+        (Coordinates.Frame.centeredChartTangentBasis (I := I) x k) = 0
       rw [hcrit]
       rfl
-    rw [hzero, trivToE_self_apply, centeredChartTangentBasis_apply,
+    rw [hzero, trivToE_self_apply, Coordinates.Frame.centeredChartTangentBasis_apply,
       ContinuousLinearEquiv.apply_symm_apply] at hbridge
     unfold partialDeriv
     simpa [F, y] using hbridge.symm
@@ -1223,13 +1223,13 @@ theorem isNondegenerateCriticalPointAt_of_hessFun_eq_smul_metric
       hessFun (I := I) g f x (e.symm (chartModelBasis E i))
         (e.symm (chartModelBasis E j))
     rw [show e.symm (chartModelBasis E i) =
-          centeredChartTangentBasis (I := I) x i by rfl,
+          Coordinates.Frame.centeredChartTangentBasis (I := I) x i by rfl,
       show e.symm (chartModelBasis E j) =
-          centeredChartTangentBasis (I := I) x j by rfl,
+          Coordinates.Frame.centeredChartTangentBasis (I := I) x j by rfl,
       hessFun_basis_apply, ← hiter, chartHessianTensor_def]
     change chartIteratedPartialDeriv (I := I) x f i j y =
       chartIteratedPartialDeriv (I := I) x f i j y -
-        ∑ k, chartChristoffel (I := I) g x i j k y * partialDeriv k F y
+        ∑ k, ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k y * partialDeriv k F y
     simp [hpartial]
   refine ⟨hcrit, ?_⟩
   apply QuadraticMap.separatingLeft_of_anisotropic

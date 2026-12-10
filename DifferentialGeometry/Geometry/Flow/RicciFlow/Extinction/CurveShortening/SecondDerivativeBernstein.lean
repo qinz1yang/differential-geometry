@@ -4,33 +4,33 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.HigherDerivativeReaction
 public import DifferentialGeometry.Analysis.Estimates.Bernstein
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
 public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] {J : RealTimeInterval} {a b s u : ℝ}
-namespace CurveMap
+    [SigmaCompactSpace M] {J : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
+
 
 theorem iteratedDs_two_curvature_bernstein_bound
-    (B : RicciBackground (I := I) (M := M) J a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) J a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     {C D ρ α : ℝ} (hC : 1 ≤ C) (hBC : B.C ≤ C) (hD : 1 ≤ D) (hρ : 1 ≤ ρ)
     (hfirst : 64 * (1 + C) * D ^ 2 ≤ α)
     (hnext : 2 * (curvatureForcingConstant 2 C D) ^ 2 +
       2 * curvatureForcingConstant 2 C D + 2 * C ≤ α)
     (hlen : u - s = ((1 + α) * ρ ^ 2)⁻¹)
-    (hambient : ∀ x t, t ∈ Icc s u → ∀ (kind : CurvatureTensorKind) (j : ℕ), j ≤ 3 →
+    (hambient : ∀ x t, t ∈ Icc s u → ∀ (kind : CurvatureContractions.CurvatureTensorKind) (j : ℕ), j ≤ 3 →
       Real.sqrt (normSq0S (B.family.metric t) (c.lift x t) (kind.arity + j)
         (kind.field B.family j t (c.lift x t))) ≤ C)
     (hjets : ∀ x t, t ∈ Icc s u → ∀ j ≤ 1,
@@ -96,12 +96,12 @@ theorem iteratedDs_two_curvature_bernstein_bound
       derivWithin (f 1 x) (Icc s u) t - c.ds g (c.ds g (f 1)) x t ≤
         -f 2 x t + (2 * α * D ^ 2) * ρ ^ 6 := by
     have hDR : normSq0S (g t) (c.lift x t) 5
-        (totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) (c.lift x t)) ≤ C ^ 2 := by
+        (TensorNabla.Iterated.totalNabla0SFun 4 (B.family.connection t) (B.family.rm04 t) (c.lift x t)) ≤ C ^ 2 := by
       have hh := hambient x t ht .riemann 1 (by norm_num)
       exact (Real.sqrt_le_iff.mp hh).2
     have hDDRic : normSq0S (g t) (c.lift x t) 4
-        (totalNabla0SFun 3 (B.family.connection t)
-          (CheegerGromovCompactness.covStep (g t) 2 (B.family.ricci t)) (c.lift x t)) ≤ C ^ 2 := by
+        (TensorNabla.Iterated.totalNabla0SFun 3 (B.family.connection t)
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep (g t) 2 (B.family.ricci t)) (c.lift x t)) ≤ C ^ 2 := by
       have hh := hambient x t ht .ricci 2 (by norm_num)
       exact (Real.sqrt_le_iff.mp hh).2
     have hΛ : 1 ≤ D ^ 2 * ρ ^ 2 := one_le_mul_of_one_le_of_one_le (one_le_pow₀ hD) (one_le_pow₀ hρ)
@@ -156,14 +156,14 @@ theorem iteratedDs_two_curvature_bernstein_bound
   ring
 
 theorem iteratedDs_two_curvature_bernstein_bound_of_normSq_le_div
-    (B : RicciBackground (I := I) (M := M) J a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) J a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     {C D α : ℝ} (hC : 1 ≤ C) (hBC : B.C ≤ C) (hD : 1 ≤ D)
     (hfirst : 64 * (1 + C) * D ^ 2 ≤ α)
     (hnext : 2 * (curvatureForcingConstant 2 C D) ^ 2 +
       2 * curvatureForcingConstant 2 C D + 2 * C ≤ α)
     (hlen : u - s ≤ 1)
-    (hambient : ∀ x t, t ∈ Icc s u → ∀ (kind : CurvatureTensorKind) (j : ℕ), j ≤ 3 →
+    (hambient : ∀ x t, t ∈ Icc s u → ∀ (kind : CurvatureContractions.CurvatureTensorKind) (j : ℕ), j ≤ 3 →
       Real.sqrt (normSq0S (B.family.metric t) (c.lift x t) (kind.arity + j)
         (kind.field B.family j t (c.lift x t))) ≤ C)
     (hjets : ∀ x t, t ∈ Ioc s u → ∀ j ≤ 1,
@@ -215,5 +215,5 @@ theorem iteratedDs_two_curvature_bernstein_bound_of_normSq_le_div
   rw [hpower, div_pow]
   ring
 
-end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

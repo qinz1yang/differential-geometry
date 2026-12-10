@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem norm_connection_variation_le_of_metric_comparison
     (g₀ g : SmoothRiemannianMetric I M) (y : M)
-    (NRy : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 y)
+    (NRy : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 y)
     (Zy a b : TangentSpace I y) {r c : Real}
     (hkos : ∀ v : TangentSpace I y,
       g.inner y Zy v =
@@ -43,7 +43,7 @@ theorem norm_connection_variation_le_of_metric_comparison
         r * Real.sqrt (g.inner y p p) * Real.sqrt (g.inner y q q) *
           Real.sqrt (g.inner y z z) := by
     intro p q z
-    have h := abs_apply_le_sqrt_normSq_mul_prod (I := I) g y 3 NRy (vec3 (I := I) p q z)
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod (I := I) g y 3 NRy (vec3 (I := I) p q z)
     rw [show (∏ i : Fin 3, Real.sqrt (g.inner y
           (vec3 (I := I) p q z i) (vec3 (I := I) p q z i))) =
         Real.sqrt (g.inner y p p) * Real.sqrt (g.inner y q q) *

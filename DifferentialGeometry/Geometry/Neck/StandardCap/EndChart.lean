@@ -10,12 +10,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
-open DifferentialGeometry.RicciFlow.StandardCap
 abbrev EndChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev EndChart.S2 := Metric.sphere (0 : EndChart.E3) 1
 
@@ -27,7 +26,7 @@ def cylindricalEndImage : Opens EndChart.E3 :=
     image_opens_isOpen _ (fun _ hq => transitionEnd_pos.trans hq)⟩
 
 def cylindricalEnd : cylindricalEndDomain ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), 𝓡 3⟯ cylindricalEndImage :=
-  PartialDiffeomorph.toOpensDiffeo (euclideanPolarDiffeomorph (n := 2))
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo (euclideanPolarDiffeomorph (n := 2))
     (fun _ hq => transitionEnd_pos.trans hq)
 
 @[simp] theorem cylindricalEnd_apply (q : cylindricalEndDomain) :
@@ -91,7 +90,7 @@ theorem cylindricalEnd_mfderiv (q : cylindricalEndDomain)
     (v : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :
     mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) cylindricalEnd q v =
       mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap (q : EndChart.S2 × ℝ) v :=
-  PartialDiffeomorph.mfderiv_toOpensDiffeo _
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo _
     (fun _ hq => transitionEnd_pos.trans hq) q v
 
 theorem cylindricalEnd_metric_inner (q : cylindricalEndDomain)

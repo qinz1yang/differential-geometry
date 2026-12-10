@@ -12,24 +12,23 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
-  {subseq : ℕ → ℕ} {Φ : PointedCGHMaps (I := I) X P subseq}
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
+  {subseq : ℕ → ℕ} {Φ : Foundations.PointedCGHMaps (I := I) X P subseq}
 
-attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-theorem FlowMetricConvergenceData.isSolutionOn_closed
+theorem isSolutionOn_closed
     {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b : ℝ} (hab : a < b)
@@ -37,9 +36,9 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed
     (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     (htime : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ᶠ k in atTop,
       ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
-        metricDerivNorm q (gSeqExt Φ R bf hsrc k s)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm q (gSeqExt Φ R bf hsrc k s)
           (gSeqExt Φ R bf hsrc k t) R x ≤ L * |s - t|) :
-    IsSolutionOn ({ metric := co.gInf } : SolutionFamily (I := I) (M := P.M)) (X.D) := by
+    IsSolutionOn ({ metric := co.gInf } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := P.M)) (X.D) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 P.M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 P.M := IsManifold.of_le (n := ∞) (by decide)
@@ -50,7 +49,7 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed
       hC.image_of_continuousOn ((continuousOn_extChartAt_symm (I := I) p).mono hCt)
     filter_upwards [co.strictMono.tendsto_atTop.eventually (htime _ hK r)] with k hk
     obtain ⟨L, hL⟩ := hk
-    exact chartGram_jets_continuousOn_of_metric_time_lipschitz
+    exact DifferentialGeometry.Geometry.Metric.Convergence.Time.chartGram_jets_continuousOn_of_metric_time_lipschitz
       (gSeqExt Φ R bf hsrc (co.φ k)) R (Icc a b) p r hC hCt hL i j)
   have hgram := co.gramSmoothIcc (htgt := htgt) (Φ := Φ) hab hcar hregular hjets
   apply isSolutionOn_of_reg co.gInf (FlowMetricConvergenceData.metricSmooth (htgt := htgt) (Φ := Φ) hcarrier co)
@@ -66,7 +65,7 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed
   · simpa only [hcarrier] using DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint co.gInf (Icc a b)
       hgram
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 end
 
@@ -76,7 +75,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
@@ -85,14 +84,14 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
-  {subseq : ℕ → ℕ} {Φ : PointedCGHMaps (I := I) X P subseq}
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
+  {subseq : ℕ → ℕ} {Φ : Foundations.PointedCGHMaps (I := I) X P subseq}
 
-attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-theorem FlowMetricConvergenceData.isSolutionOn_closed_interval
+theorem isSolutionOn_closed_interval
     {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b : ℝ} (hab : a < b)
@@ -100,15 +99,15 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed_interval
     (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     (htime : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ᶠ k in atTop,
       ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
-        metricDerivNorm q (gSeqExt Φ R bf hsrc k s)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm q (gSeqExt Φ R bf hsrc k s)
           (gSeqExt Φ R bf hsrc k t) R x ≤ L * |s - t|) :
-    IsSolutionOn ({ metric := co.gInf } : SolutionFamily (I := I) (M := P.M)) (RealTimeInterval.closed a b hab.le) := by
+    IsSolutionOn ({ metric := co.gInf } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  let D := RealTimeInterval.closed a b hab.le
-  let Y : PointedFlowSeq (I := I) := {
+  let D := Analysis.TimeInterval.RealTimeInterval.closed a b hab.le
+  let Y : Foundations.PointedFlowSeq (I := I) := {
     D := D
     term := fun i => (X.term i).timeRestrict D hcarrier hregular }
-  let Ψ : PointedCGHMaps (I := I) Y P subseq := {
+  let Ψ : Foundations.PointedCGHMaps (I := I) Y P subseq := {
     partialDiffeomorph := Φ.partialDiffeomorph
     source_exhausts := Φ.source_exhausts
     base_mem := Φ.base_mem
@@ -134,7 +133,7 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed_interval
     convergencePt := by simpa only [hG] using co.convergencePt }
   exact co'.isSolutionOn_closed (htgt := htgt') hab rfl Subset.rfl (by simpa only [hG] using htime)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData
 
 end
 

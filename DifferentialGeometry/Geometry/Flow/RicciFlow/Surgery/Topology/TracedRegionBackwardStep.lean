@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -20,9 +20,9 @@ universe u
 
 namespace ObservedHistory
 
-variable (K : ObservedHistory.{u})
+variable (K : EventData.ObservedHistory.{u})
 
-theorem activeStage_eq_of_forall_time_not_mem_Ioc {a b : Icc (0 : ℝ) K.horizon} (hab : a ≤ b)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.activeStage_eq_of_forall_time_not_mem_Ioc {a b : Icc (0 : ℝ) K.horizon} (hab : a ≤ b)
     (hno : ∀ i : Fin K.eventCount, K.time i.succ ∉ Ioc (a : ℝ) b) :
     K.activeStage a = K.activeStage b := by
   refine le_antisymm (K.activeStage_mono hab) ?_
@@ -33,19 +33,19 @@ theorem activeStage_eq_of_forall_time_not_mem_Ioc {a b : Icc (0 : ℝ) K.horizon
   exact hno i ((K.crossed_event_iff_mem_Ioc a b i).mp
     ⟨hi.ge, Fin.castSucc_lt_iff_succ_le.mp (hi.trans_lt hlt)⟩)
 
-theorem stageMetric_inner_le_exp_of_normSq_le (k : Fin (K.eventCount + 1))
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.stageMetric_inner_le_exp_of_normSq_le (k : Fin (K.eventCount + 1))
     (x : (K.stage k).Carrier) {a b C s w : ℝ} (hak : K.time k ≤ a)
     (hnext : ∀ i : Fin K.eventCount, k = i.castSucc → b < K.time i.succ) (hb : b ≤ K.horizon)
     (hbound : ∀ r ∈ Icc a b,
       normSq0S (K.stageMetric k r) x 4 (metricRm04At (K.stageMetric k r) x) ≤ C)
-    (hs : s ∈ Icc a b) (hw : w ∈ Icc a b) (ξ : TangentSpace ThreeModel x) :
+    (hs : s ∈ Icc a b) (hw : w ∈ Icc a b) (ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     (K.stageMetric k s).inner x ξ ξ ≤
       Real.exp (18 * Real.sqrt C * |s - w|) * (K.stageMetric k w).inner x ξ ξ := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   cases k using Fin.lastCases with
   | last =>
     by_cases h : K.time (Fin.last K.eventCount) < K.horizon
-    · simp only [ObservedHistory.stageMetric_last_of_lt (h := h)] at hbound ⊢
+    · simp only [EventData.ObservedHistory.stageMetric_last_of_lt (h := h)] at hbound ⊢
       have hc := (metric_inner_exp_bounds_of_curvature_bound (K.finalSlab h).flow
         (K.finalSlab h).equation (a := a) (b := b)
         (fun r hr => ⟨hak.trans hr.1, hr.2.trans hb⟩)
@@ -54,13 +54,13 @@ theorem stageMetric_inner_le_exp_of_normSq_le (k : Fin (K.eventCount + 1))
       convert hc using 3
       push_cast
       ring
-    · simp only [ObservedHistory.stageMetric_last_of_le (not_lt.mp h)]
+    · simp only [EventData.ObservedHistory.stageMetric_last_of_le (not_lt.mp h)]
       have h0 := metric_inner_self_nonneg (K.initialMetric (Fin.last K.eventCount)) x ξ
       have h1 : 1 ≤ Real.exp (18 * Real.sqrt C * |s - w|) :=
         Real.one_le_exp (by positivity)
       nlinarith
   | cast i =>
-    simp only [ObservedHistory.stageMetric_castSucc_apply] at hbound ⊢
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hbound ⊢
     have hbi := hnext i rfl
     have hc := (metric_inner_exp_bounds_of_curvature_bound (K.event i).incoming.flow
       (K.event i).incoming.equation (a := a) (b := b)
@@ -239,7 +239,7 @@ theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul
   have hb := hall v hav hvt
   rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A hav' (H.toHistory.activeStage_mono hav)
     (H.toHistory.activeStage_mono hvt) (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
-  have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
+  have hx := EventData.MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
     (A.crossing i hf hl)
   rw [hx, H.toHistory.event_output i, ← H.toHistory.stageMetric_initial]
   exact hb
@@ -440,7 +440,7 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
             (metricRm04At (H.toHistory.event i).terminal.metric z) ≤
           (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R₀)) ^ 2) ∧
       ∀ s ∈ Icc (u' : ℝ) u, ∀ w ∈ Icc (u' : ℝ) u,
-        ∀ ξ : TangentSpace ThreeModel
+        ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (A.point (H.toHistory.activeStage u) (H.toHistory.activeStage_mono hu'u)
             (H.toHistory.activeStage_mono hut)),
           (H.toHistory.stageMetric (H.toHistory.activeStage u) s).inner

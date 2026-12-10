@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Geometry.Bundle.VectorBundle
 
 theorem exists_basis_family_eventually_eq_of_frame_at
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -120,6 +120,6 @@ theorem exists_basis_family_eventually_eq_of_frame_at
   exact congrFun (coe_basisOfLinearIndependentOfCardEqFinrank' (fun a => V a p)
     (hindep p hp.1 hp.2) (by rw [Fintype.card_fin]; exact hcard)) a
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Geometry.Bundle.VectorBundle
 
 end

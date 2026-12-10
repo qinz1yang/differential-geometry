@@ -8,8 +8,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
@@ -18,14 +18,14 @@ universe u
 
 theorem seed_transfer (a v L Λ : ℝ) (ha : 0 < a) (hv : 0 < v) (hL : 0 < L) (hΛ : 0 ≤ Λ) :
     ∃ b w : ℝ, 0 < b ∧ 0 < w ∧
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-        [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
-        (g : SmoothRiemannianMetric ThreeModel X) (p : X),
-        ENNReal.ofReal (v * a ^ 3) ≤ ballVolume g p a →
+      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+        [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X] [CompactSpace X]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) (p : X),
+        ENNReal.ofReal (v * a ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p a →
         (∀ y ∈ riemannianBallOf g p (3 * max L a), SectionalBoundedBelowAt g y (-Λ)) →
         ∀ q ∈ riemannianBallOf g p L,
           (∀ y ∈ riemannianBallOf g q b, SectionalBoundedBelowAt g y (-(b ^ 2)⁻¹)) ∧
-            ENNReal.ofReal (w * b ^ 3) ≤ ballVolume g q b := by
+            ENNReal.ofReal (w * b ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g q b := by
   set R := max L a with hRdef
   have hLR : L ≤ R := le_max_left _ _
   have haR : a ≤ R := le_max_right _ _
@@ -36,7 +36,7 @@ theorem seed_transfer (a v L Λ : ℝ) (ha : 0 < a) (hv : 0 < v) (hL : 0 < L) (h
   have hbR : b ≤ R := min_le_left _ _
   have hbΛ : b ≤ 1 / (Λ + 1) := min_le_right _ _
   have hb1 : b ≤ 1 := hbΛ.trans (by rw [div_le_one hΛ1]; linarith)
-  obtain ⟨hκ, hall⟩ := VolumeComparison.all_centre_volume_lower_bound_of_seed_explicit.{u}
+  obtain ⟨hκ, hall⟩ := Volume.all_centre_volume_lower_bound_of_seed_explicit.{u}
     (r₀ := a) (w := v) (Λ := Λ) (R := R) (a := b) ha hv hΛ haR hb hbR
   refine ⟨b, v * a ^ 3 * modelVolume (-Λ) 3 b / (b ^ 3 * modelVolume (-Λ) 3 (2 * R)),
     hb, hκ, ?_⟩
@@ -65,7 +65,7 @@ theorem seed_transfer (a v L Λ : ℝ) (ha : 0 < a) (hv : 0 < v) (hL : 0 < L) (h
       exact hq'.le.trans (ENNReal.ofReal_le_ofReal hLR)
     exact hall X g p hvol hsec q hqc
 
-theorem seedHyperbolicOnFixedBallsSeq {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedHyperbolicOnFixedBallsSeq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar F)

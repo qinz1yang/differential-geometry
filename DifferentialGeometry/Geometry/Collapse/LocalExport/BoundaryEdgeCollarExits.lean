@@ -14,15 +14,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Regional
 
@@ -47,7 +46,7 @@ theorem EdgeFamilyOn.collar_plane
         (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
       |c.coord x| ≤ 10 * Δ)
     (hF1 : Δ / 10 ≤ Fe.smoothing x / ρ x) (hF2 : Fe.smoothing x / ρ x ≤ 10 * Δ) :
-    Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × ℝ)) (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x)))
+    Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × ℝ)) (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x)))
       _ x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (β 2)) := by
   have hcc0 := Fe.chart_center j hj
   have ht : Fe.smoothing x / ρ j / (ρ x / ρ j) = Fe.smoothing x / ρ x := by
@@ -61,7 +60,7 @@ theorem EdgeFamilyOn.collar_plane
   have hxr : (ρ j)⁻¹ * dist x j < 100 * Δ := by
     rw [inv_mul_lt_iff₀ (hρ j)]
     linarith
-  have hΦ : Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × ℝ))
+  have hΦ : Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × ℝ))
       ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))).rescale (ρ x / ρ j)⁻¹
         (inv_pos.mpr (div_pos (hρ x) (hρ j)))) _ x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) βc) := by
     let c := Fe.chart j hj
@@ -82,7 +81,7 @@ theorem EdgeFamilyOn.collar_plane
     exact ⟨Φ⟩
   rw [MetricSpace.rescale_inv_ratio mX (hρ j) (hρ x)] at hΦ
   obtain ⟨Φ'⟩ := hΦ
-  exact @DifferentialGeometry.MetricGeometry.KleinerLottApprox.nonempty_of_le X (WithLp 2 (ℝ × ℝ))
+  exact @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.nonempty_of_le X (WithLp 2 (ℝ × ℝ))
     (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x _ βc (β 2) Φ' h3βc hβ2
 
 theorem EdgeFamilyOn.collar_two_stratum
@@ -100,9 +99,9 @@ theorem EdgeFamilyOn.collar_two_stratum
         (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
       |c.coord x| ≤ 10 * Δ)
     (hF1 : Δ / 10 ≤ Fe.smoothing x / ρ x) (hF2 : Fe.smoothing x / ρ x ≤ 10 * Δ)
-    (h3 : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3)) :
+    (h3 : ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3)) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2 :=
-  mem_scaledSplittingStratum_two_of_plane_approx hρ
+  DifferentialGeometry.Geometry.Metric.Approximation.mem_scaledSplittingStratum_two_of_plane_approx hρ
     (Fe.collar_plane h3βc hβ2 hj hx hη hF1 hF2) h3
 
 variable {Λ : ℝ} {σs : ℝ} {K : ℕ} {Lmax τ γ δ εr e T V : ℝ}
@@ -183,7 +182,7 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.edgeB_collar_circle
         (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
       |c.coord x| ≤ 10 * Δ)
     (hF1 : Δ / 10 ≤ F.edgeB.smoothing x / ρ x) (hF2 : F.edgeB.smoothing x / ρ x ≤ 10 * Δ)
-    (h3 : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3)) :
+    (h3 : ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3)) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2 ∧ x ∈ U₁ ∧
       ∃ a, ∃ ha : a ∈ F.circle.centres, ball x (ρ x) ⊆ ball a (2 * ρ a) ∧
         dist x a < 2 * ρ a ∧
@@ -211,14 +210,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Final
 
@@ -232,17 +231,17 @@ theorem LocalChartFamilyWithRankBoundOn.edgeB_domain_no_three
     (F : LocalChartFamilyWithRankBoundOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) :
     ∀ j ∈ F.edgeB.centres, ∀ x, dist x j < 1000 * Δ * ρ j → x ∈ U₁ ∧
-      ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) :=
+      ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) :=
   fun j hj x hx =>
     ⟨F.edgeB_domain j hj (mem_ball.mpr hx),
-      not_hasEuclideanSplitting_three_of_rank_le_two
+      DifferentialGeometry.Geometry.Metric.Approximation.not_hasEuclideanSplitting_three_of_rank_le_two
         (F.rank_le_two x (F.edgeB_domain j hj (mem_ball.mpr hx)))⟩
 
 theorem LocalChartFamilyWithRankBoundOn.edgeB_collar_no_three
     (F : LocalChartFamilyWithRankBoundOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ F.edgeB.centres) {x : X}
     (hx : dist x j < 100 * Δ * ρ j) :
-    ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) := by
+    ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) := by
   have hd := dist_nonneg (x := x) (y := j)
   exact (F.edgeB_domain_no_three j hj x (by linarith)).2
 
@@ -260,15 +259,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Final
 
@@ -315,15 +313,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -336,7 +333,7 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.edgeB_collar_centres_no_eu
     (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) {j : X} (hj : j ∈ F.edgeB.centres) :
     j ∈ Ue₁ ∧ ∀ x, dist x j < 100 * Δ * ρ j → x ∈ U₁ ∧
-      ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) := by
+      ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 3 (β 3) := by
   refine ⟨F.edgeB.centres_subset hj, fun x hx => ?_⟩
   have hd := dist_nonneg (x := x) (y := j)
   exact F.toLocalChartFamilyWithRankBoundOn.edgeB_domain_no_three j hj x (by linarith)

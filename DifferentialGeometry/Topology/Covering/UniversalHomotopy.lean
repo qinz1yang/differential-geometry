@@ -8,7 +8,7 @@ noncomputable section
 
 open scoped unitInterval
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [LocallyPathConnectedSpace Y] [SemilocallySimplyConnectedSpace Y]
@@ -121,4 +121,4 @@ theorem mapHomotopyEndpoint_smul (H : f.Homotopy g) (x₀ : X)
       FundamentalGroup.map f x₀ a • mapHomotopyEndpoint H x₀ p :=
   mapHomotopy_smul H x₀ a 1 p
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

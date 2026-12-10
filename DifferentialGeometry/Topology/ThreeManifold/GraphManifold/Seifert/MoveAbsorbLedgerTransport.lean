@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}}
   {T : TorusPresentation W} {U : TorusPresentation W'}
@@ -71,4 +71,4 @@ theorem exists_transportComponentHyperbolicGeometry
   ⟨transportComponentInteriorGeometry e g,
     (transportComponentInteriorGeometry_model e g).trans hg⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

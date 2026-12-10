@@ -229,7 +229,7 @@ def realProjectiveThreeAffinePartialDiffeomorph :
       (EuclideanSpace Real (Fin 3)) RealProjectiveThreeSpace ∞ := by
   let U := realProjectiveThreeAffineChart_isLocalDiffeomorph.image
   let _ : Nonempty U := ⟨⟨realProjectiveThreeAffineChart 0, ⟨0, rfl⟩⟩⟩
-  exact PartialDiffeomorph.liftTargetOpen
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen
     (Topology.Manifold.diffeomorphOntoImage realProjectiveThreeAffineChart
       realProjectiveThreeAffineChart_isLocalDiffeomorph
       realProjectiveThreeAffineChart_injective).toPartialDiffeomorph (by rfl)

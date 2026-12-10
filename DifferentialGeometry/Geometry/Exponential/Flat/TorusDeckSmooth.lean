@@ -13,7 +13,7 @@ open DifferentialGeometry.Topology.Manifold
 open Function
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "T3" => ((AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) × AddCircle (1 : ℝ))
@@ -87,4 +87,4 @@ theorem exists_finiteTorusDeckDiffeomorph (p : E3 → Y)
   · intro hxy
     exact (he x).symm.trans ((congrArg e hxy).trans (he y))
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

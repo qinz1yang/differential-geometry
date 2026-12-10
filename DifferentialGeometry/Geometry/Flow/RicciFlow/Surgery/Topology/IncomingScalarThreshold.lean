@@ -11,7 +11,6 @@ public section
 set_option autoImplicit false
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -21,13 +20,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.IncomingSlab.exists_scalar_gt_of_singularEndpoint
-    {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_scalar_gt_of_singularEndpoint
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (hsing : G.SingularEndpoint) {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (B : ℝ) {d : ℝ} (hd : d ∈ Ico a s) :
     ∃ t ∈ Ioo d s, ∃ x : P.Carrier, B < G.flow.scalar t x := by
-  obtain ⟨C, hC, hbound⟩ := exists_rmNormLeOfCurvatureOperatorBounds.{u} ThreeModel
+  obtain ⟨C, hC, hbound⟩ := exists_rmNormLeOfCurvatureOperatorBounds.{u} DifferentialGeometry.Topology.Manifold.Background.ThreeModel
   have hnorm := hbound P.Carrier G.flow
   let A := max B 1
   have hA : 0 < A := zero_lt_one.trans_le (le_max_right _ _)
@@ -38,13 +37,13 @@ theorem OrientedThreeStage.IncomingSlab.exists_scalar_gt_of_singularEndpoint
   have hscalar : G.flow.scalar t x ≤ 4 * A :=
     (le_of_not_gt h).trans ((le_max_left _ _).trans (by linarith))
   have hub : G.riemannNorm t x ≤ K :=
-    sqrt_rmNormSq_le_of_scalar_le hC hnorm hPhi hpinch (by simp [ThreeSpace])
+    sqrt_rmNormSq_le_of_scalar_le hC hnorm hPhi hpinch (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
       ⟨hd.1.trans ht.1.le, ht.2⟩ x hA hscalar
   have hK : K ≤ max K 0 := le_max_left _ _
   linarith
 
 theorem exists_scalar_first_crossing_time_lower_bound_of_singularEndpoint :
-    ∃ C : ℝ, 0 < C ∧ ∀ {P : OrientedThreeStage.{u}} {a s : ℝ}
+    ∃ C : ℝ, 0 < C ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
       (G : P.IncomingSlab a s), G.SingularEndpoint →
       ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       PhiAlmostNonnegative G.flow (Ico a s) Phi →
@@ -52,7 +51,7 @@ theorem exists_scalar_first_crossing_time_lower_bound_of_singularEndpoint :
       (∀ x : P.Carrier, G.flow.scalar a x ≤ A) →
       (∀ t ∈ Ioo a s, ∀ x : P.Carrier, A < G.flow.scalar t x →
         ∃ eps kappa : ℝ, eps ≤ 1 / 4 ∧
-          Nonempty (WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) x t)) →
+          Nonempty (WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) x t)) →
       ∃ t ∈ Ioo a s, ∃ x : P.Carrier, G.flow.scalar t x = B ∧
         (∀ v ∈ Ico a t, ∀ y : P.Carrier, G.flow.scalar v y < B) ∧
         (∀ y : P.Carrier, G.flow.scalar t y ≤ B) ∧
@@ -62,24 +61,24 @@ theorem exists_scalar_first_crossing_time_lower_bound_of_singularEndpoint :
   intro P a s G hsing Phi hPhi hpinch A B hA hAB hreset hcover
   obtain ⟨b, hb, x, hx⟩ := G.exists_scalar_gt_of_singularEndpoint hsing hPhi hpinch B
     ⟨le_rfl, G.lt⟩
-  have hslab : Icc a b ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier :=
+  have hslab : Icc a b ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier :=
     fun t ht => ⟨ht.1, ht.2.trans_lt hb.2⟩
   have hmodel : ∀ t ∈ Ioo a b, ∀ x : P.Carrier, A < G.flow.scalar t x →
       ∃ eps kappa : ℝ, eps ≤ 1 / 4 ∧
-        Nonempty (WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) x t) ∧
+        Nonempty (WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) x t) ∧
         Ioo (t - (eps * G.flow.scalar t x)⁻¹) t ⊆
-          (RealTimeInterval.closedOpen a s G.lt).regular := by
+          (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular := by
     intro t ht x hhigh
     obtain ⟨eps, kappa, heps, ⟨W⟩⟩ := hcover t ⟨ht.1, ht.2.trans hb.2⟩ x hhigh
     refine ⟨eps, kappa, heps, ⟨W⟩, ?_⟩
-    simpa only [RealTimeInterval.closedOpen, interior_Icc, interior_Ico] using
+    simpa only [Analysis.TimeInterval.RealTimeInterval.closedOpen, interior_Icc, interior_Ico] using
       interior_mono W.window_mem
   obtain ⟨t, ht, y, hy, hbefore, hlevel, htime⟩ :=
     hcross G.equation hb.1.le hA hAB hslab hreset ⟨x, hx.le⟩ hmodel
   exact ⟨t, ⟨ht.1, ht.2.trans_lt hb.2⟩, y, hy, hbefore, hlevel, htime⟩
 
 theorem exists_incomingSlab_singular_time_lower_bound :
-    ∃ C : ℝ, 0 < C ∧ ∀ {P : OrientedThreeStage.{u}} {a s : ℝ}
+    ∃ C : ℝ, 0 < C ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
       (G : P.IncomingSlab a s), G.SingularEndpoint →
       ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       PhiAlmostNonnegative G.flow (Ico a s) Phi →
@@ -87,7 +86,7 @@ theorem exists_incomingSlab_singular_time_lower_bound :
       (∀ x : P.Carrier, G.flow.scalar a x ≤ A) →
       (∀ t ∈ Ioo a s, ∀ x : P.Carrier, A < G.flow.scalar t x →
         ∃ eps kappa : ℝ, eps ≤ 1 / 4 ∧
-          Nonempty (WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) x t)) →
+          Nonempty (WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) x t)) →
       A⁻¹ / C ≤ s - a := by
   obtain ⟨C, hC, hcross⟩ := exists_scalar_first_crossing_time_lower_bound_of_singularEndpoint.{u}
   refine ⟨C, hC, ?_⟩

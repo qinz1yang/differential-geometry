@@ -9,7 +9,7 @@ public section
 noncomputable section
 open Set Bundle
 open scoped Topology
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 variable {n : ℕ}
 
@@ -87,4 +87,4 @@ theorem orientationChange_locallyConstant (Z : VectorBundleCore ℝ B F J)
     hA).comp (continuous_id.prodMk (continuous_const (y := o))) using 1
   rfl
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

@@ -39,24 +39,23 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -72,7 +71,7 @@ theorem hsTwoJetC_nonneg (d : ℕ) : 0 ≤ hsTwoJetC d := Real.sqrt_nonneg _
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawLap_le_grad2
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    ‖rawTensorConnLapSmooth (I := I) g 0 s S‖ ≤
+    ‖DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S‖ ≤
       (Module.finrank ℝ E : ℝ) *
         ‖covGrad (I := I) (M := M) g 0 (s + 1)
           (covGrad (I := I) (M := M) g 0 s S)‖ := by
@@ -82,7 +81,7 @@ theorem rawLap_le_grad2
       (covGrad (I := I) (M := M) g 0 s S) with hHH
   have hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 s x
-          ((rawTensorConnLapSmooth (I := I) g 0 s S).toSection x) ≤
+          ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toSection x) ≤
         (Module.finrank ℝ E : ℝ) ^ 2 * ∑ _i ∈ Finset.range 1,
           riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1 + 1) x
             (HH.toSection x) := by
@@ -90,9 +89,9 @@ theorem rawLap_le_grad2
     rw [Finset.sum_const, Finset.card_range, one_nsmul, hHH]
     exact rawConnLap_fiberNormSq_le_secondCovGrad
       (I := I) (M := M) g s S x
-  have hpack := tensorL2Norm_le_of_pointwise_fiberNormSq_bound_sum
+  have hpack := Integration.L2.Tensor.tensorL2Norm_le_of_pointwise_fiberNormSq_bound_sum
     (I := I) (M := M) g 1 (fun _ => s + 1 + 1) (fun _ => HH)
-    (rawTensorConnLapSmooth (I := I) g 0 s S)
+    (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)
     (Module.finrank ℝ E : ℝ) (Nat.cast_nonneg _) hpt
   rw [Finset.sum_const, Finset.card_range, one_nsmul, hHH] at hpack
   exact hpack
@@ -102,26 +101,26 @@ private theorem mode_summable_two
     (g : SmoothRiemannianMetric I M) (s j : ℕ)
     (S : SmoothCcTensor g 0 s) (hj : j = 0 ∨ j = 2) :
     Summable (fun m :
-        Parabolic.TensorSpectral.TensorEigenIdx
+        Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
           (I := I) (M := M) g 0 s =>
-      (TensorEigenIdx.lambda
+      (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda
         (I := I) (M := M) m) ^ j *
-        (tensorL2Coeff (I := I) (M := M)
+        (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
           (SmoothCcTensor.toL2 S) m) ^ 2) := by
-  have hfull := (ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S).weighted_summable
+  have hfull := (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S).weighted_summable
   refine Summable.of_nonneg_of_le ?_ ?_ hfull
   · intro m
     have hL : 0 ≤
-        TensorEigenIdx.lambda
+        Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda
           (I := I) (M := M) m :=
       tensor_lambda_nonneg (I := I) (M := M) m
     positivity
   · intro m
     let L : ℝ :=
-      TensorEigenIdx.lambda
+      Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda
         (I := I) (M := M) m
-    let c : ℝ := tensorL2Coeff (I := I) (M := M)
+    let c : ℝ := Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
       (SmoothCcTensor.toL2 S) m
     have hL : 0 ≤ L := tensor_lambda_nonneg (I := I) (M := M) m
@@ -131,18 +130,18 @@ private theorem mode_summable_two
           (one_le_pow₀ (show (1 : ℝ) ≤ 1 + L by linarith) :
             (1 : ℝ) ≤ (1 + L) ^ 2)
       · exact pow_le_pow_left₀ hL (by linarith) 2
-    have hweight : tensorSobolevWeight (I := I) (M := M) m (2 : ℝ) =
+    have hweight : Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) m (2 : ℝ) =
         (1 + L) ^ 2 := by
-      unfold tensorSobolevWeight
+      unfold Tensor.SobolevScale.tensorSobolevWeight
       dsimp only [L]
       exact Real.rpow_natCast _ 2
-    rw [ccTensorToHs_coeff, hweight]
+    rw [TensorHilbert.CovariantJet.ccTensorToHs_coeff, hweight]
     exact mul_le_mul_of_nonneg_right hpow (sq_nonneg c)
 
 omit [BoundarylessManifold I M] in
 theorem hs_two_le_jet
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    ‖ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S‖ ≤
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S‖ ≤
       hsTwoJetC (Module.finrank ℝ E) *
         ∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g 0 s j S‖ := by
@@ -151,11 +150,11 @@ theorem hs_two_le_jet
   let Sall : ℝ := ∑ j ∈ Finset.range 3,
     ‖iteratedCovGrad (I := I) g 0 s j S‖
   let term : ℕ →
-      Parabolic.TensorSpectral.TensorEigenIdx
+      Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
         (I := I) (M := M) g 0 s → ℝ := fun j m =>
-    (TensorEigenIdx.lambda
+    (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda
       (I := I) (M := M) m) ^ j *
-      (tensorL2Coeff (I := I) (M := M)
+      (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
         (SmoothCcTensor.toL2 S) m) ^ 2
   let mass : ℕ → ℝ := fun j => ∑' m, term j m
@@ -168,12 +167,12 @@ theorem hs_two_le_jet
     simpa only [term] using
       mode_summable_two (I := I) (M := M) g s 2 S (Or.inr rfl)
   have hmass0 : mass 0 = ‖S‖ ^ 2 := by
-    have h := rawIter_tsum (I := I) (M := M) g s 0 S
-    rw [rawTensorConnLapIter_zero, SmoothCcTensor.norm_toL2] at h
+    have h := TensorHilbert.CovariantJet.rawIter_tsum (I := I) (M := M) g s 0 S
+    rw [DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter_zero, SmoothCcTensor.norm_toL2] at h
     simpa only [mass, term, Nat.zero_eq, zero_mul] using h.symm
-  have hmass2 : mass 2 = ‖rawTensorConnLapSmooth (I := I) g 0 s S‖ ^ 2 := by
-    have h := rawIter_tsum (I := I) (M := M) g s 1 S
-    rw [rawTensorConnLapIter_one, SmoothCcTensor.norm_toL2] at h
+  have hmass2 : mass 2 = ‖DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S‖ ^ 2 := by
+    have h := TensorHilbert.CovariantJet.rawIter_tsum (I := I) (M := M) g s 1 S
+    rw [DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapIter_one, SmoothCcTensor.norm_toL2] at h
     simpa only [mass, term, Nat.reduceMul] using h.symm
   have hzero : ‖S‖ ≤ Sall := by
     rw [show ‖S‖ = ‖iteratedCovGrad (I := I) g 0 s 0 S‖ by
@@ -188,46 +187,46 @@ theorem hs_two_le_jet
     exact Finset.single_le_sum
       (fun j _ => norm_nonneg (iteratedCovGrad (I := I) g 0 s j S))
       (by rw [Finset.mem_range]; omega)
-  have hlap : ‖rawTensorConnLapSmooth (I := I) g 0 s S‖ ≤ d * Sall := by
+  have hlap : ‖DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S‖ ≤ d * Sall := by
     exact (rawLap_le_grad2 (I := I) (M := M) g s S).trans
       (mul_le_mul_of_nonneg_left htwo hd)
   have hmass : mass 0 + mass 2 ≤ (1 + d ^ 2) * Sall ^ 2 := by
     rw [hmass0, hmass2]
     have hzsq := pow_le_pow_left₀ (norm_nonneg S) hzero 2
     have hlsq := pow_le_pow_left₀
-      (norm_nonneg (rawTensorConnLapSmooth (I := I) g 0 s S)) hlap 2
+      (norm_nonneg (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)) hlap 2
     calc
-      ‖S‖ ^ 2 + ‖rawTensorConnLapSmooth (I := I) g 0 s S‖ ^ 2 ≤
+      ‖S‖ ^ 2 + ‖DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S‖ ^ 2 ≤
           Sall ^ 2 + (d * Sall) ^ 2 := add_le_add hzsq hlsq
       _ = (1 + d ^ 2) * Sall ^ 2 := by ring
   have hrhs : Summable (fun m => 2 * (term 0 m + term 2 m)) :=
     (hterm0.add hterm2).mul_left 2
   have hsq :
-      ‖ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S‖ ^ 2 ≤
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S‖ ^ 2 ≤
         2 * (1 + d ^ 2) * Sall ^ 2 := by
-    rw [ccToHs_norm_sq]
+    rw [TensorHilbert.CovariantJet.ccToHs_norm_sq]
     calc
-      ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
+      ∑' m : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
           (I := I) (M := M) g 0 s,
-          tensorSobolevWeight (I := I) (M := M) m (2 : ℝ) *
-            (tensorL2Coeff (I := I) (M := M)
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) m (2 : ℝ) *
+            (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
               (SmoothCcTensor.toL2 S) m) ^ 2 ≤
           ∑' m, 2 * (term 0 m + term 2 m) := by
         refine Summable.tsum_le_tsum (fun m => ?_)
-          (ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S).weighted_summable hrhs
+          (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S).weighted_summable hrhs
         let L : ℝ :=
-          TensorEigenIdx.lambda
+          Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda
             (I := I) (M := M) m
-        let c : ℝ := tensorL2Coeff (I := I) (M := M)
+        let c : ℝ := Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
           (SmoothCcTensor.toL2 S) m
         have hL : 0 ≤ L := tensor_lambda_nonneg (I := I) (M := M) m
         have hp : (1 + L) ^ 2 ≤ 2 * (1 + L ^ 2) := by
           nlinarith [sq_nonneg (1 - L)]
-        have hw : tensorSobolevWeight (I := I) (M := M) m (2 : ℝ) =
+        have hw : Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) m (2 : ℝ) =
             (1 + L) ^ 2 := by
-          unfold tensorSobolevWeight
+          unfold Tensor.SobolevScale.tensorSobolevWeight
           dsimp only [L]
           exact Real.rpow_natCast _ 2
         rw [hw]
@@ -250,7 +249,7 @@ theorem hs_two_le_jet
     mul_nonneg (hsTwoJetC_nonneg _) hSall
   apply le_of_sq_le_sq _ hrhs_nonneg
   calc
-    ‖ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S‖ ^ 2 ≤
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (2 : ℝ) S‖ ^ 2 ≤
         2 * (1 + d ^ 2) * Sall ^ 2 := hsq
     _ = (hsTwoJetC (Module.finrank ℝ E) * Sall) ^ 2 := by
       rw [mul_pow, hsqrt]
@@ -262,9 +261,9 @@ end DifferentialGeometry.Analysis.Spectral
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter
 open scoped _root_.Manifold _root_.Topology ContDiff ENNReal BigOperators
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 
@@ -279,33 +278,33 @@ omit [BoundarylessManifold I M] in
 theorem hs_two_norm_le_of_covariantJetNormSq_le (g : SmoothRiemannianMetric I M)
     (Y : SmoothCcTensor g 0 2) {A : ℝ} (hA : 0 ≤ A)
     (hY : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ A ^ 2) :
-    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
       3 * DifferentialGeometry.Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) * A := by
   let C : ℝ := DifferentialGeometry.Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E)
   have hC : 0 ≤ C := DifferentialGeometry.Analysis.Spectral.hsTwoJetC_nonneg _
   have hterm : ∀ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g 0 2 j Y‖ ≤ A := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j Y‖ ≤ A := by
     intro j hj
     have hsingle :
-        ‖iteratedCovGrad (I := I) g 0 2 j Y‖ ^ 2 ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j Y‖ ^ 2 ≤
           ∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 0 2 i Y‖ ^ 2 :=
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 i Y‖ ^ 2 :=
       Finset.single_le_sum
-        (f := fun i => ‖iteratedCovGrad (I := I) g 0 2 i Y‖ ^ 2)
+        (f := fun i => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 i Y‖ ^ 2)
         (fun i _ => sq_nonneg _) hj
     nlinarith [hsingle.trans hY,
-      norm_nonneg (iteratedCovGrad (I := I) g 0 2 j Y)]
+      norm_nonneg (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j Y)]
   have hsum :
       ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j Y‖ ≤ 3 * A := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j Y‖ ≤ 3 * A := by
     calc
       _ ≤ ∑ _j ∈ Finset.range 3, A :=
         Finset.sum_le_sum fun j hj => hterm j hj
       _ = 3 * A := by norm_num
   calc
-    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
         C * ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j Y‖ := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j Y‖ := by
       simpa only [C] using
         DifferentialGeometry.Analysis.Spectral.hs_two_le_jet (I := I) (M := M) g 2 Y
     _ ≤ C * (3 * A) := mul_le_mul_of_nonneg_left hsum hC

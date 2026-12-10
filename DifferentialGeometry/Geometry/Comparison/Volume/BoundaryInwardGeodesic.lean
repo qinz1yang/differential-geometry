@@ -21,6 +21,8 @@ public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduct
 public import DifferentialGeometry.Geometry.Geodesic.Local
 public import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
 
+open DifferentialGeometry.Geometry.Geodesic.Equation
+
 public section
 
 set_option autoImplicit false
@@ -31,10 +33,10 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E]
@@ -99,14 +101,14 @@ theorem exists_boundary_inward_ambient_geodesic (g : SmoothRiemannianMetric I M)
     rw [hb, ← range_modelBoundaryParam I]
     exact mem_range_self b
   obtain ⟨O, hpO, hOtarget, k, hk⟩ := exists_boundaryChart_metric_extension g p hp
-  obtain ⟨G, U, hUO, hpU, hG⟩ := exists_model_metric_extension O k ⟨extChartAt I p p, hpO⟩
+  obtain ⟨G, U, hUO, hpU, hG⟩ := DifferentialGeometry.Geometry.Metric.Construction.exists_model_metric_extension O k ⟨extChartAt I p p, hpO⟩
   have hGoriginal : ∀ y ∈ (U : Set E) ∩ range I, ∀ z w : E,
       G.inner y z w = metricFlatModelInChart g p y z w := by
     intro y hy z w
     rw [hG ⟨y, hy.1⟩ z w]
     exact hk (TopologicalSpace.Opens.inclusion hUO ⟨y, hy.1⟩) hy.2 z w
   obtain ⟨γ, f, hf0, hγproj, hγ0, hf, hgeod⟩ :=
-    exists_geodesic_with_initial_velocity_at G (extChartAt I p p) v
+    Geodesic.Local.exists_geodesic_with_initial_velocity_at G (extChartAt I p p) v
   have hγmd : MDifferentiableAt 𝓘(ℝ) 𝓘(ℝ, E) γ 0 := by
     rw [hγproj]
     exact (contMDiff_proj (IB := 𝓘(ℝ, E)) (n := ∞)
@@ -155,7 +157,7 @@ theorem exists_boundary_inward_ambient_geodesic (g : SmoothRiemannianMetric I M)
     rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos ht.1]
     exact ht.2.trans_le (min_le_right _ _)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 section BoundaryInwardSmooth
 
@@ -166,10 +168,10 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -217,7 +219,7 @@ theorem exists_boundary_inward_original_smooth (g : SmoothRiemannianMetric I M) 
       (by simp) ((DifferentialGeometry.Manifold.interiorChart I ∞ p).map_target (htarget htε))
   exact ⟨hchart.comp t hsmooth, horiginal, hinterior⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 
@@ -232,10 +234,10 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -276,7 +278,7 @@ theorem exists_boundary_inward_original_geodesic (g : SmoothRiemannianMetric I M
   · intro t ht
     exact htarget ⟨ht.1, ht.2.trans_le (min_le_left ε r)⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 

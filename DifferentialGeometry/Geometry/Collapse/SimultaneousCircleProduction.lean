@@ -32,6 +32,8 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 public section
 
 set_option autoImplicit false
@@ -42,8 +44,8 @@ open Set Function Metric Bundle Manifold
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -52,8 +54,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u v w
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section CircleFiber
 
@@ -72,7 +74,7 @@ theorem circleFiber_local_model_circle (g : SmoothRiemannianMetric I M) (hEnorm 
     (hrank : ∀ x ∈ ball p 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x))
     (hlip : LipschitzOnWith 2 η (ball p 200)) (hp : η p = 0)
     (h102 : ∀ x ∈ ball p 200, ‖η x‖ < 100 → x ∈ ball p 102)
-    (h2 : ∀ x ∈ ball p 200, η x = 0 → x ∈ ball p 2) (z : normedBallOpens (F := ℝ²) 100) :
+    (h2 : ∀ x ∈ ball p 200, η x = 0 → x ∈ ball p 2) (z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100) :
     let f := diskPreimageMap (ball p 200) isOpen_ball η hη.continuousOn 100
     letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
       (fun x _ ↦ surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
@@ -102,7 +104,7 @@ theorem exists_large_ball_rankTwo_coordinate_parameters {γ : ℝ}
         (Y : Type w) [MetricSpace Y] (q : M) (a : Y),
       ∀ {β : ℝ}, β ≤ β₀ →
       ∀ F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β,
-      (∀ y ∈ ball q β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+      (∀ y ∈ ball q β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
       ∃ η : M → ℝ², ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball q 200) ∧ η q = 0 ∧
         (∀ x ∈ ball q 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x)) ∧
         LipschitzOnWith 2 η (ball q 200) ∧
@@ -145,11 +147,11 @@ theorem exists_large_ball_rankTwo_coordinate_parameters {γ : ℝ}
   let original := F.toFun
   let Fc := F.recenterRescale q (by norm_num : (0 : ℝ) < 1 / 201)
     hbudget hνone hdomain
-  let e := rescaleProdIsometryEquiv (E := ℝ²) (Y := Y) (1 / 201) (by norm_num)
+  let e := DifferentialGeometry.Geometry.Metric.Scaling.rescaleProdIsometryEquiv (E := ℝ²) (Y := Y) (1 / 201) (by norm_num)
   have hbase : e (F.toFun q) = WithLp.toLp 2 ((0 : ℝ²), a) := by
     rw [F.basepoint]
     dsimp only [e]
-    rw [rescaleProdIsometryEquiv_apply]
+    rw [DifferentialGeometry.Geometry.Metric.Scaling.rescaleProdIsometryEquiv_apply]
     simp
   let F' := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ² × Y))
     (WithLp 2 (ℝ² × Y)) (m.rescale (1 / 201) (by norm_num))
@@ -172,9 +174,9 @@ theorem exists_large_ball_rankTwo_coordinate_parameters {γ : ℝ}
   have hF' (x : M) : F'.toFun x =
       WithLp.toLp 2 ((1 / 201 : ℝ) • (original x).fst, (original x).snd) := by
     simp only [F', KleinerLottApprox.mapTargetIsometryAt_apply, e,
-      rescaleProdIsometryEquiv_apply]
+      DifferentialGeometry.Geometry.Metric.Scaling.rescaleProdIsometryEquiv_apply]
     rfl
-  have hscaled : ∀ y ∈ ball q ν⁻¹, SectionalBoundedBelowAt gc y (-ν ^ 2) := by
+  have hscaled : ∀ y ∈ ball q ν⁻¹, Comparison.SectionalBoundedBelowAt gc y (-ν ^ 2) := by
     intro y hy
     have hball : y ∈ @ball M m.toPseudoMetricSpace q β⁻¹ := by
       change (1 / 201 : ℝ) * @dist M m.toDist y q < ν⁻¹ at hy
@@ -182,8 +184,8 @@ theorem exists_large_ball_rankTwo_coordinate_parameters {γ : ℝ}
       rw [he] at hy
       change @dist M m.toDist y q < β⁻¹
       linarith [inv_pos.mpr hβp]
-    apply (SectionalBoundedBelowAt.scaleMetric_iff (by positivity)).mpr
-    apply SectionalBoundedBelowAt.mono (hsec y hball)
+    apply (Comparison.SectionalBoundedBelowAt.scaleMetric_iff (by positivity)).mpr
+    apply Comparison.SectionalBoundedBelowAt.mono (hsec y hball)
     dsimp [ν]
     nlinarith [sq_nonneg β]
   obtain ⟨ηc, hc, hzero, hrank, hlip, hclose, himage, hcover, htests⟩ :=
@@ -256,10 +258,10 @@ theorem exists_uniform_simultaneous_circle_parameters :
       (∀ x y : C, ∀ e : ℝ, 0 < e →
         ∃ ξ : unitInterval → C, Continuous ξ ∧ ξ 0 = x ∧ ξ 1 = y ∧
           eVariationOn ξ univ < ENNReal.ofReal (dist x y + e)) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
+      dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) →
       ∀ {σ β : ℝ}, σ ≤ a₂ → β ≤ β₀ → KleinerLottApprox q c σ →
       ∀ F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β,
-      (∀ y ∈ ball q β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+      (∀ y ∈ ball q β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
       ∃ η : M → ℝ², ∃ hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball q 200),
       ∃ hrank : ∀ x ∈ ball q 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x),
         η q = 0 ∧ LipschitzOnWith 2 η (ball q 200) ∧
@@ -271,19 +273,19 @@ theorem exists_uniform_simultaneous_circle_parameters :
           (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
           (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
           ∀ R (hR : 0 < R) (hRr : R < 100),
-            let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+            let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
             letI := regularFiberChartedSpace f y₀ (contMDiff_diskPreimageMap isOpen_ball hη 100)
               (fun x _point => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
             let U : TopologicalSpace.Opens
                 (diskPreimageOpens (ball q 200) isOpen_ball η hη.continuousOn 100) :=
-              ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
-                (normedBallInner (F := ℝ²) 100 R).isOpen.preimage
+              ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+                (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage
                   (continuous_diskPreimageMap isOpen_ball hη.continuousOn 100)⟩
-            ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
+            ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
                 (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-                ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
+                ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
               (∀ z, f (Θ z).1 = z.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
-        (Module.finrank ℝ E = 3 → ∀ z : normedBallOpens (F := ℝ²) 100,
+        (Module.finrank ℝ E = 3 → ∀ z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100,
           let f := diskPreimageMap (ball q 200) isOpen_ball η hη.continuousOn 100
           letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
             (fun x _point => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
@@ -338,10 +340,10 @@ theorem exists_simultaneous_circle_parameters {γ : ℝ}
       (∀ x y : C, ∀ e : ℝ, 0 < e →
         ∃ ξ : unitInterval → C, Continuous ξ ∧ ξ 0 = x ∧ ξ 1 = y ∧
           eVariationOn ξ univ < ENNReal.ofReal (dist x y + e)) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
+      dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) →
       ∀ {σ β : ℝ}, σ ≤ a₂ → β ≤ a₂ → KleinerLottApprox q c σ →
       ∀ F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β,
-      (∀ y ∈ ball q β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+      (∀ y ∈ ball q β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
       ∃ η : M → ℝ², ∃ hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball q 200),
       ∃ hrank : ∀ x ∈ ball q 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x),
         η q = 0 ∧ LipschitzOnWith 2 η (ball q 200) ∧
@@ -353,19 +355,19 @@ theorem exists_simultaneous_circle_parameters {γ : ℝ}
           (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
           (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
           ∀ R (hR : 0 < R) (hRr : R < 100),
-            let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+            let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
             letI := regularFiberChartedSpace f y₀ (contMDiff_diskPreimageMap isOpen_ball hη 100)
               (fun x _point => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
             let U : TopologicalSpace.Opens
                 (diskPreimageOpens (ball q 200) isOpen_ball η hη.continuousOn 100) :=
-              ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
-                (normedBallInner (F := ℝ²) 100 R).isOpen.preimage
+              ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+                (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage
                   (continuous_diskPreimageMap isOpen_ball hη.continuousOn 100)⟩
-            ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
+            ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
                 (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-                ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
+                ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
               (∀ z, f (Θ z).1 = z.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
-        (Module.finrank ℝ E = 3 → ∀ z : normedBallOpens (F := ℝ²) 100,
+        (Module.finrank ℝ E = 3 → ∀ z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100,
           let f := diskPreimageMap (ball q 200) isOpen_ball η hη.continuousOn 100
           letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
             (fun x _point => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)

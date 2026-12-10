@@ -13,15 +13,15 @@ noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem riemannianEDistOf_le_ofReal_mul_edist {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
@@ -136,4 +136,4 @@ theorem properSpace_of_bilipschitz_smooth [FiniteDimensional ℝ E] [NeZero (Mod
     _ ≤ ENNReal.ofReal c₂ * ENNReal.ofReal r := by gcongr
     _ = ENNReal.ofReal (c₂ * r) := (ENNReal.ofReal_mul hc₂.le).symm
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric

@@ -13,7 +13,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -152,4 +152,4 @@ theorem affineFree_normalKlein_three_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ
   rw [hk]
   exact four_cycle_average_trace K hc T hT3 a ha rho L hconj hsum v hv
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

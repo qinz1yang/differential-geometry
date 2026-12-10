@@ -40,6 +40,8 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
+open DifferentialGeometry.Topology.Manifold
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -47,7 +49,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
 abbrev DoublePunctured.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev DoublePunctured.E4 := EuclideanSpace ℝ (Fin 4)
@@ -55,7 +57,7 @@ abbrev DoublePunctured.S2 := Metric.sphere (0 : DoublePunctured.E3) 1
 abbrev DoublePunctured.S3 := Metric.sphere (0 : DoublePunctured.E4) 1
 
 def stereographicSmallBallChart (P : DoublePunctured.S3) : BallChart 3 (𝓡 3) DoublePunctured.S3 :=
-  (SphereUnitFilling.sphereBallChart P).scale (1 / 4) (by norm_num) (by norm_num)
+  (ConnectedSum.SphereUnitFilling.sphereBallChart P).scale (1 / 4) (by norm_num) (by norm_num)
 
 def oppositeStereographicSmallBallChart (P : DoublePunctured.S3) : BallChart 3 (𝓡 3) DoublePunctured.S3 where
   chart := (stereographicSmallBallChart P).chart.trans
@@ -184,4 +186,4 @@ theorem sphereDoublePuncturedHomeomorph_upper (P : DoublePunctured.S3) (z : Doub
     (-4 / (1 / 2) ^ 2) • ((-(1 / 2 : ℝ)) • -z.val)
   module
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere

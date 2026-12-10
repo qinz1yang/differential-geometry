@@ -11,9 +11,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -31,7 +33,7 @@ theorem eventually_riemannianBall_volume_ge_of_parabolic_rm_control {H : ℕ →
       (H n).isParabolicallyRmControlledBall (t n) (y n) (r₀ / Real.sqrt (R n))) :
     ∀ᶠ n in atTop,
       ENNReal.ofReal (d.kappa * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt (t n)).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt (t n)).Carrier
           ((H n).stageMetric ((H n).activeStage (t n)) (t n))
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (r₀ / Real.sqrt (R n))) := by
@@ -42,11 +44,11 @@ theorem eventually_riemannianBall_volume_ge_of_parabolic_rm_control {H : ℕ →
   have hc' : (H n).isParabolicallyRmControlledBall (t n) (y n)
       (r₀ / Real.sqrt (R n)) := hc
   have h := hn (y n) hy (t n) le_rfl h0
-    (BackwardPointTrace.singleton (H n) ((H n).activeStage (t n)) (y n)) r₀ hr₀ le_rfl hc'
+    (Surgery.Topology.BackwardPointTrace.singleton (H n) ((H n).activeStage (t n)) (y n)) r₀ hr₀ le_rfl hc'
   have hr : r₀ = Real.sqrt (R n) * (r₀ / Real.sqrt (R n)) := (mul_div_cancel₀ _ hsR.ne').symm
   rw [hr] at h
-  have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
-  exact (Geometry.Riemannian.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
+  have hfin : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
+  exact (DifferentialGeometry.Geometry.Metric.Scaling.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
 theorem hseed_of_tracedKappa {Hs : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier}
@@ -56,20 +58,20 @@ theorem hseed_of_tracedKappa {Hs : ℕ → ObservedHistory.{u}}
         ∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (ts n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x,
         ∀ r'' : ℝ, 0 < r'' → r'' ≤ ρnc n →
           (Hs n).isParabolicallyRmControlledBall v
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'' →
           ENNReal.ofReal (κ * r'' ^ 3) ≤
-            Geometry.Collapse.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
+            DifferentialGeometry.Geometry.Measure.ballVolume ((Hs n).stageMetric ((Hs n).activeStage v) v)
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) r'')
     {r₀ : ℝ} (hr₀ : 0 < r₀)
     (hctrl : ∀ᶠ n in atTop,
       (Hs n).isParabolicallyRmControlledBall (ts n) (ys n) (r₀ / Real.sqrt (R n))) :
     ∀ᶠ n in atTop,
       ENNReal.ofReal (κ * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((Hs n).stageAt (ts n)).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Hs n).stageAt (ts n)).Carrier
           ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
           (riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
             (r₀ / Real.sqrt (R n))) := by
@@ -82,9 +84,9 @@ theorem hseed_of_tracedKappa {Hs : ℕ → ObservedHistory.{u}}
   have hc' : (Hs n).isParabolicallyRmControlledBall (ts n) (ys n)
       (r₀ / Real.sqrt (R n)) := hc
   exact hn (ys n) hy (ts n) le_rfl h0
-    (BackwardPointTrace.singleton (Hs n) ((Hs n).activeStage (ts n)) (ys n))
+    (Surgery.Topology.BackwardPointTrace.singleton (Hs n) ((Hs n).activeStage (ts n)) (ys n))
     (r₀ / Real.sqrt (R n)) (div_pos hr₀ hsR) hρ' hc'
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

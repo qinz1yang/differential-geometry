@@ -14,8 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Connection
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -32,13 +31,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem rm04EvolutionTail_at
     {alpha t0 omega : Real} {hAlphaOmega : alpha < omega} {hT0Omega : t0 < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    {St : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {St : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hAlphaT0 : alpha < t0)
     (hSt : St = S)
     (x₀ : M)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t0 omega hT0Omega))
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega))
     (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real ↦ solutionCurvatureComponents (I := I) St x₀ s x₀ m)
@@ -56,7 +55,7 @@ theorem rm04EvolutionTail_at
             (ricciOneUpCompInFrame (I := I) St (coordInv (I := I) St x₀)
               (coordinateFrameAt (I := I) x₀))
             (rmComp (I := I) St x₀) (t : Real) x₀ (m 0) (m 1) (m 2) (m 3))
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real) := by
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real) := by
   subst hSt
   exact rm04Evolution_at (I := I) _ (isSolutionOn_tailRestrict (I := I) hS hAlphaT0 hT0Omega) x₀
     (coordInvDt (I := I) _ _ x₀)
@@ -66,13 +65,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem rm04EvolutionFamTail
     {alpha t0 omega : Real} {hAlphaOmega : alpha < omega} {hT0Omega : t0 < omega}
-    {S : SolutionFamily (I := I) (M := M)}
-    {St : SolutionFamily (I := I) (M := M)}
-    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {St : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hAlphaT0 : alpha < t0)
     (hSt : St = S) :
     Riemann04BTensorWithRicciDriftEvolutionInFrameOn
-      (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t0 omega hT0Omega)
+      (D := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega)
       (rm04Fam (I := I) St) (rm04LapFam (I := I) St) (uhlenbeckBTensorFamily (I := I) St)
       (ricUpFam (I := I) St) := by
   subst hSt

@@ -11,16 +11,16 @@ public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
 
+open DifferentialGeometry.Topology.Manifold
+
 @[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 open _root_.Bundle _root_.Manifold Matrix MeasureTheory _root_.Metric Set
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -37,9 +37,9 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompleteSpace E] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 private theorem paramDensity_cont_compact
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {K : Set Real} (hK : K ⊆ D.carrier)
     (Ψ : PartialDiffeomorph 𝓘(Real, E) I E M 1)
     {B : Set E} (hB : B ⊆ Ψ.source) :
@@ -77,13 +77,13 @@ private theorem paramDensity_cont_compact
       intro k
       exact hslot (if k = 0 then i else j)
     have heval :=
-      (metricTensor_cont_restrict_of_metricFamilySmoothOn
+      (DifferentialGeometry.Geometry.Metric.Family.metricTensor_cont_restrict_of_metricFamilySmoothOn
         (I := I) (M := M) g_fam hG hK).eval_continuous
         (P := P) (τ := fun q => q.1.1) (b := b)
         (continuous_subtype_val.comp continuous_fst)
         (fun q => q.1.2) hb hv
     refine heval.congr (fun q => ?_)
-    rw [Tensor0SBundle.metricTensorField_apply]
+    rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply]
     simp [b, v, paramGramMatrix_apply]
   have hmatrix : Continuous (fun q : P =>
       paramGramMatrix (I := I) (g_fam q.1.1) Ψ q.2.1) := by
@@ -94,9 +94,9 @@ private theorem paramDensity_cont_compact
 
 omit [CompactSpace M] in
 private theorem exists_param_ctrl_compact
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {K : Set ℝ} (hKc : IsCompact K) (hK : K ⊆ D.carrier) (hKne : K.Nonempty)
     (a : M) :
     let Ψ := NormalCoordinates.expMapDiffeo (I := I) (g_fam 0) a
@@ -110,20 +110,20 @@ private theorem exists_param_ctrl_compact
   classical
   dsimp only
   let Ψ := NormalCoordinates.expMapDiffeo (I := I) (g_fam 0) a
-  let R : Real := expMapC2Radius (I := I) (g_fam 0) a / 4
+  let R : Real := Exponential.GaussLemma.expMapC2Radius (I := I) (g_fam 0) a / 4
   let B : Set E := Metric.closedBall (0 : E) (2 * R)
   have hR_pos : 0 < R := by
     dsimp [R]
-    exact div_pos (expMapC2Radius_pos (I := I) (g_fam 0) a) (by norm_num)
+    exact div_pos (Exponential.GaussLemma.expMapC2Radius_pos (I := I) (g_fam 0) a) (by norm_num)
   have hB : B ⊆ Ψ.source := by
     intro w hw
-    apply mem_expMapDiffeo_source_of_norm_lt_radius
+    apply Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius
       (I := I) (g_fam 0) a
     have hw_le : ‖w‖ ≤ 2 * R := by
       simpa [B, Metric.mem_closedBall, dist_zero_right] using hw
-    have h2R_lt : 2 * R < expMapC2Radius (I := I) (g_fam 0) a := by
+    have h2R_lt : 2 * R < Exponential.GaussLemma.expMapC2Radius (I := I) (g_fam 0) a := by
       dsimp [R]
-      nlinarith [expMapC2Radius_pos (I := I) (g_fam 0) a]
+      nlinarith [Exponential.GaussLemma.expMapC2Radius_pos (I := I) (g_fam 0) a]
     exact lt_of_le_of_lt hw_le h2R_lt
   let T := {t : Real // t ∈ K}
   let P := T × B
@@ -169,7 +169,7 @@ private theorem exists_param_ctrl_compact
         (fun q => hB q.1.2.2))
   have hspeed : Continuous speed := by
     have hquad :=
-      metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+      DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
         (I := I) (M := M) g_fam hG hK
     have hpull : Continuous (fun q : Q =>
         (q.1.1,
@@ -247,18 +247,18 @@ private theorem exists_param_ctrl_compact
     simpa [mul_comm] using
       (mul_le_mul_of_nonneg_left hspeed_le' (norm_nonneg v))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem family_compact_small_ball_lower
     [T2Space (TangentBundle I M)]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {K : Set ℝ} (hKc : IsCompact K) (hK : K ⊆ D.carrier) (hKne : K.Nonempty) :
     ∃ kappa delta : ℝ, 0 < kappa ∧ 0 < delta ∧
       ∀ t ∈ K, ∀ p : M, ∀ r : ℝ, 0 < r → r ≤ delta →
         ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
-          riemannianVolumeMeasure I M (g_fam t)
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M (g_fam t)
             {x : M | riemannianEDistOf (I := I) (g_fam t) p x < ENNReal.ofReal r} := by
   classical
   by_cases hM : IsEmpty M
@@ -314,11 +314,11 @@ private theorem family_compact_small_ball_lower
     obtain ⟨i, hi, _⟩ := ha
     exact ⟨i, hi⟩
   let unitVol : Real :=
-    ((modelHaar (E := E)) (Metric.ball (0 : E) 1)).toReal
+    ((Analysis.Integration.Measure.Chart.modelHaar (E := E)) (Metric.ball (0 : E) 1)).toReal
   have hunit_pos : 0 < unitVol := by
     dsimp only [unitVol]
     exact ENNReal.toReal_pos
-      (Metric.measure_ball_pos (modelHaar (E := E)) (0 : E) one_pos).ne'
+      (Metric.measure_ball_pos (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (0 : E) one_pos).ne'
       measure_ball_lt_top.ne
   let kLoc : M → Real :=
     fun a => cLoc a * (LLoc a)⁻¹ ^ Module.finrank Real E * unitVol
@@ -395,7 +395,7 @@ private theorem family_compact_small_ball_lower
         ENNReal.ofReal r} := by
     intro x hx
     obtain ⟨z, hz, rfl⟩ := hx
-    have hdist := param_edist_le (I := I) (Ψ a)
+    have hdist := Distance.param_edist_le (I := I) (Ψ a)
       (hsource a) hspd (hseg z hz)
     rw [← hwp]
     refine lt_of_le_of_lt hdist ?_
@@ -408,27 +408,27 @@ private theorem family_compact_small_ball_lower
         _ = r := by field_simp
     exact (ENNReal.ofReal_lt_ofReal_iff hr).2 hmul
   have hparam :
-      ENNReal.ofReal (cLoc a) * (modelHaar (E := E)) B ≤
-        riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+      ENNReal.ofReal (cLoc a) * (Analysis.Integration.Measure.Chart.modelHaar (E := E)) B ≤
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
           ((Ψ a) '' B) := by
     apply param_vol_ge (I := I) (g_fam (t : Real)) (Ψ a)
       measurableSet_ball hB_source
     intro z hz
     exact (hctrl_t z (hB_closed hz)).1
   have hmono :
-      riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
           ((Ψ a) '' B) ≤
-        riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
           {x : M | riemannianEDistOf (I := I) (g_fam (t : Real)) p x <
             ENNReal.ofReal r} :=
     measure_mono himage
   have hball :
-      (modelHaar (E := E)) B =
+      (Analysis.Integration.Measure.Chart.modelHaar (E := E)) B =
         ENNReal.ofReal ((r / LLoc a) ^ Module.finrank Real E) *
-          (modelHaar (E := E)) (Metric.ball (0 : E) 1) := by
+          (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (Metric.ball (0 : E) 1) := by
     simpa only [B] using
       (MeasureTheory.Measure.addHaar_ball_of_pos
-        (μ := modelHaar (E := E)) (x := w) hrad_pos)
+        (μ := Analysis.Integration.Measure.Chart.modelHaar (E := E)) (x := w) hrad_pos)
   have hkappa_ofReal :
       ENNReal.ofReal kappa ≤ ENNReal.ofReal (kLoc a) :=
     ENNReal.ofReal_le_ofReal (hkappa_le a ha)
@@ -436,7 +436,7 @@ private theorem family_compact_small_ball_lower
     ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank Real E
         ≤ ENNReal.ofReal (kLoc a) *
             ENNReal.ofReal r ^ Module.finrank Real E := by gcongr
-    _ = ENNReal.ofReal (cLoc a) * (modelHaar (E := E)) B := by
+    _ = ENNReal.ofReal (cLoc a) * (Analysis.Integration.Measure.Chart.modelHaar (E := E)) B := by
       rw [hball]
       dsimp only [kLoc, unitVol]
       rw [ENNReal.ofReal_mul (mul_nonneg (hc_pos a).le
@@ -450,23 +450,23 @@ private theorem family_compact_small_ball_lower
           ENNReal.ofReal_div_of_pos hL_pos]
       simp only [div_eq_mul_inv, mul_pow]
       ac_rfl
-    _ ≤ riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+    _ ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
           ((Ψ a) '' B) := hparam
-    _ ≤ riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+    _ ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
           {x : M | riemannianEDistOf (I := I) (g_fam (t : Real)) p x <
             ENNReal.ofReal r} := hmono
 
 theorem exists_uniform_small_ball_volume_lower_bound_of_compact_family
     [T2Space (TangentBundle I M)]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {K : Set ℝ} (hKc : IsCompact K) (hK : K ⊆ D.carrier)
     {rho : ℝ} (hrho : 0 < rho) :
     ∃ kappa : ℝ, 0 < kappa ∧
       ∀ t ∈ K, ∀ p : M, ∀ r : ℝ, 0 < r → r ≤ rho →
         ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
-          riemannianVolumeMeasure I M (g_fam t)
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M (g_fam t)
             {x : M | riemannianEDistOf (I := I) (g_fam t) p x < ENNReal.ofReal r} := by
   by_cases hKne : K.Nonempty
   swap
@@ -494,14 +494,14 @@ theorem exists_uniform_small_ball_volume_lower_bound_of_compact_family
         rw [ENNReal.ofReal_mul hkappa0.le, ENNReal.ofReal_pow hc.le,
           ENNReal.ofReal_mul hc.le, mul_pow]
         ac_rfl
-    _ ≤ riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+    _ ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
         {x : M | riemannianEDistOf (I := I) (g_fam (t : Real)) p x <
           ENNReal.ofReal (c * r)} := hsmall t ht p (c * r) hcr hcrdelta
-    _ ≤ riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+    _ ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
         {x : M | riemannianEDistOf (I := I) (g_fam (t : Real)) p x <
           ENNReal.ofReal r} := by
       apply measure_mono
       intro x hx
       exact hx.trans_le (ENNReal.ofReal_le_ofReal hcrr)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

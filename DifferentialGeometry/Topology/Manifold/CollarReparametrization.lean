@@ -13,7 +13,6 @@ open scoped ContDiff Manifold
 
 namespace PartialDiffeomorph
 
-open DifferentialGeometry.Topology.Manifold
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]

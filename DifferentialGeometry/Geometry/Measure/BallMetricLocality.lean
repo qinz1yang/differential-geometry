@@ -11,8 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Measure
@@ -37,8 +36,8 @@ theorem riemannianVolumeMeasure_ball_eq_of_eqOn_outer_closedBall
   have hopen : IsOpen (riemannianBallOf g x ρ) :=
     isOpen_lt (by
       unfold riemannianEDistOf
-      exact Riemannian.continuous_riemannianEDist g x) continuous_const
-  apply Riemannian.VolumeComparison.riemannianVolumeMeasure_apply_eq_of_inner_eqOn
+      exact Comparison.Distance.continuous_riemannianEDist g x) continuous_const
+  apply Comparison.Volume.riemannianVolumeMeasure_apply_eq_of_inner_eqOn
     g' g hopen.measurableSet
   intro z hz v
   change riemannianEDistOf g x z < ENNReal.ofReal ρ at hz
@@ -73,9 +72,9 @@ theorem ballVolume_of_isometricOnOpen [CompactSpace N] [J.Boundaryless]
     simp [DifferentialGeometry.Topology.PartialDiffeomorph.restrict]
   unfold ballVolume
   rw [← hΦp, ← himage]
-  exact (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_image_eq_of_isometricOn
+  exact (DifferentialGeometry.Analysis.Integration.Measure.riemannianVolumeMeasure_image_eq_of_isometricOn
     (A := riemannianBallOf g₁ p r) g₁ h₁ Φ' hmetric
-    (isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g₁ p)
+    (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g₁ p)
       continuous_const) hball').symm
 
 end IsometricOnOpen

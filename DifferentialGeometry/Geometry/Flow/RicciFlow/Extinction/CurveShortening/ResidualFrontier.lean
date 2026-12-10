@@ -13,12 +13,11 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -26,13 +25,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace M]
   [hNonempty : Nonempty M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [SigmaCompactSpace M] in
 theorem rfs_csf_embedded_area_iff_window (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → ContinuousFreeLoop M)
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
-    (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
+    (hγ : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
+    (hi : (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
     (hctr : ∀ t ∈ Icc a b, IsContractibleLoop (γ t)) :
     LoopFamilyLeastAreaSlopeBound (I := I) (M := M) B γ ↔
       LoopFamilyWindowComparison (I := I) (M := M) B γ := by
@@ -45,14 +44,14 @@ theorem rfs_csf_embedded_area_iff_window (B : RicciBackground (I := I) (M := M) 
       (continuousOn_loopFamily_areaError B γ hγ hi)
       (fun s hs u hu => by
         have h := hwindow s hs u hu
-        simpa only [areaIntegratingFactor_eq_exp_integral_div] using h)
+        simpa only [DifferentialGeometry.Geometry.Flow.CurveShortening.areaIntegratingFactor_eq_exp_integral_div] using h)
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem loopFamilyWindowComparison_of_leastArea_eq_zero
     (B : RicciBackground (I := I) (M := M) D a b) (γ : ℝ → ContinuousFreeLoop M)
-    (hzero : ∀ t ∈ Icc a b, loopFamilyLeastArea B.family.metric γ t = 0)
+    (hzero : ∀ t ∈ Icc a b, DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t = 0)
     (hF : ∀ v ∈ Icc a b, 0 ≤ -2 * Real.pi +
-      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) :
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) :
     LoopFamilyWindowComparison (I := I) (M := M) B γ := by
   intro s hs u hu
   have hsu : s ≤ u := hu.1
@@ -64,21 +63,21 @@ theorem loopFamilyWindowComparison_of_leastArea_eq_zero
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_immersed_area_of_leastArea_eq_zero
     (B : RicciBackground (I := I) (M := M) D a b) (γ : ℝ → ContinuousFreeLoop M)
-    (hzero : ∀ t ∈ Icc a b, loopFamilyLeastArea B.family.metric γ t = 0)
+    (hzero : ∀ t ∈ Icc a b, DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t = 0)
     (hF : ∀ v ∈ Icc a b, 0 ≤ -2 * Real.pi +
-      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) :
+    ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
-          loopFamilyLeastArea B.family.metric γ s +
-            ∫ v in s..t, areaIntegratingFactor B.family s v *
-              (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
+        DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor B.family s t * DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t ≤
+          DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ s +
+            ∫ v in s..t, DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.areaIntegratingFactor B.family s v *
+              (-2 * Real.pi + (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
       (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B.family.metric γ (t + h) -
-            loopFamilyLeastArea B.family.metric γ t) / h ≤
-          -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
-            (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
-  have hcont : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) :=
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ (t + h) -
+            DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t) / h ≤
+          -2 * Real.pi - DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.scalarMinimum B.family t * DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ t / 2 +
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
+  have hcont : ContinuousOn (DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.loopFamilyLeastArea B.family.metric γ) (Icc a b) :=
     continuousOn_const.congr fun t ht => hzero t ht
   refine ⟨hcont, loopFamilyWindowComparison_of_leastArea_eq_zero B γ hzero hF, ?_⟩
   intro t ht ε hε
@@ -88,7 +87,7 @@ theorem rfs_csf_immersed_area_of_leastArea_eq_zero
   rw [hzero (t + h) hthmem, hzero t htmem]
   have ht' := hF t htmem
   have h0 : (0 : ℝ) ≤ -2 * Real.pi +
-      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by linarith
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by linarith
   simpa using h0
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

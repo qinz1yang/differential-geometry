@@ -28,20 +28,20 @@ private theorem curvature_identity_of_constant_sectional_curvature
     Curvature.metricRm04StandardAt g p v w w v =
       K * (g.inner p v v * g.inner p w w - g.inner p v w * g.inner p v w) := by
   by_cases hvw : LinearIndependent ℝ ![v, w]
-  · have hd := Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g p v w hvw
+  · have hd := Curvature.Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g p v w hvw
     have hk := hg p v w hvw
-    rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div] at hk
+    rw [Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div] at hk
     have hd' : g.inner p v v * g.inner p w w - (g.inner p v w) ^ 2 ≠ 0 := by
-      simpa only [Riemannian.sectionalCurvatureDenominator_def] using ne_of_gt hd
+      simpa only [Curvature.Riemann.sectionalCurvatureDenominator_def] using ne_of_gt hd
     simpa only [pow_two] using (div_eq_iff hd').mp hk
   · rw [Geometry.metricRm04StandardAt_eq_zero_of_not_linearIndependent g p v w hvw]
-    have hd : Riemannian.sectionalCurvatureDenominator g p v w = 0 := by
-      apply le_antisymm _ (Riemannian.sectionalCurvatureDenominator_nonneg g p v w)
+    have hd : Curvature.Riemann.SectionalCurvature.sectionalCurvatureDenominator g p v w = 0 := by
+      apply le_antisymm _ (Curvature.Riemann.sectionalCurvatureDenominator_nonneg g p v w)
       apply le_of_not_gt
       intro hpos
-      exact hvw (Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+      exact hvw (Curvature.Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
         g p v w hpos)
-    rw [Riemannian.sectionalCurvatureDenominator_def, pow_two] at hd
+    rw [Curvature.Riemann.sectionalCurvatureDenominator_def, pow_two] at hd
     rw [hd, mul_zero]
 
 theorem mostow_prasad
@@ -52,8 +52,8 @@ theorem mostow_prasad
     (hhcurvature : hasConstantSectionalCurvature h K)
     (hgcomplete : DifferentialGeometry.RiemannianMetricComplete g)
     (hhcomplete : DifferentialGeometry.RiemannianMetricComplete h)
-    (hgvolume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
-    (hhvolume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤)
+    (hgvolume : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
+    (hhvolume : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤)
     (u : ContinuousMap.HomotopyEquiv M N) :
     ∃! f : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N,
       (∀ (p : M) (v w : TangentSpace (𝓡 3) p),
@@ -80,10 +80,10 @@ theorem mostow_prasad
   · rw [hfa']
     exact ha.symm
   · intro b hb
-    have hmetric : Diffeomorph.pullbackMetricCross h b = g := by
+    have hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h b = g := by
       apply SmoothRiemannianMetric.ext_inner
       intro p v w
-      rw [Diffeomorph.pullbackMetricCross_inner]
+      rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
       exact hb.1 p v w
     let b' : M ≃ᵢ N := {
       b.toEquiv with

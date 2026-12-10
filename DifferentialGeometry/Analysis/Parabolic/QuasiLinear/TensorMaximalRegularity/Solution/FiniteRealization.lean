@@ -44,22 +44,22 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open TensorHeatEquation TensorSpectral TimeSobolev
+open TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 variable {ι : Type*} [Fintype ι]
 
 theorem contDiff_and_continuousOn_iteratedDeriv_duhamel_realization
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n) {T : ℝ} (hT : 0 < T)
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))) T) :
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 1)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (n : ℝ))) T) :
     let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0) (by exact_mod_cast hn))
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0) (by exact_mod_cast hn))
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1))
     let u := maximalRegularityDuhamelVectorMap hT
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2)))
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2)))
       (J.compLpL 2 (timeMeasure T) F)
     let f := fun t (x : ℝ) => scalarH1PiToContinuous g (P f₀ + u.toFun t)
       (x : AddCircle (1 : ℝ))
@@ -72,19 +72,19 @@ theorem contDiff_and_continuousOn_iteratedDeriv_duhamel_realization
   have hc := tensorResolventL2_isCompactOperator
     (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0
   obtain ⟨w, hw, hwlo, _⟩ := maximalRegularityDuhamelVectorMap_exists_continuousOn_representative
-    hT hc (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2))) F
+    hT hc (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 2))) F
   have hlow (t : ℝ) (ht : t ∈ Icc 0 T) : P (w t) = u.toFun t := by
     have h := maximalRegularityDuhamelVectorMap_toFun_tensorHsInclusion
       hnR hT hc
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2))) F ht
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n : ℝ) + 2))) F ht
     rw [map_zero] at h
     have hcomp : P (w t) = J
         (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
             hnR_add_one) (w t)) := by
       apply PiLp.ext
       intro i
-      exact tensorHsInclusion_trans_apply (g := g) (r := 0) (s := 0)
+      exact Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply (g := g) (r := 0) (s := 0)
         hnR hnR_add_one (w t i)
     exact hcomp.trans ((congrArg J (hwlo t ht)).trans h)
   have hf (t : ℝ) (ht : t ∈ Icc 0 T) : f t = fun x : ℝ =>

@@ -28,7 +28,7 @@ public section
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
@@ -37,7 +37,6 @@ namespace Metric
 namespace Perturbation
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
@@ -54,7 +53,7 @@ theorem endoCovariantDerivative_metricComparisonDifferenceEndomorphism_resolvent
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (V W Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     g₁.inner x
-        (((endoCovariantDerivative (I := I) (M := M) g₀)
+        (((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x (V x)) (W x)) (Z x) =
       - metricDiffCovDeriv (I := I) g₁ g₀
           (fun y : M => V y)
@@ -67,41 +66,41 @@ theorem endoCovariantDerivative_metricComparisonDifferenceEndomorphism_resolvent
     rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_inner, cotangentToDualLinear_apply,
       cotangentToDual_g0FlatCLM]
   have hpair : g₁.inner x
-        (((endoCovariantDerivative (I := I) (M := M) g₀)
+        (((Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoCovariantDerivative (I := I) (M := M) g₀)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x (V x)) (W x)) (Z x) =
-      - g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
+      - g₁.inner x (Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x
           (metricComparisonEndomorphism (I := I) g₀ g₁ x (W x)) (V x)) (Z x)
-        - g₀.inner x (W x) (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) := by
-    rw [endoCov_gInvDiffRaisedField_fibrewise (I := I) g₀ g₁ x (V x) (W x)]
+        - g₀.inner x (W x) (Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) := by
+    rw [Analysis.Integration.L2.Tensor.endoCov_gInvDiffRaisedField_fibrewise (I := I) g₀ g₁ x (V x) (W x)]
     rw [map_add, add_apply, map_neg, neg_apply,
       inverseMetricSharpFib_inner, cotangentToDualLinear_apply, cotangentToDual_dualToCotangent]
     simp only [ContinuousLinearMap.coe_coe, neg_apply,
       ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
-    rw [show (cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x (W x)))
-            (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) =
-          g₀.inner x (W x) (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) from
+    rw [show (cotangentToCLM (I := I) (ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x (W x)))
+            (Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) =
+          g₀.inner x (W x) (Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) from
       cotangentToDual_g0FlatCLM (I := I) g₀ x (W x)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x))]
+        (Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Z x) (V x))]
     ring
   have hk1 := connectionDifference_koszul_metricDiff (I := I) g₁ g₀
     (X := fun y : M => V y) (Y := fun y : M => metricComparisonEndomorphism (I := I) g₀ g₁ y (W y))
     (Z := fun y : M => Z y) V.mdifferentiableAt
-    ((metricComparisonEndomorphism_section_contMDiff (I := I) g₀ g₁ W x).mdifferentiableAt (by norm_num))
+    ((Analysis.Integration.L2.Tensor.metricComparisonEndomorphism_section_contMDiff (I := I) g₀ g₁ W x).mdifferentiableAt (by norm_num))
     Z.mdifferentiableAt
   have hk2 := connectionDifference_koszul_metricDiff (I := I) g₁ g₀
     (X := fun y : M => V y) (Y := fun y : M => Z y)
     (Z := fun y : M => metricComparisonEndomorphism (I := I) g₀ g₁ y (W y)) V.mdifferentiableAt
     Z.mdifferentiableAt
-    ((metricComparisonEndomorphism_section_contMDiff (I := I) g₀ g₁ W x).mdifferentiableAt (by norm_num))
+    ((Analysis.Integration.L2.Tensor.metricComparisonEndomorphism_section_contMDiff (I := I) g₀ g₁ W x).mdifferentiableAt (by norm_num))
   have hsym := metricDiffCovDeriv_symm_right (I := I) g₁ g₀
     (fun y : M => V y) (fun y : M => Z y)
     (fun y : M => metricComparisonEndomorphism (I := I) g₀ g₁ y (W y)) x
-  have hconv : g₀.inner x (W x) (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) =
-      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x))
+  have hconv : g₀.inner x (W x) (Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) =
+      g₁.inner x (Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Z x) (V x))
         (metricComparisonEndomorphism (I := I) g₀ g₁ x (W x)) := by
-    rw [← hg1gir (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)),
+    rw [← hg1gir (Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)),
       g₁.symm x (metricComparisonEndomorphism (I := I) g₀ g₁ x (W x))
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x))]
+        (Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (Z x) (V x))]
   rw [hpair, hconv]
   linarith [hk1, hk2, hsym]
 

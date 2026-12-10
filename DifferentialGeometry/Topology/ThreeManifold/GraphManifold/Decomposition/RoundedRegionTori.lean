@@ -203,7 +203,7 @@ theorem exists_negative_halfCollar (S : TorusSeam W) {δ : ℝ} (hδ : 0 < δ)
   exact ⟨L, hsrc, htgt, hbd, fun t s hs hs1 => heq t s hs hs1⟩
 
 theorem exists_boundaryTori_roundedRegionPiece (j : ConnectedComponents R.roundedBase) :
-    ∃ (n : ℕ) (E : BoundaryTori (R.roundedRegionPiece j).toCarrier n),
+    ∃ (n : ℕ) (E : Geometrization.GraphPresentation.BoundaryTori (R.roundedRegionPiece j).toCarrier n),
       (R.roundedRegionPiece j).toCarrier.model.boundary (R.roundedRegionPiece j).toCarrier.Carrier =
         E.image := by
   classical
@@ -262,7 +262,7 @@ theorem exists_boundaryTori_roundedRegionPiece (j : ConnectedComponents R.rounde
       exact hLbd (eo.symm i) t
 
 theorem rawPiece_of_roundedRegionPiece (j : ConnectedComponents R.roundedBase) :
-    ∃ X : CompactCarrier.{u}, Nonempty (RawGraphPresentation X) ∧
+    ∃ X : CompactCarrier.{u}, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation X) ∧
       Nonempty (X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ (R.roundedRegionPiece j).Piece) := by
   obtain ⟨n, E, hb⟩ := R.exists_boundaryTori_roundedRegionPiece j
   exact R.rawPiece_of_roundedRegionPiece_of_boundaryTori j E hb

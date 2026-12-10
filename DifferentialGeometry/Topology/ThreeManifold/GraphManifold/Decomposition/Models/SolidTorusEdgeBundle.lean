@@ -12,9 +12,9 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeBundle
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local instance edgeBundleCarrierCharts : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
@@ -30,21 +30,21 @@ attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellCharte
 variable (Z : ZeroDomains Wc)
 
 abbrev edgeBundle : EdgeBundle Wc :=
-  edgeBundleOfCut (stageGeometry Z) (cutChoice Z) (edgeFacts Z)
+  edgeBundleOfCut (SolidTorusEdgeBase.stageGeometry Z) (SolidTorusEdgeBase.cutChoice Z) (SolidTorusEdgeBase.edgeFacts Z)
 
-theorem disk_eq (c : Base1) :
+theorem disk_eq (c : SolidTorusEdgeBase.Base1) :
     (edgeBundle Z).disk c = fibreSet ((c.val : EuclideanSpace ℝ (Fin 1)) 0) := by
   ext y
   constructor
   · rintro ⟨x, ⟨hc, hh⟩, rfl⟩
-    have hy : x.val ∈ edgeParent := (stageGeometry Z).edge.restrictParent_le _ x.2
+    have hy : x.val ∈ edgeParent := (SolidTorusEdgeBase.stageGeometry Z).edge.restrictParent_le _ x.2
     refine ⟨hy, ?_, hh⟩
     have h0 : (edgeProj ⟨x.val, hy⟩) 0 = (c.val : EuclideanSpace ℝ (Fin 1)) 0 :=
       congrArg (fun k => (k.val : EuclideanSpace ℝ (Fin 1)) 0) hc
     rw [edgeProj_val] at h0
     exact h0
   · rintro ⟨hy, ht, h1⟩
-    refine ⟨⟨y, (stageGeometry Z).edge.mem_restrictParent_of hy trivial⟩, ⟨?_, h1⟩, rfl⟩
+    refine ⟨⟨y, (SolidTorusEdgeBase.stageGeometry Z).edge.mem_restrictParent_of hy trivial⟩, ⟨?_, h1⟩, rfl⟩
     apply Subtype.ext
     change edgeProj ⟨y, hy⟩ = c.val
     rw [edgeProj_eq_single hy, ht]
@@ -52,19 +52,19 @@ theorem disk_eq (c : Base1) :
     fin_cases i
     simp
 
-theorem rim_eq (c : Base1) :
+theorem rim_eq (c : SolidTorusEdgeBase.Base1) :
     (edgeBundle Z).rim c = rimSet ((c.val : EuclideanSpace ℝ (Fin 1)) 0) := by
   ext y
   constructor
   · rintro ⟨x, ⟨hc, hh⟩, rfl⟩
-    have hy : x.val ∈ edgeParent := (stageGeometry Z).edge.restrictParent_le _ x.2
+    have hy : x.val ∈ edgeParent := (SolidTorusEdgeBase.stageGeometry Z).edge.restrictParent_le _ x.2
     refine ⟨hy, ?_, hh⟩
     have h0 : (edgeProj ⟨x.val, hy⟩) 0 = (c.val : EuclideanSpace ℝ (Fin 1)) 0 :=
       congrArg (fun k => (k.val : EuclideanSpace ℝ (Fin 1)) 0) hc
     rw [edgeProj_val] at h0
     exact h0
   · rintro ⟨hy, ht, h1⟩
-    refine ⟨⟨y, (stageGeometry Z).edge.mem_restrictParent_of hy trivial⟩, ⟨?_, h1⟩, rfl⟩
+    refine ⟨⟨y, (SolidTorusEdgeBase.stageGeometry Z).edge.mem_restrictParent_of hy trivial⟩, ⟨?_, h1⟩, rfl⟩
     apply Subtype.ext
     change edgeProj ⟨y, hy⟩ = c.val
     rw [edgeProj_eq_single hy, ht]
@@ -72,31 +72,31 @@ theorem rim_eq (c : Base1) :
     fin_cases i
     simp
 
-def cbasePoint : Base1 := ⟨EuclideanSpace.single (0 : Fin 1) 0, trivial⟩
+def cbasePoint : SolidTorusEdgeBase.Base1 := ⟨EuclideanSpace.single (0 : Fin 1) 0, trivial⟩
 
-theorem cbasePoint_mem : cbasePoint ∈ (Subtype.val ⁻¹' edgeC2 : Set Base1) := by
+theorem cbasePoint_mem : cbasePoint ∈ (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1) := by
   exact ⟨le_refl (0 : ℝ), zero_le_one⟩
 
-def cbaseComp : Component (Subtype.val ⁻¹' edgeC2 : Set Base1) :=
+def cbaseComp : Component (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1) :=
   Component.of cbasePoint_mem
 
 theorem cbaseComp_val :
-    cbaseComp.1 = (Subtype.val ⁻¹' edgeC2 : Set Base1) :=
-  (show IsPreconnected (Subtype.val ⁻¹' edgeC2 : Set Base1) from by
-    rw [cbase_eq]
-    exact coordHomeo.isPreconnected_preimage.mpr isPreconnected_Icc).connectedComponentIn cbasePoint_mem
+    cbaseComp.1 = (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1) :=
+  (show IsPreconnected (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1) from by
+    rw [SolidTorusEdgeBase.cbase_eq]
+    exact SolidTorusEdgeBase.coordHomeo.isPreconnected_preimage.mpr isPreconnected_Icc).connectedComponentIn cbasePoint_mem
 
-theorem actualComponent_eq (C : Component (Subtype.val ⁻¹' edgeC2 : Set Base1)) :
+theorem actualComponent_eq (C : Component (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1)) :
     C = cbaseComp := by
   apply Subtype.ext
   obtain ⟨x, hx, hC⟩ := C.2
   rw [hC, cbaseComp_val]
-  exact (show IsPreconnected (Subtype.val ⁻¹' edgeC2 : Set Base1) from by
-    rw [cbase_eq]
-    exact coordHomeo.isPreconnected_preimage.mpr isPreconnected_Icc).connectedComponentIn hx
+  exact (show IsPreconnected (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1) from by
+    rw [SolidTorusEdgeBase.cbase_eq]
+    exact SolidTorusEdgeBase.coordHomeo.isPreconnected_preimage.mpr isPreconnected_Icc).connectedComponentIn hx
 
 def componentEquiv :
-    (Fin 1 ⊕ Fin 0) ≃ Component (Subtype.val ⁻¹' edgeC2 : Set Base1) where
+    (Fin 1 ⊕ Fin 0) ≃ Component (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1) where
   toFun _ := cbaseComp
   invFun _ := Sum.inl 0
   left_inv s := by
@@ -105,18 +105,18 @@ def componentEquiv :
     · exact j.elim0
   right_inv C := (actualComponent_eq C).symm
 
-def intervalBase (t : Icc (0 : ℝ) 1) : Base1 :=
+def intervalBase (t : Icc (0 : ℝ) 1) : SolidTorusEdgeBase.Base1 :=
   ⟨EuclideanSpace.single (0 : Fin 1) t.val, trivial⟩
 
 theorem intervalBase_embedding :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 1) ∞ intervalBase := by
   exact ((isSmoothEmbedding_subtypeVal_Icc (x := (0 : ℝ)) (y := 1)
-    (n := ∞)).continuousLinearEquiv_comp edgeCoordinateLinearEquiv.symm).diffeomorph_comp
+    (n := ∞)).continuousLinearEquiv_comp SolidTorusEdgeBase.edgeCoordinateLinearEquiv.symm).diffeomorph_comp
     (openDiffeomorphOfForall (I := 𝓡 1)
       (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))) (fun _ => trivial)).symm
 
 theorem intervalBase_range :
-    range intervalBase = (Subtype.val ⁻¹' edgeC2 : Set Base1) := by
+    range intervalBase = (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1) := by
   ext c
   constructor
   · rintro ⟨t, rfl⟩
@@ -130,12 +130,12 @@ theorem intervalBase_range :
     simp
 
 theorem intervalBase_iccEnd_mem_frontier (b : Bool) :
-    intervalBase (iccEnd b) ∈ frontier (Subtype.val ⁻¹' edgeC2 : Set Base1) := by
-  rw [frontier_cbase]
+    intervalBase (iccEnd b) ∈ frontier (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1) := by
+  rw [SolidTorusEdgeBase.frontier_cbase]
   cases b <;> simp [intervalBase, iccEnd]
 
 def endpointEquiv : (Fin 1 × Bool) ≃
-    {c : Base1 // c ∈ frontier (Subtype.val ⁻¹' edgeC2 : Set Base1)} where
+    {c : SolidTorusEdgeBase.Base1 // c ∈ frontier (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1)} where
   toFun p := ⟨intervalBase (iccEnd p.2), intervalBase_iccEnd_mem_frontier p.2⟩
   invFun e := (0, decide ((e.1.val : EuclideanSpace ℝ (Fin 1)) 0 = 1))
   left_inv := by
@@ -144,9 +144,9 @@ def endpointEquiv : (Fin 1 × Bool) ≃
     cases b <;> simp [intervalBase, iccEnd]
   right_inv := by
     rintro ⟨c, hc⟩
-    have he : c ∈ {c : Base1 | (c.val : EuclideanSpace ℝ (Fin 1)) 0 = 0 ∨
+    have he : c ∈ {c : SolidTorusEdgeBase.Base1 | (c.val : EuclideanSpace ℝ (Fin 1)) 0 = 0 ∨
         (c.val : EuclideanSpace ℝ (Fin 1)) 0 = 1} := by
-      rw [← frontier_cbase]
+      rw [← SolidTorusEdgeBase.frontier_cbase]
       exact hc
     apply Subtype.ext
     apply Subtype.ext
@@ -166,9 +166,9 @@ theorem wholeComponent_eq :
   ext y
   constructor
   · rintro ⟨x, ⟨hc, hh⟩, rfl⟩
-    have hy : x.val ∈ edgeParent := (stageGeometry Z).edge.restrictParent_le _ x.2
-    have hc' : (stageGeometry Z).edge.restrictProj (cutChoice Z).edgeBaseOpen x ∈
-        (Subtype.val ⁻¹' edgeC2 : Set Base1) := by
+    have hy : x.val ∈ edgeParent := (SolidTorusEdgeBase.stageGeometry Z).edge.restrictParent_le _ x.2
+    have hc' : (SolidTorusEdgeBase.stageGeometry Z).edge.restrictProj (SolidTorusEdgeBase.cutChoice Z).edgeBaseOpen x ∈
+        (Subtype.val ⁻¹' SolidTorusEdgeBase.edgeC2 : Set SolidTorusEdgeBase.Base1) := by
       rw [← cbaseComp_val]
       exact hc
     refine ⟨hy, ?_, hh⟩
@@ -176,9 +176,9 @@ theorem wholeComponent_eq :
     rw [edgeProj_val] at h0
     exact h0
   · rintro ⟨hy, ht, h1⟩
-    refine ⟨⟨y, (stageGeometry Z).edge.mem_restrictParent_of hy trivial⟩, ⟨?_, h1⟩, rfl⟩
+    refine ⟨⟨y, (SolidTorusEdgeBase.stageGeometry Z).edge.mem_restrictParent_of hy trivial⟩, ⟨?_, h1⟩, rfl⟩
     rw [cbaseComp_val]
-    change (edgeProj ⟨y, hy⟩) ∈ edgeC2
+    change (edgeProj ⟨y, hy⟩) ∈ SolidTorusEdgeBase.edgeC2
     rw [edgeProj_eq_single hy]
     exact ht
 
@@ -201,7 +201,7 @@ def edgeComponentModels : EdgeComponentModels (edgeBundle Z) where
   intervalTriv_proj _ w t := by
     have hp := rho2_handleEuclid_lt (w, t)
     have hy : handleMap (w, t) ∈ edgeParent := edgeToW_mem_parent hp
-    refine ⟨(stageGeometry Z).edge.mem_restrictParent_of hy trivial, ?_⟩
+    refine ⟨(SolidTorusEdgeBase.stageGeometry Z).edge.mem_restrictParent_of hy trivial, ?_⟩
     apply Subtype.ext
     change edgeProj ⟨handleMap (w, t), hy⟩ = EuclideanSpace.single (0 : Fin 1) t.val
     rw [edgeProj_eq_single hy]
@@ -226,4 +226,4 @@ def edgeComponentModels : EdgeComponentModels (edgeBundle Z) where
   circleTriv_disk j := j.elim0
   circleTriv_rim j := j.elim0
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeBundle

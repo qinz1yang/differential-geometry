@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
 
 public section
 
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -23,8 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma christoffelCorrection_symm_cancel
@@ -37,7 +34,7 @@ lemma christoffelCorrection_symm_cancel
   refine Finset.sum_congr rfl (fun i _ => ?_)
   refine Finset.sum_congr rfl (fun j _ => ?_)
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [chartChristoffel_symm (I := I) g α j i k (extChartAt I α x)]
+  rw [ChartBridge.chartChristoffel_symm (I := I) g α j i k (extChartAt I α x)]
   congr 1
   ring
 

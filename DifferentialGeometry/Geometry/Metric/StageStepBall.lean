@@ -10,9 +10,8 @@ set_option autoImplicit false
 open Filter Set Metric
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Analysis
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -38,4 +37,4 @@ theorem stage_step_mem_ball (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S
   have hsel0 : 0 < ρ (sel (Q.starProjection (F p))) := by linarith
   nlinarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

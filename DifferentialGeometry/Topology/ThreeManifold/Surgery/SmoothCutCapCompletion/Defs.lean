@@ -26,11 +26,11 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
-def SphericalTubeSystem.ofSmoothCutCapTransition {P Q D N : OrientedThreeStage.{u}}
+def SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition {P Q D N : EventData.OrientedThreeStage.{u}}
     (X : SmoothCutCapTransition P Q D N) :
     DifferentialGeometry.Topology.SphericalTubeSystem P.toClosedOrientedManifold where
   Index := X.trace.tubes.Index
@@ -39,20 +39,20 @@ def SphericalTubeSystem.ofSmoothCutCapTransition {P Q D N : OrientedThreeStage.{
   smooth := X.tube_smooth
   disjoint := X.trace.tubes.disjoint
 
-structure SphericalCappingCompletion {P Q D N : OrientedThreeStage.{u}}
+structure SphericalCappingCompletion {P Q D N : EventData.OrientedThreeStage.{u}}
     (X : SmoothCutCapTransition P Q D N) where
   capping : DifferentialGeometry.Topology.SphericalCapping P.toClosedOrientedManifold
-    N.toClosedOrientedManifold (SphericalTubeSystem.ofSmoothCutCapTransition X)
+    N.toClosedOrientedManifold (SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X)
   coreInclusion_eq : ∀ x, capping.coreInclusion x = X.trace.capping.coreInclusion x
 
-structure SmoothCutCapCompletion {P Q D N : OrientedThreeStage.{u}}
+structure SmoothCutCapCompletion {P Q D N : EventData.OrientedThreeStage.{u}}
     (X : SmoothCutCapTransition P Q D N) extends SphericalCappingCompletion X where
   every_component_meets_core : ∀ c : ConnectedComponents Q.Carrier,
-    ∃ x : (SphericalTubeSystem.ofSmoothCutCapTransition X).core, ∃ q : Q.Carrier,
+    ∃ x : (_root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).core, ∃ q : Q.Carrier,
       X.presentation (toSphericalCappingCompletion.capping.coreInclusion x) = Sum.inl q ∧
         ConnectedComponents.mk q = c
   retained_complement :
-    (interior {q : Q.Carrier | ∃ x : (SphericalTubeSystem.ofSmoothCutCapTransition X).core,
+    (interior {q : Q.Carrier | ∃ x : (_root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).core,
       X.presentation (toSphericalCappingCompletion.capping.coreInclusion x) = Sum.inl q})ᶜ =
       {q : Q.Carrier | ∃ b, ∃ z : DifferentialGeometry.Topology.ClosedCell 3,
         X.presentation (toSphericalCappingCompletion.capping.cap b z) = Sum.inl q}
@@ -64,8 +64,8 @@ structure SmoothCutCapCompletion {P Q D N : OrientedThreeStage.{u}}
     | Sum.inl q => Q.toClosedOrientedManifold.orientation.orientation q
     | Sum.inr d => D.toClosedOrientedManifold.orientation.orientation d
 
-def SphericalCutCapTransition.ofSmoothCutCapTransition
-    {P Q D N : OrientedThreeStage.{u}}
+def SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition
+    {P Q D N : EventData.OrientedThreeStage.{u}}
     (X : SmoothCutCapTransition P Q D N) (h : SmoothCutCapCompletion X) :
     DifferentialGeometry.Topology.SphericalCutCapTransition P.toClosedOrientedManifold
       Q.toClosedOrientedManifold where
@@ -84,6 +84,6 @@ def SphericalCutCapTransition.ofSmoothCutCapTransition
   retained_complement := h.retained_complement
   nontrivial := X.trace.nontrivial
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end

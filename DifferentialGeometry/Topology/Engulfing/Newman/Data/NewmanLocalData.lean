@@ -116,8 +116,8 @@ theorem exists_buffered_chart_edge_stellar_refinement {n : ℕ}
     (b : ι → BufferedChart M n) (hcover : ∀ x : K.space, ∃ i, g x ∈ (b i).core)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ (P : SimplicialComplex ℝ E) (I : Finset ι),
-      P.faces.Finite ∧ P.space = K.space ∧ simplicialRefines P K ∧
-      (∀ s ∈ P.faces, s.card ≤ d + 1) ∧ EdgeStellarRefinement K P ∧
+      P.faces.Finite ∧ P.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧
+      (∀ s ∈ P.faces, s.card ≤ d + 1) ∧ DifferentialGeometry.Topology.SimplicialComplex.Stellar.EdgeStellarRefinement K P ∧
       ∀ s ∈ P.faces, ∃ i ∈ I,
         ∀ x : K.space, x.1 ∈ convexHull ℝ (s : Set E) →
           g x ∈ (b i).chart.source ∧
@@ -137,9 +137,9 @@ theorem exists_chart_refinement_preserving_expansions {n : ℕ}
     (b : ι → BufferedChart M n) (hcover : ∀ x : K.space, ∃ i, g x ∈ (b i).core)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ (P : SimplicialComplex ℝ E) (I : Finset ι),
-      P.faces.Finite ∧ P.space = K.space ∧ simplicialRefines P K ∧
+      P.faces.Finite ∧ P.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧
       (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
-      (∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn P A C) ∧
+      (∀ A C, DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C → DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn P A C) ∧
       ∀ s ∈ P.faces, ∃ i ∈ I,
         ∀ x : K.space, x.1 ∈ convexHull ℝ (s : Set E) → g x ∈ (b i).core := by
   classical
@@ -147,7 +147,7 @@ theorem exists_chart_refinement_preserving_expansions {n : ℕ}
     exists_buffered_chart_edge_stellar_refinement K hK g b hcover hd
   refine ⟨P, I, hP, hspace, href, hdim, ?_, hcharts⟩
   intro A C hAC
-  exact hstellar.preserves (fun T => FiniteSimplexExpansionIn T A C)
+  exact hstellar.preserves (fun T => DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn T A C)
     (fun _ d h => d.preserves_finite_expansion h) hAC
 
 end Expansion
@@ -164,7 +164,7 @@ theorem FiniteAdaptedPiecewiseLinearCover.exists_reuse_tolerance
     ∃ ε : ℝ, 0 < ε ∧ ∀ f : C(K.space, M),
       (∀ x : K.space, x.1 ∈ L.space → f x = g x) →
       (∀ x, dist (f x) (g x) < ε) → Nonempty (FiniteAdaptedPiecewiseLinearCover K L f X n p) := by
-  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   let V : Set M := ⋃ i, (b.data i).toBufferedChart.core
   have hV : IsOpen V := isOpen_iUnion (fun i => (b.data i).toBufferedChart.isOpen_core)
   have hgV : g '' univ ⊆ V := by
@@ -252,9 +252,9 @@ theorem FiniteAdaptedPiecewiseLinearCover.exists_refinement_with_local_modificat
     (b : FiniteAdaptedPiecewiseLinearCover K L g X n p) (hK : K.faces.Finite) (hLK : L.faces ⊆ K.faces)
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ P : SimplicialComplex ℝ E,
-      P.faces.Finite ∧ P.space = K.space ∧ simplicialRefines P K ∧
+      P.faces.Finite ∧ P.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧
       (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
-      (∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn P A C) ∧
+      (∀ A C, DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C → DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn P A C) ∧
       ∀ s ∈ P.faces, ∃ i : Fin b.count, ∀ ε : ℝ, 0 < ε →
         ∃ G : C(K.space, M),
           (∀ x, g x ∉ (b.data i).toBufferedChart.core → G x = g x) ∧

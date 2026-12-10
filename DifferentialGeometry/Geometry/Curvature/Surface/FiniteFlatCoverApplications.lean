@@ -42,12 +42,12 @@ noncomputable section
 open Bundle DifferentialGeometry Set Function
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteFlatSurface
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 def euclideanFiniteMetric : ContMDiffRiemannianMetric (𝓡 2) 4 E2
     (TangentSpace (𝓡 2) : E2 → Type _) :=
@@ -72,10 +72,10 @@ theorem euclideanFiniteMetric_flat (x : E2) (v w : TangentSpace (𝓡 2) x) :
   have hk := euclideanFiniteMetric.sectionalCurvature_eq_coefficientSectional
     (by norm_num) e (p := x) (mem_univ x) v w
   have hcoeff := congrArg (fun b : E2 → E2 →L[ℝ] E2 →L[ℝ] ℝ =>
-    Analysis.coefficientSectional b (e x) (mfderiv (𝓡 2) (𝓡 2) e x v)
+    Coordinates.MetricJet.coefficientSectional b (e x) (mfderiv (𝓡 2) (𝓡 2) e x v)
       (mfderiv (𝓡 2) (𝓡 2) e x w)) hc
   exact hk.trans (hcoeff.trans
-    (Analysis.coefficientSectional_const_eq_zero finrank_euclideanSpace_fin
+    (Surface.coefficientSectional_const_eq_zero finrank_euclideanSpace_fin
       (innerSL ℝ) (fun u v => by exact real_inner_comm v u)
       (fun u hu => real_inner_self_pos.mpr hu) _ _ _))
 
@@ -110,4 +110,4 @@ theorem exists_universalEuclideanCover_of_finite_flat {r : ℕ∞}
     exists_euclideanCover_of_finite_flat k hr hnorm hflat p
   exact ⟨f, SimplyConnectedSpace.ofContractible E2, hfc, hfl, hfi, hcover, hsurj⟩
 
-end DifferentialGeometry.Geometry.FiniteFlatSurface
+end DifferentialGeometry.Geometry.Curvature.Surface

@@ -12,8 +12,7 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
@@ -23,12 +22,12 @@ universe u
 theorem exists_compact_spatial_poincareStandard_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : ConnectedClosedOrientedManifold.{u} 3)
-        (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M.Carrier),
+        (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M.Carrier),
         (∀ x : M.Carrier, ¬ Nonempty (Geometry.Neck.SpatialNeck g eps x) →
           Nonempty (Geometry.Neck.PositiveComponent (M := M.Carrier) univ) ∨
-          admitsConstantPositiveSectionalCurvature (I := Manifold.ThreeSpaceModel) (M := M.Carrier) ∨
+          admitsConstantPositiveSectionalCurvature (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := M.Carrier) ∨
           ∃ (K : Geometry.Neck.CompactDomain M.Carrier) (v : M.Carrier) (nk : Geometry.Neck.SpatialNeck g eps v) (a : ℝ),
-            0 < metricScalarAt g x ∧ Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |a| ≤ 4 ∧
+            0 < metricScalarAt g x ∧ Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) ∧ |a| ≤ 4 ∧
             frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
             riemannianBallOf g x (1000 / Real.sqrt (metricScalarAt g x)) ⊆ interior K.carrier) →
         isPoincareStandard M.Carrier := by
@@ -39,12 +38,12 @@ theorem exists_compact_spatial_poincareStandard_tolerance :
   classical
   by_cases hpositive : Nonempty (Geometry.Neck.PositiveComponent (M := M.Carrier) univ)
   · exact SphericalCapping.isPoincareStandard_of_positiveComponent hpositive.some
-  by_cases hround : admitsConstantPositiveSectionalCurvature (I := Manifold.ThreeSpaceModel) (M := M.Carrier)
+  by_cases hround : admitsConstantPositiveSectionalCurvature (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := M.Carrier)
   · exact isPoincareStandard_of_standard_factor M
-      (isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := M) hround)
+      (DifferentialGeometry.Geometry.Metric.isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := M) hround)
   have hcap : ∀ x : M.Carrier, ¬ Nonempty (Geometry.Neck.SpatialNeck g eps x) →
       ∃ (K : Geometry.Neck.CompactDomain M.Carrier) (v : M.Carrier) (nk : Geometry.Neck.SpatialNeck g eps v) (a : ℝ),
-        0 < metricScalarAt g x ∧ Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |a| ≤ 4 ∧
+        0 < metricScalarAt g x ∧ Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore K.carrier) ∧ |a| ≤ 4 ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
         riemannianBallOf g x (1000 / Real.sqrt (metricScalarAt g x)) ⊆ interior K.carrier := by
     intro x hx

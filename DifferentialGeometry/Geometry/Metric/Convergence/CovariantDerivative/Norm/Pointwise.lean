@@ -11,10 +11,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -60,7 +58,7 @@ theorem weighted_error_covariant_norm_tendsto_at_point
     (hVt : V ⊆ (extChartAt I p).target)
     {J L : Set ℝ}
     (hgram : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) p i j z.2) (L ×ˢ V))
+      (fun z : ℝ × E => Coordinates.chartGramOnE (I := I) (g z.1) p i j z.2) (L ×ˢ V))
     (hA : ∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
       (fun z : ℝ × E => A z.1 ((extChartAt I p).symm z.2)
         (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z.2))) (J ×ˢ V))

@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem slice_seed_tracedRegion
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
     {a : Icc (0 : ℝ) s.history.horizon} {τ r K Λ : ℝ}
     (hτ : 0 < τ) (hr : 0 < r) (hK : 0 < K) (hΛ : 1 ≤ Λ)
@@ -50,7 +50,7 @@ theorem slice_seed_tracedRegion
   let t' := restrictTime H cut (sliceTop s)
   let Y' := traceAtOfRestriction H cut (hat := hat) Y
   have hbound' := seed_trace_ball_bound_of_restriction H cut (hat := hat) Y hbound
-  have hy' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut (sliceTop s))
+  have hy' := (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut (sliceTop s))
     (H.restrict_sliceMetric cut (sliceTop s))
     (restrictPoint_heq H cut (sliceTop s) p).symm
     (restrictPoint_heq H cut (sliceTop s) y).symm r).mp hy
@@ -75,15 +75,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
   (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
 
@@ -95,7 +94,7 @@ variable (hG2 : ∀ w : ℝ, 0 < w → ∃ a c c₁ Λ₀ b₀ T₀ : ℝ,
       (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r,
         SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
           q (-(r ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
         (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r →
       (∀ n (i : Fin (F.tower.history n).eventCount),
         (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -106,7 +105,7 @@ variable (hG2 : ∀ w : ℝ, 0 < w → ∃ a c c₁ Λ₀ b₀ T₀ : ℝ,
           (v.val = s.time → HEq yv y) ∧
           hasSmallParabolicCurvature s.history v yv (a * r) ∧
           ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-            ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
+            DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
           ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
               (s.history.activeStage (sliceTop s))
               (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) y,
@@ -124,7 +123,7 @@ theorem w2_of_g2 :
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
           (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →

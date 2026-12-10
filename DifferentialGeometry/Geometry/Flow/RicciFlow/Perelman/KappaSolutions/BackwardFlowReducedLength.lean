@@ -29,35 +29,35 @@ section BackwardFlowCompactness
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem exists_backward_flow_compactness_with_uniform_metric_convergence
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A) :
     let X := backwardFlowSequence F tau htau q
-    ∃ (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) (phi : ℕ → ℕ),
+    ∃ (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : ℕ → ℕ),
       StrictMono phi ∧ ∃ Phi : PointedCGHMaps (I := I) X (L.atTime 0) phi,
-        ConnectedSpace L.M ∧ (∀ t : ℝ, t ≤ 0 → MetricComplete (L.atTime t)) ∧
-        (∀ t : ℝ, t ≤ 0 → ∃ C : MetricConvergenceData (I := I) (Phi.atTime (I := I) (X := X) (L := L) t),
-          (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I)
+        ConnectedSpace L.M ∧ (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime t)) ∧
+        (∀ t : ℝ, t ≤ 0 → ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (I := I) (X := X) (L := L) t),
+          (∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I)
             (Phi.atTime (I := I) (X := X) (L := L) t) k) ∧
           (∀ k,
             let D := C.domain k
-            let _ : TopologicalSpace (MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.topology
-            let _ : ChartedSpace H (MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.charted
-            let _ : IsManifold I ∞ (MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.smooth
+            let _ : TopologicalSpace (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.topology
+            let _ : ChartedSpace H (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.charted
+            let _ : IsManifold I ∞ (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.smooth
             D.referenceMetric = D.limitMetric)) ∧
         ∃ (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M),
           (∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
@@ -68,7 +68,7 @@ theorem exists_backward_flow_compactness_with_uniform_metric_convergence
           (∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
             ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ i ≥ N,
               ∀ t ∈ Icc a b,
-                metricDerivNormSupOn K p (G i t) (L.S.metric t) R < epsilon) := by
+                DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p (G i t) (L.S.metric t) R < epsilon) := by
   let X := backwardFlowSequence F tau htau q
   have htime (i : ℕ) (t : ℝ) (ht : t ≤ 0) : tau i * (t - 1) ≤ -tau i := by
     nlinarith [mul_nonpos_of_nonneg_of_nonpos (htau i).le ht]
@@ -85,7 +85,7 @@ theorem exists_backward_flow_compactness_with_uniform_metric_convergence
   obtain ⟨eta, heta, hbound⟩ := exists_backwardSliceSequence_injRadius_bound
     F hF p tau htau q hbase le_rfl
   have hinj : FlowScaleInjectivityBound X := by
-    change BaseInjBound (backwardFlowSequence F tau htau q).atZero
+    change DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BaseInjBound (backwardFlowSequence F tau htau q).atZero
     rw [backwardFlowSequence_atZero]
     exact ⟨eta, heta, fun i => hbound i (q i) (by simp only [riemannianEDistOf_self]; positivity)⟩
   have hlocal : ∀ R : ℝ, 0 < R → ∀ T : ℝ, 0 < T → ∃ K : ℝ, 0 ≤ K ∧
@@ -106,7 +106,7 @@ theorem exists_backward_flow_compactness_with_uniform_metric_convergence
       rfl
     have h := rmNorm_le_on_past_of_rescaled_distance_le F hF p (q i) x (htau i)
       hR.le (hbase i) hd (htime i t ht.2)
-    change Tensor0SBundle.normSq0S ((X.term i).S.metric t) x 4
+    change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S ((X.term i).S.metric t) x 4
       (metricRm04At ((X.term i).S.metric t) x) ≤ K ^ 2
     rw [backwardFlowSequence_metric]
     exact (Real.sqrt_le_iff.mp h).2
@@ -136,17 +136,17 @@ theorem exists_backward_flow_compactness
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A) :
     let X := backwardFlowSequence F tau htau q
-    ∃ (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) (phi : ℕ → ℕ),
+    ∃ (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : ℕ → ℕ),
       StrictMono phi ∧ ∃ Phi : PointedCGHMaps (I := I) X (L.atTime 0) phi,
-        ConnectedSpace L.M ∧ (∀ t : ℝ, t ≤ 0 → MetricComplete (L.atTime t)) ∧
-        ∀ t : ℝ, t ≤ 0 → ∃ C : MetricConvergenceData (I := I) (Phi.atTime (I := I) (X := X) (L := L) t),
-          (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I)
+        ConnectedSpace L.M ∧ (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime t)) ∧
+        ∀ t : ℝ, t ≤ 0 → ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (I := I) (X := X) (L := L) t),
+          (∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I)
             (Phi.atTime (I := I) (X := X) (L := L) t) k) ∧
           (∀ k,
             let D := C.domain k
-            let _ : TopologicalSpace (MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.topology
-            let _ : ChartedSpace H (MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.charted
-            let _ : IsManifold I ∞ (MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.smooth
+            let _ : TopologicalSpace (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.topology
+            let _ : ChartedSpace H (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.charted
+            let _ : IsManifold I ∞ (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) (Phi.atTime (I := I) (X := X) (L := L) t) k) := D.smooth
             D.referenceMetric = D.limitMetric) := by
   obtain ⟨L, phi, hphi, Phi, hconn, hcomp, hconv, _⟩ :=
     exists_backward_flow_compactness_with_uniform_metric_convergence F hF p tau htau q hbase
@@ -157,7 +157,7 @@ end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -166,14 +166,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
 
 theorem backward_flow_limit_metric_inner_antitoneOn
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     {J : Set ℝ} (hJ : J ⊆ Iic 0)
@@ -206,7 +206,7 @@ section BackwardFlowReducedLength
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff NNReal _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -214,10 +214,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem rescaled_metric_inner_le
@@ -256,11 +256,11 @@ private theorem eventually_redLength_at_one_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A)
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
-    (C : MetricConvergenceData Phi)
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) {phi : ℕ → ℕ}
+    (Phi : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData Phi)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
-    (hcomplete : MetricComplete P) {R : ℝ} (hR : 0 ≤ R) :
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete P) {R : ℝ} (hR : 0 ≤ R) :
     ∀ᶠ i in atTop, ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint R,
       redLength F.S 0 p (Phi.map i x) (tau (phi i)) ≤
         (Real.sqrt A + Real.sqrt 3 / 2 * (2 * R)) ^ 2 := by
@@ -277,7 +277,7 @@ private theorem eventually_redLength_at_one_le
   have hd' : riemannianEDistOf
       (scaleMetric (tau (phi i))⁻¹ (inv_pos.mpr (htau (phi i))) (F.S.metric (-tau (phi i))))
       (q (phi i)) (Phi.map i x) ≤ ENNReal.ofReal (2 * R) := by
-    simpa only [PointedRiemannianConvergenceMaps.map, Phi.basepoint_map] using hd
+    simpa only [DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps.map, Phi.basepoint_map] using hd
   exact redLength_le_of_rescaled_distance_le F hF p _ _ (htau (phi i))
     (by positivity) (hbase (phi i)) hd'
 
@@ -285,12 +285,12 @@ private theorem eventually_sqrt_redLength_spatial_bound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A)
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) [PreconnectedSpace P.M]
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) [PreconnectedSpace P.M]
     {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
-    (C : MetricConvergenceData Phi)
+    (Phi : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData Phi)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
-    (hcomplete : MetricComplete P) {R T : ℝ} (hR : 0 ≤ R) :
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete P) {R T : ℝ} (hR : 0 ≤ R) :
     ∃ K : ℝ≥0, ∀ᶠ i in atTop, ∀ t ∈ Icc 1 T,
       ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint R,
       ∀ y ∈ riemannianClosedBallOf P.metric P.basepoint R,
@@ -303,10 +303,10 @@ private theorem eventually_sqrt_redLength_spatial_bound
   have hL2 : L ^ 2 = 2 * Real.exp (3 * B * (T - 1)) := Real.sq_sqrt (by positivity)
   let K : ℝ≥0 := ⟨Real.sqrt 3 / 2 * L, by positivity⟩
   have hmetricComplete : RiemannianMetricComplete (I := I) P.metric :=
-    ⟨MetricComplete.complete P hcomplete⟩
+    ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete P hcomplete⟩
   let S := riemannianClosedBallOf P.metric P.basepoint (3 * R + 1)
   have hS : IsCompact S := hmetricComplete.closedEBall_isCompact P.basepoint (3 * R + 1)
-  obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control C href S hS 1 one_pos
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control C href S hS 1 one_pos
   refine ⟨K, ?_⟩
   filter_upwards [eventually_ge_atTop N,
     eventually_redLength_at_one_le F hF p tau htau q hbase P Phi C href hcomplete
@@ -361,12 +361,12 @@ private theorem eventually_redLength_space_time_bound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A)
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) [PreconnectedSpace P.M]
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) [PreconnectedSpace P.M]
     {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
-    (C : MetricConvergenceData Phi)
+    (Phi : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData Phi)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
-    (hcomplete : MetricComplete P) {R T : ℝ} (hR : 0 ≤ R) (hT : 1 ≤ T) :
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete P) {R T : ℝ} (hR : 0 ≤ R) (hT : 1 ≤ T) :
     ∃ K : ℝ≥0, ∀ᶠ i in atTop, ∀ s ∈ Icc 1 T, ∀ t ∈ Icc 1 T,
       ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint R,
       ∀ y ∈ riemannianClosedBallOf P.metric P.basepoint R,
@@ -451,12 +451,12 @@ theorem exists_reducedLength_limit_on_rescaled_time_interval
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A)
-    (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) [PreconnectedSpace P.M]
+    (P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) [PreconnectedSpace P.M]
     {phi : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
-    (C : MetricConvergenceData Phi)
+    (Phi : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData Phi)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
-    (hcomplete : MetricComplete P) {T : ℝ} (hT : 1 ≤ T) :
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete P) {T : ℝ} (hT : 1 ≤ T) :
     ∃ (psi : ℕ → ℕ) (ell : C(P.M × Icc (1 : ℝ) T, ℝ)), StrictMono psi ∧
       (∀ z, 0 ≤ ell z) ∧ ell (P.basepoint, ⟨1, le_rfl, hT⟩) ≤ A ∧
       (∀ R : ℝ, 0 ≤ R → ∃ K : ℝ≥0,
@@ -496,7 +496,7 @@ theorem exists_reducedLength_limit_on_rescaled_time_interval
   have hbdd : ∃ B : ℝ, ∀ᶠ i in atTop, |f i z0| ≤ B := by
     refine ⟨A, Eventually.of_forall fun i => ?_⟩
     rw [abs_of_nonneg (hnonneg i z0)]
-    simpa only [f, z0, mul_one, PointedRiemannianConvergenceMaps.map, Phi.basepoint_map]
+    simpa only [f, z0, mul_one, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps.map, Phi.basepoint_map]
       using hbase (phi i)
   obtain ⟨psi, ell, hpsi, _, hconv⟩ :=
     ArzelaAscoli.exists_locallyLipschitz_subseq_limit_of_eventually_lipschitzOn_closedBall
@@ -508,7 +508,7 @@ theorem exists_reducedLength_limit_on_rescaled_time_interval
     ?_, ?_, hconv⟩
   · apply le_of_tendsto (hpoint z0)
     exact Eventually.of_forall fun i => by
-      simpa only [f, z0, mul_one, PointedRiemannianConvergenceMaps.map, Phi.basepoint_map]
+      simpa only [f, z0, mul_one, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps.map, Phi.basepoint_map]
         using hbase (phi (psi i))
   · intro R hR
     obtain ⟨K, hK⟩ := eventually_redLength_space_time_bound F hF p tau htau q hbase
@@ -520,9 +520,9 @@ theorem exists_reducedLength_limit_on_rescaled_time_interval
 
 private def backwardFlowZeroMaps
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) {phi : ℕ → ℕ}
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) phi) :
-    PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) (L.atTime 0) phi where
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) (L.atTime 0) phi where
   partialDiffeomorph := Phi.partialDiffeomorph
   source_exhausts := Phi.source_exhausts
   base_mem := Phi.base_mem
@@ -530,15 +530,15 @@ private def backwardFlowZeroMaps
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem exists_metricConvergence_of_heq_maps
-    {X Y : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+    {X Y : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {P : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (hXY : X = Y)
-    {Phi : PointedRiemannianConvergenceMaps X P phi}
-    {Psi : PointedRiemannianConvergenceMaps Y P phi}
+    {Phi : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps X P phi}
+    {Psi : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps Y P phi}
     (hmap : HEq Phi.partialDiffeomorph Psi.partialDiffeomorph)
-    (C : MetricConvergenceData Phi)
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData Phi)
     (href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric) :
-    ∃ C0 : MetricConvergenceData Psi,
+    ∃ C0 : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData Psi,
       ∀ k, (C0.domain k).referenceMetric = (C0.domain k).limitMetric := by
   subst Y
   have heq : Phi = Psi := by
@@ -552,12 +552,12 @@ private theorem exists_metricConvergence_of_heq_maps
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem exists_backward_flow_zero_metric_convergence
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) {phi : ℕ → ℕ}
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) phi)
-    (C : MetricConvergenceData (Phi.atTime (I := I)
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (Phi.atTime (I := I)
       (X := backwardFlowSequence F tau htau q) (L := L) 0))
     (href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric) :
-    ∃ C0 : MetricConvergenceData (backwardFlowZeroMaps F tau htau q L Phi),
+    ∃ C0 : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (backwardFlowZeroMaps F tau htau q L Phi),
       ∀ k, (C0.domain k).referenceMetric = (C0.domain k).limitMetric := by
   exact exists_metricConvergence_of_heq_maps
     (backwardFlowSequence_atZero F tau htau q) HEq.rfl C href
@@ -565,13 +565,13 @@ private theorem exists_backward_flow_zero_metric_convergence
 theorem abs_sqrt_backward_flow_limit_redLength_sub_le_distance
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     [PreconnectedSpace L.M] {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     {t : ℝ} (ht : t < 1)
-    (C : MetricConvergenceData (Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) t))
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) t))
     (href : ∀ n, (C.domain n).referenceMetric = (C.domain n).limitMetric)
-    (hcomplete : MetricComplete (L.atTime t))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime t))
     (ell : L.M → ℝ)
     (hell : ∀ x, Tendsto
       (fun n => redLength F.S 0 p (Phi.map n x) (tau (subseq n) * (1 - t))) atTop (𝓝 (ell x)))
@@ -585,7 +585,7 @@ theorem abs_sqrt_backward_flow_limit_redLength_sub_le_distance
   let X := (backwardFlowSequence F tau htau q).atTime t
   let P := L.atTime t
   let _ : PreconnectedSpace P.M := inferInstanceAs (PreconnectedSpace L.M)
-  let Psi : PointedRiemannianConvergenceMaps X P subseq := Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) t
+  let Psi : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps X P subseq := Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) t
   let f : ∀ n : ℕ, (X.obj n).M → ℝ :=
     fun n z => Real.sqrt (redLength F.S 0 p z (tau n * (1 - t)))
   let K : ℝ≥0 := ⟨Real.sqrt 3 / (2 * Real.sqrt (1 - t)), by positivity⟩
@@ -623,12 +623,12 @@ theorem abs_sqrt_backward_flow_limit_redLength_sub_le_distance
 theorem backward_flow_limit_redLength_le_quadratic_distance
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     [PreconnectedSpace L.M] {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
-    (C : MetricConvergenceData (Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) 0))
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) 0))
     (href : ∀ n, (C.domain n).referenceMetric = (C.domain n).limitMetric)
-    (hcomplete : MetricComplete (L.atTime 0))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime 0))
     {T : ℝ} (hT : 1 ≤ T) (ell : L.M × Icc (1 : ℝ) T → ℝ)
     (hell : ∀ w, Tendsto
       (fun n => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) atTop (𝓝 (ell w)))
@@ -662,13 +662,13 @@ theorem backward_flow_limit_redLength_le_quadratic_distance
 theorem normGradSqFun_backward_flow_limit_redLength_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     [PreconnectedSpace L.M] {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     {t : ℝ} (ht : t < 1)
-    (C : MetricConvergenceData (Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) t))
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) t))
     (href : ∀ n, (C.domain n).referenceMetric = (C.domain n).limitMetric)
-    (hcomplete : MetricComplete (L.atTime t))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime t))
     (ell : L.M → ℝ)
     (hell : ∀ x, Tendsto
       (fun n => redLength F.S 0 p (Phi.map n x) (tau (subseq n) * (1 - t))) atTop (𝓝 (ell x)))
@@ -689,7 +689,7 @@ theorem normGradSqFun_backward_flow_limit_redLength_le
     rw [ENNReal.ofReal_mul K.coe_nonneg,
       ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (L.S.metric t) y z)] at he
     simpa only [edist_dist, Real.dist_eq, ENNReal.coe_nnreal_eq] using he
-  have h := Geometry.Riemannian.grad_norm_sq_le_of_sqrt_lipschitz (L.S.metric t) hell0 hLip x
+  have h := DifferentialGeometry.Geometry.Operator.Gradient.grad_norm_sq_le_of_sqrt_lipschitz (L.S.metric t) hell0 hLip x
   calc
     _ ≤ 4 * (K : ℝ) ^ 2 * ell x := h
     _ = _ := by
@@ -701,13 +701,13 @@ theorem normGradSqFun_backward_flow_limit_redLength_le
 theorem normGradSqFun_backward_flow_limit_perelmanDensity_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     [PreconnectedSpace L.M] {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     {t : ℝ} (ht : t < 1)
-    (C : MetricConvergenceData (Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) t))
+    (C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) t))
     (href : ∀ n, (C.domain n).referenceMetric = (C.domain n).limitMetric)
-    (hcomplete : MetricComplete (L.atTime t))
+    (hcomplete : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime t))
     (ell : L.M → ℝ)
     (hell : ∀ x, Tendsto
       (fun n => redLength F.S 0 p (Phi.map n x) (tau (subseq n) * (1 - t))) atTop (𝓝 (ell x)))
@@ -730,14 +730,14 @@ theorem normGradSqFun_backward_flow_limit_perelmanDensity_le
 theorem exists_backward_flow_limit_perelmanDensity_gradient_le_linear_distance
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (tau : ℕ → ℝ) (htau : ∀ n, 0 < tau n) (q : ℕ → F.M)
-    (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     [PreconnectedSpace L.M] {subseq : ℕ → ℕ}
     (Phi : PointedCGHMaps (backwardFlowSequence F tau htau q) (L.atTime 0) subseq)
     {T : ℝ} (hT : 1 ≤ T)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
-      ∃ C : MetricConvergenceData (Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) t),
+      ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (Phi.atTime (I := I) (X := backwardFlowSequence F tau htau q) (L := L) t),
         ∀ n, (C.domain n).referenceMetric = (C.domain n).limitMetric)
-    (hcomplete : ∀ t ∈ Icc (1 - T) (0 : ℝ), MetricComplete (L.atTime t))
+    (hcomplete : ∀ t ∈ Icc (1 - T) (0 : ℝ), DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime t))
     (ell : L.M × Icc (1 : ℝ) T → ℝ)
     (hell : ∀ w, Tendsto
       (fun n => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) atTop (𝓝 (ell w))) :
@@ -800,7 +800,7 @@ end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff NNReal _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -808,10 +808,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 theorem exists_backward_flow_reducedLength_limit_with_uniform_metric_convergence
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -819,11 +819,11 @@ theorem exists_backward_flow_reducedLength_limit_with_uniform_metric_convergence
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A)
     {T : ℝ} (hT : 1 ≤ T) :
     let X := backwardFlowSequence F tau htau q
-    ∃ (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) (phi : ℕ → ℕ),
+    ∃ (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : ℕ → ℕ),
       StrictMono phi ∧ ∃ Phi : PointedCGHMaps (I := I) X (L.atTime 0) phi,
-        ConnectedSpace L.M ∧ (∀ t : ℝ, t ≤ 0 → MetricComplete (L.atTime t)) ∧
-        (∀ t : ℝ, t ≤ 0 → ∃ C : MetricConvergenceData (I := I) (Phi.atTime (I := I) (X := X) (L := L) t),
-          (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I)
+        ConnectedSpace L.M ∧ (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime t)) ∧
+        (∀ t : ℝ, t ≤ 0 → ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (I := I) (X := X) (L := L) t),
+          (∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I)
             (Phi.atTime (I := I) (X := X) (L := L) t) k) ∧
           (∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)) ∧
         ∃ (R : SmoothRiemannianMetric I L.M) (G : ℕ → ℝ → SmoothRiemannianMetric I L.M),
@@ -835,7 +835,7 @@ theorem exists_backward_flow_reducedLength_limit_with_uniform_metric_convergence
           (∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
             ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ i ≥ N,
               ∀ t ∈ Icc a b,
-                metricDerivNormSupOn K r (G i t) (L.S.metric t) R < epsilon) ∧
+                DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r (G i t) (L.S.metric t) R < epsilon) ∧
         ∃ ell : C(L.M × Icc (1 : ℝ) T, ℝ),
           (∀ z, 0 ≤ ell z) ∧ ell (L.basepoint, ⟨1, le_rfl, hT⟩) ≤ A ∧
           (∀ R : ℝ, 0 ≤ R → ∃ K : ℝ≥0,
@@ -863,7 +863,7 @@ theorem exists_backward_flow_reducedLength_limit_with_uniform_metric_convergence
     obtain ⟨C, hcanonical, href⟩ := hconv t ht
     refine ⟨C.compSubseq psi hpsi, ?_, ?_⟩
     · intro i
-      change MetricSourceData.compSubseq psi hpsi i (C.domain (psi i)) = _
+      change DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceData.compSubseq psi hpsi i (C.domain (psi i)) = _
       rw [hcanonical]
       rfl
     · intro i
@@ -880,11 +880,11 @@ theorem exists_backward_flow_reducedLength_limit
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A)
     {T : ℝ} (hT : 1 ≤ T) :
     let X := backwardFlowSequence F tau htau q
-    ∃ (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) (phi : ℕ → ℕ),
+    ∃ (L : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (phi : ℕ → ℕ),
       StrictMono phi ∧ ∃ Phi : PointedCGHMaps (I := I) X (L.atTime 0) phi,
-        ConnectedSpace L.M ∧ (∀ t : ℝ, t ≤ 0 → MetricComplete (L.atTime t)) ∧
-        (∀ t : ℝ, t ≤ 0 → ∃ C : MetricConvergenceData (I := I) (Phi.atTime (I := I) (X := X) (L := L) t),
-          (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I)
+        ConnectedSpace L.M ∧ (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (L.atTime t)) ∧
+        (∀ t : ℝ, t ≤ 0 → ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := I) (Phi.atTime (I := I) (X := X) (L := L) t),
+          (∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData (I := I)
             (Phi.atTime (I := I) (X := X) (L := L) t) k) ∧
           (∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)) ∧
         ∃ ell : C(L.M × Icc (1 : ℝ) T, ℝ),

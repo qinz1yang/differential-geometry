@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgree
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -16,13 +15,13 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [groupE : NormedAddCommGroup E] [innerE : InnerProductSpace ℝ E]
   [finiteE : FiniteDimensional ℝ E] [rankE : NeZero (Module.finrank ℝ E)]
@@ -46,9 +45,9 @@ theorem exists_unit_smooth_approximant_arm
       (⟨o, (riemannianEDistOf (I := I) h o A).toReal • u⟩ : TangentBundle I M) = A := by
   let : TopologicalSpace (TangentBundle I M) := inferInstance
   have hδone : δ < 1 := lt_trans hδsmall (by norm_num)
-  have hfin := riemannianEDistOf_ne_top_of_le (c := 1 + δ) g hnorm h
+  have hfin := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.riemannianEDistOf_ne_top_of_le (c := 1 + δ) g hnorm h
     (add_pos zero_lt_one hδ) (fun x w => (hbil x w).2)
-  have hcomplete := completeSpace_inducedEMetricSpace_of_le (c := 1 - δ) g hnorm h
+  have hcomplete := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.completeSpace_inducedEMetricSpace_of_le (c := 1 - δ) g hnorm h
     (sub_pos.mpr hδone) (fun x w => (hbil x w).1)
   let mH : MetricSpace M := @EMetricSpace.toMetricSpace M (inducedEMetricSpace h) hfin
   let bundleH : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -61,7 +60,7 @@ theorem exists_unit_smooth_approximant_arm
   have hd (x y : M) : (riemannianEDistOf (I := I) h x y).toReal = dist x y := by
     change (edist x y).toReal = dist x y
     rw [edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-  obtain ⟨u, hu, hend⟩ := DifferentialGeometry.Geometry.Topology.soul_unit_minimizing_initial
+  obtain ⟨u, hu, hend⟩ := DifferentialGeometry.Geometry.Exponential.soul_unit_minimizing_initial
     h hnormH o A (dist_pos.mpr (Ne.symm hA))
   refine ⟨u, hu, ?_⟩
   rw [hd]
@@ -93,9 +92,9 @@ theorem hyperbolic_hinge_of_bilipschitz_buffer
   have hdist := toReal_riemannianEDistOf_mem_Icc g hnorm h hδ hδone hbil
   have hsum : 0 < dist o A + dist o B :=
     add_pos (dist_pos.mpr (Ne.symm hA)) (dist_pos.mpr (Ne.symm hB))
-  have hfin := riemannianEDistOf_ne_top_of_le (c := 1 + δ) g hnorm h
+  have hfin := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.riemannianEDistOf_ne_top_of_le (c := 1 + δ) g hnorm h
     (add_pos zero_lt_one hδ) (fun x w => (hbil x w).2)
-  have hcomplete := completeSpace_inducedEMetricSpace_of_le (c := 1 - δ) g hnorm h
+  have hcomplete := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.completeSpace_inducedEMetricSpace_of_le (c := 1 - δ) g hnorm h
     (sub_pos.mpr hδone) (fun x w => (hbil x w).1)
   let mH : MetricSpace M := @EMetricSpace.toMetricSpace M (inducedEMetricSpace h) hfin
   let bundleH : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -172,4 +171,4 @@ theorem hyperbolic_hinge_of_bilipschitz_buffer
   rw [hreachA', hreachB'] at hangle
   exact hangle
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

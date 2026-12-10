@@ -8,9 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.NablaComponents
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -27,14 +27,14 @@ theorem nabla0SFun_eval_coordFrame {s : ℕ}
     (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x₀ : M) (I0 : Fin s → CoordinateIdx (𝕜 := Real) E) :
-    (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov X α x₀)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov X α x₀)
         (fun a => coordinateFrameAt (I := I) x₀ (I0 a) x₀) =
       coordDeriv0SAt (I := I) (fun x => X x) x₀ (fun x => α x) I0 -
         ∑ a : Fin s, ∑ k : CoordinateIdx (𝕜 := Real) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x₀ (X x₀) (I0 a) k *
             coordComponent0SAt (I := I) (α x₀) (Function.update I0 a k) := by
   simpa only [coordComponent0SAt_apply, coordinateFrameAt_toBasis_apply] using
     nabla0S_coordFrame_slots_of_smooth (I := I) cov X α x₀ I0
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.NablaComponents

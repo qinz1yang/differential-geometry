@@ -12,16 +12,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Model
 
@@ -39,10 +37,10 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
 open Classical in
 theorem sgpFullGraph_blockRestrict_eq (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (u : ℝ) :
-    blockRestrict (cgpSlimProjectionTags L Z) (sgpFullGraph L Z i sgn c zsgn zc u) =
+    DifferentialGeometry.Geometry.Metric.blockRestrict (cgpSlimProjectionTags L Z) (sgpFullGraph L Z i sgn c zsgn zc u) =
       sgpFullGraph L Z i sgn c zsgn zc u := by
   refine PiLp.ext fun t => ?_
-  rw [blockRestrict_apply]
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs with ht
   · rfl
   · rw [sgpFullGraph_apply]
@@ -57,7 +55,7 @@ theorem range_fderiv_sgpFullGraph_le (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (a : ℝ) :
     (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a).range ≤ gafStageQ L Z 2 := by
   classical
-  exact range_fderiv_le_range_blockRestrict _ _ (sgpFullGraph_blockRestrict_eq L Z i sgn c
+  exact DifferentialGeometry.Geometry.Metric.range_fderiv_le_range_blockRestrict _ _ (sgpFullGraph_blockRestrict_eq L Z i sgn c
     zsgn zc) a
 
 end Model
@@ -108,12 +106,12 @@ theorem exists_slim_stage_planes {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
-        ∃ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-            Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+        ∃ plane : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
           (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
             Module.finrank ℝ (plane x) = gafStageDim 2 ∧
               plane x ≤ gafStageQ P.toLocalChartFamily P.zero 2) ∧
-          (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+          (∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
             (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
               cgpProjMap P.toLocalChartFamily P.zero
                 (gafStageTags P.toLocalChartFamily P.zero 2) (sel x) = x) →
@@ -121,7 +119,7 @@ theorem exists_slim_stage_planes {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ
               hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 2 ∩
                   ball x (sg * ρ (sel x) / Γ))
                 ((AffineSubspace.mk' x (plane x) :
-                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
                   ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) ∧
           ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
             ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
@@ -131,7 +129,7 @@ theorem exists_slim_stage_planes {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ
               (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
             Function.Surjective Pq ∧
             (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+                (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤
               eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
             (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
               1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
@@ -148,18 +146,18 @@ theorem exists_slim_stage_planes {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ
     γc βc Lmax τ γ δ εr e T V vs ζ Λz P hβ2 hβ1 hLmax hΛ hLΛ he hT
     hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
   have hσ1 : σs < 1 / 100 := hσθ.trans hθ2
-  let Good : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) → Prop :=
+  let Good : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) → Prop :=
     fun x W =>
         (Module.finrank ℝ W = gafStageDim 2 ∧ W ≤ gafStageQ P.toLocalChartFamily P.zero 2) ∧
-        (∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+        (∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
           (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
             cgpProjMap P.toLocalChartFamily P.zero
               (gafStageTags P.toLocalChartFamily P.zero 2) (sel x) = x) →
           hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 2 ∩
               ball x (sg * ρ (sel x) / Γ))
             ((AffineSubspace.mk' x W :
-                Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
               ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) ∧
         ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
         ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
@@ -168,7 +166,7 @@ theorem exists_slim_stage_planes {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ
           (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
         Function.Surjective Pq ∧
         (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+            (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤
           eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
         (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
           1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧

@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem side_le_sinh_mul_comparisonAngle_one {r c : ℝ}
     (hr : 0 < r) (hc : 0 ≤ c) (hc2r : c ≤ 2 * r) :
@@ -95,4 +95,4 @@ theorem dist_same_radius_le_mul_dist_direction_of_intrinsic_8_buffer
       mul_le_mul_of_nonneg_right hsinh dist_nonneg
     _ = Real.sinh 1 * r * dist σ.direction τ.direction := by ring
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

@@ -10,22 +10,23 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.ricci_seed_or_scal (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.ricci_seed_or_scal (H : EventData.ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (j : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ j.castSucc)
     (h2 : j.castSucc ≤ H.activeStage Tn) (x : (H.stage j.castSucc).Carrier)
     {Q K C ℓ s : ℝ} (hQ : 0 < Q) (hℓ : 0 < ℓ) (hKℓ : K * ℓ ^ 2 ≤ 1) (hℓr : ℓ ≤ r / 50)
@@ -36,7 +37,7 @@ theorem ObservedHistory.ricci_seed_or_scal (H : ObservedHistory.{u})
     (hscal : ∀ z : (H.stage j.castSucc).Carrier,
       riemannianEDistOf ((H.event j).incoming.flow.metric s) x z < ENNReal.ofReal ℓ →
       (H.event j).incoming.flow.scalar s z ≤ C * Q) :
-    ∀ z : (H.stage j.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+    ∀ z : (H.stage j.castSucc).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf ((H.event j).incoming.flow.metric s)
           (seedTrace.point j.castSucc h1 h2) z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf ((H.event j).incoming.flow.metric s) x z < ENNReal.ofReal ℓ) →
@@ -54,17 +55,17 @@ theorem ObservedHistory.ricci_seed_or_scal (H : ObservedHistory.{u})
     rcases hz with hz | hz
     · have hzr : riemannianEDistOf (H.stageMetric j.castSucc τI)
           (seedTrace.point j.castSucc h1 h2) z < ENNReal.ofReal (r / 50) := by
-        rw [ObservedHistory.stageMetric_castSucc_apply]
+        rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
         exact hz.trans_le (ENNReal.ofReal_le_ofReal hℓr)
       have h := H.seed_rmNorm_le_of_smallParabolic haT hsmall hclock seedTrace τI has hsT
         j.castSucc hk h1 h2 z hzr
-      rw [ObservedHistory.stageMetric_castSucc_apply] at h
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at h
       exact h.trans hKr
     · have hfix := H.inFixedHamiltonIveyRegion_stage hpin τI j.castSucc hk z
-      rw [ObservedHistory.stageMetric_castSucc_apply] at hfix
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hfix
       have hsc : metricScalarAt ((H.event j).incoming.flow.metric s) z ≤ C * Q :=
         hscal z hz
-      exact (sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
+      exact (EventData.ObservedHistory.sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
   have hg : 0 ≤ ((H.event j).incoming.flow.metric s).inner z ξ ξ :=
     metric_inner_self_nonneg _ z ξ
   have hK' : K ≤ 1 / ℓ ^ 2 := by
@@ -72,7 +73,7 @@ theorem ObservedHistory.ricci_seed_or_scal (H : ObservedHistory.{u})
     exact hKℓ
   calc ricciTensor ((H.event j).incoming.flow.metric s) z ξ ξ ≤
         3 * K * ((H.event j).incoming.flow.metric s).inner z ξ ξ :=
-        ricciTensor_le_of_sqrt_rmNormSq_le _ z hK ξ
+        EventData.ObservedHistory.ricciTensor_le_of_sqrt_rmNormSq_le _ z hK ξ
     _ ≤ (3 / ℓ ^ 2) * ((H.event j).incoming.flow.metric s).inner z ξ ξ := by
       apply mul_le_mul_of_nonneg_right _ hg
       calc 3 * K ≤ 3 * (1 / ℓ ^ 2) := by linarith
@@ -104,15 +105,15 @@ theorem drift_le {K Q R B τ v : ℝ} (hK : 0 < K) (hR : 0 < R) (hRQ : R ≤ Q)
         div_le_div_of_nonneg_left (by have := le_max_right B 0; positivity) hsR
           (Real.sqrt_le_sqrt hRQ)
 
-theorem ObservedHistory.seed_closure_firstExit (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.seed_closure_firstExit (H : EventData.ObservedHistory.{u})
     {Tn aSeed : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier} {r : ℝ}
     (hsmall : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H Tn pT r)
     (hclock : (aSeed : ℝ) = (Tn : ℝ) - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
-      InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
+      Surgery.Topology.InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)
     (j : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ j.castSucc)
     (h2 : j.castSucc ≤ H.activeStage Tn) (w x : (H.stage j.castSucc).Carrier)
     {dσ : ℝ≥0∞} {A R Q L C Rad B τ v : ℝ} (hdσ : dσ = ENNReal.ofReal A) (hA : 0 ≤ A)
@@ -148,7 +149,7 @@ theorem ObservedHistory.seed_closure_firstExit (H : ObservedHistory.{u})
     nlinarith
   have hr : 0 < r := hsmall.1
   have hQr : 2500 * K ≤ Q * r ^ 2 := hRr.trans (mul_le_mul_of_nonneg_right hRQ (sq_nonneg r))
-  obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds hK1 hQ hr hQr
+  obtain ⟨hℓr, hKr, hKℓ, -⟩ := LongTime.Dist.seq_scale_bounds hK1 hQ hr hQr
   have hsK : 0 < Real.sqrt K := Real.sqrt_pos.2 (by linarith)
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
@@ -223,4 +224,4 @@ theorem ObservedHistory.seed_closure_firstExit (H : ObservedHistory.{u})
         (hz.trans_le (ENNReal.ofReal_le_ofReal hℓCQ)))) τ ⟨le_rfl, hτv⟩
   exact (lt_of_le_of_lt hfe hmargin).le
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

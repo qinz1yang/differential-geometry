@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 open Filter _root_.Topology
 
@@ -140,14 +140,14 @@ theorem comp_eq_of_mapCP_zero_on_compacts_on_overlaps
     exact (hk x hx hψk hφψk).symm
   exact tendsto_nhds_unique hlim (hχx.congr' heq)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 section LimitIdentities
 
 section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace Real E]
@@ -160,7 +160,7 @@ theorem MapCInfConvergenceOnCompacts.unique
   intro z hz
   exact tendsto_nhds_unique (tendsto_of_cInf hf hz.1) (tendsto_of_cInf hg hz.2)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 
@@ -169,7 +169,7 @@ section
 open Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -233,13 +233,13 @@ theorem eq_pullbackForm_of_mapCInfConvergenceOnCompacts
     exact hn z hz hnV u v
   exact tendsto_nhds_unique (tendsto_of_cInf hB hz) (hpull.congr' heq.symm)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 
 section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 open Filter _root_.Topology
 
@@ -266,7 +266,7 @@ theorem comp_eq_of_mapCInfConvergenceOnCompacts_on
   apply tendsto_nhds_unique hlim
   exact (tendsto_of_cInf hchi hx).congr' (hcomp.mono fun k hk => (hk x hx).symm)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 end LimitIdentities

@@ -12,7 +12,7 @@ open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -23,7 +23,7 @@ theorem hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo
     {a b : ℝ} (hab : a < b) (g : ℝ → SmoothRiemannianMetric I M)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hRF : ∀ t ∈ Ioo a b, ∀ (x : M) (v w : TangentSpace I x),
       HasDerivAt (fun s => (g s).inner x v w)
@@ -50,6 +50,6 @@ theorem hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo
     simpa only [metricRicciAt_apply_eq_ricciTensor] using h
   exact hRic.mono Ico_subset_Icc_self
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family
 
 end

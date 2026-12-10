@@ -8,14 +8,13 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u
 
@@ -32,12 +31,12 @@ theorem exists_parabolic_point_selection_of_not_boundedAtDistance {kappa : ℝ} 
                 let Q := fun i => (X.term (f i)).S.scalar 0 (x i)
                 (∀ i, 0 < r i ∧ r i < D + 1 ∧ 0 < Q i) ∧
                 Tendsto Q atTop atTop ∧ Tendsto (fun i => Q i * r i ^ 2) atTop atTop ∧
-                (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
-                  Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (X.term (f i)).basepoint y < D + 1) ∧
+                (∀ i y, DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
+                  DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f i)).S.metric 0) (X.term (f i)).basepoint y < D + 1) ∧
                 ∀ᶠ i in atTop, Icc (-tau / Q i) 0 ⊆ (X.interval (f i)).carrier ∧
                   ∀ t ∈ Icc (-tau / Q i) 0, ∀ y,
-                    Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
-                      Real.sqrt (FlowMetricBall.rmNormSq (X.term (f i)).S t y) ≤ C * Q i := by
+                    DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
+                      Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term (f i)).S t y) ≤ C * Q i := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u}
   refine ⟨epsStar, c / 2, 2 * C, hepsStar, by positivity, by positivity, ?_⟩

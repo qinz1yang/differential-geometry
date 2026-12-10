@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -20,8 +20,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -94,7 +94,7 @@ theorem stage (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3)
       adjustmentMap (gafStageQ P.toLocalChartFamily P.zero j)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero j).starProjection
           ((C.slot j).map y))
-        (![markerLocalitySourceCutoff edgeTransition (fun i => ρ i.1)
+        (![Calculus.Cutoff.markerLocalitySourceCutoff edgeTransition (fun i => ρ i.1)
           (gafCircleVector P) (gafCircleMarker P),
           gafStageTwoCutoff P.toLocalChartFamily P.zero,
           gafStageThreeCutoff P.toLocalChartFamily P.zero] j) := by

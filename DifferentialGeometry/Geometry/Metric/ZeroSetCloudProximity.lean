@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem zero_set_subset_variable_ball_union_of_affine_test
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -103,4 +103,4 @@ theorem zero_set_subset_variable_ball_union_of_scale_control
   have hm := (div_le_iff₀ hB).mp h
   simpa only [mul_comm] using hm
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -81,10 +81,10 @@ private theorem injective_mfderiv_addCircle_pair (T : E ≃L[ℝ] ℝ × ℝ) (y
         (((T z).2 : ℝ) : AddCircle (1 : ℝ)))) y) := by
   intro u u' h
   rw [mfderiv_prodMk h₁ h₂] at h
-  have e1 := DifferentialGeometry.Geometry.FlatSurface.eq_of_mfderiv_addCircle_coe_eq
+  have e1 := DifferentialGeometry.Geometry.Exponential.Flat.eq_of_mfderiv_addCircle_coe_eq
     ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp (T : E →L[ℝ] ℝ × ℝ)) y u u'
     (congrArg Prod.fst h)
-  have e2 := DifferentialGeometry.Geometry.FlatSurface.eq_of_mfderiv_addCircle_coe_eq
+  have e2 := DifferentialGeometry.Geometry.Exponential.Flat.eq_of_mfderiv_addCircle_coe_eq
     ((ContinuousLinearMap.snd ℝ ℝ ℝ).comp (T : E →L[ℝ] ℝ × ℝ)) y u u'
     (congrArg Prod.snd h)
   exact T.injective (Prod.ext e1 e2)

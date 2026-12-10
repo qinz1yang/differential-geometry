@@ -11,28 +11,28 @@ set_option autoImplicit false
 noncomputable section
 
 open Set TopologicalSpace
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (s16d_rawBody s16d_full_iff_rawBody s16d_rawBody_transfer s16d_traceOfRestrict)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (s16d_rawBody s16d_full_iff_rawBody s16d_rawBody_transfer s16d_traceOfRestrict)
 
 universe u
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem historyStrongNeckFull_of_restrict (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.historyStrongNeckFull_of_restrict (H : EventData.ObservedHistory.{u})
     (b : Icc (0 : ℝ) H.horizon) (k : Fin ((H.restrict b).eventCount + 1)) {s : ℝ}
     (G : ((H.restrict b).stage k).IncomingSlab ((H.restrict b).time k) s) {eps : ℝ}
     {y : ((H.restrict b).stage k).Carrier} {t : ℝ}
     (h : (H.restrict b).HistoryStrongNeckFull k G eps y t) :
     H.HistoryStrongNeckFull
       (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) k) G eps y t := by
-  obtain ⟨first', hle', hb⟩ := ObservedHistory.s16d_full_iff_rawBody.mp h
+  obtain ⟨first', hle', hb⟩ := EventData.ObservedHistory.s16d_full_iff_rawBody.mp h
   have hO := H.backwardSurvivorDomain_restrict b first' k hle'
-  refine ObservedHistory.s16d_full_iff_rawBody.mpr
+  refine EventData.ObservedHistory.s16d_full_iff_rawBody.mpr
     ⟨Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) first',
     Fin.le_iff_val_le_val.mpr (Fin.le_iff_val_le_val.mp hle'), ?_⟩
   obtain ⟨hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz, hnk⟩ := hb
@@ -43,7 +43,7 @@ theorem historyStrongNeckFull_of_restrict (H : ObservedHistory.{u})
     have h1 : j.val + 1 ≤ k.val := hl
     have h2 := k.isLt
     omega
-  have hre : ObservedHistory.s16d_rawBody H.time H.stage H.event
+  have hre : EventData.ObservedHistory.s16d_rawBody H.time H.stage H.event
       (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) k) G eps y t
       (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) first')
       ((H.restrict b).backwardSurvivorDomain first' k hle')
@@ -53,18 +53,18 @@ theorem historyStrongNeckFull_of_restrict (H : ObservedHistory.{u})
         ⟨j.val, hidx j hl⟩ hj hl) :=
     ⟨hts, gflow, htk, hfirst, fun j hj hl τ hτ => hslab ⟨j.val, hidx j hl⟩ hj hl τ hτ,
       hcur, hsol, z, hz, hnk⟩
-  refine ObservedHistory.s16d_rawBody_transfer (times := H.time) (stages := H.stage)
+  refine EventData.ObservedHistory.s16d_rawBody_transfer (times := H.time) (stages := H.stage)
     (evH := H.event) (evK := H.event)
     (k := Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) k)
-    (fun _ => MetricCutCapEvent.SamePresentation.refl _) hO.symm (fun j hj hl x => ?_) hre
+    (fun _ => EventData.MetricCutCapEvent.SamePresentation.refl _) hO.symm (fun j hj hl x => ?_) hre
   let A := Classical.choice x.property
   exact ((H.restrict b).backwardSurvivorMap_eq_point first' k hle' _ hj
     ((Fin.castSucc_lt_succ (i := (⟨j.val, hidx j hl⟩ : Fin (H.restrict b).eventCount))).le.trans
       hl) x A).trans
     (H.backwardSurvivorMap_eq_point _ _ _ j.castSucc hj (j.castSucc_lt_succ.le.trans hl)
-      ⟨x.val, hO.symm ▸ x.property⟩ (ObservedHistory.s16d_traceOfRestrict H b A)).symm
+      ⟨x.val, hO.symm ▸ x.property⟩ (EventData.ObservedHistory.s16d_traceOfRestrict H b A)).symm
 
-theorem incomingAgree_of_restrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.incomingAgree_of_restrict (H : EventData.ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
     (k : Fin ((H.restrict b).eventCount + 1)) {s : ℝ}
     (G : ((H.restrict b).stage k).IncomingSlab ((H.restrict b).time k) s) {t : ℝ}
     (hdom : ∀ τ ∈ Icc ((H.restrict b).time k) t, τ ∈ (H.restrict b).stageDomain k)
@@ -77,7 +77,7 @@ theorem incomingAgree_of_restrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H
   rw [hagree τ hτ]
   exact eq_of_heq (H.restrict_stageMetric b k τ (hdom τ hτ))
 
-theorem incomingAgree_of_samePresentation {H K : ObservedHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.incomingAgree_of_samePresentation {H K : EventData.ObservedHistory.{u}}
     (R : H.SamePresentation K) {k : Fin (H.eventCount + 1)} {k' : Fin (K.eventCount + 1)}
     (hk : k.val = k'.val) {s t : ℝ} {G : (H.stage k).IncomingSlab (H.time k) s}
     {G' : (K.stage k').IncomingSlab (K.time k') s} (hG : HEq G G')
@@ -99,37 +99,37 @@ theorem incomingAgree_of_samePresentation {H K : ObservedHistory.{u}}
 
 end ObservedHistory
 
-def castPoint {P Q : OrientedThreeStage.{u}} (h : P = Q) (x : P.Carrier) : Q.Carrier :=
+def castPoint {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q) (x : P.Carrier) : Q.Carrier :=
   h ▸ x
 
-theorem s16d_castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q) (x : P.Carrier) :
+theorem s16d_castPoint_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q) (x : P.Carrier) :
     HEq (castPoint h x) x := by
   cases h
   rfl
 
-def castSlab {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q) (ha : a = a')
+def castSlab {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q) (ha : a = a')
     (G : P.IncomingSlab a s) : Q.IncomingSlab a' s := by
   subst hP
   subst ha
   exact G
 
-theorem s16d_castSlab_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q)
+theorem s16d_castSlab_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q)
     (ha : a = a') (G : P.IncomingSlab a s) : HEq G (castSlab hP ha G) := by
   subst hP
   subst ha
   rfl
 
-theorem s16d_witness_transport {P Q : OrientedThreeStage.{u}} (h : P = Q) {g : P.Metric}
+theorem s16d_witness_transport {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q) {g : P.Metric}
     {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y)
-    {ε C1 C2 : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x) (hW : W.capTubeHasNeckChart ε) :
-    ∃ W' : Geometry.Neck.SpatialCanonicalWitness g' ε C1 C2 y, W'.capTubeHasNeckChart ε ∧
-      ∀ nk', W'.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk' →
-        ∃ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk := by
+    {ε C1 C2 : ℝ} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x) (hW : W.capTubeHasNeckChart ε) :
+    ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g' ε C1 C2 y, W'.capTubeHasNeckChart ε ∧
+      ∀ nk', W'.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk' →
+        ∃ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk := by
   cases h
   cases eq_of_heq hg
   cases eq_of_heq hx
   exact ⟨W, hW, fun nk hnk => ⟨nk, hnk⟩⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

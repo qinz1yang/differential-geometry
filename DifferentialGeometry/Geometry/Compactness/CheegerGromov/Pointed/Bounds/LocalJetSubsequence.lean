@@ -19,8 +19,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
+
 
 open Filter
 
@@ -57,12 +57,12 @@ theorem exists_strictMono_forall_le_cons_of_forall_eventually
   obtain ⟨φ, hφ, h⟩ := exists_strictMono_forall_le_of_forall_eventually hP'
   exact ⟨φ, hφ, fun m => (h 0 m (Nat.zero_le m)).2, fun n m hnm => (h n m hnm).1 n le_rfl⟩
 
-open Bundle Set _root_.Manifold Metric
+open _root_.Bundle Set _root_.Manifold _root_.Metric
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -83,7 +83,7 @@ theorem exists_subsequence_curvDerivNorm_ball_le_of_local_jets_and_eventually
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+            ENNReal.ofReal A → CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
     {Q : ℕ → Prop} (hQ : ∀ᶠ k in atTop, Q k) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ (∀ m : ℕ, Q (φ m)) ∧
       ∃ C : ℕ → ℕ → ℝ, (∀ n p : ℕ, 0 ≤ C n p) ∧
@@ -96,7 +96,7 @@ theorem exists_subsequence_curvDerivNorm_ball_le_of_local_jets_and_eventually
           ∀ x : (X.obj (φ j)).M,
             riemannianEDistOf (I := I) (X.obj (φ j)).metric (X.obj (φ j)).basepoint x ≤
               ENNReal.ofReal (n : ℝ) →
-            curvDerivNorm (I := I) p (X.obj (φ j)).metric x ≤ C n p := by
+            CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj (φ j)).metric x ≤ C n p := by
   classical
   let C : ℕ → ℕ → ℝ := fun n p =>
     Classical.choose (hjets ((n : ℝ) + 1) (by positivity) p)
@@ -111,7 +111,7 @@ theorem exists_subsequence_curvDerivNorm_ball_le_of_local_jets_and_eventually
       ∀ x : (X.obj j).M,
         riemannianEDistOf (I := I) (X.obj j).metric (X.obj j).basepoint x ≤
           ENNReal.ofReal ((n : ℝ) + 1) →
-            curvDerivNorm (I := I) p (X.obj j).metric x ≤ C n p :=
+            CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj j).metric x ≤ C n p :=
     fun n p => (Classical.choose_spec (hjets ((n : ℝ) + 1) (by positivity) p)).2
   let B : ℕ → ℕ → ℕ → Prop := fun n p j =>
     letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
@@ -121,7 +121,7 @@ theorem exists_subsequence_curvDerivNorm_ball_le_of_local_jets_and_eventually
     letI : SigmaCompactSpace (X.obj j).M := (X.obj j).sigmaCompact
     ∀ x : (X.obj j).M,
       riemannianEDistOf (I := I) (X.obj j).metric (X.obj j).basepoint x ≤
-        ENNReal.ofReal (n : ℝ) → curvDerivNorm (I := I) p (X.obj j).metric x ≤ C n p
+        ENNReal.ofReal (n : ℝ) → CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj j).metric x ≤ C n p
   have hB : ∀ n p : ℕ, ∀ᶠ j in atTop, B n p j := by
     intro n p
     refine (hCev n p).mono fun j hj x hx => ?_
@@ -153,7 +153,7 @@ theorem exists_subsequence_curvDerivNorm_ball_le_of_local_jets
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C) :
+            ENNReal.ofReal A → CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
       ∃ C : ℕ → ℕ → ℝ, (∀ n p : ℕ, 0 ≤ C n p) ∧
         ∀ n p j : ℕ, n + p ≤ j →
@@ -165,11 +165,11 @@ theorem exists_subsequence_curvDerivNorm_ball_le_of_local_jets
           ∀ x : (X.obj (φ j)).M,
             riemannianEDistOf (I := I) (X.obj (φ j)).metric (X.obj (φ j)).basepoint x ≤
               ENNReal.ofReal (n : ℝ) →
-            curvDerivNorm (I := I) p (X.obj (φ j)).metric x ≤ C n p := by
+            CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj (φ j)).metric x ≤ C n p := by
   obtain ⟨φ, hφ, _hT, C, hC0, hC⟩ :=
     exists_subsequence_curvDerivNorm_ball_le_of_local_jets_and_eventually X hjets
       (Q := fun _ => True) (Filter.Eventually.of_forall fun _ => trivial)
   exact ⟨φ, hφ, C, hC0, hC⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds

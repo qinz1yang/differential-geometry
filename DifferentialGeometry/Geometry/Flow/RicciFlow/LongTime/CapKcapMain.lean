@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelI
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -19,12 +18,10 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
@@ -32,35 +29,35 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 private theorem window_inclusion_isSmoothEmbedding_S73 {D D' : ℝ} (hDD : D ≤ D') :
-    IsSmoothEmbedding ThreeModel ThreeModel ∞
+    IsSmoothEmbedding Background.ThreeModel Background.ThreeModel ∞
       (TopologicalSpace.Opens.inclusion
-        (show standardCapWindow D ≤ standardCapWindow D' from by
+        (show DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D ≤ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D' from by
           intro x hx
           change ‖x‖ < D' + 1
           change ‖x‖ < D + 1 at hx
           linarith only [hx, hDD])) := by
   let inc := TopologicalSpace.Opens.inclusion
-    (show standardCapWindow D ≤ standardCapWindow D' from
+    (show DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D ≤ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D' from
       by
           intro x hx
           change ‖x‖ < D' + 1
           change ‖x‖ < D + 1 at hx
           linarith only [hx, hDD])
-  have hc : ContMDiff ThreeModel ThreeModel ∞ inc := contMDiff_inclusion _
+  have hc : ContMDiff Background.ThreeModel Background.ThreeModel ∞ inc := contMDiff_inclusion _
   have hl := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
     inc hc (fun x => by rw [mfderiv_opens_incl]; exact fun v w h => h) rfl
   apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hl
   intro x y h
-  exact Subtype.ext (congrArg (fun z : standardCapWindow D' => z.val) h)
+  exact Subtype.ext (congrArg (fun z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D' => z.val) h)
 
 theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hcompat : compatibleUpgradedCapRecords Hp)
     (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) :
-    ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, StandardCap.transitionEnd < Dcap →
+    ∀ A : ℝ, 0 < A → ∃ Q _T θ : ℝ, 1 ≤ Q ∧ 0 < θ ∧ ∀ Dcap : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap →
       ∃ T' : ℝ, ∀ s : RegularSlice F.observation, T' ≤ s.time → ∀ T₀ : ℝ, T' ≤ T₀ → T₀ ≤ s.time →
       ∀ (p : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -77,7 +74,7 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl y)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow p.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
                 θ * (((records j hj).static b).neck.scale)⁻¹) →
@@ -116,8 +113,8 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
   obtain ⟨T₂, hT₂⟩ := hdec δ₂ hδ₂
   refine ⟨max (max T₁ T₂) Tcap + θ + 1, ?_⟩
   intro s hTs T₀ hT₀ hT₀s p records hrec_ y hcap z' hz'
-  let : IsManifold ThreeModel 1 s.stage.Carrier :=
-    IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
+  let : IsManifold Background.ThreeModel 1 s.stage.Carrier :=
+    IsManifold.of_le (I := Background.ThreeModel) (n := ∞) (by decide)
   obtain ⟨hpd, hpn, hpf, hpc, hrad, hlink⟩ := hrec_
   obtain ⟨j, hj, hl, B, b, x, hxB, hxr, hage⟩ := hcap
   set R := records j hj with hR
@@ -180,8 +177,8 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
   let G := (sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl
   let L := (sliceSlab F s).endpointTerminalLimitMetric
     ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))
-  let : IsManifold ThreeModel 1 G.terminalRegularOpen :=
-    IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
+  let : IsManifold Background.ThreeModel 1 G.terminalRegularOpen :=
+    IsManifold.of_le (I := Background.ThreeModel) (n := ∞) (by decide)
   have hall : ∀ y' : s.stage.Carrier, y' ∈ G.terminalRegularRegion := by
     intro y'
     change y' ∈ ((sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl).terminalRegularRegion
@@ -192,20 +189,20 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
     change ((sliceSlab F s).flow.metric s.time).restrictOpen _ = _
     rw [sliceSlab_metric_time F s]
     rfl
-  let z : standardCapWindow (32 * (Dc + 1) + 1) := ⟨x.val, by
+  let z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (32 * (Dc + 1) + 1) := ⟨x.val, by
     change ‖x.val‖ < 32 * (Dc + 1) + 1 + 1
     rw [hDc]; linarith only [hxr, hDcap1, hA]⟩
   have hDD : 32 * (Dc + 1) + 1 ≤ 32 * (Dc + 1) + 1 + 1 := le_add_of_nonneg_right zero_le_one
-  have hsub : standardCapWindow (32 * (Dc + 1) + 1 + 1) ≤ standardCapWindow p.modelRadius := by
+  have hsub : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (32 * (Dc + 1) + 1 + 1) ≤ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius := by
     intro y hy
     change ‖y‖ < p.modelRadius + 1
     change ‖y‖ < 32 * (Dc + 1) + 1 + 1 + 1 at hy
     linarith only [hy, hD]
   let Jbig := (R.static b).window ∘ TopologicalSpace.Opens.inclusion hsub
-  have hJbig : IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig :=
+  have hJbig : IsSmoothEmbedding Background.ThreeModel Background.ThreeModel ∞ Jbig :=
     (R.static b).window_smooth.comp (window_inclusion_isSmoothEmbedding_S73 hD) (by simp)
   have hA' : B.point j.succ le_rfl hl = Jbig (TopologicalSpace.Opens.inclusion
-      (show standardCapWindow (32 * (Dc + 1) + 1) ≤ standardCapWindow (32 * (Dc + 1) + 1 + 1) from
+      (show DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (32 * (Dc + 1) + 1) ≤ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (32 * (Dc + 1) + 1 + 1) from
         fun y hy => by
           change ‖y‖ < 32 * (Dc + 1) + 1 + 1 + 1
           change ‖y‖ < 32 * (Dc + 1) + 1 + 1 at hy
@@ -242,10 +239,10 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
   have hlow : q / 4 ≤ metricScalarAt s.metric y := by
     let U : TopologicalSpace.Opens s.stage.Carrier := G.terminalRegularOpen
     let x'' : U := ⟨y, hyG⟩
-    have e0 : metricScalarAt (I := ThreeModel) (s.metric.restrictOpen U) x'' =
-        metricScalarAt (I := ThreeModel) s.metric y := by
-      have : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
-      exact metricScalarAt_restrictOpen (I := ThreeModel) s.metric U x''
+    have e0 : metricScalarAt (I := Background.ThreeModel) (s.metric.restrictOpen U) x'' =
+        metricScalarAt (I := Background.ThreeModel) s.metric y := by
+      have : IsManifold Background.ThreeModel 1 U := IsManifold.of_le (I := Background.ThreeModel) (n := ∞) (by decide)
+      exact RicciRestriction.metricScalarAt_restrictOpen (I := Background.ThreeModel) s.metric U x''
     rw [Function.comp_apply, hΞx, hLm] at hlow0
     exact hlow0.trans_eq e0
   let U : TopologicalSpace.Opens s.stage.Carrier := G.terminalRegularOpen
@@ -274,7 +271,7 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
   have hroom : ‖z.val‖ + 2 * (2 * A) < 32 * (Dc + 1) + 1 := by
     change ‖x.val‖ + 2 * (2 * A) < _
     rw [hDc]; linarith only [hxr, hDcap1, hA]
-  have hsubL := Geometry.Neck.StandardCap.ball_subset_image_window (scaleMetric q hq L.metric) _ hΞloc.1 hΞloc.2
+  have hsubL := DifferentialGeometry.Geometry.Neck.ball_subset_image_window (scaleMetric q hq L.metric) _ hΞloc.1 hΞloc.2
     (fun w hw v => by
       have h := (hcontrol w hw v).1
       simp only [Function.comp_apply]

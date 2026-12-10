@@ -6,17 +6,18 @@ public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Metric.Convergence.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarSupConvergence
 
+open DifferentialGeometry.Geometry.Metric.Convergence.Time
+
 public section
 
 set_option autoImplicit false
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology (standardCapWindow)
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Neck.StaticCap (standardCapWindow)
 
 theorem exists_subseq_tendsto_standardCapWindow {r D : ℝ} (hrD : r < D + 1)
     (z : ℕ → EuclideanSpace ℝ (Fin 3)) (hz : ∀ n, ‖z n‖ < r) :
@@ -54,18 +55,18 @@ theorem StandardSolution.eventually_shifted_window_metricDerivNormSupOn_lt
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc 0 Θ,
         metricDerivNormSupOn K p (((Q i).val.metric t).restrictOpen (standardCapWindow D))
           ((Q'.val.metric t).restrictOpen (standardCapWindow D))
-          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) < e)
     {T : ℕ → ℝ} (hTΘ : ∀ n, T n ≤ Θ) (hT : Tendsto T atTop (𝓝 T₀))
     {g : ℕ → ℝ → SmoothRiemannianMetric (𝓡 3) (standardCapWindow D)}
     (hclose : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ Icc 0 (T n), ∀ i ≤ p,
       ∀ v : standardCapWindow D, metricDerivNorm i (g n τ)
         (((Q n).val.metric τ).restrictOpen (standardCapWindow D))
-        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) v < e)
     {J : Set ℝ} (hJ : J ⊆ Icc a T₀) :
     ∀ K : Set (standardCapWindow D), IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
       ∀ᶠ n in atTop, ∀ σ ∈ J, metricDerivNormSupOn K p (g n (σ + (T n - T₀)))
         ((Q'.val.metric σ).restrictOpen (standardCapWindow D))
-        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e := by
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) < e := by
   intro K hK p e he
   have hT₀Θ : T₀ ≤ Θ := le_of_tendsto' hT hTΘ
   have hreg : Icc (a / 2) Θ ⊆ (lifetimeInterval Q'.val.lifetime Q'.val.lifetime_pos).regular := by
@@ -73,7 +74,7 @@ theorem StandardSolution.eventually_shifted_window_metricDerivNormSupOn_lt
     rw [mem_lifetimeInterval_regular, Q'.lifetime_eq_one]
     exact ⟨(half_pos ha).trans_le ht.1, ENNReal.ofReal_lt_one.mpr (ht.2.trans_lt hΘ)⟩
   obtain ⟨L, hL, hlip⟩ := exists_metric_time_lipschitz_constant_on_compact_regular
-    Q'.val.metric Q'.val.metricFamilySmoothOn hreg Geometry.Neck.StandardCap.metric
+    Q'.val.metric Q'.val.metricFamilySmoothOn hreg DifferentialGeometry.Geometry.Neck.metric
     (hK.image continuous_subtype_val) p
   obtain ⟨j, hj⟩ := hQ K hK p (e / 4) (by positivity)
   have hδ : 0 < min (a / 2) (e / (4 * (L + 1))) := lt_min (half_pos ha) (by positivity)
@@ -99,21 +100,21 @@ theorem StandardSolution.eventually_shifted_window_metricDerivNormSupOn_lt
   refine (metricDerivNormSupOn_le_of_forall K p _ _ _ (3 * (e / 4)) (by positivity)
     fun i hi v hv => ?_).trans_lt (by linarith only [he])
   have h1 := (hn _ hτ0 i hi v).le
-  have h2 := (derivNorm_le_sup hK hi _ _ _ hv).trans (hj n hnj _ hτΘ).le
+  have h2 := (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hK hi _ _ _ hv).trans (hj n hnj _ hτΘ).le
   have h3 : metricDerivNorm i ((Q'.val.metric (σ + (T n - T₀))).restrictOpen (standardCapWindow D))
       ((Q'.val.metric σ).restrictOpen (standardCapWindow D))
-      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v ≤ e / 4 := by
-    rw [metricDerivNorm_restrictOpen]
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) v ≤ e / 4 := by
+    rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
     exact (hlip i hi _ hτreg σ hσreg v.val ⟨v, hv, rfl⟩).trans hLs
-  have t1 := metricDerivNorm_triangle i (g n (σ + (T n - T₀)))
+  have t1 := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_triangle i (g n (σ + (T n - T₀)))
     (((Q n).val.metric (σ + (T n - T₀))).restrictOpen (standardCapWindow D))
     ((Q'.val.metric σ).restrictOpen (standardCapWindow D))
-    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v
-  have t2 := metricDerivNorm_triangle i
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) v
+  have t2 := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricDerivNorm_triangle i
     (((Q n).val.metric (σ + (T n - T₀))).restrictOpen (standardCapWindow D))
     ((Q'.val.metric (σ + (T n - T₀))).restrictOpen (standardCapWindow D))
     ((Q'.val.metric σ).restrictOpen (standardCapWindow D))
-    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) v
   exact shifted_window_three_quarter_bound h1 h2 h3 t1 t2
 
 end DifferentialGeometry.RicciFlow

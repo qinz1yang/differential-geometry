@@ -21,42 +21,42 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open DifferentialGeometry.Geometry.Curvature.DimensionThree (three_bivector_quadratic_realized)
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem secLower_of_scaleInvariant_lower_bound
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     {x : M} {t c C : ℝ} {U : Set M} (hQ : 0 < S.scalar t x) (hc : C⁻¹ ≤ c)
-    (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel)
-      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y
-      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M)
-        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y)) :
+    (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+      (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y
+      (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)
+        (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y)) :
     SecLower (S.metric t) (C⁻¹ * S.scalar t x) U := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hscaled : SecLower
-      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) c U :=
+      (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) c U :=
     (secLower_iff_le_leastCurvatureOperatorEigenvalueAt
-      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) hdim c U).mpr h
+      (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) hdim c U).mpr h
   have hunscaled : SecLower (S.metric t) (c * S.scalar t x) U :=
     (secLower_scaleMetric_iff hQ (S.metric t) U).mp hscaled
   exact hunscaled.mono (mul_le_mul_of_nonneg_right hc hQ.le)
 
 omit [SigmaCompactSpace M] in
 theorem canonicalAlternative_positive_of_scaleInvariant_lower_bound
-    {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     {eps C : ℝ} {x : M} {t : ℝ} {U : Set M}
     (hwhole : U = connectedComponent x) (data : Geometry.Neck.PositiveComponent U)
     {c : ℝ} (hQ : 0 < S.scalar t x) (hc : C⁻¹ ≤ c)
-    (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel)
-      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y
-      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M)
-        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y)) :
+    (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+      (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y
+      (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)
+        (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y)) :
     Nonempty (CanonicalAlternative S D eps C x t U) :=
   ⟨CanonicalAlternative.positive hwhole data
     (secLower_of_scaleInvariant_lower_bound S hQ hc h)⟩
@@ -66,47 +66,47 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped _root_.Manifold ContDiff
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem scalar_nonneg_of_secLower_zero
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     {t : ℝ} {U : Set M} (hsec : SecLower (S.metric t) 0 U)
     {x : M} (hx : x ∈ U) :
     0 ≤ S.scalar t x := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hnonnegative : curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have hnonnegative : curvatureOperatorLowerBoundAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x
       ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x⟩ 0 := by
-    simpa only [neg_zero, metricAlgebraicCurvatureTensorAt, SolutionFamily.rm04,
+        (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x⟩ 0 := by
+    simpa only [neg_zero, metricAlgebraicCurvatureTensorAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply] using
       (DimensionThree.secLower_iff_curvatureOperatorLowerBoundAt (S.metric t) hdim 0 U).mp hsec x hx
   have hroot := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
-    (I := Topology.Manifold.ThreeSpaceModel) S hdim t x hnonnegative
+    (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) S hdim t x hnonnegative
   have hproduct : 0 ≤ Real.sqrt 3 * S.scalar t x := (Real.sqrt_nonneg _).trans hroot
   exact nonneg_of_mul_nonneg_right hproduct (Real.sqrt_pos.mpr (by norm_num))
 
 omit [SigmaCompactSpace M] in
 theorem rmNormSq_le_of_secLower_zero_of_scalar_le
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     {t B : ℝ} {U : Set M} (hsec : SecLower (S.metric t) 0 U)
     {x : M} (hx : x ∈ U) (hscalar : S.scalar t x ≤ B) :
-    FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) S t x ≤ 3 * B ^ 2 := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hnonnegative : curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
+    Noncollapsing.FlowMetricBall.rmNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) S t x ≤ 3 * B ^ 2 := by
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have hnonnegative : curvatureOperatorLowerBoundAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x
       ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x⟩ 0 := by
-    simpa only [neg_zero, metricAlgebraicCurvatureTensorAt, SolutionFamily.rm04,
+        (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x⟩ 0 := by
+    simpa only [neg_zero, metricAlgebraicCurvatureTensorAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply] using
       (DimensionThree.secLower_iff_curvatureOperatorLowerBoundAt (S.metric t) hdim 0 U).mp hsec x hx
   have hroot := (sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
-    (I := Topology.Manifold.ThreeSpaceModel) S hdim t x hnonnegative).trans
+    (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) S hdim t x hnonnegative).trans
     (mul_le_mul_of_nonneg_left hscalar (Real.sqrt_nonneg 3))
   calc
     _ ≤ (Real.sqrt 3 * B) ^ 2 := (Real.sqrt_le_iff.mp hroot).2
@@ -120,14 +120,14 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 
 universe u
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)}
 
 private theorem IsSolutionOn.continuousAt_least_curvature_eigenvalue
     (hS : IsSolutionOn S D) {t : ℝ} (ht : t ∈ D.regular) (x : M) :
@@ -138,7 +138,7 @@ private theorem IsSolutionOn.continuousAt_least_curvature_eigenvalue
   have htb : t < b := (Icc_mem_nhds_iff.mp habnb).2
   have hab : 0 < b - a := sub_pos.mpr (hat.trans htb)
   let T := (S.timeShift a)
-  have hT : IsSolutionOn T (RealTimeInterval.closed 0 (b-a) hab.le) := by
+  have hT : IsSolutionOn T (Analysis.TimeInterval.RealTimeInterval.closed 0 (b-a) hab.le) := by
     apply isSolutionOn_timeRestrict (isSolutionOn_timeShift hS a)
     · intro s hs
       apply D.regular_subset
@@ -148,7 +148,7 @@ private theorem IsSolutionOn.continuousAt_least_curvature_eigenvalue
       apply habreg
       exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
   have hc := continuousOn_leastCurvatureOperatorEigenvalueAt_rm04 hab T hT
-    (fun y => (VectorBundle.finrank_eq ℝ ThreeSpace (TangentSpace ThreeModel) y).trans (by simp [ThreeSpace]))
+    (fun y => (VectorBundle.finrank_eq ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace ThreeModel) y).trans (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]))
   have hn : Icc 0 (b-a) ×ˢ (univ : Set M) ∈ 𝓝 (t-a,x) :=
     prod_mem_nhds (Icc_mem_nhds (by linarith : 0 < t-a) (by linarith : t-a < b-a)) univ_mem
   have hcAt := hc.continuousAt hn
@@ -169,7 +169,7 @@ theorem IsSolutionOn.eventually_secLower_on_compact
     (hsec : SecLower (S.metric t) c K) :
     ∀ᶠ s in 𝓝 t, SecLower (S.metric s) d K := by
   have heigen := (secLower_iff_le_leastCurvatureOperatorEigenvalueAt
-    (S.metric t) (by simp [ThreeSpace]) c K).mp hsec
+    (S.metric t) (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) c K).mp hsec
   have hevent : ∀ᶠ s in 𝓝 t, ∀ z ∈ K, d < leastCurvatureOperatorEigenvalueAt
       (S.metric s) z (metricAlgebraicCurvatureTensorAt (S.metric s) z) := by
     apply hK.eventually_forall_of_forall_eventually
@@ -178,14 +178,14 @@ theorem IsSolutionOn.eventually_secLower_on_compact
       (Ioi_mem_nhds (hdc.trans_le (heigen z hz)))
   filter_upwards [hevent] with s hs
   exact (secLower_iff_le_leastCurvatureOperatorEigenvalueAt
-    (S.metric s) (by simp [ThreeSpace]) d K).mpr (fun z hz => (hs z hz).le)
+    (S.metric s) (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) d K).mpr (fun z hz => (hs z hz).le)
 
 omit [IsManifold ThreeModel ∞ M] [T2Space M] in
 private theorem isCompact_of_positiveComponent
     {U : Set M} (data : Geometry.Neck.PositiveComponent U) : IsCompact U := by
   cases data with
   | sphere F hsource htarget =>
-    have heq : F '' (univ : Set (Sphere 3)) = U := by
+    have heq : F '' (univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3)) = U := by
       rw [← hsource, F.toPartialEquiv.image_source_eq_target, htarget]
     rw [← heq]
     exact isCompact_univ.image_of_continuousOn (F.contMDiffOn_toFun.continuousOn.mono (by rw [hsource]))
@@ -213,7 +213,7 @@ theorem eventually_secLower_on_compact_connectedComponent
   have htime := hS.eventually_secLower_on_compact ht hK hdc hsec
   have hscalar : ContinuousAt (fun p : ℝ × M => S.scalar p.1 p.2) (t,x) :=
     hS.scalarCont.continuousAt (prod_mem_nhds (D.regular_mem_nhds ht) univ_mem)
-  let _ : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
+  let _ : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M
   have hmember : ∀ᶠ y in 𝓝 x, y ∈ connectedComponent x :=
     isOpen_connectedComponent.mem_nhds mem_connectedComponent
   refine ⟨d, hdpos, hd, hdc, ?_⟩
@@ -249,16 +249,16 @@ end
 
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
 universe u
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)}
 
 theorem IsSolutionOn.eventually_scalar_normalized_volume_bound_on_compact
     [SigmaCompactSpace M] (hS : IsSolutionOn S D) {t : ℝ} (ht : t ∈ D.regular) (x : M)
@@ -281,7 +281,7 @@ theorem IsSolutionOn.eventually_scalar_normalized_volume_bound_on_compact
       C⁻¹ / (S.scalar p.1 p.2 * Real.sqrt (S.scalar p.1 p.2))) hratio
   obtain ⟨v, hv, hvK⟩ := exists_between hvolume
   have htime : ∀ᶠ s in 𝓝 t, v < riemannianVolumeMeasure ThreeModel M (S.metric s) K :=
-    eventually_lt_riemannianVolumeMeasure_on_compact (I := ThreeModel) S.metric
+    Analysis.Integration.Measure.Family.eventually_lt_riemannianVolumeMeasure_on_compact (I := ThreeModel) S.metric
       (S.continuousOn_chartGram hS) (D.regular_mem_nhds ht) hK hvK
   have hvol : ∀ᶠ p : ℝ × M in 𝓝 (t,x),
       v < riemannianVolumeMeasure ThreeModel M (S.metric p.1) K :=
@@ -295,17 +295,17 @@ end
 
 noncomputable section
 open Set Filter Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 universe u
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)}
 
 theorem eventually_compact_connectedComponent_reserves
     (hS : IsSolutionOn S D) {t : ℝ} (ht : t ∈ D.regular) (x : M)
@@ -384,16 +384,16 @@ end
 noncomputable section
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 universe u
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)}
 
 theorem isOpen_setOf_positiveComponent_with_reserves
     (hS : IsSolutionOn S D) (C1 C2 : ℝ) :

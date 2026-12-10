@@ -8,14 +8,13 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
 open scoped Manifold ContDiff _root_.Topology BigOperators _root_.Matrix
 
-open CheegerGromovCompactness Geometry.Operator Tensor.Coordinates
-open Geometry.Connection (chartChristoffelBracket chartChristoffelBracketDeriv)
-open Analysis.Calculus Analysis.Spectral.DeTurckCoefficients
-open Integral.DivergenceTheorem Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds Geometry.Operator DifferentialGeometry.Analysis.Multilinear.Coordinates
+open DifferentialGeometry.Geometry.Connection (chartChristoffelBracket chartChristoffelBracketDeriv)
+open Analysis.Calculus DifferentialGeometry.Analysis.Calculus.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -33,11 +32,11 @@ lemma exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le
         metricCovDerivNorm (I := I) a w gRef y ≤ B) →
       ∀ y ∈ K,
         (∀ m a b : Fin (Module.finrank Real E),
-          |partialDeriv (E := E) m (chartGramOnE (I := I) w α a b)
+          |partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) w α a b)
             (extChartAt I α y)| ≤ Q) ∧
         (∀ d m a b : Fin (Module.finrank Real E),
           |partialDeriv (E := E) d
-            (partialDeriv (E := E) m (chartGramOnE (I := I) w α a b))
+            (partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) w α a b))
               (extChartAt I α y)| ≤ Q) := by
   classical
   let 𝓖 := {w : SmoothRiemannianMetric I M //
@@ -47,9 +46,9 @@ lemma exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le
       metricCovDerivNorm (I := I) q (gFam k) gRef y ≤ C := by
     intro q hq
     exact ⟨B, fun k y hy => k.2 y hy q hq⟩
-  obtain ⟨Q1, hQ10, hQ1⟩ := chartGram_iter_le (I := I) gRef gFam α hK hKchart 1
+  obtain ⟨Q1, hQ10, hQ1⟩ := Compactness.chartGram_iter_le (I := I) gRef gFam α hK hKchart 1
     (fun q hq => hbdd q (by omega))
-  obtain ⟨Q2, hQ20, hQ2⟩ := chartGram_iter_le (I := I) gRef gFam α hK hKchart 2 hbdd
+  obtain ⟨Q2, hQ20, hQ2⟩ := Compactness.chartGram_iter_le (I := I) gRef gFam α hK hKchart 2 hbdd
   set V : Real := ∑ a : Fin (Module.finrank Real E), ‖(chartModelBasis E) a‖ with hV
   have hV0 : 0 ≤ V := Finset.sum_nonneg fun _ _ => norm_nonneg _
   refine ⟨max (Q1 * V) (Q2 * V ^ 2),
@@ -58,7 +57,7 @@ lemma exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le
   let k : 𝓖 := ⟨w, hw⟩
   constructor
   · intro m a b
-    let f : E → Real := chartGramOnE (I := I) w α a b
+    let f : E → Real := Coordinates.chartGramOnE (I := I) w α a b
     have happ := (iteratedFDeriv ℝ 1 f (extChartAt I α y)).le_opNorm_mul_pow_of_le
         (b := V) (m := fun i : Fin 1 => (chartModelBasis E) (![m] i))
         ((pi_norm_le_iff_of_nonneg hV0).mpr fun i =>
@@ -74,16 +73,16 @@ lemma exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le
       fin_cases i
       rfl
     rw [hargs, heval, pow_one] at happ
-    rw [show chartGramOnE (I := I) w α a b = f from rfl]
+    rw [show Coordinates.chartGramOnE (I := I) w α a b = f from rfl]
     exact happ.trans <| (mul_le_mul_of_nonneg_right (hQ1 k y hy a b) hV0).trans <|
       le_max_left _ _
   · intro d m a b
-    let f : E → Real := chartGramOnE (I := I) w α a b
+    let f : E → Real := Coordinates.chartGramOnE (I := I) w α a b
     have hyint : extChartAt I α y ∈ interior (extChartAt I α).target := by
       rw [(isOpen_extChartAt_target (I := I) α).interior_eq]
       exact (extChartAt I α).map_source (by rw [extChartAt_source]; exact hKchart hy)
     have hf : ContDiffAt Real ∞ f (extChartAt I α y) :=
-      ((chartGramOnE_contDiffOn (I := I) w α a b).mono interior_subset).contDiffAt
+      ((Coordinates.chartGramOnE_contDiffOn (I := I) w α a b).mono interior_subset).contDiffAt
         (isOpen_interior.mem_nhds hyint)
     have happ := (iteratedFDeriv ℝ 2 f (extChartAt I α y)).le_opNorm_mul_pow_of_le
         (b := V) (m := fun i : Fin 2 => (chartModelBasis E) (![d, m] i))
@@ -100,7 +99,7 @@ lemma exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le
       funext i
       fin_cases i <;> rfl
     rw [hargs, heval] at happ
-    rw [show chartGramOnE (I := I) w α a b = f from rfl]
+    rw [show Coordinates.chartGramOnE (I := I) w α a b = f from rfl]
     exact happ.trans <| (mul_le_mul_of_nonneg_right (hQ2 k y hy a b) (sq_nonneg V)).trans <|
       le_max_right _ _
 
@@ -119,14 +118,14 @@ theorem exists_abs_chartRicciTensor_sub_le
       (∀ y ∈ K, ∀ a : ℕ, a ≤ 2 →
         metricCovDerivNorm (I := I) a u' gRef y ≤ B) →
       ∀ y ∈ K, ∀ i k : Fin (Module.finrank Real E),
-        |chartRicciTensor (I := I) u α i k (extChartAt I α y) -
-          chartRicciTensor (I := I) u' α i k (extChartAt I α y)| ≤
+        |Curvature.chartRicciTensor (I := I) u α i k (extChartAt I α y) -
+          Curvature.chartRicciTensor (I := I) u' α i k (extChartAt I α y)| ≤
         C * ∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q u u' gRef y := by
   classical
   obtain ⟨Q, hQ0, hQ⟩ := exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le (I := I) gRef α hK hKchart B
-  obtain ⟨Mb, hMb0, hMb⟩ := exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
+  obtain ⟨Mb, hMb0, hMb⟩ := Coordinates.exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
     (by rwa [trivializationAt_baseSet_eq_chartAt_source]) lam hlam
-  obtain ⟨CJ, hCJ0, hCJ⟩ := exists_chartMetricJet2DiffSum_le (I := I) gRef α hK hKchart
+  obtain ⟨CJ, hCJ0, hCJ⟩ := Coordinates.exists_chartMetricJet2DiffSum_le (I := I) gRef α hK hKchart
   set nR : Real := (Module.finrank Real E : Real) with hnR
   have hnR0 : 0 ≤ nR := Nat.cast_nonneg _
   set P : Real := 3 * Q with hP
@@ -154,7 +153,7 @@ theorem exists_abs_chartRicciTensor_sub_le
     rw [hz]
     exact (extChartAt I α).left_inv (by rw [extChartAt_source]; exact hKchart hy)
   have hybase : y ∈ (trivializationAt E (TangentSpace I : M → Type _) α).baseSet := by
-    rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
     exact hKchart hy
   have hzint : z ∈ interior (extChartAt I α).target := by
     rw [(isOpen_extChartAt_target (I := I) α).interior_eq, hz]
@@ -174,10 +173,10 @@ theorem exists_abs_chartRicciTensor_sub_le
     exact hMb y hy u' (hlowu' y hy) a b
   have hCinv' : ∀ a b : Fin (Module.finrank Real E),
       |chartInvGramOnE (I := I) u α a b z - chartInvGramOnE (I := I) u' α a b z| ≤
-        Cinv * DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) u u' α ((extChartAt I α).symm z) := by
+        Cinv * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) u u' α ((extChartAt I α).symm z) := by
     intro a b
     rw [chartInvGramOnE_def, chartInvGramOnE_def, hψ]
-    have h := chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum (I := I) (M := M)
+    have h := Coordinates.chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum (I := I) (M := M)
       u u' α hybase
       (fun p q => hMb y hy u (hlowu y hy) p q)
       (fun p q => hMb y hy u' (hlowu' y hy) p q) a b
@@ -187,63 +186,63 @@ theorem exists_abs_chartRicciTensor_sub_le
       |chartChristoffelBracket (I := I) u α a b c z| ≤ P := by
     intro a b c
     rw [hP]
-    exact chartChristoffelBracket_abs_le (I := I) (M := M) u α z hQu a b c
+    exact Connection.ChartBridge.chartChristoffelBracket_abs_le (I := I) (M := M) u α z hQu a b c
   have hPu' : ∀ a b c : Fin (Module.finrank Real E),
       |chartChristoffelBracket (I := I) u' α a b c z| ≤ P := by
     intro a b c
     rw [hP]
-    exact chartChristoffelBracket_abs_le (I := I) (M := M) u' α z hQu' a b c
+    exact Connection.ChartBridge.chartChristoffelBracket_abs_le (I := I) (M := M) u' α z hQu' a b c
   have hRu : ∀ d a b c : Fin (Module.finrank Real E),
       |chartChristoffelBracketDeriv (I := I) u α d a b c z| ≤ R := by
     intro d a b c
     rw [hR]
-    exact chartChristoffelBracketDeriv_abs_le (I := I) (M := M) u α z hQQu d a b c
+    exact Connection.ChartBridge.chartChristoffelBracketDeriv_abs_le (I := I) (M := M) u α z hQQu d a b c
   have hDu' : ∀ d a b : Fin (Module.finrank Real E),
       |partialDeriv (E := E) d (chartInvGramOnE (I := I) u' α a b) z| ≤ D := by
     intro d a b
-    have h := invGramD_abs_le (I := I) (M := M) u' α hzint hMb0 hMbu' hQu' d a b
+    have h := Coordinates.invGramD_abs_le (I := I) (M := M) u' α hzint hMb0 hMbu' hQu' d a b
     rw [hD, hnR]
     exact h
   have hCd' : ∀ d a b : Fin (Module.finrank Real E),
       |partialDeriv (E := E) d (chartInvGramOnE (I := I) u α a b) z -
         partialDeriv (E := E) d (chartInvGramOnE (I := I) u' α a b) z| ≤
-        Cd * DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' α z := by
+        Cd * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) u u' α z := by
     intro d a b
-    have h := partialDeriv_chartInvGramOnE_sub_abs_le (I := I) (M := M)
+    have h := Coordinates.partialDeriv_chartInvGramOnE_sub_abs_le (I := I) (M := M)
       u u' α hzint hMb0 hQ0 hCinv0 hMbu hMbu' hQu hCinv' d a b
     rw [hCd, hCinv, hnR]
     exact h
   have hClip' : ∀ a b c : Fin (Module.finrank Real E),
-      |chartChristoffel (I := I) u α a b c z -
-        chartChristoffel (I := I) u' α a b c z| ≤
-        Clip * DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' α z := by
+      |Connection.ChartBridge.Christoffel.chartChristoffel (I := I) u α a b c z -
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) u' α a b c z| ≤
+        Clip * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) u u' α z := by
     intro a b c
-    have h := chartChristoffel_sub_abs_le (I := I) (M := M)
+    have h := Connection.ChartBridge.chartChristoffel_sub_abs_le (I := I) (M := M)
       u u' α hP0 hMb0 hMbu' hPu hCinv' hCinv0 a b c
     rw [hClip, hnR]
     exact h
   have hCdiff' : ∀ d a b c : Fin (Module.finrank Real E),
-      |partialDeriv (E := E) d (chartChristoffel (I := I) u α a b c) z -
-        partialDeriv (E := E) d (chartChristoffel (I := I) u' α a b c) z| ≤
-        Cdiff * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' α z := by
+      |partialDeriv (E := E) d (Connection.ChartBridge.Christoffel.chartChristoffel (I := I) u α a b c) z -
+        partialDeriv (E := E) d (Connection.ChartBridge.Christoffel.chartChristoffel (I := I) u' α a b c) z| ≤
+        Cdiff * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) u u' α z := by
     intro d a b c
-    have h := partialDeriv_chartChristoffel_sub_abs_le (I := I) (M := M)
+    have h := Connection.ChartBridge.partialDeriv_chartChristoffel_sub_abs_le (I := I) (M := M)
       u u' α hzint hCd0 hCinv0 hMb0 hP0 hD0 hR0 d a b c
       (fun p q => hCd' d p q) hMbu' hPu (fun p q => hDu' d p q)
       (fun p q r => hRu d p q r) hCinv'
     rw [hCdiff, hCd, hCinv, hD, hR, hnR]
     exact h
   have hMgu : ∀ a b c : Fin (Module.finrank Real E),
-      |chartChristoffel (I := I) u α a b c z| ≤ Mg := by
+      |Connection.ChartBridge.Christoffel.chartChristoffel (I := I) u α a b c z| ≤ Mg := by
     intro a b c
-    have h := christoffel_abs_le (I := I) (M := M) u α z a b c hMb0
+    have h := Connection.ChartBridge.christoffel_abs_le (I := I) (M := M) u α z a b c hMb0
       (fun l => hMbu c l) (fun l => hPu a b l)
     rw [hMg, hnR]
     exact h
   have hMgu' : ∀ a b c : Fin (Module.finrank Real E),
-      |chartChristoffel (I := I) u' α a b c z| ≤ Mg := by
+      |Connection.ChartBridge.Christoffel.chartChristoffel (I := I) u' α a b c z| ≤ Mg := by
     intro a b c
-    have h := christoffel_abs_le (I := I) (M := M) u' α z a b c hMb0
+    have h := Connection.ChartBridge.christoffel_abs_le (I := I) (M := M) u' α z a b c hMb0
       (fun l => hMbu' c l) (fun l => hPu' a b l)
     rw [hMg, hnR]
     exact h
@@ -251,12 +250,12 @@ theorem exists_abs_chartRicciTensor_sub_le
     u u' α hCdiff' i k
   have h1st := chartRicciFirstOrderTerm_sub_abs_le (I := I) (M := M)
     u u' α hClip0 hMg0 hClip' hMgu hMgu' i k
-  set jet2 : Real := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' α z with hjet
-  have hjet0 : 0 ≤ jet2 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
-  have hjet1 : DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' α z ≤ jet2 :=
-    DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum_le_chartMetricJet2DiffSum (I := I) (M := M) u u' α z
-  have hricJet : |chartRicciTensor (I := I) u α i k z -
-      chartRicciTensor (I := I) u' α i k z| ≤ Cr * jet2 := by
+  set jet2 : Real := DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) u u' α z with hjet
+  have hjet0 : 0 ≤ jet2 := DifferentialGeometry.Geometry.Metric.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
+  have hjet1 : DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) u u' α z ≤ jet2 :=
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartMetricJet1DiffSum_le_chartMetricJet2DiffSum (I := I) (M := M) u u' α z
+  have hricJet : |Curvature.chartRicciTensor (I := I) u α i k z -
+      Curvature.chartRicciTensor (I := I) u' α i k z| ≤ Cr * jet2 := by
     rw [chartRicciTensor_eq_secondOrder_add_firstOrder (I := I) u α i k z,
       chartRicciTensor_eq_secondOrder_add_firstOrder (I := I) u' α i k z]
     rw [show
@@ -290,10 +289,10 @@ theorem exists_abs_chartRicciTensor_sub_le
     rw [hjet, hz]
     exact hCJ u u' y hy
   calc
-    |chartRicciTensor (I := I) u α i k (extChartAt I α y) -
-        chartRicciTensor (I := I) u' α i k (extChartAt I α y)|
-        = |chartRicciTensor (I := I) u α i k z -
-            chartRicciTensor (I := I) u' α i k z| := by rw [hz]
+    |Curvature.chartRicciTensor (I := I) u α i k (extChartAt I α y) -
+        Curvature.chartRicciTensor (I := I) u' α i k (extChartAt I α y)|
+        = |Curvature.chartRicciTensor (I := I) u α i k z -
+            Curvature.chartRicciTensor (I := I) u' α i k z| := by rw [hz]
     _ ≤ Cr * jet2 := hricJet
     _ ≤ Cr * (CJ * S) := mul_le_mul_of_nonneg_left hjet_le hCr0
     _ ≤ (Cr * CJ + 1) * S := by nlinarith
@@ -309,10 +308,10 @@ theorem exists_abs_chartRicciTensor_le
       (∀ y ∈ K, ∀ a : ℕ, a ≤ 2 →
         metricCovDerivNorm (I := I) a u gRef y ≤ B) →
       ∀ y ∈ K, ∀ i k : Fin (Module.finrank Real E),
-        |chartRicciTensor (I := I) u α i k (extChartAt I α y)| ≤ C := by
+        |Curvature.chartRicciTensor (I := I) u α i k (extChartAt I α y)| ≤ C := by
   classical
   obtain ⟨Q, hQ0, hQ⟩ := exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le (I := I) gRef α hK hKchart B
-  obtain ⟨Mb, hMb0, hMb⟩ := exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
+  obtain ⟨Mb, hMb0, hMb⟩ := Coordinates.exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
     (by rwa [trivializationAt_baseSet_eq_chartAt_source]) lam hlam
   set nR : Real := (Module.finrank Real E : Real) with hnR
   have hnR0 : 0 ≤ nR := Nat.cast_nonneg _
@@ -348,36 +347,36 @@ theorem exists_abs_chartRicciTensor_le
       |chartChristoffelBracket (I := I) u α a b c z| ≤ P := by
     intro a b c
     rw [hP]
-    exact chartChristoffelBracket_abs_le (I := I) (M := M) u α z hQu a b c
+    exact Connection.ChartBridge.chartChristoffelBracket_abs_le (I := I) (M := M) u α z hQu a b c
   have hRu : ∀ d a b c : Fin (Module.finrank Real E),
       |chartChristoffelBracketDeriv (I := I) u α d a b c z| ≤ R := by
     intro d a b c
     rw [hR]
-    exact chartChristoffelBracketDeriv_abs_le (I := I) (M := M) u α z hQQu d a b c
+    exact Connection.ChartBridge.chartChristoffelBracketDeriv_abs_le (I := I) (M := M) u α z hQQu d a b c
   have hDu : ∀ d a b : Fin (Module.finrank Real E),
       |partialDeriv (E := E) d (chartInvGramOnE (I := I) u α a b) z| ≤ D := by
     intro d a b
-    have h := invGramD_abs_le (I := I) (M := M) u α hzint hMb0 hMbu hQu d a b
+    have h := Coordinates.invGramD_abs_le (I := I) (M := M) u α hzint hMb0 hMbu hQu d a b
     rw [hD, hnR]
     exact h
   have hMgu : ∀ a b c : Fin (Module.finrank Real E),
-      |chartChristoffel (I := I) u α a b c z| ≤ Mg := by
+      |Connection.ChartBridge.Christoffel.chartChristoffel (I := I) u α a b c z| ≤ Mg := by
     intro a b c
-    have h := christoffel_abs_le (I := I) (M := M) u α z a b c hMb0
+    have h := Connection.ChartBridge.christoffel_abs_le (I := I) (M := M) u α z a b c hMb0
       (fun l => hMbu c l) (fun l => hPu a b l)
     rw [hMg, hnR]
     exact h
   have hMdu : ∀ d a b c : Fin (Module.finrank Real E),
-      |partialDeriv (E := E) d (chartChristoffel (I := I) u α a b c) z| ≤ Md := by
+      |partialDeriv (E := E) d (Connection.ChartBridge.Christoffel.chartChristoffel (I := I) u α a b c) z| ≤ Md := by
     intro d a b c
-    have h := christoffelD_abs_le (I := I) (M := M) u α hzint d a b c
+    have h := Connection.ChartBridge.christoffelD_abs_le (I := I) (M := M) u α hzint d a b c
       hMb0 hD0 (fun l => hMbu c l) (fun l => hDu d c l)
       (fun l => hPu a b l) (fun l => hRu d a b l)
     rw [hMd, hnR]
     exact h
-  have h := chartRicci_abs_le (I := I) u α i k z hMg0 hMgu hMdu
+  have h := DeTurckRHS.chartRicci_abs_le (I := I) u α i k z hMg0 hMgu hMdu
   rw [hC, hnR]
   convert h using 1
   ring
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Convergence.Curvature

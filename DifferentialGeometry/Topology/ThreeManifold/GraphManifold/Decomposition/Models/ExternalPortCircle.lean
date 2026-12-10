@@ -12,21 +12,21 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 local instance carrierChartsCircle :
-    ChartedSpace (EuclideanHalfSpace 3) carrierW.Carrier := by
+    ChartedSpace (EuclideanHalfSpace 3) ExternalPortCusps.carrierW.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) (productSet.{0} 2)
   exact inferInstance
 
-local instance carrierSmoothCircle : IsManifold (𝓡∂ 3) ∞ carrierW.Carrier := by
+local instance carrierSmoothCircle : IsManifold (𝓡∂ 3) ∞ ExternalPortCusps.carrierW.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ (productSet.{0} 2)
   exact inferInstance
 
@@ -34,27 +34,27 @@ def circleBaseOpens : TopologicalSpace.Opens E2 :=
   ⟨{w | 5 / 4 < ‖w‖ ∧ ‖w‖ < 9 / 4},
     (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)⟩
 
-def circleDomain : TopologicalSpace.Opens carrierW.Carrier :=
-  ⟨{x | 5 / 4 < rad x ∧ rad x < 9 / 4},
-    (isOpen_lt continuous_const continuous_rad).inter
-      (isOpen_lt continuous_rad continuous_const)⟩
+def circleDomain : TopologicalSpace.Opens ExternalPortCusps.carrierW.Carrier :=
+  ⟨{x | 5 / 4 < ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x < 9 / 4},
+    (isOpen_lt continuous_const ExternalPortCusps.continuous_rad).inter
+      (isOpen_lt ExternalPortCusps.continuous_rad continuous_const)⟩
 
-theorem mem_circleDomain {x : carrierW.Carrier} :
-    x ∈ circleDomain ↔ 5 / 4 < rad x ∧ rad x < 9 / 4 :=
+theorem mem_circleDomain {x : ExternalPortCusps.carrierW.Carrier} :
+    x ∈ circleDomain ↔ 5 / 4 < ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x < 9 / 4 :=
   Iff.rfl
 
-def circlePoint (w : circleBaseOpens) (θ : Circle) : carrierW.Carrier :=
-  ⟨(ULift.up (cplxEquiv.symm w.val), θ), by
+def circlePoint (w : circleBaseOpens) (θ : Circle) : ExternalPortCusps.carrierW.Carrier :=
+  ⟨(ULift.up (Analysis.Elliptic.Euclidean.cplxEquiv.symm w.val), θ), by
     have hw := w.2
     change 5 / 4 < ‖w.val‖ ∧ ‖w.val‖ < 9 / 4 at hw
     apply (mem_planarSet_iff (Or.inl rfl) _).mpr
     apply (mem_planarModel_two _).mpr
-    change ‖cplxEquiv.symm w.val‖ ≤ 3 ∧ 1 / 2 ≤ ‖cplxEquiv.symm w.val‖
+    change ‖Analysis.Elliptic.Euclidean.cplxEquiv.symm w.val‖ ≤ 3 ∧ 1 / 2 ≤ ‖Analysis.Elliptic.Euclidean.cplxEquiv.symm w.val‖
     rw [DifferentialGeometry.Analysis.norm_cplxEquiv_symm]
     constructor <;> linarith [hw.1, hw.2]⟩
 
 theorem rad_circlePoint (w : circleBaseOpens) (θ : Circle) :
-    rad (circlePoint w θ) = ‖w.val‖ :=
+    ExternalPortCusps.rad (circlePoint w θ) = ‖w.val‖ :=
   DifferentialGeometry.Analysis.norm_cplxEquiv_symm w.val
 
 theorem circlePoint_mem (w : circleBaseOpens) (θ : Circle) :
@@ -63,10 +63,10 @@ theorem circlePoint_mem (w : circleBaseOpens) (θ : Circle) :
   exact w.2
 
 def circleTrivMap (x : circleDomain) : circleBaseOpens × Circle :=
-  (⟨cplxEquiv x.val.val.1.down, by
+  (⟨Analysis.Elliptic.Euclidean.cplxEquiv x.val.val.1.down, by
     have hx := x.2
-    change 5 / 4 < ‖cplxEquiv x.val.val.1.down‖ ∧ ‖cplxEquiv x.val.val.1.down‖ < 9 / 4
-    rw [cplxEquiv.norm_map]
+    change 5 / 4 < ‖Analysis.Elliptic.Euclidean.cplxEquiv x.val.val.1.down‖ ∧ ‖Analysis.Elliptic.Euclidean.cplxEquiv x.val.val.1.down‖ < 9 / 4
+    rw [Analysis.Elliptic.Euclidean.cplxEquiv.norm_map]
     exact hx⟩, x.val.val.2)
 
 def circleTrivInv (q : circleBaseOpens × Circle) : circleDomain :=
@@ -76,14 +76,14 @@ theorem circleTrivMap_smooth :
     ContMDiff (𝓡∂ 3) ((𝓡 2).prod (𝓡 1)) ∞ circleTrivMap := by
   have hval : ContMDiff (𝓡∂ 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞
       (fun x : circleDomain => x.val.val) :=
-    contMDiff_carrierVal.comp contMDiff_subtype_val
+    ExternalPortBand.contMDiff_carrierVal.comp contMDiff_subtype_val
   have hz : ContMDiff (𝓡∂ 3) (𝓡 2) ∞
-      (fun x : circleDomain => cplxEquiv x.val.val.1.down) :=
-    (cplxEquiv.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
+      (fun x : circleDomain => Analysis.Elliptic.Euclidean.cplxEquiv x.val.val.1.down) :=
+    (Analysis.Elliptic.Euclidean.cplxEquiv.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
       (contMDiff_planeLift_down.comp (contMDiff_fst.comp hval)))
   refine ContMDiff.prodMk (fun x => ?_) (contMDiff_snd.comp hval)
   exact codRestr_contMDiffAt (V := circleBaseOpens)
-    (f := fun x : circleDomain => cplxEquiv x.val.val.1.down)
+    (f := fun x : circleDomain => Analysis.Elliptic.Euclidean.cplxEquiv x.val.val.1.down)
     (fun x => (circleTrivMap x).1.2) (hz x)
 
 theorem circleTrivInv_smooth :
@@ -92,8 +92,8 @@ theorem circleTrivInv_smooth :
       (fun q : circleBaseOpens × Circle => circlePoint q.1 q.2) := by
     apply ((productAtlas.{0} 2).contMDiff_iff_subtype_val _).mpr
     have hw : ContMDiff ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
-        (fun q : circleBaseOpens × Circle => cplxEquiv.symm q.1.val) :=
-      cplxEquiv.symm.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
+        (fun q : circleBaseOpens × Circle => Analysis.Elliptic.Euclidean.cplxEquiv.symm q.1.val) :=
+      Analysis.Elliptic.Euclidean.cplxEquiv.symm.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
         (contMDiff_subtype_val.comp contMDiff_fst)
     exact (contMDiff_planeLift_up.comp hw).prodMk contMDiff_snd
   intro q
@@ -108,13 +108,13 @@ def circleTriv :
   left_inv x := by
     apply Subtype.ext
     apply Subtype.ext
-    change ((ULift.up (cplxEquiv.symm (cplxEquiv x.val.val.1.down)), x.val.val.2) :
+    change ((ULift.up (Analysis.Elliptic.Euclidean.cplxEquiv.symm (Analysis.Elliptic.Euclidean.cplxEquiv x.val.val.1.down)), x.val.val.2) :
       PlaneLift.{0} × Circle) = x.val.val
     rw [LinearIsometryEquiv.symm_apply_apply]
   right_inv q := by
     apply Prod.ext
     · apply Subtype.ext
-      change cplxEquiv (cplxEquiv.symm q.1.val) = q.1.val
+      change Analysis.Elliptic.Euclidean.cplxEquiv (Analysis.Elliptic.Euclidean.cplxEquiv.symm q.1.val) = q.1.val
       exact LinearIsometryEquiv.apply_symm_apply _ _
     · rfl
   contMDiff_toFun := circleTrivMap_smooth
@@ -123,7 +123,7 @@ def circleTriv :
 def circleProj (x : circleDomain) : circleBaseOpens := (circleTriv x).1
 
 theorem circleProj_val (x : circleDomain) :
-    (circleProj x).val = cplxEquiv x.val.val.1.down :=
+    (circleProj x).val = Analysis.Elliptic.Euclidean.cplxEquiv x.val.val.1.down :=
   rfl
 
 theorem contMDiff_circleProj : ContMDiff (𝓡∂ 3) (𝓡 2) ∞ circleProj :=
@@ -183,11 +183,11 @@ theorem isCompact_circleCbase : IsCompact circleCbase := by
   rw [hset]
   exact (isCompact_closedBall 0 2).inter_right (isClosed_le continuous_const continuous_norm)
 
-def extportCircle : CircleBundle carrierW where
+def extportCircle : CircleBundle ExternalPortCusps.carrierW where
   Base := circleBaseOpens
   domain := circleDomain
   domain_interior x hx :=
-    mem_carrier_interior (by linarith [hx.1]) (by linarith [hx.2])
+    ExternalPortCusps.mem_carrier_interior (by linarith [hx.1]) (by linarith [hx.2])
   proj := circleProjMap
   proj_smooth := contMDiff_circleProj
   proj_submersion := circleProj_submersion
@@ -204,7 +204,7 @@ theorem extportCircle_proj (x : circleDomain) :
 
 theorem extportCircle_tube (V : Set circleBaseOpens) :
     extportCircle.tube V =
-      {x : carrierW.Carrier | cplxEquiv x.val.1.down ∈ Subtype.val '' V} := by
+      {x : ExternalPortCusps.carrierW.Carrier | Analysis.Elliptic.Euclidean.cplxEquiv x.val.1.down ∈ Subtype.val '' V} := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -214,7 +214,7 @@ theorem extportCircle_tube (V : Set circleBaseOpens) :
       rw [mem_circleDomain]
       have h := c.2
       change 5 / 4 < ‖c.val‖ ∧ ‖c.val‖ < 9 / 4 at h
-      rw [hcx, cplxEquiv.norm_map] at h
+      rw [hcx, Analysis.Elliptic.Euclidean.cplxEquiv.norm_map] at h
       exact h
     refine ⟨⟨x, hx⟩, ?_, rfl⟩
     change circleProj ⟨x, hx⟩ ∈ V
@@ -223,7 +223,7 @@ theorem extportCircle_tube (V : Set circleBaseOpens) :
     exact hc
 
 theorem extportCircle_fibre (c : circleBaseOpens) :
-    extportCircle.fibre c = {x : carrierW.Carrier | cplxEquiv x.val.1.down = c.val} := by
+    extportCircle.fibre c = {x : ExternalPortCusps.carrierW.Carrier | Analysis.Elliptic.Euclidean.cplxEquiv x.val.1.down = c.val} := by
   have h := extportCircle_tube {c}
   rw [image_singleton] at h
   exact h
@@ -233,33 +233,33 @@ theorem circlePoint_mem_fibre (c : circleBaseOpens) (θ : Circle) :
   rw [extportCircle_fibre]
   exact LinearIsometryEquiv.apply_symm_apply _ _
 
-theorem rad_of_mem_fibre {c : circleBaseOpens} {x : carrierW.Carrier}
-    (hx : x ∈ extportCircle.fibre c) : rad x = ‖c.val‖ := by
+theorem rad_of_mem_fibre {c : circleBaseOpens} {x : ExternalPortCusps.carrierW.Carrier}
+    (hx : x ∈ extportCircle.fibre c) : ExternalPortCusps.rad x = ‖c.val‖ := by
   rw [extportCircle_fibre] at hx
-  change cplxEquiv x.val.1.down = c.val at hx
-  rw [← hx, cplxEquiv.norm_map]
+  change Analysis.Elliptic.Euclidean.cplxEquiv x.val.1.down = c.val at hx
+  rw [← hx, Analysis.Elliptic.Euclidean.cplxEquiv.norm_map]
   rfl
 
 theorem extportCircle_region :
-    extportCircle.region = {x : carrierW.Carrier | 3 / 2 ≤ rad x ∧ rad x ≤ 2} := by
+    extportCircle.region = {x : ExternalPortCusps.carrierW.Carrier | 3 / 2 ≤ ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x ≤ 2} := by
   have h := extportCircle_tube circleCbase
   refine h.trans ?_
   ext x
   constructor
   · rintro ⟨c, hc, hcx⟩
-    have hr : rad x = ‖c.val‖ := by
+    have hr : ExternalPortCusps.rad x = ‖c.val‖ := by
       change ‖x.val.1.down‖ = _
-      rw [← cplxEquiv.norm_map, hcx]
+      rw [← Analysis.Elliptic.Euclidean.cplxEquiv.norm_map, hcx]
     rw [Set.mem_ofPred_eq, hr]
     exact hc
   · intro hx
-    refine ⟨⟨cplxEquiv x.val.1.down, ?_⟩, ?_, rfl⟩
-    · change 5 / 4 < ‖cplxEquiv x.val.1.down‖ ∧ ‖cplxEquiv x.val.1.down‖ < 9 / 4
-      rw [cplxEquiv.norm_map]
-      change 5 / 4 < rad x ∧ rad x < 9 / 4
+    refine ⟨⟨Analysis.Elliptic.Euclidean.cplxEquiv x.val.1.down, ?_⟩, ?_, rfl⟩
+    · change 5 / 4 < ‖Analysis.Elliptic.Euclidean.cplxEquiv x.val.1.down‖ ∧ ‖Analysis.Elliptic.Euclidean.cplxEquiv x.val.1.down‖ < 9 / 4
+      rw [Analysis.Elliptic.Euclidean.cplxEquiv.norm_map]
+      change 5 / 4 < ExternalPortCusps.rad x ∧ ExternalPortCusps.rad x < 9 / 4
       constructor <;> linarith [hx.1, hx.2]
-    · change 3 / 2 ≤ ‖cplxEquiv x.val.1.down‖ ∧ ‖cplxEquiv x.val.1.down‖ ≤ 2
-      rw [cplxEquiv.norm_map]
+    · change 3 / 2 ≤ ‖Analysis.Elliptic.Euclidean.cplxEquiv x.val.1.down‖ ∧ ‖Analysis.Elliptic.Euclidean.cplxEquiv x.val.1.down‖ ≤ 2
+      rw [Analysis.Elliptic.Euclidean.cplxEquiv.norm_map]
       exact hx
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

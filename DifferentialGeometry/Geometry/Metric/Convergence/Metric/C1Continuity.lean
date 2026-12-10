@@ -13,9 +13,8 @@ public section
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Connection
 
 set_option autoImplicit false
 
@@ -23,10 +22,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open Bundle
+
+open _root_.Bundle
 
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
@@ -44,18 +43,18 @@ omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M]
   [VectorBundle ℝ E (TangentSpace I : M → Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 private theorem derivNorm_pair_cont
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {t : Real} (ht : t ∈ D.regular) (x₀ : M) (a : ℕ)
     (hc : ∀ slots : Fin (a + 2) →
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
       ContinuousAt
         (fun p : (Real × Real) × M ↦
           metricDiffCovDerivAt (I := I) a
               (g_fam p.1.2) (g_fam p.1.1) (g_fam p.1.1) p.2
             (fun j ↦
-              DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt
+              DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt
                 (I := I) x₀ (slots j) p.2))
         ((t, t), x₀)) :
     ContinuousAt
@@ -65,20 +64,20 @@ private theorem derivNorm_pair_cont
       ((t, t), x₀) := by
   classical
   let Idx :=
-    DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E
+    DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E
   let frame : Idx → (x : M) → TangentSpace I x :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀
-  let U := DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x₀
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀
+  let U := DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet (I := I) x₀
   have hxU : x₀ ∈ U := by
     simpa [U] using
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x₀
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_mem (I := I) x₀
   have hUo : IsOpen U := by
     simpa [U] using
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet_open (I := I) x₀
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet_open (I := I) x₀
   have hframe :
       IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame U := by
     simpa [frame, U] using
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_isLocalFrame
         (I := I) x₀
   let Gm : (Real × Real) × M → Matrix Idx Idx Real :=
     fun p ↦ Matrix.of fun i j ↦
@@ -180,7 +179,7 @@ private theorem derivNorm_pair_cont
         (hUo.mem_nhds hxU)
     filter_upwards [hregN] with p hp
     let basis := hframe.toBasisAt hp.2
-    have hinv : Tensor0SBundle.MetricInverseInBasis (I := I)
+    have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I)
         (g_fam p.1.1) p.2 basis (fun i j ↦ (Gm p)⁻¹ i j) := by
       have hunit : IsUnit (Gm p).det := isUnit_iff_ne_zero.2 (hdetne p hp.2)
       intro i j
@@ -193,14 +192,14 @@ private theorem derivNorm_pair_cont
       · rw [Finset.sum_congr rfl fun k _ ↦ by rw [hGb i k],
           ← Matrix.mul_apply, Matrix.mul_nonsing_inv (Gm p) hunit, Matrix.one_apply]
     unfold metricDerivNorm q
-    rw [Tensor0SBundle.normSq0S_eq_coord (I := I)
+    rw [TensorInner.FiberMetric.normSq0S_eq_coord (I := I)
       (g_fam p.1.1) p.2 (a + 2) basis (fun i j ↦ (Gm p)⁻¹ i j)
       hinv (metricDiffCovDerivAt (I := I) a
         (g_fam p.1.2) (g_fam p.1.1) (g_fam p.1.1) p.2)]
-    unfold Tensor0SBundle.coordInner0S
+    unfold TensorInner.FiberMetric.coordInner0S
     refine congrArg Real.sqrt (Finset.sum_congr rfl fun I₀ _ ↦
       Finset.sum_congr rfl fun J₀ _ ↦ ?_)
-    simp only [Tensor0SBundle.tensor0SComponent_apply, basis,
+    simp only [TensorInner.FiberMetric.tensor0SComponent_apply, basis,
       IsLocalFrameOn.toBasisAt_coe]
   simpa only [Function.comp_def] using
     (Real.continuous_sqrt.continuousAt.comp hq).congr_of_eventuallyEq heq
@@ -209,9 +208,9 @@ omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M]
   [VectorBundle ℝ E (TangentSpace I : M → Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 private theorem metric0_pair_cont
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {t : Real} (ht : t ∈ D.regular) (x₀ : M) :
     ContinuousAt
       (fun p : (Real × Real) × M ↦
@@ -220,20 +219,20 @@ private theorem metric0_pair_cont
       ((t, t), x₀) := by
   classical
   let Idx :=
-    DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E
+    DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E
   let frame : Idx → (x : M) → TangentSpace I x :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀
-  let U := DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x₀
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀
+  let U := DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet (I := I) x₀
   have hxU : x₀ ∈ U := by
     simpa [U] using
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x₀
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_mem (I := I) x₀
   have hUo : IsOpen U := by
     simpa [U] using
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet_open (I := I) x₀
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet_open (I := I) x₀
   have hframe :
       IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame U := by
     simpa [frame, U] using
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_isLocalFrame
         (I := I) x₀
   apply derivNorm_pair_cont (I := I) g_fam hG ht x₀ 0
   intro slots
@@ -269,9 +268,9 @@ omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M]
   [VectorBundle ℝ E (TangentSpace I : M → Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 private theorem metric1_pair_cont
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {t : Real} (ht : t ∈ D.regular) (x₀ : M) :
     ContinuousAt
       (fun p : (Real × Real) × M ↦
@@ -280,24 +279,24 @@ private theorem metric1_pair_cont
       ((t, t), x₀) := by
   classical
   let Idx :=
-    DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E
+    DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E
   let frame : Idx → (x : M) → TangentSpace I x :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀
-  let U := DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x₀
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x₀
+  let U := DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet (I := I) x₀
   have hxU : x₀ ∈ U := by
     simpa [U] using
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x₀
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_mem (I := I) x₀
   have hUo : IsOpen U := by
     simpa [U] using
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet_open (I := I) x₀
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet_open (I := I) x₀
   have hframe :
       IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame U := by
     simpa [frame, U] using
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_isLocalFrame
         (I := I) x₀
   have hframe1 : IsLocalFrameOn I E 1 frame U := by
     simpa [frame, U] using
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one
+      DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_isLocalFrame_one
         (I := I) x₀
   let mb : (Real × Real) × M → Idx → Idx → Real := fun p i j ↦
     (g_fam p.1.1).inner p.2 (frame i p.2) (frame j p.2)
@@ -437,7 +436,7 @@ private theorem metric1_pair_cont
       (hUo.mem_nhds hxU)
   filter_upwards [hregN] with p hp
   let basis := hframe.toBasisAt hp.2
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I)
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I)
       (g_fam p.1.1) p.2 basis (fun r s ↦ (Gm p)⁻¹ r s) := by
     have hunit : IsUnit (Gm p).det := isUnit_iff_ne_zero.2 (hdetne p hp.2)
     intro r s
@@ -471,24 +470,24 @@ private theorem metric1_pair_cont
       (Fin.cons d (fun q : Fin 2 ↦ if q = 0 then i else j) : Fin 3 → Idx) := by
     funext z
     fin_cases z <;> rfl
-  have hv := metricCovDeriv_one_component_localFrame (I := I)
+  have hv := Convergence.CovariantDerivative.metricCovDeriv_one_component_localFrame (I := I)
     (g_fam p.1.2) (g_fam p.1.1) frame hframe hUo hp.2 d i j
-  have hb := metricCovDeriv_one_component_localFrame (I := I)
+  have hb := Convergence.CovariantDerivative.metricCovDeriv_one_component_localFrame (I := I)
     (g_fam p.1.1) (g_fam p.1.1) frame hframe hUo hp.2 d i j
-  rw [Tensor0SBundle.component0S_apply] at hv hb
+  rw [TensorField.Coordinates.component0S_apply] at hv hb
   simp only [IsLocalFrameOn.toBasisAt_coe] at hv hb
   rw [hslots]
   change
-    ((metricCovDeriv (I := I) (g_fam p.1.2) (g_fam p.1.1) 1 p.2 -
-        metricCovDeriv (I := I) (g_fam p.1.1) (g_fam p.1.1) 1 p.2)
+    ((Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam p.1.2) (g_fam p.1.1) 1 p.2 -
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam p.1.1) (g_fam p.1.1) 1 p.2)
       (fun z ↦ frame
         ((Fin.cons d (fun q : Fin 2 ↦ if q = 0 then i else j) : Fin 3 → Idx) z) p.2)) =
       rhs p d i j
   change
-    (metricCovDeriv (I := I) (g_fam p.1.2) (g_fam p.1.1) 1 p.2)
+    (Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam p.1.2) (g_fam p.1.1) 1 p.2)
         (fun z ↦ frame
           ((Fin.cons d (fun q : Fin 2 ↦ if q = 0 then i else j) : Fin 3 → Idx) z) p.2) -
-      (metricCovDeriv (I := I) (g_fam p.1.1) (g_fam p.1.1) 1 p.2)
+      (Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam p.1.1) (g_fam p.1.1) 1 p.2)
         (fun z ↦ frame
           ((Fin.cons d (fun q : Fin 2 ↦ if q = 0 then i else j) : Fin 3 → Idx) z) p.2) =
       rhs p d i j
@@ -517,9 +516,9 @@ omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M]
   [VectorBundle ℝ E (TangentSpace I : M → Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 private theorem metric_pair_event
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {t : Real} (ht : t ∈ D.regular) {ε : Real} (hε : 0 < ε) :
     ∀ᶠ q in 𝓝 (t, t), ∀ y : M, ∀ a : ℕ, a ≤ 1 →
       metricDerivNorm (I := I) a
@@ -538,12 +537,12 @@ private theorem metric_pair_event
         metricDerivNorm (I := I) 0
           (g_fam p.1.2) (g_fam p.1.1) (g_fam p.1.1) p.2 < ε := by
       exact h0.eventually_lt_const (by
-        simpa only [metricDerivNorm_self] using hε)
+        simpa only [DerivativeNorm.metricDerivNorm_self] using hε)
     have hs1 : ∀ᶠ p : (Real × Real) × M in 𝓝 ((t, t), x),
         metricDerivNorm (I := I) 1
           (g_fam p.1.2) (g_fam p.1.1) (g_fam p.1.1) p.2 < ε := by
       exact h1.eventually_lt_const (by
-        simpa only [metricDerivNorm_self] using hε)
+        simpa only [DerivativeNorm.metricDerivNorm_self] using hε)
     obtain ⟨V, W, hVo, htV, hWo, hxW, hVW⟩ :=
       mem_nhds_prod_iff'.mp (Filter.inter_mem hs0 hs1)
     refine ⟨V, hVo.mem_nhds htV, W, hWo, hxW, ?_⟩
@@ -570,9 +569,9 @@ omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M]
   [VectorBundle ℝ E (TangentSpace I : M → Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 theorem metric_c1_span
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {a b ε : Real}
     (hab : Set.Icc a b ⊆ D.regular)
     (hε : 0 < ε) :
@@ -645,7 +644,7 @@ theorem metric_c1_span
         (g_fam var) (g_fam base) (g_fam base) y ≤ ε := by
     intro n hn y _
     exact (hlocal t t.2 base var hb hv y n hn).le
-  exact metricDerivNormSupOn_le_of_forall
+  exact Convergence.Time.metricDerivNormSupOn_le_of_forall
     (I := I) Set.univ 1 (g_fam var) (g_fam base) (g_fam base)
     ε hε.le hpoint
 
@@ -656,9 +655,9 @@ omit [FiniteDimensional Real E] [I.Boundaryless] [SigmaCompactSpace M]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 theorem metricCov_cont
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) {t : Real} (ht : t ∈ D.regular)
     {Idx : Type*}
     {u : Set M} (frame : Idx → (x : M) → TangentSpace I x)
@@ -667,7 +666,7 @@ theorem metricCov_cont
     (a : ℕ) (slots : Fin (a + 2) → Idx) :
     ContinuousAt
       (fun p : Real × M =>
-        metricCovDeriv (I := I) (g_fam p.1) q a p.2
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam p.1) q a p.2
           (fun j => frame (slots j) p.2))
       (t, x) := by
   classical
@@ -681,7 +680,7 @@ theorem metricCov_cont
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real)
         (∞ : WithTop ℕ∞)
         (fun p : Real × M =>
-          metricCovDeriv (I := I) (g_fam p.1) q a p.2
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam p.1) q a p.2
             (fun j => V j p.2))
         (t, x) := by
     have hbase :
@@ -690,15 +689,15 @@ theorem metricCov_cont
           ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real)
             (∞ : WithTop ℕ∞)
             (fun p : Real × M =>
-              (Tensor0SBundle.metricTensorField (I := I) (g_fam p.1)) p.2
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (g_fam p.1)) p.2
                 (fun j => W j p.2))
             (t, x) := by
       intro W
-      simpa only [Tensor0SBundle.metricTensorField_apply] using
+      simpa only [MetricCompatibility.Tensor.metricTensorField_apply] using
         hG.pairSmoothAt (D.regular_isOpen.mem_nhds ht) W
-    simpa only [metricCovDeriv_eq_covDerivOfField] using
-      covDerivOfField_eval_contMDiffAt (I := I) q
-        (fun t => Tensor0SBundle.metricTensorField (I := I) (g_fam t))
+    simpa only [Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField] using
+      Convergence.CovariantDerivative.covDerivOfField_eval_contMDiffAt (I := I) q
+        (fun t => MetricCompatibility.Tensor.metricTensorField (I := I) (g_fam t))
         hbase a V
   have hev : ∀ᶠ y in 𝓝 x, ∀ j : Fin (a + 2),
       V j y = frame (slots j) y :=
@@ -718,9 +717,9 @@ omit [I.Boundaryless] [IsManifold I 2 M]
 omit [SigmaCompactSpace M] in
 theorem metricCov_smooth
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime)
     {Idx : Type*}
     {u : Set M} (frame : Idx → (x : M) → TangentSpace I x)
@@ -729,7 +728,7 @@ theorem metricCov_smooth
     (a : ℕ) (slots : Fin (a + 2) → Idx) :
     ContinuousAt
       (fun p : Real × M =>
-        metricCovDeriv (I := I) (g_fam p.1) (g_fam (T : Real)) a p.2
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam p.1) (g_fam (T : Real)) a p.2
           (fun j => frame (slots j) p.2))
       ((T : Real), x) :=
   metricCov_cont (I := I) g_fam hG (g_fam (T : Real)) T.2
@@ -740,9 +739,9 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private theorem metric_c_patch
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) (a : ℕ) (x : M)
     {ε : Real} (hε : 0 < ε) :
     ∃ V : Set Real, V ∈ 𝓝 (T : Real) ∧
@@ -752,7 +751,7 @@ private theorem metric_c_patch
             (g_fam t) (g_fam (T : Real)) (g_fam (T : Real)) y < ε := by
   classical
   obtain ⟨basisE, u, Cu, huOpen, hxu, huSub, hCu, hnorm⟩ :=
-    metricDerivNorm_le_compSq_uniform (I := I) (g_fam (T : Real)) a x
+    DerivativeNorm.metricDerivNorm_le_compSq_uniform (I := I) (g_fam (T : Real)) a x
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   let frame := e.localFrame basisE
   have hxe : x ∈ e.baseSet := by
@@ -765,9 +764,9 @@ private theorem metric_c_patch
       (Real × M) →
         (Fin (a + 2) → Fin (Module.finrank Real E)) → Real :=
     fun p I0 =>
-      metricCovDeriv (I := I) (g_fam p.1) (g_fam (T : Real)) a p.2
+      Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam p.1) (g_fam (T : Real)) a p.2
           (fun j => frame (I0 j) p.2) -
-        metricCovDeriv (I := I) (g_fam (T : Real)) (g_fam (T : Real)) a p.2
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam (T : Real)) (g_fam (T : Real)) a p.2
           (fun j => frame (I0 j) p.2)
   let q : Real × M → Real :=
     fun p => Cu * Real.sqrt (∑ I0, (c p I0) ^ 2)
@@ -780,7 +779,7 @@ private theorem metric_c_patch
     have hfix :
         ContinuousAt
           (fun p : Real × M =>
-            metricCovDeriv (I := I) (g_fam (T : Real)) (g_fam (T : Real)) a p.2
+            Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam (T : Real)) (g_fam (T : Real)) a p.2
               (fun j => frame (I0 j) p.2))
           ((T : Real), x) := by
       have hconst :
@@ -795,7 +794,7 @@ private theorem metric_c_patch
       exact ContinuousAt.comp'
         (f := fun p : Real × M => ((T : Real), p.2))
         (g := fun q : Real × M =>
-          metricCovDeriv (I := I) (g_fam q.1) (g_fam (T : Real)) a q.2
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam q.1) (g_fam (T : Real)) a q.2
             (fun j => frame (I0 j) q.2))
         hwhole hmap
     exact hmove.sub hfix
@@ -832,7 +831,7 @@ private theorem metric_c_patch
       metricDerivNorm (I := I) a
           (g_fam t) (g_fam (T : Real)) (g_fam (T : Real)) y
         ≤ q (t, y) := by
-    simpa only [q, c, frame, e, Tensor0SBundle.component0S_apply,
+    simpa only [q, c, frame, e, TensorField.Coordinates.component0S_apply,
       IsLocalFrameOn.toBasisAt_coe] using hle
   exact lt_of_le_of_lt hle' hpair.1
 
@@ -841,9 +840,9 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private theorem metric_c1_patch
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) (x : M)
     {ε : Real} (hε : 0 < ε) :
     ∃ V : Set Real, V ∈ 𝓝 (T : Real) ∧
@@ -869,9 +868,9 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private theorem metric_b_patch
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) {t : Real} (ht : t ∈ D.regular) (a : ℕ) (x : M) :
     ∃ V : Set Real, V ∈ 𝓝 t ∧
       ∃ W : Set M, IsOpen W ∧ x ∈ W ∧
@@ -880,7 +879,7 @@ private theorem metric_b_patch
             (g_fam r) (g_fam (T : Real)) (g_fam (T : Real)) y ≤ C := by
   classical
   obtain ⟨basisE, u, Cu, huOpen, hxu, huSub, hCu, hnorm⟩ :=
-    metricDerivNorm_le_compSq_uniform (I := I) (g_fam (T : Real)) a x
+    DerivativeNorm.metricDerivNorm_le_compSq_uniform (I := I) (g_fam (T : Real)) a x
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   let frame := e.localFrame basisE
   have hxe : x ∈ e.baseSet := by
@@ -893,9 +892,9 @@ private theorem metric_b_patch
       (Real × M) →
         (Fin (a + 2) → Fin (Module.finrank Real E)) → Real :=
     fun p I0 =>
-      metricCovDeriv (I := I) (g_fam p.1) (g_fam (T : Real)) a p.2
+      Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam p.1) (g_fam (T : Real)) a p.2
           (fun j => frame (I0 j) p.2) -
-        metricCovDeriv (I := I) (g_fam (T : Real)) (g_fam (T : Real)) a p.2
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam (T : Real)) (g_fam (T : Real)) a p.2
           (fun j => frame (I0 j) p.2)
   let b : Real × M → Real :=
     fun p => Cu * Real.sqrt (∑ I0, (c p I0) ^ 2)
@@ -910,7 +909,7 @@ private theorem metric_b_patch
     have hfix :
         ContinuousAt
           (fun p : Real × M =>
-            metricCovDeriv (I := I) (g_fam (T : Real)) (g_fam (T : Real)) a p.2
+            Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam (T : Real)) (g_fam (T : Real)) a p.2
               (fun j => frame (I0 j) p.2))
           (t, x) := by
       have hconst :
@@ -925,7 +924,7 @@ private theorem metric_b_patch
       exact ContinuousAt.comp'
         (f := fun p : Real × M => ((T : Real), p.2))
         (g := fun q : Real × M =>
-          metricCovDeriv (I := I) (g_fam q.1) (g_fam (T : Real)) a q.2
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) (g_fam q.1) (g_fam (T : Real)) a q.2
             (fun j => frame (I0 j) q.2))
         hwhole hmap
     exact hmove.sub hfix
@@ -963,7 +962,7 @@ private theorem metric_b_patch
       metricDerivNorm (I := I) a
           (g_fam r) (g_fam (T : Real)) (g_fam (T : Real)) y
         ≤ b (r, y) := by
-    simpa only [b, c, frame, e, Tensor0SBundle.component0S_apply,
+    simpa only [b, c, frame, e, TensorField.Coordinates.component0S_apply,
       IsLocalFrameOn.toBasisAt_coe] using hle
   exact hle'.trans hpair.1.le
 
@@ -976,9 +975,9 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private theorem metric_b_event
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) {t : Real} (ht : t ∈ D.regular) (a : ℕ) :
     ∃ C : Real, 0 ≤ C ∧ ∀ᶠ r in 𝓝 t, ∀ y : M,
       metricDerivNorm (I := I) a
@@ -1011,9 +1010,9 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private theorem metric_b_compact
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) {K : Set Real} (hK : IsCompact K)
     (hKreg : K ⊆ D.regular) (a : ℕ) :
     ∃ C : Real, 0 ≤ C ∧ ∀ t ∈ K, ∀ y : M,
@@ -1040,9 +1039,9 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem metric_cp_bdd
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) {K : Set Real} (hK : IsCompact K)
     (hKreg : K ⊆ D.regular) :
     ∃ C : ℕ → Real, (∀ p, 0 ≤ C p) ∧ ∀ (p : ℕ) (t : Real), t ∈ K →
@@ -1054,7 +1053,7 @@ theorem metric_cp_bdd
   refine ⟨fun p => ∑ a ∈ Finset.range (p + 1), B a,
     fun p => Finset.sum_nonneg fun a _ => hB a, ?_⟩
   intro p t ht
-  apply metricDerivNormSupOn_le_of_forall
+  apply Convergence.Time.metricDerivNormSupOn_le_of_forall
   · exact Finset.sum_nonneg fun a _ => hB a
   · intro a ha y _
     exact (hbound a t ht y).trans
@@ -1066,9 +1065,9 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private theorem metric_c_event
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) (a : ℕ)
     {ε : Real} (hε : 0 < ε) :
     ∀ᶠ t in 𝓝 (T : Real), ∀ y : M,
@@ -1099,9 +1098,9 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem metric_cp_tendsto
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) (p : ℕ) :
     Filter.Tendsto
       (fun t : Real =>
@@ -1137,7 +1136,7 @@ theorem metric_cp_tendsto
       metricDerivNormSupOn (I := I) Set.univ p
           (g_fam t) (g_fam (T : Real)) (g_fam (T : Real))
         ≤ ε / 2 :=
-    metricDerivNormSupOn_le_of_forall
+    Convergence.Time.metricDerivNormSupOn_le_of_forall
       (I := I) Set.univ p
       (g_fam t) (g_fam (T : Real)) (g_fam (T : Real))
       (ε / 2) hε2.le hpoint
@@ -1156,9 +1155,9 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem metric_c1_tendsto
     [Module.Finite ℝ E]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     Filter.Tendsto
       (fun t : Real =>
@@ -1196,7 +1195,7 @@ theorem metric_c1_tendsto
       metricDerivNormSupOn (I := I) Set.univ 1
           (g_fam t) (g_fam (T : Real)) (g_fam (T : Real))
         ≤ ε / 2 :=
-    metricDerivNormSupOn_le_of_forall
+    Convergence.Time.metricDerivNormSupOn_le_of_forall
       (I := I) Set.univ 1
       (g_fam t) (g_fam (T : Real)) (g_fam (T : Real))
       (ε / 2) hε2.le hpoint
@@ -1212,7 +1211,7 @@ theorem metric_c1_tendsto
 
 end Compact
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end

@@ -55,7 +55,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -73,7 +72,7 @@ theorem isSmoothEmbedding_opens_inclusion {E : Type*} [NormedAddCommGroup E] [No
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Neck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
@@ -83,22 +82,22 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem metricDerivNormSupOn_restrictOpenOfSubset {U V : TopologicalSpace.Opens M}
     (hVU : V ≤ U) [SigmaCompactSpace U] [T2Space U] [T2Space V]
     (gk gInf gRef : SmoothRiemannianMetric I U) (K : Set V) (p : ℕ) :
-    metricDerivNormSupOn K p (gk.restrictOpenOfSubset hVU)
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p (gk.restrictOpenOfSubset hVU)
         (gInf.restrictOpenOfSubset hVU) (gRef.restrictOpenOfSubset hVU) =
-      metricDerivNormSupOn (TopologicalSpace.Opens.inclusion hVU '' K) p gk gInf gRef := by
-  unfold metricDerivNormSupOn
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (TopologicalSpace.Opens.inclusion hVU '' K) p gk gInf gRef := by
+  unfold DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn
   congr 1
   ext r
   simp only [Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro ⟨a, ha, x, hxK, hr⟩
     exact ⟨a, ha, TopologicalSpace.Opens.inclusion hVU x, ⟨x, hxK, rfl⟩,
-      (metricDerivNorm_flat hVU gk gInf gRef a x) ▸ hr⟩
+      (DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.metricDerivNorm_flat hVU gk gInf gRef a x) ▸ hr⟩
   · rintro ⟨a, ha, y, ⟨x, hxK, rfl⟩, hr⟩
     exact ⟨a, ha, x, hxK,
-      (metricDerivNorm_flat hVU gk gInf gRef a x).trans hr⟩
+      (DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.metricDerivNorm_flat hVU gk gInf gRef a x).trans hr⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 

@@ -15,15 +15,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -81,7 +80,7 @@ theorem exists_continuous_coordinate_section_circle_slim_edge
     obtain ⟨hco, hU, hcut, hs1, hs2⟩ := hsec a
     have ha : ‖(a : ℝ²)‖ < 23 / 4 := mem_ball_zero_iff.mp a.2
     refine ⟨hco, by linarith, hU, hcut, hs1, hs2, fun x hx => ?_⟩
-    obtain ⟨h1, h2⟩ := blockMap_marker_one (cgpRadius P.toLocalChartFamily P.zero)
+    obtain ⟨h1, h2⟩ := DifferentialGeometry.Geometry.Metric.blockMap_marker_one (cgpRadius P.toLocalChartFamily P.zero)
       (cgpCutoff P.toLocalChartFamily P.zero) (cgpCoord P.toLocalChartFamily P.zero)
       (i := .inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩) (x := x) (y := sec _) rfl
       (hρ j).ne' hcut hx
@@ -93,7 +92,7 @@ theorem exists_continuous_coordinate_section_circle_slim_edge
       have := mem_ball_zero_iff.mp a.2
       rwa [Real.norm_eq_abs] at this
     refine ⟨hco, by linarith, hU, hcut, hs1, hs2, fun x hx => ?_⟩
-    obtain ⟨h1, h2⟩ := blockMap_marker_one (cgpRadius P.toLocalChartFamily P.zero)
+    obtain ⟨h1, h2⟩ := DifferentialGeometry.Geometry.Metric.blockMap_marker_one (cgpRadius P.toLocalChartFamily P.zero)
       (cgpCutoff P.toLocalChartFamily P.zero) (cgpCoord P.toLocalChartFamily P.zero)
       (i := .inr (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩)) (x := x) (y := sec _) rfl
       (hρ j).ne' hcut hx
@@ -114,7 +113,7 @@ theorem exists_continuous_coordinate_section_circle_slim_edge
     obtain ⟨hU, hcut, hs1, hs2⟩ := edge_point P.toLocalChartFamily hΔ0 hΛ hbedge hj
       (x := sec (ι a)) (by rw [hco']; linarith) (by linarith) hd
     refine ⟨hco', by linarith, hU, hd, ht0, ht, hcut, hs1, hs2, fun x hx => ?_⟩
-    obtain ⟨h1, h2⟩ := blockMap_marker_one (cgpRadius P.toLocalChartFamily P.zero)
+    obtain ⟨h1, h2⟩ := DifferentialGeometry.Geometry.Metric.blockMap_marker_one (cgpRadius P.toLocalChartFamily P.zero)
       (cgpCutoff P.toLocalChartFamily P.zero) (cgpCoord P.toLocalChartFamily P.zero)
       (i := .inr (.inr (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))) (x := x) (y := sec _) rfl
       (hρ j).ne' hcut hx

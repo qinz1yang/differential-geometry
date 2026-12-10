@@ -15,11 +15,12 @@ noncomputable section
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem s16i_exists_slab (H : ObservedHistory.{u}) {a b : Fin (H.eventCount + 1)} {τ : ℝ}
+private theorem s16i_exists_slab (H : EventData.ObservedHistory.{u}) {a b : Fin (H.eventCount + 1)} {τ : ℝ}
     (h1 : H.time a ≤ τ) (h2 : τ < H.time b) :
     ∃ j : Fin H.eventCount, a ≤ j.castSucc ∧ j.succ ≤ b ∧ H.time j.castSucc ≤ τ ∧
       τ < H.time j.succ := by
@@ -55,29 +56,29 @@ private theorem s16i_exists_slab (H : ObservedHistory.{u}) {a b : Fin (H.eventCo
     linarith
 
 private theorem s16i_isLocalDiffeomorph {δ : ℝ}
-    {Y : Type*} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
-    {c : neckBuffer δ → Y} (hc : Manifold.IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) :
-    IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ c := fun y =>
+    {Y : Type*} [TopologicalSpace Y] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Y]
+    {c : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → Y} (hc : Manifold.IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ c) :
+    IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ c := fun y =>
   DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
-    (by simp [ThreeSpace, Module.finrank_prod]) (hc.isImmersion.isImmersionAt y)
+    (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, Module.finrank_prod]) (hc.isImmersion.isImmersionAt y)
 
-private theorem s16i_pull_congr {δ : ℝ} {U : Opens (neckBuffer δ)}
-    {Y : Type*} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y] [IsManifold ThreeModel ∞ Y]
-    (g : SmoothRiemannianMetric ThreeModel Y) {F F' : U → Y} (e : F = F')
-    (hF : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ F)
-    (hF' : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ F') :
+private theorem s16i_pull_congr {δ : ℝ} {U : Opens (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)}
+    {Y : Type*} [TopologicalSpace Y] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Y] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Y]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel Y) {F F' : U → Y} (e : F = F')
+    (hF : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ F)
+    (hF' : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ F') :
     localPullMetric g F hF = localPullMetric g F' hF' := by
   subst e
   rfl
 
-private theorem s16i_pull_eq {δ : ℝ} (U : Opens (neckBuffer δ))
-    {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X]
+private theorem s16i_pull_eq {δ : ℝ} (U : Opens (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+    {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X]
     [T2Space X]
-    {Y : Type*} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y] [IsManifold ThreeModel ∞ Y]
-    (g : SmoothRiemannianMetric ThreeModel Y) (f : X → Y)
-    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
-    (Ψ : U → X) (hΨ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Ψ)
-    (c : neckBuffer δ → Y) (hc : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ c)
+    {Y : Type*} [TopologicalSpace Y] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Y] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Y]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel Y) (f : X → Y)
+    (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f)
+    (Ψ : U → X) (hΨ : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ)
+    (c : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → Y) (hc : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ c)
     (h : ∀ u, f (Ψ u) = c u.1) :
     localPullMetric (localPullMetric g f hf) Ψ hΨ = (localPullMetric g c hc).restrictOpen U := by
   rw [localPullMetric_comp g f Ψ hf hΨ (isLocalDiffeomorph_comp hf hΨ),
@@ -87,11 +88,12 @@ private theorem s16i_pull_eq {δ : ℝ} (U : Opens (neckBuffer δ))
   exact s16i_pull_congr g (show f ∘ Ψ = c ∘ Subtype.val from funext h) _ _
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
+variable {H : EventData.ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s}
 
-theorem SurvivorNeckPackage.gflow_eq_restrict {first first' : Fin (H.eventCount + 1)}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SurvivorNeckPackage.gflow_eq_restrict {first first' : Fin (H.eventCount + 1)}
     {hle : first ≤ k} {hle' : first' ≤ k} (P : H.SurvivorNeckPackage k G first hle)
     (P' : H.SurvivorNeckPackage k G first' hle') (hff : first ≤ first') {τ : ℝ}
     (hτ : τ ∈ Ico (H.time first') s) :
@@ -111,13 +113,14 @@ theorem SurvivorNeckPackage.gflow_eq_restrict {first first' : Fin (H.eventCount 
     rfl
 
 namespace SpliceSurvivor
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {i : Fin H.eventCount} {δ : ℝ} {kk : ℕ}
-  {neck : NormalizedNeck (H.event i).terminal.metric δ kk} {r θ : ℝ}
-  {D : IncomingBackwardNeckDeep H i neck r θ} {hik : i.succ ≤ k}
+  {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ kk} {r θ : ℝ}
+  {D : Surgery.Topology.IncomingBackwardNeckDeep H i neck r θ} {hik : i.succ ≤ k}
   (Sv : H.SpliceSurvivor D k hik)
 
-theorem metric_pre (hscale : neck.scale = (r ^ 2)⁻¹)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SpliceSurvivor.metric_pre (hscale : neck.scale = (r ^ 2)⁻¹)
     (P : H.SurvivorNeckPackage k G Sv.first Sv.hle) {v : ℝ} (hv : v ∈ Icc (-θ) 0) :
     localPullMetric (scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos D.radius_pos 2))
         (P.gflow (H.time i.succ + r ^ 2 * v))) Sv.Ψ Sv.Ψ_diffeo =
@@ -149,8 +152,8 @@ theorem metric_pre (hscale : neck.scale = (r ^ 2)⁻¹)
   · subst hv0
     rw [show H.time i.succ + r ^ 2 * 0 = H.time i.succ by ring,
       P.slab_eq i Sv.first_le hik _ ⟨(H.time_strictMono i.castSucc_lt_succ).le, le_rfl⟩]
-    unfold backwardSurvivorSlabMetric
-    rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal,
+    unfold EventData.ObservedHistory.backwardSurvivorSlabMetric
+    rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal,
       s16i_pull_eq Sv.U _ (H.backwardSurvivorTerminalMap Sv.first k Sv.hle i Sv.first_le hik) _
         Sv.Ψ Sv.Ψ_diffeo (fun x => neck.chart x)
         (s16i_isLocalDiffeomorph neck.chart_smooth) (fun u => Subtype.ext (Sv.terminal_eq u))]
@@ -160,7 +163,7 @@ theorem metric_pre (hscale : neck.scale = (r ^ 2)⁻¹)
       SmoothRiemannianMetric.restrictOpen_inner, D.terminal_metric]
     erw [localPullMetric_inner, neck.normalized_inner, hscale]
 
-theorem metric_surgery (P : H.SurvivorNeckPackage k G Sv.first Sv.hle) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SpliceSurvivor.metric_surgery (P : H.SurvivorNeckPackage k G Sv.first Sv.hle) :
     localPullMetric (P.gflow (H.time i.succ)) Sv.Ψ Sv.Ψ_diffeo =
       localPullMetric (H.initialMetric i.succ)
         (H.backwardSurvivorMap Sv.first k Sv.hle i.succ (Sv.first_le.trans i.castSucc_lt_succ.le)
@@ -171,7 +174,7 @@ theorem metric_surgery (P : H.SurvivorNeckPackage k G Sv.first Sv.hle) :
     H.backwardSurvivorSlabMetric_terminal]
   exact localPullMetric_comp _ _ _ _ _ _
 
-theorem metric_post (P : H.SurvivorNeckPackage k G Sv.first Sv.hle)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.SpliceSurvivor.metric_post (P : H.SurvivorNeckPackage k G Sv.first Sv.hle)
     (P' : H.SurvivorNeckPackage k G i.succ hik) {τ : ℝ} (hτ : τ ∈ Ico (H.time i.succ) s) :
     localPullMetric (P.gflow τ) Sv.Ψ Sv.Ψ_diffeo =
       localPullMetric (P'.gflow τ)
@@ -187,6 +190,6 @@ end SpliceSurvivor
 
 end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime
 
 end

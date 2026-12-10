@@ -14,7 +14,7 @@ open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem exists_uniform_surjOn_of_mapCPConvergenceOn_one
     {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]

@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Function
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V]
 variable {Y : Type*}
@@ -113,4 +113,4 @@ theorem isometricDeckAffineGroup_free
     rw [hone]
     exact (isometricDeckAffineHom p hIso).rangeRestrict.map_one)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -16,15 +16,15 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
 theorem exists_rawGraphPresentation_of_sphereTwoTimesCircle_diffeomorph (W : CompactCarrier.{u})
     [ConnectedSpace W.Carrier]
     (e : W.Carrier ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ SphereTwoTimesCircle) :
-    Nonempty (RawGraphPresentation W) := by
-  let C := NoCuts.carrier sphereTwoTimesCircleLift.ulift.{0, u}
+    Nonempty (GraphPresentation.RawGraphPresentation W) := by
+  let C := Geometrization.carrier sphereTwoTimesCircleLift.ulift.{0, u}
   let d : C.Carrier ≃ₘ⟮C.model, W.model⟯ W.Carrier :=
     (sphereTwoTimesCircleUliftProduct.{u}.trans
       ((uliftDiffeomorph (𝓡 2) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)).symm.prodCongr
@@ -34,4 +34,4 @@ theorem exists_rawGraphPresentation_of_sphereTwoTimesCircle_diffeomorph (W : Com
   exact nonempty_rawGraphPresentation_of_carrierDiffeomorph
     sphereTwoTimesCircleUliftRawGraphPresentation.{u} d
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization

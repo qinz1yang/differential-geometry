@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold.OneManifold
@@ -208,13 +208,13 @@ theorem exists_axialCoordinate {N : Type*} [TopologicalSpace N]
     · rintro ⟨c, hc, rfl⟩
       have hb := hc.2
       change j.symm c ∈ Metric.ball 0 (δ + 1) at hb
-      rw [mem_ball_zero_iff, DifferentialGeometry.MetricGeometry.norm_euclideanSpace_fin_one, abs_lt] at hb
+      rw [mem_ball_zero_iff, DifferentialGeometry.Geometry.Metric.Approximation.norm_euclideanSpace_fin_one, abs_lt] at hb
       change ((j.symm c) 0 + 1) / 2 ∈ Ioo (-(δ / 2)) (1 + δ / 2)
       constructor <;> linarith [hb.1, hb.2]
     · intro hs
       have hxb : EuclideanSpace.single (0 : Fin 1) (2 * s - 1) ∈
           Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1) := by
-        rw [mem_ball_zero_iff, DifferentialGeometry.MetricGeometry.norm_euclideanSpace_fin_one, PiLp.single_eq_same, abs_lt]
+        rw [mem_ball_zero_iff, DifferentialGeometry.Geometry.Metric.Approximation.norm_euclideanSpace_fin_one, PiLp.single_eq_same, abs_lt]
         constructor <;> linarith [hs.1, hs.2]
       refine ⟨_, (hjV _ hxb).1, ?_⟩
       rw [(hjV _ hxb).2]
@@ -226,7 +226,7 @@ theorem exists_axialCoordinate {N : Type*} [TopologicalSpace N]
       intro x hx
       have h := hKsub hx
       change (x 0 + 1) / 2 ∈ Ioo (-(δ / 2)) (1 + δ / 2) at h
-      rw [mem_ball_zero_iff, DifferentialGeometry.MetricGeometry.norm_euclideanSpace_fin_one, abs_lt]
+      rw [mem_ball_zero_iff, DifferentialGeometry.Geometry.Metric.Approximation.norm_euclideanSpace_fin_one, abs_lt]
       constructor <;> linarith [h.1, h.2]
     have hAc : IsCompact (cellAffine ⁻¹' K) :=
       Metric.isCompact_of_isClosed_isBounded (hK.isClosed.preimage contDiff_cellAffine.continuous)

@@ -12,19 +12,18 @@ noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal Topology Pointwise
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery (derivative_bound_of_translated_germ)
-open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (derivative_bound_of_translated_germ)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (event_samePresentation_of_prefix)
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq)
-open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (metricScalarAt_eq_of_heq)
 
 private theorem own_threshold_native_tail_stageMetric
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
@@ -53,7 +52,7 @@ private theorem own_threshold_native_tail_stageMetric
     let iK : Fin W.oldNative.eventCount := i.castLE W.oldNativeRawPrefix.count_le
     have hPresent := event_samePresentation_of_prefix hLR.initial_prefix.1 hLR.count_le iOld
     have hAffStage := L.affine.stageIndex_stage i.castSucc
-    rw [AffineEventPrefix.stageIndex_castSucc, hiOld] at hAffStage
+    rw [Surgery.AffineEventPrefix.stageIndex_castSucc, hiOld] at hAffStage
     have hRawStage := W.oldNativeRawPrefix.stage_eq i.castSucc
     change W.oldNative.stage iK.castSucc = L.native.stage i.castSucc at hRawStage
     have hStage : R.history.stage j = W.oldNative.stage iK.castSucc :=
@@ -61,7 +60,7 @@ private theorem own_threshold_native_tail_stageMetric
         (hPresent.incomingStage_eq.trans (hAffStage.trans hRawStage.symm))
     have hTime : R.history.time j = W.oldNative.time iK.castSucc + L.shift := by
       have hAff := L.affine.stageIndex_time i.castSucc
-      rw [AffineEventPrefix.stageIndex_castSucc, hiOld] at hAff
+      rw [Surgery.AffineEventPrefix.stageIndex_castSucc, hiOld] at hAff
       have hRaw := W.oldNativeRawPrefix.time_eq i.castSucc
       change W.oldNative.time iK.castSucc = L.native.time i.castSucc at hRaw
       rw [hjFull]
@@ -72,7 +71,7 @@ private theorem own_threshold_native_tail_stageMetric
     have hEnd : R.history.toHistory.stageEndTime j =
         W.oldNative.time iK.succ + L.shift := by
       have hAff := L.affine.stageIndex_time i.succ
-      rw [AffineEventPrefix.stageIndex_succ, hiOld] at hAff
+      rw [Surgery.AffineEventPrefix.stageIndex_succ, hiOld] at hAff
       have hRaw := W.oldNativeRawPrefix.time_eq i.succ
       change W.oldNative.time iK.succ = L.native.time i.succ at hRaw
       rw [hjFull, R.history.toHistory.stageEndTime_castSucc, hPresent.eventTime_eq]
@@ -100,12 +99,12 @@ private theorem own_threshold_native_tail_stageMetric
         ((L.native.toHistory.event i).incoming.flow.metric (u - L.shift)) at hRaw
       have hFull : HEq (R.history.toHistory.stageMetric j u)
           ((R.history.toHistory.event iFull).incoming.flow.metric u) := by
-        rw [hjFull, ObservedHistory.stageMetric_castSucc_apply]
+        rw [hjFull, EventData.ObservedHistory.stageMetric_castSucc_apply]
       exact hFull.trans (hPrefix.trans (hAff.trans hRaw.symm))
     refine ⟨iK.castSucc, hStage, hTime, ?_, ?_⟩
-    · simpa only [ObservedHistory.stageEndTime_castSucc] using hEnd
+    · simpa only [EventData.ObservedHistory.stageEndTime_castSucc] using hEnd
     · intro u hu
-      simpa only [ObservedHistory.stageMetric_castSucc_apply] using hMetric u hu
+      simpa only [EventData.ObservedHistory.stageMetric_castSucc_apply] using hMetric u hu
   · have hFresh : R.offset ≤ j.val := by rw [hoffset]; omega
     let k : Fin (R.native.eventCount + 1) :=
       ⟨j.val - R.offset, by have := R.affine.count_eq; have := j.isLt; omega⟩
@@ -164,15 +163,15 @@ private theorem own_threshold_native_tail_stageMetric
     exact ⟨kK, hStage, hTime, hEnd, fun u _ => hMetric u⟩
 
 private theorem own_threshold_gradient_of_same_metric
-    {P Q : OrientedThreeStage.{u}} (hP : P = Q)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hP : P = Q)
     {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
     {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y) {Cgrad : ℝ≥0}
-    (hgrad : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') y v)| ≤
+    (hgrad : ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g') y v)| ≤
         Cgrad * metricScalarAt g' y * Real.sqrt (metricScalarAt g' y) *
           Real.sqrt (g'.inner y v v)) :
-    ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
+    ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) x v)| ≤
         Cgrad * metricScalarAt g x * Real.sqrt (metricScalarAt g x) *
           Real.sqrt (g.inner x v v) := by
   cases hP
@@ -181,8 +180,8 @@ private theorem own_threshold_gradient_of_same_metric
   exact hgrad
 
 theorem PreparedSpatialStepRetention.own_threshold_native_certificates
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext d eta εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
@@ -203,8 +202,8 @@ theorem PreparedSpatialStepRetention.own_threshold_native_certificates
         |derivWithin (fun v => metricScalarAt
           (K.toHistory.stageMetric (K.toHistory.activeStage t) v) y) (Iic (t : ℝ)) t| ≤
           C.Ctime * metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) y ^ 2) ∧
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ)
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ)
           (metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t)) y v)| ≤
         C.Cgrad * metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) y *
           Real.sqrt (metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) y) *
@@ -222,7 +221,7 @@ theorem PreparedSpatialStepRetention.own_threshold_native_certificates
   · intro i hi x v hv hx
     have hdom := W.oldNative.toHistory.activeStage_mem t
     rw [← hi] at hdom
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hdom
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hdom
     exact (W.oldNative_estimates.1 i).1 x v
       ⟨hv.1, hv.2.trans_le hdom.2.le⟩ (hq.trans_lt hx)
   · intro h _ x v hv hx
@@ -235,19 +234,19 @@ theorem PreparedSpatialStepRetention.own_threshold_native_certificates
       generalize hj : W.oldNative.toHistory.activeStage t = j at h ⊢
       cases j using Fin.lastCases with
       | last =>
-        simp only [ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc] at h
+        simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc] at h
         rw [W.oldNative.toHistory.stageEndTime_last]
         exact ⟨h.1, htop⟩
       | cast i =>
-        simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at h
+        simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at h
         rw [W.oldNative.toHistory.stageEndTime_castSucc]
         exact h
     exact W.oldNative_estimates.time_derivative_gradient_on_stage L.prepared.qcan_pos
       (W.oldNative.toHistory.activeStage t) t hdom y (hq.trans_lt hy)
 
 theorem PreparedSpatialStepRetention.time_derivative_gradient_on_old_native_tail_at_own_threshold
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
@@ -262,8 +261,8 @@ theorem PreparedSpatialStepRetention.time_derivative_gradient_on_old_native_tail
     (R.history.time j < s →
       |derivWithin (fun v => metricScalarAt (R.history.toHistory.stageMetric j v) y)
         (Iic s) s| ≤ C.Ctime * metricScalarAt (R.history.toHistory.stageMetric j s) y ^ 2) ∧
-    ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ)
+    ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ, ℝ)
         (metricScalarAt (R.history.toHistory.stageMetric j s)) y v)| ≤
       C.Cgrad * metricScalarAt (R.history.toHistory.stageMetric j s) y *
         Real.sqrt (metricScalarAt (R.history.toHistory.stageMetric j s) y) *
@@ -302,4 +301,4 @@ theorem PreparedSpatialStepRetention.time_derivative_gradient_on_old_native_tail
     linarith
   · exact own_threshold_gradient_of_same_metric hStage (hMetric s hs) hPoint hBoth.2
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

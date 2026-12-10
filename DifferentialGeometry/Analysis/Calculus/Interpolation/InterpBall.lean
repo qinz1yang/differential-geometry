@@ -145,7 +145,6 @@ end DifferentialGeometry.Analysis.Calculus
 
 end
 
-open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 

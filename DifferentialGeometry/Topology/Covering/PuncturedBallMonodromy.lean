@@ -94,7 +94,7 @@ theorem exists_cyclic_monodromy_puncturedBall
   let σ := hp.monodromyPerm y γ
   have horbit (v : p ⁻¹' {y}) : σ.SameCycle e₀ v := by
     obtain ⟨η, hη⟩ :=
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.action_eval_surjective
+      DifferentialGeometry.Topology.Covering.UniversalCover.action_eval_surjective
         hp y e₀ v
     obtain ⟨k, hk⟩ := hγ (FundamentalGroup.fromPath η)
     change γ ^ k = FundamentalGroup.fromPath η at hk

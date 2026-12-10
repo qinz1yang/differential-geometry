@@ -55,21 +55,17 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.Tensor
+namespace DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -86,8 +82,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 section GeneralValenceRS
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
-    DifferentialGeometry.TensorRSNabla DifferentialGeometry.TensorMultilinear
+open _root_.Bundle
 
 def gnLogConst (n k : ℕ) (V : ℝ) : ℝ :=
   max (max (gnStepConst n k) 1)
@@ -97,26 +92,26 @@ def gnRsConst (n k : ℕ) (V : ℝ) : ℝ :=
   gnLogConst n k V ^ (2 * k ^ 2) * (max 1 V) ^ 2
 
 private noncomputable def lpFiberJetLadder_rs
-    (g : SmoothRiemannianMetric I M) (r s k : ℕ) (u : Integral.L2.SmoothCcTensor g r s)
+    (g : SmoothRiemannianMetric I M) (r s k : ℕ) (u : Integration.L2.SmoothSections.SmoothCcTensor g r s)
     (Λ₀ : ℝ) (i : ℕ) : ℝ :=
   if i = 0 then
-    Λ₀ * Real.sqrt ((Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal
+    Λ₀ * Real.sqrt ((Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ).toReal
   else if i = k then
-    Integral.L2.tensorL2Norm (I := I) g r (s + k)
-      (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s k u).toFun
+    Integration.L2.Pairing.tensorL2Norm (I := I) g r (s + k)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s k u).toFun
   else
     (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-            ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s i u).toSection x)) ^ ((k : ℝ) / i)
-        ∂(Integral.Measure.riemannianVolumeMeasure I M g)) ^ ((i : ℝ) / (2 * k))
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i u).toSection x)) ^ ((k : ℝ) / i)
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure I M g)) ^ ((i : ℝ) / (2 * k))
 
 omit [BoundarylessManifold I M] in
 private theorem lpFiberJet_logConvex_iteratedCovGrad_rs
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (hk : 1 ≤ k) :
     ∃ K : ℝ,
       K = gnLogConst (Module.finrank ℝ E) k
-        (Real.sqrt ((Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal) ∧
+        (Real.sqrt ((Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ).toReal) ∧
       1 ≤ K ∧
-      ∀ (u : Integral.L2.SmoothCcTensor g r s) (Λ₀ : ℝ), 0 ≤ Λ₀ →
+      ∀ (u : Integration.L2.SmoothSections.SmoothCcTensor g r s) (Λ₀ : ℝ), 0 ≤ Λ₀ →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g r s x (u.toSection x) ≤ Λ₀ ^ 2) →
         ∀ i : ℕ, i + 1 < k →
           (lpFiberJetLadder_rs (I := I) (M := M) g r s k u Λ₀ (i + 1)) ^ 2 ≤
@@ -130,7 +125,7 @@ private theorem lpFiberJet_logConvex_iteratedCovGrad_rs
   have hk0 : (k : ℕ) ≠ 0 := by omega
   have hkR : (k : ℝ) ≠ 0 := by exact_mod_cast hk0
   have hkRpos : (0 : ℝ) < (k : ℝ) := by positivity
-  set V : ℝ := Real.sqrt ((Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal with hV
+  set V : ℝ := Real.sqrt ((Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ).toReal with hV
   have hVnn : 0 ≤ V := Real.sqrt_nonneg _
   refine ⟨gnLogConst (Module.finrank ℝ E) k V, ?_, ?_, ?_⟩
   · rw [hV]
@@ -146,8 +141,8 @@ private theorem lpFiberJet_logConvex_iteratedCovGrad_rs
     exact le_max_right _ _
   set J : ℕ → ℝ := fun i =>
     (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-            ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s i u).toSection x)) ^ ((k : ℝ) / i)
-        ∂(Integral.Measure.riemannianVolumeMeasure I M g)) ^ ((i : ℝ) / (2 * k)) with hJdef
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i u).toSection x)) ^ ((k : ℝ) / i)
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure I M g)) ^ ((i : ℝ) / (2 * k)) with hJdef
   have hJnn : ∀ i, 0 ≤ J i := by
     intro i; rw [hJdef]
     exact Real.rpow_nonneg (integral_nonneg (fun x =>
@@ -158,24 +153,24 @@ private theorem lpFiberJet_logConvex_iteratedCovGrad_rs
     · subst hik
       rw [hJdef]
       simp only [lpFiberJetLadder_rs, ite_eq_right (show i ≠ 0 by omega), ite_true]
-      set t : ℝ := Integral.L2.tensorL2Norm (I := I) g r (s + i)
-        (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s i u).toFun with ht
-      have htnn : 0 ≤ t := Integral.L2.tensorL2Norm_nonneg (I := I) (M := M) g r (s + i) _
+      set t : ℝ := Integration.L2.Pairing.tensorL2Norm (I := I) g r (s + i)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i u).toFun with ht
+      have htnn : 0 ≤ t := Integration.L2.Pairing.tensorL2Norm_nonneg (I := I) (M := M) g r (s + i) _
       have hbridge : (∫ x, riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-            ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s i u).toSection x)
-          ∂(Integral.Measure.riemannianVolumeMeasure I M g)) = t ^ 2 := by
-        rw [ht, tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i u).toSection x)
+          ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure I M g)) = t ^ 2 := by
+        rw [ht, Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r
           (s + i)
-          (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s i u)]
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i u)]
       have hii : (i : ℝ) / i = 1 := by
         rw [div_self]; exact_mod_cast (show i ≠ 0 by omega)
       symm
       calc (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-                ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s i u).toSection x)) ^ ((i : ℝ) / i)
-              ∂(Integral.Measure.riemannianVolumeMeasure I M g)) ^ ((i : ℝ) / (2 * i))
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i u).toSection x)) ^ ((i : ℝ) / i)
+              ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure I M g)) ^ ((i : ℝ) / (2 * i))
           = (∫ x, riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-                ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s i u).toSection x)
-              ∂(Integral.Measure.riemannianVolumeMeasure I M g)) ^ ((1 : ℝ) / 2) := by
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i u).toSection x)
+              ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure I M g)) ^ ((1 : ℝ) / 2) := by
               rw [hii]
               simp only [Real.rpow_one]
               rw [show (i : ℝ) / (2 * i) = 1 / 2 by field_simp]
@@ -186,17 +181,17 @@ private theorem lpFiberJet_logConvex_iteratedCovGrad_rs
     · rw [hJdef]
       simp only [lpFiberJetLadder_rs, ite_eq_right (show i ≠ 0 by omega), ite_eq_right hik]
   rcases eq_or_lt_of_le hVnn with hV0 | hVpos
-  · have hmuzero : (Integral.Measure.riemannianVolumeMeasure I M g) = 0 := by
-      have hfin : (Integral.Measure.riemannianVolumeMeasure I M g) Set.univ ≠ ⊤ := by
-        have := Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+  · have hmuzero : (Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) = 0 := by
+      have hfin : (Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ ≠ ⊤ := by
+        have := Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
           (I := I) (M := M) g
         exact (MeasureTheory.measure_ne_top _ _)
-      have htoReal0 : ((Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal = 0 := by
-        have hsqrt0 : Real.sqrt ((Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal
+      have htoReal0 : ((Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ).toReal = 0 := by
+        have hsqrt0 : Real.sqrt ((Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ).toReal
             = 0 := by rw [← hV]; exact hV0.symm
         have hle := Real.sqrt_eq_zero'.mp hsqrt0
         exact le_antisymm hle ENNReal.toReal_nonneg
-      have huniv0 : (Integral.Measure.riemannianVolumeMeasure I M g) Set.univ = 0 := by
+      have huniv0 : (Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ = 0 := by
         rwa [ENNReal.toReal_eq_zero_iff, or_iff_left hfin] at htoReal0
       exact MeasureTheory.Measure.measure_univ_eq_zero.mp huniv0
     have hJ0 : ∀ i, 1 ≤ i → J i = 0 := by
@@ -219,7 +214,7 @@ private theorem lpFiberJet_logConvex_iteratedCovGrad_rs
       rw [hread 1 (by omega), hread 2 (by omega)]
       have hc0eq : lpFiberJetLadder_rs (I := I) (M := M) g r s k u Λ₀ 0 = Λ₀ * V := by
         rw [show lpFiberJetLadder_rs (I := I) (M := M) g r s k u Λ₀ 0
-              = Λ₀ * Real.sqrt ((Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal
+              = Λ₀ * Real.sqrt ((Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ).toReal
             from by unfold lpFiberJetLadder_rs; rw [ite_eq_left rfl], ← hV]
       rw [hc0eq]
       have hstep := hsupc s u Λ₀ hΛ₀ hsup
@@ -245,7 +240,7 @@ private theorem lpFiberJet_logConvex_iteratedCovGrad_rs
         nlinarith [hKsKV, hΛ₀, mul_nonneg (le_trans zero_le_one hKs1) hΛ₀]
       exact mul_le_mul_of_nonneg_right hreconc hJ2nn
     · rw [hread (i + 1) (by omega), hread i hipos, hread (i + 2) (by omega)]
-      have hstep := hfin (s + i) (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s i u) i hipos hik
+      have hstep := hfin (s + i) (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i u) i hipos hik
       have e1 : ((i : ℝ) + 1) = ((i + 1 : ℕ) : ℝ) := by push_cast; ring
       have e2 : ((i : ℝ) + 2) = ((i + 2 : ℕ) : ℝ) := by push_cast; ring
       rw [e1, e2] at hstep
@@ -362,23 +357,23 @@ omit [BoundarylessManifold I M] in
 theorem gn_rs_bound
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (_hk : 1 ≤ k) :
     0 ≤ gnRsConst (Module.finrank ℝ E) k
-        (Real.sqrt ((Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal) ∧
-      ∀ (u : Integral.L2.SmoothCcTensor g r s) (Λ₀ : ℝ), 0 ≤ Λ₀ →
+        (Real.sqrt ((Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ).toReal) ∧
+      ∀ (u : Integration.L2.SmoothSections.SmoothCcTensor g r s) (Λ₀ : ℝ), 0 ≤ Λ₀ →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g r s x (u.toSection x) ≤ Λ₀ ^ 2) →
         ∀ j : ℕ, 0 < j → j < k →
           (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-                  ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
-              ∂(Integral.Measure.riemannianVolumeMeasure I M g)) ^ ((j : ℝ) / k) ≤
+                  ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
+              ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure I M g)) ^ ((j : ℝ) / k) ≤
             gnRsConst (Module.finrank ℝ E) k
-                (Real.sqrt ((Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal) *
+                (Real.sqrt ((Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ).toReal) *
               Λ₀ ^ (2 * (1 - (j : ℝ) / k)) *
-              (Integral.L2.tensorL2Norm (I := I) g r (s + k)
-                  (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s k u).toFun) ^
+              (Integration.L2.Pairing.tensorL2Norm (I := I) g r (s + k)
+                  (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s k u).toFun) ^
                     (2 * (j : ℝ) / k) := by
   classical
   obtain ⟨K, hK_eq, hK1, hlc⟩ :=
     lpFiberJet_logConvex_iteratedCovGrad_rs (I := I) (M := M) g r s k _hk
-  set V : ℝ := Real.sqrt ((Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal with hV
+  set V : ℝ := Real.sqrt ((Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ).toReal with hV
   have hVnn : 0 ≤ V := Real.sqrt_nonneg _
   have hmax1 : (1 : ℝ) ≤ max 1 V := le_max_left _ _
   have hmaxV : V ≤ max 1 V := le_max_right _ _
@@ -403,7 +398,7 @@ theorem gn_rs_bound
     simp only [lpFiberJetLadder_rs]
     split_ifs with hi0 hik
     · exact mul_nonneg hΛ₀ hVnn
-    · exact Integral.L2.tensorL2Norm_nonneg (I := I) (M := M) g r (s + k) _
+    · exact Integration.L2.Pairing.tensorL2Norm_nonneg (I := I) (M := M) g r (s + k) _
     · exact Real.rpow_nonneg (integral_nonneg (fun x =>
         Real.rpow_nonneg (riemannianFiberNormSq_nonneg (I := I) (M := M) g r (s + i) x _) _)) _
   have hc_lc : ∀ i, i + 1 < k → (c (i + 1)) ^ 2 ≤ K * c i * c (i + 2) := by
@@ -413,18 +408,18 @@ theorem gn_rs_bound
   have hc0_eq : c 0 = Λ₀ * V := by
     simp only [hc_def, lpFiberJetLadder_rs, ite_eq_left rfl]
     rw [hV]
-  have hck_eq : c k = Integral.L2.tensorL2Norm (I := I) g r (s + k)
-      (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s k u).toFun := by
+  have hck_eq : c k = Integration.L2.Pairing.tensorL2Norm (I := I) g r (s + k)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s k u).toFun := by
     simp only [hc_def, lpFiberJetLadder_rs, ite_eq_right (show k ≠ 0 by omega), ite_true]
   have hcj_sq : (c j) ^ 2 =
       (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-              ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
-          ∂(Integral.Measure.riemannianVolumeMeasure I M g)) ^ ((j : ℝ) / k) := by
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
+          ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure I M g)) ^ ((j : ℝ) / k) := by
     simp only [hc_def, lpFiberJetLadder_rs, ite_eq_right (show j ≠ 0 by omega), ite_eq_right
       (show j ≠ k by omega)]
     set Iint : ℝ := ∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-            ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
-        ∂(Integral.Measure.riemannianVolumeMeasure I M g) with hIint
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) with hIint
     have hIint_nn : 0 ≤ Iint := integral_nonneg (fun x =>
       Real.rpow_nonneg (riemannianFiberNormSq_nonneg (I := I) (M := M) g r (s + j) x _) _)
     have hexp : (j : ℝ) / (2 * k) * ((2 : ℕ) : ℝ) = (j : ℝ) / k := by
@@ -439,22 +434,22 @@ omit [BoundarylessManifold I M] in
 theorem exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (hk : 1 ≤ k) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (u : Integral.L2.SmoothCcTensor g r s) (Λ₀ : ℝ), 0 ≤ Λ₀ →
+      ∀ (u : Integration.L2.SmoothSections.SmoothCcTensor g r s) (Λ₀ : ℝ), 0 ≤ Λ₀ →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g r s x (u.toSection x) ≤ Λ₀ ^ 2) →
         ∀ j : ℕ, 0 < j → j < k →
           (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-                  ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
-              ∂(Integral.Measure.riemannianVolumeMeasure I M g)) ^ ((j : ℝ) / k) ≤
+                  ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
+              ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure I M g)) ^ ((j : ℝ) / k) ≤
             C * Λ₀ ^ (2 * (1 - (j : ℝ) / k)) *
-              (Integral.L2.tensorL2Norm (I := I) g r (s + k)
-                  (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s k u).toFun) ^
+              (Integration.L2.Pairing.tensorL2Norm (I := I) g r (s + k)
+                  (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s k u).toFun) ^
                     (2 * (j : ℝ) / k) := by
   refine ⟨gnRsConst (Module.finrank ℝ E) k
-    (Real.sqrt ((Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal), ?_⟩
+    (Real.sqrt ((Integration.Measure.Riemannian.riemannianVolumeMeasure I M g) Set.univ).toReal), ?_⟩
   exact gn_rs_bound (I := I) (M := M) g r s k hk
 
 end GeneralValenceRS
 
-end DifferentialGeometry.Analysis.Sobolev.Tensor
+end DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 
 end

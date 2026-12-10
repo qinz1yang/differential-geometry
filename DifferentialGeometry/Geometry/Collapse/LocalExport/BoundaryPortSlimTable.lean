@@ -11,26 +11,24 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section GenericAxis
 
 variable {τ : Type*} [Fintype τ]
 
-def blockAxisCLM (t : τ) : BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ :=
+def blockAxisCLM (t : τ) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ :=
   LinearMap.mkContinuous
     { toFun := fun z => (z t).fst 0
       map_add' := fun z w => by simp
@@ -40,11 +38,11 @@ def blockAxisCLM (t : τ) : BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ :=
           _ ≤ ‖z t‖ := WithLp.norm_fst_le _ _
           _ ≤ ‖z‖ := PiLp.norm_apply_le _ _)
 
-theorem block_axis_clm_apply (t : τ) (z : BlockSpace (fun _ : τ => ℝ²)) :
+theorem block_axis_clm_apply (t : τ) (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : τ => ℝ²)) :
     blockAxisCLM t z = (z t).fst 0 :=
   rfl
 
-theorem norm_block_axis_clm_apply_le (t : τ) (z : BlockSpace (fun _ : τ => ℝ²)) :
+theorem norm_block_axis_clm_apply_le (t : τ) (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : τ => ℝ²)) :
     ‖blockAxisCLM t z‖ ≤ ‖z‖ := by
   rw [block_axis_clm_apply]
   calc ‖(z t).fst 0‖ ≤ ‖(z t).fst‖ := PiLp.norm_apply_le _ 0
@@ -71,7 +69,7 @@ theorem stageCentres_two :
   rfl
 
 open Classical in
-def slimStageModel (a : W.pieceInterior ⊤) : ℝ → BlockSpace (fun _ : S.IntTag => ℝ²) :=
+def slimStageModel (a : W.pieceInterior ⊤) : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if h : a ∈ S.family.slim.centres then
@@ -84,7 +82,7 @@ theorem slimStageModel_comp {a : W.pieceInterior ⊤}
     (ha : a ∈ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       S.family.slim.centres)) :
-    ⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+    ⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
         S.slimStageModel sgnf cf zsgnf zcf a =
       S.slimModelOf ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩
         (sgnf ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩) (cf ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩)
@@ -94,7 +92,7 @@ theorem slimStageModel_comp {a : W.pieceInterior ⊤}
   rfl
 
 open Classical in
-def slimStageOwn (a : W.pieceInterior ⊤) : BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ :=
+def slimStageOwn (a : W.pieceInterior ⊤) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if h : a ∈ S.family.slim.centres then
@@ -112,11 +110,11 @@ theorem slimTable_M (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * �
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
     (hsgn : ∀ i j, |sgnf i j| ≤ 1) (hzsgn : ∀ i k, |zsgnf i k| ≤ 1) :
     ∀ a ∈ S.stageCentres 2,
-      ContDiff ℝ 2 (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+      ContDiff ℝ 2 (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
         S.slimStageModel sgnf cf zsgnf zcf a) ∧ ∀ u,
-        ‖fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+        ‖fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
           S.slimStageModel sgnf cf zsgnf zcf a) u‖ ≤ sgpGraphBound ∧
-        ‖fderiv ℝ (fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+        ‖fderiv ℝ (fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
           S.slimStageModel sgnf cf zsgnf zcf a)) u‖ ≤ sgpGraphBound := by
   intro a ha
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric
@@ -130,10 +128,10 @@ theorem slim_own_coordinate :
     letI := inducedMetricSpace S.completion.metric
     ∀ a ∈ S.stageCentres 2, (∀ z, ‖S.slimStageOwn a z‖ ≤ ‖z‖) ∧
       (∀ u, S.slimStageOwn a ((⇑(ContinuousLinearMap.id ℝ
-        (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘ S.slimStageModel sgnf cf zsgnf zcf a) u) = u) ∧
+        (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘ S.slimStageModel sgnf cf zsgnf zcf a) u) = u) ∧
       ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧
           |S.slimEta a x| ≤ 8 * (100000 * Δ)) →
-        S.slimStageOwn a ((S.rho a)⁻¹ • blockRestrict (S.stageTags 2)
+        S.slimStageOwn a ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2)
           (S.interiorMapOn x)) = S.slimEta a x := by
   intro a ha
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric
@@ -152,9 +150,9 @@ theorem slim_own_coordinate :
 
 theorem slimTable_Q :
     ∀ a ∈ S.stageCentres 2, ∀ u,
-      blockRestrict (S.stageTags 2) ((⇑(ContinuousLinearMap.id ℝ
-        (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘ S.slimStageModel sgnf cf zsgnf zcf a) u) =
-        (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+      DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) ((⇑(ContinuousLinearMap.id ℝ
+        (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘ S.slimStageModel sgnf cf zsgnf zcf a) u) =
+        (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
           S.slimStageModel sgnf cf zsgnf zcf a) u := by
   intro a ha u
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric
@@ -168,24 +166,24 @@ theorem slim_model_comparison {eg : ℝ}
       (letI := inducedMetricSpace S.completion.metric
        dist x i.1 < 1000000 * Δ * S.rho i.1) →
       |S.slimEta i.1 x| ≤ 8 * (100000 * Δ) →
-      ‖(S.rho i.1)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
+      ‖(S.rho i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
         S.slimModelOf i (sgnf i) (cf i) (zsgnf i) (zcf i) (S.slimEta i.1 x)‖ < eg ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         ‖(S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
+            (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
           fderiv ℝ (S.slimModelOf i (sgnf i) (cf i) (zsgnf i) (zcf i)) (S.slimEta i.1 x)
             (mvfderiv 𝓘(ℝ, E3) (S.slimEta i.1) x w)‖ ≤
           eg * Real.sqrt ((S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w)) :
     letI := inducedMetricSpace S.completion.metric
     ∀ a ∈ S.stageCentres 2, ∀ x : W.pieceInterior ⊤,
       (dist x a < 1000000 * Δ * S.rho a ∧ |S.slimEta a x| ≤ 8 * (100000 * Δ)) →
-      ‖(S.rho a)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
-          (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+      ‖(S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
+          (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
             S.slimStageModel sgnf cf zsgnf zcf a) (S.slimEta a x)‖ < eg ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
-          fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+            (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
+          fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
             S.slimStageModel sgnf cf zsgnf zcf a) (S.slimEta a x)
             (mvfderiv 𝓘(ℝ, E3) (S.slimEta a) x w)‖ ≤
           eg * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w) := by
@@ -319,7 +317,7 @@ theorem slim_small_marker_kernel (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 100
     ∀ x (hx : x ∈ (actualSlots S).stageCloud 2), ∀ q : W.pieceInterior ⊤,
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = x →
       ∀ m : S.MarkerIdx, S.rho (S.markerCentre m) < S.rho q / 5 →
-        ∀ v : ℝ, ((fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+        ∀ v : ℝ, ((fderiv ℝ (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
             S.slimStageModel sgnf cf zsgnf zcf (jref ⟨x, hx⟩).1)
           (S.slimEta (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)) v) (S.markerTag m)).snd = 0 := by
   intro x hx q hq m hm v
@@ -343,7 +341,7 @@ theorem slim_small_marker_kernel (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 100
 theorem slim_small_block_zero (hΔ0 : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     ∀ a ∈ S.stageCentres 2, ∀ m : S.MarkerIdx,
       S.rho (S.markerCentre m) ≤ smallBlockFactor 2 * S.rho a →
-      ∀ u, (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+      ∀ u, (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
         S.slimStageModel sgnf cf zsgnf zcf a) u (S.markerTag m) = 0 := by
   intro a ha m hm u
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric
@@ -369,20 +367,18 @@ set_option autoImplicit false
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -405,7 +401,7 @@ theorem slim_full_marker_value_and_derivative (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (letI := inducedMetricSpace S.completion.metric
        dist x i.1 < 1000000 * Δ * S.rho i.1) →
       |S.slimEta i.1 x| ≤ 8 * (100000 * Δ) →
-      ‖(S.rho i.1)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
+      ‖(S.rho i.1)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
         S.slimModelOf i (sgnf i) (cf i) (zsgnf i) (zcf i) (S.slimEta i.1 x)‖ < eg)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 1000000 * Δ * S.rho (jref x).1) ∧
@@ -424,7 +420,7 @@ theorem slim_full_marker_value_and_derivative (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
               then rpre ⟨_, hpT⟩ else x₀)))).Nonempty →
         S.markerCLM m y = S.rho (S.markerCentre m) ∧
         ∀ v : ℝ, ((fderiv ℝ
-            (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+            (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
             S.slimStageModel sgnf cf zsgnf zcf (jref ⟨y, hy⟩).1)
           (S.slimEta (jref ⟨y, hy⟩).1 (pre ⟨y, hy⟩)) v) (S.markerTag m)).snd = 0 := by
   intro εc σ' hε hσ hσε x₀ m hm p hp y hy hwin
@@ -470,7 +466,7 @@ theorem slim_zero_block (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ
               then rpre ⟨_, hpT⟩ else x₀)))).Nonempty →
         S.zeroBlockCLM k y = 0 ∧
         ∀ v : ℝ, (fderiv ℝ
-            (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+            (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
             S.slimStageModel sgnf cf zsgnf zcf (jref ⟨y, hy⟩).1)
           (S.slimEta (jref ⟨y, hy⟩).1 (pre ⟨y, hy⟩)) v) (S.zeroTag k) = 0 := by
   intro εc σ' hε hσε x₀ k p hp hρp y hy hwin
@@ -513,10 +509,10 @@ theorem port_slim_interior_table {Γ sg eg : ℝ} (hΓ : 0 < Γ)
       0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
       S.SeparatedCollarZero →
       letI := inducedMetricSpace S.completion.metric
-      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
-          BlockSpace (fun _ : S.IntTag => ℝ²))
-        (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ)
+      ∃ (Ψ : W.pieceInterior ⊤ → ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Kint : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+        (Pc : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] ℝ)
         (rpre : (actualSlots S).stageCloudEnlarged 2 → W.pieceInterior ⊤)
         (pre : (actualSlots S).stageCloud 2 → W.pieceInterior ⊤)
         (ref : (actualSlots S).stageCloud 2 → W.pieceInterior ⊤),
@@ -526,17 +522,17 @@ theorem port_slim_interior_table {Γ sg eg : ℝ} (hΓ : 0 < Γ)
       (∀ a ∈ S.stageCentres 2, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧ (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧
         ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧
             |S.slimEta a x| ≤ 8 * (100000 * Δ)) →
-          Pc a ((S.rho a)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x)) =
+          Pc a ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x)) =
             S.slimEta a x) ∧
       (∀ a ∈ S.stageCentres 2, ∀ u,
-        blockRestrict (S.stageTags 2) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
+        DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) ((Kint a ∘ Ψ a) u) = (Kint a ∘ Ψ a) u) ∧
       (∀ a ∈ S.stageCentres 2, ∀ x : W.pieceInterior ⊤, (dist x a < 1000000 * Δ * S.rho a ∧
           |S.slimEta a x| ≤ 8 * (100000 * Δ)) →
-        ‖(S.rho a)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
+        ‖(S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn x) -
             (Kint a ∘ Ψ a) (S.slimEta a x)‖ < eg ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x,
           ‖(S.rho a)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-              (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
+              (fun y => DifferentialGeometry.Geometry.Metric.blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w -
               fderiv ℝ (Kint a ∘ Ψ a) (S.slimEta a x)
                 (mvfderiv 𝓘(ℝ, E3) (S.slimEta a) x w)‖ ≤
             eg * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧

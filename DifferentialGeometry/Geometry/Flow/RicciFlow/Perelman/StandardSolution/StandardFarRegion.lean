@@ -19,26 +19,24 @@ open scoped Manifold ContDiff Topology ENNReal InnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.StandardCap
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Neck.StaticCap
 
-abbrev StandardFarRegion.E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : StandardFarRegion.E3) 1
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev S2 := Metric.sphere (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 
 private theorem scale_pullback_shrinkingCylinderMetric {s : ℝ} (hs : s < 1) :
     scaleMetric (1 - s)⁻¹ (inv_pos.mpr (sub_pos.mpr hs))
-      (Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := StandardFarRegion.E3) s)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s)
         (Cylinder.cylinderAxialScale (Real.sqrt (1 - s)) (Real.sqrt_pos.mpr (sub_pos.mpr hs)).ne')) =
-      roundCylinderMetric (E := StandardFarRegion.E3) (n := 2) := by
+      roundCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) (n := 2) := by
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
   have h1 : (0 : ℝ) < 1 - s := sub_pos.mpr hs
-  rw [scaleMetric_inner, Diffeomorph.pullbackMetricCross_inner, Cylinder.cylinderAxialScale_mfderiv,
+  rw [scaleMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, Cylinder.cylinderAxialScale_mfderiv,
     Cylinder.cylinderAxialScale_mfderiv, Cylinder.cylinderAxialScale_apply]
   erw [shrinkingCylinderMetric_inner hs, roundCylinderMetric_inner, Geometry.roundMetric_inner]
   have hsq : Real.sqrt (1 - s) ^ 2 = 1 - s := Real.sq_sqrt h1.le
@@ -47,8 +45,8 @@ private theorem scale_pullback_shrinkingCylinderMetric {s : ℝ} (hs : s < 1) :
   ring
 
 private theorem mfderiv_apply_mfderiv_symm_of_mem_source
-    (F : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) StandardFarRegion.E3 ∞) {z : S2 × ℝ} (hz : z ∈ F.source)
-    (v : StandardFarRegion.E3) :
+    (F : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3 ∞) {z : S2 × ℝ} (hz : z ∈ F.source)
+    (v : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) :
     mfderiv IC (𝓡 3) F z (mfderiv (𝓡 3) IC F.symm (F z) v) = v := by
   have hp : F z ∈ F.target := F.toPartialEquiv.map_source hz
   have hsym : F.symm (F z) = z := F.toPartialEquiv.left_inv hz
@@ -57,7 +55,7 @@ private theorem mfderiv_apply_mfderiv_symm_of_mem_source
     rw [hsym]
     exact F.mdifferentiableAt (by simp) hz
   have hcomp := mfderiv_comp (F z) hFd hsd
-  have heq : ((F : S2 × ℝ → StandardFarRegion.E3) ∘ (F.symm : StandardFarRegion.E3 → S2 × ℝ)) =ᶠ[𝓝 (F z)] id := by
+  have heq : ((F : S2 × ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) ∘ (F.symm : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3 → S2 × ℝ)) =ᶠ[𝓝 (F z)] id := by
     filter_upwards [F.open_target.mem_nhds hp] with y hy
     exact F.toPartialEquiv.right_inv hy
   rw [heq.mfderiv_eq, mfderiv_id] at hcomp
@@ -69,22 +67,22 @@ private theorem mfderiv_apply_mfderiv_symm_of_mem_source
     exact h.symm
   exact key z hsym
 
-private theorem polar_center (x : StandardFarRegion.E3) :
+private theorem polar_center (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) :
     StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖ ((spherePoint : S2), (0 : ℝ)) = x :=
   StandardCap.pointedInitialRotation_center x
 
-private theorem polar_source {x : StandardFarRegion.E3} {z : S2 × ℝ} (hz : -‖x‖ < z.2) :
+private theorem polar_source {x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3} {z : S2 × ℝ} (hz : -‖x‖ < z.2) :
     z ∈ (StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖).source := by
   rw [StandardCap.initialPolarDiffeomorph_source]
   change 0 < ‖x‖ + z.2
   linarith
 
-private theorem polar_axial_mfderiv {x : StandardFarRegion.E3} (hx : 0 < ‖x‖) :
+private theorem polar_axial_mfderiv {x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3} (hx : 0 < ‖x‖) :
     mfderiv IC (𝓡 3) (StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖)
       ((spherePoint : S2), (0 : ℝ)) ((0 : EuclideanSpace ℝ (Fin 2)), (1 : ℝ)) =
-      StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) := by
+      StandardCap.pointedInitialRotation x ((spherePoint : S2) : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) := by
   set P := StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖ with hP
-  set w : StandardFarRegion.E3 := StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) with hw
+  set w : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3 := StandardCap.pointedInitialRotation x ((spherePoint : S2) : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) with hw
   have hsrc : ((spherePoint : S2), (0 : ℝ)) ∈ P.source :=
     polar_source (by change -‖x‖ < 0; linarith)
   have hFd : HasMFDerivAt IC (𝓡 3) P ((spherePoint : S2), (0 : ℝ))
@@ -94,7 +92,7 @@ private theorem polar_axial_mfderiv {x : StandardFarRegion.E3} (hx : 0 < ‖x‖
       ((0 : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 2)).prod (ContinuousLinearMap.id ℝ ℝ)) :=
     (hasMFDerivAt_const (I := 𝓘(ℝ)) (I' := 𝓡 2) (spherePoint : S2) (0 : ℝ)).prodMk
       (hasMFDerivAt_id (I := 𝓘(ℝ)) (0 : ℝ))
-  have hcurve : (P : S2 × ℝ → StandardFarRegion.E3) ∘ (fun a : ℝ => ((spherePoint : S2), a)) =
+  have hcurve : (P : S2 × ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) ∘ (fun a : ℝ => ((spherePoint : S2), a)) =
       fun a : ℝ => (‖x‖ + a) • w := by
     funext a
     exact StandardCap.initialPolarDiffeomorph_apply _ _ _
@@ -110,30 +108,30 @@ private theorem polar_axial_mfderiv {x : StandardFarRegion.E3} (hx : 0 < ‖x‖
   exact h
 
 private theorem radial_bounds_core {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
-    (g : SmoothRiemannianMetric (𝓡 3) StandardFarRegion.E3) {x w : StandardFarRegion.E3} (hxw : x = ‖x‖ • w)
-    (G : SmoothRiemannianMetric IC (S2 × ℝ)) (P : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) StandardFarRegion.E3 ∞)
+    (g : SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) {x w : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3} (hxw : x = ‖x‖ • w)
+    (G : SmoothRiemannianMetric IC (S2 × ℝ)) (P : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3 ∞)
     {z0 : S2 × ℝ} (hsrc : z0 ∈ P.source) (hPz0 : P z0 = x)
     (u0 : TangentSpace IC z0) (hdF : mfderiv IC (𝓡 3) P z0 u0 = w)
-    (hsh1 : (shrinkingCylinderMetric (E := StandardFarRegion.E3) s).inner z0 u0 u0 = 1)
+    (hsh1 : (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s).inner z0 u0 u0 = 1)
     (hmet : ∀ u : TangentSpace IC z0,
-      StandardCap.metric.inner x w (mfderiv IC (𝓡 3) P z0 u) = u.2)
+      DifferentialGeometry.Geometry.Neck.metric.inner x w (mfderiv IC (𝓡 3) P z0 u) = u.2)
     (hG : ∀ v w : TangentSpace IC z0, G.inner z0 v w =
       g.inner (P z0) (mfderiv IC (𝓡 3) P z0 v) (mfderiv IC (𝓡 3) P z0 w))
-    (hclose : metricDerivNorm 0 G (shrinkingCylinderMetric (E := StandardFarRegion.E3) s)
-      (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) z0 ≤ θ) :
-    (∀ v : StandardFarRegion.E3, ⟪x, v⟫_ℝ ^ 2 * (1 - θ) ≤ ‖x‖ ^ 2 * g.inner x v v) ∧
+    (hclose : metricDerivNorm 0 G (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s)
+      (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s) z0 ≤ θ) :
+    (∀ v : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3, ⟪x, v⟫_ℝ ^ 2 * (1 - θ) ≤ ‖x‖ ^ 2 * g.inner x v v) ∧
       g.inner x x x ≤ (1 + θ) * ‖x‖ ^ 2 := by
   have hθ' : 0 ≤ 1 - θ := by linarith
   have hbd : ∀ v : TangentSpace IC z0,
-      (1 - θ) * (shrinkingCylinderMetric (E := StandardFarRegion.E3) s).inner z0 v v ≤ G.inner z0 v v ∧
-        G.inner z0 v v ≤ (1 + θ) * (shrinkingCylinderMetric (E := StandardFarRegion.E3) s).inner z0 v v :=
-    fun v => inner_bounds_of_metricDerivNorm_le (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) G z0
+      (1 - θ) * (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s).inner z0 v v ≤ G.inner z0 v v ∧
+        G.inner z0 v v ≤ (1 + θ) * (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s).inner z0 v v :=
+    fun v => inner_bounds_of_metricDerivNorm_le (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s) G z0
       hclose v
   have hsh : ∀ u : TangentSpace IC z0, u.2 ^ 2 ≤
-      (shrinkingCylinderMetric (E := StandardFarRegion.E3) s).inner z0 u u := by
+      (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s).inner z0 u u := by
     intro u
     erw [shrinkingCylinderMetric_inner hs]
-    have hr := metric_inner_self_nonneg (Geometry.roundMetric (E := StandardFarRegion.E3) (n := 2)) z0.1 u.1
+    have hr := metric_inner_self_nonneg (Geometry.roundMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) (n := 2)) z0.1 u.1
     have h1 : 0 ≤ 1 - s := by linarith
     have h2 := mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) h1) hr
     rw [sq]
@@ -144,9 +142,9 @@ private theorem radial_bounds_core {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
     have e := hG u u
     rw [hinv, hPz0] at e
     have hrad : ⟪x, v⟫_ℝ = ‖x‖ * u.2 := by
-      calc ⟪x, v⟫_ℝ = StandardCap.metric.inner x x v := (StandardCap.metric_inner_radial x v).symm
-        _ = StandardCap.metric.inner x (‖x‖ • w) v := by rw [← hxw]
-        _ = ‖x‖ * StandardCap.metric.inner x w v := DFunLike.congr_fun ((StandardCap.metric.inner x).map_smul ‖x‖ w) v
+      calc ⟪x, v⟫_ℝ = DifferentialGeometry.Geometry.Neck.metric.inner x x v := (DifferentialGeometry.Geometry.Neck.metric_inner_radial x v).symm
+        _ = DifferentialGeometry.Geometry.Neck.metric.inner x (‖x‖ • w) v := by rw [← hxw]
+        _ = ‖x‖ * DifferentialGeometry.Geometry.Neck.metric.inner x w v := DFunLike.congr_fun ((DifferentialGeometry.Geometry.Neck.metric.inner x).map_smul ‖x‖ w) v
         _ = ‖x‖ * u.2 := by rw [← hinv, hmet]
     have h1 := (hbd u).1
     rw [e] at h1
@@ -174,8 +172,8 @@ private theorem radial_bounds_core {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
       _ = (1 + θ) * ‖x‖ ^ 2 := by ring
 
 private theorem radial_bounds_of_pullback_close {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
-    (g : SmoothRiemannianMetric (𝓡 3) StandardFarRegion.E3) {x : StandardFarRegion.E3} (hxT : transitionEnd ≤ ‖x‖)
-    (G : SmoothRiemannianMetric IC (S2 × ℝ)) (F : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) StandardFarRegion.E3 ∞)
+    (g : SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) {x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3} (hxT : transitionEnd ≤ ‖x‖)
+    (G : SmoothRiemannianMetric IC (S2 × ℝ)) (F : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3 ∞)
     (hF : ∀ z, F z = (‖x‖ + z.2) • StandardCap.pointedInitialRotation x z.1.val)
     (hsrc : ((spherePoint : S2), (0 : ℝ)) ∈ F.source)
     (hG : ∀ v w : TangentSpace IC ((spherePoint : S2), (0 : ℝ)),
@@ -183,9 +181,9 @@ private theorem radial_bounds_of_pullback_close {s θ : ℝ} (hs : s < 1) (hθ :
         g.inner (F ((spherePoint : S2), (0 : ℝ)))
           (mfderiv IC (𝓡 3) F ((spherePoint : S2), (0 : ℝ)) v)
           (mfderiv IC (𝓡 3) F ((spherePoint : S2), (0 : ℝ)) w))
-    (hclose : metricDerivNorm 0 G (shrinkingCylinderMetric (E := StandardFarRegion.E3) s)
-      (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) ((spherePoint : S2), (0 : ℝ)) ≤ θ) :
-    (∀ v : StandardFarRegion.E3, ⟪x, v⟫_ℝ ^ 2 * (1 - θ) ≤ ‖x‖ ^ 2 * g.inner x v v) ∧
+    (hclose : metricDerivNorm 0 G (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s)
+      (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s) ((spherePoint : S2), (0 : ℝ)) ≤ θ) :
+    (∀ v : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3, ⟪x, v⟫_ℝ ^ 2 * (1 - θ) ≤ ‖x‖ ^ 2 * g.inner x v v) ∧
       g.inner x x x ≤ (1 + θ) * ‖x‖ ^ 2 := by
   have hx0 : 0 < ‖x‖ := transitionEnd_pos.trans_le hxT
   have hmf : mfderiv IC (𝓡 3) F ((spherePoint : S2), (0 : ℝ)) =
@@ -198,24 +196,24 @@ private theorem radial_bounds_of_pullback_close {s θ : ℝ} (hs : s < 1) (hθ :
     (hF _).trans ((StandardCap.initialPolarDiffeomorph_apply _ _ _).symm.trans (polar_center x))
   have hdF : mfderiv IC (𝓡 3) F ((spherePoint : S2), (0 : ℝ))
       ((0 : EuclideanSpace ℝ (Fin 2)), (1 : ℝ)) =
-        StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) := by
+        StandardCap.pointedInitialRotation x ((spherePoint : S2) : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) := by
     rw [hmf]
     exact polar_axial_mfderiv hx0
-  have hxw : x = ‖x‖ • StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) := by
+  have hxw : x = ‖x‖ • StandardCap.pointedInitialRotation x ((spherePoint : S2) : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) := by
     have h := polar_center x
     rw [StandardCap.initialPolarDiffeomorph_apply] at h
-    change (‖x‖ + 0) • StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) = x at h
+    change (‖x‖ + 0) • StandardCap.pointedInitialRotation x ((spherePoint : S2) : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) = x at h
     rw [add_zero] at h
     exact h.symm
-  have hsh1 : (shrinkingCylinderMetric (E := StandardFarRegion.E3) s).inner ((spherePoint : S2), (0 : ℝ))
+  have hsh1 : (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s).inner ((spherePoint : S2), (0 : ℝ))
       ((0 : EuclideanSpace ℝ (Fin 2)), (1 : ℝ)) ((0 : EuclideanSpace ℝ (Fin 2)), (1 : ℝ)) =
         1 := by
     erw [shrinkingCylinderMetric_inner hs]
-    change 2 * (1 - s) * (Geometry.roundMetric (E := StandardFarRegion.E3) (n := 2)).inner (spherePoint : S2) 0 0 +
+    change 2 * (1 - s) * (Geometry.roundMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) (n := 2)).inner (spherePoint : S2) 0 0 +
       1 * 1 = 1
     simp
   have hmetP : ∀ u : TangentSpace IC ((spherePoint : S2), (0 : ℝ)),
-      StandardCap.metric.inner x (StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3))
+      DifferentialGeometry.Geometry.Neck.metric.inner x (StandardCap.pointedInitialRotation x ((spherePoint : S2) : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3))
         (mfderiv IC (𝓡 3) (StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖)
           ((spherePoint : S2), (0 : ℝ)) u) = u.2 := by
     intro u
@@ -229,15 +227,15 @@ private theorem radial_bounds_of_pullback_close {s θ : ℝ} (hs : s < 1) (hθ :
       (Geometry.dIncl (spherePoint : S2) u.1) + 1 * u.2 = u.2
     simp
   have hmet : ∀ u : TangentSpace IC ((spherePoint : S2), (0 : ℝ)),
-      StandardCap.metric.inner x (StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3))
+      DifferentialGeometry.Geometry.Neck.metric.inner x (StandardCap.pointedInitialRotation x ((spherePoint : S2) : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3))
         (mfderiv IC (𝓡 3) F ((spherePoint : S2), (0 : ℝ)) u) = u.2 := by
     intro u
     rw [hmf]
     exact hmetP u
   exact radial_bounds_core hs hθ g hxw G F hsrc hPz0 _ hdF hsh1 hmet hG hclose
 
-private theorem spatialNeck_cast_map {g : SmoothRiemannianMetric (𝓡 3) StandardFarRegion.E3} {eps : ℝ}
-    {p q : StandardFarRegion.E3} (h : p = q) (nk : SpatialNeck g eps p) : (h ▸ nk).map = nk.map := by
+private theorem spatialNeck_cast_map {g : SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3} {eps : ℝ}
+    {p q : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3} (h : p = q) (nk : SpatialNeck g eps p) : (h ▸ nk).map = nk.map := by
   subst h
   rfl
 
@@ -245,40 +243,40 @@ private theorem scaled_pullback_cylinder_derivNorm_le
     {eps s B : ℝ} (hs0 : 0 ≤ s) (hs : s < 1)
     (G : SmoothRiemannianMetric IC (S2 × ℝ)) (A : Diffeomorph IC IC (S2 × ℝ) (S2 × ℝ) ∞)
     (j : ℕ) (z : bufferedCylinder eps)
-    (hbound : metricDerivNorm j G (shrinkingCylinderMetric (E := StandardFarRegion.E3) s)
-      (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) (A z.val) ≤ B) :
+    (hbound : metricDerivNorm j G (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s)
+      (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s) (A z.val) ≤ B) :
     metricDerivNorm j
       ((scaleMetric (1 - s)⁻¹ (inv_pos.mpr (sub_pos.mpr hs))
-        (Diffeomorph.pullbackMetricCross G A)).restrictOpen (bufferedCylinder eps))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G A)).restrictOpen (bufferedCylinder eps))
       ((scaleMetric (1 - s)⁻¹ (inv_pos.mpr (sub_pos.mpr hs))
-        (Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) A)).restrictOpen
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s) A)).restrictOpen
           (bufferedCylinder eps))
       ((scaleMetric (1 - s)⁻¹ (inv_pos.mpr (sub_pos.mpr hs))
-        (Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) A)).restrictOpen
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s) A)).restrictOpen
           (bufferedCylinder eps)) z ≤ B := by
-  rw [metricDerivNorm_restrictOpen,
-    CheegerGromovCompactness.metricDerivNorm_scale_all,
-    CheegerGromovCompactness.metricDerivNorm_pullbackCross]
+  rw [DerivativeNorm.Restriction.metricDerivNorm_restrictOpen,
+    Convergence.metricDerivNorm_scale_all,
+    Naturality.metricDerivNorm_pullbackCross]
   have hw : Real.sqrt ((1 - s)⁻¹⁻¹ ^ j) ≤ 1 := by
     rw [Real.sqrt_le_one, inv_inv]
     exact pow_le_one₀ (sub_pos.mpr hs).le (by linarith only [hs0])
-  have h0 : 0 ≤ metricDerivNorm j G (shrinkingCylinderMetric (E := StandardFarRegion.E3) s)
-      (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) (A z.val) := Real.sqrt_nonneg _
+  have h0 : 0 ≤ metricDerivNorm j G (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s)
+      (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s) (A z.val) := Real.sqrt_nonneg _
   exact (mul_le_mul_of_nonneg_right hw h0).trans
     (by simpa only [one_mul] using hbound)
 
 private theorem exists_spatialNeck_of_pullback_close
     {eps s : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (hs0 : 0 ≤ s) (hs : s < 1)
-    (g : SmoothRiemannianMetric (𝓡 3) StandardFarRegion.E3) (x : StandardFarRegion.E3)
-    (G : SmoothRiemannianMetric IC (S2 × ℝ)) (F : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) StandardFarRegion.E3 ∞)
+    (g : SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3)
+    (G : SmoothRiemannianMetric IC (S2 × ℝ)) (F : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3 ∞)
     (hF : ∀ z, F z = (‖x‖ + z.2) • StandardCap.pointedInitialRotation x z.1.val)
     (hKs : (univ : Set S2) ×ˢ Icc (-(eps⁻¹ + 1)) (eps⁻¹ + 1) ⊆ F.source)
     (hG : ∀ z ∈ (univ : Set S2) ×ˢ Icc (-(eps⁻¹ + 1)) (eps⁻¹ + 1),
       ∀ v w : TangentSpace IC z, G.inner z v w =
         g.inner (F z) (mfderiv IC (𝓡 3) F z v) (mfderiv IC (𝓡 3) F z w))
     (hclose : ∀ j ≤ ⌈eps⁻¹⌉₊, ∀ z ∈ (univ : Set S2) ×ˢ Icc (-(eps⁻¹ + 1)) (eps⁻¹ + 1),
-      metricDerivNorm j G (shrinkingCylinderMetric (E := StandardFarRegion.E3) s)
-        (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) z ≤ min (1 / 40000) (eps / 20000) / 2) :
+      metricDerivNorm j G (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s)
+        (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s) z ≤ min (1 / 40000) (eps / 20000) / 2) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : SpatialNeck g eps x,
       ∀ z : neckBuffer eps,
         nk.map z.val = (‖x‖ + c * z.val.2) • StandardCap.pointedInitialRotation x z.val.1 := by
@@ -307,7 +305,7 @@ private theorem exists_spatialNeck_of_pullback_close
     rw [hAapp]
     exact ⟨mem_univ _, (abs_le.mp hscaled).1, (abs_le.mp hscaled).2⟩
   have hsrc : ∀ z : bufferedCylinder eps, A z.val ∈ F.source := fun z => hKs (hmem z)
-  obtain ⟨Φ, hΦdef⟩ : ∃ Φ : bufferedCylinder eps → StandardFarRegion.E3, Φ = fun z => F (A z.val) := ⟨_, rfl⟩
+  obtain ⟨Φ, hΦdef⟩ : ∃ Φ : bufferedCylinder eps → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3, Φ = fun z => F (A z.val) := ⟨_, rfl⟩
   have hΦ_apply : ∀ z : bufferedCylinder eps,
       Φ z = (‖x‖ + Real.sqrt (1 - s) * z.val.2) • StandardCap.pointedInitialRotation x z.val.1 := by
     intro z
@@ -326,9 +324,9 @@ private theorem exists_spatialNeck_of_pullback_close
     have hAd : MDifferentiableAt IC IC A z.val := A.contMDiff.mdifferentiableAt (by simp)
     have hFA : MDifferentiableAt IC (𝓡 3) F (A z.val) := F.mdifferentiableAt (by simp) (hsrc z)
     have h1 := mfderiv_comp_apply (x := z) (f := (Subtype.val : bufferedCylinder eps → S2 × ℝ))
-      (g := (F : S2 × ℝ → StandardFarRegion.E3) ∘ A) (hFA.comp z.val hAd) hval v
+      (g := (F : S2 × ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) ∘ A) (hFA.comp z.val hAd) hval v
     rw [mfderiv_subtype_val_apply] at h1
-    rw [show Φ = ((F : S2 × ℝ → StandardFarRegion.E3) ∘ A) ∘ Subtype.val from hΦdef, h1]
+    rw [show Φ = ((F : S2 × ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) ∘ A) ∘ Subtype.val from hΦdef, h1]
     exact mfderiv_comp_apply z.val hFA hAd v
   have himm : ∀ z : bufferedCylinder eps, Injective (mfderiv IC (𝓡 3) Φ z) := by
     intro z v w hvw
@@ -352,20 +350,20 @@ private theorem exists_spatialNeck_of_pullback_close
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv Φ hsm himm
       (by simp)
   have hpull : pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric (1 - s)⁻¹ hq g) Φ hΦ hinj =
-      (scaleMetric (1 - s)⁻¹ hq (Diffeomorph.pullbackMetricCross G A)).restrictOpen
+      (scaleMetric (1 - s)⁻¹ hq (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G A)).restrictOpen
         (bufferedCylinder eps) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
     rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner, scaleMetric_inner, hd, hd]
     have e1 := hG (A z.val) (hmem z) (mfderiv IC IC A z.val v) (mfderiv IC IC A z.val w)
-    have e2 := Diffeomorph.pullbackMetricCross_inner G A z.val v w
+    have e2 := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner G A z.val v w
     have hΦz : Φ z = F (A z.val) := by rw [hΦdef]
-    change _ = (1 - s)⁻¹ * (Diffeomorph.pullbackMetricCross G A).inner z.val v w
+    change _ = (1 - s)⁻¹ * (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G A).inner z.val v w
     rw [hΦz]
     exact congrArg (fun r => (1 - s)⁻¹ * r) (e1.symm.trans e2.symm)
   have href : referenceMetric eps =
-      (scaleMetric (1 - s)⁻¹ hq (Diffeomorph.pullbackMetricCross
-        (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) A)).restrictOpen (bufferedCylinder eps) := by
+      (scaleMetric (1 - s)⁻¹ hq (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+        (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s) A)).restrictOpen (bufferedCylinder eps) := by
     rw [hA]
     exact congrArg (fun m => SmoothRiemannianMetric.restrictOpen m (bufferedCylinder eps))
       (scale_pullback_shrinkingCylinderMetric hs).symm
@@ -396,7 +394,7 @@ private theorem exists_spatialNeck_of_pullback_close
   obtain ⟨nk, _, hmap⟩ := d.toNormalizedNeck.exists_spatialNeck le_rfl hsmall le_rfl
   have hcenter : Φ (cylinderCenter eps heps) = x := by
     rw [hΦ_apply]
-    change (‖x‖ + Real.sqrt (1 - s) * 0) • StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) = x
+    change (‖x‖ + Real.sqrt (1 - s) * 0) • StandardCap.pointedInitialRotation x ((spherePoint : S2) : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) = x
     rw [mul_zero]
     have h := polar_center x
     rw [StandardCap.initialPolarDiffeomorph_apply] at h
@@ -408,11 +406,11 @@ private theorem exists_spatialNeck_of_pullback_close
 
 theorem StandardSolution.exists_far_radial_spatialNeck
     {eps Θ θ : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (hΘ : Θ < 1) (hθ : 0 < θ) :
-    ∃ D : ℝ, 0 < D ∧ ∀ (S : StandardSolution) (t : ℝ), t ∈ Icc 0 Θ → ∀ x : StandardFarRegion.E3, D ≤ ‖x‖ →
+    ∃ D : ℝ, 0 < D ∧ ∀ (S : StandardSolution) (t : ℝ), t ∈ Icc 0 Θ → ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3, D ≤ ‖x‖ →
       (∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : SpatialNeck (S.val.metric t) eps x,
         ∀ z : neckBuffer eps,
           nk.map z.val = (‖x‖ + c * z.val.2) • StandardCap.pointedInitialRotation x z.val.1) ∧
-      (∀ v : StandardFarRegion.E3, ⟪x, v⟫_ℝ ^ 2 * (1 - θ) ≤ ‖x‖ ^ 2 * (S.val.metric t).inner x v v) ∧
+      (∀ v : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3, ⟪x, v⟫_ℝ ^ 2 * (1 - θ) ≤ ‖x‖ ^ 2 * (S.val.metric t).inner x v v) ∧
       (S.val.metric t).inner x x x ≤ (1 + θ) * ‖x‖ ^ 2 := by
   by_contra hcon
   push Not at hcon
@@ -437,7 +435,7 @@ theorem StandardSolution.exists_far_radial_spatialNeck
     exists_standard_cylinder_metric_subsequence_at_tendsto_time hτ hτ1 (S ∘ φ) (x ∘ φ)
       (t ∘ φ) htime hlim hescape
   have hs1 : s < 1 := lt_of_le_of_lt hsI.2 hΘ
-  have hconv' := hconv.change_reference (shrinkingCylinderMetric (E := StandardFarRegion.E3) s)
+  have hconv' := hconv.change_reference (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s)
   have hK : IsCompact ((univ : Set S2) ×ˢ Icc (-(eps⁻¹ + 1)) (eps⁻¹ + 1)) :=
     isCompact_univ.prod isCompact_Icc
   have hθ' : 0 < min (min (1 / 40000 : ℝ) (eps / 20000) / 2) (min θ (1 / 2)) :=
@@ -455,10 +453,10 @@ theorem StandardSolution.exists_far_radial_spatialNeck
   have hsup := hn0 (max (max n0 n1) ⌈transitionEnd⌉₊) ((le_max_left _ _).trans (le_max_left _ _))
   set n := max (max n0 n1) ⌈transitionEnd⌉₊ with hndef
   have hpt : ∀ j ≤ ⌈eps⁻¹⌉₊, ∀ z ∈ (univ : Set S2) ×ˢ Icc (-(eps⁻¹ + 1)) (eps⁻¹ + 1),
-      metricDerivNorm j (G n) (shrinkingCylinderMetric (E := StandardFarRegion.E3) s)
-        (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) z ≤
+      metricDerivNorm j (G n) (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s)
+        (shrinkingCylinderMetric (E := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3) s) z ≤
           min (min (1 / 40000 : ℝ) (eps / 20000) / 2) (min θ (1 / 2)) :=
-    fun j hj z hz => (derivNorm_le_sup hK hj _ _ _ hz).trans hsup.le
+    fun j hj z hz => (Convergence.CovariantDerivative.derivNorm_le_sup hK hj _ _ _ hz).trans hsup.le
   set m := φ (ψ n) with hmdef
   have hmn : n ≤ m := (hψ.id_le n).trans (hφ.id_le (ψ n))
   have hxT : transitionEnd ≤ ‖x m‖ := by
@@ -479,7 +477,7 @@ theorem StandardSolution.exists_far_radial_spatialNeck
     (fun j hj z hz => (hpt j hj z hz).trans hθ'η)
   obtain ⟨hR1, hR2⟩ := radial_bounds_of_pullback_close hs1 hθ'1 ((S m).val.metric (t m)) hxT
     (G n) (F n) hFm (hKs hz0) (hGm _ hz0) (hpt 0 (Nat.zero_le _) _ hz0)
-  have hB : ∀ v : StandardFarRegion.E3, ⟪x m, v⟫_ℝ ^ 2 * (1 - θ) ≤
+  have hB : ∀ v : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFarRegion.E3, ⟪x m, v⟫_ℝ ^ 2 * (1 - θ) ≤
       ‖x m‖ ^ 2 * ((S m).val.metric (t m)).inner (x m) v v := by
     intro v
     refine le_trans ?_ (hR1 v)

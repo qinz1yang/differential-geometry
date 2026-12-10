@@ -56,9 +56,9 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Compactness.Metric
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -69,7 +69,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem exists_local_metric_time_lipschitz_before_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (p : M) :
     ∃ (U : Set M) (c : ℝ) (L : ℕ → ℝ), IsOpen U ∧ p ∈ U ∧
@@ -80,7 +80,7 @@ theorem exists_local_metric_time_lipschitz_before_terminal
   classical
   have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
   obtain ⟨V, d, C₀, hV, hpV, hVc, had, hdb, hcurv⟩ :=
-    exists_local_curvature_derivative_bounds_before_terminal S hS hab hslab hreg p
+    Estimates.Shi.exists_local_curvature_derivative_bounds_before_terminal S hS hab hslab hreg p
   obtain ⟨K₁, hK₁, hpK₁, hK₁V⟩ := exists_compact_between isCompact_singleton hV
     (Set.singleton_subset_iff.mpr hpV)
   obtain ⟨K₂, hK₂, hpK₂, hK₂₁⟩ := exists_compact_between isCompact_singleton
@@ -100,7 +100,7 @@ theorem exists_local_metric_time_lipschitz_before_terminal
     (fun t => S.metric t) hS.smoothMetric isCompact_Icc hcbslab (S.metric c) hK₁
   have hB2 : 1 ≤ B ^ 2 := by nlinarith
   have heq (t : ℝ) (ht : t ∈ Set.Ico c b) :
-      MetricUniformEquivalentOn (I := I) (interior K₁) (S.metric c)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) (interior K₁) (S.metric c)
         (S.metric t) (B ^ 2) := by
     refine ⟨hB2, ?_⟩
     intro x hx v
@@ -111,12 +111,12 @@ theorem exists_local_metric_time_lipschitz_before_terminal
   have hA0 (q : ℕ) : 0 ≤ A q := mul_nonneg (Real.sqrt_nonneg _) (le_max_right _ _)
   have hric (q : ℕ) (t : ℝ) (ht : t ∈ Set.Ico c b) (x : M) (hx : x ∈ interior K₁) :
       Real.sqrt (normSq0S (I := I) (S.metric t) x (2 + q)
-        (ricCovTower (I := I) (S.metric t) (S.metric t) q x)) ≤ A q := by
+        (Bounds.ricCovTower (I := I) (S.metric t) (S.metric t) q x)) ≤ A q := by
     calc
       _ ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + q) + 2) *
           normSq0S (I := I) (S.metric t) x (4 + q)
-            (nablaKRm04Field (I := I) S t q x)) :=
-        Real.sqrt_le_sqrt (ricTower_normSq_le S t q x)
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t q x)) :=
+        Real.sqrt_le_sqrt (DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le S t q x)
       _ = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + q) + 2)) *
           Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S q t x) := by
         rw [Real.sqrt_mul (by positivity)]
@@ -142,4 +142,4 @@ theorem exists_local_metric_time_lipschitz_before_terminal
     hK₂.of_isClosed_subset isClosed_closure hclosure, had.trans hdc, hcb, hL,
     fun q s hs t ht x hx => hLip q s hs t ht x (hclosure hx)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Compactness.Metric

@@ -41,19 +41,18 @@ import all Mathlib.Topology.Neighborhoods
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.Tensor.RSTensor
+namespace DifferentialGeometry.Geometry.Connection.MetricTrace
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Filter
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField Filter
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -73,11 +72,11 @@ def freezeTailSlots {s : ℕ}
     (fun b : Fin s => Y b y) q
 
 noncomputable def freezeTailField {s : ℕ}
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
     (Y : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 := by
   letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) 2
@@ -131,7 +130,7 @@ noncomputable def freezeTailField {s : ℕ}
           refine hYc.congr_of_eventuallyEq ?_
           filter_upwards with y
           simp [v, freezeTailSlots, metricTraceInput]
-    have hA := TensorMultilinear.contMDiffAt_section_apply
+    have hA := Multilinear.Bundle.contMDiffAt_section_apply
       (𝕜 := Real) (I := I) (M := M) (n := s + 2)
       (T := fun y : M => A y) (A.contMDiff x₀) v hv
     change ContMDiffAt I (modelWithCornersSelf ℝ ℝ) (∞ : WithTop ℕ∞)
@@ -197,7 +196,7 @@ noncomputable def freezeTailField {s : ℕ}
   rfl
 
 @[simp] theorem freezeTailField_apply {s : ℕ}
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
     (Y : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
@@ -215,7 +214,7 @@ noncomputable def freezeTailField {s : ℕ}
 private theorem tailFreezeNablaCovariantTensor {s : ℕ}
     [T2Space M] [IsManifold I 1 M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (Y : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -223,18 +222,18 @@ private theorem tailFreezeNablaCovariantTensor {s : ℕ}
     {x : M}
     (hYzero : ∀ b : Fin s, ((cov (fun p : M => Y b p) x) (X x)) = 0)
     (U V : TangentSpace I x) :
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov (freezeTailField (I := I) (M := M) A Y) x (vec3 (I := I) (X x) U V) =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (s + 2) cov A x
         (Fin.cons (X x) (metricTraceInput (I := I) U V (fun b : Fin s => Y b x))) := by
   classical
-  set B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  set B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 := freezeTailField (I := I) (M := M) A Y with hBdef
   obtain ⟨Usec, hUsec, hUcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x U
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x U
   obtain ⟨Vsec, hVsec, hVcov⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x V
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x V
   let V2 : Fin 2 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)
     | ⟨0, _⟩ => Usec
@@ -251,17 +250,17 @@ private theorem tailFreezeNablaCovariantTensor {s : ℕ}
     · rfl
     · refine Fin.cases ?_ (fun c => ?_) i <;> rfl
   have hBtot :=
-    totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 cov X B x (vec2 (I := I) U V)
   have hAtot :=
-    totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (s + 2) cov X A x
       (metricTraceInput (I := I) U V (fun b : Fin s => Y b x))
   have hBeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X V2 B x
   have hAeval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov X Vfull A x
   have hderiv :
       mvfderiv (I := I)
@@ -301,14 +300,14 @@ private theorem tailFreezeNablaCovariantTensor {s : ℕ}
     rw [hz]
     simp [metricTrace_tensor0S_update_zero]
   calc
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov B x (vec3 (I := I) (X x) U V)
         =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov X B x (vec2 (I := I) U V) := by
         simpa [metricTrace_finCons_vec2_eq_vec3 (I := I), hUsec, hVsec] using hBtot
     _ =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (s + 2) cov X A x
         (metricTraceInput (I := I) U V (fun b : Fin s => Y b x)) := by
         have hV2x :
@@ -322,7 +321,7 @@ private theorem tailFreezeNablaCovariantTensor {s : ℕ}
         rw [← hV2x, ← hVfullx]
         rw [hBeval, hAeval, hderiv, hBcorr, hAcorr]
     _ =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (s + 2) cov A x
         (Fin.cons (X x)
           (metricTraceInput (I := I) U V (fun b : Fin s => Y b x))) :=
@@ -350,7 +349,7 @@ private theorem metricTraceInput_coordFrame {s : ℕ} (x₀ y : M)
 private theorem metricTraceFirstTwoEvent {s : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
     (x₀ : M) (σ : Fin s -> CoordinateIdx (𝕜 := Real) E) :
     (fun y : M =>
@@ -359,7 +358,7 @@ private theorem metricTraceFirstTwoEvent {s : ℕ}
       fun y : M =>
         ∑ i : CoordinateIdx (𝕜 := Real) E,
           ∑ j : CoordinateIdx (𝕜 := Real) E,
-            inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
+            MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
                 (extChartAt I x₀ y) *
               A y (fun q : Fin (s + 2) =>
                 coordinateFrameAt (I := I) x₀ (traceFirstTwoIdx i j σ q) y) := by
@@ -370,12 +369,12 @@ private theorem metricTraceFirstTwoEvent {s : ℕ}
   let basis := coordinateFrameAtBasis (I := I) x₀ hy
   let gInv : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
     fun i j =>
-      inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
+      MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
         (extChartAt I x₀ y)
   rw [metricTraceFirstTwo0STensor_apply (I := I) g (A y)
     (fun c : Fin s => coordinateFrameAt (I := I) x₀ (σ c) y)]
   rw [metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis gInv
-    (gInvBasisAt (I := I) g x₀ hy) (A y)
+    (MetricCompatibility.gInvBasisAt (I := I) g x₀ hy) (A y)
     (fun c : Fin s => coordinateFrameAt (I := I) x₀ (σ c) y)]
   refine Finset.sum_congr rfl fun i _ => ?_
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -387,7 +386,7 @@ private theorem metricTraceFirstTwoEvent {s : ℕ}
 theorem metricTraceFirstTwoCoeff {s : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
     (x₀ : M) (σ : Fin s -> CoordinateIdx (𝕜 := Real) E) :
     ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
@@ -400,15 +399,15 @@ theorem metricTraceFirstTwoCoeff {s : ℕ}
         (fun y : M =>
           ∑ i : CoordinateIdx (𝕜 := Real) E,
             ∑ j : CoordinateIdx (𝕜 := Real) E,
-              inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
+              MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
                   (extChartAt I x₀ y) *
                 A y
                   (fun q : Fin (s + 2) =>
                     coordinateFrameAt (I := I) x₀ (traceFirstTwoIdx i j σ q) y))
         x₀ := by
     refine ContMDiffAt.sum fun i _ => ContMDiffAt.sum fun j _ => ?_
-    exact (gInvComp_contMDiffAt (I := I) g x₀ i j).mul
-      (DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
+    exact (MetricCompatibility.gInvComp_contMDiffAt (I := I) g x₀ i j).mul
+      (DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_eval_coordinateFrame_contMDiffAt
         (𝕜 := Real) (I := I) (M := M) A x₀ (traceFirstTwoIdx i j σ))
   exact hRhs.congr_of_eventuallyEq
     (metricTraceFirstTwoEvent (I := I) g A x₀ σ)
@@ -416,9 +415,9 @@ theorem metricTraceFirstTwoCoeff {s : ℕ}
 def metricTraceFirstTwoField {s : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2)) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s := by
   letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) s
@@ -471,7 +470,7 @@ def metricTraceFirstTwoField {s : ℕ}
 @[simp] theorem metricTraceFirstTwoField_apply {s : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
     (x : M) :
     metricTraceFirstTwoField (I := I) (M := M) g A x =
@@ -489,10 +488,10 @@ private theorem metricTraceFirstTwo0STensor_eq_pair_freeze {s : ℕ}
   let basis := coordinateFrameAtToBasis (I := I) x
   let gInv : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
     fun i j =>
-      inverseMetricFlatModelInChartComponent (I := I) g x i j (extChartAt I x x)
-  have hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv := by
+      MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j (extChartAt I x x)
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv := by
     simpa [basis, gInv] using
-      (inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) g x)
+      (MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) g x)
   rw [metricTraceFirstTwo0STensor_apply (I := I) g T tail]
   rw [metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis gInv hinv T tail]
   rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis gInv hinv
@@ -508,18 +507,18 @@ theorem nabla_metricTraceFirstTwo0S {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (X : TangentSpace I x) (tail : Fin s -> TangentSpace I x) :
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov (metricTraceFirstTwoField (I := I) (M := M) g A) x (Fin.cons X tail) =
       ∑ i : Idx, ∑ j : Idx,
         gInv i j *
-          totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (s + 2) cov A x
             (Fin.cons X (metricTraceInput (I := I) (basis i) (basis j) tail)) := by
   classical
@@ -527,16 +526,16 @@ theorem nabla_metricTraceFirstTwo0S {s : ℕ}
     ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
       (n := (⊤ : ℕ∞)) x X
   choose Vtail hVtailx hVtailcov using fun b : Fin s =>
-    TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x (tail b)
-  let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.exists_cov_zero_at_apply (I := I) cov x (tail b)
+  let B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 := freezeTailField (I := I) (M := M) A Vtail
   let traceB : M -> Real := fun y => metricTracePair0SAt (I := I) g (B y)
   have htot :=
-    totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) s cov Xsec (metricTraceFirstTwoField (I := I) (M := M) g A) x
       (fun b : Fin s => tail b)
   have heval :=
-    nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) cov Xsec Vtail
       (metricTraceFirstTwoField (I := I) (M := M) g A) x
   have hfun :
@@ -559,17 +558,17 @@ theorem nabla_metricTraceFirstTwo0S {s : ℕ}
   have hVtailx_fun : (fun a : Fin s => Vtail a x) = fun b : Fin s => tail b := by
     funext a; exact hVtailx a
   have hleft :
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           s cov (metricTraceFirstTwoField (I := I) (M := M) g A) x (Fin.cons X tail) =
         differential1FormFun (I := I) traceB x (fun _ : Fin 1 => X) := by
     have hconsX : Fin.cons (Xsec x) (fun b : Fin s => tail b) =
         (Fin.cons X tail : Fin (s + 1) -> TangentSpace I x) := by
       rw [hXsec]
     calc
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           s cov (metricTraceFirstTwoField (I := I) (M := M) g A) x (Fin.cons X tail)
           =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           s cov Xsec (metricTraceFirstTwoField (I := I) (M := M) g A) x
           (fun b : Fin s => tail b) := by
           rw [← hconsX]; exact htot
@@ -581,7 +580,7 @@ theorem nabla_metricTraceFirstTwo0S {s : ℕ}
       differential1FormFun (I := I) traceB x (fun _ : Fin 1 => X) =
         ∑ i : Idx, ∑ j : Idx,
           gInv i j *
-            totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
               2 cov B x (vec3 (I := I) X (basis i) (basis j)) := by
     simpa [traceB] using
       differential_metricTrace_eq_trace_totalNabla_inBasis (I := I) (M := M) cov g hmc B basis gInv hinv X
@@ -617,15 +616,15 @@ theorem metricTraceInput_apply {x : M} {s : ℕ} (X Y : TangentSpace I x)
 theorem metricTraceFirstTwoField_eq_sum {s : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
     (x : M) (tail : Fin s -> TangentSpace I x) :
     Tensor0SSpace.eval
         (metricTraceFirstTwoField (I := I) (M := M) g A x) tail =
       metricTrace0S2InBasis (I := I)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x)
-        (fun k l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-          DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x)
+        (fun k l : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+          DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
             (I := I) g x k l (extChartAt I x x))
         (A x) tail := by
   have hfield := metricTraceFirstTwoField_apply (I := I) (M := M) g A x
@@ -633,18 +632,18 @@ theorem metricTraceFirstTwoField_eq_sum {s : ℕ}
   change metricTraceFirstTwo0STensor (I := I) g (A x) tail = _
   rw [metricTraceFirstTwo0STensor_apply,
     metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x)
-      (fun k l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-        DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x)
+      (fun k l : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+        DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
           (I := I) g x k l (extChartAt I x x))
-      (inverseMetricFlatModelInChart_metricInverseInBasis_center
+      (MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
         (I := I) g x)
       (A x) tail]
 
 theorem metricTraceFirstTwoField_add {s : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2)) :
     metricTraceFirstTwoField (I := I) (M := M) g (A + B)
       = metricTraceFirstTwoField (I := I) (M := M) g A
@@ -675,7 +674,7 @@ theorem metricTraceFirstTwoField_add {s : ℕ}
 theorem metricTraceFirstTwoField_smul {s : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M) (c : Real)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2)) :
     metricTraceFirstTwoField (I := I) (M := M) g (c • A)
       = c • metricTraceFirstTwoField (I := I) (M := M) g A := by
@@ -704,14 +703,14 @@ theorem metricTraceFirstTwoField_domDomCongr {s s' : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M)
     (e : Fin (s + 2) ≃ Fin (s' + 2)) (e' : Fin s ≃ Fin s')
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
     (hcompat : forall (x : M) (X Y : TangentSpace I x)
         (tail : Fin s' -> TangentSpace I x),
       metricTraceInput (I := I) X Y tail ∘ e = metricTraceInput (I := I) X Y (tail ∘ e')) :
     metricTraceFirstTwoField (I := I) (M := M) g
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e A)
-      = Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e'
+        (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e A)
+      = Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e'
           (metricTraceFirstTwoField (I := I) (M := M) g A) := by
   classical
   let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s'
@@ -719,13 +718,13 @@ theorem metricTraceFirstTwoField_domDomCongr {s s' : ℕ}
   refine tensor0SSpace_ext (I := I) s' x fun tail => ?_
   change Tensor0SSpace.eval
       (metricTraceFirstTwoField (I := I) (M := M) g
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e A) x) tail =
+        (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e A) x) tail =
     Tensor0SSpace.eval
-      (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e'
+      (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e'
         (metricTraceFirstTwoField (I := I) (M := M) g A) x) tail
-  rw [Tensor0SField.domDomCongr_apply]
+  rw [Coordinates.Field.Tensor0SField.domDomCongr_apply]
   have hL := metricTraceFirstTwoField_eq_sum (I := I) (M := M) g
-    (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e A) x tail
+    (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e A) x tail
   have hR := metricTraceFirstTwoField_eq_sum (I := I) (M := M) g A x (tail ∘ e')
   rw [hL]
   change metricTrace0S2InBasis _ _ _ _ =
@@ -744,38 +743,38 @@ theorem metricTraceFirstTwoField_domDomCongr {s s' : ℕ}
 theorem metricTraceFirstTwoField_domDomCongr_frontExtendEquiv {s s' : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M) (e : Fin s ≃ Fin s')
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2)) :
     metricTraceFirstTwoField (I := I) (M := M) g
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-          (Tensor0SBundle.frontExtendEquiv (Tensor0SBundle.frontExtendEquiv e)) A)
-      = Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
+        (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+          (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Naturality.frontExtendEquiv e)) A)
+      = Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
           (metricTraceFirstTwoField (I := I) (M := M) g A) := by
   refine metricTraceFirstTwoField_domDomCongr (I := I) (M := M) g
-    (Tensor0SBundle.frontExtendEquiv (Tensor0SBundle.frontExtendEquiv e)) e A ?_
+    (TensorNabla.Naturality.frontExtendEquiv (TensorNabla.Naturality.frontExtendEquiv e)) e A ?_
   intro x X Y tail
   funext q
   refine Fin.cases ?_ (fun q1 => ?_) q
-  · simp only [Function.comp_apply, Tensor0SBundle.frontExtendEquiv_zero, metricTraceInput,
+  · simp only [Function.comp_apply, TensorNabla.Naturality.frontExtendEquiv_zero, metricTraceInput,
       Fin.cases_zero]
   · refine Fin.cases ?_ (fun r => ?_) q1
-    · simp only [Function.comp_apply, Tensor0SBundle.frontExtendEquiv_succ,
-        Tensor0SBundle.frontExtendEquiv_zero, metricTraceInput, Fin.cases_succ, Fin.cases_zero]
-    · simp only [Function.comp_apply, Tensor0SBundle.frontExtendEquiv_succ,
+    · simp only [Function.comp_apply, TensorNabla.Naturality.frontExtendEquiv_succ,
+        TensorNabla.Naturality.frontExtendEquiv_zero, metricTraceInput, Fin.cases_succ, Fin.cases_zero]
+    · simp only [Function.comp_apply, TensorNabla.Naturality.frontExtendEquiv_succ,
         metricTraceInput, Fin.cases_succ]
 
 theorem metricTraceFirstTwoField_product {k q : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (k + 2))
-    (B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (B : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) q)
     (h : k + 2 + q = k + q + 2) :
     metricTraceFirstTwoField (I := I) (M := M) g
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (finCongr h)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B))
-      = tensor0SFieldProduct (∞ : WithTop ℕ∞)
+        (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (finCongr h)
+          (Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B))
+      = Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
           (metricTraceFirstTwoField (I := I) (M := M) g A) B := by
   classical
   let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (k + q)
@@ -783,10 +782,10 @@ theorem metricTraceFirstTwoField_product {k q : ℕ}
   refine tensor0SSpace_ext (I := I) (k + q) x fun tail => ?_
   change Tensor0SSpace.eval
       (metricTraceFirstTwoField (I := I) (M := M) g
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (finCongr h)
-          (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B)) x) tail =
+        (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (finCongr h)
+          (Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B)) x) tail =
     Tensor0SSpace.eval
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞)
+      (Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
         (metricTraceFirstTwoField (I := I) (M := M) g A) B x) tail
   have fact1 : forall (X Y : TangentSpace I x),
       ((fun i_1 => metricTraceInput (I := I) X Y tail ((finCongr h) i_1)) ∘ Fin.castAdd q)
@@ -821,13 +820,13 @@ theorem metricTraceFirstTwoField_product {k q : ℕ}
     apply Fin.ext
     simp only [Fin.val_natAdd]
     omega
-  rw [metricTraceFirstTwoField_eq_sum, Tensor0SField.domDomCongr_apply]
+  rw [metricTraceFirstTwoField_eq_sum, Coordinates.Field.Tensor0SField.domDomCongr_apply]
   change metricTrace0S2InBasis _ _
       (Tensor0SSpace.domDomCongr
-        ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) x) (finCongr h)) tail =
-    tensor0SFieldProduct (∞ : WithTop ℕ∞)
+        ((Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) x) (finCongr h)) tail =
+    Coordinates.tensor0SFieldProduct (∞ : WithTop ℕ∞)
       (metricTraceFirstTwoField (I := I) (M := M) g A) B x tail
-  rw [tensor0SField_product_apply]
+  rw [TensorNabla.Tensor0S.Algebra.tensor0SField_product_apply]
   change metricTrace0S2InBasis _ _ _ _ =
     Tensor0SSpace.eval
         (metricTraceFirstTwoField (I := I) (M := M) g A x)
@@ -839,7 +838,7 @@ theorem metricTraceFirstTwoField_product {k q : ℕ}
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Tensor0SSpace.domDomCongr_apply, tensor0SField_product_apply, fact1, fact2]
+  rw [Tensor0SSpace.domDomCongr_apply, TensorNabla.Tensor0S.Algebra.tensor0SField_product_apply, fact1, fact2]
   rw [Tensor0SSpace.eval_eq]
   ring
 
@@ -847,7 +846,7 @@ theorem metricTraceFirstTwoField_zero {s : ℕ}
     [IsManifold I 1 M]
     (g : SmoothRiemannianMetric I M) :
     metricTraceFirstTwoField (I := I) (M := M) g
-        (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (0 : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (n := (∞ : WithTop ℕ∞)) (s + 2))
       = 0 := by
   classical
@@ -976,36 +975,36 @@ theorem nablaRealizes_metricTraceFirstTwo {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2))
-    (nablaA : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (nablaA : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2 + 1))
-    (hnablaA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hnablaA : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + 2) cov A nablaA) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov (metricTraceFirstTwoField (I := I) (M := M) g A)
       (metricTraceFirstTwoField (I := I) (M := M) g
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle s) nablaA)) := by
+        (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle s) nablaA)) := by
   classical
   intro X x slots
-  set basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
+  set basis := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
     with hbasis
-  set gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
-    (fun k l => DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+  set gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+    (fun k l => DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
       (I := I) g x k l (extChartAt I x x)) with hgInv
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv :=
-    inverseMetricFlatModelInChart_metricInverseInBasis_center
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv :=
+    MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
       (I := I) g x
   change Tensor0SSpace.eval
       (metricTraceFirstTwoField (I := I) (M := M) g
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle s) nablaA) x)
+        (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle s) nablaA) x)
         (Fin.cons (X x) slots) = _
-  rw [← totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  rw [← TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov X (metricTraceFirstTwoField (I := I) (M := M) g A) x slots,
     nabla_metricTraceFirstTwo0S (I := I) (M := M) cov g hmc A basis gInv hinv (X x) slots]
   rw [metricTraceFirstTwoField_eq_sum (I := I) (M := M) g
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle s) nablaA) x
+        (Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle s) nablaA) x
         (Fin.cons (X x) slots)]
   rw [← hbasis, ← hgInv]
   unfold metricTrace0S2InBasis
@@ -1014,7 +1013,7 @@ theorem nablaRealizes_metricTraceFirstTwo {s : ℕ}
   change Tensor0SSpace.eval
     (Tensor0SSpace.domDomCongr (nablaA x) (traceNablaShuffle s)) _ = _
   rw [Tensor0SSpace.eval_domDomCongr,
-    totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + 2) cov X A x (metricTraceInput (I := I) (basis i) (basis j) slots),
     ← hnablaA X x (metricTraceInput (I := I) (basis i) (basis j) slots)]
   exact congrArg _ (traceNablaShuffle_metricTraceInput (I := I) (basis i) (basis j) (X x) slots)
@@ -1025,14 +1024,14 @@ theorem metricTraceFirstTwoField_apply_orthonormal_basis
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
       g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (q + 2))
     (tail : Fin q -> TangentSpace I x) :
     metricTraceFirstTwoField (I := I) (M := M) g A x tail =
       ∑ i : Fin n,
         A x (metricTraceInput (I := I) (basis i) (basis i) tail) := by
   classical
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis horth
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis horth
   rw [metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
     metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis
       (fun i j => if i = j then (1 : Real) else 0) hinv]
@@ -1042,4 +1041,4 @@ theorem metricTraceFirstTwoField_apply_orthonormal_basis
 
 end
 
-end DifferentialGeometry.Tensor.RSTensor
+end DifferentialGeometry.Geometry.Connection.MetricTrace

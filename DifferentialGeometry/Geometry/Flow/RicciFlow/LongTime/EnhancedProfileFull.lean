@@ -9,11 +9,10 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 open Set
 open scoped Manifold ContDiff ENNReal NNReal
 
@@ -21,45 +20,45 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def FrontierCollarSupplyFull {P : OrientedThreeStage.{u}} {g : P.Metric}
+def FrontierCollarSupplyFull {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) : Prop :=
   ∀ (s : RegularSlice F.observation) (pp : CutoffParameters),
     pp.delta = q.delta → pp.neckRadius = q.neckRadius →
     pp.fixed = q.fixed → pp.recenterConstant = q.recenterConstant →
-    StandardCap.transitionEnd + 3 < pp.modelRadius → pp.modelAccuracy ≤ 3 / 4 →
+    DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < pp.modelRadius → pp.modelAccuracy ≤ 3 / 4 →
     4 ≤ pp.modelOrder →
     ∀ (i : Fin (sliceHistoryR F s).eventCount)
       (R : GeometricCutoffRecord (sliceHistoryR F s).toHistory i pp),
       (∀ b, linkedCanonicalWindow (R.static b)) →
       ∀ y ∈ frontier (range ((sliceHistoryR F s).toHistory.event i).oldOutput),
         ∃ (b : ((sliceHistoryR F s).toHistory.event i).RetainedBoundaryIndex)
-          (c : neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
+          (c : StaticCap.neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
             (R.static b).inclusion ((R.static b).witness.retained c) = y
 
-theorem frontierCollarSupply_of_full {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem frontierCollarSupply_of_full {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (h : FrontierCollarSupplyFull F q) : FrontierCollarSupply F q :=
   ⟨3 / 4, 0, by norm_num, fun s _ pp j R hd hn hf hr hacc hord hrad hlink =>
     h s pp hd hn hf hr hrad hacc hord j R hlink⟩
 
-def StrongCanonicalSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
+def StrongCanonicalSupply {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ρ : ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
   ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
     ∀ x : s.stage.Carrier,
     ∀ hR : (ρ s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
-    ∃ W : SpatialCanonicalWitness s.metric ε C1 C2 x,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric ε C1 C2 x,
       W.capTubeHasNeckChart ε ∧
-      ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
+      ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
         ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
-          (S : SolutionFamily (I := ThreeModel) (M := U)),
-          IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+          (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
+          IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
               (sub_le_self _ (inv_nonneg.mpr
                 (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric s.time = s.metric.restrictOpen U ∧
-          Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+          Nonempty (StrongNeck S (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
               (sub_le_self _ (inv_nonneg.mpr
                 (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ε ⟨x, hxU⟩ s.time)
 
-theorem strongCanonicalSupply_of_backwardTrace {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem strongCanonicalSupply_of_backwardTrace {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}
     (h : strongCanonicalSupply F ρ ε C1 C2) : StrongCanonicalSupply F ρ ε C1 C2 := by
   obtain ⟨T, hT⟩ := h
@@ -79,7 +78,7 @@ theorem heps_of_coneEpsilon {ε : ℝ} (h : ConeEpsilonSupply ε) :
 
 section Profile
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 def hasFrontierCollarFull (Hp : AnalyticSurgeryProfile F δ) : Prop :=
@@ -89,7 +88,7 @@ def StrongCanonical (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   StrongCanonicalSupply F Hp.parameters.neckRadius Hp.epsilon Hp.C1 Hp.C2
 
 def CapWindowClause (Hp : AnalyticSurgeryProfile F δ) : Prop :=
-  ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
+  ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
     ∀ s : RegularSlice F.observation, Tc ≤ s.time → ∀ T₀ : ℝ, Tc ≤ T₀ → T₀ ≤ s.time →
     ∀ (pp : CutoffParameters)
       (records : ∀ i : Fin (sliceHistoryR F s).eventCount,
@@ -103,7 +102,7 @@ def CapWindowClause (Hp : AnalyticSurgeryProfile F δ) : Prop :=
     ∀ (j : Fin (sliceHistoryR F s).eventCount)
       (hj : T₀ - θ ≤ (sliceHistoryR F s).time j.succ)
       (b : ((sliceHistoryR F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
-      ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
+      ∃ x : StaticCap.standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
         ((records j hj).static b).window x =
           ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z)
 
@@ -122,17 +121,17 @@ def EnhancedFieldsFull (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) : Pr
 
 end Profile
 
-structure EnhancedSurgeryProfileFull {P : OrientedThreeStage.{u}} {g : P.Metric}
+structure EnhancedSurgeryProfileFull {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) extends EnhancedSurgeryProfile F δ where
   frontier_collar_full : hasFrontierCollarFull toAnalyticSurgeryProfile
 
-def hasEnhancedAdmissibilityFull {P : OrientedThreeStage.{u}} {g : P.Metric}
+def hasEnhancedAdmissibilityFull {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=
   Nonempty (EnhancedSurgeryProfileFull F δ)
 
 section API
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem hasEnhancedAdmissibility_of_full (h : hasEnhancedAdmissibilityFull F δ) :
@@ -175,16 +174,16 @@ theorem EnhancedSurgeryProfileFull.heps (E : EnhancedSurgeryProfileFull F δ) :
 
 end API
 
-def enhancedSurgeryFullExistence (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+def enhancedSurgeryFullExistence (P : ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
     AntitoneOn δ (Ici 0) ∧
     (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
     hasEnhancedAdmissibilityFull F δ
 
 def enhancedSurgeryFullExistenceStatement.{v} : Prop :=
-  ∀ (P : OrientedThreeStage.{v}) (g : P.Metric), enhancedSurgeryFullExistence P g
+  ∀ (P : ThreeManifold.EventData.OrientedThreeStage.{v}) (g : P.Metric), enhancedSurgeryFullExistence P g
 
-theorem a12EnhancedConclusion_of_full {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem a12EnhancedConclusion_of_full {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (h : enhancedSurgeryFullExistence P g) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧

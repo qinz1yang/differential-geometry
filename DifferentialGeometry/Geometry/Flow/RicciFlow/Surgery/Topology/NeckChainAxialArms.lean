@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckAmbientDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRays
 import all Mathlib.Data.Nat.Find
 
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
+
 public section
 
 noncomputable section
@@ -24,21 +26,19 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}
-    {S : SolutionFamily (I := ThreeSpaceModel) (M := M)} {eps L D t : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.exists_minimizingArms_of_strongNeckNecklace {J : Analysis.TimeInterval.RealTimeInterval}
+    {S : SolutionBasic.SolutionFamily (I := CapCore.ThreeSpaceModel) (M := M)} {eps L D t : ℝ}
     (hg : RiemannianMetricComplete (S.metric t)) (hL : 0 < L) (hLeps : L < eps⁻¹)
     (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, StrongNeck S J eps (c k) t) {i₀ m : ℕ}
     (hi₀ : i₀ ≤ m) (hstep : ∀ k < m, c (k + 1) = (nk k).map ((nk k).center, L))
@@ -61,7 +61,8 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exi
 
 end DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -83,18 +84,18 @@ theorem exists_strongNeck_threshold_of_neckNecklace
           Disjoint ((nk (k + 1)).map '' (Set.univ ×ˢ ({0} : Set ℝ)))
             (connectedComponentIn ((nk k).map '' (Set.univ ×ˢ ({0} : Set ℝ)))ᶜ (c i))) →
         D ≤ Real.sqrt (G.flow.scalar t (c i₀)) *
-          Geometry.Metric.metricDistance (G.flow.metric t) (c i₀) (c 0) →
+          DifferentialGeometry.Geometry.Neck.metricDistance (G.flow.metric t) (c i₀) (c 0) →
         D ≤ Real.sqrt (G.flow.scalar t (c i₀)) *
-          Geometry.Metric.metricDistance (G.flow.metric t) (c i₀) (c m) →
+          DifferentialGeometry.Geometry.Neck.metricDistance (G.flow.metric t) (c i₀) (c m) →
         t < s → Q₀ ≤ G.flow.scalar t (c i₀) →
         a ≤ t - theta / G.flow.scalar t (c i₀) →
-        Perelman.PhiAlmostNonnegative G.flow
+        RicciFlow.Perelman.PhiAlmostNonnegative G.flow
           (Set.Icc (t - theta / G.flow.scalar t (c i₀)) t) Phi →
-        (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-          (B : Perelman.FlowMetricBall G.flow τ),
+        (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+          (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t (c i₀) ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        Nonempty (StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) delta (c i₀) t) := by
+        Nonempty (StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) delta (c i₀) t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_minimizing_arms.{u} hdelta hdelta1 Real.pi_div_two_pos
       hkappa hrho hPhi
@@ -125,7 +126,7 @@ theorem exists_strongNeck_threshold_of_neckNecklace
       nlinarith
     linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 section LocalNeckChainAxialArmsMerge
 
 noncomputable section
@@ -134,18 +135,17 @@ open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.mul_metricDistance_ge_of_neckChain {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.mul_metricDistance_ge_of_neckChain {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps L : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹)
     (c : ℕ → M) (nk : ∀ k, SpatialNeck g eps (c k)) {x : M} {i n : ℕ} (hin : i < n)
     (hstep : ∀ k, i ≤ k → k < n → c (k + 1) = (nk k).map ((nk k).center, L))
@@ -154,17 +154,17 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.mul_metricDistance_ge_of_neckC
       Disjoint ((nk (k + 1)).map '' (univ ×ˢ ({0} : Set ℝ)))
         (connectedComponentIn ((nk k).map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ (c i))) :
     (Real.sqrt (1 - eps) * L - 14) * ((n - i : ℕ) : ℝ) / 2 ≤
-      Real.sqrt (metricScalarAt g x) * Geometry.Metric.metricDistance g (c i) (c n) := by
+      Real.sqrt (metricScalarAt g x) * DifferentialGeometry.Geometry.Neck.metricDistance g (c i) (c n) := by
   set A := Real.sqrt (1 - eps) * L - 14 with hA
   set sQ := Real.sqrt (metricScalarAt g x) with hsQdef
   have hsQ0 : 0 ≤ sQ := Real.sqrt_nonneg _
-  have hd0 : 0 ≤ Geometry.Metric.metricDistance g (c i) (c n) := ENNReal.toReal_nonneg
+  have hd0 : 0 ≤ DifferentialGeometry.Geometry.Neck.metricDistance g (c i) (c n) := ENNReal.toReal_nonneg
   rcases lt_or_ge A 0 with hAneg | hApos
   · have : A * ((n - i : ℕ) : ℝ) / 2 ≤ 0 :=
       div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hAneg.le (by positivity))
         (by norm_num)
     exact this.trans (mul_nonneg hsQ0 hd0)
-  let ell' : ℕ → ℝ := fun k => Geometry.Metric.metricDistance g (c k) (c (k + 1))
+  let ell' : ℕ → ℝ := fun k => DifferentialGeometry.Geometry.Neck.metricDistance g (c k) (c (k + 1))
   let e : ℕ → ℝ := fun k => 7 / Real.sqrt (metricScalarAt g (c k))
   have he : ∀ k, 0 ≤ e k := fun k => div_nonneg (by norm_num) (Real.sqrt_nonneg _)
   have hstepb : ∀ k, i ≤ k → k < n → riemannianEDistOf g (c k) (c (k + 1)) ≠ ⊤ ∧
@@ -213,12 +213,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.mul_metricDistance_ge_of_neckC
   rw [Finset.sum_const, Nat.card_Ico, nsmul_eq_mul, ← Finset.mul_sum, Finset.sum_sub_distrib,
     ← Finset.mul_sum] at hsum
   have hmono : sQ * (∑ j ∈ Finset.Ico i n, ell' j - 2 * ∑ j ∈ Finset.Ico i n, e j) ≤
-      sQ * Geometry.Metric.metricDistance g (c i) (c n) :=
+      sQ * DifferentialGeometry.Geometry.Neck.metricDistance g (c i) (c n) :=
     mul_le_mul_of_nonneg_left (by linarith) hsQ0
   have hcast : ((n - i : ℕ) : ℝ) * (A / 2) = A * ((n - i : ℕ) : ℝ) / 2 := by ring
   linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_minimizingArms_of_localNeckChain {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.exists_minimizingArms_of_localNeckChain {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps L D : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹)
     (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, SpatialNeck g eps (c k)) {m : ℕ}
     (hstep : ∀ k < 2 * m, c (k + 1) = (nk k).map ((nk k).center, L))
@@ -233,7 +233,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_minimizingArms_of_local
       (∀ j, Real.sqrt (metricScalarAt g (c m)) * ell j ∈ Icc D (2 * D)) ∧
       Real.arccos (9 / 2 * (14 / (Real.sqrt (1 - eps) * L)) - 1) ≤
         comparisonAngle (ell 0) (ell 1)
-          (Geometry.Metric.metricDistance g ((arms 0).point (ell 0)) ((arms 1).point (ell 1))) := by
+          (DifferentialGeometry.Geometry.Neck.metricDistance g ((arms 0).point (ell 0)) ((arms 1).point (ell 1))) := by
   have hD : 0 < D := by linarith
   have hm : 0 < m := by
     rcases Nat.eq_zero_or_pos m with h | h
@@ -248,18 +248,18 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_minimizingArms_of_local
     (fun k _ hk => (hscalar k (by omega)).2) (fun k hk1 hk2 => hsep 0 k hk1 (by omega))
   rw [show 2 * m - m = m by omega] at hhigh
   rw [Nat.sub_zero] at hlow
-  have hcomm : Geometry.Metric.metricDistance g (c 0) (c m) = Geometry.Metric.metricDistance g (c m) (c 0) := by
-    unfold Geometry.Metric.metricDistance
+  have hcomm : DifferentialGeometry.Geometry.Neck.metricDistance g (c 0) (c m) = DifferentialGeometry.Geometry.Neck.metricDistance g (c m) (c 0) := by
+    unfold DifferentialGeometry.Geometry.Neck.metricDistance
     rw [DifferentialGeometry.riemannianEDistOf_comm]
   rw [hcomm] at hlow
   exact Geometry.Neck.exists_minimizingArms_of_neckNecklace hg hL hLeps hLD c nk (i₀ := m) (m := 2 * m)
     (by omega) hstep (fun k hk => (hscalar k hk).1) hsep (by linarith) (by linarith)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -282,13 +282,13 @@ theorem exists_strongNeck_threshold_of_localNeckChain
             (connectedComponentIn ((nk k).map '' (Set.univ ×ˢ ({0} : Set ℝ)))ᶜ (c i))) →
         t < s → Q₀ ≤ G.flow.scalar t (c m) →
         a ≤ t - theta / G.flow.scalar t (c m) →
-        Perelman.PhiAlmostNonnegative G.flow
+        RicciFlow.Perelman.PhiAlmostNonnegative G.flow
           (Set.Icc (t - theta / G.flow.scalar t (c m)) t) Phi →
-        (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-          (B : Perelman.FlowMetricBall G.flow τ),
+        (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+          (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t (c m) ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        Nonempty (StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) delta (c m) t) := by
+        Nonempty (StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) delta (c m) t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_minimizing_arms.{u} hdelta hdelta1 Real.pi_div_two_pos
       hkappa hrho hPhi
@@ -320,6 +320,6 @@ theorem exists_strongNeck_threshold_of_localNeckChain
       nlinarith
     linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 end
 end LocalNeckChainAxialArmsMerge

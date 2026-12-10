@@ -17,11 +17,11 @@ open DifferentialGeometry (SmoothRiemannianMetric)
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,12 +30,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 noncomputable def liftedMetric (g : SmoothRiemannianMetric I M) :
     SmoothRiemannianMetric I
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) where
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) where
   inner x' := g.inner (proj x')
   symm x' v w := g.symm (proj x') v w
   pos x' v hv := g.pos (proj x') v hv
@@ -44,25 +44,25 @@ noncomputable def liftedMetric (g : SmoothRiemannianMetric I M) :
 
 @[reducible] noncomputable def ucPseudoEMetricSpace
     (g : SmoothRiemannianMetric I
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M))
+        (DifferentialGeometry.Topology.Covering.UniversalCover M))
     [RegularSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)] :
+      (DifferentialGeometry.Topology.Covering.UniversalCover M)] :
     PseudoEMetricSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :=
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) :=
   letI : RiemannianBundle
-      (fun (x : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) ↦
+      (fun (x : DifferentialGeometry.Topology.Covering.UniversalCover M) ↦
         TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   letI : IsContinuousRiemannianBundle E
-      (fun (x : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) ↦
+      (fun (x : DifferentialGeometry.Topology.Covering.UniversalCover M) ↦
         TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
   PseudoEMetricSpace.ofRiemannianMetric I _
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 end

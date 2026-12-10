@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 local notation "HP" => {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}
 local notation "HR" => {t : ℝ // 0 ≤ t}
@@ -53,4 +53,4 @@ theorem halfPlaneNestedIso_apply_base {Z : Type*} [MetricSpace Z] (a : HP) (z : 
     WithLp.toLp 2 ((⟨a.1 1, a.2⟩ : HR), z)) = _
   rw [sub_self]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

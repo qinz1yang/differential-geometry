@@ -21,12 +21,10 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.ODE.Flow
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
 universe u uE uH
 
@@ -37,12 +35,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem lRegularizedJacobianCLM_cont
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x0 : M)
     (K : Set Real) (alpha : Real → M) (a : Real → E)
     (halpha : Continuous (fun z : {s : Real // s ∈ K} ↦ alpha z))
@@ -128,7 +126,7 @@ private theorem lRegularizedJacobianCLM_cont
     trivFromE (I := I) x0 (b z) Z.2
   let Wv : Fin (Module.finrank Real E) →
       ((z : P) → TangentSpace I (b z)) := fun j z ↦
-    trivFromE (I := I) x0 (b z) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
+    trivFromE (I := I) x0 (b z) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)
   have hAsec : Continuous (fun z : P ↦
       (TotalSpace.mk' E (b z) (A z) : TangentBundle I M)) := by
     simpa only [A] using hsec (fun z ↦ a z) (by simpa only [P] using ha)
@@ -140,7 +138,7 @@ private theorem lRegularizedJacobianCLM_cont
     simpa only [Pv] using hsec (fun _ ↦ Z.2) continuous_const
   have hWsec (j : Fin (Module.finrank Real E)) : Continuous (fun z : P ↦
       (TotalSpace.mk' E (b z) (Wv j z) : TangentBundle I M)) := by
-    simpa only [Wv] using hsec (fun _ ↦ DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) continuous_const
+    simpa only [Wv] using hsec (fun _ ↦ DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j) continuous_const
   have hRm (Z : E × E) (j : Fin (Module.finrank Real E)) :
       Continuous (fun z : P ↦ S.rm04 (tau z) (b z)
         (vec4 (Yv Z z) (A z) (A z) (Wv j z))) := by
@@ -174,7 +172,7 @@ private theorem lRegularizedJacobianCLM_cont
           fin_cases i
           · with_unfolding_all exact (hPsec Z)
           · with_unfolding_all exact (hWsec j))
-    simpa only [SolutionFamily.ricci_apply] using h
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply] using h
   have hCov (Z : E × E) (j : Fin (Module.finrank Real E)) :
       Continuous (fun z : P ↦
         lRegularizedJacobiCov S T z (b z) (Yv Z z) (A z) (Pv Z z) (Wv j z)) := by
@@ -250,7 +248,7 @@ private theorem lRegularizedJacobianCLM_cont
   have hInv (i j : Fin (Module.finrank Real E)) :
       Continuous (fun z : P ↦
         chartInvGramMatrix (I := I) (S.metric (tau z)) x0 (b z) i j) := by
-    have hraw := MetricFamilySmoothOn.chartInvGramOnE_continuousOn
+    have hraw := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_continuousOn
       (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ ht ↦ ht) x0 i j
     have hcomp := hraw.comp_continuous (htau.prodMk hu)
@@ -267,7 +265,7 @@ private theorem lRegularizedJacobianCLM_cont
           (∑ j : Fin (Module.finrank Real E),
             chartInvGramMatrix (I := I) (S.metric (tau z)) x0 (b z) i j *
               lRegularizedJacobiCov S T z (b z) (Yv Z z) (A z) (Pv Z z) (Wv j z)) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) := by
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) := by
       refine continuous_finsetSum _ (fun i _ ↦ ?_)
       refine (continuous_finsetSum _ (fun j _ ↦
         (hInv i j).mul (hCov Z j))).smul continuous_const
@@ -280,35 +278,35 @@ private theorem lRegularizedJacobianCLM_cont
         (trivFromE (I := I) x0 x (a z))
         (trivFromE (I := I) x0 x Z.2)
     change trivToE (I := I) x0 (b z)
-        (metricSharp (I := I) (S.metric (tau z)) (b z) (cv (b z))) = _
+        (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) (S.metric (tau z)) (b z) (cv (b z))) = _
     have hsharp := trivToE_metricSharp (I := I)
       (S.metric (tau z)) x0 cv (hbase z)
     with_unfolding_all exact hsharp
   have haCoord (i : Fin (Module.finrank Real E)) :
       Continuous (fun z : P ↦
-        Geometry.Riemannian.Geodesic.chartCoord (E := E) i (a z)) := by
-    exact (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.continuous).comp
+        DifferentialGeometry.Geometry.Geodesic.Equation.chartCoord (E := E) i (a z)) := by
+    exact (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.continuous).comp
       (by simpa only [P] using ha)
   have hGamma (i j k : Fin (Module.finrank Real E)) :
-      Continuous (fun z : P ↦ chartChristoffel (I := I)
+      Continuous (fun z : P ↦ ChartBridge.Christoffel.chartChristoffel (I := I)
         (S.metric (tau z)) x0 i j k (u z)) := by
-    have hraw := MetricFamilySmoothOn.chartChristoffelOnE_continuousOn
+    have hraw := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffelOnE_continuousOn
       (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ ht ↦ ht) D.regular_isOpen.uniqueDiffOn x0 i j k
     have hcomp := hraw.comp_continuous (htau.prodMk hu)
       (fun z ↦ ⟨hreg z z.2, hu_mem z⟩)
     have hfun :
-        (fun p : Real × E ↦ chartChristoffel (I := I)
+        (fun p : Real × E ↦ ChartBridge.Christoffel.chartChristoffel (I := I)
           (S.metric p.1) x0 i j k p.2) ∘ (fun z : P ↦ (tau z, u z)) =
-        (fun z : P ↦ chartChristoffel (I := I)
+        (fun z : P ↦ ChartBridge.Christoffel.chartChristoffel (I := I)
           (S.metric (tau z)) x0 i j k (u z)) := by
       rfl
     rw [hfun] at hcomp
     exact hcomp
   have hGApp (w : E) : Continuous (fun z : P ↦
-      Geometry.Riemannian.Geodesic.chartChristoffelContraction (I := I)
+      DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction (I := I)
         (S.metric (tau z)) x0 (a z) w (u z)) := by
-    unfold Geometry.Riemannian.Geodesic.chartChristoffelContraction
+    unfold DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction
     refine continuous_finsetSum _ (fun k _ ↦ ?_)
     refine (continuous_finsetSum _ (fun i _ ↦
       continuous_finsetSum _ (fun j _ ↦ ?_))).smul continuous_const
@@ -318,10 +316,10 @@ private theorem lRegularizedJacobianCLM_cont
     rw [show (fun z : P ↦
         lRegularizedJacobiCLM S T z x0 (b z) (A z) (a z) (u z) Z) =
       fun z : P ↦
-        (Z.2 - Geometry.Riemannian.Geodesic.chartChristoffelContraction
+        (Z.2 - DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction
             (I := I) (S.metric (tau z)) x0 (a z) Z.1 (u z),
           lRegularizedForceChart S T z x0 (b z) (A z) Z -
-            Geometry.Riemannian.Geodesic.chartChristoffelContraction
+            DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction
               (I := I) (S.metric (tau z)) x0 (a z) Z.2 (u z)) by
         funext z
         simpa only [tau] using
@@ -330,17 +328,17 @@ private theorem lRegularizedJacobianCLM_cont
       ((hForce Z).sub (hGApp Z.2))
   rw [continuous_iff_continuousAt]
   intro z
-  refine DifferentialGeometry.Tensor.Tensor0SInnerSectionContinuity.continuousAt_clm_of_basis_continuousAt
+  refine DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.continuousAt_clm_of_basis_continuousAt
       (v := Module.finBasis Real (E × E)) ?_
   intro i
   exact (hEval (Module.finBasis Real (E × E) i)).continuousAt
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lRegularizedJacobi_unique
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real)
     {alpha : Real → M} {Y Y' : ∀ s, TangentSpace I (alpha s)}
     {J : Set Real} {s0 : Real}
@@ -348,7 +346,7 @@ theorem lRegularizedJacobi_unique
     (hreg : ∀ s ∈ J, T - s ^ 2 ∈ D.regular)
     (hvel : ∀ s ∈ J, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hY : IsLRegularizedJacobi S T alpha Y J)
     (hY' : IsLRegularizedJacobi S T alpha Y' J)
     (h0 : Y s0 = Y' s0)
@@ -357,7 +355,7 @@ theorem lRegularizedJacobi_unique
     Set.EqOn Y Y' J := by
   classical
   let A : ∀ s, TangentSpace I (alpha s) := fun s ↦
-    lVelocity (I := I) alpha s
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s
   let P : ∀ s, TangentSpace I (alpha s) := fun s ↦
     covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha Y s
   let P' : ∀ s, TangentSpace I (alpha s) := fun s ↦
@@ -384,18 +382,18 @@ theorem lRegularizedJacobi_unique
     · exact (hV s hs).2.2.1
   have hza : ContinuousOn za J := by
     apply ContinuousOn.prodMk
-    · apply sectionAlongCurve_continuousOn_totalSpace (I := I) alpha Y halpha
+    · apply ParallelTransport.Derivative.sectionAlongCurve_continuousOn_totalSpace (I := I) alpha Y halpha
       intro s hs
       exact (hY s hs).2.1
-    · apply sectionAlongCurve_continuousOn_totalSpace (I := I) alpha P halpha
+    · apply ParallelTransport.Derivative.sectionAlongCurve_continuousOn_totalSpace (I := I) alpha P halpha
       intro s hs
       simpa only [P] using hPgerm Y hY s hs
   have hzb : ContinuousOn zb J := by
     apply ContinuousOn.prodMk
-    · apply sectionAlongCurve_continuousOn_totalSpace (I := I) alpha Y' halpha
+    · apply ParallelTransport.Derivative.sectionAlongCurve_continuousOn_totalSpace (I := I) alpha Y' halpha
       intro s hs
       exact (hY' s hs).2.1
-    · apply sectionAlongCurve_continuousOn_totalSpace (I := I) alpha P' halpha
+    · apply ParallelTransport.Derivative.sectionAlongCurve_continuousOn_totalSpace (I := I) alpha P' halpha
       intro s hs
       simpa only [P'] using hPgerm Y' hY' s hs
   have hUopen : IsOpen U := by
@@ -426,7 +424,7 @@ theorem lRegularizedJacobi_unique
     have halphaI : ContinuousOn alpha (Ioo c d) := halpha.mono hsubJ
     have haI : ContinuousOn a (Ioo c d) := by
       intro r hr
-      exact (chartRep_base_diff (I := I) alpha A r x0
+      exact (ParallelTransport.Derivative.chartRep_base_diff (I := I) alpha A r x0
         (hY r (hsubJ hr)).1 (hsrc r hr)
         (by simpa only [A] using hvel r (hsubJ hr))).continuousAt.continuousWithinAt
     have hC : ContinuousOn C (Ioo c d) := by
@@ -532,12 +530,12 @@ theorem lRegularizedJacobi_unique
   intro s hs
   exact TotalSpace.mk_inj.mp (congrArg Prod.fst (hsub hs).1)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem covDerivAlong_lRegularizedJacobiField_ne_zero
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (Z V : TangentSpace I x) {c : Real}
     (hcpos : 0 < c) (hc : c ∈ lRegularizedDomain S D T x Z)
@@ -561,7 +559,7 @@ theorem covDerivAlong_lRegularizedJacobiField_ne_zero
   let z : E := Z
   have hvel : ∀ s ∈ J, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s := by
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s := by
     intro s hs
     have hpair : ContMDiffAt 𝓘(Real, Real)
         (𝓘(Real, E).prod 𝓘(Real, Real)) ∞
@@ -570,7 +568,7 @@ theorem covDerivAlong_lRegularizedJacobiField_ne_zero
     have hcurve : ContMDiffAt 𝓘(Real, Real) I ∞
         (lRegularizedCurve S D T x Z) s := by
       with_unfolding_all exact (lRegularizedCurve_smooth S hS T x hs).comp s hpair
-    simpa only [alpha, lVelocity] using
+    simpa only [alpha, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
       velocity_rep_diffAt (I := I) (lRegularizedCurve S D T x Z) s
         hcurve
   have hY : IsLRegularizedJacobi S T alpha Y J := by
@@ -583,7 +581,7 @@ theorem covDerivAlong_lRegularizedJacobiField_ne_zero
     (hY c hcJ).2.1
   have hnegdiff : DifferentiableAt Real
       (chartRepAt (I := I) alpha (fun r ↦ (-1 : Real) • Y r) c) c := by
-    rw [chartRepAt_smul]
+    rw [ParallelTransport.Derivative.chartRepAt_smul]
     exact hYdiff.const_smul (-1 : Real)
   have hDsub : covDerivAlong (I := I) g alpha
       (fun r ↦ Y r - Y r) c = 0 := by
@@ -591,9 +589,9 @@ theorem covDerivAlong_lRegularizedJacobiField_ne_zero
       (fun r ↦ Y r + (-1 : Real) • Y r) by
         funext r
         module]
-    rw [covDerivAlong_add (I := I) g alpha Y
+    rw [ParallelTransport.Derivative.covDerivAlong_add (I := I) g alpha Y
       (fun r ↦ (-1 : Real) • Y r) c hYdiff hnegdiff,
-      covDerivAlong_smul]
+      ParallelTransport.Derivative.covDerivAlong_smul]
     module
   have hfieldc : Y c = Y c - Y c := by
     dsimp only [Y]
@@ -617,14 +615,14 @@ theorem covDerivAlong_lRegularizedJacobiField_ne_zero
   have hDEq : covDerivAlong (I := I) g0 alpha Y 0 =
       covDerivAlong (I := I) g0 alpha
         (fun r ↦ (0 : TangentSpace I (alpha r))) 0 :=
-    covDerivAlong_congr_of_eventuallyEq (I := I) g0 alpha hEv
+    ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g0 alpha hEv
   have hDzero : covDerivAlong (I := I) g0 alpha
       (fun r ↦ (0 : TangentSpace I (alpha r))) 0 = 0 := by
     rw [show (fun r ↦ (0 : TangentSpace I (alpha r))) =
       (fun r ↦ (0 : Real) • Y r) by
         funext r
         simp]
-    rw [covDerivAlong_smul]
+    rw [ParallelTransport.Derivative.covDerivAlong_smul]
     simp
   have hDY0 : covDerivAlong (I := I) g0 alpha Y 0 = 0 :=
     hDEq.trans hDzero

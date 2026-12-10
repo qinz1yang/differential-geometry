@@ -7,12 +7,12 @@ public import Mathlib.Topology.UniformSpace.Uniformizable
 
 noncomputable section
 
-open MeasureTheory Set Filter Topology Bundle Manifold Function DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold Function DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration
+
+namespace Chart.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -21,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-local instance TensorPullback.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance _root_.DifferentialGeometry.Analysis.Integration.Measure.Chart.TensorPullback.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" =>
@@ -84,9 +84,9 @@ theorem tensorTrivProjPushedNormSq_continuousOn_chartTarget
         (chartTargetEuclid (I := I) (M := M) α)
         ((chartAt H α).source) := by
       intro y hy
-      exact symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
+      exact Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
     have hcont :=
-      continuousOn_symm_toEuclideanSymm (I := I) (M := M) (α := α)
+      Integration.Measure.Chart.continuousOn_symm_toEuclideanSymm (I := I) (M := M) (α := α)
     exact hS.comp hcont hmaps
   refine ContinuousOn.congr hcomp ?_
   intro y hy
@@ -131,7 +131,7 @@ theorem tensorTrivProjPushedNormSq_hasCompactSupport
   classical
   set u : M → ℝ := fun x => ‖TensorRSSpace.toModel (S x)‖ ^ 2 with hu_def
   obtain ⟨hcompact_image, hsub_target⟩ :=
-    image_extChartAt_tsupport_compact_subset_target
+    Integration.Measure.Chart.image_extChartAt_tsupport_compact_subset_target
       (I := I) (M := M) (u := u) (α := α) hS_support
   set K : Set EuclN := toEuclidean '' ((extChartAt I α) '' (tsupport u)) with hK_def
   have hK_compact : IsCompact K :=
@@ -150,7 +150,7 @@ omit [IsManifold I ∞ M] in
 private lemma chartTargetEuclid_measurableSet'
     (α : M) :
     MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-  chartTargetEuclid_measurableSet (I := I) (M := M) α
+  Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α
 
 theorem tensorTrivProjPushedNormSq_measurable
     (r s : ℕ) (α : M)
@@ -167,7 +167,7 @@ theorem tensorTrivProjPushedNormSq_measurable
           (fun _ : E => α)) y) := by
     refine ContinuousOn.measurable_piecewise
       (continuousOn_extChartAt_symm (I := I) α) continuousOn_const ?_
-    exact DifferentialGeometry.Integral.Measure.measurableSet_extChartAt_target
+    exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.measurableSet_extChartAt_target
       (I := I) (M := M) α
   have hu_pull :
       Measurable (fun y : E =>
@@ -207,7 +207,7 @@ theorem tensorTrivProjPushedNormSq_measurable
         have hpre :
             chartTargetEuclid (I := I) (M := M) α =
               (toEuclidean (E := E)).symm ⁻¹' (extChartAt I α).target :=
-          chartTargetEuclid_eq_preimage_symm (I := I) (M := M) (α := α)
+          Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M) (α := α)
         rw [hpre] at hy; exact hy
       rw [Set.piecewise_eq_of_mem _ _ _ hy_target]
     · rw [tensorTrivProjPushedNormSq_apply_of_notMem
@@ -244,14 +244,14 @@ theorem tensorTrivProjPushedNormSq_integrableOn
       (I := I) (M := M) r s α S hS_cont
   set u : M → ℝ := fun x => ‖TensorRSSpace.toModel (S x)‖ ^ 2 with hu_def
   obtain ⟨hK_compact_image, _hK_sub_target⟩ :=
-    image_extChartAt_tsupport_compact_subset_target
+    Integration.Measure.Chart.image_extChartAt_tsupport_compact_subset_target
       (I := I) (M := M) (u := u) (α := α) hS_support
   set K : Set EuclN := toEuclidean '' ((extChartAt I α) '' (tsupport u)) with hK_def
   have hK_compact : IsCompact K :=
     hK_compact_image.image (toEuclidean (E := E)).continuous
   have hK_sub :
       K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
+    Integration.Measure.Chart.image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
       (I := I) (M := M) (u := u) (α := α) hS_support
   have hcont_K :
       ContinuousOn (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S) K :=
@@ -282,8 +282,8 @@ theorem tensorTrivProjPushedNormSq_integrableOn
     exact hint_K.integrable_indicator hK_compact.measurableSet
   exact hf_integrable.integrableOn
 
-end Measure
-end Integral
-end DifferentialGeometry
+end Chart.Measure
+
+end DifferentialGeometry.Analysis.Integration
 
 end

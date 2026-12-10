@@ -13,9 +13,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -151,15 +151,15 @@ private theorem phaseFlow_trajectory_eq (X : ℝ → (p : M) → TangentSpace I 
       (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M)))
     (χ : ℝ → ℝ) (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ)
     {r : ℝ} (hr : 0 < r) {a b : ℝ} {γ : ℝ → ContinuousFreeLoop M}
-    (hvelIci : ∀ t ∈ Ico a b, ∀ z : Surgery.Topology.Circle,
+    (hvelIci : ∀ t ∈ Ico a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) (Ici t) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z))))
-    (hvelIic : ∀ t ∈ Ioc a b, ∀ z : Surgery.Topology.Circle,
+    (hvelIic : ∀ t ∈ Ioc a b, ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γ s z) (Iic t) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t z))))
     {τ u : ℝ} (hτ : τ ∈ Icc a b) (hτu : τ + u ∈ Icc a b) (hu : 0 ≤ u)
     (hur : u < r) (hχ1 : ∀ s : ℝ, s ∈ Ioo (τ - r) (τ + r) → χ s = 1)
-    (z : Surgery.Topology.Circle) :
+    (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     (phaseFlow (I := I) X hX χ hχ hχc u (τ, γ τ z)).2 = γ (τ + u) z := by
   rcases eq_or_lt_of_le hu with h0 | hpos
   · subst h0
@@ -628,4 +628,4 @@ theorem rfs_csf_boundary_isotopy_of_velocityExtension (a b : ℝ)
       rw [hc]
       rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

@@ -12,17 +12,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -407,8 +405,8 @@ theorem edge_graph_unlisted_block
           (mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x w) = 0 := by
   have h0 := edgeModelComponent_eq_zero_of_not_listed L Z i sgn c t hl
   have hval : globalBlockMap L Z x t = 0 := by
-    change blockMap (blockRadius L Z) (blockCutoff L Z) (blockCoord L Z) x t = 0
-    rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
+    change DifferentialGeometry.Geometry.Metric.blockMap (blockRadius L Z) (blockCutoff L Z) (blockCoord L Z) x t = 0
+    rw [DifferentialGeometry.Geometry.Metric.blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
     rfl
   have hder : mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y t) x w = 0 :=
     DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply_eq_zero_of_notMem_tsupport (R := blockRadius L Z) (η := blockCoord L Z)

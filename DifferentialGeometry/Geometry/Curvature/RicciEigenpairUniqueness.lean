@@ -7,7 +7,7 @@ public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Analysis.LinearAlgebra
 
 namespace DifferentialGeometry.Geometry.Curvature
 

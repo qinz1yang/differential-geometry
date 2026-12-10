@@ -13,10 +13,10 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Operator (gradientFun inner_gradientFun)
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Geodesic
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -252,14 +252,14 @@ private theorem exists_nonzero_minimizing_bigon_of_loop
     let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
       fun z w =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z w
     (∀ x y q : E, ‖x‖ ≤ a → ‖y‖ ≤ a →
       Real.sqrt (gExt.inner x q q) ≤ L →
-      intrinsicGeodesic gExt hExt x q 1 = y →
-      ∀ t ∈ Icc (0 : ℝ) 1, ‖intrinsicGeodesic gExt hExt x q t‖ ≤ a) →
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x q 1 = y →
+      ∀ t ∈ Icc (0 : ℝ) 1, ‖Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x q t‖ ≤ a) →
     let F : E × E → E := fun z =>
-      expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+      Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
     let ell : E × E → Real := fun z =>
       Real.sqrt (gExt.inner z.1 z.2 z.2)
     let total : E × E × E → Real := fun z =>
@@ -298,47 +298,47 @@ private theorem exists_nonzero_minimizing_bigon_of_loop
   let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
     fun z w =>
-      tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := 𝓘(Real, E)) gExt z w
   intro hcore
   let F : E × E → E := fun z =>
-    expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+    Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
   let ell : E × E → Real := fun z =>
     Real.sqrt (gExt.inner z.1 z.2 z.2)
   let total : E × E × E → Real := fun z =>
     ell (z.1, z.2.1) + ell (z.1, z.2.2)
   intro z₀ hmin htotalLt x₀ q₀ hx₀ hqL hqne hloop htot
   let γ : Real → E :=
-    intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₀ q₀
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₀ q₀
   let m : E := γ (1 / 2)
   let w : E :=
     mfderiv 𝓘(Real, Real) 𝓘(Real, E) γ (1 / 2) (1 : Real)
   have hγ0 : γ 0 = x₀ :=
-    intrinsicGeodesic_zero
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero
       (I := 𝓘(Real, E)) gExt hExt x₀ q₀
   have hγ1 : γ 1 = x₀ := by
     dsimp only [γ]
     with_unfolding_all
-      change expMapIntrinsic (I := 𝓘(Real, E))
+      change Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E))
         gExt hExt x₀ q₀ = x₀
       exact hloop
   have hm : ‖m‖ ≤ a := by
     exact hcore x₀ x₀ q₀ hx₀ hx₀ hqL hγ1 (1 / 2) (by constructor <;> norm_num)
   have hcont :
       (fun s : Real => γ (s + 1 / 2)) =
-        intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt m w := by
+        Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt m w := by
     simpa only [γ, m, w] using
-      intrinsicGeodesic_continuation
+      Exponential.intrinsicGeodesic_continuation
         (I := 𝓘(Real, E)) gExt hExt x₀ q₀ (1 / 2)
   have hplus : F (m, (1 / 2 : Real) • w) = x₀ := by
     change
-      intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt
         m ((1 / 2 : Real) • w) 1 = x₀
     have hscale :
-        intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt
+        Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt
             m ((1 / 2 : Real) • w) 1 =
-          intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt m w (1 / 2) :=
-      intrinsicGeodesic_smul
+          Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt m w (1 / 2) :=
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic_smul
         (I := 𝓘(Real, E)) gExt hExt m w (1 / 2)
     rw [hscale]
     rw [← congrFun hcont (1 / 2)]
@@ -346,13 +346,13 @@ private theorem exists_nonzero_minimizing_bigon_of_loop
     exact hγ1
   have hminus : F (m, (-1 / 2 : Real) • w) = x₀ := by
     change
-      intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt
         m ((-1 / 2 : Real) • w) 1 = x₀
     have hscale :
-        intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt
+        Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt
             m ((-1 / 2 : Real) • w) 1 =
-          intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt m w (-1 / 2) :=
-      intrinsicGeodesic_smul
+          Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt m w (-1 / 2) :=
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic_smul
         (I := 𝓘(Real, E)) gExt hExt m w (-1 / 2)
     rw [hscale]
     rw [← congrFun hcont (-1 / 2)]
@@ -361,7 +361,7 @@ private theorem exists_nonzero_minimizing_bigon_of_loop
   have hspeed :
       gExt.inner m w w = gExt.inner x₀ q₀ q₀ := by
     with_unfolding_all
-      exact intrinsicGeodesic_speedSq_eq
+      exact Exponential.intrinsicGeodesic_speedSq_eq
         (I := 𝓘(Real, E)) gExt hExt x₀ q₀ (1 / 2)
   have hellPlus :
       ell (m, (1 / 2 : Real) • w) =
@@ -372,7 +372,7 @@ private theorem exists_nonzero_minimizing_bigon_of_loop
             (gExt.inner m ((1 / 2 : Real) • w)
               ((1 / 2 : Real) • w)) =
           (1 / 2 : Real) * Real.sqrt (gExt.inner m w w) :=
-      sqrt_gInner_smul_self
+      Exponential.sqrt_gInner_smul_self
         (I := 𝓘(Real, E)) gExt m (by norm_num) w
     rw [hscale, hspeed]
   have hellMinus :
@@ -386,7 +386,7 @@ private theorem exists_nonzero_minimizing_bigon_of_loop
             (gExt.inner m ((1 / 2 : Real) • (-w))
               ((1 / 2 : Real) • (-w))) =
           (1 / 2 : Real) * Real.sqrt (gExt.inner m (-w) (-w)) :=
-      sqrt_gInner_smul_self
+      Exponential.sqrt_gInner_smul_self
         (I := 𝓘(Real, E)) gExt m (by norm_num) (-w)
     have hneg : gExt.inner m (-w) (-w) = gExt.inner m w w := by
       have h :=
@@ -399,7 +399,7 @@ private theorem exists_nonzero_minimizing_bigon_of_loop
         _ = gExt.inner m w w := by norm_num
     rw [hscale, hneg, hspeed]
   have hwne : w ≠ 0 := by
-    have hvelne := intrinsicGeo_velocity_ne
+    have hvelne := Exponential.intrinsicGeo_velocity_ne
       (I := 𝓘(Real, E)) gExt hExt x₀ q₀ hqne (1 / 2)
     intro hw
     apply hvelne
@@ -503,17 +503,17 @@ private theorem branch_radius_reverse_derivative
     let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
       fun z w =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z w
-    ∀ (x u v : E) (Br : ExponentialInverseBranch gExt hExt x),
+    ∀ (x u v : E) (Br : Exponential.Inverse.Branch.ExponentialInverseBranch gExt hExt x),
       v ∈ Br.hom.source → v ≠ 0 →
-      expMapIntrinsic gExt hExt x u = expMapIntrinsic gExt hExt x v →
+      Exponential.Intrinsic.Geodesic.expMapIntrinsic gExt hExt x u = Exponential.Intrinsic.Geodesic.expMapIntrinsic gExt hExt x v →
       HasDerivAt
-        (fun s : ℝ => branchRadius gExt Br (intrinsicGeodesic gExt hExt x u (1 - s)))
-        (gExt.inner (intrinsicGeodesic gExt hExt x u 1)
+        (fun s : ℝ => Exponential.Inverse.branchRadius gExt Br (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x u (1 - s)))
+        (gExt.inner (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x u 1)
           ((Real.sqrt (gExt.inner x v v))⁻¹ •
-            mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (intrinsicGeodesic gExt hExt x v) 1 (1 : ℝ))
-          (-mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (intrinsicGeodesic gExt hExt x u) 1 (1 : ℝ))) 0 := by
+            mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x v) 1 (1 : ℝ))
+          (-mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x u) 1 (1 : ℝ))) 0 := by
   dsimp only
   let : RiemannianBundle
       (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
@@ -536,24 +536,24 @@ private theorem branch_radius_reverse_derivative
   let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
     fun z w =>
-      tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := 𝓘(Real, E)) gExt z w
   intro x₀ u₀ v₀ Br hvSource hzv huvEnd
-  let y₀ : E := expMapIntrinsic gExt hExt x₀ u₀
+  let y₀ : E := Exponential.Intrinsic.Geodesic.expMapIntrinsic gExt hExt x₀ u₀
   let lv : ℝ := Real.sqrt (gExt.inner x₀ v₀ v₀)
-  let γu : ℝ → E := intrinsicGeodesic gExt hExt x₀ u₀
+  let γu : ℝ → E := Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x₀ u₀
   let U : E := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γu 1 (1 : ℝ)
   let V : E := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-    (intrinsicGeodesic gExt hExt x₀ v₀) 1 (1 : ℝ)
+    (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x₀ v₀) 1 (1 : ℝ)
   have hγu1 : γu 1 = y₀ := rfl
-  have hyvExp : y₀ = expMapIntrinsic gExt hExt x₀ v₀ := huvEnd
+  have hyvExp : y₀ = Exponential.Intrinsic.Geodesic.expMapIntrinsic gExt hExt x₀ v₀ := huvEnd
   have hvPos : 0 < gExt.inner x₀ v₀ v₀ :=
     gExt.pos x₀ v₀ hzv
   have hbrDiff :
       MDifferentiableAt 𝓘(Real, E) 𝓘(Real, Real)
-        (branchRadius (I := 𝓘(Real, E)) gExt Br) y₀ := by
+        (Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br) y₀ := by
     rw [hyvExp]
-    exact branchRadius_diff
+    exact Exponential.Inverse.branchRadius_diff
       (I := 𝓘(Real, E)) Br hvSource hvPos
   let η : Real → E := fun s => γu (1 - s)
   have hη0 : η 0 = y₀ := by
@@ -561,7 +561,7 @@ private theorem branch_radius_reverse_derivative
   have hηInf :
       ContMDiff 𝓘(Real, Real) 𝓘(Real, E) ∞ η := by
     convert
-      (intrinsicGeodesic_contMDiff
+      (Exponential.Intrinsic.Geodesic.intrinsicGeodesic_contMDiff
         (I := 𝓘(Real, E)) gExt hExt x₀ u₀).comp
           (contMDiff_const.sub contMDiff_id) using 1
     all_goals rfl
@@ -571,9 +571,9 @@ private theorem branch_radius_reverse_derivative
   have hηVelocity :
       mfderiv 𝓘(Real, Real) 𝓘(Real, E) η 0 (1 : Real) = -U := by
     have h :=
-      curveVelocity_comp_affine
+      Connection.ParallelTransport.curveVelocity_comp_affine
         (I := 𝓘(Real, E)) γu (-1) 1 0
-          ((intrinsicGeodesic_contMDiff
+          ((Exponential.Intrinsic.Geodesic.intrinsicGeodesic_contMDiff
             (I := 𝓘(Real, E)) gExt hExt x₀ u₀).contMDiffAt
               |>.mdifferentiableAt (by simp))
     have hfun :
@@ -586,28 +586,28 @@ private theorem branch_radius_reverse_derivative
     have harg : (-1 : Real) * 0 + 1 = 1 := by norm_num
     rw [harg] at h
     with_unfolding_all
-      change Variation.curveVelocity (I := 𝓘(Real, E))
+      change Connection.ParallelTransport.curveVelocity (I := 𝓘(Real, E))
         (fun s : Real => γu ((-1 : Real) * s + 1)) 0 =
-          -Variation.curveVelocity (I := 𝓘(Real, E)) γu 1
+          -Connection.ParallelTransport.curveVelocity (I := 𝓘(Real, E)) γu 1
     rw [neg_one_smul (R := Real)] at h
     with_unfolding_all
       exact h
   have hgrad :
       gradientFun (I := 𝓘(Real, E)) gExt
-          (branchRadius (I := 𝓘(Real, E)) gExt Br) y₀ =
+          (Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br) y₀ =
         lv⁻¹ • V := by
     rw [hyvExp]
-    convert grad_branchRadius
+    convert Exponential.Inverse.grad_branchRadius
       (I := 𝓘(Real, E)) Br hvSource hvPos using 1
     rfl
   have hbrDeriv :
       HasDerivAt
         (fun s : Real =>
-          branchRadius (I := 𝓘(Real, E)) gExt Br (η s))
+          Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br (η s))
         (gExt.inner y₀ (lv⁻¹ • V) (-U)) 0 := by
     have hbrDiffη :
         MDifferentiableAt 𝓘(Real, E) 𝓘(Real, Real)
-          (branchRadius (I := 𝓘(Real, E)) gExt Br) (η 0) := by
+          (Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br) (η 0) := by
       rw [hη0]
       exact hbrDiff
     have hηVelocityOne :
@@ -618,19 +618,19 @@ private theorem branch_radius_reverse_derivative
     have hraw :=
       DifferentialGeometry.Analysis.Calculus.hasDerivAt_comp_mfderiv_along
         𝓘(Real, E)
-        (branchRadius (I := 𝓘(Real, E)) gExt Br) η 0
+        (Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br) η 0
         hbrDiffη hηDiff
     refine hraw.congr_deriv ?_
-    change mvfderiv 𝓘(Real, E) (branchRadius gExt Br) (η 0)
+    change mvfderiv 𝓘(Real, E) (Exponential.Inverse.branchRadius gExt Br) (η 0)
       (mfderiv 𝓘(Real, Real) 𝓘(Real, E) η 0
         (DifferentialGeometry.Analysis.Calculus.realTangentOne 0)) = _
     rw [hηVelocityOne]
     calc
-      _ = gExt.inner (η 0) (gradientFun gExt (branchRadius gExt Br) (η 0)) (-U) :=
-        (inner_gradientFun (I := 𝓘(Real, E)) gExt (branchRadius gExt Br) (η 0) (-U)).symm
+      _ = gExt.inner (η 0) (gradientFun gExt (Exponential.Inverse.branchRadius gExt Br) (η 0)) (-U) :=
+        (inner_gradientFun (I := 𝓘(Real, E)) gExt (Exponential.Inverse.branchRadius gExt Br) (η 0) (-U)).symm
       _ = gExt.inner y₀ (lv⁻¹ • V) (-U) := by
         exact (congrArg (fun y : E =>
-          gExt.inner y (gradientFun gExt (branchRadius gExt Br) y) (-U)) hη0).trans
+          gExt.inner y (gradientFun gExt (Exponential.Inverse.branchRadius gExt Br) y) (-U)) hη0).trans
             (congrArg (fun w => gExt.inner y₀ w (-U)) hgrad)
   exact hbrDeriv
 
@@ -658,22 +658,22 @@ private theorem eventual_competing_bigon
     let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
       fun z w =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z w
     let F : E × E → E := fun z =>
-      expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+      Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
     let ell : E × E → Real := fun z =>
       Real.sqrt (gExt.inner z.1 z.2 z.2)
     ∀ (z : E × E × E) (hz : z ∈ shortBigons F ell a L)
       (hzv : z.2.2 ≠ 0)
       (hzvLt : ell (z.1, z.2.2) < L),
       (∀ t ∈ Icc (0 : ℝ) 1,
-        ‖intrinsicGeodesic gExt hExt z.1 z.2.1 t‖ ≤ a) →
-      ∀ (Br : ExponentialInverseBranch gExt hExt z.1),
+        ‖Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z.1 z.2.1 t‖ ≤ a) →
+      ∀ (Br : Exponential.Inverse.Branch.ExponentialInverseBranch gExt hExt z.1),
         z.2.2 ∈ Br.hom.source →
         ∀ᶠ s in 𝓝[>] (0 : ℝ),
           (z.1, (1 - s) • z.2.1,
-            Br.inv (intrinsicGeodesic gExt hExt z.1 z.2.1 (1 - s))) ∈ shortBigons F ell a L := by
+            Br.inv (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z.1 z.2.1 (1 - s))) ∈ shortBigons F ell a L := by
   dsimp only
   let : RiemannianBundle
       (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
@@ -696,10 +696,10 @@ private theorem eventual_competing_bigon
   let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
     fun z w =>
-      tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := 𝓘(Real, E)) gExt z w
   let F : E × E → E := fun z =>
-    expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+    Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
   let ell : E × E → Real := fun z =>
     Real.sqrt (gExt.inner z.1 z.2 z.2)
   intro z hz hzv hzvLt hcore Br hvSource
@@ -710,7 +710,7 @@ private theorem eventual_competing_bigon
   let lu : Real := ell (x₀, u₀)
   let lv : Real := ell (x₀, v₀)
   let γu : Real → E :=
-    intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₀ u₀
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₀ u₀
   have hx₀ : ‖x₀‖ ≤ a := hz.1
   have huvEnd : F (x₀, u₀) = F (x₀, v₀) := hz.2.2.1
   have huLe : lu ≤ L := hz.2.2.2.1
@@ -719,7 +719,7 @@ private theorem eventual_competing_bigon
     rfl
   have hyvExp :
       y₀ =
-        expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt x₀ v₀ := by
+        Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt x₀ v₀ := by
     simpa only [y₀, F] using huvEnd
   have hyDom : y₀ ∈ Br.dom := by
     have hyHom : y₀ = Br.hom v₀ :=
@@ -730,19 +730,19 @@ private theorem eventual_competing_bigon
     rw [hyvExp]
     exact Br.left_inv hvSource
   have hbrY :
-      branchRadius (I := 𝓘(Real, E)) gExt Br y₀ = lv := by
+      Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br y₀ = lv := by
     rw [hyvExp]
     simpa only [lv, ell] using
-      branchRadius_exp (I := 𝓘(Real, E)) Br hvSource
+      Exponential.Inverse.branchRadius_exp (I := 𝓘(Real, E)) Br hvSource
   have hvPos : 0 < gExt.inner x₀ v₀ v₀ := gExt.pos x₀ v₀ hzv
   have hbrDiff : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ)
-      (branchRadius gExt Br) y₀ := by
+      (Exponential.Inverse.branchRadius gExt Br) y₀ := by
     rw [hyvExp]
-    exact branchRadius_diff Br hvSource hvPos
+    exact Exponential.Inverse.branchRadius_diff Br hvSource hvPos
   let η : ℝ → E := fun s => γu (1 - s)
   have hη0 : η 0 = y₀ := by simpa only [η, sub_zero] using hγu1
   have hηInf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ η := by
-    convert (intrinsicGeodesic_contMDiff gExt hExt x₀ u₀).comp
+    convert (Exponential.Intrinsic.Geodesic.intrinsicGeodesic_contMDiff gExt hExt x₀ u₀).comp
       (contMDiff_const.sub contMDiff_id) using 1 <;> rfl
   have hηCont : ContinuousAt η 0 := hηInf.continuous.continuousAt
   have hdomEv : ∀ᶠ s in 𝓝 (0 : Real), η s ∈ Br.dom := by
@@ -753,17 +753,17 @@ private theorem eventual_competing_bigon
   have hbrCont :
       ContinuousAt
         (fun s : Real =>
-          branchRadius (I := 𝓘(Real, E)) gExt Br (η s)) 0 :=
+          Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br (η s)) 0 :=
     (by
       have hbrDiffη :
           MDifferentiableAt 𝓘(Real, E) 𝓘(Real, Real)
-            (branchRadius (I := 𝓘(Real, E)) gExt Br) (η 0) := by
+            (Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br) (η 0) := by
         rw [hη0]
         exact hbrDiff
       exact hbrDiffη.continuousAt.comp hηCont)
   have hbrLtEv :
       ∀ᶠ s in 𝓝 (0 : Real),
-        branchRadius (I := 𝓘(Real, E)) gExt Br (η s) < L := by
+        Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br (η s) < L := by
     exact hbrCont
       (Iio_mem_nhds (by simpa only [hη0, hbrY] using hzvLt))
   have hInvDiff :
@@ -804,15 +804,15 @@ private theorem eventual_competing_bigon
       exact hcore (1 - s) hsIcc
     have hfirst : F (x₀, (1 - s) • u₀) = η s := by
       change
-        intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt
+        Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt
           x₀ ((1 - s) • u₀) 1 = γu (1 - s)
-      exact intrinsicGeodesic_smul
+      exact Exponential.Intrinsic.Geodesic.intrinsicGeodesic_smul
         (I := 𝓘(Real, E)) gExt hExt x₀ u₀ (1 - s)
     have hsecond : F (x₀, Br.inv (η s)) = η s := by
       exact Br.right_inv hsDom
     have hellFirst :
         ell (x₀, (1 - s) • u₀) = (1 - s) * lu := by
-      exact sqrt_gInner_smul_self
+      exact Exponential.sqrt_gInner_smul_self
         (I := 𝓘(Real, E)) gExt x₀
           (sub_nonneg.mpr hsOne.le) u₀
     have hfirstLe : ell (x₀, (1 - s) • u₀) ≤ L := by
@@ -860,10 +860,10 @@ private theorem first_variation_nonneg
     let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
       fun z w =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z w
     let F : E × E → E := fun z =>
-      expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+      Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
     let ell : E × E → Real := fun z =>
       Real.sqrt (gExt.inner z.1 z.2 z.2)
     let total : E × E × E → Real := fun z =>
@@ -872,15 +872,15 @@ private theorem first_variation_nonneg
       IsMinOn total (shortBigons F ell a L) z →
       z.2.2 ≠ 0 → ell (z.1, z.2.2) < L →
       (∀ t ∈ Icc (0 : ℝ) 1,
-        ‖intrinsicGeodesic gExt hExt z.1 z.2.1 t‖ ≤ a) →
-      (¬ IsConjVec gExt hExt z.1 z.2.2) →
+        ‖Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z.1 z.2.1 t‖ ≤ a) →
+      (¬ ConjugatePoint.IsConjVec gExt hExt z.1 z.2.2) →
       0 ≤ -ell (z.1, z.2.1) +
-        gExt.inner (intrinsicGeodesic gExt hExt z.1 z.2.1 1)
+        gExt.inner (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z.1 z.2.1 1)
           ((ell (z.1, z.2.2))⁻¹ •
             mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-              (intrinsicGeodesic gExt hExt z.1 z.2.2) 1 (1 : Real))
+              (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z.1 z.2.2) 1 (1 : Real))
           (-mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-            (intrinsicGeodesic gExt hExt z.1 z.2.1) 1 (1 : Real)) := by
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z.1 z.2.1) 1 (1 : Real)) := by
   dsimp only
   let : RiemannianBundle
       (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
@@ -903,10 +903,10 @@ private theorem first_variation_nonneg
   let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
     fun z w =>
-      tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := 𝓘(Real, E)) gExt z w
   let F : E × E → E := fun z =>
-    expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+    Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
   let ell : E × E → Real := fun z =>
     Real.sqrt (gExt.inner z.1 z.2 z.2)
   let total : E × E × E → Real := fun z =>
@@ -919,32 +919,32 @@ private theorem first_variation_nonneg
   let lu : Real := ell (x₀, u₀)
   let lv : Real := ell (x₀, v₀)
   let γu : Real → E :=
-    intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₀ u₀
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₀ u₀
   let U : E :=
     mfderiv 𝓘(Real, Real) 𝓘(Real, E) γu 1 (1 : Real)
   let V : E :=
     mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-      (intrinsicGeodesic gExt hExt x₀ v₀) 1 (1 : Real)
+      (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x₀ v₀) 1 (1 : Real)
   have huvEnd : F (x₀, u₀) = F (x₀, v₀) := hz.2.2.1
   have hγu1 : γu 1 = y₀ := by
     rfl
   have hyvExp :
       y₀ =
-        expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt x₀ v₀ := by
+        Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt x₀ v₀ := by
     simpa only [y₀, F] using huvEnd
-  have hbranch : ∃ B : ExponentialInverseBranch gExt hExt x₀, v₀ ∈ B.hom.source := by
+  have hbranch : ∃ B : Exponential.Inverse.Branch.ExponentialInverseBranch gExt hExt x₀, v₀ ∈ B.hom.source := by
     with_unfolding_all
-      exact branch_of_not_conj
+      exact Exponential.Inverse.branch_of_not_conj
         (I := 𝓘(Real, E)) gExt hExt (p := x₀) (u := v₀) hvNot
   obtain ⟨Br, hvSource⟩ := hbranch
   have hbrY :
-      branchRadius (I := 𝓘(Real, E)) gExt Br y₀ = lv := by
+      Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br y₀ = lv := by
     rw [hyvExp]
     simpa only [lv, ell] using
-      branchRadius_exp (I := 𝓘(Real, E)) Br hvSource
+      Exponential.Inverse.branchRadius_exp (I := 𝓘(Real, E)) Br hvSource
   let η : ℝ → E := fun s => γu (1 - s)
   have hη0 : η 0 = y₀ := by simpa only [η, sub_zero] using hγu1
-  have hbrDeriv : HasDerivAt (fun s : ℝ => branchRadius gExt Br (η s))
+  have hbrDeriv : HasDerivAt (fun s : ℝ => Exponential.Inverse.branchRadius gExt Br (η s))
       (gExt.inner y₀ (lv⁻¹ • V) (-U)) 0 :=
     branch_radius_reverse_derivative gExt hcomplete x₀ u₀ v₀ Br hvSource hzv huvEnd
   have hbadEv : ∀ᶠ s in 𝓝[>] (0 : ℝ),
@@ -952,11 +952,11 @@ private theorem first_variation_nonneg
     eventual_competing_bigon gExt hcomplete z hz hzv hzvLt hcore Br hvSource
   let φ : Real → Real :=
     (fun s => (1 - s) * lu) +
-      fun s => branchRadius (I := 𝓘(Real, E)) gExt Br (η s)
+      fun s => Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br (η s)
   have hφ0 : φ 0 = total z := by
     dsimp only [φ, total, x₀, u₀, v₀, lu, lv]
     change (1 - 0) * ell (z.1, z.2.1) +
-        branchRadius (I := 𝓘(Real, E)) gExt Br (η 0) =
+        Exponential.Inverse.branchRadius (I := 𝓘(Real, E)) gExt Br (η 0) =
       ell (z.1, z.2.1) + ell (z.1, z.2.2)
     rw [hη0, hbrY]
     ring
@@ -971,7 +971,7 @@ private theorem first_variation_nonneg
     have hzsMin := (isMinOn_iff.mp hzmin) zs hsBad
     have hellFirst :
         ell (x₀, (1 - s) • u₀) = (1 - s) * lu := by
-      exact sqrt_gInner_smul_self
+      exact Exponential.sqrt_gInner_smul_self
         (I := 𝓘(Real, E)) gExt x₀
           (sub_nonneg.mpr hsOne.le) u₀
     calc
@@ -1021,10 +1021,10 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
     let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
       fun z w =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z w
     let F : E × E → E := fun z =>
-      expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+      Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
     let ell : E × E → Real := fun z =>
       Real.sqrt (gExt.inner z.1 z.2 z.2)
     let total : E × E × E → Real := fun z =>
@@ -1033,15 +1033,15 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
       IsMinOn total (shortBigons F ell a L) z →
       z.2.1 ≠ 0 → z.2.2 ≠ 0 → ell (z.1, z.2.2) < L →
       (∀ t ∈ Icc (0 : ℝ) 1,
-        ‖intrinsicGeodesic gExt hExt z.1 z.2.1 t‖ ≤ a) →
-      (¬ IsConjVec gExt hExt z.1 z.2.2) →
+        ‖Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z.1 z.2.1 t‖ ≤ a) →
+      (¬ ConjugatePoint.IsConjVec gExt hExt z.1 z.2.2) →
       (ell (z.1, z.2.1))⁻¹ •
           mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-            (intrinsicGeodesic
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic
               (I := 𝓘(Real, E)) gExt hExt z.1 z.2.1) 1 (1 : Real) =
         -((ell (z.1, z.2.2))⁻¹ •
           mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-            (intrinsicGeodesic
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic
               (I := 𝓘(Real, E)) gExt hExt z.1 z.2.2) 1
               (1 : Real)) := by
   intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
@@ -1057,7 +1057,7 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
   let := completeSpace
   dsimp only
   let F : E × E → E := fun z =>
-    expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+    Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
   let ell : E × E → Real := fun z =>
     Real.sqrt (gExt.inner z.1 z.2 z.2)
   let total : E × E × E → Real := fun z =>
@@ -1070,9 +1070,9 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
   let lu : Real := ell (x₀, u₀)
   let lv : Real := ell (x₀, v₀)
   let γu : Real → E :=
-    intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₀ u₀
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₀ u₀
   let γv : Real → E :=
-    intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₀ v₀
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₀ v₀
   let U : E :=
     mfderiv 𝓘(Real, Real) 𝓘(Real, E) γu 1 (1 : Real)
   let V : E :=
@@ -1086,26 +1086,26 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
     rfl
   have hyvExp :
       y₀ =
-        expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt x₀ v₀ := by
+        Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt x₀ v₀ := by
     simpa only [y₀, F] using huvEnd
   have hγv1 : γv 1 = y₀ := by
     dsimp only [γv]
     with_unfolding_all
-      change expMapIntrinsic (I := 𝓘(Real, E))
+      change Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E))
         gExt hExt x₀ v₀ = y₀
       exact hyvExp.symm
   have hderNonneg :=
     first_variation_nonneg gExt hcomplete z hz hzmin hzv hzvLt hcore hvNot
   change 0 ≤ -lu + gExt.inner y₀ (lv⁻¹ • V) (-U) at hderNonneg
   have hUSpeed : gExt.inner y₀ U U = gExt.inner x₀ u₀ u₀ := by
-    have hspeed := intrinsicGeodesic_speedSq_eq
+    have hspeed := Exponential.intrinsicGeodesic_speedSq_eq
       (I := 𝓘(Real, E)) gExt hExt x₀ u₀ 1
     change gExt.inner (γu 1) U U = gExt.inner x₀ u₀ u₀ at hspeed
     rw [hγu1] at hspeed
     exact hspeed
   have hVSpeed : gExt.inner y₀ V V = gExt.inner x₀ v₀ v₀ := by
     have hspeed :=
-      intrinsicGeodesic_speedSq_eq
+      Exponential.intrinsicGeodesic_speedSq_eq
         (I := 𝓘(Real, E)) gExt hExt x₀ v₀ 1
     change gExt.inner (γv 1) V V = gExt.inner x₀ v₀ v₀ at hspeed
     rw [hγv1] at hspeed
@@ -1210,11 +1210,11 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
     change
       (ell (z.1, z.2.1))⁻¹ •
           mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-            (intrinsicGeodesic
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic
               (I := 𝓘(Real, E)) gExt hExt z.1 z.2.1) 1 (1 : Real) =
         -((ell (z.1, z.2.2))⁻¹ •
           mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-            (intrinsicGeodesic
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic
               (I := 𝓘(Real, E)) gExt hExt z.1 z.2.2) 1
               (1 : Real)) at hunitOpp'
     exact hunitOpp'
@@ -1243,16 +1243,16 @@ private theorem exists_period_of_minimal_bigon
     let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
       fun z w =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z w
     (∀ x y q : E, ‖x‖ ≤ a → ‖y‖ ≤ a →
       Real.sqrt (gExt.inner x q q) ≤ L →
-      intrinsicGeodesic gExt hExt x q 1 = y →
-      ∀ t ∈ Icc (0 : ℝ) 1, ‖intrinsicGeodesic gExt hExt x q t‖ ≤ a) →
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x q 1 = y →
+      ∀ t ∈ Icc (0 : ℝ) 1, ‖Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x q t‖ ≤ a) →
     (∀ x q : E, ‖x‖ ≤ a → Real.sqrt (gExt.inner x q q) < L →
-      ¬ IsConjVec gExt hExt x q) →
+      ¬ ConjugatePoint.IsConjVec gExt hExt x q) →
     let F : E × E → E := fun z =>
-      expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+      Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
     let ell : E × E → Real := fun z =>
       Real.sqrt (gExt.inner z.1 z.2 z.2)
     let total : E × E × E → Real := fun z =>
@@ -1264,10 +1264,10 @@ private theorem exists_period_of_minimal_bigon
       (ell (z₁.1, z₁.2.1) < L ∨ ell (z₁.1, z₁.2.2) < L) →
       ∃ T : ℝ, 0 < T ∧
         (∀ s : ℝ,
-          intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 (s + T) =
-            intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 s) ∧
+          Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 (s + T) =
+            Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 s) ∧
         ∀ t ∈ Ioo (0 : ℝ) (2 * T),
-          ‖intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 t‖ ≤ a := by
+          ‖Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 t‖ ≤ a := by
   intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
     continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
   let := riemannianBundle
@@ -1282,7 +1282,7 @@ private theorem exists_period_of_minimal_bigon
   dsimp only
   intro hcore hnot
   let F : E × E → E := fun z =>
-    expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+    Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
   let ell : E × E → Real := fun z =>
     Real.sqrt (gExt.inner z.1 z.2 z.2)
   let total : E × E × E → Real := fun z =>
@@ -1295,10 +1295,10 @@ private theorem exists_period_of_minimal_bigon
       (hzvLt : ell (z.1, z.2.2) < L) :
       (ell (z.1, z.2.1))⁻¹ •
           mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-            (intrinsicGeodesic gExt hExt z.1 z.2.1) 1 (1 : Real) =
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z.1 z.2.1) 1 (1 : Real) =
         -((ell (z.1, z.2.2))⁻¹ •
           mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-            (intrinsicGeodesic gExt hExt z.1 z.2.2) 1 (1 : Real)) := by
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z.1 z.2.2) 1 (1 : Real)) := by
     exact terminal_velocity_eq_neg_of_minimal_bigon
       gExt hcomplete z hz hzmin hzu hzv hzvLt
       (hcore z.1 (F (z.1, z.2.1)) z.2.1 hz.1 hz.2.1 hz.2.2.2.1 rfl)
@@ -1311,11 +1311,11 @@ private theorem exists_period_of_minimal_bigon
         ell (z.1, z.2.1) < L ∨ ell (z.1, z.2.2) < L) :
       (ell (z.1, z.2.1))⁻¹ •
           mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-            (intrinsicGeodesic
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic
               (I := 𝓘(Real, E)) gExt hExt z.1 z.2.1) 1 (1 : Real) =
         -((ell (z.1, z.2.2))⁻¹ •
           mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-            (intrinsicGeodesic
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic
               (I := 𝓘(Real, E)) gExt hExt z.1 z.2.2) 1
               (1 : Real)) := by
     rcases hzslack with huLt | hvLt
@@ -1347,9 +1347,9 @@ private theorem exists_period_of_minimal_bigon
   let u₁ : E := z₁.2.1
   let v₁ : E := z₁.2.2
   let γu : Real → E :=
-    intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₁ u₁
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₁ u₁
   let γv : Real → E :=
-    intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₁ v₁
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x₁ v₁
   let y₁ : E := γu 1
   let U : E :=
     mfderiv 𝓘(Real, Real) 𝓘(Real, E) γu 1 (1 : Real)
@@ -1375,10 +1375,10 @@ private theorem exists_period_of_minimal_bigon
       change lu⁻¹ • U = -(lv⁻¹ • V) at htermModel
       exact htermModel
   have hUne : U ≠ 0 := by
-    exact intrinsicGeo_velocity_ne
+    exact Exponential.intrinsicGeo_velocity_ne
       (I := 𝓘(Real, E)) gExt hExt x₁ u₁ hu₁ 1
   have hVne : V ≠ 0 := by
-    exact intrinsicGeo_velocity_ne
+    exact Exponential.intrinsicGeo_velocity_ne
       (I := 𝓘(Real, E)) gExt hExt x₁ v₁ hv₁ 1
   have hUVne : U ≠ V := by
     intro hUV
@@ -1393,7 +1393,7 @@ private theorem exists_period_of_minimal_bigon
     exact hUne ((smul_eq_zero.mp hzero).resolve_left hcoef)
   have hUSpeed :
       gExt.inner y₁ U U = gExt.inner x₁ u₁ u₁ := by
-    have hs := intrinsicGeodesic_speedSq_eq
+    have hs := Exponential.intrinsicGeodesic_speedSq_eq
       (I := 𝓘(Real, E)) gExt hExt x₁ u₁ 1
     change gExt.inner (γu 1) U U = gExt.inner x₁ u₁ u₁ at hs
     rw [hγu1] at hs
@@ -1401,7 +1401,7 @@ private theorem exists_period_of_minimal_bigon
   have hVSpeed :
       gExt.inner y₁ V V = gExt.inner x₁ v₁ v₁ := by
     have hs :=
-      intrinsicGeodesic_speedSq_eq
+      Exponential.intrinsicGeodesic_speedSq_eq
         (I := 𝓘(Real, E)) gExt hExt x₁ v₁ 1
     change gExt.inner (γv 1) V V = gExt.inner x₁ v₁ v₁ at hs
     rw [hγv1] at hs
@@ -1429,43 +1429,43 @@ private theorem exists_period_of_minimal_bigon
     dsimp only [ell, lv]
     rw [hneg, hVSpeed]
   have hrevU :
-      intrinsicGeodesic
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic
           (I := 𝓘(Real, E)) gExt hExt y₁ (-U) =
         fun t => γu (1 - t) := by
-    have hr := intrinsicGeo_reverse
+    have hr := ConjugatePoint.intrinsicGeo_reverse
       (I := 𝓘(Real, E)) gExt hExt x₁ u₁
     change
-      intrinsicGeodesic
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic
           (I := 𝓘(Real, E)) gExt hExt (γu 1) (-U) =
         fun t => γu (1 - t) at hr
     rw [hγu1] at hr
     exact hr
   have hrevV :
-      intrinsicGeodesic
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic
           (I := 𝓘(Real, E)) gExt hExt y₁ (-V) =
         fun t => γv (1 - t) := by
     have hr :=
-      intrinsicGeo_reverse
+      ConjugatePoint.intrinsicGeo_reverse
         (I := 𝓘(Real, E)) gExt hExt x₁ v₁
     change
-      intrinsicGeodesic
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic
           (I := 𝓘(Real, E)) gExt hExt (γv 1) (-V) =
         fun t => γv (1 - t) at hr
     rw [hγv1] at hr
     exact hr
   have hrevUend :
-      intrinsicGeodesic
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic
           (I := 𝓘(Real, E)) gExt hExt y₁ (-U) 1 = x₁ := by
     rw [hrevU]
     norm_num only [sub_self]
-    exact intrinsicGeodesic_zero
+    exact Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero
       (I := 𝓘(Real, E)) gExt hExt x₁ u₁
   have hrevVend :
-      intrinsicGeodesic
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic
           (I := 𝓘(Real, E)) gExt hExt y₁ (-V) 1 = x₁ := by
     rw [hrevV]
     norm_num only [sub_self]
-    exact intrinsicGeodesic_zero
+    exact Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero
       (I := 𝓘(Real, E)) gExt hExt x₁ v₁
   let zr : E × E × E := (y₁, -U, -V)
   have hzr : zr ∈ shortBigons F ell a L := by
@@ -1499,27 +1499,27 @@ private theorem exists_period_of_minimal_bigon
   dsimp only [zr] at hrevCorner
   have hrevVelocityU :
       mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-          (intrinsicGeodesic
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic
             (I := 𝓘(Real, E)) gExt hExt y₁ (-U)) 1 (1 : Real) =
         -u₁ := by
-    have hv := intrinsicGeo_rev_velocity
+    have hv := ConjugatePoint.intrinsicGeo_rev_velocity
       (I := 𝓘(Real, E)) gExt hExt x₁ u₁
     apply (tangentSpaceModelContinuousLinearEquiv
       (I := 𝓘(Real, E))
-        (intrinsicGeodesic
+        (Exponential.Intrinsic.Geodesic.intrinsicGeodesic
           (I := 𝓘(Real, E)) gExt hExt y₁ (-U) 1)).injective
     with_unfolding_all exact hv
   have hrevVelocityV :
       mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-          (intrinsicGeodesic
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic
             (I := 𝓘(Real, E)) gExt hExt y₁ (-V)) 1 (1 : Real) =
         -v₁ := by
     have hv :=
-      intrinsicGeo_rev_velocity
+      ConjugatePoint.intrinsicGeo_rev_velocity
         (I := 𝓘(Real, E)) gExt hExt x₁ v₁
     change
       mfderiv 𝓘(Real, Real) 𝓘(Real, E)
-          (intrinsicGeodesic
+          (Exponential.Intrinsic.Geodesic.intrinsicGeodesic
             (I := 𝓘(Real, E)) gExt hExt (γv 1) (-V)) 1 (1 : Real) =
         -v₁ at hv
     rw [hγv1] at hv
@@ -1570,43 +1570,43 @@ private theorem exists_period_of_minimal_bigon
       γu (s + 1) = γv (1 - c * s) := by
     have hcont :=
       congrFun
-        (intrinsicGeodesic_continuation
+        (Exponential.intrinsicGeodesic_continuation
           (I := 𝓘(Real, E)) gExt hExt x₁ u₁ 1) s
     change
       γu (s + 1) =
-        intrinsicGeodesic
+        Exponential.Intrinsic.Geodesic.intrinsicGeodesic
           (I := 𝓘(Real, E)) gExt hExt (γu 1) U s at hcont
     rw [hγu1] at hcont
     calc
       γu (s + 1) =
-          intrinsicGeodesic
+          Exponential.Intrinsic.Geodesic.intrinsicGeodesic
             (I := 𝓘(Real, E)) gExt hExt y₁ U s := hcont
-      _ = intrinsicGeodesic
+      _ = Exponential.Intrinsic.Geodesic.intrinsicGeodesic
             (I := 𝓘(Real, E)) gExt hExt y₁ (c • (-V)) s := by
           rw [hUscale]
-      _ = intrinsicGeodesic
+      _ = Exponential.Intrinsic.Geodesic.intrinsicGeodesic
             (I := 𝓘(Real, E)) gExt hExt y₁ (-V) (c * s) :=
-          intrinsicGeo_smul_apply
+          Exponential.Intrinsic.Geodesic.intrinsicGeo_smul_apply
             (I := 𝓘(Real, E)) gExt hExt y₁ (-V) c s
       _ = γv (1 - c * s) := congrFun hrevV (c * s)
   have hbase (s : Real) : γu s = γv (-(c * s)) := by
     calc
       γu s =
-          intrinsicGeodesic
+          Exponential.Intrinsic.Geodesic.intrinsicGeodesic
             (I := 𝓘(Real, E)) gExt hExt x₁ (c • (-v₁)) s := by
         change
-          intrinsicGeodesic
+          Exponential.Intrinsic.Geodesic.intrinsicGeodesic
               (I := 𝓘(Real, E)) gExt hExt x₁ u₁ s =
-            intrinsicGeodesic
+            Exponential.Intrinsic.Geodesic.intrinsicGeodesic
               (I := 𝓘(Real, E)) gExt hExt x₁ (c • (-v₁)) s
         rw [huscale]
-      _ = intrinsicGeodesic
+      _ = Exponential.Intrinsic.Geodesic.intrinsicGeodesic
             (I := 𝓘(Real, E)) gExt hExt x₁ (-v₁) (c * s) :=
-          intrinsicGeo_smul_apply
+          Exponential.Intrinsic.Geodesic.intrinsicGeo_smul_apply
             (I := 𝓘(Real, E)) gExt hExt x₁ (-v₁) c s
       _ = γv (-(c * s)) := by
         have hs :=
-          intrinsicGeo_smul_apply
+          Exponential.Intrinsic.Geodesic.intrinsicGeo_smul_apply
             (I := 𝓘(Real, E)) gExt hExt x₁ v₁ (-1) (c * s)
         have hnegV := neg_one_smul (R := Real)
           (show TangentSpace 𝓘(Real, E) x₁ from v₁)
@@ -1659,13 +1659,13 @@ private theorem short_geodesic_bigons_compact
     let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
       fun z w =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z w
     (∀ x q : E, ‖x‖ ≤ a → Real.sqrt (gExt.inner x q q) ≤ L →
-      ¬ IsConjVec gExt hExt x q) →
+      ¬ ConjugatePoint.IsConjVec gExt hExt x q) →
     0 < L →
     let F : E × E → E := fun z =>
-      expMapIntrinsic gExt hExt z.1 z.2
+      Exponential.Intrinsic.Geodesic.expMapIntrinsic gExt hExt z.1 z.2
     let ell : E × E → ℝ := fun z => Real.sqrt (gExt.inner z.1 z.2 z.2)
     IsCompact (shortBigons F ell a L) ∧ Continuous ell := by
   intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
@@ -1682,7 +1682,7 @@ private theorem short_geodesic_bigons_compact
   dsimp only
   intro hshortNotConj hLpos
   let F : E × E → E := fun z =>
-    expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+    Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
   let ell : E × E → Real := fun z =>
     Real.sqrt (gExt.inner z.1 z.2 z.2)
   have hlift :
@@ -1703,7 +1703,7 @@ private theorem short_geodesic_bigons_compact
         (𝓘(Real, E).prod 𝓘(Real, E))
         𝓘(Real, E) ∞ F := by
     convert
-      (intrinsicExp_smooth (I := 𝓘(Real, E)) gExt hExt).comp hlift
+      (Exponential.Intrinsic.intrinsicExp_smooth (I := 𝓘(Real, E)) gExt hExt).comp hlift
         using 1
     rfl
   have hFcd : ContDiff Real ∞ F := by
@@ -1722,11 +1722,11 @@ private theorem short_geodesic_bigons_compact
           Set.InjOn (fun z : E × E => (F z, z.1)) U := by
     intro x₀ u₀ hx₀ hu₀
     have hnot :
-        ¬ IsConjVec
+        ¬ ConjugatePoint.IsConjVec
           (I := 𝓘(Real, E)) gExt hExt x₀ u₀ := by
       exact hshortNotConj x₀ u₀ hx₀ hu₀
     let f : E → E := fun w =>
-      expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt x₀
+      Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt x₀
         ((tangentSpaceModelContinuousLinearEquiv
           (I := 𝓘(Real, E)) x₀).symm w)
     have hfiber : (fun y : E => F (x₀, y)) = f := by
@@ -1752,7 +1752,7 @@ private theorem short_geodesic_bigons_compact
           mfderiv 𝓘(Real, E) 𝓘(Real, E) f u₀
             ((tangentSpaceModelContinuousLinearEquiv
               (I := 𝓘(Real, E)) u₀).symm w) := by
-        simpa only [IsConjVec, f, not_not] using hnot
+        simpa only [ConjugatePoint.IsConjVec, f, not_not] using hnot
       have hnotV : Function.Injective fun w : E =>
           mvfderiv 𝓘(Real, E) f u₀
             ((tangentSpaceModelContinuousLinearEquiv
@@ -1848,13 +1848,13 @@ private theorem exists_nonzero_minimal_bigon
     let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
       fun z w =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z w
     (∀ x y q : E, ‖x‖ ≤ a → ‖y‖ ≤ a →
       Real.sqrt (gExt.inner x q q) ≤ L →
-      intrinsicGeodesic gExt hExt x q 1 = y →
-      ∀ t ∈ Icc (0 : ℝ) 1, ‖intrinsicGeodesic gExt hExt x q t‖ ≤ a) →
-    let F : E × E → E := fun z => expMapIntrinsic gExt hExt z.1 z.2
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x q 1 = y →
+      ∀ t ∈ Icc (0 : ℝ) 1, ‖Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x q t‖ ≤ a) →
+    let F : E × E → E := fun z => Exponential.Intrinsic.Geodesic.expMapIntrinsic gExt hExt z.1 z.2
     let ell : E × E → ℝ := fun z => Real.sqrt (gExt.inner z.1 z.2 z.2)
     let total : E × E × E → ℝ := fun z => ell (z.1, z.2.1) + ell (z.1, z.2.2)
     ∀ z₀ : E × E × E, z₀ ∈ shortBigons F ell a L →
@@ -1878,7 +1878,7 @@ private theorem exists_nonzero_minimal_bigon
   dsimp only
   intro hcore
   let F : E × E → E := fun z =>
-    expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+    Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
   let ell : E × E → Real := fun z =>
     Real.sqrt (gExt.inner z.1 z.2 z.2)
   let total : E × E × E → ℝ := fun z => ell (z.1, z.2.1) + ell (z.1, z.2.2)
@@ -1925,7 +1925,7 @@ private theorem exists_nonzero_minimal_bigon
       have hFzero : F (z₀.1, 0) = z₀.1 := by
         dsimp only [F]
         with_unfolding_all
-          exact expMapIntrinsic_zero
+          exact Exponential.expMapIntrinsic_zero
             (I := 𝓘(Real, E)) gExt hExt z₀.1
       have hloop : F (z₀.1, z₀.2.2) = z₀.1 := by
         rw [← hz₀.2.2.1, hu₀, hFzero]
@@ -1950,7 +1950,7 @@ private theorem exists_nonzero_minimal_bigon
       · have hFzero : F (z₀.1, 0) = z₀.1 := by
           dsimp only [F]
           with_unfolding_all
-            exact expMapIntrinsic_zero
+            exact Exponential.expMapIntrinsic_zero
               (I := 𝓘(Real, E)) gExt hExt z₀.1
         have hloop : F (z₀.1, z₀.2.1) = z₀.1 := by
           rw [hz₀.2.2.1, hv₀, hFzero]
@@ -1998,26 +1998,26 @@ theorem exists_periodic_geodesic_of_two_short_geodesics
     let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
       fun z w =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z w
     (∀ x y q : E, ‖x‖ ≤ a → ‖y‖ ≤ a →
       Real.sqrt (gExt.inner x q q) ≤ L →
-      intrinsicGeodesic gExt hExt x q 1 = y →
-      ∀ t ∈ Icc (0 : ℝ) 1, ‖intrinsicGeodesic gExt hExt x q t‖ ≤ a) →
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x q 1 = y →
+      ∀ t ∈ Icc (0 : ℝ) 1, ‖Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x q t‖ ≤ a) →
     (∀ x q : E, ‖x‖ ≤ a → Real.sqrt (gExt.inner x q q) ≤ L →
-      ¬ IsConjVec gExt hExt x q) →
+      ¬ ConjugatePoint.IsConjVec gExt hExt x q) →
     ∀ x y u v : E, ‖x‖ ≤ a → ‖y‖ ≤ a →
       Real.sqrt (gExt.inner x u u) < L →
       Real.sqrt (gExt.inner x v v) < L →
-      intrinsicGeodesic gExt hExt x u 1 = y →
-      intrinsicGeodesic gExt hExt x v 1 = y → u ≠ v →
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x u 1 = y →
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x v 1 = y → u ≠ v →
       ∃ x₁ u₁ : E, ‖x₁‖ ≤ a ∧ u₁ ≠ 0 ∧
         Real.sqrt (gExt.inner x₁ u₁ u₁) ≤ L ∧
         ∃ T : ℝ, 0 < T ∧
-          (∀ s : ℝ, intrinsicGeodesic gExt hExt x₁ u₁ (s + T) =
-            intrinsicGeodesic gExt hExt x₁ u₁ s) ∧
+          (∀ s : ℝ, Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x₁ u₁ (s + T) =
+            Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x₁ u₁ s) ∧
           ∀ t ∈ Ioo (0 : ℝ) (2 * T),
-            ‖intrinsicGeodesic gExt hExt x₁ u₁ t‖ ≤ a := by
+            ‖Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt x₁ u₁ t‖ ≤ a := by
   intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
     continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
   let := riemannianBundle
@@ -2031,7 +2031,7 @@ theorem exists_periodic_geodesic_of_two_short_geodesics
   let := completeSpace
   intro hcore hshortNotConj x y u v hx hy huL hvL huEnd hvEnd huv
   let F : E × E → E := fun z =>
-    expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
+    Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
   let ell : E × E → Real := fun z =>
     Real.sqrt (gExt.inner z.1 z.2 z.2)
   have hLpos : 0 < L := (Real.sqrt_nonneg _).trans_lt huL
@@ -2044,18 +2044,18 @@ theorem exists_periodic_geodesic_of_two_short_geodesics
     refine ⟨hx, ?_, ?_, huL.le, hvL.le, huv⟩
     · have hFu : F (x, u) = y := by
         with_unfolding_all
-          change intrinsicGeodesic (I := 𝓘(Real, E))
+          change Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E))
             gExt hExt x u 1 = y
           exact huEnd
       simpa only [zInitial, hFu] using hy
     · have hFu : F (x, u) = y := by
         with_unfolding_all
-          change intrinsicGeodesic (I := 𝓘(Real, E))
+          change Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E))
             gExt hExt x u 1 = y
           exact huEnd
       have hFv : F (x, v) = y := by
         with_unfolding_all
-          change intrinsicGeodesic (I := 𝓘(Real, E))
+          change Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := 𝓘(Real, E))
             gExt hExt x v 1 = y
           exact hvEnd
       simp only [zInitial, hFu, hFv]
@@ -2084,10 +2084,10 @@ theorem exists_periodic_geodesic_of_two_short_geodesics
       exact exists_nonzero_minimal_bigon gExt hcomplete hcore z₀ hz₀ hmin htotalLt
   obtain ⟨z₁, hz₁, hmin₁, hu₁, hv₁, hslack₁⟩ := hnormalized
   have hperiodic : ∃ T : ℝ, 0 < T ∧
-      (∀ s : ℝ, intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 (s + T) =
-        intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 s) ∧
+      (∀ s : ℝ, Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 (s + T) =
+        Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 s) ∧
       ∀ t ∈ Ioo (0 : ℝ) (2 * T),
-        ‖intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 t‖ ≤ a := by
+        ‖Exponential.Intrinsic.Geodesic.intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 t‖ ≤ a := by
     with_unfolding_all
       exact exists_period_of_minimal_bigon
         gExt hcomplete hcore
@@ -2096,4 +2096,4 @@ theorem exists_periodic_geodesic_of_two_short_geodesics
   obtain ⟨T, hT, hperiod, hstay⟩ := hperiodic
   exact ⟨z₁.1, z₁.2.1, hz₁.1, hu₁, hz₁.2.2.2.1, T, hT, hperiod, hstay⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Geodesic

@@ -16,16 +16,15 @@ noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
 open Filter Set
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Comparison.Ends
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 def _root_.DifferentialGeometry.Geometry.EndRay.EventuallyEqual
     {E : UniformSpace.Completion W} (a b : DifferentialGeometry.Geometry.EndRay E) : Prop :=
@@ -33,7 +32,7 @@ def _root_.DifferentialGeometry.Geometry.EndRay.EventuallyEqual
     ∀ s ∈ Set.Ioc 0 d, a.point s = b.point s
 
 structure GlobalNeckTube (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W] where
-  map : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞
+  map : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞
   source_eq : map.source = Set.univ ×ˢ Set.Ioo (0 : ℝ) 1
   target_eq : map.target = Set.univ
 
@@ -41,15 +40,15 @@ namespace GlobalNeckTube
 
 def height (T : GlobalNeckTube W) (x : W) : ℝ := (T.map.symm x).2
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem continuous_height (T : GlobalNeckTube W) : Continuous T.height := by
-  have h : Continuous (T.map.symm : W → Cylinder) := by
+  have h : Continuous (T.map.symm : W → Neck.Cylinder) := by
     rw [← continuousOn_univ]
     change ContinuousOn T.map.invFun Set.univ
     simpa only [T.target_eq] using T.map.contMDiffOn_invFun.continuousOn
   exact continuous_snd.comp h
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem height_mem (T : GlobalNeckTube W) (x : W) : T.height x ∈ Set.Ioo (0 : ℝ) 1 := by
   have hx : x ∈ T.map.target := by rw [T.target_eq]; trivial
   have h := T.map.toPartialEquiv.map_target hx
@@ -59,7 +58,7 @@ theorem height_mem (T : GlobalNeckTube W) (x : W) : T.height x ∈ Set.Ioo (0 : 
 def sectionSet (T : GlobalNeckTube W) (q : ℝ) : Set W :=
   T.map '' (Set.univ ×ˢ ({q} : Set ℝ))
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem mem_sectionSet_iff (T : GlobalNeckTube W) {q : ℝ} (hq : q ∈ Set.Ioo (0 : ℝ) 1)
     (x : W) : x ∈ T.sectionSet q ↔ T.height x = q := by
   constructor
@@ -75,7 +74,7 @@ theorem mem_sectionSet_iff (T : GlobalNeckTube W) {q : ℝ} (hq : q ∈ Set.Ioo 
     refine ⟨T.map.symm x, ⟨Set.mem_univ _, hx⟩, ?_⟩
     exact T.map.right_inv' (by rw [T.target_eq]; trivial)
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem isCompact_slab (T : GlobalNeckTube W) {a b : ℝ} (ha : 0 < a) (hb : b < 1) :
     IsCompact (T.map '' (Set.univ ×ˢ Set.Icc a b)) := by
   apply ((isCompact_univ : IsCompact (Set.univ : Set (Sphere 2))).prod isCompact_Icc).image_of_continuousOn
@@ -84,7 +83,7 @@ theorem isCompact_slab (T : GlobalNeckTube W) {a b : ℝ} (ha : 0 < a) (hb : b <
   rw [T.source_eq]
   exact ⟨Set.mem_univ _, ha.trans_le hx.2.1, hx.2.2.trans_lt hb⟩
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem path_meets_section (T : GlobalNeckTube W) {q : ℝ}
     (hq : q ∈ Set.Ioo (0 : ℝ) 1) (c : ℝ → W)
     (hc : ContinuousOn c (Set.Icc (0 : ℝ) 1))
@@ -96,7 +95,7 @@ theorem path_meets_section (T : GlobalNeckTube W) {q : ℝ}
     ⟨hstart.le, hend.le⟩
   exact ⟨s, hs, (T.mem_sectionSet_iff hq (c s)).2 hsq⟩
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem range_sectionMap (T : GlobalNeckTube W) (q : ℝ) :
     Set.range (fun p : Sphere 2 => T.map (p, q)) = T.sectionSet q := by
   ext x
@@ -110,7 +109,7 @@ theorem range_sectionMap (T : GlobalNeckTube W) (q : ℝ) :
 end GlobalNeckTube
 
 structure GlobalNeckCrossSection
-    (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (subend : ℕ → Set W)
+    (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞) (subend : ℕ → Set W)
     (axis : ℝ → W) (axisLength : ℝ) where
   tube : GlobalNeckTube W
   center_eq : ∀ p : Sphere 2, tube.map (p, 1 / 2) = F (p, 0)
@@ -119,9 +118,9 @@ structure GlobalNeckCrossSection
   crossing_mem : crossingParameter ∈ Set.Ioc 0 axisLength
   axis_crosses : ∃ p : Sphere 2, F (p, 0) = axis crossingParameter
 
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
 theorem GlobalNeckCrossSection.path_meets_center
-    {F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞} {subend : ℕ → Set W}
+    {F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞} {subend : ℕ → Set W}
     {axis : ℝ → W} {axisLength : ℝ}
     (G : GlobalNeckCrossSection F subend axis axisLength) (c : ℝ → W)
     (hc : ContinuousOn c (Set.Icc (0 : ℝ) 1))
@@ -134,8 +133,8 @@ theorem GlobalNeckCrossSection.path_meets_center
     ((congrArg G.tube.map hpair).trans heq)⟩
 
 structure FiniteHorn
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) where
-  intrinsic : ∀ x y : W, dist x y = Metric.metricDistance g x y
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) where
+  intrinsic : ∀ x y : W, dist x y = Neck.metricDistance g x y
   endpoint : UniformSpace.Completion W
   endpoint_missing : ∀ x : W, (x : UniformSpace.Completion W) ≠ endpoint
   axial : EndRay endpoint
@@ -176,13 +175,13 @@ structure FiniteHorn
   collarDepth : ℝ
   collar_depth_pos : 0 < collarDepth
   cylindrical_tail : ∃ i,
-    ∀ x ∈ subend i, ∃ (cyl : CylinderReference)
-      (F : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder W ∞) (p : Sphere 2),
+    ∀ x ∈ subend i, ∃ (cyl : Neck.CylinderReference)
+      (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder W ∞) (p : Sphere 2),
       F (p, 0) = x ∧
       Nonempty (GlobalNeckCrossSection F subend axial.point axial.length) ∧
       Set.univ ×ˢ Set.Icc (-collarDepth) collarDepth ⊆ F.source ∧
       ∃ hQ : 0 < metricScalarAt g x,
-        Nonempty (Metric.Comparison.MetricComparisonOn (fun _ => cyl.metric 0)
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => cyl.metric 0)
           (fun _ => scaleMetric (metricScalarAt g x) hQ g) F
           (Set.univ ×ˢ Set.Icc (-collarDepth) collarDepth)
           {0} (⌈neckPrecision⁻¹⌉₊) neckPrecision)
@@ -196,7 +195,7 @@ namespace FiniteHorn
 
 omit [SigmaCompactSpace W] in
 theorem eventually_radial_mem_of_rescaled_distance_le
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {d : ℕ → ℝ}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {d : ℕ → ℝ}
     {a b lambda delta : ℝ} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     (ha1 : a < 1) (h1b : 1 < b) (hlambda : 0 < lambda)
     (hda : delta < lambda / 2 * (1 - a)) (hdb : delta < lambda / 2 * (b - 1))
@@ -205,21 +204,21 @@ theorem eventually_radial_mem_of_rescaled_distance_le
     (hscale : Tendsto (fun i => Real.sqrt
       (metricScalarAt g (ray.point (d i)) * d i ^ 2)) atTop (𝓝 lambda)) :
     ∀ᶠ i in atTop, ∀ w : W,
-      Metric.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
+      Neck.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
         (ray.point (d i)) w ≤ delta →
       dist (w : UniformSpace.Completion W) H.endpoint / d i ∈ Ioo a b := by
   have hdist_eq : ∀ {Q r : ℝ} (hQ : 0 < Q), 0 < r → ∀ x y : W,
-      Metric.metricDistance (scaleMetric Q hQ g) x y =
+      Neck.metricDistance (scaleMetric Q hQ g) x y =
         Real.sqrt (Q * r ^ 2) * (dist x y / r) := by
     intro Q r hQ hr x y
-    rw [Metric.metricDistance, edistOf_scale, ENNReal.toReal_mul,
+    rw [Neck.metricDistance, edistOf_scale, ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (Real.sqrt_nonneg Q)]
-    change Real.sqrt Q * Metric.metricDistance g x y = _
+    change Real.sqrt Q * Neck.metricDistance g x y = _
     rw [← H.intrinsic, Real.sqrt_mul hQ.le, Real.sqrt_sq hr.le]
     field_simp
   have hradial : ∀ {Q r : ℝ} (hQ : 0 < Q), r ∈ Ioc 0 ray.length → ∀ w : W,
       |dist (w : UniformSpace.Completion W) H.endpoint / r - 1| ≤
-        Metric.metricDistance (scaleMetric Q hQ g) (ray.point r) w /
+        Neck.metricDistance (scaleMetric Q hQ g) (ray.point r) w /
           Real.sqrt (Q * r ^ 2) := by
     intro Q r hQ hr w
     have hroot : 0 < Real.sqrt (Q * r ^ 2) := Real.sqrt_pos.mpr (mul_pos hQ (sq_pos_of_pos hr.1))
@@ -252,7 +251,7 @@ theorem eventually_radial_mem_of_rescaled_distance_le
   exact ⟨by linarith, by linarith⟩
 
 omit [SigmaCompactSpace W] in
-theorem exists_finiteHorn_neck_precision_eq_of_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
+theorem exists_finiteHorn_neck_precision_eq_of_le {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
     (H : FiniteHorn g) {alpha : ℝ} (halpha : 0 < alpha) (hsmall : alpha < 1 / 11)
     (hle : H.neckPrecision ≤ alpha) :
     ∃ H' : FiniteHorn g, H'.neckPrecision = alpha ∧ H'.collarDepth = H.collarDepth := by
@@ -268,10 +267,10 @@ theorem exists_finiteHorn_neck_precision_eq_of_le {g : SmoothRiemannianMetric To
   obtain ⟨cyl, F, p, hcenter, hcross, hsource, hQ, hcmp⟩ := hi x hx
   obtain ⟨cmp⟩ := hcmp
   exact ⟨cyl, F, p, hcenter, hcross, hsource, hQ,
-    ⟨Metric.Comparison.MetricComparisonOn.mono cmp (subset_refl _) horder hle⟩⟩
+    ⟨DifferentialGeometry.Geometry.Neck.MetricComparisonOn.mono cmp (subset_refl _) horder hle⟩⟩
 
 omit [SigmaCompactSpace W] in
-theorem exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
+theorem exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
     (H : FiniteHorn g) {collar : ℝ} (hcollar : 0 < collar) (hle : collar ≤ H.collarDepth) :
     ∃ H' : FiniteHorn g, H'.collarDepth = collar ∧ H'.neckPrecision = H.neckPrecision := by
   have hsource : (Set.univ : Set (Sphere 2)) ×ˢ Set.Icc (-collar) collar ⊆
@@ -287,26 +286,26 @@ theorem exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannianMetric Topo
   obtain ⟨cyl, F, p, hcenter, hcross, hsource', hQ, hcmp⟩ := hi x hx
   obtain ⟨cmp⟩ := hcmp
   exact ⟨cyl, F, p, hcenter, hcross, Set.Subset.trans hsource hsource', hQ,
-    ⟨Metric.Comparison.MetricComparisonOn.mono cmp hsource le_rfl le_rfl⟩⟩
+    ⟨DifferentialGeometry.Geometry.Neck.MetricComparisonOn.mono cmp hsource le_rfl le_rfl⟩⟩
 
 omit [SigmaCompactSpace W] in
 theorem rescaled_distance_eq_radial_scale_mul
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) {Q r : ℝ}
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g) {Q r : ℝ}
     (hQ : 0 < Q) (hr : 0 < r) (x y : W) :
-    Metric.metricDistance (scaleMetric Q hQ g) x y =
+    Neck.metricDistance (scaleMetric Q hQ g) x y =
       Real.sqrt (Q * r ^ 2) * (dist x y / r) := by
-  rw [Metric.metricDistance, edistOf_scale, ENNReal.toReal_mul,
+  rw [Neck.metricDistance, edistOf_scale, ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (Real.sqrt_nonneg Q)]
-  change Real.sqrt Q * Metric.metricDistance g x y = _
+  change Real.sqrt Q * Neck.metricDistance g x y = _
   rw [← H.intrinsic, Real.sqrt_mul hQ.le, Real.sqrt_sq hr.le]
   field_simp
 
 omit [SigmaCompactSpace W] in
 theorem rescaled_distance_to_ray_le_of_radial_le
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     {Q r b : ℝ} (hQ : 0 < Q) (hr : r ∈ Ioc 0 ray.length) (w : W)
     (hw : dist (w : UniformSpace.Completion W) H.endpoint / r ≤ b) :
-    Metric.metricDistance (scaleMetric Q hQ g) (ray.point r) w ≤
+    Neck.metricDistance (scaleMetric Q hQ g) (ray.point r) w ≤
       (1 + b) * Real.sqrt (Q * r ^ 2) := by
   have hrad : dist (w : UniformSpace.Completion W) H.endpoint ≤ b * r :=
     (div_le_iff₀ hr.1).mp hw
@@ -323,10 +322,10 @@ theorem rescaled_distance_to_ray_le_of_radial_le
 
 omit [SigmaCompactSpace W] in
 theorem radial_ratio_sub_one_le_rescaled_distance
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     {Q r : ℝ} (hQ : 0 < Q) (hr : r ∈ Ioc 0 ray.length) (w : W) :
     |dist (w : UniformSpace.Completion W) H.endpoint / r - 1| ≤
-      Metric.metricDistance (scaleMetric Q hQ g) (ray.point r) w / Real.sqrt (Q * r ^ 2) := by
+      Neck.metricDistance (scaleMetric Q hQ g) (ray.point r) w / Real.sqrt (Q * r ^ 2) := by
   have hroot : 0 < Real.sqrt (Q * r ^ 2) := Real.sqrt_pos.mpr (mul_pos hQ (sq_pos_of_pos hr.1))
   have ht := abs_dist_sub_le (w : UniformSpace.Completion W)
     (ray.point r : UniformSpace.Completion W) H.endpoint
@@ -341,13 +340,13 @@ theorem radial_ratio_sub_one_le_rescaled_distance
 
 omit [SigmaCompactSpace W] in
 theorem radial_ratio_mem_Ioo_of_rescaled_distance_lt
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : FiniteHorn g) (ray : EndRay H.endpoint)
     {Q r c η : ℝ} (hQ : 0 < Q) (hr : r ∈ Ioc 0 ray.length)
     (hη : 0 < η) (hlower : c ≤ Q * r ^ 2) (w : W)
-    (hw : Metric.metricDistance (scaleMetric Q hQ g) (ray.point r) w < η * Real.sqrt c) :
+    (hw : Neck.metricDistance (scaleMetric Q hQ g) (ray.point r) w < η * Real.sqrt c) :
     dist (w : UniformSpace.Completion W) H.endpoint / r ∈ Ioo (1 - η) (1 + η) := by
   have hroot : 0 < Real.sqrt (Q * r ^ 2) := Real.sqrt_pos.mpr (mul_pos hQ (sq_pos_of_pos hr.1))
-  have hsmall : Metric.metricDistance (scaleMetric Q hQ g) (ray.point r) w /
+  have hsmall : Neck.metricDistance (scaleMetric Q hQ g) (ray.point r) w /
       Real.sqrt (Q * r ^ 2) < η := by
     rw [div_lt_iff₀ hroot]
     exact hw.trans_le (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hlower) hη.le)
@@ -358,7 +357,7 @@ theorem radial_ratio_mem_Ioo_of_rescaled_distance_lt
 end FiniteHorn
 
 omit [SigmaCompactSpace W] in
-theorem exists_finiteHorn_neck_precision_eq_iff_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {alpha : ℝ}
+theorem exists_finiteHorn_neck_precision_eq_iff_le {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {alpha : ℝ}
     (halpha : 0 < alpha) (hsmall : alpha < 1 / 11) :
     (∃ H : FiniteHorn g, H.neckPrecision = alpha) ↔
       ∃ H : FiniteHorn g, H.neckPrecision ≤ alpha :=
@@ -367,11 +366,11 @@ theorem exists_finiteHorn_neck_precision_eq_iff_le {g : SmoothRiemannianMetric T
       fun _ h => h.1⟩
 
 omit [SigmaCompactSpace W] in
-theorem exists_finiteHorn_collar_depth_eq_iff_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {collar : ℝ}
+theorem exists_finiteHorn_collar_depth_eq_iff_le {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {collar : ℝ}
     (hcollar : 0 < collar) :
     (∃ H : FiniteHorn g, H.collarDepth = collar) ↔
       ∃ H : FiniteHorn g, collar ≤ H.collarDepth :=
   ⟨fun ⟨H, hH⟩ => ⟨H, hH.symm.le⟩,
     fun ⟨H, hH⟩ => (FiniteHorn.exists_finiteHorn_collar_depth_eq_of_le H hcollar hH).imp fun _ h => h.1⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Comparison.Ends

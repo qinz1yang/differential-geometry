@@ -58,10 +58,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -87,9 +87,9 @@ theorem coverVerticalUnit_unit [T2Space M] (g : SmoothRiemannianMetric I M)
   simp only [map_zero, zero_add]
   field_simp [ne_of_gt hlambda]
 
-private def verticalOrbit (q : M × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
-    (s : ℝ) : M × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle :=
-  (q.1, q.2 + (s : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+private def verticalOrbit (q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+    (s : ℝ) : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle :=
+  (q.1, q.2 + (s : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 private theorem coverVerticalUnit_eq_orbit_derivative (A : QuotientProductAtlas I M)
@@ -219,7 +219,7 @@ omit [IsManifold I ∞ M] in
 theorem exists_quotientVerticalUnit (lambda : ℝ) :
     letI := A.charts
     letI := A.smoothManifold
-    ∃ U : ∀ q : M × Surgery.Topology.Circle, TangentSpace (I.prod 𝓘(ℝ, ℝ)) q,
+    ∃ U : ∀ q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, TangentSpace (I.prod 𝓘(ℝ, ℝ)) q,
       ∀ p : M × ℝ,
         mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) productCoverProjection p
           (coverVerticalUnit lambda p) = U (productCoverProjection p) := by
@@ -236,7 +236,7 @@ theorem exists_quotientVerticalUnit (lambda : ℝ) :
 def quotientVerticalUnit (lambda : ℝ) :
     letI := A.charts
     letI := A.smoothManifold
-    ∀ q : M × Surgery.Topology.Circle, TangentSpace (I.prod 𝓘(ℝ, ℝ)) q :=
+    ∀ q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, TangentSpace (I.prod 𝓘(ℝ, ℝ)) q :=
   (exists_quotientVerticalUnit A lambda).choose
 
 omit [IsManifold I ∞ M] in
@@ -264,7 +264,7 @@ private theorem inner_quotientProductMetric_cover [I.Boundaryless] (g : SmoothRi
     (hf := isLocalDiffeomorph_productCoverProjection A) p v w]
   exact congrArg (fun k : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ) => k.inner p v w)
     (localPullMetric_descendedMetric (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ)
-      (N := M × Surgery.Topology.Circle) (g := coverProductMetric g lambda hlambda)
+      (N := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (g := coverProductMetric g lambda hlambda)
       (f := productCoverProjection (M := M))
       (hf := isLocalDiffeomorph_productCoverProjection A)
       (hsurj := surjective_productCoverProjection (M := M))
@@ -273,12 +273,12 @@ private theorem inner_quotientProductMetric_cover [I.Boundaryless] (g : SmoothRi
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 private theorem pullbackMetricCross_coverProjection_restrictOpen_localSection
     [I.Boundaryless] (g : SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
-    (y : M × Surgery.Topology.Circle) :
+    (y : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     letI := A.charts
     letI := A.smoothManifold
     let S := LocalSection.ofLocal (⇑(productCoverProjection (M := M)))
       (isLocalDiffeomorph_productCoverProjection A) (surjective_productCoverProjection (M := M)) y
-    Diffeomorph.pullbackMetricCross ((coverProductMetric g lambda hlambda).restrictOpen S.V) S.s =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((coverProductMetric g lambda hlambda).restrictOpen S.V) S.s =
       (quotientProductMetric A g lambda hlambda).restrictOpen S.U := by
   let := A.charts
   let := A.smoothManifold
@@ -287,7 +287,7 @@ private theorem pullbackMetricCross_coverProjection_restrictOpen_localSection
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
   have hsec : (⇑(productCoverProjection (M := M))) (S.toSource z) =
-      (z : M × Surgery.Topology.Circle) := S.isSec z
+      (z : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := S.isSec z
   have hchv : mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ))
       (⇑(productCoverProjection (M := M))) (S.toSource z)
       (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) S.toSource z v) = v := by
@@ -333,12 +333,12 @@ theorem quotientVerticalUnit_contMDiff [I.Boundaryless] (g : SmoothRiemannianMet
     letI := A.charts
     letI := A.smoothManifold
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)).tangent ∞
-      (fun q : M × Surgery.Topology.Circle =>
+      (fun q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle =>
         (⟨q, quotientVerticalUnit A lambda q⟩ :
-          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × Surgery.Topology.Circle))) := by
+          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
   let := A.charts
   let := A.smoothManifold
-  let f : M × ℝ → M × Surgery.Topology.Circle := ⇑(productCoverProjection (M := M))
+  let f : M × ℝ → M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle := ⇑(productCoverProjection (M := M))
   have hcover : ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)).tangent ∞
       (fun p : M × ℝ =>
         (⟨p, coverVerticalUnit lambda p⟩ : TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))) :=
@@ -349,7 +349,7 @@ theorem quotientVerticalUnit_contMDiff [I.Boundaryless] (g : SmoothRiemannianMet
   have hcomp : ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)).tangent ∞
       (fun p : M × ℝ =>
         (⟨f p, quotientVerticalUnit A lambda (f p)⟩ :
-          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × Surgery.Topology.Circle))) := by
+          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
     refine htangent.comp hcover |>.congr ?_
     intro p
     rw [← quotientVerticalUnit_cover A lambda p]
@@ -358,24 +358,24 @@ theorem quotientVerticalUnit_contMDiff [I.Boundaryless] (g : SmoothRiemannianMet
   let S := LocalSection.ofLocal f (isLocalDiffeomorph_productCoverProjection A)
     (surjective_productCoverProjection (M := M)) q
   refine (contMDiffAt_subtype_iff (U := S.U)
-    (f := fun q' : M × Surgery.Topology.Circle =>
+    (f := fun q' : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle =>
       (⟨q', quotientVerticalUnit A lambda q'⟩ :
-        TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × Surgery.Topology.Circle)))
+        TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     (x := ⟨q, S.mem⟩)).mp ?_
   have hcomp2 : ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)).tangent ∞
       (fun z : S.U =>
         (⟨f (((S.s z : S.V) : M × ℝ)),
           quotientVerticalUnit A lambda (f (((S.s z : S.V) : M × ℝ)))⟩ :
-          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × Surgery.Topology.Circle))) :=
+          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :=
     hcomp.comp (contMDiff_subtype_val.comp S.s.contMDiff)
   have hfun : (fun z : S.U =>
         (⟨f (((S.s z : S.V) : M × ℝ)),
           quotientVerticalUnit A lambda (f (((S.s z : S.V) : M × ℝ)))⟩ :
-          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × Surgery.Topology.Circle))) =
+          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) =
       fun z : S.U =>
-        (⟨(z : M × Surgery.Topology.Circle),
-          quotientVerticalUnit A lambda (z : M × Surgery.Topology.Circle)⟩ :
-          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × Surgery.Topology.Circle)) := by
+        (⟨(z : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle),
+          quotientVerticalUnit A lambda (z : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)⟩ :
+          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     funext z
     rw [S.isSec z]
   rw [hfun] at hcomp2
@@ -390,11 +390,11 @@ theorem metricCov_quotientProductMetric_quotientVerticalUnit [I.Boundaryless] (g
         (quotientVerticalUnit A lambda) q v = 0 := by
   let := A.charts
   let := A.smoothManifold
-  let f : M × ℝ → M × Surgery.Topology.Circle := ⇑(productCoverProjection (M := M))
+  let f : M × ℝ → M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle := ⇑(productCoverProjection (M := M))
   have hf : IsLocalDiffeomorph (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) ∞ f :=
     isLocalDiffeomorph_productCoverProjection A
   let Usec : ContMDiffSection (I.prod 𝓘(ℝ, ℝ)) (E × ℝ) ∞
-      (TangentSpace (I.prod 𝓘(ℝ, ℝ)) : M × Surgery.Topology.Circle → Type _) :=
+      (TangentSpace (I.prod 𝓘(ℝ, ℝ)) : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Type _) :=
     ⟨fun q => quotientVerticalUnit A lambda q,
       quotientVerticalUnit_contMDiff A g lambda hlambda⟩
   let CVsec : ContMDiffSection (I.prod 𝓘(ℝ, ℝ)) (E × ℝ) ∞
@@ -406,13 +406,13 @@ theorem metricCov_quotientProductMetric_quotientVerticalUnit [I.Boundaryless] (g
   let Qres : ContMDiffSection (I.prod 𝓘(ℝ, ℝ)) (E × ℝ) ∞
       (TangentSpace (I.prod 𝓘(ℝ, ℝ)) : ↥S.U → Type _) :=
     restrictOpenTangentSection S.U Usec
-  have hUsec : (fun q' : M × Surgery.Topology.Circle => Usec q') =
+  have hUsec : (fun q' : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => Usec q') =
       quotientVerticalUnit A lambda := rfl
   have hQres : (fun z : ↥S.U => Qres z) =
       restrictOpenTangentField S.U (fun y => Usec y) := rfl
   have hQresval : ∀ z : ↥S.U, Qres z =
-      (quotientVerticalUnit A lambda (z : M × Surgery.Topology.Circle) :
-        TangentSpace (I.prod 𝓘(ℝ, ℝ)) (z : M × Surgery.Topology.Circle)) := by
+      (quotientVerticalUnit A lambda (z : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
+        TangentSpace (I.prod 𝓘(ℝ, ℝ)) (z : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     intro z
     simp only [Qres, restrictOpenTangentSection, ContMDiffSection.coeFn_mk,
       restrictOpenTangentField_apply]
@@ -427,7 +427,7 @@ theorem metricCov_quotientProductMetric_quotientVerticalUnit [I.Boundaryless] (g
     have hSz : S.toSource (S.s.symm y) = (y : M × ℝ) := by
       simp only [LocalSection.toSource, Diffeomorph.apply_symm_apply]
     have hsec : (⇑(productCoverProjection (M := M))) (S.toSource (S.s.symm y)) =
-        ((S.s.symm y : ↥S.U) : M × Surgery.Topology.Circle) :=
+        ((S.s.symm y : ↥S.U) : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :=
       S.isSec (S.s.symm y)
     have hchain : mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) f (S.toSource (S.s.symm y))
         (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) S.toSource (S.s.symm y)
@@ -451,7 +451,7 @@ theorem metricCov_quotientProductMetric_quotientVerticalUnit [I.Boundaryless] (g
       (((hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
         (S.toSource (S.s.symm y))).injective (hchain.trans hcv.symm)).trans
         (congrArg CVsec hSz))
-  have hmetric : Diffeomorph.pullbackMetricCross
+  have hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       ((coverProductMetric g lambda hlambda).restrictOpen S.V) S.s =
       (quotientProductMetric A g lambda hlambda).restrictOpen S.U :=
     pullbackMetricCross_coverProjection_restrictOpen_localSection A g lambda hlambda q
@@ -481,14 +481,14 @@ theorem metricCov_quotientProductMetric_quotientVerticalUnit [I.Boundaryless] (g
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem exists_pullbackMetricCross_quotientProductMetric [I.Boundaryless] (g : SmoothRiemannianMetric I M)
-    (lambda : ℝ) (hlambda : 0 < lambda) (q : M × Surgery.Topology.Circle) :
+    (lambda : ℝ) (hlambda : 0 < lambda) (q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     letI := A.charts
     letI := A.smoothManifold
-    ∃ (U : TopologicalSpace.Opens (M × Surgery.Topology.Circle))
+    ∃ (U : TopologicalSpace.Opens (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       (V : TopologicalSpace.Opens (M × ℝ))
       (s : V ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), I.prod 𝓘(ℝ, ℝ)⟯ U) (p : M × ℝ),
       q ∈ U ∧ p ∈ V ∧
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           ((quotientProductMetric A g lambda hlambda).restrictOpen U) s =
         (coverProductMetric g lambda hlambda).restrictOpen V := by
   let := A.charts
@@ -497,16 +497,16 @@ theorem exists_pullbackMetricCross_quotientProductMetric [I.Boundaryless] (g : S
     (isLocalDiffeomorph_productCoverProjection A) (surjective_productCoverProjection (M := M)) q
   refine ⟨S.U, S.V, S.s.symm, S.toSource ⟨q, S.mem⟩, S.mem, ?_, ?_⟩
   · exact (S.s ⟨q, S.mem⟩).2
-  · exact Diffeomorph.pullbackMetricCross_symm_eq_iff.mp
+  · exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp
       (pullbackMetricCross_coverProjection_restrictOpen_localSection A g lambda hlambda q)
 theorem quotientVerticalUnit_smooth_unit_parallel [I.Boundaryless] (g : SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) :
     letI := A.charts
     letI := A.smoothManifold
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)).tangent ∞
-      (fun q : M × Surgery.Topology.Circle =>
+      (fun q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle =>
         (⟨q, quotientVerticalUnit A lambda q⟩ :
-          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × Surgery.Topology.Circle))) ∧
+          TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) ∧
     (∀ q, (quotientProductMetric A g lambda hlambda).inner q
       (quotientVerticalUnit A lambda q) (quotientVerticalUnit A lambda q) = 1) ∧
     ∀ q (v : TangentSpace (I.prod 𝓘(ℝ, ℝ)) q),
@@ -565,7 +565,7 @@ theorem coverProduct_iterCov_riemannCurvature_apply [I.Boundaryless] (g : Smooth
     iterCov (coverProductMetric g lambda hlambda) 4
         (metricRm04 (coverProductMetric g lambda hlambda)) m p v =
       iterCov g 4 (metricRm04 g) m p.1 (fun i => (v i).1) :=
-  CheegerGromovCompactness.iterCov_prod_flat_apply (I := I) (J := 𝓘(ℝ, ℝ)) (M := M) (N := ℝ)
+  DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_prod_flat_apply (I := I) (J := 𝓘(ℝ, ℝ)) (M := M) (N := ℝ)
     (g := g) (h := scaleEuclidean lambda hlambda)
     (scaleEuclidean_flat lambda hlambda) m p v
 
@@ -576,7 +576,7 @@ theorem coverProduct_iterCov_ricci_apply [I.Boundaryless] (g : SmoothRiemannianM
     iterCov (coverProductMetric g lambda hlambda) 2
         (metricRicci (coverProductMetric g lambda hlambda)) m p v =
       iterCov g 2 (metricRicci g) m p.1 (fun i => (v i).1) :=
-  CheegerGromovCompactness.iterCov_ricci_prod_flat_apply (I := I) (J := 𝓘(ℝ, ℝ)) (M := M) (N := ℝ)
+  DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov_ricci_prod_flat_apply (I := I) (J := 𝓘(ℝ, ℝ)) (M := M) (N := ℝ)
     (g := g) (h := scaleEuclidean lambda hlambda)
     (scaleEuclidean_ricci_flat lambda hlambda) m p v
 
@@ -612,10 +612,10 @@ theorem coverProduct_iterCov_normSq [I.Boundaryless] (g : SmoothRiemannianMetric
           (metricRicci (coverProductMetric g lambda hlambda)) m p) =
       normSq0S g p.1 (2 + m) (iterCov g 2 (metricRicci g) m p.1) := by
   refine ⟨?_, ?_⟩
-  · exact CheegerGromovCompactness.normSq0S_prod_of_forall_fst (I := I) (J := 𝓘(ℝ, ℝ))
+  · exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.normSq0S_prod_of_forall_fst (I := I) (J := 𝓘(ℝ, ℝ))
       (M := M) (N := ℝ) g (scaleEuclidean lambda hlambda) p (4 + m) _ _
       (fun slots => coverProduct_iterCov_riemannCurvature_apply g lambda hlambda m p slots)
-  · exact CheegerGromovCompactness.normSq0S_prod_of_forall_fst (I := I) (J := 𝓘(ℝ, ℝ))
+  · exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.normSq0S_prod_of_forall_fst (I := I) (J := 𝓘(ℝ, ℝ))
       (M := M) (N := ℝ) g (scaleEuclidean lambda hlambda) p (2 + m) _ _
       (fun slots => coverProduct_iterCov_ricci_apply g lambda hlambda m p slots)
 
@@ -635,9 +635,9 @@ theorem quotientProduct_iterCov_riemannCurvature_apply [I.Boundaryless] (g : Smo
       iterCov g 4 (metricRm04 g) m p.1 (fun i => (v i).1) := by
   let := A.charts
   let := A.smoothManifold
-  have hmain := DifferentialGeometry.Geometry.Tensor.iter_cov_localPullMetric
+  have hmain := DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.iter_cov_localPullMetric
     (I := I.prod 𝓘(ℝ, ℝ)) (J := I.prod 𝓘(ℝ, ℝ))
-    (M := M × ℝ) (N := M × Surgery.Topology.Circle)
+    (M := M × ℝ) (N := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
     (g := quotientProductMetric A g lambda hlambda)
     (f := productCoverProjection (M := M))
     (hf := isLocalDiffeomorph_productCoverProjection A)
@@ -649,7 +649,7 @@ theorem quotientProduct_iterCov_riemannCurvature_apply [I.Boundaryless] (g : Smo
       intro y w
       rw [DifferentialGeometry.Geometry.Curvature.metricRm04_apply,
           DifferentialGeometry.Geometry.Curvature.metricRm04_apply]
-      exact DifferentialGeometry.Geometry.Tensor.metricRm04At_localPullMetric
+      exact DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.metricRm04At_localPullMetric
         (g := quotientProductMetric A g lambda hlambda)
         (f := productCoverProjection (M := M))
         (hf := isLocalDiffeomorph_productCoverProjection A) y w)
@@ -671,9 +671,9 @@ theorem quotientProduct_iterCov_ricci_apply [I.Boundaryless] (g : SmoothRiemanni
       iterCov g 2 (metricRicci g) m p.1 (fun i => (v i).1) := by
   let := A.charts
   let := A.smoothManifold
-  have hmain := DifferentialGeometry.Geometry.Tensor.iter_cov_localPullMetric
+  have hmain := DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.iter_cov_localPullMetric
     (I := I.prod 𝓘(ℝ, ℝ)) (J := I.prod 𝓘(ℝ, ℝ))
-    (M := M × ℝ) (N := M × Surgery.Topology.Circle)
+    (M := M × ℝ) (N := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
     (g := quotientProductMetric A g lambda hlambda)
     (f := productCoverProjection (M := M))
     (hf := isLocalDiffeomorph_productCoverProjection A)
@@ -685,7 +685,7 @@ theorem quotientProduct_iterCov_ricci_apply [I.Boundaryless] (g : SmoothRiemanni
       intro y w
       rw [DifferentialGeometry.Geometry.Curvature.metricRicci_apply,
         DifferentialGeometry.Geometry.Curvature.metricRicci_apply]
-      exact DifferentialGeometry.Geometry.Tensor.metricRicciAt_localPullMetric
+      exact DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.metricRicciAt_localPullMetric
         (g := quotientProductMetric A g lambda hlambda)
         (f := productCoverProjection (M := M))
         (hf := isLocalDiffeomorph_productCoverProjection A) y w)
@@ -696,7 +696,7 @@ theorem quotientProduct_iterCov_ricci_apply [I.Boundaryless] (g : SmoothRiemanni
 
 omit [SigmaCompactSpace M] in
 theorem quotientProduct_iterCov_normSq [I.Boundaryless] (g : SmoothRiemannianMetric I M)
-    (lambda : ℝ) (hlambda : 0 < lambda) (m : ℕ) (q : M × Surgery.Topology.Circle) :
+    (lambda : ℝ) (hlambda : 0 < lambda) (m : ℕ) (q : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     letI := A.charts
     letI := A.smoothManifold
     normSq0S (quotientProductMetric A g lambda hlambda) q (4 + m)
@@ -711,8 +711,8 @@ theorem quotientProduct_iterCov_normSq [I.Boundaryless] (g : SmoothRiemannianMet
   let := A.smoothManifold
   obtain ⟨p, rfl⟩ := surjective_productCoverProjection (M := M) q
   refine ⟨?_, ?_⟩
-  · have h := DifferentialGeometry.Geometry.Tensor.normSq0S_iterCov_localPullMetric
-      (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) (N := M × Surgery.Topology.Circle)
+  · have h := DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.normSq0S_iterCov_localPullMetric
+      (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) (N := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       (g := quotientProductMetric A g lambda hlambda)
       (f := productCoverProjection (M := M))
       (hf := isLocalDiffeomorph_productCoverProjection A)
@@ -724,15 +724,15 @@ theorem quotientProduct_iterCov_normSq [I.Boundaryless] (g : SmoothRiemannianMet
         intro y w
         rw [DifferentialGeometry.Geometry.Curvature.metricRm04_apply,
           DifferentialGeometry.Geometry.Curvature.metricRm04_apply]
-        exact DifferentialGeometry.Geometry.Tensor.metricRm04At_localPullMetric
+        exact DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.metricRm04At_localPullMetric
           (g := quotientProductMetric A g lambda hlambda)
           (f := productCoverProjection (M := M))
           (hf := isLocalDiffeomorph_productCoverProjection A) y w)
       m p
     rw [quotientProductMetric_localPull] at h
     exact h.symm.trans (coverProduct_iterCov_normSq (I := I) g lambda hlambda m p).1
-  · have h := DifferentialGeometry.Geometry.Tensor.normSq0S_iterCov_localPullMetric
-      (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) (N := M × Surgery.Topology.Circle)
+  · have h := DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.normSq0S_iterCov_localPullMetric
+      (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) (N := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       (g := quotientProductMetric A g lambda hlambda)
       (f := productCoverProjection (M := M))
       (hf := isLocalDiffeomorph_productCoverProjection A)
@@ -744,7 +744,7 @@ theorem quotientProduct_iterCov_normSq [I.Boundaryless] (g : SmoothRiemannianMet
         intro y w
         rw [DifferentialGeometry.Geometry.Curvature.metricRicci_apply,
           DifferentialGeometry.Geometry.Curvature.metricRicci_apply]
-        exact DifferentialGeometry.Geometry.Tensor.metricRicciAt_localPullMetric
+        exact DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.metricRicciAt_localPullMetric
           (g := quotientProductMetric A g lambda hlambda)
           (f := productCoverProjection (M := M))
           (hf := isLocalDiffeomorph_productCoverProjection A) y w)
@@ -754,4 +754,4 @@ theorem quotientProduct_iterCov_normSq [I.Boundaryless] (g : SmoothRiemannianMet
 
 end QuotientCurvature
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

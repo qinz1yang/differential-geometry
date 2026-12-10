@@ -27,13 +27,13 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry
 namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace Comparison.Variation.RadialEndpointVariation
+
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -43,7 +43,7 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-theorem RadialEndpointVariation.secondVariation_half_energy_le_inv_sub_quarter
+theorem secondVariation_half_energy_le_inv_sub_quarter
     {g : SmoothRiemannianMetric I M} {gamma beta : ℝ → M}
     {L kappa : ℝ} (D : RadialEndpointVariation (I := I) g gamma beta L)
     (hkappa : 0 < kappa) (hL : 2 < L)
@@ -64,7 +64,7 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv_sub_quarter
     deriv
       (fun s : ℝ => deriv
         (fun r : ℝ => (1 / 2 : ℝ) *
-          curveEnergy (I := I) g (fun t : ℝ => D.variation r t) 0 L) s) 0 ≤
+          DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => D.variation r t) 0 L) s) 0 ≤
       1 / L - kappa / 4 := by
   have hLpos : 0 < L := by linarith
   have hzeroLast : 0 ≤ L - 1 := by linarith
@@ -76,7 +76,7 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv_sub_quarter
         (fun t : ℝ ↦ D.radialField t) :=
     funext D.centralField
   let density : ℝ → ℝ := fun t ↦
-    indexFormIntegrand (I := I) g (fun u : ℝ ↦ D.variation 0 u)
+    SecondVariation.indexFormIntegrand (I := I) g (fun u : ℝ ↦ D.variation 0 u)
       (fun u : ℝ ↦ centralVariationField (I := I) D.variation u)
       (fun u : ℝ ↦ centralVariationField (I := I) D.variation u) t
   have hdensity (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) L) :
@@ -159,11 +159,11 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv_sub_quarter
           mul_le_mul_of_nonneg_left (hcurvLower t ht) (sq_nonneg (t / L))
     linarith
   have hindex :
-      indexForm (I := I) g (fun u : ℝ ↦ D.variation 0 u) 0 L
+      SecondVariation.indexForm (I := I) g (fun u : ℝ ↦ D.variation 0 u) 0 L
           (fun u : ℝ ↦ centralVariationField (I := I) D.variation u)
           (fun u : ℝ ↦ centralVariationField (I := I) D.variation u) ≤
         1 / L - kappa / 4 := by
-    rw [indexForm_eq_intervalIntegral]
+    rw [SecondVariation.indexForm_eq_intervalIntegral]
     change (∫ t in (0 : ℝ)..L, density t) ≤ 1 / L - kappa / 4
     rw [← intervalIntegral.integral_add_adjacent_intervals
       hdensityFirst hdensityLast]
@@ -185,7 +185,7 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv_sub_quarter
   exact hindex
 
 omit [T2Space M] in
-theorem RadialEndpointVariation.parallel_inner_velocity_eq_terminal
+theorem parallel_inner_velocity_eq_terminal
     {g : SmoothRiemannianMetric I M} {gamma beta : ℝ → M}
     {L : ℝ} (D : RadialEndpointVariation (I := I) g gamma beta L)
     (hgammaSmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
@@ -202,14 +202,14 @@ theorem RadialEndpointVariation.parallel_inner_velocity_eq_terminal
   have hVdiff : ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t := by
     intro t ht
-    have hrep := chartRep_congr_curve (I := I)
+    have hrep := ParallelTransport.Derivative.chartRep_congr_curve (I := I)
       D.parallelField V (D.agreesGerm t ht)
         (Filter.Eventually.of_forall fun _ ↦ rfl)
     exact hrep.differentiableAt_iff.mp (D.parallelDifferentiable t ht)
   have hVpar : ∀ t ∈ Set.Icc (0 : ℝ) L,
       covDerivAlong (I := I) g gamma V t = 0 := by
     intro t ht
-    have hcongr := covDerivAlong_congr_curve (I := I) g
+    have hcongr := ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g
       D.parallelField V (D.agreesGerm t ht)
         (Filter.Eventually.of_forall fun _ ↦ rfl)
     have hzero := D.parallelCovDeriv t ht
@@ -217,14 +217,14 @@ theorem RadialEndpointVariation.parallel_inner_velocity_eq_terminal
   have hTdiff : ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) gamma T t) t := by
     intro t _ht
-    exact velocity_chartRepAt_differentiableAt (I := I) gamma hgammaSmooth t
+    exact PerpendicularFrame.velocity_chartRepAt_differentiableAt (I := I) gamma hgammaSmooth t
   have hTpar : ∀ t ∈ Set.Icc (0 : ℝ) L,
       covDerivAlong (I := I) g gamma T t = 0 := by
     intro t ht
-    exact (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+    exact (ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
       (I := I) g gamma t hgammaSmooth).mpr
         (hgammaGeo.hasGeodesicEquationAt t)
-  have hconst := parallel_transport_preserves_inner_product
+  have hconst := ParallelTransport.Construction.parallel_transport_preserves_inner_product
     (I := I) g gamma (N := 2) le_rfl
       (hgammaSmooth.of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))))
@@ -234,8 +234,8 @@ theorem RadialEndpointVariation.parallel_inner_velocity_eq_terminal
   have hL0 := hconst L ⟨ht.1.trans ht.2, le_rfl⟩
   exact ht0.trans hL0.symm
 
-end Variation
-end Riemannian
+
+end Comparison.Variation.RadialEndpointVariation
 end Geometry
 end DifferentialGeometry
 end
@@ -253,12 +253,12 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
+open DifferentialGeometry.Geometry.Comparison.Variation
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -277,7 +277,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless]
     [T2Space (TangentBundle I M)] in
 private lemma variationHalfEnergy_differentiable
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) :
     Differentiable ℝ (variationHalfEnergy (I := I) g f L) := by
   intro s
   exact ((curveEnergy_hasDerivAt (I := I) (M := M) g f hf 0 L s).const_mul
@@ -288,7 +288,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless]
     [T2Space (TangentBundle I M)] in
 private lemma riemannianEDistOf_sq_le_variation_energy
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (L s : ℝ)
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 ≤ L) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 ≤ L) :
     (riemannianEDistOf (I := I) g (f s 0) (f s L)).toReal ^ 2 ≤
       L * curveEnergy (I := I) g (fun t : ℝ ↦ f s t) 0 L := by
   have hsmooth : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (fun t : ℝ ↦ f s t) := by
@@ -296,11 +296,11 @@ private lemma riemannianEDistOf_sq_le_variation_energy
           (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ)
           (fun t : ℝ ↦ (s, t)) := contMDiff_const.prodMk contMDiff_id
       exact (hf : ContMDiff _ _ _ _).comp hincl
-  have hcontinuous : Continuous (fun t : ℝ ↦ speedSq (I := I) g f s t) := by
-      exact (speedSq_contDiff (I := I) (M := M) g f hf).continuous.comp
+  have hcontinuous : Continuous (fun t : ℝ ↦ Curve.speedSq (I := I) g f s t) := by
+      exact (Curve.speedSq_contDiff (I := I) (M := M) g f hf).continuous.comp
         (continuous_const.prodMk continuous_id)
   simpa only [sub_zero] using
-    riemannianEDistOf_toReal_sq_le_curveEnergy (I := I) g hL
+    DifferentialGeometry.Geometry.Metric.riemannianEDistOf_toReal_sq_le_curveEnergy (I := I) g hL
       (hsmooth.of_le (by norm_num)).contMDiffOn
       hcontinuous.continuousOn.integrableOn_Icc
 
@@ -329,8 +329,8 @@ private lemma variationHalfEnergy_zero_eq
   rw [variationHalfEnergy, henergy]
   ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem farPoint_noLocalMin_of_geodesicAt
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -369,8 +369,8 @@ theorem farPoint_noLocalMin_of_geodesicAt
   let : NeZero (Module.finrank ℝ E) := ⟨Nat.ne_of_gt hpositive⟩
   let : ProperSpace M :=
     properSpace_riemMetric_of_complete_metric (I := I) (M := M) g hcomplete
-  let hEnorm : IsMetricNorm (I := I) (M := M) g :=
-    fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g :=
+    fun x v ↦ DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   obtain ⟨_hKcompact, kappa, hkappa, hmargin⟩ :=
     compact_curvature_margin (I := I) g hcomplete hsec hdim C hCcompact hCne
   let R : ℝ := max 2 (4 / kappa) + 1
@@ -401,9 +401,9 @@ theorem farPoint_noLocalMin_of_geodesicAt
   have hkappaL : 4 / kappa < L := hRkappa.trans hRL
   have hfin : riemannianEDistOf (I := I) g q x ≠ (⊤ : ENNReal) := by
     rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
-    exact riemannianEDist_ne_top (I := I) q x
+    exact Exponential.riemannianEDist_ne_top (I := I) q x
   obtain ⟨v, hvExp, hvNorm⟩ :=
-    minExp_of_complete_metric (I := I) (M := M) g hcomplete q x hfin
+    Exponential.minExp_of_complete_metric (I := I) (M := M) g hcomplete q x hfin
   have hvNormL : Real.sqrt (g.inner q v v) = L := by
     exact hvNorm.trans (by
       dsimp only [L]
@@ -439,7 +439,7 @@ theorem farPoint_noLocalMin_of_geodesicAt
         (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)) = 1 := by
     intro t
-    exact (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q w t).trans hwUnit
+    exact (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q w t).trans hwUnit
   let vL : TangentSpace I (gamma L) :=
     (mfderiv 𝓘(ℝ, ℝ) I alpha 0 (1 : ℝ) : E)
   have hvLUnit : g.inner (gamma L) vL vL = 1 := by
@@ -560,11 +560,11 @@ theorem farPoint_noLocalMin_of_geodesicAt
         (V.parallelField t) := by
     intro t ht
     have htFull : t ∈ Set.Icc (0 : ℝ) L := ⟨by linarith [ht.1, hLtwo], ht.2⟩
-    have hsegment := intrinsicGeodesic_riemannianEDist_le
+    have hsegment := Exponential.intrinsicGeodesic_riemannianEDist_le
       (I := I) g hEnorm q w (s := t) (t := L) ht.2
     have hsegmentReal : dist (gamma t) (gamma L) ≤ L - t := by
       have hleftFinite : riemannianEDist I (gamma t) (gamma L) ≠ ⊤ :=
-        riemannianEDist_ne_top (I := I) (gamma t) (gamma L)
+        Exponential.riemannianEDist_ne_top (I := I) (gamma t) (gamma L)
       have hrightFinite : ENNReal.ofReal
           (Real.sqrt (g.inner q w w) * (L - t)) ≠ ⊤ := ENNReal.ofReal_ne_top
       have hreal := (ENNReal.toReal_le_toReal hleftFinite hrightFinite).2 hsegment
@@ -633,8 +633,8 @@ theorem farPoint_noLocalMin_of_geodesicAt
     lt_of_le_of_lt hsecondUpper hstrict
   exact (not_lt_of_ge hsecondNonneg) this
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem farPoint_noLocalMin_distance
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -692,7 +692,7 @@ theorem farPoint_noLocalMin_distance
     rw [riemMetric_dist_eq (I := I) (M := M) q (alpha s)]
     rw [← riemannianEDistOf_eq_riemannianEDist (I := I) g]
     exact fun x v ↦
-      tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   intro hlocal
   apply hD q hq alpha hgeodesicAtZero (hmaps hzero) (hunit 0 hzero)
   simpa only [hcanonical] using hlocal

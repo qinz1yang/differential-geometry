@@ -18,22 +18,22 @@ public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 open Set Function Filter Bundle
 open scoped Topology ContDiff
 open DifferentialGeometry (SmoothRiemannianMetric)
 
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 noncomputable section
 
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -43,7 +43,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M] [PseudoEMetricSpace M] [SecondCountableTopology M]
 
 omit [PseudoEMetricSpace M] in
@@ -53,34 +53,34 @@ omit [NeZero (Module.finrank ℝ E)]
   [SecondCountableTopology M] in
 theorem metricRm_lifted
     (g : SmoothRiemannianMetric I M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (X Y Z W : E) :
     metricRm04StandardAt
         (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) x' X Y Z W =
       metricRm04StandardAt (I := I) (M := M) g (proj (X := M) x') X Y Z W := by
   classical
   have hRModel :
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x'
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x'
         (chartRiemannCLM
           (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) x'
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm X)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm Y)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm Z)) =
-        DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+        DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')
           (chartRiemannCLM (I := I) (M := M) g (proj (X := M) x')
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm X)
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm Y)
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm Z)) := by
     rw [chart_riemann_clm_model_apply, chart_riemann_clm_model_apply]
     refine Finset.sum_congr rfl ?_
@@ -96,80 +96,80 @@ theorem metricRm_lifted
   have hR :
       chartRiemannCLM
           (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) x'
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm X)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm Y)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm Z) =
         chartRiemannCLM (I := I) (M := M) g (proj (X := M) x')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm X)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm Y)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm Z) := by
-    apply (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+    apply (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
       (I := I) x').injective
     rw [hRModel]
-    simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
+    simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply,
       tangentSpaceModelContinuousLinearEquiv_apply]
     let R : TangentSpace I x' :=
       chartRiemannCLM (I := I) (M := M) g (proj (X := M) x')
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')).symm X)
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')).symm Y)
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')).symm Z)
-    change R = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+    change R = DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
       (I := I) x' R
-    rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply,
       tangentSpaceModelContinuousLinearEquiv_apply]
   have hMetric :
       metricRm04StandardAt
           (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) x'
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm X)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm Y)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm Z)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm W) =
         metricRm04StandardAt (I := I) (M := M) g (proj (X := M) x')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm X)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm Y)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm Z)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm W) := by
     rw [metricRm04StandardAt_eq_chartRiemannCLM,
       metricRm04StandardAt_eq_chartRiemannCLM, hR]
-    simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+    simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
     let R : TangentSpace I (proj (X := M) x') :=
       chartRiemannCLM (I := I) (M := M) g (proj (X := M) x') X Y Z
     change (g.inner (proj (X := M) x')) W R =
       (g.inner (proj (X := M) x')) W R
     rfl
-  simpa only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+  simpa only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
     using hMetric
 
 omit [PseudoEMetricSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [ConnectedSpace M] [SecondCountableTopology M] in
 theorem metricRm04At_liftedMetric_apply
     (g : SmoothRiemannianMetric I M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (v : Fin 4 → E) :
     metricRm04At (I := I) (liftedMetric (I := I) g) x' v =
       metricRm04At (I := I) g (proj x') v := by
-  have hvUp : vec4 (I := I) (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+  have hvUp : vec4 (I := I) (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
       (x := x') (v 0) (v 1) (v 2) (v 3) = v := by
     funext i
     fin_cases i <;> rfl
@@ -191,10 +191,10 @@ omit [PseudoEMetricSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M
     [SecondCountableTopology M] in
 theorem normSq0S_metricRm04At_liftedMetric
     (g : SmoothRiemannianMetric I M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
-    normSq0S (I := I) (liftedMetric (I := I) g) x' 4
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (liftedMetric (I := I) g) x' 4
         (metricRm04At (I := I) (liftedMetric (I := I) g) x') =
-      normSq0S (I := I) g (proj x') 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g (proj x') 4
         (metricRm04At (I := I) g (proj x')) := by
   classical
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) g (proj x')
@@ -212,7 +212,7 @@ theorem normSq0S_metricRm04At_liftedMetric
   rw [normSq0S_identity_eq_sum_sq (I := I) (liftedMetric (I := I) g) x' 4 b' hinv',
     normSq0S_identity_eq_sum_sq (I := I) g (proj x') 4 b hinv]
   refine Finset.sum_congr rfl fun slots _ => ?_
-  rw [component0S_apply, component0S_apply]
+  rw [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply]
   change (metricRm04At (I := I) (liftedMetric (I := I) g) x'
       (fun a : Fin 4 => b (slots a))) ^ 2 =
     (metricRm04At (I := I) g (proj x') (fun a : Fin 4 => b (slots a))) ^ 2
@@ -223,7 +223,7 @@ omit [PseudoEMetricSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M
     [ConnectedSpace M] [SecondCountableTopology M] in
 theorem metricAlgebraicCurvatureTensorAt_lifted_mem_curvatureOperatorNonnegativeCone_iff
     (g : SmoothRiemannianMetric I M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     metricAlgebraicCurvatureTensorAt (I := I) (liftedMetric (I := I) g) x' ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) ↔
       metricAlgebraicCurvatureTensorAt (I := I) g (proj x') ∈
@@ -251,7 +251,7 @@ omit [PseudoEMetricSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M
     [ConnectedSpace M] [SecondCountableTopology M] in
 theorem metricRm04_lifted_mem_sectionalNonnegativeCone_iff
     (g : SmoothRiemannianMetric I M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     metricRm04At (I := I) (liftedMetric (I := I) g) x' ∈
         tensor04SectionalNonnegativeCone (I := I) ↔
       metricRm04At (I := I) g (proj x') ∈
@@ -275,11 +275,11 @@ theorem metricRm_lift_one
       metricRm04StandardAt (I := I) (M := M) g x X Y Y X =
         c * (g.inner x X X * g.inner x Y Y -
           g.inner x X Y * g.inner x X Y)) :
-    ∀ (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    ∀ (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
         (X Y Z W : E),
       metricRm04StandardAt
           (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) (scaleMetric (I := I) c hc g))
           x' X Y Z W =
         (liftedMetric (I := I) (scaleMetric (I := I) c hc g)).inner x' Y Z *
@@ -302,7 +302,7 @@ theorem riemannOp_lift_one
       metricRm04StandardAt (I := I) (M := M) g x X Y Y X =
         c * (g.inner x X X * g.inner x Y Y -
           g.inner x X Y * g.inner x X Y)) :
-    ∀ (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    ∀ (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
         (X Y Z : E),
       riemannOp
           (leviCivitaConnection (I := I)
@@ -314,7 +314,7 @@ theorem riemannOp_lift_one
   have hRm : ∀ A B C D : E,
       metricRm04StandardAt
           (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) (scaleMetric (I := I) c hc g))
           x' A B C D =
         1 * ((liftedMetric (I := I) (scaleMetric (I := I) c hc g)).inner x' B C *
@@ -336,43 +336,43 @@ theorem riemannOp_lift_one
   simpa only [one_smul] using
     riemannOp_of_rm
       (I := I)
-      (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+      (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
       (liftedMetric (I := I) (scaleMetric (I := I) c hc g)) x' 1 hRm X Y Z
 
 omit [PseudoEMetricSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] [ConnectedSpace M] [SecondCountableTopology M] in
 theorem riemannOp_lifted_natural (g : SmoothRiemannianMetric I M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (v' w' u' : E)
     (h_lifted : chartRiemannBasisIdentity
         (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) x')
     (h_base : chartRiemannBasisIdentity (I := I) (M := M) g (proj (X := M) x')) :
     riemannOp (leviCivitaConnection (I := I) (liftedMetric (I := I) g)) x' v' w' u' =
       riemannOp (leviCivitaConnection (I := I) g) (proj x') v' w' u' := by
   classical
   have hRModel :
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x'
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x'
         (chartRiemannCLM
           (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) x'
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm v')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm w')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm u')) =
-        DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+        DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')
           (chartRiemannCLM (I := I) (M := M) g (proj (X := M) x')
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm v')
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm w')
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm u')) := by
     rw [chart_riemann_clm_model_apply, chart_riemann_clm_model_apply]
     refine Finset.sum_congr rfl ?_
@@ -386,74 +386,74 @@ theorem riemannOp_lifted_natural (g : SmoothRiemannianMetric I M)
     rw [chartRiemannTensor_lifted (I := I) (M := M) g x' x'
       (mem_chart_source H x') i j k l]
   have hModel :
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x'
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x'
         (riemannOp (leviCivitaConnection (I := I) (liftedMetric (I := I) g)) x'
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm v')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm w')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm u')) =
-        DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+        DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')
           (riemannOp (leviCivitaConnection (I := I) g) (proj (X := M) x')
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm v')
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm w')
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm u')) := by
     rw [riemannOp_eq_chartRiemannCLM_apply_of_basis_identity
           (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) x' h_lifted,
         riemannOp_eq_chartRiemannCLM_apply_of_basis_identity
           (I := I) (M := M) g (proj (X := M) x') h_base]
     exact hRModel
   have hR :
       riemannOp (leviCivitaConnection (I := I) (liftedMetric (I := I) g)) x'
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm v')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm w')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) x').symm u') =
         riemannOp (leviCivitaConnection (I := I) g) (proj (X := M) x')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm v')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm w')
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm u') := by
-    apply (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+    apply (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
       (I := I) x').injective
     rw [hModel]
-    simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
+    simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply,
       tangentSpaceModelContinuousLinearEquiv_apply]
     let R : TangentSpace I x' :=
       riemannOp (leviCivitaConnection (I := I) g) (proj (X := M) x')
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')).symm v')
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')).symm w')
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')).symm u')
-    change R = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
+    change R = DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv
       (I := I) x' R
-    rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply,
       tangentSpaceModelContinuousLinearEquiv_apply]
-  simpa only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+  simpa only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
     using hR
 
 omit [PseudoEMetricSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] [ConnectedSpace M] [SecondCountableTopology M] in
 theorem ricciTensor_lifted_natural (g : SmoothRiemannianMetric I M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (v' w' : E)
     (h_lifted : chartRiemannBasisIdentity
         (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) x')
     (h_base : chartRiemannBasisIdentity (I := I) (M := M) g (proj (X := M) x')) :
     ricciTensor (I := I) (liftedMetric (I := I) g) x' v' w' =
@@ -461,22 +461,22 @@ theorem ricciTensor_lifted_natural (g : SmoothRiemannianMetric I M)
   classical
   rw [ricciTensor_apply_basisSum
         (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) x' v' w',
       ricciTensor_apply_basisSum (I := I) (M := M) g (proj (X := M) x') v' w']
   refine Finset.sum_congr rfl ?_
   intro i _
   have hRiem :
       riemannOp (cov := leviCivitaConnection (I := I) (liftedMetric (I := I) g)) x'
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) v' w' =
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) v' w' =
         riemannOp (cov := leviCivitaConnection (I := I) g) (proj (X := M) x')
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) v' w' :=
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) v' w' :=
     riemannOp_lifted_natural (I := I) (M := M) g x'
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) v' w' h_lifted h_base
-  simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_repr,
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply,
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) v' w' h_lifted h_base
+  simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_repr,
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply,
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply,
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply,
     tangentSpaceModelContinuousLinearEquiv_apply]
   rw [hRiem]
 
@@ -486,14 +486,14 @@ omit [PseudoEMetricSpace M]
   [SecondCountableTopology M]
   [SigmaCompactSpace M] in
 theorem metricScalarAt_lifted (g : SmoothRiemannianMetric I M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     metricScalarAt (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) x' =
       metricScalarAt (I := I) g (proj x') := by
   classical
   obtain ⟨bb, hbb⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g (proj x')
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g (proj x')
   let eb : TangentSpace I (proj x') ≃L[ℝ] E :=
     tangentSpaceModelContinuousLinearEquiv (I := I) (proj x')
   let ex : TangentSpace I x' ≃L[ℝ] E :=
@@ -513,10 +513,10 @@ theorem metricScalarAt_lifted (g : SmoothRiemannianMetric I M)
     rw [← h]
     change g.inner (proj x') (bb i) (bb j) = _
     exact hb0 i j
-  have hi0 : MetricInverseInBasis (I := I) g (proj x') bb
+  have hi0 : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g (proj x') bb
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I (proj x'))))) :=
     metricInverseInBasis_of_orthonormal (I := I) g bb hb0
-  have hi1 : MetricInverseInBasis (I := I)
+  have hi1 : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I)
       (liftedMetric (I := I) g) x' b1
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I (proj x'))))) :=
     metricInverseInBasis_of_orthonormal (I := I) (liftedMetric (I := I) g) b1 hb1
@@ -525,7 +525,7 @@ theorem metricScalarAt_lifted (g : SmoothRiemannianMetric I M)
       (I := I) (liftedMetric (I := I) g) b1
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I (proj x'))))) hi1
       (metricRicciAt (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) x'),
     DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis
       (I := I) g bb
@@ -534,7 +534,7 @@ theorem metricScalarAt_lifted (g : SmoothRiemannianMetric I M)
   apply Finset.sum_congr rfl
   intro i hi
   have hric : metricRicciAt (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) x' (vec2 (b1 i) (b1 i)) =
       metricRicciAt (I := I) g (proj x') (vec2 (bb i) (bb i)) := by
     rw [metricRicciAt_apply_eq_ricciTensor, metricRicciAt_apply_eq_ricciTensor]
@@ -561,10 +561,10 @@ omit [SigmaCompactSpace M] [ConnectedSpace M] [SecondCountableTopology M] in
 theorem ricciBoundedBelow_liftedMetric_of_base
     {g : SmoothRiemannianMetric I M} {κ : ℝ}
     (hRic : RicciBoundedBelow (I := I) g κ)
-    (h_lifted_all : ∀ x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M,
+    (h_lifted_all : ∀ x' : DifferentialGeometry.Topology.Covering.UniversalCover M,
         chartRiemannBasisIdentity
           (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) x')
     (h_base_all : ∀ x : M, chartRiemannBasisIdentity (I := I) (M := M) g x) :
     RicciBoundedBelow (I := I) (liftedMetric (I := I) g) κ := by
@@ -581,10 +581,10 @@ theorem ricciBoundedBelow_liftedMetric_of_base
   rw [h_inner, h_ric]
   exact hRic x v'
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 end

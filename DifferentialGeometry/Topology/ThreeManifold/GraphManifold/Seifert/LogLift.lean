@@ -17,12 +17,12 @@ set_option autoImplicit false
 
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private theorem injective_of_det_ne_zero {A : ℂ →L[ℝ] ℂ} (h : A.det ≠ 0) :
     Function.Injective A := by
@@ -33,11 +33,11 @@ private theorem injective_of_det_ne_zero {A : ℂ →L[ℝ] ℂ} (h : A.det ≠ 
 private theorem finrank_complex_prod_real : Module.finrank ℝ (ℂ × ℝ) = 3 := by
   rw [Module.finrank_prod, Complex.finrank_real_complex, Module.finrank_self]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Geometry.Hyperbolic
 
 theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : Set ℂ} (hO : IsOpen O)
     (hf : ContDiffOn ℝ ∞ f O) (hθ : ContDiffOn ℝ ∞ θ O) {p₀ : ModelCoordinates}
@@ -50,7 +50,7 @@ theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : S
   have hS : IsOpen S := hO.preimage hLc.continuous
   have hK : ContDiffOn ℝ ∞ (fun p : ModelCoordinates => (f (L p), p 2 - θ (L p))) S :=
     (hf.comp hLc.contDiffOn (mapsTo_preimage L O)).prodMk
-      ((DifferentialGeometry.Geometry.CoordinateMetrics.coord 2).contDiff.contDiffOn.sub (hθ.comp hLc.contDiffOn (mapsTo_preimage L O)))
+      ((DifferentialGeometry.Geometry.Thurston.Models.coord 2).contDiff.contDiffOn.sub (hθ.comp hLc.contDiffOn (mapsTo_preimage L O)))
   refine isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv hS hp₀
     (contMDiffOn_iff_contDiffOn.2 hK) ?_
   have hfd : HasFDerivAt f (fderiv ℝ f (L p₀)) (L p₀) :=
@@ -59,14 +59,14 @@ theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : S
     ((hθ.contDiffAt (hO.mem_nhds hp₀)).differentiableAt (by simp)).hasFDerivAt
   have hL : HasFDerivAt L (logPointDeriv p₀) p₀ := hasFDerivAt_logPoint p₀
   have h1 := hfd.comp p₀ hL
-  have h2 := ((DifferentialGeometry.Geometry.CoordinateMetrics.coord 2).hasFDerivAt (x := p₀)).sub (hθd.comp p₀ hL)
+  have h2 := ((DifferentialGeometry.Geometry.Thurston.Models.coord 2).hasFDerivAt (x := p₀)).sub (hθd.comp p₀ hL)
   have hK' : HasFDerivAt (fun p : ModelCoordinates => (f (L p), p 2 - θ (L p)))
       ((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
-        (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) p₀ := h1.prodMk h2
+        (DifferentialGeometry.Geometry.Thurston.Models.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) p₀ := h1.prodMk h2
   rw [hK'.hasMFDerivAt.mfderiv]
   have hA : Function.Injective
       ((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
-        (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) := by
+        (DifferentialGeometry.Geometry.Thurston.Models.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) := by
     refine (injective_iff_map_eq_zero _).2 fun v hv => ?_
     have hv1 : fderiv ℝ f (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.fst hv
     have hv2 : v 2 - fderiv ℝ θ (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.snd hv
@@ -81,13 +81,13 @@ theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : S
     · exact hv2
   exact ⟨(LinearEquiv.ofBijective
     (((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
-      (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) :
+      (DifferentialGeometry.Geometry.Thurston.Models.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) :
       EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℂ × ℝ)
     ⟨hA, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
       (finrank_euclideanSpace_fin.trans finrank_complex_prod_real.symm)
       (f := (((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
-        (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) :
+        (DifferentialGeometry.Geometry.Thurston.Models.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) :
         EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℂ × ℝ))).mp hA⟩).toContinuousLinearEquiv,
     by ext x; rfl⟩
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

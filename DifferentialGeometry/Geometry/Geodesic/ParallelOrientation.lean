@@ -9,13 +9,11 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.VectorBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+open DifferentialGeometry.Topology.Orientation.VectorBundle
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -57,7 +55,7 @@ theorem parallelTransportToTime_continuous (g : SmoothRiemannianMetric I M) (γ 
       (⟨γ t, parallelTransportLinearEquivToTime g γ (hγ.of_le (by decide)) hL t v⟩ :
         TangentBundle I M)) := by
   obtain ⟨V, hV0, hdiff, hpar, hs⟩ := parallelTransport_section_contMDiffOn g γ hγ hL v
-  have heq := parallel_field_eq_section g γ (hγ.of_le (by decide)) hL V v hV0 hdiff hpar
+  have heq := Comparison.Variation.parallel_field_eq_section g γ (hγ.of_le (by decide)) hL V v hV0 hdiff hpar
   have hc := continuousOn_iff_continuous_domRestrict.mp hs.continuousOn
   convert hc using 1
   funext t
@@ -99,4 +97,4 @@ theorem parallelTransport_preserves_orientation {n : ℕ} [NeZero n]
   exact (b₀.orientation_map (parallelTransportLinearEquivOnIcc (I := I) g γ
     (hγ.of_le (by decide)) hL)).symm.trans hend
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

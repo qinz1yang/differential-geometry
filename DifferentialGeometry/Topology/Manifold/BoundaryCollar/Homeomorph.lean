@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CollarStrip
 
 open Set Function Filter Manifold Topology
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar

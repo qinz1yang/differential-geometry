@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 abbrev ProductHalfSpaceBoundary.EuclideanSpace1 := EuclideanSpace ℝ (Fin 1)
@@ -24,7 +24,7 @@ theorem productHalfSpaceBoundaryInclusion_apply (x : (EuclideanSpace ℝ (Fin 2)
 
 theorem frontier_product : frontier (range ProductHalfSpaceBoundary.SphereHalfSpaceModel) = {x : ProductHalfSpaceBoundary.ProductEuclideanSpace | x.2 = 0} := by
   rw [ModelWithCorners.range_prod, ModelWithCorners.Boundaryless.range_eq_univ,
-    frontier_univ_prod_eq, EuclideanHalfSpaceInstance.frontier_range_modelWithCornersEuclideanHalfSpace_eq]
+    frontier_univ_prod_eq, DifferentialGeometry.Geometry.Boundary.Model.frontier_range_modelWithCornersEuclideanHalfSpace_eq]
   ext x
   simp only [mem_prod, mem_univ, true_and, mem_ofPred_eq]
   constructor

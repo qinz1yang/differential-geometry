@@ -55,6 +55,9 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -64,11 +67,11 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Bundle Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
 open Connection Curvature
-open CovariantDerivativeAlong
-open Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 
@@ -107,8 +110,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -116,33 +119,33 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u v w : TangentSpace I p)
     (hR : ∀ t ∈ Set.Icc (0 : Real) 1,
-      ∀ X : TangentSpace I (intrinsicGeodesic (I := I) g hEnorm p u t),
+      ∀ X : TangentSpace I (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u t),
         riemannOp (leviCivitaConnection (I := I) g)
-          (intrinsicGeodesic (I := I) g hEnorm p u t) X
+          (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u t) X
           (curveVelocity (I := I)
-            (intrinsicGeodesic (I := I) g hEnorm p u) t)
+            (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u) t)
           (curveVelocity (I := I)
-            (intrinsicGeodesic (I := I) g hEnorm p u) t) = 0) :
-    g.inner (expMapIntrinsic (I := I) g hEnorm p u)
+            (Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u) t) = 0) :
+    g.inner (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p u)
         (mfderiv 𝓘(Real, E) I
-          (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+          (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from z)) (u : E) (v : E))
         (mfderiv 𝓘(Real, E) I
-          (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+          (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from z)) (u : E) (w : E)) =
       g.inner p v w := by
   classical
-  let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
-  have hγeq : (fun t : Real => intrinsicGeodesic (I := I) g hEnorm p u t) = γ := rfl
+  let γ : Real → M := Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u
+  have hγeq : (fun t : Real => Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p u t) = γ := rfl
   have hγ : ContMDiff 𝓘(Real, Real) I ∞ γ := by
-    simpa only [γ] using intrinsicGeodesic_contMDiff (I := I) g hEnorm p u
+    simpa only [γ] using Intrinsic.Geodesic.intrinsicGeodesic_contMDiff (I := I) g hEnorm p u
   have hγ2 : ContMDiff 𝓘(Real, Real) I (2 : ℕ∞) γ :=
     hγ.of_le ENat.LEInfty.out
   obtain ⟨basis, hON0⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g (γ 0)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g (γ 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
     exists_parallel_orthonormal_frame_of_contMDiff (I := I) g γ (N := 2) (by norm_num) hγ2
       (L := 1) one_pos basis hON0
@@ -164,21 +167,21 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
         (∀ t ∈ Set.Icc (0 : Real) 1,
           covDerivAlong (I := I) g γ P t = 0) ∧
         mfderiv 𝓘(Real, E) I
-            (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+            (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
               (show TangentSpace I p from z)) (u : E) (a : E) = P 1 := by
     obtain ⟨δ, hδ, P, hP0, hPdiff, hPpar⟩ :=
-      exists_global_parallel_transport_on_Ioo (I := I) g γ
+      ParallelTransport.Construction.exists_global_parallel_transport_on_Ioo (I := I) g γ
         (N := 2) (by norm_num) hγ2 (L := 1) one_pos a
     let Fvar : Real → Real → M := fun s t =>
-      intrinsicGeodesic (I := I) g hEnorm p (u + s • a) t
+      Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p (u + s • a) t
     let J : ∀ t, TangentSpace I (γ t) := fun t =>
       mfderiv 𝓘(Real, Real) I (fun s : Real => Fvar s t) 0 (1 : Real)
     let Z : ∀ t, TangentSpace I (γ t) := fun t => t • P t
-    have hFvar : IsSmoothVariation (I := I) Fvar := by
+    have hFvar : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) Fvar := by
       change ContMDiff (𝓘(Real, Real).prod 𝓘(Real, Real)) I (8 : Nat)
         (fun q : Real × Real =>
-          intrinsicGeodesic (I := I) g hEnorm p (u + q.1 • a) q.2)
-      exact (intrinsicVar_smooth (I := I) g hEnorm p (u : E) (a : E)).of_le
+          Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p (u + q.1 • a) q.2)
+      exact (Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p (u : E) (a : E)).of_le
         ENat.LEInfty.out
     have hcentral : (fun t : Real => Fvar 0 t) = γ := by
       funext t
@@ -194,12 +197,12 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
       hPpar t (hIoo t ht)
     have hZdiff (t : Real) (ht : t ∈ Set.Icc (0 : Real) 1) :
         DifferentiableAt Real (chartRepAt (I := I) γ Z t) t := by
-      rw [show Z = fun s => s • P s from rfl, chartRepAt_smulFun]
+      rw [show Z = fun s => s • P s from rfl, Derivative.chartRepAt_smulFun]
       exact differentiableAt_id.smul (hPdiff' t ht)
     have hZcov (t : Real) (ht : t ∈ Set.Ioo (-δ) (1 + δ)) :
         covDerivAlong (I := I) g γ Z t = P t := by
       rw [show Z = fun s => s • P s from rfl,
-        covDerivAlong_smulFun (I := I) g γ (fun s : Real => s) P t
+        Derivative.covDerivAlong_smulFun (I := I) g γ (fun s : Real => s) P t
           differentiableAt_id (hPdiff t ht), hPpar t ht]
       simp
     have hDZdiff (t : Real) (ht : t ∈ Set.Icc (0 : Real) 1) :
@@ -210,11 +213,11 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
           covDerivAlong (I := I) g γ Z s = P s := by
         filter_upwards [isOpen_Ioo.mem_nhds (hIoo t ht)] with s hs
         exact hZcov s hs
-      rw [(chartRepAt_eventuallyEq_of_eventuallyEq (I := I) γ heq).differentiableAt_iff]
+      rw [(ParallelTransport.Construction.chartRepAt_eventuallyEq_of_eventuallyEq (I := I) γ heq).differentiableAt_iff]
       exact hPdiff' t ht
     have hJdiff (t : Real) (ht : t ∈ Set.Icc (0 : Real) 1) :
         DifferentiableAt Real (chartRepAt (I := I) γ J t) t := by
-      have h := variationField_chartRep_differentiableAt (I := I) Fvar hFvar t
+      have h := Comparison.Variation.FirstVariation.variationField_chartRep_differentiableAt (I := I) Fvar hFvar t
       rw [hcentral] at h
       change DifferentiableAt Real (chartRepAt (I := I) γ J t) t at h
       exact h
@@ -222,7 +225,7 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
         DifferentiableAt Real
           (chartRepAt (I := I) γ
             (fun s => covDerivAlong (I := I) g γ J s) t) t := by
-      have h := variationField_covDeriv_chartRep_differentiableAt
+      have h := Comparison.Variation.FirstVariation.variationField_covDeriv_chartRep_differentiableAt
         (I := I) g Fvar hFvar t
       rw [hcentral] at h
       change DifferentiableAt Real
@@ -231,7 +234,7 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
       exact h
     have hJacJ (t : Real) (ht : t ∈ Set.Icc (0 : Real) 1) :
         IsJacobiAt (I := I) g γ J t := by
-      have h := intrinsic_jacobi (I := I) g hEnorm p (u : E) (a : E) t
+      have h := Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (a : E) t
       rw [hγeq] at h
       change IsJacobiAt (I := I) g γ J t at h
       exact h
@@ -243,7 +246,7 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
         exact hZcov s hs
       have hD2 : covDerivAlong (I := I) g γ
           (fun s => covDerivAlong (I := I) g γ Z s) t = 0 := by
-        rw [covDerivAlong_congr_of_eventuallyEq (I := I) g γ heq]
+        rw [ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g γ heq]
         exact hPpar' t ht
       change covDerivAlong (I := I) g γ
           (fun s => covDerivAlong (I := I) g γ Z s) t +
@@ -271,14 +274,14 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
     have hJ0 : J 0 = Z 0 := by
       have hconst : (fun s : Real => Fvar s 0) = fun _ : Real => p := by
         funext s
-        exact intrinsicGeodesic_zero (I := I) g hEnorm p _
+        exact Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p _
       simp only [J, Z, zero_smul]
       rw [hconst, mfderiv_const]
       rfl
     have hDJ0 : covDerivAlong (I := I) g γ J 0 =
         covDerivAlong (I := I) g γ Z 0 := by
       have hleft : (covDerivAlong (I := I) g γ J 0 : E) = a := by
-        have h := intrinsic_jacobi_d0 (I := I) g hEnorm p (u : E) (a : E)
+        have h := Variation.intrinsic_jacobi_d0 (I := I) g hEnorm p (u : E) (a : E)
         rw [hγeq] at h
         change (covDerivAlong (I := I) g γ J 0 : E) = a at h
         exact h
@@ -296,48 +299,48 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
       simpa only [Z, one_smul] using h
     have hJone : J 1 =
         mfderiv 𝓘(Real, E) I
-          (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+          (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from z)) (u : E) (a : E) := by
-      have h := intrinsic_jacobi_one (I := I) g hEnorm p (u : E) (a : E)
+      have h := Variation.intrinsic_jacobi_one (I := I) g hEnorm p (u : E) (a : E)
       change J 1 =
         mfderiv 𝓘(Real, E) I
-          (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+          (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from z)) (u : E) (a : E) at h
       exact h
     refine ⟨P, hP0, hPdiff', hPpar', ?_⟩
     exact hJone.symm.trans hJP
   obtain ⟨V, hV0, hVdiff, hVpar, hVone⟩ := hendpoint v
   obtain ⟨W, hW0, hWdiff, hWpar, hWone⟩ := hendpoint w
-  have hinner := parallel_transport_preserves_inner_product (I := I) g γ
+  have hinner := ParallelTransport.Construction.parallel_transport_preserves_inner_product (I := I) g γ
     (N := 2) (by norm_num) hγ2 V W hVdiff hWdiff hVpar hWpar
       1 (by norm_num)
   rw [← hVone, ← hWone, hV0, hW0] at hinner
-  have hγ0 : γ 0 = p := intrinsicGeodesic_zero (I := I) g hEnorm p u
+  have hγ0 : γ 0 = p := Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p u
   rw [hγ0] at hinner
-  change g.inner (expMapIntrinsic (I := I) g hEnorm p u)
+  change g.inner (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p u)
       (mfderiv 𝓘(Real, E) I
-        (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+        (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from z)) (u : E) (v : E))
       (mfderiv 𝓘(Real, E) I
-        (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+        (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from z)) (u : E) (w : E)) =
     g.inner p v w
   with_unfolding_all exact hinner
 
 theorem expMapIntrinsic_isLocalDiffeomorphAt_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
       riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (u : E) :
     IsLocalDiffeomorphAt (modelWithCornersSelf Real E) I 1
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+      (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from z)) u := by
-  let q : M := expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from u)
-  let F : E → M := fun z : E => expMapIntrinsic (I := I) g hEnorm p
+  let q : M := Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from u)
+  let F : E → M := fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from z)
   have hF : ContMDiffAt (modelWithCornersSelf Real E) I ∞ F u := by
-    exact (intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffAt
+    exact (Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffAt
   let Df : E →L[Real] TangentSpace I q :=
     mfderiv (modelWithCornersSelf Real E) I F u
   let eQ : TangentSpace I q ≃L[Real] E :=
@@ -382,26 +385,26 @@ theorem expMapIntrinsic_isLocalDiffeomorphAt_of_riemannOp_eq_zero
     intro v
     change eD.symm (D v) = v
     exact eD.symm_apply_apply _
-  apply DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
+  apply DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
     (n := (1 : WithTop ℕ∞)) (by norm_num) (by norm_num)
     (hF.of_le (by norm_num))
   exact ContinuousLinearMap.IsInvertible.of_inverse hleft hright
 
 theorem expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
       riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) :
     IsLocalDiffeomorph (modelWithCornersSelf Real E) I ∞
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+      (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from z)) := by
   rw [isLocalDiffeomorph_iff_isLocalDiffeomorphOn_univ]
-  apply DifferentialGeometry.Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty
+  apply DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn_infty
     isOpen_univ
-    (intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffOn
+    (Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffOn
   intro u _
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
     (show TangentSpace I p from z)
   let q : M := F u
   let Df : E →L[Real] TangentSpace I q :=
@@ -450,7 +453,7 @@ theorem expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero
   have hmf : (mfderiv (modelWithCornersSelf Real E) I F u).IsInvertible :=
     ContinuousLinearMap.IsInvertible.of_inverse hleft hright
   have hmdiff : MDifferentiableAt (modelWithCornersSelf Real E) I F u :=
-    ((intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffAt).mdifferentiableAt
+    ((Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffAt).mdifferentiableAt
       (by norm_num)
   have hderiv :
       fderiv Real (writtenInExtChartAt (modelWithCornersSelf Real E) I u F)
@@ -463,19 +466,19 @@ theorem expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero
 
 theorem expMapIntrinsic_mfderiv_inner_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
       riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (u v w : E) :
     (inner Real (show TangentSpace I p from v)
       (show TangentSpace I p from w) : Real) =
-      g.inner (expMapIntrinsic (I := I) g hEnorm p
+      g.inner (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from u))
         (mfderiv (modelWithCornersSelf Real E) I
-          (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+          (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from z)) u v)
         (mfderiv (modelWithCornersSelf Real E) I
-          (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+          (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
             (show TangentSpace I p from z)) u w) := by
   rw [hEnorm.inner_eq p v w]
   exact (expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
@@ -486,20 +489,20 @@ theorem expMapIntrinsic_mfderiv_inner_of_riemannOp_eq_zero
 set_option backward.isDefEq.respectTransparency false in
 private theorem exists_flat_exp_deck_diffeomorph
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
       riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (u v : E)
-    (huv : expMapIntrinsic (I := I) g hEnorm p
+    (huv : Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from u) =
-      expMapIntrinsic (I := I) g hEnorm p
+      Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from v)) :
     ∃ A : Diffeomorph (modelWithCornersSelf Real E)
         (modelWithCornersSelf Real E) E E ∞,
       A u = v ∧
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+      (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from A z)) =
-        (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+        (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from z)) ∧
       ∀ z a b : E,
         (inner Real (show TangentSpace I p from
@@ -510,13 +513,13 @@ private theorem exists_flat_exp_deck_diffeomorph
               A z b) : Real) =
         inner Real (show TangentSpace I p from a)
           (show TangentSpace I p from b) := by
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
     (show TangentSpace I p from z)
   change F u = F v at huv
   let eP : TangentSpace I p ≃L[Real] E :=
     tangentSpaceModelContinuousLinearEquiv (I := I) p
   let gE : SmoothRiemannianMetric (modelWithCornersSelf Real E) E :=
-    Diffeomorph.pullbackMetricCross (flatModelMetric (TangentSpace I p))
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (flatModelMetric (TangentSpace I p))
       eP.symm.toDiffeomorph
   have hePmf : ∀ z : E, ∀ a : TangentSpace (modelWithCornersSelf Real E) z,
       mfderiv (modelWithCornersSelf Real E)
@@ -537,9 +540,9 @@ private theorem exists_flat_exp_deck_diffeomorph
           (show TangentSpace I p from b) := by
     intro z a b
     with_unfolding_all
-      rw [show gE = Diffeomorph.pullbackMetricCross
+      rw [show gE = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (flatModelMetric (TangentSpace I p)) eP.symm.toDiffeomorph from rfl,
-        Diffeomorph.pullbackMetricCross_inner,
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
         hePmf z a, hePmf z b]
       rfl
   have hlocal := expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero
@@ -616,7 +619,7 @@ private theorem exists_flat_exp_deck_diffeomorph
     have hFAlocal : IsLocalDiffeomorph (modelWithCornersSelf Real E) I ∞
         (F ∘ A) := fun z =>
       (A.isLocalDiffeomorph z).comp I M (hlocal (A z))
-    apply DifferentialGeometry.Geometry.Riemannian.localIso_rigid
+    apply DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.localIso_rigid
       (I := modelWithCornersSelf Real E) (J := I)
       gE g
       hFAlocal
@@ -642,19 +645,19 @@ private theorem exists_flat_exp_deck_diffeomorph
 set_option backward.isDefEq.respectTransparency false in
 private theorem flat_exp_deck_diffeomorph_eq_of_eq
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
       riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M)
     (A B : Diffeomorph (modelWithCornersSelf Real E)
       (modelWithCornersSelf Real E) E E ∞)
-    (hAF : (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+    (hAF : (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from A z)) =
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+      (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from z)))
-    (hBF : (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+    (hBF : (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from B z)) =
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+      (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from z)))
     (hAinner : ∀ z a b : E,
       (inner Real (show TangentSpace I p from
@@ -675,12 +678,12 @@ private theorem flat_exp_deck_diffeomorph_eq_of_eq
       inner Real (show TangentSpace I p from a)
         (show TangentSpace I p from b))
     {z : E} (hz : A z = B z) : A = B := by
-  let F : E → M := fun y => expMapIntrinsic (I := I) g hEnorm p
+  let F : E → M := fun y => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
     (show TangentSpace I p from y)
   let eP : TangentSpace I p ≃L[Real] E :=
     tangentSpaceModelContinuousLinearEquiv (I := I) p
   let gE : SmoothRiemannianMetric (modelWithCornersSelf Real E) E :=
-    Diffeomorph.pullbackMetricCross (flatModelMetric (TangentSpace I p))
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (flatModelMetric (TangentSpace I p))
       eP.symm.toDiffeomorph
   have hePmf : ∀ y : E, ∀ a : TangentSpace (modelWithCornersSelf Real E) y,
       mfderiv (modelWithCornersSelf Real E)
@@ -701,9 +704,9 @@ private theorem flat_exp_deck_diffeomorph_eq_of_eq
           (show TangentSpace I p from (show E from b)) := by
     intro y a b
     with_unfolding_all
-      rw [show gE = Diffeomorph.pullbackMetricCross
+      rw [show gE = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (flatModelMetric (TangentSpace I p)) eP.symm.toDiffeomorph from rfl,
-        Diffeomorph.pullbackMetricCross_inner,
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
         hePmf y a, hePmf y b]
       rfl
   have hApres : ∀ y : E, ∀ a b : TangentSpace (modelWithCornersSelf Real E) y,
@@ -734,9 +737,9 @@ private theorem flat_exp_deck_diffeomorph_eq_of_eq
     rw [hz]
     apply (hlocal.mfderivToContinuousLinearEquiv (by norm_num) (B z)).injective
     have hcomp : F ∘ A = F ∘ B := by
-      change (fun y : E => expMapIntrinsic (I := I) g hEnorm p
+      change (fun y : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from A y)) =
-        (fun y : E => expMapIntrinsic (I := I) g hEnorm p
+        (fun y : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from B y))
       exact hAF.trans hBF.symm
     have hmf := congrArg
@@ -751,7 +754,7 @@ private theorem flat_exp_deck_diffeomorph_eq_of_eq
     rw [hz] at hmf
     exact hmf
   apply Diffeomorph.ext
-  exact congrFun (DifferentialGeometry.Geometry.Riemannian.localIso_rigid
+  exact congrFun (DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.localIso_rigid
     (I := modelWithCornersSelf Real E)
     (J := modelWithCornersSelf Real E)
     gE gE A.isLocalDiffeomorph B.isLocalDiffeomorph
@@ -761,15 +764,15 @@ set_option backward.isDefEq.respectTransparency false in
 theorem expMapIntrinsic_isCoveringMap_of_riemannOp_eq_zero
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
       riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) :
     IsCoveringMap
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm p
+      (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from z)) := by
   classical
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
     (show TangentSpace I p from z)
   have hlocal := expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero
     (I := I) g hEnorm hR p
@@ -938,7 +941,7 @@ noncomputable def expMapIntrinsicDiffeomorphOfRiemannOpEqZero
     [SimplyConnectedSpace M]
     [LocallyPathConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
       riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) :
@@ -953,17 +956,17 @@ noncomputable def expMapIntrinsicDiffeomorphOfRiemannOpEqZero
     [SimplyConnectedSpace M]
     [LocallyPathConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
       riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (z : E) :
     expMapIntrinsicDiffeomorphOfRiemannOpEqZero
         (I := I) g hEnorm hR p z =
-      expMapIntrinsic (I := I) g hEnorm p
+      Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from z) := by
   exact congrFun
     (IsCoveringMap.coe_diffeomorph_sc
-      (f := fun z : E => expMapIntrinsic (I := I) g hEnorm p
+      (f := fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from z))
       (expMapIntrinsic_isCoveringMap_of_riemannOp_eq_zero
         (I := I) g hEnorm hR p)
@@ -976,7 +979,7 @@ theorem expMapIntrinsic_diffeomorph_isometry_of_riemannOp_eq_zero
     [SimplyConnectedSpace M]
     [LocallyPathConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
       riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (z : E)
@@ -996,4 +999,4 @@ theorem expMapIntrinsic_diffeomorph_isometry_of_riemannOp_eq_zero
   exact (expMapIntrinsic_mfderiv_inner_of_riemannOp_eq_zero
     (I := I) g hEnorm hR p z a b).symm
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

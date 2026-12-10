@@ -17,9 +17,9 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
+open DifferentialGeometry.Analysis.Integration.Measure
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -51,7 +51,7 @@ theorem divergence_riemannianVolumeDensity_smul
       have heq : (fun y => chartCoeffOnE (I := I) z Z i y * chartDensityOnE q z y)
           =ᶠ[𝓝 (extChartAt I z z)]
           (fun y => chartCoeffOnE (I := I) z X i y * chartDensityOnE h z y) := by
-        have hzi := WithBoundary.extChartAt_mem_interior_target_of_isInteriorPoint
+        have hzi := Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.extChartAt_mem_interior_target_of_isInteriorPoint
           (I := I) z (mem_chart_source H z) hz
         filter_upwards [isOpen_interior.mem_nhds hzi] with y hy
         have hyt := interior_subset hy
@@ -60,19 +60,19 @@ theorem divergence_riemannianVolumeDensity_smul
         rw [DifferentialGeometry.Geometry.Connection.chartCoeffOnE_sectionSmul z (riemannianVolumeDensity q h)
           (riemannianVolumeDensity_contMDiff q h) X i hyt]
         change (riemannianVolumeDensity q h ((extChartAt I z).symm y) * _) *
-          chartDensity q z ((extChartAt I z).symm y) =
-          _ * chartDensity h z ((extChartAt I z).symm y)
+          Chart.chartDensity q z ((extChartAt I z).symm y) =
+          _ * Chart.chartDensity h z ((extChartAt I z).symm y)
         rw [riemannianVolumeDensity_apply_of_mem_chart_source q h z hys]
         calc
           _ = chartCoeffOnE (I := I) z X i y *
-              ((chartDensity h z ((extChartAt I z).symm y) /
-                chartDensity q z ((extChartAt I z).symm y)) *
-                chartDensity q z ((extChartAt I z).symm y)) := by ring
-          _ = _ := by rw [div_mul_cancel₀ _ (ne_of_gt (chartDensity_pos q z hys))]
+              ((Chart.chartDensity h z ((extChartAt I z).symm y) /
+                Chart.chartDensity q z ((extChartAt I z).symm y)) *
+                Chart.chartDensity q z ((extChartAt I z).symm y)) := by ring
+          _ = _ := by rw [div_mul_cancel₀ _ (ne_of_gt (Chart.chartDensity_pos q z hys))]
       exact congrArg (fun A : E →L[ℝ] ℝ => A ((chartModelBasis E) i)) heq.fderiv_eq
     rw [hnum, riemannianVolumeDensity_apply_of_mem_chart_source q h z (mem_chart_source H z)]
-    field_simp [ne_of_gt (chartDensity_pos q z (mem_chart_source H z)),
-      ne_of_gt (chartDensity_pos h z (mem_chart_source H z))]
+    field_simp [ne_of_gt (Chart.chartDensity_pos q z (mem_chart_source H z)),
+      ne_of_gt (Chart.chartDensity_pos h z (mem_chart_source H z))]
   have hleft := (leviCivita_divergence_contMDiff q Z).continuous.continuousAt (x := x)
   have hright := ((riemannianVolumeDensity_contMDiff q h).continuous.mul
     (leviCivita_divergence_contMDiff h X).continuous).continuousAt (x := x)

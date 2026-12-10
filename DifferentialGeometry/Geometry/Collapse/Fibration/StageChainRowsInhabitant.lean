@@ -18,16 +18,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] dihedralTinyMetricSpace
 
@@ -145,7 +144,7 @@ theorem dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ : 0 < 
         (dihedralTinyRowBeta β₂) 1 →
       ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
         Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * 1200 ∧
-        Nonempty (@KleinerLottApprox dihedralZeroSource (WithLp 2 (ℝ × Z))
+        Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox dihedralZeroSource (WithLp 2 (ℝ × Z))
           (dihedralTinyMetricSpace.rescale (dihedralTinyRho i)⁻¹
             (inv_pos.mpr (dihedralTinyRho_pos i))) _ i (WithLp.toLp 2 ((0 : ℝ), z))
           (dihedralTinyRowBeta β₂ 1))) →
@@ -193,7 +192,7 @@ theorem rows_dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ :
         (dihedralTinyRowBeta β₂) 1 →
       ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
         Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * 1200 ∧
-        Nonempty (@KleinerLottApprox dihedralZeroSource (WithLp 2 (ℝ × Z))
+        Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox dihedralZeroSource (WithLp 2 (ℝ × Z))
           (dihedralTinyMetricSpace.rescale (dihedralTinyRho i)⁻¹
             (inv_pos.mpr (dihedralTinyRho_pos i))) _ i (WithLp.toLp 2 ((0 : ℝ), z))
           (dihedralTinyRowBeta β₂ 1))) →
@@ -260,7 +259,7 @@ theorem exists_dihedralTiny_rows (Kj : ℕ) :
           (dihedralTinyRowBeta β₂) 1 →
         ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * 1200 ∧
-          Nonempty (@KleinerLottApprox dihedralZeroSource (WithLp 2 (ℝ × Z))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox dihedralZeroSource (WithLp 2 (ℝ × Z))
             (dihedralTinyMetricSpace.rescale (dihedralTinyRho i)⁻¹
               (inv_pos.mpr (dihedralTinyRho_pos i))) _ i (WithLp.toLp 2 ((0 : ℝ), z))
             (dihedralTinyRowBeta β₂ 1))) →

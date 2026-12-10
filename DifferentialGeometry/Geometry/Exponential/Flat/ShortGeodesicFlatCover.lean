@@ -19,10 +19,10 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 section Generic
 
@@ -32,8 +32,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -76,7 +76,7 @@ theorem exists_exp_lattice_of_flat (hdim : Module.finrank ℝ E = 2) [CompactSpa
     exact (mem_ball_zero_iff.mp hz).le
   have : DiscreteTopology Λ.toIntSubmodule := hdisc
   obtain ⟨b, hb⟩ :=
-    DifferentialGeometry.Geometry.FlatSurface.exists_basis_span_eq_of_discrete_of_cocompact
+    DifferentialGeometry.Geometry.Exponential.Flat.exists_basis_span_eq_of_discrete_of_cocompact
       Λ.toIntSubmodule hcocpt
   let b₂ := b.reindex (finCongr hdim)
   have hrange : Set.range b = {b₂ 0, b₂ 1} := by
@@ -103,4 +103,4 @@ theorem exists_exp_lattice_of_flat (hdim : Module.finrank ℝ E = 2) [CompactSpa
 
 end Generic
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

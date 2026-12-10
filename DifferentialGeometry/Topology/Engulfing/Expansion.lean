@@ -18,7 +18,7 @@ variable {E M : Type*} [DecidableEq E] [NormedAddCommGroup E]
 
 omit [FiniteDimensional ℝ E] in
 private theorem finiteSimplexExpansionIn_isCompact {K : SimplicialComplex ℝ E} {A C : Set E}
-    (h : FiniteSimplexExpansionIn K A C) (hA : IsCompact A) : IsCompact C := by
+    (h : DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C) (hA : IsCompact A) : IsCompact C := by
   induction h with
   | refl => exact hA
   | @snoc C V B h hV ha ih => exact ih.union (V.finite_toSet.isCompact_convexHull ℝ)
@@ -26,28 +26,28 @@ private theorem finiteSimplexExpansionIn_isCompact {K : SimplicialComplex ℝ E}
 omit [FiniteDimensional ℝ E] in
 private theorem simplexRoof_subset_skeleton (K : SimplicialComplex ℝ E) {V B : Finset E} {q : ℕ}
     (hV : V ∈ K.faces) (hB : B ⊆ V) (hcard : V.card ≤ q + 2) :
-    simplexRoof V B ⊆ (skeleton K q).space := by
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.simplexRoof V B ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space := by
   intro x hx
   obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx
   have hne : (V.erase i).Nonempty := Finset.coe_nonempty.mp
     (convexHull_nonempty_iff.mp ⟨x, hxi⟩)
   have hiV := hB hi
-  apply (skeleton K q).convexHull_subset_space
+  apply (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).convexHull_subset_space
     ⟨K.down_closed hV (Finset.erase_subset _ _) hne, ?_⟩ hxi
   rw [Finset.card_erase_of_mem hiV]
   omega
 
 omit [DecidableEq E] [FiniteDimensional ℝ E] in
 private theorem skeleton_space_mono (K : SimplicialComplex ℝ E) {q p : ℕ} (hqp : q ≤ p) :
-    (skeleton K q).space ⊆ (skeleton K p).space := by
+    (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space := by
   classical
   intro x hx
   obtain ⟨t, ht, hxt⟩ := SimplicialComplex.mem_space_iff.mp hx
-  exact (skeleton K p).convexHull_subset_space
+  exact (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).convexHull_subset_space
     ⟨ht.1, ht.2.trans (Nat.add_le_add_right hqp 1)⟩ hxt
 
 private def skeletalCoveredCore (K : SimplicialComplex ℝ E) (A C : Set E) (q : ℕ) : Set E :=
-  A ∪ (C ∩ (skeleton K q).space)
+  A ∪ (C ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space)
 
 omit [DecidableEq E] [FiniteDimensional ℝ E] in
 private theorem skeletalCoveredCore_self (K : SimplicialComplex ℝ E) (A : Set E) (q : ℕ) :
@@ -64,7 +64,7 @@ private theorem skeletalCoveredCore_subset {K : SimplicialComplex ℝ E} {A C : 
 omit [DecidableEq E] [FiniteDimensional ℝ E] in
 private theorem skeletalCoveredCore_union (K : SimplicialComplex ℝ E) (A C S : Set E) (q : ℕ) :
     skeletalCoveredCore K A (C ∪ S) q =
-      skeletalCoveredCore K A C q ∪ (S ∩ (skeleton K q).space) := by
+      skeletalCoveredCore K A C q ∪ (S ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space) := by
   classical
   ext x
   simp only [skeletalCoveredCore, mem_union, mem_inter_iff]
@@ -83,16 +83,16 @@ private theorem skeletalCoveredCore_isCompact {K : SimplicialComplex ℝ E} (hK 
     {A C : Set E} (hA : IsCompact A) (hC : IsCompact C) (q : ℕ) :
     IsCompact (skeletalCoveredCore K A C q) := by
   classical
-  have hsk : (skeleton K q).faces.Finite := hK.subset (fun _ hs => hs.1)
+  have hsk : (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).faces.Finite := hK.subset (fun _ hs => hs.1)
   exact hA.union (hC.inter_right
     (hsk.isCompact_biUnion (fun t _ => t.finite_toSet.isCompact_convexHull ℝ)).isClosed)
 
 omit [FiniteDimensional ℝ E] in
 private theorem simplexAttachment_skeletalCoveredCore {K : SimplicialComplex ℝ E}
     {A C : Set E} {V B : Finset E} {q : ℕ}
-    (h : SimplexAttachment C V B) (hV : V ∈ K.faces)
+    (h : DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachment C V B) (hV : V ∈ K.faces)
     (hAC : A ⊆ C) (hcard : V.card ≤ q + 2) :
-    SimplexAttachment (skeletalCoveredCore K A C q) V B := by
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachment (skeletalCoveredCore K A C q) V B := by
   refine ⟨h.independent, h.properRoof, ?_⟩
   apply Subset.antisymm
   · rintro x ⟨hx, hxV⟩
@@ -104,8 +104,8 @@ private theorem simplexAttachment_skeletalCoveredCore {K : SimplicialComplex ℝ
 
 omit [FiniteDimensional ℝ E] in
 private theorem finiteSimplexExpansionIn_isSubcomplexSpace {K : SimplicialComplex ℝ E}
-    {A C : Set E} (h : FiniteSimplexExpansionIn K A C) (hA : isSubcomplexSpace K A) :
-    isSubcomplexSpace K C := by
+    {A C : Set E} (h : DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C) (hA : DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace K A) :
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace K C := by
   induction h with
   | refl => exact hA
   | snoc _ hV _ ih => exact ih.union (.face hV)
@@ -115,27 +115,27 @@ theorem exists_map_engulfing_of_finite_simplex_expansion
     (K L : SimplicialComplex ℝ E) (hK : K.faces.Finite) (f : C(K.space, M))
     (X U : Set M) (Good : C(K.space, M) → Prop) (hfGood : Good f)
     {p q : ℕ} (hqp : q ≤ p) {A C Region : Set E}
-    (hstep : ∀ (B : Set E) (V W : Finset E), IsCompact B → isSubcomplexSpace K B →
-      A ⊆ B → B ⊆ K.space → B ⊆ (skeleton K p).space → V ∈ K.faces →
-      V.card ≤ q + 2 → SimplexAttachment B V W →
+    (hstep : ∀ (B : Set E) (V W : Finset E), IsCompact B → DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace K B →
+      A ⊆ B → B ⊆ K.space → B ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space → V ∈ K.faces →
+      V.card ≤ q + 2 → DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachment B V W →
       B ∪ convexHull ℝ (V : Set E) ⊆ Region → ∀ (g : C(K.space, M)) (H : M ≃ₜ M),
         Good g → X ∪ g '' (Subtype.val ⁻¹' B) ⊆ H '' U →
         ∀ ε : ℝ, 0 < ε → ∃ (g' : C(K.space, M)) (G : M ≃ₜ M),
           Good g' ∧ (∀ x : K.space, x.1 ∈ L.space → g' x = g x) ∧
           (∀ x, dist (g' x) (g x) < ε) ∧
           X ∪ g' '' (Subtype.val ⁻¹' (B ∪
-            (convexHull ℝ (V : Set E) ∩ (skeleton K q).space))) ⊆ G '' (H '' U) ∧
+            (convexHull ℝ (V : Set E) ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space))) ⊆ G '' (H '' U) ∧
           IsCompact (closure {x | G x ≠ x}))
-    (hexp : FiniteSimplexExpansionIn K A C) (hA : IsCompact A)
-    (hApoly : isSubcomplexSpace K A) (hC : C ⊆ K.space) (hRegion : C ⊆ Region)
-    (hAdim : A ⊆ (skeleton K p).space)
+    (hexp : DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C) (hA : IsCompact A)
+    (hApoly : DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace K A) (hC : C ⊆ K.space) (hRegion : C ⊆ Region)
+    (hAdim : A ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space)
     (hbound : ∀ V ∈ K.faces, convexHull ℝ (V : Set E) ⊆ C →
       convexHull ℝ (V : Set E) ⊆ A ∨ V.card ≤ q + 2)
     (hstart : X ∪ f '' (Subtype.val ⁻¹' A) ⊆ U) {ε : ℝ} (hε : 0 < ε) :
     ∃ (g : C(K.space, M)) (H : M ≃ₜ M), Good g ∧
       (∀ x : K.space, x.1 ∈ L.space → g x = f x) ∧
       (∀ x, dist (g x) (f x) < ε) ∧
-      X ∪ g '' (Subtype.val ⁻¹' (A ∪ (C ∩ (skeleton K q).space))) ⊆ H '' U ∧
+      X ∪ g '' (Subtype.val ⁻¹' (A ∪ (C ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space))) ⊆ H '' U ∧
       IsCompact (closure {x | H x ≠ x}) := by
   change ∃ (g : C(K.space, M)) (H : M ≃ₜ M), Good g ∧
     (∀ x : K.space, x.1 ∈ L.space → g x = f x) ∧
@@ -163,7 +163,7 @@ theorem exists_map_engulfing_of_finite_simplex_expansion
       rwa [skeletalCoveredCore_union_of_subset K A C _ q hVA]
     · obtain ⟨g, H, hgGood, hgfix, hgnear, hgcover, hHcompact⟩ :=
         ih hCK hRegion₀ hbound₀ (half_pos hε)
-      have hsmall : skeletalCoveredCore K A C q ⊆ (skeleton K p).space :=
+      have hsmall : skeletalCoveredCore K A C q ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space :=
         union_subset hAdim (inter_subset_right.trans (skeleton_space_mono K hqp))
       obtain ⟨g', G, hg'Good, hg'fix, hg'near, hg'cover, hGcompact⟩ :=
         hstep (skeletalCoveredCore K A C q) V B
@@ -182,7 +182,7 @@ theorem exists_map_engulfing_of_finite_simplex_expansion
           _ = ε := add_halves ε
       · intro x hx
         have hx' : x ∈ X ∪ g' '' (Subtype.val ⁻¹' (skeletalCoveredCore K A C q ∪
-            (convexHull ℝ (V : Set E) ∩ (skeleton K q).space))) := by
+            (convexHull ℝ (V : Set E) ∩ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K q).space))) := by
           rcases hx with hx | ⟨z, hz, rfl⟩
           · exact Or.inl hx
           · refine Or.inr ⟨z, ?_, rfl⟩

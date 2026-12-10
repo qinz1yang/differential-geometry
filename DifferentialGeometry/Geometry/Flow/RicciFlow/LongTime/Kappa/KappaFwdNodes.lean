@@ -10,9 +10,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
@@ -21,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem eventNodeDataFwd_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventNodeDataFwd_of_blocks {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)
@@ -52,7 +49,7 @@ theorem eventNodeDataFwd_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
         2 * r ^ 2 < (t : ℝ) →
         (∀ s ∈ Icc ((t : ℝ) / 2) t, N.params.delta s < diagonalAccuracy N.params.delta A s) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         (∃ T : ℝ, (t : ℝ) ≤ T ∧ T ≤ 2 * (t : ℝ) - r ^ 2 ∧ N.params.neckRadius T / 100 ≤ r) →
         ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
@@ -84,7 +81,7 @@ theorem eventNodeDataFwd_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
   have h3 : (1 : ℝ) ≤ (3 : ℝ) ^ blk i := one_le_pow₀ (by norm_num)
   refine ⟨Real.sqrt_nonneg _, div_pos hri (by norm_num), inv_pos.mpr (pow_pos hri 2), one_pos,
     ?_, by linarith [hradT, hTs],
-    ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball
+    EventData.ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball
       (div_pos hri (by norm_num)) (by linarith), hδ.trans hd.2.2.2,
     hnr1 _ (H.time_nonneg _), ?_, ?_, ?_, ?_⟩
   · refine Real.le_sqrt_of_sq_le ?_
@@ -115,7 +112,7 @@ theorem eventNodeDataFwd_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
       positivity
     exact mul_le_mul (by linarith) hr3 hr0.le hE0
 
-theorem seedReducedVolumeFwd_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedReducedVolumeFwd_of_retention {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ) (hrad : ∀ m, 0 < rad m)

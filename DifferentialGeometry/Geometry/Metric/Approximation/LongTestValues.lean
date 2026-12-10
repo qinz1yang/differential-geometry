@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Metric
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {k : ℕ}
 
@@ -175,9 +175,9 @@ theorem norm_coordinate_value_sub_le_of_exact_long_tests {X Z : Type*} [PseudoMe
       rw [hstep a q hq (dist_le_zero.mp hqd) x hx]; simp) x hx
   simpa using h
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem axis_lift_slope_lower_bound {X Z : Type*} [MetricSpace X] [MetricSpace Z] {k : ℕ}
     (u : X → EuclideanSpace ℝ (Fin k)) (z : X → Z) {p q y : X} {z₀ : Z} {R s T δ : ℝ}
@@ -255,4 +255,4 @@ theorem axis_lift_slope_lower_bound {X Z : Type*} [MetricSpace X] [MetricSpace Z
         div_le_div_of_nonneg_left hgap.le hD (by linarith)
     _ ≤ (u q a - u y a) / dist y q := div_le_div_of_nonneg_right hnum hD.le
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Approximation

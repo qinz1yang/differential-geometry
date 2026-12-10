@@ -13,30 +13,30 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq)
 
 private theorem pinching_bound_of_metric_heq
-    {P Q : OrientedThreeStage.{u}} (hP : P = Q)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hP : P = Q)
     {gP : P.Metric} {gQ : Q.Metric} (hg : HEq gP gQ)
     {x : P.Carrier} {y : Q.Carrier} (hxy : HEq x y) (phi : ℝ → ℝ)
-    (h : curvatureOperatorLowerBoundAt (I := ThreeModel) gP x
-      (metricAlgebraicCurvatureTensorAt (I := ThreeModel) gP x)
-      (phi (metricScalarAt (I := ThreeModel) gP x))) :
-    curvatureOperatorLowerBoundAt (I := ThreeModel) gQ y
-      (metricAlgebraicCurvatureTensorAt (I := ThreeModel) gQ y)
-      (phi (metricScalarAt (I := ThreeModel) gQ y)) := by
+    (h : curvatureOperatorLowerBoundAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gP x
+      (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gP x)
+      (phi (metricScalarAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gP x))) :
+    curvatureOperatorLowerBoundAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gQ y
+      (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gQ y)
+      (phi (metricScalarAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gQ y)) := by
   cases hP
   cases eq_of_heq hg
   cases eq_of_heq hxy
   exact h
 
 theorem exists_uniform_pinching_for_same_full_native_steps
-    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
-    ∀ {pBase : CutoffParameters} {C : ClosedBirthConstants}
+    ∀ {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
       {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}
       {L : PreparedSpatialState pBase C P g E B}
       {R : PreparedSpatialState pBase C P g B Bnext}
@@ -52,7 +52,7 @@ theorem exists_uniform_pinching_for_same_full_native_steps
   obtain ⟨a, ha, hzero⟩ :=
     exists_pos_fixedHamiltonIveyRegion_for_identified_histories P g
   obtain ⟨phi, hphi, hall⟩ :=
-    Perelman.exists_admissiblePinchingFunction_for_observedHistories.{u} ha
+    Surgery.Topology.exists_admissiblePinchingFunction_for_observedHistories.{u} ha
   refine ⟨phi, hphi, ?_⟩
   intro pBase C E B Bnext activation eta d εcut Dcut mcut L R W hLR hshift hoffset
     _hshift_nonneg
@@ -94,19 +94,19 @@ theorem exists_uniform_pinching_for_same_full_native_steps
         W.oldNative.time i.succ + L.shift at htright
       rw [hleft] at htleft
       rw [hright] at htright
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hs
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hs
       rw [hleft]
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc]
       rw [htleft, htright]
       exact ⟨add_le_add hs.1 le_rfl, add_lt_add_of_lt_of_le hs.2 le_rfl⟩
   have hnative (j : Fin (W.oldNative.eventCount + 1)) (s : ℝ)
       (hs : s ∈ W.oldNative.toHistory.stageDomain j)
       (x : (W.oldNative.stage j).Carrier) :
-      curvatureOperatorLowerBoundAt (I := ThreeModel)
+      curvatureOperatorLowerBoundAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
         (W.oldNative.toHistory.stageMetric j s) x
-        (metricAlgebraicCurvatureTensorAt (I := ThreeModel)
+        (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
           (W.oldNative.toHistory.stageMetric j s) x)
-        (phi (metricScalarAt (I := ThreeModel)
+        (phi (metricScalarAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
           (W.oldNative.toHistory.stageMetric j s) x)) := by
     have hstage : R.history.stage (liftStage j) = W.oldNative.stage j := (hdata j).2.1
     let y := overlapCastPoint hstage.symm x
@@ -116,15 +116,15 @@ theorem exists_uniform_pinching_for_same_full_native_steps
   constructor
   · intro i s hs x
     have hdom : s ∈ W.oldNative.toHistory.stageDomain i.castSucc := by
-      simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hs
+      simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hs
     have h := hnative i.castSucc s hdom x
-    rw [ObservedHistory.stageMetric_castSucc_apply] at h
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at h
     exact h
   · intro hfinal s hs x
     have hdom : s ∈ W.oldNative.toHistory.stageDomain (Fin.last W.oldNative.eventCount) :=
       (W.oldNative.toHistory.mem_stageDomain_last s).2 hs
     have h := hnative (Fin.last W.oldNative.eventCount) s hdom x
-    rw [ObservedHistory.stageMetric_last_of_lt (h := hfinal)] at h
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hfinal)] at h
     exact h
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

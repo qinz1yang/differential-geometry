@@ -10,6 +10,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LogLift
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
+open DifferentialGeometry.Geometry.Hyperbolic
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -20,30 +22,30 @@ open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem isLocalDiffeomorphAt_logPair (p₀ : ModelCoordinates) :
     IsLocalDiffeomorphAt (𝓡 3) 𝓘(ℝ, ℂ × ℝ) ∞
       (fun p : ModelCoordinates => ((logPoint p : ℂ), p 2)) p₀ := by
-  have h := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_logLift (f := id) (θ := fun _ => (0 : ℝ))
+  have h := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.isLocalDiffeomorphAt_logLift (f := id) (θ := fun _ => (0 : ℝ))
     (p₀ := p₀) isOpen_univ
     contDiffOn_id contDiffOn_const (mem_univ _) (by
       rw [fderiv_id]
       change LinearMap.det (LinearMap.id : ℂ →ₗ[ℝ] ℂ) ≠ 0
       rw [LinearMap.det_id]
       exact one_ne_zero)
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
     (Eventually.of_forall fun p => ?_) h
   simp
 
 def planeCircleUp (y : ℂ × ℝ) : PlaneLift.{u} × Circle :=
-  (ULift.up y.1, AnnulusStraightening.cexp y.2)
+  (ULift.up y.1, Seifert.cexp y.2)
 
 theorem isLocalDiffeomorph_planeCircleUp :
     IsLocalDiffeomorph 𝓘(ℝ, ℂ × ℝ) PlaneCircleModel ∞ planeCircleUp.{u} := by
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   exact (DifferentialGeometry.Topology.uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).isLocalDiffeomorph.prodMap
-    AnnulusStraightening.isLocalDiffeomorph_cexp
+    Seifert.isLocalDiffeomorph_cexp
 
 private theorem linearTorusMap_inv (A : Matrix (Fin 2) (Fin 2) ℤ) (x : Torus) :
     linearTorusMap A x⁻¹ = (linearTorusMap A x)⁻¹ := by
@@ -87,8 +89,8 @@ def foldLift (q : ℤ) (z : ℂ) : ℝ :=
   q * ((1 - σ.foldChi z) * arg (Hyperbolic.coneDisc σ.vertexOne z)) / (2 * Real.pi)
 
 theorem cexp_foldLift (q : ℤ) (z : ℂ) :
-    AnnulusStraightening.cexp (σ.foldLift q z) = σ.foldPhase q z := by
-  rw [AnnulusStraightening.cexp_eq, foldPhase, foldLift]
+    Seifert.cexp (σ.foldLift q z) = σ.foldPhase q z := by
+  rw [Seifert.cexp_eq, foldPhase, foldLift]
   congr 1
   field_simp
 
@@ -126,8 +128,8 @@ theorem baseMap_eq_planeCircleUp (p : ModelCoordinates) :
     D.baseMap.{u} c p = planeCircleUp (D.f (logPoint p), p 2 - σ.foldLift c.q (logPoint p)) := by
   refine Prod.ext rfl ?_
   rw [baseMap_snd]
-  change _ = AnnulusStraightening.cexp (p 2 - σ.foldLift c.q (logPoint p))
-  rw [← σ.cexp_foldLift, AnnulusStraightening.cexp_eq, AnnulusStraightening.cexp_eq,
+  change _ = Seifert.cexp (p 2 - σ.foldLift c.q (logPoint p))
+  rw [← σ.cexp_foldLift, Seifert.cexp_eq, Seifert.cexp_eq,
     ← Circle.exp_neg, ← Circle.exp_add]
   congr 1
   ring
@@ -154,10 +156,10 @@ theorem isLocalDiffeomorphAt_baseMap (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
     rw [σ.cusp_vertexTwo hσ]
     exact DifferentialGeometry.Analysis.Complex.ne_zero_of_im_pos (logPoint_im_pos p)
   have hdet := (D.det_fderiv_pos _ hU hv hz2).ne'
-  have hK := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_logLift hO hf hθl ⟨hU, logPoint_im_pos p, hs⟩ hdet
+  have hK := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.isLocalDiffeomorphAt_logLift hO hf hθl ⟨hU, logPoint_im_pos p, hs⟩ hdet
   have hE := isLocalDiffeomorph_planeCircleUp.{u}
     (D.f (logPoint p), p 2 - σ.foldLift c.q (logPoint p))
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
     (Eventually.of_forall fun p' => D.baseMap_eq_planeCircleUp c p') (hK.comp _ _ hE)
 
 theorem isLocalDiffeomorphAt_liftMap (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
@@ -200,14 +202,14 @@ theorem isLocalDiffeomorphAt_totalMap (hσ : σ.θ₂ = 0) {p : ModelCoordinates
   · have hev : D.totalMap.{u} c =ᶠ[𝓝 p] σ.tubeMap c :=
       Filter.eventually_of_mem ((isOpen_logPoint_preimage (D.isOpen_patchDisc c hθ)).mem_nhds hd)
         fun p' hp' => D.totalMap_eq_tubeMap_of_mem_patchDisc c hθ hp'
-    exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hev
+    exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev
       (isLocalDiffeomorphAt_tubeMap (σ := σ) c p)
   · obtain ⟨hU, hv, -, hf, hs⟩ := D.patches_good c hθ hσ hz hre hd
     have hev : D.totalMap.{u} c =ᶠ[𝓝 p] D.liftMap c := by
       have ho : IsOpen {p' : ModelCoordinates | (logPoint p' : ℂ) ≠ σ.vertexOne} :=
         isOpen_logPoint_preimage isOpen_ne
       exact Filter.eventually_of_mem (ho.mem_nhds hv) fun p' hp' => ite_eq_right hp'
-    exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hev
+    exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev
       (D.isLocalDiffeomorphAt_liftMap c hσ hU hv hs hf)
 
 theorem foldPhase_eq_one_of_mem_patchZero (q : ℤ) {z : ℂ} (hz : z ∈ D.patchZero) :
@@ -251,7 +253,7 @@ theorem isLocalDiffeomorphOn_mirrorMap (hσ : σ.θ₂ = 0) :
   rcases lt_trichotomy (p 0) 0 with h | h | h
   · have hev : D.mirrorMap.{u} c =ᶠ[𝓝 p] conjMap ∘ D.totalMap c ∘ flipMap := by
       have ho : IsOpen {p' : ModelCoordinates | p' 0 < 0} :=
-        isOpen_lt (DifferentialGeometry.Geometry.CoordinateMetrics.coord 0).continuous continuous_const
+        isOpen_lt (DifferentialGeometry.Geometry.Thurston.Models.coord 0).continuous continuous_const
       exact Filter.eventually_of_mem (ho.mem_nhds h) fun p' hp' => ite_eq_left hp'
     have hz : (logPoint (flipMap p) : ℂ) ∈ D.patches c hθ := by
       rw [coe_logPoint_flipMap]
@@ -263,12 +265,12 @@ theorem isLocalDiffeomorphOn_mirrorMap (hσ : σ.θ₂ = 0) :
       linarith
     have h1 : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ flipMap p := by
       have := (foldFlip 0).isLocalDiffeomorph p
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
         (Eventually.of_forall fun p' => ?_) this
       exact (foldFlip_zero_apply p').symm
     have h2 := D.isLocalDiffeomorphAt_totalMap c hθ hσ hz hre
     have h3 := (conjDiffeo.{u}).isLocalDiffeomorph (D.totalMap c (flipMap p))
-    exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hev
+    exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev
       (h1.comp _ _ (h2.comp _ _ h3))
   · have hz : (logPoint p : ℂ) ∈ D.patches c hθ :=
       D.mem_patches_of_mem_descentBase c hθ hp (by rw [logPoint_re_eq, h])
@@ -277,15 +279,15 @@ theorem isLocalDiffeomorphOn_mirrorMap (hσ : σ.θ₂ = 0) :
     have hev : D.mirrorMap.{u} c =ᶠ[𝓝 p] D.totalMap c :=
       Filter.eventually_of_mem ((isOpen_logPoint_preimage D.isOpen_patchZero).mem_nhds hz0)
         fun p' hp' => D.mirrorMap_eq_totalMap_of_mem_patchZero c hp'
-    exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hev
+    exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev
       (D.isLocalDiffeomorphAt_totalMap c hθ hσ hz (by rw [logPoint_re_eq, h]))
   · have hev : D.mirrorMap.{u} c =ᶠ[𝓝 p] D.totalMap c := by
       have ho : IsOpen {p' : ModelCoordinates | 0 < p' 0} :=
-        isOpen_lt continuous_const (DifferentialGeometry.Geometry.CoordinateMetrics.coord 0).continuous
+        isOpen_lt continuous_const (DifferentialGeometry.Geometry.Thurston.Models.coord 0).continuous
       exact Filter.eventually_of_mem (ho.mem_nhds h) fun p' hp' => ite_eq_right (not_lt.2 hp'.le)
     have hz : (logPoint p : ℂ) ∈ D.patches c hθ :=
       D.mem_patches_of_mem_descentBase c hθ hp (by rw [logPoint_re_eq]; exact h.le)
-    exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq hev
+    exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hev
       (D.isLocalDiffeomorphAt_totalMap c hθ hσ hz (by rw [logPoint_re_eq]; exact h.le))
 
 theorem conePoint_totalMap_mem (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
@@ -349,4 +351,4 @@ theorem isLocalDiffeomorph_foldMap (hσ : σ.θ₂ = 0) :
 
 end ConeShape.FoldData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

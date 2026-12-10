@@ -5,12 +5,12 @@ public import DifferentialGeometry.Topology.Homotopy.SimplyConnectedUnion
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Double.Rounded
 
 open Set _root_.Topology unitInterval
 open scoped ContinuousMap
 
-namespace CollaredHeight
+section
 
 variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
     {f : Y → ℝ} {η : ℝ}
@@ -191,9 +191,9 @@ theorem simplyConnectedSpace [PathConnectedSpace Z] (hf : Continuous f) (hη : 0
   · rw [← hrange]
     exact isPathConnected_range hF
 
-end CollaredHeight
+end
 
-namespace RoundedDouble
+
 
 variable {X : Type*} [TopologicalSpace X] {g : X → ℝ}
 
@@ -205,7 +205,7 @@ theorem simplyConnectedSpace_boundary_of_collar (hg : Continuous g)
   have : SimplyConnectedSpace (base g) := hbase
   have : PathConnectedSpace (g ⁻¹' {0}) :=
     isPathConnected_iff_pathConnectedSpace.mp hzero
-  apply CollaredHeight.simplyConnectedSpace continuous_subtype_val.snd hη Φ hΦ
+  apply Rounded.simplyConnectedSpace continuous_subtype_val.snd hη Φ hΦ
   · have heq : range (lower g) = {p : boundary g | p.1.2 ≤ 0} :=
       Set.ext mem_range_lower
     rw [← heq]
@@ -215,6 +215,6 @@ theorem simplyConnectedSpace_boundary_of_collar (hg : Continuous g)
     rw [← heq]
     exact (isClosedEmbedding_upper hg).isEmbedding.toHomeomorph.symm.toHomotopyEquiv.simplyConnectedSpace
 
-end RoundedDouble
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Double.Rounded

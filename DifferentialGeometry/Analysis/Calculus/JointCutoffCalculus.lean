@@ -19,7 +19,6 @@ open scoped ContDiff Topology InnerProductSpace
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Analysis
 
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -236,7 +235,6 @@ end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Analysis
 open scoped _root_.Topology
 
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]

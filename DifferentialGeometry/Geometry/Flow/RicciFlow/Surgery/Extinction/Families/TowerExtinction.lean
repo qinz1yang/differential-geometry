@@ -20,18 +20,20 @@ open Set Filter
 open Bundle Manifold
 open scoped Topology ENNReal Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Extinction.Families
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 
 universe u
 
-def towerExtinct {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g) : Prop :=
+def towerExtinct {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : Surgery.Topology.ObservationTower P g) : Prop :=
   ∃ (b : ℝ) (hb : 0 ≤ b),
     IsEmpty ((T.observe b hb).stage (Fin.last (T.observe b hb).eventCount)).Carrier
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem not_uniform_records_of_horizon_eq_zero (H : ObservedHistory.{u}) {c A : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.not_uniform_records_of_horizon_eq_zero (H : EventData.ObservedHistory.{u}) {c A : ℝ}
     (hh : H.horizon = 0)
     (hne : Nonempty (H.stage (Fin.last H.eventCount)).Carrier) :
     ¬ (∀ _Q : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier,
@@ -42,7 +44,7 @@ theorem not_uniform_records_of_horizon_eq_zero (H : ObservedHistory.{u}) {c A : 
   rw [hh] at hpos
   exact absurd hpos (lt_irrefl 0)
 
-theorem uniform_records_iff_empty_of_threshold_lt (H : ObservedHistory.{u}) {c A : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.uniform_records_iff_empty_of_threshold_lt (H : EventData.ObservedHistory.{u}) {c A : ℝ}
     (hH : extinctionThreshold c A < H.horizon) :
     (∀ _Q : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier,
       Nonempty (ObservedComparisonRecord H c A)) ↔
@@ -54,18 +56,19 @@ theorem uniform_records_iff_empty_of_threshold_lt (H : ObservedHistory.{u}) {c A
 end ObservedHistory
 
 namespace ObservationTower
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem records_iff_empty_of_threshold_lt (T : ObservationTower P g) (b : ℝ) (hb : 0 ≤ b)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservationTower.records_iff_empty_of_threshold_lt (T : Surgery.Topology.ObservationTower P g) (b : ℝ) (hb : 0 ≤ b)
     {c A : ℝ} (h : extinctionThreshold c A < b) :
     (∀ _terminal : ConnectedComponents ((T.observe b hb).stage
         (Fin.last (T.observe b hb).eventCount)).Carrier,
       Nonempty (ObservedComparisonRecord (T.observe b hb) c A)) ↔
       IsEmpty ((T.observe b hb).stage (Fin.last (T.observe b hb).eventCount)).Carrier :=
-  ObservedHistory.uniform_records_iff_empty_of_threshold_lt (T.observe b hb) h
+  EventData.ObservedHistory.uniform_records_iff_empty_of_threshold_lt (T.observe b hb) h
 
-theorem uniform_records_iff_records_below_threshold_and_extinct (T : ObservationTower P g)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservationTower.uniform_records_iff_records_below_threshold_and_extinct (T : Surgery.Topology.ObservationTower P g)
     {c A : ℝ} :
     (∀ (b : ℝ) (hb : 0 < b) (_terminal : ConnectedComponents ((T.observe b hb.le).stage
         (Fin.last (T.observe b hb.le).eventCount)).Carrier),
@@ -87,7 +90,7 @@ theorem uniform_records_iff_records_below_threshold_and_extinct (T : Observation
     · have hlt : extinctionThreshold c A < b := lt_of_not_ge hle
       exact (T.records_iff_empty_of_threshold_lt b hb.le hlt).mpr (above b hb hlt)
 
-theorem not_uniform_records_including_zero_horizon (T : ObservationTower P g)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservationTower.not_uniform_records_including_zero_horizon (T : Surgery.Topology.ObservationTower P g)
     [Nonempty P.Carrier] {c A : ℝ} :
     ¬ (∀ (b : ℝ) (hb : 0 ≤ b)
       (_terminal : ConnectedComponents ((T.observe b hb).stage
@@ -96,7 +99,7 @@ theorem not_uniform_records_including_zero_horizon (T : ObservationTower P g)
   intro records
   have hh : (T.observe 0 le_rfl).horizon = 0 := rfl
   have hcount : (T.observe 0 le_rfl).eventCount = 0 :=
-    ObservedHistory.eventCount_eq_zero_of_horizon_zero (T.observe 0 le_rfl) hh
+    EventData.ObservedHistory.eventCount_eq_zero_of_horizon_zero (T.observe 0 le_rfl) hh
   have hlast : Fin.last (T.observe 0 le_rfl).eventCount =
       (0 : Fin ((T.observe 0 le_rfl).eventCount + 1)) := Fin.ext (by simp [hcount])
   have hne : Nonempty ((T.observe 0 le_rfl).stage
@@ -104,10 +107,10 @@ theorem not_uniform_records_including_zero_horizon (T : ObservationTower P g)
     have h0 : Nonempty ((T.observe 0 le_rfl).stage 0).Carrier :=
       (T.observeInitial 0 le_rfl).initial_nonempty
     rwa [hlast]
-  exact ObservedHistory.not_uniform_records_of_horizon_eq_zero (T.observe 0 le_rfl) hh hne
+  exact EventData.ObservedHistory.not_uniform_records_of_horizon_eq_zero (T.observe 0 le_rfl) hh hne
     (fun Q => records 0 le_rfl Q)
 
-theorem uniform_records_below_threshold_of_isEmpty_at_zero (T : ObservationTower P g) {c A : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservationTower.uniform_records_below_threshold_of_isEmpty_at_zero (T : Surgery.Topology.ObservationTower P g) {c A : ℝ}
     (h0 : IsEmpty ((T.observe 0 le_rfl).stage (Fin.last (T.observe 0 le_rfl).eventCount)).Carrier) :
     ∀ (b : ℝ) (hb : 0 < b),
       ∀ _terminal : ConnectedComponents ((T.observe b hb.le).stage
@@ -117,19 +120,19 @@ theorem uniform_records_below_threshold_of_isEmpty_at_zero (T : ObservationTower
   have hb0 : 0 ≤ b := hb.le
   have hempty : IsEmpty ((T.observe b hb0).stage
       (Fin.last (T.observe b hb0).eventCount)).Carrier :=
-    @ObservationTower.empty_absorbing P g T 0 b le_rfl hb0 hb0 h0
+    @Surgery.Topology.ObservationTower.empty_absorbing P g T 0 b le_rfl hb0 hb0 h0
   exact False.elim ((ConnectedComponents.isEmpty_iff_isEmpty.mpr hempty).false terminal)
 
 end ObservationTower
 
-theorem exists_poincare_controlled_extinction_of_tower_extinct {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (T : ObservationTower P g) [Nonempty P.Carrier]
+theorem exists_poincare_controlled_extinction_of_tower_extinct {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
+    {g : P.Metric} (T : Surgery.Topology.ObservationTower P g) [Nonempty P.Carrier]
     (hc : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
-      SmoothCutCapCompletion ((T.observe b hb).event i).transition)
+      DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion ((T.observe b hb).event i).transition)
     (hout : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
       letI : ChartedSpace (EuclideanHalfSpace 3) ((T.observe b hb).event i).old :=
         ((T.observe b hb).event i).oldCharts
-      IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+      IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
         (fun x : ((T.observe b hb).event i).old =>
           ((T.observe b hb).event i).transition.trace.capping.coreInclusion x.1))
     (hctrl : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
@@ -139,20 +142,20 @@ theorem exists_poincare_controlled_extinction_of_tower_extinct {P : OrientedThre
     (hextinct : towerExtinct T) :
     Nonempty (PoincareControlledExtinction P.toClosedOrientedManifold g) := by
   obtain ⟨b, hb, hempty⟩ := hextinct
-  exact exists_poincare_controlled_extinction_of_observedHistory P g (T.observe b hb)
+  exact Surgery.Topology.exists_poincare_controlled_extinction_of_observedHistory P g (T.observe b hb)
     (T.observeInitial b hb) (hc b hb) (hout b hb) (hctrl b hb) hempty
 
 theorem exists_poincare_controlled_extinction_of_closedOriented_tower_extinct
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     [Nonempty M.Carrier] (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (T : ObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+    (T : Surgery.Topology.ObservationTower
+      (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (hc : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
-      SmoothCutCapCompletion ((T.observe b hb).event i).transition)
+      DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion ((T.observe b hb).event i).transition)
     (hout : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
       letI : ChartedSpace (EuclideanHalfSpace 3) ((T.observe b hb).event i).old :=
         ((T.observe b hb).event i).oldCharts
-      IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+      IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
         (fun x : ((T.observe b hb).event i).old =>
           ((T.observe b hb).event i).transition.trace.capping.coreInclusion x.1))
     (hctrl : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
@@ -162,7 +165,7 @@ theorem exists_poincare_controlled_extinction_of_closedOriented_tower_extinct
     (hextinct : towerExtinct T) :
     Nonempty (PoincareControlledExtinction M.toClosedOrientedManifold g) :=
   @exists_poincare_controlled_extinction_of_tower_extinct
-    (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g T
+    (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g T
     ‹Nonempty M.Carrier› hc hout hctrl hextinct
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Extinction.Families

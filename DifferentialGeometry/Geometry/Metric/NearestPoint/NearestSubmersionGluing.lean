@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Metric.NearestPoint
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [FiniteDimensional ℝ H]
@@ -65,7 +65,7 @@ theorem exists_smooth_unique_nearest_submersion_iUnion_of_local
       exact hagree i (j y)
     exact contMDiffAt_subtype_iff.mp (hv.contMDiffAt (x := (⟨z, hzi⟩ : V)))
   have hQsub : _root_.Manifold.IsSubmersion 𝓘(ℝ, H) 𝓘(ℝ, E) ∞ Q := by
-    apply isSubmersion_of_surjective_mfderiv Q hQsmooth
+    apply DifferentialGeometry.Topology.Manifold.isSubmersion_of_surjective_mfderiv Q hQsmooth
     intro z
     obtain ⟨i, hzi⟩ := hcover z
     let x : U i := ⟨(z : H), hzi⟩
@@ -84,7 +84,7 @@ theorem exists_smooth_unique_nearest_submersion_iUnion_of_local
     change Function.Surjective (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E) Q
       (TopologicalSpace.Opens.inclusion (hincl i) x))
     rw [← hder]
-    exact (mfderiv_hasRightInverse_of_isSubmersionAt ((hsub i).isSubmersionAt x)).surjective
+    exact (DifferentialGeometry.Topology.Manifold.mfderiv_hasRightInverse_of_isSubmersionAt ((hsub i).isSubmersionAt x)).surjective
   exact ⟨⟨Q, hQsmooth⟩, hQsub, hQnearest, hagree⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Metric.NearestPoint

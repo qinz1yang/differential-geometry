@@ -49,23 +49,20 @@ open Bundle Manifold Set Filter MeasureTheory Topology Function
 open scoped Manifold Topology ContDiff BigOperators Matrix InnerProductSpace
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
+
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -119,15 +116,15 @@ private structure ChartCutoff (α : M) (K : Set EuclN)
   toFun : EuclN → ℝ
   smooth : ContDiff ℝ ∞ toFun
   one_on : ∀ y ∈ K, toFun y = 1
-  tsupport_subset : tsupport toFun ⊆ chartTargetEuclid (I := I) (M := M) α
+  tsupport_subset : tsupport toFun ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
   hasCompactSupport : HasCompactSupport toFun
 
 omit [NeZero dimE] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
 private lemma exists_chartCutoff (α : M) {K : Set EuclN}
-    (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hK : IsCompact K) (hK_target : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     Nonempty (ChartCutoff (I := I) (M := M) α K) := by
   classical
-  have hcTE_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+  have hcTE_open : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   obtain ⟨L, hL_compact, hKL, hL_target⟩ :=
     exists_compact_between hK hcTE_open hK_target
@@ -153,11 +150,11 @@ omit [NeZero dimE] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
 private lemma cutoff_mul_coeff_contDiff (α : M) {K : Set EuclN}
     (ζ : ChartCutoff (I := I) (M := M) α K)
     {c : EuclN → ℝ}
-    (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α)) :
+    (hc : ContDiffOn ℝ ∞ c (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
     ContDiff ℝ ∞ (fun y => ζ.toFun y * c y) := by
   classical
-  refine contDiff_of_contDiffOn_of_eq_zero_off_closed
-    (U := chartTargetEuclid (I := I) (M := M) α) (K := tsupport ζ.toFun)
+  refine DirichletForm.contDiff_of_contDiffOn_of_eq_zero_off_closed
+    (U := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) (K := tsupport ζ.toFun)
     (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α) (isClosed_tsupport _)
     ζ.tsupport_subset (ζ.smooth.contDiffOn.mul hc) ?_
   intro y hy
@@ -165,12 +162,12 @@ private lemma cutoff_mul_coeff_contDiff (α : M) {K : Set EuclN}
 
 omit [NeZero dimE] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
 private lemma exists_wkpNorm_chartCoeff_mul_le (α : M) {K : Set EuclN}
-    (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hK : IsCompact K) (hK_target : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (m : ℕ) {c : EuclN → ℝ}
-    (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α)) :
+    (hc : ContDiffOn ℝ ∞ c (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
     ∃ Kc : ℝ, 0 ≤ Kc ∧ ∀ {v : EuclN → ℝ}, ContDiff ℝ ∞ v → HasCompactSupport v →
       tsupport v ⊆ K → ∀ {Ω'' : Set EuclN}, IsOpen Ω'' →
-      Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α →
+      Ω'' ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α →
       MemWkp (d := dimE) m 2 (fun y => c y * v y) Ω'' ∧
         iteratedWeakSobolevNorm (d := dimE) m 2 (fun y => c y * v y) Ω'' ≤
           ENNReal.ofReal Kc * iteratedWeakSobolevNorm (d := dimE) m 2 v Ω'' := by
@@ -210,22 +207,22 @@ private lemma exists_wkpNorm_chartCoeff_mul_le (α : M) {K : Set EuclN}
 omit [FiniteDimensional ℝ E] [NeZero dimE] in
 lemma euclidPartial_tsupport_subset {v : EuclN → ℝ}
     (l : Fin dimE) :
-    tsupport (euclidPartial (E := E) l v) ⊆ tsupport v := by
+    tsupport (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l v) ⊆ tsupport v := by
   refine closure_minimal (fun y hy => ?_) (isClosed_tsupport _)
   rw [Function.mem_support] at hy
   by_contra hyv
-  exact hy (euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hyv)
+  exact hy (DirichletForm.euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hyv)
 
 omit [FiniteDimensional ℝ E] [NeZero dimE] in
 lemma wkpNorm_euclidPartial_le {m : ℕ} {Ω'' : Set EuclN}
     (hΩ'' : IsOpen Ω'') {v : EuclN → ℝ} (hv_smooth : ContDiff ℝ ∞ v)
     (hv : MemWkp (d := dimE) (m + 1) 2 v Ω'') (l : Fin dimE) :
-    iteratedWeakSobolevNorm (d := dimE) m 2 (euclidPartial (E := E) l v) Ω'' ≤
+    iteratedWeakSobolevNorm (d := dimE) m 2 (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l v) Ω'' ≤
       iteratedWeakSobolevNorm (d := dimE) (m + 1) 2 v Ω'' := by
   change iteratedWeakSobolevNorm (d := dimE) m 2
       (fun x => (fderiv ℝ v x) (EuclideanSpace.single l 1)) Ω'' ≤
     iteratedWeakSobolevNorm (d := dimE) (m + 1) 2 v Ω''
-  exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.classicalPartial_memWkp_and_wkpNorm_le
+  exact (DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.classicalPartial_memWkp_and_wkpNorm_le
     (d := dimE) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ''
     (by simpa using hv_smooth) hv l).2
 
@@ -233,10 +230,10 @@ omit [FiniteDimensional ℝ E] [NeZero dimE] in
 lemma memWkp_euclidPartial {m : ℕ} {Ω'' : Set EuclN}
     (hΩ'' : IsOpen Ω'') {v : EuclN → ℝ} (hv_smooth : ContDiff ℝ ∞ v)
     (hv : MemWkp (d := dimE) (m + 1) 2 v Ω'') (l : Fin dimE) :
-    MemWkp (d := dimE) m 2 (euclidPartial (E := E) l v) Ω'' := by
+    MemWkp (d := dimE) m 2 (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l v) Ω'' := by
   change MemWkp (d := dimE) m 2
     (fun x => (fderiv ℝ v x) (EuclideanSpace.single l 1)) Ω''
-  exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.classicalPartial_memWkp_and_wkpNorm_le
+  exact (DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.classicalPartial_memWkp_and_wkpNorm_le
     (d := dimE) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ''
     (by simpa using hv_smooth) hv l).1
 
@@ -245,21 +242,21 @@ lemma covDerivLowerOrderTerm_eq_sum_componentEuclid
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M) (k : Fin dimE)
     (Idx : Fin r → Fin dimE) (Jdx : Fin s → Fin dimE)
-    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    covDerivLowerOrderTerm (I := I) (M := M) g r s T α k Idx Jdx y =
-      ∑ p : CompIdx E r s,
-        covDerivLowerOrderCoeff (I := I) (M := M) g r s α k Idx p.1 Jdx p.2 y *
-          tensorComponentEuclid (I := I) (M := M) g r s T α p y := by
+    {y : EuclN} (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    CovDeriv.covDerivLowerOrderTerm (I := I) (M := M) g r s T α k Idx Jdx y =
+      ∑ p : DirichletForm.CovChartMetricGramInv.CompIdx E r s,
+        CovDeriv.covDerivLowerOrderCoeff (I := I) (M := M) g r s α k Idx p.1 Jdx p.2 y *
+          WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α p y := by
   classical
-  rw [covDerivLowerOrderTerm_def]
+  rw [CovDeriv.covDerivLowerOrderTerm_def]
   refine Finset.sum_congr rfl (fun p _ => ?_)
-  rw [tensorComponentEuclid_apply_of_mem (I := I) (M := M) g r s T α p hy]
+  rw [WeakSolution.tensorComponentEuclid_apply_of_mem (I := I) (M := M) g r s T α p hy]
 
 omit [NeZero dimE] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
 private lemma chartCoeff_mul_contDiff (α : M) {K : Set EuclN}
-    (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hK : IsCompact K) (hK_target : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     {c : EuclN → ℝ}
-    (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α))
+    (hc : ContDiffOn ℝ ∞ c (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
     {v : EuclN → ℝ} (hv : ContDiff ℝ ∞ v) (hv_K : tsupport v ⊆ K) :
     ContDiff ℝ ∞ (fun y => c y * v y) := by
   classical
@@ -277,10 +274,10 @@ private lemma chartCoeff_mul_contDiff (α : M) {K : Set EuclN}
 
 omit [NeZero dimE] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
 lemma chartCoeffSum_contDiff (α : M) {K : Set EuclN}
-    (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hK : IsCompact K) (hK_target : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     {ι : Type*} (S : Finset ι) (c v : ι → EuclN → ℝ)
     (hc : ∀ a ∈ S, ContDiffOn ℝ ∞ (c a)
-      (chartTargetEuclid (I := I) (M := M) α))
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
     (hv : ∀ a ∈ S, ContDiff ℝ ∞ (v a))
     (hv_K : ∀ a ∈ S, tsupport (v a) ⊆ K) :
     ContDiff ℝ ∞ (fun y => ∑ a ∈ S, c a y * v a y) := by
@@ -311,14 +308,14 @@ lemma chartCoeffSum_hasCompactSupport {K : Set EuclN}
 
 omit [NeZero dimE] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
 private lemma exists_wkpNorm_chartCoeffSum_le (α : M) {K : Set EuclN}
-    (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hK : IsCompact K) (hK_target : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (m : ℕ) {ι : Type*} (S : Finset ι) (c : ι → EuclN → ℝ)
     (hc : ∀ a ∈ S, ContDiffOn ℝ ∞ (c a)
-      (chartTargetEuclid (I := I) (M := M) α)) :
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
     ∃ Kc : ℝ, 0 ≤ Kc ∧ ∀ {v : ι → EuclN → ℝ},
       (∀ a ∈ S, ContDiff ℝ ∞ (v a)) → (∀ a ∈ S, HasCompactSupport (v a)) →
       (∀ a ∈ S, tsupport (v a) ⊆ K) → ∀ {Ω'' : Set EuclN}, IsOpen Ω'' →
-      Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α →
+      Ω'' ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α →
       MemWkp (d := dimE) m 2 (fun y => ∑ a ∈ S, c a y * v a y) Ω'' ∧
         iteratedWeakSobolevNorm (d := dimE) m 2 (fun y => ∑ a ∈ S, c a y * v a y) Ω'' ≤
           ENNReal.ofReal Kc *
@@ -327,7 +324,7 @@ private lemma exists_wkpNorm_chartCoeffSum_le (α : M) {K : Set EuclN}
   have hper : ∀ a ∈ S, ∃ Ka : ℝ, 0 ≤ Ka ∧
       ∀ {v : EuclN → ℝ}, ContDiff ℝ ∞ v → HasCompactSupport v →
       tsupport v ⊆ K → ∀ {Ω'' : Set EuclN}, IsOpen Ω'' →
-      Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α →
+      Ω'' ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α →
       MemWkp (d := dimE) m 2 (fun y => c a y * v y) Ω'' ∧
         iteratedWeakSobolevNorm (d := dimE) m 2 (fun y => c a y * v y) Ω'' ≤
           ENNReal.ofReal Ka * iteratedWeakSobolevNorm (d := dimE) m 2 v Ω'' :=
@@ -357,14 +354,14 @@ private lemma exists_wkpNorm_chartCoeffSum_le (α : M) {K : Set EuclN}
 
 omit [NeZero dimE] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
 lemma exists_wkpNorm_chartCoeffSum_bddBy (α : M) {K : Set EuclN}
-    (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hK : IsCompact K) (hK_target : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (m : ℕ) {ι : Type*} (S : Finset ι) (c : ι → EuclN → ℝ)
     (hc : ∀ a ∈ S, ContDiffOn ℝ ∞ (c a)
-      (chartTargetEuclid (I := I) (M := M) α)) :
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
     ∃ Kc : ℝ, 0 ≤ Kc ∧ ∀ {v : ι → EuclN → ℝ},
       (∀ a ∈ S, ContDiff ℝ ∞ (v a)) → (∀ a ∈ S, HasCompactSupport (v a)) →
       (∀ a ∈ S, tsupport (v a) ⊆ K) → ∀ {Ω'' : Set EuclN}, IsOpen Ω'' →
-      Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α → ∀ {G : ℝ≥0∞},
+      Ω'' ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α → ∀ {G : ℝ≥0∞},
       (∀ a ∈ S, iteratedWeakSobolevNorm (d := dimE) m 2 (v a) Ω'' ≤ G) →
       MemWkp (d := dimE) m 2 (fun y => ∑ a ∈ S, c a y * v a y) Ω'' ∧
         iteratedWeakSobolevNorm (d := dimE) m 2 (fun y => ∑ a ∈ S, c a y * v a y) Ω'' ≤
@@ -393,16 +390,16 @@ omit [FiniteDimensional ℝ E] [NeZero dimE] in
 lemma euclidPartial_congr_of_eqOn_open {U : Set EuclN} (hU : IsOpen U)
     {f h : EuclN → ℝ} (hfh : Set.EqOn f h U)
     (l : Fin dimE) {y : EuclN} (hy : y ∈ U) :
-    euclidPartial (E := E) l f y = euclidPartial (E := E) l h y := by
+    DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l f y = DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l h y := by
   have hevt : f =ᶠ[𝓝 y] h :=
     Filter.eventually_of_mem (hU.mem_nhds hy) (fun z hz => hfh hz)
-  rw [euclidPartial_def, euclidPartial_def, Filter.EventuallyEq.fderiv_eq hevt]
+  rw [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, Filter.EventuallyEq.fderiv_eq hevt]
 
 end Headline
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
 
 end

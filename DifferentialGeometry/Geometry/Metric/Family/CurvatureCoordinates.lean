@@ -9,9 +9,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -22,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [IsManifold I 1 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
-namespace SolutionFamily
+
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem connectionCurvatureCoordAt
     (S : SolutionFamily (I := I) (M := M))
@@ -37,5 +37,5 @@ theorem connectionCurvatureCoordAt
   exact DifferentialGeometry.Geometry.Curvature.connection_curvature_coord_of_christoffel
     (I := I) (S.connection s) htop x₀
 
-end SolutionFamily
-end DifferentialGeometry.RicciFlow
+
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily

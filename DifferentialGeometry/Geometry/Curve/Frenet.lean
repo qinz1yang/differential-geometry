@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Connection.SectionAlongSmooth
 public import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
 @[expose] public section
 
 noncomputable section
@@ -11,8 +13,8 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 
 namespace DifferentialGeometry.Geometry.Curve
 
@@ -136,10 +138,10 @@ theorem inner_curvatureVector_unitTangent [I.Boundaryless] {g : SmoothRiemannian
   have hT := contMDiff_unitTangent g hc hi
   have hH := contMDiff_curvatureVector g hc hi
   have hTdiff (y : ℝ) : DifferentiableAt ℝ (chartRepAt (I := I) c (unitTangent g c) y) y :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) (γ := c)
+    Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) (γ := c)
       (V := unitTangent g c) (t := y) ((hT.contMDiffAt (x := y)).of_le (by norm_num))
   have hHdiff (y : ℝ) : DifferentiableAt ℝ (chartRepAt (I := I) c (curvatureVector g c) y) y :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) (γ := c)
+    Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) (γ := c)
       (V := curvatureVector g c) (t := y) ((hH.contMDiffAt (x := y)).of_le (by norm_num))
   have hunit (y : ℝ) :
       g.inner (c y) (unitTangent g c y) (unitTangent g c y) = 1 := by
@@ -218,7 +220,7 @@ theorem normSq_normalCurvatureDerivative [I.Boundaryless] {g : SmoothRiemannianM
   have hT := contMDiff_unitTangent g hc hi
   have hH := contMDiff_curvatureVector g hc hi
   have hHdiff : DifferentiableAt ℝ (chartRepAt (I := I) c (curvatureVector g c) x) x :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) (γ := c)
+    Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) (γ := c)
       (V := curvatureVector g c) (t := x) ((hH.contMDiffAt (x := x)).of_le (by norm_num))
   have hspeed_ne : speed g c x ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.mpr (g.pos (c x) (mfderiv 𝓘(ℝ, ℝ) I c x (1 : ℝ)) (hi x)))

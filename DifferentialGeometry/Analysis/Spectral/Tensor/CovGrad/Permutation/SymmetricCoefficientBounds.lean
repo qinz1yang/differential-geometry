@@ -43,33 +43,24 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (fiberNormSqComponent fiberNormSqSummand
-  fiberNormSqSummand_eq_component_sq riemannianFiberNormSq
-  riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg tensorInnerPointwise
-  tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_smul_left
-  tensorInnerPointwise_smul_right tensorInnerPointwise_sq_le_mul tensorInnerPointwise_symm)
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqSummand fiberNormSqSummand_eq_component_sq riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right tensorInnerPointwise_sq_le_mul tensorInnerPointwise_symm)
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Sobolev
-    DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.TensorRSNabla
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 section NormedReindexing
 
@@ -112,10 +103,10 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma reindexCoefficientInputSlotsFiber_fin0 {s : ℕ} {x : M} (σ' : Equiv.Perm (Fin 0))
     (A : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x) :
-    reindexCoefficientInputSlotsFiber (I := I) 0 s σ' x A = A := by
+    DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber (I := I) 0 s σ' x A = A := by
   apply ContinuousLinearMap.ext
   intro D
-  rw [reindexCoefficientInputSlotsFiber_apply]
+  rw [DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply]
   congr 1
   rw [domDomCongr_perm_fin0_apply, Tensor0SSpace.ofModel_toModel]
 
@@ -123,11 +114,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 private lemma reindexCoefficientInputSlots_fin0 (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (R : SmoothCcTensor g₀ 0 s) (σ' : Equiv.Perm (Fin 0)) :
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 0 s R σ' = R := by
+    DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g₀ 0 s R σ' = R := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [reindexCoefficientInputSlots_toSection]
+  rw [DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection]
   exact reindexCoefficientInputSlotsFiber_fin0 (I := I) σ' (R.toSection x)
 
 private def reindexInputSection {r : ℕ} (σ' : Equiv.Perm (Fin r))
@@ -139,10 +130,10 @@ private def reindexInputSection {r : ℕ} (σ' : Equiv.Perm (Fin r))
     (by
       refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
         (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
-        (fun x => (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+        (fun x => (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
             (ContinuousMultilinearMap.domDomCongr σ'
-              (Tensor0SBundle.Tensor0SSpace.toModel (w x))) :
-              Tensor0SBundle.Tensor0SSpace r I x))).mpr ?_
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (w x))) :
+              DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x))).mpr ?_
       have hYcoord := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
         (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
         (fun x => w x)).mp w.contMDiff
@@ -151,7 +142,7 @@ private def reindexInputSection {r : ℕ} (σ' : Equiv.Perm (Fin r))
       filter_upwards [Filter.univ_mem] with x _
       rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr]
       change (ContinuousMultilinearMap.domDomCongr σ'
-          (Tensor0SBundle.Tensor0SSpace.toModel (w x)))
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (w x)))
           (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x
             ((Bundle.Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x)
               ((Module.finBasis ℝ E) (τ j)))) = _
@@ -178,15 +169,15 @@ omit [I.Boundaryless] in
 lemma tensorCovDerivAt_reindexCoefficientInputSlots (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (R : SmoothCcTensor g r s) (σ' : Equiv.Perm (Fin r)) (x : M) (v0 : E) :
     (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-        tensorCovDerivAt (I := I) (M := M) g r s
-          (reindexCoefficientInputSlots (I := I) (M := M) g r s R σ') x v0) =
-      reindexCoefficientInputSlotsFiber (I := I) r s σ' x
+        DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s
+          (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s R σ') x v0) =
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber (I := I) r s σ' x
         (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-          tensorCovDerivAt (I := I) (M := M) g r s R x v0) := by
+          DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s R x v0) := by
   classical
   apply ContinuousLinearMap.ext
   intro D
-  rw [reindexCoefficientInputSlotsFiber_apply]
+  rw [DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply]
   rcases r with _ | r'
   · rw [reindexCoefficientInputSlots_fin0 (I := I) (M := M) g s R σ']
     congr 1
@@ -201,25 +192,25 @@ lemma tensorCovDerivAt_reindexCoefficientInputSlots (g : SmoothRiemannianMetric 
       intro y; rw [hŵ_def, reindexInputSection_apply]
     have hŵx : ŵ x = Tensor0SSpace.ofModel
         (ContinuousMultilinearMap.domDomCongr σ' (Tensor0SSpace.toModel (w x))) := hŵ_apply x
-    have hL1 := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) (r' + 1) s
+    have hL1 := DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.tensorRSCovariantDerivative_apply (I := I) (M := M) (r' + 1) s
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
-      (reindexCoefficientInputSlots (I := I) (M := M) g (r' + 1) s R σ').toSection w x v0
-    have hL2 := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) (r' + 1) s
+      (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g (r' + 1) s R σ').toSection w x v0
+    have hL2 := DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.tensorRSCovariantDerivative_apply (I := I) (M := M) (r' + 1) s
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       R.toSection ŵ x v0
     have hF : (fun y : M =>
           (show Tensor0SSpace (r' + 1) I y →L[ℝ] Tensor0SSpace s I y from
-            (reindexCoefficientInputSlots (I := I) (M := M) g (r' + 1) s R σ').toSection y) (w y)) =
+            (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g (r' + 1) s R σ').toSection y) (w y)) =
         (fun y : M =>
           (show Tensor0SSpace (r' + 1) I y →L[ℝ] Tensor0SSpace s I y from R.toSection y)
             (ŵ y)) := by
       funext y
-      rw [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply, hŵ_apply]
-    have hcomm : Tensor0SNabla.tensor0SCovariantDerivative I M (r' + 1)
+      rw [DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection, DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply, hŵ_apply]
+    have hcomm : DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (r' + 1)
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (fun y => ŵ y) x v0 =
         Tensor0SSpace.ofModel (ContinuousMultilinearMap.domDomCongr σ'
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M (r' + 1)
+            (DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (r' + 1)
               (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (fun y => w y) x v0))) := by
       have hrel : ∀ y : M, (fun z => ŵ z) y =
@@ -237,30 +228,30 @@ lemma tensorCovDerivAt_reindexCoefficientInputSlots (g : SmoothRiemannianMetric 
         (section_tensorSectionMDiffAt (I := I) (M := M) ŵ x)
         hrel
       exact hd.trans (ofModel_domDomCongr_toModel_eq (I := I) σ'
-        (Tensor0SNabla.tensor0SCovariantDerivative I M (r' + 1)
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (r' + 1)
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (fun y => w y) x v0)).symm
     rw [← hw, ← hŵx]
     change (show Tensor0SSpace (r' + 1) I x →L[ℝ] Tensor0SSpace s I x from
-          TensorRSNabla.tensorRSCovariantDerivative I M (r' + 1) s
+          DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.tensorRSCovariantDerivative I M (r' + 1) s
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
-            (reindexCoefficientInputSlots (I := I) (M := M) g (r' + 1) s R σ').toSection x v0) (w x) =
+            (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g (r' + 1) s R σ').toSection x v0) (w x) =
         (show Tensor0SSpace (r' + 1) I x →L[ℝ] Tensor0SSpace s I x from
-          TensorRSNabla.tensorRSCovariantDerivative I M (r' + 1) s
+          DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.tensorRSCovariantDerivative I M (r' + 1) s
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             R.toSection x v0) (ŵ x)
     rw [hL1, hL2, hF]
     congr 1
-    rw [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply]
+    rw [DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection, DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply]
     congr 1
     exact hcomm.symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma covGrad_reindexCoefficientInputSlots (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (R : SmoothCcTensor g r s) (σ' : Equiv.Perm (Fin r)) :
-    covGrad (I := I) (M := M) g r s (reindexCoefficientInputSlots (I := I) (M := M) g r s R σ') =
-      reindexCoefficientInputSlots (I := I) (M := M) g r (s + 1)
-        (covGrad (I := I) (M := M) g r s R) σ' := by
+    DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g r s (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s R σ') =
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r (s + 1)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad (I := I) (M := M) g r s R) σ' := by
   classical
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
@@ -270,23 +261,23 @@ lemma covGrad_reindexCoefficientInputSlots (g : SmoothRiemannianMetric I M) (r s
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro v
-  rw [covGrad_toSection_apply_eval, reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply,
-    covGrad_toSection_apply_eval]
+  rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad_toSection_apply_eval, DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection, DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply,
+    DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad_toSection_apply_eval]
   have hop := tensorCovDerivAt_reindexCoefficientInputSlots (I := I) (M := M) g r s R σ' x (v 0)
   have hopD := DFunLike.congr_fun hop D
-  rw [reindexCoefficientInputSlotsFiber_apply] at hopD
+  rw [DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply] at hopD
   rw [hopD]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma iteratedCovGrad_reindexCoefficientInputSlots (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (R : SmoothCcTensor g r s) (σ' : Equiv.Perm (Fin r)) (k : ℕ) :
-    iteratedCovGrad (I := I) g r s k (reindexCoefficientInputSlots (I := I) (M := M) g r s R σ') =
-      reindexCoefficientInputSlots (I := I) (M := M) g r (s + k)
-        (iteratedCovGrad (I := I) g r s k R) σ' := by
+    DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s k (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s R σ') =
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r (s + k)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s k R) σ' := by
   induction k with
   | zero => rfl
   | succ k ih =>
-    rw [iteratedCovGrad_succ, ih, covGrad_reindexCoefficientInputSlots]
+    rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ, ih, covGrad_reindexCoefficientInputSlots]
     rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -329,12 +320,12 @@ private lemma fiberNormSqComponent_reindexCoefficientInputSlotsFiber (g : Smooth
     (A : Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x) (σ' : Equiv.Perm (Fin r))
     {n : ℕ} (e : Fin n → TangentSpace I x) (K : Fin r → Fin n) (J : Fin s → Fin n) :
     fiberNormSqComponent (I := I) (M := M) g x r s
-        (show TensorRSSpace r s I x from reindexCoefficientInputSlotsFiber (I := I) r s σ' x A) n e K J =
+        (show TensorRSSpace r s I x from DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber (I := I) r s σ' x A) n e K J =
       fiberNormSqComponent (I := I) (M := M) g x r s
         (show TensorRSSpace r s I x from A) n e (fun k => K (σ'.symm k)) J := by
   classical
   rw [fiberNormSqComponent, fiberNormSqComponent]
-  rw [reindexCoefficientInputSlotsFiber_apply]
+  rw [DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply]
   congr 1
   rw [ofModel_domDomCongr_toModel_eq (I := I) σ']
   rw [domDomCongr_compMkPiAlgebra_eq (I := I) (M := M) g r x e K σ']
@@ -344,18 +335,18 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 lemma riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (σ' : Equiv.Perm (Fin r)) (A : Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x) :
     riemannianFiberNormSq (I := I) (M := M) g r s x
-        (show TensorRSSpace r s I x from reindexCoefficientInputSlotsFiber (I := I) r s σ' x A) =
+        (show TensorRSSpace r s I x from DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber (I := I) r s σ' x A) =
       riemannianFiberNormSq (I := I) (M := M) g r s x
         (show TensorRSSpace r s I x from A) := by
   classical
   obtain ⟨n, e, _hn, _horth, _hpars, hsum⟩ :=
-    exists_orthonormal_frame_riemannianFiberNormSq (I := I) (M := M) g r s x
-  rw [hsum (show TensorRSSpace r s I x from reindexCoefficientInputSlotsFiber (I := I) r s σ' x A),
+    CurvatureOperator.Bounds.CovariantTwoTensor.exists_orthonormal_frame_riemannianFiberNormSq (I := I) (M := M) g r s x
+  rw [hsum (show TensorRSSpace r s I x from DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber (I := I) r s σ' x A),
     hsum (show TensorRSSpace r s I x from A)]
   refine Fintype.sum_equiv (Equiv.arrowCongr σ' (Equiv.refl (Fin n)))
     (fun K => ∑ J : Fin s → Fin n,
       fiberNormSqSummand (I := I) (M := M) g x r s
-        (show TensorRSSpace r s I x from reindexCoefficientInputSlotsFiber (I := I) r s σ' x A) n e K J)
+        (show TensorRSSpace r s I x from DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber (I := I) r s σ' x A) n e K J)
     (fun K => ∑ J : Fin s → Fin n,
       fiberNormSqSummand (I := I) (M := M) g x r s
         (show TensorRSSpace r s I x from A) n e K J)
@@ -370,22 +361,22 @@ lemma riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (g : SmoothRiemann
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma norm_reindexCoefficientInputSlots_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W : SmoothCcTensor g r s) (σ' : Equiv.Perm (Fin r)) :
-    ‖reindexCoefficientInputSlots (I := I) (M := M) g r s W σ'‖ = ‖W‖ := by
+    ‖DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s W σ'‖ = ‖W‖ := by
   classical
   have hpt : ∀ x : M,
       tensorInnerPointwise (I := I) (M := M) g r s x
-          ((reindexCoefficientInputSlots (I := I) (M := M) g r s W σ').toFun x)
-          ((reindexCoefficientInputSlots (I := I) (M := M) g r s W σ').toFun x) =
+          ((DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s W σ').toFun x)
+          ((DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s W σ').toFun x) =
         tensorInnerPointwise (I := I) (M := M) g r s x (W.toFun x) (W.toFun x) := by
     intro x
     rw [SmoothCcTensor.toFun_apply, SmoothCcTensor.toFun_apply,
       ← riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x
-        ((reindexCoefficientInputSlots (I := I) (M := M) g r s W σ').toSection x),
+        ((DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s W σ').toSection x),
       ← riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (W.toSection x),
-      reindexCoefficientInputSlots_toSection]
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection]
     exact riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (I := I) (M := M) g r s x σ' (W.toSection x)
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def]
-  unfold tensorL2Norm tensorL2Inner
+  unfold Integration.L2.Pairing.tensorL2Norm Integration.L2.Pairing.tensorL2Inner
   simp_rw [hpt]
 
 end NormedReindexing
@@ -405,30 +396,30 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 theorem symmAbsorbedCoeff_riemannianFiberNormSq_le (g₀ : SmoothRiemannianMetric I M) (i : ℕ)
     (R : SmoothCcTensor g₀ (2 + i) 2) (σ' : Equiv.Perm (Fin (2 + i))) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ (2 + i) 2 x
-        ((symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ').toSection x) ≤
+        ((RicciDeTurck.SectionDifference.symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ').toSection x) ≤
       riemannianFiberNormSq (I := I) (M := M) g₀ (2 + i) 2 x (R.toSection x) := by
   classical
   set Rm : TensorRSModel (2 + i) 2 ℝ E :=
     TensorRSSpace.toModel (R.toSection x) with hRm
   set Pm : TensorRSModel (2 + i) 2 ℝ E :=
     TensorRSSpace.toModel
-      ((reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ').toSection x) with hPm
+      ((DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ').toSection x) with hPm
   have htoModel : TensorRSSpace.toModel
-      ((symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ').toSection x) =
+      ((RicciDeTurck.SectionDifference.symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ').toSection x) =
       (1 / 2 : ℝ) • Rm + (1 / 2 : ℝ) • Pm := by
-    have hsec : (symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ').toSection x =
+    have hsec : (RicciDeTurck.SectionDifference.symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ').toSection x =
         (1 / 2 : ℝ) • (R.toSection x) +
-          (1 / 2 : ℝ) • ((reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ').toSection x) := rfl
+          (1 / 2 : ℝ) • ((DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ').toSection x) := rfl
     rw [hsec, TensorRSSpace.toModel_add, TensorRSSpace.toModel_smul, TensorRSSpace.toModel_smul,
       ← hRm, ← hPm]
   have hBA : tensorInnerPointwise (I := I) (M := M) g₀ (2 + i) 2 x Pm Pm =
       tensorInnerPointwise (I := I) (M := M) g₀ (2 + i) 2 x Rm Rm := by
     rw [hPm, hRm,
       ← riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g₀ (2 + i) 2 x
-        ((reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ').toSection x),
+        ((DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ').toSection x),
       ← riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g₀ (2 + i) 2 x
         (R.toSection x),
-      reindexCoefficientInputSlots_toSection]
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection]
     exact riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (I := I) (M := M) g₀ (2 + i) 2 x σ'
       (R.toSection x)
   have hA_nn : 0 ≤ tensorInnerPointwise (I := I) (M := M) g₀ (2 + i) 2 x Rm Rm := by
@@ -444,7 +435,7 @@ theorem symmAbsorbedCoeff_riemannianFiberNormSq_le (g₀ : SmoothRiemannianMetri
     rw [hBA] at hCS
     exact real_le_of_sq_le_mul hA_nn hCS
   rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g₀ (2 + i) 2 x
-      ((symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ').toSection x),
+      ((RicciDeTurck.SectionDifference.symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ').toSection x),
     htoModel,
     riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g₀ (2 + i) 2 x (R.toSection x),
     ← hRm]
@@ -457,19 +448,19 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem symmAbsorbedCoeff_jet_le (g₀ : SmoothRiemannianMetric I M) (i n : ℕ)
     (R : SmoothCcTensor g₀ (2 + i) 2) (σ' : Equiv.Perm (Fin (2 + i))) :
     (∑ k ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g₀ (2 + i) 2 k (symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ')‖ ^
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ (2 + i) 2 k (RicciDeTurck.SectionDifference.symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ')‖ ^
           2) ≤
-      ∑ k ∈ Finset.range n, ‖iteratedCovGrad (I := I) g₀ (2 + i) 2 k R‖ ^ 2 := by
+      ∑ k ∈ Finset.range n, ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ (2 + i) 2 k R‖ ^ 2 := by
   classical
   refine Finset.sum_le_sum (fun k _ => ?_)
   set X : SmoothCcTensor g₀ (2 + i) (2 + k) :=
-    iteratedCovGrad (I := I) g₀ (2 + i) 2 k R with hX
+    DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ (2 + i) 2 k R with hX
   set Y : SmoothCcTensor g₀ (2 + i) (2 + k) :=
-    iteratedCovGrad (I := I) g₀ (2 + i) 2 k
-      (reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ') with hY
-  have hsymm : iteratedCovGrad (I := I) g₀ (2 + i) 2 k
-      (symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ') = (1 / 2 : ℝ) • X + (1 / 2 : ℝ) • Y := by
-    rw [hX, hY, symmAbsorbedCoeff, iteratedCovGrad_add, iteratedCovGrad_smul,
+    DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ (2 + i) 2 k
+      (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ') with hY
+  have hsymm : DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ (2 + i) 2 k
+      (RicciDeTurck.SectionDifference.symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ') = (1 / 2 : ℝ) • X + (1 / 2 : ℝ) • Y := by
+    rw [hX, hY, RicciDeTurck.SectionDifference.symmAbsorbedCoeff, iteratedCovGrad_add, iteratedCovGrad_smul,
       iteratedCovGrad_smul]
   have hY_norm : ‖Y‖ = ‖X‖ := by
     rw [hY, iteratedCovGrad_reindexCoefficientInputSlots, ← hX]
@@ -486,9 +477,9 @@ theorem symmAbsorbedCoeff_jet_le (g₀ : SmoothRiemannianMetric I M) (i n : ℕ)
 
 end RiemannianBounds
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation
 
 end

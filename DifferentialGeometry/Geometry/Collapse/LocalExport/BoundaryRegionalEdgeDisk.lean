@@ -14,26 +14,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem normalized_volume_and_derivatives {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [SigmaCompactSpace X]
@@ -41,7 +33,7 @@ theorem normalized_volume_and_derivatives {X : Type} [mX : MetricSpace X] [Chart
     (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g) {p : X} {r v b : ℝ} (hr : 0 < r) {K : ℕ}
     (Acurv : ℝ → ℝ)
-    (hvol0 : v ≤ (ballVolume (normalizedCenterMetric g r hr) p 1).toReal)
+    (hvol0 : v ≤ (DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric g r hr) p 1).toReal)
     (hder0 : ∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric g r hr) p R,
         curvatureDerivativeNorm (normalizedCenterMetric g r hr) k y ≤ Acurv R) :
@@ -71,7 +63,7 @@ theorem normalized_volume_and_derivatives {X : Type} [mX : MetricSpace X] [Chart
     exact key _ _ _ _ (inv_pow r 2).symm
   have hvol0' : v ≤ (riemannianVolumeMeasure 𝓘(ℝ, E3) X gR (riemannianBallOf gR p 1)).toReal := by
     rw [hmeq] at hvol0
-    simpa [ballVolume] using hvol0
+    simpa [DifferentialGeometry.Geometry.Measure.ballVolume] using hvol0
   have hder0' : ∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf gR p R, curvatureDerivativeNorm gR k y ≤ Acurv R := by
     rw [hmeq] at hder0
@@ -79,7 +71,7 @@ theorem normalized_volume_and_derivatives {X : Type} [mX : MetricSpace X] [Chart
   have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
   have hball : ∀ q : X, ∀ s : ℝ, riemannianBallOf gR q s = ball q s := fun q s =>
     DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm gR hnR q s
-  exact DifferentialGeometry.Geometry.Riemannian.normalized_volume_and_derivatives gR hball
+  exact DifferentialGeometry.Geometry.Metric.normalized_volume_and_derivatives gR hball
     Acurv hvol0' hder0'
 
 end DifferentialGeometry.Geometry.Collapse

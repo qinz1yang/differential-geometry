@@ -17,13 +17,14 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Analysis.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+
 public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField.Coordinates
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 
@@ -85,12 +86,12 @@ theorem sqrt_normSq0S_ricci_le_of_quad (g : SmoothRiemannianMetric (𝓡 3) X)
   classical
   let V := TangentSpace (𝓡 3) x
   let n := Module.finrank ℝ V
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) g x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := 𝓡 3) g x
   have hdim : n = 3 := finrank_euclideanSpace_fin
-  have hinv : MetricInverseInBasis (I := 𝓡 3) g x basis
-      (identityInvMetric (Idx := Fin n)) := by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := 𝓡 3) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin n)) := by
     intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+    constructor <;> simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
   let : Bundle.RiemannianBundle (TangentSpace (𝓡 3) : X → Type _) := ⟨g.toRiemannianMetric⟩
   let : NormedAddCommGroup V :=
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
@@ -160,7 +161,7 @@ theorem sqrt_normSq0S_ricci_le_of_quad (g : SmoothRiemannianMetric (𝓡 3) X)
       _ = (n : ℝ) * c :=
             Real.sqrt_sq (mul_nonneg (Nat.cast_nonneg _) hc)
       _ = 3 * c := by rw [hcard]
-  rw [normSq0S_identity_eq_sum_sq (I := 𝓡 3) g x 2 basis hinv (metricRicci g x)]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := 𝓡 3) g x 2 basis hinv (metricRicci g x)]
   exact hbound
 theorem sqrt_normSq0S_rm_le_of_defect (g : SmoothRiemannianMetric (𝓡 3) X)
     (x : X) {t η : ℝ} (ht : 0 < t) (hη : η ≤ 1)
@@ -193,14 +194,14 @@ theorem sqrt_normSq0S_rm_le_of_defect (g : SmoothRiemannianMetric (𝓡 3) X)
 end RicciBounds
 
 theorem scalar_le_neg_of_quad_defect
-    {P : DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.{u}}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     (g : P.Metric) (q : P.Carrier) {c η : ℝ} (hc : 0 < c)
-    (hdef : ∀ V : TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel q,
+    (hdef : ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q,
       |2 * c * ricciTensor g q V V + g.inner q V V| ≤ η * g.inner q V V) :
     metricScalarAt g q ≤ -(3 / (2 * c)) * (1 - η) := by
-  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel q) = 3 := by
-    change Module.finrank ℝ DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace = 3
-    simp [DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace]
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q) = 3 := by
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt g q hdim
   have hON : ∀ i j, g.inner q (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j

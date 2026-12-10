@@ -8,14 +8,14 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (Geometrization.carrier Q))
 
 private theorem not_mem_block_of_isEmpty {i : Fin T.components.count}
     (h : IsEmpty (T.OwnedSide i)) {x : T.cutCarrier.Carrier} (hx : x ∈ T.components.piece i)
@@ -87,7 +87,7 @@ theorem card_ownedSide_pos (hn : 0 < T.pairing.count) (i : Fin T.components.coun
   have := T.nonempty_ownedSide_of_pairing_pos hn i
   exact Fintype.card_pos
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 namespace DifferentialGeometry.Topology.TorusDecomposition
 
@@ -124,7 +124,7 @@ theorem exists_disjoint_shrinkSignedCollar {F : Type*} [NormedAddCommGroup F]
         (continuous_clampHalf.comp continuous_snd)) fun p => ?_
     rw [hc]
     exact clampHalf_mem _ _
-  obtain ⟨δ', hδ', hδ'1, hpair⟩ := Collar.disjointFamily_of_shrinking_families
+  obtain ⟨δ', hδ', hδ'1, hpair⟩ := DifferentialGeometry.Topology.Manifold.CollarFamily.disjointFamily_of_shrinking_families
     (E := fun _ => ULift.{u} Torus × ℝ)
     (K := fun _ => (Set.univ : Set (ULift.{u} Torus)) ×ˢ Set.Icc (-1 : ℝ) 1)
     (core := fun _ => (Set.univ : Set (ULift.{u} Torus)) ×ˢ ({0} : Set ℝ))
@@ -182,7 +182,7 @@ theorem exists_disjoint_shrinkSignedCollar {F : Type*} [NormedAddCommGroup F]
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
 
-def torusPairing : TorusPairing D.carrier where
+def torusPairing : Geometrization.GraphPresentation.TorusPairing D.carrier where
   count := D.boundary.count
   gluing := D.boundary.gluing
   leftParam := D.boundary.leftParam
@@ -262,19 +262,19 @@ variable {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
 @[reducible] def presentationOfWidth (hdisj : Pairwise fun i j =>
     Disjoint (shrinkSignedCollar hδ (D.reconstructionAtlas.primeSeam D.reconstruction i)).target
       (shrinkSignedCollar hδ (D.reconstructionAtlas.primeSeam D.reconstruction j)).target) :
-    TorusPresentation (NoCuts.carrier M) where
+    TorusPresentation (Geometrization.carrier M) where
   cutCarrier := D.carrier
   components := D.components
   pairing := D.torusPairing.shrink hδ hδ1
   externalCount := 0
-  external := BoundaryTori.empty _
-  cutExternal := BoundaryTori.empty _
-  external_exhausted := by rw [closedCarrier_boundary_eq_empty, BoundaryTori.empty_image]
+  external := Geometrization.GraphPresentation.BoundaryTori.empty _
+  cutExternal := Geometrization.GraphPresentation.BoundaryTori.empty _
+  external_exhausted := by rw [closedCarrier_boundary_eq_empty, Geometrization.GraphPresentation.BoundaryTori.empty_image]
   cut_boundary_exhausted := by
-    rw [BoundaryTori.empty_image, Set.union_empty]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image, Set.union_empty]
     exact D.boundary.boundary_exhausted
   external_disjoint := by
-    rw [BoundaryTori.empty_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact Set.disjoint_empty _
   reconstruction := D.reconstructionHomeomorph
   quotient_smooth := by
@@ -321,7 +321,7 @@ variable {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
 
 structure DecompositionPresentation {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) where
-  presentation : TorusPresentation (NoCuts.carrier M)
+  presentation : TorusPresentation (Geometrization.carrier M)
   cut_eq : presentation.cutCarrier = D.carrier
   components_eq : cut_eq ▸ presentation.components = D.components
   seamIndex : Fin D.boundary.count ≃ Fin presentation.pairing.count
@@ -426,7 +426,7 @@ end DecompositionPresentation
 
 theorem exists_incompressible_boundaryTori
     (hinj : D.reconstructionAtlas.Incompressible D.reconstruction) (i : Fin D.components.count) :
-    ∃ n, ∃ B : BoundaryTori (componentCarrier D.carrier D.components i) n, B.incompressible ∧
+    ∃ n, ∃ B : Geometrization.GraphPresentation.BoundaryTori (componentCarrier D.carrier D.components i) n, B.incompressible ∧
       (componentCarrier D.carrier D.components i).model.boundary
           (componentCarrier D.carrier D.components i).Carrier = B.image ∧
       (0 < D.boundary.count → 0 < n) := by

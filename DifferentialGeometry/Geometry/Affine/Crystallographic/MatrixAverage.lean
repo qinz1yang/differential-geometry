@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.OrthogonalThree
+namespace DifferentialGeometry.Geometry.Affine.Crystallographic
 
 theorem sum_eq_zero_of_orthogonal_of_trace_sum_eq_zero
     {m : Type*} [Fintype m] [DecidableEq m] (K : Type*) [Group K] [Fintype K]
@@ -38,4 +38,4 @@ theorem sum_eq_zero_of_orthogonal_of_trace_sum_eq_zero
   change S = 0
   exact Matrix.trace_conjTranspose_mul_self_eq_zero_iff.mp hg
 
-end DifferentialGeometry.Geometry.OrthogonalThree
+end DifferentialGeometry.Geometry.Affine.Crystallographic

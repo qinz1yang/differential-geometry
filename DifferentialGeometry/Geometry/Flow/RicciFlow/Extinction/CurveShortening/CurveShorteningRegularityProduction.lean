@@ -18,13 +18,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 abbrev productCurveShorteningEstimateStatement (B : RicciBackground (I := I) (M := M) D a b)
     (L₀ Θ₀ delta radius : ℝ) (coefficient : ℕ → ℝ) : Prop :=
   ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
     ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-      ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
+      ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
         c.length B.family.metric lambda a ≤ L₀ →
           c.totalCurvature B.family.metric lambda a ≤ Θ₀ →
           ∀ tstar ∈ Ico a T, ∀ r : ℝ, 0 < r → r ≤ radius →
@@ -39,28 +39,28 @@ abbrev productCurveShorteningEstimateStatement (B : RicciBackground (I := I) (M 
                 coefficient m * (t - tstar) ^ (-((m : ℤ) + 1))
 
 structure CurveShorteningRegularityEstimate (B : RicciBackground (I := I) (M := M) D a b)
-    (L₀ Θ₀ : ℝ) (data : CurveShorteningRegularityData) : Prop where
+    (L₀ Θ₀ : ℝ) (data : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveShorteningRegularityData) : Prop where
   curve : CurveDerivativeEstimate B L₀ Θ₀ data.delta data.radius data.coefficient
   product : productCurveShorteningEstimateStatement B L₀ Θ₀ data.delta data.radius data.coefficient
 
 structure CurveShorteningRegularityCurveEstimate (B : RicciBackground (I := I) (M := M) D a b)
-    (L₀ Θ₀ : ℝ) (data : CurveShorteningRegularityData) : Prop where
+    (L₀ Θ₀ : ℝ) (data : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveShorteningRegularityData) : Prop where
   curve : CurveDerivativeEstimate B L₀ Θ₀ data.delta data.radius data.coefficient
 
 structure CurveShorteningRegularityProductEstimate (B : RicciBackground (I := I) (M := M) D a b)
-    (L₀ Θ₀ : ℝ) (data : CurveShorteningRegularityData) : Prop where
+    (L₀ Θ₀ : ℝ) (data : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveShorteningRegularityData) : Prop where
   product : productCurveShorteningEstimateStatement B L₀ Θ₀ data.delta data.radius data.coefficient
 
 theorem curveShorteningRegularityEstimate_iff_curve_and_product
     (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ)
-    (data : CurveShorteningRegularityData) :
+    (data : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveShorteningRegularityData) :
     CurveShorteningRegularityEstimate B L₀ Θ₀ data ↔
       CurveShorteningRegularityCurveEstimate B L₀ Θ₀ data ∧
         CurveShorteningRegularityProductEstimate B L₀ Θ₀ data :=
   ⟨fun h => ⟨⟨h.curve⟩, ⟨h.product⟩⟩, fun h => ⟨h.1.curve, h.2.product⟩⟩
 
 theorem curveShorteningRegularityEstimate_mono
-    (B : RicciBackground (I := I) (M := M) D a b) (data : CurveShorteningRegularityData)
+    (B : RicciBackground (I := I) (M := M) D a b) (data : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveShorteningRegularityData)
     {L₀ L₀' Θ₀ Θ₀' : ℝ} (hL : L₀ ≤ L₀') (hΘ : Θ₀ ≤ Θ₀')
     (h : CurveShorteningRegularityEstimate B L₀' Θ₀' data) :
     CurveShorteningRegularityEstimate B L₀ Θ₀ data :=
@@ -74,9 +74,9 @@ theorem curveShorteningRegularityEstimate_mono
 
 structure CurveShorteningRegularityCurvatureFrontier
     (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ)
-    (data : CurveShorteningRegularityData) : Prop where
+    (data : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveShorteningRegularityData) : Prop where
   product : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
-    ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda (Icc a b) →
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
       c.totalCurvature B.family.metric lambda a ≤ Θ₀ →
       ∀ tstar ∈ Ico a b, ∀ r : ℝ, 0 < r → r ≤ data.radius →
@@ -91,7 +91,7 @@ structure CurveShorteningRegularityCurvatureFrontier
 
 theorem curveShorteningRegularityCurvatureFrontier_of_estimate
     (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ)
-    (data : CurveShorteningRegularityData)
+    (data : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveShorteningRegularityData)
     (h : CurveShorteningRegularityEstimate B L₀ Θ₀ data) :
     CurveShorteningRegularityCurvatureFrontier B L₀ Θ₀ data :=
   ⟨fun lambda hlambda hlambda_one c hc hlen hcurv tstar ht r hr hrR hlenr harc x t htJ hlt hle =>
@@ -100,7 +100,7 @@ theorem curveShorteningRegularityCurvatureFrontier_of_estimate
 
 def curveShorteningRegularityInputOfEstimate
     (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ)
-    (data : CurveShorteningRegularityData)
+    (data : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveShorteningRegularityData)
     (h : CurveShorteningRegularityEstimate B L₀ Θ₀ data) :
     CurveShorteningRegularityInput B L₀ Θ₀ where
   delta := data.delta
@@ -138,7 +138,7 @@ theorem curveShorteningRegularityEstimate_of_input
 theorem curveShorteningRegularityInput_iff_exists_estimate
     (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ) :
     Nonempty (CurveShorteningRegularityInput B L₀ Θ₀) ↔
-      ∃ data : CurveShorteningRegularityData, CurveShorteningRegularityEstimate B L₀ Θ₀ data :=
+      ∃ data : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveShorteningRegularityData, CurveShorteningRegularityEstimate B L₀ Θ₀ data :=
   ⟨fun ⟨K⟩ => ⟨_, curveShorteningRegularityEstimate_of_input B L₀ Θ₀ K⟩,
     fun ⟨data, h⟩ => ⟨curveShorteningRegularityInputOfEstimate B L₀ Θ₀ data h⟩⟩
 

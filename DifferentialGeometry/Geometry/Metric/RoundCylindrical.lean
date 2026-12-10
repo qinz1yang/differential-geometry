@@ -15,9 +15,9 @@ noncomputable section
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.RoundCylindrical
+namespace DifferentialGeometry.Geometry.Metric.RoundCylindrical
 
-open DifferentialGeometry.Analysis.RoundCylindricalProfile
+open DifferentialGeometry.Analysis.Calculus
 
 def positiveRay : TopologicalSpace.Opens ℝ := ⟨Set.Ioi 0, isOpen_Ioi⟩
 
@@ -66,4 +66,4 @@ theorem metric_inner_eq_cylinderMetric_of_transitionEnd_le (n : ℕ) {x : PolarS
   rw [metric_inner, cylinderMetric_inner, radius_eq_cylinderRadius_of_le hx]
   norm_num [cylinderRadius]
 
-end DifferentialGeometry.Geometry.RoundCylindrical
+end DifferentialGeometry.Geometry.Metric.RoundCylindrical

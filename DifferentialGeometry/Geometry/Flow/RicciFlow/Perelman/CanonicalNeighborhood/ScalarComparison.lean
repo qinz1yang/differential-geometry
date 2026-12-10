@@ -9,10 +9,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Real
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 set_option autoImplicit false
 
@@ -22,7 +20,7 @@ noncomputable section
 
 universe u uE uH
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 def scalarComparisonC (n : ℕ) (eps Kb : ℝ) : ℝ :=
@@ -87,10 +85,10 @@ theorem scalarComparisonC_tendsto (n : ℕ) (Kb : ℝ) :
     Filter.Tendsto (fun e : ℝ => scalarComparisonC n e Kb)
       (nhdsWithin 0 (Set.Ioi (0 : ℝ))) (nhds 0) := by
   have hcont : ContinuousAt (fun e : ℝ => scalarComparisonC n e Kb) 0 := by
-    unfold scalarComparisonC witnessRiemannC riemannDiffC witnessLambda
+    unfold scalarComparisonC witnessRiemannC Bounds.riemannDiffC witnessLambda
     fun_prop (disch := norm_num)
   have hval : scalarComparisonC n 0 Kb = 0 := by
-    unfold scalarComparisonC witnessRiemannC riemannDiffC witnessLambda
+    unfold scalarComparisonC witnessRiemannC Bounds.riemannDiffC witnessLambda
     norm_num
   have hten := hcont.tendsto
   rw [hval] at hten
@@ -150,14 +148,14 @@ theorem modelComparison_scalar_sub_le_of_ricciBound
       scalarComparisonC (Module.finrank ℝ E) eps Kb := by
   let _ : SigmaCompactSpace (sourceOpen (I := I) F) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (sourceOpen (I := I) F).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (sourceOpen (I := I) F).isOpen)
   have horder := three_le_modelOrder heps0 heps1
   have hEq := modelComparison_metricUniformEquivalentOn (I := I) heps0.le (by linarith) C hs
   have hJet1 := modelComparison_metricCovDerivOrderBoundOn (I := I) C hs
     (a := 1) le_rfl (by omega)
   have hJet2 := modelComparison_metricCovDerivOrderBoundOn (I := I) C hs
     (a := 2) (by omega) (by omega)
-  have hmain := abs_metricScalarAt_sub_le_of_jetBounds (I := I)
+  have hmain := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.abs_metricScalarAt_sub_le_of_jetBounds (I := I)
     (M' := ↥(sourceOpen (I := I) F))
     (witnessModelMetric (I := I) F h s) (witnessPullbackMetric (I := I) F ghat s)
     hEq hJet1 hJet2 hy hKb
@@ -167,7 +165,7 @@ theorem modelComparison_scalar_sub_le_of_ricciBound
       (ghat s) y
   have hmod : metricScalarAt (I := I) (witnessModelMetric (I := I) F h s) y =
       metricScalarAt (I := I) (h s) (y : N) :=
-    metricScalarAt_restrictOpen (I := I) (h s) (sourceOpen (I := I) F) y
+    RicciRestriction.metricScalarAt_restrictOpen (I := I) (h s) (sourceOpen (I := I) F) y
   rw [hsrc, hmod] at hmain
   exact hmain
 
@@ -195,7 +193,7 @@ theorem modelComparison_scalar_sub_le_of_riemannBound
         ((Module.finrank ℝ E : ℝ) * Real.sqrt Kb) := by
   refine modelComparison_scalar_sub_le_of_ricciBound (I := I) heps0 heps1 C hs hy ?_
   intro v w
-  refine abs_ricciTensor_le_of_riemannOp_le (I := I) (witnessModelMetric (I := I) F h s)
+  refine DifferentialGeometry.Geometry.Metric.Convergence.Curvature.abs_ricciTensor_le_of_riemannOp_le (I := I) (witnessModelMetric (I := I) F h s)
     ?_ v w
   intro a b c
   refine sqrt_le_mul_sqrt_of_le_sq_mul (Real.sqrt_nonneg Kb)

@@ -85,7 +85,7 @@ theorem CuspEmbedding.mfderiv_height_pos_of_mem (e : CuspEmbedding W g K δ X) {
     exact zero_ne_one h2
   exact @DifferentialGeometry.Geometry.Boundary.mfderiv_pos_of_boundary_min_of_range
     2 W.kind.Space inferInstance W.kind.model W.Carrier inferInstance W.charts
-    z (e.toFun p) hby (CompactCarrier.range_model_eq_of_isBoundaryPoint W hby)
+    z (e.toFun p) hby (BoundaryScale.range_model_eq_of_isBoundaryPoint W hby)
     hz e.height_nonneg hzero hne v hv
 
 theorem CuspEmbedding.continuousOn_mfderiv_height_apply (e : CuspEmbedding W g K δ X)

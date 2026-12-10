@@ -20,9 +20,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -30,7 +28,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem regular_history_canonical_of_supply
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} (hb : LargerBallCanonicalLateSupply F ε C1 C2)
     {A : ℝ} (hA : 0 < A) :
     ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
@@ -38,10 +36,10 @@ theorem regular_history_canonical_of_supply
         ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
           T ≤ (t : ℝ) → H.time (H.activeStage t) < (t : ℝ) →
           2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
           ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
             K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
               W.capTubeHasNeckChart ε := by
   obtain ⟨K₁, T, hK₁, hT, hbody⟩ := hb A hA
   refine ⟨K₁, T, hK₁, hT, ?_⟩
@@ -71,9 +69,9 @@ theorem regular_history_canonical_of_supply
   have hm : HEq (s.history.stageMetric (s.history.activeStage us) us)
       (H.stageMetric (H.activeStage t) t) :=
     (R.sliceMetric_heq us).trans (H.restrict_sliceMetric t uK)
-  let pK : (K.stageAt uK).Carrier := cast (congrArg OrientedThreeStage.Carrier eK.symm) p
+  let pK : (K.stageAt uK).Carrier := cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier eK.symm) p
   let pS : (s.history.stageAt us).Carrier :=
-    cast (congrArg OrientedThreeStage.Carrier eR.symm) pK
+    cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier eR.symm) pK
   have hpK : HEq pK p := cast_heq _ _
   have hpSK : HEq pS pK := cast_heq _ _
   have hpS : HEq pS p := hpSK.trans hpK
@@ -84,13 +82,13 @@ theorem regular_history_canonical_of_supply
     rw [hpLift]
     exact hsmall
   have hseedS := smallParabolicCurvature_of_samePresentation R us pS pK hpSK.symm r hseedK
-  let yS : (s.history.stageAt us).Carrier := cast (congrArg OrientedThreeStage.Carrier e.symm) y
+  let yS : (s.history.stageAt us).Carrier := cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier e.symm) y
   have hyS : HEq yS y := cast_heq _ _
   have hvolS : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-      ballVolume (s.history.stageMetric (s.history.activeStage us) us) pS r :=
-    hvol.trans_eq (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq e hm hpS r).symm
+      DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage us) us) pS r :=
+    hvol.trans_eq (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ballVolume_heq e hm hpS r).symm
   have hyBall : yS ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage us) us)
-      pS (A * r) := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq e hm hpS hyS (A * r)).mpr hy
+      pS (A * r) := (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metricBall_heq e hm hpS hyS (A * r)).mpr hy
   have hRS : K₁ * (r ^ 2)⁻¹ ≤
       metricScalarAt (s.history.stageMetric (s.history.activeStage us) us) yS :=
     hR.trans_eq (metricScalarAt_heq e hm hyS).symm
@@ -108,9 +106,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -118,14 +114,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem seed_spatial_window_of_regular_supply
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {ε C1 C2 : ℝ} (hb : LargerBallCanonicalLateSupply F ε C1 C2)
     {A : ℝ} (hA : 0 < A) :
     ∃ Kwin Twin : ℝ, 0 < Kwin ∧ 0 < Twin ∧
       ∀ n, let H := (F.tower.history n).toHistory
       ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
         Twin ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
         (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -136,7 +132,7 @@ theorem seed_spatial_window_of_regular_supply
           (seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
           (A * r),
         Kwin * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) y →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 y,
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) ε C1 C2 y,
           W.capTubeHasNeckChart ε := by
   let A' : ℝ := 51200 * Real.exp 57 * A
   have hA' : A' = 51200 * Real.exp 57 * A := rfl
@@ -159,7 +155,7 @@ theorem seed_spatial_window_of_regular_supply
           gcongr
       _ = A⁻¹ * (Real.exp 57)⁻¹ / 512 := by ring
   have hvolA' : ENNReal.ofReal (A'⁻¹ * (r / 100) ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage v) v) O (r / 100) :=
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) O (r / 100) :=
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hinv (by positivity))).trans hvolV
   have hball : A * r ≤ A' * (r / 100) := by
     rw [hA']

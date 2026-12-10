@@ -55,14 +55,14 @@ theorem relativeEulerChar_chart [T1Space X] [T1Space Y] :
     (chartLocalHomologyIso e x hx (ModuleCat.of k k) n).toLinearEquiv.finrank_eq
 
 theorem finiteHomologyType_chart_iff [T1Space X] [T1Space Y] :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
         (relativeChainComplex X ({x}ᶜ : Set X) (ModuleCat.of k k)) ↔
-      DifferentialGeometry.HomologicalComplex.finiteHomologyType
+      DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
         (relativeChainComplex Y ({e x}ᶜ : Set Y) (ModuleCat.of k k)) := by
   have transfer {A B : ChainComplex (ModuleCat.{u} k) ℕ}
       (h : ∀ n, A.homology n ≅ B.homology n)
-      (hA : DifferentialGeometry.HomologicalComplex.finiteHomologyType A) :
-      DifferentialGeometry.HomologicalComplex.finiteHomologyType B := by
+      (hA : DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType A) :
+      DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType B := by
     constructor
     · intro n
       let :=  hA.1 n

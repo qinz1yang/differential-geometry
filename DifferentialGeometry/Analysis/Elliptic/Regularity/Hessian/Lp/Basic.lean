@@ -10,20 +10,18 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace HessianLpClass
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
@@ -41,37 +39,37 @@ noncomputable def chartPushedU
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g) : EuclN → ℝ :=
   chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-    ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
+    ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
 
 private lemma chartPushedU_memWkp_two
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     MemWkp (d := Module.finrank ℝ E) 2 2
       (chartPushedU (I := I) (M := M) g α u_h)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have h := laplacianDomain_memWkpChart_two (I := I) (M := M) g hu_h
+      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
+  have h := LaplacianDomain.Chart.laplacianDomain_memWkpChart_two (I := I) (M := M) g hu_h
   exact h.1 α
 
 private lemma chartPushedU_memW1p
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     DeGiorgi.MemW1p 2
       (chartPushedU (I := I) (M := M) g α u_h)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Chart.chartTargetEuclid (I := I) (M := M) α) :=
   (chartPushedU_memWkp_two (I := I) (M := M) g α hu_h).memW1p
 
 private lemma chosenInner_memW1p
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i : Fin (Module.finrank ℝ E)) :
     DeGiorgi.MemW1p 2
       (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
-        (chartTargetEuclid (I := I) (M := M) α))
-      (chartTargetEuclid (I := I) (M := M) α) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α))
+      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   have h := chartPushedU_memWkp_two (I := I) (M := M) g α hu_h
   have hstep := h.chosenWeakPartial_mem i
   rw [MemWkp.one_iff_memW1p] at hstep
@@ -84,8 +82,8 @@ noncomputable def laplacianDomainHessianChart
   chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
     (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
       (chartPushedU (I := I) (M := M) g α u_h)
-      (chartTargetEuclid (I := I) (M := M) α))
-    (chartTargetEuclid (I := I) (M := M) α)
+      (Chart.chartTargetEuclid (I := I) (M := M) α))
+    (Chart.chartTargetEuclid (I := I) (M := M) α)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma laplacianDomainHessianChart_def
@@ -96,17 +94,17 @@ private lemma laplacianDomainHessianChart_def
       chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
         (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
           (chartPushedU (I := I) (M := M) g α u_h)
-          (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) := rfl
+          (Chart.chartTargetEuclid (I := I) (M := M) α))
+        (Chart.chartTargetEuclid (I := I) (M := M) α) := rfl
 
 theorem laplacianDomainHessianChart_memLp_two
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i j : Fin (Module.finrank ℝ E)) :
     MemLp (laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) i j) 2
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   rw [laplacianDomainHessianChart_def]
   exact chosenWeakPartialOrZero_memLp_of_mem
     (chosenInner_memW1p (I := I) (M := M) g α hu_h i) j
@@ -117,43 +115,43 @@ private lemma chartPushedU_ae_zero_off_support
     (u_h : H1Compl (I := I) (M := M) g) :
     chartPushedU (I := I) (M := M) g α u_h
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
-  set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-    chartImagePOUTsupport (I := I) (M := M) α with hV_def
-  have hK_closed : IsClosed (chartImagePOUTsupport (I := I) (M := M) α) :=
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
-  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  set V : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α \
+    Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hV_def
+  have hK_closed : IsClosed (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :=
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+  have hΩ_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hV_open : IsOpen V := hΩ_open.sdiff hK_closed
   refine (ae_restrict_iff' hV_open.measurableSet).mpr ?_
   refine Filter.Eventually.of_forall ?_
   intro y hy
   unfold chartPushedU
-  exact chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M)
+  exact Approximation.Density.chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M)
     α _ hy.1 hy.2
 
 private lemma chartPushedU_memW1p_sdiff
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     DeGiorgi.MemW1p 2
       (chartPushedU (I := I) (M := M) g α u_h)
-      (chartTargetEuclid (I := I) (M := M) α \
-        chartImagePOUTsupport (I := I) (M := M) α) := by
+      (Chart.chartTargetEuclid (I := I) (M := M) α \
+        Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) := by
   classical
-  set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-    chartImagePOUTsupport (I := I) (M := M) α with hV_def
-  have hK_closed : IsClosed (chartImagePOUTsupport (I := I) (M := M) α) :=
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
-  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  set V : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α \
+    Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hV_def
+  have hK_closed : IsClosed (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :=
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+  have hΩ_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hV_open : IsOpen V := hΩ_open.sdiff hK_closed
-  have hV_subset : V ⊆ chartTargetEuclid (I := I) (M := M) α := Set.sdiff_subset
+  have hV_subset : V ⊆ Chart.chartTargetEuclid (I := I) (M := M) α := Set.sdiff_subset
   have hu : DeGiorgi.MemW1p 2 (chartPushedU (I := I) (M := M) g α u_h)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Chart.chartTargetEuclid (I := I) (M := M) α) :=
     chartPushedU_memW1p (I := I) (M := M) g α hu_h
   refine ⟨?_, ?_⟩
   · exact hu.1.mono_measure (Measure.restrict_mono_set volume hV_subset)
@@ -170,19 +168,19 @@ private lemma chosenWeakPartial_chartPushedU_ae_zero_sdiff
     (i : Fin (Module.finrank ℝ E)) :
     chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
-  set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-    chartImagePOUTsupport (I := I) (M := M) α with hV_def
-  have hK_closed : IsClosed (chartImagePOUTsupport (I := I) (M := M) α) :=
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
-  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  set V : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α \
+    Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hV_def
+  have hK_closed : IsClosed (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :=
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+  have hΩ_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hV_open : IsOpen V := hΩ_open.sdiff hK_closed
   have hae_zero :
       chartPushedU (I := I) (M := M) g α u_h
@@ -196,40 +194,40 @@ private lemma chosenWeakPartial_chartPushedU_ae_zero_sdiff
 private lemma chosenWeakPartial_chartPushedU_restrict_ae_eq
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i : Fin (Module.finrank ℝ E)) :
     chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
-        (chartTargetEuclid (I := I) (M := M) α)
+        (Chart.chartTargetEuclid (I := I) (M := M) α)
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) := by
   classical
-  set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-    chartImagePOUTsupport (I := I) (M := M) α with hV_def
-  have hK_closed : IsClosed (chartImagePOUTsupport (I := I) (M := M) α) :=
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
-  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  set V : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α \
+    Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hV_def
+  have hK_closed : IsClosed (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :=
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+  have hΩ_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hV_open : IsOpen V := hΩ_open.sdiff hK_closed
-  have hV_subset : V ⊆ chartTargetEuclid (I := I) (M := M) α := Set.sdiff_subset
+  have hV_subset : V ⊆ Chart.chartTargetEuclid (I := I) (M := M) α := Set.sdiff_subset
   have hu_full := chartPushedU_memW1p (I := I) (M := M) g α hu_h
   have hu_sdiff := chartPushedU_memW1p_sdiff (I := I) (M := M) g α hu_h
   have h_partial_Ω : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
       (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
-        (chartTargetEuclid (I := I) (M := M) α))
+        (Chart.chartTargetEuclid (I := I) (M := M) α))
       (chartPushedU (I := I) (M := M) g α u_h)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Chart.chartTargetEuclid (I := I) (M := M) α) :=
     chosenWeakPartialOrZero_isWeakPartial_of_mem hu_full i
   have h_partial_Ω_on_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
       (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
-        (chartTargetEuclid (I := I) (M := M) α))
+        (Chart.chartTargetEuclid (I := I) (M := M) α))
       (chartPushedU (I := I) (M := M) g α u_h) V :=
     DeGiorgi.HasWeakPartialDeriv.restrict hV_open hV_subset h_partial_Ω
   have h_partial_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
@@ -240,14 +238,14 @@ private lemma chosenWeakPartial_chartPushedU_restrict_ae_eq
   have hmemLp_Ω : MemLp
       (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
-        (chartTargetEuclid (I := I) (M := M) α)) 2
+        (Chart.chartTargetEuclid (I := I) (M := M) α)) 2
       ((volume : Measure EuclN).restrict V) := by
     have hLp := chosenWeakPartialOrZero_memLp_of_mem hu_full i
     exact hLp.mono_measure (Measure.restrict_mono_set volume hV_subset)
   have h_local_Ω : LocallyIntegrable
       (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
-        (chartTargetEuclid (I := I) (M := M) α))
+        (Chart.chartTargetEuclid (I := I) (M := M) α))
       ((volume : Measure EuclN).restrict V) :=
     hmemLp_Ω.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
   have hmemLp_V : MemLp
@@ -266,14 +264,14 @@ private lemma chosenWeakPartial_chartPushedU_restrict_ae_eq
 private lemma chosenWeakPartial_chartPushedU_ae_zero_off_support
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i : Fin (Module.finrank ℝ E)) :
     chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
-        (chartTargetEuclid (I := I) (M := M) α)
+        (Chart.chartTargetEuclid (I := I) (M := M) α)
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   exact (chosenWeakPartial_chartPushedU_restrict_ae_eq
       (I := I) (M := M) g α hu_h i).trans
@@ -283,25 +281,25 @@ private lemma chosenWeakPartial_chartPushedU_ae_zero_off_support
 private lemma chosenWeakPartial_outer_sdiff_ae_zero
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i j : Fin (Module.finrank ℝ E)) :
     chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
         (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
           (chartPushedU (I := I) (M := M) g α u_h)
-          (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)
+          (Chart.chartTargetEuclid (I := I) (M := M) α))
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
-  set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-    chartImagePOUTsupport (I := I) (M := M) α with hV_def
-  have hK_closed : IsClosed (chartImagePOUTsupport (I := I) (M := M) α) :=
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
-  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  set V : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α \
+    Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hV_def
+  have hK_closed : IsClosed (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :=
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+  have hΩ_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hV_open : IsOpen V := hΩ_open.sdiff hK_closed
   exact chosenWeakPartialOrZero_ae_zero_of_ae_zero
     (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hV_open
@@ -311,28 +309,28 @@ private lemma chosenWeakPartial_outer_sdiff_ae_zero
 private lemma chosenInner_sdiff_memW1p
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i : Fin (Module.finrank ℝ E)) :
     DeGiorgi.MemW1p 2
       (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α))
-      (chartTargetEuclid (I := I) (M := M) α \
-        chartImagePOUTsupport (I := I) (M := M) α) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α))
+      (Chart.chartTargetEuclid (I := I) (M := M) α \
+        Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) := by
   have h : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) 2 2
       (chartPushedU (I := I) (M := M) g α u_h)
-      (chartTargetEuclid (I := I) (M := M) α \
-        chartImagePOUTsupport (I := I) (M := M) α) := by
+      (Chart.chartTargetEuclid (I := I) (M := M) α \
+        Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) := by
     classical
-    set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-      chartImagePOUTsupport (I := I) (M := M) α with hV_def
-    set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-    have hK_closed : IsClosed (chartImagePOUTsupport (I := I) (M := M) α) :=
-      (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+    set V : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α \
+      Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hV_def
+    set Ω : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
+    have hK_closed : IsClosed (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :=
+      (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
     have hΩ_open : IsOpen Ω :=
-      chartTargetEuclid_isOpen (I := I) (M := M) α
+      Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
     have hV_open : IsOpen V := hΩ_open.sdiff hK_closed
     have hV_subset : V ⊆ Ω := Set.sdiff_subset
     refine ⟨chartPushedU_memW1p_sdiff (I := I) (M := M) g α hu_h, ?_⟩
@@ -360,21 +358,21 @@ private lemma chosenInner_sdiff_memW1p
 lemma laplacianDomainHessianChart_ae_zero_off_support
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i j : Fin (Module.finrank ℝ E)) :
     laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) i j
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
+          Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
-  set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-    chartImagePOUTsupport (I := I) (M := M) α with hV_def
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hK_closed : IsClosed (chartImagePOUTsupport (I := I) (M := M) α) :=
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+  set V : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α \
+    Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hV_def
+  set Ω : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  have hK_closed : IsClosed (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :=
+    (Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
   have hΩ_open : IsOpen Ω :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hV_open : IsOpen V := hΩ_open.sdiff hK_closed
   have hV_subset : V ⊆ Ω := Set.sdiff_subset
   set inner_Ω := chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
@@ -452,24 +450,24 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 noncomputable def chartCutoffα (α : M) : EuclN → ℝ :=
   Classical.choose
-    (DifferentialGeometry.Analysis.Sobolev.Chart.exists_chartCutoff
+    (DifferentialGeometry.Analysis.Sobolev.Approximation.Density.exists_chartCutoff
       (I := I) (M := M) α).choose_spec
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartCutoffα_spec (α : M) :
     let cutoff := chartCutoffα (I := I) (M := M) α
-    let δ := (DifferentialGeometry.Analysis.Sobolev.Chart.exists_chartCutoff
+    let δ := (DifferentialGeometry.Analysis.Sobolev.Approximation.Density.exists_chartCutoff
       (I := I) (M := M) α).choose
     0 < δ ∧
-      Metric.cthickening δ (chartImagePOUTsupport (I := I) (M := M) α) ⊆
-        chartTargetEuclid (I := I) (M := M) α ∧
+      Metric.cthickening δ (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) ⊆
+        Chart.chartTargetEuclid (I := I) (M := M) α ∧
       ContDiff ℝ (⊤ : ℕ∞) cutoff ∧
       HasCompactSupport cutoff ∧
       Set.range cutoff ⊆ Set.Icc (0 : ℝ) 1 ∧
       (∀ y ∈ Metric.cthickening δ
-        (chartImagePOUTsupport (I := I) (M := M) α), cutoff y = 1) ∧
-      tsupport cutoff ⊆ chartTargetEuclid (I := I) (M := M) α :=
-  (DifferentialGeometry.Analysis.Sobolev.Chart.exists_chartCutoff
+        (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α), cutoff y = 1) ∧
+      tsupport cutoff ⊆ Chart.chartTargetEuclid (I := I) (M := M) α :=
+  (DifferentialGeometry.Analysis.Sobolev.Approximation.Density.exists_chartCutoff
     (I := I) (M := M) α).choose_spec.choose_spec
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -489,7 +487,7 @@ lemma chartCutoffα_range (α : M) :
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartCutoffα_eq_one_on_K (α : M) :
-    ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+    ∀ y ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α,
       chartCutoffα (I := I) (M := M) α y = 1 := by
   intro y hy
   have hone := (chartCutoffα_spec (I := I) (M := M) α).2.2.2.2.2.1
@@ -499,7 +497,7 @@ lemma chartCutoffα_eq_one_on_K (α : M) :
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartCutoffα_tsupport (α : M) :
     tsupport (chartCutoffα (I := I) (M := M) α) ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
+      Chart.chartTargetEuclid (I := I) (M := M) α :=
   (chartCutoffα_spec (I := I) (M := M) α).2.2.2.2.2.2
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -533,7 +531,7 @@ lemma cutoffInvGram_bounded
       |cutoffInvGram (I := I) (M := M) g α i j y| ≤ C := by
   classical
   set η := chartCutoffα (I := I) (M := M) α with hη_def
-  set Ω := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   set Kη : Set EuclN := tsupport η with hKη_def
   have hKη_compact : IsCompact Kη :=
     chartCutoffα_compactSupport (I := I) (M := M) α
@@ -590,7 +588,7 @@ lemma cutoffInvGram_continuous
     Continuous (cutoffInvGram (I := I) (M := M) g α i j) := by
   classical
   set η := chartCutoffα (I := I) (M := M) α with hη_def
-  set Ω := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   set Kη : Set EuclN := tsupport η with hKη_def
   have hη_cont : Continuous η :=
     (chartCutoffα_smooth (I := I) (M := M) α).continuous
@@ -598,7 +596,7 @@ lemma cutoffInvGram_continuous
     chartCutoffα_compactSupport (I := I) (M := M) α
   have hKη_sub_Ω : Kη ⊆ Ω := chartCutoffα_tsupport (I := I) (M := M) α
   have hΩ_open : IsOpen Ω :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_zero_off : ∀ y : EuclN, y ∉ Kη →
       cutoffInvGram (I := I) (M := M) g α i j y = 0 := by
     intro y hy
@@ -641,28 +639,28 @@ lemma cutoffInvGram_aestronglyMeasurable
 private lemma invGram_mul_H_H_ae_eq_cutoff_mul_H_H
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i j k l : Fin (Module.finrank ℝ E)) :
     (fun y : EuclN => invGramOnEuclid (I := I) g α i k y *
         invGramOnEuclid (I := I) g α j l y *
         laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) i j y *
         laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) k l y) =ᵐ[
         (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
+          (Chart.chartTargetEuclid (I := I) (M := M) α)]
       (fun y : EuclN => cutoffInvGram (I := I) (M := M) g α i k y *
         cutoffInvGram (I := I) (M := M) g α j l y *
         laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) i j y *
         laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) k l y) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set K : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hK_def
+  set Ω : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set K : Set EuclN := Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α with hK_def
   set V : Set EuclN := Ω \ K with hV_def
   have hΩ_meas : MeasurableSet Ω :=
-    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
+    (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α
   have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have hK_sub_Ω : K ⊆ Ω := chartImagePOUTsupport_subset_target (I := I) (M := M) α
+  have hK_sub_Ω : K ⊆ Ω := Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α
   have h_pt_K : ∀ y ∈ K,
       invGramOnEuclid (I := I) g α i k y *
         invGramOnEuclid (I := I) g α j l y *
@@ -716,26 +714,26 @@ private lemma invGram_mul_H_H_ae_eq_cutoff_mul_H_H
 private lemma laplacianDomainHessianChart_aestronglyMeasurable
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i j : Fin (Module.finrank ℝ E)) :
     AEStronglyMeasurable
       (laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) i j)
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) :=
+        (Chart.chartTargetEuclid (I := I) (M := M) α)) :=
   (laplacianDomainHessianChart_memLp_two
     (I := I) (M := M) g α hu_h i j).aestronglyMeasurable
 
 private lemma H_ij_mul_H_kl_integrable
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i j k l : Fin (Module.finrank ℝ E)) :
     Integrable
       (fun y : EuclN =>
         laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) i j y *
           laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) k l y)
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   have h_ij := laplacianDomainHessianChart_memLp_two
     (I := I) (M := M) g α hu_h i j
   have h_kl := laplacianDomainHessianChart_memLp_two
@@ -745,7 +743,7 @@ private lemma H_ij_mul_H_kl_integrable
 private lemma cutoffSummand_memLp_one
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i j k l : Fin (Module.finrank ℝ E)) :
     MemLp (fun y : EuclN =>
         cutoffInvGram (I := I) (M := M) g α i k y *
@@ -753,7 +751,7 @@ private lemma cutoffSummand_memLp_one
           laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) i j y *
           laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) k l y) 1
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   obtain ⟨C_ik, hC_ik_nn, hC_ik_bd⟩ :=
     cutoffInvGram_bounded (I := I) (M := M) g α i k
@@ -765,7 +763,7 @@ private lemma cutoffSummand_memLp_one
       laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) i j y *
         laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) k l y) 1
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) :=
+        (Chart.chartTargetEuclid (I := I) (M := M) α)) :=
     memLp_one_iff_integrable.mpr h_HH_int
   set C := C_ik * C_jl with hC_def
   have hC_nn : 0 ≤ C := mul_nonneg hC_ik_nn hC_jl_nn
@@ -775,12 +773,12 @@ private lemma cutoffSummand_memLp_one
     with hbdd_def
   have hbdd_memLp : MemLp bdd_fn 1
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α)) := by
     have h_abs : MemLp (fun y => |laplacianDomainHessianChart
         (I := I) (M := M) g α (u_h := u_h) i j y *
         laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) k l y|) 1
         ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := h_HH_memLp_one.abs
+          (Chart.chartTargetEuclid (I := I) (M := M) α)) := h_HH_memLp_one.abs
     exact h_abs.const_mul C
   refine MemLp.mono hbdd_memLp ?_ ?_
   · have h_cont_ik : Continuous (cutoffInvGram (I := I) (M := M) g α i k) :=
@@ -790,12 +788,12 @@ private lemma cutoffSummand_memLp_one
     have h_aesm_ik : AEStronglyMeasurable
         (cutoffInvGram (I := I) (M := M) g α i k)
         ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
+          (Chart.chartTargetEuclid (I := I) (M := M) α)) :=
       h_cont_ik.aestronglyMeasurable
     have h_aesm_jl : AEStronglyMeasurable
         (cutoffInvGram (I := I) (M := M) g α j l)
         ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
+          (Chart.chartTargetEuclid (I := I) (M := M) α)) :=
       h_cont_jl.aestronglyMeasurable
     have h_aesm_ij_H := laplacianDomainHessianChart_aestronglyMeasurable
       (I := I) (M := M) g α hu_h i j
@@ -837,7 +835,7 @@ private lemma cutoffSummand_memLp_one
 private lemma summand_memLp_one
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g)
     (i j k l : Fin (Module.finrank ℝ E)) :
     MemLp (fun y : EuclN =>
         invGramOnEuclid (I := I) g α i k y *
@@ -845,7 +843,7 @@ private lemma summand_memLp_one
           laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) i j y *
           laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) k l y) 1
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   have h_cutoff_memLp := cutoffSummand_memLp_one
     (I := I) (M := M) g α hu_h i j k l
   exact MemLp.ae_eq
@@ -855,10 +853,10 @@ private lemma summand_memLp_one
 theorem laplacianDomainHessFrobeniusSqChart_memLp_one
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
     MemLp (laplacianDomainHessFrobeniusSqChart (I := I) (M := M) g α (u_h := u_h)) 1
       ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   have h_eq : laplacianDomainHessFrobeniusSqChart (I := I) (M := M) g α (u_h := u_h) =
       fun y => ∑ i : Fin (Module.finrank ℝ E),
@@ -890,25 +888,25 @@ theorem laplacianDomainHessianChart_smooth_case
       chartPushedU (I := I) (M := M) g α
           (smoothToH1Compl (I := I) (M := M) g f)
         =ᵐ[(volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
+          (Chart.chartTargetEuclid (I := I) (M := M) α)]
         chartPushed (I := I) (M := M) (chartAtlasPOU I M) α f.toFun) :
     laplacianDomainHessianChart (I := I) (M := M) g α
         (u_h := smoothToH1Compl (I := I) (M := M) g f) i j
       =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
+        (Chart.chartTargetEuclid (I := I) (M := M) α)]
       chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
         (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α f.toFun)
-          (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) := by
+          (Chart.chartTargetEuclid (I := I) (M := M) α))
+        (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set u_h_mem := smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) f
+  set Ω : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set u_h_mem := Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) f
   set u₁ : EuclN → ℝ := chartPushedU (I := I) (M := M) g α
     (smoothToH1Compl (I := I) (M := M) g f) with hu₁_def
   set u₂ : EuclN → ℝ := chartPushed (I := I) (M := M) (chartAtlasPOU I M) α f.toFun
     with hu₂_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hΩ_open : IsOpen Ω := Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_inner_eq :
       chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u₁ Ω
         =ᵐ[(volume : Measure EuclN).restrict Ω]
@@ -930,9 +928,9 @@ theorem laplacianDomainHessianChart_smooth_case
       (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u₂ Ω) Ω
   exact h_outer_eq
 
-end HessianLpClass
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp
 
 end

@@ -25,7 +25,7 @@ private theorem exists_partialDiffeomorph_inverse_of_openEmbedding
     ∃ ψ : PartialDiffeomorph I I M D ∞,
       ψ.source = range e ∧ ψ.target = (univ : Set D) ∧ ∀ x, ψ (e x) = x := by
   obtain ⟨Φ, hΦs, hΦt, hΦf⟩ :=
-    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (f := e) (U := (univ : Set D)) (fun x => hld x) isOpen_univ
       ⟨Classical.choice hD, mem_univ _⟩ (fun x _ y _ h => he.injective h)
   refine ⟨Φ.symm, ?_, ?_, ?_⟩

@@ -16,9 +16,9 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -53,11 +53,11 @@ private theorem isOpen_setOf_tangentBundle_snd_ne_zero :
 omit [IsManifold I ∞ M] in
 private theorem contMDiffOn_strip_of_lift {gamma : ℝ → ContinuousFreeLoop M} {a b : ℝ}
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => gamma p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (univ ×ˢ Icc a b)) :
+      (fun p : ℝ × ℝ => gamma p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (univ ×ˢ Icc a b)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
-      (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => gamma p.1 p.2) (Icc a b ×ˢ univ) := by
+      (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => gamma p.1 p.2) (Icc a b ×ˢ univ) := by
   have hswap : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => gamma p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (Icc a b ×ˢ univ) :=
+      (fun p : ℝ × ℝ => gamma p.1 (p.2 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (Icc a b ×ˢ univ) :=
     hgamma.comp (contDiff_snd.prodMk contDiff_fst).contMDiff.contMDiffOn
       (fun _ hp => ⟨hp.2, hp.1⟩)
   rw [← chartedSpaceSelf_prod, modelWithCornersSelf_prod] at hswap
@@ -72,7 +72,7 @@ private noncomputable def loopFamilyOfContMDiffLift (G : ℝ × ℝ → M)
       hG.comp (contDiff_id.prodMk contDiff_const).contMDiff
     let hloop : ContMDiff 𝓘(ℝ, ℝ) I ∞ (hper t).lift :=
       AddCircle.isLocalDiffeomorph_coe.contMDiff_of_comp_of_surjective
-        (f := fun x : ℝ => (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (g := (hper t).lift)
+        (f := fun x : ℝ => (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (g := (hper t).lift)
         QuotientAddGroup.mk_surjective
         hslice
     ⟨(hper t).lift, hloop.continuous⟩
@@ -81,7 +81,7 @@ omit [IsManifold I ∞ M] in
 private theorem loopFamilyOfContMDiffLift_lift (G : ℝ × ℝ → M)
     (hG : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ G)
     (hper : ∀ t, Function.Periodic (fun x : ℝ => G (x, t)) 1) :
-    (fun p : ℝ × ℝ => loopFamilyOfContMDiffLift G hG hper p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) = G := by
+    (fun p : ℝ × ℝ => loopFamilyOfContMDiffLift G hG hper p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = G := by
   funext p
   rfl
 
@@ -90,13 +90,13 @@ private theorem loopFamilyOfContMDiffLift_eq_of_eqOn (G : ℝ × ℝ → M)
     (hG : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ G)
     (hper : ∀ t, Function.Periodic (fun x : ℝ => G (x, t)) 1)
     {gamma : ℝ → ContinuousFreeLoop M} {a b : ℝ}
-    (h : ∀ t ∈ Icc a b, ∀ x : ℝ, G (x, t) = gamma t (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :
+    (h : ∀ t ∈ Icc a b, ∀ x : ℝ, G (x, t) = gamma t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :
     ∀ t ∈ Icc a b, loopFamilyOfContMDiffLift G hG hper t = gamma t := by
   intro t ht
   apply ContinuousMap.ext
   intro z
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective z
-  change G (x, t) = gamma t (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+  change G (x, t) = gamma t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
   exact h t ht x
 
 
@@ -165,10 +165,10 @@ private theorem exists_immersed_lift_Icc_superset (G : ℝ × ℝ → M)
 
 private theorem exists_local_extension_of_contMDiffOn_strip
     [I.Boundaryless] [CompleteSpace E]
-    {F : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → M} {a b : ℝ} (hab : a < b)
+    {F : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M} {a b : ℝ} (hab : a < b)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ F (Icc a b ×ˢ univ))
-    {q : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle} (hq : q.1 ∈ Icc a b) :
-    ∃ U : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → M, ∃ V : Set (ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle),
+    {q : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle} (hq : q.1 ∈ Icc a b) :
+    ∃ U : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M, ∃ V : Set (ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle),
       IsOpen V ∧ q ∈ V ∧
         ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ U V ∧
         EqOn U F ((Icc a b ×ˢ univ) ∩ V) := by
@@ -200,13 +200,13 @@ private theorem exists_local_extension_of_contMDiffOn_strip
     obtain ⟨V₀, hV₀, hqV₀, hV₀U₀, g, hg, hgeq⟩ :=
       DifferentialGeometry.Topology.exists_contMDiffOn_extension_across_halfSpace_boundary
         (I := I) (X := ℝ) (p := ψ q.2) (U := U₀) hU₀ hqU₀ hf
-    let Vman : Set (ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :=
+    let Vman : Set (ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :=
       {p | p.2 ∈ ψ.source ∧ (ψ p.2, p.1 - a) ∈ V₀}
     have hVman : IsOpen Vman := by
-      have hsrc : IsOpen {p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle | p.2 ∈ ψ.source} :=
+      have hsrc : IsOpen {p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle | p.2 ∈ ψ.source} :=
         (isOpen_extChartAt_source (I := 𝓘(ℝ, ℝ)) q.2).preimage continuous_snd
-      have hcont : ContinuousOn (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => (ψ p.2, p.1 - a))
-          {p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle | p.2 ∈ ψ.source} := by
+      have hcont : ContinuousOn (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => (ψ p.2, p.1 - a))
+          {p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle | p.2 ∈ ψ.source} := by
         exact ((continuousOn_extChartAt (I := 𝓘(ℝ, ℝ)) q.2).comp continuous_snd.continuousOn
           (fun p hp => hp)).prodMk (continuous_fst.sub continuous_const).continuousOn
       have h := hcont.isOpen_inter_preimage hsrc hV₀
@@ -220,18 +220,18 @@ private theorem exists_local_extension_of_contMDiffOn_strip
       exact hqV₀
     refine ⟨fun p => g (ψ p.2, p.1 - a), Vman, hVman, hqVman, ?_, ?_⟩
     · have hpair : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞
-          (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => (ψ p.2, p.1 - a)) Vman := by
+          (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => (ψ p.2, p.1 - a)) Vman := by
         have h1 : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-            (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => ψ p.2) Vman :=
+            (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => ψ p.2) Vman :=
           (contMDiffOn_extChartAt (I := 𝓘(ℝ, ℝ)) (n := ∞) (x := q.2)).comp
             contMDiffOn_snd (fun p hp => by
               rw [← extChartAt_source (I := 𝓘(ℝ, ℝ)) q.2]
               exact hp.1)
         have h2 : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-            (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => p.1 - a) Vman :=
+            (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => p.1 - a) Vman :=
           contMDiffOn_fst.sub contMDiffOn_const
         have hpair' : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
-            (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => (ψ p.2, p.1 - a)) Vman := h1.prodMk h2
+            (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => (ψ p.2, p.1 - a)) Vman := h1.prodMk h2
         rwa [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hpair'
       exact hg.comp hpair (fun p hp => hp.2)
     · intro p hp
@@ -275,13 +275,13 @@ private theorem exists_local_extension_of_contMDiffOn_strip
       obtain ⟨V₀, hV₀, hqV₀, hV₀U₀, g, hg, hgeq⟩ :=
         DifferentialGeometry.Topology.exists_contMDiffOn_extension_across_halfSpace_boundary
           (I := I) (X := ℝ) (p := ψ q.2) (U := U₀) hU₀ hqU₀ hf
-      let Vman : Set (ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :=
+      let Vman : Set (ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :=
         {p | p.2 ∈ ψ.source ∧ (ψ p.2, b - p.1) ∈ V₀}
       have hVman : IsOpen Vman := by
-        have hsrc : IsOpen {p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle | p.2 ∈ ψ.source} :=
+        have hsrc : IsOpen {p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle | p.2 ∈ ψ.source} :=
           (isOpen_extChartAt_source (I := 𝓘(ℝ, ℝ)) q.2).preimage continuous_snd
-        have hcont : ContinuousOn (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => (ψ p.2, b - p.1))
-            {p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle | p.2 ∈ ψ.source} := by
+        have hcont : ContinuousOn (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => (ψ p.2, b - p.1))
+            {p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle | p.2 ∈ ψ.source} := by
           exact ((continuousOn_extChartAt (I := 𝓘(ℝ, ℝ)) q.2).comp continuous_snd.continuousOn
             (fun p hp => hp)).prodMk (continuous_const.sub continuous_fst).continuousOn
         have h := hcont.isOpen_inter_preimage hsrc hV₀
@@ -295,18 +295,18 @@ private theorem exists_local_extension_of_contMDiffOn_strip
         exact hqV₀
       refine ⟨fun p => g (ψ p.2, b - p.1), Vman, hVman, hqVman, ?_, ?_⟩
       · have hpair : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞
-            (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => (ψ p.2, b - p.1)) Vman := by
+            (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => (ψ p.2, b - p.1)) Vman := by
           have h1 : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => ψ p.2) Vman :=
+              (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => ψ p.2) Vman :=
             (contMDiffOn_extChartAt (I := 𝓘(ℝ, ℝ)) (n := ∞) (x := q.2)).comp
               contMDiffOn_snd (fun p hp => by
                 rw [← extChartAt_source (I := 𝓘(ℝ, ℝ)) q.2]
                 exact hp.1)
           have h2 : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => b - p.1) Vman :=
+              (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => b - p.1) Vman :=
             contMDiffOn_const.sub contMDiffOn_fst
           have hpair' : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
-              (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => (ψ p.2, b - p.1)) Vman := h1.prodMk h2
+              (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => (ψ p.2, b - p.1)) Vman := h1.prodMk h2
           rwa [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hpair'
         exact hg.comp hpair (fun p hp => hp.2)
       · intro p hp
@@ -322,7 +322,7 @@ private theorem exists_local_extension_of_contMDiffOn_strip
         change F (b - (b - p.1), ψ.symm (ψ p.2)) = F p
         rw [show b - (b - p.1) = p.1 by ring]
         rw [ψ.left_inv hpsrc]
-    · let V : Set (ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := Ioo a b ×ˢ univ
+    · let V : Set (ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := Ioo a b ×ˢ univ
       have hV : IsOpen V := isOpen_Ioo.prod isOpen_univ
       have hqV : q ∈ V := by
         refine ⟨⟨lt_of_le_of_ne hq.1 (Ne.symm hqa), lt_of_le_of_ne hq.2 hqb⟩, mem_univ _⟩
@@ -335,14 +335,14 @@ private theorem exists_local_extension_of_contMDiffOn_strip
 theorem exists_smooth_loopFamily_extension [I.Boundaryless] [CompleteSpace E]
     {a b : ℝ} (hab : a ≤ b) (gamma : ℝ → ContinuousFreeLoop M)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => gamma p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (univ ×ˢ Icc a b)) :
+      (fun p : ℝ × ℝ => gamma p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (univ ×ˢ Icc a b)) :
     ∃ gammaExt : ℝ → ContinuousFreeLoop M,
       ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (univ ×ˢ univ) ∧
+        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (univ ×ˢ univ) ∧
       ∀ t ∈ Icc a b, gammaExt t = gamma t := by
   rcases lt_or_eq_of_le hab with hablt | rfl
   · have hF : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
-        (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => gamma p.1 p.2) (Icc a b ×ˢ univ) :=
+        (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => gamma p.1 p.2) (Icc a b ×ˢ univ) :=
       contMDiffOn_strip_of_lift hgamma
     let clamp : ℝ → ℝ := fun t => max a (min b t)
     have hclamp_cont : Continuous clamp :=
@@ -353,17 +353,17 @@ theorem exists_smooth_loopFamily_extension [I.Boundaryless] [CompleteSpace E]
       intro t ht
       dsimp only [clamp]
       rw [min_eq_right ht.2, max_eq_right ht.1]
-    let F₀ : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → M := fun p => gamma (clamp p.1) p.2
+    let F₀ : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M := fun p => gamma (clamp p.1) p.2
     have hF₀_cont : Continuous F₀ := by
-      have hΦ : Continuous (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => (clamp p.1, p.2)) :=
+      have hΦ : Continuous (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => (clamp p.1, p.2)) :=
         (hclamp_cont.comp continuous_fst).prodMk continuous_snd
-      have hmaps : MapsTo (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => (clamp p.1, p.2))
+      have hmaps : MapsTo (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => (clamp p.1, p.2))
           univ (Icc a b ×ˢ univ) :=
         fun p _ => ⟨hclamp_mem p.1, mem_univ _⟩
       have hcont := hF.continuousOn.comp hΦ.continuousOn hmaps
       simpa only [Function.comp_def, F₀] using continuousOn_univ.mp hcont
-    have hloc : ∀ q ∈ Icc a b ×ˢ univ, ∃ U : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → M,
-        ∃ V : Set (ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle), IsOpen V ∧ q ∈ V ∧
+    have hloc : ∀ q ∈ Icc a b ×ˢ univ, ∃ U : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M,
+        ∃ V : Set (ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle), IsOpen V ∧ q ∈ V ∧
           ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ U V ∧
           EqOn U F₀ ((Icc a b ×ˢ univ) ∩ V) := by
       intro q hq
@@ -380,39 +380,39 @@ theorem exists_smooth_loopFamily_extension [I.Boundaryless] [CompleteSpace E]
         (isCompact_Icc.prod isCompact_univ) hloc
     obtain ⟨V, W, hV, _hW, hseg, hWuniv, hVW⟩ :=
       generalized_tube_lemma (isCompact_Icc (a := a) (b := b))
-        (isCompact_univ (X := DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) hN hKN
-    have hVN : V ×ˢ (univ : Set DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) ⊆ N :=
+        (isCompact_univ (X := DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) hN hKN
+    have hVN : V ×ˢ (univ : Set DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) ⊆ N :=
       fun p hp => hVW ⟨hp.1, hWuniv (mem_univ p.2)⟩
     obtain ⟨rho, lo, hi, hlo, hhi, hrho, hrhoid, _hrhoderiv, hrhorange⟩ :=
       DifferentialGeometry.exists_smooth_time_clamp_range_subset hV hablt hseg
-    let G : ℝ × ℝ → M := fun p => g (rho p.2, (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+    let G : ℝ × ℝ → M := fun p => g (rho p.2, (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     have hG : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ G := by
       have hΦ : ContMDiff 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
-          (fun p : ℝ × ℝ => (rho p.2, (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) :=
+          (fun p : ℝ × ℝ => (rho p.2, (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :=
         (hrho.contMDiff.comp contDiff_snd.contMDiff).prodMk
           (AddCircle.contMDiff_coe.comp contDiff_fst.contMDiff)
-      have hmaps : MapsTo (fun p : ℝ × ℝ => (rho p.2, (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) univ N :=
+      have hmaps : MapsTo (fun p : ℝ × ℝ => (rho p.2, (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) univ N :=
         fun p _ => hVN ⟨hrhorange p.2, mem_univ _⟩
       exact contMDiffOn_univ.mp (hgN.comp hΦ.contMDiffOn hmaps)
     have hper : ∀ t, Function.Periodic (fun x : ℝ => G (x, t)) 1 := by
       intro t x
-      change g (rho t, ((x + 1 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) = g (rho t, (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+      change g (rho t, ((x + 1 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = g (rho t, (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       rw [AddCircle.coe_add_period (1 : ℝ) x]
-    have hGagree : ∀ t ∈ Icc a b, ∀ x : ℝ, G (x, t) = gamma t (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := by
+    have hGagree : ∀ t ∈ Icc a b, ∀ x : ℝ, G (x, t) = gamma t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
       intro t ht x
-      change g (rho t, (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) = gamma t (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+      change g (rho t, (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = gamma t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       have htlo : t ∈ Icc lo hi := ⟨hlo.le.trans ht.1, ht.2.trans hhi.le⟩
       rw [hrhoid htlo]
       simp only [id_eq]
-      have hgx := hg_eq (show (t, (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ∈ Icc a b ×ˢ univ from ⟨ht, mem_univ _⟩)
+      have hgx := hg_eq (show (t, (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ∈ Icc a b ×ˢ univ from ⟨ht, mem_univ _⟩)
       rw [hgx]
-      change gamma (clamp t) (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = gamma t (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+      change gamma (clamp t) (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = gamma t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       rw [hclamp_eq t ht]
     exact ⟨loopFamilyOfContMDiffLift G hG hper, by
         rw [loopFamilyOfContMDiffLift_lift]
         simpa only [univ_prod_univ] using hG.contMDiffOn,
       loopFamilyOfContMDiffLift_eq_of_eqOn G hG hper hGagree⟩
-  · have hloop : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => gamma a (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+  · have hloop : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => gamma a (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
       have hΨ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ (fun x : ℝ => (x, a)) :=
         (contDiff_id.prodMk contDiff_const).contMDiff
       have hmaps : MapsTo (fun x : ℝ => (x, a)) univ (univ ×ˢ Icc a a) :=
@@ -422,7 +422,7 @@ theorem exists_smooth_loopFamily_extension [I.Boundaryless] [CompleteSpace E]
     let gammaExt : ℝ → ContinuousFreeLoop M := fun _ => gamma a
     refine ⟨gammaExt, ?_, ?_⟩
     · have hlift : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞
-          (fun p : ℝ × ℝ => gamma a (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :=
+          (fun p : ℝ × ℝ => gamma a (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
         hloop.comp contDiff_fst.contMDiff
       simpa only [gammaExt] using hlift.contMDiffOn
     · intro t ht
@@ -433,34 +433,34 @@ theorem exists_smooth_loopFamily_extension [I.Boundaryless] [CompleteSpace E]
 theorem exists_smooth_immersed_loopFamily_extension [I.Boundaryless] [CompleteSpace E]
     {a b : ℝ} (hab : a ≤ b) (gamma : ℝ → ContinuousFreeLoop M)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => gamma p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (univ ×ˢ Icc a b))
+      (fun p : ℝ × ℝ => gamma p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (univ ×ˢ Icc a b))
     (hi : ∀ x t, t ∈ Icc a b →
-      mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => gamma t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) x (1 : ℝ) ≠ 0) :
+      mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => gamma t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ) ≠ 0) :
     ∃ gammaExt : ℝ → ContinuousFreeLoop M, ∃ lo hi' : ℝ,
       lo < a ∧ b < hi' ∧
       ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (univ ×ˢ univ) ∧
+        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (univ ×ˢ univ) ∧
       (∀ x t, t ∈ Icc lo hi' →
-        mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => gammaExt t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) x (1 : ℝ) ≠ 0) ∧
+        mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => gammaExt t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ) ≠ 0) ∧
       ∀ t ∈ Icc a b, gammaExt t = gamma t := by
   rcases lt_or_eq_of_le hab with hablt | rfl
   · obtain ⟨gammaExt, hsm, heq⟩ :=
       exists_smooth_loopFamily_extension (I := I) hab gamma hgamma
-    let G : ℝ × ℝ → M := fun p => gammaExt p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+    let G : ℝ × ℝ → M := fun p => gammaExt p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
     have hG : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ G := by
       have h : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ G univ := by
         simpa only [G, univ_prod_univ] using hsm
       exact contMDiffOn_univ.mp h
     have hper : ∀ t, Function.Periodic (fun x : ℝ => G (x, t)) 1 := by
       intro t x
-      change gammaExt t ((x + 1 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = gammaExt t (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+      change gammaExt t ((x + 1 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = gammaExt t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       rw [AddCircle.coe_add_period (1 : ℝ) x]
     have hiG : ∀ x t, t ∈ Icc a b →
         mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => G (y, t)) x (1 : ℝ) ≠ 0 := by
       intro x t ht
-      have hfun : (fun y : ℝ => G (y, t)) = fun y : ℝ => gamma t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := by
+      have hfun : (fun y : ℝ => G (y, t)) = fun y : ℝ => gamma t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
         funext y
-        change gammaExt t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = gamma t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+        change gammaExt t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = gamma t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
         rw [heq t ht]
       rw [hfun]
       exact hi x t ht
@@ -469,7 +469,7 @@ theorem exists_smooth_immersed_loopFamily_extension [I.Boundaryless] [CompleteSp
     refine ⟨gammaExt, lo, hi', hlo, hhi, hsm, ?_, heq⟩
     · intro x t ht
       exact himm x t ht
-  · have hloop : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => gamma a (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+  · have hloop : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => gamma a (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
       have hΨ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ (fun x : ℝ => (x, a)) :=
         (contDiff_id.prodMk contDiff_const).contMDiff
       have hmaps : MapsTo (fun x : ℝ => (x, a)) univ (univ ×ˢ Icc a a) :=
@@ -478,11 +478,11 @@ theorem exists_smooth_immersed_loopFamily_extension [I.Boundaryless] [CompleteSp
       simpa only [Function.comp_def] using contMDiffOn_univ.mp h
     let gammaExt : ℝ → ContinuousFreeLoop M := fun _ => gamma a
     have hlift : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞
-        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
       have hfst : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × ℝ => p.1) := contMDiff_fst
       have h : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
-          (fun p : ℝ × ℝ => gamma a (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := hloop.comp hfst
+          (fun p : ℝ × ℝ => gamma a (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := hloop.comp hfst
       rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
       simpa only [gammaExt] using h
     refine ⟨gammaExt, a - 1, a + 1, by linarith, by linarith, ?_, ?_, ?_⟩
@@ -503,23 +503,23 @@ theorem exists_smooth_loopFamily_extension_of_retraction
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) (hleft : Function.LeftInverse r e)
     {a b : ℝ} (hab : a ≤ b) (gamma : ℝ → ContinuousFreeLoop M)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => gamma p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (univ ×ˢ Icc a b)) :
+      (fun p : ℝ × ℝ => gamma p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (univ ×ˢ Icc a b)) :
     ∃ gammaExt : ℝ → ContinuousFreeLoop M,
       ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (univ ×ˢ univ) ∧
+        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (univ ×ˢ univ) ∧
       ∀ t ∈ Icc a b, gammaExt t = gamma t := by
   rcases lt_or_eq_of_le hab with hablt | rfl
   · have hF : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
-        (fun p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => gamma p.1 p.2) (Icc a b ×ˢ univ) :=
+        (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => gamma p.1 p.2) (Icc a b ×ˢ univ) :=
       contMDiffOn_strip_of_lift hgamma
     obtain ⟨G, hG, hGeq⟩ :=
       _root_.Manifold.exists_contMDiff_extension_Icc_of_retraction
-        (I := 𝓘(ℝ, ℝ)) (J := I) (X := DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (Y := M) (F := F)
+        (I := 𝓘(ℝ, ℝ)) (J := I) (X := DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (Y := M) (F := F)
         he r U hU hrange hr hleft hF
-    let Glift : ℝ × ℝ → M := fun p => G (p.2, (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+    let Glift : ℝ × ℝ → M := fun p => G (p.2, (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     have hGlift : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ Glift := by
       have hΦ : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
-          (fun p : ℝ × ℝ => (p.2, (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) :=
+          (fun p : ℝ × ℝ => (p.2, (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) :=
         contMDiff_snd.prodMk (AddCircle.contMDiff_coe.comp contMDiff_fst)
       exact hG.comp hΦ
     have hGliftSelf : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ Glift := by
@@ -527,17 +527,17 @@ theorem exists_smooth_loopFamily_extension_of_retraction
       exact hGlift
     have hper : ∀ t, Function.Periodic (fun x : ℝ => Glift (x, t)) 1 := by
       intro t x
-      change G (t, ((x + 1 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) = G (t, (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+      change G (t, ((x + 1 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = G (t, (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
       rw [AddCircle.coe_add_period (1 : ℝ) x]
-    have hGagree : ∀ t ∈ Icc a b, ∀ x : ℝ, Glift (x, t) = gamma t (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := by
+    have hGagree : ∀ t ∈ Icc a b, ∀ x : ℝ, Glift (x, t) = gamma t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
       intro t ht x
-      change G (t, (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) = gamma t (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
-      rw [hGeq (show (t, (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ∈ Icc a b ×ˢ univ from ⟨ht, mem_univ _⟩)]
+      change G (t, (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) = gamma t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
+      rw [hGeq (show (t, (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ∈ Icc a b ×ˢ univ from ⟨ht, mem_univ _⟩)]
     exact ⟨loopFamilyOfContMDiffLift Glift hGliftSelf hper, by
         rw [loopFamilyOfContMDiffLift_lift]
         simpa only [univ_prod_univ] using hGliftSelf.contMDiffOn,
       loopFamilyOfContMDiffLift_eq_of_eqOn Glift hGliftSelf hper hGagree⟩
-  · have hloop : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => gamma a (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+  · have hloop : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => gamma a (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
       have hΨ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ (fun x : ℝ => (x, a)) :=
         (contDiff_id.prodMk contDiff_const).contMDiff
       have hmaps : MapsTo (fun x : ℝ => (x, a)) univ (univ ×ˢ Icc a a) :=
@@ -546,11 +546,11 @@ theorem exists_smooth_loopFamily_extension_of_retraction
       simpa only [Function.comp_def] using contMDiffOn_univ.mp h
     let gammaExt : ℝ → ContinuousFreeLoop M := fun _ => gamma a
     have hlift : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞
-        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
       have hfst : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × ℝ => p.1) := contMDiff_fst
       have h : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
-          (fun p : ℝ × ℝ => gamma a (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := hloop.comp hfst
+          (fun p : ℝ × ℝ => gamma a (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := hloop.comp hfst
       rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
       simpa only [gammaExt] using h
     refine ⟨gammaExt, ?_, ?_⟩
@@ -567,42 +567,42 @@ theorem exists_smooth_immersed_loopFamily_extension_of_retraction
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) (hleft : Function.LeftInverse r e)
     {a b : ℝ} (hab : a ≤ b) (gamma : ℝ → ContinuousFreeLoop M)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => gamma p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (univ ×ˢ Icc a b))
+      (fun p : ℝ × ℝ => gamma p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (univ ×ˢ Icc a b))
     (hi : ∀ x t, t ∈ Icc a b →
-      mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => gamma t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) x (1 : ℝ) ≠ 0) :
+      mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => gamma t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ) ≠ 0) :
     ∃ gammaExt : ℝ → ContinuousFreeLoop M, ∃ lo hi' : ℝ,
       lo < a ∧ b < hi' ∧
       ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (univ ×ˢ univ) ∧
+        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (univ ×ˢ univ) ∧
       (∀ x t, t ∈ Icc lo hi' →
-        mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => gammaExt t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) x (1 : ℝ) ≠ 0) ∧
+        mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => gammaExt t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x (1 : ℝ) ≠ 0) ∧
       ∀ t ∈ Icc a b, gammaExt t = gamma t := by
   rcases lt_or_eq_of_le hab with hablt | rfl
   · obtain ⟨gammaExt, hsm, heq⟩ :=
       exists_smooth_loopFamily_extension_of_retraction (I := I) he hU hrange hr hleft
         hab gamma hgamma
-    let G : ℝ × ℝ → M := fun p => gammaExt p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+    let G : ℝ × ℝ → M := fun p => gammaExt p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
     have hG : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ G := by
       have h : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ G univ := by
         simpa only [G, univ_prod_univ] using hsm
       exact contMDiffOn_univ.mp h
     have hper : ∀ t, Function.Periodic (fun x : ℝ => G (x, t)) 1 := by
       intro t x
-      change gammaExt t ((x + 1 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = gammaExt t (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+      change gammaExt t ((x + 1 : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = gammaExt t (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       rw [AddCircle.coe_add_period (1 : ℝ) x]
     have hiG : ∀ x t, t ∈ Icc a b →
         mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => G (y, t)) x (1 : ℝ) ≠ 0 := by
       intro x t ht
-      have hfun : (fun y : ℝ => G (y, t)) = fun y : ℝ => gamma t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := by
+      have hfun : (fun y : ℝ => G (y, t)) = fun y : ℝ => gamma t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
         funext y
-        change gammaExt t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = gamma t (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+        change gammaExt t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = gamma t (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
         rw [heq t ht]
       rw [hfun]
       exact hi x t ht
     obtain ⟨lo, hi', hlo, hhi, himm⟩ :=
       exists_immersed_lift_Icc_superset G hG hper hablt hiG
     exact ⟨gammaExt, lo, hi', hlo, hhi, hsm, himm, heq⟩
-  · have hloop : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => gamma a (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+  · have hloop : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => gamma a (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
       have hΨ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ (fun x : ℝ => (x, a)) :=
         (contDiff_id.prodMk contDiff_const).contMDiff
       have hmaps : MapsTo (fun x : ℝ => (x, a)) univ (univ ×ˢ Icc a a) :=
@@ -611,11 +611,11 @@ theorem exists_smooth_immersed_loopFamily_extension_of_retraction
       simpa only [Function.comp_def] using contMDiffOn_univ.mp h
     let gammaExt : ℝ → ContinuousFreeLoop M := fun _ => gamma a
     have hlift : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞
-        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
+        (fun p : ℝ × ℝ => gammaExt p.2 (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
       have hfst : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × ℝ => p.1) := contMDiff_fst
       have h : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
-          (fun p : ℝ × ℝ => gamma a (p.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := hloop.comp hfst
+          (fun p : ℝ × ℝ => gamma a (p.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := hloop.comp hfst
       rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
       simpa only [gammaExt] using h
     refine ⟨gammaExt, a - 1, a + 1, by linarith, by linarith, ?_, ?_, ?_⟩
@@ -628,4 +628,4 @@ theorem exists_smooth_immersed_loopFamily_extension_of_retraction
       subst t
       rfl
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace

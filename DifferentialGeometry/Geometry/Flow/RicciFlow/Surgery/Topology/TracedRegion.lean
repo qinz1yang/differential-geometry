@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -20,14 +20,14 @@ universe u
 
 namespace BackwardPointTrace
 
-variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
+variable {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {p : (H.stageAt t).Carrier}
 
 end BackwardPointTrace
 
 namespace ObservedHistory
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
 variable {H}
 
@@ -47,8 +47,8 @@ universe u
 
 namespace ObservedHistory
 
-theorem isTracedRegion_of_forall_exists_boundedTrace
-    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.isTracedRegion_of_forall_exists_boundedTrace
+    (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (w : (H.stageAt t).Carrier) {ρ τ K : ℝ} (hρ : 0 < ρ) (hτ : 0 < τ)
     (u : Icc (0 : ℝ) H.horizon) (hut : u ≤ t) (hu : (u : ℝ) = (t : ℝ) - τ)
     (h : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) w ρ,
@@ -72,8 +72,8 @@ universe u
 namespace ObservedHistory
 
 open TopologicalSpace in
-theorem exists_common_flow_with_compact_neighborhood_of_isTracedRegion
-    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_common_flow_with_compact_neighborhood_of_isTracedRegion
+    (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) {ρ τ K : ℝ} (h : H.isTracedRegion t p ρ τ K) :
     ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t), a.val = t.val - τ ∧
       ∃ U : Opens (H.stageAt t).Carrier,
@@ -81,7 +81,7 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTracedRegion
           riemannianBallOf (H.stageMetric (H.activeStage t) t) p ρ ∧
         ∃ f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → U →
             (H.stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ j, Function.Injective (f j)) ∧
             (∀ (i : Fin H.eventCount) (hi : H.activeStage a ≤ i.castSucc)
                 (hl : i.succ ≤ H.activeStage t), ∀ x : U,
@@ -89,8 +89,8 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTracedRegion
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
-              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
+            ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+              IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
                   S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
@@ -107,7 +107,7 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTracedRegion
   classical
   have hρ : 0 < ρ := h.1
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p h
+    DifferentialGeometry.RicciFlow.Surgery.History.exists_common_flow_of_backwardTraces H t p h
   have hcurrent : ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain (H.activeStage t) →
       S.metric v = (H.stageMetric (H.activeStage t) v).restrictOpen U := by
     intro v hv hvd
@@ -162,15 +162,15 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTracedRegion
   exact riemannianEDistOf_le_restrictOpen (H.stageMetric (H.activeStage t) t) U pU x
 
 open TopologicalSpace in
-theorem exists_stage_common_flow_with_compact_neighborhood_of_isTracedRegion
-    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (k : Fin (H.eventCount + 1))
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_stage_common_flow_with_compact_neighborhood_of_isTracedRegion
+    (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (k : Fin (H.eventCount + 1))
     (hk : H.activeStage t = k) (p : (H.stage k).Carrier) (q : (H.stageAt t).Carrier)
     (hpq : HEq q p) {ρ τ K : ℝ} (h : H.isTracedRegion t q ρ τ K) :
     ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t), a.val = t.val - τ ∧
       ∃ U : Opens (H.stage k).Carrier,
         (U : Set (H.stage k).Carrier) = riemannianBallOf (H.stageMetric k t) p ρ ∧
         ∃ f : (j : H.StageInterval (H.activeStage a) k) → U → (H.stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ j, Function.Injective (f j)) ∧
             (∀ (i : Fin H.eventCount) (hi : H.activeStage a ≤ i.castSucc)
                 (hl : i.succ ≤ k), ∀ x : U,
@@ -178,8 +178,8 @@ theorem exists_stage_common_flow_with_compact_neighborhood_of_isTracedRegion
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨k, hk ▸ H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
-              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
+            ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+              IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) k,
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
                   S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
@@ -196,7 +196,7 @@ theorem exists_stage_common_flow_with_compact_neighborhood_of_isTracedRegion
   obtain rfl := eq_of_heq hpq
   exact H.exists_common_flow_with_compact_neighborhood_of_isTracedRegion t q h
 
-private theorem time_lt_succ_of_activeStage_eq_castSucc' (H : ObservedHistory.{u})
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc' (H : EventData.ObservedHistory.{u})
     (v : Icc (0 : ℝ) H.horizon) (i : Fin H.eventCount) (hi : H.activeStage v = i.castSucc) :
     (v : ℝ) < H.time i.succ := by
   have hval : (H.activeStage v).val < H.eventCount := by
@@ -210,16 +210,16 @@ private theorem time_lt_succ_of_activeStage_eq_castSucc' (H : ObservedHistory.{u
   rw [he] at h
   exact h
 
-theorem mem_stageDomain_castSucc_of_activeStage_eq (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.mem_stageDomain_castSucc_of_activeStage_eq (H : EventData.ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (i : Fin H.eventCount) (hi : H.activeStage t = i.castSucc)
     {v : ℝ} (hv : H.time i.castSucc ≤ v) (hvt : v ≤ t) :
     v ∈ H.stageDomain i.castSucc := by
-  simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
-  exact ⟨hv, hvt.trans_lt (time_lt_succ_of_activeStage_eq_castSucc' H t i hi)⟩
+  simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc]
+  exact ⟨hv, hvt.trans_lt (EventData.ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc' H t i hi)⟩
 
 open TopologicalSpace in
-theorem exists_event_common_flow_with_compact_neighborhood_of_isTracedRegion
-    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (i : Fin H.eventCount)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_event_common_flow_with_compact_neighborhood_of_isTracedRegion
+    (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (i : Fin H.eventCount)
     (hi : H.activeStage t = i.castSucc) (p : (H.stage i.castSucc).Carrier)
     (q : (H.stageAt t).Carrier) (hpq : HEq q p) {ρ τ K : ℝ} (h : H.isTracedRegion t q ρ τ K) :
     ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t), a.val = t.val - τ ∧
@@ -228,7 +228,7 @@ theorem exists_event_common_flow_with_compact_neighborhood_of_isTracedRegion
           riemannianBallOf ((H.event i).incoming.flow.metric t) p ρ ∧
         ∃ f : (j : H.StageInterval (H.activeStage a) i.castSucc) → U →
             (H.stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ j, Function.Injective (f j)) ∧
             (∀ (i' : Fin H.eventCount) (hi' : H.activeStage a ≤ i'.castSucc)
                 (hl : i'.succ ≤ i.castSucc), ∀ x : U,
@@ -236,8 +236,8 @@ theorem exists_event_common_flow_with_compact_neighborhood_of_isTracedRegion
                 (f ⟨i'.castSucc, hi', i'.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i'.succ, hi'.trans i'.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨i.castSucc, hi ▸ H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
-              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
+            ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+              IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) i.castSucc,
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
                   S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
@@ -254,12 +254,12 @@ theorem exists_event_common_flow_with_compact_neighborhood_of_isTracedRegion
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm, hcur, pU, C,
       hpU, himage, hC, hpC, hsep⟩ :=
     H.exists_stage_common_flow_with_compact_neighborhood_of_isTracedRegion t i.castSucc hi p q hpq h
-  rw [ObservedHistory.stageMetric_castSucc_apply] at hU himage
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hU himage
   refine ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm, ?_, pU, C, hpU,
     himage, hC, hpC, hsep⟩
   intro v hv hvi
   rw [hcur v hv (H.mem_stageDomain_castSucc_of_activeStage_eq t i hi hvi hv.2),
-    ObservedHistory.stageMetric_castSucc_apply]
+    EventData.ObservedHistory.stageMetric_castSucc_apply]
 
 end ObservedHistory
 
@@ -283,7 +283,7 @@ theorem stageMetric_extendHorizon_last {T : ℝ} (hT : H.horizon ≤ T)
     (hlt : H.time (Fin.last H.eventCount) < T) (v : ℝ) :
     (H.extendHorizon T hT S hS).toHistory.stageMetric (Fin.last H.eventCount) v =
       S.flow.metric v :=
-  ObservedHistory.stageMetric_last_of_lt (H := (H.extendHorizon T hT S hS).toHistory)
+  EventData.ObservedHistory.stageMetric_last_of_lt (H := (H.extendHorizon T hT S hS).toHistory)
     (h := hlt) v
 
 def isTerminalTracedRegion (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
@@ -313,32 +313,32 @@ theorem isTerminalTracedRegion.radius_pos {ρ τ K : ℝ}
 
 theorem isTerminalTracedRegion.depth_pos {ρ τ K : ℝ}
     (h : H.isTerminalTracedRegion hend G hG hT hTs p ρ τ K) : 0 < τ :=
-  ObservedHistory.isTracedRegion.depth_pos h
+  EventData.ObservedHistory.isTracedRegion.depth_pos h
 
 theorem isTerminalTracedRegion.depth_le_time {ρ τ K : ℝ}
     (h : H.isTerminalTracedRegion hend G hG hT hTs p ρ τ K) : τ ≤ T :=
-  ObservedHistory.isTracedRegion.depth_le_time h
+  EventData.ObservedHistory.isTracedRegion.depth_le_time h
 
 theorem isTerminalTracedRegion.mono {ρ τ K ρ' τ' K' : ℝ}
     (h : H.isTerminalTracedRegion hend G hG hT hTs p ρ τ K) (hρ' : 0 < ρ') (hρρ' : ρ' ≤ ρ)
     (hτ' : 0 < τ') (hττ' : τ' ≤ τ) (hK : 0 ≤ K) (hKK' : K ≤ K') :
     H.isTerminalTracedRegion hend G hG hT hTs p ρ' τ' K' :=
-  ObservedHistory.isTracedRegion.mono h hρ' hρρ' hτ' hττ' hK hKK'
+  EventData.ObservedHistory.isTracedRegion.mono h hρ' hρρ' hτ' hττ' hK hKK'
 
 theorem isTerminalTracedRegion.mono_radius {ρ τ K ρ' : ℝ}
     (h : H.isTerminalTracedRegion hend G hG hT hTs p ρ τ K) (hρ' : 0 < ρ') (hρρ' : ρ' ≤ ρ) :
     H.isTerminalTracedRegion hend G hG hT hTs p ρ' τ K :=
-  ObservedHistory.isTracedRegion.mono_radius h hρ' hρρ'
+  EventData.ObservedHistory.isTracedRegion.mono_radius h hρ' hρρ'
 
 theorem isTerminalTracedRegion.mono_depth {ρ τ K τ' : ℝ}
     (h : H.isTerminalTracedRegion hend G hG hT hTs p ρ τ K) (hτ' : 0 < τ') (hττ' : τ' ≤ τ) :
     H.isTerminalTracedRegion hend G hG hT hTs p ρ τ' K :=
-  ObservedHistory.isTracedRegion.mono_depth h hτ' hττ'
+  EventData.ObservedHistory.isTracedRegion.mono_depth h hτ' hττ'
 
 theorem isTerminalTracedRegion.mono_bound {ρ τ K K' : ℝ}
     (h : H.isTerminalTracedRegion hend G hG hT hTs p ρ τ K) (hK : 0 ≤ K) (hKK' : K ≤ K') :
     H.isTerminalTracedRegion hend G hG hT hTs p ρ τ K' :=
-  ObservedHistory.isTracedRegion.mono_bound h hK hKK'
+  EventData.ObservedHistory.isTracedRegion.mono_bound h hK hKK'
 
 open TopologicalSpace in
 theorem exists_common_flow_with_compact_neighborhood_of_isTerminalTracedRegion {ρ τ K : ℝ}
@@ -352,7 +352,7 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTerminalTracedRegion {
           riemannianBallOf (G.flow.metric T) p ρ ∧
         ∃ f : (j : H'.toHistory.StageInterval (H'.toHistory.activeStage a)
             (Fin.last H.eventCount)) → U → (H.stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ j, Function.Injective (f j)) ∧
             (∀ (i : Fin H.eventCount) (hi : H'.toHistory.activeStage a ≤ i.castSucc)
                 (hl : i.succ ≤ Fin.last H.eventCount), ∀ x : U,
@@ -360,8 +360,8 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTerminalTracedRegion {
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨Fin.last H.eventCount, Fin.le_last _, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
-              IsSolutionOn S (RealTimeInterval.closed a.val T hat) ∧
+            ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U),
+              IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val T hat) ∧
               (∀ j : H'.toHistory.StageInterval (H'.toHistory.activeStage a)
                   (Fin.last H.eventCount),
                 ∀ v ∈ Icc a.val T, v ∈ H'.toHistory.stageDomain j.val →
@@ -392,7 +392,7 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTerminalTracedRegion {
   intro v hv hvl
   have hdom : v ∈ H'.toHistory.stageDomain (Fin.last H.eventCount) := by
     change v ∈ H'.toHistory.stageDomain (Fin.last H'.toHistory.eventCount)
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last]
     exact ⟨hvl, hv.2⟩
   rw [hcur v hv hdom, hmet]
   rfl

@@ -11,7 +11,7 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -24,8 +24,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -41,7 +39,7 @@ private lemma covApply_covRS_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
             (leviCivitaConnection (I := I) g)) X T y)) := by
   classical
   have hT_plus : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
@@ -54,10 +52,10 @@ private lemma covApply_covRS_contMDiff
       ContMDiffOn I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) y
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)) X T y)) Set.univ :=
     covApply_contMDiffOn
-      (cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g)) hX hT_plus
   intro b
   exact hOn.contMDiffAt (Filter.univ_mem)
@@ -79,12 +77,12 @@ theorem chartTensorRSSecondCovariantDerivative_eq_abstract
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (X' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {y : M} (hy : y ∈ chartLeviCivitaGoodSet (I := I) α) :
-    (TensorRSNabla.tensorRSCovariantDerivative I M r s
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g)).toFun
-      (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g)) X.toFun T.toFun) y (X'.toFun y) =
       chartTensorRSCovariantDerivative (I := I) r s g α
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)) X.toFun T.toFun) X'.toFun y := by
   classical
   let _h_top : TopologicalSpace
@@ -98,19 +96,19 @@ theorem chartTensorRSSecondCovariantDerivative_eq_abstract
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) y
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
               (leviCivitaConnection (I := I) g)) X.toFun T.toFun y)) :=
     covApply_covRS_contMDiff (I := I) g r s T.contMDiff X.contMDiff
   set S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
       fun b : M => TensorRSSpace r s I b⟯ :=
-    { toFun := covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+    { toFun := covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g)) X.toFun T.toFun
       contMDiff_toFun := hCovApply_smooth } with hS_def
   have hFirst :=
     chartTensorRSCovariantDerivative_eq_abstract_on_chartLeviCivitaGoodSet (I := I) (M := M)
       g r s α S X' (b := y) hy
   have hS_toFun : S.toFun =
-      covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+      covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g)) X.toFun T.toFun := by
     rw [hS_def]
   rw [hS_toFun] at hFirst

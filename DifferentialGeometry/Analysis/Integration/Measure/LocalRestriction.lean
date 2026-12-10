@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,8 +27,8 @@ theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_hasCompactSupport
     (hρ : ρ.IsSubordinate (fun α : M => (chartAt H α).source)) (α : M)
     {F : M → ℝ≥0∞} (hF : Measurable F) (hFc : HasCompactSupport F)
     (hFs : ∀ x, x ∉ (chartAt H α).source → F x = 0) :
-    (∫⁻ x, F x ∂(riemannianMeasure (I := I) g ρ)) =
-      ∫⁻ x, F x ∂(chartLocalMeasure (I := I) g α) := by
+    (∫⁻ x, F x ∂(Riemannian.riemannianMeasure (I := I) g ρ)) =
+      ∫⁻ x, F x ∂(Chart.chartLocalMeasure (I := I) g α) := by
   classical
   let S : Finset M := (ρ.locallyFinite.finite_nonempty_inter_compact hFc).toFinset
   have hzero {β : M} (hβ : β ∉ S) (x : M) : ENNReal.ofReal (ρ β x) * F x = 0 := by
@@ -41,14 +41,14 @@ theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_hasCompactSupport
           show (Function.support (ρ β) ∩ tsupport F).Nonempty from
             ⟨x, hne, subset_tsupport F hx⟩
       rw [hρx, ENNReal.ofReal_zero, zero_mul]
-  rw [riemannianMeasure_lintegral_eq g ρ hF]
+  rw [Riemannian.riemannianMeasure_lintegral_eq g ρ hF]
   rw [tsum_eq_sum (s := S) (fun β hβ => by simp_rw [hzero hβ]; simp)]
   have heq (β : M) :
-      (∫⁻ x, ENNReal.ofReal (ρ β x) * F x ∂(chartLocalMeasure (I := I) g β)) =
-      ∫⁻ x, ENNReal.ofReal (ρ β x) * F x ∂(chartLocalMeasure (I := I) g α) := by
-    apply chartLocalMeasure_lintegral_eq_of_support_in_overlap g β α
+      (∫⁻ x, ENNReal.ofReal (ρ β x) * F x ∂(Chart.chartLocalMeasure (I := I) g β)) =
+      ∫⁻ x, ENNReal.ofReal (ρ β x) * F x ∂(Chart.chartLocalMeasure (I := I) g α) := by
+    apply Riemannian.chartLocalMeasure_lintegral_eq_of_support_in_overlap g β α
       (f := fun x => ENNReal.ofReal (ρ β x) * F x)
-      ((measurable_ofReal_pou_weight ρ β).mul hF)
+      ((Riemannian.measurable_ofReal_pou_weight ρ β).mul hF)
     intro x hx
     by_cases hxβ : x ∈ (chartAt H β).source
     · rw [hFs x (fun hxα => hx ⟨hxβ, hxα⟩), mul_zero]
@@ -56,7 +56,7 @@ theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_hasCompactSupport
         ENNReal.ofReal_zero, zero_mul]
   simp_rw [heq]
   rw [← lintegral_finsetSum S (f := fun β x => ENNReal.ofReal (ρ β x) * F x)
-    (fun β _ => (measurable_ofReal_pou_weight ρ β).mul hF)]
+    (fun β _ => (Riemannian.measurable_ofReal_pou_weight ρ β).mul hF)]
   apply lintegral_congr
   intro x
   by_cases hx : F x = 0
@@ -73,13 +73,13 @@ theorem riemannianVolumeMeasure_restrict_eq_chartLocalMeasure_restrict
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) {K : Set M}
     (hK : IsCompact K) (hKs : K ⊆ (chartAt H α).source) :
-    (riemannianVolumeMeasure (I := I) (M := M) g).restrict K =
-      (chartLocalMeasure (I := I) g α).restrict K := by
+    (Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict K =
+      (Chart.chartLocalMeasure (I := I) g α).restrict K := by
   apply Measure.ext_of_lintegral
   intro F hF
   rw [← lintegral_indicator hK.measurableSet, ← lintegral_indicator hK.measurableSet]
   apply riemannianMeasure_lintegral_eq_chartLocalMeasure_of_hasCompactSupport
-    g (chartAtlasPOU I M) (chartAtlasPOU_isSubordinate I M) α (hF.indicator hK.measurableSet)
+    g (Riemannian.chartAtlasPOU I M) (Riemannian.chartAtlasPOU_isSubordinate I M) α (hF.indicator hK.measurableSet)
   · apply HasCompactSupport.of_support_subset_isCompact hK
     intro x hx
     by_contra hxK
@@ -121,26 +121,26 @@ private theorem map_chartInverseOn_le_smul_chartLocalMeasure
     (hΩs : Ω ⊆ toEuclidean (E := E) '' (extChartAt I α).target)
     {c : ℝ≥0∞} (hc₀ : c ≠ 0) (hc : c ≠ (⊤ : ℝ≥0∞))
     (hcρ : ∀ z ∈ Ω, 1 ≤ c * ENNReal.ofReal
-      (chartDensity g α ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))) :
+      (Chart.chartDensity g α ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))) :
     (volume.restrict Ω).map (chartInverseOn (I := I) α Ω) ≤
-      c • chartLocalMeasure (I := I) g α := by
+      c • Chart.chartLocalMeasure (I := I) g α := by
   let e := toEuclidean (E := E)
   let A : Set E := e ⁻¹' Ω
-  let d : E → ℝ≥0∞ := fun y => ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y))
+  let d : E → ℝ≥0∞ := fun y => ENNReal.ofReal (Chart.chartDensity g α ((extChartAt I α).symm y))
   have hA : MeasurableSet A := hΩ.preimage e.continuous.measurable
   have hAs : A ⊆ (extChartAt I α).target := by
     intro y hy
     obtain ⟨y', hy', heq⟩ := hΩs hy
     exact e.injective heq ▸ hy'
-  have hν : (modelHaar (E := E)).restrict A ≤
-      c • (((modelHaar (E := E)).restrict (extChartAt I α).target).withDensity d) := by
+  have hν : (Chart.modelHaar (E := E)).restrict A ≤
+      c • (((Chart.modelHaar (E := E)).restrict (extChartAt I α).target).withDensity d) := by
     calc
-      (modelHaar (E := E)).restrict A =
-          ((modelHaar (E := E)).restrict (extChartAt I α).target).withDensity
+      (Chart.modelHaar (E := E)).restrict A =
+          ((Chart.modelHaar (E := E)).restrict (extChartAt I α).target).withDensity
             (A.indicator (fun _ => 1)) := by
         rw [withDensity_indicator hA, withDensity_const, one_smul,
           Measure.restrict_restrict_of_subset hAs]
-      _ ≤ ((modelHaar (E := E)).restrict (extChartAt I α).target).withDensity (c • d) := by
+      _ ≤ ((Chart.modelHaar (E := E)).restrict (extChartAt I α).target).withDensity (c • d) := by
         apply withDensity_mono
         filter_upwards [] with y
         by_cases hy : y ∈ A
@@ -149,12 +149,12 @@ private theorem map_chartInverseOn_le_smul_chartLocalMeasure
             using hcρ (e y) hy
         · rw [Set.indicator_of_notMem hy]
           exact zero_le
-      _ = c • (((modelHaar (E := E)).restrict (extChartAt I α).target).withDensity d) :=
+      _ = c • (((Chart.modelHaar (E := E)).restrict (extChartAt I α).target).withDensity d) :=
         withDensity_smul' c d hc
   have hmap : (volume.restrict Ω).map (chartInverseOn (I := I) α Ω) =
-      ((modelHaar (E := E)).restrict A).map (extChartAt I α).symm := by
-    have he : MeasurePreserving e (modelHaar (E := E)) volume :=
-      ⟨e.continuous.measurable, map_toEuclidean_modelHaar_eq_volume (E := E)⟩
+      ((Chart.modelHaar (E := E)).restrict A).map (extChartAt I α).symm := by
+    have he : MeasurePreserving e (Chart.modelHaar (E := E)) volume :=
+      ⟨e.continuous.measurable, Chart.map_toEuclidean_modelHaar_eq_volume (E := E)⟩
     rw [← (he.restrict_preimage hΩ).map_eq,
       Measure.map_map (measurable_chartInverseOn α hΩ hΩs) e.continuous.measurable]
     apply Measure.map_congr
@@ -163,8 +163,8 @@ private theorem map_chartInverseOn_le_smul_chartLocalMeasure
     simp only [e, ContinuousLinearEquiv.symm_apply_apply]
   rw [hmap]
   have hm : AEMeasurable (extChartAt I α).symm
-      ((((modelHaar (E := E)).restrict (extChartAt I α).target).withDensity d)) :=
-    (aemeasurable_extChartAt_symm_restrict_target (I := I) α).mono_ac
+      ((((Chart.modelHaar (E := E)).restrict (extChartAt I α).target).withDensity d)) :=
+    (Riemannian.aemeasurable_extChartAt_symm_restrict_target (I := I) α).mono_ac
       (withDensity_absolutelyContinuous _ _)
   have h := Measure.map_mono_of_aemeasurable hν ((aemeasurable_smul_measure_iff hc₀).2 hm)
   rw [Measure.map_smul _ hm] at h
@@ -177,7 +177,7 @@ theorem exists_map_chartInverseOn_le_smul_riemannianVolumeMeasure
     (hΩs : closure Ω ⊆ toEuclidean (E := E) '' (extChartAt I α).target) :
     ∃ c : ℝ≥0∞, c ≠ 0 ∧ c ≠ (⊤ : ℝ≥0∞) ∧
       (volume.restrict Ω).map (chartInverseOn (I := I) α Ω) ≤
-        c • riemannianVolumeMeasure (I := I) (M := M) g := by
+        c • Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
   let e := toEuclidean (E := E)
   let D : Set E := e.symm '' closure Ω
   let K : Set M := (extChartAt I α).symm '' D
@@ -192,17 +192,17 @@ theorem exists_map_chartInverseOn_le_smul_riemannianVolumeMeasure
     rintro x ⟨y, hy, rfl⟩
     have h := (extChartAt I α).map_target (hDs hy)
     rwa [extChartAt_source] at h
-  let ρ : E → ℝ := fun y => chartDensity g α ((extChartAt I α).symm y)
+  let ρ : E → ℝ := fun y => Chart.chartDensity g α ((extChartAt I α).symm y)
   have hsrc {y : E} (hy : y ∈ (extChartAt I α).target) :
       (extChartAt I α).symm y ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [trivializationAt_baseSet_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
     have h := (extChartAt I α).map_target hy
     rwa [extChartAt_source] at h
   have hρ : ContinuousOn ρ (extChartAt I α).target :=
-    (chartDensity_continuousOn g α).comp (continuousOn_extChartAt_symm (I := I) α)
+    (Riemannian.chartDensity_continuousOn g α).comp (continuousOn_extChartAt_symm (I := I) α)
       (fun y hy => hsrc hy)
   have hρpos {y : E} (hy : y ∈ (extChartAt I α).target) : 0 < ρ y :=
-    chartDensity_pos g α (hsrc hy)
+    Chart.chartDensity_pos g α (hsrc hy)
   obtain ⟨B, hB⟩ := hD.bddAbove_image
     ((hρ.mono hDs).inv₀ (fun y hy => (hρpos (hDs hy)).ne'))
   let C : ℝ := max B 1
@@ -230,12 +230,12 @@ theorem exists_map_chartInverseOn_le_smul_riemannianVolumeMeasure
     (volume.restrict Ω).map (chartInverseOn (I := I) α Ω) =
         ((volume.restrict Ω).map (chartInverseOn (I := I) α Ω)).restrict K :=
       (Measure.restrict_eq_self_of_ae_mem hae).symm
-    _ ≤ (ENNReal.ofReal C • chartLocalMeasure (I := I) g α).restrict K :=
+    _ ≤ (ENNReal.ofReal C • Chart.chartLocalMeasure (I := I) g α).restrict K :=
       Measure.restrict_mono Set.Subset.rfl hmap
-    _ = ENNReal.ofReal C • (riemannianVolumeMeasure (I := I) (M := M) g).restrict K := by
+    _ = ENNReal.ofReal C • (Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict K := by
       rw [Measure.restrict_smul,
         riemannianVolumeMeasure_restrict_eq_chartLocalMeasure_restrict g α hK hKs]
-    _ ≤ ENNReal.ofReal C • riemannianVolumeMeasure (I := I) (M := M) g := by
+    _ ≤ ENNReal.ofReal C • Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
       gcongr
       exact Measure.restrict_le_self
 
@@ -244,7 +244,7 @@ theorem ae_chartInverse_of_ae
     (g : SmoothRiemannianMetric I M) (α : M) {Ω : Set EuStd}
     (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := E) '' (extChartAt I α).target)
-    {P : M → Prop} (hP : ∀ᵐ x ∂(riemannianVolumeMeasure (I := I) (M := M) g), P x) :
+    {P : M → Prop} (hP : ∀ᵐ x ∂(Riemannian.riemannianVolumeMeasure (I := I) (M := M) g), P x) :
     ∀ᵐ z ∂(volume.restrict Ω),
       P ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := by
   obtain ⟨c, _, _, hc⟩ :=
@@ -262,7 +262,7 @@ def chartRestrictionLp
     (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := E) '' (extChartAt I α).target)
     (p : ℝ≥0∞) [Fact (1 ≤ p)] :
-    Lp ℝ p (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
+    Lp ℝ p (Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
       Lp ℝ p (volume.restrict Ω) := by
   let h := exists_map_chartInverseOn_le_smul_riemannianVolumeMeasure g α hΩ hΩc hΩs
   let hm : MeasurePreserving (chartInverseOn (I := I) α Ω) (volume.restrict Ω)
@@ -277,7 +277,7 @@ theorem chartRestrictionLp_coeFn
     (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := E) '' (extChartAt I α).target)
     (p : ℝ≥0∞) [Fact (1 ≤ p)]
-    (U : Lp ℝ p (riemannianVolumeMeasure (I := I) (M := M) g)) :
+    (U : Lp ℝ p (Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)) :
     (chartRestrictionLp g α hΩ hΩc hΩs p U : EuStd → ℝ) =ᵐ[volume.restrict Ω]
       fun z => U ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := by
   let h := exists_map_chartInverseOn_le_smul_riemannianVolumeMeasure g α hΩ hΩc hΩs
@@ -293,4 +293,4 @@ theorem chartRestrictionLp_coeFn
     (Lp.LpToLpOfMeasureLeSMul h.choose_spec.2.1 h.choose_spec.2.2 U)) z = _
   rw [hz₁, Function.comp_apply, hz₂, chartInverseOn_apply_of_mem α (Ω := Ω) hz]
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

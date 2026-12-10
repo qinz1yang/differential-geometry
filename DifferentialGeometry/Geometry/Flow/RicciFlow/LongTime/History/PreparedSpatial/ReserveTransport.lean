@@ -12,20 +12,20 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 set_option autoImplicit false
 noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal Topology
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery (castPoint castPoint_heq traceIndexEquiv traceIndexEquiv_point_heq controlled_of_regular crossing_iff_of_translated_event)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_normSq_eq_of_metric_heq)
-open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
-open DifferentialGeometry.RicciFlow.Surgery (own_threshold_native_tail_stageMetric)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (event_samePresentation_of_prefix)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (own_threshold_native_tail_stageMetric)
 open DifferentialGeometry.RicciFlow.Surgery (regularCrossing_iff_of_samePresentation_heq)
 
 structure ReserveShiftedTracePresentation
-    (K J : ObservedHistory.{u}) (c : ℝ) (offset : ℕ) where
+    (K J : EventData.ObservedHistory.{u}) (c : ℝ) (offset : ℕ) where
   count_eq : J.eventCount = offset + K.eventCount
   time_eq : ∀ j : Fin (K.eventCount + 1),
     J.time ⟨offset + j.val, by have := j.isLt; omega⟩ = K.time j + c
@@ -43,7 +43,7 @@ structure ReserveShiftedTracePresentation
       (K.event i).RegularCrossing p q)
 
 namespace ReserveShiftedTracePresentation
-variable {K J : ObservedHistory.{u}} {c : ℝ} {offset : ℕ}
+variable {K J : EventData.ObservedHistory.{u}} {c : ℝ} {offset : ℕ}
   (A : ReserveShiftedTracePresentation K J c offset)
 
 private def eventIndex (i : Fin K.eventCount) : Fin J.eventCount :=
@@ -258,4 +258,4 @@ def timeTraceEquiv (hhor : J.horizon = K.horizon + c)
 
 end ReserveShiftedTracePresentation
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

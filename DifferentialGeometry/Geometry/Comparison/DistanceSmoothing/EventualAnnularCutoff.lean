@@ -15,19 +15,18 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open Bundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 universe u w z
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section
 
@@ -51,7 +50,7 @@ theorem exists_eventual_annularCutoff (g : ∀ α, SmoothRiemannianMetric I (M �
       let ĝ : SmoothRiemannianMetric I (M α) := scaleMetric ((s * ρ α p)⁻¹ ^ 2)
         (pow_pos (inv_pos.mpr (mul_pos hs (hρ α p))) 2) (g α)
       (∀ x y, riemannianEDistOf ĝ x y = ENNReal.ofReal (dist x y)) ∧
-      (∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (@RadialConeData C mC o) ∧
+      (∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (@DifferentialGeometry.Geometry.Metric.RadialConeData C mC o) ∧
         Nonempty (@KleinerLottApprox (M α) C _ mC p o (radialSmoothingConeError (ε / 4) / 2))) ∧
       ∃ F : M α → ℝ, LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         (∃ O : Set (M α), IsOpen O ∧ {x : M α | 1 / 10 ≤ dist x p ∧ dist x p ≤ 10} ⊆ O ∧
@@ -137,7 +136,7 @@ theorem exists_eventual_annularCutoff (g : ∀ α, SmoothRiemannianMetric I (M �
   have : CompleteSpace (M α) :=
     (MetricSpace.rescale_completeSpace_iff (mM α) _ (inv_pos.mpr hcpos)).mpr inferInstance
   have : ProperSpace (M α) :=
-    ⟨DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall (I := I) ĝ hEnorm⟩
+    ⟨DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall (I := I) ĝ hEnorm⟩
   obtain ⟨F, hLip, ⟨O, hO, hCO, hFO⟩, hclose, hout, hlip, hnn, hp0, hgrad, -, hsub, -⟩ :=
     exists_radialFunction_of_kleinerLottApprox ĝ hEnorm φ Hc hsec' hε hε1 hδr he he1
   obtain ⟨L, -, hL⟩ := exists_abs_deriv_annularCutoff_le cutoffProfile_contDiff
@@ -191,7 +190,7 @@ theorem exists_eventual_annularCutoff_of_pointedGHConverges
     (hsecN : ∀ b y, SectionalBoundedBelowAt (gN b) y 0) (n : ∀ b, N b)
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
-        @PointedGHConverges (fun j => M (a (k j)))
+        @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun j => M (a (k j)))
           (fun j => (mM (a (k j))).rescale (ρ (a (k j)) (z (k j)))⁻¹ (inv_pos.mpr (hρ _ _)))
           (N b) (mN b) (fun j => z (k j)) (n b))
     {ε e T : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (he : 0 < e) (he1 : e < 1 / 40) (hT : 0 < T) :
@@ -201,7 +200,7 @@ theorem exists_eventual_annularCutoff_of_pointedGHConverges
       let ĝ : SmoothRiemannianMetric I (M α) := scaleMetric (r⁻¹ ^ 2)
         (pow_pos (inv_pos.mpr hr) 2) (g α)
       (∀ x y, riemannianEDistOf ĝ x y = ENNReal.ofReal (dist x y)) ∧
-      (∃ b : ι, ∃ (C : Type z) (mC : MetricSpace C) (o : C), Nonempty (@RadialConeData C mC o) ∧
+      (∃ b : ι, ∃ (C : Type z) (mC : MetricSpace C) (o : C), Nonempty (@DifferentialGeometry.Geometry.Metric.RadialConeData C mC o) ∧
         (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
           Nonempty (@KleinerLottApprox (N b) C ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) mC
             (n b) o τ)) ∧

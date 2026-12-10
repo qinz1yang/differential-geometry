@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff _root_.Manifold _root_.Topology
 
@@ -23,7 +23,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -36,7 +36,7 @@ private theorem exists_terminal_redLength_comparison
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _, x, hx⟩ := hF.notFlat
-    exact ⟨DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) x (by norm_num : 0 < 4) _ hx⟩
   obtain ⟨B, hB⟩ := ancientKappa_rmNormSqBounded_finrank F hF
   let K := |B| + 1
@@ -58,9 +58,9 @@ private theorem exists_terminal_redLength_comparison
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
         (I := I) (F.S.metric r) y).mpr
       intro n c a b
-      simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator r (hr.2.le.trans ht) y n c a b
-    exact CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior
+    exact Estimates.metric_inner_antitoneOn_of_ricci_nonnegative_interior
       F.S F.isSolution (fun _ hr => hr.2.trans ht) (fun _ hr => hr.2.trans_le ht)
       hRic x v ⟨le_rfl, hst⟩ ⟨hst, le_rfl⟩ hst
   obtain ⟨Bscalar, hBscalar⟩ := hF.globalScalarBound
@@ -108,12 +108,12 @@ theorem exists_redLength_minimizer_of_ancient
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
   let f : F.M → ℝ := fun q => redLength F.S 0 p q tau
   let R : ℝ := |4 * tau * f p| + 1
   have hcompact := RiemannianMetricComplete.closedEBall_isCompact (I := I)
-    (g := F.S.metric 0) ⟨hF.complete 0 (by simp [ancientTimeInterval_carrier])⟩ p R
+    (g := F.S.metric 0) ⟨hF.complete 0 (by simp [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier])⟩ p R
   apply (continuous_redLength_of_ancient F hF p htau).exists_forall_le' p
   filter_upwards [hcompact.compl_mem_cocompact] with q hq
   by_contra hlt
@@ -141,10 +141,10 @@ theorem exists_redLength_le_half_finrank_of_ancient
   let _ : T2Space (TangentBundle I F.M) := F.t2TangentBundle
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _, x, hx⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
       (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
   have hg : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
-    ⟨hF.complete 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl])⟩
+    ⟨hF.complete 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl])⟩
   let f : F.M → ℝ := fun q => redLength F.S 0 p q tau
   have hf : Continuous f := continuous_redLength_of_ancient F hF p htau
   have hden : 0 < 4 * tau := by positivity

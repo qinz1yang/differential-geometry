@@ -9,7 +9,7 @@ noncomputable section
 
 open Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -20,20 +20,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem hasDerivWithinAt_normSq0S_of_metric_derivative {s : ℕ} {x : M}
     {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (g : ℝ → SmoothRiemannianMetric I M) (T : ℝ → Tensor0SSpace s I x)
-    (Tdot : Tensor0SSpace s I x) (Q : TangentSpace I x → TangentSpace I x → ℝ)
+    (g : ℝ → SmoothRiemannianMetric I M) (T : ℝ → TensorField.Tensor0SSpace s I x)
+    (Tdot : TensorField.Tensor0SSpace s I x) (Q : TangentSpace I x → TangentSpace I x → ℝ)
     (J : Set ℝ) (t : ℝ) (b : Module.Basis ι ℝ (TangentSpace I x)) (B : ι → ι → ℝ)
     (hB : MetricInverseInBasis (g t) x b B)
     (hg : ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun r => (g r).inner x v w) (-2 * Q v w) J t)
     (hT : ∀ v : Fin s → TangentSpace I x,
       HasDerivWithinAt (fun r => T r v) (Tdot v) J t) :
-    HasDerivWithinAt (fun r => normSq0S (g r) x s (T r))
-      (2 * inner0S (g t) x s Tdot (T t) +
-        metricVariationContract B (fun p q => Q (b p) (b q))
-          (fun m => component0S b (T t) m) (fun m => component0S b (T t) m)) J t := by
+    HasDerivWithinAt (fun r => TensorInner.FiberMetric.normSq0S (g r) x s (T r))
+      (2 * TensorInner.FiberMetric.inner0S (g t) x s Tdot (T t) +
+        TensorInner.FiberMetric.metricVariationContract B (fun p q => Q (b p) (b q))
+          (fun m => TensorField.Coordinates.component0S b (T t) m) (fun m => TensorField.Coordinates.component0S b (T t) m)) J t := by
   classical
-  let gInv : ℝ → ι → ι → ℝ := fun r => basisInvMetric (g r) x b
+  let gInv : ℝ → ι → ι → ℝ := fun r => InverseMetric.basisInvMetric (g r) x b
   let ric : ι → ι → ℝ := fun p q => Q (b p) (b q)
   let gInvDt : ι → ι → ℝ := fun i j =>
     -(∑ a : ι, ∑ c : ι, gInv t i a * (-2 * ric a c) * gInv t c j)
@@ -62,10 +62,10 @@ theorem hasDerivWithinAt_normSq0S_of_metric_derivative {s : ℕ} {x : M}
     simp only [gInvDt]
     rw [hterm, hfactor]
     ring
-  have hmain := hasDerivWithinAt_normSq0S_of_metric_variation (I := I) (u := J) (t := t) (s := s)
+  have hmain := TensorInner.FiberMetric.hasDerivWithinAt_normSq0S_of_metric_variation (I := I) (u := J) (t := t) (s := s)
     g gInv gInvDt ric T (fun m => Tdot (fun i => b (m i))) Tdot b hinvAll hgInv
     (fun m => hT (fun i => b (m i))) (fun _ => rfl) hflow
   rw [← hB_eq] at hmain
-  simpa only [ric, component0S, tensor0SComponent, add_comm] using hmain
+  simpa only [ric, TensorField.Coordinates.component0S, TensorInner.FiberMetric.tensor0SComponent, add_comm] using hmain
 
 end DifferentialGeometry.Geometry.Metric

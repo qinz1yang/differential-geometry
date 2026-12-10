@@ -36,16 +36,16 @@ section Interval
 
 theorem parabolicInterval_closedOpen_carrier_eq
     {a b : Real} (hab : a < b) {τ R : Real} (hR : 0 < R)
-    (hτ : τ ∈ (RealTimeInterval.closedOpen a b hab).carrier) :
-    (parabolicInterval (RealTimeInterval.closedOpen a b hab) τ R hτ).carrier =
+    (hτ : τ ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab).carrier) :
+    (parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) τ R hτ).carrier =
       Set.Ico (R * (a - τ)) (R * (b - τ)) := by
   rw [parabolicInterval_carrier_eq_mapAffine (hR := hR)]
-  have h := RealTimeInterval.mapAffine_closedOpen
+  have h := Analysis.TimeInterval.RealTimeInterval.mapAffine_closedOpen
     (a := -(R * τ)) (b := R⁻¹) (c := a) (d := b) hab (inv_pos.mpr hR)
-  change ((RealTimeInterval.closedOpen a b hab).mapAffine (-(R * τ)) R⁻¹
+  change ((Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab).mapAffine (-(R * τ)) R⁻¹
     (inv_pos.mpr hR)).carrier = _
   rw [h]
-  simp only [RealTimeInterval.closedOpen]
+  simp only [Analysis.TimeInterval.RealTimeInterval.closedOpen]
   congr 1
   · field_simp [ne_of_gt hR]
     ring
@@ -54,16 +54,16 @@ theorem parabolicInterval_closedOpen_carrier_eq
 
 theorem parabolicInterval_closedOpen_regular_eq
     {a b : Real} (hab : a < b) {τ R : Real} (hR : 0 < R)
-    (hτ : τ ∈ (RealTimeInterval.closedOpen a b hab).carrier) :
-    (parabolicInterval (RealTimeInterval.closedOpen a b hab) τ R hτ).regular =
+    (hτ : τ ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab).carrier) :
+    (parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) τ R hτ).regular =
       Set.Ioo (R * (a - τ)) (R * (b - τ)) := by
   rw [parabolicInterval_regular_eq_mapAffine (hR := hR)]
-  have h := RealTimeInterval.mapAffine_closedOpen
+  have h := Analysis.TimeInterval.RealTimeInterval.mapAffine_closedOpen
     (a := -(R * τ)) (b := R⁻¹) (c := a) (d := b) hab (inv_pos.mpr hR)
-  change ((RealTimeInterval.closedOpen a b hab).mapAffine (-(R * τ)) R⁻¹
+  change ((Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab).mapAffine (-(R * τ)) R⁻¹
     (inv_pos.mpr hR)).regular = _
   rw [h]
-  simp only [RealTimeInterval.closedOpen]
+  simp only [Analysis.TimeInterval.RealTimeInterval.closedOpen]
   congr 1
   · field_simp [ne_of_gt hR]
     ring
@@ -72,11 +72,11 @@ theorem parabolicInterval_closedOpen_regular_eq
 
 theorem parabolicInterval_eq_closedOpen
     {a b : Real} (hab : a < b) {R : Real} (hR : 0 < R)
-    (ha : a ∈ (RealTimeInterval.closedOpen a b hab).carrier)
+    (ha : a ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab).carrier)
     (hlt : (0 : Real) < R * (b - a)) :
-    parabolicInterval (RealTimeInterval.closedOpen a b hab) a R ha =
-      RealTimeInterval.closedOpen 0 (R * (b - a)) hlt := by
-  refine RealTimeInterval.ext ?_ ?_ rfl
+    parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab) a R ha =
+      Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (R * (b - a)) hlt := by
+  refine Analysis.TimeInterval.RealTimeInterval.ext ?_ ?_ rfl
   · rw [parabolicInterval_closedOpen_carrier_eq hab hR ha, sub_self, mul_zero]
     rfl
   · rw [parabolicInterval_closedOpen_regular_eq hab hR ha, sub_self, mul_zero]
@@ -86,8 +86,8 @@ end Interval
 
 omit [SigmaCompactSpace M] in
 theorem isSolutionOn_cast
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionFamily (I := I) (M := M)}
+    {D D' : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hS : IsSolutionOn (I := I) S D)
     (hcarrier : D.carrier = D'.carrier)
     (hregular : D.regular = D'.regular) :
@@ -134,13 +134,13 @@ theorem isSolutionOn_cast
 omit [SigmaCompactSpace M] in
 theorem isSolutionOn_paraSolution_cast_closedOpen
     {a b : Real} (hab : a < b)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen a b hab))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab))
     {τ R : Real} (hR : 0 < R)
-    (hτ : τ ∈ (RealTimeInterval.closedOpen a b hab).carrier)
+    (hτ : τ ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab).carrier)
     (hlt : R * (a - τ) < R * (b - τ)) :
     IsSolutionOn (I := I) (parabolicSolution (I := I) S τ R hR)
-      (RealTimeInterval.closedOpen (R * (a - τ)) (R * (b - τ)) hlt) :=
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen (R * (a - τ)) (R * (b - τ)) hlt) :=
   isSolutionOn_cast (I := I) (parabolicSolution_isSolutionOn (I := I) S hS τ R hR hτ)
     (parabolicInterval_closedOpen_carrier_eq hab hR hτ)
     (parabolicInterval_closedOpen_regular_eq hab hR hτ)

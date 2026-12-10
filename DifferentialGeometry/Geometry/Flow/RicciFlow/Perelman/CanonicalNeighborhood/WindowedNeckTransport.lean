@@ -51,9 +51,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -61,20 +61,20 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem WindowedModelWitness.exists_strongNeck_of_model
-    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
     (hS : IsSolutionOn S D) {delta kappa alpha : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S D x t)
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
-    (nk : StrongNeck W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (Geometry.Neck.neckModelTolerance alpha) W.model.basepoint 0)
+    (nk : StrongNeck W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (Geometry.Neck.neckModelTolerance alpha) W.model.basepoint 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hdelta : delta ≤ Geometry.Neck.neckSourceTolerance alpha)
     (horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ modelOrder delta)
     (houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-      nk.map y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
+      nk.map y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0)
         W.model.basepoint (modelRadius delta)) :
     ∃ nk' : StrongNeck S D (2 * alpha) x t,
       nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding := by
@@ -90,10 +90,10 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
     have hscalar : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
     simp only [rescaledMetric, scaleMetric_inner, hscalar, parabolicTime, div_one, zero_add,
       one_mul]
-  let cmp : Geometry.Metric.Comparison.MetricComparisonOn
+  let cmp : DifferentialGeometry.Geometry.Neck.MetricComparisonOn
       (rescaledMetric W.model.S 0 (W.model.S.scalar 0 W.model.basepoint) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) W.scalar_pos) W.embedding
-      (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
+      (riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0)
         W.model.basepoint (modelRadius delta)) (Icc (-1 : ℝ) 0) (modelOrder delta) delta :=
     { pullback := W.comparison.pullback
       pullback_eq := W.comparison.pullback_eq
@@ -114,7 +114,7 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
         intro a b hab s hs y hy
         rw [hmodel s]
         exact W.comparison.close a b hab s (htimes hs) y hy }
-  have hVsource : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
+  have hVsource : riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint (modelRadius delta) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith : modelRadius delta ≤ modelRadius delta + 1)).trans
       W.buffered_ball

@@ -11,10 +11,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 open scoped ContDiff Manifold Topology ENNReal Matrix
 
 namespace DifferentialGeometry.Geometry.Measure
@@ -37,7 +35,7 @@ theorem paramDensity_ge_of_inner_half
         (mfderiv 𝓘(ℝ, E) I Ψ z v) (mfderiv 𝓘(ℝ, E) I Ψ z v)) :
     Real.sqrt ((1 / 2 : ℝ) ^ Module.finrank ℝ E) *
         Real.sqrt (Matrix.of (fun i j : Fin (Module.finrank ℝ E) ↦
-          inner ℝ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))).det ≤
+          inner ℝ (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j))).det ≤
       paramDensity (I := I) g Ψ z := by
   let D : E →L[ℝ] TangentSpace I (Ψ z) := mfderiv 𝓘(ℝ, E) I Ψ z
   let β : E →L[ℝ] E →L[ℝ] ℝ :=
@@ -66,26 +64,26 @@ theorem paramDensity_ge_of_inner_half
         real_inner_self_eq_norm_sq (show E from v)
       _ ≤ 2 * β (show E from v) (show E from v) := by linarith
       _ = 2 * G.inner 0 v v := congrArg (2 * ·) (hG 0 v v).symm
-  have hcompare := chartDensity_le (I := 𝓘(ℝ, E)) G (flatModelMetric E)
+  have hcompare := Analysis.Integration.Measure.Riemannian.chartDensity_le (I := 𝓘(ℝ, E)) G (flatModelMetric E)
     (by norm_num : (0 : ℝ) < 2) (0 : E)
     (mem_baseSet_trivializationAt E (TangentSpace 𝓘(ℝ, E)) (0 : E)) hcomp
-  have hGdensity : chartDensity (I := 𝓘(ℝ, E)) G 0 0 =
+  have hGdensity : Analysis.Integration.Measure.Chart.chartDensity (I := 𝓘(ℝ, E)) G 0 0 =
       paramDensity (I := I) g Ψ z := by
-    unfold chartDensity paramDensity
+    unfold Analysis.Integration.Measure.Chart.chartDensity paramDensity
     apply congrArg Real.sqrt
     apply congrArg Matrix.det
     ext i j
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber,
+    simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber,
       TangentBundle.symmL_model_space, paramGramMatrix_apply]
     exact hG 0 _ _
-  have hflatDensity : chartDensity (I := 𝓘(ℝ, E)) (flatModelMetric E) 0 0 =
+  have hflatDensity : Analysis.Integration.Measure.Chart.chartDensity (I := 𝓘(ℝ, E)) (flatModelMetric E) 0 0 =
       Real.sqrt (Matrix.of (fun i j : Fin (Module.finrank ℝ E) ↦
-        inner ℝ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))).det := by
-    unfold chartDensity
+        inner ℝ (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j))).det := by
+    unfold Analysis.Integration.Measure.Chart.chartDensity
     apply congrArg Real.sqrt
     apply congrArg Matrix.det
     ext i j
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber,
+    simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber,
       TangentBundle.symmL_model_space, Matrix.of_apply]
     rfl
   rw [hGdensity, hflatDensity] at hcompare
@@ -101,8 +99,8 @@ theorem paramDensity_ge_of_inner_half
 private theorem euclidean_density_smul_modelHaar :
     ENNReal.ofReal
         (Real.sqrt (Matrix.of (fun i j : Fin (Module.finrank ℝ E) ↦
-          inner ℝ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))).det) •
-        (modelHaar (E := E)) = (volume : Measure E) := by
+          inner ℝ (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j))).det) •
+        (Analysis.Integration.Measure.Chart.modelHaar (E := E)) = (volume : Measure E) := by
   simpa only [framedDens_zero] using
     (framedDens_haar (I := 𝓘(ℝ, E)) (flatModelMetric E) (0 : E))
 
@@ -116,7 +114,7 @@ theorem riemannianVolumeMeasure_image_ge_of_inner_half
         (mfderiv 𝓘(ℝ, E) I Ψ z v) (mfderiv 𝓘(ℝ, E) I Ψ z v)) :
     ENNReal.ofReal (Real.sqrt ((1 / 2 : ℝ) ^ Module.finrank ℝ E)) *
         (volume : Measure E) B ≤
-      riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) := by
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) := by
   have hparam := param_vol_ge (I := I) g Ψ hB hsource
     (fun z hz ↦ paramDensity_ge_of_inner_half g Ψ z (hhalf z hz))
   rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_assoc] at hparam

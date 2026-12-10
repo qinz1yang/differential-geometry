@@ -19,14 +19,14 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius DifferentialGeometry.Geometry.Metric.Convergence
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem exists_curvatureRadius_ballVolume_persist : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (a ε0 : ℝ) (ha : 0 < a),
+theorem exists_curvatureRadius_ballVolume_persist : ∀ (Q : ThreeManifold.EventData.OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (a ε0 : ℝ) (ha : 0 < a),
       0 < ε0 → Q.MetricSmoothUpTo G (Icc a (a + ε0)) → ∀ w : ℝ, 0 < w →
       ∀ (p : Q.Carrier) (r : ℝ), 0 < r →
         curvatureRadius (scaleMetric a⁻¹ (inv_pos.mpr ha) (G a)) p = ENNReal.ofReal r →
@@ -44,7 +44,7 @@ theorem exists_curvatureRadius_ballVolume_persist : ∀ (Q : OrientedThreeStage.
   have hg0' : normFamily Q G a = g0 := normFamily_of_pos Q G ha
   have hwr : 0 < w * r ^ 3 := mul_pos hw (pow_pos hr 3)
   have hm : ENNReal.ofReal (9 / 10 * (w * r ^ 3)) <
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure ThreeModel Q.Carrier g0
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier g0
         (riemannianBallOf g0 p r) :=
     lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff hwr).2 (by linarith only [hwr])) hvol
   obtain ⟨l, hl0, hl1, hlv⟩ := exists_ball_measure g0 p hr _ hm
@@ -93,10 +93,10 @@ theorem exists_curvatureRadius_ballVolume_persist : ∀ (Q : OrientedThreeStage.
     have := hsm t ht hta x k hk
     rwa [normFamily_of_pos Q G (ha.trans ht), hg0'] at this
   have h1e : 0 < 1 - e := by linarith only [he1]
-  have hup : ∀ (x : Q.Carrier) (v : TangentSpace ThreeModel x),
+  have hup : ∀ (x : Q.Carrier) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       gt.inner x v v ≤ (1 + e) * g0.inner x v v := fun x v =>
     (inner_bounds_of_metricDerivNorm_le g0 gt x (hs x 0 (by norm_num)) v).2
-  have hdn : ∀ (x : Q.Carrier) (v : TangentSpace ThreeModel x),
+  have hdn : ∀ (x : Q.Carrier) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       g0.inner x v v ≤ (1 - e)⁻¹ * gt.inner x v v := fun x v => by
     have := (inner_bounds_of_metricDerivNorm_le g0 gt x (hs x 0 (by norm_num)) v).1
     rw [← div_eq_inv_mul, le_div_iff₀ h1e]
@@ -106,7 +106,7 @@ theorem exists_curvatureRadius_ballVolume_persist : ∀ (Q : OrientedThreeStage.
   have hR2 : 0 < mu * r := mul_pos hmu0 hr
   have hR1 : 0 < r1 * r := mul_pos hr10 hr
   have hprop2 : ∀ q' ∈ riemannianBallOf gt p (mu * r),
-      SectionalBoundedBelowAt gt q' (-((mu * r) ^ 2)⁻¹) := by
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt gt q' (-((mu * r) ^ 2)⁻¹) := by
     intro q' hq'
     have hsub : q' ∈ riemannianBallOf g0 p (r1 * r) :=
       riemannianBallOf_mono g0 p C2.le
@@ -144,14 +144,14 @@ theorem exists_curvatureRadius_ballVolume_persist : ∀ (Q : OrientedThreeStage.
       (riemannianBallOf_mono gt p C3.le
         (riemannianBallOf_subset_of_inner_le g0 gt hc1 hup p _ hy))
   have hSmeas : MeasurableSet (riemannianBallOf g0 p (l * r)) :=
-    (isOpen_lt (continuous_riemannianEDist g0 p) continuous_const).measurableSet
-  have hv := riemannianVolumeMeasure_le_on gt g0 hSmeas hc2 (fun x _ v => hdn x v)
-  have hfr : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g0 p) continuous_const).measurableSet
+  have hv := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_le_on gt g0 hSmeas hc2 (fun x _ v => hdn x v)
+  have hfr : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [hfr] at hv
   have hc0 : 0 < Real.sqrt (((1 - e)⁻¹) ^ 3) := Real.sqrt_pos.2 (by positivity)
   have hmain : ENNReal.ofReal (Real.sqrt (((1 - e)⁻¹) ^ 3)) *
       ENNReal.ofReal (w / 2 * ρ ^ 3) ≤ ENNReal.ofReal (Real.sqrt (((1 - e)⁻¹) ^ 3)) *
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure ThreeModel Q.Carrier gt
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier gt
         (riemannianBallOf gt p ρ) := by
     rw [← ENNReal.ofReal_mul hc0.le]
     refine le_trans ?_ (hv.trans (mul_le_mul' le_rfl (measure_mono hSsub)))
@@ -177,21 +177,21 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_bufferedCores {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_bufferedCores {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hslice : ¬ EventuallyNegativeScalar F →
       ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
         ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
-          curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
-          ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.normalizedMetric p ρ → False)
+          CurvatureRadius.curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
+          ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p ρ → False)
     (hfam : EventuallyNegativeScalar F → ∃ (count : ℕ) (model : Fin count → FiniteVolumeHyperbolicModel.{u})
       (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
       (Ω : ∀ i, TopologicalSpace.Opens (ℝ × (model i).Carrier))
@@ -217,10 +217,10 @@ theorem exists_bufferedCores {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∃ w0 : ℝ, 0 < w0 ∧ ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ t, T ≤ t → ∀ (ht0 : 0 < t) (w' : ℝ),
         w ≤ w' → w' ≤ w0 →
           ∀ (p : (postStage F.observation t).Carrier) (r : ℝ), 0 < r →
-            curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p =
+            CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p =
               ENNReal.ofReal r →
             ENNReal.ofReal (w' * r ^ 3) ≤
-              ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p r →
+              DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p r →
             ∃ (i : Fin count) (hi : start i ≤ t),
               p ∈ map i t hi '' riemannianBallOf (model i).metric (model i).basepoint w'⁻¹)) :
     ∃ B : BufferedPersistentCores F K,

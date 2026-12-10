@@ -11,33 +11,31 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.I
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.Contraction
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
+open DifferentialGeometry.Geometry.Connection.OperatorField
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply fiberNormSqComponent
-  riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg
-  riemannianFiberNormSq_sum_le_card_mul riemannianFiberNormSq_zero tensor00Scalar
-  tensor00Scalar_apply tensorS_coframe_expansion)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply tensor00Scalar tensor00Scalar_apply tensorS_coframe_expansion)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg riemannianFiberNormSq_sum_le_card_mul riemannianFiberNormSq_zero)
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.TensorMultilinear
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -90,7 +88,7 @@ lemma fiberNormSqComponent_slotExtendPointwise_eq
     (horth : ∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
     (K' : Fin (r + 1) → Fin n) (J' : Fin (s + 1) → Fin n) :
     fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1)
-        (show TensorRSSpace (r + 1) (s + 1) I x from slotExtendPointwise (I := I) (M := M) r s x
+        (show TensorRSSpace (r + 1) (s + 1) I x from Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x
           A)
         n e K' J' =
       (if J' 0 = K' 0 then (1 : ℝ) else 0) *
@@ -99,19 +97,19 @@ lemma fiberNormSqComponent_slotExtendPointwise_eq
           (fun k => K' (Fin.succ k)) (fun k => J' (Fin.succ k)) := by
   classical
   have hcomp : fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1)
-        (show TensorRSSpace (r + 1) (s + 1) I x from slotExtendPointwise (I := I) (M := M) r s x
+        (show TensorRSSpace (r + 1) (s + 1) I x from Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x
           A)
         n e K' J' =
       Tensor0SSpace.eval
-        (slotExtendPointwise (I := I) (M := M) r s x A
+        (Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x A
           (coframeS (I := I) (M := M) g x (r + 1) e K'))
         (Fin.cons (e (J' 0)) (fun k : Fin s => e (J' (Fin.succ k)))) := by
     rw [show fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1)
-          (show TensorRSSpace (r + 1) (s + 1) I x from slotExtendPointwise (I := I) (M := M) r s x
+          (show TensorRSSpace (r + 1) (s + 1) I x from Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x
             A)
           n e K' J' =
         Tensor0SSpace.eval
-          (slotExtendPointwise (I := I) (M := M) r s x A
+          (Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x A
             (coframeS (I := I) (M := M) g x (r + 1) e K'))
           (fun k => e (J' k)) from rfl]
     congr 1
@@ -120,7 +118,7 @@ lemma fiberNormSqComponent_slotExtendPointwise_eq
     · rw [Fin.cons_zero]
     · rw [Fin.cons_succ]
   rw [hcomp]
-  rw [slotExtendFib_apply_natural (I := I) (M := M) r s x A
+  rw [Basic.Spectral.slotExtendFib_apply_natural (I := I) (M := M) r s x A
     (coframeS (I := I) (M := M) g x (r + 1) e K') (e (J' 0))
     (fun k : Fin s => e (J' (Fin.succ k)))]
   have hcurry : (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x)
@@ -159,19 +157,19 @@ private lemma riemannianFiberNormSq_slotExtendFib_eq_frame
     (hn : n = Module.finrank ℝ E) (hbse : ∀ i : Fin n, bse i = e i)
     (horth : ∀ a b : Fin n, g.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0) :
     riemannianFiberNormSq (I := I) (M := M) g (r + 1) (s + 1) x
-        (show TensorRSSpace (r + 1) (s + 1) I x from slotExtendPointwise (I := I) (M := M) r s x
+        (show TensorRSSpace (r + 1) (s + 1) I x from Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x
           A) =
       (n : ℝ) *
         riemannianFiberNormSq (I := I) (M := M) g r s x (show TensorRSSpace r s I x from A) := by
   classical
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g (r + 1) (s + 1) x
-    (show TensorRSSpace (r + 1) (s + 1) I x from slotExtendPointwise (I := I) (M := M) r s x A)
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g (r + 1) (s + 1) x
+    (show TensorRSSpace (r + 1) (s + 1) I x from Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x A)
     e bse hn hbse horth]
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g r s x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g r s x
     (show TensorRSSpace r s I x from A) e bse hn hbse horth]
   have hcompsq : ∀ (K' : Fin (r + 1) → Fin n) (J' : Fin (s + 1) → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1)
-          (show TensorRSSpace (r + 1) (s + 1) I x from slotExtendPointwise (I := I) (M := M) r s x
+          (show TensorRSSpace (r + 1) (s + 1) I x from Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x
             A)
           n e K' J') ^ 2 =
         (if J' 0 = K' 0 then (1 : ℝ) else 0) *
@@ -221,7 +219,7 @@ theorem riemannianFiberNormSq_slotExtendFib_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (A : Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x) :
     riemannianFiberNormSq (I := I) (M := M) g (r + 1) (s + 1) x
-        (show TensorRSSpace (r + 1) (s + 1) I x from slotExtendPointwise (I := I) (M := M) r s x
+        (show TensorRSSpace (r + 1) (s + 1) I x from Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x
           A) =
       (Module.finrank ℝ E : ℝ) *
         riemannianFiberNormSq (I := I) (M := M) g r s x (show TensorRSSpace r s I x from A) := by
@@ -232,10 +230,10 @@ omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] [Complete
 theorem riemannianFiberNormSq_slotExtend_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g (r + 1) (s + 1) x
-        ((slotExtend (I := I) (M := M) g r s Φ).toSection x) =
+        ((Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ).toSection x) =
       (Module.finrank ℝ E : ℝ) *
         riemannianFiberNormSq (I := I) (M := M) g r s x (Φ.toSection x) := by
-  rw [slotExtend_toSection (I := I) (M := M) g r s Φ x]
+  rw [Defs.Spectral.slotExtend_toSection (I := I) (M := M) g r s Φ x]
   exact riemannianFiberNormSq_slotExtendFib_eq (I := I) (M := M) g r s x
     (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
 
@@ -248,15 +246,15 @@ private lemma fiberNormSqComponent_covGrad_slotExtend_eq_swap
     (K' : Fin (r + 1) → Fin n) (J' : Fin (s + 1 + 1) → Fin n) :
     fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1 + 1)
         ((covGrad (I := I) (M := M) g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s Φ)).toSection x) n e K' J' =
+          (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x) n e K' J' =
       fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1 + 1)
-        ((slotExtend (I := I) (M := M) g r (s + 1)
+        ((Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 1)
           (covGrad (I := I) (M := M) g r s Φ)).toSection x) n e K'
           (J' ∘ Equiv.swap (0 : Fin (s + 1 + 1)) 1) := by
   classical
   have hLHS : fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1 + 1)
         ((covGrad (I := I) (M := M) g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s Φ)).toSection x) n e K' J' =
+          (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x) n e K' J' =
       Tensor0SSpace.eval
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
           tensorCovDerivAt (I := I) (M := M) g r s Φ x
@@ -266,15 +264,15 @@ private lemma fiberNormSqComponent_covGrad_slotExtend_eq_swap
         (fun k : Fin s => e (J' (Fin.succ (Fin.succ k)))) := by
     rw [show fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1 + 1)
           ((covGrad (I := I) (M := M) g (r + 1) (s + 1)
-            (slotExtend (I := I) (M := M) g r s Φ)).toSection x) n e K' J' =
+            (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x) n e K' J' =
         Tensor0SSpace.eval
           ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
             (covGrad (I := I) (M := M) g (r + 1) (s + 1)
-              (slotExtend (I := I) (M := M) g r s Φ)).toSection x)
+              (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x)
             (coframeS (I := I) (M := M) g x (r + 1) e K'))
           (fun k => e (J' k)) from rfl]
     rw [covGrad_toSection_apply_natural (I := I) (M := M) g (r + 1) (s + 1)
-      (slotExtend (I := I) (M := M) g r s Φ) x (coframeS (I := I) (M := M) g x (r + 1) e K')
+      (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ) x (coframeS (I := I) (M := M) g x (r + 1) e K')
       (fun k => e (J' k))]
     rw [DifferentialGeometry.Analysis.Spectral.tensorCovDerivAt_slotExtend_eq
       (I := I) (M := M) g r s Φ x
@@ -289,14 +287,14 @@ private lemma fiberNormSqComponent_covGrad_slotExtend_eq_swap
         rw [Fin.cons_zero]; rfl
       · change e (J' (Fin.succ (Fin.succ i))) = _
         rw [Fin.cons_succ]]
-    rw [slotExtendFib_apply_natural (I := I) (M := M) r s x
+    rw [Basic.Spectral.slotExtendFib_apply_natural (I := I) (M := M) r s x
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
         tensorCovDerivAt (I := I) (M := M) g r s Φ x
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J' 0))))
       (coframeS (I := I) (M := M) g x (r + 1) e K') (e (J' 1))
       (fun k : Fin s => e (J' (Fin.succ (Fin.succ k))))]
   have hRHS : fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1 + 1)
-        ((slotExtend (I := I) (M := M) g r (s + 1)
+        ((Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 1)
           (covGrad (I := I) (M := M) g r s Φ)).toSection x) n e K'
           (J' ∘ Equiv.swap (0 : Fin (s + 1 + 1)) 1) =
       Tensor0SSpace.eval
@@ -307,16 +305,16 @@ private lemma fiberNormSqComponent_covGrad_slotExtend_eq_swap
             (coframeS (I := I) (M := M) g x (r + 1) e K') (e (J' 1))))
         (fun k : Fin s => e (J' (Fin.succ (Fin.succ k)))) := by
     rw [show fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1 + 1)
-          ((slotExtend (I := I) (M := M) g r (s + 1)
+          ((Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 1)
             (covGrad (I := I) (M := M) g r s Φ)).toSection x) n e K'
             (J' ∘ Equiv.swap (0 : Fin (s + 1 + 1)) 1) =
         Tensor0SSpace.eval
           ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
-            (slotExtend (I := I) (M := M) g r (s + 1)
+            (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 1)
               (covGrad (I := I) (M := M) g r s Φ)).toSection x)
             (coframeS (I := I) (M := M) g x (r + 1) e K'))
           (fun k => e ((J' ∘ Equiv.swap (0 : Fin (s + 1 + 1)) 1) k)) from rfl]
-    rw [slotExtend_toSection (I := I) (M := M) g r (s + 1) (covGrad (I := I) (M := M) g r s Φ) x]
+    rw [Defs.Spectral.slotExtend_toSection (I := I) (M := M) g r (s + 1) (covGrad (I := I) (M := M) g r s Φ) x]
     rw [show (fun k => e ((J' ∘ Equiv.swap (0 : Fin (s + 1 + 1)) 1) k)) =
         Fin.cons (e (J' 1))
           (fun k : Fin (s + 1) => e ((J' ∘ Equiv.swap (0 : Fin (s + 1 + 1)) 1)
@@ -326,7 +324,7 @@ private lemma fiberNormSqComponent_covGrad_slotExtend_eq_swap
       · simp only [Fin.cons_zero, Function.comp_apply]
         rw [Equiv.swap_apply_left]
       · rw [Fin.cons_succ]]
-    rw [slotExtendFib_apply_natural (I := I) (M := M) r (s + 1) x
+    rw [Basic.Spectral.slotExtendFib_apply_natural (I := I) (M := M) r (s + 1) x
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (covGrad (I := I) (M := M) g r s Φ).toSection x)
       (coframeS (I := I) (M := M) g x (r + 1) e K') (e (J' 1))
@@ -366,16 +364,16 @@ theorem riemannianFiberNormSq_covGrad_slotExtend_eq (g : SmoothRiemannianMetric 
     (Φ : SmoothCcTensor g r s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g (r + 1) (s + 1 + 1) x
         ((covGrad (I := I) (M := M) g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s Φ)).toSection x) =
+          (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g (r + 1) (s + 1 + 1) x
-        ((slotExtend (I := I) (M := M) g r (s + 1)
+        ((Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 1)
           (covGrad (I := I) (M := M) g r s Φ)).toSection x) := by
   classical
   obtain ⟨e, bse, hbse, horth⟩ := exists_orthoFrame_basis (I := I) (M := M) g x
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g (r + 1) (s + 1 + 1) x _
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g (r + 1) (s + 1 + 1) x _
     e bse rfl
     hbse horth]
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g (r + 1) (s + 1 + 1) x _
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g (r + 1) (s + 1 + 1) x _
     e bse rfl
     hbse horth]
   refine Finset.sum_congr rfl (fun K' _ => ?_)
@@ -384,10 +382,10 @@ theorem riemannianFiberNormSq_covGrad_slotExtend_eq (g : SmoothRiemannianMetric 
     (fun J' : Fin (s + 1 + 1) → Fin (Module.finrank ℝ E) =>
       (fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1 + 1)
         ((covGrad (I := I) (M := M) g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s Φ)).toSection x) (Module.finrank ℝ E) e K' J') ^ 2)
+          (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x) (Module.finrank ℝ E) e K' J') ^ 2)
     (fun J' : Fin (s + 1 + 1) → Fin (Module.finrank ℝ E) =>
       (fiberNormSqComponent (I := I) (M := M) g x (r + 1) (s + 1 + 1)
-        ((slotExtend (I := I) (M := M) g r (s + 1)
+        ((Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 1)
           (covGrad (I := I) (M := M) g r s Φ)).toSection x) (Module.finrank ℝ E) e K' J') ^ 2)
     (fun J' => ?_)
   have heqv : (Equiv.arrowCongr (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
@@ -402,7 +400,7 @@ theorem riemannianFiberNormSq_covGrad_slotExtend_scale (g : SmoothRiemannianMetr
     (Φ : SmoothCcTensor g r s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g (r + 1) (s + 1 + 1) x
         ((covGrad (I := I) (M := M) g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s Φ)).toSection x) =
+          (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x) =
       (Module.finrank ℝ E : ℝ) *
         riemannianFiberNormSq (I := I) (M := M) g r (s + 1) x
           ((covGrad (I := I) (M := M) g r s Φ).toSection x) := by
@@ -413,26 +411,26 @@ omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] [Complete
 theorem riemannianFiberNormSq_slotExtendIter_eq (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∀ (w : ℕ) (Φ : SmoothCcTensor g r s) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g (r + w) (s + w) x
-          ((slotExtendIter (I := I) (M := M) g r s w Φ).toSection x) =
+          ((Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w Φ).toSection x) =
         (Module.finrank ℝ E : ℝ) ^ w *
           riemannianFiberNormSq (I := I) (M := M) g r s x (Φ.toSection x) := by
   intro w
   induction w with
-  | zero => intro Φ x; simp [slotExtendIter]
+  | zero => intro Φ x; simp [Calculus.CovariantDerivative.OperatorApplication.slotExtendIter]
   | succ w ih =>
       intro Φ x
-      have hrec : slotExtendIter (I := I) (M := M) g r s (w + 1) Φ =
-          slotExtend (I := I) (M := M) g (r + w) (s + w)
-            (slotExtendIter (I := I) (M := M) g r s w Φ) := rfl
+      have hrec : Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s (w + 1) Φ =
+          Defs.Spectral.slotExtend (I := I) (M := M) g (r + w) (s + w)
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w Φ) := rfl
       change riemannianFiberNormSq (I := I) (M := M) g ((r + w) + 1) ((s + w) + 1) x
-          ((slotExtendIter (I := I) (M := M) g r s (w + 1) Φ).toSection x) = _
+          ((Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s (w + 1) Φ).toSection x) = _
       rw [hrec]
       calc
         _ = (Module.finrank ℝ E : ℝ) *
             riemannianFiberNormSq (I := I) (M := M) g (r + w) (s + w) x
-              ((slotExtendIter (I := I) (M := M) g r s w Φ).toSection x) :=
+              ((Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w Φ).toSection x) :=
           riemannianFiberNormSq_slotExtend_eq (I := I) (M := M) g (r + w) (s + w)
-            (slotExtendIter (I := I) (M := M) g r s w Φ) x
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g r s w Φ) x
         _ = _ := by rw [ih Φ x, pow_succ]; ring
 
 def tensorRSDomDomCongr {r s : ℕ} {x : M} (σ : Equiv.Perm (Fin s))
@@ -522,10 +520,10 @@ theorem riemannianFiberNormSq_domDomCongr_covariant
       riemannianFiberNormSq (I := I) (M := M) g r s x T := by
   classical
   obtain ⟨e, bse, hbse, horth⟩ := exists_orthoFrame_basis (I := I) (M := M) g x
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g r s x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g r s x
     (tensorRSDomDomCongr σ T)
     e bse rfl hbse horth]
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g r s x T e bse rfl hbse
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g r s x T e bse rfl hbse
     horth]
   refine Finset.sum_congr rfl (fun K _ => ?_)
   refine Fintype.sum_equiv
@@ -556,9 +554,9 @@ omit [I.Boundaryless] [BoundarylessManifold I M] in
 lemma covGrad_slotExtend_toSection_rsDomDomCongr
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (Φ : SmoothCcTensor g r s) (x : M) :
     (covGrad (I := I) (M := M) g (r + 1) (s + 1)
-        (slotExtend (I := I) (M := M) g r s Φ)).toSection x =
+        (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x =
       tensorRSDomDomCongr (I := I) (M := M) (r := r + 1) (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
-        ((slotExtend (I := I) (M := M) g r (s + 1)
+        ((Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 1)
           (covGrad (I := I) (M := M) g r s Φ)).toSection x) := by
   classical
   apply ContinuousLinearMap.ext
@@ -567,19 +565,19 @@ lemma covGrad_slotExtend_toSection_rsDomDomCongr
   intro m
   refine Eq.trans ?_ (rsDomDomCongr_apply_eval (I := I) (M := M) (r := r + 1)
     (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
-    ((slotExtend (I := I) (M := M) g r (s + 1)
+    ((Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 1)
       (covGrad (I := I) (M := M) g r s Φ)).toSection x) d m).symm
   change Tensor0SSpace.eval
       ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
         (covGrad (I := I) (M := M) g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s Φ)).toSection x) d) m =
+          (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x) d) m =
     Tensor0SSpace.eval
       ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
-        (slotExtend (I := I) (M := M) g r (s + 1)
+        (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 1)
           (covGrad (I := I) (M := M) g r s Φ)).toSection x) d)
       (fun k => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) k))
   rw [covGrad_toSection_apply_natural (I := I) (M := M) g (r + 1) (s + 1)
-    (slotExtend (I := I) (M := M) g r s Φ) x d m]
+    (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ) x d m]
   rw [DifferentialGeometry.Analysis.Spectral.tensorCovDerivAt_slotExtend_eq
     (I := I) (M := M) g r s Φ x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0))]
@@ -591,12 +589,12 @@ lemma covGrad_slotExtend_toSection_rsDomDomCongr
       rw [Fin.cons_zero]; rfl
     · change m (Fin.succ (Fin.succ i)) = _
       rw [Fin.cons_succ]]
-  rw [slotExtendFib_apply_natural (I := I) (M := M) r s x
+  rw [Basic.Spectral.slotExtendFib_apply_natural (I := I) (M := M) r s x
     (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
       tensorCovDerivAt (I := I) (M := M) g r s Φ x
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)))
     d (m 1) (fun k : Fin s => m (Fin.succ (Fin.succ k)))]
-  rw [slotExtend_toSection (I := I) (M := M) g r (s + 1) (covGrad (I := I) (M := M) g r s Φ) x]
+  rw [Defs.Spectral.slotExtend_toSection (I := I) (M := M) g r (s + 1) (covGrad (I := I) (M := M) g r s Φ) x]
   rw [show (fun k => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) k)) =
       Fin.cons (m 1) (fun k : Fin (s + 1) => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ k)))
       from by
@@ -605,7 +603,7 @@ lemma covGrad_slotExtend_toSection_rsDomDomCongr
     · simp only [Fin.cons_zero]
       rw [Equiv.swap_apply_left]
     · rw [Fin.cons_succ]]
-  rw [slotExtendFib_apply_natural (I := I) (M := M) r (s + 1) x
+  rw [Basic.Spectral.slotExtendFib_apply_natural (I := I) (M := M) r (s + 1) x
     (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
       (covGrad (I := I) (M := M) g r s Φ).toSection x)
     d (m 1) (fun k : Fin (s + 1) => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ k)))]
@@ -632,8 +630,8 @@ omit [I.Boundaryless] in
 private lemma covGrad_castCcTensorRank (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ} (h : a = b)
     (W : SmoothCcTensor g r a) :
     covGrad (I := I) (M := M) g r b
-        (DifferentialGeometry.Analysis.Spectral.castCcTensorRank g r h W) =
-      DifferentialGeometry.Analysis.Spectral.castCcTensorRank g r (by rw [h] : a + 1 = b + 1)
+        (DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g r h W) =
+      DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g r (by rw [h] : a + 1 = b + 1)
         (covGrad (I := I) (M := M) g r a W) := by
   subst h; rfl
 
@@ -649,13 +647,13 @@ private lemma succ_step_cast_transposition_eq {r a b : ℕ} (h : a = b)
     (sigmaHat swapB : Equiv.Perm (Fin b)) (swapA : Equiv.Perm (Fin a)) (hswap : HEq swapA swapB)
     (hPQ : P.toSection x = tensorRSDomDomCongr (I := I) (M := M) swapA (Q.toSection x)) :
     tensorRSDomDomCongr (I := I) (M := M) sigmaHat
-        ((DifferentialGeometry.Analysis.Spectral.castCcTensorRank g (r + 1) h P).toSection x) =
+        ((DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g (r + 1) h P).toSection x) =
       tensorRSDomDomCongr (I := I) (M := M) (swapB.trans sigmaHat)
-        ((DifferentialGeometry.Analysis.Spectral.castCcTensorRank g (r + 1) h Q).toSection
+        ((DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g (r + 1) h Q).toSection
           x) := by
   subst h
   rw [eq_of_heq hswap] at hPQ
-  simp only [DifferentialGeometry.Analysis.Spectral.castCcTensorRank]
+  simp only [DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank]
   rw [hPQ, rsDomDomCongr_rsDomDomCongr]
 
 omit [CompleteSpace E] in
@@ -665,11 +663,11 @@ lemma exists_iteratedCovGrad_slotExtend_rsDomDomCongr
     ∃ σ : Equiv.Perm (Fin ((s + 1) + i)),
       ∀ x : M,
         (iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-            (slotExtend (I := I) (M := M) g r s Φ)).toSection x =
+            (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x =
           tensorRSDomDomCongr (I := I) (M := M) σ
-            ((DifferentialGeometry.Analysis.Spectral.castCcTensorRank g (r + 1)
+            ((DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g (r + 1)
               (by omega : (s + i) + 1 = (s + 1) + i)
-              (slotExtend (I := I) (M := M) g r (s + i)
+              (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + i)
                 (iteratedCovGrad (I := I) g r s i Φ))).toSection x) := by
   classical
   induction i with
@@ -682,22 +680,22 @@ lemma exists_iteratedCovGrad_slotExtend_rsDomDomCongr
       intro m
       exact (rsDomDomCongr_apply_eval (I := I) (M := M) (r := r + 1)
         (Equiv.refl (Fin ((s + 1) + 0)))
-        ((DifferentialGeometry.Analysis.Spectral.castCcTensorRank g (r + 1)
+        ((DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g (r + 1)
           (by omega : (s + 0) + 1 = (s + 1) + 0)
-          (slotExtend (I := I) (M := M) g r (s + 0) Φ)).toSection x) d m).symm
+          (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 0) Φ)).toSection x) d m).symm
   | succ i ih =>
       obtain ⟨σ, hσ⟩ := ih
       refine ⟨(Equiv.swap (0 : Fin (((s + 1) + i) + 1)) 1).trans
         (Equiv.Perm.decomposeFin.symm (0, σ)), fun x => ?_⟩
-      rw [iteratedCovGrad_succ (I := I) g (r + 1) (s + 1) i (slotExtend (I := I) (M := M) g r s Φ)]
+      rw [iteratedCovGrad_succ (I := I) g (r + 1) (s + 1) i (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)]
       have hcov : (covGrad (I := I) (M := M) g (r + 1) ((s + 1) + i)
             (iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-              (slotExtend (I := I) (M := M) g r s Φ))).toSection x =
+              (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ))).toSection x =
           tensorRSDomDomCongr (I := I) (M := M) (Equiv.Perm.decomposeFin.symm (0, σ))
             ((covGrad (I := I) (M := M) g (r + 1) ((s + 1) + i)
-              (DifferentialGeometry.Analysis.Spectral.castCcTensorRank g (r + 1)
+              (DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g (r + 1)
                 (by omega : (s + i) + 1 = (s + 1) + i)
-                (slotExtend (I := I) (M := M) g r (s + i)
+                (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + i)
                   (iteratedCovGrad (I := I) g r s i Φ)))).toSection x) := by
         apply ContinuousLinearMap.ext
         intro d
@@ -706,12 +704,12 @@ lemma exists_iteratedCovGrad_slotExtend_rsDomDomCongr
         intro w
         let v : Fin (((s + 1) + i) + 1) → TangentSpace I x :=
           fun j => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w j)
-        have hmodel := covGrad_rs_toModel_domDomCongr (I := I) (M := M) g
+        have hmodel := Tensor.CovGrad.Permutation.covGrad_rs_toModel_domDomCongr (I := I) (M := M) g
           (r + 1) ((s + 1) + i) σ
-          (DifferentialGeometry.Analysis.Spectral.castCcTensorRank g (r + 1)
+          (DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g (r + 1)
             (by omega : (s + i) + 1 = (s + 1) + i)
-            (slotExtend (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ)))
-          (iteratedCovGrad (I := I) g (r + 1) (s + 1) i (slotExtend (I := I) (M := M) g r s Φ))
+            (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ)))
+          (iteratedCovGrad (I := I) g (r + 1) (s + 1) i (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ))
           (fun y d' => by
             have := hσ y
             rw [this]
@@ -719,9 +717,9 @@ lemma exists_iteratedCovGrad_slotExtend_rsDomDomCongr
         have hdomEq := toModel_rsDomDomCongr_apply (I := I) (M := M)
           (Equiv.Perm.decomposeFin.symm (0, σ))
           ((covGrad (I := I) (M := M) g (r + 1) ((s + 1) + i)
-            (DifferentialGeometry.Analysis.Spectral.castCcTensorRank g (r + 1)
+            (DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g (r + 1)
               (by omega : (s + i) + 1 = (s + 1) + i)
-              (slotExtend (I := I) (M := M) g r (s + i)
+              (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + i)
                 (iteratedCovGrad (I := I) g r s i Φ)))).toSection x) d
         have hdom := congrArg (fun F => F
           (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j))) hdomEq
@@ -734,13 +732,13 @@ lemma exists_iteratedCovGrad_slotExtend_rsDomDomCongr
       refine hcov.trans ?_
       rw [covGrad_castCcTensorRank (I := I) (M := M) g (r + 1)
         (by omega : (s + i) + 1 = (s + 1) + i)
-        (slotExtend (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ))]
+        (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ))]
       rw [iteratedCovGrad_succ (I := I) g r s i Φ]
       exact succ_step_cast_transposition_eq (I := I) (M := M)
         (by omega : (s + i) + 1 + 1 = (s + 1) + i + 1) g
         (covGrad (I := I) (M := M) g (r + 1) (s + i + 1)
-          (slotExtend (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ)))
-        (slotExtend (I := I) (M := M) g r (s + (i + 1))
+          (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ)))
+        (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + (i + 1))
           (covGrad (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ)))
         x (Equiv.Perm.decomposeFin.symm (0, σ))
         (Equiv.swap (0 : Fin (((s + 1) + i) + 1)) 1)
@@ -754,21 +752,21 @@ theorem riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (g : SmoothRiemannia
     (Φ : SmoothCcTensor g r s) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g (r + 1) ((s + 1) + i) x
         ((iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-          (slotExtend (I := I) (M := M) g r s Φ)).toSection x) ≤
+          (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)).toSection x) ≤
       (Module.finrank ℝ E : ℝ) *
         riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
           ((iteratedCovGrad (I := I) g r s i Φ).toSection x) := by
   obtain ⟨σ, hσ⟩ := exists_iteratedCovGrad_slotExtend_rsDomDomCongr (I := I) (M := M) g r s Φ i
   rw [hσ x]
   rw [riemannianFiberNormSq_domDomCongr_covariant (I := I) (M := M) g (r + 1) ((s + 1) + i) x σ
-    ((DifferentialGeometry.Analysis.Spectral.castCcTensorRank g (r + 1)
+    ((DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank g (r + 1)
       (by omega : (s + i) + 1 = (s + 1) + i)
-      (slotExtend (I := I) (M := M) g r (s + i)
+      (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + i)
         (iteratedCovGrad (I := I) g r s i Φ))).toSection x)]
   rw [← riemannianFiberNormSq_toSection_heq_congr_rs g (by omega : (s + i) + 1 = (s + 1) + i)
-    (DifferentialGeometry.Analysis.Spectral.castCcTensorRank_heq g (r + 1)
+    (DifferentialGeometry.Geometry.Connection.OperatorField.castCcTensorRank_heq g (r + 1)
       (by omega : (s + i) + 1 = (s + 1) + i)
-      (slotExtend (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ))).symm x]
+      (Defs.Spectral.slotExtend (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ))).symm x]
   rw [riemannianFiberNormSq_slotExtend_eq (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ) x]
 
 def diagonalGridGrowthFactor (j : ℕ) : ℝ := (2 * ((Module.finrank ℝ E : ℝ) + 1)) ^ j
@@ -805,7 +803,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
   | succ j ih =>
       intro a b Φ W x
       classical
-      rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g 0 b j
+      rw [← Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g 0 b j
         (ccOperatorFieldComp (I := I) (M := M) g 0 a b Φ W) x]
       rw [covGrad_operatorFieldComposition_eq (I := I) (M := M) g 0 a b Φ W]
       rw [iteratedCovGrad_add]
@@ -815,7 +813,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
             (covGrad (I := I) (M := M) g a b Φ) W)).toSection x)
         ((iteratedCovGrad (I := I) g 0 (b + 1) j
           (ccOperatorFieldComp (I := I) (M := M) g 0 (a + 1) (b + 1)
-            (slotExtend (I := I) (M := M) g a b Φ)
+            (Defs.Spectral.slotExtend (I := I) (M := M) g a b Φ)
             (covGrad (I := I) (M := M) g 0 a W))).toSection x)) ?_
       set cΦ : ℕ → ℝ := fun i => riemannianFiberNormSq (I := I) (M := M) g a (b + i) x
         ((iteratedCovGrad (I := I) g a b i Φ).toSection x) with hcΦ_def
@@ -837,16 +835,16 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
         refine mul_le_mul_of_nonneg_left (le_of_eq (Finset.sum_congr rfl (fun i _ => ?_))) hGj_nn
         rw [hcΦ_def]
         dsimp only
-        rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g a b i Φ x]
+        rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g a b i Φ x]
       have hTermB : riemannianFiberNormSq (I := I) (M := M) g 0 ((b + 1) + j) x
             ((iteratedCovGrad (I := I) g 0 (b + 1) j
               (ccOperatorFieldComp (I := I) (M := M) g 0 (a + 1) (b + 1)
-                (slotExtend (I := I) (M := M) g a b Φ)
+                (Defs.Spectral.slotExtend (I := I) (M := M) g a b Φ)
                 (covGrad (I := I) (M := M) g 0 a W))).toSection x) ≤
           diagonalGridGrowthFactor (E := E) j *
             ((Module.finrank ℝ E : ℝ) *
               ∑ i ∈ Finset.range (j + 1), cΦ i * ∑ l ∈ Finset.range (j + 1 - i), cW (l + 1)) := by
-        refine le_trans (ih (a + 1) (b + 1) (slotExtend (I := I) (M := M) g a b Φ)
+        refine le_trans (ih (a + 1) (b + 1) (Defs.Spectral.slotExtend (I := I) (M := M) g a b Φ)
           (covGrad (I := I) (M := M) g 0 a W) x) ?_
         refine mul_le_mul_of_nonneg_left ?_ hGj_nn
         rw [Finset.mul_sum]
@@ -859,18 +857,18 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
           refine Finset.sum_congr rfl (fun l _ => ?_)
           rw [hcW_def]
           dsimp only
-          rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g 0 a l W x]
+          rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g 0 a l W x]
         rw [hWinner]
         have hΦle : riemannianFiberNormSq (I := I) (M := M) g (a + 1) ((b + 1) + i) x
               ((iteratedCovGrad (I := I) g (a + 1) (b + 1) i
-                (slotExtend (I := I) (M := M) g a b Φ)).toSection x) ≤
+                (Defs.Spectral.slotExtend (I := I) (M := M) g a b Φ)).toSection x) ≤
             (Module.finrank ℝ E : ℝ) * cΦ i := by
           rw [hcΦ_def]
           dsimp only
           exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g a b Φ i x
         calc riemannianFiberNormSq (I := I) (M := M) g (a + 1) ((b + 1) + i) x
                 ((iteratedCovGrad (I := I) g (a + 1) (b + 1) i
-                  (slotExtend (I := I) (M := M) g a b Φ)).toSection x) *
+                  (Defs.Spectral.slotExtend (I := I) (M := M) g a b Φ)).toSection x) *
               ∑ l ∈ Finset.range (j + 1 - i), cW (l + 1)
             ≤ ((Module.finrank ℝ E : ℝ) * cΦ i) * ∑ l ∈ Finset.range (j + 1 - i), cW (l + 1) :=
                 mul_le_mul_of_nonneg_right hΦle
@@ -934,7 +932,7 @@ private lemma riemannianFiberNormSq_zero_eq_sum_componentSq
       ∑ J : Fin m → Fin N,
         (fiberNormSqComponent (I := I) (M := M) g x 0 m S N e (fun k : Fin 0 => k.elim0) J) ^
           2 := by
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g 0 m x S e bse hn hbse
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g 0 m x S e bse hn hbse
     horth]
   rw [sum_finZeroFun_eq]
 
@@ -977,8 +975,8 @@ omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] [Complete
 theorem riemannianFiberNormSq_comp_slotExtend_le (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (W : SmoothCcTensor g 0 (r + 1)) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-        ((operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s Φ) W).toSection x) ≤
+        ((Defs.Spectral.operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
+          (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ) W).toSection x) ≤
       riemannianFiberNormSq (I := I) (M := M) g r s x (Φ.toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g 0 (r + 1) x (W.toSection x) := by
   classical
@@ -986,8 +984,8 @@ theorem riemannianFiberNormSq_comp_slotExtend_le (g : SmoothRiemannianMetric I M
   have hdiamond : ∀ (j0 : Fin (Module.finrank ℝ E))
       (J' : Fin s → Fin (Module.finrank ℝ E)),
       fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1)
-          ((operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
-            (slotExtend (I := I) (M := M) g r s Φ) W).toSection x)
+          ((Defs.Spectral.operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
+            (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ) W).toSection x)
           (Module.finrank ℝ E) e (fun k : Fin 0 => k.elim0) (Fin.cons j0 J') =
         fiberNormSqComponent (I := I) (M := M) g x 0 s
           (show TensorRSSpace 0 s I x from
@@ -996,8 +994,8 @@ theorem riemannianFiberNormSq_comp_slotExtend_le (g : SmoothRiemannianMetric I M
                 operatorFieldApplicationSlice (I := I) (M := M) g r x e W j0))
           (Module.finrank ℝ E) e (fun k : Fin 0 => k.elim0) J' := by
     intro j0 J'
-    simp only [fiberNormSqComponent_zero_eq_eval, operatorFieldApplication_toSection,
-      slotExtend_toSection, ContinuousLinearMap.comp_apply,
+    simp only [fiberNormSqComponent_zero_eq_eval, Defs.Spectral.operatorFieldApplication_toSection,
+      Defs.Spectral.slotExtend_toSection, ContinuousLinearMap.comp_apply,
       operatorFieldApplicationSlice_apply_coframe0]
     rw [show (fun k => e ((Fin.cons j0 J' : Fin (s + 1) → Fin (Module.finrank ℝ E)) k)) =
         Fin.cons (e j0) (fun k : Fin s => e (J' k)) from by
@@ -1005,7 +1003,7 @@ theorem riemannianFiberNormSq_comp_slotExtend_le (g : SmoothRiemannianMetric I M
       refine Fin.cases ?_ (fun i => ?_) k
       · simp only [Fin.cons_zero]
       · simp only [Fin.cons_succ]]
-    exact slotExtendFib_apply_natural (I := I) (M := M) r s x
+    exact Basic.Spectral.slotExtendFib_apply_natural (I := I) (M := M) r s x
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from W.toSection x)
         (coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)))
@@ -1026,8 +1024,8 @@ theorem riemannianFiberNormSq_comp_slotExtend_le (g : SmoothRiemannianMetric I M
     · simp only [Fin.cons_zero]
     · simp only [Fin.cons_succ]
   have hLHS : riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-          ((operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
-            (slotExtend (I := I) (M := M) g r s Φ) W).toSection x) =
+          ((Defs.Spectral.operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
+            (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ) W).toSection x) =
         ∑ j0 : Fin (Module.finrank ℝ E),
           riemannianFiberNormSq (I := I) (M := M) g 0 s x
             (show TensorRSSpace 0 s I x from
@@ -1035,8 +1033,8 @@ theorem riemannianFiberNormSq_comp_slotExtend_le (g : SmoothRiemannianMetric I M
                 (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
                   operatorFieldApplicationSlice (I := I) (M := M) g r x e W j0)) := by
     rw [riemannianFiberNormSq_zero_eq_sum_componentSq (I := I) (M := M) g x (s + 1)
-      ((operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
-        (slotExtend (I := I) (M := M) g r s Φ) W).toSection x) e bse rfl hbse horth]
+      ((Defs.Spectral.operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
+        (Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ) W).toSection x) e bse rfl hbse horth]
     rw [sum_consEquiv]
     refine Finset.sum_congr rfl (fun j0 _ => ?_)
     rw [riemannianFiberNormSq_zero_eq_sum_componentSq (I := I) (M := M) g x s
@@ -1123,7 +1121,7 @@ lemma operatorFieldApplicationLeibnizPsi_succ_succ_eq (g : SmoothRiemannianMetri
           covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))
         else 0) +
-        slotExtend (I := I) (M := M) g (b + j) (c + i)
+        Defs.Spectral.slotExtend (I := I) (M := M) g (b + j) (c + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) := by
   rw [show operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) (j + 1) =
       (if j + 1 < i + 1 then
@@ -1132,7 +1130,7 @@ lemma operatorFieldApplicationLeibnizPsi_succ_succ_eq (g : SmoothRiemannianMetri
         else 0) +
         castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + j) + 1 = b + (j + 1))
           (castCcTensorRank g ((b + j) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-            (slotExtend (I := I) (M := M) g (b + j) (c + i)
+            (Defs.Spectral.slotExtend (I := I) (M := M) g (b + j) (c + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))) from rfl]
   rw [castCcTensorRank, castCcTensorSourceRank]
 
@@ -1151,7 +1149,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi
   | zero =>
       intro k m hk x
       obtain rfl : k = 0 := Nat.le_zero.mp hk
-      rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g b c
+      rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g b c
         (show (0 - 0) + m = m from by omega) Φ x]
       rw [show diagonalGridGrowthFactor (E := E) 0 = (1 : ℝ) from by rw
                                                                        [diagonalGridGrowthFactor,
@@ -1162,14 +1160,14 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi
       cases k with
       | zero =>
           rw [operatorFieldApplicationLeibnizPsi_zero_right_eq (I := I) (M := M) g b c Φ (i + 1)]
-          rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g b c
+          rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g b c
             (show ((i + 1) - 0) + m = (i + 1) + m from by omega) Φ x]
           have hcomp : riemannianFiberNormSq (I := I) (M := M) g (b + 0) ((c + (i + 1)) + m) x
               ((iteratedCovGrad (I := I) g (b + 0) (c + (i + 1)) m
                 (iteratedCovGrad (I := I) g b c (i + 1) Φ)).toSection x) =
               riemannianFiberNormSq (I := I) (M := M) g b (c + ((i + 1) + m)) x
                 ((iteratedCovGrad (I := I) g b c ((i + 1) + m) Φ).toSection x) :=
-            riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g b c (i + 1) m Φ x
+            Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g b c (i + 1) m Φ x
           rw [hcomp]
           exact le_mul_of_one_le_left
             (riemannianFiberNormSq_nonneg (I := I) (M := M) g b (c + ((i + 1) + m)) x _)
@@ -1181,7 +1179,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi
               covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
                 (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))
             else 0) with hAif_def
-          set Bse := slotExtend (I := I) (M := M) g (b + j) (c + i)
+          set Bse := Defs.Spectral.slotExtend (I := I) (M := M) g (b + j) (c + i)
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) with hBse_def
           rw [iteratedCovGrad_add (I := I) g (b + (j + 1)) (c + (i + 1)) m Aif Bse]
           rw [show ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) m Aif +
@@ -1205,7 +1203,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi
                 (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) m x)
               (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))
             have hbound := ih j m hji x
-            rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g b c
+            rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g b c
               (show (i - j) + m = ((i + 1) - (j + 1)) + m from by omega) Φ x] at hbound
             exact hbound
           have hA : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1))
@@ -1223,12 +1221,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi
                     ((c + i) + (1 + m)) x
                     ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + i) (1 + m)
                       (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))).toSection x) :=
-                riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g (b + (j + 1)) (c + i)
+                Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g (b + (j + 1)) (c + i)
                   1 m
                   (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1)) x
               rw [hcomp]
               have hbound := ih (j + 1) (1 + m) (by omega : j + 1 ≤ i) x
-              rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g b c
+              rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g b c
                 (show (i - (j + 1)) + (1 + m) = ((i + 1) - (j + 1)) + m from by omega) Φ x]
                 at hbound
               exact hbound
@@ -1251,8 +1249,8 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_operatorFieldApplication_eq_coeffCorner_add_lower (g : SmoothRiemannianMetric I M)
     (b s : ℕ) (Φ : SmoothCcTensor g b s) (W : SmoothCcTensor g 0 b) (i : ℕ) :
-    iteratedCovGrad (I := I) g 0 s i (operatorFieldApply (I := I) (M := M) g b s Φ W) =
-      operatorFieldApply (I := I) (M := M) g b (s + i) (iteratedCovGrad (I := I) g b s i Φ) W +
+    iteratedCovGrad (I := I) g 0 s i (Defs.Spectral.operatorFieldApply (I := I) (M := M) g b s Φ W) =
+      Defs.Spectral.operatorFieldApply (I := I) (M := M) g b (s + i) (iteratedCovGrad (I := I) g b s i Φ) W +
         ∑ k ∈ Finset.range i,
           ccOperatorFieldComp (I := I) (M := M) g 0 (b + (k + 1)) (s + i)
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b s Φ i (k + 1))
@@ -1265,7 +1263,7 @@ theorem iteratedCovGrad_operatorFieldApplication_eq_coeffCorner_add_lower (g : S
   have hf0 : ccOperatorFieldComp (I := I) (M := M) g 0 (b + 0) (s + i)
       (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b s Φ i 0)
       (iteratedCovGrad (I := I) g 0 b 0 W) =
-      operatorFieldApply (I := I) (M := M) g b (s + i) (iteratedCovGrad (I := I) g b s i Φ) W := by
+      Defs.Spectral.operatorFieldApply (I := I) (M := M) g b (s + i) (iteratedCovGrad (I := I) g b s i Φ) W := by
     rw [operatorFieldApplicationLeibnizPsi_zero_right_eq (I := I) (M := M) g b s Φ i]
     exact operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g b (s + i)
       (iteratedCovGrad (I := I) g b s i Φ) W
@@ -1362,7 +1360,7 @@ theorem riemannianFiberNormSq_operatorFieldComposition_argLower_le (g : SmoothRi
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g p (a + k) x _)
   have hbound := riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_window_le (I := I) (M := M) g a b Θ i k 0
     hk_le x
-  rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g a b
+  rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g a b
     (show (i - k) + 0 = i - k from by omega) Θ x] at hbound
   exact hbound
 
@@ -1370,7 +1368,7 @@ private def slotExtendIterFib (g : SmoothRiemannianMetric I M) (b c : ℕ) (x : 
     (A : Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x) :
     ∀ w : ℕ, Tensor0SSpace (b + w) I x →L[ℝ] Tensor0SSpace (c + w) I x
   | 0 => A
-  | (w + 1) => slotExtendPointwise (I := I) (M := M) (b + w) (c + w) x
+  | (w + 1) => Defs.Spectral.slotExtendPointwise (I := I) (M := M) (b + w) (c + w) x
       (slotExtendIterFib g b c x A w)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -1573,11 +1571,11 @@ private theorem riemannianFiberNormSq_comp_slotExtendIterFib_le (g : SmoothRiema
           (show TensorRSSpace p (b + w) I x from U) := by
   classical
   obtain ⟨e, bse, hbse, horth⟩ := exists_orthoFrame_basis (I := I) (M := M) g x
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g p (c + w) x _ e bse rfl
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g p (c + w) x _ e bse rfl
     hbse horth]
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g b c x _ e bse rfl hbse
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g b c x _ e bse rfl hbse
     horth]
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g p (b + w) x _ e bse rfl
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g p (b + w) x _ e bse rfl
     hbse horth]
   have hcomp : ∀ (K : Fin p → Fin (Module.finrank ℝ E))
       (J : Fin (c + w) → Fin (Module.finrank ℝ E)),
@@ -1617,14 +1615,14 @@ private lemma operatorFieldApplicationLeibnizPsi_diag_toSection (g : SmoothRiema
   | zero => rfl
   | succ i ih =>
       have hdiag : operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) (i + 1) =
-          slotExtend (I := I) (M := M) g (b + i) (c + i)
+          Defs.Spectral.slotExtend (I := I) (M := M) g (b + i) (c + i)
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i i) := by
         rw [operatorFieldApplicationLeibnizPsi_succ_succ_eq (I := I) (M := M) g b c Φ i i]
         rw [ite_eq_right (by omega : ¬ (i + 1 < i + 1)), zero_add]
       rw [hdiag]
       rw [show (slotExtendIterFib (I := I) (M := M) g b c x
             (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x) (i + 1)) =
-          slotExtendPointwise (I := I) (M := M) (b + i) (c + i) x
+          Defs.Spectral.slotExtendPointwise (I := I) (M := M) (b + i) (c + i) x
             (slotExtendIterFib (I := I) (M := M) g b c x
               (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x) i)
           from rfl]
@@ -1680,7 +1678,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
   | succ j ih =>
       intro p a b Φ W x
       classical
-      rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g p b j
+      rw [← Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g p b j
         (ccOperatorFieldComp (I := I) (M := M) g p a b Φ W) x]
       rw [covGrad_operatorFieldComposition_eq (I := I) (M := M) g p a b Φ W]
       rw [iteratedCovGrad_add]
@@ -1690,7 +1688,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
             (covGrad (I := I) (M := M) g a b Φ) W)).toSection x)
         ((iteratedCovGrad (I := I) g p (b + 1) j
           (ccOperatorFieldComp (I := I) (M := M) g p (a + 1) (b + 1)
-            (slotExtend (I := I) (M := M) g a b Φ)
+            (Defs.Spectral.slotExtend (I := I) (M := M) g a b Φ)
             (covGrad (I := I) (M := M) g p a W))).toSection x)) ?_
       set cΦ : ℕ → ℝ := fun i => riemannianFiberNormSq (I := I) (M := M) g a (b + i) x
         ((iteratedCovGrad (I := I) g a b i Φ).toSection x) with hcΦ_def
@@ -1712,16 +1710,16 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
         refine mul_le_mul_of_nonneg_left (le_of_eq (Finset.sum_congr rfl (fun i _ => ?_))) hGj_nn
         rw [hcΦ_def]
         dsimp only
-        rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g a b i Φ x]
+        rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g a b i Φ x]
       have hTermB : riemannianFiberNormSq (I := I) (M := M) g p ((b + 1) + j) x
             ((iteratedCovGrad (I := I) g p (b + 1) j
               (ccOperatorFieldComp (I := I) (M := M) g p (a + 1) (b + 1)
-                (slotExtend (I := I) (M := M) g a b Φ)
+                (Defs.Spectral.slotExtend (I := I) (M := M) g a b Φ)
                 (covGrad (I := I) (M := M) g p a W))).toSection x) ≤
           diagonalGridGrowthFactor (E := E) j *
             ((Module.finrank ℝ E : ℝ) *
               ∑ i ∈ Finset.range (j + 1), cΦ i * ∑ l ∈ Finset.range (j + 1 - i), cW (l + 1)) := by
-        refine le_trans (ih p (a + 1) (b + 1) (slotExtend (I := I) (M := M) g a b Φ)
+        refine le_trans (ih p (a + 1) (b + 1) (Defs.Spectral.slotExtend (I := I) (M := M) g a b Φ)
           (covGrad (I := I) (M := M) g p a W) x) ?_
         refine mul_le_mul_of_nonneg_left ?_ hGj_nn
         rw [Finset.mul_sum]
@@ -1734,18 +1732,18 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
           refine Finset.sum_congr rfl (fun l _ => ?_)
           rw [hcW_def]
           dsimp only
-          rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g p a l W x]
+          rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g p a l W x]
         rw [hWinner]
         have hΦle : riemannianFiberNormSq (I := I) (M := M) g (a + 1) ((b + 1) + i) x
               ((iteratedCovGrad (I := I) g (a + 1) (b + 1) i
-                (slotExtend (I := I) (M := M) g a b Φ)).toSection x) ≤
+                (Defs.Spectral.slotExtend (I := I) (M := M) g a b Φ)).toSection x) ≤
             (Module.finrank ℝ E : ℝ) * cΦ i := by
           rw [hcΦ_def]
           dsimp only
           exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g a b Φ i x
         calc riemannianFiberNormSq (I := I) (M := M) g (a + 1) ((b + 1) + i) x
                 ((iteratedCovGrad (I := I) g (a + 1) (b + 1) i
-                  (slotExtend (I := I) (M := M) g a b Φ)).toSection x) *
+                  (Defs.Spectral.slotExtend (I := I) (M := M) g a b Φ)).toSection x) *
               ∑ l ∈ Finset.range (j + 1 - i), cW (l + 1)
             ≤ ((Module.finrank ℝ E : ℝ) * cΦ i) * ∑ l ∈ Finset.range (j + 1 - i), cW (l + 1) :=
                 mul_le_mul_of_nonneg_right hΦle
@@ -1786,7 +1784,7 @@ theorem operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le
     (C : SmoothCcTensor g b₀ s₀) (W : SmoothCcTensor g 0 b₀) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (s₀ + j) x
         ((iteratedCovGrad (I := I) g 0 s₀ j
-          (operatorFieldApply (I := I) (M := M) g b₀ s₀ C W)).toSection x) ≤
+          (Defs.Spectral.operatorFieldApply (I := I) (M := M) g b₀ s₀ C W)).toSection x) ≤
       diagonalGridGrowthFactor (E := E) j *
         ∑ i ∈ Finset.range (j + 1),
           riemannianFiberNormSq (I := I) (M := M) g b₀ (s₀ + i) x

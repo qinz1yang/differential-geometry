@@ -27,55 +27,55 @@ local macro "omega_fin" : tactic =>
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (castStageMap castStageMap_smooth)
 
-def castOpenNeck {P : OrientedThreeStage.{u}}
+def castOpenNeck {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck h δ k) : NormalizedNeck (hUV ▸ h) δ k := by
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {δ : ℝ} {k : ℕ}
+    (N : StaticCap.NormalizedNeck h δ k) : StaticCap.NormalizedNeck (hUV ▸ h) δ k := by
   cases hUV
   exact N
 
-private theorem cast_open_neck_heq {P : OrientedThreeStage.{u}}
+private theorem cast_open_neck_heq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck h δ k) : HEq (castOpenNeck hUV N) N := by
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {δ : ℝ} {k : ℕ}
+    (N : StaticCap.NormalizedNeck h δ k) : HEq (castOpenNeck hUV N) N := by
   cases hUV
   exact HEq.rfl
 
-private theorem cast_open_neck_normalizedMetric {P : OrientedThreeStage.{u}}
+private theorem cast_open_neck_normalizedMetric {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck h δ k) : (castOpenNeck hUV N).normalizedMetric = N.normalizedMetric := by
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {δ : ℝ} {k : ℕ}
+    (N : StaticCap.NormalizedNeck h δ k) : (castOpenNeck hUV N).normalizedMetric = N.normalizedMetric := by
   cases hUV
   rfl
 
-private theorem cast_open_neck_chart {P : OrientedThreeStage.{u}}
+private theorem cast_open_neck_chart {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck h δ k) (x : neckBuffer δ) :
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {δ : ℝ} {k : ℕ}
+    (N : StaticCap.NormalizedNeck h δ k) (x : StaticCap.neckBuffer δ) :
     ((castOpenNeck hUV N).chart x).val = (N.chart x).val := by
   cases hUV
   rfl
 
 def translateTerminalNeck
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck E.terminal.metric δ k) :
-    NormalizedNeck (translateRetainedCoreEvent E c).terminal.metric δ k :=
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
+    {δ : ℝ} {k : ℕ} (N : StaticCap.NormalizedNeck E.terminal.metric δ k) :
+    StaticCap.NormalizedNeck (translateRetainedCoreEvent E c).terminal.metric δ k :=
   castOpenNeck (translated_terminal_open E.incoming c).symm N
 
 theorem translateTerminalNeck_heq
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck E.terminal.metric δ k) :
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
+    {δ : ℝ} {k : ℕ} (N : StaticCap.NormalizedNeck E.terminal.metric δ k) :
     HEq (translateTerminalNeck E c N) N :=
   cast_open_neck_heq (translated_terminal_open E.incoming c).symm N
 
 theorem translated_neck_normalizedMetric
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {E' : RetainedCoreEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a + c) (hs : s' = s + c)
     (hE : HEq E' (translateRetainedCoreEvent E c))
-    {δ : ℝ} {k : ℕ} {N : NormalizedNeck E.terminal.metric δ k}
-    {N' : NormalizedNeck E'.terminal.metric δ k} (hN : HEq N' N) :
+    {δ : ℝ} {k : ℕ} {N : StaticCap.NormalizedNeck E.terminal.metric δ k}
+    {N' : StaticCap.NormalizedNeck E'.terminal.metric δ k} (hN : HEq N' N) :
     N'.normalizedMetric = N.normalizedMetric := by
   cases hP
   cases hQ
@@ -88,14 +88,14 @@ theorem translated_neck_normalizedMetric
   exact cast_open_neck_normalizedMetric _ N
 
 theorem translated_neck_chart
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {E' : RetainedCoreEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a + c) (hs : s' = s + c)
     (hE : HEq E' (translateRetainedCoreEvent E c))
-    {δ : ℝ} {k : ℕ} {N : NormalizedNeck E.terminal.metric δ k}
-    {N' : NormalizedNeck E'.terminal.metric δ k} (hN : HEq N' N)
-    (f : C(neckBuffer δ, P.Carrier)) (hf : ∀ x, f x = (N.chart x).val) :
+    {δ : ℝ} {k : ℕ} {N : StaticCap.NormalizedNeck E.terminal.metric δ k}
+    {N' : StaticCap.NormalizedNeck E'.terminal.metric δ k} (hN : HEq N' N)
+    (f : C(StaticCap.neckBuffer δ, P.Carrier)) (hf : ∀ x, f x = (N.chart x).val) :
     ∀ x, castStageMap hP.symm f x = (N'.chart x).val := by
   cases hP
   cases hQ
@@ -109,18 +109,18 @@ theorem translated_neck_chart
   exact (hf x).trans (cast_open_neck_chart _ N x).symm
 
 private theorem translated_event_crossing
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     (x : P.Carrier) (y : Q.Carrier) :
     (translateRetainedCoreEvent E c).toMetricCutCapEvent.RegularCrossing x y ↔
       E.toMetricCutCapEvent.RegularCrossing x y := Iff.rfl
 
 theorem translated_crossing_transport
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {E' : RetainedCoreEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a + c) (hs : s' = s + c)
     (hE : HEq E' (translateRetainedCoreEvent E c)) {δ : ℝ}
-    (f : C(neckBuffer δ, P.Carrier)) (g : C(neckBuffer δ, Q.Carrier))
+    (f : C(StaticCap.neckBuffer δ, P.Carrier)) (g : C(StaticCap.neckBuffer δ, Q.Carrier))
     (hf : ∀ x, E.toMetricCutCapEvent.RegularCrossing (f x) (g x)) :
     ∀ x, E'.toMetricCutCapEvent.RegularCrossing
       (castStageMap hP.symm f x) (castStageMap hQ.symm g x) := by
@@ -132,19 +132,19 @@ theorem translated_crossing_transport
   exact fun x => (translated_event_crossing E c _ _).mpr (hf x)
 
 theorem translated_metric_transport
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {E' : RetainedCoreEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a + c) (hs : s' = s + c)
     (hE : HEq E' (translateRetainedCoreEvent E c)) {δ : ℝ}
-    (f : C(neckBuffer δ, P.Carrier)) (t : ℝ) (x : neckBuffer δ)
-    (V W : TangentSpace NeckCylinderModel x) :
+    (f : C(StaticCap.neckBuffer δ, P.Carrier)) (t : ℝ) (x : StaticCap.neckBuffer δ)
+    (V W : TangentSpace StaticCap.NeckCylinderModel x) :
     (E'.incoming.flow.metric t).inner (castStageMap hP.symm f x)
-      (mfderiv NeckCylinderModel ThreeModel (castStageMap hP.symm f) x V)
-      (mfderiv NeckCylinderModel ThreeModel (castStageMap hP.symm f) x W) =
+      (mfderiv StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (castStageMap hP.symm f) x V)
+      (mfderiv StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (castStageMap hP.symm f) x W) =
     (E.incoming.flow.metric (t - c)).inner (f x)
-      (mfderiv NeckCylinderModel ThreeModel f x V)
-      (mfderiv NeckCylinderModel ThreeModel f x W) := by
+      (mfderiv StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f x V)
+      (mfderiv StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f x W) := by
   cases hP
   cases hQ
   cases ha
@@ -177,34 +177,34 @@ theorem translateCutoffParameters_eval (p : CutoffParameters) (c t : ℝ) (ht : 
     and_self]
 
 structure TerminalStaticPresentation
-    {P Q D₀ N₀ : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D₀ N₀)
-    (U : TopologicalSpace.Opens P.Carrier) (h : SmoothRiemannianMetric ThreeModel U)
-    (g : Q.Metric) (fixed : StaticCapScaffold) (D : ℝ) (m : ℕ) (ε : ℝ)
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀)
+    (U : TopologicalSpace.Opens P.Carrier) (h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U)
+    (g : Q.Metric) (fixed : StaticCap.StaticCapScaffold) (D : ℝ) (m : ℕ) (ε : ℝ)
     (b : {b : X.trace.tubes.Boundary //
       ∀ y, X.trace.tubes.coreBoundarySphere b y ∈ X.trace.retainedCore}) where
   delta : ℝ
   order : ℕ
-  neck : NormalizedNeck h delta order
-  witness : StaticCapWitness neck fixed D m ε
+  neck : StaticCap.NormalizedNeck h delta order
+  witness : StaticCap.StaticCapWitness neck fixed D m ε
   inclusion : C(witness.Output, Q.Carrier)
-  inclusion_smooth : IsSmoothEmbedding ThreeModel ThreeModel ∞ inclusion
+  inclusion_smooth : IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ inclusion
   inclusion_metric : ∀ x V W, witness.metric.inner x V W =
-    g.inner (inclusion x) (mfderiv ThreeModel ThreeModel inclusion x V)
-      (mfderiv ThreeModel ThreeModel inclusion x W)
+    g.inner (inclusion x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel inclusion x V)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel inclusion x W)
   cap_eq : ∀ x : Topology.Manifold.ThreeBall,
     X.trace.presentation (X.trace.capping.cap b.1 x) = Sum.inl (inclusion (witness.cap x))
-  attaching_eq : (witness.attaching : Sphere 2 → Sphere 2) = X.trace.capping.attaching b.1
-  retainedPoint : (x : neckRetainedCollar delta) →
+  attaching_eq : (witness.attaching : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) = X.trace.capping.attaching b.1
+  retainedPoint : (x : StaticCap.neckRetainedCollar delta) →
     {p : X.trace.tubes.core // p ∈ X.trace.retainedCore}
-  retained_point_eq : ∀ x : neckRetainedCollar delta, ∀ hx : x.1 ∈ neckBuffer delta,
+  retained_point_eq : ∀ x : StaticCap.neckRetainedCollar delta, ∀ hx : x.1 ∈ StaticCap.neckBuffer delta,
     (retainedPoint x).1.1 = (neck.chart ⟨x.1, hx⟩).1
   retained_eq : ∀ x,
     X.trace.presentation (X.trace.capping.coreInclusion (retainedPoint x).1) =
       Sum.inl (inclusion (witness.retained x))
 
 def TerminalStaticPresentation.ofPresented
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) :
     TerminalStaticPresentation E.transition E.incoming.terminalRegularOpen
       E.terminal.metric E.outputMetric fixed D m ε b where
@@ -222,8 +222,8 @@ def TerminalStaticPresentation.ofPresented
   retained_eq := S.retained_eq
 
 def TerminalStaticPresentation.toPresented
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : TerminalStaticPresentation E.transition E.incoming.terminalRegularOpen
       E.terminal.metric E.outputMetric fixed D m ε b) :
     E.PresentedStaticCap fixed D m ε b where
@@ -241,10 +241,10 @@ def TerminalStaticPresentation.toPresented
   retained_eq := S.retained_eq
 
 def TerminalStaticPresentation.castOpen
-    {P Q D₀ N₀ : OrientedThreeStage.{u}} {X : SmoothCutCapTransition P Q D₀ N₀}
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g : Q.Metric}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : {b : X.trace.tubes.Boundary //
       ∀ y, X.trace.tubes.coreBoundarySphere b y ∈ X.trace.retainedCore}}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) :
@@ -253,29 +253,29 @@ def TerminalStaticPresentation.castOpen
   exact S
 
 def TerminalStaticPresentation.Canonical
-    {P Q D₀ N₀ : OrientedThreeStage.{u}} {X : SmoothCutCapTransition P Q D₀ N₀}
-    {U : TopologicalSpace.Opens P.Carrier} {h : SmoothRiemannianMetric ThreeModel U}
-    {g : Q.Metric} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀}
+    {U : TopologicalSpace.Opens P.Carrier} {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U}
+    {g : Q.Metric} {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : {b : X.trace.tubes.Boundary //
       ∀ y, X.trace.tubes.coreBoundarySphere b y ∈ X.trace.retainedCore}}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) : Prop :=
   ∃ (x₀ : U) (δ : ℝ) (k : ℕ) (d : normalizedDatum h x₀ δ k)
-    (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+    (w : DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
       d fixed.collarLength fixed.collar_pos D m ε),
     metricScalarAt h x₀ = S.neck.scale ∧
-    (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+    (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
       S.neck.scale * g.inner ((S.inclusion.comp S.witness.window) x)
-        (mfderiv ThreeModel ThreeModel (S.inclusion.comp S.witness.window) x v)
-        (mfderiv ThreeModel ThreeModel (S.inclusion.comp S.witness.window) x z)) ∧
-    ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow D,
-      ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S.inclusion.comp S.witness.window) x v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S.inclusion.comp S.witness.window) x z)) ∧
+    ∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow D,
+      ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       (S.inclusion.comp S.witness.window) x = S.inclusion (S.witness.cap z)
 
 private theorem TerminalStaticPresentation.castOpen_canonical
-    {P Q D₀ N₀ : OrientedThreeStage.{u}} {X : SmoothCutCapTransition P Q D₀ N₀}
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g : Q.Metric}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : {b : X.trace.tubes.Boundary //
       ∀ y, X.trace.tubes.coreBoundarySphere b y ∈ X.trace.retainedCore}}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) (hS : S.Canonical) :
@@ -284,10 +284,10 @@ private theorem TerminalStaticPresentation.castOpen_canonical
   exact hS
 
 private theorem TerminalStaticPresentation.castOpen_geometry
-    {P Q D₀ N₀ : OrientedThreeStage.{u}} {X : SmoothCutCapTransition P Q D₀ N₀}
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g : Q.Metric}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : {b : X.trace.tubes.Boundary //
       ∀ y, X.trace.tubes.coreBoundarySphere b y ∈ X.trace.retainedCore}}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) :
@@ -308,21 +308,21 @@ private theorem TerminalStaticPresentation.castOpen_geometry
     HEq.rfl, HEq.rfl, rfl, rfl⟩
 
 private theorem TerminalStaticPresentation.toPresented_canonical
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : TerminalStaticPresentation E.transition E.incoming.terminalRegularOpen
       E.terminal.metric E.outputMetric fixed D m ε b) (hS : S.Canonical) :
     S.toPresented.hasCanonicalWindow := hS
 
 private theorem TerminalStaticPresentation.ofPresented_canonical
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow) :
     (TerminalStaticPresentation.ofPresented S).Canonical := hS
 
 def translatePresentedStaticCap
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b) :
     (translateRetainedCoreEvent E c).toMetricCutCapEvent.PresentedStaticCap fixed D m ε b :=
@@ -331,8 +331,8 @@ def translatePresentedStaticCap
       (translated_terminal_open E.incoming c).symm)
 
 theorem translatePresentedStaticCap_canonical
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b)
     (hS : S.hasCanonicalWindow) :
@@ -344,8 +344,8 @@ theorem translatePresentedStaticCap_canonical
   exact TerminalStaticPresentation.toPresented_canonical _ h2
 
 theorem translatePresentedStaticCap_geometry
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b) :
     (translatePresentedStaticCap E c S).delta = S.delta ∧
@@ -366,7 +366,7 @@ theorem translatePresentedStaticCap_geometry
   exact h
 
 private theorem append_core_event_old_heq
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -378,7 +378,7 @@ private theorem append_core_event_old_heq
   exact retainedCoreEvent_transport_heq _ _ _ _ _
 
 private theorem append_core_event_last_heq
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
@@ -427,8 +427,8 @@ def AffineEventPrefix.translateBackwardNeck
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)) (hc : 0 ≤ c)
     {i : Fin K.eventCount} {δ r : ℝ} {k : ℕ}
-    {N : NormalizedNeck (K.coreEvent i).terminal.metric δ k}
-    {N' : NormalizedNeck (J.coreEvent (A.eventIndex i)).terminal.metric δ k}
+    {N : StaticCap.NormalizedNeck (K.coreEvent i).terminal.metric δ k}
+    {N' : StaticCap.NormalizedNeck (J.coreEvent (A.eventIndex i)).terminal.metric δ k}
     (hneck : HEq N' N) (B : IncomingBackwardNeck K.toHistory i N r) :
     IncomingBackwardNeck J.toHistory (A.eventIndex i) N' r := by
   have hcount := A.count_eq
@@ -480,7 +480,7 @@ def AffineEventPrefix.translateBackwardNeck
     linarith
   let chart (j : Fin J.eventCount) (hj : j.val ≤ (A.eventIndex i).val)
       (ha : J.time (A.eventIndex i).succ - r ^ 2 < J.time j.succ) :
-      C(neckBuffer δ, (J.stage j.castSucc).Carrier) :=
+      C(StaticCap.neckBuffer δ, (J.stage j.castSucc).Carrier) :=
     castStageMap
       ((congrArg (fun l : Fin J.eventCount => J.stage l.castSucc)
         (index_old j hj ha)).symm.trans (A.stage_eq (old j hj ha).castSucc)).symm
@@ -647,7 +647,7 @@ protected theorem RawInitialPrefix.refl (H : RetainedCoreHistory.{u}) : RawIniti
 
 private theorem RawInitialPrefix.append
     {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
-    {Q : OrientedThreeStage.{u}} {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ}
     (hs : J.time (Fin.last J.eventCount) < s)
     (E : RetainedCoreEvent (J.stage (Fin.last J.eventCount)) Q
       (J.time (Fin.last J.eventCount)) s)
@@ -881,8 +881,8 @@ private theorem finite_history_concatenation_with_presentations
       change L.history.time (Fin.last L.history.eventCount) < K.horizon + c
       rw [L.time_eq]
       exact add_lt_add_of_lt_of_le ht (le_refl c)
-    rw [ObservedHistory.stageMetric_last_of_lt (h := hlast),
-      ObservedHistory.stageMetric_last_of_lt (h := ht)]
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hlast),
+      EventData.ObservedHistory.stageMetric_last_of_lt (h := ht)]
     exact (transport_closed_metric L.stage_eq.symm L.time_eq.symm rfl S₀ (t + c)).trans
       (heq_of_eq ((K.finalSlab ht).timeTranslate_metric_add c t))
   · have heq : L.history.horizon = K.horizon + c := by
@@ -893,8 +893,8 @@ private theorem finite_history_concatenation_with_presentations
     intro t
     have hlast : L.history.horizon ≤ L.history.time (Fin.last L.history.eventCount) := by
       rw [heq, L.time_eq, ht]
-    rw [ObservedHistory.stageMetric_last_of_le (H := L.history.toHistory) hlast,
-      ObservedHistory.stageMetric_last_of_le (H := K.toHistory) ht.ge]
+    rw [EventData.ObservedHistory.stageMetric_last_of_le (H := L.history.toHistory) hlast,
+      EventData.ObservedHistory.stageMetric_last_of_le (H := K.toHistory) ht.ge]
     exact L.metric_heq
 
 theorem finite_history_concatenation_with_affine_prefix
@@ -922,8 +922,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.CutoffFields (mk ofRecord t
 open DifferentialGeometry.RicciFlow.Surgery.Topology (transport_nominalRadius_heq)
 
 structure TerminalCutoffFields
-    {P Q D₀ N₀ : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D₀ N₀)
-    (U : TopologicalSpace.Opens P.Carrier) (h : SmoothRiemannianMetric ThreeModel U)
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀)
+    (U : TopologicalSpace.Opens P.Carrier) (h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U)
     (g : Q.Metric) (p : CutoffParameters) (s : ℝ) where
   nominalRadius : Nonempty X.trace.tubes.Index → ℝ
   nominal_pos : ∀ h, 0 < nominalRadius h
@@ -933,12 +933,12 @@ structure TerminalCutoffFields
   delta_le : ∀ α, delta α ≤ p.delta s
   order : X.trace.tubes.Index → ℕ
   order_lower : ∀ α, max (p.modelOrder + 6) (2 * ⌊(delta α)⁻¹⌋₊ + 4) ≤ order α
-  neck : ∀ α, NormalizedNeck h (delta α) (order α)
+  neck : ∀ α, StaticCap.NormalizedNeck h (delta α) (order α)
   scale_eq : ∀ α, (neck α).scale = ((nominalRadius ⟨α⟩) ^ 2)⁻¹
   buffer_disjoint : Pairwise fun α β => Disjoint (Set.range (neck α).chart) (Set.range (neck β).chart)
-  tube_eq : ∀ α, ∀ x : TubeDomain, ∀ hx : (x.1, x.2.1) ∈ neckBuffer (delta α),
+  tube_eq : ∀ α, ∀ x : DifferentialGeometry.Topology.ThreeManifold.TubeDomain, ∀ hx : (x.1, x.2.1) ∈ StaticCap.neckBuffer (delta α),
     X.trace.tubes.tube α x = ((neck α).chart ⟨(x.1, x.2.1), hx⟩).val
-  tube_in_buffer : ∀ α, ∀ x : TubeDomain, (x.1, x.2.1) ∈ neckBuffer (delta α)
+  tube_in_buffer : ∀ α, ∀ x : DifferentialGeometry.Topology.ThreeManifold.TubeDomain, (x.1, x.2.1) ∈ StaticCap.neckBuffer (delta α)
   retained_terminal : ∀ x ∈ X.trace.retainedCore, x.1 ∈ U
   protected_interior : ∀ x : U,
     metricScalarAt h x ≤ ((p.protectedRadius s) ^ 2)⁻¹ →
@@ -961,20 +961,20 @@ structure TerminalCutoffFields
   recenter_delta : ∀ b, (static b).delta = p.recenterConstant * delta b.1.1
   recenter_scale_comparison : ∀ b,
     |(static b).neck.scale / (neck b.1.1).scale - 1| ≤ p.recenterConstant * delta b.1.1
-  recenter_chart : ∀ b, ∀ x : neckBuffer (static b).delta,
-    ∀ hx : (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ neckBuffer (delta b.1.1),
+  recenter_chart : ∀ b, ∀ x : StaticCap.neckBuffer (static b).delta,
+    ∀ hx : (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ StaticCap.neckBuffer (delta b.1.1),
       (static b).neck.chart x = (neck b.1.1).chart
         ⟨(x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)), hx⟩
-  recenter_in_buffer : ∀ b, ∀ x : neckBuffer (static b).delta,
-    (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ neckBuffer (delta b.1.1)
+  recenter_in_buffer : ∀ b, ∀ x : StaticCap.neckBuffer (static b).delta,
+    (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ StaticCap.neckBuffer (delta b.1.1)
   curvature_preserving : ∀ a : ℝ, 0 < a → (∀ x : U, InFixedHamiltonIveyRegion h a x) →
     ∀ x : Q.Carrier, InFixedHamiltonIveyRegion g a x
   scalar_preserving : ∀ L : ℝ, L ≤ 0 → (∀ x : U, L ≤ metricScalarAt h x) →
     ∀ x : Q.Carrier, L ≤ metricScalarAt g x
 
 def TerminalCutoffFields.staticOf
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : RetainedCoreEvent P Q a s}
-    {F : {δ : ℝ} → {k : ℕ} → NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : RetainedCoreEvent P Q a s}
+    {F : {δ : ℝ} → {k : ℕ} → StaticCap.NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
     {p : CutoffParameters} (R : CutoffFields E.toMetricCutCapEvent F p)
     (b : E.toMetricCutCapEvent.RetainedBoundaryIndex) :
     TerminalStaticPresentation E.transition E.incoming.terminalRegularOpen E.terminal.metric
@@ -982,8 +982,8 @@ def TerminalCutoffFields.staticOf
   TerminalStaticPresentation.ofPresented (CutoffFields.static R b)
 
 theorem TerminalCutoffFields.protected_interior_of
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : RetainedCoreEvent P Q a s}
-    {F : {δ : ℝ} → {k : ℕ} → NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : RetainedCoreEvent P Q a s}
+    {F : {δ : ℝ} → {k : ℕ} → StaticCap.NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
     {p : CutoffParameters} (R : CutoffFields E.toMetricCutCapEvent F p) :
     ∀ x : E.incoming.terminalRegularOpen,
       metricScalarAt E.terminal.metric x ≤ ((p.protectedRadius s) ^ 2)⁻¹ →
@@ -993,8 +993,8 @@ theorem TerminalCutoffFields.protected_interior_of
   exact h
 
 theorem TerminalCutoffFields.retained_meets_protected_of
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : RetainedCoreEvent P Q a s}
-    {F : {δ : ℝ} → {k : ℕ} → NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : RetainedCoreEvent P Q a s}
+    {F : {δ : ℝ} → {k : ℕ} → StaticCap.NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
     {p : CutoffParameters} (R : CutoffFields E.toMetricCutCapEvent F p) :
     ∀ c : ConnectedComponents E.transition.trace.tubes.core,
       (∃ x : E.transition.trace.tubes.core,
@@ -1005,8 +1005,8 @@ theorem TerminalCutoffFields.retained_meets_protected_of
   CutoffFields.retained_meets_protected R
 
 def TerminalCutoffFields.ofCutoffFields
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : RetainedCoreEvent P Q a s}
-    {F : {δ : ℝ} → {k : ℕ} → NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : RetainedCoreEvent P Q a s}
+    {F : {δ : ℝ} → {k : ℕ} → StaticCap.NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
     {p : CutoffParameters} (R : CutoffFields E.toMetricCutCapEvent F p) :
     TerminalCutoffFields E.transition E.incoming.terminalRegularOpen E.terminal.metric
       E.outputMetric p s where
@@ -1039,9 +1039,9 @@ def TerminalCutoffFields.ofCutoffFields
   scalar_preserving := fun L hL hx => CutoffFields.scalar_preserving R L hL hx
 
 def TerminalCutoffFields.castOpen
-    {P Q D₀ N₀ : OrientedThreeStage.{u}} {X : SmoothCutCapTransition P Q D₀ N₀}
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g : Q.Metric}
     {p : CutoffParameters} {s : ℝ} (R : TerminalCutoffFields X U h g p s) :
     TerminalCutoffFields X V (hUV ▸ h) g p s where
   nominalRadius := R.nominalRadius
@@ -1073,9 +1073,9 @@ def TerminalCutoffFields.castOpen
   scalar_preserving := by cases hUV; exact R.scalar_preserving
 
 theorem TerminalCutoffFields.castOpen_fields
-    {P Q D₀ N₀ : OrientedThreeStage.{u}} {X : SmoothCutCapTransition P Q D₀ N₀}
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g : Q.Metric}
     {p : CutoffParameters} {s : ℝ} (R : TerminalCutoffFields X U h g p s) :
     (R.castOpen hUV).nominalRadius = R.nominalRadius ∧
     (R.castOpen hUV).delta = R.delta ∧ (R.castOpen hUV).order = R.order ∧
@@ -1085,23 +1085,23 @@ theorem TerminalCutoffFields.castOpen_fields
   exact ⟨rfl, rfl, rfl, HEq.rfl, fun _ => rfl⟩
 
 theorem TerminalCutoffFields.castOpen_neck_heq
-    {P Q D₀ N₀ : OrientedThreeStage.{u}} {X : SmoothCutCapTransition P Q D₀ N₀}
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g : Q.Metric}
     {p : CutoffParameters} {s : ℝ} (R : TerminalCutoffFields X U h g p s)
     (α : X.trace.tubes.Index) : HEq ((R.castOpen hUV).neck α) (R.neck α) := by
   cases hUV
   exact HEq.rfl
 
 def translateCutoffFields
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s)
     (c : ℝ) (hc : 0 ≤ c) (hs : 0 ≤ s)
-    {F : {δ : ℝ} → {k : ℕ} → NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
+    {F : {δ : ℝ} → {k : ℕ} → StaticCap.NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
     {F' : {δ : ℝ} → {k : ℕ} →
-      NormalizedNeck (translateRetainedCoreEvent E c).terminal.metric δ k → ℝ → Type u}
+      StaticCap.NormalizedNeck (translateRetainedCoreEvent E c).terminal.metric δ k → ℝ → Type u}
     (hF : ∀ {δ r : ℝ} {k : ℕ}
-      {N : NormalizedNeck E.terminal.metric δ k}
-      {N' : NormalizedNeck (translateRetainedCoreEvent E c).terminal.metric δ k},
+      {N : StaticCap.NormalizedNeck E.terminal.metric δ k}
+      {N' : StaticCap.NormalizedNeck (translateRetainedCoreEvent E c).terminal.metric δ k},
       HEq N' N → F N r → F' N' r)
     {p : CutoffParameters} (R : CutoffFields E.toMetricCutCapEvent F p) :
     CutoffFields (translateRetainedCoreEvent E c).toMetricCutCapEvent F'
@@ -1165,7 +1165,7 @@ def translateCutoffFields
     exact ⟨x, hx, h1, by rw [hp]; exact h2⟩
 
 theorem metricCutCapEvent_heq_of_retainedCoreEvent_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'}
     (hE : HEq E E') : HEq E.toMetricCutCapEvent E'.toMetricCutCapEvent := by
@@ -1180,9 +1180,9 @@ def AffineEventPrefix.tailBackwardFamily
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)) (i : Fin K.eventCount)
     {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck (translateRetainedCoreEvent (K.coreEvent i) c).terminal.metric δ k)
+    (N : StaticCap.NormalizedNeck (translateRetainedCoreEvent (K.coreEvent i) c).terminal.metric δ k)
     (r : ℝ) : Type u :=
-  (N' : NormalizedNeck (J.coreEvent (A.eventIndex i)).terminal.metric δ k) →
+  (N' : StaticCap.NormalizedNeck (J.coreEvent (A.eventIndex i)).terminal.metric δ k) →
     HEq N' N → IncomingBackwardNeck J.toHistory (A.eventIndex i) N' r
 
 def AffineEventPrefix.translateRecord
@@ -1192,7 +1192,7 @@ def AffineEventPrefix.translateRecord
     (R : GeometricCutoffRecord K.toHistory i p) :
     GeometricCutoffRecord J.toHistory (A.eventIndex i) (translateCutoffParameters p c) :=
   let R' := translateCutoffFields (K.coreEvent i) c hc
-    (ObservedHistory.time_nonneg K.toHistory i.succ)
+    (EventData.ObservedHistory.time_nonneg K.toHistory i.succ)
     (F' := A.tailBackwardFamily i)
     (fun hN B _ hN' => A.translateBackwardNeck hc (hN'.trans hN) B)
     (CutoffFields.ofRecord R)
@@ -1256,7 +1256,7 @@ theorem AffineEventPrefix.translateRecord_canonical
     (R : GeometricCutoffRecord K.toHistory i p)
     (hR : ∀ b, (R.static b).hasCanonicalWindow) :
     ∀ b, ((A.translateRecord hc R).static b).hasCanonicalWindow := by
-  exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+  exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
     (A.stage_eq i.castSucc) (A.stage_eq i.succ)
     (A.time_eq i.castSucc) (A.time_eq i.succ)
     (metricCutCapEvent_heq_of_retainedCoreEvent_heq
@@ -1308,7 +1308,7 @@ theorem RawInitialPrefix.transportRecord_canonical
     (R : GeometricCutoffRecord H.toHistory i p)
     (hR : ∀ b, (R.static b).hasCanonicalWindow) :
     ∀ b, ((I.transportRecord R).static b).hasCanonicalWindow := by
-  exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+  exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
     (I.stage_eq i.castSucc) (I.stage_eq i.succ)
     (I.time_eq i.castSucc) (I.time_eq i.succ)
     (metricCutCapEvent_heq_of_retainedCoreEvent_heq
@@ -1383,7 +1383,7 @@ theorem finite_history_concatenation_with_cutoff_records_and_raw_prefix
   let c := H.time (Fin.last H.eventCount)
   let pT := translateCutoffParameters pK c
   let q := pH.spliceAfter pT H.horizon
-  have hc : 0 ≤ c := ObservedHistory.time_nonneg H.toHistory (Fin.last H.eventCount)
+  have hc : 0 ≤ c := EventData.ObservedHistory.time_nonneg H.toHistory (Fin.last H.eventCount)
   obtain ⟨J, ⟨A⟩, ⟨I⟩, hp, hhor, hJ, hmetric⟩ :=
     finite_history_concatenation_with_presentations H K hH hK hs hm hB
   have hcount := A.count_eq
@@ -1407,14 +1407,14 @@ theorem finite_history_concatenation_with_cutoff_records_and_raw_prefix
   have hTail (i : Fin K.eventCount) : records (A.eventIndex i) = Rtail i :=
     Fin.addCases_right i
   have hOldWin (i : Fin H.eventCount) : ∀ b, ((Rold i).static b).hasCanonicalWindow := by
-    exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+    exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
       rfl rfl rfl rfl HEq.rfl rfl rfl rfl rfl
       (I.transportRecord (old i)).static (Rold i).static
       ((I.transportRecord (old i)).spliceAfterParametersOfLE_preserves
         (q := pT) (hOldTime i)).2.2.2.2
       (I.transportRecord_canonical (old i) (hold i))
   have hTailWin (i : Fin K.eventCount) : ∀ b, ((Rtail i).static b).hasCanonicalWindow := by
-    exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+    exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
       rfl rfl rfl rfl HEq.rfl hstatic.1.symm hstatic.2.1.symm
       hstatic.2.2.1.symm hstatic.2.2.2.1.symm
       (A.translateRecord hc (tail i)).static (Rtail i).static

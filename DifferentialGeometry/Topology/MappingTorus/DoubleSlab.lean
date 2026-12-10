@@ -10,9 +10,9 @@ noncomputable section
 open Set Function
 open scoped Topology
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.MappingTorus
 
-namespace DoubleSlab
+
 
 abbrev Cylinder (X : Type*) := X × Set.Icc (0 : ℝ) 1
 
@@ -230,5 +230,5 @@ theorem exists_homeomorph_mappingTorus {X : Type*} [TopologicalSpace X] (f : X �
     Nonempty (Space f ≃ₜ MappingTorus f) :=
   ⟨homeomorphMappingTorus f⟩
 
-end DoubleSlab
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.MappingTorus

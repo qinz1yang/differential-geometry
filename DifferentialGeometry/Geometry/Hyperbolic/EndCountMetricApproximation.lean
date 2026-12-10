@@ -14,8 +14,8 @@ namespace DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeHyperbolicModel
 
 universe u v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem endCount_form
     (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) {η : ℝ} (hη : 0 < η) :
     letI : TopologicalSpace.MetrizableSpace H.Carrier := Manifold.metrizableSpace (𝓡 3) H.Carrier
@@ -23,7 +23,7 @@ theorem endCount_form
     letI : MetricSpace H.Carrier := MetricSpace.ofT0PseudoMetricSpace H.Carrier
     ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
       ∀ (H' : FiniteVolumeHyperbolicModel.{v}),
-        Geometry.Topology.endCount H.Carrier ≤ Geometry.Topology.endCount H'.Carrier →
+        DifferentialGeometry.Topology.Ends.endCount H.Carrier ≤ DifferentialGeometry.Topology.Ends.endCount H'.Carrier →
         ∀ (Ω : Set H.Carrier) (f : Ω → H'.Carrier),
           isMetricApproximationOnBall f H.metric H'.metric o ξ⁻¹ (n + 1) ξ →
           letI : TopologicalSpace.MetrizableSpace H'.Carrier :=

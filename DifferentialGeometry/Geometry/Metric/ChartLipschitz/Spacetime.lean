@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ChartLipschitz
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -57,8 +57,8 @@ private theorem locallyLipschitz_of_riemannian_ball_bounds
   · rintro ⟨x, t⟩
     exact (hab (t.2.1.trans t.2.2)).elim
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem locallyLipschitzOn_comp_extChartAt_symm_of_spacetime_bounds
     (g : SmoothRiemannianMetric I M) (p : M)
     {a b : ℝ} (hab : a ≤ b) (ell : M × Icc a b → ℝ)
@@ -84,4 +84,4 @@ theorem locallyLipschitzOn_comp_extChartAt_symm_of_spacetime_bounds
     ((LipschitzWith.projIcc hab).comp LipschitzWith.prod_fst).locallyLipschitz.locallyLipschitzOn
   exact he.locallyLipschitzOn.comp (hs.prodMk ht) (mapsTo_univ _ _)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ChartLipschitz

@@ -13,9 +13,9 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -62,14 +62,14 @@ theorem sectionalCurvature_roundCylinder_radial (q : S2 × ℝ) (v : TangentSpac
   have haxis : (gC).inner q (cylinderAxis q) (cylinderAxis q) = 1 :=
     cylinderMetric_axis_unit gS2 q
   have horth : (gC).inner q (cylinderAxis q) v = 0 := (axis_inner q v).trans hvz
-  erw [sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal _ _ _ _ haxis hv horth,
+  erw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal _ _ _ _ haxis hv horth,
     eq_inner_riem, roundCylinderMetric, riemannOp_cylinderAxis_left, map_zero]
 
 theorem sectionalCurvature_roundCylinder_tangential (q : S2 × ℝ) (u v : TangentSpace ConformalCylinder.CylinderModel q)
     (hu : (gC).inner q u u = 1) (hv : (gC).inner q v v = 1) (huv : (gC).inner q u v = 0)
     (huz : u.2 = 0) (hvz : v.2 = 0) :
     sectionalCurvature gC q u v = 1 / 2 := by
-  erw [sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal _ _ _ _ hu hv huv,
+  erw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal _ _ _ _ hu hv huv,
     metricRm04_tangential q u v huz hvz, hu, hv, huv]
   norm_num
 

@@ -9,19 +9,18 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (lowerAllUpperIndices modelInnerAt modelInnerAt_apply
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (lowerAllUpperIndices modelInnerAt modelInnerAt_apply
   tensorInnerPointwise tensorInnerPointwise_add_left tensorInnerPointwise_add_right
   tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right
   tensorInnerPointwise_symm tensorInnerPointwise_zero_right)
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
@@ -29,13 +28,12 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.TensorRSNabla
-    DifferentialGeometry.TensorMetricLowering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -237,7 +235,7 @@ omit [I.Boundaryless] [BoundarylessManifold I M] in
 def dirichletVFMixed
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) (b : M) :
     TangentSpace I b :=
-  metricSharp (I := I) g b (dirichletFormRS (I := I) (M := M) g r s T v b)
+  DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g b (dirichletFormRS (I := I) (M := M) g r s T v b)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -248,7 +246,7 @@ lemma inner_dirichletVFMixed
     g.inner b (dirichletVFMixed (I := I) (M := M) g r s T v b) X =
       dirichletFormRS (I := I) (M := M) g r s T v b X := by
   rw [dirichletVFMixed]
-  exact inner_metricSharp (I := I) g b (dirichletFormRS (I := I) (M := M) g r s T v b) X
+  exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g b (dirichletFormRS (I := I) (M := M) g r s T v b) X
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -258,46 +256,46 @@ private lemma dirichletFormRS_chartBasis_component_contMDiffOn
     (j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M => dirichletFormRS (I := I) (M := M) g r s T v b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
       (chartAt H α).source := by
   have hcov_section : ContMDiffOn I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun b : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun y : M => TensorRSSpace r s I y) b
         (tensorCovDerivAt (I := I) (M := M) g r s T b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    tensorCovDeriv_chartBasis_contMDiffOn (I := I) (M := M) g r s T α j
+    Spectral.Tensor.Variational.tensorCovDeriv_chartBasis_contMDiffOn (I := I) (M := M) g r s T α j
   have hcov_lowered : ContMDiffOn I 𝓘(ℝ, Tensor0SModel (r + s) ℝ E) ∞
       (fun b : M => loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel
           (tensorCovDerivAt (I := I) (M := M) g r s T b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    TensorMetricLowering.contMDiffOn_loweredCompose_of_section_contMDiffOn
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose_of_section_contMDiffOn
       (I := I) (M := M) g r s
       (fun b : M => tensorCovDerivAt (I := I) (M := M) g r s T b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) α hcov_section
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) α hcov_section
   have hv_lowered : ContMDiffOn I 𝓘(ℝ, Tensor0SModel (r + s) ℝ E) ∞
       (fun b : M => loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel (v.toSection b)))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    TensorMetricLowering.contMDiffOn_loweredCompose (I := I) (M := M) g r s v.toSection α
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose (I := I) (M := M) g r s v.toSection α
   have hinner : ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
         tensorInnerPointwise (I := I) (M := M) g r s b
           (TensorRSSpace.toModel
             (tensorCovDerivAt (I := I) (M := M) g r s T b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)))
           (TensorRSSpace.toModel (v.toSection b)))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Tensor.TensorRSRiemannian.chartLocal_contMDiff_inner_of_smooth_sections
+    DifferentialGeometry.Tensor.chartLocal_contMDiff_inner_of_smooth_sections
       (I := I) (M := M) g r s
       (fun b : M => tensorCovDerivAt (I := I) (M := M) g r s T b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
       (fun b : M => v.toSection b) α hcov_lowered hv_lowered
   have hbase_eq : (trivializationAt E (TangentSpace I) α).baseSet =
       (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source
+    DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source
       (I := I) α
   rw [hbase_eq] at hinner
   refine hinner.congr ?_
@@ -373,7 +371,7 @@ private lemma divergence_dirichletVFRS_summand_eq
     rw [hZ_def, dirichletVFSectionRS_apply, inner_dirichletVFMixed, dirichletFormRS_apply,
       tensorInnerScalar_apply, covDerivAlongVFSectionRS_apply]
     rfl
-  have hprod : tangentSectionAction (I := I) B
+  have hprod : DirectionalDerivative.tangentSectionAction (I := I) B
         (fun y : M => g.inner y (Z y) (B y)) b =
       tensorInnerPointwise (I := I) (M := M) g r s b
           (TensorRSSpace.toModel
@@ -417,7 +415,7 @@ private lemma divergence_dirichletVFRS_summand_eq
         ((leviCivitaConnection (I := I) g).toFun (fun y : M => Z y) b
           ((B : ∀ y, TangentSpace I y) b))
         ((B : ∀ y, TangentSpace I y) b) =
-      tangentSectionAction (I := I) B (fun y : M => g.inner y (Z y) (B y)) b
+      DirectionalDerivative.tangentSectionAction (I := I) B (fun y : M => g.inner y (Z y) (B y)) b
         - g.inner b (Z b)
           ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := by
@@ -452,7 +450,7 @@ omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private lemma tensorCovDerivPointwiseInnerRS_eq_smoothOrthoFrame_diag
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) (b : M) :
-    tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v b =
+    Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v b =
       ∑ i : Fin (Module.finrank ℝ E),
         tensorInnerPointwise (I := I) (M := M) g r s b
           (TensorRSSpace.toModel
@@ -521,7 +519,7 @@ private lemma tensorCovDerivPointwiseInnerRS_eq_smoothOrthoFrame_diag
       (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply,
       (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply]
     exact hB_orth i j
-  rw [tensorCovDerivPointwiseInner_eq_orthoFrame_diag_sum
+  rw [Spectral.Tensor.Variational.tensorCovDerivPointwiseInner_eq_orthoFrame_diag_sum
     (I := I) (M := M) g r s T v b frame hframe_orth]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [hframe_eq i, tangentSpaceModelContinuousLinearEquiv_apply]
@@ -533,7 +531,7 @@ lemma divergence_dirichletVFMixed_eq
     (hint : LoweringIntertwinerRS (I := I) (M := M) g r s)
     (T v : SmoothCcTensor g r s) (b : M) :
     divergenceG (I := I) g (dirichletVFSectionRS (I := I) (M := M) g r s T v) b =
-      tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v b
+      Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v b
         + tensorInnerPointwise (I := I) (M := M) g r s b
             (TensorRSSpace.toModel
               (rawTensorConnLap (I := I) g r s (fun y : M => T.toSection y) b))
@@ -570,7 +568,7 @@ lemma divergence_dirichletVFMixed_eq
                 (smoothOrthoFrame (I := I) g b i) (smoothOrthoFrame (I := I) g b i)
                 (fun y : M => T.toSection y) b) from by
       refine Finset.sum_congr rfl (fun i _ => ?_); rw [one_smul]]
-    rw [tensorInnerPointwise_sum_left (I := I) (M := M) g r s b Finset.univ _ _ _]
+    rw [Spectral.Tensor.Variational.tensorInnerPointwise_sum_left (I := I) (M := M) g r s b Finset.univ _ _ _]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [one_mul]
   · exact map_sum (tensorRSSpaceContinuousLinearEquiv (I := I) r s b)
@@ -584,11 +582,11 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs_of_
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (hint : LoweringIntertwinerRS (I := I) (M := M) g r s)
     (T v : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r (s + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r (s + 1)
         (covGrad (I := I) (M := M) g r s T).toFun
         (covGrad (I := I) (M := M) g r s v).toFun =
-      - tensorL2Inner (I := I) (M := M) g r s
-          (rawTensorConnLapSmooth (I := I) g r s T).toFun v.toFun := by
+      - Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T).toFun v.toFun := by
   classical
   set μ := riemannianVolumeMeasure (I := I) (M := M) g with hμ_def
   set Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
@@ -608,9 +606,9 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs_of_
       rw [hvb, tensorInnerPointwise_zero_right]
     linarith
   have hdiv_zero : ∫ b, divergenceG (I := I) g Z b ∂μ = 0 :=
-    integral_divergence_eq_zero_of_hasCompactSupport (I := I) g Z hZ_cs
+    Integration.DivergenceTheorem.Global.integral_divergence_eq_zero_of_hasCompactSupport (I := I) g Z hZ_cs
   have hpt : ∀ b : M, divergenceG (I := I) g Z b =
-      tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v b
+      Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v b
         + tensorInnerPointwise (I := I) (M := M) g r s b
             (TensorRSSpace.toModel
               (rawTensorConnLap (I := I) g r s (fun y : M => T.toSection y) b))
@@ -620,39 +618,39 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs_of_
     exact divergence_dirichletVFMixed_eq (I := I) (M := M) g r s hint T v b
   rw [integral_congr_ae (Filter.Eventually.of_forall hpt)] at hdiv_zero
   have hcross_int : Integrable
-      (fun b : M => tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v b) μ :=
-    tensorCovDerivPointwiseInner_integrable (I := I) (M := M) g r s T v
+      (fun b : M => Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v b) μ :=
+    Spectral.Tensor.Variational.tensorCovDerivPointwiseInner_integrable (I := I) (M := M) g r s T v
   have hsecond_int : Integrable
       (fun b : M => tensorInnerPointwise (I := I) (M := M) g r s b
           (TensorRSSpace.toModel
             (rawTensorConnLap (I := I) g r s (fun y : M => T.toSection y) b))
           (TensorRSSpace.toModel (v.toSection b))) μ := by
-    simpa only [SmoothCcTensor.toFun_apply, rawTensorConnLapSmooth_toSection_apply] using
-      (rawTensorConnLapSmooth (I := I) g r s T).integrable_inner_cross v
+    simpa only [SmoothCcTensor.toFun_apply, DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply] using
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T).integrable_inner_cross v
   rw [integral_add hcross_int hsecond_int] at hdiv_zero
   rw [tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner
     (I := I) (M := M) g r s T v, ← hμ_def]
-  rw [show tensorL2Inner (I := I) (M := M) g r s
-        (rawTensorConnLapSmooth (I := I) g r s T).toFun v.toFun =
+  rw [show Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T).toFun v.toFun =
       ∫ b, tensorInnerPointwise (I := I) (M := M) g r s b
           (TensorRSSpace.toModel
             (rawTensorConnLap (I := I) g r s (fun y : M => T.toSection y) b))
           (TensorRSSpace.toModel (v.toSection b)) ∂μ from ?_]
   · linarith [hdiv_zero]
-  · unfold tensorL2Inner
+  · unfold Integration.L2.Pairing.tensorL2Inner
     rw [← hμ_def]
     refine integral_congr_ae (Filter.Eventually.of_forall (fun b => ?_))
-    simp only [SmoothCcTensor.toFun_apply, rawTensorConnLapSmooth_toSection_apply]
+    simp only [SmoothCcTensor.toFun_apply, DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]
 
 omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T v : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r (s + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r (s + 1)
         (covGrad (I := I) (M := M) g r s T).toFun
         (covGrad (I := I) (M := M) g r s v).toFun =
-      - tensorL2Inner (I := I) (M := M) g r s
-          (rawTensorConnLapSmooth (I := I) g r s T).toFun v.toFun :=
+      - Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T).toFun v.toFun :=
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs_of_intertwiner
     (I := I) (M := M) g r s (loweringIntertwinerRS_holds (I := I) (M := M) g r s) T v
 
@@ -661,58 +659,58 @@ theorem integral_weighted_rawTensorConnLapSmooth_eq_neg_covDeriv
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ρ : C^∞⟮I, M; ℝ⟯) (T v : SmoothCcTensor g r s) :
     (∫ x, ρ x * tensorInnerPointwise (I := I) g r s x
-      ((rawTensorConnLapSmooth (I := I) g r s T).toFun x) (v.toFun x)
+      ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T).toFun x) (v.toFun x)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      -(∫ x, ρ x * tensorCovDerivPointwiseInner (I := I) g r s T v x
+      -(∫ x, ρ x * Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T v x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) -
-      ∫ x, tensorCovDerivCrossLeft (I := I) g r s ρ T v x
+      ∫ x, Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s ρ T v x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let vρ := scalarSmul (I := I) g r s ρ v
-  have hsplit : ∀ x, tensorCovDerivPointwiseInner (I := I) g r s T vρ x =
-      ρ x * tensorCovDerivPointwiseInner (I := I) g r s T v x +
-        tensorCovDerivCrossLeft (I := I) g r s ρ T v x := by
+  let vρ := Spectral.Tensor.CovGrad.Product.scalarSmul (I := I) g r s ρ v
+  have hsplit : ∀ x, Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T vρ x =
+      ρ x * Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T v x +
+        Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s ρ T v x := by
     intro x
-    rw [tensorCovDerivPointwiseInner_def, tensorCovDerivCrossLeft_def,
-      tensorCovDerivPointwiseInner_def, Finset.mul_sum, ← Finset.sum_add_distrib]
+    rw [Spectral.Tensor.Variational.tensorCovDerivPointwiseInner_def, Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft_def,
+      Spectral.Tensor.Variational.tensorCovDerivPointwiseInner_def, Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [show vρ = scalarSmul (I := I) g r s ρ v from rfl,
-      tensorCovDerivAt_scalarSmul]
+    rw [show vρ = Spectral.Tensor.CovGrad.Product.scalarSmul (I := I) g r s ρ v from rfl,
+      Spectral.Tensor.CovGrad.Product.tensorCovDerivAt_scalarSmul]
     simp only [TensorRSSpace.toModel_add, TensorRSSpace.toModel_smul,
       tensorInnerPointwise_add_right, tensorInnerPointwise_smul_right]
     change _ = _ + _ * (_ * tensorInnerPointwise (I := I) g r s x _
       (TensorRSSpace.toModel (v.toSection x)))
     ring
   have hcross_int : Integrable
-      (tensorCovDerivCrossLeft (I := I) g r s ρ T v) μ := by
+      (Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s ρ T v) μ := by
     have hpair := (covGrad (I := I) g r s T).integrable_inner_cross
-      (prependCovGradSlot (I := I) g r s ρ v)
+      (Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot (I := I) g r s ρ v)
     refine hpair.congr (Filter.Eventually.of_forall (fun x => ?_))
-    exact (tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad
+    exact (Spectral.Tensor.CovGrad.Bridge.tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad
       (I := I) g r s ρ T v x).symm
   have hweighted_int : Integrable
-      (fun x => ρ x * tensorCovDerivPointwiseInner (I := I) g r s T v x) μ := by
-    have hsub := (tensorCovDerivPointwiseInner_integrable
+      (fun x => ρ x * Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T v x) μ := by
+    have hsub := (Spectral.Tensor.Variational.tensorCovDerivPointwiseInner_integrable
       (I := I) g r s T vρ).sub hcross_int
     refine hsub.congr (Filter.Eventually.of_forall (fun x => ?_))
-    change tensorCovDerivPointwiseInner (I := I) g r s T vρ x -
-      tensorCovDerivCrossLeft (I := I) g r s ρ T v x = _
+    change Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T vρ x -
+      Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s ρ T v x = _
     rw [hsplit]
     ring
   have hgreen := tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
     (I := I) g r s T vρ
   rw [tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner,
-    tensorL2Inner] at hgreen
+    Integration.L2.Pairing.tensorL2Inner] at hgreen
   have hpull : ∀ x, tensorInnerPointwise (I := I) g r s x
-      ((rawTensorConnLapSmooth (I := I) g r s T).toFun x) (vρ.toFun x) =
+      ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T).toFun x) (vρ.toFun x) =
       ρ x * tensorInnerPointwise (I := I) g r s x
-        ((rawTensorConnLapSmooth (I := I) g r s T).toFun x) (v.toFun x) := by
+        ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T).toFun x) (v.toFun x) := by
     intro x
-    rw [show vρ = scalarSmul (I := I) g r s ρ v from rfl,
-      scalarSmul_toFun_apply, tensorInnerPointwise_smul_right]
+    rw [show vρ = Spectral.Tensor.CovGrad.Product.scalarSmul (I := I) g r s ρ v from rfl,
+      Spectral.Tensor.CovGrad.Product.scalarSmul_toFun_apply, tensorInnerPointwise_smul_right]
   rw [integral_congr_ae (Filter.Eventually.of_forall hsplit),
     integral_add hweighted_int hcross_int,
     integral_congr_ae (Filter.Eventually.of_forall hpull)] at hgreen
@@ -723,17 +721,17 @@ theorem integral_sq_weighted_rawTensorConnLapSmooth_eq_neg_covDeriv
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (χ : C^∞⟮I, M; ℝ⟯) (T : SmoothCcTensor g r s) :
     (∫ x, χ x ^ 2 * tensorInnerPointwise (I := I) g r s x
-      ((rawTensorConnLapSmooth (I := I) g r s T).toFun x) (T.toFun x)
+      ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T).toFun x) (T.toFun x)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      -(∫ x, χ x ^ 2 * tensorCovDerivPointwiseInner (I := I) g r s T T x
+      -(∫ x, χ x ^ 2 * Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T T x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) -
-      2 * ∫ x, χ x * tensorCovDerivCrossLeft (I := I) g r s χ T T x
+      2 * ∫ x, χ x * Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s χ T T x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
-  have hcross : ∀ x, tensorCovDerivCrossLeft (I := I) g r s (χ * χ) T T x =
-      (2 * χ x) * tensorCovDerivCrossLeft (I := I) g r s χ T T x := by
+  have hcross : ∀ x, Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s (χ * χ) T T x =
+      (2 * χ x) * Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s χ T T x := by
     intro x
-    rw [tensorCovDerivCrossLeft_def, tensorCovDerivCrossLeft_def,
+    rw [Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft_def, Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft_def,
       Finset.mul_sum]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [Finset.mul_sum]
@@ -746,9 +744,9 @@ theorem integral_sq_weighted_rawTensorConnLapSmooth_eq_neg_covDeriv
     ring
   have hgreen := integral_weighted_rawTensorConnLapSmooth_eq_neg_covDeriv
     (I := I) g r s (χ * χ) T T
-  have hcross_integral : (∫ x, tensorCovDerivCrossLeft (I := I) g r s (χ * χ) T T x
+  have hcross_integral : (∫ x, Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s (χ * χ) T T x
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      2 * ∫ x, χ x * tensorCovDerivCrossLeft (I := I) g r s χ T T x
+      2 * ∫ x, χ x * Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s χ T T x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     rw [← integral_const_mul]
     refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
@@ -764,7 +762,7 @@ theorem integral_weighted_rawTensorConnLap_eq_neg_covDeriv_of_hasCompactSupport
     (T v : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
       (fun x : M => TensorRSSpace r s I x)⟯) :
     let cov := tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
-    let grad := fun S x => covGradBundleEquiv (I := I) (M := M) r s x (cov S x)
+    let grad := fun S x => Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x (cov S x)
     (∫ x, ρ x * tensorInnerPointwise (I := I) g r s x
       (TensorRSSpace.toModel (rawTensorConnLap (I := I) g r s T x))
       (TensorRSSpace.toModel (v x))
@@ -774,7 +772,7 @@ theorem integral_weighted_rawTensorConnLap_eq_neg_covDeriv_of_hasCompactSupport
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) -
       ∫ x, tensorInnerPointwise (I := I) g r (s + 1) x
         (TensorRSSpace.toModel (grad T x))
-        (TensorRSSpace.toModel (covGradBundleEquiv (I := I) (M := M) r s x
+        (TensorRSSpace.toModel (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
           ((mvfderiv (I := I) (ρ : M → ℝ) x).smulRight (v x))))
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
@@ -801,7 +799,7 @@ theorem integral_weighted_rawTensorConnLap_eq_neg_covDeriv_of_hasCompactSupport
       (Sc.contMDiff.mdifferentiableAt (by simp))
       (S.contMDiff.mdifferentiableAt (by simp))
   have hlap : ∀ x, ρ x * tensorInnerPointwise (I := I) g r s x
-      ((rawTensorConnLapSmooth (I := I) g r s T₀).toFun x) (v₀.toFun x) =
+      ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀).toFun x) (v₀.toFun x) =
       ρ x * tensorInnerPointwise (I := I) g r s x
         (TensorRSSpace.toModel (rawTensorConnLap (I := I) g r s T x))
         (TensorRSSpace.toModel (v x)) := by
@@ -809,32 +807,32 @@ theorem integral_weighted_rawTensorConnLap_eq_neg_covDeriv_of_hasCompactSupport
     by_cases hx : x ∈ tsupport (ρ : M → ℝ)
     · have hT := (nhds_le_nhdsSet hx) hTeq
       have hv : ∀ᶠ y in 𝓝 x, vc y = v y := (nhds_le_nhdsSet hx) hveq
-      simp only [SmoothCcTensor.toFun_apply, rawTensorConnLapSmooth_toSection_apply]
+      simp only [SmoothCcTensor.toFun_apply, DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]
       rw [rawTensorConnLap_congr_of_eventuallyEq (I := I) g r s Tc T hT]
       rw [show v₀.toSection x = v x from hv.self_of_nhds]
     · simp [image_eq_zero_of_notMem_tsupport hx]
-  have hgrad : ∀ x, ρ x * tensorCovDerivPointwiseInner (I := I) g r s T₀ v₀ x =
+  have hgrad : ∀ x, ρ x * Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T₀ v₀ x =
       ρ x * tensorInnerPointwise (I := I) g r (s + 1) x
-        (TensorRSSpace.toModel (covGradBundleEquiv (I := I) (M := M) r s x
+        (TensorRSSpace.toModel (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
           (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) T x)))
-        (TensorRSSpace.toModel (covGradBundleEquiv (I := I) (M := M) r s x
+        (TensorRSSpace.toModel (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
           (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) v x))) := by
     intro x
     by_cases hx : x ∈ tsupport (ρ : M → ℝ)
-    · rw [tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad,
+    · rw [Spectral.Tensor.CovGrad.Bridge.tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad,
         covGrad_toSection_apply, covGrad_toSection_apply]
       rw [hcov T Tc ((nhds_le_nhdsSet hx) hTeq),
         hcov v vc ((nhds_le_nhdsSet hx) hveq)]
     · simp [image_eq_zero_of_notMem_tsupport hx]
-  have hcross : ∀ x, tensorCovDerivCrossLeft (I := I) g r s ρ T₀ v₀ x =
+  have hcross : ∀ x, Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s ρ T₀ v₀ x =
       tensorInnerPointwise (I := I) g r (s + 1) x
-        (TensorRSSpace.toModel (covGradBundleEquiv (I := I) (M := M) r s x
+        (TensorRSSpace.toModel (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
           (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) T x)))
-        (TensorRSSpace.toModel (covGradBundleEquiv (I := I) (M := M) r s x
+        (TensorRSSpace.toModel (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
           ((mvfderiv (I := I) (ρ : M → ℝ) x).smulRight (v x)))) := by
     intro x
-    rw [tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad,
-      covGrad_toSection_apply, prependCovGradSlot_toSection_apply]
+    rw [Spectral.Tensor.CovGrad.Bridge.tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad,
+      covGrad_toSection_apply, Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot_toSection_apply]
     by_cases hx : x ∈ tsupport (ρ : M → ℝ)
     · rw [hcov T Tc ((nhds_le_nhdsSet hx) hTeq)]
       have hv : ∀ᶠ y in 𝓝 x, vc y = v y := (nhds_le_nhdsSet hx) hveq
@@ -862,43 +860,43 @@ private theorem integral_sq_weighted_rawTensorConnLapSmooth_le
     (χ : C^∞⟮I, M; ℝ⟯) (T : SmoothCcTensor g r s)
     {ε : ℝ} (hε : 0 < ε) :
     (∫ x, χ x ^ 2 * tensorInnerPointwise (I := I) g r s x
-      ((rawTensorConnLapSmooth (I := I) g r s T).toFun x) (T.toFun x)
+      ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T).toFun x) (T.toFun x)
       ∂riemannianVolumeMeasure (I := I) (M := M) g) ≤
-      (ε - 1) * (∫ x, χ x ^ 2 * tensorCovDerivPointwiseInner (I := I) g r s T T x
+      (ε - 1) * (∫ x, χ x ^ 2 * Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T T x
         ∂riemannianVolumeMeasure (I := I) (M := M) g) +
       ε⁻¹ * ∫ x, tensorInnerPointwise (I := I) g r (s + 1) x
-        ((prependCovGradSlot (I := I) g r s χ T).toFun x)
-        ((prependCovGradSlot (I := I) g r s χ T).toFun x)
+        ((Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot (I := I) g r s χ T).toFun x)
+        ((Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot (I := I) g r s χ T).toFun x)
         ∂riemannianVolumeMeasure (I := I) (M := M) g := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let A := scalarSmul (I := I) g r (s + 1) χ (covGrad (I := I) g r s T)
-  let B := prependCovGradSlot (I := I) g r s χ T
+  let A := Spectral.Tensor.CovGrad.Product.scalarSmul (I := I) g r (s + 1) χ (covGrad (I := I) g r s T)
+  let B := Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot (I := I) g r s χ T
   have hAA (x : M) : tensorInnerPointwise (I := I) g r (s + 1) x
       (A.toFun x) (A.toFun x) =
-      χ x ^ 2 * tensorCovDerivPointwiseInner (I := I) g r s T T x := by
+      χ x ^ 2 * Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T T x := by
     dsimp only [A]
-    rw [scalarSmul_toFun_apply, tensorInnerPointwise_smul_left,
+    rw [Spectral.Tensor.CovGrad.Product.scalarSmul_toFun_apply, tensorInnerPointwise_smul_left,
       tensorInnerPointwise_smul_right,
-      tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad]
+      Spectral.Tensor.CovGrad.Bridge.tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad]
     simp only [SmoothCcTensor.toFun_apply]
     ring
   have hAB (x : M) : tensorInnerPointwise (I := I) g r (s + 1) x
       (A.toFun x) (B.toFun x) =
-      χ x * tensorCovDerivCrossLeft (I := I) g r s χ T T x := by
+      χ x * Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s χ T T x := by
     dsimp only [A, B]
-    rw [scalarSmul_toFun_apply, tensorInnerPointwise_smul_left,
-      tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad]
+    rw [Spectral.Tensor.CovGrad.Product.scalarSmul_toFun_apply, tensorInnerPointwise_smul_left,
+      Spectral.Tensor.CovGrad.Bridge.tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad]
     rfl
   have hAAint : Integrable
-      (fun x => χ x ^ 2 * tensorCovDerivPointwiseInner (I := I) g r s T T x) μ :=
+      (fun x => χ x ^ 2 * Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T T x) μ :=
     (A.integrable_inner_cross A).congr (Eventually.of_forall hAA)
   have hABint : Integrable
-      (fun x => χ x * tensorCovDerivCrossLeft (I := I) g r s χ T T x) μ :=
+      (fun x => χ x * Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s χ T T x) μ :=
     (A.integrable_inner_cross B).congr (Eventually.of_forall hAB)
   have hBBint := B.integrable_inner_cross B
   have hpoint (x : M) :
-      -(2 * (χ x * tensorCovDerivCrossLeft (I := I) g r s χ T T x)) ≤
-      ε * (χ x ^ 2 * tensorCovDerivPointwiseInner (I := I) g r s T T x) +
+      -(2 * (χ x * Spectral.Tensor.CovGrad.Product.tensorCovDerivCrossLeft (I := I) g r s χ T T x)) ≤
+      ε * (χ x ^ 2 * Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T T x) +
         ε⁻¹ * tensorInnerPointwise (I := I) g r (s + 1) x (B.toFun x) (B.toFun x) := by
     rw [← hAA x, ← hAB x]
     have hnonneg := tensorInnerPointwise_nonneg (I := I) g r (s + 1) x
@@ -933,8 +931,8 @@ theorem integral_sq_weighted_rawTensorConnLap_le_of_hasCompactSupport
       (fun x : M => TensorRSSpace r s I x)⟯)
     {ε : ℝ} (hε : 0 < ε) :
     let cov := tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
-    let grad := fun x => covGradBundleEquiv (I := I) (M := M) r s x (cov T x)
-    let cutoffGrad := fun x => covGradBundleEquiv (I := I) (M := M) r s x
+    let grad := fun x => Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x (cov T x)
+    let cutoffGrad := fun x => Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
       ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight (T x))
     (∫ x, χ x ^ 2 * tensorInnerPointwise (I := I) g r s x
       (TensorRSSpace.toModel (rawTensorConnLap (I := I) g r s T x))
@@ -964,33 +962,33 @@ theorem integral_sq_weighted_rawTensorConnLap_le_of_hasCompactSupport
       (Tc.contMDiff.mdifferentiableAt (by simp))
       (T.contMDiff.mdifferentiableAt (by simp))
   have hlap (x : M) : χ x ^ 2 * tensorInnerPointwise (I := I) g r s x
-      ((rawTensorConnLapSmooth (I := I) g r s T₀).toFun x) (T₀.toFun x) =
+      ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀).toFun x) (T₀.toFun x) =
       χ x ^ 2 * tensorInnerPointwise (I := I) g r s x
         (TensorRSSpace.toModel (rawTensorConnLap (I := I) g r s T x))
         (TensorRSSpace.toModel (T x)) := by
     by_cases hx : x ∈ tsupport (χ : M → ℝ)
     · have heq : ∀ᶠ y in 𝓝 x, Tc y = T y := (nhds_le_nhdsSet hx) hTeq
-      simp only [SmoothCcTensor.toFun_apply, rawTensorConnLapSmooth_toSection_apply]
+      simp only [SmoothCcTensor.toFun_apply, DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]
       rw [rawTensorConnLap_congr_of_eventuallyEq (I := I) g r s Tc T heq]
       rw [show T₀.toSection x = T x from heq.self_of_nhds]
     · simp [image_eq_zero_of_notMem_tsupport hx]
   have hgrad (x : M) :
-      χ x ^ 2 * tensorCovDerivPointwiseInner (I := I) g r s T₀ T₀ x =
+      χ x ^ 2 * Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) g r s T₀ T₀ x =
       χ x ^ 2 * tensorInnerPointwise (I := I) g r (s + 1) x
-        (TensorRSSpace.toModel (covGradBundleEquiv (I := I) (M := M) r s x
+        (TensorRSSpace.toModel (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
           (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) T x)))
-        (TensorRSSpace.toModel (covGradBundleEquiv (I := I) (M := M) r s x
+        (TensorRSSpace.toModel (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
           (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) T x))) := by
     by_cases hx : x ∈ tsupport (χ : M → ℝ)
-    · rw [tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad,
+    · rw [Spectral.Tensor.CovGrad.Bridge.tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad,
         covGrad_toSection_apply]
       rw [hcov hx]
     · simp [image_eq_zero_of_notMem_tsupport hx]
   have hcutoff (x : M) :
-      (prependCovGradSlot (I := I) g r s χ T₀).toFun x =
-      TensorRSSpace.toModel (covGradBundleEquiv (I := I) (M := M) r s x
+      (Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot (I := I) g r s χ T₀).toFun x =
+      TensorRSSpace.toModel (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
         ((mvfderiv (I := I) (χ : M → ℝ) x).smulRight (T x))) := by
-    rw [SmoothCcTensor.toFun_apply, prependCovGradSlot_toSection_apply]
+    rw [SmoothCcTensor.toFun_apply, Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot_toSection_apply]
     by_cases hx : x ∈ tsupport (χ : M → ℝ)
     · have heq : ∀ᶠ y in 𝓝 x, Tc y = T y := (nhds_le_nhdsSet hx) hTeq
       rw [show T₀.toSection x = T x from heq.self_of_nhds]
@@ -1014,21 +1012,19 @@ end DifferentialGeometry
 
 section
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1043,31 +1039,31 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem tensorL2Inner_covGrad_operatorFieldComposition_eq_add (g : SmoothRiemannianMetric I M) (a b c : ℕ)
     (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b) (T : SmoothCcTensor g a (c + 1)) :
-    tensorL2Inner (I := I) (M := M) g a (c + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a (c + 1)
         (covGrad (I := I) (M := M) g a c
-          (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W)).toFun T.toFun =
-      tensorL2Inner (I := I) (M := M) g a (c + 1)
-          (ccOperatorFieldComp (I := I) (M := M) g a b (c + 1)
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ W)).toFun T.toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a (c + 1)
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b (c + 1)
             (covGrad (I := I) (M := M) g b c Φ) W).toFun T.toFun +
-        tensorL2Inner (I := I) (M := M) g a (c + 1)
-          (ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g b c Φ)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a (c + 1)
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g b c Φ)
             (covGrad (I := I) (M := M) g a b W)).toFun T.toFun := by
   classical
   set A1 : SmoothCcTensor g a (c + 1) :=
-    ccOperatorFieldComp (I := I) (M := M) g a b (c + 1) (covGrad (I := I) (M := M) g b c Φ) W with
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b (c + 1) (covGrad (I := I) (M := M) g b c Φ) W with
       hA1
   set A2 : SmoothCcTensor g a (c + 1) :=
-    ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1) (slotExtend (I := I) (M := M) g b c Φ)
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1) (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g b c Φ)
       (covGrad (I := I) (M := M) g a b W) with hA2
-  have hB : covGrad (I := I) (M := M) g a c (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W) = A1
+  have hB : covGrad (I := I) (M := M) g a c (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ W) = A1
     + A2 :=
-    covGrad_operatorFieldComposition_eq (I := I) (M := M) g a b c Φ W
+    OperatorField.covGrad_operatorFieldComposition_eq (I := I) (M := M) g a b c Φ W
   have hstep := congrArg
     (fun Z : SmoothCcTensor g a (c + 1) =>
-      tensorL2Inner (I := I) (M := M) g a (c + 1) Z.toFun T.toFun) hB
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a (c + 1) Z.toFun T.toFun) hB
   rw [hstep, SmoothCcTensor.toFun_add]
-  exact tensorL2Inner_add_left (I := I) (M := M) g a (c + 1)
+  exact Integration.L2.Pairing.tensorL2Inner_add_left (I := I) (M := M) g a (c + 1)
     A1.toFun A2.toFun T.toFun
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A1 T)
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A2 T)
@@ -1075,23 +1071,23 @@ theorem tensorL2Inner_covGrad_operatorFieldComposition_eq_add (g : SmoothRiemann
 omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_operatorFieldComposition_covGrad_covGrad_eq_neg (g : SmoothRiemannianMetric I M)
     (a c : ℕ) (Φ : SmoothCcTensor g c c) (S : SmoothCcTensor g a c) :
-    tensorL2Inner (I := I) (M := M) g a (c + 1)
-        (ccOperatorFieldComp (I := I) (M := M) g a c (c + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a (c + 1)
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a c (c + 1)
           (covGrad (I := I) (M := M) g c c Φ) S).toFun
         (covGrad (I := I) (M := M) g a c S).toFun =
-      - tensorL2Inner (I := I) (M := M) g a c
-          (rawTensorConnLapSmooth (I := I) g a c
-            (ccOperatorFieldComp (I := I) (M := M) g a c c Φ S)).toFun S.toFun -
-        tensorL2Inner (I := I) (M := M) g a (c + 1)
-          (ccOperatorFieldComp (I := I) (M := M) g a (c + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g c c Φ)
+      - Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a c
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g a c
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a c c Φ S)).toFun S.toFun -
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a (c + 1)
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a (c + 1) (c + 1)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g c c Φ)
             (covGrad (I := I) (M := M) g a c S)).toFun
           (covGrad (I := I) (M := M) g a c S).toFun := by
   classical
   have hsplit := tensorL2Inner_covGrad_operatorFieldComposition_eq_add (I := I) (M := M) g a c c Φ S
     (covGrad (I := I) (M := M) g a c S)
   have hgreen := tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
-    (I := I) (M := M) g a c (ccOperatorFieldComp (I := I) (M := M) g a c c Φ S) S
+    (I := I) (M := M) g a c (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a c c Φ S) S
   rw [hgreen] at hsplit
   linarith [hsplit]
 
@@ -1099,23 +1095,23 @@ omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_operatorFieldComposition_slotExtend_input_covGrad_eq (g : SmoothRiemannianMetric I M)
     (a b c : ℕ) (Φ : SmoothCcTensor g b c) (X : SmoothCcTensor g a b)
     (V : SmoothCcTensor g a c) :
-    tensorL2Inner (I := I) (M := M) g a (c + 1)
-        (ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
-          (slotExtend (I := I) (M := M) g b c Φ)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a (c + 1)
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g b c Φ)
           (covGrad (I := I) (M := M) g a b X)).toFun
         (covGrad (I := I) (M := M) g a c V).toFun =
-      - tensorL2Inner (I := I) (M := M) g a c
-          (rawTensorConnLapSmooth (I := I) g a c
-            (ccOperatorFieldComp (I := I) (M := M) g a b c Φ X)).toFun V.toFun -
-        tensorL2Inner (I := I) (M := M) g a (c + 1)
-          (ccOperatorFieldComp (I := I) (M := M) g a b (c + 1)
+      - Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a c
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g a c
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ X)).toFun V.toFun -
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a (c + 1)
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b (c + 1)
             (covGrad (I := I) (M := M) g b c Φ) X).toFun
           (covGrad (I := I) (M := M) g a c V).toFun := by
   classical
   have hsplit := tensorL2Inner_covGrad_operatorFieldComposition_eq_add (I := I) (M := M) g a b c Φ X
     (covGrad (I := I) (M := M) g a c V)
   have hgreen := tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
-    (I := I) (M := M) g a c (ccOperatorFieldComp (I := I) (M := M) g a b c Φ X) V
+    (I := I) (M := M) g a c (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ X) V
   rw [hgreen] at hsplit
   linarith [hsplit]
 
@@ -1123,33 +1119,33 @@ omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_rawConnLap_operatorFieldComposition_eq_neg_covGrad_split (g : SmoothRiemannianMetric I M)
     (a b c : ℕ) (A : SmoothCcTensor g a c) (Φ : SmoothCcTensor g b c)
     (W : SmoothCcTensor g a b) :
-    tensorL2Inner (I := I) (M := M) g a c
-        (rawTensorConnLapSmooth (I := I) g a c A).toFun
-        (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W).toFun =
-      - tensorL2Inner (I := I) (M := M) g a (c + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a c
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g a c A).toFun
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ W).toFun =
+      - Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a (c + 1)
           (covGrad (I := I) (M := M) g a c A).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g b c Φ)
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g b c Φ)
             (covGrad (I := I) (M := M) g a b W)).toFun -
-        tensorL2Inner (I := I) (M := M) g a (c + 1)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g a (c + 1)
           (covGrad (I := I) (M := M) g a c A).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g a b (c + 1)
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b (c + 1)
             (covGrad (I := I) (M := M) g b c Φ) W).toFun := by
   classical
   have hgreen := tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
-    (I := I) (M := M) g a c A (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W)
+    (I := I) (M := M) g a c A (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ W)
   have hsplit := tensorL2Inner_covGrad_operatorFieldComposition_eq_add (I := I) (M := M) g a b c Φ W
     (covGrad (I := I) (M := M) g a c A)
-  have hsymm0 := tensorL2Inner_symm (I := I) (M := M) g a (c + 1)
+  have hsymm0 := Integration.L2.Pairing.tensorL2Inner_symm (I := I) (M := M) g a (c + 1)
     (covGrad (I := I) (M := M) g a c A).toFun
-    (covGrad (I := I) (M := M) g a c (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W)).toFun
-  have hsymm1 := tensorL2Inner_symm (I := I) (M := M) g a (c + 1)
-    (ccOperatorFieldComp (I := I) (M := M) g a b (c + 1) (covGrad (I := I) (M := M) g b c Φ)
+    (covGrad (I := I) (M := M) g a c (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c Φ W)).toFun
+  have hsymm1 := Integration.L2.Pairing.tensorL2Inner_symm (I := I) (M := M) g a (c + 1)
+    (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b (c + 1) (covGrad (I := I) (M := M) g b c Φ)
       W).toFun
     (covGrad (I := I) (M := M) g a c A).toFun
-  have hsymm2 := tensorL2Inner_symm (I := I) (M := M) g a (c + 1)
-    (ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
-      (slotExtend (I := I) (M := M) g b c Φ)
+  have hsymm2 := Integration.L2.Pairing.tensorL2Inner_symm (I := I) (M := M) g a (c + 1)
+    (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a (b + 1) (c + 1)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g b c Φ)
       (covGrad (I := I) (M := M) g a b W)).toFun
     (covGrad (I := I) (M := M) g a c A).toFun
   linarith [hgreen, hsplit, hsymm0, hsymm1, hsymm2]

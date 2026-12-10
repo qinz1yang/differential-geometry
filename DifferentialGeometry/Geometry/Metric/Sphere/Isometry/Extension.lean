@@ -26,7 +26,7 @@ theorem ambient_iso_of_tan
         (roundMetric (E := E) (n := n)).inner p v w) :
     ∃ e : E ≃ₗᵢ[ℝ] E,
       e (p : E) = (q : E) ∧
-        ∀ v, mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) p v = L v := by
+        ∀ v, mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) p v = L v := by
   let P : Submodule ℝ E := (ℝ ∙ (p : E))ᗮ
   let Q : Submodule ℝ E := (ℝ ∙ (q : E))ᗮ
   let Tc : P ≃L[ℝ] Q :=
@@ -111,16 +111,16 @@ theorem ambient_iso_of_tan
   rcases he₀_sign with he₀p | he₀p
   · refine ⟨e₀, he₀p, ?_⟩
     intro v
-    have hφ : sphereDiffeo (n := n) e₀ p = q := by
+    have hφ : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e₀ p = q := by
       apply Subtype.ext
-      simpa only [sphereDiffeo_coe] using he₀p
+      simpa only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe] using he₀p
     apply injective_mvfderiv_subtypeVal_sphere q
     change dIncl (n := n) q
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e₀) p v) =
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e₀) p v) =
         dIncl (n := n) q (L v)
     calc
-      _ = dIncl (n := n) (sphereDiffeo (n := n) e₀ p)
-          (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e₀) p v) := by
+      _ = dIncl (n := n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e₀ p)
+          (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e₀) p v) := by
             rw [hφ]
       _ = e₀ (dIncl (n := n) p v) :=
         mfderiv_incl_sphereDiffeo e₀ p v
@@ -136,16 +136,16 @@ theorem ambient_iso_of_tan
       simp only [neg_neg]
     refine ⟨e, hep, ?_⟩
     intro v
-    have hφ : sphereDiffeo (n := n) e p = q := by
+    have hφ : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e p = q := by
       apply Subtype.ext
-      simpa only [sphereDiffeo_coe] using hep
+      simpa only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe] using hep
     apply injective_mvfderiv_subtypeVal_sphere q
     change dIncl (n := n) q
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) p v) =
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) p v) =
         dIncl (n := n) q (L v)
     calc
-      _ = dIncl (n := n) (sphereDiffeo (n := n) e p)
-          (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) p v) := by
+      _ = dIncl (n := n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e p)
+          (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) p v) := by
             rw [hφ]
       _ = e (dIncl (n := n) p v) :=
         mfderiv_incl_sphereDiffeo e p v

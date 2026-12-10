@@ -7,7 +7,6 @@ public section
 
 noncomputable section
 open Set Function TopologicalSpace Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck
 

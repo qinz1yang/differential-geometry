@@ -16,11 +16,11 @@ noncomputable section
 open Bundle Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -38,13 +38,11 @@ local instance localMetricFormNormedSpace :
     NormedSpace Real (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-open Geometry.Riemannian
-open Geometry.Riemannian.Exponential
-open Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 
 theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : Nat,
       letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
@@ -58,7 +56,7 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal R → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+            ENNReal.ofReal R → Curvature.CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
     (n : Nat) :
     ∃ Cb : Real, 0 ≤ Cb ∧
       ∀ᶠ i in Filter.atTop,
@@ -79,7 +77,7 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball
           (X.obj i).riemBundle_cont (I := I)
         letI : EMetricSpace (X.obj i).M := (X.obj i).emetricSpace (I := I)
         letI : CompleteSpace (X.obj i).M :=
-          MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
+          CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
         letI : ConnectedSpace (X.obj i).M := hconn i
         let hEnorm : ∀ (x : (X.obj i).M) (v : TangentSpace I x),
             ‖v‖ₑ = ENNReal.ofReal
@@ -87,7 +85,7 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball
           intro x v
           with_unfolding_all
             exact
-              Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+              DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
                 (I := I) (X.obj i).metric x v
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
@@ -98,12 +96,12 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball
   classical
   choose C hC hCb using hjets
   have hsta : ∀ᶠ i in Filter.atTop, ∀ k ∈ Finset.range (n + 2),
-      HasLocalCurvDerivBound (I := I) (X.obj i) (X.obj i).basepoint R k (C k) := by
+      LocalJetBounds.HasLocalCurvDerivBound (I := I) (X.obj i) (X.obj i).basepoint R k (C k) := by
     rw [Filter.eventually_all_finset]
     intro k _
     exact hCb k
   refine ⟨ContinuousMultilinearMap.polarConst n *
-      (2 * (2 ^ n * jacobiJetBound C U 1 n ^ 2)), ?_, ?_⟩
+      (2 * (2 ^ n * NormalCoordinates.Jacobi.jacobiJetBound C U 1 n ^ 2)), ?_, ?_⟩
   · exact mul_nonneg (ContinuousMultilinearMap.polarConst_nonneg n)
       (mul_nonneg (by norm_num)
         (mul_nonneg (pow_nonneg (by norm_num) n) (sq_nonneg _)))
@@ -125,7 +123,7 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball
       (X.obj i).riemBundle_cont (I := I)
     let _ : EMetricSpace (X.obj i).M := (X.obj i).emetricSpace (I := I)
     let _ : CompleteSpace (X.obj i).M :=
-      MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
     let _ : ConnectedSpace (X.obj i).M := hconn i
     intro hEnorm x hx z hz
     apply intrinsic_frame_metric_iterated_fderiv_norm_le_local_order (I := I)
@@ -143,8 +141,8 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball
             (ENNReal.ofReal_add hr (sub_nonneg.mpr hrR.le)).symm
           _ = ENNReal.ofReal R := by congr 1; ring)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
 
 end
 

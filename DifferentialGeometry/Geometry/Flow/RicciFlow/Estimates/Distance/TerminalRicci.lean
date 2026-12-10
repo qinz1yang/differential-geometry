@@ -21,10 +21,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [PreconnectedSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem upperRightDiniLE_moving_distance_of_endpoint_ricci_bounds_of_two_le_finrank
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : 2 ≤ Module.finrank ℝ E) {T t B vx vy : ℝ}
     (ht : 0 < t) (hB : 0 < B) (hreg : T - t ∈ D.regular)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric (T - t)))
@@ -96,7 +96,7 @@ theorem upperRightDiniLE_moving_distance_of_endpoint_ricci_bounds_of_two_le_finr
     exact hs.le.trans (add_le_add (add_le_add (add_le_add le_rfl hspeedx) hspeedy) le_rfl)
 
 theorem upperRightDiniLE_moving_distance_of_endpoint_ricci_bounds
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {T t B vx vy : ℝ}
     (ht : 0 < t) (hB : 0 < B) (hreg : T - t ∈ D.regular)
     (hcomplete : RiemannianMetricComplete (I := I) (S.metric (T - t)))

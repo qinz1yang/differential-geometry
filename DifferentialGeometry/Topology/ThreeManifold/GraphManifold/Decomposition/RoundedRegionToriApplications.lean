@@ -42,7 +42,7 @@ theorem nonempty_solidTorus_diffeomorph_of_liftFlow_of_rim_identity {M : Type u}
     (N : Set (ClosedCell 2)) (hN : IsOpen N) (hrim : diskRim ⊆ N) (hμN : ∀ x ∈ N, μ x = x) :
     Nonempty (solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, 𝓡∂ 3⟯ M) := by
   obtain ⟨K, hK, hKi, -, ε, hε, hlo, hhi⟩ :=
-    exists_diskIsotopy_from_refl_fixing_rim μ N hN hrim hμN
+    DifferentialGeometry.Topology.Manifold.exists_diskIsotopy_from_refl_fixing_rim μ N hN hrim hμN
   have htrans : ∀ (t : ℝ) (x : ClosedCell 2),
       1 - ε < t → Φ (2 * Real.pi) (fibre (K t x)) = fibre x :=
     fun t x ht => by rw [hhi t x ht]; exact hμ x
@@ -71,7 +71,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem sphereSeam_sides (c : Fin D.sphereSeamCount) :
     D.sphereSide c true ≠ D.sphereSide c false ∧
@@ -140,7 +140,7 @@ theorem exists_roundedRegion_rawPieces :
       (⋃ k, range (P k).map) = {x | x ∈ R.domain ∧ R.roundedFunction x ≤ 0} ∧
       Pairwise (fun k k' => Disjoint (range (P k).map) (range (P k').map)) ∧
       (∀ k q, (𝓡∂ 3).IsBoundaryPoint q ↔ R.roundedFunction ((P k).map q) = 0) ∧
-      ∀ k, ∃ X : CompactCarrier.{u}, Nonempty (RawGraphPresentation X) ∧
+      ∀ k, ∃ X : CompactCarrier.{u}, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation X) ∧
         Nonempty (X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ (P k).Piece) := by
   let e := Finite.equivFin (ConnectedComponents R.roundedBase)
   refine ⟨Nat.card (ConnectedComponents R.roundedBase), fun k => R.roundedRegionPiece (e.symm k),
@@ -205,7 +205,7 @@ end CircleRegion
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
 
 theorem exists_roundedBoundary_seams_shrinkPorts (D : DecompositionCertificate W E) :
     ∃ (δ₀ : ℝ) (hδ₀ : 0 < δ₀) (hδ₁ : δ₀ ≤ 1)

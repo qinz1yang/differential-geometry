@@ -25,7 +25,7 @@ theorem exists_cutoff_multiplier (K Λ₀ : ℝ) :
   refine ⟨Λ, h₁, h₂, ?_⟩
   nlinarith
 
-theorem cutoff_threshold_of_nominal {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem cutoff_threshold_of_nominal {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     {r Λ K : ℝ} (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646)
@@ -52,7 +52,7 @@ theorem cutoff_threshold_of_nominal {H : ObservedHistory.{u}} {i : Fin H.eventCo
       linarith [hδ j]
 
 theorem survivor_chart_of_nominal_threshold
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {r Λ K : ℝ}
     (hr : 0 < r) (hΛ : 1 ≤ Λ) (hKΛ : 2 * K < Λ ^ 2)
     (hδ : ∀ j, R.delta j ≤ 1 / 8646)
@@ -61,20 +61,20 @@ theorem survivor_chart_of_nominal_threshold
     (hscalar : ∀ x ∈ U, metricScalarAt (H.event i).terminal.metric x ≤ K / r ^ 2)
     {x : (H.event i).incoming.terminalRegularOpen} (hx : x ∈ U)
     {y : (H.stage i.succ).Carrier} (hcross : (H.event i).RegularCrossing x.val y) :
-    ∃ E : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ E : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
       U ⊆ E.source ∧ E x = y ∧
       (∀ z ∈ E.source, (H.event i).RegularCrossing z.val (E z)) ∧
-      ∀ z ∈ E.source, ∀ v w : TangentSpace ThreeModel z,
+      ∀ z ∈ E.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (H.event i).outputMetric.inner (E z)
-          (mfderiv ThreeModel ThreeModel E z v) (mfderiv ThreeModel ThreeModel E z w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel E z w) =
           (H.event i).terminal.metric.inner z v w := by
   exact R.exists_survivor_partialDiffeomorph_of_scalar_upper_bound R.old_eq_retained
     (fun j => (hδ j).trans (by norm_num))
     (cutoff_threshold_of_nominal R hr hΛ hKΛ hδ hnom) hU hscalar hx hcross
 
 theorem eventually_recent_cutoff_accuracy
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ T : ℝ, 0 < T ∧ ∀ t : ℝ, T ≤ t →

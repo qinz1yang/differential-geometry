@@ -109,7 +109,7 @@ structure datumIsometry {g : SmoothRiemannianMetric I M}
   image_source : ∀ z, d.map z ∈ source
   image_target : ∀ z, d'.map z ∈ target
   equiv : source ≃ₘ⟮I, J⟯ target
-  metric_eq : Diffeomorph.pullbackMetricCross (g'.restrictOpen target) equiv =
+  metric_eq : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g'.restrictOpen target) equiv =
     g.restrictOpen source
   chart_eq : ∀ z, (equiv ⟨d.map z, image_source z⟩ : N) = d'.map z
   scalar_eq : metricScalarAt g' x₀' = metricScalarAt g x₀

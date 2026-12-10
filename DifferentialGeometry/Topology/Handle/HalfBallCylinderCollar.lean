@@ -200,7 +200,7 @@ theorem exists_halfBall_cylinder_collar
     subst t
     exact EuclideanGeometry.halfBallCylinderMap_apply_zero x
   obtain ⟨c, hKc, hcf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact hlocal
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact hlocal
       ((isCompact_closedBall (0 : E) 1).prod isCompact_singleton)
       ⟨(0, 0), mem_closedBall_self zero_le_one, rfl⟩
       (fun p hp q hq hpq => (hfix hp).symm.trans (hpq.trans (hfix hq)))

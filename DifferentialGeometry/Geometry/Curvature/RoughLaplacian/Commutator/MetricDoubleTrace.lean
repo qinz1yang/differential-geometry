@@ -7,25 +7,21 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTr
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.Laplacian
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 private lemma exists_bilinear_scalarization
     {U W : Type*} [AddCommGroup U] [Module ℝ U] [TopologicalSpace U]
@@ -146,11 +142,11 @@ private theorem metricDoubleTraceFibFixedFrame_contMDiff (r t : ℕ)
           curryLastTwoTensorSlots (I := I) (M := M) r t x (Z x) (B i x) (B i x))) := by
     refine ContMDiff.sum_section (s := Finset.univ) (fun i _ => ?_)
     have hA :=
-      (covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r (t + 1)).comp Z.contMDiff
+      (Reindexing.covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r (t + 1)).comp Z.contMDiff
     have h1 :=
       ContMDiff.clm_bundle_apply (b := id) hA (hB i)
     have h2 :=
-      (covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r t).comp h1
+      (Reindexing.covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r t).comp h1
     have h3 :=
       ContMDiff.clm_bundle_apply (b := id) h2 (hB i)
     refine h3.congr ?_
@@ -256,7 +252,7 @@ theorem metricDoubleTraceFib_contMDiff (g : SmoothRiemannianMetric I M) (r t : �
   fun x₀ => metricDoubleTraceFib_contMDiffAt (I := I) (M := M) g r t x₀
 
 noncomputable def metricDoubleTraceField (g : SmoothRiemannianMetric I M) (r : ℕ) :
-    (t : ℕ) → HomTensorRSField (E := E) (M := M) r (t + 2) t I :=
+    (t : ℕ) → Operator.TensorHom.HomTensorRSField (E := E) (M := M) r (t + 2) t I :=
   fun t =>
     { toFun := fun x : M => metricDoubleTraceFib (I := I) (M := M) g r t x
       contMDiff_toFun := metricDoubleTraceFib_contMDiff (I := I) (M := M) g r t }
@@ -271,13 +267,13 @@ omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem roughLap_eq_metricDoubleTrace (g : SmoothRiemannianMetric I M) (r t : ℕ)
     (W : SmoothCcTensor g r t) :
     rawTensorConnLapSmooth (I := I) g r t W =
-      homTensorRSFieldApply (I := I) (M := M) g r (t + 2) t
+      Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r (t + 2) t
         (metricDoubleTraceField (I := I) (M := M) (E := E) g r t)
         (iteratedCovGrad g r t 2 W) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [rawTensorConnLapSmooth_toSection_apply, homTensorRSFieldApply_toSection, metricDoubleTraceField_apply,
+  rw [rawTensorConnLapSmooth_toSection_apply, Operator.TensorHom.homTensorRSFieldApply_toSection, metricDoubleTraceField_apply,
     metricDoubleTraceFib_apply]
   rw [rawTensorConnLap_eq_frame_trace_secondCovDeriv (I := I) g r t (fun z : M => W.toSection z) x]
   refine Finset.sum_congr rfl (fun i _ => ?_)

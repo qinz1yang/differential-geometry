@@ -15,7 +15,7 @@ section
 open Filter MeasureTheory Set
 open scoped ENNReal NNReal Topology
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Sobolev.MetricTarget
 
 variable {d : ℕ}
 
@@ -51,7 +51,7 @@ theorem exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz
     MemLp.of_bound (measurable_fderiv ℝ (Φ ∘ U n)).aestronglyMeasurable (K n)
       (Eventually.of_forall fun x => norm_fderiv_le_of_lipschitz ℝ (hK n))
   choose hs hrep hnorm using fun n =>
-    exists_memW1pWitness_fderiv_of_lipschitz (hK n) (hfm n) (hdfm n)
+    Sobolev.Euclidean.exists_memW1pWitness_fderiv_of_lipschitz (hK n) (hfm n) (hdfm n)
   have hbound (n : ℕ) : ‖DeGiorgi.gradLpOfWitness (hs n)‖ ≤ Real.sqrt B := by
     rw [DeGiorgi.gradLpOfWitness, Lp.norm_toLp, hnorm n]
     exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top
@@ -74,7 +74,7 @@ theorem exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz
   have hτq : Tendsto (fun n => q (τ n)) atTop (𝓝 (liminf q atTop)) :=
     hρq.comp hθ.tendsto_atTop
   obtain ⟨ψ, hv, hψ, hvbound, hweak⟩ :=
-    exists_memW1pWitness_of_tendsto_L2_norm_bounded
+    Sobolev.Euclidean.exists_memW1pWitness_of_tendsto_L2_norm_bounded
       (fun n => hs (τ n)) hvm (fun n => hbound (τ n)) (hL2.comp hτ.tendsto_atTop)
   let σ := τ ∘ ψ
   have hσ : StrictMono σ := hτ.comp hψ
@@ -116,10 +116,10 @@ theorem exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz
   have hσq : Tendsto (fun n => q (σ n)) atTop (𝓝 (liminf q atTop)) := by
     simpa only [σ, Function.comp_def] using hτq.comp hψ.tendsto_atTop
   rw [hσq.liminf_eq] at hlsc
-  rw [norm_gradLpOfWitness_sq_eq_integral] at hlsc
+  rw [Sobolev.Euclidean.norm_gradLpOfWitness_sq_eq_integral] at hlsc
   exact hlsc
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Sobolev.MetricTarget
 
 end
 

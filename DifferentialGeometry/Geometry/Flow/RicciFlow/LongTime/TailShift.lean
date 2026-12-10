@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedEven
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -17,18 +16,18 @@ noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (DepthExtendable)
 
-def depthExtensionBlock (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
+def depthExtensionBlock (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ) : Prop :=
   ∃ (Cst : ℝ≥0),
     (∀ A T Q : ℝ, 0 < A → 0 < T → 2 ≤ Q → 4 * (Cst : ℝ) * Q * T ≤ 1 →
@@ -47,7 +46,7 @@ def depthExtensionBlock (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (
       ∀ (w : Icc (0 : ℝ) (K (σs i)).toHistory.horizon),
         (w : ℝ) = σ (σs i) - T' / R (σs i) →
       ∀ (hwt : w ≤ σ (σs i))
-        (Bt : BackwardPointTrace (K (σs i)).toHistory ((K (σs i)).toHistory.activeStage w)
+        (Bt : Surgery.Topology.BackwardPointTrace (K (σs i)).toHistory ((K (σs i)).toHistory.activeStage w)
           ((K (σs i)).toHistory.activeStage (σ (σs i)))
           ((K (σs i)).toHistory.activeStage_mono hwt) x),
         metricScalarAt ((K (σs i)).toHistory.stageMetric ((K (σs i)).toHistory.activeStage w) w)
@@ -57,7 +56,7 @@ def depthExtensionBlock (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (
       DepthExtendable (fun n => (K n).toHistory) σ yK R σs
         (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))))
 
-theorem j10Blk_of_shift {K : ℕ → RetainedCoreHistory.{u}}
+theorem j10Blk_of_shift {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ} (N : ℕ)
     (h : depthExtensionBlock (fun n => K (n + N)) (fun n => σ (n + N)) (fun n => yK (n + N))
@@ -102,7 +101,7 @@ theorem j10Blk_of_shift {K : ℕ → RetainedCoreHistory.{u}}
             ((K m).toHistory.activeStage (σ m)) (σ m)) (yK m) (A / Real.sqrt (R m)),
           ∀ (w : Icc (0 : ℝ) (K m).toHistory.horizon), (w : ℝ) = σ m - T' / R m →
           ∀ (hwt : w ≤ σ m)
-            (Bt : BackwardPointTrace (K m).toHistory ((K m).toHistory.activeStage w)
+            (Bt : Surgery.Topology.BackwardPointTrace (K m).toHistory ((K m).toHistory.activeStage w)
               ((K m).toHistory.activeStage (σ m)) ((K m).toHistory.activeStage_mono hwt) x),
             metricScalarAt ((K m).toHistory.stageMetric ((K m).toHistory.activeStage w) w)
               (Bt.point ((K m).toHistory.activeStage w) le_rfl
@@ -111,7 +110,7 @@ theorem j10Blk_of_shift {K : ℕ → RetainedCoreHistory.{u}}
             ((K m').toHistory.activeStage (σ m')) (σ m')) (yK m') (A / Real.sqrt (R m')),
           ∀ (w : Icc (0 : ℝ) (K m').toHistory.horizon), (w : ℝ) = σ m' - T' / R m' →
           ∀ (hwt : w ≤ σ m')
-            (Bt : BackwardPointTrace (K m').toHistory ((K m').toHistory.activeStage w)
+            (Bt : Surgery.Topology.BackwardPointTrace (K m').toHistory ((K m').toHistory.activeStage w)
               ((K m').toHistory.activeStage (σ m')) ((K m').toHistory.activeStage_mono hwt) x),
             metricScalarAt ((K m').toHistory.stageMetric ((K m').toHistory.activeStage w) w)
               (Bt.point ((K m').toHistory.activeStage w) le_rfl
@@ -130,22 +129,22 @@ theorem j10Blk_of_shift {K : ℕ → RetainedCoreHistory.{u}}
       ((Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))) / R (σs i)) (Kc * R (σs i))) N).mp ?_
     exact hev.mono fun i hi => keyT A _ Kc _ _ (hidx i) hi
 
-def pointwiseCapWindowAvoidanceResidual (K : ℕ → RetainedCoreHistory.{u})
+def pointwiseCapWindowAvoidanceResidual (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
-    (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+    (qK : ℕ → Surgery.Topology.CutoffParameters) (T₀K : ℕ → ℝ)
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n)) : Prop :=
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)) : Prop :=
   ∀ (n : ℕ) (jn : Fin (K n).eventCount) (_hjt : (K n).time jn.castSucc < (σ n : ℝ))
     (_htj : (σ n : ℝ) < (K n).time jn.succ) (yG : ((K n).stage jn.castSucc).Carrier),
     HEq (yK n) yG →
     ¬ ∃ (i : Fin ((K n).prefixAt jn.castSucc).eventCount)
       (hi : T₀K n ≤ ((K n).prefixAt jn.castSucc).time i.succ)
       (hl : i.succ ≤ Fin.last ((K n).prefixAt jn.castSucc).eventCount)
-      (A : BackwardPointTrace ((K n).prefixAt jn.castSucc).toHistory i.succ
+      (A : Surgery.Topology.BackwardPointTrace ((K n).prefixAt jn.castSucc).toHistory i.succ
         (Fin.last ((K n).prefixAt jn.castSucc).eventCount) hl yG)
       (b : (((K n).prefixAt jn.castSucc).toHistory.event i).RetainedBoundaryIndex)
-      (x : standardCapWindow (qK n).modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (qK n).modelRadius),
       A.point i.succ le_rfl hl =
           (((K n).prefixLateRecords jn.castSucc (recordsK n) i hi).static b).window x ∧
         ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
@@ -153,25 +152,25 @@ def pointwiseCapWindowAvoidanceResidual (K : ℕ → RetainedCoreHistory.{u})
           (1 - 1 / ((n : ℝ) + 2)) *
             ((((K n).prefixLateRecords jn.castSucc (recordsK n) i hi).static b).neck.scale)⁻¹
 
-theorem residual_of_pointwise {K : ℕ → RetainedCoreHistory.{u}}
+theorem residual_of_pointwise {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
-    {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
+    {qK : ℕ → Surgery.Topology.CutoffParameters} {T₀K : ℕ → ℝ}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n)} {a₀K : ℕ → ℝ}
-    (ha₀ : ∀ n, 0 < a₀K n) (hDm : ∀ n, StandardCap.transitionEnd + 10 < (qK n).modelRadius)
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)} {a₀K : ℕ → ℝ}
+    (ha₀ : ∀ n, 0 < a₀K n) (hDm : ∀ n, DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (qK n).modelRadius)
     (hT₀X : ∀ n, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2)
     (h3 : pointwiseCapWindowAvoidanceResidual K σ yK qK T₀K recordsK) :
     capWindowAvoidanceResidual K σ yK qK T₀K recordsK a₀K :=
   ⟨ha₀, hDm, hT₀X, fun j hjt htj yG hyG n => h3 n (j n) (hjt n) (htj n) (yG n) (hyG n)⟩
 
-theorem residual_shift_of_pointwise {K : ℕ → RetainedCoreHistory.{u}}
+theorem residual_shift_of_pointwise {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
-    {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
+    {qK : ℕ → Surgery.Topology.CutoffParameters} {T₀K : ℕ → ℝ}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n)} {a₀K : ℕ → ℝ} (N : ℕ)
-    (hN : StandardCap.transitionEnd + 10 < (N : ℝ))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)} {a₀K : ℕ → ℝ} (N : ℕ)
+    (hN : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < (N : ℝ))
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (qK n).modelRadius)
     (ha₀ : ∀ n, 0 < a₀K n) (hT₀X : ∀ n, T₀K (n + N) ≤ (σ (n + N) : ℝ) - (1 / 100 : ℝ) ^ 2)
     (h3 : pointwiseCapWindowAvoidanceResidual K σ yK qK T₀K recordsK) :
@@ -182,16 +181,16 @@ theorem residual_shift_of_pointwise {K : ℕ → RetainedCoreHistory.{u}}
   · have h1 : (N : ℝ) ≤ ((n + N : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_left N n
     have h2 := hrad (n + N)
     linarith
-  · exact RetainedCoreHistory.capNot_mono ((K (n + N)).prefixAt (j n).castSucc) (Fin.last _)
+  · exact Surgery.Topology.RetainedCoreHistory.capNot_mono ((K (n + N)).prefixAt (j n).castSucc) (Fin.last _)
       ((K (n + N)).prefixLateRecords (j n).castSucc (recordsK (n + N))) (yG n)
       (DifferentialGeometry.Analysis.Estimates.natCast_add_one_le_add n N) (DifferentialGeometry.Analysis.Real.one_sub_inv_le_one_sub_inv_add n N) (h3 (n + N) (j n) (hjt n) (htj n) (yG n) (hyG n))
 
-theorem trace_depth_block_of_residual_estimate {K : ℕ → RetainedCoreHistory.{u}}
+theorem trace_depth_block_of_residual_estimate {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ}
-    {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
+    {qK : ℕ → Surgery.Topology.CutoffParameters} {T₀K : ℕ → ℝ}
     (recK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n))
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n))
     (hsep : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
       ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
         (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -212,7 +211,7 @@ theorem trace_depth_block_of_residual_estimate {K : ℕ → RetainedCoreHistory.
   let yG : ∀ n, ((K n).stage (j n).castSucc).Carrier := fun n =>
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hact n)) (y n)
   have hyG : ∀ n, HEq (y n) (yG n) := fun n => (cast_heq _ _).symm
-  let Hs : ℕ → ObservedHistory.{u} := fun n =>
+  let Hs : ℕ → EventData.ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
     ((K n).prefixAt (j n).castSucc).extendAtTime ((K n).prefixAt_time_last _)
@@ -284,20 +283,20 @@ theorem trace_depth_block_of_residual_estimate {K : ℕ → RetainedCoreHistory.
     hJw.elim fun hDmX_e hJw =>
     hJw.elim fun hfinX_e hJw =>
     by
-      have hscalE := ObservedHistory.scal_of_extendAt
+      have hscalE := EventData.ObservedHistory.scal_of_extendAt
         (H := fun n => (K n).prefixAt (j n).castSucc)
         (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
         (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
         Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
         HEq.rfl hys (fun _ => rfl)
       have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
-        fun n => (hRdef n).trans ((ObservedHistory.metricScalarAt_eventPrefix_eq (K n) (j n) (hjt n)
+        fun n => (hRdef n).trans ((EventData.ObservedHistory.metricScalarAt_eventPrefix_eq (K n) (j n) (hjt n)
           (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n)).symm.trans (hscalE n))
       have hRlim : Tendsto R atTop atTop :=
         tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
-      have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
+      have hsepT_b := EventData.ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
         K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-      exact ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
+      exact EventData.ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
         (H := fun n => (K n).prefixAt (j n).castSucc)
         (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
         (t := fun n => (σ n : ℝ)) (y := yG)
@@ -322,24 +321,24 @@ theorem trace_depth_block_of_residual_estimate {K : ℕ → RetainedCoreHistory.
         Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
         K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
 
-theorem j10Blk_of_tail {K : ℕ → RetainedCoreHistory.{u}}
+theorem j10Blk_of_tail {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ}
     {Ctime : ℝ≥0} {ε C1 C2 Cg : ℝ} (hC2 : 0 ≤ C2)
-    {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
+    {qK : ℕ → Surgery.Topology.CutoffParameters} {T₀K : ℕ → ℝ}
     {recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (qK n)}
+      Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)}
     (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
     (hacc : ∀ n : ℕ, (qK n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (qK n).modelRadius)
     (hord : ∀ n : ℕ, n + 2 ≤ (qK n).modelOrder)
     (hT₀K : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - T / R n)
-    {pF : ℕ → CutoffParameters}
-    (recordsFK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n))
+    {pF : ℕ → Surgery.Topology.CutoffParameters}
+    (recordsFK : ∀ n i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (pF n))
     (hδFK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
       (pF n).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1))
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Q a₀K : ℕ → ℝ}
-    (hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+    (hHIK : ∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
       -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x)
     (hscaleK : ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤
       ((recordsK n i hi).static b).neck.scale)
@@ -350,7 +349,7 @@ theorem j10Blk_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
     (hslabT : ∀ n (i : Fin (K n).eventCount),
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (Q n)
@@ -392,8 +391,8 @@ theorem j10Blk_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     (h3 : pointwiseCapWindowAvoidanceResidual K σ yK qK T₀K recordsK) :
     depthExtensionBlock K σ yK R := by
   obtain ⟨N₁, hN₁⟩ := Filter.eventually_atTop.1 hT₀X
-  obtain ⟨N₀, hN₀⟩ := exists_nat_gt (StandardCap.transitionEnd + 10)
-  have hNd : StandardCap.transitionEnd + 10 < ((N₀ + N₁ : ℕ) : ℝ) := by
+  obtain ⟨N₀, hN₀⟩ := exists_nat_gt (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)
+  have hNd : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < ((N₀ + N₁ : ℕ) : ℝ) := by
     have : (N₀ : ℝ) ≤ ((N₀ + N₁ : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right N₀ N₁
     linarith
   have hJ2 := residual_shift_of_pointwise (a₀K := a₀K) (N₀ + N₁) hNd hrad ha₀
@@ -435,22 +434,22 @@ theorem j10Blk_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     (fun n => hev (n + (N₀ + N₁))) hJ)
 
 
-def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
+def TailShiftDriverResidualEstimate {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (q : Surgery.Topology.CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
-        let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
           (Ho k).castRescale (hc k) (Tno k) (pTo k)
@@ -458,7 +457,7 @@ def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -496,9 +495,9 @@ def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
           (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).time j.succ) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-        ∃ (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+        ∃ (qK : ℕ → Surgery.Topology.CutoffParameters) (T₀K : ℕ → ℝ)
           (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
-            GeometricCutoffRecord (K n).toHistory i (qK n)),
+            Surgery.Topology.GeometricCutoffRecord (K n).toHistory i (qK n)),
           (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
             ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
               (σ n : ℝ) - T / R n < (K n).time i.succ →
@@ -512,7 +511,7 @@ def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
           ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
           (∀ᶠ n in atTop,
               ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-                Integral.Measure.riemannianVolumeMeasure ThreeModel ((Kh n).stageAt (σ n)).Carrier
+                Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt (σ n)).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                     (r₀ / Real.sqrt (R n)))) ∧
@@ -521,7 +520,7 @@ def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
               ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                   (D / Real.sqrt (R n)),
               ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
-              ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+              ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
                 ((Kh n).activeStage_mono hvt) x,
                 curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
                   (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
@@ -532,7 +531,7 @@ def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
           ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
           ∃ (Q a₀K : ℕ → ℝ),
           (∀ n, a₀K n = a₀ / c n) ∧
-          (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+          (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
             (q.rescale (c n) (hc n)).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) ∧
@@ -573,7 +572,7 @@ def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
@@ -596,7 +595,7 @@ def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
               ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
               ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
                 ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
-                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                  riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Kh n).stageAt τ).Carrier
                     ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                     (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
           (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
@@ -618,8 +617,8 @@ def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} 
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
 theorem residual_of_tail_reduced_residual
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (ha₀ : 0 < a₀) (hC2 : 0 ≤ C2) (h : TailShiftDriverResidualEstimate F q records ε C1 C2 Ctime T₀ Qt a₀) :
@@ -636,14 +635,14 @@ theorem residual_of_tail_reduced_residual
   have hslabT : ∀ n (i : Fin (K n).eventCount),
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (Q n)
         (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i =>
-    OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono _
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono _
       (hrest.1 n i (Fin.castSucc_lt_last i)) le_rfl le_rfl (min_le_left _ _)
   have hfinK : ∀ n, riemannianEDistOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n))
       ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
         ((K n).toHistory.activeStage_mono (has n)) ((K n).toHistory.activeStage_mono (hsT n)))
       (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
-  have hhalf := ObservedHistory.hhalf_of_room_one σ Tn R L hRpos hroom
+  have hhalf := EventData.ObservedHistory.hhalf_of_room_one σ Tn R L hRpos hroom
   obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail
     (K := K) (σ := σ) (yK := y) (R := R) (Ctime := Ctime)
     (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) hC2
@@ -656,4 +655,4 @@ theorem residual_of_tail_reduced_residual
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
     hvol, Phi, hPhi, hPhiK, κU, phi, hκU, hphi, Q, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hrest⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

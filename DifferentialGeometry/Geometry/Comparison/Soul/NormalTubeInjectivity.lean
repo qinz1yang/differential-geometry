@@ -49,14 +49,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -79,7 +78,7 @@ omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 theorem dist_normalExp_le_length (z : ν) :
     dist z.proj.1 (normalExp (I := I) g hEnorm S z) ≤
       Real.sqrt (g.inner z.proj.1 z.snd.1 z.snd.1) := by
-  have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm z.proj.1 z.snd.1
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm z.proj.1 z.snd.1
     (s := (0 : ℝ)) (t := 1) zero_le_one
   rw [intrinsicGeodesic_zero, ← expMapIntrinsic_def,
     ← IsRiemannianManifold.out (I := I), edist_dist] at h
@@ -87,7 +86,7 @@ theorem dist_normalExp_le_length (z : ν) :
   exact (ENNReal.ofReal_le_ofReal_iff (Real.sqrt_nonneg _)).mp h
 
 theorem exists_normalExp_injOn_disk (hcompact : IsCompact S)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     ∃ ε > 0, Set.InjOn (normalExp (I := I) g hEnorm S)
       {z : ν | Real.sqrt (g.inner z.proj.1 z.snd.1 z.snd.1) < ε} := by
   classical
@@ -155,6 +154,6 @@ theorem exists_normalExp_injOn_disk (hcompact : IsCompact S)
   rw [← hEqΦ hzn, ← hEqΦ hwn]
   exact heq (φ n)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

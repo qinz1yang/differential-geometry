@@ -109,7 +109,7 @@ theorem mfderiv_extChartAt_verticalTangent (p : TotalSpace F V) {b : AddCircle (
   let γ : ℝ → TotalSpace F V := fun s => ⟨b, s • v⟩
   have hγ0 : γ 0 = zeroSection F V b := by simp [γ, zeroSection]
   have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) γ 0 :=
-    ((DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul (IB := 𝓘(ℝ, ℝ))
+    ((DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_totalSpace_smul (IB := 𝓘(ℝ, ℝ))
       (F := F) (V := V)).comp (contMDiff_id.prodMk
         (contMDiff_const (c := (⟨b, v⟩ : TotalSpace F V))))).mdifferentiableAt (by simp)
   have hmem : γ 0 ∈ (chartAt (ModelProd ℝ F) p).source :=

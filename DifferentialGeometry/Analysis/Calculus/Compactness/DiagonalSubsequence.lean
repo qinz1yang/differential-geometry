@@ -9,8 +9,8 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
+
 
 open Filter Topology
 
@@ -86,5 +86,5 @@ theorem exists_strictMono_le_comp_of_tendsto_atTop {Tno : ℕ → ℝ}
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, Θ n ≤ Tno (φ n) :=
   Filter.extraction_forall_of_eventually (fun n => h.eventually_ge_atTop (Θ n))
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.Compactness

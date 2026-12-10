@@ -14,11 +14,9 @@ open DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
-open Surgery.Topology
 
 section
 
@@ -30,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
 theorem exists_smoothDisk_sequence_tendsto_area_of_minimizingDiskCompetitor
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (v : DiskCompetitor g γ.toContinuousLoop)
     (hupper : ∀ epsilon : ℝ, 0 < epsilon →
       ∃ w : SmoothDisk (I := I) (Q := Q),
@@ -58,7 +56,7 @@ theorem exists_smoothDisk_sequence_tendsto_area_of_minimizingDiskCompetitor
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
 theorem smoothDiskDensityAt_iff_areaUpperApproximation_of_minimizingDiskCompetitor
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
     (v : DiskCompetitor g γ.toContinuousLoop)
     (hmin : ∀ u : SmoothDisk (I := I) (Q := Q),
       (∀ theta, u.map (diskBoundary theta) = γ theta) →
@@ -82,12 +80,11 @@ theorem smoothDiskDensityAt_iff_areaUpperApproximation_of_minimizingDiskCompetit
 
 end
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 open DifferentialGeometry.Geometry.Measure
 
-open Surgery.Topology
 
 section
 
@@ -104,7 +101,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 end
 

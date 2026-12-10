@@ -25,17 +25,16 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Metric.Comparison
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-  {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
+  {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
 theorem secDelta_pos {C2 Rlow : ℝ} (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow) :
@@ -80,15 +79,15 @@ theorem secLower_constant_real {C2 C2' Rlow Q Q' δ : ℝ} (hC2 : 1 ≤ C2)
   nlinarith
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
-theorem secLower_image_of_comparison {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P}
-    {g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P N ∞} {A : Set P}
+theorem secLower_image_of_comparison {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P}
+    {g' : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N} {F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P N ∞} {A : Set P}
     {order : ℕ} {δ C2 C2' Rlow Q Q' : ℝ}
-    (C : MetricComparisonOn (fun _ => g) (fun _ => g') F A {0} order δ)
+    (C : Neck.MetricComparisonOn (fun _ => g) (fun _ => g') F A {0} order δ)
     (U : Opens P) (hU : (U : Set P) ⊆ F.source) (hUA : (U : Set P) ⊆ A) (horder : 2 ≤ order)
     (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1 / 2) (hδ : δ ≤ C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2)))
     (hC2 : 1 ≤ C2) (hC2' : 1000 * C2 ≤ C2') (hRlow : 0 < Rlow) (hQ : Rlow ≤ Q)
     (hQ' : Q' ≤ 2 * Q) (hsec : SecLower g (C2⁻¹ * Q) U)
-    (hrm : ∀ y ∈ (U : Set P), Real.sqrt (normSq0S (I := Topology.Manifold.ThreeSpaceModel) g y 4 (metricRm04 g y)) ≤ C2 * Q) :
+    (hrm : ∀ y ∈ (U : Set P), Real.sqrt (normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g y 4 (metricRm04 g y)) ≤ C2 * Q) :
     SecLower g' (C2'⁻¹ * Q') (F '' (U : Set P)) := by
   have hQp : 0 < Q := hRlow.trans_le hQ
   have hK : 0 ≤ C2 * Q := by positivity
@@ -102,22 +101,24 @@ theorem secLower_image_of_comparison {g : SmoothRiemannianMetric Topology.Manifo
   have hs := C.secLower_image U hU hUA (s := 0) rfl hδ1 horder (by positivity) hK hsec hrm'
   exact hs.mono (secLower_constant_real hC2 hC2' hRlow hQ hQ' hδ0 hδ)
 
-end DifferentialGeometry.Geometry.Metric.Comparison
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem connectedComponent_subset_interior_old (E : MetricCutCapEvent P Q a s)
     {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q)
     (htube : ∀ i, Disjoint (connectedComponent p)
       (Set.range (E.transition.trace.tubes.tube i))) :
     connectedComponent p ⊆ interior (Subtype.val '' E.old) := by
-  have : LocallyConnectedSpace P.Carrier := ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
+  have : LocallyConnectedSpace P.Carrier := ChartedSpace.locallyConnectedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier
   set T := E.transition.trace.tubes with hT
   have hcore : connectedComponent p ⊆ T.core := by
     intro y hy hband
@@ -145,6 +146,6 @@ theorem connectedComponent_subset_interior_old (E : MetricCutCapEvent P Q a s)
     exact Set.disjoint_left.mp (htube i) hy ⟨z, hz⟩
   exact interior_maximal hsub isOpen_connectedComponent
 
-end MetricCutCapEvent
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent

@@ -14,8 +14,7 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -45,7 +44,7 @@ theorem covDerivAlong_diskMapVelocity
     exact congrArg (fun p : TangentBundle 𝓘(ℝ, E) M => (p.2 : E))
       (tangent_velocity_comp (((hU _ hr).contMDiffAt (hs.mem_nhds hr)).mdifferentiableAt (by simp))
         (hc.differentiable (by simp) r))
-  rw [DifferentialGeometry.Geometry.Riemannian.Variation.covDerivAlong_congr_of_eventuallyEq g (U ∘ c) heq]
+  rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq g (U ∘ c) heq]
   exact Connection.covDerivAlong_comp_apply (A := ℂ) g hs hU (hc.differentiable (by simp) t)
     ((contDiff_infty_iff_deriv.mp hc).2.differentiable (by simp) t) hz
 

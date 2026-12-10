@@ -7,25 +7,23 @@ public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Set Function Filter Metric
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Flow
 
 section LipschitzOnCompact
 
@@ -40,7 +38,7 @@ lemma chartPhaseVF_locallyLipschitzOn_of_compact
     LocallyLipschitzOn K (chartPhaseVF (I := I) g α) := by
   intro z hz
   obtain ⟨L, t, ht, hL⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.chartPhaseVF_lipschitzOnWith_locally (I := I) g α (hK_subset hz)
+    DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.chartPhaseVF_lipschitzOnWith_locally (I := I) g α (hK_subset hz)
   refine ⟨L, t, ?_, hL⟩
   exact mem_nhdsWithin_of_mem_nhds ht
 
@@ -160,9 +158,9 @@ theorem chartPhaseVF_orbit_uniqueness_uniform_Ioo_closedBall
 
 end UniformOnClosedBall
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
 
 end

@@ -11,10 +11,10 @@ open Set
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem exists_collarFillingDiffeomorph_of_mappingClassLinear
-    (hT : TorusMappingClassLinear) {W W' : CompactCarrier.{u}} {d : SeifertData}
+    (hT : TorusMappingClassLinear) {W W' : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (B : SeifertBlock W d) (B' : SeifertBlock W' d) (hport : B.port = B'.port)
     (ho : (B.product.pieceDiffeomorph B'.product).preservesOrientation
       (B.presentation.cutCarrier.orientation.restrictOpen
@@ -63,4 +63,4 @@ theorem exists_collarFillingDiffeomorph_of_mappingClassLinear
       B'.toPrimitiveFilling ψ H hHo δ₀ hδ₀ hδ₀1 hgerm hslope
   exact ⟨F, hFo, δ, hδ, hδ1, fun r p hp hlt => hfree r p hp hlt⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

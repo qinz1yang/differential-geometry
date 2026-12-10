@@ -64,8 +64,8 @@ theorem exists_roundThreeSphere_solitonModelCovering_of_rank_three
     intro x
     have hrankg := (gradientRicciSoliton_metricCurvatureOperatorRankAt_eq g f (show (0 : ℝ) ≤ 1 by norm_num)
       h.1 h.2.1 hdim x x₀).trans hrank
-    change metricCurvatureOperatorRankAt (Diffeomorph.pullbackMetricCross g Phi.symm) x _ = 3
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+    change metricCurvatureOperatorRankAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi.symm) x _ = 3
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
       metricCurvatureOperatorRankAt_localPull g Phi.symm Phi.symm.isLocalDiffeomorph x (by change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3; simp) hdim]
     exact hrankg
   have hcone : ∀ x : M, metricAlgebraicCurvatureTensorAt k x ∈

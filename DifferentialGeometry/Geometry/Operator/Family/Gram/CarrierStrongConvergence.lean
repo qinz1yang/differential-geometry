@@ -12,7 +12,7 @@ open Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open scoped Manifold Topology ContDiff Interval
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -21,9 +21,9 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M]
 
-theorem chartKin_tendsto_of_carrier {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartKin_tendsto_of_carrier {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (alpha : M) {L : Real} (hL : 0 ≤ L) (τ : Real → Real)
     (hτc : ContinuousOn τ (Icc (0 : Real) L))
     (hτregularity : MapsTo τ (Icc (0 : Real) L) D.carrier)
@@ -133,6 +133,6 @@ theorem chartKin_tendsto_of_carrier {D : RealTimeInterval}
   dsimp only [A, ALim] at hq
   simpa only [smul_apply, real_inner_smul_left] using hq
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram
 
 end

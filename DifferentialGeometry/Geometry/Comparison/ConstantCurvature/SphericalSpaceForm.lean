@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 set_option autoImplicit false
 
@@ -30,8 +30,8 @@ namespace Geometry
 
 universe u uE uH
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -49,7 +49,7 @@ theorem exists_isometric_quotient_round_sphere_of_constant_positive_sectional_cu
     {n : ℕ} [NeZero n] (hn : 1 < n)
     (hbdry : I.Boundaryless) (hdim : Module.finrank ℝ E = n)
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : Riemannian.IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (c : ℝ) (hc : 0 < c)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
       riemannOp (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) x X Y Z =
@@ -69,24 +69,24 @@ theorem exists_isometric_quotient_round_sphere_of_constant_positive_sectional_cu
   have hdim2 : 2 ≤ Module.finrank ℝ E := by
     rw [hdim]
     omega
-  have hsecLower : ∀ x : M, Riemannian.SectionalBoundedBelowAt (I := I) g x c := by
+  have hsecLower : ∀ x : M, Comparison.SectionalBoundedBelowAt (I := I) g x c := by
     intro x v w
     rw [hsec x v w]
     exact le_of_eq (by ring)
-  have hRic' : Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g
+  have hRic' : Comparison.BonnetMyers.RicciBoundedBelow (I := I) g
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * c) :=
-    Riemannian.ricciLower_of_sectionalBoundedBelow (I := I) g (K := c) hsecLower
+    Comparison.ricciLower_of_sectionalBoundedBelow (I := I) g (K := c) hsecLower
   have hcast : (((Module.finrank ℝ E - 1 : ℕ) : ℝ)) =
       ((Module.finrank ℝ E : ℝ) - 1) := by
     rw [Nat.cast_sub (by omega : 1 ≤ Module.finrank ℝ E)]
     norm_num
-  have hRic : Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g
+  have hRic : Comparison.BonnetMyers.RicciBoundedBelow (I := I) g
       (((Module.finrank ℝ E : ℝ) - 1) * c) := by
     rw [← hcast]
     exact hRic'
   let : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; exact NeZero.ne n⟩
   let : CompactSpace M :=
-    Riemannian.BonnetMyers.bonnet_myers_compactSpace_of_ricci_bound
+    Comparison.BonnetMyers.bonnet_myers_compactSpace_of_ricci_bound
       (I := I) (M := M) g hdim2 hc hRic hEnorm
   obtain ⟨data, Φ⟩ :=
     roundSphereQuotientOfConstantPositiveSectionalCurvature
@@ -102,16 +102,16 @@ local instance sphericalBorel : BorelSpace Z := ⟨rfl⟩
 
 theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constantCurvature
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Z]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Z]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Z]
     [T2Space Z] [CompactSpace Z] [SimplyConnectedSpace Z]
-    (h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Z)
-    (hcc : ∀ z (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
+    (h : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Z)
+    (hcc : ∀ z (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z),
       metricRm04At h z (fun i : Fin 4 => ![v, w, w, v] i) =
         (1 / 6 : ℝ) * (h.inner z v v * h.inner z w w - (h.inner z v w) ^ 2)) :
     ENNReal.ofReal (8 * Real.sqrt 6 * Real.pi) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel Z h univ := by
-  have hsec : ∀ x : Z, ∀ X Y : TangentSpace Topology.Manifold.ThreeSpaceModel x,
-      metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := Z) h x X Y Y X =
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Z h univ := by
+  have hsec : ∀ x : Z, ∀ X Y : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
+      metricRm04StandardAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Z) h x X Y Y X =
         (1 / 6 : ℝ) *
           (h.inner x X X * h.inner x Y Y - h.inner x X Y * h.inner x X Y) := by
     intro x X Y
@@ -121,10 +121,10 @@ theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constant
     rw [metricRm04StandardAt_apply, hvec, hcc, sq]
   obtain ⟨Φ, hΦ⟩ :=
     exists_isometry_round_sphere_of_constant_positive_sectional_curvature
-      (I := Topology.Manifold.ThreeSpaceModel) (M := Z) (n := 3) (by norm_num)
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Z) (n := 3) (by norm_num)
       (by simp) h (1 / 6) (by norm_num) hsec
-  let F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel
-      Topology.Manifold.ThreeSpaceModel Z
+  let F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
+      DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Z
       (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞ :=
     { toPartialEquiv := Φ.toHomeomorph.toPartialEquiv
       open_source := isOpen_univ
@@ -132,7 +132,7 @@ theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constant
       contMDiffOn_toFun := Φ.contMDiff.contMDiffOn
       contMDiffOn_invFun := Φ.symm.contMDiff.contMDiffOn }
   have hcmp := DifferentialGeometry.Geometry.Neck.riemannianVolumeMeasure_image_sandwich
-    (J := Topology.Manifold.ThreeSpaceModel) (k := h)
+    (J := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (k := h)
     (g := roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
     F isOpen_univ (by simp [F]) isCompact_univ (subset_univ _)
     (by norm_num : (0 : ℝ) < 6) (by norm_num : (0 : ℝ) < 1 / 6)
@@ -158,8 +158,8 @@ theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constant
     exact image_univ_of_surjective Φ.surjective
   have hupper := hcmp.2
   rw [himage] at hupper
-  rw [show Module.finrank ℝ DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace = 3 by
-    simp [DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace]] at hupper
+  rw [show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]] at hupper
   have hd : ENNReal.ofReal (Real.sqrt ((1 / 6 : ℝ) ^ 3)) *
       ENNReal.ofReal (6 * Real.sqrt 6) = 1 := by
     rw [← ENNReal.ofReal_mul (by positivity)]
@@ -172,21 +172,21 @@ theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constant
         norm_num]
       field_simp
     rw [hsq, ENNReal.ofReal_one]
-  have hmul : riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel)
+  have hmul : riemannianVolumeMeasure (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       (M := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) Set.univ *
       ENNReal.ofReal (6 * Real.sqrt 6) ≤
-      riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := Z) h Set.univ := by
+      riemannianVolumeMeasure (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Z) h Set.univ := by
     calc
-      riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel)
+      riemannianVolumeMeasure (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
           (M := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
           (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) Set.univ *
           ENNReal.ofReal (6 * Real.sqrt 6) ≤
           (ENNReal.ofReal (Real.sqrt ((1 / 6 : ℝ) ^ 3)) *
-            riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel)
+            riemannianVolumeMeasure (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
               (M := Z) h Set.univ) * ENNReal.ofReal (6 * Real.sqrt 6) := by
             gcongr
-      _ = riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := Z) h Set.univ := by
+      _ = riemannianVolumeMeasure (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Z) h Set.univ := by
             rw [mul_assoc, mul_comm _ (ENNReal.ofReal (6 * Real.sqrt 6)),
               ← mul_assoc, hd, one_mul]
   calc
@@ -195,13 +195,13 @@ theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constant
           rw [← ENNReal.ofReal_mul (by positivity)]
           congr 1
           ring
-    _ ≤ riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel)
+    _ ≤ riemannianVolumeMeasure (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
           (M := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
           (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) Set.univ *
           ENNReal.ofReal (6 * Real.sqrt 6) := by
           gcongr
           exact ofReal_four_pi_div_three_le_riemannianVolumeMeasure_roundMetric_univ
-    _ ≤ riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := Z) h Set.univ := hmul
+    _ ≤ riemannianVolumeMeasure (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := Z) h Set.univ := hmul
 
 end SphericalVolumeBound
 

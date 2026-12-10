@@ -132,7 +132,7 @@ theorem exists_target_valued_smooth_approximation_tendsto_energy_on_ball
       (Measure.restrict_mono_set volume hBΩ)
   refine ⟨v ∘ φ, fun n => hv (φ n), fun n => hvLip (φ n), fun n => hvK (φ n),
     hval.comp hφ.tendsto_atTop, fun j => (hder j).comp hφ.tendsto_atTop, ?_⟩
-  exact tendsto_integral_target_metric_energy_of_strong_approximation
+  exact Integration.Integral.tendsto_integral_target_metric_energy_of_strong_approximation
     Metric.isOpen_ball.measurableSet Metric.ball_subset_closedBall hK A hA f (v ∘ φ)
     (fun n => (hv (φ n)).of_le (by simp)) (fun n => hvK (φ n))
     (ae_mono (Measure.restrict_mono_set volume hBΩ) hfK) hae
@@ -338,7 +338,7 @@ private theorem eLpNorm_fderiv_sub_comp_plane_repr_ball
       eLpNorm (fun x => fderiv ℝ u x (EuclideanSpace.single j 1) - G x)
         2 (volume.restrict (Metric.ball (0 : E) a)) := by
   simp only [fderiv_comp_plane_repr]
-  exact eLpNorm_comp_complex_plane_repr_ball
+  exact Integration.Measure.eLpNorm_comp_complex_plane_repr_ball
     (fun x => fderiv ℝ u x (EuclideanSpace.single j 1) - G x) 2 a
 
 variable {ι : Type*} [Fintype ι]
@@ -391,7 +391,7 @@ theorem exists_lipschitz_complex_target_approximation_tendsto_energy_on_ball
     have heq (n : ℕ) : eLpNorm (fun z => v n z - f (e z)) 2
         (volume.restrict (Metric.ball (0 : ℂ) a)) =
         eLpNorm (fun x => u n x - f x) 2 (volume.restrict (Metric.ball (0 : E) a)) :=
-      eLpNorm_comp_complex_plane_repr_ball (fun x => u n x - f x) 2 a
+      Integration.Measure.eLpNorm_comp_complex_plane_repr_ball (fun x => u n x - f x) 2 a
     simpa only [heq] using hval
   have hvder (j : Fin 2) : Tendsto (fun n => eLpNorm (fun z =>
       fderiv ℝ (v n) z (Complex.orthonormalBasisOneI j) -
@@ -409,10 +409,10 @@ theorem exists_lipschitz_complex_target_approximation_tendsto_energy_on_ball
     simpa only [heq] using hder j
   have hvae : ∀ᵐ z ∂volume.restrict (Metric.ball (0 : ℂ) a),
       Tendsto (fun n => v n z) atTop (𝓝 (f (e z))) :=
-    (measurePreserving_complex_plane_repr_ball a).quasiMeasurePreserving.ae hae
+    (Integration.Measure.measurePreserving_complex_plane_repr_ball a).quasiMeasurePreserving.ae hae
   have hvbound (n : ℕ) : (∫ z in Metric.ball (0 : ℂ) a, ‖fderiv ℝ (v n) z‖ ^ 2) ≤ B := by
     simp only [v, e, norm_fderiv_comp_plane_repr]
-    rw [integral_comp_complex_plane_repr_ball (fun x => ‖fderiv ℝ (u n) x‖ ^ 2) a]
+    rw [Integration.Measure.integral_comp_complex_plane_repr_ball (fun x => ‖fderiv ℝ (u n) x‖ ^ 2) a]
     exact hbound n
   refine ⟨v, L, B, hB, hvLip, hv, hvK, hvval, hvder, hvae, hvbound, ?_⟩
   have hi (n : ℕ) (j : Fin 2) : IntegrableOn (fun x =>
@@ -454,7 +454,7 @@ theorem exists_lipschitz_complex_target_approximation_tendsto_energy_on_ball
     simp only [v, e] at hd0 hd1 ⊢
     simp_rw [hd0, hd1]
     simp only [Function.comp_apply]
-    rw [integral_div, integral_comp_complex_plane_repr_ball (fun x =>
+    rw [integral_div, Integration.Measure.integral_comp_complex_plane_repr_ball (fun x =>
       A (u n x) (fderiv ℝ (u n) x (EuclideanSpace.single 0 1))
         (fderiv ℝ (u n) x (EuclideanSpace.single 0 1)) +
       A (u n x) (fderiv ℝ (u n) x (EuclideanSpace.single 1 1))

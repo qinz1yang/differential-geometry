@@ -14,7 +14,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -123,7 +123,7 @@ theorem productCurve_curvature_le_of_window {c : ProductCurve M}
 
 variable [compactM : CompactSpace M] [nonemptyM : Nonempty M] [hBoundary : I.Boundaryless]
 include t2M compactM nonemptyM hBoundary
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 
 omit [CompleteSpace E] [SigmaCompactSpace M] compactM nonemptyM t2M in
@@ -142,4 +142,4 @@ theorem good_time_arc_bound (g : ℝ → SmoothRiemannianMetric I M)
       ((le_div_iff₀ hB).mp hrB)
   exact hcs.trans ((Real.sqrt_le_sqrt hprod).trans_eq (Real.sqrt_sq hδ.le))
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

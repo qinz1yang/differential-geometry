@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Filter DifferentialGeometry.TensorLieDeriv DifferentialGeometry.Tensor0SBundle
+open Bundle Set Filter DifferentialGeometry.Geometry.Connection.TensorNabla DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -145,7 +145,7 @@ private theorem finiteJet_chart_apply {s : ℕ} (A : (x : M) → Tensor0SSpace s
         (extChartAt I x₀ q) c =
       A q (fun a => tangentConstInChart (𝕜 := ℝ) (I := I) x₀ (c a) q) := by
   have hq' : q ∈ (extChartAt I x₀).source := by simpa [extChartAt_source] using hq
-  rw [tensor0SModelInChart_apply, (extChartAt I x₀).left_inv hq']
+  rw [FixedChart.tensor0SModelInChart_apply, (extChartAt I x₀).left_inv hq']
   rfl
 
 omit [T2Space M] [CompleteSpace E] in
@@ -182,7 +182,7 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
   have hTq := finiteJet_chart_center_diff T q hsec
   have hpairC : ContMDiffAt I 𝓘(ℝ, ℝ) 1
       (fun p : M => T p (fun a : Fin s => X (c a.succ) p)) q :=
-    TensorMultilinear.contMDiffAt_section_apply_one (I := I) (M := M) (n := s) (x₀ := q)
+    Multilinear.Bundle.contMDiffAt_section_apply_one (I := I) (M := M) (n := s) (x₀ := q)
       T (hsec.of_le (by norm_num)) (fun a p => X (c a.succ) p)
       (fun a => ((X (c a.succ)).contMDiff q).of_le (by norm_num))
   have hpair : MDifferentiableAt I 𝓘(ℝ, ℝ)
@@ -322,7 +322,7 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
       (X (c a.succ))) x₀
   have hκ : ∀ a i, DifferentiableWithinAt ℝ (κ a i) R y₀ := fun a i =>
     (LinearMap.toContinuousLinearMap (b.coord i)).differentiableAt.comp_differentiableWithinAt
-      (x := y₀) (tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
+      (x := y₀) (Regularity.tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
         (I := I) (W a) x₀ (hWsmooth a))
   have hframe : ∀ᶠ y in 𝓝[R] y₀, ∀ᶠ p in 𝓝 ((extChartAt I x₀).symm y), ∀ i, X i p =
       tangentConstInChart (𝕜 := ℝ) (I := I) x₀ (b i) p := by
@@ -371,14 +371,14 @@ private theorem finiteJet_fderivWithin_eq_pi {r : ℕ} (Ψ : E → Tensor0SModel
     (hΨ : ∀ c : Fin r → Fin (Module.finrank ℝ E),
       DifferentiableWithinAt ℝ (fun y => Ψ y (fun a => Module.finBasis ℝ E (c a))) (Set.range I) y₀) :
     fderivWithin ℝ Ψ (Set.range I) y₀ =
-      ((Tensor.Multilinear.continuousMultilinearMapBasis (Module.finBasis ℝ E) r).equivFunL.symm :
+      ((Multilinear.Bundle.continuousMultilinearMapBasis (Module.finBasis ℝ E) r).equivFunL.symm :
           ((Fin r → Fin (Module.finrank ℝ E)) → ℝ) →L[ℝ] Tensor0SModel r ℝ E).comp
         (ContinuousLinearMap.pi fun c => fderivWithin ℝ
           (fun y => Ψ y (fun a => Module.finBasis ℝ E (c a))) (Set.range I) y₀) := by
-  let L := (Tensor.Multilinear.continuousMultilinearMapBasis (Module.finBasis ℝ E) r).equivFunL
+  let L := (Multilinear.Bundle.continuousMultilinearMapBasis (Module.finBasis ℝ E) r).equivFunL
   have hL : (⇑L ∘ Ψ) = fun y c => Ψ y (fun a => Module.finBasis ℝ E (c a)) := by
     funext y c
-    exact Tensor.Multilinear.continuousMultilinearMap_basis_repr (Module.finBasis ℝ E) r (Ψ y) c
+    exact Multilinear.Bundle.continuousMultilinearMap_basis_repr (Module.finBasis ℝ E) r (Ψ y) c
   have h1 := L.comp_fderivWithin (f := Ψ) hy₀
   rw [hL, fderivWithin_pi hΨ hy₀] at h1
   rw [h1]
@@ -433,8 +433,8 @@ theorem iteratedMetricCovariantDerivative_eq_of_chart_jet (G : SmoothRiemannianM
   have huniq : UniqueDiffWithinAt ℝ (Set.range I) (extChartAt I x₀ x₀) :=
     I.uniqueDiffOn _ hy₀R
   have hk0 : T x₀ = T' x₀ := by
-    rw [tensor0SModelInChart_center_eq_tensor0SModelAt,
-      tensor0SModelInChart_center_eq_tensor0SModelAt] at h0
+    rw [FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt,
+      FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt] at h0
     let e := trivializationAt (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p) x₀
     have hx : x₀ ∈ e.baseSet := (by change x₀ ∈ (trivializationAt E (TangentSpace I) x₀).baseSet; simp [TangentBundle.trivializationAt_baseSet])
     have h := congrArg (e.symm x₀) h0

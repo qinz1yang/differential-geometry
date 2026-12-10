@@ -15,7 +15,7 @@ open Bundle
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.VectorBundle
 
-namespace DifferentialGeometry.Geometry.Submersion
+namespace DifferentialGeometry.Geometry.Manifold.Submersion
 
 variable {E E' : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -162,4 +162,4 @@ theorem exists_unique_smooth_horizontal_lift
       (W := TangentSpace J (f x)) (g.inner x) (g.pos x) (mfderiv I J f x)
       ((hX'.1 x).trans (hrel x).symm) (hX'.2.1 x) (horth x)
 
-end DifferentialGeometry.Geometry.Submersion
+end DifferentialGeometry.Geometry.Manifold.Submersion

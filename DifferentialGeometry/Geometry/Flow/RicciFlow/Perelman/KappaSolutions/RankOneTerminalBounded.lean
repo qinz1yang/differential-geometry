@@ -23,9 +23,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold _root_.MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -84,49 +83,49 @@ section Flow
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
+  {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
 
-local instance terminalJetsTopology {D : RealTimeInterval}
+local instance terminalJetsTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance terminalJetsCharted {D : RealTimeInterval}
+local instance terminalJetsCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance terminalJetsSmooth {D : RealTimeInterval}
+local instance terminalJetsSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance terminalJetsC1 {D : RealTimeInterval}
+private local instance terminalJetsC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance terminalJetsT2 {D : RealTimeInterval}
+private local instance terminalJetsT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance terminalJetsSigma {D : RealTimeInterval}
+private local instance terminalJetsSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance terminalJetsTangentT2 {D : RealTimeInterval}
+private local instance terminalJetsTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-local instance terminalJetsInhabited {D : RealTimeInterval}
+local instance terminalJetsInhabited {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : Inhabited F.M := ⟨F.basepoint⟩
-local instance terminalJetsLocallyPathConnected {D : RealTimeInterval}
+local instance terminalJetsLocallyPathConnected {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : LocallyPathConnectedSpace F.M := by
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance terminalJetsSemilocallySimplyConnected {D : RealTimeInterval}
+local instance terminalJetsSemilocallySimplyConnected {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
 
 omit [I.Boundaryless] in
 private theorem klim_rescaled_terminal_jet_bound {kappa : ℝ} (hK : KLim (I := I) kappa F)
     {K : ℝ → ℝ}
-    (hKbound : ∀ (D' : RealTimeInterval) (G : PointedFlowData.{u, uE, uH} (I := I) D'),
+    (hKbound : ∀ (D' : Analysis.TimeInterval.RealTimeInterval) (G : PointedFlowData.{u, uE, uH} (I := I) D'),
       KLim kappa G → G.S.scalar 0 G.basepoint = 1 →
       ∀ A : ℝ, 0 ≤ A → ∀ s : ℝ, s ≤ 0 → ∀ m : ℕ, ∀ z : G.M,
         riemannianEDistOf (I := I) (G.S.metric 0) G.basepoint z ≤ ENNReal.ofReal A →
-        curvDerivNorm (I := I) m (G.S.metric s) z ≤
+        CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (G.S.metric s) z ≤
           shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A)
     (A : ℝ) (hA : 0 ≤ A) (m : ℕ) (x : F.M) (c : ℝ) (hc : 0 < c)
     (hvalue : F.S.scalar 0 x = c) (z : F.M)
     (hz : riemannianEDistOf (I := I) (scaleMetric c hc (F.S.metric 0)) x z ≤
       ENNReal.ofReal A) :
-    curvDerivNorm (I := I) m (scaleMetric c hc (F.S.metric 0)) z ≤
+    CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (scaleMetric c hc (F.S.metric 0)) z ≤
       shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A := by
   have h0 : (0 : ℝ) ∈ D.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
@@ -141,24 +140,24 @@ private theorem klim_rescaled_terminal_jet_bound {kappa : ℝ} (hK : KLim (I := 
       (curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq 0 c hc h0 x).S.scalar 0
         (curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq 0 c hc h0 x).basepoint = 1 :=
     curvatureNormalizedFlow_scalar_base F hK.carrier_eq hK.regular_eq 0 c hc h0 x hvalue
-  have hres := hKbound ancientTimeInterval
+  have hres := hKbound DifferentialGeometry.Geometry.Neck.ancientTimeInterval
     (curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq 0 c hc h0 x) hKG hbase A hA 0 le_rfl
     m z (by rw [hGmetric]; exact hz)
   rwa [hGmetric] at hres
 
 private theorem terminal_surface_factor_jet_le {kappa : ℝ} (hK : KLim (I := I) kappa F)
     (P : TerminalSurfaceProduct (I := I) (F.S.metric 0)) {K : ℝ → ℝ}
-    (hKbound : ∀ (D' : RealTimeInterval) (G : PointedFlowData.{u, uE, uH} (I := I) D'),
+    (hKbound : ∀ (D' : Analysis.TimeInterval.RealTimeInterval) (G : PointedFlowData.{u, uE, uH} (I := I) D'),
       KLim kappa G → G.S.scalar 0 G.basepoint = 1 →
       ∀ A : ℝ, 0 ≤ A → ∀ s : ℝ, s ≤ 0 → ∀ m : ℕ, ∀ z : G.M,
         riemannianEDistOf (I := I) (G.S.metric 0) G.basepoint z ≤ ENNReal.ofReal A →
-        curvDerivNorm (I := I) m (G.S.metric s) z ≤
+        CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (G.S.metric s) z ≤
           shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A)
     (A : ℝ) (hA : 0 ≤ A) (m : ℕ) (q : P.S)
     (hQ : 0 < metricScalarAt (I := 𝓡 2) P.h q) (y : P.S)
     (hy : riemannianEDistOf (I := 𝓡 2)
       (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ P.h) q y ≤ ENNReal.ofReal A) :
-    curvDerivNorm (I := 𝓡 2) m
+    CurvatureOperator.Derivatives.curvDerivNorm (I := 𝓡 2) m
         (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ P.h) y ≤
       shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A := by
   classical
@@ -169,14 +168,14 @@ private theorem terminal_surface_factor_jet_le {kappa : ℝ} (hK : KLim (I := I)
   let gU : SmoothRiemannianMetric I (UniversalCover F.M) :=
     UniversalCover.liftedMetric (I := I) g
   let gP : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) (P.S × ℝ) :=
-    Diffeomorph.pullbackMetricCross gU P.Phi
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gU P.Phi
   have hx : metricScalarAt (I := I) (F.S.metric 0)
       (UniversalCover.proj (P.Phi (q, 0))) = c :=
     Geometry.Metric.universalCover_product_scalar_eq (F.S.metric 0) P.h P.Phi P.product q 0
   have hgP : ∀ (z : P.S) (s : ℝ) (v w : TangentSpace (𝓡 2) z) (a b : ℝ),
       gP.inner (z, s) (v, a) (w, b) = h.inner z v w + c * (a * b) := by
     intro z s v w a b
-    have hA := Diffeomorph.pullbackMetricCross_inner gU P.Phi (z, s) (v, a) (w, b)
+    have hA := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner gU P.Phi (z, s) (v, a) (w, b)
     have hB := liftedMetric_scaleMetric_inner (I₁ := I) c hQ (F.S.metric 0)
       (P.Phi (z, s))
       (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I P.Phi (z, s) (v, a))
@@ -199,12 +198,12 @@ private theorem terminal_surface_factor_jet_le {kappa : ℝ} (hK : KLim (I := I)
         riemannianEDistOf_prodMk_le h gP c hgP 0 q y
       _ ≤ ENNReal.ofReal A := hy
   calc
-    curvDerivNorm (I := 𝓡 2) m h y ≤
-        curvDerivNorm (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) m gP (y, 0) :=
+    CurvatureOperator.Derivatives.curvDerivNorm (I := 𝓡 2) m h y ≤
+        CurvatureOperator.Derivatives.curvDerivNorm (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) m gP (y, 0) :=
       curvDerivNorm_le_product_real_of_inner_eq h gP c hQ hgP m y 0
-    _ = curvDerivNorm (I := I) m gU (P.Phi (y, 0)) :=
+    _ = CurvatureOperator.Derivatives.curvDerivNorm (I := I) m gU (P.Phi (y, 0)) :=
       curvatureDerivativeNorm_pullbackMetricCross gU P.Phi m (y, 0)
-    _ = curvDerivNorm (I := I) m g
+    _ = CurvatureOperator.Derivatives.curvDerivNorm (I := I) m g
         (UniversalCover.proj (P.Phi (y, 0))) :=
       Geometry.Metric.curvDerivNorm_liftedMetric g m (P.Phi (y, 0))
     _ ≤ shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A :=
@@ -222,7 +221,7 @@ theorem terminal_surface_factor_local_jets {kappa : ℝ} (hK : KLim (I := I) kap
           riemannianEDistOf (I := 𝓡 2)
               (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ P.h) q y ≤
             ENNReal.ofReal A →
-          curvDerivNorm (I := 𝓡 2) m
+          CurvatureOperator.Derivatives.curvDerivNorm (I := 𝓡 2) m
             (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ P.h) y ≤ C := by
   classical
   obtain ⟨K, _hKpos, hKbound⟩ :=
@@ -252,11 +251,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
-open CanonicalNeighborhood
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
@@ -282,37 +280,37 @@ section Flow
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
+  {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
 
-local instance rankOneTopology {D : RealTimeInterval}
+local instance rankOneTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance rankOneCharted {D : RealTimeInterval}
+local instance rankOneCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance rankOneSmooth {D : RealTimeInterval}
+local instance rankOneSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance rankOneC1 {D : RealTimeInterval}
+local instance rankOneC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance rankOneT2 {D : RealTimeInterval}
+private local instance rankOneT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance rankOneSigma {D : RealTimeInterval}
+private local instance rankOneSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance rankOneTangentT2 {D : RealTimeInterval}
+private local instance rankOneTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-local instance rankOneInhabited {D : RealTimeInterval}
+local instance rankOneInhabited {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : Inhabited F.M := ⟨F.basepoint⟩
-local instance rankOneLocallyPathConnected {D : RealTimeInterval}
+local instance rankOneLocallyPathConnected {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : LocallyPathConnectedSpace F.M := by
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance rankOneSemilocallySimplyConnected {D : RealTimeInterval}
+local instance rankOneSemilocallySimplyConnected {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
-private local instance rankOneMeasurable {D : RealTimeInterval}
+private local instance rankOneMeasurable {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : MeasurableSpace F.M := borel F.M
-private local instance rankOneBorel {D : RealTimeInterval}
+private local instance rankOneBorel {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : BorelSpace F.M := ⟨rfl⟩
 
 omit [I.Boundaryless] in
@@ -326,10 +324,10 @@ private theorem klim_terminal_tensor_noncollapsed {kappa : ℝ} (hK : KLim (I :=
         (riemannianBallOf (I := I) (F.S.metric 0) p rho) := by
   have h0 : (0 : ℝ) ∈ D.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
-  let B : FlowMetricBall (I := I) (M := F.M) F.S ⟨0, h0⟩ := ⟨p, rho, hrho⟩
+  let B : Noncollapsing.FlowMetricBall (I := I) (M := F.M) F.S ⟨0, h0⟩ := ⟨p, rho, hrho⟩
   have hB : B.IsSpatiallyRmControlled := by
     intro z hz
-    simpa only [B, FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply] using hRm z hz
+    simpa only [B, Noncollapsing.FlowMetricBall.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using hRm z hz
   have hvolume := (hK.noncollapsed ⟨0, h0⟩ B hB).2
   change ENNReal.ofReal kappa * ENNReal.ofReal rho ^ Module.finrank ℝ E ≤
     riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)

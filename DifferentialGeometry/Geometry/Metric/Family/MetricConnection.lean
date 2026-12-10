@@ -6,11 +6,11 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tenso
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.TimeInterval
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -93,7 +93,7 @@ variable [FiniteDimensional Real E]
       (E := fun x : M => Tensor0SSpace s I x) q.2 (A q.1.1 q.2))
 
 abbrev SmoothTwoTensorFamily : Type _ :=
-  Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  Real -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) 2
 
 structure SmoothTwoTensorFamilyOnSet
@@ -117,7 +117,7 @@ structure MetricFamilySmoothOn
     ContinuousOn (fun t : Real => (g_fam t).inner x X Y) D.carrier
   metricTensor_cont :
     tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
-      (fun t x => metricTensorField (I := I) (g_fam t) x)
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g_fam t) x)
   frameCompSmooth :
     forall {Idx : Type} [Fintype Idx]
       (frame : Idx -> (x : M) -> TangentSpace I x) {u : Set M},
@@ -135,4 +135,4 @@ structure MetricFamilySmoothOn
 
 end IntervalSmoothness
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

@@ -15,20 +15,20 @@ public import DifferentialGeometry.Analysis.ODE.PowerNormalized
 
 set_option autoImplicit false
 noncomputable section
-open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open Set MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.RicciFlow.Evolution
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {D : Analysis.TimeInterval.RealTimeInterval}
 
-def flowVolume (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (t : ℝ) : ℝ :=
+def flowVolume (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := P.Carrier)) (t : ℝ) : ℝ :=
   (riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t) univ).toReal
 
-theorem flowVolume_hasDerivAt (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+theorem flowVolume_hasDerivAt (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := P.Carrier))
     (hS : IsSolutionOn S D) {t : ℝ} (ht : t ∈ D.regular) :
     HasDerivAt (flowVolume S)
       (∫ x, - S.scalar t x ∂(riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t))) t := by
@@ -40,7 +40,7 @@ theorem flowVolume_hasDerivAt (S : SolutionFamily (I := ThreeModel) (M := P.Carr
   · refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
     simp
 
-theorem integral_neg_scalar_le (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+theorem integral_neg_scalar_le (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := P.Carrier))
     (t : ℝ) {k : ℝ} (hk0 : 0 ≤ k) (hk : ∀ x, -k ≤ S.scalar t x) :
     ∫ x, - S.scalar t x ∂(riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t)) ≤
       k * flowVolume S t := by
@@ -60,7 +60,7 @@ theorem integral_neg_scalar_le (S : SolutionFamily (I := ThreeModel) (M := P.Car
   · rw [integral_neg, integral_undef hint]
     simpa using mul_nonneg hk0 hV
 
-theorem flowVolume_normalized_antitone (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+theorem flowVolume_normalized_antitone (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := P.Carrier))
     (hS : IsSolutionOn S D) {c : ℝ} (hconv : Convex ℝ D.carrier)
     (hint : interior D.carrier ⊆ D.regular) (hpos : ∀ t ∈ D.carrier, 0 < t + c)
     (hR : ∀ t ∈ D.regular, ∀ x, -(3 / (2 * (t + c))) ≤ S.scalar t x) :

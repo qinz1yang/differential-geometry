@@ -12,9 +12,9 @@ public import DifferentialGeometry.Topology.Algebra.Group.Conjugacy
 
 @[expose] public section
 
-open MeasureTheory DifferentialGeometry.ProjectiveOrthogonalGroup
+open MeasureTheory
 
-namespace DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices
+namespace DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices
 
 section Instances
 
@@ -81,4 +81,4 @@ theorem isDiscrete_map_conj {Γ : Subgroup (PO n 1)} (g : PO n 1)
     (Homeomorph.image ((Homeomorph.mulLeft g).trans (Homeomorph.mulRight g⁻¹))
       (SetLike.coe Γ)).symm.isEmbedding.discreteTopology
 
-end DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices
+end DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices

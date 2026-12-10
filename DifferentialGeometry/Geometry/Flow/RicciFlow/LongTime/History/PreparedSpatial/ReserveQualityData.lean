@@ -4,22 +4,20 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
-def ClosedBirthPreparedClass.HasReserveQuality
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {B : ℝ}
+def _root_.DifferentialGeometry.RicciFlow.LongTime.History.ClosedBirthPreparedClass.HasReserveQuality
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {B : ℝ}
     (prepared : ClosedBirthPreparedClass pBase C P g B)
     (Dstar εReserve : ℝ) : Prop :=
   Dstar ≤ prepared.parameters.modelRadius ∧
@@ -28,9 +26,9 @@ def ClosedBirthPreparedClass.HasReserveQuality
   32 * prepared.Qall * prepared.radiusBound ^ 2 ≤ 1
 
 private theorem reserve_quality_of_same_prepared_class
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
     {Dstar εReserve : ℝ}
-    {P Q : OrientedThreeStage.{u}} {g : P.Metric} {g' : Q.Metric} {B B' : ℝ}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {g' : Q.Metric} {B B' : ℝ}
     {K : ClosedBirthPreparedClass pBase C P g B}
     {K' : ClosedBirthPreparedClass pBase C Q g' B'}
     (hP : P = Q) (hg : HEq g g') (hB : B = B') (hK : HEq K K')
@@ -41,4 +39,4 @@ private theorem reserve_quality_of_same_prepared_class
   cases (eq_of_heq hK)
   exact h
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

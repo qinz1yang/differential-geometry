@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Mast
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTensorContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricExistence
 
+open DifferentialGeometry.Topology.Manifold.Background
+
 @[expose] public section
 
 noncomputable section
@@ -21,17 +23,17 @@ universe u
 
 namespace OrientedThreeStage
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {T : ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {T : ℝ}
 
-theorem smoothUpTo_flowTo (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.smoothUpTo_flowTo (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
     P.MetricSmoothUpTo F.S.metric (Ico 0 T) := by
-  have hj := metricCLMSection_jointContMDiffOn_of_chartGram_on
+  have hj := DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on
     F.S.metric (Ico 0 T) F.joint
   intro p t ht
   obtain ⟨b, htb, hbT⟩ := exists_between ht.2
   have hb : 0 < b := ht.1.trans_lt htb
   obtain ⟨U, hU, hpU, hUbase, V, hV, htV, A, hA, hEq⟩ :=
-    MetricSmoothUpTo.of_contMDiffOn_Ico P F.S.metric hb hbT hj p t ⟨ht.1, htb.le⟩
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.MetricSmoothUpTo.of_contMDiffOn_Ico P F.S.metric hb hbT hj p t ⟨ht.1, htb.le⟩
   refine ⟨U, hU, hpU, hUbase, V ∩ Iio b, hV.inter isOpen_Iio,
     ⟨htV, htb⟩, A, ?_, ?_⟩
   · intro i j
@@ -39,20 +41,20 @@ theorem smoothUpTo_flowTo (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
   · intro s hs x hx i j
     exact hEq s ⟨hs.1.1, hs.2.1, hs.1.2.le⟩ x hx i j
 
-def incomingSlabOfFlowTo (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.incomingSlabOfFlowTo (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
     P.IncomingSlab 0 T where
   lt := F.time_pos
   flow := F.S
   equation := F.isSolution
-  smoothUpTo := smoothUpTo_flowTo F
+  smoothUpTo := DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.smoothUpTo_flowTo F
 
-theorem incomingSlabOfFlowTo_metric (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T)
-    (t : ℝ) : (incomingSlabOfFlowTo F).flow.metric t = F.S.metric t := rfl
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.incomingSlabOfFlowTo_metric (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T)
+    (t : ℝ) : (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.incomingSlabOfFlowTo F).flow.metric t = F.S.metric t := rfl
 
-theorem incomingSlabOfFlowTo_initial (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
-    (incomingSlabOfFlowTo F).flow.metric 0 = g := F.start
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.incomingSlabOfFlowTo_initial (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
+    (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.incomingSlabOfFlowTo F).flow.metric 0 = g := F.start
 
-theorem IncomingSlab.singularEndpoint_of_maximal {a s : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.singularEndpoint_of_maximal {a s : ℝ}
     (G : P.IncomingSlab a s) (hmax : isMaximalAtTerminalTime G.flow a s) :
     G.SingularEndpoint := by
   intro L hL d hd
@@ -82,31 +84,31 @@ theorem IncomingSlab.singularEndpoint_of_maximal {a s : ℝ}
   have hNL := (le_max_left (L ^ 2) (K ^ 2)).trans_lt hN
   exact Real.lt_sqrt_of_sq_lt hNL
 
-theorem exists_closedSlab_or_maximal_incomingSlab
-    (P : OrientedThreeStage.{u}) (g : P.Metric) {B : ℝ} (hB : 0 < B) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_closedSlab_or_maximal_incomingSlab
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) {B : ℝ} (hB : 0 < B) :
     (∃ G : P.ClosedSlab 0 B, G.flow.metric 0 = g) ∨
       ∃ (s : ℝ) (G : P.IncomingSlab 0 s), s ≤ B ∧
         G.flow.metric 0 = g ∧ isMaximalAtTerminalTime G.flow 0 s := by
   rcases exists_flowTo_beyond_or_maximal_before g B with ⟨T, hBT, F⟩ | ⟨s, F, hsB, hmax⟩
   · let Q := F.some
-    have hj := metricCLMSection_jointContMDiffOn_of_chartGram_on
+    have hj := DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on
       Q.S.metric (Ico 0 T) Q.joint
-    exact Or.inl ⟨ClosedSlab.ofClosedOpen P Q.time_pos Q.S Q.isSolution hj hB hBT, Q.start⟩
-  · exact Or.inr ⟨s, incomingSlabOfFlowTo F, hsB, F.start, hmax⟩
+    exact Or.inl ⟨DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.ofClosedOpen P Q.time_pos Q.S Q.isSolution hj hB hBT, Q.start⟩
+  · exact Or.inr ⟨s, DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.incomingSlabOfFlowTo F, hsB, F.start, hmax⟩
 
-theorem exists_closedSlab_or_singular_incomingSlab
-    (P : OrientedThreeStage.{u}) (g : P.Metric) {B : ℝ} (hB : 0 < B) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_closedSlab_or_singular_incomingSlab
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) {B : ℝ} (hB : 0 < B) :
     (∃ G : P.ClosedSlab 0 B, G.flow.metric 0 = g) ∨
       ∃ (s : ℝ) (G : P.IncomingSlab 0 s), s ≤ B ∧
         G.flow.metric 0 = g ∧ G.SingularEndpoint := by
-  rcases exists_closedSlab_or_maximal_incomingSlab P g hB with h | ⟨s, G, hs, hinit, hmax⟩
+  rcases DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_closedSlab_or_maximal_incomingSlab P g hB with h | ⟨s, G, hs, hinit, hmax⟩
   · exact Or.inl h
   · exact Or.inr ⟨s, G, hs, hinit, G.singularEndpoint_of_maximal hmax⟩
 
 end OrientedThreeStage
 
-theorem OrientedThreeStage.exists_closedSlab_or_singular_incomingSlab_from_time
-    (P : OrientedThreeStage.{u}) (g : P.Metric) {a B : ℝ} (haB : a < B) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_closedSlab_or_singular_incomingSlab_from_time
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) {a B : ℝ} (haB : a < B) :
     (∃ G : P.ClosedSlab a B, G.flow.metric a = g) ∨
       ∃ (s : ℝ) (G : P.IncomingSlab a s), s ≤ B ∧
         G.flow.metric a = g ∧ G.SingularEndpoint := by
@@ -116,14 +118,14 @@ theorem OrientedThreeStage.exists_closedSlab_or_singular_incomingSlab_from_time
     have hout : ∃ H : P.ClosedSlab (0 + a) ((B - a) + a),
         H.flow.metric a = g := by
       refine ⟨G.timeTranslate a, ?_⟩
-      rw [OrientedThreeStage.ClosedSlab.timeTranslate_metric, sub_self]
+      rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.timeTranslate_metric, sub_self]
       exact hinit
     rw [zero_add, sub_add_cancel] at hout
     exact Or.inl hout
   · have hout : ∃ H : P.IncomingSlab (0 + a) (s + a),
         H.flow.metric a = g ∧ H.SingularEndpoint := by
       refine ⟨G.timeTranslate a, ?_, (G.timeTranslate_singularEndpoint_iff a).mpr hsing⟩
-      rw [OrientedThreeStage.IncomingSlab.timeTranslate_metric, sub_self]
+      rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.timeTranslate_metric, sub_self]
       exact hinit
     rw [zero_add] at hout
     obtain ⟨H, hinit', hsing'⟩ := hout
@@ -156,7 +158,7 @@ theorem RetainedCoreHistory.exists_extension_or_oneStepIncoming
       H.toHistory.IsPrefixOf K.toHistory ∧ K.eventCount = H.eventCount) ∨
       ∃ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s)
-        (L : G.TerminalLimitMetric) (D : OneStepIncoming.{u}),
+        (L : G.TerminalLimitMetric) (D : Contract.OneStepIncoming.{u}),
         H.horizon < s ∧ s ≤ B ∧
         G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) ∧
@@ -167,7 +169,7 @@ theorem RetainedCoreHistory.exists_extension_or_oneStepIncoming
   rcases H.exists_extension_or_singular_incomingSlab htime hB with h | ⟨s, G, hs, hinit, hsing⟩
   · exact Or.inl h
   · obtain ⟨L⟩ := G.nonempty_terminalLimitMetric
-    let D : OneStepIncoming.{u} := {
+    let D : Contract.OneStepIncoming.{u} := {
       stage := H.stage (Fin.last H.eventCount)
       startTime := H.time (Fin.last H.eventCount)
       endTime := s

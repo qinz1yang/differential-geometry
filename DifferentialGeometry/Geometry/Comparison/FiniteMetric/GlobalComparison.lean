@@ -31,7 +31,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 section Step
 
@@ -52,7 +52,7 @@ theorem exists_midpoint_riemannianEDistOf {M : Type*} [TopologicalSpace M]
   have hmetric : ∀ a b : M, riemannianEDistOf (I := I) h a b = ENNReal.ofReal (dist a b) :=
     fun a b => edist_dist a b
   obtain ⟨f, -, hf0, hf1, hfd⟩ :=
-    DifferentialGeometry.Geometry.Collapse.segments_of_riemannianEDistOf_eq h hmetric x y
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.segments_of_riemannianEDistOf_eq h hmetric x y
   have hd0 : dist (⟨0, by norm_num⟩ : Icc (0 : ℝ) 1) ⟨1 / 2, by norm_num⟩ = 1 / 2 := by
     rw [Subtype.dist_eq, Real.dist_eq]
     norm_num
@@ -80,8 +80,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem approximate_midpoints_finite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
@@ -89,7 +89,7 @@ theorem approximate_midpoints_finite {n : ℕ∞ω}
     (a b : M) (ε : ℝ) (hε : 0 < ε) :
     ∃ z : M, dist a z ≤ dist a b / 2 + ε ∧ dist b z ≤ dist a b / 2 + ε := by
   obtain ⟨gSeq, hbil, -⟩ :=
-    DifferentialGeometry.Geometry.MetricSmoothing.exists_smooth_approximants_sigmaCompact g hn
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.exists_smooth_approximants_sigmaCompact g hn
   set D := dist a b with hD
   obtain ⟨k, hk⟩ := exists_nat_gt ((D + ε) / ε)
   set δ : ℝ := 1 / ((k : ℝ) + 2) with hδ
@@ -103,8 +103,8 @@ theorem approximate_midpoints_finite {n : ℕ∞ω}
   have hpos₁ : 0 < 1 - δ := by linarith
   have hpos₂ : 0 < 1 + δ := by linarith
   obtain ⟨z, hz1, hz2⟩ := exists_midpoint_riemannianEDistOf (gSeq k)
-    (riemannianEDistOf_ne_top_of_le g hnorm (gSeq k) hpos₂ fun x w => (hbil k x w).2)
-    (completeSpace_inducedEMetricSpace_of_le g hnorm (gSeq k) hpos₁ fun x w => (hbil k x w).1)
+    (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.riemannianEDistOf_ne_top_of_le g hnorm (gSeq k) hpos₂ fun x w => (hbil k x w).2)
+    (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.completeSpace_inducedEMetricSpace_of_le g hnorm (gSeq k) hpos₁ fun x w => (hbil k x w).1)
     a b
   have hIcc := toReal_riemannianEDistOf_mem_Icc g hnorm (gSeq k) hδ0 (by linarith) (hbil k)
   have hab := (hIcc a b).2
@@ -122,9 +122,9 @@ theorem exists_isometric_segment_finite {n : ℕ∞ω}
     ∃ σ : Icc (0 : ℝ) (dist x y) → M, Isometry σ ∧ σ ⟨0, le_rfl, dist_nonneg⟩ = x ∧
       σ ⟨dist x y, dist_nonneg, le_rfl⟩ = y := by
   obtain ⟨gSeq, hbil, -⟩ :=
-    DifferentialGeometry.Geometry.MetricSmoothing.exists_smooth_approximants_sigmaCompact g hn
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.exists_smooth_approximants_sigmaCompact g hn
   have hδ := one_div_nat_add_two_mem 0
-  have : ProperSpace M := properSpace_of_bilipschitz_smooth g hnorm (gSeq 0)
+  have : ProperSpace M := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.properSpace_of_bilipschitz_smooth g hnorm (gSeq 0)
     (by linarith [hδ.2]) (by linarith [hδ.1]) (fun x w => (hbil 0 x w).1)
     (fun x w => (hbil 0 x w).2)
   obtain ⟨f, -, hf0, hf1, hfd⟩ := Metric.exists_metric_segment_of_approximate_midpoints
@@ -150,4 +150,4 @@ theorem endpointHingeComparison_zero_finite {n : ℕ∞ω}
     (fun z => ⟨univ, isOpen_univ, fourPointComparison_zero_univ_finite g hn hnorm hsec,
       mem_univ z⟩) p r
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

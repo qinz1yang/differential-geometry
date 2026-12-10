@@ -69,7 +69,7 @@ namespace DifferentialGeometry.Topology
 
 theorem is_smooth_embedding_homeomorph_circle :
     Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
-      (fun z : _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.Circle =>
+      (fun z : _root_.DifferentialGeometry.Topology.Homotopy.LoopModel.Circle =>
         (AddCircle.homeomorphCircle one_ne_zero z : ℂ)) := by
   let _ : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by norm_num⟩
   have hc : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) (𝓡 1) ∞ AddCircle.diffeomorphCircle :=

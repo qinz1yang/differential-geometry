@@ -28,9 +28,8 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Curvature
 abbrev SectionE3 := EuclideanSpace ℝ (Fin 3)
@@ -89,7 +88,7 @@ theorem sectional_of_injective_local_isometry
     (x : S) (v w : TangentSpace (𝓡 3) x) :
     sectionalCurvature g x v w = sectionalCurvature h (f x)
       (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x w) := by
-  rw [sectionalCurvature_eq_metricRm04StandardAt_div, sectionalCurvature_eq_metricRm04StandardAt_div,
+  rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div, Riemann.sectionalCurvature_eq_metricRm04StandardAt_div,
     riemann_of_injective_local_isometry g h f hf hinj hmetric x v w w v,
     hmetric x v v, hmetric x w w, hmetric x v w]
 end DifferentialGeometry.Geometry.Curvature

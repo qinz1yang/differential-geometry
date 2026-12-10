@@ -14,9 +14,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -24,19 +23,19 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-def SeedRegularBlock {P : OrientedThreeStage.{u}} {g : P.Metric}
+def SeedRegularBlock {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ)
     (C₄ D κ : ℝ → ℝ) : Prop :=
   ∀ A, 0 < A → ∀ n, let R := F.tower.history n; let H := R.toHistory;
   ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
     2 * r ^ 2 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
     hasSmallParabolicCurvature H t p r →
-    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+    ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
     ∀ (b : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t), (b : ℝ) = (t : ℝ) - r ^ 2 →
     ∀ seedTrace : BackwardPointTrace H (H.activeStage b) (H.activeStage t)
       (H.activeStage_mono hbt) p,
@@ -52,7 +51,7 @@ def SeedRegularBlock {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∃ U : Set (R.stage (H.activeStage (clockSlice R t (Real.sqrt (3 / 4) * r)))).Carrier,
         IsOpen U ∧
         ENNReal.ofReal (κ A * (Real.sqrt (3 / 4) * r) ^ 3) ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             (R.stage (H.activeStage (clockSlice R t (Real.sqrt (3 / 4) * r)))).Carrier
             (H.stageMetric (H.activeStage (clockSlice R t (Real.sqrt (3 / 4) * r)))
               ((t : ℝ) - (Real.sqrt (3 / 4) * r) ^ 2)) U ∧
@@ -62,7 +61,7 @@ def SeedRegularBlock {P : OrientedThreeStage.{u}} {g : P.Metric}
 def seedBlockVolumeConst (D κ : ℝ → ℝ) (A : ℝ) : ℝ :=
   κ A * Real.exp (-D A) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))
 
-theorem seedReducedVolumeLower_of_block {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedReducedVolumeLower_of_block {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ D κ : ℝ → ℝ}
     (hκ : ∀ A, 0 < A → 0 < κ A)
     (hK4 : BoundedReducedLengthNearSeed F δ α nr C₄)
@@ -125,7 +124,7 @@ theorem seedReducedVolumeLower_of_block {P : OrientedThreeStage.{u}} {g : P.Metr
   rw [show 3 / 4 * r ^ 2 = w ^ 2 from hw2.symm, Real.sqrt_sq hw.le]
   exact hfinal
 
-theorem localKappa_of_weightedMinBound_block {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappa_of_weightedMinBound_block {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C Λ D κ : ℝ → ℝ}
     (hW : WeightedMinBound F δ α nr C) (hK3 : SurgeryActionBarrier F δ α nr Λ)
     (hΛ : ∀ A, 0 < A → weightedMinLevel C A ≤ Λ A)
@@ -136,7 +135,7 @@ theorem localKappa_of_weightedMinBound_block {P : OrientedThreeStage.{u}} {g : P
     (seedReducedVolumeLower_of_block hκ
       (boundedReducedLength_of_weightedMinBound hW hK3 hΛ) hB)
 
-theorem localKappa_of_weightedMinBound_block_window {P : OrientedThreeStage.{u}}
+theorem localKappa_of_weightedMinBound_block_window {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     {nr C D κ : ℝ → ℝ}
     (hW : WeightedMinBound F δ α nr C)
@@ -180,7 +179,6 @@ noncomputable section
 
 open Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -188,7 +186,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def noncollapsedCanonicalHypothesesOfWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
+def noncollapsedCanonicalHypothesesOfWindow {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A κ : ℝ} (hκ : 0 < κ)
     (hW : LocalKappaWindowAt F (fun _ => 0) A κ)
     (ind : ℕ → ℕ)
@@ -200,7 +198,7 @@ def noncollapsedCanonicalHypothesesOfWindow {P : OrientedThreeStage.{u}} {g : P.
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
@@ -238,7 +236,7 @@ def noncollapsedCanonicalHypothesesOfWindow {P : OrientedThreeStage.{u}} {g : P.
     (tracedKappa_of_window hW ind t p r hlate htime hsmall hvol aSeed haT hclock seedTrace
       s hst y R hwin hdist)
 
-theorem of_localKappa {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem of_localKappa {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     (hacc : LargerBallAccuracySupply δ α)
     (hKappaLocal : LocalKappaSupply F δ α (fun _ => 0)) {A : ℝ} (hA : 0 < A)
@@ -251,7 +249,7 @@ theorem of_localKappa {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)
@@ -301,9 +299,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
@@ -311,7 +308,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem stageScalarDeriv_of_native {H : ℕ → ObservedHistory.{u}}
+theorem stageScalarDeriv_of_native {H : ℕ → EventData.ObservedHistory.{u}}
     (N : CanonicalCurvatureHypotheses H) (n : ℕ) (j : Fin ((H n).eventCount + 1))
     (y : ((H n).stage j).Carrier) (s : ℝ) (hs : s ∈ Ioo ((H n).time j) ((H n).stageEndTime j))
     (hq : (N.params.neckRadius s ^ 2)⁻¹ < metricScalarAt ((H n).stageMetric j s) y) :
@@ -321,7 +318,7 @@ theorem stageScalarDeriv_of_native {H : ℕ → ObservedHistory.{u}}
   | cast i =>
     have hmetric : (H n).stageMetric i.castSucc = ((H n).event i).incoming.flow.metric := by
       funext τ
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     rw [hmetric] at hq ⊢
     rw [(H n).stageEndTime_castSucc] at hs
     exact N.time_derivative_event n i y s hs hq
@@ -331,12 +328,12 @@ theorem stageScalarDeriv_of_native {H : ℕ → ObservedHistory.{u}}
     have hmetric : (H n).stageMetric (Fin.last (H n).eventCount) =
         ((H n).finalSlab hlt).flow.metric := by
       funext τ
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt]
     rw [hmetric] at hq ⊢
     rw [(H n).stageEndTime_last] at hs
     exact N.time_derivative_horizonSlab n hlt y s hs hq
 
-theorem surgeryActionBarrier_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem surgeryActionBarrier_of_native {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hδ : ∀ s, 0 ≤ s → N.params.delta s ≤ δ s) (hΛ : ∀ A, 0 < A → 0 < Λ A)
@@ -361,7 +358,7 @@ theorem surgeryActionBarrier_of_native {P : OrientedThreeStage.{u}} {g : P.Metri
         hst.le
     exact inv_anti₀ (pow_pos hρt 2) (pow_le_pow_left₀ hρt.le hanti 2)
 
-theorem localKappaWideSupply_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappaWideSupply_of_native {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hW : WeightedMinBound F δ α N.params.neckRadius C)
@@ -377,7 +374,7 @@ theorem localKappaWideSupply_of_native {P : OrientedThreeStage.{u}} {g : P.Metri
       hscale)
     (fun _ _ => le_rfl) hB hκ
 
-theorem nonempty_kappaNoncollapsing_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem nonempty_kappaNoncollapsing_of_native {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {C D κ : ℝ → ℝ}
     (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
     (hW : WeightedMinBound F δ α N.params.neckRadius C)
@@ -394,7 +391,7 @@ theorem nonempty_kappaNoncollapsing_of_native {P : OrientedThreeStage.{u}} {g : 
         T ≤ (t : ℝ) →
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -406,7 +403,7 @@ theorem nonempty_kappaNoncollapsing_of_native {P : OrientedThreeStage.{u}} {g : 
           (A * r),
         ∀ ρ' : ℝ, 0 < ρ' → ρ' < N.params.neckRadius v / 100 → ρ' < r / 100 →
           H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
+          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ')
     (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
@@ -415,7 +412,7 @@ theorem nonempty_kappaNoncollapsing_of_native {P : OrientedThreeStage.{u}} {g : 
     (hsmall : ∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
       (r n))
     (hvol : ∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-      ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
         ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n))
     (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (haT : ∀ n, aSeed n ≤ t n) (hclock : ∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2)

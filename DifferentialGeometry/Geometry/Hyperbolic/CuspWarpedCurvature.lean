@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.ThreeManifold Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 

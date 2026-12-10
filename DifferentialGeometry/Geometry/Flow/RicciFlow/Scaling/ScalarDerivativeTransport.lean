@@ -12,7 +12,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -25,8 +25,8 @@ variable {E F H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-theorem SolutionFamily.abs_derivWithin_scalar_le_of_parabolic_localPullMetric
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+theorem abs_derivWithin_scalar_le_of_parabolic_localPullMetric
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : RicciFlow.IsSolutionOn S D)
     (gflow : ℝ → SmoothRiemannianMetric J N) (Phi : M → N)
     (hPhi : IsLocalDiffeomorph I J ∞ Phi) {T Q a b s C : ℝ} (hQ : 0 < Q)
     (hmetric : ∀ u ∈ Icc a b, S.metric u =
@@ -46,4 +46,4 @@ theorem SolutionFamily.abs_derivWithin_scalar_le_of_parabolic_localPullMetric
     (hS.scalarTime (show s ∈ Icc a b from ⟨hs.1.le, hs.2⟩) hcarrier x) hscalar hs
   exact (Analysis.abs_derivWithin_le_sq_iff_of_eqOn_comp_affine_Icc hQ hf hscalar hs).mpr hbound
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily

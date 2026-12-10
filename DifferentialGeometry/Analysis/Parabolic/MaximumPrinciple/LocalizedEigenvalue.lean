@@ -12,7 +12,6 @@ noncomputable section
 open Bundle CovariantDerivative Filter Set
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology InnerProductSpace
 
@@ -52,7 +51,7 @@ private theorem exists_unit_minimum_eigenvector {W : Type*}
 
 theorem exists_cutoff_negative_minimum_eigenvalue_lower_support
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (hcov : cov.IsMetricCompatible)
     {T : ℝ} (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc 0 T)
@@ -88,11 +87,11 @@ theorem exists_cutoff_negative_minimum_eigenvalue_lower_support
         -φ t x * inner ℝ
           ((derivWithin (fun s => A s x) (Icc 0 T) t -
             rawBundleEndomorphismConnLap (I := I) (G.metric t) cov (fun y => A t y) x -
-            HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
+            HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
               (fun y => A t y) x (X t x)) (v x)) (v x) -
         ν * parabolicOperatorWithDrift (I := I) G T X φ t x +
-        2 * (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
-          (gradientAt (I := I) G t (q t) x) := by
+        2 * (G.metric t).inner x (Family.gradientAt (I := I) G t (φ t) x)
+          (Family.gradientAt (I := I) G t (q t) x) := by
   let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
   obtain ⟨v₀, hv₀, heig⟩ := exists_unit_minimum_eigenvector (A t x) hA hneg
   have horth : Orthonormal ℝ (fun _ : Fin 1 => v₀) := by
@@ -202,7 +201,7 @@ theorem exists_cutoff_negative_minimum_eigenvalue_lower_support
 
 theorem exists_cutoff_negative_minimum_eigenvalue_parabolic_inequality_at_spacetime_max
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (hcov : cov.IsMetricCompatible)
     {t : ℝ} (ht : 0 < t)
@@ -231,11 +230,11 @@ theorem exists_cutoff_negative_minimum_eigenvalue_parabolic_inequality_at_spacet
       φ t x ^ 2 * inner ℝ
           ((derivWithin (fun s => A s x) (Icc 0 t) t -
             rawBundleEndomorphismConnLap (I := I) (G.metric t) cov (fun y => A t y) x -
-            HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
+            HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
               (fun y => A t y) x (X t x)) (v x)) (v x) +
         ν * φ t x * parabolicOperatorWithDrift (I := I) G t X φ t x +
-        2 * ν * (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
-          (gradientAt (I := I) G t (φ t) x) ≤ 0 := by
+        2 * ν * (G.metric t).inner x (Family.gradientAt (I := I) G t (φ t) x)
+          (Family.gradientAt (I := I) G t (φ t) x) ≤ 0 := by
   obtain ⟨v, hnormal, hunit, heigen, hcontact, hsupport, htime, hspace, hgrad, hevol⟩ :=
     exists_cutoff_negative_minimum_eigenvalue_lower_support
       (I := I) G cov hcov ht ⟨ht.le, le_rfl⟩ A x hx X hGconn hAt hA hneg
@@ -272,15 +271,15 @@ theorem exists_cutoff_negative_minimum_eigenvalue_parabolic_inequality_at_spacet
     (I := I) (G.metric t) hprodmin hx (hφspace.self_of_nhds.mul hqspace)
   rw [gradientFun_mul (I := I) (G.metric t) hφspace.self_of_nhds hqspace, hqx] at hzero
   have hcross := congrArg (fun w => (G.metric t).inner x
-    (gradientAt (I := I) G t (φ t) x) w) hzero
+    (Family.gradientAt (I := I) G t (φ t) x) w) hzero
   simp only [map_add, map_smul, map_zero, smul_eq_mul] at hcross
   have hφnonneg := (hφχ.self_of_nhdsWithin ⟨⟨ht.le, le_rfl⟩, mem_univ x⟩).1
   have hscaled := mul_nonneg hφnonneg hL
   refine ⟨v, hnormal, hunit, heigen, ?_⟩
-  change φ t x * (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
-    (gradientAt (I := I) G t (q t) x) +
-    ν * (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
-      (gradientAt (I := I) G t (φ t) x) = 0 at hcross
+  change φ t x * (G.metric t).inner x (Family.gradientAt (I := I) G t (φ t) x)
+    (Family.gradientAt (I := I) G t (q t) x) +
+    ν * (G.metric t).inner x (Family.gradientAt (I := I) G t (φ t) x)
+      (Family.gradientAt (I := I) G t (φ t) x) = 0 at hcross
   nlinarith [hscaled]
 
 private theorem mul_log_tangent_lower_bound {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :

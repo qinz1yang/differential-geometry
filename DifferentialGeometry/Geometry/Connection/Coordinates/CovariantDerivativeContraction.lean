@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDeri
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 

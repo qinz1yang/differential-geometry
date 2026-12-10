@@ -15,8 +15,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -26,7 +26,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance upstreamAncientSplittingTopology : TopologicalSpace F.M := F.topology
 local instance upstreamAncientSplittingCharted : ChartedSpace H F.M := F.charted
@@ -58,7 +58,7 @@ theorem pointedFlow_metricAlgebraicCurvatureTensorAt_mem_nonnegativeCone
   rw [metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff]
   intro n c v w
   have h := hop t ht x n c v w
-  simpa only [SolutionFamily.family, SolutionFamily.rm04, metricRm04_apply,
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply,
     metricRm04StandardAt_apply] using h
 
 theorem ancient_leastCurvatureOperatorEigenvalueAt_eq_zero_of_null_plane
@@ -76,15 +76,15 @@ theorem ancient_leastCurvatureOperatorEigenvalueAt_eq_zero_of_null_plane
   have hcone := pointedFlow_metricAlgebraicCurvatureTensorAt_mem_nonnegativeCone
     F hcurvature t₀ ht₀ x₀
   have hvw : LinearIndependent ℝ ![v₀, w₀] :=
-    Geometry.Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+    DifferentialGeometry.Geometry.Curvature.Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
       (I := I) (F.S.metric t₀) x₀ v₀ w₀
-      (by simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def,
-          SolutionFamily.family] using hplane)
-  have hsec : Geometry.Riemannian.sectionalCurvature (I := I)
+      (by simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def,
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hplane)
+  have hsec : Riemann.SectionalCurvature.sectionalCurvature (I := I)
       (F.S.metric t₀) x₀ v₀ w₀ = 0 :=
-    Geometry.Riemannian.sectionalCurvature_eq_zero_of_metricRm04At_vec4_eq_zero
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_zero_of_metricRm04At_vec4_eq_zero
       (I := I) (F.S.metric t₀) x₀ v₀ w₀
-      (by simpa only [SolutionFamily.rm04, metricRm04_apply] using hnull)
+      (by simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using hnull)
   have hdimTx : Module.finrank ℝ (TangentSpace I x₀) = 3 := by
     have hfin : Module.finrank ℝ (TangentSpace I x₀) = Module.finrank ℝ E := rfl
     rw [hfin, hdim]
@@ -92,7 +92,7 @@ theorem ancient_leastCurvatureOperatorEigenvalueAt_eq_zero_of_null_plane
     (I := I) (F.S.metric t₀) x₀ hdimTx hcone v₀ w₀ hvw hsec
 
 theorem metricComplete_atTime_zero_of_universalCover_product
-    (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval)
+    (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M)
     (hconnected : ConnectedSpace F.M)
     (hprod : ∀ (y : G.M) (s : ℝ) (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
@@ -100,8 +100,8 @@ theorem metricComplete_atTime_zero_of_universalCover_product
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (fun z : G.M × ℝ => Phi z) (y, s) (v, a))
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (fun z : G.M × ℝ => Phi z) (y, s) (w, c)) =
         (G.S.metric 0).inner y v w + a * c)
-    (hbase : MetricComplete (I := I) (F.atTime 0)) :
-    MetricComplete (I := 𝓡 2) (G.atTime 0) := by
+    (hbase : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime 0)) :
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime 0) := by
   let _ : TopologicalSpace G.M := G.topology
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
   let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -117,13 +117,13 @@ theorem metricComplete_atTime_zero_of_universalCover_product
   have hlift : RiemannianMetricComplete (I := I)
       (UniversalCover.liftedMetric (I := I) (F.S.metric 0)) :=
     UniversalCover.liftedMetric_complete (I := I) (F.S.metric 0) hliftBase
-  have heq : Diffeomorph.pullbackMetricCross
+  have heq : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (UniversalCover.liftedMetric (I := I) (F.S.metric 0)) Phi =
       (G.S.metric 0).prod (euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z u v
     obtain ⟨y, s⟩ := z
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
     change (UniversalCover.liftedMetric (I := I) (F.S.metric 0)).inner (Phi (y, s))
         (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (fun z : G.M × ℝ => Phi z) (y, s) u)
         (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (fun z : G.M × ℝ => Phi z) (y, s) v) =
@@ -137,11 +137,11 @@ theorem metricComplete_atTime_zero_of_universalCover_product
       (J := I) hlift Phi
   have hfac : RiemannianMetricComplete (I := 𝓡 2) (G.S.metric 0) :=
     (RiemannianMetricComplete.prod_iff.mp hc).1
-  dsimp only [MetricComplete, PointedFlowData.atTime]
+  dsimp only [DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete, PointedFlowData.atTime]
   exact hfac.complete
 
 theorem universalCover_product_inner_at_zero_of_negative_times
-    (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval)
+    (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M)
     (hprod : ∀ t : ℝ, t < 0 → ∀ (y : G.M) (s : ℝ)
       (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
@@ -162,18 +162,18 @@ theorem universalCover_product_inner_at_zero_of_negative_times
   have hcontA : ContinuousWithinAt (fun t : ℝ =>
       (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Phi (y, s))
         V W) (Set.Iic 0) 0 := by
-    have hc := DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.coeff_cont
+    have hc := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.coeff_cont
       F.isSolution.smoothMetric
       (UniversalCover.proj (Phi (y, s))) V W
-    simpa only [ancientTimeInterval_carrier, UniversalCover.liftedMetric_inner_eq] using
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, UniversalCover.liftedMetric_inner_eq] using
       hc.continuousWithinAt (by simp)
   have hcontB : ContinuousWithinAt (fun t : ℝ =>
       (G.S.metric t).inner y v w + a * c) (Set.Iic 0) 0 := by
-    have hc := DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.coeff_cont
+    have hc := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.coeff_cont
       G.isSolution.smoothMetric y v w
     have h1 : ContinuousWithinAt (fun t : ℝ => (G.S.metric t).inner y v w)
         (Set.Iic 0) 0 := by
-      simpa only [ancientTimeInterval_carrier] using hc.continuousWithinAt (by simp)
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier] using hc.continuousWithinAt (by simp)
     exact h1.add continuousWithinAt_const
   have hev : (fun t : ℝ =>
       (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Phi (y, s))
@@ -185,12 +185,12 @@ theorem universalCover_product_inner_at_zero_of_negative_times
     ((hcontB.mono_left (nhdsWithin_mono 0 Set.Iio_subset_Iic_self)).congr' hev.symm)
 
 theorem ancient_fixed_universal_cover_product_of_negative_splitting
-    (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval)
+    (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M)
     (hconnected : ConnectedSpace F.M)
-    (hcompleteF : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
+    (hcompleteF : ∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (F.atTime t))
     (hconnG : ConnectedSpace G.M) (hsimplyG : SimplyConnectedSpace G.M)
-    (hcompleteG : ∀ t : ℝ, t < 0 → MetricComplete (I := 𝓡 2) (G.atTime t))
+    (hcompleteG : ∀ t : ℝ, t < 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t))
     (hscalarG : ∀ t : ℝ, t < 0 → ∀ y : G.M, 0 < G.S.scalar t y)
     (hprod : ∀ t : ℝ, t < 0 → ∀ (y : G.M) (s : ℝ)
       (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
@@ -200,7 +200,7 @@ theorem ancient_fixed_universal_cover_product_of_negative_splitting
         (G.S.metric t).inner y v w + a * c)
     (hscalar0 : ∀ y : G.M, 0 < G.S.scalar 0 y) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G' : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G' : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G'.M := G'.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G'.M := G'.charted
       let _ : IsManifold (𝓡 2) ∞ G'.M := G'.smooth
@@ -209,7 +209,7 @@ theorem ancient_fixed_universal_cover_product_of_negative_splitting
       let _ : T2Space G'.M := G'.t2
       let _ : SigmaCompactSpace G'.M := G'.sigmaCompact
       ConnectedSpace G'.M ∧ SimplyConnectedSpace G'.M ∧
-      (∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G'.atTime t)) ∧
+      (∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G'.atTime t)) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ y : G'.M, 0 < G'.S.scalar t y) ∧
       ∃ Phi' : (G'.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G'.M) (s : ℝ)

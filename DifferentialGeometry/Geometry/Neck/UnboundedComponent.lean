@@ -14,17 +14,17 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 open scoped Manifold ContDiff Topology NNReal
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness (side_data_of_oriented)
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (spatialNeckLineHomeomorph spatialNeckLine_center spatialNeckLine_negative_iff spatialNeckLine_positive_iff)
+open DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness (side_data_of_oriented)
+open DifferentialGeometry.Geometry.Neck (spatialNeckLineHomeomorph spatialNeckLine_center spatialNeckLine_negative_iff spatialNeckLine_positive_iff)
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -38,8 +38,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace SpatialNeckSideData
 
-variable {h : SmoothRiemannianMetric I N} {mark : SpatialNeckSphere}
-  {x : N} {epsilon : ℝ} {W : SpatialNeckWitness h mark x epsilon}
+variable {h : SmoothRiemannianMetric I N} {mark : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
+  {x : N} {epsilon : ℝ} {W : SpatialNeck.SpatialNeckWitness h mark x epsilon}
 
 theorem exists_separated_dist_gt_of_reference_ray
     (D : SpatialNeckSideData W) (hEnorm : IsMetricNorm h)
@@ -140,10 +140,10 @@ theorem exists_separated_dist_gt_of_reference_ray
 
 end SpatialNeckSideData
 
-namespace SpatialNeckWitness
+namespace SpatialNeck.SpatialNeckWitness
 
 theorem exists_separated_dist_gt_of_reference_ray [NoncompactSpace N] [ProperSpace X]
-    {h : SmoothRiemannianMetric I N} {mark : SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {mark : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {x : N} {epsilon : ℝ} (W : SpatialNeckWitness h mark x epsilon)
     (hEnorm : IsMetricNorm h) (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature h)
@@ -159,7 +159,7 @@ theorem exists_separated_dist_gt_of_reference_ray [NoncompactSpace N] [ProperSpa
       z ∉ connectedComponentIn W.centralSphereᶜ p := by
   let _ : LocallyPathConnectedSpace N :=
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
-  let _ : ConnectedSpace SpatialNeckSphere := Subtype.connectedSpace
+  let _ : ConnectedSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere := Subtype.connectedSpace
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
       (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))
   have hp : p ∉ W.core := by
@@ -169,7 +169,7 @@ theorem exists_separated_dist_gt_of_reference_ray [NoncompactSpace N] [ProperSpa
     rw [dist_comm (e x) (e p)] at herr
     linarith
   let eta := spatialNeckLineHomeomorph epsilon W.epsilon_pos
-  let phi : SpatialNeckCylinder → N := W.embedding ∘ eta
+  let phi : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder → N := W.embedding ∘ eta
   have hphi : _root_.Topology.IsOpenEmbedding phi :=
     W.embedding_isOpenEmbedding.comp eta.isOpenEmbedding
   have hcenter : range (fun y => phi (y, 0)) = W.centralSphere := by
@@ -253,6 +253,6 @@ theorem exists_separated_dist_gt_of_reference_ray [NoncompactSpace N] [ProperSpa
         ⟨p, mem_connectedComponentIn hpavoid, hpU⟩
     exact Set.disjoint_left.mp hBU hzB (hsub hzcomp)
 
-end SpatialNeckWitness
+end SpatialNeck.SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck

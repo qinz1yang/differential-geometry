@@ -35,13 +35,13 @@ open Set Topology
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff ContinuousMap
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem disjoint_range_childCap {c : ConnectedComponents Q.Carrier}
     {b₁ b₂ : E.ChildCapBoundary c} (hne : b₁ ≠ b₂) :
@@ -70,6 +70,6 @@ theorem simplyConnectedSpace_puncturedCoreComponent_iff_childCore
   E.trace.tubes.simplyConnectedSpace_puncturedCoreComponent_iff_coreComponent
     (fun a => E.tube_smooth a) (E.childCoreComponent c)
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

@@ -9,17 +9,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 
@@ -44,31 +41,31 @@ theorem exists_uniform_gradSlotCurvCoeff_iteratedCovGrad_fiberNormSq_bound
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
         ∀ (i : ℕ), i < 2 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x
-              ((iteratedCovGrad (I := I) g 2 4 i
-                (gradSlotCurvCoeff (I := I) (M := M) g)).toSection x) ≤
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 2 4 i
+                (DifferentialGeometry.Geometry.Operator.Curvature.gradSlotCurvCoeff (I := I) (M := M) g)).toSection x) ≤
             C i := by
   classical
   obtain ⟨Kb₀, hKb₀_nonneg, hKb₀⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound
+    CurvatureOperator.Bounds.Uniform.exists_uniform_riemannOp_LeviCivita_gNorm_bound
       (I := I) (M := M) gBase
   obtain ⟨Kb₁, hKb₁_nonneg, hKb₁⟩ :=
-    exists_curvJet_sup (I := I) (M := M) gBase 1
+    Bounds.exists_curvJet_sup (I := I) (M := M) gBase 1
   have hKb₁' : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) gBase 4
           (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁ := by
     intro x
     simpa using hKb₁ x
   let C₀ : ℝ :=
-    Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb₀)
-  let C₁ : ℝ := rmOneOpC Λ Kb₀ Kb₁
+    Λ ^ 2 * (Bounds.riemannDiffC Λ Λ Λ + Real.sqrt Kb₀)
+  let C₁ : ℝ := Bounds.rmOneOpC Λ Kb₀ Kb₁
   let C : ℕ → ℝ := gradSlotGridC C₀ C₁
   have hC₀ : 0 ≤ C₀ := by
-    dsimp only [C₀, riemannDiffC]
+    dsimp only [C₀, Bounds.riemannDiffC]
     positivity
   have hC₁ : 0 ≤ C₁ := by
     dsimp only [C₁]
-    exact rmOneOpC_nonneg (le_trans zero_le_one hΛ) hKb₁_nonneg
+    exact Bounds.rmOneOpC_nonneg (le_trans zero_le_one hΛ) hKb₁_nonneg
   refine ⟨C, ?_, ?_⟩
   · intro i
     dsimp only [C, gradSlotGridC]
@@ -82,13 +79,13 @@ theorem exists_uniform_gradSlotCurvCoeff_iteratedCovGrad_fiberNormSq_bound
     have hjet₂ := hjet 2 (by norm_num)
     have hjet₃ := hjet 3 (by norm_num)
     interval_cases i
-    · have hR₀ := uniformCurvSup_of (I := I) (M := M)
+    · have hR₀ := Bounds.uniformCurvSup_of (I := I) (M := M)
         gBase g hΛ hKb₀_nonneg hKb₀ hcomp hjet₁ hjet₂
       have hz := gradSlot_riemannianFiberNormSq_zero (I := I) (M := M) g hC₀ hR₀ x
       rw [hDim] at hz
       with_unfolding_all
         exact hz
-    · have hR₁ := uniformRmOpOne_of (I := I) (M := M)
+    · have hR₁ := Bounds.uniformRmOpOne_of (I := I) (M := M)
         gBase g hΛ hKb₀_nonneg hKb₀ hKb₁_nonneg hKb₁'
           hcomp hjet₁ hjet₂ hjet₃
       have ho := gradSlot_riemannianFiberNormSq_one (I := I) (M := M) g hC₁ hR₁ x

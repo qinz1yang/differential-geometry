@@ -91,10 +91,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 
 section Geometry
 
@@ -109,7 +108,7 @@ end Geometry
 
 section Flow
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -119,7 +118,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private theorem solution_chartNabla2Ric_tendsto_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (p : M) (d c i j : CoordinateIdx (𝕜 := ℝ) E) :
     Tendsto (fun t => chartNabla2RicComponent (S.metric t) p d c i j (extChartAt I p p))
@@ -128,47 +127,47 @@ private theorem solution_chartNabla2Ric_tendsto_terminal
     S hS hab hslab hreg p
   apply Filter.tendsto_of_seq_tendsto
   intro τ hτ
-  have hseq (u v : CoordinateIdx (𝕜 := ℝ) E) : MapCInfConvergenceOnCompacts W
-      (fun n => chartGramOnE (I := I) (S.metric (τ n)) p u v)
-      (chartGramOnE (I := I) (S.metric b) p u v) := by
+  have hseq (u v : CoordinateIdx (𝕜 := ℝ) E) : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts W
+      (fun n => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric (τ n)) p u v)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric b) p u v) := by
     intro Q _hQ hQW m
-    apply mapCPConvergenceOn_of_tendstoUniformlyOn hW hQW
-      (fun n => ((chartGramOnE_contDiffOn (I := I) (S.metric (τ n)) p u v).mono hWt).of_le
+    apply Analysis.Calculus.MapConvergence.mapCPConvergenceOn_of_tendstoUniformlyOn hW hQW
+      (fun n => ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (S.metric (τ n)) p u v).mono hWt).of_le
         (by exact_mod_cast le_top))
-      (((chartGramOnE_contDiffOn (I := I) (S.metric b) p u v).mono hWt).of_le
+      (((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (S.metric b) p u v).mono hWt).of_le
         (by exact_mod_cast le_top))
     intro q _hq
     exact ((hgram q u v).seq_tendstoUniformlyOn τ hτ).mono hQW
-  exact tendsto_of_cInf (mapCInfConvergence_chartNabla2Ric_of_gram
+  exact Analysis.Calculus.MapConvergence.tendsto_of_cInf (mapCInfConvergence_chartNabla2Ric_of_gram
     (fun n => S.metric (τ n)) (S.metric b) p hW hWt hseq d c i j) hpW
 
 theorem solution_metricNabla2Ric_continuousWithinAt_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (x : M) :
     ContinuousWithinAt (fun t => metricNabla2Ric (S.metric t) x) (Set.Iio b) b := by
   classical
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   have hx : x ∈ e.baseSet := mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x
-  let hframe := e.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞) (chartModelBasis E)
+  let hframe := e.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞) (Analysis.Multilinear.Coordinates.chartModelBasis E)
   let β := hframe.toBasisAt hx
-  let B : Module.Basis (Fin 4 → CoordinateIdx (𝕜 := ℝ) E) ℝ (Tensor0SSpace 4 I x) :=
-    tensor0SBasis (I := I) β 4
-  have hβ (k : CoordinateIdx (𝕜 := ℝ) E) : β k = chartBasisVecFiber (I := I) x k x := by
+  let B : Module.Basis (Fin 4 → CoordinateIdx (𝕜 := ℝ) E) ℝ (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x) :=
+    DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SBasis (I := I) β 4
+  have hβ (k : CoordinateIdx (𝕜 := ℝ) E) : β k = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x k x := by
     rw [IsLocalFrameOn.toBasisAt_coe]
-    exact localFrame_eq_chartBasisVec x hx k
+    exact DifferentialGeometry.Geometry.Coordinates.Frame.localFrame_eq_chartBasisVec x hx k
   have hleft : (extChartAt I x).symm (extChartAt I x x) = x :=
     (extChartAt I x).left_inv (mem_extChartAt_source x)
   have hcoeff (σ : Fin 4 → CoordinateIdx (𝕜 := ℝ) E) :
       Tendsto (fun t => B.equivFun (metricNabla2Ric (S.metric t) x) σ)
         (𝓝[<] b) (𝓝 (B.equivFun (metricNabla2Ric (S.metric b) x) σ)) := by
-    simp only [Module.Basis.equivFun_apply, B, tensor0SBasis_repr, component0S_apply]
+    simp only [Module.Basis.equivFun_apply, B, DifferentialGeometry.Geometry.TensorField.Coordinates.tensor0SBasis_repr, DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply]
     have hslots : (fun r => β (σ r)) =
-        vec4 (chartBasisVecFiber (I := I) x (σ 0) x)
-          (chartBasisVecFiber (I := I) x (σ 1) x)
-          (chartBasisVecFiber (I := I) x (σ 2) x)
-          (chartBasisVecFiber (I := I) x (σ 3) x) := by
+        vec4 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x (σ 0) x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x (σ 1) x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x (σ 2) x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x (σ 3) x) := by
       funext r
       fin_cases r <;> exact hβ _
     rw [hslots]
@@ -178,18 +177,18 @@ theorem solution_metricNabla2Ric_continuousWithinAt_terminal
     rw [hleft] at hlimit
     exact hlimit
   have hsum : ContinuousWithinAt
-      (fun t => (∑ σ, B.repr (metricNabla2Ric (S.metric t) x) σ • B σ : Tensor0SSpace 4 I x))
+      (fun t => (∑ σ, B.repr (metricNabla2Ric (S.metric t) x) σ • B σ : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x))
       (Set.Iio b) b :=
     tendsto_finsetSum Finset.univ fun σ _ => (hcoeff σ).smul tendsto_const_nhds
   simpa only [B.sum_repr] using hsum
 
 theorem solution_metricNabla2Ric_eval_continuousWithinAt_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (x : M) (v : Fin 4 → TangentSpace I x) :
     ContinuousWithinAt (fun t => metricNabla2Ric (S.metric t) x v) (Set.Iio b) b := by
-  let e := tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) 4 x
+  let e := DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) 4 x
   let w := fun r => tangentSpaceModelContinuousLinearEquiv (I := I) x (v r)
   let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin 4 => E) ℝ w
   have h := ev.continuous.continuousAt.comp_continuousWithinAt
@@ -197,7 +196,7 @@ theorem solution_metricNabla2Ric_eval_continuousWithinAt_terminal
       (solution_metricNabla2Ric_continuousWithinAt_terminal S hS hab hslab hreg x))
   change ContinuousWithinAt (fun t => e (metricNabla2Ric (S.metric t) x) w)
     (Set.Iio b) b at h
-  simpa only [e, w, tensor0SSpace_continuousLinearEquiv_apply_apply,
+  simpa only [e, w, DifferentialGeometry.Geometry.TensorField.tensor0SSpace_continuousLinearEquiv_apply_apply,
     ContinuousLinearEquiv.symm_apply_apply] using h
 
 end Flow
@@ -213,8 +212,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -224,7 +223,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem solution_ricciPairRHS_continuousWithinAt_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (x : M) (v w : TangentSpace I x) :
     ContinuousWithinAt (fun t => ricciPairRHS S t x v w) (Set.Iio b) b := by
@@ -290,7 +289,7 @@ theorem solution_ricciPairRHS_continuousWithinAt_terminal
 
 theorem solution_ricciPair_hasDerivWithinAt_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (x : M) (v w : TangentSpace I x) :
     HasDerivWithinAt (fun t => S.ricci t x (vec2 v w))
@@ -310,20 +309,20 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u v
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-private theorem _root_.DifferentialGeometry.Geometry.Curvature.ricci_nonnegative_of_secLower {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ricci_nonnegative_of_secLower {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {U : Set M} (hsec : SecLower g 0 U) {x : M} (hx : x ∈ U)
-    (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) : 0 ≤ metricRicciAt g x (vec2 v v) := by
+    (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) : 0 ≤ metricRicciAt g x (vec2 v v) := by
   rw [metricRicciAt_apply_eq_ricciTensor]
-  apply DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec g x
+  apply DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricci_nonneg_of_sec g x
   apply (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff g x).mpr
   intro u w
   have hslots : (fun i => ![u, w, w, u] i) = vec4 u w w u := by
@@ -332,7 +331,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.ricci_nonnegative
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using hsec x hx u w
 
 omit [SigmaCompactSpace M] in
-private theorem _root_.DifferentialGeometry.Geometry.Curvature.scalar_nonnegative_of_secLower {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.scalar_nonnegative_of_secLower {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {U : Set M} (hsec : SecLower g 0 U) {x : M} (hx : x ∈ U) :
     0 ≤ metricScalarAt g x := by
   classical
@@ -350,13 +349,13 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.scalar_nonnegativ
     · intro hi
       exact absurd (Finset.mem_univ i) hi
   rw [htrace]
-  exact Finset.sum_nonneg fun i _ => ricci_nonnegative_of_secLower hsec hx (β i)
+  exact Finset.sum_nonneg fun i _ => DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ricci_nonnegative_of_secLower hsec hx (β i)
 
 theorem solution_cone_terminal_exclusion
-    {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular)
-    (U : Set M) (cone : DifferentialGeometry.Geometry.Riemannian.ConeChart.{u, 0, 0, v} 2
+    (U : Set M) (cone : DifferentialGeometry.Geometry.Metric.ConeChart.{u, 0, 0, v} 2
       (S.metric b) U)
     (hsec : ∀ t ∈ Set.Icc a b, SecLower (S.metric t) 0 U)
     (hnonflat : ∃ x ∈ U, metricScalarAt (S.metric b) x ≠ 0) : False := by
@@ -366,36 +365,36 @@ theorem solution_cone_terminal_exclusion
     infer_instance
   obtain ⟨x, hxU, hxne⟩ := hnonflat
   obtain ⟨W, hxW, _hWU, Z, hZ⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.ConeChart.exists_concurrent_field cone hxU
+    DifferentialGeometry.Geometry.Metric.ConeChart.exists_concurrent_field cone hxU
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel W.isOpen)
-  let : IsManifold Topology.Manifold.ThreeSpaceModel 1 W := IsManifold.of_le (I := Topology.Manifold.ThreeSpaceModel) (M := W) (n := ∞) (by decide)
-  let SW := solutionOnRestrictOpen S W
-  have hSW : IsSolutionOn SW D := isSolutionOn_restrictOpen S hS W
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.isOpen)
+  let : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 W := IsManifold.of_le (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W) (n := ∞) (by decide)
+  let SW := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen S W
+  have hSW : IsSolutionOn SW D := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen S hS W
   let y : W := ⟨x, hxW⟩
-  have hconcurrent : ∀ᶠ z in 𝓝 y, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+  have hconcurrent : ∀ᶠ z in 𝓝 y, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
       metricCov (SW.metric b) Z z v = v := Filter.Eventually.of_forall hZ
   have hzero : SW.ricci b y (vec2 (Z y) (Z y)) = 0 :=
     metricRicci_concurrent_eq_zero (SW.metric b) Z hconcurrent (Z y)
   have hnonneg (t : ℝ) (ht : t ∈ Set.Icc a b) :
       0 ≤ SW.ricci t y (vec2 (Z y) (Z y)) := by
     change 0 ≤ metricRicciAt ((S.metric t).restrictOpen W) y (vec2 (Z y) (Z y))
-    rw [← metricRicci_apply, metricRicci_restrictOpen_eval, metricRicci_apply]
-    have hslots : (fun q => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Subtype.val : W → M) y (vec2 (Z y) (Z y) q)) =
-        vec2 (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Subtype.val : W → M) y (Z y))
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Subtype.val : W → M) y (Z y)) := by
+    rw [← metricRicci_apply, RicciRestriction.metricRicci_restrictOpen_eval, metricRicci_apply]
+    have hslots : (fun q => mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Subtype.val : W → M) y (vec2 (Z y) (Z y) q)) =
+        vec2 (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Subtype.val : W → M) y (Z y))
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Subtype.val : W → M) y (Z y)) := by
       funext q
       fin_cases q <;> rfl
     rw [hslots]
-    exact ricci_nonnegative_of_secLower (hsec t ht) hxU _
+    exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ricci_nonnegative_of_secLower (hsec t ht) hxU _
   have hnonpos := ricciPair_terminal_nonpos_of_nonnegative_of_rhsContinuous
     SW hSW hab hslab hreg y (Z y)
     (solution_ricciPairRHS_continuousWithinAt_terminal SW hSW hab hslab hreg y (Z y) (Z y))
     hnonneg hzero
   rw [ricciPairRHS_concurrent SW b Z hconcurrent] at hnonpos
   change 2 * metricScalarAt ((S.metric b).restrictOpen W) y ≤ 0 at hnonpos
-  rw [metricScalarAt_restrictOpen] at hnonpos
-  have hscalar := scalar_nonnegative_of_secLower (hsec b ⟨hab.le, le_rfl⟩) hxU
+  rw [RicciRestriction.metricScalarAt_restrictOpen] at hnonpos
+  have hscalar := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.scalar_nonnegative_of_secLower (hsec b ⟨hab.le, le_rfl⟩) hxU
   apply hxne
   change 2 * metricScalarAt (S.metric b) x ≤ 0 at hnonpos
   linarith
@@ -408,22 +407,22 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 universe u
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [SigmaCompactSpace M] {W : Type*} [MetricSpace W]
 
 theorem solution_not_rescaled_cone_limit
     {tau : ℝ} (htau : 0 < tau)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closed (-tau) 0 (by linarith)))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith)))
     (hmetric : ∀ a b : M, edist a b = riemannianEDistOf (S.metric 0) a b)
     (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ)
     (p : M) (hscalar : metricScalarAt (S.metric 0) p ≠ 0)
@@ -442,7 +441,7 @@ theorem solution_not_rescaled_cone_limit
   let _ := cone.angles.metricSpace
   obtain ⟨e, hp, hpositive, he⟩ := cone.exists_cone_coordinates_of_rescaled_convergence
     p x f rho hrho hrho0 hbase hR hlower hcompact hcenter hcover hdist
-  obtain ⟨U, hpU, _, ⟨chart⟩⟩ := DifferentialGeometry.Geometry.Riemannian.exists_cone_chart_of_coneDistance
+  obtain ⟨U, hpU, _, ⟨chart⟩⟩ := DifferentialGeometry.Geometry.Metric.ConeChart.exists_cone_chart_of_coneDistance
     (S.metric 0) hmetric e hpositive he (m := 2) (by simp [ThreeSpace]) hp
   exact solution_cone_terminal_exclusion S hS (show -tau < 0 by linarith)
     (subset_refl _) (subset_refl _) U chart
@@ -450,8 +449,8 @@ theorem solution_not_rescaled_cone_limit
     ⟨p, hpU, hscalar⟩
 
 theorem riemannian_rescaled_cone_solution_exclusion
-    [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
-    (gW : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+    [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
+    (gW : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
     {q0 : UniformSpace.Completion W} {d : ℝ}
     (cone : DifferentialGeometry.Toponogov.PuncturedConeApproximation q0 d)
@@ -459,10 +458,10 @@ theorem riemannian_rescaled_cone_solution_exclusion
     (hAtop : Tendsto A atTop atTop) (lower B : ℝ) (hlower : 0 < lower)
     (hcenter : ∀ᶠ n in atTop, dist (x n : UniformSpace.Completion W) q0 /
       (1 / Real.sqrt (A n)) ∈ Icc lower B)
-    (P : PointedRiemannianManifold.{0, 0, 0} Topology.Manifold.ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
+    (P : PointedRiemannianManifold.{0, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
     (tau : ℝ) (htau : 0 < tau)
-    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M))
-    (C : ℕ → P.M → W) (hS : IsSolutionOn S (RealTimeInterval.closed (-tau) 0 (by linarith))) (hterminal : S.metric 0 = P.metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M))
+    (C : ℕ → P.M → W) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-tau) 0 (by linarith))) (hterminal : S.metric 0 = P.metric)
     (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ)
     (hscalar : metricScalarAt P.metric P.basepoint ≠ 0)
     (hbase : ∀ n, C n P.basepoint = x n)
@@ -473,8 +472,8 @@ theorem riemannian_rescaled_cone_solution_exclusion
     (hdist : ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
       ∀ a ∈ riemannianClosedBallOf P.metric P.basepoint r,
       ∀ b ∈ riemannianClosedBallOf P.metric P.basepoint r,
-        |Geometry.Metric.metricDistance (scaleMetric (A n) (hA n) gW) (C n a) (C n b) -
-          Geometry.Metric.metricDistance P.metric a b| < eta) : False := by
+        |DifferentialGeometry.Geometry.Neck.metricDistance (scaleMetric (A n) (hA n) gW) (C n a) (C n b) -
+          DifferentialGeometry.Geometry.Neck.metricDistance P.metric a b| < eta) : False := by
   let H := fun n => scaleMetric (A n) (hA n) gW
   let _ : PathConnectedSpace P.M := hpath
   let _ : PseudoMetricSpace P.M := P.metric.toPseudoMetricSpace
@@ -500,10 +499,10 @@ theorem riemannian_rescaled_cone_solution_exclusion
     change riemannianEDistOf gW (x n) y ≤ ENNReal.ofReal (r / 4 * rho n) ↔
       dist y (x n) ≤ r / 4 * rho n
     rw [← hWmetric, edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
-  have hdistP (a b : P.M) : Geometry.Metric.metricDistance P.metric a b = dist a b := by
-    rw [Geometry.Metric.metricDistance, ← hPmetric, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-  have hdistH (n : ℕ) (a b : W) : Geometry.Metric.metricDistance (H n) a b = dist a b / rho n := by
-    rw [Geometry.Metric.metricDistance, edistOf_scale, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
+  have hdistP (a b : P.M) : DifferentialGeometry.Geometry.Neck.metricDistance P.metric a b = dist a b := by
+    rw [DifferentialGeometry.Geometry.Neck.metricDistance, ← hPmetric, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
+  have hdistH (n : ℕ) (a b : W) : DifferentialGeometry.Geometry.Neck.metricDistance (H n) a b = dist a b / rho n := by
+    rw [DifferentialGeometry.Geometry.Neck.metricDistance, edistOf_scale, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
       ← hWmetric, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
     dsimp [rho]
     rw [one_div, div_inv_eq_mul, mul_comm]
@@ -521,7 +520,7 @@ theorem riemannian_rescaled_cone_solution_exclusion
     filter_upwards [hdist eta heta] with n hn
     intro a ha b hb
     have hh := hn a (hballP.symm ▸ ha) b (hballP.symm ▸ hb)
-    change |Geometry.Metric.metricDistance (H n) (C n a) (C n b) - Geometry.Metric.metricDistance P.metric a b| < eta at hh
+    change |DifferentialGeometry.Geometry.Neck.metricDistance (H n) (C n a) (C n b) - DifferentialGeometry.Geometry.Neck.metricDistance P.metric a b| < eta at hh
     rwa [hdistH, hdistP] at hh
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

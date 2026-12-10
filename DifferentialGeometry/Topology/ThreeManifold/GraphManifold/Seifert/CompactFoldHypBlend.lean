@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Analysis.Complex.Circle
 
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypRadii
+
 public section
 
 set_option autoImplicit false
@@ -15,16 +17,16 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace HypFold
+
 
 theorem discAngle_mem_sector {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w : ℂ} (hw : w ≠ 0)
     (h1 : 0 ≤ w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) :
     0 ≤ discAngle w ∧ discAngle w ≤ θ := by
   have hre : 0 ≤ w.re := Complex.re_nonneg_of_im_exp_neg_mul_nonpos hθ hθ' h1 h2
   have hpos : 0 < ‖w‖ + w.re := Complex.pos_norm_add_re_of_re_nonneg hw hre
-  have hm := halfArg_mem ‖w‖ w.re w.im
+  have hm := Analysis.Complex.halfArg_mem ‖w‖ w.re w.im
   have hn : 0 < ‖w‖ := norm_pos_iff.2 hw
   have hp := halfArg_polar_self hw hpos
   set φ := discAngle w with hφ
@@ -73,7 +75,7 @@ include h
 
 theorem canon_one_zero : canon σ 1 0 = tauThree σ := by
   change Geometry.Hyperbolic.canonForm (tauTwo σ) ‖Complex.diskMoebius σ.vertexTwo 0‖ = _
-  rw [Complex.diskMoebius_zero_apply, norm_neg, norm_vertexTwo h, ← oplus_tauTwo_tauThree h]
+  rw [Complex.diskMoebius_zero_apply, norm_neg, CompactFoldHypShape.norm_vertexTwo h, ← oplus_tauTwo_tauThree h]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauTwo_lt_one (by linarith [tauTwo_pos h])
     (by nlinarith [tauTwo_pos h, tauThree_pos h])
 
@@ -85,13 +87,13 @@ theorem canon_two_zero : canon σ 2 0 = -tauThree σ := by
 
 theorem canon_zero_zero : canon σ 0 0 = tauThree σ := by
   change Geometry.Hyperbolic.canonForm (tauOne σ) ‖Complex.diskMoebius σ.vertexOne 0‖ = _
-  rw [Complex.diskMoebius_zero_apply, norm_neg, norm_vertexOne h, ← oplus_tauOne_tauThree h]
+  rw [Complex.diskMoebius_zero_apply, norm_neg, CompactFoldHypShape.norm_vertexOne h, ← oplus_tauOne_tauThree h]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauOne_lt_one (by linarith [tauOne_pos h])
     (by nlinarith [tauOne_pos h, tauThree_pos h])
 
 theorem canon_two_vertexTwo : canon σ 2 σ.vertexTwo = tauTwo σ := by
   change Geometry.Hyperbolic.canonForm (tauThree σ) ‖σ.vertexTwo‖ = _
-  rw [norm_vertexTwo h, ← oplus_tauTwo_tauThree h, Geometry.Hyperbolic.oplus_comm]
+  rw [CompactFoldHypShape.norm_vertexTwo h, ← oplus_tauTwo_tauThree h, Geometry.Hyperbolic.oplus_comm]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauThree_lt_one (by linarith [tauThree_pos h])
     (by nlinarith [tauTwo_pos h, tauThree_pos h])
 
@@ -103,7 +105,7 @@ theorem canon_one_vertexTwo : canon σ 1 σ.vertexTwo = -tauTwo σ := by
 
 theorem canon_two_vertexOne : canon σ 2 σ.vertexOne = tauOne σ := by
   change Geometry.Hyperbolic.canonForm (tauThree σ) ‖σ.vertexOne‖ = _
-  rw [norm_vertexOne h, ← oplus_tauOne_tauThree h, Geometry.Hyperbolic.oplus_comm]
+  rw [CompactFoldHypShape.norm_vertexOne h, ← oplus_tauOne_tauThree h, Geometry.Hyperbolic.oplus_comm]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauThree_lt_one (by linarith [tauThree_pos h])
     (by nlinarith [tauOne_pos h, tauThree_pos h])
 
@@ -116,8 +118,8 @@ theorem canon_zero_vertexOne : canon σ 0 σ.vertexOne = -tauOne σ := by
 theorem canon_one_vertexOne : canon σ 1 σ.vertexOne = tauOne σ := by
   change Geometry.Hyperbolic.canonForm (tauTwo σ) ‖Complex.diskMoebius σ.vertexTwo σ.vertexOne‖ = _
   have hn : ‖Complex.diskMoebius σ.vertexTwo σ.vertexOne‖ = CompactShape.sphTOneTwo σ := by
-    rw [← norm_rotTwo h, rotTwo_vertexOne h, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos (sideOneTwo_pos h)]
+    rw [← CompactFoldHypShape.norm_rotTwo h, CompactFoldHypShape.rotTwo_vertexOne h, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos (CompactFoldHypShape.sideOneTwo_pos h)]
   rw [hn, ← oplus_tauOne_tauTwo h, Geometry.Hyperbolic.oplus_comm]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauTwo_lt_one (by linarith [tauTwo_pos h])
     (by nlinarith [tauOne_pos h, tauTwo_pos h])
@@ -125,8 +127,8 @@ theorem canon_one_vertexOne : canon σ 1 σ.vertexOne = tauOne σ := by
 theorem canon_zero_vertexTwo : canon σ 0 σ.vertexTwo = tauTwo σ := by
   change Geometry.Hyperbolic.canonForm (tauOne σ) ‖Complex.diskMoebius σ.vertexOne σ.vertexTwo‖ = _
   have hn : ‖Complex.diskMoebius σ.vertexOne σ.vertexTwo‖ = CompactShape.sphTOneTwo σ := by
-    rw [← norm_rotOne h, rotOne_vertexTwo h, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos (sideOneTwo_pos h), _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
+    rw [← CompactFoldHypShape.norm_rotOne h, CompactFoldHypShape.rotOne_vertexTwo h, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos (CompactFoldHypShape.sideOneTwo_pos h), _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
   rw [hn, ← oplus_tauOne_tauTwo h]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauOne_lt_one (by linarith [tauOne_pos h])
     (by nlinarith [tauOne_pos h, tauTwo_pos h])
@@ -170,13 +172,13 @@ theorem canon_zero_add_one_nonneg {z : ℂ} (hz : z ∈ σ.triangle) :
     rw [canon_zero_vertexTwo h, canon_one_vertexTwo]
     simp
   have hd := mem_domOneTwo h hz h1 h2
-  rw [canon_add_canon_side_two h hd]
-  exact mul_nonneg (sq_nonneg _) (cofTwo_pos h hd).le
+  rw [CompactFoldHypBridges.canon_add_canon_side_two h hd]
+  exact mul_nonneg (sq_nonneg _) (CompactFoldHypBridges.cofTwo_pos h hd).le
 
 omit h in
 theorem discAngle_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
     0 ≤ discAngle z ∧ discAngle z ≤ σ.θ₃ :=
-  discAngle_mem_sector (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) h0 (sector_three hz).1 (sector_three hz).2
+  discAngle_mem_sector (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.θ₃_le σ) h0 (CompactFoldHypShape.sector_three hz).1 (CompactFoldHypShape.sector_three hz).2
 
 theorem blendThree_ge_of_cornerOne {w δ e : ℝ} (hw : 0 < w) (hδ : 0 < δ) (he : δ ≤ e)
     {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (hc : canon σ 0 z ≤ -e) :
@@ -212,6 +214,6 @@ theorem blendThree_le_of_cornerTwo {w δ e : ℝ} (hw : 0 < w) (hδ : 0 < δ) (h
 
 end Hyp
 
-end HypFold
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -8,10 +8,10 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori
 universe u
 
-namespace BoundaryTori
+
 
 theorem torusMap_cast {C : CompactCarrier.{u}} {n m : ℕ}
     (hn : n = m) (E : BoundaryTori C n) (i : Fin m) (t : Torus) :
@@ -26,6 +26,6 @@ theorem torusMap_isEmbedding {C : CompactCarrier.{u}} {n : ℕ}
   exact congrArg Prod.fst ((T.collar i).toOpenPartialHomeomorph.injOn
     (T.zero_mem_collarSource i x) (T.zero_mem_collarSource i y) h)
 
-end BoundaryTori
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori

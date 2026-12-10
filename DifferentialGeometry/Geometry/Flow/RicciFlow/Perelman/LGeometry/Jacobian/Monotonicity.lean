@@ -16,8 +16,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -27,13 +26,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redLength_ray_K
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau)
@@ -57,7 +56,7 @@ theorem redLength_ray_K
   let endMap : E → M := fun W ↦ lExp S D T x W tau
   let Lz : E →L[Real] Real :=
     ((S.metric (T - tau)).inner y
-      (lVelocity (I := I) alpha b)).comp
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b)).comp
         (mfderiv (modelWithCornersSelf Real E) I endMap Z)
   let L : E × Real →L[Real] Real :=
     Lz.comp (ContinuousLinearMap.fst Real E Real) +
@@ -128,7 +127,7 @@ theorem redLength_ray_K
   simpa only [alpha, b] using hred
 
 noncomputable def lRedLog
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real) : Real :=
   Real.log (lExpJacobian S D T x Z tau) -
     redLength S T x (lExp S D T x Z tau) tau -
@@ -136,14 +135,14 @@ noncomputable def lRedLog
     ((Module.finrank Real E : Real) / 2) * Real.log (4 * Real.pi)
 
 noncomputable def lReducedJacobian
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real) : Real :=
   Real.exp (lRedLog S D T x Z tau)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lRedLog_hasDeriv
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau)
@@ -189,10 +188,10 @@ theorem lRedLog_hasDeriv
   rw [hcoef] at hout
   with_unfolding_all exact hout
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lReducedJacobian_hasDeriv
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau)
@@ -208,10 +207,10 @@ theorem lReducedJacobian_hasDeriv
           (Module.finrank Real E : Real) / (2 * tau))) tau := by
   with_unfolding_all exact (lRedLog_hasDeriv S hS T x htau hZ).exp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lRedLog_deriv_le
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau)
@@ -254,10 +253,10 @@ theorem lRedLog_deriv_le
   rw [(lExpLog_hasDeriv S hS T x htau hZ).deriv] at hbound
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lReducedJacobian_deriv_le
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau)
@@ -300,10 +299,10 @@ theorem lReducedJacobian_deriv_le
   rw [(lRedLog_hasDeriv S hS T x htau hZ).deriv] at hlog
   exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le hlog
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lReducedJacobian_deriv_le0
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau)
@@ -356,7 +355,7 @@ theorem lReducedJacobian_deriv_le0
   have hPdiff (i : Fin (Module.finrank Real E)) (s : Real)
       (hs : s ∈ Set.Icc (0 : Real) b) :
       DifferentiableAt Real (chartRepAt (I := I) alpha (P i) s) s := by
-    apply differentiableAt_chartRepAt_of_contMDiffAt_two
+    apply ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
     exact (((hPsm i s (hseg hs)).contMDiffAt
       (hΩ.mem_nhds (hseg hs))).of_le (by decide :
         (2 : WithTop ℕ∞) ≤ (↑(⊤ : ℕ∞) : WithTop ℕ∞)))
@@ -435,10 +434,10 @@ theorem lReducedJacobian_deriv_le0
   · simpa only [alpha, b] using hIint
   · simpa only [alpha, b] using hRint
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lReducedJacobian_anti
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau₁ tau₂ : Real}
     (htau₁ : 0 < tau₁) (h12 : tau₁ ≤ tau₂)

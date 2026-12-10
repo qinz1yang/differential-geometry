@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -13,8 +12,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
+
 
 open scoped _root_.Manifold ContDiff
 open Set _root_.Topology TopologicalSpace
@@ -28,14 +27,14 @@ variable {M : ℕ → Type u} [∀ j, MetricSpace (M j)] [∀ j, ChartedSpace H 
 
 section ApproxData
 
-open Bundle
+open _root_.Bundle
 
 variable [∀ j, RiemannianBundle (fun x : M j => TangentSpace I x)]
 variable [∀ j, IsRiemannianManifold I (M j)]
 variable [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 omit [∀ (j : ℕ), SigmaCompactSpace (M j)] in
 theorem chain_image_open
@@ -46,10 +45,10 @@ theorem chain_image_open
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     {j a : ℕ} (ha : 1 ≤ a)
-    (D : PartialDiffeomorphMetricApproximation (I := I)
+    (D : ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b j) ((2 : ℝ) ^ j)) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ j a) (g j) (g (j + a))) :
-    (chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) ''
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j a) (g j) (g (j + a))) :
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) ''
         Metric.ball (b j) ((2 : ℝ) ^ j) ⊆
       Metric.ball (b (j + a)) ((2 : ℝ) ^ (j + a)) := by
   have hr : (0 : ℝ) < (2 : ℝ) ^ j := by positivity
@@ -65,25 +64,25 @@ theorem chain_image_open
       _ ≤ (2 : ℝ) ^ j * (2 : ℝ) ^ a := by
         rw [mul_comm 2]
         exact mul_le_mul_of_nonneg_left hpow hr.le
-  have hdata : MapMetricApproximationOn (I := I)
+  have hdata : ApproximateIsometry.MetricApproximation.MapMetricApproximationOn (I := I)
       (Metric.closedEBall (b j) (ENNReal.ofReal ((2 : ℝ) ^ j))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) (g j) (g (j + a)) := by
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) (g j) (g (j + a)) := by
     rw [Metric.closedEBall_ofReal hr.le]
     exact D.forward
   have hsource : Metric.closedEBall (b j) (ENNReal.ofReal ((2 : ℝ) ^ j)) ⊆
-      (chainComp (I := I) (Mf := M) Ψ j a).source := by
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j a).source := by
     rw [Metric.closedEBall_ofReal hr.le]
     exact D.source_sub
-  have himg := MapMetricApproximationOn.image_metric_ball_subset (I := I)
-    (chainComp (I := I) (Mf := M) Ψ j a) (hnorm j) (hnorm (j + a))
+  have himg := ApproximateIsometry.MetricApproximation.MapMetricApproximationOn.image_metric_ball_subset (I := I)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j a) (hnorm j) (hnorm (j + a))
     hr le_rfl (by norm_num : (0 : ℝ) ≤ 1 / 2) hR hdata hsource
   intro y hy
   have hyball := himg hy
-  rw [chainComp_base (I := I) (Mf := M) Ψ b hbase j a] at hyball
+  rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp_base (I := I) (Mf := M) Ψ b hbase j a] at hyball
   exact hyball
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     [∀ j, SigmaCompactSpace (M j)] in
 theorem chain_image_ball
@@ -94,10 +93,10 @@ theorem chain_image_ball
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     {j a : ℕ} (ha : 1 ≤ a)
-    (D : PartialDiffeomorphMetricApproximation (I := I)
+    (D : ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b j) ((2 : ℝ) ^ j)) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ j a) (g j) (g (j + a))) :
-    (chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) ''
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j a) (g j) (g (j + a))) :
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j a : M j → M (j + a)) ''
         Metric.ball (b j) ((2 : ℝ) ^ j) ⊆
       Metric.closedBall (b (j + a)) ((2 : ℝ) ^ (j + a)) :=
   (chain_image_open (I := I) b Ψ hbase g hnorm ha D).trans Metric.ball_subset_closedBall
@@ -111,20 +110,20 @@ theorem tail_ball_source
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     (j₀ n : ℕ)
-    (D0 : ∀ k, PartialDiffeomorphMetricApproximation (I := I)
+    (D0 : ∀ k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
       (g (j₀ + n)) (g ((j₀ + n) + k))) :
     ∀ k, (tailBallOpen b j₀ n : Set (M (j₀ + n))) ⊆
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source := by
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source := by
   have hpow : (2 : ℝ) ^ n ≤ (2 : ℝ) ^ (j₀ + n) := by
     exact pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (by omega)
   intro k x hx
   apply (D0 k).source_sub
   exact Metric.mem_closedBall.mpr ((Metric.mem_ball.mp hx).le.trans hpow)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 omit [∀ j, SigmaCompactSpace (M j)] in
 theorem tail_ball_image
@@ -135,11 +134,11 @@ theorem tail_ball_image
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ n : ℕ)
-    (D : PartialDiffeomorphMetricApproximation (I := I)
+    (D : ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
       (g (j₀ + n)) (g ((j₀ + n) + 1))) :
-    (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
         M (j₀ + n) → M ((j₀ + n) + 1)) ''
         (tailBallOpen b j₀ n : Set (M (j₀ + n))) ⊆
       Metric.ball (b ((j₀ + n) + 1)) ((2 : ℝ) ^ (n + 1)) := by
@@ -157,20 +156,20 @@ theorem tail_ball_image
     rw [Metric.closedEBall_ofReal (by positivity : (0 : ℝ) ≤ (2 : ℝ) ^ (j₀ + n))]
   have hsub : Metric.closedEBall (b (j₀ + n))
       (ENNReal.ofReal ((2 : ℝ) ^ (j₀ + n))) ⊆
-        (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1).source := by
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1).source := by
     rw [Metric.closedEBall_ofReal (by positivity : (0 : ℝ) ≤ (2 : ℝ) ^ (j₀ + n))]
     exact D.source_sub
-  have himg := MapMetricApproximationOn.image_metric_ball_subset_of_closedEBall_subset (I := I)
-    (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
+  have himg := ApproximateIsometry.MetricApproximation.MapMetricApproximationOn.image_metric_ball_subset_of_closedEBall_subset (I := I)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
     (hnorm (j₀ + n)) (hnorm ((j₀ + n) + 1)) hr hpow
     (by norm_num : (0 : ℝ) ≤ 1 / 2) hR hK D.forward hsub
   intro y hy
   have hy' := himg hy
-  rw [chainComp_base (I := I) (Mf := M) Ψ b hbase (j₀ + n) 1] at hy'
+  rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp_base (I := I) (Mf := M) Ψ b hbase (j₀ + n) 1] at hy'
   exact hy'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 omit [∀ j, SigmaCompactSpace (M j)] in
 theorem tail_closed_ball_image
@@ -181,11 +180,11 @@ theorem tail_closed_ball_image
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ n : ℕ) (hj₀ : 1 ≤ j₀)
-    (D : PartialDiffeomorphMetricApproximation (I := I)
+    (D : ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
       (g (j₀ + n)) (g ((j₀ + n) + 1))) :
-    (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
         M (j₀ + n) → M ((j₀ + n) + 1)) ''
         Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ n) ⊆
       Metric.ball (b ((j₀ + n) + 1)) ((2 : ℝ) ^ (n + 1)) := by
@@ -221,19 +220,19 @@ theorem tail_closed_ball_image
     rw [Metric.closedEBall_ofReal (by positivity : (0 : ℝ) ≤ (2 : ℝ) ^ (j₀ + n))]
   have hsub : Metric.closedEBall (b (j₀ + n))
       (ENNReal.ofReal ((2 : ℝ) ^ (j₀ + n))) ⊆
-        (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1).source := by
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1).source := by
     rw [Metric.closedEBall_ofReal (by positivity : (0 : ℝ) ≤ (2 : ℝ) ^ (j₀ + n))]
     exact D.source_sub
-  have himg := MapMetricApproximationOn.image_metric_ball_subset_of_closedEBall_subset (I := I)
-    (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
+  have himg := ApproximateIsometry.MetricApproximation.MapMetricApproximationOn.image_metric_ball_subset_of_closedEBall_subset (I := I)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
     (hnorm (j₀ + n)) (hnorm ((j₀ + n) + 1)) hrMid hrr₂
     (by norm_num : (0 : ℝ) ≤ 1 / 2) hR hK D.forward hsub
   intro y hy
   have hy' := himg (Set.image_mono hclosed hy)
-  rw [chainComp_base (I := I) (Mf := M) Ψ b hbase (j₀ + n) 1] at hy'
+  rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp_base (I := I) (Mf := M) Ψ b hbase (j₀ + n) 1] at hy'
   exact hy'
 
 end ApproxData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem

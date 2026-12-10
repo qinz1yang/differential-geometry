@@ -10,10 +10,10 @@ noncomputable section
 open MeasureTheory Set Metric
 open scoped ENNReal ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth
 
 variable {d : ℕ}
 
@@ -138,4 +138,4 @@ theorem memLp_nirenbergTestFunction_partial_local
       2 volume := hηD.fun_mul (memLp_diffQuot_two k h hv)
   exact memLp_diffQuot_two k (-h) (hfirst.add hsecond)
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

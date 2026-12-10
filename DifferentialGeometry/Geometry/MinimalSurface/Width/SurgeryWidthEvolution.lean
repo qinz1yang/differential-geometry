@@ -60,9 +60,9 @@ universe u v
 open Bundle Manifold Set Filter MeasureTheory CategoryTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Width
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 private theorem integralHomologyMap_comp_apply {X Y Z : Type u}
     [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
@@ -79,10 +79,10 @@ private theorem integralHomologyMap_id_apply {X : Type u} [TopologicalSpace X]
   exact congrArg (fun F => F a) h
 
 theorem canonicalWidth_eq_of_isometry
-    {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M N : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     [ConnectedSpace M] [SimplyConnectedSpace M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+    [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N] [CompactSpace N]
     [ConnectedSpace N] [SimplyConnectedSpace N]
     (g : SmoothRiemannianMetric ThreeModel M) (h : SmoothRiemannianMetric ThreeModel N)
@@ -115,12 +115,12 @@ theorem canonicalWidth_eq_of_isometry
       _ ≤ (1 : ℝ≥0∞) * riemannianEDistOf h x y := by simp only [one_mul, le_refl])
   exact le_antisymm (by simpa using hforward) (by simpa using hbackward)
 
-def componentDiffeomorph (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
+def componentDiffeomorph (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     (c : ConnectedComponents P.Carrier) :
     (P.component c).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ P.Carrier :=
   DifferentialGeometry.Topology.Manifold.connectedComponentDiffeomorph ThreeModel P.Carrier c
 
-theorem componentDiffeomorph_metric (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
+theorem componentDiffeomorph_metric (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     (g : P.Metric) (c : ConnectedComponents P.Carrier)
     (x : (P.component c).Carrier) (v w : TangentSpace ThreeModel x) :
     g.inner (componentDiffeomorph P c x)
@@ -129,17 +129,17 @@ theorem componentDiffeomorph_metric (P : OrientedThreeStage.{u}) [ConnectedSpace
       (P.componentMetric g c).inner x v w := by
   have hv := mfderiv_subtype_val_apply (I := ThreeModel) (P.componentOpen c) x v
   have hw := mfderiv_subtype_val_apply (I := ThreeModel) (P.componentOpen c) x w
-  exact congrArg₂ (fun a b : ThreeSpace =>
-    (g.inner x.1 : ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ) a b) hv hw
+  exact congrArg₂ (fun a b : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace =>
+    (g.inner x.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ) a b) hv hw
 
-theorem componentDiffeomorph_positive (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
+theorem componentDiffeomorph_positive (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     (c : ConnectedComponents P.Carrier) :
     PreservesTangentOrientation (P.component c).orientation P.orientation
       (componentDiffeomorph P c) := by
   refine ⟨(componentDiffeomorph P c).contMDiff, ?_⟩
   intro x
   have hd : mfderiv ThreeModel ThreeModel (componentDiffeomorph P c) x =
-      ContinuousLinearMap.id ℝ ThreeSpace :=
+      ContinuousLinearMap.id ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace :=
     mfderiv_subtype_val (P.componentOpen c) x
   have hbij : Function.Bijective (mfderiv ThreeModel ThreeModel (componentDiffeomorph P c) x) := by
     rw [hd]
@@ -148,16 +148,16 @@ theorem componentDiffeomorph_positive (P : OrientedThreeStage.{u}) [ConnectedSpa
   unfold PreservesTangentOrientationAt
   have he : LinearEquiv.ofBijective
       (mfderiv ThreeModel ThreeModel (componentDiffeomorph P c) x).toLinearMap hbij =
-      LinearEquiv.refl ℝ ThreeSpace := by
+      LinearEquiv.refl ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := by
     ext v
     change mfderiv ThreeModel ThreeModel (componentDiffeomorph P c) x v = v
     rw [hd]
     rfl
-  have hm := congrArg (fun e : ThreeSpace ≃ₗ[ℝ] ThreeSpace =>
+  have hm := congrArg (fun e : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace =>
     Orientation.map (Fin 3) e (P.orientation.orientation x.1)) he
-  have hr := congrArg (fun e : Orientation ℝ ThreeSpace (Fin 3) ≃
-      Orientation ℝ ThreeSpace (Fin 3) => e (P.orientation.orientation x.1))
-    (Orientation.map_refl (R := ℝ) (M := ThreeSpace) (Fin 3))
+  have hr := congrArg (fun e : Orientation ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (Fin 3) ≃
+      Orientation ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (Fin 3) => e (P.orientation.orientation x.1))
+    (Orientation.map_refl (R := ℝ) (M := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (Fin 3))
   exact hm.trans hr
 
 private theorem le_liminf_of_eventually_le_mul {a : ℝ≥0∞} {t : ℝ}
@@ -173,10 +173,10 @@ private theorem le_liminf_of_eventually_le_mul {a : ℝ≥0∞} {t : ℝ}
 
 section FixedCarriers
 
-variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M N : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
   [ConnectedSpace M] [SimplyConnectedSpace M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+  [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N] [CompactSpace N]
   [ConnectedSpace N] [SimplyConnectedSpace N]
 
@@ -184,14 +184,14 @@ theorem rfs_comparison_width_transition
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
     (hcomposition : ∀ (g : SmoothRiemannianMetric ThreeModel M)
       (h : SmoothRiemannianMetric ThreeModel N) (f : C(M, N)) (L : ℝ≥0),
-      FreeHomotopyClass.map (contractibleLoopPostcompose f)
+      DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.map (DifferentialGeometry.Topology.Homotopy.LoopModel.contractibleLoopPostcompose f)
         (Topology.positiveFreeContractibleClass oM) = Topology.positiveFreeContractibleClass oN →
       (∀ x y, riemannianEDistOf h (f x) (f y) ≤
         (L : ℝ≥0∞) * riemannianEDistOf g x y) →
       canonicalWidth h oN ≤ (L : ℝ) ^ 2 * canonicalWidth g oM)
     (g : ℝ → SmoothRiemannianMetric ThreeModel M)
     (h : SmoothRiemannianMetric ThreeModel N) (f : C(M, N))
-    (hclass : FreeHomotopyClass.map (contractibleLoopPostcompose f)
+    (hclass : DifferentialGeometry.Topology.Homotopy.LoopModel.FreeHomotopyClass.map (DifferentialGeometry.Topology.Homotopy.LoopModel.contractibleLoopPostcompose f)
       (Topology.positiveFreeContractibleClass oM) = Topology.positiveFreeContractibleClass oN)
     {t : ℝ} (ell : ℝ → ℝ) (hell : Tendsto ell (𝓝[<] t) (𝓝 1))
     (hlip : ∀ᶠ s in 𝓝[<] t, 0 ≤ ell s ∧
@@ -219,14 +219,14 @@ theorem rfs_comparison_width_transition
 
 end FixedCarriers
 
-def componentWidth (P : OrientedThreeStage.{u}) (g : P.Metric)
+def componentWidth (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (c : ConnectedComponents P.Carrier)
     (hSC : SimplyConnectedSpace (P.component c).Carrier) : ℝ :=
   let := P.component_connected c
   let := hSC
   canonicalWidth (P.componentMetric g c) (P.component c).orientation
 
-theorem componentWidth_nonneg (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem componentWidth_nonneg (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (c : ConnectedComponents P.Carrier)
     (hSC : SimplyConnectedSpace (P.component c).Carrier) :
     0 ≤ componentWidth P g c hSC := by
@@ -234,10 +234,10 @@ theorem componentWidth_nonneg (P : OrientedThreeStage.{u}) (g : P.Metric)
   let := hSC
   exact canonicalWidth_nonneg (P.componentMetric g c) (P.component c).orientation
 
-theorem continuousOn_componentWidth_metricFamily (P : OrientedThreeStage.{u})
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+theorem continuousOn_componentWidth_metricFamily (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (g : ℝ → P.Metric)
-    (hg : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn D g)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (c : ConnectedComponents P.Carrier)
     (hSC : SimplyConnectedSpace (P.component c).Carrier) :
     ContinuousOn (fun t => componentWidth P (g t) c hSC) D.carrier := by
@@ -271,10 +271,10 @@ theorem continuousOn_componentWidth_metricFamily (P : OrientedThreeStage.{u})
 
 section InitialData
 
-variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M N : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
   [ConnectedSpace M] [SimplyConnectedSpace M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+  [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N] [CompactSpace N]
   [ConnectedSpace N] [SimplyConnectedSpace N]
 
@@ -308,11 +308,11 @@ theorem integralHomologyMap_fundamentalClass_of_preservesTangentOrientation
 
 omit [SimplyConnectedSpace M] in
 theorem familyMaximum_scale (g : SmoothRiemannianMetric ThreeModel M)
-    (Γ : RegularFamily (I := ThreeModel) (Q := M) (Sphere 2)) {c : ℝ} (hc : 0 < c) :
+    (Γ : DifferentialGeometry.Topology.LoopSpace.RegularFamily (I := ThreeModel) (Q := M) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) {c : ℝ} (hc : 0 < c) :
     familyMaximum (scaleMetric c hc g) Γ = c * familyMaximum g Γ := by
-  have hpoint (k : Sphere 2) :
-      Geometry.Measure.Area.FreeLoop.regularLeastArea (scaleMetric c hc g) (Γ k) = c * Geometry.Measure.Area.FreeLoop.regularLeastArea g (Γ k) :=
-    Geometry.Measure.Area.FreeLoop.leastArea_scale g hc (Γ k).1.toContinuousLoop (Γ k).2 ((Γ k).1.isLipschitz g)
+  have hpoint (k : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
+      DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (scaleMetric c hc g) (Γ k) = c * DifferentialGeometry.Geometry.Measure.Area.regularLeastArea g (Γ k) :=
+    DifferentialGeometry.Geometry.Measure.Area.leastArea_scale g hc (Γ k).1.toContinuousLoop (Γ k).2 ((Γ k).1.isLipschitz g)
   apply le_antisymm
   · exact familyMaximum_le_mul g (scaleMetric c hc g) hc.le Γ (fun k => (hpoint k).le)
   · obtain ⟨k, hk⟩ := familyMaximum_attained g Γ
@@ -321,7 +321,7 @@ theorem familyMaximum_scale (g : SmoothRiemannianMetric ThreeModel M)
 
 theorem initial_regular_width_data (g₀ : SmoothRiemannianMetric ThreeModel M)
     (o : TangentOrientationSection M) :
-    ∃ Γ₀ : RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass o),
+    ∃ Γ₀ : DifferentialGeometry.Topology.LoopSpace.RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass o),
       0 ≤ canonicalWidth g₀ o ∧ canonicalWidth g₀ o ≤ familyMaximum g₀ Γ₀.1 ∧
       ∀ (lam : ℝ) (hlam : 0 < lam),
         familyMaximum (scaleMetric lam hlam g₀) Γ₀.1 = lam * familyMaximum g₀ Γ₀.1 := by
@@ -332,4 +332,4 @@ theorem initial_regular_width_data (g₀ : SmoothRiemannianMetric ThreeModel M)
 
 end InitialData
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Width

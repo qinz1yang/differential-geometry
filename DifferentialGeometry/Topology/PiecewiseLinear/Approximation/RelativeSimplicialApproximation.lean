@@ -9,7 +9,7 @@ public section
 
 section RelativeBarycentricApproximation
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 open Set Metric _root_.Geometry _root_.Topology
 
@@ -29,9 +29,9 @@ theorem exists_relative_barycentric_approximation {n d : ℕ}
     (hinj : InjOn g (Subtype.val ⁻¹' L.space)) {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, ∃ w : E → EuclideanSpace ℝ (Fin n),
       ∃ H : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n),
-      let P := barycentricSubdivisionIter K N
-      let hP := barycentricSubdivisionIter_finite_faces K hK N
-      let hspace := barycentricSubdivisionIter_space K N
+      let P := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter K N
+      let hP := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_finite_faces K hK N
+      let hspace := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space K N
       (∀ s : Finset E, (s : Set E) ⊆ P.vertices → s.card ≤ n + 1 →
         AffineIndependent ℝ (fun a : s => w a)) ∧
       (∀ x : P.space, x.val ∈ L.space →
@@ -39,7 +39,7 @@ theorem exists_relative_barycentric_approximation {n d : ℕ}
       (∀ x : P.space,
         ‖correctedInterpolant P hP w H x - g (Homeomorph.setCongr hspace x)‖ < ε) ∧
       (∃ R : SimplicialComplex ℝ E, R.faces.Finite ∧ R.space = P.space ∧
-        simplicialRefines R P ∧ (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
+        DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R P ∧ (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
         ∀ s ∈ R.faces, ∃ A : E →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
           ∀ x : P.space, x.val ∈ convexHull ℝ (s : Set E) →
             correctedInterpolant P hP w H x = A x.val) ∧
@@ -48,16 +48,16 @@ theorem exists_relative_barycentric_approximation {n d : ℕ}
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
   obtain ⟨δ, hδ, hgδ⟩ := Metric.uniformContinuous_iff.mp
     (CompactSpace.uniformContinuous_of_continuous g.continuous) (ε / 2) (by positivity)
-  obtain ⟨D, hD, hmesh⟩ := exists_mesh_bound K hK
-  obtain ⟨N, hN⟩ := exists_barycentric_mesh_bound_lt d D hδ
-  let P := barycentricSubdivisionIter K N
-  let hP := barycentricSubdivisionIter_finite_faces K hK N
-  let hspace := barycentricSubdivisionIter_space K N
-  let J := barycentricSubdivisionIter L N
-  have hJP : J.faces ⊆ P.faces := barycentricSubdivisionIter_faces_subset hLK N
-  have hJspace : J.space = L.space := barycentricSubdivisionIter_space L N
-  have hJref : simplicialRefines J L := barycentricSubdivisionIter_refines L N
-  have hPdim : ∀ s ∈ P.faces, s.card ≤ d + 1 := barycentricSubdivisionIter_face_card_le K hd N
+  obtain ⟨D, hD, hmesh⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.exists_mesh_bound K hK
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.exists_barycentric_mesh_bound_lt d D hδ
+  let P := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter K N
+  let hP := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_finite_faces K hK N
+  let hspace := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space K N
+  let J := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter L N
+  have hJP : J.faces ⊆ P.faces := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_faces_subset hLK N
+  have hJspace : J.space = L.space := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space L N
+  have hJref : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J L := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_refines L N
+  have hPdim : ∀ s ∈ P.faces, s.card ≤ d + 1 := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_face_card_le K hd N
   have hPmesh : ∀ s ∈ P.faces, diam (convexHull ℝ (s : Set E)) < δ := by
     intro s hs
     exact (hmesh.barycentricSubdivisionIter_of_face_card_le hD hd N s hs).trans_lt (hN N le_rfl)
@@ -121,13 +121,13 @@ theorem exists_relative_barycentric_approximation {n d : ℕ}
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 end RelativeBarycentricApproximation
 
 section RelativeStellarApproximation
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 open Set Metric _root_.Geometry _root_.Topology
 
@@ -148,8 +148,8 @@ theorem exists_relative_stellar_approximation_preserving_expansions {n d : ℕ}
     ∃ P : SimplicialComplex ℝ E, ∃ hP : P.faces.Finite, ∃ hspace : P.space = K.space,
       ∃ w : E → EuclideanSpace ℝ (Fin n),
       ∃ H : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n),
-      simplicialRefines P K ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
-      (∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn P A C) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
+      (∀ A C, DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C → DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn P A C) ∧
       (∀ s : Finset E, (s : Set E) ⊆ P.vertices → s.card ≤ n + 1 →
         AffineIndependent ℝ (fun a : s => w a)) ∧
       (∀ x : P.space, x.val ∈ L.space →
@@ -157,7 +157,7 @@ theorem exists_relative_stellar_approximation_preserving_expansions {n d : ℕ}
       (∀ x : P.space,
         ‖correctedInterpolant P hP w H x - g (Homeomorph.setCongr hspace x)‖ < ε) ∧
       (∃ R : SimplicialComplex ℝ E, R.faces.Finite ∧ R.space = P.space ∧
-        simplicialRefines R P ∧ (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
+        DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R P ∧ (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
         ∀ s ∈ R.faces, ∃ A : E →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
           ∀ x : P.space, x.val ∈ convexHull ℝ (s : Set E) →
             correctedInterpolant P hP w H x = A x.val) ∧
@@ -170,11 +170,11 @@ theorem exists_relative_stellar_approximation_preserving_expansions {n d : ℕ}
   obtain ⟨δ, hδ, hgδ⟩ := Metric.uniformContinuous_iff.mp
     (CompactSpace.uniformContinuous_of_continuous g.continuous) (ε / 2) (by positivity)
   obtain ⟨P, hP, hspace, href, hPdim, hPmesh, hexp⟩ :=
-    exists_fine_grid_subdivision_preserving_expansions K hK hd hδ
-  let J := complexRestriction P L
-  have hJP : J.faces ⊆ P.faces := complexRestriction_faces_subset P L
-  have hJspace : J.space = L.space := complexRestriction_space_of_refines P K L href hspace hLK
-  have hJref : simplicialRefines J L := complexRestriction_refines_right P L
+    DifferentialGeometry.Topology.SimplicialComplex.Stellar.exists_fine_grid_subdivision_preserving_expansions K hK hd hδ
+  let J := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction P L
+  have hJP : J.faces ⊆ P.faces := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_faces_subset P L
+  have hJspace : J.space = L.space := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_space_of_refines P K L href hspace hLK
+  have hJref : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J L := DifferentialGeometry.Topology.SimplicialComplex.Refinement.complexRestriction_refines_right P L
   have hLspace : L.space ⊆ K.space := by
     intro x hx
     obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx
@@ -256,6 +256,6 @@ theorem exists_relative_stellar_approximation_preserving_expansions {n d : ℕ}
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 end RelativeStellarApproximation

@@ -33,9 +33,9 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
@@ -48,17 +48,17 @@ variable {I : ModelWithCorners Real E H}
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-theorem FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDensity
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDensity
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (Phi : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq)
     (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi)
-    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
+    (bf : Compactness.Fields.BumpFamily (I := I) Phi) (hSrc : Compactness.Fields.SourceIsSigmaCompact Phi)
+    (beta psi : Real) (co : Compactness.Fields.FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : Real) (x alpha : L.M) {B : Set E}
     (hTime : T - tau ∈ Icc beta psi)
     (hBChart : let : TopologicalSpace L.M := L.topology
@@ -118,7 +118,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDens
     Tendsto
       (fun k ↦ ∫⁻ z in B,
         w z * (ENNReal.ofReal (chartDensity (I := I)
-          (gSeqExt (I := I) Phi R bf hSrc (co.φ k) (T - tau)) alpha
+          (Compactness.Fields.gSeqExt (I := I) Phi R bf hSrc (co.φ k) (T - tau)) alpha
           ((extChartAt I alpha).symm z)) *
         (let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
@@ -151,17 +151,17 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDens
     (fun y => redDensity L.S T x y tau)
     hTime hBChart hBc w hw hwInt hRedMeas hRedLim Cred hRedBd
 
-theorem FlowMetricConvergenceData.tendsto_lintegral_chartDensity_mul_redDensity
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.tendsto_lintegral_chartDensity_mul_redDensity
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (Phi : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq)
     (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi)
-    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
+    (bf : Compactness.Fields.BumpFamily (I := I) Phi) (hSrc : Compactness.Fields.SourceIsSigmaCompact Phi)
+    (beta psi : Real) (co : Compactness.Fields.FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : Real) (x alpha : L.M) {B : Set E}
     (hTime : T - tau ∈ Icc beta psi)
     (hBChart : let : TopologicalSpace L.M := L.topology
@@ -218,7 +218,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_chartDensity_mul_redDensity
     Tendsto
       (fun k ↦ ∫⁻ z in B,
         ENNReal.ofReal (chartDensity (I := I)
-          (gSeqExt (I := I) Phi R bf hSrc (co.φ k) (T - tau)) alpha
+          (Compactness.Fields.gSeqExt (I := I) Phi R bf hSrc (co.φ k) (T - tau)) alpha
           ((extChartAt I alpha).symm z)) *
         (let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
@@ -235,23 +235,22 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_chartDensity_mul_redDensity
           ((extChartAt I alpha).symm z)) *
         ENNReal.ofReal (redDensity L.S T x ((extChartAt I alpha).symm z) tau)
         ∂(modelHaar (E := E)))) := by
-  have h := FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDensity Phi R bf hSrc beta psi co
+  have h := Compactness.Fields.FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDensity Phi R bf hSrc beta psi co
     T tau x alpha hTime hBChart hBc (fun _ => 1) aemeasurable_const
     (by simpa only [lintegral_const, Measure.restrict_apply_univ, one_mul] using hBc.measure_lt_top)
     hRedMeas hRedLim Cred hRedBd
   simpa only [one_mul] using h
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume
 
 open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology Interval
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 
@@ -262,35 +261,35 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-theorem FlowMetricConvergenceData.tendsto_redDensity_of_timeH1
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.tendsto_redDensity_of_timeH1
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (Phi : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq)
     (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
+    (bf : Compactness.Fields.BumpFamily (I := I) Phi) (hSrc : Compactness.Fields.SourceIsSigmaCompact Phi) (hTgt : Compactness.Fields.TargetIsSigmaCompact Phi)
     (beta psi cLow : Real) (hcLow : 0 < cLow)
     (hBound : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
-        ∀ (z : SourceDomain (I := I) Phi k)
-          (v : let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
-              sourceDomTop (I := I) Phi k
-            let : ChartedSpace H (SourceDomain (I := I) Phi k) :=
-              sourceDomCharted (I := I) Phi k
+        ∀ (z : Compactness.Foundations.SourceDomain (I := I) Phi k)
+          (v : let : TopologicalSpace (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomTop (I := I) Phi k
+            let : ChartedSpace H (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomCharted (I := I) Phi k
             TangentSpace I z),
           cLow * R.inner (z : (L.atTime 0).M) v v ≤
-            let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
-              sourceDomTop (I := I) Phi k
-            let : ChartedSpace H (SourceDomain (I := I) Phi k) :=
-              sourceDomCharted (I := I) Phi k
-            let : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
-              sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi k t).inner z v v)
+            let : TopologicalSpace (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomTop (I := I) Phi k
+            let : ChartedSpace H (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomCharted (I := I) Phi k
+            let : IsManifold I ∞ (Compactness.Foundations.SourceDomain (I := I) Phi k) :=
+              Compactness.Foundations.sourceDomSmooth (I := I) Phi k
+            (Compactness.Fields.sourceMetric (I := I) Phi k t).inner z v v)
     (hCovTail : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
         let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
         let : T2Space (L.atTime 0).M := (L.atTime 0).t2
@@ -298,9 +297,9 @@ theorem FlowMetricConvergenceData.tendsto_redDensity_of_timeH1
         let : SigmaCompactSpace (L.atTime 0).M := (L.atTime 0).sigmaCompact
       ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
         ∀ z : (L.atTime 0).M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
-            (gSeqExt (I := I) Phi R bf hSrc k t) R z ≤ C)
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+            (Compactness.Fields.gSeqExt (I := I) Phi R bf hSrc k t) R z ≤ C)
+    (co : Compactness.Fields.FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (hReg : Icc beta psi ⊆ X.D.regular)
     (hLMetric : let : TopologicalSpace L.M := L.topology
         let : ChartedSpace H L.M := L.charted
@@ -437,7 +436,7 @@ theorem FlowMetricConvergenceData.tendsto_redDensity_of_timeH1
       redDensity (X.term (subseq (co.φ k))).S T
         (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) tau)
       atTop (nhds (redDensity L.S T x y tau)) := by
-  have hCost := FlowMetricConvergenceData.tendsto_lCost_of_timeH1
+  have hCost := Compactness.Fields.FlowMetricConvergenceData.tendsto_lCost_of_timeH1
     Phi R bf hSrc hTgt beta psi cLow hcLow hBound hCovTail co hReg hLMetric
     hLimPreconnected T K0 tau htau x y hTermPreconnected hScalar hScalarLim
     delta hDeltaC1 hDeltaAtt hDeltaMap alpha alphaLim hTermAtt hLimSeg hLimA hLimB
@@ -449,16 +448,16 @@ theorem FlowMetricConvergenceData.tendsto_redDensity_of_timeH1
   simpa only [Function.comp_def, redDensity, redLength] using
     Real.continuous_exp.continuousAt.tendsto.comp hExp
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume
 
 noncomputable section
 
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume
 
-open Integral.Measure DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Integration.Measure.Chart DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
 
@@ -476,14 +475,14 @@ private theorem chart_weighted_integral (g : SmoothRiemannianMetric I M) (alpha 
     (F : M → ENNReal) (w : E → ENNReal) {B : Set E}
     (hB : MeasurableSet B) (hBt : B ⊆ (extChartAt I alpha).target) :
     ∫⁻ y in (extChartAt I alpha).symm '' B,
-      w (extChartAt I alpha y) * F y ∂riemannianVolumeMeasure (I := I) (M := M) g =
+      w (extChartAt I alpha y) * F y ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g =
       ∫⁻ z in B, w z * (ENNReal.ofReal (chartDensity g alpha
         ((extChartAt I alpha).symm z)) * F ((extChartAt I alpha).symm z))
         ∂(modelHaar (E := E)) := by
-  have h := riemVol_param_lint g (PartialDiffeomorph.extChartAt I 1 alpha).symm
+  have h := Analysis.Integration.Measure.Parametric.riemVol_param_lint g (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 1 alpha).symm
     (fun y => w (extChartAt I alpha y) * F y) hB hBt
   refine h.trans (setLIntegral_congr_fun hB fun z hz => ?_)
-  change ENNReal.ofReal (paramDensity g (PartialDiffeomorph.extChartAt I 1 alpha).symm z) *
+  change ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity g (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 1 alpha).symm z) *
     (w (extChartAt I alpha ((extChartAt I alpha).symm z)) *
       F ((extChartAt I alpha).symm z)) = _
   rw [paramDensity_extChartAt_symm g alpha (hBt hz), (extChartAt I alpha).right_inv (hBt hz)]
@@ -497,17 +496,17 @@ variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Bo
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-theorem FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametrization
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametrization
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (Phi : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq)
     (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi)
-    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
+    (bf : Compactness.Fields.BumpFamily (I := I) Phi) (hSrc : Compactness.Fields.SourceIsSigmaCompact Phi)
+    (beta psi : Real) (co : Compactness.Fields.FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : Real) (x alpha : L.M) {B : Set E}
     (hTime : T - tau ∈ Icc beta psi)
     (hBChart : let : TopologicalSpace L.M := L.topology
@@ -576,11 +575,11 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametr
         ∫⁻ y in (Phi.chartParametrization (co.φ k) alpha) '' B,
           w ((Phi.chartParametrization (co.φ k) alpha).symm y) *
             ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau)
-            ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
+            ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
               ((X.term (subseq (co.φ k))).S.metric (T - tau)))
       atTop (nhds (∫⁻ y in (extChartAt I alpha).symm '' B,
         w (extChartAt I alpha y) * ENNReal.ofReal (redDensity L.S T x y tau)
-          ∂riemannianVolumeMeasure (I := I) (M := L.M) (co.gInf (T - tau)))) := by
+          ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := L.M) (co.gInf (T - tau)))) := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -597,17 +596,17 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametr
     (fun y => redDensity L.S T x y tau)
     hTime hBChart hBc w hw hwInt hRedMeas hRedLim Cred hRedBd
 
-theorem FlowMetricConvergenceData.lintegral_mul_redDensity_lt_top
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.lintegral_mul_redDensity_lt_top
+    {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D}
     {subseq : Nat → Nat}
-    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (Phi : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq)
     (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
       let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
       let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
       SmoothRiemannianMetric I (L.atTime 0).M)
-    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi)
-    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
+    (bf : Compactness.Fields.BumpFamily (I := I) Phi) (hSrc : Compactness.Fields.SourceIsSigmaCompact Phi)
+    (beta psi : Real) (co : Compactness.Fields.FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : Real) (x alpha : L.M) {B : Set E}
     (hBChart : let : TopologicalSpace L.M := L.topology
       let : ChartedSpace H L.M := L.charted
@@ -652,7 +651,7 @@ theorem FlowMetricConvergenceData.lintegral_mul_redDensity_lt_top
     let : SigmaCompactSpace L.M := L.sigmaCompact
     (∫⁻ y in (extChartAt I alpha).symm '' B,
       w (extChartAt I alpha y) * ENNReal.ofReal (redDensity L.S T x y tau)
-        ∂riemannianVolumeMeasure (I := I) (M := L.M) (co.gInf (T - tau))) < ⊤ := by
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := L.M) (co.gInf (T - tau))) < ⊤ := by
   let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
   let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
   let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
@@ -700,14 +699,14 @@ theorem FlowMetricConvergenceData.lintegral_mul_redDensity_lt_top
     (fun y => ENNReal.ofReal (redDensity L.S T x y tau)) w hBc.measurableSet hBChart
   exact hArea.trans_lt hFinite
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume
 
 open Filter MeasureTheory Set _root_.Manifold
-open Integral.Measure DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Integration.Measure.Chart DifferentialGeometry.RicciFlow.Perelman
 open scoped CompactlySupported ContDiff _root_.Manifold _root_.Topology ENNReal
 
 universe u uE uH
@@ -720,11 +719,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
   [T2Space M] [SigmaCompactSpace M]
 
 private abbrev indices (f : C_c(M, ℝ)) : Finset M :=
-  (chartAtlasPOU I M).toPartitionOfUnity.fintsupportOn
+  (Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).toPartitionOfUnity.fintsupportOn
     (tsupport (f : M → ℝ)) f.hasCompactSupport
 
 private abbrev carrier (f : C_c(M, ℝ)) (i : M) : Set M :=
-  tsupport ((chartAtlasPOU I M) i) ∩ tsupport (f : M → ℝ)
+  tsupport ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) i) ∩ tsupport (f : M → ℝ)
 
 private abbrev image (f : C_c(M, ℝ)) (i : M) : Set E :=
   extChartAt I i '' carrier (I := I) f i
@@ -738,7 +737,7 @@ private theorem carrier_subset_source (f : C_c(M, ℝ)) (i : M) :
     carrier (I := I) f i ⊆ (extChartAt I i).source := by
   intro y hy
   rw [extChartAt_source]
-  exact chartAtlasPOU_isSubordinate I M i hy.1
+  exact Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M i hy.1
 
 private theorem image_compact (f : C_c(M, ℝ)) (i : M) :
     IsCompact (image (I := I) f i) :=
@@ -756,14 +755,14 @@ section Flow
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-  {L : PointedFlowData.{u, uE, uH} (I := I) X.D} {subseq : ℕ → ℕ}
+  {X : Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D} {subseq : ℕ → ℕ}
 
-local instance MeasureConvergence.instTopologicalSpaceM : TopologicalSpace L.M := L.topology
-local instance MeasureConvergence.instChartedSpaceM : ChartedSpace H L.M := L.charted
-local instance MeasureConvergence.instT2SpaceM : T2Space L.M := L.t2
-local instance MeasureConvergence.instIsManifoldRealSomeENatTopM : IsManifold I ∞ L.M := L.smooth
-local instance MeasureConvergence.instSigmaCompactSpaceM : SigmaCompactSpace L.M := L.sigmaCompact
+local instance instTopologicalSpaceM : TopologicalSpace L.M := L.topology
+local instance instChartedSpaceM : ChartedSpace H L.M := L.charted
+local instance instT2SpaceM : T2Space L.M := L.t2
+local instance instIsManifoldRealSomeENatTopM : IsManifold I ∞ L.M := L.smooth
+local instance instSigmaCompactSpaceM : SigmaCompactSpace L.M := L.sigmaCompact
 private local instance : MeasurableSpace L.M := borel L.M
 private local instance : BorelSpace L.M := ⟨rfl⟩
 local instance instTopologicalSpaceMeasureConvergence : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
@@ -771,42 +770,42 @@ local instance instChartedSpaceMeasureConvergence : ChartedSpace H (L.atTime 0).
 local instance instT2SpaceMeasureConvergence : T2Space (L.atTime 0).M := (L.atTime 0).t2
 local instance instIsManifoldMeasureConvergence : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
 local instance instSigmaCompactSpaceMeasureConvergence : SigmaCompactSpace (L.atTime 0).M := (L.atTime 0).sigmaCompact
-local instance MeasureConvergence.instMeasurableSpaceMeasureConvergence : MeasurableSpace (L.atTime 0).M := borel (L.atTime 0).M
+local instance instMeasurableSpaceMeasureConvergence : MeasurableSpace (L.atTime 0).M := borel (L.atTime 0).M
 private local instance : BorelSpace (L.atTime 0).M := ⟨rfl⟩
 
-local instance MeasureConvergence.instTopologicalSpaceTerm (k : ℕ) : TopologicalSpace (X.term k).M := (X.term k).topology
+local instance instTopologicalSpaceTerm (k : ℕ) : TopologicalSpace (X.term k).M := (X.term k).topology
 private local instance (k : ℕ) : ChartedSpace H (X.term k).M := (X.term k).charted
-local instance MeasureConvergence.instT2SpaceTerm (k : ℕ) : T2Space (X.term k).M := (X.term k).t2
+local instance instT2SpaceTerm (k : ℕ) : T2Space (X.term k).M := (X.term k).t2
 private local instance (k : ℕ) : IsManifold I ∞ (X.term k).M := (X.term k).smooth
-local instance MeasureConvergence.instSigmaCompactSpaceTerm (k : ℕ) : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
-local instance MeasureConvergence.instMeasurableSpaceTerm (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
+local instance instSigmaCompactSpaceTerm (k : ℕ) : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
+local instance instMeasurableSpaceTerm (k : ℕ) : MeasurableSpace (X.term k).M := borel (X.term k).M
 private local instance (k : ℕ) : BorelSpace (X.term k).M := ⟨rfl⟩
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-variable {Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq}
-  {R : SmoothRiemannianMetric I L.M} {bf : BumpFamily (I := I) Phi}
-  {hSrc : SourceIsSigmaCompact Phi} (hTgt : TargetIsSigmaCompact Phi)
+variable {Phi : Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq}
+  {R : SmoothRiemannianMetric I L.M} {bf : Compactness.Fields.BumpFamily (I := I) Phi}
+  {hSrc : Compactness.Fields.SourceIsSigmaCompact Phi} (hTgt : Compactness.Fields.TargetIsSigmaCompact Phi)
   {beta psi : ℝ}
 
 private theorem limit_positive_chart_decomposition
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
+    (co : Compactness.Fields.FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) (f g : C_c(L.M, ℝ))
     (hgSupp : tsupport (g : L.M → ℝ) ⊆ tsupport (f : L.M → ℝ))
     (hd : ∀ i ∈ indices (I := I) (M := L.M) f,
       AEMeasurable (fun y => ENNReal.ofReal (redDensity L.S T x y tau))
-        ((riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).restrict
+        ((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).restrict
           (carrier (I := I) (M := L.M) f i))) :
     ∫⁻ y, ENNReal.ofReal (g y)
-        ∂(riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).withDensity
+        ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).withDensity
           (fun y => ENNReal.ofReal (redDensity L.S T x y tau)) =
       ∑ i ∈ indices (I := I) (M := L.M) f,
         ∫⁻ y in (extChartAt I i).symm '' image (I := I) (M := L.M) f i,
         ENNReal.ofReal
-          ((chartAtlasPOU I L.M) i ((extChartAt I i).symm (extChartAt I i y)) *
+          ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M) i ((extChartAt I i).symm (extChartAt I i y)) *
             g ((extChartAt I i).symm (extChartAt I i y))) *
           ENNReal.ofReal (redDensity L.S T x y tau)
-        ∂riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau)) := by
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau)) := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -821,18 +820,18 @@ private theorem limit_positive_chart_decomposition
     apply subset_tsupport _
     intro hz
     exact hy (by simp only [hz, ENNReal.ofReal_zero])
-  have h := @Integral.Measure.lintegral_withDensity_eq_sum_chartAtlasPOU
+  have h := @Analysis.Integration.Measure.Chart.PartitionOfUnity.lintegral_withDensity_eq_sum_chartAtlasPOU
     E _ _ _ H _ I L.M L.topology L.charted L.smooth L.t2 L.sigmaCompact
     (borel L.M) ⟨rfl⟩
-    (riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau)))
+    (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau)))
     (fun y => ENNReal.ofReal (redDensity L.S T x y tau))
     (tsupport (f : L.M → ℝ)) f.hasCompactSupport
     (fun y => ENNReal.ofReal (g y)) g.continuous.measurable.ennreal_ofReal hF hd
   simpa only [indices, image, carrier,
-    ENNReal.ofReal_mul ((chartAtlasPOU I L.M).nonneg _ _)] using! h
+    ENNReal.ofReal_mul ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M).nonneg _ _)] using! h
 
 private theorem source_positive_chart_decomposition [I.Boundaryless]
-    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
+    (co : Compactness.Fields.FlowMetricConvergenceData (I := I) Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) (f g : C_c(L.M, ℝ))
     (hgSupp : tsupport (g : L.M → ℝ) ⊆ tsupport (f : L.M → ℝ))
     (hd : ∀ᶠ k in atTop,
@@ -847,7 +846,7 @@ private theorem source_positive_chart_decomposition [I.Boundaryless]
         AEMeasurable
           (fun y => ENNReal.ofReal
             (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau))
-          ((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
+          ((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
               ((X.term (subseq (co.φ k))).S.metric (T - tau))).restrict
             ((Phi.partialDiffeomorph (co.φ k)) '' carrier (I := I) (M := L.M) f i))) :
     ∀ᶠ k in atTop,
@@ -859,7 +858,7 @@ private theorem source_positive_chart_decomposition [I.Boundaryless]
         (X.term (subseq (co.φ k))).sigmaCompact
       let : MeasurableSpace (X.term (subseq (co.φ k))).M := borel _
       let e := Phi.partialDiffeomorph (co.φ k)
-      let vol := riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
+      let vol := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
         ((X.term (subseq (co.φ k))).S.metric (T - tau))
       let d := fun y => ENNReal.ofReal
         (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau)
@@ -870,7 +869,7 @@ private theorem source_positive_chart_decomposition [I.Boundaryless]
         ∑ i ∈ indices (I := I) (M := L.M) f,
           ∫⁻ y in Phi.chartParametrization (co.φ k) i '' image (I := I) (M := L.M) f i,
             ENNReal.ofReal
-              ((chartAtlasPOU I L.M) i
+              ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M) i
                   ((extChartAt I i).symm ((Phi.chartParametrization (co.φ k) i).symm y)) *
                 g ((extChartAt I i).symm ((Phi.chartParametrization (co.φ k) i).symm y))) *
               d y ∂vol := by
@@ -895,44 +894,44 @@ private theorem source_positive_chart_decomposition [I.Boundaryless]
     exact hy (by simp only [hz, ENNReal.ofReal_zero])
   have h := OpenPartialHomeomorph.lintegral_map_symm_withDensity_eq_sum_chartAtlasPOU
     (I := I) (Phi.partialDiffeomorph (co.φ k)).toOpenPartialHomeomorph
-    (riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
+    (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
       ((X.term (subseq (co.φ k))).S.metric (T - tau)))
     (fun y => ENNReal.ofReal
       (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau))
     f.hasCompactSupport (fun y => ENNReal.ofReal (g y))
     g.continuous.measurable.ennreal_ofReal hF (fun _ _ _ hy => hcover hy.2) hdk
-  simpa only [indices, image, carrier, redDensityMeasure, PointedCGHMaps.chartParametrization,
-    ENNReal.ofReal_mul ((chartAtlasPOU I L.M).nonneg _ _)] using! h
+  simpa only [indices, image, carrier, redDensityMeasure, Compactness.Foundations.PointedCGHMaps.chartParametrization,
+    ENNReal.ofReal_mul ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M).nonneg _ _)] using! h
 
 variable [I.Boundaryless]
 
 private def sourceMeasure
-    (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
+    (co : Compactness.Fields.FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) (k : ℕ) : Measure L.M :=
   Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
     ((redDensityMeasure (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) tau).restrict
       (Phi.partialDiffeomorph (co.φ k)).target)
 
 private def limitMeasure
-    (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
+    (co : Compactness.Fields.FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) : Measure L.M :=
-  (riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).withDensity
+  (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).withDensity
     (fun y => ENNReal.ofReal (redDensity L.S T x y tau))
 
 private theorem test_lintegral_convergence
-    (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
+    (co : Compactness.Fields.FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) (hTime : T - tau ∈ Icc beta psi)
     (f g : C_c(L.M, ℝ))
     (hgSupp : tsupport (g : L.M → ℝ) ⊆ tsupport (f : L.M → ℝ))
     (hSrcDens : ∀ᶠ k in atTop, ∀ i ∈ indices (I := I) (M := L.M) f,
       AEMeasurable (fun y => ENNReal.ofReal
         (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau))
-        ((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
+        ((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
             ((X.term (subseq (co.φ k))).S.metric (T - tau))).restrict
           ((Phi.partialDiffeomorph (co.φ k)) '' carrier (I := I) (M := L.M) f i)))
     (hLimDens : ∀ i ∈ indices (I := I) (M := L.M) f,
       AEMeasurable (fun y => ENNReal.ofReal (redDensity L.S T x y tau))
-        ((riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).restrict
+        ((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).restrict
           (carrier (I := I) (M := L.M) f i)))
     (hRedMeas : ∀ i ∈ indices (I := I) (M := L.M) f, ∀ᶠ k in atTop,
       AEMeasurable (fun z => ENNReal.ofReal
@@ -954,34 +953,34 @@ private theorem test_lintegral_convergence
       (∫⁻ y, ENNReal.ofReal (g y) ∂limitMeasure co T tau x) < ⊤ := by
   classical
   let w : L.M → E → ENNReal := fun i z => ENNReal.ofReal
-    ((chartAtlasPOU I L.M) i ((extChartAt I i).symm z) * g ((extChartAt I i).symm z))
+    ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M) i ((extChartAt I i).symm z) * g ((extChartAt I i).symm z))
   let p : L.M → ℕ → ENNReal := fun i k =>
     ∫⁻ y in Phi.chartParametrization (co.φ k) i '' image (I := I) (M := L.M) f i,
       w i ((Phi.chartParametrization (co.φ k) i).symm y) *
         ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau)
-        ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
           ((X.term (subseq (co.φ k))).S.metric (T - tau))
   let q : L.M → ENNReal := fun i =>
     ∫⁻ y in (extChartAt I i).symm '' image (I := I) (M := L.M) f i,
       w i (extChartAt I i y) * ENNReal.ofReal (redDensity L.S T x y tau)
-        ∂riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))
   have hpq : ∀ i ∈ indices (I := I) (M := L.M) f, Tendsto (p i) atTop (𝓝 (q i)) ∧ q i < ⊤ := by
     intro i hi
     have hB := image_compact (I := I) f i
     have ht := image_subset_target (I := I) f i
     have hc : ContinuousOn
-        (fun z => (chartAtlasPOU I L.M) i ((extChartAt I i).symm z) *
+        (fun z => (Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M) i ((extChartAt I i).symm z) *
           g ((extChartAt I i).symm z)) (image (I := I) (M := L.M) f i) :=
-      ((((chartAtlasPOU I L.M) i).contMDiff.continuous.mul g.continuous).comp_continuousOn
+      ((((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M) i).contMDiff.continuous.mul g.continuous).comp_continuousOn
         (continuousOn_extChartAt_symm i)).mono ht
     have hw : AEMeasurable (w i) ((modelHaar (E := E)).restrict (image (I := I) (M := L.M) f i)) :=
       (ENNReal.continuous_ofReal.comp_continuousOn hc).aemeasurable hB.measurableSet
     have hwInt : ∫⁻ z in image (I := I) (M := L.M) f i, w i z ∂modelHaar < ⊤ :=
       (hc.integrableOn_compact hB (μ := modelHaar)).lintegral_lt_top
-    exact ⟨FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametrization
+    exact ⟨Compactness.Fields.FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametrization
       Phi R bf hSrc beta psi co T tau x i hTime ht hB (w i) hw hwInt
       (hRedMeas i hi) (hRedLim i hi) (Cred i) (hRedBd i hi),
-      FlowMetricConvergenceData.lintegral_mul_redDensity_lt_top
+      Compactness.Fields.FlowMetricConvergenceData.lintegral_mul_redDensity_lt_top
         Phi R bf hSrc beta psi co T tau x i ht hB (w i) hwInt
         (hRedLim i hi) (Cred i) (hRedBd i hi)⟩
   have hSource : ∀ᶠ k in atTop,
@@ -998,48 +997,48 @@ private theorem test_lintegral_convergence
     (Filter.EventuallyEq.symm hSource),
     (ENNReal.sum_ne_top.mpr fun i hi => (hpq i hi).2.ne).lt_top⟩
 
-theorem FlowMetricConvergenceData.tendsto_integral_map_redDensityMeasure
-    (co : FlowMetricConvergenceData Phi R bf hSrc beta psi)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.tendsto_integral_map_redDensityMeasure
+    (co : Compactness.Fields.FlowMetricConvergenceData Phi R bf hSrc beta psi)
     (T tau : ℝ) (x : L.M) (hTime : T - tau ∈ Icc beta psi)
     (f : C_c(L.M, ℝ))
-    (hSrcDens : ∀ᶠ k in atTop, ∀ i ∈ (chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn
+    (hSrcDens : ∀ᶠ k in atTop, ∀ i ∈ (Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn
         (tsupport (f : L.M → ℝ)) f.hasCompactSupport,
       AEMeasurable (fun y => ENNReal.ofReal
         (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau))
-        ((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
+        ((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
             ((X.term (subseq (co.φ k))).S.metric (T - tau))).restrict
           ((Phi.partialDiffeomorph (co.φ k)) ''
-            (tsupport ((chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ)))))
-    (hLimDens : ∀ i ∈ (chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn
+            (tsupport ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ)))))
+    (hLimDens : ∀ i ∈ (Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn
         (tsupport (f : L.M → ℝ)) f.hasCompactSupport,
       AEMeasurable (fun y => ENNReal.ofReal (redDensity L.S T x y tau))
-        ((riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).restrict
-          (tsupport ((chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ))))
-    (hRedMeas : ∀ i ∈ (chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn
+        ((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M) (co.gInf (T - tau))).restrict
+          (tsupport ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ))))
+    (hRedMeas : ∀ i ∈ (Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn
         (tsupport (f : L.M → ℝ)) f.hasCompactSupport, ∀ᶠ k in atTop,
       AEMeasurable (fun z => ENNReal.ofReal
         (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x)
           (Phi.map (co.φ k) ((extChartAt I i).symm z)) tau))
         ((modelHaar (E := E)).restrict (extChartAt I i ''
-          (tsupport ((chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ)))))
-    (hRedLim : ∀ i ∈ (chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn
+          (tsupport ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ)))))
+    (hRedLim : ∀ i ∈ (Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn
         (tsupport (f : L.M → ℝ)) f.hasCompactSupport,
       ∀ᵐ z ∂((modelHaar (E := E)).restrict (extChartAt I i ''
-          (tsupport ((chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ)))),
+          (tsupport ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ)))),
       Tendsto (fun k => redDensity (X.term (subseq (co.φ k))).S T
         (Phi.map (co.φ k) x) (Phi.map (co.φ k) ((extChartAt I i).symm z)) tau)
         atTop (𝓝 (redDensity L.S T x ((extChartAt I i).symm z) tau)))
     (Cred : L.M → NNReal)
-    (hRedBd : ∀ i ∈ (chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn
+    (hRedBd : ∀ i ∈ (Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn
         (tsupport (f : L.M → ℝ)) f.hasCompactSupport, ∀ᶠ k in atTop,
       ∀ᵐ z ∂((modelHaar (E := E)).restrict (extChartAt I i ''
-          (tsupport ((chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ)))),
+          (tsupport ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ)))),
       ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x)
         (Phi.map (co.φ k) ((extChartAt I i).symm z)) tau) ≤ (Cred i : ENNReal)) :
     Tendsto (fun k => ∫ y, f y ∂(Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
         ((redDensityMeasure (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) tau).restrict
           (Phi.partialDiffeomorph (co.φ k)).target))) atTop
-      (𝓝 (∫ y, f y ∂((riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M)
+      (𝓝 (∫ y, f y ∂((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := (L.atTime 0).M)
         (co.gInf (T - tau))).withDensity (fun y => ENNReal.ofReal (redDensity L.S T x y tau))))) := by
   change Tendsto (fun k => ∫ y, f y ∂sourceMeasure co T tau x k) atTop
     (𝓝 (∫ y, f y ∂limitMeasure co T tau x))
@@ -1081,4 +1080,4 @@ theorem FlowMetricConvergenceData.tendsto_integral_map_redDensityMeasure
 
 end Flow
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume

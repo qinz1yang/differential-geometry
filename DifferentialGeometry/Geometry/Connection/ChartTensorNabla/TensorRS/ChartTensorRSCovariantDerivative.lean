@@ -10,7 +10,7 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -22,8 +22,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 noncomputable def tensorRSChartESectionRepr (r s : ℕ) (α : M)
     (T : Π b : M, TensorRSSpace r s I b) (b : M) : TensorRSModel r s ℝ E :=
@@ -169,8 +167,8 @@ noncomputable def chartTensorRSInputSlotCorrection (r s : ℕ)
     (X : Π b' : M, TangentSpace I b') (b : M) (k : Fin r) :
     TensorRSSpace r s I b :=
   (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b).comp
-    (tensorSlotSubstCLM (I := I) r b
-      (tangentSlotCLM (I := I) r k
+    (SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+      (SlotSubstitution.tangentSlotCLM (I := I) r k
         (chartLeviCivitaParallelCLM (I := I) g α b X)))
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -182,8 +180,8 @@ lemma chartTensorRSInputSlotCorrection_apply (r s : ℕ)
     Tensor0SSpace.eval
         (chartTensorRSInputSlotCorrection (I := I) r s g α T X b k α_input) m =
       Tensor0SSpace.eval
-        (T b (tensorSlotSubstCLM (I := I) r b
-          (tangentSlotCLM (I := I) r k
+        (T b (SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+          (SlotSubstitution.tangentSlotCLM (I := I) r k
             (chartLeviCivitaParallelCLM (I := I) g α b X)) α_input)) m := by
   classical
   unfold chartTensorRSInputSlotCorrection
@@ -194,8 +192,8 @@ noncomputable def chartTensorRSOutputSlotCorrection (r s : ℕ)
     (T : Π b' : M, TensorRSSpace r s I b')
     (X : Π b' : M, TangentSpace I b') (b : M) (l : Fin s) :
     TensorRSSpace r s I b :=
-  (tensorSlotSubstCLM (I := I) s b
-      (tangentSlotCLM (I := I) s l
+  (SlotSubstitution.tensorSlotSubstCLM (I := I) s b
+      (SlotSubstitution.tangentSlotCLM (I := I) s l
         (chartLeviCivitaParallelCLM (I := I) g α b X))).comp
     (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
 
@@ -208,13 +206,13 @@ lemma chartTensorRSOutputSlotCorrection_apply (r s : ℕ)
     Tensor0SSpace.eval
         (chartTensorRSOutputSlotCorrection (I := I) r s g α T X b l α_input) m =
       Tensor0SSpace.eval (T b α_input) (fun i =>
-        tangentSlotCLM (I := I) s l
+        SlotSubstitution.tangentSlotCLM (I := I) s l
           (chartLeviCivitaParallelCLM (I := I) g α b X) i (m i)) := by
   classical
   unfold chartTensorRSOutputSlotCorrection
   rw [ContinuousLinearMap.comp_apply]
   exact tensorSlotSubstCLM_apply (I := I) s b
-    (tangentSlotCLM (I := I) s l
+    (SlotSubstitution.tangentSlotCLM (I := I) s l
       (chartLeviCivitaParallelCLM (I := I) g α b X))
     ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b) α_input) m
 

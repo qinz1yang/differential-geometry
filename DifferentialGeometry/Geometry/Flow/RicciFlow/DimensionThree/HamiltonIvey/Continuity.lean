@@ -20,7 +20,7 @@ open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 open scoped Matrix.Norms.Frobenius
 
@@ -35,7 +35,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 private theorem pulledRm_normSq_eq_rm_normSq
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
@@ -57,7 +57,7 @@ private theorem pulledRm_normSq_eq_rm_normSq
 omit [SigmaCompactSpace M] in
 private theorem pulledRm_norm_eq_rm_norm
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
@@ -72,25 +72,24 @@ private theorem pulledRm_norm_eq_rm_norm
 
 variable [NeZero (Module.finrank ℝ E)]
 
-open DifferentialGeometry.Integral.Measure
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] in
 private theorem chartFrameNorm_continuousOn_ricciFlow
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (α : M) (i : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : ℝ × M =>
         TotalSpace.mk' E (E := fun x : M => TangentSpace I x) q.2
           (chartFrameNorm (I := I) (S.metric q.1) α i q.2))
       (Set.Icc 0 T ×ˢ smoothOrthoOpen (I := I) (M := M) α) := by
-  have hG : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
-      (fun t x => metricTensorField (I := I) (S.metric t) x) := by
-    have hmono : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
-        (fun t x => metricTensorField (I := I) (S.metric t) x) :=
-      tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+  have hG : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
+      (fun t x => MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x) := by
+    have hmono : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
+        (fun t x => MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric t) x) :=
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
         hS.smoothMetric.metricTensor_cont (by intro s hs; exact hs)
-    refine tensor0SFamilyContinuousOnSet.congr (I := I) (M := M) hmono ?_
+    refine DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.congr (I := I) (M := M) hmono ?_
     intro t ht x
     rfl
   exact chartFrameNorm_continuousOn_metricFamily (I := I) (M := M)
@@ -107,8 +106,8 @@ private theorem normSq0S_eq_four_mul_matrixNormSq_of_frame
     normSq0S (I := I) g x 4 (A : Tensor04At (I := I) (M := M) x) =
       4 * ‖matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1))‖ ^ 2 := by
+          (e (Analysis.LinearAlgebra.bivectorIndex3 i).1) (e (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 j).2) (e (Analysis.LinearAlgebra.bivectorIndex3 j).1))‖ ^ 2 := by
   classical
   have hli : LinearIndependent ℝ e := by
     rw [Fintype.linearIndependent_iff]
@@ -143,8 +142,8 @@ private theorem normSq0S_eq_four_mul_matrixNormSq_of_frame
         (A : Tensor04At (I := I) (M := M) x) =
       fun i j : Fin 3 =>
       tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-        (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-        (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1) := by
+        (e (Analysis.LinearAlgebra.bivectorIndex3 i).1) (e (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+        (e (Analysis.LinearAlgebra.bivectorIndex3 j).2) (e (Analysis.LinearAlgebra.bivectorIndex3 j).1) := by
     ext i j
     simp [hbasis_eq]
   rw [normSq0S]
@@ -152,27 +151,27 @@ private theorem normSq0S_eq_four_mul_matrixNormSq_of_frame
   rw [hmat]
   rw [show inner ℝ (matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1)))
+          (e (Analysis.LinearAlgebra.bivectorIndex3 i).1) (e (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 j).2) (e (Analysis.LinearAlgebra.bivectorIndex3 j).1)))
       (matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1))) =
+          (e (Analysis.LinearAlgebra.bivectorIndex3 i).1) (e (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 j).2) (e (Analysis.LinearAlgebra.bivectorIndex3 j).1))) =
       ‖matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1))‖ ^ 2 by
+          (e (Analysis.LinearAlgebra.bivectorIndex3 i).1) (e (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 j).2) (e (Analysis.LinearAlgebra.bivectorIndex3 j).1))‖ ^ 2 by
     rw [norm_sq_eq_re_inner (𝕜 := ℝ) (matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1)))]
+          (e (Analysis.LinearAlgebra.bivectorIndex3 i).1) (e (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 j).2) (e (Analysis.LinearAlgebra.bivectorIndex3 j).1)))]
     simp]
 
 omit [SigmaCompactSpace M] in
 private lemma normSq0S_rm04_continuousOn_local
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
     (α : M) :
     ContinuousOn (fun q : ℝ × M =>
@@ -248,13 +247,13 @@ private lemma normSq0S_rm04_continuousOn_local
           tensor04StandardAt (I := I) (M := M) (S.rm04 q.1 q.2)
             (f a q) (f b q) (f c q) (f d q))
           (Set.Icc 0 T ×ˢ U) := by
-      have hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 (Set.Icc 0 T)
+      have hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 (Set.Icc 0 T)
           (fun t x => S.rm04 t x) := by
-        exact tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+        exact DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
           hS.rm04Cont (by intro s hs; exact hs)
       rw [continuousOn_iff_continuous_domRestrict]
       let P := {q : ℝ × M // q ∈ Set.Icc 0 T ×ˢ U}
-      have heval := tensor0SFamilyContinuousOnSet.eval_continuous (I := I) (M := M) (s := 4)
+      have heval := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.eval_continuous (I := I) (M := M) (s := 4)
         (K := Set.Icc 0 T) (A := fun t x => S.rm04 t x) hA
         (P := P) (τ := fun p : P => p.1.1) (b := fun p : P => p.1.2)
         (continuous_fst.comp continuous_subtype_val) (fun p : P => p.2.1)
@@ -284,38 +283,38 @@ private lemma normSq0S_rm04_continuousOn_local
   have hentry : ∀ a b : Fin 3,
       ContinuousOn (fun q : ℝ × M =>
         tensor04StandardAt (I := I) (M := M) (S.rm04 q.1 q.2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 a).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 a).2 q)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 b).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 b).1 q))
+          (e (Analysis.LinearAlgebra.bivectorIndex3 a).1 q) (e (Analysis.LinearAlgebra.bivectorIndex3 a).2 q)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 b).2 q) (e (Analysis.LinearAlgebra.bivectorIndex3 b).1 q))
         (Set.Icc 0 T ×ˢ U) := by
     intro a b
-    exact hentry4 (Tensor.LinearAlgebra.bivectorIndex3 a).1 (Tensor.LinearAlgebra.bivectorIndex3 a).2 (Tensor.LinearAlgebra.bivectorIndex3 b).2 (Tensor.LinearAlgebra.bivectorIndex3
+    exact hentry4 (Analysis.LinearAlgebra.bivectorIndex3 a).1 (Analysis.LinearAlgebra.bivectorIndex3 a).2 (Analysis.LinearAlgebra.bivectorIndex3 b).2 (Analysis.LinearAlgebra.bivectorIndex3
       b).1
   have hmat : ContinuousOn (fun q : ℝ × M =>
       matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (S.rm04 q.1 q.2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2 q)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1 q)))
+          (e (Analysis.LinearAlgebra.bivectorIndex3 i).1 q) (e (Analysis.LinearAlgebra.bivectorIndex3 i).2 q)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 j).2 q) (e (Analysis.LinearAlgebra.bivectorIndex3 j).1 q)))
       (Set.Icc 0 T ×ˢ U) := by
     have hfun : ContinuousOn (fun q : ℝ × M =>
         fun ij : Fin 3 × Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (S.rm04 q.1 q.2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2 q)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1 q))
+          (e (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2 q)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1 q))
         (Set.Icc 0 T ×ˢ U) := by
       rw [continuousOn_iff_continuous_domRestrict]
       exact continuous_pi (by
         intro ij
         change Continuous ((Set.Icc 0 T ×ˢ U).domRestrict fun q : ℝ × M =>
           tensor04StandardAt (I := I) (M := M) (S.rm04 q.1 q.2)
-            (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2 q)
-            (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1 q))
+            (e (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2 q)
+            (e (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1 q))
         exact continuousOn_iff_continuous_domRestrict.mp (hentry ij.1 ij.2))
     exact (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 3 × Fin 3 => ℝ)).comp_continuousOn hfun
   have hnorm_cont : ContinuousOn (fun q : ℝ × M =>
       4 * ‖matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (S.rm04 q.1 q.2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2 q)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1 q))‖ ^ 2)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 i).1 q) (e (Analysis.LinearAlgebra.bivectorIndex3 i).2 q)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 j).2 q) (e (Analysis.LinearAlgebra.bivectorIndex3 j).1 q))‖ ^ 2)
       (Set.Icc 0 T ×ˢ U) :=
     continuousOn_const.mul (hmat.norm.pow 2)
   refine hnorm_cont.congr ?_
@@ -329,8 +328,8 @@ private lemma normSq0S_rm04_continuousOn_local
 omit [SigmaCompactSpace M] in
 private theorem tensor04FiberNorm_rm04_continuousOn
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3) :
     ContinuousOn (fun q : ℝ × M =>
         tensor04FiberNorm (S.metric q.1) q.2 (S.rm04 q.1 q.2))
@@ -389,8 +388,8 @@ private theorem tensor04FiberNorm_rm04_continuousOn
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] in
 theorem exists_pulledRm_norm_bound
     {T : ℝ} (hT : 0 < T) [CompactSpace M]
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
@@ -449,7 +448,7 @@ theorem exists_pulledRm_norm_bound
       _ ≤ max R 0 := le_max_left _ _
 
 private noncomputable def intrinsicFiberInfDist
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) (K τ : ℝ) (x : M) : ℝ :=
   letI : InnerProductSpace.Core ℝ (Tensor04At (I := I) (M := M) x) :=
@@ -468,7 +467,7 @@ private noncomputable def intrinsicFiberInfDist
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private theorem intrinsicFiberInfDist_eq_two_mul_matrixInfDist
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) (K : ℝ) {q : ℝ × M}
     (hq : q ∈ Set.Icc 0 T ×ˢ (Set.univ : Set M))
@@ -476,8 +475,8 @@ private theorem intrinsicFiberInfDist_eq_two_mul_matrixInfDist
     intrinsicFiberInfDist S basisAt iota K q.1 q.2 =
       2 * Metric.infDist (matrixToEuclidean (fun i j : Fin 3 =>
           tensor04StandardAt (I := I) (M := M) (uhlenbeckPulledRm04At S basisAt iota q.1 q.2)
-            (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-            (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 j).1)))
+            (basisAt q.2 (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basisAt q.2 (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+            (basisAt q.2 (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basisAt q.2 (Analysis.LinearAlgebra.bivectorIndex3 j).1)))
         (hamiltonIveyConvexMatrixRegionEuclidean K q.1) := by
   let : InnerProductSpace.Core ℝ (Tensor04At (I := I) (M := M) q.2) :=
     (tensor0SMetricData (I := I) (S.metric 0) q.2 4).toCore
@@ -493,8 +492,8 @@ private theorem intrinsicFiberInfDist_eq_two_mul_matrixInfDist
       (fiberHamiltonIveyRegion basisAt K q.1 q.2) =
     2 * Metric.infDist (matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (uhlenbeckPulledRm04At S basisAt iota q.1 q.2)
-          (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 i).1) (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-          (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 j).2) (basisAt q.2 (Tensor.LinearAlgebra.bivectorIndex3 j).1)))
+          (basisAt q.2 (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basisAt q.2 (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+          (basisAt q.2 (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basisAt q.2 (Analysis.LinearAlgebra.bivectorIndex3 j).1)))
       (hamiltonIveyConvexMatrixRegionEuclidean K q.1)
   have hqτ : 0 ≤ q.1 := hq.1.1
   have hm : uhlenbeckPulledRm04At S basisAt iota q.1 q.2 ∈
@@ -528,20 +527,20 @@ private noncomputable def intrinsicFlowFrame
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 private noncomputable def flowFrameOperatorMatrix
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
     (α : M) (q : ℝ × M) : Matrix (Fin 3) (Fin 3) ℝ :=
   fun i j =>
     tensor04StandardAt (I := I) (M := M) (S.rm04 q.1 q.2)
-      (intrinsicFlowFrame (I := I) (S.metric q.1) hdim α q (Tensor.LinearAlgebra.bivectorIndex3 i).1)
-      (intrinsicFlowFrame (I := I) (S.metric q.1) hdim α q (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-      (intrinsicFlowFrame (I := I) (S.metric q.1) hdim α q (Tensor.LinearAlgebra.bivectorIndex3 j).2)
-      (intrinsicFlowFrame (I := I) (S.metric q.1) hdim α q (Tensor.LinearAlgebra.bivectorIndex3 j).1)
+      (intrinsicFlowFrame (I := I) (S.metric q.1) hdim α q (Analysis.LinearAlgebra.bivectorIndex3 i).1)
+      (intrinsicFlowFrame (I := I) (S.metric q.1) hdim α q (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+      (intrinsicFlowFrame (I := I) (S.metric q.1) hdim α q (Analysis.LinearAlgebra.bivectorIndex3 j).2)
+      (intrinsicFlowFrame (I := I) (S.metric q.1) hdim α q (Analysis.LinearAlgebra.bivectorIndex3 j).1)
 
 omit [SigmaCompactSpace M] in
 private theorem intrinsicFiberInfDist_eq_two_mul_flowFrameMatrixInfDist
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
@@ -622,10 +621,10 @@ private theorem intrinsicFiberInfDist_eq_two_mul_flowFrameMatrixInfDist
     have hmatrix : (fun i j =>
         tensor04StandardAt (I := I) (M := M)
           (uhlenbeckPulledRm04At S basisAt iota q.1 q.2)
-          ((basisAt q.2) (Tensor.LinearAlgebra.bivectorIndex3 i).1)
-            ((basisAt q.2) (Tensor.LinearAlgebra.bivectorIndex3 i).2)
-            ((basisAt q.2) (Tensor.LinearAlgebra.bivectorIndex3 j).2)
-            ((basisAt q.2) (Tensor.LinearAlgebra.bivectorIndex3 j).1)) =
+          ((basisAt q.2) (Analysis.LinearAlgebra.bivectorIndex3 i).1)
+            ((basisAt q.2) (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+            ((basisAt q.2) (Analysis.LinearAlgebra.bivectorIndex3 j).2)
+            ((basisAt q.2) (Analysis.LinearAlgebra.bivectorIndex3 j).1)) =
       tensor04CurvatureOperatorMatrixAt (I := I) (basisAt q.2)
         (uhlenbeckPulledRm04At S basisAt iota q.1 q.2) := by
       ext i j
@@ -678,8 +677,8 @@ private theorem intrinsicFiberInfDist_eq_two_mul_flowFrameMatrixInfDist
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] in
 private lemma flowFrameOperatorMatrix_continuousOn_local
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
     (α : M) :
     ContinuousOn (fun q : ℝ × M =>
@@ -719,13 +718,13 @@ private lemma flowFrameOperatorMatrix_continuousOn_local
           (e a q) (e b q) (e c q) (e d q))
         (Set.Icc 0 T ×ˢ U) := by
     intro a b c d
-    have hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 (Set.Icc 0 T)
+    have hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 (Set.Icc 0 T)
         (fun t x => S.rm04 t x) := by
-      exact tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+      exact DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
         hS.rm04Cont (by intro s hs; exact hs)
     rw [continuousOn_iff_continuous_domRestrict]
     let P := {q : ℝ × M // q ∈ Set.Icc 0 T ×ˢ U}
-    have heval := tensor0SFamilyContinuousOnSet.eval_continuous (I := I) (M := M) (s := 4)
+    have heval := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.eval_continuous (I := I) (M := M) (s := 4)
       (K := Set.Icc 0 T) (A := fun t x => S.rm04 t x) hA
       (P := P) (τ := fun p : P => p.1.1) (b := fun p : P => p.1.2)
       (continuous_fst.comp continuous_subtype_val) (fun p : P => p.2.1)
@@ -762,14 +761,14 @@ private lemma flowFrameOperatorMatrix_continuousOn_local
   have hmat_local : ContinuousOn (fun q : ℝ × M =>
       matrixToEuclidean (fun i j : Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (S.rm04 q.1 q.2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 i).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 i).2 q)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 j).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 j).1 q)))
+          (e (Analysis.LinearAlgebra.bivectorIndex3 i).1 q) (e (Analysis.LinearAlgebra.bivectorIndex3 i).2 q)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 j).2 q) (e (Analysis.LinearAlgebra.bivectorIndex3 j).1 q)))
       (Set.Icc 0 T ×ˢ U) := by
     have hfun : ContinuousOn (fun q : ℝ × M =>
         fun ij : Fin 3 × Fin 3 =>
         tensor04StandardAt (I := I) (M := M) (S.rm04 q.1 q.2)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2 q)
-          (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1 q))
+          (e (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2 q)
+          (e (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1 q))
         (Set.Icc 0 T ×ˢ U) := by
       rw [continuousOn_iff_continuous_domRestrict]
       let P := {q : ℝ × M // q ∈ Set.Icc 0 T ×ˢ U}
@@ -777,11 +776,11 @@ private lemma flowFrameOperatorMatrix_continuousOn_local
         intro ij
         change Continuous ((Set.Icc 0 T ×ˢ U).domRestrict fun q : ℝ × M =>
           tensor04StandardAt (I := I) (M := M) (S.rm04 q.1 q.2)
-            (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2 q)
-            (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1 q))
+            (e (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 q) (e (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2 q)
+            (e (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 q) (e (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1 q))
         exact continuousOn_iff_continuous_domRestrict.mp
-          (hentry4 (Tensor.LinearAlgebra.bivectorIndex3 ij.1).1 (Tensor.LinearAlgebra.bivectorIndex3 ij.1).2
-            (Tensor.LinearAlgebra.bivectorIndex3 ij.2).2 (Tensor.LinearAlgebra.bivectorIndex3 ij.2).1))
+          (hentry4 (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2
+            (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1))
     exact (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 3 × Fin 3 => ℝ)).comp_continuousOn hfun
   refine hmat_local.congr ?_
   intro q hq
@@ -792,8 +791,8 @@ private lemma flowFrameOperatorMatrix_continuousOn_local
 omit [SigmaCompactSpace M] in
 private lemma fiberInfDist_continuousOn_local
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
@@ -838,8 +837,8 @@ private lemma fiberInfDist_continuousOn_local
 omit [SigmaCompactSpace M] in
 private theorem fiberInfDist_continuousOn_intrinsic
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
@@ -893,8 +892,8 @@ private theorem fiberInfDist_continuousOn_intrinsic
 omit [SigmaCompactSpace M] in
 theorem continuousOn_infDist_uhlenbeckPulledRm04At_fiberHamiltonIveyRegion
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
@@ -927,7 +926,7 @@ theorem continuousOn_infDist_uhlenbeckPulledRm04At_fiberHamiltonIveyRegion
 
 omit [SigmaCompactSpace M] in
 private theorem exists_orthonormalBasis_flowFrameOperatorMatrix
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
     (t : ℝ) (α x : M) (hx : x ∈ smoothOrthoOpen (I := I) (M := M) α) :
     ∃ basis : Module.Basis (Fin 3) ℝ (TangentSpace I x),
@@ -991,7 +990,7 @@ private theorem exists_orthonormalBasis_flowFrameOperatorMatrix
 
 omit [SigmaCompactSpace M] in
 private theorem leastCurvatureOperatorEigenvalueAt_eq_flowFrame_rayleigh
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
     (t : ℝ) (α x : M) (hx : x ∈ smoothOrthoOpen (I := I) (M := M) α) :
     leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
@@ -1030,8 +1029,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem continuousOn_leastCurvatureOperatorEigenvalueAt_rm04
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3) :
     ContinuousOn (fun q : ℝ × M =>
       leastCurvatureOperatorEigenvalueAt (I := I) (S.metric q.1) q.2
@@ -1078,8 +1077,8 @@ theorem continuousOn_leastCurvatureOperatorEigenvalueAt_rm04
 
 theorem continuousOn_leastCurvatureOperatorEigenvalueAt_time
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3) (x : M) :
     ContinuousOn (fun t : ℝ => leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
       ⟨S.rm04 t x,
@@ -1129,8 +1128,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem curvatureOperatorImageAt_finrank_le_at_terminal
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
     (x : M) {q : ℕ}
     (hbound : ∀ t ∈ Ioo 0 T,

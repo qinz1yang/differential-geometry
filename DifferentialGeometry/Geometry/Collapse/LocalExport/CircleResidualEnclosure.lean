@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
 public import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
 public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 public section
 
 set_option autoImplicit false
@@ -13,10 +15,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -25,8 +26,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem circleChart_residual_enclosure {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q : M}
     {a : Y} {β : ℝ} (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
@@ -46,7 +47,7 @@ theorem exists_circleChart_with_tests_residual_at_scale :
         (j : X) (r : ℝ) (hr : 0 < r) {σ β : ℝ}, σ ≤ a₂ → β ≤ β₀ →
       (∃ (C : Type) (mC : MetricSpace C) (c : C), letI := mC
         CompleteSpace C ∧ ProperSpace C ∧ dimH (univ : Set C) ≤ 2 ∧
-        fourPointComparison 0 (univ : Set C) ∧
+        Comparison.fourPointComparison 0 (univ : Set C) ∧
         (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
@@ -55,7 +56,7 @@ theorem exists_circleChart_with_tests_residual_at_scale :
         (F : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y))
           (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ j
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a)) β),
-      (∀ y ∈ ball j (β⁻¹ * r), SectionalBoundedBelowAt g y (-(β ^ 2 * r⁻¹ ^ 2))) →
+      (∀ y ∈ ball j (β⁻¹ * r), Comparison.SectionalBoundedBelowAt g y (-(β ^ 2 * r⁻¹ ^ 2))) →
       ∃ c : (letI := mX.rescale r⁻¹ (inv_pos.mpr hr); CircleChart 𝓘(ℝ, E3) X), ∃ ζc : X → ℝ,
         (letI := mX.rescale r⁻¹ (inv_pos.mpr hr);
           c.center = j ∧ (∀ x ∈ ball j 200, ‖c.coord x‖ ≤ 8 → ζc x = 1) ∧

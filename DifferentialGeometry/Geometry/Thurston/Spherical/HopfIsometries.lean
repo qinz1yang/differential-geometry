@@ -42,20 +42,20 @@ theorem s3Act_suLift_hopfC {α β : ℂ} (h : normSq α + normSq β = 1) (s : �
 
 theorem hopfAmbient_eq (x : ModelCoordinates) :
     hopfAmbient x = hopfC (((Real.sqrt (stereoDenom x))⁻¹ : ℝ) * exp (x 2 * I))
-      (((Real.sqrt (stereoDenom x))⁻¹ : ℝ) * (planeOf x * exp (x 2 * I))) := by
+      (((Real.sqrt (stereoDenom x))⁻¹ : ℝ) * (DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x * exp (x 2 * I))) := by
   ext i
   fin_cases i <;>
     simp [hopfAmbient, hopfFrame, hopfC, exp_ofReal_mul_I_re, exp_ofReal_mul_I_im]
 
-theorem stereoDenom_ofPlane (w : ℂ) (t : ℝ) : stereoDenom (ofPlane w t) = 1 + normSq w := by
+theorem stereoDenom_ofPlane (w : ℂ) (t : ℝ) : stereoDenom (DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane w t) = 1 + normSq w := by
   rw [stereoDenom, normSq_apply]
-  simp only [ofPlane]
+  simp only [DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane]
   simp
   ring
 
 theorem stereoDenom_moebius {α β : ℂ} (h : normSq α + normSq β = 1) {z : ℂ}
     (hq : α - β * z ≠ 0) (t : ℝ) :
-    stereoDenom (ofPlane ((conj β + conj α * z) / (α - β * z)) t) =
+    stereoDenom (DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane ((conj β + conj α * z) / (α - β * z)) t) =
       (1 + normSq z) / normSq (α - β * z) := by
   have hn : normSq (α - β * z) ≠ 0 := (normSq_pos.2 hq).ne'
   have key : normSq (α - β * z) + normSq (conj β + conj α * z) = 1 + normSq z := by
@@ -66,13 +66,13 @@ theorem stereoDenom_moebius {α β : ℂ} (h : normSq α + normSq β = 1) {z : �
   linarith
 
 theorem s3Diffeo_suLift_hopfParam {α β : ℂ} (h : normSq α + normSq β = 1) (s : ℝ)
-    (x : ModelCoordinates) (hq : α - β * planeOf x ≠ 0) :
+    (x : ModelCoordinates) (hq : α - β * DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x ≠ 0) :
     s3Diffeo (suLift α β h s) (hopfParam x) =
-      hopfParam (ofPlane ((conj β + conj α * planeOf x) / (α - β * planeOf x))
-        (x 2 + s + arg (α - β * planeOf x))) := by
-  set z := planeOf x with hz
+      hopfParam (DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane ((conj β + conj α * DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x) / (α - β * DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x))
+        (x 2 + s + arg (α - β * DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x))) := by
+  set z := DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x with hz
   set q := α - β * z with hqdef
-  set y := ofPlane ((conj β + conj α * z) / q) (x 2 + s + arg q) with hy
+  set y := DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane ((conj β + conj α * z) / q) (x 2 + s + arg q) with hy
   apply Subtype.ext
   change s3Act (suLift α β h s) (hopfAmbient x) = hopfAmbient y
   rw [hopfAmbient_eq, hopfAmbient_eq, s3Act_suLift_hopfC]
@@ -87,8 +87,8 @@ theorem s3Diffeo_suLift_hopfParam {α β : ℂ} (h : normSq α + normSq β = 1) 
     rw [normSq_eq_norm_sq q, Real.sqrt_sq hnq.le]
   have hr : ((Real.sqrt (stereoDenom y))⁻¹ : ℝ) = ‖q‖ * (Real.sqrt (stereoDenom x))⁻¹ := by
     rw [hsq, inv_div, div_eq_mul_inv]
-  have hy2 : y 2 = x 2 + s + arg q := by rw [hy, ofPlane_apply_two]
-  have hpy : planeOf y = (conj β + conj α * z) / q := by rw [hy, planeOf_ofPlane]
+  have hy2 : y 2 = x 2 + s + arg q := by rw [hy, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ofPlane_apply_two]
+  have hpy : DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf y = (conj β + conj α * z) / q := by rw [hy, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_ofPlane]
   have hexp : exp ((y 2 : ℂ) * I) = exp ((x 2 : ℂ) * I) * exp ((s : ℂ) * I) * (q / ‖q‖) := by
     rw [hy2]
     have harg : exp ((arg q : ℂ) * I) = q / ‖q‖ := by

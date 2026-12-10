@@ -11,10 +11,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.VectorField
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped _root_.Manifold ContDiff
 
 section RealProduct
@@ -43,7 +41,7 @@ theorem curvatureDerivativeNorm_prod_real
       curvDerivNorm (I := I) m h y := by
   unfold curvDerivNorm curvDerivNormSq
   congr 1
-  exact normSq0S_prod_of_forall_fst (I := I) (J := 𝓘(ℝ, ℝ)) h gR (y, s) (m + 4)
+  exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.normSq0S_prod_of_forall_fst (I := I) (J := 𝓘(ℝ, ℝ)) h gR (y, s) (m + 4)
     ((curvCovDeriv (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) (h.prod gR) m) (y, s))
     ((curvCovDeriv (I := I) (M := M) h m) y)
     (fun slots => curvCovDeriv_prod_horizontal (I := I) h gR m y s slots)
@@ -55,11 +53,8 @@ end DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.VectorField
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped _root_.Manifold ContDiff
 
 section RealProduct
@@ -81,8 +76,8 @@ theorem covStep_prod_horizontal
       B (y, s) u = A y (fun i => (u i).1))
     (y : M) (s : ℝ)
     (u : Fin (r + 1) → TangentSpace (I.prod 𝓘(ℝ, ℝ)) (y, s)) :
-    covStep (I := I) h r A y (fun i => (u i).1) =
-      covStep (I := I.prod 𝓘(ℝ, ℝ)) (h.prod gR) r B (y, s) u := by
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep (I := I) h r A y (fun i => (u i).1) =
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep (I := I.prod 𝓘(ℝ, ℝ)) (h.prod gR) r B (y, s) u := by
   exact covStep_prod_fst (I := I) (J := 𝓘(ℝ, ℝ)) h gR A B hAB y s u
 
 theorem metricRm04At_prod_real_apply

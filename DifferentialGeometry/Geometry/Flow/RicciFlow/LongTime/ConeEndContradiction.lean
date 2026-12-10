@@ -12,9 +12,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -30,7 +30,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem hC2 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+theorem hC2 {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     {Fs : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P₀ g₀} {δ : ℝ → ℝ}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile Fs δ) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
     (sl : ℕ → RegularSlice Fs.observation)
@@ -43,15 +43,15 @@ theorem hC2 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
       min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
-    (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (F : PointedRiemannianConvergenceMaps
+    (Pl : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (F : Convergence.PointedRiemannianConvergenceMaps
       ({ obj := fun i =>
           { M := ((sliceSlab Fs (sl i)).restrictIncoming le_rfl (sliceSlab Fs (sl i)).lt le_rfl).terminalRegularOpen
             basepoint := x i
             metric := scaleMetric ((sliceSlab Fs (sl i)).flow.scalar (sl i).time (x i).val)
               (zero_lt_one.trans_le (hQ i)) ((sliceSlab Fs (sl i)).endpointTerminalLimitMetric ((sliceHistory Fs (sl i)).stage (Fin.last (sliceHistory Fs (sl i)).eventCount))).metric } } :
-        PointedRiemannianSeq.{u, 0, 0} ThreeModel) Pl f)
-    (M : MetricConvergenceData F)
+        PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Pl f)
+    (M : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (hradial : ∀ z : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint z < ENNReal.ofReal rho)
     (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
@@ -60,13 +60,13 @@ theorem hC2 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
       (scaleMetric ((sliceSlab Fs (sl (f n))).flow.scalar (sl (f n)).time (x (f n)).val)
         (zero_lt_one.trans_le (hQ (f n))) ((sliceSlab Fs (sl (f n))).endpointTerminalLimitMetric ((sliceHistory Fs (sl (f n))).stage (Fin.last (sliceHistory Fs (sl (f n))).eventCount))).metric)
       (x (f n)) (r n) ⊆ F.target n)
-    (hlower : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ y ∈ F.source n, ∀ v : TangentSpace ThreeModel y,
+    (hlower : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ y ∈ F.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
       (1 - ε) * Pl.metric.inner y v v ≤
         (scaleMetric ((sliceSlab Fs (sl (f n))).flow.scalar (sl (f n)).time (x (f n)).val)
           (zero_lt_one.trans_le (hQ (f n)))
           ((sliceSlab Fs (sl (f n))).endpointTerminalLimitMetric ((sliceHistory Fs (sl (f n))).stage (Fin.last (sliceHistory Fs (sl (f n))).eventCount))).metric).inner (F.map n y)
-          (mfderiv ThreeModel ThreeModel (F.map n) y v)
-          (mfderiv ThreeModel ThreeModel (F.map n) y v))
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F.map n) y v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F.map n) y v))
     (z : ∀ n, ((sliceSlab Fs (sl (f n))).restrictIncoming le_rfl (sliceSlab Fs (sl (f n))).lt le_rfl).terminalRegularOpen)
     (hfinite : ∀ n, riemannianEDistOf
       (scaleMetric ((sliceSlab Fs (sl (f n))).flow.scalar (sl (f n)).time (x (f n)).val)
@@ -91,7 +91,7 @@ theorem hC2 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
         ENNReal.ofReal (σ i) →
       ∀ b : ℝ, 0 < b → b ≤ σ i →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             ((sliceSlab Fs (sl i)).restrictIncoming le_rfl
               (sliceSlab Fs (sl i)).lt le_rfl).terminalRegularOpen
             ((sliceSlab Fs (sl i)).endpointTerminalLimitMetric
@@ -131,7 +131,7 @@ theorem hC2 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   let _ : MetricSpace Pl.M := EMetricSpace.toMetricSpace hfin
   obtain ⟨_, -, _, -, W, hW, hrest⟩ :=
-    cone_end_of_ray_necks Pl.metric (fun _ _ => rfl) hsec hrho γ hiso hblow halpha halpha1
+    DifferentialGeometry.Geometry.Neck.cone_end_of_ray_necks Pl.metric (fun _ _ => rfl) hsec hrho γ hiso hblow halpha halpha1
       ht₀ρ hnk
   have key := terminal_slab_punctured_cone_end_exclusion_of_trace_chains_local
     (fun i => sliceHistory Fs (sl i)) (fun i => (sl i).time) (fun i => sliceSlab Fs (sl i))
@@ -147,11 +147,11 @@ theorem hC2 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   obtain ⟨qW, delta, hdelta, _, _, hK, hcover, xW, times, _, _, hx, _, hQW, hclow,
     ⟨B, _, hB⟩, hcone, _⟩ := hrest
   obtain ⟨θ₂, hθ₂, htr⟩ := htrace (fun n => (xW n : Pl.M))
-    (by simpa only [metricScalarAt_restrictOpen] using hQW)
+    (by simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hQW)
   refine key qW delta hdelta hK hcover hcone xW hx
-    (by simpa only [metricScalarAt_restrictOpen] using hQW) θ₂ hθ₂ htr
+    (by simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hQW) θ₂ hθ₂ htr
     (((2 * alpha)⁻¹) ^ 2 / 8) (by positivity)
-    (Eventually.of_forall fun n => by simpa only [metricScalarAt_restrictOpen] using hclow n)
-    ⟨B, hB.mono fun n hn => by simpa only [metricScalarAt_restrictOpen] using hn⟩
+    (Eventually.of_forall fun n => by simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hclow n)
+    ⟨B, hB.mono fun n hn => by simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hn⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

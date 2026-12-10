@@ -9,9 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 private theorem map_add_int_of_integer_shift {F : ℝ → ℝ} {n : ℤ}
     (hshift : ∀ t : ℝ, F (t + 1) = F t + (n : ℝ)) (k : ℤ) (t : ℝ) :
@@ -54,7 +53,7 @@ private theorem integer_shift_eq_one_or_neg_one_of_weaklyMonotoneOnce
     right
     exact_mod_cast (show (n : ℝ) = -1 by linarith)
 
-theorem IsWeaklyMonotoneOnce.integer_shift_eq_one_or_neg_one_of_comp
+theorem _root_.DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.integer_shift_eq_one_or_neg_one_of_comp
     {τ ρ : C(loopCircle, loopCircle)} (h : IsWeaklyMonotoneOnce (τ.comp ρ))
     (F : C(ℝ, ℝ)) (n : ℤ)
     (hlift : ∀ t : ℝ, (F t : loopCircle) = ρ (t : loopCircle))
@@ -78,4 +77,4 @@ theorem IsWeaklyMonotoneOnce.integer_shift_eq_one_or_neg_one_of_comp
     · exact Or.inl hn
     · exact Or.inr hn
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone

@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Function DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -39,7 +39,7 @@ theorem metricDerivNorm_pullbackMetricOfInjectiveLocalDiffeomorph
     rw [heq] at hs
     exact hs
   unfold pullbackMetricOfInjectiveLocalDiffeomorph
-  rw [metricDerivNorm_pullbackCross, metricDerivNorm_restrictOpen]
+  rw [Naturality.metricDerivNorm_pullbackCross, DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
   rw [diffeomorphOntoImage_apply]
 
 theorem metricDerivENormSupOn_pullbackMetricOfInjectiveLocalDiffeomorph

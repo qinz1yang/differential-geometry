@@ -206,7 +206,7 @@ private theorem sum_integral_tensor_derivative_space
 end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.Analysis.Parabolic
-open Geometry.Operator Tensor.Coordinates Integral.DivergenceTheorem Integral.Measure
+open Geometry.Operator DifferentialGeometry.Analysis.Multilinear.Coordinates DifferentialGeometry.Geometry.Operator.DirectionalDerivative DifferentialGeometry.Analysis.Integration.Measure.Chart
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -221,7 +221,7 @@ private theorem integral_inner_gradFun_eq_chart_full
     (hu : LocallyLipschitzOn (extChartAt I α).target (scalarOnE (I := I) α u))
     (hc : HasCompactSupport h) (hs : tsupport h ⊆ (chartAt H α).source) :
     (∫ x, g.inner x (gradFun g u x) (gradFun g h x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) g) =
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
     ∫ y, ∑ ij : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E),
       (chartInvGramOnE g α ij.1 ij.2 y * chartDensityOnE g α y) *
         lineDeriv ℝ (scalarOnE (I := I) α u) y (chartModelBasis E ij.2) *
@@ -254,10 +254,10 @@ private theorem integral_inner_gradFun_eq_chart_full
 private theorem integral_mul_eq_chart_full
     (g : SmoothRiemannianMetric I M) (α : M) (u h : C(M, ℝ))
     (hc : HasCompactSupport (h : M → ℝ)) (hs : tsupport (h : M → ℝ) ⊆ (chartAt H α).source) :
-    (∫ x, u x * h x ∂riemannianVolumeMeasure (I := I) (M := M) g) =
+    (∫ x, u x * h x ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
     ∫ y, chartDensityOnE g α y * scalarOnE (I := I) α u y *
       chartPullZero (I := I) α h y ∂modelHaar := by
-  have hi := integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset g α
+  have hi := Integration.Measure.integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset g α
     (f := fun x => u x * h x) hc.mul_left (tsupport_mul_subset_right.trans hs)
     (u.continuous.mul h.continuous).aestronglyMeasurable
   calc
@@ -293,20 +293,20 @@ theorem chart_weak_test_localization
     {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
     (hψs : tsupport ψ ⊆ J) :
     Integrable (fun t => ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) h x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
     Integrable (fun t => deriv ψ t * ∫ x, u t x * h x
-      ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
     (∑ i, ∑ j, ∫ z, (chartInvGramOnE (g z.1) α i j z.2 * chartDensityOnE (g z.1) α z.2) *
       lineDeriv ℝ (fun w : ℝ × E => u w.1 ((extChartAt I α).symm w.2)) z (0, chartModelBasis E j) *
       fderiv ℝ (fun w : ℝ × E => ψ w.1 * chartPullZero (I := I) α h w.2) z (0, chartModelBasis E i)
         ∂volume.prod (modelHaar (E := E))) =
       (∫ t, ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) h x)
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) ∧
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) ∧
     (∫ z, chartDensityOnE (g z.1) α z.2 * u z.1 ((extChartAt I α).symm z.2) *
       fderiv ℝ (fun w : ℝ × E => ψ w.1 * chartPullZero (I := I) α h w.2) z (1, 0)
         ∂volume.prod (modelHaar (E := E))) =
       ∫ t, deriv ψ t * ∫ x, u t x * h x
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t) := by
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) := by
   classical
   let Ω := (extChartAt I α).target
   let U : ℝ × E → ℝ := fun z => u z.1 ((extChartAt I α).symm z.2)
@@ -338,7 +338,7 @@ theorem chart_weak_test_localization
   have hflux (t : ℝ) :
       (ψ t * ∫ y, ∑ ij, b ij (t, y) * fderiv ℝ f y (chartModelBasis E ij.1) ∂modelHaar) =
         ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) h x)
-          ∂riemannianVolumeMeasure (I := I) (M := M) (g t) := by
+          ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) := by
     by_cases ht : t ∈ J
     · have hus : LocallyLipschitzOn Ω (scalarOnE (I := I) α (u t)) := by
         apply locallyLipschitzOn_iff_restrict.mpr
@@ -362,7 +362,7 @@ theorem chart_weak_test_localization
       simp only [hz, zero_mul]
   have hmass (t : ℝ) :
       (deriv ψ t * ∫ y, (ρ (t, y) * U (t, y)) * f y ∂modelHaar) =
-        deriv ψ t * ∫ x, u t x * h x ∂riemannianVolumeMeasure (I := I) (M := M) (g t) := by
+        deriv ψ t * ∫ x, u t x * h x ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) := by
     rw [integral_mul_eq_chart_full (g t) α (u t) h hc hs]
     rfl
   refine ⟨hsp.1.congr (.of_forall hflux), htm.1.congr (.of_forall hmass), ?_, ?_⟩
@@ -394,13 +394,13 @@ private theorem tensor_weak_le_in_chart
     {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
     (hψs : tsupport ψ ⊆ J) (hψ0 : ∀ t, 0 ≤ ψ t) :
     Integrable (fun t => ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) h x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
     Integrable (fun t => deriv ψ t * ∫ x, u t x * h x
-      ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
     (∫ t, ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) h x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) ≤
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) ≤
       ∫ t, deriv ψ t * ∫ x, u t x * h x
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t) := by
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) := by
   classical
   let Ω := (extChartAt I α).target
   let f := chartPullZero (I := I) α h
@@ -422,7 +422,7 @@ private theorem tensor_weak_le_in_chart
       exact h0 ((extChartAt I α).symm y)
     · rw [show f y = 0 from chartPullZero_nmem α h hy]
   have hi := hweak φ hφ.locallyLipschitzOn hφc
-    (hφs.trans (prod_mono hψs hfs)) (fun z => mul_nonneg (hψ0 z.1) (hf0 z.2))
+    (hφs.trans (_root_.Set.prod_mono hψs hfs)) (fun z => mul_nonneg (hψ0 z.1) (hf0 z.2))
   obtain ⟨hAi, hBi, hAeq, hBeq⟩ := chart_weak_test_localization hJ g α u hu hρ hA
     h hc hs hLip hψ hψc hψs
   refine ⟨hAi, hBi, ?_⟩
@@ -432,7 +432,7 @@ private theorem tensor_weak_le_in_chart
 end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.Analysis.Parabolic
-open Integral.DivergenceTheorem Sobolev.Chart
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -461,13 +461,13 @@ private theorem exists_lipschitzWith_chartPullZero_compact_mul
     by_cases hx : a x * u x = 0
     · rw [mul_assoc, hx, mul_zero]
     · rw [hη1.self_of_nhdsSet x (subset_tsupport _ hx), one_mul]
-  obtain ⟨C, hC⟩ := exists_lipschitzWith_chartPullZero_mul g α (η.contMDiff.mul ha)
+  obtain ⟨C, hC⟩ := Sobolev.Manifold.exists_lipschitzWith_chartPullZero_mul g α (η.contMDiff.mul ha)
     hηc.mul_right (tsupport_mul_subset_left.trans (hηs.trans hKs)) hu
   exact ⟨C, heq ▸ hC⟩
 end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.Analysis.Parabolic
-open Tensor.Coordinates Integral.Measure Geometry.Operator
+open DifferentialGeometry.Analysis.Multilinear.Coordinates DifferentialGeometry.Analysis.Integration.Measure.Chart Geometry.Operator
 private theorem matrix_inv_continuousOn {X ι : Type*} [TopologicalSpace X]
     [Fintype ι] [DecidableEq ι] {A : X → Matrix ι ι ℝ} {s : Set X}
     (hA : ContinuousOn A s) (hdet : ∀ x ∈ s, (A x).det ≠ 0) :
@@ -490,7 +490,7 @@ private theorem chart_coefficients_continuousOn
     {P : Type*} [TopologicalSpace P] (g : P → SmoothRiemannianMetric I M) {J : Set P}
     (α : M)
     (hg : ∀ i j : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun p : P × M => chartGramMatrix (g p.1) α p.2 i j)
+      ContinuousOn (fun p : P × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) α p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet)) :
     ContinuousOn (fun z : P × E => chartDensityOnE (g z.1) α z.2)
       (J ×ˢ (extChartAt I α).target) ∧
@@ -504,32 +504,32 @@ private theorem chart_coefficients_continuousOn
   have hmaps : MapsTo (fun z : P × E => (z.1, (extChartAt I α).symm z.2))
       (J ×ˢ (extChartAt I α).target)
       (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
-    fun _ hz => ⟨hz.1, extChartAt_symm_mem_trivializationAt_baseSet α hz.2⟩
-  have hGram : ContinuousOn (fun p : P × M => chartGramMatrix (g p.1) α p.2)
+    fun _ hz => ⟨hz.1, DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet α hz.2⟩
+  have hGram : ContinuousOn (fun p : P × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) α p.2)
       (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     continuousOn_pi.mpr fun i => continuousOn_pi.mpr (hg i)
   have hne (z : P × M)
       (hz : z ∈ J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :
-      (chartGramMatrix (g z.1) α z.2).det ≠ 0 :=
-    ne_of_gt (chartGramMatrix_det_pos (g z.1) α hz.2)
-  have hdensity := (chartDensity_family_continuousOn g α hg).comp hmap hmaps
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g z.1) α z.2).det ≠ 0 :=
+    ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (g z.1) α hz.2)
+  have hdensity := (Integration.Measure.chartDensity_family_continuousOn g α hg).comp hmap hmaps
   refine ⟨hdensity, ?_⟩
   have hinv := matrix_inv_continuousOn hGram hne
   intro i j
   have hentry : ContinuousOn (fun p : P × M =>
-      (chartGramMatrix (g p.1) α p.2)⁻¹ i j)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) α p.2)⁻¹ i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     continuousOn_pi.mp (continuousOn_pi.mp hinv i) j
   change ContinuousOn (fun z : P × E =>
-    (chartGramMatrix (g z.1) α ((extChartAt I α).symm z.2))⁻¹ i j) _
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g z.1) α ((extChartAt I α).symm z.2))⁻¹ i j) _
   have hh : ContinuousOn ((fun p : P × M =>
-      (chartGramMatrix (g p.1) α p.2)⁻¹ i j) ∘
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) α p.2)⁻¹ i j) ∘
       (fun z : P × E => (z.1, (extChartAt I α).symm z.2)))
       (J ×ˢ (extChartAt I α).target) := hentry.comp hmap hmaps
   exact hh
 end DifferentialGeometry.Analysis.Parabolic
 namespace DifferentialGeometry.Analysis.Parabolic
-open Geometry.Operator Tensor.Coordinates Integral.DivergenceTheorem Integral.Measure
+open Geometry.Operator DifferentialGeometry.Analysis.Multilinear.Coordinates DifferentialGeometry.Geometry.Operator.DirectionalDerivative DifferentialGeometry.Analysis.Integration.Measure.Chart
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -545,7 +545,7 @@ theorem integral_tensor_test_le_of_chart_weak_le
     (hu : ∀ α : M, LocallyLipschitzOn (J ×ˢ (extChartAt I α).target)
       (fun z : ℝ × E => u z.1 ((extChartAt I α).symm z.2)))
     (hgram : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
-      ContinuousOn (fun p : ℝ × M => chartGramMatrix (g p.1) α p.2 i j)
+      ContinuousOn (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) α p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet))
     (hweak : ∀ (α : M) (φ : ℝ × E → ℝ),
       LocallyLipschitzOn (J ×ˢ (extChartAt I α).target) φ → HasCompactSupport φ →
@@ -561,21 +561,21 @@ theorem integral_tensor_test_le_of_chart_weak_le
     {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
     (hψs : tsupport ψ ⊆ J) (hψ0 : ∀ t, 0 ≤ ψ t) :
     Integrable (fun t => ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) χ x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
     Integrable (fun t => deriv ψ t * ∫ x, u t x * χ x
-      ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) volume ∧
     (∫ t, ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) χ x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) ≤
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) ≤
       ∫ t, deriv ψ t * ∫ x, u t x * χ x
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t) := by
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) := by
   classical
-  let ρ := chartAtlasPOU I M
+  let ρ := Integration.Measure.Riemannian.chartAtlasPOU I M
   let S := ρ.toPartitionOfUnity.fintsupportOn (tsupport (χ : M → ℝ)) hχc
   let f : M → C(M, ℝ) := fun α =>
     ⟨fun x => ρ α x * χ x, (ρ α).contMDiff.continuous.mul χ.continuous⟩
   have hfc (α : M) : HasCompactSupport (f α : M → ℝ) := hχc.mul_left
   have hfs (α : M) : tsupport (f α : M → ℝ) ⊆ (chartAt H α).source :=
-    tsupport_mul_subset_left.trans (chartAtlasPOU_isSubordinate I M α)
+    tsupport_mul_subset_left.trans (Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α)
   have hf0 (α x : M) : 0 ≤ f α x := mul_nonneg (ρ.nonneg α x) (hχ0 x)
   have hfLip (α : M) : ∃ L : ℝ≥0, LipschitzWith L (chartPullZero (I := I) α (f α)) :=
     exists_lipschitzWith_chartPullZero_compact_mul R α (ρ α).contMDiff (hfc α) (hfs α) hχ
@@ -604,17 +604,17 @@ theorem integral_tensor_test_le_of_chart_weak_le
     exact (hfLip α).choose_spec.locallyLipschitz.locallyLipschitzOn.restrict
   have hflux (t : ℝ) :
       (ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) χ x)
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) =
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) =
       ∑ α ∈ S, ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) (f α) x)
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t) := by
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) := by
     by_cases ht : t ∈ J
-    · have hμ : riemannianVolumeMeasure (I := I) (M := M) (g t) ≪
-          riemannianVolumeMeasure (I := I) (M := M) R := by
-        rw [riemannianVolumeMeasure_eq_withDensity R (g t)]
+    · have hμ : Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) ≪
+          Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) R := by
+        rw [Integration.Measure.riemannianVolumeMeasure_eq_withDensity R (g t)]
         exact withDensity_absolutelyContinuous _ _
-      have hd := hμ.ae_le (Sobolev.Chart.ae_mdiff_of_lip R hχ)
+      have hd := hμ.ae_le (Sobolev.Manifold.ae_mdiff_of_lip R hχ)
       have heq : (fun x => (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) χ x)) =ᵐ[
-          riemannianVolumeMeasure (I := I) (M := M) (g t)]
+          Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)]
           (fun x => ∑ α ∈ S, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) (f α) x)) := by
         filter_upwards [hd] with x hx
         have hg : gradFun (g t) χ x = ∑ α ∈ S, gradFun (g t) (f α) x :=
@@ -626,12 +626,12 @@ theorem integral_tensor_test_le_of_chart_weak_le
     · have hz : ψ t = 0 := image_eq_zero_of_notMem_tsupport (fun ht' => ht (hψs ht'))
       simp only [hz, zero_mul, Finset.sum_const_zero]
   have hmass (t : ℝ) :
-      (deriv ψ t * ∫ x, u t x * χ x ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) =
+      (deriv ψ t * ∫ x, u t x * χ x ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) =
       ∑ α ∈ S, deriv ψ t * ∫ x, u t x * f α x
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t) := by
-    let _ := riemannianVolumeMeasure_isFiniteMeasureOnCompacts (g t)
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t) := by
+    let _ := Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts (g t)
     have hi (α : M) : Integrable (fun x => u t x * f α x)
-        (riemannianVolumeMeasure (I := I) (M := M) (g t)) :=
+        (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) :=
       ((u t).continuous.mul (f α).continuous).integrable_of_hasCompactSupport (hfc α).mul_left
     have heq : (fun x => u t x * χ x) = fun x => ∑ α ∈ S, u t x * f α x := by
       funext x
@@ -648,7 +648,7 @@ theorem integral_tensor_test_le_of_chart_weak_le
 end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.Analysis.Parabolic
-open Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -696,16 +696,16 @@ private theorem exists_chart_tensor_majorant
   obtain ⟨B, hB⟩ := hc.exists_bound_of_continuousOn hφ.continuousOn
   have hpull (y : E) : 0 ≤ chartPullZero (I := I) α χ y := by
     by_cases hy : y ∈ (extChartAt I α).target
-    · rw [chartPullZero_mem α χ hy]
+    · rw [DifferentialGeometry.Geometry.Operator.chartPullZero_mem α χ hy]
       exact (hχ01 _).1
-    · rw [chartPullZero_nmem α χ hy]
+    · rw [DifferentialGeometry.Geometry.Operator.chartPullZero_nmem α χ hy]
   refine ⟨fun t => max B 0 * ψ t, χ, contDiff_const.mul ψ.contMDiff.contDiff,
     hψc.mul_left, tsupport_mul_subset_right.trans hψs,
     fun t => mul_nonneg (le_max_right B 0) (hψ01 t).1, hχc, hχs, fun x => (hχ01 x).1, ?_⟩
   intro z
   dsimp only
   by_cases hz : z ∈ tsupport φ
-  · rw [hψ1 z.1 (mem_image_of_mem _ hz), mul_one, chartPullZero_mem α χ (hs hz).2]
+  · rw [hψ1 z.1 (mem_image_of_mem _ hz), mul_one, DifferentialGeometry.Geometry.Operator.chartPullZero_mem α χ (hs hz).2]
     change ‖φ z‖ ≤ max B 0 * χ ((extChartAt I α).symm z.2)
     rw [hχ1 _ (mem_image_of_mem _ (mem_image_of_mem _ hz)), mul_one]
     exact (hB z hz).trans (le_max_left B 0)
@@ -714,7 +714,7 @@ private theorem exists_chart_tensor_majorant
 
 end DifferentialGeometry.Analysis.Parabolic
 namespace DifferentialGeometry.Analysis.Parabolic
-open Geometry.Operator Tensor.Coordinates Integral.DivergenceTheorem Integral.Measure
+open Geometry.Operator DifferentialGeometry.Analysis.Multilinear.Coordinates DifferentialGeometry.Geometry.Operator.DirectionalDerivative DifferentialGeometry.Analysis.Integration.Measure.Chart
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -730,7 +730,7 @@ theorem integral_chart_test_eq_of_tensor_test
     (hu : LocallyLipschitzOn (J ×ˢ (extChartAt I α).target)
       (fun z : ℝ × E => u z.1 ((extChartAt I α).symm z.2)))
     (hgram : ∀ i j : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun p : ℝ × M => chartGramMatrix (g p.1) α p.2 i j)
+      ContinuousOn (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) α p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet))
     (hweak : ∀ φ : ℝ × E → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
@@ -745,9 +745,9 @@ theorem integral_chart_test_eq_of_tensor_test
       (∀ x, 0 ≤ χ x) → ∀ ψ : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ →
       HasCompactSupport ψ → tsupport ψ ⊆ J → (∀ t, 0 ≤ ψ t) →
       (∫ t, ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) χ x)
-        ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) =
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t)) =
         ∫ t, deriv ψ t * ∫ x, u t x * χ x
-          ∂riemannianVolumeMeasure (I := I) (M := M) (g t))
+          ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g t))
     {φ : ℝ × E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ J ×ˢ (extChartAt I α).target) :
     (∑ i, ∑ j, ∫ z, (chartInvGramOnE (g z.1) α i j z.2 * chartDensityOnE (g z.1) α z.2) *
@@ -815,7 +815,7 @@ theorem integral_chart_test_eq_of_tensor_test
     · exact (isClosed_tsupport ψ).prod (isClosed_tsupport f)
   have hηc : HasCompactSupport η :=
     (hψc.prod hfc).of_isClosed_subset (isClosed_tsupport η) hηsub
-  have hηs : tsupport η ⊆ Ω := hηsub.trans (prod_mono hψs hfs)
+  have hηs : tsupport η ⊆ Ω := hηsub.trans (_root_.Set.prod_mono hψs hfs)
   have heqs := chart_weak_test_localization hJ g α u hu hρ hA χC
     hχc hχs hC (hψ.of_le (by simp)) hψc hψs
   have hzero : (∑ i, ∫ z, b i z * fderiv ℝ η z (v i) ∂volume.prod (modelHaar (E := E))) = 0 := by

@@ -11,8 +11,8 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
@@ -20,12 +20,12 @@ namespace DifferentialGeometry.RicciFlow
 
 private theorem ordinaryRicciTimeExpression_order :
     ordinaryRicciTimeExpression.maxOrder ≤ 2 := by
-  have ht := CurvatureExpression.maxOrder_timeDerivative_le CurvatureExpression.ricci
-  have ha : CurvatureExpression.ricci.ricciAction.maxOrder = 0 := rfl
-  change max CurvatureExpression.ricci.timeDerivative.maxOrder
-    CurvatureExpression.ricci.ricciAction.maxOrder ≤ 2
+  have ht := DifferentialGeometry.Geometry.Neck.CurvatureExpression.maxOrder_timeDerivative_le DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci
+  have ha : DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.ricciAction.maxOrder = 0 := rfl
+  change max DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.timeDerivative.maxOrder
+    DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.ricciAction.maxOrder ≤ 2
   rw [ha]
-  exact max_le (show CurvatureExpression.ricci.timeDerivative.maxOrder ≤ 2 from ht) (by decide)
+  exact max_le (show DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.timeDerivative.maxOrder ≤ 2 from ht) (by decide)
 
 section Generic
 
@@ -35,33 +35,33 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-private theorem ordinaryRicciTimeExpression_eval {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (t : RealTimeInterval.RegularTime D) (x : M) :
+private theorem ordinaryRicciTimeExpression_eval {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M) :
     derivWithin (fun r => metricRicciAt (S.metric r) x) D.carrier (t : ℝ) =
       ordinaryRicciTimeExpression.eval S (t : ℝ) x := by
-  have ht := CurvatureExpression.ricci.eval_timeDerivative S hS t x
-  have ha := CurvatureExpression.ricci.eval_ricciAction S (t : ℝ) x
-  simp only [covariantTimeDerivWithin, CurvatureExpression.eval_ricci] at ht
-  simp only [CurvatureExpression.eval_ricci] at ha
+  have ht := DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.eval_timeDerivative S hS t x
+  have ha := DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.eval_ricciAction S (t : ℝ) x
+  simp only [DifferentialGeometry.Geometry.Metric.covariantTimeDerivWithin, DifferentialGeometry.Geometry.Neck.CurvatureExpression.eval_ricci] at ht
+  simp only [DifferentialGeometry.Geometry.Neck.CurvatureExpression.eval_ricci] at ha
   rw [← ha] at ht
   change derivWithin (fun r => metricRicciAt (S.metric r) x) D.carrier (t : ℝ) =
-    CurvatureExpression.ricci.timeDerivative.eval S (t : ℝ) x +
-      (-1 : ℝ) • CurvatureExpression.ricci.ricciAction.eval S (t : ℝ) x
+    DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.timeDerivative.eval S (t : ℝ) x +
+      (-1 : ℝ) • DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.ricciAction.eval S (t : ℝ) x
   rw [neg_one_smul]
   simpa only [sub_eq_add_neg] using (eq_sub_iff_add_eq.mpr ht)
 
-theorem metricRicciAt_differentiableWithinAt {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (t : RealTimeInterval.RegularTime D) (x : M) :
+theorem metricRicciAt_differentiableWithinAt {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M) :
     DifferentiableWithinAt ℝ (fun r => metricRicciAt (S.metric r) x)
       D.carrier (t : ℝ) := by
-  simpa only [CurvatureExpression.eval_ricci] using
-    CurvatureExpression.ricci.eval_differentiableWithinAt S hS t x
+  simpa only [DifferentialGeometry.Geometry.Neck.CurvatureExpression.eval_ricci] using
+    DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.eval_differentiableWithinAt S hS t x
 
-theorem ricci_ordinary_time_derivative_bound {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (t : RealTimeInterval.RegularTime D) (x : M) (C : ℝ) (hC : 0 ≤ C)
+theorem ricci_ordinary_time_derivative_bound {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M) (C : ℝ) (hC : 0 ≤ C)
     (hbound : ∀ k ≤ 2,
       Real.sqrt (nablaKRm04NormSqIntrinsic S k (t : ℝ) x) ≤ C) :
     Real.sqrt (normSq0S (S.metric (t : ℝ)) x 2
@@ -79,8 +79,7 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -90,7 +89,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [BoundarylessManifold I M]
 
 private theorem ricciTensor_lipschitz_of_time_derivative_bound
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (R : SmoothRiemannianMetric I M) (x : M) {a b Λ B : ℝ}
     (hΛ : 0 ≤ Λ) (hB : 0 ≤ B)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
@@ -124,8 +123,8 @@ private theorem ricciTensor_lipschitz_of_time_derivative_bound
     exact hactual.congr_of_eventuallyEq (Eventually.of_forall
       (fun z => (metricRicciAt_apply_eq_ricciTensor (S.metric z) x v w).symm))
   have hbound (r : ℝ) (hr : r ∈ Ioo a b) : |f' r| ≤ A := by
-    obtain ⟨basis, hON⟩ := exists_orthonormal_basis (S.metric r) x
-    have heval := abs_apply_le_sqrt_normSq0S (S.metric r) x 2 basis hON
+    obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (S.metric r) x
+    have heval := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (S.metric r) x 2 basis hON
       (derivWithin (fun z => metricRicciAt (S.metric z) x) D.carrier r) (vec2 v w)
     have hpair : |f' r| ≤
         Real.sqrt (normSq0S (S.metric r) x 2
@@ -163,7 +162,7 @@ private theorem ricciTensor_lipschitz_of_time_derivative_bound
   exact hfull.dist_le_mul s hs t ht
 
 theorem IsSolutionOn.ricciTensor_lipschitz_of_curvature_derivative_bound [I.Boundaryless]
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
     (R : SmoothRiemannianMetric I M) (x : M) {a b Λ C : ℝ}
     (hΛ : 0 ≤ Λ) (hC : 0 ≤ C)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
@@ -190,7 +189,7 @@ theorem IsSolutionOn.ricciTensor_lipschitz_of_curvature_derivative_bound [I.Boun
     hs ht v w
 
 theorem IsSolutionOn.ricciTensor_lower_bound_of_curvature_derivative_bound [I.Boundaryless]
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
     (x : M) {a b Λ C κ c : ℝ} (hΛ : 0 ≤ Λ) (hC : 0 ≤ C) (hc : 0 ≤ c)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (hmetric : ∀ r ∈ Icc a b, ∀ v : TangentSpace I x,

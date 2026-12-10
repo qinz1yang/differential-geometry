@@ -12,7 +12,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRa
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -20,15 +19,15 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hpre_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {Ctime : ℝ≥0}
+theorem hpre_Tn {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {Ctime : ℝ≥0}
     (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) (ind : ℕ → ℕ) {c : ℕ → ℝ} (hc : ∀ n, 0 < c n)
     {j : ∀ n, Fin (F.tower.history (ind n)).eventCount} {t : ℕ → ℝ}
@@ -55,10 +54,10 @@ theorem hpre_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
     refine le_trans ?_ (le_max_right _ _)
     exact mul_le_mul_of_nonneg_left (inv_sq_neckRadius_le hanti
       (mul_nonneg (hc n).le ht0) (mul_le_mul_of_nonneg_left (htT n) (hc n).le)) (hc n).le
-  exact ⟨fun n e he => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h1 n e he),
-    fun n => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h2 n)⟩
+  exact ⟨fun n e he => DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h1 n e he),
+    fun n => DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le _ (hle n) (h2 n)⟩
 
-theorem nr_le_one {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0))
+theorem nr_le_one {q : Surgery.Topology.CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0))
     {c Tn w R : ℝ} (hc : 0 < c) (hT : 2 < Tn) (hw1 : Tn - 1 ^ 2 / 2 ≤ w) (hR1 : 1 ≤ R)
     (hceil : R ≤ ((q.rescale c hc).neckRadius Tn ^ 2)⁻¹) :
     q.neckRadius (4 * (c * w) / 3) / Real.sqrt c ≤ 1 := by
@@ -66,33 +65,33 @@ theorem nr_le_one {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0
   rw [hρ] at hceil
   exact DifferentialGeometry.Analysis.div_sqrt_le_one_of_antitone hanti hc hT hw1 hR1 hceil
 
-theorem eventually_metricScalarAt_le_mul_on_ball_of_localCanonicalWindows {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hεcone : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
+theorem eventually_metricScalarAt_le_mul_on_ball_of_localCanonicalWindows {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    (hεcone : ε ≤ Surgery.Topology.coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (T₀o : ℕ → ℝ)
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd
+        PickedBallKappaSeed.KappaSeedWindowFwd
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory)
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
-    {pF : CutoffParameters}
+    {pF : Surgery.Topology.CutoffParameters}
     (records : ∀ n (e : Fin (F.tower.history n).eventCount),
-      GeometricCutoffRecord (F.tower.history n).toHistory e pF)
+      Surgery.Topology.GeometricCutoffRecord (F.tower.history n).toHistory e pF)
     {A : ℝ} (hA : 1 < A) (ind : ℕ → ℕ) :
-    let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+    let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
     ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
       (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
       (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
       (∀ k, 2 * r k ^ (2 : ℕ) < (Tno k : ℝ)) →
       (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-      (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+      (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
         ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
     let c : ℕ → ℝ := fun k => r k ^ (2 : ℕ)
-    let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (pow_pos (hr k) 2)
-    let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+    let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (pow_pos (hr k) 2)
+    let Kh : ℕ → EventData.ObservedHistory.{u} := fun k => (K k).toHistory
     let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k =>
       (Ho k).rescaleTime (pow_pos (hr k) 2) (Tno k)
     let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -101,7 +100,7 @@ theorem eventually_metricScalarAt_le_mul_on_ball_of_localCanonicalWindows {P : O
       (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - (1 : ℝ) ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
       (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
       (∀ k, T₀o k ≤ c k * (aSeed k : ℝ)) →
-    ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+    ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
         ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
       (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
       (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -132,10 +131,10 @@ theorem eventually_metricScalarAt_le_mul_on_ball_of_localCanonicalWindows {P : O
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
               ((Kh k).activeStage_mono (hsT k))) (y k) +
           ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((A + 3) * 1)) →
-    ∀ (p : ℕ → CutoffParameters)
+    ∀ (p : ℕ → Surgery.Topology.CutoffParameters)
       (recordsK : ∀ k (i : Fin (K k).eventCount),
         (Tn k : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2 ≤ (K k).time i.succ →
-        GeometricCutoffRecord (K k).toHistory i (p k))
+        Surgery.Topology.GeometricCutoffRecord (K k).toHistory i (p k))
       (_hcanK : ∀ k i hi b, ((recordsK k i hi).static b).hasCanonicalWindow)
       (_hacc : ∀ᶠ k : ℕ in atTop, (p k).modelAccuracy ≤ 1 / ((k : ℝ) + 1))
       (_hrad : ∀ᶠ k : ℕ in atTop, (k : ℝ) + 1 ≤ (p k).modelRadius)
@@ -201,7 +200,7 @@ theorem eventually_metricScalarAt_le_mul_on_ball_of_localCanonicalWindows {P : O
     have h3 := hTn n
     calc Tf ≤ c n * (Tn n : ℝ) := by linarith
       _ = (Tn n : ℝ) * c n := mul_comm _ _
-  have hvolS : ∀ n, ENNReal.ofReal ((A + 7)⁻¹ * 1 ^ 3) ≤ ballVolume
+  have hvolS : ∀ n, ENNReal.ofReal ((A + 7)⁻¹ * 1 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) 1 := by
     intro n
     have hrs : r n / Real.sqrt (c n) = 1 := by
@@ -214,7 +213,7 @@ theorem eventually_metricScalarAt_le_mul_on_ball_of_localCanonicalWindows {P : O
     have hA0 : 0 < A := by linarith
     have h7 : (A + 7)⁻¹ ≤ A⁻¹ := inv_anti₀ hA0 (by linarith)
     exact mul_le_mul_of_nonneg_right h7 (by positivity)
-  have hS := ObservedHistory.incoming_ball_scalar_comparison_of_fresh_kappa_seed_and_separation_eventually
+  have hS := EventData.ObservedHistory.incoming_ball_scalar_comparison_of_fresh_kappa_seed_and_separation_eventually
     (K := K) (j := j)
     (t := fun n => (σ n : ℝ)) (T₀ := fun n => (Tn n : ℝ) - 1 ^ 2 / 2) (p := p)
     (recordsK := recordsK) (yG := yG) (hεcone := hεcone) (hC20 := hC2) (hphi := hphi)
@@ -228,7 +227,7 @@ theorem eventually_metricScalarAt_le_mul_on_ball_of_localCanonicalWindows {P : O
     (hgood := hgood) (hwin := hwin) (hr := one_pos)
     (hsmall := hsmallK) (hclock := hclock) (a₀ := fun _ => 0) (ha₀ := fun _ => le_rfl)
     (hpin := fun n s x =>
-      ObservedHistory.hpin_rescaled_of_records F records ind c hc n s x)
+      EventData.ObservedHistory.hpin_rescaled_of_records F records ind c hc n s x)
     (hRa := DifferentialGeometry.Analysis.Estimates.one_le_mul_of_natCast_add_one_le_of_one_le R (fun n => (aSeed n : ℝ)) hRle ha1)
     (T₀X := fun n => T₀o n / c n)
     (hT₀X := DifferentialGeometry.Analysis.div_le_of_le_mul_of_pos T₀o c (fun n => (aSeed n : ℝ)) hc hT₀o)
@@ -241,7 +240,7 @@ theorem eventually_metricScalarAt_le_mul_on_ball_of_localCanonicalWindows {P : O
     (hgate := hgate.mono fun n h => h.trans (ENNReal.ofReal_le_ofReal (by linarith)))
     (ρs := fun n _ => (q.rescale (c n) (hc n)).neckRadius (Tn n)) (hceil := hceil)
     (hsepρ := hsepρ) (hpre1 := hpre1) (hpre2 := hpre2)
-  exact ObservedHistory.hanchor0_driver_of_kernel_comparable Kh rfl σ y hjt htj hyG R hRpos
+  exact EventData.ObservedHistory.hanchor0_driver_of_kernel_comparable Kh rfl σ y hjt htj hyG R hRpos
     hRn R hRpos one_pos (Filter.Eventually.of_forall fun n => by rw [← hRdef n, one_mul]) hS
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

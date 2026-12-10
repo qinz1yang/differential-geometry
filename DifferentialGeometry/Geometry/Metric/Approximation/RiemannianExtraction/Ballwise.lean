@@ -9,10 +9,9 @@ public section
 set_option autoImplicit false
 open Set Metric Filter DifferentialGeometry
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -45,7 +44,7 @@ theorem exists_pointed_limit_of_ballwise_sectional_lower_bounds
       Real.sinh (2 * (Real.sqrt (max 1 (A (8 * R))) * R)) /
       (Real.sqrt (max 1 (A (8 * R))) * ε)⌉₊) ^ Module.finrank ℝ E, ?_⟩
     intro i
-    obtain ⟨T, hcard, hT, hnet⟩ := exists_closedBall_net_of_arbitrary_sectional_lower_bound
+    obtain ⟨T, hcard, hT, hnet⟩ := RiemannianCovering.exists_closedBall_net_of_arbitrary_sectional_lower_bound
       (g i) (hmetric i) (p i) hR hε (hsec (8 * R) (by positivity) i)
     refine ⟨T, hcard, fun y hy => hT hy, fun x hx => ?_⟩
     obtain ⟨y, hy, hxy⟩ := hnet x hx
@@ -61,4 +60,4 @@ theorem exists_pointed_limit_of_ballwise_sectional_lower_bounds
       (hconv.arbitrarily_short_curves hcurves),
     hconv.exists_metric_segment_of_source_curves hcurves⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction

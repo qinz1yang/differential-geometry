@@ -19,8 +19,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -28,8 +28,8 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 theorem inwardMinimizingDirections_eq_finiteMinimizingDirectionsTo
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) (n q : M) :
-    DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections g hEnorm n q =
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (n q : M) :
+    DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections g hEnorm n q =
       finiteMinimizingDirectionsTo g {n} q := by
   ext v
   rw [mem_inwardMinimizingDirections_iff_expMap]

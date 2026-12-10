@@ -14,10 +14,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Manifold Set Topology
-open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -252,14 +251,14 @@ private noncomputable def modelDilation (lam : ℝ) (hlam : 0 < lam) :
     PartialDiffeomorph ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod (𝓡∂ 1))
       ModelSpace ModelSpace ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.prod
-    (DifferentialGeometry.PartialDiffeomorph.refl (I := 𝓡 2) SphereTwo)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := 𝓡 2) SphereTwo)
     (halfLineDilation lam hlam)
 
 private theorem modelDilation_source (lam : ℝ) (hlam : 0 < lam) :
     (modelDilation lam hlam).source = univ := by
-  change (DifferentialGeometry.PartialDiffeomorph.refl (I := 𝓡 2) SphereTwo).source ×ˢ
+  change (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := 𝓡 2) SphereTwo).source ×ˢ
     (halfLineDilation lam hlam).source = univ
-  rw [show (DifferentialGeometry.PartialDiffeomorph.refl (I := 𝓡 2) SphereTwo).source = univ
+  rw [show (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := 𝓡 2) SphereTwo).source = univ
       from rfl,
     show (halfLineDilation lam hlam).source = univ from rfl]
   ext x
@@ -267,9 +266,9 @@ private theorem modelDilation_source (lam : ℝ) (hlam : 0 < lam) :
 
 private theorem modelDilation_target (lam : ℝ) (hlam : 0 < lam) :
     (modelDilation lam hlam).target = univ := by
-  change (DifferentialGeometry.PartialDiffeomorph.refl (I := 𝓡 2) SphereTwo).target ×ˢ
+  change (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := 𝓡 2) SphereTwo).target ×ˢ
     (halfLineDilation lam hlam).target = univ
-  rw [show (DifferentialGeometry.PartialDiffeomorph.refl (I := 𝓡 2) SphereTwo).target = univ
+  rw [show (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := 𝓡 2) SphereTwo).target = univ
       from rfl,
     show (halfLineDilation lam hlam).target = univ from rfl]
   ext x
@@ -437,4 +436,4 @@ theorem not_boundaryCollarStraighteningWithBoundedSupport :
   rintro ⟨C, hC, h⟩
   exact not_boundaryCollarStraightening_sphereTwoHalfSpace C hC h
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold

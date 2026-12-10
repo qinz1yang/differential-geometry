@@ -13,21 +13,21 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem initial_volume_eq {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+theorem initial_volume_eq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
     (A : InitialIdentification P g H) :
-    riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier (H.initialMetric 0) univ =
-      riemannianVolumeMeasure ThreeModel P.Carrier g univ := by
-  have hp : IsLocalDiffeomorph ThreeModel ThreeModel ∞ A.map := A.map.isLocalDiffeomorph
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage 0).Carrier (H.initialMetric 0) univ =
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g univ := by
+  have hp : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ A.map := A.map.isLocalDiffeomorph
   have hpull : localPullMetric (H.initialMetric 0) A.map hp = g := by
     refine SmoothRiemannianMetric.ext_inner fun x v w => ?_
     rw [localPullMetric_inner]
@@ -77,7 +77,7 @@ theorem observed_history_scalar_lower {F : DifferentialGeometry.RicciFlow.Surger
     rw [hj] at hact
     subst hact
     have e : H.stageMetric i.castSucc = (H.event i).incoming.flow.metric := by
-      unfold ObservedHistory.stageMetric
+      unfold EventData.ObservedHistory.stageMetric
       rw [Fin.lastCases_castSucc]
     have h3 := this x
     rw [e] at h3
@@ -92,7 +92,7 @@ theorem observed_history_scalar_lower {F : DifferentialGeometry.RicciFlow.Surger
     generalize hj : H.activeStage ⟨t, ht0, htb⟩ = j at this
     rw [hj] at hact
     subst hact
-    have e := ObservedHistory.stageMetric_last_of_lt (H := H) (h := hlt) t
+    have e := EventData.ObservedHistory.stageMetric_last_of_lt (H := H) (h := hlt) t
     have := this x
     rw [e] at this
     exact this
@@ -101,16 +101,16 @@ theorem normalized_volume_bounded_of_eventBound {F : DifferentialGeometry.RicciF
     (Hp : AnalyticSurgeryProfile F δ)
     (hB : ∀ n (i : Fin (F.tower.history n).eventCount),
       ∃ K : Set ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen, IsCompact K ∧
-        riemannianVolumeMeasure ThreeModel ((F.tower.history n).toHistory.stage i.succ).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F.tower.history n).toHistory.stage i.succ).Carrier
             ((F.tower.history n).toHistory.event i).outputMetric univ ≤
-          riemannianVolumeMeasure ThreeModel
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
             ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen
             ((F.tower.history n).toHistory.event i).terminal.metric K) :
     ∃ V : ℝ, 0 < V ∧ ∀ s : RegularSlice F.observation, 1 ≤ s.time →
       normalizedTotalVolume s ≤ ENNReal.ofReal V := by
   set c := Hp.scalarShift with hcdef
   have hc : 0 < c := Hp.scalarShift_pos
-  set V0 := (riemannianVolumeMeasure ThreeModel P.Carrier g univ).toReal with hV0
+  set V0 := (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g univ).toReal with hV0
   set V : ℝ := V0 / c ^ (3 / 2 : ℝ) * (1 + c) ^ (3 / 2 : ℝ) + 1 with hVdef
   have hV0nn : 0 ≤ V0 := ENNReal.toReal_nonneg
   have hVnn : 0 ≤ V0 / c ^ (3 / 2 : ℝ) * (1 + c) ^ (3 / 2 : ℝ) := by positivity
@@ -126,19 +126,19 @@ theorem normalized_volume_bounded_of_eventBound {F : DifferentialGeometry.RicciF
     intro x hx
     rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hx]
     norm_num
-  have hvol0 : (riemannianVolumeMeasure ThreeModel (s.history.stage 0).Carrier
+  have hvol0 : (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s.history.stage 0).Carrier
       (s.history.initialMetric 0) univ).toReal = V0 := by
     rw [initial_volume_eq s.initial]
   have hmet : s.metric = (s.history.finalSlab hlt).flow.metric s.time :=
-    ObservedHistory.stageMetric_last_of_lt (H := s.history) (h := hlt) s.time
+    EventData.ObservedHistory.stageMetric_last_of_lt (H := s.history) (h := hlt) s.time
   have hvolS : sliceTotalVolume s =
-      riemannianVolumeMeasure ThreeModel (s.history.stage (Fin.last s.history.eventCount)).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (s.history.stage (Fin.last s.history.eventCount)).Carrier
         ((s.history.finalSlab hlt).flow.metric s.time) univ := by
     unfold sliceTotalVolume
     rw [hmet]
   have hfin : sliceTotalVolume s ≠ ⊤ := by
     unfold sliceTotalVolume
-    exact (riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := ThreeModel)
+    exact (riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := s.stage.Carrier) _).measure_univ_lt_top.ne
   have ht : 0 < s.time := s.positive
   have hb1 : (sliceTotalVolume s).toReal ≤ V0 / c ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ) := by

@@ -87,7 +87,7 @@ theorem addHaar_image_eq_zero_of_fderiv_eq_zero [FiniteDimensional ℝ F]
     (hf : ∀ x ∈ s, ContDiffAt ℝ 2 f x)
     (hz : ∀ x ∈ s, fderiv ℝ f x = 0)
     (hd : dimH s / 2 < Module.finrank ℝ F) : μ (f '' s) = 0 :=
-  DifferentialGeometry.MeasureTheory.addHaar_eq_zero_of_dimH_lt μ
+  DifferentialGeometry.Analysis.Integration.Measure.addHaar_eq_zero_of_dimH_lt μ
     ((dimH_image_le_of_fderiv_eq_zero hf hz).trans_lt hd)
 
 theorem addHaar_image_eq_zero_of_fderiv_eq_zero_of_finrank_lt

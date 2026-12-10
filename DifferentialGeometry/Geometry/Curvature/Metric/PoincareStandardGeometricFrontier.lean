@@ -72,9 +72,9 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeModel ThreeSpace)
+open DifferentialGeometry.Topology.Manifold.Background (ThreeModel)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace)
 
 universe u v
 
@@ -86,11 +86,11 @@ theorem constantPositiveSectionalCurvatureMetric_pullback
     (g : SmoothRiemannianMetric ThreeModel N)
     (hg : constantPositiveSectionalCurvatureMetric g)
     (Φ : Diffeomorph ThreeModel ThreeModel M N ∞) :
-    constantPositiveSectionalCurvatureMetric (Diffeomorph.pullbackMetric g Φ) := by
+    constantPositiveSectionalCurvatureMetric (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ) := by
   obtain ⟨κ, hκ, hsec⟩ := (constantPositiveSectionalCurvatureMetric_iff g).1 hg
   apply (constantPositiveSectionalCurvatureMetric_iff _).2
   refine ⟨κ, hκ, fun x v w hLI => ?_⟩
-  rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_pullback
+  rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_pullback
     (I := ThreeModel) (g := g) (Φ := Φ) (x := x) (v := v) (w := w)]
   refine hsec (Φ x) _ _ ?_
   let e := Φ.mfderivToContinuousLinearEquiv (by decide : (∞ : WithTop ℕ∞) ≠ 0) x
@@ -146,7 +146,7 @@ theorem admitsConstantPositiveSectionalCurvature_of_diffeomorph
     (h : admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := N.Carrier)) :
     admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) :=
   h.elim fun g hg =>
-    ⟨Diffeomorph.pullbackMetric g e,
+    ⟨DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g e,
       constantPositiveSectionalCurvatureMetric_pullback g hg e⟩
 
 theorem admitsConstantPositiveSectionalCurvature_component_of_orientedDiffeomorph
@@ -197,11 +197,11 @@ theorem admitsConstantPositiveSectionalCurvature_of_diffeomorph_sphereThree
     (e : Diffeomorph ThreeModel ThreeModel M.Carrier
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞) :
     admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) :=
-  ⟨Diffeomorph.pullbackMetric
+  ⟨DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) e,
     constantPositiveSectionalCurvatureMetric_pullback
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
-      constantPositiveSectionalCurvatureMetric_roundMetric_sphereThree e⟩
+      DifferentialGeometry.Geometry.Metric.Sphere.Round.constantPositiveSectionalCurvatureMetric_roundMetric_sphereThree e⟩
 
 theorem admitsConstantPositiveSectionalCurvature_standardThreeSphereLift :
     admitsConstantPositiveSectionalCurvature (I := ThreeModel)

@@ -8,9 +8,8 @@ public section
 noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Operator
 open scoped EuclideanSpace
 
@@ -74,7 +73,7 @@ theorem cylindricalChart.not_mem_region_of_ricci_lower_bound [BoundarylessManifo
     (hRic : ∀ v : TangentSpace J x, κ * g.inner x v v ≤ ricciTensor g x v v)
     (hκ : 5772 * C.scale * ε < κ) : x ∉ C.region U := by
   rintro ⟨y, ⟨z, hz, rfl⟩, rfl⟩
-  let G := Diffeomorph.pullbackMetricCross
+  let G := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart
   obtain ⟨v, hunit, hupper⟩ :=
     exists_unit_ricciTensor_bound_of_small_metric_derivatives_on_restricted_roundCylinder

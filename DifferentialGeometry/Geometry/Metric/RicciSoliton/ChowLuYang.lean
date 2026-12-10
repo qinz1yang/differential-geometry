@@ -194,7 +194,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
     have hweightedR :=
       gradientRicciSoliton_weightedLaplacian_scalar (I := I) h.2.1 x₀
     have hweightedR' : weightedLaplacian (I := I) g f R x₀ =
-        R x₀ - 2 * Tensor0SBundle.normSq0S (I := I) g x₀ 2
+        R x₀ - 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x₀ 2
           (metricRicciAt (I := I) (M := M) g x₀) := by
       have hR : R = (⟨fun b : M => metricScalarAt (I := I) g b,
           metricScalar_smooth (I := I) (M := M) g⟩ : C^∞⟮I, M; Real⟯) := rfl
@@ -204,9 +204,9 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       normalizedGradientRicciSoliton_weightedLaplacian_reciprocalPotentialBarrier_ge
         (I := I) h hfpos x₀ hx₀large
     change B x₀ ≤ weightedLaplacian (I := I) g f B x₀ at hweightedB
-    have hric : 0 ≤ Tensor0SBundle.normSq0S (I := I) g x₀ 2
+    have hric : 0 ≤ DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x₀ 2
         (metricRicciAt (I := I) (M := M) g x₀) :=
-      Tensor0SBundle.normSq0S_nonneg (I := I) g x₀ 2 _
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg (I := I) g x₀ 2 _
     have hweightedΦle : weightedLaplacian (I := I) g f Φ x₀ ≤ Φ x₀ := by
       change weightedLaplacian (I := I) g f (R + (-c) • B) x₀ ≤
         R x₀ + -c * B x₀

@@ -10,7 +10,6 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
 open Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
@@ -25,12 +24,12 @@ section Basic
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 def IsLMinimizingVector
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real) : Prop :=
   (Z, tau) ∈ lExpPosDom S D T x ∧
     lLength S T (fun r : Real => lExp S D T x Z r) 0 tau =
@@ -39,20 +38,20 @@ def IsLMinimizingVector
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 def lMinDomain
-    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : M) :
     Set (E × Real) :=
   {p | IsLMinimizingVector S D T x p.1 p.2}
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem mem_lMinDomain
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real) :
     (Z, tau) ∈ lMinDomain S D T x ↔ IsLMinimizingVector S D T x Z tau :=
   Iff.rfl
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lMinDomain_pos
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real)
     (h : (Z, tau) ∈ lMinDomain S D T x) : 0 < tau :=
   ((mem_lExpPosDom S T x Z tau).1
@@ -64,10 +63,10 @@ section Compact
 
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lMinimizingVector
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 tau : Real) (htau : 0 < tau)
     (htime : Icc t0 t1 ⊆ D.carrier)
     (hback : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
@@ -104,7 +103,7 @@ theorem exists_lMinimizingVector
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lMinDomain_down
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) {sigma tau : Real}
     (hmin : (Z, tau) ∈ lMinDomain S D T x)
     (hsigma : 0 < sigma) (hle : sigma ≤ tau) :
@@ -178,7 +177,7 @@ theorem lMinDomain_down
         (Real.sqrt tau) hsqrtTau.le htimeTau hbackTau x
         (gamma (Real.sqrt tau)) delta hdelta
         (hd0.trans (by simp only [gamma, lRegularizedCurve_zero])) hdt hregTau
-    have hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
+    have hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
       hS.smoothMetric
     have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
     have hminSigma := lRegularized_prefix_min (I := I) S hMet hSc T 0
@@ -242,7 +241,7 @@ theorem lMinDomain_down
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lMinFiber_ord
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) :
     Set.OrdConnected {tau : Real | (Z, tau) ∈ lMinDomain S D T x} := by
   rw [Set.ordConnected_iff]

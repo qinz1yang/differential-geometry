@@ -19,11 +19,11 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo
 
 universe u uE uH
 
@@ -40,7 +40,7 @@ theorem exists_smooth_curvature_nonneg_of_finite_metric_dim_two [ConnectedSpace 
     ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 := by
   have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   obtain ⟨gSeq, B, ε, gRef, Λ, hRm, -, hεlim, hsecε, hΛ, hbil, -⟩ :=
-    exists_smooth_approximants_of_sectional_nonneg g hn hsec
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.exists_smooth_approximants_of_sectional_nonneg g hn hsec
   obtain ⟨d₀, v₀, hv₀, huni⟩ := exists_uniform_diam_volume_of_bilipschitz (I := I) gRef hΛ
   have hdiam : ∀ k (x y : M), riemannianEDistOf (gSeq k) x y ≤ ENNReal.ofReal d₀ :=
     fun k => (huni (gSeq k) (hbil k)).1
@@ -51,7 +51,7 @@ theorem exists_smooth_curvature_nonneg_of_finite_metric_dim_two [ConnectedSpace 
   set Bs : ℝ := Real.sqrt (2 * B ^ 2 + 1) with hBs
   have hBpos : 0 < Bs := Real.sqrt_pos.mpr (by positivity)
   have hcurv : ∀ k t, t ∈ Icc 0 T → ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S ((F k).S.metric t) x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S ((F k).S.metric t) x 4
         (metricRm04 ((F k).S.metric t) x)) ≤ Bs := fun k t ht => (hF k t ht).1
   have hhalf : T / 2 ∈ Icc 0 T := ⟨by linarith, by linarith⟩
   obtain ⟨hcomplete, -, ⟨hgeom⟩, ⟨hinj⟩⟩ :=
@@ -76,10 +76,10 @@ theorem exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two [ConnectedSpac
   · exact Or.inl ⟨h, hflat⟩
   · exact Or.inr hpos
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry
 
 end DifferentialGeometry.RicciFlow

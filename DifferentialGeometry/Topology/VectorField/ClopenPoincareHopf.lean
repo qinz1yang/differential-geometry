@@ -39,7 +39,7 @@ theorem interiorIndexSumOn_eq_eulerChar_of_isClopen
         contMDiffOn_toFun := f₀.contMDiffOn.of_le (by simp)
         contMDiffOn_invFun := f₀.symm.contMDiffOn.of_le (by simp) }
     let W := _root_.VectorField.mpullback I I f V
-    have hWval (x : U) : W x = V x.val := DifferentialGeometry.Manifold.mpullback_openSubtype I U hU V x
+    have hWval (x : U) : W x = V x.val := DifferentialGeometry.Topology.VectorField.mpullback_openSubtype I U hU V x
     have hW : ContMDiff I I.tangent ∞ (fun x => (⟨x, W x⟩ : TangentBundle I U)) := by
       intro x
       exact contMDiffAt_mpullback_partialDiffeomorph f₀ (by simp) (by trivial) (hV x.val)

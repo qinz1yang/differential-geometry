@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityCon
 
 noncomputable section
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 open Set MeasureTheory
 open scoped Manifold ContDiff _root_.Topology
@@ -45,7 +45,7 @@ theorem aestronglyMeasurable_integral_riemannianVolumeMeasure_of_continuous_char
     (μ : Measure T) {f : T × M → V}
     (hgram : ∀ (alpha : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn (fun z : T × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g z.1) alpha z.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g z.1) alpha z.2 i j)
         (univ ×ˢ (trivializationAt E (TangentSpace I) alpha).baseSet))
     (hf : AEStronglyMeasurable f
       (μ.prod (riemannianVolumeMeasure (I := I) (M := M) q))) :
@@ -81,4 +81,4 @@ theorem integrable_integral_riemannianVolumeMeasure_of_integral_norm_le
   exact ⟨hB.mono' (aestronglyMeasurable_integral_riemannianVolumeMeasure q g μ hf) hnorm,
     norm_integral_le_of_norm_le hB hnorm⟩
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

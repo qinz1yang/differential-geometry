@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem le_preparedSpatialHorizon_ceil (t : ℝ) :
     t ≤ preparedSpatialHorizon (Nat.ceil t + 1) := by
@@ -114,7 +114,7 @@ theorem exists_block {u : ℝ} (hu : 0 < u) :
     rw [hk]
     exact lt_of_not_ge hmin
 
-theorem chainState_compat (S : PreparedSpatialChain pBase C P g) {M : ℕ} {t : ℝ}
+theorem chainState_compat (S : History.PreparedSpatialChain pBase C P g) {M : ℕ} {t : ℝ}
     (ht : t ≤ preparedSpatialHorizon M) (k : ℕ) :
     (S.state (M + k)).parameters.delta t = (S.state M).parameters.delta t ∧
       (S.state (M + k)).parameters.neckRadius t = (S.state M).parameters.neckRadius t := by
@@ -126,7 +126,7 @@ theorem chainState_compat (S : PreparedSpatialChain pBase C P g) {M : ℕ} {t : 
     have hp := (S.successor (M + k)).parameters_past t hle
     exact ⟨hp.1.trans ih.1, hp.2.1.trans ih.2⟩
 
-theorem chainDiagonal_eq_state (S : PreparedSpatialChain pBase C P g) {M : ℕ} {t : ℝ}
+theorem chainDiagonal_eq_state (S : History.PreparedSpatialChain pBase C P g) {M : ℕ} {t : ℝ}
     (ht : t ≤ preparedSpatialHorizon M) :
     (chainDiagonal S).delta t = (S.state M).parameters.delta t ∧
       (chainDiagonal S).neckRadius t = (S.state M).parameters.neckRadius t := by
@@ -140,7 +140,7 @@ theorem chainDiagonal_eq_state (S : PreparedSpatialChain pBase C P g) {M : ℕ} 
     rw [hk]
     exact chainState_compat S ht k
 
-theorem chainDiagonal_block (S : PreparedSpatialChain pBase C P g) (j : ℕ) {u : ℝ}
+theorem chainDiagonal_block (S : History.PreparedSpatialChain pBase C P g) (j : ℕ) {u : ℝ}
     (hlo : preparedSpatialHorizon j < u) (hhi : u ≤ preparedSpatialHorizon (j + 1)) :
     (chainDiagonal S).delta u = S.accuracy j ∧
       (chainDiagonal S).neckRadius u ≤ (S.state j).radius ∧
@@ -173,7 +173,7 @@ theorem chainDiagonal_block (S : PreparedSpatialChain pBase C P g) (j : ℕ) {u 
     rw [(S.state (j + 1)).radius_after _ (le_max_right _ _)] at hanti
     exact hanti
 
-theorem chainDiagonal_haccuracy (S : PreparedSpatialChain pBase C P g)
+theorem chainDiagonal_haccuracy (S : History.PreparedSpatialChain pBase C P g)
     (hS : ∀ j : ℕ, S.accuracy j * (S.state j).radius * ((3 : ℝ) ^ j + 1) ≤
       (S.state (j + 1)).radius) :
     ∀ u : ℝ, 0 ≤ u → (chainDiagonal S).delta u ^ 2 * (chainDiagonal S).neckRadius u <
@@ -282,7 +282,7 @@ theorem haccuracy_of_scrsPlus {pB : CutoffParameters} {Γ : ClosedBirthConstants
     hacc_of_chainDiagonal T.toChain q₀ hdiag
       (chainDiagonal_haccuracy T.toChain (chain_scale_of_tower T hcap))⟩
 
-theorem exists_tower_q0_haccuracy (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_tower_q0_haccuracy (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ εS : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εS Γ) ∧
     ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve δ₀ : ℝ),
       0 < δ₀ →

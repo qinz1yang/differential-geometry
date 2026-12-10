@@ -9,16 +9,8 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Energy
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -38,7 +30,7 @@ def HasEnergyLadderAbsorptionConstantsBackground (g g_bg : SmoothRiemannianMetri
     (∃ C4 Kr25 Kr15 K4 : ℝ,
       HasGalerkinEnergyFiveBoundBackground (I := I) (M := M) g g_bg C4 Kr25 Kr15 K4 ∧
         C4 * K4 ≤ A ∧ Kr25 + Kr15 ≤ B) ∧
-    ∃ κ : ℝ, HasDeTurckRemainderAllOrderLadderBoundBackground (I := I) (M := M) g g_bg κ ∧ κ ≤ A
+    ∃ κ : ℝ, Energy.HasDeTurckRemainderAllOrderLadderBoundBackground (I := I) (M := M) g g_bg κ ∧ κ ≤ A
 
 theorem exists_energy_ladder_absorption_constants_background (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
@@ -49,7 +41,7 @@ theorem exists_energy_ladder_absorption_constants_background (hDim : Module.finr
     exists_galerkin_energy_four_bound_parameters_background (I := I) (M := M) hDim g g_bg
   obtain ⟨C4, Kr25, Kr15, K4, h4⟩ :=
     exists_galerkin_energy_five_bound_parameters_background (I := I) (M := M) hDim g g_bg
-  obtain ⟨κ, hκ⟩ := exists_deTurck_remainder_all_order_ladder_bound_parameters_background (I := I) (M := M) hDim g g_bg
+  obtain ⟨κ, hκ⟩ := Energy.exists_deTurck_remainder_all_order_ladder_bound_parameters_background (I := I) (M := M) hDim g g_bg
   let A : ℝ := C2 * K2 + C3 * K3 + C4 * K4 + κ
   let B : ℝ := (Kr23 + Kr13) + (Kr24 + Kr14) + (Kr25 + Kr15)
   have hC2K2 : 0 ≤ C2 * K2 := mul_nonneg h2.1 h2.2.2.2.1
@@ -78,6 +70,6 @@ theorem exists_energy_ladder_absorption_constants_background (hDim : Module.finr
     ⟨C4, Kr25, Kr15, K4, h4, hA4le, hB5le⟩,
     ⟨κ, hκ, hκle⟩⟩
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Energy
 
 end

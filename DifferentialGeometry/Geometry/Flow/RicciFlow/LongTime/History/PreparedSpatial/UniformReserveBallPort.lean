@@ -10,7 +10,6 @@ public section
 
 section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section
@@ -19,12 +18,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 theorem PreparedSpatialStepRetention.oldNative_hasCanonicalWindows
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext d eta εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
@@ -33,10 +32,10 @@ theorem PreparedSpatialStepRetention.oldNative_hasCanonicalWindows
   exact W.oldNative_class.2.2.2.2.2.1
 
 theorem exists_old_native_cap_scalar_quality
-    (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
+    (Dstar : ℝ) (hDstar : DifferentialGeometry.Geometry.Neck.transitionEnd < Dstar) :
     ∃ εcap : ℝ, 0 < εcap ∧
-    ∀ {pBase : CutoffParameters} {C : ClosedBirthConstants}
-      {P : OrientedThreeStage.{u}} {g : P.Metric}
+    ∀ {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+      {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
       {E B Bnext d eta εcut Dcut : ℝ} {mcut : ℕ}
       {L : PreparedSpatialState pBase C P g E B}
       {R : PreparedSpatialState pBase C P g B Bnext}
@@ -64,8 +63,8 @@ theorem exists_old_native_cap_scalar_quality
     ((W.oldNativeRecords i).static b) (W.oldNative_hasCanonicalWindows i b) z
 
 theorem PreparedSpatialStepRetention.static_scale_gt_sixteen_own_threshold_of_class_bound
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {E B Bnext d eta εcut Dcut : ℝ} {mcut : ℕ}
     {L : PreparedSpatialState pBase C P g E B}
     {R : PreparedSpatialState pBase C P g B Bnext}
@@ -84,9 +83,9 @@ theorem PreparedSpatialStepRetention.static_scale_gt_sixteen_own_threshold_of_cl
   exact hbound.trans_lt
     (W.oldNative_class.inv_two_mul_sq_lt_static_scale L.prepared.recenter_bound i b)
 
-theorem PreparedSpatialState.exists_pinching_for_old_native_extensions
-    {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {E B : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatialState.exists_pinching_for_old_native_extensions
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {E B : ℝ}
     (L : PreparedSpatialState pBase C P g E B) :
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
     ∀ {Bnext d eta εcut Dcut : ℝ} {mcut : ℕ}
@@ -102,11 +101,10 @@ theorem PreparedSpatialState.exists_pinching_for_old_native_extensions
   intro Bnext d eta εcut Dcut mcut R W
   exact hpinch W.oldNative W.oldNativeInitial W.oldNativeParameters W.oldNativeRecords
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 end
 end
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section
@@ -115,13 +113,13 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 theorem exists_same_native_reserve_ball_control_of_retained_class_quality
-    (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
+    (Dstar : ℝ) (hDstar : DifferentialGeometry.Geometry.Neck.transitionEnd < Dstar) :
     ∃ εcap : ℝ, 0 < εcap ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (C : ClosedBirthConstants),
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (C : Surgery.ClosedBirthConstants),
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
     ∃ cMax : ℝ, 0 < cMax ∧
     ∀ {pBase : CutoffParameters}
@@ -232,4 +230,4 @@ theorem exists_same_native_reserve_ball_control_of_retained_class_quality
     t htop hlast y hRle hback hgradScale htimeScale hpinchScale
     (fun i _ b' => W.static_scale_gt_sixteen_own_threshold_of_class_bound hclassScale i b')
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

@@ -9,6 +9,8 @@ public import DifferentialGeometry.Topology.Manifold.FiniteCollarDefiningFunctio
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -235,7 +237,7 @@ private theorem exists_precompact_model_collar
         (∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
           d.toFun p = D.cuspMap j (p.1, halfSpacePoint p.2.val hp)) ∧
         IsCompact B ∧ (d.neighborhood : Set H.Carrier) ⊆ B := by
-  obtain ⟨c, _, hc⟩ := CuspConvexity.exists_cusp_signed_collar H D j 1 zero_lt_one
+  obtain ⟨c, _, hc⟩ := Cusp.exists_cusp_signed_collar H D j 1 zero_lt_one
   let q := c.radius / 2
   have hq : 0 < q := half_pos c.radius_pos
   have hqc : q < c.radius := half_lt_self c.radius_pos
@@ -375,7 +377,7 @@ private theorem partialDiffeomorph_of_open_embedding
     (hemb.isEmbedding.injective (a₁ := ⟨x, hx⟩) (a₂ := ⟨y, hy⟩) hxy)
 
 section ActualCores
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} (C : PersistentHyperbolicCores F K) (ext : PersistentCuspExterior C)
   (t : ℝ) (ht : ext.start ≤ t)
 
@@ -487,7 +489,7 @@ private theorem mem_stage_union_images_iff
 end ActualCores
 
 section EventualTransport
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} (C : PersistentHyperbolicCores F K) (ext : PersistentCuspExterior C)
 
 theorem exists_eventual_signed_collar_transport (tmin : ℝ) :
@@ -648,7 +650,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 variable {C : PersistentHyperbolicCores F K}
@@ -701,7 +703,7 @@ private theorem compact_subset_model_ball
   exact hBR hy
 
 theorem PersistentHyperbolicCores.eventually_compact_subset_advertised_ball
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} (C : PersistentHyperbolicCores F K)
     (B : (i : Fin C.count) → Set (C.model i).Carrier)
     (hB : ∀ i, IsCompact (B i)) (tmin : ℝ) (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
@@ -896,7 +898,7 @@ universe u
 
 open scoped Classical in
 theorem PersistentCuspExterior.exists_eventual_collar_profiles
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} (C : PersistentHyperbolicCores F K) (ext : PersistentCuspExterior C) :
     ∃ d : (p : (i : Fin C.count) × Fin (ext.truncation i).count) →
         SmoothTwoSidedCollar torusModel (𝓡 3)

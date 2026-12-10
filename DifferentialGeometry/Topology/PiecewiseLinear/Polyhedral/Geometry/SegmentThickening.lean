@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.
 
 public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry
 
 open Set _root_.Geometry
 open scoped Pointwise
@@ -73,4 +73,4 @@ theorem exists_complex_segment_thickening (K : SimplicialComplex ℝ E)
     have hcard := (T.indep hs).card_le_card_of_subset_affineSpan hspan
     exact hcard.trans ((Finset.card_insert_le _ _).trans (by have := hd t ht; omega))
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry

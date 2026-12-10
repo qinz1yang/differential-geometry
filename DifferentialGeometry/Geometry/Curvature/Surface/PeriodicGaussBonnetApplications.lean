@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -28,7 +28,7 @@ theorem surfaceConnectionQ_const (B₀ : E →L[ℝ] E →L[ℝ] ℝ) (v₁ v₂
 theorem coefficientSectional_const_eq_zero (hE : Module.finrank ℝ E = 2)
     (B₀ : E →L[ℝ] E →L[ℝ] ℝ) (hsymm : ∀ u v, B₀ u v = B₀ v u)
     (hpos : ∀ v, v ≠ 0 → 0 < B₀ v v) (y u v : E) :
-    coefficientSectional (fun _ => B₀) y u v = 0 := by
+    Coordinates.MetricJet.coefficientSectional (fun _ => B₀) y u v = 0 := by
   let e := Module.finBasisOfFinrankEq ℝ E hE
   have hli : LinearIndependent ℝ ![e 0, e 1] := by
     have h := e.linearIndependent
@@ -36,7 +36,7 @@ theorem coefficientSectional_const_eq_zero (hE : Module.finrank ℝ E = 2)
     ext i
     fin_cases i <;> rfl
   have hb : ContDiff ℝ 2 (fun _ : E => B₀) := contDiff_const
-  have hflat : ∀ z, coefficientSectional (fun _ => B₀) z (e 0) (e 1) = 0 := by
+  have hflat : ∀ z, Coordinates.MetricJet.coefficientSectional (fun _ => B₀) z (e 0) (e 1) = 0 := by
     intro z
     have hid := coefficientSectional_mul_sqrt_eq_fderiv_sub hE hb (fun _ => hsymm)
       (fun _ => hpos) hli z
@@ -51,7 +51,7 @@ theorem coefficientSectional_const_eq_zero (hE : Module.finrank ℝ E = 2)
   exact coefficientSectional_eq_zero_of_periodic_of_nonneg hE hb (fun _ => hsymm)
     (fun _ => hpos) hli (fun _ => rfl) (fun _ => rfl) (fun z => (hflat z).ge) y u v
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface
 
 namespace Bundle.ContMDiffRiemannianMetric
 

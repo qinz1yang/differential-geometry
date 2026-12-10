@@ -15,7 +15,7 @@ open Filter Topology
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 
 open Set
 
@@ -75,4 +75,4 @@ noncomputable def positiveSide [Nonempty S] : Set X :=
 
 end TwoSidedCollar
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation

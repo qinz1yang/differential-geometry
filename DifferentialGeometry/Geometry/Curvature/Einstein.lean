@@ -10,7 +10,7 @@ public section
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated DifferentialGeometry.Geometry.Connection
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
@@ -51,22 +51,22 @@ theorem nablaRic_eq_smul_of_einstein
     metricScalar_smooth (I := I) (M := M) g
   have hf3 : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f3 := by
     exact contMDiff_const.mul hscalar
-  let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
+  let := TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) (s := 1)
-  let dScalarSec : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
+  let dScalarSec : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (n := (∞ : WithTop ℕ∞)) 1 :=
     DifferentialGeometry.Geometry.Operator.duSec (I := I) scalar hscalar
-  let df3 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
+  let df3 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (n := (∞ : WithTop ℕ∞)) 1 :=
-    tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 1)
       (fun _ : M => (1 / (Module.finrank ℝ E : ℝ) : Real)) contMDiff_const dScalarSec
-  let metricSec : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
+  let metricSec : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
-    metricTensorField (I := I) g
-  let smulSec : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
+    MetricCompatibility.Tensor.metricTensorField (I := I) g
+  let smulSec : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
-    tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
       f3 hf3 metricSec
   have hdf3 : ∀ y : M, ∀ v : TangentSpace I y,
@@ -103,16 +103,16 @@ theorem nablaRic_eq_smul_of_einstein
       f3 y * metricSec y
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (slots 0) (slots 1))
     simpa [Ric, smulSec, metricSec, f3, scalar, metricRicci_apply,
-      smul_eq_mul, metricTensorField_apply, DifferentialGeometry.Geometry.Curvature.vec2,
+      smul_eq_mul, MetricCompatibility.Tensor.metricTensorField_apply, DifferentialGeometry.Geometry.Curvature.vec2,
         div_eq_mul_inv,
       mul_assoc, mul_comm, mul_left_comm] using hEin_y
-  let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
+  let := TensorField.tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) (s := 2)
-  let := tensor0SBundleFiber (𝕜 := Real) (E := E) (H := H)
+  let := TensorField.tensor0SBundleFiber (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) (s := 2)
-  let := tensor0SBundle_vector (𝕜 := Real) (E := E) (H := H)
+  let := TensorField.tensor0SBundle_vector (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) (s := 2)
-  let := tensor0SBundle_smooth (𝕜 := Real) (E := E) (H := H)
+  let := TensorField.tensor0SBundle_smooth (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     (ContMDiffSection.exists_eq_at
@@ -123,7 +123,7 @@ theorem nablaRic_eq_smul_of_einstein
   let slots : Fin 2 -> TangentSpace I x := DifferentialGeometry.Geometry.Curvature.vec2 (I := I) B
     C
   have hreal :=
-    nabla_smul_metric (I := I) (M := M) cov g
+    MetricCompatibility.Tensor.nabla_smul_metric (I := I) (M := M) cov g
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g)
       f3 hf3 df3 hdf3
@@ -143,7 +143,7 @@ theorem nablaRic_eq_smul_of_einstein
           (E := TangentSpace I) (n := (∞ : WithTop ℕ∞)) (s := 1) (q := 2)
           df3 metricSec) x (Fin.cons (X x) slots)
           =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H)
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 2 cov X smulSec x slots := by
           exact happly
       _ =
@@ -165,8 +165,8 @@ theorem nablaRic_eq_smul_of_einstein
           DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) scalar x
             (fun _ : Fin 1 => A) * g.inner x B C := by
     change (Bundle.continuousMultilinearMap.productFun
-        (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 1 x (df3 x))
-        (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x (metricSec x)))
+        (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 1 x (df3 x))
+        (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x (metricSec x)))
         (Fin.cons (X x) slots) =
       (1 / (Module.finrank ℝ E : ℝ) : Real) *
         DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) scalar x
@@ -183,7 +183,7 @@ theorem nablaRic_eq_smul_of_einstein
       funext i
       fin_cases i <;> rfl
     rw [hleft, hright]
-    simp only [df3, tensor0SField_smulByFun_apply]
+    simp only [df3, TensorField.Coordinates.tensor0SField_smulByFun_apply]
     change ((1 / (Module.finrank ℝ E : ℝ) : Real) * dScalarSec x (fun _ : Fin 1 => A)) * metricSec x slots = _
     simp [dScalarSec, metricSec, slots, DifferentialGeometry.Geometry.Curvature.vec2, mul_assoc]
   calc
@@ -212,11 +212,11 @@ theorem dR_zero_nablaEin_of_card_ne_two
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (dScalar :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (hBianchi : ContractedBianchiAt (I := I) basis gInv nablaRic dScalar)
     (hEinNabla : ∀ A B C : TangentSpace I x,
       nablaRic (vec3 (I := I) A B C) =
@@ -225,14 +225,14 @@ theorem dR_zero_nablaEin_of_card_ne_two
     ∀ X : TangentSpace I x, dScalar (fun _ : Fin 1 => X) = 0 := by
   classical
   intro X
-  let α := cotangentToDual (I := I) dScalar
+  let α := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) dScalar
   have hcoord :
       dScalar (fun _ : Fin 1 => X) =
         ∑ i : Idx, basis.repr X i *
           dScalar (fun _ : Fin 1 => basis i) := by
     calc
       dScalar (fun _ : Fin 1 => X) = α X := by
-        simp [α, cotangentToDual_apply]
+        simp [α, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
       _ = α (∑ i : Idx, basis.repr X i • basis i) := by
         rw [basis.sum_repr]
       _ = ∑ i : Idx, basis.repr X i *
@@ -240,7 +240,7 @@ theorem dR_zero_nablaEin_of_card_ne_two
         rw [map_sum]
         apply Finset.sum_congr rfl
         intro i _hi
-        simp [α, cotangentToDual_apply, smul_eq_mul]
+        simp [α, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply, smul_eq_mul]
   have htrace :
       (∑ i : Idx, ∑ j : Idx,
         gInv i j * nablaRic (vec3 (I := I) (basis i) (basis j) X)) =
@@ -274,7 +274,7 @@ theorem dR_zero_nablaEin_of_card_ne_two
             congr 1
             apply Finset.sum_congr rfl
             intro i _hi
-            rw [basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv X i]
+            rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv X i]
             rw [Finset.sum_mul]
   have hhalf :
       (1 / 2 : Real) * dScalar (fun _ : Fin 1 => X) =
@@ -301,7 +301,7 @@ theorem dScalar_zero_of_einstein
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis (Fin (Module.finrank ℝ E)) Real (TangentSpace I x))
     (gInv : Fin (Module.finrank ℝ E) -> Fin (Module.finrank ℝ E) -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (hEin : ∀ y : M, ∀ v w : TangentSpace I y,
       metricRicciAt (I := I) (M := M) g y
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) =
@@ -327,9 +327,9 @@ theorem dScalar_zero_of_einstein
       2 cov Ric x
   let dScalar := DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) scalar x
   obtain ⟨nablaRm04, hsecond, hRmSymm, hRicTrace, hScalar⟩ :=
-    DifferentialGeometry.Geometry.Connection.exists_levi_civita_bianchi_trace_identities (I := I) (M := M) g basis gInv hinv
+    DifferentialGeometry.Geometry.Curvature.Metric.exists_levi_civita_bianchi_trace_identities (I := I) (M := M) g basis gInv hinv
   have hInv : ∀ i j : Fin (Module.finrank ℝ E), gInv i j = gInv j i :=
-    MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) (M := M) g x basis gInv hinv
   have hEinNabla : ∀ A B C : TangentSpace I x,
       nablaRic (DifferentialGeometry.Geometry.Curvature.vec3 (I := I) A B C) =
         (1 / (Module.finrank ℝ E : ℝ) : Real) * dScalar (fun _ : Fin 1 => A) * g.inner x B C := by
@@ -386,12 +386,12 @@ theorem metricScalar_eq_const_of_einstein
           (fun y : M => metricScalarAt (I := I) (M := M) g y) x
             (fun _ : Fin 1 => X) = 0 := by
       intro x X
-      obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
-      have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis hON
+      obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+      have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
       have hcard : Module.finrank ℝ E ≠ 2 := hn
       have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
       exact dScalar_zero_of_einstein (I := I) (M := M) g basis
-        DifferentialGeometry.Tensor0SBundle.identityInvMetric hinv hEin hcard X
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric hinv hEin hcard X
     exact metricScalar_const_of_dScalar_zero (I := I) (M := M) g hzero
 
 end Curvature

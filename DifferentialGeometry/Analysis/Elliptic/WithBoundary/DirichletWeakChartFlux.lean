@@ -10,11 +10,10 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -47,11 +46,11 @@ theorem ae_cutoff_gradient_flux_eq_density_ratio
     (hweak : ∀ i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i (fun z => H i (t, z))
       (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t)) Ω₀)
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η) :
-    let ρ := fun p : Z × EuStd => MetricExtension.densityOnEuclid (g p.1) α p.2
-    let σ := fun p : Z × EuStd => MetricExtension.densityOnEuclid q α p.2
+    let ρ := fun p : Z × EuStd => Elliptic.densityOnEuclid (g p.1) α p.2
+    let σ := fun p : Z × EuStd => Elliptic.densityOnEuclid q α p.2
     let r := fun p => ρ p / σ p
-    let A := fun i j (p : Z × EuStd) => MetricExtension.weightedInvGramOnEuclid (g p.1) α i j p.2
-    let c := fun i j (p : Z × EuStd) => σ p * MetricExtension.invGramOnEuclid (g p.1) α i j p.2
+    let A := fun i j (p : Z × EuStd) => Elliptic.weightedInvGramOnEuclid (g p.1) α i j p.2
+    let c := fun i j (p : Z × EuStd) => σ p * Elliptic.invGramOnEuclid (g p.1) α i j p.2
     ∀ j, ∀ᵐ t ∂μ, ∀ᵐ z ∂volume.restrict Ω₀,
       (∑ i, (η z / r (t, z)) * A i j (t, z) * H i (t, z)) =
         (∑ i, c i j (t, z) * dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s i (v t) z) -
@@ -63,7 +62,7 @@ theorem ae_cutoff_gradient_flux_eq_density_ratio
   filter_upwards [h] with t ht
   filter_upwards [ht, ae_restrict_mem hΩ₀.measurableSet] with z hz hzm
   have hcoeff (i) : A i j (t, z) / r (t, z) = c i j (t, z) :=
-    DifferentialGeometry.Analysis.Parabolic.Dirichlet.weightedInvGramOnEuclid_div_density_ratio
+    DifferentialGeometry.Analysis.Elliptic.WithBoundary.weightedInvGramOnEuclid_div_density_ratio
       q (g t) α i j z (hΩ₀s.trans (image_mono interior_subset) (subset_closure hzm))
   simpa only [hcoeff] using hz
 
@@ -84,11 +83,11 @@ theorem ae_cutoff_flux_eq_density_ratio
     (hweak : ∀ i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
       (fun z => K i (t, z)) (fun z => H (t, z)) Ω)
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) :
-    let ρ := fun p : Z × EuStd => MetricExtension.densityOnEuclid (g p.1) α p.2
-    let σ := fun p : Z × EuStd => MetricExtension.densityOnEuclid q α p.2
+    let ρ := fun p : Z × EuStd => Elliptic.densityOnEuclid (g p.1) α p.2
+    let σ := fun p : Z × EuStd => Elliptic.densityOnEuclid q α p.2
     let r := fun p => ρ p / σ p
-    let A := fun i j (p : Z × EuStd) => MetricExtension.weightedInvGramOnEuclid (g p.1) α i j p.2
-    let c := fun i j (p : Z × EuStd) => σ p * MetricExtension.invGramOnEuclid (g p.1) α i j p.2
+    let A := fun i j (p : Z × EuStd) => Elliptic.weightedInvGramOnEuclid (g p.1) α i j p.2
+    let c := fun i j (p : Z × EuStd) => σ p * Elliptic.invGramOnEuclid (g p.1) α i j p.2
     ∀ j, ∀ᵐ t ∂μ, ∀ᵐ z ∂volume.restrict Ω,
       (∑ i, (η z / r (t, z)) * A i j (t, z) * K i (t, z)) =
         (∑ i, c i j (t, z) * dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t) z) -
@@ -103,7 +102,7 @@ theorem ae_cutoff_flux_eq_density_ratio
   filter_upwards [ae_all_iff.mpr hpartial] with t ht
   filter_upwards [ae_all_iff.mpr ht, ae_restrict_mem hΩ.measurableSet] with z hz hzm
   have hcoeff (i) : A i j (t, z) / r (t, z) = c i j (t, z) :=
-    DifferentialGeometry.Analysis.Parabolic.Dirichlet.weightedInvGramOnEuclid_div_density_ratio q (g t) α i j z
+    DifferentialGeometry.Analysis.Elliptic.WithBoundary.weightedInvGramOnEuclid_div_density_ratio q (g t) α i j z
       (hΩs.trans (image_mono interior_subset) (subset_closure hzm))
   rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
@@ -112,4 +111,4 @@ theorem ae_cutoff_flux_eq_density_ratio
   simp only [div_eq_mul_inv]
   ring
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

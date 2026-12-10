@@ -95,7 +95,7 @@ theorem exists_smooth_at_in_chart (h : M ≃ₜ N)
       exact (hceq (a y)).symm
   refine ⟨K, hK, hKU, g, hgout, hgx, hg, ?_⟩
   intro y hy hhy
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hhy
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hhy
   filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hy] with z hz
   exact hgout hz
 

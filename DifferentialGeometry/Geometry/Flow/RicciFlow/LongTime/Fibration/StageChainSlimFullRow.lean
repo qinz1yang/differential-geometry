@@ -11,21 +11,19 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
-  LocalChartAtlas.instMetricC
+attribute [local instance] Collapse.LocalChartAtlas.instMetricN Collapse.LocalChartAtlas.instChartedN
+  Collapse.LocalChartAtlas.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -39,11 +37,11 @@ namespace StageChainWithAdjustmentBound
 section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-  {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  {P : Collapse.LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem slim_loop_preimage_interior
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.slim_loop_preimage_interior
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hK : 5 ≤ K) (K₃ D₃ : SmoothCompactOneDomain C.slimBs)
     (hSD : C.slimPiece K₃.carrier = C.slimMap ⁻¹' D₃.carrier) (j : Fin D₃.l) :
     C.slimMap ⁻¹' range (D₃.loop j) ⊆ interior (C.slimPiece K₃.carrier) := by
@@ -54,8 +52,8 @@ theorem slim_loop_preimage_interior
   rw [D₃.carrier_eq]
   exact Or.inr (mem_iUnion.mpr ⟨j, hx⟩)
 
-theorem full_row
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+theorem _root_.DifferentialGeometry.Geometry.Collapse.StageChainWithAdjustmentBound.full_row
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) :
     ∃ K₃ D₃ : SmoothCompactOneDomain C.slimBs,
       D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
@@ -76,7 +74,7 @@ theorem full_row
       IsCompact (C.slimPiece K₃.carrier) ∧
       closure (interior (C.slimPiece K₃.carrier)) = C.slimPiece K₃.carrier ∧
       C.slimMap '' C.slimPiece K₃.carrier = D₃.carrier ∧
-      slimSlabCover P.toLocalChartAtlas ∩ (interior C.zeroUnion)ᶜ ⊆
+      Collapse.slimSlabCover P.toLocalChartAtlas ∩ (interior C.zeroUnion)ᶜ ⊆
         C.slimPiece K₃.carrier ∧
       C.slimPiece K₃.carrier ∩ frontier (interior C.zeroUnion)ᶜ ⊆
         Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece K₃.carrier :
@@ -85,9 +83,9 @@ theorem full_row
         C.slimMap ⁻¹' (K₃.carrier ∩ C.slimFacePoints) ∧
       C.slimPiece K₃.carrier ∩ frontier C.zeroUnion =
         ⋃ k ∈ {k : P.zero.finite_centres.toFinset |
-            (frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∩
+            (frontier (Collapse.zspDomain P.toLocalChartFamily P.zero k C.E) ∩
               C.slimPiece K₃.carrier).Nonempty},
-          frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∧
+          frontier (Collapse.zspDomain P.toLocalChartFamily P.zero k C.E) ∧
       frontier (C.slimPiece K₃.carrier) = C.slimMap ⁻¹' (D₃.carrier \
         Subtype.val '' interior (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs)) ∧
       (P.slim.centres = ∅ → C.slimPiece K₃.carrier = ∅) ∧
@@ -99,7 +97,7 @@ theorem full_row
             (D₃.arc k 0),
           Nonempty (WholeSurfaceIntervalProduct C.slimSubmersion (D₃.toRegularEmbeddedArc k) F₀))) ∧
       (∀ k : Fin D₃.m, ∀ y ∈ ({D₃.arc k 0, D₃.arc k 1} :
-          Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))),
+          Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))),
         (y ∈ C.slimFacePoints ∧
             y ∈ Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∧
             C.slimMap ⁻¹' {y} ⊆ C.slimPiece K₃.carrier ∩ frontier C.zeroUnion) ∨
@@ -146,9 +144,9 @@ end StageChainWithAdjustmentBound
 section Consumer
 
 theorem exists_slim_compact_domain_with_arcs_and_loops {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
-    {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    {P : Collapse.LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
-    (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
+    (C : Collapse.StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hK : 5 ≤ K) :
     ∃ K₃ D₃ : SmoothCompactOneDomain C.slimBs,
       D₃.carrier = K₃.carrier ∩ C.slimC3 ∧
@@ -166,7 +164,7 @@ theorem exists_slim_compact_domain_with_arcs_and_loops {oM : ManifoldOrientation
           (∀ z, C.slimMap (m z) = D₃.arc k z.2) ∧
           range m = C.slimMap ⁻¹' (D₃.arc k '' Icc 0 1))) ∧
       (∀ k : Fin D₃.m, ∀ y ∈ ({D₃.arc k 0, D₃.arc k 1} :
-          Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))),
+          Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : Collapse.GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))),
         C.slimMap ⁻¹' {y} ⊆ frontier (C.slimPiece K₃.carrier)) ∧
       (∀ j : Fin D₃.l, IsOpen (C.slimMap ⁻¹' range (D₃.loop j)) ∧
         IsCompact (C.slimMap ⁻¹' range (D₃.loop j)) ∧
@@ -200,4 +198,4 @@ theorem exists_slim_compact_domain_with_arcs_and_loops {oM : ManifoldOrientation
 
 end Consumer
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration

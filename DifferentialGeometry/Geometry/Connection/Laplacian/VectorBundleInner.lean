@@ -11,7 +11,6 @@ noncomputable section
 
 open Bundle CovariantDerivative
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators Topology InnerProductSpace
@@ -174,7 +173,7 @@ private theorem sum_abstractHessian_smoothOrthoFrame_eq_laplacian
           (smoothOrthoFrame (I := I) g x i x) =
       laplacian (I := I) (leviCivitaConnection (I := I) g) g f x := by
   classical
-  let D := (DifferentialGeometry.Tensor0SBundle.tangentMetricData
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData
     (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
@@ -224,7 +223,7 @@ theorem mvfderiv_inner_endomorphism_apply_of_cov_eq_zero
     (hv : cov v x = 0) :
     mvfderiv I (fun y ↦ inner Real (A y (v y)) (v y)) x X =
       inner Real
-        ((HomConnectionGen.homBundleCovariantDerivativeGen
+        ((HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov (fun y ↦ A y) x X) (v x))
         (v x) := by
   let Av : Cₛ^∞⟮I; F, V⟯ :=
@@ -232,10 +231,10 @@ theorem mvfderiv_inner_endomorphism_apply_of_cov_eq_zero
       ContMDiff.clm_bundle_apply (b := id) A.contMDiff v.contMDiff⟩
   have hinner := hcov.mvfderiv_inner_eq (x := x)
     (fun _ : M ↦ X) Av.mdifferentiableAt v.mdifferentiableAt
-  have happly := HomConnectionGen.homBundleCovariantDerivativeGen_apply
+  have happly := HomBundle.General.homBundleCovariantDerivativeGen_apply
     I M F V F V cov cov A v x X
   have happly' :
-      (HomConnectionGen.homBundleCovariantDerivativeGen
+      (HomBundle.General.homBundleCovariantDerivativeGen
         I M F V F V cov cov A x X) (v x) =
         cov Av x X - A x (cov v x X) := happly
   change

@@ -13,11 +13,11 @@ open scoped Topology
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 theorem isCoveringMap_fibre_finite_of_compact
     {X E : Type*} [TopologicalSpace X] [T1Space X]
@@ -132,7 +132,7 @@ noncomputable def fibreEquivFundamentalGroup
 theorem finite_pi1_of_uc
     {X : Type*} [TopologicalSpace X] [T1Space X] [Inhabited X]
     [LocallyPathConnectedSpace X]
-    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
+    [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace X]
     [CompactSpace (UniversalCover X)] :
     Finite (FundamentalGroup X (default : X)) := by
   let : Finite
@@ -145,10 +145,10 @@ theorem finite_pi1_of_uc
     (fibreEquivFundamentalGroup
       (UniversalCover.proj_isCoveringMap (X := X)) default e)
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 end

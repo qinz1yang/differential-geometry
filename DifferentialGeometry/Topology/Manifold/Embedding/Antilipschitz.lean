@@ -34,7 +34,7 @@ theorem exists_antilipschitzWith_of_smooth_embedding
   classical
   by_cases hM : Nonempty M
   · obtain ⟨r, U, hU, heU, hr, hleft⟩ :=
-      DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction_of_isCompact
+      DifferentialGeometry.Topology.Manifold.Embedding.exists_smooth_neighborhood_retraction_of_isCompact
         (I := modelWithCornersSelf ℝ E) he hemb hinj (K := Set.univ) isCompact_univ
     have heU' : ∀ x : M, e x ∈ U := fun x =>
       heU (Set.mem_image_of_mem e (Set.mem_univ x))

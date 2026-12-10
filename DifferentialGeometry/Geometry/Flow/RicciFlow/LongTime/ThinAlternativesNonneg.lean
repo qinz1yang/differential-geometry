@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff ENNReal
 
@@ -16,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 def hyperbolicOrThinOfNonnegative {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)
@@ -35,7 +34,7 @@ def hyperbolicOrThinOfClosedDichotomy {M : ConnectedClosedOrientedManifold.{u} 3
     (hclosed : (D.component i).model.boundary (D.component i).Carrier = ∅)
     (hthin : thin i ↔ ¬ SectionalBoundedBelow (metric i) 0)
     (hcoll : ¬ SectionalBoundedBelow (metric i) 0 →
-      ∀ p, volumeCollapsedAtCurvatureScale (metric i) w p) :
+      ∀ p, DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale (metric i) w p) :
     HyperbolicOrThin D metric thin K w i := by
   by_cases h : SectionalBoundedBelow (metric i) 0
   · exact .nonnegative (fun ht => (hthin.mp ht) h) hclosed h

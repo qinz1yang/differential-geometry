@@ -19,9 +19,9 @@ open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_switch_cases timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -125,27 +125,27 @@ theorem refl_eq_self_sph (i : Fin 3) {z : ℂ} (hz : z ∈ σ.reflChart i)
   · exact refl_two_eq_self_sph hs hw ((mem_reflChart_two_iff_sph hs).1 hz).1
 
 theorem isOpen_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hW : IsOpen W) (hWc : W ⊆ σ.reflChart i) :
-    IsOpen (HypFold.reflNbhd σ i W) := by
-  simpa [HypFold.reflNbhd] using
+    IsOpen (CompactFoldHypWalls.reflNbhd σ i W) := by
+  simpa [CompactFoldHypWalls.reflNbhd] using
     (DifferentialGeometry.Topology.isOpen_inter_preimage_of_involutive
       (continuousOn_refl_sph hs i)
       (fun z hz => refl_refl_sph hs i hz) hW hWc).1
 
 theorem refl_mapsTo_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) :
-    MapsTo (σ.refl i) (HypFold.reflNbhd σ i W) (HypFold.reflNbhd σ i W) := by
-  simpa [HypFold.reflNbhd] using
+    MapsTo (σ.refl i) (CompactFoldHypWalls.reflNbhd σ i W) (CompactFoldHypWalls.reflNbhd σ i W) := by
+  simpa [CompactFoldHypWalls.reflNbhd] using
     (DifferentialGeometry.Topology.mapsTo_inter_preimage_of_involutive
       (fun z hz => refl_refl_sph hs i hz) hWc)
 
 theorem mem_sphReflNbhd_of_wall (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) {z : ℂ}
-    (hzW : z ∈ W) (hw : σ.wallSide i z = 0) : z ∈ HypFold.reflNbhd σ i W := by
-  simpa [HypFold.reflNbhd] using
+    (hzW : z ∈ W) (hw : σ.wallSide i z = 0) : z ∈ CompactFoldHypWalls.reflNbhd σ i W := by
+  simpa [CompactFoldHypWalls.reflNbhd] using
     (DifferentialGeometry.Topology.mem_inter_preimage_of_fixed hzW
       (refl_eq_self_sph hs i (hWc hzW) hw))
 
 omit hs in
 theorem sphReflNbhd_subset_reflChart (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) :
-    HypFold.reflNbhd σ i W ⊆ σ.reflChart i := fun _ hz => hWc hz.1
+    CompactFoldHypWalls.reflNbhd σ i W ⊆ σ.reflChart i := fun _ hz => hWc hz.1
 
 omit hs in
 theorem sphCanon_eq_neg_tau {j : Fin 3} {z : ℂ} (h : σ.sphDist j z = 0) :
@@ -332,10 +332,10 @@ theorem discAngle_of_wallOne_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 
     (hw : σ.wallSide 1 z = 0) : discAngle z = σ.θ₃ := by
   have hpos := Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz)
   have h2 : 0 ≤ -(exp (-((σ.θ₃ : ℂ) * I)) * z).im := by
-    rw [← HypFold.wallSide_one_eq_neg_im]
+    rw [← CompactFoldHypShape.wallSide_one_eq_neg_im]
     exact ((mem_triangle_iff_sph hs).1 hz).2.1
   exact (discAngle_sector σ.θ₃_pos σ.θ₃_le hpos (im_nonneg_of_mem_sph hs hz) h2).2.2.2.2.2
-    (by rw [← HypFold.wallSide_one_eq_neg_im]; exact hw)
+    (by rw [← CompactFoldHypShape.wallSide_one_eq_neg_im]; exact hw)
 
 theorem im_rot_rotTwo_of_wallZero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0) :
     (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im = 0 := by
@@ -397,7 +397,7 @@ theorem sphBlendThree_lt_of_wallZero {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z
     (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (hw0 : σ.wallSide 0 z = 0) :
     σ.sphBlendThree w δ z < -w := by
   have hc := sphCanon_one_lt_of_wallZero hs hz h0 hw0
-  rw [sphBlendThree, HypFold.discAngle_of_wallZero hw0, mul_zero, zero_div, zero_sub]
+  rw [sphBlendThree, CompactFoldHypWalls.discAngle_of_wallZero hw0, mul_zero, zero_div, zero_sub]
   have := mul_pos (div_pos hw hδ) (sub_pos.2 hc)
   linarith
 
@@ -517,7 +517,7 @@ variable (σ) in
 def sphFoldChain (P : SphFoldParams) (z : ℂ) : ℂ :=
   if ‖σ.rotOne z‖ < P.germOne then σ.sphApexOne z
   else if ‖σ.rotTwo z‖ < P.germTwo then σ.sphApexTwo z
-  else if ‖z‖ < P.germOuter then compactOuterGerm σ.p₃ z
+  else if ‖z‖ < P.germOuter then DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z
   else if ‖σ.rotOne z‖ < P.cornerOne then
     σ.sphCornerOne P.blendOneStart P.blendOneEnd P.switchStart P.switchEnd z
   else if ‖σ.rotTwo z‖ < P.cornerTwo then
@@ -557,7 +557,7 @@ def sphWallSet (G : Set ℂ) (P : SphFoldParams) : Fin 3 → Set ℂ
 
 variable (σ) in
 def sphWallNbhd (G : Set ℂ) (P : SphFoldParams) (i : Fin 3) : Set ℂ :=
-  HypFold.reflNbhd σ i (σ.sphWallSet G P i)
+  CompactFoldHypWalls.reflNbhd σ i (σ.sphWallSet G P i)
 
 section Spherical
 
@@ -778,7 +778,7 @@ theorem sphFoldChain_refl_zero {P : SphFoldParams} (hg1 : P.germOne ≤ P.corner
   simp only [c2, ite_false]
   by_cases c3 : ‖z‖ < P.germOuter
   · simp only [c3, ite_true]
-    exact DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.hypOuterGerm_refl_zero z
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls.hypOuterGerm_refl_zero z
   simp only [c3, ite_false]
   by_cases c5 : ‖σ.rotTwo z‖ < P.cornerTwo
   · simp only [c5, ite_true]
@@ -796,7 +796,7 @@ theorem sphFoldChain_refl_one {P : SphFoldParams} (hg2 : P.germTwo ≤ P.cornerT
     σ.sphFoldChain P (σ.refl 1 z) = conj (σ.sphFoldChain P z) := by
   obtain ⟨⟨-, -, -, a4, a5, a6, a7, a8, a9⟩, ⟨-, -, -, -, b5, b6, b7, -, -⟩⟩ := hz
   have n1 : ‖σ.rotOne (σ.refl 1 z)‖ = ‖σ.rotOne z‖ := norm_rotOne_refl_one_sph hs z
-  have n0 : ‖σ.refl 1 z‖ = ‖z‖ := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_refl_one_sph z
+  have n0 : ‖σ.refl 1 z‖ = ‖z‖ := _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.norm_refl_one_sph z
   rw [n1] at b6
   have f2 : ¬ ‖σ.rotTwo z‖ < P.cornerTwo := not_lt.2 a5.le
   have f2' : ¬ ‖σ.rotTwo (σ.refl 1 z)‖ < P.cornerTwo := not_lt.2 b5.le
@@ -809,7 +809,7 @@ theorem sphFoldChain_refl_one {P : SphFoldParams} (hg2 : P.germTwo ≤ P.cornerT
   simp only [c1, ite_false]
   by_cases c3 : ‖z‖ < P.germOuter
   · simp only [c3, ite_true]
-    exact HypFold.hypOuterGerm_refl_one z
+    exact CompactFoldHypWalls.hypOuterGerm_refl_one z
   simp only [c3, ite_false]
   by_cases c4 : ‖σ.rotOne z‖ < P.cornerOne
   · simp only [c4, ite_true]
@@ -922,6 +922,6 @@ theorem ne_zero_of_mem_sphPreFoldNbhd {G : Set ℂ} {i : Fin 3} {z : ℂ}
 
 end Spherical
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

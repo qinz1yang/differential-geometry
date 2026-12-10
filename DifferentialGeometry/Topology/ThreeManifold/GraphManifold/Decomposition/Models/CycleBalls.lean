@@ -32,7 +32,7 @@ def cycleBallStereo : PartialDiffeomorph (𝓡 3) (𝓡 3)
       ⟨stereographicDiffeomorph cycleBallPole 0⟩)
 
 def cycleBallAmbient (b : Bool) : PartialDiffeomorph (𝓡 3) (𝓡 3)
-    (EuclideanSpace ℝ (Fin 3)) (NoCuts.carrier standardThreeSphereLift.{0}).Carrier ∞ :=
+    (EuclideanSpace ℝ (Fin 3)) (Geometrization.carrier standardThreeSphereLift.{0}).Carrier ∞ :=
   (cycleBallStereo.trans (if b then sphereAntipodalDiffeomorph.toPartialDiffeomorph else
     (Diffeomorph.refl (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞)
       |>.toPartialDiffeomorph)).trans standardThreeSphereLiftDiffeomorph.toPartialDiffeomorph
@@ -70,7 +70,7 @@ theorem cycleBallMap_bijective (b : Bool) (x : ClosedCell 3) :
   rw [cycleBallMap_eq] at hi
   exact ⟨hi, LinearMap.injective_iff_surjective.mp hi⟩
 
-def cycleBallPiece (b : Bool) : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
+def cycleBallPiece (b : Bool) : PieceEmbedding (Geometrization.carrier standardThreeSphereLift.{0}) where
   Piece := ClosedCell 3
   map x := cycleBallAmbient b x.val
   smooth := cycleBallMap_smooth b

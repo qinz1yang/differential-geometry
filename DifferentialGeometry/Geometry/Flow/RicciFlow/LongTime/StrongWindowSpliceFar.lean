@@ -14,38 +14,38 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
-theorem NormalizedNeck.scalar_normalized_eq {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k)
-    (x : neckBuffer δ) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck.scalar_normalized_eq {M : Type*} [TopologicalSpace M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ : ℝ} {k : ℕ} (N : Neck.StaticCap.NormalizedNeck h δ k)
+    (x : Neck.StaticCap.neckBuffer δ) :
     metricScalarAt N.normalizedMetric x = N.scale⁻¹ * metricScalarAt h (N.chart x) := by
   rw [N.normalizedMetric_eq_localPull, metricScalarAt_localPullMetric_scaleMetric]
 
-theorem IncomingBackwardNeckDeep.abs_scalar_ratio_sub_le {H : ObservedHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.IncomingBackwardNeckDeep.abs_scalar_ratio_sub_le {H : EventData.ObservedHistory.{u}}
     {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
-    {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
-    (D : IncomingBackwardNeckDeep H i neck r θ) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 2)
-    (hscale : neck.scale = (r ^ 2)⁻¹) (x : neckBuffer δ) (hx : x ∈ neckClosedTest δ) :
+    {neck : Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
+    (D : Surgery.Topology.IncomingBackwardNeckDeep H i neck r θ) (hk : 2 ≤ k) (hδ : δ ≤ 1 / 2)
+    (hscale : neck.scale = (r ^ 2)⁻¹) (x : Neck.StaticCap.neckBuffer δ) (hx : x ∈ Neck.StaticCap.neckClosedTest δ) :
     |metricScalarAt (H.event i).terminal.metric (neck.chart x) * r ^ 2 - 1| ≤
       3 * ((240 * 3 * δ + δ * (2 * (1 - 0))⁻¹) / (1 - δ)) := by
   obtain ⟨η, hηδ, hb⟩ := D.derivNorm_le
   have hθ : -θ ≤ 0 := by linarith [D.one_le_depth]
   have hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m (D.metric 0)
-      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0).restrictOpen (neckBuffer δ))
-      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0).restrictOpen (neckBuffer δ))
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).restrictOpen (Neck.StaticCap.neckBuffer δ))
+      ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).restrictOpen (Neck.StaticCap.neckBuffer δ))
         x ≤ η :=
     fun m hm => hb 0 ⟨hθ, le_rfl⟩ x hx m (hm.trans hk)
   have hη0 : 0 ≤ η := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
-  have h := abs_scalar_sub_le_of_cylFam_close (v := 0) (by norm_num) (neckBuffer δ)
+  have h := abs_scalar_sub_le_of_cylFam_close (v := 0) (by norm_num) (Neck.StaticCap.neckBuffer δ)
     (D.metric 0) x (by linarith) hsmall
   rw [D.terminal_metric, neck.scalar_normalized_eq, hscale, inv_inv] at h
   have hr : metricScalarAt (H.event i).terminal.metric (neck.chart x) * r ^ 2 - 1 =
@@ -62,26 +62,26 @@ theorem IncomingBackwardNeckDeep.abs_scalar_ratio_sub_le {H : ObservedHistory.{u
     nlinarith
   linarith
 
-theorem GeometricCutoffRecord.abs_static_scale_mul_sub_le {H : ObservedHistory.{u}}
-    {i : Fin H.eventCount} {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.abs_static_scale_mul_sub_le {H : EventData.ObservedHistory.{u}}
+    {i : Fin H.eventCount} {p : Surgery.Topology.CutoffParameters} (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) {θ : ℝ}
-    (D : IncomingBackwardNeckDeep H i (R.neck b.1.1) (R.nominalRadius ⟨b.1.1⟩) θ)
+    (D : Surgery.Topology.IncomingBackwardNeckDeep H i (R.neck b.1.1) (R.nominalRadius ⟨b.1.1⟩) θ)
     (hk : 2 ≤ R.order b.1.1) (hδ : R.delta b.1.1 ≤ 1 / 2) :
     |(R.static b).neck.scale * (R.nominalRadius ⟨b.1.1⟩) ^ 2 - 1| ≤
       3 * ((240 * 3 * R.delta b.1.1 + R.delta b.1.1 * (2 * (1 - 0))⁻¹) /
         (1 - R.delta b.1.1)) := by
   set m := (R.static b).neck.sphereMark
   have hδs : 0 < (R.static b).delta := (R.static b).neck.delta_pos
-  let x0 : neckBuffer (R.static b).delta := ⟨(m, 0), by
+  let x0 : Neck.StaticCap.neckBuffer (R.static b).delta := ⟨(m, 0), by
     have := inv_pos.mpr hδs
     constructor <;> linarith⟩
   have hmark : (R.static b).neck.chart x0 = (R.static b).neck.center := (R.static b).neck.marked
   have hx1 := R.recenter_in_buffer b x0
   have hchart := R.recenter_chart b x0 hx1
-  let x1 : neckBuffer (R.delta b.1.1) :=
+  let x1 : Neck.StaticCap.neckBuffer (R.delta b.1.1) :=
     ⟨(x0.1.1, (if b.1.2 then 1 else -1) * (1 + x0.1.2)), hx1⟩
   have hδ0 : 0 < R.delta b.1.1 := R.delta_pos b.1.1
-  have hx1c : x1 ∈ neckClosedTest (R.delta b.1.1) := by
+  have hx1c : x1 ∈ Neck.StaticCap.neckClosedTest (R.delta b.1.1) := by
     have hinv : 1 ≤ (R.delta b.1.1)⁻¹ := one_le_inv₀ hδ0 |>.mpr (by linarith)
     change -(R.delta b.1.1)⁻¹ ≤ (if b.1.2 then 1 else -1) * (1 + (0 : ℝ)) ∧
       (if b.1.2 then 1 else -1) * (1 + (0 : ℝ)) ≤ (R.delta b.1.1)⁻¹
@@ -119,34 +119,34 @@ private theorem s16h_window {θ η ϑ θ₀ ti tf t r q R : ℝ} (hθ : 1 < θ)
     le_mul_of_one_le_left (inv_pos.mpr hR).le (by linarith)
   refine ⟨hR, by linarith, by linarith, by linarith, by linarith⟩
 
-theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11)
     {θ : ℝ} (hθ : 1 < θ) {θ₀ : ℝ} (hθ₀ : θ₀ < 1) :
     ∃ η : ℝ, 0 < η ∧ ∃ p : ℕ, ∃ δ₁ : ℝ, 0 < δ₁ ∧
-    ∀ {H : RetainedCoreHistory.{u}} {p₀ pp : CutoffParameters} {δbound ρbound : ℝ}
-      {records : ∀ i, GeometricCutoffRecord H.toHistory i pp},
+    ∀ {H : Surgery.Topology.RetainedCoreHistory.{u}} {p₀ pp : Surgery.Topology.CutoffParameters} {δbound ρbound : ℝ}
+      {records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i pp},
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records → δbound ≤ δ₁ →
       p ≤ p₀.modelOrder →
     ∀ {k : Fin (H.eventCount + 1)} {s : ℝ} (Gk : (H.stage k).IncomingSlab (H.time k) s)
       {y : (H.stage k).Carrier} {t Dw θw : ℝ}, t ∈ Ioo (H.time k) s →
     ∀ (d : H.WindowDatum records k y t Dw θw), t - H.time d.j.succ ≤ θ₀ * d.scale⁻¹ →
-    ∀ (D : IncomingBackwardNeckDeep H.toHistory d.j ((records d.j).neck d.b.1.1)
+    ∀ (D : Surgery.Topology.IncomingBackwardNeckDeep H.toHistory d.j ((records d.j).neck d.b.1.1)
         ((records d.j).nominalRadius ⟨d.b.1.1⟩) θ)
       (Sv : H.toHistory.SpliceSurvivor D k d.hl)
       (P : H.toHistory.SurvivorNeckPackage k Gk Sv.first Sv.hle) (u : Sv.U)
-      (ys : neckBuffer ((records d.j).static d.b).delta),
+      (ys : Neck.StaticCap.neckBuffer ((records d.j).static d.b).delta),
       0 < ys.1.2 ∧ ys.1.2 < (((records d.j).static d.b).delta)⁻¹ →
       (Sv.Ψ u).val = y →
       u.1 = ⟨(ys.1.1, (if d.b.1.2 then 1 else -1) * (1 + ys.1.2)),
         (records d.j).recenter_in_buffer d.b ys⟩ →
       |(d.scale)⁻¹ * Gk.flow.scalar t y - (1 - d.scale * (t - H.time d.j.succ))⁻¹| ≤ η →
       (∀ τ ∈ Icc 0 (d.scale * (t - H.time d.j.succ)),
-        ∀ w : neckBuffer ((records d.j).delta d.b.1.1), |w.1.2 - u.1.1.2| ≤ 2 * (ε⁻¹ + 1) →
+        ∀ w : Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1), |w.1.2 - u.1.1.2| ≤ 2 * (ε⁻¹ + 1) →
         ∃ hw : w ∈ Sv.U, ∀ q ≤ p,
           metricDerivNorm q (localPullMetric (scaleMetric d.scale d.scale_pos
               (P.gflow (H.time d.j.succ + τ / d.scale))) Sv.Ψ Sv.Ψ_diffeo)
-            (((cylFam τ).restrictOpen (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen
+            (((cylFam τ).restrictOpen (Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen
               Sv.U)
-            (((cylFam τ).restrictOpen (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen
+            (((cylFam τ).restrictOpen (Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen
               Sv.U) ⟨w, hw⟩ < η) →
       H.toHistory.HistoryStrongNeckFull k Gk ε y t := by
   have hμ : 0 < (θ - 1) / 2 := by linarith only [hθ]
@@ -174,8 +174,8 @@ theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 
   intro H p₀ pp δbound ρbound records hrec hδb hp k s Gk y t Dw θw ht d hT D Sv P u ys hys hyu
     hu hscal hpost
   have : SigmaCompactSpace (H.toHistory.backwardSurvivorDomain Sv.first k Sv.hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen
-      ThreeModel (H.toHistory.backwardSurvivorDomain Sv.first k Sv.hle).isOpen)
+    isSigmaCompact_iff_sigmaCompactSpace.mp (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+      DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.backwardSurvivorDomain Sv.first k Sv.hle).isOpen)
   obtain ⟨-, -, hord, -, -, -, hδfam, -⟩ := hrec
   have hδα0 : 0 < (records d.j).delta d.b.1.1 := (records d.j).delta_pos _
   have hδα1 : (records d.j).delta d.b.1.1 ≤ δ₁ :=
@@ -222,7 +222,7 @@ theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 
   obtain ⟨hR, hw1, hw2, hw3, hw4⟩ := s16h_window (tf := H.time Sv.first) hθ hϑθ
     hϑ1 hηϑ hη8 hq0 hθ₀ hτt Sv.time_first
     (H.time_strictMono.monotone d.hl |>.trans ht.1.le) hqr hscal
-  have huc : |((u : neckBuffer ((records d.j).delta d.b.1.1)) : NeckCylinder).2| ≤
+  have huc : |((u : Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1)) : Neck.StaticCap.NeckCylinder).2| ≤
       1 + ((records d.j).delta d.b.1.1)⁻¹ / 4 := by
     have hΛ : 4 ≤ pp.recenterConstant := pp.recenterConstant_ge_four
     have hys2 : ys.1.2 < ((records d.j).delta d.b.1.1)⁻¹ / 4 := by
@@ -241,12 +241,12 @@ theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 
     rw [hu]
     change |(if d.b.1.2 then 1 else -1) * (1 + ys.1.2)| ≤ _
     split_ifs <;> rw [abs_le] <;> constructor <;> linarith only [hys.1, hys2]
-  have hbandc : ∀ x : NeckCylinder,
-      |x.2 - ((u : neckBuffer ((records d.j).delta d.b.1.1)) : NeckCylinder).2| ≤
+  have hbandc : ∀ x : Neck.StaticCap.NeckCylinder,
+      |x.2 - ((u : Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1)) : Neck.StaticCap.NeckCylinder).2| ≤
         2 * (ε⁻¹ + 1) → |x.2| ≤ ((records d.j).delta d.b.1.1)⁻¹ := by
     intro x hx
     have h1 := abs_sub_abs_le_abs_sub x.2
-      ((u : neckBuffer ((records d.j).delta d.b.1.1)) : NeckCylinder).2
+      ((u : Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1)) : Neck.StaticCap.NeckCylinder).2
     linarith only [h1, huc, hx, hδαinv, hε0]
   obtain ⟨ηD, hηD, hDcl⟩ := D.derivNorm_le
   refine (hTF P.flow P.sol Sv.U Sv.Ψ Sv.Ψ_diffeo Sv.Ψ_injective (H.time d.j.succ)
@@ -257,7 +257,7 @@ theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 
   case fin => exact P.full_of_strongNeck (Sv.Ψ u) hyu ht.1.le hw4 (nk.castTime htt)
   case band =>
     intro x hx
-    have hxb : x ∈ neckBuffer ((records d.j).delta d.b.1.1) := by
+    have hxb : x ∈ Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1) := by
       have h := abs_le.mp (hbandc x hx)
       constructor <;> linarith only [h.1, h.2]
     obtain ⟨hw, -⟩ := hpost 0 ⟨le_rfl, hτt.1⟩ ⟨x, hxb⟩ hx
@@ -267,9 +267,9 @@ theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 
     have hmp := Sv.metric_pre ((records d.j).scale_eq d.b.1.1) P hv
     change metricDerivNorm m (localPullMetric (scaleMetric _ _ (P.gflow _)) Sv.Ψ Sv.Ψ_diffeo)
       _ _ w ≤ _
-    rw [hmp, MetricDerivativeNorm.metricDerivNorm_restrictOpen]
-    have hwc : (w : neckBuffer ((records d.j).delta d.b.1.1)) ∈
-        neckClosedTest ((records d.j).delta d.b.1.1) := abs_le.mp (hbandc _ hw)
+    rw [hmp, DerivativeNorm.Invariance.metricDerivNorm_restrictOpen]
+    have hwc : (w : Neck.StaticCap.neckBuffer ((records d.j).delta d.b.1.1)) ∈
+        Neck.StaticCap.neckClosedTest ((records d.j).delta d.b.1.1) := abs_le.mp (hbandc _ hw)
     have := hDcl v hv _ hwc m (hm.trans ((Nat.le_max_left p₂ 2).trans horder))
     have hηDη : ηD ≤ η₂ := by linarith only [hηD, hδαη, hηη₂, hη]
     exact this.trans hηDη
@@ -286,4 +286,4 @@ theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 
     intro σ hσ
     exact ⟨lt_of_le_of_lt hw3 hσ.1, lt_trans hσ.2 ht.2⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

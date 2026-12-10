@@ -10,11 +10,11 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
-namespace SobolevScale
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,27 +32,27 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem tensorSobolevWeight_mul_one_add_lambda_sq
-    (τ : ℝ) (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    (τ : ℝ) (i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     tensorSobolevWeight (I := I) (M := M) i τ *
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 =
+        (1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 =
       tensorSobolevWeight (I := I) (M := M) i (τ + 2) := by
-  have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
+  have hbase_pos : (0 : ℝ) < 1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i :=
     lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
   rw [tensorSobolevWeight, tensorSobolevWeight,
-    ← Real.rpow_natCast (1 + TensorEigenIdx.lambda (I := I) (M := M) i) 2,
+    ← Real.rpow_natCast (1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) 2,
     ← Real.rpow_add hbase_pos]
   norm_num
 
 def tensorHsAddTwoOfOneAddLambdaMul (τ : ℝ)
     (u z : TensorHs (I := I) (M := M) g r s τ)
-    (hz : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+    (hz : ∀ i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
       z.coeff i =
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) * u.coeff i) :
+        (1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * u.coeff i) :
     TensorHs (I := I) (M := M) g r s (τ + 2) where
   coeff := u.coeff
   weighted_summable := by
     have hmass :
-        (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+        (fun i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s =>
           tensorSobolevWeight (I := I) (M := M) i (τ + 2) *
             (u.coeff i) ^ 2) =
         (fun i => tensorSobolevWeight (I := I) (M := M) i τ *
@@ -66,18 +66,18 @@ def tensorHsAddTwoOfOneAddLambdaMul (τ : ℝ)
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem tensorHsAddTwoOfOneAddLambdaMul_coeff (τ : ℝ)
     (u z : TensorHs (I := I) (M := M) g r s τ)
-    (hz : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+    (hz : ∀ i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
       z.coeff i =
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) * u.coeff i)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+        (1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * u.coeff i)
+    (i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     (tensorHsAddTwoOfOneAddLambdaMul (I := I) (M := M) τ u z hz).coeff i =
       u.coeff i :=
   rfl
 
-end SobolevScale
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
 
 end

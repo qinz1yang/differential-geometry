@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 noncomputable def sphericalComparisonAngle (a b c : ℝ) : ℝ :=
   Real.arccos ((Real.cos c - Real.cos a * Real.cos b) / (Real.sin a * Real.sin b))
@@ -76,4 +76,4 @@ theorem spherical_comparison_cosine_eq_secant_quotient {a b c : ℝ}
   field_simp
   ring
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

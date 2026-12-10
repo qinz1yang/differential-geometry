@@ -52,12 +52,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open Set Metric Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Metric.Pullback
+namespace DifferentialGeometry.Geometry.Coordinates
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -133,4 +133,4 @@ theorem exists_jet_bound {Z W : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
   exact Finset.single_le_sum (f := fun j => |B j|) (fun _ _ => abs_nonneg _)
     (Finset.mem_range.2 (by omega))
 
-end DifferentialGeometry.Geometry.Metric.Pullback
+end DifferentialGeometry.Geometry.Coordinates

@@ -41,7 +41,7 @@ theorem exists_regularized_composed_family
     ∃ (S : regularSphereFamily a (ha.of_le (by exact_mod_cast le_top)))
       (hs : ∀ k, ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, F) ∞ (fun t : ℝ => (S k).val.val (t : loopCircle))),
       S ∈ regularFamilyRepresentatives a (ha.of_le (by exact_mod_cast le_top)) hamb
-        (LoopFamily.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) ∧
+        (DifferentialGeometry.Topology.LoopSpace.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) ∧
       (∀ k, regularLeastArea h (S k) ≤ (L : ℝ) ^ 2 * regularLeastArea g (Γ k) + ε) ∧
       (∀ (d : ℕ) (b : N → EuclideanSpace ℝ (Fin d))
         (hb : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ b) (j : ℕ),
@@ -64,12 +64,12 @@ theorem exists_regularized_composed_family
   obtain ⟨S, hs, H, hCr, harea, _⟩ := exists_smooth_family_leastArea_approximation h a ha hamb
     Γ₀ (L * V) hV₀ hε
   refine ⟨S, hs, ?_, ?_, hCr⟩
-  · change LoopFamily.classOf (regularSphereFamilyInclusion a ha₁ hamb S) =
-      LoopFamily.postcompose fc ξ
-    have hc : LoopFamily.classOf Γ₀ = LoopFamily.postcompose fc ξ := by
+  · change DifferentialGeometry.Topology.LoopSpace.classOf (regularSphereFamilyInclusion a ha₁ hamb S) =
+      DifferentialGeometry.Topology.LoopSpace.postcompose fc ξ
+    have hc : DifferentialGeometry.Topology.LoopSpace.classOf Γ₀ = DifferentialGeometry.Topology.LoopSpace.postcompose fc ξ := by
       rw [← hΓ]
       rfl
-    exact ((LoopFamily.classOf_eq_iff _ _).mpr ⟨H.symm⟩).trans hc
+    exact ((DifferentialGeometry.Topology.LoopSpace.classOf_eq_iff _ _).mpr ⟨H.symm⟩).trans hc
   · intro k
     have heq : (⟨Γ₀ k, L * V, hV₀ k⟩ : lipschitzContractibleLoop h) =
         postcomposeLipschitzContractibleLoop g h f hf (regularContractibleToLipschitz g (Γ k)) := by
@@ -95,7 +95,7 @@ theorem classWidth_postcompose_le
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y)
     (ξ : loopFamilyClass M) :
     classWidth h a (ha.of_le (by exact_mod_cast le_top)) hamb
-      (LoopFamily.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) ≤
+      (DifferentialGeometry.Topology.LoopSpace.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) ≤
       (L : ℝ) ^ 2 * classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ := by
   apply le_of_forall_pos_le_add
   intro ε hε
@@ -107,7 +107,7 @@ theorem classWidth_postcompose_le
   obtain ⟨S, _, hS, harea, _⟩ := exists_regularized_composed_family
     g h e he hemb hi a ha hamb f hf ξ Γ hΓ hhalf
   have hclass := classWidth_le_familyMaximum h a ha hamb hai
-    (LoopFamily.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) (Γ := S) hS
+    (DifferentialGeometry.Topology.LoopSpace.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) (Γ := S) hS
   have hfam : regularFamilyMaximum h a (ha.of_le (by exact_mod_cast le_top)) S ≤
       (L : ℝ) ^ 2 * regularFamilyMaximum g e (he.of_le (by exact_mod_cast le_top)) Γ + ε / 2 := by
     apply (regularFamilyMaximum_isLUB h a ha hamb hai S).2
@@ -153,7 +153,7 @@ theorem classWidth_postcompose_le_familyMaximum
     (Γ : regularSphereFamily e (he.of_le (by exact_mod_cast le_top)))
     (hΓ : Γ ∈ regularFamilyRepresentatives e (he.of_le (by exact_mod_cast le_top)) hemb ξ) :
     classWidth h a (ha.of_le (by exact_mod_cast le_top)) hamb
-      (LoopFamily.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) ≤
+      (DifferentialGeometry.Topology.LoopSpace.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) ≤
       (L : ℝ) ^ 2 * regularFamilyMaximum g e (he.of_le (by exact_mod_cast le_top)) Γ := by
   have hW := classWidth_postcompose_le g h e he hemb hi a ha hamb hai f hf ξ
   have hfam := classWidth_le_familyMaximum g e he hemb hi ξ hΓ

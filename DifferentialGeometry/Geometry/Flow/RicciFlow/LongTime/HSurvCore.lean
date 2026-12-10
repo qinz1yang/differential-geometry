@@ -16,9 +16,8 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
+   DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -39,9 +38,9 @@ private theorem hsurv_core_S146_mul_scaled_square (K τ r : ℝ) (hr : r ≠ 0) 
     K / r ^ 2 * (τ * r ^ 2) = K * τ := by
   field_simp
 
-theorem hsurv_core {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem hsurv_core {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
-    (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
+    (hFront : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
         (records : ∀ i : Fin (sliceHistory F s).eventCount,
@@ -56,16 +55,16 @@ theorem hsurv_core {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ),
         ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event j).oldOutput),
           ∃ (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             ((records j hj).static b).window x = y ∧ ‖x.val‖ < Dcap - 1 + 1)
     {ε₀' c₀ : ℝ} (hε₀' : 0 < ε₀') (hc₀ : 0 < c₀)
-    (hscaleR : ∀ {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
+    (hscaleR : ∀ {H : EventData.ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount},
       pp.modelAccuracy ≤ ε₀' → 4 ≤ pp.modelOrder → ∀ (R : GeometricCutoffRecord H i pp)
-      (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),
+      (b : (H.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
       ‖x.val‖ < pp.modelRadius → c₀ * (R.static b).neck.scale ≤
         metricScalarAt (H.event i).outputMetric ((R.static b).window x)) :
     ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
-      StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →
       ∃ (bH TH θH εH : ℝ), 0 < bH ∧ 0 < θH ∧ 0 < εH ∧
       ∀ s : RegularSlice F.observation, TH ≤ s.time → ∀ T₀ : ℝ, TH ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -84,7 +83,7 @@ theorem hsurv_core {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         (∀ x ∈ riemannianBallOf s.metric p (2 * ρ), metricScalarAt s.metric x ≤ C0 / ρ ^ 2) →
         ∀ q ∈ riemannianBallOf s.metric p ρ,
           ¬ (∃ (j : Fin (sliceHistory F s).eventCount)
@@ -93,7 +92,7 @@ theorem hsurv_core {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
             (B : BackwardPointTrace (sliceHistory F s).toHistory j.succ
               (Fin.last (sliceHistory F s).eventCount) hl q)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius),
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius),
             B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
               ‖x.val‖ < Dcap + 1 ∧
               s.time - (sliceHistory F s).time j.succ ≤
@@ -116,7 +115,7 @@ theorem hsurv_core {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
                 (metricRm04At
                   ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ K / (θ' * ρ) ^ 2)
             (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex)
-            (x : standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
+            (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x.val‖ < Dcap - 1 + 1 →
             ((records j hj).static b).window x ∈
               riemannianBallOf ((sliceHistory F s).toHistory.event j).outputMetric
                 (B.point j.succ le_rfl (Fin.le_last _)) (20 * (θ' * ρ)) →
@@ -154,7 +153,7 @@ theorem hsurv_core {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
   have hAρ : 60 * (θ' * ρ) ≤ ρ := by
     have := mul_le_mul_of_nonneg_right hθ60 hρ.le
     linarith only [this]
-  have hte := StandardCap.transitionEnd_pos
+  have hte := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   have hDnn : 0 ≤ Dcap := by linarith only [hD, hte]
   have hlast_le : (sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount) ≤ s.time :=
     (sliceSlab F s).lt.le
@@ -187,14 +186,14 @@ theorem hsurv_core {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
         rw [div_mul_cancel₀ _ (pow_pos hrb 2).ne']; exact hage_i
       have hFi := hFr s hsTf T₀ hTf₀ hT₀s pp records e1 e2 e3 e4 hmr haccFr hord hlink i hji
       have hscale := fun (b' : ((sliceHistory F s).toHistory.event i).RetainedBoundaryIndex)
-          (x' : standardCapWindow pp.modelRadius) (hx' : ‖x'.val‖ < Dcap - 1 + 1) =>
+          (x' : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius) (hx' : ‖x'.val‖ < Dcap - 1 + 1) =>
         hscaleR hacc0 hord (records i hji) b' x'
           (lt_of_lt_of_le hx' (by linarith only [hmr, hDnn]))
       have hout : ∀ z, metricScalarAt ((sliceHistory F s).initialMetric i.succ) z =
           metricScalarAt ((sliceHistory F s).toHistory.event i).outputMetric z := by
         intro z; rw [(sliceHistory F s).toHistory.event_output i]
       have hshift : ∀ (b' : ((sliceHistory F s).toHistory.event i).RetainedBoundaryIndex)
-          (x' : standardCapWindow pp.modelRadius), ‖x'.val‖ < Dcap - 1 + 1 →
+          (x' : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x'.val‖ < Dcap - 1 + 1 →
           ((records i hji).static b').window x' ∈
             riemannianBallOf ((sliceHistory F s).toHistory.event i).outputMetric
               (B.point i.succ hi1 (Fin.le_last _)) (20 * (a / 20)) →
@@ -251,7 +250,7 @@ theorem hsurv_core {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
             _ = 120 * θ' * Real.sqrt Cb := by ring
             _ ≤ 1 := by nlinarith only [hh1, hθ']
       have hnoCap : ¬ ∃ (b' : ((sliceHistory F s).toHistory.event i).RetainedBoundaryIndex)
-          (x' : standardCapWindow pp.modelRadius), ‖x'.val‖ < Dcap - 1 + 2 ∧
+          (x' : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius), ‖x'.val‖ < Dcap - 1 + 2 ∧
           ((records i hji).static b').window x' = B.point i.succ hi1 (Fin.le_last _) ∧
           s.time - (sliceHistory F s).time i.succ ≤ θ * (((records i hji).static b').neck.scale)⁻¹ := by
         rintro ⟨b', x', hx', hwc, hag⟩

@@ -10,13 +10,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 open scoped Manifold ContDiff _root_.Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 theorem spatialNeckControlEpsilon_lt_inverse_five_pi :
     spatialNeckControlEpsilon < (5 * Real.pi)⁻¹ := by
@@ -26,10 +25,10 @@ theorem spatialNeckControlEpsilon_lt_inverse_five_pi :
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -40,10 +39,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-namespace SpatialNeckWitness
+
 
 theorem busemann_level_diameter_and_proper
-    {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
     (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
@@ -64,6 +63,6 @@ theorem busemann_level_diameter_and_proper
     D.busemann_bddBelow hEnorm hsmall hnonneg hc,
     D.exists_busemann_minimum hEnorm hsmall hnonneg hc⟩
 
-end SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness

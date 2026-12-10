@@ -13,16 +13,15 @@ public section
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -38,24 +37,24 @@ theorem covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le
     (D : SmoothCcTensor g 0 2)
     (hD : ccTensor02Symm (I := I) (M := M) g D = D) :
     covariantJetNormSq (I := I) (M := M) g m
-        (slotInsertEndoCc (I := I) (M := M) g s
-          (symmRaiseEndo (I := I) (M := M) g D)) ≤
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g s
+          (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g D)) ≤
       (Module.finrank ℝ E : ℝ) ^ s *
         covariantJetNormSq (I := I) (M := M) g m D := by
   have h0 :
       covariantJetNormSq (I := I) (M := M) g m
-          (slotInsertEndoCc (I := I) (M := M) g 0
-            (symmRaiseEndo (I := I) (M := M) g D)) =
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 0
+            (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g D)) =
         covariantJetNormSq (I := I) (M := M) g m D := by
-    rw [insert_symmRaise_eq (I := I) (M := M) g D]
+    rw [DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.insert_symmRaise_eq (I := I) (M := M) g D]
     calc
       covariantJetNormSq (I := I) (M := M) g m
-          (cometricRaiseSlot0Field (I := I) (M := M) g 0
-            (domDomCongrSection (I := I) g
+          (DifferentialGeometry.Geometry.Operator.Tensor.cometricRaiseSlot0Field (I := I) (M := M) g 0
+            (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
               (Equiv.swap (0 : Fin 2) 1)
               (ccTensor02Symm (I := I) (M := M) g D))) =
         covariantJetNormSq (I := I) (M := M) g m
-          (domDomCongrSection (I := I) g
+          (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
             (Equiv.swap (0 : Fin 2) 1)
             (ccTensor02Symm (I := I) (M := M) g D)) := by
           unfold covariantJetNormSq
@@ -63,7 +62,7 @@ theorem covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le
           intro q _
           rw [norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
             (I := I) (M := M) g 0
-            (domDomCongrSection (I := I) g
+            (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g
               (Equiv.swap (0 : Fin 2) 1)
               (ccTensor02Symm (I := I) (M := M) g D)) q]
       _ = covariantJetNormSq (I := I) (M := M) g m
@@ -76,7 +75,7 @@ theorem covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le
           (ccTensor02Symm (I := I) (M := M) g D) q]
       _ = covariantJetNormSq (I := I) (M := M) g m D := by rw [hD]
   have hslot := covariantJetNormSq_slotInsertEndoCc_le (I := I) (M := M) g s m
-    (symmRaiseEndo (I := I) (M := M) g D)
+    (DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.symmRaiseEndo (I := I) (M := M) g D)
   rw [h0] at hslot
   exact hslot
 

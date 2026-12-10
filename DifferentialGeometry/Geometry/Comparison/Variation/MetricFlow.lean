@@ -10,7 +10,6 @@ public import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -18,13 +17,13 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.LieDerivative
 
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -55,7 +54,7 @@ lemma covDerivAlong_locality
   have hcurve_eq : γ₁ =ᶠ[𝓝 t] γ₂ := by
     filter_upwards [htot] with s hs
     exact congrArg (fun p : TangentBundle I M => p.proj) hs
-  have hcurve : chartCurve (I := I) α γ₁ =ᶠ[𝓝 t] chartCurve (I := I) α γ₂ := by
+  have hcurve : AlongCurve.chartCurve (I := I) α γ₁ =ᶠ[𝓝 t] AlongCurve.chartCurve (I := I) α γ₂ := by
     filter_upwards [hcurve_eq] with s hs
     rw [chartCurve_def, chartCurve_def, hs]
   have hrep : chartRepAt (I := I) γ₁ V₁ t =ᶠ[𝓝 t] chartRepAt (I := I) γ₂ V₂ t := by
@@ -215,7 +214,7 @@ private lemma exists_chartLineCurve_global
       have hadd0 : HasDerivAt (fun r : ℝ => φ + (reparam ε r) • vE) (0 + (1 : ℝ) • vE) 0 :=
         (hasDerivAt_const (0 : ℝ) φ).add hsmul
       rw [zero_add, one_smul] at hadd0
-      exact HasFDerivAt.hasMFDerivAt_model hadd0.hasFDerivAt
+      exact DifferentialGeometry.Geometry.Bundle.HasFDerivAt.hasMFDerivAt_model hadd0.hasFDerivAt
     have hsymmD : HasMFDerivAt 𝓘(ℝ, E) I (extChartAt I x).symm φ
         (tangentLinearMapOfModel (I := 𝓘(ℝ, E)) (I' := I)
           (x := φ) (y := (extChartAt I x).symm φ) (ContinuousLinearMap.id ℝ E)) := by
@@ -315,7 +314,7 @@ theorem flow_cov_variation
   have hρ_smooth : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ ρ := by
     rw [contMDiff_iff_contDiff]; exact flowTimeRetract_contDiff t η η
   set Gg : ℝ → ℝ → M := fun s r => (Φ_fam (ρ s) : M → M) (cc r) with hGg_def
-  have hGg_var : IsSmoothVariation (I := I) Gg := by
+  have hGg_var : Coordinates.IsSmoothVariation (I := I) Gg := by
     have hρ8 : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (8 : ℕ) ρ := hρ_smooth.of_le h8le
     have hcc8 : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) cc := hcc_smooth.of_le h8le
     have hinner : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod I) (8 : ℕ)
@@ -370,7 +369,7 @@ theorem flow_cov_variation
     intro u
     have hbase : (Φ_fam u : M → M) (cc 0) = (Φ_fam u : M → M) x := by rw [hcc0]
     rw [hchain u, hbase]
-  have hcomm := commute_ds_dt_intrinsic_shifted (I := I) g Gg hGg_var 0
+  have hcomm := Variation.Covariant.commute_ds_dt_intrinsic_shifted (I := I) g Gg hGg_var 0
   have hcomm_t := congrFun hcomm t
   have hfoot_t : Gg t 0 = (Φ_fam t : M → M) x := by rw [hGg0 t, hρt]
   have hL : covDerivAlong (I := I) g (fun s' : ℝ => Gg s' 0)
@@ -422,7 +421,7 @@ theorem flow_cov_variation
     have hneg : (fun r : ℝ => -(X t ((Φ_fam t : M → M) (cc r))))
         = (fun r : ℝ => (-1 : ℝ) • X t ((Φ_fam t : M → M) (cc r))) := by
       funext r; rw [neg_one_smul]
-    rw [hneg, covDerivAlong_smul]
+    rw [hneg, Derivative.covDerivAlong_smul]
     have hleaf5 : covDerivAlong (I := I) g
           (fun r : ℝ => (Φ_fam t : M → M) (cc r))
           (fun r : ℝ => X t ((Φ_fam t : M → M) (cc r))) 0
@@ -432,7 +431,7 @@ theorem flow_cov_variation
             (constantModelVectorField (1 : ℝ) 0)) := by
       have hγsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun r : ℝ => (Φ_fam t : M → M) (cc r)) :=
         ((Φ_fam t).contMDiff).comp hcc_smooth
-      exact covDerivAlong_restrict_eq_leviCivita (I := I) g
+      exact Variation.Covariant.covDerivAlong_restrict_eq_leviCivita (I := I) g
         (fun r : ℝ => (Φ_fam t : M → M) (cc r))
         (X t : ∀ y : M, TangentSpace I y) 0 hγsmooth
         (X t).mdifferentiableAt
@@ -450,7 +449,7 @@ theorem conjugating_flow_covariant_variational_eq
         (Set.Ici (0 : ℝ)) t
         ((tangentSpaceModelContinuousLinearEquiv
           (I := 𝓘(ℝ, ℝ)) t).toContinuousLinearMap.smulRight
-            (-(deTurckVF (I := I) (g_DT t) g_bg ((Φ_fam t : M → M) x)))))
+            (-(DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg ((Φ_fam t : M → M) x)))))
     (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
       (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
@@ -458,13 +457,13 @@ theorem conjugating_flow_covariant_variational_eq
     covDerivAlong (I := I) (g_DT t) (fun s : ℝ => (Φ_fam s : M → M) x)
         (fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x v) t =
       -((leviCivitaConnection (I := I) (g_DT t))
-        (fun y : M => deTurckVF (I := I) (g_DT t) g_bg y)
+        (fun y : M => DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT t) g_bg y)
         ((Φ_fam t : M → M) x)
         (mfderiv I I (Φ_fam t : M → M) x v)) := by
   exact flow_cov_variation (I := I) (g_DT t)
-    (fun s => deTurckVF (I := I) (g_DT s) g_bg) T Φ_fam hΦode hjoint t ht x v
+    (fun s => DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (g_DT s) g_bg) T Φ_fam hΦode hjoint t ht x v
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end
 
@@ -476,15 +475,15 @@ noncomputable section
 open Bundle Set Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.RicciFlow.Pullback
+open DifferentialGeometry.Geometry.Metric.LieDerivative
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan
 open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -639,16 +638,16 @@ private theorem flow_pairing_hasDerivWithinAt_of_neg
         (fun s : ℝ => ((s, x) : ℝ × M)) t := contMDiffAt_id.prodMk contMDiffAt_const
     exact ContMDiffAt.comp (g := fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (x := t)
       (by simpa using hflow_tx) hincl
-  have hchartDeriv : DifferentiableAt ℝ (chartCurve (I := I) (γ t) γ) t := by
+  have hchartDeriv : DifferentiableAt ℝ (AlongCurve.chartCurve (I := I) (γ t) γ) t := by
     have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (8 : ℕ) ((extChartAt I (γ t)) ∘ γ) t := by
       have hφ : ContMDiffAt I 𝓘(ℝ, E) (8 : ℕ) (extChartAt I (γ t)) (γ t) :=
         (contMDiffAt_extChartAt (I := I) (x := γ t)).of_le h8le
       exact hφ.comp t hγ_at
     exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
-  have hmc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I)
+  have hmc := Comparison.Variation.FirstVariation.metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I)
     g γ V W t hγ_at.continuousAt hchartDeriv (hchartRepDiff v) (hchartRepDiff w)
-  have hG2v := flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x v
-  have hG2w := flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x w
+  have hG2v := Comparison.Variation.flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x v
+  have hG2w := Comparison.Variation.flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x w
   have hAval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
       = -g.inner ((Φ_fam t : M → M) x)
           ((leviCivitaConnection (I := I) g) (X t : ∀ y : M, TangentSpace I y)

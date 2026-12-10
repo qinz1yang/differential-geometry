@@ -11,7 +11,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open scoped ContDiff _root_.Manifold _root_.Topology
 
@@ -19,10 +18,10 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedAction_le_add_of_metric_antitone_of_scalar_time_lipschitz
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b C R T a : ℝ} (hcarrier : D.carrier = Iic b) (hC : 0 ≤ C)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
       AntitoneOn (fun t => (S.metric t).inner x v v) (Iic b))
@@ -41,7 +40,7 @@ theorem lRegularizedAction_le_add_of_metric_antitone_of_scalar_time_lipschitz
   have hTint : IntervalIntegrable
       (fun t : ℝ => (1 / 2 : ℝ) *
           (S.metric (T - t ^ 2)).inner (alpha t)
-            (lVelocity alpha t) (lVelocity alpha t) +
+            (Defs.lVelocity alpha t) (Defs.lVelocity alpha t) +
         2 * t ^ 2 * S.scalar (T - t ^ 2) (alpha t)) volume 0 a := by
     have h := lRegularizedLagrangian_continuousOn_carrier S hS alpha halpha
     have hc := h.comp (s := Icc 0 a) (continuous_const.prodMk continuous_id).continuousOn
@@ -51,7 +50,7 @@ theorem lRegularizedAction_le_add_of_metric_antitone_of_scalar_time_lipschitz
   have hRint : IntervalIntegrable
       (fun t : ℝ => (1 / 2 : ℝ) *
           (S.metric (R - t ^ 2)).inner (alpha t)
-            (lVelocity alpha t) (lVelocity alpha t) +
+            (Defs.lVelocity alpha t) (Defs.lVelocity alpha t) +
         2 * t ^ 2 * S.scalar (R - t ^ 2) (alpha t)) volume 0 a := by
     have h := lRegularizedLagrangian_continuousOn_carrier S hS alpha halpha
     have hc := h.comp (s := Icc 0 a) (continuous_const.prodMk continuous_id).continuousOn
@@ -74,12 +73,12 @@ theorem lRegularizedAction_le_add_of_metric_antitone_of_scalar_time_lipschitz
     (g₂ := fun t : ℝ => S.metric (R - t ^ 2))
     (V₁ := fun t : ℝ => S.scalar (T - t ^ 2))
     (V₂ := fun t : ℝ => S.scalar (R - t ^ 2))
-    (γ := alpha) (v := fun t : ℝ => lVelocity (I := I) alpha t)
+    (γ := alpha) (v := fun t : ℝ => Defs.lVelocity (I := I) alpha t)
     (lam := fun t : ℝ => 2 * t ^ 2) (a := 0) (b := a) (A := 1) (C := C * (T - R))
     ha hlam (fun t ht => by
       have hTs : T - t ^ 2 ≤ b := (sub_le_self _ (sq_nonneg t)).trans hT
       have hRs : R - t ^ 2 ≤ b := (sub_le_sub_right hRT _).trans hTs
-      simpa using hmetric (alpha t) (lVelocity alpha t) hRs hTs
+      simpa using hmetric (alpha t) (Defs.lVelocity alpha t) hRs hTs
         (sub_le_sub_right hRT (t ^ 2)))
     (fun t ht => by simpa using hV t ht) hTint hRint hIntLam
   have hIntLe : (∫ t in (0 : ℝ)..a, 2 * t ^ 2) ≤ 2 * a ^ 3 := by

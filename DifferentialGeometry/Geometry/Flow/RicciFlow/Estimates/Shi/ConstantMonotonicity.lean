@@ -7,9 +7,6 @@ public section
 
 open DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -17,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter
 open DifferentialGeometry.Analysis
 open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle BigOperators
 
@@ -90,15 +87,15 @@ private theorem shiInitialCutoffB_mono (d : ℕ) (K : Real) {r₁ r₂ : Real} (
     {T T' Clap Clap' : Real} (hTT : T ≤ T') (hC : Clap ≤ Clap') :
     shiInitialCutoffB d T K r₁ r₂ Clap ≤ shiInitialCutoffB d T' K r₁ r₂ Clap' := by
   have hk : (0 : Real) ≤ 2 / (r₂ - r₁) := div_nonneg (by norm_num) (by linarith)
-  have h1 : CutoffProfile.derivBound * (2 / (r₂ - r₁)) * Clap ≤
-      CutoffProfile.derivBound * (2 / (r₂ - r₁)) * Clap' :=
-    mul_le_mul_of_nonneg_left hC (mul_nonneg CutoffProfile.derivBound_nonneg hk)
-  have h2 : CutoffProfile.derivBound * (2 / (r₂ - r₁)) ^ 2 *
+  have h1 : Calculus.Cutoff.Profile.derivBound * (2 / (r₂ - r₁)) * Clap ≤
+      Calculus.Cutoff.Profile.derivBound * (2 / (r₂ - r₁)) * Clap' :=
+    mul_le_mul_of_nonneg_left hC (mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg hk)
+  have h2 : Calculus.Cutoff.Profile.derivBound * (2 / (r₂ - r₁)) ^ 2 *
         Real.exp (2 * ((d : Real) ^ 2 * Real.sqrt K) * T) ≤
-      CutoffProfile.derivBound * (2 / (r₂ - r₁)) ^ 2 *
+      Calculus.Cutoff.Profile.derivBound * (2 / (r₂ - r₁)) ^ 2 *
         Real.exp (2 * ((d : Real) ^ 2 * Real.sqrt K) * T') :=
     mul_le_mul_of_nonneg_left (exp_window_mono d K hTT 2 (by norm_num))
-      (mul_nonneg CutoffProfile.derivBound_nonneg (sq_nonneg _))
+      (mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg (sq_nonneg _))
   unfold shiInitialCutoffB
   linarith
 

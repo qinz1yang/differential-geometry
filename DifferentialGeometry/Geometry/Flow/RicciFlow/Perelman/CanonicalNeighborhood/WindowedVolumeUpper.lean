@@ -13,11 +13,10 @@ noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -25,22 +24,22 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.normalized_ball_volume_le
     {δ κ r : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness δ κ S D x t)
     (hδ : δ ≤ 1 / 4) (hr : 0 < r) (hbuffer : 3 * r ≤ modelRadius δ) :
-    riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
+    riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
         (riemannianBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x r) ≤
-      3 * riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel W.model.M (W.model.S.metric 0)
+      3 * riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.model.M (W.model.S.metric 0)
         (riemannianBallOf (W.model.S.metric 0) W.model.basepoint (3 * r)) := by
   let gm := W.model.S.metric 0
   let gs := rescaledMetric S t (S.scalar t x) W.scalar_pos 0
   let K := riemannianClosedBallOf gm W.model.basepoint (2 * r)
   let V := riemannianBallOf gm W.model.basepoint (3 * r)
   have hcomplete : RiemannianMetricComplete gm :=
-    ⟨MetricComplete.complete (W.model.atTime 0) (W.model_ancient.complete 0 (by simp))⟩
+    ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (W.model.atTime 0) (W.model_ancient.complete 0 (by simp))⟩
   have hK : IsCompact K := hcomplete.closedEBall_isCompact W.model.basepoint (2 * r)
   have hKV : K ⊆ V := by
     intro y hy
@@ -54,16 +53,16 @@ theorem WindowedModelWitness.normalized_ball_volume_le
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth δ) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   have hcapture : riemannianBallOf gs x r ⊆ W.embedding '' K := by
-    have hlow : ∀ y ∈ K, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+    have hlow : ∀ y ∈ K, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
         gm.inner y v v ≤ (2 : ℝ) ^ 2 * gs.inner (W.embedding y)
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) := by
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v) := by
       intro y hy v
       have h := (W.comparison.inner_image_bounds ht0 (hVU (hKV hy)) v).1
-      have hg := HasCurvDerivBound.inner_self_nonneg gm y v
+      have hg := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound.inner_self_nonneg gm y v
       change (1 - δ) * gm.inner y v v ≤ gs.inner (W.embedding y)
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) at h
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v) at h
       nlinarith
-    have hc := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower gm gs W.embedding W.model.basepoint
+    have hc := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower gm gs W.embedding W.model.basepoint
       (L := 2) (by positivity : 0 < 2 * r) (by norm_num) hK (hKV.trans hVsrc) hlow
     rw [W.base_map] at hc
     simpa only [mul_div_cancel_left₀ r (by norm_num : (2 : ℝ) ≠ 0)] using hc

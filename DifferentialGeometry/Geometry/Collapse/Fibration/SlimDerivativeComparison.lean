@@ -24,16 +24,16 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Geodesic
 
@@ -357,7 +357,7 @@ theorem reference_lift (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ
   have hxs : dist (F x) ystar = 10 * (1000000 * Δ) := by
     have he : F x = WithLp.toLp 2 ((F x).fst, (F x).snd) := rfl
     calc dist (F x) ystar = dist (WithLp.toLp 2 ((F x).fst, (F x).snd)) ystar := by rw [← he]
-      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Metric.WithLp.dist_toLp_eq_dist_of_same_snd _ _ _
+      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Topology.MetricSpace.WithLp.dist_toLp_eq_dist_of_same_snd _ _ _
       _ = 10 * (1000000 * Δ) := by
         rw [Real.dist_eq, sub_add_cancel_left, abs_neg, abs_mul, haabs, mul_one,
           abs_of_pos (by positivity)]

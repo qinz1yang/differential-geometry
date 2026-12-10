@@ -14,13 +14,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem himprove_of_regular (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem himprove_of_regular (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η t : ℝ} (ht0 : 0 < t) (h2t : 2 * t ≤ K.horizon)
     (hj0t : j0 ≤ actS K t) (h0 : WeakAt K j0 J B (η / 2) t)
     (hreg : ∀ s ∈ Icc t (2 * t), K.time (actS K s) < s →
@@ -72,15 +72,14 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
+   DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hico {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem hico {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar F)
@@ -120,7 +119,7 @@ theorem hico {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeomet
         (∀ (r : Icc (0 : ℝ) (F.tower.history n).horizon) (hr : (r : ℝ) ∈ Ico a b),
           (r : ℝ) ∈ Icc t (2 * t) →
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
-            ∀ V : TangentSpace ThreeModel
+            ∀ V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                 ((F.tower.history n).toHistory.backwardSurvivorMap first last ordered
                   ((F.tower.history n).toHistory.activeStage r) (stages r hr).1 (stages r hr).2
                   (φ p)),
@@ -186,7 +185,7 @@ theorem hico {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeomet
     postMetric_heq_stageMetric F.observation n τ0
   obtain ⟨hJ, hJinj, hJo, hJp, hBne⟩ := jb_facts H hP f U hR hU hf hemb
   set J : H.Carrier → (K.stage j0).Carrier :=
-    fun p => cast (congrArg OrientedThreeStage.Carrier hP) (f p) with hJdef
+    fun p => cast (congrArg ThreeManifold.EventData.OrientedThreeStage.Carrier hP) (f p) with hJdef
   have hck0 : ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
       Geometry.Hyperbolic.ckErr H (K.stageMetric j0 t) t⁻¹ J 0 p < δ' := by
     intro p hp

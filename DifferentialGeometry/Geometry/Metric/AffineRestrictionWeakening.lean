@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Set Metric
 open scoped ENNReal
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -164,4 +164,4 @@ theorem affine_restriction_line_example {e r : ℝ} (he : 0 < e) (hr : 0 < r) :
     (AffineSubspace.mem_top ℝ ℝ 0) (AffineSubspace.mem_top ℝ ℝ 0) he hr le_rfl
     ((hausdorffEDist_self).trans_le zero_le)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

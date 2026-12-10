@@ -19,8 +19,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -29,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
-private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor_eval_update_basis {J : Type*} [Fintype J] {n : ℕ} {x : M}
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor_eval_update_basis {J : Type*} [Fintype J] {n : ℕ} {x : M}
     (b : Module.Basis J ℝ (TangentSpace I x))
     (T : Tensor0SSpace n I x) (m : Fin n → TangentSpace I x) (a : Fin n)
     (v : TangentSpace I x) :
@@ -47,17 +47,17 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor_eval_updat
       rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
-private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor02_second_basis {J : Type*} [Fintype J] {x : M}
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor02_second_basis {J : Type*} [Fintype J] {x : M}
     (b : Module.Basis J ℝ (TangentSpace I x)) (T : Tensor0SSpace 2 I x)
     (u v : TangentSpace I x) :
     T (vec2 u v) = ∑ j, b.coord j v * T (vec2 u (b j)) := by
   have hu (w : TangentSpace I x) : Function.update (vec2 u 0) (1 : Fin 2) w = vec2 u w := by
     funext i
     fin_cases i <;> rfl
-  simpa only [hu] using tensor_eval_update_basis b T (vec2 u 0) 1 v
+  simpa only [hu] using DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor_eval_update_basis b T (vec2 u 0) 1 v
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
-private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor04_third_basis {J : Type*} [Fintype J] {x : M}
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor04_third_basis {J : Type*} [Fintype J] {x : M}
     (b : Module.Basis J ℝ (TangentSpace I x)) (T : Tensor0SSpace 4 I x)
     (u v w z : TangentSpace I x) :
     T (vec4 u v w z) = ∑ j, b.coord j w * T (vec4 u v (b j) z) := by
@@ -65,10 +65,10 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor04_third_ba
       Function.update (vec4 u v 0 z) (2 : Fin 4) a = vec4 u v a z := by
     funext i
     fin_cases i <;> rfl
-  simpa only [hu] using tensor_eval_update_basis b T (vec4 u v 0 z) 2 w
+  simpa only [hu] using DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor_eval_update_basis b T (vec4 u v 0 z) 2 w
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
-private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor04_last_basis {J : Type*} [Fintype J] {x : M}
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor04_last_basis {J : Type*} [Fintype J] {x : M}
     (b : Module.Basis J ℝ (TangentSpace I x)) (T : Tensor0SSpace 4 I x)
     (u v w z : TangentSpace I x) :
     T (vec4 u v w z) = ∑ j, b.coord j z * T (vec4 u v w (b j)) := by
@@ -76,10 +76,10 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor04_last_bas
       Function.update (vec4 u v w 0) (3 : Fin 4) a = vec4 u v w a := by
     funext i
     fin_cases i <;> rfl
-  simpa only [hu] using tensor_eval_update_basis b T (vec4 u v w 0) 3 z
+  simpa only [hu] using DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor_eval_update_basis b T (vec4 u v w 0) 3 z
 
 theorem coordNab2Ric_eq_metricNabla2Ric
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x : M) (t : ℝ) (a b i j : CoordinateIdx (𝕜 := ℝ) E) :
     coordNab2Ric S x t x a b i j = metricNabla2Ric (S.metric t) x
       (vec4 (coordinateFrameAt (I := I) x a x) (coordinateFrameAt (I := I) x b x)
@@ -88,7 +88,7 @@ theorem coordNab2Ric_eq_metricNabla2Ric
   rfl
 
 theorem ricciPairRHS_concurrent
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ)
     (Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) {x : M}
     (hZ : ∀ᶠ y in 𝓝 x, ∀ v : TangentSpace I y,
       metricCov (S.metric t) Z y v = v) :
@@ -114,11 +114,11 @@ theorem ricciPairRHS_concurrent
     rw [hframe, hframe, hframe, hframe]
   have hRicRow (k) : (∑ j, c j * ricciCompInFrame S frame t x k j) = 0 := by
     simp_rw [hRic]
-    rw [← tensor02_second_basis b (metricRicciAt (S.metric t) x) (b k) (Z x)]
+    rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor02_second_basis b (metricRicciAt (S.metric t) x) (b k) (Z x)]
     exact metricRicci_concurrent_eq_zero (S.metric t) Z hZ (b k)
   have hRmRow (i k l) : (∑ j, c j * rm04Comp (S.rm04 t) frame x i k j l) = 0 := by
     simp_rw [hRm]
-    rw [← tensor04_third_basis b (metricRm04At (S.metric t) x) (b i) (b k) (Z x) (b l)]
+    rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor04_third_basis b (metricRm04At (S.metric t) x) (b i) (b k) (Z x) (b l)]
     exact metricRm04_concurrent_eq_zero (S.metric t) Z hZ (b i) (b k) (b l)
   have hR (i) : (∑ j, c j * R i j) = 0 := by
     change (∑ j, c j * ∑ k, ∑ l, rm04Comp (S.rm04 t) frame x i k j l *
@@ -152,12 +152,12 @@ theorem ricciPairRHS_concurrent
     calc
       _ = ∑ i, c i * metricNabla2Ric (S.metric t) x
           (vec4 (b a) (b d) (b i) (Z x)) :=
-        tensor04_third_basis b _ (b a) (b d) (Z x) (Z x)
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor04_third_basis b _ (b a) (b d) (Z x) (Z x)
       _ = ∑ i, ∑ j, c i * c j * metricNabla2Ric (S.metric t) x
           (vec4 (b a) (b d) (b i) (b j)) := by
         apply Finset.sum_congr rfl
         intro i _
-        rw [tensor04_last_basis b _ (b a) (b d) (b i) (Z x)]
+        rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tensor04_last_basis b _ (b a) (b d) (b i) (Z x)]
         simp only [Finset.mul_sum, mul_assoc, c]
       _ = _ := by
         simp only [coordNab2Ric_eq_metricNabla2Ric, b, coordinateFrameAt_toBasis_apply]
@@ -218,7 +218,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -227,7 +227,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem ricciPair_hasDerivWithinAt_terminal_of_rhsContinuous
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b : ℝ} (hab : a < b)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (x : M) (v w : TangentSpace I x)
@@ -253,7 +253,7 @@ theorem ricciPair_hasDerivWithinAt_terminal_of_rhsContinuous
     (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsLT hab) fun t ht => (hint t ht).deriv).symm
 
 theorem ricciPair_terminal_nonpos_of_nonnegative_of_rhsContinuous
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b : ℝ} (hab : a < b)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (x : M) (v : TangentSpace I x)

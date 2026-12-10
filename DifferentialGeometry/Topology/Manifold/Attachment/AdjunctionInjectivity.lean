@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Attachment.Defs
 
 set_option autoImplicit false
 noncomputable section
-open Set Function DifferentialGeometry.Topology
+open Set Function
 namespace DifferentialGeometry.Topology.Manifold.Attachment
 variable {A B X : Type*}
 

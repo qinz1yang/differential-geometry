@@ -6,18 +6,16 @@ public section
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace IntrinsicSobolev
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev.Tensor
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,7 +27,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem smoothCcTensor_denseRange_toHs
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
     DenseRange
-      (SmoothCcTensor.toHs (g := g) (r := r) (s := s) (k := k)) := by
+      (Hilbert.toHs (g := g) (r := r) (s := s) (k := k)) := by
   have hwrap_surj :
       Function.Surjective
         (fun T : SmoothCcTensor g r s =>
@@ -46,7 +44,7 @@ theorem smoothCcTensor_denseRange_toHs
           (S : TensorPouSobolevHilbert g r s k)) :=
     UniformSpace.Completion.continuous_coe _
   have hfun :
-      (SmoothCcTensor.toHs (g := g) (r := r) (s := s) (k := k)) =
+      (Hilbert.toHs (g := g) (r := r) (s := s) (k := k)) =
         (fun S : SmoothCcTensorHs g r s k =>
             (S : TensorPouSobolevHilbert g r s k)) ∘
           (fun T : SmoothCcTensor g r s =>
@@ -55,9 +53,9 @@ theorem smoothCcTensor_denseRange_toHs
   rw [hfun]
   exact hcoe.comp (hwrap_surj.denseRange) hcont
 
-end IntrinsicSobolev
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
 end

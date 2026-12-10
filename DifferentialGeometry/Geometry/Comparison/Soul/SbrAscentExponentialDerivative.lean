@@ -13,13 +13,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -97,7 +97,7 @@ theorem normalized_ascent_level_increment (eta : ℝ → M) {a b : ℝ}
     simpa only [Function.comp_def, slope_def_field, sub_add_cancel] using hquot.comp hshift
   have hcont : ContinuousOn (fun t => F (eta t)) (Icc a b) :=
     hF.continuous.comp_continuousOn heta
-  have hupper := image_le_affine_of_upper_right_slope_le (c := 1) hcont
+  have hupper := Analysis.Calculus.image_le_affine_of_upper_right_slope_le (c := 1) hcont
     (fun t ht r hr => (hslopes t ht).eventually (gt_mem_nhds hr))
   have hnegSlopes : ∀ t ∈ Ico a b,
       Tendsto (fun u => slope (fun v => -F (eta v)) t u) (𝓝[>] t) (𝓝 (-1)) := by
@@ -106,7 +106,7 @@ theorem normalized_ascent_level_increment (eta : ℝ → M) {a b : ℝ}
     funext u
     simp only [slope_def_field]
     ring
-  have hnegative := image_le_affine_of_upper_right_slope_le (c := -1) hcont.neg
+  have hnegative := Analysis.Calculus.image_le_affine_of_upper_right_slope_le (c := -1) hcont.neg
     (fun t ht r hr => (hnegSlopes t ht).eventually (gt_mem_nhds hr))
   intro s hs
   have hhi := hupper s hs
@@ -151,7 +151,7 @@ theorem eqOn_normalized_ascent_curves (xi zeta : ℝ → M) {a b : ℝ}
   intro t ht
   rw [hxLevel t ⟨ht.1, ht.2.le⟩, hyLevel t ⟨ht.1, ht.2.le⟩, hinitial]
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end
 end
@@ -162,13 +162,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -251,7 +251,7 @@ theorem eventually_dist_div_le_of_right_velocity
     simpa only [sub_zero] using h
   have hgeod (h : ℝ) (hh : 0 < h) :
       dist (eta 0) (beta h) / h ≤ Real.sqrt (g.inner (eta 0) V V) := by
-    have hd := intrinsicGeodesic_riemannianEDist_le g hEnorm (eta 0) V hh.le
+    have hd := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm (eta 0) V hh.le
     rw [← IsRiemannianManifold.out (I := I), edist_dist] at hd
     have hd' := (ENNReal.ofReal_le_ofReal_iff
       (mul_nonneg (Real.sqrt_nonneg _) (sub_nonneg.mpr hh.le))).mp hd
@@ -303,7 +303,7 @@ theorem exists_normalized_ascent_minimizing_exp_secants
   have hlength : Real.sqrt (g.inner (eta 0)
       ((g.inner (eta 0) G G)⁻¹ • G) ((g.inner (eta 0) G G)⁻¹ • G)) =
         (Real.sqrt (g.inner (eta 0) G G))⁻¹ := by
-    rw [sqrt_gInner_smul_self g (eta 0) (inv_nonneg.mpr hnorm.le)]
+    rw [Exponential.sqrt_gInner_smul_self g (eta 0) (inv_nonneg.mpr hnorm.le)]
     have hsquare := Real.sq_sqrt hnorm.le
     have hroot : 0 < Real.sqrt (g.inner (eta 0) G G) := Real.sqrt_pos.mpr hnorm
     field_simp [hnorm.ne', hroot.ne']
@@ -336,25 +336,25 @@ theorem tendsto_normalChart_normalized_ascent
     (hvelocity 0 ⟨le_rfl, hT⟩).2.continuousWithinAt.tendsto.mono_left
       (nhdsWithin_mono _ Ioi_subset_Ici_self)
   have hsmall : ∀ᶠ h in 𝓝[>] (0 : ℝ),
-      dist (eta 0) (eta h) < expDiffeoRadius g hEnorm (eta 0) := by
+      dist (eta 0) (eta h) < Exponential.expDiffeoRadius g hEnorm (eta 0) := by
     have h := hcont.eventually
-      (Metric.ball_mem_nhds (eta 0) (expDiffeoRadius_pos g hEnorm (eta 0)))
+      (Metric.ball_mem_nhds (eta 0) (Exponential.expDiffeoRadius_pos g hEnorm (eta 0)))
     simpa only [Metric.mem_ball, dist_comm] using h
   have heq : ∀ᶠ h in 𝓝[>] (0 : ℝ),
       NormalCoordinates.normalChartAt (I := I) g (eta 0) (eta h) = (xi h : E) := by
     filter_upwards [hsmall] with h hh
     have hlen : Real.sqrt (g.inner (eta 0) (xi h) (xi h)) <
-        expDiffeoRadius g hEnorm (eta 0) := by
+        Exponential.expDiffeoRadius g hEnorm (eta 0) := by
       rw [(hxi h).2]
       exact hh
-    have hsrc := expDiffeo_mem_of_lt g hEnorm (eta 0) hlen
+    have hsrc := Exponential.expDiffeo_mem_of_lt g hEnorm (eta 0) hlen
     have hexp : NormalCoordinates.expMapDiffeo (I := I) g (eta 0) (xi h : E) = eta h :=
-      (expDiffeo_eq_intr g hEnorm (eta 0) hlen).trans (hxi h).1
+      (Exponential.expDiffeo_eq_intr g hEnorm (eta 0) hlen).trans (hxi h).1
     have hleft := (NormalCoordinates.expMapDiffeo (I := I) g (eta 0)).left_inv hsrc
     rw [hexp] at hleft
     exact hleft
   convert! hlim.congr' (heq.mono (fun h hh => congrArg (fun v : E => h⁻¹ • v) hh.symm)) using 1
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

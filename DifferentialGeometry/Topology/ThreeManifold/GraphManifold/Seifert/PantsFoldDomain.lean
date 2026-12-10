@@ -13,7 +13,7 @@ noncomputable section
 open UpperHalfPlane Matrix
 open scoped MatrixGroups
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem pantsU₄_eq_triangleU₄ : pantsU₄ = Geometry.Hyperbolic.triangleU₄ :=
   rfl
@@ -104,4 +104,4 @@ theorem pantsU₄_inv_smul_of_mem_wall_two {z : ℍ} (hz : z ∈ Geometry.Hyperb
   rw [inv_smul_eq_iff, pantsU₄_eq_triangleU₄, ← Geometry.Hyperbolic.wallReflection_two_mul_zero_smul_eq, mul_smul,
     Geometry.Hyperbolic.wallReflection_smul_smul, Geometry.Hyperbolic.wallReflection_smul_of_mem_wall hz]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

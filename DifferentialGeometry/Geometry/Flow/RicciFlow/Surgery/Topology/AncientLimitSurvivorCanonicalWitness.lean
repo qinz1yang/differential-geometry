@@ -17,14 +17,14 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open KappaSolutions
+open Perelman.KappaSolutions
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison)
 
 universe u
 
@@ -37,15 +37,15 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 private theorem localPullMetric_inner_of_eq_partialDiffeomorph
-    {A B : Type u} [TopologicalSpace A] [ChartedSpace ThreeSpace A] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ A]
-    [T2Space A] [TopologicalSpace B] [ChartedSpace ThreeSpace B] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ B]
-    (U : Opens A) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel B)
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel A B ∞) (φ : U → B)
-    (hφ : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ φ)
+    {A B : Type u} [TopologicalSpace A] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace A] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ A]
+    [T2Space A] [TopologicalSpace B] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace B] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ B]
+    (U : Opens A) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel B)
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel A B ∞) (φ : U → B)
+    (hφ : IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ φ)
     (heq : ∀ x : U, e x = φ x) :
-    ∀ (x : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
+    ∀ (x : U) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x),
       (localPullMetric g φ hφ).inner x v w =
-        g.inner (e x) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e (x : A) v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e (x : A) w) := by
+        g.inner (e x) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (x : A) v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (x : A) w) := by
   intro x v w
   have hfun : φ = fun z : U => e z := funext fun z => (heq z).symm
   rw [localPullMetric_inner, hfun]
@@ -55,57 +55,57 @@ private theorem localPullMetric_inner_of_eq_partialDiffeomorph
 theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11) :
     ∃ C : ℝ, 1 ≤ C ∧
-    ∀ (X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) (D : ℕ → RealTimeInterval)
-      (S : ∀ n, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj n).M)) (t R : ℕ → ℝ)
+    ∀ (X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (D : ℕ → Analysis.TimeInterval.RealTimeInterval)
+      (S : ∀ n, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := (X.obj n).M)) (t R : ℕ → ℝ)
       (hR : ∀ n, 0 < R n), (∀ n, IsSolutionOn (S n) (D n)) →
       (∀ n, (S n).scalar (t n) (X.obj n).basepoint = R n) →
       (∀ n, (X.obj n).metric = scaleMetric (R n) (hR n) ((S n).metric (t n))) →
       (∀ n, ∃ η : ℝ, 0 < η ∧ Icc (t n - η) (t n) ⊆ (D n).carrier) →
     ∀ (W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M)
-      (h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)),
+      (h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (W k n)),
       (∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
-        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))) →
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))) →
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
         ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, t n + s / R n ∈ (D n).carrier →
           h k n s = scaleMetric (R n) (hR n) (((S n).metric (t n + s / R n)).restrictOpen
             (W k n))) →
-    ∀ (f : ℕ → ℕ), StrictMono f → ∀ (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
-      (F : PointedRiemannianConvergenceMaps X P f), MetricComplete P →
+    ∀ (f : ℕ → ℕ), StrictMono f → ∀ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+      (F : Convergence.PointedRiemannianConvergenceMaps X P f), MetricComplete P →
       (∀ r : ℝ, 0 < r → ∀ᶠ n in atTop,
         riemannianClosedBallOf (X.obj (f n)).metric (X.obj (f n)).basepoint r ⊆ F.target n) →
     ∀ (V : ℕ → Opens P.M) (N : ℕ → ℕ),
       (∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2)) →
       (∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j) →
     ∀ (φ : ∀ k j, N k ≤ j → V k → W k (f j))
-      (hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj)),
+      (hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (φ k j hj)),
       (∀ k j (hj : N k ≤ j) (z : V k),
         ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z) →
-    ∀ (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M)
+    ∀ (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M)
       (hG : IsSolutionOn ({ metric := G } :
-        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval), G 0 = P.metric →
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M)) ancientTimeInterval), G 0 = P.metric →
     ∀ ψ : ℕ → ℕ, StrictMono ψ →
       (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-          metricDerivNormSupOn K p
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
             (localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi))
             ((G s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) →
-    ∀ κ : ℝ, IsAncientKappaSolution κ (flowOfMetric ancientTimeInterval P G hG) →
-      PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hG) 1 →
-      TangentOrientationSection P.M →
+    ∀ κ : ℝ, Perelman.CanonicalNeighborhood.IsAncientKappaSolution κ (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric ancientTimeInterval P G hG) →
+      Perelman.CanonicalNeighborhood.PointedFlowScalarAtBase (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric ancientTimeInterval P G hG) 1 →
+      DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection P.M →
       ∃ k : ℕ, 2 * C + 1 < ((k + 3 : ℕ) : ℝ) ∧ ∀ᶠ i in atTop,
         ∃ hy : (X.obj (f (ψ i))).basepoint ∈ W k (f (ψ i)),
-        ∃ K : CanonicalWitness ({ metric := h k (f (ψ i)) } :
-            SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))
+        ∃ K : Perelman.CanonicalNeighborhood.CanonicalWitness ({ metric := h k (f (ψ i)) } :
+            DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W k (f (ψ i)))) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))
             ε C C ⟨_, hy⟩ 0, K.capTubeHasNeckChart ε := by
   obtain ⟨C, δ, hC, hδ, hδ1, htr⟩ :=
-    exists_uniform_canonicalWitness_with_cap_neck_charts_of_windowedModelWitness.{u} hε hsmall
+    Perelman.CanonicalNeighborhood.exists_uniform_canonicalWitness_with_cap_neck_charts_of_windowedModelWitness.{u} hε hsmall
   refine ⟨C, hC, ?_⟩
   intro X D S t R hR hS hRdef hX hleft W h hsolh hid f hf P F hPc hcap V N hV hVF φ hφ hφF G
     hG hG0 ψ hψ hconv κ hanc hbase o
   set T : ℝ := δ⁻¹
-  set rad : ℝ := modelRadius δ
+  set rad : ℝ := Perelman.CanonicalNeighborhood.modelRadius δ
   have hT : 0 < T := inv_pos.mpr hδ
   have hrad : 0 < rad := inv_pos.mpr (Real.sqrt_pos.mpr hδ)
   have hθ : (0 : ℝ) ≤ T + 1 := by positivity
@@ -123,14 +123,14 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
   have hKsub : riemannianClosedBallOf P.metric P.basepoint rad ⊆
       riemannianClosedBallOf P.metric P.basepoint (rad + 1) :=
     riemannianClosedBallOf_mono _ _ (by linarith only)
-  have hcomplete : DifferentialGeometry.RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) P.metric :=
+  have hcomplete : DifferentialGeometry.RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P.metric :=
     ⟨MetricComplete.complete P hPc⟩
   have hKc : IsCompact (riemannianClosedBallOf P.metric P.basepoint rad) :=
     hcomplete.closedEBall_isCompact _ _
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   have hev : ∀ᶠ i in atTop, N k ≤ ψ i ∧
       IsSolutionOn ({ metric := h k (f (ψ i)) } :
-        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W k (f (ψ i)))) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
       ((W k (f (ψ i)) : Set (X.obj (f (ψ i))).M) =
           riemannianBallOf (X.obj (f (ψ i))).metric (X.obj (f (ψ i))).basepoint
             ((k + 3 : ℕ) : ℝ) ∧
@@ -155,7 +155,7 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
     change riemannianEDistOf _ _ _ < _
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.2 (by rw [hk3]; positivity)
-  let E : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M (W k (f (m i))) ∞ := fun i =>
+  let E : ∀ i, PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M (W k (f (m i))) ∞ := fun i =>
     (F.partialDiffeomorph (m i)).trans (opensInclusion (W k (f (m i))) ⟨_, hyW i⟩).symm
   have hsrcE : ∀ i, (V k : Set P.M) ⊆ (E i).source := by
     intro i z hz
@@ -172,19 +172,19 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
     change (opensInclusion (W k (f (m i))) ⟨_, hyW i⟩).symm ((F.partialDiffeomorph (m i)) z) = _
     rw [opensInclusion_symm_apply _ _ hmem]
     exact Subtype.ext (hφF k (m i) (hNk i) z).symm
-  let Sw : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V k) := fun i =>
-    (({ metric := h k (f (m i)) } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i))))).localPullback
+  let Sw : ∀ i, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := V k) := fun i =>
+    (({ metric := h k (f (m i)) } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W k (f (m i))))).localPullback
       (φ k (m i) (hNk i)) (hφ k (m i) (hNk i))
-  have hSw : ∀ i, IsSolutionOn (Sw i) (RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) := fun i =>
+  have hSw : ∀ i, IsSolutionOn (Sw i) (Analysis.TimeInterval.RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) := fun i =>
     (isSolutionOn_timeRestrict
-      (D' := RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) (hi₀ _ (hm i)).2.1
+      (D' := Analysis.TimeInterval.RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) (hi₀ _ (hm i)).2.1
       (fun s (hs : s ∈ Icc (-(T + 1)) 0) => (⟨by rw [hk2]; linarith only [hk, hrad, hC, hs.1], hs.2⟩ :
         s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0))
       (fun s (hs : s ∈ Ioo (-(T + 1)) 0) => (⟨by rw [hk2]; linarith only [hk, hrad, hC, hs.1], hs.2⟩ :
         s ∈ Ioo (-((k + 2 : ℕ) : ℝ)) 0))).localPullback _ _
-  let Glim : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) :=
-    ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M))
-  have hGlim : IsSolutionOn Glim (RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) :=
+  let Glim : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M) :=
+    ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.M))
+  have hGlim : IsSolutionOn Glim (Analysis.TimeInterval.RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) :=
     isSolutionOn_timeRestrict hG (fun s hs => (show s ≤ 0 from hs.2))
       (fun s hs => (show s < 0 from hs.2))
   have hpair := fun i s =>
@@ -192,25 +192,25 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
       (φ k (m i) (hNk i)) (hφ k (m i) (hNk i)) (hEφ i)
   have hconvW : ∀ K : Set (V k), IsCompact K → ∀ r : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N' : ℕ, ∀ i ≥ N', ∀ s ∈ Icc (-T) 0,
-        metricDerivNormSupOn K r ((Sw i).metric s)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K r ((Sw i).metric s)
           ((Glim.metric s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < e := by
     intro K hK r e he
     obtain ⟨j₀, hj⟩ := hconv k K hK r e he
     refine ⟨j₀, fun i hi s hs => ?_⟩
     obtain ⟨_, hb⟩ := hj (i + i₀) (hi.trans (Nat.le_add_right _ _))
     exact hb s ⟨by rw [hk1]; linarith only [hk, hrad, hC, hs.1], hs.2⟩
-  have hcmp := eventually_metricComparisonOn_of_local_flow_convergence (V k) Sw hSw Glim hGlim
+  have hcmp := Perelman.CanonicalNeighborhood.eventually_metricComparisonOn_of_local_flow_convergence (V k) Sw hSw Glim hGlim
     (a := -(T + 1)) (c := -T) (b := 0) (by linarith only) (by linarith only [hT]) rfl (fun _ hx => hx)
     (P.metric.restrictOpen (V k)) hconvW (fun i => h k (f (m i)))
     (fun i => (E i : P.M → W k (f (m i)))) hpair
     (uniqueDiffOn_Icc (show -T < 0 by linarith only [hT])) subset_rfl hKc (hKsub.trans hKV)
-    (modelOrder δ) hδ
-  have hwit : ∀ i, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn Glim.metric (h k (f (m i)))
+    (Perelman.CanonicalNeighborhood.modelOrder δ) hδ
+  have hwit : ∀ i, Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn Glim.metric (h k (f (m i)))
       (E i : P.M → W k (f (m i)))
-      (riemannianClosedBallOf P.metric P.basepoint rad) (Icc (-T) 0) (modelOrder δ) δ) →
+      (riemannianClosedBallOf P.metric P.basepoint rad) (Icc (-T) 0) (Perelman.CanonicalNeighborhood.modelOrder δ) δ) →
       ∃ hy : (X.obj (f (m i))).basepoint ∈ W k (f (m i)),
-      ∃ K : CanonicalWitness ({ metric := h k (f (m i)) } :
-          SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))
+      ∃ K : Perelman.CanonicalNeighborhood.CanonicalWitness ({ metric := h k (f (m i)) } :
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W k (f (m i)))) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))
           ε C C ⟨_, hy⟩ 0, K.capTubeHasNeckChart ε := by
     rintro i ⟨cmp⟩
     have hRn := hR (f (m i))
@@ -227,7 +227,7 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
       rw [hX, DifferentialGeometry.scaleMetric_restrictOpen
         ((S (f (m i))).metric (t (f (m i)))) (W k (f (m i))) (hR (f (m i)))]
     have hQ1 : metricScalarAt (h k (f (m i)) 0) ⟨_, hyW i⟩ = 1 := by
-      rw [hh0, metricScalarAt_restrictOpen, hX, Geometry.Curvature.metricScalarAt_scaleMetric]
+      rw [hh0, RicciRestriction.metricScalarAt_restrictOpen, hX, Geometry.Curvature.metricScalarAt_scaleMetric]
       change (R (f (m i)))⁻¹ *
         metricScalarAt ((S (f (m i))).metric (t (f (m i)))) _ = 1
       have hscalar : metricScalarAt ((S (f (m i))).metric (t (f (m i))))
@@ -237,7 +237,7 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
       change riemannianEDistOf _ _ _ ≤ _
       rw [riemannianEDistOf_self]
       exact bot_le)
-    have hcapW : riemannianBallOf (h k (f (m i)) 0) ⟨_, hyW i⟩ (modelRadius δ - 1) ⊆
+    have hcapW : riemannianBallOf (h k (f (m i)) 0) ⟨_, hyW i⟩ (Perelman.CanonicalNeighborhood.modelRadius δ - 1) ⊆
         (E i) '' (E i).source := by
       rw [hh0]
       intro w hw
@@ -261,7 +261,7 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
       ((hEφ i ⟨_, hbV⟩).trans
         (Subtype.ext ((hφF k (m i) (hNk i) ⟨_, hbV⟩).trans (F.basepoint_map (m i))))) cmp hcapW
     have hregh : Ioo (0 - (δ * metricScalarAt (h k (f (m i)) 0) ⟨_, hyW i⟩)⁻¹) 0 ⊆
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 hL).regular := by
+        (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 hL).regular := by
       rw [hQ1, mul_one]
       intro s hs
       exact ⟨by rw [hk2]; linarith only [hk, hrad, hC, hs.1], hs.2⟩
@@ -276,41 +276,41 @@ end Limit
 
 section Conversion
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private theorem exists_neck_of_cast_metric {g g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} (hg : g = g')
-    {ε C1 C2 : ℝ} {x : M} (W : SpatialCanonicalWitness g ε C1 C2 x)
+private theorem exists_neck_of_cast_metric {g g' : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} (hg : g = g')
+    {ε C1 C2 : ℝ} {x : M} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x)
     (hW : W.capTubeHasNeckChart ε) :
-    ∃ W' : SpatialCanonicalWitness g' ε C1 C2 x, W'.capTubeHasNeckChart ε ∧
-      ((∃ n, W'.alternative = SpatialCanonicalAlternative.neck n) → ∃ n, W.alternative = SpatialCanonicalAlternative.neck n) ∧
+    ∃ W' : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g' ε C1 C2 x, W'.capTubeHasNeckChart ε ∧
+      ((∃ n, W'.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) → ∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) ∧
       W'.radius = W.radius := by
   subst hg
   exact ⟨W, hW, id, rfl⟩
 
-private theorem exists_neck_of_cast_point {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {ε C1 C2 : ℝ}
-    {p q : M} (hpq : p = q) (W : SpatialCanonicalWitness g ε C1 C2 p)
-    (h : ∃ n, (hpq ▸ W : SpatialCanonicalWitness g ε C1 C2 q).alternative = SpatialCanonicalAlternative.neck n) :
-    ∃ n, W.alternative = SpatialCanonicalAlternative.neck n := by
+private theorem exists_neck_of_cast_point {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {ε C1 C2 : ℝ}
+    {p q : M} (hpq : p = q) (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 p)
+    (h : ∃ n, (hpq ▸ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 q).alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) :
+    ∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n := by
   subst hpq
   exact h
 
 omit [SigmaCompactSpace M] in
 private theorem exists_neck_of_alternative_pushforward_eq_neck
-    {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
-    [T2Space N] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
-    {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {eps C : ℝ} {x : N} {V : Set N}
-    {A : SpatialCanonicalAlternative h eps C x V} {e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞}
-    {hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-      g.inner (e z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z w) = h.inner z v w}
+    {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N]
+    [T2Space N] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N} {eps C : ℝ} {x : N} {V : Set N}
+    {A : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative h eps C x V} {e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞}
+    {hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+      g.inner (e z) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z w) = h.inner z v w}
     {hV : V ⊆ e.source} {hVc : IsCompact V}
-    {hdist : ∀ y ∈ V, Geometry.Metric.metricDistance h x y ≤ Geometry.Metric.metricDistance g (e x) (e y)}
-    {hneck : ∀ n, A = SpatialCanonicalAlternative.neck n → ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source}
-    {hcap : ∀ c d, A = SpatialCanonicalAlternative.cap c d →
+    {hdist : ∀ y ∈ V, DifferentialGeometry.Geometry.Neck.metricDistance h x y ≤ DifferentialGeometry.Geometry.Neck.metricDistance g (e x) (e y)}
+    {hneck : ∀ n, A = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n → ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source}
+    {hcap : ∀ c d, A = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ e.source}
-    {n : SpatialLocalNeck g eps (e x) (e '' V)}
-    (heq : A.pushforward e hiso hV hVc hdist hneck hcap = SpatialCanonicalAlternative.neck n) :
-    ∃ n', A = SpatialCanonicalAlternative.neck n' := by
+    {n : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalNeck g eps (e x) (e '' V)}
+    (heq : A.pushforward e hiso hV hVc hdist hneck hcap = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) :
+    ∃ n', A = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n' := by
   cases A with
   | neck data => exact ⟨data, rfl⟩
   | cap data deep => cases heq
@@ -318,43 +318,43 @@ private theorem exists_neck_of_alternative_pushforward_eq_neck
   | round whole data => cases heq
 
 private theorem exists_neck_of_witness_pushforward_eq_neck
-    {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
-    [T2Space N] [SigmaCompactSpace N] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
-    {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {eps C1 C2 : ℝ} {x : N}
-    (W : SpatialCanonicalWitness h eps C1 C2 x) (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞)
-    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-      g.inner (e z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z w) = h.inner z v w)
+    {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ N]
+    [T2Space N] [SigmaCompactSpace N] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N} {eps C1 C2 : ℝ} {x : N}
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness h eps C1 C2 x) (e : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel N M ∞)
+    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
+      g.inner (e z) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e z w) = h.inner z v w)
     {R : ℝ} (hR : 2 * W.radius < R) (hcpt : IsCompact (riemannianClosedBallOf h x R))
     (hsrc : riemannianClosedBallOf h x R ⊆ e.source)
-    (hneck : ∀ n, W.alternative = SpatialCanonicalAlternative.neck n →
+    (hneck : ∀ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n →
       ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, n.neck.map z ∈ e.source)
-    (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
+    (hcap : ∀ c d, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ e.source)
-    {n : SpatialLocalNeck g eps (e x) (W.pushforward e hiso hR hcpt hsrc hneck hcap).domain.carrier}
-    (heq : (W.pushforward e hiso hR hcpt hsrc hneck hcap).alternative = SpatialCanonicalAlternative.neck n) :
-    ∃ n', W.alternative = SpatialCanonicalAlternative.neck n' := by
-  change W.alternative.pushforward e hiso (domain_subset_of_ball_subset W hR hsrc)
-    W.domain.compact (metricDistance_le_image W e hiso hR hcpt hsrc) hneck hcap = _ at heq
+    {n : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalNeck g eps (e x) (W.pushforward e hiso hR hcpt hsrc hneck hcap).domain.carrier}
+    (heq : (W.pushforward e hiso hR hcpt hsrc hneck hcap).alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) :
+    ∃ n', W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n' := by
+  change W.alternative.pushforward e hiso (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.domain_subset_of_ball_subset W hR hsrc)
+    W.domain.compact (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.metricDistance_le_image W e hiso hR hcpt hsrc) hneck hcap = _ at heq
   exact exists_neck_of_alternative_pushforward_eq_neck heq
 
 omit [SigmaCompactSpace M] in
 private theorem exists_neck_of_alternative_scaleMetric_eq_neck
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps C : ℝ} {x : M} {V : Set M} {c : ℝ} {hc : 0 < c}
-    {A : SpatialCanonicalAlternative g eps C x V}
-    {n : SpatialLocalNeck (scaleMetric c hc g) eps x V}
-    (heq : A.scaleMetric c hc = SpatialCanonicalAlternative.neck n) : ∃ n', A = SpatialCanonicalAlternative.neck n' := by
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps C : ℝ} {x : M} {V : Set M} {c : ℝ} {hc : 0 < c}
+    {A : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative g eps C x V}
+    {n : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalNeck (scaleMetric c hc g) eps x V}
+    (heq : A.scaleMetric c hc = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) : ∃ n', A = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n' := by
   cases A with
   | neck data => exact ⟨data, rfl⟩
   | cap data deep => cases heq
   | positive whole data sec => cases heq
   | round whole data => cases heq
 
-private theorem exists_neck_of_toSpatial_eq_neck {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps C1 C2 t : ℝ} {x : M}
-    (K : CanonicalWitness S D eps C1 C2 x t)
-    (h : ∃ n, K.toSpatial.alternative = SpatialCanonicalAlternative.neck n) : ∃ n, K.alternative = CanonicalAlternative.neck n := by
+private theorem exists_neck_of_toSpatial_eq_neck {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps C1 C2 t : ℝ} {x : M}
+    (K : Perelman.CanonicalNeighborhood.CanonicalWitness S D eps C1 C2 x t)
+    (h : ∃ n, K.toSpatial.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) : ∃ n, K.alternative = Perelman.CanonicalNeighborhood.CanonicalAlternative.neck n := by
   obtain ⟨n, hn⟩ := h
-  change K.alternative.toSpatial = SpatialCanonicalAlternative.neck n at hn
+  change K.alternative.toSpatial = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n at hn
   cases halt : K.alternative with
   | neck data => exact ⟨data, rfl⟩
   | cap data deep =>
@@ -368,30 +368,30 @@ private theorem exists_neck_of_toSpatial_eq_neck {D : RealTimeInterval}
     cases hn
 
 theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen [CompactSpace M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {R : ℝ} (hR : 0 < R) (U : Opens M) (x : U)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {R : ℝ} (hR : 0 < R) (U : Opens M) (x : U)
     (hQ : metricScalarAt g x.val = R) {L : ℝ} (hL : -L ≤ 0)
-    (h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel U) (hh0 : h 0 = scaleMetric R hR (g.restrictOpen U))
+    (h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel U) (hh0 : h 0 = scaleMetric R hR (g.restrictOpen U))
     {ε C : ℝ}
-    (K : CanonicalWitness ({ metric := h } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U)) (RealTimeInterval.closed (-L) 0 hL) ε C C x 0)
+    (K : Perelman.CanonicalNeighborhood.CanonicalWitness ({ metric := h } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := U)) (Analysis.TimeInterval.RealTimeInterval.closed (-L) 0 hL) ε C C x 0)
     (hK : K.capTubeHasNeckChart ε)
     (hball : riemannianClosedBallOf (scaleMetric R hR g) x.val (2 * C + 1) ⊆ U) :
-    ∃ W : SpatialCanonicalWitness g ε C C x.val, W.capTubeHasNeckChart ε ∧
-      ((∃ n, W.alternative = SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = CanonicalAlternative.neck n) := by
-  set g' : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M := scaleMetric R hR g with hg'
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C C x.val, W.capTubeHasNeckChart ε ∧
+      ((∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = Perelman.CanonicalNeighborhood.CanonicalAlternative.neck n) := by
+  set g' : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M := scaleMetric R hR g with hg'
   have hpull : h 0 = localPullMetric g' Subtype.val (isLocalDiffeomorph_subtype_val U) := by
     rw [hh0, DifferentialGeometry.scaleMetric_restrictOpen g U hR, localPullMetric_subtype_val]
   have hscal : metricScalarAt (h 0) x = 1 := by
-    rw [hh0, Geometry.Curvature.metricScalarAt_scaleMetric, metricScalarAt_restrictOpen, hQ,
+    rw [hh0, Geometry.Curvature.metricScalarAt_scaleMetric, RicciRestriction.metricScalarAt_restrictOpen, hQ,
       inv_mul_cancel₀ hR.ne']
   have hrad0 : K.toSpatial.radius ≤ C := by
     have h1 := K.radius_upper
     change K.radius ≤ C / Real.sqrt (metricScalarAt (h 0) x) at h1
     rw [hscal, Real.sqrt_one, div_one] at h1
     exact h1
-  obtain ⟨W₀, hW₀, hn₀, hrad⟩ : ∃ W₀ : SpatialCanonicalWitness
+  obtain ⟨W₀, hW₀, hn₀, hrad⟩ : ∃ W₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
       (localPullMetric g' Subtype.val (isLocalDiffeomorph_subtype_val U)) ε C C x,
       W₀.capTubeHasNeckChart ε ∧
-      ((∃ n, W₀.alternative = SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = CanonicalAlternative.neck n) ∧ W₀.radius ≤ C := by
+      ((∃ n, W₀.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = Perelman.CanonicalNeighborhood.CanonicalAlternative.neck n) ∧ W₀.radius ≤ C := by
     obtain ⟨W₀, hW₀, hn₀, hr⟩ := exists_neck_of_cast_metric hpull K.toSpatial
       (K.capTubeHasNeckChart_toSpatial hK)
     exact ⟨W₀, hW₀, fun hn => exists_neck_of_toSpatial_eq_neck K (hn₀ hn), hr ▸ hrad0⟩
@@ -411,7 +411,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen [Compact
   let W₁ := W₀.pushforwardOfInjective (isLocalDiffeomorph_subtype_val U) Subtype.val_injective
     hR' hcpt
   have hW₁ : W₁.capTubeHasNeckChart ε := hW₀.pushforwardOfInjective _ _ hR' hcpt
-  have hn₁ : (∃ n, W₁.alternative = SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = CanonicalAlternative.neck n := by
+  have hn₁ : (∃ n, W₁.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) → ∃ n, K.alternative = Perelman.CanonicalNeighborhood.CanonicalAlternative.neck n := by
     intro hn
     refine hn₀ ?_
     obtain ⟨n, hn'⟩ := exists_neck_of_cast_point _ _ hn
@@ -428,4 +428,4 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen [Compact
 
 end Conversion
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Surgery.Topology

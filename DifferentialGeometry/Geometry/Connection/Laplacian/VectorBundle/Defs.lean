@@ -64,7 +64,7 @@ def rawBundleEndomorphismConnLap
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)
     (A : (x : M) → V x →L[ℝ] V x) (x : M) : V x →L[ℝ] V x :=
   rawBundleConnLap (I := I) g
-    (HomConnectionGen.homBundleCovariantDerivativeGen
+    (HomBundle.General.homBundleCovariantDerivativeGen
       I M F V F V cov cov) A x
 
 end Smoothness

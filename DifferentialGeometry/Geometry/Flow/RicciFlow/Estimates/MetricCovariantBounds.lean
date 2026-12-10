@@ -8,9 +8,9 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
+open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 
@@ -62,35 +62,35 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem metricCovOrderBound_stage_closed {D : RealTimeInterval} [I.Boundaryless]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+theorem metricCovOrderBound_stage_closed {D : Analysis.TimeInterval.RealTimeInterval} [I.Boundaryless]
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 ≤ T) (hreg : Ioo 0 T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (gRef : SmoothRiemannianMetric I M) (U : Set M) (hU : IsOpen U)
     (N : ℕ) (hN : 1 ≤ N) (Bmax : ℝ) (hBmax : 1 ≤ Bmax)
-    (hequiv : ∀ t ∈ Icc 0 T, MetricUniformEquivalentOn U gRef (S.metric t) Bmax)
+    (hequiv : ∀ t ∈ Icc 0 T, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn U gRef (S.metric t) Bmax)
     (Cg : ℕ → ℝ)
     (hprev : ∀ r : ℕ, 1 ≤ r → r < N → ∀ t ∈ Icc 0 T, ∀ x ∈ U,
-      metricCovDerivNorm r (S.metric t) gRef x ≤ Cg r)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm r (S.metric t) gRef x ≤ Cg r)
     (KShi : ℝ) (hKShi : 0 ≤ KShi)
-    (hShi : MovingShiBoundOn U 0 T (fun _ t => S.metric t) N KShi)
+    (hShi : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn U 0 T (fun _ t => S.metric t) N KShi)
     (A : ℝ) (hA : 0 ≤ A)
-    (hinit : ∀ x ∈ U, metricCovDerivNorm N (S.metric 0) gRef x ≤ A) :
+    (hinit : ∀ x ∈ U, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm N (S.metric 0) gRef x ≤ A) :
     ∀ t ∈ Icc 0 T, ∀ x ∈ U,
-      metricCovDerivNorm N (S.metric t) gRef x ≤
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm N (S.metric t) gRef x ≤
         metricCovOrderEvolutionConstant
-          (ricTowerCoeffs (Module.finrank ℝ E) N Bmax Cg KShi).slope
-          (ricTowerCoeffs (Module.finrank ℝ E) N Bmax Cg KShi).offset T A := by
-  let C := (ricTowerCoeffs (Module.finrank ℝ E) N Bmax Cg KShi).slope
-  let B := (ricTowerCoeffs (Module.finrank ℝ E) N Bmax Cg KShi).offset
-  have hCB := ricCoeffs_nonneg (Module.finrank ℝ E) N Bmax Cg KShi hBmax hKShi
-  have hric := ric_bound_field_on (I := I) hU N hN Bmax hBmax (fun _ => hequiv)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.ricTowerCoeffs (Module.finrank ℝ E) N Bmax Cg KShi).slope
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.ricTowerCoeffs (Module.finrank ℝ E) N Bmax Cg KShi).offset T A := by
+  let C := (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.ricTowerCoeffs (Module.finrank ℝ E) N Bmax Cg KShi).slope
+  let B := (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.ricTowerCoeffs (Module.finrank ℝ E) N Bmax Cg KShi).offset
+  have hCB := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.ricCoeffs_nonneg (Module.finrank ℝ E) N Bmax Cg KShi hBmax hKShi
+  have hric := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.ric_bound_field_on (I := I) hU N hN Bmax hBmax (fun _ => hequiv)
     Cg (fun r h1 hr _ => hprev r h1 hr) KShi hKShi hShi
   intro t ht x hx
-  let u := fun s => metricCovDerivNorm N (S.metric s) gRef x ^ 2
+  let u := fun s => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm N (S.metric s) gRef x ^ 2
   have hu : ContinuousOn u (Icc 0 T) := by
     have hh := Geometry.Metric.Convergence.metricCovDerivNorm_joint_continuousOn S.metric (Icc 0 T) hgram gRef N
     exact (hh.comp (continuous_id.prodMk continuous_const).continuousOn
@@ -108,17 +108,17 @@ theorem metricCovOrderBound_stage_closed {D : RealTimeInterval} [I.Boundaryless]
       intro _ r hr
       have hr' : r = s := le_antisymm hr.2 hr.1
       exact hr' ▸ hreg hs
-    have hev := hevComp_of_solutions (I := I) (N := N) (gRef := gRef)
+    have hev := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.hevComp_of_solutions (I := I) (N := N) (gRef := gRef)
       (fun _ => D) (fun _ => S) (fun _ => hS) (fun _ _ => rfl) hwin
-      (fun _ => solutionTowerSwap_regularity gRef S hS N (fun {r} hr => D.regular_isOpen.mem_nhds hr))
-    have hnorm := normsq_evolution_of_comp (I := I) (K := U)
+      (fun _ => DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionTowerSwap_regularity gRef S hS N (fun {r} hr => D.regular_isOpen.mem_nhds hr))
+    have hnorm := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.normsq_evolution_of_comp (I := I) (K := U)
       (fun i y _ r hr v => hev i y r hr v)
     obtain ⟨d, hd, hb⟩ := hnorm 0 x hx s ⟨le_rfl, le_rfl⟩
     refine ⟨d, hd, ?_⟩
     have hq := hric 0 s (Ioo_subset_Icc_self hs) x hx
     let q := Real.sqrt (normSq0S gRef x (N + 2)
-      (nablaRicReal (fun _ t => S.metric t) gRef N 0 s x))
-    let y := metricCovDerivNorm N (S.metric s) gRef x
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.nablaRicReal (fun _ t => S.metric t) gRef N 0 s x))
+    let y := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm N (S.metric s) gRef x
     have hq0 : 0 ≤ q := Real.sqrt_nonneg _
     have hy0 : 0 ≤ y := Real.sqrt_nonneg _
     have hqle : q ≤ C * y + B := hq
@@ -137,7 +137,7 @@ theorem metricCovOrderBound_stage_closed {D : RealTimeInterval} [I.Boundaryless]
     (show u 0 + metricCovOrderEvolutionBeta B / metricCovOrderEvolutionAlpha C ≤
       A ^ 2 + metricCovOrderEvolutionBeta B / metricCovOrderEvolutionAlpha C by linarith)
       (Real.exp_pos _).le)
-  change metricCovDerivNorm N (S.metric t) gRef x ≤
+  change DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm N (S.metric t) gRef x ≤
     Real.sqrt (Real.exp (metricCovOrderEvolutionAlpha C * T) *
       (A ^ 2 + metricCovOrderEvolutionBeta B / metricCovOrderEvolutionAlpha C))
   exact (Real.le_sqrt (Real.sqrt_nonneg _) (by positivity)).mpr hsq

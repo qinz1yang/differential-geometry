@@ -14,7 +14,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 section
 
@@ -90,8 +90,8 @@ noncomputable def CurveMap.sweptAnnulus (c : CurveMap M)
   map := ⟨fun p => c p.2 (s + (t - s) * (p.1 : ℝ)), c.continuous_sweptAnnulus hc hs ht⟩
   isLipschitz := c.isLipschitz_sweptAnnulus g hc hs ht
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CurveMap.riemannianAreaDensity_sweptAnnulus_le (c : CurveMap M)
     (g : SmoothRiemannianMetric I M) {a b s t : ℝ}
     (hc : c.SmoothOn (I := I) (Icc a b))
@@ -185,8 +185,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CurveMap.annulusArea_sweptAnnulus_self (c : CurveMap M)
     (g : SmoothRiemannianMetric I M) {a b s : ℝ}
     (hc : c.SmoothOn (I := I) (Icc a b)) (hs : s ∈ Icc a b) :
@@ -242,7 +242,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 end
 
@@ -254,7 +254,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [IsManifold I ∞ M] in
 theorem loopFamily_homotopic_of_smoothOn
-    (γ : ℝ → Surgery.Topology.ContinuousFreeLoop M) {a b s t : ℝ}
+    (γ : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop M) {a b s t : ℝ}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc s b) : (γ s).Homotopic (γ t) := by
   refine ⟨{
@@ -268,37 +268,37 @@ theorem loopFamily_homotopic_of_smoothOn
     simp
 
 theorem loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop
-    (g : ℝ → SmoothRiemannianMetric I M) (γ : ℝ → Surgery.Topology.ContinuousFreeLoop M)
-    (t : ℝ) (hγ : ¬ Surgery.Topology.IsContractibleLoop (γ t)) :
-    loopFamilyLeastArea g γ t = 0 := by
-  rw [loopFamilyLeastArea, Geometry.Measure.Area.FreeLoop.competitorAreas_eq_empty_of_not_isContractibleLoop _ _ hγ,
+    (g : ℝ → SmoothRiemannianMetric I M) (γ : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop M)
+    (t : ℝ) (hγ : ¬ DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (γ t)) :
+    AreaEvolution.Basic.loopFamilyLeastArea g γ t = 0 := by
+  rw [AreaEvolution.Basic.loopFamilyLeastArea, DifferentialGeometry.Geometry.Measure.Area.competitorAreas_eq_empty_of_not_isContractibleLoop _ _ hγ,
     Real.sInf_empty]
 
 variable [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M]
-    [I.Boundaryless] {D : RealTimeInterval} {a b : ℝ}
+    [I.Boundaryless] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem loopFamilyLeastArea_le_add_annulusArea
     (g : SmoothRiemannianMetric I M)
-    (γ : ℝ → Surgery.Topology.ContinuousFreeLoop M) {s t : ℝ}
+    (γ : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop M) {s t : ℝ}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc s b) :
-    loopFamilyLeastArea (fun _ => g) γ t ≤ loopFamilyLeastArea (fun _ => g) γ s +
+    AreaEvolution.Basic.loopFamilyLeastArea (fun _ => g) γ t ≤ AreaEvolution.Basic.loopFamilyLeastArea (fun _ => g) γ s +
       DifferentialGeometry.Geometry.Measure.annulusArea g ((curveOfLoopFamily γ).sweptAnnulus g hγ hs ht).map := by
-  by_cases hctr : Surgery.Topology.IsContractibleLoop (γ s)
+  by_cases hctr : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (γ s)
   · have htt : t ∈ Icc a b := ⟨hs.1.trans ht.1, ht.2⟩
-    have hctr' : Surgery.Topology.IsContractibleLoop (γ t) := by
+    have hctr' : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (γ t) := by
       obtain ⟨q, hq⟩ := hctr
       exact ⟨q, (loopFamily_homotopic_of_smoothOn γ hγ hs ht).symm.trans hq⟩
     let A := (curveOfLoopFamily γ).sweptAnnulus g hγ hs ht
-    refine Geometry.Measure.Area.FreeLoop.leastArea_le_add_of_disk_attachment g (γ s) (γ t) hctr
-      ((regularLoopSlice γ hγ s hs).isLipschitz g) A ?_
+    refine DifferentialGeometry.Geometry.Measure.Area.leastArea_le_add_of_disk_attachment g (γ s) (γ t) hctr
+      ((AreaEvolution.Basic.regularLoopSlice γ hγ s hs).isLipschitz g) A ?_
     intro u
     refine DifferentialGeometry.Geometry.Measure.disk_annulus_gluing g (γ s) (γ t) u A ?_ ?_
     · intro θ
       simp [A, CurveMap.sweptAnnulus, curveOfLoopFamily]
     · intro θ
       simp [A, CurveMap.sweptAnnulus, curveOfLoopFamily]
-  · have hctr' : ¬ Surgery.Topology.IsContractibleLoop (γ t) := by
+  · have hctr' : ¬ DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop (γ t) := by
       rintro ⟨q, hq⟩
       exact hctr ⟨q, (loopFamily_homotopic_of_smoothOn γ hγ hs ht).trans hq⟩
     rw [loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop _ γ s hctr,
@@ -314,8 +314,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 end
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

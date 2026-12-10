@@ -4,25 +4,26 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowM
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Dist
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
-theorem edist_le_of_stage_bounds {i j : Fin (H.eventCount + 1)} (hij : i ≤ j)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.edist_le_of_stage_bounds {i j : Fin (H.eventCount + 1)} (hij : i ≤ j)
     (P Q : ∀ k : Fin (H.eventCount + 1), i ≤ k → k ≤ j → (H.stage k).Carrier)
     {v s Λ : ℝ} (hΛ : 0 ≤ Λ) (hiv : H.time i ≤ v)
     (hvi : ∀ e : Fin H.eventCount, i = e.castSucc → v < H.time e.succ)
@@ -85,13 +86,13 @@ theorem edist_le_of_stage_bounds {i j : Fin (H.eventCount + 1)} (hij : i ≤ j)
           ring
   exact key _ i le_rfl hij rfl v le_rfl hiv hvs hvi
 
-theorem edist_trace_le_of_stage_bounds
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.edist_trace_le_of_stage_bounds
     {T aSeed s v : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (hav : aSeed ≤ v)
     (hvs : v ≤ s) {p : (H.stageAt T).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     {x : (H.stageAt s).Carrier}
-    (tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x)
+    (tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x)
     {Λ : ℝ} (hΛ : 0 ≤ Λ)
     (hsmooth : ∀ t : ℝ, (v : ℝ) ≤ t → H.time (H.activeStage s) ≤ t → t ≤ s →
       riemannianEDistOf (H.stageMetric (H.activeStage s) t)
@@ -142,10 +143,10 @@ theorem edist_trace_le_of_stage_bounds
     (fun e he1 he2 t h1 h2 h3 => hevent e _ _ he1 he2 t h1 h2 h3)
   rwa [tr.endpoint_eq] at hchain
 
-theorem hdist_rel_of_stage_bounds
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hdist_rel_of_stage_bounds
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)
     {p : (H.stageAt T).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (y : (H.stageAt s).Carrier) {Q L θ Rad Λ : ℝ} (hΛ : 0 ≤ Λ)
     (hnum : Rad / Real.sqrt Q + Λ * (θ / Q) ≤ L / Real.sqrt Q)
@@ -160,7 +161,7 @@ theorem hdist_rel_of_stage_bounds
           ENNReal.ofReal (Λ * ((s : ℝ) - t)))
     (hevent : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
       ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
         (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
         (h4 : e.succ ≤ H.activeStage s) (t : ℝ),
@@ -174,7 +175,7 @@ theorem hdist_rel_of_stage_bounds
           ENNReal.ofReal (Λ * (H.time e.succ - t))) :
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
             (seedTrace.point (H.activeStage v) (H.activeStage_mono hav)
               (H.activeStage_mono (hvs.trans hsT)))
@@ -210,10 +211,10 @@ theorem hdist_rel_of_stage_bounds
 
 end ObservedHistory
 
-theorem hD1_of_stage_bounds (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
+theorem hD1_of_stage_bounds (Hs : ℕ → EventData.ObservedHistory.{u}) {A₀ : ℝ}
     (t : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (p : ∀ n, ((Hs n).stageAt (t n)).Carrier) (r : ℕ → ℝ)
     (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (haT : ∀ n, aSeed n ≤ t n)
-    (seedTrace : ∀ n, BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage (aSeed n))
       ((Hs n).activeStage (t n)) ((Hs n).activeStage_mono (haT n)) (p n))
     (s : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (hst : ∀ n, s n ≤ t n) (has : ∀ n, aSeed n ≤ s n)
     (y : ∀ n, ((Hs n).stageAt (s n)).Carrier) (R : ℕ → ℝ) (hR : ∀ᶠ n in atTop, 0 < R n)
@@ -237,7 +238,7 @@ theorem hD1_of_stage_bounds (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
           (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
           (s n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
           ((Hs n).activeStage_mono hvs) x,
         ∀ (e : Fin (Hs n).eventCount) (h1 : (Hs n).activeStage (aSeed n) ≤ e.castSucc)
           (h2 : e.succ ≤ (Hs n).activeStage (t n)) (h3 : (Hs n).activeStage v ≤ e.castSucc)
@@ -254,7 +255,7 @@ theorem hD1_of_stage_bounds (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
       ∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
           (D / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvs : v ≤ s n), (s n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (s n))
         ((Hs n).activeStage_mono hvs) x,
       ∀ hav : aSeed n ≤ v,
         riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage v) v)
@@ -310,7 +311,7 @@ theorem hD1_of_stage_bounds (Hs : ℕ → ObservedHistory.{u}) {A₀ : ℝ}
         rw [add_div]
         linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Dist
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -318,7 +319,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem hdist_fixed_of_stage_bounds {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hdist_fixed_of_stage_bounds {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A₀ : ℝ} (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
@@ -403,15 +404,16 @@ theorem hdist_fixed_of_stage_bounds {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((F.tower.history (ind n)).toHistory.activeStage_mono hvs)) <
           ENNReal.ofReal ((A₀ + 1) * r n) :=
   distance_bound_of_sublinear_error ind t p r hr aSeed haT seedTrace s hst y R hR hX
-    (hD1_of_stage_bounds (fun n => (F.tower.history (ind n)).toHistory) t p r aSeed haT
+    (LongTime.Dist.hD1_of_stage_bounds (fun n => (F.tower.history (ind n)).toHistory) t p r aSeed haT
       seedTrace s hst has y R hR hcenter hrate)
 
 end DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable (H : ObservedHistory.{u})
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

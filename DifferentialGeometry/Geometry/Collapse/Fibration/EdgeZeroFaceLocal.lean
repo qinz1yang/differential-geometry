@@ -10,16 +10,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -43,12 +41,12 @@ theorem gafStageTags_two_subset_one :
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ t, ?_⟩
   rcases t with _ | _ | _ | _ | _ <;> simp_all [cgpInEdgeProjectionTags, cgpInSlimProjectionTags]
 
-theorem gafStageQ_two_starProjection_one (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
+theorem gafStageQ_two_starProjection_one (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
     (gafStageQ L Z 2).starProjection ((gafStageQ L Z 1).starProjection y) =
       (gafStageQ L Z 2).starProjection y := by
   classical
   rw [gafStageQ_starProjection, gafStageQ_starProjection]
-  have h := blockRestrict_comp (V := fun _ : GlobalBlockIndex L Z => ℝ²) (gafStageTags L Z 1)
+  have h := DifferentialGeometry.Geometry.Metric.blockRestrict_comp (V := fun _ : GlobalBlockIndex L Z => ℝ²) (gafStageTags L Z 1)
     (gafStageTags L Z 2)
   rw [Finset.inter_eq_right.mpr (gafStageTags_two_subset_one L Z)] at h
   exact congrArg (fun A => A y) h
@@ -110,13 +108,13 @@ private theorem zero_face_pointwise_local {Y B ι : Type*}
     exact hfrk k (hF y hyV.1 (le_antisymm hyZ hry)) hyi
 
 theorem zero_face_pointwise_gen (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
-    {f : X → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)} (hf : Continuous f)
+    {f : X → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)} (hf : Continuous f)
     (k : P.zero.finite_centres.toFinset) {q : X}
     (hfib : ∀ y, f y = f q → y ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E))
     (hbase : ∀ y, zspBaseFun P k (f y) =
       ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) :
-    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       f q ∈ N ∧ ∀ y : X, f y ∈ N →
         (y ∈ (interior Ĉ.zeroUnion)ᶜ ↔ 0 ≤ zspBaseFun P k (f y)) := by
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
@@ -149,7 +147,7 @@ theorem zero_face_pointwise_gen (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
 theorem zero_face_pointwise (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
     (st : Fin 3) (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)) :
-    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       (gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.toChain.E q) ∈ N ∧
       ∀ y : X, (gafStageQ P.toLocalChartFamily P.zero st).starProjection (Ĉ.toChain.E y) ∈ N →
         (y ∈ (interior Ĉ.zeroUnion)ᶜ ↔ 0 ≤ zspBaseFun P k
@@ -172,7 +170,7 @@ theorem frontier_zspDomain_subset (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c c
   exact hfrk k
 
 theorem edge_zero_fibre_subset (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
-    (Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+    (Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
     (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E))
     (hK : Ĉ.slimMap q ∉ Kb) {y : X}
@@ -196,17 +194,17 @@ theorem edge_zero_fibre_subset (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) 
   rwa [this] at h3
 
 theorem edge_zero_face_carrier_local (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2)
-    {Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
+    {Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))}
     (hKc : IsClosed Kb) (k : P.zero.finite_centres.toFinset) {q : X}
     (hq : q ∈ frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E))
     (hK : Ĉ.slimMap q ∉ Kb) :
-    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E q) ∈ N ∧
       ∀ y : X, (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E y) ∈ N →
         (y ∈ Ĉ.outsideSlimPieceInterior Kb ↔ 0 ≤ zspBaseFun P k
           ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (Ĉ.toChain.E y))) := by
   obtain ⟨N, hNo, hqN, hN⟩ := Ĉ.zero_face_pointwise hεr 1 k hq
-  have hQ3 : ∀ w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+  have hQ3 : ∀ w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection w) =
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection w :=

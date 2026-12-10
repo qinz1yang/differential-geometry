@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -22,7 +22,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance harnackLocalTopology : TopologicalSpace F.M := F.topology
 local instance harnackLocalCharted : ChartedSpace H F.M := F.charted
@@ -51,9 +51,9 @@ theorem metric_inner_le (hK : KLim kappa F) {s t : ℝ} (hst : s ≤ t) (ht : t 
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := I) (F.S.metric q) y).mpr
     intro n c a b
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hK.nonnegativeCurvatureOperator q hqmem y n c a b
-  have hanti := metric_inner_antitoneOn_of_ricci_nonnegative_interior F.S F.isSolution
+  have hanti := Estimates.metric_inner_antitoneOn_of_ricci_nonnegative_interior F.S F.isSolution
     (a := s) (b := t)
     (fun q hq => by simpa only [hK.carrier_eq, Set.mem_Iic] using hq.2.trans ht)
     (fun q hq => by simpa only [hK.regular_eq, Set.mem_Iio] using hq.2.trans_le ht)
@@ -69,16 +69,16 @@ theorem edist_le (hK : KLim kappa F) {s t : ℝ} (hst : s ≤ t) (ht : t ≤ 0)
 
 end KLim
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem harnackLocal_edist_comm (g : SmoothRiemannianMetric I F.M) (x y : F.M) :
     riemannianEDistOf (I := I) g x y = riemannianEDistOf (I := I) g y x := by
   let _ : RiemannianBundle (fun q : F.M => TangentSpace I q) := ⟨g.toRiemannianMetric⟩
   change Manifold.riemannianEDist I x y = Manifold.riemannianEDist I y x
   exact Manifold.riemannianEDist_comm (I := I) (x := x) (y := y)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem harnackLocal_edist_triangle
     (g : SmoothRiemannianMetric I F.M) (x y z : F.M) :
     riemannianEDistOf (I := I) g x z ≤
@@ -196,7 +196,7 @@ theorem terminalCurvatureNormalizedFlowSeq_not_boundedGeometry (hK : KLim kappa 
     (hdim : Module.finrank ℝ E = 2)
     (hunbounded : ¬ BddAbove (Set.range (F.S.scalar 0)))
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) :
-    ¬ Nonempty (SeqBoundedGeometry (I := I)
+    ¬ Nonempty (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I))) := by
   rintro ⟨hgeom⟩
   apply terminalCurvatureNormalizedFlowSeq_scalar_unbounded F hK hunbounded x hQ 0
@@ -207,8 +207,8 @@ theorem terminalCurvatureNormalizedFlowSeq_not_boundedGeometry (hK : KLim kappa 
   let g : SmoothRiemannianMetric I F.M :=
     scaleMetric (F.S.scalar 0 (x 0)) (hQ 0)
       (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x 0)) 0))
-  change curvDerivNorm (I := I) 0 g z ≤ hgeom.C 0 at hz
-  change Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
+  change CurvatureOperator.Derivatives.curvDerivNorm (I := I) 0 g z ≤ hgeom.C 0 at hz
+  change Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
     g z 4 (metricRm04 (I := I) g z)) ≤ hgeom.C 0 at hz
   rw [metricRm04_apply, metricRm_normSq_eq_scalar_sq_of_finrank_two
     (I := I) (M := F.M) _ hdim,
@@ -285,13 +285,13 @@ theorem terminalHalfScaleVolData_bound (hK : KLim kappa F)
       (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hlarge : ∀ i, 1 / 2 < r i * Real.sqrt (F.S.scalar 0 (x i))) :
-    IsFlowNoncollapsingScaleBound (I := I) (terminalHalfScaleVolData F hK x hQ) := by
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.IsFlowNoncollapsingScaleBound (I := I) (terminalHalfScaleVolData F hK x hQ) := by
   constructor
   · intro i
     exact terminalHalfScaleVolData_curvature F hK hdim x hQ i (r i) (hlocal i) (hlarge i)
   · intro i
     apply terminalCurvatureNormalizedFlowSeq_noncollapsed F hK x hQ i
-    exact FlowMetricBall.isSpatiallyRmControlled_of_isRmControlled _
+    exact Noncollapsing.FlowMetricBall.isSpatiallyRmControlled_of_isRmControlled _
       (terminalHalfScaleVolData_curvature F hK hdim x hQ i (r i) (hlocal i) (hlarge i))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -302,7 +302,7 @@ theorem exists_terminalHalfScaleVolData_bound_tail (hK : KLim kappa F)
       (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop) :
-    ∃ N : ℕ, IsFlowNoncollapsingScaleBound (I := I)
+    ∃ N : ℕ, DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.IsFlowNoncollapsingScaleBound (I := I)
       (terminalHalfScaleVolData F hK (fun i => x (N + i)) (fun i => hQ (N + i))) := by
   have hevent : ∀ᶠ i in atTop, 1 / 2 < r i * Real.sqrt (F.S.scalar 0 (x i)) :=
     hexpand (eventually_gt_atTop (1 / 2))

@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w
 
@@ -175,4 +175,4 @@ theorem exists_isometryEquiv_subsequence_of_pointed_approximations
   rw [hg (φ i) x] at hh
   exact hh.trans hiη
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

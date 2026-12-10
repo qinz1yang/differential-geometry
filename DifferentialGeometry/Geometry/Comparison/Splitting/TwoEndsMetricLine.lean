@@ -14,12 +14,11 @@ noncomputable section
 
 open Set Filter Metric Bundle Manifold
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -27,11 +26,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_riemannian_metric_line_of_two_ends (g : SmoothRiemannianMetric I M)
-    (hcomplete : RiemannianMetricComplete (I := I) g) (hends : HasAtLeastEnds M 2) :
+    (hcomplete : RiemannianMetricComplete (I := I) g) (hends : DifferentialGeometry.Topology.Ends.HasAtLeastEnds M 2) :
     ∃ gamma : ℝ → M, ∀ s t : ℝ,
       riemannianEDistOf (I := I) g (gamma s) (gamma t) = ENNReal.ofReal |s - t| := by
   classical
@@ -41,7 +40,7 @@ theorem exists_riemannian_metric_line_of_two_ends (g : SmoothRiemannianMetric I 
     let : DiscreteTopology H := inferInstance
     let : DiscreteTopology M := ChartedSpace.discreteTopology H M
     let : Subsingleton M := subsingleton_of_preconnected_totallyDisconnected
-    exact (not_hasAtLeastEnds_of_compact (X := M) (by decide : 0 < 2) hends).elim
+    exact (DifferentialGeometry.Topology.Ends.not_hasAtLeastEnds_of_compact (X := M) (by decide : 0 < 2) hends).elim
   · let : NeZero (Module.finrank ℝ E) := ⟨hz⟩
     let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
     let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
@@ -59,8 +58,8 @@ theorem exists_riemannian_metric_line_of_two_ends (g : SmoothRiemannianMetric I 
       riemMetric_dist_eq (I := I) p q
     have hsegments (p q : M) (hpq : p ≠ q) : ∃ f : ℝ → M,
         LipschitzWith 1 f ∧ f 0 = p ∧ f (dist p q) = q := by
-      obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q
-        (riemannianEDist_ne_top (I := I) p q)
+      obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top (I := I) g hEnorm p q
+        (Exponential.riemannianEDist_ne_top (I := I) p q)
       let d : ℝ := dist p q
       have hd : 0 < d := dist_pos.mpr hpq
       let u : TangentSpace I p := d⁻¹ • v
@@ -75,7 +74,7 @@ theorem exists_riemannian_metric_line_of_two_ends (g : SmoothRiemannianMetric I 
         rw [smul_smul, mul_inv_cancel₀ hd.ne', one_smul]
       let f : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p u
       have hbound (s t : ℝ) (hst : s ≤ t) : dist (f s) (f t) ≤ t - s := by
-        have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p u hst
+        have h := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p u hst
         rw [hu, Real.sqrt_one, one_mul] at h
         have hr := ENNReal.toReal_mono ENNReal.ofReal_ne_top h
         rw [ENNReal.toReal_ofReal (sub_nonneg.mpr hst)] at hr
@@ -99,10 +98,10 @@ theorem exists_riemannian_metric_line_of_two_ends (g : SmoothRiemannianMetric I 
     rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
     calc
       _ = ENNReal.ofReal (riemannianEDist I (gamma s) (gamma t)).toReal :=
-        (ENNReal.ofReal_toReal (riemannianEDist_ne_top (I := I) (gamma s) (gamma t))).symm
+        (ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top (I := I) (gamma s) (gamma t))).symm
       _ = ENNReal.ofReal |s - t| := by rw [← hdist, hgamma.dist_eq, Real.dist_eq]
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 end
 
@@ -111,7 +110,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -129,7 +128,7 @@ theorem exists_riemannian_metric_line_of_proper_maps_into_separated_sets
     ∃ gamma : ℝ → M, ∀ s t : ℝ,
       riemannianEDistOf (I := I) g (gamma s) (gamma t) = ENNReal.ofReal |s - t| := by
   exact exists_riemannian_metric_line_of_two_ends g hcomplete
-    (hasAtLeastEnds_two_of_proper_maps_into_separated_sets hK hA hB hdisjoint hcover
+    (DifferentialGeometry.Topology.Ends.hasAtLeastEnds_two_of_proper_maps_into_separated_sets hK hA hB hdisjoint hcover
       f₀ f₁ hf₀ hf₁ p₀ p₁ h₀ h₁)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting

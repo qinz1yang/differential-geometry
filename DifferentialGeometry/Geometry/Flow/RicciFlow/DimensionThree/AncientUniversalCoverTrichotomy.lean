@@ -13,9 +13,9 @@ namespace DifferentialGeometry.RicciFlow
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Topology.Covering.UniversalCover
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {H : Type} [TopologicalSpace H]
@@ -25,7 +25,7 @@ variable {H : Type} [TopologicalSpace H]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
 theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hreg : Iio T ⊆ D.regular)
     (hcomplete : ∀ t ∈ Iio T, RiemannianMetricComplete (S.metric t))
     (hbound : ∀ u v, u < v → v < T →
@@ -42,7 +42,7 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       ∃ (d : ℝ) (hsd : s < d),
         ∃ Q : CompleteBoundedCurvatureSolutionOn
           (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)) (M := N)
-          (D := RealTimeInterval.closedOpen s d hsd),
+          (D := Analysis.TimeInterval.RealTimeInterval.closedOpen s d hsd),
           Q.solution.metric s = h₀ ∧
           ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico s d, ∀ y : N,
             normSq0S (Q.solution.metric t) y 4
@@ -53,7 +53,7 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       ∀ u v, (huv : u < v) → v < T →
       ∀ S₁ S₂ : CompleteBoundedCurvatureSolutionOn
         (I := I) (M := UniversalCover M)
-        (D := RealTimeInterval.closed u v huv.le),
+        (D := Analysis.TimeInterval.RealTimeInterval.closed u v huv.le),
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc u v, ∀ x : UniversalCover M,
         normSq0S (S₁.solution.metric t) x 4
           (metricRm04At (S₁.solution.metric t) x) ≤ C) →
@@ -79,15 +79,15 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
               ConnectedSpace N ∧ SimplyConnectedSpace N ∧
               (∀ t ∈ Iio T, RiemannianMetricComplete (h t)) ∧
               IsSolutionOn ({ metric := h } :
-                SolutionFamily (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
-                  (M := N)) (RealTimeInterval.ancient T) ∧
-              (∀ t ∈ Iio T, Diffeomorph.pullbackMetricCross
+                DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
+                  (M := N)) (Analysis.TimeInterval.RealTimeInterval.ancient T) ∧
+              (∀ t ∈ Iio T, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
                 (liftedMetric (S.metric t)) F =
                 (h t).prod (euclideanMetric (E := ℝ))) ∧
               (∀ t ∈ Iio T, ∀ y : N, 0 < metricScalarAt (h t) y) ∧
               ∀ t ∈ Iio T, ∀ y u v,
                 LinearIndependent ℝ ![u, v] →
-                  0 < Geometry.Riemannian.sectionalCurvature (h t) y u v)
+                  0 < Riemann.SectionalCurvature.sectionalCurvature (h t) y u v)
     let positive := ∀ t ∈ Iio T, ∀ x : M, ∀ beta : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
         beta ≠ 0 → 0 < (twoFormMetricData (S.metric t) x).inner
           (curvatureOperatorEndomorphismAt (S.metric t) x
@@ -123,7 +123,7 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
     intro t ht x
     let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
     let x' : UniversalCover M := ⟨x, ⟦PathConnectedSpace.somePath default x⟧⟩
-    have hprod' := Diffeomorph.pullbackMetricCross_symm_eq_iff.mp (hprod t ht)
+    have hprod' := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp (hprod t ht)
     have hr := Geometry.Curvature.DimensionThree.curvatureOperatorImageAt_finrank_pullback_prod_real_eq_one_of_scalar_ne_zero
       (h t) F.symm (by simp [Topology.Morse.MorseModel]) x' (ne_of_gt (hscalar t ht _))
     rw [hprod'] at hr
@@ -152,7 +152,7 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       have h3 := hpositiveRank hp s hs default
       omega
   refine ⟨?_, hexclusive⟩
-  let U : SolutionFamily (I := I) (M := UniversalCover M) := S.universalCover
+  let U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := UniversalCover M) := S.universalCover
   have hU : IsSolutionOn U D := hS.universalCover S
   have hUreg : Iio T ⊆ D.regular := hreg
   have hUR : ∀ t ∈ Iio T, ∀ x : UniversalCover M,
@@ -211,8 +211,8 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
         U hU isOpen_Iio hUreg (J := Iio T) Set.ordConnected_Iio (Subset.refl _) hs
         (hUcomplete _ hs) hUR hrank
     have hancient : IsSolutionOn ({ metric := h } :
-        SolutionFamily (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
-          (M := N)) (RealTimeInterval.ancient T) := by
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
+          (M := N)) (Analysis.TimeInterval.RealTimeInterval.ancient T) := by
       apply isSolutionOn_ancient_of_open_interval_restrictions
       intro a b t ht hsub
       exact hsol ht hsub
@@ -251,7 +251,7 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
 omit [SigmaCompactSpace M] in
 theorem ancient_flow_trichotomy_exclusive_of_compact
     [CompactSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hreg : Iio T ⊆ D.regular) :
     let flat := ((∀ s ∈ Iio T, ∀ t ∈ Iio T, S.metric s = S.metric t) ∧
       ∀ t ∈ Iio T, ∀ x u v w,
@@ -270,15 +270,15 @@ theorem ancient_flow_trichotomy_exclusive_of_compact
               CompactSpace N ∧ ConnectedSpace N ∧ SimplyConnectedSpace N ∧
               (∀ t ∈ Iio T, RiemannianMetricComplete (h t)) ∧
               IsSolutionOn ({ metric := h } :
-                SolutionFamily (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
-                  (M := N)) (RealTimeInterval.ancient T) ∧
-              (∀ t ∈ Iio T, Diffeomorph.pullbackMetricCross
+                DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
+                  (M := N)) (Analysis.TimeInterval.RealTimeInterval.ancient T) ∧
+              (∀ t ∈ Iio T, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
                 (liftedMetric (S.metric t)) F =
                 (h t).prod (euclideanMetric (E := ℝ))) ∧
               (∀ t ∈ Iio T, ∀ y : N, 0 < metricScalarAt (h t) y) ∧
               ∀ t ∈ Iio T, ∀ y u v,
                 LinearIndependent ℝ ![u, v] →
-                  0 < Geometry.Riemannian.sectionalCurvature (h t) y u v)
+                  0 < Riemann.SectionalCurvature.sectionalCurvature (h t) y u v)
     let positive := ∀ t ∈ Iio T, ∀ x : M, ∀ beta : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
         beta ≠ 0 → 0 < (twoFormMetricData (S.metric t) x).inner
           (curvatureOperatorEndomorphismAt (S.metric t) x
@@ -316,7 +316,7 @@ theorem ancient_flow_trichotomy_exclusive_of_compact
     intro t ht x
     let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
     let x' : UniversalCover M := ⟨x, ⟦PathConnectedSpace.somePath default x⟧⟩
-    have hprod' := Diffeomorph.pullbackMetricCross_symm_eq_iff.mp (hprod t ht)
+    have hprod' := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp (hprod t ht)
     have hr := Geometry.Curvature.DimensionThree.curvatureOperatorImageAt_finrank_pullback_prod_real_eq_one_of_scalar_ne_zero
       (h t) F.symm (by simp [Topology.Morse.MorseModel]) x' (ne_of_gt (hscalar t ht _))
     rw [hprod'] at hr
@@ -345,7 +345,7 @@ theorem ancient_flow_trichotomy_exclusive_of_compact
       have h3 := hpositiveRank hp s hs default
       omega
   refine ⟨?_, hexclusive⟩
-  let U : SolutionFamily (I := I) (M := UniversalCover M) := S.universalCover
+  let U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := UniversalCover M) := S.universalCover
   have hU : IsSolutionOn U D := hS.universalCover S
   have hUreg : Iio T ⊆ D.regular := hreg
   have hUR : ∀ t ∈ Iio T, ∀ x : UniversalCover M,
@@ -401,8 +401,8 @@ theorem ancient_flow_trichotomy_exclusive_of_compact
           Geometry.Curvature.DimensionThree.metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one
             hdim (S.metric (T - 1)) x (hR _ hs x) (hbaseRank _ hs x))
     have hancient : IsSolutionOn ({ metric := h } :
-        SolutionFamily (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
-          (M := N)) (RealTimeInterval.ancient T) := by
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
+          (M := N)) (Analysis.TimeInterval.RealTimeInterval.ancient T) := by
       apply isSolutionOn_ancient_of_open_interval_restrictions
       intro a b t ht hsub
       exact hsol ht hsub

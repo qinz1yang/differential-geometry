@@ -12,9 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
 
@@ -22,10 +20,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
 theorem redVolume_ge_of_lowActionPatch (R : RetainedCoreHistory.{u}) {Bf : ℝ}
     (hBf : ScalarFloor R Bf) (t : Icc (0 : ℝ) R.toHistory.horizon)
@@ -34,7 +32,7 @@ theorem redVolume_ge_of_lowActionPatch (R : RetainedCoreHistory.{u}) {Bf : ℝ}
     (U : Set (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier)
     (hU : IsOpen U)
     (hvol : ENNReal.ofReal (κ₀ * w ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier
         (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t w))
           ((t : ℝ) - w ^ 2)) U)
@@ -76,17 +74,17 @@ theorem redVolume_ge_of_lowActionPatch (R : RetainedCoreHistory.{u}) {Bf : ℝ}
     ENNReal.ofReal (κ₀ * Real.exp (-C) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))) =
         densityLower * ENNReal.ofReal (κ₀ * w ^ 3) := by
       rw [hdensityLower, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
-        RicciFlow.Perelman.ReducedVolume.exp_density_mul_clock_volume_eq hw]
-    _ ≤ densityLower * riemannianVolumeMeasure ThreeModel
+        RicciFlow.Surgery.ReducedVolume.exp_density_mul_clock_volume_eq hw]
+    _ ≤ densityLower * riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier
         (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t w))
           ((t : ℝ) - w ^ 2)) U := mul_le_mul' le_rfl hvol
-    _ = ∫⁻ _ in U, densityLower ∂riemannianVolumeMeasure ThreeModel
+    _ = ∫⁻ _ in U, densityLower ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier
         (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t w))
           ((t : ℝ) - w ^ 2)) := (setLIntegral_const U densityLower).symm
     _ ≤ ∫⁻ q in U, R.toHistory.regularizedDensity _ (R.toHistory.activeStage t) hle t Bf w x q
-        ∂riemannianVolumeMeasure ThreeModel
+        ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier
         (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t w))
           ((t : ℝ) - w ^ 2)) :=
@@ -99,7 +97,7 @@ def seedPatchKappa₀ (A : ℝ) : ℝ :=
 def seedVolumeLowerConst (C₅ : ℝ → ℝ) (A : ℝ) : ℝ :=
   seedPatchKappa₀ A * Real.exp (-C₅ A) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))
 
-theorem seedReducedVolumeLower_of_patch {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedReducedVolumeLower_of_patch {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₄ C₅ : ℝ → ℝ}
     (hK0 : SeedPatchTransport.{u})
     (hK4 : BoundedReducedLengthNearSeed F δ α nr C₄)
@@ -164,7 +162,7 @@ theorem seedReducedVolumeLower_of_patch {P : OrientedThreeStage.{u}} {g : P.Metr
     rw [hsval, show (t : ℝ) - ((t : ℝ) - w ^ 2) = w ^ 2 by ring, Real.sqrt_sq hw.le]
   let U := riemannianBallOf (H.stageMetric (H.activeStage s) ((t : ℝ) - w ^ 2)) O (r / 20)
   have hU : IsOpen U :=
-    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ O) continuous_const
+    isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ O) continuous_const
   have hpv := hpatch.2.1 (r / 20) (by positivity) (by linarith only [hr0])
   rw [hmet] at hpv
   have hκ : seedPatchKappa₀ A * w ^ 3 = A⁻¹ * Real.exp (-57) / 512 * (r / 20) ^ 3 := by
@@ -172,7 +170,7 @@ theorem seedReducedVolumeLower_of_patch {P : OrientedThreeStage.{u}} {g : P.Metr
     rw [hwdef]
     field_simp
   have hvolU : ENNReal.ofReal (seedPatchKappa₀ A * w ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel (H.stage (H.activeStage s)).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage (H.activeStage s)).Carrier
         (H.stageMetric (H.activeStage s) ((t : ℝ) - w ^ 2)) U := by
     rw [hκ]
     exact hpv
@@ -222,7 +220,7 @@ theorem cutoffValue_spec (R : RetainedCoreHistory.{u}) {Bf r A : ℝ}
       2 * v * L + 2 * r * v ≤ max m 0 := by
   unfold cutoffValue at hq
   rw [dite_eq_left h] at hq
-  unfold ObservedHistory.physicalWeightedCost at hq
+  unfold EventData.ObservedHistory.physicalWeightedCost at hq
   dsimp only at hq
   split_ifs at hq with hreg
   · refine ⟨hreg, ?_⟩
@@ -242,10 +240,10 @@ theorem cutoffValue_spec (R : RetainedCoreHistory.{u}) {Bf r A : ℝ}
         have htr := ENNReal.toReal_lt_of_lt_ofReal hreg
         rw [harg, sub_lt_iff_lt_add, div_lt_iff₀ hr]
         nlinarith only [htr, hr]
-      have hφ := DifferentialGeometry.Analysis.SingularBarrier.one_le harg_lt
+      have hφ := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.one_le harg_lt
       rcases le_or_gt 0 (2 * v * L + 2 * r * v) with hX | hX
       · calc 2 * v * L + 2 * r * v
-            ≤ DifferentialGeometry.Analysis.SingularBarrier.value arg *
+            ≤ DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value arg *
               (2 * v * L + 2 * r * v) := le_mul_of_one_le_left hX hφ
           _ = m := hq
           _ ≤ max m 0 := le_max_left _ _
@@ -354,7 +352,7 @@ private theorem normalizedEndpoint_of_upperSupport {N : ℝ → ℝ} {v₀ v₁ 
     linarith [hNv₀]
   linarith
 
-theorem boundedReducedLength_of_maxPrinciple {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem boundedReducedLength_of_maxPrinciple {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ : ℝ → ℝ}
     (hC₂ : ∀ A, 0 < A → 0 ≤ C₂ A)
     (hΛ : ∀ A, 0 < A → 4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2) ≤ Λ A)
@@ -515,7 +513,7 @@ theorem boundedReducedLength_of_maxPrinciple {P : OrientedThreeStage.{u}} {g : P
     rw [hconst]
     exact hL'
 
-theorem localKappa_of_cutoffInequality_barrier_lowAction {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappa_of_cutoffInequality_barrier_lowAction {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₅ : ℝ → ℝ}
     (hK1 : ∀ n, AdmissibleLCalculus (F.tower.history n))
     (hK2 : (∀ n, AdmissibleLCalculus (F.tower.history n)) →

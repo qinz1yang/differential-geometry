@@ -5,32 +5,22 @@ public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.Gradient
 
 public section
 
-open DifferentialGeometry.TensorMetric
-  (abs_tensorInnerPointwise_le_mul
-    riemannianFiberNormSq
-    riemannianFiberNormSq_add_le
-    riemannianFiberNormSq_eq_tensorInnerPointwise
-    riemannianFiberNormSq_nonneg
-    riemannianFiberNormSq_sum_le_card_mul
-    tensorInnerPointwise
-    tensorPointwiseNorm)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (abs_tensorInnerPointwise_le_mul tensorInnerPointwise tensorPointwiseNorm)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg riemannianFiberNormSq_sum_le_card_mul)
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -43,13 +33,13 @@ omit [CompactSpace M] in
 omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem pointwiseTensorCurv_commutator_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) =
-      covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s S)
+    Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) =
+      covGrad (I := I) (M := M) g 0 s (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)
         + pointwiseTensorCurv (I := I) (M := M) g s S := by
   set A : SmoothCcTensor g 0 (s + 1) :=
-    rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) with hA
+    Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) with hA
   set B : SmoothCcTensor g 0 (s + 1) :=
-    covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s S) with hB
+    covGrad (I := I) (M := M) g 0 s (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S) with hB
   change A = B + (A - B)
   abel
 
@@ -58,13 +48,13 @@ omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem pointwiseTensorCurv_toSection_eq_sub
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x =
-      (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+      (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
           (covGrad (I := I) (M := M) g 0 s S)).toSection x -
         (covGrad (I := I) (M := M) g 0 s
-          (rawTensorConnLapSmooth (I := I) g 0 s S)).toSection x := by
+          (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)).toSection x := by
   have hdef : (pointwiseTensorCurv (I := I) (M := M) g s S) =
-      rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) -
-        covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s S) := rfl
+      Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) -
+        covGrad (I := I) (M := M) g 0 s (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S) := rfl
   rw [hdef, SmoothCcTensor.toSection_sub]
   rfl
 
@@ -73,13 +63,13 @@ omit [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_gradTensor_toSection_eq_frame_trace_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
-    (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
+    (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (s + 1)
         (covGrad (I := I) (M := M) g 0 s S)).toSection x =
       ∑ i : Fin (Module.finrank ℝ E),
         tensorSecondCovDeriv (I := I) g 0 (s + 1)
           (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
           (fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y) x := by
-  rw [rawTensorConnLapSmooth_toSection_apply]
+  rw [Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]
   exact rawTensorConnLap_eq_frame_trace_secondCovDeriv (I := I) g 0 (s + 1)
     (fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y) x
 
@@ -87,9 +77,9 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGrad_rawConnLap_toSection_eq_frame_sum_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     (covGrad (I := I) (M := M) g 0 s
-        (rawTensorConnLapSmooth (I := I) g 0 s S)).toSection x =
+        (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S)).toSection x =
       ∑ i : Fin (Module.finrank ℝ E),
-        covGradBundleEquiv (I := I) (M := M) 0 s x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x
           ((tensorCov (I := I) g 0 s).toFun
             (fun y : M => tensorSecondCovDeriv (I := I) g 0 s
               (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
@@ -99,10 +89,10 @@ theorem covGrad_rawConnLap_toSection_eq_frame_sum_covariantTensor
         (E := fun z : M => TensorRSSpace 0 s I z) y (S.toSection y)) :=
     S.toSection.contMDiff
   rw [covGrad_toSection_apply (I := I) (M := M) g 0 s
-    (rawTensorConnLapSmooth (I := I) g 0 s S) x]
-  rw [show (fun y : M => (rawTensorConnLapSmooth (I := I) g 0 s S).toSection y) =
+    (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S) x]
+  rw [show (fun y : M => (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 s S).toSection y) =
       (fun y : M => rawTensorConnLap (I := I) g 0 s (fun z : M => S.toSection z) y) from by
-    funext y; rw [rawTensorConnLapSmooth_toSection_apply]]
+    funext y; rw [Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]]
   exact covGradBundleEquiv_covDeriv_rawConnLap_eq_sum (I := I) g 0 s hS x
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
@@ -113,7 +103,7 @@ theorem pointwiseTensorCurv_toSection_eq_frame_sum
         (tensorSecondCovDeriv (I := I) g 0 (s + 1)
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
             (fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y) x -
-          covGradBundleEquiv (I := I) (M := M) 0 s x
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 s x
             ((tensorCov (I := I) g 0 s).toFun
               (fun y : M => tensorSecondCovDeriv (I := I) g 0 s
                 (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)

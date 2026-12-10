@@ -14,9 +14,9 @@ noncomputable section
 open Complex Set
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -247,11 +247,11 @@ theorem zero_mem_triangle_sph : (0 : ℂ) ∈ σ.triangle :=
 
 theorem vertexOne_mem_triangle_sph : σ.vertexOne ∈ σ.triangle :=
   (mem_triangle_iff_sph hs).2 ⟨(wallSide_zero_vertexOne_pos_sph hs).le,
-      _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_one_vertexOne_sph.ge,
+      _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.wallSide_one_vertexOne_sph.ge,
     (wallSide_two_vertexOne_sph hs).ge⟩
 
 theorem vertexTwo_mem_triangle_sph : σ.vertexTwo ∈ σ.triangle :=
-  (mem_triangle_iff_sph hs).2 ⟨_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_zero_vertexTwo_sph.ge, (wallSide_one_vertexTwo_pos_sph
+  (mem_triangle_iff_sph hs).2 ⟨_root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.wallSide_zero_vertexTwo_sph.ge, (wallSide_one_vertexTwo_pos_sph
       hs).le,
     (wallSide_two_vertexTwo_sph hs).ge⟩
 
@@ -553,6 +553,6 @@ theorem norm_sphMoeb_vertexOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
 
 end Spherical
 
-end CompactShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

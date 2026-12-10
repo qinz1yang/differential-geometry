@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-abbrev Estimate.Euc (n : Type*) := EuclideanSpace Real n
+abbrev Cutoff.ClassicalSchauder.Estimate.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F]
@@ -98,20 +98,20 @@ theorem parabolicMatrixCutoffCommutatorHolderConst_nnreal_mul
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicMatrixCutoffCommutator_le
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
     (hdchiNorm : ∀ p, p ∈ Q → ‖dchi p‖ ≤ Mdchi)
     (hduNorm : ∀ p, p ∈ Q → ‖du p‖ ≤ Mdu)
     (hd2chiNorm : ∀ p, p ∈ Q → ‖d2chi p‖ ≤ Md2chi)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
-    (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n)) (hp : p ∈ Q) :
     ‖parabolicMatrixCutoffCommutator a dchi d2chi u du p‖ ≤
       matrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu := by
   unfold parabolicMatrixCutoffCommutator
@@ -202,13 +202,13 @@ theorem norm_parabolicMatrixCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicMatrixCutoffCommutator_le
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
     (hdchiNorm : ∀ p, p ∈ Q → ‖dchi p‖ ≤ Mdchi)
@@ -225,14 +225,14 @@ theorem eSupNormOn_parabolicMatrixCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicMatrixCutoffCommutator_holderWith_restrict
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
     {alpha Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A Ka : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
     (hdchi : HolderWith Kdchi alpha (Q.domRestrict dchi))
@@ -292,7 +292,7 @@ theorem parabolicMatrixCutoffCommutator_holderWith_restrict
     have hd2chii : HolderWith Kd2chi alpha
         (fun p : Q ↦ d2chi p.1 (EuclideanSpace.basisFun n Real i)) :=
       holderWith_comp_continuousLinearMap_of_norm_le_one
-        (ContinuousLinearMap.apply Real (Estimate.Euc n →L[Real] Real)
+        (ContinuousLinearMap.apply Real (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
           (EuclideanSpace.basisFun n Real i))
         (norm_apply_euclideanBasis_le_one i) hd2chi
     have hd2chiij : HolderWith Kd2chi alpha
@@ -460,14 +460,14 @@ theorem parabolicMatrixCutoffCommutator_holderWith_restrict
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicMatrixCutoffCommutator_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
+    {Q U : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
     {alpha Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A Ka : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
     (hdchi : HolderWith Kdchi alpha (Q.domRestrict dchi))
@@ -544,7 +544,7 @@ theorem parabolicMatrixCutoffCommutator_holderWith_restrict_of_eq_zero_outside
           (fun p ↦ d2chi p (EuclideanSpace.basisFun n Real i))) := by
       refine holderWith_congr
         (holderWith_comp_continuousLinearMap_of_norm_le_one
-          (ContinuousLinearMap.apply Real (Estimate.Euc n →L[Real] Real)
+          (ContinuousLinearMap.apply Real (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
             (EuclideanSpace.basisFun n Real i))
           (norm_apply_euclideanBasis_le_one i) hd2chi) ?_
       intro p
@@ -793,14 +793,14 @@ theorem parabolicCutoffOperatorCommutatorHolderConst_nnreal_mul
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicCutoffOperatorCommutator_le
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
     (hdtimeChiNorm : ∀ p, p ∈ Q → ‖dtimeChi p‖ ≤ MdtimeChi)
@@ -808,7 +808,7 @@ theorem norm_parabolicCutoffOperatorCommutator_le
     (hduNorm : ∀ p, p ∈ Q → ‖du p‖ ≤ Mdu)
     (hd2chiNorm : ∀ p, p ∈ Q → ‖d2chi p‖ ≤ Md2chi)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
-    (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n)) (hp : p ∈ Q) :
     ‖parabolicCutoffOperatorCommutator
       a dtimeChi dchi d2chi u du p‖ ≤
         parabolicCutoffOperatorCommutatorSupConst
@@ -826,14 +826,14 @@ theorem norm_parabolicCutoffOperatorCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicCutoffOperatorCommutator_le
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
     (hdtimeChiNorm : ∀ p, p ∈ Q → ‖dtimeChi p‖ ≤ MdtimeChi)
@@ -854,15 +854,15 @@ theorem eSupNormOn_parabolicCutoffOperatorCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffOperatorCommutator_holderWith_restrict
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
     {alpha KdtimeChi Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A Ka : n → n → NNReal)
     (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
@@ -914,14 +914,14 @@ theorem parabolicCutoffOperatorCommutator_holderWith_restrict
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicCutoffOperatorCommutator_le_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    {Q U : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
     (hdtimeChiNorm : ∀ p, p ∈ Q → ‖dtimeChi p‖ ≤ MdtimeChi)
@@ -932,7 +932,7 @@ theorem norm_parabolicCutoffOperatorCommutator_le_of_eq_zero_outside
     (hdtimeChiZero : ∀ p, p ∈ Q → p ∉ U → dtimeChi p = 0)
     (hdchiZero : ∀ p, p ∈ Q → p ∉ U → dchi p = 0)
     (hd2chiZero : ∀ p, p ∈ Q → p ∉ U → d2chi p = 0)
-    (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n)) (hp : p ∈ Q) :
     ‖parabolicCutoffOperatorCommutator
       a dtimeChi dchi d2chi u du p‖ ≤
         parabolicCutoffOperatorCommutatorSupConst
@@ -959,15 +959,15 @@ theorem norm_parabolicCutoffOperatorCommutator_le_of_eq_zero_outside
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffOperatorCommutator_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
+    {Q U : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
     {alpha KdtimeChi Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A Ka : n → n → NNReal)
     (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
@@ -1028,15 +1028,15 @@ def parabolicDriftCutoffCommutatorHolderConst
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicDriftCutoffCommutator_le
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
-    (b : n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (b : n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
     (Bb : n → NNReal) (Mdchi Mu : NNReal)
     (hbNorm : ∀ i p, p ∈ Q → ‖b i p‖ ≤ Bb i)
     (hdchiNorm : ∀ p, p ∈ Q → ‖dchi p‖ ≤ Mdchi)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
-    (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n)) (hp : p ∈ Q) :
     ‖parabolicDriftCutoffCommutator b dchi u p‖ ≤
       parabolicDriftCutoffCommutatorSupConst Bb Mdchi Mu := by
   unfold parabolicDriftCutoffCommutator
@@ -1063,10 +1063,10 @@ theorem norm_parabolicDriftCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicDriftCutoffCommutator_le
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
-    (b : n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (b : n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
     (Bb : n → NNReal) (Mdchi Mu : NNReal)
     (hbNorm : ∀ i p, p ∈ Q → ‖b i p‖ ≤ Bb i)
     (hdchiNorm : ∀ p, p ∈ Q → ‖dchi p‖ ≤ Mdchi)
@@ -1081,10 +1081,10 @@ theorem eSupNormOn_parabolicDriftCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicDriftCutoffCommutator_holderWith_restrict
-    {Q : Set (ParabolicPoint (Estimate.Euc n))} {alpha Kdchi Ku : NNReal}
-    (b : n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))} {alpha Kdchi Ku : NNReal}
+    (b : n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
     (Kb Bb : n → NNReal) (Mdchi Mu : NNReal)
     (hb : ∀ i, HolderWith (Kb i) alpha (Q.domRestrict (b i)))
     (hdchi : HolderWith Kdchi alpha (Q.domRestrict dchi))
@@ -1173,15 +1173,15 @@ def parabolicNondivergenceCutoffCommutatorHolderConst
 
 omit [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicNondivergenceCutoffCommutator_le
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (b : n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (b : n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A : n → n → NNReal) (Bb : n → NNReal)
     (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j p, p ∈ Q → ‖a i j p‖ ≤ A i j)
@@ -1205,16 +1205,16 @@ theorem eSupNormOn_parabolicNondivergenceCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicNondivergenceCutoffCommutator_holderWith_restrict
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
     {alpha KdtimeChi Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → ParabolicPoint (Estimate.Euc n) → Real)
-    (b : n → ParabolicPoint (Estimate.Euc n) → Real)
-    (dtimeChi : ParabolicPoint (Estimate.Euc n) → Real)
-    (dchi : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] Real)
-    (d2chi : ParabolicPoint (Estimate.Euc n) →
-      Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] Real)
-    (u : Real → Estimate.Euc n → F)
-    (du : ParabolicPoint (Estimate.Euc n) → Estimate.Euc n →L[Real] F)
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (b : n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dtimeChi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (dchi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (d2chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) →
+      Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] Real)
+    (u : Real → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n → F)
+    (du : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n →L[Real] F)
     (A Ka : n → n → NNReal) (Kb Bb : n → NNReal)
     (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
@@ -1274,14 +1274,14 @@ def parabolicCutoffSourceHolderConst
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicCutoffSource_le
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
-    (chi : ParabolicPoint (Estimate.Euc n) → Real)
-    (source comm : ParabolicPoint (Estimate.Euc n) → F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
     (Mchi Bsource Bcomm : NNReal)
     (hchiNorm : ∀ p, p ∈ Q → ‖chi p‖ ≤ Mchi)
     (hsourceNorm : ∀ p, p ∈ Q → ‖source p‖ ≤ Bsource)
     (hcommNorm : ∀ p, p ∈ Q → ‖comm p‖ ≤ Bcomm)
-    (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n)) (hp : p ∈ Q) :
     ‖chi p • source p + comm p‖ ≤
       parabolicCutoffSourceSupConst Mchi Bsource Bcomm := by
   rw [parabolicCutoffSourceSupConst, NNReal.coe_add, NNReal.coe_mul]
@@ -1292,9 +1292,9 @@ theorem norm_parabolicCutoffSource_le
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicCutoffSource_le
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
-    (chi : ParabolicPoint (Estimate.Euc n) → Real)
-    (source comm : ParabolicPoint (Estimate.Euc n) → F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
     (Mchi Bsource Bcomm : NNReal)
     (hchiNorm : ∀ p, p ∈ Q → ‖chi p‖ ≤ Mchi)
     (hsourceNorm : ∀ p, p ∈ Q → ‖source p‖ ≤ Bsource)
@@ -1309,10 +1309,10 @@ theorem eSupNormOn_parabolicCutoffSource_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffSource_holderWith_restrict
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
     {alpha Kchi Ksource Kcomm : NNReal}
-    (chi : ParabolicPoint (Estimate.Euc n) → Real)
-    (source comm : ParabolicPoint (Estimate.Euc n) → F)
+    (chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
     (Mchi Bsource : NNReal)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
     (hsource : HolderWith Ksource alpha (Q.domRestrict source))
@@ -1334,10 +1334,10 @@ theorem parabolicCutoffSource_holderWith_restrict
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffSource_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
+    {Q U : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
     {alpha Kchi Ksource Kcomm : NNReal}
-    (chi : ParabolicPoint (Estimate.Euc n) → Real)
-    (source comm : ParabolicPoint (Estimate.Euc n) → F)
+    (chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
     (Mchi Bsource : NNReal)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
     (hsource : HolderWith Ksource alpha ((Q ∩ U).domRestrict source))
@@ -1358,9 +1358,9 @@ theorem parabolicCutoffSource_holderWith_restrict_of_eq_zero_outside
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicCutoffSource_le_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
-    (chi : ParabolicPoint (Estimate.Euc n) → Real)
-    (source comm : ParabolicPoint (Estimate.Euc n) → F)
+    {Q U : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
     (Mchi Bsource Bcomm : NNReal)
     (hchiNorm : ∀ p, p ∈ Q → p ∈ U → ‖chi p‖ ≤ Mchi)
     (hsourceNorm : ∀ p, p ∈ Q → p ∈ U → ‖source p‖ ≤ Bsource)
@@ -1378,10 +1378,10 @@ theorem norm_parabolicCutoffSource_le_of_eq_zero_outside
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicCutoffSource_eqOn_le_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
-    (g : ParabolicPoint (Estimate.Euc n) → F)
-    (chi : ParabolicPoint (Estimate.Euc n) → Real)
-    (source comm : ParabolicPoint (Estimate.Euc n) → F)
+    {Q U : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (g : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
+    (chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
     (Mchi Bsource Bcomm : NNReal)
     (hg : Set.EqOn g (fun p ↦ chi p • source p + comm p) Q)
     (hchiNorm : ∀ p, p ∈ Q → p ∈ U → ‖chi p‖ ≤ Mchi)
@@ -1399,11 +1399,11 @@ theorem eSupNormOn_parabolicCutoffSource_eqOn_le_of_eq_zero_outside
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffSource_eqOn_holderWith_restrict_of_eq_zero_outside
-    {Q U : Set (ParabolicPoint (Estimate.Euc n))}
+    {Q U : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
     {alpha Kchi Ksource Kcomm : NNReal}
-    (g : ParabolicPoint (Estimate.Euc n) → F)
-    (chi : ParabolicPoint (Estimate.Euc n) → Real)
-    (source comm : ParabolicPoint (Estimate.Euc n) → F)
+    (g : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
+    (chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
     (Mchi Bsource : NNReal)
     (hg : Set.EqOn g (fun p ↦ chi p • source p + comm p) Q)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
@@ -1426,10 +1426,10 @@ theorem parabolicCutoffSource_eqOn_holderWith_restrict_of_eq_zero_outside
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicCutoffSource_eqOn_le
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
-    (g : ParabolicPoint (Estimate.Euc n) → F)
-    (chi : ParabolicPoint (Estimate.Euc n) → Real)
-    (source comm : ParabolicPoint (Estimate.Euc n) → F)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
+    (g : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
+    (chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
     (Mchi Bsource Bcomm : NNReal)
     (hg : Set.EqOn g (fun p ↦ chi p • source p + comm p) Q)
     (hchiNorm : ∀ p, p ∈ Q → ‖chi p‖ ≤ Mchi)
@@ -1443,11 +1443,11 @@ theorem eSupNormOn_parabolicCutoffSource_eqOn_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicCutoffSource_eqOn_holderWith_restrict
-    {Q : Set (ParabolicPoint (Estimate.Euc n))}
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n))}
     {alpha Kchi Ksource Kcomm : NNReal}
-    (g : ParabolicPoint (Estimate.Euc n) → F)
-    (chi : ParabolicPoint (Estimate.Euc n) → Real)
-    (source comm : ParabolicPoint (Estimate.Euc n) → F)
+    (g : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
+    (chi : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → Real)
+    (source comm : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.Estimate.Euc n) → F)
     (Mchi Bsource : NNReal)
     (hg : Set.EqOn g (fun p ↦ chi p • source p + comm p) Q)
     (hchi : HolderWith Kchi alpha (Q.domRestrict chi))
@@ -1480,24 +1480,24 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-abbrev CutoffClassicalSchauder.Euc (n : Type*) := EuclideanSpace Real n
+abbrev Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
 
 def parabolicCutoffFrozenSource
     (A : Matrix n n Real)
-    (chi dtimeChi : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) Real)
+    (chi dtimeChi : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) Real)
     (dchi : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] Real))
-    (d2chi : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] Real))
-    (u dtimeU : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) F)
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real))
+    (d2chi : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real))
+    (u dtimeU : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] F)) :
-    Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) F :=
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F)) :
+    Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) F :=
   fun t ↦ cutoffTimeJet chi dtimeChi u dtimeU t -
     matrixLapBoundedContinuousFunction A (cutoffJet2 (chi t) (dchi t) (d2chi t)
       (u t) (du t) (d2u t))
@@ -1506,17 +1506,17 @@ omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem parabolicCutoffFrozenSource_apply
     (A : Matrix n n Real)
-    (chi dtimeChi : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) Real)
+    (chi dtimeChi : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) Real)
     (dchi : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] Real))
-    (d2chi : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] Real))
-    (u dtimeU : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) F)
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real))
+    (d2chi : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real))
+    (u dtimeU : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] F))
-    (t : Real) (x : CutoffClassicalSchauder.Euc n) :
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F))
+    (t : Real) (x : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) :
     parabolicCutoffFrozenSource A chi dtimeChi dchi d2chi
         u dtimeU du d2u t x =
       cutoffTimeJet chi dtimeChi u dtimeU t x -
@@ -1527,29 +1527,29 @@ theorem parabolicCutoffFrozenSource_apply
 
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem parabolicVariableMatrixOperator_cutoff_eqOn_of_boundedContinuousFunction_jets
-    {Q : Set (ParabolicPoint (CutoffClassicalSchauder.Euc n))}
-    (a : n → n → ParabolicPoint (CutoffClassicalSchauder.Euc n) → Real)
-    (chi dtimeChi : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) Real)
+    {Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n))}
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) → Real)
+    (chi dtimeChi : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) Real)
     (dchi : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] Real))
-    (d2chi : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] Real))
-    (u dtimeU : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) F)
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real))
+    (d2chi : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real))
+    (u dtimeU : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] F))
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F))
     (hchiTime : ∀ p ∈ Q, HasDerivAt chi (dtimeChi p.time) p.time)
     (huTime : ∀ p ∈ Q, HasDerivAt u (dtimeU p.time) p.time)
     (hchi : ∀ p ∈ Q, ∀ x,
-      HasFDerivAt (chi p.time : CutoffClassicalSchauder.Euc n → Real) (dchi p.time x) x)
+      HasFDerivAt (chi p.time : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → Real) (dchi p.time x) x)
     (hdchi : ∀ p ∈ Q, ∀ x,
-      HasFDerivAt (dchi p.time : CutoffClassicalSchauder.Euc n → CutoffClassicalSchauder.Euc n →L[Real] Real)
+      HasFDerivAt (dchi p.time : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real)
         (d2chi p.time x) x)
     (hu : ∀ p ∈ Q, ∀ x,
-      HasFDerivAt (u p.time : CutoffClassicalSchauder.Euc n → F) (du p.time x) x)
+      HasFDerivAt (u p.time : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → F) (du p.time x) x)
     (hdu : ∀ p ∈ Q, ∀ x,
-      HasFDerivAt (du p.time : CutoffClassicalSchauder.Euc n → CutoffClassicalSchauder.Euc n →L[Real] F)
+      HasFDerivAt (du p.time : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F)
         (d2u p.time x) x) :
     Set.EqOn
       (parabolicVariableMatrixOperator a
@@ -1586,32 +1586,32 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_cutoff_classical_sol
     {alpha Kf Bf X : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {S T : Real} (hT : 0 ≤ T) (hTS : T < S)
-    (a : n → n → ParabolicPoint (CutoffClassicalSchauder.Euc n) → Real)
-    (p0 : ParabolicPoint (CutoffClassicalSchauder.Euc n))
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) → Real)
+    (p0 : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (chi dtimeChi : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) Real)
+    (chi dtimeChi : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) Real)
     (dchi : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] Real))
-    (d2chi : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] Real))
-    (u dtimeU : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) F)
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real))
+    (d2chi : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real))
+    (u dtimeU : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] F))
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F))
     (hchiTime : ∀ s ∈ Icc (0 : Real) S,
       HasDerivAt chi (dtimeChi s) s)
     (huTime : ∀ s ∈ Icc (0 : Real) S,
       HasDerivAt u (dtimeU s) s)
     (hchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (chi s : CutoffClassicalSchauder.Euc n → Real) (dchi s x) x)
+      HasFDerivAt (chi s : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → Real) (dchi s x) x)
     (hdchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (dchi s : CutoffClassicalSchauder.Euc n → CutoffClassicalSchauder.Euc n →L[Real] Real)
+      HasFDerivAt (dchi s : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real)
         (d2chi s x) x)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : CutoffClassicalSchauder.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : CutoffClassicalSchauder.Euc n → CutoffClassicalSchauder.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F) (d2u s x) x)
     (hchiCont : Continuous chi) (huCont : Continuous u)
     (hchi0 : chi 0 = 0)
     (hsourceBound : eSupNormOn
@@ -1637,15 +1637,15 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_cutoff_classical_sol
       spdHeatPotentialSchauderConst (fun i j ↦ a i j p0) hA alpha
         (Kf + X * parabolicMatrixFreezeHolderConst Ka omega)
         (Bf + X * parabolicMatrixFreezeSupConst omega) T := by
-  let w : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) F :=
+  let w : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) F :=
     fun t ↦ cutoffValue (chi t) (u t)
-  let dtimeW : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) F :=
+  let dtimeW : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) F :=
     cutoffTimeJet chi dtimeChi u dtimeU
   let dw : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] F) :=
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F) :=
     fun t ↦ cutoffJet1 (chi t) (dchi t) (u t) (du t)
-  let d2w : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] F) :=
+  let d2w : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F) :=
     fun t ↦ cutoffJet2 (chi t) (dchi t) (d2chi t)
       (u t) (du t) (d2u t)
   let g := parabolicCutoffFrozenSource (fun i j ↦ a i j p0)
@@ -1683,32 +1683,32 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_cutoff_source_estima
     {alpha Kchi Ksource Kcomm Mchi Bsource Bcomm X : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {S T : Real} (hT : 0 ≤ T) (hTS : T < S)
-    (a : n → n → ParabolicPoint (CutoffClassicalSchauder.Euc n) → Real)
-    (p0 : ParabolicPoint (CutoffClassicalSchauder.Euc n))
+    (a : n → n → ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) → Real)
+    (p0 : ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (chi dtimeChi : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) Real)
+    (chi dtimeChi : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) Real)
     (dchi : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] Real))
-    (d2chi : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] Real))
-    (u dtimeU : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) F)
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real))
+    (d2chi : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real))
+    (u dtimeU : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (CutoffClassicalSchauder.Euc n) (CutoffClassicalSchauder.Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (CutoffClassicalSchauder.Euc n)
-      (CutoffClassicalSchauder.Euc n →L[Real] CutoffClassicalSchauder.Euc n →L[Real] F))
+      BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n) (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)
+      (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F))
     (hchiTime : ∀ s ∈ Icc (0 : Real) S,
       HasDerivAt chi (dtimeChi s) s)
     (huTime : ∀ s ∈ Icc (0 : Real) S,
       HasDerivAt u (dtimeU s) s)
     (hchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (chi s : CutoffClassicalSchauder.Euc n → Real) (dchi s x) x)
+      HasFDerivAt (chi s : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → Real) (dchi s x) x)
     (hdchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (dchi s : CutoffClassicalSchauder.Euc n → CutoffClassicalSchauder.Euc n →L[Real] Real)
+      HasFDerivAt (dchi s : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] Real)
         (d2chi s x) x)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : CutoffClassicalSchauder.Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : CutoffClassicalSchauder.Euc n → CutoffClassicalSchauder.Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n → Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n →L[Real] F) (d2u s x) x)
     (hchiCont : Continuous chi) (huCont : Continuous u)
     (hchi0 : chi 0 = 0)
     (hchiHolder : HolderWith Kchi alpha
@@ -1755,7 +1755,7 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_cutoff_source_estima
             X * parabolicMatrixFreezeHolderConst Ka omega)
         (parabolicCutoffSourceSupConst Mchi Bsource Bcomm +
           X * parabolicMatrixFreezeSupConst omega) T := by
-  let Q : Set (ParabolicPoint (CutoffClassicalSchauder.Euc n)) :=
+  let Q : Set (ParabolicPoint (Parabolic.Euclidean.Cutoff.ClassicalSchauder.CutoffClassicalSchauder.Euc n)) :=
     parabolicCylinder (Icc (0 : Real) S) Set.univ
   let source := parabolicVariableMatrixOperator a (fun t x ↦ u t x)
   let comm := parabolicCutoffOperatorCommutator a

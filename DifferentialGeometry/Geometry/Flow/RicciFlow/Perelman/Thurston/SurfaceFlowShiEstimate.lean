@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
@@ -24,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem surfaceFlow_normalized_curvatureDerivative_bound (hdim : Module.finrank ℝ E = 2)
     {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm))
     (hscal : ∀ x, 0 < S.scalar 0 x) {t₀ : ℝ} (ht₀ : 0 < t₀) :
     ∀ m : ℕ, ∃ C : ℝ, ∀ t ∈ Ico t₀ Tm, ∀ x : M,
       (2 * (surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) - t)) ^
@@ -57,7 +56,7 @@ theorem surfaceFlow_normalized_curvatureDerivative_bound (hdim : Module.finrank 
     have hpos := surfaceFlow_scalar_pos S hS hscal hu y
     have hRm : nablaKRm04NormSqIntrinsic S 0 (s + (t - τ)) y = S.scalar (s + (t - τ)) y ^ 2 := by
       have h := Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two (S.metric (s + (t - τ))) hdim y
-      simp only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero]
+      simp only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, Nat.add_zero]
       exact h
     rw [hRm]
     have hRK : S.scalar (s + (t - τ)) y ≤ K := by

@@ -14,12 +14,11 @@ noncomputable section
 open Bundle Manifold Set TopologicalSpace
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
-open Exponential
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -115,7 +114,7 @@ theorem riemannianEDistOf_pullback_zero
         (n := (1 : ℕ∞ω))).comp_contMDiffOn hγC1
     have hη0 : η 0 = 0 := by simp only [η, hγ0, origin]
     have hη1 : η 1 = (z : E) := by simp only [η, hγ1]
-    have hlift := norm_le_pathELength_framedExpMap g hEnorm p zero_le_one hη0 hη
+    have hlift := GaussLemma.norm_le_pathELength_framedExpMap g hEnorm p zero_le_one hη0 hη
       (fun t _ => hdom (γ t).property)
     have hlen : Manifold.pathELength I (framedExpMap g p ∘ η) 0 1 =
         Manifold.pathELength 𝓘(ℝ, E) γ 0 1 :=
@@ -126,4 +125,4 @@ theorem riemannianEDistOf_pullback_zero
       exact hlift
     exact (not_lt_of_ge hnorm_le) hγlen
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.NormalCoordinates

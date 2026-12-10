@@ -6,7 +6,6 @@ public section
 
 open DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 

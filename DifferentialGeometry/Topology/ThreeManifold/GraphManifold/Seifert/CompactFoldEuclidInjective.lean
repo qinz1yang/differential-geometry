@@ -14,6 +14,8 @@ public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.Complex.Circle
+open DifferentialGeometry.Analysis.Complex
+
 open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
@@ -25,7 +27,7 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem circ_arc (c w : ℂ) (φ t : ℝ) :
     circ c (c + w * exp ((φ : ℂ) * I)) t = c + w * exp (((φ + t : ℝ) : ℂ) * I) := by
@@ -68,12 +70,12 @@ theorem outerRadial_of_ge {p : ℕ} {a b r₀ d : ℝ} (hab : a < b) (hd : b ≤
   rw [outerRadial, timeCutoff_eq_one_of_le hab hd]
   ring
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -1074,6 +1076,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.injOn_preFold
 
 end DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

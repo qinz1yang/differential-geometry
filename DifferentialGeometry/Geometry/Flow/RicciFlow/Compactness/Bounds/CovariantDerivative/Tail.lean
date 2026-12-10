@@ -21,8 +21,6 @@ public section
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -30,11 +28,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -64,22 +62,22 @@ theorem covOrder_stage_const
       ∀ {β ψ t0 : Real}
         {gSeq : Nat → Real → SmoothRiemannianMetric I M}
         (B : Real → Real)
-        (_hequiv : MetricUniformEquivalentOnWindow (I := I) U β ψ gRef gSeq B)
+        (_hequiv : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) U β ψ gRef gSeq B)
         (_hBmax : ∀ t ∈ Set.Icc β ψ, B t ≤ Bmax)
         (_hBprev : ∀ r : Nat, 1 ≤ r → r < N →
-          MetricCovDerivOrderBoundOnWindow (I := I) U β ψ gSeq gRef r (Cg r))
-        (_hShi : MovingShiBoundOn (I := I) U β ψ gSeq N KShi)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOnWindow (I := I) U β ψ gSeq gRef r (Cg r))
+        (_hShi : Ricci.MovingShiBoundOn (I := I) U β ψ gSeq N KShi)
         (_ht0 : t0 ∈ Set.Icc β ψ)
         (_hevComp : ∀ i : Nat, ∀ x ∈ K, ∀ s ∈ Set.Icc β ψ,
           ∀ v : Fin (N + 2) → TangentSpace I x,
             HasDerivAt
-              (fun r : Real => metricCovDeriv (I := I) (gSeq i r) gRef N x v)
-              (((-2 : Real) • nablaRicReal (I := I) gSeq gRef N i s x) v) s)
+              (fun r : Real => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := I) (gSeq i r) gRef N x v)
+              (((-2 : Real) • Ricci.nablaRicReal (I := I) gSeq gRef N i s x) v) s)
         (_hinit : ∀ i : Nat, ∀ x : M, x ∈ K →
-          metricCovDerivNorm (I := I) N (gSeq i t0) gRef x ≤ initialC)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) N (gSeq i t0) gRef x ≤ initialC)
         (_htime : ∀ t : Real, t ∈ Set.Icc β ψ → |t - t0| ≤ timeRadius),
-        MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef N Cw := by
-  exact cov_order_stage_bound (I := I) hKc hU hKU N hN Bmax hBmax1 Cg KShi hKShi0
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef N Cw := by
+  exact Ricci.cov_order_stage_bound (I := I) hKc hU hKU N hN Bmax hBmax1 Cg KShi hKShi0
     initialC hinitC0 timeRadius
 
 omit [Module.Finite ℝ E] in
@@ -99,22 +97,22 @@ theorem covOrder_tower_const
         ∀ {β ψ t0 : Real}
           {gSeq : Nat → Real → SmoothRiemannianMetric I M}
           (B : Real → Real)
-          (_hequiv : MetricUniformEquivalentOnWindow (I := I) U β ψ gRef gSeq B)
+          (_hequiv : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) U β ψ gRef gSeq B)
           (_hBmax : ∀ t ∈ Set.Icc β ψ, B t ≤ Bmax)
-          (_hShi : MovingShiBoundOn (I := I) U β ψ gSeq N KShi)
+          (_hShi : Ricci.MovingShiBoundOn (I := I) U β ψ gSeq N KShi)
           (_ht0 : t0 ∈ Set.Icc β ψ)
           (_hev : ∀ q : Nat, 1 ≤ q → q ≤ N →
             ∀ i : Nat, ∀ x ∈ U, ∀ s ∈ Set.Icc β ψ,
               ∀ v : Fin (q + 2) → TangentSpace I x,
                 HasDerivAt
-                  (fun r' : Real => metricCovDeriv (I := I) (gSeq i r') gRef q x v)
-                  (((-2 : Real) • nablaRicReal (I := I) gSeq gRef q i s x) v) s)
+                  (fun r' : Real => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := I) (gSeq i r') gRef q x v)
+                  (((-2 : Real) • Ricci.nablaRicReal (I := I) gSeq gRef q i s x) v) s)
           (_hinit : ∀ q : Nat, 1 ≤ q → q ≤ N →
             ∀ i : Nat, ∀ x ∈ U,
-              metricCovDerivNorm (I := I) q (gSeq i t0) gRef x ≤ initialC q)
+              DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq i t0) gRef x ≤ initialC q)
           (_htime : ∀ t : Real, t ∈ Set.Icc β ψ → |t - t0| ≤ timeRadius),
-          MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef r Cw := by
-  exact cov_order_tower_bound (I := I) hKc hU hKU N Bmax hBmax1 KShi hKShi0
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef r Cw := by
+  exact Ricci.cov_order_tower_bound (I := I) hKc hU hKU N Bmax hBmax1 KShi hKShi0
     initialC hinitC0 timeRadius
 
 omit [Module.Finite ℝ E] in
@@ -133,25 +131,25 @@ theorem covOrder_Ico_tail
     (timeRadius : Real)
     (B : Real → Real)
     (hequiv : ∀ ψ ∈ Set.Ico t0 omega,
-      MetricUniformEquivalentOnWindow (I := I) U t0 ψ gRef gSeq B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) U t0 ψ gRef gSeq B)
     (hBmax : ∀ t ∈ Set.Ico t0 omega, B t ≤ Bmax)
     (hShi : ∀ ψ ∈ Set.Ico t0 omega,
-      MovingShiBoundOn (I := I) U t0 ψ gSeq N KShi)
+      Ricci.MovingShiBoundOn (I := I) U t0 ψ gSeq N KShi)
     (hev : ∀ ψ ∈ Set.Ico t0 omega, ∀ q : Nat, 1 ≤ q → q ≤ N →
       ∀ i : Nat, ∀ x ∈ U, ∀ s ∈ Set.Icc t0 ψ,
         ∀ v : Fin (q + 2) → TangentSpace I x,
           HasDerivAt
-            (fun r' : Real => metricCovDeriv (I := I) (gSeq i r') gRef q x v)
-            (((-2 : Real) • nablaRicReal (I := I) gSeq gRef q i s x) v) s)
+            (fun r' : Real => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := I) (gSeq i r') gRef q x v)
+            (((-2 : Real) • Ricci.nablaRicReal (I := I) gSeq gRef q i s x) v) s)
     (hinit : ∀ q : Nat, 1 ≤ q → q ≤ N →
       ∀ i : Nat, ∀ x ∈ U,
-        metricCovDerivNorm (I := I) q (gSeq i t0) gRef x ≤ initialC q)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq i t0) gRef x ≤ initialC q)
     (htime : ∀ t ∈ Set.Ico t0 omega, |t - t0| ≤ timeRadius) :
     ∀ r : Nat, 1 ≤ r → r ≤ N →
       ∃ Cw : Real, ∀ i : Nat, ∀ s ∈ Set.Ico t0 omega,
-        MetricCovDerivOrderBoundOn (I := I) K r (gSeq i s) gRef Cw := by
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) K r (gSeq i s) gRef Cw := by
   intro r h1 hrN
-  obtain ⟨Cw, hCw⟩ := cov_order_tower_bound (I := I) hKc hU hKU N
+  obtain ⟨Cw, hCw⟩ := Ricci.cov_order_tower_bound (I := I) hKc hU hKU N
     Bmax hBmax1 KShi hKShi0 initialC hinitC0 timeRadius r h1 hrN
   refine ⟨Cw, ?_⟩
   intro i s hs
@@ -164,5 +162,5 @@ theorem covOrder_Ico_tail
     (fun t ht => htime t ⟨ht.1, lt_of_le_of_lt ht.2 hψω⟩)
   exact hwindow i s hsIcc
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative

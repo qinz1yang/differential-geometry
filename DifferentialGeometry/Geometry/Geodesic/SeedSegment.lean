@@ -11,16 +11,16 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 universe u
 
 theorem exists_seed_segment_of_compact
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p x : M) {ρ : ℝ}
     (hx : x ∈ riemannianBallOf g p ρ) (hpx : p ≠ x) :
@@ -38,7 +38,7 @@ theorem exists_seed_segment_of_compact
   have hdistU (z w : U) : riemannianEDistOf gU z w =
       riemannianEDistOf g (z : M) (w : M) :=
     riemannianEDistOf_restrictOpen_of_isClosed g U isClosed_connectedComponent z w
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  let : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
   obtain ⟨γU, hstart, hend, hsmooth, _, _, hdist⟩ :=
     DifferentialGeometry.Geometry.exists_unitSpeed_minimizing_geodesic_of_complete
       gU (DifferentialGeometry.RiemannianMetricComplete.of_compact gU) pU xU
@@ -59,4 +59,4 @@ theorem exists_seed_segment_of_compact
   intro a ha b hb
   rw [← hdistU, ← hfinite, hdist a ha b hb]
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

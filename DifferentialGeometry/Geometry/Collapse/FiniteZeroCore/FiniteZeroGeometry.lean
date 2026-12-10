@@ -14,7 +14,7 @@ section MoveDiscCoreSurfaceSoulTypes
 open Bundle Set Function Module Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.VectorBundle
+namespace DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.VectorBundle
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 
@@ -49,7 +49,7 @@ theorem discCore_surface_soul_types_of_unit_map_dichotomy
           ν (x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -y) = ⟨(ν (x, y)).proj, -(ν (x, y)).2⟩) ∧
         IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p => (ν p).proj)))
     (T : ℝ) (hT : 0 < T) :
-    letI := discCoreChartedSpace e hd T hT
+    letI := DifferentialGeometry.Topology.VectorBundle.discCoreChartedSpace e hd T hT
     (∃ (c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
       (f : {x : N // ‖(e.symm x).2‖ ≤ T} → projectiveThreeSpaceLift.{u}.Carrier),
       IsSmoothEmbedding (morseModelWithCornersHalfSpace 2) (𝓡 3) ∞ f ∧
@@ -57,32 +57,32 @@ theorem discCore_surface_soul_types_of_unit_map_dichotomy
       ∀ x, f x ∈ c.chart '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ↔
         ‖(e.symm x.val).2‖ = T) ∨
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
-        {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{u} ∞,
-      ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction (Φ x).val = 0 := by
-  let := discCoreChartedSpace e hd T hT
+        {x : N // ‖(e.symm x).2‖ ≤ T} DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleSet.{u} ∞,
+      ∀ x, ‖(e.symm x.val).2‖ = T ↔ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.mobiusBundleFunction (Φ x).val = 0 := by
+  let := DifferentialGeometry.Topology.VectorBundle.discCoreChartedSpace e hd T hT
   rcases hQ with ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩ | ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩
   · exact Or.inl (exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map.{u} e hd ν hν hνS
       hνinj hνsurj hνneg hνloc T hT)
   · exact Or.inr (exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map.{u} e hd ν hν hνS
       hνinj hνsurj hνneg hνloc T hT)
 
-end DifferentialGeometry.Topology.VectorBundle
+end DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.VectorBundle
 
 end MoveDiscCoreSurfaceSoulTypes
 
 section MoveNormalizedSequence
 
 open Set Metric Filter Real Bundle Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -107,23 +107,23 @@ theorem riemannianEDistOf_normalizedCenterMetric {M : Type*} [m : MetricSpace M]
     riemannianEDistOf (normalizedCenterMetric g r hr) a b =
       ENNReal.ofReal (@dist M (m.rescale r⁻¹ (inv_pos.mpr hr)).toDist a b) := by
   rw [normalizedCenterMetric_eq_scaleMetric]
-  exact MetricGeometry.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hr a b
+  exact DifferentialGeometry.Geometry.Metric.Approximation.riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hr a b
 
 theorem normalized_sequence_hypotheses (hdim : Module.finrank ℝ E = 3)
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)
-    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-      curvatureRadius (g i) p) (K : ℕ) (A : ℝ → ℝ → ℝ)
+    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+      CurvatureRadius.curvatureRadius (g i) p) (K : ℕ) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v)
     (hder : ∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
       ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+      ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
         curvatureDerivativeNorm (g i) k y ≤
-          A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
+          A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
     (a : ℕ → ℕ) (ha : Tendsto a atTop atTop) (z : ∀ j, X (a j)) (r : ℕ → ℝ) (hr : ∀ j, 0 < r j)
-    (hrz : ∀ j, r j ≤ 2 * firstVolumeScale (g (a j)) (z j) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) :
+    (hrz : ∀ j, r j ≤ 2 * Volume.firstVolumeScale (g (a j)) (z j) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) :
     (∀ j a' b', riemannianEDistOf (normalizedCenterMetric (g (a j)) (r j) (hr j)) a' b' =
       ENNReal.ofReal (@dist (X (a j)) ((mX (a j)).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toDist
         a' b')) ∧

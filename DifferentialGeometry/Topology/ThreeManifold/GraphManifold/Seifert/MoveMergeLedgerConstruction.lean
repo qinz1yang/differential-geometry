@@ -16,20 +16,20 @@ open Set Function DifferentialGeometry DifferentialGeometry.Topology Differentia
 open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure UncollaredProduct {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (i : Fin T.components.count) (k : ℕ) where
+    (T : TorusPresentation (Geometrization.carrier Q)) (i : Fin T.components.count) (k : ℕ) where
   base : PlanarBase.{u} k
   theta : (base.surface.Carrier × Circle)
-    ≃ₘ⟮(SurfaceModel.model base.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯ T.components.piece i
+    ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model base.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯ T.components.piece i
   card_owned : Fintype.card (T.OwnedSide i) = k
 
 namespace MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
 abbrev selectedContraction (j : Fin σ.toTorus.pairing.count) :
-    TorusPresentation (NoCuts.carrier Q) :=
+    TorusPresentation (Geometrization.carrier Q) :=
   σ.toTorus.contractAlong (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
     (TorusPresentation.externalPiece_not_mem_of_closed _ _)
     (σ.toTorus.cutCarrier_kind_of_pos j.pos) (σ.selectedCarrier_interior_connected j)
@@ -143,7 +143,7 @@ def selectedLastProduct (j : Fin σ.toTorus.pairing.count) (b : Bool) (hj : j �
     (hsolid : σ.kind (σ.seamPiece j b) = 1) (hhost : 2 ≤ σ.kind (σ.hostPiece j b))
     {k : ℕ} (hkind : σ.kind (σ.hostPiece j b) = k + 1) (B : PlanarBase.{u} k)
     (theta : (B.surface.Carrier × Circle)
-      ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
+      ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
         (σ.selectedCarrier j).Carrier) :
     UncollaredProduct (σ.selectedContraction j) (Fin.last (σ.toTorus.seamPair j)ᶜ.card) k := by
   refine ⟨B, theta.trans (σ.selectedLastDiffeomorph j), ?_⟩
@@ -159,7 +159,7 @@ def selectedUncollaredProduct (j : Fin σ.toTorus.pairing.count) (b : Bool) (hj 
     (hsolid : σ.kind (σ.seamPiece j b) = 1) (hhost : 2 ≤ σ.kind (σ.hostPiece j b))
     {k : ℕ} (hkind : σ.kind (σ.hostPiece j b) = k + 1) (B : PlanarBase.{u} k)
     (theta : (B.surface.Carrier × Circle)
-      ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
+      ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
         (σ.selectedCarrier j).Carrier)
     (i : Fin (σ.selectedContraction j).components.count) (hi : i ∉ σ.selectedFrozen j hj) :
     UncollaredProduct (σ.selectedContraction j) i (σ.selectedContractionKind j k i) := by
@@ -176,7 +176,7 @@ def selectedProductModels (j : Fin σ.toTorus.pairing.count) (b : Bool) (hj : j 
     {k : ℕ} (hk : k ∈ ({1, 2, 3} : Finset ℕ))
     (hkind : σ.kind (σ.hostPiece j b) = k + 1) (B : PlanarBase.{u} k)
     (theta : (B.surface.Carrier × Circle)
-      ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
+      ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
         (σ.selectedCarrier j).Carrier) : MixedProductModels Q where
   T := σ.selectedContraction j
   prot := σ.selectedProtected j
@@ -224,4 +224,4 @@ def selectedProductModels (j : Fin σ.toTorus.pairing.count) (b : Bool) (hj : j 
     exact (σ.toTorus.mem_contractAlongProtected {j} σ.prot c).mpr (σ.right_prot _ hf)
 
 end MixedStage
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

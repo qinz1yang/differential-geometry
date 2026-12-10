@@ -16,8 +16,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace ApproximateIsometry.PairwiseApproximation
 
 open scoped ContDiff _root_.Manifold
 
@@ -28,14 +28,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 private theorem cast_preapprox
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (inp : Gluing.MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     (i j K L' : Nat) (hi : L.φ i = K) (hj : L.φ j = L')
     (r R ε : Real) (p : Nat)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X)
     (hnative :
       let Yi := X.obj (L.φ i)
       let Yj := X.obj (L.φ j)
@@ -54,11 +54,11 @@ private theorem cast_preapprox
       letI : MetricSpace Yi.M := (P (L.φ i)).ms
       letI : MetricSpace Yj.M := (P (L.φ j)).ms
       letI : Nonempty Yi.M := ⟨Yi.basepoint⟩
-      let F₀ := stageComparisonMap inp P L s hs i j
+      let F₀ := Gluing.StageComparison.stageComparisonMap inp P L s hs i j
         (chart := chart)
-      Nonempty (MapMetricApproximationOn (I := I)
+      Nonempty (MetricApproximation.MapMetricApproximationOn (I := I)
           (Metric.closedBall Yi.basepoint r) ε p F₀ Yi.metric Yj.metric) ∧
-        Nonempty (MapMetricApproximationOn (I := I)
+        Nonempty (MetricApproximation.MapMetricApproximationOn (I := I)
           (F₀ '' Metric.closedBall Yi.basepoint r) ε p
           (Function.invFunOn F₀ (Metric.ball Yi.basepoint R))
           Yj.metric Yi.metric)) :
@@ -79,31 +79,31 @@ private theorem cast_preapprox
     letI : MetricSpace YK.M := (P K).ms
     letI : MetricSpace YL.M := (P L').ms
     letI : Nonempty YK.M := ⟨YK.basepoint⟩
-    let F := stageMapCast inp P L s hs i j K L' hi hj
+    let F := Gluing.StageConstruction.stageMapCast inp P L s hs i j K L' hi hj
       (chart := chart)
-    Nonempty (MapMetricApproximationOn (I := I)
+    Nonempty (MetricApproximation.MapMetricApproximationOn (I := I)
         (Metric.closedBall YK.basepoint r) ε p F YK.metric YL.metric) ∧
-      Nonempty (MapMetricApproximationOn (I := I)
+      Nonempty (MetricApproximation.MapMetricApproximationOn (I := I)
         (F '' Metric.closedBall YK.basepoint r) ε p
         (Function.invFunOn F (Metric.ball YK.basepoint R))
         YL.metric YK.metric) := by
   subst K
   subst L'
-  simpa only [stageMapCast] using hnative
+  simpa only [Gluing.StageConstruction.stageMapCast] using hnative
 
-theorem MetricCompactBase.exists_pairwise_approximate_isometry_subsequence
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (b : MetricCompactBase (I := I) X)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactBase.exists_pairwise_approximate_isometry_subsequence
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (b : Gluing.MetricCompactness.MetricCompactBase (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M) :
-    let P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j) :=
-      fun j => properMetricOn (I := I) (X.obj j)
+    let P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j) :=
+      fun j => CheegerGromov.Pointed.Metric.properMetricOn (I := I) (X.obj j)
         (hcomplete.complete j) (hconn j)
     ∃ psi : Nat → Nat, StrictMono psi ∧
       let Xpsi := X.subseq psi
-      let Ppsi : ∀ k : Nat, ProperMetricOn (I := I) (Xpsi.obj k) :=
+      let Ppsi : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (Xpsi.obj k) :=
         fun k => P (psi k)
       HasPairwiseApproximateIsometries (I := I) (X := Xpsi) Ppsi := by
   classical
@@ -139,15 +139,15 @@ theorem MetricCompactBase.exists_pairwise_approximate_isometry_subsequence
     push_cast
     linarith
   obtain ⟨rho, hrho, hindex, hstage, N, hNq, hgeom⟩ :=
-    HasRadiusTail.geom_tail inp (properMetricsOfCompleteConnected (I := I) hcomplete hconn) L0
+    Gluing.StageConstruction.HasRadiusTail.geom_tail inp (Gluing.MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn) L0
       hcomplete.complete hconn hseed psi q (htail q) R R1 hroom hR1q
-  let Sstate := stageSubsequence inp
-    (properMetricsOfCompleteConnected (I := I) hcomplete hconn) L0 hseed q
-  let d := radiusConvergenceSelection inp
-    (properMetricsOfCompleteConnected (I := I) hcomplete hconn) L0 hseed q
+  let Sstate := Gluing.StageConstruction.stageSubsequence inp
+    (Gluing.MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn) L0 hseed q
+  let d := Gluing.StageConstruction.radiusConvergenceSelection inp
+    (Gluing.MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn) L0 hseed q
   let Lbase := L0.subseq Sstate.sigma_strict
   obtain ⟨Nm, hmetric⟩ :=
-    hstage.preapprox_tail inp (properMetricsOfCompleteConnected (I := I) hcomplete hconn) Lbase
+    hstage.preapprox_tail inp (Gluing.MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn) Lbase
       (Nat.cast_nonneg q) (d.phi ∘ rho) (d.phi_strict.comp hrho)
       hcomplete.complete hconn d.U d.C0 d.C1 d.aInf d.Jinf d.Jbarinf d.gInf
       hrS hSR hroom hR1q p ε hε hε1
@@ -155,9 +155,9 @@ theorem MetricCompactBase.exists_pairwise_approximate_isometry_subsequence
   refine ⟨Nall, ?_⟩
   intro k l hk hl
   let : MetricSpace ((X.subseq psi).obj k).M :=
-    ((properMetricsOfCompleteConnected (I := I) hcomplete hconn) (psi k)).ms
+    ((Gluing.MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn) (psi k)).ms
   let : MetricSpace ((X.subseq psi).obj l).M :=
-    ((properMetricsOfCompleteConnected (I := I) hcomplete hconn) (psi l)).ms
+    ((Gluing.MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn) (psi l)).ms
   let Lq := Lbase.subseq (d.phi_strict.comp hrho)
   have hkGeom : N ≤ k := (Nat.le_max_left _ _).trans hk
   have hlGeom : N ≤ l := (Nat.le_max_left _ _).trans hl
@@ -172,13 +172,13 @@ theorem MetricCompactBase.exists_pairwise_approximate_isometry_subsequence
   let hli : Lq.φ (l - q) = psi l :=
     (hindex (l - q)).trans (congrArg psi (Nat.add_sub_of_le hlq))
   let F : (X.obj (psi k)).M → (X.obj (psi l)).M :=
-    stageMapCast inp (properMetricsOfCompleteConnected (I := I) hcomplete hconn) Lq q
+    Gluing.StageConstruction.stageMapCast inp (Gluing.MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn) Lq q
       (Nat.cast_nonneg q) (k - q) (l - q) (psi k) (psi l) hki hli
   have hgeomKL := hgeom k hkGeom l hlGeom
   have hnative := hmetric (k - q) hkNative (l - q) hlNative
-  have hpair := cast_preapprox inp (properMetricsOfCompleteConnected (I := I) hcomplete hconn) Lq q
+  have hpair := cast_preapprox inp (Gluing.MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn) Lq q
     (Nat.cast_nonneg q) (k - q) (l - q) (psi k) (psi l)
-    hki hli r R ε p (chart := c2RadiusNormalChartFamily (I := I) X) hnative
+    hki hli r R ε p (chart := NormalCoordinates.c2RadiusNormalChartFamily (I := I) X) hnative
   refine ⟨R, hrR, F, ?_, ?_, ?_, ?_, ?_⟩
   · intro x
     exact hgeomKL.1 ⟨x, Metric.ball_subset_closedBall x.property⟩
@@ -189,22 +189,22 @@ theorem MetricCompactBase.exists_pairwise_approximate_isometry_subsequence
   · exact hpair.1
   · exact hpair.2
 
-theorem BoundedGeometryNormalChartData.has_pairwise_approximate_isometries_of_radius_tails
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData.has_pairwise_approximate_isometries_of_radius_tails
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (inp : Gluing.MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (d : BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) X inp.decay)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (hseed : HasStageSeedOn inp P L0 d.chart)
+    (hseed : Gluing.StageConstruction.HasStageSeedOn inp P L0 d.chart)
     (psi : Nat → Nat)
     (htail : ∀ q : Nat,
-      HasRadiusTailOn inp P L0 d.chart hseed psi q) :
+      Gluing.StageConstruction.HasRadiusTailOn inp P L0 d.chart hseed psi q) :
     let Xpsi := X.subseq psi
-    let Ppsi : ∀ k : Nat, ProperMetricOn (I := I) (Xpsi.obj k) :=
+    let Ppsi : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (Xpsi.obj k) :=
       fun k => P (psi k)
     HasPairwiseApproximateIsometries (I := I) (X := Xpsi) Ppsi := by
   classical
@@ -237,10 +237,10 @@ theorem BoundedGeometryNormalChartData.has_pairwise_approximate_isometries_of_ra
     push_cast
     linarith
   obtain ⟨rho, hrho, hindex, hstage, N, hNq, hgeom⟩ :=
-    HasRadiusTailOn.geom_tail inp d P L0 hcomplete.complete hconn hseed psi q
+    Gluing.StageConstruction.HasRadiusTailOn.geom_tail inp d P L0 hcomplete.complete hconn hseed psi q
       (htail q) R R1 hroom hR1q
-  let Sstate := stageSubsequenceOn inp P L0 d.chart hseed q
-  let a := radiusConvergenceSelectionOn inp P L0 d.chart hseed q
+  let Sstate := Gluing.StageConstruction.stageSubsequenceOn inp P L0 d.chart hseed q
+  let a := Gluing.StageConstruction.radiusConvergenceSelectionOn inp P L0 d.chart hseed q
   let Lbase := L0.subseq Sstate.sigma_strict
   obtain ⟨Nm, hmetric⟩ :=
     d.preapprox_tail inp P Lbase (Nat.cast_nonneg q)
@@ -266,7 +266,7 @@ theorem BoundedGeometryNormalChartData.has_pairwise_approximate_isometries_of_ra
   let hli : Lq.φ (l - q) = psi l :=
     (hindex (l - q)).trans (congrArg psi (Nat.add_sub_of_le hlq))
   let F : (X.obj (psi k)).M → (X.obj (psi l)).M :=
-    stageMapCast inp P Lq q (Nat.cast_nonneg q)
+    Gluing.StageConstruction.stageMapCast inp P Lq q (Nat.cast_nonneg q)
       (k - q) (l - q) (psi k) (psi l) hki hli (chart := d.chart)
   have hgeomKL := hgeom k hkGeom l hlGeom
   have hnative := hmetric (k - q) hkNative (l - q) hlNative
@@ -283,20 +283,20 @@ theorem BoundedGeometryNormalChartData.has_pairwise_approximate_isometries_of_ra
   · exact hpair.1
   · exact hpair.2
 
-theorem MetricCompactSeed.exists_pairwise_approximate_isometry_subsequence_of_bounded_geometry
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (b : MetricCompactSeed (I := I) X)
-    (d : BoundedGeometryNormalChartData (I := I) X b.decay)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactSeed.exists_pairwise_approximate_isometry_subsequence_of_bounded_geometry
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (b : Gluing.MetricCompactness.MetricCompactSeed (I := I) X)
+    (d : BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) X b.decay)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M) :
-    let P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j) :=
-      fun j => properMetricOn (I := I) (X.obj j)
+    let P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j) :=
+      fun j => CheegerGromov.Pointed.Metric.properMetricOn (I := I) (X.obj j)
         (hcomplete.complete j) (hconn j)
     ∃ psi : Nat → Nat, StrictMono psi ∧
       let Xpsi := X.subseq psi
-      let Ppsi : ∀ k : Nat, ProperMetricOn (I := I) (Xpsi.obj k) :=
+      let Ppsi : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (Xpsi.obj k) :=
         fun k => P (psi k)
       HasPairwiseApproximateIsometries (I := I) (X := Xpsi) Ppsi := by
   classical
@@ -309,7 +309,7 @@ theorem MetricCompactSeed.exists_pairwise_approximate_isometry_subsequence_of_bo
   let inp := b.withDivisor D hD hcap
   have haMin' :
       0 < d.stageScale inp.realizes hcomplete hconn := by
-    simpa only [MetricCompactSeed.withDivisor, aMin] using haMin
+    simpa only [Gluing.MetricCompactness.MetricCompactSeed.withDivisor, aMin] using haMin
   have hc0' :
       (8 * Real.exp inp.decay.C /
           d.stageScale inp.realizes hcomplete hconn) < inp.D := by
@@ -320,7 +320,7 @@ theorem MetricCompactSeed.exists_pairwise_approximate_isometry_subsequence_of_bo
       8 * Real.exp inp.decay.C <
         d.stageScale inp.realizes hcomplete hconn * inp.D := by
     simpa only [mul_comm] using (div_lt_iff₀ haMin').1 hc0'
-  let P := properMetricsOfCompleteConnected (I := I) hcomplete hconn
+  let P := Gluing.MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn
   obtain ⟨L0, hstable⟩ := inp.exists_stable_net P
   obtain ⟨hseed, psi, hpsi, htail⟩ :=
     d.stage_diag inp hcomplete hconn hphys P L0 hstable
@@ -328,35 +328,35 @@ theorem MetricCompactSeed.exists_pairwise_approximate_isometry_subsequence_of_bo
   exact d.has_pairwise_approximate_isometries_of_radius_tails
     inp P L0 hcomplete hconn hseed psi htail
 
-theorem MetricCompactBase.exists_pairwise_approximate_isometry_subsequence_of_bounded_geometry
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (b : MetricCompactBase (I := I) X)
-    (d : BoundedGeometryNormalChartData (I := I) X b.decay)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactBase.exists_pairwise_approximate_isometry_subsequence_of_bounded_geometry
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (b : Gluing.MetricCompactness.MetricCompactBase (I := I) X)
+    (d : BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) X b.decay)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M) :
-    let P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j) :=
-      fun j => properMetricOn (I := I) (X.obj j)
+    let P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j) :=
+      fun j => CheegerGromov.Pointed.Metric.properMetricOn (I := I) (X.obj j)
         (hcomplete.complete j) (hconn j)
     ∃ psi : Nat → Nat, StrictMono psi ∧
       let Xpsi := X.subseq psi
-      let Ppsi : ∀ k : Nat, ProperMetricOn (I := I) (Xpsi.obj k) :=
+      let Ppsi : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (Xpsi.obj k) :=
         fun k => P (psi k)
       HasPairwiseApproximateIsometries (I := I) (X := Xpsi) Ppsi := by
   exact b.toSeed.exists_pairwise_approximate_isometry_subsequence_of_bounded_geometry d hcomplete hconn
 
-theorem MetricCompactBase.exists_partial_approximate_isometry_subsequence
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (b : MetricCompactBase (I := I) X)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactBase.exists_partial_approximate_isometry_subsequence
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (b : Gluing.MetricCompactness.MetricCompactBase (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M) :
     ∃ ψ : Nat → Nat, StrictMono ψ ∧
       let Xψ := X.subseq ψ
-      let Pψ : ∀ k : Nat, ProperMetricOn (I := I) (Xψ.obj k) :=
-        fun k => properMetricOn (I := I) (Xψ.obj k)
+      let Pψ : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (Xψ.obj k) :=
+        fun k => CheegerGromov.Pointed.Metric.properMetricOn (I := I) (Xψ.obj k)
           (hcomplete.complete (ψ k)) (hconn (ψ k))
       ∀ (r : Real), 0 < r → ∀ (ε : Real), 0 < ε → ε < 1 → ∀ (p : Nat),
         ∃ k₀ : Nat, ∀ k ℓ : Nat, k₀ ≤ k → k₀ ≤ ℓ →
@@ -380,7 +380,7 @@ theorem MetricCompactBase.exists_partial_approximate_isometry_subsequence
               (∞ : WithTop ℕ∞),
             Metric.closedBall (Xψ.obj k).basepoint r ⊆ Φ.source ∧
             Φ (Xψ.obj k).basepoint = (Xψ.obj ℓ).basepoint ∧
-            Nonempty (PartialDiffeomorphMetricApproximation (I := I)
+            Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
               (Metric.closedBall (Xψ.obj k).basepoint r)
               ε p Φ (Xψ.obj k).metric (Xψ.obj ℓ).metric) := by
   obtain ⟨ψ, hψ, hraw⟩ := b.exists_pairwise_approximate_isometry_subsequence hcomplete hconn
@@ -389,10 +389,10 @@ theorem MetricCompactBase.exists_partial_approximate_isometry_subsequence
   intro r hr ε hε hε1 p
   exact HasPairwiseApproximateIsometries.exists_partial_approximate_isometry
     (X := X.subseq ψ)
-    (fun k => properMetricOn (I := I) ((X.subseq ψ).obj k)
+    (fun k => CheegerGromov.Pointed.Metric.properMetricOn (I := I) ((X.subseq ψ).obj k)
       (hcomplete.complete (ψ k)) (hconn (ψ k)))
     hraw r hr ε hε hε1 p
 
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end ApproximateIsometry.PairwiseApproximation
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

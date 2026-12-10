@@ -16,12 +16,12 @@ noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -96,7 +96,7 @@ theorem secondVariation_curveEnergy_neg_of_parallel_geodesicEndpoints_local
   have hp (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
       covDerivAlong (I := I) g (fun u => d (0, u))
         (centralVariationField (I := I) (Function.curry d)) t = 0 := by
-    have hc := covDerivAlong_congr_curve g
+    have hc := Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve g
       (centralVariationField (I := I) (Function.curry d))
       (centralVariationField (I := I) (Function.curry f))
       (hpath t ht) (centralVariationField_eventuallyEq (hjoint t ht))
@@ -151,7 +151,7 @@ theorem secondVariation_curveEnergy_parallel_geodesicEndpoints_local
   have hp (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
       covDerivAlong (I := I) g (fun u => d (0, u))
         (centralVariationField (I := I) (Function.curry d)) t = 0 := by
-    have hc := covDerivAlong_congr_curve g
+    have hc := Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve g
       (centralVariationField (I := I) (Function.curry d))
       (centralVariationField (I := I) (Function.curry f))
       (hpath t ht) (centralVariationField_eventuallyEq (hjoint t ht))
@@ -175,20 +175,20 @@ theorem secondVariation_curveEnergy_parallel_geodesicEndpoints_local
   rw [hi] at hsecond
   exact hsecond.congr_of_eventuallyEq hE.deriv.symm
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation
 section
 
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -223,7 +223,7 @@ theorem exists_negative_twisted_variation_of_parallel_normal_field
   have hparf (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
       covDerivAlong (I := I) g (fun u => f (0, u))
         (centralVariationField (I := I) (Function.curry f)) t = 0 := by
-    have hh := covDerivAlong_congr_curve g (t := t)
+    have hh := Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve g (t := t)
       (centralVariationField (I := I) (Function.curry f)) W
       (Filter.Eventually.of_forall hc) (Filter.Eventually.of_forall hv)
     exact hh.trans (hpar t ht)
@@ -243,6 +243,6 @@ theorem exists_negative_twisted_variation_of_parallel_normal_field
     ((hrad L).isGeodesicOn univ 0 (mem_univ _)) hparf hpos
   constructor <;> linarith [hp.2.1, hp.2.2]
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation
 end
 end

@@ -23,7 +23,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime.RegularSlice
@@ -31,14 +31,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime.RegularSlice
 universe u
 
 theorem curvatureDerivativeNorm_normalizedMetric_le_of_physical_whole_ball
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {O : ObservationTower P g}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {O : ObservationTower P g}
     (s : RegularSlice O) (K : ℕ) (w b : ℝ) (A : ℕ → ℝ)
     (hphysical : ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
       ρ ≤ b * Real.sqrt s.time →
       (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
       (∀ q ∈ riemannianBallOf s.metric p ρ,
         SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+      ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.metric p ρ,
         curvatureDerivativeNorm s.metric k q ≤ A k * (ρ ^ (k + 2))⁻¹) :
     ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r → r ≤ b →
@@ -46,7 +46,7 @@ theorem curvatureDerivativeNorm_normalizedMetric_le_of_physical_whole_ball
         ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
       (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
         SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
         curvatureDerivativeNorm s.normalizedMetric k q ≤ A k * (r ^ (k + 2))⁻¹ := by
   intro p r hr hrb hnegative hsectional hvolume
@@ -91,12 +91,12 @@ theorem curvatureDerivativeNorm_normalizedMetric_le_of_physical_whole_ball
       ENNReal.ofReal_pow ha, mul_comm]
   have hvolumeScaling :
       ENNReal.ofReal w * ENNReal.ofReal ρ ^ 3 ≤
-        ballVolume (scaleMetric s.time s.positive s.normalizedMetric) p ρ ↔
-      ENNReal.ofReal w * ENNReal.ofReal r ^ 3 ≤ ballVolume s.normalizedMetric p r := by
-    simpa [ρ, ballVolume, ThreeSpace] using
+        DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s.time s.positive s.normalizedMetric) p ρ ↔
+      ENNReal.ofReal w * ENNReal.ofReal r ^ 3 ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r := by
+    simpa [ρ, DifferentialGeometry.Geometry.Measure.ballVolume, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using
       Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff
         s.normalizedMetric s.time s.positive p r (ENNReal.ofReal w)
-  have hvolumePhysical : ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ := by
+  have hvolumePhysical : ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ := by
     rw [hweight ρ hρ.le]
     have hscaled := hvolumeScaling.mpr (by rwa [← hweight r hr.le])
     rwa [hundo] at hscaled
@@ -137,14 +137,14 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_uniform_normalized_derivative_bound_of_physical {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_uniform_normalized_derivative_bound_of_physical {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (b T : ℝ → ℝ) (A : ℝ → ℕ → ℝ)
     (hphysical : ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation,
@@ -153,7 +153,7 @@ theorem exists_uniform_normalized_derivative_bound_of_physical {P : OrientedThre
       (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
       (∀ q ∈ riemannianBallOf s.metric p ρ,
         SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+      ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.metric p ρ,
         curvatureDerivativeNorm s.metric k q ≤ A w k * (ρ ^ (k + 2))⁻¹) :
     ∃ C : ℝ → ℝ, (∀ w, 0 < C w) ∧
@@ -163,7 +163,7 @@ theorem exists_uniform_normalized_derivative_bound_of_physical {P : OrientedThre
           ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
         (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹ := by
   classical
@@ -194,14 +194,14 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_normalized_bound_of_physical {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_normalized_bound_of_physical {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (b T : ℝ → ℝ) (A : ℝ → ℕ → ℝ)
     (hb : ∀ w : ℝ, 0 < w → 0 < b w)
@@ -211,7 +211,7 @@ theorem exists_normalized_bound_of_physical {P : OrientedThreeStage.{u}} {g : P.
       (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
       (∀ q ∈ riemannianBallOf s.metric p ρ,
         SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+      ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.metric p ρ,
         curvatureDerivativeNorm s.metric k q ≤ A w k * (ρ ^ (k + 2))⁻¹) :
     ∃ (b' T' C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b' w) ∧ (∀ w, 0 < C w) ∧
@@ -221,7 +221,7 @@ theorem exists_normalized_bound_of_physical {P : OrientedThreeStage.{u}} {g : P.
           ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
         (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹ := by
   obtain ⟨C, hC, h⟩ := exists_uniform_normalized_derivative_bound_of_physical F K b T A hphysical
@@ -242,14 +242,14 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 def MacroWholeBall (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
@@ -262,7 +262,7 @@ def MacroWholeBall (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgery
       (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
       (∀ q ∈ riemannianBallOf s.metric p ρ,
         SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+      ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
       ∀ k : ℕ, ∀ q ∈ riemannianBallOf s.metric p ρ,
         curvatureDerivativeNorm s.metric k q ≤ A k * (ρ ^ (k + 2))⁻¹
 
@@ -276,7 +276,7 @@ def MicroWholeBall (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgery
       (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
       (∀ q ∈ riemannianBallOf s.metric p ρ,
         SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+      ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
       ∀ k : ℕ, ∀ q ∈ riemannianBallOf s.metric p ρ,
         curvatureDerivativeNorm s.metric k q ≤ A k * (ρ ^ (k + 2))⁻¹
 
@@ -295,7 +295,7 @@ theorem hW1_of_enhanced (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.metric p ρ,
           curvatureDerivativeNorm s.metric k q ≤ A w k * (ρ ^ (k + 2))⁻¹ := by
   classical
@@ -310,7 +310,7 @@ theorem hW1_of_enhanced (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.metric p ρ,
           curvatureDerivativeNorm s.metric k q ≤ A k * (ρ ^ (k + 2))⁻¹ := by
     intro w hw
@@ -350,16 +350,16 @@ theorem hasEventualDerivativeBounds_of_enhancedProfile (F : DifferentialGeometry
       ∀ p : ((L.decomposition j C).component i).Carrier,
         distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p ≤
           ENNReal.ofReal 10 →
-      ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j C i) p →
+      ∀ r : ℝ, 0 < r → ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j C i) p →
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (L.metric j C i) p r,
         curvatureDerivativeNorm (L.metric j C i) k q ≤ A * (r ^ (k + 2))⁻¹)
-    (hT3 : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume → ∀ b : ℝ, 0 < b →
+    (hT3 : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → ∀ b : ℝ, 0 < b →
       ∃ N : ℕ, ∀ j, N ≤ j → ∀ c i, L.thin j c i →
         ∀ p : ((L.decomposition j c).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p →
-          ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j c i) p →
-            ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r → r < b)
+          ∀ r : ℝ, 0 < r → ENNReal.ofReal r < CurvatureRadius.curvatureRadius (L.metric j c i) p →
+            ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (L.metric j c i) p r → r < b)
     (hG2 : CollarNegativePlane.{u} K) :
     L.hasEventualDerivativeBounds := by
   obtain ⟨b, T, A, hb, hphys⟩ :=
@@ -381,14 +381,14 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Comparison Set
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 def sliceTop (s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation) : Icc (0 : ℝ) s.history.horizon :=
@@ -405,7 +405,7 @@ theorem wholeBall_of_traced (s : DifferentialGeometry.RicciFlow.LongTime.Regular
             (Real.sqrt C / (8 * Real.exp ((3 : ℝ) ^ 2 * (C * τ / 2)))) *
           C / Real.sqrt (τ / 2) ^ m) * (r ^ (m + 2))⁻¹ := by
   subst hj
-  have h := ObservedHistory.curvatureDerivativeNorm_le_whole_ball_of_isTracedRegion s.history
+  have h := EventData.ObservedHistory.curvatureDerivativeNorm_le_whole_ball_of_isTracedRegion s.history
     (sliceTop s) p hτ hr hC (htr p HEq.rfl) m
   intro q hq
   have := h q hq
@@ -422,7 +422,7 @@ theorem macroWholeBall_of_bufferedTrace (Hp : DifferentialGeometry.RicciFlow.Lon
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -439,7 +439,7 @@ theorem macroWholeBall_of_bufferedTrace (Hp : DifferentialGeometry.RicciFlow.Lon
       (hj : s.history.activeStage (sliceTop s) = j) (p : (s.history.stage j).Carrier),
       (∀ q ∈ riemannianBallOf (s.history.stageMetric j s.time) p ρ,
         SectionalBoundedBelowAt (s.history.stageMetric j s.time) q (-(ρ ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume (s.history.stageMetric j s.time) p ρ →
+      ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric j s.time) p ρ →
       ∀ q ∈ riemannianBallOf (s.history.stageMetric j s.time) p ρ,
         curvatureDerivativeNorm (s.history.stageMetric j s.time) k q ≤
           (shiLocalUniformBound 3 k (C * τ / 2)

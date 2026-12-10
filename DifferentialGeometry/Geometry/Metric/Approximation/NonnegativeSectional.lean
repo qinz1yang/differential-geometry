@@ -6,19 +6,18 @@ public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u uE uH
 
@@ -34,13 +33,13 @@ theorem sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero
     (g : SmoothRiemannianMetric I M) (hg : SectionalBoundedBelow g 0) (x : M)
     (v w : TangentSpace I x) : 0 ≤ g.sectionalCurvature x v w := by
   rw [Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth,
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_def,
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureNumerator_eq_metricRm04StandardAt,
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator_def]
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_def,
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureNumerator_eq_metricRm04StandardAt,
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def]
   have hnum := hg x v w
   rw [zero_mul] at hnum
   refine div_nonneg hnum ?_
-  exact DifferentialGeometry.Analysis.bilin_gram_nonneg (B := (g.inner x : E →L[ℝ] E →L[ℝ] ℝ))
+  exact DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.bilin_gram_nonneg (B := (g.inner x : E →L[ℝ] E →L[ℝ] ℝ))
     (fun a b => g.symm x a b) (fun u => by
       by_cases hu : u = 0
       · simp [hu]
@@ -60,7 +59,7 @@ theorem exists_smooth_curvature_nonneg_of_smooth_dim_two
   have hManifoldBoundary : BoundarylessManifold I M := inferInstance
   exact ⟨g, hg⟩
 
-def SmoothRiemannianMetric.toMetric2 (g : SmoothRiemannianMetric I M) :
+def toMetric2 (g : SmoothRiemannianMetric I M) :
     Bundle.ContMDiffRiemannianMetric I (2 : ℕ∞ω) E (TangentSpace I : M → Type _) where
   inner := g.inner
   symm := g.symm
@@ -72,14 +71,13 @@ omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] [SigmaCo
   [T2Space M] [CompactSpace M] [BoundarylessManifold I M] in
 theorem sectionalCurvature_toMetric2 (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
-    (SmoothRiemannianMetric.toMetric2 g).sectionalCurvature x v w = g.sectionalCurvature x v w :=
+    (Approximation.toMetric2 g).sectionalCurvature x v w = g.sectionalCurvature x v w :=
   rfl
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.Geometry.MetricSmoothing
 
 universe v
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBou
 
 public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (separableFormAt
     separableFormAt_apply
     tensorInnerPointwise)
@@ -20,16 +20,13 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Tensor0SBundle
+
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -40,15 +37,15 @@ theorem chartJ_apply_chartBasisVecFiber_continuousOn
     (α : M) (i : Fin (Module.finrank ℝ E)) :
     ContinuousOn
       (fun b : M => chartTrivializationLinearMap (I := I) (M := M) α b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))
       (trivializationAt E (TangentSpace I) α).baseSet := by
   have heq : ∀ b ∈ (trivializationAt E (TangentSpace I) α).baseSet,
       chartTrivializationLinearMap (I := I) (M := M) α b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
     intro b hb
-    unfold chartTrivializationLinearMap DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+    unfold chartTrivializationLinearMap DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
     exact (trivializationAt E (TangentSpace I) α).continuousLinearMapAt_symmL hb
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
   refine ContinuousOn.congr ?_ (fun b hb => heq b hb)
   exact continuousOn_const
 
@@ -58,19 +55,19 @@ theorem metric_inner_chartBasisFibers_continuousOn
     ContinuousOn
       (fun b : M =>
         g.inner b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
       (trivializationAt E (TangentSpace I) α).baseSet := by
   have hsmooth : ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b i j)
+      (fun b : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b i j)
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
-  have hcont : ContinuousOn (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b i j)
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
+  have hcont : ContinuousOn (fun b : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b i j)
       (trivializationAt E (TangentSpace I) α).baseSet :=
     hsmooth.continuousOn
   refine hcont.congr ?_
   intro b _
-  exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply g α b i j).symm
+  exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply g α b i j).symm
 
 theorem separableFormAt_chartBasisFibers_eval_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M) (r : ℕ)
@@ -79,19 +76,19 @@ theorem separableFormAt_chartBasisFibers_eval_continuousOn
       (fun b : M =>
         separableFormAt (I := I) (M := M) g b r
           (fun k : Fin r => tangentSpaceModelContinuousLinearEquiv (I := I) b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (Idx k) b))
           (fun k : Fin r => tangentSpaceModelContinuousLinearEquiv (I := I) b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx k) b)))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (Jdx k) b)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
   have heq : ∀ b : M,
       separableFormAt (I := I) (M := M) g b r
           (fun k : Fin r => tangentSpaceModelContinuousLinearEquiv (I := I) b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (Idx k) b))
           (fun k : Fin r => tangentSpaceModelContinuousLinearEquiv (I := I) b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx k) b)) =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (Jdx k) b)) =
         ∏ k : Fin r, g.inner b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx k) b) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (Idx k) b)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (Jdx k) b) := by
     intro b
     rw [separableFormAt_apply]
     apply Finset.prod_congr rfl
@@ -127,22 +124,22 @@ theorem triv_symm_apply_const_continuousOn_baseSet
 
 theorem chartBasisVec_continuousOn_baseSet
     (α : M) (k : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α k)
+    ContinuousOn (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) α k)
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  unfold DifferentialGeometry.Tensor.Coordinates.chartBasisVec DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+  unfold DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
   refine ContinuousOn.congr
     (triv_symm_apply_const_continuousOn_baseSet (I := I) (M := M) α
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) ?_
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) ?_
   intro x hx
   change TotalSpace.mk' E x
       ((Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) α) x)
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) =
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) =
     TotalSpace.mk' E x
-      ((trivializationAt E (TangentSpace I) α).symm x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
+      ((trivializationAt E (TangentSpace I) α).symm x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k))
   rw [Trivialization.symmL_apply _ hx]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] in
 lemma continuousOn_g_inner
     (g : SmoothRiemannianMetric I M)
@@ -169,10 +166,10 @@ theorem metric_inner_chartBasisFiber_trivSymm_continuousOn
     ContinuousOn
       (fun b : M =>
         g.inner b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)
           ((trivializationAt E (TangentSpace I) α).symm b v))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  have hX : ContinuousOn (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α k)
+  have hX : ContinuousOn (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) α k)
       (trivializationAt E (TangentSpace I) α).baseSet :=
     chartBasisVec_continuousOn_baseSet (I := I) (M := M) α k
   have hY : ContinuousOn
@@ -181,7 +178,7 @@ theorem metric_inner_chartBasisFiber_trivSymm_continuousOn
       (trivializationAt E (TangentSpace I) α).baseSet :=
     triv_symm_apply_const_continuousOn_baseSet (I := I) (M := M) α v
   have h := continuousOn_g_inner (I := I) (M := M) (E := E) g
-    (v := fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
+    (v := fun b => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)
     (w := fun b => (trivializationAt E (TangentSpace I) α).symm b v)
     (s := (trivializationAt E (TangentSpace I) α).baseSet) hX hY
   exact h
@@ -225,50 +222,50 @@ lemma sq_norm_le_inv_eps_mul_chartTensorInnerPointwise_rs_model_on_compact
     {ε : ℝ} (hε : 0 < ε)
     (h_lb : ∀ b : M, b ∈ K_M →
       ∀ T : TensorRSModel r s ℝ E, ‖T‖ = 1 →
-        ε ≤ chartTensorInnerPointwiseRsModel (I := I) (M := M)
+        ε ≤ ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M)
           g r s α b T T) :
     ∀ b : M, b ∈ K_M →
       ∀ T : TensorRSModel r s ℝ E,
         ‖T‖ ^ 2 ≤ ε⁻¹ *
-          chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T := by
+          ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T := by
   classical
   intro b hb T
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     hK_M_sub_baseSet hb
-  have hQ_nn : 0 ≤ chartTensorInnerPointwiseRsModel
+  have hQ_nn : 0 ≤ ChartTensor.Inner.chartTensorInnerPointwiseRsModel
       (I := I) (M := M) g r s α b T T :=
-    chartTensorInnerPointwise_rs_model_nonneg
+    ChartTensor.Inner.chartTensorInnerPointwise_rs_model_nonneg
       (I := I) (M := M) g r s α hb_base T
   by_cases hT0 : T = 0
   · subst hT0
     have h_left : ‖(0 : TensorRSModel r s ℝ E)‖ ^ 2 = 0 := by
       simp
-    have h_right : chartTensorInnerPointwiseRsModel
+    have h_right : ChartTensor.Inner.chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r s α b (0 : TensorRSModel r s ℝ E)
           (0 : TensorRSModel r s ℝ E) = 0 := by
       have h_zero_smul :
-          chartTensorInnerPointwiseRsModel
+          ChartTensor.Inner.chartTensorInnerPointwiseRsModel
             (I := I) (M := M) g r s α b
               ((0 : ℝ) • (0 : TensorRSModel r s ℝ E))
               (0 : TensorRSModel r s ℝ E) =
           (0 : ℝ) *
-            chartTensorInnerPointwiseRsModel
+            ChartTensor.Inner.chartTensorInnerPointwiseRsModel
               (I := I) (M := M) g r s α b
                 (0 : TensorRSModel r s ℝ E) (0 : TensorRSModel r s ℝ E) :=
-        chartTensorInnerPointwise_rs_model_smul_left
+        ChartTensor.Inner.chartTensorInnerPointwise_rs_model_smul_left
           (I := I) (M := M) g r s α b 0 (0 : TensorRSModel r s ℝ E)
           (0 : TensorRSModel r s ℝ E)
       have h_eq : (0 : TensorRSModel r s ℝ E) =
           ((0 : ℝ) • (0 : TensorRSModel r s ℝ E)) := by rw [zero_smul]
-      calc chartTensorInnerPointwiseRsModel
+      calc ChartTensor.Inner.chartTensorInnerPointwiseRsModel
             (I := I) (M := M) g r s α b
               (0 : TensorRSModel r s ℝ E) (0 : TensorRSModel r s ℝ E)
-          = chartTensorInnerPointwiseRsModel
+          = ChartTensor.Inner.chartTensorInnerPointwiseRsModel
               (I := I) (M := M) g r s α b
                 ((0 : ℝ) • (0 : TensorRSModel r s ℝ E))
                 (0 : TensorRSModel r s ℝ E) := by rw [← h_eq]
         _ = (0 : ℝ) *
-            chartTensorInnerPointwiseRsModel
+            ChartTensor.Inner.chartTensorInnerPointwiseRsModel
               (I := I) (M := M) g r s α b
                 (0 : TensorRSModel r s ℝ E) (0 : TensorRSModel r s ℝ E) :=
               h_zero_smul
@@ -282,40 +279,40 @@ lemma sq_norm_le_inv_eps_mul_chartTensorInnerPointwise_rs_model_on_compact
     have hT'_norm : ‖T'‖ = 1 := by
       rw [hT'_def, norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos hT_pos]
       field_simp
-    have h_T' : ε ≤ chartTensorInnerPointwiseRsModel
+    have h_T' : ε ≤ ChartTensor.Inner.chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r s α b T' T' :=
       h_lb b hb T' hT'_norm
     have h_bilin :
-        chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T' T' =
+        ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T' T' =
           (‖T‖⁻¹ * ‖T‖⁻¹) *
-            chartTensorInnerPointwiseRsModel
+            ChartTensor.Inner.chartTensorInnerPointwiseRsModel
               (I := I) (M := M) g r s α b T T := by
       rw [hT'_def]
-      rw [chartTensorInnerPointwise_rs_model_smul_left
+      rw [ChartTensor.Inner.chartTensorInnerPointwise_rs_model_smul_left
         (I := I) (M := M) g r s α b ‖T‖⁻¹ T (‖T‖⁻¹ • T)]
-      rw [chartTensorInnerPointwise_rs_model_smul_right
+      rw [ChartTensor.Inner.chartTensorInnerPointwise_rs_model_smul_right
         (I := I) (M := M) g r s α b ‖T‖⁻¹ T T]
       ring
     rw [h_bilin] at h_T'
     have h_sq_pos : 0 < ‖T‖ ^ 2 := by positivity
     have h_mul : ε * ‖T‖ ^ 2 ≤
         ((‖T‖⁻¹ * ‖T‖⁻¹) *
-          chartTensorInnerPointwiseRsModel
+          ChartTensor.Inner.chartTensorInnerPointwiseRsModel
             (I := I) (M := M) g r s α b T T) * ‖T‖ ^ 2 :=
       mul_le_mul_of_nonneg_right h_T' (le_of_lt h_sq_pos)
     have h_rhs :
         ((‖T‖⁻¹ * ‖T‖⁻¹) *
-          chartTensorInnerPointwiseRsModel
+          ChartTensor.Inner.chartTensorInnerPointwiseRsModel
             (I := I) (M := M) g r s α b T T) * ‖T‖ ^ 2 =
-          chartTensorInnerPointwiseRsModel
+          ChartTensor.Inner.chartTensorInnerPointwiseRsModel
             (I := I) (M := M) g r s α b T T := by
       have h_sq_eq : ‖T‖ ^ 2 = ‖T‖ * ‖T‖ := by ring
       rw [h_sq_eq]
       field_simp
     rw [h_rhs] at h_mul
-    rw [show ε⁻¹ * chartTensorInnerPointwiseRsModel
+    rw [show ε⁻¹ * ChartTensor.Inner.chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r s α b T T =
-        chartTensorInnerPointwiseRsModel
+        ChartTensor.Inner.chartTensorInnerPointwiseRsModel
           (I := I) (M := M) g r s α b T T / ε by
       rw [div_eq_inv_mul]]
     exact (le_div_iff₀ hε).mpr (by linarith [h_mul])
@@ -330,11 +327,11 @@ theorem chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ b : M, b ∈ K_M →
         ∀ T : TensorRSModel r s ℝ E,
-          ‖T‖ ^ 2 ≤ K * chartTensorInnerPointwiseRsModel
+          ‖T‖ ^ 2 ≤ K * ChartTensor.Inner.chartTensorInnerPointwiseRsModel
             (I := I) (M := M) g r s α b T T := by
   classical
   obtain ⟨ε, hε_pos, h_lb⟩ :=
-    exists_chartTensorInnerPointwise_rs_model_lower_bound_on_compact
+    ChartTensor.InnerBounds.exists_chartTensorInnerPointwise_rs_model_lower_bound_on_compact
       (I := I) (M := M) g r s α hK_M_compact hK_M_sub_baseSet
   refine ⟨ε⁻¹, le_of_lt (inv_pos.mpr hε_pos), ?_⟩
   exact sq_norm_le_inv_eps_mul_chartTensorInnerPointwise_rs_model_on_compact
@@ -346,15 +343,15 @@ theorem chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ b : M, b ∈ tsupport (fun x : M =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ T : TensorRSModel r s ℝ E,
-          ‖T‖ ^ 2 ≤ K * chartTensorInnerPointwiseRsModel
+          ‖T‖ ^ 2 ≤ K * ChartTensor.Inner.chartTensorInnerPointwiseRsModel
             (I := I) (M := M) g r s α b T T :=
   chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_on_compact
     (I := I) (M := M) g r s α
-    (pouTsupport_isCompact (I := I) (M := M) α)
-    (pouTsupport_subset_baseSet (I := I) (M := M) α)
+    (ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α)
+    (ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α)
 
 omit [T2Space M] [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -367,8 +364,8 @@ theorem chartTrivializationNorm_le_const_mul_tensorInnerPointwise_chartRSTwist_o
       ∀ b : M, b ∈ K_M →
         ∀ T : TensorRSModel r s ℝ E,
           ‖T‖ ^ 2 ≤ K * tensorInnerPointwise (I := I) (M := M) g r s b
-            (chartRSTwist (I := I) (M := M) α b r s T)
-            (chartRSTwist (I := I) (M := M) α b r s T) := by
+            (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T)
+            (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T) := by
   classical
   obtain ⟨K, hK_nn, h_chart⟩ :=
     chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_on_compact
@@ -378,7 +375,7 @@ theorem chartTrivializationNorm_le_const_mul_tensorInnerPointwise_chartRSTwist_o
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     hK_M_sub_baseSet hb
   have h := h_chart b hb T
-  rw [chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+  rw [ChartTensor.Inner.chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
       (I := I) (M := M) g r s α hb_base T T] at h
   exact h
 
@@ -388,27 +385,27 @@ theorem chartTrivializationNorm_le_const_mul_tensorInnerPointwise_chartRSTwist_o
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ b : M, b ∈ tsupport (fun x : M =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ T : TensorRSModel r s ℝ E,
           ‖T‖ ^ 2 ≤ K * tensorInnerPointwise (I := I) (M := M) g r s b
-            (chartRSTwist (I := I) (M := M) α b r s T)
-            (chartRSTwist (I := I) (M := M) α b r s T) :=
+            (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T)
+            (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T) :=
   chartTrivializationNorm_le_const_mul_tensorInnerPointwise_chartRSTwist_on_compact
     (I := I) (M := M) g r s α
-    (pouTsupport_isCompact (I := I) (M := M) α)
-    (pouTsupport_subset_baseSet (I := I) (M := M) α)
+    (ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α)
+    (ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α)
 
 end HeadlineNormComparison
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates
 
 end
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise)
 
 noncomputable section
@@ -416,15 +413,12 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
+
+
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -443,10 +437,10 @@ theorem
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ b : M, b ∈ tsupport (fun x : M =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ T : TensorRSModel r (s + 1) ℝ E,
-          ‖T‖ ^ 2 ≤ K * chartTensorInnerPointwiseRsModel
+          ‖T‖ ^ 2 ≤ K * ChartTensor.Inner.chartTensorInnerPointwiseRsModel
             (I := I) (M := M) g r (s + 1) α b T T :=
   chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_on_pouTsupport
     (I := I) (M := M) g r (s + 1) α
@@ -459,12 +453,12 @@ theorem
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ b : M, b ∈ tsupport (fun x : M =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ T : TensorRSModel r (s + 1) ℝ E,
           ‖T‖ ^ 2 ≤ K * tensorInnerPointwise (I := I) (M := M) g r (s + 1) b
-            (chartRSTwist (I := I) (M := M) α b r (s + 1) T)
-            (chartRSTwist (I := I) (M := M) α b r (s + 1) T) :=
+            (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r (s + 1) T)
+            (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r (s + 1) T) :=
   chartTrivializationNorm_le_const_mul_tensorInnerPointwise_chartRSTwist_on_pouTsupport
     (I := I) (M := M) g r (s + 1) α
 
@@ -475,11 +469,11 @@ lemma tensorInnerPointwise_chartRSTwist_succ_nonneg
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (T : TensorRSModel r (s + 1) ℝ E) :
     0 ≤ tensorInnerPointwise (I := I) (M := M) g r (s + 1) b
-      (chartRSTwist (I := I) (M := M) α b r (s + 1) T)
-      (chartRSTwist (I := I) (M := M) α b r (s + 1) T) := by
-  exact (chartTensorInnerPointwise_rs_model_nonneg
+      (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r (s + 1) T)
+      (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r (s + 1) T) := by
+  exact (ChartTensor.Inner.chartTensorInnerPointwise_rs_model_nonneg
       (I := I) (M := M) g r (s + 1) α hb T).trans
-    (le_of_eq (chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+    (le_of_eq (ChartTensor.Inner.chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
       (I := I) (M := M) g r (s + 1) α hb T T))
 
 end HeadlineGradientNormComparison
@@ -496,16 +490,16 @@ theorem
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
       (∀ b : M, b ∈ tsupport (fun x : M =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ T : TensorRSModel r s ℝ E,
-          ‖T‖ ^ 2 ≤ K * chartTensorInnerPointwiseRsModel
+          ‖T‖ ^ 2 ≤ K * ChartTensor.Inner.chartTensorInnerPointwiseRsModel
             (I := I) (M := M) g r s α b T T) ∧
       (∀ b : M, b ∈ tsupport (fun x : M =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ T : TensorRSModel r (s + 1) ℝ E,
-          ‖T‖ ^ 2 ≤ K * chartTensorInnerPointwiseRsModel
+          ‖T‖ ^ 2 ≤ K * ChartTensor.Inner.chartTensorInnerPointwiseRsModel
             (I := I) (M := M) g r (s + 1) α b T T) := by
   classical
   obtain ⟨K₀, hK₀_nn, h₀⟩ :=
@@ -517,19 +511,19 @@ theorem
   refine ⟨K₀ + K₁, add_nonneg hK₀_nn hK₁_nn, ?_, ?_⟩
   · intro b hb T
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-      pouTsupport_subset_baseSet (I := I) (M := M) α hb
-    have hQ_nn : 0 ≤ chartTensorInnerPointwiseRsModel
+      ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb
+    have hQ_nn : 0 ≤ ChartTensor.Inner.chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r s α b T T :=
-      chartTensorInnerPointwise_rs_model_nonneg
+      ChartTensor.Inner.chartTensorInnerPointwise_rs_model_nonneg
         (I := I) (M := M) g r s α hb_base T
     exact (h₀ b hb T).trans
       (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hK₁_nn) hQ_nn)
   · intro b hb T
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-      pouTsupport_subset_baseSet (I := I) (M := M) α hb
-    have hQ_nn : 0 ≤ chartTensorInnerPointwiseRsModel
+      ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb
+    have hQ_nn : 0 ≤ ChartTensor.Inner.chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r (s + 1) α b T T :=
-      chartTensorInnerPointwise_rs_model_nonneg
+      ChartTensor.Inner.chartTensorInnerPointwise_rs_model_nonneg
         (I := I) (M := M) g r (s + 1) α hb_base T
     exact (h₁ b hb T).trans
       (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hK₀_nn) hQ_nn)
@@ -541,19 +535,19 @@ theorem
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
       (∀ b : M, b ∈ tsupport (fun x : M =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ T : TensorRSModel r s ℝ E,
           ‖T‖ ^ 2 ≤ K * tensorInnerPointwise (I := I) (M := M) g r s b
-            (chartRSTwist (I := I) (M := M) α b r s T)
-            (chartRSTwist (I := I) (M := M) α b r s T)) ∧
+            (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T)
+            (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r s T)) ∧
       (∀ b : M, b ∈ tsupport (fun x : M =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ T : TensorRSModel r (s + 1) ℝ E,
           ‖T‖ ^ 2 ≤ K * tensorInnerPointwise (I := I) (M := M) g r (s + 1) b
-            (chartRSTwist (I := I) (M := M) α b r (s + 1) T)
-            (chartRSTwist (I := I) (M := M) α b r (s + 1) T)) := by
+            (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r (s + 1) T)
+            (ChartTensor.Inner.chartRSTwist (I := I) (M := M) α b r (s + 1) T)) := by
   classical
   obtain ⟨K, hK_nn, h_sec, h_grad⟩ :=
     chartTrivializationNorm_section_grad_le_const_mul_chartTensorInner_rs_model_on_pouTsupport
@@ -561,24 +555,24 @@ theorem
   refine ⟨K, hK_nn, ?_, ?_⟩
   · intro b hb T
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-      pouTsupport_subset_baseSet (I := I) (M := M) α hb
+      ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb
     exact (h_sec b hb T).trans
       (mul_le_mul_of_nonneg_left
-        (le_of_eq (chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+        (le_of_eq (ChartTensor.Inner.chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
           (I := I) (M := M) g r s α hb_base T T)) hK_nn)
   · intro b hb T
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-      pouTsupport_subset_baseSet (I := I) (M := M) α hb
+      ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb
     exact (h_grad b hb T).trans
       (mul_le_mul_of_nonneg_left
-        (le_of_eq (chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+        (le_of_eq (ChartTensor.Inner.chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
           (I := I) (M := M) g r (s + 1) α hb_base T T)) hK_nn)
 
 end CombinedGradient
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates
 
 end

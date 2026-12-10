@@ -16,7 +16,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem pullbackMetricCoefficients_mapCP_convergence_of_chart_convergence
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

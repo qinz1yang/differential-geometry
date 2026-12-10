@@ -12,7 +12,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set MeasureTheory Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*}
@@ -21,13 +20,13 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 private theorem continuousOn_nablaKRm04NormSqIntrinsic_regular
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {J : Set ℝ} (hregular : J ⊆ D.regular) (k : ℕ) (x : M) :
     ContinuousOn (fun t => nablaKRm04NormSqIntrinsic S k t x) J := by
   intro t ht
   obtain ⟨a, b, hab, hsub⟩ := D.exists_Icc_regular (hregular ht)
-  let Dco := RealTimeInterval.closedOpen a b (hab.1.trans hab.2)
-  let Sco : SolutionFamily (I := I) (M := M) := S
+  let Dco := Analysis.TimeInterval.RealTimeInterval.closedOpen a b (hab.1.trans hab.2)
+  let Sco : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := S
   have hSco : IsSolutionOn Sco Dco := by
     apply isSolutionOn_timeRestrict hS
     · exact fun q hq => D.regular_subset (hsub ⟨hq.1, hq.2.le⟩)
@@ -47,7 +46,7 @@ private theorem continuousOn_nablaKRm04NormSqIntrinsic_regular
   exact htime.continuousWithinAt
 
 theorem intervalIntegrable_sqrt_nablaKRm04NormSqIntrinsic_of_sub_mul_le
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b A : ℝ} (hab : a ≤ b)
     (hregular : Ioc a b ⊆ D.regular) (k : ℕ) (x : M)
     (hbound : ∀ t ∈ Ioc a b, (t - a) * nablaKRm04NormSqIntrinsic S k t x ≤ A) :
@@ -59,7 +58,7 @@ theorem intervalIntegrable_sqrt_nablaKRm04NormSqIntrinsic_of_sub_mul_le
     (ae_restrict_of_forall_mem measurableSet_Ioc hbound)
 
 theorem integral_sqrt_nablaKRm04NormSqIntrinsic_le_of_sub_mul_le
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {a b A : ℝ} (hab : a ≤ b)
     (hregular : Ioc a b ⊆ D.regular) (k : ℕ) (x : M)
     (hbound : ∀ t ∈ Ioc a b, (t - a) * nablaKRm04NormSqIntrinsic S k t x ≤ A) :

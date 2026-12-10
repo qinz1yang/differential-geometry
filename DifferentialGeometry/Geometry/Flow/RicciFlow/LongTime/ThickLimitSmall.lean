@@ -23,9 +23,9 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 open Set Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
@@ -43,17 +43,17 @@ theorem exists_ulift_hyperbolic_model
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) [ConnectedSpace L.M]
     (O : ManifoldOrientation ThreeModel L.M 3)
     (hc : MetricComplete L) (hcurv : hasConstantSectionalCurvature L.metric (-(1 / 4 : ℝ)))
-    (hvol : Integral.Measure.riemannianVolumeMeasure ThreeModel L.M L.metric univ < ⊤) :
+    (hvol : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure ThreeModel L.M L.metric univ < ⊤) :
     ∃ H : FiniteVolumeHyperbolicModel.{0},
       ∃ e : (uliftModel.{u} H).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ L.M,
         e (uliftModel.{u} H).basepoint = L.basepoint ∧
-        (uliftModel.{u} H).metric = Diffeomorph.pullbackMetricCross L.metric e := by
+        (uliftModel.{u} H).metric = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e := by
   obtain ⟨H, e, hp, hg⟩ := exists_small_hyperbolic_model L O hc hcurv hvol
   let d : (uliftModel.{u} H).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ H.Carrier :=
     (uliftDiffeomorph ThreeModel H.Carrier).symm
   refine ⟨H, d.trans e, ?_, ?_⟩
   · exact hp
-  · change Diffeomorph.pullbackMetricCross H.metric d = _
-    rw [hg, Diffeomorph.pullbackMetricCross_trans]
+  · change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross H.metric d = _
+    rw [hg, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -25,7 +25,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -37,7 +36,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem uhlenbeckEndomorphism_contMDiffOn_closed
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x))
@@ -59,7 +58,7 @@ theorem uhlenbeckEndomorphism_contMDiffOn_closed
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_uhlenbeckFrame_contMDiffOn_closed [Nonempty Idx]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x)) :

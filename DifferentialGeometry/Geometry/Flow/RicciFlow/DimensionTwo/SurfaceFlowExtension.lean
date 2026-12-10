@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow
 open Bundle Set
 open scoped Manifold ContDiff
@@ -25,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M]
 
 theorem circleProductFlow_extendsPastEndpoint (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
-    (hTm : 0 < Tm) (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
+    (hTm : 0 < Tm) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm)) (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
     extendsPastTerminalTime (I := circleProductModel I hdim) (circleProductFlow hdim S) 0 Tm := by
   obtain ⟨K, hK⟩ := hbound
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
@@ -38,8 +38,8 @@ theorem circleProductFlow_extendsPastEndpoint (hdim : Module.finrank ℝ E = 2) 
   exact pow_le_pow_left₀ (abs_nonneg _) h 2
 
 theorem surfaceFlow_exists_smooth_endpoint_family (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
-    (hTm : 0 < Tm) (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
+    (hTm : 0 < Tm) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm)) (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ k : ℝ → SmoothRiemannianMetric I M,
       (∀ t ∈ Ico 0 Tm, k t = S.metric t) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -58,7 +58,7 @@ theorem surfaceFlow_exists_smooth_endpoint_family (hdim : Module.finrank ℝ E =
 
 theorem surfaceFlow_extendsPastEndpoint_of_scalar_bounded (hdim : Module.finrank ℝ E = 2)
     {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 Tm hTm))
     (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
     extendsPastTerminalTime (I := I) S 0 Tm := by
   obtain ⟨ε, hε, k, hk, hksmooth⟩ := surfaceFlow_exists_smooth_endpoint_family hdim hTm S hS hbound

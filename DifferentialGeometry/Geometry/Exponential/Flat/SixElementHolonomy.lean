@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -28,4 +28,4 @@ theorem affineFree_card_six_holonomy_isCyclic (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E
   have hrn : r ≠ 1 := by intro he; rw [he, orderOf_one] at hr; norm_num at hr
   exact affineFree_normal_three_holonomy_isCyclic G b hb hfree hpos r hr3 hrn hn
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

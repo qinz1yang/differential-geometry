@@ -16,8 +16,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Covering
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -28,7 +28,7 @@ section BackwardSliceComponents
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance backwardSliceShrinkerReductionTopology : TopologicalSpace F.M := F.topology
 local instance backwardSliceShrinkerReductionCharted : ChartedSpace H F.M := F.charted
@@ -47,8 +47,8 @@ theorem exists_backward_slice_asymptotic_shrinker_of_antitone_compactness_rigidi
       backwardSliceLimitGradientShrinker F tau htau q p) :
     ∃ (q : ℕ → F.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
       StrictMono phi ∧
-      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
+      ∃ (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
+        (C : Convergence.MetricConvergenceData (I := I) Phi),
         (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k) ∧
         (∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric) ∧
         MetricComplete (I := I) L ∧
@@ -70,7 +70,7 @@ section NullPlane
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance backwardSliceShrinkerAncientTopology : TopologicalSpace F.M := F.topology
 local instance backwardSliceShrinkerAncientCharted : ChartedSpace H F.M := F.charted
@@ -130,12 +130,12 @@ private theorem rmNormSq_eq_zero_of_curvatureOperatorImageAt_finrank_eq_zero
     have h1 : F.S.rm04 t x =
         metricRm04 (I := I) (M := F.M) (F.S.metric t) x := rfl
     rw [h1, metricRm04_apply, hrm]
-  rw [show F.rmNormSq (I := I) t x = Tensor0SBundle.normSq0S (I := I)
+  rw [show F.rmNormSq (I := I) t x = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
       (F.S.metric t) x 4 (F.S.rm04 t x) from by
-    simp only [PointedFlowData.rmNormSq]]
+    simp only [DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.rmNormSq]]
   rw [hrm']
-  simp only [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S,
-    Tensor0SBundle.MetricFiberData.inner, map_zero]
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S,
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_zero]
 
 theorem nullPlane_scalar_pos_and_rank_one_at_negative_time
     (hdim : Module.finrank ℝ E = 3)
@@ -179,15 +179,15 @@ theorem nullPlane_scalar_pos_and_rank_one_at_negative_time
       ⟨C, fun t ht x => hC t ⟨by linarith [ht.1], ht.2⟩ x⟩
     have hflatAll : ∀ t ∈ Set.Icc t₀ 0, ∀ x : F.M, F.rmNormSq (I := I) t x = 0 :=
       complete_forward_flatness F ht₀
-        (fun t ht => by simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using ht.2)
+        (fun t ht => by simpa only [Neck.ancientTimeInterval_carrier, Set.mem_Iic] using ht.2)
         (fun t ht => by
-          simpa only [ancientTimeInterval_regular, Set.mem_Iio] using ht.2)
+          simpa only [Neck.ancientTimeInterval_regular, Set.mem_Iio] using ht.2)
         (fun t ht => hcomplete t ht.2) hcurv hflat
     obtain ⟨t₁, ht₁, x₁, hx₁⟩ := hnotFlat
     rcases lt_or_ge t₁ t₀ with hlt | hle
-    · have hreg : Set.Icc t₁ t₀ ⊆ ancientTimeInterval.regular := by
+    · have hreg : Set.Icc t₁ t₀ ⊆ Neck.ancientTimeInterval.regular := by
         intro r hr
-        simp only [ancientTimeInterval_regular, Set.mem_Iio]
+        simp only [Neck.ancientTimeInterval_regular, Set.mem_Iio]
         exact lt_of_le_of_lt hr.2 ht₀
       have hcone : ∀ r ∈ Set.Icc t₁ t₀, ∀ x : F.M,
           (⟨metricRm04At (I := I) (F.S.metric r) x,

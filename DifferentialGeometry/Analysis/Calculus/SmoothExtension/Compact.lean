@@ -269,7 +269,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Calculus.SmoothExtension
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 variable {ι : Type*} [Fintype ι]
@@ -290,7 +290,7 @@ theorem exists_contDiff_extension_eq_fixed_on_compact
   · intro y hy
     exact (hReq.filter_mono (nhds_le_nhdsSet hy)).fderiv_eq
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Calculus.SmoothExtension
 
 end
 

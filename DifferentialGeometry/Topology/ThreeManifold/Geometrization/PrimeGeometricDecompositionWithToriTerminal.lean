@@ -18,7 +18,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 
 universe u v w
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 local macro "OIso " A:term:max ppSpace B:term:max : term =>
   `(Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
@@ -134,7 +134,7 @@ theorem exists_singleTubeExpansion {S : Type v}
 
 end Transition
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization
 end
 
 section
@@ -144,36 +144,36 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 
 theorem forall_injective_iff_of_coreTrack {Q : ConnectedClosedOrientedManifold.{u} 3}
     {P : ClosedOrientedManifold.{u} 3} (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
-    (G : TorusPresentation (NoCuts.carrier Q)) (j : Fin G.pairing.count)
+    (G : Seifert.TorusPresentation (Geometrization.carrier Q)) (j : Fin G.pairing.count)
     (havoid : Disjoint (range (G.seamTorus j)) X.tubes.surgeryRegion)
     (c : ConnectedComponents X.capped.Carrier) (g : C(Torus, (X.capped.component c).Carrier))
-    (htrack : ∀ τ, coreTrack X c (G.seamTorus j τ) (g τ)) :
+    (htrack : ∀ τ, Seifert.coreTrack X c (G.seamTorus j τ) (g τ)) :
     (∀ t₀, Injective (FundamentalGroup.map (G.seamTorus j) t₀)) ↔
       ∀ t₀, Injective (FundamentalGroup.map g t₀) := by
-  have hlift : ∀ τ, X.capping.coreInclusion (cutCapPortCoreLift X G j havoid τ) = (g τ).val := by
+  have hlift : ∀ τ, X.capping.coreInclusion (Seifert.cutCapPortCoreLift X G j havoid τ) = (g τ).val := by
     intro τ
     obtain ⟨x, hx, he⟩ := htrack τ
-    have : x = cutCapPortCoreLift X G j havoid τ := Subtype.ext hx
+    have : x = Seifert.cutCapPortCoreLift X G j havoid τ := Subtype.ext hx
     rw [← this, he]
   refine forall_congr' fun t₀ => ?_
-  have hc : ConnectedComponents.mk (X.capping.coreInclusion (cutCapPortCoreLift X G j havoid t₀)) =
+  have hc : ConnectedComponents.mk (X.capping.coreInclusion (Seifert.cutCapPortCoreLift X G j havoid t₀)) =
       c := by
     rw [hlift t₀]
     exact (g t₀).property
   subst hc
-  have heq : cutCapPortCappedMap X G j havoid t₀ = g := by
+  have heq : Seifert.cutCapPortCappedMap X G j havoid t₀ = g := by
     ext τ
     apply Subtype.ext
     have h := congrArg (fun g' : C(Torus, X.capped.Carrier) => g' τ)
-      (cutCapPortCappedMap_inclusion X G j havoid t₀)
+      (Seifert.cutCapPortCappedMap_inclusion X G j havoid t₀)
     exact h.trans (hlift τ)
-  rw [cutCapPortInjective_iff X G j havoid t₀, heq]
+  rw [Seifert.cutCapPortInjective_iff X G j havoid t₀, heq]
 
-abbrev Stage : Type (u + 1) := Σ Q : ConnectedClosedOrientedManifold.{u} 3, MixedStage Q
+abbrev Stage : Type (u + 1) := Σ Q : ConnectedClosedOrientedManifold.{u} 3, Seifert.MixedStage Q
 
 def stageProt (s : Stage.{u}) : Type u := ULift.{u} (s.2.ProtSeam ⊕ s.2.Frozen)
 
@@ -185,33 +185,33 @@ abbrev sphereSummand : ConnectedClosedOrientedManifold.{u} 3 :=
   sphereTwoTimesCircleLift.ulift.{0, u}
 
 theorem seamTorus_eq_comp_of_ledger {Q : ConnectedClosedOrientedManifold.{u} 3}
-    {σ σ' : MixedStage Q} {k : Fin σ.toTorus.pairing.count} {k' : Fin σ'.toTorus.pairing.count}
-    (L : CollarLedger Eq (σ.toTorus.seam k) (σ'.toTorus.seam k')) :
+    {σ σ' : Seifert.MixedStage Q} {k : Fin σ.toTorus.pairing.count} {k' : Fin σ'.toTorus.pairing.count}
+    (L : Seifert.CollarLedger Eq (σ.toTorus.seam k) (σ'.toTorus.seam k')) :
     σ'.toTorus.seamTorus k' =
       (σ.toTorus.seamTorus k).comp (L.reparam.toHomeomorph : C(Torus, Torus)) := by
   ext t
   exact (L.tracked_zero t).symm
 
 theorem stageInc_iff_of_ledger {Q : ConnectedClosedOrientedManifold.{u} 3}
-    {σ σ' : MixedStage Q} {k : Fin σ.toTorus.pairing.count} {k' : Fin σ'.toTorus.pairing.count}
-    (L : CollarLedger Eq (σ.toTorus.seam k) (σ'.toTorus.seam k')) :
+    {σ σ' : Seifert.MixedStage Q} {k : Fin σ.toTorus.pairing.count} {k' : Fin σ'.toTorus.pairing.count}
+    (L : Seifert.CollarLedger Eq (σ.toTorus.seam k) (σ'.toTorus.seam k')) :
     (∀ t₀, Injective (FundamentalGroup.map (σ.toTorus.seamTorus k) t₀)) ↔
       ∀ t₀, Injective (FundamentalGroup.map (σ'.toTorus.seamTorus k') t₀) := by
   rw [seamTorus_eq_comp_of_ledger L, forall_injective_comp_homeomorph_iff]
 
 theorem stageInc_iff_of_coreLedger {Q : ConnectedClosedOrientedManifold.{u} 3}
     {P : ClosedOrientedManifold.{u} 3} (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
-    (σ : MixedStage Q) (k : Fin σ.toTorus.pairing.count)
+    (σ : Seifert.MixedStage Q) (k : Fin σ.toTorus.pairing.count)
     (havoid : Disjoint (range (σ.toTorus.seamTorus k)) X.tubes.surgeryRegion)
-    (c : ConnectedComponents X.capped.Carrier) (σ' : MixedStage (X.capped.component c))
+    (c : ConnectedComponents X.capped.Carrier) (σ' : Seifert.MixedStage (X.capped.component c))
     (k' : Fin σ'.toTorus.pairing.count)
-    (L : CollarLedger (coreTrack X c) (σ.toTorus.seam k) (σ'.toTorus.seam k')) :
+    (L : Seifert.CollarLedger (Seifert.coreTrack X c) (σ.toTorus.seam k) (σ'.toTorus.seam k')) :
     (∀ t₀, Injective (FundamentalGroup.map (σ.toTorus.seamTorus k) t₀)) ↔
       ∀ t₀, Injective (FundamentalGroup.map (σ'.toTorus.seamTorus k') t₀) := by
   let ψ : Torus ≃ₜ Torus := L.reparam.toHomeomorph
   let g : C(Torus, (X.capped.component c).Carrier) :=
     (σ'.toTorus.seamTorus k').comp (ψ.symm : C(Torus, Torus))
-  have htrack : ∀ τ, coreTrack X c (σ.toTorus.seamTorus k τ) (g τ) := by
+  have htrack : ∀ τ, Seifert.coreTrack X c (σ.toTorus.seamTorus k τ) (g τ) := by
     intro τ
     have h := L.tracked_zero (ψ.symm τ)
     have hψ : L.reparam (ψ.symm τ) = τ := ψ.apply_symm_apply τ
@@ -220,8 +220,8 @@ theorem stageInc_iff_of_coreLedger {Q : ConnectedClosedOrientedManifold.{u} 3}
   rw [forall_injective_iff_of_coreTrack X σ.toTorus k havoid c g htrack]
   exact forall_injective_comp_homeomorph_iff _ ψ.symm
 
-private theorem step_mx (hMX : MixedMergeAbsorbExpansion.{u}) {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (σ : MixedStage Q) (j : Fin σ.toTorus.pairing.count) (b : Bool)
+private theorem step_mx (hMX : Seifert.MixedMergeAbsorbExpansion.{u}) {Q : ConnectedClosedOrientedManifold.{u} 3}
+    (σ : Seifert.MixedStage Q) (j : Fin σ.toTorus.pairing.count) (b : Bool)
     (h : σ.IsMergeSeam j b ∨ σ.IsAbsorbSeam j b) :
     Nonempty (Expansion Sigma.fst sphereSummand stageProt stagePred
       (fun t : Stage.{u} => t.2.innerCount < σ.innerCount) ⟨Q, σ⟩) := by
@@ -243,8 +243,8 @@ private theorem step_mx (hMX : MixedMergeAbsorbExpansion.{u}) {Q : ConnectedClos
     exact stageInc_iff_of_ledger L
   · exact Iff.rfl
 
-private theorem step_split (hS : MixedSplit.{u}) (hO : OrientedSingleSphere.{u})
-    {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
+private theorem step_split (hS : Seifert.MixedSplit.{u}) (hO : Seifert.OrientedSingleSphere.{u})
+    {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : Seifert.MixedStage Q)
     (j : Fin σ.toTorus.pairing.count) (b : Bool) (hsplit : σ.IsSplitSeam j b) :
     Nonempty (Expansion Sigma.fst sphereSummand stageProt stagePred
       (fun t : Stage.{u} => t.2.innerCount < σ.innerCount) ⟨Q, σ⟩) := by
@@ -266,7 +266,7 @@ private theorem step_split (hS : MixedSplit.{u}) (hO : OrientedSingleSphere.{u})
     ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩ seam hseam
   exact ⟨E⟩
 
-theorem step (hMX : MixedMergeAbsorbExpansion.{u}) (hS : MixedSplit.{u}) (hO : OrientedSingleSphere.{u}) (s : Stage.{u})
+theorem step (hMX : Seifert.MixedMergeAbsorbExpansion.{u}) (hS : Seifert.MixedSplit.{u}) (hO : Seifert.OrientedSingleSphere.{u}) (s : Stage.{u})
     (hs : ¬ s.2.IsTerminal) :
     Nonempty (Expansion Sigma.fst sphereSummand stageProt stagePred
       (fun t : Stage.{u} => t.2.innerCount < s.2.innerCount) s) := by
@@ -277,20 +277,20 @@ theorem step (hMX : MixedMergeAbsorbExpansion.{u}) (hS : MixedSplit.{u}) (hO : O
   · exact step_split hS hO σ j b hsplit
   · exact step_mx hMX σ j b (Or.inr ha)
 
-theorem exists_terminalExpansion_of_moves (hMX : MixedMergeAbsorbExpansion.{u}) (hS : MixedSplit.{u})
-    (hO : OrientedSingleSphere.{u}) (s : Stage.{u}) :
+theorem exists_terminalExpansion_of_moves (hMX : Seifert.MixedMergeAbsorbExpansion.{u}) (hS : Seifert.MixedSplit.{u})
+    (hO : Seifert.OrientedSingleSphere.{u}) (s : Stage.{u}) :
     Nonempty (Expansion Sigma.fst sphereSummand stageProt stagePred
       (fun t : Stage.{u} => t.2.IsTerminal) s) :=
   exists_terminalExpansion Sigma.fst sphereSummand stageProt stagePred
     (fun t : Stage.{u} => t.2.innerCount) (fun t : Stage.{u} => t.2.IsTerminal)
     (step hMX hS hO) s
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization
 end
 
 open Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -316,11 +316,11 @@ theorem exists_prime_geometric_decomposition_of_isPrime_of_nonempty
   · exact absurd hn (by simp [PrimeDecomposition.ofIsPrime_factors])
 
 theorem stagePred_of_collarLedger {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T₀ : TorusPresentation.{u} (NoCuts.carrier Q))
+    (T₀ : TorusPresentation.{u} (Geometrization.carrier Q))
     (hT₀ : ∀ k t₀, Function.Injective (FundamentalGroup.map (T₀.seamTorus k) t₀))
     (σ : MixedStage Q) (e : Fin T₀.pairing.count ≃ σ.ProtSeam)
     (hL : ∀ j, Nonempty (CollarLedger Eq (T₀.seam j) (σ.toTorus.seam (e j).1))) :
-    ∀ p, stagePred ⟨Q, σ⟩ p := by
+    ∀ p, Geometrization.stagePred ⟨Q, σ⟩ p := by
   rintro ⟨k | i⟩
   · obtain ⟨j, rfl⟩ := e.surjective k
     obtain ⟨L⟩ := hL j

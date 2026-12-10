@@ -5,18 +5,16 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basi
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle CovariantDerivative Filter DifferentialGeometry.Tensor0SBundle
+open Bundle CovariantDerivative Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Integral.Measure
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -40,11 +38,11 @@ theorem tensorRSCovariantDerivative_congr_of_eventuallyEq
     (hσ' : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
             (fun y : M =>
               TotalSpace.mk' (TensorRSModel r s ℝ E) y (σ' y)) x) :
-    (TensorRSNabla.tensorRSCovariantDerivative I M r s
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g)).toFun σ x =
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
+      (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g)).toFun σ' x := by
-  set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
+  set cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
     (leviCivitaConnection (I := I) g) with hcov_def
   exact cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     (σ := σ) (σ' := σ') (x := x)

@@ -5,19 +5,19 @@ public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.Loca
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Bundle Filter
 noncomputable section
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -155,7 +155,7 @@ theorem exists_transfer_section (g : SmoothRiemannianMetric I M) (hEnorm : IsMet
           ∀ p ∈ O, (v p).proj = p ∧ expMapIntrinsic g hEnorm p (v p).snd = Φ p ∧
             tanLen g (v p) = (Manifold.riemannianEDist I p (Φ p)).toReal := by
   classical
-  let B : ∀ p : M, DiagonalInverseBranch g hEnorm p := fun p => standardDiagonalInverseBranch g hEnorm p
+  let B : ∀ p : M, DiagonalExponential.DiagonalInverseBranch g hEnorm p := fun p => DiagonalExponential.standardDiagonalInverseBranch g hEnorm p
   have htube : ∀ p : M, ∃ W ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧
       ∀ u : TangentBundle I M, u.proj ∈ W → tanLen g u < r → u ∈ (B p).hom.source :=
     fun p => exists_short_vectors_subset g (B p).hom.open_source (B p).zero_mem
@@ -213,4 +213,4 @@ theorem exists_transfer_section (g : SmoothRiemannianMetric I M) (hEnorm : IsMet
     exact ⟨rfl, hw2, hw3⟩
 
 end Complete
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-variable {H : ObservedHistory.{u}} {first mid last : Fin (H.eventCount + 1)}
+variable {H : EventData.ObservedHistory.{u}} {first mid last : Fin (H.eventCount + 1)}
   {hml : mid ≤ last} {endpoint : (H.stage last).Carrier}
 
 def concat (B : BackwardPointTrace H mid last hml endpoint) {hfm : first ≤ mid}

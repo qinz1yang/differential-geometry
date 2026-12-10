@@ -8,15 +8,14 @@ public import DifferentialGeometry.Geometry.Metric.Ball
 
 public section
 
-open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Comparison.Volume
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set
+open DifferentialGeometry.Geometry.Curvature
+open Set
 open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
 
@@ -25,7 +24,7 @@ universe u
 
 export DifferentialGeometry (mem_riemannianBallOf_self)
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
 theorem micro_low_scalar_point (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
@@ -36,7 +35,7 @@ theorem micro_low_scalar_point (Hp : DifferentialGeometry.RicciFlow.LongTime.Ana
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ Geometry.Collapse.ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∃ y ∈ riemannianBallOf s.metric p (ρ / 8), metricScalarAt s.metric y ≤ D / ρ ^ 2 := by
   obtain ⟨c, hc, hBG⟩ := seed_scale_down.{u}
   obtain ⟨θ, hθ, hAE⟩ := almost_euclidean_subball.{u} (c * w) (by positivity) (1 / 4)
@@ -54,10 +53,10 @@ theorem micro_low_scalar_point (Hp : DifferentialGeometry.RicciFlow.LongTime.Ana
   refine ⟨y, hsub hyy, ?_⟩
   have hcan : ∀ x : s.stage.Carrier, (Hp.parameters.neckRadius s.time ^ 2)⁻¹ <
       metricScalarAt s.metric x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon :=
     fun x hx => slice_canonical_above_neck Hp s x hx
-  have hcomplete : RiemannianMetricComplete (I := ThreeModel) s.metric :=
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) s.metric :=
     RiemannianMetricComplete.of_compact _
   have hy34 : y ∈ riemannianBallOf s.metric y (3 * (θ * (ρ / 8)) / 4) :=
     mem_riemannianBallOf_self s.metric y (by positivity)
@@ -84,7 +83,7 @@ theorem micro_low_scalar_point_T (Hp : DifferentialGeometry.RicciFlow.LongTime.A
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ Geometry.Collapse.ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric p ρ →
         ∃ y ∈ riemannianBallOf s.metric p (ρ / 8), metricScalarAt s.metric y ≤ D / ρ ^ 2 := by
   obtain ⟨D, hD, h⟩ := micro_low_scalar_point Hp w hw
   exact ⟨D, 0, hD, fun s _ => h s⟩

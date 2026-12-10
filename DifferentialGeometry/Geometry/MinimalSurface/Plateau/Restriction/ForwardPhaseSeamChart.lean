@@ -15,8 +15,7 @@ noncomputable section
 
 open Set Function Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff Manifold ComplexConjugate
 
 namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
@@ -45,14 +44,14 @@ theorem morrey_regular_forward_phase_seam_chart
     (hFinner : ∀ z : ℂ, ‖z‖ ≤ r →
       diskExtension F z = diskExtension aForward ((r⁻¹ : ℝ) • z))
     (hFmiddle : ∀ z : ℂ, r ≤ ‖z‖ → ‖z‖ ≤ b →
-      diskExtension F z = diskExtension q (ForwardPhaseAnnulus.map r b hφ hp z)) :
+      diskExtension F z = diskExtension q (Calculus.Interpolation.map r b hφ hp z)) :
     ∃ D : ℂ → ℂ,
       ((D = id ∧ aForward = aOrig ∧ ∀ t : ℝ, φ t = ψ t) ∨
         (D = conj ∧ aForward = aOrig.comp ⟨diskReflection, diskReflection.continuous⟩ ∧
           ∀ t : ℝ, φ t = ψ (-t))) ∧
       SmoothDiskExtension (E := E) aForward (A ∘ D) ∧
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, DiskMapConformalAt G (A ∘ D) z) ∧
-      let H := ForwardPhaseAnnulus.map r b hφ hp
+      let H := Calculus.Interpolation.map r b hφ hp
       ∃ (t₀ α : ℝ) (χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞),
         t₀ ∈ Ioo (0 : ℝ) 1 ∧ 0 < deriv φ t₀ ∧ 0 < α ∧
         (∀ z : ℂ, χ z = r • Complex.diskBoundaryChart

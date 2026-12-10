@@ -5,22 +5,19 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoe
 
 public section
 
-open DifferentialGeometry.TensorMetric (
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (
   riemannianFiberNormSq riemannianFiberNormSq_sub_le)
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Operator.Tensor
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -34,13 +31,13 @@ omit [I.Boundaryless] in
 theorem deTurckMetricPrincipalDefectTotal_deviation_riemannianFiberNormSq_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (CTH CR : ℝ) (x : M)
     (hTH : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
-        ((traceHessianCoeff (I := I) (M := M) g₀ g₁
-          - traceHessianCoeff (I := I) (M := M) g₀ g₀).toSection x) ≤
+        ((Parabolic.RicciLinearization.CovariantJetDecomposition.traceHessianCoeff (I := I) (M := M) g₀ g₁
+          - Parabolic.RicciLinearization.CovariantJetDecomposition.traceHessianCoeff (I := I) (M := M) g₀ g₀).toSection x) ≤
       CTH * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection x))
     (hR : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
-        ((ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-          - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀).toSection x) ≤
+        ((Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+          - Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀).toSection x) ≤
       CR * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection x)) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
@@ -48,14 +45,14 @@ theorem deTurckMetricPrincipalDefectTotal_deviation_riemannianFiberNormSq_le
           - deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀).toSection x) ≤
       (8 * CTH + 8 * CR) * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection x) := by
-  set ρA : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
-  set ρAT : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose
+  set ρA : Equiv.Perm (Fin 4) := Parabolic.RicciLinearization.CovariantJetDecomposition.traceHessianSlotPerm⁻¹ * Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieSecondOrderDivSlotPermA
+  set ρAT : Equiv.Perm (Fin 4) := Parabolic.RicciLinearization.CovariantJetDecomposition.traceHessianSlotPerm⁻¹ * Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieSecondOrderDivSlotPermATranspose
   set DTHs : SmoothCcTensor g₀ 4 2 :=
-    traceHessianCoeff (I := I) (M := M) g₀ g₁
-      - traceHessianCoeff (I := I) (M := M) g₀ g₀
+    Parabolic.RicciLinearization.CovariantJetDecomposition.traceHessianCoeff (I := I) (M := M) g₀ g₁
+      - Parabolic.RicciLinearization.CovariantJetDecomposition.traceHessianCoeff (I := I) (M := M) g₀ g₀
   set DRs : SmoothCcTensor g₀ 4 2 :=
-    ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-      - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀
+    Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+      - Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀
   have hdev : deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁
         - deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀ =
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA
@@ -101,18 +98,18 @@ theorem deTurckMetricPrincipalDefectTotal_deviation_riemannianFiberNormSq_le
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (DTHs.toSection x) := by
     rw [reindexCoefficientInputSlots_toSection]
     exact
-      Analysis.Parabolic.TensorSpectral.riemannianFiberNormSq_reindexCoefficientInputSlotsFiber
+      Tensor.CovGrad.Permutation.riemannianFiberNormSq_reindexCoefficientInputSlotsFiber
       (I := I) (M := M) g₀ 4 2 x ρA
-      (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
+      (show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x from
         DTHs.toSection x)
   have hATr : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (DTHs.toSection x) := by
     rw [reindexCoefficientInputSlots_toSection]
     exact
-      Analysis.Parabolic.TensorSpectral.riemannianFiberNormSq_reindexCoefficientInputSlotsFiber
+      Tensor.CovGrad.Permutation.riemannianFiberNormSq_reindexCoefficientInputSlotsFiber
       (I := I) (M := M) g₀ 4 2 x ρAT
-      (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
+      (show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x from
         DTHs.toSection x)
   rw [hAr, hATr] at h0
   change riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (DTHs.toSection x) ≤ _ at hTH

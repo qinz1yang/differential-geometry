@@ -10,7 +10,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Subdivision
 
 open scoped Simplicial in
 abbrev Sing (X : TopCat.{u}) (k : ℕ) : Type u := (TopCat.toSSet.obj X) _⦋k⦌
@@ -338,4 +338,4 @@ lemma toChain_eq_toChainSub {X : TopCat.{u}} (A : (TopCat.toSSet.obj X).Subcompl
     toChain R σ k c = toChainSub R A σ k c ≫ (SSet.chainComplexMap A.ι R).f k :=
   (toChainSub_ι R A σ k c hc).symm
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Subdivision

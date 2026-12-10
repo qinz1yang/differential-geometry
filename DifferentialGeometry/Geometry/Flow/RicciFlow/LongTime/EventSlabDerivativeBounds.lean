@@ -4,14 +4,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixE
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -20,9 +19,9 @@ universe u
 
 namespace OrientedThreeStage.IncomingSlab
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-theorem DerivativeBoundBefore.mono {C C' : ℝ≥0} {q q' t t' : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono {C C' : ℝ≥0} {q q' t t' : ℝ}
     (h : G.DerivativeBoundBefore C q t) (hC : C ≤ C') (hq : q ≤ q') (ht : t' ≤ t) :
     G.DerivativeBoundBefore C' q' t' := by
   intro y τ hτ hqs
@@ -44,7 +43,7 @@ theorem prefix_eventSlabsDerivative (k : Fin (K.eventCount + 1)) {Ctime : ℝ≥
       (K.toHistory.event i).incoming.DerivativeBoundBefore Ctime Q (min (K.time i.succ) Tmax)) :
     (K.prefixAt k).EventSlabsDerivative Ctime q (Fin.last (K.prefixAt k).eventCount) := by
   intro i _
-  refine OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono _
+  refine DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono _
     (h (Fin.castLE (Nat.le_of_lt_succ k.isLt) i)) le_rfl hq ?_
   exact le_min le_rfl (hT i)
 
@@ -53,14 +52,14 @@ theorem slabJ_derivativeBound (j : Fin K.eventCount) {Ctime : ℝ≥0} {Q q T Tm
     (h : ∀ i : Fin K.eventCount,
       (K.toHistory.event i).incoming.DerivativeBoundBefore Ctime Q (min (K.time i.succ) Tmax)) :
     (K.toHistory.event j).incoming.DerivativeBoundBefore (2 * Ctime) (2 * q) T :=
-  OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono _ (h j) (by
+  DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono _ (h j) (by
       have : Ctime ≤ 2 * Ctime := by
         rw [two_mul]; exact le_self_add
       exact this) (by linarith) (le_min hT hTm)
 
 theorem hfinX_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (yE : (E.stageAt τ).Carrier) (yK : (K.toHistory.stageAt τ').Carrier) (hy : HEq yE yK)
     (TnK aK : Icc (0 : ℝ) K.toHistory.horizon) (haTK : aK ≤ TnK) (hsTK : τ' ≤ TnK)

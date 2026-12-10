@@ -132,7 +132,7 @@ theorem isSmoothEmbedding_comp_of_support (H : FiniteVolumeHyperbolicModel.{u}) 
   simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply] at huv
   exact hI2 (hI1 huv)
 
-theorem patch_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem patch_mono {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ} {α α' : ℝ → ℝ}
     (hTT' : T ≤ T') (hα0 : ∀ t, T' ≤ t → 0 ≤ α t) (hαα' : ∀ t, T' ≤ t → α t ≤ α' t)
     {domain : ℝ → TopologicalSpace.Opens H.Carrier}

@@ -44,7 +44,7 @@ theorem pushForwardVectorField_symm (e : E ≃L[ℝ] F) (f : ℝ → E → E) :
   rw [← pushForwardVectorField_trans]
   simp
 
-theorem ContinuousLinearEquiv.mapsTo_posTangentConeAt
+theorem InvariantSet.mapsTo_posTangentConeAt
     (e : E ≃L[ℝ] F) {C : Set E} {x : E} :
     MapsTo e (posTangentConeAt C x) (posTangentConeAt (e '' C) (e x)) := by
   intro v hv
@@ -59,13 +59,13 @@ theorem ContinuousLinearEquiv.mapsTo_posTangentConeAt
     filter_upwards with n
     simp [NNReal.smul_def]
 
-theorem ContinuousLinearEquiv.image_posTangentConeAt
+theorem InvariantSet.image_posTangentConeAt
     (e : E ≃L[ℝ] F) (C : Set E) (x : E) :
     e '' posTangentConeAt C x = posTangentConeAt (e '' C) (e x) := by
   apply Set.Subset.antisymm
-  · exact (ContinuousLinearEquiv.mapsTo_posTangentConeAt e).image_subset
+  · exact (InvariantSet.mapsTo_posTangentConeAt e).image_subset
   intro v hv
-  have hmap := ContinuousLinearEquiv.mapsTo_posTangentConeAt e.symm hv
+  have hmap := InvariantSet.mapsTo_posTangentConeAt e.symm hv
   refine ⟨e.symm v, ?_, by simp⟩
   simpa using hmap
 
@@ -74,7 +74,7 @@ theorem VectorFieldTangentTo.pushForwardVectorField
     VectorFieldTangentTo (ODE.pushForwardVectorField e f) (e '' C) := by
   intro t y hy
   obtain ⟨x, hx, rfl⟩ := hy
-  simpa using ContinuousLinearEquiv.mapsTo_posTangentConeAt e (h t x hx)
+  simpa using InvariantSet.mapsTo_posTangentConeAt e (h t x hx)
 
 theorem IsIntegralCurveOn.pushForwardVectorField
     {f : ℝ → E → E} {s : Set ℝ} {gamma : ℝ → E}

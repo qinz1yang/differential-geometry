@@ -20,7 +20,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-def loopComplementModel : Vertex (NoCuts.carrier standardThreeSphereLift.{0}) :=
+def loopComplementModel : Vertex (Geometrization.carrier standardThreeSphereLift.{0}) :=
   .zero loopComplementVertex (.solidTorus (Diffeomorph.refl (𝓡∂ 3) solidTorusSet.{0} ∞))
 
 def loopComplementFace : Set SphereCarrier.{0} :=
@@ -35,7 +35,7 @@ theorem loopComplementFaceMap_range : range loopComplementFaceMap = loopCompleme
     change solidTorusCarrier.{0}.model.boundary solidTorusCarrier.{0}.Carrier =
       range (solidTorusBoundary.{0}.torusMap 0)
     rw [solidTorus_boundary_eq]
-    simp only [BoundaryTori.image]
+    simp only [Geometrization.GraphPresentation.BoundaryTori.image]
     apply subset_antisymm
     · intro p hp
       obtain ⟨i, hi⟩ := mem_iUnion.mp hp

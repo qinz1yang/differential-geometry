@@ -10,11 +10,11 @@ public import DifferentialGeometry.Analysis.Complex.Circle
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Set DifferentialGeometry
 open DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval ComplexConjugate
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Radial
 variable (K : Set ℂ) (c : ℂ) (r : ℝ)
@@ -178,7 +178,7 @@ private theorem pathConnectedSpace_radialAnnulus_aux (hr : 0 < r)
     PathConnectedSpace (RadialAnnulus K c r) := by
   have : PathConnectedSpace ↥(Metric.sphere (c : ℂ) r) :=
     (radialSphereHomeomorph (c := c) (r := r) hr).pathConnectedSpace
-  exact pathConnectedSpace_of_homotopyEquiv
+  exact VanKampen.pathConnectedSpace_of_homotopyEquiv
     (radialAnnulusHomotopyEquivSphere K c r hr hS hK).symm
 
 theorem pathConnectedSpace_radialAnnulus (hr : 0 < r)
@@ -425,4 +425,4 @@ instance pathConnectedSpace_closedPants : PathConnectedSpace ClosedPants := by
         by norm_num [closedPantsLeft], by norm_num [closedPantsRight]⟩
 
 end CompactPants
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

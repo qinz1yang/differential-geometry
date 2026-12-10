@@ -8,12 +8,12 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField.Coordinates.Field ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.MetricRealization
+namespace DifferentialGeometry.Geometry.TensorField.Mixed
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,6 +37,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
           (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)) :=
   rfl
 
-end DifferentialGeometry.Analysis.Spectral.MetricRealization
+end DifferentialGeometry.Geometry.TensorField.Mixed
 
 end

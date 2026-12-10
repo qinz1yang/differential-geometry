@@ -17,7 +17,7 @@ open scoped BigOperators
 variable {M : Type*}
 
 theorem iteratedTower_heatBound
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {w wLap : ℕ → ℝ → M → ℝ} {reaction : ℝ → M → ℝ} {c : ℝ} {k : ℕ}
     (hHeatEq : ∀ (t : D.RegularTime) (x : M),
       HasDerivWithinAt (fun s : ℝ => w k s x)

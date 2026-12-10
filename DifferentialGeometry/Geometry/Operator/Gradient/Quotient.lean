@@ -15,8 +15,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 namespace DifferentialGeometry
 
@@ -25,14 +24,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-namespace Geometry.Collapse
+namespace Geometry.Operator.Gradient
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -58,7 +57,7 @@ theorem mvfderiv_div_apply {F ρ : M → ℝ} {x : M} (hF : MDifferentiableAt I 
   rw [heq, key]
   ring
 
-end Geometry.Collapse
+end Geometry.Operator.Gradient
 
 namespace Geometry.Operator
 
@@ -99,17 +98,17 @@ theorem sqrt_gInner_gradFun_div_sub_le (g : SmoothRiemannianMetric I M) (hEnorm 
         F x * (ρ x ^ 2)⁻¹ * mvfderiv (I := I) ρ x w := by
       have h1 := inner_gradientFun g (fun y => F y / ρ y) x w
       have h2 := inner_gradientFun g F x w
-      rw [DifferentialGeometry.Geometry.Collapse.mvfderiv_div_apply hF hρ hne] at h1
+      rw [DifferentialGeometry.Geometry.Operator.Gradient.mvfderiv_div_apply hF hρ hne] at h1
       change g.inner x (gradientFun g (fun y => F y / ρ y) x - gradientFun g F x) w = _
       rw [map_sub, sub_apply, h1, h2]
       ring
     have hFw : |mvfderiv (I := I) F x w| ≤ (1 + ε) * Real.sqrt (g.inner x w w) := by
       rw [← inner_gradientFun]
-      exact (abs_inner_le_sqrt_mul_sqrt g x _ w).trans
+      exact (DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g x _ w).trans
         (mul_le_mul_of_nonneg_right hFgrad (Real.sqrt_nonneg _))
     have hρw : |mvfderiv (I := I) ρ x w| ≤ Λ' * Real.sqrt (g.inner x w w) := by
       rw [← inner_gradientFun]
-      exact (abs_inner_le_sqrt_mul_sqrt g x _ w).trans
+      exact (DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt g x _ w).trans
         (mul_le_mul_of_nonneg_right hρgrad (Real.sqrt_nonneg _))
     rw [hDw]
     have hs := Real.sqrt_nonneg (g.inner x w w)
@@ -145,7 +144,7 @@ theorem edge_quotient_gradient_error (g : SmoothRiemannianMetric I M) (hEnorm : 
     ‖gradFun g (fun z => F z / ρ z) y - gradFun g F y‖ ≤ 100 * Δ * Λ := by
   have hFg : Real.sqrt (g.inner y (gradFun g F y) (gradFun g F y)) ≤
       (Real.toNNReal (1 + ε) : ℝ) := by
-    have h := grad_norm_le_lip_ne (I := I) g (u := F) (L := Real.toNNReal (1 + ε))
+    have h := Operator.Gradient.grad_norm_le_lip_ne (I := I) g (u := F) (L := Real.toNNReal (1 + ε))
       (fun a b => by
         rw [DifferentialGeometry.riemannianEDistOf_eq_riemannianEDist g hEnorm,
           ← IsRiemannianManifold.out (I := I)]
@@ -153,7 +152,7 @@ theorem edge_quotient_gradient_error (g : SmoothRiemannianMetric I M) (hEnorm : 
     simpa only using h
   rw [Real.coe_toNNReal _ (by linarith)] at hFg
   have hρg : Real.sqrt (g.inner y (gradFun g ρ y) (gradFun g ρ y)) ≤ (Λ : ℝ) := by
-    have h := grad_norm_le_lip_ne (I := I) g (u := ρ) (L := Λ)
+    have h := Operator.Gradient.grad_norm_le_lip_ne (I := I) g (u := ρ) (L := Λ)
       (fun a b => by
         rw [DifferentialGeometry.riemannianEDistOf_eq_riemannianEDist g hEnorm,
           ← IsRiemannianManifold.out (I := I)]

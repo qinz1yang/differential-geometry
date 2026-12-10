@@ -54,7 +54,6 @@ import all Mathlib.Topology.Separation.Regular
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 set_option autoImplicit false
 
@@ -62,15 +61,14 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential (contMDiff_scaledExp)
-open DifferentialGeometry.Geometry.Riemannian.Exponential (tanLen)
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential (contMDiff_scaledExp)
+open DifferentialGeometry.Geometry.Exponential (tanLen)
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -357,4 +355,4 @@ theorem exists_inverse_family [ConnectedSpace M] (A : CkAtlas I M) {D2 : Set M}
     exact h3.symm
 
 end Family
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

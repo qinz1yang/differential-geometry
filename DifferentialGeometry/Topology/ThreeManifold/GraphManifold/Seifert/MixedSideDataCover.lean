@@ -22,9 +22,9 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
  discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
  sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
  sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt
@@ -33,7 +33,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation 
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 section Lift
 
@@ -116,7 +116,7 @@ theorem exists_lift_of_hostPt {z : ℂ} (hz : z ∈ planarModel 3) (ν : Circle)
   simp only at hρ hpt
   rcases eq_or_lt_of_le hρ.1 with h32 | h32
   · subst h32
-    have key : hostChart l ((sideData l t).point (u, 3 / 2)) =
+    have key : MoveSplitCappedProfile.hostChart l ((sideData l t).point (u, 3 / 2)) =
         planarCollarFormula 3 l ((u : ℂ), (4 * (3 / 2) - 6) / 3) :=
       (σ.splitCharts SD hlin).hostChart_point_of_le t (by norm_num) (by norm_num)
     rw [hpt, hostChart_hostInv, show (4 * (3 / 2 : ℝ) - 6) / 3 = 0 by norm_num] at key
@@ -146,9 +146,9 @@ theorem exists_lift_of_hostPt {z : ℂ} (hz : z ∈ planarModel 3) (ν : Circle)
     · rw [σ.liftMap_eq_cutMap]
       unfold liftPt
       rw [ite_eq_right_of_eq_false _ _ (eq_false (by rw [hn]; linarith))]
-      have e1 : hostChart (σ.hostSide h) ((sideData (σ.hostSide h) t).point (q.2, ‖q.1‖)) = z := by
+      have e1 : MoveSplitCappedProfile.hostChart (σ.hostSide h) ((sideData (σ.hostSide h) t).point (q.2, ‖q.1‖)) = z := by
         rw [hn]
-        change hostChart l ((sideData l t).point (u, ρ)) = z
+        change MoveSplitCappedProfile.hostChart l ((sideData l t).point (u, ρ)) = z
         rw [hpt, hostChart_hostInv]
       have e2 : σ.liftFib h SD hlin q = ν := by
         unfold liftFib
@@ -376,4 +376,4 @@ theorem exists_solMap_eq_of_splitRegion (S : ∀ t, σ.SideCap h SD hlin K t)
 
 end
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

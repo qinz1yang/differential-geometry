@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Metric.Family.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -74,15 +73,15 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [SigmaCompactSpace M] [T2Space M]
 
 def IsTorsionFreeFamilyOn
-    {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) : Prop :=
-  forall t : RealTimeInterval.FlowTime D,
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) : Prop :=
+  forall t : Analysis.TimeInterval.RealTimeInterval.FlowTime D,
     IsTorsionFree (I := I) (G.connectionAt t)
 
 def IsLeviCivitaFamilyOn
-    {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) : Prop :=
-  forall t : RealTimeInterval.FlowTime D,
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) : Prop :=
+  forall t : Analysis.TimeInterval.RealTimeInterval.FlowTime D,
     IsLeviCivita (I := I) (G.connectionAt t) (G.metricAt t)
 
 end Family

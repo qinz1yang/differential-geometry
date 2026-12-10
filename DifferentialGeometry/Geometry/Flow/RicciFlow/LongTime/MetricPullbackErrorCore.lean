@@ -15,10 +15,10 @@ open DifferentialGeometry.Geometry.Comparison
 set_option autoImplicit false
 
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Geometry.Connection
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -41,7 +41,7 @@ theorem one_le_stepConst (Nord : ℕ) {ℓ : ℝ} (hℓ : 0 < ℓ) :
   unfold stepConst
   nlinarith
 
-theorem defectJet_step_bound (S : SolutionFamily (I := I) (M := M))
+theorem defectJet_step_bound (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (h : SmoothRiemannianMetric I M) (K : ℕ → Set M) (Nord : ℕ) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hgeo : ∀ j < Nord, ∀ x ∈ K (j + 1), ∀ e : Fin (Module.finrank ℝ E) → TangentSpace I x,
       (∀ i k, h.inner x (e i) (e k) = if i = k then 1 else 0) →
@@ -93,7 +93,6 @@ end
 end
 
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Analysis.Calculus
 
@@ -101,11 +100,10 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open Set TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 universe u
@@ -126,11 +124,11 @@ theorem wbCore (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSp
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
     (k : ℕ) (K : ℕ → Set U) (hKm : ∀ j, K (j + 1) ⊆ K j) {ℓ B ε t : ℝ} (hℓ : 0 < ℓ) (hB : 1 ≤ B)
     (hε : 0 < ε) (ht : 0 < t)
-    {D : RealTimeInterval} (S' : SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S' D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S' D)
     (hreg : Icc t (2 * t) ⊆ D.regular)
     (hgram : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × U => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (S'.metric p.1) x₀ p.2 i j)
         (Icc t (2 * t) ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet))
     (hmet : ∀ r ∈ Icc t (2 * t), S'.metric r = pullbackRestrict H (g r) f U hF hinj)

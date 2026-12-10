@@ -8,8 +8,8 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla Bundle
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -74,7 +74,7 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
       (fun p => (⟨p, A p⟩ : TotalSpace (Tensor0SModel s ℝ E)
         (fun q => Tensor0SSpace s I q))) ((extChartAt I x₀).symm y)) :
     tensor0SModelInChart (s + 1) x₀ (metricCovariantDerivative g s A) y =
-      totalCovDerivTensor0SModelAt s
+      Iterated.totalCovDerivTensor0SModelAt s
         (fderivWithin ℝ (tensor0SModelInChart s x₀ A) (Set.range I) y)
         (connectionEndomorphismInChartL (leviCivitaConnection g) x₀ y)
         (tensor0SModelInChart s x₀ A y) := by
@@ -115,8 +115,8 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
   let v := slots 0
   let w : Fin s → E := Fin.tail slots
   have hslots : slots = Fin.cons v w := (Fin.cons_self_tail slots).symm
-  rw [hslots, totalCovDeriv_tensor0SModelAt_apply_cons,
-    covariantDeriv_tensor0SModelAt_apply_slots]
+  rw [hslots, Iterated.totalCovDeriv_tensor0SModelAt_apply_cons,
+    TensorNabla.Model.covariantDeriv_tensor0SModelAt_apply_slots]
   let V : Fin s → (q : M) → TangentSpace I q :=
     fun a => tangentConstInChart (I := I) x₀ (w a)
   have hV : ∀ a, ContMDiffAt I (I.prod 𝓘(ℝ, E)) 1
@@ -137,14 +137,14 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
           (Fin.cons v w) =
         metricCovariantDerivative g s A p
           (Fin.cons (tangentConstInChart (I := I) x₀ v p) (fun a => V a p)) := by
-    rw [tensor0SModelInChart_apply]
+    rw [FixedChart.tensor0SModelInChart_apply]
     congr 1
     funext a
     cases a using Fin.cases <;> rfl
   rw [hleft, hleibniz]
   have hpair : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun q => A q (fun a => V a q)) p :=
-    (TensorMultilinear.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
+    (Multilinear.Bundle.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
       (by norm_num)
   have hprincipal :
       mvfderiv (I := I) (fun q => A q (fun a => V a q)) p
@@ -154,7 +154,7 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
     have hfun : (fun q => A q (fun a => V a q)) ∘ (extChartAt I x₀).symm =
         fun z => tensor0SModelInChart s x₀ A z w := by
       funext z
-      rw [tensor0SModelInChart_apply]
+      rw [FixedChart.tensor0SModelInChart_apply]
       rfl
     rw [hfun]
     let L := ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ w
@@ -166,7 +166,7 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
   congr 1
   apply Finset.sum_congr rfl
   intro a ha
-  rw [tensor0SModelInChart_apply]
+  rw [FixedChart.tensor0SModelInChart_apply]
   congr 1
   funext b
   by_cases hb : b = a

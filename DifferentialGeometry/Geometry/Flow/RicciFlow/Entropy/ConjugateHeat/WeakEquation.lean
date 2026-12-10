@@ -42,18 +42,18 @@ import all Mathlib.Topology.Neighborhoods
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Entropy
 open _root_.Bundle Set Filter _root_.MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.Measure.Chart DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 local instance instMeasurableSpaceWeakEquation : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem hasDerivAt_of_conjugate_heat_weak_equation
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {J : Set ℝ} (hJ : IsOpen J) (hreg : ∀ s ∈ J, T - s ∈ D.regular)
     {u : ℝ → M → ℝ}
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞ (fun p : ℝ × M => u p.1 p.2) (J ×ˢ univ))
@@ -67,7 +67,7 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
           fderiv ℝ φ p (0, chartModelBasis E i) ∂volume.prod (modelHaar (E := E)))
     {t : ℝ} (ht : t ∈ J) (x : M) :
     HasDerivAt (fun r => u r x)
-      (laplacianAt (reverseFamily (flowG S) T) t (u t) x - S.scalar (T - t) x * u t x) t := by
+      (Family.laplacianAt (reverseFamily (DifferentialGeometry.Geometry.Metric.Family.flowG S) T) t (u t) x - S.scalar (T - t) x * u t x) t := by
   let a := x
   let Ω := J ×ˢ (extChartAt I a).target
   let U := fun p : ℝ × E => u p.1 ((extChartAt I a).symm p.2)
@@ -77,18 +77,18 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
   let b := fun i : Fin (Module.finrank ℝ E) => ((0 : ℝ), chartModelBasis E i)
   let ν := (volume : Measure ℝ).prod (modelHaar (E := E))
   have hΩ : IsOpen Ω := hJ.prod (isOpen_extChartAt_target (I := I) a)
-  have hU : ContDiffOn ℝ ∞ U Ω := scalarOnE_contDiffOn_prod a hu
+  have hU : ContDiffOn ℝ ∞ U Ω := DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn_prod a hu
   have hmap : ContDiff ℝ ∞ (fun p : ℝ × E => (T - p.1, p.2)) :=
     (contDiff_const.sub contDiff_fst).prodMk contDiff_snd
   have hρ : ContDiffOn ℝ ∞ ρ Ω := by
-    have hdensity := chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a
+    have hdensity := Analysis.Integration.Measure.chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a
     have hmapOn : ContDiffOn ℝ ∞ (fun p : ℝ × E => (T - p.1, p.2)) Ω :=
       hmap.contDiffOn
     have hcomp := hdensity.comp hmapOn (fun p hp => ⟨hreg p.1 hp.1, hp.2⟩)
     exact hcomp
   have hA (i j : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (A i j) Ω := by
     apply ContDiffOn.mul _ hρ
-    apply (MetricFamilySmoothOn.chartInvGramOnE_contDiffOn hS.smoothMetric Subset.rfl a i j).comp hmap.contDiffOn
+    apply (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_contDiffOn hS.smoothMetric Subset.rfl a i j).comp hmap.contDiffOn
     intro p hp
     exact ⟨hreg p.1 hp.1, (isOpen_extChartAt_target (I := I) a).interior_eq.symm ▸ hp.2⟩
   have hDU (j) : ContDiffOn ℝ 1 (fun p => fderiv ℝ U p (b j)) Ω :=
@@ -133,11 +133,11 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
   have hρTime : HasDerivAt (fun r => ρ (r, z))
       (S.scalar (T - t) x * ρ (t, z)) t := by
     have h := (hasDerivAt_chartDensity_of_isSolutionOn S hS (hreg t ht) a
-      (extChartAt_symm_mem_trivializationAt_baseSet a hz)).comp t
+      (DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet a hz)).comp t
       ((hasDerivAt_id t).const_sub T)
     simpa only [Function.comp_def, ρ, chartDensityOnE, hzInv, neg_mul, mul_neg_one, neg_neg] using h
   have hρpos : 0 < ρ (t, z) := chartDensity_pos (S.metric (T - t)) a
-    (extChartAt_symm_mem_trivializationAt_baseSet a hz)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet a hz)
   let B := fun i : Fin (Module.finrank ℝ E) => fun p : ℝ × E =>
     ∑ j, A i j p * fderiv ℝ U p (b j)
   have hB (i) : ContDiffOn ℝ 1 (B i) Ω :=
@@ -189,10 +189,10 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
   have heq := hprodTime.unique hprodTime'
   rw [hP (t, z) htz, hsum] at heq
   simp_rw [hflux] at heq
-  have hlap' : laplacianAt (reverseFamily (flowG S) T) t (u t) x =
+  have hlap' : Family.laplacianAt (reverseFamily (DifferentialGeometry.Geometry.Metric.Family.flowG S) T) t (u t) x =
       (∑ i, partialDeriv i (chartVossWeylIntegrand (S.metric (T - t)) a (u t) i) z) /
         ρ (t, z) := by
-    rw [show laplacianAt (reverseFamily (flowG S) T) t (u t) x =
+    rw [show Family.laplacianAt (reverseFamily (DifferentialGeometry.Geometry.Metric.Family.flowG S) T) t (u t) x =
       ΔG (I := I) (S.metric (T - t)) ⟨u t, hsmooth⟩ x from
         laplacian_levi_eq (S.metric (T - t)) hsmooth x, hlap]
     simp only [chartVossWeylLaplacian, ρ, chartDensityOnE, hzInv, z]

@@ -11,11 +11,11 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Mo
 open Convexity.StdSimplex (coordinateSet coordinateEquiv coordinateHomeomorph)
 open scoped Simplicial Topology
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 abbrev puncturedThreeSpace := ({(0 : liftedSphereSpace.{u} 1)}ᶜ : Set (liftedSphereSpace.{u} 1))
 
@@ -325,7 +325,7 @@ private theorem tetrahedronFaceBoundaryChain_inclusion_hom :
         (integralSingularChains puncturedNegativeRayComplement).d 2 1 := by
   rw [integralChainHom_comp_map, tetrahedronFaceBoundaryChain_inclusion, ← integralChainHom_d]
   have he : integralChainHom 2 (tetrahedronNegativeFaceChain.{u} (ULift.up 1)) =
-      tetrahedronNegativeFaceChain := (DifferentialGeometry.Topology.SimplexDegree.integralChainHom_ext rfl).symm
+      tetrahedronNegativeFaceChain := (DifferentialGeometry.Topology.Homology.integralChainHom_ext rfl).symm
   rw [he]
 
 def tetrahedronBoundaryConnectingEquiv :
@@ -533,4 +533,4 @@ theorem tetrahedronToTriangleHomology_euclideanStandardSimplexBoundaryClass :
     LinearEquiv.coe_coe, tetrahedronBoundaryConnectingEquiv_euclideanStandardSimplexBoundaryClass,
     tetrahedronOverlapProjection_faceBoundaryClass]
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

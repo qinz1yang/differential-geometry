@@ -15,14 +15,14 @@ noncomputable section
 
 open Set Bundle Manifold Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH u v
 
@@ -81,7 +81,7 @@ theorem exists_product_anchor_inner_parameters {ρ R τ : ℝ}
     exact ⟨he, h1, ht, hb, hd⟩
   obtain ⟨e, he, he1, heτ, herrτ, hdiamτ⟩ := hevent.exists
   obtain ⟨s, hs, ν₀, hν₀, hmetric⟩ :=
-    exists_uniform_product_anchor_parameters (by linarith : 1 ≤ R) he
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_uniform_product_anchor_parameters (by linarith : 1 ≤ R) he
   refine ⟨s, hs, ν₀, hν₀, ?_⟩
   intro ν hν hνsmall
   obtain ⟨hbuffer, hproduce⟩ := hmetric ν hν hνsmall
@@ -130,7 +130,7 @@ theorem exists_product_anchor_inner_parameters {ρ R τ : ℝ}
     have hxR := _root_.Metric.ball_subset_ball hρR.le hx
     have hd (a b : M) : (riemannianEDist I a b).toReal = dist a b := by
       rw [← IsRiemannianManifold.out, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-    obtain ⟨V, hV, hVB⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x B
+    obtain ⟨V, hV, hVB⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm x B
       (by rw [hd]; exact dist_pos.mpr (haway x hxR).2.symm)
     rw [hd] at hVB
     have hbound (W : TangentSpace I x) (hW : g.inner x W W = 1)
@@ -175,14 +175,14 @@ noncomputable section
 
 open Set Bundle Manifold Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH u v
 
@@ -203,8 +203,8 @@ theorem exists_rankTwo_anchor_parameters {ρ R τ : ℝ}
         (aPlus aMinus : Fin 2 → M),
         (∀ y ∈ Metric.ball q ν⁻¹, SectionalBoundedBelowAt g y (-ν ^ 2)) →
         (∀ j, aPlus j ∈ Metric.ball q ν⁻¹) → (∀ j, aMinus j ∈ Metric.ball q ν⁻¹) →
-        (∀ j, dist (F.toFun (aPlus j)) (rankTwoAxisPoint j s y₀) < 2 * ν) →
-        (∀ j, dist (F.toFun (aMinus j)) (rankTwoAxisPoint j (-s) y₀) < 2 * ν) →
+        (∀ j, dist (F.toFun (aPlus j)) (DifferentialGeometry.Geometry.Metric.Approximation.rankTwoAxisPoint j s y₀) < 2 * ν) →
+        (∀ j, dist (F.toFun (aMinus j)) (DifferentialGeometry.Geometry.Metric.Approximation.rankTwoAxisPoint j (-s) y₀) < 2 * ν) →
         (∀ j, dist q (aPlus j) < s + 1 ∧ dist q (aMinus j) < s + 1 ∧
           (∀ x ∈ Metric.ball q (R + 3),
             |(dist q (aPlus j) - dist x (aPlus j)) - (F.toFun x).fst j| < τ) ∧

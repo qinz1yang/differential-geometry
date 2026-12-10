@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -14,15 +13,13 @@ open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open MeasureTheory
 open scoped Manifold Topology Bundle ContDiff BigOperators ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
@@ -101,7 +98,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
             ENNReal.ofReal
               (((chartAtlasPOU I M α : M → ℝ)
                   ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                (tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx
+                (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx
                     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2)
             ∂(volume : Measure EuclN) ≤
           ENNReal.ofReal K *
@@ -129,7 +126,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
     with hEβ_def
   have hΩαβ_meas : MeasurableSet Ω_αβ := hΩαβ_open.measurableSet
   have hEα_meas : MeasurableSet EuclTargetα :=
-    chartTargetEuclid_measurableSet (I := I) (M := M) α
+    Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α
   have hjLB_pos : 0 < Φ.jacobianLowerBound := Φ.jacobian_lower_bound_pos
   have hjLB_inv_pos : 0 < 1 / Φ.jacobianLowerBound := by positivity
   set Kchg : ℝ := (1 / Φ.jacobianLowerBound) ^ (1 / (2 : ℝ≥0∞).toReal)
@@ -141,7 +138,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
     with heuclInvα_def
   set F : M → ℝ := fun x =>
     ((chartAtlasPOU I M α : M → ℝ) x) *
-      (tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx x) ^ 2
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx x) ^ 2
     with hF_def
   set Fe : EuclN → ℝ≥0∞ := fun y =>
     ENNReal.ofReal (F (euclInvα y))
@@ -151,7 +148,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
     set x : M := euclInvα y with hx_def
     have hsymm_target_α : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
       have := hy_target
-      rw [hEα_def, chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at this
+      rw [hEα_def, Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at this
       exact this
     have hy_eq_φα_x : (toEuclidean (E := E)) (extChartAt I α x) = y := by
       rw [hx_def]
@@ -177,8 +174,8 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
         by_contra hne
         exact hxβ (subset_tsupport _ (by simpa [Function.support] using hne))
       have hcomp_zero :
-          tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx x = 0 := by
-        unfold tensorChartComponentPou
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx x = 0 := by
+        unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou
         rw [hPOUβ_zero, zero_mul]
       have hFx : F x = 0 := by
         simp only [hF_def, hcomp_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero]
@@ -240,7 +237,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
         rw [extChartAt_source (I := I)]; exact hx_source_β)
     have h_comp_eq :
         tensorChartComp (I := I) (M := M) g r s T β Idx Jdx (Φ.toFun y) =
-          tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx x := by
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx x := by
       rw [tensorChartComp_apply_of_mem (I := I) (M := M) g r s T β Idx Jdx hΦy_target_β]
       congr 1
       rw [hΦy_eq2, (toEuclidean (E := E)).symm_apply_apply]
@@ -332,9 +329,9 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
             (iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 0 2 g_β EuclTargetβ) ^ 2 := by
           rw [h_wkp, ← ENNReal.ofReal_pow hKchg_nn]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound
 
 end

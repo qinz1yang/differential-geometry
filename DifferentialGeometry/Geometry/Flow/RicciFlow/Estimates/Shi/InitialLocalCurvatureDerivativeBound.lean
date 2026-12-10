@@ -19,12 +19,12 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_compact_ball_of_ope
     (hA : ∀ j, 1 ≤ j → j ≤ N → 0 ≤ A j) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
       [IsManifold I ∞ X] [T2Space X] [SigmaCompactSpace X],
-      ∀ (D : RealTimeInterval)
-      (S : SolutionFamily (I := I) (M := X)), ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S D →
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X)), ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S D →
       Icc 0 θ ⊆ D.carrier → Ioo 0 θ ⊆ D.regular →
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (fun p : ℝ × X => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (S.metric p.1) x₀ p.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       ∀ p : X,
@@ -52,7 +52,7 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_compact_ball_of_ope
       intro q _
       dsimp only
       unfold nablaKRm04NormSqIntrinsic
-      rw [nablaKRm_eq_iterCov]
+      rw [DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
       rfl
     exact ContinuousOn.comp
       (g := fun q : ℝ × X => nablaKRm04NormSqIntrinsic S j q.1 q.2)

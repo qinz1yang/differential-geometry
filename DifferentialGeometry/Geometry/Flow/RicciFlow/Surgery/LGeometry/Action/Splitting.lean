@@ -15,14 +15,15 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (absolutelyContinuous_truncate)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stage_time_membership_of_action_eq_cost)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (absolutelyContinuous_truncate)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (stage_time_membership_of_action_eq_cost)
 
 universe u
 
@@ -35,7 +36,7 @@ theorem historyLAction_split_of_eqOn
     (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
     (hZmin : Z₀.1 ∈ H.historyMinDomain hle T B₀ w p)
     {lo hi : Fin (H.eventCount + 1)} (hlo : first ≤ lo) (hhi : hi ≤ last)
-    (W : H.LWindow lo hi T) (γ : ℝ → W.X) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ)
+    (W : H.LWindow lo hi T) (γ : ℝ → W.X) (hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ)
     {v v' : ℝ} (hv : 0 < v) (hvv' : v < v') (hvW : v ∈ Ioo W.a W.b) (hv'W : v' ∈ Ioo W.a W.b)
     (hv'w : v' ≤ w)
     (hrepcl : ∀ j : H.StageInterval lo hi, ∀ r ∈ Icc v v',
@@ -83,7 +84,7 @@ theorem historyLAction_split_of_eqOn
   have hrκ' := LWindow.mem_range_of_mem_clock_Icc W hv'W
     ⟨H.time_le_of_mem_stageDomain hκ', H.le_stageEndTime_of_mem_stageDomain hκ'⟩
   let W' := W.restrict hrκ'.1 hrκ.2 hκ'κ hvW.1.le hvv' hv'W.2.le hκ hκ'
-  have hγ1 : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ := hγ.of_le (by decide)
+  have hγ1 : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ := hγ.of_le (by decide)
   have hint : IntervalIntegrable (lRegularizedLagrangian W.S T γ) MeasureTheory.volume v v' := by
     have hc := lRegularizedLagrangian_continuousOn_carrier W.S W.solution γ hγ1
     have hh := hc.comp (s := Icc v v') (continuous_const.prodMk continuous_id).continuousOn
@@ -118,12 +119,12 @@ theorem historyLAction_split
     (hZmin : Z₀.1 ∈ H.historyMinDomain hle T B₀ w p)
     {lo hi : Fin (H.eventCount + 1)} (hlo : first ≤ lo) (hhi : hi ≤ last)
     (W : H.LWindow lo hi T) {K : Set ℝ} (hK : IsOpen K) (hKW : K ⊆ Ioo W.a W.b)
-    {β : ThreeSpace × ℝ → W.X} (hβc : ∀ r ∈ K, ContinuousAt (fun s => β (Z₀.1, s)) r)
+    {β : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace × ℝ → W.X} (hβc : ∀ r ∈ K, ContinuousAt (fun s => β (Z₀.1, s)) r)
     (hrep : ∀ j : H.StageInterval lo hi, ∀ r ∈ K ∩ Ioo (H.regularizedStageStart T W.a j.val)
       (H.regularizedStageEnd T W.b j.val),
       H.historyLCurve hle T w p Z₀ ⟨j.val, hlo.trans j.property.1, j.property.2.trans hhi⟩ r =
         W.f j (β (Z₀.1, r)))
-    (γ : ℝ → W.X) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ) (hγβ : ∀ r ∈ K, γ r = β (Z₀.1, r))
+    (γ : ℝ → W.X) (hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ γ) (hγβ : ∀ r ∈ K, γ r = β (Z₀.1, r))
     {v v' : ℝ} (hv : 0 < v) (hvv' : v < v') (hsub : Icc v v' ⊆ K) (hv'w : v' < w)
     {κ κ' : Fin (H.eventCount + 1)} (hκl : κ ≤ last) (hκ'l : κ' ≤ last)
     (hκ : T - v ^ 2 ∈ H.stageDomain κ) (hκ' : T - v' ^ 2 ∈ H.stageDomain κ')
@@ -160,4 +161,4 @@ theorem historyLJacobianDensity_domain (hw : 0 < w) (Z₀ : H.historyLExpDomain 
   subst hZv
   exact h
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

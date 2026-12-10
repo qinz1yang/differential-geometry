@@ -10,7 +10,6 @@ public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -22,8 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Entropy
 noncomputable section
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 open scoped Manifold ContDiff
 
@@ -37,10 +34,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
 def reverseFamily
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (T : Real) :
-    DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real where
   metric := fun s => G.metric (T - s)
   connection := fun s => G.connection (T - s)
@@ -48,15 +45,15 @@ def reverseFamily
 
 omit [FiniteDimensional ℝ E] in
 @[simp] theorem reverse_metric
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (T s : Real) :
     (reverseFamily G T).metric s = G.metric (T - s) := by
   rfl
 
 theorem heat_pot_add
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (V u : Real → M → Real) (T a : Real)
     (h : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D
@@ -108,13 +105,13 @@ theorem heat_pot_add
     have htime : T - (r - a) = T + a - r := by ring
     have hcomp' :
         HasDerivAt (fun s : Real => u (s - a) x)
-          (DifferentialGeometry.Geometry.Curvature.laplacianAt
+          (DifferentialGeometry.Geometry.Operator.Family.laplacianAt
               (I := I) (reverseFamily G T) (r - a) (u (r - a)) x +
             V (r - a) x * u (r - a) x) r := by
       simpa only [Function.comp_def, mul_one] using hcomp
     convert hcomp' using 1
     simp only [reverseFamily,
-      DifferentialGeometry.Geometry.Curvature.laplacianAt, htime]
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt, htime]
 
 def reverseHeat (T : Real) (u : Real → M → Real) : Real → M → Real :=
   fun s x => u (T - s) x
@@ -138,47 +135,47 @@ theorem reverse_deriv
   · ring
 
 theorem conj_heat_forward
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar u : Real → M → Real) (T s : Real) (x : M)
     (hu : DifferentiableAt Real (fun t : Real => u t x) (T - s))
     (hconj : deriv (fun t : Real => u t x) (T - s) =
-      -DifferentialGeometry.Geometry.Curvature.laplacianAt
+      -DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G (T - s) (u (T - s)) x +
         scalar (T - s) x * u (T - s) x) :
     deriv (fun r : Real => reverseHeat T u r x) s =
-      DifferentialGeometry.Geometry.Curvature.laplacianAt
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) (reverseFamily G T) s (reverseHeat T u s) x -
         scalar (T - s) x * reverseHeat T u s x := by
   rw [reverse_deriv T u s x hu, hconj]
   change
-    -(-DifferentialGeometry.Geometry.Curvature.laplacianAt
+    -(-DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G (T - s) (u (T - s)) x +
         scalar (T - s) x * u (T - s) x) =
-      DifferentialGeometry.Geometry.Curvature.laplacianAt
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G (T - s) (u (T - s)) x -
         scalar (T - s) x * u (T - s) x
   ring
 
 theorem conj_heat_backward
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar v : Real → M → Real) (T t : Real) (x : M)
     (hv : DifferentiableAt Real (fun s : Real => v s x) (T - t))
     (hforward : deriv (fun s : Real => v s x) (T - t) =
-      DifferentialGeometry.Geometry.Curvature.laplacianAt
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) (reverseFamily G T) (T - t) (v (T - t)) x -
         scalar t x * v (T - t) x) :
     deriv (fun s : Real => reverseHeat T v s x) t =
-      -DifferentialGeometry.Geometry.Curvature.laplacianAt
+      -DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G t (reverseHeat T v t) x +
         scalar t x * reverseHeat T v t x := by
   rw [reverse_deriv T v t x hv, hforward]
   change
-    -(DifferentialGeometry.Geometry.Curvature.laplacianAt
+    -(DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G (T - (T - t)) (v (T - t)) x -
         scalar t x * v (T - t) x) =
-      -DifferentialGeometry.Geometry.Curvature.laplacianAt
+      -DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G t (v (T - t)) x + scalar t x * v (T - t) x
   rw [show T - (T - t) = t by ring]
   ring
@@ -192,16 +189,16 @@ omit [TopologicalSpace M] in
   rw [show T - (T - s) = s by ring]
 
 def IsConjHeatOn
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar u : Real → M → Real) (T : Real) : Prop :=
   DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D (reverseFamily G T)
     (fun s x => -scalar (T - s) x) (reverseHeat T u)
 
 theorem conj_heat_of_pot
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar v : Real → M → Real) (T : Real)
     (h : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D
@@ -210,15 +207,15 @@ theorem conj_heat_of_pot
   simpa only [IsConjHeatOn, reverse_heat_reverse] using h
 
 theorem heat_pot_to_conj
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar v : Real → M → Real) (T t : Real)
     (h : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D
       (reverseFamily G T) (fun s x => -scalar (T - s) x) v)
     (ht : T - t ∈ D.regular) (x : M) :
     HasDerivAt (fun s : Real => reverseHeat T v s x)
-      (-DifferentialGeometry.Geometry.Curvature.laplacianAt
+      (-DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G t (reverseHeat T v t) x +
         scalar t x * reverseHeat T v t x) t := by
   have hsub : HasDerivAt (fun s : Real => T - s) (-1) t := by
@@ -228,9 +225,9 @@ theorem heat_pot_to_conj
   have hcomp := (h.equation (T - t) ht x).comp t hsub
   convert hcomp using 1 <;> try rfl
   change
-      -DifferentialGeometry.Geometry.Curvature.laplacianAt
+      -DifferentialGeometry.Geometry.Operator.Family.laplacianAt
             (I := I) G t (v (T - t)) x + scalar t x * v (T - t) x =
-        (DifferentialGeometry.Geometry.Curvature.laplacianAt
+        (DifferentialGeometry.Geometry.Operator.Family.laplacianAt
             (I := I) G (T - (T - t)) (v (T - t)) x +
           -scalar (T - (T - t)) x * v (T - t) x) * -1
   rw [show T - (T - t) = t by ring]

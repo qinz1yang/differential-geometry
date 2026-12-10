@@ -40,8 +40,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -58,13 +58,13 @@ theorem boundary_standing_normalized_data {K : ℕ} {A : ℝ → ℝ} {n δ w' �
     (hderiv : curvatureDerivativesControlled g K A δ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w)
     (hnear : ∀ p, distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
-      1 ≤ curvatureRadius g p ∧ ∀ a : ℝ, 0 < a → a ≤ 1 →
-        ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a))
+      1 ≤ CurvatureRadius.curvatureRadius g p ∧ ∀ a : ℝ, 0 < a → a ≤ 1 →
+        DifferentialGeometry.Geometry.Measure.ballVolume g p a ≤ ENNReal.ofReal (1000 * δ ^ 2 * a))
     (hwn : n⁻¹ ≤ w') (hwc : w' < euclideanThreeUnitBallVolume)
-    (p : W.Carrier) (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w') :
-    ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p ∧
+    (p : W.Carrier) (hρ : 0 < ρ) (hρu : ρ ≤ 2 * Comparison.Volume.firstVolumeScale g p w') :
+    ENNReal.ofReal (2 * n * Comparison.Volume.firstVolumeScale g p n⁻¹) < CurvatureRadius.curvatureRadius g p ∧
       (∀ y ∈ riemannianBallOf (normalizedCenterMetric g ρ hρ) p (n / 4),
-        SectionalBoundedBelowAt (normalizedCenterMetric g ρ hρ) y (-((n / 4) ^ 2)⁻¹)) ∧
+        Comparison.SectionalBoundedBelowAt (normalizedCenterMetric g ρ hρ) y (-((n / 4) ^ 2)⁻¹)) ∧
       ∀ R, 0 < R → 2 * R + 2 < n → ∀ k ≤ K,
         ∀ y ∈ riemannianBallOf (normalizedCenterMetric g ρ hρ) p R,
           curvatureDerivativeNorm (normalizedCenterMetric g ρ hρ) k y ≤
@@ -85,7 +85,7 @@ theorem scaled_ball_subset_interior_of_negative_plane {p q : W.Carrier} {D n u �
     (hgram : 0 < g.inner q v v * g.inner q w w - g.inner q v w ^ 2)
     (hneg : metricRm04StandardAt g q v w w v ≤
       -(1 / 8) * (g.inner q v v * g.inner q w w - g.inner q v w ^ 2))
-    (hstand : ENNReal.ofReal (2 * n * u) < curvatureRadius g p)
+    (hstand : ENNReal.ofReal (2 * n * u) < CurvatureRadius.curvatureRadius g p)
     (hρ : 0 < ρ) (hρu : ρ ≤ 2 * u) (hB : B ≤ n / 2) :
     riemannianBallOf g p (B * ρ) ⊆ W.model.interior W.Carrier := by
   have hR := curvatureRadius_le_add_three_of_negative_plane g (by linarith) hq v w hgram hneg

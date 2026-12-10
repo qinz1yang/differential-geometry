@@ -10,20 +10,18 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk.De
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Extinction
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong in
 theorem diskLocalTension_const (g : SmoothRiemannianMetric I Q) (q : Q) (z : ℂ) :
     diskLocalTension g (fun _ : ℂ => q) z = 0 := by
   have heq (v : ℂ) :
@@ -34,9 +32,9 @@ theorem diskLocalTension_const (g : SmoothRiemannianMetric I Q) (q : Q) (z : ℂ
         fun _ : ℝ => (0 : TangentSpace I q) :=
       funext fun t => congrArg (fun L : ℂ →L[ℝ] TangentSpace I q => L v) mfderiv_const
     rw [hfield]
-    exact covDerivAlong_zero g (fun _ : ℝ => q) 0
+    exact Connection.ParallelTransport.Derivative.covDerivAlong_zero g (fun _ : ℝ => q) 0
   change _ + _ = (0 : TangentSpace I q)
   rw [heq 1, heq Complex.I]
   simp
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

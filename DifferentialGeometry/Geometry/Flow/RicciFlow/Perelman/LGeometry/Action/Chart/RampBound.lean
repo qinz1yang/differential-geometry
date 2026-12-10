@@ -14,9 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology NNReal
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
 
@@ -26,10 +24,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRampAction_uniform_bound_on_compact
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {t₀ t₁ omega : ℝ} (ht₀omega : t₀ ≤ omega)
     (hreg : Icc t₀ t₁ ⊆ D.regular) (p : M)
     {K : Set E} (hKc : IsCompact K)
@@ -40,7 +38,7 @@ theorem lRampAction_uniform_bound_on_compact
         MapsTo (lChartRamp y z hL.le).toFun (Icc (0 : ℝ) L) K →
         lChartAction S D T a p (lChartRamp y z hL.le) ≤
           (Cg / 2) * (‖z - y‖ ^ 2 / L) + Cs * L := by
-  obtain ⟨Cg, hCg⟩ := chartGramOp_bound (I := I) hS.smoothMetric hreg
+  obtain ⟨Cg, hCg⟩ := DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_bound (I := I) hS.smoothMetric hreg
     isCompact_Icc p hKchart hKc
   let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   let Lm : Set M := (extChartAt I p).symm '' K

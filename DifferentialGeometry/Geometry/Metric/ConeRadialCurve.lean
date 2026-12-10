@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {Y : Type*} [PseudoMetricSpace Y]
 
@@ -30,8 +30,8 @@ private theorem angular_eq_of_dist_eq_zero
 
 open DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -91,9 +91,9 @@ theorem radial_image_of_unit_gradient_curve_of_riemannianEDistOf_cone
       have hn : ‖mfderiv 𝓘(ℝ, ℝ) I γ τ 1‖ₑ = ENNReal.ofReal
           (Real.sqrt (g.inner (γ τ) (mfderiv 𝓘(ℝ, ℝ) I γ τ 1)
             (mfderiv 𝓘(ℝ, ℝ) I γ τ 1))) :=
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm g (γ τ) _
+        TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g (γ τ) _
       rw [hn, hvel τ (hsub hτ), hunit τ (hsub hτ), Real.sqrt_one]
-    have hlen := HopfRinow.curve_edist_le_speed_mul_time
+    have hlen := Comparison.HopfRinow.curve_edist_le_speed_mul_time
       (I := I) (γ := γ) (by norm_num : (0 : ℝ) ≤ 1) hab (hγ.mono hsub) hspeed
     change riemannianEDistOf g (γ a) (γ b) ≤ ENNReal.ofReal (1 * (b - a)) at hlen
     rw [one_mul] at hlen
@@ -137,7 +137,7 @@ theorem radial_image_of_gradient_curve_of_riemannianEDistOf_cone
   · intro τ hτ
     exact gradient_radius_normSq_eq_one_of_riemannianEDistOf_cone g e hpos hdist (hstay τ hτ)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
 end
 

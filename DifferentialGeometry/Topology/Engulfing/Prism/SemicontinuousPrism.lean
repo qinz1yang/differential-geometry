@@ -92,7 +92,7 @@ theorem exists_semicontinuous_prism_engulfing {X : Type*} [MetricSpace X]
       (∀ x, f x = g x → ∀ t, H (x, t) = (x, t)) ∧
       ∀ x t, t ∈ Icc (l x) (g x) → (x, t) ∈ H '' U := by
   obtain ⟨h, hh, hfh, hhU⟩ := exists_semicontinuous_prism_majorant hl hf hlf hU hbase
-  obtain ⟨α, hα, hfαh⟩ := exists_continuous_between_strict hf hh.lowerSemicontinuous hfh
+  obtain ⟨α, hα, hfαh⟩ := Semicontinuity.SemicontinuousInsertion.exists_continuous_between_strict hf hh.lowerSemicontinuous hfh
   let F : Set X := {x | α x ≤ g x}
   have hF : IsClosed F := isClosed_le hα hg
   have hfrontier (x : F) (hx : x.1 ∈ frontier F) : α x.1 = g x.1 := by

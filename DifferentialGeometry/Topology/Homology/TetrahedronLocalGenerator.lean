@@ -8,9 +8,9 @@ public import DifferentialGeometry.Topology.Homology.SimplexLocalHomology
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 open Convexity.StdSimplex (coordinateSet coordinateBarycenter coordinateBarycenter_apply
   coordinateHomeomorph)
 
@@ -175,4 +175,4 @@ theorem simplexIdentityLocalClass_generator :
     obtain ⟨z, hz⟩ := hgen.2 (f y)
     exact ⟨z, hf.1 hz⟩⟩
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

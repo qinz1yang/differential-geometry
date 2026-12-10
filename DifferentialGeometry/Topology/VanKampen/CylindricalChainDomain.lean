@@ -16,7 +16,7 @@ theorem simplyConnectedSpace_of_cylindrical_chain_of_boundary_collar
     [TopologicalSpace B] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
     {K : Set M} [PathConnectedSpace K] (hK : IsClosed K) (x₀ : K)
     [Finite (FundamentalGroup M x₀.val)]
-    {boundary : B → M} (c : ThreeManifold.TwoSidedCollar boundary)
+    {boundary : B → M} (c : TwoSidedCollarSeparation.TwoSidedCollar boundary)
     (hfront : frontier K ⊆ range boundary)
     (hside : ∀ p : B × ℝ, c.toFun p ∈ K ↔ p.2 ≤ 0)
     (hB : ∀ x y : B, Subsingleton (Path.Homotopic.Quotient x y))

@@ -14,7 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
 
 universe uM uN uE uH
@@ -25,7 +24,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 section Pullback
 
@@ -35,38 +34,38 @@ variable {N : Type uN} [TopologicalSpace N] [ChartedSpace H N]
 
 omit [SigmaCompactSpace M] in
 theorem lDensity_pullback
-    (S : SolutionFamily (I := I) (M := N)) (Φ : M ≃ₘ⟮I, I⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (Φ : M ≃ₘ⟮I, I⟯ N)
     (T : Real) (alpha : Real → M) (s : Real) :
     lDensity (solutionOnPullback (I := I) S Φ) T alpha s =
       lDensity S T (fun r => Φ (alpha r)) s := by
   unfold lDensity lSpeedSq
   rw [scalar_pullback (I := I) S Φ]
   rw [show (solutionOnPullback (I := I) S Φ).metric (T - s) =
-      Diffeomorph.pullbackMetric (I := I) (S.metric (T - s)) Φ from rfl]
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (S.metric (T - s)) Φ from rfl]
   exact weightedDensity_pullback (g := fun t => S.metric (T - t))
     Φ (fun t x => S.scalar (T - t) x) alpha s
 
 omit [SigmaCompactSpace M] in
 theorem lLength_pullback
-    (S : SolutionFamily (I := I) (M := N)) (Φ : M ≃ₘ⟮I, I⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (Φ : M ≃ₘ⟮I, I⟯ N)
     (T : Real) (alpha : Real → M) (a b : Real) :
     lLength (solutionOnPullback (I := I) S Φ) T alpha a b =
       lLength S T (fun r => Φ (alpha r)) a b := by
   unfold lLength
   rw [show (∫ s in a..b, lDensity (solutionOnPullback (I := I) S Φ) T alpha s) =
       ∫ s in a..b, weightedDensity
-        (fun t => Diffeomorph.pullbackMetric (I := I) (S.metric (T - t)) Φ)
+        (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (S.metric (T - t)) Φ)
         (fun t x => S.scalar (T - t) (Φ x)) alpha s from by
     apply intervalIntegral.integral_congr
     intro s _
     rw [lDensity_pullback S Φ T alpha s]
     change weightedDensity (fun t => S.metric (T - t))
         (fun t x => S.scalar (T - t) x) (Φ ∘ alpha) s =
-      weightedDensity (fun t => Diffeomorph.pullbackMetric (I := I) (S.metric (T - t)) Φ)
+      weightedDensity (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (S.metric (T - t)) Φ)
         (fun t x => S.scalar (T - t) (Φ x)) alpha s
     exact (weightedDensity_pullback (g := fun t => S.metric (T - t))
       Φ (fun t x => S.scalar (T - t) x) alpha s).symm]
-  change weightedLength (fun t => Diffeomorph.pullbackMetric (I := I) (S.metric (T - t)) Φ)
+  change weightedLength (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (S.metric (T - t)) Φ)
       (fun t x => S.scalar (T - t) (Φ x)) alpha a b =
     weightedLength (fun t => S.metric (T - t))
       (fun t x => S.scalar (T - t) x) (Φ ∘ alpha) a b
@@ -76,25 +75,25 @@ theorem lLength_pullback
 end Pullback
 
 theorem lDensity_restrictOpen
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (U : TopologicalSpace.Opens M)
     (T : Real) (gamma : Real → U) (s : Real) :
-    lDensity (CheegerGromovCompactness.solutionOnRestrictOpen (I := I) S U) T gamma s =
+    lDensity (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen (I := I) S U) T gamma s =
       lDensity S T (fun r => (gamma r : M)) s := by
   unfold lDensity lSpeedSq
-  rw [CheegerGromovCompactness.scalar_restrictOpen]
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.scalar_restrictOpen]
   exact weightedDensity_restrictOpen (g := fun t => S.metric (T - t))
     (f := fun t x => S.scalar (T - t) x) U gamma s
 
 theorem lLength_restrictOpen
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (U : TopologicalSpace.Opens M)
     (T : Real) (gamma : Real → U) (a b : Real) :
-    lLength (CheegerGromovCompactness.solutionOnRestrictOpen (I := I) S U) T gamma a b =
+    lLength (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen (I := I) S U) T gamma a b =
       lLength S T (fun s => (gamma s : M)) a b := by
   unfold lLength
   rw [show (∫ s in a..b,
-      lDensity (CheegerGromovCompactness.solutionOnRestrictOpen (I := I) S U) T gamma s) =
+      lDensity (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen (I := I) S U) T gamma s) =
       ∫ s in a..b, weightedDensity (fun t => (S.metric (T - t)).restrictOpen U)
         (fun t x => S.scalar (T - t) (x : M)) gamma s from by
     apply intervalIntegral.integral_congr
@@ -122,39 +121,39 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [T2Space N]
 
 theorem lDensity_pullback_cross
-    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
     (T : ℝ) (alpha : ℝ → M) (s : ℝ) :
     lDensity (S.pullback Φ) T alpha s =
       lDensity S T (fun r => Φ (alpha r)) s := by
   unfold lDensity lSpeedSq
-  rw [SolutionFamily.pullback_scalar]
+  rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.pullback_scalar]
   rw [show (S.pullback Φ).metric (T - s) =
-      Diffeomorph.pullbackMetricCross (S.metric (T - s)) Φ from rfl]
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric (T - s)) Φ from rfl]
   exact weightedDensity_pullback_cross (M := M)
     (g := fun t => S.metric (T - t))
     Φ (fun t x => S.scalar (T - t) x) alpha s
 
 theorem lLength_pullback_cross
-    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
     (T : ℝ) (alpha : ℝ → M) (a b : ℝ) :
     lLength (S.pullback Φ) T alpha a b =
       lLength S T (fun r => Φ (alpha r)) a b := by
   unfold lLength
   rw [show (∫ s in a..b, lDensity (S.pullback Φ) T alpha s) =
       ∫ s in a..b, weightedDensity
-        (fun t => Diffeomorph.pullbackMetricCross (S.metric (T - t)) Φ)
+        (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric (T - t)) Φ)
         (fun t x => S.scalar (T - t) (Φ x)) alpha s from by
     apply intervalIntegral.integral_congr
     intro s _
     rw [lDensity_pullback_cross S Φ T alpha s]
     change weightedDensity (fun t => S.metric (T - t))
         (fun t x => S.scalar (T - t) x) (Φ ∘ alpha) s =
-      weightedDensity (fun t => Diffeomorph.pullbackMetricCross (S.metric (T - t)) Φ)
+      weightedDensity (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric (T - t)) Φ)
         (fun t x => S.scalar (T - t) (Φ x)) alpha s
     exact (weightedDensity_pullback_cross (M := M)
       (g := fun t => S.metric (T - t))
       Φ (fun t x => S.scalar (T - t) x) alpha s).symm]
-  change weightedLength (fun t => Diffeomorph.pullbackMetricCross (S.metric (T - t)) Φ)
+  change weightedLength (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric (T - t)) Φ)
       (fun t x => S.scalar (T - t) (Φ x)) alpha a b =
     weightedLength (fun t => S.metric (T - t))
       (fun t x => S.scalar (T - t) x) (Φ ∘ alpha) a b
@@ -169,7 +168,6 @@ end DifferentialGeometry.RicciFlow.Perelman
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
 open scoped _root_.Manifold ContDiff
 
@@ -183,23 +181,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space M] [T2Space N]
   [BoundarylessManifold I M] [BoundarylessManifold J N]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedLagrangian_pullback
-    (S : SolutionFamily (I := J) (M := N)) (Phi : M ≃ₘ⟮I, J⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Phi : M ≃ₘ⟮I, J⟯ N)
     (T : ℝ) (alpha : ℝ → M) (s : ℝ) :
     lRegularizedLagrangian (S.pullback Phi) T alpha s =
       lRegularizedLagrangian S T (Phi ∘ alpha) s := by
-  have hvel : lVelocity (I := J) (Phi ∘ alpha) s =
-      mfderiv I J Phi (alpha s) (lVelocity (I := I) alpha s) := by
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) (Phi ∘ alpha) s =
+      mfderiv I J Phi (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
     change (mfderiv 𝓘(ℝ, ℝ) J (Phi ∘ alpha) s) 1 = _
     rw [Phi.mfderiv_comp (by decide)]
     rfl
-  simp only [lRegularizedLagrangian, SolutionFamily.pullback_scalar, hvel]
+  simp only [lRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.pullback_scalar, hvel]
   congr 1
 
 theorem lRegularizedAction_pullback
-    (S : SolutionFamily (I := J) (M := N)) (Phi : M ≃ₘ⟮I, J⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Phi : M ≃ₘ⟮I, J⟯ N)
     (T : ℝ) (alpha : ℝ → M) (a b : ℝ) :
     lRegularizedAction (S.pullback Phi) T alpha a b =
       lRegularizedAction S T (Phi ∘ alpha) a b := by
@@ -209,7 +207,7 @@ theorem lRegularizedAction_pullback
   exact lRegularizedLagrangian_pullback S Phi T alpha s
 
 theorem lRegularizedCostC1_pullback
-    (S : SolutionFamily (I := J) (M := N)) (Phi : M ≃ₘ⟮I, J⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Phi : M ≃ₘ⟮I, J⟯ N)
     (T a b : ℝ) (x y : M) :
     lRegularizedCostC1 (S.pullback Phi) T a b x y =
       lRegularizedCostC1 S T a b (Phi x) (Phi y) := by
@@ -235,7 +233,7 @@ theorem lRegularizedCostC1_pullback
       exact hact
 
 theorem lCost_pullback
-    (S : SolutionFamily (I := J) (M := N)) (Phi : M ≃ₘ⟮I, J⟯ N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (Phi : M ≃ₘ⟮I, J⟯ N)
     (T : ℝ) (x y : M) (tau : ℝ) :
     lCost (S.pullback Phi) T x y tau = lCost S T (Phi x) (Phi y) tau := by
   have hlength (alpha : ℝ → M) (a b : ℝ) :
@@ -244,12 +242,12 @@ theorem lCost_pullback
     unfold lLength
     congr 1
     funext s
-    have hvel : lVelocity (I := J) (Phi ∘ alpha) s =
-        mfderiv I J Phi (alpha s) (lVelocity (I := I) alpha s) := by
+    have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := J) (Phi ∘ alpha) s =
+        mfderiv I J Phi (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
       change (mfderiv 𝓘(ℝ, ℝ) J (Phi ∘ alpha) s) 1 = _
       rw [Phi.mfderiv_comp (by decide)]
       rfl
-    simp only [lDensity, lSpeedSq, SolutionFamily.pullback_scalar, hvel]
+    simp only [lDensity, lSpeedSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.pullback_scalar, hvel]
     congr 2
   unfold lCost
   apply congrArg sInf

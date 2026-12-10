@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory Function Matrix
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis.Integration.Measure.Chart DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal Real
 
 namespace DifferentialGeometry.Geometry.Measure
@@ -68,7 +68,7 @@ theorem cuspModelForm_apply (gT : SmoothRiemannianMetric torusModel Topology.Tor
   rfl
 
 def cuspProdBasis : Module.Basis (Fin (Module.finrank ℝ E₂) ⊕ Fin 1) ℝ (E₂ × ℝ) :=
-  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E₂).prod (Module.Basis.singleton (Fin 1) ℝ)
+  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E₂).prod (Module.Basis.singleton (Fin 1) ℝ)
 
 theorem torusAngle_inner_zero_right (gT : SmoothRiemannianMetric torusModel Topology.Torus) (u x : E₂) :
     gT.inner (Measure.torusAngleParam u) (mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam u x)
@@ -82,7 +82,7 @@ theorem torusAngle_inner_zero_left (gT : SmoothRiemannianMetric torusModel Topol
 
 theorem toMatrix_cuspModelForm (gT : SmoothRiemannianMetric torusModel Topology.Torus) (u : E₂) (s : ℝ) :
     LinearMap.BilinForm.toMatrix cuspProdBasis (cuspModelForm gT u s) =
-      fromBlocks (Real.exp (-s) • paramGramMatrix gT Measure.torusAngleParam u) 0 0 1 := by
+      fromBlocks (Real.exp (-s) • Analysis.Integration.Measure.Parametric.paramGramMatrix gT Measure.torusAngleParam u) 0 0 1 := by
   ext (i | i) (j | j)
   · simp [LinearMap.BilinForm.toMatrix_apply, cuspModelForm_apply, cuspProdBasis]
   · rw [LinearMap.BilinForm.toMatrix_apply, cuspModelForm_apply, fromBlocks_apply₁₂]
@@ -106,7 +106,7 @@ theorem finrank_torusModelSpace' : Module.finrank ℝ E₂ = 2 := by
 
 theorem det_toMatrix_cuspModelForm (gT : SmoothRiemannianMetric torusModel Topology.Torus) (u : E₂) (s : ℝ) :
     (LinearMap.BilinForm.toMatrix cuspProdBasis (cuspModelForm gT u s)).det =
-      Real.exp (-s) ^ 2 * (paramGramMatrix gT Measure.torusAngleParam u).det := by
+      Real.exp (-s) ^ 2 * (Analysis.Integration.Measure.Parametric.paramGramMatrix gT Measure.torusAngleParam u).det := by
   have h2 : Real.exp (-s) ^ Module.finrank ℝ E₂ = Real.exp (-s) ^ 2 := by
     rw [finrank_torusModelSpace']
   rw [toMatrix_cuspModelForm, det_fromBlocks_zero₂₁, det_one, mul_one, det_smul, Fintype.card_fin,
@@ -119,7 +119,7 @@ def cuspAngleBasis : Module.Basis (Fin (Module.finrank ℝ E₃)) ℝ E₃ :=
   (cuspProdBasis.map cuspCoordEquiv.symm.toLinearEquiv).reindex cuspIndexEquiv
 
 def cuspAngleConstant : ℝ :=
-  |cuspAngleBasis.det (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E₃)|
+  |cuspAngleBasis.det (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E₃)|
 
 theorem cuspAngleConstant_nonneg : 0 ≤ cuspAngleConstant := abs_nonneg _
 
@@ -136,9 +136,9 @@ theorem det_toMatrix_cuspAngleBasis (B : LinearMap.BilinForm ℝ (E₂ × ℝ)) 
 
 theorem sqrt_det_toMatrix_cuspModelForm_comp (gT : SmoothRiemannianMetric torusModel Topology.Torus)
     (u : E₂) (s : ℝ) :
-    Real.sqrt (LinearMap.BilinForm.toMatrix (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E₃)
+    Real.sqrt (LinearMap.BilinForm.toMatrix (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E₃)
         ((cuspModelForm gT u s).compl₁₂ cuspCoordEquiv.toLinearMap cuspCoordEquiv.toLinearMap)).det =
-      cuspAngleConstant * (Real.exp (-s) * paramDensity gT Measure.torusAngleParam u) := by
+      cuspAngleConstant * (Real.exp (-s) * Analysis.Integration.Measure.Parametric.paramDensity gT Measure.torusAngleParam u) := by
   rw [LinearMap.BilinForm.sqrt_det_toMatrix_basis_change _ cuspAngleBasis, det_toMatrix_cuspAngleBasis,
     det_toMatrix_cuspModelForm, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (Real.exp_pos _).le]
   rfl

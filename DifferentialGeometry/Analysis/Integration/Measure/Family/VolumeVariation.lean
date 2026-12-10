@@ -6,11 +6,10 @@ public import DifferentialGeometry.Geometry.Metric.Family.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
 
 noncomputable section
 
@@ -28,43 +27,43 @@ local instance VolumeVariation.instMeasurableSpace_differentialGeometry_1 : Meas
 private local instance : BorelSpace M := ⟨rfl⟩
 
 abbrev metricFamilyForMeasure
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real) :
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real) :
     Real → SmoothRiemannianMetric I M :=
   fun t => G.metric t
 
 abbrev metricFamilyForMeasureOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D) :
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) :
     Real → SmoothRiemannianMetric I M :=
   fun t => G.metric t
 
 abbrev volumeMeasureFamily [T2Space M] [SigmaCompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real) :
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real) :
     Real → MeasureTheory.Measure M :=
   riemannianMeasureFamily (I := I) (M := M) (metricFamilyForMeasure (I := I) (M := M) G)
 
 abbrev volumeMeasureFamilyOn [T2Space M] [SigmaCompactSpace M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D) :
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) :
     Real → MeasureTheory.Measure M :=
   riemannianMeasureFamily (I := I) (M := M) (metricFamilyForMeasureOn (I := I) (M := M) G)
 
 abbrev traceTimeDerivMetricAt
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
       (t : Real) (x : M) :
     Real :=
   traceTimeDerivMetric (I := I) (metricFamilyForMeasure (I := I) (M := M) G) t x
 
 @[simp]
 theorem traceTimeDerivMetricAt_eq
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
       (t : Real) (x : M) :
     traceTimeDerivMetricAt (I := I) G t x =
       traceTimeDerivMetric (I := I) (metricFamilyForMeasure (I := I) (M := M) G) t x := rfl
 
 abbrev traceTimeDerivMetricOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
       (t : Real) (x : M) :
     Real :=
   traceTimeDerivMetric (I := I) (metricFamilyForMeasureOn (I := I) (M := M) G) t x
@@ -85,7 +84,7 @@ theorem volume_variation_formula
 
 theorem volume_variation_formula_at
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {f : Real → M → Real} {t₀ : Real}
     (hg : MetricFamilyRegularAt (I := I) (metricFamilyForMeasure (I := I) (M := M) G))
     (hf : FunctionRegularAt f) :
@@ -103,16 +102,16 @@ theorem volume_variation_formula_at
 private theorem chartGramMatrix_inv_symm
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank Real E)) :
-    ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹) j i =
-      ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹) i j := by
+    ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x)⁻¹) j i =
+      ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x)⁻¹) i j := by
   have hHerm :
-      ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹).IsHermitian :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g x x).inv
+      ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x)⁻¹).IsHermitian :=
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_isHermitian (I := I) g x x).inv
   simpa [star_trivial] using hHerm.apply i j
 
 theorem traceTimeDerivMetricAt_eq_neg_two_scalar
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
-    (Ric : DifferentialGeometry.RicciFlow.RicciTensorField (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
+    (Ric : DifferentialGeometry.Geometry.Metric.Family.RicciTensorField (I := I) (M := M) Real)
     (scalar : Real → M → Real)
     {t : Real} {x : M}
     (hEq : ∀ X Y : TangentSpace I x,
@@ -121,37 +120,37 @@ theorem traceTimeDerivMetricAt_eq_neg_two_scalar
       scalar t x =
         ∑ i : Fin (Module.finrank Real E),
           ∑ j : Fin (Module.finrank Real E),
-            ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric t) x x)⁻¹) i j *
+            ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric t) x x)⁻¹) i j *
               Ric t x
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)) :
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)) :
     traceTimeDerivMetricAt (I := I) G t x = (-2 : Real) * scalar t x := by
   classical
   let Gmat : Matrix (Fin (Module.finrank Real E)) (Fin (Module.finrank Real E)) Real :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric t) x x
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric t) x x
   let dG : Matrix (Fin (Module.finrank Real E)) (Fin (Module.finrank Real E)) Real :=
     Matrix.of fun i j =>
       deriv (fun s : Real =>
         (G.metric s).inner x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)) t
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)) t
   have htrace :
       traceTimeDerivMetricAt (I := I) G t x =
         Matrix.trace (Gmat⁻¹ * dG) := by
     simp [traceTimeDerivMetric_eq, metricFamilyForMeasure,
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, Gmat, dG]
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, Gmat, dG]
   have hdG :
       dG =
         Matrix.of fun i j : Fin (Module.finrank Real E) =>
           (-2 : Real) *
             Ric t x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x) := by
     ext i j
     simpa [dG] using
       hEq
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)
   have hInvSymm :
       ∀ i j : Fin (Module.finrank Real E), Gmat⁻¹ j i = Gmat⁻¹ i j := by
     intro i j
@@ -164,23 +163,23 @@ theorem traceTimeDerivMetricAt_eq_neg_two_scalar
           Matrix.of fun i j : Fin (Module.finrank Real E) =>
             (-2 : Real) *
               Ric t x
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x))
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x))
         =
         Matrix.trace
           ((Matrix.of fun i j : Fin (Module.finrank Real E) =>
             (-2 : Real) *
               Ric t x
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)) * Gmat⁻¹) := by
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)) * Gmat⁻¹) := by
           rw [Matrix.trace_mul_comm]
     _ =
         ∑ i : Fin (Module.finrank Real E),
           ∑ j : Fin (Module.finrank Real E),
             ((-2 : Real) *
               Ric t x
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)) * Gmat⁻¹ j i := by
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)) * Gmat⁻¹ j i := by
           simp [Matrix.trace, Matrix.mul_apply]
     _ =
         (-2 : Real) *
@@ -188,8 +187,8 @@ theorem traceTimeDerivMetricAt_eq_neg_two_scalar
             ∑ j : Fin (Module.finrank Real E),
               Gmat⁻¹ i j *
                 Ric t x
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)) := by
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)) := by
           simp_rw [hInvSymm]
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl ?_
@@ -203,4 +202,4 @@ theorem traceTimeDerivMetricAt_eq_neg_two_scalar
 
 end
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Family

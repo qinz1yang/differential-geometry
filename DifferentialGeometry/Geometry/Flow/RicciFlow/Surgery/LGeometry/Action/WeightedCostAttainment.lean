@@ -24,11 +24,12 @@ open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel)
 
 private theorem physicalWeightedCost_lsc_nonnegative_and_minima_on_stage
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -80,10 +81,10 @@ private theorem physicalWeightedCost_lsc_nonnegative_and_minima_on_stage
     simpa only [W] using hle
 
 theorem physicalWeightedCost_minima_on_half_clock_of_cutoff_records
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hfixed : ∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
+    (hfixed : ∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T r A a b : ℝ) (hr : 0 < r) (ha : 0 < a) (hab : a ≤ b)
@@ -150,7 +151,7 @@ theorem physicalWeightedCost_minima_on_half_clock_of_cutoff_records
     (fun j s hs y => (hfloors j s hs y).1)
     (fun j s hs y => (hfloors j s hs y).2) x O).2.2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 
 end PhysicalWeightedStageAttainmentPortSource
@@ -161,14 +162,14 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology BigOperators Interval NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_regularizedC1Action_lt_of_regularizedCost_le)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lowerSemicontinuous_variable_positive_affine_map)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (exists_regularizedC1Action_lt_of_regularizedCost_le)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (lowerSemicontinuous_variable_positive_affine_map)
 
 private theorem eventually_regularizedCost_le_at_closed_larger_clock
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -201,7 +202,7 @@ private theorem eventually_regularizedCost_le_at_closed_larger_clock
         G.flow.scalar (T - z.1 ^ 2) z.2) =
         fun z => metricScalarAt (H.stageMetric first (T - z.1 ^ 2)) z.2 := by
       funext z
-      simp only [SolutionFamily.scalar, hG]
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hG]
     have hh' : ContinuousOn (fun z : ℝ × (H.stage first).Carrier =>
         G.flow.scalar (T - z.1 ^ 2) z.2) (Icc a k ×ˢ univ) := hh
     rw [he] at hh'
@@ -234,8 +235,8 @@ private theorem eventually_regularizedCost_le_at_closed_larger_clock
       first last hle T B 0 w hzero hfloorw x q L (ε / 3) (by positivity) hL.le
     have hconst (s : ℝ) :
         H.stageRegularizedLagrangian first T (fun _ => q) s = V (s, q) := by
-      have hv : lVelocity (I := ThreeModel) (fun _ : ℝ => q) s = 0 := by
-        simp only [lVelocity, mfderiv_const]
+      have hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun _ : ℝ => q) s = 0 := by
+        simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
         rfl
       simp only [stageRegularizedLagrangian, hv, map_zero, mul_zero, zero_add, V]
     have hcont : ContinuousOn (fun s : ℝ => V (s, q)) (Icc w k) :=
@@ -291,7 +292,7 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
     riemannianEDistOf (H.stageMetric first (T - z.1.val ^ 2)) O z.2
   let shift : X → ℝ := fun z => A * (1 - 2 * z.1.val ^ 2 / r ^ 2)
   let arg : X → ℝ := fun z => (dist z).toReal / r - shift z
-  let phi := DifferentialGeometry.Analysis.SingularBarrier.value
+  let phi := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
   let W : X → WithTop ℝ := fun z =>
     H.physicalWeightedCost first last hle T B r A z.1.val x O z.2
   let κ : ℝ := r - (2 * Bsharp / 3) * k ^ 3
@@ -300,13 +301,13 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
   have hdist : Continuous dist := by
     have hapos := hclock a ⟨le_rfl, hak⟩
     obtain ⟨G, hG⟩ := H.exists_stage_incomingSlab_metric first (hapos.1.trans_lt hapos.2)
-    let J := (RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt).carrier
-    have hcont := metricTensor_cont_restrict_of_metricFamilySmoothOn
+    let J := (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt).carrier
+    have hcont := DifferentialGeometry.Geometry.Metric.Family.metricTensor_cont_restrict_of_metricFamilySmoothOn
       G.flow.metric G.equation.smoothMetric (Subset.refl J)
     have hJ : J.OrdConnected := by
       change (Ico (H.time first) (H.stageEndTime first)).OrdConnected
       exact ordConnected_Ico
-    have hd := Geometry.Riemannian.continuousOn_riemannianEDistOf
+    have hd := DifferentialGeometry.Geometry.Comparison.continuousOn_riemannianEDistOf
       G.flow.metric hJ hcont (fun _ _ => RiemannianMetricComplete.of_compact _) O
     have hm : Continuous (fun z : X => (T - z.1.val ^ 2, z.2)) :=
       (continuous_const.sub ((continuous_subtype_val.comp continuous_fst).pow 2)).prodMk
@@ -427,14 +428,14 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
       | top => simp only [WithTop.map_top]; exact le_top
       | coe L =>
         have hZ := hshifted z L hL
-        have hp := DifferentialGeometry.Analysis.SingularBarrier.pos (hargInside z hz)
+        have hp := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos (hargInside z hz)
         rw [WithTop.map_coe]
         exact WithTop.coe_le_coe.mpr (mul_nonneg hp.le (hρ.le.trans hZ))
     · simp only [W, physicalWeightedCost, dist, shift, ite_eq_right hz]
       exact le_top
   have hcompact (bound : ℝ) : IsCompact {z : X | W z ≤ (bound : WithTop ℝ)} := by
     obtain ⟨θ, hθ, hphiθ⟩ : ∃ θ : ℝ, θ < 1 / 10 ∧ bound / (2 * a * κ) < phi θ := by
-      have he := (DifferentialGeometry.Analysis.SingularBarrier.tendsto_at_pole.eventually
+      have he := (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.tendsto_at_pole.eventually
         (eventually_gt_atTop (bound / (2 * a * κ)))).and self_mem_nhdsWithin
       obtain ⟨θ, hp, hθ⟩ := he.exists
       exact ⟨θ, hθ, hp⟩
@@ -462,9 +463,9 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
       have hZ := hshifted z L hL.symm
       have hargθ : arg z < θ := by
         by_contra hnot
-        have hp := DifferentialGeometry.Analysis.SingularBarrier.monotoneOn hθ harg
+        have hp := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.monotoneOn hθ harg
           (le_of_not_gt hnot)
-        have hp0 := DifferentialGeometry.Analysis.SingularBarrier.pos harg
+        have hp0 := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos harg
         have hlow := mul_le_mul_of_nonneg_left hZ hp0.le
         have hmul := mul_le_mul_of_nonneg_right hp hρ.le
         have hstrict := (div_lt_iff₀ hρ).mp hphiθ
@@ -497,7 +498,7 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
           (ne_top_of_le_ne_top ENNReal.ofReal_ne_top z.property.2))
         (hdist.comp continuous_subtype_val).continuousAt
     have hKphi : Continuous (fun z : K => phi (arg z.val)) :=
-      DifferentialGeometry.Analysis.SingularBarrier.contDiffOn.continuousOn.comp_continuous
+      DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.contDiffOn.continuousOn.comp_continuous
         ((hKdist.div_const r).sub (hshift.comp continuous_subtype_val))
         (fun z => (hKarg z).trans_lt hθ)
     have hKtime : Continuous (fun z : K => z.val.1.val) := htime.comp continuous_subtype_val
@@ -508,7 +509,7 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
         (fun z : K => phi (arg z.val) * (2 * r * z.val.1.val))
         (hKphi.mul (continuous_const.mul hKtime))
         (hKphi.mul (continuous_const.mul hKtime))
-        (fun z => mul_pos (DifferentialGeometry.Analysis.SingularBarrier.pos
+        (fun z => mul_pos (DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos
           ((hKarg z).trans_lt hθ)) (mul_pos (by norm_num) (ha.trans_le z.val.1.property.1)))
       convert hh using 1
       funext z
@@ -553,17 +554,17 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
     simpa only [W] using hle
 
 theorem exists_closed_event_traced_weighted_minimum_of_preceding_stage_bound
-    (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-    (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
+    (H : ObservedHistory.{u}) (parameters : Surgery.Topology.CutoffParameters)
+    (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters)
     (a₀ : ℝ) (ha₀ : 0 < a₀)
-    (hfixed : ∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
+    (hfixed : ∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y)
     (hscalar : ∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y)
     (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier)
     (r A D a k : ℝ) (hr : 0 < r) (ha : 0 < a) (hak : a < k)
     (hhalf : k ^ 2 ≤ r ^ 2 / 2) (hT : 2 * r ^ 2 < t.val)
     (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ 2)
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
     (i : Fin H.eventCount) (hl : i.succ ≤ H.activeStage t)
     (hevent : t.val - k ^ 2 = H.time i.succ)
@@ -746,12 +747,12 @@ theorem exists_closed_event_traced_weighted_minimum_of_preceding_stage_bound
     apply (div_lt_iff₀ hr).mpr
     nlinarith only [hd]
   have hmpos : 0 < m := by
-    have hp := DifferentialGeometry.Analysis.SingularBarrier.pos harg
+    have hp := DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.pos harg
     have hfactor : 0 < 2 * k * L + 2 * r * k := by
       have hh := mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hk)
         ((by positivity : 0 < r / 4).trans_le (hmargin L hL))
       nlinarith only [hh]
-    have heq : DifferentialGeometry.Analysis.SingularBarrier.value
+    have heq : DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier.value
         ((riemannianEDistOf (H.stageMetric first (T - k ^ 2)) O q).toReal / r -
           A * (1 - 2 * k ^ 2 / r ^ 2)) * (2 * k * L + 2 * r * k) = m := by
       apply WithTop.coe_injective
@@ -760,7 +761,7 @@ theorem exists_closed_event_traced_weighted_minimum_of_preceding_stage_bound
   exact ⟨hseedFirst, q, L, m, (hMstage k ⟨hak.le, le_rfl⟩).trans hm.symm,
     hWm, hqmin, hL, hinside, hmargin L hL, hmpos, hmupper, hmbudget, hLbound, hLstrict⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 
 end ClosedEventWeightedMinimumPortSource

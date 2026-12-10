@@ -7,7 +7,7 @@ public section
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 
 set_option autoImplicit false
 
@@ -149,14 +149,13 @@ end DifferentialGeometry.RicciFlow.LongTime
 end
 end
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
@@ -176,9 +175,9 @@ theorem ckErr_comp_bridge (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
       Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
     {δ ε : ℝ} {p : ℕ}
     (habs : ∀ A gHat gBase : SmoothRiemannianMetric (𝓡 3) U,
-      (∀ x : U, ∀ q : ℕ, q ≤ p → metricDerivNorm (I := 𝓡 3) q gHat gBase gBase x ≤ δ) →
-      (∀ x : U, ∀ q : ℕ, q ≤ p → metricDerivNorm (I := 𝓡 3) q A gHat gHat x ≤ δ) →
-      ∀ x : U, ∀ q : ℕ, q ≤ p → metricDerivNorm (I := 𝓡 3) q A gBase gBase x ≤ ε)
+      (∀ x : U, ∀ q : ℕ, q ≤ p → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) q gHat gBase gBase x ≤ δ) →
+      (∀ x : U, ∀ q : ℕ, q ≤ p → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) q A gHat gHat x ≤ δ) →
+      ∀ x : U, ∀ q : ℕ, q ≤ p → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) q A gBase gBase x ≤ ε)
     (hE : ∀ q : ℕ, q ≤ p → ∀ x ∈ (U : Set H.Carrier),
       Geometry.Hyperbolic.ckErr H H.metric 1 (Φ : H.Carrier → H.Carrier) q x ≤ δ)
     (hF : ∀ q : ℕ, q ≤ p → ∀ y ∈ (Φ : H.Carrier → H.Carrier) '' (U : Set H.Carrier),
@@ -190,7 +189,7 @@ theorem ckErr_comp_bridge (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hFe := contMDiffOn_comp_partial H Φ U hU f hf
   have hinjFe := mfderiv_inj_comp_partial H Φ U hU hΦ f hf hinj
   have h1 : ∀ y : U, ∀ r : ℕ, r ≤ p →
-      metricDerivNorm (I := 𝓡 3) r
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) r
         (localPullbackMetric Φ U hU (partialImage Φ U hU)
           (subset_partialImage H Φ U hU) (H.metric.restrictOpen (partialImage Φ U hU)))
         (H.metric.restrictOpen U) (H.metric.restrictOpen U) y ≤ δ := by
@@ -200,7 +199,7 @@ theorem ckErr_comp_bridge (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
         r y]
     exact hE r hr y y.2
   have h2 : ∀ y : U, ∀ r : ℕ, r ≤ p →
-      metricDerivNorm (I := 𝓡 3) r
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓡 3) r
         (localPullbackMetric Φ U hU (partialImage Φ U hU)
           (subset_partialImage H Φ U hU)
           (pullbackRestrict H (scaleMetric (I := 𝓡 3) c hc g') f (partialImage Φ U hU)

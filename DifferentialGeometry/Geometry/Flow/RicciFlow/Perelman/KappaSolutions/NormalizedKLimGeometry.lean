@@ -6,14 +6,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -23,26 +22,26 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-local instance normalizedKLimTopology {D : RealTimeInterval}
+local instance normalizedKLimTopology {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-local instance normalizedKLimCharted {D : RealTimeInterval}
+local instance normalizedKLimCharted {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-local instance normalizedKLimSmooth {D : RealTimeInterval}
+local instance normalizedKLimSmooth {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-local instance normalizedKLimC1 {D : RealTimeInterval}
+local instance normalizedKLimC1 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance normalizedKLimT2 {D : RealTimeInterval}
+private local instance normalizedKLimT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
-private local instance normalizedKLimSigma {D : RealTimeInterval}
+private local instance normalizedKLimSigma {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance normalizedKLimTangentT2 {D : RealTimeInterval}
+private local instance normalizedKLimTangentT2 {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem normalizedKLim_edist_triangle {D : RealTimeInterval}
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+private theorem normalizedKLim_edist_triangle {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D)
     (g : SmoothRiemannianMetric I F.M) (x y z : F.M) :
     riemannianEDistOf (I := I) g x z ≤
@@ -52,7 +51,7 @@ private theorem normalizedKLim_edist_triangle {D : RealTimeInterval}
     Manifold.riemannianEDist I x y + Manifold.riemannianEDist I y z
   exact Manifold.riemannianEDist_triangle (I := I) (x := x) (y := y) (z := z)
 
-theorem klim_buffered_ball_subset {D : RealTimeInterval}
+theorem klim_buffered_ball_subset {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) {kappa : ℝ}
     (hK : KLim kappa F) {s A rho : ℝ} (hs : s ≤ 0)
     (hA : 0 ≤ A) (hrho : 0 ≤ rho) (x y z : F.M)
@@ -73,7 +72,7 @@ variable [I.Boundaryless]
 theorem exists_normalized_klim_local_curvature_constants
     (hdim : Module.finrank ℝ E = 3) (kappa : ℝ) :
     ∃ C : ℝ → ℝ, (∀ A, 0 < C A) ∧
-      ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ A : ℝ, ∀ y : F.M,
           riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤
@@ -92,7 +91,7 @@ theorem exists_normalized_klim_local_curvature_constants
 theorem exists_normalized_klim_buffered_curvature_constants
     (hdim : Module.finrank ℝ E = 3) (kappa : ℝ) :
     ∃ C : ℝ → ℝ, (∀ A, 0 < C A) ∧
-      ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ A : ℝ, 0 ≤ A → ∀ t : ℝ, t ≤ 0 → ∀ y z : F.M,
           riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤
@@ -111,9 +110,9 @@ theorem exists_normalized_klim_buffered_curvature_constants
 theorem exists_normalized_klim_base_injectivity [NeZero (Module.finrank ℝ E)]
     (hdim : Module.finrank ℝ E = 3) (kappa : ℝ) (hkappa : 0 < kappa) :
     ∃ iota : ℝ, 0 < iota ∧
-      ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
+      ∀ (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
-          HasInjRadiusAt (I := I) (F.atTime (I := I) 0) F.basepoint iota := by
+          DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (F.atTime (I := I) 0) F.basepoint iota := by
   classical
   obtain ⟨C, hC, hbound⟩ :=
     exists_normalized_bounded_distance_scalar_constant (I := I) hdim kappa 1

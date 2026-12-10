@@ -27,7 +27,7 @@ structure EdgeLayer (W : CompactCarrier.{u}) where
   edgeCircleCount : ℕ
   edgeCircle : Fin edgeCircleCount → EdgeCirclePiece W
 
-structure PortLayer (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) (V : VertexLayer W)
+structure PortLayer (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) (V : VertexLayer W)
     where
   external_exhausted : W.model.boundary W.Carrier = E.image
   externalOwner : Fin n → Fin V.vertexCount
@@ -84,7 +84,7 @@ structure SeamLayer (W : CompactCarrier.{u}) (V : VertexLayer W) (circ : CircleR
   sphere_torus_seam_disjoint : ∀ c d,
     Disjoint (sphereSeam c).collar.target (torusSeam d).collar.target
 
-structure FaceLayer (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) (V : VertexLayer W)
+structure FaceLayer (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) (V : VertexLayer W)
     {circ : CircleRegion W} (S : SeamLayer W V circ) (O : PortLayer W E V) where
   faceCount : ℕ
   face : Fin faceCount → Set W.Carrier
@@ -122,7 +122,7 @@ structure RimChartLayer (W : CompactCarrier.{u}) (H : EdgeLayer W) (circ : Circl
   rim_disjoint : ∀ h b h' b', (h, b) ≠ (h', b') →
     Disjoint (rimChart h b).target (rimChart h' b').target
 
-structure HandleEndLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n}
+structure HandleEndLayer (W : CompactCarrier.{u}) {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (V : VertexLayer W) (H : EdgeLayer W) {circ : CircleRegion W} {S : SeamLayer W V circ}
     {O : PortLayer W E V} (F : FaceLayer W E V S O) where
   handleEnd : Fin H.handleCount → Bool → Fin V.vertexCount
@@ -133,7 +133,7 @@ structure HandleEndLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W 
   endDisk_disjoint : ∀ h b h' b', (h, b) ≠ (h', b') →
     Disjoint ((H.handle h).endDisk b) ((H.handle h').endDisk b')
 
-structure ArcLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n} {V : VertexLayer W}
+structure ArcLayer (W : CompactCarrier.{u}) {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {V : VertexLayer W}
     (H : EdgeLayer W) (circ : CircleRegion W) {S : SeamLayer W V circ} {O : PortLayer W E V}
     (F : FaceLayer W E V S O) (HE : HandleEndLayer W V H F) (K : RimChartLayer W H circ) where
   arcFaceCount : ℕ
@@ -188,7 +188,7 @@ structure ArcLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n} {V 
   arcBase_end : ∀ j e, arcBase j (iccEnd e) =
     circ.cornerChart (K.handleCorner (arcEnd j e).1 (arcEnd j e).2) (0, 0)
 
-structure RimRegionLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W n}
+structure RimRegionLayer (W : CompactCarrier.{u}) {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (V : VertexLayer W) (H : EdgeLayer W) (circ : CircleRegion W) {S : SeamLayer W V circ}
     {O : PortLayer W E V} {F : FaceLayer W E V S O} (HE : HandleEndLayer W V H F)
     (K : RimChartLayer W H circ) : Prop where
@@ -199,7 +199,7 @@ structure RimRegionLayer (W : CompactCarrier.{u}) {n : ℕ} {E : BoundaryTori W 
   rim_region : ∀ h b {p}, p ∈ (K.rimChart h b).source →
     (K.rimChart h b p ∈ circ.region ↔ (0 ≤ p.2.1 ∧ 0 ≤ p.2.2))
 
-structure ProtectionLayer (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n)
+structure ProtectionLayer (W : CompactCarrier.{u}) {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     {V : VertexLayer W} (H : EdgeLayer W) (circ : CircleRegion W) (S : SeamLayer W V circ)
     (K : RimChartLayer W H circ) : Prop where
   external_region_disjoint : ∀ i, Disjoint (E.collar i).target circ.region
@@ -218,7 +218,7 @@ structure ProtectionLayer (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W
   sphereSeam_handle_disjoint : ∀ c h,
     Disjoint (S.sphereSeam c).collar.target (range (H.handle h).map)
 
-@[expose] def ofLayers {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (V : VertexLayer W)
+@[expose] def ofLayers {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (V : VertexLayer W)
     (H : EdgeLayer W) (circ : CircleRegion W) (O : PortLayer W E V) (S : SeamLayer W V circ)
     (F : FaceLayer W E V S O) (HE : HandleEndLayer W V H F) (K : RimChartLayer W H circ)
     (A : ArcLayer W H circ F HE K) (Cv : CoverLayer W V H circ) (Vt : VerticalLayer W H circ)

@@ -11,7 +11,6 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -62,7 +61,7 @@ private theorem barrier_hasDerivWithinAt
 theorem scalarLowerBarrier_le_of_parabolic_supersolution
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T n c0 : ℝ) (hT : 0 < T)
     (hn : n ≠ 0)
     (X : ℝ → (x : M) → TangentSpace I x)

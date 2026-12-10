@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.UniformConvergence
 public section
 
 set_option autoImplicit false
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 open Analysis Filter _root_.Topology
 open scoped ContDiff
 variable {E F G : Type*}
@@ -283,7 +283,7 @@ theorem mapCPConvergenceOn_comp_of_eventually_contDiffOn
   have hMi : M ≤ i - N := by omega
   simpa only [Nat.sub_add_cancel hNi] using hM (i - N) hMi r hr x hx
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 section ChartTransition
 
@@ -295,7 +295,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem mapCPConvergenceOn_chart_inverse_comp_of_transition_convergence
     {E F : Type*}
@@ -463,7 +463,7 @@ theorem mapCPConvergenceOn_chart_inverse_comp_of_source_chart_convergence
     change (Φ i).symm (F i (σ x)) = (Φ i).symm (F i (ψ (ψ.symm (σ x))))
     rw [hψinv (σ x) hx.2.2]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 end
 
 end ChartTransition
@@ -475,8 +475,8 @@ section
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 open Filter _root_.Topology
 
 variable {E F : Type*}
@@ -554,8 +554,8 @@ theorem exists_finite_smooth_inverse_limit_subsequence_on
     exact comp_eq_id_of_mapCInfConvergenceOnCompacts_on (hU i) hFconv
       (hΦspec i).2.continuousOn hRconv (fun k y' hy' => hRight i (ψ k) y' hy') hy hyU
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 

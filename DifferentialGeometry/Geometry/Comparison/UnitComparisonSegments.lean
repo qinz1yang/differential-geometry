@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -123,4 +123,4 @@ theorem isOpen_segment_image_of_unit_comparison_and_dimH_le_one
     rw [hempty, image_empty]
     exact isOpen_empty
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

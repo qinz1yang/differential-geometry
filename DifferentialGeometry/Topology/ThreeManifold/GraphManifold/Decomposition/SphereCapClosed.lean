@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -116,13 +116,13 @@ theorem capClosedOriented (hn : B.torusCount = 0) :
   let := capClosedSmooth B hn
   let F := (capClosedIdentity B hn).symm
   let so := Manifold.smoothOrientationOfManifoldOrientation (𝓡∂ 3)
-    (ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡∂ 3)
+    (ThreeManifold.ConnectedSum.reindexManifoldOrientation (𝓡∂ 3)
       (finCongr B.sphereCapQuotientOrientation.dimension_eq.symm)
       B.sphereCapQuotientOrientation)
   let pb := Manifold.pullbackSmoothOrientation (𝓡 3) (𝓡∂ 3) F F.contMDiff
     (fun x => (F.mfderivToContinuousLinearEquiv (by simp) x).bijective) so
   let O := Classical.choose (Manifold.exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 3) pb)
-  let O3 := ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3)
+  let O3 := ThreeManifold.ConnectedSum.reindexManifoldOrientation (𝓡 3)
     (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)) O
   refine ⟨O3, ?_⟩
   apply Manifold.Diffeomorph.preservesOrientation_of_pullbackSmoothOrientation F F.contMDiff

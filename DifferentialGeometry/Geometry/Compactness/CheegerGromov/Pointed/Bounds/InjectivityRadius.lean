@@ -14,13 +14,13 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+namespace Bounds
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 
-open Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.InjectivityRadius
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -29,9 +29,9 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-noncomputable def PointedRiemannianManifold.intrinsicInjRadius
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+noncomputable def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.intrinsicInjRadius
     (X : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (hcomplete : MetricComplete (I := I) X)
     (x : X.M) : ENNReal := by
@@ -55,9 +55,9 @@ noncomputable def PointedRiemannianManifold.intrinsicInjRadius
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (X.metric.inner y w w)) := by
     intro y w
     with_unfolding_all
-      exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) X.metric y w
-  exact Geometry.Riemannian.NormalCoordinates.intrinsicInjRadius
+  exact DifferentialGeometry.Geometry.Comparison.InjectivityRadius.intrinsicInjRadius
     (I := I) X.metric hEnorm x
 
 def HasInjRadiusAt
@@ -90,14 +90,14 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem hasInjRadiusAt_of_expMap_injOn
     (X : PointedRiemannianManifold.{u, uE, uH} (I := I)) (p : X.M)
     {rho : ℝ} (hpos : 0 < rho)
     (hinj : Set.InjOn (fun v : TangentSpace I p =>
-      DifferentialGeometry.Geometry.Riemannian.Exponential.expMap (I := I) X.metric p v)
+      DifferentialGeometry.Geometry.Exponential.expMap (I := I) X.metric p v)
       {v | Real.sqrt (X.metric.inner p v v) < rho}) :
     HasInjRadiusAt X p rho := by
   refine ⟨hpos, fun hcomplete => ?_⟩
@@ -113,21 +113,21 @@ theorem hasInjRadiusAt_of_expMap_injOn
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (X.metric.inner y w w)) := by
     intro y w
     with_unfolding_all
-      exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) X.metric y w
   change ENNReal.ofReal rho ≤ intrinsicInjRadius X.metric hEnorm p
   apply le_intrInjRadius
-  change Set.InjOn (intrinsicFramedExp X.metric hEnorm p) (Metric.eball 0 (ENNReal.ofReal rho))
+  change Set.InjOn (Exponential.Intrinsic.Framed.Coordinates.intrinsicFramedExp X.metric hEnorm p) (Metric.eball 0 (ENNReal.ofReal rho))
   rw [Metric.eball_ofReal]
   intro v hv w hw heq
-  apply (normalFrame X.metric p).injective
+  apply (Exponential.NormalCoordinates.normalFrame X.metric p).injective
   apply hinj
-  · simp only [Set.mem_ofPred_eq, normalFrame_sqrt]
+  · simp only [Set.mem_ofPred_eq, Exponential.NormalCoordinates.normalFrame_sqrt]
     simpa only [Metric.mem_ball, dist_zero_right] using hv
-  · simp only [Set.mem_ofPred_eq, normalFrame_sqrt]
+  · simp only [Set.mem_ofPred_eq, Exponential.NormalCoordinates.normalFrame_sqrt]
     simpa only [Metric.mem_ball, dist_zero_right] using hw
-  · simpa only [intrinsicFrame_apply,
-      ← Geometry.Riemannian.Exponential.expMap_eq_expMapIntrinsic (I := I) X.metric hEnorm p]
+  · simpa only [Exponential.Intrinsic.Framed.intrinsicFrame_apply,
+      ← DifferentialGeometry.Geometry.Exponential.Intrinsic.expMap_eq_expMapIntrinsic (I := I) X.metric hEnorm p]
       using heq
 
 end
@@ -140,8 +140,8 @@ theorem HasInjRadiusAt.le_intr
     ENNReal.ofReal rho ≤ X.intrinsicInjRadius (I := I) hcomplete x :=
   h.2 hcomplete
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem HasInjRadiusAt.injOn_ball
     {X : PointedRiemannianManifold.{u, uE, uH} (I := I)} {x : X.M}
@@ -167,9 +167,9 @@ theorem HasInjRadiusAt.injOn_ball
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (X.metric.inner y w w)) := by
       intro y w
       with_unfolding_all
-        exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) X.metric y w
-    Set.InjOn (intrinsicFramedExp (I := I) X.metric hEnorm x)
+    Set.InjOn (Exponential.Intrinsic.Framed.Coordinates.intrinsicFramedExp (I := I) X.metric hEnorm x)
       (Metric.ball (0 : E) r) := by
   let _ : TopologicalSpace X.M := X.topology
   let _ : ChartedSpace H X.M := X.charted
@@ -191,7 +191,7 @@ theorem HasInjRadiusAt.injOn_ball
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (X.metric.inner y w w)) := by
     intro y w
     with_unfolding_all
-      exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) X.metric y w
   apply intrinsicInjOn_ball (I := I) X.metric hEnorm x
   exact ((ENNReal.ofReal_lt_ofReal_iff h.1).2 hr).trans_le <| by
@@ -228,5 +228,5 @@ def subseq {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 end BaseInjBound
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end Bounds
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

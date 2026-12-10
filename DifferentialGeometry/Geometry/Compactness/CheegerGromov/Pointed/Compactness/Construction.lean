@@ -18,8 +18,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -34,39 +34,39 @@ def HasLimitReferenceMetric
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
-    {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
-    (C : PointedRiemannianConverges (I := I) X L subseq Phi) : Prop :=
+    {Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
+    (C : Convergence.PointedRiemannianConverges (I := I) X L subseq Phi) : Prop :=
   forall k : Nat,
     let D := C.metrics.domain k
-    letI : TopologicalSpace (MetricSourceDomain (I := I) Phi k) := D.topology
-    letI : ChartedSpace H (MetricSourceDomain (I := I) Phi k) := D.charted
-    letI : IsManifold I ∞ (MetricSourceDomain (I := I) Phi k) := D.smooth
+    letI : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Phi k) := D.topology
+    letI : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Phi k) := D.charted
+    letI : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Phi k) := D.smooth
     D.referenceMetric = D.limitMetric
 
 def HasUniformPullbackMetricBounds
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
-    {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
-    (C : PointedRiemannianConverges (I := I) X L subseq Phi) : Prop :=
+    {Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
+    (C : Convergence.PointedRiemannianConverges (I := I) X L subseq Phi) : Prop :=
   (exists Crel : Real, 1 <= Crel ∧
     forall k : Nat,
       let D := C.metrics.domain k
-      letI : TopologicalSpace (MetricSourceDomain (I := I) Phi k) := D.topology
-      letI : ChartedSpace H (MetricSourceDomain (I := I) Phi k) := D.charted
-      letI : IsManifold I ∞ (MetricSourceDomain (I := I) Phi k) := D.smooth
-      MetricUniformEquivalentOn (I := I)
-        (Set.univ : Set (MetricSourceDomain (I := I) Phi k))
+      letI : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Phi k) := D.topology
+      letI : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Phi k) := D.charted
+      letI : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Phi k) := D.smooth
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I)
+        (Set.univ : Set (Convergence.MetricSourceDomain (I := I) Phi k))
         D.limitMetric D.pullbackMetric Crel) ∧
   (forall q : Nat, exists Cq : Real, 0 <= Cq ∧
-    forall (k : Nat) (x : MetricSourceDomain (I := I) Phi k),
+    forall (k : Nat) (x : Convergence.MetricSourceDomain (I := I) Phi k),
       let D := C.metrics.domain k
-      letI : TopologicalSpace (MetricSourceDomain (I := I) Phi k) := D.topology
-      letI : ChartedSpace H (MetricSourceDomain (I := I) Phi k) := D.charted
-      letI : T2Space (MetricSourceDomain (I := I) Phi k) := D.t2
-      letI : IsManifold I ∞ (MetricSourceDomain (I := I) Phi k) := D.smooth
-      letI : SigmaCompactSpace (MetricSourceDomain (I := I) Phi k) := D.sigmaCompact
-      metricCovDerivNorm (I := I) q D.pullbackMetric D.limitMetric x <= Cq)
+      letI : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Phi k) := D.topology
+      letI : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Phi k) := D.charted
+      letI : T2Space (Convergence.MetricSourceDomain (I := I) Phi k) := D.t2
+      letI : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Phi k) := D.smooth
+      letI : SigmaCompactSpace (Convergence.MetricSourceDomain (I := I) Phi k) := D.sigmaCompact
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q D.pullbackMetric D.limitMetric x <= Cq)
 
 structure ConvergentMetricChain
     {M : ℕ → Type u} [∀ j, MetricSpace (M j)] [∀ j, ChartedSpace H (M j)]
@@ -76,36 +76,36 @@ structure ConvergentMetricChain
     (g : ∀ j, SmoothRiemannianMetric I (M j)) where
   start : ℕ
   one_le_start : 1 ≤ start
-  zeroOrderApproximation : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+  zeroOrderApproximation : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
     (Metric.closedBall (b (start + n)) ((2 : ℝ) ^ (start + n))) (1 / 2) 0
-    (chainComp (I := I) (Mf := M) Ψ (start + n) k)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (start + n) k)
     (g (start + n)) (g ((start + n) + k))
   sourceCoverage : ∀ n k,
-    (ballOpen b (fun s => (2 : ℝ) ^ s) (start + n) : Set (M (start + n))) ⊆
-      (chainComp (I := I) (Mf := M) Ψ (start + n) k).source
+    (CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (start + n) : Set (M (start + n))) ⊆
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (start + n) k).source
   successorCoverage : ∀ n,
-    (chainComp (I := I) (Mf := M) Ψ (start + n) 1 :
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (start + n) 1 :
       M (start + n) → M (start + (n + 1))) ''
-        (ballOpen b (fun s => (2 : ℝ) ^ s) (start + n) : Set (M (start + n))) ⊆
-      (ballOpen b (fun s => (2 : ℝ) ^ s) (start + (n + 1)) :
+        (CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (start + n) : Set (M (start + n))) ⊆
+      (CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (start + (n + 1)) :
         Set (M (start + (n + 1))))
   limitMetric : ∀ n, SmoothRiemannianMetric I
-    (ballOpen b (fun s => (2 : ℝ) ^ s) (start + n))
+    (CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (start + n))
   derivativesConverge : ∀ ε : ℝ, 0 < ε → ∀ p : ℕ, ∃ n₀ : ℕ,
     ∀ n : ℕ, n₀ ≤ n →
       ∀ l q : ℕ, q ≤ p →
-        ∀ x : ballOpen b (fun s => (2 : ℝ) ^ s) (start + n),
-          metricDerivNorm (I := I) q
-            (chainPullbackSeq (I := I) Ψ g
-              (ballOpen b (fun s => (2 : ℝ) ^ s) (start + n)) (sourceCoverage n) l)
+        ∀ x : CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (start + n),
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
+            (CheegerGromov.Limit.Metric.BallSystem.chainPullbackSeq (I := I) Ψ g
+              (CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (start + n)) (sourceCoverage n) l)
             (limitMetric n) (limitMetric n) x ≤ ε
   successorIsometry : ∀ n,
-    let F : ballOpen b (fun s => (2 : ℝ) ^ s) (start + n) →
-        ballOpen b (fun s => (2 : ℝ) ^ s) (start + (n + 1)) :=
-      PartialDiffeomorph.opensMap
-        (chainComp (I := I) (Mf := M) Ψ (start + n) 1)
+    let F : CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (start + n) →
+        CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (start + (n + 1)) :=
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (start + n) 1)
           (successorCoverage n)
-    ∀ (x : ballOpen b (fun s => (2 : ℝ) ^ s) (start + n))
+    ∀ (x : CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (start + n))
       (v w : TangentSpace I x),
       (limitMetric n).inner x v w =
         (limitMetric (n + 1)).inner (F x)
@@ -121,35 +121,35 @@ theorem ConvergentMetricChain.tail_metric_derivatives_converge
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     (D : ConvergentMetricChain (I := I) b Ψ g) :
     ∀ ε : ℝ, 0 < ε → ∀ p : ℕ, ∃ n₀ : ℕ,
-      ∀ n, n₀ ≤ n → ∀ q, q ≤ p → ∀ x : tailBallOpen b D.start n,
-        metricDerivNorm (I := I) q
-          ((g (D.start + n)).restrictOpen (I := I) (tailBallOpen b D.start n))
-          (tailMetric (I := I) b D.start D.limitMetric n)
-          (tailMetric (I := I) b D.start D.limitMetric n) x ≤ ε := by
+      ∀ n, n₀ ≤ n → ∀ q, q ≤ p → ∀ x : CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n,
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
+          ((g (D.start + n)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n))
+          (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n)
+          (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n) x ≤ ε := by
   intro ε hε p
   obtain ⟨n₀, hn₀⟩ := D.derivativesConverge ε hε p
   refine ⟨n₀, fun n hn q hqp x => ?_⟩
-  let U := ballOpen b (fun s => (2 : ℝ) ^ s) (D.start + n)
-  let V := tailBallOpen b D.start n
+  let U := CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (D.start + n)
+  let V := CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
   let inc : V → U := TopologicalSpace.Opens.inclusion
-    (tail_ball_le_large b D.start n)
+    (CheegerGromov.Limit.Metric.BallSystem.tail_ball_le_large b D.start n)
   have hbig := hn₀ n hn 0 q hqp (inc x)
-  rw [chain_pullback_zero (I := I) Ψ g U (D.sourceCoverage n)] at hbig
+  rw [CheegerGromov.Limit.Metric.BallSystem.chain_pullback_zero (I := I) Ψ g U (D.sourceCoverage n)] at hbig
   calc
-    metricDerivNorm (I := I) q
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
         ((g (D.start + n)).restrictOpen (I := I) V)
-        (tailMetric (I := I) b D.start D.limitMetric n)
-        (tailMetric (I := I) b D.start D.limitMetric n) x =
-      metricDerivNorm (I := I) q
+        (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n)
+        (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n) x =
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
         ((g (D.start + n)).restrictOpen (I := I) U)
         (D.limitMetric n) (D.limitMetric n) (inc x) := by
-          simpa only [U, V, inc, tailMetric,
+          simpa only [U, V, inc, CheegerGromov.Limit.Metric.BallSystem.tailMetric,
             SmoothRiemannianMetric.restrictOpen_flat] using
-            metricDerivNorm_flat (I := I) (tail_ball_le_large b D.start n)
+            DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.metricDerivNorm_flat (I := I) (CheegerGromov.Limit.Metric.BallSystem.tail_ball_le_large b D.start n)
               ((g (D.start + n)).restrictOpen (I := I) U)
               (D.limitMetric n) (D.limitMetric n) q x
     _ ≤ ε := hbig
@@ -157,7 +157,7 @@ theorem ConvergentMetricChain.tail_metric_derivatives_converge
 def tailCollar
     {M : ℕ → Type u} [∀ j, MetricSpace (M j)]
     (b : ∀ j, M j) (j₀ n : ℕ) :
-    Set (ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + n)) :=
+    Set (CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + n)) :=
   {x | dist (x : M (j₀ + n)) (b (j₀ + n)) ≤ (2 : ℝ) ^ n}
 
 private theorem tailCollar_compact
@@ -186,8 +186,8 @@ private theorem tailCollar_compact
 
 private theorem tailBall_mem
     {M : ℕ → Type u} [∀ j, MetricSpace (M j)]
-    (b : ∀ j, M j) (j₀ n : ℕ) (x : tailBallOpen b j₀ n) :
-    TopologicalSpace.Opens.inclusion (tail_ball_le_large b j₀ n) x ∈
+    (b : ∀ j, M j) (j₀ n : ℕ) (x : CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) :
+    TopologicalSpace.Opens.inclusion (CheegerGromov.Limit.Metric.BallSystem.tail_ball_le_large b j₀ n) x ∈
       tailCollar b j₀ n := by
   change dist (x : M (j₀ + n)) (b (j₀ + n)) ≤ (2 : ℝ) ^ n
   exact x.2.le
@@ -200,26 +200,26 @@ def HasUniformMetricChainBounds
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     (D : ConvergentMetricChain (I := I) b Ψ g) : Prop :=
   (∃ Crel : ℝ, 1 ≤ Crel ∧ ∀ n : ℕ,
-    MetricUniformEquivalentOn (I := I)
-      (Set.univ : Set (tailBallOpen b D.start n))
-      (tailMetric (I := I) b D.start D.limitMetric n)
-      ((g (D.start + n)).restrictOpen (I := I) (tailBallOpen b D.start n)) Crel) ∧
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I)
+      (Set.univ : Set (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n))
+      (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n)
+      ((g (D.start + n)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n)) Crel) ∧
   (∀ q : ℕ, ∃ Cq : ℝ, 0 ≤ Cq ∧
-    ∀ (n : ℕ) (x : tailBallOpen b D.start n),
-      metricCovDerivNorm (I := I) q
-        ((g (D.start + n)).restrictOpen (I := I) (tailBallOpen b D.start n))
-        (tailMetric (I := I) b D.start D.limitMetric n) x ≤ Cq)
+    ∀ (n : ℕ) (x : CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n),
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+        ((g (D.start + n)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n))
+        (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n) x ≤ Cq)
 
 omit [I.Boundaryless] in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem alignedProper
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)} (k : ℕ)
-    (P : ProperMetricOn (I := I) (X.obj k)) :
+    (P : CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-    letI : MetricSpace (X.obj k).M := ProperMetricOn.alignedMetricSpace (X.obj k) P
+    letI : MetricSpace (X.obj k).M := CheegerGromov.Pointed.Metric.ProperMetricOn.alignedMetricSpace (X.obj k) P
     ProperSpace (X.obj k).M := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
-  let : MetricSpace (X.obj k).M := ProperMetricOn.alignedMetricSpace (X.obj k) P
+  let : MetricSpace (X.obj k).M := CheegerGromov.Pointed.Metric.ProperMetricOn.alignedMetricSpace (X.obj k) P
   constructor
   intro x r
   have hcompact :
@@ -230,21 +230,21 @@ theorem alignedProper
     let : MetricSpace (X.obj k).M := P.ms
     let : ProperSpace (X.obj k).M := P.proper
     exact isCompact_closedBall x r
-  rw [ProperMetricOn.top_eq (X.obj k) P] at hcompact
+  rw [CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq (X.obj k) P] at hcompact
   exact hcompact
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def tailMemberMaps
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k)) (σ : ℕ → ℕ) :
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (σ : ℕ → ℕ) :
     letI : ∀ j, TopologicalSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).topology
     letI : ∀ j, ChartedSpace H (X.obj (σ j)).M := fun j => (X.obj (σ j)).charted
     letI : ∀ j, IsManifold I ∞ (X.obj (σ j)).M := fun j => (X.obj (σ j)).smooth
     letI : ∀ j, T2Space (X.obj (σ j)).M := fun j => (X.obj (σ j)).t2
     letI : ∀ j, SigmaCompactSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).sigmaCompact
     letI : ∀ j, MetricSpace (X.obj (σ j)).M := fun j =>
-      ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
+      CheegerGromov.Pointed.Metric.ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
     letI : ∀ j, IsManifold I ((∞ : WithTop ℕ∞) + 1) (X.obj (σ j)).M := fun j => by
       change IsManifold I ∞ (X.obj (σ j)).M
       infer_instance
@@ -261,26 +261,26 @@ noncomputable def tailMemberMaps
       (hbase : ∀ j, (Ψ j : (X.obj (σ j)).M → (X.obj (σ (j + 1))).M)
         (X.obj (σ j)).basepoint = (X.obj (σ (j + 1))).basepoint)
       (j₀ : ℕ)
-      (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+      (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
         (Metric.closedBall (X.obj (σ (j₀ + n))).basepoint ((2 : ℝ) ^ (j₀ + n)))
         (1 / 2) 0
-        (chainComp (I := I) (Mf := fun j => (X.obj (σ j)).M) Ψ (j₀ + n) k)
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := fun j => (X.obj (σ j)).M) Ψ (j₀ + n) k)
         (X.obj (σ (j₀ + n))).metric (X.obj (σ ((j₀ + n) + k))).metric),
       let b := fun j => (X.obj (σ j)).basepoint
       let g := fun j => (X.obj (σ j)).metric
-      letI : ∀ n, Nonempty (tailBallOpen b j₀ n) := fun n => tail_ball_nonempty b j₀ n
-      let S := tailBallSystem (I := I) b Ψ hbase g (by
+      letI : ∀ n, Nonempty (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n => CheegerGromov.Limit.Metric.BallSystem.tail_ball_nonempty b j₀ n
+      let S := CheegerGromov.Limit.Metric.BallSystem.tailBallSystem (I := I) b Ψ hbase g (by
         intro j x v
         with_unfolding_all exact
-          (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) (g j) x v)) j₀ D₀
-      letI : ∀ n, SigmaCompactSpace (tailBallOpen b j₀ n) := fun n =>
+      letI : ∀ n, SigmaCompactSpace (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n =>
         isSigmaCompact_iff_sigmaCompactSpace.mp
-          (Geometry.isSigmaCompact_of_isOpen I (tailBallOpen b j₀ n).isOpen)
-      ∀ (gTail : ∀ n, SmoothRiemannianMetric I (tailBallOpen b j₀ n))
+          (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n).isOpen)
+      ∀ (gTail : ∀ n, SmoothRiemannianMetric I (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n))
         (hgTail : S.MetricCocycle gTail),
-        PointedRiemannianConvergenceMaps (I := I) X
-          (pointedDirectLimitOfMetricCocycle S (tailCenter b j₀ 0) gTail hgTail)
+        Convergence.PointedRiemannianConvergenceMaps (I := I) X
+          (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) gTail hgTail)
           (fun n => σ (j₀ + n)) := by
   letI : ∀ j, TopologicalSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).topology
   letI : ∀ j, ChartedSpace H (X.obj (σ j)).M := fun j => (X.obj (σ j)).charted
@@ -288,7 +288,7 @@ noncomputable def tailMemberMaps
   letI : ∀ j, T2Space (X.obj (σ j)).M := fun j => (X.obj (σ j)).t2
   letI : ∀ j, SigmaCompactSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).sigmaCompact
   letI : ∀ j, MetricSpace (X.obj (σ j)).M := fun j =>
-    ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
+    CheegerGromov.Pointed.Metric.ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
   letI : ∀ j, IsManifold I ((∞ : WithTop ℕ∞) + 1) (X.obj (σ j)).M := fun j => by
     change IsManifold I ∞ (X.obj (σ j)).M
     infer_instance
@@ -303,57 +303,57 @@ noncomputable def tailMemberMaps
   intro Ψ hbase j₀ D₀
   let b := fun j => (X.obj (σ j)).basepoint
   let g := fun j => (X.obj (σ j)).metric
-  letI : ∀ n, Nonempty (tailBallOpen b j₀ n) := fun n => tail_ball_nonempty b j₀ n
-  let S := tailBallSystem (I := I) b Ψ hbase g (by
+  letI : ∀ n, Nonempty (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n => CheegerGromov.Limit.Metric.BallSystem.tail_ball_nonempty b j₀ n
+  let S := CheegerGromov.Limit.Metric.BallSystem.tailBallSystem (I := I) b Ψ hbase g (by
     intro j x v
     with_unfolding_all exact
-      (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) (g j) x v)) j₀ D₀
-  letI : ∀ n, SigmaCompactSpace (tailBallOpen b j₀ n) := fun n =>
+  letI : ∀ n, SigmaCompactSpace (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n =>
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (tailBallOpen b j₀ n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n).isOpen)
   dsimp only
   intro gTail hgTail
   let Φ : ∀ n, PartialDiffeomorph I I S.toSeqSystem.Lim
       (X.obj (σ (j₀ + n))).M (∞ : WithTop ℕ∞) := fun n =>
-    PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl
   refine
     { partialDiffeomorph := Φ
       source_exhausts := ?_
       base_mem := fun n => ?_
       basepoint_map := fun n => ?_ }
-  · change ExhaustsByOpen (fun k => Set.range (S.toSeqSystem.incl k))
-    exact range_exhausts S
-  · change S.toSeqSystem.incl 0 (tailCenter b j₀ 0) ∈
+  · change DifferentialGeometry.Topology.ExhaustsByOpen (fun k => Set.range (S.toSeqSystem.incl k))
+    exact CheegerGromov.Limit.DirectLimit.range_exhausts S
+  · change S.toSeqSystem.incl 0 (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) ∈
       Set.range (S.toSeqSystem.incl n)
-    exact ⟨S.toSeqSystem.map (Nat.zero_le n) (tailCenter b j₀ 0),
-      S.toSeqSystem.incl_comp (Nat.zero_le n) (tailCenter b j₀ 0)⟩
+    exact ⟨S.toSeqSystem.map (Nat.zero_le n) (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0),
+      S.toSeqSystem.incl_comp (Nat.zero_le n) (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0)⟩
   · calc
-      Φ n (S.toSeqSystem.incl 0 (tailCenter b j₀ 0)) =
-          (S.toSeqSystem.map (Nat.zero_le n) (tailCenter b j₀ 0) :
+      Φ n (S.toSeqSystem.incl 0 (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0)) =
+          (S.toSeqSystem.map (Nat.zero_le n) (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) :
             (X.obj (σ (j₀ + n))).M) :=
         congrArg Subtype.val
-          (S.invIncl_incl_le (Nat.zero_le n) (tailCenter b j₀ 0))
+          (S.invIncl_incl_le (Nat.zero_le n) (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0))
       _ = (X.obj (σ (j₀ + n))).basepoint := by
         exact congrArg Subtype.val
-          (tail_ball_system_map_center (I := I) b Ψ hbase g (by
+          (CheegerGromov.Limit.Metric.BallSystem.tail_ball_system_map_center (I := I) b Ψ hbase g (by
             intro j x v
             with_unfolding_all exact
-              (Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+              (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
                 (I := I) (g j) x v)) j₀ D₀ n)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def tailMemberConvergence
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k)) (σ : ℕ → ℕ) :
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (σ : ℕ → ℕ) :
     letI : ∀ j, TopologicalSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).topology
     letI : ∀ j, ChartedSpace H (X.obj (σ j)).M := fun j => (X.obj (σ j)).charted
     letI : ∀ j, IsManifold I ∞ (X.obj (σ j)).M := fun j => (X.obj (σ j)).smooth
     letI : ∀ j, T2Space (X.obj (σ j)).M := fun j => (X.obj (σ j)).t2
     letI : ∀ j, SigmaCompactSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).sigmaCompact
     letI : ∀ j, MetricSpace (X.obj (σ j)).M := fun j =>
-      ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
+      CheegerGromov.Pointed.Metric.ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
     letI : ∀ j, IsManifold I ((∞ : WithTop ℕ∞) + 1) (X.obj (σ j)).M := fun j => by
       change IsManifold I ∞ (X.obj (σ j)).M
       infer_instance
@@ -370,32 +370,32 @@ noncomputable def tailMemberConvergence
       (hbase : ∀ j, (Ψ j : (X.obj (σ j)).M → (X.obj (σ (j + 1))).M)
         (X.obj (σ j)).basepoint = (X.obj (σ (j + 1))).basepoint)
       (j₀ : ℕ)
-      (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+      (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
         (Metric.closedBall (X.obj (σ (j₀ + n))).basepoint ((2 : ℝ) ^ (j₀ + n)))
         (1 / 2) 0
-        (chainComp (I := I) (Mf := fun j => (X.obj (σ j)).M) Ψ (j₀ + n) k)
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := fun j => (X.obj (σ j)).M) Ψ (j₀ + n) k)
         (X.obj (σ (j₀ + n))).metric (X.obj (σ ((j₀ + n) + k))).metric),
       let b := fun j => (X.obj (σ j)).basepoint
       let g := fun j => (X.obj (σ j)).metric
-      letI : ∀ n, Nonempty (tailBallOpen b j₀ n) := fun n => tail_ball_nonempty b j₀ n
-      let S := tailBallSystem (I := I) b Ψ hbase g (by
+      letI : ∀ n, Nonempty (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n => CheegerGromov.Limit.Metric.BallSystem.tail_ball_nonempty b j₀ n
+      let S := CheegerGromov.Limit.Metric.BallSystem.tailBallSystem (I := I) b Ψ hbase g (by
         intro j x v
         with_unfolding_all exact
-          (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) (g j) x v)) j₀ D₀
-      letI : ∀ n, SigmaCompactSpace (tailBallOpen b j₀ n) := fun n =>
+      letI : ∀ n, SigmaCompactSpace (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n =>
         isSigmaCompact_iff_sigmaCompactSpace.mp
-          (Geometry.isSigmaCompact_of_isOpen I (tailBallOpen b j₀ n).isOpen)
-      ∀ (gTail : ∀ n, SmoothRiemannianMetric I (tailBallOpen b j₀ n))
+          (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n).isOpen)
+      ∀ (gTail : ∀ n, SmoothRiemannianMetric I (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n))
         (hgTail : S.MetricCocycle gTail),
-        PointedRiemannianConverges (I := I)
-            (chainAmbientSeq (I := I) j₀ (tailBallOpen b j₀) S
-              (tailCenter b j₀ 0) g)
-            (pointedDirectLimitOfMetricCocycle S (tailCenter b j₀ 0) gTail hgTail) id
-            (chainAmbientMaps (I := I) j₀ (tailBallOpen b j₀) S
-              (tailCenter b j₀ 0) g gTail hgTail) →
-          PointedRiemannianConverges (I := I) X
-            (pointedDirectLimitOfMetricCocycle S (tailCenter b j₀ 0) gTail hgTail)
+        Convergence.PointedRiemannianConverges (I := I)
+            (CheegerGromov.Limit.Metric.BallSystem.chainAmbientSeq (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+              (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g)
+            (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) gTail hgTail) id
+            (CheegerGromov.Limit.Metric.BallSystem.chainAmbientMaps (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+              (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g gTail hgTail) →
+          Convergence.PointedRiemannianConverges (I := I) X
+            (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) gTail hgTail)
             (fun n => σ (j₀ + n))
             (tailMemberMaps (I := I) P σ Ψ hbase j₀ D₀ gTail hgTail) := by
   letI : ∀ j, TopologicalSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).topology
@@ -404,7 +404,7 @@ noncomputable def tailMemberConvergence
   letI : ∀ j, T2Space (X.obj (σ j)).M := fun j => (X.obj (σ j)).t2
   letI : ∀ j, SigmaCompactSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).sigmaCompact
   letI : ∀ j, MetricSpace (X.obj (σ j)).M := fun j =>
-    ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
+    CheegerGromov.Pointed.Metric.ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
   letI : ∀ j, IsManifold I ((∞ : WithTop ℕ∞) + 1) (X.obj (σ j)).M := fun j => by
     change IsManifold I ∞ (X.obj (σ j)).M
     infer_instance
@@ -419,28 +419,28 @@ noncomputable def tailMemberConvergence
   intro Ψ hbase j₀ D₀
   let b := fun j => (X.obj (σ j)).basepoint
   let g := fun j => (X.obj (σ j)).metric
-  letI : ∀ n, Nonempty (tailBallOpen b j₀ n) := fun n => tail_ball_nonempty b j₀ n
-  let S := tailBallSystem (I := I) b Ψ hbase g (by
+  letI : ∀ n, Nonempty (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n => CheegerGromov.Limit.Metric.BallSystem.tail_ball_nonempty b j₀ n
+  let S := CheegerGromov.Limit.Metric.BallSystem.tailBallSystem (I := I) b Ψ hbase g (by
     intro j x v
     with_unfolding_all exact
-      (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) (g j) x v)) j₀ D₀
-  letI : ∀ n, SigmaCompactSpace (tailBallOpen b j₀ n) := fun n =>
+  letI : ∀ n, SigmaCompactSpace (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n =>
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (tailBallOpen b j₀ n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n).isOpen)
   dsimp only
   intro gTail hgTail C
   let XTail := X.subseq (fun n => σ (j₀ + n))
   let bTail : ∀ n, (XTail.obj n).M := fun n =>
-    (S.toSeqSystem.map (Nat.zero_le n) (tailCenter b j₀ 0) :
+    (S.toSeqSystem.map (Nat.zero_le n) (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) :
       (X.obj (σ (j₀ + n))).M)
-  let L := pointedDirectLimitOfMetricCocycle S (tailCenter b j₀ 0) gTail hgTail
-  let Φr : PointedRiemannianConvergenceMaps (I := I) (XTail.repoint bTail) L id := by
-    change PointedRiemannianConvergenceMaps (I := I)
-      (chainAmbientSeq (I := I) j₀ (tailBallOpen b j₀) S
-        (tailCenter b j₀ 0) g) L id
-    exact chainAmbientMaps (I := I) j₀ (tailBallOpen b j₀) S
-      (tailCenter b j₀ 0) g gTail hgTail
+  let L := CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) gTail hgTail
+  let Φr : Convergence.PointedRiemannianConvergenceMaps (I := I) (XTail.repoint bTail) L id := by
+    change Convergence.PointedRiemannianConvergenceMaps (I := I)
+      (CheegerGromov.Limit.Metric.BallSystem.chainAmbientSeq (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+        (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g) L id
+    exact CheegerGromov.Limit.Metric.BallSystem.chainAmbientMaps (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+      (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g gTail hgTail
   have hbase' : ∀ n,
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -450,33 +450,33 @@ noncomputable def tailMemberConvergence
     intro n
     with_unfolding_all
       change ((Function.invFun (S.toSeqSystem.incl n)
-          (S.toSeqSystem.incl 0 (tailCenter b j₀ 0)) :
-            tailBallOpen b j₀ n) :
+          (S.toSeqSystem.incl 0 (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0)) :
+            CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) :
           (X.obj (σ (j₀ + n))).M) =
         (X.obj (σ (j₀ + n))).basepoint
     have hfirst :=
       congrArg Subtype.val
-        (S.invIncl_incl_le (Nat.zero_le n) (tailCenter b j₀ 0))
+        (S.invIncl_incl_le (Nat.zero_le n) (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0))
     with_unfolding_all rw [hfirst]
     exact congrArg Subtype.val
-      (tail_ball_system_map_center (I := I) b Ψ hbase g (by
+      (CheegerGromov.Limit.Metric.BallSystem.tail_ball_system_map_center (I := I) b Ψ hbase g (by
         intro j x v
         with_unfolding_all exact
-          (Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) (g j) x v)) j₀ D₀ n)
-  have Cr : PointedRiemannianConverges (I := I) (XTail.repoint bTail) L id Φr := by
-    change PointedRiemannianConverges (I := I)
-      (chainAmbientSeq (I := I) j₀ (tailBallOpen b j₀) S
-        (tailCenter b j₀ 0) g) L id
-      (chainAmbientMaps (I := I) j₀ (tailBallOpen b j₀) S
-        (tailCenter b j₀ 0) g gTail hgTail)
+  have Cr : Convergence.PointedRiemannianConverges (I := I) (XTail.repoint bTail) L id Φr := by
+    change Convergence.PointedRiemannianConverges (I := I)
+      (CheegerGromov.Limit.Metric.BallSystem.chainAmbientSeq (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+        (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g) L id
+      (CheegerGromov.Limit.Metric.BallSystem.chainAmbientMaps (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+        (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g gTail hgTail)
     exact C
   have Cu := Cr.unrepoint bTail hbase'
   exact Cu.ofSubseq (fun n => σ (j₀ + n))
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem chain_limit_metric_eq_pullback
     {M : ℕ → Type u} [∀ j, MetricSpace (M j)] [∀ j, ChartedSpace H (M j)]
@@ -487,46 +487,46 @@ theorem chain_limit_metric_eq_pullback
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     (gInf : ∀ n, SmoothRiemannianMetric I (U n))
     (hgInf : S.MetricCocycle gInf) (k : ℕ) :
-    let Φ := chainAmbientMaps (I := I) j₀ U S O₀ g gInf hgInf
+    let Φ := CheegerGromov.Limit.Metric.BallSystem.chainAmbientMaps (I := I) j₀ U S O₀ g gInf hgInf
     let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
-    letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
-    letI : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
-    letI : T2Space (MetricSourceDomain (I := I) Φ k) := D.t2
-    letI : IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := D.smooth
-    letI : SigmaCompactSpace (MetricSourceDomain (I := I) Φ k) := D.sigmaCompact
-    D.limitMetric = Diffeomorph.pullbackMetric (I := I) (gInf k)
-      (metricSourceTargetDiffeomorph (I := I) Φ k) := by
-  let Φ := chainAmbientMaps (I := I) j₀ U S O₀ g gInf hgInf
+    letI : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Φ k) := D.topology
+    letI : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Φ k) := D.charted
+    letI : T2Space (Convergence.MetricSourceDomain (I := I) Φ k) := D.t2
+    letI : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Φ k) := D.smooth
+    letI : SigmaCompactSpace (Convergence.MetricSourceDomain (I := I) Φ k) := D.sigmaCompact
+    D.limitMetric = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (gInf k)
+      (Convergence.metricSourceTargetDiffeomorph (I := I) Φ k) := by
+  let Φ := CheegerGromov.Limit.Metric.BallSystem.chainAmbientMaps (I := I) j₀ U S O₀ g gInf hgInf
   let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
-  let : TopologicalSpace (pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M :=
-    (pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).topology
-  let : ChartedSpace H (pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M :=
-    (pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).charted
+  let : TopologicalSpace (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M :=
+    (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).topology
+  let : ChartedSpace H (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M :=
+    (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).charted
   let : TopologicalSpace
-      ((chainAmbientSeq (I := I) j₀ U S O₀ g).obj (id k)).M :=
-    ((chainAmbientSeq (I := I) j₀ U S O₀ g).obj (id k)).topology
+      ((CheegerGromov.Limit.Metric.BallSystem.chainAmbientSeq (I := I) j₀ U S O₀ g).obj (id k)).M :=
+    ((CheegerGromov.Limit.Metric.BallSystem.chainAmbientSeq (I := I) j₀ U S O₀ g).obj (id k)).topology
   let : ChartedSpace H
-      ((chainAmbientSeq (I := I) j₀ U S O₀ g).obj (id k)).M :=
-    ((chainAmbientSeq (I := I) j₀ U S O₀ g).obj (id k)).charted
-  let : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
-  let : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
-  let : T2Space (MetricSourceDomain (I := I) Φ k) := D.t2
-  let : IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := D.smooth
-  let : SigmaCompactSpace (MetricSourceDomain (I := I) Φ k) := D.sigmaCompact
-  let : TopologicalSpace (MetricTargetDomain (I := I) Φ k) :=
-    metricTargetDomainTopology (I := I) Φ k
-  let : ChartedSpace H (MetricTargetDomain (I := I) Φ k) :=
-    metricTargetDomainChartedSpace (I := I) Φ k
-  let : T2Space (MetricTargetDomain (I := I) Φ k) :=
-    metric_target_domain_t2 (I := I) Φ k
-  let : IsManifold I ∞ (MetricTargetDomain (I := I) Φ k) :=
-    metric_target_domain_smooth (I := I) Φ k
-  let : SigmaCompactSpace (MetricTargetDomain (I := I) Φ k) :=
-    metric_target_domain_sigma_compact (I := I) Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_target (I := I) Φ k)
-  let F := metricSourceTargetDiffeomorph (I := I) Φ k
+      ((CheegerGromov.Limit.Metric.BallSystem.chainAmbientSeq (I := I) j₀ U S O₀ g).obj (id k)).M :=
+    ((CheegerGromov.Limit.Metric.BallSystem.chainAmbientSeq (I := I) j₀ U S O₀ g).obj (id k)).charted
+  let : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Φ k) := D.topology
+  let : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Φ k) := D.charted
+  let : T2Space (Convergence.MetricSourceDomain (I := I) Φ k) := D.t2
+  let : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Φ k) := D.smooth
+  let : SigmaCompactSpace (Convergence.MetricSourceDomain (I := I) Φ k) := D.sigmaCompact
+  let : TopologicalSpace (Convergence.MetricTargetDomain (I := I) Φ k) :=
+    Convergence.metricTargetDomainTopology (I := I) Φ k
+  let : ChartedSpace H (Convergence.MetricTargetDomain (I := I) Φ k) :=
+    Convergence.metricTargetDomainChartedSpace (I := I) Φ k
+  let : T2Space (Convergence.MetricTargetDomain (I := I) Φ k) :=
+    Convergence.metric_target_domain_t2 (I := I) Φ k
+  let : IsManifold I ∞ (Convergence.MetricTargetDomain (I := I) Φ k) :=
+    Convergence.metric_target_domain_smooth (I := I) Φ k
+  let : SigmaCompactSpace (Convergence.MetricTargetDomain (I := I) Φ k) :=
+    Convergence.metric_target_domain_sigma_compact (I := I) Φ k (Convergence.PointedRiemannianConvergenceMaps.isSigmaCompact_target (I := I) Φ k)
+  let F := Convergence.metricSourceTargetDiffeomorph (I := I) Φ k
   have metric_ext : ∀ (g₁ g₂ : SmoothRiemannianMetric I
-      (MetricSourceDomain (I := I) Φ k)),
-      (∀ (x : MetricSourceDomain (I := I) Φ k) (v w : TangentSpace I x),
+      (Convergence.MetricSourceDomain (I := I) Φ k)),
+      (∀ (x : Convergence.MetricSourceDomain (I := I) Φ k) (v w : TangentSpace I x),
         g₁.inner x v w = g₂.inner x v w) → g₁ = g₂ := by
     intro g₁ g₂ h
     obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g₁
@@ -537,7 +537,7 @@ theorem chain_limit_metric_eq_pullback
     rfl
   apply metric_ext
   intro x v w
-  let z : (pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M := x
+  let z : (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M := x
   with_unfolding_all
     change (S.limitMetric gInf hgInf).inner
       z v w =
@@ -550,17 +550,17 @@ theorem chain_limit_metric_eq_pullback
         (mfderiv I I (Function.invFun (S.toSeqSystem.incl k)) z v)
         (mfderiv I I (Function.invFun (S.toSeqSystem.incl k)) z w) =
       (gInf k).inner
-        (metricSourceTargetDiffeomorph (I := I) Φ k x : U k)
-        (mfderiv I I (metricSourceTargetDiffeomorph (I := I) Φ k) x v)
-        (mfderiv I I (metricSourceTargetDiffeomorph (I := I) Φ k) x w)
+        (Convergence.metricSourceTargetDiffeomorph (I := I) Φ k x : U k)
+        (mfderiv I I (Convergence.metricSourceTargetDiffeomorph (I := I) Φ k) x v)
+        (mfderiv I I (Convergence.metricSourceTargetDiffeomorph (I := I) Φ k) x w)
   have hFv :
-      mfderiv I I (metricSourceTargetDiffeomorph (I := I) Φ k) x v =
+      mfderiv I I (Convergence.metricSourceTargetDiffeomorph (I := I) Φ k) x v =
         mfderiv I I (Φ.map k) z v := by
-    exact metric_source_target_diffeomorph_mfderiv (I := I) Φ k x v
+    exact Convergence.metric_source_target_diffeomorph_mfderiv (I := I) Φ k x v
   have hFw :
-      mfderiv I I (metricSourceTargetDiffeomorph (I := I) Φ k) x w =
+      mfderiv I I (Convergence.metricSourceTargetDiffeomorph (I := I) Φ k) x w =
         mfderiv I I (Φ.map k) z w := by
-    exact metric_source_target_diffeomorph_mfderiv (I := I) Φ k x w
+    exact Convergence.metric_source_target_diffeomorph_mfderiv (I := I) Φ k x w
   rw [hFv, hFw]
   have hxSource : z ∈ (S.inclPartialDiffeo k).source := by
     change z ∈ Set.range (S.toSeqSystem.incl k)
@@ -569,44 +569,44 @@ theorem chain_limit_metric_eq_pullback
     apply Subtype.ext
     have hmapPoint : Φ.map k z =
         ((Function.invFun (S.toSeqSystem.incl k) z : U k) : M (j₀ + k)) := rfl
-    exact (metric_source_target_diffeomorph_apply (I := I) Φ k x).trans hmapPoint
+    exact (Convergence.metric_source_target_diffeomorph_apply (I := I) Φ k x).trans hmapPoint
   have hmapv : mfderiv I I (Φ.map k) z v =
       mfderiv I I
-        (S.inclPartialDiffeo k : (pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M → U k)
+        (S.inclPartialDiffeo k : (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M → U k)
         z v := by
     change mfderiv I I
-      (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo k) rfl :
-        (pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M → M (j₀ + k)) z v = _
-    exact PartialDiffeomorph.mfderiv_liftTargetOpen
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo k) rfl :
+        (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M → M (j₀ + k)) z v = _
+    exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_liftTargetOpen
       (S.inclPartialDiffeo k) rfl hxSource v
   have hmapw : mfderiv I I (Φ.map k) z w =
       mfderiv I I
-        (S.inclPartialDiffeo k : (pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M → U k)
+        (S.inclPartialDiffeo k : (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M → U k)
         z w := by
     change mfderiv I I
-      (PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo k) rfl :
-        (pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M → M (j₀ + k)) z w = _
-    exact PartialDiffeomorph.mfderiv_liftTargetOpen
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo k) rfl :
+        (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf).M → M (j₀ + k)) z w = _
+    exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_liftTargetOpen
       (S.inclPartialDiffeo k) rfl hxSource w
   rw [hFx, hmapv, hmapw]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covFlat_eq
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     {U V : TopologicalSpace.Opens M} (hVU : V ≤ U)
     [SigmaCompactSpace U] [T2Space U] [T2Space V]
     (h gRef : SmoothRiemannianMetric I U) (a : ℕ) (x : V) :
-    metricCovDerivNorm (I := I) a
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a
         (h.restrictOpenOfSubset (I := I) hVU)
         (gRef.restrictOpenOfSubset (I := I) hVU) x =
-      metricCovDerivNorm (I := I) a h gRef
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a h gRef
         (TopologicalSpace.Opens.inclusion hVU x) := by
-  let W := nestedOpen (M := M) (U := U) (V := V)
+  let W := DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.nestedOpen (M := M) (U := U) (V := V)
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I W.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I W.isOpen)
   let : IsManifold I 1 V := IsManifold.of_le (I := I) (M := V) (n := ∞) (by decide)
   let : IsManifold I 2 V := IsManifold.of_le (I := I) (M := V) (n := ∞) (by decide)
   let : IsManifold I ((∞ : WithTop ℕ∞) + 1) V := by
@@ -617,23 +617,23 @@ private theorem covFlat_eq
   let : IsManifold I ((∞ : WithTop ℕ∞) + 1) W := by
     change IsManifold I ∞ W
     infer_instance
-  let F := flatNestedDiffeo (H := H) (I := I) (M := M) hVU
-  rw [restrictSubset_pull (I := I) hVU h, restrictSubset_pull (I := I) hVU gRef]
+  let F := DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.flatNestedDiffeo (H := H) (I := I) (M := M) hVU
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.restrictSubset_pull (I := I) hVU h, DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.restrictSubset_pull (I := I) hVU gRef]
   calc
-    metricCovDerivNorm (I := I) a
-        (Diffeomorph.pullbackMetric (I := I) (h.restrictOpen (I := I) W) F)
-        (Diffeomorph.pullbackMetric (I := I) (gRef.restrictOpen (I := I) W) F) x =
-      metricCovDerivNorm (I := I) a
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (h.restrictOpen (I := I) W) F)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (gRef.restrictOpen (I := I) W) F) x =
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a
         (h.restrictOpen (I := I) W) (gRef.restrictOpen (I := I) W) (F x) :=
-      metricCovDerivNorm_pullback (I := I) a
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDerivNorm_pullback (I := I) a
         (h.restrictOpen (I := I) W) (gRef.restrictOpen (I := I) W) F x
-    _ = metricCovDerivNorm (I := I) a h gRef ((F x : W) : U) :=
-      covNorm_restrictOpen (I := I) h gRef W a (F x)
-    _ = metricCovDerivNorm (I := I) a h gRef
+    _ = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a h gRef ((F x : W) : U) :=
+      DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.covNorm_restrictOpen (I := I) h gRef W a (F x)
+    _ = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a h gRef
         (TopologicalSpace.Opens.inclusion hVU x) := by rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem ConvergentMetricChain.uniform_metric_bounds
@@ -653,16 +653,16 @@ theorem ConvergentMetricChain.uniform_metric_bounds
     have hε₀pos : 0 < ε₀ := by rw [hε₀]; positivity
     obtain ⟨n₀, hn₀⟩ := D.tail_metric_derivatives_converge b Ψ g ε₀ hε₀pos 0
     have htail : ∀ n, n₀ ≤ n →
-        MetricUniformEquivalentOn (I := I)
-          (Set.univ : Set (tailBallOpen b D.start n))
-          (tailMetric (I := I) b D.start D.limitMetric n)
-          ((g (D.start + n)).restrictOpen (I := I) (tailBallOpen b D.start n)) 2 := by
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I)
+          (Set.univ : Set (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n))
+          (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n)
+          ((g (D.start + n)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n)) 2 := by
       intro n hn
       have htwo : (2 : ℝ) = (1 - (1 / 2 : ℝ))⁻¹ := by norm_num
       rw [htwo]
-      refine metricUniformEquivalentOn_of_metricDerivNorm
-        ((g (D.start + n)).restrictOpen (I := I) (tailBallOpen b D.start n))
-        (tailMetric (I := I) b D.start D.limitMetric n) (by norm_num) (by norm_num) ?_
+      refine DifferentialGeometry.Geometry.Metric.Convergence.metricUniformEquivalentOn_of_metricDerivNorm
+        ((g (D.start + n)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n))
+        (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n) (by norm_num) (by norm_num) ?_
       intro x _
       have hfr : (Module.finrank ℝ (TangentSpace I x) : ℝ) = dim := by
         rw [hdim]
@@ -670,27 +670,27 @@ theorem ConvergentMetricChain.uniform_metric_bounds
       rw [hfr]
       have hmd := hn₀ n hn 0 (le_refl 0) x
       calc
-        dim * metricDerivNorm (I := I) 0
-            ((g (D.start + n)).restrictOpen (I := I) (tailBallOpen b D.start n))
-            (tailMetric (I := I) b D.start D.limitMetric n)
-            (tailMetric (I := I) b D.start D.limitMetric n) x ≤ dim * ε₀ :=
+        dim * DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0
+            ((g (D.start + n)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n))
+            (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n)
+            (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n) x ≤ dim * ε₀ :=
           mul_le_mul_of_nonneg_left hmd hdim0
         _ ≤ 1 / 2 := by
           rw [hε₀, mul_one_div, div_le_iff₀ (by positivity)]
           nlinarith
     have hhead : ∀ n : ℕ, ∃ Cn : ℝ,
-        MetricUniformEquivalentOn (I := I)
-          (Set.univ : Set (tailBallOpen b D.start n))
-          (tailMetric (I := I) b D.start D.limitMetric n)
-          ((g (D.start + n)).restrictOpen (I := I) (tailBallOpen b D.start n)) Cn := by
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I)
+          (Set.univ : Set (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n))
+          (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n)
+          ((g (D.start + n)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n)) Cn := by
       intro n
-      let U := ballOpen b (fun s => (2 : ℝ) ^ s) (D.start + n)
-      let V := tailBallOpen b D.start n
+      let U := CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (D.start + n)
+      let V := CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n
       let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
       let inc : V → U := TopologicalSpace.Opens.inclusion
-        (tail_ball_le_large b D.start n)
-      obtain ⟨Cn, hCn⟩ := equivOn_compact (I := I)
+        (CheegerGromov.Limit.Metric.BallSystem.tail_ball_le_large b D.start n)
+      obtain ⟨Cn, hCn⟩ := DifferentialGeometry.Geometry.Metric.Convergence.equivOn_compact (I := I)
         (tailCollar_compact b D.start n D.one_le_start)
         (D.limitMetric n) ((g (D.start + n)).restrictOpen (I := I) U)
       refine ⟨Cn, hCn.1, fun x _ v => ?_⟩
@@ -704,11 +704,11 @@ theorem ConvergentMetricChain.uniform_metric_bounds
       Finset.sum_nonneg fun n _ => hChead0 n
     refine ⟨Crel, by dsimp only [Crel]; linarith, fun n => ?_⟩
     by_cases hn : n₀ ≤ n
-    · exact metricUniformEquivalentOn_of_le (htail n hn) (by
+    · exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_of_le (htail n hn) (by
         dsimp only [Crel]
         linarith)
     · have hnlt : n < n₀ := Nat.lt_of_not_le hn
-      refine metricUniformEquivalentOn_of_le (hChead n) ?_
+      refine DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_of_le (hChead n) ?_
       have hsingle : Chead n ≤ ∑ j ∈ Finset.range n₀, Chead j :=
         Finset.single_le_sum (fun j _ => hChead0 j) (Finset.mem_range.mpr hnlt)
       dsimp only [Crel]
@@ -721,21 +721,21 @@ theorem ConvergentMetricChain.uniform_metric_bounds
     have hCtail0 : 0 ≤ Ctail := by
       dsimp only [Ctail]
       positivity
-    have htail : ∀ n, n₀ ≤ n → ∀ x : tailBallOpen b D.start n,
-        metricCovDerivNorm (I := I) q
-          ((g (D.start + n)).restrictOpen (I := I) (tailBallOpen b D.start n))
-          (tailMetric (I := I) b D.start D.limitMetric n) x ≤ Ctail := by
+    have htail : ∀ n, n₀ ≤ n → ∀ x : CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n,
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+          ((g (D.start + n)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n))
+          (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n) x ≤ Ctail := by
       intro n hn x
       have hdiff := hn₀ n hn q (le_refl q) x
-      refine (covNorm_le_add (I := I) q
-        ((g (D.start + n)).restrictOpen (I := I) (tailBallOpen b D.start n))
-        (tailMetric (I := I) b D.start D.limitMetric n)
-        (tailMetric (I := I) b D.start D.limitMetric n) x).trans ?_
+      refine (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add (I := I) q
+        ((g (D.start + n)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n))
+        (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n)
+        (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n) x).trans ?_
       cases q with
       | zero =>
-          have hself := covNorm0_le (I := I)
-            (tailMetric (I := I) b D.start D.limitMetric n)
-            (tailMetric (I := I) b D.start D.limitMetric n) x
+          have hself := DifferentialGeometry.Geometry.Metric.Convergence.covNorm0_le (I := I)
+            (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n)
+            (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n) x
             (C := 1) (le_refl 1) (by
               intro v
               simp only [inv_one, one_mul]
@@ -744,34 +744,34 @@ theorem ConvergentMetricChain.uniform_metric_bounds
           dsimp only [Ctail]
           linarith
       | succ a =>
-          rw [covNorm_self_succ (I := I)]
+          rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_self_succ (I := I)]
           dsimp only [Ctail]
           linarith
     have hhead : ∀ n : ℕ, ∃ Cn : ℝ, 0 ≤ Cn ∧
-        ∀ x : tailBallOpen b D.start n,
-          metricCovDerivNorm (I := I) q
-            ((g (D.start + n)).restrictOpen (I := I) (tailBallOpen b D.start n))
-            (tailMetric (I := I) b D.start D.limitMetric n) x ≤ Cn := by
+        ∀ x : CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n,
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+            ((g (D.start + n)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n))
+            (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n) x ≤ Cn := by
       intro n
-      let U := ballOpen b (fun s => (2 : ℝ) ^ s) (D.start + n)
-      let V := tailBallOpen b D.start n
+      let U := CheegerGromov.Limit.Metric.BallSystem.ballOpen b (fun s => (2 : ℝ) ^ s) (D.start + n)
+      let V := CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b D.start n
       let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
       let inc : V → U := TopologicalSpace.Opens.inclusion
-        (tail_ball_le_large b D.start n)
-      obtain ⟨Cn, hCn⟩ := metricCovDerivNorm_bddOn (I := I)
+        (CheegerGromov.Limit.Metric.BallSystem.tail_ball_le_large b D.start n)
+      obtain ⟨Cn, hCn⟩ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I)
         (tailCollar_compact b D.start n D.one_le_start) q
         ((g (D.start + n)).restrictOpen (I := I) U) (D.limitMetric n)
       refine ⟨max 0 Cn, le_max_left _ _, fun x => ?_⟩
-      have hflat := covFlat_eq (I := I) (tail_ball_le_large b D.start n)
+      have hflat := covFlat_eq (I := I) (CheegerGromov.Limit.Metric.BallSystem.tail_ball_le_large b D.start n)
         ((g (D.start + n)).restrictOpen (I := I) U) (D.limitMetric n) q x
       have heq :
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
               ((g (D.start + n)).restrictOpen (I := I) V)
-              (tailMetric (I := I) b D.start D.limitMetric n) x =
-            metricCovDerivNorm (I := I) q
+              (CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b D.start D.limitMetric n) x =
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
               ((g (D.start + n)).restrictOpen (I := I) U) (D.limitMetric n) (inc x) := by
-        simpa only [U, V, inc, tailMetric,
+        simpa only [U, V, inc, CheegerGromov.Limit.Metric.BallSystem.tailMetric,
           SmoothRiemannianMetric.restrictOpen_flat] using hflat
       rw [heq]
       exact (hCn (inc x) (tailBall_mem b D.start n x)).trans (le_max_right _ _)
@@ -801,7 +801,7 @@ def ofSubsequence
   compactness := D.compactness.ofSeqSubseq f hf
   domain_eq_canonical := by
     intro k
-    change MetricSourceData.ofSeqSubseq (I := I) f k
+    change Convergence.MetricSourceData.ofSeqSubseq (I := I) f k
         (D.compactness.convergence.metrics.domain k) =
       canonicalSourceData (I := I) (D.compactness.maps.ofSeqSubseq f) k
     rw [D.domain_eq_canonical k]
@@ -821,11 +821,11 @@ def ofSubsequence
 
 end CanonicalMetricCompactness
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k))
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
     (σ : ℕ → ℕ) (hσ : StrictMono σ)
     (Ψ : letI : ∀ j, TopologicalSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).topology
          letI : ∀ j, ChartedSpace H (X.obj (σ j)).M := fun j => (X.obj (σ j)).charted
@@ -838,7 +838,7 @@ noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
          letI : ∀ j, IsManifold I ∞ (X.obj (σ j)).M := fun j => (X.obj (σ j)).smooth
          letI : ∀ j, SigmaCompactSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).sigmaCompact
          letI : ∀ j, T2Space (X.obj (σ j)).M := fun j => (X.obj (σ j)).t2
-         letI : ∀ j, MetricSpace (X.obj (σ j)).M := fun j => ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
+         letI : ∀ j, MetricSpace (X.obj (σ j)).M := fun j => CheegerGromov.Pointed.Metric.ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
          ConvergentMetricChain (I := I) (fun j => (X.obj (σ j)).basepoint) Ψ
            (fun j => (X.obj (σ j)).metric)) :
     ConnectedCanonicalMetricCompactness (I := I) X := by
@@ -849,7 +849,7 @@ noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
   letI : ∀ j, T2Space (X.obj (σ j)).M := fun j => (X.obj (σ j)).t2
   letI : ∀ j, SigmaCompactSpace (X.obj (σ j)).M := fun j => (X.obj (σ j)).sigmaCompact
   letI : ∀ j, MetricSpace (X.obj (σ j)).M := fun j =>
-    ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
+    CheegerGromov.Pointed.Metric.ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
   letI : ∀ j, IsManifold I ((∞ : WithTop ℕ∞) + 1) (X.obj (σ j)).M := fun j => by
     change IsManifold I ∞ (X.obj (σ j)).M
     infer_instance
@@ -873,60 +873,60 @@ noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
   let gInf := D.limitMetric
   have hclose := D.derivativesConverge
   have hstep := D.successorIsometry
-  letI : ∀ n, Nonempty (tailBallOpen b j₀ n) := fun n => tail_ball_nonempty b j₀ n
-  letI : ∀ n, SigmaCompactSpace (tailBallOpen b j₀ n) := fun n =>
+  letI : ∀ n, Nonempty (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n => CheegerGromov.Limit.Metric.BallSystem.tail_ball_nonempty b j₀ n
+  letI : ∀ n, SigmaCompactSpace (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n =>
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (tailBallOpen b j₀ n).isOpen)
-  let S := tailBallSystem (I := I) b Ψ hbase g (by
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n).isOpen)
+  let S := CheegerGromov.Limit.Metric.BallSystem.tailBallSystem (I := I) b Ψ hbase g (by
     intro j x v
     with_unfolding_all exact
-      (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) (g j) x v)) j₀ D₀
-  let gTail := tailMetric (I := I) b j₀ gInf
+  let gTail := CheegerGromov.Limit.Metric.BallSystem.tailMetric (I := I) b j₀ gInf
   let hgTail : S.MetricCocycle gTail :=
-    tail_ball_system_metric_cocycle (I := I) b Ψ hbase g (by
+    CheegerGromov.Limit.Metric.BallSystem.tail_ball_system_metric_cocycle (I := I) b Ψ hbase g (by
       intro j x v
       with_unfolding_all exact
-        (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) (g j) x v)) j₀ D₀ hU hmap gInf hstep
-  let L := pointedDirectLimitOfMetricCocycle S (tailCenter b j₀ 0) gTail hgTail
+  let L := CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) gTail hgTail
   let maps := tailMemberMaps (I := I) P σ Ψ hbase j₀ D₀ gTail hgTail
   have hcomplete : MetricComplete (I := I) L := by
-    exact tail_limit_complete (I := I) b Ψ hbase g (by
+    exact CheegerGromov.Limit.Metric.tail_limit_complete (I := I) b Ψ hbase g (by
       intro j x v
       with_unfolding_all exact
-        (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) (g j) x v)) j₀ hj₀ D₀
       hU hmap gInf hstep hclose
-  let hchain := tailAmbientPointedRiemannianConvergence (I := I) b Ψ hbase g (by
+  let hchain := CheegerGromov.Limit.Metric.tailAmbientPointedRiemannianConvergence (I := I) b Ψ hbase g (by
     intro j x v
     with_unfolding_all exact
-      (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := I) (g j) x v)) j₀ D₀
     hU hmap gInf hstep hclose
   have hchain_ref : HasLimitReferenceMetric (I := I) hchain := by
     intro k
-    simp only [hchain, tailAmbientPointedRiemannianConvergence,
-      ambientPointedRiemannianConvergence,
-      PointedRiemannianConverges.ofRestrictPullback,
-      MetricConvergenceData.ofRestrictPullback,
-      MetricConvergenceData.ofDerivNormSupOn,
-      MetricSourceData.ofRestrictPullback, MetricSourceData.ofCanonical,
-      pointedDirectLimitOfMetricCocycle, pointedDirectLimit]
+    simp only [hchain, CheegerGromov.Limit.Metric.tailAmbientPointedRiemannianConvergence,
+      CheegerGromov.Limit.Metric.ambientPointedRiemannianConvergence,
+      Convergence.PointedRiemannianConverges.ofRestrictPullback,
+      Convergence.MetricConvergenceData.ofRestrictPullback,
+      Convergence.MetricConvergenceData.ofDerivNormSupOn,
+      Convergence.MetricSourceData.ofRestrictPullback, Convergence.MetricSourceData.ofCanonical,
+      CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle, CheegerGromov.Limit.DirectLimit.pointedDirectLimit]
     with_unfolding_all rfl
   have hchain_domain : forall k : Nat,
       hchain.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I)
-          (chainAmbientMaps (I := I) j₀ (tailBallOpen b j₀) S
-            (tailCenter b j₀ 0) g gTail hgTail) k := by
+          (CheegerGromov.Limit.Metric.BallSystem.chainAmbientMaps (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+            (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g gTail hgTail) k := by
     intro k
-    simp only [hchain, tailAmbientPointedRiemannianConvergence,
-      ambientPointedRiemannianConvergence,
-      PointedRiemannianConverges.ofRestrictPullback,
-      MetricConvergenceData.ofRestrictPullback,
-      MetricConvergenceData.ofDerivNormSupOn,
+    simp only [hchain, CheegerGromov.Limit.Metric.tailAmbientPointedRiemannianConvergence,
+      CheegerGromov.Limit.Metric.ambientPointedRiemannianConvergence,
+      Convergence.PointedRiemannianConverges.ofRestrictPullback,
+      Convergence.MetricConvergenceData.ofRestrictPullback,
+      Convergence.MetricConvergenceData.ofDerivNormSupOn,
       CanonicalMetricCompactness.canonicalSourceData, CanonicalMetricCompactness.canonicalReferenceMetric,
-      pointedDirectLimitOfMetricCocycle, pointedDirectLimit]
+      CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle, CheegerGromov.Limit.DirectLimit.pointedDirectLimit]
     rfl
   have hstage : HasUniformMetricChainBounds (I := I) b Ψ g D :=
     D.uniform_metric_bounds (I := I) b Ψ g
@@ -934,117 +934,117 @@ noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
     constructor
     · obtain ⟨Crel, hCrel, hrel⟩ := hstage.1
       refine ⟨Crel, hCrel, fun k => ?_⟩
-      simp only [hchain, tailAmbientPointedRiemannianConvergence,
-        ambientPointedRiemannianConvergence,
-        PointedRiemannianConverges.ofRestrictPullback,
-        MetricConvergenceData.ofRestrictPullback,
-        MetricConvergenceData.ofDerivNormSupOn,
-        pointedDirectLimitOfMetricCocycle, pointedDirectLimit]
-      let Φc := chainAmbientMaps (I := I) j₀ (tailBallOpen b j₀) S
-        (tailCenter b j₀ 0) g gTail hgTail
+      simp only [hchain, CheegerGromov.Limit.Metric.tailAmbientPointedRiemannianConvergence,
+        CheegerGromov.Limit.Metric.ambientPointedRiemannianConvergence,
+        Convergence.PointedRiemannianConverges.ofRestrictPullback,
+        Convergence.MetricConvergenceData.ofRestrictPullback,
+        Convergence.MetricConvergenceData.ofDerivNormSupOn,
+        CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle, CheegerGromov.Limit.DirectLimit.pointedDirectLimit]
+      let Φc := CheegerGromov.Limit.Metric.BallSystem.chainAmbientMaps (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+        (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g gTail hgTail
       let Dc := CanonicalMetricCompactness.canonicalSourceData (I := I) Φc k
-      let : TopologicalSpace (MetricSourceDomain (I := I) Φc k) := Dc.topology
-      let : ChartedSpace H (MetricSourceDomain (I := I) Φc k) := Dc.charted
-      let : T2Space (MetricSourceDomain (I := I) Φc k) := Dc.t2
-      let : IsManifold I ∞ (MetricSourceDomain (I := I) Φc k) := Dc.smooth
-      let : SigmaCompactSpace (MetricSourceDomain (I := I) Φc k) := Dc.sigmaCompact
-      let : TopologicalSpace (MetricTargetDomain (I := I) Φc k) :=
-        metricTargetDomainTopology (I := I) Φc k
-      let : ChartedSpace H (MetricTargetDomain (I := I) Φc k) :=
-        metricTargetDomainChartedSpace (I := I) Φc k
-      let : T2Space (MetricTargetDomain (I := I) Φc k) :=
-        metric_target_domain_t2 (I := I) Φc k
-      let : IsManifold I ∞ (MetricTargetDomain (I := I) Φc k) :=
-        metric_target_domain_smooth (I := I) Φc k
-      let : SigmaCompactSpace (MetricTargetDomain (I := I) Φc k) :=
-        metric_target_domain_sigma_compact (I := I) Φc k
-          (PointedRiemannianConvergenceMaps.isSigmaCompact_target (I := I) Φc k)
-      let F := metricSourceTargetDiffeomorph (I := I) Φc k
-      change MetricUniformEquivalentOn (I := I) Set.univ
+      let : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Φc k) := Dc.topology
+      let : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Φc k) := Dc.charted
+      let : T2Space (Convergence.MetricSourceDomain (I := I) Φc k) := Dc.t2
+      let : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Φc k) := Dc.smooth
+      let : SigmaCompactSpace (Convergence.MetricSourceDomain (I := I) Φc k) := Dc.sigmaCompact
+      let : TopologicalSpace (Convergence.MetricTargetDomain (I := I) Φc k) :=
+        Convergence.metricTargetDomainTopology (I := I) Φc k
+      let : ChartedSpace H (Convergence.MetricTargetDomain (I := I) Φc k) :=
+        Convergence.metricTargetDomainChartedSpace (I := I) Φc k
+      let : T2Space (Convergence.MetricTargetDomain (I := I) Φc k) :=
+        Convergence.metric_target_domain_t2 (I := I) Φc k
+      let : IsManifold I ∞ (Convergence.MetricTargetDomain (I := I) Φc k) :=
+        Convergence.metric_target_domain_smooth (I := I) Φc k
+      let : SigmaCompactSpace (Convergence.MetricTargetDomain (I := I) Φc k) :=
+        Convergence.metric_target_domain_sigma_compact (I := I) Φc k
+          (Convergence.PointedRiemannianConvergenceMaps.isSigmaCompact_target (I := I) Φc k)
+      let F := Convergence.metricSourceTargetDiffeomorph (I := I) Φc k
+      change DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ
         Dc.limitMetric Dc.pullbackMetric Crel
-      rw [chain_limit_metric_eq_pullback (I := I) j₀ (tailBallOpen b j₀) S
-        (tailCenter b j₀ 0) g gTail hgTail k]
-      change MetricUniformEquivalentOn (I := I) Set.univ
-        (Diffeomorph.pullbackMetric (I := I) (gTail k) F)
-        (Diffeomorph.pullbackMetric (I := I)
-          ((g (j₀ + k)).restrictOpen (I := I) (tailBallOpen b j₀ k)) F) Crel
-      exact metricUniformEquivalentOn_pullback (I := I)
-        (Set.univ : Set (tailBallOpen b j₀ k)) (gTail k)
-        ((g (j₀ + k)).restrictOpen (I := I) (tailBallOpen b j₀ k))
+      rw [chain_limit_metric_eq_pullback (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+        (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g gTail hgTail k]
+      change DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (gTail k) F)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
+          ((g (j₀ + k)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ k)) F) Crel
+      exact DifferentialGeometry.Geometry.Metric.Convergence.metricUniformEquivalentOn_pullback (I := I)
+        (Set.univ : Set (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ k)) (gTail k)
+        ((g (j₀ + k)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ k))
         Crel (hrel k) F (by simp)
     · intro q
       obtain ⟨Cq, hCq, hcov⟩ := hstage.2 q
       refine ⟨Cq, hCq, fun k x => ?_⟩
-      simp only [hchain, tailAmbientPointedRiemannianConvergence,
-        ambientPointedRiemannianConvergence,
-        PointedRiemannianConverges.ofRestrictPullback,
-        MetricConvergenceData.ofRestrictPullback,
-        MetricConvergenceData.ofDerivNormSupOn,
-        pointedDirectLimitOfMetricCocycle, pointedDirectLimit]
-      let Φc := chainAmbientMaps (I := I) j₀ (tailBallOpen b j₀) S
-        (tailCenter b j₀ 0) g gTail hgTail
+      simp only [hchain, CheegerGromov.Limit.Metric.tailAmbientPointedRiemannianConvergence,
+        CheegerGromov.Limit.Metric.ambientPointedRiemannianConvergence,
+        Convergence.PointedRiemannianConverges.ofRestrictPullback,
+        Convergence.MetricConvergenceData.ofRestrictPullback,
+        Convergence.MetricConvergenceData.ofDerivNormSupOn,
+        CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle, CheegerGromov.Limit.DirectLimit.pointedDirectLimit]
+      let Φc := CheegerGromov.Limit.Metric.BallSystem.chainAmbientMaps (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+        (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g gTail hgTail
       let Dc := CanonicalMetricCompactness.canonicalSourceData (I := I) Φc k
-      let : TopologicalSpace (MetricSourceDomain (I := I) Φc k) := Dc.topology
-      let : ChartedSpace H (MetricSourceDomain (I := I) Φc k) := Dc.charted
-      let : T2Space (MetricSourceDomain (I := I) Φc k) := Dc.t2
-      let : IsManifold I ∞ (MetricSourceDomain (I := I) Φc k) := Dc.smooth
-      let : SigmaCompactSpace (MetricSourceDomain (I := I) Φc k) := Dc.sigmaCompact
-      let : TopologicalSpace (MetricTargetDomain (I := I) Φc k) :=
-        metricTargetDomainTopology (I := I) Φc k
-      let : ChartedSpace H (MetricTargetDomain (I := I) Φc k) :=
-        metricTargetDomainChartedSpace (I := I) Φc k
-      let : T2Space (MetricTargetDomain (I := I) Φc k) :=
-        metric_target_domain_t2 (I := I) Φc k
-      let : IsManifold I ∞ (MetricTargetDomain (I := I) Φc k) :=
-        metric_target_domain_smooth (I := I) Φc k
-      let : SigmaCompactSpace (MetricTargetDomain (I := I) Φc k) :=
-        metric_target_domain_sigma_compact (I := I) Φc k
-          (PointedRiemannianConvergenceMaps.isSigmaCompact_target (I := I) Φc k)
-      let F := metricSourceTargetDiffeomorph (I := I) Φc k
-      change metricCovDerivNorm (I := I) q
+      let : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Φc k) := Dc.topology
+      let : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Φc k) := Dc.charted
+      let : T2Space (Convergence.MetricSourceDomain (I := I) Φc k) := Dc.t2
+      let : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Φc k) := Dc.smooth
+      let : SigmaCompactSpace (Convergence.MetricSourceDomain (I := I) Φc k) := Dc.sigmaCompact
+      let : TopologicalSpace (Convergence.MetricTargetDomain (I := I) Φc k) :=
+        Convergence.metricTargetDomainTopology (I := I) Φc k
+      let : ChartedSpace H (Convergence.MetricTargetDomain (I := I) Φc k) :=
+        Convergence.metricTargetDomainChartedSpace (I := I) Φc k
+      let : T2Space (Convergence.MetricTargetDomain (I := I) Φc k) :=
+        Convergence.metric_target_domain_t2 (I := I) Φc k
+      let : IsManifold I ∞ (Convergence.MetricTargetDomain (I := I) Φc k) :=
+        Convergence.metric_target_domain_smooth (I := I) Φc k
+      let : SigmaCompactSpace (Convergence.MetricTargetDomain (I := I) Φc k) :=
+        Convergence.metric_target_domain_sigma_compact (I := I) Φc k
+          (Convergence.PointedRiemannianConvergenceMaps.isSigmaCompact_target (I := I) Φc k)
+      let F := Convergence.metricSourceTargetDiffeomorph (I := I) Φc k
+      change DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
         Dc.pullbackMetric Dc.limitMetric x ≤ Cq
-      rw [chain_limit_metric_eq_pullback (I := I) j₀ (tailBallOpen b j₀) S
-        (tailCenter b j₀ 0) g gTail hgTail k]
-      change metricCovDerivNorm (I := I) q
-        (Diffeomorph.pullbackMetric (I := I)
-          ((g (j₀ + k)).restrictOpen (I := I) (tailBallOpen b j₀ k)) F)
-        (Diffeomorph.pullbackMetric (I := I) (gTail k) F) x ≤ Cq
+      rw [chain_limit_metric_eq_pullback (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+        (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g gTail hgTail k]
+      change DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
+          ((g (j₀ + k)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ k)) F)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (gTail k) F) x ≤ Cq
       have hpull :
-          metricCovDerivNorm (I := I) q
-            (Diffeomorph.pullbackMetric (I := I)
-              ((g (j₀ + k)).restrictOpen (I := I) (tailBallOpen b j₀ k)) F)
-            (Diffeomorph.pullbackMetric (I := I) (gTail k) F) x =
-          metricCovDerivNorm (I := I) q
-            ((g (j₀ + k)).restrictOpen (I := I) (tailBallOpen b j₀ k))
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+            (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
+              ((g (j₀ + k)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ k)) F)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (gTail k) F) x =
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+            ((g (j₀ + k)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ k))
             (gTail k) (F x) := by
-        let : TopologicalSpace (MetricSourceDomain (I := I) Φc k) :=
-          metricSourceDomainTopology (I := I) Φc k
-        let : ChartedSpace H (MetricSourceDomain (I := I) Φc k) :=
-          metricSourceDomainChartedSpace (I := I) Φc k
-        let : T2Space (MetricSourceDomain (I := I) Φc k) :=
-          metric_source_domain_t2 (I := I) Φc k
-        let : IsManifold I ∞ (MetricSourceDomain (I := I) Φc k) :=
-          metric_source_domain_smooth (I := I) Φc k
-        let : SigmaCompactSpace (MetricSourceDomain (I := I) Φc k) :=
-          metric_source_domain_sigma_compact (I := I) Φc k
-            (PointedRiemannianConvergenceMaps.isSigmaCompact_source
+        let : TopologicalSpace (Convergence.MetricSourceDomain (I := I) Φc k) :=
+          Convergence.metricSourceDomainTopology (I := I) Φc k
+        let : ChartedSpace H (Convergence.MetricSourceDomain (I := I) Φc k) :=
+          Convergence.metricSourceDomainChartedSpace (I := I) Φc k
+        let : T2Space (Convergence.MetricSourceDomain (I := I) Φc k) :=
+          Convergence.metric_source_domain_t2 (I := I) Φc k
+        let : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) Φc k) :=
+          Convergence.metric_source_domain_smooth (I := I) Φc k
+        let : SigmaCompactSpace (Convergence.MetricSourceDomain (I := I) Φc k) :=
+          Convergence.metric_source_domain_sigma_compact (I := I) Φc k
+            (Convergence.PointedRiemannianConvergenceMaps.isSigmaCompact_source
               (I := I) Φc k)
         with_unfolding_all
-          convert metricCovDerivNorm_pullback (I := I) q
-            ((g (j₀ + k)).restrictOpen (I := I) (tailBallOpen b j₀ k))
+          convert DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDerivNorm_pullback (I := I) q
+            ((g (j₀ + k)).restrictOpen (I := I) (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ k))
             (gTail k) F x using 1
       rw [hpull]
       exact hcov k (F x)
   let XTail := X.subseq (fun n => σ (j₀ + n))
   let bTail : forall n, (XTail.obj n).M := fun n =>
-    (S.toSeqSystem.map (Nat.zero_le n) (tailCenter b j₀ 0) :
+    (S.toSeqSystem.map (Nat.zero_le n) (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) :
       (X.obj (σ (j₀ + n))).M)
-  let Φr : PointedRiemannianConvergenceMaps (I := I) (XTail.repoint bTail) L id := by
-    change PointedRiemannianConvergenceMaps (I := I)
-      (chainAmbientSeq (I := I) j₀ (tailBallOpen b j₀) S
-        (tailCenter b j₀ 0) g) L id
-    exact chainAmbientMaps (I := I) j₀ (tailBallOpen b j₀) S
-      (tailCenter b j₀ 0) g gTail hgTail
+  let Φr : Convergence.PointedRiemannianConvergenceMaps (I := I) (XTail.repoint bTail) L id := by
+    change Convergence.PointedRiemannianConvergenceMaps (I := I)
+      (CheegerGromov.Limit.Metric.BallSystem.chainAmbientSeq (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+        (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g) L id
+    exact CheegerGromov.Limit.Metric.BallSystem.chainAmbientMaps (I := I) j₀ (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀) S
+      (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0) g gTail hgTail
   have hbase' : forall n,
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -1054,21 +1054,21 @@ noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
     intro n
     with_unfolding_all
       change ((Function.invFun (S.toSeqSystem.incl n)
-          (S.toSeqSystem.incl 0 (tailCenter b j₀ 0)) :
-            tailBallOpen b j₀ n) :
+          (S.toSeqSystem.incl 0 (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0)) :
+            CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) :
           (X.obj (σ (j₀ + n))).M) =
         (X.obj (σ (j₀ + n))).basepoint
     have hfirst :=
       congrArg Subtype.val
-        (S.invIncl_incl_le (Nat.zero_le n) (tailCenter b j₀ 0))
+        (S.invIncl_incl_le (Nat.zero_le n) (CheegerGromov.Limit.Metric.BallSystem.tailCenter b j₀ 0))
     with_unfolding_all rw [hfirst]
     exact congrArg Subtype.val
-      (tail_ball_system_map_center (I := I) b Ψ hbase g (by
+      (CheegerGromov.Limit.Metric.BallSystem.tail_ball_system_map_center (I := I) b Ψ hbase g (by
         intro j x v
         with_unfolding_all exact
-          (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) (g j) x v)) j₀ D₀ n)
-  let hconverges : PointedRiemannianConverges (I := I) X L
+  let hconverges : Convergence.PointedRiemannianConverges (I := I) X L
       (fun n => σ (j₀ + n)) maps :=
     tailMemberConvergence (I := I) P σ Ψ hbase j₀ D₀ gTail hgTail hchain
   have hconverges_ref : HasLimitReferenceMetric (I := I) hconverges := by
@@ -1078,13 +1078,13 @@ noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
       hconverges.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) maps k := by
     intro k
-    change MetricSourceData.ofSubseq (I := I) (fun n => σ (j₀ + n)) k
-        (MetricSourceData.unrepoint (I := I) bTail hbase' k
+    change Convergence.MetricSourceData.ofSubseq (I := I) (fun n => σ (j₀ + n)) k
+        (Convergence.MetricSourceData.unrepoint (I := I) bTail hbase' k
           (hchain.metrics.domain k)) =
       CanonicalMetricCompactness.canonicalSourceData (I := I) maps k
     rw [hchain_domain k]
     rfl
-  let mc : MetricCompactLimit (I := I) X :=
+  let mc : Convergence.MetricCompactLimit (I := I) X :=
     { subseq := fun n => σ (j₀ + n)
       strictMono := fun _ _ hnm => hσ (Nat.add_lt_add_left hnm j₀)
       limit := L
@@ -1109,11 +1109,11 @@ noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
       closure (Set.range (S.toSeqSystem.incl n)) ⊆
         Set.range (S.toSeqSystem.incl (n + 1)) := by
     intro n
-    obtain ⟨K, hK, hmap⟩ := tail_ball_system_step_range_compact
+    obtain ⟨K, hK, hmap⟩ := CheegerGromov.Limit.Metric.BallSystem.tail_ball_system_step_range_compact
       (I := I) b Ψ hbase g (by
         intro j x v
         with_unfolding_all exact
-          (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) (g j) x v)) j₀ hj₀ D₀ n
     have hcompactImage : IsCompact
         (S.toSeqSystem.incl (n + 1) '' K) :=
@@ -1137,8 +1137,8 @@ noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
       obtain ⟨y, _hyK, rfl⟩ := hclosure hz
       exact ⟨y, rfl⟩
     exact ⟨hcompact, hnext⟩
-  let : ∀ n, PreconnectedSpace (tailBallOpen b j₀ n) := fun n =>
-    tail_ball_preconnected (I := I) b j₀ n
+  let : ∀ n, PreconnectedSpace (CheegerGromov.Limit.Metric.BallSystem.tailBallOpen b j₀ n) := fun n =>
+    CheegerGromov.Limit.Metric.BallSystem.tail_ball_preconnected (I := I) b j₀ n
   refine
     { canonical := C
       connected := ?_
@@ -1158,15 +1158,15 @@ noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
       Set.range (S.toSeqSystem.incl (n + 1))
     exact (hsource n).2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 opaque connectedCanonicalMetricCompactness
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k))
-    (B : HasPairwiseApproximateIsometries (X := X) P) :
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (B : ApproximateIsometry.PairwiseApproximation.HasPairwiseApproximateIsometries (X := X) P) :
     ConnectedCanonicalMetricCompactness (I := I) X := by
   classical
-  let hdirectedEx := exists_directed_approximate_isometry_subsequence (I := I) P B
+  let hdirectedEx := ApproximateIsometry.DirectedSubsequence.exists_directed_approximate_isometry_subsequence (I := I) P B
   let σ := Classical.choose hdirectedEx
   have hσpack := Classical.choose_spec hdirectedEx
   have hσ : StrictMono σ := hσpack.1
@@ -1182,7 +1182,7 @@ opaque connectedCanonicalMetricCompactness
   have hbase := hΨpack.1
   have hdata := hΨpack.2
   letI : ∀ j, MetricSpace (X.obj (σ j)).M := fun j =>
-    ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
+    CheegerGromov.Pointed.Metric.ProperMetricOn.alignedMetricSpace (X.obj (σ j)) (P (σ j))
   letI : ∀ j, IsManifold I ((∞ : WithTop ℕ∞) + 1) (X.obj (σ j)).M := fun j => by
     change IsManifold I ∞ (X.obj (σ j)).M
     infer_instance
@@ -1200,10 +1200,10 @@ opaque connectedCanonicalMetricCompactness
   let g := fun j => (X.obj (σ j)).metric
   have hD : Nonempty (ConvergentMetricChain (I := I) b Ψ g) := by
     obtain ⟨j₀, hj₀, D₀, hU, hmap, _φ, _hφ, gInf, _hconv, hclose, hstep⟩ :=
-      exists_compatible_chain_pullback_metric_limits (I := I) b Ψ hbase g (by
+      CheegerGromov.Limit.Metric.exists_compatible_chain_pullback_metric_limits (I := I) b Ψ hbase g (by
         intro j x v
         with_unfolding_all exact
-          (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := I) (g j) x v)) hdata
     exact ⟨
       { start := j₀
@@ -1219,16 +1219,16 @@ opaque connectedCanonicalMetricCompactness
 
 noncomputable def canonicalMetricCompactness
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k))
-    (B : HasPairwiseApproximateIsometries (X := X) P) :
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (B : ApproximateIsometry.PairwiseApproximation.HasPairwiseApproximateIsometries (X := X) P) :
     CanonicalMetricCompactness (I := I) X :=
   (connectedCanonicalMetricCompactness (I := I) P B).canonical
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem canonical_metric_compactness_connected
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k))
-    (B : HasPairwiseApproximateIsometries (X := X) P) :
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (B : ApproximateIsometry.PairwiseApproximation.HasPairwiseApproximateIsometries (X := X) P) :
     let C := canonicalMetricCompactness (I := I) P B
     letI : TopologicalSpace C.compactness.limit.M := C.compactness.limit.topology
     ConnectedSpace C.compactness.limit.M := by
@@ -1238,8 +1238,8 @@ theorem canonical_metric_compactness_connected
 omit [NeZero (Module.finrank ℝ E)] in
 theorem canonical_metric_compactness_source_precompact
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k))
-    (B : HasPairwiseApproximateIsometries (X := X) P) :
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (B : ApproximateIsometry.PairwiseApproximation.HasPairwiseApproximateIsometries (X := X) P) :
     let C := canonicalMetricCompactness (I := I) P B
     letI : TopologicalSpace C.compactness.limit.M := C.compactness.limit.topology
     ∀ n, IsCompact (closure (C.compactness.maps.source n)) := by
@@ -1249,8 +1249,8 @@ theorem canonical_metric_compactness_source_precompact
 omit [NeZero (Module.finrank ℝ E)] in
 theorem canonical_metric_compactness_source_connected
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k))
-    (B : HasPairwiseApproximateIsometries (X := X) P) :
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (B : ApproximateIsometry.PairwiseApproximation.HasPairwiseApproximateIsometries (X := X) P) :
     let C := canonicalMetricCompactness (I := I) P B
     letI : TopologicalSpace C.compactness.limit.M := C.compactness.limit.topology
     ∀ n, IsConnected (C.compactness.maps.source n) := by
@@ -1260,8 +1260,8 @@ theorem canonical_metric_compactness_source_connected
 omit [NeZero (Module.finrank ℝ E)] in
 theorem canonical_metric_compactness_source_closure_subset
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k))
-    (B : HasPairwiseApproximateIsometries (X := X) P) :
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (B : ApproximateIsometry.PairwiseApproximation.HasPairwiseApproximateIsometries (X := X) P) :
     let C := canonicalMetricCompactness (I := I) P B
     letI : TopologicalSpace C.compactness.limit.M := C.compactness.limit.topology
     ∀ n, closure (C.compactness.maps.source n) ⊆
@@ -1271,16 +1271,16 @@ theorem canonical_metric_compactness_source_closure_subset
 
 noncomputable def metricCompactnessOfPairwiseApproximateIsometries
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k))
-    (B : HasPairwiseApproximateIsometries (X := X) P) :
-    MetricCompactLimit (I := I) X :=
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (B : ApproximateIsometry.PairwiseApproximation.HasPairwiseApproximateIsometries (X := X) P) :
+    Convergence.MetricCompactLimit (I := I) X :=
   (canonicalMetricCompactness (I := I) P B).compactness
 
 def HasSubsequencePairwiseApproximateIsometries
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (P : ∀ k, ProperMetricOn (I := I) (X.obj k)) : Prop :=
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) : Prop :=
   ∃ σ : Nat → Nat, StrictMono σ ∧
-    HasPairwiseApproximateIsometries (I := I) (X := X.subseq σ) (fun k => P (σ k))
+    ApproximateIsometry.PairwiseApproximation.HasPairwiseApproximateIsometries (I := I) (X := X.subseq σ) (fun k => P (σ k))
 
 theorem exists_connectedCanonicalMetricCompactness_of_hasSubsequencePairwiseApproximateIsometries
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
@@ -1289,15 +1289,15 @@ theorem exists_connectedCanonicalMetricCompactness_of_hasSubsequencePairwiseAppr
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
     (hsub : HasSubsequencePairwiseApproximateIsometries (I := I) X
-      (fun k => properMetricOn (I := I) (X.obj k)
+      (fun k => CheegerGromov.Pointed.Metric.properMetricOn (I := I) (X.obj k)
         (hcomplete.complete k) (hconnected k))) :
     Nonempty (ConnectedCanonicalMetricCompactness (I := I) X) := by
   obtain ⟨σ, hσ, hpair⟩ := hsub
-  let Pσ : ∀ k : Nat, ProperMetricOn (I := I) ((X.subseq σ).obj k) :=
-    fun k => properMetricOn (I := I) ((X.subseq σ).obj k)
+  let Pσ : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) ((X.subseq σ).obj k) :=
+    fun k => CheegerGromov.Pointed.Metric.properMetricOn (I := I) ((X.subseq σ).obj k)
       ((hcomplete.subseq σ).complete k)
       (PointedRiemannianSeq.connected_subseq hconnected σ k)
-  have hpair' : HasPairwiseApproximateIsometries (I := I) (X := X.subseq σ) Pσ := hpair
+  have hpair' : ApproximateIsometry.PairwiseApproximation.HasPairwiseApproximateIsometries (I := I) (X := X.subseq σ) Pσ := hpair
   let Cσ : CanonicalMetricCompactness (I := I) (X.subseq σ) :=
     canonicalMetricCompactness (I := I) Pσ hpair'
   have hconnσ := canonical_metric_compactness_connected (I := I) Pσ hpair'
@@ -1318,5 +1318,5 @@ theorem exists_connectedCanonicalMetricCompactness_of_hasSubsequencePairwiseAppr
   · with_unfolding_all exact
       canonical_metric_compactness_source_closure_subset (I := I) Pσ hpair'
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

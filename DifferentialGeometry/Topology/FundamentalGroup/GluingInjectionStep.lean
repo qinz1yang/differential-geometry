@@ -7,7 +7,7 @@ public section
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open CategoryTheory DifferentialGeometry
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap
 
@@ -16,7 +16,7 @@ universe u
 open DifferentialGeometry.Topology (injective_iff_homeo2 inclusionInjective)
 
 namespace DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Steps
 variable {M : Type u} [TopologicalSpace M]
@@ -28,7 +28,7 @@ theorem injective_inclusionMap_iff_injective_subsetToAmbient (X S : Set M) (h : 
   injective_iff_homeo2 (preimageValHomeo X S h).symm (Homeomorph.refl _) (inclusionMap h)
     (subsetToAmbient (Subtype.val ⁻¹' S : Set X)) (fun _ => rfl) y
 
-theorem IncInj.union_of_amalgam {A V : Set M} (hA : IsOpen A) (hV : IsOpen V)
+theorem FundamentalGroup.union_of_amalgam {A V : Set M} (hA : IsOpen A) (hV : IsOpen V)
     (hApc : IsPathConnected A) (hVpc : IsPathConnected V) (hAVpc : IsPathConnected (A ∩ V))
     (f : C(Torus, M)) (hf : ∀ t, f t ∈ A ∩ V) (t₀ : Torus)
     (hsurj : Function.Surjective (FundamentalGroup.map (toSubset f (A ∩ V) hf) t₀))
@@ -53,7 +53,7 @@ theorem IncInj.union_of_amalgam {A V : Set M} (hA : IsOpen A) (hV : IsOpen V)
     rw [← hmapRight]
     exact hiRight x
 
-theorem IncInj.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOpen V)
+theorem FundamentalGroup.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOpen V)
     (hApc : IsPathConnected A) (hVpc : IsPathConnected V) (hN : A ∩ V = N₀ ∪ N₁)
     (hN₀ : IsOpen N₀) (hN₁ : IsOpen N₁) (hdisj : Disjoint N₀ N₁)
     (hN₀pc : IsPathConnected N₀) (hN₁pc : IsPathConnected N₁) (f₀ f₁ : C(Torus, M))

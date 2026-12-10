@@ -72,73 +72,73 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Neck
 open _root_.Bundle _root_.Manifold Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
-private def cylindricalJet {D : RealTimeInterval}
-    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) D}
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
-    (U : TopologicalSpace.Opens SpatialNeckCylinder)
-    (A : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := L.M) (n := ∞) 2) :
-    Tensor0SField (I := SpatialNeckCylinderModel) (M := U) (n := ∞) 2 :=
-  restrictOpen0S (I := SpatialNeckCylinderModel) 2 (V := U)
+private def cylindricalJet {D : Analysis.TimeInterval.RealTimeInterval}
+    {L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) D}
+    (e : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ L.M)
+    (U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
+    (A : Tensor0SField (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := L.M) (n := ∞) 2) :
+    Tensor0SField (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel) (M := U) (n := ∞) 2 :=
+  restrictOpen0S (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel) 2 (V := U)
     (Geometry.Metric.Convergence.pullbackTensor02FieldCross e A)
 
-private theorem cylindricalJet_apply {D : RealTimeInterval}
-    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) D}
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
-    (U : TopologicalSpace.Opens SpatialNeckCylinder)
-    (A : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := L.M) (n := ∞) 2) (x : U)
-    (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
+private theorem cylindricalJet_apply {D : Analysis.TimeInterval.RealTimeInterval}
+    {L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) D}
+    (e : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ L.M)
+    (U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
+    (A : Tensor0SField (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := L.M) (n := ∞) 2) (x : U)
+    (v : Fin 2 → TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
     cylindricalJet (L := L) e U A x v = A (e x)
-      (fun j => mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (x : SpatialNeckCylinder) (v j)) :=
+      (fun j => mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) (v j)) :=
   (Geometry.Metric.Convergence.restrictOpenTensor02Field_apply U (Geometry.Metric.Convergence.pullbackTensor02FieldCross e A) x v).trans
-    (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply e A (x : SpatialNeckCylinder) v)
+    (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply e A (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) v)
 
-private theorem cylindricalJet_norm {D : RealTimeInterval}
-    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) D}
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
-    (U : TopologicalSpace.Opens SpatialNeckCylinder)
-    (A : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := L.M) (n := ∞) 2)
-    (gcov gnorm : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.M) (a : ℕ) (x : U) :
-    tensor02CovDerivNormWith a (cylindricalJet (L := L) e U A)
-        ((DifferentialGeometry.Diffeomorph.pullbackMetricCross gcov e).restrictOpen U)
-        ((DifferentialGeometry.Diffeomorph.pullbackMetricCross gnorm e).restrictOpen U) x =
-      tensor02CovDerivNormWith a A gcov gnorm (e x) := by
+private theorem cylindricalJet_norm {D : Analysis.TimeInterval.RealTimeInterval}
+    {L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) D}
+    (e : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ L.M)
+    (U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
+    (A : Tensor0SField (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := L.M) (n := ∞) 2)
+    (gcov gnorm : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.M) (a : ℕ) (x : U) :
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (cylindricalJet (L := L) e U A)
+        ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gcov e).restrictOpen U)
+        ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm e).restrictOpen U) x =
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a A gcov gnorm (e x) := by
   unfold cylindricalJet
   rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S,
     Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross]
 
 private theorem cylindricalEmbedding_deriv
-    {X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
-    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi)
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
-    (U : TopologicalSpace.Opens SpatialNeckCylinder) (i : ℕ)
-    (hU : e '' (U : Set SpatialNeckCylinder) ⊆ (Phi.atTime (L := L) 0).source i)
-    (x : U) (v : TangentSpace SpatialNeckCylinderModel x) :
-    mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel
-        (pointedDomainEmbedding (Phi.atTime (L := L) 0) e U i hU) x v =
-      mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Phi.map i) (e x)
-        (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (x : SpatialNeckCylinder) v) := by
-  have he := e.mdifferentiable (by decide) (x : SpatialNeckCylinder)
-  have hval : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel
-      (Subtype.val : U → SpatialNeckCylinder) x :=
-    (contMDiff_subtype_val (I := SpatialNeckCylinderModel) (U := U) (n := ∞)).mdifferentiable
+    {X : PointedFlowSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi)
+    (e : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ L.M)
+    (U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) (i : ℕ)
+    (hU : e '' (U : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) ⊆ (Phi.atTime (L := L) 0).source i)
+    (x : U) (v : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
+    mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
+        (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedDomainEmbedding (Phi.atTime (L := L) 0) e U i hU) x v =
+      mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Phi.map i) (e x)
+        (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) v) := by
+  have he := e.mdifferentiable (by decide) (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)
+  have hval : MDifferentiableAt DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel
+      (Subtype.val : U → DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) x :=
+    (contMDiff_subtype_val (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel) (U := U) (n := ∞)).mdifferentiable
       (by decide) x
-  have hmap : MDifferentiableAt Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Phi.map i) (e x) :=
+  have hmap : MDifferentiableAt DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Phi.map i) (e x) :=
     ((Phi.atTime (L := L) 0).partialDiffeomorph i).mdifferentiableAt
       (by decide) (hU ⟨x, x.property, rfl⟩)
   have hcomp := mfderiv_comp x hmap (he.comp x hval)
@@ -146,107 +146,107 @@ private theorem cylindricalEmbedding_deriv
   exact DFunLike.congr_fun hcomp v
 
 private theorem cylindricalNormalizedMetric_inner
-    {D : RealTimeInterval} (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) D)
     (hscalar : F.S.scalar 0 F.basepoint = 1)
-    {epsilon : ℝ} {f : C(spatialNeckBuffer epsilon, F.M)}
-    (hf : IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f)
+    {epsilon : ℝ} {f : C(SpatialNeck.spatialNeckBuffer epsilon, F.M)}
+    (hf : IsSmoothEmbedding DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f)
     (hQ : 0 < F.S.scalar 0 F.basepoint) (s : ℝ)
-    (x : spatialNeckBuffer epsilon) (v w : TangentSpace SpatialNeckCylinderModel x) :
+    (x : SpatialNeck.spatialNeckBuffer epsilon) (v w : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
     (strongNeckNormalizedMetric F.S F.basepoint 0 hQ hf s).inner x v w =
-      (F.S.metric s).inner (f x) (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x v)
-        (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x w) := by
+      (F.S.metric s).inner (f x) (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f x v)
+        (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f x w) := by
   rw [strongNeckNormalizedMetric_inner, hscalar, zero_add, div_one, one_mul]
 
 private theorem cylindricalComparison_jet_zero
-    {D : RealTimeInterval} {F L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) D}
+    {D : Analysis.TimeInterval.RealTimeInterval} {F L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) D}
     {phi : L.M → F.M} {K : Set L.M} {epsilon eta : ℝ} {order : ℕ}
-    (C : Geometry.Metric.Comparison.MetricComparisonOn L.S.metric F.S.metric phi K
+    (C : DifferentialGeometry.Geometry.Neck.MetricComparisonOn L.S.metric F.S.metric phi K
       (Icc (-1 : ℝ) 0) order eta)
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
+    (e : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ L.M)
     (hscalar : F.S.scalar 0 F.basepoint = 1) (hQ : 0 < F.S.scalar 0 F.basepoint)
-    (f : C(spatialNeckBuffer epsilon, F.M))
-    (hf : IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f)
-    (s : ℝ) (x : spatialNeckBuffer epsilon) (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x)
-    (hx : e (x : SpatialNeckCylinder) ∈ K) (hfmap : f x = phi (e (x : SpatialNeckCylinder)))
-    (hd : ∀ w : TangentSpace SpatialNeckCylinderModel x,
-      mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x w =
-        mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel phi (e x) (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (x : SpatialNeckCylinder) w))
+    (f : C(SpatialNeck.spatialNeckBuffer epsilon, F.M))
+    (hf : IsSmoothEmbedding DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f)
+    (s : ℝ) (x : SpatialNeck.spatialNeckBuffer epsilon) (v : Fin 2 → TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x)
+    (hx : e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) ∈ K) (hfmap : f x = phi (e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)))
+    (hd : ∀ w : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x,
+      mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f x w =
+        mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel phi (e x) (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) w))
     (hmetric : strongNeckBackgroundMetric epsilon s =
-      (DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.metric s) e).restrictOpen
-        (spatialNeckBuffer epsilon)) :
-    cylindricalJet (L := L) e (spatialNeckBuffer epsilon) (C.jet 0 s) x v =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (L.S.metric s) e).restrictOpen
+        (SpatialNeck.spatialNeckBuffer epsilon)) :
+    cylindricalJet (L := L) e (SpatialNeck.spatialNeckBuffer epsilon) (C.jet 0 s) x v =
       (strongNeckNormalizedMetric F.S F.basepoint 0 hQ hf s).inner x (v 0) (v 1) -
         (strongNeckBackgroundMetric epsilon s).inner x (v 0) (v 1) := by
-  apply (cylindricalJet_apply (L := L) e (spatialNeckBuffer epsilon) (C.jet 0 s) x v).trans
+  apply (cylindricalJet_apply (L := L) e (SpatialNeck.spatialNeckBuffer epsilon) (C.jet 0 s) x v).trans
   apply (C.jet_zero s (e x) _).trans
   rw [C.pullback_eq s (e x) hx]
   have hpair :
-      ((mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x (v 0),
-        mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x (v 1)) : ThreeSpace × ThreeSpace) =
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel phi (e x) (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (x : SpatialNeckCylinder) (v 0)),
-        mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel phi (e x) (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (x : SpatialNeckCylinder) (v 1))) :=
+      ((mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f x (v 0),
+        mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f x (v 1)) : ThreeSpace × ThreeSpace) =
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel phi (e x) (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) (v 0)),
+        mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel phi (e x) (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) (v 1))) :=
     Prod.ext (hd (v 0)) (hd (v 1))
   have hsource := (cylindricalNormalizedMetric_inner F hscalar hf hQ s x (v 0) (v 1)).trans
     (congrArg₂ (fun (y : F.M) (vw : ThreeSpace × ThreeSpace) =>
       (F.S.metric s).inner y vw.1 vw.2) hfmap hpair)
-  have hreference := (congrArg (fun g : SmoothRiemannianMetric SpatialNeckCylinderModel
-      (spatialNeckBuffer epsilon) => g.inner x (v 0) (v 1)) hmetric).trans
+  have hreference := (congrArg (fun g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel
+      (SpatialNeck.spatialNeckBuffer epsilon) => g.inner x (v 0) (v 1)) hmetric).trans
     ((SmoothRiemannianMetric.restrictOpen_inner
-      (DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.metric s) e)
-      (spatialNeckBuffer epsilon) x (v 0) (v 1)).trans
-        (DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner
-          (L.S.metric s) e (x : SpatialNeckCylinder) (v 0) (v 1)))
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (L.S.metric s) e)
+      (SpatialNeck.spatialNeckBuffer epsilon) x (v 0) (v 1)).trans
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
+          (L.S.metric s) e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) (v 0) (v 1)))
   exact congrArg₂ (fun a b : ℝ => a - b) hsource.symm hreference.symm
 
 private theorem cylindricalComparison_witness
-    {X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
-    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi)
+    {X : PointedFlowSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi)
     (hD : X.D = ancientTimeInterval)
     (hscalar : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
-    (yStar : SpatialNeckSphere)
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
+    (yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere)
+    (e : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
-      DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.metric s) e =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (L.S.metric s) e =
         Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
-    (K : Set SpatialNeckCylinder) (hUK : (spatialNeckBuffer epsilon : Set SpatialNeckCylinder) ⊆ K)
+    (K : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) (hUK : (SpatialNeck.spatialNeckBuffer epsilon : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) ⊆ K)
     (i : ℕ)
-    (C : Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (X.term (phi i)).S.metric
+    (C : DifferentialGeometry.Geometry.Neck.MetricComparisonOn L.S.metric (X.term (phi i)).S.metric
       (Phi.map i) (e '' K) (Icc (-1 : ℝ) 0) (Nat.ceil epsilon⁻¹) (epsilon / 2))
-    (hU : e '' (spatialNeckBuffer epsilon : Set SpatialNeckCylinder) ⊆
+    (hU : e '' (SpatialNeck.spatialNeckBuffer epsilon : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) ⊆
       (Phi.atTime (L := L) 0).source i) :
     ∃ W : StrongNeckWitness (X.term (phi i)).S X.D yStar
         (X.term (phi i)).basepoint 0 epsilon,
-      ∀ x : spatialNeckBuffer epsilon, W.embedding x = Phi.map i (e (x : SpatialNeckCylinder)) := by
-  let U := spatialNeckBuffer epsilon
+      ∀ x : SpatialNeck.spatialNeckBuffer epsilon, W.embedding x = Phi.map i (e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)) := by
+  let U := SpatialNeck.spatialNeckBuffer epsilon
   have hcarrier : X.D.carrier = Iic (0 : ℝ) := by rw [hD]; rfl
   have hregular : X.D.regular = Iio (0 : ℝ) := by rw [hD]; rfl
   let PhiR := Phi.atTime (L := L) 0
-  let f : C(U, (X.term (phi i)).M) := pointedDomainEmbedding PhiR e U i hU
-  have hf : IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f :=
-    pointedMaps_restrict_isSmoothEmbedding PhiR e U i hU
-  have hfmap (x : U) : f x = Phi.map i (e (x : SpatialNeckCylinder)) := rfl
-  have hpoint (x : U) : e (x : SpatialNeckCylinder) ∈ e '' K :=
+  let f : C(U, (X.term (phi i)).M) := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedDomainEmbedding PhiR e U i hU
+  have hf : IsSmoothEmbedding DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ f :=
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedMaps_restrict_isSmoothEmbedding PhiR e U i hU
+  have hfmap (x : U) : f x = Phi.map i (e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)) := rfl
+  have hpoint (x : U) : e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) ∈ e '' K :=
     ⟨x, hUK x.property, rfl⟩
-  have hd (x : U) (v : TangentSpace SpatialNeckCylinderModel x) :
-      mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x v =
-        mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Phi.map i) (e x)
-          (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (x : SpatialNeckCylinder) v) :=
+  have hd (x : U) (v : TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
+      mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel f x v =
+        mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Phi.map i) (e x)
+          (mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) v) :=
     cylindricalEmbedding_deriv Phi e U i hU x v
   have hQ : 0 < (X.term (phi i)).S.scalar 0 (X.term (phi i)).basepoint := by
     rw [hscalar]; norm_num
-  have hfmarked : f (spatialNeckCentralPoint epsilon hepsilon yStar) =
+  have hfmarked : f (SpatialNeck.spatialNeckCentralPoint epsilon hepsilon yStar) =
       (X.term (phi i)).basepoint := by
     rw [hfmap]
     change Phi.map i (e (yStar, 0)) = _
     rw [hmarked]
     exact Phi.basepoint_map i
   let jet := fun (b : ℕ) (s : ℝ) => cylindricalJet (L := L) e U (C.jet b s)
-  have hjet (b : ℕ) (s : ℝ) (x : U) (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
+  have hjet (b : ℕ) (s : ℝ) (x : U) (v : Fin 2 → TangentSpace DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel x) :
       jet b s x v = C.jet b s (e x)
-        (fun j => mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (x : SpatialNeckCylinder) (v j)) :=
+        (fun j => mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) (v j)) :=
     cylindricalJet_apply (L := L) e U (C.jet b s) x v
   let W : StrongNeckWitness (X.term (phi i)).S X.D yStar (X.term (phi i)).basepoint 0 epsilon := {
     dimension_three := by simp [ThreeSpace]
@@ -271,7 +271,7 @@ private theorem cylindricalComparison_witness
       have ht := metricComparison_hasDerivWithinAt (X.term (phi i)).S
         (X.term (phi i)).isSolution L.S L.isSolution hcarrier hregular C (by norm_num)
         le_rfl b s hs (e x) (hpoint x)
-        (fun j => mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (x : SpatialNeckCylinder) (v j))
+        (fun j => mfderiv DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) (v j))
       simpa only [hjet] using ht
     closeness := by
       refine ⟨epsilon / 2, by positivity, by linarith only [hepsilon], ?_⟩
@@ -283,29 +283,29 @@ private theorem cylindricalComparison_witness
   exact ⟨W, hfmap⟩
 
 theorem pointedCylinderFlowLimit_eventually_strongNeckWitness
-    {X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
-    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi)
+    {X : PointedFlowSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi)
     (hD : X.D = ancientTimeInterval)
     (hscalar : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
     (hconvergence : ∀ K : Set L.M, IsCompact K → ∀ order : ℕ, ∀ eta : ℝ, 0 < eta →
-      ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric
+      ∀ᶠ i in atTop, Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn L.S.metric
         (X.term (phi i)).S.metric (Phi.map i) K (Icc (-1 : ℝ) 0) order eta))
-    (yStar : SpatialNeckSphere)
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
+    (yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere)
+    (e : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
-      DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.metric s) e =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (L.S.metric s) e =
         Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
     ∀ᶠ i in atTop, ∃ W : StrongNeckWitness (X.term (phi i)).S X.D yStar
         (X.term (phi i)).basepoint 0 epsilon,
-      ∀ x : spatialNeckBuffer epsilon, W.embedding x = Phi.map i (e (x : SpatialNeckCylinder)) := by
-  let U := spatialNeckBuffer epsilon
-  let Kbuffer : Set SpatialNeckCylinder :=
-    (univ : Set SpatialNeckSphere) ×ˢ Icc (-epsilon⁻¹ - 1) (epsilon⁻¹ + 1)
+      ∀ x : SpatialNeck.spatialNeckBuffer epsilon, W.embedding x = Phi.map i (e (x : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder)) := by
+  let U := SpatialNeck.spatialNeckBuffer epsilon
+  let Kbuffer : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder :=
+    (univ : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere) ×ˢ Icc (-epsilon⁻¹ - 1) (epsilon⁻¹ + 1)
   have hbuffer : IsCompact Kbuffer := isCompact_univ.prod isCompact_Icc
-  have hUbuffer : (U : Set SpatialNeckCylinder) ⊆ Kbuffer := by
+  have hUbuffer : (U : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) ⊆ Kbuffer := by
     intro x hx
     exact ⟨mem_univ _, hx.1.le, hx.2.le⟩
   have himage : IsCompact (e '' Kbuffer) := hbuffer.image e.continuous
@@ -317,25 +317,25 @@ theorem pointedCylinderFlowLimit_eventually_strongNeckWitness
     (Nat.ceil epsilon⁻¹) (epsilon / 2) (by positivity)
   filter_upwards [hsource, hcomparison] with i hsource_i hcomparison_i
   obtain ⟨C⟩ := hcomparison_i
-  have hU : e '' (U : Set SpatialNeckCylinder) ⊆ PhiR.source i :=
+  have hU : e '' (U : Set DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder) ⊆ PhiR.source i :=
     (image_mono hUbuffer).trans hsource_i
   exact cylindricalComparison_witness Phi hD hscalar yStar e hmarked hmetric
     epsilon hepsilon hepsilon_one Kbuffer hUbuffer i C hU
 
 theorem pointedCylinderFlowLimit_eventually_isStrongNeckCenter
-    {X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
-    {L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi)
+    {X : PointedFlowSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi)
     (hD : X.D = ancientTimeInterval)
     (hscalar : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
     (hconvergence : ∀ K : Set L.M, IsCompact K → ∀ order : ℕ, ∀ eta : ℝ, 0 < eta →
-      ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric
+      ∀ᶠ i in atTop, Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn L.S.metric
         (X.term (phi i)).S.metric (Phi.map i) K (Icc (-1 : ℝ) 0) order eta))
-    (yStar : SpatialNeckSphere)
-    (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
+    (yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere)
+    (e : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
-      DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.metric s) e =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (L.S.metric s) e =
         Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
     ∀ᶠ i in atTop, IsStrongNeckCenter (X.term (phi i)).S X.D yStar
@@ -366,27 +366,27 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
-  {yStar : SpatialNeckSphere} {p : M} {t epsilon : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+  {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere} {p : M} {t epsilon : ℝ}
 
 namespace StrongNeckWitness
 
 theorem exists_partialDiffeomorph (W : StrongNeckWitness S D yStar p t epsilon) :
-    ∃ F : PartialDiffeomorph SpatialNeckCylinderModel I SpatialNeckCylinder M ∞,
-      F.source = spatialNeckBuffer epsilon ∧
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel I DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinder M ∞,
+      F.source = DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer epsilon ∧
       F.target = range W.embedding ∧
-      (∀ z : spatialNeckBuffer epsilon, F z.val = W.embedding z) ∧
-      F '' (univ ×ˢ ({0} : Set ℝ)) = W.embedding '' spatialNeckCentralDomain epsilon := by
-  let U := spatialNeckBuffer epsilon
-  have hUne : Nonempty U := ⟨spatialNeckCentralPoint epsilon W.epsilon_pos yStar⟩
+      (∀ z : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer epsilon, F z.val = W.embedding z) ∧
+      F '' (univ ×ˢ ({0} : Set ℝ)) = W.embedding '' DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckCentralDomain epsilon := by
+  let U := DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer epsilon
+  have hUne : Nonempty U := ⟨DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckCentralPoint epsilon W.epsilon_pos yStar⟩
   obtain ⟨V, C, hV, hC, _⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_diffeomorph_onto_range_of_injective_immersion
       W.embedding W.smooth_embedding.contMDiff W.smooth_embedding.isEmbedding.injective
       (fun x => Geometry.Metric.immersionAt_mfderiv_injective (W.smooth_embedding.isImmersion.isImmersionAt x))
       (by simpa [Module.finrank_prod] using W.dimension_three.symm)
-  have hVne : Nonempty V := ⟨C (spatialNeckCentralPoint epsilon W.epsilon_pos yStar)⟩
+  have hVne : Nonempty V := ⟨C (DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckCentralPoint epsilon W.epsilon_pos yStar)⟩
   let iU := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
-    SpatialNeckCylinderModel U hUne
+    DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel U hUne
   let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I V hVne
   let F := (iU.symm.trans C.toPartialDiffeomorph).trans iV
   have hsource : F.source = U := by
@@ -403,11 +403,11 @@ theorem exists_partialDiffeomorph (W : StrongNeckWitness S D yStar p t epsilon) 
     simp only [mem_univ, and_self, and_true, iV,
       DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target]
     rfl
-  have hmap (z : spatialNeckBuffer epsilon) : F z.val = W.embedding z := by
+  have hmap (z : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer epsilon) : F z.val = W.embedding z := by
     change (C (iU.symm z.val) : M) = W.embedding z
     rw [show iU.symm z.val = z from
       DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply
-        SpatialNeckCylinderModel U hUne z.property]
+        DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel U hUne z.property]
     exact hC z
   refine ⟨F, hsource, htarget.trans hV, hmap, ?_⟩
   ext q
@@ -415,7 +415,7 @@ theorem exists_partialDiffeomorph (W : StrongNeckWitness S D yStar p t epsilon) 
   · rintro ⟨⟨y, s⟩, hs, rfl⟩
     have hs0 : s = 0 := hs.2
     subst s
-    exact ⟨spatialNeckCentralPoint epsilon W.epsilon_pos y, rfl, (hmap _).symm⟩
+    exact ⟨DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckCentralPoint epsilon W.epsilon_pos y, rfl, (hmap _).symm⟩
   · rintro ⟨z, hz, rfl⟩
     exact ⟨z.val, ⟨mem_univ _, hz⟩, hmap z⟩
 

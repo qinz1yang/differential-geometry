@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -73,8 +73,8 @@ theorem fderiv_fderiv_eq_raisedKoszulOp_of_pullback_cross
     (hpull : ∀ y ∈ U, ∀ u v : V, b y u v = c (Φ y) (fderiv ℝ Φ y u) (fderiv ℝ Φ y v))
     {y : V} (hy : y ∈ U) (X u : V) :
     fderiv ℝ (fderiv ℝ Φ) y X u =
-      fderiv ℝ Φ y (MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) X u) -
-        MetricKoszul.raisedKoszulOp (c (Φ y)) (fderiv ℝ c (Φ y)) (fderiv ℝ Φ y X)
+      fderiv ℝ Φ y (Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) X u) -
+        Geodesic.Equation.MetricSpray.raisedKoszulOp (c (Φ y)) (fderiv ℝ c (Φ y)) (fderiv ℝ Φ y X)
           (fderiv ℝ Φ y u) := by
   have hΦy : Φ y ∈ W := hΦUW hy
   have hb1 : ContDiffOn ℝ 1 b U := by
@@ -91,14 +91,14 @@ theorem fderiv_fderiv_eq_raisedKoszulOp_of_pullback_cross
     exact (hΦ2.differentiableAt (by norm_num)).hasFDerivAt
   have hev : ∀ v : V, e v = fderiv ℝ Φ y v := fun v => by
     rw [← he, ContinuousLinearEquiv.coe_coe]
-  have h := CheegerGromovCompactness.MetricIsometry.isom_second_eq b c Φ (fderiv ℝ Φ)
+  have h := Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.isom_second_eq b c Φ (fderiv ℝ Φ)
     (fderiv ℝ b y) (fderiv ℝ c (Φ y)) e (fderiv ℝ (fderiv ℝ Φ) y)
     ((hb1.contDiffAt (hU.mem_nhds hy)).differentiableAt (by norm_num)).hasFDerivAt
     ((hc.contDiffAt (hW.mem_nhds hΦy)).differentiableAt (by norm_num)).hasFDerivAt hPhi
     ((hΦ2.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).hasFDerivAt
     (Filter.eventually_of_mem (hU.mem_nhds hy) hpull) he.symm (hcsymm (Φ y) hΦy)
     (hΦ2.isSymmSndFDerivAt (by norm_num)).eq hBco hCco X u
-  rw [MetricKoszul.raisedKoszulOp_eq hBco, MetricKoszul.raisedKoszulOp_eq hCco, ← hev X, ← hev u,
+  rw [Geodesic.Equation.raisedKoszulOp_eq hBco, Geodesic.Equation.raisedKoszulOp_eq hCco, ← hev X, ← hev u,
     ← hev]
   exact h
 
@@ -111,15 +111,15 @@ theorem bundleMapCovDeriv_raisedKoszulOp_of_pullback_cross
     (hpull : ∀ y ∈ U, ∀ u v : V, b y u v = c (Φ y) (fderiv ℝ Φ y u) (fderiv ℝ Φ y v)) :
     ∀ y ∈ U, ∀ X u : V,
       Geometry.Connection.bundleMapCovDeriv
-        (fun z => (MetricKoszul.raisedKoszulOp (b z) (fderiv ℝ b z) : V →L[ℝ] V →L[ℝ] V))
+        (fun z => (Geodesic.Equation.MetricSpray.raisedKoszulOp (b z) (fderiv ℝ b z) : V →L[ℝ] V →L[ℝ] V))
         (Geometry.Connection.pullbackConnectionForm
-          (fun z => (MetricKoszul.raisedKoszulOp (c z) (fderiv ℝ c z) : E →L[ℝ] E →L[ℝ] E)) Φ)
+          (fun z => (Geodesic.Equation.MetricSpray.raisedKoszulOp (c z) (fderiv ℝ c z) : E →L[ℝ] E →L[ℝ] E)) Φ)
         (fderiv ℝ Φ) y X u = 0 := by
   intro y hy X u
   change fderiv ℝ (fderiv ℝ Φ) y X u +
-      MetricKoszul.raisedKoszulOp (c (Φ y)) (fderiv ℝ c (Φ y)) (fderiv ℝ Φ y X)
+      Geodesic.Equation.MetricSpray.raisedKoszulOp (c (Φ y)) (fderiv ℝ c (Φ y)) (fderiv ℝ Φ y X)
         (fderiv ℝ Φ y u) -
-      fderiv ℝ Φ y (MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) X u) = 0
+      fderiv ℝ Φ y (Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) X u) = 0
   rw [fderiv_fderiv_eq_raisedKoszulOp_of_pullback_cross hU hW hc hcsymm hcco hΦ hΦUW hΦinv
     hpull hy X u]
   abel
@@ -131,8 +131,8 @@ theorem coefficientRm04_transition_cross {U : Set V} {W : Set E} (hU : IsOpen U)
     (hΦinv : ∀ y ∈ U, (fderiv ℝ Φ y).IsInvertible)
     (hpull : ∀ y ∈ U, ∀ u v : V, b y u v = c (Φ y) (fderiv ℝ Φ y u) (fderiv ℝ Φ y v))
     {x : V} (hx : x ∈ U) (X Y Z T : V) :
-    coefficientRm04 b x X Y Z T =
-      coefficientRm04 c (Φ x) (fderiv ℝ Φ x X) (fderiv ℝ Φ x Y) (fderiv ℝ Φ x Z)
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y Z T =
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c (Φ x) (fderiv ℝ Φ x X) (fderiv ℝ Φ x Y) (fderiv ℝ Φ x Z)
         (fderiv ℝ Φ x T) := by
   have hΦx : Φ x ∈ W := hΦUW hx
   have hb2 : ContDiffOn ℝ 2 b U := by
@@ -145,13 +145,13 @@ theorem coefficientRm04_transition_cross {U : Set V} {W : Set E} (hU : IsOpen U)
   have hbco := isCoercive_of_pullback_cross hcco hΦUW hΦinv hpull
   have hΦ3 : ContDiffAt ℝ 3 Φ x := hΦ.contDiffAt (hU.mem_nhds hx)
   have hΓc : ContDiffAt ℝ 1
-      (fun z => (MetricKoszul.raisedKoszulOp (c z) (fderiv ℝ c z) : E →L[ℝ] E →L[ℝ] E)) (Φ x) :=
-    (MetricKoszul.raisedKoszulOp_contDiffOn (n := 1) (hc.of_le (by norm_num))
+      (fun z => (Geodesic.Equation.MetricSpray.raisedKoszulOp (c z) (fderiv ℝ c z) : E →L[ℝ] E →L[ℝ] E)) (Φ x) :=
+    (Geodesic.Equation.raisedKoszulOp_contDiffOn (n := 1) (hc.of_le (by norm_num))
       (hc.fderiv_of_isOpen hW (by norm_num)) hcco).contDiffAt (hW.mem_nhds hΦx)
   have hpar : ∀ᶠ y in 𝓝 x, ∀ X' u : V, Geometry.Connection.bundleMapCovDeriv
-      (fun z => (MetricKoszul.raisedKoszulOp (b z) (fderiv ℝ b z) : V →L[ℝ] V →L[ℝ] V))
+      (fun z => (Geodesic.Equation.MetricSpray.raisedKoszulOp (b z) (fderiv ℝ b z) : V →L[ℝ] V →L[ℝ] V))
       (Geometry.Connection.pullbackConnectionForm
-        (fun z => (MetricKoszul.raisedKoszulOp (c z) (fderiv ℝ c z) : E →L[ℝ] E →L[ℝ] E)) Φ)
+        (fun z => (Geodesic.Equation.MetricSpray.raisedKoszulOp (c z) (fderiv ℝ c z) : E →L[ℝ] E →L[ℝ] E)) Φ)
       (fderiv ℝ Φ) y X' u = 0 :=
     Filter.eventually_of_mem (hU.mem_nhds hx)
       (bundleMapCovDeriv_raisedKoszulOp_of_pullback_cross hU hW (hc.of_le (by norm_num)) hcsymm
@@ -163,10 +163,10 @@ theorem coefficientRm04_transition_cross {U : Set V} {W : Set E} (hU : IsOpen U)
     (hΦ3.fderiv_right (m := 2) (by norm_num)) hpar X Y
   have hZ : Geometry.Connection.connectionFormCurvature
       (Geometry.Connection.pullbackConnectionForm
-        (fun z => (MetricKoszul.raisedKoszulOp (c z) (fderiv ℝ c z) : E →L[ℝ] E →L[ℝ] E)) Φ)
+        (fun z => (Geodesic.Equation.MetricSpray.raisedKoszulOp (c z) (fderiv ℝ c z) : E →L[ℝ] E →L[ℝ] E)) Φ)
       x X Y (fderiv ℝ Φ x Z) =
       fderiv ℝ Φ x (Geometry.Connection.connectionFormCurvature
-        (fun z => (MetricKoszul.raisedKoszulOp (b z) (fderiv ℝ b z) : V →L[ℝ] V →L[ℝ] V))
+        (fun z => (Geodesic.Equation.MetricSpray.raisedKoszulOp (b z) (fderiv ℝ b z) : V →L[ℝ] V →L[ℝ] V))
         x X Y Z) :=
     DFunLike.congr_fun hint Z
   have h1 := coefficientRm04_eq_connectionFormCurvature_of_isOpen hU hb2 hbsymm hbco hx X Y Z T
@@ -192,4 +192,4 @@ theorem coefficientSectional_transition_cross {U : Set V} {W : Set E} (hU : IsOp
     coefficientRm04_transition_cross hU hW hc hcsymm hcco hΦ hΦUW hΦinv hpull hx v u u v,
     hpull x hx v v, hpull x hx u u, hpull x hx v u]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

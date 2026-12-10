@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem dist_lt_ten_of_circle_coordinate {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (F : X → WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y)) (η : X → EuclideanSpace ℝ (Fin 2))
@@ -33,7 +33,7 @@ theorem dist_lt_ten_of_circle_coordinate {X Y : Type*} [MetricSpace X] [MetricSp
     nlinarith [dist_nonneg (x := F q) (y := F p)]
   linarith [(abs_lt.mp hdist).1]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -58,7 +58,7 @@ theorem dist_lt_ten_of_approx_product {M Y : Type*} [MetricSpace M] [MetricSpace
   have hsnd : (F q).snd = a := by
     rw [hbase]
     rfl
-  refine DifferentialGeometry.MetricGeometry.dist_lt_ten_of_circle_coordinate F η hp ?_ ?_
+  refine DifferentialGeometry.Geometry.Metric.dist_lt_ten_of_circle_coordinate F η hp ?_ ?_
     (hval x hx) h8
   · exact hdistq.trans_lt (by linarith)
   · rw [hsnd]

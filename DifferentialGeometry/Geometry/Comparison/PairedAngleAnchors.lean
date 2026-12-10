@@ -9,11 +9,11 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
 variable {X ι : Type*} [MetricSpace X]
 
-theorem PairedAngleComparison.injective_anchors
+theorem injective_anchors
     {δ : ℝ} {q : X} {a b : ι → X} (hpacket : PairedAngleComparison δ {q} a b)
     (hδ : δ < Real.pi / 2) : Function.Injective (Sum.elim a b) := by
   have hne := hpacket.not_mem_anchors (q := q) (by simp) hδ
@@ -52,7 +52,7 @@ theorem PairedAngleComparison.injective_anchors
       exact hcross i j hn (b i) (b j) (by simp) (by simp) h
     exact congrArg Sum.inr hij
 
-theorem PairedAngleComparison.exists_positive_anchor_bounds [Finite ι]
+theorem exists_positive_anchor_bounds [Finite ι]
     {δ : ℝ} {q : X} {a b : ι → X} (hpacket : PairedAngleComparison δ {q} a b)
     (hδ : 0 < δ) (hδpi : δ < Real.pi / 2) :
     ∃ a₀ A : ℝ, 0 < a₀ ∧ a₀ ≤ A ∧
@@ -66,4 +66,4 @@ theorem PairedAngleComparison.exists_positive_anchor_bounds [Finite ι]
   · exact hb q hq (a i) (Or.inl ⟨i, rfl⟩)
   · exact hb q hq (b i) (Or.inr ⟨i, rfl⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.PairedAngleComparison

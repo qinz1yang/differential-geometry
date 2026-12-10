@@ -22,7 +22,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -236,7 +236,7 @@ theorem range_liftDisk (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) {z : Cir
 theorem connectedSpace_totalC (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) :
     ConnectedSpace (TotalC hg) := by
   have hcc : ConnectedSpace (ClosedCell 2) :=
-    @ConnectedSpace.mk _ _ closedCell_two_preconnectedSpace ⟨closedCellCenter 2⟩
+    @ConnectedSpace.mk _ _ SolidTorus.closedCell_two_preconnectedSpace ⟨closedCellCenter 2⟩
   have hfib : ∀ z, IsConnected (totalProj hg ⁻¹' {z}) := by
     intro z
     obtain ⟨φ, hφe, hφr⟩ := P.fibre_disk (g z)

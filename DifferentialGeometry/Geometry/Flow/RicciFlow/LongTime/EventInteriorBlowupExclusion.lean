@@ -12,27 +12,28 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem false_of_selected_eventInterior :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
+    ε ≤ Surgery.Topology.crossingWindowNeckAccuracy.{u} → ε ≤ Surgery.Topology.crossingNeckAccuracy.{u} → ε ≤ Surgery.Topology.coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
-      ∀ {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0},
-      {K : ℕ → RetainedCoreHistory.{u}} →
-      {Q : ℕ → ℝ} → {p₀ : ℕ → CutoffParameters} → {δb ρb : ℕ → ℝ} →
-      (hinitK : ∀ n, Nonempty (InitialIdentification P₀ g₀ (K n).toHistory)) →
+      ∀ {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0},
+      {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} →
+      {Q : ℕ → ℝ} → {p₀ : ℕ → Surgery.Topology.CutoffParameters} → {δb ρb : ℕ → ℝ} →
+      (hinitK : ∀ n, Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ (K n).toHistory)) →
       (hcanon : ∀ n, (K n).hasCanonicalCutoffRecords (p₀ n) (δb n) (ρb n)) →
       (hΛδ : ∀ n, (p₀ n).recenterConstant * δb n ≤ 1 / 2) →
       (hacc : ∀ n : ℕ, (p₀ n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) →
@@ -51,8 +52,8 @@ theorem false_of_selected_eventInterior :
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)) →
       (hRpos : ∀ n, 0 < R n) →
       (hRlt : ∀ n : ℕ, (n : ℝ) + 1 < R n) → (hQR : ∀ n, Q n < R n) →
-      (hcwp : ∀ (n : ℕ) (p : CutoffParameters)
-        (records : ∀ i, GeometricCutoffRecord (K n).toHistory i p),
+      (hcwp : ∀ (n : ℕ) (p : Surgery.Topology.CutoffParameters)
+        (records : ∀ i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i p),
         (K n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) records →
         ∀ (j' : Fin (K n).eventCount) (yG' : ((K n).stage j'.castSucc).Carrier),
           HEq (y n) yG' →
@@ -63,7 +64,7 @@ theorem false_of_selected_eventInterior :
       (Tn aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (haT : ∀ n, aSeed n ≤ Tn n) →
       (hsT : ∀ n, σ n ≤ Tn n) → (has : ∀ n, aSeed n ≤ σ n) →
       (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier) →
-      (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+      (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
         ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n)) →
       (L : ℕ → ℝ) → (hL : Tendsto L atTop atTop) →
       (hgood : ∀ n, ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
@@ -84,7 +85,7 @@ theorem false_of_selected_eventInterior :
             (D / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
           (σ n : ℝ) - T / R n ≤ v →
-        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvs) x,
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
               ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
@@ -100,7 +101,7 @@ theorem false_of_selected_eventInterior :
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (Dw / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (v : ℝ) = σ n + σ' / R n →
-        ∀ tr₁ : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+        ∀ tr₁ : Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
             ((Kh n).activeStage_mono hvt) x₁,
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ A * R n →
@@ -117,16 +118,16 @@ theorem false_of_selected_eventInterior :
             (∀ w, riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
                 (tr₁.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) w <
                 ENNReal.ofReal (Dd / Real.sqrt (R n)) → CWP w →
-              ∃ (Ξ : standardCapWindow D₂ → ((Kh n).stage ((Kh n).activeStage v)).Carrier)
-                (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+              ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → ((Kh n).stage ((Kh n).activeStage v)).Carrier)
+                (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
                 Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dcap + 1 ∧
                 ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
                   τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-                  ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+                  ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
                     metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                         ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
-                      ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
+                      ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+                      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η₃)) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=
@@ -139,7 +140,7 @@ theorem false_of_selected_eventInterior :
     hRdef hRpos hRlt hQR hcwp d Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdist hslice
     hsel
   subst hKh
-  have hev := RetainedCoreHistory.eventInterior_data σ y hpos
+  have hev := Surgery.Topology.RetainedCoreHistory.eventInterior_data σ y hpos
   obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := hev
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
     fun n => (hRdef n).trans (hsc n)
@@ -147,8 +148,8 @@ theorem false_of_selected_eventInterior :
       ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) := fun n => by
     rw [← hRn n]
     exact max_lt (hRlt n) (hQR n)
-  have hnotK : ∀ (n : ℕ) (p : CutoffParameters)
-      (records : ∀ i, GeometricCutoffRecord (K n).toHistory i p),
+  have hnotK : ∀ (n : ℕ) (p : Surgery.Topology.CutoffParameters)
+      (records : ∀ i, Surgery.Topology.GeometricCutoffRecord (K n).toHistory i p),
       (K n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) records →
       ¬ (K n).CapWindowPoint records (j n).castSucc (yG n) (σ n) ((n : ℝ) + 1)
         (1 - 1 / ((n : ℝ) + 2)) :=
@@ -157,7 +158,7 @@ theorem false_of_selected_eventInterior :
     hslabK hqR hnotK _ rfl σ y R (fun _ => rfl) hyG hRn hRpos d Tn aSeed haT hsT has pT seedTrace
     L hL hgood hwin hdist hslice hsel
 
-theorem selected_split {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffParameters)
+theorem selected_split {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → Surgery.Topology.CutoffParameters)
     {eps C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     {Ctime Ctime' : ℝ≥0} (hCtime : Ctime ≤ Ctime')
     (hanti : ∀ n, AntitoneOn (q n).neckRadius (Ici 0))
@@ -175,7 +176,7 @@ theorem selected_split {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffPar
     (r : ℕ → ℝ) (A : ℝ) (hr : ∀ n, 0 < r n) (hA : 0 < A)
     (aSeed : ∀ n, Icc (0 : ℝ) (Kh n).horizon) (haT : ∀ n, aSeed n ≤ Tn n)
     (haSeed : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - r n ^ 2)
-    (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
       ((Kh n).activeStage (Tn n)) ((Kh n).activeStage_mono (haT n)) (pT n))
     (x : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (hx : ∀ n, x n ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n))
@@ -199,6 +200,6 @@ theorem selected_split {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffPar
   · exact Or.inl ⟨ψ, hψ, hlt, fun T hT => hψ.tendsto_atTop.eventually (hwin T hT)⟩
   · exact Or.inr hbdd
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

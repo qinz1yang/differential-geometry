@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u v w x
 
@@ -160,4 +160,4 @@ theorem actualCloud_stage_preserves_small_markers
       (Submodule.le_orthogonal_orthogonal Qj).trans (Submodule.orthogonal_le hVQ)
     exact ((V i).starProjection_apply_eq_zero_iff).mpr (hQV (Qj.starProjection_apply_mem _))
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

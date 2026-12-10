@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.MinimalSurface
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology ContDiff Bundle Manifold
@@ -27,7 +27,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem exteriorDiskArea_le_of_isExteriorSpanningDisk (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
@@ -46,8 +46,8 @@ theorem exists_C1_barrier_of_transport
     [IsManifold (𝓡 3) ∞ N] [CompactSpace N] [T2Space N]
     (e : (t : ℝ) → N ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t).Carrier)
     {G : ℝ → SmoothRiemannianMetric (𝓡 3) N}
-    (hGdef : ∀ t, G t = Diffeomorph.pullbackMetricCross (postMetric O t) (e t))
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G) (ht₀ : D.regular ∈ 𝓝 t₀)
+    (hGdef : ∀ t, G t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric O t) (e t))
+    {D : Analysis.TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → N ≃ₘ⟮𝓡 3, 𝓡 3⟯ N} {Tn : Set ℝ} (hTn : IsOpen Tn) (hTn₀ : t₀ ∈ Tn)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
       (fun p : ℝ × N => Φ p.1 p.2) (Tn ×ˢ univ))
@@ -89,8 +89,8 @@ theorem exists_C1_barrier_exteriorDiskArea_of_transport
     [IsManifold (𝓡 3) ∞ N] [CompactSpace N] [T2Space N]
     (e : (t : ℝ) → N ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage O t).Carrier)
     {G : ℝ → SmoothRiemannianMetric (𝓡 3) N}
-    (hGdef : ∀ t, G t = Diffeomorph.pullbackMetricCross (postMetric O t) (e t))
-    {D : RealTimeInterval} (hG : MetricFamilySmoothOn D G) (ht₀ : D.regular ∈ 𝓝 t₀)
+    (hGdef : ∀ t, G t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric O t) (e t))
+    {D : Analysis.TimeInterval.RealTimeInterval} (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → N ≃ₘ⟮𝓡 3, 𝓡 3⟯ N} {Tn : Set ℝ} (hTn : IsOpen Tn) (hTn₀ : t₀ ∈ Tn)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
       (fun p : ℝ × N => Φ p.1 p.2) (Tn ×ˢ univ))

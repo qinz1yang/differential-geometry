@@ -18,8 +18,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
@@ -31,7 +31,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 theorem exists_subsequence_preserves_tangentOrientation
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X P f)
+    (F : Convergence.PointedRiemannianConvergenceMaps X P f)
     (hconn : ∀ i, IsPreconnected (F.partialDiffeomorph i).source)
     (o : ∀ i, TangentOrientationSection (X.obj i).M) :
     ∃ σ : ℕ → ℕ, ∃ hσ : StrictMono σ, ∃ O : TangentOrientationSection P.M,
@@ -47,7 +47,7 @@ theorem exists_subsequence_preserves_tangentOrientation
     intro x
     obtain ⟨i, hi⟩ := F.source_exhausts.subset {x} isCompact_singleton
     exact ⟨i, hi i le_rfl (Set.mem_singleton x)⟩
-  have hmain (n : ℕ) (hn : Module.finrank ℝ ThreeSpace = n)
+  have hmain (n : ℕ) (hn : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = n)
       (oN : ∀ i, ManifoldOrientation ThreeModel (X.obj (f i)).M n) :
       ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ O : ManifoldOrientation ThreeModel P.M n,
         ∀ i y, y ∈ (F.partialDiffeomorph (σ i)).source →
@@ -67,19 +67,19 @@ theorem exists_subsequence_preserves_tangentOrientation
     rw [hO']
     exact hO i y hy
   let oN : ∀ i, ManifoldOrientation ThreeModel (X.obj (f i)).M 3 := fun i =>
-    { dimension_eq := by simp [ThreeSpace]
+    { dimension_eq := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
       orientation := (o (f i)).orientation
       locally_constant := (o (f i)).locally_constant }
-  obtain ⟨σ, hσ, O, hO⟩ := hmain 3 (by simp [ThreeSpace]) oN
+  obtain ⟨σ, hσ, O, hO⟩ := hmain 3 (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) oN
   exact ⟨σ, hσ, ⟨O.orientation, O.locally_constant⟩, hO⟩
 
 theorem exists_oriented_subsequence_with_canonical_domains
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
-    (hf : StrictMono f) (F : PointedRiemannianConvergenceMaps X P f)
-    (C : MetricConvergenceData F)
+    (hf : StrictMono f) (F : Convergence.PointedRiemannianConvergenceMaps X P f)
+    (C : Convergence.MetricConvergenceData F)
     (hC : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
-    (hcapture : MetricSourceCapture F)
+    (hcapture : Convergence.MetricSourceCapture F)
     (hcompact : ∀ i, IsCompact (closure (F.partialDiffeomorph i).source))
     (hconn : ∀ i, IsConnected (F.partialDiffeomorph i).source)
     (hnested : ∀ i,
@@ -89,7 +89,7 @@ theorem exists_oriented_subsequence_with_canonical_domains
       StrictMono (f ∘ σ) ∧
       (∀ k, (C.compSubseq σ hσ).domain k =
         CanonicalMetricCompactness.canonicalSourceData (F.compSubseq σ hσ) k) ∧
-      MetricSourceCapture (F.compSubseq σ hσ) ∧
+      Convergence.MetricSourceCapture (F.compSubseq σ hσ) ∧
       (∀ i, IsCompact (closure ((F.compSubseq σ hσ).partialDiffeomorph i).source)) ∧
       (∀ i, IsConnected ((F.compSubseq σ hσ).partialDiffeomorph i).source) ∧
       (∀ i, closure ((F.compSubseq σ hσ).partialDiffeomorph i).source ⊆
@@ -105,7 +105,7 @@ theorem exists_oriented_subsequence_with_canonical_domains
   refine ⟨σ, hσ, O, hf.comp hσ, ?_, ?_, fun i => hcompact (σ i),
     fun i => hconn (σ i), ?_, hO⟩
   · intro k
-    change MetricSourceData.compSubseq σ hσ k (C.domain (σ k)) = _
+    change Convergence.MetricSourceData.compSubseq σ hσ k (C.domain (σ k)) = _
     rw [hC (σ k)]
     rfl
   · intro r hr

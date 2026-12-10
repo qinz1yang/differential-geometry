@@ -13,7 +13,6 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
@@ -22,10 +21,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -197,13 +196,13 @@ variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM)
 
 private theorem augmentedModel_apply_inr_of_mem_BAUGCv3 {ι κ F : Type*}
-    (Φint : F → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
+    (Φint : F → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
     (Φb : κ → F → ℝ × ℝ) (z : F) (i : κ) (hi : i ∈ J) :
     augmentedModel Φint J Φb z (Sum.inr i) = planeBlockEmbed (Φb i z) := by
   simp only [augmentedModel_apply_inr, augmentedBlocks_of_mem _ hi]
 
 private theorem augmentedModel_apply_inr_of_notMem_BAUGCv3 {ι κ F : Type*}
-    (Φint : F → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
+    (Φint : F → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
     (Φb : κ → F → ℝ × ℝ) (z : F) (i : κ) (hi : i ∉ J) :
     augmentedModel Φint J Φb z (Sum.inr i) = 0 := by
   simp only [augmentedModel_apply_inr, augmentedBlocks_of_notMem _ hi,

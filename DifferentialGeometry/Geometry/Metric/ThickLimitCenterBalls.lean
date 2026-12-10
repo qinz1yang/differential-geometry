@@ -16,13 +16,11 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter TopologicalSpace MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 open scoped TopologicalSpace.Opens
@@ -31,27 +29,27 @@ private local instance {M : Type*} [TopologicalSpace M] (U : Opens M) : Measurab
 private local instance {M : Type*} [TopologicalSpace M] (U : Opens M) : BorelSpace U := ⟨rfl⟩
 
 theorem ballVolume_restrictOpen_of_buffer
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Opens M) (x : U)
     {r R : ℝ} (hr : 0 < r) (hrR : r < R)
     (hsub : riemannianClosedBallOf g (x : M) R ⊆ U) :
-    ballVolume (g.restrictOpen U) x r = ballVolume g (x : M) r := by
-  simpa only [DifferentialGeometry.Geometry.Collapse.ballVolume] using
+    DifferentialGeometry.Geometry.Measure.ballVolume (g.restrictOpen U) x r = DifferentialGeometry.Geometry.Measure.ballVolume g (x : M) r := by
+  simpa only [DifferentialGeometry.Geometry.Measure.ballVolume] using
     ballVolume_restrictOpen_of_closedBall_subset g U x hr hrR hsub
 
 theorem seed_volume_on_open_ball (v : ℝ) (hv : 0 < v) :
     ∃ κ : ℝ, 0 < κ ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
         [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
         (g : SmoothRiemannianMetric ThreeModel M) (p : M) {a b : ℝ},
         0 < b → b ≤ a →
         (∀ q ∈ riemannianBallOf g p a, SectionalBoundedBelowAt g q (-(a ^ 2)⁻¹)) →
-        ENNReal.ofReal (v * a ^ 3) ≤ ballVolume g p a →
+        ENNReal.ofReal (v * a ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p a →
         ∀ (U : Opens M), (U : Set M) = riemannianBallOf g p (2 * b) →
         ∀ hp : p ∈ U, ∀ ρ : ℝ, 0 < ρ → ρ ≤ b / 16 →
         ∀ x ∈ riemannianClosedBallOf (g.restrictOpen U) ⟨p, hp⟩ ρ,
-          ENNReal.ofReal (κ * ρ ^ 3) ≤ ballVolume (g.restrictOpen U) x ρ := by
+          ENNReal.ofReal (κ * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g.restrictOpen U) x ρ := by
   obtain ⟨κ, hκ, hvol⟩ := exists_local_ball_volume_lower_bound_of_volume_test.{u} v hv
   refine ⟨κ, hκ, ?_⟩
   intro M _ _ _ _ _ g p a b hb hba hsec hseed U hU hp ρ hρ hρb x hx
@@ -74,10 +72,10 @@ theorem seed_volume_on_open_ball (v : ℝ) (hv : 0 < v) :
       _ ≤ ENNReal.ofReal ρ + ENNReal.ofReal b := add_le_add hpx hy
       _ = ENNReal.ofReal (ρ + b) := (ENNReal.ofReal_add hρ.le hb.le).symm
       _ < ENNReal.ofReal (2 * b) := (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by linarith)
-  rw [show ballVolume (g.restrictOpen U) x ρ = ballVolume g (x : M) ρ by
-    simpa only [DifferentialGeometry.Geometry.Collapse.ballVolume] using
+  rw [show DifferentialGeometry.Geometry.Measure.ballVolume (g.restrictOpen U) x ρ = DifferentialGeometry.Geometry.Measure.ballVolume g (x : M) ρ by
+    simpa only [DifferentialGeometry.Geometry.Measure.ballVolume] using
       ballVolume_restrictOpen_of_closedBall_subset g U x hρ (by linarith : ρ < b) hsub]
   have h := hvol M g p a ha hsec hseed p hpp x hpx' ρ hρ hρa.le
-  simpa only [ballVolume, ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hρ.le] using h
+  simpa only [DifferentialGeometry.Geometry.Measure.ballVolume, ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hρ.le] using h
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric

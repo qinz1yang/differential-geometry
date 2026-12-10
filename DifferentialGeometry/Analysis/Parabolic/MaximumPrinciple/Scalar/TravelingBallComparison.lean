@@ -85,7 +85,7 @@ private theorem smooth_bump_time {n : ℕ} (T : ℝ)
   exact (h.differentiable (by simp) t).differentiableWithinAt
 
 private theorem smooth_bump_operator {n : ℕ}
-    (G : MetricConnectionFamily (I := 𝓡 n) (M := EuclideanSpace ℝ (Fin n)) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := 𝓡 n) (M := EuclideanSpace ℝ (Fin n)) ℝ)
     (T : ℝ) (hT : 0 < T) (x₀ : EuclideanSpace ℝ (Fin n)) (r ε A t : ℝ)
     (ht : t ∈ Icc 0 T) (x : EuclideanSpace ℝ (Fin n)) :
     parabolicOperatorWithDrift G T (fun _ _ => 0)
@@ -95,8 +95,8 @@ private theorem smooth_bump_operator {n : ℕ}
               parabolicOperatorWithDrift G T (fun _ _ => 0)
                 (travelingPhase T x₀ r) t x -
             2 * (G.metric t).inner x
-              (gradientAt G t (travelingPhase T x₀ r t) x)
-              (gradientAt G t (travelingPhase T x₀ r t) x) -
+              (Family.gradientAt G t (travelingPhase T x₀ r t) x)
+              (Family.gradientAt G t (travelingPhase T x₀ r t) x) -
             A * travelingPhase T x₀ r t x ^ 2) := by
   let F := travelingPhase T x₀ r
   have hspace := phase_space T x₀ r t
@@ -110,7 +110,7 @@ private theorem smooth_bump_operator {n : ℕ}
       (fun s y => F s y ^ 2) t x =
         2 * F t x * parabolicOperatorWithDrift G T (fun _ _ => 0) F t x -
           2 * (G.metric t).inner x
-            (gradientAt G t (F t) x) (gradientAt G t (F t) x) := by
+            (Family.gradientAt G t (F t) x) (Family.gradientAt G t (F t) x) := by
     simpa only [pow_two, two_mul, add_mul] using hmul
   have hsqspace : ContMDiff (𝓡 n) 𝓘(ℝ, ℝ) ∞ (fun y => F t y ^ 2) := hspace.pow 2
   have ha : HasDerivAt (fun s : ℝ => ε * Real.exp (-A * s))
@@ -154,12 +154,12 @@ private theorem path_norm_le {n : ℕ} (T : ℝ) (hT : 0 < T)
 namespace Parabolic
 
 theorem laplacianAt_travelingBallPhase {n : ℕ}
-    (G : MetricConnectionFamily (I := 𝓡 n) (M := EuclideanSpace ℝ (Fin n)) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := 𝓡 n) (M := EuclideanSpace ℝ (Fin n)) ℝ)
     (T r s : ℝ) (x₀ x : EuclideanSpace ℝ (Fin n)) :
-    laplacianAt G s (fun y => r ^ 2 - ‖y - (s / T) • x₀‖ ^ 2) x =
-      -laplacianAt G s (fun y : EuclideanSpace ℝ (Fin n) => ‖y‖ ^ 2) x +
+    Family.laplacianAt G s (fun y => r ^ 2 - ‖y - (s / T) • x₀‖ ^ 2) x =
+      -Family.laplacianAt G s (fun y : EuclideanSpace ℝ (Fin n) => ‖y‖ ^ 2) x +
         (2 * (s / T)) *
-          laplacianAt G s (fun y : EuclideanSpace ℝ (Fin n) => ⟪y, x₀⟫_ℝ) x := by
+          Family.laplacianAt G s (fun y : EuclideanSpace ℝ (Fin n) => ⟪y, x₀⟫_ℝ) x := by
   let f₀ : EuclideanSpace ℝ (Fin n) → ℝ := fun y => ‖y‖ ^ 2
   let f₁ : EuclideanSpace ℝ (Fin n) → ℝ := fun y => ⟪y, x₀⟫_ℝ
   have h₀ : ContMDiff (𝓡 n) 𝓘(ℝ, ℝ) ∞ f₀ :=
@@ -186,40 +186,40 @@ theorem laplacianAt_travelingBallPhase {n : ℕ}
     (r ^ 2 - ‖(s / T) • x₀‖ ^ 2)
     (Eventually.of_forall fun y => hh.mdifferentiableAt (by simp))
     (gradientFun_mdiffAt (G.metric s) hh x)
-  change laplacianAt G s
+  change Family.laplacianAt G s
       (fun y => (r ^ 2 - ‖(s / T) • x₀‖ ^ 2) +
         (((-1 : ℝ) • f₀ + (2 * (s / T)) • f₁) y)) x =
-    laplacianAt G s ((-1 : ℝ) • f₀ + (2 * (s / T)) • f₁) x at hc
+    Family.laplacianAt G s ((-1 : ℝ) • f₀ + (2 * (s / T)) • f₁) x at hc
   rw [hc]
-  have hadd : laplacianAt G s ((-1 : ℝ) • f₀ + (2 * (s / T)) • f₁) x =
-      laplacianAt G s ((-1 : ℝ) • f₀) x +
-        laplacianAt G s ((2 * (s / T)) • f₁) x :=
-    laplacianAt_add G s
+  have hadd : Family.laplacianAt G s ((-1 : ℝ) • f₀ + (2 * (s / T)) • f₁) x =
+      Family.laplacianAt G s ((-1 : ℝ) • f₀) x +
+        Family.laplacianAt G s ((2 * (s / T)) • f₁) x :=
+    Family.laplacianAt_add G s
       (fun y => hn.mdifferentiableAt (by simp))
       (fun y => hl.mdifferentiableAt (by simp))
       (gradientFun_mdiffAt (G.metric s) hn x)
       (gradientFun_mdiffAt (G.metric s) hl x)
-  have hnLap : laplacianAt G s ((-1 : ℝ) • f₀) x =
-      (-1 : ℝ) * laplacianAt G s f₀ x :=
-    laplacianAt_smul G s (-1 : ℝ)
+  have hnLap : Family.laplacianAt G s ((-1 : ℝ) • f₀) x =
+      (-1 : ℝ) * Family.laplacianAt G s f₀ x :=
+    Family.laplacianAt_smul G s (-1 : ℝ)
       (fun y => h₀.mdifferentiableAt (by simp))
       (gradientFun_mdiffAt (G.metric s) h₀ x)
-  have hlLap : laplacianAt G s ((2 * (s / T)) • f₁) x =
-      (2 * (s / T)) * laplacianAt G s f₁ x :=
-    laplacianAt_smul G s (2 * (s / T))
+  have hlLap : Family.laplacianAt G s ((2 * (s / T)) • f₁) x =
+      (2 * (s / T)) * Family.laplacianAt G s f₁ x :=
+    Family.laplacianAt_smul G s (2 * (s / T))
       (fun y => h₁.mdifferentiableAt (by simp))
       (gradientFun_mdiffAt (G.metric s) h₁ x)
   rw [hadd, hnLap, hlLap]
-  change (-1 : ℝ) * laplacianAt G s f₀ x +
-      (2 * (s / T)) * laplacianAt G s f₁ x =
-    -laplacianAt G s f₀ x +
-      (2 * (s / T)) * laplacianAt G s f₁ x
+  change (-1 : ℝ) * Family.laplacianAt G s f₀ x +
+      (2 * (s / T)) * Family.laplacianAt G s f₁ x =
+    -Family.laplacianAt G s f₀ x +
+      (2 * (s / T)) * Family.laplacianAt G s f₁ x
   ring
 
 end Parabolic
 
 theorem positive_at_terminal_of_traveling_ball_upper_supports {n : ℕ}
-    (G : MetricConnectionFamily (I := 𝓡 n) (M := EuclideanSpace ℝ (Fin n)) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := 𝓡 n) (M := EuclideanSpace ℝ (Fin n)) ℝ)
     (T : ℝ) (hT : 0 < T) (x₀ : EuclideanSpace ℝ (Fin n)) (r η C c : ℝ)
     (hr : 0 < r) (hη : 0 < η) (hc : 0 < c)
     (u : ℝ → EuclideanSpace ℝ (Fin n) → ℝ)
@@ -237,8 +237,8 @@ theorem positive_at_terminal_of_traveling_ball_upper_supports {n : ℕ}
       0 < r ^ 2 - ‖x - (t / T) • x₀‖ ^ 2 →
         c * ‖x - (t / T) • x₀‖ ^ 2 ≤
           (G.metric t).inner x
-            (gradientAt G t (fun y => r ^ 2 - ‖y - (t / T) • x₀‖ ^ 2) x)
-            (gradientAt G t (fun y => r ^ 2 - ‖y - (t / T) • x₀‖ ^ 2) x)) :
+            (Family.gradientAt G t (fun y => r ^ 2 - ‖y - (t / T) • x₀‖ ^ 2) x)
+            (Family.gradientAt G t (fun y => r ^ 2 - ‖y - (t / T) • x₀‖ ^ 2) x)) :
     0 < u T x₀ := by
   classical
   let F := travelingPhase T x₀ r
@@ -252,8 +252,8 @@ theorem positive_at_terminal_of_traveling_ball_upper_supports {n : ℕ}
       0 < F t x →
         c * ‖x - (t / T) • x₀‖ ^ 2 ≤
           (G.metric t).inner x
-            (gradientAt G t (F t) x)
-            (gradientAt G t (F t) x) := by
+            (Family.gradientAt G t (F t) x)
+            (Family.gradientAt G t (F t) x) := by
     intro t ht htpos x hf
     simpa only [F, travelingPhase] using
       hgradient t ht htpos x (by simpa only [F, travelingPhase] using hf)
@@ -294,7 +294,7 @@ theorem positive_at_terminal_of_traveling_ball_upper_supports {n : ℕ}
     rw [hphase_eq] at hg
     have hbound :
         2 * F t x * parabolicOperatorWithDrift G T (fun _ _ => 0) F t x -
-          2 * (G.metric t).inner x (gradientAt G t (F t) x) (gradientAt G t (F t) x) -
+          2 * (G.metric t).inner x (Family.gradientAt G t (F t) x) (Family.gradientAt G t (F t) x) -
           A * F t x ^ 2 ≤ -L := by
       calc
         _ ≤ 2 * D * F t x - 2 * L - A * F t x ^ 2 := by
@@ -415,7 +415,7 @@ theorem positive_at_terminal_of_traveling_ball_upper_supports {n : ℕ}
   linarith only [hfinal, hvend]
 
 theorem positive_of_traveling_ball_upper_supports
-    (G : MetricConnectionFamily (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3))) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3))) ℝ)
     (T : ℝ) (hT : 0 < T) (x₀ : (EuclideanSpace ℝ (Fin 3))) (r η C c : ℝ)
     (hr : 0 < r) (hη : 0 < η) (hc : 0 < c)
     (u : ℝ → (EuclideanSpace ℝ (Fin 3)) → ℝ)
@@ -431,8 +431,8 @@ theorem positive_of_traveling_ball_upper_supports
       0 < travelingBallPhase T x₀ r t x →
         c * ‖x - (t / T) • x₀‖ ^ 2 ≤
           (G.metric t).inner x
-            (gradientAt G t (travelingBallPhase T x₀ r t) x)
-            (gradientAt G t (travelingBallPhase T x₀ r t) x)) :
+            (Family.gradientAt G t (travelingBallPhase T x₀ r t) x)
+            (Family.gradientAt G t (travelingBallPhase T x₀ r t) x)) :
     0 < u T x₀ := by
   have hphase_eq : DifferentialGeometry.Analysis.travelingBallPhase T x₀ r =
       (fun s : ℝ => fun y : (EuclideanSpace ℝ (Fin 3)) => r ^ 2 - ‖y - (s / T) • x₀‖ ^ 2) := rfl

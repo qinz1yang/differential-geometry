@@ -108,7 +108,7 @@ variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q
 
 def capFlagMap (p : E.tubes.Index × Bool) (x : CapComponentQuotient.E3) :
     Σ K, (E.capped.component K).Carrier :=
-  PairedBallGluing.flagMap E.capped.component E.cutCapVertex
+  ThreeManifold.PairedBallGluing.flagMap E.capped.component E.cutCapVertex
     (fun e t => E.capComponentBallChart (e, t)) p x
 
 private theorem capFlagMap_val (p : E.tubes.Index × Bool) (x : CapComponentQuotient.E3)
@@ -118,9 +118,9 @@ private theorem capFlagMap_val (p : E.tubes.Index × Bool) (x : CapComponentQuot
 
 theorem pairwise_disjoint_capComponentBallChart_image :
     Pairwise fun p q : E.tubes.Index × Bool =>
-      Disjoint (PairedBallGluing.flagMap E.capped.component E.cutCapVertex
+      Disjoint (ThreeManifold.PairedBallGluing.flagMap E.capped.component E.cutCapVertex
         (fun e t => E.capComponentBallChart (e, t)) p '' closedBall (0 : CapComponentQuotient.E3) 2)
-      (PairedBallGluing.flagMap E.capped.component E.cutCapVertex
+      (ThreeManifold.PairedBallGluing.flagMap E.capped.component E.cutCapVertex
         (fun e t => E.capComponentBallChart (e, t)) q '' closedBall (0 : CapComponentQuotient.E3) 2) := by
   intro p q hpq
   rw [disjoint_left]
@@ -148,15 +148,15 @@ theorem capFlagMap_holes (x : Σ K, (E.capped.component K).Carrier) :
       ((capFlagMap_val E p y (hball hy)).trans hyx)⟩
 
 def puncturedCapComponentHomeomorph :
-    (Σ K, PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
+    (Σ K, ThreeManifold.PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
       (fun e t => E.capComponentBallChart (e, t)) K) ≃ₜ
     {x : E.capped.Carrier // x ∉ ⋃ p, (E.capping.capBallChart p).chart '' ball (0 : CapComponentQuotient.E3) 1} := by
-  let X := fun K => PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
+  let X := fun K => ThreeManifold.PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
     (fun e t => E.capComponentBallChart (e, t)) K
   let Y := {x : E.capped.Carrier // x ∉
     ⋃ p, (E.capping.capBallChart p).chart '' ball (0 : CapComponentQuotient.E3) 1}
   letI : ∀ K, TopologicalSpace (X K) := fun K => inferInstanceAs
-    (TopologicalSpace (PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
+    (TopologicalSpace (ThreeManifold.PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
       (fun e t => E.capComponentBallChart (e, t)) K))
   let f : (Σ K, X K) → Y := fun x =>
     ⟨x.snd.val.val, fun h => x.snd.property ((capFlagMap_holes E ⟨x.fst, x.snd.val⟩).mpr h)⟩
@@ -210,7 +210,7 @@ def puncturedCapComponentHomeomorph :
   exact IsHomeomorph.homeomorph f (isHomeomorph_iff_continuous_bijective.mpr ⟨hf, hi, hs⟩)
 
 @[simp] theorem puncturedCapComponentHomeomorph_val
-    (x : Σ K, PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
+    (x : Σ K, ThreeManifold.PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
       (fun e t => E.capComponentBallChart (e, t)) K) :
     (E.puncturedCapComponentHomeomorph x).val = x.snd.val.val := rfl
 
@@ -220,7 +220,7 @@ abbrev CapComponentQuotient.hd := E.pairwise_disjoint_capComponentBallChart_imag
 
 theorem puncturedCapComponentHomeomorph_boundary (a : E.tubes.Index) (t : Bool) (z : S2) :
     E.puncturedCapComponentHomeomorph
-      ⟨E.cutCapVertex a t, PairedBallGluing.boundaryPoint E.capped.component E.cutCapVertex
+      ⟨E.cutCapVertex a t, ThreeManifold.boundaryPoint E.capped.component E.cutCapVertex
         (fun a t => E.capComponentBallChart (a, t)) (CapComponentQuotient.hd E) a t z⟩ =
       E.capping.puncturedCapBoundary (a, t) z := by
   apply Subtype.ext
@@ -236,12 +236,12 @@ theorem puncturedCapping_symm_boundary (a : E.tubes.Index) (t : Bool) (z : S2) :
 private theorem boundaryAttachment_apply (z : S2) : boundaryAttachment.val z = -z := rfl
 
 def pairedBallUncappingHomeomorph :
-    Quot (fun x y => ∃ a, PairedBallGluing.seamRel E.capped.component E.cutCapVertex
+    Quot (fun x y => ∃ a, ThreeManifold.seamRel E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) (CapComponentQuotient.hd E) a boundaryAttachment x y) ≃ₜ
       E.capping.UncappingQuotient := by
   let J := E.puncturedCapComponentHomeomorph.trans E.capping.puncturedCappingHomeomorph.symm
   have hB (a : E.tubes.Index) (t : Bool) (z : S2) :
-      J ⟨E.cutCapVertex a t, PairedBallGluing.boundaryPoint E.capped.component E.cutCapVertex
+      J ⟨E.cutCapVertex a t, ThreeManifold.boundaryPoint E.capped.component E.cutCapVertex
         (fun a t => E.capComponentBallChart (a, t)) (CapComponentQuotient.hd E) a t z⟩ =
       E.capping.innerCapBoundary a t (if t then z else -z) := by
     change E.capping.puncturedCappingHomeomorph.symm (E.puncturedCapComponentHomeomorph _) = _
@@ -267,7 +267,7 @@ def pairedBallUncappingHomeomorph :
           (hB a true (boundaryAttachment.val (-z))).symm)
 
 @[simp] theorem pairedBallUncappingHomeomorph_mk
-    (x : Σ K, PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
+    (x : Σ K, ThreeManifold.PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) K) :
     E.pairedBallUncappingHomeomorph (Quot.mk _ x) =
       E.capping.uncappingProjection (E.puncturedCapComponentHomeomorph x) := rfl

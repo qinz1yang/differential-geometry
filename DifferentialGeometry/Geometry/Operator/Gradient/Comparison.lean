@@ -93,14 +93,14 @@ theorem abs_mvfderiv_add_inner_le_of_gradFun_close (g : SmoothRiemannianMetric I
 
 section MetricNorm
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] in
 theorem abs_mvfderiv_le_mul_sqrt_of_unit {M' : Type*} [MetricSpace M'] [ChartedSpace H M']
     [IsManifold I ∞ M'] [RiemannianBundle (fun x : M' => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M')
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     {f : M' → ℝ} {y : M'} {h : ℝ}
     (hunit : ∀ w : TangentSpace I y, g.inner y w w = 1 → |mvfderiv (I := I) f y w| ≤ h)
     (X : TangentSpace I y) :
@@ -127,7 +127,7 @@ omit [FiniteDimensional ℝ E] in
 theorem abs_scaled_mvfderiv_sub_inner_le {M' : Type*} [MetricSpace M'] [ChartedSpace H M']
     [IsManifold I ∞ M'] [RiemannianBundle (fun x : M' => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M')
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     {f : M' → ℝ} {y : M'} {v : TangentSpace I y} {q ι : ℝ} (hq : 0 ≤ q) (hv : g.inner y v v = 1)
     (hpin : ∀ X : TangentSpace I y,
       |mvfderiv (I := I) f y X - g.inner y v X| ≤ ι * Real.sqrt (g.inner y X X))
@@ -154,15 +154,15 @@ theorem abs_scaled_mvfderiv_sub_inner_le {M' : Type*} [MetricSpace M'] [ChartedS
 
 end MetricNorm
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem abs_mul_mvfderiv_sub_inner_le_of_gradFun
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) {φ : M → ℝ} {y : M}
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) {φ : M → ℝ} {y : M}
     {v : TangentSpace I y} {q c : ℝ}
     (h : Real.sqrt (g.inner y (q • gradFun g φ y - v) (q • gradFun g φ y - v)) ≤ c)
     (X : TangentSpace I y) :

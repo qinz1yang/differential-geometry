@@ -12,8 +12,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+
 
 open scoped _root_.Manifold ContDiff
 
@@ -211,5 +211,5 @@ structure MetricCompactLimit
 
 end MetricCompactnessCore
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

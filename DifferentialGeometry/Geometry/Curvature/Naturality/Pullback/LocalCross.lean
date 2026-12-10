@@ -36,7 +36,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature.CovariantDerivative
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open Set TopologicalSpace
 open scoped Manifold ContDiff _root_.Topology
 
@@ -69,7 +69,7 @@ theorem metricRm04StandardAt_localPullMetric
   let V : Opens N :=
     ⟨(Φ : M → N) '' (U : Set M), image_opens_isOpen Φ hU⟩
   let Ψ : Diffeomorph I J U V ∞ :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hU
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   let xu : U := ⟨x, hxΦ, mem_chart_source H x⟩
   let toU (v : TangentSpace I x) : TangentSpace I xu :=
     (tangentSpaceModelContinuousLinearEquiv (I := I) xu).symm
@@ -104,7 +104,7 @@ theorem metricRm04StandardAt_localPullMetric
       mfderiv I J (Ψ : U → V) y v =
         mfderiv I J (Φ : M → N) (y : M) v := by
     simpa only [Ψ] using
-      DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU y v
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU y v
   have hΨdAmbient (y : U) (v : TangentSpace I y) :
       mfderiv J J (Subtype.val : V → N) (Ψ y)
           (mfderiv I J (Ψ : U → V) y v) =
@@ -116,7 +116,7 @@ theorem metricRm04StandardAt_localPullMetric
     rfl
   have hmetric :
       (localPullMetric (I := I) (J := J) g f hf).restrictOpen (I := I) U =
-        Diffeomorph.pullbackMetricCross (I := I) (J := J)
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J)
           (g.restrictOpen (I := J) V) Ψ := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
@@ -154,9 +154,9 @@ theorem metricRm04StandardAt_localPullMetric
         rw [SmoothRiemannianMetric.restrictOpen_inner,
           mfderiv_subtype_val_apply, mfderiv_subtype_val_apply,
           hΨd, hΨd, hΨval]
-      _ = (Diffeomorph.pullbackMetricCross (I := I) (J := J)
+      _ = (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J)
             (g.restrictOpen (I := J) V) Ψ).inner y v w :=
-        (Diffeomorph.pullbackMetricCross_inner
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
           (I := I) (J := J) (g.restrictOpen (I := J) V) Ψ y v w).symm
   calc
     metricRm04StandardAt (I := I) (M := M)
@@ -166,7 +166,7 @@ theorem metricRm04StandardAt_localPullMetric
           xu (toU X) (toU Y) (toU Z) (toU W) := by
             rw [metricRm04StandardAt_restrictOpen, htoU, htoU, htoU, htoU]
     _ = metricRm04StandardAt (I := I) (M := U)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J)
             (g.restrictOpen (I := J) V) Ψ)
           xu (toU X) (toU Y) (toU Z) (toU W) := by rw [hmetric]
     _ = metricRm04StandardAt (I := J) (M := V)
@@ -236,7 +236,7 @@ theorem ricciTensor_localPull
         (mfderiv I J Phi x v) (mfderiv I J Phi x w) := by
   classical
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (localPullMetric (I := I) (J := J) g Phi hPhi) x
   let dPhi : TangentSpace I x ≃L[Real] TangentSpace J (Phi x) :=
     hPhi.mfderivToContinuousLinearEquiv (by simp) x
@@ -307,7 +307,7 @@ theorem metricScalarAt_eq_orthonormal_trace
     metricScalarAt (I := I) g x =
       ∑ i : Idx, ricciTensor (I := I) g x (basis i) (basis i) := by
   classical
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Idx)) :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis hON
   rw [metricScalarAt_def,
@@ -333,7 +333,7 @@ theorem metricScalarAt_localPull
       metricScalarAt (I := J) g (Phi x) := by
   classical
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (localPullMetric (I := I) (J := J) g Phi hPhi) x
   let dPhi : TangentSpace I x ≃L[Real] TangentSpace J (Phi x) :=
     hPhi.mfderivToContinuousLinearEquiv (by simp) x
@@ -415,7 +415,7 @@ end DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 open Bundle Manifold
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E F H G M N : Type*}
@@ -436,9 +436,9 @@ theorem ricciSharp_localPull
   have he (z : TangentSpace I x) : e z = mfderiv I J f x z :=
     congrArg (fun A : TangentSpace I x →L[ℝ] TangentSpace J (f x) => A z)
       (hf.mfderivToContinuousLinearEquiv_coe (by simp) x)
-  apply tangentFlatLinear_injective (I := J) g (f x)
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective (I := J) g (f x)
   ext z
-  simp only [tangentFlatLinear_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply]
   obtain ⟨w, rfl⟩ := e.surjective z
   rw [he, ← localPullMetric_inner, inner_ricciSharp, inner_ricciSharp]
   exact ricciTensor_localPull g f hf x v w

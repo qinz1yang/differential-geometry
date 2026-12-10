@@ -10,18 +10,13 @@ set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
+open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology InnerProductSpace
 attribute [local instance] capPlaneDimensionFact
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapRadial
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 def capRayPoint (θ : AddCircle (1 : ℝ)) (r : ℝ) : E2 :=
   (r / capExampleEpsilon) • (capAngle θ).val
@@ -213,4 +208,4 @@ theorem capRayPoint_distance_upper (θ η : AddCircle (1 : ℝ)) (r s : ℝ)
   exact h.trans (add_le_add le_rfl (capRayPoint_fibre_distance s hend θ η))
 end ActualDistance
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapRadial
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

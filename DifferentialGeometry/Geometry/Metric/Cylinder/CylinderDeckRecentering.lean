@@ -18,14 +18,14 @@ namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 open Bundle
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry.Topology.Covering
 open scoped _root_.Manifold ContDiff
 
 local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
 local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1
 local notation "OrthogonalThree" => SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
-local notation "antipodal" => sphereDiffeo (n := 2)
+local notation "antipodal" => _root_.DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2)
   (LinearIsometryEquiv.neg ℝ : OrthogonalThree)
 
 def cylinderRecenteringLineTranslation (c : ℝ) : ℝ ≃ₘ[ℝ] ℝ where

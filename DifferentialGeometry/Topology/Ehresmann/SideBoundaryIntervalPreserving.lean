@@ -204,7 +204,7 @@ private theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
             (fun y ↦ (⟨y, W y⟩ : TangentBundle 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))) :=
           contMDiff_vectorSpace_iff_contDiff.mpr
             (((hζ.comp contDiff_fst).mul (hκ.comp (hχ.comp contDiff_snd))).prodMk contDiff_const)
-        obtain ⟨U, hU, Xl, hXl, hrelG, hzeroG⟩ := Geometry.Submersion.exists_local_vector_field_lift_of_surjective
+        obtain ⟨U, hU, Xl, hXl, hrelG, hzeroG⟩ := DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective
           G hG W hW x₀ (hsPB x₀ hPx₀ hsmall)
         refine ⟨U, hU, Xl, hXl, fun x hx => ?_, fun x hx h => hzeroG x hx h⟩
         have hG1 : (mfderiv I 𝓘(ℝ, ℝ × ℝ) G x (Xl x)).1 = mfderiv I 𝓘(ℝ, ℝ) P x (Xl x) :=
@@ -225,7 +225,7 @@ private theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
         have hW' : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
             (fun s ↦ (⟨s, W' s⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) :=
           contMDiff_vectorSpace_iff_contDiff.mpr (hζ.mul contDiff_const)
-        obtain ⟨U, hU, Xl, hXl, hrelP, hzeroP⟩ := Geometry.Submersion.exists_local_vector_field_lift_of_surjective
+        obtain ⟨U, hU, Xl, hXl, hrelP, hzeroP⟩ := DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective
           P hP W' hW' x₀ (hsP x₀ hPx₀ (by linarith))
         have hopen : IsOpen {x : M | r / 2 < B x} := isOpen_lt continuous_const hB.continuous
         refine ⟨U ∩ {x | r / 2 < B x}, inter_mem hU (hopen.mem_nhds (by
@@ -347,7 +347,7 @@ theorem exists_sideBoundary_interval_trivialization_preserving {d : ℕ}
     (by linarith : a < a₁) (by linarith : b₁ < b) hreg hregb hprop
   let U₀ : TopologicalSpace.Opens Y := ⟨U, hUo⟩
   have : SigmaCompactSpace U₀ := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I hUo)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I hUo)
   have hP' : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : U₀ => P x) := hP.comp contMDiff_subtype_val
   have hB' : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : U₀ => B x) := hB.comp contMDiff_subtype_val
   have hC' : IsCompact {x : U₀ | P x ∈ Icc a₁ b₁ ∧ -r ≤ B x} := by

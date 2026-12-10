@@ -13,7 +13,7 @@ public section
 
 open Set
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {S X : Type*} [TopologicalSpace S] [TopologicalSpace X]
   {e : S → X} (c : TwoSidedCollar e)
@@ -127,4 +127,4 @@ theorem pathConnectedSpace_left_of_closed_cover
   exact (d.domainRetraction_leftInverse hP hPf.subset hdP).surjective.pathConnectedSpace
     (d.domainRetraction hdP).continuous
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

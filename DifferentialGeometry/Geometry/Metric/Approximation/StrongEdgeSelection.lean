@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X : Type*} [MetricSpace X]
 
@@ -51,4 +51,4 @@ theorem exists_finite_strong_edge_selection [CompactSpace X] {E N W : Set X} {ρ
     (K := univ) (E := E) (N := N) (W := W) isCompact_univ (subset_univ E) hρ hρpos hΔ hsmall
     hN hW
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

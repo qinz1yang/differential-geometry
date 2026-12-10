@@ -16,22 +16,18 @@ open scoped Topology
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory TopologicalSpace
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology BigOperators
 
 universe u uE uH
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 section LocalVolume
 
@@ -70,8 +66,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
 local instance pointedNoncollapsingLimitTopology : TopologicalSpace L.M := L.topology
@@ -139,7 +135,7 @@ private local instance pointedNCApproxBorel (k : ℕ) : BorelSpace (X.obj k).M :
 theorem exists_pointed_buffered_ball_volume_le_at
     (C : MetricConvergenceData Φ)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
-    (hcomplete : MetricComplete (I := I) L) (z : L.M)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) L) (z : L.M)
     {s r epsilon delta : ℝ} (hs : 0 < s) (hepsilon : 0 < epsilon)
     (hbuffer : (1 + epsilon) * s < r) (hdelta : 0 < delta) :
     ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
@@ -159,7 +155,7 @@ theorem exists_pointed_buffered_ball_volume_le_at
   have hcap := hkcap k ((Nat.le_max_left _ _).trans hk)
   have hmetric := (hkmetric k ((Nat.le_max_right _ _).trans hk)).2
   have hBopen : IsOpen B :=
-    isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist
+    isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist
       (X.obj (subseq k)).metric (Φ.map k z))
       continuous_const
   have hA : MeasurableSet A :=
@@ -211,22 +207,22 @@ theorem exists_pointed_buffered_ball_volume_le_at
   rw [himage] at hv
   exact hv.trans (mul_le_mul_right (measure_mono hAr) _)
 
-def MetricNoncollapsed (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
+def MetricNoncollapsed (P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     (kappa : ℝ) (scales : Set ℝ) : Prop :=
   ∀ x : P.M, ∀ r ∈ scales, 0 < r →
-    (∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) P.metric x r,
-      r ^ 4 * Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) P.metric y 4 (metricRm04At P.metric y) ≤ 1) →
+    (∀ y ∈ riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P.metric x r,
+      r ^ 4 * TensorInner.FiberMetric.normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P.metric y 4 (metricRm04At P.metric y) ≤ 1) →
     ENNReal.ofReal (kappa * r ^ 3) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M P.metric (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) P.metric x r)
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M P.metric (riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P.metric x r)
 
 end Pointed
 
-theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
-    (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
+theorem noncollapse_passes_to_limit (X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+    (P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps X P f) (conv : MetricConvergenceData F)
     (canonical_domains : ∀ k,
-      conv.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
-    (capture : MetricSourceCapture F) (complete : MetricComplete P)
+      conv.domain k = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData F k)
+    (capture : MetricSourceCapture F) (complete : Compactness.CheegerGromov.Pointed.MetricComplete P)
     {kappa : ℝ} (hkappa : 0 < kappa) (radii : ℕ → ℝ)
     (hradii : Filter.Tendsto radii Filter.atTop Filter.atTop)
     (hsource : ∀ i, MetricNoncollapsed (X.obj i) kappa (Set.Ioc 0 (radii i))) :
@@ -272,9 +268,9 @@ theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} Topology
       ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsqrt
   have hright : Filter.Tendsto (fun j =>
       ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ Module.finrank ℝ ThreeSpace)) *
-        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric z r))
+        riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric z r))
       Filter.atTop
-      (𝓝 (riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric z r))) := by
+      (𝓝 (riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric z r))) := by
     simpa only [one_mul] using ENNReal.Tendsto.mul_const hcoef (Or.inl one_ne_zero)
   rw [← hconv]
   refine le_of_tendsto_of_tendsto' hleft hright fun j => ?_
@@ -289,11 +285,11 @@ theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} Topology
       _ < r := (div_lt_self hr (by linarith))
   obtain ⟨kv, hkv⟩ :=
     exists_pointed_buffered_ball_volume_le_at
-      (I := Topology.Manifold.ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Φ := F) conv hreference complete z
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Φ := F) conv hreference complete z
       hsj he hbuffer he
   obtain ⟨kc, hkc⟩ :=
     DifferentialGeometry.Geometry.Metric.Convergence.exists_pointed_ball_curvature_control
-      (I := Topology.Manifold.ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Φ := F) conv canonical_domains complete z
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Φ := F) conv canonical_domains complete z
       hsj he hbuffer hcurvature
   obtain ⟨krad, hkrad⟩ := Filter.eventually_atTop.mp
     ((hradii.comp hf.tendsto_atTop).eventually (Filter.eventually_ge_atTop (s j)))
@@ -304,7 +300,7 @@ theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} Topology
     (hkc (max kv (max kc krad))
       (le_trans (le_max_left _ _) (le_max_right _ _)))
   have hnc' : ENNReal.ofReal kappa * ENNReal.ofReal (s j) ^ Module.finrank ℝ ThreeSpace ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.obj (f (max kv (max kc krad)))).M
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (X.obj (f (max kv (max kc krad)))).M
         (X.obj (f (max kv (max kc krad)))).metric
         (riemannianBallOf (X.obj (f (max kv (max kc krad)))).metric
           (F.map (max kv (max kc krad)) z) (s j)) := by

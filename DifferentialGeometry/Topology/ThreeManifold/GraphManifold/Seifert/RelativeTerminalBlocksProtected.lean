@@ -14,10 +14,10 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
-  {d : SeifertData}
+  {d : Seifert.Data.SeifertData}
 
 theorem selectedStar_pairing_pos (G : SelectedStarGroup σ.toTorus d) :
     0 < σ.toTorus.pairing.count := by
@@ -28,7 +28,7 @@ theorem selectedStar_pairing_pos (G : SelectedStarGroup σ.toTorus d) :
   · exact (Fin.cast σ.toTorus.externalCount_eq_zero j).elim0
 
 def selectedStarContraction (G : SelectedStarGroup σ.toTorus d) :
-    TorusPresentation (NoCuts.carrier Q) :=
+    TorusPresentation (Geometrization.carrier Q) :=
   G.relativeSelectedContraction (TorusPresentation.externalPiece_not_mem_of_closed _ _)
     (σ.toTorus.cutCarrier_kind_of_pos (σ.selectedStar_pairing_pos G))
 
@@ -95,4 +95,4 @@ theorem selectedStar_set_not_frozen (G : SelectedStarGroup σ.toTorus d)
     exact (σ.frozen_indecomposableNoncyclic hInc (Fin.pos (G.arm l)) _ hf x).2
       ((G.solid l).isCyclic_fundamentalGroup x)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

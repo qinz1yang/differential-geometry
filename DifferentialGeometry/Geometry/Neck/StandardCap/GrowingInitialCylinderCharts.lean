@@ -45,12 +45,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Function TopologicalSpace Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
-open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev GrowingInitialCylinderCharts.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev GrowingInitialCylinderCharts.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
@@ -121,7 +120,7 @@ theorem initialPolarDiffeomorph_metric_inner (e : (EuclideanSpace ℝ (Fin 3)) �
   have h := congrArg
     (fun g : SmoothRiemannianMetric GrowingInitialCylinderCharts.CylinderModel (GrowingInitialCylinderCharts.S2 × ℝ) => g.inner q v w)
     (pullback_roundCylinderMetric_roundCylinderDiffeomorph (n := 2) e a)
-  rw [Diffeomorph.pullbackMetric_inner] at h
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner] at h
   exact h
 
 theorem openCylinder_subset_polar_source (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3)))
@@ -141,7 +140,7 @@ def initialCylinderImage (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (Eucli
 def initialCylinderChart (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
     openCylinder L ≃ₘ⟮GrowingInitialCylinderCharts.CylinderModel, 𝓡 3⟯ initialCylinderImage e a L hfit :=
-  PartialDiffeomorph.toOpensDiffeo (initialPolarDiffeomorph e a)
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo (initialPolarDiffeomorph e a)
     (openCylinder_subset_polar_source e hfit)
 
 @[simp] theorem initialCylinderChart_apply (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
@@ -174,20 +173,20 @@ theorem initialCylinderImage_eq_shell (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗ�
 
 theorem initialCylinderChart_pullback (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
-    Diffeomorph.pullbackMetricCross (metric.restrictOpen (initialCylinderImage e a L hfit))
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (metric.restrictOpen (initialCylinderImage e a L hfit))
       (initialCylinderChart e a L hfit) =
         (roundCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).restrictOpen (openCylinder L) := by
   apply SmoothRiemannianMetric.ext_inner
   intro q v w
-  rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
     SmoothRiemannianMetric.restrictOpen_inner, initialCylinderChart_apply]
   rw [show mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialCylinderChart e a L hfit) q v =
       mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialPolarDiffeomorph e a) q.val v from
-    PartialDiffeomorph.mfderiv_toOpensDiffeo _
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo _
       (openCylinder_subset_polar_source e hfit) q v]
   rw [show mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialCylinderChart e a L hfit) q w =
       mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialPolarDiffeomorph e a) q.val w from
-    PartialDiffeomorph.mfderiv_toOpensDiffeo _
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo _
       (openCylinder_subset_polar_source e hfit) q w]
   exact initialPolarDiffeomorph_metric_inner e a q.val (by linarith [q.property.1]) v w
 

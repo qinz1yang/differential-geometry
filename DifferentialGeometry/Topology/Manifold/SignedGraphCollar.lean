@@ -36,7 +36,7 @@ theorem exists_smoothTwoSidedCollar_of_signed_partialDiffeomorph_graph [CompactS
   let V : TopologicalSpace.Opens M :=
     ⟨Φ '' (O : Set (N × ℝ)), image_opens_isOpen Φ hO⟩
   let d : Diffeomorph (I.prod 𝓘(ℝ)) J O V ∞ :=
-    PartialDiffeomorph.toOpensDiffeo Φ (show (O : Set (N × ℝ)) ⊆ Φ.source from Subset.rfl)
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ (show (O : Set (N × ℝ)) ⊆ Φ.source from Subset.rfl)
   obtain ⟨c, hcr, hstrip, hpoint⟩ := exists_smoothTwoSidedCollar_of_product_chart_graph
     O V d a ha hgraph hr
   change SmoothTwoSidedCollar I J (fun p ↦ Φ (p, a p)) at c

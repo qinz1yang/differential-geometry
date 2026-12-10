@@ -20,7 +20,7 @@ def ballCutoffArgument (center : E) (r R : ℝ) (x : E) : ℝ :=
   1 + (‖x - center‖ ^ 2 - r ^ 2) / (R ^ 2 - r ^ 2)
 
 def ballCutoff (center : E) (r R : ℝ) (x : E) : ℝ :=
-  CutoffProfile.value (ballCutoffArgument center r R x)
+  Calculus.Cutoff.Profile.value (ballCutoffArgument center r R x)
 
 def ballCutoffArgumentFDeriv [InnerProductSpace ℝ E]
     (center : E) (r R : ℝ) (x : E) : E →L[ℝ] ℝ :=
@@ -33,22 +33,22 @@ def ballCutoffArgumentFDeriv2 [InnerProductSpace ℝ E]
 
 def ballCutoffFDeriv [InnerProductSpace ℝ E]
     (center : E) (r R : ℝ) (x : E) : E →L[ℝ] ℝ :=
-  deriv CutoffProfile.value (ballCutoffArgument center r R x) •
+  deriv Calculus.Cutoff.Profile.value (ballCutoffArgument center r R x) •
     ballCutoffArgumentFDeriv center r R x
 
 def ballCutoffFDeriv2 [InnerProductSpace ℝ E]
     (center : E) (r R : ℝ) (x : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  deriv CutoffProfile.value (ballCutoffArgument center r R x) •
+  deriv Calculus.Cutoff.Profile.value (ballCutoffArgument center r R x) •
       ballCutoffArgumentFDeriv2 r R +
-    (deriv (deriv CutoffProfile.value) (ballCutoffArgument center r R x) •
+    (deriv (deriv Calculus.Cutoff.Profile.value) (ballCutoffArgument center r R x) •
         ballCutoffArgumentFDeriv center r R x).smulRight
       (ballCutoffArgumentFDeriv center r R x)
 
 def ballCutoffFDerivBound (r R : ℝ) : ℝ :=
-  CutoffProfile.derivBound * (2 * R / (R ^ 2 - r ^ 2))
+  Calculus.Cutoff.Profile.derivBound * (2 * R / (R ^ 2 - r ^ 2))
 
 def ballCutoffFDeriv2Bound (r R : ℝ) : ℝ :=
-  CutoffProfile.derivBound *
+  Calculus.Cutoff.Profile.derivBound *
     (2 / (R ^ 2 - r ^ 2) + (2 * R / (R ^ 2 - r ^ 2)) ^ 2)
 
 end DifferentialGeometry.Analysis

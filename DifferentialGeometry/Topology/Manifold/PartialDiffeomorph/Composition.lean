@@ -11,15 +11,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-protected noncomputable def PartialDiffeomorph.refl (M : Type u) [TopologicalSpace M]
+protected noncomputable def refl (M : Type u) [TopologicalSpace M]
     [ChartedSpace H M] :
     PartialDiffeomorph I I M M (∞ : WithTop ℕ∞) where
   toPartialEquiv := PartialEquiv.refl M
@@ -28,7 +28,7 @@ protected noncomputable def PartialDiffeomorph.refl (M : Type u) [TopologicalSpa
   contMDiffOn_toFun := contMDiff_id.contMDiffOn
   contMDiffOn_invFun := contMDiff_id.contMDiffOn
 
-namespace CheegerGromovCompactness
+
 
 section Chain
 
@@ -301,5 +301,5 @@ theorem chainComp_coe_head {Mf : ℕ → Type u} [∀ j, TopologicalSpace (Mf j)
 
 end Chain
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

@@ -45,8 +45,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
@@ -107,7 +107,7 @@ end TorusCircleExamples
 section TorusCircleMultiplicity
 
 open Set Function Metric
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -117,7 +117,7 @@ theorem circle_multiplicity_const_ge :
   have hq : (0 : ℝ) ≤ 1 / 2000000 := by norm_num
   have hω := euclideanUnitBallVolume_pos 3
   have hlow :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
+    DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
       (n := 3) (by norm_num) (q := 1 / 2000000) (R := 3 * 2000000 + 2 / 3) (by norm_num)
   have hup :=
     DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
@@ -126,7 +126,7 @@ theorem circle_multiplicity_const_ge :
     lt_of_le_of_lt (Real.exp_le_exp.mpr (by norm_num)) DifferentialGeometry.Analysis.exp_half_lt_two
   have hpos : 0 < modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) :=
     lt_of_lt_of_le (by positivity)
-      (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
+      (DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
         (n := 3) (by norm_num) (q := 1 / 2000000) (R := 1 / 3) (by norm_num))
   rw [le_div_iff₀ hpos]
   have h1 : modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) ≤

@@ -38,10 +38,10 @@ noncomputable section
 
 open Bundle Filter Function Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section ModelCharts
 
@@ -71,8 +71,8 @@ end ModelCharts
 
 section NormalBundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -96,7 +96,7 @@ local notation "IN" => ModelWithCorners.prod
 local notation "NB" => TotalSpace FN (normalBundleFiber (I := I) g S)
 
 theorem embeddedSlice_inclusion_isSmoothEmbedding
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
     IsSmoothEmbedding IB I ∞ (Subtype.val : S → M) := by
@@ -192,7 +192,7 @@ theorem embeddedSlice_inclusion_isSmoothEmbedding
 
 end NormalBundle
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 section
 
 set_option autoImplicit false
@@ -202,13 +202,13 @@ open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -224,7 +224,7 @@ theorem exists_soul_normal_diffeomorph
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
-    ∃ (S : Set M) (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅),
+    ∃ (S : Set M) (hconv : SoulConvexCore.IsTotallyConvex g S) (hB : relBoundary I S = ∅),
       S.Nonempty ∧ IsCompact S ∧ PathConnectedSpace S ∧
       maxSliceDim I S < Module.finrank ℝ E ∧
       (∀ (x : M), x ∈ S → ∀ v : TangentSpace I x, v ∈ sliceTangent I S x →
@@ -244,7 +244,7 @@ theorem exists_soul_normal_diffeomorph
   classical
   obtain ⟨S, hSne, hScomp, hconv, hB, hdim, r₀, hr₀, hd, hradial, hfields⟩ :=
     exists_soul_set_with_radial_escape_flow g hEnorm hsec p
-  have hconnected := IsTotallyConvex.pathConnectedSpace g hEnorm hconv hSne
+  have hconnected := SoulConvexCore.IsTotallyConvex.pathConnectedSpace g hEnorm hconv hSne
   have hgeodesic : ∀ (x : M), x ∈ S → ∀ v : TangentSpace I x,
       v ∈ sliceTangent I S x → ∀ t : ℝ, intrinsicGeodesic g hEnorm x v t ∈ S :=
     fun _ hx _ hv t => intrinsicGeodesic_mem_of_relBoundary_eq_empty g hEnorm
@@ -331,7 +331,7 @@ theorem soul_openDisk_bundle_onto_manifold
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
-    ∃ (S : Set M) (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅),
+    ∃ (S : Set M) (hconv : SoulConvexCore.IsTotallyConvex g S) (hB : relBoundary I S = ∅),
       S.Nonempty ∧ IsCompact S ∧
       let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
       let _ := embeddedSliceChartedSpace hS
@@ -361,6 +361,6 @@ theorem soul_openDisk_bundle_onto_manifold
   simp only [smul_zero]
   exact hΘ q
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 end
 end

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPa
 
 open CategoryTheory
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordConnectors
+namespace DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem
 
 universe u
 
@@ -122,7 +122,7 @@ theorem basedPathClass_boundaryWord_mem_of_caseThree_mem {a b : X}
     have h := N.inv_mem h₂
     rwa [show (T * U * P * S)⁻¹ = S⁻¹ * P⁻¹ * U⁻¹ * T⁻¹ by group] at h
   have key : S⁻¹ * T⁻¹ * U⁻¹ * P⁻¹ ∈ N :=
-    BoundaryWordElimination.boundaryWord_mem_of_caseThree_mem k₁ k₂
+    LoopTheorem.boundaryWord_mem_of_caseThree_mem k₁ k₂
   have h := N.inv_mem key
   rwa [show (S⁻¹ * T⁻¹ * U⁻¹ * P⁻¹)⁻¹ = P * U * T * S by group] at h
 
@@ -145,7 +145,7 @@ theorem basedPathClass_boundaryWord_mem_of_caseFour_mem {a b : X}
     have h := N.inv_mem h₂
     rwa [show (P⁻¹ * U * T⁻¹ * S)⁻¹ = S⁻¹ * (T⁻¹)⁻¹ * U⁻¹ * (P⁻¹)⁻¹ by group] at h
   have key : S⁻¹ * T⁻¹ * U⁻¹ * P⁻¹ ∈ N :=
-    BoundaryWordElimination.boundaryWord_mem_of_caseFour_mem k₁ k₂
+    LoopTheorem.boundaryWord_mem_of_caseFour_mem k₁ k₂
   have h := N.inv_mem key
   rwa [show (S⁻¹ * T⁻¹ * U⁻¹ * P⁻¹)⁻¹ = P * U * T * S by group] at h
 
@@ -188,4 +188,4 @@ theorem loopClassMeets_boundaryWord_of_caseFour [PathConnectedSpace X] {x a b : 
     ((loopClassMeets_pathToCircle_iff_basedPathClass_mem_comap q N _).mp h₁)
     ((loopClassMeets_pathToCircle_iff_basedPathClass_mem_comap q N _).mp h₂)
 
-end DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordConnectors
+end DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem

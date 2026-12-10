@@ -13,17 +13,19 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem recordsKRescale_factor (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
-    {p q : CutoffParameters} {T₀ : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.recordsKRescale_factor (K : Surgery.Topology.RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
+    {p q : Surgery.Topology.CutoffParameters} {T₀ : ℝ}
     (recordsK : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
-      GeometricCutoffRecord K.toHistory i p)
-    (recs : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i q)
+      Surgery.Topology.GeometricCutoffRecord K.toHistory i p)
+    (recs : ∀ i : Fin K.eventCount, Surgery.Topology.GeometricCutoffRecord K.toHistory i q)
     (hrp : ∀ (i : Fin K.eventCount) (hi : T₀ ≤ K.time i.succ),
       (recordsK i hi).nominalRadius =
         (recs i).nominalRadius ∧
@@ -63,11 +65,11 @@ theorem recordsKRescale_factor (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 <
 
 end RetainedCoreHistory
 
-theorem hnomId_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} {hc : ∀ n, 0 < c n}
-    {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters} {q q' : CutoffParameters}
+theorem hnomId_rescale {Ko : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} {c : ℕ → ℝ} {hc : ∀ n, 0 < c n}
+    {T₀ : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters} {q q' : Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
-      GeometricCutoffRecord (Ko n).toHistory i (p n))
-    (recsO : ∀ n (i : Fin (Ko n).eventCount), GeometricCutoffRecord (Ko n).toHistory i q)
+      Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i (p n))
+    (recsO : ∀ n (i : Fin (Ko n).eventCount), Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i q)
     (hrp : ∀ n (i : Fin (Ko n).eventCount) (hi : T₀ n ≤ (Ko n).time i.succ),
       (recordsK n i hi).nominalRadius =
         (recsO n i).nominalRadius ∧
@@ -84,7 +86,7 @@ theorem hnomId_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} 
           ((recsO n i).static b).inclusion
             (((recsO n i).static b).witness.cap z))
     (recsN : ∀ n (i : Fin ((Ko n).rescale (c n) (hc n)).eventCount),
-      GeometricCutoffRecord ((Ko n).rescale (c n) (hc n)).toHistory i q')
+      Surgery.Topology.GeometricCutoffRecord ((Ko n).rescale (c n) (hc n)).toHistory i q')
     (hrecsN : ∀ n (i : Fin ((Ko n).rescale (c n) (hc n)).eventCount) h,
       (recsN n i).nominalRadius h = (recsO n i).nominalRadius h / Real.sqrt (c n)) :
     ∀ n (i : Fin ((Ko n).rescale (c n) (hc n)).eventCount)
@@ -96,14 +98,14 @@ theorem hnomId_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} 
 
 theorem KdataRescale_nominal :
     ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
-    ∀ (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-      (Ctime₀ : ℝ≥0) (Q T₀ : ℕ → ℝ) (p pF : ℕ → CutoffParameters)
+    ∀ (Ko : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
+      (Ctime₀ : ℝ≥0) (Q T₀ : ℕ → ℝ) (p pF : ℕ → Surgery.Topology.CutoffParameters)
       (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
-        GeometricCutoffRecord (Ko n).toHistory i (p n))
+        Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i (p n))
       (a₀ : ℕ → ℝ),
-      (recordsF : ∀ n i, GeometricCutoffRecord (Ko n).toHistory i (pF n)) →
+      (recordsF : ∀ n i, Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i (pF n)) →
       (∀ n, 0 < a₀ n) →
-      (∀ n x, InFixedHamiltonIveyRegion ((Ko n).initialMetric 0) (a₀ n) x ∧
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion ((Ko n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((Ko n).initialMetric 0) x) →
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
       (∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
@@ -127,7 +129,7 @@ theorem KdataRescale_nominal :
               (((recordsK n i hi).static b).witness.cap z) =
             ((recordsF n i).static b).inclusion
               (((recordsF n i).static b).witness.cap z)) →
-      (∀ n x, InFixedHamiltonIveyRegion (((Ko n).rescale (c n) (hc n)).initialMetric 0)
+      (∀ n x, Surgery.Topology.InFixedHamiltonIveyRegion (((Ko n).rescale (c n) (hc n)).initialMetric 0)
           (a₀ n / c n) x ∧
         -3 / (a₀ n / c n) ≤
           metricScalarAt (((Ko n).rescale (c n) (hc n)).initialMetric 0) x) ∧
@@ -165,11 +167,11 @@ theorem KdataRescale_nominal :
   exact ⟨h1, h2, h3, h4, h5, h6, h7,
     fun n i hi => (Ko n).recordsKRescale_factor (hc n) (recordsK n) (recordsF n) (hrp n) i hi⟩
 
-theorem hdistC_of_native_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ)
-    (hc : ∀ n, 0 < c n) {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters} {q : CutoffParameters}
+theorem hdistC_of_native_rescale (Ko : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (c : ℕ → ℝ)
+    (hc : ∀ n, 0 < c n) {T₀ : ℕ → ℝ} {p : ℕ → Surgery.Topology.CutoffParameters} {q : Surgery.Topology.CutoffParameters}
     (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →
-      GeometricCutoffRecord (Ko n).toHistory i (p n))
-    (recsO : ∀ n (i : Fin (Ko n).eventCount), GeometricCutoffRecord (Ko n).toHistory i q)
+      Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i (p n))
+    (recsO : ∀ n (i : Fin (Ko n).eventCount), Surgery.Topology.GeometricCutoffRecord (Ko n).toHistory i q)
     (hrp : ∀ n (i : Fin (Ko n).eventCount) (hi : T₀ n ≤ (Ko n).time i.succ),
       (recordsK n i hi).nominalRadius =
           (recsO n i).nominalRadius ∧
@@ -199,7 +201,7 @@ theorem hdistC_of_native_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ
       aSeed n ≤ Tn n)
     (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, (((Ko n).rescale (c n) (hc n)).toHistory.stageAt (Tn n)).Carrier)
-    (seedTrace : ∀ n, BackwardPointTrace ((Ko n).rescale (c n) (hc n)).toHistory (((Ko
+    (seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace ((Ko n).rescale (c n) (hc n)).toHistory (((Ko
       n).rescale (c n) (hc n)).toHistory.activeStage (aSeed n))
       (((Ko n).rescale (c n) (hc n)).toHistory.activeStage (Tn n)) (((Ko n).rescale (c n)
         (hc n)).toHistory.activeStage_mono (haT n)) (pT n))
@@ -234,7 +236,7 @@ theorem hdistC_of_native_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ
       ∀ (v : Icc (0 : ℝ) ((Ko n).rescale (c n) (hc n)).toHistory.horizon) (hav : aSeed n ≤ v)
         (hvs : v ≤ σ n),
         (σ n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace ((Ko n).rescale (c n) (hc n)).toHistory (((Ko n).rescale (c
+      ∀ tr : Surgery.Topology.BackwardPointTrace ((Ko n).rescale (c n) (hc n)).toHistory (((Ko n).rescale (c
         n) (hc n)).toHistory.activeStage v) (((Ko n).rescale (c n) (hc
         n)).toHistory.activeStage (σ n))
           (((Ko n).rescale (c n) (hc n)).toHistory.activeStage_mono hvs) x,
@@ -260,4 +262,4 @@ theorem hdistC_of_native_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ
     hcanK hacc hrad hord hT₀ hTn hsel4 hδK
     (hnomId_rescale recordsK recsO hrp (fun n i => d.native.records n i) hdS)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

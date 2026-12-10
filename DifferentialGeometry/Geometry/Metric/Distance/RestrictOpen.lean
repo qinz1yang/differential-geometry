@@ -48,8 +48,8 @@ theorem riemannianEDistOf_restrictOpen_le_of_subset
 
 end RestrictOpenComparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -61,7 +61,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem riemannianEDistOf_restrictOpen_eq_of_closedBall_subset
     (g : SmoothRiemannianMetric I M)
-    (hNorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (U : TopologicalSpace.Opens M) {n q : U}
     (hball : Metric.closedBall (n : M) (dist (n : M) (q : M)) ⊆ U) :
     riemannianEDistOf (g.restrictOpen U) n q = edist (n : M) (q : M) := by
@@ -141,7 +141,7 @@ theorem riemannianEDistOf_restrictOpen_eq_of_closedBall_subset
       (v : TangentSpace I x) : g.inner x v v =
         (g.restrictOpen U).inner (j.symm x)
           (mfderiv I I (j.symm : M → U) x v) (mfderiv I I (j.symm : M → U) x v) :=
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.metric_identity_of_partialDiffeomorph_inverse
+    DifferentialGeometry.Geometry.Geodesic.Convergence.metric_identity_of_partialDiffeomorph_inverse
       (g.restrictOpen U) g j hmetric x (hsource hx) v v
   have hlo := le_riemannianEDistOf_map_of_buffered g (g.restrictOpen U) j.symm (n : M)
     (lam := 0) (by norm_num) hcpt hsource

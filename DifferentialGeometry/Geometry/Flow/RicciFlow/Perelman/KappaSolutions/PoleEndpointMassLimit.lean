@@ -33,14 +33,13 @@ import all Mathlib.Topology.Metrizable.Basic
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
 
 open Set
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -48,7 +47,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
+  {D : Analysis.TimeInterval.RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
 
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -56,8 +55,8 @@ private local instance : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_rmNormSq_ne_zero_at_of_negative
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {b : ℝ} (hb : b < 0) :
@@ -72,7 +71,7 @@ theorem exists_rmNormSq_ne_zero_at_of_negative
     apply Real.sqrt_pos.2
     exact lt_of_le_of_ne
       (by
-        simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
+        simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
           normSq0S_nonneg (I := I) (F.S.metric t) y 4 (F.S.rm04 t y))
       (Ne.symm hy)
   have hscalar_t : 0 < F.S.scalar t y := by
@@ -98,7 +97,7 @@ theorem exists_rmNormSq_ne_zero_at_of_negative
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval,
-      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
+      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply] using hF.nonnegativeCurvatureOperator s
       (D.regular_subset hs) z n c v w
   have hIic : Iic b ⊆ D.regular := by
@@ -127,9 +126,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -137,13 +136,13 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-local instance PoleEndpointOriginalMass.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
-local instance PoleEndpointOriginalMass.instChartedSpaceM : ChartedSpace H F.M := F.charted
-local instance PoleEndpointOriginalMass.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
-local instance PoleEndpointOriginalMass.instT2SpaceM : T2Space F.M := F.t2
-local instance PoleEndpointOriginalMass.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointOriginalMass.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointOriginalMass.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointOriginalMass.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointOriginalMass.instT2SpaceM : T2Space F.M := F.t2
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointOriginalMass.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
@@ -159,8 +158,8 @@ private theorem volume_scale_inv_coefficient {s : ℝ} (hs : 0 < s) :
   ring
 
 theorem poleEndpoint_lintegral_original_redLength
-    (hcar : ancientTimeInterval.carrier = Iic 0) (hreg : ancientTimeInterval.regular = Iio 0)
-    (b : ℝ) (hbmem : b ∈ ancientTimeInterval.carrier)
+    (hcar : DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier = Iic 0) (hreg : DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular = Iio 0)
+    (b : ℝ) (hbmem : b ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier)
     (tau : ℕ → ℝ) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) (p : F.M) :
     let Y := poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -196,8 +195,8 @@ theorem poleEndpoint_lintegral_original_redLength
   ring
 
 theorem poleEndpoint_lintegral_pole_redLength
-    (hcar : ancientTimeInterval.carrier = Iic 0) (hreg : ancientTimeInterval.regular = Iio 0)
-    (b : ℝ) (hbmem : b ∈ ancientTimeInterval.carrier)
+    (hcar : DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier = Iic 0) (hreg : DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular = Iio 0)
+    (b : ℝ) (hbmem : b ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier)
     (tau : ℕ → ℝ) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) (p : F.M) :
     let U := poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -229,9 +228,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -239,9 +238,9 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-local instance AncientPotentialMeasurability.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.AncientPotentialMeasurability.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceAncientPotentialMeasurability : ChartedSpace H F.M := F.charted
 local instance instIsManifoldAncientPotentialMeasurability : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
@@ -274,9 +273,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -284,13 +283,13 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-local instance PoleEndpointPotentialIntegrability.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
-local instance PoleEndpointPotentialIntegrability.instChartedSpaceM : ChartedSpace H F.M := F.charted
-local instance PoleEndpointPotentialIntegrability.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
-local instance PoleEndpointPotentialIntegrability.instT2SpaceM : T2Space F.M := F.t2
-local instance PoleEndpointPotentialIntegrability.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointPotentialIntegrability.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointPotentialIntegrability.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointPotentialIntegrability.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointPotentialIntegrability.instT2SpaceM : T2Space F.M := F.t2
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointPotentialIntegrability.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
@@ -374,9 +373,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -384,13 +383,13 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-local instance PoleEndpointPotentialMassComparison.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
-local instance PoleEndpointPotentialMassComparison.instChartedSpaceM : ChartedSpace H F.M := F.charted
-local instance PoleEndpointPotentialMassComparison.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
-local instance PoleEndpointPotentialMassComparison.instT2SpaceM : T2Space F.M := F.t2
-local instance PoleEndpointPotentialMassComparison.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointPotentialMassComparison.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointPotentialMassComparison.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointPotentialMassComparison.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointPotentialMassComparison.instT2SpaceM : T2Space F.M := F.t2
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointMassLimit.PoleEndpointPotentialMassComparison.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
@@ -442,7 +441,7 @@ theorem poleEndpoint_integral_exp_redLength_sub_tendsto_zero
   obtain ⟨C, hC, hquarter⟩ := exists_poleEndpoint_lintegral_exp_neg_redLength_quarter_bound
     F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma p hancient hbase
   have hCeq : ENNReal.ofReal C.toReal = C := ENNReal.ofReal_toReal hC.ne
-  apply DifferentialGeometry.Analysis.Measure.tendsto_integral_exp_neg_sub_integral_exp_neg_zero
+  apply DifferentialGeometry.Analysis.Integration.Integral.tendsto_integral_exp_neg_sub_integral_exp_neg_zero
     mu f g (C := C.toReal)
   · exact Eventually.of_forall fun i =>
       (measurable_redLength_of_ancient F hF le_rfl (htau i) p).aemeasurable
@@ -490,9 +489,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -500,7 +499,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance PoleEndpointMassLimit.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance instChartedSpacePoleEndpointMassLimit : ChartedSpace H F.M := F.charted
@@ -652,7 +651,7 @@ private theorem asymptoticReducedVolume_eq_terminal_of_nonflat_pole
     (hdim : 2 ≤ Module.finrank ℝ E) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) {b : ℝ} (hb : b < 0)
     (x : F.M)
-    (hx : Tensor0SBundle.normSq0S (F.S.metric b) x 4 (F.S.rm04 b x) ≠ 0)
+    (hx : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (F.S.metric b) x 4 (F.S.rm04 b x) ≠ 0)
     (p : F.M) :
     asymptoticReducedVolume F.S b p = asymptoticReducedVolume F.S 0 p := by
   let tau : ℕ → ℝ := fun i => (i : ℝ) + 1 - b

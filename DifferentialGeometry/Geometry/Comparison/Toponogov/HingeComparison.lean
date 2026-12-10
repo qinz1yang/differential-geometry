@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
 public import DifferentialGeometry.Geometry.Metric.TangentAngle
 
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
+
 @[expose] public section
 section
 open _root_.Manifold
@@ -121,9 +123,8 @@ open scoped ENNReal Manifold ContDiff Topology
 namespace DifferentialGeometry.Toponogov
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 open DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -311,7 +312,7 @@ private theorem exists_smoothArmRepresentative
       _ ⊆ closure (Ioo 0 a) := subset_rfl
   have hfinalSmooth : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ sigmaFinal
       (Ioo (-bLeft) bRight) :=
-    isGeodesicOn_contMDiffOn_infty (I := I) g isOpen_Ioo hfinalGeo hfinalCont
+    Geodesic.Chart.isGeodesicOn_contMDiffOn_infty (I := I) g isOpen_Ioo hfinalGeo hfinalCont
   let margin : ℝ := min bLeft (bRight - a)
   have hmargin : 0 < margin := lt_min hbLeft (sub_pos.mpr hbRight)
   let A : ℝ := -margin / 2

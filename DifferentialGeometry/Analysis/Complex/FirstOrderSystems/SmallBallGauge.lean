@@ -96,13 +96,13 @@ theorem exists_small_ball_unit_integral_gauge
       ‖A_R w‖ ≤ ‖A_R‖ :=
     Eventually.of_forall fun w => A_R.norm_coe_le_norm w
   obtain ⟨P, hPfix, hnear, hunit, hintegral⟩ :=
-    CauchyTransform.exists_unit_bounded_integral_fixedPoint a R hR A_R hAmeas
+    Analysis.Complex.CauchyTransform.exists_unit_bounded_integral_fixedPoint a R hR A_R hAmeas
       ‖A_R‖ (norm_nonneg A_R) hAnorm (by linarith)
   have hcoef (Q : C(closedBall a R, V →L[ℂ] V)) :
-      CauchyTransform.boundedCoefficientCauchyTransform hR A_R hAmeas (norm_nonneg A_R) hAnorm Q =
+      Analysis.Complex.CauchyTransform.boundedCoefficientCauchyTransform hR A_R hAmeas (norm_nonneg A_R) hAnorm Q =
         diskCauchyTransform a R hR (A_R * Q) := by
     ext z
-    simp only [CauchyTransform.boundedCoefficientCauchyTransform_apply,
+    simp only [Analysis.Complex.CauchyTransform.boundedCoefficientCauchyTransform_apply,
       diskCauchyTransform_apply, ContinuousMap.mul_apply]
   have hP : P = 1 + diskCauchyTransform a R hR (A_R * P) := by
     simpa only [hcoef P] using hPfix

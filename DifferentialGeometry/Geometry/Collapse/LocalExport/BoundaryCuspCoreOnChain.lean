@@ -12,26 +12,24 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 section Generic
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-theorem abs_chainBoundaryUContinuousLinearMap_le (b : κ) (w : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
+theorem abs_chainBoundaryUContinuousLinearMap_le (b : κ) (w : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
     |chainBoundaryUContinuousLinearMap (ι := ι) b w| ≤ ‖w‖ := by
   rw [← Real.norm_eq_abs]
   calc ‖chainBoundaryUContinuousLinearMap (ι := ι) b w‖ = ‖(w (Sum.inr b)).fst 0‖ := rfl
@@ -41,9 +39,9 @@ theorem abs_chainBoundaryUContinuousLinearMap_le (b : κ) (w : BlockSpace (fun _
 
 theorem abs_mvfderiv_chainBoundaryU_sub_le {E' H' M : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M]
-    [ChartedSpace H' M] {E F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)} {η : M → ℝ} {x : M}
-    (b : κ) (hE : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²)) E x)
-    (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²)) F x)
+    [ChartedSpace H' M] {E F : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)} {η : M → ℝ} {x : M}
+    (b : κ) (hE : MDifferentiableAt I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) E x)
+    (hF : MDifferentiableAt I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) F x)
     (hη : ∀ᶠ y in 𝓝 x, (augmentedBoundaryCoord b (F y)).1 = η y) (v : TangentSpace I x) :
     |mvfderiv I (fun y => chainBoundaryU E b y - η y) x v| ≤
       ‖mvfderiv I E x v - mvfderiv I F x v‖ := by

@@ -16,7 +16,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Algebra.Group
 
@@ -154,4 +154,4 @@ theorem PoincareStandardConnectedSumPresentation.factors_trivial_of_simplyConnec
   DifferentialGeometry.Topology.poincareStandard_factors_trivial_of_fundamentalGroupEquivOfIsometric
     Gamma b p.result.basepoint (p.connectedSumFundamentalGroupEquiv Gamma b)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

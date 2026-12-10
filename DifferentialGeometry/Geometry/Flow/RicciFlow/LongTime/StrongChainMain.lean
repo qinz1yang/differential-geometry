@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pBase C P g)
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hpref : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (S.observation n).parameters.neckRadius t)
@@ -33,10 +33,10 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
         ((S.state n).parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) C.epsilon C1 C2 x,
           W.capTubeHasNeckChart C.epsilon ∧
-          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ) (G : ((S.state n).history.stage
                 ((S.state n).history.toHistory.activeStage t)).IncomingSlab
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),
@@ -48,9 +48,9 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier, (q.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness s.metric C.epsilon C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric C.epsilon C1 C2 x,
         W.capTubeHasNeckChart C.epsilon ∧
-        ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+        ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
@@ -79,16 +79,16 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
       s.history.time (Fin.last s.history.eventCount) :=
     (R1.time_eq _).trans (congrArg s.history.time hcast)
   have hdom : s.time ∈ (H.toHistory.restrict tH).stageDomain (Fin.last _) := by
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last]
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last]
     exact ⟨(H.toHistory.restrict tH).time_le_horizon, le_rfl⟩
   have hmetric : HEq (H.toHistory.stageMetric (H.toHistory.activeStage tH) s.time) s.metric := by
     have h1 := H.toHistory.restrict_stageMetric tH (Fin.last _) s.time hdom
     have h2 := R1.metric_heq (Fin.last _) s.time hdom
     rw [hcast] at h2
     exact h1.symm.trans h2
-  let xH : (H.toHistory.stageAt tH).Carrier := DifferentialGeometry.RicciFlow.Surgery.Topology.castPoint hstage.symm x
+  let xH : (H.toHistory.stageAt tH).Carrier := DifferentialGeometry.RicciFlow.LongTime.castPoint hstage.symm x
   have hxH : HEq xH x := s16d_castPoint_heq hstage.symm x
-  have hscal := metricScalarAt_eq_of_heq hstage hmetric hxH
+  have hscal := SpatialCanonicalWitness.metricScalarAt_eq_of_heq hstage hmetric hxH
   have hρ : q.neckRadius s.time = (S.state (⌈s.time⌉₊ + 1)).parameters.neckRadius s.time :=
     hpref _ s.time ⟨s.positive.le, htN⟩
   have hthr : ((S.state (⌈s.time⌉₊ + 1)).parameters.neckRadius tH ^ 2)⁻¹ < metricScalarAt
@@ -112,14 +112,14 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
   have hK := H.toHistory.historyStrongNeckFull_restrict tH (Fin.last _) G hGf
   have hGK := H.toHistory.incomingAgree_restrict_last tH G (t := s.time) le_rfl hGa
   refine ⟨s', castSlab hstage htime G, ?_, ?_⟩
-  · exact ObservedHistory.incomingAgree_of_samePresentation_last R1
+  · exact EventData.ObservedHistory.incomingAgree_of_samePresentation_last R1
       (s16d_castSlab_heq hstage htime G) le_rfl hGK
-  · exact ObservedHistory.HistoryStrongNeckFull.of_samePresentation R1 R1.count_eq
+  · exact EventData.ObservedHistory.HistoryStrongNeckFull.of_samePresentation R1 R1.count_eq
       (s16d_castSlab_heq hstage htime G) hxH hK
 
 theorem strongCanonicalSupply_of_stateStrong {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hTower : F.tower = S.tower) (q : CutoffParameters)
     (hpref : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (S.observation n).parameters.neckRadius t)
@@ -131,10 +131,10 @@ theorem strongCanonicalSupply_of_stateStrong {pBase : CutoffParameters}
         ((S.state n).parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) C.epsilon C1 C2 x,
           W.capTubeHasNeckChart C.epsilon ∧
-          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ) (G : ((S.state n).history.stage
                 ((S.state n).history.toHistory.activeStage t)).IncomingSlab
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),
@@ -149,7 +149,7 @@ theorem strongCanonicalSupply_of_stateStrong {pBase : CutoffParameters}
     (hfull_of_stateStrong S F hTower q hpref C1 C2 hstrong)
 
 theorem exists_w1_params_strong {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pBase C P g)
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
     (hstrong : ∀ n : ℕ, ∀ t : Icc (0 : ℝ) (S.state n).history.toHistory.horizon,
@@ -159,11 +159,11 @@ theorem exists_w1_params_strong {pBase : CutoffParameters} {C : ClosedBirthConst
         ((S.state n).parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((S.state n).history.toHistory.stageMetric
             ((S.state n).history.toHistory.activeStage t) t) C.epsilon (max C.C1s C.Cbirth)
             (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
           W.capTubeHasNeckChart C.epsilon ∧
-          ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
+          ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
             ∃ (s' : ℝ) (G : ((S.state n).history.stage
                 ((S.state n).history.toHistory.activeStage t)).IncomingSlab
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),

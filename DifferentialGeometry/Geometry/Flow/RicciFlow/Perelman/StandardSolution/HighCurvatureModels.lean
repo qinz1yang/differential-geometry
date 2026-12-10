@@ -12,11 +12,10 @@ open Set
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-abbrev HighCurvatureModels.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem PartialStandardSolution.phiAlmostNonnegative
     (S : PartialStandardSolution) {Phi : ℝ → ℝ} (hPhi : ∀ r, 0 ≤ Phi r) :
@@ -31,7 +30,7 @@ private theorem standard_late_slab_spatial_noncollapse
     (S : PartialStandardSolution) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (hb : b ∈ S.domain) (hb1 : b < 1) :
     SpatiallyKappaNoncollapsedBelowScale
-      S.toSolutionOn (RealTimeInterval.closed a b hab)
+      S.toSolutionOn (Analysis.TimeInterval.RealTimeInterval.closed a b hab)
       (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt (5000 * a)) := by
   refine ⟨by positivity, ?_⟩
   intro t B hr
@@ -40,26 +39,26 @@ private theorem standard_late_slab_spatial_noncollapse
       ⟨ha.le.trans t.property.1, (ENNReal.ofReal_le_ofReal t.property.2).trans_lt
         ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos b).mp hb).2⟩
   let t₀ : (lifetimeInterval S.lifetime S.lifetime_pos).FlowTime := ⟨t, ht⟩
-  let B₀ : FlowMetricBall S.toSolutionOn t₀ := ⟨B.center, B.radius, B.radius_pos⟩
+  let B₀ : Noncollapsing.FlowMetricBall S.toSolutionOn t₀ := ⟨B.center, B.radius, B.radius_pos⟩
   exact S.spatially_noncollapsed_of_time_ge t₀ t.property.1
     (t.property.2.trans_lt hb1) B₀ hr
 
 private theorem standard_late_slab_scaled_properties
     (S : PartialStandardSolution) {a b A : ℝ} (ha : 0 < a) (hab : a < b)
     (hb : b ∈ S.domain) (hb1 : b < 1) (hA : 0 < A) :
-    let D₀ := RealTimeInterval.closed a b hab.le
+    let D₀ := Analysis.TimeInterval.RealTimeInterval.closed a b hab.le
     let Q := S.toSolutionOn
     let ha₀ : a ∈ D₀.carrier := ⟨le_rfl, hab.le⟩
     let D₁ := parabolicInterval D₀ a A ha₀
     let P := parabolicSolution Q a A hA
     let U := A * (b - a)
     let hU : 0 ≤ U := mul_nonneg hA.le (sub_nonneg.mpr hab.le)
-    let D₂ := RealTimeInterval.closed 0 U hU
+    let D₂ := Analysis.TimeInterval.RealTimeInterval.closed 0 U hU
     let Z := P
     IsSolutionOn Z D₂ ∧
       (∀ s ∈ D₂.carrier, RiemannianMetricComplete (Z.metric s)) ∧
       (∀ u v : ℝ, u ≤ v → Icc u v ⊆ D₂.carrier →
-        ∃ C : ℝ, ∀ s ∈ Icc u v, ∀ x : HighCurvatureModels.E3, FlowMetricBall.rmNormSq Z s x ≤ C) ∧
+        ∃ C : ℝ, ∀ s ∈ Icc u v, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3, Noncollapsing.FlowMetricBall.rmNormSq Z s x ≤ C) ∧
       SpatiallyKappaNoncollapsedBelowScale Z D₂
         (standardParabolicNoncollapseCoeff / 1000000)
         (Real.sqrt A * Real.sqrt (5000 * a)) ∧
@@ -106,27 +105,27 @@ private theorem standard_late_slab_scaled_properties
     have hold := hcurv (parabolicTime a A s)
       ⟨ha.le.trans (htime s (hwindow hs)).1, (htime s (hwindow hs)).2⟩ x
     have hsq := (Real.sqrt_le_iff.mp hold).2
-    change FlowMetricBall.rmNormSq P s x ≤ _
-    rw [FlowMetricBall.rmNormSq, parabolicRmNormSq]
+    change Noncollapsing.FlowMetricBall.rmNormSq P s x ≤ _
+    rw [Noncollapsing.FlowMetricBall.rmNormSq, parabolicRmNormSq]
     exact mul_le_mul_of_nonneg_left hsq (sq_nonneg A⁻¹)
   · have hspat := standard_late_slab_spatial_noncollapse S ha hab.le hb hb1
     have hpara := parabolic_spatial_noncollapse Q a A hA ha₀
       (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt (5000 * a)) hspat
     exact spatiallyKappaNoncollapsed_timeRestrict hsub hpara
 
-def standardModelKappa : ℝ := standardParabolicNoncollapseCoeff / 1000000 / CheegerGromovCompactness.modelNoncollapseFactor
+def standardModelKappa : ℝ := standardParabolicNoncollapseCoeff / 1000000 / DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor
 
 theorem standardModelKappa_pos : 0 < standardModelKappa :=
-  div_pos (div_pos standardParabolicNoncollapseCoeff_pos (by norm_num)) CheegerGromovCompactness.modelNoncollapseFactor_pos
+  div_pos (div_pos standardParabolicNoncollapseCoeff_pos (by norm_num)) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor_pos
 
 theorem modelNoncollapseFactor_mul_standardModelKappa :
-    CheegerGromovCompactness.modelNoncollapseFactor * standardModelKappa = standardParabolicNoncollapseCoeff / 1000000 :=
-  mul_div_cancel₀ _ CheegerGromovCompactness.modelNoncollapseFactor_pos.ne'
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * standardModelKappa = standardParabolicNoncollapseCoeff / 1000000 :=
+  mul_div_cancel₀ _ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor_pos.ne'
 
 theorem exists_standard_high_scalar_model_threshold
     {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) {τ : ℝ} (hτ : 0 < τ) :
     ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution)
-      (o : Surgery.Topology.TangentOrientationSection HighCurvatureModels.E3) (x : HighCurvatureModels.E3) (t : ℝ),
+      (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3) (t : ℝ),
       t ∈ S.domain → τ ≤ t → t < 1 → Q₀ ≤ metricScalarAt (S.metric t) x →
       OrientedWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) o ε standardModelKappa x t := by
   let a := τ / 2
@@ -145,7 +144,7 @@ theorem exists_standard_high_scalar_model_threshold
   refine ⟨A / r ^ 2, div_pos hA (sq_pos_of_pos hr), ?_⟩
   intro S o x t ht hτt ht1 hQ
   have hat : a < t := lt_of_lt_of_le (half_lt_self hτ) hτt
-  let D₀ := RealTimeInterval.closed a t hat.le
+  let D₀ := Analysis.TimeInterval.RealTimeInterval.closed a t hat.le
   let Q := S.toSolutionOn
   have ha₀ : a ∈ D₀.carrier := ⟨le_rfl, hat.le⟩
   let D₁ := parabolicInterval D₀ a A ha₀
@@ -156,7 +155,7 @@ theorem exists_standard_high_scalar_model_threshold
     rw [← heq]
     exact mul_le_mul_of_nonneg_left (by linarith) hA.le
   have hU : 0 ≤ U := zero_le_one.trans hU1
-  let D₂ := RealTimeInterval.closed 0 U hU
+  let D₂ := Analysis.TimeInterval.RealTimeInterval.closed 0 U hU
   let Z := P
   obtain ⟨hZ, hcomplete, hcurv, hnoncollapse, hsub, htime⟩ :=
     standard_late_slab_scaled_properties S ha hat ht ht1 hA
@@ -179,7 +178,7 @@ theorem exists_standard_high_scalar_model_threshold
       pinching := hpin
       noncollapse := by
         change ParabolicallyKappaNoncollapsedBelowScale Z D₂
-          (CheegerGromovCompactness.modelNoncollapseFactor * standardModelKappa) σ
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.modelNoncollapseFactor * standardModelKappa) σ
         rw [modelNoncollapseFactor_mul_standardModelKappa]
         exact parabolicallyKappaNoncollapsedBelowScale_of_spatially hnoncollapse }
   have htimeU : parabolicTime a A U = t := by
@@ -197,22 +196,22 @@ theorem exists_standard_high_scalar_model_threshold
       r⁻¹ ^ 2 = A⁻¹ * (A / r ^ 2) := by field_simp
       _ ≤ A⁻¹ * metricScalarAt (S.metric t) x := mul_le_mul_of_nonneg_left hQ (inv_nonneg.mpr hA.le)
   have hw : OrientedWitness Z D₂ o ε κ x U :=
-    hmodel HighCurvatureModels.E3 o U hU1 Z hhyp x U ⟨hU1, le_rfl⟩ hthreshold
+    hmodel DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3 o U hU1 Z hhyp x U ⟨hU1, le_rfl⟩ hthreshold
   have hwP : OrientedWitness P _ o ε κ x U := orientedWitness_of_timeRestrict hsub hw
   have hwQ := (orientedWitness_paraSolution_iff Q o hA ha₀ U x ε κ).mp hwP
   rw [htimeU] at hwQ
   exact orientedWitness_of_timeRestrict hbaseSub hwQ
 
 private theorem nonempty_standard_tangent_orientation :
-    Nonempty (Surgery.Topology.TangentOrientationSection HighCurvatureModels.E3) := by
-  let e := (finCongr (by simp : Module.finrank ℝ HighCurvatureModels.E3 = 3)).symm
-  let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation HighCurvatureModels.E3
-    (Orientation.reindex ℝ HighCurvatureModels.E3 e ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
+    Nonempty (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3) := by
+  let e := (finCongr (by simp : Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3 = 3)).symm
+  let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3
+    (Orientation.reindex ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3 e ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
   obtain ⟨O, _⟩ := DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
     (𝓡 3) o
-  have hdim : Module.finrank ℝ HighCurvatureModels.E3 = 3 := by simp
-  let O₃ : DifferentialGeometry.ManifoldOrientation (𝓡 3) HighCurvatureModels.E3 3 :=
-    cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation (𝓡 3) HighCurvatureModels.E3 n) hdim) O
+  have hdim : Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3 = 3 := by simp
+  let O₃ : DifferentialGeometry.ManifoldOrientation (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3 3 :=
+    cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3 n) hdim) O
   exact ⟨{ orientation := O₃.orientation, locally_constant := O₃.locally_constant }⟩
 
 theorem regular_on_Ioo_of_Icc_subset_domain
@@ -228,7 +227,7 @@ theorem regular_on_Ioo_of_Icc_subset_domain
 
 theorem exists_standard_high_scalar_time_derivative_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ τ : ℝ, 0 < τ →
-      ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution) (x : HighCurvatureModels.E3) (t : ℝ),
+      ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3) (t : ℝ),
         t ∈ S.domain → τ ≤ t → t < 1 → Q₀ ≤ metricScalarAt (S.metric t) x →
         |deriv (fun s => metricScalarAt (S.metric s) x) t| ≤
           C * metricScalarAt (S.metric t) x ^ 2 := by
@@ -256,7 +255,7 @@ theorem exists_standard_high_scalar_time_derivative_bound :
 
 theorem exists_standard_high_inverse_scalar_time_derivative_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ τ : ℝ, 0 < τ →
-      ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution) (x : HighCurvatureModels.E3) (t : ℝ),
+      ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels.E3) (t : ℝ),
         t ∈ S.domain → τ ≤ t → t < 1 → Q₀ ≤ metricScalarAt (S.metric t) x →
         |deriv (fun s => (metricScalarAt (S.metric s) x)⁻¹) t| ≤ C := by
   obtain ⟨C, hC, hbound⟩ := exists_standard_high_scalar_time_derivative_bound

@@ -9,8 +9,6 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
 
 public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 
@@ -19,12 +17,11 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -56,11 +53,11 @@ theorem exists_chartGramMatrix_quadForm_lower_bound_on_pouTsupport
           c * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
             ∑ i : Fin (Module.finrank ℝ E),
               ∑ j : Fin (Module.finrank ℝ E),
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j := by
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j := by
   obtain ⟨c, hc, hbound⟩ :=
-    DifferentialGeometry.Tensor.Coordinates.exists_pos_mul_dotProduct_le_chartGramMatrix g α
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.pouTsupport_isCompact (I := I) α)
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.pouTsupport_subset_baseSet (I := I) α)
+    DifferentialGeometry.Geometry.Metric.Coordinates.exists_pos_mul_dotProduct_le_chartGramMatrix g α
+      (DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) α)
+      (DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) α)
   refine ⟨c, hc, fun b hb ξ => ?_⟩
   simpa only [dotProduct, Matrix.mulVec, Finset.mul_sum, sq, mul_comm, mul_left_comm,
     mul_assoc] using hbound b hb ξ
@@ -73,32 +70,32 @@ lemma gInner_self_eq_chartGram_quadForm
     g.inner x v v =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j *
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).repr v i *
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).repr v j := by
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j *
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx).repr v i *
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx).repr v j := by
   classical
   set c : Fin (Module.finrank ℝ E) → ℝ :=
-    fun i => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).repr v i with hc_def
-  have hv : v = ∑ i, c i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x := by
-    have h := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).sum_repr v
+    fun i => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx).repr v i with hc_def
+  have hv : v = ∑ i, c i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x := by
+    have h := (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx).sum_repr v
     rw [← h]
     refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [hc_def, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hx i]
-  have hdot := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g α x c
-  have hgi : g.inner x (∑ i, c i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-        (∑ j, c j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
+    rw [hc_def, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) α hx i]
+  have hdot := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g α x c
+  have hgi : g.inner x (∑ i, c i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+        (∑ j, c j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
       = ∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * c i * c j := by
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j * c i * c j := by
     rw [← hdot]
-    simp only [dotProduct, Matrix.mulVec, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, Pi.star_apply, star_trivial]
+    simp only [dotProduct, Matrix.mulVec, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, Pi.star_apply, star_trivial]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun j _ => ?_)
     ring
   calc g.inner x v v
-      = g.inner x (∑ i, c i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-          (∑ j, c j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := by rw [← hv]
+      = g.inner x (∑ i, c i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+          (∑ j, c j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) := by rw [← hv]
     _ = _ := hgi
 
 omit [CompactSpace M] in
@@ -114,32 +111,32 @@ private lemma riemannOp_LeviCivita_chartAlpha_frame_expand
         (∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
             ∑ k : Fin (Module.finrank ℝ E),
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr u i *
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr v j *
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr w k *
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr u i *
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr v j *
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr w k *
                 chartRiemannTensor (I := I) g α i j k l (extChartAt I α x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l x := by
   classical
   set eα : Fin (Module.finrank ℝ E) → TangentSpace I x :=
-    fun i => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x with heα_def
+    fun i => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x with heα_def
   set a : Fin (Module.finrank ℝ E) → ℝ :=
-    fun j => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr v j with ha_def
+    fun j => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr v j with ha_def
   set b : Fin (Module.finrank ℝ E) → ℝ :=
-    fun k => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr w k with hb_def
+    fun k => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr w k with hb_def
   set c : Fin (Module.finrank ℝ E) → ℝ :=
-    fun i => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr u i with hc_def
+    fun i => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr u i with hc_def
   have hv : v = ∑ j, a j • eα j := by
-    have h := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).sum_repr v
+    have h := (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).sum_repr v
     rw [← h]; refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [ha_def, heα_def, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hx_base j]
+    rw [ha_def, heα_def, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) α hx_base j]
   have hw : w = ∑ k, b k • eα k := by
-    have h := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).sum_repr w
+    have h := (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).sum_repr w
     rw [← h]; refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [hb_def, heα_def, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hx_base k]
+    rw [hb_def, heα_def, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) α hx_base k]
   have hu : u = ∑ i, c i • eα i := by
-    have h := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).sum_repr u
+    have h := (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).sum_repr u
     rw [← h]; refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [hc_def, heα_def, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hx_base i]
+    rw [hc_def, heα_def, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) α hx_base i]
   have hbasis : ∀ i j k : Fin (Module.finrank ℝ E),
       riemannOp (cov := leviCivitaConnection (I := I) g) x (eα j) (eα k) (eα i) =
         ∑ l : Fin (Module.finrank ℝ E),
@@ -209,12 +206,12 @@ private lemma riemannOp_normSq_le_chartConstants
       |chartRiemannTensor (I := I) g α i j k l (extChartAt I α x)| ≤ CR)
     (hCGbound : ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j ≤
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j ≤
         CG * ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2)
     (hcgbound : ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
       cg * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j)
     (v w u : TangentSpace I x) :
     g.inner x (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
         (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u) ≤
@@ -222,22 +219,22 @@ private lemma riemannOp_normSq_le_chartConstants
         g.inner x v v * g.inner x w w * g.inner x u u := by
   classical
   set n : ℕ := Module.finrank ℝ E with hn_def
-  set a : Fin n → ℝ := fun j => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr v j with ha_def
-  set b : Fin n → ℝ := fun k => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr w k with hb_def
-  set c : Fin n → ℝ := fun i => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr u i with hc_def
+  set a : Fin n → ℝ := fun j => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr v j with ha_def
+  set b : Fin n → ℝ := fun k => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr w k with hb_def
+  set c : Fin n → ℝ := fun i => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hx_base).repr u i with hc_def
   set R : Fin n → Fin n → Fin n → Fin n → ℝ :=
     fun i j k l => chartRiemannTensor (I := I) g α i j k l (extChartAt I α x) with hR_def
   set coeff : Fin n → ℝ := fun l => ∑ i, ∑ j, ∑ k, c i * a j * b k * R i j k l with hcoeff_def
   have hRvwu : riemannOp (cov := leviCivitaConnection (I := I) g) x v w u =
-      ∑ l, coeff l • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
+      ∑ l, coeff l • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l x := by
     rw [riemannOp_LeviCivita_chartAlpha_frame_expand (I := I) g α hx_base hx_good v w u]
   have hgnorm_eq : g.inner x (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
         (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u) =
-      ∑ l, ∑ l', DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x l l' * coeff l * coeff l' := by
+      ∑ l, ∑ l', DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x l l' * coeff l * coeff l' := by
     rw [hRvwu]
-    have hdot := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g α x coeff
+    have hdot := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g α x coeff
     rw [← hdot]
-    simp only [dotProduct, Matrix.mulVec, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, Pi.star_apply, star_trivial]
+    simp only [dotProduct, Matrix.mulVec, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, Pi.star_apply, star_trivial]
     refine Finset.sum_congr rfl (fun l _ => ?_)
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun l' _ => ?_)
@@ -329,13 +326,13 @@ private lemma riemannOp_normSq_le_chartConstants
     rw [heq] at h
     exact h
   have hgvv_eq : g.inner x v v =
-      ∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * a i * a j := by
+      ∑ i, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j * a i * a j := by
     rw [gInner_self_eq_chartGram_quadForm (I := I) g α hx_base v]
   have hgww_eq : g.inner x w w =
-      ∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * b i * b j := by
+      ∑ i, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j * b i * b j := by
     rw [gInner_self_eq_chartGram_quadForm (I := I) g α hx_base w]
   have hguu_eq : g.inner x u u =
-      ∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * c i * c j := by
+      ∑ i, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j * c i * c j := by
     rw [gInner_self_eq_chartGram_quadForm (I := I) g α hx_base u]
   have hQa_le : ∑ j, a j ^ 2 ≤ cg⁻¹ * g.inner x v v := by
     have hlow : cg * (∑ j, a j ^ 2) ≤ g.inner x v v := by rw [hgvv_eq]; exact hcgbound a
@@ -416,21 +413,21 @@ theorem exists_uniform_riemannOp_LeviCivita_gNorm_bound
           |chartRiemannTensor (I := I) g α i j k l (extChartAt I α b)| ≤ C := by
     intro α
     obtain ⟨C, hC0, hCbound⟩ :=
-      exists_chartRiemannData_uniform_bound_pouTsupport (I := I) g α
+      Analysis.Calculus.Manifold.exists_chartRiemannData_uniform_bound_pouTsupport (I := I) g α
     refine ⟨C, hC0, fun b hb i j k l => ?_⟩
     exact hCbound ⟨hb, pouTsupport_subset_goodSet (I := I) α hb⟩ i j k l
   have hCG_ex : ∀ α : M, ∃ C : ℝ, 0 ≤ C ∧
       ∀ b ∈ tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x),
         ∀ ξ : Fin n → ℝ,
-          ∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j ≤ C * ∑ i, ξ i ^ 2 := by
+          ∑ i, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j * ξ i * ξ j ≤ C * ∑ i, ξ i ^ 2 := by
     intro α
     obtain ⟨C, hC0, hCbound⟩ :=
-      exists_chartGramMatrix_quadForm_upper_bound_on_pouTsupport (I := I) g α
+      Analysis.Calculus.Manifold.exists_chartGramMatrix_quadForm_upper_bound_on_pouTsupport (I := I) g α
     refine ⟨C, hC0, fun b hb ξ => ?_⟩
     have h := hCbound hb ξ
     refine le_trans (le_of_eq ?_) h
     refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   choose CR hCR0 hCRbound using hCR_ex
   choose CG hCG0 hCGbound using hCG_ex
   choose cg hcg0 hcgbound using fun α =>
@@ -445,20 +442,20 @@ theorem exists_uniform_riemannOp_LeviCivita_gNorm_bound
     have hCRα : 0 ≤ CR α := hCR0 α
     have hCGα : 0 ≤ CG α := hCG0 α
     positivity
-  refine ⟨∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), Kα α, ?_, ?_⟩
+  refine ⟨∑ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M), Kα α, ?_, ?_⟩
   · exact Finset.sum_nonneg (fun α _ => hKα_nonneg α)
   intro x v w u
-  have hsum := DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one
+  have hsum := DifferentialGeometry.Analysis.Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one
     (I := I) (M := M) x
-  have hex_pos : ∃ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  have hex_pos : ∃ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       ((chartAtlasPOU I M) α) x ≠ 0 := by
     by_contra hno
-    have hno' : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    have hno' : ∀ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ((chartAtlasPOU I M) α) x = 0 := by
       intro α hα
       by_contra hne
       exact hno ⟨α, hα, hne⟩
-    have hzero : ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    have hzero : ∑ α ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ((chartAtlasPOU I M) α) x = 0 :=
       Finset.sum_eq_zero (fun α hα => hno' α hα)
     rw [hzero] at hsum
@@ -477,7 +474,7 @@ theorem exists_uniform_riemannOp_LeviCivita_gNorm_bound
     (fun i j k l => hCRbound α x hx_tsupport i j k l)
     (fun ξ => hCGbound α x hx_tsupport ξ)
     (fun ξ => hcgbound α x hx_tsupport ξ) v w u
-  have hKα_le : Kα α ≤ ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M), Kα β :=
+  have hKα_le : Kα α ≤ ∑ β ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M), Kα β :=
     Finset.single_le_sum (fun β _ => hKα_nonneg β) hα_mem
   have hgvv_nonneg : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) g x v
   have hgww_nonneg : 0 ≤ g.inner x w w := metric_inner_self_nonneg (I := I) g x w
@@ -486,12 +483,12 @@ theorem exists_uniform_riemannOp_LeviCivita_gNorm_bound
         (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
       ≤ Kα α * g.inner x v v * g.inner x w w * g.inner x u u := by
         rw [hKα_def]; exact hpt
-    _ ≤ (∑ β ∈ chartAtlasPOUFinset (I := I) (M := M), Kα β) *
+    _ ≤ (∑ β ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M), Kα β) *
           g.inner x v v * g.inner x w w * g.inner x u u := by
         gcongr
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform
 
 end

@@ -35,9 +35,9 @@ public section
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
 
@@ -48,7 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem curvatureOperatorImageAt_finrank_le_one_of_initial_cylinder
-    {D : RealTimeInterval} (S : SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ))
     (hS : IsSolutionOn S D) {a₀ a b : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hslab : Icc a₀ b ⊆ D.carrier) (hreg : Ioc a₀ b ⊆ D.regular)
     (hcomplete : RiemannianMetricComplete (S.metric a₀))

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 def fourPointComparison {X : Type*} [MetricSpace X] (κ : ℝ) (s : Set X) : Prop :=
   ∀ x ∈ s, ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, a ≠ x → b ≠ x → c ≠ x →
@@ -109,20 +109,20 @@ theorem quadratic_side_comparison_of_fourPointComparison
   have hparts : dist z a + dist z b = dist a b := by
     rw [dist_comm z a, haz, hzb]
     ring
-  have hstraight : comparisonAngle (dist z a) (dist z b) (dist a b) = Real.pi := by
+  have hstraight : Toponogov.comparisonAngle (dist z a) (dist z b) (dist a b) = Real.pi := by
     rw [← hparts]
-    exact comparisonAngle_add hα hβ
+    exact Toponogov.comparisonAngle_add hα hβ
   have hangles := hs z hz a ha b hb v hv (dist_pos.mp hα).symm
     (dist_pos.mp hβ).symm hvz
   simp only [comparisonAngleNegCurvature_zero] at hangles
   rw [hstraight] at hangles
-  have hsum : 0 ≤ Real.cos (metricComparisonAngle b z v) +
-      Real.cos (metricComparisonAngle v z a) := by
-    apply cos_add_cos_nonneg_of_sum_le_pi (comparisonAngle_mem_Icc _ _ _)
-      (comparisonAngle_mem_Icc _ _ _)
+  have hsum : 0 ≤ Real.cos (Toponogov.metricComparisonAngle b z v) +
+      Real.cos (Toponogov.metricComparisonAngle v z a) := by
+    apply cos_add_cos_nonneg_of_sum_le_pi (Toponogov.comparisonAngle_mem_Icc _ _ _)
+      (Toponogov.comparisonAngle_mem_Icc _ _ _)
     linarith
-  rw [cos_metricComparisonAngle (dist_pos.mp hβ).symm hvz,
-    cos_metricComparisonAngle hvz (dist_pos.mp hα).symm] at hsum
+  rw [Toponogov.cos_metricComparisonAngle (dist_pos.mp hβ).symm hvz,
+    Toponogov.cos_metricComparisonAngle hvz (dist_pos.mp hα).symm] at hsum
   have hweighted := weighted_sq_le_of_cosine_sum hα hβ hh hsum
   apply (mul_le_mul_iff_left₀ hL).mp
   calc
@@ -160,4 +160,4 @@ theorem convexOn_sq_sub_sq_dist_of_quadratic_side {X : Type*} [MetricSpace X]
   rw [hσ x hx y hy, sq_abs] at hk
   nlinarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

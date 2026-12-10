@@ -25,7 +25,6 @@ open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology Interval
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -35,11 +34,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem intervalIntegrable_lKinetic_of_chartH1_of_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (T : Real) (alpha : Real → M) (p : M)
     (a b : Real) (hab : a ≤ b) (us : timeH1 E (b - a))
     (hsrc : MapsTo alpha (Icc a b) (chartAt H p).source)
@@ -48,7 +47,7 @@ theorem intervalIntegrable_lKinetic_of_chartH1_of_carrier
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :
     IntervalIntegrable (fun s ↦ (1 / 2 : Real) *
       (S.metric (T - s ^ 2)).inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
       volume a b := by
   let L : Real := b - a
   let τ : Real → Real := fun r ↦ T - (a + r) ^ 2
@@ -72,17 +71,17 @@ theorem intervalIntegrable_lKinetic_of_chartH1_of_carrier
       exact hsrc ⟨le_add_of_nonneg_right hr.1,
         by dsimp only [L] at hr; linarith [hr.2]⟩)
   let A : Real → E →L[Real] E := fun r ↦
-    (1 / 2 : Real) • chartGramOp (I := I) (S.family D) p (τ r, us.toFun r)
+    (1 / 2 : Real) • DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p (τ r, us.toFun r)
   have hpair : ContinuousOn (fun r ↦ (τ r, us.toFun r)) (Icc (0 : Real) L) :=
     hτc.prodMk us.continuousOn_toFun
   have hAcont : ContinuousOn A (Icc (0 : Real) L) := by
     dsimp only [A]
-    exact ((chartGramOp_continuousOn_of_carrier (I := I) hS hJreg p hKchart).comp hpair
+    exact ((DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_continuousOn_of_carrier (I := I) hS hJreg p hKchart).comp hpair
       fun r hr ↦ ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩).const_smul (1 / 2 : Real)
   have hA : AEStronglyMeasurable A (timeMeasure L) := by
     simpa only [timeMeasure] using
       hAcont.aestronglyMeasurable measurableSet_Icc
-  obtain ⟨C, hCraw⟩ := chartGramOp_bound_of_carrier (I := I) hS hJreg hJc p hKchart hKc
+  obtain ⟨C, hCraw⟩ := DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_bound_of_carrier (I := I) hS hJreg hJc p hKchart hKc
   have hC : ∀ᵐ r ∂timeMeasure L, ‖A r‖ ≤ (C : Real) := by
     filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
     dsimp only [A]
@@ -94,29 +93,29 @@ theorem intervalIntegrable_lKinetic_of_chartH1_of_carrier
       have hC0 := NNReal.coe_nonneg C
       linarith)
   have hquad := timeQuad_int A hA C hC hL us.deriv
-  have hpoint := chartGramOp_inner_deriv_ae_of_timeH1 (S.family D)
+  have hpoint := DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_inner_deriv_ae_of_timeH1 (S.family D)
     (fun s => T - s ^ 2) alpha p a b us hsrc hslice
   have hpoint' :
       (fun r ↦ (1 / 2 : Real) *
         (S.metric (T - (r + a) ^ 2)).inner (alpha (r + a))
-          (lVelocity (I := I) alpha (r + a))
-          (lVelocity (I := I) alpha (r + a))) =ᵐ[volume.restrict (Ι (0 : Real) L)]
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (r + a))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (r + a))) =ᵐ[volume.restrict (Ι (0 : Real) L)]
         fun r ↦ inner Real (A r (us.deriv r)) (us.deriv r) := by
     rw [uIoc_of_le hL, restrict_Ioc_eq_restrict_Icc]
     filter_upwards [hpoint] with r hr
     rw [add_comm r a]
-    simpa only [A, τ, lVelocity, SolutionFamily.family_metric, smul_apply,
+    simpa only [A, τ, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, smul_apply,
       real_inner_smul_left] using
         congrArg (fun x : ℝ => (1 / 2 : ℝ) * x) hr.symm
   have hshift : IntervalIntegrable (fun r ↦ (1 / 2 : Real) *
       (S.metric (T - (r + a) ^ 2)).inner (alpha (r + a))
-        (lVelocity (I := I) alpha (r + a))
-        (lVelocity (I := I) alpha (r + a))) volume 0 L :=
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (r + a))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (r + a))) volume 0 L :=
     hquad.congr_ae hpoint'.symm
   have horig := (IntervalIntegrable.comp_add_right_iff
     (f := fun s ↦ (1 / 2 : Real) *
       (S.metric (T - s ^ 2)).inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
     (a := 0) (b := L) (c := a)).mp hshift
   simpa only [zero_add, L, sub_add_cancel] using horig
 

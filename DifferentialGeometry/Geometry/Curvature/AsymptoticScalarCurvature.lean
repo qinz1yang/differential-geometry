@@ -306,11 +306,11 @@ theorem asymptoticScalarCurvatureRatio_eq_top_iff
 
 section PointSelection
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_scalarAscrPointSelection
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]

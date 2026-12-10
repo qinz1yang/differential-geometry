@@ -11,7 +11,7 @@ public import Mathlib.Topology.Instances.Matrix
 
 @[expose] public section
 
-namespace DifferentialGeometry.ProjectiveOrthogonalGroup
+namespace DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 universe u
 
@@ -115,4 +115,4 @@ open MeasureTheory
 
 noncomputable instance : MeasureSpace (PO p q) := ⟨.haar⟩
 
-end DifferentialGeometry.ProjectiveOrthogonalGroup
+end DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal

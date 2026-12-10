@@ -26,7 +26,7 @@ open Set Function
 open scoped unitInterval
 
 namespace DifferentialGeometry.Topology.SphericalCapping
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace Sphere)
+open DifferentialGeometry.Topology.Homotopy.LoopModel (ThreeSpace Sphere)
 
 instance instContractibleSpaceThreeBall : ContractibleSpace Topology.Manifold.ThreeBall :=
   (convex_closedBall (0 : ThreeSpace) 1).contractibleSpace ⟨0, by simp⟩
@@ -53,10 +53,10 @@ noncomputable def segmentPath (y : Topology.Manifold.ThreeBall) : Path y threeBa
 
 end DifferentialGeometry.Topology.SphericalCapping
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Capping
 open DifferentialGeometry.Topology.SphericalCapping (sphereNorth segmentPath)
 
-namespace Capping
+
 
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] {T : TubeSystem M}
     (K : Capping T N)
@@ -115,6 +115,6 @@ theorem isSimplyConnected_image_componentCarrier (D : ConnectedComponents T.core
     IsSimplyConnected (K.coreInclusion '' {x : T.core | ConnectedComponents.mk x = D}) :=
   (K.coreEmbedding.isSimplyConnected_image).mpr hD
 
-end Capping
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Capping

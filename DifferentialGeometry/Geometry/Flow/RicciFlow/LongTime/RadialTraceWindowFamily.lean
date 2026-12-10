@@ -14,7 +14,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
@@ -23,11 +22,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_trace_window_of_cap_count_control_and_radial_trace_sup_norm (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_trace_window_of_cap_count_control_and_radial_trace_sup_norm (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hCC : ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -69,15 +68,15 @@ theorem exists_trace_window_of_cap_count_control_and_radial_trace_sup_norm (P : 
           ∃ (hf : H.activeStage a ≤ e.castSucc)
             (hl : e.succ ≤ H.activeStage t)
             (b : (H.event e).RetainedBoundaryIndex)
-            (z : standardCapWindow params.modelRadius),
-            StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            DifferentialGeometry.Geometry.Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             ((records n e).static b).window z =
               A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
             ((records n e).static b).neck.scale ≤ 4 * (B * Q)} ≤ n₀) :
     ∃ ε₀ : ClosedBirthConstants → ℝ, (∀ Γf, 0 < ε₀ Γf) ∧ ∃ n₀ : ℕ,
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
         {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
         (q : CutoffParameters), F.tower = S.tower →
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -101,10 +100,10 @@ theorem exists_trace_window_of_cap_count_control_and_radial_trace_sup_norm (P : 
           ∀ t : ℝ, T ≤ t → ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
             (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
             ∀ h, (records n e).nominalRadius h ≤ η * params.neckRadius t) →
-      let Cbuf : ℝ := max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
-          ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
-            (StandardCap.transitionEnd + 11) ^ 2)))
-        (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))
+      let Cbuf : ℝ := max (1 + 4 * (22 / min (1 / (2 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11)))
+          ((params.modelRadius - (DifferentialGeometry.Geometry.Neck.transitionEnd + 10)) /
+            (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) ^ 2)))
+        (4 * (DifferentialGeometry.Geometry.Neck.transitionEnd + 11) * (DifferentialGeometry.Geometry.Neck.transitionEnd + 13))
       ∀ Afac : ℝ, 1 < Afac → ∃ H0 : ℝ, 4 ≤ H0 ∧
         ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
         ∃ lam0 β0 : ℝ, 0 < lam0 ∧ 0 < β0 ∧
@@ -115,7 +114,7 @@ theorem exists_trace_window_of_cap_count_control_and_radial_trace_sup_norm (P : 
         let ell := (lam0 / (m + 1)) / Real.sqrt Q
         let β := β0 / (m + 1)
         T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         r < q.neckRadius t →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
@@ -145,14 +144,14 @@ theorem exists_trace_window_of_cap_count_control_and_radial_trace_sup_norm (P : 
            ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
             A.pairEDist (hat := hut) B v huv hvt <
               ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r))) ∧
-          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10 ∧
             HEq (((records n e).static b).window z)
               (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
             ((records n e).static b).neck.scale ≤ 4 * (m * Q) := by
   obtain ⟨εC, hεC, θbar, n₀, hθbar, hCCm⟩ := hCC
   obtain ⟨εF, hεF, hfirst⟩ := exists_pair_firstExit_native.{u}
-  obtain ⟨εL, hεL, hlow⟩ := exists_capWindow_scalar_lower.{u}
+  obtain ⟨εL, hεL, hlow⟩ := LongTime.Dist.exists_capWindow_scalar_lower.{u}
   obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
   refine ⟨fun Γf => min (εC Γf) (min εF εL), fun Γf => lt_min (hεC Γf) (lt_min hεF hεL), n₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hSUP hacc hrad hord hPB hb params records hmR hmO
@@ -166,10 +165,10 @@ theorem exists_trace_window_of_cap_count_control_and_radial_trace_sup_norm (P : 
     rw [hmA]
     exact hacc.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hord' : 2 ≤ params.modelOrder := by rwa [hmO]
-  have hrad' : StandardCap.transitionEnd + 10 < params.modelRadius := by
+  have hrad' : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < params.modelRadius := by
     rw [hmR]
     unfold capWindowRadius at hrad
-    linarith only [hrad, StandardCap.transitionEnd_pos]
+    linarith only [hrad, DifferentialGeometry.Geometry.Neck.transitionEnd_pos]
   have hCb1 : (1 : ℝ) ≤ Cbuf := one_le_cbuf params.modelRadius
   have hCb0 : (0 : ℝ) < Cbuf := zero_lt_one.trans_le hCb1
   have hCN1 : (1 : ℝ) ≤ Cbuf ^ (2 * n₀ + 1) := one_le_pow₀ hCb1
@@ -255,7 +254,7 @@ theorem exists_trace_window_of_cap_count_control_and_radial_trace_sup_norm (P : 
     (mul_le_mul_of_nonneg_right (le_max_right 4 (10000 * KG)) hi.le).trans hqlo
   have hMpos : 0 < m * Q := mul_pos hmpos hQ
   have hvol' : ENNReal.ofReal ((Cbuf ^ (2 * n₀ + 1) * Afac)⁻¹ * r ^ 3) ≤
-      ballVolume (H.stageMetric (H.activeStage t) t) p r := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r := by
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) hvol
     refine mul_le_mul_of_nonneg_right ?_ (by positivity)
     exact inv_anti₀ hA0 (le_mul_of_one_le_left hA0.le hCN1)

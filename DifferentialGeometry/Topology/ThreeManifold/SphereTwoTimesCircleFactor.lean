@@ -26,7 +26,7 @@ theorem sphereTwoTimesCircleOrientationClosure_holds : sphereTwoTimesCircleOrien
         sphereAntipodalDiffeomorph_preservesOrientation_opposite
   have hB : B.preservesOrientation (sphereOrientation 1 (by decide))
       (sphereOrientation 1 (by decide)) := Diffeomorph.preservesOrientation_refl _
-  have hρ := Diffeomorph.prodCongr_preservesOrientation (I := 𝓡 2) (J := 𝓡 1)
+  have hρ := DifferentialGeometry.Topology.Manifold.Diffeomorph.prodCongr_preservesOrientation (I := 𝓡 2) (J := 𝓡 1)
     (I' := 𝓡 2) (J' := 𝓡 1) (m := 2) (n := 1)
     (oM := (sphereOrientation 2 (by decide)).opposite) (oN := sphereOrientation 1 (by decide))
     (oM' := sphereOrientation 2 (by decide)) (oN' := sphereOrientation 1 (by decide))

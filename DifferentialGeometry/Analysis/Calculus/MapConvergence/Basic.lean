@@ -19,7 +19,7 @@ public section
 set_option autoImplicit false
 
 namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace Analysis.Calculus.MapConvergence
 
 open Filter _root_.Topology Set
 open scoped _root_.Topology
@@ -120,7 +120,7 @@ theorem mapCPConvergenceOn_of_tendstoUniformly {K : Set E} {p : ℕ}
 
 end MapConvergence
 
-end CheegerGromovCompactness
+end Analysis.Calculus.MapConvergence
 
 namespace Analysis.Calculus
 

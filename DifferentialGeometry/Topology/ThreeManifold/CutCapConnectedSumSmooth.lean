@@ -33,24 +33,24 @@ theorem exists_diffeomorph_finiteConnectedSum_capComponents :
   let ch := fun a t => E.capComponentBallChart (a,t)
   let hd := E.pairwise_disjoint_capComponentBallChart_image
   let := E.capped.finite_components
-  choose C _ using fun K => PairedBallGluing.exists_smoothBoundaryAtlas_puncturedFactor N ep ch hd K
+  choose C _ using fun K => ThreeManifold.exists_smoothBoundaryAtlas_puncturedFactor N ep ch hd K
   obtain ⟨W,hW,assign,L,k,hm,hn,hne,Qcharts,hman,hcore,hseam,⟨D⟩⟩ :=
-    PairedBallGluing.exists_finite_connectedSum_diffeomorph N ep ch hd C
+    ThreeManifold.exists_finite_connectedSum_diffeomorph N ep ch hd C
   let _ := Qcharts
   obtain ⟨U⟩ := E.exists_pairedBallQuotient_diffeomorph C Qcharts hcore
     (fun a z => hseam a ⟨(z,0),Set.mem_univ _,by
-      norm_num [SelfAttachment.directSeamDomain]⟩)
+      norm_num [ThreeManifold.SelfAttachment.directSeamDomain]⟩)
   exact ⟨W,hW,assign,L,k,hm,hn,hne,⟨U.symm.trans D⟩⟩
 
 
 theorem finiteConnectedSum_factor
     (L : List (ConnectedClosedOrientedManifold.{u} 3)) (i : Fin L.length)
     (x : (L.get i).Carrier) (y : (finiteConnectedSum L).Carrier) :
-    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (L.get i).Carrier x)
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup (L.get i).Carrier x)
       (FundamentalGroup (finiteConnectedSum L).Carrier y) := by
   let xs := fun j : Fin L.length => chosenPoint (L.get j)
   obtain ⟨e⟩ := fundamentalGroup_finiteConnectedSum_freeProduct L xs y
-  exact (DifferentialGeometry.GroupTheory.isFreeFactor_coprodI
+  exact (DifferentialGeometry.Topology.Algebra.Group.FreeProduct.isFreeFactor_coprodI
     (fun j : Fin L.length => FundamentalGroup (L.get j).Carrier (xs j)) i).congr
       (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected (xs i) x) e.symm
 
@@ -58,7 +58,7 @@ theorem retained_freeFactor
     {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
     (q : Q.Carrier) :
     ∃ p : M.Carrier,
-      DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup Q.Carrier q)
+      DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor (FundamentalGroup Q.Carrier q)
         (FundamentalGroup M.Carrier p) := by
   classical
   obtain ⟨W, hW, assign, L, k, hm, hn, hne, ⟨D⟩⟩ :=
@@ -70,7 +70,7 @@ theorem retained_freeFactor
   have hcomp : ∀ (K : ConnectedComponents E.capped.Carrier)
       (x : (E.capped.component K).Carrier),
       ∃ p : M.Carrier,
-        DifferentialGeometry.GroupTheory.IsFreeFactor
+        DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor
           (FundamentalGroup (E.capped.component K).Carrier x)
           (FundamentalGroup M.Carrier p) := by
     intro K x
@@ -79,7 +79,7 @@ theorem retained_freeFactor
       List.mem_append_left _ (List.mem_map.mpr ⟨K, (hm w K).mpr rfl, rfl⟩)
     obtain ⟨i, hi⟩ := List.mem_iff_get.mp hmem
     let y : V w := chosenPoint (finiteConnectedSum (Lm w))
-    have hf : DifferentialGeometry.GroupTheory.IsFreeFactor
+    have hf : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor
         (FundamentalGroup (E.capped.component K).Carrier x)
         (FundamentalGroup (V w) y) := by
       have h := finiteConnectedSum_factor (Lm w) i

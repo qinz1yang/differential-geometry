@@ -9,7 +9,6 @@ public section
 set_option autoImplicit false
 
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace IsometryEquiv
 
@@ -21,7 +20,7 @@ theorem exists_product_model_of_maximal_splitting {n k : ℕ} (hn : 1 ≤ n)
     (hsegments : ∀ x y : X, ∃ f : unitInterval → X,
       Continuous f ∧ f 0 = x ∧ f 1 = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
-    (hcomp : fourPointComparison 0 (univ : Set X))
+    (hcomp : DifferentialGeometry.Geometry.Comparison.fourPointComparison 0 (univ : Set X))
     (hdim : dimH (univ : Set X) ≤ n)
     (e : X ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin k) × Z)) (p : X)
     (hmax : ¬ ∃ (W : Type u) (m : MetricSpace W), letI := m
@@ -47,7 +46,7 @@ theorem exists_product_model_of_maximal_real_splitting
     (hsegments : ∀ x y : X, ∃ f : unitInterval → X,
       Continuous f ∧ f 0 = x ∧ f 1 = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
-    (hcomp : fourPointComparison 0 (univ : Set X))
+    (hcomp : DifferentialGeometry.Geometry.Comparison.fourPointComparison 0 (univ : Set X))
     (hdim : dimH (univ : Set X) ≤ 2)
     (e : X ≃ᵢ WithLp 2 (ℝ × Z)) (p : X)
     (hmax : ¬ ∃ (W : Type u) (m : MetricSpace W), letI := m

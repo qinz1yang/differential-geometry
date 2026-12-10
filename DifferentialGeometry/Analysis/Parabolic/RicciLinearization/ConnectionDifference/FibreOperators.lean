@@ -9,31 +9,21 @@ public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basi
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory intervalIntegral
+open Bundle Manifold Set Filter MeasureTheory intervalIntegral
 open scoped Manifold Topology ContDiff BigOperators Matrix Interval
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+
+
+
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -94,116 +84,116 @@ def permutationFinFourSwapOneThree : Equiv.Perm (Fin 4) :=
   permOfImages ![0, 3, 2, 1] ![0, 3, 2, 1] (by decide) (by decide)
 
 noncomputable def slotPermCLM {d : ℕ} (ρ : Equiv.Perm (Fin d)) (x : M) :
-    Tensor0SBundle.Tensor0SSpace d I x →L[ℝ] Tensor0SBundle.Tensor0SSpace d I x :=
-  (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) d x).symm.toContinuousLinearMap.comp
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace d I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace d I x :=
+  (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) d x).symm.toContinuousLinearMap.comp
     (((ContinuousMultilinearMap.domDomCongrₗᵢ ℝ E ℝ
           ρ).toContinuousLinearEquiv.toContinuousLinearMap).comp
-      (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) d x).toContinuousLinearMap)
+      (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) d x).toContinuousLinearMap)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem slotPermCLM_apply {d : ℕ} (ρ : Equiv.Perm (Fin d)) (x : M)
-    (D : Tensor0SBundle.Tensor0SSpace d I x) :
+    (D : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace d I x) :
     slotPermCLM (I := I) ρ x D =
-      Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
         (ContinuousMultilinearMap.domDomCongr ρ
-          (Tensor0SBundle.Tensor0SSpace.toModel D)) := by
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel D)) := by
   rfl
 
 noncomputable def tensorProdWithCLM (m k : ℕ) (x : M)
-    (P : Tensor0SBundle.Tensor0SSpace m I x) :
-    Tensor0SBundle.Tensor0SSpace k I x →L[ℝ] Tensor0SBundle.Tensor0SSpace (m + k) I x :=
-  (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I)
+    (P : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace m I x) :
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace k I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (m + k) I x :=
+  (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (I := I)
       (m + k) x).symm.toContinuousLinearMap.comp
     ((Bundle.continuousMultilinearMap.modelProductL (𝕜 := ℝ) (F := E) m k
-        (Tensor0SBundle.Tensor0SSpace.toModel P)).comp
-      (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) k x).toContinuousLinearMap)
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel P)).comp
+      (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) k x).toContinuousLinearMap)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 theorem tensorProdWithCLM_apply (m k : ℕ) (x : M)
-    (P : Tensor0SBundle.Tensor0SSpace m I x) (Q : Tensor0SBundle.Tensor0SSpace k I x) :
+    (P : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace m I x) (Q : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace k I x) :
     tensorProdWithCLM (I := I) m k x P Q =
-      Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
         (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) m k
-          (Tensor0SBundle.Tensor0SSpace.toModel P)
-          (Tensor0SBundle.Tensor0SSpace.toModel Q)) := by
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel P)
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Q)) := by
   rw [tensorProdWithCLM]
   simp only [ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearEquiv.coe_coe, Bundle.continuousMultilinearMap.modelProductL_apply]
   rfl
 
 noncomputable def tensorProdPairCLM (m k : ℕ) (x : M) :
-    Tensor0SBundle.Tensor0SSpace m I x →L[ℝ]
-      Tensor0SBundle.Tensor0SSpace k I x →L[ℝ] Tensor0SBundle.Tensor0SSpace (m + k) I x :=
-  haveI : FiniteDimensional ℝ (Tensor0SBundle.Tensor0SSpace m I x) := inferInstance
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace m I x →L[ℝ]
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace k I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (m + k) I x :=
+  haveI : FiniteDimensional ℝ (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace m I x) := inferInstance
   LinearMap.toContinuousLinearMap
     { toFun := fun P => tensorProdWithCLM (I := I) m k x P
       map_add' := fun P₁ P₂ => by
         apply ContinuousLinearMap.ext
         intro Q
         have hsplit : Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) m k
-            (Tensor0SBundle.Tensor0SSpace.toModel P₁ + Tensor0SBundle.Tensor0SSpace.toModel P₂)
-            (Tensor0SBundle.Tensor0SSpace.toModel Q) =
+            (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel P₁ + DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel P₂)
+            (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Q) =
           Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) m k
-              (Tensor0SBundle.Tensor0SSpace.toModel P₁) (Tensor0SBundle.Tensor0SSpace.toModel Q)
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel P₁) (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Q)
             + Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) m k
-              (Tensor0SBundle.Tensor0SSpace.toModel P₂)
-              (Tensor0SBundle.Tensor0SSpace.toModel Q) := by
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel P₂)
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Q) := by
           apply ContinuousMultilinearMap.ext
           intro v
           simp only [Bundle.continuousMultilinearMap.modelProduct_apply, add_apply, add_mul]
         rw [add_apply, tensorProdWithCLM_apply, tensorProdWithCLM_apply,
-          tensorProdWithCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_add, hsplit]
+          tensorProdWithCLM_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_add, hsplit]
         exact map_add
-          ((Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) (m + k) x).symm) _ _
+          ((DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) (m + k) x).symm) _ _
       map_smul' := fun c P => by
         apply ContinuousLinearMap.ext
         intro Q
         have hsplit : Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) m k
-            (c • Tensor0SBundle.Tensor0SSpace.toModel P)
-            (Tensor0SBundle.Tensor0SSpace.toModel Q) =
+            (c • DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel P)
+            (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Q) =
           c • Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) m k
-              (Tensor0SBundle.Tensor0SSpace.toModel P)
-              (Tensor0SBundle.Tensor0SSpace.toModel Q) := by
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel P)
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel Q) := by
           apply ContinuousMultilinearMap.ext
           intro v
           simp only [Bundle.continuousMultilinearMap.modelProduct_apply,
             smul_apply, smul_eq_mul]
           ring
         rw [RingHom.id_apply, smul_apply, tensorProdWithCLM_apply,
-          tensorProdWithCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_smul, hsplit]
+          tensorProdWithCLM_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_smul, hsplit]
         exact map_smul
-          ((Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) (m + k) x).symm) c _ }
+          ((DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) (m + k) x).symm) c _ }
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem tensorProdPairCLM_apply (m k : ℕ) (x : M)
-    (P : Tensor0SBundle.Tensor0SSpace m I x) :
+    (P : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace m I x) :
     tensorProdPairCLM (I := I) m k x P = tensorProdWithCLM (I := I) m k x P := rfl
 
 noncomputable def contractUnitCLM (n : ℕ) (x : M) :
-    Tensor0SBundle.TensorRSSpace 1 (n + 1) I x →L[ℝ] Tensor0SBundle.Tensor0SSpace n I x :=
-  (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) n x).symm.toContinuousLinearMap.comp
-    ((ContinuousLinearMap.apply ℝ (Tensor0SBundle.Tensor0SModel n ℝ E)
+    DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 (n + 1) I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace n I x :=
+  (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceContinuousLinearEquiv (I := I) n x).symm.toContinuousLinearMap.comp
+    ((ContinuousLinearMap.apply ℝ (DifferentialGeometry.Geometry.TensorField.Tensor0SModel n ℝ E)
         (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ))).comp
-      ((Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv (I := I) 0 n
+      ((DifferentialGeometry.Geometry.TensorField.tensorRSSpaceContinuousLinearEquiv (I := I) 0 n
         x).toContinuousLinearMap.comp
-        (show Tensor0SBundle.TensorRSSpace 1 (n + 1) I x →L[ℝ]
-            Tensor0SBundle.TensorRSSpace 0 n I x from
-          Tensor0SBundle.contractTrace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 0 n x)))
+        (show DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 (n + 1) I x →L[ℝ]
+            DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 n I x from
+          DifferentialGeometry.Geometry.TensorField.Algebra.contractTrace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 0 n x)))
 
 noncomputable def connContrCLM (m k : ℕ) (x : M)
-    (B : Tensor0SBundle.TensorRSSpace 1 (k + 1) I x) :
-    Tensor0SBundle.Tensor0SSpace (m + 1) I x →L[ℝ]
-      Tensor0SBundle.Tensor0SSpace (m + 1 + k) I x :=
-  haveI : FiniteDimensional ℝ (Tensor0SBundle.Tensor0SSpace (m + 1) I x) := inferInstance
+    (B : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 (k + 1) I x) :
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (m + 1) I x →L[ℝ]
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (m + 1 + k) I x :=
+  haveI : FiniteDimensional ℝ (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (m + 1) I x) := inferInstance
   (contractUnitCLM (I := I) (m + 1 + k) x).comp
     (LinearMap.toContinuousLinearMap
       { toFun := fun D =>
           (tensorProdWithCLM (I := I) (m + 1) (k + 1) x D).comp
-            (show Tensor0SBundle.Tensor0SSpace 1 I x →L[ℝ]
-                Tensor0SBundle.Tensor0SSpace (k + 1) I x from B)
+            (show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 I x →L[ℝ]
+                DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (k + 1) I x from B)
         map_add' := fun D₁ D₂ => by
           simp only [← tensorProdPairCLM_apply]
           rw [ContinuousLinearMap.map_add, ContinuousLinearMap.add_comp]
@@ -212,8 +202,8 @@ noncomputable def connContrCLM (m k : ℕ) (x : M)
           rw [ContinuousLinearMap.map_smul, ContinuousLinearMap.smul_comp] })
 
 noncomputable def linearizedRicciConnectionDifferenceOrder1CLM (x : M)
-    (A : Tensor0SBundle.TensorRSSpace 1 2 I x) :
-    Tensor0SBundle.Tensor0SSpace 3 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x :=
+    (A : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 2 I x) :
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x :=
   -((slotPermCLM (I := I) permutationFinFourCycleOneThreeTwo x).comp
         ((connContrCLM (I := I) 2 1 x A).comp (slotPermCLM (I := I) permutationFinThreeSwapZeroOne x))
       + (slotPermCLM (I := I) permutationFinFourSwapOneTwo x).comp
@@ -225,9 +215,9 @@ noncomputable def linearizedRicciConnectionDifferenceOrder1CLM (x : M)
         ((connContrCLM (I := I) 2 1 x A).comp (slotPermCLM (I := I) permutationFinThreeCycleZeroOneTwo x)))
 
 noncomputable def linearizedRicciConnectionDifferenceOrder0CLM (x : M)
-    (A : Tensor0SBundle.TensorRSSpace 1 2 I x)
-    (DA : Tensor0SBundle.TensorRSSpace 1 3 I x) :
-    Tensor0SBundle.Tensor0SSpace 2 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x :=
+    (A : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 2 I x)
+    (DA : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x) :
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x :=
   ((slotPermCLM (I := I) permutationFinFourCycleZeroThreeOneTwo x).comp
         ((connContrCLM (I := I) 2 1 x A).comp
           ((slotPermCLM (I := I) permutationFinThreeSwapZeroOne x).comp (connContrCLM (I := I) 1 1 x A)))
@@ -252,14 +242,14 @@ noncomputable def linearizedRicciConnectionDifferenceOrder0CLM (x : M)
       ((connContrCLM (I := I) 1 2 x DA).comp (slotPermCLM (I := I) permutationFinTwoSwapZeroOne x))
 
 noncomputable def ricciCometricFourTraceCLM (g₁ : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x :=
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x :=
   ((1 : ℝ) / 2) •
     ((cometricDoubleTraceFib (I := I) g₁ 2 x).comp (slotPermCLM (I := I) permutationFinFourCycleOneTwoThree x)
       + (cometricDoubleTraceFib (I := I) g₁ 2 x).comp (slotPermCLM (I := I) permutationFinFourSwapOneThree x)
       - cometricDoubleTraceFib (I := I) g₁ 2 x
       - (cometricDoubleTraceFib (I := I) g₁ 2 x).comp (slotPermCLM (I := I) permutationFinFourSwapBlocks x))
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference

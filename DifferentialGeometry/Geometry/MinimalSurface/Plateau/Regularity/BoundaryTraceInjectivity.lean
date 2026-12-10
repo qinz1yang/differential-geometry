@@ -24,7 +24,7 @@ theorem SmoothDiskExtension.injective_boundary_phase
     {γ : freeLoop M} {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ)
-    {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
+    {σ : C(loopCircle, loopCircle)} (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ)
     (htrace : diskTrace q = γ.comp σ)
     (hrank : ∀ z ∈ sphere (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z)) :
@@ -52,7 +52,7 @@ theorem SmoothDiskExtension.boundary_fiber_eq
     {γ : freeLoop M} {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ)
-    {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
+    {σ : C(loopCircle, loopCircle)} (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ)
     (htrace : diskTrace q = γ.comp σ)
     (hrank : ∀ z ∈ sphere (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))

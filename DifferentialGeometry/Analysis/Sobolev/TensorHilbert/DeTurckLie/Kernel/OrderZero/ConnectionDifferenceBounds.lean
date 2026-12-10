@@ -37,35 +37,29 @@ import all Mathlib.Topology.Metrizable.Basic
 
 public section
 
-open DifferentialGeometry.TensorMetric
-  (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
-    riemannianFiberNormSq riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Geometry.TensorField
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (connectionDifferenceCovDerivBiContrFib deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_contMDiff
-    deTurckLieFib deTurckLieCoeffField deTurckLieCoeffField_toSection
-    deTurckConnectionDifferenceCovDeriv connectionDifference_pairing_mdiffAt connectionDifferenceCovDerivOp deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend
-    covGrad)
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-  (g0FlatCLM cotangentToDual_g0FlatCLM g0FlatCLM_apply)
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (connectionDifferenceCovDerivBiContrFib deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_contMDiff deTurckLieFib deTurckLieCoeffField deTurckLieCoeffField_toSection deTurckConnectionDifferenceCovDeriv connectionDifference_pairing_mdiffAt connectionDifferenceCovDerivOp deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend)
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (covGrad)
+open DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism (g0FlatCLM)
+open DifferentialGeometry.Geometry.Metric (cotangentToDual_g0FlatCLM g0FlatCLM_apply)
+open DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField
   (abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -81,7 +75,7 @@ theorem abs_g1_inner_le_two_sqrt (g₀ g₁ : SmoothRiemannianMetric I M)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     {δs : ℝ} (hδs1 : δs ≤ 1)
-    (hb : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δs)
+    (hb : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δs)
     (x : M) (u w : TangentSpace I x) :
     |g₁.inner x u w| ≤
       2 * (Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w)) := by
@@ -168,16 +162,16 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem exists_fixed_connectionDifference_sqrt_bound (g₀ g_bg : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (x : M) (v w : TangentSpace I x),
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x v w)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x v w)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x v w)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x v w)) ≤
         C * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
   classical
-  obtain ⟨K, hK0, hK⟩ := exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M)
-    g₀ 1 2 (connectionDifferenceSection (I := I) g_bg g₀)
+  obtain ⟨K, hK0, hK⟩ := Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M)
+    g₀ 1 2 (ConnectionDifference.connectionDifferenceSection (I := I) g_bg g₀)
   refine ⟨Real.sqrt K, Real.sqrt_nonneg _, ?_⟩
   intro x v w
-  set cd : TangentSpace I x := RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x v w with hcd_def
-  set W : TensorRSSpace 1 2 I x := connectionDifferenceFib (I := I) g_bg g₀ x with hW_def
+  set cd : TangentSpace I x := DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x v w with hcd_def
+  set W : TensorRSSpace 1 2 I x := ConnectionDifference.connectionDifferenceFib (I := I) g_bg g₀ x with hW_def
   have hval : Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W)
         (g0FlatCLM (I := I) g₀ x cd))
@@ -190,15 +184,15 @@ theorem exists_fixed_connectionDifference_sqrt_bound (g₀ g_bg : SmoothRiemanni
       fin_cases i <;> rfl]
     rw [Tensor0SSpace.toModel_apply_tangent]
     change ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-        connectionDifferenceFib (I := I) g_bg g₀ x)
+        ConnectionDifference.connectionDifferenceFib (I := I) g_bg g₀ x)
       (g0FlatCLM (I := I) g₀ x cd)) ![v, w] = g₀.inner x cd cd
-    rw [connectionDifferenceFib_apply_eval (I := I) g_bg g₀ x (g0FlatCLM (I := I) g₀ x cd) ![v, w]]
+    rw [ConnectionDifference.connectionDifferenceFib_apply_eval (I := I) g_bg g₀ x (g0FlatCLM (I := I) g₀ x cd) ![v, w]]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [show (g0FlatCLM (I := I) g₀ x cd)
-          (fun _ : Fin 1 => RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x v w) =
-        cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x cd)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x v w) from
-      (cotangentToDual_apply (I := I) (x := x) _ _).symm]
+          (fun _ : Fin 1 => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x v w) =
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x cd)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_bg g₀ x v w) from
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply (I := I) (x := x) _ _).symm]
     rw [cotangentToDual_g0FlatCLM (I := I) g₀ x cd]
   have habs := abs_tensor12_flat_eval_le_fibreNorm_mul_sqrt_local (I := I) (M := M)
     g₀ x W cd v w
@@ -209,7 +203,7 @@ theorem exists_fixed_connectionDifference_sqrt_bound (g₀ g_bg : SmoothRiemanni
       Real.sqrt K := by
     have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W ≤ K := by
       have h := hK x
-      rw [connectionDifferenceSection_toSection] at h
+      rw [ConnectionDifference.connectionDifferenceSection_toSection] at h
       rw [hW_def]
       exact h
     exact Real.sqrt_le_sqrt h2
@@ -239,8 +233,8 @@ theorem exists_fixed_connectionDifference_sqrt_bound (g₀ g_bg : SmoothRiemanni
         have hprod_nn : 0 ≤ Sv * Sw := mul_nonneg hSv_nn hSw_nn
         nlinarith only [hWnorm, hprod_nn, hSv_nn, hSw_nn, hNW_nn]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 set_option backward.isDefEq.respectTransparency true in
 omit [I.Boundaryless] in
@@ -259,12 +253,12 @@ theorem exists_fixed_covDerivConnectionDifference_sqrt_bound
         C * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) *
           Real.sqrt (g₀.inner x u u) := by
   classical
-  obtain ⟨K, hK0, hK⟩ := exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M)
-    g₀ 1 3 (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g_bg g₀))
+  obtain ⟨K, hK0, hK⟩ := Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M)
+    g₀ 1 3 (covGrad (I := I) (M := M) g₀ 1 2 (ConnectionDifference.connectionDifferenceSection (I := I) g_bg g₀))
   refine ⟨Real.sqrt K, Real.sqrt_nonneg _, ?_⟩
   intro x v w u
-  set W : Tensor0SBundle.TensorRSSpace 1 3 I x :=
-    (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g_bg g₀)).toSection x
+  set W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x :=
+    (covGrad (I := I) (M := M) g₀ 1 2 (ConnectionDifference.connectionDifferenceSection (I := I) g_bg g₀)).toSection x
     with hW_def
   set A : TangentSpace I x :=
     covDerivConnectionDifference (I := I) g₀ g_bg
@@ -274,7 +268,7 @@ theorem exists_fixed_covDerivConnectionDifference_sqrt_bound
   have hAA_nn : 0 ≤ g₀.inner x A A := metric_inner_self_nonneg (I := I) (M := M) g₀ x A
   set NA : ℝ := Real.sqrt (g₀.inner x A A) with hNA_def
   have hNA_nn : 0 ≤ NA := Real.sqrt_nonneg _
-  have hbridge := covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M)
+  have hbridge := Convergence.covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M)
     g₀ g_bg x v w u
   rw [← hA_def, ← hW_def] at hbridge
   let vv : Fin 3 → TangentSpace I x := Fin.cons v (Fin.cons u ![w])

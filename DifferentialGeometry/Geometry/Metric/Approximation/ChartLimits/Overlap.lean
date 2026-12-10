@@ -17,8 +17,8 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology Manifold Metric
 open scoped ContDiff NNReal
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn mapDerivNorm)
-namespace DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn mapDerivNorm)
+namespace DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
 
 theorem exists_countable_open_cover_with_property
     {E : Type*} [TopologicalSpace E] [SecondCountableTopology E]
@@ -89,4 +89,4 @@ theorem pullbackMetricCoefficients_eq_bilinearComp_transition
   exact (DifferentialGeometry.Geometry.pullbackMetricCoefficients_fderiv_symm g b
     (a.mdifferentiableAt (by simp) hu.1) hu.2 v w).symm
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits

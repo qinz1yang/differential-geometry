@@ -14,8 +14,7 @@ open scoped Manifold ContDiff Topology BigOperators NNReal
 namespace DifferentialGeometry.Geometry
 
 open Curvature Operator Connection
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,8 +29,8 @@ theorem gradientRicciSoliton_chartIteratedPartialDeriv
       (σ / 2) * g.inner x (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x) -
         ricciTensor g x (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x) +
         ∑ k : Fin (Module.finrank ℝ E),
-          chartChristoffel g α i j k (extChartAt I α x) *
-            partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x) := by
+          ChartBridge.Christoffel.chartChristoffel g α i j k (extChartAt I α x) *
+            Analysis.Multilinear.Coordinates.partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x) := by
   have h := hsol x (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x)
   rw [hessFun_eq_abstract g f.contMDiff x,
     chartAlphaMatrixIdentity_holds g α f.contMDiff hx i j,
@@ -47,21 +46,21 @@ theorem gradientRicciSoliton_abs_chartIteratedPartialDeriv_le
     (hQ : ∀ i j : Fin (Module.finrank ℝ E),
       |ricciTensor g x (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x)| ≤ Q)
     (hC : ∀ i j k : Fin (Module.finrank ℝ E),
-      |chartChristoffel g α i j k (extChartAt I α x)| ≤ C)
+      |ChartBridge.Christoffel.chartChristoffel g α i j k (extChartAt I α x)| ≤ C)
     (hL : ∀ k : Fin (Module.finrank ℝ E),
-      |partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x)| ≤ L)
+      |Analysis.Multilinear.Coordinates.partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x)| ≤ L)
     (i j : Fin (Module.finrank ℝ E)) :
     |chartIteratedPartialDeriv (I := I) α f i j (extChartAt I α x)| ≤
       |σ / 2| * G + Q + (Module.finrank ℝ E : ℝ) * C * L := by
   rw [gradientRicciSoliton_chartIteratedPartialDeriv hsol α hx i j]
   have hsum : |∑ k : Fin (Module.finrank ℝ E),
-      chartChristoffel g α i j k (extChartAt I α x) *
-        partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x)| ≤
+      ChartBridge.Christoffel.chartChristoffel g α i j k (extChartAt I α x) *
+        Analysis.Multilinear.Coordinates.partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x)| ≤
       (Module.finrank ℝ E : ℝ) * C * L := by
     calc
       _ ≤ ∑ k : Fin (Module.finrank ℝ E),
-          |chartChristoffel g α i j k (extChartAt I α x) *
-            partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x)| :=
+          |ChartBridge.Christoffel.chartChristoffel g α i j k (extChartAt I α x) *
+            Analysis.Multilinear.Coordinates.partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x)| :=
         Finset.abs_sum_le_sum_abs _ _
       _ ≤ ∑ _k : Fin (Module.finrank ℝ E), (C : ℝ) * L := by
         apply Finset.sum_le_sum
@@ -75,8 +74,8 @@ theorem gradientRicciSoliton_abs_chartIteratedPartialDeriv_le
           (chartBasisVecFiber (I := I) α j x) -
           ricciTensor g x (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x)| +
         |∑ k : Fin (Module.finrank ℝ E),
-          chartChristoffel g α i j k (extChartAt I α x) *
-            partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x)| := abs_add_le _ _
+          ChartBridge.Christoffel.chartChristoffel g α i j k (extChartAt I α x) *
+            Analysis.Multilinear.Coordinates.partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x)| := abs_add_le _ _
     _ ≤ (|σ / 2| * G + Q) + (Module.finrank ℝ E : ℝ) * C * L := by
       apply add_le_add _ hsum
       exact (abs_sub _ _).trans (add_le_add
@@ -93,15 +92,15 @@ theorem gradientRicciSoliton_norm_fderiv_fderiv_scalarOnE_le
     (hQ : ∀ i j : Fin (Module.finrank ℝ E),
       |ricciTensor g x (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x)| ≤ Q)
     (hC : ∀ i j k : Fin (Module.finrank ℝ E),
-      |chartChristoffel g α i j k (extChartAt I α x)| ≤ C)
+      |ChartBridge.Christoffel.chartChristoffel g α i j k (extChartAt I α x)| ≤ C)
     (hL : ∀ k : Fin (Module.finrank ℝ E),
-      |partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x)| ≤ L) :
+      |Analysis.Multilinear.Coordinates.partialDeriv k (scalarOnE (I := I) α f) (extChartAt I α x)| ≤ L) :
     ‖fderiv ℝ (fderiv ℝ (scalarOnE (I := I) α f)) (extChartAt I α x)‖ ≤
       (|σ / 2| * G + Q + (Module.finrank ℝ E : ℝ) * C * L) *
         ((Module.finrank ℝ E : ℝ) *
-          ‖(chartModelBasis E).equivFunL.toContinuousLinearMap‖) ^ 2 := by
+          ‖(Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.toContinuousLinearMap‖) ^ 2 := by
   classical
-  let B := chartModelBasis E
+  let B := Analysis.Multilinear.Coordinates.chartModelBasis E
   let y := extChartAt I α x
   let D₂ := fderiv ℝ (fderiv ℝ (scalarOnE (I := I) α f)) y
   let T : ℝ := |σ / 2| * G + Q + (Module.finrank ℝ E : ℝ) * C * L
@@ -116,9 +115,9 @@ theorem gradientRicciSoliton_norm_fderiv_fderiv_scalarOnE_le
   have heval (i j : Fin (Module.finrank ℝ E)) :
       D₂ (B i) (B j) = chartIteratedPartialDeriv (I := I) α f i j y := by
     let ev : (E →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ (B j)
-    have hcomp : partialDeriv j (scalarOnE (I := I) α f) =
+    have hcomp : Analysis.Multilinear.Coordinates.partialDeriv j (scalarOnE (I := I) α f) =
         ev ∘ fderiv ℝ (scalarOnE (I := I) α f) := rfl
-    change D₂ (B i) (B j) = fderiv ℝ (partialDeriv j (scalarOnE (I := I) α f)) y (B i)
+    change D₂ (B i) (B j) = fderiv ℝ (Analysis.Multilinear.Coordinates.partialDeriv j (scalarOnE (I := I) α f)) y (B i)
     rw [hcomp, fderiv_comp y ev.differentiableAt hfd, ev.fderiv]
     rfl
   have hcomponent (i j : Fin (Module.finrank ℝ E)) : |D₂ (B i) (B j)| ≤ T := by

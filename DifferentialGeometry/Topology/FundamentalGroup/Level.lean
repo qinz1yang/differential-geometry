@@ -24,7 +24,7 @@ theorem fundamentalGroup_map_real_level_bijective
   let eZ := hf.toHomeomorph.trans (Homeomorph.setCongr hZ)
   let ep := (Homeomorph.refl M).prodCongr (Homeomorph.Set.univ ℝ).symm
   let e := (c.symm.toHomotopyEquiv.trans (ep.toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex M convex_univ ⟨t, mem_univ t⟩))).trans
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex M convex_univ ⟨t, mem_univ t⟩))).trans
       eZ.toHomotopyEquiv
   apply bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e
   intro z

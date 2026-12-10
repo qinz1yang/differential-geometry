@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -90,15 +90,15 @@ def tensorBarrierFamily
   fun t x v w => S t x v w + epsilon * (delta + t - t0) * (G t).inner x v w
 
 abbrev TwoTensorSecFamily : Type _ :=
-  Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  Real -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) 2
 
 abbrev TensorNabla1SecFamily : Type _ :=
-  Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  Real -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) 3
 
 abbrev TensorNabla2SecFamily : Type _ :=
-  Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  Real -> Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (n := (∞ : WithTop ℕ∞)) 4
 
 def twoTensorSecToFamily
@@ -114,7 +114,7 @@ noncomputable def tensorBarrierSecFamily
   fun t =>
     letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
     S t + (epsilon * (delta + t - t0)) •
-      Tensor0SBundle.metricTensorField (I := I) (G t)
+      DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (G t)
 
 def barrierUnitQuad
     (G : Real -> SmoothRiemannianMetric I M)

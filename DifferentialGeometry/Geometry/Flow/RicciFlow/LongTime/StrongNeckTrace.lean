@@ -21,9 +21,8 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian Set Filter
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature
+open Set Filter
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal NNReal
 
@@ -31,18 +30,18 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-structure RegularOpenBackwardTraceWithCrossings (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
+structure RegularOpenBackwardTraceWithCrossings (H : EventData.ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
     (U : TopologicalSpace.Opens (H.stage (Fin.last H.eventCount)).Carrier) : Prop where
   survive : ∀ x ∈ U,
     Nonempty (BackwardPointTrace H first (Fin.last H.eventCount) (Fin.le_last first) x)
   localDiffeo : ∀ (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ Fin.last H.eventCount),
-    IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun x : U =>
+    IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun x : U =>
       H.backwardSurvivorMap first (Fin.last H.eventCount) (Fin.le_last first) j hj hl
         ⟨x.1, survive x.1 x.2⟩)
 
 namespace RegularOpenBackwardTraceWithCrossings
 
-variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
+variable {H : EventData.ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
   {U : TopologicalSpace.Opens (H.stage (Fin.last H.eventCount)).Carrier}
 
 def atStage (E : RegularOpenBackwardTraceWithCrossings H first U) (j : Fin (H.eventCount + 1))
@@ -52,7 +51,7 @@ def atStage (E : RegularOpenBackwardTraceWithCrossings H first U) (j : Fin (H.ev
 
 theorem atStage_isLocalDiffeomorph (E : RegularOpenBackwardTraceWithCrossings H first U)
     (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ Fin.last H.eventCount) :
-    IsLocalDiffeomorph ThreeModel ThreeModel ∞ (E.atStage j hj hl) :=
+    IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (E.atStage j hj hl) :=
   E.localDiffeo j hj hl
 
 theorem atStage_crossing (E : RegularOpenBackwardTraceWithCrossings H first U) (i : Fin H.eventCount)
@@ -64,7 +63,7 @@ theorem atStage_crossing (E : RegularOpenBackwardTraceWithCrossings H first U) (
 
 end RegularOpenBackwardTraceWithCrossings
 
-theorem ofBot (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) :
+theorem ofBot (H : EventData.ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) :
     RegularOpenBackwardTraceWithCrossings H first ⊥ where
   survive x hx := absurd hx (by simp)
   localDiffeo j hj hl x := by
@@ -72,7 +71,7 @@ theorem ofBot (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) :
     rw [← SetLike.mem_coe, TopologicalSpace.Opens.coe_bot] at hx
     exact absurd hx (Set.notMem_empty _)
 
-theorem ofLast (H : ObservedHistory.{u})
+theorem ofLast (H : EventData.ObservedHistory.{u})
     (U : TopologicalSpace.Opens (H.stage (Fin.last H.eventCount)).Carrier) :
     RegularOpenBackwardTraceWithCrossings H (Fin.last H.eventCount) U where
   survive x _ := ⟨BackwardPointTrace.singleton H (Fin.last H.eventCount) x⟩

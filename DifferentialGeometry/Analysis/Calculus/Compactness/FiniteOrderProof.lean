@@ -9,7 +9,7 @@ set_option autoImplicit false
 section
 open Filter Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
 
 section FiniteOrderMap
 
@@ -25,7 +25,7 @@ theorem exists_cP_subseq_on_of_le
     ∃ (φ : ℕ → ℕ) (Φinf : E → F),
       StrictMono φ ∧ ContDiffOn ℝ ((K - 1 : ℕ) : WithTop ℕ∞) Φinf U ∧
         ∀ S : Set E, IsCompact S → S ⊆ U →
-          MapCPConvergenceOn S (K - 1) (fun k => Φ (φ k)) Φinf := by
+          MapConvergence.MapCPConvergenceOn S (K - 1) (fun k => Φ (φ k)) Φinf := by
   have hK' : K - 1 + 1 = K := Nat.sub_add_cancel hK
   exact exists_finite_order_subseq_on hU (K - 1) Φ
     (by simpa only [hK'] using hΦ)
@@ -52,7 +52,7 @@ theorem exists_bilinear_form_limit_subsequence_of_bounded_derivatives_of_le
     ∃ (φ : ℕ → ℕ) (gLimit : E → E →L[ℝ] E →L[ℝ] ℝ),
       StrictMono φ ∧ ContDiffOn ℝ ((K - 1 : ℕ) : WithTop ℕ∞) gLimit U ∧
       (∀ S : Set E, IsCompact S → S ⊆ U →
-        MapCPConvergenceOn S (K - 1) (fun i => g (φ i)) gLimit) ∧
+        MapConvergence.MapCPConvergenceOn S (K - 1) (fun i => g (φ i)) gLimit) ∧
       (∀ x ∈ U, ∀ v w, gLimit x v w = gLimit x w v) ∧
       (∀ x ∈ U, ∀ v,
         lower * ‖v‖ ^ 2 ≤ gLimit x v v ∧ gLimit x v v ≤ upper * ‖v‖ ^ 2) := by
@@ -66,4 +66,4 @@ theorem exists_bilinear_form_limit_subsequence_of_bounded_derivatives_of_le
 
 end BilinearForm
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.Compactness

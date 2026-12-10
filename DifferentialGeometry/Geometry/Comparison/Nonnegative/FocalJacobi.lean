@@ -16,14 +16,14 @@ open Bundle Filter Manifold Metric Set
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,8 +31,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem sq_le_mul_of_quadratic_nonneg {a b c : ℝ}
     (h : ∀ s : ℝ, 0 ≤ a + 2 * s * b + s ^ 2 * c) : b ^ 2 ≤ a * c := by
@@ -98,12 +98,12 @@ theorem inner_add_smul_expand (g : SmoothRiemannianMetric I M) (x : M)
     g.inner x (a + s • b) (p + s • q)
       = g.inner x a p + s * (g.inner x a q + g.inner x b p)
         + s ^ 2 * g.inner x b q := by
-  rw [Topology.inner_add_left (I := I) g x a (s • b) (p + s • q),
+  rw [Nonnegative.inner_add_left (I := I) g x a (s • b) (p + s • q),
     gInner_smul_left (I := I) g x s b (p + s • q),
-    Topology.inner_add_right (I := I) g x a p (s • q),
-    Topology.inner_add_right (I := I) g x b p (s • q),
-    Topology.inner_smul_right (I := I) g x s a q,
-    Topology.inner_smul_right (I := I) g x s b q]
+    Nonnegative.inner_add_right (I := I) g x a p (s • q),
+    Nonnegative.inner_add_right (I := I) g x b p (s • q),
+    Nonnegative.inner_smul_right (I := I) g x s a q,
+    Nonnegative.inner_smul_right (I := I) g x s b q]
   ring
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -113,7 +113,7 @@ theorem two_inner_le_of_pos (g : SmoothRiemannianMetric I M) (x : M)
     2 * g.inner x v w ≤ c * g.inner x v v + g.inner x w w / c := by
   have hexp := inner_add_smul_expand (I := I) g x v w v w (-(1 / c))
   have hnn : 0 ≤ g.inner x (v + (-(1 / c)) • w) (v + (-(1 / c)) • w) :=
-    Topology.inner_self_nonneg (I := I) g x _
+    Nonnegative.inner_self_nonneg (I := I) g x _
   rw [hexp, g.symm x w v] at hnn
   have hcne : c ≠ 0 := ne_of_gt hc
   have hkey : 0 ≤ c * (g.inner x v v + -(1 / c) * (g.inner x v w + g.inner x v w)
@@ -200,7 +200,7 @@ theorem inner_jacobiCurvOp_self_le (g : SmoothRiemannianMetric I M) (γ : ℝ �
       ≤ g.inner (γ t) (S v) v * g.inner (γ t) (S (S v)) (S v) :=
     sq_le_mul_of_quadratic_nonneg hquad
   have hBSvSv : g.inner (γ t) (S (S v)) (S v) ≤ K * g.inner (γ t) (S v) (S v) := hub (S v)
-  have hnn : 0 ≤ g.inner (γ t) (S v) (S v) := Topology.inner_self_nonneg (I := I) g (γ t) _
+  have hnn : 0 ≤ g.inner (γ t) (S v) (S v) := Nonnegative.inner_self_nonneg (I := I) g (γ t) _
   have hBvvnn : 0 ≤ g.inner (γ t) (S v) v := hpos v
   rcases eq_or_lt_of_le hnn with hzero | hposn
   · rw [← hzero]
@@ -301,7 +301,7 @@ theorem differentiableAt_chartRepAt_covDerivAlong (g : SmoothRiemannianMetric I 
   have hderivY0_diff : DifferentiableAt ℝ (deriv (chartRepAtBase (I := I) (γ t) γ V)) t :=
     (hY0_C2.derivWithin (m := 1) (by norm_cast)).differentiableAt (by norm_cast)
   have huC_cdiff : ContDiffAt ℝ 2 (chartCurve (I := I) (γ t) γ) t :=
-    (contDiffAt_chartCurve (I := I) hγ t).of_le
+    (Derivative.contDiffAt_chartCurve (I := I) hγ t).of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))
   have huC_diff : DifferentiableAt ℝ (chartCurve (I := I) (γ t) γ) t :=
     (huC_cdiff.of_le one_le_two).differentiableAt (by norm_cast)
@@ -309,11 +309,11 @@ theorem differentiableAt_chartRepAt_covDerivAlong (g : SmoothRiemannianMetric I 
     (huC_cdiff.derivWithin (m := 1) (by norm_cast)).differentiableAt (by norm_cast)
   have huC0 : chartCurve (I := I) (γ t) γ t = extChartAt I (γ t) (γ t) := rfl
   have hΓ_diff : ∀ i j k : Fin (Module.finrank ℝ E),
-      DifferentiableAt ℝ (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g (γ t) i j k)
+      DifferentiableAt ℝ (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g (γ t) i j k)
         (chartCurve (I := I) (γ t) γ t) := by
     intro i j k
     rw [huC0]
-    exact ChristoffelRegularity.chartChristoffel_differentiableAt_self
+    exact Variation.Coordinates.chartChristoffel_differentiableAt_self
       (I := I) g (γ t) i j k
   have hbridge : chartRepAt (I := I) γ (fun s : ℝ => covDerivAlong (I := I) g γ V s) t
       =ᶠ[𝓝 t] (fun s : ℝ => chartCovDerivAlong (I := I) g (γ t) γ
@@ -324,7 +324,7 @@ theorem differentiableAt_chartRepAt_covDerivAlong (g : SmoothRiemannianMetric I 
       mem_chart_source H (γ t)
     filter_upwards [hopen.mem_nhds hmemt] with s hs
     rw [chartRepAt_apply]
-    have hinv := covDerivAlong_chart_foot_invariance (I := I) (E := E) (n := ∞)
+    have hinv := Derivative.covDerivAlong_chart_foot_invariance (I := I) (E := E) (n := ∞)
       (by simp) g γ V s (γ t) hγ hs (hVdiff s)
     rw [← hinv]
     have hmemb : γ s ∈ (trivializationAt E (TangentSpace I) (γ t)).baseSet := by
@@ -338,7 +338,7 @@ theorem differentiableAt_chartRepAt_covDerivAlong (g : SmoothRiemannianMetric I 
     have hfun : (fun s : ℝ => chartCovDerivAlong (I := I) g (γ t) γ
           (chartRepAtBase (I := I) (γ t) γ V) s)
         = (fun s : ℝ => deriv (chartRepAtBase (I := I) (γ t) γ V) s
-            + DifferentialGeometry.Geometry.Riemannian.Geodesic.chartChristoffelContraction (I := I) g (γ t)
+            + DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction (I := I) g (γ t)
               (deriv (chartCurve (I := I) (γ t) γ) s)
               (chartRepAtBase (I := I) (γ t) γ V s)
               (chartCurve (I := I) (γ t) γ s)) := by
@@ -346,7 +346,7 @@ theorem differentiableAt_chartRepAt_covDerivAlong (g : SmoothRiemannianMetric I 
       rw [chartCovDerivAlong_def]
     rw [hfun]
     refine DifferentiableAt.add hderivY0_diff ?_
-    have hΓhd := hasDerivAt_chartChristoffelContraction (I := I) g (γ t)
+    have hΓhd := Variation.Coordinates.hasDerivAt_chartChristoffelContraction (I := I) g (γ t)
       (P := deriv (chartCurve (I := I) (γ t) γ))
       (Q := chartRepAtBase (I := I) (γ t) γ V)
       (R := chartCurve (I := I) (γ t) γ)
@@ -496,7 +496,7 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
     (J : ∀ s : ℝ, TangentSpace I (σ s))
     (hJsm : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun s : ℝ => TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (σ s) (J s)))
-    (hjac : IsJacobiAlong (I := I) g σ J)
+    (hjac : Variation.Jacobi.IsJacobiAlong (I := I) g σ J)
     (hD0 : covDerivAlong (I := I) g σ J 0 = 0)
     {K ρ : ℝ} (hK : 0 ≤ K) (hKρ : 4 * K * ρ ^ 2 ≤ 1)
     (hpos : ∀ s ∈ Icc (0 : ℝ) ρ, ∀ v : TangentSpace I (σ s),
@@ -520,11 +520,11 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
   have hd2 : ∀ s : ℝ, covDerivAlong (I := I) g σ
       (fun u : ℝ => covDerivAlong (I := I) g σ J u) s
         = -(jacobiCurvOp (I := I) g σ s (J s)) :=
-    fun s => jacobi_d2_eq (I := I) g σ J (hjac s)
+    fun s => Variation.Jacobi.jacobi_d2_eq (I := I) g σ J (hjac s)
   have hfd : ∀ s : ℝ, HasDerivAt (fun u : ℝ => g.inner (σ u) (J u) (J u))
       (2 * g.inner (σ s) (covDerivAlong (I := I) g σ J s) (J s)) s := by
     intro s
-    have hderiv := inner_deriv_at (I := I) hone g σ J J s hσ.contMDiffAt
+    have hderiv := Variation.FirstVariation.inner_deriv_at (I := I) hone g σ J J s hσ.contMDiffAt
       (hJdiff s) (hJdiff s)
     have heq : g.inner (σ s) (covDerivAlong (I := I) g σ J s) (J s)
         + g.inner (σ s) (J s) (covDerivAlong (I := I) g σ J s)
@@ -538,10 +538,10 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
         (g.inner (σ s) (covDerivAlong (I := I) g σ J s) (covDerivAlong (I := I) g σ J s)
           - g.inner (σ s) (jacobiCurvOp (I := I) g σ s (J s)) (J s)) s := by
     intro s
-    have hderiv := inner_deriv_at (I := I) hone g σ
+    have hderiv := Variation.FirstVariation.inner_deriv_at (I := I) hone g σ
       (fun u : ℝ => covDerivAlong (I := I) g σ J u) J s hσ.contMDiffAt
       (hDJdiff s) (hJdiff s)
-    rw [hd2 s, Topology.inner_neg_left (I := I) g (σ s)] at hderiv
+    rw [hd2 s, Nonnegative.inner_neg_left (I := I) g (σ s)] at hderiv
     have heq : -g.inner (σ s) (jacobiCurvOp (I := I) g σ s (J s)) (J s)
         + g.inner (σ s) (covDerivAlong (I := I) g σ J s) (covDerivAlong (I := I) g σ J s)
         = g.inner (σ s) (covDerivAlong (I := I) g σ J s) (covDerivAlong (I := I) g σ J s)
@@ -554,11 +554,11 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
       (-2 * g.inner (σ s) (jacobiCurvOp (I := I) g σ s (J s))
         (covDerivAlong (I := I) g σ J s)) s := by
     intro s
-    have hderiv := inner_deriv_at (I := I) hone g σ
+    have hderiv := Variation.FirstVariation.inner_deriv_at (I := I) hone g σ
       (fun u : ℝ => covDerivAlong (I := I) g σ J u)
       (fun u : ℝ => covDerivAlong (I := I) g σ J u) s hσ.contMDiffAt
       (hDJdiff s) (hDJdiff s)
-    rw [hd2 s, Topology.inner_neg_left (I := I) g (σ s), Topology.inner_neg_right (I := I) g (σ s)] at hderiv
+    rw [hd2 s, Nonnegative.inner_neg_left (I := I) g (σ s), Nonnegative.inner_neg_right (I := I) g (σ s)] at hderiv
     have heq : -g.inner (σ s) (jacobiCurvOp (I := I) g σ s (J s))
           (covDerivAlong (I := I) g σ J s)
         + -g.inner (σ s) (covDerivAlong (I := I) g σ J s)
@@ -573,14 +573,14 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
   have hPhid : ∀ s : ℝ,
       DifferentiableAt ℝ
         (fun u : ℝ => g.inner (σ u) (jacobiCurvOp (I := I) g σ u (J u)) (J u)) s :=
-    fun s => (inner_deriv_at (I := I) hone g σ
+    fun s => (Variation.FirstVariation.inner_deriv_at (I := I) hone g σ
       (fun u : ℝ => jacobiCurvOp (I := I) g σ u (J u)) J s hσ.contMDiffAt
       (hSJdiff s) (hJdiff s)).differentiableAt
   have hpsiderd : ∀ s : ℝ,
       DifferentiableAt ℝ
         (fun u : ℝ => g.inner (σ u) (jacobiCurvOp (I := I) g σ u (J u))
           (covDerivAlong (I := I) g σ J u)) s :=
-    fun s => (inner_deriv_at (I := I) hone g σ
+    fun s => (Variation.FirstVariation.inner_deriv_at (I := I) hone g σ
       (fun u : ℝ => jacobiCurvOp (I := I) g σ u (J u))
       (fun u : ℝ => covDerivAlong (I := I) g σ J u) s hσ.contMDiffAt
       (hSJdiff s) (hDJdiff s)).differentiableAt
@@ -599,7 +599,7 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
   · exact fun s _ =>
       ((continuousAt_const.mul ((hpsiderd s).continuousAt))).continuousWithinAt
   · exact fun s hs => hpos s hs (J s)
-  · exact fun s _ => Topology.inner_self_nonneg (I := I) g (σ s) _
+  · exact fun s _ => Nonnegative.inner_self_nonneg (I := I) g (σ s) _
   · rw [hD0]
     simp
   · rw [hD0]
@@ -611,12 +611,12 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
         (-(jacobiCurvOp (I := I) g σ s (J s)))
         = g.inner (σ s) (jacobiCurvOp (I := I) g σ s (J s))
           (jacobiCurvOp (I := I) g σ s (J s)) := by
-      rw [Topology.inner_neg_left (I := I) g (σ s), Topology.inner_neg_right (I := I) g (σ s)]
+      rw [Nonnegative.inner_neg_left (I := I) g (σ s), Nonnegative.inner_neg_right (I := I) g (σ s)]
       ring
     have hnegleft : g.inner (σ s) (-(jacobiCurvOp (I := I) g σ s (J s)))
         (covDerivAlong (I := I) g σ J s)
         = -g.inner (σ s) (jacobiCurvOp (I := I) g σ s (J s))
-          (covDerivAlong (I := I) g σ J s) := Topology.inner_neg_left (I := I) g (σ s) _ _
+          (covDerivAlong (I := I) g σ J s) := Nonnegative.inner_neg_left (I := I) g (σ s) _ _
     rw [hnegneg, hnegleft] at hyoung
     have hcs := inner_jacobiCurvOp_self_le (I := I) g σ s hK (hpos s hs) (hub s hs) (J s)
     have hcnn : 0 ≤ c := hc.le
@@ -627,12 +627,12 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
 theorem abs_metricRm04StandardAt_diag_le (g : SmoothRiemannianMetric I M) (y : M)
     (v u : TangentSpace I y) :
     |metricRm04StandardAt (I := I) (M := M) g y v u u v|
-      ≤ Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+      ≤ Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
           (metricRm04At (I := I) (M := M) g y))
         * (g.inner y v v * g.inner y u u) := by
   classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g y
-  have h := Tensor0SBundle.abs_apply_le_sqrt_normSq0S (I := I) g y 4 basis hON
+  have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) g y 4 basis hON
     (metricRm04At (I := I) (M := M) g y) (vec4 (I := I) v u u v)
   have e0 : vec4 (I := I) v u u v 0 = v := rfl
   have e1 : vec4 (I := I) v u u v 1 = u := rfl
@@ -640,8 +640,8 @@ theorem abs_metricRm04StandardAt_diag_le (g : SmoothRiemannianMetric I M) (y : M
   have e3 : vec4 (I := I) v u u v 3 = v := rfl
   have hprod : (∏ a : Fin 4, Real.sqrt (g.inner y (vec4 (I := I) v u u v a)
         (vec4 (I := I) v u u v a))) = g.inner y v v * g.inner y u u := by
-    have hv : 0 ≤ g.inner y v v := Topology.inner_self_nonneg (I := I) g y v
-    have hu : 0 ≤ g.inner y u u := Topology.inner_self_nonneg (I := I) g y u
+    have hv : 0 ≤ g.inner y v v := Nonnegative.inner_self_nonneg (I := I) g y v
+    have hu : 0 ≤ g.inner y u u := Nonnegative.inner_self_nonneg (I := I) g y u
     rw [Fin.prod_univ_four, e0, e1, e2, e3,
       show Real.sqrt (g.inner y v v) * Real.sqrt (g.inner y u u)
           * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v)
@@ -663,27 +663,27 @@ theorem exists_curvature_bound_closedBall (g : SmoothRiemannianMetric I M)
   classical
   by_cases hR : 0 ≤ R
   · have hcont : Continuous (fun y : M => Real.sqrt
-        (Tensor0SBundle.normSq0S (I := I) g y 4
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
           (metricRm04 (I := I) (M := M) g y))) :=
       Real.continuous_sqrt.comp
-        (Tensor0SBundle.normSq0S_cont (I := I) g (metricRm04 (I := I) (M := M) g))
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_cont (I := I) g (metricRm04 (I := I) (M := M) g))
     have hcpt : IsCompact (Metric.closedBall x R) :=
-      soul_isCompact_closedBall (I := I) g hEnorm x R
+      Exponential.soul_isCompact_closedBall (I := I) g hEnorm x R
     have hne : (Metric.closedBall x R).Nonempty := ⟨x, by simpa using hR⟩
     obtain ⟨y₀, _hy₀, hmax⟩ := hcpt.exists_isMaxOn hne hcont.continuousOn
-    refine ⟨Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y₀ 4
+    refine ⟨Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y₀ 4
       (metricRm04 (I := I) (M := M) g y₀)), Real.sqrt_nonneg _, fun y hy v u => ?_⟩
     have hymem : y ∈ Metric.closedBall x R := by
       simpa [Metric.mem_closedBall, dist_comm] using hy
-    have hle : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+    have hle : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
           (metricRm04 (I := I) (M := M) g y))
-        ≤ Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y₀ 4
+        ≤ Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y₀ 4
           (metricRm04 (I := I) (M := M) g y₀)) := hmax hymem
     have hnn : 0 ≤ g.inner y v v * g.inner y u u :=
-      mul_nonneg (Topology.inner_self_nonneg (I := I) g y v) (Topology.inner_self_nonneg (I := I) g y u)
-    have hrw : ∀ z : M, Tensor0SBundle.normSq0S (I := I) g z 4
+      mul_nonneg (Nonnegative.inner_self_nonneg (I := I) g y v) (Nonnegative.inner_self_nonneg (I := I) g y u)
+    have hrw : ∀ z : M, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 4
         (metricRm04 (I := I) (M := M) g z)
-        = Tensor0SBundle.normSq0S (I := I) g z 4
+        = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 4
           (metricRm04At (I := I) (M := M) g z) := by
       intro z
       rw [metricRm04_apply]
@@ -799,12 +799,12 @@ theorem concaveOn_infDist_relBoundary_of_sec_nonneg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hdim : maxSliceDim I C = Module.finrank ℝ E)
     (hBne : (relBoundary I C).Nonempty)
     (hsupp : HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C))
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
-    (hgeo : Geodesic.IsGeodesicOn (I := I) g γ (Icc a b))
+    (hgeo : Geodesic.Equation.IsGeodesicOn (I := I) g γ (Icc a b))
     (hcont : ContinuousOn γ (Icc a b)) (hmaps : MapsTo γ (Icc a b) C) :
     ConcaveOn ℝ (Icc a b) (fun s => Metric.infDist (γ s) (relBoundary I C)) :=
   concaveOn_infDist_relBoundary (I := I) g hEnorm hsec hC hCclosed hdim hBne hsupp
@@ -814,15 +814,15 @@ theorem isTotallyConvex_superlevel_infDist_relBoundary_of_sec_nonneg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hdim : maxSliceDim I C = Module.finrank ℝ E)
     (hBne : (relBoundary I C).Nonempty)
     (hsupp : HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C)) (t : ℝ) :
-    IsTotallyConvex (I := I) g
+    Soul.SoulConvexCore.IsTotallyConvex (I := I) g
       {z ∈ C | t ≤ Metric.infDist z (relBoundary I C)} :=
   isTotallyConvex_superlevel_infDist_relBoundary (I := I) g hEnorm hsec hC hCclosed
     hdim hBne hsupp (hasParallelShiftBound_of_sec_nonneg (I := I) g hEnorm hsec) t
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 end

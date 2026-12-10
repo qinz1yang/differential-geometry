@@ -10,10 +10,6 @@ noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory Metric
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -24,8 +20,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "D" => EuclideanSpace ℝ (Fin 2)
 local notation "H" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem contMDiffOn_of_continuous_component_minimizing_limit
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -41,8 +37,8 @@ theorem contMDiffOn_of_continuous_component_minimizing_limit
     ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun y => (V y : M)) (ball (0 : ℂ) 1) := by
   exact (contMDiffOn_and_diskMapTension_eq_zero_of_minimizing_disk_limit
     g γ u hu hmin V hV hae).1
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem diskMapTension_eq_zero_of_continuous_component_minimizing_limit
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -58,8 +54,8 @@ theorem diskMapTension_eq_zero_of_continuous_component_minimizing_limit
     ∀ y ∈ ball (0 : ℂ) 1, diskMapTension g (fun x => (V x : M)) y = 0 := by
   exact (contMDiffOn_and_diskMapTension_eq_zero_of_minimizing_disk_limit
     g γ u hu hmin V hV hae).2
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_smooth_harmonic_component_limit_of_minimizing_sequence
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
     (hregular : HomogeneouslyRegularMetric g)

@@ -14,10 +14,10 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -73,7 +73,7 @@ theorem MetricCPConvergenceOn.tendsto_inner_section_of_tendsto
     hpairLim (epsilon / 2) (half_pos hepsilon)] with i hi hpi hvi hpair
   have hdiff := metricDifference_abs_le (hSeq i) hInf hInf (p i).proj
     (V (p i).proj) (p i).snd
-  have hderiv := (derivNorm_le_sup hC le_rfl (hSeq i) hInf hInf (hp i)).trans_lt (hi0 i hi)
+  have hderiv := (Convergence.CovariantDerivative.derivNorm_le_sup hC le_rfl (hSeq i) hInf hInf (hp i)).trans_lt (hi0 i hi)
   have hdn : 0 ≤ metricDerivNorm 0 (hSeq i) hInf hInf (p i).proj := Real.sqrt_nonneg _
   have herr : |(hSeq i).inner (p i).proj (V (p i).proj) (p i).snd -
       hInf.inner (p i).proj (V (p i).proj) (p i).snd| < epsilon / 2 := by
@@ -95,11 +95,11 @@ theorem realConstant_inner_section_limit :
   apply MetricCPConvergenceOn.tendsto_inner_section_of_tendsto (fun _i : ℕ => g) g
     (C := {0}) isCompact_singleton
     (fun epsilon hepsilon => ⟨0, fun _i _hi => by
-      rw [metricDerivNormSupOn_self]; exact hepsilon⟩)
+      rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩)
     (fun _q => (2 : ℝ))
     (continuousOn_singleton _ _)
     (fun _i : ℕ => (⟨0, (1 : ℝ)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ))
     (⟨0, (1 : ℝ)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)
     (fun _i : ℕ => mem_singleton 0) tendsto_const_nhds
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

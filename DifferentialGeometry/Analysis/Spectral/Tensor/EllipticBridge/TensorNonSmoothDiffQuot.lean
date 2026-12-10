@@ -11,21 +11,18 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartH2NonSmooth
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -36,7 +33,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor_h2_chart_local_of_uniform_bound
     [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : EigenvectorWeakSolution.VariationalIdentity.TensorChartBilinearH1ComplData (I := I) (M := M) g α)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     {h₀ : ℝ} (hh₀ : 0 < h₀)
@@ -64,9 +61,9 @@ theorem tensor_h2_chart_local_of_uniform_bound
     (g := g) (α := α) D.toChartData
     hΩ''_open hΩ''_compact_closure hh₀ h_room hM_nn h_uniform_bd
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge
 
 end

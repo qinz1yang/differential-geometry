@@ -56,22 +56,21 @@ open scoped Manifold ContDiff EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 def SpatialNeck.cylindricalChart (nk : SpatialNeck g eps p) :
-    Geometry.Neck.cylindricalChart Topology.Manifold.ThreeSpaceModel (M := M) :=
+    Geometry.Neck.cylindricalChart DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (M := M) :=
   let U : TopologicalSpace.Opens Cylinder :=
     ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
   { domain := U
     target := ⟨nk.map '' (U : Set Cylinder), image_opens_isOpen nk.map nk.domain⟩
-    chart := PartialDiffeomorph.toOpensDiffeo nk.map nk.domain
+    chart := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo nk.map nk.domain
     scale := metricScalarAt g p
     scale_pos := nk.Q_pos }
 
@@ -107,7 +106,7 @@ variable [T2Space M]
 theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
     (SpatialNeck.cylindricalChart nk).metricCloseOn g eps univ := by
   let C := (SpatialNeck.cylindricalChart nk)
-  let G := Diffeomorph.pullbackMetricCross
+  let G := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (DifferentialGeometry.scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart
   let h := nk.cylinder.metric 0
   have herror : metricTensorField (I := Geometry.Neck.CylinderModel) G - metricTensorField (I := Geometry.Neck.CylinderModel) (h.restrictOpen C.domain) =
@@ -119,11 +118,11 @@ theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
     change (metricTensorField (I := Geometry.Neck.CylinderModel) G - metricTensorField (I := Geometry.Neck.CylinderModel) (h.restrictOpen C.domain)) z v =
       nk.comparison.jet 0 0 z.val v
     erw [nk.comparison.jet_zero, nk.comparison.pullback_eq 0 z.val z.property]
-    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
-      metricTensorField_apply, G, Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner,
+    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, TensorField.Tensor0SSpace.sub_apply,
+      metricTensorField_apply, G, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
     dsimp only [C, SpatialNeck.cylindricalChart]
-    erw [PartialDiffeomorph.mfderiv_toOpensDiffeo, PartialDiffeomorph.mfderiv_toOpensDiffeo]
+    erw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo, DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo]
     rfl
   intro z _ a ha
   have href : Geometry.Metric.roundCylinderMetric = h :=
@@ -157,11 +156,10 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Homotopy.LoopModel
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 theorem SpatialNeck.exists_sign_axial_gradient_bound_on_preconnected
     {eps₀ eps₁ : ℝ} {p₀ p₁ : M}
@@ -205,12 +203,11 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {x : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
 
 theorem SpatialNeck.cylindricalChart_region (nk : SpatialNeck g eps x)
     (A : Set (SpatialNeck.cylindricalChart nk).domain) :
@@ -248,7 +245,7 @@ variable {p : M}
 
 theorem SpatialNeck.not_mem_image_window_of_ricci_lower_bound
     (nk : SpatialNeck g eps p) {x : M} {κ : ℝ}
-    (hRic : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, κ * g.inner x v v ≤ ricciTensor g x v v)
+    (hRic : ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x, κ * g.inner x v v ≤ ricciTensor g x v v)
     (hκ : 5772 * metricScalarAt g p * eps < κ) :
     x ∉ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
   rw [← SpatialNeck.cylindricalChart_region_univ nk]

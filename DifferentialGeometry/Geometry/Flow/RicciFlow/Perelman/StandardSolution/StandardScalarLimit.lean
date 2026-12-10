@@ -11,14 +11,14 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardScalarEscape.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLimit.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem standard_scalar_limit_tendsto_atTop_of_endpoint_blowup
     (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ)
     {tau : ℝ} (htau : 0 < tau)
     (htime : ∀ᶠ i in atTop, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1)
     (rho : ℝ) (ell : ℕ → ℝ) (hell : Tendsto ell atTop (𝓝 rho))
-    (γ : ℕ → ℝ → StandardScalarEscape.E3)
+    (γ : ℕ → ℝ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLimit.E3)
     (hendpoint : Tendsto (fun i => metricScalarAt ((S i).metric (time i)) (γ i (ell i)))
       atTop atTop)
     (hdist : ∀ s : Ico 0 rho, ∀ᶠ i in atTop,

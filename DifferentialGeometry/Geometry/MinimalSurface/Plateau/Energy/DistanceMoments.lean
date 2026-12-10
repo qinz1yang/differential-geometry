@@ -102,7 +102,7 @@ private theorem scalar_disk_moment_bound
     rw [← integral_const_mul]
     apply integral_mono_ae (hqm.norm.integrable_sq) (henergy.const_mul 2)
     filter_upwards [ae_restrict_of_ae (s := closedBall (0 : ℂ) 1) hae] with z hz
-    rwa [Analysis.Sobolev.Euclidean.norm_sq_clm_complex]
+    rwa [Analysis.Elliptic.Euclidean.norm_sq_clm_complex]
   have hqp := hP hqLip hqcomp hqsupport
   rw [ball_integral_eq_closedBall, ball_integral_eq_closedBall] at hqp
   have hqintegrable : IntegrableOn (fun z => q z ^ 2) (closedBall (0 : ℂ) 1) :=
@@ -122,8 +122,8 @@ private theorem scalar_disk_moment_bound
   simp only [Measure.restrict_apply_univ, Measure.real] at hp ⊢
   nlinarith [hqp']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_disk_distance_moment_constant :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
@@ -227,8 +227,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private theorem integrable_disk_distance_sq
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
@@ -381,8 +381,8 @@ private theorem disk_distance_ne_top
       (ENNReal.mul_ne_top ENNReal.coe_ne_top (edist_ne_top _ _)) (hu z z₀), hz₀⟩)
     (riemannianEDistOf_triangle g (u z) (u z₀) p)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lipschitzWith_disk_distance
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     (p : M) {L : ℝ≥0}
@@ -400,8 +400,8 @@ theorem lipschitzWith_disk_distance
 
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem integral_norm_fderiv_disk_distance_sq_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     (p : M) {L : ℝ≥0}

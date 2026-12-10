@@ -36,7 +36,7 @@ noncomputable def solitonModelQuotientPotentialFn
 noncomputable def solitonModelQuotientMetric
     (h : SmoothRiemannianMetric I M)
     (hmetric : ∀ gamma : G,
-      Diffeomorph.pullbackMetric h
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h
         (MulAction.smulDiffeomorph (n := ∞) I gamma) = h) :
     SmoothRiemannianMetric I (MulAction.orbitRel.Quotient G M) :=
   descendedMetric h (Quotient.mk'' : M → MulAction.orbitRel.Quotient G M)
@@ -65,7 +65,7 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem localPullMetric_solitonModelQuotientMetric
     (h : SmoothRiemannianMetric I M)
     (hmetric : ∀ gamma : G,
-      Diffeomorph.pullbackMetric h
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h
         (MulAction.smulDiffeomorph (n := ∞) I gamma) = h) :
     localPullMetric (solitonModelQuotientMetric h hmetric)
         (Quotient.mk'' : M → MulAction.orbitRel.Quotient G M)
@@ -91,7 +91,7 @@ theorem solitonModelQuotientMetric_complete
     (h : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) h)
     (hmetric : ∀ gamma : G,
-      Diffeomorph.pullbackMetric h
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h
         (MulAction.smulDiffeomorph (n := ∞) I gamma) = h) :
     RiemannianMetricComplete (I := I)
       (solitonModelQuotientMetric h hmetric) :=
@@ -107,7 +107,7 @@ theorem normalizedGradientRicciSoliton_solitonModelQuotient
     {h : SmoothRiemannianMetric I M} {Fpot : C^∞⟮I, M; Real⟯}
     (hsol : normalizedGradientRicciSoliton (I := I) h Fpot)
     (hmetric : ∀ gamma : G,
-      Diffeomorph.pullbackMetric h
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h
         (MulAction.smulDiffeomorph (n := ∞) I gamma) = h)
     (hpotential : ∀ gamma : G, ∀ x : M, Fpot (gamma • x) = Fpot x) :
     normalizedGradientRicciSoliton (I := I)
@@ -125,7 +125,7 @@ theorem solitonModelCovering_quotient_of_invariant
     {h : SmoothRiemannianMetric I M} {Fpot : C^∞⟮I, M; Real⟯}
     (hsol : normalizedGradientRicciSoliton (I := I) h Fpot)
     (hmetric : ∀ gamma : G,
-      Diffeomorph.pullbackMetric h
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h
         (MulAction.smulDiffeomorph (n := ∞) I gamma) = h)
     (hpotential : ∀ gamma : G, ∀ x : M, Fpot (gamma • x) = Fpot x) :
     solitonModelCovering h Fpot
@@ -154,7 +154,7 @@ theorem solitonModelCovering_quotient_target_unique
     (hpi : solitonModelCovering h Fpot g f
       (Quotient.mk'' : M → MulAction.orbitRel.Quotient G M))
     (hmetric : ∀ gamma : G,
-      Diffeomorph.pullbackMetric h
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h
         (MulAction.smulDiffeomorph (n := ∞) I gamma) = h)
     (hpotential : ∀ gamma : G, ∀ x : M, Fpot (gamma • x) = Fpot x) :
     g = solitonModelQuotientMetric h hmetric ∧

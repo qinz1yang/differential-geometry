@@ -8,7 +8,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
@@ -23,7 +22,7 @@ variable {E H M : Type*}
 variable [I.Boundaryless]
 
 private theorem nonpositive_of_dissipative_lower_supports
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (hT : 0 < T)
     (q : ℝ → M → ℝ) (a B : ℝ)
     (ha : 0 ≤ a) (hB : 0 ≤ B)
@@ -127,7 +126,7 @@ private theorem nonpositive_of_dissipative_lower_supports
   simpa only [hn, one_pow, one_mul] using hb n t ht O
 
 theorem nonpositive_of_linear_reaction_lower_supports_and_cutoffs
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (hT : 0 < T)
     (q : ℝ → M → ℝ) (a C : ℝ) (ha : 0 ≤ a)
     (hcont : ContinuousOn (fun p : ℝ × M => q p.1 p.2)
@@ -270,7 +269,7 @@ theorem nonpositive_of_linear_reaction_lower_supports_and_cutoffs
             Real.exp (v t x) *
                 parabolicOperatorWithDrift G T (fun _ _ => 0) v t x -
               Real.exp (v t x) * N := by
-        simpa only [V, hφderiv, Real.deriv_exp, gradientAt, N] using
+        simpa only [V, hφderiv, Real.deriv_exp, Family.gradientAt, N] using
           (parabolic_comp_nhds (I := I) G T (fun _ _ => 0)
             (φ := φ) v t x hφdiff hφ' htime hspace hgrad)
       have hvexp : v t x ≤ V t x := by

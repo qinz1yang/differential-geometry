@@ -16,7 +16,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory Metric
-open DifferentialGeometry.Analysis
 open scoped Topology ENNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
@@ -74,7 +73,7 @@ theorem exists_gradient_excess_power_bound_of_harmonic_error_power_bound
   have haR : ball c a ⊆ ball (0 : V) R := (ball_subset_ball ha.2).trans hball
   let hza (i : ι) := (hz i).restrict isOpen_ball haR
   obtain ⟨h, hh, hEuler, herr⟩ := happrox c hc a ha.1 ha.2
-  have hexcess := integral_weakGrad_sub_average_sq_le_of_harmonic_comparison
+  have hexcess := Elliptic.Euclidean.Harmonic.integral_weakGrad_sub_average_sq_le_of_harmonic_comparison
     ha.1 hs.le (by linarith : s ≤ a / 8) hza hh hEuler
   have hratio : 0 ≤ s / a ∧ s / a ≤ 1 :=
     ⟨div_nonneg hs.le ha.1.le, (div_le_one ha.1).mpr (by linarith)⟩

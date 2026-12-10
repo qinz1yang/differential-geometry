@@ -23,9 +23,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open MeasureTheory Set _root_.Bundle _root_.Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -35,8 +34,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem universalCover_image_ball_liftedMetric
     (g : SmoothRiemannianMetric I M) (x : UniversalCover M)
@@ -148,13 +147,13 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -289,14 +288,14 @@ theorem cylinderCover_ball_volume_le
     ⟨p, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath (default : M) p)⟩
   let u := Psi.symm p'
   let gLift := UniversalCover.liftedMetric (I := I) g
-  let gP := Diffeomorph.pullbackMetricCross gLift Psi
+  let gP := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gLift Psi
   have hprod : ∀ (q : SphereTwo × ℝ)
       (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ, ℝ)) q),
       gP.inner q v w = h.inner q.1 v.1 w.1 + v.2 * w.2 := by
     intro q v w
-    change (Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi).inner
+    change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi).inner
       q v w = _
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     exact hproduct q.1 q.2 v.1 w.1 v.2 w.2
   have hopen : IsOpen (riemannianBallOf gLift p' r) :=
     isOpen_lt (continuous_riemannianEDist (I := I) gLift p') continuous_const
@@ -337,7 +336,7 @@ theorem cylinderCover_asymptoticVolumeRatio_eq_zero
     (p : M) :
     DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p = 0 := by
   let _ : IsFiniteMeasure (riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h) :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace h
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace h
   apply le_antisymm ?_ bot_le
   apply ENNReal.le_of_forall_pos_le_add
   intro eps heps _
@@ -358,6 +357,6 @@ theorem cylinderCover_asymptoticVolumeRatio_eq_zero
   simpa only [bot_eq_zero, zero_add] using
     (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_le_ratio g p hr).trans hratio
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

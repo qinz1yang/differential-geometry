@@ -18,7 +18,7 @@ theorem rescale_congr {X : Type*} (m : MetricSpace X) {c c' : ℝ} (h : c = c') 
 
 end MetricSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u w z
 
@@ -33,12 +33,12 @@ theorem exists_bounded_cone_scale {M : ℕ → Type u} [mM : ∀ α, MetricSpace
           (N b) (mN b) (fun j => z (k j)) (n b))
     (hcone : ∀ b : ι, ∀ ε : ℝ, 0 < ε → ε < 1 →
       ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-        Nonempty (@KleinerLottApprox (N b) (C b)
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (N b) (C b)
           ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b) (n b) (o b) ε))
     {δ T : ℝ} (hδ : 0 < δ) (hδone : δ < 1) (hT : 0 < T) :
     ∃ V : ℝ, T ≤ V ∧ ∃ α₀ : ℕ, ∀ α : ℕ, α₀ < α → ∀ p : M α,
       ∃ s : ℝ, ∃ hs : 0 < s, T ≤ s ∧ s ≤ V ∧ ∃ b : ι,
-        Nonempty (@KleinerLottApprox (M α) (C b)
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (M α) (C b)
           ((mM α).rescale (s * ρ α p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ α p)))) (mC b)
           p (o b) δ) := by
   obtain ⟨V, hTV, α₀, hα₀⟩ := exists_uniform_bounded_rescaling (P := M) (X := fun α _ => M α)
@@ -54,4 +54,4 @@ theorem exists_bounded_cone_scale {M : ℕ → Type u} [mM : ∀ α, MetricSpace
   rw [heq] at hb
   exact hb
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

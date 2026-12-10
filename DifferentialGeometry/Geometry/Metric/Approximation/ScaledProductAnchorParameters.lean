@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -54,7 +54,7 @@ theorem exists_scaled_product_anchor_parameters {L R ε : ℝ} (hL : 0 < L) (hR 
     ∃ s > 2 * R + 10, ∃ β₀ > 0, ∀ β : ℝ, 0 < β → β < β₀ →
       ∃ k : ℝ, β ≤ k ∧ 512 * ((s + R + 1) * L) < k⁻¹ ∧
       ∀ (X : Type u) (Y : Type v) [MetricSpace X] [MetricSpace Y] (q : X) (y₀ : Y)
-        (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
+        (F : KleinerLottApproximation.KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         ∃ aPlus aMinus : X, |dist q aPlus - s * L| < 3 * L ∧ |dist q aMinus - s * L| < 3 * L ∧
         (∀ x ∈ ball q (R * L),
           |(dist q aPlus - dist x aPlus) - (F.toFun x).fst| < ε * L) ∧
@@ -101,7 +101,7 @@ theorem exists_scaled_product_anchor_parameters {L R ε : ℝ} (hL : 0 < L) (hR 
     rfl
   let mX' : MetricSpace X := mX.rescale L⁻¹ hLi
   let mY' : MetricSpace Y := mY.rescale L⁻¹ hLi
-  let G : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), y₀)) δ :=
+  let G : KleinerLottApproximation.KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), y₀)) δ :=
     G₀.mapTargetIsometryAt (IsometryEquiv.refl _) _ hsnd
   have hGfst (x : X) : (G.toFun x).fst = L⁻¹ * (u x - u q) := rfl
   have hdX (a b : X) : dist a b = L⁻¹ * @dist X mX.toDist a b := rfl
@@ -169,4 +169,4 @@ theorem exists_scaled_product_anchor_parameters {L R ε : ℝ} (hL : 0 < L) (hR 
     rw [neg_div, hratio, ← neg_div, hdX, hdX, hdX, hyperbolicComparisonCosine_mul_sides] at hm
     exact ⟨hp, hm⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

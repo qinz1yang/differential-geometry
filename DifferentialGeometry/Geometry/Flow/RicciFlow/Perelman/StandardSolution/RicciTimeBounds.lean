@@ -9,16 +9,15 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 set_option autoImplicit false
 noncomputable section
 
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-def ordinaryRicciTimeExpression : CurvatureExpression 2 :=
-  .add CurvatureExpression.ricci.timeDerivative
-    (.smul (-1) CurvatureExpression.ricci.ricciAction)
+def ordinaryRicciTimeExpression : DifferentialGeometry.Geometry.Neck.CurvatureExpression 2 :=
+  .add DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.timeDerivative
+    (.smul (-1) DifferentialGeometry.Geometry.Neck.CurvatureExpression.ricci.ricciAction)
 
 def ricciOrdinaryTimeBound (d : ℕ) (C : ℝ) : ℝ :=
   ordinaryRicciTimeExpression.normBound d C
@@ -37,8 +36,6 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.RicciFlow
 

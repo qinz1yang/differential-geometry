@@ -15,9 +15,9 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (pantsCollar_eq)
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (pantsCollar_eq)
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} (S : σ.SplitData h)
@@ -156,7 +156,7 @@ theorem solid_collar_eq_fixed {c : Fin σ.toTorus.pairing.count} (hc : c ≠ j) 
     (hlt : δ₂ < S.δ) :
     D.solid (D.solidOf (σ.hostPortOf h hH))
       ((discPlanarBase.{u} 1).collar 0 (τ.1, halfSpacePoint r hr), τ.2) =
-      SplitTube.coreMap K (σ.toTorus.cutMap
+      Seifert.coreMap K (σ.toTorus.cutMap
         ((σ.fixedCapPresentation (capReparam D) hδ hδ1).sideCollar (σ.seamSide c β)
           (τ, halfSpacePoint r hr))) := by
   have hδr : δ₂ * r < S.δ := by nlinarith
@@ -166,4 +166,4 @@ theorem solid_collar_eq_fixed {c : Fin σ.toTorus.pairing.count} (hc : c ≠ j) 
     ← σ.cutMap_sideCollar_hostPort S _ _ (mul_nonneg hδ.le hr) hδr hδr1,
     hostPortOf, Equiv.apply_symm_apply]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

@@ -601,7 +601,7 @@ theorem exists_owner (D : (cutCarrier F).Components) {S : Set (cutCarrier F).Car
   exact ⟨j, hS.subset_isClopen ⟨D.closed j, (D.piece j).isOpen⟩ ⟨p, hp, hj⟩⟩
 
 def cutPresentation (M : ConnectedClosedOrientedManifold.{u} 3)
-    (F : CollaredTorusFamily M.Carrier) : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation (NoCuts.carrier M) :=
+    (F : CollaredTorusFamily M.Carrier) : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation (Geometrization.carrier M) :=
   haveI : Nonempty (cutCarrier F).Carrier := cutCarrier_nonempty F
   let D : (cutCarrier F).Components :=
     (CompactCarrier.nonempty_components_of_nonempty (cutCarrier F)).some
@@ -615,15 +615,15 @@ def cutPresentation (M : ConnectedClosedOrientedManifold.{u} 3)
     components := D
     pairing := cutPairing F
     externalCount := 0
-    external := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.empty _
-    cutExternal := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.empty _
+    external := DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.empty _
+    cutExternal := DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.empty _
     external_exhausted := by
-      rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCarrier_boundary_eq_empty, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.empty_image]
+      rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCarrier_boundary_eq_empty, DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.empty_image]
     cut_boundary_exhausted := by
-      rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.empty_image, Set.union_empty]
+      rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.empty_image, Set.union_empty]
       exact (cutGluing F).boundary_exhausted
     external_disjoint := by
-      rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.empty_image]; exact Set.disjoint_empty _
+      rw [DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori.empty_image]; exact Set.disjoint_empty _
     reconstruction := cutRecon F
     quotient_smooth := contMDiff_rmapK F
     quotient_oriented := fun x =>

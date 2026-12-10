@@ -8,15 +8,15 @@ public section
 
 open scoped Manifold ContDiff Bundle
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem localPullMetric_proj (g : SmoothRiemannianMetric I M) :
     localPullMetric g (proj : UniversalCover M → M) proj_localDiffeo = liftedMetric g := by
   apply SmoothRiemannianMetric.ext_inner
@@ -30,8 +30,8 @@ theorem image_riemannianBallOf_proj (g : SmoothRiemannianMetric I M)
   DifferentialGeometry.Geometry.Metric.image_riemannianBallOf_of_coveringMap_localPullMetric
     (liftedMetric g) g proj_localDiffeo proj_isCoveringMap (localPullMetric_proj g) x r
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem image_ball_proj_of_isometryEquiv {X : Type*} [PseudoMetricSpace X]
     (g : SmoothRiemannianMetric I M) :
     letI : RegularSpace (UniversalCover M) := uc_regularSpace I
@@ -66,4 +66,4 @@ theorem image_ball_proj_of_isometryEquiv {X : Type*} [PseudoMetricSpace X]
       congrArg (Set.image proj) himage
     _ = riemannianBallOf g (proj (e x)) r := image_riemannianBallOf_proj g (e x) r
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

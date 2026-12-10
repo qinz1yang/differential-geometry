@@ -17,14 +17,14 @@ section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width.SmoothTubularRetraction
+namespace DifferentialGeometry.Topology.LoopSpace.SmoothTubularRetraction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-end DifferentialGeometry.RicciFlow.Extinction.Width.SmoothTubularRetraction
+end DifferentialGeometry.Topology.LoopSpace.SmoothTubularRetraction
 
 end
 
@@ -47,18 +47,17 @@ end
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -67,20 +66,19 @@ section
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -89,20 +87,20 @@ end
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [I.Boundaryless]
-    {D : Geometry.Curvature.RealTimeInterval} {a T : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a T : ℝ}
 
-namespace CurveMap
+
 
 theorem isSolutionOn_Icc_of_Ico
     (haT : a < T) (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M) D g)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     (hreg : Icc a T ⊆ D.regular)
     {c c' : CurveMap M}
     (hsol : c.IsSolutionOn (I := I) g (Ico a T))
@@ -144,8 +142,8 @@ theorem isSolutionOn_Icc_of_Ico
   have htotal := hext ht
   exact congrArg (fun z : TangentBundle I M => z.2) htotal
 
-end CurveMap
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -154,7 +152,7 @@ section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -181,16 +179,15 @@ theorem smoothOn_Icc_of_Ico_of_locally_Icc
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] at hcV
     exact hcV
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -198,8 +195,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem contMDiffOn_Icc_prod_of_chart_spatial_jets
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) {a s T : ℝ} (has : a ≤ s) (hsT : s < T)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) {a s T : ℝ} (has : a ≤ s) (hsT : s < T)
     (hreg : Icc s T ⊆ D.regular) {c d : CurveMap M}
     (hc : c.IsSolutionOn g (Ico a T))
     (heq : ∀ z t, t ∈ Ico a T → d z t = c z t)
@@ -250,17 +247,16 @@ theorem contMDiffOn_Icc_prod_of_chart_spatial_jets
     (fun p hp => (extChartAt I β).mapsTo (hchart hp))
   exact hback.congr (fun p hp => ((extChartAt I β).left_inv (hchart hp)).symm)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Topology.LoopSpace
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -268,8 +264,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem isSolutionOn_Icc_of_embedded_spatial_jets
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) {a s T : ℝ} (has : a ≤ s) (hsT : s < T)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) {a s T : ℝ} (has : a ≤ s) (hsT : s < T)
     (hreg : Icc a T ⊆ D.regular) {c d : CurveMap M}
     (hc : c.IsSolutionOn g (Ico a T))
     (heq : ∀ z t, t ∈ Ico a T → d z t = c z t)
@@ -319,7 +315,7 @@ theorem isSolutionOn_Icc_of_embedded_spatial_jets
         (fun p : ℝ × ℝ => iteratedFDeriv ℝ r (fun y => e.map (d.lift y p.1)) p.2)
         (Icc s' T ×ˢ V) :=
       fun r => (hjets r).mono (Set.prod_mono hsub (subset_univ V))
-    obtain ⟨hcs, hcj⟩ := Analysis.contDiffOn_and_continuousOn_spatial_iteratedFDeriv_extChartAt_of_leftInverse
+    obtain ⟨hcs, hcj⟩ := DifferentialGeometry.Topology.Manifold.contDiffOn_and_continuousOn_spatial_iteratedFDeriv_extChartAt_of_leftInverse
       (G := fun t x => d.lift x t) (f := e.map) (r := R.retract)
       β hV R.isOpen_neighborhood R.smoothOn R.leftInverse
       (fun p _ => R.range_subset (mem_range_self (d.lift p.2 p.1))) hchart hsG hsjet
@@ -332,26 +328,25 @@ theorem isSolutionOn_Icc_of_embedded_spatial_jets
   exact isSolutionOn_Icc_of_Ico (has.trans_lt hsT) g hg hreg hc hsclosed hiclosed
     (fun x t ht => heq (x : AddCircle (1 : ℝ)) t ht)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Topology.LoopSpace
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -359,17 +354,16 @@ section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

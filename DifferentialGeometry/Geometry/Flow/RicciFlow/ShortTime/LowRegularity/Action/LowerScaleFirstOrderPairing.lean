@@ -10,14 +10,12 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Action
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral
-  (ccTensorToHs ccToHsLin ccToHsLin_dense)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs)
+open DifferentialGeometry.Analysis.Spectral (ccToHsLin ccToHsLin_dense)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -36,8 +34,8 @@ theorem lowerScaleFirstOrderAction_core_pairing_bound
         (hreal : ∀ S : SmoothCcTensor g 0 2,
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
             gFibreOpBound (I := I) (M := M) g
-              (ccTensorBilinSymm (I := I) g S) δ),
-        lowerScaleFirstOrderActionSecondToFirstOrderLocallyLipschitz (I := I) (M := M) g hρ.le hδ0 hδ_le hreal := by
+              (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ),
+        LowRegularity.Lifting.lowerScaleFirstOrderActionSecondToFirstOrderLocallyLipschitz (I := I) (M := M) g hρ.le hδ0 hδ_le hreal := by
   obtain ⟨ρ₀, hρ₀, hpair⟩ :=
     radialFirstOrderActionSecondToFirstOrder_pairing_bound (I := I) (M := M) hDim g
   refine ⟨ρ₀, hρ₀, ?_⟩
@@ -50,20 +48,20 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrder_ball_bound
     (hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g S) δ)
-    (hpair : lowerScaleFirstOrderActionSecondToFirstOrderLocallyLipschitz (I := I) (M := M)
+          (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) δ)
+    (hpair : LowRegularity.Lifting.lowerScaleFirstOrderActionSecondToFirstOrderLocallyLipschitz (I := I) (M := M)
       g hρ hδ0 hδ_le hreal)
     {R : ℝ} (hR : 0 ≤ R) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ v : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ), ‖v‖ ≤ R →
-        ‖lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ C := by
+      ∀ v : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ), ‖v‖ ≤ R →
+        ‖LowRegularity.Time.lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ C := by
   let j : SmoothCcTensor g 0 2 →ₗ[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) :=
+      Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) :=
     ccToHsLin (I := I) (M := M) g 2 (3 : ℝ)
-  let F : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →
-      (TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
-        TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)) :=
-    lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
+  let F : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →
+      (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
+        Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)) :=
+    LowRegularity.Time.lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
   obtain ⟨K, hK⟩ := hpair (R + 1)
   let K₀ : ℝ := max K 0
   let C : ℝ := K₀ * R + ‖F 0‖
@@ -72,23 +70,23 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrder_ball_bound
   refine ⟨C, hC, ?_⟩
   intro v hv
   have hF : Continuous F :=
-    lowerScaleFirstOrderActionSecondToFirstOrder_continuous (I := I) (M := M) hpair
+    LowRegularity.Lifting.lowerScaleFirstOrderActionSecondToFirstOrder_continuous (I := I) (M := M) hpair
   have hright : Continuous
-      (fun w : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) =>
+      (fun w : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) =>
         K₀ * ‖w‖ + ‖F 0‖) :=
     (continuous_const.mul continuous_norm).add continuous_const
   have hFnorm : Continuous
-      (fun w : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) =>
+      (fun w : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) =>
         ‖show
-          TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
-            TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
+          Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
+            Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
           from F w‖) :=
     Continuous.comp
       (continuous_norm (E :=
-        TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
-          TensorHs (I := I) (M := M) g 0 2 (1 : ℝ))) hF
+        Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
+          Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (1 : ℝ))) hF
   have hclosed :
-      IsClosed {w : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) |
+      IsClosed {w : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) |
         R + 1 ≤ ‖w‖ ∨ ‖F w‖ ≤ K₀ * ‖w‖ + ‖F 0‖} := by
     simpa only [Set.ofPred_or] using
       (isClosed_le continuous_const continuous_norm).union
@@ -108,16 +106,16 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrder_ball_bound
       have hdiff := hK S (0 : SmoothCcTensor g 0 2) hsmall hzero
       have hcoreS :
           F (j S) =
-            (lowCoreActionCoefficients (I := I) (M := M) g
+            (LowRegularity.Time.lowCoreActionCoefficients (I := I) (M := M) g
               hρ hδ0 hδ_le hreal S).firstOrderActionSecondToFirstOrder (I := I) (M := M) := by
-        exact lowerScaleFirstOrderActionSecondToFirstOrder_apply_ccToHsLin (I := I) (M := M) hpair S
+        exact LowRegularity.Lifting.lowerScaleFirstOrderActionSecondToFirstOrder_apply_ccToHsLin (I := I) (M := M) hpair S
       have hcore0 :
           F 0 =
-            (lowCoreActionCoefficients (I := I) (M := M) g
+            (LowRegularity.Time.lowCoreActionCoefficients (I := I) (M := M) g
               hρ hδ0 hδ_le hreal
               (0 : SmoothCcTensor g 0 2)).firstOrderActionSecondToFirstOrder (I := I) (M := M) := by
         simpa only [map_zero] using
-          (lowerScaleFirstOrderActionSecondToFirstOrder_apply_ccToHsLin (I := I) (M := M) hpair
+          (LowRegularity.Lifting.lowerScaleFirstOrderActionSecondToFirstOrder_apply_ccToHsLin (I := I) (M := M) hpair
             (0 : SmoothCcTensor g 0 2))
       rw [← hcoreS, ← hcore0] at hdiff
       have hdiff0 :
@@ -139,6 +137,6 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrder_ball_bound
     simpa only [C] using
       add_le_add (mul_le_mul_of_nonneg_left hv hK₀) (le_refl ‖F 0‖)
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Action
 
 end

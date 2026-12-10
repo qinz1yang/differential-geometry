@@ -15,32 +15,31 @@ open scoped Manifold ContDiff Topology ENNReal Bundle
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Neck
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_outer_edist_comm (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x y : M) :
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.neck_outer_edist_comm (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (x y : M) :
     riemannianEDistOf g x y = riemannianEDistOf g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm (I := Topology.Manifold.ThreeSpaceModel) (x := x) (y := y)
+  let : Bundle.RiemannianBundle (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.riemannianEDist_comm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (x := x) (y := y)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_outer_edist_triangle (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x y z : M) :
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.neck_outer_edist_triangle (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (x y z : M) :
     riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z := by
-  let : Bundle.RiemannianBundle (TangentSpace Topology.Manifold.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle (I := Topology.Manifold.ThreeSpaceModel) (x := x) (y := y) (z := z)
+  let : Bundle.RiemannianBundle (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.riemannianEDist_triangle (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (x := x) (y := y) (z := z)
 
-private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+private theorem neck_outer_transverse_edist_le {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
     (nk : StrongNeck S D eps x t) (p q : Sphere 2) :
     riemannianEDistOf (rescaledMetric S t (S.scalar t x) nk.Q_pos 0)
       (nk.map (p, 0)) (nk.map (q, 0)) ≤ ENNReal.ofReal (6 * Real.sqrt (1 + eps)) := by
@@ -51,7 +50,7 @@ private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
       (gamma s, (0 : ℝ)) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro s _
     exact ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
-  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1
+  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1
       ((nk.map : Cylinder → M) ∘ (fun s => (gamma s, (0 : ℝ)))) (Icc (0 : ℝ) 1) :=
     (nk.map.contMDiffOn_toFun.of_le (by simp)).comp hcyl (fun s hs => nk.domain (hinside s hs))
   have hdist := edistOf_le_metricPathELength
@@ -73,8 +72,8 @@ private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
   exact hdist.trans (hupper.trans ((mul_le_mul' le_rfl hb).trans_eq (by
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm])))
 
-theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+theorem StrongNeck.region_subset_ball {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
     (nk : StrongNeck S D eps x t) :
     nk.region ⊆ riemannianBallOf (S.metric t) x (17 / Real.sqrt (S.scalar t x)) := by
   have hslab : (univ : Set (Sphere 2)) ×ˢ Icc (-10 : ℝ) 10 ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
@@ -91,13 +90,13 @@ theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
     nk.eps_pos.le (by norm_num) nk.domain hslab p hz.2
   have htrans := neck_outer_transverse_edist_le nk nk.center p
   let g := rescaledMetric S t (S.scalar t x) nk.Q_pos 0
-  have htri := neck_outer_edist_triangle g (nk.map (nk.center, 0)) (nk.map (p, 0)) (nk.map (p, z))
+  have htri := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.neck_outer_edist_triangle g (nk.map (nk.center, 0)) (nk.map (p, 0)) (nk.map (p, z))
   rw [nk.center_eq] at htri htrans
   have hb : riemannianEDistOf g x (nk.map (p, z)) ≤
       ENNReal.ofReal (16 * Real.sqrt (1 + eps)) := by
     have hax : riemannianEDistOf g (nk.map (p, 0)) (nk.map (p, z)) ≤
         ENNReal.ofReal (10 * Real.sqrt (1 + eps)) := by
-      rw [neck_outer_edist_comm]
+      rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.neck_outer_edist_comm]
       exact haxis.trans (ENNReal.ofReal_le_ofReal (by
         have habs : |z| ≤ 10 := abs_le.mpr hz.2
         nlinarith only [habs, Real.sqrt_nonneg (1 + eps)]))
@@ -113,7 +112,7 @@ theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
   rw [← heq]
   simpa only [g, rescaledMetric, parabolicTime_zero, riemannianBallOf, mem_ofPred_eq] using hfinal
 
-variable [T2Space M] {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+variable [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem StrongNeck.ball_subset_region {eps : ℝ} {x : M} {t : ℝ}
     (nk : StrongNeck S D eps x t) :
@@ -130,7 +129,7 @@ theorem StrongNeck.ball_subset_region {eps : ℝ} {x : M} {t : ℝ}
       univ ×ˢ Icc (-10 : ℝ) 10 := by
     simpa only [zero_sub, zero_add] using
       nk.cylinder.closedBall_subset_slab (nk.center, 0) (by norm_num : (0 : ℝ) ≤ 10)
-  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (nk.cylinder.metric 0)
+  have hcapture := Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (nk.cylinder.metric 0)
     (rescaledMetric S t (S.scalar t x) nk.Q_pos 0) nk.map (nk.center, 0)
     (L := (Real.sqrt (1 - eps))⁻¹) (by norm_num : (0 : ℝ) < 10) (inv_pos.mpr hsqrt)
     (nk.cylinder.isCompact_closedBall (nk.center, 0) (by norm_num : (0 : ℝ) ≤ 10))

@@ -20,8 +20,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Estimates.IteratedCovariant
+
 
 open scoped BigOperators
 
@@ -231,5 +231,5 @@ theorem two_parameter_iterated_recurrence_bound_of_finite_horizon
       · intro k hk
         exact hOne i k (by omega)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Estimates.IteratedCovariant

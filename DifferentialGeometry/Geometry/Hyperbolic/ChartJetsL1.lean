@@ -65,20 +65,20 @@ import all Mathlib.Topology.Neighborhoods
 
 public section
 
-open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Manifold
-open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry DifferentialGeometry.Analysis.Calculus.MapConvergence
 open Bundle Set Metric Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -264,7 +264,7 @@ theorem chart_small_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
   have hc : 0 < r / ((k : ℝ) + 1) := by positivity
   choose η hη hsmall using fun j (hj : j ≤ k) =>
     small_iteratedFDeriv_of_norm_le (E := E3) (F := E3) k hc (le_max_right C 0) j hj ε hε
-  obtain ⟨θ₀, hθ₀, hθle⟩ := DifferentialGeometry.Geometry.Riemannian.Exponential.exists_pos_le_forall_le_nat k η hη
+  obtain ⟨θ₀, hθ₀, hθle⟩ := DifferentialGeometry.Geometry.Exponential.exists_pos_le_forall_le_nat k η hη
   refine ⟨δ, hδ, θ₀, hθ₀, ?_⟩
   intro Ψ hΨ herr V hV hVK hVs j hj y hy
   have hVW : V ⊆ (extChartAt (𝓡 3) c).target ∩ (extChartAt (𝓡 3) c).symm ⁻¹' W :=
@@ -280,4 +280,4 @@ theorem chart_small_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
   calc (j : ℝ) * (r / ((k : ℝ) + 1)) ≤ ((k : ℝ) + 1) * (r / ((k : ℝ) + 1)) := by gcongr
     _ = r := by field_simp
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

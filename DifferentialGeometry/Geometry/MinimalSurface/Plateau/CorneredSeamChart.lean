@@ -205,7 +205,7 @@ theorem exists_seam_chart {Ω : Set ℂ} {c : ℝ → ℂ} {Cr : Finset ℝ}
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, z.im ≤ 0 → χ z ∈ Ω) ∧
       (∀ z ∈ Metric.closedBall (0 : ℂ) 1, z.im < 0 → χ z ∈ interior Ω) := by
   obtain ⟨ε, hε, hc, hderiv⟩ := h.exists_contDiffOn_ball ht₀
-  exact DifferentialGeometry.Geometry.exists_seam_chart_of_regular_boundary_point
+  exact DifferentialGeometry.Topology.Planar.exists_seam_chart_of_regular_boundary_point
     h.1 h.2.1 h.2.2.1 ⟨ε, hε, hc⟩ (hderiv t₀ (Metric.mem_ball_self hε)) hδ
 
 end DifferentialGeometry.Geometry

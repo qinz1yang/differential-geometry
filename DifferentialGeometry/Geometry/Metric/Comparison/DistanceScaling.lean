@@ -9,7 +9,6 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -62,12 +61,12 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_eq_riemannianEDist
     [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x y : M) :
     riemannianEDistOf (I := I) g x y = riemannianEDist I x y := by
   rw [edistOf_iInf (I := I) g x y]
@@ -77,8 +76,8 @@ theorem riemannianEDistOf_eq_riemannianEDist
   refine lintegral_congr fun t => ?_
   rw [hEnorm]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem edistOf_mono
     (g h : SmoothRiemannianMetric I M)
     (hgh : ∀ x v, g.inner x v v ≤ h.inner x v v)
@@ -91,8 +90,8 @@ theorem edistOf_mono
   refine lintegral_mono fun t => ?_
   exact ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt (hgh (γ t) _))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem edistOf_scale
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (x y : M) :
@@ -196,8 +195,8 @@ theorem abs_mvfderiv_affineHeight_le (g : SmoothRiemannianMetric I M) {η : M �
 
 section SimultaneousMetricAlignment
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace Real E'] [FiniteDimensional ℝ E']
 variable {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners Real E' H'}
@@ -209,7 +208,7 @@ variable {M' : Type*} [MetricSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M
 omit [FiniteDimensional ℝ E'] [IsContinuousRiemannianBundle E' (fun x : M' => TangentSpace I' x)] in
 theorem simultaneousMetricAlignment
     (g : SmoothRiemannianMetric I' M')
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) :
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) :
     ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b) := by
   intro a b
   rw [riemannianEDistOf_eq_riemannianEDist g hEnorm,

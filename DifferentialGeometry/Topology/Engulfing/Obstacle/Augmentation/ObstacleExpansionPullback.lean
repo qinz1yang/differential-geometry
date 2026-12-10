@@ -21,7 +21,7 @@ theorem ObstacleAugmentation.exists_source_subdivision_preserving_expansions
     (a : ObstacleAugmentation K L T f d p) (ha : a.preservesSourceExpansions) :
     ∃ r : EuclideanSpace ℝ (Fin a.ambientDimension) → E,
       ∃ R : SimplicialComplex ℝ E,
-      R.faces.Finite ∧ R.space = K.space ∧ simplicialRefines R K ∧
+      R.faces.Finite ∧ R.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R K ∧
       (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
       (∀ y : a.sourceImage.space, r y.val = (a.sourceHomeomorph.symm y).val) ∧
       (∀ s ∈ a.sourceImage.faces, ∃ B : EuclideanSpace ℝ (Fin a.ambientDimension) →ᵃ[ℝ] E,
@@ -32,8 +32,8 @@ theorem ObstacleAugmentation.exists_source_subdivision_preserving_expansions
         (fun x : K.space => (a.sourceMap x).val) ''
           {x | x.val ∈ convexHull ℝ (s.image r : Set E)} =
             convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin a.ambientDimension)))) ∧
-      ∀ A C, C ⊆ K.space → FiniteSimplexExpansionIn K A C →
-        FiniteSimplexExpansionIn R A C := by
+      ∀ A C, C ⊆ K.space → DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C →
+        DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn R A C := by
   obtain ⟨r, R, hR, hRs, href, hdim, hr, hra, hri, hRf, hfaces⟩ := a.exists_source_subdivision 0
   change (∀ s ∈ a.sourceImage.faces, ∃ B : EuclideanSpace ℝ (Fin a.ambientDimension) →ᵃ[ℝ] E,
     EqOn r B (convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin a.ambientDimension))))) at hra

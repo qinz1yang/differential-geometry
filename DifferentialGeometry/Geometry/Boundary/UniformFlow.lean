@@ -11,12 +11,12 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.Topology.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  [T2Space M] {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I]
+  [T2Space M] {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
   [IsManifold I ∞ M]
 
 theorem exists_inward_uniformFlow
@@ -25,7 +25,7 @@ theorem exists_inward_uniformFlow
     (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hinward : ∀ (x : BoundaryManifold I M), x.1 ∈ K →
       ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-        v x.1 = boundaryInclusionMfderiv x w + c • inwardCoord x) :
+        v x.1 = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) :
     ∃ ε > 0, ∃ U : Set M, IsOpen U ∧ K ⊆ U ∧
       ∃ Φ : M × ℝ → M,
         (∀ y ∈ U, Φ (y, 0) = y) ∧
@@ -43,7 +43,7 @@ theorem exists_uniform_inward_boundary_flow
     (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hinward : ∀ (x : BoundaryManifold I M),
       ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-        v x.1 = boundaryInclusionMfderiv x w + c • inwardCoord x) :
+        v x.1 = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) :
     ∃ U : TopologicalSpace.Opens M, I.boundary M ⊆ U ∧ ∃ ε > 0, ∃ Φ : M × ℝ → M,
       ContMDiffOn (I.prod 𝓘(ℝ)) I ∞ Φ ((U : Set M) ×ˢ Icc 0 ε) ∧
       (∀ y ∈ U, Φ (y, 0) = y) ∧

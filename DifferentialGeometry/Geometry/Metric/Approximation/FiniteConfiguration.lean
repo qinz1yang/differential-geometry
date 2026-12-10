@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConverge
 
 public section
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 open Filter
 
@@ -92,4 +92,4 @@ theorem PointedGHConverges.exists_subsequence_lift_configuration
     exact squeeze_zero (fun j => dist_nonneg) hbound
       (by simpa using hεzero.const_mul 3)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -12,8 +12,8 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.NormalBall DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -21,8 +21,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -36,14 +36,14 @@ theorem exists_chart_diagonal_inverse_with_radius
     (hrQuarter : Metric.ball (0 : E) r ⊆ Metric.ball (0 : E) (c.radius / 4))
     (q : NNReal) (hq : 0 < q) (hqWide : 6 * (q : ℝ) < r)
     (hqAccel : 3 * b.C 1 * (2 * (q : ℝ)) ^ 2 ≤ (2 / 3 : ℝ) * (q : ℝ))
-    (herr : PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) <
+    (herr : PhaseFlow.phaseErr (Phase.chartPhaseK g b (2 * q)) <
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E))‖₊⁻¹) :
     ∃ (Φ : (E × E) → ℝ → E × E) (δ : ℝ)
         (e : OpenPartialHomeomorph (E × E) (E × E)),
       0 < δ ∧
       δ = ((‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[ℝ] (E × E))‖₊⁻¹ -
-          PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) : NNReal) : ℝ) * ((q : ℝ) / 2) ∧
+          PhaseFlow.phaseErr (Phase.chartPhaseK g b (2 * q)) : NNReal) : ℝ) * ((q : ℝ) / 2) ∧
       e.source = Metric.ball (0 : E × E) q ∧
       (e : E × E → E × E) = (fun z => (z.1, (Φ z 1).1)) ∧
       e 0 = 0 ∧
@@ -62,20 +62,20 @@ theorem exists_chart_diagonal_inverse_with_radius
       (∀ z ∈ Metric.closedBall (0 : E × E) q, ∀ t ∈ Icc (-1) 1,
         HasDerivWithinAt (Φ z) (PhaseFlow.phaseField (c.accel g) (Φ z t)) (Icc (-1) 1) t) ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q, ∀ t ∈ Icc (-1) 1,
-        Φ z t ∈ normalPhaseBox r (2 * q)) ∧
+        Φ z t ∈ Phase.normalPhaseBox r (2 * q)) ∧
       ApproximatesLinearOn (e.symm : E × E → E × E)
         ((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E)) e.target
         (‖((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E))‖₊ *
           (‖((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E))‖₊⁻¹ -
-            PhaseFlow.phaseErr (chartPhaseK g b (2 * q)))⁻¹ *
-          PhaseFlow.phaseErr (chartPhaseK g b (2 * q))) := by
+            PhaseFlow.phaseErr (Phase.chartPhaseK g b (2 * q)))⁻¹ *
+          PhaseFlow.phaseErr (Phase.chartPhaseK g b (2 * q))) := by
   obtain ⟨Φ, hΦ0, hΦcont, hΦwithin, _, hΦbox, hΦzero, happrox, hΦsmooth⟩ :=
-    exists_chartBiflow g c b hrMetric hrQuarter q hq hqWide hqAccel
+    Phase.exists_chartBiflow g c b hrMetric hrQuarter q hq hqWide hqAccel
   obtain ⟨e, δ, hδ, hsource, hcoe, htarget, hdeltaEq, hinvApprox⟩ :=
     PhaseFlow.exists_quant_inv_bi hq happrox herr
   have happroxOpen : ApproximatesLinearOn (fun z => (z.1, (Φ z 1).1))
       (PhaseFlow.freeDiagCLE (E := E) : (E × E) →L[ℝ] (E × E))
-      (Metric.ball (0 : E × E) q) (PhaseFlow.phaseErr (chartPhaseK g b (2 * q))) := by
+      (Metric.ball (0 : E × E) q) (PhaseFlow.phaseErr (Phase.chartPhaseK g b (2 * q))) := by
     simpa only [PhaseFlow.freeDiagCLE_coe] using happrox.mono_set Metric.ball_subset_closedBall
   have hinvSmooth : ContDiffOn ℝ ∞ e.symm e.target :=
     PhaseFlow.inv_smooth_of_approx happroxOpen (Or.inr herr) Metric.isOpen_ball hΦsmooth e hsource hcoe
@@ -117,7 +117,7 @@ theorem exists_chart_diagonal_inverse_with_radius
   exact ⟨Φ, δ, e, hδ, hdeltaEq, hsource, hcoe, heZero, htarget', heSmooth, hinvSmooth,
     hdiag, hfence, hΦ0, hΦcont, hΦwithin, hΦbox, hinvApprox⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
 
 end
 
@@ -125,11 +125,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.NormalBall DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -170,7 +170,7 @@ theorem exists_uniform_chart_diagonal_inverse
           (e k z).2 ∈ Metric.ball (0 : E) (c k).radius) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, Φ k z 0 = z) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q,
-          IsIntegralCurveOn (Φ k z) (fun _ => MetricKoszul.metricSpray ((c k).metric (g k)))
+          IsIntegralCurveOn (Φ k z) (fun _ => Geodesic.Equation.MetricSpray.metricSpray ((c k).metric (g k)))
             (Icc 0 1)) ∧
         (∀ z ∈ Metric.closedBall (0 : E × E) q, ∀ t ∈ Icc (0 : ℝ) 1,
           (Φ k z t).1 ∈ Metric.ball (0 : E) r) ∧
@@ -178,15 +178,15 @@ theorem exists_uniform_chart_diagonal_inverse
           ((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E))
           (e k).target η := by
   classical
-  obtain ⟨q, hq, hqWide, hqAccel, herr, hinvErr⟩ := exists_chart_biq_inv (g 0) (b 0) hr
-  have hphase : ∀ k R, chartPhaseK (g k) (b k) R = chartPhaseK (g 0) (b 0) R := by
+  obtain ⟨q, hq, hqWide, hqAccel, herr, hinvErr⟩ := Phase.exists_chart_biq_inv (g 0) (b 0) hr
+  have hphase : ∀ k R, Phase.chartPhaseK (g k) (b k) R = Phase.chartPhaseK (g 0) (b 0) R := by
     intro k R
     apply NNReal.eq
-    simp only [chartPhaseK, hC k]
+    simp only [Phase.chartPhaseK, hC k]
   have haccel : ∀ k, 3 * (b k).C 1 * (2 * (q : ℝ)) ^ 2 ≤ (2 / 3 : ℝ) * (q : ℝ) := by
     intro k
     simpa only [hC k] using hqAccel
-  have herrStage : ∀ k, PhaseFlow.phaseErr (chartPhaseK (g k) (b k) (2 * q)) <
+  have herrStage : ∀ k, PhaseFlow.phaseErr (Phase.chartPhaseK (g k) (b k) (2 * q)) <
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E))‖₊⁻¹ := by
     intro k
     simpa only [hphase k] using herr
@@ -198,8 +198,8 @@ theorem exists_uniform_chart_diagonal_inverse
   let η : NNReal := ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
       (E × E) →L[ℝ] (E × E))‖₊ *
       (‖((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E))‖₊⁻¹ -
-        PhaseFlow.phaseErr (chartPhaseK (g 0) (b 0) (2 * q)))⁻¹ *
-      PhaseFlow.phaseErr (chartPhaseK (g 0) (b 0) (2 * q))
+        PhaseFlow.phaseErr (Phase.chartPhaseK (g 0) (b 0) (2 * q)))⁻¹ *
+      PhaseFlow.phaseErr (Phase.chartPhaseK (g 0) (b 0) (2 * q))
   have hdEq : ∀ k, delta k = δ := by
     intro k
     dsimp only [δ]
@@ -216,7 +216,7 @@ theorem exists_uniform_chart_diagonal_inverse
     exact (hbox k z hz t ⟨by linarith [ht.1], ht.2⟩).1
   · simpa only [η, hphase k] using happrox k
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
 
 end
 
@@ -224,10 +224,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates Geometry.Riemannian.Exponential
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.NormalBall DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -256,7 +256,7 @@ theorem chart_diagonal_inverse_zero_section
   have hp : c.pair (e (x, 0)) = (c.hom x, c.hom x) := by
     have hvel : mfderiv 𝓘(ℝ, E) I (fun u : E => c.hom u) x (0 : E) =
         (0 : TangentSpace I (c.hom x)) := map_zero _
-    simpa only [NormalBallChart.tangent, diagExp, hvel, expMapIntrinsic_zero] using hd
+    simpa only [NormalBallChart.tangent, diagExp, hvel, Exponential.expMapIntrinsic_zero] using hd
   have he : e (x, 0) = (x, x) := by
     apply Prod.ext
     · exact c.hom.injOn (c.ball_subset hf.2.1) (c.ball_subset hf.1) (congrArg Prod.fst hp)
@@ -264,17 +264,17 @@ theorem chart_diagonal_inverse_zero_section
   have hsrc : (x, (0 : E)) ∈ e.source := by rwa [hsource]
   exact ⟨he ▸ e.map_source hsrc, by simpa only [he] using e.left_inv hsrc⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
 
 end
 
 noncomputable section
 open Set Bundle Manifold
 open scoped ContDiff Manifold Topology ENNReal NNReal
-namespace DifferentialGeometry.CheegerGromovCompactness
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates Geometry.Riemannian.Exponential
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.NormalBall DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 
@@ -294,7 +294,7 @@ theorem exists_metric_diagonal_inverse_lt
       ContDiffOn ℝ ∞ (e.symm : E × E → E × E) e.target ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q, Φ z 0 = z) ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q,
-        IsIntegralCurveOn (Φ z) (fun _ => MetricKoszul.metricSpray (fun z => g.inner z))
+        IsIntegralCurveOn (Φ z) (fun _ => Geodesic.Equation.MetricSpray.metricSpray (fun z => g.inner z))
           (Icc 0 1)) ∧
       (∀ z ∈ Metric.closedBall (0 : E × E) q, ∀ t ∈ Icc (0 : ℝ) 1,
         (Φ z t).1 ∈ Metric.ball (0 : E) r) ∧
@@ -322,7 +322,7 @@ theorem exists_metric_diagonal_inverse_lt
     change r ≤ max R (4 * r) / 4
     linarith [le_max_right R (4 * r)]
   have hsmall : 0 < min r (6 * qStage) := lt_min hr (mul_pos (by norm_num) hqStage)
-  obtain ⟨q, hq, hqWideSmall, hqAccel, herr, hinvErr⟩ := exists_chart_biq_inv g b hsmall
+  obtain ⟨q, hq, hqWideSmall, hqAccel, herr, hinvErr⟩ := Phase.exists_chart_biq_inv g b hsmall
   have hqWide : 6 * (q : ℝ) < r := hqWideSmall.trans_le (min_le_left _ _)
   have hqLt : (q : ℝ) < qStage := by
     have h := hqWideSmall.trans_le (min_le_right _ _)
@@ -333,8 +333,8 @@ theorem exists_metric_diagonal_inverse_lt
   let η : NNReal := ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
       (E × E) →L[ℝ] (E × E))‖₊ *
       (‖((PhaseFlow.freeDiagCLE (E := E)).symm : (E × E) →L[ℝ] (E × E))‖₊⁻¹ -
-        PhaseFlow.phaseErr (chartPhaseK g b (2 * q)))⁻¹ *
-      PhaseFlow.phaseErr (chartPhaseK g b (2 * q))
+        PhaseFlow.phaseErr (Phase.chartPhaseK g b (2 * q)))⁻¹ *
+      PhaseFlow.phaseErr (Phase.chartPhaseK g b (2 * q))
   refine ⟨q, δ, η, Φ, e, hq, hqLt, hqWide, hδ, hinvErr, hsource, hcoe, hzero, htarget,
     hsmooth, hinv, hinit, ?_, ?_, ?_, happrox⟩
   · intro z hz
@@ -346,6 +346,6 @@ theorem exists_metric_diagonal_inverse_lt
   · intro x hx
     exact chart_diagonal_inverse_zero_section g hnorm c e hsource hdiag hfence hx
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse
 
 end

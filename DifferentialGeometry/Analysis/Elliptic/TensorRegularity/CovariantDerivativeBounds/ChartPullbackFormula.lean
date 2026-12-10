@@ -7,13 +7,13 @@ public section
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Integral.L2 (SmoothCcTensor)
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections (SmoothCcTensor)
 
 noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Analysis
@@ -27,8 +27,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
@@ -39,7 +37,7 @@ theorem chart_pulled_covApply_explicit_formula_target_smoothCc
     {y : E} (hy_target : y ∈ (extChartAt I α).target)
     (hy_good : (extChartAt I α).symm y ∈ chartLeviCivitaGoodSet (I := I) α) :
     (tensorRSChartESectionRepr (I := I) r s α
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
           (leviCivitaConnection (I := I) g)) B.toFun
           (fun b : M => T.toSection b)) ∘
           (extChartAt I α).symm) y =

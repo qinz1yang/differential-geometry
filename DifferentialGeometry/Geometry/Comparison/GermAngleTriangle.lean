@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Filter Topology Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem angle_triangle_of_joint_comparisonAngle
     {X : Type*} [MetricSpace X] {κ R S T a b c : ℝ}
@@ -68,4 +68,4 @@ theorem germComparisonAngle_triangle_of_local_fourPointComparison
     (tendsto_germComparisonAngle_of_local_fourPointComparison hκ (hL i) (hL k)
       hΩ hcomp hp (hrad i) (hrad k) (hmin i) (hmin k))
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

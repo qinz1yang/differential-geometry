@@ -10,11 +10,11 @@ open scoped Topology ContDiff Manifold
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -23,20 +23,20 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [ConnectedSpace M] [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [ConnectedSpace M] in
 theorem proj_hasMFDerivAt_id
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     HasMFDerivAt I I
-      (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
+      (proj : DifferentialGeometry.Topology.Covering.UniversalCover M → M)
       x' (ContinuousLinearMap.id ℝ E) := by
   refine ⟨(proj_contMDiff (I := I) (M := M)).continuous.continuousAt, ?_⟩
   have hEq :
       writtenInExtChartAt I I x'
-          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
+          (proj : DifferentialGeometry.Topology.Covering.UniversalCover M → M)
         =ᶠ[𝓝[range I] (extChartAt I x' x')] (id : E → E) := by
     have hmem : (extChartAt I x').target ∈ 𝓝[range I] (extChartAt I x' x') :=
       extChartAt_target_mem_nhdsWithin x'
@@ -54,7 +54,7 @@ theorem proj_hasMFDerivAt_id
     (hasFDerivAt_id _).hasFDerivWithinAt
   have hx0 :
       writtenInExtChartAt I I x'
-          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
+          (proj : DifferentialGeometry.Topology.Covering.UniversalCover M → M)
           (extChartAt I x' x') =
         (id : E → E) (extChartAt I x' x') := by
     change extChartAt I (proj (X := M) x')
@@ -69,9 +69,9 @@ theorem proj_hasMFDerivAt_id
 omit [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem proj_localDiffeo :
     IsLocalDiffeomorph I I ∞
-      (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M) := by
+      (proj : DifferentialGeometry.Topology.Covering.UniversalCover M → M) := by
   rw [isLocalDiffeomorph_iff_isLocalDiffeomorphOn_univ]
-  refine DifferentialGeometry.Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty isOpen_univ
+  refine DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn_infty isOpen_univ
     (proj_contMDiff (I := I) (M := M)).contMDiffOn ?_
   intro x _
   have hderiv := (proj_hasMFDerivAt_id (I := I) (M := M) x).2
@@ -79,7 +79,7 @@ theorem proj_localDiffeo :
   have hat :
       HasFDerivAt
         (writtenInExtChartAt I I x
-          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M))
+          (proj : DifferentialGeometry.Topology.Covering.UniversalCover M → M))
         (ContinuousLinearMap.id ℝ E) (extChartAt I x x) :=
     hderiv.hasFDerivAt_of_univ
   rw [hat.fderiv]
@@ -87,8 +87,8 @@ theorem proj_localDiffeo :
   exact ContinuousLinearMap.isInvertible_equiv
     (f := ContinuousLinearEquiv.refl ℝ E)
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover

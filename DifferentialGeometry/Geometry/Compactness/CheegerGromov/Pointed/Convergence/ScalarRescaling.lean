@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open DifferentialGeometry.Geometry.Curvature
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -22,8 +22,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem exists_source_scalar_diagonal
     (X : PointedRiemannianSeq.{u, uE, uH} I)
@@ -90,7 +90,7 @@ private theorem exists_source_scalar_diagonal
             (mfderiv I I (maps.partialDiffeomorph i) y v)
             (mfderiv I I (maps.partialDiffeomorph i) y v) ≤
           (1 + 1 / ((n : ℝ) + 2)) * L.metric.inner y v v := by
-    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
+    obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
       conv href (K n) (hK n) _ (heps n)
     filter_upwards [hscalar n, eventually_ge_atTop N] with i hs hiN
     refine ⟨(hN i hiN).1, hs, ?_⟩
@@ -106,7 +106,7 @@ private theorem exists_source_scalar_diagonal
         1 / ((n : ℝ) + 2) * L.metric.inner y v v at hh
     constructor <;> linarith only [hh.1, hh.2]
   choose N hN using fun n => eventually_atTop.mp (hall n)
-  obtain ⟨k, hk, hkN⟩ := exists_strictMono_ge N
+  obtain ⟨k, hk, hkN⟩ := Analysis.Calculus.Compactness.exists_strictMono_ge N
   have hh (n : ℕ) := hN n (k n) (hkN n)
   have hbound (n : ℕ) : metricScalarAt L.metric (x n) / 2 ≤
       metricScalarAt (X.obj (f (k n))).metric (maps.partialDiffeomorph (k n) (x n)) := by
@@ -200,7 +200,7 @@ theorem exists_scalar_rescaled_source_comparison
     rw [hball]
     exact riemannianClosedBallOf_mono _ _ hrad
   have hclosed : IsClosed (riemannianClosedBallOf G (x n) R) :=
-    isClosed_le (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist G (x n))
+    isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist G (x n))
       continuous_const
   have hcpt : IsCompact (riemannianClosedBallOf G (x n) R) :=
     (hcompact n).of_isClosed_subset hclosed hsub
@@ -237,7 +237,7 @@ theorem exists_scalar_rescaled_source_comparison
     · convert mul_le_mul_of_nonneg_left hh.1 hqp.le using 1; ac_rfl
     · convert mul_le_mul_of_nonneg_left hh.2 hqp.le using 1; ac_rfl
   refine ⟨hcpt, hsrc, hmetric, ?_, ?_⟩
-  · apply DifferentialGeometry.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower G H F (x n) hR
+  · apply DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower G H F (x n) hR
       (by norm_num : 0 < (2 : ℝ)) (show R / 4 < R / 2 by linarith) hcpt hsrc
     intro y hy v
     have hg : 0 ≤ G.inner y v v := metric_inner_self_nonneg G _ _
@@ -258,4 +258,4 @@ theorem exists_scalar_rescaled_source_comparison
     nlinarith only [mul_le_mul_of_nonneg_right hplus (show 0 ≤ 3 * (R / 8) by positivity),
       mul_le_mul_of_nonneg_right hminus hR.le, hR]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

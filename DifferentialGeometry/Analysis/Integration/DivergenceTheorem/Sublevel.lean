@@ -15,10 +15,9 @@ open scoped Manifold Topology ContDiff
 
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Integral.DivergenceTheorem
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem
 
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -41,7 +40,7 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
   let U : Set M := {x : M | f x < t}
   let a : Nat → Real := fun n => n + 1
   let u : Nat → M → Real := fun n x => 2 + a n * (f x - t)
-  let chi : Nat → M → Real := fun n x => CutoffProfile.value (u n x)
+  let chi : Nat → M → Real := fun n x => Calculus.Cutoff.Profile.value (u n x)
   have ha_pos (n : Nat) : 0 < a n := by
     dsimp only [a]
     positivity
@@ -50,11 +49,11 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
     exact contMDiff_const.add
       (contMDiff_const.mul (f.contMDiff.sub contMDiff_const))
   have hchi_smooth (n : Nat) : ContMDiff I 𝓘(Real) ∞ (chi n) := by
-    exact CutoffProfile.contDiff.comp_contMDiff (hu_smooth n)
+    exact Calculus.Cutoff.Profile.contDiff.comp_contMDiff (hu_smooth n)
   have hchi_range (n : Nat) (x : M) : chi n x ∈ Set.Icc (0 : Real) 1 :=
-    CutoffProfile.mem_Icc _
+    Calculus.Cutoff.Profile.mem_Icc _
   have hchi_zero (n : Nat) {x : M} (hx : t ≤ f x) : chi n x = 0 := by
-    apply CutoffProfile.zero_of_two_le
+    apply Calculus.Cutoff.Profile.zero_of_two_le
     dsimp only [chi, u]
     nlinarith [ha_pos n]
   have hchi_support (n : Nat) : Function.support (chi n) ⊆ U := by
@@ -80,21 +79,21 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
     rw [hzero, zero_smul]
   have hgrad_chi (n : Nat) (x : M) :
       gradFun (I := I) g (chi n) x =
-        (deriv CutoffProfile.value (u n x) * a n) •
+        (deriv Calculus.Cutoff.Profile.value (u n x) * a n) •
           gradFun (I := I) g f x := by
     let affine : Real → Real := fun s => 2 + a n * (s - t)
-    let profile : Real → Real := fun s => CutoffProfile.value (affine s)
+    let profile : Real → Real := fun s => Calculus.Cutoff.Profile.value (affine s)
     have haffine : HasDerivAt affine (a n) (f x) := by
       have h := (hasDerivAt_const (f x) (2 : Real)).add
         ((hasDerivAt_const (f x) (a n)).mul
           ((hasDerivAt_id (f x)).sub_const t))
       exact (h.congr_of_eventuallyEq
         (Filter.Eventually.of_forall fun _ => rfl)).congr_deriv (by ring)
-    have hvalue : HasDerivAt CutoffProfile.value
-        (deriv CutoffProfile.value (affine (f x))) (affine (f x)) :=
-      (CutoffProfile.contDiff.differentiable (by simp) _).hasDerivAt
+    have hvalue : HasDerivAt Calculus.Cutoff.Profile.value
+        (deriv Calculus.Cutoff.Profile.value (affine (f x))) (affine (f x)) :=
+      (Calculus.Cutoff.Profile.contDiff.differentiable (by simp) _).hasDerivAt
     have hprofile : HasDerivAt profile
-        (deriv CutoffProfile.value (affine (f x)) * a n) (f x) := by
+        (deriv Calculus.Cutoff.Profile.value (affine (f x)) * a n) (f x) := by
       exact (hvalue.comp (f x) haffine).congr_of_eventuallyEq
         (Filter.Eventually.of_forall fun _ => rfl)
     have hgradient := gradFun_comp (I := I) g hprofile.differentiableAt
@@ -104,7 +103,7 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
     rw [hfun]
     simpa only [profile, affine, u, hprofile.deriv] using hgradient
   have haction_nonpos (n : Nat) (x : M) :
-      tangentSectionAction (I := I) (gradG (I := I) g f) (chi n) x ≤ 0 := by
+      DirectionalDerivative.tangentSectionAction (I := I) (gradG (I := I) g f) (chi n) x ≤ 0 := by
     rw [tangentSectionAction_def]
     rw [grad_g_apply]
     rw [← inner_gradFun_right (I := I) g (chi n) x (gradFun (I := I) g f x)]
@@ -119,28 +118,28 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
         simp
       · exact (g.pos x v hv).le
     exact mul_nonpos_of_nonpos_of_nonneg
-      (mul_nonpos_of_nonpos_of_nonneg (CutoffProfile.deriv_nonpos _) (ha_pos n).le)
+      (mul_nonpos_of_nonpos_of_nonneg (Calculus.Cutoff.Profile.deriv_nonpos _) (ha_pos n).le)
       hnorm
   have hweighted_nonneg (n : Nat) :
       0 ≤ ∫ x, chi n x * ΔG (I := I) g f x ∂mu := by
-    have hdiv := integral_divergence_eq_zero_of_hasCompactSupport
+    have hdiv := Global.integral_divergence_eq_zero_of_hasCompactSupport
       (I := I) g (X n) (hX_cs n)
     have hpoint (x : M) :
-        divergenceG (I := I) g (X n) x =
+        Local.Formula.divergenceG (I := I) g (X n) x =
           chi n x * ΔG (I := I) g f x +
-            tangentSectionAction (I := I) (gradG (I := I) g f) (chi n) x := by
-      exact divergence_g_smoothSmul (I := I) g (chi n) (hchi_smooth n)
+            DirectionalDerivative.tangentSectionAction (I := I) (gradG (I := I) g f) (chi n) x := by
+      exact Global.divergence_g_smoothSmul (I := I) g (chi n) (hchi_smooth n)
         (gradG (I := I) g f) x
     have hmul_cont : Continuous (fun x : M => chi n x * ΔG (I := I) g f x) :=
       (hchi_smooth n).continuous.mul (Δ_g_contMDiff (I := I) g f).continuous
     have hmul_cs : HasCompactSupport (fun x : M => chi n x * ΔG (I := I) g f x) :=
       (hchi_cs n).mul_right
     have hact_cont : Continuous
-        (tangentSectionAction (I := I) (gradG (I := I) g f) (chi n)) :=
+        (DirectionalDerivative.tangentSectionAction (I := I) (gradG (I := I) g f) (chi n)) :=
       (tangentSectionAction_contMDiff (I := I) (gradG (I := I) g f)
         (hchi_smooth n)).continuous
     have hact_cs : HasCompactSupport
-        (tangentSectionAction (I := I) (gradG (I := I) g f) (chi n)) := by
+        (DirectionalDerivative.tangentSectionAction (I := I) (gradG (I := I) g f) (chi n)) := by
       refine HasCompactSupport.of_support_subset_isCompact
         (hchi_cs n : IsCompact (tsupport (chi n))) ?_
       intro x hx
@@ -152,20 +151,20 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
       rw [tangentSectionAction_def, heq.mfderiv_eq, mfderiv_const]
       rfl
     have hmul_int : Integrable (fun x : M => chi n x * ΔG (I := I) g f x) mu :=
-      DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+      DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         (I := I) g hmul_cont hmul_cs
     have hact_int : Integrable
-        (tangentSectionAction (I := I) (gradG (I := I) g f) (chi n)) mu :=
-      DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+        (DirectionalDerivative.tangentSectionAction (I := I) (gradG (I := I) g f) (chi n)) mu :=
+      DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         (I := I) g hact_cont hact_cs
     have :
         (∫ x, chi n x * ΔG (I := I) g f x ∂mu) +
-          ∫ x, tangentSectionAction (I := I) (gradG (I := I) g f) (chi n) x ∂mu = 0 := by
+          ∫ x, DirectionalDerivative.tangentSectionAction (I := I) (gradG (I := I) g f) (chi n) x ∂mu = 0 := by
       rw [← integral_add hmul_int hact_int]
       rw [← integral_congr_ae (Filter.Eventually.of_forall hpoint)]
       exact hdiv
     have :
-        ∫ x, tangentSectionAction (I := I) (gradG (I := I) g f) (chi n) x ∂mu ≤ 0 :=
+        ∫ x, DirectionalDerivative.tangentSectionAction (I := I) (gradG (I := I) g f) (chi n) x ∂mu ≤ 0 :=
       integral_nonpos (haction_nonpos n)
     linarith
   have hmu_finite : IsFiniteMeasureOnCompacts mu :=
@@ -207,7 +206,7 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
         (tendsto_atBot.1 harg 1)
       have hchi_one : (fun n : Nat => chi n x) =ᶠ[atTop] fun _ => (1 : Real) := by
         filter_upwards [hev] with n hn
-        exact CutoffProfile.one_of_le_one hn
+        exact Calculus.Cutoff.Profile.one_of_le_one hn
       have hprod : (fun n : Nat => chi n x * lap x) =ᶠ[atTop]
           fun _ => lap x := by
         filter_upwards [hchi_one] with n hn
@@ -233,4 +232,4 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
     exact (isOpen_lt f.contMDiff.continuous continuous_const).measurableSet
   simpa only [MeasureTheory.integral_indicator hUmeas, lap, U, mu] using hlim_nonneg
 
-end DifferentialGeometry.Integral.DivergenceTheorem
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem

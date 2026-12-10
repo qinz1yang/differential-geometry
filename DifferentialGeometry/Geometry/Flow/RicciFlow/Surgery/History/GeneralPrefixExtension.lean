@@ -121,7 +121,7 @@ theorem exists_delayed_canonical_radius_records_at_join
   choose S hS using hnew
   refine ⟨S, hS, ?_⟩
   intro i
-  exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
+  exact EventData.MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
     rfl rfl rfl rfl HEq.rfl rfl rfl rfl rfl
     (R i).static (S i).static (hS i).2.2.2.2.2 (hwin i)
 
@@ -136,7 +136,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem general_controlled_history_extension
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (H : RetainedCoreHistory.{u}) (A : InitialIdentification P g H.toHistory)
     (hH : HistoryEventControl H) (B : ℝ) (hB : H.horizon < B) :
     ∃ (J : RetainedCoreHistory.{u}) (A' : InitialIdentification P g J.toHistory),
@@ -149,11 +149,11 @@ theorem general_controlled_history_extension
   obtain ⟨K,A₀,p,hKB,hprefix,⟨records⟩,hbfr,hdisc,-⟩ :=
     general_finite_geometric_horizon Q m (B-c) hlen
   have hs : K.stage 0 = H.stage (Fin.last H.eventCount) := by
-    simpa only [Fin.cast_zero,ObservedHistory.restrict_stage_zero]
+    simpa only [Fin.cast_zero,EventData.ObservedHistory.restrict_stage_zero]
       using hprefix.1.presentation.stage_eq 0
   have hm : HEq (K.initialMetric 0) (H.initialMetric (Fin.last H.eventCount)) := by
-    simpa only [Fin.cast_zero,ObservedHistory.restrict_initialMetric_zero,
-      ObservedHistory.restrict_stage_zero] using hprefix.1.presentation.initialMetric_heq 0
+    simpa only [Fin.cast_zero,EventData.ObservedHistory.restrict_initialMetric_zero,
+      EventData.ObservedHistory.restrict_stage_zero] using hprefix.1.presentation.initialMetric_heq 0
   have hK : HistoryEventControl K := fun i => ⟨(records i).singular,hbfr i,hdisc i⟩
   have htarget : K.horizon+c = B := by rw [hKB];ring
   have hbefore : H.horizon ≤ K.horizon + H.time (Fin.last H.eventCount) := by

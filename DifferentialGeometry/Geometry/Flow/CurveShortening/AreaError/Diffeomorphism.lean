@@ -11,10 +11,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -37,24 +36,24 @@ theorem curvatureVector_postcomposeDiffeomorph_of_mem [I.Boundaryless] [T2Space 
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (x t : ℝ) (ht : t ∈ J) :
     (c.postcomposeDiffeomorph Φ).curvatureVector
-        (fun s => Diffeomorph.pullbackMetricCross (g s) Φ.symm) x t =
+        (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) Φ.symm) x t =
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (c.lift x t) (c.curvatureVector g x t) := by
   have hV : DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t)
       (fun y => c.unitTangent g y t) x) x :=
-    CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
+    Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
       ((c.unitTangent_contMDiff g J hc hi t ht).contMDiffAt.of_le
         (by decide : (2 : WithTop ℕ∞) ≤ ∞))
   have hVT : (fun y => (c.postcomposeDiffeomorph Φ).unitTangent
-      (fun s => Diffeomorph.pullbackMetricCross (g s) Φ.symm) y t) =
+      (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) Φ.symm) y t) =
       fun y => mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (c.lift y t) (c.unitTangent g y t) := by
     funext y
     exact unitTangent_postcomposeDiffeomorph c Φ g y t (slice_mdifferentiableAt c J hc t ht y)
   change ((c.postcomposeDiffeomorph Φ).speed
-      (fun s => Diffeomorph.pullbackMetricCross (g s) Φ.symm) x t)⁻¹ •
-      covDerivAlong (Diffeomorph.pullbackMetricCross (g t) Φ.symm)
+      (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) Φ.symm) x t)⁻¹ •
+      covDerivAlong (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) Φ.symm)
         (fun y => Φ (c.lift y t))
         (fun y => (c.postcomposeDiffeomorph Φ).unitTangent
-          (fun s => Diffeomorph.pullbackMetricCross (g s) Φ.symm) y t) x = _
+          (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) Φ.symm) y t) x = _
   rw [hVT, DifferentialGeometry.Geometry.Connection.covDerivAlong_pullbackMetricCross_symm
       (g t) Φ (fun y => c.lift y t)
       (fun y => c.unitTangent g y t) x (slice_contMDiffAt c J hc t ht x) hV,
@@ -66,7 +65,7 @@ theorem normalVelocityError_postcomposeDiffeomorph [I.Boundaryless] [T2Space Q] 
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (x t : ℝ) (ht : t ∈ J) (hJ : UniqueDiffWithinAt ℝ J t) :
     (c.postcomposeDiffeomorph Φ).normalVelocityError
-        (fun s => Diffeomorph.pullbackMetricCross (g s) Φ.symm) J x t =
+        (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) Φ.symm) J x t =
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (c.lift x t) (c.normalVelocityError g J x t) := by
   have hvel := velocity_postcomposeDiffeomorph c Φ
     ((c.time_slice_contMDiffWithinAt J hc x t ht).mdifferentiableWithinAt (by simp)) hJ
@@ -77,10 +76,10 @@ theorem normalVelocityError_postcomposeDiffeomorph [I.Boundaryless] [T2Space Q] 
   let T := c.unitTangent g x t
   have hsub : L (c.velocity J x t) - L (c.curvatureVector g x t) = L W :=
     (map_sub L _ _).symm
-  have hinner := Diffeomorph.inner_pullbackMetricCross_comp (g t) Φ (c.lift x t) W T
+  have hinner := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.inner_pullbackMetricCross_comp (g t) Φ (c.lift x t) W T
   simp only [normalVelocityError, hvel, hcurv, hT, lift_postcomposeDiffeomorph]
   change L (c.velocity J x t) - L (c.curvatureVector g x t) -
-    (Diffeomorph.pullbackMetricCross (g t) Φ.symm).inner (Φ (c.lift x t))
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) Φ.symm).inner (Φ (c.lift x t))
       (L (c.velocity J x t) - L (c.curvatureVector g x t)) (L T) • L T =
     L (W - (g t).inner (c.lift x t) W T • T)
   rw [hsub, hinner]
@@ -92,17 +91,17 @@ theorem areaError_postcomposeDiffeomorph [I.Boundaryless] [T2Space Q] [T2Space A
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (t : ℝ) (ht : t ∈ J) (hJ : UniqueDiffWithinAt ℝ J t) :
     (c.postcomposeDiffeomorph Φ).areaError
-        (fun s => Diffeomorph.pullbackMetricCross (g s) Φ.symm) J t = c.areaError g J t := by
+        (fun s => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g s) Φ.symm) J t = c.areaError g J t := by
   simp only [areaError, integral]
   refine intervalIntegral.integral_congr fun x _ => ?_
   rw [speed_postcomposeDiffeomorph c Φ g x t (slice_mdifferentiableAt c J hc t ht x)]
   simp only [normSq, normalVelocityError_postcomposeDiffeomorph c Φ g hc hi x t ht hJ,
     lift_postcomposeDiffeomorph]
   exact congrArg (fun v : ℝ => Real.sqrt v * c.speed g x t)
-    (Diffeomorph.inner_pullbackMetricCross_comp (g t) Φ (c.lift x t)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.inner_pullbackMetricCross_comp (g t) Φ (c.lift x t)
       (c.normalVelocityError g J x t) (c.normalVelocityError g J x t))
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -114,11 +113,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-open Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -130,7 +127,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [CompactSpace M] [SigmaCompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
   [CompactSpace A] [SigmaCompactSpace A] in
-theorem CurveMap.SmoothOn.postcomposeDiffeomorph {c : CurveMap M} {J : Set ℝ}
+theorem SmoothOn.postcomposeDiffeomorph {c : CurveMap M} {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) (Φ : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) :
     (c.postcomposeDiffeomorph Φ).SmoothOn (I := 𝓘(ℝ, E)) J :=
   Φ.contMDiff.comp_contMDiffOn hc
@@ -138,7 +135,7 @@ theorem CurveMap.SmoothOn.postcomposeDiffeomorph {c : CurveMap M} {J : Set ℝ}
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [CompactSpace M] [SigmaCompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
   [CompactSpace A] [SigmaCompactSpace A] in
-theorem CurveMap.ImmersedOn.postcomposeDiffeomorph {c : CurveMap M} {J : Set ℝ}
+theorem ImmersedOn.postcomposeDiffeomorph {c : CurveMap M} {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (Φ : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) :
     (c.postcomposeDiffeomorph Φ).ImmersedOn (I := 𝓘(ℝ, E)) J := by
@@ -149,7 +146,7 @@ theorem CurveMap.ImmersedOn.postcomposeDiffeomorph {c : CurveMap M} {J : Set ℝ
   rw [Geometry.mfderiv_symm_apply_mfderiv_apply, map_zero] at hinv
   exact hi x t ht hinv
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 

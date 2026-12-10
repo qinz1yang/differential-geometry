@@ -29,7 +29,7 @@ theorem RetainedCoreHistory.exists_closedSlab_extension_of_eventCount_bounded
       s ≤ B →
       G.flow.metric (K.time (Fin.last K.eventCount)) =
         K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
-      ∃ (Q : OrientedThreeStage.{u})
+      ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
         (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
           (K.time (Fin.last K.eventCount)) s)
         (hinit : E.incoming.flow.metric (K.time (Fin.last K.eventCount)) =

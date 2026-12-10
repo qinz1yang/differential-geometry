@@ -11,8 +11,8 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla Bundle
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -100,19 +100,19 @@ theorem contDiffWithinAt_totalCovDerivTensor0SModelAt
     (hD : ContDiffWithinAt ℝ n D S x)
     (hΓ : ContDiffWithinAt ℝ n Γ S x)
     (hA : ContDiffWithinAt ℝ n A S x) :
-    ContDiffWithinAt ℝ n (fun y => totalCovDerivTensor0SModelAt s (D y) (Γ y) (A y))
+    ContDiffWithinAt ℝ n (fun y => Iterated.totalCovDerivTensor0SModelAt s (D y) (Γ y) (A y))
       S x := by
   let c : Tensor0SModel (s + 1) ℝ E ≃L[ℝ] (E →L[ℝ] Tensor0SModel s ℝ E) :=
     (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + 1) => E) ℝ).toContinuousLinearEquiv
   have hcurried : ContDiffWithinAt ℝ n
-      (fun y => c (totalCovDerivTensor0SModelAt s (D y) (Γ y) (A y))) S x := by
+      (fun y => c (Iterated.totalCovDerivTensor0SModelAt s (D y) (Γ y) (A y))) S x := by
     refine contDiffWithinAt_clm_apply.mpr fun v => ?_
     change ContDiffWithinAt ℝ n
       (fun y => covariantDerivTensor0SModelAt s (D y v) (Γ y v) (A y)) S x
     have hcorrection := (hΓ.clm_apply (contDiffWithinAt_const (c := v))).continuousLinearMap_comp
-      (lieDerivCorrectionOpL (𝕜 := ℝ) (E := E) s)
-    simpa only [Function.comp_apply, covariantDerivTensor0SModelAt, lieDeriv_correctionOpL_apply,
-      lieDeriv_correctionL_apply] using
+      (LieDerivative.lieDerivCorrectionOpL (𝕜 := ℝ) (E := E) s)
+    simpa only [Function.comp_apply, covariantDerivTensor0SModelAt, LieDerivative.lieDeriv_correctionOpL_apply,
+      LieDerivative.lieDeriv_correctionL_apply] using
       (hD.clm_apply (contDiffWithinAt_const (c := v))).sub (hcorrection.clm_apply hA)
   simpa only [Function.comp_def, ContinuousLinearEquiv.symm_apply_apply] using
     c.symm.contDiff.comp_contDiffWithinAt hcurried
@@ -130,7 +130,7 @@ theorem contMDiffAt_metricCovariantDerivative [T2Space M]
   have h := contMDiffAt_totalCovDerivTensor0S (s := s)
     (cov := leviCivitaConnection g)
     (leviCivitaConnection_contMDiffCovariantDerivativeLocally g) n A x hA
-  simpa only [metricCovariantDerivative, Tensor0SBundle.totalCovDerivTensor0S] using h
+  simpa only [metricCovariantDerivative, Connection.totalCovDerivTensor0S] using h
 
 theorem contMDiffAt_iteratedMetricCovariantDerivative [T2Space M]
     (g : SmoothRiemannianMetric I M) (N s : ℕ)

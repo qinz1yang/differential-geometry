@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem cap_scalar_ge_of_nominal {H : ObservedHistory.{u}} {j : Fin H.eventCount}
+theorem cap_scalar_ge_of_nominal {H : EventData.ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₁ r0 : ℝ} (hC₁ : 0 < C₁)
     (hr0 : 0 < r0)
     (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
@@ -55,7 +55,7 @@ theorem cap_scalar_ge_of_nominal {H : ObservedHistory.{u}} {j : Fin H.eventCount
   rw [hse] at hst
   linarith
 
-theorem exists_regularCrossing_of_scalar_lt {H : ObservedHistory.{u}} {j : Fin H.eventCount}
+theorem exists_regularCrossing_of_scalar_lt {H : EventData.ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₁ r0 : ℝ} (hC₁ : 0 < C₁)
     (hr0 : 0 < r0)
     (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),

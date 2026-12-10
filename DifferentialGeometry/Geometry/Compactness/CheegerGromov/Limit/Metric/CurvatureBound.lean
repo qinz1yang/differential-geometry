@@ -9,10 +9,10 @@ public section
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -22,7 +22,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem normSq_rm_le_of_metricCP_of_curvatureOperator_nonnegative
     (gSeq : ℕ → SmoothRiemannianMetric I M) (g r : SmoothRiemannianMetric I M)
-    (x : M) (hconv : MetricCPConvergenceOn {x} 2 gSeq g r) (hdim : Module.finrank ℝ E = 3)
+    (x : M) (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn {x} 2 gSeq g r) (hdim : Module.finrank ℝ E = 3)
     (hnonneg : metricAlgebraicCurvatureTensorAt g x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I)) {C : ℝ}
     (hbound : ∀ᶠ i in atTop, normSq0S (gSeq i) x 4 (metricRm04At (gSeq i) x) ≤ C) :
@@ -43,4 +43,4 @@ theorem normSq_rm_le_of_metricCP_of_curvatureOperator_nonnegative
     nlinarith [sq_abs (metricScalarAt g x), abs_nonneg (metricScalarAt g x)]
   exact hR.trans (mul_le_mul_of_nonneg_left hsq (sq_nonneg _))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric

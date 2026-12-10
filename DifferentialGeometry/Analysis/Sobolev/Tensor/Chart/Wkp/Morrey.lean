@@ -7,7 +7,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.I
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -21,7 +20,7 @@ namespace Sobolev
 namespace Tensor
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.EuclideanMorrey
+open DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey
 
 variable {d : ℕ} [NeZero d]
 

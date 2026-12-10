@@ -16,16 +16,16 @@ noncomputable section
 
 open DifferentialGeometry.Geometry.Measure
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Topology.LoopSpace
 
 universe uK
 
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Measure.Area.FreeLoop
+namespace DifferentialGeometry.Geometry.Measure.Area
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -41,8 +41,8 @@ theorem competitorAreas_bddBelow (g : SmoothRiemannianMetric I Q)
   exact diskArea_nonneg g u.1.map
 
 theorem competitorAreas_eq_empty_of_not_isContractibleLoop
-    (g : SmoothRiemannianMetric I Q) (γ : Surgery.Topology.ContinuousFreeLoop Q)
-    (hγ : ¬ Surgery.Topology.IsContractibleLoop γ) : competitorAreas g γ = ∅ := by
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.ContinuousFreeLoop Q)
+    (hγ : ¬ DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop γ) : competitorAreas g γ = ∅ := by
   apply Set.eq_empty_iff_forall_notMem.mpr
   rintro _ ⟨u, rfl⟩
   apply hγ
@@ -93,7 +93,7 @@ theorem leastArea_const (g : SmoothRiemannianMetric I Q) (q : Q) :
   apply le_antisymm
   · exact (leastArea_le_competitor g (constantLoops q)
       (constantDiskCompetitor g q)).trans_eq (diskArea_const g q)
-  · exact leastArea_nonneg _ _ (isContractibleLoop_constant q) (isLipschitzLoop_constant g q)
+  · exact leastArea_nonneg _ _ (DifferentialGeometry.Topology.Homotopy.isContractibleLoop_constant q) (isLipschitzLoop_constant g q)
 
 def regularLeastArea (g : SmoothRiemannianMetric I Q)
     (γ : ContractibleRegularLoop (I := I) (Q := Q)) : ℝ :=
@@ -127,7 +127,7 @@ variable {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(�
 omit boundarylessI t2Q compactQ in
 private theorem riemannianAreaDensity_pullbackMetricCross (g : SmoothRiemannianMetric I Q)
     (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (U : ℂ → A) (z : ℂ) :
-    Geometry.riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ) U z =
+    Geometry.riemannianAreaDensity (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) U z =
       Geometry.riemannianAreaDensity g (fun w => Ψ (U w)) z := by
   by_cases hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z
   · have hd : mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z =
@@ -139,7 +139,7 @@ private theorem riemannianAreaDensity_pullbackMetricCross (g : SmoothRiemannianM
       rw [hd]
       rfl
     simp only [Geometry.riemannianAreaDensity, Geometry.tangentTwoJacobian,
-      Diffeomorph.pullbackMetricCross_inner, hv]
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hv]
   · have hU' : ¬ MDifferentiableAt 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z := by
       intro h
       refine hU ?_
@@ -154,7 +154,7 @@ private theorem riemannianAreaDensity_pullbackMetricCross (g : SmoothRiemannianM
 omit boundarylessI t2Q compactQ in
 private theorem riemannianDiskArea_pullbackMetricCross (g : SmoothRiemannianMetric I Q)
     (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (u : Disk → A) :
-    Geometry.riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) u =
+    Geometry.riemannianDiskArea (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) u =
       Geometry.riemannianDiskArea g (fun z => Ψ (u z)) := by
   rw [Geometry.riemannianDiskArea, Geometry.riemannianDiskArea]
   refine integral_congr_ae ?_
@@ -169,7 +169,7 @@ private theorem mem_spanningDiskCompetitors_iff (g : SmoothRiemannianMetric 𝓘
     (γ : C(DifferentialGeometry.Topology.loopCircle, A))
     (u : C(DifferentialGeometry.Topology.closedDisk, A)) :
     u ∈ Geometry.spanningDiskCompetitors g γ ↔
-      (∀ θ : Surgery.Topology.Circle, u (diskBoundary θ) = γ θ) ∧
+      (∀ θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, u (diskBoundary θ) = γ θ) ∧
         ∃ L : ℝ≥0, ∀ z w : Disk,
           riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w := by
   rw [Geometry.spanningDiskCompetitors, Set.mem_ofPred_eq]
@@ -220,29 +220,29 @@ theorem leastArea_eq_leastSpanningArea
   rw [leastArea, Geometry.leastSpanningArea,
     competitorAreas_eq_spanningDiskAreas g γ hctr hlip]
 
-abbrev standardModelLoop (c : Geometry.Topology.StandardModelCopy I Q E)
+abbrev standardModelLoop (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E)
     (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
-    Geometry.lipschitzContractibleLoop (Diffeomorph.pullbackMetricCross g c.equiv.symm) :=
-  ⟨⟨Surgery.Topology.loopPostcompose (⟨c.equiv, c.equiv.continuous⟩ : C(Q, c.Q)) γ,
+    Geometry.lipschitzContractibleLoop (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g c.equiv.symm) :=
+  ⟨⟨DifferentialGeometry.Topology.Homotopy.LoopModel.loopPostcompose (⟨c.equiv, c.equiv.continuous⟩ : C(Q, c.Q)) γ,
       hctr.postcompose (⟨c.equiv, c.equiv.continuous⟩ : C(Q, c.Q))⟩, by
     obtain ⟨L, hL⟩ := hlip
     refine ⟨L, fun x y => ?_⟩
     rw [Geometry.Metric.edistOf_pullbackMetricCross]
-    simpa only [Surgery.Topology.loopPostcompose_apply, ContinuousMap.coe_mk,
+    simpa only [DifferentialGeometry.Topology.Homotopy.loopPostcompose_apply, ContinuousMap.coe_mk,
       Diffeomorph.symm_apply_apply] using hL x y⟩
 
 omit boundarylessI compactQ in
 private theorem leastArea_eq_leastSpanningArea_standardModelCopy
-    (c : Geometry.Topology.StandardModelCopy I Q E)
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E)
     (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
     leastArea g γ =
-      Geometry.leastSpanningArea (Diffeomorph.pullbackMetricCross g c.equiv.symm)
+      Geometry.leastSpanningArea (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g c.equiv.symm)
         (standardModelLoop c g γ hctr hlip) := by
   let Φc : C(Q, c.Q) := ⟨c.equiv, c.equiv.continuous⟩
   have hset : competitorAreas g γ
-      = Geometry.spanningDiskAreas (Diffeomorph.pullbackMetricCross g c.equiv.symm)
+      = Geometry.spanningDiskAreas (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g c.equiv.symm)
           (standardModelLoop c g γ hctr hlip) := by
     ext a
     constructor
@@ -328,7 +328,7 @@ theorem riemannianCurveLength_pullbackMetricCross
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (γ : ℝ → A) (a b : ℝ) :
-    Geometry.Metric.CurveVariation.riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ a b =
+    Geometry.Metric.CurveVariation.riemannianCurveLength (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) γ a b =
       Geometry.Metric.CurveVariation.riemannianCurveLength g (fun t => Ψ (γ t)) a b := by
   unfold Geometry.Metric.CurveVariation.riemannianCurveLength
   refine congrArg sSup (congrArg Set.range (funext fun p => ?_))
@@ -343,11 +343,11 @@ theorem loopLength_pullbackMetricCross
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A]
     [T2Space A] [CompactSpace A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (γ : ContinuousFreeLoop A)
-    (hlip : IsLipschitzLoop (Diffeomorph.pullbackMetricCross g Ψ) γ)
+    (hlip : IsLipschitzLoop (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) γ)
     (hlip' : IsLipschitzLoop g ((⟨Ψ, Ψ.continuous⟩ : C(A, Q)).comp γ)) :
-    loopLength (Diffeomorph.pullbackMetricCross g Ψ) γ =
+    loopLength (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) γ =
       loopLength g ((⟨Ψ, Ψ.continuous⟩ : C(A, Q)).comp γ) := by
-  have h₁ := loopLength_eq_riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ hlip
+  have h₁ := loopLength_eq_riemannianCurveLength (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) γ hlip
   have h₂ := loopLength_eq_riemannianCurveLength g ((⟨Ψ, Ψ.continuous⟩ : C(A, Q)).comp γ) hlip'
   rw [riemannianCurveLength_pullbackMetricCross g Ψ (loopLift γ) 0 1] at h₁
   exact ENNReal.ofReal_eq_ofReal_iff (loopLength_nonneg _ _) (loopLength_nonneg _ _) |>.mp
@@ -359,7 +359,7 @@ theorem riemannianDiskArea_pullbackDiffeo
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (u : Disk → A) :
-    Geometry.riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) u =
+    Geometry.riemannianDiskArea (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) u =
       Geometry.riemannianDiskArea g (fun z => Ψ (u z)) := by
   rw [Geometry.riemannianDiskArea, Geometry.riemannianDiskArea]
   refine integral_congr_ae ?_
@@ -375,7 +375,7 @@ theorem diskArea_pullbackDiffeo
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (u : Disk → A) :
-    diskArea (Diffeomorph.pullbackMetricCross g Ψ) u = diskArea g (fun z => Ψ (u z)) := by
+    diskArea (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) u = diskArea g (fun z => Ψ (u z)) := by
   rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea,
     riemannianDiskArea_pullbackDiffeo]
 
@@ -385,7 +385,7 @@ theorem competitorAreas_pullbackDiffeo
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (γ : ContinuousFreeLoop A) :
-    competitorAreas (Diffeomorph.pullbackMetricCross g Ψ) γ =
+    competitorAreas (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) γ =
       competitorAreas g ((⟨Ψ, Ψ.continuous⟩ : C(A, Q)).comp γ) := by
   classical
   ext a
@@ -429,14 +429,14 @@ theorem short_loop_disk_bridge
       ∀ (γ : ContinuousFreeLoop Q), IsLipschitzLoop g γ → loopLength g γ < σ →
         ∃ u : DiskCompetitor g γ, diskArea g u.1.map ≤ K * loopLength g γ ^ 2 := by
   classical
-  let c : Geometry.Topology.StandardModelCopy I Q E :=
-    Geometry.Topology.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   let _ : ConnectedSpace c.Q :=
     c.equiv.toHomeomorph.surjective.connectedSpace c.equiv.toHomeomorph.continuous
   have _ : T3Space c.Q := inferInstance
   let Ψ : c.Q ≃ₘ⟮𝓘(ℝ, E), I⟯ Q := c.equiv.symm
-  let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q := Diffeomorph.pullbackMetricCross g Ψ
+  let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ
   obtain ⟨σ₀, K₀, hσ₀, hK₀, hfill⟩ := Geometry.exists_short_loop_filling_bound g'
   refine ⟨(σ₀ : ℝ), (K₀ : ℝ), hσ₀, K₀.coe_nonneg, ?_⟩
   intro γ hlip hshort
@@ -481,29 +481,29 @@ theorem short_loop_disk_bridge
       _ ≤ (K₀ : ℝ) * Geometry.riemannianCurveLength g' (loopLift γ') 0 1 ^ 2 := huarea
       _ = (K₀ : ℝ) * loopLength g γ ^ 2 := by rw [hlen']
 
-def IsWeaklyMonotoneCircleMap (ψ : C(Surgery.Topology.Circle, Surgery.Topology.Circle)) : Prop :=
+def IsWeaklyMonotoneCircleMap (ψ : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) : Prop :=
   ∃ φ : ℝ → ℝ, Continuous φ ∧ Monotone φ ∧
     (∀ t, φ (t + 1) = φ t + 1) ∧
-      ∀ t : ℝ, ψ (t : Surgery.Topology.Circle) = (φ t : Surgery.Topology.Circle)
+      ∀ t : ℝ, ψ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = (φ t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
 
 theorem isWeaklyMonotoneCircleMap_id :
-    IsWeaklyMonotoneCircleMap (ContinuousMap.id Surgery.Topology.Circle) :=
+    IsWeaklyMonotoneCircleMap (ContinuousMap.id DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :=
   ⟨id, continuous_id, monotone_id, fun _ => rfl, fun _ => rfl⟩
 
 abbrev WeakDiskCompetitor (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q) :=
-  {u : LipschitzDisk g // ∃ ψ : C(Surgery.Topology.Circle, Surgery.Topology.Circle),
+  {u : LipschitzDisk g // ∃ ψ : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, DifferentialGeometry.Topology.Homotopy.LoopModel.Circle),
     IsWeaklyMonotoneCircleMap ψ ∧ ∀ θ, u.map (diskBoundary θ) = γ (ψ θ)}
 
 include finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
 theorem rfs_weak_boundary_trace (g : SmoothRiemannianMetric I Q)
-    (γ : ContinuousFreeLoop Q) (ψ : C(Surgery.Topology.Circle, Surgery.Topology.Circle))
+    (γ : ContinuousFreeLoop Q) (ψ : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     (hψ : IsWeaklyMonotoneCircleMap ψ)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ)
     (hctr' : IsContractibleLoop (γ.comp ψ)) (hlip' : IsLipschitzLoop g (γ.comp ψ)) :
     leastArea g (γ.comp ψ) = leastArea g γ := by
   classical
-  let c : Geometry.Topology.StandardModelCopy I Q E :=
-    Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   let _ : ConnectedSpace c.Q :=
@@ -513,7 +513,7 @@ theorem rfs_weak_boundary_trace (g : SmoothRiemannianMetric I Q)
   rw [leastArea_eq_leastSpanningArea_standardModelCopy c g (γ.comp ψ) hctr' hlip',
     leastArea_eq_leastSpanningArea_standardModelCopy c g γ hctr hlip]
   exact Geometry.leastSpanningArea_comp_weak_boundary
-    (Diffeomorph.pullbackMetricCross g c.equiv.symm)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g c.equiv.symm)
     (standardModelLoop c g γ hctr hlip)
     (standardModelLoop c g (γ.comp ψ) hctr' hlip') ψ hc hm hp hlift rfl
 
@@ -546,14 +546,14 @@ theorem leastArea_eq_weak_boundary_infimum (g : SmoothRiemannianMetric I Q)
 
 include finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
 theorem leastArea_circle_homeomorph (g : SmoothRiemannianMetric I Q)
-    (γ : ContinuousFreeLoop Q) (ψ : Surgery.Topology.Circle ≃ₜ Surgery.Topology.Circle)
+    (γ : ContinuousFreeLoop Q) (ψ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ)
     (hctr' : IsContractibleLoop (γ.comp ⟨ψ, ψ.continuous⟩))
     (hlip' : IsLipschitzLoop g (γ.comp ⟨ψ, ψ.continuous⟩)) :
     leastArea g (γ.comp ⟨ψ, ψ.continuous⟩) = leastArea g γ := by
   classical
-  let c : Geometry.Topology.StandardModelCopy I Q E :=
-    Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   let _ : ConnectedSpace c.Q :=
@@ -563,7 +563,7 @@ theorem leastArea_circle_homeomorph (g : SmoothRiemannianMetric I Q)
       hctr' hlip',
     leastArea_eq_leastSpanningArea_standardModelCopy c g γ hctr hlip]
   exact Geometry.leastSpanningArea_comp_homeomorphism
-    (Diffeomorph.pullbackMetricCross g c.equiv.symm)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g c.equiv.symm)
     (standardModelLoop c g γ hctr hlip)
     (standardModelLoop c g (γ.comp ⟨ψ, ψ.continuous⟩) hctr' hlip') ψ rfl
 
@@ -577,33 +577,33 @@ theorem leastArea_metric_comparison (g h : SmoothRiemannianMetric I Q)
     a ^ 2 * leastArea g γ ≤ leastArea h γ ∧
       leastArea h γ ≤ b ^ 2 * leastArea g γ := by
   classical
-  let c : Geometry.Topology.StandardModelCopy I Q E :=
-    Geometry.Topology.standardModelCopy (I := I) (M := Q)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
   have _ : T3Space c.Q := inferInstance
   let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
-    Diffeomorph.pullbackMetricCross g c.equiv.symm
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g c.equiv.symm
   let h' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
-    Diffeomorph.pullbackMetricCross h c.equiv.symm
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h c.equiv.symm
   let γg : Geometry.lipschitzContractibleLoop g' :=
     standardModelLoop c g γ hctr hlipg
   let γh : Geometry.lipschitzContractibleLoop h' :=
     standardModelLoop c h γ hctr hliph
   have htraceg : γg.val.val =
-      Surgery.Topology.loopPostcompose (⟨c.equiv, c.equiv.continuous⟩ : C(Q, c.Q)) γ := rfl
-  have htraceh : Surgery.Topology.loopPostcompose (⟨c.equiv, c.equiv.continuous⟩ : C(Q, c.Q)) γ =
+      DifferentialGeometry.Topology.Homotopy.LoopModel.loopPostcompose (⟨c.equiv, c.equiv.continuous⟩ : C(Q, c.Q)) γ := rfl
+  have htraceh : DifferentialGeometry.Topology.Homotopy.LoopModel.loopPostcompose (⟨c.equiv, c.equiv.continuous⟩ : C(Q, c.Q)) γ =
       γh.val.val := rfl
   have htrace' : γg.val.val = γh.val.val := htraceg.trans htraceh
   have hmetric' : ∀ q (v : TangentSpace 𝓘(ℝ, E) q),
       a ^ 2 * g'.inner q v v ≤ h'.inner q v v ∧
         h'.inner q v v ≤ b ^ 2 * g'.inner q v v := by
     intro q v
-    change a ^ 2 * (Diffeomorph.pullbackMetricCross g c.equiv.symm).inner q v v ≤
-        (Diffeomorph.pullbackMetricCross h c.equiv.symm).inner q v v ∧
-      (Diffeomorph.pullbackMetricCross h c.equiv.symm).inner q v v ≤
-        b ^ 2 * (Diffeomorph.pullbackMetricCross g c.equiv.symm).inner q v v
-    rw [Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner]
+    change a ^ 2 * (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g c.equiv.symm).inner q v v ≤
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h c.equiv.symm).inner q v v ∧
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h c.equiv.symm).inner q v v ≤
+        b ^ 2 * (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g c.equiv.symm).inner q v v
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     exact hmetric (c.equiv.symm q)
       ((mfderiv 𝓘(ℝ, E) I (c.equiv.symm : c.Q → Q) q) v)
   rw [leastArea_eq_leastSpanningArea_standardModelCopy c g γ hctr hlipg,
@@ -696,7 +696,7 @@ theorem rfs_short_loop_fillings (g : SmoothRiemannianMetric I Q) :
           (∀ k, loopLength g (Γ k).1.toContinuousLoop < σ) →
           ∃ q : Q, ContinuousMap.Homotopic (contractibleRegularLoopInclusion.comp Γ)
             (ContinuousMap.const (Sphere 2)
-              (⟨constantLoops q, isContractibleLoop_constant q⟩ :
+              (⟨constantLoops q, DifferentialGeometry.Topology.Homotopy.isContractibleLoop_constant q⟩ :
                 ContractibleContinuousLoop Q))) := by
   obtain ⟨σ₁, K₀, hσ₁, hK₀, hfill⟩ := short_loop_disk_bridge g
   obtain ⟨σ₂, hσ₂, hcontract⟩ :=
@@ -719,11 +719,11 @@ theorem short_loop_disk (g : SmoothRiemannianMetric I Q) :
   obtain ⟨σ, K, hσ, hK, hfill⟩ := short_loop_disk_bridge g
   exact ⟨σ, hσ, K, hK, hfill⟩
 
-end DifferentialGeometry.Geometry.Measure.Area.FreeLoop
+end DifferentialGeometry.Geometry.Measure.Area
 
-namespace DifferentialGeometry.Geometry.Measure.Area.FreeLoop
+namespace DifferentialGeometry.Geometry.Measure.Area
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -766,24 +766,24 @@ theorem leastArea_postcompose_le (g : SmoothRiemannianMetric I P)
       (L : ℝ≥0∞) * riemannianEDistOf g x y)
     (γ : ContinuousFreeLoop P) (hctr : IsContractibleLoop γ)
     (hlip : IsLipschitzLoop g γ) :
-    Area.FreeLoop.leastArea h (f.comp γ) ≤
-        (L : ℝ) ^ 2 * Area.FreeLoop.leastArea g γ := by
+    DifferentialGeometry.Geometry.Measure.Area.leastArea h (f.comp γ) ≤
+        (L : ℝ) ^ 2 * DifferentialGeometry.Geometry.Measure.Area.leastArea g γ := by
   have hcomp (u : DiskCompetitor g γ) :
-      Area.FreeLoop.leastArea h (f.comp γ) ≤
+      DifferentialGeometry.Geometry.Measure.Area.leastArea h (f.comp γ) ≤
           (L : ℝ) ^ 2 * diskArea g u.1.map := by
-    exact (Area.FreeLoop.leastArea_le_competitor h (f.comp γ)
+    exact (DifferentialGeometry.Geometry.Measure.Area.leastArea_le_competitor h (f.comp γ)
       (DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose g h f L hf γ u)).trans
         (diskArea_lipschitz_comp g h f L hf u.1)
   by_cases hzero : (L : ℝ) = 0
   · obtain ⟨u⟩ := rfs_disk_competitor_exists g γ hctr hlip
     simpa only [hzero, zero_pow (by norm_num : (2 : ℕ) ≠ 0), zero_mul] using hcomp u
   · have hpos : 0 < (L : ℝ) ^ 2 := sq_pos_of_ne_zero hzero
-    have hdiv : Area.FreeLoop.leastArea h (f.comp γ) / (L : ℝ) ^ 2 ≤
-          Area.FreeLoop.leastArea g γ := by
-      apply le_csInf (Area.FreeLoop.competitorAreas_nonempty g γ hctr hlip)
+    have hdiv : DifferentialGeometry.Geometry.Measure.Area.leastArea h (f.comp γ) / (L : ℝ) ^ 2 ≤
+          DifferentialGeometry.Geometry.Measure.Area.leastArea g γ := by
+      apply le_csInf (DifferentialGeometry.Geometry.Measure.Area.competitorAreas_nonempty g γ hctr hlip)
       rintro _ ⟨u, rfl⟩
       apply (div_le_iff₀ hpos).mpr
       simpa only [mul_comm] using hcomp u
     simpa only [mul_comm] using (div_le_iff₀ hpos).mp hdiv
 
-end DifferentialGeometry.Geometry.Measure.Area.FreeLoop
+end DifferentialGeometry.Geometry.Measure.Area

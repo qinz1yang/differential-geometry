@@ -385,7 +385,7 @@ end MeasureTheory
 open MeasureTheory Filter
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Density
 
 theorem ae_dimensionalUpperDensity_eq_zero_of_notMem
     {X : Type*} [MetricSpace X] (μ : OuterMeasure X) (hμ : OuterMeasure.IsBorelRegular μ)
@@ -396,4 +396,4 @@ theorem ae_dimensionalUpperDensity_eq_zero_of_notMem
   simpa only [not_imp] using
     hausdorffOuterMeasure_upperDensity_eq_zero_outside μ hμ hn hA hAfin
 
-end DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure
+end DifferentialGeometry.Analysis.GeometricMeasure.Density

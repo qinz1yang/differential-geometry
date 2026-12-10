@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -78,9 +78,9 @@ theorem freezeFirstTwo0S_neg {x : M} {s : ℕ}
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply Coordinates.ext0S_basis (I := I) basis
   intro slots
-  simp only [component0S_apply]
+  simp only [Coordinates.component0S_apply]
   have hslots :
       (fun a : Fin 2 => basis (slots a)) =
         vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
@@ -113,9 +113,9 @@ theorem freezeFirstTwo0S_add {x : M} {s : ℕ}
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply Coordinates.ext0S_basis (I := I) basis
   intro slots
-  simp only [component0S_apply]
+  simp only [Coordinates.component0S_apply]
   have hslots :
       (fun a : Fin 2 => basis (slots a)) =
         vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
@@ -151,9 +151,9 @@ theorem freezeFirstTwo0S_smul {x : M} {s : ℕ} (c : Real)
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply Coordinates.ext0S_basis (I := I) basis
   intro slots
-  simp only [component0S_apply]
+  simp only [Coordinates.component0S_apply]
   have hslots :
       (fun a : Fin 2 => basis (slots a)) =
         vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
@@ -177,23 +177,23 @@ theorem metricTracePair0SAt_neg (g : SmoothRiemannianMetric I M) {x : M}
     (B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     metricTracePair0SAt (I := I) g (-B) = -metricTracePair0SAt (I := I) g B := by
   unfold metricTracePair0SAt
-  exact (tensor0SMetricData (I := I) g x 2).flat (metricTensor0S (I := I) g x) |>.map_neg B
+  exact (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat (metricTensor0S (I := I) g x) |>.map_neg B
 
 theorem metricTracePair0SAt_add (g : SmoothRiemannianMetric I M) {x : M}
     (A B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     metricTracePair0SAt (I := I) g (A + B) =
       metricTracePair0SAt (I := I) g A + metricTracePair0SAt (I := I) g B := by
   unfold metricTracePair0SAt
-  change (tensor0SMetricData (I := I) g x 2).flat (metricTensor0S (I := I) g x) (A + B) =
-    (tensor0SMetricData (I := I) g x 2).flat (metricTensor0S (I := I) g x) A +
-      (tensor0SMetricData (I := I) g x 2).flat (metricTensor0S (I := I) g x) B
+  change (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat (metricTensor0S (I := I) g x) (A + B) =
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat (metricTensor0S (I := I) g x) A +
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat (metricTensor0S (I := I) g x) B
   rw [map_add]
 
 theorem metricTracePair0SAt_smul (g : SmoothRiemannianMetric I M) {x : M} (c : Real)
     (B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     metricTracePair0SAt (I := I) g (c • B) = c * metricTracePair0SAt (I := I) g B := by
   unfold metricTracePair0SAt
-  change (tensor0SMetricData (I := I) g x 2).flat (metricTensor0S (I := I) g x) (c • B) = _
+  change (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat (metricTensor0S (I := I) g x) (c • B) = _
   rw [map_smul]
   rfl
 
@@ -287,7 +287,7 @@ private theorem metricInverseInBasis_contract_left
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (j k : Idx) :
     (∑ i : Idx, gInv i k * g.inner x (basis i) (basis j)) =
       (if j = k then 1 else 0) := by
@@ -306,7 +306,7 @@ private theorem metricInverseInBasis_contract_metric
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (k l : Idx) :
     (∑ i : Idx, ∑ j : Idx,
       gInv i k * gInv j l * g.inner x (basis i) (basis j)) =
@@ -341,14 +341,14 @@ theorem metricTracePair0SAt_eq_sum_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     metricTracePair0SAt (I := I) g B =
       ∑ i : Idx, ∑ j : Idx,
         gInv i j * B (vec2 (I := I) (basis i) (basis j)) := by
   classical
   rw [metricTracePair0SAt]
-  rw [inner0S_two_eq_coord (I := I) g x basis gInv hinv
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_two_eq_coord (I := I) g x basis gInv hinv
     (metricTensor0S (I := I) g x) B]
   simp only [metricTensor0S_apply]
   calc
@@ -416,11 +416,11 @@ theorem normSq0S_metricTensor0S_eq_card
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv) :
-    normSq0S (I := I) g x 2 (metricTensor0S (I := I) g x) =
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 (metricTensor0S (I := I) g x) =
       (Fintype.card Idx : Real) := by
   classical
-  rw [normSq0S_eq_inner]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_inner]
   change metricTracePair0SAt (I := I) g (metricTensor0S (I := I) g x) =
     (Fintype.card Idx : Real)
   rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis gInv hinv]
@@ -449,23 +449,23 @@ theorem metricTracePair0SAt_metric
       (Module.finrank Real E : Real) := by
   classical
   have h := normSq0S_metricTensor0S_eq_card (I := I) g
-    (Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x)
-    (fun i j => Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+    (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x)
+    (fun i j => Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
       (I := I) g x i j (extChartAt I x x))
-    (Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+    (Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
       (I := I) g x)
-  simpa only [normSq0S_eq_inner, metricTracePair0SAt, Fintype.card_fin] using h
+  simpa only [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_inner, metricTracePair0SAt, Fintype.card_fin] using h
 
 theorem metricTracePair0SAt_sq_le_card_mul_normSq0S
     (g : SmoothRiemannianMetric I M)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     (metricTracePair0SAt (I := I) g A) ^ 2 <=
-      (Fintype.card Idx : Real) * normSq0S (I := I) g x 2 A := by
-  let D := tensor0SMetricData (I := I) g x 2
+      (Fintype.card Idx : Real) * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A := by
+  let D := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2
   let : PreInnerProductSpace.Core Real
       (Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :=
     D.toCore.toCore
@@ -485,8 +485,8 @@ theorem metricTracePair0SAt_sq_le_card_mul_normSq0S
         (metricTensor0S (I := I) g x) = (Fintype.card Idx : Real)
     exact normSq0S_metricTensor0S_eq_card (I := I) g basis gInv hinv
   have hA :
-      Inner.inner Real A A = normSq0S (I := I) g x 2 A := by
-    change D.inner A A = normSq0S (I := I) g x 2 A
+      Inner.inner Real A A = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A := by
+    change D.inner A A = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A
     rfl
   have htrace :
       Inner.inner Real (metricTensor0S (I := I) g x) A =
@@ -515,18 +515,18 @@ private theorem onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)) := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) := by
   intro i j
-  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+  constructor <;> simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hON]
 
 theorem metricTracePair0SAt_sq_le (g : SmoothRiemannianMetric I M) (x : M)
     (Q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     (metricTracePair0SAt (I := I) g Q) ^ 2 ≤
-      (Module.finrank Real E : Real) * normSq0S (I := I) g x 2 Q := by
+      (Module.finrank Real E : Real) * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 Q := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   have h := metricTracePair0SAt_sq_le_card_mul_normSq0S (I := I) g basis
-    (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x))))
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x))))
     (onFrame_inv (I := I) g basis hON) Q
   rw [show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl] at h
   simp only [Fintype.card_fin] at h
@@ -544,24 +544,24 @@ theorem trace_sub_le_c0
         metricTracePair0SAt (I := I) g A| ≤
       (Module.finrank Real (TangentSpace I x) : Real) * C *
         Real.sqrt
-          (normSq0S (I := I) g x 2
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
             (metricTensor0S (I := I) h x -
               metricTensor0S (I := I) g x)) *
-        Real.sqrt (normSq0S (I := I) g x 2 A) := by
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A) := by
   classical
   obtain ⟨μ, basis, hginv, hhinv, hμ0, hμC⟩ :=
-    exists_diagInv_of_equiv (I := I) g h x hC hequiv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_diagInv_of_equiv (I := I) g h x hC hequiv
   have hgON : ∀ i j, g.inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0 := by
     intro i j
     have hsum :
-        (∑ k, identityInvMetric i k * g.inner x (basis k) (basis j)) =
+        (∑ k, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric i k * g.inner x (basis k) (basis j)) =
           g.inner x (basis i) (basis j) := by
       rw [Finset.sum_eq_single i]
-      · rw [identityInvMetric_apply_self, one_mul]
+      · rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self, one_mul]
       · intro k _ hki
-        rw [show identityInvMetric i k = 0 from
-          diagonalInvMetric_eq_zero_of_ne hki.symm, zero_mul]
+        rw [show DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric i k = 0 from
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne hki.symm, zero_mul]
       · intro hi
         exact absurd (Finset.mem_univ i) hi
     rw [← hsum]
@@ -570,52 +570,52 @@ theorem trace_sub_le_c0
       metricTracePair0SAt (I := I) g A =
         ∑ i, A (vec2 (I := I) (basis i) (basis i)) := by
     rw [metricTracePair0SAt_eq_sum_basis
-      (I := I) g basis identityInvMetric hginv]
+      (I := I) g basis DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric hginv]
     apply Finset.sum_congr rfl
     intro i _
     rw [Finset.sum_eq_single i]
-    · rw [identityInvMetric_apply_self, one_mul]
+    · rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self, one_mul]
     · intro j _ hji
-      rw [show identityInvMetric i j = 0 from
-        diagonalInvMetric_eq_zero_of_ne hji.symm, zero_mul]
+      rw [show DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric i j = 0 from
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne hji.symm, zero_mul]
     · intro hi
       exact absurd (Finset.mem_univ i) hi
   have htrace_h :
       metricTracePair0SAt (I := I) h A =
         ∑ i, μ i * A (vec2 (I := I) (basis i) (basis i)) := by
     rw [metricTracePair0SAt_eq_sum_basis
-      (I := I) h basis (diagonalInvMetric μ) hhinv]
+      (I := I) h basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric μ) hhinv]
     apply Finset.sum_congr rfl
     intro i _
     rw [Finset.sum_eq_single i]
-    · rw [diagonalInvMetric_apply_self]
+    · rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_apply_self]
     · intro j _ hji
-      rw [diagonalInvMetric_eq_zero_of_ne hji.symm, zero_mul]
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne hji.symm, zero_mul]
     · intro hi
       exact absurd (Finset.mem_univ i) hi
   have hμinv (i) :
       μ i * h.inner x (basis i) (basis i) = 1 := by
     have hsum :
-        (∑ k, diagonalInvMetric μ i k *
+        (∑ k, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric μ i k *
             h.inner x (basis k) (basis i)) =
           μ i * h.inner x (basis i) (basis i) := by
       rw [Finset.sum_eq_single i]
-      · rw [diagonalInvMetric_apply_self]
+      · rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_apply_self]
       · intro k _ hki
-        rw [diagonalInvMetric_eq_zero_of_ne hki.symm, zero_mul]
+        rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne hki.symm, zero_mul]
       · intro hi
         exact absurd (Finset.mem_univ i) hi
     rw [← hsum]
     simpa only [ite_eq_left] using (hhinv i i).1
   let c0 :=
     Real.sqrt
-      (normSq0S (I := I) g x 2
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
         (metricTensor0S (I := I) h x -
           metricTensor0S (I := I) g x))
-  let a0 := Real.sqrt (normSq0S (I := I) g x 2 A)
+  let a0 := Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A)
   have hmetricComp (i) :
       |h.inner x (basis i) (basis i) - 1| ≤ c0 := by
-    have hb := abs_apply_le_sqrt_normSq0S
+    have hb := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S
       (I := I) g x 2 basis hgON
       (metricTensor0S (I := I) h x -
         metricTensor0S (I := I) g x)
@@ -629,7 +629,7 @@ theorem trace_sub_le_c0
     simpa [c0, metricTensor0S_apply, vec2, hgON] using hb
   have hAComp (i) :
       |A (vec2 (I := I) (basis i) (basis i))| ≤ a0 := by
-    have hb := abs_apply_le_sqrt_normSq0S
+    have hb := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S
       (I := I) g x 2 basis hgON A
       (vec2 (I := I) (basis i) (basis i))
     simpa [a0, vec2, hgON] using hb
@@ -671,10 +671,10 @@ theorem trace_sub_le_c0
       simp [mul_assoc]
     _ = (Module.finrank Real (TangentSpace I x) : Real) * C *
           Real.sqrt
-            (normSq0S (I := I) g x 2
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
               (metricTensor0S (I := I) h x -
                 metricTensor0S (I := I) g x)) *
-          Real.sqrt (normSq0S (I := I) g x 2 A) := by
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A) := by
       rfl
 
 theorem metricTracePair_sq_div_finrank_le_normSq
@@ -682,11 +682,11 @@ theorem metricTracePair_sq_div_finrank_le_normSq
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     (1 / (Fintype.card Idx : Real)) *
         (metricTracePair0SAt (I := I) g A) ^ 2 <=
-      normSq0S (I := I) g x 2 A := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A := by
   classical
   have hcard : 0 < (Fintype.card Idx : Real) := by
     exact Nat.cast_pos.mpr Fintype.card_pos
@@ -696,7 +696,7 @@ theorem metricTracePair_sq_div_finrank_le_normSq
   have hdiv :
       (metricTracePair0SAt (I := I) g A) ^ 2 /
           (Fintype.card Idx : Real) <=
-        normSq0S (I := I) g x 2 A := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 A := by
     rw [div_le_iff₀ hcard]
     simpa [mul_comm, mul_left_comm, mul_assoc] using h
   simpa [div_eq_mul_inv, one_div, mul_comm, mul_left_comm, mul_assoc] using hdiv
@@ -706,7 +706,7 @@ theorem metricTraceFirstTwo0SAt_eq_sum_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     {s : ℕ}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + 2) x)
@@ -727,7 +727,7 @@ theorem metricTraceLastTwo0SAt3_eq_sum_basis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (Y : TangentSpace I x) :
     metricTraceLastTwo0SAt3 (I := I) g T Y =
@@ -746,7 +746,7 @@ theorem metricTrace0S2InBasis_eq_metricTrace
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     {s : ℕ}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + 2) x)
@@ -762,10 +762,10 @@ theorem metricTrace0S2InBasis_eq_metricTrace0S2InBasis
     {x : M}
     (basis₁ : Module.Basis Idx₁ Real (TangentSpace I x))
     (gInv₁ : Idx₁ -> Idx₁ -> Real)
-    (hinv₁ : MetricInverseInBasis (I := I) g x basis₁ gInv₁)
+    (hinv₁ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis₁ gInv₁)
     (basis₂ : Module.Basis Idx₂ Real (TangentSpace I x))
     (gInv₂ : Idx₂ -> Idx₂ -> Real)
-    (hinv₂ : MetricInverseInBasis (I := I) g x basis₂ gInv₂)
+    (hinv₂ : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis₂ gInv₂)
     {s : ℕ}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + 2) x)
@@ -786,12 +786,12 @@ theorem metricTraceFirstTwo0STensor_apply
       metricTraceFirstTwo0SAt (I := I) g T tail := by
   rw [metricTraceFirstTwo0STensor, metricTrace0S2TensorInBasis_apply]
   exact metricTrace0S2InBasis_eq_metricTrace (I := I) g
-    (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x)
-    (fun k l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent (I := I) g x k
+    (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x)
+    (fun k l : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x k
         l
         (extChartAt I x x))
-    (Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+    (Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
       (I := I) g x)
     T tail
 
@@ -811,7 +811,7 @@ theorem trace_smul_leibniz
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     {s : ℕ}
     (f : Real)
     (df : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -860,7 +860,7 @@ theorem trace_smul_parallel
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     {s : ℕ}
     (f : Real)
     (df : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -898,7 +898,7 @@ theorem roughLap_smul_leib
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     {s : ℕ}
     (f : Real)
     (df : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -935,7 +935,7 @@ theorem roughLap_smul_par
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     {s : ℕ}
     (f : Real)
     (df : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
@@ -1038,7 +1038,7 @@ theorem metric_trace_0s_apply_basis
     (traceT : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s x)
     (htrace : metricTrace0s (I := I) g T traceT)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (tail : Fin s -> TangentSpace I x) :
     traceT tail = metricTrace0S2InBasis (I := I) basis gInv T tail :=
   by
@@ -1056,7 +1056,7 @@ theorem rough_lap_0s_apply_basis
     (roughA : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s x)
     (hrough : roughLap0s (I := I) g nabla2A roughA)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (tail : Fin s -> TangentSpace I x) :
     roughA tail = roughLap0SAt (I := I) basis gInv nabla2A tail :=
   by
@@ -1074,7 +1074,7 @@ theorem rough_lap_one_form_apply_basis
     (roughα : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       1 x)
     (hrough : roughLapOneForm (I := I) g nabla2α roughα)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (Y : TangentSpace I x) :
     roughα (fun _ : Fin 1 => Y) =
       roughLap1FormAt (I := I) basis gInv nabla2α Y :=
@@ -1094,7 +1094,7 @@ theorem rough_lap_one_form_realizes_metric_trace
     (roughα : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       1 x)
     (hrough : roughLapOneForm (I := I) g nabla2α roughα)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv) :
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv) :
     RoughLap0SRealizesMetricTraceInBasis (I := I) basis gInv
       (s := 1) roughα nabla2α := by
   intro tail

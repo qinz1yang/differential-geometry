@@ -15,7 +15,7 @@ noncomputable section
 open Module
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] {ι : Type*}
@@ -90,7 +90,6 @@ theorem exists_centralDeck_of_invariantAxis (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
 variable [instFD : FiniteDimensional ℝ V]
 
 open Function Submodule
-open DifferentialGeometry.Geometry.FlatEuclidean
 
 theorem exists_cyclicDeck_planeLattice (hdim : finrank ℝ V = 3)
     (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) {R : ℝ}
@@ -119,4 +118,4 @@ theorem exists_cyclicDeck_planeLattice (hdim : finrank ℝ V = 3)
   refine ⟨ell, c, hel, hlin, hint, hkernel, ?_⟩
   rw [hb] at hc
   exact hc
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

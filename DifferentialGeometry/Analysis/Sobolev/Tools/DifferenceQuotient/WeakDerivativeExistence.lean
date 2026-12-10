@@ -19,7 +19,7 @@ noncomputable section
 
 open MeasureTheory Set
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 
 variable {d : ℕ} [NeZero d]
 
@@ -73,7 +73,7 @@ omit [NeZero d] in
   rw [hφd.differentiableAt.lineDeriv_eq_fderiv]
   ring
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 
 end
 
@@ -537,9 +537,9 @@ private def smoothTestFunctionalLocal
           w x * (fderiv ℝ φ.1 x) (EuclideanSpace.single k 1) +
             w x * (fderiv ℝ ψ.1 x) (EuclideanSpace.single k 1) := by
       intro x; rw [h_fderiv_sum x]; ring
-    have hφ_int := Euclidean.integrable_mul_fderiv_apply_of_memLp
+    have hφ_int := Tools.DifferenceQuotient.integrable_mul_fderiv_apply_of_memLp
       hw_l2 φ.2.1 φ.2.2.1 k
-    have hψ_int := Euclidean.integrable_mul_fderiv_apply_of_memLp
+    have hψ_int := Tools.DifferenceQuotient.integrable_mul_fderiv_apply_of_memLp
       hw_l2 ψ.2.1 ψ.2.2.1 k
     have h_int_eq :
         ∫ x in Ω, w x *

@@ -6,33 +6,29 @@ import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDe
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_sub_le)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,11 +38,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance tensorRSNormedAddCommGroupOfRiemannianBundleLinearizedIdentity
-    (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => Tensor0SBundle.TensorRSSpace r s I y)]
+    (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I y)]
       (x : M) :
-    NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I x) :=
+    NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
-    (E := fun y : M => Tensor0SBundle.TensorRSSpace r s I y) x
+    (E := fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I y) x
 
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
@@ -56,80 +52,80 @@ omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private lemma lrFamilyField_eq (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) (s : ℝ) :
+      (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) (s : ℝ) :
     deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
       ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
         Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 * Equiv.swap (0 : Fin 4) 1,
         Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
       ![(-1 : ℝ), -1, 1] s =
       s • ((-1 : ℝ) • ((1 / 2 : ℝ) •
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+              (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+                (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+                  (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
                     ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-            + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
+                    (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))
+            + OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+              (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+                (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+                  (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
                     (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
                         (Equiv.swap (0 : Fin 4) 1)).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))))
+                    (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))))
         + (-1 : ℝ) • ((1 / 2 : ℝ) •
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+              (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+                (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+                  (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
                     ((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
                         Equiv.swap (0 : Fin 4) 1).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-            + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
+                    (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))
+            + OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+              (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+                (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+                  (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
                     (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
                           Equiv.swap (0 : Fin 4) 1).trans
                         (Equiv.swap (0 : Fin 4) 1)).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))))
+                    (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))))
         + (1 : ℝ) • ((1 / 2 : ℝ) •
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+              (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+                (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+                  (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
                     ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-            + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
+                    (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))
+            + OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+              (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+                (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+                  (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
                     (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
                         (Equiv.swap (0 : Fin 4) 1)).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))))) := by
+                    (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))))) := by
   rw [deTurckLieCovariantDerivativeDecompositionPairTraceFamily, Fin.sum_univ_three]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
+      (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
+    CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
       (fun s => deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
         ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
           Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 * Equiv.swap (0 : Fin 4) 1,
@@ -184,76 +180,76 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
           ((show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 6 I q.1 from
             X.toSection q.1) (Y q.1))) h4
-    have hP00 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (domDomCongrSection (I := I) g₀
+    have hP00 := hbase (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
           ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-          (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hP01 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (domDomCongrSection (I := I) g₀
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))
+    have hP01 := hbase (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
           (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
               (Equiv.swap (0 : Fin 4) 1)).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-          (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hP10 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (domDomCongrSection (I := I) g₀
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))
+    have hP10 := hbase (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
           ((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
               Equiv.swap (0 : Fin 4) 1).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-          (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hP11 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (domDomCongrSection (I := I) g₀
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))
+    have hP11 := hbase (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
           (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
                 Equiv.swap (0 : Fin 4) 1).trans
               (Equiv.swap (0 : Fin 4) 1)).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-          (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hP20 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (domDomCongrSection (I := I) g₀
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))
+    have hP20 := hbase (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
           ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-          (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hP21 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (domDomCongrSection (I := I) g₀
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))
+    have hP21 := hbase (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 TensorHilbert.DeTurckLie.Kernel.pairTraceSlotPermutation
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
           (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
               (Equiv.swap (0 : Fin 4) 1)).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-          (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T))))
     have hA0 := jointTotalSpace_add (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hP00 hP01
-    have hH0 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hH0 := Tensor.CovGrad.RicciDeTurck.jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (1 / 2 : ℝ)) contDiff_const _ hA0
-    have hE0 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hE0 := Tensor.CovGrad.RicciDeTurck.jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (-1 : ℝ)) contDiff_const _ hH0
     have hA1 := jointTotalSpace_add (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hP10 hP11
-    have hH1 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hH1 := Tensor.CovGrad.RicciDeTurck.jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (1 / 2 : ℝ)) contDiff_const _ hA1
-    have hE1 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hE1 := Tensor.CovGrad.RicciDeTurck.jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (-1 : ℝ)) contDiff_const _ hH1
     have hA2 := jointTotalSpace_add (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hP20 hP21
-    have hH2 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hH2 := Tensor.CovGrad.RicciDeTurck.jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (1 / 2 : ℝ)) contDiff_const _ hA2
-    have hE2 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hE2 := Tensor.CovGrad.RicciDeTurck.jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (1 : ℝ)) contDiff_const _ hH2
     have hZ01 := jointTotalSpace_add (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hE0 hE1
     have hZ := jointTotalSpace_add (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hZ01 hE2
-    have hsmul := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
+    have hsmul := Tensor.CovGrad.RicciDeTurck.jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun s : ℝ => s) contDiff_id _ hZ
     refine hsmul.congr (fun q _ => ?_)
@@ -281,7 +277,7 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
       rfl
     have hPY : ∀ (X : SmoothCcTensor g₀ 2 6),
         (show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 2 I q.1 from
-          ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
+          ((OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
             (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2))
             X).toSection q.1)) (Y q.1) =
         cometricDoubleTraceFib (I := I)
@@ -291,7 +287,7 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
             ((show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 6 I q.1 from
               X.toSection q.1) (Y q.1))) := by
       intro X
-      rw [operatorFieldComposition_toSection]
+      rw [OperatorField.operatorFieldComposition_toSection]
       rfl
     rw [lrFamilyField_eq (I := I) (M := M) g₀ T hδ hδZ q.2]
     simp only [hsmulY, haddY, hPY]
@@ -312,13 +308,13 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
 
 lemma boundedFactorGridWindow_one_three_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {B : ℝ}
     (hB1 : b 1 ≤ B) :
-    Combinatorics.boundedFactorGridWindow b 1 3 ≤ 1 + B + B ^ 2 := by
+    Sobolev.boundedFactorGridWindow b 1 3 ≤ 1 + B + B ^ 2 := by
   classical
   have hB0 : 0 ≤ B := le_trans (hb 1) hB1
-  have hgrid0 : Combinatorics.boundedFactorGrid b 1 0 = 1 :=
-    Combinatorics.boundedFactorGrid_zero b 1
-  have hgrid1 : Combinatorics.boundedFactorGrid b 1 1 = b 1 := by
-    rw [Combinatorics.boundedFactorGrid]
+  have hgrid0 : Sobolev.boundedFactorGrid b 1 0 = 1 :=
+    Sobolev.boundedFactorGrid_zero b 1
+  have hgrid1 : Sobolev.boundedFactorGrid b 1 1 = b 1 := by
+    rw [Sobolev.boundedFactorGrid]
     rw [Finset.sum_range_succ, Finset.sum_range_one]
     rw [show Finset.Nat.antidiagonalTuple 0 1 = ∅ from
       Finset.Nat.antidiagonalTuple_zero_succ 0]
@@ -330,8 +326,8 @@ lemma boundedFactorGridWindow_one_three_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ 
     rw [Finset.sum_singleton]
     rw [Fin.prod_univ_one]
     norm_num
-  have hgrid2 : Combinatorics.boundedFactorGrid b 1 2 = b 1 * b 1 := by
-    rw [Combinatorics.boundedFactorGrid]
+  have hgrid2 : Sobolev.boundedFactorGrid b 1 2 = b 1 * b 1 := by
+    rw [Sobolev.boundedFactorGrid]
     rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
     rw [show Finset.Nat.antidiagonalTuple 0 2 = ∅ from
       Finset.Nat.antidiagonalTuple_zero_succ 1]
@@ -347,7 +343,7 @@ lemma boundedFactorGridWindow_one_three_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ 
     rw [h22, Finset.sum_singleton, Fin.prod_univ_two]
     change (0 : ℝ) + 0 + b (![1, 1] 0) * b (![1, 1] 1) = b 1 * b 1
     norm_num
-  rw [Combinatorics.boundedFactorGridWindow, Finset.sum_range_succ, Finset.sum_range_succ,
+  rw [Sobolev.boundedFactorGridWindow, Finset.sum_range_succ, Finset.sum_range_succ,
     Finset.sum_range_one, hgrid0, hgrid1, hgrid2]
   nlinarith [hb 1, hB1, hB0, sq_nonneg (b 1 - B)]
 
@@ -358,13 +354,13 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
     ∃ Λ : ℝ, 0 ≤ Λ ∧ ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (T : SmoothCcTensor g₀ 0 2)
         (_hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
+          Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T x v w = Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T x w v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
         (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
+        (∀ j : ℕ, j ≤ a + 2 → ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
+        CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
           (fun s => deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
             - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
@@ -382,7 +378,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
                   Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
                 ![(-1 : ℝ), -1, 1] s).toSection x) ≤ Λ ^ 2) ∧
         (∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
               - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
@@ -391,7 +387,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
                   Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
                 ![(-1 : ℝ), -1, 1] s)‖ ^ 2 ≤
             K i * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) := by
+              ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) := by
   classical
   set δ₁ : ℝ := max δ₀ 0 with hδ₁_def
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
@@ -424,27 +420,27 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
   · intro s hs x
     have hδ0 : 0 ≤ δ := metricCauchySchwarzBound_nonneg (I := I) (M := M) g₀ x T hδ
     have h0 := hpt T hTsymm hT0 hδ_le' hδ0 hδ hδZ hs 0 x
-    rw [iteratedCovGrad_zero] at h0
+    rw [CovariantGradient.iteratedCovGrad_zero] at h0
     refine le_trans h0 ?_
     rw [Real.sq_sqrt hcap_nn]
     refine mul_le_mul_of_nonneg_left ?_ (hC_nn 0)
     have hb1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) ≤ (Csob1 * R) ^ 2 :=
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) ≤ (Csob1 * R) ^ 2 :=
       hCsob1 T hR hball x
     exact boundedFactorGridWindow_one_three_le
       (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
-        ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x))
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x))
       (fun l' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') x _)
       hb1
   · intro i s hs
     have hwin_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity
     by_cases hM : Nonempty M
     · obtain ⟨x₀⟩ := hM
       have hδ0 : 0 ≤ δ := metricCauchySchwarzBound_nonneg (I := I) (M := M) g₀ x₀ T hδ
       have hptx : ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
-              ((iteratedCovGrad (I := I) g₀ 2 2 i
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
                 (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                     (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
                   - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
@@ -453,14 +449,14 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
                         Equiv.swap (0 : Fin 4) 1,
                       Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
                     ![(-1 : ℝ), -1, 1] s)).toSection x) ≤
-            C i * Combinatorics.boundedFactorGridWindow
+            C i * Sobolev.boundedFactorGridWindow
               (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
-                ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x)) (i + 1) (i + 3) :=
+                ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x)) (i + 1) (i + 3) :=
         fun x => hpt T hTsymm hT0 hδ_le' hδ0 hδ hδZ hs i x
       obtain ⟨hWint, hWbound⟩ := hKflat T hball i
-      have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀
+      have key := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀
         2 (2 + i)
-        (iteratedCovGrad (I := I) g₀ 2 2 i
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
           (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
             - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
@@ -469,16 +465,16 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
                   Equiv.swap (0 : Fin 4) 1,
                 Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
               ![(-1 : ℝ), -1, 1] s))
-        (fun x => C i * Combinatorics.boundedFactorGridWindow
+        (fun x => C i * Sobolev.boundedFactorGridWindow
           (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
-            ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x)) (i + 1) (i + 3))
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x)) (i + 1) (i + 3))
         (hWint.const_mul (C i)) hptx
       refine le_trans key ?_
       rw [MeasureTheory.integral_const_mul]
       refine le_trans (mul_le_mul_of_nonneg_left hWbound (hC_nn i)) (le_of_eq ?_)
       ring
     · have hM' : IsEmpty M := not_nonempty_iff.mp hM
-      have hz : ‖iteratedCovGrad (I := I) g₀ 2 2 i
+      have hz : ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
           (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
             - deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
@@ -500,31 +496,31 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_decompositi
       ∃ (q : Fin 3 → Equiv.Perm (Fin 4)) (ε : Fin 3 → ℝ), (∀ i, |ε i| ≤ 1) ∧
       ∀ (T : SmoothCcTensor g₀ 0 2)
         (_hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
+          Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T x v w = Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T x w v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
         (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
+        (∀ j : ℕ, j ≤ a + 2 → ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         ∃ C0da : ℝ → SmoothCcTensor g₀ 2 2,
-          linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 C0da (δ := δ) (δ' := δ) ∧
+          CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 C0da (δ := δ) (δ' := δ) ∧
           (∀ s ∈ Set.Icc (0 : ℝ) 1,
-            operatorFieldApply (I := I) (M := M) g₀ 2 2
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
                 (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)
-                (iteratedCovGrad (I := I) g₀ 0 2 0 T) =
-              operatorFieldApply (I := I) (M := M) g₀ 2 2 (C0da s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 0 T) +
-                operatorFieldApply (I := I) (M := M) g₀ 4 2
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 T) =
+              OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 (C0da s)
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 T) +
+                OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
                   (deTurckLieCovariantDerivativeDecompositionC2Family (I := I) (M := M) g₀ T hδ hδZ q ε s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 T)) ∧
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T)) ∧
           (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x ((C0da s).toSection x) ≤
               Λ ^ 2) ∧
           (∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)‖ ^ 2 ≤
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)‖ ^ 2 ≤
               K i * (1 + ∑ j ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) := by
+                ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) := by
   classical
   obtain ⟨Λ, hΛ_nn, K, hK_nn, hres⟩ :=
     exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceResidual_order0_bounds
@@ -547,8 +543,8 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_decompositi
       ![(-1 : ℝ), -1, 1] s, hjoint, ?_, hcap, hwin⟩
   intro s hs
   beta_reduce
-  simp only [iteratedCovGrad_zero]
-  rw [operatorFieldApplication_sub_left,
+  simp only [CovariantGradient.iteratedCovGrad_zero]
+  rw [OperatorField.Basic.Spectral.operatorFieldApplication_sub_left,
     palatiniLiePairTraceFamily_operatorFieldApplication_eq_familySecondGradient (I := I) (M := M) g₀ T hδ hδZ
       ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
         Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 * Equiv.swap (0 : Fin 4) 1,
@@ -564,31 +560,31 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
       ∃ (q : Fin 3 → Equiv.Perm (Fin 4)) (ε : Fin 3 → ℝ), (∀ i, |ε i| ≤ 1) ∧
       ∀ (T : SmoothCcTensor g₀ 0 2)
         (_hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
+          Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T x v w = Intrinsic.MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T x w v)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
         (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
+        (∀ j : ℕ, j ≤ a + 2 → ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         ∃ C0da : ℝ → SmoothCcTensor g₀ 2 2,
-          linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 C0da (δ := δ) (δ' := δ) ∧
+          CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 C0da (δ := δ) (δ' := δ) ∧
           (∀ s ∈ Set.Icc (0 : ℝ) 1,
-            operatorFieldApply (I := I) (M := M) g₀ 2 2
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
                 (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg)
-                (iteratedCovGrad (I := I) g₀ 0 2 0 T) =
-              operatorFieldApply (I := I) (M := M) g₀ 2 2 (C0da s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 0 T) +
-                operatorFieldApply (I := I) (M := M) g₀ 4 2
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 T) =
+              OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 (C0da s)
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 T) +
+                OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
                   (deTurckLieCovariantDerivativeDecompositionC2Family (I := I) (M := M) g₀ T hδ hδZ q ε s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 T)) ∧
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 T)) ∧
           (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x ((C0da s).toSection x) ≤
               Λ ^ 2) ∧
           (∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)‖ ^ 2 ≤
+            ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)‖ ^ 2 ≤
               K i * (1 + ∑ j ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) := by
+                ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) := by
   classical
   obtain ⟨Λv, hΛv_nn, Kv, hKv_nn, q, ε, hε, hmov⟩ :=
     exists_deTurckLieCovariantDerivativeTerm_basepointBackground_decomposition_identity_with_bounds (I := I) (M := M)
@@ -610,9 +606,9 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
   intro T hTsymm δ hδ_le hδ hδZ hball
   obtain ⟨C0v, hjv, hidv, hsupv, henvv⟩ := hmov T hTsymm hδ_le hδ hδZ hball
   have hZball : ∀ j : ℕ, j ≤ a + 2 →
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
+      ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
     intro j hj
-    have hzero : iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2) = 0 := by
+    have hzero : CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2) = 0 := by
       have h := iteratedCovGrad_sub (I := I) (g := g₀) (r := 0) (s := 2) (j := j) T T
       rw [sub_self, sub_self] at h
       exact h
@@ -623,7 +619,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
         - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀), ?_, ?_, ?_, ?_⟩
-  · exact linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ _ _ _ hjv
+  · exact CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ _ _ _ hjv
       (covariantJetJointSmoothness_sub_local (I := I) (M := M) g₀ _ _
         (covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M) g₀ T hδ hδZ g_bg)
         (covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M) g₀ T hδ hδZ g₀))
@@ -637,8 +633,8 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
             - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀) := by
       rw [add_sub_cancel]
-    conv_lhs => rw [hsplit, operatorFieldApplication_add_left, hidv s hs]
-    conv_rhs => rw [operatorFieldApplication_add_left]
+    conv_lhs => rw [hsplit, OperatorField.Basic.Spectral.operatorFieldApplication_add_left, hidv s hs]
+    conv_rhs => rw [OperatorField.Basic.Spectral.operatorFieldApplication_add_left]
     abel
   · intro s hs x
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
@@ -673,14 +669,14 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
     rw [Real.sq_sqrt hS_nn]
     exact hsum
   · intro i s hs
-    have hlin : iteratedCovGrad (I := I) g₀ 2 2 i
+    have hlin : CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (C0v s +
           (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
             - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)) =
-        iteratedCovGrad (I := I) g₀ 2 2 i (C0v s) +
-          iteratedCovGrad (I := I) g₀ 2 2 i
+        CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (C0v s) +
+          CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
               - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
@@ -688,52 +684,52 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
       iteratedCovGrad_add (I := I) (g := g₀) (r := 2) (s := 2) (j := i) _ _
     have hv := henvv i s hs
     have hd := henv_d T hδ_le hδ hδZ hball i s hs
-    have htri : ‖iteratedCovGrad (I := I) g₀ 2 2 i
+    have htri : ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         (C0v s +
           (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
             - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀))‖ ^ 2 ≤
-        2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i (C0v s)‖ ^ 2 +
-          2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i
+        2 * ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (C0v s)‖ ^ 2 +
+          2 * ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
               - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)‖ ^ 2 := by
       rw [hlin]
-      have hn := norm_add_le (iteratedCovGrad (I := I) g₀ 2 2 i (C0v s))
-        (iteratedCovGrad (I := I) g₀ 2 2 i
+      have hn := norm_add_le (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (C0v s))
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
           (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
             - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀))
       nlinarith [mul_le_mul hn hn
-          (norm_nonneg (iteratedCovGrad (I := I) g₀ 2 2 i (C0v s) +
-            iteratedCovGrad (I := I) g₀ 2 2 i
+          (norm_nonneg (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (C0v s) +
+            CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
               (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
                 - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)))
-          (add_nonneg (norm_nonneg (iteratedCovGrad (I := I) g₀ 2 2 i (C0v s)))
-            (norm_nonneg (iteratedCovGrad (I := I) g₀ 2 2 i
+          (add_nonneg (norm_nonneg (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (C0v s)))
+            (norm_nonneg (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
               (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
                 - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)))),
-        sq_nonneg (‖iteratedCovGrad (I := I) g₀ 2 2 i (C0v s)‖ -
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i
+        sq_nonneg (‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i (C0v s)‖ -
+          ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
             (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
               - deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀)‖)]
     refine le_trans htri ?_
     have hwin_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity
+        ‖CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity
     nlinarith [hv, hd, hwin_nn]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition
 
 end

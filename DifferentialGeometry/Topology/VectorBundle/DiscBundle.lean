@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.VectorBundle
 
 theorem interior_closedDisc_eq_openDisc
     {B F : Type*} [TopologicalSpace B]
@@ -53,4 +53,4 @@ theorem interior_closedDisc_eq_openDisc
   · exact interior_maximal (fun z (hz : ‖z.2‖ < T) => show ‖z.2‖ ≤ T from le_of_lt hz)
       (isOpen_lt hc continuous_const)
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.VectorBundle

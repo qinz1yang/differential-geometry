@@ -15,7 +15,7 @@ open scoped ContinuousMap unitInterval Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori
 
 variable {C : CompactCarrier.{u}} {n : ℕ} (B : BoundaryTori C n)
 
@@ -44,20 +44,20 @@ theorem isInteriorPoint_collar (hb : C.model.boundary C.Carrier = B.image) (m : 
     rfl
   linarith
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W) (i : Fin G.components.count)
 
 theorem freelyIndecomposable_piece_of_interior
     (y : G.cutCarrier.pieceInterior (G.components.piece i))
-    (h : DifferentialGeometry.GroupTheory.FreelyIndecomposable
+    (h : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable
       (FundamentalGroup (G.cutCarrier.pieceInterior (G.components.piece i)) y))
     (x : G.components.piece i) :
-    DifferentialGeometry.GroupTheory.FreelyIndecomposable (FundamentalGroup (G.components.piece i) x) := by
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable (FundamentalGroup (G.components.piece i) x) := by
   have := G.pathConnectedSpace_piece i
-  have hy : DifferentialGeometry.GroupTheory.FreelyIndecomposable
+  have hy : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable
       (FundamentalGroup (G.components.piece i) (G.pieceInteriorToPiece i y)) :=
     h.of_mulEquiv (MulEquiv.ofBijective _ (G.bijective_pieceInteriorToPiece i y))
   exact hy.of_mulEquiv (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected _ x)
@@ -77,7 +77,7 @@ theorem indecomposableNoncyclic_piece_of_interior
     (hports : (G.pieceBoundaryTori i).incompressible)
     (hn : 0 < Fintype.card (G.OwnedSide i))
     (y : G.cutCarrier.pieceInterior (G.components.piece i))
-    (h : DifferentialGeometry.GroupTheory.FreelyIndecomposable
+    (h : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable
       (FundamentalGroup (G.cutCarrier.pieceInterior (G.components.piece i)) y))
     (x : G.components.piece i) :
     IndecomposableNoncyclic (FundamentalGroup (G.components.piece i) x) :=
@@ -182,4 +182,4 @@ theorem injective_interiorCollarTorus (hports : (G.pieceBoundaryTori i).incompre
   DifferentialGeometry.Topology.injective_inner_of_composite _ (G.pieceInteriorToPiece i) t
     ((homotopic_injective_iff _ _ (G.collarLowering i hs0 hs1 m) t).mpr (hports m t))
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
 
 open Set TopologicalSpace
 open Geometry.Curvature
@@ -18,7 +18,7 @@ open scoped _root_.Manifold ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-namespace PartialDiffeomorph
+
 
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
@@ -43,6 +43,6 @@ theorem metricScalarAt_pullbackMetricOn
     exact congrArg₂ (fun v w => g.inner (Φ (x : M)) v w) (hcomp v).symm (hcomp w).symm
   rw [heq, metricScalarAt_localPull]
 
-end PartialDiffeomorph
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph

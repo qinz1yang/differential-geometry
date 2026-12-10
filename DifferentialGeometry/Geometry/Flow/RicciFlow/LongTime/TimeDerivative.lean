@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology
@@ -19,8 +19,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem diagonal_neckRadius_of_prefix {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hpref : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ),
       q.neckRadius t = (S.observation n).parameters.neckRadius t) :
     ∀ v : ℝ, 0 ≤ v → q.neckRadius v =
@@ -28,10 +28,10 @@ theorem diagonal_neckRadius_of_prefix {pBase : CutoffParameters}
   fun v hv => hpref (Nat.ceil v) v ⟨hv, Nat.le_ceil v⟩
 
 theorem timeDerivativeSupply_of_astra {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -42,16 +42,16 @@ theorem timeDerivativeSupply_of_astra {pBase : CutoffParameters}
       (CutoffParameters.diagonal (fun m => (S.observation m).parameters)).neckRadius v) :
     TimeDerivativeSupply F q.neckRadius C.Ctime :=
   timeDerivativeSupply_of_diagonal F q.neckRadius C.Ctime
-    (PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold S εcut Dcut mcut W
+    (History.PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold S εcut Dcut mcut W
       hshift hoffset F hTower q hanti hdiagonal)
 
 theorem exists_w1_params_timeDerivative {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))

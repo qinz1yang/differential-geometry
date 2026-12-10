@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter
 open scoped NNReal Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -30,11 +30,11 @@ structure RayConeCarrier (q : Y) : Type u where
 
 def rayConeDist (q : Y) (z w : RayConeCarrier q) : ℝ :=
   Real.sqrt (((z.radius : ℝ) - w.radius) ^ 2 +
-    z.radius * w.radius * rayChordLimit z.ray w.ray ^ 2)
+    z.radius * w.radius * Comparison.rayChordLimit z.ray w.ray ^ 2)
 
 theorem rayConeDist_sq (q : Y) (z w : RayConeCarrier q) :
     rayConeDist q z w ^ 2 = ((z.radius : ℝ) - w.radius) ^ 2 +
-      z.radius * w.radius * rayChordLimit z.ray w.ray ^ 2 := by
+      z.radius * w.radius * Comparison.rayChordLimit z.ray w.ray ^ 2 := by
   apply Real.sq_sqrt
   have h1 : (0 : ℝ) ≤ z.radius := NNReal.coe_nonneg _
   have h2 : (0 : ℝ) ≤ w.radius := NNReal.coe_nonneg _
@@ -62,11 +62,11 @@ theorem rayConeApprox_dist (q : Y) (n : ℕ) (z w : RayConeCarrier q) :
   rw [div_eq_inv_mul]
   rfl
 
-theorem tendsto_rayConeApprox_dist (hcomp : fourPointComparison 0 (univ : Set Y)) (q : Y)
+theorem tendsto_rayConeApprox_dist (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) (q : Y)
     (z w : RayConeCarrier q) :
     Tendsto (fun n : ℕ => @dist _ (rayConeApprox q n).toDist z w) atTop
       (𝓝 (rayConeDist q z w)) := by
-  have h := tendsto_dist_mul_div_of_ray hcomp z.isRay w.isRay z.radius w.radius
+  have h := Comparison.tendsto_dist_mul_div_of_ray hcomp z.isRay w.isRay z.radius w.radius
   have hn : Tendsto (fun n : ℕ => (n : ℝ≥0) + 1) atTop atTop :=
     tendsto_atTop_mono (fun _ => le_self_add) tendsto_natCast_atTop_atTop
   have hfun : (fun n : ℕ => @dist _ (rayConeApprox q n).toDist z w) =
@@ -79,48 +79,48 @@ theorem tendsto_rayConeApprox_dist (hcomp : fourPointComparison 0 (univ : Set Y)
   exact h.comp hn
 
 @[instance_reducible]
-def rayConePseudoMetric (hcomp : fourPointComparison 0 (univ : Set Y)) (q : Y) :
+def rayConePseudoMetric (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) (q : Y) :
     PseudoMetricSpace (RayConeCarrier q) :=
   PseudoMetricSpace.ofPointwiseDistLimit (rayConeApprox q) (rayConeDist q)
     (tendsto_rayConeApprox_dist hcomp q)
 
-def RayCone (hcomp : fourPointComparison 0 (univ : Set Y)) (q : Y) : Type u :=
+def RayCone (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) (q : Y) : Type u :=
   @SeparationQuotient (RayConeCarrier q) (rayConePseudoMetric hcomp q).toUniformSpace.toTopologicalSpace
 
-instance instMetricSpaceRayCone (hcomp : fourPointComparison 0 (univ : Set Y)) (q : Y) :
+instance instMetricSpaceRayCone (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) (q : Y) :
     MetricSpace (RayCone hcomp q) :=
   @SeparationQuotient.instMetricSpace _ (rayConePseudoMetric hcomp q)
 
-def RayCone.mk (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y} (z : RayConeCarrier q) :
+def RayCone.mk (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y} (z : RayConeCarrier q) :
     RayCone hcomp q :=
   @SeparationQuotient.mk _ (rayConePseudoMetric hcomp q).toUniformSpace.toTopologicalSpace z
 
-theorem RayCone.dist_mk (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
+theorem RayCone.dist_mk (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y}
     (z w : RayConeCarrier q) :
     dist (RayCone.mk hcomp z) (RayCone.mk hcomp w) = rayConeDist q z w :=
   rfl
 
-theorem RayCone.surjective_mk (hcomp : fourPointComparison 0 (univ : Set Y)) (q : Y) :
+theorem RayCone.surjective_mk (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) (q : Y) :
     Function.Surjective (RayCone.mk hcomp (q := q)) :=
   @SeparationQuotient.surjective_mk _ (rayConePseudoMetric hcomp q).toUniformSpace.toTopologicalSpace
 
-theorem RayCone.mk_eq_mk_iff (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
+theorem RayCone.mk_eq_mk_iff (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y}
     {z w : RayConeCarrier q} :
     RayCone.mk hcomp z = RayCone.mk hcomp w ↔ rayConeDist q z w = 0 := by
   rw [← RayCone.dist_mk hcomp z w]
   exact dist_eq_zero.symm
 
-theorem rayConeDist_mk_mul_le (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
+theorem rayConeDist_mk_mul_le (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y}
     {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q) (c s u : ℝ≥0) :
     rayConeDist q ⟨γ, hγ, c * s⟩ ⟨σ, hσ, c * u⟩ ≤ c * dist (γ s) (σ u) := by
-  rw [rayConeDist, sqrt_rayChord_mul_left]
+  rw [rayConeDist, Comparison.sqrt_rayChord_mul_left]
   apply mul_le_mul_of_nonneg_left _ (NNReal.coe_nonneg c)
-  calc Real.sqrt (((s : ℝ) - u) ^ 2 + s * u * rayChordLimit γ σ ^ 2)
+  calc Real.sqrt (((s : ℝ) - u) ^ 2 + s * u * Comparison.rayChordLimit γ σ ^ 2)
       ≤ Real.sqrt (dist (γ s) (σ u) ^ 2) :=
-        Real.sqrt_le_sqrt (sub_sq_add_mul_rayChordLimit_sq_le_dist_sq hcomp hγ hσ s u)
+        Real.sqrt_le_sqrt (Comparison.sub_sq_add_mul_rayChordLimit_sq_le_dist_sq hcomp hγ hσ s u)
     _ = dist (γ s) (σ u) := Real.sqrt_sq dist_nonneg
 
-theorem RayCone.mk_eq_mk_of_eq (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
+theorem RayCone.mk_eq_mk_of_eq (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y}
     {γ σ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = q) (hσ : Isometry σ ∧ σ 0 = q) (c s : ℝ≥0)
     (h : γ s = σ s) :
     RayCone.mk hcomp ⟨γ, hγ, c * s⟩ = RayCone.mk hcomp ⟨σ, hσ, c * s⟩ := by
@@ -128,17 +128,17 @@ theorem RayCone.mk_eq_mk_of_eq (hcomp : fourPointComparison 0 (univ : Set Y)) {q
   apply le_antisymm _ (show 0 ≤ rayConeDist q ⟨γ, hγ, c * s⟩ ⟨σ, hσ, c * s⟩ from Real.sqrt_nonneg _)
   simpa only [h, dist_self, mul_zero] using rayConeDist_mk_mul_le hcomp hγ hσ c s s
 
-def rayConeApex (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y} {γ₀ : ℝ≥0 → Y}
+def rayConeApex (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y} {γ₀ : ℝ≥0 → Y}
     (hγ₀ : Isometry γ₀ ∧ γ₀ 0 = q) : RayCone hcomp q :=
   RayCone.mk hcomp ⟨γ₀, hγ₀, 0⟩
 
-theorem rayConeApex_eq (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
+theorem rayConeApex_eq (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y}
     {γ₀ σ : ℝ≥0 → Y} (hγ₀ : Isometry γ₀ ∧ γ₀ 0 = q) (hσ : Isometry σ ∧ σ 0 = q) :
     rayConeApex hcomp hγ₀ = rayConeApex hcomp hσ := by
   rw [rayConeApex, rayConeApex, RayCone.mk_eq_mk_iff, rayConeDist_zero_left q _ _ rfl]
   rfl
 
-theorem dist_rayConeApex_mk (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
+theorem dist_rayConeApex_mk (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y}
     {γ₀ : ℝ≥0 → Y} (hγ₀ : Isometry γ₀ ∧ γ₀ 0 = q) (z : RayConeCarrier q) :
     dist (rayConeApex hcomp hγ₀) (RayCone.mk hcomp z) = z.radius := by
   rw [rayConeApex, RayCone.dist_mk, rayConeDist_zero_left q _ _ rfl]
@@ -158,7 +158,7 @@ theorem rayConeRadialMap_sq (q : Y) (z₀ : RayConeCarrier q) (s t : ℝ≥0) (x
   by_cases hs : s = 0 <;> by_cases ht : t = 0 <;>
     simp only [hs, ht, ite_true, ite_false, NNReal.coe_zero, NNReal.coe_mul] <;> ring
 
-def rayConeRadialData (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y} {γ₀ : ℝ≥0 → Y}
+def rayConeRadialData (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y} {γ₀ : ℝ≥0 → Y}
     (hγ₀ : Isometry γ₀ ∧ γ₀ 0 = q) : RadialConeData (rayConeApex hcomp hγ₀) :=
   @radialConeDataSeparationQuotient _ (rayConePseudoMetric hcomp q) ⟨γ₀, hγ₀, 0⟩
     (rayConeRadialMap ⟨γ₀, hγ₀, 0⟩)
@@ -166,7 +166,7 @@ def rayConeRadialData (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y} {γ
     (fun z => by simp [rayConeRadialMap])
     (fun s t x y => rayConeRadialMap_sq q ⟨γ₀, hγ₀, 0⟩ s t x y)
 
-theorem rayConeRadialData_map_mk (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
+theorem rayConeRadialData_map_mk (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y}
     {γ₀ : ℝ≥0 → Y} (hγ₀ : Isometry γ₀ ∧ γ₀ 0 = q) {t : ℝ≥0} (ht : t ≠ 0)
     (z : RayConeCarrier q) :
     (rayConeRadialData hcomp hγ₀).map t (RayCone.mk hcomp z) =
@@ -184,7 +184,7 @@ theorem mem_rayUnion {q : Y} {γ : ℝ≥0 → Y} (hγ : Isometry γ ∧ γ 0 = 
 theorem exists_ray_apply_dist_eq {q x : Y} (hx : x ∈ rayUnion q) :
     ∃ γ : ℝ≥0 → Y, (Isometry γ ∧ γ 0 = q) ∧ γ ⟨dist q x, dist_nonneg⟩ = x := by
   obtain ⟨γ, hγ, t, rfl⟩ := hx
-  exact ⟨γ, hγ, congrArg γ (NNReal.eq (dist_of_ray hγ t))⟩
+  exact ⟨γ, hγ, congrArg γ (NNReal.eq (Comparison.dist_of_ray hγ t))⟩
 
 def rayThrough {q : Y} (x : rayUnion q) : ℝ≥0 → Y :=
   (exists_ray_apply_dist_eq x.2).choose
@@ -197,11 +197,11 @@ theorem rayThrough_apply {q : Y} (x : rayUnion q) :
     rayThrough x ⟨dist q x, dist_nonneg⟩ = x :=
   (exists_ray_apply_dist_eq x.2).choose_spec.2
 
-def rayConeProj (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y} (c : ℝ≥0)
+def rayConeProj (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y} (c : ℝ≥0)
     (x : rayUnion q) : RayCone hcomp q :=
   RayCone.mk hcomp ⟨rayThrough x, rayThrough_isRay x, c * ⟨dist q x, dist_nonneg⟩⟩
 
-theorem dist_rayConeProj_le (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y} (c : ℝ≥0)
+theorem dist_rayConeProj_le (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y} (c : ℝ≥0)
     (x y : rayUnion q) :
     dist (rayConeProj hcomp c x) (rayConeProj hcomp c y) ≤ c * dist x y := by
   have h := rayConeDist_mk_mul_le hcomp (rayThrough_isRay x) (rayThrough_isRay y) c
@@ -209,35 +209,35 @@ theorem dist_rayConeProj_le (hcomp : fourPointComparison 0 (univ : Set Y)) {q : 
   rw [rayThrough_apply, rayThrough_apply] at h
   exact h
 
-theorem dist_rayConeProj_eq (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y} (c : ℝ≥0)
+theorem dist_rayConeProj_eq (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y} (c : ℝ≥0)
     (x y : rayUnion q) :
     dist (rayConeProj hcomp c x) (rayConeProj hcomp c y) =
       c * Real.sqrt ((dist q (x : Y) - dist q (y : Y)) ^ 2 +
-        dist q (x : Y) * dist q (y : Y) * rayChordLimit (rayThrough x) (rayThrough y) ^ 2) := by
+        dist q (x : Y) * dist q (y : Y) * Comparison.rayChordLimit (rayThrough x) (rayThrough y) ^ 2) := by
   rw [rayConeProj, rayConeProj, RayCone.dist_mk, rayConeDist]
-  exact sqrt_rayChord_mul_left _ ⟨dist q x, dist_nonneg⟩ ⟨dist q y, dist_nonneg⟩ c
+  exact Comparison.sqrt_rayChord_mul_left _ ⟨dist q x, dist_nonneg⟩ ⟨dist q y, dist_nonneg⟩ c
 
-theorem dist_rayConeProj_mk_zero (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
+theorem dist_rayConeProj_mk_zero (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y}
     (c : ℝ≥0) (x : rayUnion q) {σ : ℝ≥0 → Y} (hσ : Isometry σ ∧ σ 0 = q) :
     dist (rayConeProj hcomp c x) (RayCone.mk hcomp ⟨σ, hσ, 0⟩) = c * dist q (x : Y) := by
   rw [rayConeProj, RayCone.dist_mk, rayConeDist_zero_right q _ _ rfl]
   rfl
 
-theorem rayConeProj_mk_of_ray (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y}
+theorem rayConeProj_mk_of_ray (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) {q : Y}
     (c : ℝ≥0) {σ : ℝ≥0 → Y} (hσ : Isometry σ ∧ σ 0 = q) (s : ℝ≥0) :
     rayConeProj hcomp c ⟨σ s, mem_rayUnion hσ s⟩ = RayCone.mk hcomp ⟨σ, hσ, c * s⟩ := by
-  have hs : (⟨dist q (σ s), dist_nonneg⟩ : ℝ≥0) = s := NNReal.eq (dist_of_ray hσ s)
+  have hs : (⟨dist q (σ s), dist_nonneg⟩ : ℝ≥0) = s := NNReal.eq (Comparison.dist_of_ray hσ s)
   have happ := rayThrough_apply (q := q) ⟨σ s, mem_rayUnion hσ s⟩
   simp only [hs] at happ
   rw [rayConeProj]
   simp only [hs]
   exact RayCone.mk_eq_mk_of_eq hcomp _ hσ c s happ
 
-theorem properSpace_rayCone (hcomp : fourPointComparison 0 (univ : Set Y)) [ProperSpace Y]
+theorem properSpace_rayCone (hcomp : Comparison.fourPointComparison 0 (univ : Set Y)) [ProperSpace Y]
     (q : Y) : ProperSpace (RayCone hcomp q) := by
   by_cases hray : ∃ γ : ℝ≥0 → Y, Isometry γ ∧ γ 0 = q
   · obtain ⟨γ₀, hγ₀⟩ := hray
-    have : ProperSpace (rayUnion q) := ProperSpace.of_isClosed (isClosed_rayUnion q)
+    have : ProperSpace (rayUnion q) := ProperSpace.of_isClosed (Comparison.isClosed_rayUnion q)
     let p : rayUnion q := ⟨γ₀ 0, mem_rayUnion hγ₀ 0⟩
     have hp : (p : Y) = q := hγ₀.2
     have hpmk : rayConeProj hcomp 1 p = RayCone.mk hcomp ⟨γ₀, hγ₀, 0⟩ := by
@@ -257,4 +257,4 @@ theorem properSpace_rayCone (hcomp : fourPointComparison 0 (univ : Set Y)) [Prop
       exact hray ⟨σ, hσ⟩
     infer_instance
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

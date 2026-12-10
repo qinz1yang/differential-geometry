@@ -12,11 +12,10 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Geodesic
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -25,8 +24,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -40,9 +39,9 @@ theorem exists_riemannian_metric_segment (g : SmoothRiemannianMetric I M)
   rcases eq_or_ne a b with rfl | hab
   · exact ⟨fun _ => a, continuous_const, rfl, rfl, fun s t => by simp⟩
   have hd : 0 < dist a b := dist_pos.mpr hab
-  obtain ⟨w, hw, hend⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm a b
-    (by rw [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hd)
-  rw [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian] at hend
+  obtain ⟨w, hw, hend⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm a b
+    (by rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hd)
+  rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian] at hend
   set d := dist a b with hd_def
   let γ := intrinsicGeodesic g hEnorm a w
   have hwn : Real.sqrt (g.inner a w w) = 1 := by rw [hw, Real.sqrt_one]
@@ -75,7 +74,7 @@ theorem exists_riemannian_metric_segment (g : SmoothRiemannianMetric I M)
 
 theorem exists_riemannian_outward_point (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ : ℝ}
-    (φ : KleinerLottApprox p o δ) (H : RadialConeData o) {a b μ : ℝ} (ha : 0 < a) (hab : a ≤ b)
+    (φ : KleinerLottApprox p o δ) (H : DifferentialGeometry.Geometry.Metric.RadialConeData o) {a b μ : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (hδa : δ < a / 10) (hδb : δ < 1 / (4 * b + 20)) (hμ : 15 * δ < μ * a) {q : M}
     (hq : a ≤ dist p q ∧ dist p q ≤ b) :
     ∃ q', dist p q' = 2 * dist p q ∧ dist p q ≤ dist q q' ∧

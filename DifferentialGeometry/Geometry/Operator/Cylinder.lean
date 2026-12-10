@@ -11,7 +11,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 

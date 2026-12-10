@@ -154,13 +154,13 @@ private theorem smooth_sectional_mul_gram {P : Type*} [TopologicalSpace P]
   by_cases hden : g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 = 0
   · have hdep : ¬LinearIndependent ℝ ![v, w] := by
       intro hind
-      have hp := Analysis.bilin_gram_pos_of_linearIndependent
+      have hp := Curvature.Coordinates.MetricJet.bilin_gram_pos_of_linearIndependent
         (B := (g.inner x : E →L[ℝ] E →L[ℝ] ℝ)) (g.symm x)
         (ContinuousLinearMap.isCoercive_of_posDef _ fun a ha => g.pos x a ha) hind
       exact hp.ne' hden
     rw [hden, mul_zero, metricRm04StandardAt_eq_zero_of_not_linearIndependent g x v w hdep]
   · rw [Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth,
-      Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+      Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div,
       div_mul_cancel₀ _ hden]
 
 theorem finitePatchPullbackMetric_numerator

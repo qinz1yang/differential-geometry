@@ -11,7 +11,7 @@ noncomputable section
 open Set Metric Filter Topology DifferentialGeometry.Analysis
 open scoped ContDiff BigOperators
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem smoothTransition_exists_deriv_bound :
     ∃ P : ℝ, 1 ≤ P ∧ ∀ t, |deriv Real.smoothTransition t| ≤ P := by
@@ -51,11 +51,11 @@ theorem actualCloud_first_stage_identity_off_core {H : Type*} [NormedAddCommGrou
     (hplateau : ∀ i p, p ∈ U i → ‖η i p‖ < 6 → ζ i p = 1)
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (Pst : H → H) (p : X)
     (hp : ∀ i, p ∈ U i → 13 / 2 < ‖η i p‖) :
-    markerLocalitySourceCutoff χ R u v (F p) = 0 ∧
-      adjustmentMap Q Pst (markerLocalitySourceCutoff χ R u v) (F p) = F p := by
-  have hzero : markerLocalitySourceCutoff χ R u v (F p) = 0 := by
+    Calculus.Cutoff.markerLocalitySourceCutoff χ R u v (F p) = 0 ∧
+      adjustmentMap Q Pst (Calculus.Cutoff.markerLocalitySourceCutoff χ R u v) (F p) = F p := by
+  have hzero : Calculus.Cutoff.markerLocalitySourceCutoff χ R u v (F p) = 0 := by
     by_contra hne
-    obtain ⟨i, hiU, hη⟩ := (markerLocalitySourceCutoff_row hχ hχ0 hχ1 hχI hP1 hP N u v hu hv R
+    obtain ⟨i, hiU, hη⟩ := (Calculus.Cutoff.markerLocalitySourceCutoff_row hχ hχ0 hχ1 hχI hP1 hP N u v hu hv R
       hR ρ hρ U η ζ F hζU hblock hcount hcomp hplateau).2.2.2.1 p (subset_tsupport _ hne)
     exact absurd (hp i hiU) (not_lt.mpr hη)
   refine ⟨hzero, ?_⟩
@@ -66,10 +66,10 @@ theorem markerLocalitySourceCutoff_smoothTransition_bounds :
       let e : Fin 2 → EuclideanSpace ℝ (Fin 2) := fun j => EuclideanSpace.single j 1
       let u : ∀ _ : Unit, EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := fun _ => innerSL ℝ (e 0)
       let v : Unit → EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := fun _ => innerSL ℝ (e 1)
-      markerLocalitySourceCutoff Real.smoothTransition (fun _ => 1) u v (e 1) = 1 ∧
-        ‖fderiv ℝ (markerLocalitySourceCutoff Real.smoothTransition (fun _ => 1) u v) (e 1)‖ ≤
+      Calculus.Cutoff.markerLocalitySourceCutoff Real.smoothTransition (fun _ => 1) u v (e 1) = 1 ∧
+        ‖fderiv ℝ (Calculus.Cutoff.markerLocalitySourceCutoff Real.smoothTransition (fun _ => 1) u v) (e 1)‖ ≤
           80 * 1 * P ^ 2 / 1 ∧
-        markerLocalitySourceCutoff Real.smoothTransition (fun _ => 1) u v ((8 : ℝ) • e 0 + e 1) = 0 := by
+        Calculus.Cutoff.markerLocalitySourceCutoff Real.smoothTransition (fun _ => 1) u v ((8 : ℝ) • e 0 + e 1) = 0 := by
   obtain ⟨P, hP1, hP⟩ := smoothTransition_exists_deriv_bound
   refine ⟨P, hP1, ?_⟩
   intro e u v
@@ -88,8 +88,8 @@ theorem markerLocalitySourceCutoff_smoothTransition_bounds :
   have hF1 : ∀ b, F b 1 = 1 := by
     intro b
     cases b <;> simp [F, e]
-  have hprof := smoothTransition_cfs_profile
-  have hrow := markerLocalitySourceCutoff_row hprof.1 hprof.2.1 hprof.2.2.1 hprof.2.2.2 hP1 hP 1
+  have hprof := Calculus.Cutoff.smoothTransition_cfs_profile
+  have hrow := Calculus.Cutoff.markerLocalitySourceCutoff_row hprof.1 hprof.2.1 hprof.2.2.1 hprof.2.2.2 hP1 hP 1
     u v (fun _ => hnorm 0) (fun _ => hnorm 1) (X := Bool) (fun _ => 1) (fun _ => one_pos)
     (fun _ => 1) (fun _ => one_pos) (fun _ => univ) η (fun _ _ => 1) F
     (fun _ p hp => absurd (mem_univ p) hp)
@@ -115,4 +115,4 @@ theorem marker_budget_constants :
     le_rfl (by norm_num) (by norm_num)
   exact ⟨h.1, h.2.2.2.1, h.2.2.2.2.2.2.1⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

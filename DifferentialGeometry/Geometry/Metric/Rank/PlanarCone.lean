@@ -8,7 +8,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Rank
 
 section Cone
 
@@ -116,4 +116,4 @@ theorem all_same_sign (P : Fin 4 → V)
 
 end Cone
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Rank

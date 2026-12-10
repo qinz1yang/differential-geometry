@@ -78,7 +78,7 @@ theorem abs_cutSideSign_mul (j : Fin 2) (s : ℝ) : |sideSign j * s| = |s| := by
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 def cutSphere (j : Fin 2) (z : ClosureSphere.{u}) : X.C.Carrier :=

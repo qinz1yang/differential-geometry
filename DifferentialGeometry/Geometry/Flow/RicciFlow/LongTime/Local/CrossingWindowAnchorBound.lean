@@ -23,15 +23,17 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetric_restrictOpen ObservedHistory.riemannianBallOf_scaleMetric_eq)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (scaleMetric_restrictOpen riemannianBallOf_scaleMetric_eq)
 
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_backwardPointTrace_of_survivor_maps (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
@@ -44,11 +46,11 @@ theorem exists_backwardPointTrace_of_survivor_maps (H : ObservedHistory.{u})
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x))
     (hlast : ∀ x : W, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val)
     (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t) (z : W) :
-    ∃ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage t) (H.activeStage_mono hvt)
+    ∃ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage t) (H.activeStage_mono hvt)
         z.val,
       tr.point (H.activeStage v) le_rfl (H.activeStage_mono hvt) =
         f ⟨H.activeStage v, H.activeStage_mono hav, H.activeStage_mono hvt⟩ z := by
-  let tr0 : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat)
+  let tr0 : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat)
       z.val :=
     { point := fun i hi hl => f ⟨i, hi, hl⟩ z
       endpoint_eq := hlast z
@@ -59,11 +61,11 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_on_ball :
     ∃ D : ℝ, 0 < D ∧ ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
       {R θ t₀ qs qW L : ℝ} (hR : 0 < R) {eps C1 C2 : ℝ} (_ : qs ≤ R * qW) (_ : 0 < L)
       {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
-      {h : ℝ → SmoothRiemannianMetric ThreeModel W}
+      {h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W}
       (a : Icc (0 : ℝ) H.horizon) (_ : (a : ℝ) = t - θ / R)
       (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → W →
         (H.stage j.val).Carrier)
-      (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j)),
+      (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j)),
       (∀ j, Injective (f j)) →
       (∀ s ∈ Icc (-θ) 0, ∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
         (t : ℝ) + s / R ∈ H.stageDomain j.val →
@@ -73,14 +75,14 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_on_ball :
         ∀ (hav : a ≤ v) (hvt : v ≤ t) (z : W),
           qs < metricScalarAt (H.stageMetric (H.activeStage v) v)
             (f ⟨H.activeStage v, H.activeStage_mono hav, H.activeStage_mono hvt⟩ z) →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2
               (f ⟨H.activeStage v, H.activeStage_mono hav, H.activeStage_mono hvt⟩ z),
             Wt.capTubeHasNeckChart eps) →
       ∀ {s : ℝ}, s ∈ Icc (-θ) 0 → (t : ℝ) + s / R < t₀ →
       (∀ hv : (t : ℝ) + s / R ∈ Icc (0 : ℝ) H.horizon,
         H.time (H.activeStage ⟨_, hv⟩) < (t : ℝ) + s / R) →
       ∀ z : W, IsCompact (riemannianClosedBallOf (h 0) z 1) →
-      (∀ y ∈ riemannianClosedBallOf (h 0) z 1, ∀ u : TangentSpace ThreeModel y,
+      (∀ y ∈ riemannianClosedBallOf (h 0) z 1, ∀ u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
         (h 0).inner y u u ≤ L ^ 2 * (h s).inner y u u) →
       qW < metricScalarAt (h s) z →
       L * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) * Real.sqrt (max (2 * |C1|) C2)) <
@@ -93,7 +95,7 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_on_ball :
             ENNReal.ofReal (max (2 * |C1|) C2 / Real.sqrt (metricScalarAt (h s) z))) ∨
         IsCompact (connectedComponent z) := by
   obtain ⟨D, hD, hcore⟩ :=
-    Geometry.Neck.exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitness.{u}
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitness.{u}
   refine ⟨D, hD, ?_⟩
   intro H t R θ t₀ qs qW L hR eps C1 C2 hqs hL W h a ha f hf hinj hp hwit s hs hst₀ hreg z
     hcpt hlower hz hsmall
@@ -129,7 +131,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks :
     ∃ D : ℝ, 0 < D ∧ ∀ {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
       {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n} {τ c : ℕ → ℝ}
       {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
-      {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)},
+      {h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n)},
       (∀ k, 0 < τ k) → (∀ k, c k ≤ τ k) →
       (∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
         riemannianBallOf (scaleMetric (R n) (hR n)
@@ -143,7 +145,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks :
         ∃ (a : Icc (0 : ℝ) (Hs n).horizon) (hat : a ≤ ts n), (a : ℝ) = ts n - τ k / R n ∧
           ∃ f : (j : (Hs n).StageInterval ((Hs n).activeStage a) ((Hs n).activeStage (ts n))) →
               W k n → ((Hs n).stage j.val).Carrier,
-            ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+            ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
               (∀ j, Function.Injective (f j)) ∧
               (∀ (i : Fin (Hs n).eventCount) (hi : (Hs n).activeStage a ≤ i.castSucc)
                   (hl : i.succ ≤ (Hs n).activeStage (ts n)), ∀ x : W k n,
@@ -159,7 +161,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks :
                       (localPullMetric ((Hs n).stageMetric j.val ((ts n : ℝ) + s / R n)) (f j)
                         (hf j))) →
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-c k) 0, ∀ (x : W k n)
-        (u : TangentSpace ThreeModel x),
+        (u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (h k n 0).inner x u u ≤ Real.exp 2 * (h k n s).inner x u u) →
       ∀ {qs : ℕ → ℝ} {E : ℕ → Set ℝ} {eps C1 C2 C qW : ℝ}, 0 < eps → 1 ≤ C →
       max (2 * |C1|) C2 ≤ C → (∀ n, qs n ≤ R n * qW) →
@@ -169,11 +171,11 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks :
             (Dw / Real.sqrt (R n)),
         ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (ts n : ℝ) - Tw / R n ≤ v →
         (v : ℝ) < ts n → (Hs n).time ((Hs n).activeStage v) < v →
-        ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x,
           qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart eps) →
       (∀ n s, s ≤ 0 → s ∉ E n → (ts n : ℝ) + s / R n < ts n ∧
@@ -226,7 +228,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks :
         qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
           (fs ⟨(Hs n).activeStage v, (Hs n).activeStage_mono hav,
             (Hs n).activeStage_mono hvt⟩ z') →
-        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
+        ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) eps C1 C2
             (fs ⟨(Hs n).activeStage v, (Hs n).activeStage_mono hav,
               (Hs n).activeStage_mono hvt⟩ z'),
           Wt.capTubeHasNeckChart eps := by
@@ -262,7 +264,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks :
 variable {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n} {τ : ℕ → ℝ}
   {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
-  {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
+  {h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n)}
 
 theorem eventually_abs_derivWithin_scalar_le_of_survivor_map_blocks (hτ : ∀ k, 0 < τ k)
     (hWset : ∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
@@ -272,7 +274,7 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_map_blocks (hτ : ∀ k
       ∃ (a : Icc (0 : ℝ) (Hs n).horizon) (hat : a ≤ ts n), (a : ℝ) = ts n - τ k / R n ∧
         ∃ f : (j : (Hs n).StageInterval ((Hs n).activeStage a) ((Hs n).activeStage (ts n))) →
             W k n → ((Hs n).stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ j, Function.Injective (f j)) ∧
             (∀ (i : Fin (Hs n).eventCount) (hi : (Hs n).activeStage a ≤ i.castSucc)
                 (hl : i.succ ≤ (Hs n).activeStage (ts n)), ∀ x : W k n,
@@ -293,7 +295,7 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_map_blocks (hτ : ∀ k
           (Dw / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (ts n : ℝ) - Tw / R n ≤ v →
       (v : ℝ) < ts n → (Hs n).time ((Hs n).activeStage v) < v →
-      ∀ tr : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+      ∀ tr : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
         ((Hs n).activeStage_mono hvt) x,
         qst n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
           (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
@@ -340,7 +342,7 @@ theorem survivor_blocks_scalar_le_at_distance_of_survivor_maps
       ∃ (a : Icc (0 : ℝ) (Hs n).horizon) (hat : a ≤ ts n), (a : ℝ) = ts n - τ k / R n ∧
         ∃ f : (j : (Hs n).StageInterval ((Hs n).activeStage a) ((Hs n).activeStage (ts n))) →
             W k n → ((Hs n).stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+          ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
             (∀ j, Function.Injective (f j)) ∧
             (∀ (i : Fin (Hs n).eventCount) (hi : (Hs n).activeStage a ≤ i.castSucc)
                 (hl : i.succ ≤ (Hs n).activeStage (ts n)), ∀ x : W k n,
@@ -363,9 +365,9 @@ theorem survivor_blocks_scalar_le_at_distance_of_survivor_maps
       ∀ x₂ ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
           (Dw / Real.sqrt (R n)),
       ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (hvt : v ≤ ts n), (v : ℝ) = ts n + σ' / R n →
-      ∀ (tr₁ : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+      ∀ (tr₁ : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x₁)
-        (tr₂ : BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
+        (tr₂ : Surgery.Topology.BackwardPointTrace (Hs n) ((Hs n).activeStage v) ((Hs n).activeStage (ts n))
           ((Hs n).activeStage_mono hvt) x₂),
         metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr₁.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) ≤
@@ -440,6 +442,6 @@ theorem survivor_blocks_scalar_le_at_distance_of_survivor_maps
   rw [hscz x, inv_mul_le_iff₀ hR0]
   linarith
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

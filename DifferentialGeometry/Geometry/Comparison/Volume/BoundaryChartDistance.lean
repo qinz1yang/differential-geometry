@@ -17,7 +17,7 @@ open Manifold Set Bundle MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] {H : Type*}
@@ -25,8 +25,8 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M]
   [manifoldCharts : ChartedSpace H M] [manifoldSmooth : IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem boundaryChart_metricPathELength
     (g : SmoothRiemannianMetric I M) (G : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (p : M) (γ : ℝ → M) (a b : ℝ)
@@ -64,8 +64,8 @@ theorem boundaryChart_metricPathELength
   rw [hv] at hcalc
   exact (congrArg (fun B : E →L[ℝ] E →L[ℝ] ℝ => B v v) (hmetric t ht)).trans hcalc
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem boundaryChart_symm_metricPathELength
     (g : SmoothRiemannianMetric I M) (G : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (p : M) (γ : ℝ → E) (a b : ℝ)
@@ -92,7 +92,7 @@ theorem boundaryChart_symm_metricPathELength
   exact (boundaryChart_metric_inner_of_interior g p (htarget t ht) v v).symm.trans
     (congrArg (fun B : E →L[ℝ] E →L[ℝ] ℝ => B v v) (hmetric t ht).symm)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -104,7 +104,7 @@ open Manifold Set Bundle MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] {H : Type*}
@@ -114,8 +114,8 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 
 variable [ambientFinite : FiniteDimensional ℝ E] [manifoldT2 : T2Space M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_boundaryChart_edist_le
     (g : SmoothRiemannianMetric I M) (G : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (p : M) (U : TopologicalSpace.Opens E) (hpU : extChartAt I p p ∈ U)
@@ -193,4 +193,4 @@ theorem exists_boundaryChart_edist_le
   exact (hdist.trans_eq heq).trans
     (hlength.le.trans (add_le_add le_rfl hηε))
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

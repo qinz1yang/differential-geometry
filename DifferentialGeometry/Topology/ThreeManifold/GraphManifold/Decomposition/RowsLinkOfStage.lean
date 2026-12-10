@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
@@ -49,7 +49,7 @@ theorem stageSetU {k : ℕ} {ψ : X ≃ W.Carrier} {Q : SmoothSubmersion W k} {q
 
 section Edge
 
-variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
   {D : CutChoice A} {Rw : Rows W E} {q : X → Bs} {ι : A.edge.Base → Bs}
   {Hs : X → ℝ} {Vc Cc : Set Bs} {lvl : ℝ} {U : Set X}
 
@@ -193,7 +193,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
@@ -220,8 +220,8 @@ structure StageIdentData (X : Type v) (Bs : Type w) where
   cO : Set Bs
 
 abbrev assembleStagesC {W : CompactCarrier.{u}} (Zr : ZeroDomains W)
-    (Cu : CuspCores W (BoundaryTori.empty W)) (sl : SlimSubmersion W) (ed : EdgeHeightSubmersion W)
-    (ci : SmoothSubmersion W 2) : SmoothDecompositionGeometry W (BoundaryTori.empty W) where
+    (Cu : CuspCores W (Geometrization.GraphPresentation.BoundaryTori.empty W)) (sl : SlimSubmersion W) (ed : EdgeHeightSubmersion W)
+    (ci : SmoothSubmersion W 2) : SmoothDecompositionGeometry W (Geometrization.GraphPresentation.BoundaryTori.empty W) where
   zero := Zr
   cusp := Cu
   slim := sl
@@ -232,7 +232,7 @@ variable {X : Type v} [TopologicalSpace X] {Bs : Type w} [TopologicalSpace Bs]
   {W : CompactCarrier.{u}}
 
 structure StageGeometryKernelU (ψ : X ≃ W.Carrier) (Zr : ZeroDomains W)
-    (Cu : CuspCores W (BoundaryTori.empty W)) (d : StageIdentData X Bs) where
+    (Cu : CuspCores W (Geometrization.GraphPresentation.BoundaryTori.empty W)) (d : StageIdentData X Bs) where
   slim : SlimSubmersion W
   edge : EdgeHeightSubmersion W
   circle : SmoothSubmersion W 2
@@ -258,12 +258,12 @@ structure StageGeometryKernelU (ψ : X ≃ W.Carrier) (Zr : ZeroDomains W)
   comp_eq : ∀ c, ιslim '' c.1 = (comp c).1
 
 abbrev StageGeometryKernelU.A {ψ : X ≃ W.Carrier} {Zr : ZeroDomains W}
-    {Cu : CuspCores W (BoundaryTori.empty W)} {d : StageIdentData X Bs}
-    (P : StageGeometryKernelU ψ Zr Cu d) : SmoothDecompositionGeometry W (BoundaryTori.empty W) :=
+    {Cu : CuspCores W (Geometrization.GraphPresentation.BoundaryTori.empty W)} {d : StageIdentData X Bs}
+    (P : StageGeometryKernelU ψ Zr Cu d) : SmoothDecompositionGeometry W (Geometrization.GraphPresentation.BoundaryTori.empty W) :=
   assembleStagesC Zr Cu P.slim P.edge P.circle
 
 structure ExitsKernelU {ι : Type z} (ψ : X ≃ W.Carrier) (Zr : ZeroDomains W)
-    (Cu : CuspCores W (BoundaryTori.empty W)) (d : StageIdentData X Bs)
+    (Cu : CuspCores W (Geometrization.GraphPresentation.BoundaryTori.empty W)) (d : StageIdentData X Bs)
     (dom inner outer : ι → Set X) (uv : ι → X → ℝ) (Eset : Set X) where
   zero : ZeroLink ψ Zr dom inner outer uv
   stages : StageGeometryKernelU ψ Zr Cu d
@@ -271,11 +271,11 @@ structure ExitsKernelU {ι : Type z} (ψ : X ≃ W.Carrier) (Zr : ZeroDomains W)
   edgeSet_eq : Eset = d.U₂ ∩ (d.q1 ⁻¹' d.C₂ ∩ {p | d.hS p ≤ d.lvl})
 
 theorem ExitsKernelU.rows_tables {ι : Type z} {ψ : X ≃ W.Carrier} {Zr : ZeroDomains W}
-    {Cu : CuspCores W (BoundaryTori.empty W)} {d : StageIdentData X Bs}
+    {Cu : CuspCores W (Geometrization.GraphPresentation.BoundaryTori.empty W)} {d : StageIdentData X Bs}
     {dom inner outer : ι → Set X} {uv : ι → X → ℝ} {Eset : Set X}
     (E : ExitsKernelU ψ Zr Cu d dom inner outer uv Eset) (hCV : d.C₂ ⊆ d.eO)
     {M₃ : Set X} (hM3 : M₃ = d.q0 ⁻¹' d.C₁) :
-    ∃ Rw : Rows W (BoundaryTori.empty W),
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W),
       ZeroLink ψ Rw.zero dom inner outer uv ∧
       SlimLink ψ Rw.slim (fun c : Component d.D₃ => d.qs ⁻¹' c.1)
         (d.qs ⁻¹' d.D₃) ∧
@@ -305,7 +305,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -367,11 +367,11 @@ def actualComponentEquiv (ι : Y → Z) (hι : Topology.IsEmbedding ι) (S : Set
     Component S ≃ Component (ι '' S) where
   toFun c := ⟨ι '' c.1, by
     obtain ⟨x, hx, hc⟩ := c.2
-    exact ⟨ι x, mem_image_of_mem ι hx, by rw [hc]; exact DifferentialGeometry.Topology.IsEmbedding.image_connectedComponentIn hι hx⟩⟩
+    exact ⟨ι x, mem_image_of_mem ι hx, by rw [hc]; exact DifferentialGeometry.Connected.Topology.IsEmbedding.image_connectedComponentIn hι hx⟩⟩
   invFun c := ⟨ι ⁻¹' c.1, by
     obtain ⟨z, ⟨x, hx, rfl⟩, hc⟩ := c.2
     refine ⟨x, hx, ?_⟩
-    rw [hc, ← DifferentialGeometry.Topology.IsEmbedding.image_connectedComponentIn hι hx, preimage_image_eq _ hι.injective]⟩
+    rw [hc, ← DifferentialGeometry.Connected.Topology.IsEmbedding.image_connectedComponentIn hι hx, preimage_image_eq _ hι.injective]⟩
   left_inv c := Subtype.ext (preimage_image_eq _ hι.injective)
   right_inv c := by
     apply Subtype.ext

@@ -10,16 +10,16 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc C1 C2 t : ℝ} {x y : M}
   {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
@@ -32,11 +32,11 @@ theorem CanonicalWitness.exists_localNeck_of_product_chart
     (hy : y ∈ connectedComponent x) (hscalar : C2 * S.scalar t y < S.scalar t x)
     (hprod : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ V)
     (hcapture : W.domain.carrier ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4) (hsmall : 720 * eta < (C2⁻¹ * S.scalar t x) / 16)
     (hclose : ∀ z : V, ∀ a : ℕ, a ≤ 2 →
-      metricDerivNorm a (Diffeomorph.pullbackMetricCross ((S.metric t).restrictOpen V) Φ)
+      metricDerivNorm a (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((S.metric t).restrictOpen V) Φ)
         ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm z) ≤ eta) :
     ∃ neck : LocalNeck S D epsc x t W.domain.carrier,
@@ -77,11 +77,11 @@ theorem CanonicalWitness.scalar_derivWithin_pos_of_product_chart
     (hy : y ∈ connectedComponent x) (hscalar : C2 * S.scalar t y < S.scalar t x)
     (hprod : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ V)
     (hcapture : W.domain.carrier ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4) (hsmall : 720 * eta < (C2⁻¹ * S.scalar t x) / 16)
     (hclose : ∀ z : V, ∀ a : ℕ, a ≤ 2 →
-      metricDerivNorm a (Diffeomorph.pullbackMetricCross ((S.metric t).restrictOpen V) Φ)
+      metricDerivNorm a (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((S.metric t).restrictOpen V) Φ)
         ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((hprod.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm z) ≤ eta)
     (hregular : ∀ v ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) v ∈ D.regular) :
@@ -92,11 +92,11 @@ theorem CanonicalWitness.scalar_derivWithin_pos_of_product_chart
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 
 universe u
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

@@ -22,8 +22,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem of_isProperMap_of_mfderiv_bound
     (g : SmoothRiemannianMetric I M) {f : M → F}
     (hf : ContMDiff I 𝓘(ℝ, F) 1 f) (hp : IsProperMap f)

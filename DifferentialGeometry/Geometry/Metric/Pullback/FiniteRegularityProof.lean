@@ -244,13 +244,13 @@ theorem finitePullbackMetric_inner_eq_pullbackMetricCross_inner [T2Space M]
     {m : WithTop ℕ∞} (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (hmn : m ≤ ∞) (hms : m + 1 ≤ ∞) (x : M) (v w : TangentSpace I x) :
     (finitePullbackMetric g Φ hmn hms).inner x v w =
-      (Diffeomorph.pullbackMetricCross g Φ).inner x v w := by
-  rw [finitePullbackMetric_inner, Diffeomorph.pullbackMetricCross_inner]
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner x v w := by
+  rw [finitePullbackMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
 
 omit [FiniteDimensional ℝ F] in
 theorem finitePullbackMetric_eq_pullbackMetricCross [T2Space M]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (hms : (∞ : WithTop ℕ∞) + 1 ≤ ∞) :
-    finitePullbackMetric g Φ le_rfl hms = Diffeomorph.pullbackMetricCross g Φ :=
+    finitePullbackMetric g Φ le_rfl hms = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ :=
   SmoothRiemannianMetric.ext_inner fun x v w =>
     finitePullbackMetric_inner_eq_pullbackMetricCross_inner g Φ le_rfl hms x v w
 

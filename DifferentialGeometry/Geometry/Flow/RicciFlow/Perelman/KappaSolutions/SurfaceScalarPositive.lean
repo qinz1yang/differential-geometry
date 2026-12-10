@@ -12,10 +12,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 noncomputable section
 
 open _root_.Bundle Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -24,7 +24,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance surfaceScalarPositiveTopology : TopologicalSpace F.M := F.topology
 local instance surfaceScalarPositiveCharted : ChartedSpace H F.M := F.charted
@@ -43,9 +43,9 @@ theorem pointedSurface_rmNormSq_eq_scalar_sq (hdim : Module.finrank ℝ E = 2)
     (t : ℝ) (x : F.M) : F.rmNormSq (I := I) t x = F.S.scalar t x ^ 2 := by
   have h := metricRm_normSq_eq_scalar_sq_of_finrank_two (I := I)
     (F.S.metric t) hdim x
-  simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq,
-    SolutionFamily.family, SolutionFamily.rm04, metricRm04_apply,
-    SolutionFamily.scalar, SolutionFamily.scalar] using h
+  simpa only [PointedFlowData.rmNormSq, Noncollapsing.FlowMetricBall.rmNormSq,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using h
 
 omit [I.Boundaryless] in
 private theorem surfaceAncient_operator_nonnegative
@@ -56,7 +56,7 @@ private theorem surfaceAncient_operator_nonnegative
   intro n c v w
   have h := hF.nonnegativeCurvatureOperator t ht x n c v w
   simpa only [algebraicCurvatureOperatorQuadraticEval,
-    metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
+    metricAlgebraicCurvatureTensorAt, tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
     metricRm04_apply] using h
 
 omit [I.Boundaryless] in

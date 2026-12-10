@@ -11,7 +11,8 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
@@ -69,7 +70,7 @@ theorem regularizedExtendedAction_truncate_eq_regularizedCost (hle : first ≤ l
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x)
     (α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
-    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v₂ j.val))
     (hnode : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
       ∃ z : (H.event i).old,
@@ -119,7 +120,7 @@ theorem regularizedExtendedAction_truncate_eq_regularizedCost (hle : first ≤ l
 theorem HasHistoryLInitialVector.truncate (hv₁ : 0 < v₁) (hfk : first ≤ k)
     (hk : T - v₁ ^ 2 ∈ H.stageDomain k)
     {α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
-    {p : (H.stage last).Carrier} {Z : TangentSpace ThreeModel p}
+    {p : (H.stage last).Carrier} {Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p}
     (h : H.HasHistoryLInitialVector T α p Z) :
     H.HasHistoryLInitialVector T
       (fun j : H.StageInterval k last => α ⟨j.val, hfk.trans j.property.1, j.property.2⟩) p Z := by
@@ -153,10 +154,10 @@ private theorem absolutelyContinuous_truncate (hfk : first ≤ k) (hv₁ : 0 ≤
     (hupper : T - 0 ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v₂ ^ 2 ∈ H.stageDomain first) (hk : T - v₁ ^ 2 ∈ H.stageDomain k)
     {α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
-    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v₂ j.val))
     (j : H.StageInterval k last) :
-    Manifold.absolutelyContinuousOnInterval ThreeModel
+    Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (α ⟨j.val, hfk.trans j.property.1, j.property.2⟩)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v₁ j.val) := by
   apply Manifold.absolutelyContinuousOnInterval_mono (hα _)
@@ -170,7 +171,7 @@ theorem truncate_mem_regularMinimizerEndpoints (hle : first ≤ last) (hfk : fir
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x)
     (α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
-    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v₂ j.val))
     (hcross : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
       (H.event i).RegularCrossing
@@ -197,7 +198,7 @@ theorem isHistoryLGeodesicOn_truncate (hfk : first ≤ k) (hkl : k ≤ last) (hv
     (h12 : v₁ ≤ v₂) (hk : T - v₁ ^ 2 ∈ H.stageDomain k)
     {α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
     (hgeo : H.IsHistoryLGeodesicOn hle T v₂ α)
-    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v₂ j.val))
     (hmin : H.regularizedExtendedAction first last T B 0 v₂ α =
       H.regularizedCost first last hle T B 0 v₂ (α ⟨last, hle, le_rfl⟩ 0)
@@ -213,7 +214,7 @@ theorem isHistoryLGeodesicOn_truncate (hfk : first ≤ k) (hkl : k ≤ last) (hv
     (fun i hf hl => hgeo.2.1 i (hfk.trans hf) hl) h.1 h.2 hv₁
 
 theorem mem_historyMinDomain_of_le (hkl : k ≤ last) (hv₁ : 0 < v₁) (h12 : v₁ ≤ v₂)
-    (hk : T - v₁ ^ 2 ∈ H.stageDomain k) {Z : TangentSpace ThreeModel p}
+    (hk : T - v₁ ^ 2 ∈ H.stageDomain k) {Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p}
     (hZ : Z ∈ H.historyMinDomain hle T B v₂ p) : Z ∈ H.historyMinDomain hkl T B v₁ p := by
   obtain ⟨α, hgeo, hinit, hac, rfl, hmin, hfin⟩ := hZ
   obtain ⟨hupper, hlower⟩ := stage_time_membership_of_action_eq_cost hmin hfin
@@ -268,9 +269,9 @@ variable {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {T B v : �
 private theorem agree_at_of_lt (hv : 0 ≤ v)
     (hupper : T - 0 ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    (hαac : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hαac : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
-    (hβac : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (β j)
+    (hβac : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (β j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     {s : ℝ} (hA : ∀ (j : H.StageInterval first last) (r : ℝ),
       r ∈ Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) →
@@ -294,9 +295,9 @@ private theorem agree_at_of_lt (hv : 0 ≤ v)
 private theorem agree_at (hv : 0 ≤ v)
     (hupper : T - 0 ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    (hαac : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hαac : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
-    (hβac : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (β j)
+    (hβac : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (β j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     (hαcross : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
       (H.event i).RegularCrossing
@@ -356,9 +357,9 @@ variable
   (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
     -B ≤ metricScalarAt (H.stageMetric j t) x)
   (hα : H.IsHistoryLGeodesicOn hle T v α)
-  (hαac : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+  (hαac : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
     (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
-  (hβac : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (β j)
+  (hβac : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (β j)
     (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
   (hβcross : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
     (H.event i).RegularCrossing
@@ -455,9 +456,9 @@ private theorem backward_step (hv : 0 < v) {s : ℝ} (hs : s ∈ Ioo 0 v)
   have hs₀ : s₀ ∈ Ioo s b' := ⟨by linarith, by linarith⟩
   have hs₀' : s₀ ∈ Ioo a' b' := ⟨has.trans hs₀.1, hs₀.2⟩
   have hevq : γβ =ᶠ[𝓝 s₀] γα := eventually_of_mem (Ioo_mem_nhds hs₀.1 hs₀.2) hlift
-  have hvel : lVelocity (I := ThreeModel) γβ s₀ = lVelocity (I := ThreeModel) γα s₀ := by
-    unfold lVelocity
-    exact congrArg (fun L => L (1 : ℝ)) (hevq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel))
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) γβ s₀ = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) γα s₀ := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
+    exact congrArg (fun L => L (1 : ℝ)) (hevq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel))
   have hγα' : IsLRegularizedGeodesicOn W.S W.D T γα (Ioo a' b') := fun r hr =>
     hγα r ⟨haa.trans_lt hr.1, hr.2.trans_le hbb⟩
   have heq := lRegularizedSolution_eqOn W.S W.solution T isOpen_Ioo isPreconnected_Ioo hs₀'
@@ -519,11 +520,11 @@ section InitialVector
 
 variable {first last : Fin (H.eventCount + 1)} {T : ℝ}
   {α β : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
-  {p : (H.stage last).Carrier} {Z Z' : TangentSpace ThreeModel p}
+  {p : (H.stage last).Carrier} {Z Z' : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p}
 
 private theorem exists_mfderivWithin_eq (hle : first ≤ last) (hT : H.time last < T)
     (h : H.HasHistoryLInitialVector T α p Z) :
-    ∃ e > 0, ∀ e' ∈ Ioc 0 e, mfderivWithin 𝓘(ℝ, ℝ) ThreeModel (α ⟨last, hle, le_rfl⟩)
+    ∃ e > 0, ∀ e' ∈ Ioc 0 e, mfderivWithin 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α ⟨last, hle, le_rfl⟩)
       (Icc 0 e') 0 1 = (2 : ℝ) • Z := by
   obtain ⟨lo, hlo, W, x, Zx, ha, hx, hZ, -, heq⟩ := h
   have hb : 0 < W.b := ha ▸ W.lt
@@ -540,29 +541,29 @@ private theorem exists_mfderivWithin_eq (hle : first ≤ last) (hT : H.time last
     have := heq ⟨last, W.le, le_rfl⟩
     rw [hstart] at this
     exact this
-  have hcd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (lRegularizedCurve W.S W.D T x Zx) 0 := by
-    have hpair : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ∞
-        (fun r : ℝ => ((Zx, r) : ThreeSpace × ℝ)) 0 :=
+  have hcd : MDifferentiableAt 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (lRegularizedCurve W.S W.D T x Zx) 0 := by
+    have hpair : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).prod 𝓘(ℝ, ℝ)) ∞
+        (fun r : ℝ => ((Zx, r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace × ℝ)) 0 :=
       (contMDiff_const.prodMk contMDiff_id).contMDiffAt
     exact ((lRegularizedCurve_smoothAt W.S W.solution T x Zx hTreg).comp 0 hpair).mdifferentiableAt
       (by simp)
-  have hfd : MDifferentiableAt ThreeModel ThreeModel (W.f ⟨last, W.le, le_rfl⟩)
+  have hfd : MDifferentiableAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W.f ⟨last, W.le, le_rfl⟩)
       (lRegularizedCurve W.S W.D T x Zx 0) :=
     (W.localDiffeomorph _ _).mdifferentiableAt (by simp)
   refine ⟨_, hepos, fun e' he' => ?_⟩
   have hu : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) (Icc (0 : ℝ) e') 0 :=
     uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.2 (uniqueDiffOn_Icc he'.1 0 ⟨le_rfl, he'.1.le⟩)
   have hEq' := hEq.mono (Icc_subset_Icc le_rfl he'.2)
-  have key : mfderivWithin 𝓘(ℝ, ℝ) ThreeModel (α ⟨last, hle, le_rfl⟩) (Icc 0 e') 0 =
-      mfderivWithin 𝓘(ℝ, ℝ) ThreeModel
+  have key : mfderivWithin 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α ⟨last, hle, le_rfl⟩) (Icc 0 e') 0 =
+      mfderivWithin 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (W.f ⟨last, W.le, le_rfl⟩ ∘ lRegularizedCurve W.S W.D T x Zx) (Icc 0 e') 0 :=
     (mfderivWithin_congr hEq' (hEq' ⟨le_rfl, he'.1.le⟩)).symm
   rw [key, mfderivWithin_eq_mfderiv hu (hfd.comp 0 hcd), mfderiv_comp 0 hfd hcd]
-  change mfderiv ThreeModel ThreeModel (W.f ⟨last, W.le, le_rfl⟩)
+  change mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W.f ⟨last, W.le, le_rfl⟩)
     (lRegularizedCurve W.S W.D T x Zx 0)
-    (lVelocity (I := ThreeModel) (lRegularizedCurve W.S W.D T x Zx) 0) = _
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (lRegularizedCurve W.S W.D T x Zx) 0) = _
   rw [lRegularizedCurve_velocity_zero W.S W.solution T x Zx hTreg]
-  have key₂ : ∀ y : W.X, y = x → mfderiv ThreeModel ThreeModel (W.f ⟨last, W.le, le_rfl⟩) y
+  have key₂ : ∀ y : W.X, y = x → mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W.f ⟨last, W.le, le_rfl⟩) y
       ((2 : ℝ) • Zx) = (2 : ℝ) • Z := by
     rintro y rfl
     rw [map_smul, hZ]
@@ -576,12 +577,12 @@ theorem HasHistoryLInitialVector.eq_of_eqOn (hle : first ≤ last) (hT : H.time 
   obtain ⟨e₁, he₁, h₁⟩ := exists_mfderivWithin_eq hle hT hα
   obtain ⟨e₂, he₂, h₂⟩ := exists_mfderivWithin_eq hle hT hβ
   have he : 0 < min η (min e₁ e₂) := lt_min hη (lt_min he₁ he₂)
-  have hc := mfderivWithin_congr (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel)
+  have hc := mfderivWithin_congr (I := 𝓘(ℝ, ℝ)) (I' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (h.mono (Icc_subset_Icc le_rfl (min_le_left η (min e₁ e₂)))) (h ⟨le_rfl, hη.le⟩)
   have k₁ := h₁ _ ⟨he, (min_le_right _ _).trans (min_le_left _ _)⟩
   have k₂ := h₂ _ ⟨he, (min_le_right _ _).trans (min_le_right _ _)⟩
   rw [hc] at k₁
-  exact smul_right_injective ThreeSpace (two_ne_zero : (2 : ℝ) ≠ 0) (k₁.symm.trans k₂)
+  exact smul_right_injective DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (two_ne_zero : (2 : ℝ) ≠ 0) (k₁.symm.trans k₂)
 
 end InitialVector
 
@@ -647,7 +648,7 @@ theorem injOn_historyLExp_of_lt (hkl : k ≤ last)
       obtain rfl : j = ⟨k, hfk, hkl⟩ := Subtype.ext h
       rw [hγeq _ rfl, piecewise_eq_of_mem _ _ _ (mem_Iic.2 le_rfl)]
       exact hx.symm
-  have hγac : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (γ j)
+  have hγac : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (γ j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v₂ j.val) := by
     intro j
     rcases lt_trichotomy j.val k with h | h | h
@@ -752,4 +753,4 @@ theorem injOn_historyLExp_of_lt (hkl : k ≤ last)
 
 end Injective
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

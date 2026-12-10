@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set Filter DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology
@@ -21,15 +21,15 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem chainDiagonal_delta_zero {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g) :
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pBase C P g) :
     (chainDiagonal S).delta 0 = (S.state 0).parameters.delta 0 := by
   change (S.state (Nat.ceil (0 : ℝ) + 1)).parameters.delta 0 = (S.state 0).parameters.delta 0
   rw [Nat.ceil_zero]
   exact ((S.successor 0).parameters_past 0 (by norm_num [preparedSpatialHorizon])).1
 
 theorem chainDiagonal_delta_le_of_accuracy {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (δ₀ : ℝ) (hacc : ∀ n, S.accuracy n ≤ δ₀)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g) (δ₀ : ℝ) (hacc : ∀ n, S.accuracy n ≤ δ₀)
     (t : ℝ) (ht : 0 < t) : (chainDiagonal S).delta t ≤ δ₀ := by
   have hex : ∃ n : ℕ, t ≤ (3 : ℝ) ^ n :=
     ⟨Nat.ceil t, (Nat.le_ceil t).trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow (Nat.ceil t)).le⟩
@@ -39,10 +39,10 @@ theorem chainDiagonal_delta_le_of_accuracy {pBase : CutoffParameters}
     cases n with
     | zero => exact ht
     | succ n => exact lt_of_not_ge (hmin n (Nat.lt_succ_self n))
-  exact (PreparedSpatialChain.diagonal_delta_eq_accuracy_on_block S n t hlow hn).trans_le (hacc n)
+  exact (History.PreparedSpatialChain.diagonal_delta_eq_accuracy_on_block S n t hlow hn).trans_le (hacc n)
 
 theorem eventDelta_of_accuracy {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (S : History.PreparedSpatialChain pBase C P g)
     (δ₀ : ℝ) (hacc : ∀ n, S.accuracy n ≤ δ₀) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters)
     (hdelta : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t) :
@@ -56,9 +56,9 @@ theorem eventDelta_of_accuracy {pBase : CutoffParameters} {C : ClosedBirthConsta
   exact chainDiagonal_delta_le_of_accuracy S δ₀ hacc _ hpos
 
 theorem exists_prepared_chains_accuracy_le (δ₀ : ℝ) (hδ₀ : 0 < δ₀) :
-    ∃ (fixed : StaticCapScaffold) (C : ClosedBirthConstants),
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
-    ∃ (pBase : CutoffParameters) (S : PreparedSpatialChain pBase C P g),
+    ∃ (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (C : ClosedBirthConstants),
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ (pBase : CutoffParameters) (S : History.PreparedSpatialChain pBase C P g),
       pBase.fixed = fixed ∧ ModelConstraintsSupply pBase εProf.{u} ∧
       capWindowRadius + 1 ≤ pBase.modelRadius ∧ ∀ n, S.accuracy n ≤ δ₀ := by
   obtain ⟨fixed, C, hex⟩ := exists_prepared_spatial_chains_from_initial_pBase.{u}
@@ -70,8 +70,8 @@ theorem exists_prepared_chains_accuracy_le (δ₀ : ℝ) (hδ₀ : 0 < δ₀) :
   exact hle
 
 theorem exists_w1_params_eventDelta {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
     (δ₀ : ℝ) (hacc : ∀ n, S.accuracy n ≤ δ₀) :

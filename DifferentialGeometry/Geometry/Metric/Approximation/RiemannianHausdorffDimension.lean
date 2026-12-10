@@ -18,8 +18,8 @@ namespace DifferentialGeometry.Geometry.Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem dimH_univ_le_finrank_inducedMetricSpace {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -32,7 +32,7 @@ theorem dimH_univ_le_finrank_inducedMetricSpace {M : Type*} [TopologicalSpace M]
   let _ : MeasurableSpace M := borel M
   have _ : BorelSpace M := ⟨rfl⟩
   have h := normalizedHausdorffMeasure_eq_riemannianVolumeMeasure g hEnorm
-  have _ := DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+  have _ := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
     (I := I) g
   have hne : (normalizedHausdorffMeasure (Module.finrank ℝ E) : Measure M) univ ≠ ⊤ := by
     rw [h]

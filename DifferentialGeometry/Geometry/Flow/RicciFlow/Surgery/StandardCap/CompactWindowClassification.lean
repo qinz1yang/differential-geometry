@@ -16,41 +16,42 @@ public section
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
 theorem exists_eventually_poincareStandard_of_canonical_and_cap_windows_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, 0 < eps → eps ≤ eta →
-      ∀ (D r : ℝ), StandardCap.transitionEnd + eps⁻¹ + 1 < r →
-      r + eps⁻¹ + 1 ≤ D → 2 * StandardCap.transitionEnd + 2000 < r / 2 →
+      ∀ (D r : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + eps⁻¹ + 1 < r →
+      r + eps⁻¹ + 1 ≤ D → 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + 2000 < r / 2 →
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
       ∀ (J : Type v) [Finite J]
         (M : ℕ → ConnectedClosedOrientedManifold.{u} 3)
-        (T : ℕ → RealTimeInterval)
-        (S : ∀ n, SolutionFamily (I := Manifold.ThreeSpaceModel) (M := (M n).Carrier))
+        (T : ℕ → Analysis.TimeInterval.RealTimeInterval)
+        (S : ∀ n, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := (M n).Carrier))
         (time : ℕ → ℝ) (C1 C2 : ℝ)
-        (g : ℕ → J → SmoothRiemannianMetric Manifold.ThreeSpaceModel (standardCapWindow D))
+        (g : ℕ → J → SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D))
         (q : ℕ → J → ℝ) (hq : ∀ n j, 0 < q n j)
-        (Phi : ∀ n, J → standardCapWindow D → (M n).Carrier),
-      (∀ j, MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ r+eps⁻¹} N
-        (fun n => g n j) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
-        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))) →
-      (∀ n j, IsLocalDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ∞ (Phi n j)) →
+        (Phi : ∀ n, J → DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D → (M n).Carrier),
+      (∀ j, MetricCPConvergenceOn {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D | ‖y.val‖ ≤ r+eps⁻¹} N
+        (fun n => g n j) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D))
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D))) →
+      (∀ n j, IsLocalDiffeomorph ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel ∞ (Phi n j)) →
       (∀ n j, Injective (Phi n j)) →
-      (∀ n j (y : standardCapWindow D) (v w : TangentSpace Manifold.ThreeSpaceModel y),
+      (∀ n j (y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) (v w : TangentSpace ThreeManifold.CapCore.ThreeSpaceModel y),
         (g n j).inner y v w =
           (scaleMetric (q n j) (hq n j) ((S n).metric (time n))).inner (Phi n j y)
-            (mfderiv Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel (Phi n j) y v) (mfderiv Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel (Phi n j) y w)) →
+            (mfderiv ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel (Phi n j) y v) (mfderiv ThreeManifold.CapCore.ThreeSpaceModel ThreeManifold.CapCore.ThreeSpaceModel (Phi n j) y w)) →
       (∀ᶠ n in atTop, ∀ x : (M n).Carrier,
         ¬ Nonempty (Geometry.Neck.SpatialNeck ((S n).metric (time n)) eps x) →
         (∃ W : CanonicalWitness (S n) (T n) eps C1 C2 x (time n), W.capTubeHasNeckChart eps) ∨
-          ∃ (j : J) (y : standardCapWindow D), ‖y.val‖ ≤ StandardCap.transitionEnd ∧
+          ∃ (j : J) (y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D), ‖y.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
             Phi n j y = x) →
       ∀ᶠ n in atTop, isPoincareStandard (M n).Carrier := by
   obtain ⟨eta, heta, hclass⟩ := Geometry.Neck.exists_compact_spatial_poincareStandard_tolerance.{u}
@@ -80,4 +81,4 @@ theorem exists_eventually_poincareStandard_of_canonical_and_cap_windows_toleranc
     · simpa only [hpoint] using hR
     · simpa only [hpoint] using hball
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

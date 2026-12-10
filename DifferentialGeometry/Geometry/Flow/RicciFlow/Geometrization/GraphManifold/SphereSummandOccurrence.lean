@@ -13,19 +13,19 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold
 
 theorem rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence
-    (hS : GraphPrimeStructure.{u}) (hO : NonsphereFactorOccurrence.{u})
-    (G₀ : RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}))
+    (hS : GraphManifold.GraphPrimeStructure.{u}) (hO : GraphManifold.NonsphereFactorOccurrence.{u})
+    (G₀ : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier standardThreeSphereLift.{u}))
     {M P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
     (hP : DifferentialGeometry.Topology.ThreeManifold.IsPrime P) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier P)) := by
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier P)) := by
   by_cases hsph :
       Nonempty (P.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier)
   · obtain ⟨f⟩ := hsph
-    exact nonempty_rawGraphPresentation_of_carrierDiffeomorph G₀ f.symm
+    exact Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph G₀ f.symm
   obtain ⟨L, hL, ⟨eL⟩⟩ := hS M G
   obtain ⟨L', hL', ⟨fL⟩⟩ := exists_nonsphere_finiteConnectedSum L
   obtain ⟨F⟩ := finiteConnectedSum_perm (List.getElem_cons_eraseIdx_perm S.index.isLt)
@@ -35,7 +35,7 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence
     (finiteConnectedSum (S.factors.get S.index :: R)).toClosedOrientedManifold
     M.toClosedOrientedManifold at e₀
   rw [S.factor_eq] at e₀
-  obtain ⟨D⟩ := exists_primeDecomposition (finiteConnectedSum R)
+  obtain ⟨D⟩ := PrimeDecomposition.exists_primeDecomposition (finiteConnectedSum R)
   obtain ⟨K, hK, ⟨fK⟩⟩ := exists_nonsphere_finiteConnectedSum D.factors
   obtain ⟨a⟩ : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (finiteConnectedSum (P :: K)).toClosedOrientedManifold
@@ -58,6 +58,6 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence
     (fun Q hQ => ⟨(hL Q (hL' Q hQ).1).1, (hL' Q hQ).2⟩) hK' (fL.trans eL)
     (a.trans (c.trans (b.symm.trans e₀))) P (List.mem_cons_self ..)
   obtain ⟨GQ⟩ := (hL Q (hL' Q hQ).1).2
-  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph GQ g
+  exact Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph GQ g
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold

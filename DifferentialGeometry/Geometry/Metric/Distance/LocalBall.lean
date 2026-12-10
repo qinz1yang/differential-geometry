@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
     IsClosed (riemannianClosedBallOf g p r) :=
-  isClosed_le (Riemannian.continuous_riemannianEDist g p) continuous_const
+  isClosed_le (Comparison.Distance.continuous_riemannianEDist g p) continuous_const
 
 theorem riemannianBallOf_subset_interior_riemannianClosedBallOf
     (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
@@ -28,7 +28,7 @@ theorem riemannianBallOf_subset_interior_riemannianClosedBallOf
   · intro q hq
     change riemannianEDistOf g p q < ENNReal.ofReal r at hq
     exact hq.le
-  · exact isOpen_lt (Riemannian.continuous_riemannianEDist g p) continuous_const
+  · exact isOpen_lt (Comparison.Distance.continuous_riemannianEDist g p) continuous_const
 
 theorem mem_interior_riemannianClosedBallOf (g : SmoothRiemannianMetric I M) (p : M)
     {r : ℝ} (hr : 0 < r) : p ∈ interior (riemannianClosedBallOf g p r) := by
@@ -49,8 +49,8 @@ theorem riemannianEDistOf_eq_of_mem_frontier_riemannianClosedBallOf
   intro hlt
   exact hq.2 (riemannianBallOf_subset_interior_riemannianClosedBallOf g p r hlt)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_riemannianClosedBallOf_subset_of_mem_nhds
     (g : SmoothRiemannianMetric I M) (p : M) {U : Set M} (hU : U ∈ 𝓝 p) :
     ∃ r : ℝ, 0 < r ∧ riemannianClosedBallOf g p r ⊆ U := by

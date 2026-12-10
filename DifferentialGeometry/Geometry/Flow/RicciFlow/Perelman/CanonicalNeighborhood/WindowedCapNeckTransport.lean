@@ -17,9 +17,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -28,28 +27,28 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.canonicalAlternative_cap_of_transported_necks
     {delta kappa epsm eps C rho : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S D x t)
-    {U : Set W.model.M} (L : LocalCap W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) epsm W.model.basepoint 0 U)
+    {U : Set W.model.M} (L : LocalCap W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) epsm W.model.basepoint 0 U)
     (hdelta : delta ≤ 1 / 4) (hrho : 0 ≤ rho) (hbuffer : 8 * rho ≤ modelRadius delta)
     (houter : U ⊆ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho)
     (heps : epsm ≤ eps) (hsmall : eps < 1 / 11)
     (necks : ∀ i, StrongNeck S D eps (W.embedding (L.chain.centers i)) t)
     (hmap : ∀ i, (necks i).map = (L.chain.necks i).map.trans W.embedding)
     (hfar : ∀ y ∈ L.tube,
-      20000 ≤ Geometry.Metric.metricDistance (W.model.S.metric 0) W.model.basepoint y) :
+      20000 ≤ DifferentialGeometry.Geometry.Neck.metricDistance (W.model.S.metric 0) W.model.basepoint y) :
     Nonempty (CanonicalAlternative S D eps C x t (W.embedding '' U)) := by
   have hsource : U ⊆ W.embedding.source :=
     houter.trans ((riemannianClosedBallOf_mono _ _
       (by linarith : rho ≤ modelRadius delta + 1)).trans W.buffered_ball)
   have htube : L.tube ⊆ U := subset_union_right.trans L.union_eq.ge
   have hdeep : ∀ y ∈ W.embedding '' L.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y :=
+      10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x y :=
     W.metricDistance_ge_on_image hdelta hrho hbuffer (htube.trans houter) (by
       intro y hy
       norm_num
@@ -68,9 +67,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -78,23 +76,23 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem LocalCap.exists_windowed_transport_tolerance
-    {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
+    {P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval}
     [PreconnectedSpace P.M] {alpha : ℝ} {U : Set P.M}
-    (L : LocalCap P.S ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) P.basepoint 0 U)
+    (L : LocalCap P.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) P.basepoint 0 U)
     (ha : 0 < alpha) (hsmall : alpha < 1 / 32)
     (hfar : ∀ y ∈ L.tube,
-      20000 ≤ Geometry.Metric.metricDistance (P.S.metric 0) P.basepoint y) :
+      20000 ≤ DifferentialGeometry.Geometry.Neck.metricDistance (P.S.metric 0) P.basepoint y) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (delta kappa C : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta₀ →
         IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         ∀ hmodel : W.model = P,
           Nonempty (CanonicalAlternative S D (2 * alpha) C x t
             (W.embedding '' (hmodel.symm ▸ U))) := by
-  let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional Topology.Manifold.ThreeSpaceModel
+  let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel
   let _ : RegularSpace P.M := inferInstance
   let _ : PseudoMetricSpace P.M := (P.S.metric 0).toPseudoMetricSpace
   have htube : IsCompact L.tube := by

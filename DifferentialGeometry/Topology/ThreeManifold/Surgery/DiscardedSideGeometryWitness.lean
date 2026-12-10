@@ -44,7 +44,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
@@ -52,9 +52,9 @@ open DifferentialGeometry.Topology
 
 theorem nonempty_connectedComponents_sphereStage :
     Nonempty (ConnectedComponents sphereThreeStage.toClosedOrientedManifold.Carrier) :=
-  ⟨ConnectedComponents.mk (⟨EuclideanSpace.single 0 1, by simp⟩ : Sphere 3)⟩
+  ⟨ConnectedComponents.mk (⟨EuclideanSpace.single 0 1, by simp⟩ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 3)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 namespace DifferentialGeometry.Topology
 

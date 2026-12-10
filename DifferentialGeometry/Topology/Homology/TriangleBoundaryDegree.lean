@@ -9,7 +9,7 @@ import all DifferentialGeometry.Topology.Homology.TetrahedronBoundary
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
 universe u
 
@@ -45,4 +45,4 @@ theorem puncturedPlaneDiagonalDegree_standardTriangleBoundaryClass :
     (triangleOverlapVertex 0) (triangleOverlapVertex 1) triangleEdgeBoundaryChain_inclusion]
   simp [puncturedPlaneRayOverlapSign_apply, triangleOverlapVertex, standardTriangleVertex]
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

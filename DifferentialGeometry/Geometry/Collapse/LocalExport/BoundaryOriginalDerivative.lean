@@ -20,6 +20,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.FiniteSet
 public import DifferentialGeometry.Topology.Support.Invariant
 
+open DifferentialGeometry.Analysis.Calculus.Cutoff
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -28,8 +30,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Analysis.Calculus.Cutoff DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
@@ -38,8 +40,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 
 def boundaryDerivBound : ℝ :=
@@ -64,19 +66,19 @@ theorem norm_planeBlockEmbed_sq_le (z : ℝ × ℝ) :
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 theorem norm_mvfderiv_boundaryAugmentedMap_le {n : WithTop ℕ∞} (hn : n ≠ 0)
-    {Fint : M → BlockSpace (fun _ : ι => ℝ²)} {Bk : κ → M → ℝ × ℝ} {x : M}
-    (hF : ContMDiffAt I 𝓘(ℝ, BlockSpace (fun _ : ι => ℝ²)) n Fint x)
+    {Fint : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)} {Bk : κ → M → ℝ × ℝ} {x : M}
+    (hF : ContMDiffAt I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) n Fint x)
     (hB : ∀ b, ContMDiffAt I 𝓘(ℝ, ℝ × ℝ) n (Bk b) x) (v : TangentSpace I x) {a c : ℝ}
     (ha : ‖mvfderiv I Fint x v‖ ≤ a) (hc : ∑ b, ‖mvfderiv I (Bk b) x v‖ ≤ c) :
     ‖mvfderiv I (boundaryAugmentedMap Fint Bk) x v‖ ≤ a + 3 / 2 * c := by
-  have hFd : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : ι => ℝ²)) Fint x :=
+  have hFd : MDifferentiableAt I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) Fint x :=
     hF.mdifferentiableAt hn
   have hBd : ∀ b, MDifferentiableAt I 𝓘(ℝ, ℝ × ℝ) (Bk b) x := fun b =>
     (hB b).mdifferentiableAt hn
-  have hAug : ContMDiffAt I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²)) n
+  have hAug : ContMDiffAt I 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) n
       (boundaryAugmentedMap Fint Bk) x := by
     have hFpi := ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι => WithLp 2 (ℝ² × ℝ) :
-      BlockSpace (fun _ : ι => ℝ²) →L[ℝ] ∀ _ : ι, WithLp 2 (ℝ² × ℝ))).contMDiff.contMDiffAt.comp
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] ∀ _ : ι, WithLp 2 (ℝ² × ℝ))).contMDiff.contMDiffAt.comp
         x hF
     have hpi : ContMDiffAt I 𝓘(ℝ, ∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) n
         (fun p => Sum.elim (fun i => Fint p i) (fun b => planeBlockEmbed (Bk b p))) x := by
@@ -85,7 +87,7 @@ theorem norm_mvfderiv_boundaryAugmentedMap_le {n : WithTop ℕ∞} (hn : n ≠ 0
       · exact contMDiffAt_pi_module_iff.1 hFpi i
       · exact planeBlockEmbed.contMDiff.contMDiffAt.comp x (hB b)
     exact ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι ⊕ κ => WithLp 2 (ℝ² × ℝ)).symm :
-      (∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) →L[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)).contMDiff.contMDiffAt.comp
+      (∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)).contMDiff.contMDiffAt.comp
         x hpi
   have hAd := hAug.mdifferentiableAt hn
   have hinl : ∀ i, mvfderiv I (boundaryAugmentedMap Fint Bk) x v (Sum.inl i) =
@@ -125,7 +127,7 @@ end Generic
 
 section Transport
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
 
@@ -606,7 +608,7 @@ theorem edgeMarker_block_derivative_bound
   have hρd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ρ x :=
     (L.contMDiff_scale x).mdifferentiableAt (by simp)
   have hρv : |mvfderiv 𝓘(ℝ, E3) ρ x v| ≤ Λ * ν :=
-    Geodesic.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric hΛ L.lipschitz_scale
+    DifferentialGeometry.Geometry.Metric.Splitting.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric hΛ L.lipschitz_scale
       hρd v
   have hcut_d : ∀ i : L.edgeB.finite_centres.toFinset,
       MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (L.edgeB.cutoff i) x := fun i =>
@@ -942,15 +944,15 @@ theorem norm_mvfderiv_globalBlockMap_le_of_localChartAtlas
   have hmargin : ∀ j ∈ L.edgeB.centres,
       tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j) := fun _ hj =>
     (L.tsupport_edgeB_cutoff_subset hΛ hΔ0 hμ hτ hΔΛ hj).2.2
-  have hF : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²))
-      (blockMap (blockRadius L Z) (blockCutoff L Z) (blockCoord L Z)) x :=
+  have hF : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²))
+      (DifferentialGeometry.Geometry.Metric.blockMap (blockRadius L Z) (blockCutoff L Z) (blockCoord L Z)) x :=
     (contMDiff_cgpGlobalMap_family L Z hΛ hΔ0 hμ hτ hΔΛ (by linarith) x).mdifferentiableAt
       (by simp)
   have hN0 : (0 : ℝ) ≤ supportCountBound := Nat.cast_nonneg _
   have hρE : scaleBlockTag L Z ≠ edgeMarkerBlockTag L Z := by simp
   have hscale := global_scaleBlock_budget L Z hΛ x v
   have hEblock : x ∈ tsupport (blockCutoff L Z (edgeMarkerBlockTag L Z)) →
-      ‖mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (blockRadius L Z) (blockCutoff L Z)
+      ‖mvfderiv 𝓘(ℝ, E3) (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius L Z) (blockCutoff L Z)
         (blockCoord L Z) y (edgeMarkerBlockTag L Z)) x v‖ ≤
         500 * ((supportCountBound : ℝ) + 1) * cgpProfileBound ^ 2 *
           Real.sqrt (g.inner x v v) := by
@@ -962,7 +964,7 @@ theorem norm_mvfderiv_globalBlockMap_le_of_localChartAtlas
     gcongr
   have hblock : ∀ i, i ≠ scaleBlockTag L Z → i ≠ edgeMarkerBlockTag L Z →
       x ∈ tsupport (blockCutoff L Z i) →
-      ‖mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (blockRadius L Z) (blockCutoff L Z)
+      ‖mvfderiv 𝓘(ℝ, E3) (fun y => DifferentialGeometry.Geometry.Metric.blockMap (blockRadius L Z) (blockCutoff L Z)
         (blockCoord L Z) y i) x v‖ ≤
         (2 + 80 * cgpProfileBound) * Real.sqrt (g.inner x v v) := fun i h1 h2 hx =>
     global_remainingBlock_budget L Z hΔ hσs hσc hγc hεr (by linarith) hmargin i h1 h2
@@ -979,7 +981,7 @@ theorem norm_mvfderiv_globalBlockMap_le_of_localChartAtlas
 
 end BFRZ
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 namespace BoundarySupplyCore
 
@@ -1010,7 +1012,7 @@ theorem norm_mvfderiv_interiorMapOn_le (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : 
 
 end BoundarySupplyCore
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 namespace BoundarySupplyCore
 
@@ -1134,7 +1136,7 @@ theorem norm_mvfderiv_interiorMapW_le_of_lt_four (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) {p : W.Carrier}
     (hp : distanceToBoundary W g p < ENNReal.ofReal 4) (v : TangentSpace W.model p) :
     ‖mvfderiv W.model S.interiorMapW p v‖ ≤ Λ * Real.sqrt (g.inner p v v) := by
-  have hF : MDifferentiableAt W.model 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²))
+  have hF : MDifferentiableAt W.model 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
       S.interiorMapW p :=
     (S.contMDiff_interiorMapW hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he p).mdifferentiableAt (by simp)
   have hcomp : ∀ t, mvfderiv W.model S.interiorMapW p v t =
@@ -1195,13 +1197,13 @@ theorem norm_mvfderiv_interiorMapW_le_of_four_le (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     rw [← SetLike.mem_coe, DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
     exact hint
   obtain ⟨x, rfl⟩ : ∃ x : W.pieceInterior ⊤, x.val = p := ⟨⟨p, hmem⟩, rfl⟩
-  obtain ⟨u, rfl⟩ := ((isLocalDiffeomorph_pieceInterior_val W ⊤).mfderivToContinuousLinearEquiv
+  obtain ⟨u, rfl⟩ := ((Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).mfderivToContinuousLinearEquiv
     (by simp) x).surjective v
-  have hcoe : ((isLocalDiffeomorph_pieceInterior_val W ⊤).mfderivToContinuousLinearEquiv
+  have hcoe : ((Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).mfderivToContinuousLinearEquiv
       (by simp) x) u = mfderiv 𝓘(ℝ, E3) W.model Subtype.val x u := rfl
   rw [hcoe]
   have heq : ∀ y : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g y →
-      S.completion.metric.inner y = (pieceInteriorMetric W g ⊤).inner y := fun y hy =>
+      S.completion.metric.inner y = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner y := fun y hy =>
     S.completion.inner_eq_on_agree y (S.completion.far_subset_agree hy)
   have hF0 := S.contMDiff_interiorMapW hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
   have hF := (hF0 x.val).mdifferentiableAt (by simp)

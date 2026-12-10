@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.StrongBackwardIdentification
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.SmallTime
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 @[expose] public section
 
 section
@@ -18,7 +20,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -30,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 private theorem norm_homModeCoeff_sq_eq
-    (u₀ : TensorHs g r s (a + 2)) (i : TensorEigenIdx g r s) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx g r s) :
     ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 =
       ∫ t in Icc (0 : ℝ) T, Real.exp (-(2 * i.lambda) * t) * (u₀.coeff i) ^ 2 := by
   rw [TimeSobolev.norm_sq_eq_integral]
@@ -47,7 +49,7 @@ private theorem norm_homModeCoeff_sq_eq
   ring
 
 private theorem lambda_mul_norm_homModeCoeff_sq_le (hT : 0 ≤ T)
-    (u₀ : TensorHs g r s (a + 2)) (i : TensorEigenIdx g r s) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx g r s) :
     i.lambda * ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
       (1 / 2 : ℝ) * (u₀.coeff i) ^ 2 := by
   rw [norm_homModeCoeff_sq_eq, ← MeasureTheory.integral_const_mul]
@@ -67,65 +69,65 @@ private theorem lambda_mul_norm_homModeCoeff_sq_le (hT : 0 ≤ T)
   nlinarith
 
 private theorem weighted_homModeCoeff_succ_le (hT : 0 ≤ T)
-    (u₀ : TensorHs g r s (a + 2)) (i : TensorEigenIdx g r s) :
-    tensorSobolevWeight i ((a + 2) + 1) *
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx g r s) :
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight i ((a + 2) + 1) *
         ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
-      (T + 1 / 2) * (tensorSobolevWeight i (a + 2) * (u₀.coeff i) ^ 2) := by
+      (T + 1 / 2) * (Spectral.Tensor.SobolevScale.tensorSobolevWeight i (a + 2) * (u₀.coeff i) ^ 2) := by
   have htime := norm_homModeCoeff_sq_le hT u₀ i
   have heigen := lambda_mul_norm_homModeCoeff_sq_le hT u₀ i
   have hmode : (1 + i.lambda) * ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
       (T + 1 / 2) * (u₀.coeff i) ^ 2 := by nlinarith
   calc
-    tensorSobolevWeight i ((a + 2) + 1) *
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight i ((a + 2) + 1) *
         ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 =
-      tensorSobolevWeight i (a + 2) *
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight i (a + 2) *
         ((1 + i.lambda) * ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2) := by
       rw [tensorSobolevWeight_add_one]
       ring
-    _ ≤ tensorSobolevWeight i (a + 2) * ((T + 1 / 2) * (u₀.coeff i) ^ 2) :=
-      mul_le_mul_of_nonneg_left hmode (tensorSobolevWeight_nonneg i (a + 2))
+    _ ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight i (a + 2) * ((T + 1 / 2) * (u₀.coeff i) ^ 2) :=
+      mul_le_mul_of_nonneg_left hmode (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg i (a + 2))
     _ = _ := by ring
 
 private theorem summable_homModeCoeff_succ (hT : 0 ≤ T)
-    (u₀ : TensorHs g r s (a + 2)) :
-    Summable (fun i => tensorSobolevWeight i ((a + 2) + 1) *
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) :
+    Summable (fun i => Spectral.Tensor.SobolevScale.tensorSobolevWeight i ((a + 2) + 1) *
       ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2) := by
   refine Summable.of_nonneg_of_le
-    (fun i => mul_nonneg (tensorSobolevWeight_nonneg i _) (sq_nonneg _))
+    (fun i => mul_nonneg (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg i _) (sq_nonneg _))
     (weighted_homModeCoeff_succ_le hT u₀) (u₀.weighted_summable.mul_left (T + 1 / 2))
 
-def homogeneousInitial (u₀ : TensorHs g r s (a + 1)) :
-    TensorHs g r s ((a - 1) + 2) :=
+def homogeneousInitial (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
+    Spectral.Tensor.SobolevScale.TensorHs g r s ((a - 1) + 2) :=
   tensorHsInclusion (g := g) (r := r) (s := s) (by linarith) u₀
 
-def heatEvolutionField (a T : ℝ) (u₀ : TensorHs g r s (a + 1)) :
-    timeL2 (TensorHs g r s (a + 2)) T :=
+def heatEvolutionField (a T : ℝ) (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) T :=
   timeL2OfModes (σ := a + 2)
     (homModeCoeff (a := a - 1) (T := T) (homogeneousInitial u₀))
 
 private theorem heatEvolutionField_timeModeCoeff (hT : 0 ≤ T)
-    (u₀ : TensorHs g r s (a + 1)) (i : TensorEigenIdx g r s) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx g r s) :
     timeModeCoeff (heatEvolutionField a T u₀) i =
       homModeCoeff (a := a - 1) (T := T) (homogeneousInitial u₀) i := by
   apply timeL2OfModes_timeModeCoeff
   have h := summable_homModeCoeff_succ hT (homogeneousInitial u₀)
   simpa only [show ((a - 1) + 2) + 1 = a + 2 by ring] using h
 
-def heatEvolution (a T : ℝ) (u₀ : TensorHs g r s (a + 1)) :
-    timeH1 (TensorHs g r s a) T :=
+def heatEvolution (a T : ℝ) (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
+    timeH1 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T :=
   timeH1.mk (tensorHsInclusion (g := g) (r := r) (s := s) (show a ≤ a + 1 by linarith) u₀)
     (timeScaleLaplacian a (heatEvolutionField a T u₀))
 
-theorem heatEvolution_trace0 (u₀ : TensorHs g r s (a + 1)) :
+theorem heatEvolution_trace0 (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
     timeH1.trace0 _ T (heatEvolution a T u₀) =
       tensorHsInclusion (g := g) (r := r) (s := s) (show a ≤ a + 1 by linarith) u₀ := rfl
 
-theorem heatEvolution_timeDeriv (u₀ : TensorHs g r s (a + 1)) :
+theorem heatEvolution_timeDeriv (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
     timeH1.timeDeriv _ T (heatEvolution a T u₀) =
       timeScaleLaplacian a (heatEvolutionField a T u₀) := rfl
 
 private theorem heatEvolution_deriv_coeff_ae (hT : 0 ≤ T)
-    (u₀ : TensorHs g r s (a + 1)) (i : TensorEigenIdx g r s) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx g r s) :
     (fun t => ((heatEvolution a T u₀).deriv t).coeff i) =ᵐ[timeMeasure T]
       (homDerivModeCoeff (a := a - 1) (T := T) (homogeneousInitial u₀) i) := by
   have hm : timeModeCoeff (heatEvolution a T u₀).deriv i =
@@ -137,7 +139,7 @@ private theorem heatEvolution_deriv_coeff_ae (hT : 0 ≤ T)
     (Filter.Eventually.of_forall fun t => congrArg (fun f : timeL2 ℝ T => f t) hm)
 
 private theorem heatEvolution_coeff_ae (hT : 0 ≤ T)
-    (u₀ : TensorHs g r s (a + 1)) (i : TensorEigenIdx g r s) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx g r s) :
     (fun t => (heatEvolutionField a T u₀ t).coeff i) =ᵐ[timeMeasure T]
       fun t => ((heatEvolution a T u₀).toFun t).coeff i := by
   have hmode := timeModeCoeff_coeFn (heatEvolutionField a T u₀) i
@@ -170,10 +172,10 @@ private theorem heatEvolution_coeff_ae (hT : 0 ≤ T)
 
 theorem heatEvolutionField_toTimeL2 (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
     timeL2Inclusion (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)
       (heatEvolutionField a T u₀) = timeH1.toTimeL2 _ T (heatEvolution a T u₀) := by
-  have : Countable (TensorEigenIdx g r s) := countable_tensorEigenIdx hc
+  have : Countable (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx g r s) := countable_tensorEigenIdx hc
   apply Lp.ext
   have hall := (ae_all_iff.mpr fun i => heatEvolution_coeff_ae hT u₀ i)
   have hinc := (tensorHsInclusion (g := g) (r := r) (s := s)
@@ -185,14 +187,14 @@ theorem heatEvolutionField_toTimeL2 (hT : 0 ≤ T)
     _ = tensorHsInclusion (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)
         (heatEvolutionField a T u₀ t) := hi
     _ = (heatEvolution a T u₀).toFun t := by
-      apply TensorHs.ext
+      apply Spectral.Tensor.SobolevScale.TensorHs.ext
       funext i
       exact ht i
     _ = _ := hr.symm
 
 theorem heatEvolutionField_inclusion (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 2)) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) :
     heatEvolutionField a T
         (tensorHsInclusion (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith) u₀) =
       maximalRegularityHomogeneousSolutionField a T u₀ := by
@@ -204,12 +206,12 @@ theorem heatEvolutionField_inclusion (hT : 0 ≤ T)
 
 theorem heatEvolution_inclusion (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 2)) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) :
     heatEvolution a T
         (tensorHsInclusion (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith) u₀) =
       maximalRegularityHomogeneous a T u₀ := by
   apply timeH1.ext
-  · apply TensorHs.ext
+  · apply Spectral.Tensor.SobolevScale.TensorHs.ext
     rfl
   · change timeScaleLaplacian a (heatEvolutionField a T _) =
       maximalRegularityHomogeneousDerivField a T u₀
@@ -217,17 +219,17 @@ theorem heatEvolution_inclusion (hT : 0 ≤ T)
     exact (maximalRegularityHomogeneousDerivField_eq_scaleLaplacian hT hc u₀).symm
 
 def heatDuhamelEvolutionField (a : ℝ) {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs g r s (a + 1)) (F : timeL2 (TensorHs g r s a) T) :
-    timeL2 (TensorHs g r s (a + 2)) T :=
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T) :
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) T :=
   heatEvolutionField a T u₀ + maximalRegularitySolutionField a hT.le F
 
 def heatDuhamelEvolution (a : ℝ) {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs g r s (a + 1)) (F : timeL2 (TensorHs g r s a) T) :
-    timeH1 (TensorHs g r s a) T :=
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T) :
+    timeH1 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T :=
   heatEvolution a T u₀ + maximalRegularityOp a hT F
 
 theorem heatDuhamelEvolution_trace0 (hT : 0 < T)
-    (u₀ : TensorHs g r s (a + 1)) (F : timeL2 (TensorHs g r s a) T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T) :
     timeH1.trace0 _ T (heatDuhamelEvolution a hT u₀ F) =
       tensorHsInclusion (g := g) (r := r) (s := s) (show a ≤ a + 1 by linarith) u₀ := by
   rw [heatDuhamelEvolution, map_add, heatEvolution_trace0,
@@ -235,7 +237,7 @@ theorem heatDuhamelEvolution_trace0 (hT : 0 < T)
 
 theorem heatDuhamelEvolution_timeDeriv (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) (F : timeL2 (TensorHs g r s a) T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T) :
     timeH1.timeDeriv _ T (heatDuhamelEvolution a hT u₀ F) =
       timeScaleLaplacian a (heatDuhamelEvolutionField a hT u₀ F) + F := by
   rw [heatDuhamelEvolution, map_add, heatEvolution_timeDeriv,
@@ -244,7 +246,7 @@ theorem heatDuhamelEvolution_timeDeriv (hT : 0 < T)
 
 theorem heatDuhamelEvolutionField_inclusion (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 2)) (F : timeL2 (TensorHs g r s a) T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T) :
     heatDuhamelEvolutionField a hT
         (tensorHsInclusion (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith) u₀) F =
       maximalRegularityDuhamelSolutionField a hT u₀ F := by
@@ -253,7 +255,7 @@ theorem heatDuhamelEvolutionField_inclusion (hT : 0 < T)
 
 theorem heatDuhamelEvolution_inclusion (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 2)) (F : timeL2 (TensorHs g r s a) T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T) :
     heatDuhamelEvolution a hT
         (tensorHsInclusion (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith) u₀) F =
       maximalRegularityDuhamelMap a hT u₀ F := by
@@ -266,12 +268,12 @@ theorem maximalRegularityHomogeneousSolutionField_zero (hT : 0 ≤ T)
   apply timeModeCoeff_injective hc
   intro i
   rw [maximalRegularityHomogeneousSolutionField_timeModeCoeff hT]
-  change homModeCoeff (a := a) (T := T) (0 : TensorHs g r s (a + 2)) i = 0
-  have hb := norm_homModeCoeff_sq_le hT (0 : TensorHs g r s (a + 2)) i
-  simp only [TensorHs.zero_coeff, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+  change homModeCoeff (a := a) (T := T) (0 : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) i = 0
+  have hb := norm_homModeCoeff_sq_le hT (0 : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) i
+  simp only [Spectral.Tensor.SobolevScale.TensorHs.zero_coeff, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
     zero_pow, mul_zero] at hb
   apply norm_le_zero_iff.mp
-  nlinarith [norm_nonneg (homModeCoeff (a := a) (T := T) (0 : TensorHs g r s (a + 2)) i)]
+  nlinarith [norm_nonneg (homModeCoeff (a := a) (T := T) (0 : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) i)]
 
 theorem maximalRegularityHomogeneous_zero (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s)) :
@@ -285,10 +287,10 @@ theorem maximalRegularityHomogeneous_zero (hT : 0 ≤ T)
 
 private theorem solutionField_toTimeL2 (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (F : timeL2 (TensorHs g r s a) T) :
+    (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T) :
     timeL2Inclusion (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)
       (maximalRegularitySolutionField a hT.le F) = timeH1.toTimeL2 _ T (maximalRegularityOp a hT F) := by
-  have h := solutionField_toFun_ae hT hc (0 : TensorHs g r s (a + 2)) F
+  have h := solutionField_toFun_ae hT hc (0 : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) F
   rw [maximalRegularityDuhamelSolutionField, maximalRegularityHomogeneousSolutionField_zero hT.le hc,
     zero_add, maximalRegularityDuhamelMap, maximalRegularityHomogeneous_zero hT.le hc, zero_add] at h
   apply Lp.ext
@@ -301,7 +303,7 @@ private theorem solutionField_toTimeL2 (hT : 0 < T)
 
 theorem heatDuhamelEvolutionField_toTimeL2 (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) (F : timeL2 (TensorHs g r s a) T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T) :
     timeL2Inclusion (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)
       (heatDuhamelEvolutionField a hT u₀ F) =
       timeH1.toTimeL2 _ T (heatDuhamelEvolution a hT u₀ F) := by
@@ -316,7 +318,7 @@ open MeasureTheory Set Filter
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -327,7 +329,7 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 theorem heatEvolution_link (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
     ∀ᵐ t ∂timeMeasure T, tensorHsInclusion (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith) (heatEvolutionField a T u₀ t) = (heatEvolution a T u₀).toFun t := by
   have hi := (tensorHsInclusion (g := g) (r := r) (s := s)
@@ -344,16 +346,16 @@ theorem heatEvolution_link (hT : 0 ≤ T)
 
 def heatEvolutionCrossScale (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) : CrossScaleField g r s a T where
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) : CrossScaleField g r s a T where
   highRegularity := heatEvolutionField a T u₀
   lowRegularity := heatEvolution a T u₀
   link := heatEvolution_link hT hc u₀
 
 theorem heatEvolutionCrossScale_repr_initial (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
     (heatEvolutionCrossScale hT.le hc u₀).repr 0 = u₀ := by
-  apply TensorHs.ext
+  apply Spectral.Tensor.SobolevScale.TensorHs.ext
   funext i
   rw [CrossScaleField.repr_coeff _ hT ⟨le_rfl, hT.le⟩]
   change ((heatEvolution a T u₀).toFun 0).coeff i = u₀.coeff i
@@ -362,30 +364,30 @@ theorem heatEvolutionCrossScale_repr_initial (hT : 0 < T)
 
 theorem heatEvolutionCrossScale_repr_link (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) (t : ℝ) (ht : t ∈ Icc 0 T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) (t : ℝ) (ht : t ∈ Icc 0 T) :
     tensorHsInclusion (g := g) (r := r) (s := s) (show a ≤ a + 1 by linarith)
       ((heatEvolutionCrossScale hT.le hc u₀).repr t) = (heatEvolution a T u₀).toFun t := by
-  apply TensorHs.ext
+  apply Spectral.Tensor.SobolevScale.TensorHs.ext
   funext i
-  rw [tensorHsInclusion_coeff_apply, CrossScaleField.repr_coeff _ hT ht]
+  rw [Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply, CrossScaleField.repr_coeff _ hT ht]
   rfl
 
 theorem heatEvolutionCrossScale_repr_ae (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
     (heatEvolutionCrossScale hT.le hc u₀).repr =ᵐ[timeMeasure T]
       fun t => tensorHsInclusion (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith) (heatEvolutionField a T u₀ t) := by
   have hp := (heatEvolutionCrossScale hT.le hc u₀).ae_coeffFun_eq_highRegularity_coeff
   filter_upwards [hp, ae_restrict_mem (μ := volume) measurableSet_Icc] with t hpt ht
-  apply TensorHs.ext
+  apply Spectral.Tensor.SobolevScale.TensorHs.ext
   funext i
-  rw [CrossScaleField.repr_coeff _ hT ht, tensorHsInclusion_coeff_apply]
+  rw [CrossScaleField.repr_coeff _ hT ht, Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply]
   exact hpt i
 
 theorem heatEvolutionCrossScale_repr_near_initial (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) {ε : ℝ} (hε : 0 < ε) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ T ∧ ∀ t ∈ Icc (0 : ℝ) δ,
       ‖(heatEvolutionCrossScale hT.le hc u₀).repr t - u₀‖ < ε := by
   let u := heatEvolutionCrossScale hT.le hc u₀
@@ -409,7 +411,7 @@ open MeasureTheory Set Filter
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -419,12 +421,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 theorem strongPair_toFun_coeff
-    (u : timeH1 (TensorHs g r s a) T)
-    (U : timeL2 (TensorHs g r s (a + 2)) T)
+    (u : timeH1 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T)
+    (U : timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) T)
     (hU : timeL2Inclusion (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith) U = timeH1.toTimeL2 _ T u)
     (heq : timeH1.timeDeriv _ T u = timeScaleLaplacian a U)
-    (i : TensorEigenIdx g r s) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
+    (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx g r s) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     (u.toFun t).coeff i = Real.exp (-i.lambda * t) * u.initial.coeff i := by
   let x := strongCross U u hU
   apply DifferentialGeometry.Analysis.ODE.eq_exp_mul_of_integral_eq (ht.1.trans ht.2)
@@ -451,7 +453,7 @@ theorem strongPair_toFun_coeff
 
 theorem heatEvolution_toFun_coeff (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) (i : TensorEigenIdx g r s)
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) (i : Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx g r s)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     ((heatEvolution a T u₀).toFun t).coeff i = Real.exp (-i.lambda * t) * u₀.coeff i :=
   strongPair_toFun_coeff (heatEvolution a T u₀) (heatEvolutionField a T u₀)
@@ -459,17 +461,17 @@ theorem heatEvolution_toFun_coeff (hT : 0 ≤ T)
 
 theorem heatEvolution_toFun_eqOn {S : ℝ} (hS : 0 ≤ S) (hT : S ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
     EqOn (heatEvolution a S u₀).toFun (heatEvolution a T u₀).toFun (Icc (0 : ℝ) S) := by
   intro t ht
-  apply TensorHs.ext
+  apply Spectral.Tensor.SobolevScale.TensorHs.ext
   funext i
   rw [heatEvolution_toFun_coeff hS hc u₀ i ht,
     heatEvolution_toFun_coeff (hS.trans hT) hc u₀ i ⟨ht.1, ht.2.trans hT⟩]
 
 theorem heatEvolutionField_eq_ae {S : ℝ} (hS : 0 < S) (hST : S ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
     heatEvolutionField a S u₀ =ᵐ[timeMeasure S] heatEvolutionField a T u₀ := by
   have hT : 0 < T := hS.trans_le hST
   have hpS := (heatEvolutionCrossScale hS.le hc u₀).link
@@ -477,12 +479,12 @@ theorem heatEvolutionField_eq_ae {S : ℝ} (hS : 0 < S) (hST : S ≤ T)
   have hm : timeMeasure S ≤ timeMeasure T := Measure.restrict_mono (Icc_subset_Icc le_rfl hST) le_rfl
   have hpT' := hpT.filter_mono (ae_mono hm)
   filter_upwards [hpS, hpT', ae_restrict_mem (μ := volume) measurableSet_Icc] with t hs ht hmem
-  apply tensorHsInclusion_injective (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)
+  apply Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)
   exact hs.trans ((heatEvolution_toFun_eqOn hS.le hST hc u₀ hmem).trans ht.symm)
 
 theorem heatEvolutionField_norm_sq_eq_integral {S : ℝ} (hS : 0 < S) (hST : S ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :
     ‖heatEvolutionField a S u₀‖ ^ 2 =
       ∫ t in Icc (0 : ℝ) S, ‖heatEvolutionField a T u₀ t‖ ^ 2 := by
   rw [TimeSobolev.norm_sq_eq_integral]
@@ -495,7 +497,7 @@ open MeasureTheory Set Filter
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -506,7 +508,7 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a : ℝ}
 
 theorem heatEvolutionField_norm_small_time
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : TensorHs g r s (a + 1)) {ε τ : ℝ} (hε : 0 < ε) (hτ : 0 < τ) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) {ε τ : ℝ} (hε : 0 < ε) (hτ : 0 < τ) :
     ∃ δ ∈ Ioc (0 : ℝ) τ, ∀ T ∈ Ioc (0 : ℝ) δ, ‖heatEvolutionField a T u₀‖ < ε := by
   obtain ⟨δ, hδ, hsmall⟩ := TimeSobolev.exists_pos_integral_norm_sq_lt hτ
     (heatEvolutionField a τ u₀) (sq_pos_of_pos hε)
@@ -524,7 +526,7 @@ open MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal NNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 variable {ι : Type*} [Fintype ι]
@@ -535,21 +537,21 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
 def heatDuhamelEvolutionFieldPi (hT : 0 < T)
-    (u₀ : ι → TensorHs g r s (a + 1))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs g r s a) T)) :
-    PiLp 2 (fun _ : ι => timeL2 (TensorHs g r s (a + 2)) T) :=
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T)) :
+    PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) T) :=
   WithLp.toLp 2 (fun i => heatDuhamelEvolutionField a hT (u₀ i) (F i))
 
 def heatDuhamelEvolutionPi (hT : 0 < T)
-    (u₀ : ι → TensorHs g r s (a + 1))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs g r s a) T)) :
-    PiLp 2 (fun _ : ι => timeH1 (TensorHs g r s a) T) :=
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T)) :
+    PiLp 2 (fun _ : ι => timeH1 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T) :=
   WithLp.toLp 2 (fun i => heatDuhamelEvolution a hT (u₀ i) (F i))
 
 omit [Fintype ι] in
 theorem heatDuhamelEvolutionPi_trace0 (hT : 0 < T)
-    (u₀ : ι → TensorHs g r s (a + 1))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs g r s a) T)) (i : ι) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T)) (i : ι) :
     timeH1.trace0 _ T (heatDuhamelEvolutionPi hT u₀ F i) =
       tensorHsInclusion (g := g) (r := r) (s := s) (show a ≤ a + 1 by linarith) (u₀ i) := by
   change timeH1.trace0 _ T (heatDuhamelEvolution a hT (u₀ i) (F i)) = _
@@ -558,8 +560,8 @@ theorem heatDuhamelEvolutionPi_trace0 (hT : 0 < T)
 omit [Fintype ι] in
 theorem heatDuhamelEvolutionPi_timeDeriv (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : ι → TensorHs g r s (a + 1))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs g r s a) T)) (i : ι) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T)) (i : ι) :
     timeH1.timeDeriv _ T (heatDuhamelEvolutionPi hT u₀ F i) =
       timeScaleLaplacian a (heatDuhamelEvolutionFieldPi hT u₀ F i) + F i := by
   change timeH1.timeDeriv _ T (heatDuhamelEvolution a hT (u₀ i) (F i)) =
@@ -569,8 +571,8 @@ theorem heatDuhamelEvolutionPi_timeDeriv (hT : 0 < T)
 omit [Fintype ι] in
 theorem heatDuhamelEvolutionFieldPi_toTimeL2 (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : ι → TensorHs g r s (a + 1))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs g r s a) T)) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T)) :
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       timeL2Inclusion (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith))
       (heatDuhamelEvolutionFieldPi hT u₀ F) =
@@ -584,8 +586,8 @@ theorem heatDuhamelEvolutionFieldPi_toTimeL2 (hT : 0 < T)
 omit [Fintype ι] in
 theorem heatDuhamelEvolutionFieldPi_inclusion (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : ι → TensorHs g r s (a + 2))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs g r s a) T)) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T)) :
     heatDuhamelEvolutionFieldPi hT
       (fun i => tensorHsInclusion (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith) (u₀ i)) F =
@@ -600,8 +602,8 @@ theorem heatDuhamelEvolutionFieldPi_inclusion (hT : 0 < T)
 omit [Fintype ι] in
 theorem heatDuhamelEvolutionPi_inclusion (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : ι → TensorHs g r s (a + 2))
-    (F : PiLp 2 (fun _ : ι => timeL2 (TensorHs g r s a) T)) :
+    (u₀ : ι → Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2))
+    (F : PiLp 2 (fun _ : ι => timeL2 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T)) :
     heatDuhamelEvolutionPi hT
       (fun i => tensorHsInclusion (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith) (u₀ i)) F =
@@ -614,22 +616,22 @@ theorem heatDuhamelEvolutionPi_inclusion (hT : 0 < T)
   exact heatDuhamelEvolution_inclusion hT hc (u₀ i) (F i)
 
 def heatDuhamelVectorField (hT : 0 < T)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
-    timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s (a + 2))) T :=
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
+    timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2))) T :=
   (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T)).symm
     (heatDuhamelEvolutionFieldPi hT u₀ (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F))
 
 def heatDuhamelVectorEvolution (hT : 0 < T)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
-    timeH1 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T :=
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
+    timeH1 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T :=
   timeH1.piLpEquiv.symm
     (heatDuhamelEvolutionPi hT u₀ (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F))
 
 theorem heatDuhamelVectorEvolution_trace0 (hT : 0 < T)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
     timeH1.trace0 _ T (heatDuhamelVectorEvolution hT u₀ F) =
       ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := r) (s := s) (show a ≤ a + 1 by linarith)) u₀ := by
@@ -639,14 +641,14 @@ theorem heatDuhamelVectorEvolution_trace0 (hT : 0 < T)
 
 theorem heatDuhamelVectorEvolution_timeDeriv (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
     timeH1.timeDeriv _ T (heatDuhamelVectorEvolution hT u₀ F) =
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorScaleLaplacian (g := g) (r := r) (s := s) a)).compLpL
           2 (timeMeasure T) (heatDuhamelVectorField hT u₀ F) + F := by
   let e := Lp.piLpEquiv (𝕜 := ℝ)
-    (X := fun _ : ι => TensorHs (I := I) (M := M) g r s a) (timeMeasure T)
+    (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) (timeMeasure T)
   have he : Function.Injective e := e.toEquiv.injective
   apply he
   rw [map_add, Lp.piLpEquiv_compLpL (𝕜 := ℝ)]
@@ -664,8 +666,8 @@ theorem heatDuhamelVectorEvolution_timeDeriv (hT : 0 < T)
 
 theorem heatDuhamelVectorField_toFunL2 (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := r) (s := s)
         (show a ≤ a + 2 by linarith))).compLpL 2 (timeMeasure T)
@@ -680,8 +682,8 @@ theorem heatDuhamelVectorField_toFunL2 (hT : 0 < T)
 
 theorem heatDuhamelVectorField_inclusion (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
     heatDuhamelVectorField hT
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)) u₀) F =
@@ -691,8 +693,8 @@ theorem heatDuhamelVectorField_inclusion (hT : 0 < T)
 
 theorem heatDuhamelVectorEvolution_inclusion (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
     heatDuhamelVectorEvolution hT
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)) u₀) F =
@@ -700,8 +702,8 @@ theorem heatDuhamelVectorEvolution_inclusion (hT : 0 < T)
   have h := heatDuhamelEvolutionPi_inclusion hT hc u₀
     (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F)
   exact congrArg
-    (fun v : PiLp 2 (fun _ : ι => timeH1 (TensorHs g r s a) T) =>
-      (timeH1.piLpEquiv.symm v : timeH1 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T)) h
+    (fun v : PiLp 2 (fun _ : ι => timeH1 (Spectral.Tensor.SobolevScale.TensorHs g r s a) T) =>
+      (timeH1.piLpEquiv.symm v : timeH1 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T)) h
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end
 
@@ -710,7 +712,7 @@ open MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 variable {ι : Type*} [Fintype ι]
@@ -720,24 +722,24 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-def heatVectorField (a T : ℝ) (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) :
-    timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s (a + 2))) T :=
+def heatVectorField (a T : ℝ) (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) :
+    timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2))) T :=
   (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T)).symm
     (WithLp.toLp 2 (fun i => heatEvolutionField a T (u₀ i)))
 
-def heatVectorEvolution (a T : ℝ) (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) :
-    timeH1 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T :=
+def heatVectorEvolution (a T : ℝ) (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) :
+    timeH1 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T :=
   timeH1.piLpEquiv.symm (WithLp.toLp 2 (fun i => heatEvolution a T (u₀ i)))
 
 theorem heatVectorField_ae
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) :
     heatVectorField a T u₀ =ᵐ[timeMeasure T]
       fun t => WithLp.toLp 2 (fun i => heatEvolutionField a T (u₀ i) t) :=
   Lp.piLpEquiv_symm_apply (𝕜 := ℝ) (timeMeasure T) _
 
 theorem heatVectorField_eq_ae {S : ℝ} (hS : 0 < S) (hST : S ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) :
     heatVectorField a S u₀ =ᵐ[timeMeasure S] heatVectorField a T u₀ := by
   have hm : timeMeasure S ≤ timeMeasure T := Measure.restrict_mono (Icc_subset_Icc le_rfl hST) le_rfl
   have hs := heatVectorField_ae (T := S) u₀
@@ -751,7 +753,7 @@ theorem heatVectorField_eq_ae {S : ℝ} (hS : 0 < S) (hST : S ≤ T)
 
 theorem heatVectorField_norm_small_time
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) {ε τ : ℝ} (hε : 0 < ε) (hτ : 0 < τ) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) {ε τ : ℝ} (hε : 0 < ε) (hτ : 0 < τ) :
     ∃ δ ∈ Ioc (0 : ℝ) τ, ∀ T ∈ Ioc (0 : ℝ) δ, ‖heatVectorField a T u₀‖ < ε := by
   obtain ⟨δ, hδ, hsmall⟩ := TimeSobolev.exists_pos_integral_norm_sq_lt hτ
     (heatVectorField a τ u₀) (sq_pos_of_pos hε)
@@ -767,7 +769,7 @@ theorem heatVectorField_norm_small_time
 
 theorem heatVectorField_toFunL2 (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) :
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion (g := g) (r := r) (s := s)
       (show a ≤ a + 2 by linarith))).compLpL 2 (timeMeasure T) (heatVectorField a T u₀) =
       (heatVectorEvolution a T u₀).toFunL2 := by
@@ -779,12 +781,12 @@ theorem heatVectorField_toFunL2 (hT : 0 ≤ T)
   exact heatEvolutionField_toTimeL2 hT hc (u₀ i)
 
 theorem heatVectorEvolution_timeDeriv
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) :
     timeH1.timeDeriv _ T (heatVectorEvolution a T u₀) =
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorScaleLaplacian
         (g := g) (r := r) (s := s) a)).compLpL 2 (timeMeasure T) (heatVectorField a T u₀) := by
   let e := Lp.piLpEquiv (𝕜 := ℝ)
-    (X := fun _ : ι => TensorHs (I := I) (M := M) g r s a) (timeMeasure T)
+    (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) (timeMeasure T)
   have he : Function.Injective e := e.toEquiv.injective
   apply he
   rw [Lp.piLpEquiv_compLpL (𝕜 := ℝ)]
@@ -799,7 +801,7 @@ theorem heatVectorEvolution_timeDeriv
   exact heatEvolution_timeDeriv (u₀ i)
 
 theorem heatVectorEvolution_trace0
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) :
     timeH1.trace0 _ T (heatVectorEvolution a T u₀) =
       ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion (g := g) (r := r) (s := s)
         (show a ≤ a + 1 by linarith)) u₀ := by
@@ -809,12 +811,12 @@ theorem heatVectorEvolution_trace0
 
 theorem heatDuhamelVectorField_eq_add (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
     heatDuhamelVectorField hT u₀ F = heatVectorField a T u₀ +
       maximalRegularityDuhamelVectorField hT 0 F := by
   let e := Lp.piLpEquiv (𝕜 := ℝ)
-    (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)) (timeMeasure T)
+    (X := fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) (timeMeasure T)
   have he : Function.Injective e := e.toEquiv.injective
   apply he
   rw [map_add]
@@ -829,8 +831,8 @@ theorem heatDuhamelVectorField_eq_add (hT : 0 < T)
 
 theorem heatDuhamelVectorEvolution_eq_add (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) T) :
     heatDuhamelVectorEvolution hT u₀ F = heatVectorEvolution a T u₀ +
       maximalRegularityDuhamelVectorMap hT 0 F := by
   apply timeH1.piLpEquiv.injective
@@ -846,14 +848,14 @@ theorem heatDuhamelVectorEvolution_eq_add (hT : 0 < T)
 
 def heatVectorTrace (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)))
-    (t : ℝ) : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)) :=
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)))
+    (t : ℝ) : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) :=
   WithLp.toLp 2 (fun i => (heatEvolutionCrossScale hT hc (u₀ i)).repr t)
 
 omit [Fintype ι] in
 theorem heatVectorTrace_continuousOn (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) :
     ContinuousOn (heatVectorTrace hT hc u₀) (Icc (0 : ℝ) T) :=
   (PiLp.continuous_toLp 2 _).comp_continuousOn
     (continuousOn_pi.mpr fun i => (heatEvolutionCrossScale hT hc (u₀ i)).continuousOn_repr)
@@ -861,14 +863,14 @@ theorem heatVectorTrace_continuousOn (hT : 0 ≤ T)
 omit [Fintype ι] in
 theorem heatVectorTrace_initial (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) : heatVectorTrace hT.le hc u₀ 0 = u₀ := by
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) : heatVectorTrace hT.le hc u₀ 0 = u₀ := by
   apply PiLp.ext
   intro i
   exact heatEvolutionCrossScale_repr_initial hT hc (u₀ i)
 
 theorem heatVectorTrace_ae (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) :
     heatVectorTrace hT.le hc u₀ =ᵐ[timeMeasure T] fun t =>
       ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith)) (heatVectorField a T u₀ t) := by
@@ -883,7 +885,7 @@ theorem heatVectorTrace_ae (hT : 0 < T)
 
 theorem heatVectorTrace_near_initial (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) {ε : ℝ} (hε : 0 < ε) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ ∈ Ioc (0 : ℝ) T, ∀ t ∈ Icc (0 : ℝ) δ, ‖heatVectorTrace hT.le hc u₀ t - u₀‖ < ε := by
   have hc0 := heatVectorTrace_continuousOn hT.le hc u₀ 0 (show (0 : ℝ) ∈ Icc (0 : ℝ) T from ⟨le_rfl, hT.le⟩)
   rw [Metric.continuousWithinAt_iff] at hc0
@@ -905,7 +907,7 @@ open MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -916,7 +918,7 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a : ℝ}
 
 theorem heatVectorField_near_initial
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g r s (a + 1))) {τ ε : ℝ} (hτ : 0 < τ) (hε : 0 < ε) :
+    (u₀ : PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1))) {τ ε : ℝ} (hτ : 0 < τ) (hε : 0 < ε) :
     ∃ δ ∈ Ioc (0 : ℝ) τ, ∀ T ∈ Ioc (0 : ℝ) δ, ∀ᵐ t ∂timeMeasure T,
       ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith)) (heatVectorField a T u₀ t) - u₀‖ < ε := by

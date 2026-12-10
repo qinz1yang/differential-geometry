@@ -33,18 +33,18 @@ noncomputable section
 
 open Set Metric Bundle Manifold Filter
 open scoped Manifold ContDiff Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 open ContinuousLinearMap
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH uM uY uS
 
@@ -61,16 +61,16 @@ theorem eventually_mem_scaledSplittingStratum_two_of_plane_approx
         (g : ∀ i, SmoothRiemannianMetric I (X i)),
       (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-        curvatureRadius (g i) p) →
+      (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (g i) p) →
       ∀ᶠ i in atTop, ∀ (ρ : X i → ℝ) (hρ : ∀ y, 0 < ρ y) (β : ℕ → ℝ),
         β 3 ≤ threeSplittingExclusionThreshold.{uM, uS} → ∀ x : X i,
-        firstVolumeScale (g i) x w / 2 ≤ ρ x →
-        ρ x ≤ 2 * firstVolumeScale (g i) x (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
-        Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × ℝ))
+        Comparison.Volume.firstVolumeScale (g i) x w / 2 ≤ ρ x →
+        ρ x ≤ 2 * Comparison.Volume.firstVolumeScale (g i) x (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × ℝ))
           ((mX i).rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x
           (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (β 2)) →
-        x ∈ scaledSplittingStratum.{uM, uS} ρ hρ β 2 := by
+        x ∈ SplittingRankStrata.scaledSplittingStratum.{uM, uS} ρ hρ β 2 := by
   obtain ⟨w₀, hw₀, htail⟩ := exists_eventual_rank_exclusion.{uM, uS} (I := I) hdim hΛ
   refine ⟨w₀, hw₀, ?_⟩
   intro w hw hww hwc X mX _ _ _ g hmetric α hα hstand
@@ -87,17 +87,17 @@ theorem eventually_plane_approx_two_stratum_only (hdim : Module.finrank ℝ E = 
         (g : ∀ i, SmoothRiemannianMetric I (X i)),
       (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
       ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-      (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-        curvatureRadius (g i) p) →
+      (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+        Curvature.CurvatureRadius.curvatureRadius (g i) p) →
       ∀ᶠ i in atTop, ∀ (ρ : X i → ℝ) (hρ : ∀ y, 0 < ρ y) (β : ℕ → ℝ),
         β 3 ≤ threeSplittingExclusionThreshold.{uM, uS} → ∀ x : X i,
-        firstVolumeScale (g i) x w / 2 ≤ ρ x →
-        ρ x ≤ 2 * firstVolumeScale (g i) x (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
-        Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × ℝ))
+        Comparison.Volume.firstVolumeScale (g i) x w / 2 ≤ ρ x →
+        ρ x ≤ 2 * Comparison.Volume.firstVolumeScale (g i) x (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × ℝ))
           ((mX i).rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x
           (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (β 2)) →
-        @HasEuclideanSplitting.{uM, uS} (X i) ((mX i).rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 2
-          (β 2) ∧ ∀ k : Fin 4, k ≠ 2 → x ∉ scaledSplittingStratum.{uM, uS} ρ hρ β k := by
+        @SplittingRank.HasEuclideanSplitting.{uM, uS} (X i) ((mX i).rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) x 2
+          (β 2) ∧ ∀ k : Fin 4, k ≠ 2 → x ∉ SplittingRankStrata.scaledSplittingStratum.{uM, uS} ρ hρ β k := by
   obtain ⟨w₀, hw₀, htail⟩ :=
     eventually_mem_scaledSplittingStratum_two_of_plane_approx.{uE, uH, uM, uS} (I := I) hdim hΛ
   refine ⟨w₀, hw₀, ?_⟩
@@ -125,10 +125,10 @@ theorem exists_edge_full_collar_parameters_two_stratum {β γ : ℝ} (hβ : 0 < 
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
         (Y : Type uY) [MetricSpace Y] (p : M) (y₀ : Y)
-        (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
+        (α : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
         (Q : M → WithLp 2 (ℝ × ℝ)) (A : Set M) (ρ F f : M → ℝ) (O : Set M),
-      (∀ z ∈ ball p (10000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2)) →
-      (∀ z ∈ ball p b⁻¹, SectionalBoundedBelowAt g z (-b ^ 2)) →
+      (∀ z ∈ ball p (10000 * Δ), Comparison.SectionalBoundedBelowAt g z (-κ ^ 2)) →
+      (∀ z ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt g z (-b ^ 2)) →
       IsClosed A → Q p = 0 →
       (∀ y ∈ ball p (200 * Δ), ∀ z ∈ ball p (200 * Δ),
         |dist (Q y) (Q z) - dist y z| ≤ τ * Δ) →
@@ -157,11 +157,11 @@ theorem exists_edge_full_collar_parameters_two_stratum {β γ : ℝ} (hβ : 0 < 
       ∀ x ∈ ball p (100 * Δ), |f x| ≤ 10 * Δ → Δ / 10 ≤ F x / ρ x → F x / ρ x ≤ 10 * Δ →
       ∃ hq : 99 / 100 ≤ ρ x ∧ ρ x ≤ 101 / 100,
         (letI := mM.rescale (ρ x)⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq.1));
-          ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+          ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
             ∀ y, Φ.toFun y = @planeComparisonMap M mM Q p x Δ (ρ x) y) ∧
         (∀ (hρpos : ∀ y, 0 < ρ y) (βs : ℕ → ℝ), βs 2 = β →
-          ¬ @HasEuclideanSplitting.{uM, uS} M (mM.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 3
-            (βs 3) → x ∈ scaledSplittingStratum.{uM, uS} ρ hρpos βs 2) ∧
+          ¬ @SplittingRank.HasEuclideanSplitting.{uM, uS} M (mM.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 3
+            (βs 3) → x ∈ SplittingRankStrata.scaledSplittingStratum.{uM, uS} ρ hρpos βs 2) ∧
         let J := edgeReferenceCoordinates ![f, fun z => F z / ρ z]
         ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ J (ball x (300 * ρ x)) ∧
         (∀ y ∈ ball x (100 * ρ x), Function.Surjective (mvfderiv (I := I) J y)) ∧
@@ -208,10 +208,10 @@ theorem edge_full_collar_band_two_stratum :
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
         (Y : Type uY) [MetricSpace Y] (p : M) (y₀ : Y)
-        (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
+        (α : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
         (Q : M → WithLp 2 (ℝ × ℝ)) (A : Set M) (ρ F f : M → ℝ) (O : Set M),
-      (∀ z ∈ ball p (10000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2)) →
-      (∀ z ∈ ball p b⁻¹, SectionalBoundedBelowAt g z (-b ^ 2)) →
+      (∀ z ∈ ball p (10000 * Δ), Comparison.SectionalBoundedBelowAt g z (-κ ^ 2)) →
+      (∀ z ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt g z (-b ^ 2)) →
       IsClosed A → Q p = 0 →
       (∀ y ∈ ball p (200 * Δ), ∀ z ∈ ball p (200 * Δ),
         |dist (Q y) (Q z) - dist y z| ≤ τ * Δ) →
@@ -239,10 +239,10 @@ theorem edge_full_collar_band_two_stratum :
         |mvfderiv (I := I) f x w - ((α.toFun x').fst - (α.toFun x).fst) / dist x x'| < σ) →
       ∀ x ∈ ball p (100 * Δ), |f x| ≤ 10 * Δ → Δ / 10 ≤ F x / ρ x → F x / ρ x ≤ 10 * Δ →
       ∀ (hρpos : ∀ y, 0 < ρ y) (βs : ℕ → ℝ), βs 2 = 1 / 10000000 →
-        ¬ @HasEuclideanSplitting.{uM, uS} M (mM.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 3
+        ¬ @SplittingRank.HasEuclideanSplitting.{uM, uS} M (mM.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 3
           (βs 3) →
-        @HasEuclideanSplitting.{uM, uS} M (mM.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 2
-          (βs 2) ∧ ∀ k : Fin 4, k ≠ 2 → x ∉ scaledSplittingStratum.{uM, uS} ρ hρpos βs k := by
+        @SplittingRank.HasEuclideanSplitting.{uM, uS} M (mM.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 2
+          (βs 2) ∧ ∀ k : Fin 4, k ≠ 2 → x ∉ SplittingRankStrata.scaledSplittingStratum.{uM, uS} ρ hρpos βs k := by
   have hparams :=
     exists_edge_full_collar_parameters_two_stratum.{uE, uH, uM, uY, uS} (β := 1 / 10000000)
       (γ := 1 / 1000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -294,7 +294,7 @@ theorem exists_edge_full_collar_family_two_stratum {β γ : ℝ} (hβ : 0 < β) 
         ∃ a ∈ A ∩ ball p (190 * (Δ * ρ p)),
           dist (Q p a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p)) →
       (∀ p ∈ P, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         ∀ p ∈ P, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
@@ -311,8 +311,8 @@ theorem exists_edge_full_collar_family_two_stratum {β γ : ℝ} (hβ : 0 < β) 
           scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g
         have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
         ∀ (Y : Type uY) [MetricSpace Y] (y₀ : Y)
-          (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b),
-        (∀ z ∈ ball p b⁻¹, SectionalBoundedBelowAt gR z (-b ^ 2)) →
+          (α : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b),
+        (∀ z ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt gR z (-b ^ 2)) →
         (∀ z ∈ ball p (200 * Δ), (Q p z).fst = ρ p * (α.toFun z).fst) →
         ∀ f : M → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f (ball p (100 * Δ)) →
         LipschitzWith (Real.toNNReal (1 + σ)) f →
@@ -326,12 +326,12 @@ theorem exists_edge_full_collar_family_two_stratum {β γ : ℝ} (hβ : 0 < β) 
         ∃ hq : 99 / 100 ≤ ρ x / ρ p ∧ ρ x / ρ p ≤ 101 / 100,
           (letI := (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).rescale (ρ x / ρ p)⁻¹
             (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq.1));
-            ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+            ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
               ∀ y, Φ.toFun y = @planeComparisonMap M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p)))
                 (fun z => (ρ p)⁻¹ • Q p z) p x Δ (ρ x / ρ p) y) ∧
           (∀ βs : ℕ → ℝ, βs 2 = β →
-            ¬ @HasEuclideanSplitting.{uM, uS} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 3
-              (βs 3) → x ∈ @scaledSplittingStratum.{uM, uS} M m ρ hρpos βs 2) ∧
+            ¬ @SplittingRank.HasEuclideanSplitting.{uM, uS} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 3
+              (βs 3) → x ∈ @SplittingRankStrata.scaledSplittingStratum.{uM, uS} M m ρ hρpos βs 2) ∧
           let J := edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]
           ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ J (ball x (300 * (ρ x / ρ p))) ∧
           (∀ y ∈ ball x (100 * (ρ x / ρ p)), Function.Surjective (mvfderiv (I := I) J y)) ∧
@@ -397,7 +397,7 @@ theorem edge_family_band_two_stratum :
         ∃ a ∈ A ∩ ball p (190 * (Δ * ρ p)),
           dist (Q p a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p)) →
       (∀ p ∈ P, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         ∀ p ∈ P, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
@@ -414,8 +414,8 @@ theorem edge_family_band_two_stratum :
           scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g
         have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
         ∀ (Y : Type uY) [MetricSpace Y] (y₀ : Y)
-          (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b),
-        (∀ z ∈ ball p b⁻¹, SectionalBoundedBelowAt gR z (-b ^ 2)) →
+          (α : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b),
+        (∀ z ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt gR z (-b ^ 2)) →
         (∀ z ∈ ball p (200 * Δ), (Q p z).fst = ρ p * (α.toFun z).fst) →
         ∀ f : M → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f (ball p (100 * Δ)) →
         LipschitzWith (Real.toNNReal (1 + σ)) f →
@@ -427,10 +427,10 @@ theorem edge_family_band_two_stratum :
         ∀ x ∈ ball p (100 * Δ), |f x| ≤ 10 * Δ →
           Δ / 10 ≤ F x / ρ p / (ρ x / ρ p) → F x / ρ p / (ρ x / ρ p) ≤ 10 * Δ →
         ∀ βs : ℕ → ℝ, βs 2 = 1 / 10000000 →
-          ¬ @HasEuclideanSplitting.{uM, uS} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 3
+          ¬ @SplittingRank.HasEuclideanSplitting.{uM, uS} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 3
             (βs 3) →
-          @HasEuclideanSplitting.{uM, uS} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 2
-            (βs 2) ∧ ∀ k : Fin 4, k ≠ 2 → x ∉ @scaledSplittingStratum.{uM, uS} M m ρ hρpos βs k) := by
+          @SplittingRank.HasEuclideanSplitting.{uM, uS} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 2
+            (βs 2) ∧ ∀ k : Fin 4, k ≠ 2 → x ∉ @SplittingRankStrata.scaledSplittingStratum.{uM, uS} M m ρ hρpos βs k) := by
   have hfam' :=
     exists_edge_full_collar_family_two_stratum.{uE, uH, uM, uY, uS} (β := 1 / 10000000)
       (γ := 1 / 1000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)

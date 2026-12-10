@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Maximal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -41,7 +41,7 @@ theorem maximalGeodesic_eqOn
     exact (hJ_conn.ordConnected.inter hJ'_conn.ordConnected).isPreconnected
   have h0K : (0 : ℝ) ∈ K := ⟨h0J, h0J'⟩
   have htK : t ∈ K := ⟨ht, htJ'⟩
-  have heq := integralCurve_eqOn (I := I) g hK_open hK_conn h0K
+  have heq := Geodesic.Flow.integralCurve_eqOn (I := I) g hK_open hK_conn h0K
     (hf_on.mono Set.inter_subset_left)
     (hf'_on.mono Set.inter_subset_right)
     (by rw [hf0, hf0'])
@@ -50,4 +50,4 @@ theorem maximalGeodesic_eqOn
     _ = (f t).proj := congrArg (fun q => q.proj) (heq htK).symm
     _ = γ t := hproj t
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Maximal

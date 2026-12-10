@@ -15,12 +15,11 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Geodesic.Convergence
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [groupE : NormedAddCommGroup E] [innerE : InnerProductSpace ℝ E]
   [finiteE : FiniteDimensional ℝ E] [rankE : NeZero (Module.finrank ℝ E)]
@@ -30,8 +29,8 @@ variable {E : Type*} [groupE : NormedAddCommGroup E] [innerE : InnerProductSpace
   [sigmaM : SigmaCompactSpace M] [bundleM : RiemannianBundle (fun x : M => TangentSpace I x)]
   [riemannianM : IsRiemannianManifold I M] [completeM : CompleteSpace M] {r : ℕ∞}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 omit rankE sigmaM in
 theorem exists_subsequence_minimizingArmDirections_tendsto
@@ -120,17 +119,17 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
   have hdomain (k : ℕ) : (h k).geodesicFlowDomain = univ := by
     let gs := gSeq (σ (ψ k))
     have he := one_div_nat_add_two_mem (σ (ψ k))
-    have hfin := riemannianEDistOf_ne_top_of_le (M := M) g hnorm gs
+    have hfin := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.riemannianEDistOf_ne_top_of_le (M := M) g hnorm gs
       (by first | linarith only [he.1] : 0 < 1 + 1 / ((σ (ψ k) : ℝ) + 2))
       (fun x w => (hbil (σ (ψ k)) x w).2)
-    have hcomplete := completeSpace_inducedEMetricSpace_of_le (M := M) g hnorm gs
+    have hcomplete := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.completeSpace_inducedEMetricSpace_of_le (M := M) g hnorm gs
       (by first | linarith only [he.2] : 0 < 1 - 1 / ((σ (ψ k) : ℝ) + 2))
       (fun x w => (hbil (σ (ψ k)) x w).1)
     let approxMetric : MetricSpace M := @EMetricSpace.toMetricSpace M (inducedEMetricSpace gs)
       hfin
     let approxComplete : CompleteSpace M := hcomplete
     change gs.geodesicFlowDomain = univ
-    exact geodesicFlowDomain_eq_univ_of_riemannianEDistOf (M := M) gs (fun x y => edist_dist x y)
+    exact Geodesic.Naturality.geodesicFlowDomain_eq_univ_of_riemannianEDistOf (M := M) gs (fun x y => edist_dist x y)
   have hdomainInf : g.geodesicFlowDomain = univ :=
     g.geodesicFlowDomain_eq_univ (M := M) hr2 hnorm
   have hflow :=
@@ -159,4 +158,4 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
   have hveq := g.eq_of_expMap_eq_on_interior_minimizing_ray (M := M) hr2 hnorm hs hsa hu hvunit hmin heq
   exact ⟨ψ, hψ, hveq ▸ hvector⟩
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

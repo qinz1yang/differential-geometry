@@ -14,7 +14,7 @@ noncomputable section
 
 open Polynomial
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem orthogonal_charpoly_cubic (A : Matrix (Fin 3) (Fin 3) ℝ)
     (ho : A.transpose * A = 1) (hd : A.det = 1) :
@@ -76,4 +76,4 @@ theorem orthogonal_trace_two_pow (A : Matrix (Fin 3) (Fin 3) ℝ)
   rw [hp] at ha
   exact sub_eq_zero.mp (by simpa using ha)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

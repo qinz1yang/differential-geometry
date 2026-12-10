@@ -11,7 +11,6 @@ public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -23,9 +22,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,8 +35,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open scoped Classical in
 def deTurckGalerkinForcing (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ)
-    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) : ℝ :=
+    (U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2) : ℝ :=
   if i ∈ eigenIdxFinset (I := I) (M := M) g₀ N then
     (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
       (finiteEigenComboHs (I := I) (M := M) g₀ (eigenIdxFinset (I := I) (M := M) g₀ N)
@@ -48,8 +46,8 @@ def deTurckGalerkinForcing (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 @[simp] lemma deTurckGalerkinForcing_apply (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ)
-    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N t i =
       (if i ∈ eigenIdxFinset (I := I) (M := M) g₀ N then
         (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
@@ -59,8 +57,8 @@ omit [BoundarylessManifold I M] in
 
 open scoped Classical in
 def deTurckGalerkinForcingSymm (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ)
-    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) : ℝ :=
+    (U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2) : ℝ :=
   if i ∈ eigenIdxFinset (I := I) (M := M) g₀ N then
     (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
       (finiteEigenComboHs (I := I) (M := M) g₀ (eigenIdxFinset (I := I) (M := M) g₀ N)
@@ -70,8 +68,8 @@ def deTurckGalerkinForcingSymm (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 @[simp] lemma deTurckGalerkinForcingSymm_apply (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ)
-    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (N : ℕ) (t : ℝ)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i =
       (if i ∈ eigenIdxFinset (I := I) (M := M) g₀ N then
         (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
@@ -82,23 +80,23 @@ omit [BoundarylessManifold I M] in
 open scoped Classical in
 noncomputable def galerkinCoordEmbedLinearMap
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
-    EuclideanSpace ℝ {i // i ∈ S} →ₗ[ℝ] TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) where
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    EuclideanSpace ℝ {i // i ∈ S} →ₗ[ℝ] Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) where
   toFun w := finiteEigenComboHs (I := I) (M := M) g₀ S
     (fun i => if h : i ∈ S then w ⟨i, h⟩ else 0) ((a : ℝ) + 2)
   map_add' w w' := by
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     funext i
-    simp only [TensorHs.add_coeff, finiteEigenComboHs_coeff]
+    simp only [Tensor.SobolevScale.TensorHs.add_coeff, finiteEigenComboHs_coeff]
     by_cases hi : i ∈ S
     · simp only [ite_eq_left hi, dite_eq_left hi]
       change (w + w') ⟨i, hi⟩ = w ⟨i, hi⟩ + w' ⟨i, hi⟩
       rfl
     · simp only [ite_eq_right hi, add_zero]
   map_smul' c w := by
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     funext i
-    simp only [TensorHs.smul_coeff, RingHom.id_apply, finiteEigenComboHs_coeff]
+    simp only [Tensor.SobolevScale.TensorHs.smul_coeff, RingHom.id_apply, finiteEigenComboHs_coeff]
     by_cases hi : i ∈ S
     · simp only [ite_eq_left hi, dite_eq_left hi]
       change (c • w) ⟨i, hi⟩ = c * w ⟨i, hi⟩
@@ -107,8 +105,8 @@ noncomputable def galerkinCoordEmbedLinearMap
 
 noncomputable def galerkinCoordEmbed
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
-    EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) :=
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) :=
   (galerkinCoordEmbedLinearMap (I := I) (M := M) g₀ a S).toContinuousLinearMap
 
 open scoped Classical in
@@ -116,9 +114,9 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma galerkinCoordEmbed_coeff
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S})
-    (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     (galerkinCoordEmbed (I := I) (M := M) g₀ a S w).coeff i =
       (if h : i ∈ S then w ⟨i, h⟩ else 0) := by
   change (finiteEigenComboHs (I := I) (M := M) g₀ S
@@ -130,8 +128,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 noncomputable def galerkinCoordRestrict
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
-    TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) →L[ℝ] EuclideanSpace ℝ {i // i ∈ S} :=
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) →L[ℝ] EuclideanSpace ℝ {i // i ∈ S} :=
   (EuclideanSpace.equiv {i // i ∈ S} ℝ).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi (fun j : {i // i ∈ S} =>
       DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL
@@ -141,16 +139,16 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma galerkinCoordRestrict_apply
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (v : TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) (j : {i // i ∈ S}) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (v : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) (j : {i // i ∈ S}) :
     (galerkinCoordRestrict (I := I) (M := M) g₀ a S v) j = v.coeff j.1 := rfl
 
 noncomputable def galerkinCoordDiagLinearMap
     (g₀ : SmoothRiemannianMetric I M)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} →ₗ[ℝ] EuclideanSpace ℝ {i // i ∈ S} where
   toFun w := WithLp.toLp 2
-    (fun j => -(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w.ofLp j)
+    (fun j => -(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w.ofLp j)
   map_add' w w' := by
     apply WithLp.ofLp_injective 2
     funext j
@@ -164,7 +162,7 @@ noncomputable def galerkinCoordDiagLinearMap
 
 noncomputable def galerkinCoordDiag
     (g₀ : SmoothRiemannianMetric I M)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] EuclideanSpace ℝ {i // i ∈ S} :=
   (galerkinCoordDiagLinearMap (I := I) (M := M) g₀ S).toContinuousLinearMap
 
@@ -172,14 +170,14 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma galerkinCoordDiag_apply
     (g₀ : SmoothRiemannianMetric I M)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) (j : {i // i ∈ S}) :
     (galerkinCoordDiag (I := I) (M := M) g₀ S w) j =
-      -(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j := rfl
+      -(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j := rfl
 
 noncomputable def galerkinCoordField
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} → EuclideanSpace ℝ {i // i ∈ S} :=
   fun w => galerkinCoordDiag (I := I) (M := M) g₀ S w +
     galerkinCoordRestrict (I := I) (M := M) g₀ a S
@@ -189,10 +187,10 @@ noncomputable def galerkinCoordField
 omit [BoundarylessManifold I M] in
 @[simp] lemma galerkinCoordField_apply
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) (j : {i // i ∈ S}) :
     (galerkinCoordField (I := I) (M := M) g₀ g_bg a S w) j =
-      -(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j +
+      -(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j +
         (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
           (galerkinCoordEmbed (I := I) (M := M) g₀ a S w)).coeff j.1 := by
   change (galerkinCoordDiag (I := I) (M := M) g₀ S w) j +
@@ -202,7 +200,7 @@ omit [BoundarylessManifold I M] in
 theorem galerkinCoordField_lipschitzWith
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     ∃ K : ℝ≥0, LipschitzWith K (galerkinCoordField (I := I) (M := M) g₀ g_bg a S) := by
   obtain ⟨K₀, hK₀⟩ := deTurckSobolevNHa2_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super
   obtain ⟨K', hLip, _⟩ := lipschitzWith_add_comp
@@ -216,7 +214,7 @@ theorem galerkinCoordField_lipschitzWith
 theorem galerkinCoordField_affineBound
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     ∃ (C : ℝ) (K : ℝ≥0), 0 ≤ C ∧ ∀ w : EuclideanSpace ℝ {i // i ∈ S},
       ‖galerkinCoordField (I := I) (M := M) g₀ g_bg a S w‖ ≤ C + (K : ℝ) * ‖w‖ := by
   obtain ⟨K₀, hK₀⟩ := deTurckSobolevNHa2_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super
@@ -242,13 +240,13 @@ open scoped Classical in
 theorem exists_deTurckGalerkin_solution_on_finset
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    (u₀ : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) {T : ℝ} (hT : 0 < T)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
-    ∃ V : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) {T : ℝ} (hT : 0 < T)
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    ∃ V : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
       (∀ i ∈ S, ContinuousOn (fun t => V t i) (Set.Icc (0 : ℝ) T)) ∧
       (∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ S,
         HasDerivWithinAt (fun r => V r i)
-          (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
+          (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
             (if i ∈ S then (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
               (finiteEigenComboHs (I := I) (M := M) g₀ S (V t) ((a : ℝ) + 2))).coeff i else 0))
           (Set.Ici t) t) ∧
@@ -302,7 +300,7 @@ theorem exists_deTurckGalerkin_solution_on_finset
           (Set.Ici (0 : ℝ)) t := hderiv_proj
     have hRHS_eq : (EuclideanSpace.proj (𝕜 := ℝ) ⟨i, hi⟩)
         (galerkinCoordField (I := I) (M := M) g₀ g_bg a S (γ t)) =
-        -(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) *
+        -(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) *
             (if h : i ∈ S then (γ t).ofLp ⟨i, h⟩ else 0) +
           (if i ∈ S then (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀ S
@@ -311,7 +309,7 @@ theorem exists_deTurckGalerkin_solution_on_finset
       have hembed_eq : galerkinCoordEmbed (I := I) (M := M) g₀ a S (γ t) =
           finiteEigenComboHs (I := I) (M := M) g₀ S
             (fun i => if h : i ∈ S then (γ t).ofLp ⟨i, h⟩ else 0) ((a : ℝ) + 2) := by
-        apply TensorHs.ext
+        apply Tensor.SobolevScale.TensorHs.ext
         funext i'
         rw [galerkinCoordEmbed_coeff, finiteEigenComboHs_coeff]
         by_cases hi' : i' ∈ S
@@ -321,7 +319,7 @@ theorem exists_deTurckGalerkin_solution_on_finset
       change (galerkinCoordField (I := I) (M := M) g₀ g_bg a S (γ t)) ⟨i, hi⟩ = _
       rw [galerkinCoordField_apply, ite_eq_left hi, dite_eq_left hi, hembed_eq]
     have hfinal : HasDerivWithinAt (fun r => (γ r).ofLp ⟨i, hi⟩)
-        (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) *
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) *
             (if h : i ∈ S then (γ t).ofLp ⟨i, h⟩ else 0) +
           (if i ∈ S then (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀ S
@@ -344,13 +342,13 @@ theorem exists_deTurckGalerkin_solution_on_finset
 theorem exists_deTurckGalerkin_solution
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    (u₀ : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) {T : ℝ} (hT : 0 ≤ T) :
-    ∃ U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) {T : ℝ} (hT : 0 ≤ T) :
+    ∃ U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
       (∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T)) ∧
       (∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         HasDerivWithinAt (fun r => U N r i)
-          (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+          (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
             deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N t i)
           (Set.Ici t) t) ∧
       (∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = u₀.coeff i) := by
@@ -386,9 +384,9 @@ theorem deTurckGalerkinForcing_seed_mass
     ∃ Cseed : ℕ → ℝ, (∀ k, 0 ≤ Cseed k) ∧
       ∀ (N : ℕ) (k : ℕ),
         ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-            tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
               ((deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 ≤
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 ≤
           Cseed k ^ 2 := by
   classical
   set h := exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical (I := I) (M := M) g₀ a ha_super with hh
@@ -410,17 +408,17 @@ theorem deTurckGalerkinForcing_seed_mass
         (norm_smoothCcToTensorHs_radialScaleSmooth_le (I := I) (M := M) g₀ a
           (Classical.choose_spec h).1.le (0 : SmoothCcTensor g₀ 0 2)))
     with hWrem_def
-  have hzero_embed : (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) =
+  have hzero_embed : (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) =
       smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
         (0 : SmoothCcTensor g₀ 0 2) := by
-    refine TensorHs.ext ?_
+    refine Tensor.SobolevScale.TensorHs.ext ?_
     funext i
-    rw [TensorHs.zero_coeff, smoothCcToTensorHs_coeff,
+    rw [Tensor.SobolevScale.TensorHs.zero_coeff, smoothCcToTensorHs_coeff,
       show SmoothCcTensor.toL2 (0 : SmoothCcTensor g₀ 0 2) = 0 from map_zero _,
-      tensorL2Coeff_eq_inner, inner_zero_right]
+      Tensor.SobolevScale.tensorL2Coeff_eq_inner, inner_zero_right]
   have hseed_coeff : ∀ i,
       (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i =
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i =
         (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) Wrem).coeff i := by
     intro i
     rw [hzero_embed, deTurckSobolevNHa2_smoothEmbed_eq (I := I) (M := M) g₀ g_bg a ha_super
@@ -428,31 +426,31 @@ theorem deTurckGalerkinForcing_seed_mass
   refine ⟨fun k => ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ)) Wrem‖,
     fun k => norm_nonneg _, ?_⟩
   intro N k
-  set v : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + (k : ℝ)) :=
+  set v : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + (k : ℝ)) :=
     smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ)) Wrem with hv_def
   have hcoeff_v : ∀ i, (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i = v.coeff i := by
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i = v.coeff i := by
     intro i
     rw [hseed_coeff i, hv_def, smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
-  have hterm_nn : ∀ i, 0 ≤ tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+  have hterm_nn : ∀ i, 0 ≤ Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
       (v.coeff i) ^ 2 :=
-    fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i _) (sq_nonneg _)
+    fun i => mul_nonneg (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i _) (sq_nonneg _)
   have hsum_le_tsum :
       ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-          tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) * (v.coeff i) ^ 2 ≤
-        ∑' i, tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) * (v.coeff i) ^ 2 :=
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) * (v.coeff i) ^ 2 ≤
+        ∑' i, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) * (v.coeff i) ^ 2 :=
     v.weighted_summable.sum_le_tsum _ (fun i _ => hterm_nn i)
   calc ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-        tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
           ((deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2
       = ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-          tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) * (v.coeff i) ^ 2 := by
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) * (v.coeff i) ^ 2 := by
         refine Finset.sum_congr rfl (fun i _ => ?_)
         rw [hcoeff_v i]
-    _ ≤ ∑' i, tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+    _ ≤ ∑' i, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
           (v.coeff i) ^ 2 := hsum_le_tsum
-    _ = ‖v‖ ^ 2 := (TensorHs.norm_sq_eq_tsum (I := I) (M := M) v).symm
+    _ = ‖v‖ ^ 2 := (Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M) v).symm
     _ = ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ)) Wrem‖ ^ 2 := by
         rw [hv_def]
 
@@ -495,7 +493,7 @@ private lemma mass_le_of_sqrt_split {A B C c d : ℝ}
 
 private noncomputable def galerkinCoordFieldSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     EuclideanSpace ℝ {i // i ∈ S} → EuclideanSpace ℝ {i // i ∈ S} :=
   fun w => galerkinCoordDiag (I := I) (M := M) g₀ S w +
     galerkinCoordRestrict (I := I) (M := M) g₀ a S
@@ -505,10 +503,10 @@ private noncomputable def galerkinCoordFieldSymm
 omit [BoundarylessManifold I M] in
 private lemma galerkinCoordFieldSymm_apply
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (w : EuclideanSpace ℝ {i // i ∈ S}) (j : {i // i ∈ S}) :
     (galerkinCoordFieldSymm (I := I) (M := M) g₀ g_bg a S w) j =
-      -(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j +
+      -(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) j.1) * w j +
         (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
           (galerkinCoordEmbed (I := I) (M := M) g₀ a S w)).coeff j.1 := by
   change (galerkinCoordDiag (I := I) (M := M) g₀ S w) j +
@@ -518,7 +516,7 @@ private lemma galerkinCoordFieldSymm_apply
 private lemma galerkinCoordFieldSymm_lipschitzWith
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     ∃ K : ℝ≥0, LipschitzWith K (galerkinCoordFieldSymm (I := I) (M := M) g₀ g_bg a S) := by
   obtain ⟨K₀, hK₀⟩ := deTurckSobolevNHa2Symm_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super
   refine ⟨‖galerkinCoordDiag (I := I) (M := M) g₀ S‖₊ +
@@ -540,7 +538,7 @@ private lemma galerkinCoordFieldSymm_lipschitzWith
 private lemma galerkinCoordFieldSymm_affineBound
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     ∃ (C : ℝ) (K : ℝ≥0), 0 ≤ C ∧ ∀ w : EuclideanSpace ℝ {i // i ∈ S},
       ‖galerkinCoordFieldSymm (I := I) (M := M) g₀ g_bg a S w‖ ≤ C + (K : ℝ) * ‖w‖ := by
   obtain ⟨K₀, hK₀⟩ := deTurckSobolevNHa2Symm_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super
@@ -548,7 +546,7 @@ private lemma galerkinCoordFieldSymm_affineBound
   set Emb := galerkinCoordEmbed (I := I) (M := M) g₀ a S with hEmb
   set Diag := galerkinCoordDiag (I := I) (M := M) g₀ S with hDiag
   set N0 : ℝ := ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-    (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ with hN0
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ with hN0
   refine ⟨‖Rst‖ * N0, ‖Diag‖₊ + ‖Rst‖₊ * K₀ * ‖Emb‖₊,
     by positivity, ?_⟩
   intro w
@@ -560,7 +558,7 @@ private lemma galerkinCoordFieldSymm_affineBound
       N0 + (K₀ : ℝ) * ‖Emb w‖ := by
     have hlip2 : ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a (Emb w) -
         deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a 0‖ ≤ (K₀ : ℝ) * ‖Emb w‖ := by
-      have hd := hK₀.dist_le_mul (Emb w) (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+      have hd := hK₀.dist_le_mul (Emb w) (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
       rw [dist_eq_norm, dist_eq_norm, sub_zero] at hd
       exact hd
     have htri : ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a (Emb w)‖ ≤
@@ -600,13 +598,13 @@ open scoped Classical in
 private theorem deTurckGalerkin_solution_exists_singleSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    (u₀ : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) {T : ℝ} (hT : 0 < T)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
-    ∃ V : ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) {T : ℝ} (hT : 0 < T)
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
+    ∃ V : ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
       (∀ i ∈ S, ContinuousOn (fun t => V t i) (Set.Icc (0 : ℝ) T)) ∧
       (∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ S,
         HasDerivWithinAt (fun r => V r i)
-          (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
+          (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * V t i +
             (if i ∈ S then (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
               (finiteEigenComboHs (I := I) (M := M) g₀ S (V t) ((a : ℝ) + 2))).coeff i else 0))
           (Set.Ici t) t) ∧
@@ -660,7 +658,7 @@ private theorem deTurckGalerkin_solution_exists_singleSymm
           (Set.Ici (0 : ℝ)) t := hderiv_proj
     have hRHS_eq : (EuclideanSpace.proj (𝕜 := ℝ) ⟨i, hi⟩)
         (galerkinCoordFieldSymm (I := I) (M := M) g₀ g_bg a S (γ t)) =
-        -(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) *
+        -(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) *
             (if h : i ∈ S then (γ t).ofLp ⟨i, h⟩ else 0) +
           (if i ∈ S then (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀ S
@@ -669,7 +667,7 @@ private theorem deTurckGalerkin_solution_exists_singleSymm
       have hembed_eq : galerkinCoordEmbed (I := I) (M := M) g₀ a S (γ t) =
           finiteEigenComboHs (I := I) (M := M) g₀ S
             (fun i => if h : i ∈ S then (γ t).ofLp ⟨i, h⟩ else 0) ((a : ℝ) + 2) := by
-        apply TensorHs.ext
+        apply Tensor.SobolevScale.TensorHs.ext
         funext i'
         rw [galerkinCoordEmbed_coeff, finiteEigenComboHs_coeff]
         by_cases hi' : i' ∈ S
@@ -679,7 +677,7 @@ private theorem deTurckGalerkin_solution_exists_singleSymm
       change (galerkinCoordFieldSymm (I := I) (M := M) g₀ g_bg a S (γ t)) ⟨i, hi⟩ = _
       rw [galerkinCoordFieldSymm_apply, ite_eq_left hi, dite_eq_left hi, hembed_eq]
     have hfinal : HasDerivWithinAt (fun r => (γ r).ofLp ⟨i, hi⟩)
-        (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) *
+        (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) *
             (if h : i ∈ S then (γ t).ofLp ⟨i, h⟩ else 0) +
           (if i ∈ S then (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
             (finiteEigenComboHs (I := I) (M := M) g₀ S
@@ -702,13 +700,13 @@ private theorem deTurckGalerkin_solution_exists_singleSymm
 theorem deTurckGalerkin_solution_existsSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    (u₀ : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) {T : ℝ} (hT : 0 ≤ T) :
-    ∃ U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
+    (u₀ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) {T : ℝ} (hT : 0 ≤ T) :
+    ∃ U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ,
       (∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         ContinuousOn (fun t => U N t i) (Set.Icc (0 : ℝ) T)) ∧
       (∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
         HasDerivWithinAt (fun r => U N r i)
-          (-(Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
+          (-(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
             deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i)
           (Set.Ici t) t) ∧
       (∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = u₀.coeff i) := by
@@ -740,22 +738,22 @@ theorem deTurckGalerkin_solution_existsSymm
 
 section
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (ccTensor02Symm ccTensor02Symm_smul domDomCongrSection)
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (ccTensor02Symm ccTensor02Symm_smul)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck (domDomCongrSection)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
   (smoothCcTensorBilinForm)
 
 omit [BoundarylessManifold I M] in
 set_option backward.isDefEq.respectTransparency false in
 private lemma eigenIdxFinset_mem_iff_of_eigenvalue_eq (g₀ : SmoothRiemannianMetric I M) (N : ℕ) :
-    ∀ i j : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2, i.1 = j.1 →
+    ∀ i j : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2, i.1 = j.1 →
       (i ∈ eigenIdxFinset (I := I) (M := M) g₀ N ↔
         j ∈ eigenIdxFinset (I := I) (M := M) g₀ N) := by
   intro i j hij
   rw [mem_eigenIdxFinset, mem_eigenIdxFinset]
-  have hl : Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i =
-      Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) j := by
-    unfold Parabolic.TensorSpectral.TensorEigenIdx.lambda
+  have hl : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i =
+      Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) j := by
+    unfold Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda
     rw [hij]
   rw [hl]
 
@@ -765,12 +763,12 @@ theorem de_turck_smooth_remainder_spectral_coercive_split_of_finite_support
     {δ : ℝ} (hδ_le : δ ≤ deTurckRemainderContractionThreshold (Module.finrank ℝ E))
     (hδ_fibre : ∀ (T₀ : SmoothCcTensor g₀ 0 2),
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ ≤ R₀ →
-      DifferentialGeometry.Analysis.Spectral.MetricRealization.metricCauchySchwarzBound
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound
         (I := I) (M := M) g₀
-        (DifferentialGeometry.Analysis.Spectral.MetricRealization.ccTensorBilinSymm
+        (DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm
           (I := I) g₀ T₀) δ) :
     ∃ (Cδ₀ : ℝ) (Crem : ℕ → ℝ), 0 ≤ Cδ₀ ∧ Cδ₀ < 1 ∧ (∀ k, 0 ≤ Crem k) ∧
-      ∀ (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) (k : ℕ)
+      ∀ (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2)) (k : ℕ)
         (T₀ : SmoothCcTensor g₀ 0 2)
         (hTsymm : ∀ (x : M) (v w : TangentSpace I x),
           smoothCcTensorBilinForm (I := I) g₀ T₀ x v w = smoothCcTensorBilinForm (I := I) g₀ T₀ x w
@@ -779,7 +777,7 @@ theorem de_turck_smooth_remainder_spectral_coercive_split_of_finite_support
         (hsupp : ∀ i, i ∉ S →
           (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀).coeff i = 0),
         Real.sqrt (∑ i ∈ S,
-            tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
               ((smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) - 1)
                   (deTurckSmoothRemainder (I := I) g₀ g_bg T₀
                     (lt_of_le_of_lt hδ_le (de_turck_remainder_contraction_threshold_lt_one_of_ne_zero
@@ -797,16 +795,16 @@ theorem de_turck_smooth_remainder_spectral_coercive_split_of_finite_support
                           tensorHs_norm_smul]
                         simpa using hR₀)))).coeff i) ^ 2) ≤
           Cδ₀ * Real.sqrt (∑ i ∈ S,
-              tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) + 1) *
+              Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) + 1) *
                 ((smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) + 1)
                   T₀).coeff i) ^ 2) +
             Crem k * Real.sqrt (∑ i ∈ S,
-              tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+              Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
                 ((smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ))
                   T₀).coeff i) ^ 2) := by
   classical
   obtain ⟨Cδ₀, Crem, hCδ₀_nn, hCδ₀_lt, hCrem_nn, hker⟩ :=
-    deTurckSmoothRemainderDiff_ballUniform_spectralSplit_of_symm (I := I) (M := M) g₀ g_bg a
+    Intrinsic.deTurckSmoothRemainderDiff_ballUniform_spectralSplit_of_symm (I := I) (M := M) g₀ g_bg a
       ha_super
       hR₀ hδ_le hδ_fibre
   refine ⟨Cδ₀, Crem, hCδ₀_nn, hCδ₀_lt, hCrem_nn, ?_⟩
@@ -841,46 +839,46 @@ theorem de_turck_smooth_remainder_spectral_coercive_split_of_finite_support
     rfl
   have hLHS_le :
       Real.sqrt (∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
             ((smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) - 1)
               Rdiff).coeff i) ^ 2) ≤
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) - 1) Rdiff‖ := by
-    rw [TensorHs.norm_eq_sqrt_tsum]
+    rw [Tensor.SobolevScale.TensorHs.norm_eq_sqrt_tsum]
     refine Real.sqrt_le_sqrt ?_
     exact (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) - 1)
       Rdiff).weighted_summable.sum_le_tsum _
-      (fun i _ => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i _) (sq_nonneg _))
-  have hsupp_all : ∀ (τ : ℝ) (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2), i ∉ S →
+      (fun i _ => mul_nonneg (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i _) (sq_nonneg _))
+  have hsupp_all : ∀ (τ : ℝ) (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2), i ∉ S →
       (smoothCcToTensorHs (I := I) (M := M) g₀ τ T₀).coeff i = 0 := by
     intro τ i hi
     rw [smoothCcToTensorHs_coeff]
     have := hsupp i hi
     rwa [smoothCcToTensorHs_coeff] at this
   have hRHS_eq : ∀ (τ : ℝ),
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
+      ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
           ((smoothCcToTensorHs (I := I) (M := M) g₀ τ T₀).coeff i) ^ 2 =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ τ T₀‖ ^ 2 := by
     intro τ
-    rw [TensorHs.norm_sq_eq_tsum]
+    rw [Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
     refine (tsum_eq_sum (s := S) ?_).symm
     intro i hi
     rw [hsupp_all τ i hi]
     ring
   have hRHS1 :
       Real.sqrt (∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) + 1) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) + 1) *
             ((smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) + 1) T₀).coeff i) ^ 2) =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) + 1) T₀‖ := by
     rw [hRHS_eq ((a : ℝ) + (k : ℝ) + 1), Real.sqrt_sq (norm_nonneg _)]
   have hRHS2 :
       Real.sqrt (∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
             ((smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ)) T₀).coeff i) ^ 2) =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ)) T₀‖ := by
     rw [hRHS_eq ((a : ℝ) + (k : ℝ)), Real.sqrt_sq (norm_nonneg _)]
   have hLHS_rw :
       (∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
             ((smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) - 1)
                 (deTurckSmoothRemainder (I := I) g₀ g_bg T₀
                   (lt_of_le_of_lt hδ_le (de_turck_remainder_contraction_threshold_lt_one_of_ne_zero
@@ -894,7 +892,7 @@ theorem de_turck_smooth_remainder_spectral_coercive_split_of_finite_support
                       rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
                           from (zero_smul _ _).symm, smoothCcToTensorHs_smul, tensorHs_norm_smul]
                       simpa using hR₀)))).coeff i) ^ 2) =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
+        ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
             ((smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) - 1) Rdiff).coeff i) ^ 2 :=
     Finset.sum_congr rfl (fun i _ => by rw [hLHS_coeff i])
   rw [hLHS_rw, hRHS1, hRHS2]
@@ -907,9 +905,9 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
     {δ : ℝ} (hδ_le : δ ≤ deTurckRemainderContractionThreshold (Module.finrank ℝ E))
     (hδ_fibre : ∀ (T₀ : SmoothCcTensor g₀ 0 2),
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ ≤ R₀ →
-      DifferentialGeometry.Analysis.Spectral.MetricRealization.metricCauchySchwarzBound
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound
         (I := I) (M := M) g₀
-        (DifferentialGeometry.Analysis.Spectral.MetricRealization.ccTensorBilinSymm
+        (DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm
           (I := I) g₀ T₀) δ)
     (htie : ∀ (T : SmoothCcTensor g₀ 0 2),
       deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
@@ -919,18 +917,18 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
           (lt_of_le_of_lt hδ_le (de_turck_remainder_contraction_threshold_lt_one_of_ne_zero (Module.finrank ℝ E)))
           (hδ_fibre _ (norm_smoothCcToTensorHs_radialScaleSmooth_le (I := I) (M := M) g₀ a
             hR₀.le T)))
-    (U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
+    (U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
     ∃ (Cδ₀ : ℝ) (Crem : ℕ → ℝ), 0 ≤ Cδ₀ ∧ Cδ₀ < 1 ∧ (∀ k, 0 ≤ Crem k) ∧
       ∀ (N : ℕ) (k : ℕ) (t : ℝ),
         Real.sqrt (∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-            tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
               ((deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
                   (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
                     (ccTensor02Symm (I := I) (M := M) g₀
                       (finiteEigenCombo (I := I) (M := M) g₀
                         (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t))))).coeff i -
                 (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2) ≤
+                  (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2) ≤
           Cδ₀ * Real.sqrt (galerkinEnergy (I := I) (M := M)
               (eigenIdxFinset (I := I) (M := M) g₀ N) (U N) ((a : ℝ) + (k : ℝ) + 1) t) +
             Crem k * Real.sqrt (galerkinEnergy (I := I) (M := M)
@@ -976,14 +974,14 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
     intro i hi
     rw [← hbridge ((a : ℝ) + 2), finiteEigenComboHs_coeff, ite_eq_right hi]
   have hTb_L2_off : ∀ i, i ∉ S →
-      tensorL2Coeff (I := I) (M := M)
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
         (SmoothCcTensor.toL2 Tb) i = 0 := by
     intro i hi
     have h := hTb_coeff_off i hi
     rwa [smoothCcToTensorHs_coeff] at h
   have hTs_L2_off : ∀ i, i ∉ S →
-      tensorL2Coeff (I := I) (M := M)
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
         (SmoothCcTensor.toL2 Ts) i = 0 := by
     intro i hi
@@ -999,18 +997,18 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
       (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀).coeff i = 0 := by
     intro i hi
     rw [hsmul, smoothCcToTensorHs_smul]
-    simp only [TensorHs.smul_coeff]
+    simp only [Tensor.SobolevScale.TensorHs.smul_coeff]
     rw [hTs_coeff_off i hi, mul_zero]
   have hzero : (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2) :=
     (zero_smul _ _).symm
-  have hembed0 : (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) =
+  have hembed0 : (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) =
       smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
         (0 : SmoothCcTensor g₀ 0 2) := by
-    refine TensorHs.ext ?_
+    refine Tensor.SobolevScale.TensorHs.ext ?_
     funext j
-    rw [TensorHs.zero_coeff, smoothCcToTensorHs_coeff,
+    rw [Tensor.SobolevScale.TensorHs.zero_coeff, smoothCcToTensorHs_coeff,
       show SmoothCcTensor.toL2 (0 : SmoothCcTensor g₀ 0 2) = 0 from map_zero _,
-      tensorL2Coeff_eq_inner, inner_zero_right]
+      Tensor.SobolevScale.tensorL2Coeff_eq_inner, inner_zero_right]
   have hscale0 : radialScaleSmooth (I := I) (M := M) g₀ a R₀
       (0 : SmoothCcTensor g₀ 0 2) = (0 : SmoothCcTensor g₀ 0 2) := by
     rw [radialScaleSmooth, smul_zero]
@@ -1020,7 +1018,7 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
       (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
             (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) Ts)).coeff i -
           (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i =
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i =
         (smoothCcToTensorHs (I := I) (M := M) g₀ (σ - 1)
             (deTurckSmoothRemainder (I := I) g₀ g_bg T₀ hδ_lt (hδ_fibre T₀ hball))).coeff i -
           (smoothCcToTensorHs (I := I) (M := M) g₀ (σ - 1)
@@ -1031,27 +1029,27 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
                   simpa using hR₀.le)))).coeff i := by
     intro i
     have hNT := congrArg
-      (fun v : TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) => v.coeff i) (htie Ts)
+      (fun v : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) => v.coeff i) (htie Ts)
     have hN0 := congrArg
-      (fun v : TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) => v.coeff i) htie0
+      (fun v : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) => v.coeff i) htie0
     exact congrArg₂ (fun x y : ℝ => x - y)
       (by simpa only [deTurckSmoothN_coeff, smoothCcToTensorHs_coeff] using hNT)
       (by simpa only [deTurckSmoothN_coeff, smoothCcToTensorHs_coeff] using hN0)
-  have hRHS_scale : ∀ (τ : ℝ) (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+  have hRHS_scale : ∀ (τ : ℝ) (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
       (smoothCcToTensorHs (I := I) (M := M) g₀ τ T₀).coeff i =
         c * (smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i := by
     intro τ i
     rw [hsmul, smoothCcToTensorHs_smul]
-    simp only [TensorHs.smul_coeff]
+    simp only [Tensor.SobolevScale.TensorHs.smul_coeff]
   have hD2 : ∀ (τ : ℝ),
-      (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
+      (∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
         ((smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i) ^ 2) ≤
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ * (U N t i) ^ 2 := by
+      ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ * (U N t i) ^ 2 := by
     intro τ
-    have hstep1 : (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
+    have hstep1 : (∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
         ((smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i) ^ 2) =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
-          (tensorL2Coeff (I := I) (M := M)
+        ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
+          (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 (ccTensor02Symm (I := I) (M := M) g₀ Tb)) i) ^ 2 := by
       refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -1059,56 +1057,56 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
     have hstep2 := sum_tensorSobolevWeight_mul_sq_tensorL2Coeff_toL2_ccTensor02Symm_le
       (I := I) (M := M) (g := g₀) τ S
       Tb hTb_L2_off
-    have hstep3 : (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
-        (tensorL2Coeff (I := I) (M := M)
+    have hstep3 : (∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
+        (Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
           (SmoothCcTensor.toL2 Tb) i) ^ 2) =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ * (U N t i) ^ 2 := by
+        ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ * (U N t i) ^ 2 := by
       refine Finset.sum_congr rfl (fun i hi => ?_)
       rw [← smoothCcToTensorHs_coeff (I := I) (M := M) g₀ τ Tb i, ← hbridge τ,
         finiteEigenComboHs_coeff, ite_eq_left hi]
     exact hstep1.le.trans (hstep2.trans hstep3.le)
   have hRHS_le : ∀ (τ : ℝ),
-      Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
+      Real.sqrt (∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
         ((smoothCcToTensorHs (I := I) (M := M) g₀ τ T₀).coeff i) ^ 2) ≤
       Real.sqrt (galerkinEnergy (I := I) (M := M) S (U N) τ t) := by
     intro τ
     rw [galerkinEnergy]
     refine Real.sqrt_le_sqrt ?_
     have hc2 : c ^ 2 ≤ 1 := by nlinarith only [hc_nn, hc_le_one]
-    have hstep : (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
+    have hstep : (∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
         ((smoothCcToTensorHs (I := I) (M := M) g₀ τ T₀).coeff i) ^ 2) ≤
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
+        ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
           ((smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i) ^ 2 := by
       refine Finset.sum_le_sum (fun i hi => ?_)
       rw [hRHS_scale τ i, mul_pow]
-      have hwnn := tensorSobolevWeight_nonneg (I := I) (M := M) i τ
+      have hwnn := Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i τ
       have hsqnn : (0 : ℝ) ≤ ((smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i) ^ 2 :=
         sq_nonneg _
       calc
-        tensorSobolevWeight (I := I) (M := M) i τ *
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
               (c ^ 2 * (smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i ^ 2) =
-            c ^ 2 * (tensorSobolevWeight (I := I) (M := M) i τ *
+            c ^ 2 * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
               (smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i ^ 2) := by
           ac_rfl
-        _ ≤ 1 * (tensorSobolevWeight (I := I) (M := M) i τ *
+        _ ≤ 1 * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
               (smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i ^ 2) :=
           mul_le_mul_of_nonneg_right hc2 (mul_nonneg hwnn hsqnn)
-        _ = tensorSobolevWeight (I := I) (M := M) i τ *
+        _ = Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
               (smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i ^ 2 := one_mul _
     exact le_trans hstep (hD2 τ)
   have hkey := hsplit S k T₀ hTsymm hball hsupp
   have hLHS_rw :
       Real.sqrt (∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
             ((deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
                 (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
                   (ccTensor02Symm (I := I) (M := M) g₀
                     (finiteEigenCombo (I := I) (M := M) g₀ S (U N t))))).coeff i -
               (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2) =
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2) =
         Real.sqrt (∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
             ((smoothCcToTensorHs (I := I) (M := M) g₀ (σ - 1)
                 (deTurckSmoothRemainder (I := I) g₀ g_bg T₀ hδ_lt (hδ_fibre T₀ hball))).coeff i -
               (smoothCcToTensorHs (I := I) (M := M) g₀ (σ - 1)
@@ -1118,7 +1116,7 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
                       rw [hzero, smoothCcToTensorHs_smul, tensorHs_norm_smul]
                       simpa using hR₀.le)))).coeff i) ^ 2) := by
     refine congrArg Real.sqrt (Finset.sum_congr rfl (fun i _ => ?_))
-    exact congrArg (fun x : ℝ => tensorSobolevWeight (I := I) (M := M) i (σ - 1) * x ^ 2)
+    exact congrArg (fun x : ℝ => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ - 1) * x ^ 2)
       (hLHS_eq i)
   exact hLHS_rw.le.trans (hkey.trans
     (add_le_add (mul_le_mul_of_nonneg_left (hRHS_le (σ + 1)) hCδ₀_nn)
@@ -1128,8 +1126,8 @@ set_option backward.isDefEq.respectTransparency false in
 private lemma deTurckSobolevNHa2Symm_finiteEigenComboHs_eq
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
     deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
         (finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 2)) =
       deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
@@ -1146,17 +1144,17 @@ private lemma deTurckSobolevNHa2Symm_zero_eq
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) :
     deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) =
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) =
       deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) := by
-  have hzero_embed : (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) =
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) := by
+  have hzero_embed : (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) =
       smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
         (0 : SmoothCcTensor g₀ 0 2) := by
-    refine TensorHs.ext ?_
+    refine Tensor.SobolevScale.TensorHs.ext ?_
     funext i
-    rw [TensorHs.zero_coeff, smoothCcToTensorHs_coeff,
+    rw [Tensor.SobolevScale.TensorHs.zero_coeff, smoothCcToTensorHs_coeff,
       show SmoothCcTensor.toL2 (0 : SmoothCcTensor g₀ 0 2) = 0 from map_zero _,
-      tensorL2Coeff_eq_inner, inner_zero_right]
+      Tensor.SobolevScale.tensorL2Coeff_eq_inner, inner_zero_right]
   have hccTensor02Symm_zero : ccTensor02Symm (I := I) (M := M) g₀ (0 : SmoothCcTensor g₀ 0 2) =
       (0 : SmoothCcTensor g₀ 0 2) := by
     have h0 := ccTensor02Symm_smul (I := I) (M := M) g₀ (0 : ℝ) (0 : SmoothCcTensor g₀ 0 2)
@@ -1173,16 +1171,16 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem deTurckGalerkinForcingSymm_tame_diff_mass_perScale
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ}
-    (U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
+    (U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
     ∃ (Cδ₀ : ℝ) (Ctame : ℕ → ℝ), 0 ≤ Cδ₀ ∧ Cδ₀ < 1 ∧ (∀ k, 0 ≤ Ctame k) ∧
       ∀ (N : ℕ) (k : ℕ), ∀ t ∈ Set.Ico (0 : ℝ) T,
         ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-            tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
               ((deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
                   (finiteEigenComboHs (I := I) (M := M) g₀
                     (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t) ((a : ℝ) + 2))).coeff i -
                 (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 ≤
+                  (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 ≤
           Cδ₀ ^ 2 * galerkinEnergy (I := I) (M := M)
             (eigenIdxFinset (I := I) (M := M) g₀ N) (U N) ((a : ℝ) + (k : ℝ) + 1) t +
           Ctame k ^ 2 * galerkinEnergy (I := I) (M := M)
@@ -1204,36 +1202,36 @@ private theorem deTurckGalerkinForcingSymm_tame_diff_mass_perScale
   intro N k t _
   have hEq :
       ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-          tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
             ((deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
                 (finiteEigenComboHs (I := I) (M := M) g₀
                   (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t) ((a : ℝ) + 2))).coeff i -
               (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 =
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 =
         ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-          tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
             ((deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
                 (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
                   (ccTensor02Symm (I := I) (M := M) g₀
                     (finiteEigenCombo (I := I) (M := M) g₀
                       (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t))))).coeff i -
               (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 := by
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 := by
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [deTurckSobolevNHa2Symm_finiteEigenComboHs_eq (I := I) (M := M) g₀ g_bg a ha2
         (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t),
       deTurckSobolevNHa2Symm_zero_eq (I := I) (M := M) g₀ g_bg a ha2]
   have hA_nn : 0 ≤ ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-      tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
         ((deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
             (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
               (ccTensor02Symm (I := I) (M := M) g₀
                 (finiteEigenCombo (I := I) (M := M) g₀
                   (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t))))).coeff i -
           (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 :=
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 :=
     Finset.sum_nonneg (fun i _ =>
-      mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i _) (sq_nonneg _))
+      mul_nonneg (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i _) (sq_nonneg _))
   have hmass := mass_le_of_sqrt_split hA_nn
     (galerkinEnergy_nonneg (I := I) (M := M) (eigenIdxFinset (I := I) (M := M) g₀ N)
       (U N) ((a : ℝ) + (k : ℝ) + 1) t)
@@ -1247,12 +1245,12 @@ private theorem deTurckGalerkinForcingSymm_tame_diff_mass_perScale
     Real.sq_sqrt (div_nonneg (by positivity) hden_pos.le)
   have hfinal :
       ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-          tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ) - 1) *
             ((deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
                 (finiteEigenComboHs (I := I) (M := M) g₀
                   (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t) ((a : ℝ) + 2))).coeff i -
               (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 ≤
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 ≤
         Real.sqrt ((1 + Cδ₀ ^ 2) / 2) ^ 2 * galerkinEnergy (I := I) (M := M)
             (eigenIdxFinset (I := I) (M := M) g₀ N) (U N) ((a : ℝ) + (k : ℝ) + 1) t +
           Real.sqrt (Crem k ^ 2 * (1 + Cδ₀ ^ 2) / (1 - Cδ₀ ^ 2)) ^ 2 *
@@ -1269,21 +1267,21 @@ private theorem deTurckGalerkinForcingSymm_seed_mass
     ∃ Cseed : ℕ → ℝ, (∀ k, 0 ≤ Cseed k) ∧
       ∀ (N : ℕ) (k : ℕ),
         ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-            tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
               ((deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 ≤
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 ≤
           Cseed k ^ 2 := by
   obtain ⟨Cseed, hCseed_nn, hb⟩ :=
     deTurckGalerkinForcing_seed_mass (I := I) (M := M) g₀ g_bg a ha_super
   refine ⟨Cseed, hCseed_nn, fun N k => ?_⟩
   calc ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-        tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
           ((deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2
       = ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-          tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
             ((deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 := by
+              (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i) ^ 2 := by
         refine Finset.sum_congr rfl (fun i _ => ?_)
         rw [deTurckSobolevNHa2Symm_zero_eq (I := I) (M := M) g₀ g_bg a ha_super]
     _ ≤ Cseed k ^ 2 := hb N k
@@ -1292,11 +1290,11 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem deTurckGalerkin_forcing_dissipation_perScaleSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ}
-    (U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
+    (U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) :
     ∃ (Cδ : ℝ) (Cmid seed : ℕ → ℝ), Cδ < 2 ∧ (∀ k, 0 ≤ Cmid k) ∧
       ∀ (N : ℕ) (k : ℕ), ∀ t ∈ Set.Ico (0 : ℝ) T,
         2 * ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-            tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
               (U N t i * deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i) ≤
           Cδ * galerkinEnergy (I := I) (M := M) (eigenIdxFinset (I := I) (M := M) g₀ N)
               (U N) ((a : ℝ) + (k : ℝ) + 1) t +
@@ -1319,7 +1317,7 @@ private theorem deTurckGalerkin_forcing_dissipation_perScaleSymm
   set σ : ℝ := (a : ℝ) + (k : ℝ) with hσ
   set v := finiteEigenComboHs (I := I) (M := M) g₀ S (U N t) ((a : ℝ) + 2) with hv
   set w0 := deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-    (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) with hw0
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) with hw0
   set w := deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a v with hw
   have hUcoeff : ∀ i ∈ S, U N t i = v.coeff i := by
     intro i hi
@@ -1329,75 +1327,75 @@ private theorem deTurckGalerkin_forcing_dissipation_perScaleSymm
     intro i hi
     rw [deTurckGalerkinForcingSymm_apply, ite_eq_left hi]
   have hLHS_eq :
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ *
+      ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (U N t i * deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i) =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ *
+        ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (v.coeff i * ((w.coeff i - w0.coeff i) + w0.coeff i)) := by
     refine Finset.sum_congr rfl (fun i hi => ?_)
     rw [hUcoeff i hi, hFcoeff i hi]; ring
   have hsplit :
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ *
+      ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (v.coeff i * ((w.coeff i - w0.coeff i) + w0.coeff i)) =
-        (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ *
+        (∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
             (v.coeff i * (w.coeff i - w0.coeff i))) +
-          ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ *
+          ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
             (v.coeff i * w0.coeff i) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun i _ => ?_); ring
   have hEσ1 : galerkinEnergy (I := I) (M := M) S (U N) (σ + 1) t =
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (v.coeff i) ^ 2 := by
+      ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (v.coeff i) ^ 2 := by
     unfold galerkinEnergy
     refine Finset.sum_congr rfl (fun i hi => ?_)
     rw [hUcoeff i hi]
   have hEσ : galerkinEnergy (I := I) (M := M) S (U N) σ t =
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (v.coeff i) ^ 2 := by
+      ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (v.coeff i) ^ 2 := by
     unfold galerkinEnergy
     refine Finset.sum_congr rfl (fun i hi => ?_)
     rw [hUcoeff i hi]
   have htame_k := htame N k t ht
   have hseed_k := hseed N k
   have hmass_general :
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
+      ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
           (w.coeff i - w0.coeff i) ^ 2 ≤
         Cδ₀ ^ 2 * galerkinEnergy (I := I) (M := M) S (U N) (σ + 1) t +
           Ctame k ^ 2 * galerkinEnergy (I := I) (M := M) S (U N) σ t := htame_k
   have hTame :
-      2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ *
+      2 * ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (v.coeff i * (w.coeff i - w0.coeff i)) ≤
         (1 + Cδ₀ ^ 2) * galerkinEnergy (I := I) (M := M) S (U N) (σ + 1) t +
           Ctame k ^ 2 * galerkinEnergy (I := I) (M := M) S (U N) σ t := by
-    have hcs := two_mul_sum_crossScale_le_eps (I := I) (M := M) S σ
+    have hcs := Tensor.SobolevScale.Pairing.CrossScaleCauchySchwarz.TensorHeatEquation.two_mul_sum_crossScale_le_eps (I := I) (M := M) S σ
       (fun i => v.coeff i) (fun i => w.coeff i - w0.coeff i) (ε := 1) one_pos
     have hmass' :
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
+        ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
             (w.coeff i - w0.coeff i) ^ 2 ≤
-          Cδ₀ ^ 2 * (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) *
+          Cδ₀ ^ 2 * (∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 1) *
               (v.coeff i) ^ 2) +
-            Ctame k ^ 2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ *
+            Ctame k ^ 2 * ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
               (v.coeff i) ^ 2 := by
       rw [hEσ1, hEσ] at hmass_general; exact hmass_general
     rw [hEσ1, hEσ]
-    calc 2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ *
+    calc 2 * ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
             (v.coeff i * (w.coeff i - w0.coeff i))
-        ≤ 1 * (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (v.coeff i) ^ 2) +
-            1⁻¹ * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
+        ≤ 1 * (∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (v.coeff i) ^ 2) +
+            1⁻¹ * ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
               (w.coeff i - w0.coeff i) ^ 2 := hcs
       _ ≤ (1 + Cδ₀ ^ 2) *
-            (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (v.coeff i) ^ 2) +
-            Ctame k ^ 2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ *
+            (∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (v.coeff i) ^ 2) +
+            Ctame k ^ 2 * ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
               (v.coeff i) ^ 2 := by
           rw [one_mul, inv_one, one_mul]; nlinarith only [hmass']
   have hSeed :
-      2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (v.coeff i * w0.coeff i) ≤
+      2 * ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (v.coeff i * w0.coeff i) ≤
         2 * Cseed k *
           Real.sqrt (galerkinEnergy (I := I) (M := M) S (U N) σ t) := by
-    have hmono : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (w0.coeff i) ^ 2 ≤
+    have hmono : ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ * (w0.coeff i) ^ 2 ≤
         Cseed k ^ 2 := hseed_k
-    have hbound := two_mul_sum_sameScale_le_sqrt (I := I) (M := M) S σ
+    have hbound := Tensor.SobolevScale.Pairing.CrossScaleCauchySchwarz.TensorHeatEquation.two_mul_sum_sameScale_le_sqrt (I := I) (M := M) S σ
       (fun i => v.coeff i) (fun i => w0.coeff i) (hCseed_nn k) hmono
     rw [hEσ]; exact hbound
   have hfinal :
-      2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ *
+      2 * ∑ i ∈ S, Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ *
           (U N t i * deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i) ≤
         (1 + Cδ₀ ^ 2) * galerkinEnergy (I := I) (M := M) S (U N) (σ + 1) t +
           Ctame k ^ 2 * galerkinEnergy (I := I) (M := M) S (U N) σ t +
@@ -1411,12 +1409,12 @@ set_option backward.isDefEq.respectTransparency false in
 theorem deTurckGalerkin_forcing_closure_perScaleSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ}
-    (U : ℕ → ℝ → Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
+    (U : ℕ → ℝ → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hU0 : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N, U N 0 i = 0) :
     ∃ (Cδ : ℝ) (Cmid seed B0 : ℕ → ℝ), Cδ < 2 ∧ (∀ k, 0 ≤ Cmid k) ∧
       (∀ (N : ℕ) (k : ℕ), ∀ t ∈ Set.Ico (0 : ℝ) T,
         2 * ∑ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
-            tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((a : ℝ) + (k : ℝ)) *
               (U N t i * deTurckGalerkinForcingSymm (I := I) (M := M) g₀ g_bg a U N t i) ≤
           Cδ * galerkinEnergy (I := I) (M := M) (eigenIdxFinset (I := I) (M := M) g₀ N)
               (U N) ((a : ℝ) + (k : ℝ) + 1) t +

@@ -10,10 +10,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E H M : Type*}
@@ -22,10 +21,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem lExpTrace_eq_laplacian_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -67,7 +66,7 @@ private theorem lExpTrace_eq_laplacian_of_rm
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 private theorem lK_quotient_eq_of_mem_lMinDomain
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {Z : E} {s : ℝ}
     (hmin : (Z, s) ∈ lMinDomain S D T x) :
     lK S T (lRegularizedCurve S D T x Z) (Real.sqrt s) / (2 * s * Real.sqrt s) =
@@ -87,8 +86,8 @@ private theorem lK_quotient_eq_of_mem_lMinDomain
     exact (lLength_squareRootReparametrization_eq_lRegularizedAction S T
       (lRegularizedCurve S D T x Z) s hs.le).symm
   have henergy := lK_ray_energy S hS T x Z hb hbdom
-  have hvel : lVelocity (I := I) (lRegularizedCurve S D T x Z) b =
-      (2 * b) • lVelocity (I := I) (fun r => lExp S D T x Z r) s :=
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b =
+      (2 * b) • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => lExp S D T x Z r) s :=
     lExp_velocity_sqrt S T x Z hs
   have hend : lRegularizedCurve S D T x Z b = lExp S D T x Z s := rfl
   have hlag : lRegularizedLagrangian S T (lRegularizedCurve S D T x Z) b =
@@ -96,8 +95,8 @@ private theorem lK_quotient_eq_of_mem_lMinDomain
         S.scalar (T - s) (lExp S D T x Z s)) := by
     simp only [lRegularizedLagrangian, hvel, hbsq, hend]
     change (1 / 2 : ℝ) * (S.metric (T - s)).inner (lExp S D T x Z s)
-        ((2 * b) • lVelocity (I := I) (fun r => lExp S D T x Z r) s)
-        ((2 * b) • lVelocity (I := I) (fun r => lExp S D T x Z r) s) + _ = _
+        ((2 * b) • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => lExp S D T x Z r) s)
+        ((2 * b) • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => lExp S D T x Z r) s) + _ = _
     simp only [map_smul, smul_apply, smul_eq_mul, lSpeedSq]
     rw [← hbsq]
     ring
@@ -114,7 +113,7 @@ private theorem lK_quotient_eq_of_mem_lMinDomain
 variable [ConnectedSpace M]
 
 theorem redLength_laplacian_eq_of_redVolume_eq_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -161,7 +160,7 @@ theorem redLength_laplacian_eq_of_redVolume_eq_one
   linarith only [hzero]
 
 theorem redLength_conjugateHeat_of_redVolume_eq_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,

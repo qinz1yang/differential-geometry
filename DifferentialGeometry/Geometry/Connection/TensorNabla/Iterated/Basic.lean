@@ -8,13 +8,13 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.Bundl
 
 @[expose] public section
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+section
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.Geometry.TensorField
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -38,14 +38,14 @@ end Model
 
 end
 
-end TensorLieDeriv
+end
 
-namespace Tensor0SBundle
+
 
 noncomputable section
 
-open Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.TensorLieDeriv
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -59,7 +59,7 @@ variable [IsManifold I (∞ : WithTop ℕ∞) M]
 omit [IsManifold I ∞ M] in
 theorem totalNabla0SFun_congr (s : ℕ)
     {cov cov' : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {α β : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    {α β : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
     (hcov : cov = cov') (hα : α = β) (x : M) :
     totalNabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -79,7 +79,7 @@ theorem totalNabla0SFun_congr_of_agree
     [IsManifold I 1 M] [IsManifold I 2 M]
     (s : ℕ)
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M)
     (hDC : ∀ σ : (y : M) → TangentSpace I y,
       MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x) :
@@ -99,7 +99,7 @@ theorem totalNabla0SRegular_congr
     [IsManifold I 1 M] [IsManifold I 2 M]
     (s : ℕ)
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
       MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
@@ -113,7 +113,7 @@ theorem totalNabla0SRegular_congr
 omit [IsManifold I ∞ M] in
 @[simp] theorem totalNabla0S_apply (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hreg : TotalNabla0SRegular (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       s cov α)
@@ -132,7 +132,7 @@ theorem totalNabla0S_congr
     [IsManifold I 1 M] [IsManifold I 2 M]
     (s : ℕ)
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hD : TotalNabla0SRegular s D α) (hC : TotalNabla0SRegular s C α)
     (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
@@ -144,7 +144,7 @@ theorem totalNabla0S_congr
 omit [IsManifold I ∞ M] in
 theorem totalNabla0SFun_apply_tangentConstInChart (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x₀ : M) (X : E) (slots : Fin s → E) :
     totalNabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -188,7 +188,7 @@ omit [IsManifold I ∞ M] in
 theorem totalNabla0SFun_apply_section (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) (slots : Fin s → TangentSpace I x) :
     totalNabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -246,7 +246,7 @@ theorem totalNabla0SFun_apply_section (s : ℕ)
   have htotal := totalNabla0SFun_apply_tangentConstInChart
     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     s cov α x Xmodel slotsModel
-  have hself := nabla0SFun_apply_selfChart_slots
+  have hself := RawDefs.nabla0SFun_apply_selfChart_slots
     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     s cov X α x slotsModel
   have hfixed := fixedChartNabla0SModel_apply_slots
@@ -278,7 +278,7 @@ theorem totalNabla0SFun_apply_section (s : ℕ)
       fixedChartNabla0SModel (𝕜 := 𝕜) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s cov X α x y₀ slotsModel := by
           rw [hfixed]
-          rw [covariantDeriv_tensor0SModelAt_apply_slots]
+          rw [TensorNabla.Model.covariantDeriv_tensor0SModelAt_apply_slots]
           rw [hmpull]
           have hΓ (v : E) :
               connectionEndomorphismInChartL (𝕜 := 𝕜) (I := I) cov x
@@ -313,14 +313,14 @@ omit [IsManifold I ∞ M] in
 theorem totalNabla0SFun_eval_section (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) (slots : Fin s → TangentSpace I x) :
-    Tensor0SSpace.eval
+    TensorField.Tensor0SSpace.eval
         (totalNabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
           s cov α x)
         (Fin.cons (X x) slots) =
-      Tensor0SSpace.eval
+      TensorField.Tensor0SSpace.eval
         (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
           s cov X α x)
         slots := by
@@ -331,9 +331,9 @@ theorem totalNabla0SFun_eval_section (s : ℕ)
 omit [IsManifold I ∞ M] in
 theorem TotalNabla0SRealizes.apply {s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    {α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
-    {nablaAlpha : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    {nablaAlpha : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)}
     (h : TotalNabla0SRealizes (𝕜 := 𝕜) (E := E) (H := H)
       (I := I) (M := M) s cov α nablaAlpha)
@@ -347,7 +347,7 @@ theorem TotalNabla0SRealizes.apply {s : ℕ}
 omit [IsManifold I ∞ M] in
 theorem totalNabla0S_realizes (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (hreg : TotalNabla0SRegular (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       s cov α) :
@@ -369,9 +369,9 @@ theorem totalNabla0SRealizes_congr
     [IsManifold I 1 M] [IsManifold I 2 M]
     (s : ℕ)
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
-    (nablaAlpha : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (nablaAlpha : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1))
     (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
       MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
@@ -393,7 +393,7 @@ theorem CanonicalSpatialDerivs0S.nablaA_eq_of_agree
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] [T2Space M]
     {s : ℕ}
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (dD : CanonicalSpatialDerivs0S D A) (dC : CanonicalSpatialDerivs0S C A)
     (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
@@ -419,7 +419,7 @@ theorem CanonicalSpatialDerivs0S.nabla2A_eq_of_agree
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] [T2Space M]
     {s : ℕ}
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (dD : CanonicalSpatialDerivs0S D A) (dC : CanonicalSpatialDerivs0S C A)
     (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
@@ -449,7 +449,7 @@ def CanonicalSpatialDerivs0S.changeConnection
     [IsManifold I 1 M] [IsManifold I 2 M]
     {s : ℕ}
     {D : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    {A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
     (d : CanonicalSpatialDerivs0S D A)
     (C : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -466,7 +466,7 @@ def CanonicalSpatialDerivs0S.changeConnection
 omit [IsManifold I ∞ M] in
 @[ext] theorem CanonicalSpatialDerivs0S.ext {s : ℕ}
     {D : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    {A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
     {d e : CanonicalSpatialDerivs0S D A}
     (h₁ : d.nablaA = e.nablaA) (h₂ : d.nabla2A = e.nabla2A) : d = e := by
@@ -478,9 +478,9 @@ omit [IsManifold I ∞ M] in
 
 theorem TotalNabla0SRealizes.eval_smooth_slots {s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    {α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
-    {nablaAlpha : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H)
+    {nablaAlpha : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1)}
     (h : TotalNabla0SRealizes (𝕜 := 𝕜) (E := E) (H := H)
       (I := I) (M := M) s cov α nablaAlpha)
@@ -506,15 +506,15 @@ theorem TotalNabla0SRealizes.eval_smooth_slots {s : ℕ}
             α x₀
               (Function.update (fun b : Fin s => V b x₀) a
                 ((cov (fun p : M => V a p) x₀) (X x₀))) := by
-          exact nabla0SFun_eval_smooth_slots
+          exact Regularity.nabla0SFun_eval_smooth_slots
             (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
             cov X V α x₀
 
 theorem TotalNabla0SRealizes.eval_C1_slots {s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    {α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
-    {nablaAlpha : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H)
+    {nablaAlpha : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1)}
     (h : TotalNabla0SRealizes (𝕜 := 𝕜) (E := E) (H := H)
       (I := I) (M := M) s cov α nablaAlpha)
@@ -542,21 +542,21 @@ theorem TotalNabla0SRealizes.eval_C1_slots {s : ℕ}
             α x₀
               (Function.update (fun b : Fin s => V b x₀) a
                 ((cov (V a) x₀) (X x₀))) := by
-          exact nabla0SFun_eval_C1_slots
+          exact Regularity.nabla0SFun_eval_C1_slots
             (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
             cov X V α x₀ hV_at
 
 omit [IsManifold I ∞ M] in
 theorem TotalNablaRSRealizes.apply {r s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    {T : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s}
-    {nablaT : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    {nablaT : TensorField.Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r (s + 1)}
     (h : TotalNablaRSRealizes (𝕜 := 𝕜) (E := E) (H := H)
       (I := I) (M := M) r s cov T nablaT)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (x : M) (β : Tensor0SSpace r I x) (slots : Fin s → TangentSpace I x) :
+    (x : M) (β : TensorField.Tensor0SSpace r I x) (slots : Fin s → TangentSpace I x) :
     nablaT x β (Fin.cons (X x) slots) =
       nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         r s cov X T x β slots :=
@@ -569,9 +569,9 @@ theorem TotalNablaRSRealizes.apply {r s : ℕ}
 omit [IsManifold I ∞ M] in
 theorem higherCovDeriv0SRealizes_two_apply {s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {nablaAlpha : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    {nablaAlpha : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)}
-    {nabla2Alpha : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    {nabla2Alpha : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) ((s + 1) + 1)}
     (h2 : TotalNabla0SRealizes (𝕜 := 𝕜) (E := E) (H := H)
       (I := I) (M := M) (s + 1) cov nablaAlpha nabla2Alpha)
@@ -586,8 +586,8 @@ end
 
 section RealLinearity
 
-open Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.TensorLieDeriv
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -604,7 +604,7 @@ theorem nabla0SFun_sub_cov
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
-    (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) :
     ((nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -617,8 +617,8 @@ theorem nabla0SFun_sub_cov
             (((CovariantDerivative.difference cov cov' x) (V a x)) (X x))) := by
   classical
   let slots : Fin s -> TangentSpace I x := fun a => V a x
-  have hcov := nabla0SFun_eval_smooth_slots (I := I) cov X V α x
-  have hcov' := nabla0SFun_eval_smooth_slots (I := I) cov' X V α x
+  have hcov := Regularity.nabla0SFun_eval_smooth_slots (I := I) cov X V α x
+  have hcov' := Regularity.nabla0SFun_eval_smooth_slots (I := I) cov' X V α x
   have hdiff (a : Fin s) :
       α x
           (Function.update slots a ((cov (fun p : M => V a p) x) (X x))) -
@@ -679,7 +679,7 @@ theorem nabla0SFun_sub_cov_two
     [ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I]
     (cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x : M) :
     ((nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -752,7 +752,7 @@ theorem nabla0SFun_sub_cov_two
 theorem nabla0SFun_add [T2Space M] {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (α β : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α β : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) :
     nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -765,7 +765,7 @@ theorem nabla0SFun_add [T2Space M] {s : ℕ}
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro idx
   let V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) :=
@@ -782,16 +782,16 @@ theorem nabla0SFun_add [T2Space M] {s : ℕ}
   have hslots : (fun a : Fin s => V a x) = fun a : Fin s => basis (idx a) := by
     funext a
     exact hV a
-  have hsum := nabla0SFun_eval_smooth_slots (I := I) cov X V (α + β) x
-  have hα := nabla0SFun_eval_smooth_slots (I := I) cov X V α x
-  have hβ := nabla0SFun_eval_smooth_slots (I := I) cov X V β x
+  have hsum := Regularity.nabla0SFun_eval_smooth_slots (I := I) cov X V (α + β) x
+  have hα := Regularity.nabla0SFun_eval_smooth_slots (I := I) cov X V α x
+  have hβ := Regularity.nabla0SFun_eval_smooth_slots (I := I) cov X V β x
   have hfα : MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M => α p (fun a : Fin s => V a p)) x :=
-    (tensor0SField_eval_smooth_slots_contMDiffAt (I := I) α V x).mdifferentiableAt
+    (Regularity.tensor0SField_eval_smooth_slots_contMDiffAt (I := I) α V x).mdifferentiableAt
       (by simp)
   have hfβ : MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M => β p (fun a : Fin s => V a p)) x :=
-    (tensor0SField_eval_smooth_slots_contMDiffAt (I := I) β V x).mdifferentiableAt
+    (Regularity.tensor0SField_eval_smooth_slots_contMDiffAt (I := I) β V x).mdifferentiableAt
       (by simp)
   have hext :
       mvfderiv (I := I)
@@ -810,7 +810,7 @@ theorem nabla0SFun_add [T2Space M] {s : ℕ}
             (fun p : M => β p (fun a : Fin s => V a p)) x (X x)
     rw [mvfderiv_add hfα hfβ]
     rfl
-  simp only [component0S_apply]
+  simp only [TensorField.Coordinates.component0S_apply]
   rw [← hslots]
   change
     (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -841,7 +841,7 @@ theorem nabla0SFun_smul [T2Space M] {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (c : Real)
-    (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) :
     nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -852,7 +852,7 @@ theorem nabla0SFun_smul [T2Space M] {s : ℕ}
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro idx
   let V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) :=
@@ -869,11 +869,11 @@ theorem nabla0SFun_smul [T2Space M] {s : ℕ}
   have hslots : (fun a : Fin s => V a x) = fun a : Fin s => basis (idx a) := by
     funext a
     exact hV a
-  have hsmul := nabla0SFun_eval_smooth_slots (I := I) cov X V (c • α) x
-  have hα := nabla0SFun_eval_smooth_slots (I := I) cov X V α x
+  have hsmul := Regularity.nabla0SFun_eval_smooth_slots (I := I) cov X V (c • α) x
+  have hα := Regularity.nabla0SFun_eval_smooth_slots (I := I) cov X V α x
   have hfα : MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M => α p (fun a : Fin s => V a p)) x :=
-    (tensor0SField_eval_smooth_slots_contMDiffAt (I := I) α V x).mdifferentiableAt
+    (Regularity.tensor0SField_eval_smooth_slots_contMDiffAt (I := I) α V x).mdifferentiableAt
       (by simp)
   have hext :
       mvfderiv (I := I)
@@ -883,7 +883,7 @@ theorem nabla0SFun_smul [T2Space M] {s : ℕ}
             (fun p : M => α p (fun a : Fin s => V a p)) x (X x) := by
     have h := DifferentialGeometry.mvfderiv_const_mul I c hfα
     exact congrArg (fun L : TangentSpace I x →L[Real] Real => L (X x)) h
-  simp only [component0S_apply]
+  simp only [TensorField.Coordinates.component0S_apply]
   rw [← hslots]
   change
     (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -909,10 +909,10 @@ theorem nabla0SFun_smul [T2Space M] {s : ℕ}
 
 theorem TotalNabla0SRealizes.add [T2Space M] {s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {α β : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    {α β : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
     {nablaAlpha nablaBeta :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (s + 1)}
     (hα : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) s cov α nablaAlpha)
@@ -939,10 +939,10 @@ theorem TotalNabla0SRealizes.add [T2Space M] {s : ℕ}
 theorem TotalNabla0SRealizes.smul [T2Space M] {s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
     (c : Real)
-    {α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    {α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
     {nablaAlpha :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (s + 1)}
     (hα : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) s cov α nablaAlpha) :
@@ -962,5 +962,5 @@ theorem TotalNabla0SRealizes.smul [T2Space M] {s : ℕ}
 
 end RealLinearity
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated

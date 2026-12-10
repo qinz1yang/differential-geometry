@@ -24,7 +24,7 @@ import all Mathlib.Topology.Neighborhoods
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter DifferentialGeometry
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric
 open scoped Manifold Topology ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Measure
 
@@ -39,7 +39,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 def euclideanChartHaar (g : SmoothRiemannianMetric I M) (p : M) :
     MeasureTheory.Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-  (modelHaar (E := E)).map (metricChartEuclideanEquiv g p)
+  (Analysis.Integration.Measure.Chart.modelHaar (E := E)).map (metricChartEuclideanEquiv g p)
 
 instance euclideanChartHaar_isAddHaarMeasure (g : SmoothRiemannianMetric I M) (p : M) :
     (euclideanChartHaar g p).IsAddHaarMeasure :=
@@ -59,7 +59,7 @@ theorem ae_euclideanChart_symm_of_riemannianVolumeMeasure
     intro y hy
     simpa only [A, ContinuousLinearEquiv.symm_apply_apply] using hs (A y) hy
   have hraw := ae_restrict_of_ae_restrict_of_subset hsub
-    (ae_extChartAt_symm_of_riemannianVolumeMeasure g p hP)
+    (Analysis.Integration.Chart.Measure.ae_extChartAt_symm_of_riemannianVolumeMeasure g p hP)
   simpa only [A, ContinuousLinearEquiv.symm_apply_apply] using hraw
 
 variable {F H' N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

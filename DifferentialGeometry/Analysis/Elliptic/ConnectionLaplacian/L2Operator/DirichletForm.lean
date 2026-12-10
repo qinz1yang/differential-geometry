@@ -4,12 +4,11 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.L2Opera
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
@@ -18,8 +17,7 @@ namespace Analysis
 namespace Elliptic
 namespace ConnectionLaplacian
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

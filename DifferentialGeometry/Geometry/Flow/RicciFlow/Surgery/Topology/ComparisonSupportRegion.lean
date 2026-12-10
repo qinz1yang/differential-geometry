@@ -92,8 +92,8 @@ import all Mathlib.Topology.Order.OrderClosed
 section SupportRegionNeckMerge
 
 attribute [local instance]
-  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts
-  DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreSmooth
+  DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.coreCharts
+  DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.coreSmooth
 
 noncomputable section
 
@@ -106,39 +106,39 @@ universe u
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
   (c : ConnectedComponents (H.stage i.succ).Carrier)
 
 theorem neckBuffer_preconnectedSpace (b : G.ChildBoundary c) :
-    PreconnectedSpace (neckBuffer (G.static b.1).delta) := by
-  have hsphere : PreconnectedSpace (Sphere 2) :=
+    PreconnectedSpace (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) := by
+  have hsphere : PreconnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :=
     isPreconnected_iff_preconnectedSpace.mp
       ((isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
         (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one).isPreconnected)
   have hInt : PreconnectedSpace (Ioo (-((G.static b.1).delta)⁻¹ - 1)
       (((G.static b.1).delta)⁻¹ + 1)) :=
     isPreconnected_iff_preconnectedSpace.mp isPreconnected_Ioo
-  have hset : (neckBuffer (G.static b.1).delta : Set (NeckCylinder)) =
+  have hset : (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta : Set (DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)) =
       Set.univ ×ˢ Ioo (-((G.static b.1).delta)⁻¹ - 1) (((G.static b.1).delta)⁻¹ + 1) := by
     ext x
     exact ⟨fun h => ⟨trivial, h.1, h.2⟩, fun h => ⟨h.2.1, h.2.2⟩⟩
-  have hpre : IsPreconnected (neckBuffer (G.static b.1).delta : Set (NeckCylinder)) := by
+  have hpre : IsPreconnected (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta : Set (DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)) := by
     rw [hset]
     exact hsphere.isPreconnected_univ.prod isPreconnected_Ioo
   exact isPreconnected_iff_preconnectedSpace.mp hpre
 
 theorem staticNeckChart_mem_parent (b : G.ChildBoundary c)
-    (z : neckBuffer (G.static b.1).delta) :
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) :
     ConnectedComponents.mk (((G.static b.1).neck.chart z).1 :
       (H.stage i.castSucc).Carrier) = G.transition.childParent c := by
-  let : PreconnectedSpace (neckBuffer (G.static b.1).delta) :=
+  let : PreconnectedSpace (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) :=
     G.neckBuffer_preconnectedSpace c b
-  have hpre : IsPreconnected (Set.range fun w : neckBuffer (G.static b.1).delta =>
+  have hpre : IsPreconnected (Set.range fun w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta =>
       (((G.static b.1).neck.chart w).1 : (H.stage i.castSucc).Carrier)) :=
     isPreconnected_range (continuous_subtype_val.comp (G.static b.1).neck.chart.continuous)
-  let y : Sphere 2 := DifferentialGeometry.Topology.sphereTwoNorth
-  set z0 : neckBuffer (G.static b.1).delta :=
+  let y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := DifferentialGeometry.Topology.sphereTwoNorth
+  set z0 : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta :=
     (G.collarParameter c b (y, ⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩)).1 with hz0
   have hpar : ConnectedComponents.mk (((G.static b.1).neck.chart z0).1 :
       (H.stage i.castSucc).Carrier) = G.transition.childParent c := by
@@ -152,15 +152,15 @@ theorem staticNeckChart_mem_parent (b : G.ChildBoundary c)
   exact (ConnectedComponents.coe_eq_coe'.mpr hmem).trans hpar
 
 noncomputable def staticNeckPoint (b : G.ChildBoundary c)
-    (z : neckBuffer (G.static b.1).delta) : (G.Parent c).Carrier :=
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) : (G.Parent c).Carrier :=
   ⟨((G.static b.1).neck.chart z).1, G.staticNeckChart_mem_parent c b z⟩
 
 @[simp]
-theorem staticNeckPoint_apply (b : G.ChildBoundary c) (z : neckBuffer (G.static b.1).delta) :
+theorem staticNeckPoint_apply (b : G.ChildBoundary c) (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) :
     (G.staticNeckPoint c b z).1 = ((G.static b.1).neck.chart z).1 := rfl
 
 theorem staticNeckPoint_mem_core (b : G.ChildBoundary c)
-    (z : neckBuffer (G.static b.1).delta) (hz : 0 ≤ z.1.2) :
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) (hz : 0 ≤ z.1.2) :
     ((G.static b.1).neck.chart z).1 ∈ G.transition.trace.tubes.core := by
   rw [G.staticNeckChart_eq_neckChart b.1 z]
   refine G.mem_core_of_neckChart_one_le_abs b.1.1.1 _ ?_
@@ -169,10 +169,10 @@ theorem staticNeckPoint_mem_core (b : G.ChildBoundary c)
   linarith
 
 theorem staticNeckPoint_mem_childCore_range (b : G.ChildBoundary c)
-    (z : neckBuffer (G.static b.1).delta) (hz : 0 ≤ z.1.2) :
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) (hz : 0 ≤ z.1.2) :
     G.staticNeckPoint c b z ∈ Set.range (G.transition.childCoreIntoParent c) := by
   have hδpos : 0 < ((G.static b.1).delta)⁻¹ := inv_pos.mpr (G.static b.1).neck.delta_pos
-  have hbuf : ∀ τ ∈ Icc (0 : ℝ) z.1.2, (z.1.1, τ) ∈ neckBuffer (G.static b.1).delta := by
+  have hbuf : ∀ τ ∈ Icc (0 : ℝ) z.1.2, (z.1.1, τ) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta := by
     intro τ hτ
     exact ⟨by linarith [z.2.1, hτ.1, hδpos], by linarith [hτ.2, z.2.2]⟩
   let : PreconnectedSpace ↑(Icc (0 : ℝ) z.1.2) :=
@@ -181,7 +181,7 @@ theorem staticNeckPoint_mem_childCore_range (b : G.ChildBoundary c)
     ⟨((G.static b.1).neck.chart ⟨(z.1.1, τ.1), hbuf τ.1 τ.2⟩).1,
       G.staticNeckPoint_mem_core c b ⟨(z.1.1, τ.1), hbuf τ.1 τ.2⟩ τ.2.1⟩
   have hdom : Continuous (fun τ : ↑(Icc (0 : ℝ) z.1.2) =>
-      (⟨(z.1.1, τ.1), hbuf τ.1 τ.2⟩ : neckBuffer (G.static b.1).delta)) := by
+      (⟨(z.1.1, τ.1), hbuf τ.1 τ.2⟩ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta)) := by
     apply Continuous.subtype_mk
     exact continuous_const.prodMk continuous_subtype_val
   have hchartcont : Continuous (fun τ : ↑(Icc (0 : ℝ) z.1.2) =>
@@ -199,14 +199,14 @@ theorem staticNeckPoint_mem_childCore_range (b : G.ChildBoundary c)
     have harg : (G.collarParameter c b
           (z.1.1, ⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩)).1 =
         (⟨(z.1.1, (0 : ℝ)), hbuf 0 ⟨le_rfl, hz⟩⟩ :
-          neckBuffer (G.static b.1).delta) := by
+          DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) := by
       apply Subtype.ext
       rw [G.collarParameter_apply c b]
     rw [show ((G.static b.1).neck.chart
           ⟨(z.1.1, (0 : ℝ)), hbuf 0 ⟨le_rfl, hz⟩⟩).1 =
         G.collarChartFun c b
           (z.1.1, ⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩) from
-      congrArg (fun w : neckBuffer (G.static b.1).delta =>
+      congrArg (fun w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta =>
         ((G.static b.1).neck.chart w).1) harg.symm]
     exact G.collarChartFun_zero_eq_boundarySphere c b z.1.1
   have hpoint : ray ⟨z.1.2, ⟨hz, le_rfl⟩⟩ = ⟨((G.static b.1).neck.chart z).1,
@@ -229,7 +229,7 @@ theorem staticNeckPoint_mem_childCore_range (b : G.ChildBoundary c)
   exact ⟨⟨_, hsame⟩, rfl⟩
 
 theorem staticNeckPoint_mem_collarMap_range (b : G.ChildBoundary c)
-    (z : neckBuffer (G.static b.1).delta) (hlev : G.comparisonLevel c b ≤ z.1.2)
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) (hlev : G.comparisonLevel c b ≤ z.1.2)
     (h0 : z.1.2 ≤ 0) :
     G.staticNeckPoint c b z ∈ Set.range (G.collarMap c b) := by
   let τ : ↑(Icc (G.comparisonLevel c b) 0) := ⟨z.1.2, hlev, h0⟩
@@ -239,11 +239,11 @@ theorem staticNeckPoint_mem_collarMap_range (b : G.ChildBoundary c)
   refine ⟨(z.1.1, τ), ?_⟩
   apply Subtype.ext
   rw [G.collarMap_apply]
-  exact congrArg (fun w : neckBuffer (G.static b.1).delta =>
+  exact congrArg (fun w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta =>
     ((G.static b.1).neck.chart w).1) harg
 
 theorem staticNeckPoint_notMem_supportRegion (b : G.ChildBoundary c)
-    (z : neckBuffer (G.static b.1).delta) (hlt : z.1.2 < G.comparisonLevel c b) :
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) (hlt : z.1.2 < G.comparisonLevel c b) :
     G.staticNeckPoint c b z ∉ supportRegion G c := by
   intro hmem
   rw [supportRegion, mem_union, mem_iUnion] at hmem
@@ -272,7 +272,7 @@ theorem staticNeckPoint_notMem_supportRegion (b : G.ChildBoundary c)
       have h2 : (G.collarParameter c b w).1 = z :=
         (G.static b.1).neck.chart_smooth.isEmbedding.injective (Subtype.ext harg_eq.symm)
       have hw2 : (w.2 : ℝ) = z.1.2 := by
-        have hval := congrArg (fun u : neckBuffer (G.static b.1).delta => u.1.2) h2
+        have hval := congrArg (fun u : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta => u.1.2) h2
         rw [G.collarParameter_apply c b w] at hval
         exact hval
       exact absurd (hw2 ▸ w.2.2.1) (not_le.mpr hlt)
@@ -299,7 +299,7 @@ theorem staticNeckPoint_notMem_supportRegion (b : G.ChildBoundary c)
         (Set.mem_range_self _) ⟨_, Subtype.ext htube.symm⟩
 
 theorem staticNeckPoint_mem_supportRegion_iff (b : G.ChildBoundary c)
-    (z : neckBuffer (G.static b.1).delta) :
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) :
     G.staticNeckPoint c b z ∈ supportRegion G c ↔ G.comparisonLevel c b ≤ z.1.2 := by
   constructor
   · intro hmem
@@ -312,10 +312,10 @@ theorem staticNeckPoint_mem_supportRegion_iff (b : G.ChildBoundary c)
     · exact Or.inl (G.staticNeckPoint_mem_childCore_range c b z h0.le)
 
 theorem staticNeckPoint_isSmoothEmbedding (b : G.ChildBoundary c) :
-    IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (G.staticNeckPoint c b) := by
+    IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (G.staticNeckPoint c b) := by
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-  have hF : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞
-      (fun z : ↥(neckBuffer (G.static b.1).delta) =>
+  have hF : IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
+      (fun z : ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) =>
         ((G.static b.1).neck.chart z).1) :=
     IsSmoothEmbedding.comp
       (g := (Subtype.val : ↥((H.event i).incoming.terminalRegularOpen) →
@@ -323,44 +323,44 @@ theorem staticNeckPoint_isSmoothEmbedding (b : G.ChildBoundary c) :
       (f := (G.static b.1).neck.chart)
       (IsSmoothEmbedding.of_opens ((H.event i).incoming.terminalRegularOpen))
       (G.static b.1).neck.chart_smooth hn
-  have hg : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞
+  have hg : IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       ((Subtype.val : (G.Parent c).Carrier → (H.stage i.castSucc).Carrier) ∘
         G.staticNeckPoint c b) := by
     have hEq : ((Subtype.val : (G.Parent c).Carrier → (H.stage i.castSucc).Carrier) ∘
         G.staticNeckPoint c b) =
-        (fun z : ↥(neckBuffer (G.static b.1).delta) =>
+        (fun z : ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) =>
           ((G.static b.1).neck.chart z).1) := rfl
     rw [hEq]
     exact hF
   exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen
-    (I := NeckCylinderModel) (J := ThreeModel)
-    (M := ↥(neckBuffer (G.static b.1).delta))
+    (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (M := ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta))
     (N := (H.stage i.castSucc).Carrier)
     ((H.stage i.castSucc).componentOpen (G.transition.childParent c))
     (G.staticNeckPoint c b) hg
 
 theorem exists_diffeomorph_range_staticNeck (b : G.ChildBoundary c) :
     ∃ (V : TopologicalSpace.Opens (G.Parent c).Carrier)
-      (Φ : ↥(neckBuffer (G.static b.1).delta) ≃ₘ⟮NeckCylinderModel, ThreeModel⟯ V),
+      (Φ : ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V),
       (V : Set (G.Parent c).Carrier) = Set.range (G.staticNeckPoint c b) ∧
       (∀ z, (Φ z : (G.Parent c).Carrier) = G.staticNeckPoint c b z) ∧
       ∀ y : V, G.staticNeckPoint c b (Φ.symm y) = (y : (G.Parent c).Carrier) := by
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
-      Module.finrank ℝ ThreeSpace := by
-    simp [Module.finrank_prod, ThreeSpace]
+      Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := by
+    simp [Module.finrank_prod, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   obtain ⟨V, Φ, hV, hval, hsymm⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_diffeomorph_onto_range_of_injective_immersion
       (G.staticNeckPoint c b) (G.staticNeckPoint_isSmoothEmbedding c b).contMDiff
       (G.staticNeckPoint_isSmoothEmbedding c b).isEmbedding.injective
       (fun z => DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_isImmersionAt
-        NeckCylinderModel ThreeModel (G.staticNeckPoint c b) z
+        DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G.staticNeckPoint c b) z
         ((G.staticNeckPoint_isSmoothEmbedding c b).isImmersion.isImmersionAt z))
       hdim
   exact ⟨V, Φ, hV, hval, hsymm⟩
 
 theorem extChartAt_neckBuffer_snd_apply
-    (b : G.ChildBoundary c) (z₀ z : neckBuffer (G.static b.1).delta) :
-    (extChartAt NeckCylinderModel z₀ z).2 = z.1.2 := by
+    (b : G.ChildBoundary c) (z₀ z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) :
+    (extChartAt DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel z₀ z).2 = z.1.2 := by
   rw [extChartAt, OpenPartialHomeomorph.extend_coe]
   rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_coe]
   simp only [Set.domRestrict_apply, Function.comp_apply]
@@ -368,40 +368,40 @@ theorem extChartAt_neckBuffer_snd_apply
   rfl
 
 theorem exists_staticNeck_inverse (b : G.ChildBoundary c) :
-    ∃ σ : PartialDiffeomorph ThreeModel NeckCylinderModel (G.Parent c).Carrier
-        ↥(neckBuffer (G.static b.1).delta) ∞,
+    ∃ σ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (G.Parent c).Carrier
+        ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) ∞,
       σ.source = Set.range (G.staticNeckPoint c b) ∧
       (∀ y, y ∈ Set.range (G.staticNeckPoint c b) → G.staticNeckPoint c b (σ y) = y) ∧
       (∀ z, σ (G.staticNeckPoint c b z) = z) := by
   obtain ⟨V, Φ, hV, hval, hsymm⟩ := G.exists_diffeomorph_range_staticNeck c b
-  let y₀ : Sphere 2 := DifferentialGeometry.Topology.sphereTwoNorth
+  let y₀ : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := DifferentialGeometry.Topology.sphereTwoNorth
   have hδpos : 0 < ((G.static b.1).delta)⁻¹ := inv_pos.mpr (G.static b.1).neck.delta_pos
-  have hz₀ : (y₀, (0 : ℝ)) ∈ neckBuffer (G.static b.1).delta := ⟨by linarith, by linarith⟩
+  have hz₀ : (y₀, (0 : ℝ)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta := ⟨by linarith, by linarith⟩
   have hVne : Nonempty V :=
     ⟨⟨G.staticNeckPoint c b ⟨(y₀, 0), hz₀⟩, by
       change G.staticNeckPoint c b ⟨(y₀, 0), hz₀⟩ ∈ (V : Set (G.Parent c).Carrier)
       rw [hV]
       exact Set.mem_range_self _⟩⟩
-  let σ : PartialDiffeomorph ThreeModel NeckCylinderModel (G.Parent c).Carrier
-      ↥(neckBuffer (G.static b.1).delta) ∞ :=
-    (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V hVne).symm.trans
+  let σ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (G.Parent c).Carrier
+      ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) ∞ :=
+    (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel V hVne).symm.trans
       Φ.symm.toPartialDiffeomorph
   have hσapply : ∀ (y : (G.Parent c).Carrier) (hy : y ∈ V),
       σ y = Φ.symm (⟨y, hy⟩ : V) := by
     intro y hy
     rw [show σ y = (Φ.symm.toPartialEquiv)
-        ((DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V
+        ((DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel V
           hVne).symm.toPartialEquiv y) from rfl]
-    rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply ThreeModel V hVne hy]
+    rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply DifferentialGeometry.Topology.Manifold.Background.ThreeModel V hVne hy]
     rfl
   refine ⟨σ, ?_, ?_, ?_⟩
-  · rw [show σ.source = ((DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V
+  · rw [show σ.source = ((DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel V
         hVne).symm.toPartialEquiv.trans Φ.symm.toPartialEquiv).source from rfl]
     rw [PartialEquiv.trans_source]
     rw [PartialDiffeomorph.symm_source]
-    rw [show (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V
+    rw [show (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel V
         hVne).target = (V : Set (G.Parent c).Carrier) from
-      DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target ThreeModel V hVne]
+      DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target DifferentialGeometry.Topology.Manifold.Background.ThreeModel V hVne]
     rw [show Φ.symm.toPartialEquiv.source = Set.univ from rfl]
     simp only [Set.preimage_univ, Set.inter_univ]
     exact hV
@@ -422,14 +422,14 @@ theorem exists_staticNeck_inverse (b : G.ChildBoundary c) :
     rw [hz, Diffeomorph.symm_apply_apply]
 
 theorem exists_ambientChart_staticNeckImage (b : G.ChildBoundary c)
-    (z₀ : neckBuffer (G.static b.1).delta) :
-    ∃ φ : PartialDiffeomorph ThreeModel ThreeModel (G.Parent c).Carrier
+    (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) :
+    ∃ φ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G.Parent c).Carrier
         (EuclideanSpace ℝ (Fin 3)) ∞,
       G.staticNeckPoint c b z₀ ∈ φ.source ∧
       φ (G.staticNeckPoint c b z₀) 0 = z₀.1.2 - G.comparisonLevel c b ∧
       ∀ y ∈ φ.source, (y ∈ supportRegion G c ↔ 0 ≤ φ y 0) := by
   obtain ⟨σ, hσsource, hσinv, hσleft⟩ := G.exists_staticNeck_inverse c b
-  let χ := extChartAtPartialDiffeomorph (I := NeckCylinderModel) ∞ z₀
+  let χ := extChartAtPartialDiffeomorph (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) ∞ z₀
   let ψ : PartialDiffeomorph (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2) × ℝ))
       (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3)))
       (EuclideanSpace ℝ (Fin 2) × ℝ) (EuclideanSpace ℝ (Fin 3)) ∞ :=
@@ -437,7 +437,7 @@ theorem exists_ambientChart_staticNeckImage (b : G.ChildBoundary c)
         ((0 : EuclideanSpace ℝ (Fin 2)), -(G.comparisonLevel c b))).trans
       (DifferentialGeometry.Topology.normalFirstEquiv 2).toDiffeomorph).toPartialDiffeomorph
   let φ := (σ.trans χ).trans ψ
-  have hφsource : φ.source = σ.source ∩ σ ⁻¹' (extChartAt NeckCylinderModel z₀).source := by
+  have hφsource : φ.source = σ.source ∩ σ ⁻¹' (extChartAt DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel z₀).source := by
     rw [show φ.source = (σ.trans χ).source ∩ (σ.trans χ) ⁻¹' ψ.source from
       PartialDiffeomorph.trans_source _ _]
     rw [show (σ.trans χ).source = σ.source ∩ σ ⁻¹' χ.source from
@@ -453,7 +453,7 @@ theorem exists_ambientChart_staticNeckImage (b : G.ChildBoundary c)
     rw [hφsource] at hy
     rw [PartialDiffeomorph.trans_apply, PartialDiffeomorph.trans_apply]
     change (DifferentialGeometry.Topology.normalFirstEquiv 2
-      ((extChartAt NeckCylinderModel z₀) (σ y) +
+      ((extChartAt DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel z₀) (σ y) +
         ((0 : EuclideanSpace ℝ (Fin 2)), -(G.comparisonLevel c b)))) 0 =
       (σ y).1.2 - G.comparisonLevel c b
     rw [DifferentialGeometry.Topology.normalFirstEquiv_zero, Prod.snd_add,
@@ -479,7 +479,7 @@ theorem exists_ambientChart_staticNeckImage (b : G.ChildBoundary c)
       exact (G.staticNeckPoint_mem_supportRegion_iff c b (σ y)).mpr (by linarith)
 
 theorem collarMap_mem_range_staticNeckPoint (b : G.ChildBoundary c)
-    (w : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
+    (w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
     G.collarMap c b w ∈ Set.range (G.staticNeckPoint c b) := by
   refine ⟨(G.collarParameter c b w).1, ?_⟩
   apply Subtype.ext
@@ -497,7 +497,7 @@ theorem mem_childCore_range_of_notMem_staticNeckImage (y : (G.Parent c).Carrier)
 
 theorem exists_childCore_boundary_sphere_of_not_interior (x : G.transition.ChildCore c)
     (hx : ¬ (𝓡∂ 3).IsInteriorPoint x.1) :
-    ∃ b : G.ChildBoundary c, ∃ y : Sphere 2,
+    ∃ b : G.ChildBoundary c, ∃ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       G.transition.trace.tubes.coreBoundarySphere b.1.1 y = x.1 := by
   let : CompactSpace G.transition.trace.tubes.core := G.transition.core_compact
   let : LocallyConnectedSpace G.transition.trace.tubes.core := G.transition.core_locallyConnected
@@ -509,11 +509,11 @@ theorem exists_childCore_boundary_sphere_of_not_interior (x : G.transition.Child
   obtain ⟨y, hy⟩ := hb'
   have hcomp : ConnectedComponents.mk (G.transition.trace.tubes.coreBoundarySphere b' y) =
       G.transition.childCoreComponent c := hy ▸ x.2
-  have hall : ∀ y' : Sphere 2,
+  have hall : ∀ y' : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       ConnectedComponents.mk (G.transition.trace.tubes.coreBoundarySphere b' y') =
         G.transition.childCoreComponent c := by
     intro y'
-    let : ConnectedSpace (Sphere 2) :=
+    let : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :=
       Subtype.connectedSpace (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
         (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
     have hpre : IsPreconnected
@@ -522,7 +522,7 @@ theorem exists_childCore_boundary_sphere_of_not_interior (x : G.transition.Child
     exact (ConnectedComponents.coe_eq_coe'.mpr
       ((hpre.subset_connectedComponent (Set.mem_range_self y))
         (Set.mem_range_self y'))).trans hcomp
-  exact ⟨⟨⟨b', fun y' => CutCapTopology.childCore_subset_retainedCore _ c (hall y')⟩, hall⟩,
+  exact ⟨⟨⟨b', fun y' => DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.childCore_subset_retainedCore _ c (hall y')⟩, hall⟩,
     y, hy⟩
 
 theorem childCore_boundary_mem_range_staticNeckPoint (x : G.transition.ChildCore c)
@@ -531,7 +531,7 @@ theorem childCore_boundary_mem_range_staticNeckPoint (x : G.transition.ChildCore
       G.transition.childCoreIntoParent c x ∈ Set.range (G.staticNeckPoint c b) := by
   obtain ⟨b, y, hy⟩ := G.exists_childCore_boundary_sphere_of_not_interior c x hx
   have hδpos : 0 < ((G.static b.1).delta)⁻¹ := inv_pos.mpr (G.static b.1).neck.delta_pos
-  have hz : (y, (0 : ℝ)) ∈ neckBuffer (G.static b.1).delta := ⟨by linarith, by linarith⟩
+  have hz : (y, (0 : ℝ)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta := ⟨by linarith, by linarith⟩
   refine ⟨b, ⟨⟨(y, 0), hz⟩, ?_⟩⟩
   have hxval : (x.1.1 : (H.stage i.castSucc).Carrier) =
       (G.transition.trace.tubes.boundarySphere b.1.1 y : (H.stage i.castSucc).Carrier) :=
@@ -543,15 +543,15 @@ theorem childCore_boundary_mem_range_staticNeckPoint (x : G.transition.ChildCore
   rw [hxval]
   change ((G.static b.1).neck.chart ⟨(y, (0 : ℝ)), hz⟩).1 =
     (G.transition.trace.tubes.tube b.1.1.1
-      (y, TubeSystem.boundaryLevel b.1.1.2) : (H.stage i.castSucc).Carrier)
-  rw [G.tube_eq b.1.1.1 (y, TubeSystem.boundaryLevel b.1.1.2)
+      (y, DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b.1.1.2) : (H.stage i.castSucc).Carrier)
+  rw [G.tube_eq b.1.1.1 (y, DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b.1.1.2)
     (G.tube_in_buffer b.1.1.1 _)]
   rw [G.staticNeckChart_eq_neckChart b.1 ⟨(y, (0 : ℝ)), hz⟩]
   have hbl : (if b.1.1.2 then (1 : ℝ) else -1) * (1 + (0 : ℝ)) =
-      (TubeSystem.boundaryLevel b.1.1.2 : ℝ) := by
-    cases hb : b.1.1.2 <;> simp [TubeSystem.boundaryLevel]
+      (DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b.1.1.2 : ℝ) := by
+    cases hb : b.1.1.2 <;> simp [DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel]
   exact congrArg
-    (fun w : neckBuffer (G.delta b.1.1.1) => ((G.neck b.1.1.1).chart w).1)
+    (fun w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.delta b.1.1.1) => ((G.neck b.1.1.1).chart w).1)
     (Subtype.ext (Prod.ext rfl hbl))
 
 theorem exists_isOpen_subset_supportRegion_of_childCore_notMem_staticNeckImage
@@ -589,34 +589,34 @@ theorem exists_isOpen_subset_supportRegion_of_childCore_notMem_staticNeckImage
       𝓝 (x.1.1 : (H.stage i.castSucc).Carrier) :=
     DifferentialGeometry.Topology.immersion_image_mem_nhds
       (G.transition.core_induced.isImmersion.isImmersionAt x.1)
-      (by simp [ThreeSpace]) hint hnhds
+      (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) hint hnhds
   obtain ⟨O, hOW, hOopen, hxO⟩ := mem_nhds_iff.mp hW
   refine ⟨Subtype.val ⁻¹' O, hOopen.preimage continuous_subtype_val, hxO, ?_⟩
   rintro y hy
   obtain ⟨w, hwU, hweq⟩ := hOW hy
   exact Or.inl ⟨⟨w, hwU⟩, Subtype.ext hweq⟩
-theorem mem_neckBuffer_comparisonLevel (b : G.ChildBoundary c) (q : Sphere 2) :
-    (q, G.comparisonLevel c b) ∈ neckBuffer (G.static b.1).delta :=
+theorem mem_neckBuffer_comparisonLevel (b : G.ChildBoundary c) (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
+    (q, G.comparisonLevel c b) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta :=
   ⟨by linarith [G.comparisonLevel_lower c b, inv_pos.mpr (G.static b.1).neck.delta_pos],
    by linarith [G.comparisonLevel_negative c b, inv_pos.mpr (G.static b.1).neck.delta_pos]⟩
 
-theorem levelSphere_eq_staticNeckPoint (b : G.ChildBoundary c) (q : Sphere 2) :
+theorem levelSphere_eq_staticNeckPoint (b : G.ChildBoundary c) (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     levelSphere G c b q = G.staticNeckPoint c b
       ⟨(q, G.comparisonLevel c b), G.mem_neckBuffer_comparisonLevel c b q⟩ := by
   have harg : (G.collarParameter c b
       (q, ⟨G.comparisonLevel c b, le_rfl, (G.comparisonLevel_negative c b).le⟩)).1 =
       (⟨(q, G.comparisonLevel c b), G.mem_neckBuffer_comparisonLevel c b q⟩ :
-        neckBuffer (G.static b.1).delta) := by
+        DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) := by
     apply Subtype.ext
     rw [G.collarParameter_apply c b]
   apply Subtype.ext
   rw [levelSphere_apply, G.collarMap_apply]
-  exact congrArg (fun w : neckBuffer (G.static b.1).delta =>
+  exact congrArg (fun w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta =>
     ((G.static b.1).neck.chart w).1) harg
 
 private theorem mem_closure_interior_of_boundaryChart
     {K : Set (G.Parent c).Carrier}
-    {φ : PartialDiffeomorph ThreeModel ThreeModel (G.Parent c).Carrier
+    {φ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G.Parent c).Carrier
         (EuclideanSpace ℝ (Fin 3)) ∞}
     (hK : ∀ y ∈ φ.source, y ∈ K ↔ 0 ≤ φ y 0)
     {x : (G.Parent c).Carrier} (hx : x ∈ φ.source) (hx0 : φ x 0 = 0) :
@@ -665,7 +665,7 @@ private theorem closure_interior_supportRegion :
   · intro x hx
     by_cases hxi : x ∈ interior (supportRegion G c)
     · exact subset_closure hxi
-    · by_cases hxneck : ∃ (b : G.ChildBoundary c) (z : neckBuffer (G.static b.1).delta),
+    · by_cases hxneck : ∃ (b : G.ChildBoundary c) (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta),
           G.staticNeckPoint c b z = x
       · obtain ⟨b, z, rfl⟩ := hxneck
         obtain ⟨φ, hφ, hcoord, hmem⟩ := G.exists_ambientChart_staticNeckImage c b z
@@ -708,7 +708,7 @@ private theorem frontier_supportRegion_subset_levelSphere :
     rw [← (isCompact_supportRegion G c).isClosed.closure_eq]
     exact hx.1
   have hxnotint : x ∉ interior (supportRegion G c) := hx.2
-  by_cases hxneck : ∃ (b : G.ChildBoundary c) (z : neckBuffer (G.static b.1).delta),
+  by_cases hxneck : ∃ (b : G.ChildBoundary c) (z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta),
       G.staticNeckPoint c b z = x
   · obtain ⟨b, z, rfl⟩ := hxneck
     obtain ⟨φ, hφ, hcoord, hmem⟩ := G.exists_ambientChart_staticNeckImage c b z
@@ -735,7 +735,7 @@ private theorem frontier_supportRegion_subset_levelSphere :
     refine ⟨z.1.1, ?_⟩
     rw [G.levelSphere_eq_staticNeckPoint c b z.1.1]
     have hz' : z = (⟨(z.1.1, G.comparisonLevel c b),
-        G.mem_neckBuffer_comparisonLevel c b z.1.1⟩ : neckBuffer (G.static b.1).delta) := by
+        G.mem_neckBuffer_comparisonLevel c b z.1.1⟩ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) := by
       apply Subtype.ext
       exact Prod.ext rfl hz
     exact (congrArg (G.staticNeckPoint c b) hz').symm
@@ -752,39 +752,39 @@ private theorem frontier_supportRegion_subset_levelSphere :
     exact absurd (interior_maximal hVsub hVopen (hx' ▸ hx'V)) hxnotint
 
 private theorem exists_collarDiffeomorph (b : G.ChildBoundary c) :
-    ∃ e : PartialDiffeomorph NeckCylinderModel ThreeModel (Sphere 2 × ℝ)
+    ∃ e : PartialDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ)
         (G.Parent c).Carrier ∞,
-      (∀ q : Sphere 2, (q, (0 : ℝ)) ∈ e.source) ∧
-      (∀ q : Sphere 2, e (q, 0) = levelSphere G c b q) := by
+      (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, (q, (0 : ℝ)) ∈ e.source) ∧
+      (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, e (q, 0) = levelSphere G c b q) := by
   classical
   obtain ⟨σ, hσsource, hσinv, hσleft⟩ := G.exists_staticNeck_inverse c b
   let cl := G.comparisonLevel c b
-  let T : Set (Sphere 2 × ℝ) := univ ×ˢ Ioo (-1 : ℝ) 1
+  let T : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ) := univ ×ˢ Ioo (-1 : ℝ) 1
   have hT : IsOpen T := isOpen_univ.prod isOpen_Ioo
-  have hmem : ∀ (p : Sphere 2 × ℝ), p ∈ T →
-      (p.1, p.2 + cl) ∈ neckBuffer (G.static b.1).delta := by
+  have hmem : ∀ (p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ), p ∈ T →
+      (p.1, p.2 + cl) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta := by
     rintro ⟨q, t⟩ hp
     refine ⟨?_, ?_⟩
     · linarith [hp.2.1, G.comparisonLevel_lower c b,
         inv_pos.mpr (G.static b.1).neck.delta_pos]
     · linarith [hp.2.2, G.comparisonLevel_negative c b,
         inv_pos.mpr (G.static b.1).neck.delta_pos]
-  let z0 : ↥(neckBuffer (G.static b.1).delta) :=
+  let z0 : ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) :=
     ⟨(DifferentialGeometry.Topology.sphereTwoNorth, cl), by
       simpa using hmem (DifferentialGeometry.Topology.sphereTwoNorth, 0)
         ⟨mem_univ _, by norm_num⟩⟩
-  let U : Set ↥(neckBuffer (G.static b.1).delta) :=
-    {z | (z : NeckCylinder).2 - cl ∈ Ioo (-1 : ℝ) 1}
+  let U : Set ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) :=
+    {z | (z : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder).2 - cl ∈ Ioo (-1 : ℝ) 1}
   have hU : IsOpen U := by
-    have hcont : Continuous fun z : ↥(neckBuffer (G.static b.1).delta) =>
-        (z : NeckCylinder).2 - cl := by fun_prop
+    have hcont : Continuous fun z : ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) =>
+        (z : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder).2 - cl := by fun_prop
     exact isOpen_Ioo.preimage hcont
   let target : Set (G.Parent c).Carrier := σ.source ∩ σ ⁻¹' U
   have htarget : IsOpen target := σ.toOpenPartialHomeomorph.isOpen_inter_preimage hU
-  let toFun : Sphere 2 × ℝ → (G.Parent c).Carrier := fun p =>
+  let toFun : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ → (G.Parent c).Carrier := fun p =>
     if hp : p ∈ T then G.staticNeckPoint c b ⟨(p.1, p.2 + cl), hmem p hp⟩
     else G.staticNeckPoint c b z0
-  let invFun : (G.Parent c).Carrier → Sphere 2 × ℝ := fun y =>
+  let invFun : (G.Parent c).Carrier → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ := fun y =>
     if hy : y ∈ target then ((σ y).1.1, (σ y).1.2 - cl)
     else (DifferentialGeometry.Topology.sphereTwoNorth, 0)
   have hmap_source : Set.MapsTo toFun T target := by
@@ -819,7 +819,7 @@ private theorem exists_collarDiffeomorph (b : G.ChildBoundary c) :
       simp only [invFun, dite_eq_left hy]
     have hmems : invFun y ∈ T := hmap_target hy
     have hmems' : ((σ y).1.1, (σ y).1.2 - cl + cl) ∈
-        neckBuffer (G.static b.1).delta := by
+        DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta := by
       have h := hmem (invFun y) hmems
       simpa only [hinv] using h
     have hto : toFun (invFun y) = G.staticNeckPoint c b
@@ -830,7 +830,7 @@ private theorem exists_collarDiffeomorph (b : G.ChildBoundary c) :
       simp only [hinv]
     rw [hto]
     have hz : (⟨((σ y).1.1, (σ y).1.2 - cl + cl), hmems'⟩ :
-        ↥(neckBuffer (G.static b.1).delta)) = σ y := by
+        ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta)) = σ y := by
       apply Subtype.ext
       exact Prod.ext rfl (by simp)
     rw [hz]
@@ -839,34 +839,34 @@ private theorem exists_collarDiffeomorph (b : G.ChildBoundary c) :
       exact hy.1
     obtain ⟨z, rfl⟩ := hyrange
     exact hσinv (G.staticNeckPoint c b z) (Set.mem_range_self z)
-  have hto_smooth : ContMDiffOn NeckCylinderModel ThreeModel ∞ toFun T := by
-    let f : Sphere 2 × ℝ → ↥(neckBuffer (G.static b.1).delta) := fun p =>
+  have hto_smooth : ContMDiffOn DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ toFun T := by
+    let f : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ → ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) := fun p =>
       if hp : p ∈ T then ⟨(p.1, p.2 + cl), hmem p hp⟩ else z0
-    have hf : ContMDiffOn NeckCylinderModel NeckCylinderModel ∞ f T := by
+    have hf : ContMDiffOn DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ f T := by
       apply (DifferentialGeometry.Manifold.contMDiffOn_subtypeVal_comp_iff
-        (U := neckBuffer (G.static b.1).delta) f T).mp
-      have hraw : ContMDiffOn NeckCylinderModel NeckCylinderModel ∞
-          (fun p : Sphere 2 × ℝ => (p.1, p.2 + cl)) T := by
+        (U := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) f T).mp
+      have hraw : ContMDiffOn DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞
+          (fun p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ => (p.1, p.2 + cl)) T := by
         exact contMDiffOn_fst.prodMk (contMDiffOn_snd.add (contMDiffOn_const (c := cl)))
       exact hraw.congr (fun p hp => by
         simp only [Function.comp_apply, f, dite_eq_left hp])
-    have hstatic : ContMDiff NeckCylinderModel ThreeModel ∞
-        (fun z : ↥(neckBuffer (G.static b.1).delta) => G.staticNeckPoint c b z) :=
+    have hstatic : ContMDiff DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
+        (fun z : ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) => G.staticNeckPoint c b z) :=
       (G.staticNeckPoint_isSmoothEmbedding c b).contMDiff
     exact (hstatic.comp_contMDiffOn hf).congr (fun p hp => by
       simp only [Function.comp_apply, toFun, f, dite_eq_left hp])
-  have hinv_smooth : ContMDiffOn ThreeModel NeckCylinderModel ∞ invFun target := by
-    let g : ↥(neckBuffer (G.static b.1).delta) → NeckCylinder := fun z =>
-      ((z : NeckCylinder).1, (z : NeckCylinder).2 - cl)
-    have hg : ContMDiff NeckCylinderModel NeckCylinderModel ∞ g := by
+  have hinv_smooth : ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ invFun target := by
+    let g : ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) → DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := fun z =>
+      ((z : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder).1, (z : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder).2 - cl)
+    have hg : ContMDiff DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ g := by
       exact contMDiff_subtype_val.fst.prodMk (contMDiff_subtype_val.snd.sub contMDiff_const)
-    have hσ' : ContMDiffOn ThreeModel NeckCylinderModel ∞ (fun y => σ y) target :=
+    have hσ' : ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ (fun y => σ y) target :=
       σ.contMDiffOn_toFun.mono (fun y hy => hy.1)
-    have hcomp : ContMDiffOn ThreeModel NeckCylinderModel ∞ (fun y => g (σ y)) target :=
+    have hcomp : ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ (fun y => g (σ y)) target :=
       hg.comp_contMDiffOn hσ'
     exact hcomp.congr (fun y hy => by
       simp only [invFun, dite_eq_left hy, g])
-  let e : PartialDiffeomorph NeckCylinderModel ThreeModel (Sphere 2 × ℝ)
+  let e : PartialDiffeomorph DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ)
       (G.Parent c).Carrier ∞ :=
     { toPartialEquiv :=
         { toFun := toFun
@@ -891,7 +891,7 @@ private theorem exists_collarDiffeomorph (b : G.ChildBoundary c) :
       simp only [toFun, dite_eq_left (show (q, (0 : ℝ)) ∈ T from ⟨mem_univ _, by norm_num⟩)]
     rw [hto]
     have hq : (⟨(q, 0 + cl), hmem (q, 0) ⟨mem_univ _, by norm_num⟩⟩ :
-        ↥(neckBuffer (G.static b.1).delta)) =
+        ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta)) =
         ⟨(q, cl), G.mem_neckBuffer_comparisonLevel c b q⟩ := by
       apply Subtype.ext
       simp
@@ -899,40 +899,40 @@ private theorem exists_collarDiffeomorph (b : G.ChildBoundary c) :
     exact (G.levelSphere_eq_staticNeckPoint c b q).symm
 
 theorem exists_smoothBoundaryAtlas :
-    Nonempty (DifferentialGeometry.Topology.SmoothBoundaryAtlas ThreeModel 3
+    Nonempty (DifferentialGeometry.Topology.SmoothBoundaryAtlas DifferentialGeometry.Topology.Manifold.Background.ThreeModel 3
       (supportRegion G c)) := by
   classical
-  let : ConnectedSpace (Sphere 2) :=
+  let : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :=
     Subtype.connectedSpace (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
       (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
   choose e he hlevel using fun b : G.ChildBoundary c => G.exists_collarDiffeomorph c b
-  have hzero : ∀ (b : G.ChildBoundary c) (q : Sphere 2), (q, (0 : ℝ)) ∈ (e b).source :=
+  have hzero : ∀ (b : G.ChildBoundary c) (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2), (q, (0 : ℝ)) ∈ (e b).source :=
     fun b q => he b q
   have hdisjoint : Pairwise fun b d : G.ChildBoundary c =>
-      Disjoint (Set.range fun q : Sphere 2 => e b (q, 0))
-        (Set.range fun q : Sphere 2 => e d (q, 0)) := by
+      Disjoint (Set.range fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => e b (q, 0))
+        (Set.range fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => e d (q, 0)) := by
     intro b d hbd
-    have hb : (fun q : Sphere 2 => e b (q, 0)) = levelSphere G c b := funext (hlevel b)
-    have hd : (fun q : Sphere 2 => e d (q, 0)) = levelSphere G c d := funext (hlevel d)
+    have hb : (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => e b (q, 0)) = levelSphere G c b := funext (hlevel b)
+    have hd : (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => e d (q, 0)) = levelSphere G c d := funext (hlevel d)
     rw [hb, hd]
     exact pairwise_disjoint_levelSphere G c hbd
   have hfrontier : frontier (supportRegion G c) ⊆
-      ⋃ b : G.ChildBoundary c, Set.range fun q : Sphere 2 => e b (q, 0) := by
+      ⋃ b : G.ChildBoundary c, Set.range fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => e b (q, 0) := by
     refine (G.frontier_supportRegion_subset_levelSphere c).trans ?_
     apply Set.iUnion_mono
     intro b
-    rw [show (fun q : Sphere 2 => e b (q, 0)) = levelSphere G c b from funext (hlevel b)]
+    rw [show (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => e b (q, 0)) = levelSphere G c b from funext (hlevel b)]
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (G.Parent c).Carrier := (G.Parent c).charts
   let _ : IsManifold (𝓡 3) ∞ (G.Parent c).Carrier := (G.Parent c).smooth
   obtain ⟨C, -⟩ :=
     DifferentialGeometry.Topology.exists_smoothBoundaryAtlas_of_finite_disjoint_collars
-      (n := 2) (N := Sphere 2) (M := (G.Parent c).Carrier)
+      (n := 2) (N := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (M := (G.Parent c).Carrier)
       (ι := G.ChildBoundary c) e hzero hdisjoint
       (G.closure_interior_supportRegion c) hfrontier
   exact ⟨C⟩
 
 theorem isBoundaryPoint_iff_exists_levelSphere
-    (C : DifferentialGeometry.Topology.SmoothBoundaryAtlas ThreeModel 3 (supportRegion G c))
+    (C : DifferentialGeometry.Topology.SmoothBoundaryAtlas DifferentialGeometry.Topology.Manifold.Background.ThreeModel 3 (supportRegion G c))
     (hbdry : ∀ x : (supportRegion G c),
       C.ambientChart x x.val 0 = 0 ↔
         ∃ b : G.ChildBoundary c, x.val ∈ Set.range (levelSphere G c b))
@@ -945,7 +945,7 @@ theorem isBoundaryPoint_iff_exists_levelSphere
   exact hbdry x
 
 theorem isConnected_interiorImage_supportRegion
-    (C : DifferentialGeometry.Topology.SmoothBoundaryAtlas ThreeModel 3 (supportRegion G c)) :
+    (C : DifferentialGeometry.Topology.SmoothBoundaryAtlas DifferentialGeometry.Topology.Manifold.Background.ThreeModel 3 (supportRegion G c)) :
     letI := C.toChartedSpace
     letI := C.isManifold
     IsConnected ((Subtype.val : (supportRegion G c) → (G.Parent c).Carrier) ''
@@ -960,11 +960,11 @@ theorem isConnected_interiorImage_supportRegion
     DifferentialGeometry.Topology.Manifold.dense_manifold_interior.nonempty
   exact ⟨hne.image _, hpre.image _ continuous_subtype_val.continuousOn⟩
 
-noncomputable def sphereFun (b : G.ChildBoundary c) : C(Sphere 2, (supportRegion G c)) :=
+noncomputable def sphereFun (b : G.ChildBoundary c) : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, (supportRegion G c)) :=
   ⟨fun y => ⟨levelSphere G c b y, levelSphere_mem_supportRegion G c b y⟩,
     Continuous.subtype_mk (levelSphere G c b).continuous _⟩
 
-theorem sphereFun_apply (b : G.ChildBoundary c) (y : Sphere 2) :
+theorem sphereFun_apply (b : G.ChildBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     (sphereFun G c b y).1 = levelSphere G c b y := rfl
 
 theorem sphereFun_pairwise_disjoint :
@@ -994,7 +994,7 @@ universe u
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
   (c : ConnectedComponents (H.stage i.succ).Carrier)
 
@@ -1026,14 +1026,14 @@ theorem staticNeckPoint_range_disjoint (b d : G.ChildBoundary c) (h : b ≠ d) :
     (Set.mem_range_self _) ⟨_, Subtype.ext heq.symm⟩
 
 theorem exists_smoothBoundaryAtlas_levelSphere_iff :
-    ∃ C : DifferentialGeometry.Topology.SmoothBoundaryAtlas ThreeModel 3
+    ∃ C : DifferentialGeometry.Topology.SmoothBoundaryAtlas DifferentialGeometry.Topology.Manifold.Background.ThreeModel 3
         (supportRegion G c),
       ∀ x : (supportRegion G c),
         C.ambientChart x x.val 0 = 0 ↔
           ∃ b : G.ChildBoundary c, x.val ∈ Set.range (levelSphere G c b) := by
   classical
   have hchart : ∀ x : (supportRegion G c),
-      ∃ φ : PartialDiffeomorph ThreeModel ThreeModel (G.Parent c).Carrier
+      ∃ φ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (G.Parent c).Carrier
           (EuclideanSpace ℝ (Fin 3)) ∞,
         x.val ∈ φ.source ∧
         (φ x.val 0 = 0 ↔ ∃ b : G.ChildBoundary c, x.val ∈ Set.range (levelSphere G c b)) ∧
@@ -1052,7 +1052,7 @@ theorem exists_smoothBoundaryAtlas_levelSphere_iff :
             refine ⟨?_, ?_⟩ <;>
               linarith [G.comparisonLevel_lower c b, G.comparisonLevel_negative c b,
                 inv_pos.mpr (G.static b.1).neck.delta_pos]⟩ :
-            neckBuffer (G.static b.1).delta) := by
+            DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) := by
           apply Subtype.ext
           exact Prod.ext rfl hz2
         refine ⟨b, z₀.1.1, ?_⟩
@@ -1064,11 +1064,11 @@ theorem exists_smoothBoundaryAtlas_levelSphere_iff :
           rw [G.levelSphere_eq_staticNeckPoint c b y] at hy
           have hzy := (G.staticNeckPoint_isSmoothEmbedding c b).isEmbedding.injective hy
           have h2 : (⟨(y, G.comparisonLevel c b), G.mem_neckBuffer_comparisonLevel c b y⟩ :
-              neckBuffer (G.static b.1).delta).1.2 = z₀.1.2 :=
-            congrArg (fun q : neckBuffer (G.static b.1).delta => q.1.2) hzy
+              DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta).1.2 = z₀.1.2 :=
+            congrArg (fun q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta => q.1.2) hzy
           linarith
         · rw [G.levelSphere_eq_staticNeckPoint c b' y] at hy
-          let q : neckBuffer (G.static b'.1).delta :=
+          let q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b'.1).delta :=
             ⟨(y, G.comparisonLevel c b'), G.mem_neckBuffer_comparisonLevel c b' y⟩
           have hy' : G.staticNeckPoint c b' q = G.staticNeckPoint c b z₀ :=
             (congrArg (G.staticNeckPoint c b') (Subtype.ext rfl)).symm.trans hy
@@ -1093,7 +1093,7 @@ theorem exists_smoothBoundaryAtlas_levelSphere_iff :
           exact absurd h0 (ne_of_gt (hpos x.val hxin))
         · rintro ⟨b', hb'⟩
           obtain ⟨y, hy⟩ := hb'
-          let q : neckBuffer (G.static b'.1).delta :=
+          let q : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b'.1).delta :=
             ⟨(y, G.comparisonLevel c b'), G.mem_neckBuffer_comparisonLevel c b' y⟩
           exact absurd ⟨b', ⟨q, (congrArg (G.staticNeckPoint c b') (Subtype.ext rfl)).trans
             ((G.levelSphere_eq_staticNeckPoint c b' y).symm.trans hy)⟩⟩ hx
@@ -1115,15 +1115,15 @@ theorem translateChart_apply (t r : ℝ) : translateChart t r = r + t := by
 
 theorem translateChart_mem_maximalAtlas (t : ℝ) :
     translateChart t ∈ IsManifold.maximalAtlas (𝓘(ℝ, ℝ)) ∞ ℝ := by
-  apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
+  apply DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
   · exact (contDiff_id.add contDiff_const).contMDiff.contMDiffOn
   · exact (contDiff_id.sub contDiff_const).contMDiff.contMDiffOn
 
 theorem levelSlice_isSmoothEmbedding (b : G.ChildBoundary c) :
-    IsSmoothEmbedding (𝓡 2) NeckCylinderModel ∞
-      (fun y : Sphere 2 => ((y, G.comparisonLevel c b) : NeckCylinder)) := by
-  let : ChartedSpace (EuclideanSpace ℝ (Fin 2) × ℝ) (Sphere 2 × ℝ) :=
-    prodChartedSpace (EuclideanSpace ℝ (Fin 2)) (Sphere 2) ℝ ℝ
+    IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞
+      (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => ((y, G.comparisonLevel c b) : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)) := by
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 2) × ℝ) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ) :=
+    prodChartedSpace (EuclideanSpace ℝ (Fin 2)) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) ℝ ℝ
   refine ⟨?_, isEmbedding_prodMkLeft (G.comparisonLevel c b)⟩
   refine ⟨ℝ, inferInstance, inferInstance, fun y => ?_⟩
   apply IsImmersionAtOfComplement.mk_of_charts
@@ -1150,26 +1150,26 @@ theorem levelSlice_isSmoothEmbedding (b : G.ChildBoundary c) :
   ring
 
 theorem levelSlice_neckBuffer_isSmoothEmbedding (b : G.ChildBoundary c) :
-    IsSmoothEmbedding (𝓡 2) NeckCylinderModel ∞
-      (fun y : Sphere 2 => (⟨(y, G.comparisonLevel c b), G.mem_neckBuffer_comparisonLevel c b y⟩ :
-        ↥(neckBuffer (G.static b.1).delta))) :=
+    IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞
+      (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (⟨(y, G.comparisonLevel c b), G.mem_neckBuffer_comparisonLevel c b y⟩ :
+        ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta))) :=
   DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen
-    (𝓡 2) (NeckCylinderModel) (neckBuffer (G.static b.1).delta) _
+    (𝓡 2) (DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta) _
     (G.levelSlice_isSmoothEmbedding c b)
 
 theorem sphereFun_isSmoothEmbedding (b : G.ChildBoundary c) :
-    IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (fun y : Sphere 2 => (sphereFun G c b y).1) := by
+    IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (sphereFun G c b y).1) := by
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-  have hcomp : IsSmoothEmbedding (𝓡 2) ThreeModel ∞
+  have hcomp : IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (G.staticNeckPoint c b ∘
-        fun y : Sphere 2 => (⟨(y, G.comparisonLevel c b), G.mem_neckBuffer_comparisonLevel c b y⟩ :
-          ↥(neckBuffer (G.static b.1).delta))) :=
+        fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (⟨(y, G.comparisonLevel c b), G.mem_neckBuffer_comparisonLevel c b y⟩ :
+          ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta))) :=
     IsSmoothEmbedding.comp (G.staticNeckPoint_isSmoothEmbedding c b)
       (G.levelSlice_neckBuffer_isSmoothEmbedding c b) hn
-  have heq : (fun y : Sphere 2 => (sphereFun G c b y).1) =
+  have heq : (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (sphereFun G c b y).1) =
       (G.staticNeckPoint c b ∘
-        fun y : Sphere 2 => (⟨(y, G.comparisonLevel c b), G.mem_neckBuffer_comparisonLevel c b y⟩ :
-          ↥(neckBuffer (G.static b.1).delta))) := by
+        fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (⟨(y, G.comparisonLevel c b), G.mem_neckBuffer_comparisonLevel c b y⟩ :
+          ↥(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta))) := by
     funext y
     rw [Function.comp_apply, sphereFun_apply, G.levelSphere_eq_staticNeckPoint c b y]
   simpa only [heq] using hcomp
@@ -1183,11 +1183,11 @@ theorem mem_range_sphereFun_iff (b : G.ChildBoundary c) (x : supportRegion G c) 
     exact ⟨y, Subtype.ext hy⟩
 
 theorem exists_smoothSphericalRegion_supportRegion :
-    ∃ (S : SmoothSphericalRegion (G.Parent c)) (hlabel : G.ChildBoundary c ≃ S.Boundary),
+    ∃ (S : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion (G.Parent c)) (hlabel : G.ChildBoundary c ≃ S.Boundary),
       S.region = supportRegion G c ∧
       (∀ b : G.ChildBoundary c,
         (Subtype.val : S.region → (G.Parent c).Carrier) '' Set.range (S.sphere (hlabel b)) =
-          Set.range fun y : Sphere 2 => G.collarMap c b (y,
+          Set.range fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => G.collarMap c b (y,
             ⟨G.comparisonLevel c b, le_rfl, (G.comparisonLevel_negative c b).le⟩)) := by
   obtain ⟨C, hC⟩ := G.exists_smoothBoundaryAtlas_levelSphere_iff c
   let : ChartedSpace (EuclideanHalfSpace 3) (supportRegion G c) := C.toChartedSpace

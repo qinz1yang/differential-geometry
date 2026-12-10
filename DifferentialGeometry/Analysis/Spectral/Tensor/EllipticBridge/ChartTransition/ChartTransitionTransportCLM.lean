@@ -56,13 +56,12 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
@@ -81,25 +80,25 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 def transportCoeffManifold
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) : M → ℝ :=
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) : M → ℝ :=
   fun x =>
     ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
       ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-        transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x
+        TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] lemma transportCoeffManifold_apply
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) (x : M) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (x : M) :
     transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x =
       ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
         ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-          transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x := rfl
+          TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x := rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma transportCoeffManifold_eq_zero_of_cutoffα_zero
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) {x : M}
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {x : M}
     (hx : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0) :
     transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x = 0 := by
   rw [transportCoeffManifold_apply, hx]; ring
@@ -107,7 +106,7 @@ private lemma transportCoeffManifold_eq_zero_of_cutoffα_zero
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma transportCoeffManifold_eq_zero_of_cutoffβ_zero
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) {x : M}
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {x : M}
     (hx : ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0) :
     transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x = 0 := by
   rw [transportCoeffManifold_apply, hx]; ring
@@ -141,7 +140,7 @@ private lemma transportSupportSet_subset_sourceβ (α β : M) :
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tsupport_transportCoeffManifold_subset
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     tsupport (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q) ⊆
       transportSupportSet (I := I) (M := M) α β := by
   refine closure_minimal ?_ (transportSupportSet_isClosed (I := I) (M := M) α β)
@@ -160,7 +159,7 @@ lemma tsupport_transportCoeffManifold_subset
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tsupport_transportCoeffManifold_subset_sourceα
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     tsupport (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q) ⊆
       (chartAt H α).source :=
   (tsupport_transportCoeffManifold_subset (I := I) (M := M) r s β α P₀ Q).trans
@@ -169,7 +168,7 @@ lemma tsupport_transportCoeffManifold_subset_sourceα
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tsupport_transportCoeffManifold_subset_sourceβ
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     tsupport (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q) ⊆
       (chartAt H β).source :=
   (tsupport_transportCoeffManifold_subset (I := I) (M := M) r s β α P₀ Q).trans
@@ -178,7 +177,7 @@ lemma tsupport_transportCoeffManifold_subset_sourceβ
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem contMDiff_transportCoeffManifold
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ContMDiff I (𝓘(ℝ, ℝ)) ∞
       (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q) := by
   classical
@@ -216,7 +215,7 @@ theorem contMDiff_transportCoeffManifold
       ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯).contMDiff).comp
         contMDiff_subtype_val
     have hcoeff : ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
-        (fun x : O => transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x)
+        (fun x : O => TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x)
         Set.univ := by
       refine (contMDiffOn_transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q).comp
         (contMDiff_subtype_val (I := I) (U := O) (n := ∞)).contMDiffOn ?_
@@ -225,7 +224,7 @@ theorem contMDiff_transportCoeffManifold
     change ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
       (fun x : O => ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
         M → ℝ) x * ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
-          M → ℝ) x * transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x)
+          M → ℝ) x * TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x)
       Set.univ
     exact contMDiffOn_univ.mpr ((hcutα.mul hcutβ).mul (contMDiffOn_univ.mp hcoeff))
   have hext : Function.extend Subtype.val f 0 = g := by
@@ -257,14 +256,14 @@ theorem contMDiff_transportCoeffManifold
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma continuous_transportCoeffManifold
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     Continuous (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q) :=
   (contMDiff_transportCoeffManifold (I := I) (M := M) r s β α P₀ Q).continuous
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_bound_transportCoeffManifold
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ x, |transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x| ≤ C := by
   obtain ⟨C, hC⟩ :=
@@ -278,14 +277,14 @@ theorem exists_bound_transportCoeffManifold
 
 def transportCoeffPushed
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
-  chartPushedRaw (I := I) (M := M) α
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) : EuclN → ℝ :=
+  Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
     (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma exists_bound_transportCoeffPushed
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ y, |transportCoeffPushed (I := I) (M := M) r s β α P₀ Q y| ≤ C := by
   obtain ⟨C, hC_nn, hC⟩ :=
@@ -293,20 +292,20 @@ private lemma exists_bound_transportCoeffPushed
   refine ⟨C, hC_nn, fun y => ?_⟩
   unfold transportCoeffPushed
   by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
     exact hC _
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy, abs_zero]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy, abs_zero]
     exact hC_nn
 
 structure TransportDiffeoData
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) where
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) where
   Ωαβ : Set EuclN
   Ωβα : Set EuclN
   hΩαβ_open : IsOpen Ωαβ
   hΩαβ_subset_target : Ωαβ ⊆ chartTargetEuclid (I := I) (M := M) α
   hΩβα_subset_target : Ωβα ⊆ chartTargetEuclid (I := I) (M := M) β
-  Φ : SmoothDiffeoBoundedAtOrder (Module.finrank ℝ E) Ωαβ Ωβα 0
+  Φ : ChartTransition.TransitionDiffeo.SmoothDiffeoBoundedAtOrder (Module.finrank ℝ E) Ωαβ Ωβα 0
   hΦ_eq : ∀ y ∈ Ωαβ, Φ.toFun y = chartTransitionEuclid (I := I) (M := M) α β y
   hsupp_subset : ∀ y, transportCoeffPushed (I := I) (M := M) r s β α P₀ Q y ≠ 0 →
     y ∈ Ωαβ
@@ -315,7 +314,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma exists_transportDiffeoData
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     Nonempty (TransportDiffeoData (I := I) (M := M) r s β α P₀ Q) := by
   classical
   obtain ⟨Ωαβ, Ωβα, hΩαβ_open, _hΩβα_open, hΩαβ_subset_target,
@@ -340,13 +339,13 @@ lemma exists_transportDiffeoData
   by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α
   · set z : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hz_def
     have hsymm_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-      rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
+      rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy_target
       exact hy_target
     have hcoeff_ne : transportCoeffManifold (I := I) (M := M) r s β α P₀ Q z ≠ 0 := by
       intro h0
       apply hy
       unfold transportCoeffPushed
-      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target, ← hz_def, h0]
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target, ← hz_def, h0]
     have hz_support : z ∈ transportSupportSet (I := I) (M := M) α β :=
       tsupport_transportCoeffManifold_subset (I := I) (M := M) r s β α P₀ Q
         (subset_tsupport _ (Function.mem_support.mpr hcoeff_ne))
@@ -360,11 +359,11 @@ lemma exists_transportDiffeoData
     exact h_image_subset hy_in_image
   · exact absurd
       (by unfold transportCoeffPushed
-          exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy_target) hy
+          exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy_target) hy
 
 def transportFun
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ :=
   fun y => transportCoeffPushed (I := I) (M := M) r s β α P₀ Q y *
     (f : EuclN → ℝ) (chartTransitionEuclid (I := I) (M := M) α β y)
@@ -372,7 +371,7 @@ def transportFun
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma transportFun_eq_comp_Φ
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     transportFun (I := I) (M := M) r s β α P₀ Q f =
@@ -387,7 +386,7 @@ private lemma transportFun_eq_comp_Φ
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma transportFun_eq_zero_off_Ωαβ
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) {y : EuclN}
     (hy : y ∉ D.Ωαβ) :
@@ -401,7 +400,7 @@ private lemma transportFun_eq_zero_off_Ωαβ
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma transportFun_eq_indicator
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     transportFun (I := I) (M := M) r s β α P₀ Q f =
@@ -417,7 +416,7 @@ private lemma transportFun_eq_indicator
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma chartLebesgueMeasure_restrict_Ωαβ
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q) :
     (chartLebesgueMeasure (I := I) (M := M) α).restrict D.Ωαβ =
       (volume : Measure EuclN).restrict D.Ωαβ := by
@@ -426,7 +425,7 @@ private lemma chartLebesgueMeasure_restrict_Ωαβ
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma Ωαβ_measurableSet
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q) :
     MeasurableSet D.Ωαβ :=
   D.hΩαβ_open.measurableSet
@@ -434,7 +433,7 @@ private lemma Ωαβ_measurableSet
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma aestronglyMeasurable_transportCoeffPushed
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     AEStronglyMeasurable
       (transportCoeffPushed (I := I) (M := M) r s β α P₀ Q)
       (chartLebesgueMeasure (I := I) (M := M) α) := by
@@ -453,16 +452,16 @@ private lemma aestronglyMeasurable_transportCoeffPushed
     refine (continuousOn_extChartAt_symm α).comp
       (toEuclidean (E := E)).symm.continuous.continuousOn ?_
     intro y hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
     exact hy
   refine h_inner.congr ?_
   intro y hy
-  exact chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy
+  exact Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma aestronglyMeasurable_transportFun
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     AEStronglyMeasurable (transportFun (I := I) (M := M) r s β α P₀ Q f)
@@ -492,7 +491,7 @@ private lemma aestronglyMeasurable_transportFun
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma exists_eLpNorm_transportFun_bound
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β),
@@ -555,7 +554,7 @@ private lemma exists_eLpNorm_transportFun_bound
       (Lp.aestronglyMeasurable f).mono_measure
         (by rw [chartLebesgueMeasure]
             exact Measure.restrict_mono D.hΩβα_subset_target le_rfl)
-    exact DifferentialGeometry.Integral.Measure.eLpNorm_comp_le_of_jacobian_lower_bound
+    exact DifferentialGeometry.Analysis.Integration.Measure.eLpNorm_comp_le_of_jacobian_lower_bound
       (d := Module.finrank ℝ E) (p := 2) (by norm_num) (by norm_num)
       (Ω := D.Ωαβ) (Ω' := D.Ωβα) D.hΩαβ_open
       (Phi := D.Φ.toFun) (D.Φ.toFun_smooth.of_le hle).contDiffOn
@@ -591,7 +590,7 @@ private lemma exists_eLpNorm_transportFun_bound
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma memLp_transportFun
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     MemLp (transportFun (I := I) (M := M) r s β α P₀ Q f) 2
@@ -606,7 +605,7 @@ lemma memLp_transportFun
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma transportFun_aux_ae_eq
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     {u₁ u₂ : EuclN → ℝ}
     (huv : u₁ =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] u₂) :
@@ -652,7 +651,7 @@ private lemma transportFun_aux_ae_eq
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma transportFun_ae_eq_of_coeFn_ae_eq
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     {f₁ f₂ : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)}
     (h : (f₁ : EuclN → ℝ) =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
@@ -664,7 +663,7 @@ private lemma transportFun_ae_eq_of_coeFn_ae_eq
 
 def transportLp
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
@@ -673,7 +672,7 @@ def transportLp
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma transportLp_coeFn
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     ((transportLp (I := I) (M := M) r s β α P₀ Q D f :
@@ -686,7 +685,7 @@ private lemma transportLp_coeFn
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma transportLp_add
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     (f₁ f₂ : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     transportLp (I := I) (M := M) r s β α P₀ Q D (f₁ + f₂) =
@@ -722,7 +721,7 @@ lemma transportLp_add
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma transportLp_smul
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     (c : ℝ) (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     transportLp (I := I) (M := M) r s β α P₀ Q D (c • f) =
@@ -753,7 +752,7 @@ lemma transportLp_smul
 
 def transportLpLin
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β) →ₗ[ℝ]
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) where
@@ -764,7 +763,7 @@ def transportLpLin
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 @[simp] private lemma transportLpLin_apply
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     transportLpLin (I := I) (M := M) r s β α P₀ Q D f =
@@ -773,7 +772,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma transportLpLin_norm_le
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (D : TransportDiffeoData (I := I) (M := M) r s β α P₀ Q) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β),
@@ -809,13 +808,13 @@ lemma transportLpLin_norm_le
 
 def transportDiffeoData
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     TransportDiffeoData (I := I) (M := M) r s β α P₀ Q :=
   (exists_transportDiffeoData (I := I) (M := M) r s β α P₀ Q).some
 
 def chartTransitionTransportCLM
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β) →L[ℝ]
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
   (transportLpLin (I := I) (M := M) r s β α P₀ Q
@@ -829,7 +828,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartTransitionTransportCLM_coeFn
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q f :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) =ᵐ[
@@ -848,12 +847,12 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartTransitionTransportCLM_coeFn_aeEq
     (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
     ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q f :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) =ᵐ[
         chartLebesgueMeasure (I := I) (M := M) α]
-      (fun y => chartPushedRaw (I := I) (M := M) α
+      (fun y => Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q) y *
         (f : EuclN → ℝ) (chartTransitionEuclid (I := I) (M := M) α β y)) := by
   refine (chartTransitionTransportCLM_coeFn
@@ -865,32 +864,32 @@ theorem chartTransitionTransportCLM_coeFn_aeEq
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma transportFun_tensorChartComponent_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (β α : M)
-    (S : SmoothCcTensor g r s)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     (fun y => transportCoeffPushed (I := I) (M := M) r s β α P₀ Q y *
-        tensorChartComponent (I := I) (M := M) g r s S β Q.1 Q.2
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S β Q.1 Q.2
           (chartTransitionEuclid (I := I) (M := M) α β y)) =
-      chartPushedRaw (I := I) (M := M) α
+      Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-          tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) := by
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) := by
   classical
   funext y
   by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
   · set z : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hz_def
     have hsymm_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-      rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+      rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
       exact hy
-    have h_rhs : chartPushedRaw (I := I) (M := M) α
+    have h_rhs : Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-          tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) y =
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) y =
         transportCoeffManifold (I := I) (M := M) r s β α P₀ Q z *
-          tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 z := by
-      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy, ← hz_def]
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 z := by
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy, ← hz_def]
     have h_coeff_push : transportCoeffPushed
         (I := I) (M := M) r s β α P₀ Q y =
           transportCoeffManifold (I := I) (M := M) r s β α P₀ Q z := by
       unfold transportCoeffPushed
-      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy, ← hz_def]
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy, ← hz_def]
     rw [h_rhs, h_coeff_push]
     by_cases hcoeff : transportCoeffManifold (I := I) (M := M) r s β α P₀ Q z = 0
     · rw [hcoeff, zero_mul, zero_mul]
@@ -908,7 +907,7 @@ private lemma transportFun_tensorChartComponent_eq
           (toEuclidean (E := E)) (extChartAt I β z) := by
         rw [← hy_eq_image]
         exact chartTransitionEuclid_eq_chartα_image (I := I) (M := M) α β hz_chartα
-      rw [hT_eq, tensorChartComponent_def]
+      rw [hT_eq, DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_def]
       have hz_extβ_source : z ∈ (extChartAt I β).source := by
         rw [extChartAt_source (I := I)]; exact hz_chartβ
       have h_imageβ_mem :
@@ -916,49 +915,49 @@ private lemma transportFun_tensorChartComponent_eq
             chartTargetEuclid (I := I) (M := M) β := by
         refine ⟨extChartAt I β z, ?_, rfl⟩
         exact (extChartAt I β).map_source hz_extβ_source
-      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ h_imageβ_mem]
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β _ h_imageβ_mem]
       rw [(toEuclidean (E := E)).symm_apply_apply,
         (extChartAt I β).left_inv hz_extβ_source]
   · have h_lhs : transportCoeffPushed (I := I) (M := M) r s β α P₀ Q y = 0 := by
       unfold transportCoeffPushed
-      exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy
+      exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy
     rw [h_lhs, zero_mul,
-      chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
+      Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartTransitionTransportCLM_coeFn_smooth
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (β α : M)
-    (S : SmoothCcTensor g r s)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
+    (P₀ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-        (tensorL2ChartComponent (I := I) (M := M) g r s
+        (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
           (S : TensorL2 r s g) β Q) :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) =ᵐ[
         chartLebesgueMeasure (I := I) (M := M) α]
-      chartPushedRaw (I := I) (M := M) α
+      Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (fun x => transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
-          tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) := by
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x) := by
   classical
   refine (chartTransitionTransportCLM_coeFn (I := I) (M := M) r s β α P₀ Q
-    (tensorL2ChartComponent (I := I) (M := M) g r s
+    (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
       (S : TensorL2 r s g) β Q)).trans ?_
   have h_comp : transportFun (I := I) (M := M) r s β α P₀ Q
-      (tensorL2ChartComponent (I := I) (M := M) g r s
+      (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
         (S : TensorL2 r s g) β Q) =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
         fun y => transportCoeffPushed (I := I) (M := M) r s β α P₀ Q y *
-          tensorChartComponent (I := I) (M := M) g r s S β Q.1 Q.2
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S β Q.1 Q.2
             (chartTransitionEuclid (I := I) (M := M) α β y) :=
     transportFun_aux_ae_eq (I := I) (M := M) r s β α P₀ Q
       (transportDiffeoData (I := I) (M := M) r s β α P₀ Q)
-      (tensorL2ChartComponent_smoothToTensorL2_coeFn
+      (Integration.L2.Tensor.tensorL2ChartComponent_smoothToTensorL2_coeFn
         (I := I) (M := M) g r s S β Q)
   refine h_comp.trans ?_
   rw [transportFun_tensorChartComponent_eq (I := I) (M := M) g r s β α S P₀ Q]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition
 
 end

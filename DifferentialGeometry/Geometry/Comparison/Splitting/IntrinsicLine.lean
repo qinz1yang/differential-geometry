@@ -10,14 +10,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Comparison.HopfRinow
 open scoped Topology NNReal ContDiff Manifold ENNReal
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH uM
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -80,7 +80,7 @@ theorem cheeger_gromoll_splitting
   obtain ⟨hb,hunit,hH,p0,hconn,hslice,hfactor,hcomplete,Phi,hPhi,hPhiInv,hmetric⟩ :=
     DifferentialGeometry.Geometry.Comparison.timeZero_isometric_product_of_nonnegative_ricci_line
       g hEnorm hRic hgamma
-  let b := busemann (fun t : ℝ≥0 => gamma t)
+  let b := Busemann.Ray.busemann (fun t : ℝ≥0 => gamma t)
   let _ := affineZeroLevelChartedSpace g hEnorm hb hunit hH p0
   let _ := affineZeroLevel_isManifold g hEnorm hb hunit hH p0
   let _ : SigmaCompactSpace {x : M // b x = 0} :=
@@ -91,10 +91,10 @@ theorem cheeger_gromoll_splitting
   intro y
   rw [hPhiInv]
   change b y = _
-  unfold b busemann busemannApprox
+  unfold b Busemann.Ray.busemann Busemann.Ray.busemannApprox
   congr 1
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 section
 
 set_option autoImplicit false
@@ -134,11 +134,11 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_complete_of_line
           (hR p)) v w
   have hRic (p : M) (v : TangentSpace I p) :
       0 ≤ ricciTensor g p v v :=
-    DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricci_nonneg_of_sec
       g p (hsec p) v
   obtain ⟨V, hV, N, top, charts, smooth, ht2, hsigma, hconn, h, hcomp,
       Phi, hmetric⟩ :=
-    DifferentialGeometry.Geometry.Topology.cheeger_gromoll_splitting
+    DifferentialGeometry.Geometry.Comparison.Splitting.cheeger_gromoll_splitting
       g hcomplete hRic hline
   let _ : TopologicalSpace N := top
   let _ : ChartedSpace V N := charts
@@ -147,11 +147,11 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_complete_of_line
   let _ : SigmaCompactSpace N := hsigma
   let _ : ConnectedSpace N := hconn
   have hdimV : Module.finrank ℝ V = 2 := by omega
-  have hprod : Diffeomorph.pullbackMetricCross g Phi =
+  have hprod : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi =
       h.prod (euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro y u v
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
     have hflat : (euclideanMetric (E := ℝ)).inner y.2 u.2 v.2 = u.2 * v.2 :=
       (DifferentialGeometry.euclideanMetric_inner y.2 u.2 v.2).trans
         (by
@@ -162,7 +162,7 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_complete_of_line
   have hle :=
     DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorImageAt_finrank_pullback_prod_real_le_one
       h Phi.symm hdimV x
-  rw [Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hprod] at hle
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hprod] at hle
   exact hle
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in

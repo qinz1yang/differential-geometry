@@ -4,7 +4,6 @@ public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 
 public section
 
-open DifferentialGeometry.Topology
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

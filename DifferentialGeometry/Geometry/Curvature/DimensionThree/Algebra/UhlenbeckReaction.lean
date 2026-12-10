@@ -9,7 +9,7 @@ public import Mathlib.Tactic.SplitIfs
 
 @[expose] public section
 
-namespace DifferentialGeometry.Dim3Reaction
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 
 open scoped BigOperators
 
@@ -224,4 +224,4 @@ theorem reaction_match (hR : ∀ i j, R i j = R j i) (a b c d : Fin 3) :
 
 end
 
-end DifferentialGeometry.Dim3Reaction
+end DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra

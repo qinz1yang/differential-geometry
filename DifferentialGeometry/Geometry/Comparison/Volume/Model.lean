@@ -14,10 +14,10 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ENNReal Topology _root_.Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Model
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem euclideanUnitBallVolume_pos (n : ℕ) : 0 < euclideanUnitBallVolume n := by
   unfold euclideanUnitBallVolume
@@ -373,8 +373,8 @@ theorem modelArea_neg_sq (q : ℝ) (n : ℕ) (t : ℝ) (hq : 0 ≤ q) :
 
 theorem modelVolume_neg_sq (q : ℝ) (n : ℕ) (r : ℝ) (hq : 0 ≤ q) :
     modelVolume (-(q ^ 2)) n r =
-      (n : ℝ) * euclideanUnitBallVolume n * hyperbolicRadialVolume q (n - 1) r := by
-  rw [modelVolume, hyperbolicRadialVolume]
+      (n : ℝ) * euclideanUnitBallVolume n * Bishop.hyperbolicRadialVolume q (n - 1) r := by
+  rw [modelVolume, Bishop.hyperbolicRadialVolume]
   simp_rw [modelArea, modelRadius_neg_sq q _ hq, hyperbolicDensity]
   rw [intervalIntegral.integral_const_mul]
 
@@ -382,7 +382,7 @@ theorem modelVolume_eq_hypRadVol_of_nonpos (K : ℝ) (n : ℕ) (r : ℝ)
     (hK : K ≤ 0) :
     modelVolume K n r =
       (n : ℝ) * euclideanUnitBallVolume n *
-        hyperbolicRadialVolume (Real.sqrt (-K)) (n - 1) r := by
+        Bishop.hyperbolicRadialVolume (Real.sqrt (-K)) (n - 1) r := by
   have hsqrt : Real.sqrt (-K) ^ 2 = -K := Real.sq_sqrt (neg_nonneg.mpr hK)
   rw [← modelVolume_neg_sq (Real.sqrt (-K)) n r (Real.sqrt_nonneg (-K))]
   rw [hsqrt, neg_neg]
@@ -391,7 +391,7 @@ theorem modelVolume_zero (n : ℕ) (r : ℝ) (hn : 1 ≤ n) :
     modelVolume 0 n r = euclideanUnitBallVolume n * r ^ n := by
   have hbridge := modelVolume_neg_sq 0 n r (le_refl 0)
   norm_num only [zero_pow (by norm_num : (2 : ℕ) ≠ 0), neg_zero] at hbridge
-  rw [hbridge, hyperbolicRadialVolume_zero, Nat.sub_add_cancel hn]
+  rw [hbridge, Bishop.hyperbolicRadialVolume_zero, Nat.sub_add_cancel hn]
   have hn0 : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
   have hcast : ((n - 1 : ℕ) : ℝ) + 1 = (n : ℝ) := by
     exact_mod_cast Nat.sub_add_cancel hn
@@ -414,19 +414,19 @@ theorem euclideanSphereArea_eq (n : ℕ) (hn : 1 ≤ n) :
 theorem ofReal_modelVolume_neg_sq (q r : ℝ) (n : ℕ) (hn : 1 ≤ n) (hq : 0 ≤ q) :
     ENNReal.ofReal (modelVolume (-(q ^ 2)) n r) =
       (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere Set.univ *
-        ENNReal.ofReal (hyperbolicRadialVolume q (n - 1) r) := by
+        ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (n - 1) r) := by
   rw [modelVolume_neg_sq q n r hq, euclideanSphereArea_eq n hn]
   rw [ENNReal.ofReal_mul]
   exact mul_nonneg (Nat.cast_nonneg n) (euclideanUnitBallVolume_pos n).le
 
 theorem hyperbolicRadialVolume_scale (q c R : ℝ) (d : ℕ) (hc : 0 < c) :
-    hyperbolicRadialVolume (q / c) d (c * R) = c ^ (d + 1) * hyperbolicRadialVolume q d R := by
+    Bishop.hyperbolicRadialVolume (q / c) d (c * R) = c ^ (d + 1) * Bishop.hyperbolicRadialVolume q d R := by
   have hc0 : c ≠ 0 := hc.ne'
   have hqc : q / c * c = q := div_mul_cancel₀ q hc0
   calc
-    hyperbolicRadialVolume (q / c) d (c * R) =
+    Bishop.hyperbolicRadialVolume (q / c) d (c * R) =
         c * ∫ t in (0 : ℝ)..R, hyperbolicDensity (q / c) d (c * t) := by
-      rw [hyperbolicRadialVolume]
+      rw [Bishop.hyperbolicRadialVolume]
       symm
       simpa only [smul_eq_mul, mul_zero] using
         (intervalIntegral.smul_integral_comp_mul_left
@@ -434,9 +434,9 @@ theorem hyperbolicRadialVolume_scale (q c R : ℝ) (d : ℕ) (hc : 0 < c) :
     _ = c * ∫ t in (0 : ℝ)..R, c ^ d * hyperbolicDensity q d t := by
       congr 2
       funext t
-      rw [← hyperbolicDens_scale (q / c) c d t hc0, hqc]
-    _ = c ^ (d + 1) * hyperbolicRadialVolume q d R := by
-      rw [intervalIntegral.integral_const_mul, hyperbolicRadialVolume, pow_succ]
+      rw [← Bishop.hyperbolicDens_scale (q / c) c d t hc0, hqc]
+    _ = c ^ (d + 1) * Bishop.hyperbolicRadialVolume q d R := by
+      rw [intervalIntegral.integral_const_mul, Bishop.hyperbolicRadialVolume, pow_succ]
       ring
 
 theorem modelVolume_neg_sq_scale (q c R : ℝ) (n : ℕ)
@@ -626,4 +626,4 @@ theorem riemannianVolumeMeasure_roundProjectiveMetric_univ_eq :
 
 end RoundProjectivePlaneVolume
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Model

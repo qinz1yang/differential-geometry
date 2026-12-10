@@ -183,7 +183,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
 
-theorem IsLocalDiffeomorph.subtypeMap
+theorem Topology.Manifold.IsLocalDiffeomorph.subtypeMap
     (Phi : Diffeomorph I I M M' ∞) (U : TopologicalSpace.Opens M)
     (V : TopologicalSpace.Opens M') (hUV : Set.MapsTo Phi U V)
     (hVU : Set.MapsTo Phi.symm V U) :

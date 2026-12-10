@@ -20,7 +20,7 @@ theorem exists_smoothSphericalRegion_covering_scalar_sublevel_with_spatial_necks
     ∃ δ : ℝ, 0 < δ ∧ δ < ε ∧ ∀ (A : ℝ), 0 < A →
       ∀ (y : D.slab.terminalRegularOpen), metricScalarAt D.terminal.metric y ≤ A →
         ¬ IsCompact (connectedComponent y) →
-        ∃ B : ℝ, A < B ∧ ∃ (S : SmoothSphericalRegion D.stage)
+        ∃ B : ℝ, A < B ∧ ∃ (S : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion D.stage)
           (F : TerminalNeckFrontier D S ε)
           (v : S.Boundary → D.slab.terminalRegularOpen)
           (neck : ∀ b, Geometry.Neck.SpatialNeck D.terminal.metric δ (v b)),
@@ -75,27 +75,27 @@ theorem exists_smoothSphericalRegion_covering_scalar_sublevel_with_spatial_necks
   let level' : S.Boundary → ℝ := fun j => level (label.symm j).val
   have hlevel' (j : S.Boundary) : |level' j| ≤ 3 :=
     (hnecks (label.symm j).val (label.symm j).property).1
-  have hdomain' (j : S.Boundary) (z : Sphere 2) (t : ℝ)
+  have hdomain' (j : S.Boundary) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (t : ℝ)
       (ht : t ∈ Icc (-101 : ℝ) 101) : (z, t) ∈ (neck' j).cylindricalChart.domain :=
     (hnecks (label.symm j).val (label.symm j).property).2.2.2.2.1 z t ht
-  have hsphere' (j : S.Boundary) (z : Sphere 2) :
+  have hsphere' (j : S.Boundary) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
       (S.sphere j z).val = ((neck' j).map (z, level' j)).val := by
     simpa only [neck', level', label.apply_symm_apply] using hSsphere (label.symm j) z
   have hcollars : ∀ j : S.Boundary, ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
-      ∃ c : SmoothTwoSidedCollar (𝓡 2) ThreeModel
-          (fun z : Sphere 2 => (S.sphere j z).val),
-        (∀ p : Sphere 2 × symmetricOpenInterval c.radius,
+      ∃ c : SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+          (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (S.sphere j z).val),
+        (∀ p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval c.radius,
           ∃ hp : (p.1, level' j + σ * (p.2 : ℝ)) ∈ (neck' j).cylindricalChart.domain,
             c.toFun p = ((neck' j).cylindricalChart.chart
               ⟨(p.1, level' j + σ * (p.2 : ℝ)), hp⟩).val) ∧
-        (∀ p : Sphere 2 × symmetricOpenInterval c.radius,
+        (∀ p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval c.radius,
           c.toFun p ∈ S.region ↔ (p.2 : ℝ) ≤ 0) := by
     intro j
     let i := label.symm j
     obtain ⟨hl, _, _, _, hdomain, r, σ, _, hr1, hσ, _, _, _, c, hcr, hcollar⟩ :=
       hnecks i.val i.property
-    let c' : SmoothTwoSidedCollar (𝓡 2) ThreeModel
-        (fun z : Sphere 2 => (S.sphere j z).val) :=
+    let c' : SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+        (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (S.sphere j z).val) :=
       { c with zero_eq := fun z => (c.zero_eq z).trans (hsphere' j z).symm }
     have hlower : -3 ≤ level i.val := (abs_le.mp hl).1
     have hupper : level i.val ≤ 3 := (abs_le.mp hl).2
@@ -149,7 +149,7 @@ theorem exists_smoothSphericalRegion_covering_scalar_sublevel_noncompact
     (D : OneStepIncoming.{u}) {ε A : ℝ} (hε : 0 < ε) (hA : 0 < A)
     (y : D.slab.terminalRegularOpen) (hyA : metricScalarAt D.terminal.metric y ≤ A)
     (hnoncompact : ¬ IsCompact (connectedComponent y)) :
-    ∃ B : ℝ, A < B ∧ ∃ S : SmoothSphericalRegion D.stage,
+    ∃ B : ℝ, A < B ∧ ∃ S : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion D.stage,
       Nonempty (TerminalNeckFrontier D S ε) ∧
       S.region ⊆ Subtype.val '' connectedComponent y ∧
       (∀ x : D.slab.terminalRegularOpen, x ∈ connectedComponent y →

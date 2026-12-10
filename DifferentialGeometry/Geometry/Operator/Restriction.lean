@@ -9,7 +9,6 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 open Filter
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Operator
@@ -22,7 +21,7 @@ private theorem grad_restrict_identified (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) (F : M → ℝ) (x : U)
     (hF : MDifferentiableAt I 𝓘(ℝ) F (x : M)) :
     gradFun (g.restrictOpen U) (fun y : U => F (y : M)) x = gradFun g F (x : M) := by
-  apply SmoothRiemannianMetric.eq_of_inner_eq g
+  apply LeviCivita.Koszul.eq_of_inner_eq g
   intro v
   change (g.restrictOpen U).inner x
     (gradFun (g.restrictOpen U) (fun y : U => F (y : M)) x) v =
@@ -111,7 +110,7 @@ theorem laplacian_restrictOpen_of_contMDiffAt
       leviCivitaConnection g (fun y => gradientFun g f y) (x : M) := by
     apply ContinuousLinearMap.ext
     intro v
-    apply SmoothRiemannianMetric.eq_of_inner_eq (g.restrictOpen U)
+    apply LeviCivita.Koszul.eq_of_inner_eq (g.restrictOpen U)
     intro w
     obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := TangentSpace I) (n := (⊤ : ℕ∞)) (x : M) w

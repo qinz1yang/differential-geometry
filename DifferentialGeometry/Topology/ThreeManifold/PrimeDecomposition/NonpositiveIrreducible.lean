@@ -17,11 +17,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem isIrreducible_of_nonpos_curvature (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) P.Carrier)

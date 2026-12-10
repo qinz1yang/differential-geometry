@@ -279,8 +279,8 @@ theorem IsPathLiftOn.pathELength_eq [∀ x : N, ENorm (TangentSpace J x)]
 variable [NeZero (Module.finrank ℝ E)] [J.Boundaryless] [T2Space N]
   [T2Space (TangentBundle J N)] [SigmaCompactSpace N] [I.Boundaryless] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] in
 theorem forall_smooth_path_lift_of_isLocalIsometry (g : SmoothRiemannianMetric J N)
     (h : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g) {f : N → M}
@@ -292,16 +292,16 @@ theorem forall_smooth_path_lift_of_isLocalIsometry (g : SmoothRiemannianMetric J
   let rbN : RiemannianBundle (fun x : N => TangentSpace J x) := ⟨g.toRiemannianMetric⟩
   let rbM : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨h.toRiemannianMetric⟩
   have hgn : ∀ (x : N) (v : TangentSpace J x), ‖v‖ₑ = ENNReal.ofReal √(g.inner x v v) :=
-    fun x v => Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
   have hhn : ∀ (x : M) (v : TangentSpace I x), ‖v‖ₑ = ENNReal.ofReal √(h.inner x v v) :=
-    fun x v => Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm h x v
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm h x v
   have hnorm : ∀ (x : N) (v : TangentSpace J x), ‖mfderiv J I f x v‖ₑ = ‖v‖ₑ := by
     intro x v
     rw [hhn, hgn, hiso]
   have hγ1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) := hγ.of_le (by simp)
   have hfin : Manifold.pathELength I γ 0 1 ≠ ⊤ := by
-    rw [Geometry.Riemannian.Geodesic.pathELength_eq_arcLength_of_enorm_eq (I := I) h
-      zero_le_one ((Geometry.Riemannian.Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) h
+    rw [DifferentialGeometry.Geometry.Comparison.Variation.Curve.pathELength_eq_arcLength_of_enorm_eq (I := I) h
+      zero_le_one ((DifferentialGeometry.Geometry.Comparison.Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) h
         zero_le_one hγ1).mono_set Ioo_subset_Icc_self) (fun t ht => hhn (γ t) _)]
     exact ENNReal.ofReal_ne_top
   let L : ℝ := (Manifold.pathELength I γ 0 1).toReal
@@ -319,8 +319,8 @@ theorem forall_smooth_path_lift_of_isLocalIsometry (g : SmoothRiemannianMetric J
         _ = ENNReal.ofReal L := (ENNReal.ofReal_toReal hfin).symm)
   exact ⟨η, hη.1, hη.2.1, hη.2.2⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem surjective_of_isLocalIsometry [ConnectedSpace M] [Nonempty N]
     (g : SmoothRiemannianMetric J N) (h : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete g) {f : N → M} (hf : IsLocalDiffeomorph J I ∞ f)
@@ -360,8 +360,8 @@ theorem surjective_of_isLocalIsometry [ConnectedSpace M] [Nonempty N]
   obtain ⟨y⟩ := (inferInstance : Nonempty N)
   exact range_eq_univ.mp (hclopen.eq_univ ⟨f y, mem_range_self y⟩)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem isCoveringMap_of_isLocalIsometry [ConnectedSpace M] [Nonempty N]
     (g : SmoothRiemannianMetric J N) (h : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete g) {f : N → M} (hf : IsLocalDiffeomorph J I ∞ f)

@@ -9,17 +9,17 @@ open Set Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Curvature
 
 theorem exists_scalar_metric_comparison_of_standard_close (T : ℝ) (hT : 0 ≤ T) (hT1 : T < 1) :
     ∃ η Cup Lc : ℝ, 0 < η ∧ 0 < Cup ∧ 0 < Lc ∧
       ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)))
         (g : SmoothRiemannianMetric (𝓡 3) U), ∀ τ ∈ Icc 0 T, ∀ x : U,
         (∀ j : ℕ, j ≤ 2 → metricDerivNorm j g ((Q.val.metric τ).restrictOpen U)
-          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ η) →
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) x ≤ η) →
         1 / 2 ≤ metricScalarAt g x ∧ metricScalarAt g x ≤ Cup ∧
         ∀ v : TangentSpace (𝓡 3) x,
-          (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v ≤ Lc ^ 2 * g.inner x v v := by
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U).inner x v v ≤ Lc ^ 2 * g.inner x v v := by
   obtain ⟨η₁, hη₁, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison T hT hT1
   obtain ⟨η₂, Cup, _, hη₂, hCup, _, hupper⟩ :=
     exists_uniform_standard_metric_scalar_upper_comparison T hT hT1
@@ -35,12 +35,12 @@ theorem exists_scalar_metric_comparison_of_standard_close (T : ℝ) (hT : 0 ≤ 
   have hdom : τ ∈ Q.val.domain :=
     (Icc_subset_lifetimeInterval_iff Q.val.lifetime Q.val.lifetime_pos T hT).mpr (hlife Q) hτ
   have hone : 1 ≤ metricScalarAt ((Q.val.metric τ).restrictOpen U) x := by
-    rw [metricScalarAt_restrictOpen]
+    rw [RicciRestriction.metricScalarAt_restrictOpen]
     exact Q.val.one_le_scalar τ hdom x.val
   refine ⟨by linarith only [hone, hsc], hup, ?_⟩
   intro v
   have hcap := ((hmetric Q.val T hT le_rfl (hlife Q) (hRm Q)).1 τ hτ).2 x.val (mem_univ _) v
-  have hcap' : (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v ≤
+  have hcap' : (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U).inner x v v ≤
       Λ * ((Q.val.metric τ).restrictOpen U).inner x v v := by
     have h1 := hcap.1
     simp only [SmoothRiemannianMetric.restrictOpen_inner] at h1 ⊢
@@ -53,7 +53,7 @@ theorem exists_scalar_metric_comparison_of_standard_close (T : ℝ) (hT : 0 ≤ 
   have hΛ0 : 0 ≤ Λ := by linarith only [hΛ]
   have hm' : ((Q.val.metric τ).restrictOpen U).inner x v v ≤ 2 * g.inner x v v := by
     linarith only [hm]
-  calc (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v
+  calc (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U).inner x v v
       ≤ Λ * ((Q.val.metric τ).restrictOpen U).inner x v v := hcap'
     _ ≤ Λ * (2 * g.inner x v v) := mul_le_mul_of_nonneg_left hm' hΛ0
     _ = 2 * Λ * g.inner x v v := by ring

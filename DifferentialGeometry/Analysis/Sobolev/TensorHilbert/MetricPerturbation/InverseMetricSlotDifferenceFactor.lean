@@ -11,18 +11,17 @@ public section
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -45,33 +44,33 @@ theorem inverseMetricDifferenceSlotCoefficient_sub_eq_neg_comp
         g.inner y v w + ccTensorBilinSymm (I := I) g U y v w) :
     inverseMetricDifferenceSlotCoefficient (I := I) g gT -
         inverseMetricDifferenceSlotCoefficient (I := I) g gU =
-      -ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g 1
+      -OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
           (metricComparisonEndomorphismField (I := I) (M := M) g gU))
-        (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-          (endoSlotZeroCcTensor (I := I) (M := M) g 1
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 2 2
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
             (symmRaiseEndo (I := I) (M := M) g (T - U)))
-          (endoSlotZeroCcTensor (I := I) (M := M) g 1
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g gT))) := by
-  rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
-    inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU,
+  rw [Integration.L2.Tensor.inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
+    Integration.L2.Tensor.inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU,
     ← endoSlotZeroCcTensor_sub]
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
   rw [SmoothCcTensor.toSection_neg]
   simp only [ContMDiffSection.coe_neg, Pi.neg_apply]
-  rw [operatorFieldComposition_toSection, operatorFieldComposition_toSection]
-  simp only [slotInsertEndoCc_toSection, metricComparisonEndomorphismField_apply]
-  rw [slotInsertFib_comp, slotInsertFib_comp]
+  rw [OperatorField.operatorFieldComposition_toSection, OperatorField.operatorFieldComposition_toSection]
+  simp only [Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection, metricComparisonEndomorphismField_apply]
+  rw [Tensor.CovGrad.OperatorField.Calculus.slotInsertFib_comp, Tensor.CovGrad.OperatorField.Calculus.slotInsertFib_comp]
   rw [ContMDiffSection.coe_sub, Pi.sub_apply]
   rw [show metricComparisonDifferenceEndomorphismField (I := I) g gT x =
-      metricComparisonDifferenceEndomorphism (I := I) g gT x from rfl,
+      DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g gT x from rfl,
     show metricComparisonDifferenceEndomorphismField (I := I) g gU x =
-      metricComparisonDifferenceEndomorphism (I := I) g gU x from rfl]
+      DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g gU x from rfl]
   have hinv :
-      metricComparisonDifferenceEndomorphism (I := I) g gT x -
-          metricComparisonDifferenceEndomorphism (I := I) g gU x =
+      DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g gT x -
+          DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g gU x =
         metricComparisonEndomorphism (I := I) g gT x -
           metricComparisonEndomorphism (I := I) g gU x := by
     apply ContinuousLinearMap.ext
@@ -87,7 +86,7 @@ theorem inverseMetricDifferenceSlotCoefficient_sub_eq_neg_comp
       (-1 : ℝ) • ((metricComparisonEndomorphism (I := I) g gT x).comp
         ((symmRaiseEndo (I := I) (M := M) g (T - U) x).comp
           (metricComparisonEndomorphism (I := I) g gU x))) by rw [neg_one_smul],
-    slotInsertEndoFib_smul_left, neg_one_smul]
+    DifferentialGeometry.Geometry.TensorField.slotInsertEndoFib_smul_left, neg_one_smul]
   rw [ContinuousLinearMap.comp_assoc]
 
 end DifferentialGeometry.Analysis.Sobolev.TensorHilbert

@@ -4,13 +4,13 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Th
 
 public section
 
-namespace DifferentialGeometry.OrbifoldThinRegions
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH)
-open ProjectiveOrthogonalGroup (PO)
-open BoundaryStabilizer (ElementaryGeometry)
-open OrbifoldStrata (closedSmallSubgroup closedSmallSubgroup_le smallSubgroup_le_closedSmallSubgroup)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (ElementaryGeometry)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds (closedSmallSubgroup closedSmallSubgroup_le smallSubgroup_le_closedSmallSubgroup)
 
 variable {n : ℕ}
 
@@ -44,10 +44,10 @@ theorem thinRegion_subset_interior
 theorem exists_short_ne_one_of_mem_thinRegion
     (hn : 1 ≤ n) (Γ : Subgroup (PO n 1)) {r : ℝ} {y : HUpper n}
     {S : Set (BoundaryH n)} (hy : y ∈ thinRegion hn Γ r S) :
-    ∃ a : Γ, a ≠ 1 ∧ dist ((HyperbolicAction.poMulAction hn).smul (a : PO n 1) y) y ≤ r := by
+    ∃ a : Γ, a ≠ 1 ∧ dist ((LorentzModel.poMulAction hn).smul (a : PO n 1) y) y ≤ r := by
   classical
   by_contra hnone
-  have hsmall : OrbifoldStrata.closedSmallElements hn Γ r y ⊆ (⊥ : Subgroup (PO n 1)) := by
+  have hsmall : Orbifolds.closedSmallElements hn Γ r y ⊆ (⊥ : Subgroup (PO n 1)) := by
     intro a ha
     have he : (⟨a, ha.1⟩ : Γ) = 1 := by
       by_contra hne
@@ -62,7 +62,7 @@ theorem exists_thinRegion_of_short_infinite_order
     (hn : 1 ≤ n) (Γ : Subgroup (PO n 1)) {r : ℝ} (x : HUpper n)
     (hgeom : ElementaryGeometry hn (closedSmallSubgroup hn Γ r x))
     (γ : PO n 1) (hγ : γ ∈ Γ) (hinfinite : ¬ IsOfFinOrder γ)
-    (hshort : dist ((HyperbolicAction.poMulAction hn).smul γ x) x ≤ r) :
+    (hshort : dist ((LorentzModel.poMulAction hn).smul γ x) x ≤ r) :
     ∃ S : Set (BoundaryH n), x ∈ thinRegion hn Γ r S := by
   apply exists_thinRegion_of_not_finite hn Γ r x _ hgeom
   intro hfinite
@@ -76,7 +76,7 @@ theorem exists_thinRegion_of_isConnected
     (r : ℝ)
     (hgeom : ∀ x : HUpper n, ElementaryGeometry hn (closedSmallSubgroup hn Γ r x))
     {C : Set (HUpper n)} (hC : IsConnected C)
-    (hthin : C ⊆ (OrbifoldStrata.finiteLocus hn Γ r)ᶜ) :
+    (hthin : C ⊆ (Orbifolds.finiteLocus hn Γ r)ᶜ) :
     ∃ S : Set (BoundaryH n), C ⊆ thinRegion hn Γ r S := by
   classical
   obtain ⟨x, hx⟩ := hC.nonempty
@@ -108,4 +108,4 @@ theorem exists_thinRegion_of_isConnected
   · exact ⟨S, h⟩
   · exact False.elim (Set.disjoint_left.mp hd hxS (h hx))
 
-end DifferentialGeometry.OrbifoldThinRegions
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

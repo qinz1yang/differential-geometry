@@ -17,14 +17,13 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Network
 
@@ -169,7 +168,7 @@ def tcpModelGraph (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (S : Finset (GlobalBlockIndex L Z)) (Se : Finset L.edge.finite_centres.toFinset)
     (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
-    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) : ℝ² → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
+    (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
   orthogonalBlocks (tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
 
 end Model

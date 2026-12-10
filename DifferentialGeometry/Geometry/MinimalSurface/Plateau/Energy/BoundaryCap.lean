@@ -26,7 +26,7 @@ theorem integrable_pullback_energy_and_inf_le_of_lipschitzOn
     {r : F → M} {U : Set F} (hU : IsOpen U)
     (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 r U)
     (hΦU : range Φ ⊆ U) (hleft : Function.LeftInverse r Φ)
-    {γ : freeLoop M} {τ : C(loopCircle, loopCircle)} (hτ : IsWeaklyMonotoneOnce τ)
+    {γ : freeLoop M} {τ : C(loopCircle, loopCircle)} (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     {z : ℂ → F} {L : ℝ≥0} (hz : LipschitzOnWith L z (Metric.closedBall (0 : ℂ) 1))
     (hzΦ : MapsTo z (Metric.closedBall (0 : ℂ) 1) (range Φ))
     (htrace : ∀ θ, z (diskBoundary θ) = Φ (γ (τ θ))) :
@@ -89,7 +89,7 @@ theorem pullback_energy_boundaryLens_le_of_attachBoundaryCap
     (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 r U)
     (hΦU : range Φ ⊆ U) (hleft : Function.LeftInverse r Φ)
     {γ : freeLoop M} {σ τ : C(loopCircle, loopCircle)}
-    (hσ : IsWeaklyMonotoneOnce σ) (hτ : IsWeaklyMonotoneOnce τ)
+    (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (u q : ℂ → F) (ρ : ℝ) {Lu Lq : ℝ≥0}
     (hu : LipschitzOnWith Lu u (Metric.closedBall (0 : ℂ) 1))
     (hq : LipschitzOnWith Lq q (Metric.closedBall (0 : ℂ) 1))
@@ -231,9 +231,9 @@ theorem exists_uniform_metric_boundary_cap_comparison
   obtain ⟨Cq, hCq⟩ := hqLip
   let σ := affineCircleMap ψ hψ ψ.map_add_one
   let τ := affineCircleMap ψbar hψbar ψbar.map_add_one
-  have hσ : IsWeaklyMonotoneOnce σ :=
+  have hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ :=
     ⟨ψ, hψ, fun _ => rfl, Or.inl ⟨ψ.monotone, ψ.map_add_one⟩⟩
-  have hτ : IsWeaklyMonotoneOnce τ :=
+  have hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ :=
     ⟨ψbar, hψbar, fun _ => rfl, Or.inl ⟨ψbar.monotone, ψbar.map_add_one⟩⟩
   have htraceσ (θ : loopCircle) : f (diskBoundary θ) = Φ (γ (σ θ)) := by
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
@@ -344,7 +344,7 @@ theorem exists_uniform_boundary_cap_energy_estimate
   obtain ⟨_, _, _, _, _, _, _, _, hlocal⟩ := hcomp f Kf hf hfK ψ hψ htrace ρ hρ0 hρ1
     (hshort ρ hρ) U η (hηU _ hpoint) hsmall' T LT hT hLT hmap hfix
   let σ := affineCircleMap ψ hψ ψ.map_add_one
-  have hσ : IsWeaklyMonotoneOnce σ :=
+  have hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ :=
     ⟨ψ, hψ, fun _ => rfl, Or.inl ⟨ψ.monotone, ψ.map_add_one⟩⟩
   have htraceσ (θ : loopCircle) : f (diskBoundary θ) = Φ (γ (σ θ)) := by
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ

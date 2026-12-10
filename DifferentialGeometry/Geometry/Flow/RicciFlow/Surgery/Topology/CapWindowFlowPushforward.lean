@@ -15,7 +15,7 @@ noncomputable section
 open Set Function Filter Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -56,9 +56,10 @@ theorem partialDiffeomorphOfInjective_source [Nonempty M] {f : M → N}
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Injective f) :
     (partialDiffeomorphOfInjective hf hinj).source = univ := rfl
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -66,32 +67,32 @@ open DifferentialGeometry.Topology
 
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s)
-  {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N]
   [T2Space N]
 
-omit [IsManifold ThreeModel ∞ N] [T2Space N] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N] [T2Space N] in
 theorem isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val
     {Ξ : N → H.backwardSurvivorIncomingDomain first last hle G}
-    (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) :
-    IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun v => (Ξ v).val.val) :=
+    (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) :
+    IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun v => (Ξ v).val.val) :=
   (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val G.terminalRegularOpen)
     (isLocalDiffeomorph_comp (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G)
-      hΞ) : IsLocalDiffeomorph ThreeModel ThreeModel ∞
+      hΞ) : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
         ((Subtype.val : G.terminalRegularOpen → (H.stage last).Carrier) ∘
           (H.backwardSurvivorIncomingMap first last hle G ∘ Ξ)))
 
-omit [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N] in
+omit [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N] [T2Space N] in
 theorem injective_backwardSurvivorIncomingDomain_val_val
     {Ξ : N → H.backwardSurvivorIncomingDomain first last hle G} (hΞ : Injective Ξ) :
     Injective (fun v => (Ξ v).val.val) :=
   fun _ _ h => hΞ (Subtype.ext (Subtype.ext h))
 
 theorem localPullMetric_scaleMetric_backwardSurvivorIncomingMetric (L : G.TerminalLimitMetric)
-    (g : ℝ → SmoothRiemannianMetric ThreeModel (H.stage last).Carrier)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier)
     (hG : ∀ v, G.flow.metric v = g v)
     (hL : L.metric = (g s).restrictOpen G.terminalRegularOpen)
     {Ξ : N → H.backwardSurvivorIncomingDomain first last hle G}
-    (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) {c : ℝ} (hc : 0 < c) {v : ℝ}
+    (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) {c : ℝ} (hc : 0 < c) {v : ℝ}
     (hv : v ≤ s) :
     localPullMetric (scaleMetric c hc (H.backwardSurvivorIncomingMetric first last hle G L v))
         Ξ hΞ =
@@ -99,11 +100,11 @@ theorem localPullMetric_scaleMetric_backwardSurvivorIncomingMetric (L : G.Termin
         (H.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val first last hle G hΞ)) := by
   have hext : L.extendedMetric v = (g v).restrictOpen G.terminalRegularOpen := by
     rcases hv.lt_or_eq with h | rfl
-    · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_before _ h, hG]
-    · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal, hL]
+    · rw [ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_before _ h, hG]
+    · rw [ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal, hL]
   rw [localPullMetric_scaleMetric]
   congr 1
-  have hval := isLocalDiffeomorph_subtype_val (I := ThreeModel) G.terminalRegularOpen
+  have hval := isLocalDiffeomorph_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) G.terminalRegularOpen
   have hinc := H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G
   rw [backwardSurvivorIncomingMetric, hext, ← localPullMetric_subtype_val,
     localPullMetric_comp _ _ _ hval hinc (isLocalDiffeomorph_comp hval hinc),
@@ -111,9 +112,10 @@ theorem localPullMetric_scaleMetric_backwardSurvivorIncomingMetric (L : G.Termin
       (isLocalDiffeomorph_comp (isLocalDiffeomorph_comp hval hinc) hΞ)]
   rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -121,22 +123,22 @@ open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (Gk : P.IncomingSlab a s)
-  {N : Type} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+  {N : Type} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N]
   [T2Space N] [Nonempty N]
 
 theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
-    (S : SolutionFamily (I := ThreeModel) (M := N))
-    {Φ : N → P.Carrier} (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ) (hinj : Injective Φ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := N))
+    {Φ : N → P.Carrier} (hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ) (hinj : Injective Φ)
     {q b t : ℝ} (hq : 0 < q) (hba : b ≤ a) (hat : a < t) (hts : t < s) (hT : q * (t - b) ≤ T')
     (hmetric : ∀ τ ∈ Icc 0 T', a ≤ b + τ / q →
       S.metric τ = localPullMetric (scaleMetric q hq (Gk.flow.metric (b + τ / q))) Φ hΦ)
-    {δ κ : ℝ} {z : N} (hw : OrientedWitness S (RealTimeInterval.closed 0 T' hT') (P.orientation.pullback hΦ) δ κ z (q * (t - b)))
+    {δ κ : ℝ} {z : N} (hw : OrientedWitness S (Analysis.TimeInterval.RealTimeInterval.closed 0 T' hT') (P.orientation.pullback hΦ) δ κ z (q * (t - b)))
     (hage : (δ * Gk.flow.scalar t (Φ z))⁻¹ ≤ t - a) :
-    OrientedWitness Gk.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ Gk.lt) P.orientation δ κ (Φ z) t := by
+    OrientedWitness Gk.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ Gk.lt) P.orientation δ κ (Φ z) t := by
   set T := q * (t - b) with hTdef
   have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr (hba.trans hat.le))
-  have hTmem : T ∈ (RealTimeInterval.closed 0 T' hT').carrier := ⟨hT0, hT⟩
-  have htmem : t ∈ (RealTimeInterval.closedOpen a s Gk.lt).carrier := ⟨hat.le, hts⟩
+  have hTmem : T ∈ (Analysis.TimeInterval.RealTimeInterval.closed 0 T' hT').carrier := ⟨hT0, hT⟩
+  have htmem : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s Gk.lt).carrier := ⟨hat.le, hts⟩
   have htT : b + T / q = t := by
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
     ring
@@ -154,18 +156,18 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
     rw [hscal] at hRS
     exact pos_of_mul_pos_right hRS (inv_nonneg.mpr hq.le)
   have hδ : 0 < δ := W.eps_pos
-  have hw1 : OrientedWitness (parabolicSolution S T 1 one_pos) (DifferentialGeometry.RicciFlow.parabolicInterval (RealTimeInterval.closed 0 T' hT') T 1 hTmem)
+  have hw1 : OrientedWitness (RicciFlow.parabolicSolution S T 1 one_pos) (DifferentialGeometry.RicciFlow.parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closed 0 T' hT') T 1 hTmem)
       (P.orientation.pullback hΦ) δ κ z 0 := by
     refine (orientedWitness_paraSolution_iff S _ one_pos hTmem 0 z δ κ).mpr ?_
-    rw [parabolicTime_zero]
+    rw [RicciFlow.parabolicTime_zero]
     exact hw
-  have hscal1 : (parabolicSolution S T 1 one_pos).scalar 0 z = S.scalar T z := by
-    rw [parabolicSolution_scalar]
+  have hscal1 : (RicciFlow.parabolicSolution S T 1 one_pos).scalar 0 z = S.scalar T z := by
+    rw [RicciFlow.parabolicSolution_scalar]
     simp
-  have hwinq : (δ * (parabolicSolution S T 1 one_pos).scalar 0 z)⁻¹ =
+  have hwinq : (δ * (RicciFlow.parabolicSolution S T 1 one_pos).scalar 0 z)⁻¹ =
       q * (δ * Gk.flow.scalar t (Φ z))⁻¹ := by
     rw [hscal1, hscal, mul_left_comm δ q⁻¹ _, mul_inv_rev, inv_inv, mul_comm]
-  have hlow : ∀ σ ∈ Icc (0 - (δ * (parabolicSolution S T 1 one_pos).scalar 0 z)⁻¹) 0,
+  have hlow : ∀ σ ∈ Icc (0 - (δ * (RicciFlow.parabolicSolution S T 1 one_pos).scalar 0 z)⁻¹) 0,
       a ≤ t + σ / q ∧ σ ≤ 0 := by
     intro σ hσ
     rw [hwinq] at hσ
@@ -174,14 +176,14 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
       rw [le_div_iff₀ hq]
       linarith only [hσ.1]
     linarith only [h1, hage]
-  let Φp := partialDiffeomorphOfInjective hΦ hinj
+  let Φp := DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.partialDiffeomorphOfInjective hΦ hinj
   have hpush := OrientedWitness.ofLocalPull_of_pullback
-    (S' := parabolicSolution Gk.flow t q hq)
-    (DM := DifferentialGeometry.RicciFlow.parabolicInterval (RealTimeInterval.closedOpen a s Gk.lt) t q htmem)
+    (S' := RicciFlow.parabolicSolution Gk.flow t q hq)
+    (DM := DifferentialGeometry.RicciFlow.parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen a s Gk.lt) t q htmem)
     (o := P.orientation) Φp rfl hΦ hw1
     (by
-      change parabolicTime t q 0 ∈ Ico a s
-      rw [parabolicTime_zero]
+      change RicciFlow.parabolicTime t q 0 ∈ Ico a s
+      rw [RicciFlow.parabolicTime_zero]
       exact htmem)
     (by
       intro σ hσ
@@ -210,36 +212,37 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
       rw [hbt] at hm
       apply SmoothRiemannianMetric.ext_inner
       intro x v w
-      simp only [parabolicSolution_metric, scaleMetric_inner, one_mul]
+      simp only [RicciFlow.parabolicSolution_metric, scaleMetric_inner, one_mul]
       change (S.metric (T + σ / 1)).inner x v w = _
       rw [div_one, hm]
       rfl)
   have hfin := (orientedWitness_paraSolution_iff Gk.flow P.orientation hq htmem 0 (Φ z) δ κ).mp
     hpush
-  rwa [parabolicTime_zero] at hfin
+  rwa [RicciFlow.parabolicTime_zero] at hfin
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s)
-  {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N]
   [T2Space N]
 
 theorem window_metric_eq_localPullMetric_scaleMetric (L : G.TerminalLimitMetric)
-    (g : ℝ → SmoothRiemannianMetric ThreeModel (H.stage last).Carrier)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier)
     (hG : ∀ v, G.flow.metric v = g v)
     (hL : L.metric = (g s).restrictOpen G.terminalRegularOpen)
     {Ξ : N → H.backwardSurvivorIncomingDomain first last hle G}
-    (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+    (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ)
+    (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.backwardSurvivorIncomingDomain first last hle G))
     (hgflow : ∀ v ∈ Icc (H.time last) s,
       gflow v = H.backwardSurvivorIncomingMetric first last hle G L v)
-    (S : SolutionFamily (I := ThreeModel) (M := N))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := N))
     {b q : ℝ} (hq : 0 < q)
     (hS : ∀ τ, S.metric τ = localPullMetric (scaleMetric q hq (gflow (b + τ / q))) Ξ hΞ)
     {τ : ℝ} (hτ : b + τ / q ∈ Icc (H.time last) s) :
@@ -248,4 +251,4 @@ theorem window_metric_eq_localPullMetric_scaleMetric (L : G.TerminalLimitMetric)
   rw [hS, hgflow _ hτ, H.localPullMetric_scaleMetric_backwardSurvivorIncomingMetric first last hle
     G L g hG hL hΞ hq hτ.2, localPullMetric_scaleMetric]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

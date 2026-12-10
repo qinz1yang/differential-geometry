@@ -12,12 +12,10 @@ noncomputable section
 open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
-namespace DeTurckLinearization
+namespace DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,8 +27,8 @@ def chartDeTurckVFComp (g g' : SmoothRiemannianMetric I M) (α : M)
     (k : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
   ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
     chartInvGramOnE (I := I) g α a b y *
-      (chartChristoffel (I := I) g α a b k y -
-        chartChristoffel (I := I) g' α a b k y)
+      (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k y -
+        ChartBridge.Christoffel.chartChristoffel (I := I) g' α a b k y)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 @[simp] lemma chartDeTurckVFComp_def
@@ -39,8 +37,8 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     chartDeTurckVFComp (I := I) g g' α k y =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α a b y *
-          (chartChristoffel (I := I) g α a b k y -
-            chartChristoffel (I := I) g' α a b k y) := rfl
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k y -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g' α a b k y) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem chartDeTurckVFComp_self
@@ -52,8 +50,8 @@ theorem chartDeTurckVFComp_self
   calc
     ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α a b y *
-          (chartChristoffel (I := I) g α a b k y -
-            chartChristoffel (I := I) g α a b k y)
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k y -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k y)
         = ∑ a : Fin (Module.finrank ℝ E), ∑ _b : Fin (Module.finrank ℝ E),
             (0 : ℝ) := by
           refine Finset.sum_congr rfl (fun a _ => ?_)
@@ -73,8 +71,8 @@ theorem chartDeTurckVFComp_contDiffOn_interior
       fun y : E =>
         ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α a b y *
-            (chartChristoffel (I := I) g α a b k y -
-              chartChristoffel (I := I) g' α a b k y) := by
+            (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k y -
+              ChartBridge.Christoffel.chartChristoffel (I := I) g' α a b k y) := by
     funext y
     rw [chartDeTurckVFComp_def]
   rw [hrewrite]
@@ -82,10 +80,10 @@ theorem chartDeTurckVFComp_contDiffOn_interior
   refine ContDiffOn.sum (fun b _ => ?_)
   refine ContDiffOn.mul ?_ ?_
   · exact (chartInvGramOnE_contDiffOn (I := I) g α a b).mono interior_subset
-  · have hg : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α a b k)
+  · have hg : ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α a b k)
         (interior (extChartAt I α).target) :=
       chartChristoffel_contDiffOn_interior (I := I) g α a b k
-    have hg' : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g' α a b k)
+    have hg' : ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g' α a b k)
         (interior (extChartAt I α).target) :=
       chartChristoffel_contDiffOn_interior (I := I) g' α a b k
     exact hg.sub hg'
@@ -113,6 +111,6 @@ theorem chartDeTurckVFComp_differentiableAt_interior
   exact (hcd.differentiableOn (by simp)).differentiableAt
     (isOpen_interior.mem_nhds hy)
 
-end DeTurckLinearization
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates

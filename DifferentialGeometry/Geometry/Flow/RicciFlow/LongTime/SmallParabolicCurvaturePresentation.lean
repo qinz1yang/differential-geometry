@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem smallParabolicCurvature_of_samePresentation
-    {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
+    {H K : EventData.ObservedHistory.{u}} (R : H.SamePresentation K)
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     (q : (K.stageAt ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩).Carrier)
     (hpq : HEq q p) (r : ℝ)
@@ -44,10 +44,10 @@ theorem smallParabolicCurvature_of_samePresentation
   subst stages'
   have hqp : q = p := eq_of_heq hpq
   subst q
-  let L : ObservedHistory.{u} :=
+  let L : EventData.ObservedHistory.{u} :=
     ⟨T, hT, n, times, htimes, hzero, hlast, stages, initialH,
       eventsH, hinitialH, houtputH, finalH, hfinalH⟩
-  let K : ObservedHistory.{u} :=
+  let K : EventData.ObservedHistory.{u} :=
     ⟨T, hT', n, times, htimes', hzero', hlast', stages, initialK,
       eventsK, hinitialK, houtputK, finalK, hfinalK⟩
   change L.SamePresentation K at R

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Mix
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Spacetime
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
 
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
+
 @[expose] public section
 section
 
@@ -16,11 +18,10 @@ open scoped ENNReal NNReal ContDiff
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Sobolev
-namespace EuclideanIteratedEmbedding
+namespace Parabolic.WeakEquation
+
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {d : ℕ} [NeZero d]
 
@@ -49,8 +50,8 @@ theorem contDiffOn_of_continuousOn_of_memWkp_two
   obtain ⟨v, hv, huv⟩ := exists_contDiffOn_ae_eq_of_memWkp_two hΩ hkm hu
   exact hv.congr (Measure.eqOn_open_of_ae_eq huv hΩ hu_cont hv.continuousOn)
 
-end EuclideanIteratedEmbedding
-end Sobolev
+
+end Parabolic.WeakEquation
 end Analysis
 end DifferentialGeometry
 
@@ -64,7 +65,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -108,7 +109,7 @@ theorem contDiffOn_of_continuousOn_mixed_weak_partial_tree
   have huCont : ContinuousOn (u ∘ e) Ω₁ :=
     hu.comp e.continuous.continuousOn (fun _ hx => hx)
   have huDiff : ContDiffOn ℝ m (u ∘ e) Ω₁ :=
-    EuclideanIteratedEmbedding.contDiffOn_of_continuousOn_of_memWkp_two
+    WeakEquation.contDiffOn_of_continuousOn_of_memWkp_two
       hΩ₁ (by simpa only [Nat.cast_add, Nat.cast_one] using hKm) huCont huMem
   have hcomp := huDiff.comp e.symm.contDiff.contDiffOn
     (show MapsTo e.symm (Ioo a b ×ˢ Ω) Ω₁ from fun p hp => by
@@ -138,7 +139,7 @@ theorem contDiffOn_of_continuousOn_finite_time_weak_partial_trees
   apply contDiffOn_of_continuousOn_mixed_weak_partial_tree hΩ hKm u hu Y _ hYweak
   simpa only [hYroot] using hroot
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 end
 end
@@ -151,15 +152,13 @@ open scoped ContDiff ENNReal Manifold Matrix Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
+open DifferentialGeometry.Analysis.Parabolic.WeakEquation
   (contDiffOn_of_continuousOn_finite_time_weak_partial_trees)
 
-local instance Regularity.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
+local instance WeakEquation.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
@@ -175,14 +174,14 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-attribute [local instance] DifferentialGeometry.Analysis.Laplacian.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
+attribute [local instance] DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
 
-local instance Regularity.euclideanMeasurableSpace : MeasurableSpace W :=
+local instance WeakEquation.euclideanMeasurableSpace : MeasurableSpace W :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ V)) → ℝ)
 
 theorem contDiffOn_of_continuousOn_weighted_weak_equation
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)

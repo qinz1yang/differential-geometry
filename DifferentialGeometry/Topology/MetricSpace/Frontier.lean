@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 
 public section
 
-namespace DifferentialGeometry.Topology.Metric
+namespace DifferentialGeometry.Topology.MetricSpace
 
 open Set
 
@@ -42,4 +42,4 @@ theorem exists_mem_frontier_eq_sub_smul {E : Type*} [NormedAddCommGroup E]
   have := le_abs_self D
   linarith
 
-end DifferentialGeometry.Topology.Metric
+end DifferentialGeometry.Topology.MetricSpace

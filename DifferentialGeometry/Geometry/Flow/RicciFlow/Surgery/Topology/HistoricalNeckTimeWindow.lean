@@ -12,7 +12,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -20,7 +21,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.inv_scalar_le_time_length_of_strongNecks
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
-    {eps : ℝ} (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n)) :
+    {eps : ℝ} (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n)) :
     (metricScalarAt L.metric x)⁻¹ ≤ s - a := by
   have hscalar := (L.tendsto_metricScalarAt x).comp hτ
   have ht : Tendsto τ atTop (𝓝 s) := hτ.mono_right nhdsWithin_le_nhds
@@ -37,10 +38,10 @@ theorem TerminalLimitMetric.inv_scalar_le_time_length_of_strongNecks
 theorem TerminalLimitMetric.parabolicTime_mem_incoming_of_strongNecks
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
-    {eps : ℝ} (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n))
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k) (hcenter : N.center = x)
+    {eps : ℝ} (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n))
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric δ k) (hcenter : N.center = x)
     {v : ℝ} (hv : v ∈ Ico (-1 : ℝ) 0) :
-    parabolicTime s N.scale v ∈ Ico a s := by
+    RicciFlow.parabolicTime s N.scale v ∈ Ico a s := by
   have hscale : N.scale = metricScalarAt L.metric x := by rw [N.scale_scalar, hcenter]
   have hleft := L.inv_scalar_le_time_length_of_strongNecks hτ x hx neck
   have hlow : -(N.scale⁻¹) ≤ v / N.scale := by
@@ -51,4 +52,4 @@ theorem TerminalLimitMetric.parabolicTime_mem_incoming_of_strongNecks
   change a ≤ s + v / N.scale ∧ s + v / N.scale < s
   constructor <;> linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

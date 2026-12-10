@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
 
 theorem uhlenbeck_section_eq_and_inner_eq_of_ricciSharp_eq_zero
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {J : Set ℝ} (hJ : J.OrdConnected)
     (hJreg : J ⊆ D.regular)
     (x : M) (Z : ℝ → TangentSpace I x)
@@ -43,6 +43,6 @@ theorem uhlenbeck_section_eq_and_inner_eq_of_ricciSharp_eq_zero
     inner_ricciSharp (I := I) (S.metric t) x v w
   refine h.congr_deriv ?_
   rw [show S.metric t = S.metric t from rfl, hricci]
-  rw [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor]
+  rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor]
 
 end DifferentialGeometry.RicciFlow

@@ -12,7 +12,6 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Topology.MetricSpace

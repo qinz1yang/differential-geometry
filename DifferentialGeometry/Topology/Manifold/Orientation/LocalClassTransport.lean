@@ -51,7 +51,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 universe u
 
@@ -124,12 +124,12 @@ theorem exists_diffeomorphIsotopy_translate_on_closedBall
     simpa using h1
   exact ⟨D, hzero, hDc, hDci, hinv, hclosed, hpoint⟩
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 
 private def toManifoldOrientation (o : TangentOrientationSection M) :
     ManifoldOrientation ThreeModel M 3 :=
-  { dimension_eq := by simp [ThreeSpace]
+  { dimension_eq := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
     orientation := o.orientation
     locally_constant := o.locally_constant }
 
@@ -140,11 +140,11 @@ theorem exists_diffeomorphIsotopy_apply_eq_of_mem_nhds [T2Space M] (x : M) :
         ContMDiff ((𝓘(ℝ, ℝ)).prod ThreeModel) ThreeModel ∞
           (fun q : ℝ × M => J q.1 q.2) ∧
         J 1 x = z := by
-  let φ : PartialDiffeomorph ThreeModel 𝓘(ℝ, ThreeSpace) M ThreeSpace ∞ :=
-    PartialDiffeomorph.extChartAt ThreeModel ∞ x
-  let e : OpenPartialHomeomorph M ThreeSpace := φ.toOpenPartialHomeomorph
+  let φ : PartialDiffeomorph ThreeModel 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) M DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ∞ :=
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt ThreeModel ∞ x
+  let e : OpenPartialHomeomorph M DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := φ.toOpenPartialHomeomorph
   have hxsrc : x ∈ e.source := by
-    dsimp only [e, φ, PartialDiffeomorph.extChartAt]
+    dsimp only [e, φ, DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt]
     exact mem_extChartAt_source x
   obtain ⟨R, hRpos, hRsub⟩ : ∃ R : ℝ, 0 < R ∧ closedBall (e x) R ⊆ e.target := by
     obtain ⟨ρ, hρpos, hρsub⟩ :=
@@ -202,7 +202,7 @@ theorem homotopic_id_of_isotopy_from_refl {J : ℝ → Diffeomorph ThreeModel Th
 
 omit [IsManifold ThreeModel ∞ M] in
 private theorem mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective
-    {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+    {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
     (f : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (x : M)
     (hf : Function.Bijective (mfderiv ThreeModel ThreeModel f x)) :
     (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv =
@@ -215,7 +215,7 @@ private theorem mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective
   rfl
 
 private theorem preservesTangentOrientation_of_preservesManifoldOrientation
-    {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+    {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold ThreeModel ∞ N]
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
     (f : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N)
     (h : f.preservesOrientation (toManifoldOrientation oM) (toManifoldOrientation oN)) :

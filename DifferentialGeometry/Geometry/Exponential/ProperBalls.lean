@@ -15,21 +15,15 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section
 
@@ -39,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Exponential
 
 theorem exists_unit_intrinsic_vector_of_pos_distance
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -70,11 +64,11 @@ theorem exists_unit_intrinsic_vector_of_pos_distance
       (intrinsicGeodesic_smul (I := I) g hEnorm p w d).symm
     _ = q := by rw [hsmul, hvend]
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Exponential
 
 end
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -90,11 +84,11 @@ theorem soul_unit_minimizing_initial
     ∃ u : TangentSpace I p, g.inner p u u = 1 ∧
       intrinsicGeodesic (I := I) g hEnorm p u (dist p q) = q := by
   have hd' : 0 < (riemannianEDist I p q).toReal := by
-    rwa [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
+    rwa [Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   obtain ⟨u, hu, hend⟩ :=
     exists_unit_intrinsic_vector_of_pos_distance (I := I) g hEnorm p q hd'
   exact ⟨u, hu, by
-    simpa only [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hend⟩
+    simpa only [Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hend⟩
 
 omit [ConnectedSpace M] in
 theorem soul_isCompact_closedBall
@@ -115,9 +109,9 @@ theorem soul_isCompact_closedBall
   rw [← ofReal_norm] at hn
   have hn' := (ENNReal.ofReal_eq_ofReal_iff (norm_nonneg v) (Real.sqrt_nonneg _)).mp hn
   rw [Metric.mem_closedBall, dist_zero_right, hn', hlen,
-    Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
+    Comparison.DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   simpa only [Metric.mem_closedBall, dist_comm] using hq
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Exponential
 
 end

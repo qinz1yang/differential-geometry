@@ -21,17 +21,15 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric Filter Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Topology.Manifold.Background
 open DifferentialGeometry.Analysis.Asymptotics
-namespace DifferentialGeometry.CheegerGromovCompactness
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
@@ -41,9 +39,9 @@ section Convergence
 
 variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
   {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
-  {Φ : PointedRiemannianConvergenceMaps X L σ}
+  {Φ : Convergence.PointedRiemannianConvergenceMaps X L σ}
 
-theorem metric_upper_of_canonical (M : MetricConvergenceData Φ)
+theorem metric_upper_of_canonical (M : Convergence.MetricConvergenceData Φ)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) :
     ∀ K : Set L.M, IsCompact K → ∀ D : ℝ, 1 < D → ∀ᶠ n in atTop,
       ∀ y ∈ K, ∀ w : TangentSpace ThreeModel y,
@@ -55,7 +53,7 @@ theorem metric_upper_of_canonical (M : MetricConvergenceData Φ)
     rw [hcanonical n]
     rfl
   intro K hK D hD
-  obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
     M hreference K hK (D ^ 2 - 1) (by nlinarith)
   filter_upwards [eventually_ge_atTop N] with n hn
   intro y hy w
@@ -66,7 +64,7 @@ theorem metric_upper_of_canonical (M : MetricConvergenceData Φ)
     (D ^ 2 - 1) * L.metric.inner y w w at hh
   nlinarith
 
-theorem tendsto_edist_map_of_inverse (M : MetricConvergenceData Φ)
+theorem tendsto_edist_map_of_inverse (M : Convergence.MetricConvergenceData Φ)
     (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
     {x : L.M} (y : ∀ n, (X.obj (σ n)).M) (hy : ∀ᶠ n in atTop, y n ∈ Φ.target n)
     (hz : Tendsto (fun n => (Φ.partialDiffeomorph n).symm (y n)) atTop (𝓝 x)) :
@@ -95,9 +93,9 @@ omit [I.Boundaryless] in
 theorem eventually_subset_source_of_metricSourceConvergesOn
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
-    {F : PointedRiemannianConvergenceMaps (I := I) X L phi}
-    {Dm : ∀ k : ℕ, MetricSourceData (I := I) F k} {K : Set L.M} {p : ℕ}
-    (h : metricSourceConvergesOn (I := I) F Dm K p) :
+    {F : Convergence.PointedRiemannianConvergenceMaps (I := I) X L phi}
+    {Dm : ∀ k : ℕ, Convergence.MetricSourceData (I := I) F k} {K : Set L.M} {p : ℕ}
+    (h : Convergence.metricSourceConvergesOn (I := I) F Dm K p) :
     ∀ᶠ k : ℕ in Filter.atTop, K ⊆ F.source k := by
   obtain ⟨k0, hk0⟩ := h 1 zero_lt_one
   exact Filter.eventually_atTop.2 ⟨k0, fun k hk => (hk0 k hk).1⟩
@@ -107,47 +105,47 @@ end MetricSource
 section MetricSourceCapture
 
 theorem metricSourceCapture_of_metricComparisonOn
-    {X : PointedRiemannianSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel)}
-    {Lp : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel)} {phi : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel) X Lp phi)
-    (hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel) Lp.metric)
-    (h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel Lp.M) (hzero : h 0 = Lp.metric)
-    (g : ∀ i : ℕ, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel (X.obj (phi i)).M)
+    {X : PointedRiemannianSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)}
+    {Lp : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)} {phi : ℕ → ℕ}
+    (F : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X Lp phi)
+    (hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Lp.metric)
+    (h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Lp.M) (hzero : h 0 = Lp.metric)
+    (g : ∀ i : ℕ, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (X.obj (phi i)).M)
     (gzero : ∀ i : ℕ, g i 0 = (X.obj (phi i)).metric)
     (hcmp : ∀ K : Set Lp.M, IsCompact K → ∀ A : ℝ, 0 < A →
       ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
         K ⊆ (F.partialDiffeomorph i).source ∧
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn h (g i) (F.partialDiffeomorph i) K
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn h (g i) (F.partialDiffeomorph i) K
           (Set.Icc (-A) 0) order eta)) :
-    MetricSourceCapture F := by
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+    Convergence.MetricSourceCapture F := by
+  let : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
   intro r hr
   set R : ℝ := 2 * r + 1 with hRdef
   have hR : 0 < R := by rw [hRdef]; positivity
   have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr two_pos
-  have hK : IsCompact (riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel) (h 0) Lp.basepoint R) := by
+  have hK : IsCompact (riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (h 0) Lp.basepoint R) := by
     rw [hzero]
-    exact RiemannianMetricComplete.closedEBall_isCompact (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel) hcomplete Lp.basepoint R
-  have hev := hcmp (riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel) (h 0) Lp.basepoint R) hK 1
+    exact RiemannianMetricComplete.closedEBall_isCompact (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) hcomplete Lp.basepoint R
+  have hev := hcmp (riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (h 0) Lp.basepoint R) hK 1
     (by norm_num) 0 (1 / 2) (by norm_num)
   filter_upwards [hev] with i hi
   obtain ⟨hsrc, ⟨C⟩⟩ := hi
-  have hlower : ∀ y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel) (h 0) Lp.basepoint R,
-      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.ThreeSpaceModel y,
+  have hlower : ∀ y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (h 0) Lp.basepoint R,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
         (h 0).inner y v v ≤ Real.sqrt 2 ^ 2 *
           (g i 0).inner (F.partialDiffeomorph i y)
-            (mfderiv DifferentialGeometry.Topology.Manifold.ThreeSpaceModel DifferentialGeometry.Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v)
-            (mfderiv DifferentialGeometry.Topology.Manifold.ThreeSpaceModel DifferentialGeometry.Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v) := by
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y v)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y v) := by
     intro y hy v
     have hh := (C.equivalence 0 ⟨by norm_num, le_rfl⟩ y hy v).1
     rw [C.pullback_eq 0 y hy (fun _ => v)] at hh
     have hh' : (1 - 1 / 2) * (h 0).inner y v v ≤
         (g i 0).inner (F.partialDiffeomorph i y)
-          (mfderiv DifferentialGeometry.Topology.Manifold.ThreeSpaceModel DifferentialGeometry.Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v)
-          (mfderiv DifferentialGeometry.Topology.Manifold.ThreeSpaceModel DifferentialGeometry.Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v) := hh
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y v)
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y v) := hh
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
     linarith
-  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (h 0) (g i 0)
+  have hcap := Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (h 0) (g i 0)
     (F.partialDiffeomorph i) Lp.basepoint hR hsqrt hK hsrc hlower
   have hr' : r ≤ R / Real.sqrt 2 := by
     rw [le_div_iff₀ hsqrt, hRdef]
@@ -156,7 +154,7 @@ theorem metricSourceCapture_of_metricComparisonOn
       norm_num
     nlinarith [hr.le, h2]
   intro y hy
-  have hy' : y ∈ riemannianBallOf (I := DifferentialGeometry.Topology.Manifold.ThreeSpaceModel) (g i 0)
+  have hy' : y ∈ riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g i 0)
       (F.partialDiffeomorph i Lp.basepoint) (R / Real.sqrt 2) := by
     rw [gzero i, F.basepoint_map i]
     exact DifferentialGeometry.riemannianBallOf_mono _ _ hr' hy
@@ -174,7 +172,7 @@ private theorem slow_reindex_le_of_strictMono {T s : ℕ → ℝ} {σ : ℕ → 
   exact hn (k n) (hk.id_le n)
 
 private theorem inner_self_nonneg_secondBlowup {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (y : M)
     (v : TangentSpace ThreeModel y) : 0 ≤ g.inner y v v := by
   by_cases hv : v = 0
@@ -185,7 +183,7 @@ private theorem inner_self_nonneg_secondBlowup {M : Type*} [TopologicalSpace M]
 theorem exists_secondBlowup_comparison
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps X L f) (conv : MetricConvergenceData maps)
+    (maps : Convergence.PointedRiemannianConvergenceMaps X L f) (conv : Convergence.MetricConvergenceData maps)
     (hcanonical : ∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i)
     (W : TopologicalSpace.Opens L.M) (x : ℕ → W) {R : ℝ} (hR : 0 < R)
     (hQ : ∀ n, 2 ≤ metricScalarAt L.metric (x n : L.M))
@@ -211,7 +209,7 @@ theorem exists_secondBlowup_comparison
                 (mfderiv ThreeModel ThreeModel (B n) y v)
                 (mfderiv ThreeModel ThreeModel (B n) y v) ≤
               (1 + eta) * (scaleMetric (q n) (hq n) (L.metric.restrictOpen W)).inner y v v := by
-  have hcmp := exists_scalar_rescaled_source_comparison X f L maps conv hcanonical W x hR hQ
+  have hcmp := Convergence.exists_scalar_rescaled_source_comparison X f L maps conv hcanonical W x hR hQ
     hcompact
   obtain ⟨k, hk, hq1, hrest⟩ := hcmp
   let q : ℕ → ℝ := fun n => metricScalarAt (X.obj (f (k n))).metric
@@ -238,7 +236,7 @@ theorem exists_secondBlowup_comparison
 theorem exists_slow_secondBlowup_comparison
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps X L f) (conv : MetricConvergenceData maps)
+    (maps : Convergence.PointedRiemannianConvergenceMaps X L f) (conv : Convergence.MetricConvergenceData maps)
     (hcanonical : ∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i)
     (W : TopologicalSpace.Opens L.M) (x : ℕ → W) {R : ℝ} (hR : 0 < R)
     (hQ : ∀ n, 2 ≤ metricScalarAt L.metric (x n : L.M))
@@ -284,10 +282,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-  {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
+  {Φ : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
 theorem tensor_noncollapsed_of_growing_scales
-    (C : MetricConvergenceData Φ)
+    (C : Convergence.MetricConvergenceData Φ)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k)
     (hcomplete : MetricComplete (I := I) L) (kappa : ℝ) (radii : ℕ → ℝ)
     (hradii : Tendsto (fun k => radii (subseq k)) atTop atTop)
@@ -303,7 +301,7 @@ theorem tensor_noncollapsed_of_growing_scales
       ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
         riemannianVolumeMeasure (I := I) (M := L.M) L.metric
           (riemannianBallOf L.metric z r) := by
-  refine DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.tensor_noncollapsed_of_eventually_pointed_canonical_convergence
+  refine DifferentialGeometry.Geometry.Comparison.Noncollapse.tensor_noncollapsed_of_eventually_pointed_canonical_convergence
     C hcanonical hcomplete kappa ?_
   intro r' hr'
   filter_upwards [hradii.eventually_ge_atTop r'] with i hi p hp
@@ -311,4 +309,4 @@ theorem tensor_noncollapsed_of_growing_scales
 
 end TensorNoncollapse
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit

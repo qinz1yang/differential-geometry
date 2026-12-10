@@ -14,15 +14,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.Convexity
+open DifferentialGeometry.Geometry.Exponential.Inverse.Branch
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Exponential
 
 def intrinsicBallVolumeCoeff (n : ℕ) : ℝ :=
   Real.sqrt ((1 / 2 : ℝ) ^ n) *
@@ -46,8 +46,8 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_intrinsicBallChart_of_curvature_bound_and_injRadius
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
@@ -59,21 +59,21 @@ theorem exists_intrinsicBallChart_of_curvature_bound_and_injRadius
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (hRm : ∀ x : M,
       Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) ≤ K)
-    (hInj : ∀ p : M, ENNReal.ofReal c ≤ intrinsicInjRadius (I := I) g hEnorm p)
+    (hInj : ∀ p : M, ENNReal.ofReal c ≤ Comparison.InjectivityRadius.intrinsicInjRadius (I := I) g hEnorm p)
     (p : M) {r : ℝ} (hr : 0 < r)
     (hradius : r ≤ min (c / 2) (intrinsicNormalMetricRadius (Module.finrank ℝ E) K)) :
-    Nonempty (IntrinsicBallChart (I := I) g hEnorm p r) := by
+    Nonempty (Intrinsic.Framed.IntrinsicBallChart (I := I) g hEnorm p r) := by
   have hrmetric : r ≤ intrinsicNormalMetricRadius (Module.finrank ℝ E) K :=
     hradius.trans (min_le_right _ _)
   have hrc : r < c :=
     (hradius.trans (min_le_left _ _)).trans_lt (half_lt_self hc)
   have hinj : InjOn (intrinsicFramedExp (I := I) g hEnorm p)
       (Metric.ball (0 : E) r) :=
-    intrinsicInjOn_ball (I := I) g hEnorm p
+    Comparison.InjectivityRadius.intrinsicInjOn_ball (I := I) g hEnorm p
       (((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hr.le).mpr hrc).trans_le (hInj p))
   have hbranch : ∀ z ∈ Metric.ball (0 : E) r,
       ∃ B : ExponentialInverseBranch (I := I) g hEnorm p,
-        (normalFrame (I := I) g p z : E) ∈ B.hom.source := by
+        (NormalCoordinates.normalFrame (I := I) g p z : E) ∈ B.hom.source := by
     intro z hz
     have hzmetric : z ∈ Metric.ball (0 : E)
         (intrinsicNormalMetricRadius (Module.finrank ℝ E) K) :=
@@ -81,14 +81,14 @@ theorem exists_intrinsicBallChart_of_curvature_bound_and_injRadius
     have hlower : ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤
         intrinsicFrameMetric (I := I) g hEnorm p z v v :=
       fun v ↦ (intrFrameMetric_bound_of_rm04 K hK g hEnorm hRm p hzmetric v).1
-    have hnot := intrinsicFrame_not_conj (I := I) g hEnorm p z
+    have hnot := Intrinsic.Framed.intrinsicFrame_not_conj (I := I) g hEnorm p z
       (by norm_num : (0 : ℝ) < 1 / 2) hlower
-    exact branch_of_not_conj (I := I) g hEnorm hnot
-  exact exists_intrinsic_ball_chart (I := I) g hEnorm p
-    (intrinsicFrame_localOn (I := I) g hEnorm p (Metric.ball (0 : E) r) hbranch) hinj
+    exact Inverse.branch_of_not_conj (I := I) g hEnorm hnot
+  exact Intrinsic.Framed.exists_intrinsic_ball_chart (I := I) g hEnorm p
+    (Intrinsic.Framed.intrinsicFrame_localOn (I := I) g hEnorm p (Metric.ball (0 : E) r) hbranch) hinj
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicBall_volume_lower_bound_of_curvature_and_injRadius
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
@@ -100,7 +100,7 @@ theorem intrinsicBall_volume_lower_bound_of_curvature_and_injRadius
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (hRm : ∀ x : M,
       Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) ≤ K)
-    (hInj : ∀ p : M, ENNReal.ofReal c ≤ intrinsicInjRadius (I := I) g hEnorm p)
+    (hInj : ∀ p : M, ENNReal.ofReal c ≤ Comparison.InjectivityRadius.intrinsicInjRadius (I := I) g hEnorm p)
     (p : M) {r : ℝ} (hr : 0 < r)
     (hradius : r ≤ min (c / 2) (intrinsicNormalMetricRadius (Module.finrank ℝ E) K)) :
     ENNReal.ofReal (intrinsicBallVolumeCoeff (Module.finrank ℝ E) * r ^ Module.finrank ℝ E) ≤
@@ -145,16 +145,16 @@ theorem intrinsicBall_volume_lower_bound_of_curvature_and_injRadius
     have hzmetric : z ∈ Metric.ball (0 : E)
         (intrinsicNormalMetricRadius (Module.finrank ℝ E) K) :=
       _root_.Metric.ball_subset_ball (hradius.trans (min_le_right _ _)) hz
-    simpa only [intrinsicFrameMetric_apply, ContinuousLinearMap.id_comp] using
+    simpa only [Intrinsic.Framed.intrinsicFrameMetric_apply, ContinuousLinearMap.id_comp] using
       (intrFrameMetric_bound_of_rm04 K hK g hEnorm hRm p hzmetric v).1
   have himage := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_image_ge_of_inner_half
     g Ψ measurableSet_ball hsource hhalf
   have hsub : Ψ '' Metric.ball (0 : E) r ⊆ smallNormalBall (I := I) p r := by
     rintro y ⟨z, hz, rfl⟩
     change C.hom z ∈ smallNormalBall (I := I) p r
-    rw [C.hom_eq hz, intrinsicFrame_apply]
+    rw [C.hom_eq hz, Intrinsic.Framed.intrinsicFrame_apply]
     apply smallNormalBall_radial_confined (I := I) g hEnorm p
-    · simpa only [normalFrame_sqrt, Metric.mem_ball, dist_zero_right] using hz
+    · simpa only [NormalCoordinates.normalFrame_sqrt, Metric.mem_ball, dist_zero_right] using hz
     · exact ⟨zero_le_one, le_rfl⟩
   have hfactor :
       ENNReal.ofReal (intrinsicBallVolumeCoeff (Module.finrank ℝ E) * r ^ Module.finrank ℝ E) =
@@ -167,6 +167,6 @@ theorem intrinsicBall_volume_lower_bound_of_curvature_and_injRadius
   rw [hfactor]
   exact himage.trans (measure_mono hsub)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Exponential
 
 end

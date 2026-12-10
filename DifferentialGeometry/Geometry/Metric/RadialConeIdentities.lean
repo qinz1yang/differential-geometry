@@ -9,11 +9,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped NNReal
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.RadialConeData
 
 variable {X : Type*} [MetricSpace X]
 
-namespace RadialConeData
+
 
 variable {p : X} (H : RadialConeData p)
 
@@ -79,5 +79,5 @@ theorem map_injective {t : ℝ≥0} (ht : t ≠ 0) : Function.Injective (H.map t
   have hh := congrArg (H.map t⁻¹) hxy
   simpa only [H.map_inv_map ht] using hh
 
-end RadialConeData
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.RadialConeData

@@ -12,22 +12,21 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessia
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -91,7 +90,7 @@ private lemma unitModelField_contMDiff (g : SmoothRiemannianMetric I M) {n : ℕ
     (S : SmoothCcTensor g 0 n) : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel n ℝ E)) ∞
     (fun x : M => TotalSpace.mk' (Tensor0SModel n ℝ E)
       (E := fun z : M => Tensor0SSpace n I z) x
-      (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g n S x))) := by
+      (Tensor0SSpace.ofModel (UnitModel.unitModel (I := I) (M := M) g n S x))) := by
   convert contMDiff_unitEvalSection (I := I) (M := M) g n S using 1
   funext x
   congr 1
@@ -112,7 +111,7 @@ private lemma tensor0S_trivialization_ofModel {n : ℕ} (α : M)
   have hcoe := congrFun ((trivializationAt (Tensor0SModel n ℝ E)
     (Bundle.continuousMultilinearMap ℝ n E (TangentSpace I)) α
     ).coe_linearMapAt_of_mem (R := ℝ) hb) Traw
-  have hcomp := DifferentialGeometry.Tensor.triv_continuousLinearMapAt_eq_compContinuousLinearMap
+  have hcomp := DifferentialGeometry.Geometry.TensorField.BundleTrivialization.triv_continuousLinearMapAt_eq_compContinuousLinearMap
     (I := I) (s := n) α b hb Traw
   calc
     _ = Traw.compContinuousLinearMap
@@ -164,26 +163,26 @@ theorem unitModelProdField_contMDiff (g : SmoothRiemannianMetric I M) {p q : ℕ
         (E := fun z : M => Tensor0SSpace (p + q) I z) x
         ((Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
             (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-              (unitModel (I := I) (M := M) g p S x)
-              (unitModel (I := I) (M := M) g q T x)) :
+              (UnitModel.unitModel (I := I) (M := M) g p S x)
+              (UnitModel.unitModel (I := I) (M := M) g q T x)) :
             Tensor0SSpace (p + q) I x))) := by
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+  let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
     (p + q)
   classical
   refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
     (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
     (fun x => (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
         (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S x)
-          (unitModel (I := I) (M := M) g q T x)) :
+          (UnitModel.unitModel (I := I) (M := M) g p S x)
+          (UnitModel.unitModel (I := I) (M := M) g q T x)) :
           Tensor0SSpace (p + q) I x))).mpr ?_
   have hS := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
     (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
-    (fun x => (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g p S x) :
+    (fun x => (Tensor0SSpace.ofModel (UnitModel.unitModel (I := I) (M := M) g p S x) :
       Tensor0SSpace p I x))).mp (unitModelField_contMDiff (I := I) g S)
   have hT := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
     (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
-    (fun x => (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g q T x) :
+    (fun x => (Tensor0SSpace.ofModel (UnitModel.unitModel (I := I) (M := M) g q T x) :
       Tensor0SSpace q I x))).mp (unitModelField_contMDiff (I := I) g T)
   intro τ x₀
   refine ((hS (τ ∘ Fin.castAdd q) x₀).mul
@@ -196,19 +195,19 @@ theorem unitModelProdField_contMDiff (g : SmoothRiemannianMetric I M) {p q : ℕ
   rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr,
     continuousMultilinearMap_basis_repr]
   exact tensor0S_trivialization_modelProduct_apply (I := I) p q x₀
-    (fun y => unitModel (I := I) (M := M) g p S y)
-    (fun y => unitModel (I := I) (M := M) g q T y) hx
+    (fun y => UnitModel.unitModel (I := I) (M := M) g p S y)
+    (fun y => UnitModel.unitModel (I := I) (M := M) g q T y) hx
     (fun j => (Module.finBasis ℝ E) (τ j))
 
 noncomputable def unitModelProdField (g : SmoothRiemannianMetric I M) {p q : ℕ}
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) :
-    Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ (p + q) :=
-  letI := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ (p + q) :=
+  letI := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
     (p + q)
   letI := TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := ∞)
   ⟨fun x => Tensor0SSpace.ofModel
       (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-        (unitModel (I := I) (M := M) g p S x) (unitModel (I := I) (M := M) g q T x)),
+        (UnitModel.unitModel (I := I) (M := M) g p S x) (UnitModel.unitModel (I := I) (M := M) g q T x)),
     unitModelProdField_contMDiff (I := I) g S T⟩
 
 noncomputable def unitModelProdSection (g : SmoothRiemannianMetric I M) {p q : ℕ}
@@ -223,11 +222,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem unitModelProdSection_unitModel (g : SmoothRiemannianMetric I M) {p q : ℕ}
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) (x : M) :
-    unitModel (I := I) (M := M) g (p + q) (unitModelProdSection (I := I) g S T) x =
+    UnitModel.unitModel (I := I) (M := M) g (p + q) (unitModelProdSection (I := I) g S T) x =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-        (unitModel (I := I) (M := M) g p S x) (unitModel (I := I) (M := M) g q T x) := by
-  rw [unitModel]
-  rw [show (unitModelProdSection (I := I) g S T).toSection x (unitTensor (I := I) (M := M) x) =
+        (UnitModel.unitModel (I := I) (M := M) g p S x) (UnitModel.unitModel (I := I) (M := M) g q T x) := by
+  rw [UnitModel.unitModel]
+  rw [show (unitModelProdSection (I := I) g S T).toSection x (UnitModel.unitTensor (I := I) (M := M) x) =
       (MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight
           (unitModelProdField (I := I) g S T x)
           (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
@@ -237,14 +236,14 @@ theorem unitModelProdSection_unitModel (g : SmoothRiemannianMetric I M) {p q : �
   change Tensor0SSpace.toModel
       (Tensor0SSpace.ofModel
         (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S x) (unitModel (I := I) (M := M) g q T x))) = _
+          (UnitModel.unitModel (I := I) (M := M) g p S x) (UnitModel.unitModel (I := I) (M := M) g q T x))) = _
   rw [Tensor0SSpace.toModel_ofModel]
 
 private def prodUnitEval (g : SmoothRiemannianMetric I M) {p q : ℕ}
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) :
     Π b : M, Tensor0SSpace (p + q) I b :=
   fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (p + q) I b from
-    (unitModelProdSection (I := I) g S T).toSection b) (unitTensor (I := I) (M := M) b)
+    (unitModelProdSection (I := I) g S T).toSection b) (UnitModel.unitTensor (I := I) (M := M) b)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -252,9 +251,9 @@ private lemma prodUnitEval_toModel (g : SmoothRiemannianMetric I M) {p q : ℕ}
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) (b : M) :
     Tensor0SSpace.toModel (prodUnitEval (I := I) g S T b) =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-        (unitModel (I := I) (M := M) g p S b) (unitModel (I := I) (M := M) g q T b) := by
+        (UnitModel.unitModel (I := I) (M := M) g p S b) (UnitModel.unitModel (I := I) (M := M) g q T b) := by
   have := unitModelProdSection_unitModel (I := I) g S T b
-  rw [unitModel] at this
+  rw [UnitModel.unitModel] at this
   exact this
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -264,20 +263,20 @@ private lemma prodUnitEval_eq_ofModel (g : SmoothRiemannianMetric I M) {p q : �
     prodUnitEval (I := I) g S T b =
       Tensor0SSpace.ofModel
         (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S b) (unitModel (I := I) (M := M) g q T b)) := by
+          (UnitModel.unitModel (I := I) (M := M) g p S b) (UnitModel.unitModel (I := I) (M := M) g q T b)) := by
   rw [← prodUnitEval_toModel (I := I) g S T b, Tensor0SSpace.ofModel_toModel]
 
 def factorUnitEval (g : SmoothRiemannianMetric I M) {p : ℕ}
     (S : SmoothCcTensor g 0 p) : Π b : M, Tensor0SSpace p I b :=
   fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace p I b from S.toSection b)
-    (unitTensor (I := I) (M := M) b)
+    (UnitModel.unitTensor (I := I) (M := M) b)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma factorUnitEval_toModel (g : SmoothRiemannianMetric I M) {p : ℕ}
     (S : SmoothCcTensor g 0 p) (b : M) :
     Tensor0SSpace.toModel (factorUnitEval (I := I) g S b) =
-      unitModel (I := I) (M := M) g p S b := rfl
+      UnitModel.unitModel (I := I) (M := M) g p S b := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -291,13 +290,13 @@ private lemma chartE_section_repr_prodUnitEval (g : SmoothRiemannianMetric I M) 
   classical
   have hprod : (prodUnitEval (I := I) g S T) = fun y => Tensor0SSpace.ofModel
       (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-        (unitModel (I := I) (M := M) g p S y) (unitModel (I := I) (M := M) g q T y)) := by
+        (UnitModel.unitModel (I := I) (M := M) g p S y) (UnitModel.unitModel (I := I) (M := M) g q T y)) := by
     funext y; exact prodUnitEval_eq_ofModel (I := I) g S T y
   have hS : (factorUnitEval (I := I) g S) =
-      fun y => Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g p S y) := by
+      fun y => Tensor0SSpace.ofModel (UnitModel.unitModel (I := I) (M := M) g p S y) := by
     funext y; rw [← factorUnitEval_toModel (I := I) g S y, Tensor0SSpace.ofModel_toModel]
   have hT : (factorUnitEval (I := I) g T) =
-      fun y => Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g q T y) := by
+      fun y => Tensor0SSpace.ofModel (UnitModel.unitModel (I := I) (M := M) g q T y) := by
     funext y; rw [← factorUnitEval_toModel (I := I) g T y, Tensor0SSpace.ofModel_toModel]
   rw [hprod, hS, hT]
   rw [chartE_section_repr_ofModel (I := I) α _ hb,
@@ -370,7 +369,7 @@ private lemma toModel_tensor0SChartFiberFromModel_self (s : ℕ) (x : M)
     (m : Tensor0SModel s ℝ E) :
     Tensor0SSpace.toModel (tensor0SChartFiberFromModel (I := I) s x x m) = m := by
   classical
-  have h := DifferentialGeometry.Tensor.tensor0S_trivAt_symmL_eq_one_on_locality
+  have h := DifferentialGeometry.Geometry.TensorField.BundleTrivialization.tensor0S_trivAt_symmL_eq_one_on_locality
     (I := I) s x (b := x) rfl (mem_chart_source H x) m
   apply ContinuousMultilinearMap.ext
   intro v
@@ -386,7 +385,7 @@ private lemma factor_chartPullback_self (g : SmoothRiemannianMetric I M) {p : �
     (S : SmoothCcTensor g 0 p) (x : M) :
     (tensor0SChartESectionRepr (I := I) p x (factorUnitEval (I := I) g S) ∘
         (extChartAt I x).symm) (extChartAt I x x) =
-      unitModel (I := I) (M := M) g p S x := by
+      UnitModel.unitModel (I := I) (M := M) g p S x := by
   classical
   rw [Function.comp_apply]
   rw [show (extChartAt I x).symm (extChartAt I x x) = x from extChartAt_to_inv (I := I) x]
@@ -394,7 +393,7 @@ private lemma factor_chartPullback_self (g : SmoothRiemannianMetric I M) {p : �
   apply ContinuousMultilinearMap.ext
   intro v
   have h :=
-    DifferentialGeometry.Tensor.multilinear_trivAt_continuousLinearMapAt_apply_eq_self_on_locality
+    DifferentialGeometry.Geometry.TensorField.BundleTrivialization.multilinear_trivAt_continuousLinearMapAt_apply_eq_self_on_locality
     (I := I) p x (b := x) rfl (mem_chart_source H x)
     (show Bundle.continuousMultilinearMap ℝ p E (TangentSpace I) x from factorUnitEval (I := I) g S
       x)
@@ -415,7 +414,7 @@ private lemma toModel_tensor0SIntrinsicChartCLM_self (s : ℕ) (x : M)
   classical
   rw [tensor0SIntrinsicChartCLM_apply]
   rw [show trivToE (I := I) x x v = v from by
-    rw [trivToE_self_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
+    rw [trivToE_self_apply, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply,
       tangentSpaceModelContinuousLinearEquiv_apply]]
   rw [toModel_tensor0SChartFiberFromModel_self (I := I) s x]
 
@@ -432,7 +431,7 @@ private lemma factorUnitEval_tensorSectionMDiffAt (g : SmoothRiemannianMetric I 
     (S.toSection.contMDiff.contMDiffAt).mdifferentiableAt (by simp)
   have hv : MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E))
       (fun z : M => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
-        (E := fun w : M => Tensor0SSpace 0 I w) z (unitTensor (I := I) (M := M) z)) x :=
+        (E := fun w : M => Tensor0SSpace 0 I w) z (UnitModel.unitTensor (I := I) (M := M) z)) x :=
     (contMDiff_unitZeroSection (I := I) (M := M)).contMDiffAt.mdifferentiableAt (by simp)
   exact MDifferentiableAt.clm_bundle_apply (b := id) hHom hv
 
@@ -452,7 +451,7 @@ private lemma prodUnitEval_tensorSectionMDiffAt (g : SmoothRiemannianMetric I M)
       (by simp)
   have hv : MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E))
       (fun z : M => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
-        (E := fun w : M => Tensor0SSpace 0 I w) z (unitTensor (I := I) (M := M) z)) x :=
+        (E := fun w : M => Tensor0SSpace 0 I w) z (UnitModel.unitTensor (I := I) (M := M) z)) x :=
     (contMDiff_unitZeroSection (I := I) (M := M)).contMDiffAt.mdifferentiableAt (by simp)
   exact MDifferentiableAt.clm_bundle_apply (b := id) hHom hv
 
@@ -465,9 +464,9 @@ private lemma toModel_tensor0SIntrinsicChartCLM_prodUnitEval_self (g : SmoothRie
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
           (Tensor0SSpace.toModel
             (tensor0SIntrinsicChartCLM (I := I) p x (factorUnitEval (I := I) g S) x v))
-          (unitModel (I := I) (M := M) g q T x) +
+          (UnitModel.unitModel (I := I) (M := M) g q T x) +
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S x)
+          (UnitModel.unitModel (I := I) (M := M) g p S x)
           (Tensor0SSpace.toModel
             (tensor0SIntrinsicChartCLM (I := I) q x (factorUnitEval (I := I) g T) x v)) := by
   classical
@@ -551,7 +550,7 @@ private lemma toModel_chartTensor0SSlotCorrection_prodUnitEval_apply
     Tensor0SSpace.toModel
         (chartTensor0SSlotCorrection (I := I) (p + q) g x (prodUnitEval (I := I) g S T) X x k) m =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-        (unitModel (I := I) (M := M) g p S x) (unitModel (I := I) (M := M) g q T x)
+        (UnitModel.unitModel (I := I) (M := M) g p S x) (UnitModel.unitModel (I := I) (M := M) g q T x)
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
           (Geometry.Connection.slotCLM (I := I) (p + q) k
             (chartLeviCivitaParallelCLM (I := I) g x x X) i
@@ -587,7 +586,7 @@ private lemma toModel_chartTensor0SSlotCorrection_factorUnitEval_apply
     (X : Π b' : M, TangentSpace I b') (x : M) (k : Fin p) (m : Fin p → E) :
     Tensor0SSpace.toModel
         (chartTensor0SSlotCorrection (I := I) p g x (factorUnitEval (I := I) g S) X x k) m =
-      unitModel (I := I) (M := M) g p S x
+      UnitModel.unitModel (I := I) (M := M) g p S x
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
           (Geometry.Connection.slotCLM (I := I) p k
             (chartLeviCivitaParallelCLM (I := I) g x x X) i
@@ -628,9 +627,9 @@ private lemma toModel_chartTensor0SSlotCorrection_sum_prodUnitEval (g : SmoothRi
           (Tensor0SSpace.toModel
             (∑ k : Fin p,
               chartTensor0SSlotCorrection (I := I) p g x (factorUnitEval (I := I) g S) X x k))
-          (unitModel (I := I) (M := M) g q T x) +
+          (UnitModel.unitModel (I := I) (M := M) g q T x) +
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S x)
+          (UnitModel.unitModel (I := I) (M := M) g p S x)
           (Tensor0SSpace.toModel
             (∑ k : Fin q,
               chartTensor0SSlotCorrection (I := I) q g x (factorUnitEval (I := I) g T) X x k)) := by
@@ -780,9 +779,9 @@ private lemma toModel_chartTensor0SCovariantDerivative_prodUnitEval_succ
           (Tensor0SSpace.toModel
             (chartTensor0SCovariantDerivative (I := I) (p' + 1) g x (factorUnitEval (I := I) g S) X
               x))
-          (unitModel (I := I) (M := M) g (q' + 1) T x) +
+          (UnitModel.unitModel (I := I) (M := M) g (q' + 1) T x) +
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
-          (unitModel (I := I) (M := M) g (p' + 1) S x)
+          (UnitModel.unitModel (I := I) (M := M) g (p' + 1) S x)
           (Tensor0SSpace.toModel
             (chartTensor0SCovariantDerivative (I := I) (q' + 1) g x
               (factorUnitEval (I := I) g T) X x)) := by
@@ -820,23 +819,23 @@ private lemma toModel_chartTensor0SCovariantDerivative_prodUnitEval_succ
             (∑ k : Fin (p' + 1),
               chartTensor0SSlotCorrection (I := I) (p' + 1) g x (factorUnitEval (I := I) g S) X x
                 k))
-        (unitModel (I := I) (M := M) g (q' + 1) T x) =
+        (UnitModel.unitModel (I := I) (M := M) g (q' + 1) T x) =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
           (Tensor0SSpace.toModel
             (tensor0SIntrinsicChartCLM (I := I) (p' + 1) x (factorUnitEval (I := I) g S) x (X x)))
-          (unitModel (I := I) (M := M) g (q' + 1) T x) -
+          (UnitModel.unitModel (I := I) (M := M) g (q' + 1) T x) -
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
           (Tensor0SSpace.toModel
             (∑ k : Fin (p' + 1),
               chartTensor0SSlotCorrection (I := I) (p' + 1) g x (factorUnitEval (I := I) g S) X x
                 k))
-          (unitModel (I := I) (M := M) g (q' + 1) T x) from by
+          (UnitModel.unitModel (I := I) (M := M) g (q' + 1) T x) from by
     rw [← Bundle.continuousMultilinearMap.modelProductₗ_apply,
       ← Bundle.continuousMultilinearMap.modelProductₗ_apply,
       ← Bundle.continuousMultilinearMap.modelProductₗ_apply]
     rw [map_sub, LinearMap.sub_apply]]
   rw [show Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
-        (unitModel (I := I) (M := M) g (p' + 1) S x)
+        (UnitModel.unitModel (I := I) (M := M) g (p' + 1) S x)
         (Tensor0SSpace.toModel
             (tensor0SIntrinsicChartCLM (I := I) (q' + 1) x (factorUnitEval (I := I) g T) x (X x)) -
           Tensor0SSpace.toModel
@@ -844,11 +843,11 @@ private lemma toModel_chartTensor0SCovariantDerivative_prodUnitEval_succ
               chartTensor0SSlotCorrection (I := I) (q' + 1) g x (factorUnitEval (I := I) g T) X x
                 k)) =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
-          (unitModel (I := I) (M := M) g (p' + 1) S x)
+          (UnitModel.unitModel (I := I) (M := M) g (p' + 1) S x)
           (Tensor0SSpace.toModel
             (tensor0SIntrinsicChartCLM (I := I) (q' + 1) x (factorUnitEval (I := I) g T) x (X x))) -
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
-          (unitModel (I := I) (M := M) g (p' + 1) S x)
+          (UnitModel.unitModel (I := I) (M := M) g (p' + 1) S x)
           (Tensor0SSpace.toModel
             (∑ k : Fin (q' + 1),
               chartTensor0SSlotCorrection (I := I) (q' + 1) g x (factorUnitEval (I := I) g T) X x
@@ -872,9 +871,9 @@ private lemma toModel_chartTensor0SCovariantDerivative_prodUnitEval
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
           (Tensor0SSpace.toModel
             (chartTensor0SCovariantDerivative (I := I) p g x (factorUnitEval (I := I) g S) X x))
-          (unitModel (I := I) (M := M) g q T x) +
+          (UnitModel.unitModel (I := I) (M := M) g q T x) +
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S x)
+          (UnitModel.unitModel (I := I) (M := M) g p S x)
           (Tensor0SSpace.toModel
             (chartTensor0SCovariantDerivative (I := I) q g x
               (factorUnitEval (I := I) g T) X x)) := by
@@ -893,33 +892,33 @@ private lemma toModel_chartTensor0SCovariantDerivative_prodUnitEval
           Tensor0SSpace.toModel
             (∑ k : Fin p,
               chartTensor0SSlotCorrection (I := I) p g x (factorUnitEval (I := I) g S) X x k))
-        (unitModel (I := I) (M := M) g q T x) =
+        (UnitModel.unitModel (I := I) (M := M) g q T x) =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
           (Tensor0SSpace.toModel
             (tensor0SIntrinsicChartCLM (I := I) p x (factorUnitEval (I := I) g S) x (X x)))
-          (unitModel (I := I) (M := M) g q T x) -
+          (UnitModel.unitModel (I := I) (M := M) g q T x) -
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
           (Tensor0SSpace.toModel
             (∑ k : Fin p,
               chartTensor0SSlotCorrection (I := I) p g x (factorUnitEval (I := I) g S) X x k))
-          (unitModel (I := I) (M := M) g q T x) from by
+          (UnitModel.unitModel (I := I) (M := M) g q T x) from by
     rw [← Bundle.continuousMultilinearMap.modelProductₗ_apply,
       ← Bundle.continuousMultilinearMap.modelProductₗ_apply,
       ← Bundle.continuousMultilinearMap.modelProductₗ_apply]
     rw [map_sub, LinearMap.sub_apply]]
   rw [show Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-        (unitModel (I := I) (M := M) g p S x)
+        (UnitModel.unitModel (I := I) (M := M) g p S x)
         (Tensor0SSpace.toModel
             (tensor0SIntrinsicChartCLM (I := I) q x (factorUnitEval (I := I) g T) x (X x)) -
           Tensor0SSpace.toModel
             (∑ k : Fin q,
               chartTensor0SSlotCorrection (I := I) q g x (factorUnitEval (I := I) g T) X x k)) =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S x)
+          (UnitModel.unitModel (I := I) (M := M) g p S x)
           (Tensor0SSpace.toModel
             (tensor0SIntrinsicChartCLM (I := I) q x (factorUnitEval (I := I) g T) x (X x))) -
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S x)
+          (UnitModel.unitModel (I := I) (M := M) g p S x)
           (Tensor0SSpace.toModel
             (∑ k : Fin q,
               chartTensor0SSlotCorrection (I := I) q g x (factorUnitEval (I := I) g T) X x k))
@@ -939,7 +938,7 @@ private lemma chartTensor0SCovariantDerivative_eq_abstract_gen
     (hX_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b' : M => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) b' (X b')) x) :
     chartTensor0SCovariantDerivative (I := I) n g x Y X x =
-      Tensor0SNabla.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x (X x) := by
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x (X x) := by
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x := self_mem_chartLeviCivitaGoodSet x
   cases n with
   | succ m =>
@@ -957,7 +956,7 @@ private lemma toModel_tensor0SCovariantDerivative_factorUnitEval_frame
     (hX_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b' : M => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) b' (X b')) x) :
     Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)
           (factorUnitEval (I := I) g W) x (X x)) =
       Tensor0SSpace.toModel
         (chartTensor0SCovariantDerivative (I := I) (s + 1) g x (factorUnitEval (I := I) g W) X
@@ -974,31 +973,31 @@ private lemma covDerivUnitModel_prodUnitEval_frame (g : SmoothRiemannianMetric I
     (S : SmoothCcTensor g 0 (p' + 1)) (T : SmoothCcTensor g 0 (q' + 1)) (x : M)
     (i : Fin (Module.finrank ℝ E)) :
     Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M ((p' + 1) + (q' + 1)) (leviCivitaConnection (I := I) g)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M ((p' + 1) + (q' + 1)) (leviCivitaConnection (I := I) g)
           (prodUnitEval (I := I) g S T) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)) =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M (p' + 1) (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (p' + 1) (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g S) x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)))
-          (unitModel (I := I) (M := M) g (q' + 1) T x) +
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)))
+          (UnitModel.unitModel (I := I) (M := M) g (q' + 1) T x) +
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
-          (unitModel (I := I) (M := M) g (p' + 1) S x)
+          (UnitModel.unitModel (I := I) (M := M) g (p' + 1) S x)
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M (q' + 1) (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (q' + 1) (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g T) x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x))) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x))) := by
   classical
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x := self_mem_chartLeviCivitaGoodSet x
   have hX_at := chartBasisVec_alpha_mdifferentiableAt (I := I) x i hx_good
   set Xf : Π b' : M, TangentSpace I b' :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i with hXf
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i with hXf
   set P : Π b' : M, Tensor0SSpace ((p' + 1) + (q' + 1)) I b' := prodUnitEval (I := I) g S T with hP
   have hP_mdiff : TensorSectionMDiffAt (I := I) ((p' + 1) + (q' + 1)) P x := by
     rw [hP]; exact prodUnitEval_tensorSectionMDiffAt (I := I) g S T x
   have hprodaux : chartTensor0SCovariantDerivative (I := I) ((p' + 1) + (q' + 1)) g x P Xf x =
-      Tensor0SNabla.tensor0SCovariantDerivative I M ((p' + 1) + (q' + 1)) (leviCivitaConnection (I := I) g)
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M ((p' + 1) + (q' + 1)) (leviCivitaConnection (I := I) g)
         P x (Xf x) :=
     chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
       (I := I) (M := M) g x
@@ -1017,7 +1016,7 @@ private lemma toModel_tensor0SCovariantDerivative_factorUnitEval_frame_gen
     (hX_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b' : M => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) b' (X b')) x) :
     Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
           (factorUnitEval (I := I) g W) x (X x)) =
       Tensor0SSpace.toModel
         (chartTensor0SCovariantDerivative (I := I) s g x (factorUnitEval (I := I) g W) X x) := by
@@ -1030,31 +1029,31 @@ private lemma covDerivUnitModel_prodUnitEval_frame_gen (g : SmoothRiemannianMetr
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) (x : M)
     (i : Fin (Module.finrank ℝ E)) :
     Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M (p + q) (leviCivitaConnection (I := I) g)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (p + q) (leviCivitaConnection (I := I) g)
           (prodUnitEval (I := I) g S T) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)) =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M p (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M p (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g S) x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)))
-          (unitModel (I := I) (M := M) g q T x) +
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)))
+          (UnitModel.unitModel (I := I) (M := M) g q T x) +
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S x)
+          (UnitModel.unitModel (I := I) (M := M) g p S x)
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g T) x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x))) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x))) := by
   classical
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x := self_mem_chartLeviCivitaGoodSet x
   have hX_at := chartBasisVec_alpha_mdifferentiableAt (I := I) x i hx_good
   set Xf : Π b' : M, TangentSpace I b' :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i with hXf
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i with hXf
   set P : Π b' : M, Tensor0SSpace (p + q) I b' := prodUnitEval (I := I) g S T with hP
   have hP_mdiff : TensorSectionMDiffAt (I := I) (p + q) P x := by
     rw [hP]; exact prodUnitEval_tensorSectionMDiffAt (I := I) g S T x
   have hprodaux : chartTensor0SCovariantDerivative (I := I) (p + q) g x P Xf x =
-      Tensor0SNabla.tensor0SCovariantDerivative I M (p + q) (leviCivitaConnection (I := I) g)
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (p + q) (leviCivitaConnection (I := I) g)
         P x (Xf x) :=
     chartTensor0SCovariantDerivative_eq_abstract_gen (I := I) g P Xf x hP_mdiff hX_at
   rw [hP] at hprodaux
@@ -1067,22 +1066,22 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma unitModel_covGrad_eq_tensor0SCovariantDerivative (g : SmoothRiemannianMetric I M)
     {s : ℕ} (W : SmoothCcTensor g 0 s) (x : M) (v : Fin (s + 1) → E) :
-    unitModel (I := I) (M := M) g (s + 1) (covGrad (I := I) (M := M) g 0 s W) x v =
+    UnitModel.unitModel (I := I) (M := M) g (s + 1) (CovariantGradient.covGrad (I := I) (M := M) g 0 s W) x v =
       Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
           (factorUnitEval (I := I) g W) x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
         (Matrix.vecTail v) := by
   classical
-  rw [unitModel]
+  rw [UnitModel.unitModel]
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-        (covGrad (I := I) (M := M) g 0 s W).toSection x) (unitTensor (I := I) (M := M) x) =
-      (covGrad (I := I) (M := M) g 0 s W).toSection x
-        (unitZeroSec (I := I) (M := M) x) from rfl]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 s W x
-    (unitZeroSec (I := I) (M := M) x) v]
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 s W).toSection x) (UnitModel.unitTensor (I := I) (M := M) x) =
+      (CovariantGradient.covGrad (I := I) (M := M) g 0 s W).toSection x
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) from rfl]
+  rw [CovariantGradient.covGrad_toSection_apply_eval (I := I) (M := M) g 0 s W x
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) v]
   with_unfolding_all
-    rw [tensorCovDerivAt_def (I := I) (M := M) g 0 s W x (v 0)]
+    rw [CovariantGradient.tensorCovDerivAt_def (I := I) (M := M) g 0 s W x (v 0)]
   rw [covDeriv_unit_eval_eq (I := I) (M := M) g s
     W.toSection x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))]
   rfl
@@ -1112,34 +1111,34 @@ private lemma covDerivUnitModel_prodUnitEval (g : SmoothRiemannianMetric I M) {p
     (S : SmoothCcTensor g 0 (p' + 1)) (T : SmoothCcTensor g 0 (q' + 1)) (x : M)
     (w : TangentSpace I x) :
     Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M ((p' + 1) + (q' + 1)) (leviCivitaConnection (I := I) g)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M ((p' + 1) + (q' + 1)) (leviCivitaConnection (I := I) g)
           (prodUnitEval (I := I) g S T) x w) =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M (p' + 1) (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (p' + 1) (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g S) x w))
-          (unitModel (I := I) (M := M) g (q' + 1) T x) +
+          (UnitModel.unitModel (I := I) (M := M) g (q' + 1) T x) +
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
-          (unitModel (I := I) (M := M) g (p' + 1) S x)
+          (UnitModel.unitModel (I := I) (M := M) g (p' + 1) S x)
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M (q' + 1) (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (q' + 1) (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g T) x w)) := by
   classical
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x := self_mem_chartLeviCivitaGoodSet x
   have hxE : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx_good
   set c : Fin (Module.finrank ℝ E) → ℝ :=
-    fun i => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    fun i => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
       ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x w)) i with hc
   have hdecomp : ∀ (n : ℕ) (Y : Π b' : M, Tensor0SSpace n I b'),
       Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x w) =
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x w) =
       ∑ i, c i • Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)) := by
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)) := by
     intro n Y
     conv_lhs => rw [chartBasisVecFiber_recompose (I := I) x hxE w]
-    rw [map_sum (Tensor0SNabla.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x)]
+    rw [map_sum (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x)]
     rw [← Tensor0SSpace.toModelL_apply, map_sum]
     simp only [map_smul, Tensor0SSpace.toModelL_apply, hc]
   rw [hdecomp ((p' + 1) + (q' + 1)) (prodUnitEval (I := I) g S T),
@@ -1155,34 +1154,34 @@ private lemma covDerivUnitModel_prodUnitEval_gen (g : SmoothRiemannianMetric I M
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) (x : M)
     (w : TangentSpace I x) :
     Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M (p + q) (leviCivitaConnection (I := I) g)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (p + q) (leviCivitaConnection (I := I) g)
           (prodUnitEval (I := I) g S T) x w) =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M p (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M p (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g S) x w))
-          (unitModel (I := I) (M := M) g q T x) +
+          (UnitModel.unitModel (I := I) (M := M) g q T x) +
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S x)
+          (UnitModel.unitModel (I := I) (M := M) g p S x)
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g T) x w)) := by
   classical
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x := self_mem_chartLeviCivitaGoodSet x
   have hxE : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx_good
   set c : Fin (Module.finrank ℝ E) → ℝ :=
-    fun i => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    fun i => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
       ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x w)) i with hc
   have hdecomp : ∀ (n : ℕ) (Y : Π b' : M, Tensor0SSpace n I b'),
       Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x w) =
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x w) =
       ∑ i, c i • Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)) := by
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)) := by
     intro n Y
     conv_lhs => rw [chartBasisVecFiber_recompose (I := I) x hxE w]
-    rw [map_sum (Tensor0SNabla.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x)]
+    rw [map_sum (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g) Y x)]
     rw [← Tensor0SSpace.toModelL_apply, map_sum]
     simp only [map_smul, Tensor0SSpace.toModelL_apply, hc]
   rw [hdecomp (p + q) (prodUnitEval (I := I) g S T),
@@ -1196,20 +1195,20 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem unitModelProdSection_covGrad_unitModel (g : SmoothRiemannianMetric I M) {p q : ℕ}
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) (x : M)
     (v : Fin ((p + q) + 1) → E) :
-    unitModel (I := I) (M := M) g ((p + q) + 1)
-        (covGrad (I := I) (M := M) g 0 (p + q) (unitModelProdSection (I := I) g S T))
+    UnitModel.unitModel (I := I) (M := M) g ((p + q) + 1)
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 (p + q) (unitModelProdSection (I := I) g S T))
         x v =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M p (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M p (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g S) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))))
-          (unitModel (I := I) (M := M) g q T x)
+          (UnitModel.unitModel (I := I) (M := M) g q T x)
           (Matrix.vecTail v) +
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (unitModel (I := I) (M := M) g p S x)
+          (UnitModel.unitModel (I := I) (M := M) g p S x)
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g T) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))))
           (Matrix.vecTail v) := by
@@ -1226,20 +1225,20 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem unitModelProdSection_covGrad_unitModel_of_pos (g : SmoothRiemannianMetric I M) {p' q' : ℕ}
     (S : SmoothCcTensor g 0 (p' + 1)) (T : SmoothCcTensor g 0 (q' + 1)) (x : M)
     (v : Fin ((p' + 1) + (q' + 1) + 1) → E) :
-    unitModel (I := I) (M := M) g ((p' + 1) + (q' + 1) + 1)
-        (covGrad (I := I) (M := M) g 0 ((p' + 1) + (q' + 1)) (unitModelProdSection (I := I) g S T))
+    UnitModel.unitModel (I := I) (M := M) g ((p' + 1) + (q' + 1) + 1)
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 ((p' + 1) + (q' + 1)) (unitModelProdSection (I := I) g S T))
         x v =
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M (p' + 1) (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (p' + 1) (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g S) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))))
-          (unitModel (I := I) (M := M) g (q' + 1) T x)
+          (UnitModel.unitModel (I := I) (M := M) g (q' + 1) T x)
           (Matrix.vecTail v) +
         Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
-          (unitModel (I := I) (M := M) g (p' + 1) S x)
+          (UnitModel.unitModel (I := I) (M := M) g (p' + 1) S x)
           (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M (q' + 1) (leviCivitaConnection (I := I) g)
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (q' + 1) (leviCivitaConnection (I := I) g)
               (factorUnitEval (I := I) g T) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))))
           (Matrix.vecTail v) := by
@@ -1249,17 +1248,17 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold
 private lemma unitModel_unitModelProdSection_covGrad_right (g : SmoothRiemannianMetric I M)
     {p q : ℕ} (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) (x : M)
     (v : Fin (p + (q + 1)) → E) :
-    unitModel (I := I) (M := M) g (p + (q + 1))
-        (unitModelProdSection (I := I) g S (covGrad (I := I) (M := M) g 0 q T)) x v =
-      unitModel (I := I) (M := M) g p S x (v ∘ Fin.castAdd (q + 1)) *
+    UnitModel.unitModel (I := I) (M := M) g (p + (q + 1))
+        (unitModelProdSection (I := I) g S (CovariantGradient.covGrad (I := I) (M := M) g 0 q T)) x v =
+      UnitModel.unitModel (I := I) (M := M) g p S x (v ∘ Fin.castAdd (q + 1)) *
         Tensor0SSpace.toModel
-          (Tensor0SNabla.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g)
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g)
             (factorUnitEval (I := I) g T) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                 (v (Fin.natAdd p 0))))
           (Matrix.vecTail (v ∘ Fin.natAdd p)) := by
   classical
-  rw [unitModelProdSection_unitModel (I := I) g S (covGrad (I := I) (M := M) g 0 q T) x]
+  rw [unitModelProdSection_unitModel (I := I) g S (CovariantGradient.covGrad (I := I) (M := M) g 0 q T) x]
   with_unfolding_all
     rw [Bundle.continuousMultilinearMap.modelProduct_apply]
   congr 1
@@ -1269,16 +1268,16 @@ private lemma unitModel_unitModelProdSection_covGrad_right (g : SmoothRiemannian
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem unitModel_covGrad_unitForm (g : SmoothRiemannianMetric I M)
     {s : ℕ} (W : SmoothCcTensor g 0 s) (x : M) (v : Fin (s + 1) → E) :
-    unitModel (I := I) (M := M) g (s + 1) (covGrad (I := I) (M := M) g 0 s W) x v =
+    UnitModel.unitModel (I := I) (M := M) g (s + 1) (CovariantGradient.covGrad (I := I) (M := M) g 0 s W) x v =
       Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
           (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from
-            W.toSection y) (unitTensor (I := I) (M := M) y)) x
+            W.toSection y) (UnitModel.unitTensor (I := I) (M := M) y)) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
         (Matrix.vecTail v) :=
   unitModel_covGrad_eq_tensor0SCovariantDerivative (I := I) g W x v
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product

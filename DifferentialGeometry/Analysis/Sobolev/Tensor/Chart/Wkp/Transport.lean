@@ -5,12 +5,11 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Chart
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
@@ -18,8 +17,7 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -137,10 +135,10 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 theorem secCompRaw_trans
     (r s : ℕ) (S : RSTensorSection I M r s) (γ α : M)
-    (P₀ : TensorCompIdx (E := E) r s) {x : M}
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {x : M}
     (hx : x ∈ (chartAt H γ).source ∩ (chartAt H α).source) :
     secCompRaw (I := I) (M := M) r s S α P₀.1 P₀.2 x =
-      ∑ Q : TensorCompIdx (E := E) r s,
+      ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
         transitionCoeff (E := E) (I := I) (M := M)
             r s γ α P₀ Q x *
           secCompRaw (I := I) (M := M) r s S γ Q.1 Q.2 x := by
@@ -153,17 +151,17 @@ theorem secCompRaw_trans
   let L : TensorRSModel r s ℝ E ≃L[ℝ] TensorRSModel r s ℝ E :=
     (rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
       (rsTriv (E := E) (I := I) (M := M) r s α) x
-  let p := tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
+  let p := DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
   change p (secTriv (I := I) (M := M) r s S α x) =
-    ∑ Q : TensorCompIdx (E := E) r s,
-      p (L (tensorChartBasisElement (E := E) r s Q.1 Q.2)) *
-        tensorChartComponentProjection (E := E) r s Q.1 Q.2 v
+    ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+      p (L (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisElement (E := E) r s Q.1 Q.2)) *
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Q.1 Q.2 v
   exact (congrArg p
     (secTriv_trans (E := E) (I := I) (M := M) r s S γ α hx.1 hx.2)).trans
       (component_sum_smul_prod L p v
-        (tensorChartBasisElement (E := E) r s)
-        (fun Idx Jdx => tensorChartComponentProjection (E := E) r s Idx Jdx v)
-        (tensorRSModel_eq_sum_basis (E := E) r s v))
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisElement (E := E) r s)
+        (fun Idx Jdx => DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx v)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRSModel_eq_sum_basis (E := E) r s v))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -194,7 +192,7 @@ theorem secPull_raw_eq
     {x : M} (hx : x ∈ (chartAt H α).source) :
     secCompRaw (I := I) (M := M) r s
         (secModelPull (I := I) (M := M) r s α v) α Idx Jdx x =
-      tensorChartComponentProjection (E := E) r s Idx Jdx
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx
         (v (toEuclidean (extChartAt I α x))) := by
   unfold secCompRaw
   rw [secPull_triv_eq (E := E) (I := I) (M := M) r s α v hx]
@@ -205,14 +203,14 @@ theorem secPull_raw_trans
     (r s : ℕ) (β α : M)
     (v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →
       TensorRSModel r s ℝ E)
-    (P₀ : TensorCompIdx (E := E) r s) {x : M}
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) {x : M}
     (hx : x ∈ (chartAt H β).source ∩ (chartAt H α).source) :
     secCompRaw (I := I) (M := M) r s
         (secModelPull (I := I) (M := M) r s β v) α P₀.1 P₀.2 x =
-      ∑ Q : TensorCompIdx (E := E) r s,
+      ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
         transitionCoeff (E := E) (I := I) (M := M)
             r s β α P₀ Q x *
-          tensorChartComponentProjection (E := E) r s Q.1 Q.2
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Q.1 Q.2
             (v (toEuclidean (extChartAt I β x))) := by
   rw [secCompRaw_trans (E := E) (I := I) (M := M)
     r s (secModelPull (I := I) (M := M) r s β v) β α P₀ hx]

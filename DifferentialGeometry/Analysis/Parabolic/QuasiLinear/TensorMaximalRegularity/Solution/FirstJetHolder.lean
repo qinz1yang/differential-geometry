@@ -52,6 +52,8 @@ import all Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.MetricSpace.Holder
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
 @[expose] public section
 section
 
@@ -86,42 +88,42 @@ open scoped Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open TensorHeatEquation TensorSpectral TimeSobolev
+open TimeSobolev
 open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Analysis.Schauder
 
 variable {ι : Type*} [Fintype ι]
 
 private def spatialDerivative
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 2) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+    PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2) →L[ℝ]
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
   ((ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) by norm_num))) :
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ]
-        PiLp 2 (fun _ : ι => TensorHs g 0 0 1)).comp
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ]
+        PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)).comp
       ((AddCircle.parameterDerivativeHsPi g 1).comp
         ((ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
           tensorHsInclusion (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num))) :
-          PiLp 2 (fun _ : ι => TensorHs g 0 0 2) →L[ℝ]
-            PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))))
+          PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2) →L[ℝ]
+            PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))))
 
 private theorem hasDerivAt_realization
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)
-    (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 2))
+    (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T)
+    (w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2))
     (hproducer : ∀ t ∈ Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (show (1 : ℝ) ≤ 2 by norm_num)) (w t) = u.toFun t)
     {t : ℝ} (ht : t ∈ Icc 0 T) (x : ℝ) :
     HasDerivAt (fun y : ℝ => scalarH1PiToContinuous g (u.toFun t)
       (y : AddCircle (1 : ℝ)))
       (scalarH1PiToContinuous g (spatialDerivative g (w t)) (x : AddCircle (1 : ℝ))) x := by
-  let L : PiLp 2 (fun _ : ι => TensorHs g 0 0 2) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :=
+  let L : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2) →L[ℝ]
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num))
-  let low : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+  let low : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1 by norm_num))
@@ -130,7 +132,7 @@ private theorem hasDerivAt_realization
     rw [← hproducer t ht]
     apply PiLp.ext
     intro i
-    exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (w t i)).symm
+    exact (Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (w t i)).symm
   rw [hlo] at h
   exact h
 
@@ -145,7 +147,7 @@ private theorem exists_holderOnWith_time_coordinate (T : ℝ) :
 
 private theorem exists_holderOnWith_time_realization
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T) :
+    (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T) :
     ∃ C : ℝ≥0, HolderOnWith C (1 / 4)
       (fun t => scalarH1PiToContinuous g (u.toFun t)) (Icc 0 T) := by
   have h := (scalarH1PiToContinuous (ι := ι) g).lipschitzWith.holderWith.comp_holderOnWith
@@ -169,7 +171,7 @@ private theorem holderOnWith_evaluation {X F : Type*} [TopologicalSpace X] [Comp
 
 private theorem exists_uniform_spatial_holder
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    {f : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 1)}
+    {f : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)}
     (hf : ContinuousOn f (Icc 0 T)) :
     ∃ B : ℝ≥0, ∀ t ∈ Icc 0 T, HolderOnWith B (1 / 2)
       (fun x : ℝ => scalarH1PiToContinuous g (f t) (x : AddCircle (1 : ℝ)))
@@ -197,7 +199,7 @@ private theorem exists_uniform_spatial_holder
 
 private theorem exists_joint_holder
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    {f : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 1)}
+    {f : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)}
     (hf : ContinuousOn f (Icc 0 T))
     (ht : ∃ A : ℝ≥0, HolderOnWith A (1 / 4)
       (fun t => scalarH1PiToContinuous g (f t)) (Icc 0 T)) :
@@ -214,8 +216,8 @@ private theorem exists_joint_holder
 
 theorem exists_holderOnWith_firstJet_of_timeH1
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)
-    (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 2))
+    (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T)
+    (w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2))
     (hw : ContinuousOn w (Icc 0 T))
     (hproducer : ∀ t ∈ Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (show (1 : ℝ) ≤ 2 by norm_num)) (w t) = u.toFun t) :
@@ -248,9 +250,9 @@ theorem exists_holderOnWith_firstJet_of_timeH1
 
 theorem maximalRegularityDuhamelVectorMap_exists_holderOnWith_firstJet
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T) :
-    ∃ w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 2),
+    (u₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T) :
+    ∃ w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2),
       ContinuousOn w (Icc 0 T) ∧
       (∀ t ∈ Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (show (1 : ℝ) ≤ 2 by norm_num)) (w t) =

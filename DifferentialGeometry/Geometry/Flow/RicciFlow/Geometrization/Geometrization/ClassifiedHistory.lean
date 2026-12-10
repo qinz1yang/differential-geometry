@@ -12,51 +12,51 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization
 universe u
 
-private theorem componentsGeometrize_history (H : ObservedHistory.{u})
-    (completion : (i : Fin H.eventCount) → SmoothCutCapCompletion (H.event i).transition)
+private theorem componentsGeometrize_history (H : RicciFlow.EventData.ObservedHistory.{u})
+    (completion : (i : Fin H.eventCount) → ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition)
     (discarded : ∀ i : Fin H.eventCount,
-      ComponentsGeometrize (H.event i).discarded.toClosedOrientedManifold)
-    (cycles : ∀ _i : Fin H.eventCount, Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u}))
-    (final : ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold)
+      ThreeManifold.ComponentsGeometrize (H.event i).discarded.toClosedOrientedManifold)
+    (cycles : ∀ _i : Fin H.eventCount, ThreeManifold.Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u}))
+    (final : ThreeManifold.ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold)
     (j : Fin (H.eventCount + 1)) :
-    ComponentsGeometrize (H.stage j).toClosedOrientedManifold := by
+    ThreeManifold.ComponentsGeometrize (H.stage j).toClosedOrientedManifold := by
   induction j using Fin.reverseInduction with
   | last => exact final
   | cast i ih =>
     exact componentsGeometrize_of_cutCap
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition
+      (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition
         (H.event i).transition (completion i)) ih (discarded i) (cycles i)
 
 private theorem geometrizes_of_smooth_history (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
-    (H : ObservedHistory.{u})
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    (H : RicciFlow.EventData.ObservedHistory.{u})
     (A : InitialIdentification
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H)
-    (completion : (i : Fin H.eventCount) → SmoothCutCapCompletion (H.event i).transition)
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H)
+    (completion : (i : Fin H.eventCount) → ThreeManifold.Surgery.SmoothCutCapCompletion (H.event i).transition)
     (discarded : ∀ i : Fin H.eventCount,
-      ComponentsGeometrize (H.event i).discarded.toClosedOrientedManifold)
-    (cycles : ∀ _i : Fin H.eventCount, Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u}))
-    (final : ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold) :
-    Geometrizes M := by
+      ThreeManifold.ComponentsGeometrize (H.event i).discarded.toClosedOrientedManifold)
+    (cycles : ∀ _i : Fin H.eventCount, ThreeManifold.Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u}))
+    (final : ThreeManifold.ComponentsGeometrize (H.stage (Fin.last H.eventCount)).toClosedOrientedManifold) :
+    ThreeManifold.Geometrizes M := by
   have h0 := componentsGeometrize_history H completion discarded cycles final 0
-  have hM := componentsGeometrize_of_orientedDiffeomorph
-    (HistoryReconstruction.initialOrientedDiffeomorph A) h0
-  apply (componentsGeometrize_iff M).mp
-  simpa only [OrientedThreeStage.ofClosedOrientedManifold_toClosedOrientedManifold] using hM
+  have hM := ThreeManifold.componentsGeometrize_of_orientedDiffeomorph
+    (Surgery.Topology.HistoryReconstruction.initialOrientedDiffeomorph A) h0
+  apply (ThreeManifold.componentsGeometrize_iff M).mp
+  simpa only [ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold_toClosedOrientedManifold] using hM
 
 theorem geometrizes_of_raw_observation
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
     (F : RawSurgery
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
-    (standard : StandardFactorEndpoints.{u}) (b : ℝ) (hb : 0 ≤ b)
-    (final : ComponentsGeometrize
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+    (standard : ThreeManifold.StandardFactorEndpoints.{u}) (b : ℝ) (hb : 0 ≤ b)
+    (final : ThreeManifold.ComponentsGeometrize
       ((F.observation.observe b hb).stage
         (Fin.last (F.observation.observe b hb).eventCount)).toClosedOrientedManifold) :
-    Geometrizes M := by
+    ThreeManifold.Geometrizes M := by
   have hcompletion := F.tower.hasCutCapCompletion_toObservationTower
     (fun n i => (F.event_control n i).2.1) b hb
   have hdiscard := F.tower.poincareStandardDiscarded_toObservationTower
@@ -64,27 +64,27 @@ theorem geometrizes_of_raw_observation
   exact geometrizes_of_smooth_history M (F.observation.observe b hb) (F.initial b hb)
     (fun i => (hcompletion i).some)
     (fun i C => geometrizes_of_poincareStandard standard _ (hdiscard i C))
-    (fun _ => cycle_geometrizes_of_standard standard) final
+    (fun _ => ThreeManifold.cycle_geometrizes_of_standard standard) final
 
 theorem geometrizes_of_raw_terminal
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
     (F : RawSurgery
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
-    (standard : StandardFactorEndpoints.{u}) (b : ℝ) (hb : 0 ≤ b)
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+    (standard : ThreeManifold.StandardFactorEndpoints.{u}) (b : ℝ) (hb : 0 ≤ b)
     (empty : IsEmpty ((F.observation.observe b hb).stage
-      (Fin.last (F.observation.observe b hb).eventCount)).Carrier) : Geometrizes M := by
+      (Fin.last (F.observation.observe b hb).eventCount)).Carrier) : ThreeManifold.Geometrizes M := by
   let : IsEmpty ((F.observation.observe b hb).stage
     (Fin.last (F.observation.observe b hb).eventCount)).toClosedOrientedManifold.Carrier := empty
-  exact geometrizes_of_raw_observation M F standard b hb (componentsGeometrize_of_isEmpty _)
+  exact geometrizes_of_raw_observation M F standard b hb (ThreeManifold.componentsGeometrize_of_isEmpty _)
 
 theorem geometrizes_of_raw_standard_late
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
     (F : RawSurgery
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
-    (standard : StandardFactorEndpoints.{u}) (late : LateComponentSupply F.observation) :
-    Geometrizes M := by
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+    (standard : ThreeManifold.StandardFactorEndpoints.{u}) (late : Surgery.Topology.LateComponentSupply F.observation) :
+    ThreeManifold.Geometrizes M := by
   rcases DifferentialGeometry.RicciFlow.Surgery.marked_late_or_empty_prefixes F.observation with
     ⟨a, ha, _, _, hempty, _⟩ | hlate
   · exact geometrizes_of_raw_terminal M F standard a ha (hempty a ha le_rfl)
@@ -95,32 +95,32 @@ theorem geometrizes_of_raw_standard_late
 
 theorem geometrizes_of_raw_components
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
     (F : RawSurgery
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (b : ℝ) (hb : 0 ≤ b)
-    (final : ComponentsGeometrize
+    (final : ThreeManifold.ComponentsGeometrize
       ((F.observation.observe b hb).stage
         (Fin.last (F.observation.observe b hb).eventCount)).toClosedOrientedManifold) :
-    Geometrizes M :=
+    ThreeManifold.Geometrizes M :=
   geometrizes_of_raw_observation M F standardFactorEndpoints b hb final
 
 theorem geometrizes_of_raw_empty
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
     (F : RawSurgery
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (b : ℝ) (hb : 0 ≤ b)
     (empty : IsEmpty ((F.observation.observe b hb).stage
-      (Fin.last (F.observation.observe b hb).eventCount)).Carrier) : Geometrizes M :=
+      (Fin.last (F.observation.observe b hb).eventCount)).Carrier) : ThreeManifold.Geometrizes M :=
   geometrizes_of_raw_terminal M F standardFactorEndpoints b hb empty
 
 theorem geometrizes_of_raw_late
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
     (F : RawSurgery
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
-    (late : LateComponentSupply F.observation) : Geometrizes M :=
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+    (late : Surgery.Topology.LateComponentSupply F.observation) : ThreeManifold.Geometrizes M :=
   geometrizes_of_raw_standard_late M F standardFactorEndpoints late
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization

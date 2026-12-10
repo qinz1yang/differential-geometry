@@ -12,7 +12,7 @@ noncomputable section
 
 open MeasureTheory
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 theorem exists_dyadic_ball_volume_drop {X : Type*} [PseudoEMetricSpace X]
     [MeasurableSpace X] (mu : Measure X) (p : X) {r : ℝ} (hr : 0 < r) (n : ℕ)
@@ -77,4 +77,4 @@ theorem exists_dyadic_ball_volume_drop {X : Type*} [PseudoEMetricSpace X]
     have hmul := mul_lt_mul_of_pos_right hdrop' (pow_pos (ha j) n)
     nlinarith [hmul]
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -23,15 +23,14 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
 private lemma exists_W_and_constant_tangent
     (g : SmoothRiemannianMetric I M)
@@ -136,8 +135,8 @@ private lemma exists_W_and_constant_tangent
       _ = C₂ * C₁ * ‖T‖ := by ring
   exact ContinuousLinearMap.opNorm_le_bound _ (by positivity) h_norm_T
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
 theorem chartTriv_opNorm_isBounded_on_compact
     (g : SmoothRiemannianMetric I M) (α : M) {K : Set M} (hK : IsCompact K)

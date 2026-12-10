@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -32,7 +32,7 @@ theorem exists_variation_with_prescribed_endpoints
     (hA0 : betaA 0 = gamma a) (hB0 : betaB 0 = gamma b)
     (hAv : (mfderiv 𝓘(ℝ, ℝ) I betaA 0 1 : E) = Y a)
     (hBv : (mfderiv 𝓘(ℝ, ℝ) I betaB 0 1 : E) = Y b) :
-    ∃ f : ℝ → ℝ → M, IsSmoothVariation (I := I) f ∧
+    ∃ f : ℝ → ℝ → M, Coordinates.IsSmoothVariation (I := I) f ∧
       (∀ t ∈ Icc a b, f 0 =ᶠ[𝓝 t] gamma) ∧
       (∀ t ∈ Icc a b,
         (fun r => (mfderiv 𝓘(ℝ, ℝ) I (fun e => f e r) 0 1 : E)) =ᶠ[𝓝 t] Y) ∧
@@ -78,7 +78,7 @@ theorem exists_variation_with_prescribed_endpoints
     change ∀ t, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent (8 : ℕ)
       (fun t => (⟨gamma' t, W t⟩ : TangentBundle I M)) t
     intro t
-    exact DifferentialGeometry.Geometry.Riemannian.Variation.ContMDiffAt.smul_tangentBundleAlong
+    exact DifferentialGeometry.Geometry.Comparison.Variation.ContMDiffAt.smul_tangentBundleAlong
       (gamma := gamma') (a := fun t : ℝ => chi t) (V := Y') (t := t) (n := (8 : WithTop ℕ∞))
       (chi.contDiff.contMDiff.contMDiffAt.of_le
         (by norm_num : (8 : WithTop ℕ∞) ≤ ∞)) (hY'.contMDiffAt)
@@ -173,7 +173,7 @@ theorem exists_variation_with_prescribed_endpoints
     have h := (abs_le.mp (hsigmaBound e))
     constructor <;> linarith [h.1, h.2]
   let f : ℝ → ℝ → M := fun e t => FB (sigma e, t)
-  have hf : IsSmoothVariation (I := I) f := by
+  have hf : Coordinates.IsSmoothVariation (I := I) f := by
     have hcomp : ContMDiff 𝓘(ℝ, ℝ × ℝ) I (8 : ℕ) (fun z : ℝ × ℝ => FB (sigma z.1, z.2)) :=
       hFB.comp_contMDiff
         (((hsigma.comp contDiff_fst).prodMk contDiff_snd).of_le
@@ -216,9 +216,9 @@ theorem exists_variation_with_prescribed_endpoints
     rw [he]
     exact hFBB e heB
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Field
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
 
 universe uM uE uH
 
@@ -245,7 +245,7 @@ theorem exists_compatible_variations_of_endpoint_fields
         (Y i.castSucc (b i.castSucc)) : E) = Y i.succ (a i.succ))
     (hfirst : Y 0 (a 0) = 0) :
     ∃ f : (i : Fin (n + 1)) → ℝ → ℝ → M i,
-      (∀ i, IsSmoothVariation (I := I) (f i)) ∧
+      (∀ i, Coordinates.IsSmoothVariation (I := I) (f i)) ∧
       (∀ i t, t ∈ Icc (a i) (b i) → f i 0 =ᶠ[𝓝 t] alpha i) ∧
       (∀ i t, t ∈ Icc (a i) (b i) →
         (fun r => (mfderiv 𝓘(ℝ, ℝ) I (fun e => f i e r) 0 1 : E)) =ᶠ[𝓝 t] Y i) ∧
@@ -324,4 +324,4 @@ theorem exists_compatible_variations_of_endpoint_fields
       exact ⟨hbetaSource i e, rfl⟩
     exact eventually_all.mpr hjoin
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Field

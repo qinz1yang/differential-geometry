@@ -49,33 +49,32 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Manifold.Background
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
-theorem norm_le_add_of_quad_edist_window (W : TopologicalSpace.Opens ThreeSpace)
+theorem norm_le_add_of_quad_edist_window (W : TopologicalSpace.Opens DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
     (g : SmoothRiemannianMetric ThreeModel W)
     (hu : ∀ (x : W) (v : TangentSpace ThreeModel x),
-      Geometry.Neck.StandardCap.metric.inner x.val v v ≤ 4 * g.inner x v v)
+      DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤ 4 * g.inner x v v)
     {z y : W} {a : ℝ} (ha : 0 ≤ a)
     (hzy : riemannianEDistOf (I := ThreeModel) g z y ≤ ENNReal.ofReal a) :
     ‖y.val‖ ≤ ‖z.val‖ + 2 * a := by
   have hrestr := edistOf_le_of_quad (I := ThreeModel) g
-    (Geometry.Neck.StandardCap.metric.restrictOpen (I := ThreeModel) W) (c := 4) (by norm_num) hu z y
-  have hamb := riemannianEDistOf_le_restrictOpen (I := ThreeModel) Geometry.Neck.StandardCap.metric W z y
+    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (I := ThreeModel) W) (c := 4) (by norm_num) hu z y
+  have hamb := riemannianEDistOf_le_restrictOpen (I := ThreeModel) DifferentialGeometry.Geometry.Neck.metric W z y
   have hrad := Geometry.Neck.StandardCap.radial_difference_le_edist z.val y.val
   have hs4 : Real.sqrt 4 = 2 := by
     rw [show (4 : ℝ) = 2 ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
-  have hmul : riemannianEDistOf (I := ThreeModel) Geometry.Neck.StandardCap.metric z.val y.val ≤
+  have hmul : riemannianEDistOf (I := ThreeModel) DifferentialGeometry.Geometry.Neck.metric z.val y.val ≤
       ENNReal.ofReal (2 * a) := by
     refine hamb.trans (hrestr.trans ?_)
     rw [hs4, ENNReal.ofReal_mul (by norm_num)]
@@ -85,24 +84,24 @@ theorem norm_le_add_of_quad_edist_window (W : TopologicalSpace.Opens ThreeSpace)
   have := (le_abs_self (‖y.val‖ - ‖z.val‖)).trans h
   linarith only [this]
 
-theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N] (h : SmoothRiemannianMetric ThreeModel N) {D : ℝ}
-    (φ : standardCapWindow D → N) (hφ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ φ)
+    (φ : StaticCap.standardCapWindow D → N) (hφ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ φ)
     (hinj : Function.Injective φ)
-    (hcmp : ∀ w : standardCapWindow D, ‖w.val‖ < D → ∀ v : TangentSpace ThreeModel w,
-      Geometry.Neck.StandardCap.metric.inner w.val v v ≤
+    (hcmp : ∀ w : StaticCap.standardCapWindow D, ‖w.val‖ < D → ∀ v : TangentSpace ThreeModel w,
+      DifferentialGeometry.Geometry.Neck.metric.inner w.val v v ≤
         4 * h.inner (φ w) (mfderiv ThreeModel ThreeModel φ w v) (mfderiv ThreeModel ThreeModel φ w v))
-    (z0 : standardCapWindow D) {a : ℝ} (ha : 0 < a) (hroom : ‖z0.val‖ + 2 * a < D) :
+    (z0 : StaticCap.standardCapWindow D) {a : ℝ} (ha : 0 < a) (hroom : ‖z0.val‖ + 2 * a < D) :
     riemannianBallOf h (φ z0) a ⊆ φ '' {w | ‖w.val‖ < ‖z0.val‖ + 2 * a} := by
   intro y hy
-  let W : TopologicalSpace.Opens ThreeSpace := standardCapWindow (D - 1)
-  have hWD : W ≤ standardCapWindow D := by
+  let W : TopologicalSpace.Opens DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := StaticCap.standardCapWindow (D - 1)
+  have hWD : W ≤ StaticCap.standardCapWindow D := by
     intro x hx
     change ‖x‖ < D + 1
     change ‖x‖ < D - 1 + 1 at hx
     linarith only [hx]
   have hz0D : ‖z0.val‖ < D := by linarith only [hroom, ha, norm_nonneg z0.val]
-  let inc : W → standardCapWindow D := TopologicalSpace.Opens.inclusion hWD
+  let inc : W → StaticCap.standardCapWindow D := TopologicalSpace.Opens.inclusion hWD
   have hinc_c : ContMDiff ThreeModel ThreeModel ∞ inc := contMDiff_inclusion _
   have hinc_loc : IsLocalDiffeomorph ThreeModel ThreeModel ∞ inc :=
     isLocalDiffeomorph_of_injective_mfderiv inc hinc_c
@@ -112,7 +111,7 @@ theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace
   have hinj' : Function.Injective φ' := by
     intro x x' hxx
     have := hinj hxx
-    exact Subtype.ext (congrArg (fun z : standardCapWindow D => z.val) this)
+    exact Subtype.ext (congrArg (fun z : StaticCap.standardCapWindow D => z.val) this)
   have hmf : ∀ (x : W) (v : TangentSpace ThreeModel x),
       mfderiv ThreeModel ThreeModel φ' x v = mfderiv ThreeModel ThreeModel φ (inc x) v := by
     intro x v
@@ -125,7 +124,7 @@ theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace
     rfl
   let g' : SmoothRiemannianMetric ThreeModel W := localPullMetric h φ' hφ'
   have hcmp' : ∀ (x : W) (v : TangentSpace ThreeModel x),
-      Geometry.Neck.StandardCap.metric.inner x.val v v ≤ 4 * g'.inner x v v := by
+      DifferentialGeometry.Geometry.Neck.metric.inner x.val v v ≤ 4 * g'.inner x v v := by
     intro x v
     have hxD : ‖(inc x).val‖ < D := by
       have hx := x.2
@@ -146,7 +145,7 @@ theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace
     exact this
   have hKc : IsCompact {x : W | ‖x.val‖ ≤ ‖z0.val‖ + 2 * a} := by
     rw [Subtype.isCompact_iff]
-    have himg : ((↑) : W → ThreeSpace) '' {x : W | ‖x.val‖ ≤ ‖z0.val‖ + 2 * a} =
+    have himg : ((↑) : W → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) '' {x : W | ‖x.val‖ ≤ ‖z0.val‖ + 2 * a} =
         Metric.closedBall 0 (‖z0.val‖ + 2 * a) := by
       ext w
       constructor
@@ -179,7 +178,7 @@ theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace
       (riemannianEDistOf h (φ z0) y).toReal := by
     change riemannianEDistOf h (φ z0) y ≤ ENNReal.ofReal (riemannianEDistOf h (φ z0) y).toReal
     rw [ENNReal.ofReal_toReal hfin]
-  obtain ⟨hyt, hxb⟩ := DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
+  obtain ⟨hyt, hxb⟩ := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
     g' h Φ z0' (R := a) (L := 1) (r := (riemannianEDistOf h (φ z0) y).toReal) hd one_pos
     (by rw [one_mul]; exact hda) hcpt (by rw [hsource]; exact subset_univ _)
     (fun x _ v => by
@@ -191,4 +190,4 @@ theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace
     linarith only [hnorm, hda]
   · exact Φ.right_inv' hyt
 
-end DifferentialGeometry.Geometry.Neck.StandardCap
+end DifferentialGeometry.Geometry.Neck

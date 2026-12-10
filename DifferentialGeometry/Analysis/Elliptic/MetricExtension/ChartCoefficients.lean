@@ -10,7 +10,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Manifold Matrix
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
 open DifferentialGeometry.Geometry
 
@@ -92,4 +92,4 @@ theorem weightedInvGramOnEuclid_eq_sqrt_det_mul_inv_pullbackMetricCoefficients
   rw [weightedInvGramOnEuclid_eq_sqrt_det_mul_inv,
     gramMatrixOnEuclid_eq_pullbackMetricCoefficients g α hy]
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Elliptic.MetricExtension

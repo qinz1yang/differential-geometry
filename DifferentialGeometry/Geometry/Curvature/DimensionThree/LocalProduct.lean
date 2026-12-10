@@ -51,7 +51,7 @@ theorem exists_positive_surface_local_product_of_curvatureOperator_rank_one
           h.prod ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen O)) ∧
       (∀ k : K, 0 < metricScalarAt h k) ∧
       (∀ (k : K) (v w : TangentSpace (perpModel g x e) k),
-        LinearIndependent ℝ ![v, w] → 0 < Geometry.Riemannian.sectionalCurvature h k v w) ∧
+        LinearIndependent ℝ ![v, w] → 0 < Riemann.SectionalCurvature.sectionalCurvature h k v w) ∧
       ∀ k ∈ K, ∀ r ∈ O, ∀ v : TangentSpace I (phi (k, r)),
         (v ∈ curvatureOperatorImageAnnihilatorAt g (phi (k, r))
           ⟨metricRm04At g (phi (k, r)),
@@ -95,7 +95,7 @@ theorem exists_positive_surface_local_product_of_curvatureOperator_rank_one
   refine ⟨X x, K', O', phi, hPhi, h, hLfiber x ▸ hmem x hxU, hunit x hxU,
     hdimP, hzeroK, hzeroO, hOconnected, hsource, hbase, hmetric, hpos, ?_, ?_⟩
   · intro k v w hvw
-    exact Geometry.Riemannian.sectionalCurvature_pos_of_metricScalarAt_pos_of_finrank_eq_two
+    exact Curvature.DimensionTwo.sectionalCurvature_pos_of_metricScalarAt_pos_of_finrank_eq_two
       h hdimP k (hpos k) v w hvw
   · intro k hk r hr v
     have ha := halign k hk r hr v

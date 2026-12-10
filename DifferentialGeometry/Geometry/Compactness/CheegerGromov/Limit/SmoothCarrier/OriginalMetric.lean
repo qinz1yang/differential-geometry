@@ -11,12 +11,12 @@ noncomputable section
 open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
-theorem SmoothCarrier.exists_pullback_metric_of_chartAt
+theorem exists_pullback_metric_of_chartAt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : Type*} [MetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
-    {ι : Type*} (A : SmoothCompatibleAtlas E X ι) (K s r : ℕ)
+    {ι : Type*} (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) (K s r : ℕ)
     (hrK : r ≤ K) (hrs : r + 1 ≤ s)
     (hA : A.IsCompatible (chartAt E : X → OpenPartialHomeomorph X E) s)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) (K : ℕ∞ω) E
@@ -113,4 +113,4 @@ theorem SmoothCarrier.exists_pullback_metric_of_chartAt
     ((IsRiemannianManifold.out (I := 𝓘(ℝ, E)) (self := hX) (SmoothCarrier.toBase A x)
       (SmoothCarrier.toBase A y)).trans (hedist x y).symm)
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier

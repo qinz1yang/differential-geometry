@@ -12,12 +12,12 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,8 +26,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 variable [RiemannianBundle (TangentSpace I : M → Type _)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicExpVariation_contMDiffOn
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
@@ -54,10 +54,10 @@ theorem intrinsicExpVariation_contMDiffOn
         (mem_baseSet_trivializationAt E (TangentSpace I) (γ p.2)))
     filter_upwards [he] with q hq
     exact (e.linear ℝ hq).map_smul q.1 (W q.2)
-  exact ((intrinsicExp_smooth g hEnorm).contMDiffAt.comp p hlaunch).contMDiffWithinAt
+  exact ((Exponential.Intrinsic.intrinsicExp_smooth g hEnorm).contMDiffAt.comp p hlaunch).contMDiffWithinAt
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicExpVariation_radial
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
@@ -79,8 +79,8 @@ theorem intrinsicExpVariation_radial
   · rw [heq]
     exact intrinsicGeodesic_mfderiv_zero g hEnorm (γ t) (W t)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicExpVariation_twisted
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
@@ -93,10 +93,10 @@ theorem intrinsicExpVariation_twisted
     (hW : (W L : E) = (mfderiv I I F (γ 0) (W 0) : E)) (s : ℝ) :
     expMapIntrinsic (I := I) g hEnorm (γ L) (s • W L) =
       F (expMapIntrinsic (I := I) g hEnorm (γ 0) (s • W 0)) := by
-  rw [expMapIntrinsic_isometry g hEnorm F hF, map_smul]
+  rw [Exponential.expMapIntrinsic_isometry g hEnorm F hF, map_smul]
   rw [hW, hγ]
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end
 
@@ -106,11 +106,11 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -118,8 +118,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_twisted_endpoint_variation (g : SmoothRiemannianMetric I M)
     (F : M ≃ₘ⟮I, I⟯ M)
     (hF : ∀ p (v w : TangentSpace I p),
@@ -159,8 +159,8 @@ theorem exists_twisted_endpoint_variation (g : SmoothRiemannianMetric I M)
   · exact (hrad 0).2.2.trans hW0
   · exact (hrad L).2.2.trans hWL
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_twisted_variation_of_field (g : SmoothRiemannianMetric I M)
     (F : M ≃ₘ⟮I, I⟯ M)
     (hF : ∀ p (v w : TangentSpace I p),
@@ -193,4 +193,4 @@ theorem exists_twisted_variation_of_field (g : SmoothRiemannianMetric I M)
     exact hs
   · exact intrinsicExpVariation_twisted g hEnorm F hF γ W L htw hWL
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

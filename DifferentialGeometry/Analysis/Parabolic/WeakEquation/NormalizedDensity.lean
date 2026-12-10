@@ -55,10 +55,9 @@ end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 private theorem integrable_continuousOn_mul_test_fderiv
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -88,8 +87,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem chart_weighted_weak_equation_of_normalized_exponential_residual_eq_zero
     {μ : Measure (ℝ × E)} [IsFiniteMeasureOnCompacts μ]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) {J : Set ℝ} (hJ : IsOpen J)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) {J : Set ℝ} (hJ : IsOpen J)
     (hJreg : J ⊆ D.regular) (hJpos : J ⊆ Ioi 0)
     (ell : M × ℝ → ℝ) (n : ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -163,12 +162,12 @@ theorem chart_weighted_weak_equation_of_normalized_exponential_residual_eq_zero
     intro i _
     ring
   have hTimeI := integrable_continuousOn_mul_test_fderiv (μ := μ)
-    ((chartDensity_mul_scalar_contDiffOn_of_metricFamilySmoothOn
+    ((DifferentialGeometry.Geometry.Metric.Family.chartDensity_mul_scalar_contDiffOn_of_metricFamilySmoothOn
       (u := u) hg hJreg hu α).continuousOn)
     (hφ.of_le (by simp)) hφc hφs (1, 0)
   have hFluxI (j : Fin (Module.finrank ℝ E)) :=
     integrable_continuousOn_mul_test_fderiv (μ := μ)
-      ((chartVossWeylIntegrand_contDiffOn_of_metricFamilySmoothOn
+      ((DifferentialGeometry.Geometry.Metric.Family.chartVossWeylIntegrand_contDiffOn_of_metricFamilySmoothOn
         (u := u) hg hJreg hJ.uniqueDiffOn hu α j).continuousOn)
       (hφ.of_le (by simp)) hφc hφs (0, chartModelBasis E j)
   have hresidual : (∫ q, ρ q * v q *

@@ -18,12 +18,12 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.RicciFlow.Extinction.Width
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.LoopSpace
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 abbrev constantContractibleLoops (Q : Type*) [TopologicalSpace Q] :
     C(Q, ContractibleContinuousLoop Q) :=
-  ⟨fun q => ⟨constantLoops q, isContractibleLoop_constant q⟩,
+  ⟨fun q => ⟨constantLoops q, DifferentialGeometry.Topology.Homotopy.isContractibleLoop_constant q⟩,
     constantLoops.continuous.subtype_mk _⟩
 
 private theorem loopLength_eq_riemannianCurveLength_real
@@ -36,11 +36,11 @@ private theorem loopLength_eq_riemannianCurveLength_real
   have hb : ∀ x y : ℝ, riemannianEDistOf g (loopLift γ x) (loopLift γ y) ≤
       ((hlip.choose : ℝ≥0) : ℝ≥0∞) * edist x y := by
     intro x y
-    have h := hlip.choose_spec (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
+    have h := hlip.choose_spec (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
     simp only [loopLift] at h ⊢
     exact h.trans (mul_le_mul' le_rfl
-      (show edist ((x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
-          ((y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ≤ edist x y from by
+      (show edist ((x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+          ((y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ≤ edist x y from by
         rw [edist_dist, edist_dist, dist_eq_norm, dist_eq_norm, ← AddCircle.coe_sub]
         exact ENNReal.ofReal_le_ofReal QuotientAddGroup.norm_mk_le_norm))
   rw [riemannianCurveLength_eq_integral g hb 0 1]
@@ -52,7 +52,7 @@ private theorem riemannianCurveLength_pullbackMetricCross
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (γ : ℝ → A) (a b : ℝ) :
-    Metric.CurveVariation.riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ a b =
+    Metric.CurveVariation.riemannianCurveLength (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) γ a b =
       Metric.CurveVariation.riemannianCurveLength g (fun t => Ψ (γ t)) a b := by
   unfold Metric.CurveVariation.riemannianCurveLength
   refine congrArg sSup (congrArg Set.range (funext fun p => ?_))
@@ -67,11 +67,11 @@ private theorem loopLength_pullbackMetricCross
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A]
     [T2Space A] [CompactSpace A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (γ : ContinuousFreeLoop A)
-    (hlip : IsLipschitzLoop (Diffeomorph.pullbackMetricCross g Ψ) γ)
+    (hlip : IsLipschitzLoop (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) γ)
     (hlip' : IsLipschitzLoop g ((⟨Ψ, Ψ.continuous⟩ : C(A, Q)).comp γ)) :
-    loopLength (Diffeomorph.pullbackMetricCross g Ψ) γ =
+    loopLength (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) γ =
       loopLength g ((⟨Ψ, Ψ.continuous⟩ : C(A, Q)).comp γ) := by
-  have h₁ := loopLength_eq_riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ hlip
+  have h₁ := loopLength_eq_riemannianCurveLength (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) γ hlip
   have h₂ := loopLength_eq_riemannianCurveLength g ((⟨Ψ, Ψ.continuous⟩ : C(A, Q)).comp γ) hlip'
   rw [riemannianCurveLength_pullbackMetricCross g Ψ (loopLift γ) 0 1] at h₁
   exact ENNReal.ofReal_eq_ofReal_iff (loopLength_nonneg _ _) (loopLength_nonneg _ _) |>.mp
@@ -83,7 +83,7 @@ private theorem diskArea_pullbackDiffeo
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (u : Disk → A) :
-    diskArea (Diffeomorph.pullbackMetricCross g Ψ) u = diskArea g (fun z => Ψ (u z)) := by
+    diskArea (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ) u = diskArea g (fun z => Ψ (u z)) := by
   rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea,
     riemannianDiskArea_pullbackMetricCross]
 
@@ -97,8 +97,8 @@ private theorem short_loop_disk_bridge
       ∀ (γ : ContinuousFreeLoop Q), IsLipschitzLoop g γ → loopLength g γ < σ →
         ∃ u : DiskCompetitor g γ, diskArea g u.1.map ≤ K * loopLength g γ ^ 2 := by
   classical
-  let c : Topology.StandardModelCopy I Q E :=
-    Topology.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
+  let c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E :=
+    DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := Q) (e := ContinuousLinearEquiv.refl ℝ E)
   let _ : TopologicalSpace c.Q := c.topos
   let _ : ChartedSpace E c.Q := c.charted
   let _ : IsManifold 𝓘(ℝ, E) ∞ c.Q := c.mfld
@@ -108,7 +108,7 @@ private theorem short_loop_disk_bridge
   have _ : ConnectedSpace c.Q :=
     c.equiv.toHomeomorph.surjective.connectedSpace c.equiv.toHomeomorph.continuous
   let Ψ : c.Q ≃ₘ⟮𝓘(ℝ, E), I⟯ Q := c.equiv.symm
-  let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q := Diffeomorph.pullbackMetricCross g Ψ
+  let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Ψ
   obtain ⟨σ₀, K₀, hσ₀, hK₀, hfill⟩ := exists_short_loop_filling_bound g'
   refine ⟨(σ₀ : ℝ), (K₀ : ℝ), hσ₀, K₀.coe_nonneg, ?_⟩
   intro γ hlip hshort

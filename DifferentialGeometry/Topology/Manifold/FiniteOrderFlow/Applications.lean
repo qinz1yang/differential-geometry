@@ -13,7 +13,7 @@ noncomputable section
 open Set Function Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 theorem exists_isotopy_moving_point_Ck {m : ℕ} (hm : 1 ≤ m) {c : ℝ → ℝ}
     (hc : ContDiff ℝ (m + 1) c) (hc1 : ∀ t, |c t| < 1) :
@@ -72,4 +72,4 @@ theorem exists_isotopy_moving_sin_half {m : ℕ} (hm : 1 ≤ m) :
   rw [abs_div, abs_two]
   linarith [Real.abs_sin_le_one t]
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

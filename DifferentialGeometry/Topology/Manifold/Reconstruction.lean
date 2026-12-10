@@ -20,7 +20,7 @@ noncomputable section
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold.Reconstruction
 
 universe u
 
@@ -58,14 +58,14 @@ def relativeCollarUniqueness : Prop :=
             Set.EqOn Φ id Uᶜ ∧ Set.EqOn Φ.symm id Uᶜ
 
 structure OrientedBallEmbedding (U : Type u) [TopologicalSpace U]
-    [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    (o : ManifoldOrientation ThreeModel U 3) where
-  chart : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace U ∞
-  closedBall_subset_source : Metric.closedBall (0 : ThreeSpace) 2 ⊆ chart.source
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U] [IsManifold Background.ThreeModel ∞ U]
+    (o : ManifoldOrientation Background.ThreeModel U 3) where
+  chart : PartialDiffeomorph Background.ThreeModel Background.ThreeModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U ∞
+  closedBall_subset_source : Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 2 ⊆ chart.source
   preserves_orientation : ∀ x, ∀ hx : x ∈ chart.source,
     Orientation.map (Fin 3)
       (IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv
-        (PartialDiffeomorph.isLocalDiffeomorphAt ThreeModel ThreeModel ∞ chart hx)
+        (PartialDiffeomorph.isLocalDiffeomorphAt Background.ThreeModel Background.ThreeModel ∞ chart hx)
         (by simp)).toLinearEquiv
       (((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.map
         (NormedSpace.fromTangentSpace x).symm.toLinearEquiv).orientation) =
@@ -73,36 +73,36 @@ structure OrientedBallEmbedding (U : Type u) [TopologicalSpace U]
 
 def ballEmbeddingIsotopy : Prop :=
   ∀ (ι : Type u) [Fintype ι]
-    (U : Type u) [TopologicalSpace U] [ChartedSpace ThreeSpace U]
-    [IsManifold ThreeModel ∞ U] [T2Space U] [ConnectedSpace U]
-    (o : ManifoldOrientation ThreeModel U 3)
+    (U : Type u) [TopologicalSpace U] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U]
+    [IsManifold Background.ThreeModel ∞ U] [T2Space U] [ConnectedSpace U]
+    (o : ManifoldOrientation Background.ThreeModel U 3)
     (e e' : ι → OrientedBallEmbedding U o),
     (Pairwise fun i j =>
-      Disjoint ((e i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
-        ((e j).chart '' Metric.closedBall (0 : ThreeSpace) 1)) →
+      Disjoint ((e i).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)
+        ((e j).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)) →
     (Pairwise fun i j =>
-      Disjoint ((e' i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
-        ((e' j).chart '' Metric.closedBall (0 : ThreeSpace) 1)) →
-    ∃ H : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞,
-      H 0 = Diffeomorph.refl ThreeModel U ∞ ∧
-      ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+      Disjoint ((e' i).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)
+        ((e' j).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)) →
+    ∃ H : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞,
+      H 0 = Diffeomorph.refl Background.ThreeModel U ∞ ∧
+      ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
         (fun q : ℝ × U => H q.1 q.2) ∧
-      ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+      ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
         (fun q : ℝ × U => (H q.1).symm q.2) ∧
       ∃ K : Set U, IsCompact K ∧
         (∀ t, Set.EqOn (H t) (id : U → U) Kᶜ) ∧
         (∀ t, Set.EqOn (H t).symm (id : U → U) Kᶜ) ∧
-        ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ i : ι, ∀ x : ThreeSpace,
+        ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ i : ι, ∀ x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace,
           x ∈ Metric.closedBall 0 r → H 1 ((e i).chart x) = (e' i).chart x
 
 def sphereDiffeomorphismIsotopyConnected : Prop :=
-  ∀ f : Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2,
+  ∀ f : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
     f.preservesOrientation (sphereOrientation 2 (by norm_num))
       (sphereOrientation 2 (by norm_num)) →
-    ∃ A : C(Set.Icc (0 : ℝ) 1 × Sphere 2, Sphere 2),
+    ∃ A : C(Set.Icc (0 : ℝ) 1 × DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
       (∀ y, A (⟨0, by constructor <;> norm_num⟩, y) = f y) ∧
       (∀ y, A (⟨1, by constructor <;> norm_num⟩, y) = y) ∧
-      ∀ t, ∃ e : Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2, ∀ y, e y = A (t, y)
+      ∀ t, ∃ e : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∀ y, e y = A (t, y)
 
 def seifertVanKampenPushout : Prop :=
   ∀ {X : Type u} [TopologicalSpace X] (U V : Set X),
@@ -111,36 +111,36 @@ def seifertVanKampenPushout : Prop :=
 
 def ballEmbeddingAmbientIsotopy : Prop :=
   ∀ (ι : Type u) [Fintype ι]
-    (U : Type u) [TopologicalSpace U] [ChartedSpace ThreeSpace U]
-    [IsManifold ThreeModel ∞ U] [ConnectedSpace U]
-    (o : ManifoldOrientation ThreeModel U 3)
+    (U : Type u) [TopologicalSpace U] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U]
+    [IsManifold Background.ThreeModel ∞ U] [ConnectedSpace U]
+    (o : ManifoldOrientation Background.ThreeModel U 3)
     (e e' : ι → OrientedBallEmbedding U o),
     (Pairwise fun i j =>
-      Disjoint ((e i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
-        ((e j).chart '' Metric.closedBall (0 : ThreeSpace) 1)) →
+      Disjoint ((e i).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)
+        ((e j).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)) →
     (Pairwise fun i j =>
-      Disjoint ((e' i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
-        ((e' j).chart '' Metric.closedBall (0 : ThreeSpace) 1)) →
-    ∃ H : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞,
-      H 0 = Diffeomorph.refl ThreeModel U ∞ ∧
-      ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+      Disjoint ((e' i).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)
+        ((e' j).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)) →
+    ∃ H : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞,
+      H 0 = Diffeomorph.refl Background.ThreeModel U ∞ ∧
+      ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
         (fun q : ℝ × U => H q.1 q.2) ∧
-      ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
+      ContMDiff (𝓘(ℝ, ℝ).prod Background.ThreeModel) Background.ThreeModel ∞
         (fun q : ℝ × U => (H q.1).symm q.2) ∧
       (∀ t, (H t).preservesOrientation o o) ∧
       ∃ K : Set U, IsCompact K ∧
         (∀ t, Set.EqOn (H t) (id : U → U) Kᶜ) ∧
         (∀ t, Set.EqOn (H t).symm (id : U → U) Kᶜ) ∧
-        ∀ i : ι, ∀ x : ThreeSpace,
-          x ∈ Metric.closedBall (0 : ThreeSpace) 2 → H 1 ((e i).chart x) = (e' i).chart x
+        ∀ i : ι, ∀ x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace,
+          x ∈ Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 2 → H 1 ((e i).chart x) = (e' i).chart x
 
 def ballEmbeddingAmbientDiffeomorphism : Prop :=
-  ∀ (U : Type u) [TopologicalSpace U] [ChartedSpace ThreeSpace U]
-    [IsManifold ThreeModel ∞ U] [ConnectedSpace U]
-    (o : ManifoldOrientation ThreeModel U 3) (e e' : OrientedBallEmbedding U o),
-    ∃ Φ : Diffeomorph ThreeModel ThreeModel U U ∞,
+  ∀ (U : Type u) [TopologicalSpace U] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace U]
+    [IsManifold Background.ThreeModel ∞ U] [ConnectedSpace U]
+    (o : ManifoldOrientation Background.ThreeModel U 3) (e e' : OrientedBallEmbedding U o),
+    ∃ Φ : Diffeomorph Background.ThreeModel Background.ThreeModel U U ∞,
       Φ.preservesOrientation o o ∧
-      ∀ x : ThreeSpace, x ∈ Metric.closedBall (0 : ThreeSpace) 2 →
+      ∀ x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, x ∈ Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 2 →
         Φ (e.chart x) = e'.chart x
 
 theorem ballEmbeddingIsotopy_of_ambientIsotopy
@@ -154,15 +154,15 @@ theorem ballEmbeddingAmbientDiffeomorphism_of_ambientIsotopy
     (h : ballEmbeddingAmbientIsotopy.{u}) : ballEmbeddingAmbientDiffeomorphism.{u} := by
   intro U _ _ _ _ o e e'
   have hd : Pairwise fun i j : PUnit =>
-      Disjoint (((fun _ : PUnit => e) i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
-        (((fun _ : PUnit => e) j).chart '' Metric.closedBall (0 : ThreeSpace) 1) :=
+      Disjoint (((fun _ : PUnit => e) i).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)
+        (((fun _ : PUnit => e) j).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1) :=
     fun i j hij => (hij (Subsingleton.elim i j)).elim
   have hd' : Pairwise fun i j : PUnit =>
-      Disjoint (((fun _ : PUnit => e') i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
-        (((fun _ : PUnit => e') j).chart '' Metric.closedBall (0 : ThreeSpace) 1) :=
+      Disjoint (((fun _ : PUnit => e') i).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1)
+        (((fun _ : PUnit => e') j).chart '' Metric.closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1) :=
     fun i j hij => (hij (Subsingleton.elim i j)).elim
   obtain ⟨H, -, -, -, hpres, -, -, -, -, hball⟩ :=
     h PUnit U o (fun _ : PUnit => e) (fun _ : PUnit => e') hd hd'
   exact ⟨H 1, hpres 1, fun x hx => hball PUnit.unit x hx⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold.Reconstruction

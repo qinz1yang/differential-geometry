@@ -11,7 +11,7 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
 open Filter _root_.Topology
 open scoped ContDiff
@@ -44,7 +44,7 @@ theorem isom_bounds_on_of_eventually_bounded
       ‖iteratedFDeriv Real i (B k) x‖ ≤ CB i)
     (hDC : ∀ i, ∀ᶠ k in atTop, ∀ y ∈ V,
       ‖iteratedFDeriv Real i (C k) y‖ ≤ CC i) :
-    iteratedFDerivBoundsOnCompactsWithin U Phi := by
+    Analysis.Calculus.MapConvergence.iteratedFDerivBoundsOnCompactsWithin U Phi := by
   intro r K hK hKU
   rcases r with _ | r
   · obtain ⟨Z, hZ⟩ := hVnorm
@@ -81,7 +81,7 @@ theorem isom_bounds_on_of_eventually_bounded
     obtain ⟨Mtail, hMtail⟩ : ∃ Mt : Real, ∀ k, n ≤ k → ∀ x ∈ K,
         ‖iteratedFDeriv Real (Nat.succ r) (Phi k) x‖ ≤ Mt :=
       ⟨_, fun k hk x hx =>
-        isom_deriv_on (B k) (C k) (Phi k) U V hU hV (hBsm k) (hCsm k) (hPhi k)
+        BoundedGeometry.NormalCoordinates.isom_deriv_on (B k) (C k) (Phi k) U V hU hV (hBsm k) (hCsm k) (hPhi k)
           (hmap k) (hiso k) (hCsymm k) (hBequiv k) (hCequiv k)
           (Nat.succ_le_succ (Nat.zero_le r)) (D := D)
           (fun i _ hir y hy =>
@@ -111,7 +111,7 @@ theorem isom_bounds_on_of_eventually_bounded
         ((Finset.le_max' S (Mₖ k) hm).trans (le_max_right _ _))
     · exact (hMtail k (Nat.le_of_succ_le hk) x hx).trans (le_max_left _ _)
 
-end DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
 end
 
@@ -119,11 +119,11 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 open Filter _root_.Topology
 open scoped ContDiff _root_.Manifold
-open CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 universe u uE uH
 
@@ -159,7 +159,7 @@ theorem transition_bounds_on_of_eventually_bounded
     refine ⟨(d 0).radius, ?_⟩
     intro z hz
     simpa only [dist_zero_right] using (Metric.mem_ball.mp ((hVrad 0) hz)).le
-  apply MetricIsometry.isom_bounds_on_of_eventually_bounded
+  apply Compactness.CheegerGromov.NormalCoordinates.Transition.isom_bounds_on_of_eventually_bounded
     (fun k => (c k).metric (g k)) (fun k => (d k).metric (g k))
     (fun k => (c k).transition (d k)) U V hU hV hVnorm
   · intro k
@@ -232,7 +232,7 @@ theorem exists_transition_limit_subsequence_of_eventually_bounded
   · exact fun k z hz => (c k).transition_cancel (d k) (hovl k) hz
   · exact fun k z hz => (d k).transition_cancel (c k) (hovlrev k) hz
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -240,11 +240,11 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 open Filter _root_.Topology
 open scoped ContDiff _root_.Manifold
-open CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 universe u uE uH
 
@@ -317,7 +317,7 @@ theorem exists_finite_transition_limit_subsequence_of_eventually_bounded
   · exact fun i k z hz => (c i k).transition_cancel (d i k) (hovl i k) hz
   · exact fun i k z hz => (d i k).transition_cancel (c i k) (hovlrev i k) hz
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -330,7 +330,7 @@ noncomputable section
 open Bundle Filter
 open scoped Bundle Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential
 
 universe u uE uH
 
@@ -344,15 +344,15 @@ variable {M : Nat → Type u}
   [∀ k, IsManifold I ∞ (M k)] [∀ k, T2Space (M k)]
   [∀ k, SigmaCompactSpace (M k)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [∀ k, PseudoEMetricSpace (M k)]
   [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
 
-theorem IntrinsicBallChart.exists_finite_transition_limit_subsequence
+theorem Intrinsic.Framed.IntrinsicBallChart.exists_finite_transition_limit_subsequence
     {ι : Type*} [Finite ι]
     (g : ∀ k, SmoothRiemannianMetric I (M k))
     (hEnorm : ∀ k (x : M k) (v : TangentSpace I x),
@@ -379,14 +379,14 @@ theorem IntrinsicBallChart.exists_finite_transition_limit_subsequence
       ∃ Jinf Jbarinf : {a : ι × ι // near a.1 a.2 = true} → E → E,
         ∀ a, ContDiffOn Real (⊤ : ℕ∞) (Jinf a) (Metric.ball (0 : E) (ρ / 2)) ∧
           ContDiffOn Real (⊤ : ℕ∞) (Jbarinf a) (Metric.ball (0 : E) (ρ / 2)) ∧
-          CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+          Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
             (Metric.ball (0 : E) (ρ / 2))
             (fun k =>
               ((c a.1.1 (phi k)).toNormalBallChart
                 (g (phi k)) (hEnorm (phi k)) (x a.1.1 (phi k)) hρ).transition
               ((c a.1.2 (phi k)).toNormalBallChart
                 (g (phi k)) (hEnorm (phi k)) (x a.1.2 (phi k)) hρ)) (Jinf a) ∧
-          CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+          Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
             (Metric.ball (0 : E) (ρ / 2))
             (fun k =>
               ((c a.1.2 (phi k)).toNormalBallChart
@@ -407,7 +407,7 @@ theorem IntrinsicBallChart.exists_finite_transition_limit_subsequence
       (near i j = true → edist (x i (τ k)) (x j (τ k)) < ENNReal.ofReal (ρ / 4)) ∧
       (near i j = false → ENNReal.ofReal (ρ / 4) ≤ edist (x i (τ k)) (x j (τ k))) :=
     fun k => hN (N + k) (Nat.le_add_right N k)
-  let nc : ∀ i k, NormalBallChart (I := I) (x i (τ k)) := fun i k =>
+  let nc : ∀ i k, NormalBall.NormalBallChart (I := I) (x i (τ k)) := fun i k =>
     (c i (τ k)).toNormalBallChart (g (τ k)) (hEnorm (τ k)) (x i (τ k)) hρ
   let P := {a : ι × ι // near a.1 a.2 = true}
   have hhalf : ρ / 2 ≤ ρ := by linarith
@@ -463,7 +463,7 @@ theorem IntrinsicBallChart.exists_finite_transition_limit_subsequence
     filter_upwards [hτ.tendsto_atTop.eventually (hjets i p)] with k hk
     exact fun z hz => hk z (_root_.Metric.ball_subset_ball hbuffer hz)
   obtain ⟨psi, Jinf, Jbarinf, hpsi, hlim⟩ :=
-    NormalBallChart.exists_finite_transition_limit_subsequence_of_eventually_bounded
+    NormalBall.NormalBallChart.exists_finite_transition_limit_subsequence_of_eventually_bounded
       (fun k => g (τ k)) (fun a : P => fun k => x a.1.1 (τ k))
       (fun a : P => fun k => x a.1.2 (τ k))
       (fun a : P => nc a.1.1) (fun a : P => nc a.1.2)
@@ -490,7 +490,7 @@ theorem IntrinsicBallChart.exists_finite_transition_limit_subsequence
   apply ENNReal.ofReal_le_ofReal
   linarith
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential
 
 end
 

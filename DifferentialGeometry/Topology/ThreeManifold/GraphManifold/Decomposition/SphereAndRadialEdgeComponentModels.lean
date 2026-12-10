@@ -33,7 +33,7 @@ theorem sphereEdgeBundle_models : Nonempty (EdgeComponentModels sphereEdgeBundle
   sphereEdgeBundle.exists_edgeComponentModels
 
 theorem radialEdgeBundle_models :
-    Nonempty (EdgeComponentModels RadialBand.radialEdgeBundle) :=
-  RadialBand.radialEdgeBundle.exists_edgeComponentModels
+    Nonempty (EdgeComponentModels Models.RadialEdgeBundle.radialEdgeBundle) :=
+  Models.RadialEdgeBundle.radialEdgeBundle.exists_edgeComponentModels
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

@@ -27,7 +27,7 @@ def regularLoopFamilyClassInclusion (e : M → F)
   letI : TopologicalSpace (regularContractibleLoop E M) := regularContractibleLoopTopology e he
   let inc : C(regularContractibleLoop E M, contractibleLoop M) :=
     ⟨regularContractibleLoopInclusion, continuous_regularContractibleLoopInclusion e he hemb⟩
-  ZerothHomotopy.lift (fun Γ => LoopFamily.classOf (inc.comp Γ))
+  ZerothHomotopy.lift (fun Γ => DifferentialGeometry.Topology.LoopSpace.classOf (inc.comp Γ))
     (fun {_ _} p => ZerothHomotopy.sound (p.map (continuous_postcomp inc)))
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -51,19 +51,19 @@ theorem regularLoopFamilyClassInclusion_bijective
       induction ζ using ZerothHomotopy.rec with
       | mk Δ =>
         intro h
-        change LoopFamily.classOf (inc.comp Γ) = LoopFamily.classOf (inc.comp Δ) at h
-        have hc := (LoopFamily.classOf_eq_iff _ _).mp h
+        change DifferentialGeometry.Topology.LoopSpace.classOf (inc.comp Γ) = DifferentialGeometry.Topology.LoopSpace.classOf (inc.comp Δ) at h
+        have hc := (DifferentialGeometry.Topology.LoopSpace.classOf_eq_iff _ _).mp h
         have hr := regular_contractible_homotopicRel_of_continuous g e he hemb hi Γ Δ ∅
           (fun k hk => False.elim (Set.notMem_empty k hk))
           (ContinuousMap.homotopicRel_empty.mpr hc)
         exact Quotient.sound ((DifferentialGeometry.Topology.homotopic_iff_joined Γ Δ).mp
           (ContinuousMap.homotopicRel_empty.mp hr))
   · intro ξ
-    obtain ⟨Γ, hΓ⟩ := LoopFamily.exists_representative ξ
+    obtain ⟨Γ, hΓ⟩ := DifferentialGeometry.Topology.LoopSpace.exists_representative ξ
     obtain ⟨S, H, _, _⟩ := exists_regular_contractible_representative g e he hemb Γ
     refine ⟨ZerothHomotopy.mk S, ?_⟩
-    change LoopFamily.classOf (inc.comp S) = ξ
+    change DifferentialGeometry.Topology.LoopSpace.classOf (inc.comp S) = ξ
     rw [← hΓ]
-    exact (LoopFamily.classOf_eq_iff _ _).mpr ⟨H.symm⟩
+    exact (DifferentialGeometry.Topology.LoopSpace.classOf_eq_iff _ _).mpr ⟨H.symm⟩
 
 end DifferentialGeometry.Topology

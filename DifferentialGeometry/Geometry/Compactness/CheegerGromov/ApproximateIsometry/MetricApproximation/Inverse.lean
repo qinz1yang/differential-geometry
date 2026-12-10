@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation
 
 universe u
 
@@ -36,25 +36,25 @@ theorem exists_inverse_map_metric_approximation_of_pullback_bound
     {p : ℕ} {δ eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1)
     (hδ : 0 ≤ δ)
     (hδdim : (Module.finrank ℝ E : ℝ) * δ ≤ 1 / 2)
-    (hδbudget : metricReferenceChangeFactor (E := E) p * δ ≤ eps)
+    (hδbudget : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.metricReferenceChangeFactor (E := E) p * δ ≤ eps)
     (hclose : ∀ z ∈ u, ∀ a ≤ p,
-      metricDerivNorm a G (g.restrictOpen U) (g.restrictOpen U) z ≤ δ)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a G (g.restrictOpen U) (g.restrictOpen U) z ≤ δ)
     {K K' : Set N} (hK' : IsCompact K') (hKK' : K ⊆ interior K')
     (htarget : K' ⊆ Φ.target) (hcapture : K ⊆ (fun z : U => Φ z) '' u) :
     Nonempty (MapMetricApproximationOn K eps p (Φ.symm : N → M) h g) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hδ1 : δ ≤ 1 := by
     have hfour := mul_le_mul_of_nonneg_right
-      (four_le_metric_reference_change_factor (E := E) p) hδ
+      (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.four_le_metric_reference_change_factor (E := E) p) hδ
     linarith
   have hbound : ∀ a ≤ p, ∀ z ∈ u,
-      metricDerivNorm a (g.restrictOpen U) G G z ≤ eps := by
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (g.restrictOpen U) G G z ≤ eps := by
     intro a ha z hz
-    exact metric_deriv_norm_reference_change_le hu (g.restrictOpen U) G
+    exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.metric_deriv_norm_reference_change_le hu (g.restrictOpen U) G
       (g.restrictOpen U) p hδ hδ1 hδdim hδbudget
-      (fun y _hy q _hq => by simpa only [metricDerivNorm_self] using hδ)
+      (fun y _hy q _hq => by simpa only [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNorm_self] using hδ)
       hclose z hz a ha
-  let Ψ := DifferentialGeometry.PartialDiffeomorph.refl (I := I) M
+  let Ψ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := I) M
   have hid : ∀ (z : U) (v w : TangentSpace I z),
       (g.restrictOpen U).inner z v w = g.inner
         ((Ψ : M → M) z)
@@ -87,16 +87,16 @@ theorem exists_inverse_map_metric_approximation_tolerance
           (mfderiv I I (Φ : M → N) (z : M) w)) →
       ∀ (u : Set U), IsOpen u →
       (∀ z ∈ u, ∀ a ≤ p,
-        metricDerivNorm a G (g.restrictOpen U) (g.restrictOpen U) z ≤ δ) →
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a G (g.restrictOpen U) (g.restrictOpen U) z ≤ δ) →
       ∀ K K' : Set N, IsCompact K' → K ⊆ interior K' →
         K' ⊆ Φ.target → K ⊆ (fun z : U => Φ z) '' u →
         Nonempty (MapMetricApproximationOn K eps p (Φ.symm : N → M) h g) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨δ, hδ, _hδ1, hδdim, hδbudget⟩ :=
-    exists_metric_reference_change_delta (E := E) p heps
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.exists_metric_reference_change_delta (E := E) p heps
   refine ⟨δ, hδ, ?_⟩
   intro Φ U hσ hU g h G hG u hu hclose K K' hK' hKK' htarget hcapture
   exact exists_inverse_map_metric_approximation_of_pullback_bound Φ U hU g h G hG hu
     heps heps1 hδ.le hδdim hδbudget hclose hK' hKK' htarget hcapture
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation

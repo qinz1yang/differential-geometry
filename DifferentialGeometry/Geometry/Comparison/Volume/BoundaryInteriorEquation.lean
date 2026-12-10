@@ -10,10 +10,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -43,7 +43,7 @@ theorem boundaryInteriorAtlas_geodesicEquation_iff (g : SmoothRiemannianMetric I
       (γ := γ) (t := t) (γ t).property).mpr hgeo
     have hmapped : HasGeodesicEquationAt (g.restrictOpen U)
         (fun s => Φ.symm (γ s)) t := hold
-    exact geoEq_of_mapCrossAt (g.restrictOpen U) Φ.symm γ t hγ hmapped
+    exact Geodesic.Naturality.geoEq_of_mapCrossAt (g.restrictOpen U) Φ.symm γ t hγ hmapped
 
 theorem boundaryInteriorAtlas_flow_matches (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
@@ -344,4 +344,4 @@ theorem boundary_original_launch_continuation (g : SmoothRiemannianMetric I M) :
         exact hηinterior t hflow
       exact ⟨hsmooth, hequation, hinterior⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

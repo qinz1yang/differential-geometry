@@ -10,7 +10,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 universe u uE uH
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 open Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -21,13 +21,13 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem PointedRiemannianConvergenceMaps.isCompact_closed_ball_of_target_coverage
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem isCompact_closed_ball_of_target_coverage
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ)
-    (P : ∀ k, ProperMetricOn (X.obj (σ k))) {rho : ℝ}
+    (P : ∀ k, CheegerGromov.Pointed.Metric.ProperMetricOn (X.obj (σ k))) {rho : ℝ}
     (hcover : ∀ S : ℝ, 0 < S → S < rho → ∀ᶠ k in atTop,
       riemannianClosedBallOf (X.obj (σ k)).metric (X.obj (σ k)).basepoint S ⊆ Φ.target k)
     (hupper : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop,
@@ -58,7 +58,7 @@ theorem PointedRiemannianConvergenceMaps.isCompact_closed_ball_of_target_coverag
   let : TopologicalSpace.MetrizableSpace L.M := Manifold.metrizableSpace I L.M
   let : TopologicalSpace.MetrizableSpace (X.obj (σ k)).M :=
     Manifold.metrizableSpace I (X.obj (σ k)).M
-  apply PartialDiffeomorph.isCompact_riemannianClosedBallOf_of_metric_upper
+  apply DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.isCompact_riemannianClosedBallOf_of_metric_upper
     L.metric (X.obj (σ k)).metric (Φ.partialDiffeomorph k) (Φ.base_mem k)
     hR (by linarith : 0 < C) hCR
   · rw [Φ.basepoint_map k]
@@ -67,4 +67,4 @@ theorem PointedRiemannianConvergenceMaps.isCompact_closed_ball_of_target_coverag
   · intro x hx v
     simpa only [add_sub_cancel] using hkupper x hx v
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps

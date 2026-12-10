@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaw
 
 set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 universe u
@@ -57,10 +57,10 @@ end DifferentialGeometry.Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def GraphPrimeStructure : Prop :=
-  ∀ (M : ConnectedClosedOrientedManifold.{u} 3), RawGraphPresentation (NoCuts.carrier M) →
+  ∀ (M : ConnectedClosedOrientedManifold.{u} 3), Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M) →
     ∃ L : List (ConnectedClosedOrientedManifold.{u} 3),
       (∀ Q ∈ L, DifferentialGeometry.Topology.ThreeManifold.IsPrime Q ∧
-        Nonempty (RawGraphPresentation (NoCuts.carrier Q))) ∧
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q))) ∧
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
         (finiteConnectedSum L).toClosedOrientedManifold M.toClosedOrientedManifold)
 

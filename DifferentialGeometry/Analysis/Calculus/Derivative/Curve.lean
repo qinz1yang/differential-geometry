@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.TimeInterval
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
@@ -471,7 +471,7 @@ theorem fderiv_extChartAt_comp_eq
       trivToE (I := I) x₀ (γ s₀)
         (mfderiv 𝓘(ℝ, ℝ) I γ s₀ (1 : ℝ)) := by
   have hcoord :=
-    DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       (I := I) (M := M) hγ x₀ hsrc
   simpa only [Function.comp_def] using hcoord.symm
 

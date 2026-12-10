@@ -7,7 +7,6 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 
 noncomputable section
@@ -28,7 +27,7 @@ variable {u : Set M}
 
 section RicciCoordVariation
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 
 variable [DecidableEq (CoordinateIdx (𝕜 := Real) E)]
 
@@ -122,7 +121,7 @@ private def covDGamma
     (∑ a : ι, Gamma dir j a * A i a k)
 
 def gammaCoordDerivAt
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (timeSet : Set Real) (base : Real) (x0 : M)
     (gammaDot :
       M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
@@ -130,14 +129,14 @@ def gammaCoordDerivAt
   ∀ i j k : CoordinateIdx (𝕜 := Real) E,
     HasDerivWithinAt
       (fun s : Real =>
-        DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection s) x0 i j
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection s) x0 i j
           k)
       (gammaDot x0 k i j)
       timeSet
       base
 
 def gammaMixedCoordAt
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (timeSet : Set Real) (base : Real) (x0 : M)
     (gammaDot :
       M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
@@ -145,7 +144,7 @@ def gammaMixedCoordAt
   ∀ dir i j k : CoordinateIdx (𝕜 := Real) E,
     HasDerivWithinAt
       (fun s : Real =>
-        DifferentialGeometry.Geometry.Curvature.christoffelCoordDerivAt (I := I) (G.connection s)
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordDerivAt (I := I) (G.connection s)
           x0 dir i j k)
       (mvfderiv (I := I) (fun y : M => gammaDot y k i j) x0
         (coordinateFrameAt (I := I) x0 dir x0))
@@ -162,13 +161,13 @@ def gammaCovCoordAt
   mvfderiv (I := I) (fun y : M => gammaDot y k i j) x0
       (coordinateFrameAt (I := I) x0 dir x0) +
     (∑ a : CoordinateIdx (𝕜 := Real) E,
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 dir a k *
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 dir a k *
         gammaDot x0 a i j) -
     (∑ a : CoordinateIdx (𝕜 := Real) E,
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 dir i a *
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 dir i a *
         gammaDot x0 k a j) -
     (∑ a : CoordinateIdx (𝕜 := Real) E,
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 dir j a *
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 dir j a *
         gammaDot x0 k i a)
 
 def gammaTraceCovAt
@@ -196,8 +195,8 @@ private theorem christoffelCoordAt_symm_of_lc
     (g : SmoothRiemannianMetric I M)
     (hLC : IsLeviCivita (I := I) cov g)
     (x0 : M) (i j k : CoordinateIdx (𝕜 := Real) E) :
-    DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 i j k =
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 j i k := by
+    DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 i j k =
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 j i k := by
   have htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree (I := I) cov := hLC.2
   have hzero :
       (coordinateFrameAt_isLocalFrame_one (I := I) x0).coeff k x0
@@ -210,12 +209,12 @@ private theorem christoffelCoordAt_symm_of_lc
     DifferentialGeometry.Geometry.Connection.coordinate_torsion_coeff_eq_christoffel_skew
     (I := I) cov x0 i j k
   rw [hzero] at hskew
-  simpa [DifferentialGeometry.Geometry.Curvature.christoffelCoordAt] using sub_eq_zero.mp
+  simpa [DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt] using sub_eq_zero.mp
     hskew.symm
 
 omit [SigmaCompactSpace M] [T2Space M] [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 private theorem curvVarCoord
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (timeSet : Set Real) (base : Real) (x0 : M)
@@ -227,7 +226,7 @@ private theorem curvVarCoord
     (i k j m : CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real =>
-        DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I) (G.connection s)
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I) (G.connection s)
           x0 i k j m)
       (gammaCovCoordAt (I := I) (G.connection base) gammaDot x0 i m k j -
         gammaCovCoordAt (I := I) (G.connection base) gammaDot x0 k m i j)
@@ -240,7 +239,7 @@ private theorem curvVarCoord
       ∀ a b c : CoordinateIdx (𝕜 := Real) E,
         HasDerivWithinAt
           (fun s : Real =>
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection s)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection s)
               x0 a b c)
           (gammaDot x0 c a b) timeSet base := by
     intro a b c
@@ -249,15 +248,15 @@ private theorem curvVarCoord
       HasDerivWithinAt
         (fun s : Real =>
           ∑ a : CoordinateIdx (𝕜 := Real) E,
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection s)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection s)
               x0 k j a *
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection s)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection s)
               x0 i a m)
         (∑ a : CoordinateIdx (𝕜 := Real) E,
           (gammaDot x0 a k j *
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection base)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection base)
               x0 i a m +
-          DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection base)
+          DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection base)
               x0 k j a *
             gammaDot x0 m i a))
         timeSet
@@ -269,15 +268,15 @@ private theorem curvVarCoord
       HasDerivWithinAt
         (fun s : Real =>
           ∑ a : CoordinateIdx (𝕜 := Real) E,
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection s)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection s)
               x0 i j a *
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection s)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection s)
               x0 k a m)
         (∑ a : CoordinateIdx (𝕜 := Real) E,
           (gammaDot x0 a i j *
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection base)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection base)
               x0 k a m +
-          DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection base)
+          DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection base)
               x0 i j a *
             gammaDot x0 m k a))
         timeSet
@@ -288,7 +287,7 @@ private theorem curvVarCoord
   have hraw :
       HasDerivWithinAt
         (fun s : Real =>
-          DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I) (G.connection s)
+          DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I) (G.connection s)
             x0 i k j m)
         ((mvfderiv (I := I) (fun y : M => gammaDot y m k j) x0
             (coordinateFrameAt (I := I) x0 i x0) -
@@ -296,16 +295,16 @@ private theorem curvVarCoord
             (coordinateFrameAt (I := I) x0 k x0)) +
           (∑ a : CoordinateIdx (𝕜 := Real) E,
             (gammaDot x0 a k j *
-              DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
+              DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I)
                 (G.connection base) x0 i a m +
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I)
                 (G.connection base) x0 k j a *
               gammaDot x0 m i a)) -
           (∑ a : CoordinateIdx (𝕜 := Real) E,
             (gammaDot x0 a i j *
-              DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
+              DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I)
                 (G.connection base) x0 k a m +
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I)
                 (G.connection base) x0 i j a *
               gammaDot x0 m k a)))
         timeSet
@@ -313,17 +312,17 @@ private theorem curvVarCoord
     have h := (((hD_i.sub hD_k).add hprod_left).sub hprod_right)
     change HasDerivWithinAt
       (fun s : Real =>
-        DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt
           (I := I) (G.connection s) x0 i k j m)
       _ timeSet base at h
-    simpa [DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt,
+    simpa [DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt,
       sub_eq_add_neg, add_assoc, Finset.sum_add_distrib] using h
   refine hraw.congr_deriv ?_
   have hsymm :
       ∀ a b c : CoordinateIdx (𝕜 := Real) E,
-        DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection base) x0
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection base) x0
           a b c =
-          DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection base)
+          DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection base)
             x0 b a c := by
     intro a b c
     exact christoffelCoordAt_symm_of_lc (I := I) (G.connection base)
@@ -331,7 +330,7 @@ private theorem curvVarCoord
   let Gamma : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
       CoordinateIdx (𝕜 := Real) E -> Real :=
     fun a b c =>
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (G.connection base) x0 a
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) (G.connection base) x0 a
         b c
   let A : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
       CoordinateIdx (𝕜 := Real) E -> Real :=
@@ -376,7 +375,7 @@ private theorem curvVarCoord
 
 omit [SigmaCompactSpace M] [T2Space M] [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 theorem lcRicciVarCoord
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (timeSet : Set Real) (base : Real) (x0 : M)
@@ -398,7 +397,7 @@ theorem lcRicciVarCoord
       HasDerivWithinAt
         (fun s : Real =>
           ∑ k : CoordinateIdx (𝕜 := Real) E,
-            DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
+            DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt (I := I)
               (G.connection s) x0 k i j k)
         (∑ k : CoordinateIdx (𝕜 := Real) E,
           (gammaCovCoordAt (I := I) (G.connection base) gammaDot x0 k k i j -
@@ -447,7 +446,7 @@ theorem traceExtSum
   let t : Finset (CoordinateIdx (𝕜 := Real) E) := Finset.univ
   let F : CoordinateIdx (𝕜 := Real) E -> M -> Real :=
     fun p y => gammaDot y p p j
-  have hsum := DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
+  have hsum := DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.mvfderiv_finset_sum_real
     (I := I) (t := t) (f := F)
     (x := x0) (v := coordinateFrameAt (I := I) x0 i x0)
     (by
@@ -509,10 +508,10 @@ theorem metricTraceCov_eq_deriv
         metricCovDerivDt x0 j p l =
           metricDotDeriv p l -
             (∑ a : CoordinateIdx (𝕜 := Real) E,
-              DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 j p a *
+              DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 j p a *
                 metricDot x0 a l) -
             (∑ a : CoordinateIdx (𝕜 := Real) E,
-              DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 j l a *
+              DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 j l a *
                 metricDot x0 p a))
     (hinv_contract :
       (∑ p : CoordinateIdx (𝕜 := Real) E,
@@ -522,10 +521,10 @@ theorem metricTraceCov_eq_deriv
           ∑ l : CoordinateIdx (𝕜 := Real) E,
             gInv x0 p l *
               ((∑ a : CoordinateIdx (𝕜 := Real) E,
-                DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 j p a *
+                DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 j p a *
                   metricDot x0 a l) +
                (∑ a : CoordinateIdx (𝕜 := Real) E,
-                DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 j l a *
+                DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 j l a *
                   metricDot x0 p a))) :
     metricTraceCovAt gInv metricCovDerivDt x0 j =
       scalarCoordDerivAt (I := I) metricTrace x0 j := by
@@ -534,10 +533,10 @@ theorem metricTraceCov_eq_deriv
       CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
     fun p l =>
       (∑ a : CoordinateIdx (𝕜 := Real) E,
-        DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 j p a *
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 j p a *
           metricDot x0 a l) +
       (∑ a : CoordinateIdx (𝕜 := Real) E,
-        DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 j l a *
+        DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCoordAt (I := I) cov x0 j l a *
           metricDot x0 p a)
   calc
     metricTraceCovAt gInv metricCovDerivDt x0 j =
@@ -600,7 +599,7 @@ theorem traceDerivAt
             x (frame d x) *
           metricDot x p l) := by
   classical
-  have hcongr := deriv_congr_nhds
+  have hcongr := MetricCompatibility.deriv_congr_nhds
     (I := I) (x := x) (frame d x) htrace
   rw [hcongr]
   have hmdiffInner : ∀ p : Idx,
@@ -633,7 +632,7 @@ theorem traceDerivAt
           mvfderiv (I := I)
             (fun y : M => ∑ l : Idx, gInv y p l * metricDot y p l)
             x (frame d x) := by
-    have hsum := DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
+    have hsum := DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.mvfderiv_finset_sum_real
       (I := I) (t := (Finset.univ : Finset Idx))
       (f := fun p y => ∑ l : Idx, gInv y p l * metricDot y p l)
       (x := x) (v := frame d x)
@@ -660,7 +659,7 @@ theorem traceDerivAt
           mvfderiv (I := I)
             (fun y : M => gInv y p l * metricDot y p l)
             x (frame d x) := by
-    have hsum := DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
+    have hsum := DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.mvfderiv_finset_sum_real
       (I := I) (t := (Finset.univ : Finset Idx))
       (f := fun l y => gInv y p l * metricDot y p l)
       (x := x) (v := frame d x)
@@ -805,7 +804,7 @@ theorem gInvTraceCancel
     (hframe : IsLocalFrameOn I E 1 frame u)
     (x : M) (d : Idx)
     (hzero : ∀ p l : Idx,
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricCovDerivForMetricCompInFrame
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricCovDerivForMetricCompInFrame
         (I := I) gInv cov frame hframe x d p l = 0) :
     (∑ p : Idx, ∑ l : Idx,
       mvfderiv (I := I) (fun y : M => gInv y p l) x (frame d x) *
@@ -813,11 +812,11 @@ theorem gInvTraceCancel
       -∑ p : Idx, ∑ l : Idx,
         gInv x p l *
           ((∑ a : Idx,
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame cov frame hframe x d p
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame cov frame hframe x d p
               a *
               metricDot x a l) +
            (∑ a : Idx,
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame cov frame hframe x d l
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame cov frame hframe x d l
               a *
               metricDot x p a)) := by
   classical
@@ -826,14 +825,14 @@ theorem gInvTraceCancel
   let G : Idx -> Idx -> Real := fun p l => gInv x p l
   let V : Idx -> Idx -> Real := fun p l => metricDot x p l
   let Γ : Idx -> Idx -> Real := fun a c =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame cov frame hframe x d a c
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame cov frame hframe x d a c
   have hDU : ∀ p l : Idx,
       DU p l =
         -((∑ a : Idx, Γ a p * G a l) +
           (∑ a : Idx, Γ a l * G p a)) := by
     intro p l
     have hz := hzero p l
-    unfold DifferentialGeometry.Tensor.Coordinates.inverseMetricCovDerivForMetricCompInFrame at hz
+    unfold DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricCovDerivForMetricCompInFrame at hz
     change DU p l +
         (∑ a : Idx, Γ a p * G a l) +
         (∑ a : Idx, Γ a l * G p a) = 0 at hz
@@ -863,7 +862,7 @@ theorem traceCovEqDeriv
     (hmetricDot_mdiff : ∀ p l : Idx,
       MDifferentiableAt I 𝓘(Real, Real) (fun y : M => metricDot y p l) x)
     (hzero : ∀ p l : Idx,
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricCovDerivForMetricCompInFrame
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricCovDerivForMetricCompInFrame
         (I := I) gInv cov frame hframe x d p l = 0) :
     metricTraceCovAt gInv metricCovDerivDt x d =
       mvfderiv (I := I) metricTrace x (frame d x) := by
@@ -930,7 +929,7 @@ theorem gammaTraceDeriv
         x0 (coordinateFrameAt (I := I) x0 i x0) =
       (1 / 2 : Real) *
         scalarCoordSecondAt (I := I) metricTrace x0 i j := by
-  have hcongr := deriv_congr_nhds
+  have hcongr := MetricCompatibility.deriv_congr_nhds
     (I := I) (x := x0)
     (coordinateFrameAt (I := I) x0 i x0) htrace_eventual
   rw [hcongr]

@@ -10,20 +10,18 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -48,7 +46,7 @@ theorem stage_table_small_marker_kernel (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛ�
       (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) = x →
       ∀ m : S.MarkerIdx, S.rho (S.markerCentre m) < S.rho q / 5 →
         ∀ v : ℝ, ((fderiv ℝ
-            (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+            (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
               S.edgeStageModel sgnf cf (jref ⟨x, hx⟩).1)
           (S.edgeEta (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)) v) (S.markerTag m)).snd = 0 := by
   intro x hx q hq m hm v
@@ -62,7 +60,7 @@ theorem stage_table_small_marker_kernel (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛ�
 theorem stage_table_small_block (hΔ0 : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     ∀ a ∈ S.stageCentres 1, ∀ m : S.MarkerIdx,
       S.rho (S.markerCentre m) ≤ smallBlockFactor 1 * S.rho a →
-      ∀ u, (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
+      ∀ u, (⇑(ContinuousLinearMap.id ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))) ∘
         S.edgeStageModel sgnf cf a) u (S.markerTag m) = 0 := by
   intro a ha m hm u
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric

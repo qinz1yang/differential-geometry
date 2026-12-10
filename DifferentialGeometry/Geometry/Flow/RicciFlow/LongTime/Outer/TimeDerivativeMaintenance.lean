@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem blockStep_of_astraStepShape {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (j : ℕ)
     (hshape : ∀ X : BlockState pBase C P g j, X.DistanceData Cdist →
       ∃ ℓ : BlockLookahead X,
@@ -40,8 +40,8 @@ theorem blockStep_of_astraStepShape {pBase : CutoffParameters} {C : ClosedBirthC
             Y.nativeStage = X.native.stage (Fin.last X.native.eventCount) ∧
             HEq Y.nativeMetric (X.native.initialMetric (Fin.last X.native.eventCount)) ∧
             HEq Y.prepared ℓ.nextClass ∧ Y.DistanceData Cdist ∧
-            PreparedSpatialSuccessor X Y ((5 / 6 : ℝ) * 3 ^ j) (1 / ((j : ℝ) + 2)) d ∧
-            Nonempty (PreparedSpatialStepRetention X Y d (1 / ((j : ℝ) + 2)) εcut Dcut mcut))
+            History.PreparedSpatialSuccessor X Y ((5 / 6 : ℝ) * 3 ^ j) (1 / ((j : ℝ) + 2)) d ∧
+            Nonempty (History.PreparedSpatial.PreparedSpatialStepRetention X Y d (1 / ((j : ℝ) + 2)) εcut Dcut mcut))
     (hderiv : ∀ (X : BlockState pBase C P g j) (Y : BlockState pBase C P g (j + 1))
       (ℓ : BlockLookahead X) (req : BlockRequest) (d : ℝ),
       Inv Cdist cMax Dstar εReserve X → PhysicalExtension X Y ℓ req d →
@@ -62,7 +62,7 @@ theorem blockStep_of_astraStepShape {pBase : CutoffParameters} {C : ClosedBirthC
   rw [hrad, hQall]
   exact hfit
 
-theorem a12_of_blockSteps (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem a12_of_blockSteps (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
     (Cdist : ℝ≥0) (cMax Dstar εReserve : ℝ)
     (X₀ : BlockState pBase C P g 0) (hX₀ : Inv Cdist cMax Dstar εReserve X₀)
@@ -80,10 +80,10 @@ theorem a12_of_blockSteps (P : OrientedThreeStage.{u}) (g : P.Metric)
   exact exists_surgery_with_decaying_accuracy_of_someChain P g
     ⟨pBase, C, T.toChain, hS8 T hT⟩
 
-theorem a12_of_preparedBase (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem a12_of_preparedBase (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (pBase : CutoffParameters) (C : ClosedBirthConstants)
     (Cdist : ℝ≥0) (cMax Dstar εReserve : ℝ) (hcMax : 0 < cMax)
-    (prepared : ClosedBirthPreparedClass pBase C P g 1) (hbase : prepared.parameters = pBase)
+    (prepared : History.ClosedBirthPreparedClass pBase C P g 1) (hbase : prepared.parameters = pBase)
     (hprepared : prepared.HasDistanceExtension Cdist)
     (hres : prepared.HasReserveQuality Dstar εReserve)
     (hstep : ∀ j, BlockStep pBase C P g Cdist cMax Dstar εReserve j)
@@ -108,9 +108,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
+open DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial (event_samePresentation_of_prefix)
 open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq)
-open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (metricScalarAt_eq_of_heq)
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -122,12 +122,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
+  {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem derivative_bound_on_prefix {j : ℕ}
     {X : BlockState pBase C P g j} {Y : BlockState pBase C P g (j + 1)}
     {activation eta d : ℝ} (hX : TimeDerivativeControl X)
-    (hsucc : PreparedSpatialSuccessor X Y activation eta d)
+    (hsucc : History.PreparedSpatialSuccessor X Y activation eta d)
     (k : Fin (Y.history.eventCount + 1)) (hk : k.val < X.offset)
     (y : (Y.history.stage k).Carrier) (s : ℝ)
     (hs : s ∈ Ioo (Y.history.time k) (Y.history.toHistory.stageEndTime k))
@@ -171,10 +171,10 @@ theorem derivative_bound_on_prefix {j : ℕ}
           ⟨hu.1.le, hu.2⟩))
     have hY : HEq (Y.history.toHistory.stageMetric k u)
         ((Y.history.toHistory.event iFull).incoming.flow.metric u) := by
-      rw [hkFull, ObservedHistory.stageMetric_castSucc_apply]
+      rw [hkFull, EventData.ObservedHistory.stageMetric_castSucc_apply]
     have hXe : HEq (X.history.toHistory.stageMetric iOld.castSucc u)
         ((X.history.toHistory.event iOld).incoming.flow.metric u) := by
-      rw [ObservedHistory.stageMetric_castSucc_apply]
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact hY.trans (hPrefix.trans hXe.symm)
   have hGerm : (fun v => metricScalarAt (Y.history.toHistory.stageMetric k v) y) =ᶠ[𝓝 s]
       (fun v => metricScalarAt (X.history.toHistory.stageMetric iOld.castSucc v) z) := by
@@ -192,10 +192,10 @@ theorem timeDerivativeControl_of_retention {j : ℕ}
     {X : BlockState pBase C P g j} {Y : BlockState pBase C P g (j + 1)}
     {activation eta d εcut Dcut : ℝ} {mcut : ℕ}
     (hX : TimeDerivativeControl X)
-    (hsucc : PreparedSpatialSuccessor X Y activation eta d)
+    (hsucc : History.PreparedSpatialSuccessor X Y activation eta d)
     (hshift : Y.shift = X.history.time (Fin.last X.history.eventCount))
     (hoffset : Y.offset = X.history.eventCount)
-    (W : PreparedSpatialStepRetention X Y d eta εcut Dcut mcut) :
+    (W : History.PreparedSpatial.PreparedSpatialStepRetention X Y d eta εcut Dcut mcut) :
     TimeDerivativeControl Y := by
   intro k y s hs hscalar
   have hr : (X.radius ^ 2)⁻¹ ≤ (Y.radius ^ 2)⁻¹ :=
@@ -238,8 +238,8 @@ theorem blockStep_of_preparedSpatialStepShape {Cdist : ℝ≥0} {cMax Dstar εRe
             Y.nativeStage = X.native.stage (Fin.last X.native.eventCount) ∧
             HEq Y.nativeMetric (X.native.initialMetric (Fin.last X.native.eventCount)) ∧
             HEq Y.prepared ℓ.nextClass ∧ Y.DistanceData Cdist ∧
-            PreparedSpatialSuccessor X Y ((5 / 6 : ℝ) * 3 ^ j) (1 / ((j : ℝ) + 2)) d ∧
-            Nonempty (PreparedSpatialStepRetention X Y d (1 / ((j : ℝ) + 2)) εcut Dcut mcut)) :
+            History.PreparedSpatialSuccessor X Y ((5 / 6 : ℝ) * 3 ^ j) (1 / ((j : ℝ) + 2)) d ∧
+            Nonempty (History.PreparedSpatial.PreparedSpatialStepRetention X Y d (1 / ((j : ℝ) + 2)) εcut Dcut mcut)) :
     BlockStep pBase C P g Cdist cMax Dstar εReserve j :=
   blockStep_of_astraStepShape j hshape
     fun _ _ _ _ _ hX hPE => timeDerivativeControl_of_inv_physicalExtension hX hPE

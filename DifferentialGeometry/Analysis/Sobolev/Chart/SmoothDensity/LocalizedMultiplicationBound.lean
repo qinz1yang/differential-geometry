@@ -17,7 +17,7 @@ open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
-namespace Euclidean
+namespace Chart.SmoothDensity
 
 variable {d : ℕ} [NeZero d]
 
@@ -29,15 +29,15 @@ theorem wkpNorm_smul_smooth_le_of_ae_zero_off_compact
     {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     {g : E → ℝ} (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ f : E → ℝ,
-      MemWkp (d := d) k p f Ω →
+      Sobolev.Euclidean.MemWkp (d := d) k p f Ω →
       (∀ᵐ x ∂(volume.restrict Ω), x ∉ K → f x = 0) →
-      MemWkp (d := d) k p (fun x => g x * f x) Ω ∧
-        iteratedWeakSobolevNorm (d := d) k p (fun x => g x * f x) Ω ≤
-          ENNReal.ofReal C * iteratedWeakSobolevNorm (d := d) k p f Ω := by
+      Sobolev.Euclidean.MemWkp (d := d) k p (fun x => g x * f x) Ω ∧
+        Sobolev.Euclidean.iteratedWeakSobolevNorm (d := d) k p (fun x => g x * f x) Ω ≤
+          ENNReal.ofReal C * Sobolev.Euclidean.iteratedWeakSobolevNorm (d := d) k p f Ω := by
   classical
   have hΩ_meas : MeasurableSet Ω := hΩ.measurableSet
   obtain ⟨δ, χ, hδ_pos, hδ_in, hχ_smooth, hχ_cs, _hχ_range, hχ_one, hχ_tsupp⟩ :=
-    exists_smooth_cutoff_with_neighborhood (d := d) hK hΩ hKΩ
+    Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood (d := d) hK hΩ hKΩ
   have hχ_g_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun y => χ y * g y) := by
     have h_open_compl : IsOpen ((tsupport χ)ᶜ) :=
       (isClosed_tsupport _).isOpen_compl
@@ -55,10 +55,10 @@ theorem wkpNorm_smul_smooth_le_of_ae_zero_off_compact
   have hχ_g_cs : HasCompactSupport (fun y => χ y * g y) :=
     HasCompactSupport.mul_right hχ_cs
   obtain ⟨C₀, hC₀_nn, hC₀_bd⟩ :=
-    exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
+    Sobolev.Euclidean.exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
       (d := d) hχ_g_smooth hχ_g_cs k
   obtain ⟨Kc, hKc_pos, hKc_bd⟩ :=
-    wkpNorm_smul_smooth_bounded_le (d := d) k hp1 hΩ hχ_g_smooth
+    Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le (d := d) k hp1 hΩ hχ_g_smooth
       hC₀_nn (fun j hj y _hy => hC₀_bd y j hj)
   set Cδ : Set E := Metric.cthickening δ K with hCδ_def
   have hCδ_closed : IsClosed Cδ := Metric.isClosed_cthickening
@@ -109,23 +109,23 @@ theorem wkpNorm_smul_smooth_le_of_ae_zero_off_compact
       rw [← h_cover]
     rw [hΩ_restrict_eq, Measure.restrict_union h_disj h_diff_meas]
     exact (ae_add_measure_iff).mpr ⟨h_eq_on_inter, h_eq_on_diff⟩
-  have h_prod_memWkp : MemWkp (d := d) k p
+  have h_prod_memWkp : Sobolev.Euclidean.MemWkp (d := d) k p
       (fun y => (χ y * g y) * f y) Ω :=
-    MemWkp.smul_smooth_bounded (d := d) k hp1 hΩ hχ_g_smooth
+    Sobolev.Euclidean.MemWkp.smul_smooth_bounded (d := d) k hp1 hΩ hχ_g_smooth
       (fun j hj y _hy => hC₀_bd y j hj) hf_memWkp
-  have h_memWkp : MemWkp (d := d) k p
+  have h_memWkp : Sobolev.Euclidean.MemWkp (d := d) k p
       (fun y => g y * f y) Ω :=
-    (MemWkp_congr_ae (d := d) hp1 hΩ h_ae_eq).mp h_prod_memWkp
+    (Sobolev.Euclidean.MemWkp_congr_ae (d := d) hp1 hΩ h_ae_eq).mp h_prod_memWkp
   refine ⟨h_memWkp, ?_⟩
-  have h_norm_eq : iteratedWeakSobolevNorm (d := d) k p
+  have h_norm_eq : Sobolev.Euclidean.iteratedWeakSobolevNorm (d := d) k p
       (fun y => g y * f y) Ω
-      = iteratedWeakSobolevNorm (d := d) k p
+      = Sobolev.Euclidean.iteratedWeakSobolevNorm (d := d) k p
           (fun y => (χ y * g y) * f y) Ω :=
-    (wkpNorm_congr_ae (d := d) hp1 hΩ h_ae_eq).symm
+    (Sobolev.Euclidean.wkpNorm_congr_ae (d := d) hp1 hΩ h_ae_eq).symm
   rw [h_norm_eq]
   exact hKc_bd hf_memWkp
 
-end Euclidean
+end Chart.SmoothDensity
 end Sobolev
 end Analysis
 end DifferentialGeometry
@@ -151,7 +151,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -187,7 +186,7 @@ lemma wkpNorm_smooth_coef_mul_ae_zero_factor_le
             iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 factor
               (chartTargetEuclid (I := I) (M := M) α) := by
   obtain ⟨C, hC, hbound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_le_of_ae_zero_off_compact
+    DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.wkpNorm_smul_smooth_le_of_ae_zero_off_compact
       (d := Module.finrank ℝ E) (k := K) (p := 2)
       (by norm_num)
       (chartTargetEuclid_isOpen (I := I) (M := M) α)
@@ -224,7 +223,7 @@ lemma wkpNorm_smooth_coef_mul_ae_zero_factor_le_uniform
               iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 factor
                 (chartTargetEuclid (I := I) (M := M) α) := by
   obtain ⟨C, hC, hbound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_le_of_ae_zero_off_compact
+    DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.wkpNorm_smul_smooth_le_of_ae_zero_off_compact
       (d := Module.finrank ℝ E) (k := K) (p := 2)
       (by norm_num)
       (chartTargetEuclid_isOpen (I := I) (M := M) α)

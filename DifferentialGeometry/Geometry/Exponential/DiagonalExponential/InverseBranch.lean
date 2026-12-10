@@ -14,10 +14,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.DiagonalExponential
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -27,8 +27,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -36,74 +36,74 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
 structure DiagonalInverseBranch
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) where
   hom : OpenPartialHomeomorph (TangentBundle I M) (M × M)
   zero_mem :
     (⟨p, (0 : TangentSpace I p)⟩ : TangentBundle I M) ∈ hom.source
-  hom_eq : EqOn (fun u ↦ hom u) (diagExp (I := I) g hEnorm) hom.source
+  hom_eq : EqOn (fun u ↦ hom u) (Variation.Smoothness.diagExp (I := I) g hEnorm) hom.source
   inv_contMDiffOn : ContMDiffOn (I.prod I) I.tangent ∞ hom.symm hom.target
 
 namespace DiagonalInverseBranch
 
 def inv
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
     M × M → TangentBundle I M :=
   B.hom.symm
 
 def dom
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) : Set (M × M) :=
   B.hom.target
 
 theorem right_inv
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {y : M × M} (hy : y ∈ B.dom) :
-    diagExp (I := I) g hEnorm (B.inv y) = y := by
+    Variation.Smoothness.diagExp (I := I) g hEnorm (B.inv y) = y := by
   have hu : B.inv y ∈ B.hom.source := B.hom.map_target hy
   calc
-    diagExp (I := I) g hEnorm (B.inv y) = B.hom (B.inv y) :=
+    Variation.Smoothness.diagExp (I := I) g hEnorm (B.inv y) = B.hom (B.inv y) :=
       (B.hom_eq hu).symm
     _ = y := by simpa only [inv] using B.hom.right_inv hy
 
 theorem left_inv
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {u : TangentBundle I M} (hu : u ∈ B.hom.source) :
-    B.inv (diagExp (I := I) g hEnorm u) = u := by
+    B.inv (Variation.Smoothness.diagExp (I := I) g hEnorm u) = u := by
   calc
-    B.inv (diagExp (I := I) g hEnorm u) = B.inv (B.hom u) :=
+    B.inv (Variation.Smoothness.diagExp (I := I) g hEnorm u) = B.inv (B.hom u) :=
       congrArg B.inv (B.hom_eq hu).symm
     _ = u := by simpa only [inv] using B.hom.left_inv hu
 
 theorem inv_eq_of_exp
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p y pt : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {v : TangentSpace I y}
     (hvsrc : (⟨y, v⟩ : TangentBundle I M) ∈ B.hom.source)
-    (hexp : expMapIntrinsic (I := I) g hEnorm y v = pt) :
+    (hexp : Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y v = pt) :
     B.inv (y, pt) = (⟨y, v⟩ : TangentBundle I M) := by
   have hdiag :
-      diagExp (I := I) g hEnorm (⟨y, v⟩ : TangentBundle I M) = (y, pt) := by
-    change (y, expMapIntrinsic (I := I) g hEnorm y v) = (y, pt)
+      Variation.Smoothness.diagExp (I := I) g hEnorm (⟨y, v⟩ : TangentBundle I M) = (y, pt) := by
+    change (y, Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y v) = (y, pt)
     rw [hexp]
   rw [← hdiag]
   exact B.left_inv hvsrc
 
 theorem proj_eq
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {y : M × M} (hy : y ∈ B.dom) :
     (B.inv y).proj = y.1 := by
-  simpa only [diagExp_fst] using congrArg Prod.fst (B.right_inv hy)
+  simpa only [Variation.diagExp_fst] using congrArg Prod.fst (B.right_inv hy)
 
 theorem inv_vector_contMDiffOn_at_fixed_target
     {g : SmoothRiemannianMetric I M}
@@ -127,7 +127,7 @@ theorem inv_vector_contMDiffOn_at_fixed_target
 
 theorem inv_contMDiffOn_at_fixed_base
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p pt : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) {S : Set M}
     (hdom : ∀ y ∈ S, (pt, y) ∈ B.dom) :
     ContMDiffOn I I.tangent ∞ (fun y : M ↦ B.inv (pt, y)) S := by
@@ -139,7 +139,7 @@ theorem inv_contMDiffOn_at_fixed_base
 
 theorem inv_fiberCoordinates_contMDiffOn_at_fixed_base
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {c p : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) {S : Set M}
     (hdom : ∀ z ∈ S, (p, z) ∈ B.dom) :
     ContMDiffOn I 𝓘(Real, E) ∞
@@ -149,14 +149,14 @@ theorem inv_fiberCoordinates_contMDiffOn_at_fixed_base
     B.inv_contMDiffOn_at_fixed_base hdom
   have hmaps :
       MapsTo (fun z : M => B.inv (p, z)) S
-        (Geodesic.geodesicChartDomain (I := I) p) := by
+        (Geodesic.Equation.geodesicChartDomain (I := I) p) := by
     intro z hz
-    apply Geodesic.mem_geodesicChartDomain_of_proj
+    apply Geodesic.Equation.mem_geodesicChartDomain_of_proj
     rw [B.proj_eq (hdom z hz)]
     exact mem_chart_source H p
   have hcoord : ContMDiffOn I 𝓘(Real, E) ∞
       (fun z : M => TangentBundle.chartFiberCoord (I := I) p (B.inv (p, z))) S :=
-    (Geodesic.chartFiberCoord_contMDiffOn (I := I) p).comp hinv hmaps
+    (Geodesic.Equation.chartFiberCoord_contMDiffOn (I := I) p).comp hinv hmaps
   refine hcoord.congr ?_
   intro z hz
   have hproj : (B.inv (p, z)).proj = p := B.proj_eq (hdom z hz)
@@ -167,28 +167,28 @@ theorem inv_fiberCoordinates_contMDiffOn_at_fixed_base
     apply TotalSpace.ext hproj
     exact heq_of_eq rfl
   rw [htotal]
-  exact (Geodesic.chartFiberCoord_mk_self (I := I) p
+  exact (Geodesic.Maximal.chartFiberCoord_mk_self (I := I) p
     (show TangentSpace I p from (B.inv (p, z)).snd)).symm
 
 theorem exp_eq
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {y : M × M} (hy : y ∈ B.dom) :
-    expMapIntrinsic (I := I) g hEnorm y.1 (B.inv y).snd = y.2 := by
+    Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y.1 (B.inv y).snd = y.2 := by
   have h :
-      expMapIntrinsic (I := I) g hEnorm (B.inv y).proj (B.inv y).snd = y.2 := by
+      Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm (B.inv y).proj (B.inv y).snd = y.2 := by
     have hright := congrArg Prod.snd (B.right_inv hy)
     change
-      expMapIntrinsic (I := I) g hEnorm (B.inv y).proj (B.inv y).snd = y.2 at hright
+      Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm (B.inv y).proj (B.inv y).snd = y.2 at hright
     exact hright
   rwa [B.proj_eq hy] at h
 
 noncomputable def fixed
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {c : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (p : M) :
-    ExponentialInverseBranch (I := I) g hEnorm p := by
+    Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p := by
   classical
   let e := trivializationAt E (TangentSpace I) p
   have hp : p ∈ e.baseSet := by
@@ -217,7 +217,7 @@ noncomputable def fixed
         e.toOpenPartialHomeomorph (⟨p, v⟩ : TangentBundle I M) = (p, v) := by
       apply Prod.ext
       · rfl
-      · exact Geodesic.chartFiberCoord_mk_self (I := I) p v
+      · exact Geodesic.Maximal.chartFiberCoord_mk_self (I := I) p v
     rw [← heval]
     exact e.left_inv hsrc
   have hfiber : ContMDiff 𝓘(Real, E) I.tangent ∞
@@ -226,7 +226,7 @@ noncomputable def fixed
     exact hsymm
   let Φ : PartialDiffeomorph 𝓘(Real, E) I E M ∞ :=
     { toFun := fun u : E =>
-        expMapIntrinsic (I := I) g hEnorm p
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from u)
       invFun := fun y : M => ((B.inv (p, y)).snd : E)
       source :=
@@ -240,11 +240,11 @@ noncomputable def fixed
             B.hom
                 (⟨p, show TangentSpace I p from u⟩ :
                   TangentBundle I M) =
-              (p, expMapIntrinsic (I := I) g hEnorm p
+              (p, Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
                 (show TangentSpace I p from u)) := by
-          simpa only [diagExp] using B.hom_eq hu
+          simpa only [Variation.Smoothness.diagExp] using B.hom_eq hu
         have hpair :
-            (p, expMapIntrinsic (I := I) g hEnorm p
+            (p, Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
               (show TangentSpace I p from u)) ∈ B.hom.target :=
           hEq ▸ hmap
         exact hpair
@@ -267,9 +267,9 @@ noncomputable def fixed
         intro u hu
         have hleft := B.left_inv hu
         have hdiag :
-            diagExp (I := I) g hEnorm
+            Variation.Smoothness.diagExp (I := I) g hEnorm
                 (⟨p, show TangentSpace I p from u⟩ : TangentBundle I M) =
-              (p, expMapIntrinsic (I := I) g hEnorm p
+              (p, Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p
                 (show TangentSpace I p from u)) := by
           rfl
         rw [hdiag] at hleft
@@ -281,7 +281,7 @@ noncomputable def fixed
       open_target :=
         B.hom.open_target.preimage (continuous_const.prodMk continuous_id)
       contMDiffOn_toFun :=
-        (intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffOn
+        (Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffOn
       contMDiffOn_invFun :=
         B.inv_fiberCoordinates_contMDiffOn_at_fixed_base (S := {y : M | (p, y) ∈ B.dom})
           (fun y hy => hy) }
@@ -289,7 +289,7 @@ noncomputable def fixed
 
 @[simp] theorem fixed_source
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {c p : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (u : E) :
     u ∈ (B.fixed p).hom.source ↔
       (⟨p, show TangentSpace I p from u⟩ : TangentBundle I M) ∈
@@ -298,7 +298,7 @@ noncomputable def fixed
 
 @[simp] theorem fixed_target
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {c p : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (y : M) :
     y ∈ (B.fixed p).dom ↔ (p, y) ∈ B.dom :=
   Iff.rfl
@@ -306,7 +306,7 @@ noncomputable def fixed
 theorem inv_eq_normal_lt
     [T2Space (TangentBundle I M)]
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p y q : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
     (hy : (y, q) ∈ B.dom)
     (hsmall : Real.sqrt
@@ -314,15 +314,15 @@ theorem inv_eq_normal_lt
         expDiffeoRadius (I := I) g hEnorm y) :
     B.inv (y, q) =
       (⟨y, (show TangentSpace I y from
-        NormalCoordinates.normalChartAt (I := I) g y q)⟩ : TangentBundle I M) := by
+        Comparison.NormalCoordinates.normalChartAt (I := I) g y q)⟩ : TangentBundle I M) := by
   have hsrc := expDiffeo_mem_of_lt (I := I) g hEnorm y hsmall
   have hcompat := expDiffeo_eq_intr (I := I) g hEnorm y hsmall
-  have hexp : NormalCoordinates.expMapDiffeo (I := I) g y
+  have hexp : Comparison.NormalCoordinates.expMapDiffeo (I := I) g y
       (show TangentSpace I y from (B.inv (y, q)).snd) = q :=
     hcompat.trans (B.exp_eq hy)
-  have hcoord : (NormalCoordinates.normalChartAt (I := I) g y q : E) =
+  have hcoord : (Comparison.NormalCoordinates.normalChartAt (I := I) g y q : E) =
       (B.inv (y, q)).snd := by
-    have hleft := (NormalCoordinates.expMapDiffeo (I := I) g y).left_inv hsrc
+    have hleft := (Comparison.NormalCoordinates.expMapDiffeo (I := I) g y).left_inv hsrc
     rw [hexp] at hleft
     exact hleft
   refine TotalSpace.ext (B.proj_eq hy) ?_
@@ -330,15 +330,15 @@ theorem inv_eq_normal_lt
 
 theorem center_mem
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
     (p, p) ∈ B.dom := by
   let z : TangentBundle I M := ⟨p, (0 : TangentSpace I p)⟩
   have hz : z ∈ B.hom.source := B.zero_mem
   have hmap : B.hom z ∈ B.hom.target := B.hom.map_source hz
-  have heq : B.hom z = diagExp (I := I) g hEnorm z := by
+  have heq : B.hom z = Variation.Smoothness.diagExp (I := I) g hEnorm z := by
     simpa only using B.hom_eq hz
-  have hdiag : diagExp (I := I) g hEnorm z = (p, p) := by
+  have hdiag : Variation.Smoothness.diagExp (I := I) g hEnorm z = (p, p) := by
     apply Prod.ext
     · rfl
     · exact expMapIntrinsic_zero (I := I) g hEnorm p
@@ -347,14 +347,14 @@ theorem center_mem
 
 theorem center_inv
     {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
     B.inv (p, p) =
       (⟨p, (0 : TangentSpace I p)⟩ : TangentBundle I M) := by
   let z : TangentBundle I M := ⟨p, (0 : TangentSpace I p)⟩
   have hz : z ∈ B.hom.source := B.zero_mem
   have hleft := B.left_inv hz
-  have hdiag : diagExp (I := I) g hEnorm z = (p, p) := by
+  have hdiag : Variation.Smoothness.diagExp (I := I) g hEnorm z = (p, p) := by
     apply Prod.ext
     · rfl
     · exact expMapIntrinsic_zero (I := I) g hEnorm p
@@ -362,7 +362,7 @@ theorem center_inv
   exact hleft
 
 end DiagonalInverseBranch
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.DiagonalExponential

@@ -38,21 +38,19 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -68,21 +66,21 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lapDiffL2_continuousOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) {S : Set Real}
     (hreg : ∀ s ∈ S, (T : Real) - s ∈ D.regular)
     (hsmall : ∀ s ∈ S,
       (Module.finrank Real E : Real) *
-          CheegerGromovCompactness.metricDerivNormSupOn (I := I) Set.univ 1
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) Set.univ 1
             (g_fam ((T : Real) - s))
             (g_fam (T : Real)) (g_fam (T : Real)) ≤
         (1 / 2 : Real)) :
     ContinuousOn
       (fun s : Real => lapDiffL2 (I := I) (M := M) g_fam T s) S := by
   let : SeminormedAddCommGroup
-      (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
         TensorL2 0 0 (g_fam (T : Real))) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
   intro s0 hs0
@@ -90,7 +88,7 @@ theorem lapDiffL2_continuousOn
   let K : D.RegularTime := ⟨(T : Real) - s0, hreg s0 hs0⟩
   let k : SmoothRiemannianMetric I M := g_fam (K : Real)
   let rhoK : Real → Real := fun s =>
-    CheegerGromovCompactness.metricDerivNormSupOn (I := I) Set.univ 1
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) Set.univ 1
       (g_fam ((T : Real) - s)) k k
   have hshiftK :
       Tendsto (fun s : Real => (T : Real) - s)
@@ -101,7 +99,7 @@ theorem lapDiffL2_continuousOn
         (tendsto_id : Tendsto (fun s : Real => s) (nhds s0) (nhds s0)))
   have hrhoK : Tendsto rhoK (nhds s0) (nhds 0) := by
     refine Filter.Tendsto.congr' (Filter.Eventually.of_forall fun _ => rfl) ?_
-    exact (CheegerGromovCompactness.metric_c1_tendsto (I := I) g_fam hG K).comp hshiftK
+    exact (DifferentialGeometry.Geometry.Metric.Convergence.metric_c1_tendsto (I := I) g_fam hG K).comp hshiftK
   obtain ⟨C, hC, hpair⟩ :=
     lapDiff_pair_norm (I := I) (M := M) q k
   change Tendsto
@@ -130,7 +128,7 @@ theorem lapDiffL2_continuousOn
   have hqk := hsmall s0 hs0
   have hkh :
       (Module.finrank Real E : Real) *
-          CheegerGromovCompactness.metricDerivNormSupOn (I := I) Set.univ 1
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) Set.univ 1
             (g_fam ((T : Real) - s)) k k ≤
         (1 / 2 : Real) := by
     simpa only [rhoK] using hks.le
@@ -140,9 +138,9 @@ theorem lapDiffL2_continuousOn
       (hpair (g_fam ((T : Real) - s)) hqh hqk hkh) hu
 
 theorem lapDiff_short_time_continuous_bound
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) {epsilon : Real} (hepsilon : 0 < epsilon) :
     ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧
       ContinuousOn
@@ -156,12 +154,12 @@ theorem lapDiff_short_time_continuous_bound
       ∀ᵐ s ∂timeMeasure tau,
         ‖lapDiff (I := I) (M := M) g_fam T s‖ ≤ epsilon := by
   let : SeminormedAddCommGroup
-      (TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
-        TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0) :=
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 2 →L[Real]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : Real)) 0 0 0) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
   let q : SmoothRiemannianMetric I M := g_fam (T : Real)
   let rhoQ : Real → Real := fun s =>
-    CheegerGromovCompactness.metricDerivNormSupOn (I := I) Set.univ 1
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) Set.univ 1
       (g_fam ((T : Real) - s)) q q
   have hshift :
       Tendsto (fun s : Real => (T : Real) - s)
@@ -171,7 +169,7 @@ theorem lapDiff_short_time_continuous_bound
         (tendsto_id : Tendsto (fun s : Real => s) (nhds 0) (nhds 0)))
   have hrhoQ : Tendsto rhoQ (nhds 0) (nhds 0) := by
     refine Filter.Tendsto.congr' (Filter.Eventually.of_forall fun _ => rfl) ?_
-    exact (CheegerGromovCompactness.metric_c1_tendsto (I := I) g_fam hG T).comp hshift
+    exact (DifferentialGeometry.Geometry.Metric.Convergence.metric_c1_tendsto (I := I) g_fam hG T).comp hshift
   have hreg :
       ∀ᶠ s in nhds (0 : Real), (T : Real) - s ∈ D.regular :=
     hshift.eventually (D.regular_isOpen.mem_nhds T.2)

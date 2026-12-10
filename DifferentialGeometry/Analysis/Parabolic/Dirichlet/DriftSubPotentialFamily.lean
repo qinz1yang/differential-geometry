@@ -16,14 +16,13 @@ open scoped ContDiff InnerProductSpace Manifold RealInnerProductSpace Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
-open DifferentialGeometry.Analysis.Sobolev.Intrinsic
+open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -55,7 +54,7 @@ noncomputable def dirichletDriftSubPotentialOnIcc
       (TangentSpace (DriftSubPotentialFamily.halfSpaceModel n) : M → Type _)⟯)
     (a : ℝ → C^∞⟮DriftSubPotentialFamily.halfSpaceModel n, M; ℝ⟯) (T : ℝ) :
     ℝ → DirichletHs q 0 →L[ℝ] DirichletHs q (-1) :=
-  fun t => dirichletL2BilinearFormToHs q
+  fun t => DirichletHs.dirichletL2BilinearFormToHs q
     (dirichletDriftSubPotentialFormOnIcc q Y a T t)
 
 theorem dirichletDriftSubPotentialFormOnIcc_eq
@@ -116,7 +115,7 @@ theorem norm_dirichletDriftSubPotentialOnIcc_le_of_bound
     (t : ℝ) :
     ‖dirichletDriftSubPotentialOnIcc q Y a T t‖ ≤
       Real.sqrt B + C * ‖H1ComplDirichletToLp q‖ := by
-  exact (dirichletL2BilinearFormToHs_norm_le q
+  exact (DirichletHs.dirichletL2BilinearFormToHs_norm_le q
     (dirichletDriftSubPotentialFormOnIcc q Y a T t)).trans
       (norm_dirichletDriftSubPotentialFormOnIcc_le_of_bound
         q Y a hB hY hC hcoeff t)
@@ -180,11 +179,11 @@ private theorem continuousOn_dirichletDriftSubPotentialForm_smooth
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)) :=
     (u.smooth.continuous.comp continuous_snd).continuousOn
   have hdrift :=
-    integral_contOn_compact μ
+    Integration.Measure.Parametric.integral_contOn_compact μ
       (fun t x => tangentSectionAction (I := DriftSubPotentialFamily.halfSpaceModel n) (Y t) u.toFun x * v.toFun x)
       isCompact_Icc (haction.mul hv)
   have hpotential :=
-    integral_contOn_compact μ (fun t x => a t x * u.toFun x * v.toFun x)
+    Integration.Measure.Parametric.integral_contOn_compact μ (fun t x => a t x * u.toFun x * v.toFun x)
       isCompact_Icc ((ha.mul hu).mul hv)
   refine (hdrift.sub hpotential).congr ?_
   intro t _
@@ -207,7 +206,7 @@ theorem dirichletDriftSubPotentialFormOnIcc_aestronglyMeasurable
     AEStronglyMeasurable
       (fun t => dirichletDriftSubPotentialFormOnIcc q Y a T t u v)
       (timeMeasure T) := by
-  refine AEStronglyMeasurable.clm_apply₂_of_denseRange
+  refine FunctionalAnalysis.clm_apply₂_of_denseRange
     (denseRange_smoothToLpDirichlet q)
     (denseRange_smoothToH1ComplDirichlet q) ?_ u v
   intro u₀ v₀
@@ -252,9 +251,9 @@ theorem dirichletDriftSubPotentialOnIcc_apply_aestronglyMeasurable
       (InnerProductSpace.toDual ℝ (H1ComplDirichlet q)).continuous.comp_aestronglyMeasurable hrep
     simpa only [LinearIsometryEquiv.apply_symm_apply] using hdual
   have hout :=
-    (dirichletHsNegOneEquivH1Dual q).symm.continuous.comp_aestronglyMeasurable hF
+    (DirichletHs.dirichletHsNegOneEquivH1Dual q).symm.continuous.comp_aestronglyMeasurable hF
   change AEStronglyMeasurable
-    (fun t => (dirichletHsNegOneEquivH1Dual q).symm
+    (fun t => (DirichletHs.dirichletHsNegOneEquivH1Dual q).symm
       (B t (dirichletHsZeroEquivL2 q u))) (timeMeasure T)
   exact hout
 
@@ -264,7 +263,7 @@ theorem dirichletHsNegOneEquivH1Dual_driftSubPotentialOnIcc_apply_smooth
       (TangentSpace (DriftSubPotentialFamily.halfSpaceModel n) : M → Type _)⟯)
     (a : ℝ → C^∞⟮DriftSubPotentialFamily.halfSpaceModel n, M; ℝ⟯) {T t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) T) (u v : SmoothScalarDirichlet q) :
-    dirichletHsNegOneEquivH1Dual q
+    DirichletHs.dirichletHsNegOneEquivH1Dual q
         (dirichletDriftSubPotentialOnIcc q Y a T t
           ((dirichletHsZeroEquivL2 q).symm (smoothToLpDirichlet q u)))
         (smoothToH1ComplDirichlet q v) =
@@ -276,8 +275,8 @@ theorem dirichletHsNegOneEquivH1Dual_driftSubPotentialOnIcc_apply_smooth
   exact dirichletHsNegOneEquivH1Dual_driftSubPotential_apply_smooth
     q (Y t) (a t) u v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [T2Space M] in
 private theorem exists_driftSubPotential_coefficient_bounds
     (q : SmoothRiemannianMetric (DriftSubPotentialFamily.halfSpaceModel n) M)

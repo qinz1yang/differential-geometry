@@ -26,7 +26,7 @@ noncomputable section
 open Set Function Manifold Topology TopologicalSpace Bundle
 open scoped ContDiff Topology Manifold
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold
 
 def prodSwapPartialDiffeomorph {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] :
     PartialDiffeomorph (𝓘(ℝ, F).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × F) (F × ℝ)
@@ -142,7 +142,7 @@ def chartPairPartialDiffeomorph (b : B) :
       (F × ℝ) ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.prod
     (DifferentialGeometry.Manifold.interiorChart J ∞ b)
-    (DifferentialGeometry.PartialDiffeomorph.refl (I := 𝓘(ℝ, ℝ)) ℝ)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := 𝓘(ℝ, ℝ)) ℝ)
 
 def boundarySeamChart
     (r : C(M, ℝ)) (hr : ∀ b : B, r b.val = 0)
@@ -621,4 +621,4 @@ theorem doubleSeamFieldDatum_of_eq_zero_on_collar
 
 end CollarData
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold

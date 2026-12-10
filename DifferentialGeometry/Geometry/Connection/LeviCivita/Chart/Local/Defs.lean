@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -25,8 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 def chartLeviCivitaGoodSet (α : M) : Set M :=
   (extChartAt I α).source ∩
@@ -39,11 +36,11 @@ def christoffelCorrection (g : SmoothRiemannianMetric I M)
   ∑ i : Fin (Module.finrank ℝ E),
     ∑ j : Fin (Module.finrank ℝ E),
       ∑ k : Fin (Module.finrank ℝ E),
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.comp
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.comp
             (trivToE (I := I) α x)).smulRight
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j *
-              chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
 
 def chartLeviCivitaInnerCLM (g : SmoothRiemannianMetric I M)
     (α : M) (σ : Π x : M, TangentSpace I x) (x : M) :

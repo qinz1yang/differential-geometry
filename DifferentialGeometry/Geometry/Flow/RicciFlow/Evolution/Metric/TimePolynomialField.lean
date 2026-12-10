@@ -16,12 +16,12 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.In
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Evolution.Metric
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open _root_.Bundle _root_.Manifold Filter Set
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -33,7 +33,7 @@ private def timePolynomialChartValues
     (g : ℝ → SmoothRiemannianMetric I M)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 4) (t : ℝ) (x₀ x : M) :
     CurvatureTimePolynomialVariable (Module.finrank ℝ E) → ℝ
-  | Sum.inl ij => (chartGramMatrix (g t) x₀ x)⁻¹ ij.1 ij.2
+  | Sum.inl ij => (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g t) x₀ x)⁻¹ ij.1 ij.2
   | Sum.inr qs => A qs.1 t x (fun k => chartBasisVecFiber (I := I) x₀ (qs.2 k) x)
 
 private theorem timePolynomialChartValues_contMDiffAt
@@ -45,10 +45,10 @@ private theorem timePolynomialChartValues_contMDiffAt
   have hx₀ : x₀ ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' x₀
   cases v with
   | inl ij =>
-    exact (Tensor.Tensor0SRiemannian.chartGramMatrix_inv_entry_contMDiffOn
+    exact (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.chartGramMatrix_inv_entry_contMDiffOn
       (I := I) (g t) x₀ ij.1 ij.2 x₀ hx₀).contMDiffAt (e.open_baseSet.mem_nhds hx₀)
   | inr qs =>
-    exact TensorMultilinear.contMDiffAt_section_apply (I := I)
+    exact DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiffAt_section_apply (I := I)
       (T := fun x => A qs.1 t x) ((A qs.1 t).contMDiff x₀)
       (v := fun k x => chartBasisVecFiber (I := I) x₀ (qs.2 k) x)
       (fun k => (chartBasisVec_contMDiffOn (I := I) x₀ (qs.2 k) x₀ hx₀).contMDiffAt
@@ -58,35 +58,35 @@ private theorem timePolynomialValues_eq_chartValues
     (g : ℝ → SmoothRiemannianMetric I M)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 4) (t : ℝ) (x₀ : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
-    curvatureTimePolynomialValues g (fun q s => A q s x) (chartBasisFamily (I := I) x₀ hx) t =
+    Curvature.curvatureTimePolynomialValues g (fun q s => A q s x) (chartBasisFamily (I := I) x₀ hx) t =
       timePolynomialChartValues g A t x₀ x := by
   funext v
   cases v with
   | inl ij =>
-    simp only [curvatureTimePolynomialValues, timePolynomialChartValues, basisInvMetric_eq_matrix_inv]
+    simp only [Curvature.curvatureTimePolynomialValues, timePolynomialChartValues, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_eq_matrix_inv]
     have hGram : Matrix.of (fun i j => (g t).inner x
         (chartBasisFamily (I := I) x₀ hx i) (chartBasisFamily (I := I) x₀ hx j)) =
-        chartGramMatrix (g t) x₀ x := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g t) x₀ x := by
       ext i j
-      simp only [Matrix.of_apply, chartBasisFamily_apply, chartGramMatrix_apply]
+      simp only [Matrix.of_apply, chartBasisFamily_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     rw [hGram]
   | inr qs =>
-    simp only [curvatureTimePolynomialValues, timePolynomialChartValues,
-      component0S_apply, chartBasisFamily_apply]
+    simp only [Curvature.curvatureTimePolynomialValues, timePolynomialChartValues,
+      DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, chartBasisFamily_apply]
 
 theorem exists_time_polynomial_field
     (g : ℝ → SmoothRiemannianMetric I M)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 4) (t : ℝ) (r : ℕ)
     (P : (Fin r → Fin (Module.finrank ℝ E)) →
       MvPolynomial (CurvatureTimePolynomialVariable (Module.finrank ℝ E)) ℝ)
-    (T : (x : M) → Tensor0SSpace r I x)
+    (T : (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x)
     (hT : ∀ x, ∀ basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x),
-      ∀ slots, component0S (I := I) basis (T x) slots =
-        MvPolynomial.eval (curvatureTimePolynomialValues g (fun q s => A q s x) basis t) (P slots)) :
+      ∀ slots, DifferentialGeometry.Geometry.TensorField.Coordinates.component0S (I := I) basis (T x) slots =
+        MvPolynomial.eval (Curvature.curvatureTimePolynomialValues g (fun q s => A q s x) basis t) (P slots)) :
     ∃ B : Tensor0SField (I := I) (M := M) (n := ∞) r, ∀ x, B x = T x := by
-  let := tensor0SBundleTopology (𝕜 := ℝ) (I := I) (M := M) r
+  let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (I := I) (M := M) r
   refine ⟨⟨T, ?_⟩, fun _ => rfl⟩
-  let b := chartModelBasis E
+  let b := Analysis.Multilinear.Coordinates.chartModelBasis E
   refine (contMDiff_multilinearSection_iff_coord (TangentSpace I) ∞ b T).mpr ?_
   intro slots x₀
   have hpoly := DifferentialGeometry.Analysis.polynomial_eval_contMDiffAt_of_variables (I := I)
@@ -96,12 +96,12 @@ theorem exists_time_polynomial_field
   have hx₀ : x₀ ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' x₀
   filter_upwards [e.open_baseSet.mem_nhds hx₀] with x hx
   rw [continuousMultilinearMap_basis_repr]
-  change (tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) r x (T x)).compContinuousLinearMap
+  change (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) r x (T x)).compContinuousLinearMap
     (fun _ : Fin r => e.symmL ℝ x) (fun k => b (slots k)) = _
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
-    tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
+    DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
   have h := hT x (chartBasisFamily (I := I) x₀ hx) slots
   rw [timePolynomialValues_eq_chartValues g A t x₀ hx] at h
-  simpa only [component0S_apply, chartBasisFamily_apply, chartBasisVecFiber, b, e] using h
+  simpa only [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, chartBasisFamily_apply, chartBasisVecFiber, b, e] using h
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Evolution.Metric

@@ -38,10 +38,10 @@ import all Mathlib.Topology.Order.OrderClosed
 set_option autoImplicit false
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {n : ℕ}
 
@@ -283,4 +283,4 @@ theorem carrierCutZero_isClosedEmbedding
     _root_.Topology.IsClosedEmbedding (carrierCutZero c j b) :=
   (carrierCutZero_continuous c hs j b).isClosedEmbedding (carrierCutZero_injective c hs j b)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

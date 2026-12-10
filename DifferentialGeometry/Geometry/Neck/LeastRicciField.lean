@@ -11,7 +11,7 @@ open Set Bundle
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Gradient
+open DifferentialGeometry.Geometry.Operator.Gradient
 
 namespace DifferentialGeometry.Geometry.Neck
 
@@ -72,7 +72,7 @@ theorem cylindricalChart.exists_sign_axial_gradient_bound
     rcases hσ with rfl | rfl
     · rw [one_smul]
     · simp only [neg_one_smul, map_neg, neg_apply, neg_neg]
-  have ht := DifferentialGeometry.Geometry.Riemannian.sqrt_inner_add_le
+  have ht := DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le
     g x (-(Y₀ x - a)) (σ • (Y₁ x - b))
   rw [← hdiff, hneg, hnorm] at ht
   exact ht.trans ((add_le_add hg₀ hg₁).trans_eq (by ring))

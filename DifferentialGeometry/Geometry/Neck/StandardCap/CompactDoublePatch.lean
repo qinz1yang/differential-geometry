@@ -32,8 +32,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
 
 set_option autoImplicit false
 noncomputable section
@@ -71,7 +69,7 @@ theorem patch_cover (north : CompactDoublePatch.S3) (R : ℝ) (p : CompactDouble
 def patchChartMetric (north : CompactDoublePatch.S3) (R : ℝ)
     (g : SmoothRiemannianMetric (𝓡 3) CompactDoublePatch.E3) :
     SmoothRiemannianMetric (𝓡 3) (patchOpen north R) :=
-  (Diffeomorph.pullbackMetricCross g (compactDoubleCapChart north R).symm).restrictOpenOfSubset
+  (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (compactDoubleCapChart north R).symm).restrictOpenOfSubset
     (patchOpen_subset north R)
 
 private theorem capChart_mfderiv (north : CompactDoublePatch.S3) (R : ℝ) (x : CompactDoublePatch.E3) :
@@ -150,7 +148,7 @@ def compactDoublePatchedMetric (north : CompactDoublePatch.S3) (R : ℝ)
     (hR : max transitionEnd 2 + 2 ≤ R) (g : SmoothRiemannianMetric (𝓡 3) CompactDoublePatch.E3)
     (hend : ∀ x : CompactDoublePatch.E3, R - 1 ≤ ‖x‖ → ∀ v w : CompactDoublePatch.E3, g.inner x v w = metric.inner x v w) :
     SmoothRiemannianMetric (𝓡 3) CompactDoublePatch.S3 :=
-  Diffeomorph.pullbackMetricCross
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (DifferentialGeometry.Geometry.Metric.glueMetric (patchOpen north R) (exteriorOpen north R)
       (patchChartMetric north R g) ((compactDoubleMetric north R hR).restrictOpen (exteriorOpen north R))
       (patch_overlap north R hR g hend)) (patchUnionChart north R)
@@ -163,7 +161,7 @@ theorem compactDoublePatchedMetric_cap_pullback (north : CompactDoublePatch.S3) 
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) = g.inner x v w := by
   unfold compactDoublePatchedMetric
-  rw [Diffeomorph.pullbackMetricCross_inner, patchUnionChart_mfderiv]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, patchUnionChart_mfderiv]
   exact (DifferentialGeometry.Geometry.Metric.glueMetric_inner_left (patchOpen north R) (exteriorOpen north R)
     (patchChartMetric north R g) ((compactDoubleMetric north R hR).restrictOpen (exteriorOpen north R))
     (patch_overlap north R hR g hend) ⟨compactDoubleCapMap north R x, ⟨x, hx, rfl⟩⟩ _ _).trans
@@ -177,7 +175,7 @@ theorem compactDoublePatchedMetric_inner_exterior (north : CompactDoublePatch.S3
     (compactDoublePatchedMetric north R hR g hend).inner p v w =
       (compactDoubleMetric north R hR).inner p v w := by
   unfold compactDoublePatchedMetric
-  rw [Diffeomorph.pullbackMetricCross_inner, patchUnionChart_mfderiv]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, patchUnionChart_mfderiv]
   exact DifferentialGeometry.Geometry.Metric.glueMetric_inner_right (patchOpen north R) (exteriorOpen north R)
     (patchChartMetric north R g) ((compactDoubleMetric north R hR).restrictOpen (exteriorOpen north R))
     (patch_overlap north R hR g hend) ⟨p, hp⟩ v w

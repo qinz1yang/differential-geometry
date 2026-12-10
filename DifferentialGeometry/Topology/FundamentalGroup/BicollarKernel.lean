@@ -14,7 +14,7 @@ public section
 open Set
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 open VanKampen
 
@@ -56,4 +56,4 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_simplyConnectedSpace
   · exact ⟨a, ha, Or.inl hleft⟩
   · exact ⟨a, ha, Or.inr hright⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

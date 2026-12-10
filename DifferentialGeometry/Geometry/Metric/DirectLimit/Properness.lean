@@ -23,8 +23,8 @@ variable {A : ℕ → Type u} [∀ k, TopologicalSpace (A k)] [∀ k, ChartedSpa
   [∀ k, IsManifold I ∞ (A k)] [∀ k, Nonempty (A k)]
   [∀ k, SigmaCompactSpace (A k)] [∀ k, T2Space (A k)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def hasCompactBallCover (S : SmoothSeqSystem I A)
     (g : ∀ k, SmoothRiemannianMetric I (A k)) (hg : S.MetricCocycle g) : Prop :=
   ∀ (z : S.toSeqSystem.Lim) (r : ENNReal), r ≠ ⊤ →
@@ -34,8 +34,8 @@ def hasCompactBallCover (S : SmoothSeqSystem I A)
       ∀ w : S.toSeqSystem.Lim,
         Manifold.riemannianEDist I z w ≤ r → w ∈ S.toSeqSystem.incl k '' K
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [∀ k, SigmaCompactSpace (A k)] in
 theorem hasCompactBallCover_of_step (S : SmoothSeqSystem I A)
     (g : ∀ k, SmoothRiemannianMetric I (A k)) (hg : S.MetricCocycle g)
@@ -56,8 +56,8 @@ theorem hasCompactBallCover_of_step (S : SmoothSeqSystem I A)
   refine ⟨S.toSeqSystem.map (Nat.le_succ k) a, hFK ⟨a, rfl⟩, ?_⟩
   exact S.toSeqSystem.incl_comp (Nat.le_succ k) a
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem isCompact_limit_closedBall_of_cover (S : SmoothSeqSystem I A)
     (g : ∀ k, SmoothRiemannianMetric I (A k)) (hg : S.MetricCocycle g)
@@ -93,8 +93,8 @@ theorem isCompact_limit_closedBall_of_cover (S : SmoothSeqSystem I A)
     change Manifold.riemannianEDist I z w ≤ r at hw
     exact hsub w hw
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem isCompact_limit_closedBall (S : SmoothSeqSystem I A)
     (g : ∀ k, SmoothRiemannianMetric I (A k)) (hg : S.MetricCocycle g)

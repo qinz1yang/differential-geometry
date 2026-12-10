@@ -5,8 +5,6 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSoluti
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -18,13 +16,10 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+open DifferentialGeometry.Geometry.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -50,7 +45,7 @@ lemma pouTsupport_image_isCompact (α : M) :
         (extChartAt I α).source := by
     intro x hx
     rw [extChartAt_source (I := I)]
-    exact DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α hx
+    exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α hx
   have h_cont_extChart : ContinuousOn (extChartAt I α)
       (tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
     (continuousOn_extChartAt α).mono h_tsupp_sub
@@ -81,12 +76,12 @@ lemma pouTsupport_image_subset_chartTargetEuclid (α : M) :
     ((fun b : M => (toEuclidean (E := E)) ((extChartAt I α) b)) ''
       tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) ⊆
-      chartTargetEuclid (I := I) (M := M) α := by
+      Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
   classical
   rintro y ⟨b, hb_tsupp, rfl⟩
   have hb_source : b ∈ (extChartAt I α).source := by
     rw [extChartAt_source (I := I)]
-    exact DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate
+    exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate
       I M α hb_tsupp
   have hb_target : (extChartAt I α) b ∈ (extChartAt I α).target :=
     (extChartAt I α).map_source hb_source
@@ -121,12 +116,12 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
           chartLeviCivitaGoodSet (I := I) α →
         (tensorChartComponentRaw (I := I) (M := M) g r s
-              (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 ≤
+              (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 ≤
           K * (∑ k : Fin (Module.finrank ℝ E),
                 ∑ l : Fin (Module.finrank ℝ E),
                   (euclidPartial (E := E) l
                     (euclidPartial (E := E) k
-                      (chartPushedRaw I α
+                      (Integration.Measure.Chart.chartPushedRaw I α
                         (tensorChartComponentRaw
                           (I := I) (M := M) g r s T₀ α idx jdx)))
                     ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2 + 1) := by
@@ -136,15 +131,15 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport
       tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
   have hK_compact : IsCompact K_set :=
     pouTsupport_image_isCompact (I := I) (M := M) α
-  have hK_sub : K_set ⊆ chartTargetEuclid (I := I) (M := M) α :=
+  have hK_sub : K_set ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
     pouTsupport_image_subset_chartTargetEuclid (I := I) (M := M) α
   have h_raw_contDiffOn : ContDiffOn ℝ ∞
-      (chartPushedRaw I α
+      (Integration.Measure.Chart.chartPushedRaw I α
         (tensorChartComponentRaw (I := I) (M := M) g r s
-          (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    chartPushedRaw_tensorChartComponentRaw_contDiffOn (I := I) (M := M) g r s
-      (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx))
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    TensorRegularity.WeakSolution.chartPushedRaw_tensorChartComponentRaw_contDiffOn (I := I) (M := M) g r s
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx
   obtain ⟨B, _hB_nn, hB_bd⟩ :=
     exists_sup_bound_of_contDiffOn_on_compact_subset hK_compact hK_sub h_raw_contDiffOn
   refine ⟨B ^ 2, sq_nonneg B, ?_⟩
@@ -152,33 +147,33 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport
   let y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (toEuclidean (E := E)) ((extChartAt I α) b)
   have hy_K : y ∈ K_set := ⟨b, hb_inter.1, rfl⟩
-  have hy_chartTarget : y ∈ chartTargetEuclid (I := I) (M := M) α := hK_sub hy_K
+  have hy_chartTarget : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := hK_sub hy_K
   have hb_source : b ∈ (extChartAt I α).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb_inter.2
   have h_value :
-      (chartPushedRaw I α
+      (Integration.Measure.Chart.chartPushedRaw I α
         (tensorChartComponentRaw (I := I) (M := M) g r s
-          (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx)) y =
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx)) y =
       tensorChartComponentRaw (I := I) (M := M) g r s
-        (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b := by
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_chartTarget]
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b := by
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_chartTarget]
     simp only [y, (toEuclidean (E := E)).symm_apply_apply,
       (extChartAt I α).left_inv hb_source]
   have h_sq :
       (tensorChartComponentRaw (I := I) (M := M) g r s
-        (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 ≤ B ^ 2 := by
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 ≤ B ^ 2 := by
     have h := pow_le_pow_left₀ (abs_nonneg _) (hB_bd y hy_K) 2
     rw [sq_abs, h_value] at h
     exact h
   let S : ℝ := ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
     (euclidPartial (E := E) l
       (euclidPartial (E := E) k
-        (chartPushedRaw I α
+        (Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α idx jdx))) y) ^ 2
   have hS_nn : 0 ≤ S :=
     Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _))
   change (tensorChartComponentRaw (I := I) (M := M) g r s
-    (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 ≤ B ^ 2 * (S + 1)
+    (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 ≤ B ^ 2 * (S + 1)
   calc
     _ ≤ B ^ 2 := h_sq
     _ = B ^ 2 * 1 := (mul_one _).symm

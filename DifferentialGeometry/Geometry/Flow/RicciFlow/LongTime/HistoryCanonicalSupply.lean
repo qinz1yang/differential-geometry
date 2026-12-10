@@ -14,7 +14,6 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open Set
 open scoped Manifold ContDiff
 
@@ -31,20 +30,20 @@ theorem parameter_compat_of_successors (p : ℕ → CutoffParameters)
       (p m).delta t = (p n).delta t ∧ (p m).neckRadius t = (p n).neckRadius t ∧
       (p m).protectedRadius t = (p n).protectedRadius t := by
   intro m n hmn t ht
-  exact ⟨(DifferentialGeometry.Analysis.Calculus.PrefixCompatible.eq_of_le_of_le
+  exact ⟨(DifferentialGeometry.Analysis.Calculus.eq_of_le_of_le
       (E := fun k : ℕ => (k : ℝ)) (L := fun k => (p k).delta)
       (fun k => by exact_mod_cast Nat.lt_succ_self k) (fun k u hu => (hnext k u hu).1)
       hmn ht.2).symm,
-    (DifferentialGeometry.Analysis.Calculus.PrefixCompatible.eq_of_le_of_le
+    (DifferentialGeometry.Analysis.Calculus.eq_of_le_of_le
       (E := fun k : ℕ => (k : ℝ)) (L := fun k => (p k).neckRadius)
       (fun k => by exact_mod_cast Nat.lt_succ_self k) (fun k u hu => (hnext k u hu).2.1)
       hmn ht.2).symm,
-    (DifferentialGeometry.Analysis.Calculus.PrefixCompatible.eq_of_le_of_le
+    (DifferentialGeometry.Analysis.Calculus.eq_of_le_of_le
       (E := fun k : ℕ => (k : ℝ)) (L := fun k => (p k).protectedRadius)
       (fun k => by exact_mod_cast Nat.lt_succ_self k) (fun k u hu => (hnext k u hu).2.2)
       hmn ht.2).symm⟩
 
-theorem historyCanonicalSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem historyCanonicalSupply_of_diagonal {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (hcompat : ∀ m n : ℕ, m ≤ n → ∀ t ∈ Icc (0 : ℝ) (m : ℝ),
       (p m).delta t = (p n).delta t ∧ (p m).neckRadius t = (p n).neckRadius t ∧
@@ -54,7 +53,7 @@ theorem historyCanonicalSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.M
       ((p n).neckRadius t ^ 2)⁻¹ < metricScalarAt
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
         ((F.tower.history n).toHistory.stageMetric
           ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
         W.capTubeHasNeckChart ε) :
@@ -65,7 +64,7 @@ theorem historyCanonicalSupply_of_diagonal {P : OrientedThreeStage.{u}} {g : P.M
   rw [(CutoffParameters.diagonal_eq_on_prefix p hcompat n ht).2.1] at hx
   exact hobs n t x hx
 
-theorem historyCanonicalSupply_of_states {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem historyCanonicalSupply_of_states {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (p : ℕ → CutoffParameters)
     (hcompat : ∀ m n : ℕ, m ≤ n → ∀ t ∈ Icc (0 : ℝ) (m : ℝ),
       (p m).delta t = (p n).delta t ∧ (p m).neckRadius t = (p n).neckRadius t ∧
@@ -77,7 +76,7 @@ theorem historyCanonicalSupply_of_states {P : OrientedThreeStage.{u}} {g : P.Met
       ∀ x : ((Hs n).toHistory.stageAt t).Carrier,
         ((p n).neckRadius t ^ 2)⁻¹ < metricScalarAt
           ((Hs n).toHistory.stageMetric ((Hs n).toHistory.activeStage t) t) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           ((Hs n).toHistory.stageMetric ((Hs n).toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) :
     HistoryCanonicalSupply F (CutoffParameters.diagonal p).neckRadius ε C1 C2 := by
@@ -87,14 +86,14 @@ theorem historyCanonicalSupply_of_states {P : OrientedThreeStage.{u}} {g : P.Met
       ∀ (t : Icc (0 : ℝ) J.toHistory.horizon) (x : (J.toHistory.stageAt t).Carrier),
         ((p n).neckRadius t ^ 2)⁻¹ < metricScalarAt
           (J.toHistory.stageMetric (J.toHistory.activeStage t) t) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
           (J.toHistory.stageMetric (J.toHistory.activeStage t) t) ε C1 C2 x,
           W.capTubeHasNeckChart ε := by
     rintro J rfl
     exact canonical_restrict (Hs n) (a n) (p n).neckRadius (E n) (haE n) (hstate n)
   exact key _ (hF n)
 
-theorem historyCanonicalSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem historyCanonicalSupply_of_chain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ps : ℕ → CutoffParameters)
     (H : ℕ → RetainedCoreHistory.{u}) (E Q b : ℕ → ℝ) {ε C1 C2 : ℝ}
     (hE0 : E 0 = 0) (hHE : ∀ n, (H n).horizon = E n)
@@ -111,7 +110,7 @@ theorem historyCanonicalSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metr
           Q n < metricScalarAt
             (((H (n + 1)).restrict T).toHistory.stageMetric
               (((H (n + 1)).restrict T).toHistory.activeStage t) t) x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
             (((H (n + 1)).restrict T).toHistory.stageMetric
               (((H (n + 1)).restrict T).toHistory.activeStage t) t) ε C1 C2 x,
             W.capTubeHasNeckChart ε)
@@ -129,7 +128,7 @@ theorem historyCanonicalSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metr
   intro n
   exact hchain (n + 1)
 
-theorem canonicalSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalSupply_of_chain {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ps : ℕ → CutoffParameters)
     (H : ℕ → RetainedCoreHistory.{u}) (E Q b : ℕ → ℝ) {ε C1 C2 : ℝ}
     (hE0 : E 0 = 0) (hHE : ∀ n, (H n).horizon = E n)
@@ -146,7 +145,7 @@ theorem canonicalSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
           Q n < metricScalarAt
             (((H (n + 1)).restrict T).toHistory.stageMetric
               (((H (n + 1)).restrict T).toHistory.activeStage t) t) x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
             (((H (n + 1)).restrict T).toHistory.stageMetric
               (((H (n + 1)).restrict T).toHistory.activeStage t) t) ε C1 C2 x,
             W.capTubeHasNeckChart ε)

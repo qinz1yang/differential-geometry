@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric Filter
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Analysis.Parabolic
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis.FixedPoint
 
 open DifferentialGeometry.Analysis.Calculus
 
@@ -155,6 +155,6 @@ theorem exists_projected_fixed_point_tendsto
     simpa only [dist_eq_norm] using hL.dist_le_mul (uN N) (huN_mem N) u hu_mem
   exact ⟨u, hu_mem, huval, uN, huN_mem, huNfix, hconv⟩
 
-end DifferentialGeometry.Analysis.Parabolic
+end DifferentialGeometry.Analysis.FunctionalAnalysis.FixedPoint
 
 end

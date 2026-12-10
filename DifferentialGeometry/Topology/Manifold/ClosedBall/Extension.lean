@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {m : ℕ}
 
-local instance Extension.closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1))
+local instance ClosedBall.Extension.closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1))
     (ClosedCell (m + 1)) := Handle.closedCellChartedSpaceSucc m
 private local instance closedCellSmooth : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m

@@ -9,7 +9,7 @@ noncomputable section
 open Set Function
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.SphericalCyclic
+namespace DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -38,11 +38,10 @@ theorem exists_unit_orthogonal_recurrence [FiniteDimensional ℝ E] [Nontrivial 
   rw [show 2 * (μ / 2) = μ by ring]
   exact eq_sub_of_add_eq ha
 
-end DifferentialGeometry.Geometry.SphericalCyclic
+end DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 
 namespace LinearIsometryEquiv
 
-open DifferentialGeometry.Geometry.SphericalCyclic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -51,7 +50,7 @@ theorem exists_rotation_plane [FiniteDimensional ℝ E] [Nontrivial E]
     (hfix2 : ∀ x, A (A x) = x → x = 0) : ∃ v w : E,
     Orthonormal ℝ ![v, w] ∧ ∃ c s : ℝ, 0 < s ∧ c ^ 2 + s ^ 2 = 1 ∧
       A v = c • v + s • w ∧ A w = (-s) • v + c • w := by
-  obtain ⟨v, c, hv, hrec⟩ := exists_unit_orthogonal_recurrence A
+  obtain ⟨v, c, hv, hrec⟩ := DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal.exists_unit_orthogonal_recurrence A
   have hv0 : v ≠ 0 := by intro h; simp [h] at hv
   have hp : A v ≠ v := by
     intro h

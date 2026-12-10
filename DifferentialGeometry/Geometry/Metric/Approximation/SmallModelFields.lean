@@ -48,7 +48,7 @@ open DifferentialGeometry DifferentialGeometry.Manifold Set
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
@@ -82,16 +82,16 @@ theorem smallModelBackFunction_gradientNorm (g : SmoothRiemannianMetric I3 M)
     (S.metric g).inner (S.diffeo.symm x)
       (gradFun (S.metric g) f (S.diffeo.symm x))
       (gradFun (S.metric g) f (S.diffeo.symm x)) := by
-  have heq : Diffeomorph.pullbackMetricCross (S.metric g) S.diffeo.symm = g := by
-    rw [SmallManifoldModel.metric, Diffeomorph.pullbackMetricCross_trans,
-      Diffeomorph.symm_trans_self, Diffeomorph.pullbackMetricCross_refl]
+  have heq : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric g) S.diffeo.symm = g := by
+    rw [SmallManifoldModel.metric, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans,
+      Diffeomorph.symm_trans_self, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
   conv_lhs => rw [← heq]
-  rw [show gradFun (Diffeomorph.pullbackMetricCross (S.metric g) S.diffeo.symm)
+  rw [show gradFun (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric g) S.diffeo.symm)
       (smallModelBackFunction S f) x =
       (S.diffeo.symm.mfderivToContinuousLinearEquiv (by simp) x).symm
         (gradFun (S.metric g) f (S.diffeo.symm x)) from
     gradientFun_pullbackCross (S.metric g) S.diffeo.symm f x hf]
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   rw [← S.diffeo.symm.mfderivToContinuousLinearEquiv_coe (by simp)]
   simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
 
@@ -190,10 +190,10 @@ variable (p : S.Carrier) (c : ℝ) (hc : 0 < c)
 
 def smallModelBackKleinerLottApprox {q : N} {δ : ℝ}
     (P : letI _smallRescaled := S.metricSpace.rescale c hc
-      DifferentialGeometry.MetricGeometry.KleinerLottApprox p q δ) :
+      DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p q δ) :
     letI := mM.rescale c hc
-    DifferentialGeometry.MetricGeometry.KleinerLottApprox (S.diffeo p) q δ := by
-  exact @DifferentialGeometry.MetricGeometry.KleinerLottApprox.comapSourceIsometryAt
+    DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (S.diffeo p) q δ := by
+  exact @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox.comapSourceIsometryAt
     S.Carrier N M (S.metricSpace.rescale c hc) mN (mM.rescale c hc) p q δ P
     (@IsometryEquiv.symm S.Carrier M
       (S.metricSpace.rescale c hc).toPseudoEMetricSpace (mM.rescale c hc).toPseudoEMetricSpace
@@ -203,7 +203,7 @@ def smallModelBackKleinerLottApprox {q : N} {δ : ℝ}
 omit [IsManifold I3 ∞ M] [TopologicalSpace N] [ChartedSpace E3 N] in
 theorem smallModelBackKleinerLottApprox_apply {q : N} {δ : ℝ}
     (P : letI _smallRescaled := S.metricSpace.rescale c hc
-      DifferentialGeometry.MetricGeometry.KleinerLottApprox p q δ) (x : M) :
+      DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox p q δ) (x : M) :
     letI := S.metricSpace.rescale c hc
     letI := mM.rescale c hc
     (smallModelBackKleinerLottApprox (mM := mM) S p c hc P).toFun x =
@@ -211,4 +211,4 @@ theorem smallModelBackKleinerLottApprox_apply {q : N} {δ : ℝ}
 
 end MetricFields
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Geometry.Metric.Approximation

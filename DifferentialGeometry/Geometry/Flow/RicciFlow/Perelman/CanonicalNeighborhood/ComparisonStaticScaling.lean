@@ -41,9 +41,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open _root_.Bundle Set
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -52,15 +52,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N M : Type*}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rescaleStatic
-    {h : SmoothRiemannianMetric I N} {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
+def _root_.DifferentialGeometry.Geometry.Neck.MetricComparisonOn.rescaleStatic
+    {h : SmoothRiemannianMetric I N} {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {F : N → M} {K : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    (C : Geometry.Metric.Comparison.MetricComparisonOn (fun _ => h) (fun _ => g) F K times order eps)
+    (C : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => h) (fun _ => g) F K times order eps)
     {t : ℝ} (ht : t ∈ times) (heps : 0 ≤ eps)
     (c d : ℝ) (hc : 0 < c) (hd : 0 < d) (T : Set ℝ) :
-    Geometry.Metric.Comparison.MetricComparisonOn (fun _ => scaleMetric c hc h) (fun _ => scaleMetric d hd g)
+    DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => scaleMetric c hc h) (fun _ => scaleMetric d hd g)
       F K T order
       ((max 1 (Real.sqrt c)⁻¹) ^ (order + 2) *
         (d * eps + |d - c| * Real.sqrt (Module.finrank ℝ E))) := by
@@ -71,7 +71,7 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.re
   have hzero (y : N) (v : Fin 2 → TangentSpace I y) :
       A y v = (d • C.pullback t) y v - (scaleMetric c hc h).inner y (v 0) (v 1) := by
     simp only [A, ContMDiffSection.coe_add, ContMDiffSection.coe_smul, Pi.add_apply,
-      Pi.smul_apply, add_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
+      Pi.smul_apply, add_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, smul_eq_mul,
       metricTensorField_apply, scaleMetric_inner, C.jet_zero]
     ring
   have hclose (a : ℕ) (ha : a ≤ order) (y : N) (hy : y ∈ K) :
@@ -81,22 +81,22 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.re
       have heq : tensor02CovDerivNormWith a (metricTensorField h) h h y =
           metricCovDerivNorm a h h y := by
         unfold tensor02CovDerivNormWith metricCovDerivNorm
-        rw [tensor02_cov_deriv_eq_cov_deriv_of_field, ← metricCovDeriv_eq_covDerivOfField]
+        rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field, ← DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField]
       rw [heq]
       cases a with
       | zero => exact (DifferentialGeometry.Geometry.Metric.metricCovDerivNorm_self_zero h y).le
-      | succ a => rw [covNorm_self_succ]; exact Real.sqrt_nonneg _
+      | succ a => rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_self_succ]; exact Real.sqrt_nonneg _
     have hsum : tensor02CovDerivNormWith a A h h y ≤
         d * eps + |d - c| * Real.sqrt (Module.finrank ℝ E) := by
       apply (DifferentialGeometry.Geometry.Connection.tensor02CovDerivNorm_add_le a (d • C.jet 0 t)
         ((d - c) • metricTensorField h) h h y).trans
-      rw [tensor02CovDerivNormWith_smul, tensor02CovDerivNormWith_smul, abs_of_pos hd]
+      rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02CovDerivNormWith_smul, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02CovDerivNormWith_smul, abs_of_pos hd]
       exact add_le_add (mul_le_mul_of_nonneg_left (C.close a 0 (by omega) t ht y hy) hd.le)
         (mul_le_mul_of_nonneg_left hmetric (abs_nonneg _))
     have hweight : (Real.sqrt c)⁻¹ ^ (a + 2) ≤ (max 1 (Real.sqrt c)⁻¹) ^ (order + 2) :=
       (pow_le_pow_left₀ (inv_nonneg.mpr (Real.sqrt_nonneg c)) (le_max_right _ _) _).trans
         (pow_le_pow_right₀ (le_max_left _ _) (by omega))
-    rw [tensor02CovDerivNormWith_scaleMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02CovDerivNormWith_scaleMetric]
     exact (mul_le_mul_of_nonneg_left hsum (by positivity)).trans
       (mul_le_mul_of_nonneg_right hweight (by positivity))
   refine {
@@ -108,7 +108,7 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.re
     equivalence := ?_
     close := ?_ }
   · intro s y hy v
-    simp only [ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply,
+    simp only [ContMDiffSection.coe_smul, Pi.smul_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply,
       smul_eq_mul, C.pullback_eq t y hy v, scaleMetric_inner]
   · intro s y v
     exact hzero y v
@@ -123,10 +123,10 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.re
     · subst b
       exact hclose a (by omega) y hy
     · have hz : tensor02CovDerivNormWith (I := I) a 0 (scaleMetric c hc h) (scaleMetric c hc h) y = 0 := by
-        rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
-          covDerivOfField_zero_tensor]
-        simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
-          MetricFiberData.inner, map_zero, Real.sqrt_zero]
+        rw [tensor02CovDerivNormWith, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field,
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_zero_tensor]
+        simp only [ContMDiffSection.coe_zero, Pi.zero_apply, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S,
+          DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_zero, Real.sqrt_zero]
       exact hz.le.trans herror
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -8,10 +8,10 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Calculus
-namespace QuadraticForm
+namespace DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
+
+
+
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -63,7 +63,7 @@ theorem norm_le_of_coercive_bilin_eq
     ‖T‖ ≤ (γ * ‖R‖) / α := hdiv
     _ = γ / α * ‖R‖ := by ring
 
-end QuadraticForm
-end Calculus
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm

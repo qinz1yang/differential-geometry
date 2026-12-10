@@ -105,7 +105,7 @@ theorem curvatureDerivativeNorm_cutPieceMap
       curvatureDerivativeNorm g k (cutPieceMap D i x) := by
   let U := (D.component i).interior
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (D.component i).model U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (D.component i).model U.isOpen)
   have hinj : Function.Injective (fun y : U => cutPieceMap D i y.val) := by
     intro y z hyz
     exact Subtype.ext (injOn_cutPieceMap_interior D i y.property z.property hyz)
@@ -163,7 +163,7 @@ theorem image_riemannianBallOf_cutPieceMap
         (isLocalDiffeomorph_cutPieceMap_interior D i x)
         (isLocalDiffeomorph_subtype_val U x)
     obtain ⟨Φ, hΦsource, _, hΦfun⟩ :=
-      DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
         hlocal U.isOpen ⟨p, hpU⟩ (injOn_cutPieceMap_interior D i)
     have hΦmap : (Φ : (D.component i).Carrier → M.Carrier) = cutPieceMap D i := hΦfun
     have hΦder (z : (D.component i).Carrier) :

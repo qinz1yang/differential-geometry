@@ -12,7 +12,7 @@ open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,11 +28,11 @@ omit [BoundarylessManifold I M] in
 theorem exists_tensorPouSobolevHsNorm_toReal_le_iteratedCovGrad_tensorL2Norm_sum
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ T : SmoothCcTensor g r s,
+      ∀ T : Integration.L2.SmoothSections.SmoothCcTensor g r s,
         (tensorPouSobolevHsNorm (I := I) (M := M) g k T).toReal ≤
           C * ∑ j ∈ Finset.range (2 * k + 1),
             tensorL2Norm (I := I) (M := M) g r (s + j)
-              (iteratedCovGrad g r s j T).toFun := by
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T).toFun := by
   classical
   obtain ⟨CB, hCB_nn, hCB⟩ :=
     exists_tensorPouSobolevHsNorm_le_iteratedCovGrad_zero_sum
@@ -43,7 +43,7 @@ theorem exists_tensorPouSobolevHsNorm_toReal_le_iteratedCovGrad_tensorL2Norm_sum
   have hCAfun_nn : ∀ j : ℕ, 0 ≤ CAfun j := fun j =>
     (tensorPouSobolevHsNorm_zero_le_tensorL2Norm
       (I := I) (M := M) g r (s + j)).choose_spec.1
-  have hCAfun_spec : ∀ (j : ℕ) (S : SmoothCcTensor g r (s + j)),
+  have hCAfun_spec : ∀ (j : ℕ) (S : Integration.L2.SmoothSections.SmoothCcTensor g r (s + j)),
       (tensorPouSobolevHsNorm (I := I) (M := M) g 0 S).toReal ≤
         CAfun j * tensorL2Norm (I := I) (M := M) g r (s + j) S.toFun := fun j S =>
     (tensorPouSobolevHsNorm_zero_le_tensorL2Norm
@@ -58,33 +58,33 @@ theorem exists_tensorPouSobolevHsNorm_toReal_le_iteratedCovGrad_tensorL2Norm_sum
     fun j hj => Finset.le_sup' CAfun hj
   refine ⟨CB * CAmax, mul_nonneg hCB_nn hCAmax_nn, fun T => ?_⟩
   set L : ℕ → ℝ := fun j =>
-    tensorL2Norm (I := I) (M := M) g r (s + j) (iteratedCovGrad g r s j T).toFun
+    tensorL2Norm (I := I) (M := M) g r (s + j) (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T).toFun
     with hL_def
   have hL_nn : ∀ j : ℕ, 0 ≤ L j := fun j =>
     tensorL2Norm_nonneg (I := I) (M := M) g r (s + j)
-      (iteratedCovGrad g r s j T).toFun
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T).toFun
   have h_term_le : ∀ j ∈ Finset.range (2 * k + 1),
-      tensorPouSobolevHsNorm (I := I) (M := M) g 0 (iteratedCovGrad g r s j T) ≤
+      tensorPouSobolevHsNorm (I := I) (M := M) g 0 (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T) ≤
         ENNReal.ofReal (CAmax * L j) := by
     intro j hj
     have h_ne_top :
         tensorPouSobolevHsNorm (I := I) (M := M) g 0
-          (iteratedCovGrad g r s j T) ≠ ⊤ :=
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T) ≠ ⊤ :=
       (tensorPouSobolevHsNorm_lt_top (I := I) (M := M) g 0
-        (iteratedCovGrad g r s j T)).ne
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T)).ne
     rw [← ENNReal.ofReal_toReal h_ne_top]
     refine ENNReal.ofReal_le_ofReal ?_
     calc (tensorPouSobolevHsNorm (I := I) (M := M) g 0
-            (iteratedCovGrad g r s j T)).toReal
-        ≤ CAfun j * L j := hCAfun_spec j (iteratedCovGrad g r s j T)
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T)).toReal
+        ≤ CAfun j * L j := hCAfun_spec j (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T)
       _ ≤ CAmax * L j :=
           mul_le_mul_of_nonneg_right (hCAfun_le_max j hj) (hL_nn j)
   have h_sum_le :
       ∑ j ∈ Finset.range (2 * k + 1),
-          tensorPouSobolevHsNorm (I := I) (M := M) g 0 (iteratedCovGrad g r s j T) ≤
+          tensorPouSobolevHsNorm (I := I) (M := M) g 0 (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T) ≤
         ENNReal.ofReal (CAmax * ∑ j ∈ Finset.range (2 * k + 1), L j) := by
     calc ∑ j ∈ Finset.range (2 * k + 1),
-            tensorPouSobolevHsNorm (I := I) (M := M) g 0 (iteratedCovGrad g r s j T)
+            tensorPouSobolevHsNorm (I := I) (M := M) g 0 (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T)
         ≤ ∑ j ∈ Finset.range (2 * k + 1), ENNReal.ofReal (CAmax * L j) :=
           Finset.sum_le_sum h_term_le
       _ = ENNReal.ofReal (∑ j ∈ Finset.range (2 * k + 1), CAmax * L j) :=
@@ -100,7 +100,7 @@ theorem exists_tensorPouSobolevHsNorm_toReal_le_iteratedCovGrad_tensorL2Norm_sum
     calc ENNReal.ofReal CB *
             ∑ j ∈ Finset.range (2 * k + 1),
               tensorPouSobolevHsNorm (I := I) (M := M) g 0
-                (iteratedCovGrad g r s j T)
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T)
         ≤ ENNReal.ofReal CB *
             ENNReal.ofReal (CAmax * ∑ j ∈ Finset.range (2 * k + 1), L j) := by
           exact mul_le_mul_of_nonneg_left h_sum_le (zero_le)
@@ -117,7 +117,7 @@ theorem exists_tensorPouSobolevHsNorm_toReal_le_iteratedCovGrad_tensorL2Norm_sum
       ≤ CB * CAmax * ∑ j ∈ Finset.range (2 * k + 1), L j := h_toReal
     _ = CB * CAmax * ∑ j ∈ Finset.range (2 * k + 1),
           tensorL2Norm (I := I) (M := M) g r (s + j)
-            (iteratedCovGrad g r s j T).toFun := rfl
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s j T).toFun := rfl
 
 end ReverseBridge
 

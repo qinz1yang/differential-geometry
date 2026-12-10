@@ -47,7 +47,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 

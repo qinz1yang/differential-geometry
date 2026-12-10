@@ -52,16 +52,15 @@ open scoped Manifold ContDiff
 namespace AddCircle
 
 open DifferentialGeometry DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 abbrev HsPi (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (ι : Type*) (n : ℕ) := PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))
+    (ι : Type*) (n : ℕ) := PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (n : ℝ))
 
 def inclusionPi
     {ι : Type*} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n m : ℕ} (h : n ≤ m) : HsPi g ι m →L[ℝ] HsPi g ι n :=
   ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0) (by exact_mod_cast h))
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0) (by exact_mod_cast h))
 
 def derivativePi
     {ι : Type*} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -74,7 +73,7 @@ private theorem inclusionPi_injective
   intro x y hxy
   apply PiLp.ext
   intro i
-  exact tensorHsInclusion_injective (by exact_mod_cast h) (congrArg (fun z => z i) hxy)
+  exact Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (by exact_mod_cast h) (congrArg (fun z => z i) hxy)
 
 theorem derivativePi_comp_inclusionPi
     {ι : Type*} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -105,7 +104,7 @@ private theorem exists_derivativePi_lift
       (fun _ => y) (fun _ => z) continuousOn_const continuousOn_const (by
         intro t ht i
         simpa only [derivativePi, inclusionPi, ContinuousLinearMap.piLpMap_apply,
-          tensorHsInclusion_refl_apply] using congrArg (fun v => v i) hyz)
+          Tensor.SobolevScale.Embedding.tensorHsInclusion_refl_apply] using congrArg (fun v => v i) hyz)
   have hwJ : inclusionPi g (show n + 1 + m ≤ n + 2 + m by omega) (w ()) = y :=
     hw () (Set.mem_univ ())
   refine ⟨w (), hwJ, ?_⟩
@@ -122,10 +121,10 @@ theorem exists_norm_piLp_le_max_of_iteratedParameterDerivativeHs
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ) :
     ∃ C ≥ (0 : ℝ), ∀ x : PiLp 2 (fun _ : ι =>
-        TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)),
+        Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)),
       ‖x‖ ≤ C * max
         ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
               ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ))) x‖
         ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -190,9 +189,9 @@ private theorem exists_derivativePi_timeL2_lift
   let QL := derivativePi (ι := ι) g (n + 1) m
   let K := inclusionPi (ι := ι) g (show n + 1 ≤ n + 2 by omega)
   have hcompat : ∀ᵐ t ∂timeMeasure T, ∀ i : ι,
-      tensorHsInclusion (le_refl (((n + 1 : ℕ) : ℝ)))
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (le_refl (((n + 1 : ℕ) : ℝ)))
           (iteratedParameterDerivativeHs g (n + 1) m (y t i)) =
-        tensorHsInclusion
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (by exact_mod_cast (show n + 1 ≤ n + 2 by omega) :
             ((n + 1 : ℕ) : ℝ) ≤ ((n + 2 : ℕ) : ℝ)) (z t i) := by
     filter_upwards [QL.coeFn_compLpL y, K.coeFn_compLpL z] with t hQt hKt
@@ -201,7 +200,7 @@ private theorem exists_derivativePi_timeL2_lift
         ((congrArg (fun v : timeL2 (HsPi g ι (n + 1)) T => v t) hyz).trans hKt)
     intro i
     simpa only [QL, K, derivativePi, inclusionPi, ContinuousLinearMap.piLpMap_apply,
-      tensorHsInclusion_refl_apply] using congrArg (fun v => v i) ht
+      Tensor.SobolevScale.Embedding.tensorHsInclusion_refl_apply] using congrArg (fun v => v i) ht
   obtain ⟨x, hx⟩ := exists_timeL2_tensorHsInclusion_eq_of_iteratedParameterDerivative_lift
     (ι := ι) g n m (T := T) (σ := ((n + 1 : ℕ) : ℝ)) le_rfl y z hcompat
   have hxJ : (inclusionPi g (show n + 1 + m ≤ n + 2 + m by omega)).compLpL
@@ -215,10 +214,10 @@ theorem exists_norm_timeL2_le_max_of_iteratedParameterDerivativeHs
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ) (T : ℝ) :
     ∃ C ≥ (0 : ℝ), ∀ x : timeL2 (PiLp 2 (fun _ : ι =>
-        TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T,
+        Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T,
       ‖x‖ ≤ C * max
         ‖(ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
               ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ)))).compLpL
                 2 (timeMeasure T) x‖
@@ -284,10 +283,10 @@ private theorem tendstoUniformlyOn_of_fixed_graph_estimate
 theorem tendsto_timeL2_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
     {ι P : Type*} [Fintype ι] {l : Filter P}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ) (T : ℝ)
-    (W₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T)
-    (W : P → timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T) :
+    (W₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T)
+    (W : P → timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T) :
     let J := (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
           ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ)))).compLpL 2 (timeMeasure T)
     let D := (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -304,15 +303,15 @@ theorem tendsto_timeL2_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
 theorem tendstoUniformlyOn_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
     {ι P X : Type*} [Finite ι] {l : Filter P} {s : Set X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ)
-    (W₀ : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)))
-    (W : P → X → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)))
+    (W₀ : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)))
+    (W : P → X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)))
     (hJ : TendstoUniformlyOn (fun p x =>
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
             ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ)))) (W p x))
       (fun x => (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
             ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ)))) (W₀ x)) l s)
     (hD : TendstoUniformlyOn (fun p x =>

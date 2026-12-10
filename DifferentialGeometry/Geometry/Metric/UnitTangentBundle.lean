@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle Set
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -58,7 +58,7 @@ theorem continuous_metric_quadraticForm
     (g.contMDiff.continuous.comp (FiberBundle.continuous_proj E (TangentSpace I)))
 
 theorem continuous_tensorQuadraticForm_tangentBundle
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) 2) :
     Continuous (fun p : TangentBundle I M =>
       tensorQuadraticForm (I := I) (M := M) (A p.proj) p.2) := by
@@ -80,7 +80,7 @@ theorem continuous_tensorQuadraticForm_tangentBundle
       TotalSpace.mk' (Tensor0SModel 2 Real E)
         (E := fun y : M => Tensor0SSpace 2 I y) (b p) (A (b p))) :=
     hAsec.comp hb
-  have hEval := TensorMultilinear.continuous_section_apply_base
+  have hEval := Multilinear.Bundle.continuous_section_apply_base
     (𝕜 := Real) (I := I) (M := M) (P := TangentBundle I M)
     (n := 2) b hb (fun p => A (b p)) hA v hv
   exact hEval.congr fun _ => rfl

@@ -15,7 +15,7 @@ open scoped Topology
 namespace DifferentialGeometry.Geometry
 
 theorem exists_monotone_lift_of_three_fixed {σ : C(loopCircle, loopCircle)}
-    (hσ : IsWeaklyMonotoneOnce σ) (θ : Fin 3 → loopCircle) (hθ : Function.Injective θ)
+    (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ) (θ : Fin 3 → loopCircle) (hθ : Function.Injective θ)
     (hfix : ∀ j, σ (θ j) = θ j) :
     ∃ ψ : ℝ → ℝ, Continuous ψ ∧ (∀ t : ℝ, (ψ t : loopCircle) = σ (t : loopCircle)) ∧
       Monotone ψ ∧ ∀ t, ψ (t + 1) = ψ t + 1 := by
@@ -24,7 +24,7 @@ theorem exists_monotone_lift_of_three_fixed {σ : C(loopCircle, loopCircle)}
   obtain ⟨t₂, ht₂⟩ := QuotientAddGroup.mk_surjective (θ 2)
   set σ' : C(loopCircle, loopCircle) := (loopShift (-t₀)).comp (σ.comp (loopShift t₀))
     with hσ'
-  have hσ'w : IsWeaklyMonotoneOnce σ' :=
+  have hσ'w : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ' :=
     (isWeaklyMonotoneOnce_loopShift (-t₀)).comp
       (hσ.comp (isWeaklyMonotoneOnce_loopShift t₀))
   have hσ'apply : ∀ x : ℝ,

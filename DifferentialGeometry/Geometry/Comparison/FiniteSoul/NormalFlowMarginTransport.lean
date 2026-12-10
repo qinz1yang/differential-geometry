@@ -16,15 +16,15 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -51,7 +51,7 @@ theorem inner_le_of_finiteMinimizingDirectionsTo_of_isometry
       g.inner q (X q) u ≤ -κ) :
     ∀ y, A ≤ dist n y → ∀ v ∈ G.finiteMinimizingDirectionsTo {n} y, G.inner y (W y) v ≤ -κ := by
   intro y hy v hv
-  have hmem := Riemannian.Exponential.mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry g hr
+  have hmem := DifferentialGeometry.Geometry.Exponential.mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry g hr
     hnorm G hr' hGnorm hF hFi hinner hv
   rw [image_singleton] at hmem
   rw [hinner, hWX]
@@ -59,4 +59,4 @@ theorem inner_le_of_finiteMinimizingDirectionsTo_of_isometry
 
 end Transport
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

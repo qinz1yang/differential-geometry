@@ -3,6 +3,8 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
 
+open DifferentialGeometry.Analysis.ODE
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -12,7 +14,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -110,4 +112,4 @@ theorem exists_compactSupport_diffeomorph_flow_Ck {r : ℕ} (hr : 1 ≤ r)
     fun s t x => hasMFDerivAt_finiteOrderFlow V hW hK hsupp s t x,
     fun s t _ hx => finiteOrderFlowDiffeomorph_eq_self_of_not_mem hr V hV hK hsupp s t hx⟩
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

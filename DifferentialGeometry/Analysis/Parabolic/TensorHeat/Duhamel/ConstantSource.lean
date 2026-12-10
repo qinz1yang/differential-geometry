@@ -30,7 +30,7 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+namespace DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
@@ -45,19 +45,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 def constantHeatResponse (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
-    timeH1 (TensorHs g 0 0 m) T :=
+    timeH1 (Tensor.SobolevScale.TensorHs g 0 0 m) T :=
   timeH1.mk 0 (TimeSobolev.const T
-    (ccTensorToHs g 0 m (scalarCc g ⟨fun _ => c, contMDiff_const⟩)))
+    (TensorHilbert.CovariantJet.ccTensorToHs g 0 m (scalarCc g ⟨fun _ => c, contMDiff_const⟩)))
 
 def constantHeatResponseField (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
-    timeL2 (TensorHs g 0 0 (m + 2)) T :=
+    timeL2 (Tensor.SobolevScale.TensorHs g 0 0 (m + 2)) T :=
   (constantHeatResponse g (m + 2) T c).toFunL2
 
 omit [BoundarylessManifold I M] in
 theorem constantHeatResponse_toFun (g : SmoothRiemannianMetric I M)
     (m T c : ℝ) {t : ℝ} (ht : t ∈ Set.Icc 0 T) :
     (constantHeatResponse g m T c).toFun t =
-      t • ccTensorToHs g 0 m (scalarCc g ⟨fun _ => c, contMDiff_const⟩) := by
+      t • TensorHilbert.CovariantJet.ccTensorToHs g 0 m (scalarCc g ⟨fun _ => c, contMDiff_const⟩) := by
   rw [constantHeatResponse]
   exact (timeH1.toFun_mk_const 0 _ ht).trans (zero_add _)
 
@@ -69,12 +69,12 @@ omit [BoundarylessManifold I M] in
 theorem constantHeatResponse_timeDeriv (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
     timeH1.timeDeriv _ T (constantHeatResponse g m T c) =
       TimeSobolev.const T
-        (ccTensorToHs g 0 m (scalarCc g ⟨fun _ => c, contMDiff_const⟩)) := rfl
+        (TensorHilbert.CovariantJet.ccTensorToHs g 0 m (scalarCc g ⟨fun _ => c, contMDiff_const⟩)) := rfl
 
 omit [BoundarylessManifold I M] in
 theorem constantHeatResponseField_inclusion
     (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
-    (tensorHsInclusion (g := g) (r := 0) (s := 0)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (show m ≤ m + 2 by linarith)).compLpL 2 (timeMeasure T)
         (constantHeatResponseField g m T c) =
       timeH1.toTimeL2 _ T (constantHeatResponse g m T c) := by
@@ -89,7 +89,7 @@ theorem constantHeatResponseField_laplacian
   rw [timeScaleLaplacian,constantHeatResponseField, constantHeatResponse,
     timeH1.compLpL_toFunL2_mk_const, map_zero,
     tensorScaleLaplacian_ccTensorToHs_scalarCc_const, TimeSobolev.const_zero]
-  exact map_zero (timeH1.toTimeL2 (TensorHs g 0 0 m) T)
+  exact map_zero (timeH1.toTimeL2 (Tensor.SobolevScale.TensorHs g 0 0 m) T)
 
 omit [BoundarylessManifold I M] in
 theorem constantHeatResponse_equation
@@ -97,8 +97,8 @@ theorem constantHeatResponse_equation
     timeH1.timeDeriv _ T (constantHeatResponse g m T c) =
       timeScaleLaplacian m (constantHeatResponseField g m T c) +
       TimeSobolev.const T
-        (ccTensorToHs g 0 m (scalarCc g ⟨fun _ => c, contMDiff_const⟩)) := by
+        (TensorHilbert.CovariantJet.ccTensorToHs g 0 m (scalarCc g ⟨fun _ => c, contMDiff_const⟩)) := by
   rw [constantHeatResponseField_laplacian, zero_add, constantHeatResponse_timeDeriv]
 
-end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+end DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel
 end

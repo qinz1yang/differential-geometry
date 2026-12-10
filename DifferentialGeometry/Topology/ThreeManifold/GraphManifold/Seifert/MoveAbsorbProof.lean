@@ -9,9 +9,9 @@ set_option autoImplicit false
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem moveAbsorb : MoveAbsorb.{u} :=
   moveAbsorb_of_contractionRecollar contractionRecollar
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

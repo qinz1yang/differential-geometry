@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 section RealLine
 
@@ -33,9 +33,9 @@ def realProdFinOneIsometry : WithLp 2 (ℝ × Y) ≃ᵢ WithLp 2 (EuclideanSpace
 
 end RealLine
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
 variable {p : X} {q : Y} {δ : ℝ}
@@ -107,16 +107,16 @@ theorem exists_finOne_split {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p
         (WithLp.toLp 2 (0, q)) δ,
       ∀ x, (@KleinerLottApprox.toFun X _ m _ _ _ _ f' x).fst =
         EuclideanSpace.single 0 (@KleinerLottApprox.toFun X _ m _ _ _ _ f x).fst := by
-  have he : DifferentialGeometry.MetricGeometry.realProdFinOneIsometry Y (WithLp.toLp 2 ((0 : ℝ), q)) =
+  have he : DifferentialGeometry.Geometry.Metric.Approximation.realProdFinOneIsometry Y (WithLp.toLp 2 ((0 : ℝ), q)) =
       WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), q) := by
     change WithLp.toLp 2 (EuclideanSpace.single 0 (0 : ℝ), q) = _
     simp
-  exact ⟨@KleinerLottApprox.mapTargetIsometryAt X _ _ m _ _ _ _ _ f (DifferentialGeometry.MetricGeometry.realProdFinOneIsometry Y)
+  exact ⟨@KleinerLottApprox.mapTargetIsometryAt X _ _ m _ _ _ _ _ f (DifferentialGeometry.Geometry.Metric.Approximation.realProdFinOneIsometry Y)
     _ he, fun x => rfl⟩
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 theorem exists_of_basepoint_eq {X Y : Type*} {m : MetricSpace X} [MetricSpace Y]
     {p p' : X} (h : p = p') {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m _ p q δ) :
@@ -132,4 +132,4 @@ theorem exists_kleinerLott_of_metric_eq {X Y : Type*} {m₁ m₂ : MetricSpace X
   subst h
   exact ⟨f, rfl⟩
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

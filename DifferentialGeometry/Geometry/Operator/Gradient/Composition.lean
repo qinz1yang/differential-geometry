@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
 public section
 
 noncomputable section
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Operator
@@ -33,7 +33,7 @@ theorem differential1FormFun_comp {φ : ℝ → ℝ} {u : M → ℝ} {x : M}
       smul_eq_mul, mul_comm] using hchain
   unfold differential1FormFun
   rw [show (fun y => φ (u y)) = φ ∘ u by rfl, hmvcomp]
-  change dualToCotangentLinear (I := I)
+  change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.dualToCotangentLinear (I := I)
     (deriv φ (u x) • (mvfderiv (I := I) u x).toLinearMap) = _
   exact map_smul _ _ _
 
@@ -43,7 +43,7 @@ theorem normSq0S_differential1FormFun_comp
     (hu : MDifferentiableAt I 𝓘(ℝ, ℝ) u x) :
     normSq0S (I := I) g x 1 (differential1FormFun (I := I) (fun y => φ (u y)) x) =
       (deriv φ (u x)) ^ 2 * normSq0S (I := I) g x 1 (differential1FormFun (I := I) u x) := by
-  rw [differential1FormFun_comp hφ hu, normSq0S_smul]
+  rw [differential1FormFun_comp hφ hu, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul]
 
 theorem normSq0S_differential1FormFun_exp_neg_le
     (g : SmoothRiemannianMetric I M) {u : M → ℝ} {a L : ℝ} {x : M}

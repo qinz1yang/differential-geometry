@@ -8,9 +8,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 set_option autoImplicit false
 
@@ -61,7 +60,7 @@ theorem good_comp_isometry (H : FiniteVolumeHyperbolicModel.{u})
         (fun x : (⟨(Φ : H.Carrier → H.Carrier) '' (U : Set H.Carrier),
           image_opens_isOpen Φ hUΦ⟩ : Opens H.Carrier) => φ x) := by
       rw [hW]; exact hemb
-    exact hemb'.comp_diffeomorph (PartialDiffeomorph.toOpensDiffeo Φ hUΦ)
+    exact hemb'.comp_diffeomorph (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hUΦ)
   · have hep : e p ∈ U' := hU' ⟨p, hp, rfl⟩
     change Geometry.Hyperbolic.ckErr H gN c (fun q => φ (e q)) k p < β
     rw [ckErr_comp_isometry_source H H e he he' hiso gN U' φ hφ hinj c hc k p hep]

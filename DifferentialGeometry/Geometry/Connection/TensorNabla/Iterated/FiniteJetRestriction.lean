@@ -12,8 +12,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Filter TopologicalSpace DifferentialGeometry.TensorLieDeriv
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open Bundle Set Filter TopologicalSpace DifferentialGeometry.Geometry.Connection.TensorNabla
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -138,14 +138,14 @@ theorem iteratedMetricCovariantDerivative_restrictOpen (G : SmoothRiemannianMetr
 theorem tensor0SFiberNorm_iteratedMetricCovariantDerivative_restrictOpen
     (G : SmoothRiemannianMetric I M) (U : Opens M) [T2Space U] {s : ℕ}
     (A : (x : M) → Tensor0SSpace s I x) (k : ℕ) (x : U) :
-    tensor0SFiberNorm (G.restrictOpen U) x (s + k)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm (G.restrictOpen U) x (s + k)
         (iteratedMetricCovariantDerivative (G.restrictOpen U) s
           (fun z : U => Tensor0SSpace.ofModel (I := I) (x := z)
             (Tensor0SSpace.toModel (A (z : M)))) k x) =
-      tensor0SFiberNorm G (x : M) (s + k) (iteratedMetricCovariantDerivative G s A k (x : M)) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm G (x : M) (s + k) (iteratedMetricCovariantDerivative G s A k (x : M)) := by
   rw [iteratedMetricCovariantDerivative_restrictOpen]
-  unfold tensor0SFiberNorm
-  rw [normSq0S_restrictOpen_apply]
+  unfold DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply]
   rfl
 
 end DifferentialGeometry.Geometry.Connection

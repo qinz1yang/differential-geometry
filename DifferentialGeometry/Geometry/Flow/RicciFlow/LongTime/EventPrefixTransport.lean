@@ -7,7 +7,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -15,8 +14,6 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped NNReal Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -25,8 +22,8 @@ universe u
 
 namespace ObservedHistory
 
-theorem canonicalWitness_and_scalarDerivativeBound_of_tracedRegion {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.canonicalWitness_and_scalarDerivativeBound_of_tracedRegion {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+    (Kh : ℕ → EventData.ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -74,7 +71,7 @@ theorem canonicalWitness_and_scalarDerivativeBound_of_tracedRegion {eps C1' C2' 
         ((Kh n).activeStage_mono hvt) x,
         Cg * R n < metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) →
-        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
+        ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Kh n).stageMetric ((Kh n).activeStage v) v) eps C1' C2'
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)),
           Wt.capTubeHasNeckChart eps) ∧
     (∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
@@ -125,7 +122,7 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-private theorem exists_trace_of_stage_eq_P6CD (H : ObservedHistory.{u})
+private theorem exists_trace_of_stage_eq_P6CD (H : EventData.ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
@@ -136,7 +133,7 @@ private theorem activeStage_eq_of_mem_slab_P6CD (K : RetainedCoreHistory.{u})
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
     K.toHistory.activeStage τ = j.castSucc :=
   (K.toHistory.mem_stageDomain_iff τ j.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+    simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
 private theorem mem_ball_of_incoming_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
@@ -148,7 +145,7 @@ private theorem mem_ball_of_incoming_P6CD (K : RetainedCoreHistory.{u}) (j : Fin
   subst hm
   obtain rfl := eq_of_heq hx
   obtain rfl := eq_of_heq hy
-  rw [ObservedHistory.stageMetric_castSucc_apply]
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
 private theorem scalar_of_incoming_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
@@ -158,26 +155,26 @@ private theorem scalar_of_incoming_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K
       (K.toHistory.event j).incoming.flow.scalar v z := by
   subst hm
   obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_castSucc_apply]
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
 private theorem witness_of_stage_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ) {ε C1 C2 : ℝ}
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
-    (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
+    (h : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
       W.capTubeHasNeckChart ε) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v) ε C1 C2 z,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v) ε C1 C2 z,
       W.capTubeHasNeckChart ε := by
   subst hm
   obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_castSucc_apply] at h
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
 end RetainedCoreHistory
 
 namespace ObservedHistory
 
-theorem hgrad_of_selection_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hgrad_of_selection_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} (hjt : ∀ n, (K n).time (j n).castSucc < t n)
@@ -235,8 +232,8 @@ theorem hgrad_of_selection_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
       ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
       t n - B / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
       Cg * R n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x →
-      ∀ w : TangentSpace ThreeModel x,
-        |scalarDifferential ((K n).toHistory.event (j n)).incoming.flow v x w| ≤
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential ((K n).toHistory.event (j n)).incoming.flow v x w| ≤
           (C2'.toNNReal : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x *
             Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar v x) *
             Real.sqrt
@@ -292,10 +289,10 @@ section Seq
 variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
   {hjt : ∀ n, (K n).time (j n).castSucc < t n} {htj : ∀ n, t n < (K n).time (j n).succ}
   {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon} {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
-  {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
+  {Hs : ℕ → EventData.ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-theorem tracedC_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.tracedC_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {F : Filter ℕ} {ρ δ C : ℕ → ℝ}
     (h : ∀ᶠ n in F, (Hs n).isTracedRegion (ts n) (ys n) (ρ n) (δ n) (C n)) :
@@ -303,7 +300,7 @@ theorem tracedC_of_eventPrefix
   h.mono fun n hn => (K n).isTracedRegion_of_eventPrefix' (j n) (hjt n) (htj n) (Hs n) (hHs n)
     (ts n) (σ n) (hσ n) (ys n) (y n) (hys n) hn
 
-theorem hwitC_seq_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hwitC_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ε C1s C2s : ℝ} {qs : ℕ → ℝ}
     (hK : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T Kc : ℝ, 0 < D → 0 < T → 0 ≤ Kc →
@@ -318,7 +315,7 @@ theorem hwitC_seq_of_eventPrefix
           qs n < metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
               ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v) ε C1s C2s
               (tr.point ((K n).toHistory.activeStage v) le_rfl
                 ((K n).toHistory.activeStage_mono hvt)),
@@ -334,15 +331,15 @@ theorem hwitC_seq_of_eventPrefix
           ((Hs n).activeStage_mono hvt) x,
           qs n < metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage v) v)
             (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)) →
-          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) ε C1s C2s
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((Hs n).stageMetric ((Hs n).activeStage v) v) ε C1s C2s
               (tr.point ((Hs n).activeStage v) le_rfl ((Hs n).activeStage_mono hvt)),
             Wt.capTubeHasNeckChart ε := by
   intro φ hφ D T Kc hD hT hKc htr
-  filter_upwards [hK φ hφ D T Kc hD hT hKc (tracedC_of_eventPrefix hHs hσ hys htr)] with n hn
+  filter_upwards [hK φ hφ D T Kc hD hT hKc (EventData.ObservedHistory.tracedC_of_eventPrefix hHs hσ hys htr)] with n hn
   exact (K n).hwit_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 
-theorem hbcadC_seq_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hbcadC_seq_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n))
     (hK : ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -399,7 +396,7 @@ theorem hbcadC_seq_of_eventPrefix
   obtain ⟨C, hC⟩ := hK A Dd hA hDd
   refine ⟨C, fun φ hφ σ' hσ' Dw hDw T Kc hT hKc htr => ?_⟩
   filter_upwards [hC φ hφ σ' hσ' Dw hDw T Kc hT hKc
-    (tracedC_of_eventPrefix hHs hσ hys htr)] with n hn
+    (EventData.ObservedHistory.tracedC_of_eventPrefix hHs hσ hys htr)] with n hn
   exact (K n).hbcad_of_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n) (hσ n)
     (ys n) (y n) (hys n) hn
 

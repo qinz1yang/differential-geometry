@@ -14,11 +14,11 @@ theorem IsCombinatorialManifold.supported_image_preserving_carrier {E : Type*}
     (S K N : Geometry.SimplicialComplex ℝ E)
     [Finite S.faces] [Finite K.faces] [Finite N.faces]
     (hK : IsCombinatorialManifold 2 K) (hconn : IsConnected K.space)
-    (hKS : K.space ⊆ interior S.space) (hgen : CarriesFundamentalGroupOnto K.space S.space)
+    (hKS : K.space ⊆ interior S.space) (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K.space S.space)
     {Φ : E → E} (hΦ : IsPLHomeomorphOn Φ univ univ)
     (hfix : EqOn Φ id (interior S.space)ᶜ) (hNspace : N.space = Φ '' K.space) :
     IsCombinatorialManifold 2 N ∧ IsConnected N.space ∧ IsCompact N.space ∧
-      N.space ⊆ interior S.space ∧ CarriesFundamentalGroupOnto N.space S.space ∧
+      N.space ⊆ interior S.space ∧ DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto N.space S.space ∧
       Φ '' S.space = S.space ∧ Φ '' interior S.space = interior S.space := by
   let H : E ≃ₜ E :=
     { toFun := Φ
@@ -42,7 +42,7 @@ theorem IsCombinatorialManifold.supported_image_preserving_carrier {E : Type*}
     exact image_mono hKS
   have hNgen := hgen.image_of_compact (isPolyhedron_space S).isCompact
     H.continuous.continuousOn H.injective.injOn
-  change CarriesFundamentalGroupOnto (Φ '' K.space) (Φ '' S.space) at hNgen
+  change DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Φ '' K.space) (Φ '' S.space) at hNgen
   rw [hHS, ← hNspace] at hNgen
   exact ⟨hK.of_isPLHomeomorphOn hKN, hNconn, (isPolyhedron_space N).isCompact,
     hNint, hNgen, hHS, hHint⟩
@@ -51,12 +51,12 @@ theorem IsCombinatorialManifold.exists_supported_image_preserving_carrier {E : T
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (S K : Geometry.SimplicialComplex ℝ E) [Finite S.faces] [Finite K.faces]
     (hK : IsCombinatorialManifold 2 K) (hconn : IsConnected K.space)
-    (hKS : K.space ⊆ interior S.space) (hgen : CarriesFundamentalGroupOnto K.space S.space)
+    (hKS : K.space ⊆ interior S.space) (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K.space S.space)
     {Φ : E → E} (hΦ : IsPLHomeomorphOn Φ univ univ)
     (hfix : EqOn Φ id (interior S.space)ᶜ) :
     ∃ N : Geometry.SimplicialComplex ℝ E, N.faces.Finite ∧ N.space = Φ '' K.space ∧
       IsCombinatorialManifold 2 N ∧ IsConnected N.space ∧ IsCompact N.space ∧
-      N.space ⊆ interior S.space ∧ CarriesFundamentalGroupOnto N.space S.space ∧
+      N.space ⊆ interior S.space ∧ DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto N.space S.space ∧
       Φ '' S.space = S.space ∧ Φ '' interior S.space = interior S.space := by
   have hΦK := hΦ.isPiecewiseAffineOn.mono_of_isPolyhedron
     (isPolyhedron_space K) (subset_univ K.space)

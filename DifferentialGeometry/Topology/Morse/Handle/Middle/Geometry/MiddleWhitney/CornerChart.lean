@@ -17,7 +17,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 open scoped Manifold ContDiff _root_.Topology
 
@@ -98,17 +98,17 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
   have hYnf : morseNormalForm (D.chart p hp).hk (f p) Y = f p + ε := by
     rw [← (D.chart p hp).hnorm Y hYR', hYland, hfland]
   have hYv : posPart (D.chart p hp).hk Y ≠ 0 :=
-    ModelField.posPart_ne_zero_of_lt_nf (D.chart p hp).hk (c := f p) (by rw [hYnf]; linarith)
+    Morse.Strip.Foundations.posPart_ne_zero_of_lt_nf (D.chart p hp).hk (c := f p) (by rw [hYnf]; linarith)
   have hYu : negPart (D.chart p hp).hk Y = 0 := by
-    have h0 : ModelField.scaledNegativePart (D.chart p hp).hk Y = 0 := by
+    have h0 : Morse.Strip.Foundations.scaledNegativePart (D.chart p hp).hk Y = 0 := by
       have : D.sardMap p hq ε c ε hp w = 0 := hSw
       unfold sardMap at this
       rwa [hYsymm] at this
-    exact (ModelField.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hYv).1 h0
+    exact (Morse.Strip.Foundations.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hYv).1 h0
   have hYsph : Y ∈ (D.chart p hp).rightModelSphere ε := by
     refine ⟨hYu, ?_⟩
     have := hYnf
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hYu,
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hYu,
       norm_zero] at this
     linarith
   have hxR : x ∈ D.rightSphere p hp ε c := by
@@ -221,10 +221,10 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
       (contMDiffAt_iff_contDiffAt.1 c4).differentiableAt (by simp)
     have hNd : DifferentiableAt ℝ
         (fun u => negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.landing p hq ε c ε u))) w :=
-      (ModelField.negPartL (D.chart p hp).hk).differentiableAt.comp w hYd
+      (Morse.Strip.Foundations.negPartL (D.chart p hp).hk).differentiableAt.comp w hYd
     have hsd : DifferentiableAt ℝ
         (fun u => ‖posPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.landing p hq ε c ε u))‖) w :=
-      DifferentiableAt.norm ℝ ((ModelField.posPartL (D.chart p hp).hk).differentiableAt.comp w hYd)
+      DifferentiableAt.norm ℝ ((Morse.Strip.Foundations.posPartL (D.chart p hp).hk).differentiableAt.comp w hYd)
         (by change posPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.landing p hq ε c ε w)) ≠ 0
             rw [hYsymm]; exact hYv)
     have hSeq : D.sardMap p hq ε c ε hp =

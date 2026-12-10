@@ -9,11 +9,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -29,16 +29,16 @@ theorem exists_local_pointed_metric_compactness_of_metricCompactSeed
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
     (hseed : ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      ∃ b : MetricCompactSeed (I := I) (X.subseq φ),
-        Nonempty (BoundedGeometryNormalChartData (I := I) (X.subseq φ) b.decay)) :
-    ∃ P : MetricCompactLimit (I := I) X,
+      ∃ b : Gluing.MetricCompactness.MetricCompactSeed (I := I) (X.subseq φ),
+        Nonempty (BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) (X.subseq φ) b.decay)) :
+    ∃ P : Convergence.MetricCompactLimit (I := I) X,
       (∀ k : ℕ, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (∀ k : ℕ,
         let D := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := D.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := D.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := D.smooth
+        let _ : TopologicalSpace (Convergence.MetricSourceDomain (I := I) P.maps k) := D.topology
+        let _ : ChartedSpace H (Convergence.MetricSourceDomain (I := I) P.maps k) := D.charted
+        let _ : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) P.maps k) := D.smooth
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) := by
@@ -70,13 +70,13 @@ theorem exists_metricCompactSeed_of_seqBoundedGeometry
     (hgeom : SeqBoundedGeometry (I := I) X)
     (hinj : BaseInjBound (I := I) X) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      ∃ b : MetricCompactSeed (I := I) (X.subseq φ),
-        Nonempty (BoundedGeometryNormalChartData (I := I) (X.subseq φ) b.decay) := by
+      ∃ b : Gluing.MetricCompactness.MetricCompactSeed (I := I) (X.subseq φ),
+        Nonempty (BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) (X.subseq φ) b.decay) := by
   classical
-  let b : MetricCompactSeed (I := I) X :=
+  let b : Gluing.MetricCompactness.MetricCompactSeed (I := I) X :=
     metricCompactSeedOfBoundedGeometry (I := I) X hcomplete hgeom hinj hconnected
-  have hd : Nonempty (BoundedGeometryNormalChartData (I := I) X b.decay) :=
-    nonempty_bounded_geometry_normal_chart_data (I := I) X hcomplete hconnected hgeom
+  have hd : Nonempty (BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) X b.decay) :=
+    BoundedGeometry.NormalChart.nonempty_bounded_geometry_normal_chart_data (I := I) X hcomplete hconnected hgeom
       b.decay b.realizes
   exact ⟨id, strictMono_id, b, hd⟩
 
@@ -96,7 +96,7 @@ theorem exists_local_pointed_metric_compactness_of_local_boundedGeometry_frontie
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+            ENNReal.ofReal A → CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
     (hfrontier : ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
       SeqMetricComplete (I := I) Y →
       (∀ i : ℕ,
@@ -105,16 +105,16 @@ theorem exists_local_pointed_metric_compactness_of_local_boundedGeometry_frontie
       BaseInjBound (I := I) Y →
       Nonempty (SeqBallGeometry (I := I) Y) →
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-        ∃ b : MetricCompactSeed (I := I) (Y.subseq ψ),
-          Nonempty (BoundedGeometryNormalChartData (I := I) (Y.subseq ψ) b.decay)) :
-    ∃ P : MetricCompactLimit (I := I) X,
+        ∃ b : Gluing.MetricCompactness.MetricCompactSeed (I := I) (Y.subseq ψ),
+          Nonempty (BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) (Y.subseq ψ) b.decay)) :
+    ∃ P : Convergence.MetricCompactLimit (I := I) X,
       (∀ k : ℕ, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (∀ k : ℕ,
         let D := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := D.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := D.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := D.smooth
+        let _ : TopologicalSpace (Convergence.MetricSourceDomain (I := I) P.maps k) := D.topology
+        let _ : ChartedSpace H (Convergence.MetricSourceDomain (I := I) P.maps k) := D.charted
+        let _ : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) P.maps k) := D.smooth
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) := by
@@ -145,7 +145,7 @@ theorem exists_subseq_seqBallGeometry_and_uniform_injectivityRadius_of_local_jet
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
+            ENNReal.ofReal A → CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
     (A : ℝ) (hA : 0 < A) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
       Nonempty (SeqBallGeometry (I := I) (X.subseq φ)) ∧
@@ -164,8 +164,8 @@ theorem exists_subseq_seqBallGeometry_and_uniform_injectivityRadius_of_local_jet
     PointedRiemannianSeq.connected_subseq hconnected φ
   have hinj' : BaseInjBound (I := I) (X.subseq φ) := hinj.subseq φ
   obtain ⟨ρ, hρ, hρev⟩ :=
-    exists_uniform_injectivity_radius_on_ball_of_seqBallGeometry (I := I) (X.subseq φ)
+    BoundedGeometry.InjectivityRadiusDecay.exists_uniform_injectivity_radius_on_ball_of_seqBallGeometry (I := I) (X.subseq φ)
       hcomplete' hconnected' hinj' (Classical.choice hball) A hA
   exact ⟨φ, hφ, hball, ρ, hρ, hρev⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

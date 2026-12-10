@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -19,9 +18,9 @@ noncomputable section
 
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Family
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open _root_.Bundle MeasureTheory _root_.Metric Set
 
 universe u uE uH
@@ -45,11 +44,11 @@ theorem family_early_slab_volume
     [T2Space (TangentBundle I M)]
     {omega : Real} (h0omega : 0 < omega)
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen 0 omega h0omega) g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega) g_fam)
     {rho : Real} (hrho : 0 < rho) :
     ∃ tau kappa : Real, 0 < tau ∧ tau < omega ∧ 0 < kappa ∧
-      ∀ (t : RealTimeInterval.FlowTime (RealTimeInterval.closedOpen 0 omega h0omega)),
+      ∀ (t : Analysis.TimeInterval.RealTimeInterval.FlowTime (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)),
         (t : Real) ≤ tau →
         ∀ (p : M) {r : Real}, 0 < r → r ≤ rho →
           ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank Real E ≤
@@ -65,7 +64,7 @@ theorem family_early_slab_volume
     linarith
   have hKc : IsCompact (Set.Icc (0 : Real) tau) := isCompact_Icc
   have hK : Set.Icc (0 : Real) tau ⊆
-      (RealTimeInterval.closedOpen 0 omega h0omega).carrier := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega).carrier := by
     intro t ht
     exact ⟨ht.1, ht.2.trans_lt htau_lt⟩
   obtain ⟨kappa, hkappa, hsmall⟩ :=
@@ -75,6 +74,6 @@ theorem family_early_slab_volume
   intro t ht p r hr hrrho
   exact hsmall (t : Real) ⟨t.2.1, ht⟩ p r hr hrrho
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Family
 
 end

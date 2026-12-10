@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 
 noncomputable section
@@ -17,8 +16,6 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Connection
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable

@@ -16,12 +16,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
@@ -31,8 +29,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
@@ -156,7 +154,7 @@ theorem exists_tangential_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     have hup : dist y l < T₀ + 3 * b := by linarith only [(abs_lt.mp hyl).2]
     linarith only [hul, hebT, mul_le_mul_of_nonneg_left hup.le heb1,
       mul_nonneg hb.le heb0]
-  obtain ⟨wP, hwP, hwPl⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm y l
+  obtain ⟨wP, hwP, hwPl⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm y l
     (by rw [hd]; exact hdyl)
   rw [hd] at hwPl
   have htP := abs_lt.mp (htest y (mem_ball.mpr (by linarith only [hyp, hΔ]))
@@ -174,7 +172,7 @@ theorem exists_tangential_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     (by linarith only [hσ, heb0]) (by linarith only [hσ, heb0])
     (DifferentialGeometry.Geometry.Operator.abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit) hwP hsatP X
   have h4 : (4 * b)⁻¹ = b⁻¹ / 4 := by rw [mul_inv]; ring
-  obtain ⟨α', hα'⟩ := DifferentialGeometry.Geometry.Collapse.exists_recentered_product_approx α y (δ := 4 * b)
+  obtain ⟨α', hα'⟩ := DifferentialGeometry.Geometry.Metric.Approximation.exists_recentered_product_approx α y (δ := 4 * b)
     (by linarith only [hb]) (by linarith only [hbone])
     (by rw [h4]; linarith only [hyp, hbinv, hbone, hΔ])
   have hsec' : ∀ z ∈ ball y (4 * b)⁻¹, SectionalBoundedBelowAt g z (-(4 * b) ^ 2) := by
@@ -193,7 +191,7 @@ theorem exists_tangential_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     rw [mem_ball, not_lt] at h
     rw [dist_comm]
     linarith only [h, show 0 < 2 * (Δ / 100) by positivity]
-  obtain ⟨U, hU, hUA⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm y A
+  obtain ⟨U, hU, hUA⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm y A
     (by rw [hd]; exact hyA)
   rw [hd] at hUA
   have hyy : y ∈ ball y (2 * (Δ / 100)) := mem_ball_self (by positivity)

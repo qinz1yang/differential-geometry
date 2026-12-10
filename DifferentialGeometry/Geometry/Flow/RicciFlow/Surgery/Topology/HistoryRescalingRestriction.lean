@@ -9,11 +9,13 @@ public section
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem rescale_activeStage (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
     (t : Icc (0 : ℝ) H.horizon) :
@@ -41,7 +43,7 @@ theorem rescale_stageMetric (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
       rw [dite_eq_left hs, dite_eq_left h]
       change ((H.finalSlab h).rescale r hr).flow.metric t =
         scaleMetric r⁻¹ (inv_pos.mpr hr) ((H.finalSlab h).flow.metric (r * t))
-      exact OrientedThreeStage.ClosedSlab.rescale_metric (H.finalSlab h) r hr t
+      exact DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.rescale_metric (H.finalSlab h) r hr t
     · have hs : ¬(H.rescale r hr).time (Fin.last (H.rescale r hr).eventCount) <
           (H.rescale r hr).horizon :=
         fun hh => h ((div_lt_div_iff_of_pos_right hr).mp hh)
@@ -131,6 +133,6 @@ theorem restrict_rescale (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     ((heq_of_eq (congrArg (fun g => scaleMetric r⁻¹ (inv_pos.mpr hr) g)
       (eq_of_heq hmOld))).trans hnew.symm)
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

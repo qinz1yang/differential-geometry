@@ -9,11 +9,11 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology Matrix.Norms.Elementwise
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open NormalCoordinates
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -41,7 +41,7 @@ theorem fderiv_normalChartDensity_zero
 omit [T2Space M] in
 private theorem normalGram_inverse_zero
     (g : SmoothRiemannianMetric I M) (p : M) :
-    Tensor0SBundle.MetricInverseInBasis g p (chartModelBasis E)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis g p (chartModelBasis E)
       (fun i j => (normalGramMatrix g p 0)⁻¹ i j) := by
   have hunit := (normalGram_det_pos_zero g p).ne'.isUnit
   intro i j
@@ -86,7 +86,7 @@ private theorem trace_inv_normalGram_mul_second_derivative
     Matrix.trace ((normalGramMatrix g p 0)⁻¹ *
       iteratedDeriv 2 (fun t : ℝ => normalGramMatrix g p (t • x)) 0) =
       -(2 / 3 : ℝ) * Curvature.ricciTensor g p x x := by
-  have htrace := Tensor0SBundle.linearMap_trace_eq_sum_inv_inner_apply g p (chartModelBasis E)
+  have htrace := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.linearMap_trace_eq_sum_inv_inner_apply g p (chartModelBasis E)
     (fun i j => (normalGramMatrix g p 0)⁻¹ i j) (normalGram_inverse_zero g p)
     (Curvature.ricciEndo g p x x)
   have hricci : Curvature.ricciTensor g p x x =
@@ -153,9 +153,9 @@ theorem iteratedFDeriv_two_normalChartDensity_zero
     iteratedFDeriv ℝ 2 (normalChartDensity g p) 0 (fun _ => x) =
       -(normalChartDensity g p 0 / 3) * Curvature.ricciTensor g p x x := by
   let L : ℝ →L[ℝ] E := (ContinuousLinearMap.id ℝ ℝ).smulRight x
-  let U := Metric.ball (0 : E) (expMapC2Radius g p)
+  let U := Metric.ball (0 : E) (Exponential.GaussLemma.expMapC2Radius g p)
   have hU : IsOpen U := Metric.isOpen_ball
-  have hzero : L 0 ∈ U := by simpa [L, U] using expMapC2Radius_pos g p
+  have hzero : L 0 ∈ U := by simpa [L, U] using Exponential.GaussLemma.expMapC2Radius_pos g p
   have hcomp := L.iteratedFDerivWithin_comp_right (contDiffOn_normalChartDensity g p)
     hU.uniqueDiffOn (hU.preimage L.continuous).uniqueDiffOn hzero (i := 2)
     (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
@@ -169,4 +169,4 @@ theorem iteratedFDeriv_two_normalChartDensity_zero
       Function.comp_def, L] using h
   exact heq.symm.trans (second_derivative_normalChartDensity_radial_zero g p x)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -19,6 +19,8 @@ public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 public section
 
 set_option autoImplicit false
@@ -30,7 +32,7 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem eventually_edgeSourceSlab_mem_image
     {N : Type*} [MetricSpace N] {M : ℕ → Type*} [∀ i, MetricSpace (M i)]

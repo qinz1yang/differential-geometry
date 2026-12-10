@@ -17,8 +17,7 @@ open scoped BigOperators Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -32,7 +31,7 @@ noncomputable abbrev covariantJetNormSq
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (S : SmoothCcTensor g r s) : ℝ :=
   ∑ q ∈ Finset.range (m + 1),
-    ‖iteratedCovGrad (I := I) g r s q S‖ ^ 2
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q S‖ ^ 2
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
@@ -48,9 +47,9 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless]
 theorem iteratedCovGrad_comp_normSq_eq
     (g : SmoothRiemannianMetric I M) (r s l m : ℕ)
     (S : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g r (s + l) m
-        (iteratedCovGrad (I := I) g r s l S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s (l + m) S‖ ^ 2 := by
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r (s + l) m
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s l S)‖ ^ 2 =
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s (l + m) S‖ ^ 2 := by
   rw [iteratedCovGrad_comp_norm_rs (I := I) (M := M) (r := r) g s l m S]
 
 omit [CompactSpace M] in
@@ -63,12 +62,12 @@ theorem covariantJetNormSq_smul
   have hsum (T : SmoothCcTensor g r s) :
       covariantJetNormSq (I := I) (M := M) g m T =
         ∑ q : Fin (m + 1),
-          ‖iteratedCovGrad (I := I) g r s q T‖ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q T‖ ^ 2 := by
     rw [covariantJetNormSq, ← Fin.sum_univ_eq_sum_range]
   rw [hsum (c • S), hsum S]
   exact DifferentialGeometry.Analysis.sum_sq_seminorm_smul
     (p := fun (q : Fin (m + 1)) (T : SmoothCcTensor g r s) =>
-      ‖iteratedCovGrad (I := I) g r s q T‖)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q T‖)
     (fun q c T => by
       rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs])
     c S
@@ -84,12 +83,12 @@ theorem covariantJetNormSq_add_le
   have hsum (T : SmoothCcTensor g r s) :
       covariantJetNormSq (I := I) (M := M) g m T =
         ∑ q : Fin (m + 1),
-          ‖iteratedCovGrad (I := I) g r s q T‖ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q T‖ ^ 2 := by
     rw [covariantJetNormSq, ← Fin.sum_univ_eq_sum_range]
   rw [hsum (S + V), hsum S, hsum V]
   exact DifferentialGeometry.Analysis.sum_sq_seminorm_add_le
     (p := fun (q : Fin (m + 1)) (T : SmoothCcTensor g r s) =>
-      ‖iteratedCovGrad (I := I) g r s q T‖)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q T‖)
     (fun q T => norm_nonneg _)
     (fun q T U => by
       rw [iteratedCovGrad_add]
@@ -107,12 +106,12 @@ theorem covariantJetNormSq_sub_le
   have hsum (T : SmoothCcTensor g r s) :
       covariantJetNormSq (I := I) (M := M) g m T =
         ∑ q : Fin (m + 1),
-          ‖iteratedCovGrad (I := I) g r s q T‖ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q T‖ ^ 2 := by
     rw [covariantJetNormSq, ← Fin.sum_univ_eq_sum_range]
   rw [hsum (S - V), hsum S, hsum V]
   exact DifferentialGeometry.Analysis.sum_sq_seminorm_sub_le
     (p := fun (q : Fin (m + 1)) (T : SmoothCcTensor g r s) =>
-      ‖iteratedCovGrad (I := I) g r s q T‖)
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q T‖)
     (fun q T => norm_nonneg _)
     (fun q T U => by
       rw [iteratedCovGrad_add]
@@ -153,9 +152,9 @@ theorem iteratedCovGrad_l2_window_mono
     (g : SmoothRiemannianMetric I M) {m n : ℕ} (hmn : m ≤ n)
     (T : SmoothCcTensor g 0 2) :
     Real.sqrt (∑ j ∈ Finset.range m,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
       Real.sqrt (∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :=
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :=
   Real.sqrt_le_sqrt (Finset.sum_le_sum_of_subset_of_nonneg
     (Finset.range_mono hmn) (fun _ _ _ => sq_nonneg _))
 
@@ -165,10 +164,10 @@ omit [I.Boundaryless] in
 theorem iteratedCovGrad_l2_window_le_l1_window (g : SmoothRiemannianMetric I M) (m : ℕ)
     (T : SmoothCcTensor g 0 2) :
     Real.sqrt (∑ j ∈ Finset.range m,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
-      ∑ j ∈ Finset.range m, ‖iteratedCovGrad (I := I) g 0 2 j T‖ := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
+      ∑ j ∈ Finset.range m, ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ := by
   exact sqrt_finset_sum_sq_le_sum (Finset.range m)
-    (fun j => ‖iteratedCovGrad (I := I) g 0 2 j T‖)
+    (fun j => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖)
     (fun _ _ => norm_nonneg _)
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
@@ -197,19 +196,19 @@ theorem covariantJetNormSq_sum_four_le
   have hsum (T : SmoothCcTensor g r s) :
       covariantJetNormSq (I := I) (M := M) g m T =
         ∑ q : Fin (m + 1),
-          ‖iteratedCovGrad (I := I) g r s q T‖ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q T‖ ^ 2 := by
     rw [covariantJetNormSq, ← Fin.sum_univ_eq_sum_range]
   have hu : (∑ j : Fin 4, u j) = A + B + C + D := by
     simp [u, Fin.sum_univ_four]
   have hmain :
       ∑ q : Fin (m + 1),
-          ‖iteratedCovGrad (I := I) g r s q (A + B + C + D)‖ ^ 2 ≤
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q (A + B + C + D)‖ ^ 2 ≤
         4 * ∑ j : Fin 4,
           ∑ q : Fin (m + 1),
-            ‖iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2 := by
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2 := by
     have h := DifferentialGeometry.Analysis.sum_sq_seminorm_sum_le
       (p := fun (q : Fin (m + 1)) (T : SmoothCcTensor g r s) =>
-        ‖iteratedCovGrad (I := I) g r s q T‖)
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q T‖)
       (fun q T => norm_nonneg _)
       (fun q T U => by
         rw [iteratedCovGrad_add]
@@ -220,11 +219,11 @@ theorem covariantJetNormSq_sum_four_le
     simpa [hu, Fintype.card_fin] using h
   have hpoint : (∑ j : Fin 4,
       ∑ q : Fin (m + 1),
-        ‖iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) ≤ 4 * X ^ 2 := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) ≤ 4 * X ^ 2 := by
     calc
       (∑ j : Fin 4,
           ∑ q : Fin (m + 1),
-            ‖iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) ≤
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) ≤
           ∑ _ : Fin 4, X ^ 2 := by
         refine Finset.sum_le_sum ?_
         intro j _
@@ -238,11 +237,11 @@ theorem covariantJetNormSq_sum_four_le
     calc
       covariantJetNormSq (I := I) (M := M) g m (A + B + C + D) =
           ∑ q : Fin (m + 1),
-            ‖iteratedCovGrad (I := I) g r s q (A + B + C + D)‖ ^ 2 :=
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q (A + B + C + D)‖ ^ 2 :=
         hsum _
       _ ≤ 4 * (∑ j : Fin 4,
           ∑ q : Fin (m + 1),
-            ‖iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) := hmain
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) := hmain
       _ ≤ 4 * (4 * X ^ 2) := by nlinarith [hpoint]
   nlinarith [hbound, sq_nonneg X]
 
@@ -263,20 +262,20 @@ theorem covariantJetNormSq_sum_six_le
   have hsum (T : SmoothCcTensor g r s) :
       covariantJetNormSq (I := I) (M := M) g m T =
         ∑ q : Fin (m + 1),
-          ‖iteratedCovGrad (I := I) g r s q T‖ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q T‖ ^ 2 := by
     rw [covariantJetNormSq, ← Fin.sum_univ_eq_sum_range]
   have hu : (∑ j : Fin 6, u j) = t1 + t2 + t3 + t4 + t5 + t6 := by
     simp [u, Fin.sum_univ_six]
   have hmain :
       ∑ q : Fin (m + 1),
-          ‖iteratedCovGrad (I := I) g r s q
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q
             (t1 + t2 + t3 + t4 + t5 + t6)‖ ^ 2 ≤
         6 * ∑ j : Fin 6,
           ∑ q : Fin (m + 1),
-            ‖iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2 := by
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2 := by
     have h := DifferentialGeometry.Analysis.sum_sq_seminorm_sum_le
       (p := fun (q : Fin (m + 1)) (T : SmoothCcTensor g r s) =>
-        ‖iteratedCovGrad (I := I) g r s q T‖)
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q T‖)
       (fun q T => norm_nonneg _)
       (fun q T U => by
         rw [iteratedCovGrad_add]
@@ -287,11 +286,11 @@ theorem covariantJetNormSq_sum_six_le
     simpa [hu, Fintype.card_fin] using h
   have hpoint : (∑ j : Fin 6,
       ∑ q : Fin (m + 1),
-        ‖iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) ≤ 6 * K := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) ≤ 6 * K := by
     calc
       (∑ j : Fin 6,
           ∑ q : Fin (m + 1),
-            ‖iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) ≤
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) ≤
           ∑ _ : Fin 6, K := by
         refine Finset.sum_le_sum ?_
         intro j _
@@ -309,12 +308,12 @@ theorem covariantJetNormSq_sum_six_le
       covariantJetNormSq (I := I) (M := M) g m
           (t1 + t2 + t3 + t4 + t5 + t6) =
           ∑ q : Fin (m + 1),
-            ‖iteratedCovGrad (I := I) g r s q
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q
               (t1 + t2 + t3 + t4 + t5 + t6)‖ ^ 2 :=
         hsum _
       _ ≤ 6 * (∑ j : Fin 6,
           ∑ q : Fin (m + 1),
-            ‖iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) := hmain
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s q (u j)‖ ^ 2) := hmain
       _ ≤ 6 * (6 * K) := by nlinarith [hpoint]
   nlinarith [hbound, hK]
 

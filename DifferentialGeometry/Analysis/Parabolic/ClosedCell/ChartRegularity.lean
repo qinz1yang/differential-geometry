@@ -161,7 +161,7 @@ private local instance : T2Space V := inferInstance
 private def inverseChartOnEuclidean (L : W ≃L[ℝ] E) (α : M) :
     PartialDiffeomorph 𝓘(ℝ, V) I V M ∞ :=
   ((toEuclidean (E := V)).trans L).toDiffeomorph.toPartialDiffeomorph.trans
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ α).symm
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ α).symm
 
 private theorem inverseChartOnEuclidean_apply (L : W ≃L[ℝ] E) (α : M) (z : V) :
     inverseChartOnEuclidean (m := m) (I := I) L α z =
@@ -279,7 +279,7 @@ private theorem weighted_weak_equation_mono_spatial_domain
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry
 
 variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -309,8 +309,8 @@ private theorem locallyLipschitzOn_prod_dimension_cast
 
 omit [I.Boundaryless] in
 private theorem contDiffAt_of_locallyLipschitzOn_pullback_metric_weak_equation_of_mem_ball
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (Φ : PartialDiffeomorph 𝓘(ℝ, V) I V M ∞) (c : V) {r : ℝ} (hr : 0 < r)
     (hsource' : Metric.closedBall c r ⊆ Φ.source)
     (ΩW : Set W) (hΩW : IsOpen ΩW) {a b : ℝ} (hreg : Icc a b ⊆ D.regular) :
@@ -370,8 +370,8 @@ private theorem contDiffAt_of_locallyLipschitzOn_pullback_metric_weak_equation_o
 
 theorem contDiffAt_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
     (hdim : Module.finrank ℝ E = m + 1)
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g) (α : M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (α : M)
     (Ω : Set Z) (hΩ : IsOpen Ω) {a b : ℝ} (hreg : Icc a b ⊆ D.regular) :
     let Ψ : Z → M := fun y => (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
     let Q : ℝ × Z → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
@@ -438,8 +438,8 @@ theorem contDiffAt_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
 
 theorem contDiffOn_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
     (hdim : Module.finrank ℝ E = m + 1)
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g) (α : M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (α : M)
     (Ω : Set Z) (hΩ : IsOpen Ω)
     (hΩtarget : ∀ y ∈ Ω, (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target)
     {a b : ℝ} (hreg : Icc a b ⊆ D.regular) :

@@ -16,7 +16,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Bounds.Source
 
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -27,13 +27,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.sigmaCompact PointedFlowData.t2
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted
+  Compactness.Foundations.PointedFlowData.smooth Compactness.Foundations.PointedFlowData.sigmaCompact Compactness.Foundations.PointedFlowData.t2
 
 theorem eventually_riemannNorm_le_on_backward_interval_of_tendstoUniformlyOn_scalar
     {ι X : Type*} {l : Filter ι} {K : Set X}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (F : ι → PointedFlowData.{u, uE, uH} (I := I) D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (F : ι → Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
     (f : ∀ i, X → (F i).M) {q : ι → ℝ} {σ b : ℝ} {C : ℝ≥0}
     (hC : 0 < C) (hdim : Module.finrank ℝ E = 3)
     (hslab : Icc (b - (6 * C * max σ 1)⁻¹) b ⊆ D.carrier)
@@ -51,7 +51,7 @@ theorem eventually_riemannNorm_le_on_backward_interval_of_tendstoUniformlyOn_sca
         Real.sqrt ((F i).rmNormSq t (f i x)) ≤
           4 * Real.sqrt 3 * (max σ 1 / 2 + Phi (2 * max σ 1) + Phi 0) := by
   obtain ⟨heps, hscalar⟩ :=
-    eventually_scalar_le_on_backward_interval_of_tendstoUniformlyOn F f hC hslab hconv hq hb
+    Compactness.Bounds.Source.eventually_scalar_le_on_backward_interval_of_tendstoUniformlyOn F f hC hslab hconv hq hb
   refine ⟨heps, ?_⟩
   filter_upwards [hscalar, hpinch] with i hi hpi
   intro x hx t ht
@@ -70,8 +70,8 @@ theorem eventually_riemannNorm_le_on_backward_interval_of_tendstoUniformlyOn_sca
 
 theorem eventually_riemannNorm_le_on_backward_interval_of_rescaled_pinching
     {ι X : Type*} {l : Filter ι} {K : Set X}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (F : ι → PointedFlowData.{u, uE, uH} (I := I) D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (F : ι → Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
     (f : ∀ i, X → (F i).M) {q scale : ι → ℝ} {σ b : ℝ} {C : ℝ≥0}
     (hC : 0 < C) (hdim : Module.finrank ℝ E = 3)
     (hslab : Icc (b - (6 * C * max σ 1)⁻¹) b ⊆ D.carrier)
@@ -102,8 +102,8 @@ theorem eventually_riemannNorm_le_on_backward_interval_of_rescaled_pinching
 
 theorem eventually_riemannNorm_le_on_backward_interval_of_rescaling_tendsto_atTop
     {ι X : Type*} {l : Filter ι} {K : Set X}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (F : ι → PointedFlowData.{u, uE, uH} (I := I) D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (F : ι → Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
     (f : ∀ i, X → (F i).M) {q scale : ι → ℝ} {σ b : ℝ} {C : ℝ≥0}
     (hσ : σ ≤ 1) (hdim : Module.finrank ℝ E = 3)
     (hslab : Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b ⊆ D.carrier)
@@ -162,4 +162,4 @@ theorem eventually_riemannNorm_le_on_backward_interval_of_rescaling_tendsto_atTo
   apply hn.trans
   nlinarith [Real.sqrt_nonneg (3 : ℝ)]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Bounds.Source

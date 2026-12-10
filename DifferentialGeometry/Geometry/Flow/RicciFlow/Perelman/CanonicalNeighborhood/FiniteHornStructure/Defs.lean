@@ -31,56 +31,56 @@ open scoped Topology _root_.Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Neck.FiniteHorn
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-attribute [local instance] Geometry.Neck.FiniteHorn.ambientMetric
-attribute [local instance] Geometry.Neck.FiniteHorn.EndAngles.metric
+attribute [local instance] DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.ambientMetric
+attribute [local instance] DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.EndAngles.metric
 
-structure _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ScaleCurvatureUpperBound {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
+structure _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.ScaleCurvatureUpperBound {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ) : Prop where
   upper : ∃ C : ℝ, 0 < C ∧ ∀ᶠ i in Filter.atTop,
     metricScalarAt g (ray.point (d i)) * d i ^ 2 ≤ C
 
-structure RealizedFiniteHorn (X : FlowSequence.{u}) where
+structure RealizedFiniteHorn (X : Compactness.Foundations.FlowSequence.{u}) where
   space : Type u
   [metricSpace : MetricSpace space]
   [charted : ChartedSpace ThreeSpace space]
-  [smooth : IsManifold Topology.Manifold.ThreeSpaceModel ∞ space]
+  [smooth : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ space]
   [sigmaCompact : SigmaCompactSpace space]
-  metric : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel space
-  horn : Geometry.Neck.FiniteHorn metric
+  metric : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel space
+  horn : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn metric
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
-  maps : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel space (X.term (subseq i)).M ∞
-  exhaustion : ExhaustsByOpen (fun i => (maps i).source)
+  maps : ∀ i, PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel space (X.term (subseq i)).M ∞
+  exhaustion : DifferentialGeometry.Topology.ExhaustsByOpen (fun i => (maps i).source)
   convergence : ∀ K : Set space, IsCompact K → ∀ m : ℕ, ∀ eta : ℝ, 0 < eta →
     ∀ᶠ i in Filter.atTop, K ⊆ (maps i).source ∧
-      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => metric)
+      Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => metric)
         (fun _ => (X.term (subseq i)).S.metric 0) (maps i) K {0} m eta)
   radii : ℕ → ℝ
   radii_mem : ∀ i, radii i ∈ Set.Ioc 0 horn.axial.length
   radii_zero : Filter.Tendsto radii Filter.atTop (nhds 0)
   directionNet : ScaleDirectionNet metric horn
   separatedRays : ScaleSeparatedEndRays metric horn
-  coneRealization : ∀ (angles : Geometry.Neck.FiniteHorn.EndAngles horn) (ray : Geometry.EndRay horn.endpoint) (d : ℕ → ℝ),
+  coneRealization : ∀ (angles : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.EndAngles horn) (ray : Geometry.EndRay horn.endpoint) (d : ℕ → ℝ),
     (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
-    Geometry.Neck.FiniteHorn.ConeDistanceRealization horn angles d
-  depth_ok : hornDepthThreshold.{u} ≤ horn.collarDepth
+    DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.ConeDistanceRealization horn angles d
+  depth_ok : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.hornDepthThreshold.{u} ≤ horn.collarDepth
   curvatureUpper : ScaleCurvatureUpperBound horn horn.axial radii
 
 theorem finiteControlledRadius_false_of_boundedAtDistance {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -90,7 +90,7 @@ theorem finiteControlledRadius_false_of_boundedAtDistance {eps kappa sigma : ℝ
   have hcurve : Filter.Tendsto
       (fun i => metricScalarAt ((X.term i).S.metric 0) (hradius.points i))
       Filter.atTop Filter.atTop := by
-    simpa only [SolutionFamily.scalar] using hradius.curvature_limit
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using hradius.curvature_limit
   have hlarge : ∀ᶠ i in Filter.atTop,
       C < metricScalarAt ((X.term i).S.metric 0) (hradius.points i) :=
     hcurve.eventually_gt_atTop C
@@ -108,12 +108,12 @@ def TerminalParabolicCurvatureBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start : ℝ) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∃ curvature radius : ℝ, 0 < curvature ∧ 0 < radius ∧
     (∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / Real.sqrt curvature) →
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ curvature ^ 2) ∧
+      CurvatureOperator.Derivatives.curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ curvature ^ 2) ∧
     (∀ i, ∀ y : (X.term i).M,
-      Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
-      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
+      DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+      riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / (2 * Real.sqrt curvature)))
 
 theorem terminalParabolicCurvatureControl_of_bound
@@ -129,7 +129,7 @@ theorem terminalParabolicCurvatureControl_of_bound
     exact inv_pos.mpr heps
   have hm : -(modelDepth eps) ∈ (X.interval i).carrier :=
     (normalizedSequence_modelDepth_window X heps i).1 ⟨le_rfl, neg_nonpos.mpr hm0.le⟩
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel)
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
       ((X.term i).S.metric (-(modelDepth eps))) :=
     ⟨X.complete i (-(modelDepth eps)) hm⟩
   exact hcomplete.closedEBall_isCompact (X.term i).basepoint (radius / Real.sqrt curvature)
@@ -137,15 +137,15 @@ theorem terminalParabolicCurvatureControl_of_bound
 def TerminalParabolicRmBallBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start ρ : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-    riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
+    riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
       ENNReal.ofReal ρ →
-    curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ C
+    CurvatureOperator.Derivatives.curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ C
 
 def TerminalParabolicBallNesting {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start rho ρ : ℝ) : Prop :=
   ∀ i, ∀ y : (X.term i).M,
-    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
-      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
+    DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+      riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal ρ
 
 theorem terminalParabolicCurvatureBound_iff_scale_windows

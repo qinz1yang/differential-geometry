@@ -8,7 +8,6 @@ noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -18,8 +17,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 private theorem solutionOn_Ico_of_local_agreement
-    (g : ℝ → SmoothRiemannianMetric I M) (q : CurveMap M) {a T : ℝ}
-    (hlocal : ∀ t ∈ Ico a T, ∃ r : ℝ, t < r ∧ ∃ c : CurveMap M,
+    (g : ℝ → SmoothRiemannianMetric I M) (q : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) {a T : ℝ}
+    (hlocal : ∀ t ∈ Ico a T, ∃ r : ℝ, t < r ∧ ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M,
       c.IsSolutionOn g (Icc a r) ∧
       ∀ z τ, τ ∈ Ico a T → τ ≤ r → q z τ = c z τ) :
     q.IsSolutionOn g (Ico a T) := by
@@ -38,7 +37,7 @@ private theorem solutionOn_Ico_of_local_agreement
     · exact heq x t hp.2 htr.le
   · intro x t ht
     obtain ⟨r, htr, c, hc, heq⟩ := hlocal t ht
-    rw [CurveMap.X_congr (fun z => heq z t ht htr.le) x]
+    rw [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.X_congr (fun z => heq z t ht htr.le) x]
     exact hc.immersed x t ⟨ht.1, htr.le⟩
   · intro x t ht
     obtain ⟨r, htr, c, hc, heq⟩ := hlocal t ht
@@ -52,33 +51,33 @@ private theorem solutionOn_Ico_of_local_agreement
         nhdsWithin_le_nhds (isOpen_Iio.mem_nhds htr)] with τ hτ hr
       exact heq x τ hτ hr.le
     have hv : q.velocity (I := I) (Ico a T) x t = c.velocity (I := I) (Icc a r) x t := by
-      unfold CurveMap.velocity
+      unfold DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.velocity
       rw [hev.mfderivWithin_eq (heq x t ht htr.le), mfderivWithin_congr_set hset]
       rfl
     rw [hv, hc.equation x t ⟨ht.1, htr.le⟩]
-    exact (CurveMap.curvatureVector_congr (fun z => heq z t ht htr.le) x).symm
+    exact (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.curvatureVector_congr (fun z => heq z t ht htr.le) x).symm
 
 namespace ProductCurve
 
 variable [T2Space M] [CompactSpace M] [I.Boundaryless]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-private theorem map_eq_of_isSolutionOn
+private theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map_eq_of_isSolutionOn
     (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda) {r s : ℝ}
     (har : a < r) (has : a < s) (hrb : r ≤ b) (hsb : s ≤ b)
-    (c d : ProductCurve M)
+    (c d : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc a r))
     (hd : d.IsSolutionOn B.family.metric lambda (Icc a s))
     (hinit : ∀ z, c.map z a = d.map z a) :
     ∀ z t, t ∈ Icc a (min r s) → c.map z t = d.map z t := by
-  let A : QuotientProductAtlas I M := quotientProductAtlas
+  let A : DifferentialGeometry.Geometry.Flow.CurveShortening.QuotientProductAtlas I M := DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductAtlas
   let _ := A.charts
   let _ := A.smoothManifold
   obtain ⟨D', _, _, hB⟩ := exists_quotientProduct_ricciBackground_on_regular A B
   obtain ⟨Bhat, hf, _, _, _, _⟩ := hB lambda hlambda
   have hm : Bhat.family.metric =
-      fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda :=
+      fun τ => DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric τ) lambda hlambda :=
     congrArg (fun F => F.metric) hf
   have hcm : c.map.IsSolutionOn Bhat.family.metric (Icc a r) := by
     rw [hm]
@@ -86,16 +85,16 @@ private theorem map_eq_of_isSolutionOn
   have hdm : d.map.IsSolutionOn Bhat.family.metric (Icc a s) := by
     rw [hm]
     exact d.isSolutionOn_map A B.family.metric lambda hlambda (uniqueDiffOn_Icc has) hd
-  exact curveShorteningLocalUniqueness_of_compact Bhat.toSmoothMetricWindow
+  exact DifferentialGeometry.Geometry.Flow.CurveShortening.curveShorteningLocalUniqueness_of_compact Bhat.toSmoothMetricWindow
     a r s le_rfl har has hrb hsb c.map d.map hcm hdm hinit
 
-theorem exists_ramp_solution_on_Icc
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.exists_ramp_solution_on_Icc
     (B : RicciBackground (I := I) (M := M) D a b)
-    (seed : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
+    (seed : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     {d : ℝ} (had : a < d) (hdb : d ≤ b)
     (hseed : seed.IsSolutionOn B.family.metric lambda (Icc a d))
     (hrseed : seed.IsRampOn B.family.metric lambda (Icc a d)) :
-    ∃ c : ProductCurve M,
+    ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c.IsSolutionOn B.family.metric lambda (Icc a b) ∧
       c.IsRampOn B.family.metric lambda (Icc a b) ∧
       ∀ z t, t ∈ Icc a d → c.map z t = seed.map z t := by
@@ -103,7 +102,7 @@ theorem exists_ramp_solution_on_Icc
   rcases hdb.eq_or_lt with hdb | hdb
   · subst d
     exact ⟨seed, hseed, hrseed, fun _ _ _ => rfl⟩
-  let S : Set ℝ := {r | d ≤ r ∧ r ≤ b ∧ ∃ c : ProductCurve M,
+  let S : Set ℝ := {r | d ≤ r ∧ r ≤ b ∧ ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
     c.IsSolutionOn B.family.metric lambda (Icc a r) ∧
     c.IsRampOn B.family.metric lambda (Icc a r) ∧
     ∀ z t, t ∈ Icc a d → c.map z t = seed.map z t}
@@ -117,7 +116,7 @@ theorem exists_ramp_solution_on_Icc
   have hdT : d < T := hdr₁.trans_le (le_csSup hSbdd hr₁S)
   have haT : a < T := had.trans hdT
   let horizon := {r : ℝ // r ∈ S}
-  let flow : horizon → ProductCurve M := fun r => Classical.choose r.2.2.2
+  let flow : horizon → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M := fun r => Classical.choose r.2.2.2
   have hflow (r : horizon) :
       (flow r).IsSolutionOn B.family.metric lambda (Icc a r.1) ∧
       (flow r).IsRampOn B.family.metric lambda (Icc a r.1) ∧
@@ -127,23 +126,23 @@ theorem exists_ramp_solution_on_Icc
     obtain ⟨r, hr, htr⟩ := exists_lt_of_lt_csSup hSne t.2.2
     exact ⟨⟨r, hr⟩, htr⟩
   choose cover hcover using hcover
-  let q : CurveMap (M × Surgery.Topology.Circle) := fun z t =>
+  let q : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap (M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := fun z t =>
     if ht : t ∈ Ico a T then (flow (cover ⟨t, ht⟩)).map z t else seed.map z a
-  have hqeq (r : horizon) (z : Surgery.Topology.Circle) (t : ℝ)
+  have hqeq (r : horizon) (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (t : ℝ)
       (ht : t ∈ Ico a T) (htr : t ≤ r.1) : q z t = (flow r).map z t := by
     dsimp only [q]
     rw [dite_eq_left ht]
-    exact map_eq_of_isSolutionOn B lambda hlambda
+    exact DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.map_eq_of_isSolutionOn B lambda hlambda
       (had.trans_le (cover ⟨t, ht⟩).2.1) (had.trans_le r.2.1)
       (cover ⟨t, ht⟩).2.2.1 r.2.2.1 (flow (cover ⟨t, ht⟩)) (flow r)
       (hflow _).1 (hflow r).1
       (fun z => ((hflow _).2.2 z a ⟨le_rfl, had.le⟩).trans
         ((hflow r).2.2 z a ⟨le_rfl, had.le⟩).symm) z t
       ⟨ht.1, le_min (hcover ⟨t, ht⟩).le htr⟩
-  let A : QuotientProductAtlas I M := quotientProductAtlas
+  let A : DifferentialGeometry.Geometry.Flow.CurveShortening.QuotientProductAtlas I M := DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductAtlas
   let _ := A.charts
   let _ := A.smoothManifold
-  let ghat := fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda
+  let ghat := fun τ => DifferentialGeometry.Geometry.Flow.CurveShortening.quotientProductMetric A (B.family.metric τ) lambda hlambda
   have hqsol : q.IsSolutionOn ghat (Ico a T) := by
     apply solutionOn_Ico_of_local_agreement
     intro t ht
@@ -151,7 +150,7 @@ theorem exists_ramp_solution_on_Icc
     refine ⟨r.1, hcover ⟨t, ht⟩, (flow r).map, ?_, fun z τ hτ hτr => hqeq r z τ hτ hτr⟩
     exact (flow r).isSolutionOn_map A B.family.metric lambda hlambda
       (uniqueDiffOn_Icc (had.trans_le r.2.1)) (hflow r).1
-  obtain ⟨c, hc, heq⟩ := product_solution_lift A B.family.metric lambda hlambda q
+  obtain ⟨c, hc, heq⟩ := DifferentialGeometry.Geometry.Flow.CurveShortening.product_solution_lift A B.family.metric lambda hlambda q
     haT (Ico a T) (Or.inl rfl) hqsol
   have hr : c.IsRampOn B.family.metric lambda (Ico a T) := by
     refine ⟨hc.immersed, ?_⟩
@@ -169,7 +168,7 @@ theorem exists_ramp_solution_on_Icc
     exact (hflow r).2.1.2 x t htr
   obtain ⟨closed, hclosed, hrclosed, hclosedEq⟩ :=
     c.exists_isSolutionOn_Icc_isRampOn_of_isRampOn_Ico B lambda hlambda haT hTb hc hr
-  have htrace (z : Surgery.Topology.Circle) (t : ℝ) (ht : t ∈ Icc a d) :
+  have htrace (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) (t : ℝ) (ht : t ∈ Icc a d) :
       closed.map z t = seed.map z t := by
     have htT : t ∈ Ico a T := ⟨ht.1, ht.2.trans_lt hdT⟩
     rw [hclosedEq z t htT, heq z t htT]

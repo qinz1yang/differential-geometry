@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Canoni
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -13,14 +12,14 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u
 
-theorem seed_triangle (H : ObservedHistory.{u}) (j : Fin H.eventCount) (v : ℝ)
+theorem seed_triangle (H : EventData.ObservedHistory.{u}) (j : Fin H.eventCount) (v : ℝ)
     (O w x : (H.stage j.castSucc).Carrier) (dσ : ℝ≥0∞) {L Rad R Rw : ℝ} (hR : 0 < R)
     (hRw : R ≤ Rw) (hL0 : 0 ≤ L) (hRad : 2 * max Rad 0 ≤ L)
     (hw : riemannianEDistOf ((H.event j).incoming.flow.metric v) O w ≤
@@ -67,10 +66,10 @@ theorem window {σ v τ R Rw B σ₁ X L : ℝ} (hR : 0 < R) (hRw : R ≤ Rw)
   have : X / R ≤ L ^ 2 / R := div_le_div_of_nonneg_right hL2 hR.le
   linarith
 
-theorem regionalKappa_of_closure (H : ObservedHistory.{u})
+theorem regionalKappa_of_closure (H : EventData.ObservedHistory.{u})
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn)
     (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (y : (H.stageAt σ).Carrier) {R L r ρ κ Aκ : ℝ} (hR : 0 < R) (hL : 0 ≤ L)
     (hκR : ∀ (j : Fin H.eventCount) (c : (H.stage j.castSucc).Carrier)
@@ -93,7 +92,7 @@ theorem regionalKappa_of_closure (H : ObservedHistory.{u})
         ∀ z ∈ U, ∀ zz : (H.stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρ → H.isParabolicallyRmControlledBall τ zz b →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (H.stageAt τ).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt τ).Carrier
               (H.stageMetric (H.activeStage τ) τ)
               (riemannianBallOf (H.stageMetric (H.activeStage τ) τ) zz b))
     (hdσ : riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
@@ -115,7 +114,7 @@ theorem regionalKappa_of_closure (H : ObservedHistory.{u})
       ∀ z ∈ U, ∀ zz : (H.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → H.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (H.stageAt τ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt τ).Carrier
             (H.stageMetric (H.activeStage τ) τ)
             (riemannianBallOf (H.stageMetric (H.activeStage τ) τ) zz b) := by
   set dσ := riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
@@ -145,4 +144,4 @@ theorem regionalKappa_of_closure (H : ObservedHistory.{u})
     rw [hO, riemannianEDistOf_self, zero_add, hρU]
     exact hdσ
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime.Local

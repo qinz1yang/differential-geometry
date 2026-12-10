@@ -40,7 +40,7 @@ theorem exists_inscribed_rounding_ambient_isotopy_forall_width
     (fun k : ℤ => γ (k * h))
   let F := fun q : ℝ × ℝ => AffineMap.lineMap (γ q.2) (g q.2) q.1
   obtain ⟨Φ, hΦ, hΦi, hzero, hmatch, S, hS, _, hfix⟩ :=
-    PeriodicCurve.exists_compactly_supported_ambient_isotopy
+    DifferentialGeometry.Topology.Embedding.exists_compactly_supported_ambient_isotopy
       (F := F) hs hper (fun τ hτ => (hslice τ hτ).1)
       (fun τ hτ => (hslice τ hτ).2) isOpen_univ (subset_univ _)
   refine ⟨Φ, hΦ, hΦi, hzero, ?_, S, hS, hfix⟩

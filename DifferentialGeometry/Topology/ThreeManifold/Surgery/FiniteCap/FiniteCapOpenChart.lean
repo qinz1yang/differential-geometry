@@ -8,18 +8,18 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Fini
 
 set_option autoImplicit false
 noncomputable section
-open Set Function TopologicalSpace DifferentialGeometry.Topology
+open Set Function TopologicalSpace
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 section
-abbrev FiniteCapChart.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev FiniteCapChart.S2 := Metric.sphere (0 : FiniteCapChart.E3) 1
-abbrev FiniteCapChart.Cap (L : ℝ) := {x : FiniteCapChart.E3 // ‖x‖ ≤ L}
-abbrev FiniteCapChart.Collar (δ : ℝ) := FiniteCapChart.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
-abbrev FiniteCapOpenChart.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev FiniteCapOpenChart.S2 := Metric.sphere (0 : FiniteCapOpenChart.E3) 1
-abbrev FiniteCapOpenChart.Cap (L : ℝ) := {x : FiniteCapOpenChart.E3 // ‖x‖ ≤ L}
-abbrev FiniteCapOpenChart.Collar (δ : ℝ) := FiniteCapOpenChart.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
+abbrev FiniteCap.FiniteCapOpenChart.FiniteCapChart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCap.FiniteCapOpenChart.FiniteCapChart.S2 := Metric.sphere (0 : FiniteCapChart.E3) 1
+abbrev FiniteCap.FiniteCapOpenChart.FiniteCapChart.Cap (L : ℝ) := {x : FiniteCapChart.E3 // ‖x‖ ≤ L}
+abbrev FiniteCap.FiniteCapOpenChart.FiniteCapChart.Collar (δ : ℝ) := FiniteCapChart.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
+abbrev FiniteCap.FiniteCapOpenChart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCap.FiniteCapOpenChart.S2 := Metric.sphere (0 : FiniteCapOpenChart.E3) 1
+abbrev FiniteCap.FiniteCapOpenChart.Cap (L : ℝ) := {x : FiniteCapOpenChart.E3 // ‖x‖ ≤ L}
+abbrev FiniteCap.FiniteCapOpenChart.Collar (δ : ℝ) := FiniteCapOpenChart.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
 variable {precision : ι → ℝ} {L : ℝ}
 variable (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
@@ -32,10 +32,10 @@ local notation "core" => finiteCoreInclusion hL hδ f (fun i => _root_.Topology.
 local notation "cap" => finiteCapInclusion hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "collar" => cuttingCollarMap hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj b
 
-def localCap (x : FiniteCapChart.Cap L) : N := ⟨cap ⟨b, x⟩, Or.inl ⟨x, rfl⟩⟩
-def localLower (q : FiniteCapChart.Collar (precision b.1)) : N := ⟨core (collar q), Or.inr ⟨q, rfl⟩⟩
+def localCap (x : FiniteCap.FiniteCapOpenChart.FiniteCapChart.Cap L) : N := ⟨cap ⟨b, x⟩, Or.inl ⟨x, rfl⟩⟩
+def localLower (q : FiniteCap.FiniteCapOpenChart.FiniteCapChart.Collar (precision b.1)) : N := ⟨core (collar q), Or.inr ⟨q, rfl⟩⟩
 def lowerRegion : Set N := Subtype.val ⁻¹' range core
-def localLowerIntoRegion (q : FiniteCapChart.Collar (precision b.1)) : lowerRegion hL hδ f hf hdisj b :=
+def localLowerIntoRegion (q : FiniteCap.FiniteCapOpenChart.FiniteCapChart.Collar (precision b.1)) : lowerRegion hL hδ f hf hdisj b :=
   ⟨localLower hL hδ f hf hdisj b q, ⟨collar q, rfl⟩⟩
 
 theorem lowerRegion_closed : IsClosed (lowerRegion hL hδ f hf hdisj b) :=
@@ -43,7 +43,7 @@ theorem lowerRegion_closed : IsClosed (lowerRegion hL hδ f hf hdisj b) :=
 
 theorem localLowerIntoRegion_embedding :
     _root_.Topology.IsEmbedding (localLowerIntoRegion hL hδ f hf hdisj b) := by
-  have he : _root_.Topology.IsEmbedding (fun q : FiniteCapChart.Collar (precision b.1) => core (collar q)) :=
+  have he : _root_.Topology.IsEmbedding (fun q : FiniteCap.FiniteCapOpenChart.FiniteCapChart.Collar (precision b.1) => core (collar q)) :=
     (isClosedEmbedding_finiteCoreInclusion hL hδ f hf hdisj).isEmbedding.comp
       (isOpenEmbedding_cuttingCollarMap hδ f hf hdisj b).isEmbedding
   have hn : _root_.Topology.IsEmbedding (localLower hL hδ f hf hdisj b) :=
@@ -67,7 +67,7 @@ theorem localLowerIntoRegion_surjective :
   change core (collar q) = p.val.val
   rw [hq, hx]
 
-def localLowerHomeomorph : FiniteCapChart.Collar (precision b.1) ≃ₜ lowerRegion hL hδ f hf hdisj b :=
+def localLowerHomeomorph : FiniteCap.FiniteCapOpenChart.FiniteCapChart.Collar (precision b.1) ≃ₜ lowerRegion hL hδ f hf hdisj b :=
   (localLowerIntoRegion_embedding hL hδ f hf hdisj b).toHomeomorphOfSurjective
     (localLowerIntoRegion_surjective hL hδ f hf hdisj b)
 
@@ -81,7 +81,7 @@ theorem localCap_injective : Injective (localCap hL hδ f hf hdisj b) := by
     (congrArg Subtype.val he))).2
 
 omit [Finite ι] [T2Space M] in
-theorem localCap_boundary (x : FiniteCapChart.Cap L)
+theorem localCap_boundary (x : FiniteCap.FiniteCapOpenChart.FiniteCapChart.Cap L)
     (hx : localCap hL hδ f hf hdisj b x ∈ lowerRegion hL hδ f hf hdisj b) :
     x ∈ range (radialCapBoundary hL) := by
   obtain ⟨p, hp⟩ := hx
@@ -93,7 +93,7 @@ theorem localCap_boundary (x : FiniteCapChart.Cap L)
     simpa only [indexedCapBoundary, hb] using ha
   exact eq_of_heq (Sigma.mk.inj he).2
 
-theorem localBoundary_coherence (y : FiniteCapChart.S2) :
+theorem localBoundary_coherence (y : FiniteCap.FiniteCapOpenChart.FiniteCapChart.S2) :
     ((localLowerHomeomorph hL hδ f hf hdisj b
       (retainedBoundary (cuttingCollarWidth_pos (hδ b.1)) y)).val : N) =
       localCap hL hδ f hf hdisj b (radialCapBoundary hL y) := by
@@ -114,9 +114,9 @@ def localRadialQuotientHomeomorph :
     AdjunctionSpace (radialCapBoundary hL)
       (retainedBoundary (cuttingCollarWidth_pos (hδ b.1))) ≃ₜ N := by
   let : T2Space Q := finiteCapQuotient_t2Space hL hδ f hf hdisj
-  let : CompactSpace (FiniteCapChart.Cap L) := isCompact_iff_compactSpace.mp
-    (show IsCompact {x : FiniteCapChart.E3 | ‖x‖ ≤ L} by
-      simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : FiniteCapChart.E3) L)
+  let : CompactSpace (FiniteCap.FiniteCapOpenChart.FiniteCapChart.Cap L) := isCompact_iff_compactSpace.mp
+    (show IsCompact {x : FiniteCap.FiniteCapOpenChart.FiniteCapChart.E3 | ‖x‖ ≤ L} by
+      simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : FiniteCap.FiniteCapOpenChart.FiniteCapChart.E3) L)
   let H := localLowerHomeomorph hL hδ f hf hdisj b
   let i := radialCapBoundary hL
   let φ := retainedBoundary (cuttingCollarWidth_pos (hδ b.1))
@@ -127,21 +127,21 @@ def localRadialQuotientHomeomorph :
   exact ((adjunctionHomeoOfLowerEquiv i φ H).symm.trans U).trans
     ((Homeomorph.setCongr (lowerRegion_union_cap hL hδ f hf hdisj b)).trans (Homeomorph.Set.univ N))
 
-private theorem localRadialQuotientHomeomorph_cap (x : FiniteCapChart.Cap L) :
+private theorem localRadialQuotientHomeomorph_cap (x : FiniteCap.FiniteCapOpenChart.FiniteCapChart.Cap L) :
     localRadialQuotientHomeomorph hL hδ f hf hdisj b
       (adjunctionCell (radialCapBoundary hL) (retainedBoundary (cuttingCollarWidth_pos (hδ b.1))) x) =
         localCap hL hδ f hf hdisj b x := rfl
 
-private theorem localRadialQuotientHomeomorph_collar (q : FiniteCapChart.Collar (precision b.1)) :
+private theorem localRadialQuotientHomeomorph_collar (q : FiniteCap.FiniteCapOpenChart.FiniteCapChart.Collar (precision b.1)) :
     localRadialQuotientHomeomorph hL hδ f hf hdisj b
       (adjunctionLower (i := radialCapBoundary hL) (retainedBoundary (cuttingCollarWidth_pos (hδ b.1))) q) =
         localLower hL hδ f hf hdisj b q := rfl
 
-def finiteCapNeighborhoodHomeomorph : N ≃ₜ {x : FiniteCapChart.E3 // ‖x‖ < L + cuttingCollarWidth (precision b.1)} :=
+def finiteCapNeighborhoodHomeomorph : N ≃ₜ {x : FiniteCap.FiniteCapOpenChart.FiniteCapChart.E3 // ‖x‖ < L + cuttingCollarWidth (precision b.1)} :=
   (localRadialQuotientHomeomorph hL hδ f hf hdisj b).symm.trans
     (radialCapAttachmentHomeomorph hL (cuttingCollarWidth_pos (hδ b.1)))
 
-theorem finiteCapNeighborhoodHomeomorph_cap (x : FiniteCapChart.Cap L) :
+theorem finiteCapNeighborhoodHomeomorph_cap (x : FiniteCap.FiniteCapOpenChart.FiniteCapChart.Cap L) :
     (finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b
       ⟨cap ⟨b, x⟩, Or.inl ⟨x, rfl⟩⟩).val = x.val := by
   change (finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b
@@ -153,7 +153,7 @@ theorem finiteCapNeighborhoodHomeomorph_cap (x : FiniteCapChart.Cap L) :
         (adjunctionCell (radialCapBoundary hL) (retainedBoundary (cuttingCollarWidth_pos (hδ b.1))) x)))).val = x.val
   rw [Homeomorph.symm_apply_apply, radialCapAttachmentHomeomorph_cap]
 
-theorem finiteCapNeighborhoodHomeomorph_collar (q : FiniteCapChart.Collar (precision b.1)) :
+theorem finiteCapNeighborhoodHomeomorph_collar (q : FiniteCap.FiniteCapOpenChart.FiniteCapChart.Collar (precision b.1)) :
     (finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b
       ⟨core (collar q), Or.inr ⟨q, rfl⟩⟩).val = (L + q.2.val) • q.1.val := by
   change (finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b
@@ -165,10 +165,10 @@ theorem finiteCapNeighborhoodHomeomorph_collar (q : FiniteCapChart.Collar (preci
         (adjunctionLower (i := radialCapBoundary hL) (retainedBoundary (cuttingCollarWidth_pos (hδ b.1))) q)))).val = _
   rw [Homeomorph.symm_apply_apply, radialCapAttachmentHomeomorph_retained]
 
-def radialCoordinate (p : N) : FiniteCapOpenChart.E3 := (finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b p).val
+def radialCoordinate (p : N) : FiniteCap.FiniteCapOpenChart.E3 := (finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b p).val
 theorem radialCoordinate_openEmbedding : _root_.Topology.IsOpenEmbedding
     (radialCoordinate hL hδ f hf hdisj b) := by
-  have ho : IsOpen {x : FiniteCapOpenChart.E3 | ‖x‖ < L + cuttingCollarWidth (precision b.1)} :=
+  have ho : IsOpen {x : FiniteCap.FiniteCapOpenChart.E3 | ‖x‖ < L + cuttingCollarWidth (precision b.1)} :=
     isOpen_lt continuous_norm continuous_const
   exact ho.isOpenEmbedding_subtypeVal.comp
     (finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b).isOpenEmbedding
@@ -177,7 +177,7 @@ theorem neighborhood_nonempty : Nonempty N :=
   ⟨⟨finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, ⟨0, by simp [hL.le]⟩⟩,
     Or.inl ⟨⟨0, by simp [hL.le]⟩, rfl⟩⟩⟩
 
-def finiteCapOpenChart : OpenPartialHomeomorph Q FiniteCapOpenChart.E3 := by
+def finiteCapOpenChart : OpenPartialHomeomorph Q FiniteCap.FiniteCapOpenChart.E3 := by
   let : Nonempty N := neighborhood_nonempty hL hδ f hf hdisj b
   let e := (radialCoordinate_openEmbedding hL hδ f hf hdisj b).toOpenPartialHomeomorph
     (radialCoordinate hL hδ f hf hdisj b)
@@ -188,7 +188,7 @@ theorem finiteCapOpenChart_source : (finiteCapOpenChart hL hδ f hf hdisj b).sou
     _root_.Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source, image_univ, Subtype.range_coe]
 
 theorem finiteCapOpenChart_target : (finiteCapOpenChart hL hδ f hf hdisj b).target =
-    {x : FiniteCapOpenChart.E3 | ‖x‖ < L + cuttingCollarWidth (precision b.1)} := by
+    {x : FiniteCap.FiniteCapOpenChart.E3 | ‖x‖ < L + cuttingCollarWidth (precision b.1)} := by
   simp only [finiteCapOpenChart, OpenPartialHomeomorph.lift_openEmbedding_target,
     _root_.Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target]
   change range (Subtype.val ∘ finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b) = _
@@ -207,14 +207,14 @@ theorem finiteCapOpenChart_apply (p : N) :
   simp only [finiteCapOpenChart, OpenPartialHomeomorph.lift_openEmbedding_apply,
     _root_.Topology.IsOpenEmbedding.toOpenPartialHomeomorph_apply, radialCoordinate]
 
-theorem finiteCapOpenChart_cap (x : FiniteCapOpenChart.Cap L) :
+theorem finiteCapOpenChart_cap (x : FiniteCap.FiniteCapOpenChart.Cap L) :
     finiteCapOpenChart hL hδ f hf hdisj b
       (finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩) = x.val := by
   have he := finiteCapOpenChart_apply hL hδ f hf hdisj b
     ⟨finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩, Or.inl ⟨x, rfl⟩⟩
   exact he.trans (finiteCapNeighborhoodHomeomorph_cap hL hδ f hf hdisj b x)
 
-theorem finiteCapOpenChart_collar (q : FiniteCapOpenChart.Collar (precision b.1)) :
+theorem finiteCapOpenChart_collar (q : FiniteCap.FiniteCapOpenChart.Collar (precision b.1)) :
     finiteCapOpenChart hL hδ f hf hdisj b
       (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
         (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q)) = (L + q.2.val) • q.1.val := by
@@ -223,7 +223,7 @@ theorem finiteCapOpenChart_collar (q : FiniteCapOpenChart.Collar (precision b.1)
       (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q), Or.inr ⟨q, rfl⟩⟩
   exact he.trans (finiteCapNeighborhoodHomeomorph_collar hL hδ f hf hdisj b q)
 
-theorem finiteCapOpenChart_symm_cap (x : FiniteCapOpenChart.Cap L) :
+theorem finiteCapOpenChart_symm_cap (x : FiniteCap.FiniteCapOpenChart.Cap L) :
     (finiteCapOpenChart hL hδ f hf hdisj b).symm x.val =
       finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩ := by
   have hs : finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩ ∈
@@ -234,7 +234,7 @@ theorem finiteCapOpenChart_symm_cap (x : FiniteCapOpenChart.Cap L) :
   rw [finiteCapOpenChart_cap] at hi
   exact hi
 
-theorem finiteCapOpenChart_symm_collar (q : FiniteCapOpenChart.Collar (precision b.1)) :
+theorem finiteCapOpenChart_symm_collar (q : FiniteCap.FiniteCapOpenChart.Collar (precision b.1)) :
     (finiteCapOpenChart hL hδ f hf hdisj b).symm ((L + q.2.val) • q.1.val) =
       finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
         (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q) := by

@@ -8,12 +8,12 @@ set_option autoImplicit false
 
 noncomputable section
 open Set DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem trace_point_eq_of_last_eq {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+theorem trace_point_eq_of_last_eq {H : EventData.ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {e₁ e₂ : (H.stage last).Carrier} (h : e₁ = e₂)
     (A : BackwardPointTrace H first last hle e₁) (B : BackwardPointTrace H first last hle e₂)
     (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last) :
@@ -21,7 +21,7 @@ theorem trace_point_eq_of_last_eq {H : ObservedHistory.{u}} {first last : Fin (H
   subst h
   exact BackwardPointTrace.point_unique A B j hf hl
 
-theorem backwardSurvivorMap_eq_range (K : ObservedHistory.{u})
+theorem backwardSurvivorMap_eq_range (K : EventData.ObservedHistory.{u})
     {f₁ l₁ f₂ l₂ : Fin (K.eventCount + 1)} (o₁ : f₁ ≤ l₁) (o₂ : f₂ ≤ l₂)
     (y₁ : K.backwardSurvivorDomain f₁ l₁ o₁) (y₂ : K.backwardSurvivorDomain f₂ l₂ o₂)
     (c : Fin (K.eventCount + 1)) (hc₁ : f₁ ≤ c) (hc₁' : c ≤ l₁) (hc₂ : f₂ ≤ c) (hc₂' : c ≤ l₂)
@@ -42,7 +42,7 @@ theorem backwardSurvivorMap_eq_range (K : ObservedHistory.{u})
     let T₂ := A₂.restrictFirst hc₂ hc₂'
     exact T₁.point_eq_of_point_first_eq T₂ hc j hcj hj₁' hj₂'
 
-theorem flowline_window {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem flowline_window {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (W : Set ℝ)
     (w₁ w₂ : ∀ r : ℝ, r ∈ W → (postStage F.observation r).Carrier) (s : ℝ) (hs0 : 0 < s)
     (h₁ : ∃ (n : ℕ) (first last : Fin ((F.tower.history n).eventCount + 1))
@@ -140,7 +140,7 @@ theorem flowline_window {P : OrientedThreeStage.{u}} {g : P.Metric}
   apply eq_of_heq
   exact (hy₁ R₂ (hI1 r₂ ha2 hb2) h2).symm.trans (HEq.trans (heq_of_eq hj) (hy₂ R₂ (hI2 r₂ ha2 hb2) h2))
 
-theorem flowline_unique_Icc {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem flowline_unique_Icc {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (W : Set ℝ)
     (w₁ w₂ : ∀ r : ℝ, r ∈ W → (postStage F.observation r).Carrier) (r₀ t₀ : ℝ) (hr₀ : 0 < r₀)
     (hrt : r₀ ≤ t₀) (hW : Icc r₀ t₀ ⊆ W)

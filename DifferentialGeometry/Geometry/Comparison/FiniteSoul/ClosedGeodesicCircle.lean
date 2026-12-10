@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set Metric Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 theorem periodic_eq_iff_of_injOn {X : Type*} {f : ℝ → X} {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hper : Function.Periodic f ℓ) (hinj : InjOn f (Ico 0 ℓ)) {s t : ℝ} :
@@ -53,8 +53,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -181,4 +181,4 @@ theorem geodesicFlow_ne_self_of_lt_period
   have h4 : k < (1 : ℤ) := by exact_mod_cast h2
   omega
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

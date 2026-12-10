@@ -57,8 +57,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -75,8 +74,8 @@ section FlowRigidity
 variable [ConnectedSpace M] [CompactSpace M] [Nonempty M]
 
 theorem surfaceEntropy_deriv_eq_zero_soliton
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (hdim : Module.finrank ℝ E = 2)
     (hpositive : ∀ s ∈ D.regular, ∀ x : M, 0 < S.scalar s x)
     {t : ℝ} (ht : t ∈ D.regular)
@@ -98,7 +97,7 @@ theorem surfaceEntropy_deriv_eq_zero_soliton
   rw [hmean]
   let g := S.metric t
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  have hd := surfaceEntropy_hasDerivAt_first (I := I) (M := M) S hS hdim hpositive ht
+  have hd := DimensionTwo.surfaceEntropy_hasDerivAt_first (I := I) (M := M) S hS hdim hpositive ht
   have h0 : -(∫ x, normGradSqFun (I := I) (S.metric t) (S.scalar t) x / S.scalar t x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) +
       ∫ x, (S.scalar t x - meanScalarCurvature (I := I) (M := M) (S.metric t)) ^ 2
@@ -129,7 +128,7 @@ theorem surfaceEntropy_deriv_eq_zero_soliton
     have hfun : S.scalar t = fun y : M => metricScalarAt (I := I) g y := rfl
     rw [hmean] at h0
     rw [hfun] at h0
-    simpa only [g, μ, SolutionFamily.scalar, SolutionFamily.family] using h0
+    simpa only [g, μ, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using h0
   intro x
   have hsol := surfaceEntropy_static_soliton_equation_of_firstVariation_eq_zero
     (I := I) (M := M) g hdim hpos F hpoisson hLHS x

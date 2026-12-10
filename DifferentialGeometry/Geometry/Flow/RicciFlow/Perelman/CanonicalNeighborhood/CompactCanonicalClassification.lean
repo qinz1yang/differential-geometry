@@ -15,17 +15,17 @@ public section
 noncomputable section
 
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
 theorem exists_compact_canonical_poincareStandard_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : ConnectedClosedOrientedManifold.{u} 3) {D : RealTimeInterval}
-        (S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M.Carrier)) (C1 C2 t : ℝ)
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := M.Carrier)) (C1 C2 t : ℝ)
         (W : ∀ x : M.Carrier, CanonicalWitness S D eps C1 C2 x t),
         (∀ x, (W x).capTubeHasNeckChart eps) → isPoincareStandard M.Carrier := by
   obtain ⟨eta, heta, hclass⟩ := Geometry.Neck.exists_compact_spatial_poincareStandard_tolerance.{u}
@@ -42,7 +42,7 @@ theorem exists_compact_canonical_poincareStandard_tolerance :
 theorem exists_compact_component_canonical_poincareStandard_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : ClosedOrientedManifold.{u} 3) {D : RealTimeInterval}
-        (S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M.Carrier))
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := M.Carrier))
         (c : ConnectedComponents M.Carrier) (C1 C2 t : ℝ)
         (W : ∀ x : (M.component c).Carrier, CanonicalWitness S D eps C1 C2 x.val t),
         (∀ x, (W x).capTubeHasNeckChart eps) →
@@ -67,7 +67,7 @@ theorem exists_compact_component_canonical_poincareStandard_tolerance :
       (admitsConstantPositiveSectionalCurvature_of_roundComponent (M.component c) hr.some))
   · exact Or.inr (Or.inr hc)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 noncomputable section
 
 open Set Manifold
@@ -75,7 +75,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Curvature
 
 universe u
@@ -83,13 +83,13 @@ universe u
 theorem exists_cap_or_positive_or_round_canonicalWitness_tolerance_of_simply_connected :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]
-        {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ)
+        [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]
+        {D : RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ)
         (W : ∀ x : M, CanonicalWitness S D eps C1 C2 x t),
         ∃ x : M,
           (∃ cap : LocalCap S D eps x t (W x).domain.carrier,
             ∃ depth : ∀ z ∈ cap.tube,
-              10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z,
+              10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z,
               (W x).alternative = CanonicalAlternative.cap cap depth) ∨
           (∃ whole : (W x).domain.carrier = connectedComponent x,
             ∃ data : Geometry.Neck.PositiveComponent (W x).domain.carrier,
@@ -107,7 +107,7 @@ theorem exists_cap_or_positive_or_round_canonicalWitness_tolerance_of_simply_con
       DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_of_simply_connected
       (E := ThreeSpace) (M := M) (n := 3) (by simp [ThreeSpace])
     let orientation := DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation
-      Topology.Manifold.ThreeSpaceModel (by simpa using o)
+      ThreeManifold.CapCore.ThreeSpaceModel (by simpa using o)
     obtain ⟨F⟩ := hall eps heps M (S.metric t) orientation hnecks
     exact DifferentialGeometry.Topology.not_simplyConnectedSpace_sphereTwoTimesCircle
       (F.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mp inferInstance)

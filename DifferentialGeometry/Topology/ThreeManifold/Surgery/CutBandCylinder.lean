@@ -51,7 +51,7 @@ import all Mathlib.Topology.Order.IntermediateValue
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
@@ -92,7 +92,7 @@ theorem outwardCutCylinder_upper (Φ : PartialDiffeomorph ((𝓡 2).prod 𝓘(�
 
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
@@ -175,9 +175,9 @@ private theorem outwardCutCylinder_upper_disjoint_closedBands :
   have := (T.outwardCutCylinder_mem_closedBands_iff Φ b hmap z (by norm_num)).mp hx
   norm_num at this
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
@@ -318,9 +318,9 @@ theorem exists_outward_cut_cylinder_of_partialDiffeomorph
   · rw [hupper] at hfront
     exact hfront
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
@@ -405,4 +405,4 @@ theorem cylinder_eq_image_coreComponent_of_return
     · exact Or.inl ((T.boundarySphere_eq_iff b b₀ z w).mp hw.symm).1
     · exact Or.inr ((T.boundarySphere_eq_iff b b₁ z w).mp hw.symm).1
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem

@@ -70,12 +70,12 @@ private theorem exists_halfStrip_subset
   rwa [hleft] at hh
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.Topology.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_uniform_collar_of_one_sided
@@ -88,7 +88,7 @@ theorem exists_uniform_collar_of_one_sided
       HasMFDerivWithinAt 𝓘(ℝ) I (fun t ↦ φ (x, t)) (Icc 0 τ) 0
         (ContinuousLinearMap.toSpanSingleton ℝ v) ∧
       ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-        v = boundaryInclusionMfderiv x w + c • inwardCoord x) :
+        v = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) :
     ∃ ε > 0, ε < τ ∧
       ∃ d : PartialDiffeomorph (hI.boundaryI.prod (𝓡∂ 1)) I
           (BoundaryManifold I M × EuclideanHalfSpace 1) M ∞,

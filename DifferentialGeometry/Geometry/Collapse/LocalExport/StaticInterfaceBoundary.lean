@@ -20,11 +20,11 @@ theorem exists_common_control_staticCollapseHypotheses_iff (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]
     (W : (j : ℕ) → ι j → CompactCarrier.{u})
     (g : (j : ℕ) → (i : ι j) → SmoothRiemannianMetric (W j i).model (W j i).Carrier)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (i : ι j) (p : (W j i).Carrier) (r : ℝ), 0 < r →
-          ENNReal.ofReal r < curvatureRadius (g j i) p →
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j i) p r →
+          ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j i) p →
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j i) p r →
           ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (g j i) p r,
             curvatureDerivativeNorm (g j i) k q ≤ C * (r ^ (k + 2))⁻¹) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < w → 0 < A w) ∧
@@ -34,7 +34,7 @@ theorem exists_common_control_staticCollapseHypotheses_iff (K : ℕ)
             boundaryVolumeCollapsed (W j i) (g j i) w₀) ∧
         (staticCollapseHypotheses (W j i) (g j i) K A w₀ ↔
           ((W j i).model.boundary (W j i).Carrier = ∅ ∧
-              ∀ p, Riemannian.volumeCollapsedAtCurvatureScale (g j i) w₀ p) ∨
+              ∀ p, CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale (g j i) w₀ p) ∨
             (Nonempty (NearlyCuspidalBoundary (W j i) (g j i) K w₀) ∧
               boundaryVolumeCollapsed (W j i) (g j i) w₀)) := by
   obtain ⟨A, hA, hcontrol⟩ :=
@@ -46,7 +46,7 @@ theorem exists_common_control_staticCollapseHypotheses_iff (K : ℕ)
     ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, hcontrol j i w₀ hw₀⟩⟩
   have hc : closedCollapseHypotheses (W j i) (g j i) K A w₀ ↔
       (W j i).model.boundary (W j i).Carrier = ∅ ∧
-        ∀ p, Riemannian.volumeCollapsedAtCurvatureScale (g j i) w₀ p :=
+        ∀ p, CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale (g j i) w₀ p :=
     ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, hcontrol j i w₀ hw₀⟩⟩
   exact ⟨hb, or_congr hc hb⟩
 
@@ -54,25 +54,25 @@ theorem exists_threshold_components_rawGraph (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]
     (W : (j : ℕ) → ι j → CompactCarrier.{u}) [∀ j i, ConnectedSpace (W j i).Carrier]
     (g : (j : ℕ) → (i : ι j) → SmoothRiemannianMetric (W j i).model (W j i).Carrier)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (i : ι j) (p : (W j i).Carrier) (r : ℝ), 0 < r →
-          ENNReal.ofReal r < curvatureRadius (g j i) p →
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j i) p r →
+          ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j i) p →
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j i) p r →
           ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (g j i) p r,
             curvatureDerivativeNorm (g j i) k q ≤ C * (r ^ (k + 2))⁻¹)
-    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < Riemannian.euclideanThreeUnitBallVolume → 0 < A w) →
-      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+    (static : ∀ A : ℝ → ℝ, (∀ w, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < A w) →
+      ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
         ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
           (h : SmoothRiemannianMetric V.model V.Carrier),
-          staticCollapseHypotheses V h K A w₀ → Nonempty (RawGraphPresentation V)) :
-    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
+          staticCollapseHypotheses V h K A w₀ → Nonempty (Geometrization.GraphPresentation.RawGraphPresentation V)) :
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
       (∀ j (i : ι j), (W j i).model.boundary (W j i).Carrier = ∅ →
-        (∀ p, Riemannian.volumeCollapsedAtCurvatureScale (g j i) w₀ p) →
-        Nonempty (RawGraphPresentation (W j i))) ∧
+        (∀ p, CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale (g j i) w₀ p) →
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (W j i))) ∧
       (∀ j (i : ι j) (B : NearlyCuspidalBoundary (W j i) (g j i) K w₀),
         boundaryVolumeCollapsed (W j i) (g j i) w₀ →
-        ∃ G : RawGraphPresentation (W j i), ∃ e : Fin B.count ≃ Fin G.externalCount,
+        ∃ G : Geometrization.GraphPresentation.RawGraphPresentation (W j i), ∃ e : Fin B.count ≃ Fin G.externalCount,
           ∀ k, Set.range (G.external.torusMap (e k)) = B.component k) := by
   obtain ⟨A, hA, hiff⟩ := exists_common_control_staticCollapseHypotheses_iff K ι W g eventual_bound
   obtain ⟨w₀, hw₀, hwc, hstatic⟩ := static A fun w hw _ => hA w hw
@@ -87,12 +87,12 @@ theorem HyperbolicOrCollapsed.nonempty_hyperbolicOrGraph
     (piece : HyperbolicOrCollapsed g D K A w₀ i)
     (collapse : ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
       (h : SmoothRiemannianMetric V.model V.Carrier),
-      staticCollapseHypotheses V h K A w₀ → Nonempty (RawGraphPresentation V))
+      staticCollapseHypotheses V h K A w₀ → Nonempty (Geometrization.GraphPresentation.RawGraphPresentation V))
     (nonneg : ∀ (V : CompactCarrier.{u}) [ConnectedSpace V.Carrier]
       (h : SmoothRiemannianMetric V.model V.Carrier),
       V.model.boundary V.Carrier = ∅ →
-      DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow h 0 →
-      Nonempty (RawGraphPresentation V)) :
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow h 0 →
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation V)) :
     Nonempty (HyperbolicOrGraph D.carrier D.components i) := by
   have : ConnectedSpace (D.component i).Carrier := D.components.connected i
   cases piece with

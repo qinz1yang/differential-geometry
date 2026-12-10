@@ -17,13 +17,13 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -115,7 +115,7 @@ include hb hH in
 theorem zeroLevelInverse_mem (p₀ p : {q : M // b q = 0})
     (z : affineFunctionKernel (I := I) b p₀.1) :
     b (zeroLevelInverse (I := I) g hEnorm hunit p₀ p z) = 0 := by
-  change b (expMapIntrinsic (I := I) g hEnorm p.1 _) = 0
+  change b (Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p.1 _) = 0
   rw [affineFunction_expMapIntrinsic (I := I) g hEnorm hb hH, p.property, zero_add]
   exact ((affineFunctionKernelEquiv (I := I) g hunit p.1 p₀.1).symm z).property
 
@@ -289,7 +289,7 @@ theorem affineZeroLevel_isEmbeddedSlice :
     have hp0 : b p = 0 := hp
     simpa only [hp0] using! h.symm
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 end
 
@@ -304,12 +304,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -439,7 +439,7 @@ theorem affineZeroLevel_inclusion_mvfderiv_eq_zero (p₀ : {q : M // b q = 0}) :
   rw [hzero, mfderiv_const, zero_apply] at h
   exact h.symm
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 end
 
@@ -452,12 +452,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Pullback
 
@@ -703,6 +703,6 @@ theorem affineFunctionZeroLevelDiffeomorph_preserves_product_metric
     hVn, hnW, hnn, hVW, mul_zero, mul_one, zero_add, add_zero]
   ring
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 end

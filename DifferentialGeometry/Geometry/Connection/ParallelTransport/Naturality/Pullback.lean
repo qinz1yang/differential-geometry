@@ -13,12 +13,10 @@ noncomputable section
 
 open Set Function Filter Bundle Manifold
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 
-namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality
 
 universe uE uF uH uG uM uN
 
@@ -95,7 +93,7 @@ theorem covAlong_sec
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) (t : ℝ)
     (hgamma : MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I gamma t) :
-    covDerivAlong (I := I) g gamma (fun r => Y (gamma r)) t =
+    Derivative.CovariantDerivativeAlong.covDerivAlong (I := I) g gamma (fun r => Y (gamma r)) t =
       (leviCivitaConnection (I := I) g) (fun x : M => Y x) (gamma t)
         ((mfderiv (modelWithCornersSelf ℝ ℝ) I gamma t : ℝ →L[ℝ] _) (1 : ℝ)) := by
   classical
@@ -108,7 +106,7 @@ theorem covAlong_sec
   have hvel : trivToE (I := I) a a v =
       deriv (chartCurve (I := I) a gamma) t := by
     have hbridge :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (γ := gamma) hgamma a (t := t) hsrc
     rw [trivToE]
     rw [show v =
@@ -123,8 +121,8 @@ theorem covAlong_sec
       (leviCivitaConnection (I := I) g).toFun (fun x : M => Y x) a v from rfl]
   rw [leviCivitaConnection_chart_apply (I := I) g a hgood hYmd v]
   rw [chartLeviCivita_apply (I := I) g a (fun x : M => Y x) hgood v]
-  rw [covDerivAlong_def, chartCovDerivAlong_def]
-  have hrep : chartRepAt (I := I) gamma (fun r => Y (gamma r)) t =
+  rw [Derivative.CovariantDerivativeAlong.covDerivAlong_def, chartCovDerivAlong_def]
+  have hrep : Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma (fun r => Y (gamma r)) t =
       chartESectionRepr (I := I) a (fun x : M => Y x) ∘ gamma := by
     funext s
     rfl
@@ -278,12 +276,12 @@ private theorem chartRep_map_ev
     (Phi : M ≃ₘ⟮I, J⟯ N) (gamma : ℝ → M)
     (V : ∀ s, TangentSpace I (gamma s)) (t : ℝ)
     (hgamma : ContinuousAt gamma t) :
-    chartRepAt (I := J) (fun s => Phi (gamma s))
+    Derivative.CovariantDerivativeAlong.chartRepAt (I := J) (fun s => Phi (gamma s))
         (fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)) t =ᶠ[nhds t]
       fun s =>
         fderiv ℝ (writtenInExtChartAt I J (gamma t) (Phi : M → N))
           (chartCurve (I := I) (gamma t) gamma s)
-          (chartRepAt (I := I) gamma V t s) := by
+          (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma V t s) := by
   have hsrc : ∀ᶠ s in nhds t, gamma s ∈ (chartAt H (gamma t)).source := by
     exact hgamma.preimage_mem_nhds
       ((chartAt H (gamma t)).open_source.mem_nhds (mem_chart_source H (gamma t)))
@@ -299,7 +297,7 @@ private theorem chartRep_map_ev
       (trivializationAt E (TangentSpace I) (gamma t)).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact hs
-  rw [chartRepAt_apply, chartRepAt_apply]
+  rw [Derivative.CovariantDerivativeAlong.chartRepAt_apply, Derivative.CovariantDerivativeAlong.chartRepAt_apply]
   let w : E := trivToE (I := I) (gamma t) (gamma s) (V s)
   change trivToE (I := J) (Phi (gamma t)) (Phi (gamma s))
       (mfderiv I J (Phi : M → N) (gamma s) (V s)) =
@@ -333,14 +331,14 @@ theorem chartRep_map_diff
     (Phi : M ≃ₘ⟮I, J⟯ N) (gamma : ℝ → M)
     (V : ∀ s, TangentSpace I (gamma s)) (t : ℝ)
     (hgamma : MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I gamma t)
-    (hV : DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t) :
+    (hV : DifferentiableAt ℝ (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma V t) t) :
     DifferentiableAt ℝ
-      (chartRepAt (I := J) (fun s => Phi (gamma s))
+      (Derivative.CovariantDerivativeAlong.chartRepAt (I := J) (fun s => Phi (gamma s))
         (fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)) t) t := by
   let a : M := gamma t
   let psi : E → F := writtenInExtChartAt I J a (Phi : M → N)
   let u : ℝ → E := chartCurve (I := I) a gamma
-  let w : ℝ → E := chartRepAt (I := I) gamma V t
+  let w : ℝ → E := Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma V t
   have hu : DifferentiableAt ℝ u t := by
     have hchart : MDifferentiableAt (modelWithCornersSelf ℝ ℝ)
         (modelWithCornersSelf ℝ E)
@@ -374,13 +372,13 @@ private theorem covAlong_map_zero
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (V : ∀ s, TangentSpace I (gamma s)) (t : ℝ)
     (hgamma : MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I gamma t)
-    (hV : DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t)
+    (hV : DifferentiableAt ℝ (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma V t) t)
     (hVt : V t = 0) :
     mfderiv I J (Phi : M → N) (gamma t)
-        (covDerivAlong (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           gamma V t) =
-      covDerivAlong (I := J) g (fun s => Phi (gamma s))
+      Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g (fun s => Phi (gamma s))
         (fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)) t := by
   let a : M := gamma t
   let b : N := Phi a
@@ -389,9 +387,9 @@ private theorem covAlong_map_zero
     fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)
   let psi : E → F := writtenInExtChartAt I J a (Phi : M → N)
   let u : ℝ → E := chartCurve (I := I) a gamma
-  let w : ℝ → E := chartRepAt (I := I) gamma V t
+  let w : ℝ → E := Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma V t
   have hw0 : w t = 0 := by
-    simp [w, chartRepAt_apply, hVt]
+    simp [w, Derivative.CovariantDerivativeAlong.chartRepAt_apply, hVt]
   have hW0 : W t = 0 := by
     simp [W, delta, hVt]
   have hu : DifferentiableAt ℝ u t := by
@@ -410,70 +408,70 @@ private theorem covAlong_map_zero
         contDiffWithinAt_univ] using hwithin
     exact hinfty.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))
   have hrepEv :
-      chartRepAt (I := J) delta W t =ᶠ[nhds t]
+      Derivative.CovariantDerivativeAlong.chartRepAt (I := J) delta W t =ᶠ[nhds t]
         fun s => fderiv ℝ psi (u s) (w s) := by
     simpa [a, b, delta, W, psi, u, w] using
       (chartRep_map_ev (I := I) (J := J) Phi gamma V t hgamma.continuousAt)
   have hrepDeriv :
-      deriv (chartRepAt (I := J) delta W t) t =
+      deriv (Derivative.CovariantDerivativeAlong.chartRepAt (I := J) delta W t) t =
         fderiv ℝ psi (u t) (deriv w t) := by
     rw [hrepEv.deriv_eq]
     exact deriv_fderiv_zero psi u w t hpsi hu hV hw0
   have hsourceChart :
       chartCovDerivAlong (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           a gamma w t = deriv w t := by
     rw [chartCovDerivAlong_def, hw0,
-      ChartChristoffel.contraction_zero_right, add_zero]
+      ParallelTransport.contraction_zero_right, add_zero]
   have htargetChart :
       chartCovDerivAlong (I := J) g b delta
-          (chartRepAt (I := J) delta W t) t =
+          (Derivative.CovariantDerivativeAlong.chartRepAt (I := J) delta W t) t =
         fderiv ℝ psi (u t) (deriv w t) := by
     rw [chartCovDerivAlong_def, hrepDeriv]
-    have hrep0 : chartRepAt (I := J) delta W t t = 0 := by
-      simp [chartRepAt_apply, hW0]
-    rw [hrep0, ChartChristoffel.contraction_zero_right, add_zero]
+    have hrep0 : Derivative.CovariantDerivativeAlong.chartRepAt (I := J) delta W t t = 0 := by
+      simp [Derivative.CovariantDerivativeAlong.chartRepAt_apply, hW0]
+    rw [hrep0, ParallelTransport.contraction_zero_right, add_zero]
   have haSource : a ∈ (chartAt H a).source := mem_chart_source H a
   have hbSource : b ∈ (chartAt G b).source := mem_chart_source G b
   have hleftCoord :
       trivToE (I := J) b b
           (mfderiv I J (Phi : M → N) a
-            (covDerivAlong (I := I)
-              (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+            (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+              (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
               gamma V t)) =
         fderiv ℝ psi (u t) (deriv w t) := by
-    rw [covDerivAlong_def]
+    rw [Derivative.CovariantDerivativeAlong.covDerivAlong_def]
     change trivToE (I := J) b b
         (mfderiv I J (Phi : M → N) a
           (trivFromE (I := I) a a
             (chartCovDerivAlong (I := I)
-              (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+              (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
               a gamma w t))) = _
     rw [hsourceChart]
     simpa [psi, u, a, b, chartCurve, writtenInExtChartAt, Function.comp_def] using
       (triv_mfderiv_nat (I := I) (J := J) Phi a a b haSource hbSource (deriv w t))
   have hrightCoord :
-      trivToE (I := J) b b (covDerivAlong (I := J) g delta W t) =
+      trivToE (I := J) b b (Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g delta W t) =
         fderiv ℝ psi (u t) (deriv w t) := by
-    have hcoord := covDerivAlong_chartCoord (I := J) g delta W t
-    change trivToE (I := J) b b (covDerivAlong (I := J) g delta W t) =
+    have hcoord := Derivative.covDerivAlong_chartCoord (I := J) g delta W t
+    change trivToE (I := J) b b (Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g delta W t) =
       chartCovDerivAlong (I := J) g b delta
-        (chartRepAt (I := J) delta W t) t at hcoord
+        (Derivative.CovariantDerivativeAlong.chartRepAt (I := J) delta W t) t at hcoord
     exact hcoord.trans htargetChart
   change mfderiv I J (Phi : M → N) a
-      (covDerivAlong (I := I)
-        (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
-        gamma V t) = covDerivAlong (I := J) g delta W t
+      (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        gamma V t) = Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g delta W t
   have hbBase : b ∈ (trivializationAt F (TangentSpace J) b).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact hbSource
   rw [← (trivializationAt F (TangentSpace (J)) (b)).symmL_continuousLinearMapAt (R := ℝ) hbBase
       (mfderiv I J (Phi : M → N) a
-        (covDerivAlong (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           gamma V t)),
     ← (trivializationAt F (TangentSpace (J)) (b)).symmL_continuousLinearMapAt (R := ℝ) hbBase
-      (covDerivAlong (I := J) g delta W t), hleftCoord, hrightCoord]
+      (Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g delta W t), hleftCoord, hrightCoord]
 
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] [CompleteSpace E] in
 private theorem covAlong_map_nat
@@ -487,10 +485,10 @@ private theorem covAlong_map_nat
       (TangentSpace I : M → Type _)) (t : ℝ)
     (hgamma : MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I gamma t) :
     mfderiv I J (Phi : M → N) (gamma t)
-        (covDerivAlong (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           gamma (fun s => Y (gamma s)) t) =
-      covDerivAlong (I := J) g (fun s => Phi (gamma s))
+      Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g (fun s => Phi (gamma s))
         (fun s => mfderiv I J (Phi : M → N) (gamma s) (Y (gamma s))) t := by
   let delta : ℝ → N := fun s => Phi (gamma s)
   let Ypush := DifferentialGeometry.Geometry.Curvature.pushFwdSectionCross
@@ -502,7 +500,7 @@ private theorem covAlong_map_nat
     Phi.contMDiff.mdifferentiableAt (by simp) |>.comp t hgamma
   have hleft := covAlong_sec
     (I := I)
-    (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
     gamma Y t hgamma
   have hright := covAlong_sec
     (I := J) g delta Ypush t hdelta
@@ -519,12 +517,12 @@ private theorem covAlong_map_nat
     (I := I) (J := J) g Phi Y (gamma t) v
   calc
     mfderiv I J (Phi : M → N) (gamma t)
-        (covDerivAlong (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           gamma (fun s => Y (gamma s)) t) =
       mfderiv I J (Phi : M → N) (gamma t)
         ((leviCivitaConnection (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
           (fun x : M => Y x) (gamma t) v) := by rw [hleft]
     _ = (leviCivitaConnection (I := J) g) (fun x : N => Ypush x) (Phi (gamma t))
         (mfderiv I J (Phi : M → N) (gamma t) v) := by
@@ -534,8 +532,8 @@ private theorem covAlong_map_nat
         ((mfderiv (modelWithCornersSelf ℝ ℝ) J delta t :
           ℝ →L[ℝ] TangentSpace J (delta t)) (1 : ℝ)) := by
       rw [hvel]
-    _ = covDerivAlong (I := J) g delta (fun s => Ypush (delta s)) t := hright.symm
-    _ = covDerivAlong (I := J) g (fun s => Phi (gamma s))
+    _ = Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g delta (fun s => Ypush (delta s)) t := hright.symm
+    _ = Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g (fun s => Phi (gamma s))
         (fun s => mfderiv I J (Phi : M → N) (gamma s) (Y (gamma s))) t := by
       simp [delta, Ypush]
 
@@ -548,12 +546,12 @@ theorem covDerivAlong_pullback
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (gamma : ℝ → M) (V : ∀ s, TangentSpace I (gamma s)) (t : ℝ)
     (hgamma : MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I gamma t)
-    (hV : DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t) :
+    (hV : DifferentiableAt ℝ (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma V t) t) :
     mfderiv I J (Phi : M → N) (gamma t)
-        (covDerivAlong (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           gamma V t) =
-      covDerivAlong (I := J) g (fun s => Phi (gamma s))
+      Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g (fun s => Phi (gamma s))
         (fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)) t := by
   let instCompleteE : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let instCompleteF : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
@@ -578,22 +576,22 @@ theorem covDerivAlong_pullback
     (mdifferentiableAt_section_iff_chartE I (gamma t) (fun x : M => Y x) hbase).mp
       Y.mdifferentiableAt
   have hYrep :
-      chartRepAt (I := I) gamma Yalong t =
+      Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma Yalong t =
         chartESectionRepr (I := I) (gamma t) (fun x : M => Y x) ∘ gamma := by
     funext s
     rfl
   have hYdiff : DifferentiableAt ℝ
-      (chartRepAt (I := I) gamma Yalong t) t := by
+      (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma Yalong t) t := by
     rw [hYrep]
     exact mdifferentiableAt_iff_differentiableAt.mp
       (hYmd.comp t hgamma)
   have hRrep :
-      chartRepAt (I := I) gamma R t =
-        fun s => chartRepAt (I := I) gamma V t s -
-          chartRepAt (I := I) gamma Yalong t s := by
+      Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma R t =
+        fun s => Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma V t s -
+          Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma Yalong t s := by
     funext s
-    simp [R, Yalong, chartRepAt_apply, map_sub]
-  have hRdiff : DifferentiableAt ℝ (chartRepAt (I := I) gamma R t) t := by
+    simp [R, Yalong, Derivative.CovariantDerivativeAlong.chartRepAt_apply, map_sub]
+  have hRdiff : DifferentiableAt ℝ (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma R t) t := by
     rw [hRrep]
     exact hV.sub hYdiff
   have hRt : R t = 0 := by
@@ -601,18 +599,18 @@ theorem covDerivAlong_pullback
     rw [show Yalong t = linearExtensionTangent (I := I) (gamma t) (V t) (gamma t) by rfl]
     rw [linearExtensionTangent_eq, sub_self]
   have hYmapdiff : DifferentiableAt ℝ
-      (chartRepAt (I := J) delta Ymap t) t :=
+      (Derivative.CovariantDerivativeAlong.chartRepAt (I := J) delta Ymap t) t :=
     chartRep_map_diff (I := I) (J := J) Phi gamma Yalong t hgamma hYdiff
   have hRmapdiff : DifferentiableAt ℝ
-      (chartRepAt (I := J) delta Rmap t) t :=
+      (Derivative.CovariantDerivativeAlong.chartRepAt (I := J) delta Rmap t) t :=
     chartRep_map_diff (I := I) (J := J) Phi gamma R t hgamma hRdiff
   have hYnat := covAlong_map_nat (I := I) (J := J) g Phi gamma Y t hgamma
   have hRnat := covAlong_map_zero (I := I) (J := J) g Phi gamma R t
     hgamma hRdiff hRt
-  have hsourceAdd := covDerivAlong_add
-    (I := I) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+  have hsourceAdd := Derivative.covDerivAlong_add
+    (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
     gamma Yalong R t hYdiff hRdiff
-  have htargetAdd := covDerivAlong_add
+  have htargetAdd := Derivative.covDerivAlong_add
     (I := J) g delta Ymap Rmap t hYmapdiff hRmapdiff
   have hsource : (fun s => Yalong s + R s) = V := by
     funext s
@@ -622,34 +620,34 @@ theorem covDerivAlong_pullback
     simp [Ymap, Rmap, Vmap, R, map_sub]
   calc
     mfderiv I J (Phi : M → N) (gamma t)
-        (covDerivAlong (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           gamma V t) =
       mfderiv I J (Phi : M → N) (gamma t)
-        (covDerivAlong (I := I)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           gamma (fun s => Yalong s + R s) t) := by rw [hsource]
     _ = mfderiv I J (Phi : M → N) (gamma t)
-        (covDerivAlong (I := I)
-            (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
             gamma Yalong t +
-          covDerivAlong (I := I)
-            (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+          Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
             gamma R t) := by rw [hsourceAdd]
     _ = mfderiv I J (Phi : M → N) (gamma t)
-          (covDerivAlong (I := I)
-            (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+          (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
             gamma Yalong t) +
         mfderiv I J (Phi : M → N) (gamma t)
-          (covDerivAlong (I := I)
-            (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+          (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
             gamma R t) := by rw [map_add]
-    _ = covDerivAlong (I := J) g delta Ymap t +
-        covDerivAlong (I := J) g delta Rmap t := by
+    _ = Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g delta Ymap t +
+        Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g delta Rmap t := by
       rw [hYnat, hRnat]
-    _ = covDerivAlong (I := J) g delta
+    _ = Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g delta
         (fun s => Ymap s + Rmap s) t := htargetAdd.symm
-    _ = covDerivAlong (I := J) g delta Vmap t := by rw [htarget]
+    _ = Derivative.CovariantDerivativeAlong.covDerivAlong (I := J) g delta Vmap t := by rw [htarget]
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem covAlong_natMDiff
@@ -660,20 +658,20 @@ theorem covAlong_natMDiff
     (g : SmoothRiemannianMetric I P) (Phi : M ≃ₘ⟮I, I⟯ P)
     (gamma : ℝ → M) (V : ∀ s, TangentSpace I (gamma s)) (t : ℝ)
     (hgamma : MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I gamma t)
-    (hV : DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t) :
+    (hV : DifferentiableAt ℝ (Derivative.CovariantDerivativeAlong.chartRepAt (I := I) gamma V t) t) :
     mfderiv I I (Phi : M → P) (gamma t)
-        (covDerivAlong (I := I) (Diffeomorph.pullbackMetric (I := I) g Phi)
+        (Derivative.CovariantDerivativeAlong.covDerivAlong (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi)
           gamma V t) =
-      covDerivAlong (I := I) g (fun s => Phi (gamma s))
+      Derivative.CovariantDerivativeAlong.covDerivAlong (I := I) g (fun s => Phi (gamma s))
         (fun s => mfderiv I I (Phi : M → P) (gamma s) (V s)) t := by
   have hmetric :
-      Diffeomorph.pullbackMetricCross (I := I) (J := I) g Phi =
-        Diffeomorph.pullbackMetric (I := I) g Phi := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := I) g Phi =
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner,
-      Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   rw [← hmetric]
   exact covDerivAlong_pullback (I := I) (J := I) g Phi gamma V t hgamma hV
 
-end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality

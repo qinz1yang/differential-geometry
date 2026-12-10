@@ -13,7 +13,6 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
@@ -131,14 +130,14 @@ theorem coarseConstant_fineEta_le_badConstant (Γ : ClosedBirthConstants) :
   (p6CoarseC_le_p6Coarse _).trans (coarseCeiling_fineEta_le_badConstant Γ)
 
 theorem one_le_badConstant (Γ : ClosedBirthConstants) : 1 ≤ p6Bad.{u} Γ :=
-  (((one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ))).trans ((le_max_left _ _))
+  (((DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ))).trans ((le_max_left _ _))
 
 theorem firstCeiling_le_badConstant (Γ : ClosedBirthConstants) :
-    surgeryFirstCeiling.{u} Γ ≤ p6Bad.{u} Γ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgeryFirstCeiling.{u} Γ ≤ p6Bad.{u} Γ :=
   (firstCeiling_le_badPointConstant.{u} Γ).trans ((le_max_left _ _))
 
 theorem secondCeiling_le_badConstant (Γ : ClosedBirthConstants) :
-    surgerySecondCeiling.{u} Γ ≤ p6Bad.{u} Γ :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar.surgerySecondCeiling.{u} Γ ≤ p6Bad.{u} Γ :=
   (secondCeiling_le_badPointConstant.{u} Γ).trans ((le_max_left _ _))
 
 theorem two_mul_badConstant_le_retainedFirstParameter (Γ : ClosedBirthConstants) :
@@ -257,11 +256,11 @@ theorem capScalarCeiling_le_retainedSecondCeiling (Γ : ClosedBirthConstants) :
 
 theorem capWitness_at_retainedFirstCeiling (Γ : ClosedBirthConstants) :
     ∃ (Rcap : ℝ) (mcap : ℕ) (εcap : ℝ), 0 < εcap ∧
-    ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
-      {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    ∀ {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+      {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m → ∀ x : Topology.Manifold.ThreeBall,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness E.outputMetric Γ.epsilon
           (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ) (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ)
           (S.inclusion (S.witness.cap x)),
         W.capTubeHasNeckChart Γ.epsilon := by

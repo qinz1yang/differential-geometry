@@ -15,9 +15,8 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Analysis.ODE
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -27,8 +26,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional Real E] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem riemannianEDist_le_intervalIntegral_speed
     (g : SmoothRiemannianMetric I M)
     {gamma : Real → M} {a b : Real} (hab : a ≤ b)
@@ -55,7 +54,7 @@ private theorem riemannianEDist_le_intervalIntegral_speed
       ‖mfderiv (modelWithCornersSelf Real Real) I gamma t 1‖ₑ ≤
         ENNReal.ofReal (speed t) := by
     intro t ht
-    rw [tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g]
     exact ENNReal.ofReal_le_ofReal (hvel t ht)
   refine (setLIntegral_mono' measurableSet_Icc hpoint).trans_eq ?_
   have hint : IntegrableOn speed (Icc a b) := hspeed.integrableOn_Icc
@@ -64,8 +63,8 @@ private theorem riemannianEDist_le_intervalIntegral_speed
   rw [← ofReal_integral_eq_lintegral_ofReal hint hnonneg,
     intervalIntegral.integral_of_le hab, ← integral_Icc_eq_integral_Ioc]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem integralCurve_linearGrowth_distance_le
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -91,7 +90,7 @@ private theorem integralCurve_linearGrowth_distance_le
     fun x => riemannianEDist_ne_top (I := I) p x
   have hdist_cont : Continuous
       (fun x : M => (riemannianEDist I p x).toReal) := by
-    have h := continuousOn_riemannianEDist_toReal_on_finite (I := I) g p
+    have h := DifferentialGeometry.Geometry.Comparison.Distance.continuousOn_riemannianEDist_toReal_on_finite (I := I) g p
     apply continuousOn_univ.mp
     simpa only [riemannianEDistOf] using h.mono (fun x _ => hfinite x)
   have hr_cont : Continuous r := by
@@ -151,8 +150,8 @@ private theorem integralCurve_linearGrowth_distance_le
   intro t ht
   simpa only [r, riemannianEDistOf] using hgronwall t ht
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_globalIntegralCurve_of_linearGrowth
     [I.Boundaryless] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [ConnectedSpace M]

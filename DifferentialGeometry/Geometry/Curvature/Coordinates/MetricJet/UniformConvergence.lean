@@ -9,10 +9,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter Topology
 open scoped ContDiff
-open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn mapDerivNorm
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn mapDerivNorm
   tendstoUniformlyOn_of_cPConvergence)
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 section General
 
@@ -22,7 +22,7 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem tendstoUniformlyOn_jet2_of_mapCPConvergenceOn {U D : Set E} (hU : IsOpen U)
     (hDU : D ⊆ U) {f : ℕ → E → F} {f₀ : E → F} (hf : ∀ i, ContDiffOn ℝ 2 (f i) U)
     (hf₀ : ContDiffOn ℝ 2 f₀ U) (hconv : MapCPConvergenceOn D 2 f f₀) :
-    TendstoUniformlyOn (fun i w => jet2 (f i) w) (fun w => jet2 f₀ w) atTop D := by
+    TendstoUniformlyOn (fun i w => Analysis.jet2 (f i) w) (fun w => Analysis.jet2 f₀ w) atTop D := by
   refine (Metric.tendstoUniformlyOn_iff (α := F × (E →L[ℝ] F) × (E →L[ℝ] E →L[ℝ] F))).mpr
     fun ε hε => ?_
   obtain ⟨k0, hk0⟩ := hconv (ε / 2) (by positivity)
@@ -82,20 +82,20 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 private theorem det_coefficientGram_ne_zero' {b : E → E →L[ℝ] E →L[ℝ] ℝ} {w : E}
     (hpos : ∀ v : E, v ≠ 0 → 0 < b w v v) :
-    (Matrix.of (coefficientGram b w)).det ≠ 0 := by
+    (Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b w)).det ≠ 0 := by
   intro hdet0
   obtain ⟨a, ha0, hav⟩ :=
-    (Matrix.exists_mulVec_eq_zero_iff (M := Matrix.of (coefficientGram b w))).2 hdet0
+    (Matrix.exists_mulVec_eq_zero_iff (M := Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b w))).2 hdet0
   set v : E := ∑ i, a i • chartModelBasis E i with hv
   have hrow0 : ∀ i, (b w (chartModelBasis E i)) v = 0 := by
     intro i
     have h1 : (b w (chartModelBasis E i)) v =
-        ∑ j, Matrix.of (coefficientGram b w) i j * a j := by
+        ∑ j, Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b w) i j * a j := by
       rw [hv, map_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [map_smul, smul_eq_mul, mul_comm]
-      simp only [coefficientGram_apply, Matrix.of_apply]
-    have h2 : (∑ j, Matrix.of (coefficientGram b w) i j * a j) = 0 := by
+      simp only [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram_apply, Matrix.of_apply]
+    have h2 : (∑ j, Matrix.of (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b w) i j * a j) = 0 := by
       simpa [Matrix.mulVec, dotProduct] using congrFun hav i
     rw [h1, h2]
   have hinner : b w v v = 0 := by
@@ -127,7 +127,7 @@ private theorem continuousAt_jetRm04_uncurry
     {P₀ : MatJet E (Module.finrank ℝ E) × E × E × E × E}
     (hP₀ : (Matrix.of P₀.1.1).det ≠ 0) :
     ContinuousAt (fun P : MatJet E (Module.finrank ℝ E) × E × E × E × E =>
-      jetRm04 P.1 P.2.1 P.2.2.1 P.2.2.2.1 P.2.2.2.2) P₀ := by
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.jetRm04 P.1 P.2.1 P.2.2.1 P.2.2.2.1 P.2.2.2.2) P₀ := by
   have h1 : ContDiff ℝ ∞ (fun P : MatJet E (Module.finrank ℝ E) × E × E × E × E => P.2.1) :=
     contDiff_fst.comp contDiff_snd
   have h2 : ContDiff ℝ ∞ (fun P : MatJet E (Module.finrank ℝ E) × E × E × E × E => P.2.2.1) :=
@@ -146,8 +146,8 @@ private theorem continuousAt_jetRm04_uncurry
       (fun P : MatJet E (Module.finrank ℝ E) × E × E × E × E => P.1.1 a b) P₀ := fun a b =>
     ((contDiff_jetVal a b).comp h0).contDiffAt
   suffices hcd : ContDiffAt ℝ ∞ (fun P : MatJet E (Module.finrank ℝ E) × E × E × E × E =>
-      jetRm04 P.1 P.2.1 P.2.2.1 P.2.2.2.1 P.2.2.2.2) P₀ from hcd.continuousAt
-  unfold jetRm04
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.jetRm04 P.1 P.2.1 P.2.2.1 P.2.2.2.1 P.2.2.2.2) P₀ from hcd.continuousAt
+  unfold DifferentialGeometry.Geometry.Metric.Convergence.Curvature.jetRm04
   refine ContDiffAt.sum (fun i _ => ?_)
   refine ContDiffAt.sum (fun j _ => ?_)
   refine ContDiffAt.sum (fun k _ => ?_)
@@ -161,7 +161,7 @@ private theorem continuousAt_jetRm04_uncurry
 omit [FiniteDimensional ℝ E] in
 private theorem continuousOn_jet2 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {g : E → F} (hU : IsOpen U) (hg : ContDiffOn ℝ 2 g U) :
-    ContinuousOn (fun y => jet2 g y) U :=
+    ContinuousOn (fun y => Analysis.jet2 g y) U :=
   hg.continuousOn.prodMk ((hg.continuousOn_fderiv_of_isOpen hU (by norm_num)).prodMk
     ((hg.fderiv_of_isOpen hU (m := 1) (by norm_num)).continuousOn_fderiv_of_isOpen hU
       (by norm_num)))
@@ -169,27 +169,27 @@ private theorem continuousOn_jet2 {F : Type*} [NormedAddCommGroup F] [NormedSpac
 private theorem continuousOn_coefficientRm04_limit (hU : IsOpen U) (hLU : L ⊆ U)
     (hc₀ : ContDiffOn ℝ 2 c₀ U) (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) :
     ContinuousOn (fun q : E × E × E × E × E =>
-      coefficientRm04 c₀ q.1 q.2.1 q.2.2.1 q.2.2.2.1 q.2.2.2.2) (L ×ˢ univ) := by
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c₀ q.1 q.2.1 q.2.2.1 q.2.2.2.1 q.2.2.2.2) (L ×ˢ univ) := by
   have hG : ContinuousOn (fun q : E × E × E × E × E =>
-      ((jet2 (coefficientGram c₀) q.1, q.2) : MatJet E (Module.finrank ℝ E) × E × E × E × E))
+      ((Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram c₀) q.1, q.2) : MatJet E (Module.finrank ℝ E) × E × E × E × E))
       (L ×ˢ univ) :=
-    (((continuousOn_jet2 hU (contDiffOn_coefficientGram hc₀)).mono hLU).comp
+    (((continuousOn_jet2 hU (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.contDiffOn_coefficientGram hc₀)).mono hLU).comp
       continuousOn_fst fun q hq => by exact hq.1).prodMk continuousOn_snd
   intro q hq
   exact ContinuousAt.comp_continuousWithinAt (x := q)
     (f := fun q : E × E × E × E × E =>
-      ((jet2 (coefficientGram c₀) q.1, q.2) : MatJet E (Module.finrank ℝ E) × E × E × E × E))
+      ((Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram c₀) q.1, q.2) : MatJet E (Module.finrank ℝ E) × E × E × E × E))
     (continuousAt_jetRm04_uncurry (det_coefficientGram_ne_zero' (hpos q.1 (hLU hq.1))))
     (hG q hq)
 
 theorem tendstoUniformlyOn_jet2_coefficientGram (hU : IsOpen U) (hLU : L ⊆ U)
     (hc : ∀ k, ContDiffOn ℝ 2 (c k) U) (hc₀ : ContDiffOn ℝ 2 c₀ U)
     (hconv : MapCPConvergenceOn L 2 c c₀) :
-    TendstoUniformlyOn (fun k y => jet2 (coefficientGram (c k)) y)
-      (fun y => jet2 (coefficientGram c₀) y) atTop L :=
+    TendstoUniformlyOn (fun k y => Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram (c k)) y)
+      (fun y => Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram c₀) y) atTop L :=
   tendstoUniformlyOn_jet2_of_mapCPConvergenceOn hU hLU
-    (fun k => contDiffOn_coefficientGram (hc k)) (contDiffOn_coefficientGram hc₀)
-    (mapCPConvergenceOn_comp_clm hU hLU hc hc₀ (coefficientGramCLM E) hconv)
+    (fun k => DifferentialGeometry.Geometry.Metric.Convergence.Curvature.contDiffOn_coefficientGram (hc k)) (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.contDiffOn_coefficientGram hc₀)
+    (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.mapCPConvergenceOn_comp_clm hU hLU hc hc₀ (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGramCLM E) hconv)
 
 theorem exists_eventually_coercive (hL : IsCompact L) (hLU : L ⊆ U)
     (hc₀ : ContDiffOn ℝ 2 c₀ U) (hconv : MapCPConvergenceOn L 2 c c₀)
@@ -219,20 +219,20 @@ theorem tendstoUniformlyOn_coefficientRm04 (hU : IsOpen U) (hL : IsCompact L) (h
     (hc : ∀ k, ContDiffOn ℝ 2 (c k) U) (hc₀ : ContDiffOn ℝ 2 c₀ U)
     (hconv : MapCPConvergenceOn L 2 c c₀) (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) :
     TendstoUniformlyOn (fun k (q : E × E × E × E × E) =>
-        coefficientRm04 (c k) q.1 q.2.1 q.2.2.1 q.2.2.2.1 q.2.2.2.2)
-      (fun q => coefficientRm04 c₀ q.1 q.2.1 q.2.2.1 q.2.2.2.1 q.2.2.2.2) atTop
+        DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) q.1 q.2.1 q.2.2.1 q.2.2.2.1 q.2.2.2.2)
+      (fun q => DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c₀ q.1 q.2.1 q.2.2.1 q.2.2.2.1 q.2.2.2.2) atTop
       (L ×ˢ (Metric.closedBall (0 : E) 1 ×ˢ (Metric.closedBall 0 1 ×ˢ
         (Metric.closedBall 0 1 ×ˢ Metric.closedBall 0 1)))) := by
   set D : Set (E × E × E × E × E) := L ×ˢ (Metric.closedBall (0 : E) 1 ×ˢ
     (Metric.closedBall 0 1 ×ˢ (Metric.closedBall 0 1 ×ˢ Metric.closedBall 0 1)))
   let G₀ : E × E × E × E × E → MatJet E (Module.finrank ℝ E) × E × E × E × E :=
-    fun q => (jet2 (coefficientGram c₀) q.1, q.2)
+    fun q => (Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram c₀) q.1, q.2)
   let Φ : MatJet E (Module.finrank ℝ E) × E × E × E × E → ℝ :=
-    fun P => jetRm04 P.1 P.2.1 P.2.2.1 P.2.2.2.1 P.2.2.2.2
+    fun P => DifferentialGeometry.Geometry.Metric.Convergence.Curvature.jetRm04 P.1 P.2.1 P.2.2.1 P.2.2.2.1 P.2.2.2.2
   have hD : IsCompact D := hL.prod ((isCompact_closedBall _ _).prod ((isCompact_closedBall _ _).prod
     ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _))))
   have hG₀ : ContinuousOn G₀ D :=
-    (((continuousOn_jet2 hU (contDiffOn_coefficientGram hc₀)).mono hLU).comp
+    (((continuousOn_jet2 hU (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.contDiffOn_coefficientGram hc₀)).mono hLU).comp
       continuousOn_fst fun q hq => by exact hq.1).prodMk continuousOn_snd
   have hK : IsCompact (G₀ '' D) := hD.image_of_continuousOn hG₀
   have hΦ : ∀ P ∈ G₀ '' D, ContinuousAt Φ P := by
@@ -247,7 +247,7 @@ theorem tendstoUniformlyOn_coefficientRm04 (hU : IsOpen U) (hL : IsCompact L) (h
   filter_upwards [(Metric.tendstoUniformlyOn_iff (α := MatJet E (Module.finrank ℝ E))).mp hJ η hη]
     with k hk q hq
   have hdist : dist (G₀ q)
-      ((jet2 (coefficientGram (c k)) q.1, q.2) : MatJet E (Module.finrank ℝ E) × E × E × E × E)
+      ((Analysis.jet2 (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram (c k)) q.1, q.2) : MatJet E (Module.finrank ℝ E) × E × E × E × E)
       < η := by
     simp only [G₀, Prod.dist_eq, dist_self]
     exact max_lt (hk q.1 hq.1) hη
@@ -257,9 +257,9 @@ theorem tendstoUniformlyOn_coefficientRm04 (hU : IsOpen U) (hL : IsCompact L) (h
 
 private theorem coefficientRm04_smul_smul (b : E → E →L[ℝ] E →L[ℝ] ℝ) (x : E) (a t : ℝ)
     (V W : E) :
-    coefficientRm04 b x (a • V) (t • W) (t • W) (a • V) =
-      (a * t) ^ 2 * coefficientRm04 b x V W W V := by
-  rw [coefficientRm04_eq_sum, coefficientRm04_eq_sum]
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x (a • V) (t • W) (t • W) (a • V) =
+      (a * t) ^ 2 * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x V W W V := by
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum]
   conv_rhs => rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   conv_rhs => rw [Finset.mul_sum]
@@ -280,9 +280,9 @@ private theorem exists_unit_smul (v : E) : ∃ V : E, ‖V‖ ≤ 1 ∧ ‖v‖ 
 
 private theorem lower_transfer {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x)) {δ : ℝ}
-    {V W : E} (h : -δ * (b x V V * b x W W - (b x V W) ^ 2) ≤ coefficientRm04 b x V W W V)
+    {V W : E} (h : -δ * (b x V V * b x W W - (b x V W) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x V W W V)
     {v w : E} (α β γ η : ℝ) (hv : α • V + β • W = v) (hw : γ • V + η • W = w) :
-    -δ * (b x v v * b x w w - (b x v w) ^ 2) ≤ coefficientRm04 b x v w w v := by
+    -δ * (b x v v * b x w w - (b x v w) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x v w w v := by
   subst hv hw
   rw [bilin_gram_change_of_basis hsymm.self_of_nhds,
     coefficientRm04_change_of_basis hb hsymm hco, mul_left_comm]
@@ -292,9 +292,9 @@ theorem eventually_coefficientRm04_lower (hU : IsOpen U) (hL : IsCompact L) (hLU
     (hc : ∀ k, ContDiffOn ℝ 2 (c k) U) (hc₀ : ContDiffOn ℝ 2 c₀ U)
     (hsymm : ∀ k, ∀ y ∈ U, ∀ v w : E, c k y v w = c k y w v)
     (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) (hconv : MapCPConvergenceOn L 2 c c₀)
-    (hnonneg : ∀ y ∈ L, ∀ v w : E, 0 ≤ coefficientRm04 c₀ y v w w v) :
+    (hnonneg : ∀ y ∈ L, ∀ v w : E, 0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c₀ y v w w v) :
     ∀ δ : ℝ, 0 < δ → ∀ᶠ k in atTop, ∀ y ∈ L, ∀ v w : E,
-      -δ * (c k y v v * c k y w w - (c k y v w) ^ 2) ≤ coefficientRm04 (c k) y v w w v := by
+      -δ * (c k y v v * c k y w w - (c k y v w) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y v w w v := by
   intro δ hδ
   obtain ⟨lam, hlam, -, hco⟩ := exists_eventually_coercive hL hLU hc₀ hconv hpos
   have hR := Metric.tendstoUniformlyOn_iff.mp
@@ -307,14 +307,14 @@ theorem eventually_coefficientRm04_lower (hU : IsOpen U) (hL : IsCompact L) (hLU
     Filter.eventually_of_mem hyU fun z hz => hsymm k z hz
   have hcoer : IsCoercive (c k y) := ⟨lam, hlam, fun u => by linarith [hk1 y hy u]⟩
   have hdeg : ∀ V : E, -δ * (c k y V V * c k y V V - (c k y V V) ^ 2) ≤
-      coefficientRm04 (c k) y V V V V := by
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y V V V V := by
     intro V
     have h := coefficientRm04_swap_left (c k) y V V V V
     have h0 : c k y V V * c k y V V - (c k y V V) ^ 2 = 0 := by ring
     rw [h0, mul_zero]
     linarith
   have horth : ∀ V W : E, ‖V‖ = 1 → ‖W‖ = 1 → inner ℝ V W = 0 →
-      -δ * (c k y V V * c k y W W - (c k y V W) ^ 2) ≤ coefficientRm04 (c k) y V W W V := by
+      -δ * (c k y V V * c k y W W - (c k y V W) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y V W W V := by
     intro V W hV hW hVW
     have hWV : c k y W V = c k y V W := hsymm k y (hLU hy) W V
     have ha := hk1 y hy V
@@ -369,7 +369,7 @@ theorem exists_eventually_abs_coefficientRm04_le (hU : IsOpen U) (hL : IsCompact
     (hLU : L ⊆ U) (hc : ∀ k, ContDiffOn ℝ 2 (c k) U) (hc₀ : ContDiffOn ℝ 2 c₀ U)
     (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) (hconv : MapCPConvergenceOn L 2 c c₀) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ k in atTop, ∀ y ∈ L, ∀ v w : E,
-      |coefficientRm04 (c k) y v w w v| ≤ C * ‖v‖ ^ 2 * ‖w‖ ^ 2 := by
+      |DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y v w w v| ≤ C * ‖v‖ ^ 2 * ‖w‖ ^ 2 := by
   have hD : IsCompact (L ×ˢ (Metric.closedBall (0 : E) 1 ×ˢ (Metric.closedBall (0 : E) 1 ×ˢ
       (Metric.closedBall (0 : E) 1 ×ˢ Metric.closedBall (0 : E) 1)))) :=
     hL.prod ((isCompact_closedBall _ _).prod ((isCompact_closedBall _ _).prod
@@ -389,19 +389,19 @@ theorem exists_eventually_abs_coefficientRm04_le (hU : IsOpen U) (hL : IsCompact
   have h2 := hC₀ (y, V, W, W, V) ⟨hy, hVb, hWb, hWb, hVb⟩
   rw [Real.dist_eq] at h1
   rw [Real.norm_eq_abs] at h2
-  have h3 : |coefficientRm04 (c k) y V W W V| ≤ max C₀ 0 + 1 := by
-    have h4 := abs_sub_abs_le_abs_sub (coefficientRm04 (c k) y V W W V)
-      (coefficientRm04 c₀ y V W W V)
+  have h3 : |DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y V W W V| ≤ max C₀ 0 + 1 := by
+    have h4 := abs_sub_abs_le_abs_sub (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y V W W V)
+      (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c₀ y V W W V)
     rw [abs_sub_comm] at h4
     linarith [le_max_left C₀ 0]
-  have hR : coefficientRm04 (c k) y v w w v =
-      (‖v‖ * ‖w‖) ^ 2 * coefficientRm04 (c k) y V W W V := by
+  have hR : DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y v w w v =
+      (‖v‖ * ‖w‖) ^ 2 * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y V W W V := by
     rw [← coefficientRm04_smul_smul, hvV, hwW]
   rw [hR, abs_mul, abs_of_nonneg (sq_nonneg _)]
-  calc (‖v‖ * ‖w‖) ^ 2 * |coefficientRm04 (c k) y V W W V|
+  calc (‖v‖ * ‖w‖) ^ 2 * |DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y V W W V|
       ≤ (‖v‖ * ‖w‖) ^ 2 * (max C₀ 0 + 1) := mul_le_mul_of_nonneg_left h3 (sq_nonneg _)
     _ = (max C₀ 0 + 1) * ‖v‖ ^ 2 * ‖w‖ ^ 2 := by ring
 
 end Metric
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

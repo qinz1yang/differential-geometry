@@ -14,14 +14,14 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Hessian
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Radial
 
@@ -46,8 +46,8 @@ private theorem extension_inner_zero
     rw [framedExpMap_apply, map_zero, expMap_zero]
   have hD0 : mfderiv 𝓘(ℝ, E) I (framedExpMap g p) (0 : E) =
       (normalFrame g p).toContinuousLinearMap := by
-    rw [mfderiv_framedExpMap g p h0, map_zero]
-    have hraw := mfderiv_expMap_at_zero g p
+    rw [Smoothness.mfderiv_framedExpMap g p h0, map_zero]
+    have hraw := Smoothness.AtZero.mfderiv_expMap_at_zero g p
     have hcomp := congrArg
       (fun D : E →L[ℝ] E => D.comp (normalFrame g p).toContinuousLinearMap) hraw
     simpa only [ContinuousLinearMap.id_comp] using! hcomp
@@ -101,23 +101,23 @@ theorem hess_half_norm_sq_pos_of_curvature_le
       open_target := Metric.isOpen_ball
       contMDiffOn_toFun := contMDiff_id.contMDiffOn
       contMDiffOn_invFun := contMDiff_id.contMDiffOn }
-  let β : ExponentialInverseBranch gExt hExt (0 : E) :=
+  let β : Inverse.Branch.ExponentialInverseBranch gExt hExt (0 : E) :=
     { hom := hom
       hom_eq := by
         intro y hy
         have hy' : ‖y‖ < B := by
           simpa only [hom, PartialEquiv.ofSet_source, Metric.mem_ball, dist_zero_right] using hy
-        change intrinsicGeodesic gExt hExt (0 : E) y 1 = y
+        change Intrinsic.Geodesic.intrinsicGeodesic gExt hExt (0 : E) y 1 = y
         simpa only [one_smul] using!
           intrinsicGeodesic_zero_eq_smul_of_pullback_extension g p gExt hcomplete hdom hmetric
             (z := y) (t := 1) (by simpa only [one_smul] using hy') }
-  have henergy : branchEnergy gExt β = fun y : E => (1 / 2 : ℝ) * ‖y‖ ^ 2 := by
+  have henergy : Inverse.branchEnergy gExt β = fun y : E => (1 / 2 : ℝ) * ‖y‖ ^ 2 := by
     funext y
     change (1 / 2 : ℝ) * gExt.inner (0 : E) y y = (1 / 2 : ℝ) * ‖y‖ ^ 2
     rw [extension_inner_zero g p gExt ((norm_nonneg z).trans hz.le) hmetric,
       real_inner_self_eq_norm_sq]
-  have hlaunch : expMapIntrinsic gExt hExt (0 : E) z = z := by
-    change intrinsicGeodesic gExt hExt (0 : E) z 1 = z
+  have hlaunch : Intrinsic.Geodesic.expMapIntrinsic gExt hExt (0 : E) z = z := by
+    change Intrinsic.Geodesic.intrinsicGeodesic gExt hExt (0 : E) z 1 = z
     simpa only [one_smul] using!
       intrinsicGeodesic_zero_eq_smul_of_pullback_extension g p gExt hcomplete hdom hmetric
         (z := z) (t := 1) (by simpa only [one_smul] using hz)
@@ -125,10 +125,10 @@ theorem hess_half_norm_sq_pos_of_curvature_le
       β.hom.source := by
     change z ∈ Metric.ball (0 : E) B
     simpa only [Metric.mem_ball, dist_zero_right] using hz
-  have hpos := branchEnergy_hess_pos β hsrc hsmall (fun t ht w => ?_) v hv
+  have hpos := Variation.branchEnergy_hess_pos β hsrc hsmall (fun t ht w => ?_) v hv
   · rw [henergy, hlaunch] at hpos
     exact hpos
-  let γ := intrinsicGeodesic gExt hExt (0 : E) z
+  let γ := Intrinsic.Geodesic.intrinsicGeodesic gExt hExt (0 : E) z
   have hγt : γ t = t • z :=
     intrinsicGeodesic_zero_eq_smul_of_pullback_extension g p gExt hcomplete hdom hmetric
       (by
@@ -138,17 +138,17 @@ theorem hess_half_norm_sq_pos_of_curvature_le
     rw [hγt, norm_smul, Real.norm_eq_abs, abs_of_pos ht.1]
     exact (mul_le_of_le_one_left (norm_nonneg z) ht.2.le).trans_lt hz
   have hspeed : gExt.inner (γ t)
-      (Variation.curveVelocity γ t) (Variation.curveVelocity γ t) = ‖z‖ ^ 2 := by
-    rw [show gExt.inner (γ t) (Variation.curveVelocity γ t)
-        (Variation.curveVelocity γ t) = gExt.inner (0 : E) z z from by
-      simpa only [γ, Variation.curveVelocity] using!
+      (Connection.ParallelTransport.curveVelocity γ t) (Connection.ParallelTransport.curveVelocity γ t) = ‖z‖ ^ 2 := by
+    rw [show gExt.inner (γ t) (Connection.ParallelTransport.curveVelocity γ t)
+        (Connection.ParallelTransport.curveVelocity γ t) = gExt.inner (0 : E) z z from by
+      simpa only [γ, Connection.ParallelTransport.curveVelocity] using!
         intrinsicGeodesic_speedSq_eq gExt hExt (0 : E) z t]
     rw [extension_inner_zero g p gExt ((norm_nonneg z).trans hz.le) hmetric,
       real_inner_self_eq_norm_sq]
   calc
     _ ≤ K * gExt.inner (γ t) w w *
-        gExt.inner (γ t) (Variation.curveVelocity γ t) (Variation.curveVelocity γ t) :=
-      hcurv (γ t) hfence w (Variation.curveVelocity γ t)
+        gExt.inner (γ t) (Connection.ParallelTransport.curveVelocity γ t) (Connection.ParallelTransport.curveVelocity γ t) :=
+      hcurv (γ t) hfence w (Connection.ParallelTransport.curveVelocity γ t)
     _ = (K * ‖z‖ ^ 2) * gExt.inner (γ t) w w := by rw [hspeed]; ring
 
 theorem strictConvexOn_half_norm_sq_of_curvature_le

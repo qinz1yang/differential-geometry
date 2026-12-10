@@ -9,7 +9,7 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 variable {H F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -49,7 +49,7 @@ theorem injOn_retained_coordinate_graph (L : Submodule ℝ H) (π : H →L[ℝ] 
     (by nlinarith [norm_nonneg (t₁ - t₂)]) (norm_nonneg _)
   exact sub_eq_zero.mp (norm_eq_zero.mp hz)
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.InnerProductSpace
 end
 
 section
@@ -69,7 +69,7 @@ theorem retained_coordinate_lower_bound_on_graph (L : Submodule ℝ H) (π : H �
     (hDg : ∀ t ∈ Metric.ball (0 : L) R, ‖fderiv ℝ g t‖ ≤ a) (x : H) {t₁ t₂ : L}
     (h₁ : t₁ ∈ Metric.ball (0 : L) R) (h₂ : t₂ ∈ Metric.ball (0 : L) R) :
     (m - a) * ‖t₁ - t₂‖ ≤ ‖π (x + t₁ + g t₁) - π (x + t₂ + g t₂)‖ := by
-  exact DifferentialGeometry.Analysis.Calculus.retainedCoordinate_expanding
+  exact DifferentialGeometry.Analysis.InnerProductSpace.retainedCoordinate_expanding
     L π hπ hm g hg hDg x h₁ h₂
 
 theorem injOn_retained_coordinate_graph (L : Submodule ℝ H) (π : H →L[ℝ] F)
@@ -77,7 +77,7 @@ theorem injOn_retained_coordinate_graph (L : Submodule ℝ H) (π : H →L[ℝ] 
     (hg : ∀ t ∈ Metric.ball (0 : L) R, DifferentiableAt ℝ g t)
     (hDg : ∀ t ∈ Metric.ball (0 : L) R, ‖fderiv ℝ g t‖ ≤ a) (x : H) :
     Set.InjOn (fun t : L => π (x + t + g t)) (Metric.ball 0 R) := by
-  exact DifferentialGeometry.Analysis.Calculus.injOn_retained_coordinate_graph
+  exact DifferentialGeometry.Analysis.InnerProductSpace.injOn_retained_coordinate_graph
     L π hπ hm hma g hg hDg x
 
 theorem retained_coordinate_fderiv_lower_bound (L : Submodule ℝ H) (π : H →L[ℝ] F)
@@ -89,7 +89,7 @@ theorem retained_coordinate_fderiv_lower_bound (L : Submodule ℝ H) (π : H →
   have h0 : (0 : L) ∈ Metric.ball (0 : L) (‖v‖ + 1) := by
     rw [Metric.mem_ball, dist_zero_right, norm_zero]
     positivity
-  have h := DifferentialGeometry.Analysis.Calculus.retainedCoordinate_expanding
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.retainedCoordinate_expanding
     L π hπ hm (fun t : L => A t) (fun _ _ => A.differentiableAt)
     (fun t _ => by simpa using hA) 0 (t₁ := v) (t₂ := 0) hv h0
   simpa using h

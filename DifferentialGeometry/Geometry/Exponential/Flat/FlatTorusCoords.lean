@@ -16,7 +16,7 @@ open Set Function DifferentialGeometry DifferentialGeometry.Topology Differentia
 open DifferentialGeometry.Topology (Torus)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 universe u
 
@@ -94,7 +94,7 @@ theorem periodicTriple_eq_iff {b : Module.Basis (Fin 3) ℝ E3} {x y : E3} :
   rw [hcoord]
   constructor
   · intro h
-    choose m hm using fun i => (Geometry.FlatSurface.addCircle_coe_eq_coe_iff (a := b.repr x i) (b := b.repr y i)).mp (h i)
+    choose m hm using fun i => (Exponential.Flat.addCircle_coe_eq_coe_iff (a := b.repr x i) (b := b.repr y i)).mp (h i)
     refine ⟨m, ?_⟩
     calc
       y - x = ∑ i, b.repr (y - x) i • b i := (b.sum_repr _).symm
@@ -105,7 +105,7 @@ theorem periodicTriple_eq_iff {b : Module.Basis (Fin 3) ℝ E3} {x y : E3} :
           simpa only [map_sub, Finsupp.sub_apply] using hm i
         rw [hi, Int.cast_smul_eq_zsmul]
   · rintro ⟨m, hm⟩ i
-    apply (Geometry.FlatSurface.addCircle_coe_eq_coe_iff (a := b.repr x i) (b := b.repr y i)).mpr
+    apply (Exponential.Flat.addCircle_coe_eq_coe_iff (a := b.repr x i) (b := b.repr y i)).mpr
     refine ⟨m i, ?_⟩
     have hi := congrArg (fun v : E3 => b.repr v i) hm
     simpa only [map_sub, Finsupp.sub_apply, map_sum, map_zsmul, b.repr_self,
@@ -144,4 +144,4 @@ theorem exists_diffeomorph_torus_of_periodicCover (W : CompactCarrier.{u})
   rw [he x]
   rfl
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

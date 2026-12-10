@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -17,13 +17,13 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
+variable (J : Junctions sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
 def sphereGlobalFaceFunctions : GlobalFaceFunctionsWithLocalCorners (sphereRowsW J) :=
   (sphereGlobalFacesW J).toWithCorners
 
-def spherePreparedGraphManifoldRows : PreparedGraphManifoldRows sphereW (BoundaryTori.empty sphereW) :=
+def spherePreparedGraphManifoldRows : PreparedGraphManifoldRows sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) :=
   (spherePreparedW J).toGraphManifoldRows
 
 

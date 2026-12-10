@@ -10,7 +10,7 @@ noncomputable section
 
 open Polynomial
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem orthogonal_nontrivial_cube_trace (A : Matrix (Fin 3) (Fin 3) ℝ)
     (ho : A.transpose * A = 1) (hd : A.det = 1) (hp : A ^ 3 = 1) (hne : A ≠ 1) :
@@ -37,4 +37,4 @@ theorem orthogonal_cube_trace_square (A : Matrix (Fin 3) (Fin 3) ℝ)
     (by rw [← pow_succ, hp]) ho
   rw [hi, Matrix.trace_transpose]
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 noncomputable def modelSideNegCurvature (κ a b θ : ℝ) : ℝ :=
   if κ = 0 then sqrt (a ^ 2 + b ^ 2 - 2 * a * b * cos θ) else
@@ -118,7 +118,7 @@ theorem modelSideNegCurvature_comparisonAngle {κ a b c : ℝ}
   by_cases hk : κ = 0
   · subst κ
     rw [modelSideNegCurvature, ite_eq_left rfl, comparisonAngleNegCurvature_zero,
-      cos_comparisonAngle ha hb hlower hupper,
+      Toponogov.cos_comparisonAngle ha hb hlower hupper,
       mul_div_cancel₀ _ (show 2 * a * b ≠ 0 by positivity), sub_sub_cancel, sqrt_sq hc]
   · have hkpos : 0 < κ := lt_of_le_of_ne hκ (Ne.symm hk)
     have hs : 0 < sqrt κ := sqrt_pos.mpr hkpos
@@ -134,7 +134,7 @@ theorem comparisonAngleNegCurvature_modelSide {κ a b θ : ℝ}
     comparisonAngleNegCurvature κ a b (modelSideNegCurvature κ a b θ) = θ := by
   by_cases hk : κ = 0
   · subst κ
-    rw [comparisonAngleNegCurvature_zero, comparisonAngle, comparisonCosine, modelSideNegCurvature_zero_sq ha.le hb.le,
+    rw [comparisonAngleNegCurvature_zero, Toponogov.comparisonAngle, Toponogov.comparisonCosine, modelSideNegCurvature_zero_sq ha.le hb.le,
       sub_sub_cancel, mul_div_cancel_left₀ _ (show 2 * a * b ≠ 0 by positivity), arccos_cos hθ.1 hθ.2]
   · have hkpos : 0 < κ := lt_of_le_of_ne hκ (Ne.symm hk)
     have hs : 0 < sqrt κ := sqrt_pos.mpr hkpos
@@ -198,7 +198,7 @@ theorem tendsto_modelSideNegCurvature {I : Type*} {l : Filter I}
     simpa only [modelSideNegCurvature, ite_eq_right hk, arcosh, Function.comp_def] using
       hlog.div_const (sqrt κ)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -206,7 +206,7 @@ set_option autoImplicit false
 
 open Set Filter Real Metric Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_uniform_modelSideNegCurvature_near_sum
     {κ L η : ℝ} (hκ : 0 ≤ κ) (hη : 0 < η) :
@@ -249,7 +249,7 @@ theorem tendsto_modelSideNegCurvature_deficit_of_angle_pi
   apply hd (a i) (b i) (θ i) hi.1 hi.2.1 hi.2.2
   simpa only [Real.dist_eq] using hclose
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
@@ -258,7 +258,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem modelSideNegCurvature_point_on_side_le_dist
     {X : Type*} [MetricSpace X] {κ : ℝ} (hκ : 0 ≤ κ) {Ω : Set X}
@@ -290,7 +290,7 @@ theorem modelSideNegCurvature_point_on_side_le_dist
         (comparisonAngleNegCurvature_mem_Icc _ _ _ _).2 hangle
     _ = dist u z := modelSideNegCurvature_comparisonAngle hκ ha hb hlo hhi
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
@@ -299,7 +299,7 @@ set_option autoImplicit false
 
 open Set Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem comparisonAngleNegCurvature_mul_scale {κ t : ℝ} (hκ : 0 ≤ κ)
     (ht : 0 < t) (a b c : ℝ) :
@@ -310,7 +310,7 @@ theorem comparisonAngleNegCurvature_mul_scale {κ t : ℝ} (hκ : 0 ≤ κ)
     simp only [zero_mul, comparisonAngleNegCurvature_zero]
     have hcancel : t * (c / t) = c := by field_simp
     simpa only [mul_comm t a, mul_comm t b, hcancel] using
-      comparisonAngle_scale a b (c / t) ht
+      Toponogov.comparisonAngle_scale a b (c / t) ht
   · have hkt : κ * t ^ 2 ≠ 0 := mul_ne_zero hk (pow_ne_zero _ ht.ne')
     have hs : Real.sqrt (κ * t ^ 2) = Real.sqrt κ * t := by
       rw [Real.sqrt_mul hκ, Real.sqrt_sq ht.le]
@@ -373,12 +373,12 @@ theorem dist_div_tendsto_of_joint_comparisonAngle
     apply hactual.congr'
     filter_upwards [hτ.eventually htpos] with i hi
     exact comparisonAngleNegCurvature_mul_scale hκ hi a b _
-  have heq : comparisonAngle a b c = α := tendsto_nhds_unique hmodel hscaled
+  have heq : Toponogov.comparisonAngle a b c = α := tendsto_nhds_unique hmodel hscaled
   have hinv := modelSideNegCurvature_comparisonAngle (κ := 0) (by rfl : (0 : ℝ) ≤ 0)
     ha hb hc.1 hc.2
   simpa only [comparisonAngleNegCurvature_zero, heq, modelSideNegCurvature, ite_true] using hinv.symm
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 section
@@ -387,7 +387,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -425,5 +425,5 @@ theorem dist_eq_abs_sub_of_common_opposite {κ : ℝ} (hκ : 0 ≤ κ) {S : Set 
   rw [hzero, modelSideNegCurvature_zero_angle hκ] at hm
   simpa only [dist_comm p x, dist_comm p y] using hm.symm
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end

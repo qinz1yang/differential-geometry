@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapW
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -54,7 +53,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :
-    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
+    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
       (p₀ : CutoffParameters) (δbound ρbound : ℝ) {p : CutoffParameters}
@@ -69,7 +68,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       0 < q → q ≤ Cq * Gk.flow.scalar t y → Λ ≤ Gk.flow.scalar t y →
       Λ ≤ Gk.flow.scalar t y * H.time j.succ →
       (∀ x, |Gk.flow.scalar t x - Gk.flow.scalar (H.time j.succ) x| ≤ Gk.flow.scalar t y / 4) →
-      (∀ x (v : TangentSpace ThreeModel x),
+      (∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (Gk.flow.metric (H.time j.succ)).inner x v v ≤
           Real.exp 1 * (Gk.flow.metric t).inner x v v) →
       H.EventSlabsSpatiallyCanonical ε C1 C2 q j.succ →
@@ -82,14 +81,14 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
   obtain ⟨QB, ΛB, DB, RB, ζB, hQB, hΛB, hDB, hDRB, hζB, hB⟩ :=
     RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_event.{u} hεle κ
       C1 C2 hκ Ctime Cgrad hphi (4 * A) (by positivity) (2 * Cq) (θ / 2) (by positivity)
-  have hTE := StandardCap.transitionEnd_pos
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
   set Kc : ℝ := 2 * QB + 1 with hKc
-  set W : ℝ := 2 * StandardCap.transitionEnd +
+  set W : ℝ := 2 * DifferentialGeometry.Geometry.Neck.transitionEnd +
     Real.sqrt (8 * Kc) * (Real.sqrt (Real.exp 1) * A) with hW
   set Dcap : ℝ := max DB W + 1 with hDcap
   have hDBle : DB ≤ Dcap := by rw [hDcap]; linarith only [le_max_left DB W]
   have hWlt : W < Dcap := by rw [hDcap]; linarith only [le_max_right DB W]
-  have hTEDcap : StandardCap.transitionEnd < Dcap := hDB.trans_le hDBle
+  have hTEDcap : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap := hDB.trans_le hDBle
   obtain ⟨ε₀, hε₀, hsc⟩ :=
     exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u} Dcap hTEDcap
   refine ⟨2 * QB + 2, 4 * ΛB, Dcap, max RB Dcap, min ζB (min (1 / 2) ε₀),
@@ -254,7 +253,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       closure_minimal (fun w hw => hbound d₀ hd₀r.le hsub w hw)
         (isClosed_le (metricScalar_smooth (H.initialMetric j.succ)).continuous continuous_const)
         hcl
-    have hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * (Kc * R)) * d₀ < Dcap := by
+    have hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * (Kc * R)) * d₀ < Dcap := by
       have hKc0 : 0 < 8 * Kc := by rw [hKc]; linarith only [hQB]
       have hs8 := Real.sqrt_pos.mpr hKc0
       rw [show 8 * (Kc * R) = 8 * Kc * R by ring, Real.sqrt_mul hKc0.le]

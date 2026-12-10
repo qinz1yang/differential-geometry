@@ -26,8 +26,8 @@ theorem halfSpaceOneLift_eq_halfPoint_max (t : ℝ) :
   change (halfSpaceOneLift t).1 0 = max t 0
   exact halfSpaceOneLift_val_zero t
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p p' : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -36,7 +36,7 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
       ((1 + δ) * ((p'.2.val 0 - p.2.val 0) ^ 2 + Real.exp (-min (p.2.val 0) (p'.2.val 0)) *
         (riemannianEDistOf e.cusp.torusMetric p.1 p'.1).toReal ^ 2))) := by
   obtain ⟨γ, L, s, hL, -, hγ, hγ0, hγL, hspeed, hsL⟩ :=
-    HyperbolicCusp.exists_torus_path e.cusp p.1 p'.1
+    BoundaryScale.exists_torus_path e.cusp p.1 p'.1
   set z := p.2.val 0 with hz
   set z' := p'.2.val 0 with hz'
   set κ : ℝ := Real.exp (-min z z') with hκ

@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -17,25 +16,25 @@ noncomputable section
 
 open Set Metric Filter Bundle Function
 open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Analysis.Calculus
 open scoped BigOperators NNReal ContDiff Manifold Topology ENNReal
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Collapse
 
 def smoothingModulusAt (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) (Γ : ℝ) : Prop :=
   (∃ m : ℕ, Ξ Γ = (1 / 2 : ℝ) ^ (m + 4)) ∧
       ((∃ F : ℕ → ℝ, (∀ m, 0 ≤ F m) ∧
           ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧ ∃ δ₀ : ℝ, 0 < δ₀ ∧
-          δ₀ ≤ (Ξ Γ) / (3 * finiteCloudJetBudget F C K) ∧ Γ ≤ δ₀ ∧
+          δ₀ ≤ (Ξ Γ) / (3 * DifferentialGeometry.Geometry.Metric.finiteCloudJetBudget F C K) ∧ Γ ≤ δ₀ ∧
           ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
             [FiniteDimensional ℝ H] (S T : Set H), S ⊆ T → TotallyBounded S →
             ∀ (r : H → ℝ) (P : H → Submodule ℝ H),
@@ -84,19 +83,19 @@ def smoothingModulusAt (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) (Γ : ℝ) : Pro
                         mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun y : Ω => (p y : H))
                           ⟨(z : H), mem_iUnion.mpr ⟨x, z.property⟩⟩
                       ‖D - (P x).starProjection‖ ≤ (Ξ Γ))) ∧
-                    (let pAmbient : H → H := nearestAmbientExtension Ω Z p
+                    (let pAmbient : H → H := DifferentialGeometry.Geometry.Metric.nearestAmbientExtension Ω Z p
                      ∀ x : S, ∀ z ∈ ball (x : H) (r x), ∀ j : ℕ,
                        ‖iteratedFDeriv ℝ j
                          (fun y => pAmbient y - ((x : H) + (P x).starProjection (y - x))) z‖ ≤
                            C j * δ * r x * ((r x)⁻¹) ^ j) ∧
-                    (let pAmbient : H → H := nearestAmbientExtension Ω Z p
+                    (let pAmbient : H → H := DifferentialGeometry.Geometry.Metric.nearestAmbientExtension Ω Z p
                      ∀ x : S, ∀ z ∈ ball (x : H) (r x), ∀ j ≤ K,
                        ‖iteratedFDeriv ℝ j
                          (fun y => pAmbient y - ((x : H) + (P x).starProjection (y - x))) z‖ ≤
                            ((Ξ Γ) / 3) * r x * ((r x)⁻¹) ^ j) ∧
                     (∀ z : Z, ∀ hz : (z : H) ∈ Ω, p ⟨(z : H), hz⟩ = z) ∧
                     (∀ x : S, ∀ z : Z, (z : H) ∈ ball (x : H) (r x) →
-                      ‖actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ (Ξ Γ))) ∧
+                      ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k Z z - (P x)ᗮ.starProjection‖ ≤ (Ξ Γ))) ∧
               (let N : Set H := ⋃ x ∈ S, ball x (r x);
                 IsProperMap (Subtype.val : {z : N | (z : H) ∈ Z} → N)) ∧
               (Z ⊆ ⋃ q ∈ T, ball q ((Ξ Γ) * r q)) ∧
@@ -124,15 +123,15 @@ def smoothingModulusAt (k K : ℕ) (B : ℝ) (Ξ : ℝ → ℝ) (Γ : ℝ) : Pro
                   ‖iteratedFDeriv ℝ j (g x) t‖ ≤ ((Ξ Γ) / 3) * r x * ((r x)⁻¹) ^ j)))
 
 theorem isSmoothingModulus_iff_exists_threshold {k K : ℕ} {B : ℝ} {Ξ : ℝ → ℝ} :
-    isSmoothingModulus k K B Ξ ↔ ∃ θ₁ : ℝ, 0 < θ₁ ∧ Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
+    DifferentialGeometry.Geometry.Metric.isSmoothingModulus k K B Ξ ↔ ∃ θ₁ : ℝ, 0 < θ₁ ∧ Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → smoothingModulusAt k K B Ξ Γ :=
   Iff.rfl
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 
 universe u
 
@@ -155,12 +154,12 @@ def radialConeWitnessAt {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsM
       ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
         ProperSpace C ∧
         (∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R' : ℝ, ∀ hR' : 0 < R', R₀ ≤ R' →
-          Nonempty (@KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
+          Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R'⁻¹ (inv_pos.mpr hR')) mC q o τ)) ∧
       ∃ (Ns : Type) (_ : TopologicalSpace Ns) (_ : ChartedSpace E3 Ns)
         (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N),
         (∀ y ∈ Metric.ball p (400 * (s * r)),
           SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2))) ∧
-        Nonempty (@KleinerLottApprox X C
+        Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox X C
           (mX.rescale (s * r)⁻¹ (inv_pos.mpr (mul_pos hs hr))) mC p o δ) ∧
         (letI := mX.rescale (s * r)⁻¹ (inv_pos.mpr (mul_pos hs hr))
         let gR := scaleMetric ((s * r)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (mul_pos hs hr)) 2) g
@@ -194,7 +193,7 @@ def radialConeWitnessAt {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsM
 
 def radialConeWitness {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
     [CompactSpace X] (g : SmoothRiemannianMetric I3 X) (K : ℕ) (Λ w ε e T V δ : ℝ) : Prop :=
-  ∀ (p : X) (r : ℝ) (hr : 0 < r), r ≤ 2 * firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
+  ∀ (p : X) (r : ℝ) (hr : 0 < r), r ≤ 2 * Volume.firstVolumeScale g p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
     ∃ s ∈ Icc T V, ∃ hs : 0 < s, radialConeWitnessAt g K ε e δ p r s hr hs
 
 theorem witness
@@ -203,14 +202,14 @@ theorem witness
     (g : ∀ i, SmoothRiemannianMetric I3 (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {α : ℕ → ℝ} (hα : Tendsto α atTop atTop)
-    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-      curvatureRadius (g i) p) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
+    (hstand : ∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+      CurvatureRadius.curvatureRadius (g i) p) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v)
     (hder : ∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
       ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+      ∀ y ∈ riemannianBallOf (g i) p (C * Volume.firstVolumeScale (g i) p v),
         curvatureDerivativeNorm (g i) k y ≤
-          A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
+          A C v * (Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹)
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3)
     {ε δ' e T : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hδ' : 0 < δ') (he : 0 < e)
     (he1 : e < 1 / 40) :
@@ -222,9 +221,9 @@ theorem witness
 def noThreeSplittingOnCollapseScaleWindow {D : ClosedEarlyData} {T : ClosedCollapseThresholds D} (R : ClosedCollapseRegister D T)
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     (M : Boundary.ClosedModel W g) : Prop :=
-  ∀ (p : M.X) (ρ : ℝ) (hρ : 0 < ρ), firstVolumeScale M.gX p R.later.scale.w / 2 ≤ ρ →
-    ρ ≤ 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale) →
-    ¬ @HasEuclideanSplitting.{0, 0} M.X (M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)) p 3
+  ∀ (p : M.X) (ρ : ℝ) (hρ : 0 < ρ), Volume.firstVolumeScale M.gX p R.later.scale.w / 2 ≤ ρ →
+    ρ ≤ 2 * Volume.firstVolumeScale M.gX p (closedWPrime R.later.scale) →
+    ¬ @Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} M.X (M.mX.rescale ρ⁻¹ (inv_pos.mpr hρ)) p 3
       R.later.excl.β₃
 
 theorem noThreeSplittingOnCollapseScaleWindow_of_metric_model {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
@@ -269,8 +268,8 @@ structure WitnessedClosedFamilyInstance (K : ℕ) {D : ClosedEarlyData} {T : Clo
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ) where
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
-  ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
-    ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale)
+  ρ_bounds : ∀ p, Volume.firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
+    ρ p < 2 * Volume.firstVolumeScale M.gX p (closedWPrime R.later.scale)
   family : LocalChartFamilyWithZeroCurvatureAndEdgeSections M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
     R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
@@ -319,11 +318,11 @@ structure PartialClosedThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ
   threeSplittingExclusionBound_le : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : T.I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
   standing : ∀ m (p : (Wseq m).Carrier),
-    ENNReal.ofReal (T.H m * firstVolumeScale (gseq m) p (T.H m)⁻¹) ≤ curvatureRadius (gseq m) p ∧
+    ENNReal.ofReal (T.H m * Volume.firstVolumeScale (gseq m) p (T.H m)⁻¹) ≤ CurvatureRadius.curvatureRadius (gseq m) p ∧
     ∀ v, 0 < v → v < 4 * Real.pi / 3 → (T.H m)⁻¹ ≤ v → ∀ C, 0 < C → C < T.H m → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf (gseq m) p (C * firstVolumeScale (gseq m) p v),
+      ∀ y ∈ riemannianBallOf (gseq m) p (C * Volume.firstVolumeScale (gseq m) p v),
         curvatureDerivativeNorm (gseq m) k y ≤
-          boundaryDerivativeConstant A K C v * (firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹
+          boundaryDerivativeConstant A K C v * (Volume.firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹
   family : (∀ m, Boundary.ClosedMemberFacts (Wseq m)) → witnessedClosedFamilyAt K Wseq gseq T
 
 namespace PartialClosedThresholdValidity
@@ -343,11 +342,11 @@ theorem exists_family_on_tail (hv : PartialClosedThresholdValidity K A Wseq gseq
 
 theorem standing_on_model (hv : PartialClosedThresholdValidity K A Wseq gseq D T)
     (m : ℕ) (M : Boundary.ClosedModel (Wseq m) (gseq m)) (p : M.X) :
-    ENNReal.ofReal (T.H m * firstVolumeScale M.gX p (T.H m)⁻¹) ≤ curvatureRadius M.gX p ∧
+    ENNReal.ofReal (T.H m * Volume.firstVolumeScale M.gX p (T.H m)⁻¹) ≤ CurvatureRadius.curvatureRadius M.gX p ∧
     ∀ v, 0 < v → v < 4 * Real.pi / 3 → (T.H m)⁻¹ ≤ v → ∀ C, 0 < C → C < T.H m → ∀ k ≤ K,
-      ∀ y ∈ riemannianBallOf M.gX p (C * firstVolumeScale M.gX p v),
+      ∀ y ∈ riemannianBallOf M.gX p (C * Volume.firstVolumeScale M.gX p v),
         curvatureDerivativeNorm M.gX k y ≤
-          boundaryDerivativeConstant A K C v * (firstVolumeScale M.gX p v ^ (k + 2))⁻¹ := by
+          boundaryDerivativeConstant A K C v * (Volume.firstVolumeScale M.gX p v ^ (k + 2))⁻¹ := by
   obtain ⟨h1, h2⟩ := hv.standing m (M.ψ p)
   refine ⟨by rw [M.firstVolumeScale_eq, M.curvatureRadius_eq]; exact h1, ?_⟩
   intro v hv0 hvc hvH C hC hCH k hk y hy

@@ -14,15 +14,13 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffAt metricDiffSq metricDiffSq_def reLower reLowerDefSq_le reLowerPair
     reLowerPairSq_le traceNormSq_le)
 
-open _root_.Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Connection
+open _root_.Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -103,10 +101,10 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
       72 * n ^ 6 * (BRic2g2 * BR2g2)
   let KG : Real := 8 * n ^ 10 * BP + 2 * Ce ^ 6 * n ^ 6 * BSpeed
   let d : Real := forwardUniqueDensity (I := I) g₁ g₂ t x
-  let P : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let P : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
     forwardUniquenessTf (I := I) g₁ t - forwardUniquenessSfield (I := I) g₁ g₂ t
-  let R0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+  let R0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
     lowOfComp (I := I) (g₁ t) (coordBasisAt (I := I) x)
       (rmDotRem (I := I) (g₁ t) (g₂ t) (forwardUniquenessTf (I := I) g₂ t)
         (forwardUniquenessRm04 (I := I) g₁) (forwardUniquenessRm04 (I := I) g₂)
@@ -119,7 +117,7 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
     uhlRm2Vec (I := I) g₂ (coordBasisAt (I := I))
       (forwardUniquenessRm04 (I := I) g₂) (forwardUniquenessLapRm (I := I) g₂) (forwardUniquenessBRm (I := I) g₂)
       (forwardUniquenessRicUp (I := I) g₂) t x
-  let G : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+  let G : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
     gapDot (I := I) (g₁ t) (g₂ t) V₂
   have hR0 : normSq0S (I := I) (g₁ t) x 4 R0 ≤ KR0 * d := by
     have hn : 0 ≤ n := by
@@ -335,14 +333,14 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
     have hmetric0 : 0 ≤ metricDiffSq (I := I) (g₁ t) (g₂ t) x := by
       rw [metricDiffSq_def]
       exact normSq0S_nonneg (I := I) (g₁ t) x 2 _
-    let Rg : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
-      lowerTri (I := I)
+    let Rg : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+      DifferentialGeometry.Geometry.TensorField.lowerTri (I := I)
         (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x)
         (riemannOp (metricCov (I := I) (g₂ t)) x)
-    let Hg : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
-      lowerTri (I := I) (metricDiffAt (I := I) (g₁ t) (g₂ t) x) V₂
+    let Hg : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+      DifferentialGeometry.Geometry.TensorField.lowerTri (I := I) (metricDiffAt (I := I) (g₁ t) (g₂ t) x) V₂
     have hGsplit : G = (2 : Real) • Rg - Hg := rfl
-    have hRg0 := DifferentialGeometry.Tensor0SBundle.normSq0S_lowerTri_le (I := I) (g₁ t)
+    have hRg0 := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.normSq0S_lowerTri_le (I := I) (g₁ t)
       (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x)
       (riemannOp (metricCov (I := I) (g₂ t)) x)
     rw [lowerTri_riemannOp_eq_riemannCurvature04At (I := I) (g₁ t) (g₂ t) x] at hRg0
@@ -375,7 +373,7 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
       calc
         normSq0S (I := I) (g₁ t) x 4 ((2 : Real) • Rg) =
             (2 : Real) ^ 2 * normSq0S (I := I) (g₁ t) x 4 Rg :=
-          Tensor0SBundle.normSq0S_smul (I := I) (g₁ t) (2 : Real) Rg
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul (I := I) (g₁ t) (2 : Real) Rg
         _ = 4 * normSq0S (I := I) (g₁ t) x 4 Rg := by norm_num
     have h2Rg :
         normSq0S (I := I) (g₁ t) x 4 ((2 : Real) • Rg) ≤
@@ -456,10 +454,10 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
       dsimp only [BSpeed]
       positivity
     have hVlow :
-        lowerTri (I := I) (metricTensorField (I := I) (g₂ t) x) V₂ =
+        DifferentialGeometry.Geometry.TensorField.lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) V₂ =
           uhlenbeckSpeed (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x := by
       simpa only [V₂] using forwardUniquenessSpeed_low (I := I) g₂ t x
-    have hswap := DifferentialGeometry.TensorMetric.lowerTri_metricDiff_swap_sq_le (I := I) (g₁ t) (g₂ t) V₂ hCe
+    have hswap := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.lowerTri_metricDiff_swap_sq_le (I := I) (g₁ t) (g₂ t) V₂ hCe
       (hEquiv)
     rw [hVlow] at hswap
     have hSpeedMetric :
@@ -551,7 +549,7 @@ theorem forward_uniqueness_remainder_norm_sq_le
       (metricNabla0S (I := I) (g₂ t) (metricNabla0S (I := I) (g₂ t)
         (CovariantDerivative.rm04Section (I := I) (g₂ t)
           (metricCov (I := I) (g₂ t)) (metricCov_smooth (I := I) (g₂ t)))) x) ≤ B6g2)
-    (hBackground : normSq0S (I := I) (g₁ t) x 2 (metricTensorField (I := I) (g₂ t) x) ≤ Background) :
+    (hBackground : normSq0S (I := I) (g₁ t) x 2 (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) ≤ Background) :
     let n : Real := Module.finrank Real E
     let KQ : Real :=
       16 * (4 * n ^ 14 * (2 + 2 * n ^ 6 * BP) * (BR1 + BR2) +
@@ -585,10 +583,10 @@ theorem forward_uniqueness_remainder_norm_sq_le
   let KT : Real := 4 * n ^ 17 * BP1 * Background
   let C_rem : Real := 8 * KR0 + 8 * KG + 4 * KL + 2 * KT
   let d : Real := forwardUniqueDensity (I := I) g₁ g₂ t x
-  let P : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let P : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
     forwardUniquenessTf (I := I) g₁ t - forwardUniquenessSfield (I := I) g₁ g₂ t
-  let R0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+  let R0 : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
     lowOfComp (I := I) (g₁ t) (coordBasisAt (I := I) x)
       (rmDotRem (I := I) (g₁ t) (g₂ t) (forwardUniquenessTf (I := I) g₂ t)
         (forwardUniquenessRm04 (I := I) g₁) (forwardUniquenessRm04 (I := I) g₂)
@@ -601,15 +599,15 @@ theorem forward_uniqueness_remainder_norm_sq_le
     uhlRm2Vec (I := I) g₂ (coordBasisAt (I := I))
       (forwardUniquenessRm04 (I := I) g₂) (forwardUniquenessLapRm (I := I) g₂) (forwardUniquenessBRm (I := I) g₂)
       (forwardUniquenessRicUp (I := I) g₂) t x
-  let G : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+  let G : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
     gapDot (I := I) (g₁ t) (g₂ t) V₂
-  let L : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+  let L : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
     (reLower (I := I) (g₂ t) (g₁ t) (roughLap0SField (I := I) (g₁ t) P) -
       roughLap0SField (I := I) (g₁ t) P) x
-  let K : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let K : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3 :=
-    lapDiffFlux (I := I) (g₁ t) (g₂ t) (metricTensorField (I := I) (g₂ t))
-  let T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+    lapDiffFlux (I := I) (g₁ t) (g₂ t) (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t))
+  let T : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
     metricTraceFirstTwoField (I := I) (M := M) (s := 4) (g₁ t)
       (reLowerPair (I := I) (g₁ t) (metricNabla0S (I := I) (g₁ t) P) K) x
   have hPfield :
@@ -697,7 +695,7 @@ theorem forward_uniqueness_remainder_norm_sq_le
       simpa only [d] using connectionDifferenceSq_le_dens (I := I) g₁ g₂ t x
     have hMetricField0 :
         0 ≤ normSq0S (I := I) (g₁ t) x 2
-          (metricTensorField (I := I) (g₂ t) x) :=
+          (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) :=
       normSq0S_nonneg (I := I) (g₁ t) x 2 _
     have hGradP :
         normSq0S (I := I) (g₁ t) x 5
@@ -707,11 +705,11 @@ theorem forward_uniqueness_remainder_norm_sq_le
     have hFluxProd :
         connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x *
             normSq0S (I := I) (g₁ t) x 2
-              (metricTensorField (I := I) (g₂ t) x) ≤
+              (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) ≤
           d * Background :=
       mul_le_mul hconn (hBackground) hMetricField0 hd
     have hFlux0 := fluxNormSq_le (I := I) (s := 2) (g₁ t) (g₂ t)
-      (metricTensorField (I := I) (g₂ t)) x
+      (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t)) x
     have hFlux : normSq0S (I := I) (g₁ t) x 3 (K x) ≤
         4 * n ^ 3 * Background * d := by
       dsimp only [K]
@@ -720,7 +718,7 @@ theorem forward_uniqueness_remainder_norm_sq_le
         _ = (2 : Real) ^ 2 * n ^ 3 *
             (connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x *
               normSq0S (I := I) (g₁ t) x 2
-                (metricTensorField (I := I) (g₂ t) x)) := by ring
+                (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x)) := by ring
         _ ≤ (2 : Real) ^ 2 * n ^ 3 * (d * Background) :=
           mul_le_mul_of_nonneg_left hFluxProd
             (mul_nonneg (sq_nonneg (2 : Real)) (pow_nonneg hn 3))

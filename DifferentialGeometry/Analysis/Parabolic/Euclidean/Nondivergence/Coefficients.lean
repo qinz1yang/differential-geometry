@@ -982,7 +982,7 @@ theorem parabolic_schauder_estimate_of_small_freeze_defect
     ne_of_lt (hraw'.trans_lt (ENNReal.add_lt_top.mpr
       ⟨ENNReal.coe_lt_top,
         ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.coe_lt_top⟩))
-  have habsorb := ennreal_le_coe_div_one_sub_of_le_add_mul
+  have habsorb := Estimates.ennreal_le_coe_div_one_sub_of_le_add_mul
     hfinite (show delta < 1 by simpa only [delta] using hsmall) hself
   simpa only [C, delta] using habsorb
 

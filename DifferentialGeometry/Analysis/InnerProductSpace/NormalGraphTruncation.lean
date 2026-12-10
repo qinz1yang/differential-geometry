@@ -33,7 +33,7 @@ private theorem normal_graph_truncation_witnesses
     let t : L := L.orthogonalProjectionOnto (q - o)
     have ht : ‖t‖ ≤ s := (L.norm_orthogonalProjectionOnto_apply_le (q - o)).trans
       (by simpa only [mem_closedBall, dist_eq_norm] using hq.2)
-    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := MetricGeometry.exists_radial_shortening
+    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := DifferentialGeometry.Geometry.Metric.exists_radial_shortening
       (by linarith : 0 ≤ s - 2 * a) (by positivity : 0 ≤ 2 * a)
       (by linarith : ‖t‖ ≤ (s - 2 * a) + 2 * a)
     let v : L := c • t
@@ -84,7 +84,7 @@ private theorem normal_graph_truncation_witnesses
       rw [hproj] at hh
       exact hh.trans (by simpa only [mem_closedBall, dist_eq_norm] using hw.2)
     have htheight := hheight t htnorm
-    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := MetricGeometry.exists_radial_shortening
+    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := DifferentialGeometry.Geometry.Metric.exists_radial_shortening
       (by linarith : 0 ≤ s - 3 * d) (by positivity : 0 ≤ 3 * d)
       (by linarith : ‖t‖ ≤ (s - 3 * d) + 3 * d)
     let v : L := c • t

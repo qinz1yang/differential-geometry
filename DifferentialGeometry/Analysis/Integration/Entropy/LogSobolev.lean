@@ -10,7 +10,7 @@ noncomputable section
 
 open MeasureTheory
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Entropy
 
 theorem weighted_log_entropy_integral_le
     {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsFiniteMeasure μ]
@@ -87,4 +87,4 @@ theorem weighted_log_entropy_integral_le
     _ ≤ 4 * tau * G + tau * K + Real.log (μ U).toReal + C := by
       linarith
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Entropy

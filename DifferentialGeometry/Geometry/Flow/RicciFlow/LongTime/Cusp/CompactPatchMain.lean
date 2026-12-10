@@ -21,7 +21,7 @@ universe u v
 
 section Window
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {T : ObservationTower P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {T : ObservationTower P g}
   {X : Type v} [TopologicalSpace X] {T₀ : ℝ}
   {m : ∀ t : ℝ, T₀ ≤ t → X → (postStage T t).Carrier}
 
@@ -116,7 +116,7 @@ universe u v
 
 section Main
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {Hm : FiniteVolumeHyperbolicModel.{u}} {T₀ : ℝ} {α : ℝ → ℝ}
   {domain : ℝ → TopologicalSpace.Opens Hm.Carrier}
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
@@ -209,7 +209,7 @@ end Main
 
 section Cores
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {X : Type v} [TopologicalSpace X]
 
 theorem kernel_const_Ici_compact (cores : PersistentHyperbolicCores F K)

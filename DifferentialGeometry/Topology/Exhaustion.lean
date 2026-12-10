@@ -10,7 +10,7 @@ public import Mathlib.Topology.Separation.Basic
 set_option autoImplicit false
 
 namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace Topology
 
 structure ExhaustsByOpen {M : Type*} [TopologicalSpace M]
     (U : Nat -> Set M) : Prop where
@@ -48,7 +48,7 @@ theorem comp_subseq {M : Type*} [TopologicalSpace M]
 
 end ExhaustsByOpen
 
-end CheegerGromovCompactness
+end Topology
 
 open Filter Set
 

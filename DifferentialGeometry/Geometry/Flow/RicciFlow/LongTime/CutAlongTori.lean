@@ -127,12 +127,12 @@ theorem cutAlongTori_empty (M : ConnectedClosedOrientedManifold.{u} 3)
       (∀ i (t : Torus), D.reconstructionAtlas.torusInPrime D.reconstruction (e i) t =
         F.collar i (t, 0)) ∧
       D.components.count = 1 :=
-  ⟨NoCuts.torusDecomposition M,
+  ⟨TorusCut.torusDecomposition M,
     ⟨fun i => absurd i.2 (by omega), fun i => i.elim0, fun i => absurd i.2 (by omega),
       fun i => i.elim0⟩,
     fun i => absurd i.2 (by omega), rfl⟩
 
-structure TruncatedCutData {P : OrientedThreeStage.{u}} {g : P.Metric}
+structure TruncatedCutData {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (cores : DifferentialGeometry.RicciFlow.LongTime.PersistentHyperbolicCores F K)
     (t : ℝ) where
   base : ∀ i : Fin cores.count, HyperbolicTruncation (cores.model i)
@@ -142,7 +142,7 @@ structure TruncatedCutData {P : OrientedThreeStage.{u}} {g : P.Metric}
     (base i).cuspMap q p ∈ (cores.domain i t : Set (cores.model i).Carrier)
 
 namespace TruncatedCutData
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : DifferentialGeometry.RicciFlow.LongTime.PersistentHyperbolicCores F K} {t : ℝ}
 
 def truncation (D : TruncatedCutData cores t) (i : Fin cores.count) :

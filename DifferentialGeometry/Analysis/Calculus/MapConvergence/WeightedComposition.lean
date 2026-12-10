@@ -13,7 +13,7 @@ noncomputable section
 open Filter Set
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -56,4 +56,4 @@ theorem mapCInfConvergenceOnCompacts_smul_comp [ProperSpace F]
         (hU.mem_nhds (hKU hx)) |>.of_le hle)
   simpa only [ContinuousLinearMap.lsmul_apply] using hsmul
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

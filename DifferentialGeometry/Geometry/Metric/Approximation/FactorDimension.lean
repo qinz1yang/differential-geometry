@@ -9,14 +9,14 @@ set_option autoImplicit false
 
 open Set Filter MeasureTheory
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v w
 variable {X : ℕ → Type u} {Y : Type v} {Z : Type w}
 variable [∀ i, MetricSpace (X i)] [MetricSpace Y] [MetricSpace Z]
 variable {p : ∀ i, X i} {q : Y}
 
-theorem PointedGHConverges.exists_polynomial_nets_at (h : PointedGHConverges p q) {d : ℝ}
+theorem exists_polynomial_nets_at (h : PointedGHConverges p q) {d : ℝ}
     (hcover : ∀ R : ℝ, 0 < R → ∃ C : ℝ, 0 < C ∧
       ∀ η : ℝ, 0 < η → η ≤ 1 →
         ∀ᶠ i in atTop, ∃ F : Finset (X i), (F.card : ℝ) ≤ C * η ^ (-d) ∧
@@ -49,7 +49,7 @@ theorem PointedGHConverges.exists_polynomial_nets_at (h : PointedGHConverges p q
     obtain ⟨w, hw, hd⟩ := hTcover y hy
     exact ⟨w, hw, by linarith⟩
 
-theorem PointedGHConverges.dimH_euclidean_factor_le (h : PointedGHConverges p q)
+theorem dimH_euclidean_factor_le (h : PointedGHConverges p q)
     {k n : ℕ} (hkn : k ≤ n)
     (hcover : ∀ R : ℝ, 0 < R → ∃ C : ℝ, 0 < C ∧
       ∀ η : ℝ, 0 < η → η ≤ 1 →
@@ -61,7 +61,7 @@ theorem PointedGHConverges.dimH_euclidean_factor_le (h : PointedGHConverges p q)
   exact e.dimH_euclidean_factor_le hkn (e.symm (WithLp.toLp 2 (0, z))) z
     (by simp) (h.exists_polynomial_nets_at hcover _)
 
-theorem PointedGHConverges.dimH_real_factor_le (h : PointedGHConverges p q)
+theorem dimH_real_factor_le (h : PointedGHConverges p q)
     {n : ℕ} (hn : 1 ≤ n)
     (hcover : ∀ R : ℝ, 0 < R → ∃ C : ℝ, 0 < C ∧
       ∀ η : ℝ, 0 < η → η ≤ 1 →
@@ -73,4 +73,4 @@ theorem PointedGHConverges.dimH_real_factor_le (h : PointedGHConverges p q)
   exact e.dimH_real_factor_le hn (e.symm (WithLp.toLp 2 (0, z))) z
     (by simp) (h.exists_polynomial_nets_at hcover _)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

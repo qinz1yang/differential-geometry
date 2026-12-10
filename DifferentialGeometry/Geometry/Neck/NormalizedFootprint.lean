@@ -86,42 +86,42 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Distance
 
 universe u
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ : ℝ} {k : ℕ}
 
 private theorem interior_neckClosedSlab (δ R : ℝ) :
-    interior {z : neckBuffer δ | -R ≤ z.val.2 ∧ z.val.2 ≤ R} =
-      {z : neckBuffer δ | -R < z.val.2 ∧ z.val.2 < R} := by
-  have hh := (neckBuffer δ).isOpen.isOpenEmbedding_subtypeVal.isOpenMap.preimage_interior_eq_interior_preimage (continuous_subtype_val : Continuous
-      (Subtype.val : neckBuffer δ → NeckCylinder)) (univ ×ˢ Icc (-R) R)
+    interior {z : StaticCap.neckBuffer δ | -R ≤ z.val.2 ∧ z.val.2 ≤ R} =
+      {z : StaticCap.neckBuffer δ | -R < z.val.2 ∧ z.val.2 < R} := by
+  have hh := (StaticCap.neckBuffer δ).isOpen.isOpenEmbedding_subtypeVal.isOpenMap.preimage_interior_eq_interior_preimage (continuous_subtype_val : Continuous
+      (Subtype.val : StaticCap.neckBuffer δ → StaticCap.NeckCylinder)) (univ ×ˢ Icc (-R) R)
   rw [interior_prod_eq, interior_univ, interior_Icc] at hh
-  have hleft : (Subtype.val : neckBuffer δ → NeckCylinder) ⁻¹' (univ ×ˢ Icc (-R) R) =
-      {z : neckBuffer δ | -R ≤ z.val.2 ∧ z.val.2 ≤ R} := by
+  have hleft : (Subtype.val : StaticCap.neckBuffer δ → StaticCap.NeckCylinder) ⁻¹' (univ ×ˢ Icc (-R) R) =
+      {z : StaticCap.neckBuffer δ | -R ≤ z.val.2 ∧ z.val.2 ≤ R} := by
     ext z
     simp only [mem_preimage, mem_prod, mem_univ, true_and, mem_Icc, mem_ofPred_eq]
-  have hright : (Subtype.val : neckBuffer δ → NeckCylinder) ⁻¹' (univ ×ˢ Ioo (-R) R) =
-      {z : neckBuffer δ | -R < z.val.2 ∧ z.val.2 < R} := by
+  have hright : (Subtype.val : StaticCap.neckBuffer δ → StaticCap.NeckCylinder) ⁻¹' (univ ×ˢ Ioo (-R) R) =
+      {z : StaticCap.neckBuffer δ | -R < z.val.2 ∧ z.val.2 < R} := by
     ext z
     simp only [mem_preimage, mem_prod, mem_univ, true_and, mem_Ioo, mem_ofPred_eq]
   exact hleft ▸ hright ▸ hh.symm
 
 omit [T2Space M] in
-theorem NormalizedNeck.interior_image_closedSlab (N : NormalizedNeck g δ k) (R : ℝ) :
+theorem StaticCap.NormalizedNeck.interior_image_closedSlab (N : NormalizedNeck g δ k) (R : ℝ) :
     interior (N.chart '' {z : neckBuffer δ | -R ≤ z.val.2 ∧ z.val.2 ≤ R}) =
       N.chart '' {z : neckBuffer δ | -R < z.val.2 ∧ z.val.2 < R} := by
   have hopen : IsOpen (range N.chart) :=
-    Manifold.isOpen_range_of_isSmoothEmbedding (by simp [ThreeSpace, Module.finrank_prod])
+    Manifold.isOpen_range_of_isSmoothEmbedding (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, Module.finrank_prod])
       N.chart_smooth
   have he : _root_.Topology.IsOpenEmbedding N.chart := ⟨N.chart_smooth.isEmbedding, hopen⟩
   have hh := he.isOpenMap.preimage_interior_eq_interior_preimage N.chart.continuous
@@ -132,12 +132,12 @@ theorem NormalizedNeck.interior_image_closedSlab (N : NormalizedNeck g δ k) (R 
   exact (interior_subset.trans (image_subset_range _ _))
 
 omit [T2Space M] in
-theorem NormalizedNeck.isConnected_interior_image_closedSlab
+theorem StaticCap.NormalizedNeck.isConnected_interior_image_closedSlab
     (N : NormalizedNeck g δ k) {R : ℝ} (hR : 0 < R) (hfit : R < δ⁻¹ + 1) :
     IsConnected (interior (N.chart '' {z : neckBuffer δ | -R ≤ z.val.2 ∧ z.val.2 ≤ R})) := by
-  let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
+  let _ : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]))
+      (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
   have hslab : IsConnected (univ ×ˢ Ioo (-R) R : Set NeckCylinder) :=
     isConnected_univ.prod (isConnected_Ioo (by linarith))
   have hsub : (univ ×ˢ Ioo (-R) R : Set NeckCylinder) ⊆
@@ -154,20 +154,20 @@ theorem NormalizedNeck.isConnected_interior_image_closedSlab
     simp only [mem_preimage, mem_prod, mem_univ, true_and, mem_Ioo, mem_ofPred_eq]
   exact hset ▸ hc.image N.chart N.chart.continuous.continuousOn
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
-open Set Manifold
-open scoped Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open Set
+open scoped DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Distance
 
 universe u
 
-theorem NormalizedNeck.exists_compact_long_neck_footprint
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric ThreeModel M} {δ₀ δ eps : ℝ} {k : ℕ}
+theorem StaticCap.NormalizedNeck.exists_compact_long_neck_footprint
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ₀ δ eps : ℝ} {k : ℕ}
     (N : NormalizedNeck g δ₀ k) (hδ : δ₀ ≤ δ) (hδ1 : δ < 1)
     (hprecision : δ₀ ≤ eps) (hsmall : eps ≤ 1 / 8646) (hk : ⌈eps⁻¹⌉₊ ≤ k)
     (a : ℝ) (ha : 24 < a) (hpublic : δ⁻¹ + 1 ≤ a) (hfit : 4 * a < eps⁻¹) :
@@ -193,9 +193,9 @@ theorem NormalizedNeck.exists_compact_long_neck_footprint
   let K := nk.map '' (univ ×ˢ Icc (-(3*a)) (3*a))
   have hK : IsCompact K := (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
     (nk.map.contMDiffOn_toFun.continuousOn.mono (hslab.trans nk.domain))
-  let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
+  let : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]))
+      (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
   have hconn : IsConnected K := (isConnected_univ.prod (isConnected_Icc (by linarith : -(3*a) ≤ 3*a))).image nk.map
     (nk.map.contMDiffOn_toFun.continuousOn.mono (hslab.trans nk.domain))
   have hp : N.center ∈ K := ⟨(nk.center,0),⟨mem_univ _,by constructor <;> linarith⟩,nk.center_eq⟩
@@ -261,4 +261,4 @@ theorem NormalizedNeck.exists_compact_long_neck_footprint
   rw [← N.scale_scalar] at hs
   constructor <;> nlinarith [N.scale_pos]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck

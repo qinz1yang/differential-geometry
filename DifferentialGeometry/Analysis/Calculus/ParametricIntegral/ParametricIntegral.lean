@@ -25,7 +25,7 @@ theorem contDiffOn_integral_of_contDiffOn {rho : ℝ → ℂ → ℝ} {V : Set �
   rw [contDiffOn_infty]
   intro m
   have hfinrho : ContDiffOn ℝ (m : ℕ∞) (Function.uncurry rho) (V ×ˢ W) := hrho.of_le (by simp)
-  have h := @DifferentialGeometry.Integral.Measure.contDiffOn_integral_subtype_of_isCompact
+  have h := @DifferentialGeometry.Analysis.Integration.Measure.Parametric.contDiffOn_integral_subtype_of_isCompact
     ℝ ℂ ℝ _ _ _ _ _ _ _ _ (m : ℕ∞) K hK (volume : Measure K) hfin V (V ×ˢ W) hV (hV.prod hW)
     (Set.prod_mono Subset.rfl hKW) (Function.uncurry rho) hfinrho
   have h' : ContDiffOn ℝ (m : ℕ∞ω) (fun v => ∫ x : K, rho v x) V := h
@@ -51,7 +51,7 @@ theorem contDiffOn_intervalIntegral {H F : Type*} [NormedAddCommGroup H] [Normed
   intro m
   have hfm : ContDiffOn ℝ (m : ℕ∞)
       (fun p : H × ℝ => G (p.1, (b - a) * p.2 + a)) Ω := hf.of_le (by simp)
-  have h := DifferentialGeometry.Integral.Measure.contDiffOn_integral_subtype_of_isCompact
+  have h := DifferentialGeometry.Analysis.Integration.Measure.Parametric.contDiffOn_integral_subtype_of_isCompact
     (n := (m : ℕ∞)) (K := Icc (0 : ℝ) 1) isCompact_Icc
     (volume : Measure (Icc (0 : ℝ) 1)) hU hΩ hsub hfm
   have hsmul : ContDiffOn ℝ (m : ℕ∞)

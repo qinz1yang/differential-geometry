@@ -12,15 +12,15 @@ open scoped Topology Manifold ContDiff ENNReal
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Convexity
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+
+open DifferentialGeometry.Geometry.Exponential
 open DifferentialGeometry.Topology
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -86,6 +86,6 @@ theorem isConvexWith_smallNormalBall
     rw [hball]
     simp [IsJoinConvexWith]
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.Convexity

@@ -15,9 +15,9 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -26,8 +26,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M]
@@ -54,8 +54,8 @@ theorem exists_centered_buffered_radialFunction (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {ε : ℝ} (hε : 0 < ε) (hε4 : ε < 1 / 4) :
     ∃ δ₀ > 0, δ₀ = radialSmoothingConeError (ε / 4) ∧
       ∀ (p : M) (C : Type*) [MetricSpace C] (o : C) (δ : ℝ),
-        KleinerLottApprox p o δ → RadialConeData o →
-        (∀ y ∈ Metric.ball p 400, SectionalBoundedBelowAt g y (-(1 / 60) ^ 2)) →
+        KleinerLottApprox p o δ → DifferentialGeometry.Geometry.Metric.RadialConeData o →
+        (∀ y ∈ Metric.ball p 400, Comparison.SectionalBoundedBelowAt g y (-(1 / 60) ^ 2)) →
         δ < δ₀ → ∀ e, 0 < e → e < 1 / 40 →
         ∃ η : M → ℝ, LipschitzWith (Real.toNNReal (1 + ε)) η ∧
           (∃ O : Set M, IsOpen O ∧ {x : M | 3 / 40 ≤ dist x p ∧ dist x p ≤ 11} ⊆ O ∧
@@ -106,7 +106,7 @@ theorem exists_centered_buffered_radialFunction (g : SmoothRiemannianMetric I M)
   have hdiff' : ∀ x y, |(η x - dist x p) - (η y - dist y p)| ≤ ε * dist x y := by
     simpa only [Metric.infDist_singleton] using hdiff
   obtain ⟨hcenter, hucenter, hnorm, hval, hψLip⟩ :=
-    centered_radial_normalization hdiff' q hlampos
+    DifferentialGeometry.Geometry.Metric.Distance.centered_radial_normalization hdiff' q hlampos
   refine ⟨hsmooth, hcenter, hucenter, hnorm, hval, hψLip, ?_⟩
   intro x hx
   rw [hball] at hx
@@ -125,11 +125,10 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -140,8 +139,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -150,7 +149,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 theorem exists_radial_smooth_unit_ball (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {ε : ℝ} (hε : 0 < ε) (hε4 : ε < 1 / 4)
     {p : M} {C : Type*} [MetricSpace C] {o : C} {δ e : ℝ}
-    (φ : KleinerLottApprox p o δ) (HC : RadialConeData o)
+    (φ : KleinerLottApprox p o δ) (HC : DifferentialGeometry.Geometry.Metric.RadialConeData o)
     (hsec : ∀ y ∈ Metric.ball p 400, SectionalBoundedBelowAt g y (-(1 / 60) ^ 2))
     (hδ : δ < radialSmoothingConeError (ε / 4)) (he : 0 < e) (he1 : e < 1 / 40) :
     ∃ η : M → ℝ, η p = 0 ∧

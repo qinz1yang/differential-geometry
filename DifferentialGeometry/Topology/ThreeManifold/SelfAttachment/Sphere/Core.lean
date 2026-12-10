@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Interior
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
+open DifferentialGeometry.Topology.Manifold
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -10,7 +12,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
 abbrev Core.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Core.E4 := EuclideanSpace ℝ (Fin 4)
@@ -115,11 +117,11 @@ theorem sphereDoublePuncturedInteriorImage_eq :
       intro he
       have he1 : p.2.val = 1 := ht.symm.trans (by rw [unitIntervalRestriction_apply, he, h1])
       exact hx (Or.inr (hp ▸ (sphereDoublePuncturedHomeomorph_mem_second_closedBall P p).mpr he1))
-    let q : DoubleCylinder.Interior := ⟨(p.1, t.val), mem_univ _,
+    let q : SelfAttachment.Interior := ⟨(p.1, t.val), mem_univ _,
       lt_of_le_of_ne t.property.1 (Ne.symm ht0), lt_of_le_of_ne t.property.2 ht1⟩
     refine ⟨q, ?_⟩
     change (sphereDoublePuncturedHomeomorph P (p.1, unitIntervalRestriction D hI t)).val = x
     rw [(unitIntervalRestriction D hI).apply_symm_apply]
     exact hp
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere

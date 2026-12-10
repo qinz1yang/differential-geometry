@@ -14,20 +14,18 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.GradInnerCLMChartFormula
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
@@ -40,7 +38,7 @@ noncomputable def chartCutoffInvGramPartitionDerivative
   fun x : M =>
     chartStrictCutoff (I := I) (M := M) α x *
       chartInvGramMatrix (I := I) g α x i j *
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
         (scalarOnE (I := I) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
         (extChartAt I α x)
@@ -51,7 +49,7 @@ lemma chartCutoffInvGramPartitionDerivative_apply (g : SmoothRiemannianMetric I 
     chartCutoffInvGramPartitionDerivative (I := I) (M := M) g α i j x =
       chartStrictCutoff (I := I) (M := M) α x *
         chartInvGramMatrix (I := I) g α x i j *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (scalarOnE (I := I) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
           (extChartAt I α x) := rfl
@@ -99,16 +97,16 @@ lemma chartCutoffInvGramPartitionDerivative_contMDiff
         (scalarOnE (I := I) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
         (extChartAt I α).target :=
-      DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
+      DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn
         (I := I) α hα_smooth
     have h_target_open : IsOpen ((extChartAt I α).target) :=
       isOpen_extChartAt_target (I := I) α
     have h_partial_contDiffOn : ContDiffOn ℝ ∞
-        (fun y : E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun y : E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (scalarOnE (I := I) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y)
         (extChartAt I α).target := by
-      unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
       have h_fderiv_smooth :
           ContDiffOn ℝ ∞ (fun y : E => fderiv ℝ
             (scalarOnE (I := I) α
@@ -123,7 +121,7 @@ lemma chartCutoffInvGramPartitionDerivative_contMDiff
         rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx_source
       exact (extChartAt I α).map_source hx_ext_source
     have h_partial_at_E : ContDiffAt ℝ ∞
-        (fun y : E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun y : E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (scalarOnE (I := I) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y)
         (extChartAt I α x₀) := by
@@ -136,12 +134,12 @@ lemma chartCutoffInvGramPartitionDerivative_contMDiff
         contMDiffOn_extChartAt (I := I) (x := α)
       exact (h_on x₀ hx_source).contMDiffAt (h_open_source.mem_nhds hx_source)
     have h_partial_at : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
-        (fun x : M => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun x : M => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (scalarOnE (I := I) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
           (extChartAt I α x)) x₀ := by
       have h_partial_at_E_mDiff : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞
-          (fun y : E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+          (fun y : E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (scalarOnE (I := I) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y)
           (extChartAt I α x₀) :=
@@ -191,8 +189,8 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma chartPushedRaw_chartCutoffInvGramPartitionDerivative_apply
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    chartPushedRaw (I := I) (M := M) α
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
         (chartCutoffInvGramPartitionDerivative (I := I) (M := M) g α i j) y =
       chartStrictCutoff (I := I) (M := M) α
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
@@ -200,11 +198,11 @@ lemma chartPushedRaw_chartCutoffInvGramPartitionDerivative_apply
         partialDerivOnEuclid (I := I) (M := M) α i
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y := by
   classical
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
     (chartCutoffInvGramPartitionDerivative (I := I) (M := M) g α i j) hy]
   unfold chartCutoffInvGramPartitionDerivative
   have h_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy; exact hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy; exact hy
   have h_φx_eq : extChartAt I α ((extChartAt I α).symm
         ((toEuclidean (E := E)).symm y)) =
       (toEuclidean (E := E)).symm y :=
@@ -213,8 +211,8 @@ lemma chartPushedRaw_chartCutoffInvGramPartitionDerivative_apply
   unfold partialDerivOnEuclid invGramOnEuclid
   rfl
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual
 
 end

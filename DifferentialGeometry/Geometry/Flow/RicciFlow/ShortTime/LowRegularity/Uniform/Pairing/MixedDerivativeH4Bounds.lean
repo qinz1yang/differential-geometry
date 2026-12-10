@@ -11,30 +11,21 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
-open DifferentialGeometry.TensorMetric
-  (abs_tensorInnerPointwise_le_mul riemannianFiberNormSq
-    riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg tensorInnerPointwise
-    tensorPointwiseNorm)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (abs_tensorInnerPointwise_le_mul tensorInnerPointwise tensorPointwiseNorm)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -57,26 +48,26 @@ private theorem fiber_app_app_le
       riemannianFiberNormSq (I := I) (M := M) g c d x
         (Tr.toSection x) ≤ K ^ 2) :
     ∀ x : M,
-      fiberLpFun g a d
-          (ccOperatorFieldComp (I := I) (M := M) g a c d Tr
-            (ccOperatorFieldComp (I := I) (M := M) g a b c A W)) x ≤
-        K * fiberLpFun g b c A x * fiberLpFun g a b W x := by
+      Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g a d
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a c d Tr
+            (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c A W)) x ≤
+        K * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g b c A x * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g a b W x := by
   intro x
-  have houter := riemannianFiberNormSq_compRS_le_mul
+  have houter := OperatorField.riemannianFiberNormSq_compRS_le_mul
     (I := I) (M := M) g a c d x (Tr.toSection x)
-      ((ccOperatorFieldComp (I := I) (M := M) g a b c A W).toSection x)
-  have hinner := riemannianFiberNormSq_compRS_le_mul
+      ((OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c A W).toSection x)
+  have hinner := OperatorField.riemannianFiberNormSq_compRS_le_mul
     (I := I) (M := M) g a b c x (A.toSection x) (W.toSection x)
   have hsq : riemannianFiberNormSq (I := I) (M := M) g a d x
-      ((ccOperatorFieldComp (I := I) (M := M) g a c d Tr
-        (ccOperatorFieldComp (I := I) (M := M) g a b c A W)).toSection x) ≤
-      (K * fiberLpFun g b c A x * fiberLpFun g a b W x) ^ 2 := by
+      ((OperatorField.ccOperatorFieldComp (I := I) (M := M) g a c d Tr
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c A W)).toSection x) ≤
+      (K * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g b c A x * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g a b W x) ^ 2 := by
     calc
       _ ≤ riemannianFiberNormSq (I := I) (M := M) g c d x
           (Tr.toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g a c x
-          ((ccOperatorFieldComp (I := I) (M := M) g a b c A W).toSection x) := by
-            simpa only [operatorFieldComposition_toSection] using houter
+          ((OperatorField.ccOperatorFieldComp (I := I) (M := M) g a b c A W).toSection x) := by
+            simpa only [OperatorField.operatorFieldComposition_toSection] using houter
       _ ≤ K ^ 2 *
           (riemannianFiberNormSq (I := I) (M := M) g b c x
               (A.toSection x) *
@@ -85,8 +76,8 @@ private theorem fiber_app_app_le
         exact mul_le_mul (hTr x) hinner
           (riemannianFiberNormSq_nonneg (I := I) (M := M) g a c x _)
           (sq_nonneg K)
-      _ = (K * fiberLpFun g b c A x * fiberLpFun g a b W x) ^ 2 := by
-        dsimp only [fiberLpFun, tensorPointwiseNorm]
+      _ = (K * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g b c A x * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g a b W x) ^ 2 := by
+        dsimp only [Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun, tensorPointwiseNorm]
         calc
           _ = K ^ 2 *
               Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g b c x
@@ -100,7 +91,7 @@ private theorem fiber_app_app_le
             ring
           _ = _ := by ring
   have hsqrt := Real.sqrt_le_sqrt hsq
-  simpa only [fiberLpFun, tensorPointwiseNorm,
+  simpa only [Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun, tensorPointwiseNorm,
     Real.sqrt_sq (mul_nonneg (mul_nonneg hK (Real.sqrt_nonneg _))
       (Real.sqrt_nonneg _))] using hsqrt
 
@@ -110,7 +101,7 @@ private theorem iter_two_h1_le_jet_four
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     ‖(⟨iteratedCovGrad (I := I) g r s 2 S⟩ :
-        SmoothCcTensorH1 g r (s + 2))‖ ^ 2 ≤
+        Tensor.Variational.SmoothCcTensorH1 g r (s + 2))‖ ^ 2 ≤
       ∑ j ∈ Finset.range 4,
         ‖iteratedCovGrad (I := I) g r s j S‖ ^ 2 := by
   rw [h1_norm_sq_jet (I := I) (M := M)]
@@ -131,12 +122,12 @@ private theorem inner_fiber_l632_le
     (A : SmoothCcTensor g rA sA) (C : SmoothCcTensor g rC sC)
     (K : ℝ) (hK : 0 ≤ K)
     (hQ : ∀ p : M,
-      fiberLpFun g r s Q p ≤
-        K * fiberLpFun g rA sA A p * fiberLpFun g rC sC C p) :
+      Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g r s Q p ≤
+        K * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g rA sA A p * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g rC sC C p) :
     |Inner.inner ℝ V Q| ≤
-      K * (lpNorm (fiberLpFun g rA sA A) 6
+      K * (lpNorm (Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g rA sA A) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) *
-        lpNorm (fiberLpFun g rC sC C) 3
+        lpNorm (Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g rC sC C) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) * ‖V‖) := by
   have h := DifferentialGeometry.Analysis.Spectral.abs_inner_le_lpNorm_six_mul_three_mul_two
     (I := I) (M := M) g r s Q V rA sA rC sC A C K hK hQ
@@ -150,9 +141,9 @@ private theorem inner_fiber_linf22_le
     (A : SmoothCcTensor g rA sA) (C : SmoothCcTensor g rC sC)
     (K KA : ℝ) (hK : 0 ≤ K) (hKA : 0 ≤ KA)
     (hQ : ∀ p : M,
-      fiberLpFun g r s Q p ≤
-        K * fiberLpFun g rA sA A p * fiberLpFun g rC sC C p)
-    (hA : ∀ p : M, fiberLpFun g rA sA A p ≤ KA) :
+      Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g r s Q p ≤
+        K * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g rA sA A p * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g rC sC C p)
+    (hA : ∀ p : M, Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g rA sA A p ≤ KA) :
     |Inner.inner ℝ V Q| ≤ K * (KA * ‖V‖ * ‖C‖) := by
   have h := DifferentialGeometry.Analysis.Spectral.abs_inner_le_of_pointwise_fiberNorm_le_mul_linf
     (I := I) (M := M) g r s Q V rA sA rC sC A C K KA hK hKA hQ hA
@@ -172,64 +163,64 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
             ccTensorBilin (I := I) g T x u v =
               ccTensorBilin (I := I) g T x v u)
           {delta : ℝ}, delta ≤ 1 / 3 → 0 ≤ delta →
-          ∀ (hdelta : gFibreOpBound (I := I) (M := M) g
+          ∀ (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g T) delta)
-            (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+            (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g
                 (0 : SmoothCcTensor g 0 2)) delta),
           ∀ {a : ℝ}, a ∈ Set.Icc (0 : ℝ) 1 →
           ∀ {R : ℝ}, 0 ≤ R → R ≤ rho →
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
-          let gm := DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
+          let gm := DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.metricPerturbationPath
             (I := I) g T 0 hdelta hdeltaZ a
           let B : SmoothCcTensor g 4 2 :=
-            lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a +
+            Intrinsic.DeTurck.RHS.Decomposition.lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a +
               (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g gm -
                 deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g) +
               (-2 * a : ℝ) •
-                RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T
+                DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T
           let HT : SmoothCcTensor g 0 4 :=
             iteratedCovGrad (I := I) g 0 2 2 T
           let V : SmoothCcTensor g 0 2 :=
             oneMinusConnLapSmooth (I := I) g 0 2
               (oneMinusConnLapSmooth (I := I) g 0 2 T)
           let Tr : SmoothCcTensor g 4 2 :=
-            DeTurck.cometricDoubleTraceField (I := I) g 2
+            DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g 2
           let P20 : SmoothCcTensor g 0 2 :=
-            operatorFieldApply (I := I) (M := M) g 4 2 Tr
-              (operatorFieldApply (I := I) (M := M) g 4 4
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Tr
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 4
                 (covGrad (I := I) (M := M) g 4 3
                   (covGrad (I := I) (M := M) g 4 2 B)) HT)
           let P11L : SmoothCcTensor g 0 2 :=
-            operatorFieldApply (I := I) (M := M) g 4 2 Tr
-              (operatorFieldApply (I := I) (M := M) g 5 4
-                (slotExtend (I := I) (M := M) g 4 3
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Tr
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 5 4
+                (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 4 3
                   (covGrad (I := I) (M := M) g 4 2 B))
                 (covGrad (I := I) (M := M) g 0 4 HT))
           let P11R : SmoothCcTensor g 0 2 :=
-            operatorFieldApply (I := I) (M := M) g 4 2 Tr
-              (operatorFieldApply (I := I) (M := M) g 5 4
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Tr
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 5 4
                 (covGrad (I := I) (M := M) g 5 3
-                  (slotExtend (I := I) (M := M) g 4 2 B))
+                  (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 4 2 B))
                 (covGrad (I := I) (M := M) g 0 4 HT))
-          2 * (|tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P20.toFun| +
-              |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
-              |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun|) ≤
+          2 * (|Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P20.toFun| +
+              |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
+              |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun|) ≤
             C * R *
-              ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 := by
+              ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 := by
   classical
   obtain ⟨rhoB, CB, hrhoB, hCB, hedge⟩ :=
-    ricciDeTurckTopOrderCoefficient_h3_uniform_bound (I := I) (M := M) hDim gBase hΛ
+    Coefficients.ricciDeTurckTopOrderCoefficient_h3_uniform_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨rhoTr, Cp, Cj, hrhoTr, hCp, hCj, hpure⟩ :=
     exists_uniform_pureTrace_metricComparisonEndomorphismField_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨C6B, hC6B, h6B⟩ :=
-    h1Lp6RS_uniform (I := I) (M := M) hDim gBase hΛ 4 4
+    Analysis.Sobolev.Embedding.Tensor.h1Lp6RS_uniform (I := I) (M := M) hDim gBase hΛ 4 4
   obtain ⟨C6T, hC6T, h6T⟩ :=
-    h1Lp6RS_uniform (I := I) (M := M) hDim gBase hΛ 0 4
+    Analysis.Sobolev.Embedding.Tensor.h1Lp6RS_uniform (I := I) (M := M) hDim gBase hΛ 0 4
   obtain ⟨C63, hC63, h63⟩ :=
     fiber_lp_three_le_uniform_constant_mul_lp_six (I := I) (M := M) gBase Λ
   obtain ⟨Cmor, hCmor, hmor⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 4 3
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 4 3
   obtain ⟨Kcurv, hKcurv⟩ :=
     exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   let C3 : ℝ := h3CovsumC Kcurv.rankTwo Kcurv.rankThree
@@ -250,13 +241,13 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
   intro g hEq hjet T hTsymm delta hdelta_le hdelta0 hdelta hdeltaZ
     a ha R hR hRrho hT2
   let gm : SmoothRiemannianMetric I M :=
-    DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
+    DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.metricPerturbationPath
       (I := I) g T 0 hdelta hdeltaZ a
   let B : SmoothCcTensor g 4 2 :=
-    lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a +
+    Intrinsic.DeTurck.RHS.Decomposition.lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ a +
       (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g gm -
         deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g) +
-      (-2 * a : ℝ) • RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient
+      (-2 * a : ℝ) • DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient
         (I := I) (M := M) g gm T
   let HT : SmoothCcTensor g 0 4 :=
     iteratedCovGrad (I := I) g 0 2 2 T
@@ -268,27 +259,27 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
   let A11 : SmoothCcTensor g 4 3 :=
     covGrad (I := I) (M := M) g 4 2 B
   let A11L : SmoothCcTensor g 5 4 :=
-    slotExtend (I := I) (M := M) g 4 3 A11
+    OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 4 3 A11
   let A11R : SmoothCcTensor g 5 4 :=
     covGrad (I := I) (M := M) g 5 3
-      (slotExtend (I := I) (M := M) g 4 2 B)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 4 2 B)
   let V : SmoothCcTensor g 0 2 :=
     oneMinusConnLapSmooth (I := I) g 0 2
       (oneMinusConnLapSmooth (I := I) g 0 2 T)
   let Tr : SmoothCcTensor g 4 2 :=
-    DeTurck.cometricDoubleTraceField (I := I) g 2
+    DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField (I := I) g 2
   let P20 : SmoothCcTensor g 0 2 :=
-    operatorFieldApply (I := I) (M := M) g 4 2 Tr
-      (operatorFieldApply (I := I) (M := M) g 4 4 A20 HT)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Tr
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 4 A20 HT)
   let P11L : SmoothCcTensor g 0 2 :=
-    operatorFieldApply (I := I) (M := M) g 4 2 Tr
-      (operatorFieldApply (I := I) (M := M) g 5 4 A11L D3T)
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Tr
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 5 4 A11L D3T)
   let P11R : SmoothCcTensor g 0 2 :=
-    operatorFieldApply (I := I) (M := M) g 4 2 Tr
-      (operatorFieldApply (I := I) (M := M) g 5 4 A11R D3T)
-  let x : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
-  let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
-  let z : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2 Tr
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 5 4 A11R D3T)
+  let x : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
+  let y : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
+  let z : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
   have hx : 0 ≤ x := norm_nonneg _
   have hy : 0 ≤ y := norm_nonneg _
   have hz : 0 ≤ z := norm_nonneg _
@@ -303,7 +294,7 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
     simpa only [C3, y] using
       (covsum_hs_three (I := I) (M := M) g 2 hact2 hact3 T)
   have hT2B :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ rhoB :=
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ rhoB :=
     hT2.trans (hRrho.trans (min_le_left _ _))
   have hBjet :
       (∑ j ∈ Finset.range 4,
@@ -312,26 +303,26 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
     simpa only [B, gm, y] using
       hedge g hEq hjet T hTsymm hdelta_le hdelta0 hdelta hdeltaZ hT2B ha
   have hzero2 :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (0 : SmoothCcTensor g 0 2)‖ ≤ rhoTr := by
     rw [show (0 : SmoothCcTensor g 0 2) =
         (0 : ℝ) • (0 : SmoothCcTensor g 0 2) by simp,
-      ccTensorToHs_smul, zero_smul, norm_zero]
+      TensorHilbert.CovariantJet.ccTensorToHs_smul, zero_smul, norm_zero]
     exact le_of_lt hrhoTr
   have hzeroTie : ∀ (p : M) (u v : TangentSpace I p),
       g.inner p u v = g.inner p u v +
         ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2) p u v := by
     intro p u v
-    rw [ccTensorBilinSymm_apply, ccTensorBilin_zero,
-      ccTensorBilin_zero]
+    rw [ccTensorBilinSymm_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero,
+      Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero]
     ring
   have hTrpure : Tr = pureTrace (I := I) (M := M) g g 2 := by
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro x
     rw [pureTrace_toSection,
-      DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField_toSection]
+      DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField_toSection]
   have hTr : ∀ p : M,
       riemannianFiberNormSq (I := I) (M := M) g 4 2 p
         (Tr.toSection p) ≤ Cp ^ 2 := by
@@ -340,30 +331,30 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
     rw [hTrpure]
     exact hp.1
   have hA20H1sq :
-      ‖(⟨A20⟩ : SmoothCcTensorH1 g 4 4)‖ ^ 2 ≤ (CB * y) ^ 2 := by
+      ‖(⟨A20⟩ : Tensor.Variational.SmoothCcTensorH1 g 4 4)‖ ^ 2 ≤ (CB * y) ^ 2 := by
     have hshift := iter_two_h1_le_jet_four
       (I := I) (M := M) g 4 2 B
     simpa only [A20, iteratedCovGrad_succ, iteratedCovGrad_zero,
       Nat.zero_add] using hshift.trans hBjet
   have hA20H1 :
-      ‖(⟨A20⟩ : SmoothCcTensorH1 g 4 4)‖ ≤ CB * y :=
+      ‖(⟨A20⟩ : Tensor.Variational.SmoothCcTensorH1 g 4 4)‖ ≤ CB * y :=
     le_of_sq_le_sq hA20H1sq (mul_nonneg hCB hy)
   have hA20L6 :
-      lpNorm (fiberLpFun g 4 4 A20) 6
+      lpNorm (Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 4 4 A20) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         C6B * (CB * y) := by
     calc
-      _ ≤ C6B * ‖(⟨A20⟩ : SmoothCcTensorH1 g 4 4)‖ := by
+      _ ≤ C6B * ‖(⟨A20⟩ : Tensor.Variational.SmoothCcTensorH1 g 4 4)‖ := by
         change lpNorm (fun x => Real.sqrt
           (riemannianFiberNormSq (I := I) (M := M) g 4 4 x (A20.toSection x))) 6
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-          C6B * ‖(⟨A20⟩ : SmoothCcTensorH1 g 4 4)‖
-        exact h6B g hEq hjet1 (⟨A20⟩ : SmoothCcTensorH1 g 4 4)
+          C6B * ‖(⟨A20⟩ : Tensor.Variational.SmoothCcTensorH1 g 4 4)‖
+        exact h6B g hEq hjet1 (⟨A20⟩ : Tensor.Variational.SmoothCcTensorH1 g 4 4)
       _ ≤ C6B * (CB * y) :=
         mul_le_mul_of_nonneg_left hA20H1 hC6B
   have hHTH1root :
-      ‖(⟨HT⟩ : SmoothCcTensorH1 g 0 4)‖ ≤ ‖HT‖ + ‖D3T‖ := by
-    have hsq : ‖(⟨HT⟩ : SmoothCcTensorH1 g 0 4)‖ ^ 2 =
+      ‖(⟨HT⟩ : Tensor.Variational.SmoothCcTensorH1 g 0 4)‖ ≤ ‖HT‖ + ‖D3T‖ := by
+    have hsq : ‖(⟨HT⟩ : Tensor.Variational.SmoothCcTensorH1 g 0 4)‖ ^ 2 =
         ‖HT‖ ^ 2 + ‖D3T‖ ^ 2 := by
       rw [h1_norm_sq_jet (I := I) (M := M)]
     refine le_of_sq_le_sq ?_
@@ -389,27 +380,27 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
           (norm_nonneg (iteratedCovGrad (I := I) g 0 2 1 T))))
       (le_refl ‖iteratedCovGrad (I := I) g 0 2 3 T‖)
   have hHTH1 :
-      ‖(⟨HT⟩ : SmoothCcTensorH1 g 0 4)‖ ≤ C3 * y :=
+      ‖(⟨HT⟩ : Tensor.Variational.SmoothCcTensorH1 g 0 4)‖ ≤ C3 * y :=
     hHTH1root.trans (hHTtail.trans hsum3)
   have hHTL6 :
-      lpNorm (fiberLpFun g 0 4 HT) 6
+      lpNorm (Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 4 HT) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         C6T * (C3 * y) := by
     calc
-      _ ≤ C6T * ‖(⟨HT⟩ : SmoothCcTensorH1 g 0 4)‖ := by
+      _ ≤ C6T * ‖(⟨HT⟩ : Tensor.Variational.SmoothCcTensorH1 g 0 4)‖ := by
         change lpNorm (fun x => Real.sqrt
           (riemannianFiberNormSq (I := I) (M := M) g 0 4 x (HT.toSection x))) 6
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-          C6T * ‖(⟨HT⟩ : SmoothCcTensorH1 g 0 4)‖
-        exact h6T g hEq hjet1 (⟨HT⟩ : SmoothCcTensorH1 g 0 4)
+          C6T * ‖(⟨HT⟩ : Tensor.Variational.SmoothCcTensorH1 g 0 4)‖
+        exact h6T g hEq hjet1 (⟨HT⟩ : Tensor.Variational.SmoothCcTensorH1 g 0 4)
       _ ≤ C6T * (C3 * y) :=
         mul_le_mul_of_nonneg_left hHTH1 hC6T
   have hHTL3 :
-      lpNorm (fiberLpFun g 0 4 HT) 3
+      lpNorm (Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 4 HT) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         C63 * (C6T * (C3 * y)) := by
     calc
-      _ ≤ C63 * lpNorm (fiberLpFun g 0 4 HT) 6
+      _ ≤ C63 * lpNorm (Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 4 HT) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) :=
         h63 g hEq 0 4 HT
       _ ≤ C63 * (C6T * (C3 * y)) :=
@@ -456,22 +447,22 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
     rw [show riemannianFiberNormSq (I := I) (M := M) g 5 4 p
         (A11R.toSection p) =
           riemannianFiberNormSq (I := I) (M := M) g 5 4 p
-            ((slotExtend (I := I) (M := M) g 4 3 A11).toSection p) by
+            ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 4 3 A11).toSection p) by
       simpa only [A11R, A11] using
         riemannianFiberNormSq_covGrad_slotExtend_eq (I := I) (M := M) g 4 2 B p]
     exact hA11LriemannianFiberNormSq p
   have hA11Lcap : ∀ p : M,
-      fiberLpFun g 5 4 A11L p ≤ Kn * Cmor * CB * y := by
+      Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 5 4 A11L p ≤ Kn * Cmor * CB * y := by
     intro p
     have hsqrt := Real.sqrt_le_sqrt (hA11LriemannianFiberNormSq p)
-    simpa only [fiberLpFun, tensorPointwiseNorm,
+    simpa only [Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun, tensorPointwiseNorm,
       Real.sqrt_sq (mul_nonneg
         (mul_nonneg (mul_nonneg hKn hCmor) hCB) hy)] using hsqrt
   have hA11Rcap : ∀ p : M,
-      fiberLpFun g 5 4 A11R p ≤ Kn * Cmor * CB * y := by
+      Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 5 4 A11R p ≤ Kn * Cmor * CB * y := by
     intro p
     have hsqrt := Real.sqrt_le_sqrt (hA11RriemannianFiberNormSq p)
-    simpa only [fiberLpFun, tensorPointwiseNorm,
+    simpa only [Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun, tensorPointwiseNorm,
       Real.sqrt_sq (mul_nonneg
         (mul_nonneg (mul_nonneg hKn hCmor) hCB) hy)] using hsqrt
   have hD3T : ‖D3T‖ ≤ C3 * y := by
@@ -494,21 +485,21 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
     rw [SmoothCcTensor.norm_toL2] at heven
     simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
   have hP20point : ∀ p : M,
-      fiberLpFun g 0 2 P20 p ≤
-        Cp * fiberLpFun g 4 4 A20 p * fiberLpFun g 0 4 HT p := by
-    simpa only [P20, operatorFieldComposition_zero_eq_operatorFieldApply] using
+      Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 2 P20 p ≤
+        Cp * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 4 4 A20 p * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 4 HT p := by
+    simpa only [P20, OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using
       fiber_app_app_le (I := I) (M := M) g 0 4 4 2 Cp hCp
         Tr A20 HT hTr
   have hP11Lpoint : ∀ p : M,
-      fiberLpFun g 0 2 P11L p ≤
-        Cp * fiberLpFun g 5 4 A11L p * fiberLpFun g 0 5 D3T p := by
-    simpa only [P11L, operatorFieldComposition_zero_eq_operatorFieldApply] using
+      Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 2 P11L p ≤
+        Cp * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 5 4 A11L p * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 5 D3T p := by
+    simpa only [P11L, OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using
       fiber_app_app_le (I := I) (M := M) g 0 5 4 2 Cp hCp
         Tr A11L D3T hTr
   have hP11Rpoint : ∀ p : M,
-      fiberLpFun g 0 2 P11R p ≤
-        Cp * fiberLpFun g 5 4 A11R p * fiberLpFun g 0 5 D3T p := by
-    simpa only [P11R, operatorFieldComposition_zero_eq_operatorFieldApply] using
+      Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 2 P11R p ≤
+        Cp * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 5 4 A11R p * Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 5 D3T p := by
+    simpa only [P11R, OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply] using
       fiber_app_app_le (I := I) (M := M) g 0 5 4 2 Cp hCp
         Tr A11R D3T hTr
   have hbase20 := inner_fiber_l632_le (I := I) (M := M) g
@@ -516,14 +507,14 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
   have hterm20 : |Inner.inner ℝ V P20| ≤ C20 * y ^ 2 * z := by
     calc
       _ ≤ Cp *
-          (lpNorm (fiberLpFun g 4 4 A20) 6
+          (lpNorm (Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 4 4 A20) 6
               (riemannianVolumeMeasure (I := I) (M := M) g) *
-            lpNorm (fiberLpFun g 0 4 HT) 3
+            lpNorm (Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 4 HT) 3
               (riemannianVolumeMeasure (I := I) (M := M) g) * ‖V‖) :=
         hbase20
       _ ≤ Cp *
           ((C6B * (CB * y)) *
-            lpNorm (fiberLpFun g 0 4 HT) 3
+            lpNorm (Analysis.Integration.L2.Tensor.FiberNormProduct.fiberLpFun g 0 4 HT) 3
               (riemannianVolumeMeasure (I := I) (M := M) g) * ‖V‖) := by
         apply mul_le_mul_of_nonneg_left _ hCp
         apply mul_le_mul_of_nonneg_right _ (norm_nonneg V)
@@ -575,17 +566,17 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
       (I := I) (M := M) g 2 T
   have hy2Rz : y ^ 2 ≤ R * z :=
     hinterp.trans (mul_le_mul_of_nonneg_right hT2 hz)
-  change 2 * (|tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P20.toFun| +
-      |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
-      |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun|) ≤
+  change 2 * (|Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P20.toFun| +
+      |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
+      |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun|) ≤
         C * R * z ^ 2
-  rw [show tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P20.toFun =
+  rw [show Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P20.toFun =
       Inner.inner ℝ V P20 from
         (SmoothCcTensor.inner_def (I := I) (M := M) V P20).symm,
-    show tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun =
+    show Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun =
       Inner.inner ℝ V P11L from
         (SmoothCcTensor.inner_def (I := I) (M := M) V P11L).symm,
-    show tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun =
+    show Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun =
       Inner.inner ℝ V P11R from
         (SmoothCcTensor.inner_def (I := I) (M := M) V P11R).symm]
   calc
@@ -609,6 +600,6 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
       dsimp only [C]
       ring
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
 end

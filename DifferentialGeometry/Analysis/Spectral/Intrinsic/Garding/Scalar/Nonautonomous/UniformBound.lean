@@ -9,29 +9,24 @@ public section
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Metric.Contraction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -57,7 +52,7 @@ private theorem appRS_jet_bdd
       ∀ i t, t ∈ A → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) q p (b + i) x
           ((iteratedCovGrad (I := I) q p b i
-            (ccOperatorFieldComp (I := I) (M := M) q p a b (Phi t) (W t))).toSection x) ≤ D i := by
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) q p a b (Phi t) (W t))).toSection x) ≤ D i := by
   classical
   let D : ℕ → ℝ := fun j => diagonalGridGrowthFactor (E := E) j *
     ∑ i ∈ Finset.range (j + 1), BPhi i *
@@ -99,7 +94,7 @@ private theorem fixed_jet_bdd
     with_unfolding_all exact
       Phi.toSection.contMDiff.comp_contMDiffOn contMDiffOn_fst
   obtain ⟨B, hB, hjet⟩ :=
-    joint_jet_bdd (I := I) (M := M) q r s P
+    Tensor.CovGrad.Parametric.joint_jet_bdd (I := I) (M := M) q r s P
       (K := ({0} : Set ℝ)) (S := Set.univ) isCompact_singleton
       (by simp only [Set.singleton_subset_iff, Set.mem_univ]) hPjoint
   refine ⟨B, hB, fun i x => ?_⟩
@@ -115,7 +110,7 @@ private theorem flux_jet_of_bdd
       (h t).inner y v w = q.inner y v w +
         ccTensorBilinSymm (I := I) q (P t) y v w)
     (hsmall : ∀ t, t ∈ A →
-      metricCauchySchwarzBound (I := I) q (ccTensorBilinSymm (I := I) q (P t)) (1 / 4 : ℝ))
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) q (ccTensorBilinSymm (I := I) q (P t)) (1 / 4 : ℝ))
     (hP : ∀ i t, t ∈ A → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) q 0 (2 + i) x
         ((iteratedCovGrad (I := I) q 0 2 i (P t)).toSection x) ≤ J i) :
@@ -156,7 +151,7 @@ theorem fluxDiv_jet_bdd
       ∀ i t, t ∈ A → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) q 1 (0 + i) x
           ((iteratedCovGrad (I := I) q 1 0 i
-            (ccOperatorFieldComp (I := I) (M := M) q 1 2 0
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) q 1 2 0
               (cometricDoubleTraceField (I := I) q 0)
               (covGrad (I := I) (M := M) q 1 1 (C t)))).toSection x) ≤ D i := by
   obtain ⟨F, hF_nn, hF⟩ := fixed_jet_bdd (I := I) (M := M) q
@@ -175,7 +170,7 @@ theorem fluxDiv_jet_bdd
         ((iteratedCovGrad (I := I) q 1 2 i (W t)).toSection x) ≤ B (i + 1) := by
     intro i t ht x
     simp only [W]
-    rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M)]
+    rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M)]
     exact hB (i + 1) t ht x
   obtain ⟨D, hD_nn, hD⟩ := appRS_jet_bdd (I := I) (M := M) q Q W A F
     (fun i => B (i + 1)) hF_nn (fun i => hB_nn (i + 1)) hQ hW
@@ -206,7 +201,7 @@ private theorem traceCast_jet_bdd
   let Q : alpha → SmoothCcTensor q 2 0 := fun _ =>
     cometricDoubleTraceField (I := I) q 0
   let S : alpha → SmoothCcTensor q 2 2 := fun t =>
-    slotExtend (I := I) (M := M) q 1 1
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) q 1 1
       (scalarFluxCoeff (I := I) q (h t))
   let BS : ℕ → ℝ := fun i => (Module.finrank ℝ E : ℝ) * B i
   have hQ : ∀ i t, t ∈ A → ∀ x : M,
@@ -259,24 +254,24 @@ private theorem traceCast_jet_bdd
       (mul_le_mul_of_nonneg_left (hF i x) (by norm_num)))
 
 theorem cc_comm_uniform
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       ∀ n : ℕ, ∃ C : ℝ, 0 ≤ C ∧
         ∀ s ∈ Set.Icc (0 : ℝ) tau, ∀ U : SmoothCcTensor (g_fam (T : ℝ)) 0 0,
-          |tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 0
+          |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 0
               (oneMinusConnLapSmoothIter (I := I) (g_fam (T : ℝ)) 0 0 n U).toFun
-              (operatorFieldApply (I := I) (M := M) (g_fam (T : ℝ)) 2 0
+              (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) (g_fam (T : ℝ)) 2 0
                 (scalarTraceCoeff (I := I) (g_fam (T : ℝ))
                   (g_fam ((T : ℝ) - s)))
                 (iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 2 U)).toFun +
-            tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 (1 + n)
+            Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 (1 + n)
               (iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 1 n
                 (covGrad (I := I) (M := M) (g_fam (T : ℝ)) 0 0 U)).toFun
-              (ccOperatorFieldComp (I := I) (M := M) (g_fam (T : ℝ)) 0 (1 + n) (1 + n)
-                (slotExtendIter (I := I) (M := M) (g_fam (T : ℝ)) 1 1 n
+              (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) (g_fam (T : ℝ)) 0 (1 + n) (1 + n)
+                (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) (g_fam (T : ℝ)) 1 1 n
                   (scalarFluxCoeff (I := I) (g_fam (T : ℝ))
                     (g_fam ((T : ℝ) - s))))
                 (iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 1 n
@@ -293,7 +288,7 @@ theorem cc_comm_uniform
   let C₀ : ℝ → SmoothCcTensor q 1 1 := fun s =>
     scalarFluxCoeff (I := I) q (g_fam ((T : ℝ) - s))
   let Φ : ℝ → SmoothCcTensor q 1 0 := fun s =>
-    ccOperatorFieldComp (I := I) (M := M) q 1 2 0
+    DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) q 1 2 0
       (cometricDoubleTraceField (I := I) q 0)
       (covGrad (I := I) (M := M) q 1 1 (C₀ s))
   have hC₀ : ∀ i s, s ∈ A → ∀ x : M,
@@ -316,26 +311,26 @@ theorem cc_comm_uniform
     iterL_pair_jet_of (I := I) (M := M) q 0 n Φ A CG hCG_nn hCG
   refine ⟨Ct + Cd, add_nonneg hCt_nn hCd_nn, ?_⟩
   intro s hs U
-  let P : ℝ := tensorL2Inner (I := I) (M := M) q 0 0
+  let P : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
     (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-    (operatorFieldApply (I := I) (M := M) q 2 0
+    (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0
       (scalarTraceCoeff (I := I) q (g_fam ((T : ℝ) - s)))
       (iteratedCovGrad (I := I) q 0 0 2 U)).toFun
-  let G₀ : ℝ := tensorL2Inner (I := I) (M := M) q 0 1
+  let G₀ : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 1
     (covGrad (I := I) (M := M) q 0 0
       (oneMinusConnLapSmoothIter (I := I) q 0 0 n U)).toFun
-    (operatorFieldApply (I := I) (M := M) q 1 1 (C₀ s)
+    (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 1 (C₀ s)
       (covGrad (I := I) (M := M) q 0 0 U)).toFun
-  let Htop : ℝ := tensorL2Inner (I := I) (M := M) q 0 (1 + n)
+  let Htop : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (1 + n)
     (iteratedCovGrad (I := I) q 0 1 n
       (covGrad (I := I) (M := M) q 0 0 U)).toFun
-    (ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
-      (slotExtendIter (I := I) (M := M) q 1 1 n (C₀ s))
+    (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) q 1 1 n (C₀ s))
       (iteratedCovGrad (I := I) q 0 1 n
         (covGrad (I := I) (M := M) q 0 0 U))).toFun
-  let R : ℝ := tensorL2Inner (I := I) (M := M) q 0 0
+  let R : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
     (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-    (operatorFieldApply (I := I) (M := M) q 1 0 (Φ s)
+    (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0 (Φ s)
       (covGrad (I := I) (M := M) q 0 0 U)).toFun
   let J : ℝ := (∑ j ∈ Finset.range (n + 1),
       ‖iteratedCovGrad (I := I) q 0 0 j U‖) *
@@ -365,9 +360,9 @@ theorem cc_comm_uniform
 
 omit [SigmaCompactSpace M] in
 theorem lapCoeff_slab
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       ∃ B₂ B₁ : ℕ → ℝ,
@@ -393,7 +388,7 @@ theorem lapCoeff_slab
   let A : Set ℝ := Set.Icc (0 : ℝ) tau
   let gm : ℝ → SmoothRiemannianMetric I M := fun s => g_fam ((T : ℝ) - s)
   let P : ℝ → SmoothCcTensor q 0 2 := fun s =>
-    metricDifferenceCcTensor (I := I) (M := M) q (gm s)
+    Parabolic.RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor (I := I) (M := M) q (gm s)
   have hreg : ∀ s ∈ A, (T : ℝ) - s ∈ D.regular := by
     intro s hs
     exact (hdata s hs).1
@@ -402,10 +397,10 @@ theorem lapCoeff_slab
         ccTensorBilinSymm (I := I) q (P s) y v w := by
     intro s hs y v w
     simp only [P]
-    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)]
+    rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm (I := I) (M := M)]
     ring
   have hsmall : ∀ s, s ∈ A →
-      metricCauchySchwarzBound (I := I) q
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) q
         (ccTensorBilinSymm (I := I) q (P s)) (1 / 4 : ℝ) := by
     intro s hs
     simpa only [q, P, gm] using (hdata s hs).2.1
@@ -430,7 +425,7 @@ theorem lapCoeff_slab
   have hconn : ∀ j s, s ∈ A → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) q 1 (2 + j) x
         ((iteratedCovGrad (I := I) q 1 2 j
-          (connectionDifferenceSection (I := I) (gm s) q)).toSection x) ≤ BC j := by
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) (gm s) q)).toSection x) ≤ BC j := by
     intro j s hs x
     have hraw := hCA (gm s) (P s) (htie s hs)
       (by norm_num : (1 / 4 : ℝ) ≤ 1 / 2)
@@ -442,7 +437,7 @@ theorem lapCoeff_slab
       (fun i => riemannianFiberNormSq_nonneg (I := I) (M := M) q 0 (2 + i) x _)
       (fun i => hP i s hs x) k
   let Tr : ℝ → SmoothCcTensor q 2 0 := fun s => traceCast (I := I) q (gm s)
-  let Cd : ℝ → SmoothCcTensor q 1 2 := fun s => connectionDifferenceSection (I := I) (gm s) q
+  let Cd : ℝ → SmoothCcTensor q 1 2 := fun s => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) (gm s) q
   have hTr : ∀ i s, s ∈ A → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) q 2 (0 + i) x
         ((iteratedCovGrad (I := I) q 2 0 i (Tr s)).toSection x) ≤ BT i := by
@@ -471,17 +466,17 @@ theorem lapCoeff_slab
     simpa only [q, gm, Phi] using hPhi i s hs x
 
 theorem cc_conn_uniform
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       (∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) ∧
       ∀ n : ℕ, ∃ C : ℝ, 0 ≤ C ∧
         ∀ s ∈ Set.Icc (0 : ℝ) tau, ∀ U : SmoothCcTensor (g_fam (T : ℝ)) 0 0,
-          |tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 0
+          |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 0
               (oneMinusConnLapSmoothIter (I := I) (g_fam (T : ℝ)) 0 0 n U).toFun
-              (operatorFieldApply (I := I) (M := M) (g_fam (T : ℝ)) 1 0
+              (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) (g_fam (T : ℝ)) 1 0
                 (connTraceCoeff (I := I) (g_fam (T : ℝ))
                   (g_fam ((T : ℝ) - s)))
                 (iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 1 U)).toFun| ≤
@@ -517,21 +512,21 @@ theorem cc_conn_uniform
     with_unfolding_all exact hC s hs U
 
 theorem cc_lap_uniform
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       (∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) ∧
       ∀ n : ℕ, ∃ C : ℝ, 0 ≤ C ∧
         ∀ s ∈ Set.Icc (0 : ℝ) tau, ∀ U : SmoothCcTensor (g_fam (T : ℝ)) 0 0,
-          tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 0
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 0
               (oneMinusConnLapSmoothIter (I := I) (g_fam (T : ℝ)) 0 0 n U).toFun
               (scalarLapDiffCc (I := I) (g_fam (T : ℝ))
                 (g_fam ((T : ℝ) - s)) U).toFun ≤
             ((1 : ℝ) / 3) *
                 ‖SmoothCcTensor.toL2
-                  (castCcTensorRank (I := I) (M := M) (g_fam (T : ℝ)) 0
+                  (Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) (g_fam (T : ℝ)) 0
                     (by omega : 0 + (n + 1) = 1 + n)
                     (iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 (n + 1) U))‖ ^ 2 +
               C * ((∑ j ∈ Finset.range (n + 1),
@@ -568,33 +563,33 @@ theorem cc_lap_uniform
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
   let h : SmoothRiemannianMetric I M := g_fam ((T : ℝ) - s)
   let K : SmoothCcTensor q 0 2 :=
-    metricDifferenceCcTensor (I := I) (M := M) q h
+    Parabolic.RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor (I := I) (M := M) q h
   let k : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
     ccTensorBilinSymm (I := I) q K
   have htie : ∀ y v w, h.inner y v w = q.inner y v w + k y v w := by
     intro y v w
     simp only [k, K]
-    rw [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm (I := I) (M := M)]
+    rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilinSymm (I := I) (M := M)]
     ring
-  have hsmall : metricCauchySchwarzBound (I := I) q k (1 / 4 : ℝ) := by
+  have hsmall : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) q k (1 / 4 : ℝ) := by
     simpa only [q, h, K, k] using (hm s hsm).2.1
   let X : SmoothCcTensor q 0 0 :=
     oneMinusConnLapSmoothIter (I := I) q 0 0 n U
   let A : SmoothCcTensor q 0 0 :=
-    operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
       (iteratedCovGrad (I := I) q 0 0 2 U)
   let B : SmoothCcTensor q 0 0 :=
-    operatorFieldApply (I := I) (M := M) q 1 0 (connTraceCoeff (I := I) q h)
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) q 1 0 (connTraceCoeff (I := I) q h)
       (iteratedCovGrad (I := I) q 0 0 1 U)
   let Atop : SmoothCcTensor q 0 (1 + n) :=
-    castCcTensorRank (I := I) (M := M) q 0
+    Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
       (by omega : 0 + (n + 1) = 1 + n)
       (iteratedCovGrad (I := I) q 0 0 (n + 1) U)
-  let P : ℝ := tensorL2Inner (I := I) (M := M) q 0 0 X.toFun A.toFun
-  let Q : ℝ := tensorL2Inner (I := I) (M := M) q 0 0 X.toFun B.toFun
-  let Htop : ℝ := tensorL2Inner (I := I) (M := M) q 0 (1 + n) Atop.toFun
-    (ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
-      (slotExtendIter (I := I) (M := M) q 1 1 n
+  let P : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun A.toFun
+  let Q : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun B.toFun
+  let Htop : ℝ := Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 (1 + n) Atop.toFun
+    (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) q 1 1 n
         (scalarFluxCoeff (I := I) q h)) Atop).toFun
   let Dtop : ℝ := ((1 : ℝ) / 3) * ‖SmoothCcTensor.toL2 Atop‖ ^ 2
   let J : ℝ := (∑ j ∈ Finset.range (n + 1),
@@ -607,8 +602,8 @@ theorem cc_lap_uniform
     dsimp only [Atop]
     apply eq_of_heq
     exact HEq.trans
-      (iteratedCovGrad_covGrad_comm_heq (I := I) (M := M) q 0 0 n U)
-      (castCcTensorRank_heq (I := I) (M := M) q 0
+      (DifferentialGeometry.Geometry.Connection.OperatorField.iteratedCovGrad_covGrad_comm_heq (I := I) (M := M) q 0 0 n U)
+      (DifferentialGeometry.Geometry.Connection.OperatorField.castCcTensorRank_heq (I := I) (M := M) q 0
         (by omega : 0 + (n + 1) = 1 + n)
         (iteratedCovGrad (I := I) q 0 0 (n + 1) U)).symm
   have hcomm : |P + Htop| ≤ Cp * J := by
@@ -629,18 +624,18 @@ theorem cc_lap_uniform
     exact le_trans (neg_le_abs Q)
       (by simpa only [q, h, X, B, Q, J] using hCc s hsc U)
   have hsplit :
-      tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
           (scalarLapDiffCc (I := I) q h U).toFun = P - Q := by
     rw [scalarLapDiffCc]
     calc
-      tensorL2Inner (I := I) (M := M) q 0 0 X.toFun (A - B).toFun =
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0 X.toFun (A - B).toFun =
           (⟪X, A - B⟫_ℝ : ℝ) :=
         (SmoothCcTensor.inner_def (I := I) (M := M) X (A - B)).symm
       _ = (⟪X, A⟫_ℝ : ℝ) - (⟪X, B⟫_ℝ : ℝ) := by rw [inner_sub_right]
       _ = P - Q := by
         rw [SmoothCcTensor.inner_def, SmoothCcTensor.inner_def]
   rw [show
-    tensorL2Inner (I := I) (M := M) q 0 0
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
         (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
         (scalarLapDiffCc (I := I) q h U).toFun = P - Q by
       simpa only [X] using hsplit]
@@ -669,12 +664,12 @@ theorem finite_lap_uniform
     (h : alpha → SmoothRiemannianMetric I M) (A : Set alpha)
     (n : ℕ) (Clap : ℝ) (hClap_nn : 0 ≤ Clap)
     (hlap : ∀ t, t ∈ A → ∀ U : SmoothCcTensor q 0 0,
-      tensorL2Inner (I := I) (M := M) q 0 0
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
           (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
           (scalarLapDiffCc (I := I) q (h t) U).toFun ≤
         ((1 : ℝ) / 3) *
             ‖SmoothCcTensor.toL2
-              (castCcTensorRank (I := I) (M := M) q 0
+              (Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
                 (by omega : 0 + (n + 1) = 1 + n)
                 (iteratedCovGrad (I := I) q 0 0 (n + 1) U))‖ ^ 2 +
           Clap * ((∑ j ∈ Finset.range (n + 1),
@@ -682,23 +677,23 @@ theorem finite_lap_uniform
             (∑ j ∈ Finset.range (n + 2),
               ‖iteratedCovGrad (I := I) q 0 0 j U‖))) :
     ∃ Cmid : ℝ, 0 ≤ Cmid ∧
-      ∀ t, t ∈ A → ∀ (v : TensorHs (I := I) (M := M) q 0 0 0)
+      ∀ t, t ∈ A → ∀ (v : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 0)
         (hv : (Function.support v.coeff).Finite),
         2 * ∑ i ∈ hv.toFinset,
-            tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
               (v.coeff i *
-                tensorL2Coeff (I := I) (M := M)
+                Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
                   (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0)
                   (SmoothCcTensor.toL2
                     (scalarLapDiffCc (I := I) q (h t)
-                      (tensorHsSmoothRepr (I := I) (M := M) v hv))) i) ≤
+                      (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v hv))) i) ≤
           ((5 : ℝ) / 3) *
               (∑ i ∈ hv.toFinset,
-                tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
+                Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
                   (v.coeff i) ^ 2) +
             Cmid *
               (∑ i ∈ hv.toFinset,
-                tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+                Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                   (v.coeff i) ^ 2) := by
   classical
   obtain ⟨Cmid, hCmid_nn, hcore⟩ :=
@@ -707,29 +702,29 @@ theorem finite_lap_uniform
   refine ⟨Cmid, hCmid_nn, ?_⟩
   intro t ht v hv
   let U : SmoothCcTensor q 0 0 :=
-    tensorHsSmoothRepr (I := I) (M := M) v hv
+    Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v hv
   let L : SmoothCcTensor q 0 0 := scalarLapDiffCc (I := I) q (h t) U
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0
-  have hrepr (i : Parabolic.TensorSpectral.TensorEigenIdx
+  have hrepr (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
       (I := I) (M := M) q 0 0) :
-      tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 U) i = v.coeff i := by
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 U) i = v.coeff i := by
     dsimp only [U]
     rw [SmoothCcTensor.toL2_apply,
-      tensorHsSmoothRepr_toL2 (I := I) (M := M) (le_refl (0 : ℝ)) v hv,
-      tensorHsToL2_tensorL2Coeff (I := I) (M := M) (le_refl (0 : ℝ))]
+      Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr_toL2 (I := I) (M := M) (le_refl (0 : ℝ)) v hv,
+      Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff (I := I) (M := M) (le_refl (0 : ℝ))]
   have hhs (m : ℕ) :
-      ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) U =
-        tensorHsOfFiniteSupport (I := I) (M := M) (m : ℝ) v.coeff hv := by
-    apply TensorHs.ext
+      CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) U =
+        Tensor.SobolevScale.tensorHsOfFiniteSupport (I := I) (M := M) (m : ℝ) v.coeff hv := by
+    apply Tensor.SobolevScale.TensorHs.ext
     funext i
-    rw [ccTensorToHs_coeff, tensorHsOfFiniteSupport_coeff]
+    rw [CovariantJet.ccTensorToHs_coeff, Tensor.SobolevScale.tensorHsOfFiniteSupport_coeff]
     exact hrepr i
   have henergy (m : ℕ) :
-      ‖tensorHsOfFiniteSupport (I := I) (M := M) (m : ℝ) v.coeff hv‖ ^ 2 =
+      ‖Tensor.SobolevScale.tensorHsOfFiniteSupport (I := I) (M := M) (m : ℝ) v.coeff hv‖ ^ 2 =
         ∑ i ∈ hv.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * (v.coeff i) ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum]
-    simp only [tensorHsOfFiniteSupport_coeff]
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * (v.coeff i) ^ 2 := by
+    rw [Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum]
+    simp only [Tensor.SobolevScale.tensorHsOfFiniteSupport_coeff]
     rw [tsum_eq_sum (s := hv.toFinset)]
     intro i hi
     have hcoeff : v.coeff i = 0 := by
@@ -737,15 +732,15 @@ theorem finite_lap_uniform
       exact hi (hv.mem_toFinset.mpr (Function.mem_support.mpr hne))
     norm_num [hcoeff]
   have hmain' :
-      2 * tensorL2Inner (I := I) (M := M) q 0 0
+      2 * Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
           (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun L.toFun ≤
         ((5 : ℝ) / 3) *
             (∑ i ∈ hv.toFinset,
-              tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
+              Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
                 (v.coeff i) ^ 2) +
           Cmid *
             (∑ i ∈ hv.toFinset,
-              tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+              Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                 (v.coeff i) ^ 2) := by
     have h := hcore t ht U
     rw [hhs (n + 1), hhs n, henergy (n + 1), henergy n] at h
@@ -755,37 +750,37 @@ theorem finite_lap_uniform
   simpa only [U, L] using hmain'
 
 theorem cc_a2_uniform
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (T : D.RegularTime) :
     ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
       (∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) ∧
       ∀ n : ℕ, ∃ Cmid : ℝ, 0 ≤ Cmid ∧
         ∀ s ∈ Set.Icc (0 : ℝ) tau,
           ∀ (F : Finset
-              (Parabolic.TensorSpectral.TensorEigenIdx
+              (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
                 (I := I) (M := M) (g_fam (T : ℝ)) 0 0))
-            (v : TensorHs (I := I) (M := M) (g_fam (T : ℝ)) 0 0 0)
+            (v : Tensor.SobolevScale.TensorHs (I := I) (M := M) (g_fam (T : ℝ)) 0 0 0)
             (hv : (Function.support v.coeff).Finite),
             hv.toFinset ⊆ F →
               2 * ∑ i ∈ F,
-                  tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+                  Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                     (v.coeff i *
-                      tensorL2Coeff (I := I) (M := M)
+                      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
                         (tensorResolventL2_isCompactOperator
                           (I := I) (M := M) (g_fam (T : ℝ)) 0 0)
                         (SmoothCcTensor.toL2
                           (scalarLapDiffCc (I := I) (g_fam (T : ℝ))
                             (g_fam ((T : ℝ) - s))
-                            (tensorHsSmoothRepr (I := I) (M := M) v hv))) i) ≤
+                            (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v hv))) i) ≤
                 ((5 : ℝ) / 3) *
                     (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i
+                      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i
                           ((n + 1 : ℕ) : ℝ) * (v.coeff i) ^ 2) +
                   Cmid *
                     (∑ i ∈ F,
-                      tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+                      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                         (v.coeff i) ^ 2) := by
   classical
   obtain ⟨tau, htau, htau_one, hreg, hlap⟩ :=
@@ -796,12 +791,12 @@ theorem cc_a2_uniform
   refine ⟨tau, htau, htau_one, hreg, fun n => ?_⟩
   obtain ⟨Clap, hClap_nn, hClap⟩ := hlap n
   have hlap' : ∀ s, s ∈ A → ∀ U : SmoothCcTensor q 0 0,
-      tensorL2Inner (I := I) (M := M) q 0 0
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) q 0 0
           (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
           (scalarLapDiffCc (I := I) q (gm s) U).toFun ≤
         ((1 : ℝ) / 3) *
             ‖SmoothCcTensor.toL2
-              (castCcTensorRank (I := I) (M := M) q 0
+              (Calculus.CovariantDerivative.BilinearLeibniz.castCcTensorRank (I := I) (M := M) q 0
                 (by omega : 0 + (n + 1) = 1 + n)
                 (iteratedCovGrad (I := I) q 0 0 (n + 1) U))‖ ^ 2 +
           Clap * ((∑ j ∈ Finset.range (n + 1),
@@ -819,40 +814,40 @@ theorem cc_a2_uniform
     exact hi (hv.mem_toFinset.mpr (Function.mem_support.mpr hne))
   have hlhs :
       (∑ i ∈ hv.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-            (v.coeff i * tensorL2Coeff (I := I) (M := M)
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+            (v.coeff i * Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator
                 (I := I) (M := M) q 0 0)
               (SmoothCcTensor.toL2
                 (scalarLapDiffCc (I := I) q (gm s)
-                  (tensorHsSmoothRepr (I := I) (M := M) v hv))) i)) =
+                  (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v hv))) i)) =
         ∑ i ∈ F,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-            (v.coeff i * tensorL2Coeff (I := I) (M := M)
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+            (v.coeff i * Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator
                 (I := I) (M := M) q 0 0)
               (SmoothCcTensor.toL2
                 (scalarLapDiffCc (I := I) q (gm s)
-                  (tensorHsSmoothRepr (I := I) (M := M) v hv))) i) := by
+                  (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr (I := I) (M := M) v hv))) i) := by
     apply Finset.sum_subset hsub
     intro i hi hiF
     rw [hcoeff hiF, zero_mul, mul_zero]
   have hhi :
       (∑ i ∈ hv.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
             (v.coeff i) ^ 2) =
         ∑ i ∈ F,
-          tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
             (v.coeff i) ^ 2 := by
     apply Finset.sum_subset hsub
     intro i hi hiF
     norm_num [hcoeff hiF]
   have hlo :
       (∑ i ∈ hv.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
             (v.coeff i) ^ 2) =
         ∑ i ∈ F,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
             (v.coeff i) ^ 2 := by
     apply Finset.sum_subset hsub
     intro i hi hiF

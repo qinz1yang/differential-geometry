@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Function
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 variable {V M : Type*} [NormedAddCommGroup V] [MetricSpace M]
   {Ψ : V → M} {Λ : AddSubgroup V}
@@ -100,4 +100,4 @@ theorem exists_isometryEquiv_shift_segment_of_quotient [NormedSpace ℝ V]
   · rw [← hw₀, hτ, show w₀ + a = w₁ by simp [a], hw₁]
   · rw [← hw₁, hτ, heq, show w₁ + c = w₂ by simp [c], hw₂]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface

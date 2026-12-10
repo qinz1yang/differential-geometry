@@ -17,12 +17,8 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
 universe u uE uH
 
@@ -33,12 +29,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T a b : Real)
     (alpha : Real → M) (Y W : ∀ s, TangentSpace I (alpha s))
     {Ω : Set Real} (hΩ : IsOpen Ω) (hseg : uIcc a b ⊆ Ω)
@@ -62,7 +58,7 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
   let tau : P → Real := fun z ↦ T - (z : Real) ^ 2
   let base : P → M := fun z ↦ alpha z
   let A : (z : P) → TangentSpace I (base z) := fun z ↦
-    lVelocity (I := I) alpha z
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha z
   let DY : (z : P) → TangentSpace I (base z) := fun z ↦
     covDerivAlong (I := I) (S.metric (tau z)) alpha Y z
   let DW : (z : P) → TangentSpace I (base z) := fun z ↦
@@ -100,14 +96,14 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
       htangent.comp hone.contMDiffOn (fun _ hs ↦ hs)
     have hvel : ContMDiffOn (modelWithCornersSelf Real Real) I.tangent 0
         (fun s : Real ↦
-          (TotalSpace.mk' E (alpha s) (lVelocity (I := I) alpha s) :
+          (TotalSpace.mk' E (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) :
             TangentBundle I M)) Ω := by
       refine hcomp.congr ?_
       intro s hs
       have hwithin : mfderivWithin (modelWithCornersSelf Real Real) I
           alpha Ω s = mfderiv (modelWithCornersSelf Real Real) I alpha s :=
         mfderivWithin_of_isOpen hΩ hs
-      simp only [tangentMapWithin, lVelocity, hwithin]
+      simp only [tangentMapWithin, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, hwithin]
       rfl
     have h := (hvel.continuousOn.mono hseg).domRestrict
     with_unfolding_all exact h
@@ -148,7 +144,7 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
         · with_unfolding_all
             simpa [vec2] using hDWsec)
     refine h.congr (fun z ↦ ?_)
-    rw [Tensor0SBundle.metricTensorField_apply]
+    rw [MetricCompatibility.Tensor.metricTensorField_apply]
     simp [vec2]
   have hRm : Continuous (fun z : P ↦
       S.rm04 (tau z) (base z) (vec4 (Y z) (A z) (A z) (W z))) := by
@@ -233,7 +229,7 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) (T a b : Real)
     (alpha : Real → M) (Y W : ∀ s, TangentSpace I (alpha s))
     (hY : ContMDiff (modelWithCornersSelf Real Real) I.tangent 2

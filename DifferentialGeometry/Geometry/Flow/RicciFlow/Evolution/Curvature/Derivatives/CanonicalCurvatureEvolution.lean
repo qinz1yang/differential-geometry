@@ -7,8 +7,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow
@@ -19,12 +19,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 variable [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [BoundarylessManifold I M]
 
-theorem hasDerivWithinAt_curvature_canonical_residual {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
-    (k : ℕ) (t : RealTimeInterval.RegularTime D) (x : M) :
-    HasDerivWithinAt (fun r => nablaKRm04Field S r k x)
+theorem hasDerivWithinAt_curvature_canonical_residual {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (k : ℕ) (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M) :
+    HasDerivWithinAt (fun r => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S r k x)
       (metricTraceFirstTwo0STensor (S.metric (t : ℝ))
-        (nablaKRm04Field S (t : ℝ) (k + 2) x) + rmResidualField S t k x)
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S (t : ℝ) (k + 2) x) + rmResidualField S t k x)
       D.carrier (t : ℝ) := by
   classical
   let g := S.metric (t : ℝ)
@@ -40,10 +40,10 @@ theorem hasDerivWithinAt_curvature_canonical_residual {D : RealTimeInterval}
     towerDataAt S hS t frame hframe hU horthU
   have hevol : ∀ j : ℕ, ∀ (y : M) (hy : y ∈ U) (m : Fin (4 + j) → Fin (Module.finrank ℝ E)),
       HasDerivWithinAt
-        (fun r => tensor0SComponent (nablaKRm04Field S r j y) (fun i => frame i y) m)
-        (tensor0SComponent
+        (fun r => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S r j y) (fun i => frame i y) m)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent
           (metricTrace0S2TensorInBasis (hf.toBasisAt hy) identityInvMetric
-            (nablaKRm04Field S (t : ℝ) (j + 2) y) + rmResidualField S t j y)
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S (t : ℝ) (j + 2) y) + rmResidualField S t j y)
           (fun i => frame i y) m) D.carrier (t : ℝ) := by
     intro j
     induction j with
@@ -66,21 +66,21 @@ theorem hasDerivWithinAt_curvature_canonical_residual {D : RealTimeInterval}
       g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     simpa only [basis, hf.toBasisAt_coe hx] using horthU x hx i j
   let L := metricTrace0S2TensorInBasis basis identityInvMetric
-    (nablaKRm04Field S (t : ℝ) (k + 2) x)
-  have hd : HasDerivWithinAt (fun r => nablaKRm04Field S r k x)
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S (t : ℝ) (k + 2) x)
+  have hd : HasDerivWithinAt (fun r => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S r k x)
       (L + rmResidualField S t k x) D.carrier (t : ℝ) := by
-    apply hasDerivWithinAt_of_forall_component0S_hasDerivWithinAt basis
+    apply DifferentialGeometry.Geometry.TensorField.Coordinates.hasDerivWithinAt_of_forall_component0S_hasDerivWithinAt basis
     intro m
     have hh := hevol k x hx m
-    simp only [component0S_apply, tensor0SComponent, L, basis, hf.toBasisAt_coe hx] at hh ⊢
+    simp only [DifferentialGeometry.Geometry.TensorField.Coordinates.component0S_apply, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent, L, basis, hf.toBasisAt_coe hx] at hh ⊢
     convert hh using 1
-  have hL : metricTraceFirstTwo0STensor g (nablaKRm04Field S (t : ℝ) (k + 2) x) = L := by
-    apply tensor0SSpace_ext (4 + k) x
+  have hL : metricTraceFirstTwo0STensor g (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field S (t : ℝ) (k + 2) x) = L := by
+    apply DifferentialGeometry.Geometry.TensorField.tensor0SSpace_ext (4 + k) x
     intro v
     rw [metricTraceFirstTwo0STensor_apply, metricTrace0S2TensorInBasis_apply]
     exact metricTraceFirstTwo0SAt_eq_sum_basis g basis identityInvMetric
       (metricInverseInBasis_identity_of_orthonormal g basis horth) _ v
-  exact hd.congr_deriv (congrArg (fun V : Tensor0SSpace (4 + k) I x =>
+  exact hd.congr_deriv (congrArg (fun V : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (4 + k) I x =>
     V + rmResidualField S t k x) hL.symm)
 
 end DifferentialGeometry.RicciFlow

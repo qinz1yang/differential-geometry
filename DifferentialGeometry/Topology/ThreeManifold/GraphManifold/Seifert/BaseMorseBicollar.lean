@@ -46,21 +46,20 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Function Bundle
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseData
 
 
-namespace BaseMorseData
 
-variable {B : CompactSurface.{u}}
+
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}}
 
 private theorem mfderiv_ne_zero_of_near_level (D : BaseMorseData B) (i : Fin (D.m + 1))
     {x : B.Carrier} (hx : |D.f x - D.level i| < 2 * D.κ) :
-    mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f x ≠ 0 := by
+    mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f x ≠ 0 := by
   intro hz
   have hu := D.field_unit i x hx
   rw [hz] at hu
@@ -70,7 +69,7 @@ private theorem mfderiv_ne_zero_of_near_level (D : BaseMorseData B) (i : Fin (D.
 
 theorem exists_levelBicollar (D : BaseMorseData B) (i : Fin (D.m + 1)) {x₀ : B.Carrier}
     (hx₀ : D.f x₀ = D.level i) :
-    ∃ c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+    ∃ c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
         B.Carrier ∞,
       c.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
       range (fun t => c (t, 0)) = connectedComponentIn (D.f ⁻¹' {D.level i}) x₀ ∧
@@ -80,7 +79,7 @@ theorem exists_levelBicollar (D : BaseMorseData B) (i : Fin (D.m + 1)) {x₀ : B
   have hcompact : IsCompact (D.f ⁻¹' {D.level i}) :=
     (isClosed_singleton.preimage D.smooth.continuous).isCompact
   have hint : ∀ x, |D.f x - D.level i| ≤ 2 * D.κ →
-      (SurfaceModel.model B.kind).IsInteriorPoint x := by
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint x := by
     intro x hx
     apply D.isInteriorPoint_of_pos
     have hx1 := (abs_le.mp hx).1
@@ -95,6 +94,6 @@ theorem exists_levelBicollar (D : BaseMorseData B) (i : Fin (D.m + 1)) {x₀ : B
       linarith [D.κ_pos]))
     hx₀ D.field_smooth (fun x hx => D.field_unit i x hx)
 
-end BaseMorseData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseData

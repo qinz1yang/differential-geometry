@@ -12,23 +12,20 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 private theorem delta_ge_one {β₂ Δ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ) : 1 ≤ Δ := by
@@ -85,7 +82,7 @@ theorem eventually_circle_and_edge_value_clauses
       ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
         b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
         b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
-      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
       ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
         100 * Δ * Λ ≤ 1 / 1000000 →
         2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
@@ -94,7 +91,7 @@ theorem eventually_circle_and_edge_value_clauses
       ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → b < bd₀ → 3 * b ≤ σE →
       ∀ σs vs : ℝ, 0 < σs → σs ≤ 1 / 100 → 0 < vs → ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
-        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} →
         3 * ν ≤ β 3 → 2 * β 1 ≤ ηC → 2 * β 1 ≤ ηE → 22 * Δ * β 1 ^ 3 < 1 →
       ∀ ζ cap : ℝ, β 1 < ζ → ζ < 1 → 0 < cap →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN →
@@ -103,28 +100,28 @@ theorem eventually_circle_and_edge_value_clauses
       ∀ δ₀ : ℝ, 0 < δ₀ → δ₀ ≤ δStar →
       ∀ (W : ℕ → CompactCarrier.{0}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
-        (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)),
-        (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
-        (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
+        (B : ∀ n, Collapse.NearlyCuspidalBoundary (W n) (g n) K (Collapse.boundaryCounterexampleRatio δ₀ n)),
+        (∀ n, Collapse.boundaryVolumeCollapsed (W n) (g n) (Collapse.boundaryCounterexampleRatio δ₀ n)) →
+        (∀ n, curvatureDerivativesControlled (g n) K A (Collapse.boundaryCounterexampleRatio δ₀ n)) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → σC⁻¹ ≤ Lmax →
       σE⁻¹ ≤ Lmax → ∀ᶠ n in atTop,
-        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
-          (cuspTolerance (β 1) βd εN),
-        P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ n ≤ βd ^ 2 / 1000 ∧
+        ∃ P : Collapse.BoundaryCollarWithProductOrSeparation (W n) (g n) K A (Collapse.boundaryCounterexampleRatio δ₀ n)
+          (Collapse.cuspTolerance (β 1) βd εN),
+        P.cusp = B n ∧ Collapse.boundaryCounterexampleRatio δ₀ n ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
           ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ ρ ∧
           (∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf (g n) x y) ∧
-          (∀ p, firstVolumeScale (g n) p w / 2 < ρ p ∧
-            ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+          (∀ p, Comparison.Volume.firstVolumeScale (g n) p w / 2 < ρ p ∧
+            ρ p < 2 * Comparison.Volume.firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
           (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
             ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
           (∀ r : ℝ, 0 < r →
-            1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
+            1000 * Collapse.boundaryCounterexampleRatio δ₀ n ^ 2 <
               w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
             ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
               ρ ((P.cusp.collar i).toFun q) < r) ∧
           (∀ L γd : ℝ, 0 ≤ L → βd < γd → γd < 1 →
-            1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
+            1000 * Collapse.boundaryCounterexampleRatio δ₀ n ^ 2 <
               w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (βd ^ 3 / (2000 * (1 + L)) / 4) ^ 2 →
             ∀ (i : Fin P.cusp.count) (q₀ : CuspHalfSpace), 2 ≤ q₀.2.val 0 → q₀.2.val 0 ≤ 98 →
               5 ≤ P.height i ((P.cusp.collar i).toFun q₀) →
@@ -134,7 +131,7 @@ theorem eventually_circle_and_edge_value_clauses
               letI := (inducedMetricSpace (P.cusp.collar i).cusp.torusMetric).rescale
                 ((ρ ((P.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
                 (mul_pos (inv_pos.mpr (hρpos _)) (Real.exp_pos _));
-              ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((P.cusp.collar i).toFun q₀)
+              ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApproximation.KleinerLottApprox ((P.cusp.collar i).toFun q₀)
                   (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
                 (∀ x, (f.toFun x).fst = (P.height i x - P.height i ((P.cusp.collar i).toFun q₀)) /
                   ρ ((P.cusp.collar i).toFun q₀)) ∧
@@ -153,7 +150,7 @@ theorem eventually_circle_and_edge_value_clauses
                 2 * R * (R⁻¹ * Real.sqrt ((g n).inner ((P.cusp.collar i).toFun p) u u)) *
                   (R⁻¹ * Real.sqrt ((g n).inner ((P.cusp.collar i).toFun p) w w))) ∧
           (∀ H : ℝ, 0 < H →
-            1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
+            1000 * Collapse.boundaryCounterexampleRatio δ₀ n ^ 2 <
               w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (H⁻¹ / 4) ^ 2 →
           ∀ (i : Fin P.cusp.count) (pa p : CuspHalfSpace), pa.2.val 0 ≤ 96 → 19 ≤ p.2.val 0 →
             p.2.val 0 ≤ 91 →
@@ -172,11 +169,11 @@ theorem eventually_circle_and_edge_value_clauses
                 (P.height i (c x₀) - a) / ρ ((P.cusp.collar i).toFun pa)) / ℓ| ≤
               ρ ((P.cusp.collar i).toFun pa) * ℓ) ∧
           (∀ L H ϑ c₃ : ℝ, 0 < L → 0 < H → 0 < ϑ → 0 ≤ c₃ →
-            1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
+            1000 * Collapse.boundaryCounterexampleRatio δ₀ n ^ 2 <
               w / (2 * (1 + 2 * Λ⁻¹) ^ 3) *
-                min (1 / 2) (cuspPhysicalScale βd L H ϑ c₃ / 4) ^ 2 →
+                min (1 / 2) (Collapse.cuspPhysicalScale βd L H ϑ c₃ / 4) ^ 2 →
             (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
-              ρ ((P.cusp.collar i).toFun q) < cuspPhysicalScale βd L H ϑ c₃ ∧
+              ρ ((P.cusp.collar i).toFun q) < Collapse.cuspPhysicalScale βd L H ϑ c₃ ∧
               ρ ((P.cusp.collar i).toFun q) ≤ βd ^ 3 / (2000 * (1 + H)) ∧
               ρ ((P.cusp.collar i).toFun q) * H < 1 / 100 ∧
               2 * ρ ((P.cusp.collar i).toFun q) * (12 * L + 1000) < ϑ ^ 2 / 10 ^ 8 ∧
@@ -185,39 +182,39 @@ theorem eventually_circle_and_edge_value_clauses
               Λ * C ≤ 1 / 2 →
               (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
                 riemannianEDistOf (g n) p x < ENNReal.ofReal (C * ρ p)) →
-              ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
+              ρ p < 2 * Collapse.cuspPhysicalScale βd L H ϑ c₃ ∧
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
                 ∃ q ∈ cuspDomain, (P.cusp.collar b).toFun q = y ∧ 19 < q.2.val 0 ∧
                   q.2.val 0 < 91 ∧ 19 < P.height b y ∧ P.height b y < 91) ∧
-          (∀ p, 0 < distanceToBoundary (W n) (g n) p →
-            (n : ℝ) * (distanceToBoundary (W n) (g n) p).toReal /
-                ((distanceToBoundary (W n) (g n) p).toReal + 3) <
-              (distanceToBoundary (W n) (g n) p).toReal / ρ p) ∧
-          letI := Collapse.interiorCharted (W n)
-          haveI := interiorManifold (W n)
+          (∀ p, 0 < Collapse.distanceToBoundary (W n) (g n) p →
+            (n : ℝ) * (Collapse.distanceToBoundary (W n) (g n) p).toReal /
+                ((Collapse.distanceToBoundary (W n) (g n) p).toReal + 3) <
+              (Collapse.distanceToBoundary (W n) (g n) p).toReal / ρ p) ∧
+          letI := DifferentialGeometry.Geometry.Boundary.interiorCharted (W n)
+          haveI := DifferentialGeometry.Geometry.Boundary.interiorManifold (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),
           ∃ O : Set ((W n).pieceInterior ⊤), IsOpen O ∧
-            {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x} ⊆ O ∧
-            (∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) ∧
+            {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 4 ≤ Collapse.distanceToBoundary (W n) (g n) x} ⊆ O ∧
+            (∀ x ∈ O, ĝ.inner x = (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x) ∧
             (∀ (x : (W n).pieceInterior ⊤) (v : TangentSpace 𝓘(ℝ, E3) x),
-              (pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
+              (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric (W n) (g n) ⊤).inner x v v ≤ ĝ.inner x v v) ∧
             letI := inducedMetricSpace ĝ
             ∃ _ : CompleteSpace ((W n).pieceInterior ⊤),
-            ∃ F : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
+            ∃ F : Collapse.LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn ((W n).pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ)
                 (fun x => ρ x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-                T V vs ζ Λ' {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-                {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}
-                {x | ENNReal.ofReal 20 < distanceToBoundary (W n) (g n) x}
-                {x | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x},
+                T V vs ζ Λ' {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) x}
+                {x | ENNReal.ofReal 20 ≤ Collapse.distanceToBoundary (W n) (g n) x}
+                {x | ENNReal.ofReal 20 < Collapse.distanceToBoundary (W n) (g n) x}
+                {x | ENNReal.ofReal 35 ≤ Collapse.distanceToBoundary (W n) (g n) x},
               (∀ x : (W n).pieceInterior ⊤,
-                ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x →
-                scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
+                ENNReal.ofReal 5 < Collapse.distanceToBoundary (W n) (g n) x →
+                SplittingRankStrata.scaledSplittingRank.{0, 0} (fun y : (W n).pieceInterior ⊤ => ρ y)
                     (fun y => hρpos y) β x =
-                  @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
+                  @SplittingRankStrata.scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
                     x) ∧
               (∀ j : (W n).pieceInterior ⊤,
-                ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j →
+                ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) j →
                 Subtype.val '' Metric.ball j
                     (4 * (2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j) =
                   riemannianBallOf (g n) j.val
@@ -252,7 +249,7 @@ theorem eventually_circle_and_edge_value_clauses
               letI := F.instMetricC
               (∀ c (hc : c ∈ F.zero.centres),
                 ∀ y ∈ riemannianBallOf (g n) c.val (400 * (F.zero.zero c hc).radius),
-                SectionalBoundedBelowAt (g n) y
+                Comparison.SectionalBoundedBelowAt (g n) y
                   (-((1 / 60) ^ 2 * ((F.zero.zero c hc).radius)⁻¹ ^ 2))) ∧
               (∀ c (hc : c ∈ F.zero.centres),
                 Subtype.val '' Metric.ball c (400 * (F.zero.zero c hc).radius) =
@@ -315,7 +312,7 @@ theorem eventually_circle_and_edge_value_clauses
                   ∀ y : (W n).pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
                     |(P.height bb y - P.height bb j) / ρ j -
                       a * (F.edgeB.coordOfMem j hj y - F.edgeB.coordOfMem j hj j)| < θ := by
-  refine (circle_value hθ hν (by linarith only [hν1])).elim fun σC c1 => ?_
+  refine (Collapse.circle_value hθ hν (by linarith only [hν1])).elim fun σC c1 => ?_
   refine c1.2.2.elim fun ηC c2 => ?_
   refine (exists_boundaryCollar_and_zeroModelLocalChartFamily K hK A hA).elim fun δStar t0 => ?_
   refine t0.2.elim fun a₂ t2 => ?_
@@ -327,7 +324,7 @@ theorem eventually_circle_and_edge_value_clauses
   refine ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ => ?_⟩
   have hΔ1 : 1 ≤ Δ := delta_ge_one hβ₂ hβ₂small hΔ
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
-  refine (exists_sign_raw_alignment hθ hν hν1 hΔ1).elim fun σE e1 => ?_
+  refine (Collapse.exists_sign_raw_alignment hθ hν hν1 hΔ1).elim fun σE e1 => ?_
   refine e1.2.2.elim fun ηE e2 => ?_
   refine (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 => ?_
   refine t6.2.elim fun bc₀ t7 => ?_
@@ -358,22 +355,22 @@ theorem eventually_circle_and_edge_value_clauses
   have hΛ10 : 10 * Λ ≤ 1 / 2 := hΛbounds.1
   have hΛ20 : 20 * Δ * Λ ≤ 1 / 2 := hΛbounds.2
   have hβ31 : β 3 < 1 :=
-    lt_of_le_of_lt hβ3 (threeSplittingExclusionThreshold_lt.{0, 0}.trans (by norm_num))
+    lt_of_le_of_lt hβ3 (Collapse.threeSplittingExclusionThreshold_lt.{0, 0}.trans (by norm_num))
   have hβ₂3 : 3 * β 2 ≤ σC := by rw [hβ2]; exact hβ₂σ
   have hscale := scale_value_bounds hΔ1 hb l1 l4 i2 i3 i5
   have hbΔ : b * (2 * (20 * Δ + 1)) ≤ 1 := hscale.1
   have hb6 : b < 1 / 1000000 := hscale.2.1
   have hs6 : s < 1 / 1000000 := hscale.2.2
-  have hεB := cuspTolerance_le_beta (β 1) βd εN
+  have hεB := Collapse.cuspTolerance_le_beta (β 1) βd εN
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   have hev := (t17.2.2 Lmax hLmax).and ((hnR.eventually_ge_atTop (32 * ηC⁻¹)).and
     ((hnR.eventually_ge_atTop (32 * ηE⁻¹)).and ((hnR.eventually_ge_atTop 1).and
     (hnR.eventually_ge_atTop (1 / (16 * (β 1 ^ 2 / 1000)))))))
   refine hev.mono fun n hn => ?_
   have hn1 : 1 ≤ n := tail_index_ge_one hn.2.2.2.1
-  have hw : boundaryCounterexampleRatio δ₀ n ≤ β 1 ^ 2 / 1000 :=
-    boundaryCounterexampleRatio_le_of δ₀ hβsq hn1
-      (one_le_sixteen_mul_of_ge hβsq hn.2.2.2.2)
+  have hw : Collapse.boundaryCounterexampleRatio δ₀ n ≤ β 1 ^ 2 / 1000 :=
+    Collapse.boundaryCounterexampleRatio_le_of δ₀ hβsq hn1
+      (Collapse.one_le_sixteen_mul_of_ge hβsq hn.2.2.2.2)
   refine Exists.elim hn.1 fun P v1 => ?_
   refine Exists.elim v1.2.2 fun ρ v2 => ?_
   refine Exists.elim v2 fun hρpos v3 => ?_
@@ -385,8 +382,8 @@ theorem eventually_circle_and_edge_value_clauses
   let instM_BCG4 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace ĝ
   have heq := fun x hx => v6.2.2.1 x (v6.2.1 hx)
   have hU₁ : ∀ x ∈ {x : (W n).pieceInterior ⊤ |
-      ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
-      ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x := fun _ hx =>
+      ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) x},
+      ENNReal.ofReal 5 < Collapse.distanceToBoundary (W n) (g n) x := fun _ hx =>
     lt_trans interior_value_threshold hx
   refine ⟨P, v1.1, v1.2.1, ρ, hρpos, v3.1, v3.2.1, v3.2.2.1, v3.2.2.2.1, v3.2.2.2.2.1,
     v3.2.2.2.2.2.1, v3.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.2.1,
@@ -394,14 +391,14 @@ theorem eventually_circle_and_edge_value_clauses
     v8.2.1, v8.2.2.1, v8.2.2.2.1, v8.2.2.2.2.1, v8.2.2.2.2.2.1, v8.2.2.2.2.2.2, ?_, ?_⟩
   · exact fun j hj bb hmeet => c2.2.2 (W n) (g n) P.toBoundaryCollar ρ hρpos ĝ hK1 hΛ.le
       v3.2.1 v3.2.2.2.1 heq v3.2.2.2.2.2.2.2.2.2.1 hn.2.1 hβ1 hβηC hw hεB hΛ10 hνβ hβ31 hβ₂3 hσCL
-      hγθ hcN {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-      {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x} hU₁ F.toLocalChartFamilyWithZeroModelsOn j hj bb hmeet
+      hγθ hcN {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) x}
+      {x | ENNReal.ofReal 20 ≤ Collapse.distanceToBoundary (W n) (g n) x} hU₁ F.toLocalChartFamilyWithZeroModelsOn j hj bb hmeet
   · exact fun j hj bb hmeet => e2.2.2 (W n) (g n) P.toBoundaryCollar ρ hρpos ĝ hK1 hΛ.le
       v3.2.1 v3.2.2.2.1 heq v3.2.2.2.2.2.2.2.2.2.1 hn.2.2.1 hβ1 hβηE hw hεB hΛ20 hβΔ hσEL l6 hbΔ
-      hb6 hs6 hμθ hcN {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
-      {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}
-      {x | ENNReal.ofReal 20 < distanceToBoundary (W n) (g n) x}
-      {x | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x} hU₁ F.toLocalChartFamilyWithZeroModelsOn F.edgeB
+      hb6 hs6 hμθ hcN {x | ENNReal.ofReal 10 < Collapse.distanceToBoundary (W n) (g n) x}
+      {x | ENNReal.ofReal 20 ≤ Collapse.distanceToBoundary (W n) (g n) x}
+      {x | ENNReal.ofReal 20 < Collapse.distanceToBoundary (W n) (g n) x}
+      {x | ENNReal.ofReal 35 ≤ Collapse.distanceToBoundary (W n) (g n) x} hU₁ F.toLocalChartFamilyWithZeroModelsOn F.edgeB
       (F.edgeB_centres_subset hΔ0) j hj bb hmeet
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport

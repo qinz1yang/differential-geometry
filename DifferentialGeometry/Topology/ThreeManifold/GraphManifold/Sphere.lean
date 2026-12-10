@@ -205,15 +205,15 @@ abbrev cliffordComponents : cliffordCutCarrier.{u}.Components where
 
 def cliffordPieceTrivialization : (i : Fin 2) →
     (cliffordPieces.{u} i) ≃ₘ⟮cliffordCutCarrier.{u}.model,
-      (SurfaceModel.model unitDiscSurface.{u}.kind).prod (𝓡 1)⟯ unitDiscSurface.{u}.Carrier × Circle
+      (Geometrization.GraphPresentation.SurfaceModel.model unitDiscSurface.{u}.kind).prod (𝓡 1)⟯ unitDiscSurface.{u}.Carrier × Circle
   | ⟨0, _⟩ => (sumInlRangeDiffeomorph (I := 𝓡∂ 3)).trans solidTorusDiscCircle
   | ⟨1, _⟩ => (sumInrRangeDiffeomorph (I := 𝓡∂ 3)).trans solidTorusDiscCircle
 
 def cliffordFibration (i : Fin cliffordComponents.{u}.count) :
-    CircleFibration cliffordCutCarrier.{u} (cliffordComponents.{u}.piece i) :=
-  CircleFibration.ofProductDiffeomorph unitDiscSurface (cliffordPieceTrivialization i)
+    Geometrization.GraphPresentation.CircleFibration cliffordCutCarrier.{u} (cliffordComponents.{u}.piece i) :=
+  Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph unitDiscSurface (cliffordPieceTrivialization i)
 
-abbrev cliffordPairing : TorusPairing cliffordCutCarrier.{u} where
+abbrev cliffordPairing : Geometrization.GraphPresentation.TorusPairing cliffordCutCarrier.{u} where
   count := 1
   gluing := cliffordGluing
   leftParam _ := cliffordLeftParam
@@ -355,22 +355,22 @@ theorem cliffordReconstruction_quotientMap (x : CliffordCut.{u}) :
     cliffordReconstruction (cliffordPairing.{u}.quotientMap x) = cliffordFold x := rfl
 
 def standardThreeSphereLiftRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}) where
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier standardThreeSphereLift.{u}) where
   cutCarrier := cliffordCutCarrier
   components := cliffordComponents
   fibration := cliffordFibration
   pairing := cliffordPairing
   externalCount := 0
-  external := BoundaryTori.empty _
-  cutExternal := BoundaryTori.empty _
+  external := Geometrization.GraphPresentation.BoundaryTori.empty _
+  cutExternal := Geometrization.GraphPresentation.BoundaryTori.empty _
   external_exhausted := by
-    rw [BoundaryTori.empty_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact ModelWithCorners.Boundaryless.boundary_eq_empty
   cut_boundary_exhausted := by
-    rw [BoundaryTori.empty_image, union_empty, cliffordPairing_blocks]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image, union_empty, cliffordPairing_blocks]
     exact cliffordCut_boundary
   external_disjoint := by
-    rw [BoundaryTori.empty_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact disjoint_empty _
   reconstruction := cliffordReconstruction
   quotient_smooth := contMDiff_cliffordFold

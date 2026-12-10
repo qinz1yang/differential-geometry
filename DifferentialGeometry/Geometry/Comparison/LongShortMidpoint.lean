@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem cosh_sum_le_of_adjacent_germs
     {X : Type*} [MetricSpace X] {κ T L h : ℝ} (hκ : 0 < κ) (hL : 0 < L) (hh : 0 < h)
@@ -151,7 +151,7 @@ theorem cosh_midpoint_le_of_endpoint_comparison
     cosh_sum_le_of_adjacent_germs hκ hL hh hcmp hsum hbend hβrad hβmin
       hmrad hpmin hprad hmmin hopp hlocal
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -159,7 +159,7 @@ set_option autoImplicit false
 
 open Set Metric Real Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_cosh_midpoint_of_intrinsic_8_buffer
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -246,6 +246,6 @@ theorem exists_cosh_midpoint_of_intrinsic_8_buffer
     IccExtend_of_mem hA σ t'.property]
   exact hmid
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end

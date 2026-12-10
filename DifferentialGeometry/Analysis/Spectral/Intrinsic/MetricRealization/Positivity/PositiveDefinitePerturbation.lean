@@ -29,18 +29,16 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 section
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -59,15 +57,15 @@ theorem perturbedInner_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun b : M => TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ)
-        x (perturbedInner g h x)) := by
+        x (DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner g h x)) := by
   classical
   apply contMDiff_continuousLinearMap_section_of_apply
     (V₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
-    (φ := fun x : M => perturbedInner g h x)
+    (φ := fun x : M => DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner g h x)
   intro Y
   apply contMDiff_continuousLinearMap_section_of_apply
     (V₂ := fun _ : M => ℝ)
-    (φ := fun x : M => perturbedInner g h x (Y x))
+    (φ := fun x : M => DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner g h x (Y x))
   intro W
   have hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E (E := TangentSpace I) x (Y x)) := Y.contMDiff
@@ -110,18 +108,18 @@ theorem perturbedInner_contMDiff
     rw [contMDiffAt_totalSpace_iff] at h_at
     exact h_at.2
   have h_sum_scalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => perturbedInner g h x (Y x) (W x)) := by
-    have h_eq : (fun x : M => perturbedInner g h x (Y x) (W x))
+      (fun x : M => DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner g h x (Y x) (W x)) := by
+    have h_eq : (fun x : M => DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner g h x (Y x) (W x))
         = fun x : M => g.inner x (Y x) (W x) + h x (Y x) (W x) := by
-      funext x; rw [perturbedInner_apply]
+      funext x; rw [DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner_apply]
     rw [h_eq]; exact hg_scalar.add hh_scalar
   intro x
   rw [contMDiffAt_section_iff]
   refine (h_sum_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
-  change perturbedInner g h y (Y y) (W y) =
+  change DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner g h y (Y y) (W y) =
     (trivializationAt ℝ (Bundle.Trivial M ℝ) x
-      ⟨y, perturbedInner g h y (Y y) (W y)⟩).2
+      ⟨y, DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner g h y (Y y) (W y)⟩).2
   rfl
 
 noncomputable def perturbedMetric
@@ -134,12 +132,12 @@ noncomputable def perturbedMetric
         (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun b : M => TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ)
         b (h b)))
-    {δ : ℝ} (hδ_lt : δ < 1) (hδ : metricCauchySchwarzBound g h δ) :
+    {δ : ℝ} (hδ_lt : δ < 1) (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound g h δ) :
     SmoothRiemannianMetric I M where
-  inner x := perturbedInner g h x
-  symm x v w := perturbedInner_symm (I := I) (M := M) g h hsymm x v w
-  pos x v hv := perturbedInner_pos_of_metricCauchySchwarzBound (I := I) (M := M) g h hδ_lt hδ x v hv
-  isVonNBounded x := perturbedInner_isVonNBounded (I := I) (M := M) g h hδ_lt hδ x
+  inner x := DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner g h x
+  symm x v w := DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner_symm (I := I) (M := M) g h hsymm x v w
+  pos x v hv := DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner_pos_of_metricCauchySchwarzBound (I := I) (M := M) g h hδ_lt hδ x v hv
+  isVonNBounded x := DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner_isVonNBounded (I := I) (M := M) g h hδ_lt hδ x
   contMDiff := perturbedInner_contMDiff (I := I) (M := M) g h hsmooth
 
 @[simp] lemma perturbedMetric_inner
@@ -151,8 +149,8 @@ noncomputable def perturbedMetric
         (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun b : M => TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ)
         b (h b)))
-    {δ : ℝ} (hδ_lt : δ < 1) (hδ : metricCauchySchwarzBound g h δ) (x : M) :
-    (perturbedMetric g h hsymm hsmooth hδ_lt hδ).inner x = perturbedInner g h x :=
+    {δ : ℝ} (hδ_lt : δ < 1) (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound g h δ) (x : M) :
+    (perturbedMetric g h hsymm hsmooth hδ_lt hδ).inner x = DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner g h x :=
   rfl
 
 theorem exists_posDef_perturbation_radius
@@ -165,7 +163,7 @@ theorem exists_posDef_perturbation_radius
             (E →L[ℝ] E →L[ℝ] ℝ)
             (E := fun b : M => TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ)
             b (h b))) →
-        ∀ δ' : ℝ, δ' < δ → metricCauchySchwarzBound g h δ' →
+        ∀ δ' : ℝ, δ' < δ → DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound g h δ' →
           ∃ g' : SmoothRiemannianMetric I M,
             ∀ (x : M) (v w : TangentSpace I x),
               g'.inner x v w = g.inner x v w + h x v w := by
@@ -173,11 +171,11 @@ theorem exists_posDef_perturbation_radius
   intro h hsymm hsmooth δ' hδ'_lt hδ'
   refine ⟨perturbedMetric g h hsymm hsmooth hδ'_lt hδ', ?_⟩
   intro x v w
-  rw [perturbedMetric_inner, perturbedInner_apply]
+  rw [perturbedMetric_inner, DifferentialGeometry.Geometry.Metric.Perturbation.perturbedInner_apply]
 
-end MetricRealization
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity
 
 end

@@ -24,14 +24,14 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-structure FiniteAncestorChain (H : ObservedHistory.{u})
+structure FiniteAncestorChain (H : EventData.ObservedHistory.{u})
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) where
   component : (j : Fin (H.eventCount + 1)) → ConnectedComponents (H.stage j).Carrier
   terminal_eq : component (Fin.last H.eventCount) = terminal
   parent_eq : ∀ j : Fin H.eventCount,
     component j.castSucc = (H.event j).transition.childParent (component j.succ)
 
-@[ext] theorem FiniteAncestorChain.ext {H : ObservedHistory.{u}}
+@[ext] theorem FiniteAncestorChain.ext {H : EventData.ObservedHistory.{u}}
     {terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier}
     (A B : FiniteAncestorChain H terminal) (h : A.component = B.component) : A = B := by
   cases A
@@ -39,19 +39,19 @@ structure FiniteAncestorChain (H : ObservedHistory.{u})
   cases h
   rfl
 
-def ancestorComponent (H : ObservedHistory.{u})
+def ancestorComponent (H : EventData.ObservedHistory.{u})
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) :
     (j : Fin (H.eventCount + 1)) → ConnectedComponents (H.stage j).Carrier :=
   Fin.reverseInduction terminal (fun j c => (H.event j).transition.childParent c)
 
-def finiteAncestorChain (H : ObservedHistory.{u})
+def finiteAncestorChain (H : EventData.ObservedHistory.{u})
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) :
     FiniteAncestorChain H terminal where
   component := ancestorComponent H terminal
   terminal_eq := by simp [ancestorComponent]
   parent_eq j := by simp [ancestorComponent]
 
-theorem exists_unique_finiteAncestorChain (H : ObservedHistory.{u})
+theorem exists_unique_finiteAncestorChain (H : EventData.ObservedHistory.{u})
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) :
     Nonempty (Unique (FiniteAncestorChain H terminal)) := by
   obtain ⟨c, hc, huniq⟩ := DifferentialGeometry.Topology.exists_unique_finite_reverse_chain

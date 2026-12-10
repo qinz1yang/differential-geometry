@@ -9,11 +9,11 @@ set_option autoImplicit false
 
 open Set Filter
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Cancellation.Crossing
 
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 open DifferentialGeometry
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 
 noncomputable section
@@ -21,7 +21,7 @@ noncomputable section
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
 
-namespace CrossField
+
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   {f : M → ℝ} {a' b' : ℝ} {p q : M}
@@ -80,15 +80,15 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     obtain ⟨hT, hΨ⟩ := c.qExtendedChart_p_ray ht0 ht'
     have hray : c.pRayAt s = recombine c.dp.hk 0 (t • c.e₁) := rfl
     have hmn : morseNorm n (c.pRayAt s) ^ 2 = t ^ 2 := by
-      rw [hray, DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine, norm_smul, hunit.1]
+      rw [hray, DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine, norm_smul, hunit.1]
       simp [Real.norm_eq_abs, abs_of_pos ht0]
-    have hmn0 := ModelField.morseNorm_nonneg (c.pRayAt s)
+    have hmn0 := Strip.Foundations.morseNorm_nonneg (c.pRayAt s)
     have hrm0 := c.D.rm_pos p hpq
     have hU : 0 < c.sqSum - t ^ 2 := by rw [hsq, ht2]; linarith
     have hqa : c.qArc (c.qExtendedChart (c.dp.χ (c.pRayAt s))) = Real.sqrt (c.sqSum - t ^ 2) := by
       rw [hray, hΨ]
       unfold TransverseCancellingPair.qArc
-      rw [Morse.CellAttachment.negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq,
+      rw [Attachment.ModelCell.negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq,
         hunit.2.1]
       ring
     refine ⟨?_, ?_, hray ▸ hT, ?_, ?_⟩
@@ -115,12 +115,12 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
       refine (c.dq.χ.isOpen_image_iff_of_subset_source fun y hy => ?_).2 ?_
       · exact c.dq.hsrc y (hy.1.le.trans ((hρq.le).trans (c.D.hrm q _).2))
       · exact (isOpen_morseNorm_lt _).inter
-          (isOpen_compl_singleton.preimage (ModelField.negPartL c.dq.hk).continuous)
+          (isOpen_compl_singleton.preimage (Strip.Foundations.negPartL c.dq.hk).continuous)
     exact h1.inter (h2.inter (h3.preimage (c.D.continuous_π c.hf.smooth c.cq)))
   have hΨc : ContinuousOn c.qExtendedChart c.qTube :=
     (c.contMDiffOn_qExtendedChart.2.mono subset_union_right).continuousOn
   have hqArcc : Continuous c.qArc :=
-    (ModelField.negPartL c.dq.hk).continuous.inner continuous_const
+    (Strip.Foundations.negPartL c.dq.hk).continuous.inner continuous_const
   set S : Set M := c.qTube ∩ c.qExtendedChart ⁻¹' {z | 0 < c.qArc z ∧ c.qArc z ^ 2 < c.sqSum} with hS
   have hSo : IsOpen S :=
     hΨc.isOpen_inter_preimage hqTo
@@ -156,22 +156,22 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     ring
   have hy₀W : c.y₀ ∈ W := hy₀ ▸ hsegW c.fb hfbmem
   have hbC : ContDiffOn ℝ ∞ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) W :=
-    (ModelField.posPartL c.dq.hk).contDiff.comp_contDiffOn hWC
+    (Strip.Foundations.posPartL c.dq.hk).contDiff.comp_contDiffOn hWC
   have hdb : ContinuousAt (fun y => fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) y)
       c.y₀ :=
     (hbC.continuousOn_fderiv_of_isOpen hWo (by simp)).continuousAt (hWo.mem_nhds hy₀W)
   have hdN : ContinuousAt (fun y => fderiv ℝ (morseNormalForm c.dp.hk (f p)) y) c.y₀ :=
-    ((ModelField.contDiff_nf c.dp.hk (f p)).continuous_fderiv (by simp)).continuousAt
+    ((Strip.Foundations.contDiff_nf c.dp.hk (f p)).continuous_fderiv (by simp)).continuousAt
   let Lm : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ]
       ℝ × EuclideanSpace ℝ (Fin c.dp.k) × EuclideanSpace ℝ (Fin (n - c.dq.k))) :=
     fun y => ContinuousLinearMap.prodₗᵢ ℝ
       ((fderiv ℝ (morseNormalForm c.dp.hk (f p)) y),
         ContinuousLinearMap.prodₗᵢ ℝ
-          (ModelField.negPartL c.dp.hk,
+          (Strip.Foundations.negPartL c.dp.hk,
             fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) y))
   have hLm_eq : ∀ y : Fin n → ℝ, Lm y =
       (fderiv ℝ (morseNormalForm c.dp.hk (f p)) y).prod
-        ((ModelField.negPartL c.dp.hk).prod
+        ((Strip.Foundations.negPartL c.dp.hk).prod
           (fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) y)) := by
     intro y
     rfl
@@ -186,8 +186,8 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     hLc.eventually_mem (ContinuousLinearMap.isOpen_injective.mem_nhds hL₀)
   obtain ⟨δ, hδ, hδinj⟩ := Metric.eventually_nhds_iff.1 hev
   have hpc : Continuous c.pRayAt := by
-    have : c.pRayAt = fun s => ModelField.recombineL c.dp.hk (0, Real.sqrt (2 * (s - f p)) • c.e₁) := by
-      funext s; rw [ModelField.recombineL_apply]; rfl
+    have : c.pRayAt = fun s => Strip.Foundations.recombineL c.dp.hk (0, Real.sqrt (2 * (s - f p)) • c.e₁) := by
+      funext s; rw [Strip.Foundations.recombineL_apply]; rfl
     rw [this]; fun_prop
   obtain ⟨β₁, hβ₁, hβ₁δ⟩ := Metric.continuousAt_iff.1 (hpc.continuousAt (x := c.fb)) δ hδ
   refine ⟨min c.βmax (β₁ / 4), lt_min hβpos (by linarith only [hβ₁]), min_le_left _ _, W, hWo, ?_, ?_,
@@ -216,7 +216,7 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     have hinj : Function.Injective (Lm (c.pRayAt s)) := hδinj (hy₀ ▸ hβ₁δ hds)
     apply hinj
     rw [map_zero, hLm_eq]
-    simp only [ContinuousLinearMap.prod_apply, ModelField.negPartL_apply, h1, h2, h3]
+    simp only [ContinuousLinearMap.prod_apply, Strip.Foundations.negPartL_apply, h1, h2, h3]
     rfl
 
 theorem band_quad_le : ∃ η₀ β₀ r₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ β₀ ≤ c.βmax ∧ 0 < r₀ ∧
@@ -247,47 +247,47 @@ theorem band_quad_le : ∃ η₀ β₀ r₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ �
     obtain ⟨-, hΨ⟩ := c.qExtendedChart_p_ray htp ht'
     have hR : c.pRayAt s = recombine c.dp.hk 0 (t • c.e₁) := rfl
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
-    · rw [hR, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-        Morse.CellAttachment.posPart_recombine, Morse.CellAttachment.negPart_recombine, norm_smul, he₁,
+    · rw [hR, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split,
+        Attachment.ModelCell.posPart_recombine, Attachment.ModelCell.negPart_recombine, norm_smul, he₁,
         Real.norm_eq_abs, abs_of_pos htp]
       simp only [norm_zero]
       rw [mul_one, ht2]
       ring
-    · rw [hR, Morse.CellAttachment.negPart_recombine]
-    · rw [hR, hΨ, Morse.CellAttachment.posPart_recombine]
+    · rw [hR, Attachment.ModelCell.negPart_recombine]
+    · rw [hR, hΨ, Attachment.ModelCell.posPart_recombine]
     · rw [hR, hΨ]
       unfold TransverseCancellingPair.qPerp TransverseCancellingPair.qArc
-      rw [Morse.CellAttachment.negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, hu₀]
+      rw [Attachment.ModelCell.negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, hu₀]
       simp
     · rw [hR]
       unfold TransverseCancellingPair.pPerp TransverseCancellingPair.pArc
-      rw [Morse.CellAttachment.posPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, he₁]
+      rw [Attachment.ModelCell.posPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, he₁]
       simp
   have h2le : ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by decide
   have hσc : ContinuousOn c.pRayAt (Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀)) := by
-    have : c.pRayAt = fun s => ModelField.recombineL c.dp.hk
+    have : c.pRayAt = fun s => Strip.Foundations.recombineL c.dp.hk
         ((0 : EuclideanSpace ℝ (Fin c.dp.k)), Real.sqrt (2 * (s - f p)) • c.e₁) := by
       funext s
-      rw [ModelField.recombineL_apply]
+      rw [Strip.Foundations.recombineL_apply]
       rfl
     rw [this]
-    exact ((ModelField.recombineL c.dp.hk).continuous.comp (continuous_const.prodMk
+    exact ((Strip.Foundations.recombineL c.dp.hk).continuous.comp (continuous_const.prodMk
       ((Real.continuous_sqrt.comp (continuous_const.mul (continuous_id.sub continuous_const))).smul
         continuous_const))).continuousOn
   have hN : ContDiffOn ℝ 2 (morseNormalForm c.dp.hk (f p)) W :=
-    ((ModelField.contDiff_nf c.dp.hk (f p)).of_le h2le).contDiffOn
+    ((Strip.Foundations.contDiff_nf c.dp.hk (f p)).of_le h2le).contDiffOn
   have ha : ContDiffOn ℝ 2 (negPart c.dp.hk) W :=
-    (ModelField.negPartL c.dp.hk).contDiff.contDiffOn
+    (Strip.Foundations.negPartL c.dp.hk).contDiff.contDiffOn
   have hT : ContDiffOn ℝ 2 (fun y => c.qExtendedChart (c.dp.χ y)) W := hsm.of_le h2le
   have hb : ContDiffOn ℝ 2 (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) W :=
-    (ModelField.posPartL c.dq.hk).contDiff.comp_contDiffOn hT
+    (Strip.Foundations.posPartL c.dq.hk).contDiff.comp_contDiffOn hT
   have hpP : ContDiffOn ℝ 2 c.pPerp W := by
-    have h1 : ContDiff ℝ 2 (posPart c.dp.hk) := (ModelField.posPartL c.dp.hk).contDiff
+    have h1 : ContDiff ℝ 2 (posPart c.dp.hk) := (Strip.Foundations.posPartL c.dp.hk).contDiff
     have : ContDiff ℝ 2 (fun y => posPart c.dp.hk y - ⟪posPart c.dp.hk y, c.e₁⟫ • c.e₁) :=
       h1.sub ((h1.inner ℝ contDiff_const).smul contDiff_const)
     exact this.contDiffOn
   have hqP : ContDiffOn ℝ 2 (fun y => c.qPerp (c.qExtendedChart (c.dp.χ y))) W := by
-    have h1 : ContDiff ℝ 2 (negPart c.dq.hk) := (ModelField.negPartL c.dq.hk).contDiff
+    have h1 : ContDiff ℝ 2 (negPart c.dq.hk) := (Strip.Foundations.negPartL c.dq.hk).contDiff
     have : ContDiff ℝ 2 (fun y => negPart c.dq.hk y - ⟪negPart c.dq.hk y, c.u₀⟫ • c.u₀) :=
       h1.sub ((h1.inner ℝ contDiff_const).smul contDiff_const)
     exact this.comp_contDiffOn hT
@@ -296,8 +296,8 @@ theorem band_quad_le : ∃ η₀ β₀ r₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ �
       fderiv ℝ (negPart c.dp.hk) (c.pRayAt s) w = 0 →
       fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) (c.pRayAt s) w = 0 → w = 0 := by
     intro s hs w h1 h2 h3
-    have hfd : fderiv ℝ (negPart c.dp.hk) (c.pRayAt s) = ModelField.negPartL c.dp.hk :=
-      (ModelField.negPartL c.dp.hk).fderiv
+    have hfd : fderiv ℝ (negPart c.dp.hk) (c.pRayAt s) = Strip.Foundations.negPartL c.dp.hk :=
+      (Strip.Foundations.negPartL c.dp.hk).fderiv
     rw [hfd] at h2
     exact hinj s hs w h1 h2 h3
   obtain ⟨r, C, hr, hC, hbd⟩ := exists_transverse_bound hWo hσc hσW hN ha hb
@@ -417,34 +417,34 @@ theorem band_common_ascent :
     have h2 := c.dp.hkidx
     have h3 := c.hidx
     omega
-  let pArcL : (Fin n → ℝ) →L[ℝ] ℝ := (innerSL ℝ c.e₁).comp (ModelField.posPartL c.dp.hk)
+  let pArcL : (Fin n → ℝ) →L[ℝ] ℝ := (innerSL ℝ c.e₁).comp (Strip.Foundations.posPartL c.dp.hk)
   have hpArcL : ∀ y, c.pArc y = pArcL y := fun y => by
     simp only [pArcL, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
-      ModelField.posPartL_apply, TransverseCancellingPair.pArc]
+      Strip.Foundations.posPartL_apply, TransverseCancellingPair.pArc]
     exact real_inner_comm _ _
   let pPerpL : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin (n - c.dp.k)) :=
-    ModelField.posPartL c.dp.hk - pArcL.smulRight c.e₁
+    Strip.Foundations.posPartL c.dp.hk - pArcL.smulRight c.e₁
   have hpPerpL : ∀ y, c.pPerp y = pPerpL y := fun y => by
     simp only [pPerpL, sub_apply, ContinuousLinearMap.smulRight_apply,
-      ModelField.posPartL_apply, TransverseCancellingPair.pPerp, ← hpArcL]
-  let qArcL : (Fin n → ℝ) →L[ℝ] ℝ := (innerSL ℝ c.u₀).comp (ModelField.negPartL c.dq.hk)
+      Strip.Foundations.posPartL_apply, TransverseCancellingPair.pPerp, ← hpArcL]
+  let qArcL : (Fin n → ℝ) →L[ℝ] ℝ := (innerSL ℝ c.u₀).comp (Strip.Foundations.negPartL c.dq.hk)
   have hqArcL : ∀ y, c.qArc y = qArcL y := fun y => by
     simp only [qArcL, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
-      ModelField.negPartL_apply, TransverseCancellingPair.qArc]
+      Strip.Foundations.negPartL_apply, TransverseCancellingPair.qArc]
     exact real_inner_comm _ _
   let qPerpL : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin c.dq.k) :=
-    ModelField.negPartL c.dq.hk - qArcL.smulRight c.u₀
+    Strip.Foundations.negPartL c.dq.hk - qArcL.smulRight c.u₀
   have hqPerpL : ∀ y, c.qPerp y = qPerpL y := fun y => by
     simp only [qPerpL, sub_apply, ContinuousLinearMap.smulRight_apply,
-      ModelField.negPartL_apply, TransverseCancellingPair.qPerp, ← hqArcL]
+      Strip.Foundations.negPartL_apply, TransverseCancellingPair.qPerp, ← hqArcL]
   have hpArcF : c.pArc = ⇑pArcL := funext hpArcL
   have hpPerpF : c.pPerp = ⇑pPerpL := funext hpPerpL
   have hqArcF : c.qArc = ⇑qArcL := funext hqArcL
   have hqPerpF : c.qPerp = ⇑qPerpL := funext hqPerpL
-  have hnegF : ∀ y, fderiv ℝ (negPart c.dp.hk) y = ModelField.negPartL c.dp.hk := fun y =>
-    (ModelField.negPartL c.dp.hk).fderiv
+  have hnegF : ∀ y, fderiv ℝ (negPart c.dp.hk) y = Strip.Foundations.negPartL c.dp.hk := fun y =>
+    (Strip.Foundations.negPartL c.dp.hk).fderiv
   have hrec0 : ∀ {k : ℕ} (hk : k ≤ n), recombine hk 0 0 = 0 := fun hk => by
-    rw [← ModelField.recombineL_apply, Prod.mk_zero_zero, map_zero]
+    rw [← Strip.Foundations.recombineL_apply, Prod.mk_zero_zero, map_zero]
   have hWnf : ∀ y ∈ W, morseNormalForm c.dp.hk (f p) y =
       morseNormalForm c.dq.hk (f q) (c.qExtendedChart (c.dp.χ y)) := by
     intro y hy
@@ -490,10 +490,10 @@ theorem band_common_ascent :
       Filter.eventuallyEq_of_mem (hWo.mem_nhds hy) hWnf
     rw [hev.fderiv_eq]
     have hd : HasFDerivAt (fun z => morseNormalForm c.dq.hk (f q) (c.qExtendedChart (c.dp.χ z)))
-        ((ModelField.nfDeriv c.dq.hk (c.qExtendedChart (c.dp.χ y))).comp
+        ((Strip.Foundations.nfDeriv c.dq.hk (c.qExtendedChart (c.dp.χ y))).comp
           (fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) y)) y :=
       by
-        have h := (ModelField.hasFDerivAt_nf c.dq.hk (f q) (c.qExtendedChart (c.dp.χ y))).comp y
+        have h := (Strip.Foundations.hasFDerivAt_nf c.dq.hk (f q) (c.qExtendedChart (c.dp.χ y))).comp y
           (hTd y hy).hasFDerivAt
         exact h
     rw [hd.fderiv]
@@ -502,8 +502,8 @@ theorem band_common_ascent :
       posPart c.dq.hk (fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) y w) := by
     intro y hy w
     have hd : HasFDerivAt (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y)))
-        ((ModelField.posPartL c.dq.hk).comp (fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) y)) y :=
-      (ModelField.posPartL c.dq.hk).hasFDerivAt.comp y (hTd y hy).hasFDerivAt
+        ((Strip.Foundations.posPartL c.dq.hk).comp (fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) y)) y :=
+      (Strip.Foundations.posPartL c.dq.hk).hasFDerivAt.comp y (hTd y hy).hasFDerivAt
     rw [hd.fderiv]
     rfl
   have hhd : ∀ y ∈ W, ∀ w, fderiv ℝ (fun y => c.qPerp (c.qExtendedChart (c.dp.χ y))) y w =
@@ -532,9 +532,9 @@ theorem band_common_ascent :
     · rw [h2, abs_le]; constructor <;> linarith
     · rw [h2, hsq]; linarith
   have hσneg : ∀ s, negPart c.dp.hk (c.pRayAt s) = 0 := fun s =>
-    Morse.CellAttachment.negPart_recombine c.dp.hk _ _
+    Attachment.ModelCell.negPart_recombine c.dp.hk _ _
   have hσpos : ∀ s, posPart c.dp.hk (c.pRayAt s) = Real.sqrt (2 * (s - f p)) • c.e₁ := fun s =>
-    Morse.CellAttachment.posPart_recombine c.dp.hk _ _
+    Attachment.ModelCell.posPart_recombine c.dp.hk _ _
   have hTσ : ∀ s ∈ Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀),
       c.qExtendedChart (c.dp.χ (c.pRayAt s)) =
         recombine c.dq.hk (Real.sqrt (c.sqSum - Real.sqrt (2 * (s - f p)) ^ 2) • c.u₀) 0 :=
@@ -543,7 +543,7 @@ theorem band_common_ascent :
       fderiv ℝ (morseNormalForm c.dp.hk (f p)) (c.pRayAt s) w =
         Real.sqrt (2 * (s - f p)) * pArcL w := by
     intro s hs w
-    rw [ModelField.fderiv_nf_apply, hσpos, hσneg, inner_zero_left, sub_zero,
+    rw [Strip.Foundations.fderiv_nf_apply, hσpos, hσneg, inner_zero_left, sub_zero,
       real_inner_smul_left]
     rfl
   have hNσq : ∀ s ∈ Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀), ∀ w,
@@ -551,17 +551,17 @@ theorem band_common_ascent :
         -(Real.sqrt (c.sqSum - Real.sqrt (2 * (s - f p)) ^ 2) *
           qArcL (fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) (c.pRayAt s) w)) := by
     intro s hs w
-    rw [hNq _ (hσW s hs), hTσ s hs, Morse.CellAttachment.posPart_recombine, Morse.CellAttachment.negPart_recombine,
+    rw [hNq _ (hσW s hs), hTσ s hs, Attachment.ModelCell.posPart_recombine, Attachment.ModelCell.negPart_recombine,
       inner_zero_left, zero_sub, real_inner_smul_left]
     rfl
   have hσc : ContinuousOn c.pRayAt (Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀)) := by
     have h : c.pRayAt = fun s =>
-        ModelField.recombineL c.dp.hk (0, Real.sqrt (2 * (s - f p)) • c.e₁) := by
+        Strip.Foundations.recombineL c.dp.hk (0, Real.sqrt (2 * (s - f p)) • c.e₁) := by
       funext s
-      rw [ModelField.recombineL_apply]
+      rw [Strip.Foundations.recombineL_apply]
       rfl
     rw [h]
-    exact ((ModelField.recombineL c.dp.hk).continuous.comp (continuous_const.prodMk
+    exact ((Strip.Foundations.recombineL c.dp.hk).continuous.comp (continuous_const.prodMk
       ((Real.continuous_sqrt.comp (continuous_const.mul (continuous_id.sub continuous_const))).smul
         continuous_const))).continuousOn
   have hdim : Module.finrank ℝ (Fin n → ℝ) =
@@ -571,12 +571,12 @@ theorem band_common_ascent :
     have := c.dq.hk
     omega
   have hN : ContDiffOn ℝ 2 (morseNormalForm c.dp.hk (f p)) W :=
-    ((ModelField.contDiff_nf c.dp.hk (f p)).of_le (by decide)).contDiffOn
+    ((Strip.Foundations.contDiff_nf c.dp.hk (f p)).of_le (by decide)).contDiffOn
   have ha : ContDiffOn ℝ 2 (negPart c.dp.hk) W :=
-    (ModelField.negPartL c.dp.hk).contDiff.contDiffOn
+    (Strip.Foundations.negPartL c.dp.hk).contDiff.contDiffOn
   have hT2 : ContDiffOn ℝ 2 (fun y => c.qExtendedChart (c.dp.χ y)) W := hTW.of_le (by decide)
   have hb : ContDiffOn ℝ 2 (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) W :=
-    (ModelField.posPartL c.dq.hk).contDiff.comp_contDiffOn hT2
+    (Strip.Foundations.posPartL c.dq.hk).contDiff.comp_contDiffOn hT2
   have hg : ContDiffOn ℝ 2 c.pPerp W := by
     rw [hpPerpF]; exact pPerpL.contDiff.contDiffOn
   have hh : ContDiffOn ℝ 2 (fun y => c.qPerp (c.qExtendedChart (c.dp.χ y))) W := by
@@ -603,16 +603,16 @@ theorem band_common_ascent :
       ring
     have hqa : c.qArc (recombine c.dq.hk (Real.sqrt (c.sqSum - Real.sqrt (2 * (s - f p)) ^ 2) •
         c.u₀) 0) = Real.sqrt (c.sqSum - Real.sqrt (2 * (s - f p)) ^ 2) := by
-      rw [TransverseCancellingPair.qArc, Morse.CellAttachment.negPart_recombine, real_inner_smul_left,
+      rw [TransverseCancellingPair.qArc, Attachment.ModelCell.negPart_recombine, real_inner_smul_left,
         real_inner_self_eq_norm_sq, hu₀]
       ring
     refine ⟨?_, hσneg s, ?_, ?_, ?_⟩
-    · rw [Topology.Morse.CellAttachment.morseNormalForm_split, hσneg, hσpos, norm_smul, mul_pow, he₁, norm_zero,
+    · rw [Morse.Attachment.ModelCell.morseNormalForm_split, hσneg, hσpos, norm_smul, mul_pow, he₁, norm_zero,
         Real.norm_eq_abs, sq_abs, (hray s hs).2.2.1]
       ring
-    · rw [hTσ s hs, Morse.CellAttachment.posPart_recombine]
+    · rw [hTσ s hs, Attachment.ModelCell.posPart_recombine]
     · rw [TransverseCancellingPair.pPerp, hpa, hσpos, sub_self]
-    · rw [hTσ s hs, TransverseCancellingPair.qPerp, hqa, Morse.CellAttachment.negPart_recombine, sub_self]
+    · rw [hTσ s hs, TransverseCancellingPair.qPerp, hqa, Attachment.ModelCell.negPart_recombine, sub_self]
   have hΦ : ∀ s ∈ Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀), ∀ w : Fin n → ℝ,
       fderiv ℝ (morseNormalForm c.dp.hk (f p)) (c.pRayAt s) w = 0 →
         fderiv ℝ (negPart c.dp.hk) (c.pRayAt s) w = 0 →
@@ -642,7 +642,7 @@ theorem band_common_ascent :
     have h2' : negPart c.dp.hk w = 0 := h2
     have h3' : posPart c.dp.hk w - pArcL w • c.e₁ = 0 := h3
     rw [hp, zero_smul, sub_zero] at h3'
-    rw [← Topology.Morse.CellAttachment.recombine_decompose c.dp.hk w, h2', h3', hrec0]
+    rw [← Morse.Attachment.ModelCell.recombine_decompose c.dp.hk w, h2', h3', hrec0]
   have hhi : ∀ s ∈ Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀), ∀ w : Fin n → ℝ,
       fderiv ℝ (morseNormalForm c.dp.hk (f p)) (c.pRayAt s) w = 0 →
         fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) (c.pRayAt s) w = 0 →
@@ -655,7 +655,7 @@ theorem band_common_ascent :
         qArcL (fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) (c.pRayAt s) w) • c.u₀ = 0 := h3
     rw [hq, zero_smul, sub_zero] at h3'
     have hv : fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) (c.pRayAt s) w = 0 := by
-      rw [← Topology.Morse.CellAttachment.recombine_decompose c.dq.hk (fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) (c.pRayAt s) w), h2,
+      rw [← Morse.Attachment.ModelCell.recombine_decompose c.dq.hk (fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) (c.pRayAt s) w), h2,
         h3', hrec0]
     exact hTinj _ (hσW s hs) (hv.trans (map_zero _).symm)
   have hA : ∀ s ∈ Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀), ∀ w : Fin n → ℝ,
@@ -738,13 +738,13 @@ theorem band_glue_deriv {η β μ : ℝ} {y : Fin n → ℝ} (hyR : morseNorm n 
   have hFGev : (F ∘ c.dp.χ) =ᶠ[𝓝 y] G :=
     Filter.eventually_of_mem (hopenR.mem_nhds hyR) fun z hz => hFG z hz
   have hnegL : Differentiable ℝ (fun z : Fin n → ℝ => negPart c.dp.hk z) :=
-    (ModelField.negPartL c.dp.hk).differentiable
+    (Strip.Foundations.negPartL c.dp.hk).differentiable
   have hposL : Differentiable ℝ (fun z : Fin n → ℝ => posPart c.dp.hk z) :=
-    (ModelField.posPartL c.dp.hk).differentiable
+    (Strip.Foundations.posPartL c.dp.hk).differentiable
   have hnegLq : Differentiable ℝ (fun z : Fin n → ℝ => negPart c.dq.hk z) :=
-    (ModelField.negPartL c.dq.hk).differentiable
+    (Strip.Foundations.negPartL c.dq.hk).differentiable
   have hposLq : Differentiable ℝ (fun z : Fin n → ℝ => posPart c.dq.hk z) :=
-    (ModelField.posPartL c.dq.hk).differentiable
+    (Strip.Foundations.posPartL c.dq.hk).differentiable
   have hpArc : Differentiable ℝ c.pArc := by
     intro z
     unfold TransverseCancellingPair.pArc
@@ -767,7 +767,7 @@ theorem band_glue_deriv {η β μ : ℝ} {y : Fin n → ℝ} (hyR : morseNorm n 
     intro s
     unfold TransverseCancellingPair.κ
     exact (differentiableAt_const _).sub
-      ((CancelModel.contDiff_cut _ _).differentiable (by simp) s)
+      ((Setup.contDiff_cut _ _).differentiable (by simp) s)
   have hHq : DifferentiableAt ℝ c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ y))) := by
     unfold TransverseCancellingPair.qHeightProfile
     have hne : c.sqSum - c.qArc (c.qExtendedChart (c.dp.χ y)) ^ 2 ≠ 0 := by
@@ -775,9 +775,9 @@ theorem band_glue_deriv {η β μ : ℝ} {y : Fin n → ℝ} (hyR : morseNorm n 
     have h1 : DifferentiableAt ℝ (fun σ : ℝ => Real.sqrt (c.sqSum - σ ^ 2))
         (c.qArc (c.qExtendedChart (c.dp.χ y))) :=
       (by fun_prop : DifferentiableAt ℝ (fun σ : ℝ => c.sqSum - σ ^ 2) _).sqrt hne
-    have h2 : DifferentiableAt ℝ (CancelModel.cut (Real.sqrt (2 * c.ε) / 2) (Real.sqrt (2 * c.ε)))
+    have h2 : DifferentiableAt ℝ (Setup.cut (Real.sqrt (2 * c.ε) / 2) (Real.sqrt (2 * c.ε)))
         (c.qArc (c.qExtendedChart (c.dp.χ y))) :=
-      (CancelModel.contDiff_cut _ _).differentiable (by simp) _
+      (Setup.contDiff_cut _ _).differentiable (by simp) _
     have h3 : DifferentiableAt ℝ (fun σ : ℝ => c.kH * (Real.sqrt (2 * c.ε) - σ))
         (c.qArc (c.qExtendedChart (c.dp.χ y))) := by fun_prop
     exact h1.add (h3.mul h2)
@@ -802,7 +802,7 @@ theorem band_glue_deriv {η β μ : ℝ} {y : Fin n → ℝ} (hyR : morseNorm n 
       DifferentiableAt.comp (g := c.qHeightProfile) y hHq h2
     exact h1.add (h3.const_mul μ)
   have hnfd : HasFDerivAt nf (fderiv ℝ nf y) y :=
-    ((ModelField.contDiff_nf c.dp.hk (f p)).differentiable (by simp) y).hasFDerivAt
+    ((Strip.Foundations.contDiff_nf c.dp.hk (f p)).differentiable (by simp) y).hasFDerivAt
   have hK : HasFDerivAt (fun z => c.κ β (nf z)) (deriv (c.κ β) (nf y) • fderiv ℝ nf y) y :=
     (hκ (nf y)).hasDerivAt.comp_hasFDerivAt y hnfd
   have hGfd : HasFDerivAt G
@@ -847,19 +847,19 @@ theorem band_dfV {η β : ℝ} {y : Fin n → ℝ} (hy₀ : c.dp.r₀ < morseNor
     (hyT : c.dp.χ y ∈ c.qTube)
     (hq₀ : 0 < c.qArc (c.qExtendedChart (c.dp.χ y))) (hq : c.qArc (c.qExtendedChart (c.dp.χ y)) ^ 2 < c.sqSum) :
     dfV I (c.blendedQuadraticFunction η β) c.D.V (c.dp.χ y) =
-        (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) * (ModelField.theta c.dp.r₀ y *
+        (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) * (Strip.Foundations.theta c.dp.r₀ y *
             (2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2)) +
           c.κ β (morseNormalForm c.dp.hk (f p) y) *
-            (ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
+            (Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
               (2 * η * ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖ ^ 2 +
                 2 * ‖posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))‖ ^ 2)) +
           deriv (c.κ β) (morseNormalForm c.dp.hk (f p) y) *
             (c.pQuad η y - c.qQuad η (c.qExtendedChart (c.dp.χ y))) ∧
       dfV I (c.blendedArcCoordinate β) c.D.V (c.dp.χ y) =
         (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) *
-            (-(ModelField.theta c.dp.r₀ y * c.pArc y)) +
+            (-(Strip.Foundations.theta c.dp.r₀ y * c.pArc y)) +
           c.κ β (morseNormalForm c.dp.hk (f p) y) *
-            (ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
+            (Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
               (deriv c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ y))) * c.qArc (c.qExtendedChart (c.dp.χ y)))) +
           deriv (c.κ β) (morseNormalForm c.dp.hk (f p) y) *
             (c.pArc y - c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ y)))) := by
@@ -869,16 +869,16 @@ theorem band_dfV {η β : ℝ} {y : Fin n → ℝ} (hy₀ : c.dp.r₀ < morseNor
   have hxImg : c.dp.χ y ∈ c.dp.χ '' Metric.ball 0 c.dp.R' := ⟨y, hyball, rfl⟩
   have hxDom : c.dp.χ y ∈ c.qDom := Or.inr hyT
   have hV : c.D.V (c.dp.χ y) = mfderiv 𝓘(ℝ, Fin n → ℝ) I c.dp.χ y
-      (ModelField.modelField c.dp.k c.dp.r₀ y) :=
+      (Strip.Foundations.modelField c.dp.k c.dp.r₀ y) :=
     GradientLikeStrip.V_chart_eq (D := c.D) p (mem_pair_left p q) hy₁
   have hr₀ : 0 < c.dp.r₀ := c.dp.hr₀
   have hnf : fderiv ℝ (morseNormalForm c.dp.hk (f p)) y
-      (ModelField.modelField c.dp.k c.dp.r₀ y) = -1 :=
-    ModelField.fderiv_nf_modelField_eq_neg_one c.dp.hk (f p) hr₀ (by linarith)
+      (Strip.Foundations.modelField c.dp.k c.dp.r₀ y) = -1 :=
+    Strip.Foundations.fderiv_nf_modelField_eq_neg_one c.dp.hk (f p) hr₀ (by linarith)
   have hnegD : ∀ {k : ℕ} (hk : k ≤ n), Differentiable ℝ (fun z : Fin n → ℝ => negPart hk z) :=
-    fun hk => (ModelField.negPartL hk).differentiable
+    fun hk => (Strip.Foundations.negPartL hk).differentiable
   have hposD : ∀ {k : ℕ} (hk : k ≤ n), Differentiable ℝ (fun z : Fin n → ℝ => posPart hk z) :=
-    fun hk => (ModelField.posPartL hk).differentiable
+    fun hk => (Strip.Foundations.posPartL hk).differentiable
   have hpArc : Differentiable ℝ c.pArc := fun z =>
     (hposD c.dp.hk z).inner ℝ (differentiableAt_const c.e₁)
   have hpPerp : Differentiable ℝ c.pPerp := fun z =>
@@ -904,26 +904,26 @@ theorem band_dfV {η β : ℝ} {y : Fin n → ℝ} (hy₀ : c.dp.r₀ < morseNor
     hΨm.comp y hχm
   have hGd : DifferentiableAt ℝ (fun z => c.qExtendedChart (c.dp.χ z)) y :=
     mdifferentiableAt_iff_differentiableAt.1 hGm
-  have hGfd : fderiv ℝ (fun z => c.qExtendedChart (c.dp.χ z)) y (ModelField.modelField c.dp.k c.dp.r₀ y) =
-      ModelField.modelField c.dq.k c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) := by
+  have hGfd : fderiv ℝ (fun z => c.qExtendedChart (c.dp.χ z)) y (Strip.Foundations.modelField c.dp.k c.dp.r₀ y) =
+      Strip.Foundations.modelField c.dq.k c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) := by
     have hcomp := mfderiv_comp y hΨm hχm
     rw [mfderiv_eq_fderiv] at hcomp
     calc
       _ = (mfderiv I 𝓘(ℝ, Fin n → ℝ) c.qExtendedChart (c.dp.χ y))
           ((mfderiv 𝓘(ℝ, Fin n → ℝ) I c.dp.χ y)
-            (ModelField.modelField c.dp.k c.dp.r₀ y)) := DFunLike.congr_fun hcomp _
+            (Strip.Foundations.modelField c.dp.k c.dp.r₀ y)) := DFunLike.congr_fun hcomp _
       _ = _ := by rw [← hV, c.mfderiv_qExtendedChart_V hxDom]
   have hfq1 : fderiv ℝ (fun z => c.qQuad η (c.qExtendedChart (c.dp.χ z))) y
-      (ModelField.modelField c.dp.k c.dp.r₀ y) =
-      ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
+      (Strip.Foundations.modelField c.dp.k c.dp.r₀ y) =
+      Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
         (2 * η * ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖ ^ 2 +
           2 * ‖posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))‖ ^ 2) := by
     change fderiv ℝ (c.qQuad η ∘ fun z => c.qExtendedChart (c.dp.χ z)) y _ = _
     rw [fderiv_comp y (hqQ _) hGd, ContinuousLinearMap.comp_apply, hGfd,
       c.fderiv_qQuad_modelField]
   have hfq2 : fderiv ℝ (fun z => c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ z)))) y
-      (ModelField.modelField c.dp.k c.dp.r₀ y) =
-      ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
+      (Strip.Foundations.modelField c.dp.k c.dp.r₀ y) =
+      Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
         (deriv c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ y))) * c.qArc (c.qExtendedChart (c.dp.χ y))) := by
     change fderiv ℝ ((fun w => c.qHeightProfile (c.qArc w)) ∘ fun z => c.qExtendedChart (c.dp.χ z)) y _ = _
     rw [fderiv_comp y hHq hGd, ContinuousLinearMap.comp_apply, hGfd,
@@ -931,7 +931,7 @@ theorem band_dfV {η β : ℝ} {y : Fin n → ℝ} (hy₀ : c.dp.r₀ < morseNor
   have hfp1 := c.fderiv_pQuad_modelField η y
   have hfp2 := c.fderiv_pArc_modelField y
   have h0 := c.band_glue_deriv (η := η) (β := β) (μ := 0) hyR hyT hq
-    (ModelField.modelField c.dp.k c.dp.r₀ y)
+    (Strip.Foundations.modelField c.dp.k c.dp.r₀ y)
   simp only [zero_mul, add_zero] at h0
   have hL0eq : (fun x => c.blendedQuadraticFunction η β x + 0 * c.blendedArcCoordinate β x) = c.blendedQuadraticFunction η β := funext fun x => by ring
   rw [hL0eq] at h0
@@ -939,7 +939,7 @@ theorem band_dfV {η β : ℝ} {y : Fin n → ℝ} (hy₀ : c.dp.r₀ < morseNor
   have hfm : MDifferentiableAt I 𝓘(ℝ, ℝ) f (c.dp.χ y) :=
     c.hf.smooth.contMDiffAt.mdifferentiableAt (by simp)
   have hκ : Differentiable ℝ (c.κ β) :=
-    (differentiable_const _).sub ((CancelModel.contDiff_cut _ _).differentiable (by simp))
+    (differentiable_const _).sub ((Setup.contDiff_cut _ _).differentiable (by simp))
   have hκm : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun x => c.κ β (f x)) (c.dp.χ y) :=
     (hκ _).comp_mdifferentiableAt hfm
   have hχsm := c.dp.mdifferentiableAt_symm hxImg
@@ -956,14 +956,14 @@ theorem band_dfV {η β : ℝ} {y : Fin n → ℝ} (hy₀ : c.dp.r₀ < morseNor
       hHq.comp_mdifferentiableAt hΨm
     exact ((mdifferentiableAt_const.sub hκm).mul e1).add (hκm.mul e2)
   have h1 := c.band_glue_deriv (η := η) (β := β) (μ := 1) hyR hyT hq
-    (ModelField.modelField c.dp.k c.dp.r₀ y)
+    (Strip.Foundations.modelField c.dp.k c.dp.r₀ y)
   simp only [one_mul] at h1
   have hadd : mfderiv I 𝓘(ℝ, ℝ) (fun x => c.blendedQuadraticFunction η β x + 1 * c.blendedArcCoordinate β x) (c.dp.χ y)
-      (mfderiv 𝓘(ℝ, Fin n → ℝ) I c.dp.χ y (ModelField.modelField c.dp.k c.dp.r₀ y)) =
+      (mfderiv 𝓘(ℝ, Fin n → ℝ) I c.dp.χ y (Strip.Foundations.modelField c.dp.k c.dp.r₀ y)) =
       @HAdd.hAdd ℝ ℝ ℝ _ (mfderiv I 𝓘(ℝ, ℝ) (c.blendedQuadraticFunction η β) (c.dp.χ y)
-        (mfderiv 𝓘(ℝ, Fin n → ℝ) I c.dp.χ y (ModelField.modelField c.dp.k c.dp.r₀ y)))
+        (mfderiv 𝓘(ℝ, Fin n → ℝ) I c.dp.χ y (Strip.Foundations.modelField c.dp.k c.dp.r₀ y)))
       (mfderiv I 𝓘(ℝ, ℝ) (c.blendedArcCoordinate β) (c.dp.χ y)
-        (mfderiv 𝓘(ℝ, Fin n → ℝ) I c.dp.χ y (ModelField.modelField c.dp.k c.dp.r₀ y))) := by
+        (mfderiv 𝓘(ℝ, Fin n → ℝ) I c.dp.χ y (Strip.Foundations.modelField c.dp.k c.dp.r₀ y))) := by
     rw [show (fun x => c.blendedQuadraticFunction η β x + 1 * c.blendedArcCoordinate β x) = c.blendedQuadraticFunction η β + c.blendedArcCoordinate β from
       funext fun x => by simp, mfderiv_add hL hA]
     rfl
@@ -979,10 +979,10 @@ theorem band_dfV {η β : ℝ} {y : Fin n → ℝ} (hy₀ : c.dp.r₀ < morseNor
     (hqd1.hasFDerivAt.add hqd2.hasFDerivAt).fderiv
   rw [hadd, hpadd, hqadd, _root_.add_apply, _root_.add_apply, hnf, hfp1, hfp2, hfq1, hfq2] at h1
   have h0' : dfV I (c.blendedQuadraticFunction η β) c.D.V (c.dp.χ y) =
-      (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) * (ModelField.theta c.dp.r₀ y *
+      (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) * (Strip.Foundations.theta c.dp.r₀ y *
           (2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2)) +
         c.κ β (morseNormalForm c.dp.hk (f p) y) *
-          (ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
+          (Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
             (2 * η * ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖ ^ 2 +
               2 * ‖posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))‖ ^ 2)) +
         deriv (c.κ β) (morseNormalForm c.dp.hk (f p) y) * -1 *
@@ -991,14 +991,14 @@ theorem band_dfV {η β : ℝ} {y : Fin n → ℝ} (hy₀ : c.dp.r₀ < morseNor
     rw [hV]
     exact h0
   have h1' : dfV I (c.blendedQuadraticFunction η β) c.D.V (c.dp.χ y) + dfV I (c.blendedArcCoordinate β) c.D.V (c.dp.χ y) =
-      (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) * (ModelField.theta c.dp.r₀ y *
+      (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) * (Strip.Foundations.theta c.dp.r₀ y *
           (2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2) +
-            -(ModelField.theta c.dp.r₀ y * c.pArc y)) +
+            -(Strip.Foundations.theta c.dp.r₀ y * c.pArc y)) +
         c.κ β (morseNormalForm c.dp.hk (f p) y) *
-          (ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
+          (Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
             (2 * η * ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖ ^ 2 +
               2 * ‖posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))‖ ^ 2) +
-            ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
+            Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) *
               (deriv c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ y))) * c.qArc (c.qExtendedChart (c.dp.χ y)))) +
         deriv (c.κ β) (morseNormalForm c.dp.hk (f p) y) * -1 *
           (c.qQuad η (c.qExtendedChart (c.dp.χ y)) + c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ y))) -
@@ -1038,7 +1038,7 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
     intro x hx
     have h1 : f x ≤ c.fb - β := le_of_lt hx.2
     simp only [TransverseCancellingPair.κ]
-    rw [CancelModel.cut_eq_one (by linarith) h1]
+    rw [Setup.cut_eq_one (by linarith) h1]
     ring
   have hL₀W : ∀ x ∈ W, c.blendedQuadraticFunction η β x = c.pQuad η (c.dp.χ.symm x) := by
     intro x hx
@@ -1049,9 +1049,9 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
     simp only [TransverseCancellingPair.blendedArcCoordinate, hκW x hx]
     ring
   have hneg : ContDiff ℝ ∞ (fun y : Fin n → ℝ => negPart c.dp.hk y) :=
-    (ModelField.negPartL c.dp.hk).contDiff
+    (Strip.Foundations.negPartL c.dp.hk).contDiff
   have hpos : ContDiff ℝ ∞ (fun y : Fin n → ℝ => posPart c.dp.hk y) :=
-    (ModelField.posPartL c.dp.hk).contDiff
+    (Strip.Foundations.posPartL c.dp.hk).contDiff
   have hpA : ContDiff ℝ ∞ c.pArc := by
     change ContDiff ℝ ∞ (fun y => ⟪posPart c.dp.hk y, c.e₁⟫)
     exact hpos.inner ℝ contDiff_const
@@ -1064,7 +1064,7 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
       (∀ x ∈ W, G x = g (c.dp.χ.symm x)) →
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ G W ∧ ∀ y : Fin n → ℝ, c.dp.χ y ∈ W →
         morseNorm n y < c.D.rm p hp →
-        dfV I G c.D.V (c.dp.χ y) = fderiv ℝ g y (ModelField.modelField c.dp.k c.dp.r₀ y) ∧
+        dfV I G c.D.V (c.dp.χ y) = fderiv ℝ g y (Strip.Foundations.modelField c.dp.k c.dp.r₀ y) ∧
         (mfderiv I 𝓘(ℝ, ℝ) G (c.dp.χ y) = 0 → fderiv ℝ g y = 0) := by
     intro G g hg hGW
     have hsm : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ G W := by
@@ -1110,7 +1110,7 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
     linarith [hy.2]
   have hSc : IsCompact S :=
     (isCompact_morseNorm_le (Real.sqrt (2 * c.ε))).inter_right
-      (isClosed_le (ModelField.contDiff_nf c.dp.hk (f p)).continuous continuous_const)
+      (isClosed_le (Strip.Foundations.contDiff_nf c.dp.hk (f p)).continuous continuous_const)
   refine ⟨c.dp.χ '' S, ?_, ?_⟩
   · refine ⟨hSc.image_of_continuousOn
       (c.dp.χ.continuousOn.mono fun y hy => hsrc y (hSmem y hy).1), ?_,
@@ -1121,14 +1121,14 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
       exact (hSmem y hy).2
     · rintro _ ⟨y, hy, rfl⟩
       rw [(hL₀d y (hSmem y hy).2 (hSmem y hy).1).1, c.fderiv_pQuad_modelField]
-      exact mul_nonneg (ModelField.theta_pos c.dp.hr₀ y).le
+      exact mul_nonneg (Strip.Foundations.theta_pos c.dp.hr₀ y).le
         (add_nonneg (mul_nonneg (by norm_num) (sq_nonneg _))
           (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _)))
     · rintro _ ⟨y, hy, rfl⟩ hxΓ
       obtain ⟨hyrm, hyW⟩ := hSmem y hy
       rw [(hL₀d y hyW hyrm).1, (hAd y hyW hyrm).1, c.fderiv_pQuad_modelField,
         c.fderiv_pArc_modelField]
-      have hθ := ModelField.theta_pos c.dp.hr₀ y
+      have hθ := Strip.Foundations.theta_pos c.dp.hr₀ y
       have hnn : (0 : ℝ) ≤ 2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2 :=
         add_nonneg (mul_nonneg (by norm_num) (sq_nonneg _))
           (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _))
@@ -1152,7 +1152,7 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
       have hv : c.pPerp y = 0 := norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 hv2)
       have hposy : posPart c.dp.hk y = c.pArc y • c.e₁ := sub_eq_zero.1 hv
       have hy_eq : y = recombine c.dp.hk 0 (c.pArc y • c.e₁) := by
-        conv_lhs => rw [← DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose c.dp.hk y]
+        conv_lhs => rw [← DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose c.dp.hk y]
         rw [hu, hposy]
       rcases lt_trichotomy (c.pArc y) 0 with ht | ht | ht
       · exact ⟨heq.symm, neg_pos.2 (mul_neg_of_pos_of_neg hθ ht)⟩
@@ -1168,7 +1168,7 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
         apply hxΓ
         rw [hy_eq]
         apply c.p_ray_mem_arc ht
-        have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine
+        have hsq := DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine
           c.dp.hk 0 (c.pArc y • c.e₁)
         rw [← hy_eq, norm_zero, norm_smul, c.unit_dirs.1, Real.norm_eq_abs, mul_one, sq_abs] at hsq
         have h1 : morseNorm n y ^ 2 ≤ Real.sqrt (2 * c.ε) ^ 2 :=
@@ -1197,7 +1197,7 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
     have hOo : IsOpen (c.dp.χ '' O) := by
       rw [c.dp.χ.isOpen_image_iff_of_subset_source (fun y hy => by exact hsrc y (hy.1.trans hrrm))]
       exact (isOpen_morseNorm_lt _).inter
-        (isOpen_lt (ModelField.contDiff_nf c.dp.hk (f p)).continuous continuous_const)
+        (isOpen_lt (Strip.Foundations.contDiff_nf c.dp.hk (f p)).continuous continuous_const)
     have hmem : ∀ y : Fin n → ℝ, morseNorm n y < Real.sqrt (2 * c.ε) → x = c.dp.χ y →
         x ∈ interior (c.dp.χ '' S) := by
       intro y hy hxy
@@ -1215,12 +1215,12 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
       linarith
     · refine hmem _ ?_ rfl
       rw [Real.lt_sqrt (norm_nonneg _),
-        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine, norm_zero,
+        DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine, norm_zero,
         norm_smul, c.unit_dirs.1, Real.norm_eq_abs, mul_one, sq_abs]
       linarith
     · exfalso
       have hq : q ∈ ({p, q} : Finset M) := mem_pair_right p q
-      have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine
+      have hsq := DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine
         c.dq.hk (t • c.u₀) 0
       rw [norm_zero, norm_smul, c.unit_dirs.2.1, Real.norm_eq_abs, mul_one, sq_abs] at hsq
       have hrq := c.hrmq
@@ -1230,8 +1230,8 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
         rw [hsq]
         linarith
       have hfx := c.dq.hnorm _ (hlt.le.trans (c.D.hrm q hq).2)
-      rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-        Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero, norm_smul, c.unit_dirs.2.1,
+      rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split,
+        Attachment.ModelCell.negPart_recombine, Attachment.ModelCell.posPart_recombine, norm_zero, norm_smul, c.unit_dirs.2.1,
         Real.norm_eq_abs, mul_one, sq_abs] at hfx
       rw [hfx] at hxf'
       linarith
@@ -1248,29 +1248,29 @@ theorem lyapunovOn_q {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) {K : Set M}
   have hfc : Continuous f := c.hf.smooth.continuous
   have hκ : ∀ x : M, c.fb + β < f x → c.κ β (f x) = 1 := fun x hx => by
     simp only [TransverseCancellingPair.κ,
-      CancelModel.cut_eq_zero (lo := c.fb - β) (hi := c.fb + β) (by linarith) hx.le,
+      Setup.cut_eq_zero (lo := c.fb - β) (hi := c.fb + β) (by linarith) hx.le,
       sub_zero]
   have hqArcD : ContDiff ℝ ∞ c.qArc := by
-    change ContDiff ℝ ∞ (fun y => ⟪ModelField.negPartL c.dq.hk y, c.u₀⟫)
-    exact (ModelField.negPartL c.dq.hk).contDiff.inner ℝ contDiff_const
+    change ContDiff ℝ ∞ (fun y => ⟪Strip.Foundations.negPartL c.dq.hk y, c.u₀⟫)
+    exact (Strip.Foundations.negPartL c.dq.hk).contDiff.inner ℝ contDiff_const
   have hqArc : Continuous c.qArc := hqArcD.continuous
   have hgQ : ContDiff ℝ ∞ (c.qQuad η) := by
-    change ContDiff ℝ ∞ (fun y => η * ‖ModelField.negPartL c.dq.hk y -
-      c.qArc y • c.u₀‖ ^ 2 - ‖ModelField.posPartL c.dq.hk y‖ ^ 2)
+    change ContDiff ℝ ∞ (fun y => η * ‖Strip.Foundations.negPartL c.dq.hk y -
+      c.qArc y • c.u₀‖ ^ 2 - ‖Strip.Foundations.posPartL c.dq.hk y‖ ^ 2)
     exact (contDiff_const.mul ((contDiff_norm_sq ℝ).comp
-      ((ModelField.negPartL c.dq.hk).contDiff.sub (hqArcD.smul contDiff_const)))).sub
-      ((contDiff_norm_sq ℝ).comp (ModelField.posPartL c.dq.hk).contDiff)
+      ((Strip.Foundations.negPartL c.dq.hk).contDiff.sub (hqArcD.smul contDiff_const)))).sub
+      ((contDiff_norm_sq ℝ).comp (Strip.Foundations.posPartL c.dq.hk).contDiff)
   set UH : Set ℝ := {σ | σ ^ 2 < c.sqSum} with hUHdef
   have hUH : IsOpen UH := isOpen_lt (continuous_pow 2) continuous_const
   have hHqs : ∀ σ ∈ UH, ContDiffAt ℝ ∞ c.qHeightProfile σ := fun σ hσ => by
     have hσ' : σ ^ 2 < c.sqSum := hσ
     change ContDiffAt ℝ ∞ (fun σ => Real.sqrt (c.sqSum - σ ^ 2) +
-      c.kH * (Real.sqrt (2 * c.ε) - σ) * CancelModel.cut (Real.sqrt (2 * c.ε) / 2)
+      c.kH * (Real.sqrt (2 * c.ε) - σ) * Setup.cut (Real.sqrt (2 * c.ε) / 2)
         (Real.sqrt (2 * c.ε)) σ) σ
     refine ContDiffAt.add ?_ ?_
     · exact (contDiffAt_const.sub (contDiffAt_id.pow 2)).sqrt (by simp only [id]; exact ne_of_gt (sub_pos.2 hσ'))
     · exact (contDiffAt_const.mul (contDiffAt_const.sub contDiffAt_id)).mul
-        (CancelModel.contDiff_cut _ _).contDiffAt
+        (Setup.contDiff_cut _ _).contDiffAt
   set W : Set M := c.qDom ∩ (f ⁻¹' Ioi (c.fb + β) ∩ c.qExtendedChart ⁻¹' (c.qArc ⁻¹' UH)) with hWdef
   have hWo : IsOpen W := by
     have h1 := hΨ.continuousOn.isOpen_inter_preimage hopen (hUH.preimage hqArc)
@@ -1312,18 +1312,18 @@ theorem lyapunovOn_q {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) {K : Set M}
   have hdfV : ∀ x ∈ W, ∀ (F : M → ℝ) (g : (Fin n → ℝ) → ℝ),
       DifferentiableAt ℝ g (c.qExtendedChart x) → (∀ z ∈ W, F z = g (c.qExtendedChart z)) →
         dfV I F c.D.V x = fderiv ℝ g (c.qExtendedChart x)
-          (ModelField.modelField c.dq.k c.dq.r₀ (c.qExtendedChart x)) := by
+          (Strip.Foundations.modelField c.dq.k c.dq.r₀ (c.qExtendedChart x)) := by
     intro x hx F g hg hFg
     have h := hchain x hx F g hg hFg (c.D.V x)
     change mfderiv I 𝓘(ℝ, ℝ) F x (c.D.V x) = _
     rw [h, c.mfderiv_qExtendedChart_V hx.1]
-  have hθ : ∀ x : M, 0 < ModelField.theta c.dq.r₀ (c.qExtendedChart x) := fun x =>
-    ModelField.theta_pos c.dq.hr₀ _
-  have hdL : ∀ x ∈ K, dfV I (c.blendedQuadraticFunction η β) c.D.V x = ModelField.theta c.dq.r₀ (c.qExtendedChart x) *
+  have hθ : ∀ x : M, 0 < Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart x) := fun x =>
+    Strip.Foundations.theta_pos c.dq.hr₀ _
+  have hdL : ∀ x ∈ K, dfV I (c.blendedQuadraticFunction η β) c.D.V x = Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart x) *
       (2 * η * ‖c.qPerp (c.qExtendedChart x)‖ ^ 2 + 2 * ‖posPart c.dq.hk (c.qExtendedChart x)‖ ^ 2) := fun x hx => by
     rw [hdfV x (hKW hx) (c.blendedQuadraticFunction η β) (c.qQuad η) (hgQ.differentiable (by simp) _) hL₀W]
     exact c.fderiv_qQuad_modelField η _
-  have hdA : ∀ x ∈ K, dfV I (c.blendedArcCoordinate β) c.D.V x = ModelField.theta c.dq.r₀ (c.qExtendedChart x) *
+  have hdA : ∀ x ∈ K, dfV I (c.blendedArcCoordinate β) c.D.V x = Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart x) *
       (deriv c.qHeightProfile (c.qArc (c.qExtendedChart x)) * c.qArc (c.qExtendedChart x)) := fun x hx => by
     rw [hdfV x (hKW hx) (c.blendedArcCoordinate β) gA ((hgA x (hKW hx)).differentiableAt (by simp)) hAW]
     exact c.fderiv_qHeightProfile_qArc_modelField (hKarc x hx).1 (hKarc x hx).2
@@ -1476,7 +1476,7 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
   have hycG : c.dq.sphereParam c.ε c.w₀ ∈ G := by
     refine ⟨⟨?_, ?_⟩, ?_⟩
     · change morseNorm n _ < Real.sqrt (5 * c.ε / 2)
-      rw [Real.lt_sqrt (ModelField.morseNorm_nonneg _),
+      rw [Real.lt_sqrt (Strip.Foundations.morseNorm_nonneg _),
         c.dq.morseNorm_sq_of_mem_leftModelSphere hycS]
       linarith only [hε]
     · change 0 < ⟪negPart c.dq.hk (c.dq.sphereParam c.ε c.w₀), c.u₀⟫
@@ -1497,7 +1497,7 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
   set N : Set (Fin n → ℝ) := Metric.closedBall (c.dq.sphereParam c.ε c.w₀) (r₁ / 2) ∩
     {y | morseNormalForm c.dq.hk (f q) y = c.cq} with hN
   have hNc : IsCompact N := (isCompact_closedBall _ _).inter_right
-    (isClosed_eq (ModelField.contDiff_nf c.dq.hk (f q)).continuous continuous_const)
+    (isClosed_eq (Strip.Foundations.contDiff_nf c.dq.hk (f q)).continuous continuous_const)
   have hKc : IsCompact (c.dq.χ '' N) :=
     hNc.image_of_continuousOn (c.dq.χ.continuousOn.mono fun y hy => hGs y (hcb hy.1))
   have hKlev : ∀ y ∈ N, f (c.dq.χ y) = c.cq := fun y hy =>
@@ -1527,7 +1527,7 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
       rw [hL, liftScale]; exact Real.sqrt_pos.2 (add_pos_of_pos_of_nonneg hA (Real.sqrt_nonneg _))
     have hq : c.qArc (modelLift c.dq.hk (f q) s y) =
         L / ‖negPart c.dq.hk y‖ * ⟪negPart c.dq.hk y, c.u₀⟫ := by
-      rw [TransverseCancellingPair.qArc, modelLift, Morse.CellAttachment.negPart_recombine, real_inner_smul_left, hL]
+      rw [TransverseCancellingPair.qArc, modelLift, Attachment.ModelCell.negPart_recombine, real_inner_smul_left, hL]
     have hle : c.qArc (modelLift c.dq.hk (f q) s y) ≤ L := by
       rw [hq]
       have h1 := real_inner_le_norm (negPart c.dq.hk y) c.u₀
@@ -1591,29 +1591,29 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
       pow_le_pow_left₀ hrm0'.le hrmR' 2
     have hrmp := c.hrmp
     have hn : morseNorm n (recombine c.dp.hk 0 (t • c.e₁)) ^ 2 = t ^ 2 := by
-      rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine,
+      rw [DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine,
         norm_zero, norm_smul, he₁, mul_one, Real.norm_eq_abs, sq_abs]
       ring
     have hRp : morseNorm n (recombine c.dp.hk 0 (t • c.e₁)) ≤ c.dp.R := by
       refine (lt_of_pow_lt_pow_left₀ 2 c.dp.R_pos.le ?_).le
       rw [hn]; linarith only [ht2, hR2', hrmp, hε]
     have hfx := c.dp.hnorm _ hRp
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero, norm_smul, he₁,
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split,
+      Attachment.ModelCell.negPart_recombine, Attachment.ModelCell.posPart_recombine, norm_zero, norm_smul, he₁,
       mul_one, Real.norm_eq_abs, sq_abs] at hfx
     rw [hfx] at hxl1
     linarith only [hxl1, ht2, hfb, hβ]
   · exfalso
     have hn : morseNorm n (recombine c.dq.hk (t • c.u₀) 0) ^ 2 = t ^ 2 := by
-      rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine,
+      rw [DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine,
         norm_zero, norm_smul, hu₀, mul_one, Real.norm_eq_abs, sq_abs]
       ring
     have hRq : morseNorm n (recombine c.dq.hk (t • c.u₀) 0) ≤ c.dq.R := by
       refine (lt_of_pow_lt_pow_left₀ 2 c.dq.R_pos.le ?_).le
       rw [hn]; linarith only [ht2, hR2, hrmq, hε]
     have hfx := c.dq.hnorm _ hRq
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_zero, norm_smul, hu₀,
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split,
+      Attachment.ModelCell.negPart_recombine, Attachment.ModelCell.posPart_recombine, norm_zero, norm_smul, hu₀,
       mul_one, Real.norm_eq_abs, sq_abs] at hfx
     rw [hfx] at hxl2
     linarith only [hxl2, ht2, hε]
@@ -1725,7 +1725,7 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
           have h1 : |c.qArc y| ≤ ‖negPart c.dq.hk y‖ * ‖c.u₀‖ :=
             abs_real_inner_le_norm _ _
           rw [hu₀, mul_one] at h1
-          exact h1.trans ((DifferentialGeometry.Topology.Morse.CellAttachment.negPart_norm_le_morseNorm c.dq.hk y).trans hy)
+          exact h1.trans ((DifferentialGeometry.Topology.Morse.Attachment.negPart_norm_le_morseNorm c.dq.hk y).trans hy)
         have hsq : c.qArc y ^ 2 ≤ r ^ 2 := by
           rw [← sq_abs]
           exact pow_le_pow_left₀ (abs_nonneg _) habs 2
@@ -1749,12 +1749,12 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
         f (c.dq.χ (recombine c.dq.hk (t • c.u₀) 0)) = f q - t ^ 2 / 2 := by
     intro t ht ht2
     have hn2 : morseNorm n (recombine c.dq.hk (t • c.u₀) 0) ^ 2 = t ^ 2 := by
-      rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine, norm_smul, hu₀, norm_zero, Real.norm_eq_abs, mul_one, sq_abs]
+      rw [DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine, norm_smul, hu₀, norm_zero, Real.norm_eq_abs, mul_one, sq_abs]
       ring
     have hlt : morseNorm n (recombine c.dq.hk (t • c.u₀) 0) < r :=
       (le_abs_self _).trans_lt (abs_lt_of_sq_lt_sq (by rw [hn2, hr2]; exact ht2) hr0.le)
     refine ⟨hlt, ?_⟩
-    rw [c.dq.hnorm _ (by linarith), DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine,
+    rw [c.dq.hnorm _ (by linarith), DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.posPart_recombine,
       norm_smul, hu₀, norm_zero, Real.norm_eq_abs, mul_one, sq_abs]
     ring
   rcases c.arc_cases hx with rfl | rfl | ⟨t, ht, ht2, rfl⟩ | ⟨t, ht, ht2, rfl⟩ | ⟨s, hs, rfl, hfs⟩
@@ -1762,12 +1762,12 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
   · exact hin 0 (by rw [morseNorm_zero]; exact hr0) c.dq.hχ0
   · exfalso
     have hn2 : morseNorm n (recombine c.dp.hk 0 (t • c.e₁)) ^ 2 = t ^ 2 := by
-      rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine, norm_smul, he₁, norm_zero, Real.norm_eq_abs, mul_one, sq_abs]
+      rw [DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine, norm_smul, he₁, norm_zero, Real.norm_eq_abs, mul_one, sq_abs]
       ring
     have hle : morseNorm n (recombine c.dp.hk 0 (t • c.e₁)) ≤ c.dp.R :=
       (le_abs_self _).trans ((abs_lt_of_sq_lt_sq (by rw [hn2]; linarith) hrmp0.le).le.trans hrmRp)
     have hfx : f (c.dp.χ (recombine c.dp.hk 0 (t • c.e₁))) = f p + t ^ 2 / 2 := by
-      rw [c.dp.hnorm _ hle, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine,
+      rw [c.dp.hnorm _ hle, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.posPart_recombine,
         norm_smul, he₁, norm_zero, Real.norm_eq_abs, mul_one, sq_abs]
       ring
     rw [hfx] at hxf'
@@ -1831,10 +1831,10 @@ theorem exists_band_piece :
       c.dp.hnorm y (h1.trans_le hrmR).le⟩
   have hsplit : ∀ y : Fin n → ℝ, morseNormalForm c.dp.hk (f p) y =
       f p + (1 / 2) * (‖posPart c.dp.hk y‖ ^ 2 - ‖negPart c.dp.hk y‖ ^ 2) :=
-    DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split c.dp.hk (f p)
+    DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split c.dp.hk (f p)
   have hrecsmul : ∀ a : ℝ, recombine c.dp.hk 0 (a • c.e₁) = a • recombine c.dp.hk 0 c.e₁ := by
     intro a
-    rw [← ModelField.recombineL_apply, ← ModelField.recombineL_apply, ← map_smul]
+    rw [← Strip.Foundations.recombineL_apply, ← Strip.Foundations.recombineL_apply, ← map_smul]
     congr 1
     simp
   have hray : ∀ s : ℝ, c.pRayAt s = Real.sqrt (2 * (s - f p)) • recombine c.dp.hk 0 c.e₁ :=
@@ -1842,7 +1842,7 @@ theorem exists_band_piece :
   have hnfrec : ∀ t : ℝ, morseNormalForm c.dp.hk (f p) (recombine c.dp.hk 0 (t • c.e₁)) =
       f p + t ^ 2 / 2 := by
     intro t
-    rw [hsplit, Morse.CellAttachment.negPart_recombine, Morse.CellAttachment.posPart_recombine, norm_smul, he₁,
+    rw [hsplit, Attachment.ModelCell.negPart_recombine, Attachment.ModelCell.posPart_recombine, norm_smul, he₁,
       norm_zero, Real.norm_eq_abs, mul_one, sq_abs]
     ring
   have hnfray : ∀ s : ℝ, f p ≤ s → morseNormalForm c.dp.hk (f p) (c.pRayAt s) = s := by
@@ -1856,7 +1856,7 @@ theorem exists_band_piece :
     exact (Real.continuous_sqrt.comp (continuous_const.mul
       (continuous_id.sub continuous_const))).smul continuous_const
   have hcontN : Continuous (morseNormalForm c.dp.hk (f p)) :=
-    (ModelField.contDiff_nf c.dp.hk (f p)).continuous
+    (Strip.Foundations.contDiff_nf c.dp.hk (f p)).continuous
   have hWq : ∀ y ∈ W, c.dp.χ y ∈ c.qDom := fun y hy => by
     unfold TransverseCancellingPair.qDom
     exact Or.inr (hWprop y hy).2.2.1
@@ -1865,7 +1865,7 @@ theorem exists_band_piece :
     fun y hy => ⟨(hWprop y hy).2.2.2.1, (hWprop y hy).2.2.2.2⟩
   have hR0 : recombine c.dp.hk 0 c.e₁ ≠ 0 := by
     intro h
-    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine c.dp.hk
+    have h1 := DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine c.dp.hk
       (0 : EuclideanSpace ℝ (Fin c.dp.k)) c.e₁
     rw [h, he₁, norm_zero] at h1
     simp [morseNorm_zero] at h1
@@ -1882,13 +1882,13 @@ theorem exists_band_piece :
   have hκ01 : ∀ s, 0 ≤ c.κ β s ∧ c.κ β s ≤ 1 := by
     intro s
     unfold TransverseCancellingPair.κ
-    exact ⟨sub_nonneg.2 (CancelModel.cut_le_one _ _ _),
-      sub_le_self _ (CancelModel.cut_nonneg _ _ _)⟩
+    exact ⟨sub_nonneg.2 (Setup.cut_le_one _ _ _),
+      sub_le_self _ (Setup.cut_nonneg _ _ _)⟩
   have hκmono : Monotone (c.κ β) := by
     intro s t hst
     unfold TransverseCancellingPair.κ
     exact sub_le_sub_left
-      (CancelModel.cut_antitone
+      (Setup.cut_antitone
         ((sub_lt_self _ hβ).trans (lt_add_of_pos_right _ hβ)) hst) 1
   have hκ' : ∀ s, 0 ≤ deriv (c.κ β) s := fun s => hκmono.deriv_nonneg
   obtain ⟨r₃, μ₀, hr₃, hμ₀, hasc'⟩ := hasc η ⟨hη, hηle₃⟩
@@ -1942,8 +1942,8 @@ theorem exists_band_piece :
     obtain ⟨hy₀, hy₁, hT, hq₀, hq⟩ := hWprop y hyW
     rw [(c.band_dfV (η := η) (β := β) hy₀ hy₁ hT hq₀ hq).1]
     have hQ := (hquad η ⟨hη, hηle₂⟩ y (hlev.trans (mul_le_mul_of_nonneg_left hβle₂ (by norm_num))) (hdist.trans hr₂')).2
-    have hθp := ModelField.theta_pos c.dp.hr₀ y
-    have hθq := ModelField.theta_pos c.dq.hr₀ (c.qExtendedChart (c.dp.χ y))
+    have hθp := Strip.Foundations.theta_pos c.dp.hr₀ y
+    have hθq := Strip.Foundations.theta_pos c.dq.hr₀ (c.qExtendedChart (c.dp.χ y))
     obtain ⟨hk0, hk1⟩ := hκ01 (morseNormalForm c.dp.hk (f p) y)
     have hd := hκ' (morseNormalForm c.dp.hk (f p) y)
     have hP0 : 0 ≤ 2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2 :=
@@ -1959,8 +1959,8 @@ theorem exists_band_piece :
     obtain ⟨hy₀, hy₁, hT, hq₀, hq⟩ := hWprop y hyW
     rw [(c.band_dfV (η := η) (β := β) hy₀ hy₁ hT hq₀ hq).1]
     have hQ := (hquad η ⟨hη, hηle₂⟩ y (hlev.trans (mul_le_mul_of_nonneg_left hβle₂ (by norm_num))) (hdist.trans hr₂')).2
-    have hθp := ModelField.theta_pos c.dp.hr₀ y
-    have hθq := ModelField.theta_pos c.dq.hr₀ (c.qExtendedChart (c.dp.χ y))
+    have hθp := Strip.Foundations.theta_pos c.dp.hr₀ y
+    have hθq := Strip.Foundations.theta_pos c.dq.hr₀ (c.qExtendedChart (c.dp.χ y))
     obtain ⟨hk0, hk1⟩ := hκ01 (morseNormalForm c.dp.hk (f p) y)
     have hd := hκ' (morseNormalForm c.dp.hk (f p) y)
     have hP0 : 0 ≤ 2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2 :=
@@ -1985,7 +1985,7 @@ theorem exists_band_piece :
       have hv : c.pPerp y = 0 := norm_eq_zero.1 hv'
       obtain ⟨t, ht⟩ : ∃ t, t = c.pArc y := ⟨_, rfl⟩
       have hyeq : y = recombine c.dp.hk 0 (t • c.e₁) := by
-        have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose c.dp.hk y
+        have h1 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose c.dp.hk y
         have h2 : posPart c.dp.hk y = t • c.e₁ := by
           rw [ht]
           exact sub_eq_zero.1 hv
@@ -2040,8 +2040,8 @@ theorem exists_band_piece :
     obtain ⟨hyW, hlev, hdist⟩ := hSW y hy
     obtain ⟨hy₀, hy₁, hT, hq₀, hq⟩ := hWprop y hyW
     obtain ⟨hk0, hk1⟩ := hκ01 (morseNormalForm c.dp.hk (f p) y)
-    have hθp := ModelField.theta_pos c.dp.hr₀ y
-    have hθq := ModelField.theta_pos c.dq.hr₀ (c.qExtendedChart (c.dp.χ y))
+    have hθp := Strip.Foundations.theta_pos c.dp.hr₀ y
+    have hθq := Strip.Foundations.theta_pos c.dq.hr₀ (c.qExtendedChart (c.dp.χ y))
     by_cases hray0 : y = c.pRayAt (morseNormalForm c.dp.hk (f p) y)
     · have hlin : dfV I (fun x => c.blendedQuadraticFunction η β x + μ * c.blendedArcCoordinate β x) c.D.V (c.dp.χ y) =
           dfV I (c.blendedQuadraticFunction η β) c.D.V (c.dp.χ y) + μ * dfV I (c.blendedArcCoordinate β) c.D.V (c.dp.χ y) := by
@@ -2073,14 +2073,14 @@ theorem exists_band_piece :
         rw [htdef]
         exact hray0
       have hu : negPart c.dp.hk y = 0 := by
-        rw [hyr, Morse.CellAttachment.negPart_recombine]
+        rw [hyr, Attachment.ModelCell.negPart_recombine]
       have hpA : c.pArc y = t := by
         unfold TransverseCancellingPair.pArc
-        rw [hyr, Morse.CellAttachment.posPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, he₁]
+        rw [hyr, Attachment.ModelCell.posPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, he₁]
         simp only [one_pow, mul_one]
       have hpP : c.pPerp y = 0 := by
         unfold TransverseCancellingPair.pPerp
-        rw [hpA, sub_eq_zero, hyr, Morse.CellAttachment.posPart_recombine]
+        rw [hpA, sub_eq_zero, hyr, Attachment.ModelCell.posPart_recombine]
       have hpQ0 : c.pQuad η y = 0 := by
         unfold TransverseCancellingPair.pQuad
         rw [hu, hpP]
@@ -2093,13 +2093,13 @@ theorem exists_band_piece :
       rw [← hUdef] at hΨ
       have hqA : c.qArc (c.qExtendedChart (c.dp.χ y)) = U := by
         unfold TransverseCancellingPair.qArc
-        rw [hΨ, Morse.CellAttachment.negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, hu₀]
+        rw [hΨ, Attachment.ModelCell.negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, hu₀]
         simp only [one_pow, mul_one]
       have hqP : c.qPerp (c.qExtendedChart (c.dp.χ y)) = 0 := by
         unfold TransverseCancellingPair.qPerp
-        rw [hqA, sub_eq_zero, hΨ, Morse.CellAttachment.negPart_recombine]
+        rw [hqA, sub_eq_zero, hΨ, Attachment.ModelCell.negPart_recombine]
       have hqv : posPart c.dq.hk (c.qExtendedChart (c.dp.χ y)) = 0 := by
-        rw [hΨ, Morse.CellAttachment.posPart_recombine]
+        rw [hΨ, Attachment.ModelCell.posPart_recombine]
       have hqQ0 : c.qQuad η (c.qExtendedChart (c.dp.χ y)) = 0 := by
         unfold TransverseCancellingPair.qQuad
         rw [hqP, hqv]
@@ -2125,17 +2125,17 @@ theorem exists_band_piece :
         rw [hL, hu, hpP, hqP, hqv, hpQ0, hqQ0]
         simp only [norm_zero, zero_pow two_ne_zero, mul_zero, add_zero, sub_self]
       have e2 : dfV I (c.blendedArcCoordinate β) c.D.V (c.dp.χ y) =
-          (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) * (-(ModelField.theta c.dp.r₀ y * t)) +
+          (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) * (-(Strip.Foundations.theta c.dp.r₀ y * t)) +
             c.κ β (morseNormalForm c.dp.hk (f p) y) *
-              (ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) * (deriv c.qHeightProfile U * U)) := by
+              (Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) * (deriv c.qHeightProfile U * U)) := by
         rw [hA, hpA, hqA, hHq, sub_self, mul_zero, add_zero]
       have hneg : (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) *
-            (-(ModelField.theta c.dp.r₀ y * t)) +
+            (-(Strip.Foundations.theta c.dp.r₀ y * t)) +
             c.κ β (morseNormalForm c.dp.hk (f p) y) *
-              (ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) * (deriv c.qHeightProfile U * U)) < 0 := by
-        have hqneg : ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) * (deriv c.qHeightProfile U * U) < 0 :=
+              (Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) * (deriv c.qHeightProfile U * U)) < 0 := by
+        have hqneg : Strip.Foundations.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) * (deriv c.qHeightProfile U * U) < 0 :=
           mul_neg_of_pos_of_neg hθq (mul_neg_of_neg_of_pos hHd hU)
-        have hpneg : -(ModelField.theta c.dp.r₀ y * t) < 0 := neg_neg_of_pos (mul_pos hθp ht)
+        have hpneg : -(Strip.Foundations.theta c.dp.r₀ y * t) < 0 := neg_neg_of_pos (mul_pos hθp ht)
         rcases hk1.lt_or_eq with hk1' | hk1'
         · have h1 := mul_neg_of_pos_of_neg (sub_pos.2 hk1') hpneg
           have h2 := mul_nonpos_of_nonneg_of_nonpos hk0 hqneg.le
@@ -2232,10 +2232,10 @@ where
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (c.blendedQuadraticFunction η β) (c.dp.χ y) ∧
         ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (c.blendedArcCoordinate β) (c.dp.χ y) := by
     have hfsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := c.hf.smooth
-    have hneg : ContDiff ℝ ∞ (negPart c.dp.hk) := (ModelField.negPartL c.dp.hk).contDiff
-    have hpos : ContDiff ℝ ∞ (posPart c.dp.hk) := (ModelField.posPartL c.dp.hk).contDiff
-    have hnegq : ContDiff ℝ ∞ (negPart c.dq.hk) := (ModelField.negPartL c.dq.hk).contDiff
-    have hposq : ContDiff ℝ ∞ (posPart c.dq.hk) := (ModelField.posPartL c.dq.hk).contDiff
+    have hneg : ContDiff ℝ ∞ (negPart c.dp.hk) := (Strip.Foundations.negPartL c.dp.hk).contDiff
+    have hpos : ContDiff ℝ ∞ (posPart c.dp.hk) := (Strip.Foundations.posPartL c.dp.hk).contDiff
+    have hnegq : ContDiff ℝ ∞ (negPart c.dq.hk) := (Strip.Foundations.negPartL c.dq.hk).contDiff
+    have hposq : ContDiff ℝ ∞ (posPart c.dq.hk) := (Strip.Foundations.posPartL c.dq.hk).contDiff
     have hpArc : ContDiff ℝ ∞ c.pArc := by
       change ContDiff ℝ ∞ (fun y => ⟪posPart c.dp.hk y, c.e₁⟫)
       exact hpos.inner ℝ contDiff_const
@@ -2255,8 +2255,8 @@ where
         (hposq.norm_sq ℝ)
     have hκcd : ∀ β : ℝ, ContDiff ℝ ∞ (c.κ β) := by
       intro β
-      change ContDiff ℝ ∞ (fun s => 1 - CancelModel.cut (c.fb - β) (c.fb + β) s)
-      exact contDiff_const.sub (CancelModel.contDiff_cut _ _)
+      change ContDiff ℝ ∞ (fun s => 1 - Setup.cut (c.fb - β) (c.fb + β) s)
+      exact contDiff_const.sub (Setup.contDiff_cut _ _)
     have hΨsm : ContMDiffAt I 𝓘(ℝ, Fin n → ℝ) ∞ c.qExtendedChart (c.dp.χ y) :=
       c.contMDiffOn_qExtendedChart.2.contMDiffAt
         (c.contMDiffOn_qExtendedChart.1.mem_nhds (hWq y hy))
@@ -2328,8 +2328,8 @@ theorem crossfield_target [SigmaCompactSpace M] [DecidableEq M] (h : isCancellin
   exact exists_crossingField_of_lyapunov c.hf c.D c.hε hεr hUc hUs hU'o
     (hU'U.trans interior_subset) hcritU hnr' hLs hLE
 
-end CrossField
+
 
 end
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Topology.Morse.Cancellation.Crossing

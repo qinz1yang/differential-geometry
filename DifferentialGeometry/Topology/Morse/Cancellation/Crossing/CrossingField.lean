@@ -27,6 +27,6 @@ theorem exists_crossing_field (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Bo
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [DecidableEq M]
     {f : M → ℝ} {a' b' : ℝ} {p q : M} (h : isCancellingPair I f a' b' p q) :
     ∃ V' : (x : M) → TangentSpace I x, isCrossingField I f a' b' V' := by
-  exact CrossField.crossfield_target h
+  exact Morse.Cancellation.Crossing.crossfield_target h
 
 end DifferentialGeometry.Topology

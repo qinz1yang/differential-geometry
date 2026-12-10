@@ -13,14 +13,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Metric.Comparison
+namespace DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -32,30 +30,30 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N M : Type*}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
 omit [SigmaCompactSpace N] in
-theorem MetricComparisonOn.metricDerivNorm_of_local_metric
-    {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+theorem metricDerivNorm_of_local_metric
+    {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
     {F : N → M} {K : Set N} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (P : MetricComparisonOn h g F K times order eps)
     (U : TopologicalSpace.Opens N) (hUK : (U : Set N) ⊆ K) (s : ℝ)
     (G : SmoothRiemannianMetric J U)
     (hG : ∀ z : U, ∀ v w : TangentSpace J z,
-      G.inner z v w = (g s).inner (F z) (mfderiv J ThreeSpaceModel F (z : N) v)
-        (mfderiv J ThreeSpaceModel F (z : N) w)) (a : ℕ) (y : U) :
+      G.inner z v w = (g s).inner (F z) (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F (z : N) v)
+        (mfderiv J DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F (z : N) w)) (a : ℕ) (y : U) :
     metricDerivNorm a G ((h s).restrictOpen U) ((h s).restrictOpen U) y =
-      tensor02CovDerivNormWith a (P.jet 0 s) (h s) (h s) (y : N) := by
-  apply DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_eq_tensor02CovDerivNormWith_of_eqOn
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (P.jet 0 s) (h s) (h s) (y : N) := by
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.metricDerivNorm_eq_tensor02CovDerivNormWith_of_eqOn
     U G (h s) (P.jet 0 s)
   intro z slots
   simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
-    metricTensorField_apply]
+    MetricCompatibility.Tensor.metricTensorField_apply]
   erw [P.jet_zero, P.pullback_eq s (z : N) (hUK z.2)]
   rw [hG, SmoothRiemannianMetric.restrictOpen_inner]
 
 end LocalComparison
 
-end DifferentialGeometry.Geometry.Metric.Comparison
+end DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
 end

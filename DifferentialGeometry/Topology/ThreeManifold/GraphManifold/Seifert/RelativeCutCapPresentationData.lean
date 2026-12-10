@@ -20,13 +20,13 @@ open Set Function DifferentialGeometry.Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure RelativeCapNativeProduct {W : CompactCarrier.{u}} {kind : CarrierModel}
     (S : EmbeddedCutSystem W kind) (i : Fin S.count) (k : ℕ) where
   base : PlanarBase.{u} k
   map :
-    (base.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model base.surface.kind).prod (𝓡 1),
+    (base.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model base.surface.kind).prod (𝓡 1),
       kind.model⟯ S.Piece i
   port : Fin k ≃ Fin (S.torusCount i)
   collar : ∀ l p, p ∈ halfCollarSource →
@@ -51,13 +51,13 @@ def relativeCapNativeProductTransport {C W : CompactCarrier.{u}} {kind : Carrier
   collar := hcollar
 
 structure ControlledCapPresentation {M : ConnectedClosedOrientedManifold.{u} 3}
-    {Q : ClosedOrientedManifold.{u} 3} (T : TorusPresentation (NoCuts.carrier M))
+    {Q : ClosedOrientedManifold.{u} 3} (T : TorusPresentation (Geometrization.carrier M))
     (X : SphericalCutCapTransition M.toClosedOrientedManifold Q)
     (j : Fin T.pairing.count) (prot : Finset (Fin T.pairing.count))
     (support frozen : Finset (Fin T.components.count))
     (oldKind : Fin T.components.count → ℕ) where
   presentation : ∀ c : ConnectedComponents X.capped.Carrier,
-    TorusPresentation (NoCuts.carrier (X.capped.component c))
+    TorusPresentation (Geometrization.carrier (X.capped.component c))
   seamEquiv : (Σ c, Fin (presentation c).pairing.count) ≃
     {r : Fin T.pairing.count // r ≠ j}
   marked : {r : Fin T.pairing.count // r ∈ prot} →
@@ -111,4 +111,4 @@ structure ControlledCapPresentation {M : ConnectedClosedOrientedManifold.{u} 3}
     ((presentation c).cutMap z).val = X.capping.coreInclusion x →
       x.val ∈ T.cutMap '' (T.components.piece (origin c i) : Set T.cutCarrier.Carrier)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

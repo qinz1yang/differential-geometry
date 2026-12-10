@@ -14,23 +14,23 @@ namespace FILL910
 
 universe u
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Topology.Manifold.Background
 
 theorem exists_hvol_shape_of_seed {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w) (Λ : ℝ → ℝ)
     (hΛ : ∀ ρ, 0 ≤ Λ ρ) :
     ∀ r R' : ℝ, 0 < r → r < R' → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R' ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
-        ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+        ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
           [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
           (g : SmoothRiemannianMetric ThreeModel X) (p : X),
           ENNReal.ofReal (w * r₀ ^ 3) ≤
-              Integral.Measure.riemannianVolumeMeasure ThreeModel X g (riemannianBallOf g p r₀) →
+              Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure ThreeModel X g (riemannianBallOf g p r₀) →
           (∀ y ∈ riemannianBallOf g p (3 * max r r₀),
             SectionalBoundedBelowAt g y (-Λ (max r r₀))) →
           ∀ x ∈ riemannianClosedBallOf g p r,
-            ENNReal.ofReal (κ * a ^ Module.finrank ℝ ThreeSpace) ≤
-              Integral.Measure.riemannianVolumeMeasure ThreeModel X g
+            ENNReal.ofReal (κ * a ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ≤
+              Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure ThreeModel X g
                 (riemannianBallOf g x a) := by
   intro r R' hr hrR' C hC
   let a : ℝ := min (min (R' - r) 1) (min (1 / (C + 1)) (max r r₀))
@@ -45,7 +45,7 @@ theorem exists_hvol_shape_of_seed {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
   have haC : a ≤ 1 / (C + 1) := (min_le_right _ _).trans (min_le_left _ _)
   have haR : a ≤ max r r₀ := (min_le_right _ _).trans (min_le_right _ _)
   have hR : r₀ ≤ max r r₀ := le_max_right _ _
-  obtain ⟨κ, hκ, hvol⟩ := VolumeComparison.all_centre_volume_lower_bound_of_seed.{u} hr₀ hw (hΛ (max r r₀)) hR ha haR
+  obtain ⟨κ, hκ, hvol⟩ := Volume.all_centre_volume_lower_bound_of_seed.{u} hr₀ hw (hΛ (max r r₀)) hR ha haR
   refine ⟨a, κ, ha, hκ, by linarith, ?_, ?_⟩
   · have hac : a * C ≤ 1 := by
       have h := (le_div_iff₀ hC1).mp haC

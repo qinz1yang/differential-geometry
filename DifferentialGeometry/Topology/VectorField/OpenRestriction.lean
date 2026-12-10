@@ -26,7 +26,7 @@ theorem contMDiff_restrict
   apply h.congr_of_eventuallyEq
   exact Filter.Eventually.of_forall fun y => congrArg
     (fun v : TangentSpace I y => (⟨y, v⟩ : TangentBundle I U))
-    (DifferentialGeometry.Manifold.mpullback_openSubtype I U ⟨x⟩ V y).symm
+    (DifferentialGeometry.Topology.VectorField.mpullback_openSubtype I U ⟨x⟩ V y).symm
 
 theorem contMDiff_tangentSection_opens_iff
     (U : TopologicalSpace.Opens M) (W : ∀ x : U, TangentSpace I x) :

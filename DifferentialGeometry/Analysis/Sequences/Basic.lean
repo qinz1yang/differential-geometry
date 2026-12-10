@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Calculus.Sequences
+namespace DifferentialGeometry.Analysis.Sequences
 
 open Filter
 
@@ -70,4 +70,4 @@ theorem sum_range_one_div_sqrt_mul_lt {D Q : Real} (hD : 1 < D) (hQ : 0 < Q) (n 
           mul_lt_mul_of_pos_left hgeom (inv_pos.2 (Real.sqrt_pos.2 hQ))
   simpa only [one_div] using hmain
 
-end DifferentialGeometry.Analysis.Calculus.Sequences
+end DifferentialGeometry.Analysis.Sequences

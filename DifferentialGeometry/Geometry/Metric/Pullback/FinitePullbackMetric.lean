@@ -71,7 +71,7 @@ private theorem pullbackMetricCoefficients_inCoordinates {n : WithTop ℕ∞}
     ContinuousLinearMap.inCoordinates E (TangentSpace I) (E →L[ℝ] ℝ)
         (fun y => TangentSpace I y →L[ℝ] ℝ) x₀ x x₀ x
         (Bundle.ContMDiffRiemannianMetric.pullbackInner g f x) =
-      DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+      DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
         (ContinuousLinearMap.inCoordinates F (TangentSpace J) (F →L[ℝ] ℝ)
           (fun y => TangentSpace J y →L[ℝ] ℝ) (f x₀) (f x) (f x₀) (f x)
           (g.inner (f x)), inTangentCoordinates I J id f (mfderiv I J f) x₀ x) := by
@@ -86,7 +86,7 @@ private theorem pullbackMetricCoefficients_inCoordinates {n : WithTop ℕ∞}
         (mfderiv I J f x (e.symmL ℝ x v))) = _
     rw [e'.symmL_continuousLinearMapAt (R := ℝ) hfx, e.symmL_apply hx]
   ext v w
-  rw [DifferentialGeometry.CheegerGromovCompactness.pullbackForm_apply,
+  rw [DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm_apply,
     inCoordinates_apply_eq₂ hx hx (by simp),
     inCoordinates_apply_eq₂ hfx hfx (by simp)]
   simp only [Bundle.ContMDiffRiemannianMetric.pullbackInner_apply,
@@ -119,8 +119,8 @@ theorem contMDiffAt_pullbackMetricCoefficients
       (fun z : E →L[ℝ] E →L[ℝ] ℝ => z.flip) :=
     (ContinuousLinearMap.flipₗᵢ (𝕜 := ℝ) (E := E) (Fₗ := E) (Gₗ := ℝ)).contDiff
   have hpf : ContDiff ℝ m
-      (DifferentialGeometry.CheegerGromovCompactness.pullbackForm (E := E) (F := F)) := by
-    unfold DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+      (DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm (E := E) (F := F)) := by
+    unfold DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
       ContinuousLinearMap.bilinearComp
     have hcomp₁ : ContDiff ℝ m
         (fun q : (F →L[ℝ] F →L[ℝ] ℝ) × (E →L[ℝ] F) => q.1.comp q.2) :=
@@ -134,7 +134,7 @@ theorem contMDiffAt_pullbackMetricCoefficients
       hflip₁.clm_comp contDiff_snd
     exact hflipEE.comp hcomp₂
   have hcomp : ContMDiffAt I 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) m
-      (fun y => DifferentialGeometry.CheegerGromovCompactness.pullbackForm (B (f y), D y)) x :=
+      (fun y => DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm (B (f y), D y)) x :=
     (hpf.contMDiff.contMDiffAt).comp x ((hB.comp x hfn).prodMk_space hD)
   rw [contMDiffAt_hom_bundle]
   refine ⟨contMDiffAt_id, hcomp.congr_of_eventuallyEq ?_⟩

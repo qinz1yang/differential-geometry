@@ -7,7 +7,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Filter Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -25,7 +25,7 @@ theorem exists_bilinear_form_limit_subsequence_of_bounded_derivatives
     ∃ (φ : ℕ → ℕ) (gLimit : E → E →L[ℝ] E →L[ℝ] ℝ),
       StrictMono φ ∧ ContDiffOn ℝ ((K - 1 : ℕ) : WithTop ℕ∞) gLimit U ∧
       (∀ S : Set E, IsCompact S → S ⊆ U →
-        MapCPConvergenceOn S (K - 1) (fun i => g (φ i)) gLimit) ∧
+        MapConvergence.MapCPConvergenceOn S (K - 1) (fun i => g (φ i)) gLimit) ∧
       (∀ x ∈ U, ∀ v w, gLimit x v w = gLimit x w v) ∧
       (∀ x ∈ U, ∀ v,
         lower * ‖v‖ ^ 2 ≤ gLimit x v v ∧ gLimit x v v ≤ upper * ‖v‖ ^ 2) := by
@@ -33,4 +33,4 @@ theorem exists_bilinear_form_limit_subsequence_of_bounded_derivatives
   exact exists_bilinear_form_limit_subsequence_of_bounded_derivatives_of_le K hK hU g hg hjets
     lower upper hsymm helliptic
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.Compactness

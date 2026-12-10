@@ -13,7 +13,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
@@ -56,4 +56,4 @@ theorem realizationHomologyIso_naturality {X Y : _root_.SSet.{u}} [X.Finite] [Y.
     congrArg (fun v ↦ _root_.HomologicalComplex.homologyMap v n)
       (realizationChainMap_naturality f R)
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

@@ -21,7 +21,7 @@ theorem IsPLCellOn.exists_annular_disk_of_disk_in_solid_torus {M : Type*}
     (hA : IsAnnulusOn A A₀ A₁) (hAB : A ⊆ B) (hAT : A ⊆ T)
     (hJ : IsPolyhedralSphere (n := 3) 1 J) (hJA : J ⊆ A)
     (hends : Disjoint J (A₀ ∪ A₁)) (hT : IsTopologicalSolidTorus T)
-    (hcarry : CarriesFundamentalGroupOnto A₀ T) (hD : IsPLCellOn 2 D J) (hDT : D ⊆ T) :
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₀ T) (hD : IsPLCellOn 2 D J) (hDT : D ⊆ T) :
     ∃ F : Set M, IsPLCellOn 2 F J ∧ F ⊆ A := by
   rcases hS.exists_disk_in_annulus_or_separating_ends hA hAB hJ hJA hends with h | h
   · exact h
@@ -48,7 +48,7 @@ theorem IsPLHomeomorphInto.exists_interior_filling_of_annular_disk {M : Type*}
     (hS : IsPLCellOn 3 S B) (hA : IsAnnulusOn A A₀ A₁) (hAB : A ⊆ B)
     (hAT : A ⊆ interior (u '' K.space)) (hJ : IsPolyhedralSphere (n := 3) 1 J)
     (hJA : J ⊆ A) (hends : Disjoint J (A₀ ∪ A₁))
-    (hcarry : CarriesFundamentalGroupOnto A₀ (u '' K.space))
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto A₀ (u '' K.space))
     (hD : IsPLCellOn 2 D J) (hDT : D ⊆ interior (u '' K.space)) (htrace : D ∩ B = J) :
     ∃ F C : Set M, IsPLCellOn 2 F J ∧ F ⊆ A ∧ IsPLCellOn 3 C (D ∪ F) ∧
       C ⊆ interior (u '' K.space) ∧ D ∩ F = J := by
@@ -82,14 +82,14 @@ theorem IsPLCellOn.exists_strict_trace_subfamily_retaining_carrier {M ι : Type*
     (hDB : D ⊆ B) (hDT : D ⊆ T) (hJ : ∀ j, IsConnected (J j))
     (hJB : ∀ j, J j ⊆ B) (hclosed : ∀ j, IsClosed (J j))
     (hdis : Pairwise fun j l => Disjoint (J j) (J l))
-    (hcarry : CarriesFundamentalGroupOnto (J k) T) :
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (J k) T) :
     ∃ I : Set ι, k ∈ I ∧ Nat.card I < Nat.card ι ∧
       ((⋃ j, J j) \ D) = ⋃ j : I, J j.1 ∧
       (∀ j : I, Disjoint D (J j.1)) ∧ IsClosed ((⋃ j, J j) \ D) ∧
-      ∀ j, CarriesFundamentalGroupOnto (J j) T → j ∈ I := by
+      ∀ j, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (J j) T → j ∈ I := by
   obtain ⟨I, hcard, htrace, hsep, hclose⟩ :=
     hS.exists_strict_trace_subfamily_after_disk i hD hDB hJ hJB hclosed hdis
-  have hkeep (j : ι) (hj : CarriesFundamentalGroupOnto (J j) T) : j ∈ I := by
+  have hkeep (j : ι) (hj : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (J j) T) : j ∈ I := by
     have hnot : ¬ J j ⊆ D := fun hsub =>
       hT.not_carriesFundamentalGroupOnto_of_subset_isPLCellOn hD hDT
         (hJ j).nonempty hsub hj
@@ -155,10 +155,10 @@ theorem IsPLHomeomorphInto.exists_innermost_disk_cancellation_retaining_carrier
     (hendsA : ∀ j, Disjoint (J j) (Aa₀ ∪ Aa₁))
     (hendsB : ∀ j, Disjoint (J j) (Ba₀ ∪ Ba₁))
     (hdis : Pairwise fun j k => Disjoint (J j) (J k)) (htrace : Ab ∩ Bb = ⋃ j, J j)
-    (k : ι) (hcarry : CarriesFundamentalGroupOnto (J k) (u '' L.space))
+    (k : ι) (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (J k) (u '' L.space))
     (hdisk : ∃ (i : ι) (D : Set M), IsPLCellOn 2 D (J i) ∧ D ⊆ Ba) :
     ∃ I : Set ι, k ∈ I ∧ Nat.card I < Nat.card ι ∧
-      (∀ j, CarriesFundamentalGroupOnto (J j) (u '' L.space) → j ∈ I) ∧
+      (∀ j, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (J j) (u '' L.space) → j ∈ I) ∧
       ∃ (C K : Set M) (ψ : M ≃ₜ M), IsCompact C ∧ C ⊆ interior (u '' L.space) ∧
         C ∩ Bb ⊆ Ba ∧ IsCompact K ∧ K ⊆ interior (u '' L.space) ∧ EqOn ψ id Kᶜ ∧
         IsPLOn 3 3 ψ (interior (u '' P)) ∧ Disjoint K (Aa₀ ∪ Aa₁) ∧

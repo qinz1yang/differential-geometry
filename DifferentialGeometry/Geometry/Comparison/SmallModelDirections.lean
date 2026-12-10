@@ -14,12 +14,11 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Manifold Set Bundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -73,8 +72,8 @@ theorem smallModel_scalar_derivative (F : M → ℝ) (x : S.Carrier)
       mvfderiv I3 F (S.diffeo x) (mfderiv I3 I3 S.diffeo x u) :=
   mvfderiv_comp_apply x hF (S.diffeo.contMDiff.mdifferentiableAt (by simp)) u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [scM : SigmaCompactSpace M] [completeM : CompleteSpace M]
   [bundleM : RiemannianBundle (fun x : M => TangentSpace I3 x)]
@@ -93,7 +92,7 @@ theorem smallModel_intrinsicGeodesic (g : SmoothRiemannianMetric I3 M)
     (p : S.Carrier) (v : TangentSpace I3 p) (t : ℝ) :
     S.diffeo (intrinsicGeodesic (S.metric g) hS p v t) =
       intrinsicGeodesic g hM (S.diffeo p) (mfderiv I3 I3 S.diffeo p v) t :=
-  intrinsicGeodesic_map_of_isometry g S.diffeo (S.metric g) (S.metric_inner g) hS hM p v t
+  Geodesic.Naturality.intrinsicGeodesic_map_of_isometry g S.diffeo (S.metric g) (S.metric_inner g) hS hM p v t
 
 theorem smallModel_minimizingDirection (g : SmoothRiemannianMetric I3 M)
     (hM : IsMetricNorm g) (hS : IsMetricNorm (S.metric g))
@@ -110,4 +109,4 @@ theorem smallModel_minimizingDirection (g : SmoothRiemannianMetric I3 M)
     rw [ContMDiffRiemannianMetric.expMap_smul_eq_intrinsicGeodesic (S.metric g) hS] at hend
     exact hend
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Geometry.Comparison

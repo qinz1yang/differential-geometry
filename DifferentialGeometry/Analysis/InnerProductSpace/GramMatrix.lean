@@ -74,17 +74,17 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 private theorem volume_image_toEuclidean_modelHaar (Y : Set E) :
-    volume (toEuclidean (E := E) '' Y) = DifferentialGeometry.Integral.Measure.modelHaar Y := by
-  rw [← DifferentialGeometry.Integral.Measure.map_toEuclidean_modelHaar_eq_volume (E := E)]
+    volume (toEuclidean (E := E) '' Y) = DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar Y := by
+  rw [← DifferentialGeometry.Analysis.Integration.Measure.Chart.map_toEuclidean_modelHaar_eq_volume (E := E)]
   exact ((toEuclidean (E := E)).toHomeomorph.toMeasurableEquiv.map_apply
-    (μ := DifferentialGeometry.Integral.Measure.modelHaar (E := E)) _).trans
-    (congrArg (fun Z : Set E => DifferentialGeometry.Integral.Measure.modelHaar Z)
+    (μ := DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)) _).trans
+    (congrArg (fun Z : Set E => DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar Z)
       ((toEuclidean (E := E)).injective.preimage_image Y))
 
 private theorem modelHaar_image_linearMap (f : E →ₗ[ℝ] E) (X : Set E) :
-    DifferentialGeometry.Integral.Measure.modelHaar (f '' X) =
-      ENNReal.ofReal |LinearMap.det f| * DifferentialGeometry.Integral.Measure.modelHaar X :=
-  Measure.addHaar_image_linearMap (DifferentialGeometry.Integral.Measure.modelHaar (E := E)) f X
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (f '' X) =
+      ENNReal.ofReal |LinearMap.det f| * DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar X :=
+  Measure.addHaar_image_linearMap (DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)) f X
 
 end HaarAux
 
@@ -95,7 +95,7 @@ theorem exists_linearMap_eq_inner_mul_haar {E : Type*} [NormedAddCommGroup E] [N
     ∃ L : E →ₗ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)),
       (∀ v, ‖L v‖ ^ 2 = G v v) ∧
       ∃ d : ℝ, 0 < d ∧ ∀ X, MeasurableSet X →
-        volume (L '' X) = ENNReal.ofReal d * DifferentialGeometry.Integral.Measure.modelHaar X := by
+        volume (L '' X) = ENNReal.ofReal d * DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar X := by
   classical
   let b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E := Module.finBasis ℝ E
   obtain ⟨e, hON, hspan⟩ :=

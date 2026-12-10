@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Filter Topology Metric
 open scoped NNReal
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace Metric
 
@@ -65,7 +64,7 @@ theorem GeodesicRepresentative.dist_div_tendsto_tangentVector
       EuclideanCone.mk_zero, EuclideanCone.dist_tip, EuclideanCone.radius_mk, dist_comm _ p] using
       dist_base_path_mul_div_tendsto σ r
   rw [σ.dist_tangentVector τ r s]
-  exact dist_div_tendsto_of_joint_comparisonAngle (le_refl 0) σ.length_pos τ.length_pos
+  exact DifferentialGeometry.Geometry.Comparison.dist_div_tendsto_of_joint_comparisonAngle (le_refl 0) σ.length_pos τ.length_pos
     p σ.path τ.path
     (fun _ ht => σ.dist_base_path ⟨ht.1.le, ht.2⟩)
     (fun _ ht => τ.dist_base_path ⟨ht.1.le, ht.2⟩)

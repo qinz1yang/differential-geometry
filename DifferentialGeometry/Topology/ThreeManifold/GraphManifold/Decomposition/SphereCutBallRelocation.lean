@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -27,7 +27,7 @@ local instance relocationCellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) 
   Handle.closedCellIsManifold 2
 
 theorem exists_capRelocation_into_fibrePiece (Q : CompactCarrier.{u}) [ConnectedSpace Q.Carrier]
-    (R : RawGraphPresentation Q) (c : ClosedCell 3 → Q.Carrier)
+    (R : Geometrization.GraphPresentation.RawGraphPresentation Q) (c : ClosedCell 3 → Q.Carrier)
     (hc : IsSmoothEmbedding (𝓡∂ 3) Q.model ∞ c) (hcI : range c ⊆ Q.interior) :
     ∃ Ψ : ℝ → (Q.Carrier ≃ₘ⟮Q.model, Q.model⟯ Q.Carrier),
       ContMDiff (Q.model.prod 𝓘(ℝ, ℝ)) Q.model ∞ (fun x : Q.Carrier × ℝ => Ψ x.2 x.1) ∧

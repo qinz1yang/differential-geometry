@@ -131,13 +131,12 @@ noncomputable section
 open Set Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatWalls
 
 open DifferentialGeometry.Geometry.Euclidean
 
-namespace ClosedTriangle
 
-open TwoConeFold
+
 
 variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
@@ -223,14 +222,14 @@ theorem re_f_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 2 z = 
   exact CompactShape.FoldData.re_f_wallTwo (σ := σ.toCompactShape) D hz' h1' h2'
 
 omit D in
-theorem ne_vertexOne_of_mem_intT {z : ℂ} (hz : z ∈ intT σ) : z ≠ σ.vertexOne := by
+theorem ne_vertexOne_of_mem_intT {z : ℂ} (hz : z ∈ ClosedTriangleGeometryFlatPatches.intT σ) : z ≠ σ.vertexOne := by
   rintro rfl
   have := hz 1
   rw [σ.wallSide_one_vertexOne] at this
   exact lt_irrefl _ this
 
 omit D in
-theorem ne_vertexTwo_of_mem_intT {z : ℂ} (hz : z ∈ intT σ) : z ≠ σ.vertexTwo := by
+theorem ne_vertexTwo_of_mem_intT {z : ℂ} (hz : z ∈ ClosedTriangleGeometryFlatPatches.intT σ) : z ≠ σ.vertexTwo := by
   rintro rfl
   have := hz 0
   rw [σ.wallSide_zero_vertexTwo] at this
@@ -248,7 +247,7 @@ theorem map_nhds_f {z : ℂ} (hz : z ∈ D.U) (h1 : z ≠ σ.vertexOne) (h2 : z 
     exact this
   exact hs.map_nhds_eq_of_surj hsurj
 
-theorem im_f_pos_of_intT {z : ℂ} (hz : z ∈ intT σ) : 0 < (D.f z).im := by
+theorem im_f_pos_of_intT {z : ℂ} (hz : z ∈ ClosedTriangleGeometryFlatPatches.intT σ) : 0 < (D.f z).im := by
   have hzplane : z ∈ (σ.toCompactShape).plane := by
     rw [CompactShape.plane_flat (σ := σ.toCompactShape) (h := rfl)]
     exact mem_univ z
@@ -259,24 +258,24 @@ theorem im_f_pos_of_intT {z : ℂ} (hz : z ∈ intT σ) : 0 < (D.f z).im := by
     exact hz i
   exact CompactShape.FoldData.im_f_pos (σ := σ.toCompactShape) D hzplane hwall
 
-theorem im_f_neg_of_patchOne {z : ℂ} (hz : z ∈ patchOne D) (hT : z ∉ σ.triangle) :
+theorem im_f_neg_of_patchOne {z : ℂ} (hz : z ∈ ClosedTriangleGeometryFlatPatches.patchOne D) (hT : z ∉ σ.triangle) :
     (D.f z).im < 0 := by
-  have h := im_f_pos_of_intT D (refl_mem_intT_of_patchOne D hz hT)
+  have h := im_f_pos_of_intT D (ClosedTriangleGeometryFlatPatches.refl_mem_intT_of_patchOne D hz hT)
   rw [f_refl' D 1 hz.1, conj_im] at h
   linarith
 
-theorem im_f_neg_of_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) (hT : z ∉ σ.triangle) :
+theorem im_f_neg_of_patchTwo {z : ℂ} (hz : z ∈ ClosedTriangleGeometryFlatPatches.patchTwo D) (hT : z ∉ σ.triangle) :
     (D.f z).im < 0 := by
-  have h := im_f_pos_of_intT D (refl_mem_intT_of_patchTwo D hz hT)
+  have h := im_f_pos_of_intT D (ClosedTriangleGeometryFlatPatches.refl_mem_intT_of_patchTwo D hz hT)
   rw [f_refl' D 2 hz.1, conj_im] at h
   linarith
 
-theorem im_f_neg_of_patchZero {z : ℂ} (hz : z ∈ patchZero D) (hT : z ∉ σ.triangle) :
+theorem im_f_neg_of_patchZero {z : ℂ} (hz : z ∈ ClosedTriangleGeometryFlatPatches.patchZero D) (hT : z ∉ σ.triangle) :
     (D.f z).im < 0 := by
-  have h := im_f_pos_of_intT D (refl_mem_intT_of_patchZero D hz hT)
+  have h := im_f_pos_of_intT D (ClosedTriangleGeometryFlatPatches.refl_mem_intT_of_patchZero D hz hT)
   rw [f_refl' D 0 hz.1, conj_im] at h
   linarith
 
-end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatWalls

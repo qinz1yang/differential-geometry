@@ -13,7 +13,7 @@ noncomputable section
 open MeasureTheory Metric Set
 open scoped ENNReal ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 variable {d : ℕ}
 
@@ -55,12 +55,11 @@ theorem nirenbergTestFunction_tsupport_subset_cthickening
     rw [heq, norm_smul]
     simp only [PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs, le_refl]
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth
 
 variable {d : ℕ}
 
@@ -96,17 +95,17 @@ private theorem memLp_nirenbergTestFunction_partial
       ((memLp_cutoff_partial hη hηc j).fun_mul (memLp_diffQuot_two k h hu)))
 
 theorem memWkp_nirenbergTestFunction
-    {u η : E → ℝ} (hu : MemWkp 1 2 u univ)
+    {u η : E → ℝ} (hu : Sobolev.Euclidean.MemWkp 1 2 u univ)
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
     (k : Fin d) (h : ℝ) :
-    MemWkp 1 2 (nirenbergTestFunction k h η u) univ := by
+    Sobolev.Euclidean.MemWkp 1 2 (nirenbergTestFunction k h η u) univ := by
   have huLp : MemLp u 2 volume := by simpa only [Measure.restrict_univ] using hu.memLp
-  apply MemWkp.one_iff_memW1p.mpr
+  apply Sobolev.Euclidean.MemWkp.one_iff_memW1p.mpr
   refine ⟨?_, fun j => ?_⟩
-  · simpa only [Measure.restrict_univ] using DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.memLp_nirenbergTestFunction hη.continuous hηc huLp k h
-  let g := chosenWeakPartialOrZero 2 j u univ
+  · simpa only [Measure.restrict_univ] using DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.memLp_nirenbergTestFunction hη.continuous hηc huLp k h
+  let g := Sobolev.Euclidean.chosenWeakPartialOrZero 2 j u univ
   have hgLp : MemLp g 2 volume := by
-    simpa only [Measure.restrict_univ] using chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
+    simpa only [Measure.restrict_univ] using Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
   let G := diffQuot k (-h) (fun x => (η x)^2 * diffQuot k h g x +
     2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1) * diffQuot k h u x)
   have hderivLp : MemLp G 2 volume := memLp_nirenbergTestFunction_partial huLp hgLp hη hηc k j h
@@ -114,18 +113,18 @@ theorem memWkp_nirenbergTestFunction
   · simpa only [Measure.restrict_univ] using hderivLp
   · exact hasWeakPartialDeriv_nirenbergTestFunction k j h hη
       (hu.memLp.locallyIntegrable (by norm_num))
-      ((chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j).locallyIntegrable (by norm_num))
-      (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j)
+      ((Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j).locallyIntegrable (by norm_num))
+      (Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j)
 
 theorem memWkp_nirenbergTestFunction_of_memWkp_local
-    {Ω : Set E} (hΩ : IsOpen Ω) {u η : E → ℝ} (hu : MemWkp 1 2 u Ω)
+    {Ω : Set E} (hΩ : IsOpen Ω) {u η : E → ℝ} (hu : Sobolev.Euclidean.MemWkp 1 2 u Ω)
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
     (k : Fin d) (h : ℝ) (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
-    MemWkp 1 2 (nirenbergTestFunction k h η u) univ := by
+    Sobolev.Euclidean.MemWkp 1 2 (nirenbergTestFunction k h η u) univ := by
   obtain ⟨δ, χ, _, _, hχ, hχc, _, hχone, hχs⟩ :=
-    exists_smooth_cutoff_with_neighborhood (hηc.cthickening (r := |h|)) hΩ hηs
-  obtain ⟨C, _, hC⟩ := exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hχ hχc 1
-  have hv : MemWkp 1 2 (fun x => χ x * u x) Ω :=
+    Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood (hηc.cthickening (r := |h|)) hΩ hηs
+  obtain ⟨C, _, hC⟩ := Sobolev.Euclidean.exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hχ hχc 1
+  have hv : Sobolev.Euclidean.MemWkp 1 2 (fun x => χ x * u x) Ω :=
     hu.smul_smooth_bounded 1 (by norm_num) hΩ hχ (fun j hj x _ => hC x j hj)
   have hvs : tsupport (fun x => χ x * u x) ⊆ Ω :=
     (tsupport_smul_subset_left χ u).trans hχs
@@ -138,13 +137,13 @@ theorem memWkp_nirenbergTestFunction_of_memWkp_local
   rw [heq]
   exact memWkp_nirenbergTestFunction hvu hη hηc k h
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

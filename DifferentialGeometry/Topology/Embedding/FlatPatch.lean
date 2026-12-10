@@ -39,8 +39,8 @@ theorem isImmersionAtOfComplement_of_flat_patch
   let C := Ψ.symm.trans A
   apply IsImmersionAtOfComplement.mk_of_charts L χ.symm.toOpenPartialHomeomorph
     C.toPartialDiffeomorph.toOpenPartialHomeomorph (χ.map_source hx) (mem_univ _)
-    (DifferentialGeometry.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas χ.symm)
-    (DifferentialGeometry.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas χ.symm)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
       C.toPartialDiffeomorph)
   · exact fun _ _ => mem_univ _
   · intro y hy

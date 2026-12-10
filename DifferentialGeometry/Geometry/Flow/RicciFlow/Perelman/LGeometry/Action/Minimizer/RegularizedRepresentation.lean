@@ -6,9 +6,6 @@ public section
 
 set_option autoImplicit false
 open Set Function Filter
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -17,12 +14,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [TopologicalSpace.MetrizableSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedCurve_eqOn_of_minimal
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b : ℝ} (hb : 0 < b) (hreg : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.regular)
     (η : ℝ → M) (hη : ContMDiff 𝓘(ℝ, ℝ) I 1 η)
     (hmin : ∀ δ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 δ → δ 0 = η 0 → δ b = η b →
@@ -42,9 +39,9 @@ theorem exists_lRegularizedCurve_eqOn_of_minimal
     hsrc hrep hreg hmin
   obtain ⟨α, hαeq, e, he, hαsol⟩ := exists_lRegularizedExtOn S hS T 0 b hb η hη.contMDiffOn hreg hsol
   have hα0 : α 0 = η 0 := hαeq ⟨le_rfl, hb.le⟩
-  let Z : TangentSpace I (η 0) := (2 : ℝ)⁻¹ • lVelocity (I := I) α 0
-  have hvel : lVelocity (I := I) α 0 = 2 • Z := by
-    have hh : lVelocity (I := I) α 0 = (2 : ℝ) • Z := by
+  let Z : TangentSpace I (η 0) := (2 : ℝ)⁻¹ • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) α 0
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) α 0 = 2 • Z := by
+    have hh : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) α 0 = (2 : ℝ) • Z := by
       simp only [Z]
       exact (smul_inv_smul₀ (by norm_num : (2 : ℝ) ≠ 0) _).symm
     exact hh.trans (Nat.cast_smul_eq_nsmul ℝ 2 Z)
@@ -56,10 +53,10 @@ theorem exists_lRegularizedCurve_eqOn_of_minimal
   refine ⟨Z, ⟨α, Ioo (-e) (b + e), isOpen_Ioo, isPreconnected_Ioo, h0, hbe, hcurve⟩, ?_⟩
   exact (lRegularizedCurve_eqIcc S hS T b e hb.le he hcurve).trans hαeq
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lMinimizingVector_of_minimal
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b : ℝ} (hb : 0 < b) (hreg : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.regular)
     (η : ℝ → M) (hη : ContMDiff 𝓘(ℝ, ℝ) I 1 η)
     (hmin : ∀ δ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 δ → δ 0 = η 0 → δ b = η b →

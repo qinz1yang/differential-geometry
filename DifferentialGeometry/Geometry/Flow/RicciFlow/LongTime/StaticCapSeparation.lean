@@ -17,11 +17,11 @@ universe u
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {parameters : CutoffParameters}
 
 theorem not_regularCrossing_window_tip {j : Fin H.eventCount}
     (G : GeometricCutoffRecord H j parameters) (b : (H.event j).RetainedBoundaryIndex)
-    (hx : (0 : ThreeSpace) ∈ standardCapWindow parameters.modelRadius)
+    (hx : (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow parameters.modelRadius)
     (p : (H.stage j.castSucc).Carrier) :
     ¬ (H.event j).RegularCrossing p ((G.static b).window ⟨0, hx⟩) := by
   rintro ⟨o, -, -, ho⟩
@@ -54,9 +54,9 @@ theorem not_regularCrossing_window_tip {j : Fin H.eventCount}
 
 theorem exists_neckChart_of_regularCrossing_window {i : Fin H.eventCount}
     (G : GeometricCutoffRecord H i parameters) (b : (H.event i).RetainedBoundaryIndex)
-    (z : standardCapWindow parameters.modelRadius) {y : (H.stage i.castSucc).Carrier}
+    (z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow parameters.modelRadius) {y : (H.stage i.castSucc).Carrier}
     (hy : (H.event i).RegularCrossing y ((G.static b).window z)) :
-    ∃ w : neckBuffer (G.delta b.1.1), ((G.neck b.1.1).chart w).1 = y ∧
+    ∃ w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.delta b.1.1), ((G.neck b.1.1).chart w).1 = y ∧
       |w.1.2| ≤ 1 + ((G.static b).delta)⁻¹ := by
   obtain ⟨o, -, hoy, ho⟩ := hy
   have hP := (H.event i).transition.trace.presentation.injective
@@ -66,7 +66,7 @@ theorem exists_neckChart_of_regularCrossing_window {i : Fin H.eventCount}
   have hsδ : 0 < ((G.static b).delta)⁻¹ := inv_pos.mpr (G.static b).neck.delta_pos
   rcases (G.static b).window_mem_cases z with ⟨r, hr⟩ | ⟨k, hk⟩
   · have h1 : o.1 = ((G.static b).retainedPoint r).1 := hC (hP (hO.trans hr.symm))
-    have hrb : r.1 ∈ neckBuffer (G.static b).delta := by
+    have hrb : r.1 ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b).delta := by
       constructor <;> linarith [r.2.1, r.2.2]
     refine ⟨⟨(r.1.1, (if b.1.2 then (1 : ℝ) else -1) * (1 + r.1.2)),
       G.recenter_in_buffer b ⟨r.1, hrb⟩⟩, ?_, ?_⟩
@@ -92,14 +92,14 @@ theorem exists_neckChart_of_regularCrossing_window {i : Fin H.eventCount}
     rw [(H.event i).transition.trace.capping.core_cap_intersection] at hmem
     obtain ⟨ζ, hζ⟩ := hmem
     have h2 : (H.event i).transition.trace.tubes.coreBoundarySphere b.1 ζ = o.1 := hC hζ
-    have hw := G.tube_in_buffer b.1.1 (ζ, TubeSystem.boundaryLevel b.1.2)
+    have hw := G.tube_in_buffer b.1.1 (ζ, DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b.1.2)
     refine ⟨⟨_, hw⟩, ?_, ?_⟩
-    · have h := G.tube_eq b.1.1 (ζ, TubeSystem.boundaryLevel b.1.2) hw
+    · have h := G.tube_eq b.1.1 (ζ, DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b.1.2) hw
       rw [← h, ← hoy, ← h2]
       rfl
-    · have hlev : |((TubeSystem.boundaryLevel b.1.2 : Icc (-2 : ℝ) 2) : ℝ)| = 1 := by
-        cases b.1.2 <;> simp [TubeSystem.boundaryLevel]
-      change |((TubeSystem.boundaryLevel b.1.2 : Icc (-2 : ℝ) 2) : ℝ)| ≤ _
+    · have hlev : |((DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b.1.2 : Icc (-2 : ℝ) 2) : ℝ)| = 1 := by
+        cases b.1.2 <;> simp [DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel]
+      change |((DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b.1.2 : Icc (-2 : ℝ) 2) : ℝ)| ≤ _
       rw [hlev]
       linarith
 
@@ -107,11 +107,11 @@ end GeometricCutoffRecord
 
 namespace IncomingBackwardNeck
 
-variable {H : ObservedHistory.{u}}
+variable {H : EventData.ObservedHistory.{u}}
 
 theorem backwardTrace_point_eq_stageChart {i j : Fin H.eventCount}
-    {δ : ℝ} {k : ℕ} {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
-    (B : IncomingBackwardNeck H i neck r) (w : neckBuffer δ)
+    {δ : ℝ} {k : ℕ} {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
+    (B : IncomingBackwardNeck H i neck r) (w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)
     {hl : j.succ ≤ i.castSucc} {y : (H.stage i.castSucc).Carrier}
     (A : BackwardPointTrace H j.succ i.castSucc hl y) (hy : (neck.chart w).1 = y) :
     ∀ (d : ℕ) (m : Fin H.eventCount), i.val - m.val = d →
@@ -157,16 +157,16 @@ end IncomingBackwardNeck
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {parameters : CutoffParameters}
 
 theorem stageChart_ne_window_tip {i j : Fin H.eventCount} (hji : j.val < i.val)
     (G : GeometricCutoffRecord H j parameters) (b : (H.event j).RetainedBoundaryIndex)
-    (hx : (0 : ThreeSpace) ∈ standardCapWindow parameters.modelRadius)
-    {δ : ℝ} {k : ℕ} {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
+    (hx : (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow parameters.modelRadius)
+    {δ : ℝ} {k : ℕ} {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
     (B : IncomingBackwardNeck H i neck r) (ha : H.time i.succ - r ^ 2 < H.time j.succ)
     (hn : H.time i.succ - r ^ 2 <
       H.time (⟨j.val + 1, by omega⟩ : Fin H.eventCount).succ)
-    (w : neckBuffer δ) :
+    (w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :
     B.stageChart ⟨j.val + 1, by omega⟩ (by change j.val + 1 ≤ i.val; omega) hn w ≠
       (G.static b).window ⟨0, hx⟩ := by
   intro h
@@ -200,20 +200,20 @@ theorem time_sub_le_half_nominalRadius_sq {i j : Fin H.eventCount}
 theorem sep_static {e₁ e₂ : Fin H.eventCount} (hl : e₁.succ ≤ e₂.castSucc)
     (G₁ : GeometricCutoffRecord H e₁ parameters) (G₂ : GeometricCutoffRecord H e₂ parameters)
     {y : (H.stage e₂.castSucc).Carrier} (A : BackwardPointTrace H e₁.succ e₂.castSucc hl y)
-    (b : (H.event e₁).RetainedBoundaryIndex) (x : standardCapWindow parameters.modelRadius)
+    (b : (H.event e₁).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow parameters.modelRadius)
     (hanchor : A.point e₁.succ le_rfl hl = (G₁.static b).window x)
-    (hx0 : (0 : ThreeSpace) ∈ standardCapWindow parameters.modelRadius)
+    (hx0 : (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow parameters.modelRadius)
     {y₂ : (H.stage e₂.succ).Carrier} (hcross : (H.event e₂).RegularCrossing y y₂)
-    (b₂ : (H.event e₂).RetainedBoundaryIndex) (z₂ : standardCapWindow parameters.modelRadius)
+    (b₂ : (H.event e₂).RetainedBoundaryIndex) (z₂ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow parameters.modelRadius)
     (heq : (G₂.static b₂).window z₂ = y₂)
     (hT : H.time e₂.succ - (G₂.nominalRadius ⟨b₂.1.1⟩) ^ 2 < H.time e₁.succ) :
     ∃ (hji : e₁.val < e₂.val) (hn : H.time e₂.succ - (G₂.nominalRadius ⟨b₂.1.1⟩) ^ 2 <
         H.time (⟨e₁.val + 1, by omega⟩ : Fin H.eventCount).succ)
-      (w : neckBuffer (G₂.delta b₂.1.1)),
+      (w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G₂.delta b₂.1.1)),
       |w.1.2| ≤ 1 + ((G₂.static b₂).delta)⁻¹ ∧
       (G₂.backward b₂.1.1).stageChart ⟨e₁.val + 1, by omega⟩
           (by change e₁.val + 1 ≤ e₂.val; omega) hn w = (G₁.static b).window x ∧
-      ∀ w' : neckBuffer (G₂.delta b₂.1.1),
+      ∀ w' : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G₂.delta b₂.1.1),
         (G₂.backward b₂.1.1).stageChart ⟨e₁.val + 1, by omega⟩
             (by change e₁.val + 1 ≤ e₂.val; omega) hn w' ≠
           (G₁.static b).window ⟨0, hx0⟩ := by

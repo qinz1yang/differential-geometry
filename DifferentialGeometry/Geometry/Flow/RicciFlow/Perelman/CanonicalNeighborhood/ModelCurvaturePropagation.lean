@@ -18,9 +18,9 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -43,7 +43,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
     (hdepth : 2 * localPropagationRadius CStar ≤ X.depth i)
     (hbound : ∀ (w : (X.term i).M) (t : ℝ), t ∈ Icc (-X.depth i) 0 →
       2 ≤ (X.term i).S.scalar t w →
-      (∀ a : TangentSpace Topology.Manifold.ThreeSpaceModel w, |scalarDifferential (X.term i).S t w a| ≤
+      (∀ a : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel w, |Evolution.Curvature.scalarDifferential (X.term i).S t w a| ≤
         2 * CStar * ((X.term i).S.scalar t w * Real.sqrt ((X.term i).S.scalar t w)) *
           Real.sqrt (((X.term i).S.metric t).inner w a a)) ∧
       |derivWithin (fun rho : ℝ => (X.term i).S.scalar rho w) (Iic t) t| ≤
@@ -55,7 +55,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
         (localPropagationRadius CStar) (localPropagationRadius CStar) L →
         -6 * (X.scale i)⁻¹ * Phi 0 ≤ (X.term i).S.scalar v y ∧
           (X.term i).S.scalar v y ≤ 4 * L ∧
-          Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S v y) ≤
+          Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S v y) ≤
             4 * Real.sqrt 3 * (L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i) := by
   let S := (X.term i).S
   let L := 1 + |S.scalar s z|
@@ -75,7 +75,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
   intro y v hmem
   have hv : v ∈ (X.interval i).carrier := hJ (hwin hmem.2)
   have hscalar : S.scalar v y ≤ 4 * L := by
-    have hh := scalar_le_of_left_derivative_bounds (I := Topology.Manifold.ThreeSpaceModel) (X.term i).isSolution
+    have hh := scalar_le_of_left_derivative_bounds (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (X.term i).isSolution
       (Q := 1) (Hd := X.depth i) (t0 := 0) (L := L) (s := s) (v := v) (z := z) (y := y)
       hCStar zero_lt_one hL1 hdepth
       (by simpa only [div_one, zero_sub] using hJ)
@@ -95,7 +95,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
   have hbridge : RmNormBoundOn S (2 * Real.sqrt 3) :=
     fun t w basis horth a ha =>
       sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le S t w basis horth ha
-  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := Topology.Manifold.ThreeSpaceModel)
+  have hrm := sqrt_rmNormSq_le_of_scalar_le (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     (mul_nonneg (by norm_num) (Real.sqrt_nonneg 3)) hbridge hPhi' hpinch hdim hv y hL hscalar
   have hrhs : 2 * (2 * Real.sqrt 3) *
       (L + DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (4 * L) +
@@ -109,7 +109,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
   simpa only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_zero, mul_assoc] using hlower
 
 theorem local_propagation_of_modelBound
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -120,7 +120,7 @@ theorem local_propagation_of_modelBound
                 ∀ y v, (y, v) ∈ frozenBackwardCylinder (X.term i).S z s c c L →
                   -6 * (X.scale i)⁻¹ * Phi 0 ≤ (X.term i).S.scalar v y ∧
                   (X.term i).S.scalar v y ≤ 4 * L ∧
-                  Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S v y) ≤
+                  Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S v y) ≤
                     C * (L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i) := by
   obtain ⟨epsStar, CStar, hepsStar, hCStar, hGP⟩ :=
     good_point_derivatives_of_modelCurvatureBound hmod
@@ -135,7 +135,7 @@ theorem local_propagation_of_modelBound
       (Subset.rfl : Ioo (-(2 * X.depth i)) 0 ⊆ Ioo (-(2 * X.depth i)) 0)
   have hbnd : ∀ (w : (X.term i).M) (t : ℝ), t ∈ Icc (-X.depth i) 0 →
       2 ≤ (X.term i).S.scalar t w →
-      (∀ a : TangentSpace Topology.Manifold.ThreeSpaceModel w, |scalarDifferential (X.term i).S t w a| ≤
+      (∀ a : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel w, |Evolution.Curvature.scalarDifferential (X.term i).S t w a| ≤
         2 * CStar * ((X.term i).S.scalar t w * Real.sqrt ((X.term i).S.scalar t w)) *
           Real.sqrt (((X.term i).S.metric t).inner w a a)) ∧
       |derivWithin (fun rho : ℝ => (X.term i).S.scalar rho w) (Iic t) t| ≤
@@ -158,11 +158,11 @@ theorem canonical_neighborhood_local_propagation {kappa : ℝ} :
                 ∀ y v, (y, v) ∈ frozenBackwardCylinder (X.term i).S z s c c L →
                   -6 * (X.scale i)⁻¹ * Phi 0 ≤ (X.term i).S.scalar v y ∧
                   (X.term i).S.scalar v y ≤ 4 * L ∧
-                  Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S v y) ≤
+                  Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S v y) ≤
                     C * (L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i) := by
   exact local_propagation_of_modelBound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
-      (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]))
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (by simp [ThreeSpace]))
 
 theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} :
     ∃ epsStar : ℝ, 0 < epsStar ∧
@@ -268,8 +268,8 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -277,7 +277,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem pinching_term_le_of_scale_ge_one
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
@@ -299,21 +299,20 @@ private theorem pinching_term_le_of_scale_ge_one
   rw [div_le_iff₀ hspos]
   nlinarith
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-open DifferentialGeometry.Geometry.Neck
 
 theorem exists_local_curvature_cylinder_at_scale
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -325,7 +324,7 @@ theorem exists_local_curvature_cylinder_at_scale
                 y ∈ riemannianClosedBallOf ((X.term i).S.metric 0) z
                   (c / Real.sqrt (3 * Q)) →
                 (X.term i).S.scalar t y ≤ 12 * Q ∧
-                Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S t y) ≤
+                Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S t y) ≤
                   C * (3 + 13 * Phi 1) * Q := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ := local_propagation_of_modelBound hmod
   refine ⟨epsStar, c, C, hepsStar, hc, hC, ?_⟩
@@ -351,7 +350,7 @@ theorem exists_local_curvature_cylinder_at_scale
   have hmem : (y, t) ∈ frozenBackwardCylinder (X.term i).S z 0 c c L :=
     ⟨hy.trans (ENNReal.ofReal_le_ofReal hrad), htime ht⟩
   obtain ⟨_, hsc, hrm⟩ := hpi.2 y t hmem
-  have hPhiBound := pinching_term_le_of_scale_ge_one hPhi hscale hQ hLQ
+  have hPhiBound := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.pinching_term_le_of_scale_ge_one hPhi hscale hQ hLQ
   have hcurv : C * (L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i) ≤
       C * (3 + 13 * Phi 1) * Q := by
     calc _ ≤ C * (3 * Q + 13 * Phi 1 * Q) := by gcongr
@@ -359,7 +358,7 @@ theorem exists_local_curvature_cylinder_at_scale
   exact ⟨by linarith, hrm.trans hcurv⟩
 
 theorem exists_rescaled_local_curvature_cylinder
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -373,7 +372,7 @@ theorem exists_rescaled_local_curvature_cylinder
                 ∀ y : (X.term i).M, ∀ t ∈ Icc (-(c / 3)) 0,
                   y ∈ riemannianClosedBallOf (S.metric 0) z (c / Real.sqrt 3) →
                   S.scalar t y ≤ 12 ∧
-                  Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1) := by
+                  Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1) := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hbound⟩ :=
     exists_local_curvature_cylinder_at_scale hmod
   refine ⟨epsStar, c, C, hepsStar, hc, hC, ?_⟩
@@ -417,10 +416,10 @@ theorem exists_rescaled_local_curvature_cylinder
       calc Q⁻¹ * (X.term i).S.scalar (parabolicTime 0 Q t) y
           ≤ Q⁻¹ * (12 * Q) := mul_le_mul_of_nonneg_left hsc (inv_nonneg.mpr hQ.le)
         _ = 12 := by field_simp
-    · change Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ _
+    · change Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) ≤ _
       rw [rmNormSq_paraSolution, Real.sqrt_mul (sq_nonneg Q⁻¹),
         Real.sqrt_sq (inv_nonneg.mpr hQ.le)]
-      calc Q⁻¹ * Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S (parabolicTime 0 Q t) y)
+      calc Q⁻¹ * Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S (parabolicTime 0 Q t) y)
           ≤ Q⁻¹ * (C * (3 + 13 * Phi 1) * Q) :=
             mul_le_mul_of_nonneg_left hrm (inv_nonneg.mpr hQ.le)
         _ = C * (3 + 13 * Phi 1) := by field_simp
@@ -430,13 +429,13 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 section NormalizedEscapeGeodesic
 
 noncomputable section
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Geodesic.Equation
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -448,15 +447,15 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} :
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ y : (X.term i).M, 12 < (X.term i).S.scalar 0 y →
-              let L := Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y
+              let L := DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y
               ∃ (γ : ℝ → (X.term i).M) (s : ℝ), s ∈ Ico 0 L ∧
                 γ 0 = (X.term i).basepoint ∧ γ L = y ∧
-                ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ γ ∧
+                ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ γ ∧
                 (∀ t, IsGeodesicAt ((X.term i).S.metric 0) γ t) ∧
                 (∀ t, ((X.term i).S.metric 0).inner (γ t)
-                  (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel γ t 1) (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel γ t 1) = 1) ∧
+                  (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel γ t 1) (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel γ t 1) = 1) ∧
                 (∀ t ∈ Icc 0 L, ∀ v ∈ Icc 0 L,
-                  Geometry.Metric.metricDistance ((X.term i).S.metric 0) (γ t) (γ v) = |t - v|) ∧
+                  DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (γ t) (γ v) = |t - v|) ∧
                 (X.term i).S.scalar 0 (γ s) = 2 ∧
                 (∀ t ∈ Ioc s L, 2 < (X.term i).S.scalar 0 (γ t)) ∧ c < L - s := by
   obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation
@@ -465,7 +464,7 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} :
   filter_upwards [hprop eps heps hle sigma hsigma Phi hPhi X] with i hi
   intro y hy
   let _ : ConnectedSpace (X.term i).M := X.connected i
-  let L := Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y
+  let L := DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
     exact ⟨by linarith [X.depth_pos i], le_rfl⟩
@@ -479,17 +478,17 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} :
       ((X.term i).S.metric 0) ⟨X.complete i 0 hzero⟩ (X.term i).basepoint y hpq
   change γ L = y at hend
   change ∀ t ∈ Icc 0 L, ∀ v ∈ Icc 0 L,
-    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (γ t) (γ v) = |t - v| at hdist
+    DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (γ t) (γ v) = |t - v| at hdist
   have hL : 0 ≤ L := ENNReal.toReal_nonneg
   have hcont : Continuous (fun t => (X.term i).S.scalar 0 (γ t)) :=
-    (metricScalar_smooth (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)).continuous.comp hsmooth.continuous
+    (metricScalar_smooth (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0)).continuous.comp hsmooth.continuous
   obtain ⟨s, hs, hscalar, htail⟩ := hcont.continuousOn.exists_eq_and_forall_gt hL
     (show (X.term i).S.scalar 0 (γ 0) ≤ 2 by rw [hstart, X.base_one]; norm_num)
     (show 2 < (X.term i).S.scalar 0 (γ L) by rw [hend]; linarith)
   refine ⟨γ, s, hs, hstart, hend, hsmooth, hgeo, hunit, hdist, hscalar, htail, ?_⟩
   by_contra h
   change ¬ c / Real.sqrt 3 < L - s at h
-  have hnear : Geometry.Metric.metricDistance ((X.term i).S.metric 0) (γ s) y ≤ c / Real.sqrt 3 := by
+  have hnear : DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (γ s) y ≤ c / Real.sqrt 3 := by
     rw [← hend, hdist s ⟨hs.1, hs.2.le⟩ L ⟨hL, le_rfl⟩,
       abs_of_nonpos (sub_nonpos.mpr hs.2.le)]
     linarith [le_of_not_gt h]

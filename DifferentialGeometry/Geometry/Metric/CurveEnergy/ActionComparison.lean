@@ -13,7 +13,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -37,13 +37,13 @@ theorem intervalIntegral_energy_add_potential_le
     (∫ t in a..b,
       (1 / 2) * (h t).inner (alpha t) (mfderiv 𝓘(ℝ, ℝ) I alpha t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I alpha t (1 : ℝ)) + 2 * t ^ 2 * V t (alpha t)) ≤
-      L / 2 * curveEnergy g alpha a b + (2 * C / 3) * (b ^ 3 - a ^ 3) := by
+      L / 2 * Comparison.curveEnergy g alpha a b + (2 * C / 3) * (b ^ 3 - a ^ 3) := by
   have hi := (href.const_mul (L / 2)).sub hint
   have hlow := intervalIntegral.integral_ge_of_mul_sq_le hab hi (C := -(2 * C)) (fun t ht => ?_)
   · rw [intervalIntegral.integral_sub (href.const_mul (L / 2)) hint,
       intervalIntegral.integral_const_mul] at hlow
     change -(2 * C) / 3 * (b ^ 3 - a ^ 3) ≤
-      L / 2 * curveEnergy g alpha a b -
+      L / 2 * Comparison.curveEnergy g alpha a b -
         (∫ t in a..b,
           (1 / 2) * (h t).inner (alpha t) (mfderiv 𝓘(ℝ, ℝ) I alpha t (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I alpha t (1 : ℝ)) + 2 * t ^ 2 * V t (alpha t)) at hlow
@@ -52,4 +52,4 @@ theorem intervalIntegral_energy_add_potential_le
   have hs := mul_le_mul_of_nonneg_left (hpot t ht) (by positivity : 0 ≤ 2 * t ^ 2)
   nlinarith
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.CurveEnergy

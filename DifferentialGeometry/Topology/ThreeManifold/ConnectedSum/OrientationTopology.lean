@@ -10,7 +10,7 @@ noncomputable section
 open Set Function Manifold Topology TopologicalSpace Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
+namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum
 open DifferentialGeometry.Topology ConnectedSumQuotient
 
 universe u v
@@ -53,4 +53,4 @@ theorem range_interior_left_right_union_seamChartX_source :
   · exact Or.inl (Or.inr h)
   · exact Or.inr h
 
-end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
+end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum

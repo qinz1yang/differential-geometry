@@ -11,7 +11,7 @@ section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Schauder.Holder
 
 variable {X : Type*} [PseudoEMetricSpace X] {ι : Type*} [Fintype ι]
   {Y : ι → Type*} [∀ i, PseudoEMetricSpace (Y i)] {s : Set X}
@@ -30,7 +30,7 @@ theorem exists_holderOnWith_pi_of_components
     gcongr
     exact Finset.single_le_sum (fun _ _ => zero_le) (Finset.mem_univ i))
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Schauder.Holder
 
 end
 
@@ -58,7 +58,7 @@ private theorem exists_holderOnWith_clm_of_basis
     change b.equivFun.symm (Pi.single i 1) = b i
     simp
   obtain ⟨K, hK⟩ :=
-    DifferentialGeometry.Analysis.Calculus.exists_holderOnWith_pi_of_components
+    DifferentialGeometry.Analysis.Schauder.Holder.exists_holderOnWith_pi_of_components
       (f := fun x => e (f x)) (fun i => by simpa only [he] using hf i)
   refine ⟨‖e.symm.toContinuousLinearMap‖₊ * K, ?_⟩
   have hh := e.symm.lipschitzWith.holderWith.comp_holderOnWith hK

@@ -12,15 +12,12 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.SeqBallNormalChartData
 
-open Bundle Set Filter _root_.Topology
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open _root_.Bundle Set Filter _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -29,11 +26,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-namespace SeqBallNormalChartData
+
 
 omit [CompleteSpace E] in
 def chartMap
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
     (x : (X.obj k).M) : E → (X.obj k).M :=
@@ -45,7 +42,7 @@ def chartMap
 
 omit [CompleteSpace E] in
 theorem chartMap_of_boundedGeometryNormalChartData
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) (k : Nat) (x : (X.obj k).M) :
     (letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -57,7 +54,7 @@ theorem chartMap_of_boundedGeometryNormalChartData
 
 omit [CompleteSpace E] in
 theorem exists_metricDerivBound_of_lt_radius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (j : Nat) (x : (X.obj j).M)
     (q : Nat) :
@@ -83,7 +80,7 @@ theorem exists_metricDerivBound_of_lt_radius
 
 omit [CompleteSpace E] in
 theorem exists_metricBounds_of_lt_radius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (hreal : hd.RealizesDistance)
     {n j : Nat} (x : (X.obj j).M)
@@ -132,7 +129,7 @@ theorem exists_metricBounds_of_lt_radius
 
 omit [CompleteSpace E] in
 theorem offShell_metricDerivBound_of_radius_eq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) {n j : Nat} (x : (X.obj j).M) :
     letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
@@ -152,7 +149,7 @@ theorem offShell_metricDerivBound_of_radius_eq
   have h := b.deriv q
   rwa [hrad] at h
 
-end SeqBallNormalChartData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.SeqBallNormalChartData

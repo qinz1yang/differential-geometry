@@ -20,9 +20,8 @@ noncomputable section
 open Module Function Submodule
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatEuclidean
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
-open DifferentialGeometry.Geometry.FlatSurface
 
 section InnerProduct
 
@@ -310,4 +309,4 @@ theorem exists_cyclicDeck_planeCoordinate (hdim : finrank ℝ V = 3)
 
 end CyclicCoordinate
 
-end DifferentialGeometry.Geometry.FlatEuclidean
+end DifferentialGeometry.Geometry.Exponential.Flat

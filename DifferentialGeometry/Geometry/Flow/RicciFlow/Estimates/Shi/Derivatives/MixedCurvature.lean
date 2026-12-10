@@ -31,11 +31,11 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Estimates.Shi.Derivatives
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 universe u uE uH
 
@@ -48,7 +48,7 @@ theorem exists_mixedCurvatureNorm_bound_on_curvature_cylinder
         {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
         [I.Boundaryless] {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
         [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)),
+        {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
         IsSolutionOn S D → Module.finrank ℝ E = n →
         ∀ a : ℝ, Set.Icc a (a + tau) ⊆ D.regular → ∀ x : M,
         IsCompact {y : M | riemannianEDistOf (I := I) (S.metric a) x y ≤
@@ -59,12 +59,12 @@ theorem exists_mixedCurvatureNorm_bound_on_curvature_cylinder
           curvDerivNormSq (I := I) 0 (S.metric t) y ≤ K ^ 2) →
         ∀ y : M, riemannianEDistOf (I := I) (S.metric a) x y ≤
           ENNReal.ofReal (R / (2 * Real.sqrt K)) →
-        mixedCurvatureNorm S D p q (a + tau) y ≤ C := by
+        Evolution.Curvature.mixedCurvatureNorm S D p q (a + tau) y ≤ C := by
   classical
-  obtain ⟨P, hP⟩ := exists_mixed_curvature_jet_polynomials.{u, uE, uH} n p q
+  obtain ⟨P, hP⟩ := Evolution.Curvature.exists_mixed_curvature_jet_polynomials.{u, uE, uH} n p q
   let B : ℕ → ℝ := fun j => shiLocalUniformBound n j (K * tau) R * K /
     Real.sqrt tau ^ j
-  refine ⟨1 + curvatureJetPolynomialNormBound P B,
+  refine ⟨1 + Evolution.Curvature.curvatureJetPolynomialNormBound P B,
     add_pos_of_pos_of_nonneg zero_lt_one (Real.sqrt_nonneg _), ?_⟩
   intro E _ _ _ H _ I _ M _ _ _ _ _ D S hS hdim a hregular x hball hcurv y hy
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -86,10 +86,10 @@ theorem exists_mixedCurvatureNorm_bound_on_curvature_cylinder
       (fun t ht => hregular ⟨ht.1, ht.2.le⟩) x hball hcurv
       j (a + tau) ⟨hab, le_rfl⟩ y hy
     simpa only [hdim, add_sub_cancel_left, B] using h
-  have hbound := norm_le_curvatureJetPolynomialNormBound S (a + tau) basis horth P
-    (mixedCurvatureTensor S D p q (a + tau) y) hpoly B hspatial
+  have hbound := Evolution.Curvature.norm_le_curvatureJetPolynomialNormBound S (a + tau) basis horth P
+    (Evolution.Curvature.mixedCurvatureTensor S D p q (a + tau) y) hpoly B hspatial
   exact hbound.trans (le_add_of_nonneg_left zero_le_one)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Estimates.Shi.Derivatives
 
 end

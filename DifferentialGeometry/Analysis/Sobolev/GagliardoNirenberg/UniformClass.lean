@@ -47,24 +47,21 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Metric.Volume
-open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -80,7 +77,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 def gnClassLogC (n k : ℕ) (B : ℝ) : ℝ :=
-  max (max (gnStepConst n k) 1) (gnStepConst n k * B + gnStepConst n k)
+  max (max (GagliardoNirenberg.FiberNorm.gnStepConst n k) 1) (GagliardoNirenberg.FiberNorm.gnStepConst n k * B + GagliardoNirenberg.FiberNorm.gnStepConst n k)
 
 noncomputable def gnClassC
     (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (k : ℕ) : ℝ :=
@@ -101,7 +98,7 @@ theorem gnClassC_spec
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ}
     (g : SmoothRiemannianMetric I M)
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ) (k : ℕ) :
-    gnRsConst (Module.finrank ℝ E) k (metricVolRadius (I := I) (M := M) g) ≤
+    GagliardoNirenberg.FiberNorm.gnRsConst (Module.finrank ℝ E) k (metricVolRadius (I := I) (M := M) g) ≤
       gnClassC (E := E) (I := I) (M := M) gBase Λ k := by
   let n := Module.finrank ℝ E
   let V := metricVolRadius (I := I) (M := M) g
@@ -109,28 +106,28 @@ theorem gnClassC_spec
   have hvol := volClassC_spec (I := I) (M := M) gBase g hEq
   have hV : V ≤ B := hvol.1
   have hInv : 1 / V ≤ B := hvol.2
-  have hStep : 0 ≤ gnStepConst n k := by
-    unfold gnStepConst
+  have hStep : 0 ≤ GagliardoNirenberg.FiberNorm.gnStepConst n k := by
+    unfold GagliardoNirenberg.FiberNorm.gnStepConst
     exact le_trans zero_le_one (le_max_right _ _)
-  have hLog : gnLogConst n k V ≤ gnClassLogC n k B := by
-    unfold gnLogConst gnClassLogC
+  have hLog : GagliardoNirenberg.FiberNorm.gnLogConst n k V ≤ gnClassLogC n k B := by
+    unfold GagliardoNirenberg.FiberNorm.gnLogConst gnClassLogC
     apply max_le_max (le_refl _)
     simpa only [add_comm] using
-      (add_le_add_right (mul_le_mul_of_nonneg_left hInv hStep) (gnStepConst n k))
-  have hLog0 : 0 ≤ gnLogConst n k V := by
-    unfold gnLogConst
+      (add_le_add_right (mul_le_mul_of_nonneg_left hInv hStep) (GagliardoNirenberg.FiberNorm.gnStepConst n k))
+  have hLog0 : 0 ≤ GagliardoNirenberg.FiberNorm.gnLogConst n k V := by
+    unfold GagliardoNirenberg.FiberNorm.gnLogConst
     exact le_trans zero_le_one (le_trans (le_max_right _ _) (le_max_left _ _))
   have hClassLog0 : 0 ≤ gnClassLogC n k B := by
     unfold gnClassLogC
     exact le_trans zero_le_one (le_trans (le_max_right _ _) (le_max_left _ _))
   have hMax : max 1 V ≤ max 1 B := max_le_max (le_refl _) hV
-  have hLogPow : gnLogConst n k V ^ (2 * k ^ 2) ≤
+  have hLogPow : GagliardoNirenberg.FiberNorm.gnLogConst n k V ^ (2 * k ^ 2) ≤
       gnClassLogC n k B ^ (2 * k ^ 2) :=
     pow_le_pow_left₀ hLog0 hLog _
   have hMaxPow : (max 1 V) ^ 2 ≤ (max 1 B) ^ 2 :=
     pow_le_pow_left₀ (le_trans zero_le_one (le_max_left _ _)) hMax _
   have hmul := mul_le_mul hLogPow hMaxPow (sq_nonneg _) (pow_nonneg hClassLog0 _)
-  simpa only [n, V, B, gnRsConst, gnClassC] using hmul
+  simpa only [n, V, B, GagliardoNirenberg.FiberNorm.gnRsConst, gnClassC] using hmul
 
 omit [BoundarylessManifold I M] in
 theorem gn_rs_uniform
@@ -138,26 +135,26 @@ theorem gn_rs_uniform
     0 ≤ gnClassC (E := E) (I := I) (M := M) gBase Λ k ∧
       ∀ (g : SmoothRiemannianMetric I M),
         MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
-        ∀ (r s : ℕ) (u : Integral.L2.SmoothCcTensor g r s) (Λ₀ : ℝ), 0 ≤ Λ₀ →
+        ∀ (r s : ℕ) (u : Integration.L2.SmoothSections.SmoothCcTensor g r s) (Λ₀ : ℝ), 0 ≤ Λ₀ →
           (∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g r s x (u.toSection x) ≤ Λ₀ ^ 2) →
           ∀ j : ℕ, 0 < j → j < k →
             (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-                    ((iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
+                    ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
                 ∂(riemannianVolumeMeasure I M g)) ^ ((j : ℝ) / k) ≤
               gnClassC (E := E) (I := I) (M := M) gBase Λ k *
                 Λ₀ ^ (2 * (1 - (j : ℝ) / k)) *
-                (Integral.L2.tensorL2Norm (I := I) g r (s + k)
-                  (iteratedCovGrad (I := I) g r s k u).toFun) ^ (2 * (j : ℝ) / k) := by
+                (Integration.L2.Pairing.tensorL2Norm (I := I) g r (s + k)
+                  (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s k u).toFun) ^ (2 * (j : ℝ) / k) := by
   refine ⟨gnClassC_nonneg (E := E) (I := I) (M := M) gBase Λ k, ?_⟩
   intro g hEq r s u Λ₀ hΛ₀ hsup j hj0 hjk
-  have hgn := (gn_rs_bound (I := I) (M := M) g r s k hk).2 u Λ₀ hΛ₀ hsup j hj0 hjk
+  have hgn := (GagliardoNirenberg.FiberNorm.gn_rs_bound (I := I) (M := M) g r s k hk).2 u Λ₀ hΛ₀ hsup j hj0 hjk
   have hcoef := gnClassC_spec (I := I) (M := M) gBase g hEq k
   refine le_trans hgn ?_
   apply mul_le_mul_of_nonneg_right
   · exact mul_le_mul_of_nonneg_right hcoef (Real.rpow_nonneg hΛ₀ _)
   · exact Real.rpow_nonneg
-      (Integral.L2.tensorL2Norm_nonneg (I := I) (M := M) g r (s + k) _) _
+      (Integration.L2.Pairing.tensorL2Norm_nonneg (I := I) (M := M) g r (s + k) _) _
 
 noncomputable def rankTwoGridC
     (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (k : ℕ) (R : ℝ) : ℝ :=
@@ -165,7 +162,7 @@ noncomputable def rankTwoGridC
       ((Finset.Nat.antidiagonalTuple n k).card : ℝ)) *
     ((k : ℝ) *
       (max
-        (DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ * R)
+        (DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC (I := I) (M := M) gBase Λ * R)
         (max (gnClassC (E := E) (I := I) (M := M) gBase Λ k) 1)) ^
           (7 * k))
 
@@ -188,24 +185,24 @@ theorem rank_two_grid_uniform
       MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
       MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g gBase Λ →
       MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g gBase Λ →
-      ∀ (P : Integral.L2.SmoothCcTensor g 0 2) (R A : ℝ),
+      ∀ (P : Integration.L2.SmoothSections.SmoothCcTensor g 0 2) (R A : ℝ),
         0 ≤ R →
         0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ R ^ 2 →
-        ‖iteratedCovGrad (I := I) g 0 2 k P‖ ≤ A →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P‖ ≤ A →
         MeasureTheory.Integrable
             (fun x => ∑ n ∈ Finset.range (k + 1),
               ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
                 ∏ m : Fin n,
                   riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                    ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x))
+                    ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x))
             (riemannianVolumeMeasure (I := I) (M := M) g) ∧
           (∫ x, ∑ n ∈ Finset.range (k + 1),
                 ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
                   ∏ m : Fin n,
                     riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                      ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
+                      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
               ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
             rankTwoGridC (E := E) (I := I) (M := M) gBase Λ k R * A ^ 2 := by
   classical
@@ -214,9 +211,9 @@ theorem rank_two_grid_uniform
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
   have hdim : Module.finrank ℝ E / 2 + 2 = 3 := by
     rw [hDim]
-  obtain ⟨hCpt, hpt⟩ := DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC_spec (I := I) (M := M) gBase hΛ hdim
+  obtain ⟨hCpt, hpt⟩ := DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC_spec (I := I) (M := M) gBase hΛ hdim
   have hCgn := gnClassC_nonneg (E := E) (I := I) (M := M) gBase Λ k
-  let Lam : ℝ := DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ * R
+  let Lam : ℝ := DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC (I := I) (M := M) gBase Λ * R
   have hLam : 0 ≤ Lam := mul_nonneg hCpt hR
   have hrange : Finset.range (Module.finrank ℝ E / 2 + 2) = Finset.range 3 := by
     rw [hDim]
@@ -227,16 +224,16 @@ theorem rank_two_grid_uniform
     have hx := hpt g hEq hjet1 hjet2 P x
     rw [hrange] at hx
     calc
-      _ ≤ DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ ^ 2 *
+      _ ≤ DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC (I := I) (M := M) gBase Λ ^ 2 *
           (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := hx
-      _ ≤ DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ ^ 2 * R ^ 2 :=
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := hx
+      _ ≤ DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyTwoC (I := I) (M := M) gBase Λ ^ 2 * R ^ 2 :=
         mul_le_mul_of_nonneg_left hP2 (sq_nonneg _)
       _ = Lam ^ 2 := by
         exact (mul_pow _ _ 2).symm
   have hGNP : ∀ j : ℕ, 0 < j → j < k →
       (∫ x, (riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
-              ((iteratedCovGrad (I := I) g 0 2 j P).toSection x)) ^
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P).toSection x)) ^
             ((k : ℝ) / (j : ℝ))
           ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ^
             ((j : ℝ) / (k : ℝ)) ≤
@@ -246,15 +243,15 @@ theorem rank_two_grid_uniform
     intro j hj0 hjk
     have hb := (gn_rs_uniform (E := E) (I := I) (M := M) gBase Λ k hk).2
       g hEq 0 2 P Lam hLam hLamSup j hj0 hjk
-    have hnorm : Integral.L2.tensorL2Norm (I := I) g 0 (2 + k)
-        (iteratedCovGrad (I := I) g 0 2 k P).toFun =
-        ‖iteratedCovGrad (I := I) g 0 2 k P‖ :=
-      (Integral.L2.SmoothCcTensor.norm_def
-        (iteratedCovGrad (I := I) g 0 2 k P)).symm
+    have hnorm : Integration.L2.Pairing.tensorL2Norm (I := I) g 0 (2 + k)
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P).toFun =
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P‖ :=
+      (Integration.L2.SmoothSections.SmoothCcTensor.norm_def
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P)).symm
     rw [hnorm] at hb
     exact hb.trans (mul_le_mul_of_nonneg_left
       (Real.rpow_le_rpow
-        (norm_nonneg (iteratedCovGrad (I := I) g 0 2 k P))
+        (norm_nonneg (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P))
         htop (by positivity))
       (mul_nonneg hCgn (Real.rpow_nonneg hLam _)))
   let G : ℝ :=
@@ -266,18 +263,18 @@ theorem rank_two_grid_uniform
         MeasureTheory.Integrable
             (fun x => ∏ m : Fin n,
               riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x))
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x))
             (riemannianVolumeMeasure (I := I) (M := M) g) ∧
           (∫ x, ∏ m : Fin n,
                 riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                  ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
+                  ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
               ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤ G := by
     intro n hn e he
     have hn_le : n ≤ k := by
       have := Finset.mem_range.mp hn
       omega
     have hsum : ∑ m, e m = k := Finset.Nat.mem_antidiagonalTuple.mp he
-    have hres := Integral.Connection.grid_prod_int_le (I := I) (M := M) g P
+    have hres := Spectral.Tensor.CovGrad.Product.grid_prod_int_le (I := I) (M := M) g P
       hA k hk hLam hLamSup htop hCgn hGNP n hn_le e hsum
     simpa only [G] using hres
   have hint : MeasureTheory.Integrable
@@ -285,7 +282,7 @@ theorem rank_two_grid_uniform
         ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
           ∏ m : Fin n,
             riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x))
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x))
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
     apply MeasureTheory.integrable_finsetSum
     intro n hn
@@ -300,12 +297,12 @@ theorem rank_two_grid_uniform
       (∫ x, ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
           ∏ m : Fin n,
             riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
       ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
         ∫ x, ∏ m : Fin n,
           riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     intro n hn
     exact MeasureTheory.integral_finsetSum _ (fun e he => (hterm n hn e he).1)
@@ -315,7 +312,7 @@ theorem rank_two_grid_uniform
         ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
           ∫ x, ∏ m : Fin n,
             riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g)
         ≤ ∑ n ∈ Finset.range (k + 1),
             ∑ _e ∈ Finset.Nat.antidiagonalTuple n k, G := by
@@ -359,23 +356,23 @@ theorem h2_grid_uniform
       MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
       MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g gBase Λ →
       MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g gBase Λ →
-      ∀ (P : Integral.L2.SmoothCcTensor g 0 2) (R : ℝ),
+      ∀ (P : Integration.L2.SmoothSections.SmoothCcTensor g 0 2) (R : ℝ),
         0 ≤ R →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ R ^ 2 →
         ∀ k : ℕ, k ≤ 2 →
           MeasureTheory.Integrable
               (fun x => ∑ n ∈ Finset.range (k + 1),
                 ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
                   ∏ m : Fin n,
                     riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                      ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x))
+                      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x))
               (riemannianVolumeMeasure (I := I) (M := M) g) ∧
             (∫ x, ∑ n ∈ Finset.range (k + 1),
                   ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
                     ∏ m : Fin n,
                       riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                        ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
+                        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
                 ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
               h2GridC (E := E) (I := I) (M := M) gBase Λ R k := by
   classical
@@ -387,7 +384,7 @@ theorem h2_grid_uniform
     have hgrid : (fun x => ∑ n ∈ Finset.range (0 + 1),
         ∑ e ∈ Finset.Nat.antidiagonalTuple n 0, ∏ m : Fin n,
           riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)) =
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)) =
         (fun _ : M => (1 : ℝ)) := by
       funext x
       simp only [Nat.zero_add, Finset.sum_range_one,
@@ -404,12 +401,12 @@ theorem h2_grid_uniform
       exact (volumeReal_cross (I := I) (M := M) gBase g hEq).1
   · have hk1 : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr hk0
     have hmem : k ∈ Finset.range 3 := Finset.mem_range.mpr (by omega)
-    have hsingle : ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤ R ^ 2 :=
+    have hsingle : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤ R ^ 2 :=
       (Finset.single_le_sum
-        (f := fun j : ℕ => ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2)
+        (f := fun j : ℕ => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2)
         (fun j _ => sq_nonneg _) hmem).trans hP2
-    have htop : ‖iteratedCovGrad (I := I) g 0 2 k P‖ ≤ R := by
-      nlinarith [norm_nonneg (iteratedCovGrad (I := I) g 0 2 k P)]
+    have htop : ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P‖ ≤ R := by
+      nlinarith [norm_nonneg (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 k P)]
     have hgrid := rank_two_grid_uniform (E := E) (I := I) (M := M)
       hDim gBase hΛ k hk1 g hEq hjet1 hjet2 P R R hR hR hP2 htop
     simpa only [h2GridC, ite_eq_right hk0] using hgrid
@@ -425,24 +422,24 @@ theorem h3_top_grid_uniform
       MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
       MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g gBase Λ →
       MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g gBase Λ →
-      ∀ (P : Integral.L2.SmoothCcTensor g 0 2) (R A : ℝ),
+      ∀ (P : Integration.L2.SmoothSections.SmoothCcTensor g 0 2) (R A : ℝ),
         0 ≤ R →
         0 ≤ A →
         (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ R ^ 2 →
-        ‖iteratedCovGrad (I := I) g 0 2 3 P‖ ≤ A →
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 3 P‖ ≤ A →
         MeasureTheory.Integrable
             (fun x => ∑ n ∈ Finset.range 4,
               ∑ e ∈ Finset.Nat.antidiagonalTuple n 3,
                 ∏ m : Fin n,
                   riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                    ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x))
+                    ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x))
             (riemannianVolumeMeasure (I := I) (M := M) g) ∧
           (∫ x, ∑ n ∈ Finset.range 4,
                 ∑ e ∈ Finset.Nat.antidiagonalTuple n 3,
                   ∏ m : Fin n,
                     riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-                      ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
+                      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x)
               ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
             h3TopGridC (E := E) (I := I) (M := M) gBase Λ R * A ^ 2 := by
   intro g hEq hjet1 hjet2 P R A hR hA hP2 htop

@@ -15,11 +15,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Measure
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 universe u
 
@@ -29,7 +28,7 @@ private theorem sectional_lower_on_ball_at_curvature_scale
     (g : SmoothRiemannianMetric (𝓡 3) M) (p : M) {R : ℝ}
     (hR : 0 < R) (hscale : ENNReal.ofReal R ≤ curvatureRadius g p)
     {y : M} (hy : y ∈ riemannianBallOf g p R) :
-    SectionalBoundedBelowAt g y (-((R / 2) ^ 2)⁻¹) := by
+    Comparison.SectionalBoundedBelowAt g y (-((R / 2) ^ 2)⁻¹) := by
   change riemannianEDistOf g p y < ENNReal.ofReal R at hy
   have hfinite : riemannianEDistOf g p y ≠ ⊤ := ne_top_of_lt hy
   have hdist : (riemannianEDistOf g p y).toReal < R := by
@@ -71,7 +70,7 @@ private theorem ballVolume_ratio_at_curvature_scale_three
         g.inner y v v ≤
           DifferentialGeometry.Geometry.Curvature.ricciTensor g y v v := by
     intro y hy v
-    have h := ricci_lower_of_sectionalBoundedBelowAt g y
+    have h := Comparison.ricci_lower_of_sectionalBoundedBelowAt g y
       (sectional_lower_on_ball_at_curvature_scale g p hR hscale hy) v
     have heq : -((R / 2) ^ 2)⁻¹ = -((2 / R) ^ 2) := by
       field_simp
@@ -86,7 +85,7 @@ private theorem ballVolume_ratio_at_curvature_scale_three
 
 theorem exists_uniform_whole_radius_curvature_bound_of_tested_bounds
     (w : ℝ) (hw : 0 < w) :
-    ∃ κ : ℝ, 0 < κ ∧ κ < euclideanThreeUnitBallVolume ∧
+    ∃ κ : ℝ, 0 < κ ∧ κ < VolumeScale.euclideanThreeUnitBallVolume ∧
       ∀ A : ℝ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ (M : Type u) [TopologicalSpace M]
         [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -101,12 +100,12 @@ theorem exists_uniform_whole_radius_curvature_bound_of_tested_bounds
             curvatureDerivativeNorm g 0 x ≤ A * (r ^ 2)⁻¹) →
         ∀ x ∈ riemannianBallOf g p R,
           curvatureDerivativeNorm g 0 x ≤ C * (R ^ 2)⁻¹ := by
-  have hω : 0 < euclideanThreeUnitBallVolume := by
-    unfold euclideanThreeUnitBallVolume
+  have hω : 0 < VolumeScale.euclideanThreeUnitBallVolume := by
+    unfold VolumeScale.euclideanThreeUnitBallVolume
     positivity
-  let κ := min (w * Real.exp (-4) / 8) (euclideanThreeUnitBallVolume / 2)
+  let κ := min (w * Real.exp (-4) / 8) (VolumeScale.euclideanThreeUnitBallVolume / 2)
   have hκ : 0 < κ := lt_min (by positivity) (half_pos hω)
-  have hκupper : κ < euclideanThreeUnitBallVolume :=
+  have hκupper : κ < VolumeScale.euclideanThreeUnitBallVolume :=
     (min_le_right _ _).trans_lt (half_lt_self hω)
   refine ⟨κ, hκ, hκupper, ?_⟩
   intro A
@@ -162,7 +161,7 @@ theorem exists_uniform_whole_radius_curvature_bound_of_tested_bounds
 
 theorem exists_uniform_whole_radius_curvature_bound
     (A : ℝ → ℝ) (w : ℝ) (hw : 0 < w) :
-    ∃ κ C : ℝ, 0 < κ ∧ κ < euclideanThreeUnitBallVolume ∧ 0 ≤ C ∧
+    ∃ κ C : ℝ, 0 < κ ∧ κ < VolumeScale.euclideanThreeUnitBallVolume ∧ 0 ≤ C ∧
       ∀ (M : Type u) [TopologicalSpace M]
         [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
         [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle (𝓡 3) M)]
@@ -170,7 +169,7 @@ theorem exists_uniform_whole_radius_curvature_bound
         (p : M) (R w₀ : ℝ) (K : ℕ),
         0 < R → curvatureRadius g p = ENNReal.ofReal R →
         ENNReal.ofReal (w * R ^ 3) ≤ ballVolume g p R →
-        curvatureDerivativesControlled g K A w₀ → w₀ ≤ κ →
+        VolumeScale.curvatureDerivativesControlled g K A w₀ → w₀ ≤ κ →
         ∀ x ∈ riemannianBallOf g p R,
           curvatureDerivativeNorm g 0 x ≤ C * (R ^ 2)⁻¹ := by
   obtain ⟨κ, hκ, hκupper, htested⟩ :=
@@ -186,4 +185,4 @@ theorem exists_uniform_whole_radius_curvature_bound
   simpa only [Nat.zero_add] using hcontrol p κ r hw₀ hκupper hr
     htestRadius htestVolume 0 (Nat.zero_le K) x hx
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

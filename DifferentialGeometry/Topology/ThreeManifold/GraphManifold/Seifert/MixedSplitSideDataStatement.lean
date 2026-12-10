@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace MixedStage
 
@@ -32,21 +32,21 @@ structure SideData (δ₂ : ℝ) where
   port_false_ne_true : port false ≠ port true
   holonomy : Bool → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   solid : Bool → (discPlanarBase.{u} 1).surface.Carrier × Circle → N.Carrier
-  smooth : ∀ t, ContMDiff ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+  smooth : ∀ t, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
     (𝓡 3) ∞ (solid t)
   mfderiv_bijective : ∀ t q, Function.Bijective (mfderiv
-    ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
+    ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
   injective : ∀ t, Function.Injective (solid t)
   collar : ∀ t (p : Torus) (s : ℝ) (hs : 0 ≤ s), s < 1 →
     solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
-      SplitTube.coreMap K (σ.hostMap S (planarCollarFormula 3 (port t)
+      Seifert.coreMap K (σ.hostMap S (planarCollarFormula 3 (port t)
         (((holonomy t p).1 : ℂ), δ₂ * s), (holonomy t p).2))
   cap_mem : ∀ t w, ∃ q, solid t q = K.cap (a, t) w
   core_mem : ∀ y : σ.toTorus.cutCarrier.Carrier, σ.InSplitRegion (j := j) (b := b) y →
-    σ.toTorus.cutMap y ∈ T.core → ∃ t q, solid t q = SplitTube.coreMap K (σ.toTorus.cutMap y)
+    σ.toTorus.cutMap y ∈ T.core → ∃ t q, solid t q = Seifert.coreMap K (σ.toTorus.cutMap y)
   image : ∀ t q, (∃ w, solid t q = K.cap (a, t) w) ∨ ∃ y : σ.toTorus.cutCarrier.Carrier,
     σ.InSplitRegion (j := j) (b := b) y ∧ σ.toTorus.cutMap y ∈ T.core ∧
-      solid t q = SplitTube.coreMap K (σ.toTorus.cutMap y)
+      solid t q = Seifert.coreMap K (σ.toTorus.cutMap y)
   boundary_of_eq : ∀ q q', solid false q = solid true q' →
     ElementaryPresentation.OnSolidBoundary q ∧ ElementaryPresentation.OnSolidBoundary q'
 
@@ -61,4 +61,4 @@ def ExistsMixedSideData : Prop :=
     (K : SphericalCapping Q.toClosedOrientedManifold N T) (a : T.Index),
       ∃ δ₀ > (0 : ℝ), ∀ δ₂, 0 < δ₂ → δ₂ ≤ δ₀ → Nonempty (σ.SideData S K a δ₂)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

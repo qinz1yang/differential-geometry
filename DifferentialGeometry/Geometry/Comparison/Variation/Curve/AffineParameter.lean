@@ -9,12 +9,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 open _root_.Bundle Filter Set
 open scoped ContDiff Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -116,7 +116,7 @@ theorem contMDiffOn_affine_variationField
     rw [show (alpha ∘ fun p : ℝ × ℝ ↦ (A0 + p.1 • B, p.2)) =
       (fun p : ℝ × ℝ ↦ alpha (A0 + p.1 • B, p.2)) by rfl] at hcomp
     exact hcomp
-  have hsmooth := varField_smoothOn (I := I) f hf
+  have hsmooth := Variation.Field.varField_smoothOn (I := I) f hf
   have heq : (fun s : ℝ ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (alpha (A0, s))
@@ -269,10 +269,10 @@ theorem covDerivAlong_affine_variationField_at_fixed_start
   have hlineDeriv : HasDerivAt line B 0 := by
     simpa only [line, id_eq, one_smul] using
       ((hasDerivAt_id (0 : ℝ)).smul_const B).const_add A0
-  have hLHS := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+  have hLHS := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
     (I := I) g (fun u ↦ mfderiv 𝓘(ℝ, ℝ) I (F u) s0 (1 : ℝ)) line
       hfixedEv hlaunchEv
-  have hconst := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_const
+  have hconst := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_const
     (I := I) g x line 0 hlineDeriv.differentiableAt
   have hleft : covDerivAlong (I := I) g (fun u : ℝ ↦ F u s0)
       (fun u ↦ mfderiv 𝓘(ℝ, ℝ) I (F u) s0 (1 : ℝ)) 0 = B :=
@@ -284,4 +284,4 @@ theorem covDerivAlong_affine_variationField_at_fixed_start
   rw [hcurve]
   exact hright
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Curve

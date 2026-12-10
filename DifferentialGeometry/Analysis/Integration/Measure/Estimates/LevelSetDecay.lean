@@ -15,7 +15,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 variable {X : Type*} [MeasurableSpace X]
 
@@ -303,6 +303,6 @@ theorem level_set_exponential_decay_from_base_real
         ← ENNReal.ofReal_mul
           (mul_nonneg (by positivity) hbase_nonneg)]
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 end

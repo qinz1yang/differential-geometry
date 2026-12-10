@@ -11,20 +11,16 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism
+open DifferentialGeometry.Geometry.Metric.Contraction
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -40,18 +36,18 @@ variable
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private abbrev rank4H2 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 4 (2 : ℝ)
+  Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 4 (2 : ℝ)
 
 private abbrev rank4End (g : SmoothRiemannianMetric I M) :=
   rank4H2 (I := I) (M := M) g →L[ℝ]
     rank4H2 (I := I) (M := M) g
 
-private local instance SmoothCoreIdentification.rank4EndNorm
+private local instance rank4EndNorm
     (g : SmoothRiemannianMetric I M) :
     NormedAddCommGroup (rank4End (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance SmoothCoreIdentification.rank4EndSpace
+private local instance rank4EndSpace
     (g : SmoothRiemannianMetric I M) :
     NormedSpace ℝ (rank4End (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedSpace
@@ -59,13 +55,13 @@ private local instance SmoothCoreIdentification.rank4EndSpace
 private noncomputable def diffCoeff4
     (g a b : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 4 4 :=
-  slotInsertEndoCc (I := I) (M := M) g 3
+  Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 3
     (metricComparisonDifferenceEndomorphismField (I := I) a b)
 
 private noncomputable def fullCoeff4
     (g a b : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 4 4 :=
-  slotInsertEndoCc (I := I) (M := M) g 3
+  Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 3
     (metricComparisonEndomorphismField (I := I) (M := M) a b)
 
 private noncomputable def diffH2
@@ -94,13 +90,13 @@ lemma symmRaiseEndo_eq_metricComparisonDifferenceEndomorphismField
   intro x
   apply ContinuousLinearMap.ext
   intro v
-  apply (metricFlatMap (I := I) g₀ x).injective
+  apply (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g₀ x).injective
   ext w
-  rw [metricFlatMap_apply, metricFlatMap_apply]
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatMap_apply, DifferentialGeometry.Geometry.Metric.metricFlatMap_apply]
   rw [symmRaiseEndo_apply, inner_symmRaiseEndo]
   rw [show metricComparisonDifferenceEndomorphismField (I := I) g₁ g₀ x =
-      metricComparisonDifferenceEndomorphism (I := I) g₁ g₀ x from rfl]
-  rw [inner_g1_metricComparisonDifferenceEndomorphism (I := I) g₁ g₀ x v w]
+      DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) g₁ g₀ x from rfl]
+  rw [DifferentialGeometry.Geometry.Metric.inner_g1_metricComparisonDifferenceEndomorphism (I := I) g₁ g₀ x v w]
   rw [htie x v w]
   ring
 
@@ -112,9 +108,9 @@ private lemma perturbCoeff_eq_diff
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w) :
-    metricPerturbationCoefficientH2 (I := I) (M := M) g₀ T =
+    MetricPerturbation.metricPerturbationCoefficientH2 (I := I) (M := M) g₀ T =
       diffCoeff4 (I := I) (M := M) g₀ g₁ g₀ := by
-  rw [metricPerturbationCoefficientH2, diffCoeff4,
+  rw [MetricPerturbation.metricPerturbationCoefficientH2, diffCoeff4,
     symmRaiseEndo_eq_metricComparisonDifferenceEndomorphismField (I := I) (M := M) g₀ g₁ T htie]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -137,10 +133,10 @@ private lemma fullField_decomp
     rfl]
   rw [add_apply]
   rw [show metricComparisonDifferenceEndomorphismField (I := I) a b x =
-      metricComparisonDifferenceEndomorphism (I := I) a b x from rfl]
+      DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.metricComparisonDifferenceEndomorphism (I := I) a b x from rfl]
   rw [metricComparisonEndomorphismField_apply]
   rw [metricComparisonEndomorphism_eq_diff_add_id]
-  rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]
+  rw [metricComparisonEndomorphism_apply, DifferentialGeometry.Geometry.Metric.inverseMetricSharpFib_g0FlatCLM]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -151,7 +147,7 @@ private lemma fullCoeff_decomp
         fullCoeff4 (I := I) (M := M) g g g := by
   rw [fullCoeff4, diffCoeff4, fullCoeff4,
     fullField_decomp (I := I) (M := M) g a b,
-    slotInsertEndoCc_add]
+    Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_add]
 
 private lemma fullH2_decomp
     (g a b : SmoothRiemannianMetric I M) :
@@ -170,23 +166,23 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpa
 omit [I.Boundaryless] in
 private lemma fullCoeff_self
     (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 4) :
-    operatorFieldApply (I := I) (M := M) g 4 4
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 4
         (fullCoeff4 (I := I) (M := M) g g g) W = W := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
+  apply Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
   intro x
-  simp only [unitModel]
-  rw [operatorFieldApplication_toSection]
-  simp only [fullCoeff4, slotInsertEndoCc_toSection,
+  simp only [Tensor.CovGrad.UnitModel.unitModel]
+  rw [OperatorField.Defs.Spectral.operatorFieldApplication_toSection]
+  simp only [fullCoeff4, Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection,
     metricComparisonEndomorphismField_apply]
   have hid : metricComparisonEndomorphism (I := I) g g x =
       ContinuousLinearMap.id ℝ (TangentSpace I x) := by
     apply ContinuousLinearMap.ext
     intro v
-    rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM,
+    rw [metricComparisonEndomorphism_apply, DifferentialGeometry.Geometry.Metric.inverseMetricSharpFib_g0FlatCLM,
       ContinuousLinearMap.id_apply]
   change metricComparisonEndomorphism (I := I) g g x =
     ContinuousLinearMap.id ℝ (TangentSpace I x) at hid
-  rw [hid, slotInsertFib_id, ContinuousLinearMap.id_comp]
+  rw [hid, Tensor.CovGrad.OperatorField.Calculus.slotInsertFib_id, ContinuousLinearMap.id_comp]
 
 private lemma fullH2_self
     (g : SmoothRiemannianMetric I M) :
@@ -206,13 +202,13 @@ private lemma fullH2_self
         ContinuousLinearMap.id_apply]
       calc
         fullH2 (I := I) (M := M) g g g
-            (ccTensorToHs (I := I) (M := M) g 4 (2 : ℝ) W) =
-            ccTensorToHs (I := I) (M := M) g 4 (2 : ℝ)
-              (operatorFieldApply (I := I) (M := M) g 4 4
+            (CovariantJet.ccTensorToHs (I := I) (M := M) g 4 (2 : ℝ) W) =
+            CovariantJet.ccTensorToHs (I := I) (M := M) g 4 (2 : ℝ)
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 4
                 (fullCoeff4 (I := I) (M := M) g g g) W) := by
                   exact appHs_apply_ccTensorToHs (I := I) (M := M) g 4 4 2
                     (fullCoeff4 (I := I) (M := M) g g g) W
-        _ = ccTensorToHs (I := I) (M := M) g 4 (2 : ℝ) W := by
+        _ = CovariantJet.ccTensorToHs (I := I) (M := M) g 4 (2 : ℝ) W := by
           rw [fullCoeff_self (I := I) (M := M) g W])
   exact congrFun hfun U
 
@@ -240,18 +236,18 @@ omit [I.Boundaryless] in
 private lemma fullCoeff_cancel
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g₀ 0 4) :
-    operatorFieldApply (I := I) (M := M) g₀ 4 4
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 4
         (fullCoeff4 (I := I) (M := M) g₀ g₀ g₁)
-        (operatorFieldApply (I := I) (M := M) g₀ 4 4
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 4
           (fullCoeff4 (I := I) (M := M) g₀ g₁ g₀) W) = W := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀
+  apply Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀
   intro x
-  simp only [unitModel]
-  rw [operatorFieldApplication_toSection, operatorFieldApplication_toSection]
+  simp only [Tensor.CovGrad.UnitModel.unitModel]
+  rw [OperatorField.Defs.Spectral.operatorFieldApplication_toSection, OperatorField.Defs.Spectral.operatorFieldApplication_toSection]
   rw [← ContinuousLinearMap.comp_assoc]
-  simp only [fullCoeff4, slotInsertEndoCc_toSection,
+  simp only [fullCoeff4, Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection,
     metricComparisonEndomorphismField_apply]
-  rw [slotInsertFib_comp, raised_cancel, slotInsertFib_id,
+  rw [Tensor.CovGrad.OperatorField.Calculus.slotInsertFib_comp, raised_cancel, Tensor.CovGrad.OperatorField.Calculus.slotInsertFib_id,
     ContinuousLinearMap.id_comp]
 
 private lemma fullH2_mul
@@ -275,24 +271,24 @@ private lemma fullH2_mul
     calc
       fullH2 (I := I) (M := M) g₀ g₀ g₁
           (fullH2 (I := I) (M := M) g₀ g₁ g₀
-            (ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ) W)) =
+            (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ) W)) =
           fullH2 (I := I) (M := M) g₀ g₀ g₁
-            (ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ)
-              (operatorFieldApply (I := I) (M := M) g₀ 4 4
+            (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ)
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 4
                 (fullCoeff4 (I := I) (M := M) g₀ g₁ g₀) W)) := by
             congr 1
             exact appHs_apply_ccTensorToHs (I := I) (M := M) g₀ 4 4 2
               (fullCoeff4 (I := I) (M := M) g₀ g₁ g₀) W
-      _ = ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ)
-            (operatorFieldApply (I := I) (M := M) g₀ 4 4
+      _ = CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ)
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 4
               (fullCoeff4 (I := I) (M := M) g₀ g₀ g₁)
-              (operatorFieldApply (I := I) (M := M) g₀ 4 4
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 4
                 (fullCoeff4 (I := I) (M := M) g₀ g₁ g₀) W)) := by
             exact appHs_apply_ccTensorToHs (I := I) (M := M) g₀ 4 4 2
               (fullCoeff4 (I := I) (M := M) g₀ g₀ g₁)
-              (operatorFieldApply (I := I) (M := M) g₀ 4 4
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 4
                 (fullCoeff4 (I := I) (M := M) g₀ g₁ g₀) W)
-      _ = ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ) W := by
+      _ = CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ) W := by
         rw [fullCoeff_cancel (I := I) (M := M) g₀ g₁ W])
   exact congrFun hfun U
 
@@ -302,10 +298,10 @@ private lemma perturbH2_eq_diff
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w) :
-    metricPerturbationOperatorH2 (I := I) (M := M) g₀
-        (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T) =
+    MetricPerturbation.metricPerturbationOperatorH2 (I := I) (M := M) g₀
+        (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T) =
       diffH2 (I := I) (M := M) g₀ g₁ g₀ := by
-  rw [metricPerturbationOperatorH2_apply_smoothCore (I := I) (M := M) hDim g₀ T,
+  rw [MetricPerturbation.metricPerturbationOperatorH2_apply_smoothCore (I := I) (M := M) hDim g₀ T,
     diffH2, perturbCoeff_eq_diff (I := I) (M := M) g₀ g₁ T htie]
 
 private lemma totalH2_eq
@@ -314,8 +310,8 @@ private lemma totalH2_eq
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w) :
-    1 + metricPerturbationOperatorH2 (I := I) (M := M) g₀
-        (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T) =
+    1 + MetricPerturbation.metricPerturbationOperatorH2 (I := I) (M := M) g₀
+        (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T) =
       fullH2 (I := I) (M := M) g₀ g₁ g₀ := by
   rw [fullH2_decomp (I := I) (M := M) g₀ g₁ g₀,
     fullH2_self (I := I) (M := M) g₀,
@@ -328,13 +324,13 @@ private lemma fullH2_inverse
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w)
-    (hsmall : ‖metricPerturbationOperatorH2 (I := I) (M := M) g₀
-      (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)‖ < 1) :
-    Ring.inverse (1 + metricPerturbationOperatorH2 (I := I) (M := M) g₀
-        (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)) =
+    (hsmall : ‖MetricPerturbation.metricPerturbationOperatorH2 (I := I) (M := M) g₀
+      (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)‖ < 1) :
+    Ring.inverse (1 + MetricPerturbation.metricPerturbationOperatorH2 (I := I) (M := M) g₀
+        (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)) =
       fullH2 (I := I) (M := M) g₀ g₀ g₁ := by
-  let B := metricPerturbationOperatorH2 (I := I) (M := M) g₀
-    (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)
+  let B := MetricPerturbation.metricPerturbationOperatorH2 (I := I) (M := M) g₀
+    (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)
   have hneg : ‖-B‖ < 1 := by
     simpa only [norm_neg, B] using hsmall
   have hu : IsUnit (1 + B) := by
@@ -369,17 +365,17 @@ theorem inverseMetricPerturbationCorrectionH2_apply_smoothCore
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w)
-    (hsmall : ‖metricPerturbationOperatorH2 (I := I) (M := M) g₀
-      (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)‖ < 1) :
-    inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g₀
-        (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T) =
+    (hsmall : ‖MetricPerturbation.metricPerturbationOperatorH2 (I := I) (M := M) g₀
+      (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)‖ < 1) :
+    MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g₀
+        (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T) =
       appHs (I := I) (M := M) g₀ 4 4 2
-        (slotInsertEndoCc (I := I) (M := M) g₀ 3
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g₀ 3
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) := by
-  change inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g₀
-      (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T) =
+  change MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g₀
+      (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T) =
     diffH2 (I := I) (M := M) g₀ g₀ g₁
-  rw [inverseMetricPerturbationCorrectionH2,
+  rw [MetricPerturbation.inverseMetricPerturbationCorrectionH2,
     fullH2_inverse (I := I) (M := M) hDim g₀ g₁ T htie hsmall,
     fullH2_sub_one (I := I) (M := M) g₀ g₀ g₁]
 
@@ -389,10 +385,10 @@ theorem lowRegularityPrincipalOperatorH2_apply_smoothCore
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w)
-    (hsmall : ‖metricPerturbationOperatorH2 (I := I) (M := M) g₀
-      (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)‖ < 1) :
+    (hsmall : ‖MetricPerturbation.metricPerturbationOperatorH2 (I := I) (M := M) g₀
+      (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)‖ < 1) :
     lowRegularityPrincipalOperatorH2 (I := I) (M := M) g₀
-        (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T) =
+        (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T) =
       principalCometricOperatorH2 (I := I) (M := M) g₀ g₁ := by
   apply ContinuousLinearMap.ext
   intro U
@@ -401,67 +397,67 @@ theorem lowRegularityPrincipalOperatorH2_apply_smoothCore
     ccToHsLin_dense (I := I) (M := M) g₀ 2 (by positivity)
   have hfun := hdense.equalizer
     (lowRegularityPrincipalOperatorH2 (I := I) (M := M) g₀
-      (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)).continuous
+      (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)).continuous
     (principalCometricOperatorH2 (I := I) (M := M) g₀ g₁).continuous (by
       funext W
       simp only [Function.comp_apply, ι, ccToHsLin_apply]
       calc
         lowRegularityPrincipalOperatorH2 (I := I) (M := M) g₀
-            (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)
-            (ccTensorToHs (I := I) (M := M) g₀ 2 (4 : ℝ) W) =
+            (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)
+            (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (4 : ℝ) W) =
             cometricDoubleTraceH2 (I := I) (M := M) g₀
-              (inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g₀
-                (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)
+              (MetricPerturbation.inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g₀
+                (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T)
                 (secondCovariantDerivativeH4ToH2 (I := I) (M := M) g₀
-                  (ccTensorToHs (I := I) (M := M) g₀ 2 (4 : ℝ) W))) := by
+                  (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (4 : ℝ) W))) := by
                     rfl
         _ = cometricDoubleTraceH2 (I := I) (M := M) g₀
               (appHs (I := I) (M := M) g₀ 4 4 2
-                (slotInsertEndoCc (I := I) (M := M) g₀ 3
+                (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g₀ 3
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
-                (ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ)
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 W))) := by
+                (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ)
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 W))) := by
                     rw [secondCovariantDerivativeH4ToH2_apply_ccTensorToHs (I := I) (M := M) g₀ W,
                       inverseMetricPerturbationCorrectionH2_apply_smoothCore (I := I) (M := M)
                         hDim g₀ g₁ T htie hsmall]
         _ = cometricDoubleTraceH2 (I := I) (M := M) g₀
-              (ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ)
-                (operatorFieldApply (I := I) (M := M) g₀ 4 4
-                  (slotInsertEndoCc (I := I) (M := M) g₀ 3
+              (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 4 (2 : ℝ)
+                (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 4
+                  (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g₀ 3
                     (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 W))) := by
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 W))) := by
                     congr 1
                     exact appHs_apply_ccTensorToHs (I := I) (M := M) g₀ 4 4 2
-                      (slotInsertEndoCc (I := I) (M := M) g₀ 3
+                      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g₀ 3
                         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
-                      (iteratedCovGrad (I := I) g₀ 0 2 2 W)
-        _ = ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
-              (operatorFieldApply (I := I) (M := M) g₀ 4 2
+                      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 W)
+        _ = CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
                 (cometricDoubleTraceField (I := I) g₀ 2)
-                (operatorFieldApply (I := I) (M := M) g₀ 4 4
-                  (slotInsertEndoCc (I := I) (M := M) g₀ 3
+                (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 4
+                  (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g₀ 3
                     (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 W))) := by
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 W))) := by
                     exact cometricDoubleTraceH2_apply_ccTensorToHs (I := I) (M := M) g₀ _
-        _ = ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
-              (deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ W) := by
+        _ = CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
+              (PrincipalCometric.deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ W) := by
                     congr 1
-                    rw [deTurckPrincipalCometricTerm,
-                      deTurckPrincipalCometricCoeff_eq_operatorFieldComposition_doubleTrace_slotInsertEndo]
-                    change operatorFieldApply (I := I) (M := M) g₀ 4 2
+                    rw [PrincipalCometric.deTurckPrincipalCometricTerm,
+                      PrincipalCometric.deTurckPrincipalCometricCoeff_eq_operatorFieldComposition_doubleTrace_slotInsertEndo]
+                    change OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
                         (cometricDoubleTraceField (I := I) g₀ 2)
-                        (operatorFieldApply (I := I) (M := M) g₀ 4 4
-                          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 3
+                        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 4
+                          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g₀ 3
                             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
-                          (iteratedCovGrad (I := I) g₀ 0 2 2 W)) = _
-                    exact operatorFieldApply_assoc (I := I) (M := M) g₀ 4 4 2 _ _ _
+                          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 W)) = _
+                    exact OperatorField.operatorFieldApply_assoc (I := I) (M := M) g₀ 4 4 2 _ _ _
         _ = principalCometricOperatorH2 (I := I) (M := M) g₀ g₁
-              (ccTensorToHs (I := I) (M := M) g₀ 2 (4 : ℝ) W) := by
+              (CovariantJet.ccTensorToHs (I := I) (M := M) g₀ 2 (4 : ℝ) W) := by
                     exact
                       (principalCometricOperatorH2_apply_smoothCore (I := I) (M := M)
                         hDim g₀ g₁ W).symm)
   exact congrFun hfun U
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 end

@@ -11,8 +11,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem continuousOn_chartGramMatrix_of_tensor0SFamily
     {A : ℝ → (x : M) → Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) 2 x} {J : Set ℝ}
-    (hA : Curvature.tensor0SFamilyContinuousOnSet 2 J A)
+    (hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet 2 J A)
     (alpha : M) (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
       (fun q : ℝ × M => A q.1 q.2 (Curvature.vec2

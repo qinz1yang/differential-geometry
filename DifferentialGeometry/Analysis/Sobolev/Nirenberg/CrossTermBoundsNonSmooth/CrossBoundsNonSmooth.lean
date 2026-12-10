@@ -9,11 +9,11 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth
 
 variable {d : ℕ} [NeZero d]
 
@@ -715,4 +715,4 @@ theorem cross_1_bound_nonsmooth
       hη hη_support hη_range h_fderiv_eta hΩ'_compact hh_support_in_Ω' k
       h_FK_diffQuot_u_bound ε hε hh hh_le
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth

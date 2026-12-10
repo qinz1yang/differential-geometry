@@ -37,11 +37,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.Geometry.Metric.Defs
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open Bundle Filter MeasureTheory Set
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open _root_.Bundle Filter MeasureTheory Set
 open scoped Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -85,8 +84,8 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem continuousAt_lVelocity_lift {c : ℝ → M} {s0 : ℝ}
     (hc : ∀ᶠ s in 𝓝 s0, ContMDiffAt 𝓘(ℝ, ℝ) I ∞ c s) :
     ContinuousAt (fun s => (TotalSpace.mk' E (c s) (lVelocity (I := I) c s) :
@@ -107,18 +106,18 @@ private theorem continuousAt_lVelocity_lift {c : ℝ → M} {s0 : ℝ}
     refine hdF.congr_of_eventuallyEq ?_
     filter_upwards [hsrc, hc] with s hs hcs
     have hcoord :=
-      DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (hcs.mdifferentiableAt (by simp)) (c s0) hs
     have hchart : chartRepAt (I := I) c (fun s => lVelocity (I := I) c s) s0 s =
         (fderiv ℝ F s) (1 : ℝ) := by
       simpa only [F, Function.comp_def, lVelocity, chartRepAt] using hcoord
     exact hchart
   exact continuousWithinAt_univ _ _ |>.mp
-    (sectionAlongCurve_continuousWithinAt_totalSpace (I := I) c _ (mem_univ s0)
+    (Connection.ParallelTransport.Derivative.sectionAlongCurve_continuousWithinAt_totalSpace (I := I) c _ (mem_univ s0)
       hc0.continuousAt.continuousWithinAt hV)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem tendsto_lVelocity_lift_of_family {c : ℝ → M} {β : ℝ → M} {v δ : ℝ} (hδ : 0 < δ)
     (hβ : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ β (Ioo (v - δ) (v + δ)))
     (heq : EqOn β c (Ioo (v - δ) v)) :
@@ -149,8 +148,8 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [IsManifold I ∞ M] in
 theorem lVelocity_comp_mul_of_mdifferentiableAt
     (alpha : ℝ → M) (c s : ℝ)
@@ -162,7 +161,7 @@ theorem lVelocity_comp_mul_of_mdifferentiableAt
       (x := s) (y := c * s) (A := c • ContinuousLinearMap.id ℝ ℝ)
   have hscale : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
       (fun r : ℝ => c * r) s A :=
-    HasFDerivAt.hasMFDerivAt_model ((hasFDerivAt_id s).const_mul c)
+    DifferentialGeometry.Geometry.Bundle.HasFDerivAt.hasMFDerivAt_model ((hasFDerivAt_id s).const_mul c)
   have hcomp := halpha.hasMFDerivAt.comp s hscale
   have hmodel := congrArg tangentLinearMapToModel hcomp.mfderiv
   rw [tangentLinearMapToModel_comp] at hmodel
@@ -212,18 +211,17 @@ theorem lVelocity_affine_eq_mfderiv {β : P × ℝ → M} {V : Set P} {K : Set �
 
 end Affine
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.Geometry.Metric.Defs
 
 namespace DifferentialGeometry.Geometry.Metric
 
 open Set Function Filter Manifold _root_.Bundle
 open scoped _root_.Topology Manifold ContDiff
-open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 theorem lVelocity_eq_of_eventuallyEq {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] {γ δ : ℝ → N} {t : ℝ} (h : γ =ᶠ[𝓝 t] δ) :
-    (lVelocity (I := ThreeModel) γ t : ThreeSpace) = lVelocity (I := ThreeModel) δ t := by
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] {γ δ : ℝ → N} {t : ℝ} (h : γ =ᶠ[𝓝 t] δ) :
+    (Defs.lVelocity (I := ThreeModel) γ t : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = Defs.lVelocity (I := ThreeModel) δ t := by
   have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) h
   with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
 

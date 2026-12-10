@@ -185,13 +185,15 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 
+open DifferentialGeometry.Topology.Manifold
+
 @[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -838,7 +840,7 @@ theorem torusMonodromyCollars_reversing
 def torusMonodromyPairing
     (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (hf : f.preservesOrientation productTorusOrientation productTorusOrientation) :
-    TorusPairing annulusCircleCarrier.{u} where
+    Geometrization.GraphPresentation.TorusPairing annulusCircleCarrier.{u} where
   count := 1
   gluing := torusMonodromyGluing.{u} f
   leftParam := Function.const (Fin 1) (torusMonodromyEndParam.{u} 1)
@@ -856,7 +858,7 @@ def torusMonodromyPairing
 theorem exists_torusMonodromyPairing
     (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (hf : f.preservesOrientation productTorusOrientation productTorusOrientation) :
-    ∃ P : TorusPairing annulusCircleCarrier.{u}, ∃ e : Fin 1 ≃ Fin P.count,
+    ∃ P : Geometrization.GraphPresentation.TorusPairing annulusCircleCarrier.{u}, ∃ e : Fin 1 ≃ Fin P.count,
       (∀ i, P.matching (e i) = f) ∧
       annulusCircleCarrier.model.boundary annulusCircleCarrier.Carrier =
         ⋃ i, P.gluing.block i := by

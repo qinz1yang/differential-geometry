@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantD
 
 public section
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -20,11 +19,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -59,7 +56,7 @@ lemma reprNorm_le_sum_components
         ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
           tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx y •
             tensorChartBasisElement (E := E) r s Idx Jdx
-    exact tensorRSModel_eq_sum_basis (E := E) r s _
+    exact DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRSModel_eq_sum_basis (E := E) r s _
   have h := DifferentialGeometry.Analysis.Calculus.norm_le_sum_norm_of_eq_sum_smul (b := bvec)
     (f := fun y : M => tensorRSChartESectionRepr (I := I) r s α
       (fun z : M => T.toSection z) y) (c := c) (x := b) hrep
@@ -71,7 +68,7 @@ lemma reprNorm_le_sum_components
           refine Finset.sum_le_sum ?_
           intro p _
           exact mul_le_mul_of_nonneg_left
-            (tensorChartBasisElement_norm_le (E := E) r s p.1 p.2)
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisElement_norm_le (E := E) r s p.1 p.2)
             (norm_nonneg _)
     _ = ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
           ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
@@ -123,7 +120,7 @@ theorem tensorChartComponentRaw_chartPulled_contDiffAt
       (extChartAt I α b) hR
   have hN_le : (N : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) :=
     WithTop.coe_le_coe.mpr (le_top : (N : ℕ∞) ≤ ⊤)
-  simpa [tensorChartComponentRaw_def, tensorTrivProj] using hcomp.of_le hN_le
+  simpa [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def, tensorTrivProj] using hcomp.of_le hN_le
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma chart_pulled_component_differentiableAt
@@ -171,7 +168,7 @@ lemma fderiv_repr_opNorm_le_sum_fderiv_components
           tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
               ((extChartAt I α).symm y) •
             tensorChartBasisElement (E := E) r s Idx Jdx
-    exact tensorRSModel_eq_sum_basis (E := E) r s _
+    exact DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRSModel_eq_sum_basis (E := E) r s _
   have hc : ∀ p, ContDiffAt ℝ 1 (c p) (extChartAt I α b) :=
     fun p => tensorChartComponentRaw_chartPulled_contDiffAt
       (I := I) (M := M) g r s T α p.1 p.2 1 hb_chart

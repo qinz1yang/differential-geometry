@@ -8,19 +8,18 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {D : RealTimeInterval} {a b s u : ℝ}
+    {D : TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
-theorem axial_weighted_total_curvature_le (B : RicciBackground (I := I) (M := M) D a b)
+theorem axial_weighted_total_curvature_le (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hc : c.IsSolutionOn B.family.metric lambda J)
     (has : a ≤ s) (hsu : s < u) (hub : u ≤ b) (hinterval : Icc a u ⊆ J)
@@ -37,8 +36,8 @@ theorem axial_weighted_total_curvature_le (B : RicciBackground (I := I) (M := M)
     let d := r / (8 * C)
     let φ := fun y τ => ballCutoff center (d / 2) d (L (W y τ))
     let Q := Real.exp ((B.C + B.B₀) * (b - a)) * (Θ₀ + L₀)
-    let α := 64 * CutoffProfile.derivBound * C ^ 2 * Real.sqrt K / r
-    let H₀ := 1024 * CutoffProfile.derivBound * C ^ 4 + 32 * CutoffProfile.derivBound * G₀ * C ^ 3
+    let α := 64 * Calculus.Cutoff.Profile.derivBound * C ^ 2 * Real.sqrt K / r
+    let H₀ := 1024 * Calculus.Cutoff.Profile.derivBound * C ^ 4 + 32 * Calculus.Cutoff.Profile.derivBound * G₀ * C ^ 3
     (∀ τ ∈ Icc s u, ∀ y ∈ Icc p q, γ y τ ∈ (chartAt (ModelProd H ℝ) β).source) →
     (∀ τ ∈ Ioo s t, ∀ y ∈ Icc p q, ∀ V : TangentSpace (I.prod 𝓘(ℝ, ℝ)) (γ y τ),
       ‖A ((trivializationAt (E × ℝ) (TangentSpace (I.prod 𝓘(ℝ, ℝ))) β).continuousLinearMapAt
@@ -103,8 +102,8 @@ theorem axial_weighted_total_curvature_le (B : RicciBackground (I := I) (M := M)
     exact ⟨hp, hq, hderiv p hp, hderiv q hq⟩
   have hcut : ∀ τ ∈ Ioo s t, ∀ y ∈ Icc p q,
       φt y τ + c.ds B.family.metric lambda (c.ds B.family.metric lambda φ) y τ ≤
-        (64 * CutoffProfile.derivBound * C ^ 2 * Real.sqrt K / r) / Real.sqrt (τ - s) +
-          (1024 * CutoffProfile.derivBound * C ^ 4 + 32 * CutoffProfile.derivBound * G₀ * C ^ 3) / r ^ 2 := by
+        (64 * Calculus.Cutoff.Profile.derivBound * C ^ 2 * Real.sqrt K / r) / Real.sqrt (τ - s) +
+          (1024 * Calculus.Cutoff.Profile.derivBound * C ^ 4 + 32 * Calculus.Cutoff.Profile.derivBound * G₀ * C ^ 3) / r ^ 2 := by
     intro τ hτ y hy
     have hτu : τ ∈ Icc s u := ⟨hτ.1.le, hτ.2.le.trans ht.2⟩
     have hh := c.physical_axial_cutoff_derivative_bound_of_curvatureSq_le B.family.metric lambda hlambda
@@ -113,12 +112,12 @@ theorem axial_weighted_total_curvature_le (B : RicciBackground (I := I) (M := M)
     refine (add_le_add (le_abs_self (φt y τ))
       (le_abs_self (c.ds B.family.metric lambda (c.ds B.family.metric lambda φ) y τ))).trans ?_
     exact hh
-  have hJnn := CutoffProfile.derivBound_nonneg
+  have hJnn := Calculus.Cutoff.Profile.derivBound_nonneg
   exact c.weighted_total_curvature_le_of_initial_and_sqrt_cutoff_bound B lambda hlambda hJ hc has hsu hub
     hinterval hL₀ hΘ₀ hpq hqp ht hsmall hφc hφtc hφt hφxx (fun τ _ y _ => hφrange τ y) hφboundary
     (by positivity) (by positivity) hcut
 
-theorem axial_arcTotalCurvature_le (B : RicciBackground (I := I) (M := M) D a b)
+theorem axial_arcTotalCurvature_le (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hc : c.IsSolutionOn B.family.metric lambda J)
     (has : a ≤ s) (hsu : s < u) (hub : u ≤ b) (hinterval : Icc a u ⊆ J)
@@ -135,8 +134,8 @@ theorem axial_arcTotalCurvature_le (B : RicciBackground (I := I) (M := M) D a b)
     let W := fun y τ => A (extChartAt (I.prod 𝓘(ℝ, ℝ)) β (γ y τ))
     let d := r / (8 * C)
     let Q := Real.exp ((B.C + B.B₀) * (b - a)) * (Θ₀ + L₀)
-    let α := 64 * CutoffProfile.derivBound * C ^ 2 * Real.sqrt K / r
-    let H₀ := 1024 * CutoffProfile.derivBound * C ^ 4 + 32 * CutoffProfile.derivBound * G₀ * C ^ 3
+    let α := 64 * Calculus.Cutoff.Profile.derivBound * C ^ 2 * Real.sqrt K / r
+    let H₀ := 1024 * Calculus.Cutoff.Profile.derivBound * C ^ 4 + 32 * Calculus.Cutoff.Profile.derivBound * G₀ * C ^ 3
     (∀ τ ∈ Icc s u, ∀ y ∈ Icc p q, γ y τ ∈ (chartAt (ModelProd H ℝ) β).source) →
     (∀ τ ∈ Ioo s t, ∀ y ∈ Icc p q, ∀ V : TangentSpace (I.prod 𝓘(ℝ, ℝ)) (γ y τ),
       ‖A ((trivializationAt (E × ℝ) (TangentSpace (I.prod 𝓘(ℝ, ℝ))) β).continuousLinearMapAt
@@ -201,4 +200,4 @@ theorem axial_arcTotalCurvature_le (B : RicciBackground (I := I) (M := M) D a b)
     rw [hφ, one_mul]
   exact heq.trans_le (hmono.trans hweighted)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

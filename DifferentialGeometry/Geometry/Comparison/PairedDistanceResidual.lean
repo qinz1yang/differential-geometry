@@ -24,7 +24,7 @@ section
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem comparisonAngles_of_small_triangle_excess
     {a A r t s η δ : ℝ} (ha : 0 < a) (har : a ≤ r) (hrA : r ≤ A)
@@ -89,7 +89,7 @@ theorem comparisonAngles_of_small_triangle_excess
       (comparisonAngleNegCurvature_mem_Icc 1 r t s).2 (lt_of_not_ge h)
     exact (not_lt_of_ge hang2) hlt
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -97,7 +97,7 @@ section
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem almost_radial_constants_pos {a A δ : ℝ} (ha : 0 < a) (haA : a ≤ A)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 100) :
@@ -168,7 +168,7 @@ theorem exists_almost_radial_point_with_comparison_angles
   · nlinarith [mul_le_mul_of_nonneg_right hνδ ht.le]
   · linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -176,7 +176,7 @@ section
 
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem opposite_change_and_angle {δ t E D θx θy : ℝ}
     (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1 / 100) (ht : 0 < t)
@@ -309,7 +309,7 @@ theorem exists_paired_geometric_correction
       (herror x y c hx hxy hc)
     simpa only [neg_sub] using herror y x c hy hyx hc
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
@@ -317,7 +317,7 @@ section
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X ι : Type*} [MetricSpace X]
 
@@ -382,11 +382,11 @@ theorem PairedAngleComparison.exists_distance_coordinate_move
   · obtain ⟨y, hy, hxy, _, _, hd, hdu, hrest⟩ := hordered (b i) (a i) (Or.inr ⟨rfl, rfl⟩)
     exact ⟨y, hy, hxy, by rw [ite_eq_right hw]; exact ⟨hd, hdu⟩, hrest⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 end
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X ι : Type*} [MetricSpace X] [Fintype ι] [Nonempty ι]
 
@@ -517,4 +517,4 @@ theorem PairedAngleComparison.ball_subset_distanceCoordinates_image
   refine ⟨z, ?_, hfz⟩
   exact (closedBall_subset_ball (show r / 2 < r by linarith)) hz
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

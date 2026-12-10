@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry.Topology.Covering
 
 namespace DifferentialGeometry.Geometry
 

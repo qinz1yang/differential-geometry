@@ -8,10 +8,10 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section
 
@@ -28,13 +28,13 @@ private theorem rotated_image_ball
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (p : M) (Q : E ≃ₗᵢ[ℝ] E) (Φ : OpenPartialHomeomorph E M)
     {R r : ℝ}
-    (hmap : EqOn Φ (intrinsicFramedExp g hEnorm p ∘ Q) (ball 0 R))
+    (hmap : EqOn Φ (Coordinates.intrinsicFramedExp g hEnorm p ∘ Q) (ball 0 R))
     (hr : r ≤ R) : (Φ : E → M) '' ball 0 r = ball p r := by
   calc
     (Φ : E → M) '' ball 0 r =
-        (intrinsicFramedExp g hEnorm p ∘ Q) '' ball 0 r :=
+        (Coordinates.intrinsicFramedExp g hEnorm p ∘ Q) '' ball 0 r :=
       image_congr (fun z hz => hmap (_root_.Metric.ball_subset_ball hr hz))
-    _ = intrinsicFramedExp g hEnorm p '' ball 0 r := by
+    _ = Coordinates.intrinsicFramedExp g hEnorm p '' ball 0 r := by
       rw [image_comp, Q.image_ball, map_zero]
     _ = ball p r := by rw [intrinsicFramedExp_image_ball, eball_ofReal]
 
@@ -42,7 +42,7 @@ theorem radial_geometry_of_eqOn_intrinsicFramedExp
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (p : M) (Q : E ≃ₗᵢ[ℝ] E) (Φ : OpenPartialHomeomorph E M)
     {R : ℝ} (hsource : ball (0 : E) R ⊆ Φ.source)
-    (hmap : EqOn Φ (intrinsicFramedExp g hEnorm p ∘ Q) (ball 0 R)) :
+    (hmap : EqOn Φ (Coordinates.intrinsicFramedExp g hEnorm p ∘ Q) (ball 0 R)) :
     (∀ z ∈ ball 0 R, dist (Φ z) p = ‖z‖) ∧
       (∀ r ≤ R, (Φ : E → M) '' ball 0 r = ball p r) ∧
       ∀ r < R, (Φ : E → M) '' closedBall 0 r = closedBall p r := by
@@ -85,4 +85,4 @@ theorem radial_geometry_of_eqOn_intrinsicFramedExp
     simpa only [mem_closedBall, dist_zero_right, hrad z hz] using hy
 end
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed

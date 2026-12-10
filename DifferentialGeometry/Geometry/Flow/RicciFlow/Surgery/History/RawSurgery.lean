@@ -15,12 +15,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 universe u
 
-structure RawSurgery (P : OrientedThreeStage.{u}) (g : P.Metric) where
+structure RawSurgery (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) where
   tower : RetainedCoreObservationTower P g
   event_control : ∀ n, DifferentialGeometry.RicciFlow.Surgery.HistoryEventControl (tower.history n)
 
 namespace RawSurgery
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 abbrev observation (F : RawSurgery P g) : ObservationTower P g :=
   F.tower.toObservationTower
@@ -38,9 +38,9 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 universe u
 
 namespace RawSurgery
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-def ofInitial (P : OrientedThreeStage.{u}) (g : P.Metric) : RawSurgery P g where
+def ofInitial (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) : RawSurgery P g where
   tower := DifferentialGeometry.RicciFlow.Surgery.retainedCoreTower P g
   event_control := DifferentialGeometry.RicciFlow.Surgery.retainedCoreTower_control P g
 

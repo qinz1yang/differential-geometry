@@ -17,22 +17,22 @@ noncomputable section
 
 open Set Function Filter Bundle Manifold
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedFlowSeq (I := I)}
-variable {P : PointedRiemannianManifold (I := I)}
+variable {X : Foundations.PointedFlowSeq (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
 variable {subseq : Nat → Nat}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
 namespace HalfLineMetricConvergenceData
 
@@ -64,19 +64,19 @@ theorem exists_halfLineMetricConvergenceData_of_bounds
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ n k : Nat, ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-                sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-                sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow n * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -85,7 +85,7 @@ theorem exists_halfLineMetricConvergenceData_of_bounds
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     (hlipTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -95,7 +95,7 @@ theorem exists_halfLineMetricConvergenceData_of_bounds
       ∀ n p : Nat, ∃ Lt : Real, 0 ≤ Lt ∧
         ∀ (k : Nat) (s t : Real), s ∈ Set.Icc (-(n : Real)) 0 → t ∈ Set.Icc (-(n : Real)) 0 →
           ∀ q : Nat, q ≤ p → ∀ z : P.M, z ∈ bf.grow k →
-            metricDerivNorm (I := I) q
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
               (gSeqExt (I := I) Φ R bf hsrc k s)
               (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ Lt * |s - t|)
     (hlipSource : letI : TopologicalSpace P.M := P.topology
@@ -104,24 +104,24 @@ theorem exists_halfLineMetricConvergenceData_of_bounds
         letI : IsManifold I ∞ P.M := P.smooth
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ n k : Nat,
-        letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomTop (I := I) Φ k
-        letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-          sourceDomCharted (I := I) Φ k
-        letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
-        letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-          sourceDomSmooth (I := I) Φ k
-        letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomSigmaOf (I := I) Φ k (hsrc k)
-        letI : SigmaCompactSpace ↥(sourceOpen (I := I) Φ k) :=
-          sourceDomSigmaOf (I := I) Φ k (hsrc k)
-        letI : T2Space ↥(sourceOpen (I := I) Φ k) := sourceDomT2 (I := I) Φ k
-        ∀ C : Set (SourceDomain (I := I) Φ k), IsCompact C → ∀ p : Nat,
+        letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomTop (I := I) Φ k
+        letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomCharted (I := I) Φ k
+        letI : T2Space (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomT2 (I := I) Φ k
+        letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSmooth (I := I) Φ k
+        letI : SigmaCompactSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSigmaOf (I := I) Φ k (hsrc k)
+        letI : SigmaCompactSpace ↥(Foundations.sourceOpen (I := I) Φ k) :=
+          Foundations.sourceDomSigmaOf (I := I) Φ k (hsrc k)
+        letI : T2Space ↥(Foundations.sourceOpen (I := I) Φ k) := Foundations.sourceDomT2 (I := I) Φ k
+        ∀ C : Set (Foundations.SourceDomain (I := I) Φ k), IsCompact C → ∀ p : Nat,
           ∃ Ls : Real, 0 ≤ Ls ∧
             ∀ (s t : Real), s ∈ Set.Icc (-(n : Real)) 0 → t ∈ Set.Icc (-(n : Real)) 0 →
               ∀ q : Nat, q ≤ p →
-                ∀ y : SourceDomain (I := I) Φ k, y ∈ C →
-                  metricDerivNorm (I := I) q
+                ∀ y : Foundations.SourceDomain (I := I) Φ k, y ∈ C →
+                  DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
                     (sourceMetric (I := I) Φ k s)
                     (sourceMetric (I := I) Φ k t)
                     (sourceMetricRestriction (I := I) Φ R k) y ≤ Ls * |s - t|) :
@@ -139,24 +139,24 @@ theorem exists_halfLineMetricConvergenceData_of_bounds
   let htgtρ := TargetIsSigmaCompact.compSubseq (I := I) Φ htgt ρ hρ
   have hboundρ : ∀ (k : Nat) (t : Real),
       t ∈ Set.Icc (-(n : Real)) 0 →
-      ∀ (y : SourceDomain (I := I) (Φ.compSubseq ρ hρ) k)
+      ∀ (y : Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k)
         (v : letI : TopologicalSpace
-              (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
-                sourceDomTop (I := I) (Φ.compSubseq ρ hρ) k
+              (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
+                Foundations.sourceDomTop (I := I) (Φ.compSubseq ρ hρ) k
           letI : ChartedSpace H
-              (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
-                sourceDomCharted (I := I) (Φ.compSubseq ρ hρ) k
+              (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
+                Foundations.sourceDomCharted (I := I) (Φ.compSubseq ρ hρ) k
           TangentSpace I y),
         cLow n * R.inner (y : P.M) v v ≤
           letI : TopologicalSpace
-              (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
-                sourceDomTop (I := I) (Φ.compSubseq ρ hρ) k
+              (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
+                Foundations.sourceDomTop (I := I) (Φ.compSubseq ρ hρ) k
           letI : ChartedSpace H
-              (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
-                sourceDomCharted (I := I) (Φ.compSubseq ρ hρ) k
+              (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
+                Foundations.sourceDomCharted (I := I) (Φ.compSubseq ρ hρ) k
           letI : IsManifold I ∞
-              (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
-                sourceDomSmooth (I := I) (Φ.compSubseq ρ hρ) k
+              (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
+                Foundations.sourceDomSmooth (I := I) (Φ.compSubseq ρ hρ) k
           (sourceMetric (I := I) (Φ.compSubseq ρ hρ) k t).inner y v v := by
     intro k t ht y v
     have hb := hbound n (ρ k) t ht y v
@@ -165,7 +165,7 @@ theorem exists_halfLineMetricConvergenceData_of_bounds
   have hcovTailρ : ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real),
       t ∈ Set.Icc (-(n : Real)) 0 →
       ∀ z : P.M, z ∈ bfρ.grow k →
-        metricCovDerivNorm (I := I) q
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
           (gSeqExt (I := I) (Φ.compSubseq ρ hρ) R bfρ hsrcρ k t) R z ≤ C := by
     intro q
     obtain ⟨C, hC⟩ := hcovTail n q
@@ -178,7 +178,7 @@ theorem exists_halfLineMetricConvergenceData_of_bounds
         s ∈ Set.Icc (-(n : Real)) 0 →
         t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ q : Nat, q ≤ p → ∀ z : P.M, z ∈ bfρ.grow k →
-          metricDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
             (gSeqExt (I := I) (Φ.compSubseq ρ hρ) R bfρ hsrcρ k s)
             (gSeqExt (I := I) (Φ.compSubseq ρ hρ) R bfρ hsrcρ k t) R z ≤
               Lt * |s - t| := by
@@ -189,28 +189,28 @@ theorem exists_halfLineMetricConvergenceData_of_bounds
     rw [gSeqExt_compSubseq, gSeqExt_compSubseq]
     exact hLt (ρ k) s t hs ht q hq z hz
   have hlipSourceρ : ∀ k : Nat,
-      letI : TopologicalSpace (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
-        sourceDomTop (I := I) (Φ.compSubseq ρ hρ) k
-      letI : ChartedSpace H (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
-        sourceDomCharted (I := I) (Φ.compSubseq ρ hρ) k
-      letI : T2Space (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
-        sourceDomT2 (I := I) (Φ.compSubseq ρ hρ) k
-      letI : IsManifold I ∞ (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
-        sourceDomSmooth (I := I) (Φ.compSubseq ρ hρ) k
-      letI : SigmaCompactSpace (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
-        sourceDomSigmaOf (I := I) (Φ.compSubseq ρ hρ) k (hsrcρ k)
-      letI : SigmaCompactSpace ↥(sourceOpen (I := I) (Φ.compSubseq ρ hρ) k) :=
-        sourceDomSigmaOf (I := I) (Φ.compSubseq ρ hρ) k (hsrcρ k)
-      letI : T2Space ↥(sourceOpen (I := I) (Φ.compSubseq ρ hρ) k) :=
-        sourceDomT2 (I := I) (Φ.compSubseq ρ hρ) k
-      ∀ C : Set (SourceDomain (I := I) (Φ.compSubseq ρ hρ) k), IsCompact C →
+      letI : TopologicalSpace (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
+        Foundations.sourceDomTop (I := I) (Φ.compSubseq ρ hρ) k
+      letI : ChartedSpace H (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
+        Foundations.sourceDomCharted (I := I) (Φ.compSubseq ρ hρ) k
+      letI : T2Space (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
+        Foundations.sourceDomT2 (I := I) (Φ.compSubseq ρ hρ) k
+      letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
+        Foundations.sourceDomSmooth (I := I) (Φ.compSubseq ρ hρ) k
+      letI : SigmaCompactSpace (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k) :=
+        Foundations.sourceDomSigmaOf (I := I) (Φ.compSubseq ρ hρ) k (hsrcρ k)
+      letI : SigmaCompactSpace ↥(Foundations.sourceOpen (I := I) (Φ.compSubseq ρ hρ) k) :=
+        Foundations.sourceDomSigmaOf (I := I) (Φ.compSubseq ρ hρ) k (hsrcρ k)
+      letI : T2Space ↥(Foundations.sourceOpen (I := I) (Φ.compSubseq ρ hρ) k) :=
+        Foundations.sourceDomT2 (I := I) (Φ.compSubseq ρ hρ) k
+      ∀ C : Set (Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k), IsCompact C →
         ∀ p : Nat, ∃ Ls : Real, 0 ≤ Ls ∧
           ∀ (s t : Real),
             s ∈ Set.Icc (-(n : Real)) 0 →
             t ∈ Set.Icc (-(n : Real)) 0 →
             ∀ q : Nat, q ≤ p →
-              ∀ y : SourceDomain (I := I) (Φ.compSubseq ρ hρ) k, y ∈ C →
-                metricDerivNorm (I := I) q
+              ∀ y : Foundations.SourceDomain (I := I) (Φ.compSubseq ρ hρ) k, y ∈ C →
+                DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q
                   (sourceMetric (I := I) (Φ.compSubseq ρ hρ) k s)
                   (sourceMetric (I := I) (Φ.compSubseq ρ hρ) k t)
                   (sourceMetricRestriction (I := I) (Φ.compSubseq ρ hρ) R k) y ≤
@@ -239,7 +239,7 @@ theorem metric_convergence
     {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : X.D.carrier ⊆ Set.Iic 0) :
-    MetricInnerPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono) co.gInf := by
+    Foundations.MetricInnerPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono) co.gInf := by
   intro t ht x v w
   obtain ⟨n, hn⟩ : ∃ n : Nat, t ∈ Set.Icc (-(n : Real)) 0 := by
     obtain ⟨n, hn⟩ := exists_nat_ge (-t)
@@ -261,19 +261,19 @@ theorem scalar_convergence
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ n k : Nat, ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow n * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -282,11 +282,11 @@ theorem scalar_convergence
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : X.D.carrier ⊆ Set.Iic 0) :
-    FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
+    Foundations.FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
       (fun k t x ↦
         letI : TopologicalSpace (X.term ((subseq ∘ co.φ) k)).M :=
           (X.term ((subseq ∘ co.φ) k)).topology
@@ -333,19 +333,19 @@ theorem ricci_convergence
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ n k : Nat, ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow n * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -354,16 +354,16 @@ theorem ricci_convergence
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : X.D.carrier ⊆ Set.Iic 0) :
-    MetricRicciPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono) co.gInf := by
+    Foundations.MetricRicciPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono) co.gInf := by
   intro t ht x v w
   obtain ⟨n, hn⟩ : ∃ n : Nat, t ∈ Set.Icc (-(n : Real)) 0 := by
     obtain ⟨n, hn⟩ := exists_nat_ge (-t)
     exact ⟨n, ⟨by linarith, hcarrier ht⟩⟩
-  simp only [Function.comp_apply, PointedCGHMaps.compSubseq_map]
+  simp only [Function.comp_apply, Foundations.PointedCGHMaps.compSubseq_map]
   exact FlowMetricConvergenceData.ricci_convergence_at (I := I) Φ R bf hsrc htgt
     (-(n : Real)) 0 (cLow n) (hcLow n) (fun k t ht => hbound n k t ht)
     (fun q => hcovTail n q) (HalfLineMetricConvergenceData.atWindow Φ co n) hn x v w
@@ -379,19 +379,19 @@ theorem ricNorm_convergence
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ n k : Nat, ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-                sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-                sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+                Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow n * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -400,11 +400,11 @@ theorem ricNorm_convergence
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     (co : HalfLineMetricConvergenceData (I := I) Φ R bf hsrc)
     (hcarrier : X.D.carrier ⊆ Set.Iic 0) :
-    FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
+    Foundations.FunctionPullbackTendsto (I := I) (Φ.compSubseq co.φ co.strictMono)
       (fun k t x ↦
         letI : TopologicalSpace (X.term ((subseq ∘ co.φ) k)).M :=
           (X.term ((subseq ∘ co.φ) k)).topology
@@ -420,7 +420,7 @@ theorem ricNorm_convergence
           (X.term ((subseq ∘ co.φ) k)).sigmaCompact
         letI : T2Space (X.term ((subseq ∘ co.φ) k)).M :=
           (X.term ((subseq ∘ co.φ) k)).t2
-        DifferentialGeometry.RicciFlow.ricciNorm (I := I)
+        DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I)
           (X.term ((subseq ∘ co.φ) k)).S t x)
       (fun t x ↦
         letI : TopologicalSpace P.M := P.topology
@@ -465,17 +465,17 @@ theorem gInf_zero_eq
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ (x : P.M) (v w : TangentSpace I x) (ε : Real), 0 < ε →
         ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k → ∀ hx : x ∈ Φ.source k,
-          |(letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+          |(letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k 0).inner ⟨x, hx⟩ v w)
             - g0.inner x v w| < ε) :
     co.gInf 0 = g0 := by
   have h0 : (0 : Real) ∈ Set.Icc (-((0 : Nat) : Real)) 0 :=
     ⟨by norm_num, le_rfl⟩
-  have h := DifferentialGeometry.CheegerGromovCompactness.gInf_zero_eq (I := I)
+  have h := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gInf_zero_eq (I := I)
     Φ R bf hsrc
     (-((0 : Nat) : Real)) 0 (HalfLineMetricConvergenceData.atWindow Φ co 0) h0 g0 hconv0
   simpa only [HalfLineMetricConvergenceData.atWindow] using h
@@ -492,19 +492,19 @@ theorem gInf_pde
         letI : ChartedSpace H P.M := P.charted
         letI : IsManifold I ∞ P.M := P.smooth
       ∀ n k : Nat, ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
-        ∀ (y : SourceDomain (I := I) Φ k)
-          (v : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
+        ∀ (y : Foundations.SourceDomain (I := I) Φ k)
+          (v : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
             TangentSpace I y),
           cLow n * R.inner (y : P.M) v v ≤
-            letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-              sourceDomTop (I := I) Φ k
-            letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-              sourceDomCharted (I := I) Φ k
-            letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-              sourceDomSmooth (I := I) Φ k
+            letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomTop (I := I) Φ k
+            letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomCharted (I := I) Φ k
+            letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+              Foundations.sourceDomSmooth (I := I) Φ k
             (sourceMetric (I := I) Φ k t).inner y v v)
     (hcovTail : letI : TopologicalSpace P.M := P.topology
         letI : ChartedSpace H P.M := P.charted
@@ -513,7 +513,7 @@ theorem gInf_pde
         letI : SigmaCompactSpace P.M := P.sigmaCompact
       ∀ n q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(n : Real)) 0 →
         ∀ z : P.M, z ∈ bf.grow k →
-          metricCovDerivNorm (I := I) q
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc k t) R z ≤ C)
     (hreg : Set.Iio 0 ⊆ X.D.regular)
     {t : Real} (htneg : t < 0)
@@ -553,5 +553,5 @@ theorem gInf_pde
 
 end HalfLineMetricConvergenceData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open

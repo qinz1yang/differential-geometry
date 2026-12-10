@@ -29,15 +29,14 @@ public import DifferentialGeometry.Geometry.Metric.TerminalFamily
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
+open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Analysis
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric DifferentialGeometry.Analysis
 open scoped Manifold ContDiff BigOperators Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardTerminalRegularity.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem pi_jet_continuous {E F A : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -50,50 +49,50 @@ private theorem pi_jet_continuous {E F A : Type*}
 
 private theorem jetRicciFlow_regular_domain {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℕ) (b : Fin n → E) :
-    IsOpen {p : MatJet E n | (Matrix.of p.1).det ≠ 0} ∧
-      ContDiffOn ℝ ∞ (jetRicciFlow b) {p : MatJet E n | (Matrix.of p.1).det ≠ 0} := by
+    IsOpen {p : Coordinates.MetricJet.MatJet E n | (Matrix.of p.1).det ≠ 0} ∧
+      ContDiffOn ℝ ∞ (Coordinates.MetricJet.jetRicciFlow b) {p : Coordinates.MetricJet.MatJet E n | (Matrix.of p.1).det ≠ 0} := by
   constructor
   · exact isOpen_ne_fun
-      ((contDiff_det_of_entries (fun p : MatJet E n => Matrix.of p.1)
-        (fun a b => contDiff_jetVal a b)).continuous) continuous_const
-  · exact fun p hp => (contDiffAt_jetRicciFlow b hp).contDiffWithinAt
+      ((contDiff_det_of_entries (fun p : Coordinates.MetricJet.MatJet E n => Matrix.of p.1)
+        (fun a b => Coordinates.MetricJet.contDiff_jetVal a b)).continuous) continuous_const
+  · exact fun p hp => (Coordinates.MetricJet.contDiffAt_jetRicciFlow b hp).contDiffWithinAt
 
-private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalRegularity.E3)
+private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)
     (T : ℝ) (hT : 0 < T)
-    (hjets : ∀ (r : ℕ) (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
-      ContinuousOn (fun p : ℝ × StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (chartGramOnE (g p.1) x₀ i j) p.2)
+    (hjets : ∀ (r : ℕ) (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)),
+      ContinuousOn (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (Coordinates.chartGramOnE (g p.1) x₀ i j) p.2)
         (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target))
-    (hpde : ∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
+    (hpde : ∀ t ∈ Ico 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Ici 0) t) :
-    ∀ (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
+    ∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × StandardTerminalRegularity.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
-        (Icc 0 T ×ˢ (trivializationAt StandardTerminalRegularity.E3 (TangentSpace (𝓡 3)) x₀).baseSet) := by
+        (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (Icc 0 T ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 (TangentSpace (𝓡 3)) x₀).baseSet) := by
   intro x₀ i j
   let V := interior (extChartAt (𝓡 3) x₀).target
   let G := fun t => chartGramPi (g t) x₀
-  have hs (a b : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)) (t : ℝ) (_ht : t ∈ Icc 0 T) :
-      ContDiffOn ℝ ∞ (chartGramOnE (g t) x₀ a b) V :=
-    (chartGramOnE_contDiffOn (g t) x₀ a b).mono interior_subset
+  have hs (a b : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)) (t : ℝ) (_ht : t ∈ Icc 0 T) :
+      ContDiffOn ℝ ∞ (Coordinates.chartGramOnE (g t) x₀ a b) V :=
+    (Coordinates.chartGramOnE_contDiffOn (g t) x₀ a b).mono interior_subset
   have hGs (t : ℝ) (ht : t ∈ Icc 0 T) : ContDiffOn ℝ ∞ (G t) V :=
     contDiffOn_pi.mpr (fun a => contDiffOn_pi.mpr (fun b => hs a b t ht))
   have hGjets (r : ℕ) : ContinuousOn
-      (fun p : ℝ × StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (G p.1) p.2) (Icc 0 T ×ˢ V) := by
-    apply pi_jet_continuous (fun a t x b => chartGramOnE (g t) x₀ a b x) (Icc 0 T) V isOpen_interior
+      (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (G p.1) p.2) (Icc 0 T ×ˢ V) := by
+    apply pi_jet_continuous (fun a t x b => Coordinates.chartGramOnE (g t) x₀ a b x) (Icc 0 T) V isOpen_interior
     · intro a t ht
       exact contDiffOn_pi.mpr (fun b => hs a b t ht)
     · intro a k
-      exact pi_jet_continuous (fun b t => chartGramOnE (g t) x₀ a b) (Icc 0 T) V
+      exact pi_jet_continuous (fun b t => Coordinates.chartGramOnE (g t) x₀ a b) (Icc 0 T) V
         isOpen_interior (hs a) (fun b k => hjets k x₀ a b) k
-  let Ω : Set (MatJet StandardTerminalRegularity.E3 (Module.finrank ℝ StandardTerminalRegularity.E3)) := {p | (Matrix.of p.1).det ≠ 0}
-  obtain ⟨hΩ, hΦ⟩ := jetRicciFlow_regular_domain (Module.finrank ℝ StandardTerminalRegularity.E3)
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardTerminalRegularity.E3)
+  let Ω : Set (Coordinates.MetricJet.MatJet DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)) := {p | (Matrix.of p.1).det ≠ 0}
+  obtain ⟨hΩ, hΦ⟩ := jetRicciFlow_regular_domain (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)
   have hmap : MapsTo (Function.uncurry (fun t y => jet2 (G t) y)) (Icc 0 T ×ˢ V) Ω := by
     intro p _
-    change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ ((extChartAt (𝓡 3) x₀).symm p.2)).det ≠ 0
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (g p.1) x₀ (by change _ ∈ (univ : Set StandardTerminalRegularity.E3); trivial)).ne'
-  have hGPDE (t : ℝ) (ht : t ∈ Ioo 0 T) (y : StandardTerminalRegularity.E3) (hy : y ∈ V) :
-      HasDerivAt (fun s => G s y) (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardTerminalRegularity.E3) (jet2 (G t) y)) t := by
+    change (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ ((extChartAt (𝓡 3) x₀).symm p.2)).det ≠ 0
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (g p.1) x₀ (by change _ ∈ (univ : Set DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3); trivial)).ne'
+  have hGPDE (t : ℝ) (ht : t ∈ Ioo 0 T) (y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (hy : y ∈ V) :
+      HasDerivAt (fun s => G s y) (Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (jet2 (G t) y)) t := by
     have hAt := (hGs t (Ioo_subset_Icc_self ht) y hy).contDiffAt (isOpen_interior.mem_nhds hy)
     have hG1 : ∀ᶠ z in 𝓝 y, DifferentiableAt ℝ (G t) z := by
       filter_upwards [isOpen_interior.mem_nhds hy] with z hz
@@ -110,39 +109,39 @@ private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) 
     intro a
     apply hasDerivAt_pi.mpr
     intro b
-    change HasDerivAt (fun s => chartGramOnE (g s) x₀ a b y)
-      (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardTerminalRegularity.E3) (jet2 (G t) y) a b) t
+    change HasDerivAt (fun s => Coordinates.chartGramOnE (g s) x₀ a b y)
+      (Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (jet2 (G t) y) a b) t
     have hmetric := (hpde t ⟨ht.1.le, ht.2⟩ ((extChartAt (𝓡 3) x₀).symm y)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := 𝓡 3) x₀ a ((extChartAt (𝓡 3) x₀).symm y))
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := 𝓡 3) x₀ b ((extChartAt (𝓡 3) x₀).symm y))).hasDerivAt
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓡 3) x₀ a ((extChartAt (𝓡 3) x₀).symm y))
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓡 3) x₀ b ((extChartAt (𝓡 3) x₀).symm y))).hasDerivAt
         (Ici_mem_nhds ht.1)
     have hentry := (chartGramEntryPDE_of_metricPDE g x₀ (sL := univ) hgs
       ((extChartAt (𝓡 3) x₀).right_inv hyT) a b hmetric.hasDerivWithinAt).hasDerivAt univ_mem
     exact (congrArg
-      (fun d : ℝ => HasDerivAt (fun s => chartGramOnE (g s) x₀ a b y) d t)
+      (fun d : ℝ => HasDerivAt (fun s => Coordinates.chartGramOnE (g s) x₀ a b y) d t)
       (hflow a b)).mpr hentry
   have hSmooth := (contDiffOn_and_equation_Icc_of_spatial_jets G 0 T hT V isOpen_interior
-    (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardTerminalRegularity.E3)) Ω hΩ hΦ hmap hGs hGjets hGPDE).1
+    (Coordinates.MetricJet.jetRicciFlow (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)) Ω hΩ hΦ hmap hGs hGjets hGPDE).1
   have hentry := (contDiffOn_pi.mp (contDiffOn_pi.mp hSmooth i)) j
-  have hnative : ContDiffOn ℝ ∞ (fun p : ℝ × StandardTerminalRegularity.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
-      (Icc 0 T ×ˢ (univ : Set StandardTerminalRegularity.E3)) := by
+  have hnative : ContDiffOn ℝ ∞ (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+      (Icc 0 T ×ˢ (univ : Set DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)) := by
     change ContDiffOn ℝ ∞
-      (fun p : ℝ × StandardTerminalRegularity.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ ((extChartAt (𝓡 3) x₀).symm p.2) i j)
+      (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ ((extChartAt (𝓡 3) x₀).symm p.2) i j)
       (Icc 0 T ×ˢ V) at hentry
     simpa only [V, extChartAt_model_space_eq_id, PartialEquiv.refl_target, interior_univ,
       PartialEquiv.refl_symm, PartialEquiv.refl_coe, id_eq] using hentry
   rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
-  exact (hnative.mono (prod_mono subset_rfl (subset_univ _))).contMDiffOn
+  exact (hnative.mono (_root_.Set.prod_mono subset_rfl (subset_univ _))).contMDiffOn
 
-private theorem equation_closed (g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalRegularity.E3)
+private theorem equation_closed (g : ℝ → SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)
     (T : ℝ) (hT : 0 < T)
-    (hgram : ∀ (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
+    (hgram : ∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × StandardTerminalRegularity.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
-        (Icc 0 T ×ˢ (trivializationAt StandardTerminalRegularity.E3 (TangentSpace (𝓡 3)) x₀).baseSet))
-    (hpde : ∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
+        (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (Icc 0 T ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 (TangentSpace (𝓡 3)) x₀).baseSet))
+    (hpde : ∀ t ∈ Ico 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Ici 0) t) :
-    ∀ t ∈ Icc 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
+    ∀ t ∈ Icc 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Icc 0 T) t := by
   have hCartesian := Family.cartesian_contDiffOn_of_chartGram g (Icc 0 T) hgram
   have hRicField :=
@@ -169,20 +168,20 @@ private theorem closed_seed :
       (∀ N, 0 ≤ C N) ∧ (∀ N, 0 ≤ L N) ∧
       ∀ S : PartialStandardSolution, ∀ T : ℝ, 0 < T → T ≤ α →
         ENNReal.ofReal T ≤ S.lifetime →
-        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalRegularity.E3,
+        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = Geometry.Neck.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.Geometry.Neck.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
-          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
-            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
-          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
-            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
-          (∀ (r : ℕ) (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.Geometry.Neck.metric (G t) Λ) ∧
+          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3,
+            metricCovDerivNorm N (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ C N) ∧
+          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3,
+            Convergence.metricDerivNorm N (G s) (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ L N * |s - t|) ∧
+          (∀ (r : ℕ) (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)),
             ContinuousOn
-              (fun p : ℝ × StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (Coordinates.chartGramOnE (G p.1) x₀ i j) p.2)
               (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-          ∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
+          ∀ t ∈ Ico 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Ici 0) t := by
   obtain ⟨α, hα, Λ, hΛ, C, L, hC, hL, hb⟩ := standard_uniform_fixed_cap_metric_bounds
@@ -191,13 +190,13 @@ private theorem closed_seed :
   have hw (θ : ℝ) (hθ : θ ∈ Ico 0 T) := hb S θ hθ.1 (hθ.2.le.trans hTα)
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hθ.1).mpr hθ.2 |>.trans_le hTS)
   have he (t : ℝ) (ht : t ∈ Ico 0 T) := (hw t ht).1 t ⟨ht.1, le_rfl⟩
-  have hc (N : ℕ) (t : ℝ) (ht : t ∈ Ico 0 T) (x : StandardTerminalRegularity.E3) := (hw t ht).2.1 N t ⟨ht.1, le_rfl⟩ x
-  have hl (N : ℕ) (s : ℝ) (hs : s ∈ Ico 0 T) (t : ℝ) (ht : t ∈ Ico 0 T) (x : StandardTerminalRegularity.E3) :=
+  have hc (N : ℕ) (t : ℝ) (ht : t ∈ Ico 0 T) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) := (hw t ht).2.1 N t ⟨ht.1, le_rfl⟩ x
+  have hl (N : ℕ) (s : ℝ) (hs : s ∈ Ico 0 T) (t : ℝ) (ht : t ∈ Ico 0 T) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) :=
     (hw (max s t) ⟨hs.1.trans (le_max_left _ _), max_lt hs.2 ht.2⟩).2.2 N
       s ⟨hs.1, le_max_left _ _⟩ t ⟨ht.1, le_max_right _ _⟩ x
   obtain ⟨G, hEq, hComp, hEquiv, hCov, hLip, hJets⟩ :=
-    exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := StandardTerminalRegularity.E3)
-      inferInstance Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric_complete
+    exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)
+      inferInstance DifferentialGeometry.Geometry.Neck.metric Geometry.Neck.StandardCap.metric_complete
       S.metric T Λ hT hΛ C L hL he hc hl
   refine ⟨G, hEq, (hEq 0 ⟨le_rfl, hT⟩).trans S.initial, hComp, hEquiv, hCov, hLip, hJets, ?_⟩
   intro t ht x v w
@@ -216,27 +215,27 @@ theorem standard_uniform_smooth_terminal_families :
       (∀ N, 0 ≤ C N) ∧ (∀ N, 0 ≤ L N) ∧
       ∀ S : PartialStandardSolution, ∀ T : ℝ, 0 < T → T ≤ α →
         ENNReal.ofReal T ≤ S.lifetime →
-        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalRegularity.E3,
+        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = Geometry.Neck.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.Geometry.Neck.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
-          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
-            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
-          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
-            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
-          (∀ (r : ℕ) (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.Geometry.Neck.metric (G t) Λ) ∧
+          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3,
+            metricCovDerivNorm N (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ C N) ∧
+          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3,
+            Convergence.metricDerivNorm N (G s) (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ L N * |s - t|) ∧
+          (∀ (r : ℕ) (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)),
             ContinuousOn
-              (fun p : ℝ × StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (Coordinates.chartGramOnE (G p.1) x₀ i j) p.2)
               (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-          (∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
+          (∀ t ∈ Ico 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Ici 0) t) ∧
-          (∀ (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
+          (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × StandardTerminalRegularity.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
-              (Icc 0 T ×ˢ (trivializationAt StandardTerminalRegularity.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-          ∀ t ∈ Icc 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
+              (Icc 0 T ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+          ∀ t ∈ Icc 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Icc 0 T) t := by
   obtain ⟨α, hα, Λ, hΛ, C, L, hC, hL, hs⟩ := closed_seed
@@ -252,42 +251,41 @@ end
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardTerminalTruncation.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance (U : Opens StandardTerminalTruncation.E3) : SigmaCompactSpace U :=
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance (U : Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
 private theorem intrinsic_bound_on_ambient (k : ℕ) (ell B A : ℝ)
-    (hA : ∀ (U : Opens StandardTerminalTruncation.E3) (g : SmoothRiemannianMetric (𝓡 3) U) (q : U),
+    (hA : ∀ (U : Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) (g : SmoothRiemannianMetric (𝓡 3) U) (q : U),
       (∀ v : TangentSpace (𝓡 3) q,
-        ell * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
-      (∀ j ≤ k + 2, metricDerivNorm j g
-        (Geometry.Neck.StandardCap.metric.restrictOpen U)
-        (Geometry.Neck.StandardCap.metric.restrictOpen U) q ≤ B) →
-      Real.sqrt (normSq0S g q (4 + k) (iterCov g 4 (metricRm04 g) k q)) ≤ A)
-    (g : SmoothRiemannianMetric (𝓡 3) StandardTerminalTruncation.E3)
-    (hlow : ∀ (x : StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x),
-      ell * Geometry.Neck.StandardCap.metric.inner x v v ≤ g.inner x v v)
-    (hb : ∀ j ≤ k + 2, ∀ x : StandardTerminalTruncation.E3, metricDerivNorm j g
-      Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ B)
-    (x : StandardTerminalTruncation.E3) :
-    Real.sqrt (normSq0S g x (4 + k) (iterCov g 4 (metricRm04 g) k x)) ≤ A := by
-  let U : Opens StandardTerminalTruncation.E3 := ⊤
+        ell * (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
+      (∀ j ≤ k + 2, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j g
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U)
+        (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) q ≤ B) →
+      Real.sqrt (normSq0S g q (4 + k) (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov g 4 (metricRm04 g) k q)) ≤ A)
+    (g : SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3)
+    (hlow : ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x),
+      ell * DifferentialGeometry.Geometry.Neck.metric.inner x v v ≤ g.inner x v v)
+    (hb : ∀ j ≤ k + 2, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3, DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j g
+      DifferentialGeometry.Geometry.Neck.metric DifferentialGeometry.Geometry.Neck.metric x ≤ B)
+    (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) :
+    Real.sqrt (normSq0S g x (4 + k) (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov g 4 (metricRm04 g) k x)) ≤ A := by
+  let U : Opens DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3 := ⊤
   let q : U := ⟨x, mem_univ x⟩
   let gU := g.restrictOpen U
   have hh := hA U gU q
     (fun v => hlow x v)
-    (fun j hj => (metricDerivNorm_restrictOpen g Geometry.Neck.StandardCap.metric
-      Geometry.Neck.StandardCap.metric U j q).le.trans (hb j hj x))
+    (fun j hj => (DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.metricDerivNorm_restrictOpen g DifferentialGeometry.Geometry.Neck.metric
+      DifferentialGeometry.Geometry.Neck.metric U j q).le.trans (hb j hj x))
   have he := normSq_iterCov_metricRm04_of_metric_isometry_on_open
-    gU g (⊤ : Opens U) (Subtype.val : U → StandardTerminalTruncation.E3)
+    gU g (⊤ : Opens U) (Subtype.val : U → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3)
     (contMDiff_subtype_val.contMDiffOn)
     (fun y _ v w => by
       rw [mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
@@ -301,46 +299,46 @@ theorem standard_uniform_terminal_truncation_jets :
       ∃ ell : ℝ, 0 < ell ∧
       ∀ S : PartialStandardSolution, ∀ T : ℝ, 0 < T → T ≤ α →
         ENNReal.ofReal T ≤ S.lifetime →
-        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalTruncation.E3,
+        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = Geometry.Neck.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.Geometry.Neck.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
-          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalTruncation.E3,
-            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
-          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalTruncation.E3,
-            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
-          (∀ (r : ℕ) (x₀ : StandardTerminalTruncation.E3) (i j : Fin (Module.finrank ℝ StandardTerminalTruncation.E3)),
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.Geometry.Neck.metric (G t) Λ) ∧
+          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3,
+            metricCovDerivNorm N (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ C N) ∧
+          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3,
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (G s) (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ L N * |s - t|) ∧
+          (∀ (r : ℕ) (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3)),
             ContinuousOn
-              (fun p : ℝ × StandardTerminalTruncation.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3 => iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (G p.1) x₀ i j) p.2)
               (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-          (∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalTruncation.E3) (v w : TangentSpace (𝓡 3) x),
+          (∀ t ∈ Ico 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Ici 0) t) ∧
-          (∀ (x₀ : StandardTerminalTruncation.E3) (i j : Fin (Module.finrank ℝ StandardTerminalTruncation.E3)),
+          (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × StandardTerminalTruncation.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
-              (Icc 0 T ×ˢ (trivializationAt StandardTerminalTruncation.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-          (∀ t ∈ Icc 0 T, ∀ (x : StandardTerminalTruncation.E3) (v w : TangentSpace (𝓡 3) x),
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
+              (Icc 0 T ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+          (∀ t ∈ Icc 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Icc 0 T) t) ∧
           (∀ (R : ℝ) (hR : 2 < R),
             RiemannianMetricComplete (Geometry.Neck.StandardCap.metricTruncation (G T) R hR) ∧
-            (∀ (x : StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x),
-              ell * Geometry.Neck.StandardCap.metric.inner x v v ≤
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x),
+              ell * DifferentialGeometry.Geometry.Neck.metric.inner x v v ≤
                 (Geometry.Neck.StandardCap.metricTruncation (G T) R hR).inner x v v) ∧
-            (∀ (x : StandardTerminalTruncation.E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
               (Geometry.Neck.StandardCap.metricTruncation (G T) R hR).inner x v w = (G T).inner x v w) ∧
-            (∀ (x : StandardTerminalTruncation.E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
               (Geometry.Neck.StandardCap.metricTruncation (G T) R hR).inner x v w =
-                Geometry.Neck.StandardCap.metric.inner x v w)) ∧
+                DifferentialGeometry.Geometry.Neck.metric.inner x v w)) ∧
           ∀ (R : ℝ) (hR : 2 < R), transitionEnd + 4 ≤ R →
-            (∀ N j : ℕ, j ≤ N → ∀ x : StandardTerminalTruncation.E3,
-              metricDerivNorm j (Geometry.Neck.StandardCap.metricTruncation (G T) R hR)
-                Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ D N) ∧
-            (∀ k : ℕ, ∀ x : StandardTerminalTruncation.E3,
+            (∀ N j : ℕ, j ≤ N → ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3,
+              DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j (Geometry.Neck.StandardCap.metricTruncation (G T) R hR)
+                DifferentialGeometry.Geometry.Neck.metric DifferentialGeometry.Geometry.Neck.metric x ≤ D N) ∧
+            (∀ k : ℕ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3,
               Real.sqrt (normSq0S (Geometry.Neck.StandardCap.metricTruncation (G T) R hR) x (4 + k)
-                (iterCov (Geometry.Neck.StandardCap.metricTruncation (G T) R hR) 4
+                (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (Geometry.Neck.StandardCap.metricTruncation (G T) R hR) 4
                   (metricRm04 (Geometry.Neck.StandardCap.metricTruncation (G T) R hR)) k x)) ≤ A k) := by
   obtain ⟨α, hα, Λ, hΛ, C, L, hC, hL, hs⟩ := standard_uniform_smooth_terminal_families
   choose κ hκ hκbound using Geometry.Neck.StandardCap.exists_uniform_metricTruncation_derivative_bound
@@ -356,16 +354,16 @@ theorem standard_uniform_terminal_truncation_jets :
   refine ⟨α, hα, Λ, hΛ, C, L, D, A, hC, hL, hD, hA, ell, hell, ?_⟩
   intro S T hT hTα hTS
   obtain ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed⟩ := hs S T hT hTα hTS
-  have hlower (x : StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x) :
-      Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner x v v ≤ (G T).inner x v v :=
+  have hlower (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x) :
+      Λ⁻¹ * DifferentialGeometry.Geometry.Neck.metric.inner x v v ≤ (G T).inner x v v :=
     ((he T ⟨hT.le, le_rfl⟩).2 x (mem_univ x) v).1
-  have htruncLower (R : ℝ) (hR : 2 < R) (x : StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x) :
-      ell * Geometry.Neck.StandardCap.metric.inner x v v ≤
+  have htruncLower (R : ℝ) (hR : 2 < R) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x) :
+      ell * DifferentialGeometry.Geometry.Neck.metric.inner x v v ≤
         (Geometry.Neck.StandardCap.metricTruncation (G T) R hR).inner x v v :=
     Geometry.Neck.StandardCap.metricTruncation_lower (G T) R hR Λ⁻¹ hlower x v
-  have hinput (N j : ℕ) (hjN : j ≤ N) (x : StandardTerminalTruncation.E3) :
-      metricDerivNorm j (G T) Geometry.Neck.StandardCap.metric
-        Geometry.Neck.StandardCap.metric x ≤ Q N := by
+  have hinput (N j : ℕ) (hjN : j ≤ N) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) :
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j (G T) DifferentialGeometry.Geometry.Neck.metric
+        DifferentialGeometry.Geometry.Neck.metric x ≤ Q N := by
     have hh := hLip j T ⟨hT.le, le_rfl⟩ 0 ⟨le_rfl, hT.le⟩ x
     rw [hzero, sub_zero, abs_of_nonneg hT.le] at hh
     exact hh.trans ((mul_le_mul_of_nonneg_left hTα (hL j)).trans
@@ -378,9 +376,9 @@ theorem standard_uniform_terminal_truncation_jets :
       fun _ hx v w => Geometry.Neck.StandardCap.metricTruncation_inner_core (G T) R hR hx v w,
       fun _ hx v w => Geometry.Neck.StandardCap.metricTruncation_inner_end (G T) R hR hx v w⟩,
     fun R hR hlarge => by
-      have hb (N j : ℕ) (hjN : j ≤ N) (x : StandardTerminalTruncation.E3) :
-          metricDerivNorm j (Geometry.Neck.StandardCap.metricTruncation (G T) R hR)
-            Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ D N :=
+      have hb (N j : ℕ) (hjN : j ≤ N) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalTruncation.E3) :
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j (Geometry.Neck.StandardCap.metricTruncation (G T) R hR)
+            DifferentialGeometry.Geometry.Neck.metric DifferentialGeometry.Geometry.Neck.metric x ≤ D N :=
         hκbound N (G T) R hR hlarge (Q N) (hQ N) (hinput N) j hjN x
       exact ⟨hb, fun k x => intrinsic_bound_on_ambient k ell (D (k + 2)) (A k) (hAbound k)
         (Geometry.Neck.StandardCap.metricTruncation (G T) R hR) (htruncLower R hR) (hb (k + 2)) x⟩⟩
@@ -393,16 +391,15 @@ open DifferentialGeometry.Geometry.Neck.StandardCap
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardTerminalCompactFlows.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev StandardTerminalCompactFlows.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev StandardTerminalCompactFlows.S3 := Metric.sphere (0 : StandardTerminalCompactFlows.E4) 1
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3 := Metric.sphere (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E4) 1
 
 theorem standard_uniform_terminal_compact_flows :
     ∃ α : ℝ, 0 < α ∧ ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ C L D A : ℕ → ℝ,
@@ -411,69 +408,69 @@ theorem standard_uniform_terminal_compact_flows :
       (∀ N, 0 ≤ B N) ∧
       ∀ S : PartialStandardSolution, ∀ T : ℝ, 0 < T → T ≤ α →
         ENNReal.ofReal T ≤ S.lifetime →
-        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalCompactFlows.E3,
+        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = Geometry.Neck.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.Geometry.Neck.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
-          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalCompactFlows.E3,
-            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
-          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalCompactFlows.E3,
-            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
-          (∀ (r : ℕ) (x₀ : StandardTerminalCompactFlows.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCompactFlows.E3)),
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.Geometry.Neck.metric (G t) Λ) ∧
+          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3,
+            metricCovDerivNorm N (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ C N) ∧
+          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3,
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (G s) (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ L N * |s - t|) ∧
+          (∀ (r : ℕ) (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3)),
             ContinuousOn
-              (fun p : ℝ × StandardTerminalCompactFlows.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3 => iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (G p.1) x₀ i j) p.2)
               (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-          (∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalCompactFlows.E3) (v w : TangentSpace (𝓡 3) x),
+          (∀ t ∈ Ico 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Ici 0) t) ∧
-          (∀ (x₀ : StandardTerminalCompactFlows.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCompactFlows.E3)),
+          (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × StandardTerminalCompactFlows.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
-              (Icc 0 T ×ˢ (trivializationAt StandardTerminalCompactFlows.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-          (∀ t ∈ Icc 0 T, ∀ (x : StandardTerminalCompactFlows.E3) (v w : TangentSpace (𝓡 3) x),
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
+              (Icc 0 T ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+          (∀ t ∈ Icc 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Icc 0 T) t) ∧
           (∀ (R : ℝ) (hR : 2 < R),
             RiemannianMetricComplete (metricTruncation (G T) R hR) ∧
-            (∀ (x : StandardTerminalCompactFlows.E3) (v : TangentSpace (𝓡 3) x),
-              ell * Geometry.Neck.StandardCap.metric.inner x v v ≤
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3) (v : TangentSpace (𝓡 3) x),
+              ell * DifferentialGeometry.Geometry.Neck.metric.inner x v v ≤
                 (metricTruncation (G T) R hR).inner x v v) ∧
-            (∀ (x : StandardTerminalCompactFlows.E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
               (metricTruncation (G T) R hR).inner x v w = (G T).inner x v w) ∧
-            (∀ (x : StandardTerminalCompactFlows.E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
               (metricTruncation (G T) R hR).inner x v w =
-                Geometry.Neck.StandardCap.metric.inner x v w)) ∧
+                DifferentialGeometry.Geometry.Neck.metric.inner x v w)) ∧
           (∀ (R : ℝ) (hR : 2 < R), transitionEnd + 4 ≤ R →
-            (∀ N j : ℕ, j ≤ N → ∀ x : StandardTerminalCompactFlows.E3,
-              metricDerivNorm j (metricTruncation (G T) R hR)
-                Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ D N) ∧
-            (∀ k : ℕ, ∀ x : StandardTerminalCompactFlows.E3,
+            (∀ N j : ℕ, j ≤ N → ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3,
+              DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j (metricTruncation (G T) R hR)
+                DifferentialGeometry.Geometry.Neck.metric DifferentialGeometry.Geometry.Neck.metric x ≤ D N) ∧
+            (∀ k : ℕ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3,
               Real.sqrt (normSq0S (metricTruncation (G T) R hR) x (4 + k)
-                (iterCov (metricTruncation (G T) R hR) 4
+                (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (metricTruncation (G T) R hR) 4
                   (metricRm04 (metricTruncation (G T) R hR)) k x)) ≤ A k)) ∧
-          ∀ (north : StandardTerminalCompactFlows.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
+          ∀ (north : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
             transitionEnd + 4 ≤ R →
-            ∃ Z : SolutionFamily (I := 𝓡 3) (M := StandardTerminalCompactFlows.S3),
-              IsSolutionOn Z (RealTimeInterval.closed 0 τ hτ.le) ∧ Z.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
+            ∃ Z : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3),
+              IsSolutionOn Z (Analysis.TimeInterval.RealTimeInterval.closed 0 τ hτ.le) ∧ Z.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
               (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (Z.metric t)) ∧
-              (∀ (x₀ : StandardTerminalCompactFlows.S3) (i j : Fin (Module.finrank ℝ StandardTerminalCompactFlows.E3)),
+              (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3)),
                 ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                  (fun p : ℝ × StandardTerminalCompactFlows.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (Z.metric p.1) x₀ p.2 i j)
-                  (Icc 0 τ ×ˢ (trivializationAt StandardTerminalCompactFlows.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-              (∀ t ∈ Icc 0 τ, ∀ (x : StandardTerminalCompactFlows.S3) (v w : TangentSpace (𝓡 3) x),
+                  (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (Z.metric p.1) x₀ p.2 i j)
+                  (Icc 0 τ ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+              (∀ t ∈ Icc 0 τ, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3) (v w : TangentSpace (𝓡 3) x),
                 HasDerivWithinAt (fun r => (Z.metric r).inner x v w)
                   (-2 * ricciTensor (Z.metric t) x v w) (Ici 0) t) ∧
-              (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCompactFlows.S3,
+              (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3,
                 Real.sqrt (normSq0S (Z.metric t) x (4 + a)
-                  (iteratedCovariantTimeDerivWithin Z.metric
-                    (fun r => nablaKRm04Field Z r a x) (Icc 0 τ) b t)) ≤ B N) ∧
-              (∀ x ∈ Metric.ball (0 : StandardTerminalCompactFlows.E3) (R + 1), ∀ v w : StandardTerminalCompactFlows.E3,
+                  (DifferentialGeometry.Geometry.Metric.iteratedCovariantTimeDerivWithin Z.metric
+                    (fun r => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field Z r a x) (Icc 0 τ) b t)) ≤ B N) ∧
+              (∀ x ∈ Metric.ball (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3) (R + 1), ∀ v w : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3,
                 (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (metricTruncation (G T) R (by linarith [le_max_right transitionEnd 2])).inner x v w) ∧
-              (∀ (x : StandardTerminalCompactFlows.E3), ‖x‖ ≤ R - 2 → ∀ v w : StandardTerminalCompactFlows.E3,
+              (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3), ‖x‖ ≤ R - 2 → ∀ v w : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.E3,
                 (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
@@ -482,7 +479,7 @@ theorem standard_uniform_terminal_compact_flows :
     standard_uniform_terminal_truncation_jets
   obtain ⟨AC, hAC, hpatch⟩ := exists_uniform_bounds_iterCov_compactDoublePatchedMetric A
   obtain ⟨τ, hτ, B, hB, hflow⟩ :=
-    exists_uniform_compact_flows_of_curvature_derivative_bounds (I := 𝓡 3) (M := StandardTerminalCompactFlows.S3) (by simp) AC
+    exists_uniform_compact_flows_of_curvature_derivative_bounds (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3) (by simp) AC
   refine ⟨α, hα, Λ, hΛ, C, L, D, A, hC, hL, hD, hA, ell, hell, τ, hτ, B, hB, ?_⟩
   intro S T hT hTα hTS
   obtain ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed, htrunc, hjets⟩ :=
@@ -490,19 +487,19 @@ theorem standard_uniform_terminal_compact_flows :
   refine ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed, htrunc, hjets, ?_⟩
   intro north R hR hlarge
   have hRtwo : 2 < R := by linarith only [hR, le_max_right transitionEnd 2]
-  have hcurv : ∀ k : ℕ, ∀ x : StandardTerminalCompactFlows.S3,
+  have hcurv : ∀ k : ℕ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3,
       Real.sqrt (normSq0S (compactDoubleTruncationMetric north R hR (G T)) x (4 + k)
-        (iterCov (compactDoubleTruncationMetric north R hR (G T)) 4
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (compactDoubleTruncationMetric north R hR (G T)) 4
           (metricRm04 (compactDoubleTruncationMetric north R hR (G T))) k x)) ≤ AC k :=
     hpatch north R hR (metricTruncation (G T) R hRtwo)
       (fun _ hx v w => metricTruncation_inner_end (G T) R hRtwo hx v w)
       (hjets R hRtwo hlarge).2
   obtain ⟨Z, hZ, hz, hcomp, hg, hp, hm⟩ :=
     hflow (compactDoubleTruncationMetric north R hR (G T)) hcurv
-  have hslot (p : StandardTerminalCompactFlows.S3) (v w : TangentSpace (𝓡 3) p) :
+  have hslot (p : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3) (v w : TangentSpace (𝓡 3) p) :
       (Z.metric 0).inner p v w =
         (compactDoubleTruncationMetric north R hR (G T)).inner p v w :=
-    congrArg (fun h : SmoothRiemannianMetric (𝓡 3) StandardTerminalCompactFlows.S3 => h.inner p v w) hz
+    congrArg (fun h : SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactFlows.S3 => h.inner p v w) hz
   refine ⟨Z, hZ, hz, hcomp, hg, hp, hm, ?_, ?_⟩
   · intro x hx v w
     exact (hslot (compactDoubleCapMap north R x) _ _).trans
@@ -519,16 +516,15 @@ open DifferentialGeometry.Geometry.Neck.StandardCap
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardTerminalCompactMetricBounds.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev StandardTerminalCompactMetricBounds.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev StandardTerminalCompactMetricBounds.S3 := Metric.sphere (0 : StandardTerminalCompactMetricBounds.E4) 1
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3 := Metric.sphere (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E4) 1
 
 theorem standard_uniform_terminal_compact_metric_bounds :
     ∃ α : ℝ, 0 < α ∧ ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ C L D A : ℕ → ℝ,
@@ -538,85 +534,85 @@ theorem standard_uniform_terminal_compact_metric_bounds :
       (∀ N, 0 ≤ CZ N) ∧ (∀ N, 0 ≤ LZ N) ∧
       ∀ S : PartialStandardSolution, ∀ T : ℝ, 0 < T → T ≤ α →
         ENNReal.ofReal T ≤ S.lifetime →
-        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalCompactMetricBounds.E3,
+        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = Geometry.Neck.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.Geometry.Neck.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
-          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalCompactMetricBounds.E3,
-            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
-          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalCompactMetricBounds.E3,
-            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
-          (∀ (r : ℕ) (x₀ : StandardTerminalCompactMetricBounds.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCompactMetricBounds.E3)),
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.Geometry.Neck.metric (G t) Λ) ∧
+          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3,
+            metricCovDerivNorm N (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ C N) ∧
+          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3,
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (G s) (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ L N * |s - t|) ∧
+          (∀ (r : ℕ) (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3)),
             ContinuousOn
-              (fun p : ℝ × StandardTerminalCompactMetricBounds.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3 => iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (G p.1) x₀ i j) p.2)
               (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-          (∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalCompactMetricBounds.E3) (v w : TangentSpace (𝓡 3) x),
+          (∀ t ∈ Ico 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Ici 0) t) ∧
-          (∀ (x₀ : StandardTerminalCompactMetricBounds.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCompactMetricBounds.E3)),
+          (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × StandardTerminalCompactMetricBounds.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
-              (Icc 0 T ×ˢ (trivializationAt StandardTerminalCompactMetricBounds.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-          (∀ t ∈ Icc 0 T, ∀ (x : StandardTerminalCompactMetricBounds.E3) (v w : TangentSpace (𝓡 3) x),
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
+              (Icc 0 T ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+          (∀ t ∈ Icc 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Icc 0 T) t) ∧
           (∀ (R : ℝ) (hR : 2 < R),
             RiemannianMetricComplete (metricTruncation (G T) R hR) ∧
-            (∀ (x : StandardTerminalCompactMetricBounds.E3) (v : TangentSpace (𝓡 3) x),
-              ell * Geometry.Neck.StandardCap.metric.inner x v v ≤
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3) (v : TangentSpace (𝓡 3) x),
+              ell * DifferentialGeometry.Geometry.Neck.metric.inner x v v ≤
                 (metricTruncation (G T) R hR).inner x v v) ∧
-            (∀ (x : StandardTerminalCompactMetricBounds.E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
               (metricTruncation (G T) R hR).inner x v w = (G T).inner x v w) ∧
-            (∀ (x : StandardTerminalCompactMetricBounds.E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
               (metricTruncation (G T) R hR).inner x v w =
-                Geometry.Neck.StandardCap.metric.inner x v w)) ∧
+                DifferentialGeometry.Geometry.Neck.metric.inner x v w)) ∧
           (∀ (R : ℝ) (hR : 2 < R), transitionEnd + 4 ≤ R →
-            (∀ N j : ℕ, j ≤ N → ∀ x : StandardTerminalCompactMetricBounds.E3,
-              metricDerivNorm j (metricTruncation (G T) R hR)
-                Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ D N) ∧
-            (∀ k : ℕ, ∀ x : StandardTerminalCompactMetricBounds.E3,
+            (∀ N j : ℕ, j ≤ N → ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3,
+              DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j (metricTruncation (G T) R hR)
+                DifferentialGeometry.Geometry.Neck.metric DifferentialGeometry.Geometry.Neck.metric x ≤ D N) ∧
+            (∀ k : ℕ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3,
               Real.sqrt (normSq0S (metricTruncation (G T) R hR) x (4 + k)
-                (iterCov (metricTruncation (G T) R hR) 4
+                (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (metricTruncation (G T) R hR) 4
                   (metricRm04 (metricTruncation (G T) R hR)) k x)) ≤ A k)) ∧
-          ∀ (north : StandardTerminalCompactMetricBounds.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
+          ∀ (north : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
             transitionEnd + 4 ≤ R →
-            ∃ Z : SolutionFamily (I := 𝓡 3) (M := StandardTerminalCompactMetricBounds.S3),
-              IsSolutionOn Z (RealTimeInterval.closed 0 τ hτ.le) ∧ Z.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
+            ∃ Z : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3),
+              IsSolutionOn Z (Analysis.TimeInterval.RealTimeInterval.closed 0 τ hτ.le) ∧ Z.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
               (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (Z.metric t)) ∧
-              (∀ (x₀ : StandardTerminalCompactMetricBounds.S3) (i j : Fin (Module.finrank ℝ StandardTerminalCompactMetricBounds.E3)),
+              (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3)),
                 ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                  (fun p : ℝ × StandardTerminalCompactMetricBounds.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (Z.metric p.1) x₀ p.2 i j)
-                  (Icc 0 τ ×ˢ (trivializationAt StandardTerminalCompactMetricBounds.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-              (∀ t ∈ Icc 0 τ, ∀ (x : StandardTerminalCompactMetricBounds.S3) (v w : TangentSpace (𝓡 3) x),
+                  (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (Z.metric p.1) x₀ p.2 i j)
+                  (Icc 0 τ ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+              (∀ t ∈ Icc 0 τ, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3) (v w : TangentSpace (𝓡 3) x),
                 HasDerivWithinAt (fun r => (Z.metric r).inner x v w)
                   (-2 * ricciTensor (Z.metric t) x v w) (Ici 0) t) ∧
-              (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCompactMetricBounds.S3,
+              (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3,
                 Real.sqrt (normSq0S (Z.metric t) x (4 + a)
-                  (iteratedCovariantTimeDerivWithin Z.metric
-                    (fun r => nablaKRm04Field Z r a x) (Icc 0 τ) b t)) ≤ B N) ∧
-              (∀ x ∈ Metric.ball (0 : StandardTerminalCompactMetricBounds.E3) (R + 1), ∀ v w : StandardTerminalCompactMetricBounds.E3,
+                  (DifferentialGeometry.Geometry.Metric.iteratedCovariantTimeDerivWithin Z.metric
+                    (fun r => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field Z r a x) (Icc 0 τ) b t)) ≤ B N) ∧
+              (∀ x ∈ Metric.ball (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3) (R + 1), ∀ v w : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3,
                 (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (metricTruncation (G T) R (by linarith [le_max_right transitionEnd 2])).inner x v w) ∧
-              (∀ (x : StandardTerminalCompactMetricBounds.E3), ‖x‖ ≤ R - 2 → ∀ v w : StandardTerminalCompactMetricBounds.E3,
+              (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3), ‖x‖ ≤ R - 2 → ∀ v w : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.E3,
                 (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (G T).inner x v w) ∧
               (∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ
                 (Z.metric 0) (Z.metric t) ΛZ) ∧
-              (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCompactMetricBounds.S3,
+              (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3,
                 metricCovDerivNorm N (Z.metric t) (Z.metric 0) x ≤ CZ N) ∧
-              ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCompactMetricBounds.S3,
-                metricDerivNorm N (Z.metric s) (Z.metric t)
+              ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3,
+                DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (Z.metric s) (Z.metric t)
                   (Z.metric 0) x ≤ LZ N * |s - t| := by
   obtain ⟨α, hα, Λ, hΛ, C, L, D, A, hC, hL, hD, hA, ell, hell,
     τ, hτ, B, hB, hfamily⟩ := standard_uniform_terminal_compact_flows
   obtain ⟨ΛZ, hΛZ, CZ, LZ, hCZ, hLZ, henrich⟩ :=
     exists_uniform_metric_time_bounds_of_spatial_curvature_bounds
-      (I := 𝓡 3) (M := StandardTerminalCompactMetricBounds.S3) (by simp) τ hτ B hB
+      (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3) (by simp) τ hτ B hB
   refine ⟨α, hα, Λ, hΛ, C, L, D, A, hC, hL, hD, hA, ell, hell,
     τ, hτ, B, hB, ΛZ, hΛZ, CZ, LZ, hCZ, hLZ, fun S T hT hTα hTS => ?_⟩
   obtain ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed,
@@ -624,7 +620,7 @@ theorem standard_uniform_terminal_compact_metric_bounds :
   refine ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed,
     htrunc, hjets, fun north R hR hlarge => ?_⟩
   obtain ⟨Z, hZ, hz, hcomp, hg, hp, hm, hfull, hcore⟩ := hflows north R hR hlarge
-  have hspatial := fun (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (x : StandardTerminalCompactMetricBounds.S3) =>
+  have hspatial := fun (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCompactMetricBounds.S3) =>
     hm k k 0 (Nat.le_refl k) t ht x
   obtain ⟨heZ, hcZ, hlZ⟩ := henrich Z hZ hg hp hspatial
   exact ⟨Z, hZ, hz, hcomp, hg, hp, hm, hfull, hcore, heZ, hcZ, hlZ⟩
@@ -636,36 +632,35 @@ end
 noncomputable section
 open DifferentialGeometry.Geometry.Neck.StandardCap
 
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardTerminalCoreLimits.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev StandardTerminalCoreLimits.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev StandardTerminalCoreLimits.S3 := Metric.sphere (0 : StandardTerminalCoreLimits.E4) 1
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3 := Metric.sphere (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E4) 1
 
 private theorem ricci_bound_of_mixed_zero
     (τ : ℝ)
-    (Z : SolutionFamily (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3))
+    (Z : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3))
     (B : ℝ)
-    (hRm : ∀ t ∈ Icc 0 τ, ∀ y : StandardTerminalCoreLimits.S3,
-      Real.sqrt (normSq0S (Z.metric t) y 4 (nablaKRm04Field Z t 0 y)) ≤ B) :
-    ∀ t ∈ Icc 0 τ, ∀ y : StandardTerminalCoreLimits.S3, ricciNorm Z t y ≤ 81 * B ^ 2 := by
+    (hRm : ∀ t ∈ Icc 0 τ, ∀ y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
+      Real.sqrt (normSq0S (Z.metric t) y 4 (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field Z t 0 y)) ≤ B) :
+    ∀ t ∈ Icc 0 τ, ∀ y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3, DifferentialGeometry.Geometry.Metric.Family.ricciNorm Z t y ≤ 81 * B ^ 2 := by
   intro t ht y
   have hRsq := (Real.sqrt_le_iff.mp (hRm t ht y)).2
-  have hh := ricTower_normSq_le Z t 0 y
+  have hh := DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le Z t 0 y
   norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
     Nat.reduceAdd, pow_succ, pow_zero] at hh
-  change ricciNorm Z t y ≤ 81 *
-    normSq0S (Z.metric t) y 4 (nablaKRm04Field Z t 0 y) at hh
+  change DifferentialGeometry.Geometry.Metric.Family.ricciNorm Z t y ≤ 81 *
+    normSq0S (Z.metric t) y 4 (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field Z t 0 y) at hh
   exact hh.trans (mul_le_mul_of_nonneg_left hRsq (by norm_num))
 
 private theorem sqrt_rm_bound_of_ricci_bound
-    (g : SmoothRiemannianMetric (𝓡 3) StandardTerminalCoreLimits.E3)
-    (x : StandardTerminalCoreLimits.E3) (B : ℝ) (hB : 0 ≤ B)
+    (g : SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)
+    (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (B : ℝ) (hB : 0 ≤ B)
     (hRic : normSq0S g x 2 (metricRicci g x) ≤ 81 * B ^ 2) :
     Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ 567 * B := by
   have hsqrt : Real.sqrt (normSq0S g x 2 (metricRicci g x)) ≤ 9 * B := by
@@ -675,7 +670,7 @@ private theorem sqrt_rm_bound_of_ricci_bound
       normSq0S g x 2 (metricRicci g x) ≤ 81 * B ^ 2 := hRic
       _ = (9 * B) ^ 2 := by ring
   have hthree := sqrt_normSq_metricRm04_le_ricci_three g x
-    (by change Module.finrank ℝ StandardTerminalCoreLimits.E3 = 3; exact finrank_euclideanSpace_fin)
+    (by change Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 = 3; exact finrank_euclideanSpace_fin)
   calc
     Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤
         63 * Real.sqrt (normSq0S g x 2 (metricRicci g x)) := hthree
@@ -683,27 +678,27 @@ private theorem sqrt_rm_bound_of_ricci_bound
     _ = 567 * B := by ring
 
 private theorem compact_core_limit_rm_bound
-    (g : SmoothRiemannianMetric (𝓡 3) StandardTerminalCoreLimits.E3)
-    (north : StandardTerminalCoreLimits.S3) (τ : ℝ) (hτ : 0 < τ)
-    (Z : ℕ → SolutionFamily (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3))
-    (hZ : ∀ j, IsSolutionOn (Z j) (RealTimeInterval.closed 0 τ hτ.le)) (B Λ : ℝ) (hB : 0 ≤ B) (hΛ : 1 ≤ Λ)
-    (hRm : ∀ j, ∀ t ∈ Icc 0 τ, ∀ y : StandardTerminalCoreLimits.S3,
-      Real.sqrt (normSq0S ((Z j).metric t) y 4 (nablaKRm04Field (Z j) t 0 y)) ≤ B) :
+    (g : SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)
+    (north : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3) (τ : ℝ) (hτ : 0 < τ)
+    (Z : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3))
+    (hZ : ∀ j, IsSolutionOn (Z j) (Analysis.TimeInterval.RealTimeInterval.closed 0 τ hτ.le)) (B Λ : ℝ) (hB : 0 ≤ B) (hΛ : 1 ≤ Λ)
+    (hRm : ∀ j, ∀ t ∈ Icc 0 τ, ∀ y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
+      Real.sqrt (normSq0S ((Z j).metric t) y 4 (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (Z j) t 0 y)) ≤ B) :
     let Φ := compactCorePointedMaps g north Z hZ
     let hsrc := compactCorePointedMaps_sourceSigma g north Z hZ
-    ∀ (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ g bf hsrc 0 τ),
+    ∀ (bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily Φ) (co : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData Φ g bf hsrc 0 τ),
       (∀ stage t, t ∈ Icc 0 τ →
-        letI : TopologicalSpace (SourceDomain Φ stage) := sourceDomTop Φ stage
-        letI : ChartedSpace StandardTerminalCoreLimits.E3 (SourceDomain Φ stage) := sourceDomCharted Φ stage
-        letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ stage) := sourceDomSmooth Φ stage
-        ∀ (y : SourceDomain Φ stage) (v : TangentSpace (𝓡 3) y),
-          Λ⁻¹ * g.inner y.val v v ≤ (sourceMetric Φ stage t).inner y v v) →
+        letI : TopologicalSpace (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomTop Φ stage
+        letI : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomCharted Φ stage
+        letI : IsManifold (𝓡 3) ∞ (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomSmooth Φ stage
+        ∀ (y : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) (v : TangentSpace (𝓡 3) y),
+          Λ⁻¹ * g.inner y.val v v ≤ (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ stage t).inner y v v) →
       (∀ q : ℕ, ∃ Cq : ℝ, ∀ stage t, t ∈ Icc 0 τ → ∀ x ∈ bf.grow stage,
-        metricCovDerivNorm q (gSeqExt Φ g bf hsrc stage t) g x ≤ Cq) →
-      ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.E3,
+        metricCovDerivNorm q (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt Φ g bf hsrc stage t) g x ≤ Cq) →
+      ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
         Real.sqrt (normSq0S (co.gInf t) x 4 (metricRm04 (co.gInf t) x)) ≤ 567 * B := by
   intro Φ hsrc bf co hbound hcovTail t ht x
-  have htgt : TargetIsSigmaCompact Φ := compactCorePointedMaps_targetSigma g north Z hZ
+  have htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ := compactCorePointedMaps_targetSigma g north Z hZ
   have hRicSeq := fun j => ricci_bound_of_mixed_zero τ (Z j) B (hRm j)
   have hlow : 0 < Λ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛ)
   have hconv := co.ricNorm_convergence_at Φ g bf hsrc htgt 0 τ Λ⁻¹ hlow hbound hcovTail ht x
@@ -713,10 +708,10 @@ private theorem compact_core_limit_rm_bound
   exact sqrt_rm_bound_of_ricci_bound (co.gInf t) x B hB hRic
 
 private theorem exists_compact_core_reference_limit
-    (g : SmoothRiemannianMetric (𝓡 3) StandardTerminalCoreLimits.E3)
-    (north : StandardTerminalCoreLimits.S3) (τ : ℝ) (hτ : 0 < τ)
-    (Z : ℕ → SolutionFamily (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3))
-    (hZ : ∀ j, IsSolutionOn (Z j) (RealTimeInterval.closed 0 τ hτ.le)) (hg : RiemannianMetricComplete g)
+    (g : SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)
+    (north : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3) (τ : ℝ) (hτ : 0 < τ)
+    (Z : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3))
+    (hZ : ∀ j, IsSolutionOn (Z j) (Analysis.TimeInterval.RealTimeInterval.closed 0 τ hτ.le)) (hg : RiemannianMetricComplete g)
     (hzero : ∀ j, (Z j).metric 0 =
       compactDoubleTruncationMetric north (compactCapApproximationRadius (j + 2))
         (compactCapApproximationRadius_large (j + 2)) g)
@@ -724,46 +719,46 @@ private theorem exists_compact_core_reference_limit
     (C L : ℕ → ℝ) (hC : ∀ N, 0 ≤ C N) (hL : ∀ N, 0 ≤ L N)
     (he : ∀ j, ∀ t ∈ Icc 0 τ,
       MetricUniformEquivalentOn univ ((Z j).metric 0) ((Z j).metric t) Λ)
-    (hc : ∀ j N, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
+    (hc : ∀ j N, ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
       metricCovDerivNorm N ((Z j).metric t) ((Z j).metric 0) x ≤ C N)
-    (hl : ∀ j N, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-      metricDerivNorm N ((Z j).metric s) ((Z j).metric t)
+    (hl : ∀ j N, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N ((Z j).metric s) ((Z j).metric t)
         ((Z j).metric 0) x ≤ L N * |s - t|)
-    (hRm : ∀ j, ∀ t ∈ Icc 0 τ, ∀ y : StandardTerminalCoreLimits.S3,
-      Real.sqrt (normSq0S ((Z j).metric t) y 4 (nablaKRm04Field (Z j) t 0 y)) ≤ B) :
+    (hRm : ∀ j, ∀ t ∈ Icc 0 τ, ∀ y : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
+      Real.sqrt (normSq0S ((Z j).metric t) y 4 (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (Z j) t 0 y)) ≤ B) :
     let Φ := compactCorePointedMaps g north Z hZ
     let hsrc := compactCorePointedMaps_sourceSigma g north Z hZ
-    ∃ bf : BumpFamily Φ,
-    ∃ co : FlowMetricConvergenceData Φ g bf hsrc 0 τ,
+    ∃ bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily Φ,
+    ∃ co : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData Φ g bf hsrc 0 τ,
       (∀ stage t, t ∈ Icc 0 τ →
-        letI : TopologicalSpace (SourceDomain Φ stage) := sourceDomTop Φ stage
-        letI : ChartedSpace StandardTerminalCoreLimits.E3 (SourceDomain Φ stage) := sourceDomCharted Φ stage
-        letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ stage) := sourceDomSmooth Φ stage
-        ∀ (y : SourceDomain Φ stage) (v : TangentSpace (𝓡 3) y),
+        letI : TopologicalSpace (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomTop Φ stage
+        letI : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomCharted Φ stage
+        letI : IsManifold (𝓡 3) ∞ (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomSmooth Φ stage
+        ∀ (y : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) (v : TangentSpace (𝓡 3) y),
           Λ⁻¹ * g.inner y.val v v ≤
-            (sourceMetric Φ stage t).inner y v v) ∧
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ stage t).inner y v v) ∧
       (∀ q : ℕ, ∃ Cq : ℝ, ∀ stage t, t ∈ Icc 0 τ → ∀ x ∈ bf.grow stage,
-        metricCovDerivNorm q (gSeqExt Φ g bf hsrc stage t) g x ≤ Cq) ∧
+        metricCovDerivNorm q (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt Φ g bf hsrc stage t) g x ≤ Cq) ∧
       co.gInf 0 = g ∧
       (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (co.gInf t)) ∧
-      (∀ (r : ℕ) (x₀ : StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
+      (∀ (r : ℕ) (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)),
         ContinuousOn
-          (fun p : ℝ × StandardTerminalCoreLimits.E3 => iteratedFDeriv ℝ r (chartGramOnE (co.gInf p.1) x₀ i j) p.2)
+          (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 => iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (co.gInf p.1) x₀ i j) p.2)
           (Icc 0 τ ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-      (∀ (x₀ : StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
+      (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × StandardTerminalCoreLimits.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) x₀ p.2 i j)
-          (Icc 0 τ ×ˢ (trivializationAt StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-      (∀ t ∈ Ioo 0 τ, ∀ (x : StandardTerminalCoreLimits.E3) (v w : TangentSpace (𝓡 3) x),
+          (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (co.gInf p.1) x₀ p.2 i j)
+          (Icc 0 τ ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+      (∀ t ∈ Ioo 0 τ, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (v w : TangentSpace (𝓡 3) x),
         HasDerivAt (fun r => (co.gInf r).inner x v w)
           (-2 * ricciTensor (co.gInf t) x v w) t) ∧
-      (∀ K : Set StandardTerminalCoreLimits.E3, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
+      (∀ K : Set DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
         ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ x ∈ K,
-          metricDerivNorm a (co.gInf s) (co.gInf t) g x ≤ Lp * |s - t|) ∧
-      ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.E3,
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (co.gInf s) (co.gInf t) g x ≤ Lp * |s - t|) ∧
+      ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
         Real.sqrt (normSq0S (co.gInf t) x 4 (metricRm04 (co.gInf t) x)) ≤ 567 * B := by
   intro Φ hsrc
-  have htgt : TargetIsSigmaCompact Φ := compactCorePointedMaps_targetSigma g north Z hZ
+  have htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ := compactCorePointedMaps_targetSigma g north Z hZ
   have hi := compactCorePointedMaps_initial g north Z hZ hzero
   obtain ⟨hesrc, hbounds⟩ :=
     compactCorePointedMaps_reference_bounds g north Z hZ hzero τ Λ C L hC hL he hc hl
@@ -781,146 +776,146 @@ theorem standard_uniform_terminal_core_limits :
       (∀ N, 0 ≤ CZ N) ∧ (∀ N, 0 ≤ LZ N) ∧
       ∀ S : PartialStandardSolution, ∀ T : ℝ, 0 < T → T ≤ α →
         ENNReal.ofReal T ≤ S.lifetime →
-        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalCoreLimits.E3,
+        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = Geometry.Neck.StandardCap.metric ∧
+          G 0 = DifferentialGeometry.Geometry.Neck.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
-          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalCoreLimits.E3,
-            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
-          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalCoreLimits.E3,
-            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
-          (∀ (r : ℕ) (x₀ : StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.Geometry.Neck.metric (G t) Λ) ∧
+          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
+            metricCovDerivNorm N (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ C N) ∧
+          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (G s) (G t) DifferentialGeometry.Geometry.Neck.metric x ≤ L N * |s - t|) ∧
+          (∀ (r : ℕ) (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)),
             ContinuousOn
-              (fun p : ℝ × StandardTerminalCoreLimits.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 => iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (G p.1) x₀ i j) p.2)
               (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-          (∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalCoreLimits.E3) (v w : TangentSpace (𝓡 3) x),
+          (∀ t ∈ Ico 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Ici 0) t) ∧
-          (∀ (x₀ : StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
+          (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × StandardTerminalCoreLimits.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
-              (Icc 0 T ×ˢ (trivializationAt StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-          (∀ t ∈ Icc 0 T, ∀ (x : StandardTerminalCoreLimits.E3) (v w : TangentSpace (𝓡 3) x),
+              (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
+              (Icc 0 T ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+          (∀ t ∈ Icc 0 T, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Icc 0 T) t) ∧
           (∀ (R : ℝ) (hR : 2 < R),
             RiemannianMetricComplete (metricTruncation (G T) R hR) ∧
-            (∀ (x : StandardTerminalCoreLimits.E3) (v : TangentSpace (𝓡 3) x),
-              ell * Geometry.Neck.StandardCap.metric.inner x v v ≤
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (v : TangentSpace (𝓡 3) x),
+              ell * DifferentialGeometry.Geometry.Neck.metric.inner x v v ≤
                 (metricTruncation (G T) R hR).inner x v v) ∧
-            (∀ (x : StandardTerminalCoreLimits.E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
               (metricTruncation (G T) R hR).inner x v w = (G T).inner x v w) ∧
-            (∀ (x : StandardTerminalCoreLimits.E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
+            (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
               (metricTruncation (G T) R hR).inner x v w =
-                Geometry.Neck.StandardCap.metric.inner x v w)) ∧
+                DifferentialGeometry.Geometry.Neck.metric.inner x v w)) ∧
           (∀ (R : ℝ) (hR : 2 < R), transitionEnd + 4 ≤ R →
-            (∀ N j : ℕ, j ≤ N → ∀ x : StandardTerminalCoreLimits.E3,
-              metricDerivNorm j (metricTruncation (G T) R hR)
-                Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ D N) ∧
-            (∀ k : ℕ, ∀ x : StandardTerminalCoreLimits.E3,
+            (∀ N j : ℕ, j ≤ N → ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
+              DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j (metricTruncation (G T) R hR)
+                DifferentialGeometry.Geometry.Neck.metric DifferentialGeometry.Geometry.Neck.metric x ≤ D N) ∧
+            (∀ k : ℕ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
               Real.sqrt (normSq0S (metricTruncation (G T) R hR) x (4 + k)
-                (iterCov (metricTruncation (G T) R hR) 4
+                (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (metricTruncation (G T) R hR) 4
                   (metricRm04 (metricTruncation (G T) R hR)) k x)) ≤ A k)) ∧
-          (∀ (north : StandardTerminalCoreLimits.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
+          (∀ (north : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
             transitionEnd + 4 ≤ R →
-            ∃ Z : SolutionFamily (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3),
-              IsSolutionOn Z (RealTimeInterval.closed 0 τ hτ.le) ∧ Z.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
+            ∃ Z : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3),
+              IsSolutionOn Z (Analysis.TimeInterval.RealTimeInterval.closed 0 τ hτ.le) ∧ Z.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
               (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (Z.metric t)) ∧
-              (∀ (x₀ : StandardTerminalCoreLimits.S3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
+              (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)),
                 ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                  (fun p : ℝ × StandardTerminalCoreLimits.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (Z.metric p.1) x₀ p.2 i j)
-                  (Icc 0 τ ×ˢ (trivializationAt StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-              (∀ t ∈ Icc 0 τ, ∀ (x : StandardTerminalCoreLimits.S3) (v w : TangentSpace (𝓡 3) x),
+                  (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (Z.metric p.1) x₀ p.2 i j)
+                  (Icc 0 τ ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+              (∀ t ∈ Icc 0 τ, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3) (v w : TangentSpace (𝓡 3) x),
                 HasDerivWithinAt (fun r => (Z.metric r).inner x v w)
                   (-2 * ricciTensor (Z.metric t) x v w) (Ici 0) t) ∧
-              (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
+              (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
                 Real.sqrt (normSq0S (Z.metric t) x (4 + a)
-                  (iteratedCovariantTimeDerivWithin Z.metric
-                    (fun r => nablaKRm04Field Z r a x) (Icc 0 τ) b t)) ≤ B N) ∧
-              (∀ x ∈ Metric.ball (0 : StandardTerminalCoreLimits.E3) (R + 1), ∀ v w : StandardTerminalCoreLimits.E3,
+                  (DifferentialGeometry.Geometry.Metric.iteratedCovariantTimeDerivWithin Z.metric
+                    (fun r => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field Z r a x) (Icc 0 τ) b t)) ≤ B N) ∧
+              (∀ x ∈ Metric.ball (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (R + 1), ∀ v w : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
                 (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (metricTruncation (G T) R (by linarith [le_max_right transitionEnd 2])).inner x v w) ∧
-              (∀ (x : StandardTerminalCoreLimits.E3), ‖x‖ ≤ R - 2 → ∀ v w : StandardTerminalCoreLimits.E3,
+              (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3), ‖x‖ ≤ R - 2 → ∀ v w : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
                 (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (G T).inner x v w) ∧
               (∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ
                 (Z.metric 0) (Z.metric t) ΛZ) ∧
-              (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
+              (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
                 metricCovDerivNorm N (Z.metric t) (Z.metric 0) x ≤ CZ N) ∧
-              ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-                metricDerivNorm N (Z.metric s) (Z.metric t)
+              ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
+                DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N (Z.metric s) (Z.metric t)
                   (Z.metric 0) x ≤ LZ N * |s - t|) ∧
-          ∀ north : StandardTerminalCoreLimits.S3,
-            ∃ Z : ℕ → SolutionFamily (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3),
-            ∃ hZ : ∀ j, IsSolutionOn (Z j) (RealTimeInterval.closed 0 τ hτ.le),
+          ∀ north : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
+            ∃ Z : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3),
+            ∃ hZ : ∀ j, IsSolutionOn (Z j) (Analysis.TimeInterval.RealTimeInterval.closed 0 τ hτ.le),
               (∀ stage : ℕ,
                 let R := compactCapApproximationRadius (stage + 2)
                 let hR := compactCapApproximationRadius_large (stage + 2)
                 (Z stage).metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
               (∀ t ∈ Icc 0 τ, RiemannianMetricComplete ((Z stage).metric t)) ∧
-              (∀ (x₀ : StandardTerminalCoreLimits.S3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
+              (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)),
                 ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                  (fun p : ℝ × StandardTerminalCoreLimits.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((Z stage).metric p.1) x₀ p.2 i j)
-                  (Icc 0 τ ×ˢ (trivializationAt StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-              (∀ t ∈ Icc 0 τ, ∀ (x : StandardTerminalCoreLimits.S3) (v w : TangentSpace (𝓡 3) x),
+                  (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix ((Z stage).metric p.1) x₀ p.2 i j)
+                  (Icc 0 τ ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+              (∀ t ∈ Icc 0 τ, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3) (v w : TangentSpace (𝓡 3) x),
                 HasDerivWithinAt (fun r => ((Z stage).metric r).inner x v w)
                   (-2 * ricciTensor ((Z stage).metric t) x v w) (Ici 0) t) ∧
-              (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
+              (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
                 Real.sqrt (normSq0S ((Z stage).metric t) x (4 + a)
-                  (iteratedCovariantTimeDerivWithin (Z stage).metric
-                    (fun r => nablaKRm04Field (Z stage) r a x) (Icc 0 τ) b t)) ≤ B N) ∧
-              (∀ x ∈ Metric.ball (0 : StandardTerminalCoreLimits.E3) (R + 1), ∀ v w : StandardTerminalCoreLimits.E3,
+                  (DifferentialGeometry.Geometry.Metric.iteratedCovariantTimeDerivWithin (Z stage).metric
+                    (fun r => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (Z stage) r a x) (Icc 0 τ) b t)) ≤ B N) ∧
+              (∀ x ∈ Metric.ball (0 : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (R + 1), ∀ v w : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
                 ((Z stage).metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (metricTruncation (G T) R (by linarith [le_max_right transitionEnd 2])).inner x v w) ∧
-              (∀ (x : StandardTerminalCoreLimits.E3), ‖x‖ ≤ R - 2 → ∀ v w : StandardTerminalCoreLimits.E3,
+              (∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3), ‖x‖ ≤ R - 2 → ∀ v w : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
                 ((Z stage).metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (G T).inner x v w) ∧
               (∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ
                 ((Z stage).metric 0) ((Z stage).metric t) ΛZ) ∧
-              (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
+              (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
                 metricCovDerivNorm N ((Z stage).metric t) ((Z stage).metric 0) x ≤ CZ N) ∧
-              ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-                metricDerivNorm N ((Z stage).metric s) ((Z stage).metric t)
+              ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.S3,
+                DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm N ((Z stage).metric s) ((Z stage).metric t)
                   ((Z stage).metric 0) x ≤ LZ N * |s - t|) ∧
               let Φ := compactCorePointedMaps (G T) north Z hZ
               let hsrc := compactCorePointedMaps_sourceSigma (G T) north Z hZ
-              ∃ bf : BumpFamily Φ,
-              ∃ co : FlowMetricConvergenceData Φ (G T) bf hsrc 0 τ,
+              ∃ bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily Φ,
+              ∃ co : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData Φ (G T) bf hsrc 0 τ,
                 (∀ stage t, t ∈ Icc 0 τ →
-                  letI : TopologicalSpace (SourceDomain Φ stage) := sourceDomTop Φ stage
-                  letI : ChartedSpace StandardTerminalCoreLimits.E3 (SourceDomain Φ stage) := sourceDomCharted Φ stage
-                  letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ stage) := sourceDomSmooth Φ stage
-                  ∀ (y : SourceDomain Φ stage) (v : TangentSpace (𝓡 3) y),
+                  letI : TopologicalSpace (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomTop Φ stage
+                  letI : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomCharted Φ stage
+                  letI : IsManifold (𝓡 3) ∞ (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.sourceDomSmooth Φ stage
+                  ∀ (y : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SourceDomain Φ stage) (v : TangentSpace (𝓡 3) y),
                     ΛZ⁻¹ * (G T).inner y.val v v ≤
-                      (sourceMetric Φ stage t).inner y v v) ∧
+                      (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric Φ stage t).inner y v v) ∧
                 (∀ q : ℕ, ∃ Cq : ℝ, ∀ stage t, t ∈ Icc 0 τ → ∀ x ∈ bf.grow stage,
-                  metricCovDerivNorm q (gSeqExt Φ (G T) bf hsrc stage t) (G T) x ≤ Cq) ∧
+                  metricCovDerivNorm q (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt Φ (G T) bf hsrc stage t) (G T) x ≤ Cq) ∧
                 co.gInf 0 = G T ∧
                 (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (co.gInf t)) ∧
-                (∀ (r : ℕ) (x₀ : StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
+                (∀ (r : ℕ) (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)),
                   ContinuousOn
-                    (fun p : ℝ × StandardTerminalCoreLimits.E3 => iteratedFDeriv ℝ r (chartGramOnE (co.gInf p.1) x₀ i j) p.2)
+                    (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 => iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (co.gInf p.1) x₀ i j) p.2)
                     (Icc 0 τ ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-                (∀ (x₀ : StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
+                (∀ (x₀ : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3)),
                   ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                    (fun p : ℝ × StandardTerminalCoreLimits.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) x₀ p.2 i j)
-                    (Icc 0 τ ×ˢ (trivializationAt StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-                (∀ t ∈ Ioo 0 τ, ∀ (x : StandardTerminalCoreLimits.E3) (v w : TangentSpace (𝓡 3) x),
+                    (fun p : ℝ × DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (co.gInf p.1) x₀ p.2 i j)
+                    (Icc 0 τ ×ˢ (trivializationAt DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+                (∀ t ∈ Ioo 0 τ, ∀ (x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3) (v w : TangentSpace (𝓡 3) x),
                   HasDerivAt (fun r => (co.gInf r).inner x v w)
                     (-2 * ricciTensor (co.gInf t) x v w) t) ∧
-                (∀ K : Set StandardTerminalCoreLimits.E3, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
+                (∀ K : Set DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
                   ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ x ∈ K,
-                    metricDerivNorm a (co.gInf s) (co.gInf t) (G T) x ≤ Lp * |s - t|) ∧
-                ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.E3,
+                    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (co.gInf s) (co.gInf t) (G T) x ≤ Lp * |s - t|) ∧
+                ∀ t ∈ Icc 0 τ, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.StandardTerminalCoreLimits.E3,
                   Real.sqrt (normSq0S (co.gInf t) x 4 (metricRm04 (co.gInf t) x)) ≤ 567 * B 0 := by
   classical
   obtain ⟨α, hα, Λ, hΛ, C, L, D, A, hC, hL, hD, hA, ell, hell,
@@ -937,7 +932,7 @@ theorem standard_uniform_terminal_core_limits :
   let hstage := fun j : ℕ => hflows north (compactCapApproximationRadius (j + 2))
     (compactCapApproximationRadius_large (j + 2)) (compactCapCoreApproximationRadius_large j)
   obtain ⟨Z, hdata⟩ := Classical.axiomOfChoice hstage
-  have hZ : ∀ j, IsSolutionOn (Z j) (RealTimeInterval.closed 0 τ hτ.le) := fun j => (hdata j).1
+  have hZ : ∀ j, IsSolutionOn (Z j) (Analysis.TimeInterval.RealTimeInterval.closed 0 τ hτ.le) := fun j => (hdata j).1
   have hz := fun j => (hdata j).2.1
   have hm := fun j => (hdata j).2.2.2.2.2.1
   have hmetrics := fun j => (hdata j).2.2.2.2.2.2.2.2
@@ -954,11 +949,11 @@ end
 
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardUniformRestart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
 
@@ -966,14 +961,14 @@ theorem standard_uniform_closed_restart_extension :
     ∃ α : ℝ, 0 < α ∧ ∃ τ : ℝ, 0 < τ ∧ ∃ K : ℝ, 0 ≤ K ∧
       ∀ S : PartialStandardSolution, ∀ T : ℝ, 0 < T → T ≤ α →
         S.lifetime = ENNReal.ofReal T →
-        ∃ G H : ℝ → SmoothRiemannianMetric (𝓡 3) StandardUniformRestart.E3,
+        ∃ G H : ℝ → SmoothRiemannianMetric (𝓡 3) DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.E3,
         ∃ Q : PartialStandardSolution,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧ H 0 = G T ∧
           Q.metric = gluedFamily G H T ∧
           Q.lifetime = ENNReal.ofReal (T + τ) ∧ S.IsExtendedBy Q ∧
           S.lifetime < Q.lifetime ∧
           (∀ t ∈ Icc 0 (T + τ), RiemannianMetricComplete (Q.metric t)) ∧
-          ∀ t ∈ Icc 0 (T + τ), ∀ x : StandardUniformRestart.E3,
+          ∀ t ∈ Icc 0 (T + τ), ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.E3,
             Real.sqrt (normSq0S (Q.metric t) x 4 (metricRm04 (Q.metric t) x)) ≤ K := by
   obtain ⟨α, hα, Λ, hΛ, C, L, D, A, hBounds⟩ :=
       standard_uniform_terminal_core_limits
@@ -990,7 +985,7 @@ theorem standard_uniform_closed_restart_extension :
   let north : S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
   obtain ⟨Z, hZ, hZfields, bf, co, hbound, hcovTail, hinit, hcomplete,
     hjlim, hglim, hplim, hllim, hRm⟩ := hlimits north
-  have hleft : ∀ t ∈ Ico 0 T, ∀ x : StandardUniformRestart.E3,
+  have hleft : ∀ t ∈ Ico 0 T, ∀ x : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformRestart.E3,
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ KG := by
     intro t ht x
     have htl : ENNReal.ofReal t < S.lifetime := by

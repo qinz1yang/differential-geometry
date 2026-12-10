@@ -11,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -112,4 +112,4 @@ theorem affineFree_eight_subgroup_cyclicIndexTwo (G : Subgroup (E3 ≃ᵃⁱ[ℝ
   have hcard : Nat.card S = 4 := by rw [htwo] at hmul; omega
   exact ⟨q, S, hq, instCyclicS, hnormal, hcard, htwo, hS⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

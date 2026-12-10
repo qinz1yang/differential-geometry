@@ -68,7 +68,7 @@ theorem exists_local_smoothTimeLift_of_spatial_surjective
       (fun x => (⟨x, Z x⟩ : TangentBundle 𝓘(ℝ, F × ℝ) (F × ℝ))) :=
     contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const
   obtain ⟨U, hU, X, hXs, hrel, _hzero⟩ :=
-    Geometry.Submersion.exists_local_vector_field_lift_of_surjective G hG Z hZ x₀ hsurj
+    DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective G hG Z hZ x₀ hsurj
   refine ⟨U, hU, X, hXs, fun x hx => ?_⟩
   have hd' := (hh x).mdifferentiableAt (by simp)
   have heq := hrel x hx

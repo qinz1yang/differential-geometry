@@ -34,18 +34,18 @@ import all Mathlib.Topology.Metrizable.Basic
 set_option autoImplicit false
 noncomputable section
 open Set Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck.StaticCap
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 local instance instChartedSpaceStaticWindowRestriction {B : ℝ} {hB : 0 < B} :
-    ChartedSpace ThreeSpace (InsertionQuotient hB) :=
+    ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldStaticWindowRestriction {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -65,31 +65,31 @@ variable (w : CanonicalStaticInsertionWitness d A hA D m ε)
 
 theorem canonical_window_close_restrict (hD'D : D' ≤ D) :
     metricDerivENormSupOn
-      {x : modelWindow (D' + 1) | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D'} m
+      {x : modelWindow (D' + 1) | (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 x.val).toReal < D'} m
       (modelWindowPullback (inv_pos.mpr d.precision_pos)
         ((add_le_add hD'D (le_refl 1)).trans w.properties.window_fit)
         (scaleMetric (metricScalarAt g x₀) d.scalar_pos
           (d.oriented.positiveSideInsertionMetric hA w.properties.cut_fit)))
-      (StandardCap.metric.restrictOpen (modelWindow (D' + 1)))
-      (StandardCap.metric.restrictOpen (modelWindow (D' + 1))) < ENNReal.ofReal ε := by
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (modelWindow (D' + 1)))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (modelWindow (D' + 1))) < ENNReal.ofReal ε := by
   have hclose := w.canonical_window_close
   rw [normalizedDatum_modelWindowPullback] at hclose ⊢
   refine lt_of_le_of_lt ?_ hclose
   apply (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
   intro j hj x hx
   let y : modelWindow (D + 1) := ⟨x.val, x.property.trans_le (add_le_add hD'D (le_refl 1))⟩
-  have hy : (riemannianEDistOf StandardCap.metric 0 y.val).toReal < D := hx.trans_le hD'D
+  have hy : (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 y.val).toReal < D := hx.trans_le hD'D
   let G := insertedMetric hA w.properties.cut_fit
     d.oriented.controlledMetric_cylinder_lower.1 d.oriented.controlledMetric
   let U := insertionBall δ⁻¹
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
   have hn := metricDerivNorm_flat
     (modelWindow_le_insertionBall ((add_le_add hD'D (le_refl 1)).trans w.properties.window_fit))
-    G (StandardCap.metric.restrictOpen U) (StandardCap.metric.restrictOpen U) j x
+    G (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) j x
   have hn' := metricDerivNorm_flat
     (modelWindow_le_insertionBall w.properties.window_fit)
-    G (StandardCap.metric.restrictOpen U) (StandardCap.metric.restrictOpen U) j y
+    G (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) j y
   rw [SmoothRiemannianMetric.restrictOpen_flat] at hn hn'
   rw [hn, ← hn']
   exact ofReal_metricDerivNorm_le_sup _ m _ _ _ hj hy
@@ -171,4 +171,4 @@ def restrictWindow (hD' : 0 < D') (hD'D : D' ≤ D) :
     (add_le_add hD'D (le_refl 1)) w.properties.window_fit _
 
 end CanonicalStaticInsertionWitness
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

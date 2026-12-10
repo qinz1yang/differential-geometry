@@ -10,7 +10,6 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -19,13 +18,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E] [t2M : T2Space M]
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 variable {B : RicciBackground (I := I) (M := M) D a b}
 
 def curveShorteningRegularityLambdaEstimateAt (B : RicciBackground (I := I) (M := M) D a b)
     (L₀ Θ₀ lambda δ r₀ : ℝ) (A : ℕ → ℝ) : Prop :=
   ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-    ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
       c.length B.family.metric lambda a ≤ L₀ →
       c.totalCurvature B.family.metric lambda a ≤ Θ₀ →
       ∀ tstar ∈ Ico a T, ∀ r : ℝ, 0 < r → r ≤ r₀ →
@@ -54,7 +53,7 @@ theorem curveShorteningRegularityLambdaUniformEstimate_iff_raw
     curveShorteningRegularityLambdaUniformEstimate B L₀ Θ₀ δ r₀ A ↔
       (∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 →
         ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-          ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
+          ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
             c.length B.family.metric lambda a ≤ L₀ →
             c.totalCurvature B.family.metric lambda a ≤ Θ₀ →
             ∀ tstar ∈ Ico a T, ∀ r : ℝ, 0 < r → r ≤ r₀ →

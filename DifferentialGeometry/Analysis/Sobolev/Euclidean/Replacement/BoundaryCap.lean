@@ -102,7 +102,7 @@ theorem exists_boundary_cap_of_short_lift_increment
         ψbar (a₀ + s * (b₀ - a₀)) = (1 - s) * ψ a₀ + s * ψ b₀) ∧
       h '' closedBall (0 : ℂ) 1 = boundaryLens ρ ∧
       (∀ t : ℝ, h (circleMap 0 1 (2 * Real.pi * t - Real.pi)) = lensBoundaryLoop ρ t) ∧
-      q = T ∘ periodicLoopCone (a 0) (joinedLoop_periodic a b) ∘ h.symm ∧
+      q = T ∘ Calculus.Interpolation.periodicLoopCone (a 0) (joinedLoop_periodic a b) ∘ h.symm ∧
       (∃ Cq : ℝ≥0, LipschitzWith Cq q) ∧
       MapsTo q (boundaryLens ρ) K ∧
       EqOn q f (closedBall (0 : ℂ) 1 ∩ sphere (-1) ρ) ∧
@@ -162,7 +162,7 @@ theorem exists_boundary_cap_of_short_lift_increment
     ψ.exists_continuous_affine_interpolation hψ ha₀b₀ hb₀a₀
   obtain ⟨h, hLip, hInvLip, himage, _, hboundary⟩ :=
     exists_natural_boundaryLens_bilipschitz_homeomorph hρ hρ1.le
-  let q : ℂ → F := T ∘ periodicLoopCone (a 0) (joinedLoop_periodic a b) ∘ h.symm
+  let q : ℂ → F := T ∘ Calculus.Interpolation.periodicLoopCone (a 0) (joinedLoop_periodic a b) ∘ h.symm
   obtain ⟨hqLip, hqK, _, hqBoundary, hqEnergy⟩ :=
     retracted_joinedLoop_affine_arc_homeomorph_filling h hLip hInvLip a Γ haLip hΓ hperiod hInv
       (ψ.monotone ha₀b₀.le) hshort ha₀eq ha₁eq haK hΓK

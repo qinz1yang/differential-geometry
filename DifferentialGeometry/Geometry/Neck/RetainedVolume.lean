@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Reta
 noncomputable section
 
 open Set Function TopologicalSpace Manifold MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff ENNReal Topology
@@ -42,7 +42,7 @@ theorem retained_core_add_negative_bands_volume_le
     let : SecondCountableTopology H := I.secondCountableTopology
     let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
     let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
     let : LocallyPathConnectedSpace M :=
       DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
     riemannianVolumeMeasure I U g (range (retainedCoreDomainMap f R U hRet)) +
@@ -54,7 +54,7 @@ theorem retained_core_add_negative_bands_volume_le
   let : SecondCountableTopology H := I.secondCountableTopology
   let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let : LocallyPathConnectedSpace M :=
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
   dsimp only

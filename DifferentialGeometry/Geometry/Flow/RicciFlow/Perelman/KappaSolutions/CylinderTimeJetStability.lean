@@ -9,8 +9,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -18,19 +18,19 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private theorem covNorm_add_le {δ : ℝ}
-    (g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer δ))
-    (A B : Tensor0SField (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer δ) ∞ 2)
-    (r : ℕ) (x : spatialNeckBuffer δ) :
+    (g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ))
+    (A B : Tensor0SField (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) ∞ 2)
+    (r : ℕ) (x : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) :
     tensor02CovDerivNormWith r (A + B) g g x ≤
       tensor02CovDerivNormWith r A g g x + tensor02CovDerivNormWith r B g g x := by
-  simp only [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
-    covDerivOfField_add, ContMDiffSection.coe_add, Pi.add_apply]
-  exact _root_.DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le g x (r + 2) _ _
+  simp only [tensor02CovDerivNormWith, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field,
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_add, ContMDiffSection.coe_add, Pi.add_apply]
+  exact _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.sqrt_normSq0S_add_le g x (r + 2) _ _
 
 private theorem covNorm_error_decomposition {δ : ℝ}
-    (g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer δ))
-    (A T C₀ C₁ : Tensor0SField (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer δ) ∞ 2)
-    (d e c : ℝ) (hcoeff : d * c = e) (r : ℕ) (x : spatialNeckBuffer δ) :
+    (g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ))
+    (A T C₀ C₁ : Tensor0SField (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) ∞ 2)
+    (d e c : ℝ) (hcoeff : d * c = e) (r : ℕ) (x : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) :
     tensor02CovDerivNormWith r (e • T - C₁) g g x ≤
       |d| * tensor02CovDerivNormWith r (c • A - C₀) g g x +
       |e| * tensor02CovDerivNormWith r (T - A) g g x +
@@ -42,14 +42,14 @@ private theorem covNorm_error_decomposition {δ : ℝ}
   have htri := (covNorm_add_le g (d • (c • A - C₀) + e • (T - A))
     (d • C₀ - C₁) r x).trans
       (add_le_add (covNorm_add_le g (d • (c • A - C₀)) (e • (T - A)) r x) le_rfl)
-  rw [tensor02CovDerivNormWith_smul g g d (c • A - C₀) r x,
-    tensor02CovDerivNormWith_smul g g e (T - A) r x] at htri
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02CovDerivNormWith_smul g g d (c • A - C₀) r x,
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02CovDerivNormWith_smul g g e (T - A) r x] at htri
   exact htri
 
 private theorem covNorm_cylinder_time_le {δ u v : ℝ}
     (hu : u ∈ Icc (-1 : ℝ) 0) (hv : v ∈ Icc (-1 : ℝ) 0)
-    (A : Tensor0SField (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer δ) ∞ 2)
-    (r : ℕ) (x : spatialNeckBuffer δ) :
+    (A : Tensor0SField (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) ∞ 2)
+    (r : ℕ) (x : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) :
     tensor02CovDerivNormWith r A (strongNeckBackgroundMetric δ v)
       (strongNeckBackgroundMetric δ v) x ≤
       Real.sqrt ((3 : ℝ) ^ (r + 2)) * tensor02CovDerivNormWith r A
@@ -60,11 +60,11 @@ private theorem covNorm_cylinder_time_le {δ u v : ℝ}
   exact h
 
 theorem tensor02CovDerivNormWith_rescaled_timeJet_error_le
-    {δ : ℝ} (A T : Tensor0SField (I := SpatialNeckCylinderModel)
-      (M := spatialNeckBuffer δ) ∞ 2)
+    {δ : ℝ} (A T : Tensor0SField (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel)
+      (M := DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) ∞ 2)
     {q Q : ℝ} (hq : 0 < q) (hQ : 0 < Q) {u v : ℝ}
     (hu : u ∈ Icc (-1 : ℝ) 0) (hv : v ∈ Icc (-1 : ℝ) 0)
-    (b r : ℕ) (x : spatialNeckBuffer δ) :
+    (b r : ℕ) (x : DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) :
     tensor02CovDerivNormWith r
       ((Q * Q⁻¹ ^ b) • T - shrinkingCylinderTimeJet δ b v)
       (strongNeckBackgroundMetric δ v) (strongNeckBackgroundMetric δ v) x ≤
@@ -79,11 +79,11 @@ theorem tensor02CovDerivNormWith_rescaled_timeJet_error_le
   let c := Q / q
   let d := c * c⁻¹ ^ b
   let e := Q * Q⁻¹ ^ b
-  let C₀ : Tensor0SField (I := SpatialNeckCylinderModel)
-      (M := spatialNeckBuffer δ) ∞ 2 := shrinkingCylinderTimeJet δ b u
-  let C₁ : Tensor0SField (I := SpatialNeckCylinderModel)
-      (M := spatialNeckBuffer δ) ∞ 2 := shrinkingCylinderTimeJet δ b v
-  let gV : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer δ) :=
+  let C₀ : Tensor0SField (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel)
+      (M := DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) ∞ 2 := shrinkingCylinderTimeJet δ b u
+  let C₁ : Tensor0SField (I := DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel)
+      (M := DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) ∞ 2 := shrinkingCylinderTimeJet δ b v
+  let gV : SmoothRiemannianMetric DifferentialGeometry.Geometry.Metric.Product.SpatialNeckCylinderModel (DifferentialGeometry.Geometry.Neck.SpatialNeck.spatialNeckBuffer δ) :=
     strongNeckBackgroundMetric δ v
   have hcoeff : d * (q * q⁻¹ ^ b) = e := by
     dsimp only [d, e, c]

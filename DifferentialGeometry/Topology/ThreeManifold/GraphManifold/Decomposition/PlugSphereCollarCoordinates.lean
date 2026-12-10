@@ -11,11 +11,11 @@ section
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   (hlin : E.IsLinearSeam j)
@@ -86,9 +86,9 @@ variable (M N : ConnectedClosedOrientedManifold.{u} 3)
   (d1 : OrientedBallChart N.toClosedOrientedManifold)
   (K0 K1 : CompactCarrier.{u}) (hK0 : K0.kind = .withBoundary)
   (hK1 : K1.kind = .withBoundary)
-  (P0 : TorusPairing (withBoundarySum K0 (E.plugComponentCutCarrier h hlin d hs heq hc hn
+  (P0 : Geometrization.GraphPresentation.TorusPairing (withBoundarySum K0 (E.plugComponentCutCarrier h hlin d hs heq hc hn
     (0 : Fin 2)) hK0 rfl))
-  (P1 : TorusPairing (withBoundarySum K1 (E.plugComponentCutCarrier h hlin d hs heq hc hn
+  (P1 : Geometrization.GraphPresentation.TorusPairing (withBoundarySum K1 (E.plugComponentCutCarrier h hlin d hs heq hc hn
     (1 : Fin 2)) hK1 rfl))
   (eL : P0.QuotientSpace ≃ₜ c.toBallChart.Punctured)
   (eR : P1.QuotientSpace ≃ₜ d1.toBallChart.Punctured)
@@ -200,14 +200,14 @@ theorem plugPuncturedFactor_transport
 
 end Punctures
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 end
 end
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open scoped Manifold ContDiff Topology
 universe u
@@ -241,7 +241,7 @@ variable (K0 W K1 : CompactCarrier.{u})
   {N : CompactCarrier.{u}} (hN : N.kind = .withBoundary) [ConnectedSpace N.Carrier]
   (T1 : TorusPresentation N) (hcut1 : T1.cutCarrier = K0.withBoundarySum W hK0 hW)
   (hcomp1 : (hcut1 ▸ T1.components) = rawBoundarySumComponents K0 W hK0 hW)
-  (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (NoCuts.carrier Q))
+  (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (Geometrization.carrier Q))
   (hcut2 : T2.cutCarrier = N.withBoundarySum K1 hN hK1)
   (hcomp2 : (hcut2 ▸ T2.components) = rawBoundarySumComponents N K1 hN hK1)
   (d : PartialDiffeomorph sphereSignedCollarModel W.model
@@ -301,7 +301,7 @@ theorem plugSphereCollarChart_apply (z : SphereTwo) (s : ℝ) (hs0 : -1 < s) (hs
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   (hlin : E.IsLinearSeam j)
@@ -350,7 +350,7 @@ variable (K0 K1 : CompactCarrier.{u}) (hK0 : K0.kind = .withBoundary)
   {N : CompactCarrier.{u}} (hN : N.kind = .withBoundary) [ConnectedSpace N.Carrier]
   (T1 : TorusPresentation N) (hcut1 : T1.cutCarrier = K0.withBoundarySum W hK0 hW)
   (hcomp1 : (hcut1 ▸ T1.components) = rawBoundarySumComponents K0 W hK0 hW)
-  (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (NoCuts.carrier Q))
+  (Q : ConnectedClosedOrientedManifold.{u} 3) (T2 : TorusPresentation (Geometrization.carrier Q))
   (hcut2 : T2.cutCarrier = N.withBoundarySum K1 hN hK1)
   (hcomp2 : (hcut2 ▸ T2.components) = rawBoundarySumComponents N K1 hN hK1)
 
@@ -398,4 +398,4 @@ theorem plugSphereCollarChart_negative (z : SphereTwo) (s : ℝ)
         ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfSpacePoint (2 * s) (mul_nonneg zero_le_two hs0))
         hs1).symm)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

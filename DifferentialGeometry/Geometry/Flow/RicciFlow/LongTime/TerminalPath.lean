@@ -17,34 +17,34 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.RicciFlow DifferentialGeometry.Topology.Manifold.Background
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+  DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 
-theorem continuousOn_pathLength {D : RealTimeInterval}
-    (S : SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
+theorem continuousOn_pathLength {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) :
     ContinuousOn (fun t => metricPathELength (S.metric t) γ 0 1) (Icc a b) := by
   have hv : Continuous (fun z : ℝ =>
       (⟨γ z, mfderiv 𝓘(ℝ, ℝ) ThreeModel γ z (1 : ℝ)⟩ : TangentBundle ThreeModel M)) :=
-    MFDerivAlongCurve.continuous_tangentMap_unitLift le_rfl hγ
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift le_rfl hγ
   have hc := Variation.continuousOn_arcLength_of_continuous_tangentLift
     isCompact_Icc zero_le_one S.metric hS.smoothMetric.metricTensor_cont
     id continuousOn_id hcarrier (fun _ : ℝ => γ) (hv.comp continuous_snd).continuousOn
   exact (ENNReal.continuous_ofReal.comp_continuousOn hc).congr
     (fun t _ => DifferentialGeometry.Geometry.pathLength_eq_ofReal_arcLength (S.metric t) hγ)
 
-theorem pathLength_exp {D : RealTimeInterval}
-    (S : SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
+theorem pathLength_exp {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
     {a b K v w : ℝ} (hK : 0 ≤ K) (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular) (γ : ℝ → M)
     (hRm : ∀ t ∈ Icc a b, ∀ z ∈ Icc (0 : ℝ) 1,
@@ -57,15 +57,15 @@ theorem pathLength_exp {D : RealTimeInterval}
   have hm := (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular (γ z)
     (fun t ht => (Real.sqrt_le_iff.mp (hRm t ht z ⟨hz.1.le, hz.2.le⟩)).2) hv hw V).2
   rw [Real.sqrt_sq hK] at hm
-  norm_num [ThreeSpace] at hm
+  norm_num [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] at hm
   have heq : Real.exp (18 * K * |v - w|) = Real.exp (9 * K * |v - w|) ^ 2 := by
     rw [← Real.exp_nat_mul]
     congr 1
     ring
   rwa [heq] at hm
 
-theorem pathLength_first_exit {D : RealTimeInterval}
-    (S : SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
+theorem pathLength_first_exit {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
     {a b K ℓ R : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hℓ : 0 ≤ ℓ)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
@@ -122,29 +122,29 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-  DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.RicciFlow DifferentialGeometry.Topology.Manifold.Background
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+  DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def terminalPathSolution {P : OrientedThreeStage.{u}} {a b : ℝ}
+def terminalPathSolution {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
     {G : P.IncomingSlab a b} (L : G.TerminalLimitMetric) :
-    SolutionFamily (I := ThreeModel) (M := G.terminalRegularOpen) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := ThreeModel) (M := G.terminalRegularOpen) :=
   { metric := L.extendedMetric }
 
-theorem terminalPathSolution_isSolution {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem terminalPathSolution_isSolution {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
     {G : P.IncomingSlab a b} (L : G.TerminalLimitMetric) :
-    IsSolutionOn (terminalPathSolution L) (RealTimeInterval.closed a b G.lt.le) := by
-  apply isSolutionOn_of_joint_metric (RealTimeInterval.closed a b G.lt.le)
+    IsSolutionOn (terminalPathSolution L) (Analysis.TimeInterval.RealTimeInterval.closed a b G.lt.le) := by
+  apply isSolutionOn_of_joint_metric (Analysis.TimeInterval.RealTimeInterval.closed a b G.lt.le)
     (uniqueDiffOn_Icc G.lt) L.extendedMetric (L.extendedMetric_jointContMDiffOn le_rfl G.lt)
   intro t ht x v w
   exact (L.extendedMetric_hasDerivAt ht x v w).hasDerivWithinAt
 
-theorem incoming_path_estimate {P : OrientedThreeStage.{u}} {a b : ℝ}
+theorem incoming_path_estimate {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.IncomingSlab a b) (L : G.TerminalLimitMetric)
     {c K ℓ R : ℝ} (hac : a ≤ c) (hcb : c ≤ b) (hK : 0 ≤ K) (hℓ : 0 ≤ ℓ)
     (γ : ℝ → G.terminalRegularOpen) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
@@ -161,9 +161,9 @@ theorem incoming_path_estimate {P : OrientedThreeStage.{u}} {a b : ℝ}
         Real.sqrt (normSq0S (G.flow.metric t) (γ z).val 4 (G.flow.rm04 t (γ z).val)) ≤ K := by
   let S := terminalPathSolution L
   have hS := terminalPathSolution_isSolution L
-  have hcarrier : Icc c b ⊆ (RealTimeInterval.closed a b G.lt.le).carrier :=
+  have hcarrier : Icc c b ⊆ (Analysis.TimeInterval.RealTimeInterval.closed a b G.lt.le).carrier :=
     fun _ ht => ⟨hac.trans ht.1, ht.2⟩
-  have hregular : Ioo c b ⊆ (RealTimeInterval.closed a b G.lt.le).regular :=
+  have hregular : Ioo c b ⊆ (Analysis.TimeInterval.RealTimeInterval.closed a b G.lt.le).regular :=
     fun _ ht => ⟨hac.trans_lt ht.1, ht.2⟩
   have htop : S.metric b = L.metric := L.extendedMetric_terminal
   have hconditional : ∀ t ∈ Icc c b,

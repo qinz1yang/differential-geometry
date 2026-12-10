@@ -48,12 +48,12 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Topology.Morse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -78,7 +78,7 @@ theorem eventually_open_ball_core_type_of_pulled_core {m : ℕ}
     (hpair : ∀ᶠ i in atTop, ∀ x ∈ (j i).source, 1 / 20 ≤ dist n x → dist n x ≤ 3 →
       √((gSeq i).inner (j i x) (mfderiv I I (j i : N → M i) x (V x))
         (mfderiv I I (j i : N → M i) x (V x))) ≤ B ∧
-      ∀ w ∈ inwardMinimizingDirections (I := I) (gSeq i) (hSeqNorm i) (j i n) (j i x),
+      ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (I := I) (gSeq i) (hSeqNorm i) (j i n) (j i x),
         (gSeq i).inner (j i x) (mfderiv I I (j i : N → M i) x (V x)) w ≤ -α)
     {u : N → ℝ} (hu : Continuous u) (hucpt : ∀ T, IsCompact {x | u x ≤ T})
     {T₀ : ℝ} (hT₀ : {x | u x ≤ T₀} ⊆ Metric.ball n (1 / 20))
@@ -215,7 +215,7 @@ theorem eventually_open_ball_core_type_of_pulled_core {m : ℕ}
       have hann1 : 1 / 20 ≤ dist n q := by linarith [hρ.1]
       have hann2 : dist n q ≤ 3 := by linarith [hρ.2]
       obtain ⟨hZB, hdir⟩ := hpairi q hqs hann1 hann2
-      have h := Comparison.Soul.sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) (gSeq i) (hSeqNorm i) hpq
+      have h := DifferentialGeometry.Geometry.Metric.Distance.sub_mul_le_mvfderiv_of_lipschitz_sub_dist (I := I) (gSeq i) (hSeqNorm i) hpq
         hηd hlipη hZB hdir
       linarith
   obtain ⟨K, -, -, -, -, hK1⟩ := exists_isotopy_of_common_outward_field hu hWu huW
@@ -238,16 +238,15 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Manifold
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem sqrt_scale_le_four {a c : ℝ} (hc : 0 ≤ c) (ha : a ≤ 16) :
     Real.sqrt (c ^ 2 * a) ≤ 4 * c := by
@@ -274,22 +273,22 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
     (n : N) {C : Type} [MetricSpace C] {o : C} (Hc : RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+      Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
     (gSeq : ∀ i, SmoothRiemannianMetric I (M i)) (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
     (j : ∀ i, PartialDiffeomorph I I N (M i) ∞)
     (hexh : ∀ K : Set N, IsCompact K → ∀ᶠ i in atTop, K ⊆ (j i).source)
     (hconv : ∀ (x : N) (L : Set E), IsCompact L → L ⊆ (extChartAt I x).target →
       MapCPConvergenceOn L 1
         (fun i => pullbackMetricCoefficients (gSeq i) ((j i : N → M i) ∘ (extChartAt I x).symm))
-        (chartCoeff G x))
+        (Approximation.FiniteMetric.Smoothing.chartCoeff G x))
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball n R, ∀ y ∈ ball n R,
       |dist (j i x) (j i y) - dist x y| < ε)
     (hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
       ball (j i n) a ⊆ (j i : N → M i) '' ball n b)
-    (hGH : PointedGHConverges (fun i => j i n) n)
+    (hGH : Approximation.PointedGHConverges (fun i => j i n) n)
     (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
     (hsecM : ∀ i, ∀ y ∈ Metric.ball (j i n) (Hb i),
-      SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2)))
+      Comparison.SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2)))
     (V : (x : N) → TangentSpace I x) {A₂ : ℝ}
     (hVB : ∀ x, G.inner x (V x) (V x) ≤ 4)
     (hVdir : ∀ x, A₂ ≤ dist n x → ∀ v ∈ G.finiteMinimizingDirectionsTo {n} x,
@@ -359,7 +358,7 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
     rw [mem_ball, dist_comm] at hxb
     exact (not_lt_of_ge hx.1) (hxb.trans hB₀R)
   let jK : ∀ i, PartialDiffeomorph I I N (M i) (2 : ℕ) := fun i =>
-    DifferentialGeometry.PartialDiffeomorph.ofLE (j i) (WithTop.coe_le_coe.mpr le_top)
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE (j i) (WithTop.coe_le_coe.mpr le_top)
   have hB4 := eventually_pushforward_inner_le_of_finite_limit hr G hGnorm gSeq hmetricM
     (K := 2) le_rfl n jK hexh hconv hdist hcover hCRc n V (hVW.continuousOn.mono hCRW)
     (a := 1 / 4) (B := 2) two_pos
@@ -433,7 +432,7 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
       have hZB0 : (gSeq i).inner (j i x) Z Z ≤ (2 * 2) ^ 2 := hZB
       have hZB' : (gSeq i).inner (j i x) Z Z ≤ 16 := by norm_num at hZB0; exact hZB0
       exact sqrt_scale_le_four hRi.le hZB'
-    · have hV' : ∀ w ∈ inwardMinimizingDirections (I := I) (gSeq i) (hSeqNorm i) (j i n) (j i x),
+    · have hV' : ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (I := I) (gSeq i) (hSeqNorm i) (j i n) (j i x),
           (gSeq i).inner (j i x) (R⁻¹ • Z) w ≤ -(1 / 8 * R⁻¹) := by
         intro w hw
         have h : (gSeq i).inner (j i x) Z w ≤ -(1 / 8) :=

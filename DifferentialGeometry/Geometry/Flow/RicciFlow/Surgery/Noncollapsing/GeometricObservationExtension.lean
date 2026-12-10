@@ -20,8 +20,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set _root_.Manifold
 open scoped _root_.Manifold ContDiff ENNReal NNReal
@@ -31,7 +31,7 @@ universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_geometric_observation_step
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
       0 < δbound ∧ 0 < ρbound ∧ 0 < v ∧
       ∀ (H : RetainedCoreHistory.{u})
@@ -42,7 +42,7 @@ theorem exists_geometric_observation_step
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
           G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
-          ∃ (Q : OrientedThreeStage.{u})
+          ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
             (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -76,12 +76,12 @@ theorem exists_geometric_observation_step
             E.transition.boundaryFrameReversing ∧
             E.toMetricCutCapEvent.poincareStandardDiscarded ∧
             ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F := by
   obtain ⟨εbar, hεbar, hcn⟩ := general_strong_canonical P g
-  obtain ⟨Λ, hΛ, hstepB⟩ := uniform_debit_surgery_step P g B εbar hB hεbar
+  obtain ⟨Λ, hΛ, hstepB⟩ := Contract.uniform_debit_surgery_step P g B εbar hB hεbar
   obtain ⟨_, _, _, _, q₀, _, δ₀, ρ₀, ε₀, D₀, m₀, Ctime, _, _, _, -, -, -, -, hq₀, -, hδ₀, hρ₀,
     hε₀, hD₀, -, -, hcl₀⟩ := hcn B (min (1 / 22) εbar) Λ hB (lt_min (by norm_num) hεbar)
       ((min_le_left _ _).trans_lt (by norm_num)) (min_le_right _ _) hΛ
@@ -153,8 +153,8 @@ end
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set _root_.MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal NNReal
@@ -164,7 +164,7 @@ universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_geometric_observation_extension_preserving_control
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
       0 < δbound ∧ 0 < ρbound ∧ 0 < v ∧
       ∀ (H : RetainedCoreHistory.{u})
@@ -174,10 +174,10 @@ theorem exists_geometric_observation_extension_preserving_control
         ∀ w : ℝ, 0 < w →
           (∀ i : Fin H.eventCount,
             ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
                   (H.coreEvent i).outputMetric univ +
                 ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * w) ≤
-              riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
                 (H.coreEvent i).terminal.metric F) →
           ∃ (K : RetainedCoreHistory.{u})
             (A' : InitialIdentification P g K.toHistory) (q : CutoffParameters)
@@ -196,11 +196,11 @@ theorem exists_geometric_observation_extension_preserving_control
               HEq (records (Fin.castLE hc i)).static (old i).static) ∧
             ∀ i : Fin K.eventCount,
               ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-                riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
                     (K.coreEvent i).outputMetric univ +
                   ENNReal.ofReal
                     ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * min w v) ≤
-                riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
                   (K.coreEvent i).terminal.metric F := by
   classical
   obtain ⟨p₀, δbound, ρbound, v, hδ, hρ, hv, step⟩ :=
@@ -228,10 +228,10 @@ theorem exists_geometric_observation_extension_preserving_control
         HEq (records (Fin.castLE hc i)).static (old i).static) ∧
       ∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
               (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * d) ≤
-          riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F}
   have hH : H ∈ S := by
     refine ⟨hHB, A, InitialIdentification.IsPrefixOf.refl A, fun h => h,
@@ -246,7 +246,7 @@ theorem exists_geometric_observation_extension_preserving_control
     exact hA'.1
   let budget : ℝ := Nat.card (ConnectedComponents (H.stage 0).Carrier) +
     2 * (Real.exp ((3 / a) * B) *
-      (riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier
+      (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage 0).Carrier
         (H.initialMetric 0) univ).toReal / d)
   have hcount : ∀ K ∈ S, K.eventCount ≤ ⌈budget⌉₊ := by
     intro K hK
@@ -261,7 +261,7 @@ theorem exists_geometric_observation_extension_preserving_control
         (K.time (Fin.last K.eventCount)) s), s ≤ B →
         G.flow.metric (K.time (Fin.last K.eventCount)) =
           K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
-        ∃ (Q : OrientedThreeStage.{u})
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
           (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
             (K.time (Fin.last K.eventCount)) s)
           (hi : E.incoming.flow.metric (K.time (Fin.last K.eventCount)) =
@@ -308,7 +308,7 @@ theorem exists_geometric_observation_extension_preserving_control
     exact ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
 
 theorem exists_geometric_observation_extension
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
       0 < δbound ∧ 0 < ρbound ∧ 0 < v ∧
       ∀ (H : RetainedCoreHistory.{u})
@@ -318,10 +318,10 @@ theorem exists_geometric_observation_extension
         ∀ w : ℝ, 0 < w →
           (∀ i : Fin H.eventCount,
             ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
                   (H.coreEvent i).outputMetric univ +
                 ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * w) ≤
-              riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
                 (H.coreEvent i).terminal.metric F) →
           ∃ (K : RetainedCoreHistory.{u})
             (A' : InitialIdentification P g K.toHistory) (q : CutoffParameters)
@@ -337,11 +337,11 @@ theorem exists_geometric_observation_extension
               HEq (records (Fin.castLE hc i)).static (old i).static) ∧
             ∀ i : Fin K.eventCount,
               ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-                riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
                     (K.coreEvent i).outputMetric univ +
                   ENNReal.ofReal
                     ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * min w v) ≤
-                riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
                   (K.coreEvent i).terminal.metric F := by
   obtain ⟨p₀, δbound, ρbound, v, hδ, hρ, hv, extend⟩ :=
     exists_geometric_observation_extension_preserving_control P g B hB

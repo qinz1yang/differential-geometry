@@ -9,9 +9,9 @@ set_option autoImplicit false
 
 open Set Metric Filter DifferentialGeometry
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
@@ -29,7 +29,7 @@ theorem exists_connected_compact_factor_of_growing_sectional_lower_bound
     (hκ : ∀ i, 0 ≤ κ i) (hκzero : Tendsto κ atTop (𝓝 0)) (hρ : Tendsto ρ atTop atTop)
     (hsec : ∀ i, ∀ y ∈ ball (p i) (ρ i), SectionalBoundedBelowAt (g i) y (-κ i))
     {Z : ℕ → Type*} [∀ i, MetricSpace (Z i)] (b : ∀ i, Z i) {δ : ℕ → ℝ}
-    (f : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 ((0 : ℝ), b i)) (δ i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 ((0 : ℝ), b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) {D : ℝ} (hD : ∀ i, ∀ x y : Z i, dist x y ≤ D) :
     ∃ (Y W : Type) (mY : MetricSpace Y) (mW : MetricSpace W), letI := mY; letI := mW
       ∃ (q : Y) (w : W) (φ : ℕ → ℕ), StrictMono φ ∧ CompleteSpace Y ∧ ProperSpace Y ∧
@@ -53,4 +53,4 @@ theorem exists_connected_compact_factor_of_growing_sectional_lower_bound
     hconv.connectedSpace_of_short_curves (X := fun n => X (φ n)) (Y := Y) hcurves,
     hx, hcpt, hconnW, hdiam, hb, e, he⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -59,6 +59,8 @@ public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
+open DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -73,10 +75,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle Set
+open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff ENNReal
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 universe u uE uH
 
@@ -87,16 +89,16 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 namespace FlowMetricBall
 
-variable {S : SolutionFamily (I := I) (M := M)}
-variable {time : RealTimeInterval.FlowTime D}
+variable {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+variable {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem scalarControlled_of_radius_le
-    (B B' : FlowMetricBall S time) (hc : B'.center = B.center)
+theorem _root_.DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall.scalarControlled_of_radius_le
+    (B B' : Noncollapsing.FlowMetricBall S time) (hc : B'.center = B.center)
     (hr : B'.radius ≤ B.radius) (hB : B.IsScalarControlled) :
     B'.IsScalarControlled := by
   intro x hx
@@ -114,12 +116,12 @@ theorem scalarControlled_of_radius_le
   · exact (mul_nonpos_of_nonneg_of_nonpos (sq_nonneg B'.radius)
       (le_of_not_ge hR)).trans zero_le_one
 
-theorem exists_scalar_coll_scale
+theorem _root_.DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall.exists_scalar_coll_scale
     [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless]
     [T2Space (TangentBundle I M)] [T3Space M] [ConnectedSpace M]
     [CompactSpace M]
-    (B : FlowMetricBall S time) (hB : B.IsScalarControlled) :
-    ∃ B' : FlowMetricBall S time,
+    (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsScalarControlled) :
+    ∃ B' : Noncollapsing.FlowMetricBall S time,
       B'.Nested B ∧ B'.radius ≤ B.radius ∧ B'.IsScalarControlled ∧
       B'.volume.toReal / B'.radius ^ Module.finrank ℝ E ≤
         B.volume.toReal / B.radius ^ Module.finrank ℝ E ∧
@@ -155,10 +157,10 @@ theorem exists_scalar_coll_scale
       Manifold.riemannianEDist I p x < ENNReal.ofReal s
     rw [Manifold.riemannianEDist_comm]
   have : MeasureTheory.IsFiniteMeasure mu :=
-    DifferentialGeometry.Integral.Measure.volumeMeasureOn_isFiniteMeasure_of_compactSpace
+    DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureOn_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (S.family D) time
   obtain ⟨ε, ρ, hε, hρ, hvol⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_edist_vol
+    DifferentialGeometry.Geometry.Comparison.Volume.exists_edist_vol
       (I := I) (g := g) p
   have hr : 0 < r := by simpa only [r] using B.radius_pos
   have ha_tend : Filter.Tendsto (fun j : ℕ => r / (2 : ℝ) ^ j) Filter.atTop (nhds 0) := by
@@ -177,7 +179,7 @@ theorem exists_scalar_coll_scale
     have hjpos : 0 < r / (2 : ℝ) ^ j := div_pos hr (pow_pos (by norm_num) j)
     have h := hvol (r / (2 : ℝ) ^ j) hjpos hj
     rw [hball]
-    simpa only [n, g, mu, p, volumeMeasureOn_eq_metric, SolutionFamily.family_metric] using h
+    simpa only [n, g, mu, p, volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using h
   obtain ⟨j, hjbase, hjdrop⟩ :=
     DifferentialGeometry.Geometry.exists_dyadic_subball_volume_drop
       mu p hr hε n hlowW
@@ -187,10 +189,10 @@ theorem exists_scalar_coll_scale
   have hvol : ∀ k : ℕ, (B.dyadic k).volume =
       mu (Metric.eball p (ENNReal.ofReal (r / (2 : ℝ) ^ k))) := by
     intro k
-    simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt, mu,
+    simp only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt, mu,
       dyadic, shrink, p, g, hball, r, div_eq_mul_inv, one_mul, inv_pow, mul_comm]
   have hvolB : B.volume = mu (Metric.eball p (ENNReal.ofReal r)) := by
-    simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt, mu,
+    simp only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt, mu,
       p, g, hball, r]
   have hjbase' : (B.dyadic j).volume.toReal / (B.dyadic j).radius ^ n ≤
       B.volume.toReal / B.radius ^ n := by
@@ -240,11 +242,11 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle MeasureTheory Set Function
+open _root_.Bundle MeasureTheory Set Function
 open scoped _root_.Manifold ContDiff ENNReal
 open DifferentialGeometry.RicciFlow.Entropy
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 universe u uE uH
 
@@ -255,7 +257,7 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [T2Space M] [CompactSpace M] [I.Boundaryless]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 local instance instMeasurableSpaceScalarCutoff : MeasurableSpace M := borel M
 local instance instBorelSpaceScalarCutoff : BorelSpace M := ⟨rfl⟩
@@ -265,19 +267,19 @@ private theorem scale_scalar_eq {r : ℝ} (hr : 0 < r) :
   field_simp [hr.ne']
 
 theorem flowball_wform_of_scalar_controlled
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
-    (B : FlowMetricBall S time) (hB : B.IsScalarControlled) (C : ℝ) :
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+    (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsScalarControlled) (C : ℝ) :
     ∃ v : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ v ∧ support v ⊆ B.set ∧
       (∫ x, v x ^ 2
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+        ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
           I M (S.metric time))) = 1 ∧
       Integrable (fun x => (S.metric time).inner x
         (DifferentialGeometry.Geometry.Operator.gradFun
           (I := I) (S.metric time) v x)
         (DifferentialGeometry.Geometry.Operator.gradFun
           (I := I) (S.metric time) v x))
-        (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
           I M (S.metric time)) ∧
       (∫ x, 4 * B.radius ^ 2 *
             (S.metric time).inner x
@@ -289,11 +291,11 @@ theorem flowball_wform_of_scalar_controlled
             DifferentialGeometry.Geometry.Curvature.metricScalarAt
               (I := I) (M := M) (S.metric time) x * v x ^ 2 -
           v x ^ 2 * Real.log (v x ^ 2) + C * v x ^ 2
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+        ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
           I M (S.metric time))) ≤
         4 * B.radius ^ 2 *
             ((ENNReal.ofReal (5 / B.radius) * B.volume ^ (1 / 2 : ℝ)).toReal /
-              (((DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+              (((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
                   I M (S.metric time)
                   {x | DifferentialGeometry.riemannianEDistOf
                     (I := I) (S.metric time) B.center x <
@@ -321,22 +323,22 @@ theorem flowball_wform_of_scalar_controlled
     (K := 1 / B.radius ^ 2)
     (C := C) (sq_nonneg B.radius)
     (fun x hx => hR x hx)
-  simpa only [R, FlowMetricBall.set, FlowMetricBall.setAt,
-    FlowMetricBall.volume,
-    DifferentialGeometry.Integral.Measure.volumeMeasureOn_eq_metric,
-    SolutionFamily.family_metric] using hw
+  simpa only [R, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+    Noncollapsing.FlowMetricBall.volume,
+    DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hw
 
 theorem flowball_w_upper_of_scalar_controlled
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
-    (B : FlowMetricBall S time) (hB : B.IsScalarControlled)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+    (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsScalarControlled)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ w : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ w ∧ (∀ x : M, 0 < w x) ∧
       (∫ x, w x ^ 2
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+        ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
           I M (S.metric time))) = 1 ∧
       wFunctional
-          (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
             I M (S.metric time))
           (Module.finrank ℝ E) (B.radius ^ 2)
           (fun x => DifferentialGeometry.Geometry.Curvature.metricScalarAt
@@ -352,7 +354,7 @@ theorem flowball_w_upper_of_scalar_controlled
             (fun y => w y * w y)) ≤
         4 * B.radius ^ 2 *
             ((ENNReal.ofReal (5 / B.radius) * B.volume ^ (1 / 2 : ℝ)).toReal /
-              (((DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+              (((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
                   I M (S.metric time)
                   {x | DifferentialGeometry.riemannianEDistOf
                     (I := I) (S.metric time) B.center x <
@@ -365,7 +367,7 @@ theorem flowball_w_upper_of_scalar_controlled
             (Module.finrank ℝ E) (B.radius ^ 2)) - (Module.finrank ℝ E : ℝ)) + δ := by
   let : Nonempty M := ⟨B.center⟩
   let g : SmoothRiemannianMetric I M := S.metric time
-  let μ := DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g
+  let μ := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g
   let n : ℕ := Module.finrank ℝ E
   let tau : ℝ := B.radius ^ 2
   let R : M → ℝ := fun x =>
@@ -387,7 +389,7 @@ theorem flowball_w_upper_of_scalar_controlled
   have hvmass' : (∫ x, v x ^ 2 ∂μ) = 1 := by
     simpa only [g, μ] using hvmass
   obtain ⟨w, hw, hwpos, hwmass, hwapprox⟩ :=
-    exists_pos_wform (I := I) (M := M) g hv hvmass' hvgradi'
+    DifferentialGeometry.Geometry.Metric.exists_pos_wform (I := I) (M := M) g hv hvmass' hvgradi'
       hRcont (tau := tau) (C := C₀) (δ := δ) htau.le hδ
   refine ⟨w, hw, hwpos, ?_, ?_⟩
   · simpa only [g, μ] using hwmass
@@ -398,7 +400,7 @@ theorem flowball_w_upper_of_scalar_controlled
           ∂μ) ≤
           4 * B.radius ^ 2 *
               ((ENNReal.ofReal (5 / B.radius) * B.volume ^ (1 / 2 : ℝ)).toReal /
-                (((DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+                (((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
                     I M (S.metric time)
                     {x | DifferentialGeometry.riemannianEDistOf
                       (I := I) (S.metric time) B.center x <
@@ -421,7 +423,7 @@ theorem flowball_w_upper_of_scalar_controlled
         simpa only [pow_two, C₀] using hwapprox
       _ ≤ (4 * B.radius ^ 2 *
               ((ENNReal.ofReal (5 / B.radius) * B.volume ^ (1 / 2 : ℝ)).toReal /
-                (((DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+                (((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
                     I M (S.metric time)
                     {x | DifferentialGeometry.riemannianEDistOf
                       (I := I) (S.metric time) B.center x <
@@ -440,20 +442,20 @@ def scalarCollapseWConst (n : ℕ) : ℝ :=
 theorem exists_scalar_controlled_w_bound
     [CompleteSpace E] [T2Space (TangentBundle I M)] [T3Space M]
     [ConnectedSpace M]
-    {S : SolutionFamily (I := I) (M := M)}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
-    (B : FlowMetricBall S time) (hB : B.IsScalarControlled)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+    (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsScalarControlled)
     {δ : ℝ} (hδ : 0 < δ) :
-    ∃ (B' : FlowMetricBall S time) (w : M → ℝ),
+    ∃ (B' : Noncollapsing.FlowMetricBall S time) (w : M → ℝ),
       B'.Nested B ∧ B'.radius ≤ B.radius ∧ B'.IsScalarControlled ∧
       B'.volume.toReal / B'.radius ^ Module.finrank ℝ E ≤
         B.volume.toReal / B.radius ^ Module.finrank ℝ E ∧
       ContMDiff I 𝓘(ℝ, ℝ) ∞ w ∧ (∀ x : M, 0 < w x) ∧
       (∫ x, w x ^ 2
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+        ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
           I M (S.metric time))) = 1 ∧
       wFunctional
-          (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
             I M (S.metric time))
           (Module.finrank ℝ E) (B'.radius ^ 2)
           (fun x => DifferentialGeometry.Geometry.Curvature.metricScalarAt
@@ -471,11 +473,11 @@ theorem exists_scalar_controlled_w_bound
           Real.log (B.volume.toReal / B.radius ^ Module.finrank ℝ E) + δ := by
   let n : ℕ := Module.finrank ℝ E
   obtain ⟨B', hnest, hrle, hB', hnorm, hdouble⟩ :=
-    FlowMetricBall.exists_scalar_coll_scale (I := I) (M := M) (S := S) (time := time) B hB
+    Noncollapsing.FlowMetricBall.exists_scalar_coll_scale (I := I) (M := M) (S := S) (time := time) B hB
   obtain ⟨w, hw, hwpos, hwmass, hwupper⟩ :=
     flowball_w_upper_of_scalar_controlled (I := I) (M := M) B' hB' hδ
   let H : ℝ≥0∞ :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
       I M (S.metric time)
       {x : M | DifferentialGeometry.riemannianEDistOf
         (I := I) (S.metric time) B'.center x < ENNReal.ofReal (B'.radius / 2)}
@@ -489,18 +491,18 @@ theorem exists_scalar_controlled_w_bound
         400 * (2 : ℝ) ^ (n + 1) := by
     exact cutoff_gradient_energy_le B'.radius_pos hHr (by
       simpa only [n, H,
-        DifferentialGeometry.Integral.Measure.volumeMeasureOn_eq_metric,
-        SolutionFamily.family_metric] using hdouble)
+        DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric,
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hdouble)
   have hcurv := scale_scalar_eq B'.radius_pos
   have hB'vol : 0 < B'.volume.toReal := by
-    simpa only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-      DifferentialGeometry.Integral.Measure.volumeMeasureOn_eq_metric,
-      SolutionFamily.family_metric] using
+    simpa only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+      DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
         edist_vol_pos (I := I) (M := M) (S.metric time) B'.center B'.radius_pos
   have hBvol : 0 < B.volume.toReal := by
-    simpa only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-      DifferentialGeometry.Integral.Measure.volumeMeasureOn_eq_metric,
-      SolutionFamily.family_metric] using
+    simpa only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+      DifferentialGeometry.Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
         edist_vol_pos (I := I) (M := M) (S.metric time) B.center B.radius_pos
   have hnorm' : 0 < B'.volume.toReal / B'.radius ^ n :=
     div_pos hB'vol (pow_pos B'.radius_pos n)
@@ -511,7 +513,7 @@ theorem exists_scalar_controlled_w_bound
   refine ⟨B', w, hnest, hrle, hB', hnorm, hw, hwpos, hwmass, ?_⟩
   calc
     wFunctional
-          (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
             I M (S.metric time)) n (B'.radius ^ 2)
           (fun x => DifferentialGeometry.Geometry.Curvature.metricScalarAt
             (I := I) (M := M) (S.metric time) x)
@@ -564,7 +566,6 @@ end ScalarCutoff
 
 section ScalarNoncollapse
 
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
@@ -574,11 +575,11 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open _root_.Bundle MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle MeasureTheory Set
 open scoped _root_.Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.RicciFlow.Entropy
 
 universe u uE uH
@@ -599,12 +600,12 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [BoundarylessManifold I M] in
 theorem scalar_noncollapse_of_lowerW
     [T2Space (TangentBundle I M)]
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
-    {t : RealTimeInterval.FlowTime D}
-    (B : FlowMetricBall S t) (hB : B.IsScalarControlled) {L : Real}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {t : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+    (B : Noncollapsing.FlowMetricBall S t) (hB : B.IsScalarControlled) {L : Real}
     (hW : ∀ {theta : Real}, 0 < theta → theta ≤ B.radius ^ 2 →
       ∀ {v : M → Real}, ContMDiff I 𝓘(Real) ∞ v → (∀ x : M, 0 < v x) →
-        (∫ x, v x ∂(riemannianVolumeMeasure (I := I) (M := M)
+        (∫ x, v x ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
           (S.metric (t : Real)))) = 1 →
         L ≤ flowW (I := I) (M := M) S (t : Real) theta v) :
     B.IsKappaNoncollapsed
@@ -629,9 +630,9 @@ theorem scalar_noncollapse_of_lowerW
     exact mul_pos (hwpos x) (hwpos x)
   have hwsq_mass :
       (∫ x, w x * w x
-        ∂(riemannianVolumeMeasure (I := I) (M := M)
+        ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
           (S.metric (t : Real)))) = 1 := by
-    simpa only [pow_two, SolutionFamily.family_metric] using hwmass
+    simpa only [pow_two, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hwmass
   have hwlower :
       L ≤ flowW (I := I) (M := M) S (t : Real) (B'.radius ^ 2)
         (fun x => w x * w x) :=
@@ -646,14 +647,14 @@ theorem scalar_noncollapse_of_lowerW
         fun x => metricScalarAt (I := I) (M := M) (S.metric (t : Real)) x := by
       funext x
       rfl
-    simpa only [flowW, SolutionFamily.family_metric (I := I) S, hscalar] using hwupper
+    simpa only [flowW, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric (I := I) S, hscalar] using hwupper
   have hlog :
       L - scalarCollapseWConst (Module.finrank Real E) - 1 ≤
         Real.log (B.volume.toReal / B.radius ^ Module.finrank Real E) := by
     linarith [hwlower.trans hwupper']
   have hBvol : 0 < B.volume.toReal := by
-    simpa only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-      volumeMeasureOn_eq_metric, SolutionFamily.family_metric] using
+    simpa only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+      volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
         edist_vol_pos (I := I) (M := M)
           (S.metric t) B.center B.radius_pos
   have hratio :
@@ -682,29 +683,29 @@ omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] [BoundarylessManifold I 
 theorem early_slab_ball_lower
     [T2Space (TangentBundle I M)]
     {omega : Real} (h0omega : 0 < omega)
-    (S : SolutionFamily (I := I) (M := M))
-    (hG : MetricFamilySmoothOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen 0 omega h0omega)
-      (S.family (RealTimeInterval.closedOpen 0 omega h0omega)).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)
+      (S.family (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)).metric)
     {rho : Real} (hrho : 0 < rho) :
     ∃ tau kappa : Real, 0 < tau ∧ tau < omega ∧ 0 < kappa ∧
-      ∀ (t : RealTimeInterval.FlowTime (RealTimeInterval.closedOpen 0 omega h0omega)),
-        (t : Real) ≤ tau → ∀ B : FlowMetricBall S t, B.radius ≤ rho →
+      ∀ (t : Analysis.TimeInterval.RealTimeInterval.FlowTime (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)),
+        (t : Real) ≤ tau → ∀ B : Noncollapsing.FlowMetricBall S t, B.radius ≤ rho →
           B.IsKappaNoncollapsed kappa := by
   obtain ⟨tau, kappa, htau, htauomega, hkappa, hvol⟩ :=
-    family_early_slab_volume (I := I) h0omega S.metric hG hrho
+    Family.family_early_slab_volume (I := I) h0omega S.metric hG hrho
   refine ⟨tau, kappa, htau, htauomega, hkappa, ?_⟩
   intro t ht B hBrho
   refine ⟨hkappa, ?_⟩
-  simpa only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-    volumeMeasureOn_eq_metric, SolutionFamily.family_metric] using
+  simpa only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+    volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       hvol t ht B.center B.radius_pos hBrho
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M]
   [I.Boundaryless] [BoundarylessManifold I M] [CompactSpace M] in
 private theorem noncollapsed_mono_constant
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
-    {t : RealTimeInterval.FlowTime D} {B : FlowMetricBall S t}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {t : Analysis.TimeInterval.RealTimeInterval.FlowTime D} {B : Noncollapsing.FlowMetricBall S t}
     {kappa kappa' : Real} (hkappa : 0 < kappa) (hle : kappa ≤ kappa')
     (hB : B.IsKappaNoncollapsed kappa') : B.IsKappaNoncollapsed kappa := by
   exact ⟨hkappa, (mul_le_mul' (ENNReal.ofReal_le_ofReal hle) le_rfl).trans hB.2⟩
@@ -713,19 +714,19 @@ omit [BoundarylessManifold I M] in
 theorem strongScalarNoLocalCollapsing_of_lowerW
     [T2Space (TangentBundle I M)]
     {omega : Real} (h0omega : 0 < omega)
-    (S : SolutionFamily (I := I) (M := M))
-    (hG : MetricFamilySmoothOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen 0 omega h0omega)
-      (S.family (RealTimeInterval.closedOpen 0 omega h0omega)).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)
+      (S.family (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)).metric)
     {rho : Real} (hrho : 0 < rho)
     (hW : ∀ a : Real, 0 < a → ∃ L : Real,
-      ∀ (t : RealTimeInterval.FlowTime (RealTimeInterval.closedOpen 0 omega h0omega)),
+      ∀ (t : Analysis.TimeInterval.RealTimeInterval.FlowTime (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)),
         a ≤ (t : Real) → ∀ {theta : Real}, 0 < theta → theta ≤ rho ^ 2 →
         ∀ {v : M → Real}, ContMDiff I 𝓘(Real) ∞ v → (∀ x : M, 0 < v x) →
-          (∫ x, v x ∂(riemannianVolumeMeasure (I := I) (M := M)
+          (∫ x, v x ∂(Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
             (S.metric (t : Real)))) = 1 →
           L ≤ flowW (I := I) (M := M) S (t : Real) theta v) :
-    StrongScalarNoLocalCollapsing S (RealTimeInterval.closedOpen 0 omega h0omega) rho := by
+    StrongScalarNoLocalCollapsing S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega) rho := by
   obtain ⟨tau, kappa0, htau, _htauomega, hkappa0, hearly⟩ :=
     early_slab_ball_lower h0omega S hG hrho
   obtain ⟨L, hL⟩ := hW tau htau
@@ -741,7 +742,7 @@ theorem strongScalarNoLocalCollapsing_of_lowerW
       (hearly t ht B' hB'rho)
   · apply noncollapsed_mono_constant hkappa (min_le_right _ _)
     apply scalar_noncollapse_of_lowerW B'
-      (FlowMetricBall.scalarControlled_of_radius_le B B' hc hr hB)
+      (Noncollapsing.FlowMetricBall.scalarControlled_of_radius_le B B' hc hr hB)
     intro theta htheta hscale v hv hpos hmass
     exact hL t (le_of_not_ge ht) htheta
       (hscale.trans ((sq_le_sq₀ B'.radius_pos.le hrho.le).2 hB'rho)) hv hpos hmass
@@ -749,9 +750,9 @@ theorem strongScalarNoLocalCollapsing_of_lowerW
 theorem strongScalarNoLocalCollapsing_three
     [T2Space (TangentBundle I M)]
     {omega : Real} (h0omega : 0 < omega)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 omega h0omega)) (hDim : Module.finrank Real E = 3)
-    {rho : Real} (hrho : 0 < rho) : StrongScalarNoLocalCollapsing S (RealTimeInterval.closedOpen 0 omega h0omega) rho := by
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)) (hDim : Module.finrank Real E = 3)
+    {rho : Real} (hrho : 0 < rho) : StrongScalarNoLocalCollapsing S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega) rho := by
   apply strongScalarNoLocalCollapsing_of_lowerW h0omega S hS.smoothMetric hrho
   intro a ha
   let tauMax : Real := rho ^ 2 + (omega - a) + 1
@@ -764,7 +765,7 @@ theorem strongScalarNoLocalCollapsing_three
   have htb : (t : Real) ≤ b := by dsimp only [b]; linarith
   have hbomega : b < omega := by dsimp only [b]; linarith
   have hreg : Set.Icc (a / 2) b ⊆
-      (RealTimeInterval.closedOpen 0 omega h0omega).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega).regular := by
     intro s hs
     exact ⟨(half_pos ha).trans_le hs.1, hs.2.trans_lt hbomega⟩
   have hbudget : theta + ((t : Real) - a) < tauMax := by
@@ -775,9 +776,9 @@ theorem strongScalarNoLocalCollapsing_three
 theorem spatialNoLocalCollapsing_three
     [T2Space (TangentBundle I M)]
     {omega : Real} (h0omega : 0 < omega)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 omega h0omega)) (hDim : Module.finrank Real E = 3)
-    {rho : Real} (hrho : 0 < rho) : SpatialNoLocalCollapsing S (RealTimeInterval.closedOpen 0 omega h0omega) rho := by
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)) (hDim : Module.finrank Real E = 3)
+    {rho : Real} (hrho : 0 < rho) : SpatialNoLocalCollapsing S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega) rho := by
   let c := scalarFromRmRadius (Module.finrank Real E)
   have hc : 0 < c := scalarFromRmRadius_pos _
   have h := spatialNoLocalCollapsing_of_strongScalar
@@ -801,7 +802,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure MeasureTheory Set
+open DifferentialGeometry.Analysis.Integration.Measure.Family MeasureTheory Set
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -813,44 +814,44 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M] [I.Boundaryless]
 
 theorem exists_scalar_doubling_scale [T2Space (TangentBundle I M)]
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
-    (hdim : 2 ≤ Module.finrank ℝ E) {time : RealTimeInterval.FlowTime D}
-    (B : FlowMetricBall S time) (hB : B.IsScalarControlled) :
-    ∃ B' : FlowMetricBall S time,
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hdim : 2 ≤ Module.finrank ℝ E) {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+    (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsScalarControlled) :
+    ∃ B' : Noncollapsing.FlowMetricBall S time,
       B'.center = B.center ∧ B'.radius ≤ B.radius ∧ B'.IsScalarControlled ∧
       B'.volume.toReal / B'.radius ^ Module.finrank ℝ E ≤
         B.volume.toReal / B.radius ^ Module.finrank ℝ E ∧
       B'.volume.toReal ≤ (3 : ℝ) ^ Module.finrank ℝ E *
-        (riemannianVolumeMeasure I M (S.metric (time : ℝ))
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M (S.metric (time : ℝ))
           (riemannianBallOf (I := I) (S.metric (time : ℝ)) B'.center (B'.radius / 2))).toReal := by
   let n := Module.finrank ℝ E
   let V : ℕ → ℝ := fun j => (B.dyadic j).volume.toReal
   let W : ℕ → ℝ := fun j => V j / (B.dyadic j).radius ^ n
   have hrad : ∀ j : ℕ, (B.dyadic j).radius ≤ B.radius := by
     intro j
-    rw [FlowMetricBall.dyadic_radius]
+    rw [Noncollapsing.FlowMetricBall.dyadic_radius]
     exact mul_le_of_le_one_left B.radius_pos.le
       (pow_le_one₀ (by norm_num) (by norm_num))
   have hK : ({(time : ℝ)} : Set ℝ) ⊆ D.carrier := by
     intro t ht
     rcases Set.mem_singleton_iff.mp ht with rfl
     exact time.2
-  obtain ⟨ε, hε, hvol⟩ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_uniform_small_ball_volume_lower_bound_of_compact_family S.metric hG
+  obtain ⟨ε, hε, hvol⟩ := DifferentialGeometry.Geometry.Comparison.Volume.exists_uniform_small_ball_volume_lower_bound_of_compact_family S.metric hG
     isCompact_singleton hK B.radius_pos
-  let μ := riemannianVolumeMeasure I M (S.metric (time : ℝ))
-  let : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M (S.metric (time : ℝ))
+  let : IsFiniteMeasure μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
   have hfinite (j : ℕ) : (B.dyadic j).volume ≠ ⊤ := by
     change volumeMeasureOn (S.family D) time (B.dyadic j).set ≠ ⊤
-    rw [volumeMeasureOn_eq_metric, SolutionFamily.family_metric]
+    rw [volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric]
     exact measure_ne_top μ _
   have hlow : ∀ j : ℕ, ε ≤ W j := by
     intro j
     have hv : ENNReal.ofReal ε * ENNReal.ofReal (B.dyadic j).radius ^ n ≤
         (B.dyadic j).volume := by
-      simpa only [n, FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-        FlowMetricBall.dyadic, FlowMetricBall.shrink,
-        volumeMeasureOn_eq_metric, SolutionFamily.family_metric] using
+      simpa only [n, Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+        Noncollapsing.FlowMetricBall.dyadic, Noncollapsing.FlowMetricBall.shrink,
+        volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
           hvol (time : ℝ) (Set.mem_singleton _) B.center (B.dyadic j).radius
             (B.dyadic j).radius_pos (hrad j)
     have hvreal := ENNReal.toReal_mono (hfinite j) hv
@@ -866,15 +867,15 @@ theorem exists_scalar_doubling_scale [T2Space (TangentBundle I M)]
     (fun k => div_nonneg ENNReal.toReal_nonneg (pow_nonneg (B.dyadic k).radius_pos.le n))
     hε (Filter.Eventually.of_forall hlow)
   refine ⟨B.dyadic j, rfl, hrad j,
-    FlowMetricBall.scalarControlled_of_radius_le B (B.dyadic j) rfl (hrad j) hB,
+    Noncollapsing.FlowMetricBall.scalarControlled_of_radius_le B (B.dyadic j) rfl (hrad j) hB,
     ?_, ?_⟩
-  · simpa only [W, V, n, FlowMetricBall.dyadic, FlowMetricBall.shrink,
+  · simpa only [W, V, n, Noncollapsing.FlowMetricBall.dyadic, Noncollapsing.FlowMetricBall.shrink,
       pow_zero, one_mul] using hjbase
   · have hrn : 0 < (B.dyadic j).radius ^ n := pow_pos (B.dyadic j).radius_pos n
     have htwo : 0 < (2 : ℝ) ^ n := pow_pos (by norm_num) n
     have hthree : 0 < (3 : ℝ) ^ n := pow_pos (by norm_num) n
     have hsuc : (B.dyadic (j + 1)).radius ^ n = (B.dyadic j).radius ^ n / (2 : ℝ) ^ n := by
-      rw [FlowMetricBall.dyadic_succ_radius, div_pow]
+      rw [Noncollapsing.FlowMetricBall.dyadic_succ_radius, div_pow]
     have hdrop : (2 : ℝ) ^ n * (V j / (B.dyadic j).radius ^ n) / (3 : ℝ) ^ n <
         V (j + 1) / ((B.dyadic j).radius ^ n / (2 : ℝ) ^ n) := by
       simpa only [W, hsuc, div_pow, div_mul_eq_mul_div] using hjdrop
@@ -887,12 +888,12 @@ theorem exists_scalar_doubling_scale [T2Space (TangentBundle I M)]
       rw [hcancel] at hcross
       simpa only [mul_comm] using hcross
     have hVsuc : V (j + 1) =
-        (riemannianVolumeMeasure I M (S.metric (time : ℝ))
+        (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M (S.metric (time : ℝ))
           (riemannianBallOf (I := I) (S.metric (time : ℝ))
             (B.dyadic j).center ((B.dyadic j).radius / 2))).toReal := by
-      simp only [V, FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
+      simp only [V, Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
         volumeMeasureOn_eq_metric,
-        FlowMetricBall.dyadic_succ_radius, riemannianBallOf]
+        Noncollapsing.FlowMetricBall.dyadic_succ_radius, riemannianBallOf]
       rfl
     rw [hVsuc] at hV
     exact hV.le

@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace CompactSourceFaceProbe
+
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
   {src srcBd : CompactLabelOf K K' → Set E3}
@@ -70,6 +70,6 @@ theorem exists_facet_above_of_source_subset
   refine ⟨k.1, by omega, ?_, k.2.1⟩
   exact hjm ▸ hj.2
 
-end CompactSourceFaceProbe
+
 
 end DifferentialGeometry.Topology.PiecewiseLinear

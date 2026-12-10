@@ -29,7 +29,7 @@ theorem exists_mem_riemannianEDistOf_eq_of_ball_diff_subset (g : SmoothRiemannia
   let : EDist M := ⟨fun x y => riemannianEDistOf g x y⟩
   have hself : ∀ x : M, edist x x = 0 := fun x => riemannianEDistOf_self g x
   have hcont : ∀ x : M, Continuous (fun y : M => edist x y) :=
-    Riemannian.continuous_riemannianEDist g
+    Comparison.Distance.continuous_riemannianEDist g
   obtain ⟨γ, hγ0, hγ1, hγ, hlen⟩ := exists_lt_of_edistOf_lt g hc
   have hmaps : MapsTo γ (Icc 0 1) (riemannianBallOf g x c) :=
     mapsTo_of_riemannianEDistOf_add_pathELength_lt g x _ (ENNReal.ofReal c) subset_rfl γ hγ

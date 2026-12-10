@@ -9,9 +9,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]
@@ -81,7 +81,7 @@ theorem mem_maximalAtlas_of_contMDiffOn
 
 end OpenPartialHomeomorph
 
-namespace PartialDiffeomorph
+
 
 def ofOpenPartialHomeomorphRestr
     {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace Real E₁]
@@ -159,6 +159,6 @@ theorem toOpenPartialHomeomorph_mem_maximalAtlas
     (Φ.contMDiffOn_toFun.congr fun _ _ => rfl)
     (Φ.contMDiffOn_invFun.congr fun _ _ => rfl)
 
-end PartialDiffeomorph
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

@@ -47,9 +47,9 @@ public section
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
 
@@ -60,7 +60,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem laplacian_height_eq_zero_of_initial_cylinder
-    {D : RealTimeInterval} (S : SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ))
     (hS : IsSolutionOn S D) {a₀ a b : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hslab : Icc a₀ b ⊆ D.carrier) (hreg : Ioc a₀ b ⊆ D.regular)
     (hcomplete : RiemannianMetricComplete (S.metric a₀))
@@ -75,8 +75,8 @@ theorem laplacian_height_eq_zero_of_initial_cylinder
     rw [Module.finrank_prod, Module.finrank_self]; omega⟩
   intro t ht x
   let Phi := cylinderAxialDiffeomorph (I := I) (M := M) (2 * x.2) (-1) (by norm_num)
-  have hinit : Diffeomorph.pullbackMetricCross (S.metric a) Phi = S.metric a := by
-    rw [hinitial, Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+  have hinit : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric a) Phi = S.metric a := by
+    rw [hinitial, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact pullback_cylinderMetric_cylinderAxialDiffeomorph g _ _ _
   have hpull := ricci_flow_pullback_eq_on_slab_of_initial_isometry S hS hbuffer hab
     hslab hreg hcomplete hcurv
@@ -93,7 +93,7 @@ theorem laplacian_height_eq_zero_of_initial_cylinder
       ring
 
 theorem normGradSqFun_height_eq_one_of_initial_cylinder
-    {D : RealTimeInterval} (S : SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ))
     (hS : IsSolutionOn S D) {a₀ a b : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hslab : Icc a₀ b ⊆ D.carrier) (hreg : Ioc a₀ b ⊆ D.regular)
     (hcomplete : RiemannianMetricComplete (S.metric a₀))
@@ -113,7 +113,7 @@ theorem normGradSqFun_height_eq_one_of_initial_cylinder
   have hcompleteA : RiemannianMetricComplete (S.metric a) :=
     complete_of_ricBound S hS hslab hreg
       (K := (Module.finrank ℝ (E × ℝ) : ℝ) ^ 2 * Real.sqrt K)
-      (fun t ht x v => ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hcurv t ht x))
+      (fun t ht x v => Family.ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hcurv t ht x))
       hcomplete ⟨hbuffer.le, hab.le⟩
   apply normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative S hS hab.le
     (fun t ht => hreg ⟨hbuffer.trans_le ht.1, ht.2⟩) hcompleteA
@@ -124,7 +124,7 @@ theorem normGradSqFun_height_eq_one_of_initial_cylinder
   rw [hinitial, normGradSqFun_def, gradFun_height_eq_cylinderAxis, cylinderMetric_axis_unit]
 
 theorem covariantDerivative_gradFun_height_eq_zero_of_initial_cylinder
-    {D : RealTimeInterval} (S : SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ))
     (hS : IsSolutionOn S D) {a₀ a b : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hslab : Icc a₀ b ⊆ D.carrier) (hreg : Ioc a₀ b ⊆ D.regular)
     (hcomplete : RiemannianMetricComplete (S.metric a₀))

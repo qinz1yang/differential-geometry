@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.Steine
 open Metric Set MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.GeometricMeasure.Steiner
+namespace DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
 
 def coordinateReflection {n : ℕ} (j : Fin n) (x : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin n) :=
@@ -170,4 +170,4 @@ theorem exists_centrally_symmetric_compact_replacement {n : ℕ}
   exact ⟨K, hK, hdiam, hvol,
     neg_mem_of_coordinate_reflections (fun i => hsym i (Finset.mem_univ i))⟩
 
-end DifferentialGeometry.Analysis.GeometricMeasure.Steiner
+end DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric

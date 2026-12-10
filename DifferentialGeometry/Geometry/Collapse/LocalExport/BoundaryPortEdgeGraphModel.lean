@@ -16,17 +16,16 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -478,7 +477,7 @@ theorem edgeModelGraph_fderiv_norm_lower_bound
     (hi : i ∈ L.edgeB.centres) (sgn c : BlockTag L Z → ℝ) (a x : ℝ) :
     ‖x‖ ≤ ‖fderiv ℝ (edgeModelGraph L Z i sgn c) a x‖ := by
   let j : L.edgeB.finite_centres.toFinset := ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩
-  exact DifferentialGeometry.Geometry.Fibration.blockGraph_norm_le_fderiv_of_own_block
+  exact DifferentialGeometry.Geometry.Collapse.Fibration.blockGraph_norm_le_fderiv_of_own_block
     (κ := BlockTag L Z) (V := fun _ => WithLp 2 (ℝ² × ℝ))
     (φ := edgeModelComponent L Z i sgn c)
     (fun t => (contDiff_edgeModelComponent L Z i sgn c t).differentiable (by simp))

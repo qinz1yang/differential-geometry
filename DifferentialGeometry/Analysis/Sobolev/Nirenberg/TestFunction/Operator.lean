@@ -9,7 +9,7 @@ noncomputable section
 open MeasureTheory Metric Filter Topology Set Function
 open scoped ENNReal NNReal Pointwise BigOperators
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 variable {d : ℕ}
 
@@ -69,4 +69,4 @@ theorem eLpNorm_nirenbergTestFunction_sub_le (k : Fin d) {h : ℝ} (hh : h ≠ 0
   exact eLpNorm_nirenbergTestFunction_le (d := d) k hh hη (hu.sub hv).aestronglyMeasurable
     hM hηM
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

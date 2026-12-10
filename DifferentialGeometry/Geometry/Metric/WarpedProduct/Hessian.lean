@@ -133,7 +133,7 @@ theorem gradFun_height
     (hmetric : ∀ (p : M × ℝ) (v w : TangentSpace (I.prod 𝓘(ℝ)) p),
       G.inner p v w = v.2 * w.2 + c p.2 * h.inner p.1 v.1 w.1)
     (p : M × ℝ) : gradFun G Prod.snd p = cylinderAxis p := by
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq G
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq G
   intro v
   have hg : G.inner p (gradFun G Prod.snd p) v =
       mvfderiv (I.prod 𝓘(ℝ)) Prod.snd p v := inner_gradFun G Prod.snd p v

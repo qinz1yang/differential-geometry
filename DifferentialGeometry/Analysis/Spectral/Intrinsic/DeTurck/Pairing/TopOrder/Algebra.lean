@@ -25,24 +25,22 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 open DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped BigOperators Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Geometry.Metric.Contraction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -56,9 +54,9 @@ set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] in
 theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
     secondMetricCometricDoubleTraceField (I := I) (M := M) g gm s =
-      ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
+      OperatorField.ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
         (cometricDoubleTraceField (I := I) g s)
-        (endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
+        (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)) := by
   classical
   apply SmoothCcTensor.ext
@@ -78,9 +76,9 @@ theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
             (Fin.cons ((smoothOrthoFrame (I := I) gm x c x : TangentSpace I x) : E) mm)) := by
     rw [show ((show Tensor0SSpace (s + 2) I x →L[Real] Tensor0SSpace s I x from
         (secondMetricCometricDoubleTraceField (I := I) (M := M) g gm s).toSection x) Z) =
-        cometricDoubleTraceFib (I := I) gm s x Z from rfl]
+        CometricDoubleTrace.cometricDoubleTraceFib (I := I) gm s x Z from rfl]
     rw [cometricDoubleTraceFib_toModel (I := I) gm s x Z]
-    rw [modelDoubleTrace_apply (E := E) s (cometricLmodel (I := I) gm x)]
+    rw [modelDoubleTrace_apply (E := E) s (CometricDoubleTrace.cometricLmodel (I := I) gm x)]
     rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) gm x
       (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
       (Tensor0SSpace.toModel Z) mm]
@@ -88,9 +86,9 @@ theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
   rw [hLHS]
   have hRHS : Tensor0SSpace.toModel
       ((show Tensor0SSpace (s + 2) I x →L[Real] Tensor0SSpace s I x from
-        (ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
           (cometricDoubleTraceField (I := I) g s)
-          (endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
             (metricComparisonEndomorphismField (I := I) (M := M) g gm))).toSection x) Z) mm =
       ∑ a : Fin (Module.finrank Real E),
         Tensor0SSpace.toModel Z
@@ -98,21 +96,21 @@ theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
               (smoothOrthoFrame (I := I) g x a x))
             (Fin.cons ((smoothOrthoFrame (I := I) g x a x : TangentSpace I x) : E) mm)) := by
     rw [show ((show Tensor0SSpace (s + 2) I x →L[Real] Tensor0SSpace s I x from
-        (ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
           (cometricDoubleTraceField (I := I) g s)
-          (endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
+          (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
             (metricComparisonEndomorphismField (I := I) (M := M) g gm))).toSection x) Z) =
-        cometricDoubleTraceFib (I := I) g s x
-          (slotInsertEndoFib (I := I) (M := M) (s + 2) 0 x
+        CometricDoubleTrace.cometricDoubleTraceFib (I := I) g s x
+          (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 2) 0 x
             (metricComparisonEndomorphismField (I := I) (M := M) g gm x) Z) from by
-      rw [operatorFieldComposition_toSection]
+      rw [OperatorField.operatorFieldComposition_toSection]
       rfl]
     rw [cometricDoubleTraceFib_toModel (I := I) g s x]
-    rw [modelDoubleTrace_apply (E := E) s (cometricLmodel (I := I) g x)]
+    rw [modelDoubleTrace_apply (E := E) s (CometricDoubleTrace.cometricLmodel (I := I) g x)]
     rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g x
       (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
       (Tensor0SSpace.toModel
-        (slotInsertEndoFib (I := I) (M := M) (s + 2) 0 x
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 2) 0 x
           (metricComparisonEndomorphismField (I := I) (M := M) g gm x) Z)) mm]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [slotInsertEndoFib_apply_eval]
@@ -145,15 +143,15 @@ theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
           (smoothOrthoFrame (I := I) gm x c x) from by
       rw [metricComparisonEndomorphism_apply]
       rw [inverseMetricSharpFib_inner (I := I) gm x
-        (g0FlatCLM (I := I) g x (smoothOrthoFrame (I := I) g x a x))
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x (smoothOrthoFrame (I := I) g x a x))
         (smoothOrthoFrame (I := I) gm x c x)]
-      rw [show cotangentToDualLinear (I := I) (x := x)
-          (g0FlatCLM (I := I) g x (smoothOrthoFrame (I := I) g x a x))
+      rw [show DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x)
+          (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x (smoothOrthoFrame (I := I) g x a x))
           (smoothOrthoFrame (I := I) gm x c x) =
-          cotangentToDual (I := I) (x := x)
-            (g0FlatCLM (I := I) g x (smoothOrthoFrame (I := I) g x a x))
+          DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x)
+            (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x (smoothOrthoFrame (I := I) g x a x))
             (smoothOrthoFrame (I := I) gm x c x) from rfl]
-      rw [cotangentToDual_g0FlatCLM]]
+      rw [DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]]
   symm
   calc (∑ a : Fin (Module.finrank Real E),
         Tensor0SSpace.toModel Z
@@ -214,15 +212,15 @@ def pairSlot2 (g : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[Real] E) ∞
       (fun x : M => TangentSpace I x →L[Real] TangentSpace I x))
     (j : Fin 2) (S : SmoothCcTensor g 0 2) : SmoothCcTensor g 0 2 :=
-  domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j)
-    (operatorFieldApply (I := I) (M := M) g 2 2
-      (endoSlotZeroCcTensor (I := I) (M := M) g 1 Λ)
-      (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j) S))
+  Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j)
+    (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
+      (Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.endoSlotZeroCcTensor (I := I) (M := M) g 1 Λ)
+      (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j) S))
 
 def pairProd4 (g : SmoothRiemannianMetric I M)
     (A B : SmoothCcTensor g 0 2) : SmoothCcTensor g 0 4 :=
-  operatorFieldApply (I := I) (M := M) g 2 4
-    (slotExtendIter (I := I) (M := M) g 0 2 2 B) A
+  OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 4
+    (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 2 B) A
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -236,17 +234,17 @@ theorem pairSlot2_eval (g : SmoothRiemannianMetric I M)
       unitModel (I := I) (M := M) g 2 S x
         (Function.update v j (tangentLinearMapToModel (Λ x) (v j))) := by
   classical
-  rw [pairSlot2, domDomCongrSection_unitModel,
+  rw [pairSlot2, Tensor.CovGrad.RicciDeTurck.domDomCongrSection_unitModel,
     ContinuousMultilinearMap.domDomCongr_apply]
-  rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
-    slotInsertEndoCc_toSection, slotInsertEndoFib_apply_eval]
+  rw [unitModel, OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+    Tensor.CovGrad.OperatorField.Calculus.slotInsertEndoCc_toSection, slotInsertEndoFib_apply_eval]
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 2 I x from
-        (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j) S).toSection x)
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j) S).toSection x)
         (unitTensor (I := I) (M := M) x)) =
       unitModel (I := I) (M := M) g 2
-        (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j) S) x from rfl]
-  rw [domDomCongrSection_unitModel,
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j) S) x from rfl]
+  rw [Tensor.CovGrad.RicciDeTurck.domDomCongrSection_unitModel,
     ContinuousMultilinearMap.domDomCongr_apply]
   congr 1
   funext k
@@ -262,7 +260,7 @@ private lemma pair_extend_cons
     Tensor0SSpace.toModel
         ((show Tensor0SSpace (r + 1) I x →L[Real]
             Tensor0SSpace (s + 1) I x from
-          (slotExtend (I := I) (M := M) g r s Φ).toSection x) D)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ).toSection x) D)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v0) vs) =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[Real] Tensor0SSpace s I x from
@@ -270,12 +268,12 @@ private lemma pair_extend_cons
           (tensor0SCurry (I := I) (M := M) (𝕜 := Real) r x D v0)) vs := by
   rw [show ((show Tensor0SSpace (r + 1) I x →L[Real]
       Tensor0SSpace (s + 1) I x from
-      (slotExtend (I := I) (M := M) g r s Φ).toSection x) D) =
-      slotExtendPointwise (I := I) (M := M) r s x
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ).toSection x) D) =
+      OperatorField.Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x
         (show Tensor0SSpace r I x →L[Real] Tensor0SSpace s I x from
           Φ.toSection x) D from rfl]
   simpa only [ContinuousLinearEquiv.symm_apply_apply] using
-    slotExtendFib_apply_eval (I := I) (M := M) r s x
+    OperatorField.Basic.Spectral.slotExtendFib_apply_eval (I := I) (M := M) r s x
       (show Tensor0SSpace r I x →L[Real] Tensor0SSpace s I x from
         Φ.toSection x) D
       (tangentSpaceModelContinuousLinearEquiv (I := I) x v0) vs
@@ -288,7 +286,7 @@ private lemma pair_extend2_eval (g : SmoothRiemannianMetric I M)
     (u : Fin 4 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[Real] Tensor0SSpace 4 I x from
-          (slotExtendIter (I := I) (M := M) g 0 2 2 B).toSection x) D)
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 2 B).toSection x) D)
         (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (u k)) =
       Tensor0SSpace.toModel D
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x (u 0),
@@ -306,23 +304,23 @@ private lemma pair_extend2_eval (g : SmoothRiemannianMetric I M)
     fin_cases k <;> rfl
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[Real] Tensor0SSpace 4 I x from
-        (slotExtendIter (I := I) (M := M) g 0 2 2 B).toSection x) D)
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 2 B).toSection x) D)
         (fun k : Fin 4 =>
           tangentSpaceModelContinuousLinearEquiv (I := I) x (u k)) =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[Real] Tensor0SSpace 4 I x from
-          (slotExtend (I := I) (M := M) g 1 3
-            (slotExtendIter (I := I) (M := M) g 0 2 1 B)).toSection x) D)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 3
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 1 B)).toSection x) D)
         (fun k : Fin 4 =>
           tangentSpaceModelContinuousLinearEquiv (I := I) x (u k)) from rfl]
   rw [hu]
   rw [pair_extend_cons (I := I) (M := M) g 1 3
-    (slotExtendIter (I := I) (M := M) g 0 2 1 B) x D (u 0)]
+    (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 1 B) x D (u 0)]
   rw [show ((show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 3 I x from
-      (slotExtendIter (I := I) (M := M) g 0 2 1 B).toSection x)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g 0 2 1 B).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := Real) 1 x D (u 0))) =
       ((show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 3 I x from
-        (slotExtend (I := I) (M := M) g 0 2 B).toSection x)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 2 B).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := Real) 1 x D (u 0))) from rfl]
   rw [pair_extend_cons (I := I) (M := M) g 0 2 B x
     (tensor0SCurry (I := I) (M := M) (𝕜 := Real) 1 x D (u 0)) (u 1)]
@@ -335,12 +333,12 @@ private lemma pair_extend2_eval (g : SmoothRiemannianMetric I M)
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x (u 0),
           tangentSpaceModelContinuousLinearEquiv (I := I) x (u 1)] := by
     rw [ht_def]
-    have hfirst := TensorMultilinear.tensor0S_curry_toModel_apply
+    have hfirst := Multilinear.Bundle.tensor0S_curry_toModel_apply
       (I := I) (M := M)
       (T := tensor0SCurry (I := I) (M := M) (𝕜 := Real) 1 x D (u 0))
       (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) x (u 1))
       (vs := fun i : Fin 0 => i.elim0)
-    have hsecond := TensorMultilinear.tensor0S_curry_toModel_apply
+    have hsecond := Multilinear.Bundle.tensor0S_curry_toModel_apply
       (I := I) (M := M) (T := D)
       (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) x (u 0))
       (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 1))
@@ -363,7 +361,7 @@ theorem pairProd4_eval (g : SmoothRiemannianMetric I M)
         (pairProd4 (I := I) (M := M) g A B) x v =
       unitModel (I := I) (M := M) g 2 A x ![v 0, v 1] *
         unitModel (I := I) (M := M) g 2 B x ![v 2, v 3] := by
-  rw [unitModel, pairProd4, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply]
+  rw [unitModel, pairProd4, OperatorField.Defs.Spectral.operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply]
   have hpair := pair_extend2_eval (I := I) (M := M) g B x
     ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 2 I x from
       A.toSection x) (unitTensor (I := I) (M := M) x))

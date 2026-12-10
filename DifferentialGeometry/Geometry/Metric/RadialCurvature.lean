@@ -12,7 +12,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open Bundle Manifold Set
 open scoped Manifold InnerProductSpace Topology ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
@@ -343,11 +343,10 @@ theorem metricRm04StdAt_radialBilinearField_nonneg
     · simpa only [real_inner_self_eq_norm_sq, ← pow_two, sub_nonneg] using
         real_inner_mul_inner_self_le
           (u - (⟪x, u⟫_ℝ / ‖x‖ ^ 2) • x) (v - (⟪x, v⟫_ℝ / ‖x‖ ^ 2) • x)
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 

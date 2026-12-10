@@ -8,25 +8,20 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continui
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -49,7 +44,7 @@ theorem tensorH1Inner_symm (g : SmoothRiemannianMetric I M) (r s : ℕ)
       tensorH1Inner (I := I) (M := M) g r s T S := by
   unfold tensorH1Inner
   congr 1
-  · exact tensorL2Inner_symm (I := I) (M := M) g r s S.toFun T.toFun
+  · exact Integration.L2.Pairing.tensorL2Inner_symm (I := I) (M := M) g r s S.toFun T.toFun
   · refine MeasureTheory.integral_congr_ae ?_
     refine Filter.Eventually.of_forall ?_
     intro x
@@ -63,7 +58,7 @@ theorem tensorH1Inner_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ)
     0 ≤ tensorH1Inner (I := I) (M := M) g r s S S := by
   unfold tensorH1Inner
   refine add_nonneg ?_ ?_
-  · exact tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun
+  · exact Integration.L2.Pairing.tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun
   · refine MeasureTheory.integral_nonneg ?_
     intro x
     exact tensorCovDerivPointwiseInner_nonneg (I := I) (M := M) g r s S x
@@ -77,11 +72,11 @@ theorem tensorH1Inner_add_left (g : SmoothRiemannianMetric I M) (r s : ℕ)
         tensorH1Inner (I := I) (M := M) g r s S₂ T := by
   unfold tensorH1Inner
   have hL2 :
-      tensorL2Inner (I := I) (M := M) g r s (S₁ + S₂).toFun T.toFun =
-        tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun +
-          tensorL2Inner (I := I) (M := M) g r s S₂.toFun T.toFun := by
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s (S₁ + S₂).toFun T.toFun =
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun +
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S₂.toFun T.toFun := by
     rw [SmoothCcTensor.toFun_add]
-    exact tensorL2Inner_add_left (I := I) (M := M) g r s S₁.toFun S₂.toFun T.toFun
+    exact Integration.L2.Pairing.tensorL2Inner_add_left (I := I) (M := M) g r s S₁.toFun S₂.toFun T.toFun
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S₁ T)
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S₂ T)
   have hGrad : (fun x : M => tensorCovDerivPointwiseInner
@@ -107,10 +102,10 @@ theorem tensorH1Inner_smul_left (g : SmoothRiemannianMetric I M) (r s : ℕ)
       c * tensorH1Inner (I := I) (M := M) g r s S T := by
   unfold tensorH1Inner
   have hL2 :
-      tensorL2Inner (I := I) (M := M) g r s (c • S).toFun T.toFun =
-        c * tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun := by
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s (c • S).toFun T.toFun =
+        c * Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun := by
     rw [SmoothCcTensor.toFun_smul]
-    exact tensorL2Inner_smul_left (I := I) (M := M) g r s c S.toFun T.toFun
+    exact Integration.L2.Pairing.tensorL2Inner_smul_left (I := I) (M := M) g r s c S.toFun T.toFun
   have hGrad : (fun x : M => tensorCovDerivPointwiseInner
         (I := I) (M := M) g r s (c • S) T x) =
       (fun x : M => c * tensorCovDerivPointwiseInner
@@ -275,9 +270,9 @@ theorem SmoothCcTensorH1.norm_def
     ‖S‖ = Real.sqrt (tensorH1Inner
         (I := I) (M := M) g r s S.toCcTensor S.toCcTensor) := rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 end

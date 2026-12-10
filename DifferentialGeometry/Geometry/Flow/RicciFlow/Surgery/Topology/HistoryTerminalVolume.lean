@@ -15,15 +15,15 @@ public section
 noncomputable section
 
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (rmNormSq_incomingFootprint_slab rmNormSq_incomingFootprint_last rmNormSq_incomingFootprint_slab_before)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (rmNormSq_incomingFootprint_slab rmNormSq_incomingFootprint_last rmNormSq_incomingFootprint_slab_before)
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 theorem RetainedCoreHistory.incomingFootprint_volume_ball_ge_of_tested_history_and_curvature_bound
@@ -33,7 +33,7 @@ theorem RetainedCoreHistory.incomingFootprint_volume_ball_ge_of_tested_history_a
     (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
     (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+    (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
         (Fin.le_last first) G K))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc),
@@ -63,11 +63,11 @@ theorem RetainedCoreHistory.incomingFootprint_volume_ball_ge_of_tested_history_a
       ∀ (q : (A.toHistory.stageAt time).Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ σ →
         A.toHistory.isParabolicallyRmControlledBall time q ρ →
           ENNReal.ofReal κ * ENNReal.ofReal ρ ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stageAt time).Carrier
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ)) :
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
       (Fin.le_last first) G K) (gflow s)
         (riemannianBallOf (gflow s) p r) := by
   have hterminal : gflow s = localPullMetric L.metric
@@ -113,7 +113,7 @@ theorem RetainedCoreHistory.normalized_incomingFootprint_volume_ball_ge_of_teste
     (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
     (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+    (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
         (Fin.le_last first) G K))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc),
@@ -145,11 +145,11 @@ theorem RetainedCoreHistory.normalized_incomingFootprint_volume_ball_ge_of_teste
       ∀ (q : (A.toHistory.stageAt time).Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ σ →
         A.toHistory.isParabolicallyRmControlledBall time q ρ →
           ENNReal.ofReal κ * ENNReal.ofReal ρ ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stageAt time).Carrier
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ)) :
     ENNReal.ofReal (κ * a ^ 3) ≤
-      riemannianVolumeMeasure ThreeModel (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
       (Fin.le_last first) G K) (scaleMetric Q hQ (gflow s))
         (riemannianBallOf (scaleMetric Q hQ (gflow s)) p a) := by
   have hroot : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
@@ -187,8 +187,8 @@ theorem RetainedCoreHistory.normalized_incomingFootprint_volume_ball_ge_of_teste
     ((div_lt_div_iff_of_pos_right hroot).mpr haR) haσ hphysical hroom' hbound' htested
   have hscaled := (Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff
     (gflow s) Q hQ p (a / Real.sqrt Q) (ENNReal.ofReal κ)).mpr
-      (by simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]] using hv)
-  rw [hscale, show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]] at hscaled
+      (by simpa only [show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]] using hv)
+  rw [hscale, show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]] at hscaled
   simpa only [ENNReal.ofReal_mul' (pow_nonneg ha.le 3), ENNReal.ofReal_pow ha.le] using hscaled
 
 theorem RetainedCoreHistory.exists_uniform_normalized_incomingFootprint_volume_radius
@@ -199,7 +199,7 @@ theorem RetainedCoreHistory.exists_uniform_normalized_incomingFootprint_volume_r
     (L : G.TerminalLimitMetric)
     (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
     , H.horizon < s → ∀ (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+    (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
         (Fin.le_last first) G K))
     , (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc),
@@ -229,12 +229,12 @@ theorem RetainedCoreHistory.exists_uniform_normalized_incomingFootprint_volume_r
       ∀ (q : (A.toHistory.stageAt time).Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ σ →
         A.toHistory.isParabolicallyRmControlledBall time q ρ →
           ENNReal.ofReal κ * ENNReal.ofReal ρ ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (A.toHistory.stageAt time).Carrier
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ)) →
     ∀ x ∈ riemannianClosedBallOf (scaleMetric Q (zero_lt_one.trans_le hQ) (gflow s)) p (R / 4),
       ENNReal.ofReal (κ * a ^ 3) ≤
-        riemannianVolumeMeasure ThreeModel (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
       (Fin.le_last first) G K) (scaleMetric Q (zero_lt_one.trans_le hQ) (gflow s))
           (riemannianBallOf (scaleMetric Q (zero_lt_one.trans_le hQ) (gflow s)) x a) := by
   let a₀ := min (R / 8) (min (Real.sqrt θ / 2) (min (1 / (C + 1)) σ))

@@ -5,12 +5,12 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicD
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Geodesic
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime

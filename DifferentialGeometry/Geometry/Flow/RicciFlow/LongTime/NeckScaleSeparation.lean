@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOute
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
@@ -14,30 +13,28 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (epsW)
 open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime)
 
 namespace GeometricCutoffRecord
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {pp : Surgery.Topology.CutoffParameters}
 
-theorem neck_scale_pos (Rc : GeometricCutoffRecord H i pp)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.neck_scale_pos (Rc : Surgery.Topology.GeometricCutoffRecord H i pp)
     (j : (H.event i).transition.trace.tubes.Index) : 0 < (Rc.neck j).scale := by
   rw [Rc.scale_eq]
   exact inv_pos.mpr (pow_pos (Rc.nominal_pos _) 2)
 
-theorem static_scale_le_tube (Rc : GeometricCutoffRecord H i pp)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.static_scale_le_tube (Rc : Surgery.Topology.GeometricCutoffRecord H i pp)
     (hrec : pp.recenterConstant * pp.delta (H.time i.succ) ≤ 1 / 2)
     (b : (H.event i).RetainedBoundaryIndex) :
     (Rc.static b).neck.scale ≤ 3 / 2 * (Rc.neck b.1.1).scale := by
@@ -50,7 +47,7 @@ theorem static_scale_le_tube (Rc : GeometricCutoffRecord H i pp)
   rw [div_le_iff₀ hpos] at h3
   exact h3
 
-theorem tube_scaleSep_of_static (Rc : GeometricCutoffRecord H i pp) {QA R : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.tube_scaleSep_of_static (Rc : Surgery.Topology.GeometricCutoffRecord H i pp) {QA R : ℝ}
     (hrec : pp.recenterConstant * pp.delta (H.time i.succ) ≤ 1 / 2)
     (hsmall : 4323 * pp.delta (H.time i.succ) ≤ 1 / 2)
     (hsep : ∀ b, 3 * QA * R < (Rc.static b).neck.scale) :
@@ -85,10 +82,10 @@ theorem small_of_le_eta {C Qb d : ℝ} (hC : 0 ≤ C) (hQb : 0 ≤ Qb) (hd0 : 0 
   have hqd : 0 ≤ Qb * d := mul_nonneg hQb hd0
   constructor <;> nlinarith
 
-theorem hscaleSep_of_hsepX {Hs : ℕ → ObservedHistory.{u}} {pX : ℕ → CutoffParameters}
+theorem hscaleSep_of_hsepX {Hs : ℕ → EventData.ObservedHistory.{u}} {pX : ℕ → Surgery.Topology.CutoffParameters}
     {T₀X a R : ℕ → ℝ}
     (recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀X n ≤ (Hs n).time e.succ →
-      GeometricCutoffRecord (Hs n) e (pX n))
+      Surgery.Topology.GeometricCutoffRecord (Hs n) e (pX n))
     (hsepX : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ (e : Fin (Hs n).eventCount)
       (he : T₀X n ≤ (Hs n).time e.succ) b, a n < (Hs n).time e.succ →
         M * R n < ((recordsX n e he).static b).neck.scale)
@@ -99,8 +96,8 @@ theorem hscaleSep_of_hsepX {Hs : ℕ → ObservedHistory.{u}} {pX : ℕ → Cuto
     (i : ∀ n, Fin (Hs n).eventCount)
     (hT₀ : ∀ᶠ n in atTop, T₀X n ≤ (Hs n).time (i n).succ)
     (hwin : ∀ᶠ n in atTop, a n < (Hs n).time (i n).succ) :
-    ∀ QA : ℝ, ∀ᶠ n in atTop, ∃ (pp : CutoffParameters)
-      (Rc : GeometricCutoffRecord (Hs n) (i n) pp),
+    ∀ QA : ℝ, ∀ᶠ n in atTop, ∃ (pp : Surgery.Topology.CutoffParameters)
+      (Rc : Surgery.Topology.GeometricCutoffRecord (Hs n) (i n) pp),
       (∀ j, Rc.delta j ≤ 1 / 2) ∧ ∀ j, QA * R n < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale := by
   intro QA
   filter_upwards [hsepX (3 * QA), hδ (8646 ^ 2 / 8) (by positivity), hT₀, hwin] with n hs hd hT hw
@@ -111,10 +108,10 @@ theorem hscaleSep_of_hsepX {Hs : ℕ → ObservedHistory.{u}} {pX : ℕ → Cuto
   exact (recordsX n (i n) hT).tube_scaleSep_of_static hdn.1 (small_of_sq_le hd0 hdn.2)
     (fun b => hs (i n) hT b hw)
 
-theorem hscaleSep_ev_of_paramCompat_witness {Hs : ℕ → ObservedHistory.{u}}
-    {p q : ℕ → CutoffParameters} {θ : ℝ} (hθ : 0 ≤ θ) {T₀X a Tn R : ℕ → ℝ}
+theorem hscaleSep_ev_of_paramCompat_witness {Hs : ℕ → EventData.ObservedHistory.{u}}
+    {p q : ℕ → Surgery.Topology.CutoffParameters} {θ : ℝ} (hθ : 0 ≤ θ) {T₀X a Tn R : ℕ → ℝ}
     (recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀X n ≤ (Hs n).time e.succ →
-      GeometricCutoffRecord (Hs n) e (p n))
+      Surgery.Topology.GeometricCutoffRecord (Hs n) e (p n))
     (hpq : ∀ n, (p n).delta = (q n).delta ∧ (p n).neckRadius = (q n).neckRadius)
     (hpc : ∀ n, SurgeryParamCompat (q n) θ) (hTn0 : ∀ n, 0 ≤ Tn n)
     (hwin : ∀ n, Tn n ≤ θ * a n) (hTn : ∀ n, R n ≤ ((p n).neckRadius (Tn n) ^ 2)⁻¹)
@@ -125,13 +122,13 @@ theorem hscaleSep_ev_of_paramCompat_witness {Hs : ℕ → ObservedHistory.{u}}
     (hRlim : Tendsto R atTop atTop) (i : ∀ n, Fin (Hs n).eventCount)
     (hT₀ : ∀ᶠ n in atTop, T₀X n ≤ (Hs n).time (i n).succ)
     (hwinI : ∀ᶠ n in atTop, a n < (Hs n).time (i n).succ) :
-    ∀ QA : ℝ, 0 < QA → ∀ᶠ n in atTop, ∃ (pp : CutoffParameters)
-      (Rc : GeometricCutoffRecord (Hs n) (i n) pp),
+    ∀ QA : ℝ, 0 < QA → ∀ᶠ n in atTop, ∃ (pp : Surgery.Topology.CutoffParameters)
+      (Rc : Surgery.Topology.GeometricCutoffRecord (Hs n) (i n) pp),
       (∀ j, Rc.delta j ≤ 1 / 2) ∧ ∀ j, QA * R n < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale :=
   fun QA _ => hscaleSep_of_hsepX recordsX
     (hsepX_of_paramCompat_witness hθ recordsX hpq hpc hTn0 hwin hTn hδ hRlim) hδ i hT₀ hwinI QA
 
-theorem tnRow_of_sigmaCeil {q : CutoffParameters} {θ : ℝ} (hpc : SurgeryParamCompat q θ)
+theorem tnRow_of_sigmaCeil {q : Surgery.Topology.CutoffParameters} {θ : ℝ} (hpc : SurgeryParamCompat q θ)
     {σ Tn R : ℝ} (hσ0 : 0 ≤ σ) (hsT : σ ≤ Tn) (hceil : R ≤ (q.neckRadius σ ^ 2)⁻¹) :
     R ≤ (q.neckRadius Tn ^ 2)⁻¹ := by
   have hT0 : 0 ≤ Tn := hσ0.trans hsT
@@ -139,21 +136,21 @@ theorem tnRow_of_sigmaCeil {q : CutoffParameters} {θ : ℝ} (hpc : SurgeryParam
   have hpos := q.neckRadius_pos Tn hT0
   exact hceil.trans (inv_anti₀ (pow_pos hpos 2) (pow_le_pow_left₀ hpos.le hle 2))
 
-theorem hscaleSep_body_of_paramCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : CutoffParameters}
+theorem hscaleSep_body_of_paramCompat {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {q : Surgery.Topology.CutoffParameters}
     (hS14 : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q)
     (hδq : Tendsto q.delta atTop (𝓝 0))
     (hpc : SurgeryParamCompat q 2)
     (hTn :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -182,14 +179,14 @@ theorem hscaleSep_body_of_paramCompat {P : OrientedThreeStage.{u}} {g : P.Metric
         ∀ k, R k ≤ (((q.rescale (c k) (hc k)).neckRadius (Tn k)) ^ 2)⁻¹) :
       ∀ QA : ℝ, 0 < QA →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
-        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+        let Kh : ℕ → EventData.ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
         ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
           (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
         ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -215,7 +212,7 @@ theorem hscaleSep_body_of_paramCompat {P : OrientedThreeStage.{u}} {g : P.Metric
           Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
           Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
-        ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
+        ∀ᶠ k in atTop, ∃ (pp : Surgery.Topology.CutoffParameters) (Rc : Surgery.Topology.GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ j, Rc.delta j ≤ 1 / 2) ∧
           ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale := by
   intro QA hQA ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos
@@ -235,7 +232,7 @@ theorem hscaleSep_body_of_paramCompat {P : OrientedThreeStage.{u}} {g : P.Metric
         q.neckRadius (c k * t) / Real.sqrt (c k)
       rw [hpn]
   have hwinK : ∀ k, (Tn k : ℝ) ≤ 2 * (aSeed k : ℝ) := fun k =>
-    window_le_two_mul (hclock k) (h1 k) le_rfl
+    DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat.window_le_two_mul (hclock k) (h1 k) le_rfl
   have hca : ∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ c k * (aSeed k : ℝ) := fun k => by
     have hm2 := mul_le_mul_of_nonneg_left (hwinK k) (hc k).le
     have hTck := hTc k
@@ -288,7 +285,7 @@ theorem hscaleSep_body_of_paramCompat {P : OrientedThreeStage.{u}} {g : P.Metric
     (q := fun k => q.rescale (c k) (hc k)) (θ := 2) (by norm_num)
     (T₀X := fun k => max 1 (T / c k)) (a := fun k => (aSeed k : ℝ)) (Tn := fun k => (Tn k : ℝ))
     (fun k e he => (F.tower.history (ind k)).recordsKRescale (hc k) (records (ind k)) e he)
-    hpq (fun k => paramCompat_rescale hpc (c k) (hc k)) (fun k => (Tn k).2.1) hwinK hTnK'
+    hpq (fun k => DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat.paramCompat_rescale hpc (c k) (hc k)) (fun k => (Tn k).2.1) hwinK hTnK'
     hδK hRlim i hT₀ hwinI QA hQA
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

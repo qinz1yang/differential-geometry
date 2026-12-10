@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.Lichnerowicz
+namespace DifferentialGeometry.Geometry.Operator
 
 variable {Idx : Type*} [Fintype Idx]
 
@@ -68,4 +68,4 @@ theorem lichnerowiczLaplacian_eq_evolution_of_actions
   simp only [lichnerowiczLaplacian, evolutionComponent, hleft, hright]
   ring
 
-end DifferentialGeometry.Geometry.Lichnerowicz
+end DifferentialGeometry.Geometry.Operator

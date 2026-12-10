@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_uniform_large_cloud_nearest_normal_projectors
@@ -66,7 +66,7 @@ theorem exists_uniform_large_cloud_nearest_normal_projectors
                      (fun y => pAmbient y - ((x : H) + (P x).starProjection (y - x))) z‖ ≤
                        C j * δ * r x * ((r x)⁻¹) ^ j) ∧
                 (∀ x : S, ∀ z : V x,
-                  ‖actualZeroSetNormalProjector k Z
+                  ‖DifferentialGeometry.Geometry.Normal.actualZeroSetNormalProjector k Z
                     (p ⟨(z : H), mem_iUnion.mpr ⟨x, z.property⟩⟩) -
                     (P x)ᗮ.starProjection‖ ≤ 3 * ε)) ∧
           (let N : Set H := ⋃ x ∈ S, ball x (r x);
@@ -121,8 +121,8 @@ theorem exists_uniform_large_cloud_nearest_normal_projectors
     ⟨hproper, cs, hcs, hemb, p, hp, hnearest, hbounds, hjets, ?_⟩,
     hproperCore, hprox, hcoverage, g, hg⟩
   intro x z
-  exact norm_actualZeroSetNormalProjector_sub_le Ω p hemb hp (P x)
+  exact DifferentialGeometry.Geometry.Normal.norm_actualZeroSetNormalProjector_sub_le Ω p hemb hp (P x)
     (hdim x x.property) ε hε.le (by linarith)
     ⟨(z : H), mem_iUnion.mpr ⟨x, z.property⟩⟩ (hbounds x z).2
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

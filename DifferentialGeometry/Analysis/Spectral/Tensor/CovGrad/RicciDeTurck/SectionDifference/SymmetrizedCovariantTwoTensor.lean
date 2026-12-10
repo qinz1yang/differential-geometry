@@ -47,29 +47,20 @@ import all Mathlib.Topology.VectorBundle.Constructions
 
 public section
 
-open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev
-    DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
 section NormedSpaceModel
 
@@ -90,12 +81,12 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma unitModel_eq_ccTensorBilin (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (b : M) (u w : TangentSpace I b) :
-    unitModel (I := I) (M := M) g₀ 2 S b ![u, w] = smoothCcTensorBilinForm (I := I) g₀ S b u w := by
+    UnitModel.unitModel (I := I) (M := M) g₀ 2 S b ![u, w] = smoothCcTensorBilinForm (I := I) g₀ S b u w := by
   rw [ccTensorBilin_apply (I := I) g₀ S b u w, ccTensorModel]
-  rw [show ccTensorMultilinear (I := I) g₀ S b =
+  rw [show Mixed.ccTensorMultilinear (I := I) g₀ S b =
       (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from S.toSection b)
-        (unitZeroSec (I := I) (M := M) b) from rfl]
-  rw [unitModel]
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b) from rfl]
+  rw [UnitModel.unitModel]
   refine congrArg _ ?_
   funext k
   fin_cases k <;> rfl
@@ -125,7 +116,7 @@ lemma ccTensorBilin_add (g₀ : SmoothRiemannianMetric I M)
   rw [← unitModel_eq_ccTensorBilin (I := I) (M := M) g₀ (S + T) b u w,
       ← unitModel_eq_ccTensorBilin (I := I) (M := M) g₀ S b u w,
       ← unitModel_eq_ccTensorBilin (I := I) (M := M) g₀ T b u w]
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add
+  rw [DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add
     (I := I) (M := M) g₀ 2 S T b, add_apply]
 
 omit [BoundarylessManifold I M] in
@@ -143,10 +134,10 @@ omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem smoothCcTensorBilinForm_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (b : M) (u w : TangentSpace I b) :
     smoothCcTensorBilinForm (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T) b u w =
-      ccTensorBilinSymm (I := I) g₀ T b u w := by
+      TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T b u w := by
   rw [ccTensor02Symm, ccTensorBilin_smul, ccTensorBilin_add,
     ccTensorBilin_domDomCongrSection_swap (I := I) (M := M) g₀ T b u w,
-    ccTensorBilinSymm_apply]
+    TensorHilbertSobolev.ccTensorBilinSymm_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -161,8 +152,8 @@ theorem ccTensor02Symm_eq_self (g₀ : SmoothRiemannianMetric I M)
     refine ContinuousMultilinearMap.ext (fun v => ?_)
     rw [ContinuousMultilinearMap.domDomCongr_apply]
     have hv : ∀ u w : TangentSpace I x,
-        unitModel (I := I) (M := M) g₀ 2 S x ![u, w] =
-          unitModel (I := I) (M := M) g₀ 2 S x ![w, u] := by
+        UnitModel.unitModel (I := I) (M := M) g₀ 2 S x ![u, w] =
+          UnitModel.unitModel (I := I) (M := M) g₀ 2 S x ![w, u] := by
       intro u w
       rw [unitModel_eq_ccTensorBilin (I := I) (M := M) g₀ S x u w,
         unitModel_eq_ccTensorBilin (I := I) (M := M) g₀ S x w u]
@@ -184,7 +175,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem smoothCcTensorBilinForm_ccTensor02Symm_eq_metric_sub (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (hg₁ : ∀ (b : M) (u w : TangentSpace I b),
-      g₁.inner b u w = g₀.inner b u w + ccTensorBilinSymm (I := I) g₀ T b u w)
+      g₁.inner b u w = g₀.inner b u w + TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T b u w)
     (b : M) (u w : TangentSpace I b) :
     smoothCcTensorBilinForm (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T) b u w =
       g₁.inner b u w - g₀.inner b u w := by
@@ -195,14 +186,14 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma unitModel_domDomCongrSection_swap_add (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2) (x : M) :
-    unitModel (I := I) (M := M) g₀ 2
+    UnitModel.unitModel (I := I) (M := M) g₀ 2
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) (T + T')) x =
-      unitModel (I := I) (M := M) g₀ 2
+      UnitModel.unitModel (I := I) (M := M) g₀ 2
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T) x +
-        unitModel (I := I) (M := M) g₀ 2
+        UnitModel.unitModel (I := I) (M := M) g₀ 2
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T') x := by
   rw [domDomCongrSection_unitModel, domDomCongrSection_unitModel, domDomCongrSection_unitModel,
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add]
+    DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add]
   apply ContinuousMultilinearMap.ext
   intro m
   rw [ContinuousMultilinearMap.domDomCongr_apply, add_apply,
@@ -213,14 +204,14 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma unitModel_domDomCongrSection_swap_smul (g₀ : SmoothRiemannianMetric I M)
     (c : ℝ) (T : SmoothCcTensor g₀ 0 2) (x : M) :
-    unitModel (I := I) (M := M) g₀ 2
+    UnitModel.unitModel (I := I) (M := M) g₀ 2
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) (c • T)) x =
-      c • unitModel (I := I) (M := M) g₀ 2
+      c • UnitModel.unitModel (I := I) (M := M) g₀ 2
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T) x := by
   rw [domDomCongrSection_unitModel, domDomCongrSection_unitModel]
-  have hsmul : unitModel (I := I) (M := M) g₀ 2 (c • T) x =
-      c • unitModel (I := I) (M := M) g₀ 2 T x := by
-    simp only [unitModel]
+  have hsmul : UnitModel.unitModel (I := I) (M := M) g₀ 2 (c • T) x =
+      c • UnitModel.unitModel (I := I) (M := M) g₀ 2 T x := by
+    simp only [UnitModel.unitModel]
     rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
       smul_apply, Tensor0SSpace.toModel_smul]
   rw [hsmul]
@@ -236,7 +227,7 @@ theorem ccTensor02Symm_add (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcT
       ccTensor02Symm (I := I) (M := M) g₀ T + ccTensor02Symm (I := I) (M := M) g₀ T' := by
   apply smoothCcTensor_ext_of_unitModel
   intro x
-  simp only [ccTensor02Symm, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_smul, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, unitModel_domDomCongrSection_swap_add]
+  simp only [ccTensor02Symm, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_smul, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add, unitModel_domDomCongrSection_swap_add]
   module
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -245,7 +236,7 @@ theorem ccTensor02Symm_smul (g₀ : SmoothRiemannianMetric I M) (c : ℝ) (T : S
     ccTensor02Symm (I := I) (M := M) g₀ (c • T) = c • ccTensor02Symm (I := I) (M := M) g₀ T := by
   apply smoothCcTensor_ext_of_unitModel
   intro x
-  simp only [ccTensor02Symm, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_smul, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, unitModel_domDomCongrSection_swap_smul]
+  simp only [ccTensor02Symm, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_smul, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add, unitModel_domDomCongrSection_swap_smul]
   module
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -268,13 +259,13 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 theorem ccTensor_ext_bilin (g : SmoothRiemannianMetric I M)
     {S S' : SmoothCcTensor g 0 2}
     (h : ∀ (x : M) (u w : TangentSpace I x),
-      ccTensorBilin (I := I) g S x u w = ccTensorBilin (I := I) g S' x u w) :
+      TensorHilbertSobolev.ccTensorBilin (I := I) g S x u w = TensorHilbertSobolev.ccTensorBilin (I := I) g S' x u w) :
     S = S' := by
   refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g (fun x => ?_)
   refine ContinuousMultilinearMap.ext (fun v => ?_)
   have key : ∀ W : SmoothCcTensor g 0 2,
-      unitModel (I := I) (M := M) g 2 W x v =
-        ccTensorBilin (I := I) g W x (v 0) (v 1) := by
+      UnitModel.unitModel (I := I) (M := M) g 2 W x v =
+        TensorHilbertSobolev.ccTensorBilin (I := I) g W x (v 0) (v 1) := by
     intro W
     rw [← unitModel_eq_ccTensorBilin (I := I) (M := M) g W x (v 0) (v 1)]
     congr 1
@@ -286,9 +277,9 @@ theorem ccTensor_ext_bilin (g : SmoothRiemannianMetric I M)
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem bilin_ddc_swap (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (b : M) (u w : TangentSpace I b) :
-    ccTensorBilin (I := I) g
+    TensorHilbertSobolev.ccTensorBilin (I := I) g
         (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) b u w =
-      ccTensorBilin (I := I) g T b w u := by
+      TensorHilbertSobolev.ccTensorBilin (I := I) g T b w u := by
   rw [← unitModel_eq_ccTensorBilin (I := I) (M := M) g
       (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) b u w,
     ← unitModel_eq_ccTensorBilin (I := I) (M := M) g T b w u,
@@ -309,8 +300,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma ccTensorBilin_sub (g : SmoothRiemannianMetric I M)
     (S T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
-    ccTensorBilin (I := I) g (S - T) x v w =
-      ccTensorBilin (I := I) g S x v w - ccTensorBilin (I := I) g T x v w := by
+    TensorHilbertSobolev.ccTensorBilin (I := I) g (S - T) x v w =
+      TensorHilbertSobolev.ccTensorBilin (I := I) g S x v w - TensorHilbertSobolev.ccTensorBilin (I := I) g T x v w := by
   change smoothCcTensorBilinForm (I := I) g (S - T) x v w =
     smoothCcTensorBilinForm (I := I) g S x v w -
       smoothCcTensorBilinForm (I := I) g T x v w
@@ -346,7 +337,7 @@ theorem swap_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTen
   refine ccTensor_ext_bilin (I := I) (M := M) g₀ (fun x u w => ?_)
   rw [bilin_ddc_swap (I := I) (M := M) g₀]
   simp only [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀]
-  exact ccTensorBilinSymm_symm (I := I) g₀ T x w u
+  exact TensorHilbertSobolev.ccTensorBilinSymm_symm (I := I) g₀ T x w u
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem ccTensor02Symm_idem (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) :
@@ -365,23 +356,23 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 theorem bilin_symm_of_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M)
     {X : SmoothCcTensor g₀ 0 2} (h : ccTensor02Symm (I := I) (M := M) g₀ X = X)
     (x : M) (v w : TangentSpace I x) :
-    ccTensorBilin (I := I) g₀ X x v w = ccTensorBilin (I := I) g₀ X x w v := by
+    TensorHilbertSobolev.ccTensorBilin (I := I) g₀ X x v w = TensorHilbertSobolev.ccTensorBilin (I := I) g₀ X x w v := by
   conv_lhs => rw [← h]
   conv_rhs => rw [← h]
   rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ X x v w,
     smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ X x w v,
-    ccTensorBilinSymm_symm (I := I) g₀ X x v w]
+    TensorHilbertSobolev.ccTensorBilinSymm_symm (I := I) g₀ X x v w]
 
 end NormedSpaceModel
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-export DifferentialGeometry.Analysis.Parabolic.TensorSpectral (ccTensor02Symm_eq_self)
+export DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (ccTensor02Symm_eq_self)
 
 end DifferentialGeometry.Analysis.Spectral
 

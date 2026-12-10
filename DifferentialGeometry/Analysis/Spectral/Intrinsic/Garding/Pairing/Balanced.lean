@@ -26,13 +26,12 @@ import all Mathlib.Topology.Algebra.Ring.Real
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace NNReal
 
@@ -40,9 +39,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -53,20 +52,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance balancedTensorRSModelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedAddCommGroup r s
 
 private local instance balancedTensorRSModelNormedSpace (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedSpace r s
 
 private local instance balancedTensorRSTotalSpaceTopology (r s : ℕ) :
     TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x)) :=
-  Tensor0SBundle.tensorRSBundleTopology r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleTopology r s
 
 private local instance balancedTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
-  Tensor0SBundle.tensorRSBundleFiber r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleFiber r s
 
 private theorem sum_window_le (P w : ℕ) (c A B : ℕ → ℝ)
     (hc : ∀ i, 0 ≤ c i) (hB : ∀ j, 0 ≤ B j)
@@ -104,7 +103,7 @@ theorem iterL_window_pair (g : SmoothRiemannianMetric I M)
       (∀ p, ‖iteratedCovGrad (I := I) g 0 σ p Y‖ ≤
         cY p * ∑ j ∈ Finset.range (p + dY + 1),
           ‖iteratedCovGrad (I := I) g 0 s₀ j u‖) →
-      |tensorL2Inner (I := I) (M := M) g 0 σ
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 σ
           (oneMinusConnLapSmoothIter (I := I) g 0 σ a X).toFun Y.toFun| ≤
         C * ((∑ j ∈ Finset.range (NA + 1),
           ‖iteratedCovGrad (I := I) g 0 s₀ j u‖) *
@@ -212,13 +211,13 @@ theorem iterL_pair_jet_of (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (CG : ℕ → ℝ) (hCG_nn : ∀ q, 0 ≤ CG q)
     (hCG : ∀ t, t ∈ K → ∀ (W : SmoothCcTensor g 0 (s + 1)) (q : ℕ),
       ‖iteratedCovGrad (I := I) g 0 s q
-          (operatorFieldApply (I := I) (M := M) g (s + 1) s (Φ t) W)‖ ≤
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 1) s (Φ t) W)‖ ≤
         CG q * ∑ k ∈ Finset.range (q + 1),
           ‖iteratedCovGrad (I := I) g 0 (s + 1) k W‖) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t, t ∈ K → ∀ S : SmoothCcTensor g 0 s,
-      |tensorL2Inner (I := I) (M := M) g 0 s
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 s
           (oneMinusConnLapSmoothIter (I := I) g 0 s n S).toFun
-          (operatorFieldApply (I := I) (M := M) g (s + 1) s (Φ t)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 1) s (Φ t)
             (covGrad (I := I) (M := M) g 0 s S)).toFun| ≤
         C * ((∑ j ∈ Finset.range (n + 1),
             ‖iteratedCovGrad (I := I) g 0 s j S‖) *
@@ -234,7 +233,7 @@ theorem iterL_pair_jet_of (g : SmoothRiemannianMetric I M) (s n : ℕ)
       (mul_nonneg (hCR_nn 0) (Finset.sum_nonneg fun q _ => hCG_nn q)),
     fun t ht S => ?_⟩
   let G : SmoothCcTensor g 0 s :=
-    operatorFieldApply (I := I) (M := M) g (s + 1) s (Φ t)
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 1) s (Φ t)
       (covGrad (I := I) (M := M) g 0 s S)
   have hpair := iterL_pair_le (I := I) (M := M) g s n a (by omega) S G
   rw [show n - a = b by omega] at hpair
@@ -302,9 +301,9 @@ theorem iterL_pair_jet_of (g : SmoothRiemannianMetric I M) (s n : ℕ)
 theorem iterL_pair_jet_le (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (Φ : SmoothCcTensor g (s + 1) s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g 0 s,
-      |tensorL2Inner (I := I) (M := M) g 0 s
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 s
           (oneMinusConnLapSmoothIter (I := I) g 0 s n S).toFun
-          (operatorFieldApply (I := I) (M := M) g (s + 1) s Φ
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 1) s Φ
             (covGrad (I := I) (M := M) g 0 s S)).toFun| ≤
         C * ((∑ j ∈ Finset.range (n + 1),
             ‖iteratedCovGrad (I := I) g 0 s j S‖) *
@@ -331,7 +330,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
       (∀ p, ‖iteratedCovGrad (I := I) g 0 (σ + 1) p Z‖ ≤
         cZ p * ∑ j ∈ Finset.range (p + dZ + 1),
           ‖iteratedCovGrad (I := I) g 0 s₀ j u‖) →
-      |tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
+      |Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
           (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i
             (pointwiseTensorCurv (I := I) (M := M) g σ
               (oneMinusConnLapSmoothIter (I := I) g 0 σ q S))).toFun Z.toFun| ≤
@@ -504,11 +503,11 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
           (mul_nonneg (Finset.sum_nonneg fun e _ => hCI_nn e)
             (Finset.sum_nonneg fun b _ => hcZ b)))),
       fun u S Z hS hZ => ?_⟩
-    have hmove : tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
+    have hmove : Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
         (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i
           (pointwiseTensorCurv (I := I) (M := M) g σ
             (oneMinusConnLapSmoothIter (I := I) g 0 σ q S))).toFun Z.toFun =
-      tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (σ + 1)
         (pointwiseTensorCurv (I := I) (M := M) g σ
           (oneMinusConnLapSmoothIter (I := I) g 0 σ q S)).toFun
         (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i Z).toFun :=
@@ -540,11 +539,11 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
         (mul_nonneg hCL_nn (Finset.sum_nonneg fun p _ => hcS p))
       exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
     set D : SmoothCcTensor g 0 σ :=
-      rawTensorConnLapSmooth (I := I) g 0 σ
+      DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 σ
           (covDivergence (I := I) (M := M) g σ
             (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i Z)) -
         covDivergence (I := I) (M := M) g σ
-          (rawTensorConnLapSmooth (I := I) g 0 (σ + 1)
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (σ + 1)
             (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i Z)) with hD
     have hRb :
         ‖oneMinusConnLapSmoothIter (I := I) g 0 σ ((q - i - 1) / 2) D‖ ≤
@@ -563,11 +562,11 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
         rw [hD]
         exact sum_window_le (2 * ((q - i - 1) / 2) + 1) 1 K
           (fun c => ‖iteratedCovGrad (I := I) g 0 σ c
-            (rawTensorConnLapSmooth (I := I) g 0 σ
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 σ
                 (covDivergence (I := I) (M := M) g σ
                   (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i Z)) -
               covDivergence (I := I) (M := M) g σ
-                (rawTensorConnLapSmooth (I := I) g 0 (σ + 1)
+                (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 (σ + 1)
                   (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i Z)))‖)
           (fun e => ‖iteratedCovGrad (I := I) g 0 (σ + 1) e
             (oneMinusConnLapSmoothIter (I := I) g 0 (σ + 1) i Z)‖)

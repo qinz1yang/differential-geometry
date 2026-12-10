@@ -17,32 +17,31 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-open DifferentialGeometry.CheegerGromovCompactness in
+open DifferentialGeometry.Geometry.Metric.Convergence in
 theorem eventually_metricComparisonOn_of_diffeomorph_tendsto
-    {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
-    (Y : P → M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M)
-    (hY : ContMDiff (𝓘(ℝ, P).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
-    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl Topology.Manifold.ThreeSpaceModel M ∞)
+    (Y : P → M ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
+    (hY : ContMDiff (𝓘(ℝ, P).prod DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
+    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ∞)
     (τ : ℕ → P) (hτ : Tendsto τ atTop (𝓝 p₀))
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hJsub : J ⊆ Icc c b)
     {K : Set M} (hK : IsCompact K) (order : ℕ) {epsilon : ℝ} (hepsilon : 0 < epsilon) :
-    ∀ᶠ n in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn S.metric S.metric
+    ∀ᶠ n in atTop, Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn S.metric S.metric
       (Y (τ n)) K J order epsilon) := by
   let U : TopologicalSpace.Opens M := ⊤
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
-  let T (n : ℕ) := solutionOnRestrictOpen (S.pullback (Y (τ n))) U
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel U.isOpen)
+  let T (n : ℕ) := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen (S.pullback (Y (τ n))) U
   have hT (n : ℕ) : IsSolutionOn (T n) _ :=
-    isSolutionOn_restrictOpen _ (IsSolutionOn.pullback S hS (Y (τ n))) U
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen _ (IsSolutionOn.pullback S hS (Y (τ n))) U
   let R := S.metric c
   have hclosed := solution_metricCLMSection_contMDiffOn_closed
     S hS hac hcb (by rw [hcarrier]) hregular
@@ -59,9 +58,9 @@ theorem eventually_metricComparisonOn_of_diffeomorph_tendsto
     filter_upwards [hn] with n hn
     intro t ht
     change metricDerivNormSupOn L r
-      ((Diffeomorph.pullbackMetricCross (S.metric t) (Y (τ n))).restrictOpen U)
+      ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) (Y (τ n))).restrictOpen U)
       ((S.metric t).restrictOpen U) (R.restrictOpen U) < ε
-    rw [metricDerivNormSupOn_restrictOpen]
+    rw [DerivativeNorm.Restriction.metricDerivNormSupOn_restrictOpen]
     have hb := hn t ht
     simp only [Real.dist_eq, zero_sub, abs_neg] at hb
     exact (le_abs_self _).trans_lt hb
@@ -69,21 +68,21 @@ theorem eventually_metricComparisonOn_of_diffeomorph_tendsto
     hcarrier hregular (R.restrictOpen U) hconv (fun _ => S.metric)
     (fun n => Y (τ n)) _ hJ hJsub hK (subset_univ K) order hepsilon
   intro n t x v w
-  change ((Diffeomorph.pullbackMetricCross (S.metric t) (Y (τ n))).restrictOpen U).inner
+  change ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) (Y (τ n))).restrictOpen U).inner
     x v w = _
   rw [SmoothRiemannianMetric.restrictOpen_inner]
-  exact Diffeomorph.pullbackMetricCross_inner (S.metric t) (Y (τ n)) (x : M) v w
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (S.metric t) (Y (τ n)) (x : M) v w
 
 theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S ancientTimeInterval)
-    {eps alpha : ℝ} {x : M} (nk : StrongNeck S ancientTimeInterval eps x 0)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    {eps alpha : ℝ} {x : M} (nk : StrongNeck S DifferentialGeometry.Geometry.Neck.ancientTimeInterval eps x 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance alpha)
-    (Y : P → M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M)
-    (hY : ContMDiff (𝓘(ℝ, P).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
-    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl Topology.Manifold.ThreeSpaceModel M ∞)
+    (Y : P → M ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
+    (hY : ContMDiff (𝓘(ℝ, P).prod DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
+    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ∞)
     (τ : ℕ → P) (hτ : Tendsto τ atTop (𝓝 p₀)) :
-    ∀ᶠ n in atTop, ∃ nk' : StrongNeck S ancientTimeInterval (2 * alpha) (Y (τ n) x) 0,
+    ∀ᶠ n in atTop, ∃ nk' : StrongNeck S DifferentialGeometry.Geometry.Neck.ancientTimeInterval (2 * alpha) (Y (τ n) x) 0,
       nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map (Y (τ n)).toPartialDiffeomorph := by
   let B : Set Geometry.Neck.Cylinder := univ ×ˢ Icc (-alpha⁻¹) alpha⁻¹
   have hB : IsCompact B := isCompact_univ.prod isCompact_Icc
@@ -113,7 +112,7 @@ theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
   · intro A _hA
     exact Eventually.of_forall (fun _ => ⟨fun _ ht => ht.2, fun _ ht => ht.2⟩)
   · intro A hA order delta hdelta
-    let D := RealTimeInterval.closed (-A - 1) 0 (by linarith only [hA])
+    let D := Analysis.TimeInterval.RealTimeInterval.closed (-A - 1) 0 (by linarith only [hA])
     have hwin : IsSolutionOn S D :=
       isSolutionOn_timeRestrict hS (fun _ ht => ht.2) (fun _ ht => ht.2)
     have hc := eventually_metricComparisonOn_of_diffeomorph_tendsto
@@ -125,21 +124,21 @@ theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
     exact ⟨C.mono subset_closure le_rfl le_rfl⟩
 
 theorem LocalCap.eventually_transport_of_diffeomorph_tendsto
-    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S ancientTimeInterval)
-    {eps alpha : ℝ} {x : M} {U : Set M} (cap : LocalCap S ancientTimeInterval eps x 0 U)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    {eps alpha : ℝ} {x : M} {U : Set M} (cap : LocalCap S DifferentialGeometry.Geometry.Neck.ancientTimeInterval eps x 0 U)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance alpha)
-    (Y : P → M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M)
-    (hY : ContMDiff (𝓘(ℝ, P).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
-    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl Topology.Manifold.ThreeSpaceModel M ∞)
+    (Y : P → M ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
+    (hY : ContMDiff (𝓘(ℝ, P).prod DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun p : P × M => Y p.1 p.2))
+    {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M ∞)
     (τ : ℕ → P) (hτ : Tendsto τ atTop (𝓝 p₀)) :
-    ∀ᶠ n in atTop, ∃ cap' : LocalCap S ancientTimeInterval (2 * alpha) (Y (τ n) x) 0 (Y (τ n) '' U),
+    ∀ᶠ n in atTop, ∃ cap' : LocalCap S DifferentialGeometry.Geometry.Neck.ancientTimeInterval (2 * alpha) (Y (τ n) x) 0 (Y (τ n) '' U),
       cap'.tube = Y (τ n) '' cap.tube ∧
       cap'.core.carrier = Y (τ n) '' cap.core.carrier ∧
       cap'.tubeMap = cap.tubeMap.trans (Y (τ n)).toPartialDiffeomorph := by
   classical
   have hnecks : ∀ j : Fin cap.chain.count, ∀ᶠ n in atTop,
-      ∃ nk : StrongNeck S ancientTimeInterval (2 * alpha) (Y (τ n) (cap.chain.centers j)) 0,
+      ∃ nk : StrongNeck S DifferentialGeometry.Geometry.Neck.ancientTimeInterval (2 * alpha) (Y (τ n) (cap.chain.centers j)) 0,
         nk.map = Geometry.Metric.partialDiffeomorphTransMixed (cap.chain.necks j).map
           (Y (τ n)).toPartialDiffeomorph := by
     intro j

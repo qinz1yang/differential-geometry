@@ -15,8 +15,7 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 set_option autoImplicit false
 
@@ -27,7 +26,7 @@ noncomputable section
 
 universe u uE uH
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 
@@ -40,7 +39,7 @@ section WitnessData
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} {x : M}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {x : M}
 variable {t eps kappa : ℝ}
 
 def witnessGhat (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S D x t) :
@@ -78,7 +77,7 @@ section Interfaces
 
 def ModelCurvatureBoundNearBase (I : ModelWithCorners ℝ E H) (kappa : ℝ) : Prop :=
   ∃ K : ℝ, 0 ≤ K ∧
-    ∀ L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval,
+    ∀ L : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       IsAncientKappaSolution (I := I) kappa L →
         PointedFlowScalarAtBase (I := I) L 1 →
         ∀ s ∈ Set.Icc (-(4 : ℝ)) 0,
@@ -100,7 +99,7 @@ def ModelCurvatureBoundNearBase (I : ModelWithCorners ℝ E H) (kappa : ℝ) : P
 def WitnessSourceBallCapture (I : ModelWithCorners ℝ E H) (kappa : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} {x : M} {t : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {x : M} {t : ℝ}
     (W : KappaModelWitness.{u, uE, uH} (I := I) (1 / 4) kappa S D x t),
     IsCompact (riemannianClosedBallOf (I := I) (witnessGhat (I := I) W (-2)) x 1) ∧
       riemannianClosedBallOf (I := I) (witnessGhat (I := I) W (-2)) x 1 ⊆
@@ -113,8 +112,8 @@ def LocalShiUniformConstant (I : ModelWithCorners ℝ E H) : Prop :=
         [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
         [VectorBundle ℝ E (TangentSpace I : M → Type _)]
         {alpha omega : ℝ} {halphaomega : alpha < omega}
-        (Sc : SolutionFamily (I := I) (M := M)),
-        IsSolutionOn (I := I) Sc (RealTimeInterval.closedOpen alpha omega halphaomega) → ∀ p : M, alpha < 0 → T < omega →
+        (Sc : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
+        IsSolutionOn (I := I) Sc (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega) → ∀ p : M, alpha < 0 → T < omega →
         IsCompact {y : M |
           DifferentialGeometry.riemannianEDistOf (I := I) (Sc.metric 0) p y ≤
             ENNReal.ofReal (R / Real.sqrt K)} →
@@ -131,9 +130,9 @@ def ScalarLaplacianCurvatureJetBound (I : ModelWithCorners ℝ E H) (c : ℝ) :
     Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (Sc : SolutionFamily (I := I) (M := M)),
+    {D : Analysis.TimeInterval.RealTimeInterval} (Sc : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
     IsSolutionOn (I := I) Sc D → ∀ tau ∈ D.carrier, ∀ z : M,
-      |laplacianAt (I := I) (flowG (I := I) Sc) tau (Sc.scalar tau) z| ≤
+      |Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) Sc) tau (Sc.scalar tau) z| ≤
         c * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) Sc 2 tau z)
 
 end Interfaces
@@ -163,9 +162,9 @@ theorem rmNormSq_openPullbackMetric
   classical
   set W' : TopologicalSpace.Opens M :=
     ⟨(F : N → M) '' (U : Set N), image_opens_isOpen F hU⟩ with hW'
-  set Phi := PartialDiffeomorph.toOpensDiffeo F hU with hPhi
+  set Phi := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo F hU with hPhi
   obtain ⟨basis, hON⟩ :=
-    exists_orthonormal_basis (I := I) (M := U) (openPullbackMetric (I := I) F U hU g) y
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) (M := U) (openPullbackMetric (I := I) F U hU g) y
   have hval : ((Phi y : W') : M) = (F : N → M) (y : N) := rfl
   have hT : ∀ slots : Fin 4 → TangentSpace I y,
       metricRm04At (I := I) (M := U) (openPullbackMetric (I := I) F U hU g) y slots =
@@ -189,7 +188,7 @@ theorem rmNormSq_openPullbackMetric
         (metricRm04At (I := I) (M := U) (openPullbackMetric (I := I) F U hU g) y) =
       normSq0S (I := I) (M := W') (g.restrictOpen (I := I) W') (Phi y) 4
         (metricRm04At (I := I) (M := W') (g.restrictOpen (I := I) W') (Phi y)) :=
-    normSq0S_pullback_eval_of_orthonormal (I := I) (M := U) (N := W')
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.normSq0S_pullback_eval_of_orthonormal (I := I) (M := U) (N := W')
       (g.restrictOpen (I := I) W') Phi y 4 basis hON
       (metricRm04At (I := I) (M := U) (openPullbackMetric (I := I) F U hU g) y)
       (metricRm04At (I := I) (M := W') (g.restrictOpen (I := I) W') (Phi y)) hT
@@ -202,14 +201,14 @@ section ScalarGradient
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-theorem scalarDifferential_eq_frame_trace (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
+theorem scalarDifferential_eq_frame_trace (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     (v : TangentSpace I x) :
-    scalarDifferential (I := I) S t x v =
+    Evolution.Curvature.scalarDifferential (I := I) S t x v =
       ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
-        nablaKRm04Field (I := I) S t 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) v
             (smoothOrthoFrame (I := I) (S.metric t) x i x)
             (smoothOrthoFrame (I := I) (S.metric t) x k x)
@@ -225,7 +224,7 @@ theorem scalarDifferential_eq_frame_trace (S : SolutionFamily (I := I) (M := M))
   have hVsm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V) :=
     smoothExtensionTangent_contMDiff (I := I) x v
   have hVx : V x = v := smoothExtensionTangent_eq (I := I) x v
-  have hstep1 : scalarDifferential (I := I) S t x v = nablaScalar (I := I) g V x := by
+  have hstep1 : Evolution.Curvature.scalarDifferential (I := I) S t x v = nablaScalar (I := I) g V x := by
     have hfun : (fun y : M => S.scalar t y) = scalarCurv (I := I) g := by
       funext y
       change metricScalarAt (I := I) g y = scalarCurv (I := I) g y
@@ -242,7 +241,7 @@ theorem scalarDifferential_eq_frame_trace (S : SolutionFamily (I := I) (M := M))
       nablaRicci_eq_frame_trace_nablaCurvSec (I := I) g hVsm (hBsm k) (hBsm k)
   have hterm : ∀ k i : Fin (Module.finrank ℝ E),
       g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) V (B i) (B k) (B k) x) (B i x) =
-        nablaKRm04Field (I := I) S t 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) v (B i x) (B k x) (B k x) (B i x)) := by
     intro k i
     have hsec : nablaCurvSec (leviCivitaConnection (I := I) g) V (B i) (B k) (B k) x =
@@ -251,7 +250,7 @@ theorem scalarDifferential_eq_frame_trace (S : SolutionFamily (I := I) (M := M))
       exact (nablaRiemannOp_sec (I := I) g (ContMDiffSection.mk V hVsm)
         (ContMDiffSection.mk (B i) (hBsm i)) (ContMDiffSection.mk (B k) (hBsm k))
         (ContMDiffSection.mk (B k) (hBsm k)) x).symm
-    have hrm : totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
+    have hrm : TensorNabla.Iterated.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
           (leviCivitaConnection (I := I) g)
           (CovariantDerivative.rm04Section (I := I) g (leviCivitaConnection (I := I) g)
             (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)) x
@@ -264,9 +263,9 @@ theorem scalarDifferential_eq_frame_trace (S : SolutionFamily (I := I) (M := M))
   exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => hterm k i
 
 omit [SigmaCompactSpace M] in
-theorem abs_scalarDifferential_le (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
+theorem abs_scalarDifferential_le (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     (v : TangentSpace I x) :
-    |scalarDifferential (I := I) S t x v| ≤
+    |Evolution.Curvature.scalarDifferential (I := I) S t x v| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) *
         Real.sqrt ((S.metric t).inner x v v) := by
@@ -274,7 +273,7 @@ theorem abs_scalarDifferential_le (S : SolutionFamily (I := I) (M := M)) (t : �
   set g := S.metric t with hgdef
   set B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b :=
     fun i => smoothOrthoFrame (I := I) g x i with hBdef
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   set N := Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) with hN
   have hunit : ∀ i, Real.sqrt (g.inner x (B i x) (B i x)) = 1 := by
     intro i
@@ -282,12 +281,12 @@ theorem abs_scalarDifferential_le (S : SolutionFamily (I := I) (M := M)) (t : �
     rw [hBdef]
     simp [h]
   have hbound : ∀ k i : Fin (Module.finrank ℝ E),
-      |nablaKRm04Field (I := I) S t 1 x
+      |DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
         (vec5 (I := I) v (B i x) (B k x) (B k x) (B i x))| ≤
       N * Real.sqrt (g.inner x v v) := by
     intro k i
-    have habs := abs_apply_le_sqrt_normSq0S (I := I) g x (4 + 1) basis hON
-      (nablaKRm04Field (I := I) S t 1 x) (vec5 (I := I) v (B i x) (B k x) (B k x) (B i x))
+    have habs := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) g x (4 + 1) basis hON
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x) (vec5 (I := I) v (B i x) (B k x) (B k x) (B i x))
     have hprod : (∏ a : Fin (4 + 1),
         Real.sqrt (g.inner x (vec5 (I := I) v (B i x) (B k x) (B k x) (B i x) a)
           (vec5 (I := I) v (B i x) (B k x) (B k x) (B i x) a))) =
@@ -303,10 +302,10 @@ theorem abs_scalarDifferential_le (S : SolutionFamily (I := I) (M := M)) (t : �
     exact habs
   rw [scalarDifferential_eq_frame_trace (I := I) S t x v]
   calc |∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
-          nablaKRm04Field (I := I) S t 1 x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
             (vec5 (I := I) v (B i x) (B k x) (B k x) (B i x))|
       ≤ ∑ k : Fin (Module.finrank ℝ E), |∑ i : Fin (Module.finrank ℝ E),
-          nablaKRm04Field (I := I) S t 1 x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
             (vec5 (I := I) v (B i x) (B k x) (B k x) (B i x))| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _k : Fin (Module.finrank ℝ E), ∑ _i : Fin (Module.finrank ℝ E),
@@ -324,7 +323,7 @@ section Transport
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} {x : M} {t : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {x : M} {t : ℝ}
 
 def sourceCurvatureBound (n : ℕ) (K : ℝ) : ℝ := (n : ℝ) ^ 2 * (10 + 2 * K) + 1
 
@@ -368,12 +367,12 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
       (by linarith : modelRadius (1 / 4 : ℝ) ≤ modelRadius (1 / 4 : ℝ) + 1) hyball
   let : SigmaCompactSpace ↥(sourceOpen (I := I) F) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (sourceOpen (I := I) F).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (sourceOpen (I := I) F).isOpen)
   let : SigmaCompactSpace
       ↥(⟨(F : W.model.M → M) '' ((sourceOpen (I := I) F) : Set W.model.M),
         image_opens_isOpen F (sourceOpen_subset (I := I) F)⟩ : TopologicalSpace.Opens M) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (image_opens_isOpen F (sourceOpen_subset (I := I) F)))
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (image_opens_isOpen F (sourceOpen_subset (I := I) F)))
   set y' : ↥(sourceOpen (I := I) F) := ⟨y, hysrc⟩ with hy'def
   have hy' : y' ∈ witnessWindow (I := I) F (1 / 4) h W.model.basepoint := hyball
   have hdepth : modelDepth (1 / 4 : ℝ) = 4 := by
@@ -392,7 +391,7 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
   have hEq : MetricUniformEquivalentOn (I := I) (M := ↥(sourceOpen (I := I) F))
       ({y'} : Set ↥(sourceOpen (I := I) F))
       ((h s).restrictOpen (I := I) (sourceOpen (I := I) F))
-      (PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
         (sourceOpen_subset (I := I) F) (ghat s)) (witnessLambda (1 / 4 : ℝ)) := by
     refine ⟨hEqWin.1, ?_⟩
     intro z hz v
@@ -403,7 +402,7 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
       hEqWin.2 z hz' v
   have hJ1 : MetricCovDerivOrderBoundOn (I := I) (M := ↥(sourceOpen (I := I) F))
       ({y'} : Set ↥(sourceOpen (I := I) F)) 1
-      (PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
         (sourceOpen_subset (I := I) F) (ghat s))
       ((h s).restrictOpen (I := I) (sourceOpen (I := I) F)) (1 / 4 : ℝ) := by
     intro z hz
@@ -418,7 +417,7 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
     simpa [witnessModelMetric, witnessPullbackMetric, openPullbackMetric] using h z hz'
   have hJ2 : MetricCovDerivOrderBoundOn (I := I) (M := ↥(sourceOpen (I := I) F))
       ({y'} : Set ↥(sourceOpen (I := I) F)) 2
-      (PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
         (sourceOpen_subset (I := I) F) (ghat s))
       ((h s).restrictOpen (I := I) (sourceOpen (I := I) F)) (1 / 4 : ℝ) := by
     intro z hz
@@ -439,10 +438,10 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
       (Λ := witnessLambda (1 / 4 : ℝ)) (Λ' := (1 / 4 : ℝ)) (Λ'' := (1 / 4 : ℝ)) (K := K)
       hK0 hEq hJ1 hJ2 hmodelnorm hL (by norm_num) (by norm_num)
   have hnat : normSq0S (I := I)
-      (PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
         (sourceOpen_subset (I := I) F) (ghat s)) y' 4
       (metricRm04At (I := I)
-        (PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
+        (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
           (sourceOpen_subset (I := I) F) (ghat s)) y') =
       normSq0S (I := I) (ghat s) z 4 (metricRm04At (I := I) (ghat s) z) := by
     change normSq0S (I := I)
@@ -485,11 +484,11 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
         [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
         [VectorBundle ℝ E (TangentSpace I : M → Type _)]
         {T : ℝ} {hT : (0 : ℝ) < T}
-        (S : SolutionFamily (I := I) (M := M)),
-        IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T hT) → ∀ (x : M) (t eps : ℝ), 0 < eps → eps ≤ 1 / 4 →
-          IsGoodPoint.{u, uE, uH} (I := I) eps kappa S (RealTimeInterval.closedOpen 0 T hT) x t →
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)),
+        IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) → ∀ (x : M) (t eps : ℝ), 0 < eps → eps ≤ 1 / 4 →
+          IsGoodPoint.{u, uE, uH} (I := I) eps kappa S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) x t →
             (∀ v : TangentSpace I x,
-                |scalarDifferential (I := I) S t x v| ≤
+                |Evolution.Curvature.scalarDifferential (I := I) S t x v| ≤
                   2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
                     Real.sqrt ((S.metric t).inner x v v)) ∧
               |deriv (fun tau : ℝ => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2 := by
@@ -528,12 +527,12 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
   have h24 : 2 / Q ≤ 4 / Q := by
     have hsum : (2 : ℝ) / Q + 2 / Q = 4 / Q := by ring
     linarith only [hsum, h2Q]
-  have htau_mem : tau ∈ (RealTimeInterval.closedOpen 0 T hT).carrier := by
+  have htau_mem : tau ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).carrier := by
     refine hwin ⟨by rw [htaudef]; linarith only [h24],
       by rw [htaudef]; linarith only [h2Q]⟩
   clear h2Q h24 hwin hinv4
   set P := parabolicSolution (I := I) S tau Q hQpos with hPdef
-  have hPsol : IsSolutionOn (I := I) P (DifferentialGeometry.RicciFlow.parabolicInterval (RealTimeInterval.closedOpen 0 T hT) tau Q htau_mem) := parabolicSolution_isSolutionOn (I := I) S hS tau Q hQpos htau_mem
+  have hPsol : IsSolutionOn (I := I) P (DifferentialGeometry.RicciFlow.parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) tau Q htau_mem) := parabolicSolution_isSolutionOn (I := I) S hS tau Q hQpos htau_mem
   set alpha := -(Q * tau) with halphadef
   set omega := Q * (T - tau) with homegadef
   have halpha : alpha < 0 := by
@@ -549,12 +548,12 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     rw [homegadef, h1]
     linarith only [h2]
   have hao : alpha < omega := by linarith only [halpha, homega]
-  have hcarrier : (parabolicInterval (RealTimeInterval.closedOpen 0 T hT) tau Q htau_mem).carrier =
-      (RealTimeInterval.closedOpen alpha omega hao).carrier := by
+  have hcarrier : (parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) tau Q htau_mem).carrier =
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hao).carrier := by
     rw [parabolicInterval_closedOpen_carrier hT hQpos htau_mem]
     rfl
-  have hregular : (parabolicInterval (RealTimeInterval.closedOpen 0 T hT) tau Q htau_mem).regular =
-      (RealTimeInterval.closedOpen alpha omega hao).regular := by
+  have hregular : (parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) tau Q htau_mem).regular =
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hao).regular := by
     rw [parabolicInterval_closedOpen_regular hT hQpos htau_mem]
     rfl
   set S' := P with hS'def
@@ -715,7 +714,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
         rw [hCStardef, hK0def]
         exact le_max_left _ _
       linarith only [h, hCStar_nonneg]
-    calc |scalarDifferential (I := I) S t x v|
+    calc |Evolution.Curvature.scalarDifferential (I := I) S t x v|
         ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
             Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) *
             Real.sqrt ((S.metric t).inner x v v) := hgrad
@@ -737,19 +736,19 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
           rw [e1]
           exact hmul
   · clear hjet1 hCStar_nonneg
-    have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := by
+    have hreg : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular := by
       refine ⟨?_, htT⟩
       linarith only [hlow, h4Q]
     have hevol := scalar_curvature_evolution (I := I) S hS ⟨t, hreg⟩ x
-    have hnhds : (RealTimeInterval.closedOpen 0 T hT).carrier ∈ nhds t :=
-      (RealTimeInterval.closedOpen 0 T hT).regular_mem_nhds hreg
+    have hnhds : (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).carrier ∈ nhds t :=
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular_mem_nhds hreg
     have hderiv : deriv (fun tau : ℝ => S.scalar tau x) t =
-        laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x +
+        Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x +
           2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) :=
       (hevol.hasDerivAt hnhds).deriv
-    have hlapbound : |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x| ≤
+    have hlapbound : |Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x| ≤
         clap * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 2 t x) :=
-      hlap M S hS t (RealTimeInterval.regular_subset _ hreg) x
+      hlap M S hS t (Analysis.TimeInterval.RealTimeInterval.regular_subset _ hreg) x
     have hric : normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) ≤
         (Module.finrank ℝ E : ℝ) ^ 4 * nablaKRm04NormSqIntrinsic (I := I) S 0 t x :=
       ricciSq_le_riemannCurvature04At (I := I) (S.metric t) (S.metric t) x
@@ -770,13 +769,13 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     have hQ2 : (0 : ℝ) ≤ Q ^ 2 := sq_nonneg Q
     have hfr4 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 4 := by positivity
     rw [hderiv]
-    calc |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x +
+    calc |Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x +
             2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x)|
-        ≤ |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x| +
+        ≤ |Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x| +
             |2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x)| := abs_add_le _ _
       _ ≤ clap * (Q ^ 2 * (C2 * K0)) +
             2 * ((Module.finrank ℝ E : ℝ) ^ 4 * (Q ^ 2 * K0 ^ 2)) := by
-          have hb1 : |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x| ≤
+          have hb1 : |Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x| ≤
               clap * (Q ^ 2 * (C2 * K0)) := by
             refine le_trans hlapbound ?_
             exact mul_le_mul_of_nonneg_left hroot2 hclap
@@ -804,18 +803,18 @@ section InverseForm
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem inverseCurvatureDerivatives_of_goodPointBounds
-    {S : SolutionFamily (I := I) (M := M)} {x : M} {t eps kappa CStar : ℝ}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {x : M} {t eps kappa CStar : ℝ}
     (hgood : IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t)
-    (hgrad : ∀ v : TangentSpace I x, |scalarDifferential (I := I) S t x v| ≤
+    (hgrad : ∀ v : TangentSpace I x, |Evolution.Curvature.scalarDifferential (I := I) S t x v| ≤
       2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
         Real.sqrt ((S.metric t).inner x v v))
     (htime : |deriv (fun tau : ℝ => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2) :
     (∀ v : TangentSpace I x,
-        1 / 2 * |scalarDifferential (I := I) S t x v| /
+        1 / 2 * |Evolution.Curvature.scalarDifferential (I := I) S t x v| /
             (S.scalar t x * Real.sqrt (S.scalar t x)) ≤
           CStar * Real.sqrt ((S.metric t).inner x v v)) ∧
       |deriv (fun tau : ℝ => S.scalar tau x) t| / S.scalar t x ^ 2 ≤ CStar :=

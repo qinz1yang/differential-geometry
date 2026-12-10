@@ -13,7 +13,6 @@ public import DifferentialGeometry.Geometry.Neck.ChartHeight
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -27,19 +26,19 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
-  {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
+  {neck : Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
 
 def IncomingBackwardNeck.sliceChart (B : IncomingBackwardNeck H i neck r) :
-    C(neckBuffer δ, (H.stage i.castSucc).Carrier) :=
+    C(Neck.StaticCap.neckBuffer δ, (H.stage i.castSucc).Carrier) :=
   B.stageChart i le_rfl (sub_lt_self _ (pow_pos B.radius_pos 2))
 
 def IncomingBackwardNeck.sliceHeight (B : IncomingBackwardNeck H i neck r) :
     (H.stage i.castSucc).Carrier → ℝ :=
-  Neck.chartHeight (B.sliceChart : neckBuffer δ → (H.stage i.castSucc).Carrier)
+  Neck.chartHeight (B.sliceChart : Neck.StaticCap.neckBuffer δ → (H.stage i.castSucc).Carrier)
 
 def IncomingBackwardNeck.sliceMetric (B : IncomingBackwardNeck H i neck r) (s : ℝ) :
-    SmoothRiemannianMetric ThreeModel (H.stage i.castSucc).Carrier :=
+    SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.castSucc).Carrier :=
   scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos B.radius_pos 2))
     ((H.event i).incoming.flow.metric s)
 
@@ -47,15 +46,15 @@ theorem IncomingBackwardNeck.slice_band_estimates (B : IncomingBackwardNeck H i 
     (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
       IsOpen (Set.range B.sliceChart) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight (Set.range B.sliceChart) ∧
+      ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight (Set.range B.sliceChart) ∧
       closure {p : (H.stage i.castSucc).Carrier |
           p ∈ Set.range B.sliceChart ∧ |B.sliceHeight p| < 20} ⊆
         Set.range B.sliceChart ∧
       (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p| < 20 →
         3 / 5 ≤ metricScalarAt (B.sliceMetric s) p) ∧
       (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p| < 20 →
-        ∀ w : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p w) ^ 2 ≤
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+          (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p w) ^ 2 ≤
             2 * (B.sliceMetric s).inner p w w) := by
   have hr2 : 0 < r ^ 2 := pow_pos B.radius_pos 2
   have hlt : H.time i.castSucc < H.time i.succ := (H.event i).incoming.lt
@@ -96,15 +95,15 @@ theorem IncomingBackwardNeck.slice_band_estimates_half (B : IncomingBackwardNeck
     (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
       IsOpen (Set.range B.sliceChart) ∧
-      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight (Set.range B.sliceChart) ∧
+      ContMDiffOn DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) ∞ B.sliceHeight (Set.range B.sliceChart) ∧
       closure {p : (H.stage i.castSucc).Carrier |
           p ∈ Set.range B.sliceChart ∧ |B.sliceHeight p| < 20} ⊆
         Set.range B.sliceChart ∧
       (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p| < 20 →
         1 / 2 ≤ metricScalarAt (B.sliceMetric s) p) ∧
       (∀ p ∈ Set.range B.sliceChart, |B.sliceHeight p| < 20 →
-        ∀ w : TangentSpace ThreeModel p,
-          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p w) ^ 2 ≤
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p,
+          (show ℝ from mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel 𝓘(ℝ, ℝ) B.sliceHeight p w) ^ 2 ≤
             4 * (B.sliceMetric s).inner p w w) := by
   obtain ⟨d, hd, h⟩ := B.slice_band_estimates hk hδ
   refine ⟨d, hd, fun s hs1 hs2 => ?_⟩

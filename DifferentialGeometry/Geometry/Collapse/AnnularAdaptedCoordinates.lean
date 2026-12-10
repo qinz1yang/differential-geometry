@@ -34,13 +34,10 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold ENNReal
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -83,8 +80,8 @@ private theorem real_splitting_coordinate {X Z : Type*} [MetricSpace X] [MetricS
   change u x = ((OrthonormalBasis.singleton (Fin 1) ℝ).repr (u x)) i
   exact (OrthonormalBasis.singleton_repr (u x) i).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u v uE uH
 
@@ -143,8 +140,8 @@ theorem exists_prescribed_annular_adapted_parameters {β ζ : ℝ}
         [SigmaCompactSpace M] [CompleteSpace M] [ConnectedSpace M]
         (g : SmoothRiemannianMetric I M),
       ∀ (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)), ∀ p : M,
-      (∀ y ∈ ball p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
-      ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
+      (∀ y ∈ ball p 400, Comparison.SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
+      ∀ (C : Type v) [MetricSpace C] (o : C), DifferentialGeometry.Geometry.Metric.RadialConeData o →
       ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δstar → ∀ η : M → ℝ,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η {x | 3 / 40 ≤ dist x p ∧ dist x p ≤ 11} →
       (∀ x y, |(η x - dist p x) - (η y - dist p y)| ≤ ε * dist x y) →
@@ -189,7 +186,7 @@ theorem exists_prescribed_annular_adapted_parameters {β ζ : ℝ}
   have hνone : ν < 1 := hνν₀.trans_lt (hν₀bound.trans_le (min_le_right _ _) |>.trans
     (by norm_num))
   obtain ⟨δstar, Λ₀, hδstar, hΛ₀, hsplit⟩ :=
-    exists_original_radial_splitting_parameter_riemannian (E := E) (I := I) hν hνone
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_original_radial_splitting_parameter_riemannian (E := E) (I := I) hν hνone
   let Λstar := max 80 (max ν⁻¹ Λ₀)
   refine ⟨γ, δstar, Λstar, hγ, ?_, hδstar, ?_, ?_⟩
   · exact hγquarter
@@ -212,7 +209,7 @@ theorem exists_prescribed_annular_adapted_parameters {β ζ : ℝ}
     let := mZ
     obtain ⟨Freal, hreal⟩ := real_splitting_coordinate F₀
       (fun x => lam * (@dist M m.toDist p x - @dist M m.toDist p q)) hF₀
-    have hscaledsec : ∀ y ∈ ball q ν⁻¹, SectionalBoundedBelowAt h y (-ν ^ 2) := by
+    have hscaledsec : ∀ y ∈ ball q ν⁻¹, Comparison.SectionalBoundedBelowAt h y (-ν ^ 2) := by
       intro y hy
       have hyq : @dist M m.toDist y q < 1 := by
         change lam * @dist M m.toDist y q < ν⁻¹ at hy
@@ -222,8 +219,8 @@ theorem exists_prescribed_annular_adapted_parameters {β ζ : ℝ}
         have hqp : @dist M m.toDist q p ≤ 10 := by
           exact (@dist_comm M m.toPseudoMetricSpace q p).trans_le hqhi
         linarith only [ht, hqp, hyq]
-      apply (SectionalBoundedBelowAt.scaleMetric_iff (pow_pos hlam 2)).mpr
-      apply SectionalBoundedBelowAt.mono (hsec y hyp)
+      apply (Comparison.SectionalBoundedBelowAt.scaleMetric_iff (pow_pos hlam 2)).mpr
+      apply Comparison.SectionalBoundedBelowAt.mono (hsec y hyp)
       have hprod : 1 ≤ ν * lam := by
         have hi := mul_le_mul_of_nonneg_left hνlam hν.le
         rwa [mul_inv_cancel₀ hν.ne'] at hi

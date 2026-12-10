@@ -8,14 +8,13 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
   RealInnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitutionNonSmooth
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
 
 variable {d : ℕ} [NeZero d]
 
@@ -167,7 +166,7 @@ theorem nirenberg_master_inequality_nonsmooth
         ∂(volume : Measure EuclN) ≤
         ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure EuclN))
     (h_v_test_sq_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-      ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x)^2 ∂(volume : Measure EuclN) ≤
         8 * N^2 *
           ∫ x in tsupport η,
@@ -206,11 +205,11 @@ theorem nirenberg_master_inequality_nonsmooth
           DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x
         ∂(volume : Measure EuclN)
       + ∫ x, B.c x * u x *
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u) x
         ∂(volume : Measure EuclN)
       = ∫ x, f x *
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u) x
         ∂(volume : Measure EuclN)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
@@ -251,10 +250,10 @@ theorem nirenberg_master_inequality_nonsmooth
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x
             ∂(volume : Measure EuclN)| +
         |∫ x in Ω, f x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x| +
         |∫ x in Ω, B.c x * u x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u x ∂(volume : Measure EuclN)| := by
     intro h hh hh_le
     have h_thick : Metric.cthickening |h| (tsupport η) ⊆ Ω :=
@@ -293,11 +292,11 @@ theorem nirenberg_master_inequality_nonsmooth
         DifferentialGeometry.Analysis.Sobolev.diffQuot k h u x
       ∂(volume : Measure EuclN) with hC3_def
     set Q : ℝ := ∫ x, B.c x * u x *
-        (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           k h η u) x
       ∂(volume : Measure EuclN) with hQ_def
     set R : ℝ := ∫ x, f x *
-        (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           k h η u) x
       ∂(volume : Measure EuclN) with hR_def
     have h_sub_eq : P + C1 + C2 + C3 + Q = R := h_sub
@@ -305,74 +304,74 @@ theorem nirenberg_master_inequality_nonsmooth
     have hP_alt : P = R - C1 - C2 - C3 - Q := by linarith
     rw [hP_alt] at h_principal_le
     have h_v_support : tsupport
-        (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           k h η u) ⊆ Ω :=
       ((tsupport_nirenbergTestFunction_subset
         (d := d) η u k h)).trans h_thick
     have h_Q_to_Ω :
         ∫ x, B.c x * u x *
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u) x ∂(volume : Measure EuclN) =
           ∫ x in Ω, B.c x * u x *
-            (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u) x ∂(volume : Measure EuclN) := by
       have h_zero_compl : ∀ x ∉ Ω,
           B.c x * u x *
-            (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u) x = 0 := by
         intro x hx
         have hx_not :
             x ∉ tsupport
-              (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+              (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
                 k h η u) := fun hin => hx (h_v_support hin)
         have h_zero :
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u) x = 0 := image_eq_zero_of_notMem_tsupport hx_not
         rw [h_zero]; ring
       have h_eq_int :
           ∫ x in Ω, B.c x * u x *
-              (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+              (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
                 k h η u) x ∂(volume : Measure EuclN) =
             ∫ x, B.c x * u x *
-              (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+              (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
                 k h η u) x ∂(volume : Measure EuclN) :=
         setIntegral_eq_integral_of_forall_compl_eq_zero
           (μ := (volume : Measure EuclN)) (s := Ω)
           (f := fun x => B.c x * u x *
-            (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u) x) h_zero_compl
       exact h_eq_int.symm
     have h_R_to_Ω :
         ∫ x, f x *
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u) x ∂(volume : Measure EuclN) =
           ∫ x in Ω, f x *
-            (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u) x ∂(volume : Measure EuclN) := by
       have h_zero_compl : ∀ x ∉ Ω,
           f x *
-            (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u) x = 0 := by
         intro x hx
         have hx_not :
             x ∉ tsupport
-              (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+              (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
                 k h η u) := fun hin => hx (h_v_support hin)
         have h_zero :
-          (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u) x = 0 := image_eq_zero_of_notMem_tsupport hx_not
         rw [h_zero]; ring
       have h_eq_int :
           ∫ x in Ω, f x *
-              (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+              (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
                 k h η u) x ∂(volume : Measure EuclN) =
             ∫ x, f x *
-              (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+              (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
                 k h η u) x ∂(volume : Measure EuclN) :=
         setIntegral_eq_integral_of_forall_compl_eq_zero
           (μ := (volume : Measure EuclN)) (s := Ω)
           (f := fun x => f x *
-            (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u) x) h_zero_compl
       exact h_eq_int.symm
     have h_triangle : R - C1 - C2 - C3 - Q ≤ |R| + |C1| + |C2| + |C3| + |Q| := by
@@ -391,11 +390,11 @@ theorem nirenberg_master_inequality_nonsmooth
         linarith [abs_nonneg Q]
       linarith
     have h_Q_abs_eq : |Q| = |∫ x in Ω, B.c x * u x *
-        (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           k h η u) x ∂(volume : Measure EuclN)| := by
       rw [hQ_def, h_Q_to_Ω]
     have h_R_abs_eq : |R| = |∫ x in Ω, f x *
-        (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
           k h η u) x| := by
       rw [hR_def, h_R_to_Ω]
     have h_combine : B.lam * I ≤ |C1| + |C2| + |C3| + |R| + |Q| := by
@@ -408,18 +407,18 @@ theorem nirenberg_master_inequality_nonsmooth
         ∂(volume : Measure EuclN) ≤
         |C1| + |C2| + |C3| +
         |∫ x in Ω, f x *
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x| +
         |∫ x in Ω, B.c x * u x *
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             k h η u x ∂(volume : Measure EuclN)| := by
       rw [← h_R_abs_eq, ← h_Q_abs_eq]
       exact h_combine
     exact h_combine_final
-  exact nirenberg_master_inequality_after_young_nonsmooth (d := d) B hu_l2
+  exact MasterInequality.nirenberg_master_inequality_after_young_nonsmooth (d := d) B hu_l2
     hf_l2_local hg_l2 hη_top hη_support hη_range hN h_fderiv_eta
     hΩ' hΩ'_closure hΩ'_compact hh_support_in_Ω' k
     h_FK_diffQuot_u_bound h_v_test_sq_bound
     h_master_nonsmooth
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitutionNonSmooth
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity

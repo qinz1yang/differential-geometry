@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Set Metric
 open scoped ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem linearDimension_eq_dimH_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -93,4 +93,4 @@ theorem linearDimension_open_eq_of_local_comparison_and_dimH
     le_antisymm hupper (by rw [hlinear, hglobal]; exact hlower)
   exact ⟨heq, heq.trans (hlinear.trans (hglobal.trans (hopen U hU hne).symm))⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

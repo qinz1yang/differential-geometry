@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem rawPiece_of_not_isBall (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
@@ -29,7 +29,7 @@ theorem rawPiece_of_not_isBall (hsph : D.sphereSeamCount = 0) (hbad : D.badVerte
       (fib : SlimFibre P p) (hcl : (𝓡∂ 3).boundary P.Piece = ∅),
       D.vertex k = .slim P (.overCircle p hp hsub fib hcl))
     (k : Fin D.vertexCount) (hk : ¬ (D.vertex k).IsBall) :
-    ∃ X : CompactCarrier.{u}, Nonempty (RawGraphPresentation X) ∧
+    ∃ X : CompactCarrier.{u}, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation X) ∧
       Nonempty (X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ (D.vertex k).piece.Piece) :=
   Vertex.rawPiece_of_torusFaced _ (D.torusFaced_of_not_isBall hsph hbad hnz hslim k hk)
 

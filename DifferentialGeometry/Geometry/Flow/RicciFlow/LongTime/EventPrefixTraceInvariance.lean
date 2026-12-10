@@ -11,7 +11,6 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -24,7 +23,7 @@ variable (K : RetainedCoreHistory.{u})
 
 theorem ballScalar_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     (ρ B : ℝ)
@@ -41,12 +40,12 @@ theorem ballScalar_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     cast (congrArg (fun m => (K.stage m).Carrier) hl.symm) z
   have hzz : HEq z z' := (cast_heq _ _).symm
   have hz' := K.mem_ball_of_eventPrefix j hjT hTj τ τ' hττ p z p' z' hp hzz ρ hz
-  rw [ObservedHistory.metricScalarAt_eventPrefix_eq K j hjT hTj τ τ' hττ z z' hzz]
+  rw [EventData.ObservedHistory.metricScalarAt_eventPrefix_eq K j hjT hTj τ τ' hττ z z' hzz]
   exact h z' hz'
 
 theorem traceScalar_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     (ρ δ B : ℝ)
@@ -88,7 +87,7 @@ theorem traceScalar_eventPrefix (j : Fin K.eventCount) {T : ℝ}
 
 theorem isTracedRegion_eventPrefix' (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (E : ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
+    (E : EventData.ObservedHistory.{u}) (hE : E = (K.eventPrefix j T hjT hTj).toHistory)
     (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
     (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p')
     {ρ δ C : ℝ} (h : K.toHistory.isTracedRegion τ' p' ρ δ C) : E.isTracedRegion τ p ρ δ C := by
@@ -102,14 +101,14 @@ namespace ObservedHistory
 variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
   {hjt : ∀ n, (K n).time (j n).castSucc < t n} {htj : ∀ n, t n < (K n).time (j n).succ}
   {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon} {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}
-  {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
+  {Hs : ℕ → EventData.ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
   {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ}
 
-theorem depthExtendable_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.depthExtendable_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {ψ : ℕ → ℕ} {T : ℝ}
-    (h : DepthExtendable (fun n => (K n).toHistory) σ y R ψ T) :
-    DepthExtendable Hs ts ys R ψ T := by
+    (h : EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) σ y R ψ T) :
+    EventData.ObservedHistory.DepthExtendable Hs ts ys R ψ T := by
   intro A hA
   obtain ⟨C, hC, hev⟩ := h A hA
   refine ⟨C, hC, ?_⟩
@@ -117,7 +116,7 @@ theorem depthExtendable_eventPrefix
   exact (K (ψ i)).isTracedRegion_eventPrefix' (j (ψ i)) (hjt (ψ i)) (htj (ψ i)) (Hs (ψ i))
     (hHs (ψ i)) (ts (ψ i)) (σ (ψ i)) (hσ (ψ i)) (ys (ψ i)) (y (ψ i)) (hys (ψ i)) hi
 
-theorem hsurvive_K_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hsurvive_K_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {Cst : ℝ≥0}
     (hE : ∀ A T Q : ℝ, 0 < A → 0 < T → 2 ≤ Q → 4 * (Cst : ℝ) * Q * T ≤ 1 →
@@ -143,11 +142,11 @@ theorem hsurvive_K_of_eventPrefix
     (hn ((K n).ballScalar_eventPrefix (j n) (hjt n) (htj n) (Hs n) (hHs n) (ts n) (σ n)
       (hσ n) (ys n) (y n) (hys n) _ _ hball))
 
-theorem hextend_K_of_eventPrefix
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.hextend_K_of_eventPrefix
     (hHs : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory)
     (hσ : ∀ n, (ts n : ℝ) = σ n) (hys : ∀ n, HEq (ys n) (y n)) {Cst : ℝ≥0}
     (hE : ∀ σs : ℕ → ℕ, StrictMono σs → ∀ Tstar M : ℝ, 0 < Tstar → 0 ≤ M →
-      (∀ T : ℝ, 0 < T → T < Tstar → DepthExtendable Hs ts ys R σs T) →
+      (∀ T : ℝ, 0 < T → T < Tstar → EventData.ObservedHistory.DepthExtendable Hs ts ys R σs T) →
       (∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       ∀ x ∈ riemannianBallOf ((Hs (σs i)).stageMetric
           ((Hs (σs i)).activeStage (ts (σs i))) (ts (σs i))) (ys (σs i))
@@ -162,9 +161,9 @@ theorem hextend_K_of_eventPrefix
           (Bt.point ((Hs (σs i)).activeStage w) le_rfl
             ((Hs (σs i)).activeStage_mono hwt)) ≤
           M * R (σs i)) →
-      DepthExtendable Hs ts ys R σs (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1)))) :
+      EventData.ObservedHistory.DepthExtendable Hs ts ys R σs (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1)))) :
     ∀ σs : ℕ → ℕ, StrictMono σs → ∀ Tstar M : ℝ, 0 < Tstar → 0 ≤ M →
-      (∀ T : ℝ, 0 < T → T < Tstar → DepthExtendable (fun n => (K n).toHistory) σ y R σs T) →
+      (∀ T : ℝ, 0 < T → T < Tstar → EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) σ y R σs T) →
       (∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       ∀ x ∈ riemannianBallOf ((K (σs i)).toHistory.stageMetric
           ((K (σs i)).toHistory.activeStage (σ (σs i))) (σ (σs i))) (y (σs i))
@@ -179,11 +178,11 @@ theorem hextend_K_of_eventPrefix
           (Bt.point ((K (σs i)).toHistory.activeStage w) le_rfl
             ((K (σs i)).toHistory.activeStage_mono hwt)) ≤
           M * R (σs i)) →
-      DepthExtendable (fun n => (K n).toHistory) σ y R σs
+      EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) σ y R σs
         (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))) := by
   intro σs hσs Tstar M hT hM hext hanc
-  refine depthExtendable_of_eventPrefix hHs hσ hys
-    (hE σs hσs Tstar M hT hM (fun T hT0 hTl => depthExtendable_eventPrefix hHs hσ hys
+  refine EventData.ObservedHistory.depthExtendable_of_eventPrefix hHs hσ hys
+    (hE σs hσs Tstar M hT hM (fun T hT0 hTl => EventData.ObservedHistory.depthExtendable_eventPrefix hHs hσ hys
       (hext T hT0 hTl)) ?_)
   intro T' h1 h2 A hA
   filter_upwards [hanc T' h1 h2 A hA] with i hi

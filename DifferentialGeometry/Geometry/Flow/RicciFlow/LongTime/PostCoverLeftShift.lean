@@ -59,18 +59,17 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 theorem postCover (R : GeometricCutoffRecord H i p) (q : (H.stage i.succ).Carrier) :
     (∃ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
@@ -87,7 +86,7 @@ end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-theorem left_dichotomy_good (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.left_dichotomy_good (H : EventData.ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (σ : ℝ) :
     (∀ δ : ℝ, 0 < δ → ∃ v : Icc (0 : ℝ) H.horizon, σ - δ < v ∧ (v : ℝ) < σ ∧
       ∃ z : (H.stageAt v).Carrier, ¬ H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z) ∨
@@ -107,7 +106,7 @@ end ObservedHistory
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 theorem spatial_of_post_cap (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
@@ -123,9 +122,9 @@ theorem spatial_of_post_cap (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
     congrArg H.stage (H.activeStage_stageTime i.succ)
   have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
       (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
+    (EventData.ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
-  exact (ObservedHistory.spatial_iff_heq hP hg hy).mpr (hcapW b x)
+  exact (EventData.ObservedHistory.spatial_iff_heq hP hg hy).mpr (hcapW b x)
 
 theorem false_of_stage_cap (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
@@ -136,7 +135,7 @@ theorem false_of_stage_cap (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ} {
     (hy : HEq y ((R.static b).inclusion ((R.static b).witness.cap x)))
     (hsel : ¬ H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime (H.stageTime i.succ) y) :
     False :=
-  hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
+  hsel ((EventData.ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
     (Or.inl (H.boundary_of_stageTime i.succ))).mpr
       (R.spatial_of_post_cap hcapW b x hy))
 
@@ -160,25 +159,25 @@ theorem stage_class_left_bad (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
   have hP : H.stageAt (H.stageTime i.succ) = H.stage i.succ :=
     congrArg H.stage (H.activeStage_stageTime i.succ)
   obtain ⟨q, hq⟩ : ∃ q : (H.stage i.succ).Carrier, HEq y q :=
-    ⟨cast (congrArg OrientedThreeStage.Carrier hP) y, (cast_heq _ _).symm⟩
+    ⟨cast (congrArg DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.Carrier hP) y, (cast_heq _ _).symm⟩
   have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
       (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
+    (EventData.ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
   rcases R.postCover q with ⟨b, x, hbx⟩ | ⟨p', hcross⟩
   · exact (R.false_of_stage_cap hcapW b x (hq.trans (heq_of_eq hbx)) hsel).elim
-  · rcases ObservedHistory.left_dichotomy_good H (eps := eps) (C1 := C1) (C2 := C2)
+  · rcases EventData.ObservedHistory.left_dichotomy_good H (eps := eps) (C1 := C1) (C2 := C2)
         (Ctime := Ctime) (H.time i.succ) with h | h
     · exact h
-    · exact (hsel ((ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
+    · exact (hsel ((EventData.ObservedHistory.hasSpatialCanonicalTimeControl_iff_of_boundary
         (Or.inl (H.boundary_of_stageTime i.succ))).mpr
-          ((ObservedHistory.spatial_iff_heq hP hg hq).mpr (hstab p' q hcross h)))).elim
+          ((EventData.ObservedHistory.spatial_iff_heq hP hg hq).mpr (hstab p' q hcross h)))).elim
 
 end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-theorem leftShift_params {R R' L σ σ' : ℝ} (hR : 0 < R) (hRR' : R / 2 ≤ R') (hL : 0 ≤ L)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.leftShift_params {R R' L σ σ' : ℝ} (hR : 0 < R) (hRR' : R / 2 ≤ R') (hL : 0 ≤ L)
     (hshift : σ - σ' ≤ L ^ 2 / (2 * R)) :
     4 * R ≤ 8 * R' ∧ σ - L ^ 2 / R ≤ σ' - (L / 2) ^ 2 / R' ∧
       (L / 2) / Real.sqrt R' ≤ (3 / 4) * (L / Real.sqrt R) := by
@@ -207,11 +206,11 @@ theorem leftShift_params {R R' L σ σ' : ℝ} (hR : 0 < R) (hRR' : R / 2 ≤ R'
   rw [this]
   nlinarith
 
-theorem rerun_dist_le {R R' L : ℝ} (hR : 0 < R) (hL : 0 ≤ L) (hRR' : R / 2 ≤ R')
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.rerun_dist_le {R R' L : ℝ} (hR : 0 < R) (hL : 0 ≤ L) (hRR' : R / 2 ≤ R')
     {D0 D1 d : ℝ≥0∞} (hcen : D1 ≤ D0 + ENNReal.ofReal (L / (4 * Real.sqrt R)))
     (hd : d ≤ D1 + ENNReal.ofReal ((L / 2) / Real.sqrt R')) :
     d ≤ D0 + ENNReal.ofReal (L / Real.sqrt R) := by
-  obtain ⟨-, -, h3⟩ := leftShift_params (σ := 0) (σ' := 0) hR hRR' hL
+  obtain ⟨-, -, h3⟩ := EventData.ObservedHistory.leftShift_params (σ := 0) (σ' := 0) hR hRR' hL
     (by simp only [sub_self]; positivity)
   have ha : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   refine hd.trans ((add_le_add hcen le_rfl).trans ?_)
@@ -221,7 +220,7 @@ theorem rerun_dist_le {R R' L : ℝ} (hR : 0 < R) (hL : 0 ≤ L) (hRR' : R / 2 �
   rw [this]
   linarith
 
-theorem leftShift_rerun {H : ObservedHistory.{u}} {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.leftShift_rerun {H : EventData.ObservedHistory.{u}} {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T aSeed σ σ' : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : σ ≤ T) (has : aSeed ≤ σ)
     (hσσ : σ' ≤ σ) (has' : aSeed ≤ σ') {pT : (H.stageAt T).Carrier}
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
@@ -260,11 +259,11 @@ theorem leftShift_rerun {H : ObservedHistory.{u}} {eps C1 C2 : ℝ} {Ctime : ℝ
         8 * R' ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) z →
         H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z := by
   intro v hav hvs hwin z hd hq
-  obtain ⟨h4, hw, -⟩ := leftShift_params (σ := (σ : ℝ)) (σ' := (σ' : ℝ)) hR hRR' hL hshift
+  obtain ⟨h4, hw, -⟩ := EventData.ObservedHistory.leftShift_params (σ := (σ : ℝ)) (σ' := (σ' : ℝ)) hR hRR' hL hshift
   exact hgood v hav (hvs.trans hσσ) (hw.trans hwin) z
-    (rerun_dist_le hR hL hRR' hcen hd) (h4.trans hq)
+    (EventData.ObservedHistory.rerun_dist_le hR hL hRR' hcen hd) (h4.trans hq)
 
-theorem left_bad_sequence_of_stage_class {Kh : ℕ → ObservedHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.left_bad_sequence_of_stage_class {Kh : ℕ → EventData.ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {i : ∀ n, Fin (Kh n).eventCount} {pp : ℕ → CutoffParameters}
     (R : ∀ n, GeometricCutoffRecord (Kh n) (i n) (pp n))
     (hcapW : ∀ n (b : ((Kh n).event (i n)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),

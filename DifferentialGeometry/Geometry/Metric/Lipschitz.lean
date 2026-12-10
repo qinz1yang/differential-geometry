@@ -11,8 +11,8 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped ENNReal Manifold NNReal Topology
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential
 
 namespace DifferentialGeometry.Geometry
 
@@ -22,8 +22,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lipschitzWith_of_norm_grad_le
     [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)]
     [SigmaCompactSpace M] [ConnectedSpace M]
@@ -71,10 +71,10 @@ theorem lipschitzWith_of_norm_grad_le
       riemannianEDist_ne_top (I := I) x y
     obtain ⟨v, hv_end, hv_norm⟩ :=
       minExp_of_ne_top (I := I) g hEnorm x y hfin
-    let gamma : ℝ → M := intrinsicGeodesic (I := I) g hEnorm x v
+    let gamma : ℝ → M := Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm x v
     have hgamma_smooth : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 gamma := by
       exact contMDiffOn_univ.mp
-        (intrinsicGeodesic_contMDiffOn (I := I) g hEnorm x v)
+        (Intrinsic.Geodesic.intrinsicGeodesic_contMDiffOn (I := I) g hEnorm x v)
     have hderiv : ∀ t : ℝ, HasDerivAt (fun s : ℝ => u (gamma s))
         (NormedSpace.fromTangentSpace (u (gamma t))
           (mfderiv I (modelWithCornersSelf ℝ ℝ) u (gamma t)
@@ -100,7 +100,7 @@ theorem lipschitzWith_of_norm_grad_le
       have hdu : mfderiv I (modelWithCornersSelf ℝ ℝ) u (gamma t) w =
           g.inner (gamma t) (gradFun (I := I) g u (gamma t)) w := by
         exact (inner_gradFun (I := I) g u (gamma t) w).symm
-      have hcs := abs_inner_le_sqrt_mul_sqrt (I := I) g (gamma t)
+      have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g (gamma t)
         (gradFun (I := I) g u (gamma t)) w
       have hspeed_sq : g.inner (gamma t) w w = g.inner x v v := by
         rw [hw_eq]
@@ -133,7 +133,7 @@ theorem lipschitzWith_of_norm_grad_le
         (fun t _ => (hderiv t).hasDerivWithinAt)
         (fun t _ => hbound t)
       have hgamma_zero : gamma 0 = x :=
-        intrinsicGeodesic_zero (I := I) g hEnorm x v
+        Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm x v
       have hgamma_one : gamma 1 = y := by
         exact hv_end
       simpa only [hgamma_zero, hgamma_one, Real.norm_eq_abs] using hmv

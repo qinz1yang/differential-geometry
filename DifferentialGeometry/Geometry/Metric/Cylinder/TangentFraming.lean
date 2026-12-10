@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleCompSm
 public import DifferentialGeometry.Geometry.DifferentialForm.Defs
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 
+open DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+
 @[expose] public section
 
 set_option autoImplicit false

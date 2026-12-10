@@ -12,26 +12,26 @@ noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage (metricBall_heq ballVolume_heq)
+open DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage (metricBall_heq ballVolume_heq)
 
 universe u
 
-def castPoint {P Q : OrientedThreeStage.{u}} (h : P = Q)
+def castPoint {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q)
     (p : P.Carrier) : Q.Carrier := h ▸ p
 
-private theorem castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
+private theorem castPoint_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q)
     (p : P.Carrier) : HEq (castPoint h p) p := by
   cases h
   exact HEq.rfl
 
 private theorem crossing_iff_of_translated_event
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {E' : RetainedCoreEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a + c) (hs : s' = s + c)
@@ -158,8 +158,8 @@ theorem stageMetric_shift_heq
       rw [A.stageIndex_last]
       exact hfinal t
   | cast i =>
-      rw [A.stageIndex_castSucc, ObservedHistory.stageMetric_castSucc_apply,
-        ObservedHistory.stageMetric_castSucc_apply]
+      rw [A.stageIndex_castSucc, EventData.ObservedHistory.stageMetric_castSucc_apply,
+        EventData.ObservedHistory.stageMetric_castSucc_apply]
       have h := A.incoming_metric_heq i (t + c)
       rw [add_sub_cancel_right] at h
       exact h
@@ -312,7 +312,7 @@ theorem traceEquiv_symm_point_heq {first last : Fin (K.eventCount + 1)} {hle : f
 
 end AffineEventPrefix
 
-def traceIndexEquiv {H : ObservedHistory.{u}}
+def traceIndexEquiv {H : EventData.ObservedHistory.{u}}
     {first last first' last' : Fin (H.eventCount + 1)}
     (hf : first' = first) (hl : last' = last) (hle : first ≤ last) (hle' : first' ≤ last')
     (p : (H.stage last).Carrier) (p' : (H.stage last').Carrier) (hp : HEq p' p) :
@@ -322,7 +322,7 @@ def traceIndexEquiv {H : ObservedHistory.{u}}
   cases eq_of_heq hp
   exact Equiv.refl _
 
-private theorem traceIndexEquiv_point_heq {H : ObservedHistory.{u}}
+private theorem traceIndexEquiv_point_heq {H : EventData.ObservedHistory.{u}}
     {first last first' last' : Fin (H.eventCount + 1)}
     (hf : first' = first) (hl : last' = last) (hle : first ≤ last) (hle' : first' ≤ last')
     (p : (H.stage last).Carrier) (p' : (H.stage last').Carrier) (hp : HEq p' p)
@@ -337,7 +337,7 @@ private theorem traceIndexEquiv_point_heq {H : ObservedHistory.{u}}
   cases hj
   exact HEq.rfl
 
-private theorem controlled_of_regular {H : ObservedHistory.{u}}
+private theorem controlled_of_regular {H : EventData.ObservedHistory.{u}}
     {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {p : (H.stageAt t).Carrier}
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (r : ℝ)
@@ -369,7 +369,7 @@ private theorem controlled_of_regular {H : ObservedHistory.{u}}
       (hg := congr_arg_heq (fun j => H.stageMetric j (v : ℝ)) hav)
       (hx := BackwardPointTrace.point_heq B hav _ _ _ _)
   rw [heq] at hb
-  have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
+  have hx := EventData.MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
     (p := ⟨B.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl),
       (B.crossing i hf hl).mem_terminalRegularRegion (H.event i)⟩) (B.crossing i hf hl)
   change r ^ 4 * normSq0S (H.event i).terminal.metric _ 4 (metricRm04At _ _) ≤ 1
@@ -520,13 +520,13 @@ theorem ball_volume_shift_eq (hhor : J.horizon = K.horizon + c)
       HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (t + c))
         (K.toHistory.stageMetric (Fin.last K.eventCount) t))
     (t : Icc (0 : ℝ) K.horizon) (p : (K.toHistory.stageAt t).Carrier) (r : ℝ) :
-    riemannianVolumeMeasure ThreeModel (J.toHistory.stageAt (A.shiftTime hhor t)).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (J.toHistory.stageAt (A.shiftTime hhor t)).Carrier
       (J.toHistory.stageMetric (J.toHistory.activeStage (A.shiftTime hhor t)) (A.shiftTime hhor t))
       (riemannianBallOf
         (J.toHistory.stageMetric (J.toHistory.activeStage (A.shiftTime hhor t))
           (A.shiftTime hhor t))
         ((A.stageAt_shift_eq hhor t).symm ▸ p) r) =
-    riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt t).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt t).Carrier
       (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
       (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p r) :=
   ballVolume_heq (A.stageAt_shift_eq hhor t)

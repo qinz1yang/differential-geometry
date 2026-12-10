@@ -8,9 +8,9 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Uniform
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (nonempty_incomingBackwardNeck_record_of_selected_restrictions)
+open DifferentialGeometry.RicciFlow.Surgery.Contract (nonempty_incomingBackwardNeck_record_of_selected_restrictions)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (incoming_terminal_and_poincareStandardDiscarded_of_retainedEvent_heq)
+open DifferentialGeometry.RicciFlow.Surgery.Contract (incoming_terminal_and_poincareStandardDiscarded_of_retainedEvent_heq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (hasCanonicalCutoffRecords_of_appendEvent_eq)
 
 set_option autoImplicit false
@@ -18,39 +18,40 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff NNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧
-    ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
+    ∃ (fixed : StaticCap.StaticCapScaffold) (recenterConstant : ℝ),
     (4 ≤ recenterConstant ∧ ∃ (A : ℝ) (hA : 0 < A),
-      fixed = StaticCapScaffold.ofCollarLength A hA ∧
+      fixed = StaticCap.StaticCapScaffold.ofCollarLength A hA ∧
       StandardCap.StaticCollarAdmits.{0, 0, u} A hA) ∧
     ∃ εcoarse : ℝ, 0 < εcoarse ∧
     ∀ (Dtrace r tol a₀ : ℝ) (Ctime : ℝ≥0), 0 < a₀ → 0 < tol → tol ≤ 1 / 1000 →
-      StandardCap.transitionEnd + tol⁻¹ + 1 < r → 64 * (r + tol⁻¹) < Dtrace →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + tol⁻¹ + 1 < r → 64 * (r + tol⁻¹) < Dtrace →
     ∃ εold δold : ℝ, 0 < εold ∧ 0 < δold ∧
-    ∀ Dcap : ℝ, 0 < Dcap → StandardCap.transitionEnd < Dcap + 1 →
+    ∀ Dcap : ℝ, 0 < Dcap → DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap + 1 →
     ∀ m : ℕ, ∀ accuracy : ℝ, 0 < accuracy →
     ∀ ηrecord : ℝ, 0 < ηrecord →
     ∀ a : ℝ, 0 < a →
     ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ δ ε₀ Λq : ℝ, 0 < δ ∧ δ < 1 ∧ δ ≤ ηrecord ∧ 0 < ε₀ ∧ 0 < Λq ∧
     ∀ q0 : ℝ, 0 < q0 →
-    ∀ {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
-      (H : RetainedCoreHistory.{u}) (initial : InitialIdentification P₀ g₀ H.toHistory),
+    ∀ {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+      (H : Surgery.Topology.RetainedCoreHistory.{u}) (initial : Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory),
       H.time (Fin.last H.eventCount) = H.horizon →
     ∀ (s : ℝ)
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
-      (stepParameters : CutoffParameters)
+      (stepParameters : Surgery.Topology.CutoffParameters)
       (_ : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount)),
     a ≤ s →
@@ -64,9 +65,9 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
       terminal := L
       singular := hsing
       parameters := stepParameters }
-    ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount,
-      GeometricCutoffRecord H.toHistory j parameters),
-    (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+    ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount,
+      Surgery.Topology.GeometricCutoffRecord H.toHistory j parameters),
+    (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
     (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
     (∀ j b, (records j).delta b ≤ δold) → parameters.modelAccuracy ≤ εold →
     Dtrace + 1 ≤ parameters.modelRadius → ⌈tol⁻¹⌉₊ + 2 ≤ parameters.modelOrder →
@@ -95,35 +96,35 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
           parameters.fixed.collarLength parameters.fixed.collar_pos parameters.modelRadius
           parameters.modelOrder parameters.modelAccuracy)
       (Jbig : ∀ j : Fin H.eventCount, (H.toHistory.event j).RetainedBoundaryIndex →
-        standardCapWindow parameters.modelRadius → (H.stage j.succ).Carrier),
-    (∀ j b, IsSmoothEmbedding ThreeModel ThreeModel ∞ (Jbig j b)) →
-    (∀ j b y (v z : TangentSpace ThreeModel y), (w j b).windowMetric.inner y v z =
+        StaticCap.standardCapWindow parameters.modelRadius → (H.stage j.succ).Carrier),
+    (∀ j b, IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Jbig j b)) →
+    (∀ j b y (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y), (w j b).windowMetric.inner y v z =
       ((records j).static b).neck.scale * (H.initialMetric j.succ).inner (Jbig j b y)
-        (mfderiv ThreeModel ThreeModel (Jbig j b) y v)
-        (mfderiv ThreeModel ThreeModel (Jbig j b) y z)) →
-    (∀ j b z, ∃ u : standardCapWindow parameters.modelRadius,
-      ‖u.val‖ ≤ StandardCap.transitionEnd ∧
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig j b) y v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Jbig j b) y z)) →
+    (∀ j b z, ∃ u : StaticCap.standardCapWindow parameters.modelRadius,
+      ‖u.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       Jbig j b u = ((records j).static b).inclusion (((records j).static b).witness.cap z)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ εcoarse →
       ∀ {εc Qc : ℝ}, 0 < εc → εc ≤ ε → εc ≤ ε₀ → P.FineCutNecks εc Qc →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q → Λq * max q0 1 ≤ Q → Qc ≤ Q →
-      ∃ (Qout : OrientedThreeStage.{u}) (E : MetricCutCapEvent D.stage Qout D.startTime D.endTime)
+      ∃ (Qout : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (E : EventData.MetricCutCapEvent D.stage Qout D.startTime D.endTime)
         (hOld : E.old = E.transition.trace.retainedCore)
-        (K : RetainedCoreHistory.{u}) (initialK : InitialIdentification P₀ g₀ K.toHistory)
-        (i : Fin K.eventCount) (parameters : CutoffParameters)
+        (K : Surgery.Topology.RetainedCoreHistory.{u}) (initialK : Surgery.Topology.InitialIdentification P₀ g₀ K.toHistory)
+        (i : Fin K.eventCount) (parameters : Surgery.Topology.CutoffParameters)
         (n : ℕ) (δOriginal : Fin n → ℝ) (kOriginal : Fin n → ℕ)
-        (NOriginal : ∀ j, NormalizedNeck (K.toHistory.event i).terminal.metric
+        (NOriginal : ∀ j, StaticCap.NormalizedNeck (K.toHistory.event i).terminal.metric
           (δOriginal j) (kOriginal j))
         (hδOriginal : ∀ j, δOriginal j ≤ δ)
-        (rotation : Fin n → ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-        (hmark : ∀ j, DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (rotation j)
+        (rotation : Fin n → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+        (hmark : ∀ j, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rotation j)
           spherePoint = (NOriginal j).sphereMark)
         (side : Fin n → Bool)
         (horder : ∀ j, max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4) ≤ kOriginal j)
         (hδ1 : δ < 1)
         (Nrecord : (K.toHistory.event i).transition.trace.tubes.Index →
-          NormalizedNeck (K.toHistory.event i).terminal.metric δ
+          StaticCap.NormalizedNeck (K.toHistory.event i).terminal.metric δ
             (max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)))
         (eOriginal : Fin n ≃ (K.toHistory.event i).transition.trace.tubes.Index),
         0 < Q ∧ E.incoming = D.slab ∧ HEq E.terminal D.terminal ∧
@@ -134,7 +135,7 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
         i.val = H.eventCount ∧ K.stage i.castSucc = D.stage ∧ K.time i.castSucc = D.startTime ∧
         K.stage i.succ = Qout ∧ K.time i.succ = D.endTime ∧
         HEq (K.coreEvent i) (E.toRetainedCoreEvent hOld) ∧
-        (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
+        (∃ (Eappend : EventData.MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
           (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
@@ -161,10 +162,10 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
         (∀ j, Nrecord (eOriginal j) =
           (((NOriginal j).monoDelta (hδOriginal j) hδ1).rotatedDatum
             (rotation j) (hmark j) (side j)).oriented.toNormalizedNeck.lowerOrder (horder j)) ∧
-        (∀ j (z : TubeDomain) (hz : (z.1, z.2.val) ∈ neckBuffer δ),
+        (∀ j (z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain) (hz : (z.1, z.2.val) ∈ StaticCap.neckBuffer δ),
           (K.toHistory.event i).transition.trace.tubes.tube j z =
             ((Nrecord j).chart ⟨(z.1, z.2.val), hz⟩).val) ∧
-        (∃ Record : GeometricCutoffRecord K.toHistory i parameters,
+        (∃ Record : Surgery.Topology.GeometricCutoffRecord K.toHistory i parameters,
           Record.delta = (fun _ => δ) ∧
           Record.order = (fun _ => max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)) ∧
           HEq Record.neck Nrecord ∧ (∀ j, (Record.neck j).scale = Q) ∧
@@ -172,11 +173,11 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
           (∀ b, (Record.static b).witness.HasRadialCoordinates) ∧
           Record.DeepNecks (5 / 4)) ∧
         (∃ Kvol : Set D.slab.terminalRegularOpen, IsCompact Kvol ∧
-          riemannianVolumeMeasure ThreeModel Qout.Carrier E.outputMetric univ + ENNReal.ofReal
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Qout.Carrier E.outputMetric univ + ENNReal.ofReal
             ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
-          riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) ∧
-        (parameters.modelAccuracy ≤ 1 / 2 → StandardCap.standardCapL + 1 ≤ parameters.modelRadius →
+        (parameters.modelAccuracy ≤ 1 / 2 → DifferentialGeometry.Geometry.Neck.standardCapL + 1 ≤ parameters.modelRadius →
           E.HasUniformDistanceScalar Cdist ∧
           (K.toHistory.event i).HasUniformDistanceScalar Cdist) := by
   obtain ⟨Cdist, hCdist, fixed, c, hc, εcoarse, hεcoarse, hfactory⟩ :=
@@ -184,7 +185,7 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
   refine ⟨Cdist, hCdist, fixed, c, hc, εcoarse, hεcoarse, ?_⟩
   intro Dtrace r tol a₀ Ctime ha₀ htol htolsmall hr hfit
   obtain ⟨εold, δold, hεold, hδold, hthreshold⟩ :=
-    exists_uniform_selected_neck_retained_append_backwardDeep Dtrace r tol a₀ Ctime ha₀ htol
+    Surgery.Topology.exists_uniform_selected_neck_retained_append_backwardDeep Dtrace r tol a₀ Ctime ha₀ htol
       htolsmall hr hfit (θ := 5 / 4) (by norm_num) (by norm_num)
   refine ⟨εold, δold, hεold, hδold, ?_⟩
   intro Dcap hDcap hDfit m accuracy haccuracy ηrecord hηrecord a ha phi hphi
@@ -269,7 +270,7 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
   have hvol := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hcapNew := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hDistance := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
-  have hBdeep : ∀ j, Nonempty (IncomingBackwardNeckDeep K.toHistory i
+  have hBdeep : ∀ j, Nonempty (Surgery.Topology.IncomingBackwardNeckDeep K.toHistory i
       (((NOriginal j).monoDelta (hδOriginal j) hδ1').lowerOrder (horderN j)) (Real.sqrt Q⁻¹)
       (5 / 4)) := by
     clear hfactory hmake hthreshold hrecord hvol hcapNew hDistance htail
@@ -308,13 +309,13 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
     have hsc : (((NOriginal j).monoDelta (hδOriginal j) hδ1').lowerOrder (horderN j)).scale = Q :=
       hscale j
     simpa only [hsc] using hb
-  have hB := fun j => (hBdeep j).map IncomingBackwardNeckDeep.toIncomingBackwardNeck
+  have hB := fun j => (hBdeep j).map Surgery.Topology.IncomingBackwardNeckDeep.toIncomingBackwardNeck
   have hBrecord := nonempty_incomingBackwardNeck_record_of_selected_restrictions
     NOriginal hδOriginal hδ1' horderN rotation hmarkN side Nrecord eOriginal hNrecord hB
   obtain ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows, hRecordCoordinates⟩ :=
     hrecord hBrecord
   have hRecordDeep : Record.DeepNecks (5 / 4) :=
-    GeometricCutoffRecord.deepNecks_of_selected_restrictions NOriginal hδOriginal hδ1' horderN
+    Surgery.Topology.GeometricCutoffRecord.deepNecks_of_selected_restrictions NOriginal hδOriginal hδ1' horderN
       rotation hmarkN side Nrecord eOriginal hNrecord hBdeep Record hRecordDelta hRecordOrder
       hRecordNeck hRecordScale
   refine ⟨hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
@@ -324,4 +325,4 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
     ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows,
       hRecordCoordinates, hRecordDeep⟩, hvol, hcapNew, hDistance⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

@@ -43,7 +43,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -55,7 +55,7 @@ theorem contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Bou
     letI := A.charts
     letI := A.smoothManifold
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) I ∞
-      (Prod.fst : M × Surgery.Topology.Circle → M) := by
+      (Prod.fst : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M) := by
   let := A.charts
   let := A.smoothManifold
   intro z
@@ -65,13 +65,13 @@ theorem contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Bou
     rw [← hw, hEqΦ hwΦ]
     exact Φ.toPartialEquiv.map_source hwΦ
   have hsmooth : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞
-      (Prod.fst : M × Surgery.Topology.Circle → M) Φ.target := by
+      (Prod.fst : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M) Φ.target := by
     refine ((contMDiff_fst (I := I) (J := 𝓘(ℝ, ℝ)) (M := M) (N := ℝ)).comp_contMDiffOn
       Φ.symm.contMDiffOn_toFun).congr (fun z' hz' => ?_)
     have h1 : Φ (Φ.symm z') = z' := Φ.toPartialEquiv.right_inv hz'
     have h2 : productCoverProjection (Φ.symm z') = Φ (Φ.symm z') :=
       hEqΦ (Φ.toPartialEquiv.map_target hz')
-    change Prod.fst z' = Prod.fst ((Φ.symm : M × Surgery.Topology.Circle → M × ℝ) z')
+    change Prod.fst z' = Prod.fst ((Φ.symm : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M × ℝ) z')
     calc Prod.fst z' = Prod.fst (Φ (Φ.symm z')) := by rw [h1]
       _ = Prod.fst (productCoverProjection (Φ.symm z')) := by rw [h2]
       _ = Prod.fst (Φ.symm z') := rfl
@@ -82,7 +82,7 @@ theorem contMDiff_snd_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Bou
     letI := A.charts
     letI := A.smoothManifold
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-      (Prod.snd : M × Surgery.Topology.Circle → Surgery.Topology.Circle) := by
+      (Prod.snd : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := by
   let := A.charts
   let := A.smoothManifold
   intro z
@@ -92,18 +92,18 @@ theorem contMDiff_snd_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Bou
     rw [← hw, hEqΦ hwΦ]
     exact Φ.toPartialEquiv.map_source hwΦ
   have hsmooth : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-      (Prod.snd : M × Surgery.Topology.Circle → Surgery.Topology.Circle) Φ.target := by
+      (Prod.snd : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) Φ.target := by
     refine (AddCircle.contMDiff_coe.comp_contMDiffOn
       ((contMDiff_snd (I := I) (J := 𝓘(ℝ, ℝ)) (M := M) (N := ℝ)).comp_contMDiffOn
         Φ.symm.contMDiffOn_toFun)).congr (fun z' hz' => ?_)
     have h1 : Φ (Φ.symm z') = z' := Φ.toPartialEquiv.right_inv hz'
     have h3 : productCoverProjection (Φ.symm z') = Φ (Φ.symm z') :=
       hEqΦ (Φ.toPartialEquiv.map_target hz')
-    calc (Prod.snd : M × Surgery.Topology.Circle → Surgery.Topology.Circle) z'
+    calc (Prod.snd : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) z'
         = Prod.snd (Φ (Φ.symm z')) := by rw [h1]
       _ = Prod.snd (productCoverProjection (Φ.symm z')) := by rw [h3]
-      _ = (((Φ.symm : M × Surgery.Topology.Circle → M × ℝ) z').2 :
-          Surgery.Topology.Circle) := rfl
+      _ = (((Φ.symm : M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → M × ℝ) z').2 :
+          DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) := rfl
   exact hsmooth.contMDiffAt (Φ.open_target.mem_nhds hzΦ)
 
 namespace ProductCurve
@@ -148,12 +148,12 @@ theorem coverSmoothLift_of_continuousOn_height (A : QuotientProductAtlas I M)
 end ProductCurve
 
 def circleHeightJumpCurve : ProductCurve ℝ where
-  map := fun _ t => (0, (t : Surgery.Topology.Circle))
+  map := fun _ t => (0, (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
   y := fun _ t => t + (if 0 ≤ t then 1 else 0)
   degree := 0
   lift_eq := by
     intro x t
-    have hk : (((if 0 ≤ t then (1 : ℝ) else 0) : ℝ) : Surgery.Topology.Circle) = 0 := by
+    have hk : (((if 0 ≤ t then (1 : ℝ) else 0) : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = 0 := by
       by_cases h : 0 ≤ t
       · rw [ite_eq_left h, AddCircle.coe_period]
       · rw [ite_eq_right h, AddCircle.coe_zero]
@@ -211,4 +211,4 @@ theorem not_coverSmoothLift_circleHeightJumpCurve (A : QuotientProductAtlas 𝓘
     rfl
   exact not_contDiffOn_height_circleHeightJumpCurve (h hm).2
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

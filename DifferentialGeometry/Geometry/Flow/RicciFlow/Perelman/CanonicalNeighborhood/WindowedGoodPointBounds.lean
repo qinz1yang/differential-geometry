@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSourceBallSandwich
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCurvatureBounds
 
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
+
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
@@ -22,11 +24,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -34,20 +35,20 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-def _root_.DifferentialGeometry.Geometry.Neck.windowedGoodPointConstant (K : ℝ) : ℝ :=
-  max (9 * |Geometry.Neck.windowedShiConstant K 1|)
-    (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2) + 1
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (K : ℝ) : ℝ :=
+  max (9 * |DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 1|)
+    (3 ^ 6 * |DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 2| + 2 * 3 ^ 4 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 0 ^ 2) + 1
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.windowedGoodPointConstant_pos (K : ℝ) : 0 < windowedGoodPointConstant K := by
-  have hh := le_max_left (9 * |Geometry.Neck.windowedShiConstant K 1|)
-    (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2)
-  have ha := abs_nonneg (Geometry.Neck.windowedShiConstant K 1)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant_pos (K : ℝ) : 0 < windowedGoodPointConstant K := by
+  have hh := le_max_left (9 * |DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 1|)
+    (3 ^ 6 * |DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 2| + 2 * 3 ^ 4 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 0 ^ 2)
+  have ha := abs_nonneg (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 1)
   dsimp [windowedGoodPointConstant]
   linarith
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.scalar_gradient_bound
     (hS : IsSolutionOn S D) {eps kappa K : ℝ} {x : M} {t : ℝ}
@@ -55,14 +56,14 @@ theorem WindowedModelWitness.scalar_gradient_bound
     (hregular : Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular)
     (hmodel : ∀ s ∈ Icc (-(4 : ℝ)) 0, ∀ y ∈
       riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint 2,
-        W.model.rmNormSq s y ≤ K ^ 2) (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
-    |scalarDifferential S t x v| ≤
+        W.model.rmNormSq s y ≤ K ^ 2) (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :
+    |Evolution.Curvature.scalarDifferential S t x v| ≤
       2 * windowedGoodPointConstant K * S.scalar t x * Real.sqrt (S.scalar t x) *
         Real.sqrt ((S.metric t).inner x v v) := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let Q := S.scalar t x
   have hQ : 0 < Q := W.scalar_pos
-  let B := Geometry.Neck.windowedShiConstant K 1
+  let B := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 1
   have hjet := W.terminal_curvature_derivative_bound hS heps4 hK hregular hmodel 1
   have hroot : Real.sqrt (nablaKRm04NormSqIntrinsic S 1 t x) ≤ Q * Real.sqrt Q * |B| := by
     have hh := Real.sqrt_le_sqrt hjet
@@ -73,7 +74,7 @@ theorem WindowedModelWitness.scalar_gradient_bound
     exact hh
   have hc : 9 * |B| ≤ 2 * windowedGoodPointConstant K := by
     have hh := le_max_left (9 * |B|)
-      (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2)
+      (3 ^ 6 * |DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 2| + 2 * 3 ^ 4 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 0 ^ 2)
     have hp := windowedGoodPointConstant_pos K
     dsimp [windowedGoodPointConstant, B] at *
     linarith
@@ -110,26 +111,26 @@ theorem WindowedModelWitness.normalized_interior_scalar_derivative_bound
   have hd := (scalar_curvature_evolution P hP ⟨r, hreg⟩ x).hasDerivAt
     ((parabolicInterval D t (S.scalar t x) W.time_mem).regular_mem_nhds hreg)
   have h2 := W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel 2 hr
-  have h0 := Analysis.le_sq_of_sqrt_le (normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) _ _ _ _)
+  have h0 := Analysis.le_sq_of_sqrt_le (normSq0S_nonneg (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) _ _ _ _)
     (W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel 0 hr)
-  have hlap := abs_laplacian_scalar_le_second_curvature P r x
-  have hric := ricciSq_le_riemannCurvature04At (I := Topology.Manifold.ThreeSpaceModel) (P.metric r) (P.metric r) x
-  have hric0 := normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) (P.metric r) x 2 (P.ricci r x)
+  have hlap := Estimates.abs_laplacian_scalar_le_second_curvature P r x
+  have hric := ricciSq_le_riemannCurvature04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (P.metric r) (P.metric r) x
+  have hric0 := normSq0S_nonneg (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (P.metric r) x 2 (P.ricci r x)
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rw [hdim] at hlap hric
-  have hlap' : |laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG P) r (P.scalar r) x| ≤
-      3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| :=
+  have hlap' : |DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (DifferentialGeometry.Geometry.Metric.Family.flowG P) r (P.scalar r) x| ≤
+      3 ^ 6 * |DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 2| :=
     hlap.trans (mul_le_mul_of_nonneg_left (h2.trans (le_abs_self _)) (by norm_num))
-  have hric' : normSq0S (I := Topology.Manifold.ThreeSpaceModel) (P.metric r) x 2 (P.ricci r x) ≤
-      3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2 :=
+  have hric' : normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (P.metric r) x 2 (P.ricci r x) ≤
+      3 ^ 4 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 0 ^ 2 :=
     hric.trans (mul_le_mul_of_nonneg_left h0 (by norm_num))
-  have hc := le_max_right (9 * |Geometry.Neck.windowedShiConstant K 1|)
-    (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2)
+  have hc := le_max_right (9 * |DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 1|)
+    (3 ^ 6 * |DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 2| + 2 * 3 ^ 4 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 0 ^ 2)
   rw [hd.deriv]
   calc
-    _ ≤ |laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG P) r (P.scalar r) x| +
-        |2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (P.metric r) x 2 (P.ricci r x)| := abs_add_le _ _
-    _ ≤ 3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2 := by
+    _ ≤ |DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (DifferentialGeometry.Geometry.Metric.Family.flowG P) r (P.scalar r) x| +
+        |2 * normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (P.metric r) x 2 (P.ricci r x)| := abs_add_le _ _
+    _ ≤ 3 ^ 6 * |DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 2| + 2 * 3 ^ 4 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 0 ^ 2 := by
       rw [abs_of_nonneg (mul_nonneg (by norm_num) hric0)]
       linarith
     _ ≤ windowedGoodPointConstant K := by
@@ -185,15 +186,15 @@ theorem WindowedModelWitness.scalar_left_derivative_bound
   simpa only [mul_comm] using hh
 
 theorem good_point_derivatives_of_modelCurvatureBound
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
         IsSolutionOn S D → interior D.carrier ⊆ D.regular →
           ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
             ∀ x t, Nonempty (WindowedModelWitness eps kappa S D x t) →
-              (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, |scalarDifferential S t x v| ≤
+              (∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x, |Evolution.Curvature.scalarDifferential S t x v| ≤
                 2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
                   Real.sqrt ((S.metric t).inner x v v)) ∧
               |derivWithin (fun s => S.scalar s x) (Iic t) t| ≤ C * S.scalar t x ^ 2 := by
@@ -215,33 +216,33 @@ theorem good_point_derivatives_of_modelCurvatureBound
     W.scalar_left_derivative_bound hS heps hK hwindow hmodel'⟩
 
 theorem good_point_derivatives_closed_interval
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
         (a b : ℝ) (hab : a ≤ b)
-        (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
-        IsSolutionOn S (RealTimeInterval.closed a b hab) → ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-          ∀ x t, Nonempty (WindowedModelWitness eps kappa S (RealTimeInterval.closed a b hab) x t) →
-            (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, |scalarDifferential S t x v| ≤
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a b hab) → ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
+          ∀ x t, Nonempty (WindowedModelWitness eps kappa S (Analysis.TimeInterval.RealTimeInterval.closed a b hab) x t) →
+            (∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x, |Evolution.Curvature.scalarDifferential S t x v| ≤
               2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
                 Real.sqrt ((S.metric t).inner x v v)) ∧
             |derivWithin (fun s => S.scalar s x) (Iic t) t| ≤ C * S.scalar t x ^ 2 := by
   obtain ⟨epsStar, C, heps, hC, hbound⟩ := good_point_derivatives_of_modelCurvatureBound hmod
   refine ⟨epsStar, C, heps, hC, ?_⟩
   intro M _ _ _ _ _ a b hab S hS
-  exact hbound M (RealTimeInterval.closed a b hab) S hS
-    (by simp only [RealTimeInterval.closed, interior_Icc, Subset.rfl])
+  exact hbound M (Analysis.TimeInterval.RealTimeInterval.closed a b hab) S hS
+    (by simp only [Analysis.TimeInterval.RealTimeInterval.closed, interior_Icc, Subset.rfl])
 
 theorem exists_windowedModelWitness_scalar_derivative_bounds :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)},
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)},
         IsSolutionOn S D → ∀ {eps kappa : ℝ} {x : M} {t : ℝ},
         WindowedModelWitness eps kappa S D x t → eps ≤ 1 / 4 →
         Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular →
-          (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, |scalarDifferential S t x v| ≤
+          (∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x, |Evolution.Curvature.scalarDifferential S t x v| ≤
             2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
               Real.sqrt ((S.metric t).inner x v v)) ∧
           |derivWithin (fun s => S.scalar s x) (Iic t) t| ≤ C * S.scalar t x ^ 2 := by
@@ -262,12 +263,12 @@ theorem exists_windowedModelWitness_scalar_derivative_bounds :
 theorem canonical_neighborhood_good_point_derivatives {kappa : ℝ} :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
         (a b : ℝ) (hab : a ≤ b)
-        (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
-        IsSolutionOn S (RealTimeInterval.closed a b hab) → ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-          ∀ x t, Nonempty (WindowedModelWitness eps kappa S (RealTimeInterval.closed a b hab) x t) →
-            (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, |scalarDifferential S t x v| ≤
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a b hab) → ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
+          ∀ x t, Nonempty (WindowedModelWitness eps kappa S (Analysis.TimeInterval.RealTimeInterval.closed a b hab) x t) →
+            (∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x, |Evolution.Curvature.scalarDifferential S t x v| ≤
               2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
                 Real.sqrt ((S.metric t).inner x v v)) ∧
             |derivWithin (fun s => S.scalar s x) (Iic t) t| ≤ C * S.scalar t x ^ 2 := by
@@ -276,7 +277,7 @@ theorem canonical_neighborhood_good_point_derivatives {kappa : ℝ} :
   intro M _ _ _ _ _ a b hab S hS eps _ heps x t hW
   obtain ⟨W⟩ := hW
   apply hbound hS W heps
-  simpa only [RealTimeInterval.closed, interior_Icc] using interior_mono W.window_mem
+  simpa only [Analysis.TimeInterval.RealTimeInterval.closed, interior_Icc] using interior_mono W.window_mem
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -291,9 +292,9 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
@@ -308,25 +309,25 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck_of_radial_res
       ∀ a b margin : ℝ, 5 / 4 < a → a ≤ max C1 2 → 0 < margin →
         b < (2 - margin) * a → ∃ delta0 : ℝ, 0 < delta0 ∧
           ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-            {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+            [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
             {delta kappa : ℝ} {x : M} {t : ℝ}
             (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta0 →
             IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-            ∀ K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (Geometry.Neck.neckModelTolerance (eps / 2))
+            ∀ K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (Geometry.Neck.neckModelTolerance (eps / 2))
               C1 C2 W.model.basepoint 0,
             (∃ N, K.alternative = CanonicalAlternative.neck N) →
             riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint a ⊆ K.domain.carrier →
             K.domain.carrier ⊆ riemannianBallOf (W.model.S.metric 0) W.model.basepoint b →
             Nonempty (CanonicalWitness S D eps (max C1 2) C x t) := by
   let C := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (2 * C2)))
+    (max (4 * C2) (2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (2 * C2)))
   have hC4 : 4 * C2 ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 C2 ≤ C := le_max_left _ _
-  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C :=
+  have hCgrad : 2 * DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (2 * C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
-  have hCtime : Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C := by
-    linarith only [hCgrad, Geometry.Neck.windowedGoodPointConstant_pos (2 * C2)]
+  have hCtime : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant (2 * C2) ≤ C := by
+    linarith only [hCgrad, DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedGoodPointConstant_pos (2 * C2)]
   refine ⟨C, (by linarith only [hC2, hC4]), ?_⟩
   intro eps heps hepssmall a b margin ha haC hmargin hreserve
   obtain ⟨d, hd, hneck⟩ := exists_windowed_neck_transfer_threshold.{u}
@@ -339,7 +340,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck_of_radial_res
   refine ⟨delta0, lt_min hd (lt_min (by norm_num)
     (lt_min (by positivity) (lt_min (inv_pos.mpr hE) (sq_pos_of_pos (inv_pos.mpr hB))))), ?_⟩
   intro M _ _ _ _ _ D S delta kappa x t W hdelta hS hregular K hKneck hinner houter
-  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hdd : delta ≤ d := hdelta.trans (min_le_left _ _)
   have hdrest := hdelta.trans (min_le_right _ _)
   have hd8 : delta ≤ 1 / 8 := hdrest.trans (min_le_left _ _)
@@ -435,12 +436,12 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck
     ∃ C : ℝ, 1 ≤ C ∧ ∀ eps : ℝ, 0 < eps → eps < 1 / 16 →
       ∃ delta0 : ℝ, 0 < delta0 ∧
         ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
           {delta kappa C1 : ℝ} {x : M} {t : ℝ}
           (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta0 →
           IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-          ∀ K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (Geometry.Neck.neckModelTolerance (eps / 2))
+          ∀ K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (Geometry.Neck.neckModelTolerance (eps / 2))
             C1 C2 W.model.basepoint 0,
           (∃ N, K.alternative = CanonicalAlternative.neck N) →
           Nonempty (CanonicalWitness S D eps 9 C x t) := by
@@ -460,7 +461,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck
       riemannianBallOf (W.model.S.metric 0) W.model.basepoint 17 := by
     simpa only [StrongNeck.region, ← N.region_eq, hscalar, Real.sqrt_one, div_one] using
       N.strong.region_subset_ball
-  let K' : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (Geometry.Neck.neckModelTolerance (eps / 2))
+  let K' : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (Geometry.Neck.neckModelTolerance (eps / 2))
       9 C2 W.model.basepoint 0 := {
     K with
     radius := 9

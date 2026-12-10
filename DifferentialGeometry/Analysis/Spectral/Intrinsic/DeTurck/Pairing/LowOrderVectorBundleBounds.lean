@@ -37,29 +37,20 @@ public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis (quartic_product_sum_le_interpolation_square
   sq_add_sq_le_sq_add_of_nonneg three_term_sq_le_weighted_product)
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -114,11 +105,11 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A A4 D2 D3 D4 N : ℝ),
@@ -132,9 +123,9 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D2 ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 4 (T - U) ≤ D4 ^ 2 →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
         ∀ {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
       covariantJetNormSq (I := I) (M := M) g 2
           (lieCorrectionZeroVectorBundle (I := I) (M := M) g
@@ -265,18 +256,18 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
       ccTensorBilin (I := I) g P x u v =
         ccTensorBilin (I := I) g P x v u := by
     intro x u v
-    simp only [hcP, ccTensorBilin_apply, ccTensorModel_smul,
+    simp only [hcP, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorModel_smul,
       smul_apply, smul_eq_mul]
     apply congrArg (fun z : ℝ => s * z)
-    simpa only [ccTensorBilin_apply] using hT x u v
+    simpa only [Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply] using hT x u v
   have hQsymm : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g Q x u v =
         ccTensorBilin (I := I) g Q x v u := by
     intro x u v
-    simp only [hcQ, ccTensorBilin_apply, ccTensorModel_smul,
+    simp only [hcQ, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorModel_smul,
       smul_apply, smul_eq_mul]
     apply congrArg (fun z : ℝ => s * z)
-    simpa only [ccTensorBilin_apply] using hU x u v
+    simpa only [Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply] using hU x u v
   have hPtie : ∀ (x : M) (u v : TangentSpace I x),
       gmT.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v := by
@@ -291,7 +282,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
     simpa only [hgmU, hcQ, convexPerturbation, smul_zero, zero_add] using
       metricPerturbationPath_inner_of_mem
         (I := I) g U 0 hδU hδZ hs_mem x u v
-  have hδP : gFibreOpBound (I := I) (M := M) g
+  have hδP : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) δ := by
     intro x u v
     have hraw :=
@@ -302,7 +293,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         abs_of_nonneg hs.1]
       simp only [sub_mul, one_mul, sub_add_cancel]
     simpa only [hcP, convexPerturbation, smul_zero, zero_add, heq] using hraw
-  have hδQ : gFibreOpBound (I := I) (M := M) g
+  have hδQ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g Q) δ := by
     intro x u v
     have hraw :=
@@ -338,20 +329,20 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
   have hPQ2 : covariantJetNormSq (I := I) (M := M) g 2 (P - Q) ≤ D3 ^ 2 :=
     (Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by norm_num : (2 : ℕ) ≤ 3) (P - Q)).trans hPQ3
   have hball : ∀ ρ' : ℝ, ρ ≤ ρ' →
-      (‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ' ∧
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρ') := by
+      (‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ' ∧
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρ') := by
     intro ρ' hρ'
     constructor
-    · rw [hcP, ccTensorToHs_smul, norm_smul]
+    · rw [hcP, TensorHilbert.CovariantJet.ccTensorToHs_smul, norm_smul]
       exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
         (by simpa using (hTn.trans hρ'))
-    · rw [hcQ, ccTensorToHs_smul, norm_smul]
+    · rw [hcQ, TensorHilbert.CovariantJet.ccTensorToHs_smul, norm_smul]
       exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
         (by simpa using (hUn.trans hρ'))
-  have hPQn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (P - Q)‖ ≤ N := by
+  have hPQn : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (P - Q)‖ ≤ N := by
     have hPQ : P - Q = s • (T - U) := by
       rw [hcP, hcQ, smul_sub]
-    rw [hPQ, ccTensorToHs_smul, norm_smul]
+    rw [hPQ, TensorHilbert.CovariantJet.ccTensorToHs_smul, norm_smul]
     exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
       (by simpa using hTUn)
   set a : ℝ := Real.sqrt (Cip * (R * A4)) with hadef
@@ -404,21 +395,21 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
   set Tr1U : SmoothCcTensor g 3 1 :=
     reindexedPureTrace (I := I) (M := M) g gmU 1 (Equiv.refl (Fin 3)) with hTr1U
   set WT : SmoothCcTensor g 0 1 :=
-    deTurckVectorFieldCovector (I := I) (M := M) g gmT g with hWTdef
+    TensorHilbert.DeTurckVectorField.deTurckVectorFieldCovector (I := I) (M := M) g gmT g with hWTdef
   set WU : SmoothCcTensor g 0 1 :=
-    deTurckVectorFieldCovector (I := I) (M := M) g gmU g with hWUdef
+    TensorHilbert.DeTurckVectorField.deTurckVectorFieldCovector (I := I) (M := M) g gmU g with hWUdef
   set IpT : SmoothCcTensor g 2 1 := ipLowCc (I := I) (M := M) g WT with hIpT
   set IpU : SmoothCcTensor g 2 1 := ipLowCc (I := I) (M := M) g WU with hIpU
-  set VmT : SmoothCcTensor g 1 4 := lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gmT with hVmT
-  set VmU : SmoothCcTensor g 1 4 := lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gmU with hVmU
+  set VmT : SmoothCcTensor g 1 4 := TensorHilbert.LieCorrection.ZeroOrder.Coefficient.lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gmT with hVmT
+  set VmU : SmoothCcTensor g 1 4 := TensorHilbert.LieCorrection.ZeroOrder.Coefficient.lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gmU with hVmU
   set LvT : SmoothCcTensor g 4 2 :=
-    reindexedCometricDoubleTrace (I := I) (M := M) g gmT with hLvT
+    TensorHilbert.LieCorrection.ZeroOrder.Coefficient.reindexedCometricDoubleTrace (I := I) (M := M) g gmT with hLvT
   set LvU : SmoothCcTensor g 4 2 :=
-    reindexedCometricDoubleTrace (I := I) (M := M) g gmU with hLvU
+    TensorHilbert.LieCorrection.ZeroOrder.Coefficient.reindexedCometricDoubleTrace (I := I) (M := M) g gmU with hLvU
   set InT : SmoothCcTensor g 2 4 :=
-    ccOperatorFieldComp (I := I) (M := M) g 2 1 4 VmT IpT with hInT
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 1 4 VmT IpT with hInT
   set InU : SmoothCcTensor g 2 4 :=
-    ccOperatorFieldComp (I := I) (M := M) g 2 1 4 VmU IpU with hInU
+    OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 1 4 VmU IpU with hInU
   have hρc : ρ ≤ ρt1 ∧ ρ ≤ ρb1 ∧ ρ ≤ ρt2 ∧ ρ ≤ ρb2 := by
     refine ⟨?_, ?_, ?_, ?_⟩ <;>
       · rw [hρdef]
@@ -436,12 +427,12 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         (∀ (y : M) (v w : TangentSpace I y),
           gU'.inner y v w =
             g.inner y v w + ccTensorBilinSymm (I := I) g U' y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ ρp' →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U'‖ ≤ ρp' →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ ρp' →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U'‖ ≤ ρp' →
         covariantJetNormSq (I := I) (M := M) g 2
             (pureTrace (I := I) (M := M) g gT' p -
               pureTrace (I := I) (M := M) g gU' p) ≤
-          (Cp * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+          (Cp * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
             (T' - U')‖) ^ 2) →
       0 ≤ Cp → ρ ≤ ρp' →
       covariantJetNormSq (I := I) (M := M) g 2
@@ -452,10 +443,10 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
     obtain ⟨hPn, hQn⟩ := hball ρp' hρp'
     have h := hpair P Q gmT gmU hPtie hQtie hPn hQn
     refine h.trans ?_
-    have h1 : Cp * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+    have h1 : Cp * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (P - Q)‖ ≤ Cp * N :=
       mul_le_mul_of_nonneg_left hPQn hCp
-    have h2 : (Cp * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+    have h2 : (Cp * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (P - Q)‖) ^ 2 ≤ (Cp * N) ^ 2 :=
       pow_le_pow_left₀ (mul_nonneg hCp (norm_nonneg _)) h1 2
     refine h2.trans ?_
@@ -468,7 +459,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         (∀ (y : M) (v w : TangentSpace I y),
           gT'.inner y v w =
             g.inner y v w + ccTensorBilinSymm (I := I) g T' y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ ρp' →
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ ρp' →
         covariantJetNormSq (I := I) (M := M) g 2
             (pureTrace (I := I) (M := M) g gT' p) ≤ Bp ^ 2) →
       ρ ≤ ρp' →
@@ -506,7 +497,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
       hpl21 hplA2 hu0 hD3le).trans (le_of_eq ?_)
     simp only [M5]
   have hcdT2 : covariantJetNormSq (I := I) (M := M) g 2 cdT ≤ Cs R * pl2 := by
-    rw [hcdT, ← metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gmT]
+    rw [hcdT, ← TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gmT]
     refine (hwxib gmT P hPsymm hPtie hδ_le hδ0 hδP hδZ R a hR ha0
       hP2 hP3i).trans ?_
     have he : (Bs R * a) ^ 2 = (Bs R) ^ 2 * a ^ 2 := mul_pow (Bs R) a 2
@@ -516,8 +507,8 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
     simp only [Cs]
   have hcdd2 : covariantJetNormSq (I := I) (M := M) g 2 (cdT - cdU) ≤
       M5w R * (pl2 * u) := by
-    rw [hcdT, hcdU, ← metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gmT,
-      ← metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gmU]
+    rw [hcdT, hcdU, ← TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gmT,
+      ← TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gmU]
     refine (hwxip gmT gmU g P Q hPsymm hQsymm hPtie hQtie
       hδ_le hδ0 hδP hδ_le hδ0 hδQ R a D3 D3 hR ha0 hD3 hD3
       hQ2 hP3i hPQ2 hPQ3).trans ?_
@@ -535,10 +526,10 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
       Ct1 ^ 2 * u := by
     rw [hTr1T, hTr1U, reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
     exact htp1'
-  have hWTform : WT = ccOperatorFieldComp (I := I) (M := M) g 0 3 1 Tr1T cdT := by
-    rw [hWTdef, hTr1T, hcdT, deTurckVectorFieldCovector_eq_reindexedPureTrace_ccOperatorFieldComp]
-  have hWUform : WU = ccOperatorFieldComp (I := I) (M := M) g 0 3 1 Tr1U cdU := by
-    rw [hWUdef, hTr1U, hcdU, deTurckVectorFieldCovector_eq_reindexedPureTrace_ccOperatorFieldComp]
+  have hWTform : WT = OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 3 1 Tr1T cdT := by
+    rw [hWTdef, hTr1T, hcdT, TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.deTurckVectorFieldCovector_eq_reindexedPureTrace_ccOperatorFieldComp]
+  have hWUform : WU = OperatorField.ccOperatorFieldComp (I := I) (M := M) g 0 3 1 Tr1U cdU := by
+    rw [hWUdef, hTr1U, hcdU, TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.deTurckVectorFieldCovector_eq_reindexedPureTrace_ccOperatorFieldComp]
   have hWT2 : covariantJetNormSq (I := I) (M := M) g 2 WT ≤ Wb R * pl2 := by
     rw [hWTform]
     refine (happW Tr1T cdT).trans ?_
@@ -564,16 +555,16 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
     rw [hIpT, ipLowCc_eq_ccOperatorFieldComp]
     refine (happIp (ipLowCoeff (I := I) (M := M) g) _).trans ?_
     have hslot : covariantJetNormSq (I := I) (M := M) g 2
-        (slotExtend (I := I) (M := M) g 1 2
-          (slotExtend (I := I) (M := M) g 0 1 WT)) ≤
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 WT)) ≤
         fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 WT) :=
       le_trans (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 2 _)
         (mul_le_mul_of_nonneg_left (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 1 _) hfr)
     calc
       Cipp * covariantJetNormSq (I := I) (M := M) g 2 (ipLowCoeff (I := I) (M := M) g) *
           covariantJetNormSq (I := I) (M := M) g 2
-            (slotExtend (I := I) (M := M) g 1 2
-              (slotExtend (I := I) (M := M) g 0 1 WT)) ≤
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 WT)) ≤
           Cipp * Jp * (fr * (fr * (Wb R * pl2))) := by
         refine mul_le_mul (le_of_eq (by rw [hJpdef]))
           (le_trans hslot
@@ -588,16 +579,16 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
     rw [hIpT, hIpU, ← ipLowCc_sub, ipLowCc_eq_ccOperatorFieldComp]
     refine (happIp (ipLowCoeff (I := I) (M := M) g) _).trans ?_
     have hslot : covariantJetNormSq (I := I) (M := M) g 2
-        (slotExtend (I := I) (M := M) g 1 2
-          (slotExtend (I := I) (M := M) g 0 1 (WT - WU))) ≤
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 (WT - WU))) ≤
         fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 (WT - WU)) :=
       le_trans (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 2 _)
         (mul_le_mul_of_nonneg_left (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 1 _) hfr)
     calc
       Cipp * covariantJetNormSq (I := I) (M := M) g 2 (ipLowCoeff (I := I) (M := M) g) *
           covariantJetNormSq (I := I) (M := M) g 2
-            (slotExtend (I := I) (M := M) g 1 2
-              (slotExtend (I := I) (M := M) g 0 1 (WT - WU))) ≤
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 1 2
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g 0 1 (WT - WU))) ≤
           Cipp * Jp * (fr * (fr * (Wm R * (pl2 * u)))) := by
         refine mul_le_mul (le_of_eq (by rw [hJpdef]))
           (le_trans hslot
@@ -609,7 +600,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         exact double_slot_extension_scalar_factor Cipp Jp fr (Wm R) (pl2 * u)
   have hVmT2 : covariantJetNormSq (I := I) (M := M) g 2 VmT ≤ Vb R * pl2 := by
     rw [hVmT]
-    refine (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gmT).trans ?_
+    refine (TensorHilbert.LieCorrection.ZeroOrder.Coefficient.lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gmT).trans ?_
     calc
       fr * covariantJetNormSq (I := I) (M := M) g 2
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gmT g) ≤
@@ -621,7 +612,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         exact (mul_assoc fr ((Bm R) ^ 2) pl2).symm
   have hVmU2 : covariantJetNormSq (I := I) (M := M) g 2 VmU ≤ Vb R * pl2 := by
     rw [hVmU]
-    refine (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gmU).trans ?_
+    refine (TensorHilbert.LieCorrection.ZeroOrder.Coefficient.lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gmU).trans ?_
     calc
       fr * covariantJetNormSq (I := I) (M := M) g 2
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gmU g) ≤
@@ -668,20 +659,20 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
     exact le_of_eq (inner_operator_composition_difference_scalar_factor
       Cin (Vd R) (Ib R) (Vb R) (Im R) pl2 u)
   have hLvd2 : covariantJetNormSq (I := I) (M := M) g 2 (LvT - LvU) ≤ Ct2 ^ 2 * u := by
-    rw [hLvT, hLvU, reindexedCometricDoubleTrace_eq_pureTrace, reindexedCometricDoubleTrace_eq_pureTrace]
+    rw [hLvT, hLvU, TensorHilbert.LieCorrection.ZeroOrder.Coefficient.reindexedCometricDoubleTrace_eq_pureTrace, TensorHilbert.LieCorrection.ZeroOrder.Coefficient.reindexedCometricDoubleTrace_eq_pureTrace]
     exact htp2'
   have hLvU2 : covariantJetNormSq (I := I) (M := M) g 2 LvU ≤ Bt2 ^ 2 := by
-    rw [hLvU, reindexedCometricDoubleTrace_eq_pureTrace]
+    rw [hLvU, TensorHilbert.LieCorrection.ZeroOrder.Coefficient.reindexedCometricDoubleTrace_eq_pureTrace]
     exact htb2'.2
   have hFormT : lieCorrectionZeroVectorBundle (I := I) (M := M) g gmT =
-      (2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvT InT := by
-    rw [hLvT, hInT, hVmT, hIpT, hWTdef, lieCorrectionZeroVectorBundle_eq_expansion, lieCorrectionZeroVectorBundleExpansion]
+      (2 : ℝ) • OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvT InT := by
+    rw [hLvT, hInT, hVmT, hIpT, hWTdef, TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.lieCorrectionZeroVectorBundle_eq_expansion, TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.lieCorrectionZeroVectorBundleExpansion]
   have hFormU : lieCorrectionZeroVectorBundle (I := I) (M := M) g gmU =
-      (2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvU InU := by
-    rw [hLvU, hInU, hVmU, hIpU, hWUdef, lieCorrectionZeroVectorBundle_eq_expansion, lieCorrectionZeroVectorBundleExpansion]
+      (2 : ℝ) • OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvU InU := by
+    rw [hLvU, hInU, hVmU, hIpU, hWUdef, TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.lieCorrectionZeroVectorBundle_eq_expansion, TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.lieCorrectionZeroVectorBundleExpansion]
   have hAppD : covariantJetNormSq (I := I) (M := M) g 2
-      (ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvT InT -
-        ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvU InU) ≤
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvT InT -
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvU InU) ≤
       2 * (Cout * (Ct2 ^ 2 * u) * (Sin R * (pl2 * pl2)) +
         Cout * (Bt2 ^ 2) *
           (2 * (Kv R * ((pl2 * pl2) * u) +
@@ -693,8 +684,8 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
       LvT LvU InT InU happOut hLvd2 hInT2 hLvU2 hInd2
   have hdel1 : lieCorrectionZeroVectorBundle (I := I) (M := M) g gmT -
       lieCorrectionZeroVectorBundle (I := I) (M := M) g gmU =
-      (2 : ℝ) • (ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvT InT -
-        ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvU InU) := by
+      (2 : ℝ) • (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvT InT -
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g 2 4 2 LvU InU) := by
     rw [hFormT, hFormU, smul_sub]
   have hwhole : covariantJetNormSq (I := I) (M := M) g 2
       (lieCorrectionZeroVectorBundle (I := I) (M := M) g gmT - lieCorrectionZeroVectorBundle (I := I) (M := M) g gmU) ≤

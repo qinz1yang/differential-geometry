@@ -16,7 +16,7 @@ noncomputable section
 open Set Filter Manifold DifferentialGeometry
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
+namespace DifferentialGeometry.Geometry.Metric.Conformal
 
 open DifferentialGeometry.Topology
 
@@ -100,14 +100,14 @@ theorem completedMetric_rescaled_chart_coefficient
   have hr' : r ≠ 0 := hr
   field_simp [hr', hq]
 
-end DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
+end DifferentialGeometry.Geometry.Metric.Conformal
 
-namespace DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
+namespace DifferentialGeometry.Geometry.Metric.Conformal
 
 open _root_.Bundle _root_.Manifold Set Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus.Hadamard DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
+open DifferentialGeometry.Analysis.Calculus.Hadamard
 open scoped _root_.Topology _root_.Manifold ContDiff
 
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -488,4 +488,4 @@ theorem homogeneouslyRegularMetric_positive_domain
     exact (hbound (j p) u w (a p, r p) (hpar p) z
       (Metric.ball_subset_closedBall hzb)).trans (hCC (j p) u w)
 
-end DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
+end DifferentialGeometry.Geometry.Metric.Conformal

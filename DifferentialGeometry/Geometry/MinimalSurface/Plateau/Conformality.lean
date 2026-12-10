@@ -82,7 +82,6 @@ noncomputable section
 
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Geometry
@@ -156,7 +155,7 @@ theorem radialDiskEnergyFirstVariation_eq_re_hopf_integral
           (hopfDifferentialCoefficient g (diskExtension u) z *
             (Complex.exp ((Complex.arg z : ℂ) * Complex.I)) ^ 2).re := by
   unfold radialDiskEnergyFirstVariation
-  rw [← restrict_ball_eq_restrict_closedBall_complex (1 : ℝ), ← integral_const_mul]
+  rw [← Integration.Measure.restrict_ball_eq_restrict_closedBall_complex (1 : ℝ), ← integral_const_mul]
   apply integral_congr_ae
   filter_upwards [ae_restrict_of_ae (Measure.ae_ne volume (0 : ℂ))] with z hz
   have he : (radialDirection z : ℂ) = Complex.exp ((Complex.arg z : ℂ) * Complex.I) := by
@@ -181,7 +180,6 @@ noncomputable section
 
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Geometry
@@ -263,7 +261,7 @@ theorem diskMapConformalAt_of_minimizing_sequence
     (hq : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       diskExtension q z = r (v (Complex.orthonormalBasisOneI.repr z)))
     {KΓ : ℝ≥0} (hΓ : LipschitzWith KΓ (fun t : ℝ => Φ (γ (t : loopCircle))))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ)
@@ -336,7 +334,7 @@ theorem diskMapConformalAt_of_harmonic_energy_minimizer
     (hharm : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapTension g (diskExtension q) z = 0)
     (hE : IntegrableOn (diskMapEnergyDensity g (diskExtension q))
       (Metric.closedBall (0 : ℂ) 1))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ)

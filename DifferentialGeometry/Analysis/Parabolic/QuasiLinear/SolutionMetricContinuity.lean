@@ -4,9 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMet
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 open Bundle

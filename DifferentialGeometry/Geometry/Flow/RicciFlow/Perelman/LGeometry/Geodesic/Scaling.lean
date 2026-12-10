@@ -18,7 +18,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology Pointwise
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -29,7 +29,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private lemma sqrtR_pos {R : Real} (hR : 0 < R) :
     0 < Real.sqrt R :=
@@ -59,15 +59,15 @@ private lemma parabolic_regularity_time_inv
   field_simp [ne_of_gt hR, hc]
   nlinarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [SigmaCompactSpace M]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
 private theorem lVelocity_mul
     (alpha : Real → M) (c : Real) (hc : c ≠ 0) (s : Real) :
-    lVelocity (I := I) (fun r => alpha (c * r)) s =
-      c • lVelocity (I := I) alpha (c * s) := by
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r => alpha (c * r)) s =
+      c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (c * s) := by
   by_cases halpha :
       MDifferentiableAt (modelWithCornersSelf Real Real) I alpha (c * s)
   · let A : TangentSpace (modelWithCornersSelf Real Real) s →L[Real]
@@ -76,7 +76,7 @@ private theorem lVelocity_mul
         (x := s) (y := c * s) (A := c • ContinuousLinearMap.id Real Real)
     have hscaleM : HasMFDerivAt (modelWithCornersSelf Real Real)
         (modelWithCornersSelf Real Real) (fun r : Real => c * r) s A := by
-      exact HasFDerivAt.hasMFDerivAt_model
+      exact DifferentialGeometry.Geometry.Bundle.HasFDerivAt.hasMFDerivAt_model
         ((hasFDerivAt_id s).const_mul c)
     have hcomp := halpha.hasMFDerivAt.comp s hscaleM
     have hmodel := congrArg tangentLinearMapToModel hcomp.mfderiv
@@ -92,7 +92,7 @@ private theorem lVelocity_mul
     rw [hfun] at happ
     apply (tangentSpaceModelContinuousLinearEquiv
       (I := I) (alpha (c * s))).injective
-    simpa only [lVelocity, tangentLinearMapToModel_apply,
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, tangentLinearMapToModel_apply,
       tangentSpaceModelContinuousLinearEquiv_apply,
       tangentSpaceModelContinuousLinearEquiv_symm_apply,
       ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
@@ -115,13 +115,13 @@ private theorem lVelocity_mul
         field_simp [hc]
       rw [heq] at hback
       exact halpha hback
-    simp only [lVelocity, mfderiv_zero_of_not_mdifferentiableAt hcomp,
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_zero_of_not_mdifferentiableAt hcomp,
       mfderiv_zero_of_not_mdifferentiableAt halpha]
     change (0 : E) = c • (0 : E)
     simp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem gradientFun_smul_ne
@@ -131,12 +131,12 @@ private theorem gradientFun_smul_ne
       a • gradientFun (I := I) g f x := by
   exact gradientFun_smul (I := I) g a f x
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedAccel_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 R : Real) (hR : 0 < R)
     (T s : Real) (x : M) (A : TangentSpace I x) :
     lRegularizedAccel (parabolicSolution (I := I) S t0 R hR)
@@ -151,9 +151,9 @@ theorem lRegularizedAccel_parabolic
       T - s ^ 2 := parabolic_regularity_time t0 R T s hR
   have hgR : gR = scaleMetric (I := I) R hR g := by
     simp only [gR, SR, TR, parabolicSolution_metric, htime, g]
-  apply metricFlatLinear_injective (I := I) gR x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) gR x
   ext Y
-  rw [metricFlatLinear_apply, metricFlatLinear_apply]
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply, DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
   rw [gR.symm x _ Y, gR.symm x _ Y]
   have hscalar :
       SR.scalar (TR - (Real.sqrt R * s) ^ 2) =
@@ -180,7 +180,7 @@ theorem lRegularizedAccel_parabolic
         (TR - (Real.sqrt R * s) ^ 2)
       funext y
       have hy := congrArg (fun q => q y) hsec
-      simpa only [SolutionFamily.ricci_apply, htime] using hy]
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, htime] using hy]
     have hleft : Function.update (vec2 Y A) (1 : Fin 2)
         ((Real.sqrt R)⁻¹ • A) = vec2 Y ((Real.sqrt R)⁻¹ • A) := by
       funext i
@@ -212,12 +212,12 @@ theorem lRegularizedAccel_parabolic
   rw [hsqrtSq]
   ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem isLRegularizedCurve_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 R : Real) (hR : 0 < R) (ht0 : t0 ∈ D.carrier)
     (T : Real) {alpha : Real → M} {J : Set Real} {x : M}
     {Z : TangentSpace I x}
@@ -235,9 +235,9 @@ theorem isLRegularizedCurve_parabolic
   have hci : ci ≠ 0 := inv_ne_zero hc
   have hstart : alphaR 0 = x := by
     simpa only [alphaR, mul_zero] using halpha.1
-  have hvel : lVelocity (I := I) alphaR 0 = 2 • (ci • Z) := by
-    rw [show lVelocity (I := I) alphaR 0 =
-        ci • lVelocity (I := I) alpha (ci * 0) by
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR 0 = 2 • (ci • Z) := by
+    rw [show DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR 0 =
+        ci • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * 0) by
       simpa only [alphaR] using lVelocity_mul (I := I) alpha ci hci 0]
     rw [mul_zero, halpha.2.1]
     exact smul_comm ci (2 : Nat) Z
@@ -261,22 +261,22 @@ theorem isLRegularizedCurve_parabolic
       (alpha ∘ fun q : Real => ci * q) r
     exact hmdiff.comp r hparam
   have hvelAll : ∀ q : Real,
-      lVelocity (I := I) alphaR q =
-        ci • lVelocity (I := I) alpha (ci * q) := by
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR q =
+        ci • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * q) := by
     intro q
     simpa only [alphaR] using lVelocity_mul (I := I) alpha ci hci q
   have hrep :
       chartRepAt (I := I) alphaR
-          (fun q => lVelocity (I := I) alphaR q) r =
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR q) r =
         fun q => ci • chartRepAt (I := I) alpha
-          (fun u => lVelocity (I := I) alpha u) (ci * r) (ci * q) := by
+          (fun u => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha u) (ci * r) (ci * q) := by
     funext q
     rw [chartRepAt_apply, chartRepAt_apply, hvelAll q]
     simp only [alphaR]
     rw [map_smul]
   have hrepDiffR : DifferentiableAt Real
       (chartRepAt (I := I) alphaR
-        (fun q => lVelocity (I := I) alphaR q) r) r := by
+        (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR q) r) r := by
     rw [hrep]
     exact (hrepDiff.comp r (by fun_prop)).const_smul ci
   refine ⟨hregR, hmdiffR, hrepDiffR, ?_⟩
@@ -287,12 +287,12 @@ theorem isLRegularizedCurve_parabolic
     simp [ci, hc]
   have hcomp :
       covDerivAlong (I := I) (S.metric (T - (ci * r) ^ 2)) alphaR
-          (fun q => lVelocity (I := I) alpha (ci * q)) r =
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * q)) r =
         ci • covDerivAlong (I := I) (S.metric (T - (ci * r) ^ 2))
-          alpha (fun q => lVelocity (I := I) alpha q) (ci * r) := by
+          alpha (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q) (ci * r) := by
     simpa only [alphaR] using
-      covDeriv_comp_mul (I := I) (S.metric (T - (ci * r) ^ 2))
-        alpha (fun q => lVelocity (I := I) alpha q) ci r
+      ParallelTransport.Derivative.covDeriv_comp_mul (I := I) (S.metric (T - (ci * r) ^ 2))
+        alpha (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q) ci r
   have hciSq : ci * ci = R⁻¹ := by
     dsimp only [ci, c]
     have hsqrtSq : (Real.sqrt R) ^ 2 = R := sqrtR_sq hR
@@ -300,55 +300,55 @@ theorem isLRegularizedCurve_parabolic
     nlinarith
   have hcov :
       covDerivAlong (I := I) (SR.metric (TR - r ^ 2)) alphaR
-          (fun q => lVelocity (I := I) alphaR q) r =
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR q) r =
         R⁻¹ • lRegularizedAccel S T (ci * r) (alpha (ci * r))
-          (lVelocity (I := I) alpha (ci * r)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * r)) := by
     calc
       _ = covDerivAlong (I := I)
           (scaleMetric (I := I) R hR (S.metric (T - (ci * r) ^ 2)))
-          alphaR (fun q => lVelocity (I := I) alphaR q) r := by rw [hmetric]
+          alphaR (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR q) r := by rw [hmetric]
       _ = covDerivAlong (I := I) (S.metric (T - (ci * r) ^ 2))
-          alphaR (fun q => lVelocity (I := I) alphaR q) r :=
-        covDerivAlong_scale (I := I) R hR _ _ _ r
+          alphaR (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR q) r :=
+        ParallelTransport.Derivative.covDerivAlong_scale (I := I) R hR _ _ _ r
       _ = covDerivAlong (I := I) (S.metric (T - (ci * r) ^ 2))
-          alphaR (fun q => ci • lVelocity (I := I) alpha (ci * q)) r := by
+          alphaR (fun q => ci • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * q)) r := by
         congr 1
         funext q
         exact hvelAll q
       _ = ci • covDerivAlong (I := I) (S.metric (T - (ci * r) ^ 2))
-          alphaR (fun q => lVelocity (I := I) alpha (ci * q)) r :=
-        covDerivAlong_smul (I := I) _ _ ci _ r
+          alphaR (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * q)) r :=
+        ParallelTransport.Derivative.covDerivAlong_smul (I := I) _ _ ci _ r
       _ = ci • (ci • covDerivAlong (I := I)
           (S.metric (T - (ci * r) ^ 2)) alpha
-          (fun q => lVelocity (I := I) alpha q) (ci * r)) := by rw [hcomp]
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q) (ci * r)) := by rw [hcomp]
       _ = ci • (ci • lRegularizedAccel S T (ci * r) (alpha (ci * r))
-          (lVelocity (I := I) alpha (ci * r))) := by rw [heq]
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * r))) := by rw [heq]
       _ = R⁻¹ • lRegularizedAccel S T (ci * r) (alpha (ci * r))
-          (lVelocity (I := I) alpha (ci * r)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * r)) := by
         rw [smul_smul, hciSq]
   have hpoint : alphaR r = alpha (ci * r) := rfl
-  have hvelr : lVelocity (I := I) alphaR r =
-      ci • lVelocity (I := I) alpha (ci * r) := hvelAll r
+  have hvelr : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR r =
+      ci • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * r) := hvelAll r
   have hacc :
-      lRegularizedAccel SR TR r (alphaR r) (lVelocity (I := I) alphaR r) =
+      lRegularizedAccel SR TR r (alphaR r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR r) =
         R⁻¹ • lRegularizedAccel S T (ci * r) (alpha (ci * r))
-          (lVelocity (I := I) alpha (ci * r)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * r)) := by
     rw [hpoint, hvelr]
     have hbase := lRegularizedAccel_parabolic (I := I) S t0 R hR T (ci * r)
-      (alpha (ci * r)) (lVelocity (I := I) alpha (ci * r))
+      (alpha (ci * r)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (ci * r))
     rw [← hrform] at hbase
     simpa only [SR, TR, c, ci] using hbase
   change covDerivAlong (I := I) (SR.metric (TR - r ^ 2)) alphaR
-      (fun q => lVelocity (I := I) alphaR q) r =
-    lRegularizedAccel SR TR r (alphaR r) (lVelocity (I := I) alphaR r)
+      (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR q) r =
+    lRegularizedAccel SR TR r (alphaR r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaR r)
   exact hcov.trans hacc.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem isLRegularizedCurve_unpara
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 R : Real) (hR : 0 < R) (ht0 : t0 ∈ D.carrier)
     (T : Real) {beta : Real → M} {K : Set Real} {x : M}
     {W : TangentSpace I x}
@@ -366,9 +366,9 @@ theorem isLRegularizedCurve_unpara
   have hci : ci ≠ 0 := inv_ne_zero hc
   have hstart : alpha 0 = x := by
     simpa only [alpha, mul_zero] using hbeta.1
-  have hvel : lVelocity (I := I) alpha 0 = 2 • (c • W) := by
-    rw [show lVelocity (I := I) alpha 0 =
-        c • lVelocity (I := I) beta (c * 0) by
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 = 2 • (c • W) := by
+    rw [show DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 =
+        c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * 0) by
       simpa only [alpha] using lVelocity_mul (I := I) beta c hc 0]
     rw [mul_zero, hbeta.2.1]
     exact smul_comm c (2 : Nat) W
@@ -392,22 +392,22 @@ theorem isLRegularizedCurve_unpara
       (beta ∘ fun q : Real => c * q) s
     exact hmdiff.comp s hparam
   have hvelAll : ∀ q : Real,
-      lVelocity (I := I) alpha q =
-        c • lVelocity (I := I) beta (c * q) := by
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q =
+        c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * q) := by
     intro q
     simpa only [alpha] using lVelocity_mul (I := I) beta c hc q
   have hrep :
       chartRepAt (I := I) alpha
-          (fun q => lVelocity (I := I) alpha q) s =
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q) s =
         fun q => c • chartRepAt (I := I) beta
-          (fun u => lVelocity (I := I) beta u) (c * s) (c * q) := by
+          (fun u => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta u) (c * s) (c * q) := by
     funext q
     rw [chartRepAt_apply, chartRepAt_apply, hvelAll q]
     simp only [alpha]
     rw [map_smul]
   have hrepDiffA : DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun q => lVelocity (I := I) alpha q) s) s := by
+        (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q) s) s := by
     rw [hrep]
     exact (hrepDiff.comp s (by fun_prop)).const_smul c
   refine ⟨hreg, hmdiffA, hrepDiffA, ?_⟩
@@ -416,70 +416,70 @@ theorem isLRegularizedCurve_unpara
     simp only [SR, parabolicSolution_metric, htime]
   have hcomp :
       covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
-          (fun q => lVelocity (I := I) beta (c * q)) s =
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * q)) s =
         c • covDerivAlong (I := I) (S.metric (T - s ^ 2)) beta
-          (fun q => lVelocity (I := I) beta q) (c * s) := by
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta q) (c * s) := by
     simpa only [alpha] using
-      covDeriv_comp_mul (I := I) (S.metric (T - s ^ 2))
-        beta (fun q => lVelocity (I := I) beta q) c s
+      ParallelTransport.Derivative.covDeriv_comp_mul (I := I) (S.metric (T - s ^ 2))
+        beta (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta q) c s
   have hcSq : c * c = R := by
     simpa only [c, pow_two] using sqrtR_sq hR
   have hcov :
       covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
-          (fun q => lVelocity (I := I) alpha q) s =
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q) s =
         R • lRegularizedAccel SR TR (c * s) (beta (c * s))
-          (lVelocity (I := I) beta (c * s)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * s)) := by
     calc
       _ = covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
-          (fun q => c • lVelocity (I := I) beta (c * q)) s := by
+          (fun q => c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * q)) s := by
         congr 1
         funext q
         exact hvelAll q
       _ = c • covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
-          (fun q => lVelocity (I := I) beta (c * q)) s :=
-        covDerivAlong_smul (I := I) _ _ c _ s
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * q)) s :=
+        ParallelTransport.Derivative.covDerivAlong_smul (I := I) _ _ c _ s
       _ = c • (c • covDerivAlong (I := I) (S.metric (T - s ^ 2)) beta
-          (fun q => lVelocity (I := I) beta q) (c * s)) := by rw [hcomp]
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta q) (c * s)) := by rw [hcomp]
       _ = R • covDerivAlong (I := I) (SR.metric (TR - (c * s) ^ 2)) beta
-          (fun q => lVelocity (I := I) beta q) (c * s) := by
+          (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta q) (c * s) := by
         rw [smul_smul, hcSq]
         congr 1
         rw [hmetric]
-        exact (covDerivAlong_scale (I := I) R hR _ _ _ (c * s)).symm
+        exact (ParallelTransport.Derivative.covDerivAlong_scale (I := I) R hR _ _ _ (c * s)).symm
       _ = R • lRegularizedAccel SR TR (c * s) (beta (c * s))
-          (lVelocity (I := I) beta (c * s)) := by rw [heq]
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * s)) := by rw [heq]
   have hpoint : alpha s = beta (c * s) := rfl
-  have hvels : lVelocity (I := I) alpha s =
-      c • lVelocity (I := I) beta (c * s) := hvelAll s
+  have hvels : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s =
+      c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * s) := hvelAll s
   have hbase := lRegularizedAccel_parabolic (I := I) S t0 R hR T s
-    (beta (c * s)) (lVelocity (I := I) alpha s)
-  have hciVelocity : ci • lVelocity (I := I) alpha s =
-      lVelocity (I := I) beta (c * s) := by
+    (beta (c * s)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
+  have hciVelocity : ci • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s =
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * s) := by
     rw [hvels, smul_smul]
     simp only [ci, inv_mul_cancel₀ hc, one_smul]
   have hbase' :
       lRegularizedAccel SR TR (c * s) (beta (c * s))
-          (lVelocity (I := I) beta (c * s)) =
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * s)) =
         R⁻¹ • lRegularizedAccel S T s (beta (c * s))
-          (lVelocity (I := I) alpha s) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
     simpa only [SR, TR, c, ci, hciVelocity] using hbase
   have hacc :
-      lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s) =
+      lRegularizedAccel S T s (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) =
         R • lRegularizedAccel SR TR (c * s) (beta (c * s))
-          (lVelocity (I := I) beta (c * s)) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta (c * s)) := by
     rw [hpoint, hbase', smul_smul]
     simp only [mul_inv_cancel₀ (ne_of_gt hR), one_smul]
   change covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
-      (fun q => lVelocity (I := I) alpha q) s =
-    lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s)
+      (fun q => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q) s =
+    lRegularizedAccel S T s (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
   exact hcov.trans hacc.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedDomain_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 R : Real) (hR : 0 < R) (ht0 : t0 ∈ D.carrier)
     (T : Real) (x : M) (Z : TangentSpace I x) :
     lRegularizedDomain (parabolicSolution (I := I) S t0 R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D t0 R ht0)
@@ -523,12 +523,12 @@ theorem lRegularizedDomain_parabolic
         simpa only [c, ci, smul_eq_mul] using hsJ)
     · simpa only [SR, TR, c, ci] using hcurve
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (t0 R : Real) (hR : 0 < R) (ht0 : t0 ∈ D.carrier)
     (T : Real) (x : M) (Z : TangentSpace I x) (s : Real) :
@@ -570,12 +570,12 @@ theorem lRegularizedCurve_parabolic
       exact hs ((Set.smul_mem_smul_set_iff₀ hc (lRegularizedDomain S D T x Z) s).1 hs')
     rw [lRegularizedCurve_of_not_mem hsR, lRegularizedCurve_of_not_mem hs]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lExpDomain_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t0 R : Real) (hR : 0 < R) (ht0 : t0 ∈ D.carrier)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real) :
     R * tau ∈ lExpDomain (parabolicSolution (I := I) S t0 R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D t0 R ht0)
@@ -609,12 +609,12 @@ theorem lExpDomain_parabolic
       (Set.smul_mem_smul_set_iff₀ hc (lRegularizedDomain S D T x Z)
         (Real.sqrt tau)).2 hdom
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExp_parabolic
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (t0 R : Real) (hR : 0 < R) (ht0 : t0 ∈ D.carrier)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real) :

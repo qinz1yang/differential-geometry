@@ -8,7 +8,7 @@ open Set
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 theorem connectedSpace_of_components_count_eq_one
     {K : CompactCarrier.{u}} (G : RawGraphPresentation K)
@@ -38,4 +38,4 @@ theorem externalCount_eq_zero_of_boundary_eq_empty {W : CompactCarrier.{u}}
   rw [← G.external_exhausted, h] at hx
   exact hx
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation

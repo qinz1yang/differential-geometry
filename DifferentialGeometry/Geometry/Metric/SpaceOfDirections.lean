@@ -75,7 +75,7 @@ theorem SpaceOfDirections.dist_le_pi (v w : SpaceOfDirections p) : dist v w ≤ 
 theorem GeodesicRepresentative.tendsto_comparisonAngle_dist_direction
     (σ τ : GeodesicRepresentative p) :
     Tendsto (fun z : ℝ × ℝ =>
-      DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngleNegCurvature
+      DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature
         0 z.1 z.2 (dist (σ.path z.1) (τ.path z.2)))
       (𝓝[>] (0 : ℝ) ×ˢ 𝓝[>] (0 : ℝ)) (𝓝 (dist σ.direction τ.direction)) := by
   rw [σ.dist_direction τ]

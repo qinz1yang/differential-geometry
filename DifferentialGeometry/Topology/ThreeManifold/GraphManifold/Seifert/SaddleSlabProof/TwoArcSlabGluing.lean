@@ -132,7 +132,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 
 universe uN uN'
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof
 
 theorem exists_slabDiffeo_of_matching {E H : Type} {N : Type uN} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace N]
@@ -256,4 +256,4 @@ theorem exists_slabDiffeo_of_matching {E H : Type} {N : Type uN} [NormedAddCommG
     rw [(hspec x.val (hmem x)).1, ← hψa, ← hψb]
     exact ⟨hψm.injective.eq_iff.symm, hψm.injective.eq_iff.symm⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof

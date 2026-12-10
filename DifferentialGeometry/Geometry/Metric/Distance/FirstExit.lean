@@ -11,15 +11,15 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Topology Bundle Manifold
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_nearest_complement_point_of_riemannianBall_not_subset
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (hcomplete : RiemannianMetricComplete g)
     {U : Set M} (hU : IsOpen U) {y : M} (hy : y ∈ U) {r : ℝ}
@@ -40,7 +40,7 @@ theorem exists_nearest_complement_point_of_riemannianBall_not_subset
   let : RegularSpace M := inferInstance
   let : Bundle.RiemannianBundle (fun x : M => TangentSpace ThreeModel x) :=
     ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace
+  let : IsContinuousRiemannianBundle DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
       (fun x : M => TangentSpace ThreeModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   have hclosed : IsClosed ((riemannianClosedBallOf g y r) ∩ Uᶜ) :=
@@ -48,7 +48,7 @@ theorem exists_nearest_complement_point_of_riemannianBall_not_subset
   have hK : IsCompact ((riemannianClosedBallOf g y r) ∩ Uᶜ) :=
     hcompact.of_isClosed_subset hclosed inter_subset_left
   have hcont : Continuous fun q : M => riemannianEDistOf g y q :=
-    DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g y
+    DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g y
   obtain ⟨q, hqK, hmin⟩ := hK.exists_isMinOn hKne hcont.continuousOn
   have hqU : q ∉ U := hqK.2
   have hqz : riemannianEDistOf g y q < ENNReal.ofReal r :=

@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped NNReal
 
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem eventSlabsDerivative_of_supply_last {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventSlabsDerivative_of_supply_last {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
     (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀) (n : ℕ) {Q : ℝ}
     (hQ : ∀ t : ℝ, 0 ≤ t →
@@ -38,7 +38,7 @@ theorem eventSlabsDerivative_of_supply_last {P : OrientedThreeStage.{u}} {g : P.
   refine (hTD.1 n j y t ht ((hQ t h0 htL).trans_lt hR)).trans ?_
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hC) (sq_nonneg _)
 
-theorem hslabK_of_supply_last {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hslabK_of_supply_last {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
     (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) (ind : ℕ → ℕ) (Qs : ℕ → ℝ)
@@ -49,7 +49,7 @@ theorem hslabK_of_supply_last {P : OrientedThreeStage.{u}} {g : P.Metric}
   eventSlabsDerivative_of_supply_last hTD hC (ind n) fun _ ht0 htL =>
     DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hρ hpos (hQs n) ht0 htL.le
 
-theorem event_slabs_derivative_last_of_time_derivative_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem event_slabs_derivative_last_of_time_derivative_supply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
     (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hτ₀ : 2 ≤ τ₀)
@@ -64,7 +64,7 @@ theorem event_slabs_derivative_last_of_time_derivative_supply {P : OrientedThree
       ((F.tower.horizon_eq (ind n)).symm ▸ Nat.cast_nonneg (ind n))
       ((F.tower.horizon_eq (ind n)).le.trans (hind n)) (hsel n) (hr0 n) (hr1 n) (hQs n)
 
-theorem event_slabs_and_last_slab_derivative_of_time_derivative_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem event_slabs_and_last_slab_derivative_of_time_derivative_supply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
     (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
     (hρ : AntitoneOn ρ (Ici 0)) (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hτ₀ : 2 ≤ τ₀)

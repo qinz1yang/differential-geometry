@@ -10,14 +10,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Set DifferentialGeometry
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-variable {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
+variable {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
   {p q : (H.stageAt t).Carrier}
 
 def pairEDist
@@ -48,18 +48,18 @@ theorem exists_left_pair_distance_window
       (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcan : ∀ e b, ((records e).static b).hasCanonicalWindow)
     (hacc : params.modelAccuracy ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < params.modelRadius)
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < params.modelRadius)
     (v : Icc (0 : ℝ) H.horizon) (hav : a < v) (hvt : v ≤ t)
     (hprot : ∀ (e : Fin H.eventCount) (hf : H.activeStage a ≤ e.castSucc)
       (hl : e.succ ≤ H.activeStage t), H.time e.succ = (v : ℝ) → ∀ b,
       A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
           ((records e).static b).window ''
-            {z : standardCapWindow params.modelRadius |
-              ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+            {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius |
+              ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
         B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
           ((records e).static b).window ''
-            {z : standardCapWindow params.modelRadius |
-              ‖z.val‖ ≤ StandardCap.transitionEnd + 10})
+            {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow params.modelRadius |
+              ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     {X : ℝ≥0∞}
     (hpost : A.pairEDist (hat := hat) B v hav.le hvt < X) :
     ∃ d ∈ Ico (a : ℝ) (v : ℝ),

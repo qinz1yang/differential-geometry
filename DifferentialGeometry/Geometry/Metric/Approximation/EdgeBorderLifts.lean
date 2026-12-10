@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 open Set Metric
-namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 universe u v
 variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
@@ -81,4 +81,4 @@ theorem exists_weak_edge_strip_border_lift {Δ b' s' : ℝ} {Λ : NNReal} {ρ : 
   exact isEdgePoint_of_lipschitz_scale hρ hρp (hρpos a) hΔ hC F G hb' hs'
     hsmallb' hsmalls' hscale hend hbΔ hsb hss hbs hbb hlength (ha.trans hrad).le hqa
 
-end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

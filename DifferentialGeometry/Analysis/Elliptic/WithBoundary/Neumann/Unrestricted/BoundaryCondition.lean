@@ -16,20 +16,19 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Neumann
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 
 private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin n)) :=
@@ -48,7 +47,7 @@ private lemma localDivergenceWithin_mul_pou_continuous
     (g : SmoothRiemannianMetric (BoundaryCondition.halfSpaceModel n) M) (α : M)
     (X : Cₛ^∞⟮(BoundaryCondition.halfSpaceModel n); EuclideanSpace ℝ (Fin n),
       (TangentSpace (BoundaryCondition.halfSpaceModel n) : M → Type _)⟯) :
-    Continuous (fun x : M => localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X x *
+    Continuous (fun x : M => Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X x *
       ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ) x) := by
   classical
   set ρ : SmoothPartitionOfUnity M (BoundaryCondition.halfSpaceModel n) M (univ : Set M) :=
@@ -59,15 +58,15 @@ private lemma localDivergenceWithin_mul_pou_continuous
   have hsupp_each : tsupport ((ρ α : M → ℝ)) ⊆
       (chartAt (EuclideanHalfSpace n) α).source := hρsub α
   have hα_cont_on_source : ContinuousOn
-      (localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X)
+      (Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X)
       (chartAt (EuclideanHalfSpace n) α).source :=
-    localDivergenceWithin_continuousOn (I := BoundaryCondition.halfSpaceModel n) g α X
+    Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin_continuousOn (I := BoundaryCondition.halfSpaceModel n) g α X
   have hρα_cont : Continuous ((ρ α : M → ℝ)) := (ρ α).contMDiff.continuous
   rw [continuous_iff_continuousAt]
   intro x
   by_cases hx : x ∈ (chartAt (EuclideanHalfSpace n) α).source
   · have h_localDiv_at : ContinuousAt
-        (localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X) x :=
+        (Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X) x :=
       (hα_cont_on_source x hx).continuousAt
         ((chartAt (EuclideanHalfSpace n) α).open_source.mem_nhds hx)
     exact h_localDiv_at.mul hρα_cont.continuousAt
@@ -75,13 +74,13 @@ private lemma localDivergenceWithin_mul_pou_continuous
       fun h => hx (hsupp_each h)
     have h_open : IsOpen (tsupport ((ρ α : M → ℝ)))ᶜ :=
       (isClosed_tsupport _).isOpen_compl
-    have hev : (fun y : M => localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X y *
+    have hev : (fun y : M => Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X y *
           (ρ α : M → ℝ) y) =ᶠ[nhds x] (fun _ : M => (0 : ℝ)) := by
       filter_upwards [h_open.mem_nhds hx_nots] with y hy
       have hρy : (ρ α : M → ℝ) y = 0 := by
         by_contra hne
         exact hy (subset_tsupport _ hne)
-      change localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X y *
+      change Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X y *
         (ρ α : M → ℝ) y = 0
       rw [hρy, mul_zero]
     exact (continuousAt_const (y := (0 : ℝ))).congr hev.symm
@@ -90,8 +89,8 @@ noncomputable def divergenceGWithBoundaryPou
     (g : SmoothRiemannianMetric (BoundaryCondition.halfSpaceModel n) M)
     (X : Cₛ^∞⟮(BoundaryCondition.halfSpaceModel n); EuclideanSpace ℝ (Fin n),
       (TangentSpace (BoundaryCondition.halfSpaceModel n) : M → Type _)⟯) : M → ℝ :=
-  fun x => ∑ α ∈ chartAtlasPOUFinset (I := BoundaryCondition.halfSpaceModel n) (M := M),
-    localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X x *
+  fun x => ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := BoundaryCondition.halfSpaceModel n) (M := M),
+    Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X x *
       ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ) x
 
 lemma divergence_g_with_boundary_pou_continuous
@@ -108,10 +107,10 @@ private lemma divergence_g_with_boundary_mul_pou_chart_local_ae
     (g : SmoothRiemannianMetric (BoundaryCondition.halfSpaceModel n) M) (α : M)
     (X : Cₛ^∞⟮(BoundaryCondition.halfSpaceModel n); EuclideanSpace ℝ (Fin n),
       (TangentSpace (BoundaryCondition.halfSpaceModel n) : M → Type _)⟯) :
-    (fun x : M => divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x *
+    (fun x : M => Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x *
         ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ) x)
-      =ᵐ[chartLocalMeasure (I := BoundaryCondition.halfSpaceModel n) g α]
-      (fun x : M => localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X x *
+      =ᵐ[Integration.Measure.Chart.chartLocalMeasure (I := BoundaryCondition.halfSpaceModel n) g α]
+      (fun x : M => Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X x *
         ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ) x) := by
   classical
   set ρ : SmoothPartitionOfUnity M (BoundaryCondition.halfSpaceModel n) M (univ : Set M) :=
@@ -124,7 +123,7 @@ private lemma divergence_g_with_boundary_mul_pou_chart_local_ae
   set bad : Set M := (chartAt (EuclideanHalfSpace n) α).source ∩
     (BoundaryCondition.halfSpaceModel n).boundary M with hbad_def
   have h_bad_measzero :
-      chartLocalMeasure (I := BoundaryCondition.halfSpaceModel n) g α bad = 0 :=
+      Integration.Measure.Chart.chartLocalMeasure (I := BoundaryCondition.halfSpaceModel n) g α bad = 0 :=
     chartLocalMeasure_chart_boundary_zero (I := BoundaryCondition.halfSpaceModel n) g α
   refine MeasureTheory.ae_iff.mpr ?_
   apply MeasureTheory.measure_mono_null _ h_bad_measzero
@@ -133,9 +132,9 @@ private lemma divergence_g_with_boundary_mul_pou_chart_local_ae
   by_cases hx_chart : x ∈ (chartAt (EuclideanHalfSpace n) α).source
   · by_cases hx_int : x ∈ (BoundaryCondition.halfSpaceModel n).interior M
     · exfalso; apply hx
-      have hd_eq : divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x =
-          localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X x :=
-        voss_weyl_divergence_with_boundary_formula
+      have hd_eq : Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x =
+          Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X x :=
+        Integration.DivergenceTheorem.WithBoundary.Divergence.voss_weyl_divergence_with_boundary_formula
           (I := BoundaryCondition.halfSpaceModel n) g α X hx_chart
       rw [hd_eq]
     · refine ⟨hx_chart, ?_⟩
@@ -153,21 +152,21 @@ lemma divergence_g_with_boundary_ae_pou
     (g : SmoothRiemannianMetric (BoundaryCondition.halfSpaceModel n) M)
     (X : Cₛ^∞⟮(BoundaryCondition.halfSpaceModel n); EuclideanSpace ℝ (Fin n),
       (TangentSpace (BoundaryCondition.halfSpaceModel n) : M → Type _)⟯) :
-    (fun x : M => divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x)
+    (fun x : M => Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x)
       =ᵐ[riemannianVolumeMeasure (I := BoundaryCondition.halfSpaceModel n) (M := M) g]
       divergenceGWithBoundaryPou (n := n) (M := M) g X := by
   classical
   set ρ : SmoothPartitionOfUnity M (BoundaryCondition.halfSpaceModel n) M (univ : Set M) :=
     chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M with hρ_def
-  set S : Finset M := chartAtlasPOUFinset (I := BoundaryCondition.halfSpaceModel n) (M := M) with hS_def
+  set S : Finset M := Integration.Measure.Family.chartAtlasPOUFinset (I := BoundaryCondition.halfSpaceModel n) (M := M) with hS_def
   have hVol_eq :
       (riemannianVolumeMeasure (I := BoundaryCondition.halfSpaceModel n) (M := M) g) =
         ∑ α ∈ S,
-          (chartLocalMeasure (I := BoundaryCondition.halfSpaceModel n) g α).withDensity
+          (Integration.Measure.Chart.chartLocalMeasure (I := BoundaryCondition.halfSpaceModel n) g α).withDensity
             (fun x : M => ENNReal.ofReal ((ρ α : M → ℝ) x)) := by
-    rw [hS_def]; exact riemannianVolumeMeasure_eq_finset_sum (I := BoundaryCondition.halfSpaceModel n) (M := M) g
+    rw [hS_def]; exact Integration.Measure.Family.riemannianVolumeMeasure_eq_finset_sum (I := BoundaryCondition.halfSpaceModel n) (M := M) g
   refine (Filter.EventuallyEq.refl _ _).trans ?_
-  show (fun x : M => divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x)
+  show (fun x : M => Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x)
       =ᵐ[riemannianVolumeMeasure (I := BoundaryCondition.halfSpaceModel n) (M := M) g]
       divergenceGWithBoundaryPou (n := n) (M := M) g X
   rw [hVol_eq]
@@ -178,10 +177,10 @@ lemma divergence_g_with_boundary_ae_pou
     ENNReal.measurable_ofReal.comp (ρ α).contMDiff.continuous.measurable
   rw [ae_withDensity_iff hρα_meas]
   have hae_per_α :
-      (fun x : M => divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x *
+      (fun x : M => Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x *
           ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ) x)
-        =ᵐ[chartLocalMeasure (I := BoundaryCondition.halfSpaceModel n) g α]
-        (fun x : M => localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X x *
+        =ᵐ[Integration.Measure.Chart.chartLocalMeasure (I := BoundaryCondition.halfSpaceModel n) g α]
+        (fun x : M => Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g α X x *
           ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) α : M → ℝ) x) :=
     divergence_g_with_boundary_mul_pou_chart_local_ae (n := n) (M := M) g α X
   have hsupp_each :
@@ -194,7 +193,7 @@ lemma divergence_g_with_boundary_ae_pou
   set bad : Set M := (chartAt (EuclideanHalfSpace n) α).source ∩
     (BoundaryCondition.halfSpaceModel n).boundary M with hbad_def
   have h_bad_measzero :
-      chartLocalMeasure (I := BoundaryCondition.halfSpaceModel n) g α bad = 0 :=
+      Integration.Measure.Chart.chartLocalMeasure (I := BoundaryCondition.halfSpaceModel n) g α bad = 0 :=
     chartLocalMeasure_chart_boundary_zero (I := BoundaryCondition.halfSpaceModel n) g α
   refine MeasureTheory.ae_iff.mpr ?_
   apply MeasureTheory.measure_mono_null _ h_bad_measzero
@@ -208,13 +207,13 @@ lemma divergence_g_with_boundary_ae_pou
       apply hne
       unfold divergenceGWithBoundaryPou
       have h_sum_collapse : ∑ β ∈ S,
-            localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g β X x *
+            Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g β X x *
               ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) β : M → ℝ) x =
-            divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x := by
+            Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x := by
         have h_each : ∀ β ∈ S,
-            localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g β X x *
+            Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g β X x *
               ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) β : M → ℝ) x =
-            divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x *
+            Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x *
               ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) β : M → ℝ) x := by
           intro β _hβ
           set w : ℝ := ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) β : M → ℝ) x with hw
@@ -228,9 +227,9 @@ lemma divergence_g_with_boundary_ae_pou
             have hx_chart_β : x ∈ (chartAt (EuclideanHalfSpace n) β).source :=
               hβsub β hx_in_support
             have hd_eq :
-                divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x =
-                  localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g β X x :=
-              voss_weyl_divergence_with_boundary_formula
+                Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g X x =
+                  Integration.DivergenceTheorem.WithBoundary.Divergence.localDivergenceWithin (I := BoundaryCondition.halfSpaceModel n) g β X x :=
+              Integration.DivergenceTheorem.WithBoundary.Divergence.voss_weyl_divergence_with_boundary_formula
                 (I := BoundaryCondition.halfSpaceModel n) g β X hx_chart_β
             rw [hd_eq]
         rw [Finset.sum_congr rfl h_each]
@@ -241,7 +240,7 @@ lemma divergence_g_with_boundary_ae_pou
           by_contra hβS
           have hzero :
               ((chartAtlasPOU (BoundaryCondition.halfSpaceModel n) M) β : M → ℝ) x = 0 :=
-            chartAtlasPOU_weight_zero_of_notMem
+            Integration.Measure.Family.chartAtlasPOU_weight_zero_of_notMem
               (I := BoundaryCondition.halfSpaceModel n) (M := M) hβS x
           exact hβ hzero
         have h_finsum_eq_sum :
@@ -318,7 +317,7 @@ lemma UnrestrictedSmoothScalar.oneSubLapClassicalLp_ae_oneSubLap
         (gradFunSection (M := M) (n := n) g u.smooth) x =
       u.toFun x - ΔGClassical (M := M) (n := n) g u.smooth x
   rw [show ΔGClassical (M := M) (n := n) g u.smooth x =
-      divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g
+      Integration.DivergenceTheorem.WithBoundary.Divergence.divergenceGWithBoundary (I := BoundaryCondition.halfSpaceModel n) g
         (gradFunSection (M := M) (n := n) g u.smooth) x from rfl]
   rw [hpou_x]
 
@@ -327,7 +326,7 @@ theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neuma
     (u v : UnrestrictedSmoothScalar g)
     (h_neumann : ∀ x : (BoundaryCondition.halfSpaceModel n).boundary M,
       g.inner x.val
-        (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
+        (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
         (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0) :
     unrestrictedSmoothScalarH1Inner u v =
@@ -345,7 +344,7 @@ theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neuma
   have h_bdy_zero : ∀ x : (BoundaryCondition.halfSpaceModel n).boundary M,
       v.toFun x.val *
         g.inner x.val
-          (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
+          (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
             TangentSpace _ x.val)
           (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0 := by
     intro x
@@ -354,14 +353,14 @@ theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neuma
       ∫ x : (BoundaryCondition.halfSpaceModel n).boundary M,
           v.toFun x.val *
             g.inner x.val
-              (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
+              (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
                 TangentSpace _ x.val)
               (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val)
-        ∂(surfaceMeasure (I := BoundaryCondition.halfSpaceModel n) (M := M) g) = 0 := by
+        ∂(DifferentialGeometry.Geometry.Boundary.surfaceMeasure (I := BoundaryCondition.halfSpaceModel n) (M := M) g) = 0 := by
     rw [show (fun x : (BoundaryCondition.halfSpaceModel n).boundary M =>
         v.toFun x.val *
           g.inner x.val
-            (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
+            (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
               TangentSpace _ x.val)
             (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val)) =
         (fun _ : (BoundaryCondition.halfSpaceModel n).boundary M => (0 : ℝ)) from funext h_bdy_zero]
@@ -448,7 +447,7 @@ theorem unrestrictedSmoothScalarH1Inner_eq_lpInner_oneSubLapClassical_neumann
     (u v : UnrestrictedSmoothScalar g)
     (h_neumann : ∀ x : (BoundaryCondition.halfSpaceModel n).boundary M,
       g.inner x.val
-        (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
+        (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
         (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0) :
     unrestrictedSmoothScalarH1Inner u v =
@@ -482,7 +481,7 @@ theorem unrestrictedSmoothScalar_bilin_eq_lpFunctional_smooth_neumann
     (u v : UnrestrictedSmoothScalar g)
     (h_neumann : ∀ x : (BoundaryCondition.halfSpaceModel n).boundary M,
       g.inner x.val
-        (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
+        (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
         (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0) :
     unrestrictedH1ComplBilin g
@@ -502,7 +501,7 @@ theorem smoothToUnrestrictedH1Compl_bilin_eq_lpFunctional_neumann
     (u : UnrestrictedSmoothScalar g)
     (h_neumann : ∀ x : (BoundaryCondition.halfSpaceModel n).boundary M,
       g.inner x.val
-        (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
+        (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
         (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0)
     (w : UnrestrictedH1Compl g) :
@@ -531,7 +530,7 @@ theorem smoothToUnrestrictedH1Compl_eq_unrestrictedNeumannResolvent_oneSubLap_ne
     (u : UnrestrictedSmoothScalar g)
     (h_neumann : ∀ x : (BoundaryCondition.halfSpaceModel n).boundary M,
       g.inner x.val
-        (outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
+        (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
         (gradFun (I := BoundaryCondition.halfSpaceModel n) g u.toFun x.val) = 0) :
     smoothToUnrestrictedH1Compl g u =
@@ -545,11 +544,11 @@ theorem smoothToUnrestrictedH1Compl_eq_unrestrictedNeumannResolvent_oneSubLap_ne
   rw [unrestrictedNeumannResolvent_inner_eq_lpFunctional]
   rw [lpFunctionalCLMUnrestricted_apply]
 
-end Neumann
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
 
 end
 
@@ -561,76 +560,76 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Neumann
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-abbrev H1Compl.halfSpaceModel (n : ℕ) [NeZero n] :
+abbrev BoundaryCondition.H1Compl.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 variable [T2Space M] [CompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-abbrev SmoothScalarNeumann (g : SmoothRiemannianMetric (H1Compl.halfSpaceModel n) M) :=
+abbrev SmoothScalarNeumann (g : SmoothRiemannianMetric (BoundaryCondition.H1Compl.halfSpaceModel n) M) :=
   InteriorSmoothScalar g
 
-abbrev H1ComplNeumann (g : SmoothRiemannianMetric (H1Compl.halfSpaceModel n) M) :=
+abbrev H1ComplNeumann (g : SmoothRiemannianMetric (BoundaryCondition.H1Compl.halfSpaceModel n) M) :=
   H1ComplInterior g
 
 noncomputable def smoothToH1ComplNeumann
-    (g : SmoothRiemannianMetric (H1Compl.halfSpaceModel n) M) :
+    (g : SmoothRiemannianMetric (BoundaryCondition.H1Compl.halfSpaceModel n) M) :
     SmoothScalarNeumann g →L[ℝ] H1ComplNeumann g :=
   smoothToH1ComplInterior g
 
-noncomputable def smoothToLpNeumann (g : SmoothRiemannianMetric (H1Compl.halfSpaceModel n) M) :
+noncomputable def smoothToLpNeumann (g : SmoothRiemannianMetric (BoundaryCondition.H1Compl.halfSpaceModel n) M) :
     SmoothScalarNeumann g →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := H1Compl.halfSpaceModel n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := BoundaryCondition.H1Compl.halfSpaceModel n) (M := M) g) :=
   smoothToLpInterior g
 
-noncomputable def H1ComplNeumannToLp (g : SmoothRiemannianMetric (H1Compl.halfSpaceModel n) M) :
+noncomputable def H1ComplNeumannToLp (g : SmoothRiemannianMetric (BoundaryCondition.H1Compl.halfSpaceModel n) M) :
     H1ComplNeumann g →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := H1Compl.halfSpaceModel n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := BoundaryCondition.H1Compl.halfSpaceModel n) (M := M) g) :=
   H1ComplInteriorToLp g
 
 @[simp] lemma H1ComplNeumannToLp_smoothToH1ComplNeumann
-    (g : SmoothRiemannianMetric (H1Compl.halfSpaceModel n) M)
+    (g : SmoothRiemannianMetric (BoundaryCondition.H1Compl.halfSpaceModel n) M)
     (f : SmoothScalarNeumann g) :
     H1ComplNeumannToLp g (smoothToH1ComplNeumann g f) = smoothToLpNeumann g f :=
   H1ComplInteriorToLp_smoothToH1ComplInterior g f
 
 noncomputable def resolventNeumann
-    (g : SmoothRiemannianMetric (H1Compl.halfSpaceModel n) M) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := H1Compl.halfSpaceModel n) (M := M) g) →L[ℝ]
+    (g : SmoothRiemannianMetric (BoundaryCondition.H1Compl.halfSpaceModel n) M) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := BoundaryCondition.H1Compl.halfSpaceModel n) (M := M) g) →L[ℝ]
       H1ComplNeumann g :=
   resolventInterior g
 
 theorem resolventNeumann_inner_eq_lpFunctional
-    (g : SmoothRiemannianMetric (H1Compl.halfSpaceModel n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := H1Compl.halfSpaceModel n) (M := M) g))
+    (g : SmoothRiemannianMetric (BoundaryCondition.H1Compl.halfSpaceModel n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := BoundaryCondition.H1Compl.halfSpaceModel n) (M := M) g))
     (v : H1ComplNeumann g) :
     ⟪resolventNeumann g f, v⟫_ℝ = ⟪H1ComplNeumannToLp g v, f⟫_ℝ :=
   resolventInterior_inner_eq_lpFunctional g f v
 
 theorem smoothToH1ComplNeumann_eq_resolventNeumann_oneSubLap
-    {g : SmoothRiemannianMetric (H1Compl.halfSpaceModel n) M}
+    {g : SmoothRiemannianMetric (BoundaryCondition.H1Compl.halfSpaceModel n) M}
     (u : SmoothScalarNeumann g) :
     smoothToH1ComplNeumann g u = resolventNeumann g u.oneSubLapClassicalLp :=
   smoothToH1ComplInterior_eq_resolventInterior_oneSubLap u
 
-end Neumann
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
 
 end
 
@@ -645,20 +644,19 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Neumann
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 open DifferentialGeometry.Geometry.Curvature
 
@@ -673,168 +671,168 @@ private local instance instMeasurableSpaceModel :
 private local instance instBorelSpaceModel :
     @BorelSpace (EuclideanSpace ℝ (Fin n)) _ (borel _) := ⟨rfl⟩
 
-abbrev Reilly.halfSpaceModel (n : ℕ) [NeZero n] :
+abbrev BoundaryCondition.Reilly.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 variable [T2Space M] [CompactSpace M]
 
 theorem reilly_identity_of_bochner_green_boundary_decomposition
-    (g : SmoothRiemannianMetric (Reilly.halfSpaceModel n) M)
-    {f : M → ℝ} (hf : ContMDiff (Reilly.halfSpaceModel n) 𝓘(ℝ, ℝ) ∞ f)
+    (g : SmoothRiemannianMetric (BoundaryCondition.Reilly.halfSpaceModel n) M)
+    {f : M → ℝ} (hf : ContMDiff (BoundaryCondition.Reilly.halfSpaceModel n) 𝓘(ℝ, ℝ) ∞ f)
     (h_normGradSq_smooth :
-      ContMDiff (Reilly.halfSpaceModel n) 𝓘(ℝ, ℝ) ∞
-        (normGradSqFun (I := Reilly.halfSpaceModel n) g f))
+      ContMDiff (BoundaryCondition.Reilly.halfSpaceModel n) 𝓘(ℝ, ℝ) ∞
+        (normGradSqFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f))
     (νChart : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
     (bdryGrad :
-      BoundaryManifold (Reilly.halfSpaceModel n) M →
-        HasSmoothBoundary.boundaryE
+      DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M →
+        DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryE
           (E := EuclideanSpace ℝ (Fin n)) (H := EuclideanHalfSpace n)
-          (I := Reilly.halfSpaceModel n))
-    (bdryLap : BoundaryManifold (Reilly.halfSpaceModel n) M → ℝ)
-    (boundaryNormalDeriv : BoundaryManifold (Reilly.halfSpaceModel n) M → ℝ)
+          (I := BoundaryCondition.Reilly.halfSpaceModel n))
+    (bdryLap : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M → ℝ)
+    (boundaryNormalDeriv : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M → ℝ)
     (h_bochner : ∀ x : M,
       ΔGClassical (M := M) (n := n) g h_normGradSq_smooth x =
-        2 * frobeniusSqFun (I := Reilly.halfSpaceModel n) (M := M)
-              (hessFun (I := Reilly.halfSpaceModel n) g f) x +
-          2 * ricciFun (I := Reilly.halfSpaceModel n) g x
-                (gradFun (I := Reilly.halfSpaceModel n) g f x)
-                (gradFun (I := Reilly.halfSpaceModel n) g f x) +
+        2 * frobeniusSqFun (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M)
+              (hessFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f) x +
+          2 * ricciFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g x
+                (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+                (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x) +
           2 * g.inner x
-                (gradFun (I := Reilly.halfSpaceModel n) g f x)
-                (gradFun (I := Reilly.halfSpaceModel n) g
+                (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+                (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
                   (ΔGClassical (M := M) (n := n) g hf) x))
     (h_div_thm_normGradSq :
       ∫ x, ΔGClassical (M := M) (n := n) g h_normGradSq_smooth x
-          ∂(riemannianVolumeMeasure (I := Reilly.halfSpaceModel n) (M := M) g) =
-        ∫ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
+          ∂(riemannianVolumeMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g) =
+        ∫ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
           g.inner x.val
-            (outwardNormal (I := Reilly.halfSpaceModel n) (M := M) g x :
+            (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x :
               TangentSpace _ x.val)
-            (gradFun (I := Reilly.halfSpaceModel n) g
-              (normGradSqFun (I := Reilly.halfSpaceModel n) g f) x.val)
-          ∂(surfaceMeasure (I := Reilly.halfSpaceModel n) (M := M) g))
+            (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
+              (normGradSqFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f) x.val)
+          ∂(DifferentialGeometry.Geometry.Boundary.surfaceMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g))
     (h_green_lap :
       ∫ x, (ΔGClassical (M := M) (n := n) g hf x)^2
-          ∂(riemannianVolumeMeasure (I := Reilly.halfSpaceModel n) (M := M) g) +
+          ∂(riemannianVolumeMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g) +
         ∫ x, g.inner x
-              (gradFun (I := Reilly.halfSpaceModel n) g
+              (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
                 (ΔGClassical (M := M) (n := n) g hf) x)
-              (gradFun (I := Reilly.halfSpaceModel n) g f x)
-          ∂(riemannianVolumeMeasure (I := Reilly.halfSpaceModel n) (M := M) g) =
-        ∫ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
+              (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+          ∂(riemannianVolumeMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g) =
+        ∫ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
           (ΔGClassical (M := M) (n := n) g hf) x.val *
             g.inner x.val
-              (outwardNormal (I := Reilly.halfSpaceModel n) (M := M) g x :
+              (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x :
                 TangentSpace _ x.val)
-              (gradFun (I := Reilly.halfSpaceModel n) g f x.val)
-          ∂(surfaceMeasure (I := Reilly.halfSpaceModel n) (M := M) g))
+              (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x.val)
+          ∂(DifferentialGeometry.Geometry.Boundary.surfaceMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g))
     (h_normalDeriv :
-      ∀ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
+      ∀ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
         boundaryNormalDeriv x =
           g.inner x.val
-            (outwardNormal (I := Reilly.halfSpaceModel n) (M := M) g x :
+            (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x :
               TangentSpace _ x.val)
-            (gradFun (I := Reilly.halfSpaceModel n) g f x.val))
+            (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x.val))
     (h_codazzi_boundary :
-      ∫ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
+      ∫ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
         g.inner x.val
-          (outwardNormal (I := Reilly.halfSpaceModel n) (M := M) g x :
+          (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x :
             TangentSpace _ x.val)
-          (gradFun (I := Reilly.halfSpaceModel n) g
-            (normGradSqFun (I := Reilly.halfSpaceModel n) g f) x.val)
-        ∂(surfaceMeasure (I := Reilly.halfSpaceModel n) (M := M) g) =
-      2 * (∫ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
+            (normGradSqFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f) x.val)
+        ∂(DifferentialGeometry.Geometry.Boundary.surfaceMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g) =
+      2 * (∫ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
               (ΔGClassical (M := M) (n := n) g hf) x.val *
                 boundaryNormalDeriv x
-              ∂(surfaceMeasure (I := Reilly.halfSpaceModel n) (M := M) g)) -
-      2 * (∫ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
-              secondFundamentalFormBoundary (I := Reilly.halfSpaceModel n) (M := M) g x νChart
+              ∂(DifferentialGeometry.Geometry.Boundary.surfaceMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g)) -
+      2 * (∫ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
+              DifferentialGeometry.Geometry.Boundary.secondFundamentalFormBoundary (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x νChart
                 (bdryGrad x) (bdryGrad x)
-              ∂(surfaceMeasure (I := Reilly.halfSpaceModel n) (M := M) g)) +
-      4 * (∫ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
+              ∂(DifferentialGeometry.Geometry.Boundary.surfaceMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g)) +
+      4 * (∫ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
               boundaryNormalDeriv x * bdryLap x
-              ∂(surfaceMeasure (I := Reilly.halfSpaceModel n) (M := M) g)))
+              ∂(DifferentialGeometry.Geometry.Boundary.surfaceMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g)))
     (h_int_hess :
       Integrable (fun x : M =>
-        frobeniusSqFun (I := Reilly.halfSpaceModel n) (M := M)
-          (hessFun (I := Reilly.halfSpaceModel n) g f) x)
-        (riemannianVolumeMeasure (I := Reilly.halfSpaceModel n) (M := M) g))
+        frobeniusSqFun (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M)
+          (hessFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f) x)
+        (riemannianVolumeMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g))
     (h_int_ric :
       Integrable (fun x : M =>
-        ricciFun (I := Reilly.halfSpaceModel n) g x
-          (gradFun (I := Reilly.halfSpaceModel n) g f x)
-          (gradFun (I := Reilly.halfSpaceModel n) g f x))
-        (riemannianVolumeMeasure (I := Reilly.halfSpaceModel n) (M := M) g))
+        ricciFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g x
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x))
+        (riemannianVolumeMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g))
     (h_int_innerGradΔ :
       Integrable (fun x : M =>
         g.inner x
-          (gradFun (I := Reilly.halfSpaceModel n) g f x)
-          (gradFun (I := Reilly.halfSpaceModel n) g
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
             (ΔGClassical (M := M) (n := n) g hf) x))
-        (riemannianVolumeMeasure (I := Reilly.halfSpaceModel n) (M := M) g))
+        (riemannianVolumeMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g))
     (h_int_lap_sq :
       Integrable (fun x : M =>
         (ΔGClassical (M := M) (n := n) g hf x)^2)
-        (riemannianVolumeMeasure (I := Reilly.halfSpaceModel n) (M := M) g)) :
+        (riemannianVolumeMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g)) :
     ∫ x, ((ΔGClassical (M := M) (n := n) g hf x)^2 -
-            frobeniusSqFun (I := Reilly.halfSpaceModel n) (M := M)
-              (hessFun (I := Reilly.halfSpaceModel n) g f) x)
-        ∂(riemannianVolumeMeasure (I := Reilly.halfSpaceModel n) (M := M) g) =
-      ∫ x, ricciFun (I := Reilly.halfSpaceModel n) g x
-              (gradFun (I := Reilly.halfSpaceModel n) g f x)
-              (gradFun (I := Reilly.halfSpaceModel n) g f x)
-          ∂(riemannianVolumeMeasure (I := Reilly.halfSpaceModel n) (M := M) g) +
-        (∫ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
-            secondFundamentalFormBoundary (I := Reilly.halfSpaceModel n) (M := M) g x νChart
+            frobeniusSqFun (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M)
+              (hessFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f) x)
+        ∂(riemannianVolumeMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g) =
+      ∫ x, ricciFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g x
+              (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+              (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+          ∂(riemannianVolumeMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g) +
+        (∫ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
+            DifferentialGeometry.Geometry.Boundary.secondFundamentalFormBoundary (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x νChart
               (bdryGrad x) (bdryGrad x)
-            ∂(surfaceMeasure (I := Reilly.halfSpaceModel n) (M := M) g)) -
-        2 * (∫ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
+            ∂(DifferentialGeometry.Geometry.Boundary.surfaceMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g)) -
+        2 * (∫ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
               boundaryNormalDeriv x * bdryLap x
-              ∂(surfaceMeasure (I := Reilly.halfSpaceModel n) (M := M) g)) := by
+              ∂(DifferentialGeometry.Geometry.Boundary.surfaceMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g)) := by
   classical
-  set μ : Measure M := riemannianVolumeMeasure (I := Reilly.halfSpaceModel n) (M := M) g with hμ_def
-  set σ : Measure (BoundaryManifold (Reilly.halfSpaceModel n) M) :=
-    surfaceMeasure (I := Reilly.halfSpaceModel n) (M := M) g with hσ_def
+  set μ : Measure M := riemannianVolumeMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g with hμ_def
+  set σ : Measure (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M) :=
+    DifferentialGeometry.Geometry.Boundary.surfaceMeasure (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g with hσ_def
   set HessSq : M → ℝ :=
-    fun x => frobeniusSqFun (I := Reilly.halfSpaceModel n) (M := M)
-      (hessFun (I := Reilly.halfSpaceModel n) g f) x with hHessSq_def
+    fun x => frobeniusSqFun (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M)
+      (hessFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f) x with hHessSq_def
   set Ric : M → ℝ :=
-    fun x => ricciFun (I := Reilly.halfSpaceModel n) g x
-      (gradFun (I := Reilly.halfSpaceModel n) g f x)
-      (gradFun (I := Reilly.halfSpaceModel n) g f x) with hRic_def
+    fun x => ricciFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g x
+      (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+      (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x) with hRic_def
   set GfGdf : M → ℝ :=
     fun x => g.inner x
-      (gradFun (I := Reilly.halfSpaceModel n) g f x)
-      (gradFun (I := Reilly.halfSpaceModel n) g
+      (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+      (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
         (ΔGClassical (M := M) (n := n) g hf) x) with hGfGdf_def
   set DivNGS : M → ℝ :=
     ΔGClassical (M := M) (n := n) g h_normGradSq_smooth with hDivNGS_def
   set LapSq : M → ℝ :=
     fun x => (ΔGClassical (M := M) (n := n) g hf x)^2 with hLapSq_def
-  set BdryNGS : BoundaryManifold (Reilly.halfSpaceModel n) M → ℝ :=
+  set BdryNGS : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M → ℝ :=
     fun x =>
       g.inner x.val
-        (outwardNormal (I := Reilly.halfSpaceModel n) (M := M) g x :
+        (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x :
           TangentSpace _ x.val)
-        (gradFun (I := Reilly.halfSpaceModel n) g
-          (normGradSqFun (I := Reilly.halfSpaceModel n) g f) x.val) with hBdryNGS_def
-  set BdryLapNorm : BoundaryManifold (Reilly.halfSpaceModel n) M → ℝ :=
+        (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
+          (normGradSqFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f) x.val) with hBdryNGS_def
+  set BdryLapNorm : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M → ℝ :=
     fun x =>
       (ΔGClassical (M := M) (n := n) g hf) x.val * boundaryNormalDeriv x
       with hBdryLapNorm_def
-  set BdryLapNu : BoundaryManifold (Reilly.halfSpaceModel n) M → ℝ :=
+  set BdryLapNu : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M → ℝ :=
     fun x =>
       (ΔGClassical (M := M) (n := n) g hf) x.val *
         g.inner x.val
-          (outwardNormal (I := Reilly.halfSpaceModel n) (M := M) g x :
+          (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x :
             TangentSpace _ x.val)
-          (gradFun (I := Reilly.halfSpaceModel n) g f x.val) with hBdryLapNu_def
-  set BdryII : BoundaryManifold (Reilly.halfSpaceModel n) M → ℝ :=
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x.val) with hBdryLapNu_def
+  set BdryII : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M → ℝ :=
     fun x =>
-      secondFundamentalFormBoundary (I := Reilly.halfSpaceModel n) (M := M) g x νChart
+      DifferentialGeometry.Geometry.Boundary.secondFundamentalFormBoundary (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x νChart
         (bdryGrad x) (bdryGrad x) with hBdryII_def
-  set BdryNormLap : BoundaryManifold (Reilly.halfSpaceModel n) M → ℝ :=
+  set BdryNormLap : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M → ℝ :=
     fun x => boundaryNormalDeriv x * bdryLap x with hBdryNormLap_def
   set IH : ℝ := ∫ x, HessSq x ∂μ with hIH_def
   set IR : ℝ := ∫ x, Ric x ∂μ with hIR_def
@@ -887,22 +885,22 @@ theorem reilly_identity_of_bochner_green_boundary_decomposition
     rw [hIL_def, hIG_def, hJL_def]
     have h_swap : ∀ x : M,
         g.inner x
-          (gradFun (I := Reilly.halfSpaceModel n) g
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
             (ΔGClassical (M := M) (n := n) g hf) x)
-          (gradFun (I := Reilly.halfSpaceModel n) g f x) =
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x) =
         g.inner x
-          (gradFun (I := Reilly.halfSpaceModel n) g f x)
-          (gradFun (I := Reilly.halfSpaceModel n) g
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
             (ΔGClassical (M := M) (n := n) g hf) x) := by
       intro x; exact g.symm x _ _
     have h_swap_int :
         ∫ x, g.inner x
-              (gradFun (I := Reilly.halfSpaceModel n) g
+              (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
                 (ΔGClassical (M := M) (n := n) g hf) x)
-              (gradFun (I := Reilly.halfSpaceModel n) g f x) ∂μ =
+              (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x) ∂μ =
           ∫ x, g.inner x
-                (gradFun (I := Reilly.halfSpaceModel n) g f x)
-                (gradFun (I := Reilly.halfSpaceModel n) g
+                (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+                (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g
                   (ΔGClassical (M := M) (n := n) g hf) x) ∂μ :=
       integral_congr_ae (Filter.Eventually.of_forall h_swap)
     have h_green_full := h_green_lap
@@ -914,9 +912,9 @@ theorem reilly_identity_of_bochner_green_boundary_decomposition
     intro x
     change (ΔGClassical (M := M) (n := n) g hf) x.val *
         g.inner x.val
-          (outwardNormal (I := Reilly.halfSpaceModel n) (M := M) g x :
+          (DifferentialGeometry.Geometry.Boundary.Normal.outwardNormal (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x :
             TangentSpace _ x.val)
-          (gradFun (I := Reilly.halfSpaceModel n) g f x.val) =
+          (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x.val) =
       (ΔGClassical (M := M) (n := n) g hf) x.val * boundaryNormalDeriv x
     rw [h_normalDeriv x]
   have h_codazzi_packed : JN = 2 * JLn - 2 * JII + 4 * JM := by
@@ -930,29 +928,29 @@ theorem reilly_identity_of_bochner_green_boundary_decomposition
       rw [← h_divthm]; exact h_combined
     linarith [h_codazzi_packed, h_JN_eq]
   have h_lhs : ∫ x, ((ΔGClassical (M := M) (n := n) g hf x)^2 -
-              frobeniusSqFun (I := Reilly.halfSpaceModel n) (M := M)
-                (hessFun (I := Reilly.halfSpaceModel n) g f) x) ∂μ = IL - IH := by
+              frobeniusSqFun (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M)
+                (hessFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f) x) ∂μ = IL - IH := by
     rw [integral_sub h_int_lap_sq h_int_hess]
   rw [h_lhs]
   have h_rhs :
-      (∫ x, ricciFun (I := Reilly.halfSpaceModel n) g x
-              (gradFun (I := Reilly.halfSpaceModel n) g f x)
-              (gradFun (I := Reilly.halfSpaceModel n) g f x) ∂μ +
-        (∫ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
-            secondFundamentalFormBoundary (I := Reilly.halfSpaceModel n) (M := M) g x νChart
+      (∫ x, ricciFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g x
+              (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x)
+              (gradFun (I := BoundaryCondition.Reilly.halfSpaceModel n) g f x) ∂μ +
+        (∫ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
+            DifferentialGeometry.Geometry.Boundary.secondFundamentalFormBoundary (I := BoundaryCondition.Reilly.halfSpaceModel n) (M := M) g x νChart
               (bdryGrad x) (bdryGrad x) ∂σ) -
-        2 * (∫ x : BoundaryManifold (Reilly.halfSpaceModel n) M,
+        2 * (∫ x : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (BoundaryCondition.Reilly.halfSpaceModel n) M,
               boundaryNormalDeriv x * bdryLap x ∂σ)) =
       IR + JII - 2 * JM := by
     rw [hIR_def, hJII_def, hJM_def]
   rw [h_rhs]
   exact h_main
 
-end Neumann
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
 
 end
 

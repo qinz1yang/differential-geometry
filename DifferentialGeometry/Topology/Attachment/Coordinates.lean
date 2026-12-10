@@ -8,10 +8,10 @@ public import DifferentialGeometry.Topology.Simplex.NormedBall
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric DifferentialGeometry.Topology
+open Set Metric
 open Convexity.StdSimplex
 
-namespace DifferentialGeometry.Cell
+namespace DifferentialGeometry.Topology.Attachment
 
 def stdSimplexClosedCellHomeomorph (n : ℕ) : coordinateSet ℝ (Fin (n + 1)) ≃ₜ ClosedCell n :=
   (DifferentialGeometry.Simplex.stdSimplexNormedBallHomeomorph (EuclideanSpace.equiv (Fin n) ℝ).symm).trans
@@ -30,4 +30,4 @@ theorem stdSimplexCellBoundaryHomeomorph_inclusion (n : ℕ)
     cellBoundaryInclusion n (stdSimplexCellBoundaryHomeomorph n x) =
       stdSimplexClosedCellHomeomorph n x.val := rfl
 
-end DifferentialGeometry.Cell
+end DifferentialGeometry.Topology.Attachment

@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Submodule
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -105,4 +105,4 @@ theorem affine_axis_conjugate (g k : V ≃ᵃⁱ[ℝ] V) {p q : V}
         k.linearIsometryEquiv q
     rw [← hki, hq]
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

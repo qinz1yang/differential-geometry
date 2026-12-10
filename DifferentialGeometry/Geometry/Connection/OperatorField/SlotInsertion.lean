@@ -13,10 +13,10 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -30,19 +30,19 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
 theorem slotInsertEndoFib_comp (s : ℕ) (k : Fin s) (x : M)
     (A B : TangentSpace I x →L[ℝ] TangentSpace I x) :
     ContinuousLinearMap.comp
-        (slotInsertEndoFib (I := I) (M := M) s k x A)
-        (slotInsertEndoFib (I := I) (M := M) s k x B) =
-      slotInsertEndoFib (I := I) (M := M) s k x
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x A)
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x B) =
+      SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x
         (ContinuousLinearMap.comp B A) := by
   apply ContinuousLinearMap.ext
   intro D
   apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x).injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
   change Tensor0SSpace.eval
-      (slotInsertEndoFib (I := I) (M := M) s k x A
-        (slotInsertEndoFib (I := I) (M := M) s k x B D)) m =
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x A
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x B D)) m =
     Tensor0SSpace.eval
-      (slotInsertEndoFib (I := I) (M := M) s k x (B.comp A) D) m
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x (B.comp A) D) m
   rw [slotInsertEndoFib_apply_natural,
     slotInsertEndoFib_apply_natural, slotInsertEndoFib_apply_natural,
     ContinuousLinearMap.comp_apply, Function.update_self, Function.update_idem]
@@ -50,7 +50,7 @@ theorem slotInsertEndoFib_comp (s : ℕ) (k : Fin s) (x : M)
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] [T2Space M] in
 theorem slotInsertEndoFib_id (s : ℕ) (k : Fin s) (x : M) :
-    slotInsertEndoFib (I := I) (M := M) s k x
+    SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x
         (ContinuousLinearMap.id ℝ (TangentSpace I x)) =
       ContinuousLinearMap.id ℝ (Tensor0SSpace s I x) := by
   apply ContinuousLinearMap.ext
@@ -58,7 +58,7 @@ theorem slotInsertEndoFib_id (s : ℕ) (k : Fin s) (x : M) :
   apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x).injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
   change Tensor0SSpace.eval
-      (slotInsertEndoFib (I := I) (M := M) s k x
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) s k x
         (ContinuousLinearMap.id ℝ (TangentSpace I x)) A) m =
     Tensor0SSpace.eval ((ContinuousLinearMap.id ℝ (Tensor0SSpace s I x)) A) m
   rw [slotInsertEndoFib_apply_natural, ContinuousLinearMap.id_apply,
@@ -68,14 +68,14 @@ noncomputable def endoCovariantDerivativeOf
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) :
     CovariantDerivative I (E →L[ℝ] E)
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  DifferentialGeometry.HomConnection.homBundleCovariantDerivative I M
+  DifferentialGeometry.Geometry.Connection.HomBundle.Basic.homBundleCovariantDerivative I M
     E (fun x : M => TangentSpace I x) E (fun x : M => TangentSpace I x) cov cov
 
 noncomputable instance endoCovariantDerivativeOf_contMDiff
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞] :
     ContMDiffCovariantDerivative (endoCovariantDerivativeOf (I := I) (M := M) cov) ∞ :=
-  DifferentialGeometry.HomConnection.homBundleCovariantDerivative_contMDiff I M
+  DifferentialGeometry.Geometry.Connection.HomBundle.Basic.homBundleCovariantDerivative_contMDiff I M
     E (fun x : M => TangentSpace I x) E (fun x : M => TangentSpace I x) cov cov
 
 noncomputable def endoSlotZeroSection (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -84,12 +84,12 @@ noncomputable def endoSlotZeroSection (g : SmoothRiemannianMetric I M) (s : ℕ)
     ContMDiffSection I (TensorRSModel (s + 1) (s + 1) ℝ E) ∞
       (fun x : M => TensorRSSpace (s + 1) (s + 1) I x) where
   toFun := fun x : M =>
-    TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Λ x))
+    TensorRSSpace.ofCLM (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Λ x))
   contMDiff_toFun :=
     slotInsertEndoFib_contMDiff (I := I) (M := M) g (s + 1) 0
       (fun x : M => Λ x) Λ.contMDiff
 
-open DifferentialGeometry.Tensor0SNabla in
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 lemma tensor0SCovariantDerivative_curriedSection_hom_leibniz_of_connection
@@ -100,11 +100,11 @@ lemma tensor0SCovariantDerivative_curriedSection_hom_leibniz_of_connection
     (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
     tensor0SCovariantDerivative I M s cov
-        (fun y : M => curriedSection I M W y (Y y)) x v =
+        (fun y : M => Connection.Realization.Tensor0SBridge.curriedSection I M W y (Y y)) x v =
       tensor0SCurry (I := I) (M := M) s x
           (tensor0SCovariantDerivative I M (s + 1) cov W x v)
           (Y x) +
-        curriedSection I M W x
+        Connection.Realization.Tensor0SBridge.curriedSection I M W x
           (cov.toFun (fun y => Y y) x v) := by
   classical
   have hC := mdifferentiableAt_curriedSection_of_section (I := I) (M := M) s W hW
@@ -116,21 +116,21 @@ lemma tensor0SCovariantDerivative_curriedSection_hom_leibniz_of_connection
   have hYfield : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x :=
     Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hHom := DifferentialGeometry.HomConnection.homBundleCovariantDerivativeFun_apply_eq
+  have hHom := DifferentialGeometry.Geometry.Connection.HomBundle.Basic.homBundleCovariantDerivativeFun_apply_eq
     (I := I) (M := M) (E_U := E) (U := TangentSpace I) (F := Tensor0SModel s ℝ E)
     (V := fun x : M => Tensor0SSpace s I x)
     (cov_U := cov)
     (cov_V := tensor0SCovariantDerivative I M s cov)
-    (τ := curriedSection I M W) (x := x) hC
+    (τ := Connection.Realization.Tensor0SBridge.curriedSection I M W) (x := x) hC
     (V_field := fun y => Vfield y) (Y := fun y => Y y) hVfield hYfield
   have hsucc : tensor0SCurry (I := I) (M := M) s x
       (tensor0SCovariantDerivative I M (s + 1) cov W x v) =
-      DifferentialGeometry.HomConnection.homBundleCovariantDerivativeFun (I := I) (M := M) (E_U := E) (U := TangentSpace I)
+      DifferentialGeometry.Geometry.Connection.HomBundle.Basic.homBundleCovariantDerivativeFun (I := I) (M := M) (E_U := E) (U := TangentSpace I)
         (F := Tensor0SModel s ℝ E)
         (V := fun x : M => Tensor0SSpace s I x)
         (cov_U := cov)
         (cov_V := tensor0SCovariantDerivative I M s cov)
-        (τ := curriedSection I M W) x v := by
+        (τ := Connection.Realization.Tensor0SBridge.curriedSection I M W) x v := by
     rw [tensor0SCovariantDerivative_succ_eq, tensor0SCovariantDerivative_succ_apply]
     exact (tensor0SCurry (I := I) (M := M) s x).apply_symm_apply _
   rw [hsucc]
@@ -161,7 +161,7 @@ theorem endoCovariantDerivativeOf_apply
     ((endoCovariantDerivativeOf (I := I) (M := M) cov) Λ x v) (Y x) =
       cov (fun y => (Λ y) (Y y)) x v -
         (Λ x) (cov (fun y => Y y) x v) :=
-  DifferentialGeometry.HomConnection.homBundleCovariantDerivative_apply I M
+  DifferentialGeometry.Geometry.Connection.HomBundle.Basic.homBundleCovariantDerivative_apply I M
     E (fun x : M => TangentSpace I x) E (fun x : M => TangentSpace I x) cov cov Λ Y x v
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -169,7 +169,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
 lemma curry_slotInsertEndoFib_zero_aux (s : ℕ) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) (A : Tensor0SSpace (s + 1) I x) :
     tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-        (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A) =
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A) =
       ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) A).comp Λ := by
   apply ContinuousLinearMap.ext
   intro v0
@@ -177,7 +177,7 @@ lemma curry_slotInsertEndoFib_zero_aux (s : ℕ) (x : M)
   refine ContinuousMultilinearMap.ext (fun vt => ?_)
   change Tensor0SSpace.eval
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-        (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A) v0) vt =
+        (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x Λ A) v0) vt =
     Tensor0SSpace.eval
       (((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x A).comp Λ) v0) vt
   rw [tensor0S_curry_apply_eval, slotInsertEndoFib_apply_natural,
@@ -241,33 +241,33 @@ private theorem core_slotInsert_curry_reading_of_connection
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y T).comp (Λ y) := by
     rw [hSIΛ]
     exact curry_slotInsertEndoFib_zero_aux (I := I) (M := M) s y (Λ y) T
-  have hfun : (fun y : M => Tensor0SNabla.curriedSection I M
+  have hfun : (fun y : M => Connection.Realization.Tensor0SBridge.curriedSection I M
         (fun z : M => (show Tensor0SSpace (s + 1) I z →L[ℝ] Tensor0SSpace (s + 1) I z from
           SIΛ z) (w z)) y (Y y)) =
-      (fun y : M => Tensor0SNabla.curriedSection I M (fun z : M => w z) y (lamY y)) := by
+      (fun y : M => Connection.Realization.Tensor0SBridge.curriedSection I M (fun z : M => w z) y (lamY y)) := by
     funext y
     exact congrArg (fun A : TangentSpace I y →L[ℝ] Tensor0SSpace s I y => A (Y y))
       (hslot y (w y))
-  have hcurU_op : Tensor0SNabla.curriedSection I M
+  have hcurU_op : Connection.Realization.Tensor0SBridge.curriedSection I M
         (fun z : M => (show Tensor0SSpace (s + 1) I z →L[ℝ] Tensor0SSpace (s + 1) I z from
           SIΛ z) (w z)) x =
-      (Tensor0SNabla.curriedSection I M (fun z : M => w z) x).comp (Λ x) := hslot x (w x)
+      (Connection.Realization.Tensor0SBridge.curriedSection I M (fun z : M => w z) x).comp (Λ x) := hslot x (w x)
   rw [← hw, ← hY]
   rw [hHL_SI, map_sub, sub_apply]
   rw [show (⇑w : ∀ z : M, Tensor0SSpace (s + 1) I z) = (fun z : M => w z) from rfl]
   rw [eq_sub_of_add_eq hCL_U.symm]
   rw [hfun, hCL_wlamY]
-  rw [show Tensor0SNabla.curriedSection I M
+  rw [show Connection.Realization.Tensor0SBridge.curriedSection I M
         (fun z : M => (show Tensor0SSpace (s + 1) I z →L[ℝ] Tensor0SSpace (s + 1) I z from
           SIΛ z) (w z)) x =
-      (Tensor0SNabla.curriedSection I M (fun z : M => w z) x).comp (Λ x) from hcurU_op]
+      (Connection.Realization.Tensor0SBridge.curriedSection I M (fun z : M => w z) x).comp (Λ x) from hcurU_op]
   rw [hslot, ContinuousLinearMap.comp_apply]
   have hlamY_eq : ∀ y : M, lamY y = (Λ y) (Y y) := fun _ => rfl
   simp only [hlamY_eq]
   rw [ContinuousLinearMap.comp_apply]
   rw [eq_add_of_sub_eq hEndo.symm]
   rw [map_add]
-  rw [show Tensor0SNabla.curriedSection I M (fun y : M => w y) x =
+  rw [show Connection.Realization.Tensor0SBridge.curriedSection I M (fun y : M => w y) x =
       tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x (w x) from rfl]
   rw [← add_assoc, add_sub_cancel_right, add_sub_cancel_left]
 
@@ -281,7 +281,7 @@ theorem tensorRSCovariantDerivative_endoSlotZeroSection
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) (x : M) :
     tensorRSCovariantDerivative I M (s + 1) (s + 1) cov
         (endoSlotZeroSection (I := I) (M := M) g s Λ) x =
-      (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x).comp
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x).comp
         ((endoCovariantDerivativeOf (I := I) (M := M) cov).toFun
           (fun y : M => Λ y) x) := by
   funext v
@@ -294,7 +294,7 @@ theorem tensorRSCovariantDerivative_endoSlotZeroSection
         tensorRSCovariantDerivative I M (s + 1) (s + 1) cov
           (endoSlotZeroSection (I := I) (M := M) g s Λ) x v) D) m =
     Tensor0SSpace.eval
-      ((slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
+      ((SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
         (((endoCovariantDerivativeOf (I := I) (M := M) cov).toFun
           (fun y : M => Λ y) x) v)) D) m
   rw [show m = Fin.cons (m 0) (Matrix.vecTail m) from (Fin.cons_self_tail m).symm]

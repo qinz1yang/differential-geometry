@@ -362,7 +362,7 @@ theorem exists_injOn_slice_of_fderiv_snd_eq_id
         (fun z : E ↦ fun t : Real ↦ G (z, t * b)) V hV 0 1 S1 hS1
         hIccS1 z hz hGb)
   have hQinj : Set.InjOn Q K := by
-    apply DifferentialGeometry.Coordinates.injOn_of_fderiv_near_id
+    apply DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.injOn_of_fderiv_near_id
       hconv (ε := (1 / 2 : Real)) (by norm_num)
     · intro z hz
       exact (hQderiv z (hKV hz)).differentiableAt

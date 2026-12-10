@@ -19,7 +19,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry.Geometry.Riemannian
+open Set DifferentialGeometry.Geometry.Exponential
 namespace DifferentialGeometry.RicciFlow
 
 theorem initialReducedVolumeLowerCoeff_antitoneOn (n : ℕ) (K c : ℝ)

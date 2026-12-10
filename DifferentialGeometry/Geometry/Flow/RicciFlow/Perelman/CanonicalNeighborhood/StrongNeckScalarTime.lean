@@ -68,11 +68,11 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -95,49 +95,49 @@ private theorem hasDerivWithinAt_ricci_component_of_metric_jet
   exact ((hsecond.add_const B).const_mul (-(1 / 2 : ℝ))).congr
     (fun s hs => heq s hs) (heq b ⟨hab.le,le_rfl⟩)
 
-private def cylinderDomain (eps : ℝ) : TopologicalSpace.Opens Cylinder :=
+private def cylinderDomain (eps : ℝ) : TopologicalSpace.Opens Neck.Cylinder :=
   ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Neck
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M}
 
-private def StrongNeck.domainMap (nk : StrongNeck S D eps x t) : cylinderDomain eps → M :=
+private def StrongNeck.domainMap (nk : StrongNeck S D eps x t) : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps → M :=
   fun z => nk.map z.val
 
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem StrongNeck.domainMap_isLocalDiffeomorph (nk : StrongNeck S D eps x t) :
-    IsLocalDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel ∞ nk.domainMap := by
+    IsLocalDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ nk.domainMap := by
   intro z
-  exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val (cylinderDomain eps) z).comp
-    Topology.Manifold.ThreeSpaceModel M (nk.map.isLocalDiffeomorphAt CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (nk.domain z.property))
+  exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps) z).comp
+    DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (nk.map.isLocalDiffeomorphAt CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (nk.domain z.property))
 
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem StrongNeck.domainMap_mfderiv (nk : StrongNeck S D eps x t)
-    (z : cylinderDomain eps) (v : TangentSpace CylinderModel z) :
-    mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.domainMap z v = mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.val v := by
-  change mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel (nk.map ∘ (Subtype.val : cylinderDomain eps → Cylinder)) z v = _
+    (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps) (v : TangentSpace CylinderModel z) :
+    mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.domainMap z v = mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map z.val v := by
+  change mfderiv CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (nk.map ∘ (Subtype.val : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps → Cylinder)) z v = _
   have hd := (nk.map.contMDiffOn_toFun.contMDiffAt
     (nk.map.open_source.mem_nhds (nk.domain z.property))).mdifferentiableAt
       (by decide : (∞ : WithTop ℕ∞) ≠ 0)
   rw [mfderiv_comp z hd
-    (DifferentialGeometry.hasMFDerivAt_subtype_val (cylinderDomain eps) z).mdifferentiableAt]
+    (DifferentialGeometry.hasMFDerivAt_subtype_val (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps) z).mdifferentiableAt]
   simp only [ContinuousLinearMap.comp_apply, DifferentialGeometry.mfderiv_subtype_val_apply]
 
 private theorem StrongNeck.scalar_derivWithin_normalized_ge
     (hS : IsSolutionOn S D) (nk : StrongNeck S D eps x t)
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular) :
-    ∃ P : SolutionFamily (I := CylinderModel) (M := cylinderDomain eps),
-      (∀ r (z : cylinderDomain eps), P.scalar r z =
+    ∃ P : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := CylinderModel) (M := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps),
+      (∀ r (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps), P.scalar r z =
         (S.scalar t x)⁻¹ * S.scalar (t + r / S.scalar t x) (nk.map z.val)) ∧
-      ∀ (z : cylinderDomain eps),
+      ∀ (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps),
         2 * P.scalar 0 z ^ 2 ≤ 3 *
           (derivWithin (fun r => P.scalar r z) (Iic 0) 0 + 2 * eps) := by
   let Q := S.scalar t x
@@ -159,12 +159,12 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
   have hT : IsSolutionOn T _ := isSolutionOn_parabolicClosedWindow S hS hQ (by norm_num)
     hcarrier hregular
   generalize hPdef : T.localPullback nk.domainMap nk.domainMap_isLocalDiffeomorph = P
-  have hP : IsSolutionOn P (RealTimeInterval.closed (-1) 0 (by norm_num)) := by
+  have hP : IsSolutionOn P (Analysis.TimeInterval.RealTimeInterval.closed (-1) 0 (by norm_num)) := by
     rw [← hPdef]
     exact hT.localPullback nk.domainMap nk.domainMap_isLocalDiffeomorph
-  have hscalar (r : ℝ) (z : cylinderDomain eps) : P.scalar r z =
+  have hscalar (r : ℝ) (z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps) : P.scalar r z =
       Q⁻¹ * S.scalar (t + r / Q) (nk.map z.val) := by
-    rw [← hPdef, SolutionFamily.localPullback_scalar]
+    rw [← hPdef, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.localPullback_scalar]
     change metricScalarAt (scaleMetric Q hQ (S.metric (t + r / Q))) (nk.map z.val) = _
     rw [metricScalarAt_scaleMetric]
     rfl
@@ -189,10 +189,10 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
       HasDerivWithinAt (fun r => P.ricciAt r z v) (- (1 / 2 : ℝ) * B v)
         (Icc (-1 : ℝ) 0) 0 := by
     let A := inner ℝ
-      (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun w : Sphere 2 => (w : ThreeSpace)) z.val.1 (v 0).1)
-      (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun w : Sphere 2 => (w : ThreeSpace)) z.val.1 (v 1).1)
+      (show ThreeSpace from mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun w : Sphere 2 => (w : ThreeSpace)) z.val.1 (v 0).1)
+      (show ThreeSpace from mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun w : Sphere 2 => (w : ThreeSpace)) z.val.1 (v 1).1)
     have hvec : vec2 (v 0) (v 1) = v := by funext k; fin_cases k <;> rfl
-    apply hasDerivWithinAt_ricci_component_of_metric_jet (A := 2 * A + (v 0).2 * (v 1).2)
+    apply DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.hasDerivWithinAt_ricci_component_of_metric_jet (A := 2 * A + (v 0).2 * (v 1).2)
       (B := -2 * A) (e0 := fun r => nk.comparison.jet 0 r z.val v)
       (e1 := fun r => nk.comparison.jet 1 r z.val v) (by norm_num)
     · intro r hr
@@ -206,17 +206,17 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
     · rw [← hBdef]
       exact nk.hasDerivWithinAt_comparison_jet hS hreg 1 (by norm_num) z.val z.property v
   have htrace : |metricTracePair0SAt (x := z) (P.metric 0) B| ≤ 4 * eps := by
-    generalize hCdef : ((nk.cylinder.metric 0).restrictOpen (cylinderDomain eps)) = C
+    generalize hCdef : ((nk.cylinder.metric 0).restrictOpen (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps)) = C
     have hcmp := nk.comparison.equivalence 0 (by norm_num) z.val z.property
     have hlo (v : TangentSpace CylinderModel z) :
         (1 - eps) * C.inner z v v ≤
           (P.metric 0).inner z v v := by
       rw [← hCdef, SmoothRiemannianMetric.restrictOpen_inner, hinner 0 (fun _ => v)]
       exact (hcmp v).1
-    have hb : Real.sqrt (normSq0S C z 2 B) ≤ eps := by
+    have hb : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S C z 2 B) ≤ eps := by
       rw [← hCdef]
-      erw [normSq0S_restrictOpen_apply (I := CylinderModel) (nk.cylinder.metric 0)
-        (cylinderDomain eps) 2 z B, ← hBdef]
+      erw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply (I := CylinderModel) (nk.cylinder.metric 0)
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps) 2 z B, ← hBdef]
       exact nk.comparison.close 0 2 (by
         have hh : (4 : ℝ) ≤ eps⁻¹ := by
           rw [inv_eq_one_div]
@@ -249,10 +249,10 @@ theorem StrongNeck.scalar_sq_mul_third_lt_derivWithin
     (1 / 3 : ℝ) * S.scalar t x ^ 2 <
       derivWithin (fun r => S.scalar r x) (Iic t) t := by
   obtain ⟨P, hscalar, hbound⟩ := nk.scalar_derivWithin_normalized_ge hS hreg
-  have hz : (nk.center, (0 : ℝ)) ∈ cylinderDomain eps := by
+  have hz : (nk.center, (0 : ℝ)) ∈ DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps := by
     refine ⟨mem_univ _, ?_⟩
     constructor <;> linarith [inv_pos.mpr nk.eps_pos]
-  let z : cylinderDomain eps := ⟨(nk.center,0), hz⟩
+  let z : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.cylinderDomain eps := ⟨(nk.center,0), hz⟩
   have hzero : P.scalar 0 z = 1 := by
     rw [hscalar, zero_div, add_zero]
     change (S.scalar t x)⁻¹ * S.scalar t (nk.map (nk.center,0)) = 1

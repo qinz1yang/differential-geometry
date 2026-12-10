@@ -9,10 +9,10 @@ noncomputable section
 open Set Filter Manifold MeasureTheory
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -57,8 +57,8 @@ theorem curveEnergy_derivatives_of_smooth_near_slice (g : SmoothRiemannianMetric
       (∫ t in (0 : ℝ)..L, secondEnergyDensity (I := I) g (Function.curry f) s t) s := by
   obtain ⟨d, hd, heq⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_global_smooth_variation_eq_jointly_near_slice hL hU hsub hf
-  have hd8 : IsSmoothVariation (I := I) (Function.curry d) := by
-    unfold IsSmoothVariation
+  have hd8 : Coordinates.IsSmoothVariation (I := I) (Function.curry d) := by
+    unfold Coordinates.IsSmoothVariation
     have hh : ContMDiff 𝓘(ℝ, ℝ × ℝ) I (8 : ℕ) d := hd.of_le (by decide)
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] at hh
     exact hh
@@ -89,4 +89,4 @@ theorem curveEnergy_derivatives_of_smooth_near_slice (g : SmoothRiemannianMetric
   · rw [← hDD.eq_of_nhds]
     exact (curveEnergy_deriv_hasDerivAt g (Function.curry d) hd8 0 L s).congr_of_eventuallyEq hE.deriv.symm
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

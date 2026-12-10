@@ -20,24 +20,23 @@ noncomputable section
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.RicciFlow.StandardCap
 
 universe v
 
-abbrev ConeExclusion.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] ConeChart.topology ConeChart.charted ConeChart.smooth
   ConeChart.t2 ConeChart.sigmaCompact
 
 private theorem coneChart_false_of_norm_lt
-    (c : ℝ) (hc : 0 < c) {U : Set DifferentialGeometry.Geometry.Neck.ConeExclusion.E3}
-    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc StandardCap.metric) U)
-    {x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3} (hx : x ∈ U) (hL : ‖x‖ < transitionEnd) : False := by
+    (c : ℝ) (hc : 0 < c) {U : Set DifferentialGeometry.Geometry.Comparison.E3}
+    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc Neck.metric) U)
+    {x : DifferentialGeometry.Geometry.Comparison.E3} (hx : x ∈ U) (hL : ‖x‖ < transitionEnd) : False := by
   have hxT : x ∈ C.map.target := C.target_eq.symm ▸ hx
   let z := C.map.symm x
   have hz : z ∈ C.map.source := C.map.map_target hxT
@@ -54,47 +53,47 @@ private theorem coneChart_false_of_norm_lt
     mfderiv ((𝓘(ℝ, ℝ)).prod (𝓡 2)) (𝓡 3) C.map z (1, 0)
   have h00 : C.metric.inner z.2 0 0 = 0 := map_zero _
   have ha0 : C.metric.inner z.2 a 0 = 0 := map_zero _
-  have huu : (scaleMetric c hc StandardCap.metric).inner (C.map z) u u =
+  have huu : (scaleMetric c hc Neck.metric).inner (C.map z) u u =
       z.1 ^ 2 * C.metric.inner z.2 a a := by
     simpa only [u, zero_mul, zero_add] using C.radial_metric z hz (0, a) (0, a)
-  have hww : (scaleMetric c hc StandardCap.metric).inner (C.map z) w w = 1 := by
+  have hww : (scaleMetric c hc Neck.metric).inner (C.map z) w w = 1 := by
     have h := C.radial_metric z hz (1, 0) (1, 0)
     erw [h00] at h
     simpa only [w, one_mul, mul_zero, add_zero] using h
-  have huw : (scaleMetric c hc StandardCap.metric).inner (C.map z) u w = 0 := by
+  have huw : (scaleMetric c hc Neck.metric).inner (C.map z) u w = 0 := by
     have h := C.radial_metric z hz (0, a) (1, 0)
     erw [ha0] at h
     simpa only [u, w, zero_mul, mul_zero, add_zero] using h
-  have hgram : 0 < (scaleMetric c hc StandardCap.metric).inner (C.map z) u u *
-      (scaleMetric c hc StandardCap.metric).inner (C.map z) w w -
-        ((scaleMetric c hc StandardCap.metric).inner (C.map z) u w) ^ 2 := by
+  have hgram : 0 < (scaleMetric c hc Neck.metric).inner (C.map z) u u *
+      (scaleMetric c hc Neck.metric).inner (C.map z) w w -
+        ((scaleMetric c hc Neck.metric).inner (C.map z) u w) ^ 2 := by
     rw [huu, hww, huw]
     simpa only [mul_one, zero_pow (by decide : 2 ≠ 0), sub_zero] using
       mul_pos (sq_pos_of_pos (C.positive_radius z hz)) (C.metric.pos z.2 a ha)
-  have hgram0 : 0 < StandardCap.metric.inner (C.map z) u u * StandardCap.metric.inner (C.map z) w w -
-      (StandardCap.metric.inner (C.map z) u w) ^ 2 := by
+  have hgram0 : 0 < Neck.metric.inner (C.map z) u u * Neck.metric.inner (C.map z) w w -
+      (Neck.metric.inner (C.map z) u w) ^ 2 := by
     simp only [scaleMetric_inner] at hgram
-    have heq : c * StandardCap.metric.inner (C.map z) u u * (c * StandardCap.metric.inner (C.map z) w w) -
-        (c * StandardCap.metric.inner (C.map z) u w) ^ 2 =
-        c ^ 2 * (StandardCap.metric.inner (C.map z) u u * StandardCap.metric.inner (C.map z) w w -
-          (StandardCap.metric.inner (C.map z) u w) ^ 2) := by ring
+    have heq : c * Neck.metric.inner (C.map z) u u * (c * Neck.metric.inner (C.map z) w w) -
+        (c * Neck.metric.inner (C.map z) u w) ^ 2 =
+        c ^ 2 * (Neck.metric.inner (C.map z) u u * Neck.metric.inner (C.map z) w w -
+          (Neck.metric.inner (C.map z) u w) ^ 2) := by ring
     rw [heq] at hgram
     exact (mul_pos_iff_of_pos_left (sq_pos_of_pos hc)).mp hgram
-  have hpos : 0 < metricRm04StandardAt (scaleMetric c hc StandardCap.metric) (C.map z) u w w u := by
+  have hpos : 0 < metricRm04StandardAt (scaleMetric c hc Neck.metric) (C.map z) u w w u := by
     rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
-    exact mul_pos hc (StandardCap.metricRm04_pos (hzx ▸ hL) u w hgram0)
-  have hzero := DifferentialGeometry.Geometry.Riemannian.ConeChart.radial_curvature_zero
+    exact mul_pos hc (Neck.metricRm04_pos (hzx ▸ hL) u w hgram0)
+  have hzero := DifferentialGeometry.Geometry.Metric.ConeChart.radial_curvature_zero
     C hz u w u
   exact (ne_of_gt hpos) hzero
 
 theorem norm_gt_transitionEnd_of_coneChart
-    (c : ℝ) (hc : 0 < c) {U : Set DifferentialGeometry.Geometry.Neck.ConeExclusion.E3}
-    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc StandardCap.metric) U)
-    {x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3} (hx : x ∈ U) : transitionEnd < ‖x‖ := by
+    (c : ℝ) (hc : 0 < c) {U : Set DifferentialGeometry.Geometry.Comparison.E3}
+    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc Neck.metric) U)
+    {x : DifferentialGeometry.Geometry.Comparison.E3} (hx : x ∈ U) : transitionEnd < ‖x‖ := by
   by_contra h
   have hL : ‖x‖ ≤ transitionEnd := le_of_not_gt h
   have hU : IsOpen U := C.target_eq ▸ C.map.open_target
-  have hclosure : x ∈ closure (Metric.ball (0 : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) transitionEnd) := by
+  have hclosure : x ∈ closure (Metric.ball (0 : DifferentialGeometry.Geometry.Comparison.E3) transitionEnd) := by
     rw [closure_ball _ transitionEnd_pos.ne']
     simpa only [Metric.mem_closedBall, dist_zero_right] using hL
   obtain ⟨y, hyU, hyball⟩ := mem_closure_iff_nhds.mp hclosure U (hU.mem_nhds hx)
@@ -102,9 +101,9 @@ theorem norm_gt_transitionEnd_of_coneChart
     (by simpa only [Metric.mem_ball, dist_zero_right] using hyball)
 
 theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
-    (W : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) (c : ℝ) (hc : 0 < c) {U : Set W}
-    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc (StandardCap.metric.restrictOpen W)) U)
-    {x : W} (hx : x ∈ U) : transitionEnd < ‖(x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3)‖ := by
+    (W : TopologicalSpace.Opens DifferentialGeometry.Geometry.Comparison.E3) (c : ℝ) (hc : 0 < c) {U : Set W}
+    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc (Neck.metric.restrictOpen W)) U)
+    {x : W} (hx : x ∈ U) : transitionEnd < ‖(x : DifferentialGeometry.Geometry.Comparison.E3)‖ := by
   let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓡 3) W ⟨x⟩
   let Φ := C.map.trans j
   have hj : j.source = Set.univ := W.openPartialHomeomorphSubtypeCoe_source _
@@ -112,9 +111,9 @@ theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
       mfderiv ((𝓘(ℝ, ℝ)).prod (𝓡 2)) (𝓡 3) Φ z =
         mfderiv ((𝓘(ℝ, ℝ)).prod (𝓡 2)) (𝓡 3) C.map z := by
     change mfderiv ((𝓘(ℝ, ℝ)).prod (𝓡 2)) (𝓡 3)
-      ((Subtype.val : W → DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) ∘ C.map) z = _
+      ((Subtype.val : W → DifferentialGeometry.Geometry.Comparison.E3) ∘ C.map) z = _
     exact DifferentialGeometry.mfderiv_subtypeVal_comp C.map z
-  let CA : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc StandardCap.metric) Φ.target := {
+  let CA : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc Neck.metric) Φ.target := {
     surface := C.surface
     topology := C.topology
     charted := C.charted
@@ -135,9 +134,9 @@ theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
     change C.map (C.map.symm x) ∈ j.source
     rw [hj]
     exact Set.mem_univ _
-  have hmem : (x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) ∈ Φ.target := by
+  have hmem : (x : DifferentialGeometry.Geometry.Comparison.E3) ∈ Φ.target := by
     have h := Φ.map_source hz
-    change ((C.map (C.map.symm x) : W) : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) ∈ Φ.target at h
+    change ((C.map (C.map.symm x) : W) : DifferentialGeometry.Geometry.Comparison.E3) ∈ Φ.target at h
     erw [C.map.right_inv hxT] at h
     exact h
   exact norm_gt_transitionEnd_of_coneChart c hc CA hmem
@@ -145,9 +144,9 @@ theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
 open Set Filter in
 open scoped _root_.Topology in
 theorem rescaled_cone_limit_exclusion
-    (V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) (hV : PreconnectedSpace V) (c : ℝ) (hc : 0 < c) :
+    (V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Comparison.E3) (hV : PreconnectedSpace V) (c : ℝ) (hc : 0 < c) :
     let _ : PreconnectedSpace V := hV
-    let g := scaleMetric c hc (StandardCap.metric.restrictOpen V)
+    let g := scaleMetric c hc (Neck.metric.restrictOpen V)
     let _ : PseudoMetricSpace V := g.toPseudoMetricSpace
     let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
     ∀ p : V, ‖p.val‖ ≤ transitionEnd →
@@ -166,13 +165,13 @@ theorem rescaled_cone_limit_exclusion
         |dist (maps n a) (maps n b) / rho n - dist a b| < eps) → False := by
   let _ : PreconnectedSpace V := hV
   dsimp only
-  let g := scaleMetric c hc (StandardCap.metric.restrictOpen V)
+  let g := scaleMetric c hc (Neck.metric.restrictOpen V)
   let _ : PseudoMetricSpace V := g.toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   intro p hp W instW q d cone x maps rho hrho hrho0 hoffset R lower B hR hlower
     hcompact hcenter hcover hdist
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
   have hcenter' : ∀ᶠ n in Filter.atTop,
       dist (maps n p : UniformSpace.Completion W) q / rho n ∈ Icc (lower / 2) (B + 1) := by
     filter_upwards [hcenter, hoffset.eventually (Iio_mem_nhds
@@ -196,30 +195,30 @@ theorem rescaled_cone_limit_exclusion
     p (fun n => maps n p) maps rho hrho hrho0 (fun _ => rfl) hR (half_pos hlower)
       hcompact hcenter' hcover hdist
   obtain ⟨U, hpU, _, ⟨chart⟩⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_cone_chart_of_coneDistance g
+    DifferentialGeometry.Geometry.Metric.ConeChart.exists_cone_chart_of_coneDistance g
       (fun _ _ => rfl) e hpositive hmetric (m := 2) (by simp) he
   exact (norm_gt_transitionEnd_of_coneChart_restrictOpen V c hc chart hpU).not_ge hp
 
 private theorem metricCPConvergenceOn_restrict_compact
     {M : Type*} [TopologicalSpace M] [T2Space M]
-    [ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 M] [IsManifold (𝓡 3) ∞ M]
+    [ChartedSpace DifferentialGeometry.Geometry.Comparison.E3 M] [IsManifold (𝓡 3) ∞ M]
     {K S : Set M} (hK : IsCompact K)
     (gSeq : ℕ → SmoothRiemannianMetric (𝓡 3) M)
     (gInf : SmoothRiemannianMetric (𝓡 3) M)
-    (hconv : CheegerGromovCompactness.MetricCPConvergenceOn K 0 gSeq gInf gInf)
+    (hconv : Convergence.MetricCPConvergenceOn K 0 gSeq gInf gInf)
     (hSK : S ⊆ K) :
-    CheegerGromovCompactness.MetricCPConvergenceOn S 0 gSeq gInf gInf := by
+    Convergence.MetricCPConvergenceOn S 0 gSeq gInf gInf := by
   intro eps heps
   obtain ⟨N, hN⟩ := hconv (eps / 2) (half_pos heps)
   refine ⟨N, fun n hn => lt_of_le_of_lt
-    (CheegerGromovCompactness.metricDerivNormSupOn_le_of_forall _ 0 _ _ _ (eps / 2)
+    (Convergence.Time.metricDerivNormSupOn_le_of_forall _ 0 _ _ _ (eps / 2)
       (half_pos heps).le ?_) (half_lt_self heps)⟩
   intro j hj x hx
-  exact (CheegerGromovCompactness.derivNorm_le_sup hK hj _ _ _ (hSK hx)).trans
+  exact (Convergence.CovariantDerivative.derivNorm_le_sup hK hj _ _ _ (hSK hx)).trans
     (hN n hn).le
 
 private theorem scaled_riemannianEDistOf_toReal
-    {W : Type*} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
+    {W : Type*} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Comparison.E3 W] [IsManifold (𝓡 3) ∞ W]
     (h : SmoothRiemannianMetric (𝓡 3) W)
     (hmetric : ∀ x y : W, edist x y = riemannianEDistOf h x y)
     (a : ℝ) (ha : 0 < a) (x y : W) :
@@ -231,7 +230,7 @@ private theorem scaled_riemannianEDistOf_toReal
   rw [one_div, div_inv_eq_mul, mul_comm]
 
 private theorem scaled_riemannianClosedBallOf_eq
-    {W : Type*} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
+    {W : Type*} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Comparison.E3 W] [IsManifold (𝓡 3) ∞ W]
     (h : SmoothRiemannianMetric (𝓡 3) W)
     (hmetric : ∀ x y : W, edist x y = riemannianEDistOf h x y)
     (a : ℝ) (ha : 0 < a) (x : W) (r : ℝ) (hr : 0 ≤ r) :
@@ -251,9 +250,9 @@ private theorem scaled_riemannianClosedBallOf_eq
 open Set Filter in
 open scoped _root_.Topology in
 theorem rescaled_cone_exclusion_of_metric_cp_convergence
-    (V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) (hV : PreconnectedSpace V)
+    (V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Comparison.E3) (hV : PreconnectedSpace V)
     (c : ℝ) (hc : 0 < c) (p : V) (hp : ‖p.val‖ ≤ transitionEnd)
-    {W : Type*} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
+    {W : Type*} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Comparison.E3 W] [IsManifold (𝓡 3) ∞ W]
     (h : SmoothRiemannianMetric (𝓡 3) W)
     (hmetric : ∀ x y : W, edist x y = riemannianEDistOf h x y)
     (A : ℕ → ℝ) (hA : ∀ n, 0 < A n) (hAtop : Tendsto A atTop atTop)
@@ -261,9 +260,9 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
     (hPhi : ∀ n, IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (Phi n))
     (hinj : ∀ n, Function.Injective (Phi n))
     {K : Set V} (hK : IsCompact K) (hpK : K ∈ 𝓝 p)
-    (hconv : CheegerGromovCompactness.MetricCPConvergenceOn K 0
+    (hconv : Convergence.MetricCPConvergenceOn K 0
       (fun n => localPullMetric (scaleMetric (A n) (hA n) h) (Phi n) (hPhi n))
-      (scaleMetric c hc (StandardCap.metric.restrictOpen V)) (scaleMetric c hc (StandardCap.metric.restrictOpen V)))
+      (scaleMetric c hc (Neck.metric.restrictOpen V)) (scaleMetric c hc (Neck.metric.restrictOpen V)))
     (u : ℕ → V) (hu : Tendsto u atTop (𝓝 p))
     {q : UniformSpace.Completion W} {d : ℝ}
     (cone : DifferentialGeometry.Toponogov.PuncturedConeApproximation q d)
@@ -273,7 +272,7 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
     False := by
   classical
   let _ : PreconnectedSpace V := hV
-  let gInf := scaleMetric c hc (StandardCap.metric.restrictOpen V)
+  let gInf := scaleMetric c hc (Neck.metric.restrictOpen V)
   let _ : PseudoMetricSpace V := gInf.toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : EDist V := (gInf.toPseudoMetricSpace).toEDist
@@ -294,7 +293,7 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
     DifferentialGeometry.Geometry.Metric.exists_pos_isCompact_riemannianClosedBallOf_subset_of_mem_nhds
       gInf p hpK
   have hrestrict (s : ℝ) (hs : s ≤ R) :
-      CheegerGromovCompactness.MetricCPConvergenceOn (riemannianClosedBallOf gInf p s) 0
+      Convergence.MetricCPConvergenceOn (riemannianClosedBallOf gInf p s) 0
         gSeq gInf gInf :=
     metricCPConvergenceOn_restrict_compact hK gSeq gInf hconv
       (fun x hx => hRK (riemannianClosedBallOf_mono _ _ hs hx))
@@ -314,13 +313,13 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
   have hKr : IsCompact (riemannianClosedBallOf gInf p r) :=
     hKR.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf gInf p r)
       (riemannianClosedBallOf_mono _ _ hrR)
-  have hcapture := CheegerGromovCompactness.MetricCPConvergenceOn.eventually_closedBall_subset_image_of_pullback
+  have hcapture := Convergence.MetricCPConvergenceOn.eventually_closedBall_subset_image_of_pullback
     hSeq F p hr (r := r / 4) (by linarith only [hr]) hKr (hrestrict r hrR) (hsource r) (hpull r)
   have hdist := fun (eps : ℝ) (heps : 0 < eps) =>
-    CheegerGromovCompactness.MetricCPConvergenceOn.eventually_uniform_edist_toReal_of_pullback
+    Convergence.MetricCPConvergenceOn.eventually_uniform_edist_toReal_of_pullback
       hSeq F p hr.le (R := R) (by dsimp only [r]; linarith only [hR]) hKR
       (hrestrict R le_rfl) (hsource R) (hpull R) heps
-  have hoff := CheegerGromovCompactness.tendsto_riemannianEDistOf_map_zero_of_metricCPConvergenceOn
+  have hoff := Convergence.tendsto_riemannianEDistOf_map_zero_of_metricCPConvergenceOn
     gInf gInf gSeq hSeq F p hR hKR (hrestrict R le_rfl) (hsource R) (hpull R) hu
   let rho := fun n => 1 / Real.sqrt (A n)
   have hrho (n : ℕ) : 0 < rho n := one_div_pos.mpr (Real.sqrt_pos.mpr (hA n))
@@ -359,16 +358,16 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
 
 universe u w
 
-open Set Filter DifferentialGeometry.CheegerGromovCompactness in
+open Set Filter DifferentialGeometry.Geometry.Metric.Convergence in
 open scoped _root_.Topology in
 theorem rescaled_cone_exclusion_of_inverse_comparison
-    (V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) (hV : PreconnectedSpace V)
+    (V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Comparison.E3) (hV : PreconnectedSpace V)
     (c : ℝ) (hc : 0 < c) (p : V) (hp : ‖p.val‖ ≤ transitionEnd)
-    {W : Type u} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
+    {W : Type u} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Comparison.E3 W] [IsManifold (𝓡 3) ∞ W]
     (gW : SmoothRiemannianMetric (𝓡 3) W)
     (hWmetric : ∀ x y : W, edist x y = riemannianEDistOf gW x y)
     (scale : ℕ → ℝ) (hscale : ∀ n, 0 < scale n) (hscaleTop : Tendsto scale atTop atTop)
-    (P : ℕ → Type w) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 (P n)]
+    (P : ℕ → Type w) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace DifferentialGeometry.Geometry.Comparison.E3 (P n)]
     [∀ n, IsManifold (𝓡 3) ∞ (P n)]
     (H : ∀ n, SmoothRiemannianMetric (𝓡 3) (P n))
     (A : ∀ n, PartialDiffeomorph (𝓡 3) (𝓡 3) V (P n) ∞)
@@ -376,7 +375,7 @@ theorem rescaled_cone_exclusion_of_inverse_comparison
     (G : ℕ → SmoothRiemannianMetric (𝓡 3) V)
     {K : Set V} (hK : IsCompact K) (hpK : K ∈ 𝓝 p)
     (hconv : MetricCPConvergenceOn K 0 G
-      (scaleMetric c hc (StandardCap.metric.restrictOpen V)) (scaleMetric c hc (StandardCap.metric.restrictOpen V)))
+      (scaleMetric c hc (Neck.metric.restrictOpen V)) (scaleMetric c hc (Neck.metric.restrictOpen V)))
     (hsource : ∀ᶠ n in atTop, K ⊆ (A n).source)
     (hmetric : ∀ᶠ n in atTop, ∀ y ∈ K, ∀ v : TangentSpace (𝓡 3) y,
       (G n).inner y v v = (H n).inner (A n y)
@@ -405,7 +404,7 @@ theorem rescaled_cone_exclusion_of_inverse_comparison
       dist (x n : UniformSpace.Completion W) q * Real.sqrt (scale n) ∈ Icc lower upper) :
     False := by
   let _ : PreconnectedSpace V := hV
-  let gInf := scaleMetric c hc (StandardCap.metric.restrictOpen V)
+  let gInf := scaleMetric c hc (Neck.metric.restrictOpen V)
   let _ : PseudoMetricSpace V := gInf.toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : EDist V := gInf.toPseudoMetricSpace.toEDist
@@ -415,10 +414,10 @@ theorem rescaled_cone_exclusion_of_inverse_comparison
     intro eps heps
     obtain ⟨N, hN⟩ := hconv (eps / 2) (half_pos heps)
     refine ⟨N, fun n hn => lt_of_le_of_lt
-      (metricDerivNormSupOn_le_of_forall _ 0 _ _ _ (eps / 2) (half_pos heps).le ?_)
+      (Convergence.Time.metricDerivNormSupOn_le_of_forall _ 0 _ _ _ (eps / 2) (half_pos heps).le ?_)
       (half_lt_self heps)⟩
     intro j hj y hy
-    exact (derivNorm_le_sup hK hj _ _ _ (hRK hy)).trans (hN n hn).le
+    exact (Convergence.CovariantDerivative.derivNorm_le_sup hK hj _ _ _ (hRK hy)).trans (hN n hn).le
   let Hend := fun n => scaleMetric (scale n) (hscale n) gW
   let Cmap := fun n => (A n).trans (Bmap n).symm
   obtain ⟨r, hr, _, hKr, hcaptureC, hoffset, hdistC⟩ :=
@@ -472,4 +471,4 @@ theorem rescaled_cone_exclusion_of_inverse_comparison
         edist_dist, ENNReal.toReal_ofReal dist_nonneg]
     rwa [hgdist] at hh
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Comparison

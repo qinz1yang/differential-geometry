@@ -70,11 +70,11 @@ private theorem contMDiffOn_laplacian_leviCivita_euclidean_prod
   · filter_upwards [self_mem_nhdsWithin,
         (continuousAt_snd.eventually (extChartAt_source_mem_nhds (I := I) z.2)).filter_mono
           inf_le_left] with r hr hsrc
-    simp only [Function.comp_apply, DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_extChartAt z.2 _ hsrc]
+    simp only [Function.comp_apply, DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_extChartAt z.2 _ hsrc]
     exact (laplacian_levi_eq g (hfs r.1 hr.1) r.2).trans
       (voss_weyl_laplacian_formula_of_closed g z.2 (hfs r.1 hr.1)
         hsrc.1)
-  · simp only [Function.comp_apply, DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_extChartAt z.2 _ (mem_extChartAt_source z.2)]
+  · simp only [Function.comp_apply, DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_extChartAt z.2 _ (mem_extChartAt_source z.2)]
     exact (laplacian_levi_eq g (hfs z.1 hz.1) z.2).trans
       (voss_weyl_laplacian_formula_of_closed g z.2 (hfs z.1 hz.1) (mem_chart_source H z.2))
 

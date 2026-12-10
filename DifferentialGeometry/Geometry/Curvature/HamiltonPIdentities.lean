@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
@@ -289,7 +289,7 @@ theorem multilinear_pullback_metricRm04_divergence_eq_hamiltonPAt
     funext i
     fin_cases i <;> rfl
   dsimp only
-  simp_rw [multilinear_pullback_eq_totalNabla0SFun φ hφ]
+  simp_rw [TensorNabla.multilinear_pullback_eq_totalNabla0SFun φ hφ]
   simp only [tensor0SPullbackCLE_apply, tensor0SPullbackCLM_apply, he, hv]
   exact metric_curvature_divergence_eq_hamiltonPAt gTarget
     (basis.map (φ x).toLinearEquiv) gInv hinv' (φ x A) (φ x B) (φ x Z)

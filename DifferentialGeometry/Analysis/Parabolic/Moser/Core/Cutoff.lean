@@ -17,10 +17,8 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.CutoffProfile
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 def moserCutoffLevel (k : ℕ) : ℝ :=
   1 - (2 : ℝ)⁻¹ ^ k
@@ -248,10 +246,10 @@ def spatialCutoffBetweenArgument
 def spatialCutoffBetween
     {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g)
     (inner outer : ℝ) : SmoothScalar g where
-  toFun := fun x => CutoffProfile.value
+  toFun := fun x => Calculus.Cutoff.Profile.value
     (spatialCutoffBetweenArgument rho inner outer x)
   smooth := by
-    apply CutoffProfile.contDiff.contMDiff.comp
+    apply Calculus.Cutoff.Profile.contDiff.contMDiff.comp
     exact contMDiff_const.add
       ((contMDiff_const.sub rho.smooth).div_const (outer - inner))
 
@@ -261,14 +259,14 @@ theorem spatialCutoffBetween_toFun
     {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g)
     (inner outer : ℝ) (x : M) :
     (spatialCutoffBetween rho inner outer).toFun x =
-      CutoffProfile.value (spatialCutoffBetweenArgument rho inner outer x) := rfl
+      Calculus.Cutoff.Profile.value (spatialCutoffBetweenArgument rho inner outer x) := rfl
 
 omit [Module.Finite ℝ E] in
 theorem spatialCutoffBetween_mem_Icc
     {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g)
     (inner outer : ℝ) (x : M) :
     (spatialCutoffBetween rho inner outer).toFun x ∈ Icc (0 : ℝ) 1 :=
-  CutoffProfile.mem_Icc _
+  Calculus.Cutoff.Profile.mem_Icc _
 
 omit [Module.Finite ℝ E] in
 theorem spatialCutoffBetween_eq_one_of_outer_le
@@ -276,7 +274,7 @@ theorem spatialCutoffBetween_eq_one_of_outer_le
     {inner outer : ℝ} (hinnerOuter : inner < outer) {x : M}
     (hx : outer ≤ rho.toFun x) :
     (spatialCutoffBetween rho inner outer).toFun x = 1 := by
-  apply CutoffProfile.one_of_le_one
+  apply Calculus.Cutoff.Profile.one_of_le_one
   rw [spatialCutoffBetweenArgument]
   have hwidth : 0 < outer - inner := sub_pos.mpr hinnerOuter
   have hquotient : (outer - rho.toFun x) / (outer - inner) ≤ 0 :=
@@ -289,7 +287,7 @@ theorem spatialCutoffBetween_eq_zero_of_le_inner
     {inner outer : ℝ} (hinnerOuter : inner < outer) {x : M}
     (hx : rho.toFun x ≤ inner) :
     (spatialCutoffBetween rho inner outer).toFun x = 0 := by
-  apply CutoffProfile.zero_of_two_le
+  apply Calculus.Cutoff.Profile.zero_of_two_le
   rw [spatialCutoffBetweenArgument]
   have hwidth : 0 < outer - inner := sub_pos.mpr hinnerOuter
   rw [show (2 : ℝ) = 1 + 1 by norm_num, add_le_add_iff_left,
@@ -357,24 +355,24 @@ theorem gradientFun_spatialCutoffBetween
     (g : SmoothRiemannianMetric I M) (rho : SmoothScalar g)
     (inner outer : ℝ) (x : M) :
     gradientFun (I := I) g (spatialCutoffBetween rho inner outer).toFun x =
-      (deriv CutoffProfile.value
+      (deriv Calculus.Cutoff.Profile.value
           (spatialCutoffBetweenArgument rho inner outer x) *
           (-1 / (outer - inner))) •
         gradientFun (I := I) g rho.toFun x := by
   let affine : ℝ → ℝ := fun s => 1 + (outer - s) / (outer - inner)
-  let profile : ℝ → ℝ := fun s => CutoffProfile.value (affine s)
+  let profile : ℝ → ℝ := fun s => Calculus.Cutoff.Profile.value (affine s)
   have haffine : HasDerivAt affine (-1 / (outer - inner)) (rho.toFun x) := by
     have h := (hasDerivAt_const (rho.toFun x) (1 : ℝ)).add
       (((hasDerivAt_const (rho.toFun x) outer).sub
         (hasDerivAt_id (rho.toFun x))).div_const (outer - inner))
     exact (h.congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun _ => rfl)).congr_deriv (by ring)
-  have hvalue : HasDerivAt CutoffProfile.value
-      (deriv CutoffProfile.value (affine (rho.toFun x)))
+  have hvalue : HasDerivAt Calculus.Cutoff.Profile.value
+      (deriv Calculus.Cutoff.Profile.value (affine (rho.toFun x)))
       (affine (rho.toFun x)) :=
-    (CutoffProfile.contDiff.differentiable (by simp) _).hasDerivAt
+    (Calculus.Cutoff.Profile.contDiff.differentiable (by simp) _).hasDerivAt
   have hprofile : HasDerivAt profile
-      (deriv CutoffProfile.value (affine (rho.toFun x)) *
+      (deriv Calculus.Cutoff.Profile.value (affine (rho.toFun x)) *
         (-1 / (outer - inner))) (rho.toFun x) := by
     exact (hvalue.comp (rho.toFun x) haffine).congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun _ => rfl)
@@ -402,7 +400,7 @@ theorem spatialCutoffBetween_gradient_le
           (spatialCutoffBetween rho middleLevel innerLevel).toFun x)
         (gradFun (I := I) g
           (spatialCutoffBetween rho middleLevel innerLevel).toFun x) ≤
-      (CutoffProfile.derivBound ^ 2 * B / (innerLevel - middleLevel) ^ 2) *
+      (Calculus.Cutoff.Profile.derivBound ^ 2 * B / (innerLevel - middleLevel) ^ 2) *
         (spatialCutoffBetween rho outerLevel middleLevel).toFun x ^ 2 := by
   let level : ℕ → ℝ
     | 0 => outerLevel
@@ -429,34 +427,34 @@ theorem spatialCutoffBetween_gradient_le
       push_cast
       ring_nf
       exact le_rfl
-  have hzero : ∀ s : ℝ, 2 ≤ s → CutoffProfile.value s = 0 :=
-    fun s hs => CutoffProfile.zero_of_two_le hs
-  have hderiv_zero : ∀ s : ℝ, 2 ≤ s → deriv CutoffProfile.value s = 0 :=
-    fun s hs => CutoffProfile.deriv_zero_of_ge hs
-  have hone : ∀ s : ℝ, s ≤ 1 → CutoffProfile.value s = 1 :=
-    fun s hs => CutoffProfile.one_of_le_one hs
-  have h := DifferentialGeometry.Geometry.gradient_sq_dyadicCutoff_le
-    (I := I) g rho.toFun CutoffProfile.value level width
-    CutoffProfile.derivBound B
-    (CutoffProfile.contDiff.differentiable (by simp))
-    CutoffProfile.abs_deriv_le_derivBound rho.smooth hrho
+  have hzero : ∀ s : ℝ, 2 ≤ s → Calculus.Cutoff.Profile.value s = 0 :=
+    fun s hs => Calculus.Cutoff.Profile.zero_of_two_le hs
+  have hderiv_zero : ∀ s : ℝ, 2 ≤ s → deriv Calculus.Cutoff.Profile.value s = 0 :=
+    fun s hs => Calculus.Cutoff.Profile.deriv_zero_of_ge hs
+  have hone : ∀ s : ℝ, s ≤ 1 → Calculus.Cutoff.Profile.value s = 1 :=
+    fun s hs => Calculus.Cutoff.Profile.one_of_le_one hs
+  have h := DifferentialGeometry.Analysis.Sobolev.Intrinsic.gradient_sq_dyadicCutoff_le
+    (I := I) g rho.toFun Calculus.Cutoff.Profile.value level width
+    Calculus.Cutoff.Profile.derivBound B
+    (Calculus.Cutoff.Profile.contDiff.differentiable (by simp))
+    Calculus.Cutoff.Profile.abs_deriv_le_derivBound rho.smooth hrho
     hwidth hlevel hzero hderiv_zero hone 0 x
   have hinner : (spatialCutoffBetween rho middleLevel innerLevel).toFun =
-      DifferentialGeometry.Geometry.radialCutoff rho.toFun CutoffProfile.value
+      DifferentialGeometry.Analysis.Sobolev.Intrinsic.radialCutoff rho.toFun Calculus.Cutoff.Profile.value
         innerLevel (innerLevel - middleLevel) := by
     funext y
     rfl
   have houter : (spatialCutoffBetween rho outerLevel middleLevel).toFun =
-      DifferentialGeometry.Geometry.dyadicCutoff rho.toFun CutoffProfile.value
+      DifferentialGeometry.Analysis.Sobolev.Intrinsic.dyadicCutoff rho.toFun Calculus.Cutoff.Profile.value
         level width 0 := by
     funext y
     rfl
-  have hcut : DifferentialGeometry.Geometry.dyadicCutoff rho.toFun
-      CutoffProfile.value level width (0 + 1) =
-      DifferentialGeometry.Geometry.radialCutoff rho.toFun CutoffProfile.value
+  have hcut : DifferentialGeometry.Analysis.Sobolev.Intrinsic.dyadicCutoff rho.toFun
+      Calculus.Cutoff.Profile.value level width (0 + 1) =
+      DifferentialGeometry.Analysis.Sobolev.Intrinsic.radialCutoff rho.toFun Calculus.Cutoff.Profile.value
         innerLevel (innerLevel - middleLevel) := by
     funext y
-    simp only [DifferentialGeometry.Geometry.dyadicCutoff, level, width,
+    simp only [DifferentialGeometry.Analysis.Sobolev.Intrinsic.dyadicCutoff, level, width,
       Nat.zero_add, Nat.cast_zero, zero_mul, add_zero]
   rw [hinner, houter]
   rw [hcut] at h
@@ -468,9 +466,9 @@ def spatialMoserCutoffArgument
 
 def spatialMoserCutoff
     {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g) (k : ℕ) : SmoothScalar g where
-  toFun := fun x => CutoffProfile.value (spatialMoserCutoffArgument rho k x)
+  toFun := fun x => Calculus.Cutoff.Profile.value (spatialMoserCutoffArgument rho k x)
   smooth := by
-    apply CutoffProfile.contDiff.contMDiff.comp
+    apply Calculus.Cutoff.Profile.contDiff.contMDiff.comp
     exact contMDiff_const.add
       ((contMDiff_const.sub rho.smooth).div_const (moserCutoffWidth k))
 
@@ -481,8 +479,8 @@ theorem spatialMoserCutoff_eq_spatialCutoffBetween
       spatialCutoffBetween rho (moserCutoffLevel k) (moserCutoffLevel (k + 1)) := by
   apply SmoothScalar.ext
   funext x
-  change CutoffProfile.value (spatialMoserCutoffArgument rho k x) =
-    CutoffProfile.value
+  change Calculus.Cutoff.Profile.value (spatialMoserCutoffArgument rho k x) =
+    Calculus.Cutoff.Profile.value
       (spatialCutoffBetweenArgument rho
         (moserCutoffLevel k) (moserCutoffLevel (k + 1)) x)
   congr 1
@@ -494,27 +492,27 @@ omit [Module.Finite ℝ E] in
 theorem spatialMoserCutoff_toFun
     {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g) (k : ℕ) (x : M) :
     (spatialMoserCutoff rho k).toFun x =
-      CutoffProfile.value (spatialMoserCutoffArgument rho k x) := rfl
+      Calculus.Cutoff.Profile.value (spatialMoserCutoffArgument rho k x) := rfl
 
 omit [Module.Finite ℝ E] in
 theorem spatialMoserCutoff_toFun_eq_dyadicCutoff
     {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g) (k : ℕ) :
     (spatialMoserCutoff rho k).toFun =
-      DifferentialGeometry.Geometry.dyadicCutoff rho.toFun CutoffProfile.value
+      DifferentialGeometry.Analysis.Sobolev.Intrinsic.dyadicCutoff rho.toFun Calculus.Cutoff.Profile.value
         moserCutoffLevel moserCutoffWidth k := rfl
 
 omit [Module.Finite ℝ E] in
 theorem spatialMoserCutoff_mem_Icc
     {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g) (k : ℕ) (x : M) :
     (spatialMoserCutoff rho k).toFun x ∈ Icc (0 : ℝ) 1 :=
-  CutoffProfile.mem_Icc _
+  Calculus.Cutoff.Profile.mem_Icc _
 
 omit [Module.Finite ℝ E] in
 theorem spatialMoserCutoff_eq_one_of_level_le
     {g : SmoothRiemannianMetric I M} {rho : SmoothScalar g} {k : ℕ} {x : M}
     (hx : moserCutoffLevel (k + 1) ≤ rho.toFun x) :
     (spatialMoserCutoff rho k).toFun x = 1 := by
-  apply CutoffProfile.one_of_le_one
+  apply Calculus.Cutoff.Profile.one_of_le_one
   rw [spatialMoserCutoffArgument]
   have hwidth := moserCutoffWidth_pos k
   have hquotient :
@@ -527,7 +525,7 @@ theorem spatialMoserCutoff_eq_zero_of_le_level
     {g : SmoothRiemannianMetric I M} {rho : SmoothScalar g} {k : ℕ} {x : M}
     (hx : rho.toFun x ≤ moserCutoffLevel k) :
     (spatialMoserCutoff rho k).toFun x = 0 := by
-  apply CutoffProfile.zero_of_two_le
+  apply Calculus.Cutoff.Profile.zero_of_two_le
   rw [spatialMoserCutoffArgument]
   have hwidth := moserCutoffWidth_pos k
   rw [show (2 : ℝ) = 1 + 1 by norm_num, add_le_add_iff_left,
@@ -570,24 +568,24 @@ theorem gradientFun_spatialMoserCutoff
     (g : SmoothRiemannianMetric I M) {q : SmoothRiemannianMetric I M}
     (rho : SmoothScalar q) (k : ℕ) (x : M) :
     gradientFun (I := I) g (spatialMoserCutoff rho k).toFun x =
-      (deriv CutoffProfile.value (spatialMoserCutoffArgument rho k x) *
+      (deriv Calculus.Cutoff.Profile.value (spatialMoserCutoffArgument rho k x) *
           (-1 / moserCutoffWidth k)) •
         gradientFun (I := I) g rho.toFun x := by
   let affine : ℝ → ℝ := fun s =>
     1 + (moserCutoffLevel (k + 1) - s) / moserCutoffWidth k
-  let profile : ℝ → ℝ := fun s => CutoffProfile.value (affine s)
+  let profile : ℝ → ℝ := fun s => Calculus.Cutoff.Profile.value (affine s)
   have haffine : HasDerivAt affine (-1 / moserCutoffWidth k) (rho.toFun x) := by
     have h := (hasDerivAt_const (rho.toFun x) (1 : ℝ)).add
       (((hasDerivAt_const (rho.toFun x) (moserCutoffLevel (k + 1))).sub
         (hasDerivAt_id (rho.toFun x))).div_const (moserCutoffWidth k))
     exact (h.congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun _ => rfl)).congr_deriv (by ring)
-  have hvalue : HasDerivAt CutoffProfile.value
-      (deriv CutoffProfile.value (affine (rho.toFun x)))
+  have hvalue : HasDerivAt Calculus.Cutoff.Profile.value
+      (deriv Calculus.Cutoff.Profile.value (affine (rho.toFun x)))
       (affine (rho.toFun x)) :=
-    (CutoffProfile.contDiff.differentiable (by simp) _).hasDerivAt
+    (Calculus.Cutoff.Profile.contDiff.differentiable (by simp) _).hasDerivAt
   have hprofile : HasDerivAt profile
-      (deriv CutoffProfile.value (affine (rho.toFun x)) *
+      (deriv Calculus.Cutoff.Profile.value (affine (rho.toFun x)) *
         (-1 / moserCutoffWidth k)) (rho.toFun x) := by
     exact (hvalue.comp (rho.toFun x) haffine).congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun _ => rfl)
@@ -612,10 +610,10 @@ theorem spatialMoserCutoff_succ_gradient_le
     g.inner x
         (gradFun (I := I) g (spatialMoserCutoff rho (k + 1)).toFun x)
         (gradFun (I := I) g (spatialMoserCutoff rho (k + 1)).toFun x) ≤
-      (CutoffProfile.derivBound ^ 2 * B / moserCutoffWidth (k + 1) ^ 2) *
+      (Calculus.Cutoff.Profile.derivBound ^ 2 * B / moserCutoffWidth (k + 1) ^ 2) *
         (spatialMoserCutoff rho k).toFun x ^ 2 := by
   let argument := spatialMoserCutoffArgument rho (k + 1) x
-  let coefficient := deriv CutoffProfile.value argument *
+  let coefficient := deriv Calculus.Cutoff.Profile.value argument *
     (-1 / moserCutoffWidth (k + 1))
   have hgradient :
       gradFun (I := I) g (spatialMoserCutoff rho (k + 1)).toFun x =
@@ -629,8 +627,8 @@ theorem spatialMoserCutoff_succ_gradient_le
         le_div_iff₀ hwidth]
       rw [← moserCutoffLevel_succ_sub (k + 1)]
       linarith
-    have hderiv : deriv CutoffProfile.value argument = 0 :=
-      CutoffProfile.deriv_zero_of_ge hargument
+    have hderiv : deriv Calculus.Cutoff.Profile.value argument = 0 :=
+      Calculus.Cutoff.Profile.deriv_zero_of_ge hargument
     rw [hgradient]
     simp only [coefficient, hderiv, zero_mul, zero_smul, map_zero]
     exact mul_nonneg
@@ -645,18 +643,18 @@ theorem spatialMoserCutoff_succ_gradient_le
           (gradFun (I := I) g rho.toFun x)
           (gradFun (I := I) g rho.toFun x) :=
       metric_inner_self_nonneg (I := I) (M := M) g x _
-    have hderiv_sq : deriv CutoffProfile.value argument ^ 2 ≤
-        CutoffProfile.derivBound ^ 2 := by
+    have hderiv_sq : deriv Calculus.Cutoff.Profile.value argument ^ 2 ≤
+        Calculus.Cutoff.Profile.derivBound ^ 2 := by
       calc
-        deriv CutoffProfile.value argument ^ 2 =
-            |deriv CutoffProfile.value argument| ^ 2 :=
+        deriv Calculus.Cutoff.Profile.value argument ^ 2 =
+            |deriv Calculus.Cutoff.Profile.value argument| ^ 2 :=
           (sq_abs _).symm
-        _ ≤ CutoffProfile.derivBound ^ 2 :=
-          (sq_le_sq₀ (abs_nonneg _) CutoffProfile.derivBound_nonneg).2
-            (CutoffProfile.abs_deriv_le_derivBound argument)
+        _ ≤ Calculus.Cutoff.Profile.derivBound ^ 2 :=
+          (sq_le_sq₀ (abs_nonneg _) Calculus.Cutoff.Profile.derivBound_nonneg).2
+            (Calculus.Cutoff.Profile.abs_deriv_le_derivBound argument)
     rw [hgradient, metric_inner_smul_self, hone, one_pow, mul_one]
     have hcoefficient : coefficient ^ 2 ≤
-        CutoffProfile.derivBound ^ 2 / moserCutoffWidth (k + 1) ^ 2 := by
+        Calculus.Cutoff.Profile.derivBound ^ 2 / moserCutoffWidth (k + 1) ^ 2 := by
       dsimp only [coefficient]
       rw [mul_pow, div_pow]
       norm_num
@@ -666,11 +664,11 @@ theorem spatialMoserCutoff_succ_gradient_le
           g.inner x
             (gradFun (I := I) g rho.toFun x)
             (gradFun (I := I) g rho.toFun x) ≤
-          (CutoffProfile.derivBound ^ 2 /
+          (Calculus.Cutoff.Profile.derivBound ^ 2 /
             moserCutoffWidth (k + 1) ^ 2) * B :=
         mul_le_mul hcoefficient (hrho x) hinner_nonneg
           (div_nonneg (sq_nonneg _) (sq_nonneg _))
-      _ = CutoffProfile.derivBound ^ 2 * B /
+      _ = Calculus.Cutoff.Profile.derivBound ^ 2 * B /
           moserCutoffWidth (k + 1) ^ 2 := by
         ring
 
@@ -693,11 +691,11 @@ theorem exists_spatialMoserCutoff_gradient_bound
     exact (rho.continuous_inner_grad rho).congr (fun _ => rfl)
   obtain ⟨B, hB⟩ := (isCompact_range hcontinuous).bddAbove
   let B₀ := max B 0
-  let K := 16 * CutoffProfile.derivBound ^ 2 * B₀
+  let K := 16 * Calculus.Cutoff.Profile.derivBound ^ 2 * B₀
   have hB₀ : 0 ≤ B₀ := le_max_right _ _
   have hK : 0 ≤ K := by
     exact mul_nonneg
-      (mul_nonneg (by norm_num) (sq_nonneg CutoffProfile.derivBound)) hB₀
+      (mul_nonneg (by norm_num) (sq_nonneg Calculus.Cutoff.Profile.derivBound)) hB₀
   have hlevel (k : ℕ) :
       moserCutoffLevel (k + 1) + moserCutoffWidth (k + 1) ≤
         moserCutoffLevel (k + 2) := by
@@ -705,32 +703,32 @@ theorem exists_spatialMoserCutoff_gradient_bound
     simp only [moserCutoffLevel, moserCutoffWidth, pow_succ]
     ring_nf
     exact le_rfl
-  have hzero : ∀ s : ℝ, 2 ≤ s → CutoffProfile.value s = 0 :=
-    fun s hs => CutoffProfile.zero_of_two_le hs
-  have hderiv_zero : ∀ s : ℝ, 2 ≤ s → deriv CutoffProfile.value s = 0 :=
-    fun s hs => CutoffProfile.deriv_zero_of_ge hs
-  have hone : ∀ s : ℝ, s ≤ 1 → CutoffProfile.value s = 1 :=
-    fun s hs => CutoffProfile.one_of_le_one hs
+  have hzero : ∀ s : ℝ, 2 ≤ s → Calculus.Cutoff.Profile.value s = 0 :=
+    fun s hs => Calculus.Cutoff.Profile.zero_of_two_le hs
+  have hderiv_zero : ∀ s : ℝ, 2 ≤ s → deriv Calculus.Cutoff.Profile.value s = 0 :=
+    fun s hs => Calculus.Cutoff.Profile.deriv_zero_of_ge hs
+  have hone : ∀ s : ℝ, s ≤ 1 → Calculus.Cutoff.Profile.value s = 1 :=
+    fun s hs => Calculus.Cutoff.Profile.one_of_le_one hs
   refine ⟨K, hK, ?_⟩
   intro k x
-  have hgradient := DifferentialGeometry.Geometry.gradient_sq_dyadicCutoff_le
-    (I := I) g rho.toFun CutoffProfile.value moserCutoffLevel moserCutoffWidth
-    CutoffProfile.derivBound B₀
-    (CutoffProfile.contDiff.differentiable (by simp))
-    CutoffProfile.abs_deriv_le_derivBound rho.smooth
+  have hgradient := DifferentialGeometry.Analysis.Sobolev.Intrinsic.gradient_sq_dyadicCutoff_le
+    (I := I) g rho.toFun Calculus.Cutoff.Profile.value moserCutoffLevel moserCutoffWidth
+    Calculus.Cutoff.Profile.derivBound B₀
+    (Calculus.Cutoff.Profile.contDiff.differentiable (by simp))
+    Calculus.Cutoff.Profile.abs_deriv_le_derivBound rho.smooth
     (fun y => (hB (mem_range_self y)).trans (le_max_left _ _))
     moserCutoffWidth_pos hlevel hzero hderiv_zero hone k x
   have hleft : (spatialMoserCutoff rho (k + 1)).toFun =
-      DifferentialGeometry.Geometry.radialCutoff rho.toFun CutoffProfile.value
+      DifferentialGeometry.Analysis.Sobolev.Intrinsic.radialCutoff rho.toFun Calculus.Cutoff.Profile.value
         (moserCutoffLevel (k + 2)) (moserCutoffWidth (k + 1)) := by
     funext y
     rfl
   have hright : (spatialMoserCutoff rho k).toFun =
-      DifferentialGeometry.Geometry.dyadicCutoff rho.toFun CutoffProfile.value
+      DifferentialGeometry.Analysis.Sobolev.Intrinsic.dyadicCutoff rho.toFun Calculus.Cutoff.Profile.value
         moserCutoffLevel moserCutoffWidth k :=
     spatialMoserCutoff_toFun_eq_dyadicCutoff rho k
   calc
-    _ ≤ (CutoffProfile.derivBound ^ 2 * B₀ /
+    _ ≤ (Calculus.Cutoff.Profile.derivBound ^ 2 * B₀ /
           moserCutoffWidth (k + 1) ^ 2) *
         (spatialMoserCutoff rho k).toFun x ^ 2 := by
       rw [hleft, hright]
@@ -742,14 +740,14 @@ theorem exists_spatialMoserCutoff_gradient_bound
 
 def spatialMoserCutoffGradientConstant
     (g : SmoothRiemannianMetric I M) (rho : SmoothScalar g) : ℝ :=
-  16 * CutoffProfile.derivBound ^ 2 * rho.gradientSqSup
+  16 * Calculus.Cutoff.Profile.derivBound ^ 2 * rho.gradientSqSup
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
 theorem spatialMoserCutoffGradientConstant_nonneg
     (g : SmoothRiemannianMetric I M) (rho : SmoothScalar g) :
     0 ≤ spatialMoserCutoffGradientConstant (I := I) g rho := by
   exact mul_nonneg
-    (mul_nonneg (by norm_num) (sq_nonneg CutoffProfile.derivBound))
+    (mul_nonneg (by norm_num) (sq_nonneg Calculus.Cutoff.Profile.derivBound))
     rho.gradientSqSup_nonneg
 
 omit [SigmaCompactSpace M] in
@@ -769,30 +767,30 @@ theorem spatialMoserCutoff_gradient_le
     simp only [moserCutoffLevel, moserCutoffWidth, pow_succ]
     ring_nf
     exact le_rfl
-  have hzero : ∀ s : ℝ, 2 ≤ s → CutoffProfile.value s = 0 :=
-    fun s hs => CutoffProfile.zero_of_two_le hs
-  have hderiv_zero : ∀ s : ℝ, 2 ≤ s → deriv CutoffProfile.value s = 0 :=
-    fun s hs => CutoffProfile.deriv_zero_of_ge hs
-  have hone : ∀ s : ℝ, s ≤ 1 → CutoffProfile.value s = 1 :=
-    fun s hs => CutoffProfile.one_of_le_one hs
-  have hgradient := DifferentialGeometry.Geometry.gradient_sq_dyadicCutoff_le
-    (I := I) g rho.toFun CutoffProfile.value moserCutoffLevel moserCutoffWidth
-    CutoffProfile.derivBound rho.gradientSqSup
-    (CutoffProfile.contDiff.differentiable (by simp))
-    CutoffProfile.abs_deriv_le_derivBound rho.smooth
+  have hzero : ∀ s : ℝ, 2 ≤ s → Calculus.Cutoff.Profile.value s = 0 :=
+    fun s hs => Calculus.Cutoff.Profile.zero_of_two_le hs
+  have hderiv_zero : ∀ s : ℝ, 2 ≤ s → deriv Calculus.Cutoff.Profile.value s = 0 :=
+    fun s hs => Calculus.Cutoff.Profile.deriv_zero_of_ge hs
+  have hone : ∀ s : ℝ, s ≤ 1 → Calculus.Cutoff.Profile.value s = 1 :=
+    fun s hs => Calculus.Cutoff.Profile.one_of_le_one hs
+  have hgradient := DifferentialGeometry.Analysis.Sobolev.Intrinsic.gradient_sq_dyadicCutoff_le
+    (I := I) g rho.toFun Calculus.Cutoff.Profile.value moserCutoffLevel moserCutoffWidth
+    Calculus.Cutoff.Profile.derivBound rho.gradientSqSup
+    (Calculus.Cutoff.Profile.contDiff.differentiable (by simp))
+    Calculus.Cutoff.Profile.abs_deriv_le_derivBound rho.smooth
     rho.inner_grad_self_le_gradientSqSup
     moserCutoffWidth_pos hlevel hzero hderiv_zero hone k x
   have hleft : (spatialMoserCutoff rho (k + 1)).toFun =
-      DifferentialGeometry.Geometry.radialCutoff rho.toFun CutoffProfile.value
+      DifferentialGeometry.Analysis.Sobolev.Intrinsic.radialCutoff rho.toFun Calculus.Cutoff.Profile.value
         (moserCutoffLevel (k + 2)) (moserCutoffWidth (k + 1)) := by
     funext y
     rfl
   have hright : (spatialMoserCutoff rho k).toFun =
-      DifferentialGeometry.Geometry.dyadicCutoff rho.toFun CutoffProfile.value
+      DifferentialGeometry.Analysis.Sobolev.Intrinsic.dyadicCutoff rho.toFun Calculus.Cutoff.Profile.value
         moserCutoffLevel moserCutoffWidth k :=
     spatialMoserCutoff_toFun_eq_dyadicCutoff rho k
   calc
-    _ ≤ (CutoffProfile.derivBound ^ 2 * rho.gradientSqSup /
+    _ ≤ (Calculus.Cutoff.Profile.derivBound ^ 2 * rho.gradientSqSup /
           moserCutoffWidth (k + 1) ^ 2) *
         (spatialMoserCutoff rho k).toFun x ^ 2 := by
       rw [hleft, hright]

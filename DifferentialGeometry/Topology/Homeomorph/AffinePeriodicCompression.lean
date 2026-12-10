@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped NNReal
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Homeomorph
 
 theorem exists_affinePeriodic_homeomorph_eq_mul_on_Icc
     {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) :
@@ -84,7 +84,7 @@ theorem exists_affinePeriodic_homeomorph_eq_mul_on_Icc
     have hmax : max (t - 3 / 4) 0 = 0 := max_eq_right (by linarith [ht.2])
     simp only [P, hmax, mul_zero, add_zero]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Homeomorph
 
 end
 

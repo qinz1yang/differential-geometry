@@ -16,22 +16,21 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
 section
 
-open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+open Set Function Filter Manifold DifferentialGeometry
+   DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} {T : HyperbolicTruncation H}
-  {i : Fin T.count} (E : CuspEndChart T i)
+  {i : Fin T.count} (E : Truncation.CuspEndChart T i)
 
 theorem cusp_range_subset_chart : range (T.cuspMap i) ⊆ E.chart.target := by
   rintro _ ⟨q, rfl⟩
@@ -48,7 +47,7 @@ theorem cusp_range_subset_chart : range (T.cuspMap i) ⊆ E.chart.target := by
     exact max_eq_left q.2.property
   exact he ▸ E.chart.map_source hs
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic
 end
 end
 
@@ -58,24 +57,24 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+open Set Function Filter Manifold DifferentialGeometry
+   DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} {T : HyperbolicTruncation H}
-  (E : ∀ i : Fin T.count, CuspEndChart T i)
+  (E : ∀ i : Fin T.count, Truncation.CuspEndChart T i)
 
 theorem endChart_unique {i j : Fin T.count} {x : H.Carrier}
     (hi : x ∈ (E i).chart.target) (hj : x ∈ (E j).chart.target) : i = j := by
   by_contra hij
-  exact Set.disjoint_left.mp (endNeighborhood_disjoint T hij)
+  exact Set.disjoint_left.mp (Truncation.endNeighborhood_disjoint T hij)
     ((E i).end_subset hi) ((E j).end_subset hj)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic
 end
 end
 
@@ -86,34 +85,30 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic
 end
 end
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Hyperbolic Set
-open DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
 section Pieces
 end Pieces
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

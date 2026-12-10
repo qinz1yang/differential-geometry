@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Manifold
+open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
@@ -89,7 +89,7 @@ theorem boundary_preimage {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.
     have hi := interior_of_pos hcont hinj hp hpos
     exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi) hb
   · intro h0
-    have : p = (p.1, halfZero) := Prod.ext rfl (Seifert.TorusPresentation.eq_halfZero_of_coord h0)
+    have : p = (p.1, halfZero) := Prod.ext rfl (GraphManifold.Seifert.TorusPresentation.eq_halfZero_of_coord h0)
     rw [this]
     exact hslice p.1
 

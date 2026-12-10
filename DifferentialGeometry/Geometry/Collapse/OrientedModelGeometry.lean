@@ -25,9 +25,8 @@ section MoveClosedFamilyOrientation
 
 open Set Function Metric Filter Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -56,8 +55,8 @@ structure ClosedFamilyInstanceOriented (K : ℕ) {D : ClosedEarlyData} {T : Clos
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) (δ εr Λz : ℝ) where
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
-  ρ_bounds : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
-    ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale)
+  ρ_bounds : ∀ p, Comparison.Volume.firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
+    ρ p < 2 * Comparison.Volume.firstVolumeScale M.gX p (closedWPrime R.later.scale)
   family : LocalChartFamilyWithZeroSublevelTypes M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
     R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
     R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
@@ -79,8 +78,8 @@ theorem nonempty_closed_family_instance_oriented {K : ℕ} {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} (R : ClosedStaticRegister D T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) {δ εr Λz V : ℝ}
     (hV : R.later.split.V = V) (ρ : M.X → ℝ) (ρ_pos : ∀ p, 0 < ρ p)
-    (hwin : ∀ p, firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
-      ρ p < 2 * firstVolumeScale M.gX p (closedWPrime R.later.scale))
+    (hwin : ∀ p, Comparison.Volume.firstVolumeScale M.gX p R.later.scale.w / 2 < ρ p ∧
+      ρ p < 2 * Comparison.Volume.firstVolumeScale M.gX p (closedWPrime R.later.scale))
     (hwit : radialConeWitness M.gX K R.later.scale.Λ R.later.scale.w εr R.later.err.co.e₀
       R.later.split.T₀ V δ)
     (P : LocalChartFamilyWithZeroSublevelTypes M.X M.gX M.hmetric ρ ρ_pos R.later.scale.Λ R.β R.later.excl.Δ
@@ -141,11 +140,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Manifold
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Splitting DifferentialGeometry.Manifold
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instChartedN
   SlimProductModel.instManifoldN SlimProductModel.instProperN SlimProductModel.instConnectedN
@@ -166,7 +165,7 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
 
 theorem SlimProductModel.exists_localDiffeomorph_to_source
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
-    {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
     {c : SlimChart g hEnorm Δ σ α} {K : ℕ} (hK : 4 ≤ K) (hΔ : 0 < Δ)
@@ -185,7 +184,7 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source
   have hfst : ∀ x, (P.e (C x)).fst = s (Ψ.symm x).1 := by
     intro x
     change (P.e (Ψ (S (Ψ.symm x)))).fst = _
-    rw [splittingProductDiffeomorph_apply]
+    rw [DifferentialGeometry.Geometry.Metric.Approximation.splittingProductDiffeomorph_apply]
     change (P.e (P.e.symm (toLp 2
       (s (Ψ.symm x).1, (P.e (Ψ.symm x).2.val).snd)))).fst = _
     rw [IsometryEquiv.apply_symm_apply]
@@ -248,7 +247,7 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source
 
 theorem SlimProductModel.nonempty_orientation_of_oriented_source
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
-    {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
     {c : SlimChart g hEnorm Δ σ α} {K : ℕ} (hK : 5 ≤ K) (hΔ : 1 ≤ Δ)
@@ -261,7 +260,7 @@ theorem SlimProductModel.nonempty_orientation_of_oriented_source
 
 theorem SlimProductModel.nonempty_slimSurfaceFactor_of_oriented_source
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
-    {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}
+    {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {Δ σ : ℝ}
     {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
     {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
     {c : SlimChart g hEnorm Δ σ α} {K : ℕ} (hK : 5 ≤ K) (hΔ : 1 ≤ Δ)

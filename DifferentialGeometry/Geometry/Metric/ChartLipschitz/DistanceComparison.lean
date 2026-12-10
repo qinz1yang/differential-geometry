@@ -80,8 +80,8 @@ theorem locallyLipschitz_of_lipschitzOn_chartExpression [RegularSpace M] [Regula
       ring
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem continuousAt_of_local_riemannianEDistOf_le [RegularSpace M] [RegularSpace N]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → N) (p : M)
@@ -103,8 +103,8 @@ theorem continuousAt_of_local_riemannianEDistOf_le [RegularSpace M] [RegularSpac
   exact (hLip.continuousOn p (mem_of_mem_nhds ht)).continuousAt ht
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem locallyLipschitz_iff_local_riemannianEDistOf_le [RegularSpace M] [RegularSpace N]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N) (f : M → N) :
     (letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩

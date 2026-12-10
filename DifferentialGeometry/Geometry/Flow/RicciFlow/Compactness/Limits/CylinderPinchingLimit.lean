@@ -39,53 +39,52 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 public section
 
-open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Compactness.Limits
 
 open Set Filter _root_.Bundle
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {δ : ℕ → ℝ}
 
 private theorem curvatureOperator_nonnegative_of_neck_metric_limits
-    (hcover : ∀ x : NeckCylinder, ∃ n, x ∈ (neckBuffer (δ n) : Set NeckCylinder))
-    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    (hcover : ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder, ∃ n, x ∈ (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n) : Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder))
+    (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
     {a b : ℝ} (N rho : ℕ → ℕ) (hrho : StrictMono rho)
-    (G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder)
-    (hconv : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
+    (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
+    (hconv : ∀ n, ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
         metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
-          ((G t).restrictOpen (neckBuffer (δ n)))
-          (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η)
+          ((G t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
+          (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n))) < η)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
-    (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : neckBuffer (δ n),
+    (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n),
       curvatureOperatorLowerBoundAt ((S n i).metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n i).metric t) x)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi
           (metricScalarAt ((S n i).metric t) x))) :
-    ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
+    ∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
       metricAlgebraicCurvatureTensorAt (G t) x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel) := by
-  let _ : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
-  let _ : IsManifold NeckCylinderModel 1 NeckCylinder := inferInstance
-  let _ : IsManifold NeckCylinderModel 2 NeckCylinder := inferInstance
+        algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) := by
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel 1 DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel 2 DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := inferInstance
   intro t ht x
   obtain ⟨n, hxn⟩ := hcover x
-  let U := neckBuffer (δ n)
-  let _ : IsManifold NeckCylinderModel ∞ U := inferInstance
-  let _ : IsManifold NeckCylinderModel 1 U := inferInstance
-  let _ : IsManifold NeckCylinderModel 2 U := inferInstance
+  let U := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ U := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel 1 U := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel 2 U := inferInstance
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel U.isOpen)
   let j : ℕ → ℕ := fun i => rho i - N n
   have hj : Tendsto j atTop atTop :=
     (Filter.tendsto_sub_atTop_nat (N n)).comp hrho.tendsto_atTop
@@ -101,46 +100,46 @@ private theorem curvatureOperator_nonnegative_of_neck_metric_limits
   have hconvU : MetricCInfConvergenceOnCompacts
       (fun i => (S n (j i)).metric t)
       ((G t).restrictOpen U)
-      (roundCylinderMetric.restrictOpen U) := by
+      (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen U) := by
     intro K hK p η hη
     obtain ⟨k, hk⟩ := hconv n K hK p η hη
     exact ⟨k, fun i hi => hk i hi t ht⟩
   have hconeU :=
-    DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
       (fun i => (S n (j i)).metric t)
-      ((G t).restrictOpen U) (roundCylinderMetric.restrictOpen U)
+      ((G t).restrictOpen U) (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen U)
       hconvU hPhi (fun i => Q (j i + N n)) hjq hpinchj ⟨x, hxn⟩
   exact (metricAlgebraicCurvatureTensorAt_restrictOpen_mem_curvatureOperatorNonnegativeCone_iff
     (G t) U ⟨x, hxn⟩).mp hconeU
 
 private theorem ricci_nonnegative_and_complete_of_terminal_roundCylinder
     {a b : ℝ} (hab : a < b)
-    (G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder)
-    (hGb : G b = roundCylinderMetric)
-    (hGsol : IsSolutionOn ({ metric := G } : SolutionFamily (I := NeckCylinderModel)
-      (M := NeckCylinder)) (RealTimeInterval.closed a b hab.le))
-    (hnonneg : ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
+    (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
+    (hGb : G b = DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric)
+    (hGsol : IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel)
+      (M := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le))
+    (hnonneg : ∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
       metricAlgebraicCurvatureTensorAt (G t) x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel)) :
-    (∀ t ∈ Icc a b, ∀ x : NeckCylinder, ∀ v : TangentSpace NeckCylinderModel x,
+        algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel)) :
+    (∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder, ∀ v : TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel x,
       0 ≤ ricciTensor (G t) x v v) ∧
     (∀ t ∈ Icc a b, RiemannianMetricComplete (G t)) := by
-  let _ : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
-  let _ : IsManifold NeckCylinderModel 1 NeckCylinder := inferInstance
-  let _ : IsManifold NeckCylinderModel 2 NeckCylinder := inferInstance
-  have hcompleteR : RiemannianMetricComplete roundCylinderMetric := by
-    rw [roundCylinderMetric_eq_geometry]
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel 1 DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel 2 DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := inferInstance
+  have hcompleteR : RiemannianMetricComplete DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric := by
+    rw [DifferentialGeometry.Geometry.Neck.roundCylinderMetric_eq_geometry]
     simpa only [DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_zero] using
-      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_complete (E := ThreeSpace) 0)
-  have hRic : ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
-      ∀ v : TangentSpace NeckCylinderModel x, 0 ≤ ricciTensor (G t) x v v := by
+      (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_complete (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0)
+  have hRic : ∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
+      ∀ v : TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel x, 0 ≤ ricciTensor (G t) x v v := by
     intro t ht x v
     have h := metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
       (G t) x (hnonneg t ht x) v
     rwa [metricRicciAt_apply_eq_ricciTensor] at h
-  let L : SolutionFamily (I := NeckCylinderModel) (M := NeckCylinder) := { metric := G }
-  have hRicAt : ∀ s ∈ Ioo a b, ∀ x : NeckCylinder,
-      ∀ v : TangentSpace NeckCylinderModel x, 0 ≤ L.ricciAt s x (vec2 v v) := by
+  let L : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) := { metric := G }
+  have hRicAt : ∀ s ∈ Ioo a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
+      ∀ v : TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel x, 0 ≤ L.ricciAt s x (vec2 v v) := by
     intro s hs x v
     change 0 ≤ metricRicciAt (G s) x (vec2 v v)
     rw [metricRicciAt_apply_eq_ricciTensor]
@@ -151,62 +150,62 @@ private theorem ricci_nonnegative_and_complete_of_terminal_roundCylinder
   have hcomplete : ∀ t ∈ Icc a b, RiemannianMetricComplete (G t) := by
     intro t ht
     exact complete_at_earlier_time_of_ricci_nonnegative L hGsol
-      (Subset.rfl : Icc a b ⊆ (RealTimeInterval.closed a b hab.le).carrier)
-      (Subset.rfl : Ioo a b ⊆ (RealTimeInterval.closed a b hab.le).regular)
+      (Subset.rfl : Icc a b ⊆ (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le).carrier)
+      (Subset.rfl : Ioo a b ⊆ (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le).regular)
       hRicAt hcompleteb ht
   exact ⟨hRic, hcomplete⟩
 
 theorem exists_global_complete_nonnegative_neck_limit
     (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
-    {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
     (hS : ∀ n i, IsSolutionOn (S n i) D)
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
       (fun i => (S n i).metric b)
-      (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
-      (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
-    (hcurv : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ q : ℕ,
+      (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
+      (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n))))
+    (hcurv : ∀ n, ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
       (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
-        (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
+        (inf_le_left : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n) ⊓ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ m) ≤ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n))) =ᶠ[atTop]
       (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
-        (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
+        (inf_le_right : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n) ⊓ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ m) ≤ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ m))))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
-    (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : neckBuffer (δ n),
+    (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n),
       curvatureOperatorLowerBoundAt ((S n i).metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n i).metric t) x)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi
           (metricScalarAt ((S n i).metric t) x))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
-      ∃ G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder,
-        G b = roundCylinderMetric ∧
-        IsSolutionOn ({ metric := G } : SolutionFamily (I := NeckCylinderModel)
-          (M := NeckCylinder)) (RealTimeInterval.closed a b hab.le) ∧
-        (∀ t ∈ Icc a b, ∀ x : NeckCylinder,
+      ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
+        G b = DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric ∧
+        IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel)
+          (M := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) ∧
+        (∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
           metricAlgebraicCurvatureTensorAt (G t) x ∈
-            algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel)) ∧
-        (∀ t ∈ Icc a b, ∀ x : NeckCylinder, ∀ v : TangentSpace NeckCylinderModel x,
+            algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel)) ∧
+        (∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder, ∀ v : TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel x,
           0 ≤ ricciTensor (G t) x v v) ∧
         (∀ t ∈ Icc a b, RiemannianMetricComplete (G t)) ∧
-        ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
+        ∀ n, ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
             metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
-              ((G t).restrictOpen (neckBuffer (δ n)))
-              (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
-  have hcover : ∀ x : NeckCylinder, ∃ n, x ∈ (neckBuffer (δ n) : Set NeckCylinder) := by
+              ((G t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
+              (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n))) < η := by
+  have hcover : ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder, ∃ n, x ∈ (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n) : Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) := by
     intro x
     apply mem_iUnion.mp
-    rw [iUnion_neckBuffer_eq_univ_of_tendsto_zero hδ hδlim]
+    rw [DifferentialGeometry.Geometry.Neck.iUnion_neckBuffer_eq_univ_of_tendsto_zero hδ hδlim]
     exact mem_univ x
   obtain ⟨rho, hrho, G, hGb, hGsol, hconv⟩ :=
     exists_global_solution_subsequence_of_terminal_convergence_on_open_cover
-      (fun n => neckBuffer (δ n)) hcover S hS roundCylinderMetric hab hslab hreg
+      (fun n => DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)) hcover S hS DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric hab hslab hreg
       hterminal hcurv N hcompat
   have hnonneg := curvatureOperator_nonnegative_of_neck_metric_limits hcover S N rho hrho G
     hconv hPhi Q hQpos hQ hpinching
@@ -216,117 +215,117 @@ theorem exists_global_complete_nonnegative_neck_limit
 
 theorem normSq_rm_le_of_neck_metric_limits
     {δ : ℕ → ℝ}
-    (hcover : ∀ x : NeckCylinder, ∃ n, x ∈ (neckBuffer (δ n) : Set NeckCylinder))
-    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    (hcover : ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder, ∃ n, x ∈ (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n) : Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder))
+    (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
     {a b : ℝ} (N rho : ℕ → ℕ) (hrho : StrictMono rho)
-    (G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder)
-    (hconv : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
+    (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
+    (hconv : ∀ n, ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
         metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
-          ((G t).restrictOpen (neckBuffer (δ n)))
-          (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η)
-    (hnonneg : ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
+          ((G t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
+          (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n))) < η)
+    (hnonneg : ∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
       metricAlgebraicCurvatureTensorAt (G t) x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel))
+        algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel))
     {C : ℝ}
-    (hbound : ∀ n, ∀ t ∈ Icc a b, ∀ x : neckBuffer (δ n), ∀ᶠ i in atTop,
+    (hbound : ∀ n, ∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n), ∀ᶠ i in atTop,
       normSq0S ((S n i).metric t) x 4 (metricRm04At ((S n i).metric t) x) ≤ C) :
-    ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
+    ∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
       normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ 100 ^ 2 * (9 * Real.sqrt C) ^ 2 := by
-  let _ : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
-  let _ : IsManifold NeckCylinderModel 1 NeckCylinder := inferInstance
-  let _ : IsManifold NeckCylinderModel 2 NeckCylinder := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel 1 DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel 2 DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder := inferInstance
   intro t ht x
   obtain ⟨n, hxn⟩ := hcover x
-  let U := neckBuffer (δ n)
-  let _ : IsManifold NeckCylinderModel ∞ U := inferInstance
-  let _ : IsManifold NeckCylinderModel 1 U := inferInstance
-  let _ : IsManifold NeckCylinderModel 2 U := inferInstance
+  let U := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ U := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel 1 U := inferInstance
+  let _ : IsManifold DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel 2 U := inferInstance
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel U.isOpen)
   let y : U := ⟨x, hxn⟩
   have hj : Tendsto (fun i => rho i - N n) atTop atTop :=
     (tendsto_sub_atTop_nat (N n)).comp hrho.tendsto_atTop
   have hconvU : MetricCInfConvergenceOnCompacts
       (fun i => (S n (rho i - N n)).metric t)
-      ((G t).restrictOpen U) (roundCylinderMetric.restrictOpen U) := by
+      ((G t).restrictOpen U) (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen U) := by
     intro K hK p η hη
     obtain ⟨k, hk⟩ := hconv n K hK p η hη
     exact ⟨k, fun i hi => hk i hi t ht⟩
   have hconeU :=
     (metricAlgebraicCurvatureTensorAt_restrictOpen_mem_curvatureOperatorNonnegativeCone_iff
       (G t) U y).mpr (hnonneg t ht x)
-  have hR := normSq_rm_le_of_metricCP_of_curvatureOperator_nonnegative
+  have hR := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.normSq_rm_le_of_metricCP_of_curvatureOperator_nonnegative
     (fun i => (S n (rho i - N n)).metric t)
-    ((G t).restrictOpen U) (roundCylinderMetric.restrictOpen U) y
+    ((G t).restrictOpen U) (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen U) y
     (hconvU {y} isCompact_singleton 2)
     (by simp [Module.finrank_prod]) hconeU
     (hj.eventually (hbound n t ht y))
   have hrm : metricRm04At ((G t).restrictOpen U) y = metricRm04At (G t) x := by
     ext slots
-    exact curvCovDeriv_restrictOpen (G t) U 0 y slots
-  rw [normSq0S_restrictOpen_apply, hrm] at hR
+    exact CurvatureOperator.Derivatives.curvCovDeriv_restrictOpen (G t) U 0 y slots
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply, hrm] at hR
   exact hR
 
 theorem exists_global_complete_nonnegative_neck_limit_of_curvature_bound
     (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
-    {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : ∀ n : ℕ, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
     (hS : ∀ n i, IsSolutionOn (S n i) D)
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
       (fun i => (S n i).metric b)
-      (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
-      (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
-    (hcurv : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ q : ℕ,
+      (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
+      (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n))))
+    (hcurv : ∀ n, ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, CurvatureOperator.Derivatives.curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
       (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
-        (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
+        (inf_le_left : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n) ⊓ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ m) ≤ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n))) =ᶠ[atTop]
       (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
-        (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
+        (inf_le_right : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n) ⊓ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ m) ≤ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ m))))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
-    (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : neckBuffer (δ n),
+    (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n),
       curvatureOperatorLowerBoundAt ((S n i).metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n i).metric t) x)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi
           (metricScalarAt ((S n i).metric t) x)))
     {C : ℝ}
-    (hbound : ∀ n, ∀ t ∈ Icc a b, ∀ x : neckBuffer (δ n), ∀ᶠ i in atTop,
+    (hbound : ∀ n, ∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n), ∀ᶠ i in atTop,
       normSq0S ((S n i).metric t) x 4 (metricRm04At ((S n i).metric t) x) ≤ C) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
-      ∃ G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder,
-        G b = roundCylinderMetric ∧
-        IsSolutionOn ({ metric := G } : SolutionFamily (I := NeckCylinderModel)
-          (M := NeckCylinder)) (RealTimeInterval.closed a b hab.le) ∧
-        (∀ t ∈ Icc a b, ∀ x : NeckCylinder,
+      ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
+        G b = DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric ∧
+        IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel)
+          (M := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) ∧
+        (∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
           metricAlgebraicCurvatureTensorAt (G t) x ∈
-            algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel)) ∧
-        (∀ t ∈ Icc a b, ∀ x : NeckCylinder, ∀ v : TangentSpace NeckCylinderModel x,
+            algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel)) ∧
+        (∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder, ∀ v : TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel x,
           0 ≤ ricciTensor (G t) x v v) ∧
         (∀ t ∈ Icc a b, RiemannianMetricComplete (G t)) ∧
-        (∀ t ∈ Icc a b, ∀ x : NeckCylinder,
+        (∀ t ∈ Icc a b, ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
           normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ 100 ^ 2 * (9 * Real.sqrt C) ^ 2) ∧
-        ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
+        ∀ n, ∀ K : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
             metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
-              ((G t).restrictOpen (neckBuffer (δ n)))
-              (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
+              ((G t).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n)))
+              (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n))) < η := by
   obtain ⟨rho, hrho, G, hGb, hGsol, hnonneg, hRic, hcomplete, hconv⟩ :=
     exists_global_complete_nonnegative_neck_limit (δ := δ) (D := D) (a := a) (b := b)
       (Phi := Phi) hδ hδlim S hS hab hslab hreg hterminal hcurv N hcompat
       hPhi Q hQpos hQ hpinching
-  have hcover : ∀ x : NeckCylinder, ∃ n, x ∈ (neckBuffer (δ n) : Set NeckCylinder) := by
+  have hcover : ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder, ∃ n, x ∈ (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ n) : Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) := by
     intro x
     apply mem_iUnion.mp
-    rw [iUnion_neckBuffer_eq_univ_of_tendsto_zero hδ hδlim]
+    rw [DifferentialGeometry.Geometry.Neck.iUnion_neckBuffer_eq_univ_of_tendsto_zero hδ hδlim]
     exact mem_univ x
   exact ⟨rho, hrho, G, hGb, hGsol, hnonneg, hRic, hcomplete,
     normSq_rm_le_of_neck_metric_limits (δ := δ) (a := a) (b := b) (C := C)
       hcover S N rho hrho G hconv hnonneg hbound, hconv⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Compactness.Limits

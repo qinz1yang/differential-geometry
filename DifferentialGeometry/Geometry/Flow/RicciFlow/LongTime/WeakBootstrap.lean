@@ -16,8 +16,7 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -25,10 +24,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 private theorem exists_lift_on_open_of_smoothEmbedding (H : FiniteVolumeHyperbolicModel.{u})
-    (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1)) (hle : first ≤ last)
+    (K : EventData.ObservedHistory.{u}) (first last : Fin (K.eventCount + 1)) (hle : first ≤ last)
     [hne : Nonempty (K.backwardSurvivorDomain first last hle)]
     (J : H.Carrier → (K.stage first).Carrier) (V : TopologicalSpace.Opens H.Carrier)
-    (hJ : ContMDiffOn (𝓡 3) ThreeModel ∞ J V)
+    (hJ : ContMDiffOn (𝓡 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J V)
     (hA : ∀ p ∈ V, ∃ x : K.backwardSurvivorDomain first last hle,
       K.backwardSurvivorMap first last hle first le_rfl hle x = J p) :
     ∃ φ : H.Carrier → K.backwardSurvivorDomain first last hle,
@@ -38,11 +37,11 @@ private theorem exists_lift_on_open_of_smoothEmbedding (H : FiniteVolumeHyperbol
   let σ := K.backwardSurvivorMap first last hle first le_rfl hle
   let φ : H.Carrier → K.backwardSurvivorDomain first last hle := fun p =>
     Function.invFun σ (J p)
-  have hσ : IsSmoothEmbedding (𝓡 3) ThreeModel ∞ σ :=
+  have hσ : IsSmoothEmbedding (𝓡 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ σ :=
     K.backwardSurvivorMap_isSmoothEmbedding first last hle first le_rfl hle
   refine ⟨φ, ?_, ?_⟩
   · intro p hp
-    have hJp : ContMDiffAt (𝓡 3) ThreeModel ∞ J p :=
+    have hJp : ContMDiffAt (𝓡 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J p :=
       hJ.contMDiffAt (V.isOpen.mem_nhds hp)
     have hev : ∀ᶠ x in 𝓝 p, J x ∈ Set.range σ := by
       filter_upwards [V.isOpen.mem_nhds hp] with x hx
@@ -53,10 +52,10 @@ private theorem exists_lift_on_open_of_smoothEmbedding (H : FiniteVolumeHyperbol
     obtain ⟨y, hy⟩ := hA p hp
     exact Function.invFun_eq (show J p ∈ Set.range σ from ⟨y, hy⟩)
 
-theorem exists_lift_on_open (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem exists_lift_on_open (H : FiniteVolumeHyperbolicModel.{u}) (K : EventData.ObservedHistory.{u})
     (first last : Fin (K.eventCount + 1)) (hle : first ≤ last)
     (J : H.Carrier → (K.stage first).Carrier) (V : TopologicalSpace.Opens H.Carrier)
-    (hJ : ContMDiffOn (𝓡 3) ThreeModel ∞ J V) (hnon : (V : Set H.Carrier).Nonempty)
+    (hJ : ContMDiffOn (𝓡 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J V) (hnon : (V : Set H.Carrier).Nonempty)
     (hA : ∀ p ∈ V, ∃ x : K.backwardSurvivorDomain first last hle,
       K.backwardSurvivorMap first last hle first le_rfl hle x = J p) :
     ∃ φ : H.Carrier → K.backwardSurvivorDomain first last hle,
@@ -76,15 +75,14 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-theorem weak_bootstrap (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem weak_bootstrap (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η t : ℝ} (hη : 0 ≤ η) (ht0 : 0 < t)
     (h2t : 2 * t ≤ K.horizon) (hj0t : j0 ≤ actS K t)
     (h0 : WeakAt K j0 J B (η / 2) t)
@@ -118,9 +116,9 @@ theorem weak_bootstrap (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {
     exact hev i (by linarith [hs.1, hsi]) (by linarith [hs.2, hsi]) hj0i hW
   · exact weak_closed_regular K j0 J B η ht0.le hs.1 hs0.2 hε hact hW
 
-theorem exists_lift_of_surv (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
+theorem exists_lift_of_surv (H : FiniteVolumeHyperbolicModel.{u}) (K : EventData.ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier)
-    (V : TopologicalSpace.Opens H.Carrier) (hJ : ContMDiffOn (𝓡 3) ThreeModel ∞ J V)
+    (V : TopologicalSpace.Opens H.Carrier) (hJ : ContMDiffOn (𝓡 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J V)
     (hnon : (V : Set H.Carrier).Nonempty) {s : ℝ} (hs : SurvAt K j0 J (V : Set H.Carrier) s) :
     ∃ h : j0 ≤ actS K s, ∃ φ : H.Carrier → K.backwardSurvivorDomain j0 (actS K s) h,
       ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ V ∧ ∀ p ∈ V,
@@ -132,12 +130,12 @@ theorem exists_lift_of_surv (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedH
     exact ⟨x, hxJ⟩)
   exact ⟨h, φ, hφ, fun p hp => ⟨hφJ p hp, φ p, rfl, hφJ p hp⟩⟩
 
-theorem defect_clause_of_weak (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem defect_clause_of_weak (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {η r : ℝ} (hW : WeakAt K j0 J B η r)
     (last : Fin (K.eventCount + 1)) (hle : j0 ≤ last) (hr1 : j0 ≤ actS K r)
     (hr2 : actS K r ≤ last) (φ : X → K.backwardSurvivorDomain j0 last hle) (p : X) (hp : p ∈ B)
     (hφ : K.backwardSurvivorMap j0 last hle j0 le_rfl hle (φ p) = J p)
-    (V : TangentSpace ThreeModel (K.backwardSurvivorMap j0 last hle (actS K r) hr1 hr2 (φ p))) :
+    (V : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.backwardSurvivorMap j0 last hle (actS K r) hr1 hr2 (φ p))) :
     |2 * r * ricciTensor (K.stageMetric (actS K r) r)
         (K.backwardSurvivorMap j0 last hle (actS K r) hr1 hr2 (φ p)) V V +
       (K.stageMetric (actS K r) r).inner
@@ -146,13 +144,13 @@ theorem defect_clause_of_weak (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount 
         (K.backwardSurvivorMap j0 last hle (actS K r) hr1 hr2 (φ p)) V V :=
   hW.2 hr1 p hp _ (tracked_restrict K hle hr1 hr2 J p (φ p) hφ) V
 
-theorem actS_eq_activeStage (K : ObservedHistory.{u}) (r : Icc (0 : ℝ) K.horizon) :
+theorem actS_eq_activeStage (K : EventData.ObservedHistory.{u}) (r : Icc (0 : ℝ) K.horizon) :
     actS K r = K.activeStage r := by
   unfold actS
   congr 1
   exact Subtype.ext (clampT_val K r.2)
 
-theorem window_stages (K : ObservedHistory.{u}) {t : ℝ} (ht0 : 0 < t) (h2t : 2 * t < K.horizon) :
+theorem window_stages (K : EventData.ObservedHistory.{u}) {t : ℝ} (ht0 : 0 < t) (h2t : 2 * t < K.horizon) :
     ∃ a b : ℝ, a ≤ t ∧ 2 * t < b ∧ b ≤ K.horizon ∧ ∀ r ∈ Icc (0 : ℝ) K.horizon, r ∈ Ico a b →
       actS K t ≤ actS K r ∧ actS K r ≤ actS K (2 * t) := by
   have ht : t ∈ Icc (0 : ℝ) K.horizon := ⟨ht0.le, by linarith⟩
@@ -164,7 +162,7 @@ theorem window_stages (K : ObservedHistory.{u}) {t : ℝ} (ht0 : 0 < t) (h2t : 2
   · exact actS_mono K hr h2 h
   · exact (hact r ⟨h.le, hrab.2.le⟩).le
 
-theorem survAt_start (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
+theorem survAt_start (K : EventData.ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {X : Type v}
     (J : X → (K.stage j0).Carrier) (B : Set X) {t : ℝ} (h : actS K t = j0) :
     SurvAt K j0 J B t :=
   survAt_of_stage K j0 J B h le_rfl (fun x _ =>

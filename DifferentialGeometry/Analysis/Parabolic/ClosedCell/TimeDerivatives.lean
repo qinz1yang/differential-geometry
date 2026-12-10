@@ -43,13 +43,11 @@ open scoped ContDiff ENNReal Manifold Matrix Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
 
-local instance TimeDerivatives.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
+local instance ClosedCell.TimeDerivatives.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
@@ -65,7 +63,7 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-attribute [local instance] DifferentialGeometry.Analysis.Laplacian.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
+attribute [local instance] DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
 
 private theorem integral_mul_eq_zero_of_ae_zero {β : Type*} [MeasurableSpace β]
     (μ : Measure β) (f g : β → ℝ) (hf : f =ᵐ[μ] fun _ => (0 : ℝ)) :
@@ -88,8 +86,8 @@ private theorem eq_of_eq_sub_of_zero_forcing {x y z : ℝ}
   simpa only [hz, sub_zero] using h
 
 theorem exists_closedCell_time_weak_partial_trees
-    (k l : ℕ) (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g)
+    (k l : ℕ) (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)
@@ -128,10 +126,10 @@ theorem exists_closedCell_time_weak_partial_trees
           (∀ j n, n < k + 2 * (l + 1 - j.val) → ∀ β i,
             ∀ᵐ t ∂volume.restrict (Icc a' b'), DeGiorgi.HasWeakPartialDeriv i
               (fun x => X j (n + 1) (Fin.cons i β) (t, x)) (fun x => X j n β (t, x)) Ω₀) ∧
-          (let G := closedCellPullbackMetricFamily D g Φ c hr hsource
-           let ρ := fun q : ℝ × W => MetricExtension.densityOnEuclid (G.metric q.1) α q.2
+          (let G := DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource
+           let ρ := fun q : ℝ × W => Elliptic.densityOnEuclid (G.metric q.1) α q.2
            let A := fun i j (q : ℝ × W) =>
-             MetricExtension.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
+             Elliptic.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
            X 1 0 e =ᵐ[ν] fun q => (ρ q)⁻¹ *
              ((∑ i, ∑ j, (A i j q * X 0 2 (Fin.cons j (Fin.cons i e)) q +
                fderiv ℝ (fun x => A i j (q.1, x)) q.2 (EuclideanSpace.single j 1) *
@@ -166,12 +164,12 @@ theorem exists_closedCell_time_weak_partial_trees
     change Fh q = r ^ Module.finrank ℝ V * F (q.1, z + r • q.2) at hq
     rw [hz, mul_zero] at hq
     exact hq
-  let G := closedCellPullbackMetricFamily D g Φ c hr hsource
+  let G := DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource
   have hweakZero (φ : ℝ × W → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ωh) :
-      (∫ q, MetricExtension.densityOnEuclid (G.metric q.1) α q.2 * Uh q *
+      (∫ q, Elliptic.densityOnEuclid (G.metric q.1) α q.2 * Uh q *
         fderiv ℝ φ q (1, 0) ∂νh) =
-        ∑ j, ∫ q, (∑ i, MetricExtension.weightedInvGramOnEuclid
+        ∑ j, ∫ q, (∑ i, Elliptic.weightedInvGramOnEuclid
           (G.metric q.1) α i j q.2 * Kh i q) *
             fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂νh := by
     exact eq_of_eq_sub_of_zero_forcing (hweakH φ hφ hφc hφs)
@@ -179,7 +177,7 @@ theorem exists_closedCell_time_weak_partial_trees
   have hΩh : IsOpen Ωh := hΩ.preimage (by fun_prop)
   obtain ⟨X, hXzero, hXone, hXweak, hXformula, hXtime⟩ :=
     Dirichlet.exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equation
-      k l (metricFamilySmoothOn_closedCellPullbackMetricFamily D g Φ c hr hsource hg)
+      k l (DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_closedCellPullbackMetricFamily D g Φ c hr hsource hg)
       hab hreg α hΩh hΩhc hΩhs Uh Kh hspatialH hweakZero haa hbb hΩ₀ hΩ₀Ω
   have hν : ν ≤ νh := Measure.prod_mono
     (Measure.restrict_mono (Icc_subset_Icc haa.le hbb.le) le_rfl)

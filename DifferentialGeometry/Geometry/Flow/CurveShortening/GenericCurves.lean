@@ -14,11 +14,10 @@ noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -58,20 +57,20 @@ theorem loopFamilyEmbeddedOffFinset_iff_injective [T2Space M]
 theorem loopFamily_spacetimeMap_injOn_of_embeddedOffFinset (γ : ℝ → ContinuousFreeLoop M)
     {J : Set ℝ} (hemb : LoopFamilyEmbeddedOffFinset γ J) :
     ∃ exceptional : Finset ℝ,
-      Set.InjOn (fun p : ℝ × Surgery.Topology.Circle => (p.1, γ p.1 p.2))
+      Set.InjOn (fun p : ℝ × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle => (p.1, γ p.1 p.2))
         ((J \ ↑exceptional) ×ˢ univ) :=
   let ⟨exceptional, hexc⟩ := hemb
-  ⟨exceptional, continuousFreeLoop_spacetimeMap_injOn γ (J := J \ ↑exceptional)
+  ⟨exceptional, DifferentialGeometry.Topology.Homotopy.continuousFreeLoop_spacetimeMap_injOn γ (J := J \ ↑exceptional)
     (fun t ht => hexc t ht.1 ht.2)⟩
 
 variable [hBoundary : I.Boundaryless] [hT2 : T2Space M]
     [hCompact : CompactSpace M] [hNonempty : Nonempty M]
 variable [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
@@ -80,9 +79,9 @@ noncomputable section
 open Set Filter Metric Manifold
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -90,7 +89,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_generic_loopFamily_approximation_of_smoothOn_univ
     (hdim : Module.finrank ℝ E = 3) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (γ : ℝ → ContinuousFreeLoop M) {a b : ℝ} (hab : a < b)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) univ)
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
@@ -101,10 +100,10 @@ theorem exists_generic_loopFamily_approximation_of_smoothOn_univ
       (∃ exceptional : Finset ℝ, ∀ t ∈ Icc a b, t ∉ exceptional → Topology.IsEmbedding (Γ t)) ∧
       ∀ m : ℕ, m ≤ n → ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ Icc a b,
         ‖iteratedFDerivWithin ℝ m
-            (fun q : ℝ × ℝ => e.map (Γ q.2 (q.1 : Surgery.Topology.Circle)))
+            (fun q : ℝ × ℝ => e.map (Γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
             (univ ×ˢ Icc a b) p -
           iteratedFDerivWithin ℝ m
-            (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : Surgery.Topology.Circle)))
+            (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
             (univ ×ˢ Icc a b) p‖ < ε := by
   obtain ⟨β, hβ, hβi, hβemb, hβjets⟩ :=
     DifferentialGeometry.Topology.exists_generic_loop_family_approximation_of_contMDiff
@@ -116,8 +115,8 @@ theorem exists_generic_loopFamily_approximation_of_smoothOn_univ
 
 theorem exists_generic_loopFamily_approximation
     (hdim : Module.finrank ℝ E = 3) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (R : Width.SmoothTubularRetraction e)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (R : DifferentialGeometry.Topology.LoopSpace.SmoothTubularRetraction e)
     (γ : ℝ → ContinuousFreeLoop M) {a b : ℝ} (hab : a < b)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
@@ -128,10 +127,10 @@ theorem exists_generic_loopFamily_approximation
       (∃ exceptional : Finset ℝ, ∀ t ∈ Icc a b, t ∉ exceptional → Topology.IsEmbedding (Γ t)) ∧
       ∀ m : ℕ, m ≤ n → ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ Icc a b,
         ‖iteratedFDerivWithin ℝ m
-            (fun q : ℝ × ℝ => e.map (Γ q.2 (q.1 : Surgery.Topology.Circle)))
+            (fun q : ℝ × ℝ => e.map (Γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
             (univ ×ˢ Icc a b) p -
           iteratedFDerivWithin ℝ m
-            (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : Surgery.Topology.Circle)))
+            (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
             (univ ×ˢ Icc a b) p‖ < ε := by
   obtain ⟨γext, lo, hi', hlo, hhi, hext, hiext, heq⟩ :=
     exists_smooth_immersed_loopFamily_extension hab.le e R γ hγ hi
@@ -141,18 +140,18 @@ theorem exists_generic_loopFamily_approximation
     exists_generic_loopFamily_approximation_of_smoothOn_univ hdim e γext hab hext hiexact n hε
   refine ⟨Γ, hΓ, hΓi, hΓemb, ?_⟩
   have hagree : EqOn
-      (fun q : ℝ × ℝ => e.map (γext q.2 (q.1 : Surgery.Topology.Circle)))
-      (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : Surgery.Topology.Circle))) (univ ×ˢ Icc a b) := by
+      (fun q : ℝ × ℝ => e.map (γext q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
+      (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) (univ ×ˢ Icc a b) := by
     intro q hq
-    change e.map (γext q.2 (q.1 : Surgery.Topology.Circle)) =
-      e.map (γ q.2 (q.1 : Surgery.Topology.Circle))
+    change e.map (γext q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
+      e.map (γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     rw [heq q.2 hq.2]
   intro m hm p hp
   have h := hΓjets m hm p hp
   rw [iteratedFDerivWithin_congr hagree ⟨mem_univ _, hp.2⟩ m] at h
   exact h
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end
 
@@ -160,11 +159,10 @@ noncomputable section
 
 open Set Filter Manifold
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -173,9 +171,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_generic_loopFamily_approximation_sequence
     (hdim : Module.finrank ℝ E = 3) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    {D : RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g) {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {D : Analysis.TimeInterval.RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (γ : ℝ → ContinuousFreeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b)) :
@@ -187,10 +185,10 @@ theorem exists_generic_loopFamily_approximation_sequence
       (∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ m : ℕ, m ≤ 2 →
         ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ Icc a b,
           ‖iteratedFDerivWithin ℝ m
-              (fun q : ℝ × ℝ => e.map (approximants j q.2 (q.1 : Surgery.Topology.Circle)))
+              (fun q : ℝ × ℝ => e.map (approximants j q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
               (univ ×ˢ Icc a b) p -
             iteratedFDerivWithin ℝ m
-              (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : Surgery.Topology.Circle)))
+              (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
               (univ ×ˢ Icc a b) p‖ < ε) ∧
       (∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
         |(curveOfLoopFamily (approximants j)).areaError g (Icc a b) t -
@@ -198,13 +196,13 @@ theorem exists_generic_loopFamily_approximation_sequence
       ((∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
         (∀ j t, t ∈ Icc a b → IsContractibleLoop (approximants j t)) ∧
         ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-          |loopFamilyLeastArea g (approximants j) t - loopFamilyLeastArea g γ t| < ε) := by
+          |AreaEvolution.Basic.loopFamilyLeastArea g (approximants j) t - AreaEvolution.Basic.loopFamilyLeastArea g γ t| < ε) := by
   let _ : Nonempty M := ⟨γ a 0⟩
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   obtain ⟨r, U, hU, heU, hr, hleft⟩ :=
     DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction
       e.smooth e.isClosedEmbedding.isEmbedding e.injective_mfderiv
-  let R : Width.SmoothTubularRetraction e := ⟨U, hU, heU, r, hr, hleft⟩
+  let R : DifferentialGeometry.Topology.LoopSpace.SmoothTubularRetraction e := ⟨U, hU, heU, r, hr, hleft⟩
   obtain ⟨δ, hδ, hctr⟩ :=
     Topology.exists_pos_forall_loopFamily_isContractibleLoop_of_iteratedFDerivWithin_zero
       (g a) e.map e.isClosedEmbedding.isEmbedding
@@ -217,10 +215,10 @@ theorem exists_generic_loopFamily_approximation_sequence
   have hconv : ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ m : ℕ, m ≤ 2 →
       ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ Icc a b,
         ‖iteratedFDerivWithin ℝ m
-            (fun q : ℝ × ℝ => e.map (app j q.2 (q.1 : Surgery.Topology.Circle)))
+            (fun q : ℝ × ℝ => e.map (app j q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
             (univ ×ˢ Icc a b) p -
           iteratedFDerivWithin ℝ m
-            (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : Surgery.Topology.Circle)))
+            (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
             (univ ×ˢ Icc a b) p‖ < ε := by
     intro ε hε
     have hsmall : ∀ᶠ j : ℕ in atTop, 1 / ((j : ℝ) + 1) < ε :=
@@ -261,6 +259,6 @@ theorem exists_generic_loopFamily_approximation_sequence
         obtain ⟨j₀, hj₀⟩ := hconv ε hε
         exact ⟨j₀, fun j hj m hm p hp => hj₀ j hj m (hm.trans (by norm_num)) p hp⟩)
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening
 
 end

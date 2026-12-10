@@ -21,12 +21,12 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
+
+
 
 open DifferentialGeometry.Geometry.Operator
-open Exponential Variation VolumeComparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
 
 private theorem hasMFDerivAt_of_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -104,8 +104,8 @@ variable [RiemannianBundle (fun y : M ↦ TangentSpace I y)]
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
     [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem edist_toReal_tri
     [IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y)]
     (x y z : M) :
@@ -113,9 +113,9 @@ private theorem edist_toReal_tri
       (riemannianEDist I x y).toReal +
         (riemannianEDist I y z).toReal := by
   have hxy : riemannianEDist I x y ≠ (⊤ : ENNReal) :=
-    riemannianEDist_ne_top (I := I) x y
+    Exponential.riemannianEDist_ne_top (I := I) x y
   have hyz : riemannianEDist I y z ≠ (⊤ : ENNReal) :=
-    riemannianEDist_ne_top (I := I) y z
+    Exponential.riemannianEDist_ne_top (I := I) y z
   have htri : riemannianEDist I x z ≤
       riemannianEDist I x y + riemannianEDist I y z :=
     riemannianEDist_triangle
@@ -123,13 +123,13 @@ private theorem edist_toReal_tri
     (ENNReal.add_ne_top.mpr ⟨hxy, hyz⟩) htri
   rwa [ENNReal.toReal_add hxy hyz] at hreal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem dist_grad_radial
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {p : M} {v : TangentSpace I p}
     (hv : v ∈ SegmentInt (I := I) g (show ∀ (y : M) (w : TangentSpace I y), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) p)
     (hv0 : v ≠ 0) :
@@ -139,7 +139,7 @@ theorem dist_grad_radial
       gradientFun (I := I) g
           (fun y : M ↦ (riemannianEDist I p y).toReal) q =
         (Real.sqrt (g.inner p v v))⁻¹ •
-          (intrinsicVelocityLift (I := I) g hEnorm p v 1).snd := by
+          (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p v 1).snd := by
   classical
   let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let q : M := expMapIntrinsic (I := I) g hEnorm p v
@@ -147,7 +147,7 @@ theorem dist_grad_radial
   change MDifferentiableAt I 𝓘(Real, Real) ρ q ∧
     gradientFun (I := I) g ρ q =
       (Real.sqrt (g.inner p v v))⁻¹ •
-        (intrinsicVelocityLift (I := I) g hEnorm p v 1).snd
+        (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p v 1).snd
   have hv_pos : 0 < g.inner p v v := g.pos p v hv0
   have hv_dom : v ∈ SegmentDom (I := I) g hEnorm p :=
     segmentInt_subset (I := I) g
@@ -155,22 +155,22 @@ theorem dist_grad_radial
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) p hv
   have hρq : Real.sqrt (g.inner p v v) = ρ q := by
     simpa only [ρ, q, mem_segmentDom] using hv_dom
-  have hno_p : ¬ IsConjVec (I := I) g hEnorm p (v : E) :=
+  have hno_p : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p (v : E) :=
     segmentInt_no_conj (I := I) g
       (show ∀ (y : M) (w : TangentSpace I y),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) hv
-  obtain ⟨Bp, hvBp⟩ := branch_of_not_conj (I := I) g hEnorm hno_p
-  let U : M → Real := branchRadius (I := I) g Bp
+  obtain ⟨Bp, hvBp⟩ := Exponential.Inverse.branch_of_not_conj (I := I) g hEnorm hno_p
+  let U : M → Real := Exponential.Inverse.branchRadius (I := I) g Bp
   have hqBp : q ∈ Bp.dom := by
     rw [show q = Bp.hom (v : E) from
       Bp.hom_eq hvBp]
     exact Bp.hom.map_source hvBp
   have hUdiff : MDifferentiableAt I 𝓘(Real, Real) U q := by
-    exact branchRadius_diff (I := I) Bp hvBp hv_pos
+    exact Exponential.Inverse.branchRadius_diff (I := I) Bp hvBp hv_pos
   have hUq : U q = ρ q := by
     calc
       U q = Real.sqrt (g.inner p v v) := by
-        exact branchRadius_exp (I := I) Bp hvBp
+        exact Exponential.Inverse.branchRadius_exp (I := I) Bp hvBp
       _ = ρ q := hρq
   obtain ⟨c, hc, hcv⟩ := hv
   have hc0 : 0 < c := one_pos.trans hc
@@ -185,9 +185,9 @@ theorem dist_grad_radial
     simpa only [a, x, mem_segmentDom] using hcv
   have hs₀ : s₀ ∈ Ioo (0 : Real) 1 := by
     exact ⟨inv_pos.mpr hc0, (inv_lt_one₀ hc0).2 hc⟩
-  let z := intrinsicVelocityLift (I := I) g hEnorm p a s₀
+  let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p a s₀
   let uTail : TangentSpace I z.proj := (1 - s₀) • z.snd
-  let z₁ := intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1
+  let z₁ := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1
   let w : TangentSpace I z₁.proj := -z₁.snd
   have hzq : z.proj = q := by
     change intrinsicGeodesic (I := I) g hEnorm p a s₀ = q
@@ -201,7 +201,7 @@ theorem dist_grad_radial
         dsimp only [s₀, a]
         rw [smul_smul, inv_mul_cancel₀ hc0.ne', one_smul]
   have hz₁x : z₁.proj = x := by
-    have htail := congrFun (Variation.tailCurve_eq (I := I) g hEnorm p a s₀) 1
+    have htail := congrFun (Variation.NoConjugatePoints.tailCurve_eq (I := I) g hEnorm p a s₀) 1
     change intrinsicGeodesic (I := I) g hEnorm z.proj uTail 1 = x
     calc
       intrinsicGeodesic (I := I) g hEnorm z.proj uTail 1 =
@@ -212,15 +212,15 @@ theorem dist_grad_radial
         rw [mul_one, sub_add_cancel]
       _ = x := by rfl
   have htail_no :
-      ¬ IsConjVec (I := I) g hEnorm z.proj (uTail : E) := by
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm z.proj (uTail : E) := by
     have hrx : 0 < (riemannianEDist I p x).toReal := by
       rw [← hlenx]
       exact Real.sqrt_pos.2 ha_pos
     exact tail_not_conj_of_min (I := I) g hEnorm a (x := x) rfl hlenx hrx hs₀
-  have hw_no : ¬ IsConjVec (I := I) g hEnorm z₁.proj (w : E) := by
-    exact (not_congr (conjVec_reverse (I := I) g hEnorm z.proj uTail)).mp htail_no
+  have hw_no : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm z₁.proj (w : E) := by
+    exact (not_congr (ConjugatePoint.conjVec_reverse (I := I) g hEnorm z.proj uTail)).mp htail_no
   have hspeed_z : g.inner z.proj z.snd z.snd = g.inner p a a := by
-    exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p a s₀
+    exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p a s₀
   have hzvel0 : z.snd ≠ 0 := by
     intro hz0
     have : 0 < g.inner z.proj z.snd z.snd := hspeed_z.symm ▸ ha_pos
@@ -231,7 +231,7 @@ theorem dist_grad_radial
   have hspeed_tail :
       g.inner z₁.proj z₁.snd z₁.snd =
         g.inner z.proj uTail uTail := by
-    exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm z.proj uTail 1
+    exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm z.proj uTail 1
   have hz₁vel0 : z₁.snd ≠ 0 := by
     intro hz0
     have hpos : 0 < g.inner z.proj uTail uTail :=
@@ -242,19 +242,19 @@ theorem dist_grad_radial
   have hw_pos : 0 < g.inner z₁.proj w w := g.pos z₁.proj w hw0
   have hexpw : expMapIntrinsic (I := I) g hEnorm z₁.proj w = q := by
     have hrev := congrFun
-      (intrinsicGeo_reverse
+      (ConjugatePoint.intrinsicGeo_reverse
         (I := I) g hEnorm z.proj uTail) 1
     change intrinsicGeodesic (I := I) g hEnorm z₁.proj w 1 = q
     simpa only [z₁, w, sub_self,
       intrinsicGeodesic_zero, hzq] using hrev
-  obtain ⟨Bm, hwBm⟩ := branch_of_not_conj (I := I) g hEnorm hw_no
-  let V : M → Real := branchRadius (I := I) g Bm
+  obtain ⟨Bm, hwBm⟩ := Exponential.Inverse.branch_of_not_conj (I := I) g hEnorm hw_no
+  let V : M → Real := Exponential.Inverse.branchRadius (I := I) g Bm
   have hqBm : q ∈ Bm.dom := by
     rw [← hexpw, show expMapIntrinsic (I := I) g hEnorm z₁.proj w =
         Bm.hom (w : E) from Bm.hom_eq hwBm]
     exact Bm.hom.map_source hwBm
   have hVdiff : MDifferentiableAt I 𝓘(Real, Real) V q := by
-    exact hexpw ▸ branchRadius_diff (I := I) Bm hwBm hw_pos
+    exact hexpw ▸ Exponential.Inverse.branchRadius_diff (I := I) Bm hwBm hw_pos
   let r : Real := Real.sqrt (g.inner p a a)
   have hr0 : 0 ≤ r := Real.sqrt_nonneg _
   have hs₀0 : 0 ≤ s₀ := hs₀.1.le
@@ -270,19 +270,19 @@ theorem dist_grad_radial
           map_neg, neg_neg]
       _ = Real.sqrt (g.inner z.proj uTail uTail) := by rw [hspeed_tail]
       _ = (1 - s₀) * Real.sqrt (g.inner z.proj z.snd z.snd) := by
-        exact sqrt_gInner_smul_self (I := I) g z.proj
+        exact Exponential.sqrt_gInner_smul_self (I := I) g z.proj
           (sub_nonneg.mpr hs₀1) z.snd
       _ = (1 - s₀) * r := by rw [hzsqrt]
   have hVq : V q = (1 - s₀) * r := by
     calc
       V q = V (expMapIntrinsic (I := I) g hEnorm z₁.proj w) := by rw [hexpw]
       _ = Real.sqrt (g.inner z₁.proj w w) := by
-        exact branchRadius_exp (I := I) Bm hwBm
+        exact Exponential.Inverse.branchRadius_exp (I := I) Bm hwBm
       _ = (1 - s₀) * r := hwlen
   have hρq_scale : ρ q = s₀ * r := by
     have hfin : riemannianEDist I p x ≠ (⊤ : ENNReal) :=
-      riemannianEDist_ne_top (I := I) p x
-    have hseg := Variation.minSegment_edist (I := I) g hEnorm a (x := x) (r := r)
+      Exponential.riemannianEDist_ne_top (I := I) p x
+    have hseg := Variation.NoConjugatePoints.minSegment_edist (I := I) g hEnorm a (x := x) (r := r)
       rfl rfl hlenx hfin ⟨hs₀0, hs₀1⟩
     change riemannianEDist I p z.proj = ENNReal.ofReal (s₀ * r) at hseg
     rw [hzq] at hseg
@@ -369,11 +369,11 @@ theorem dist_grad_radial
       mvfderiv_real_eq_mfderiv, hρhas.mfderiv, hUhas.mfderiv]
     rfl
   rw [hgrad_eq]
-  exact grad_branchRadius (I := I) Bp hvBp hv_pos
+  exact Exponential.Inverse.grad_branchRadius (I := I) Bp hvBp hv_pos
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.Distance
 
 end
 end
@@ -385,16 +385,16 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Distance
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open Geometry.Riemannian
-open Geometry.Riemannian.Exponential
-open Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -418,7 +418,7 @@ theorem dist_action_radial
       (Real.sqrt (g.inner p v v))⁻¹ *
         NormedSpace.fromTangentSpace (φ q)
           (mfderiv I 𝓘(Real, Real) φ q
-            (intrinsicVelocityLift (I := I) g hEnorm p v 1).snd) := by
+            (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p v 1).snd) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let q := expMapIntrinsic (I := I) g hEnorm p v
   let ρ : M → Real := fun y => (riemannianEDist I p y).toReal
@@ -429,13 +429,13 @@ theorem dist_action_radial
   rw [← inner_gradFun_right (I := I) g ρ q]
   have hrad' : gradientFun (I := I) g ρ q =
       (Real.sqrt (g.inner p v v))⁻¹ •
-        (intrinsicVelocityLift (I := I) g hEnorm p v 1).snd := by
+        (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p v 1).snd := by
     simpa only [ρ, q] using hrad.2
   rw [DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun (I := I) g ρ q] at hrad'
   rw [hrad']
   let a := (Real.sqrt (g.inner p v v))⁻¹
   let V : TangentSpace I q :=
-    (intrinsicVelocityLift (I := I) g hEnorm p v 1).snd
+    (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p v 1).snd
   let X : TangentSpace I q :=
     (gradG (I := I) g φ :
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) q
@@ -526,7 +526,7 @@ theorem dist_action_scaled
         (intrinsicGeodesic_smul (I := I) g hEnorm p u (r * s))
   have hnorm : Real.sqrt (g.inner p (r • u) (r • u)) =
       r * Real.sqrt (g.inner p u u) :=
-    sqrt_gInner_smul_self (I := I) g p hr.le u
+    Exponential.sqrt_gInner_smul_self (I := I) g p hr.le u
   have hspeed : 0 < Real.sqrt (g.inner p u u) := Real.sqrt_pos.mpr hu
   calc
     tangentSectionAction (I := I) (gradG (I := I) g φ) ρ (γ r) =
@@ -537,7 +537,7 @@ theorem dist_action_scaled
           (φ (expMapIntrinsic (I := I) g hEnorm p (r • u)))
           (mfderiv I 𝓘(Real, Real) φ
             (expMapIntrinsic (I := I) g hEnorm p (r • u))
-            (intrinsicVelocityLift (I := I) g hEnorm p (r • u) 1).snd) := hrad
+            (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm p (r • u) 1).snd) := hrad
     _ = (Real.sqrt (g.inner p (r • u) (r • u)))⁻¹ *
         deriv (fun s ↦ φ (γr s)) 1 := by
       rw [hDr.deriv]
@@ -567,4 +567,4 @@ theorem dist_action_param
   simpa only [hu, Real.sqrt_one, inv_one, one_mul] using
     dist_action_scaled (I := I) g hEnorm φ u huPos hr hv
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Distance

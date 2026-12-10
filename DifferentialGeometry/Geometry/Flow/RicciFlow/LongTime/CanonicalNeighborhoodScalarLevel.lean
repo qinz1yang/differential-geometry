@@ -38,15 +38,16 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
 
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -55,12 +56,12 @@ universe u
 section Static
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem scalar_neg_of_defect (g : SmoothRiemannianMetric ThreeModel M) (p : M)
+theorem scalar_neg_of_defect (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (p : M)
     (hdef : sSup (defectSet g p) < 1) : metricScalarAt g p < 0 := by
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel p) = 3 := finrank_euclideanSpace_fin
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p) = 3 := finrank_euclideanSpace_fin
   obtain ⟨basis, -, -, -, horth, -⟩ := exists_orthonormal_curvature_eigenframe g p hdim
   have hON : ∀ i j, g.inner p (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
@@ -77,19 +78,19 @@ theorem scalar_neg_of_defect (g : SmoothRiemannianMetric ThreeModel M) (p : M)
 
 end Static
 
-theorem physSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem physSeed {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (s : RegularSlice F.observation) (p : s.stage.Carrier)
     {a v : ℝ} (ha : 0 < a) (h : HasNormalizedSeed s p a v) :
     (∀ q ∈ riemannianBallOf s.metric p (a * Real.sqrt s.time),
         SectionalBoundedBelowAt s.metric q (-((a * Real.sqrt s.time) ^ 2)⁻¹)) ∧
       ENNReal.ofReal (v * (a * Real.sqrt s.time) ^ 3) ≤
-        ballVolume s.metric p (a * Real.sqrt s.time) := by
+        DifferentialGeometry.Geometry.Measure.ballVolume s.metric p (a * Real.sqrt s.time) := by
   have ht := s.positive
   have hst : 0 < Real.sqrt s.time := Real.sqrt_pos.mpr ht
   have hc : 0 < s.time⁻¹ := inv_pos.mpr ht
   have hs : Real.sqrt s.time⁻¹ * (a * Real.sqrt s.time) = a := by
     rw [Real.sqrt_inv]; field_simp
-  have hb := riemannianBallOf_scaleMetric (I := ThreeModel) s.time⁻¹ hc s.metric p
+  have hb := riemannianBallOf_scaleMetric (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) s.time⁻¹ hc s.metric p
     (a * Real.sqrt s.time)
   rw [hs] at hb
   refine ⟨fun q hq => ?_, ?_⟩
@@ -102,9 +103,9 @@ theorem physSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
   · have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
     have h2 := h.2
     rw [← hs] at h2
-    exact (le_ballVolume_scaleMetric_iff hdim s.time⁻¹ hc).mp h2
+    exact (DifferentialGeometry.Geometry.Metric.Scaling.le_ballVolume_scaleMetric_iff hdim s.time⁻¹ hc).mp h2
 
-theorem hasSmall_of_traced {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
+theorem hasSmall_of_traced {H : EventData.ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {ρ τ K r : ℝ} (h : H.isTracedRegion t p ρ τ K)
     (hr : 0 < r) (hrρ : r ≤ ρ) (hrτ : r ^ 2 ≤ τ) (hK0 : 0 ≤ K)
     (hK : K ≤ ((Real.sqrt 3 * r) ^ 2)⁻¹) :
@@ -116,7 +117,7 @@ theorem hasSmall_of_traced {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizo
   obtain ⟨A, hA⟩ := htr x hx
   exact ⟨A, (A.isRmControlled_iff_isRmBoundedBy hr3).2 hA⟩
 
-theorem ball_norm_eq {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem ball_norm_eq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (s : RegularSlice F.observation) (p : s.stage.Carrier)
     (b : ℝ) :
     riemannianBallOf s.normalizedMetric p b =
@@ -126,18 +127,18 @@ theorem ball_norm_eq {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hc : 0 < s.time⁻¹ := inv_pos.mpr ht
   have hs : Real.sqrt s.time⁻¹ * (b * Real.sqrt s.time) = b := by
     rw [Real.sqrt_inv]; field_simp
-  have hb := riemannianBallOf_scaleMetric (I := ThreeModel) s.time⁻¹ hc s.metric p
+  have hb := riemannianBallOf_scaleMetric (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) s.time⁻¹ hc s.metric p
     (b * Real.sqrt s.time)
   rw [hs] at hb
   exact hb
 
-theorem normSeed_of_phys {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normSeed_of_phys {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (s : RegularSlice F.observation) (p : s.stage.Carrier)
     {b w : ℝ}
     (hsec : ∀ q ∈ riemannianBallOf s.metric p (b * Real.sqrt s.time),
         SectionalBoundedBelowAt s.metric q (-((b * Real.sqrt s.time) ^ 2)⁻¹))
     (hvol : ENNReal.ofReal (w * (b * Real.sqrt s.time) ^ 3) ≤
-        ballVolume s.metric p (b * Real.sqrt s.time)) :
+        DifferentialGeometry.Geometry.Measure.ballVolume s.metric p (b * Real.sqrt s.time)) :
     HasNormalizedSeed s p b w := by
   have ht := s.positive
   have hc : 0 < s.time⁻¹ := inv_pos.mpr ht
@@ -155,15 +156,15 @@ theorem normSeed_of_phys {P : OrientedThreeStage.{u}} {g : P.Metric}
     rwa [hK]
   · have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
     rw [show s.normalizedMetric = scaleMetric s.time⁻¹ hc s.metric from rfl]
-    have := (le_ballVolume_scaleMetric_iff hdim s.time⁻¹ hc (g := s.metric) (p := p) (w := w)
+    have := (DifferentialGeometry.Geometry.Metric.Scaling.le_ballVolume_scaleMetric_iff hdim s.time⁻¹ hc (g := s.metric) (p := p) (w := w)
       (t := b * Real.sqrt s.time)).mpr hvol
     rwa [hs] at this
 
-theorem seed_of_witness {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seed_of_witness {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} (s : RegularSlice F.observation)
-    (z : s.stage.Carrier) (W : Geometry.Neck.SpatialCanonicalWitness s.metric ε C1 C2 z) {κ b : ℝ}
+    (z : s.stage.Carrier) (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric ε C1 C2 z) {κ b : ℝ}
     (hκ : ∀ r : ℝ, 0 < r → r ^ 4 * normSq0S s.metric z 4 (metricRm04At s.metric z) ≤ 1 →
-      ENNReal.ofReal (κ * r ^ 3) ≤ ballVolume s.metric z r)
+      ENNReal.ofReal (κ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.metric z r)
     (hb : 0 < b) (hbQ : b ^ 2 * C2 * (s.time * metricScalarAt s.metric z) ≤ 1) :
     HasNormalizedSeed s z b κ := by
   have ht := s.positive

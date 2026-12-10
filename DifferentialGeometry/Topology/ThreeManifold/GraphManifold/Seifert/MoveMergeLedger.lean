@@ -14,7 +14,7 @@ open Set Function DifferentialGeometry DifferentialGeometry.Topology Differentia
 open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 namespace MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -24,7 +24,7 @@ theorem exists_selectedProductLedger (j : Fin σ.toTorus.pairing.count) (b : Boo
     (hhost : 2 ≤ σ.kind (σ.hostPiece j b)) {k : ℕ} (hk : k ∈ ({1, 2, 3} : Finset ℕ))
     (hkind : σ.kind (σ.hostPiece j b) = k + 1) (B : PlanarBase.{u} k)
     (theta : (B.surface.Carrier × Circle)
-      ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
+      ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
         (σ.selectedCarrier j).Carrier) :
     ∃ (σ' : MixedStage Q) (e : σ.ProtSeam ≃ σ'.ProtSeam) (f : σ.Frozen ≃ σ'.Frozen),
       σ'.innerCount + 1 = σ.innerCount ∧
@@ -109,4 +109,4 @@ theorem mx_moves : MixedMergeAbsorbExpansion.{u} := by
   · exact σ.exists_mergeLedger j b hm
   · exact σ.exists_absorbLedger j b ha
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

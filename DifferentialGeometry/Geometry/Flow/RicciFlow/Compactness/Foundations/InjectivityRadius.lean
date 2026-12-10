@@ -9,8 +9,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -21,7 +21,7 @@ variable [I.Boundaryless]
 
 abbrev FlowScaleInjectivityBound
     (X : PointedFlowSeq.{u, uE, uH} (I := I)) :=
-  BaseInjBound (I := I) (X.atZero (I := I))
+  Compactness.CheegerGromov.Pointed.Bounds.BaseInjBound (I := I) (X.atZero (I := I))
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations

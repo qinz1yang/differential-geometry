@@ -10,11 +10,11 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 namespace ElementaryPresentation
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
-  (hk3 : E.kind (E.hostPiece j b) = 3) (q : ℤ) (hq : E.mergeSlope j b = Merge.sectionSlope q)
+  (hk3 : E.kind (E.hostPiece j b) = 3) (q : ℤ) (hq : E.mergeSlope j b = Seifert.sectionSlope q)
 
 def normalWholeGroup :
     SelectedStarGroup (E.toTorus.flipSeams (fun k => by clear k; exact !b))
@@ -44,7 +44,7 @@ def normalWholeGroup :
     have hm : (E.toTorus.flipSeams (fun k => by clear k; exact !b)).pairing.matching j =
         E.crossMap j b := by cases b <;> rfl
     rw [hm]
-    change torusUnit (E.crossMap j b) • meridianSlope = Merge.sectionSlope q
+    change torusUnit (E.crossMap j b) • meridianSlope = Seifert.sectionSlope q
     cases b
     · simpa only [ElementaryPresentation.crossMap, ElementaryPresentation.mergeSlope,
         torusUnit_symm] using hq
@@ -97,13 +97,13 @@ theorem exists_normalWholeProduct (hc : E.toTorus.components.count = 2)
     (B.linearized_matching torusMappingClassLinear_holds (normalFillingIndex q))
 
 end ElementaryPresentation
-namespace RelativeNormalization.MixedStage
+namespace MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
 theorem exists_selectedPantsMergeProduct (j : Fin σ.toTorus.pairing.count) (b : Bool)
     (h : σ.IsMergeSeam j b) (hk3 : σ.kind (σ.hostPiece j b) = 3) :
     ∃ B : PlanarBase.{u} 2, Nonempty
-      ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      ((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
         (σ.selectedCarrier j).model⟯ (σ.selectedCarrier j).Carrier) := by
   let E := σ.selectedElementary j h.1
   have hm := σ.selectedElementary_isMergeSeam j b h
@@ -125,5 +125,5 @@ theorem exists_selectedPantsMergeProduct (j : Fin σ.toTorus.pairing.count) (b :
   exact ⟨annulusPlanarBase, E.exists_normalWholeProduct (σ.selectedIndex j) b hm hkind q hq
     hc (Finset.card_singleton j)⟩
 
-end RelativeNormalization.MixedStage
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

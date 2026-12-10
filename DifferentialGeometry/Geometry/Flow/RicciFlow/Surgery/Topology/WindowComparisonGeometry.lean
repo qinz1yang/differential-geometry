@@ -20,6 +20,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowFlowPushforward
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+open DifferentialGeometry.Analysis.TimeInterval
+
 @[expose] public section
 
 section LinkedWindowTransportSource
@@ -40,13 +42,13 @@ universe u
 
 namespace MetricCutCapEvent.PresentedStaticCap
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-  {fixed : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ} {b : E.RetainedBoundaryIndex}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+  {fixed : StaticCap.StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ} {b : E.RetainedBoundaryIndex}
 
-theorem hasLinkedCanonicalWindow_of_family_heq
-    {P' Q' : OrientedThreeStage.{u}} {a' s' : ℝ} {E' : MetricCutCapEvent P' Q' a' s'}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
+    {P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a' s' : ℝ} {E' : EventData.MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
-    {fixed' : StaticCapScaffold} {D' ε' : ℝ} {m' : ℕ}
+    {fixed' : StaticCap.StaticCapScaffold} {D' ε' : ℝ} {m' : ℕ}
     (hf : fixed' = fixed) (hD : D' = D) (hm : m' = m) (hε : ε' = ε)
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (S' : ∀ b : E'.RetainedBoundaryIndex, E'.PresentedStaticCap fixed' D' m' ε' b)
@@ -64,11 +66,11 @@ theorem hasLinkedCanonicalWindow_of_family_heq
   cases eq_of_heq hS
   exact hlinked
 
-theorem hasLinkedCanonicalWindow_restrictCanonicalWindow
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_restrictCanonicalWindow
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
     (hl : S.hasLinkedCanonicalWindow)
     (hD' : 0 < D') (hD'D : D' ≤ D) (hm : m' ≤ m) (hε : ε ≤ ε')
-    (hcap : StandardCap.transitionEnd < D' + 1) :
+    (hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < D' + 1) :
     (S.restrictCanonicalWindow hS hD' hD'D hm hε).hasLinkedCanonicalWindow := by
   obtain ⟨x₀, δ, k, d, w, hscale, hmetric, hcover, hδS, hk⟩ := hl
   let w' := (w.weakenOrderAccuracy hm hε).restrictWindow hD' hD'D
@@ -77,7 +79,7 @@ theorem hasLinkedCanonicalWindow_restrictCanonicalWindow
       (hmetric x v z).trans (S.window_inner x v z).symm
   have heq' : w'.windowMetric =
       (S.restrictCanonicalWindow hS hD' hD'D hm hε).witness.windowMetric := by
-    rw [restrictCanonicalWindow_windowMetric]
+    rw [EventData.MetricCutCapEvent.PresentedStaticCap.restrictCanonicalWindow_windowMetric]
     dsimp only [w']
     rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric,
       StandardCap.CanonicalStaticInsertionWitness.weakenOrderAccuracy_windowMetric, heq]
@@ -87,7 +89,7 @@ theorem hasLinkedCanonicalWindow_restrictCanonicalWindow
     exact (S.restrictCanonicalWindow hS hD' hD'D hm hε).window_inner x v z
   · intro z
     obtain ⟨x, hx, hpoint⟩ := hcover z
-    let y : standardCapWindow D' := ⟨x.val, hx.trans_lt hcap⟩
+    let y : StaticCap.standardCapWindow D' := ⟨x.val, hx.trans_lt hcap⟩
     refine ⟨y, hx, ?_⟩
     change S.window
       ⟨x.val, (hx.trans_lt hcap).trans_le (add_le_add hD'D (le_refl 1))⟩ =
@@ -98,28 +100,28 @@ end MetricCutCapEvent.PresentedStaticCap
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
   {D ε : ℝ} {m : ℕ}
 
 theorem hasLinkedCanonicalWindow_restrictModelWindow (R : GeometricCutoffRecord H i p)
     (hR : ∀ b, (R.static b).hasCanonicalWindow)
     (hl : ∀ b, (R.static b).hasLinkedCanonicalWindow)
     (hD : 0 < D) (hDp : D ≤ p.modelRadius) (hm : m ≤ p.modelOrder)
-    (hε : p.modelAccuracy ≤ ε) (hcap : StandardCap.transitionEnd < D + 1)
+    (hε : p.modelAccuracy ≤ ε) (hcap : DifferentialGeometry.Geometry.Neck.transitionEnd < D + 1)
     (b : (H.event i).RetainedBoundaryIndex) :
     ((R.restrictModelWindow hR hD hDp hm hε).static b).hasLinkedCanonicalWindow :=
-  MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_restrictCanonicalWindow
+  EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_restrictCanonicalWindow
     (R.static b) (hR b) (hl b) hD hDp hm hε hcap
 
 end GeometricCutoffRecord
 
-theorem linked_of_record_static_heq {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+theorem linked_of_record_static_heq {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
     {p p' : CutoffParameters} (R : GeometricCutoffRecord H i p) (R' : GeometricCutoffRecord H i p')
     (hf : p'.fixed = p.fixed) (hD : p'.modelRadius = p.modelRadius)
     (hm : p'.modelOrder = p.modelOrder) (hε : p'.modelAccuracy = p.modelAccuracy)
     (hS : HEq R'.static R.static) (h : ∀ b, (R.static b).hasLinkedCanonicalWindow) :
     ∀ b, (R'.static b).hasLinkedCanonicalWindow :=
-  MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
+  EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
     rfl rfl rfl rfl HEq.rfl hf hD hm hε R.static R'.static hS h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -131,36 +133,36 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe v
 
 private def TerminalStaticPresentation.Linked
-    {P Q D₀ N₀ : OrientedThreeStage.{v}} {X : SmoothCutCapTransition P Q D₀ N₀}
-    {U : TopologicalSpace.Opens P.Carrier} {h : SmoothRiemannianMetric ThreeModel U}
-    {g : Q.Metric} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{v}} {X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀}
+    {U : TopologicalSpace.Opens P.Carrier} {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U}
+    {g : Q.Metric} {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : {b : X.trace.tubes.Boundary //
       ∀ y, X.trace.tubes.coreBoundarySphere b y ∈ X.trace.retainedCore}}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) : Prop :=
   ∃ (x₀ : U) (δ : ℝ) (k : ℕ) (d : normalizedDatum h x₀ δ k)
-    (w : DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness
+    (w : DifferentialGeometry.RicciFlow.Surgery.StandardCap.CanonicalStaticInsertionWitness
       d fixed.collarLength fixed.collar_pos D m ε),
     metricScalarAt h x₀ = (TerminalStaticPresentation.neck S).scale ∧
-    (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+    (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
       (TerminalStaticPresentation.neck S).scale *
         g.inner (((TerminalStaticPresentation.inclusion S).comp
             (TerminalStaticPresentation.witness S).window) x)
-        (mfderiv ThreeModel ThreeModel ((TerminalStaticPresentation.inclusion S).comp
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((TerminalStaticPresentation.inclusion S).comp
           (TerminalStaticPresentation.witness S).window) x v)
-        (mfderiv ThreeModel ThreeModel ((TerminalStaticPresentation.inclusion S).comp
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((TerminalStaticPresentation.inclusion S).comp
           (TerminalStaticPresentation.witness S).window) x z)) ∧
-    (∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow D,
-      ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
+    (∀ z : Topology.Manifold.ThreeBall, ∃ x : StaticCap.standardCapWindow D,
+      ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       ((TerminalStaticPresentation.inclusion S).comp
         (TerminalStaticPresentation.witness S).window) x =
         TerminalStaticPresentation.inclusion S ((TerminalStaticPresentation.witness S).cap z)) ∧
     δ ≤ TerminalStaticPresentation.delta S ∧ 2 * ⌊δ⁻¹⌋₊ ≤ k
 
 private theorem TerminalStaticPresentation.castOpen_linked
-    {P Q D₀ N₀ : OrientedThreeStage.{v}} {X : SmoothCutCapTransition P Q D₀ N₀}
+    {P Q D₀ N₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{v}} {X : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D₀ N₀}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U} {g : Q.Metric}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : {b : X.trace.tubes.Boundary //
       ∀ y, X.trace.tubes.coreBoundarySphere b y ∈ X.trace.retainedCore}}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) (hS : S.Linked) :
@@ -169,21 +171,21 @@ private theorem TerminalStaticPresentation.castOpen_linked
   exact hS
 
 private theorem TerminalStaticPresentation.ofPresented_linked
-    {P Q : OrientedThreeStage.{v}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{v}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasLinkedCanonicalWindow) :
     (TerminalStaticPresentation.ofPresented S).Linked := hS
 
 private theorem TerminalStaticPresentation.toPresented_linked
-    {P Q : OrientedThreeStage.{v}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{v}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : TerminalStaticPresentation E.transition E.incoming.terminalRegularOpen
       E.terminal.metric E.outputMetric fixed D m ε b) (hS : S.Linked) :
     (TerminalStaticPresentation.toPresented S).hasLinkedCanonicalWindow := hS
 
 theorem translatePresentedStaticCap_linked
-    {P Q : OrientedThreeStage.{v}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{v}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
+    {fixed : StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b)
     (hS : S.hasLinkedCanonicalWindow) :
@@ -235,7 +237,7 @@ theorem joined_static_linked
   refine cover_events A I.count_le
     (P := fun j => ∀ b, ((records j).static b).hasLinkedCanonicalWindow) ?_ ?_
   · intro i
-    exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
+    exact EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
       (I.stage_eq i.castSucc) (I.stage_eq i.succ)
       (I.time_eq i.castSucc) (I.time_eq i.succ)
       (metricCutCapEvent_heq_of_retainedCoreEvent_heq
@@ -244,7 +246,7 @@ theorem joined_static_linked
       hqH.1 hqH.2.1 hqH.2.2.1 hqH.2.2.2 (old i).static (records (i.castLE I.count_le)).static
       (hOld i) (hlinkOld i)
   · intro i
-    exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
+    exact EventData.MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq
       (A.stage_eq i.castSucc) (A.stage_eq i.succ)
       (A.time_eq i.castSucc) (A.time_eq i.succ)
       (metricCutCapEvent_heq_of_retainedCoreEvent_heq
@@ -267,20 +269,20 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_scalar_lt_at_initial_slab_start (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ H : ObservedHistory.{u}, InitialIdentification P₀ g₀ H →
+theorem exists_scalar_lt_at_initial_slab_start (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ H : EventData.ObservedHistory.{u}, InitialIdentification P₀ g₀ H →
       ∀ {s : ℝ} (G : (H.stage 0).IncomingSlab (H.time 0) s),
       G.flow.metric (H.time 0) = H.initialMetric 0 →
       ∀ y : (H.stage 0).Carrier, G.flow.scalar (H.time 0) y < Q₀ := by
   obtain ⟨τ, Qb, hτ, hQb, hbound⟩ :=
-    OrientedThreeStage.exists_uniform_initial_scalar_bound_of_isometry.{u, u} P₀ g₀
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.exists_uniform_initial_scalar_bound_of_isometry.{u, u} P₀ g₀
   refine ⟨Qb, hQb, fun H A s G hG y => ?_⟩
   have key : ∀ {a : ℝ}, a = 0 → ∀ F : (H.stage 0).IncomingSlab a s,
       F.flow.metric a = H.initialMetric 0 → F.flow.scalar a y < Qb := by
@@ -293,9 +295,9 @@ theorem exists_scalar_lt_at_initial_slab_start (P₀ : OrientedThreeStage.{u}) (
 
 theorem exists_abs_derivWithin_Ici_scalar_le_at_cap_slab_start :
     ∃ ε₀ Ccap : ℝ, 0 < ε₀ ∧ 0 ≤ Ccap ∧
-      ∀ {H : ObservedHistory.{u}} {j : Fin H.eventCount} {p : CutoffParameters}
+      ∀ {H : EventData.ObservedHistory.{u}} {j : Fin H.eventCount} {p : CutoffParameters}
         (R : GeometricCutoffRecord H j p), p.modelAccuracy ≤ ε₀ → 4 ≤ p.modelOrder →
-        StandardCap.transitionEnd < p.modelRadius → (∀ b, (R.static b).hasCanonicalWindow) →
+        DifferentialGeometry.Geometry.Neck.transitionEnd < p.modelRadius → (∀ b, (R.static b).hasCanonicalWindow) →
       ∀ {s' : ℝ} (G : (H.stage j.succ).IncomingSlab (H.time j.succ) s'),
         G.flow.metric (H.time j.succ) = H.initialMetric j.succ →
       ∀ y ∈ (H.event j).capRegion,
@@ -307,8 +309,8 @@ theorem exists_abs_derivWithin_Ici_scalar_le_at_cap_slab_start :
   have hc'1 : c' ≤ 1 := min_le_right _ _
   set K : ℝ := B / c' ^ 4 with hKdef
   have hK : 0 ≤ K := by positivity
-  refine ⟨ε₀, (Module.finrank ℝ ThreeSpace : ℝ) ^ 6 * Real.sqrt K +
-    2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 * K, hε₀, by positivity, ?_⟩
+  refine ⟨ε₀, (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 6 * Real.sqrt K +
+    2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 4 * K, hε₀, by positivity, ?_⟩
   intro H j p R hε hm hD hcan s' G hG y hy
   have hGo : G.flow.metric (H.time j.succ) = (H.event j).outputMetric :=
     hG.trans (H.event_output j).symm
@@ -349,7 +351,7 @@ theorem exists_abs_derivWithin_Ici_scalar_le_at_cap_slab_start :
 
 namespace RetainedCoreHistory
 
-theorem exists_slice_bounds_at_slab_start (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+theorem exists_slice_bounds_at_slab_start (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ Cs : ℝ≥0, ∀ Ctime : ℝ≥0, Cs ≤ Ctime →
       ∃ (Rs qs : ℝ) (ms : ℕ), 0 < qs ∧ ∀ qcan : ℝ, qs ≤ qcan →
       ∃ (δs ρs εs : ℝ), 0 < δs ∧ 0 < ρs ∧ 0 < εs ∧
@@ -371,7 +373,7 @@ theorem exists_slice_bounds_at_slab_start (P₀ : OrientedThreeStage.{u}) (g₀ 
             Ctime * Gk.flow.scalar (H.time k) y ^ 2 := by
   obtain ⟨Q₀, hQ₀, hinit⟩ := exists_scalar_lt_at_initial_slab_start P₀ g₀
   obtain ⟨ε₀, Ccap, hε₀, hCcap, hcap⟩ := exists_abs_derivWithin_Ici_scalar_le_at_cap_slab_start.{u}
-  refine ⟨⟨Ccap, hCcap⟩, fun Ctime hCt => ⟨StandardCap.transitionEnd + 1, Q₀, 4, hQ₀,
+  refine ⟨⟨Ccap, hCcap⟩, fun Ctime hCt => ⟨DifferentialGeometry.Geometry.Neck.transitionEnd + 1, Q₀, 4, hQ₀,
     fun qcan hq => ⟨1, 1, ε₀, one_pos, one_pos, hε₀, ?_⟩⟩⟩
   intro p₀ δbound ρbound hε hRs hms _ _ H ⟨A⟩ _ p records hrec k s Gk hGk hder
   obtain ⟨-, hD, hmo, hacc, -, hcan, -, -⟩ := hrec
@@ -379,7 +381,7 @@ theorem exists_slice_bounds_at_slab_start (P₀ : OrientedThreeStage.{u}) (g₀ 
   rcases Fin.eq_zero_or_eq_succ k with rfl | ⟨j, rfl⟩
   · exact absurd (hinit H.toHistory A Gk hGk y) (not_lt.mpr (hq.trans hy.le))
   · by_cases hc : y ∈ (H.toHistory.event j).capRegion
-    · have hRD : StandardCap.transitionEnd < p.modelRadius := by
+    · have hRD : DifferentialGeometry.Geometry.Neck.transitionEnd < p.modelRadius := by
         rw [hD]
         linarith
       refine (hcap (records j) (hacc ▸ hε) (hmo ▸ hms) hRD (hcan j) Gk hGk y hc).trans ?_
@@ -404,9 +406,9 @@ noncomputable section
 section StandardComparison
 
 open Set Function Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
 open scoped EuclideanSpace
 
@@ -434,7 +436,7 @@ theorem exists_standard_comparison_of_cap_window_trace
     ∀ (t : ℝ) (hkt : H.time k < t), t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ (j : Fin H.eventCount) (hl : j.succ ≤ k) (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j).static b).window x →
       t - H.time j.succ ≤ θcap * (((records j).static b).neck.scale)⁻¹ →
       ‖x.val‖ < D + 1 →
@@ -448,27 +450,27 @@ theorem exists_standard_comparison_of_cap_window_trace
       (d : normalizedDatum (H.toHistory.event j).terminal.metric x₀ δ kd)
       (w : StandardCap.CanonicalStaticInsertionWitness d p.fixed.collarLength p.fixed.collar_pos
         p.modelRadius p.modelOrder p.modelAccuracy),
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
         ((records j).static b).neck.scale * (H.initialMetric j.succ).inner
           (((records j).static b).window x)
-          (mfderiv ThreeModel ThreeModel ((records j).static b).window x v)
-          (mfderiv ThreeModel ThreeModel ((records j).static b).window x z)) ∧
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((records j).static b).window x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((records j).static b).window x z)) ∧
     ∃ hDD : D ≤ p.modelRadius,
-    ∃ z : standardCapWindow D, z.val = x.val ∧
+    ∃ z : StaticCap.standardCapWindow D, z.val = x.val ∧
     ∃ hy : y ∈ G.terminalRegularRegion,
-    ∃ Ξ : standardCapWindow D →
+    ∃ Ξ : StaticCap.standardCapWindow D →
         H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G,
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Ξ ∧
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ ∧
       (∀ v, H.toHistory.backwardSurvivorMap j.succ k hl j.succ le_rfl hl (Ξ v).val =
         ((records j).static b).window
           (TopologicalSpace.Opens.inclusion
-            (show standardCapWindow D ≤ standardCapWindow p.modelRadius from fun w hv =>
+            (show StaticCap.standardCapWindow D ≤ StaticCap.standardCapWindow p.modelRadius from fun w hv =>
               (show ‖w‖ < D + 1 from hv).trans_le (add_le_add hDD (le_refl 1))) v)) ∧
       H.toHistory.backwardSurvivorIncomingMap j.succ k hl G (Ξ z) = ⟨y, hy⟩ ∧
-      ∃ (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
-        (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      ∃ (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ)
+        (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G))
-        (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := StaticCap.standardCapWindow D)),
         (∀ (i : Fin H.eventCount) (hf : j.succ ≤ i.castSucc) (hi : i.succ ≤ k),
           ∀ τ ∈ Icc (H.time i.castSucc) (H.time i.succ),
             gflow τ = (H.toHistory.backwardSurvivorSlabMetric j.succ k hl i hf hi τ).restrictOpen
@@ -483,34 +485,34 @@ theorem exists_standard_comparison_of_cap_window_trace
           localPullMetric (scaleMetric ((records j).static b).neck.scale
             ((records j).static b).neck.scale_pos
             (gflow (H.time j.succ + τ / ((records j).static b).neck.scale))) Ξ hΞ) ∧
-        (∀ (v : standardCapWindow D) (i l : Fin (Module.finrank ℝ ThreeSpace)),
-          ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-            (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.metric z.1) v z.2 i l)
+        (∀ (v : StaticCap.standardCapWindow D) (i l : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)),
+          ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ) ∞
+            (fun z : ℝ × StaticCap.standardCapWindow D => chartGramMatrix (S.metric z.1) v z.2 i l)
             (Icc 0 (((records j).static b).neck.scale * (t - H.time j.succ)) ×ˢ
-              (trivializationAt ThreeSpace (TangentSpace ThreeModel) v).baseSet)) ∧
+              (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) v).baseSet)) ∧
         (∀ τ ∈ Icc 0 (((records j).static b).neck.scale * (t - H.time j.succ)),
-          ∀ v : standardCapWindow D,
+          ∀ v : StaticCap.standardCapWindow D,
             normSq0S (S.metric τ) v 4 (S.rm04 τ v) ≤ P ^ 2 ∧
               |S.scalar τ v| ≤ Creset) ∧
         ∃ Q : StandardSolution,
           ENNReal.ofReal (((records j).static b).neck.scale * (t - H.time j.succ)) <
             Q.val.lifetime ∧
           ∀ τ ∈ Icc 0 (((records j).static b).neck.scale * (t - H.time j.succ)),
-            (∀ i ≤ N, ∀ v : standardCapWindow D,
-              metricDerivNorm i (S.metric τ)
-                ((Q.val.metric τ).restrictOpen (standardCapWindow D))
-                (StandardCap.metric.restrictOpen (standardCapWindow D)) v < ε) ∧
-            ∀ i ≤ 2, ∀ v : standardCapWindow D,
-              metricDerivNorm i (S.metric τ)
-                ((Q.val.metric τ).restrictOpen (standardCapWindow D))
-                (StandardCap.metric.restrictOpen (standardCapWindow D)) v < η := by
+            (∀ i ≤ N, ∀ v : StaticCap.standardCapWindow D,
+              DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm i (S.metric τ)
+                ((Q.val.metric τ).restrictOpen (StaticCap.standardCapWindow D))
+                (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) v < ε) ∧
+            ∀ i ≤ 2, ∀ v : StaticCap.standardCapWindow D,
+              DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm i (S.metric τ)
+                ((Q.val.metric τ).restrictOpen (StaticCap.standardCapWindow D))
+                (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) v < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hwindow⟩ :=
-    ObservedHistory.exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace.{u, 0, 0, u}
+    EventData.ObservedHistory.exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace.{u, 0, 0, u}
       Θ C hΘ hΘ1
   refine ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, ?_⟩
   intro D ε η hD hε hη N
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, hwindow⟩ :=
-    hwindow (I := ThreeModel) D ε η hD hε hη N
+    hwindow (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) D ε η hD hε hη N
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, ?_⟩
   intro H p₀ δbound ρbound p records hfam hδb hRp hmp hζp qcan a₀ θcap hqcan hθ hHI hlow
     k s Gk hGk hderiv t hkt hts hcur j hl y A b x hanchor hage hxD hbirth haq
@@ -526,10 +528,10 @@ theorem exists_standard_comparison_of_cap_window_trace
   let G := F.restrictIncoming le_rfl F.lt le_rfl
   let L := F.endpointTerminalLimitMetric (H.stage k)
   have hreg : G.terminalRegularRegion = univ := F.terminalRegularRegion_eq_univ (H.stage k)
-  have hmetric : ∀ x' (v z : TangentSpace ThreeModel x'), w.windowMetric.inner x' v z =
+  have hmetric : ∀ x' (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x'), w.windowMetric.inner x' v z =
       q * (H.initialMetric j.succ).inner (Sc.window x')
-        (mfderiv ThreeModel ThreeModel Sc.window x' v)
-        (mfderiv ThreeModel ThreeModel Sc.window x' z) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Sc.window x' v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Sc.window x' z) := by
     intro x' v z
     have ho : (H.toHistory.event j).outputMetric = H.initialMetric j.succ := H.event_output j
     rw [hwmetric x' v z, ho]
@@ -551,10 +553,10 @@ theorem exists_standard_comparison_of_cap_window_trace
       mul_le_mul_of_nonneg_left hage hq.le
     _ = θcap := by rw [mul_left_comm, mul_inv_cancel₀ hq.ne', mul_one]
     _ ≤ Θ := hθ
-  have hxz : (⟨x.val, hxD⟩ : standardCapWindow D).val = x.val := rfl
+  have hxz : (⟨x.val, hxD⟩ : StaticCap.standardCapWindow D).val = x.val := rfl
   have hanchor' : A.point j.succ le_rfl hl =
       Sc.window (TopologicalSpace.Opens.inclusion
-        (show standardCapWindow D ≤ standardCapWindow p.modelRadius from fun w hv =>
+        (show StaticCap.standardCapWindow D ≤ StaticCap.standardCapWindow p.modelRadius from fun w hv =>
           (show ‖w‖ < D + 1 from hv).trans_le (add_le_add hDD (le_refl 1)))
         ⟨x.val, hxD⟩) := hanchor
   refine ⟨G, L, fun _ => rfl, hreg, rfl, x₀, δ, kd, d, w, hmetric, hDD, ⟨x.val, hxD⟩, hxz, ?_⟩
@@ -568,8 +570,8 @@ end StandardComparison
 section DerivativeBounds
 
 open Set Function Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -577,7 +579,7 @@ namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+  {D : RealTimeInterval} (S : SolutionBasic.SolutionFamily (I := I) (M := M))
 
 private theorem sq_le_div_sq_of_mul_le {c q R : ℝ} (hc : 0 < c) (hq : 0 ≤ q)
     (hR : c * q ≤ R) : q ^ 2 ≤ R ^ 2 / c ^ 2 := by
@@ -617,7 +619,7 @@ theorem abs_scalarDifferential_le_of_scaled_curvature_jet
     {t q B c : ℝ} (hq : 0 < q) (hc : 0 < c) (x : M)
     (hfirst : curvDerivNormSq 1 (S.metric t) x ≤ q ^ 3 * B)
     (hR : c * q ≤ S.scalar t x) (v : TangentSpace I x) :
-    |Perelman.CanonicalNeighborhood.scalarDifferential S t x v| ≤
+    |Evolution.Curvature.scalarDifferential S t x v| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) * S.scalar t x *
         Real.sqrt (S.scalar t x) * Real.sqrt ((S.metric t).inner x v v) := by
   have hb := abs_scalarDifferential_le_of_curvature_jet S x hfirst v
@@ -637,7 +639,7 @@ theorem abs_scalarDifferential_le_of_scaled_curvature_jet
   set n := (Module.finrank ℝ E : ℝ)
   have hg := Real.sqrt_nonneg ((S.metric t).inner x v v)
   have hsB := Real.sqrt_nonneg B
-  calc |Perelman.CanonicalNeighborhood.scalarDifferential S t x v|
+  calc |Evolution.Curvature.scalarDifferential S t x v|
       ≤ n ^ 2 * (q * Real.sqrt q * Real.sqrt B) *
           Real.sqrt ((S.metric t).inner x v v) := hb
     _ = n ^ 2 * Real.sqrt B * (q * Real.sqrt q) *
@@ -657,7 +659,7 @@ theorem abs_scalar_derivatives_le_of_scaled_curvature_jets
         c ^ 2 + (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1) *
         S.scalar t x ^ 2 ∧
     ∀ v : TangentSpace I x,
-      |Perelman.CanonicalNeighborhood.scalarDifferential S t x v| ≤
+      |Evolution.Curvature.scalarDifferential S t x v| ≤
         (((Module.finrank ℝ E : ℝ) ^ 6 * Real.sqrt B + 2 * (Module.finrank ℝ E : ℝ) ^ 4 * B) /
           c ^ 2 + (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1) *
           S.scalar t x * Real.sqrt (S.scalar t x) * Real.sqrt ((S.metric t).inner x v v) := by
@@ -675,7 +677,8 @@ theorem abs_scalar_derivatives_le_of_scaled_curvature_jets
 
 end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -683,17 +686,17 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
 theorem metricScalarAt_backwardSurvivorIncomingMetric_terminal
-    (g : SmoothRiemannianMetric ThreeModel (H.stage last).Carrier)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier)
     (hL : L.metric = g.restrictOpen G.terminalRegularOpen)
     (x : H.backwardSurvivorIncomingDomain first last hle G) :
     metricScalarAt (H.backwardSurvivorIncomingMetric first last hle G L s) x =
       metricScalarAt g x.val.val := by
   rw [backwardSurvivorIncomingMetric_terminal, metricScalarAt_localPull, hL,
-    metricScalarAt_restrictOpen]
+    RicciRestriction.metricScalarAt_restrictOpen]
   rfl
 
 theorem curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
-    (g : SmoothRiemannianMetric ThreeModel (H.stage last).Carrier)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier)
     (hL : L.metric = g.restrictOpen G.terminalRegularOpen) (j : ℕ)
     (x : H.backwardSurvivorIncomingDomain first last hle G) :
     curvDerivNormSq j (H.backwardSurvivorIncomingMetric first last hle G L s) x =
@@ -702,7 +705,7 @@ theorem curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
     ← localPullMetric_subtype_val, curvDerivNormSq_localPullMetric]
   rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
@@ -711,21 +714,21 @@ universe u
 private theorem exists_standard_cap_window_jet_scalar_bounds
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ B c ε : ℝ, 0 ≤ B ∧ 0 < c ∧ 0 < ε ∧
-      ∀ (D : ℝ) (g : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
+      ∀ (D : ℝ) (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D))
         (Q : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ →
-      ∀ z : standardCapWindow D,
-        (∀ i ≤ 4, metricDerivNorm i g
-          ((Q.val.metric T).restrictOpen (standardCapWindow D))
-          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) z ≤ ε) →
+      ∀ z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D,
+        (∀ i ≤ 4, Convergence.metricDerivNorm i g
+          ((Q.val.metric T).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D))
+          (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D)) z ≤ ε) →
         (∀ i ≤ 2, curvDerivNormSq i g z ≤ B) ∧ c ≤ metricScalarAt g z := by
   obtain ⟨ε₀, A₀, hε₀, hA₀, hjet₀⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+    Perelman.StandardSolution.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
       Θ hΘ.le hΘ1 0
   obtain ⟨ε₁, A₁, hε₁, hA₁, hjet₁⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+    Perelman.StandardSolution.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
       Θ hΘ.le hΘ1 1
   obtain ⟨ε₂, A₂, hε₂, hA₂, hjet₂⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+    Perelman.StandardSolution.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
       Θ hΘ.le hΘ1 2
   obtain ⟨eta, heta, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ.le hΘ1
   obtain ⟨c₀, hc₀, hscalar₀⟩ := exists_standard_scalar_lower_bound
@@ -751,9 +754,9 @@ private theorem exists_standard_cap_window_jet_scalar_bounds
     · have h := hjet₂ _ g Q T hTmem z (fun i hi => (hsmall i (by omega)).trans
         ((min_le_right _ _).trans (min_le_left _ _)))
       linarith only [h, hBdef, hA₀, hA₁]
-  · have h := (hlower Q (standardCapWindow D) g T hTmem z (fun i hi =>
+  · have h := (hlower Q (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) g T hTmem z (fun i hi =>
       (hsmall i (by omega)).trans ((min_le_right _ _).trans (min_le_right _ _)))).2
-    rw [metricScalarAt_restrictOpen] at h
+    rw [RicciRestriction.metricScalarAt_restrictOpen] at h
     have hQ := hscalar₀ Q z.val T ⟨hT0, hTΘ.trans_lt hΘ1⟩
     have hdiv : c₀ ≤ c₀ / (1 - T) := by
       rw [le_div_iff₀ (by linarith only [hTΘ, hΘ1])]
@@ -781,7 +784,7 @@ theorem exists_derivative_gradient_bounds_of_cap_window_trace
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ (j : Fin H.eventCount) (hl : j.succ ≤ k) (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j).static b).window x →
       t - H.time j.succ ≤ θcap * (((records j).static b).neck.scale)⁻¹ →
       ‖x.val‖ < D + 1 →
@@ -789,17 +792,17 @@ theorem exists_derivative_gradient_bounds_of_cap_window_trace
       1 ≤ a₀ * ((records j).static b).neck.scale →
     c * ((records j).static b).neck.scale ≤ Gk.flow.scalar t y ∧
       |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤ C' * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential Gk.flow t y v| ≤
           C' * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.metric t).inner y v v) := by
   obtain ⟨P, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} Θ C hΘ hΘ1
   obtain ⟨B, c, ε, hB, hc, hε, hbounds⟩ :=
     exists_standard_cap_window_jet_scalar_bounds Θ hΘ hΘ1
-  let Cderiv : ℝ := ((Module.finrank ℝ ThreeSpace : ℝ) ^ 6 * Real.sqrt B +
-    2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 * B) / c ^ 2 +
-    (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1
+  let Cderiv : ℝ := ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 6 * Real.sqrt B +
+    2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 4 * B) / c ^ 2 +
+    (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1
   have hCderiv : 0 < Cderiv := by dsimp only [Cderiv]; positivity
   refine ⟨Cbirth, c, Cderiv, hCbirth, hc, hCderiv, ?_⟩
   intro D hD
@@ -808,7 +811,7 @@ theorem exists_derivative_gradient_bounds_of_cap_window_trace
   intro H p₀ δbound ρbound p records hfam hδb hRp hmp hζp qcan a₀ θcap hqcan hθ hHI hlow
     k s Gk hGk hderiv t hkt hts hcur j hl y A b x hanchor hage hxD hbirth haq
   set dG : ℝ := |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| with hdGdef
-  set aG := Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y with haGdef
+  set aG := Evolution.Curvature.scalarDifferential Gk.flow t y with haGdef
   set rG : ℝ := Gk.flow.scalar t y with hrGdef
   set gG := Gk.flow.metric t with hgGdef
   set q := ((records j).static b).neck.scale with hqdef
@@ -841,13 +844,13 @@ theorem exists_derivative_gradient_bounds_of_cap_window_trace
     congrArg Subtype.val hΞmark
   have hscalarT : metricScalarAt (S.metric T) z = q⁻¹ * rG := by
     rw [hST, metricScalarAt_localPullMetric_scaleMetric, hgt,
-      ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
+      EventData.ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
         gG hL, hpoint]
     rfl
   have hjG : ∀ i ≤ 2, curvDerivNormSq i gG y ≤ q ^ (i + 2) * B := by
     intro i hi
     have h := curvDerivNormSq_localPullMetric_scaleMetric (gflow t) Ξ hΞ hq i z
-    rw [← hST, hgt, ObservedHistory.curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
+    rw [← hST, hgt, EventData.ObservedHistory.curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
       _ _ _ _ _ _ gG hL, hpoint] at h
     have h' : curvDerivNormSq i gG y =
         q ^ (i + 2) * curvDerivNormSq i (S.metric T) z := by
@@ -869,8 +872,8 @@ end DerivativeBounds
 section DerivativeTransfer
 
 open Set Function Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
@@ -902,15 +905,15 @@ universe u
 
 namespace OrientedThreeStage.IncomingSlab
 
-theorem exists_scalar_derivative_bounds_of_windowedModelWitness :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_windowedModelWitness :
     ∃ Cw : ℝ, 0 < Cw ∧
-      ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {eps kappa : ℝ}
-        {y : P.Carrier} {t : ℝ}, WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) y t → eps ≤ 1 / 4 →
+      ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {eps kappa : ℝ}
+        {y : P.Carrier} {t : ℝ}, WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) y t → eps ≤ 1 / 4 →
         Ioo (t - (eps * G.flow.scalar t y)⁻¹) t ⊆ Ioo a s →
       ∀ Ctime Cgrad : ℝ≥0, Cw ≤ Ctime → 2 * Cw ≤ Cgrad →
         |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-        ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-          |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+        ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+          |Evolution.Curvature.scalarDifferential G.flow t y v| ≤
             Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
               Real.sqrt ((G.flow.metric t).inner y v v) := by
   obtain ⟨Cw, hCw, hW⟩ := exists_windowedModelWitness_scalar_derivative_bounds.{u}
@@ -948,7 +951,7 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ (j : Fin H.eventCount) (hl : j.succ ≤ k) (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j).static b).window x →
       t - H.time j.succ ≤ θcap * (((records j).static b).neck.scale)⁻¹ →
       ‖x.val‖ < D + 1 →
@@ -956,18 +959,18 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
       1 ≤ a₀ * ((records j).static b).neck.scale →
     c * ((records j).static b).neck.scale ≤ Gk.flow.scalar t y ∧
       |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤ C' * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |Evolution.Curvature.scalarDifferential Gk.flow t y v| ≤
           C' * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.metric t).inner y v v) := by
   obtain ⟨ε₀, A₀, hε₀, hA₀, hjet₀⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+    Perelman.StandardSolution.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
       Θ hΘ.le hΘ1 0
   obtain ⟨ε₁, A₁, hε₁, hA₁, hjet₁⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+    Perelman.StandardSolution.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
       Θ hΘ.le hΘ1 1
   obtain ⟨ε₂, A₂, hε₂, hA₂, hjet₂⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+    Perelman.StandardSolution.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
       Θ hΘ.le hΘ1 2
   obtain ⟨eta, heta, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ.le hΘ1
   obtain ⟨c₀, hc₀, hscalar₀⟩ := exists_standard_scalar_lower_bound
@@ -985,9 +988,9 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
   have hc : 0 < c := by positivity
   set ε : ℝ := min (min ε₀ ε₁) (min ε₂ eta) with hεdef
   have hε : 0 < ε := lt_min (lt_min hε₀ hε₁) (lt_min hε₂ heta)
-  refine ⟨c, ((Module.finrank ℝ ThreeSpace : ℝ) ^ 6 * Real.sqrt B +
-    2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 * B) / c ^ 2 +
-    (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1, hc,
+  refine ⟨c, ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 6 * Real.sqrt B +
+    2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 4 * B) / c ^ 2 +
+    (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1, hc,
     by positivity, fun C => ?_⟩
   obtain ⟨P, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} Θ C hΘ hΘ1
@@ -1012,9 +1015,9 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
     _ ≤ Θ := hθ
   have hTmem : T ∈ Icc 0 Θ := ⟨hT0, hTΘ⟩
   have hclT := (hclose T ⟨hT0, le_rfl⟩).1
-  have hsmall : ∀ i ≤ 4, metricDerivNorm i (S.metric T)
-      ((Q.val.metric T).restrictOpen (standardCapWindow D))
-      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) z ≤ ε :=
+  have hsmall : ∀ i ≤ 4, Convergence.metricDerivNorm i (S.metric T)
+      ((Q.val.metric T).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D)) z ≤ ε :=
     fun i hi => (hclT i hi z).le
   have hjS : ∀ i ≤ 2, curvDerivNormSq i (S.metric T) z ≤ B := by
     intro i hi
@@ -1032,10 +1035,10 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
         ((min_le_right _ _).trans (min_le_left _ _)))
       exact h.trans hA₂B
   have hRS : c ≤ metricScalarAt (S.metric T) z := by
-    have h := (hlower Q (standardCapWindow D) (S.metric T) T hTmem z (fun i hi =>
+    have h := (hlower Q (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) (S.metric T) T hTmem z (fun i hi =>
       (hsmall i (hi.trans (by decide))).trans
         ((min_le_right _ _).trans (min_le_right _ _)))).2
-    rw [metricScalarAt_restrictOpen] at h
+    rw [RicciRestriction.metricScalarAt_restrictOpen] at h
     have hQ := hscalar₀ Q z.val T ⟨hT0, hTΘ.trans_lt hΘ1⟩
     have hdiv : c₀ ≤ c₀ / (1 - T) := by
       rw [le_div_iff₀ (sub_pos.mpr (hTΘ.trans_lt hΘ1))]
@@ -1053,7 +1056,7 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
   have hpoint : (Ξ z).val.val = y :=
     congrArg Subtype.val hΞmark
   have hscalar_terminal :=
-    ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal
+    EventData.ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal
       H.toHistory j.succ k hl G L (Gk.flow.metric t) hL (Ξ z)
   have hscalarT : metricScalarAt (S.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
     rw [hST, metricScalarAt_localPullMetric_scaleMetric, hgt,
@@ -1062,7 +1065,7 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
   have hjG : ∀ i ≤ 2, curvDerivNormSq i (Gk.flow.metric t) y ≤ q ^ (i + 2) * B := by
     intro i hi
     have hjet_terminal :=
-      ObservedHistory.curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
+      EventData.ObservedHistory.curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
         H.toHistory j.succ k hl G L (Gk.flow.metric t) hL i (Ξ z)
     have h := curvDerivNormSq_localPullMetric_scaleMetric (gflow t) Ξ hΞ hq i z
     rw [← hST, hgt, hjet_terminal, hpoint] at h
@@ -1085,13 +1088,13 @@ theorem exists_cap_window_scalar_derivative_gradient_constants (τQ : ℝ) (hτQ
     ∃ (Θ₂ : ℝ) (Ctime₀ Cgrad₀ : ℝ≥0), 0 < Θ₂ ∧ Θ₂ < 1 ∧
     (∀ (Q : StandardSolution) (x : EuclideanSpace ℝ (Fin 3)) (T R : ℝ), 0 ≤ T → T < 1 →
       |R - metricScalarAt (Q.val.metric T) x| < 1 → T * R < τQ → T ≤ Θ₂) ∧
-    (∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {eps kappa : ℝ}
-      {y : P.Carrier} {t : ℝ}, WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) y t → eps ≤ 1 / 4 →
+    (∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {eps kappa : ℝ}
+      {y : P.Carrier} {t : ℝ}, WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) y t → eps ≤ 1 / 4 →
       Ioo (t - (eps * G.flow.scalar t y)⁻¹) t ⊆ Ioo a s →
     ∀ Ctime Cgrad : ℝ≥0, Ctime₀ ≤ Ctime → Cgrad₀ ≤ Cgrad →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        |Evolution.Curvature.scalarDifferential G.flow t y v| ≤
           Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
             Real.sqrt ((G.flow.metric t).inner y v v)) ∧
     ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
@@ -1112,7 +1115,7 @@ theorem exists_cap_window_scalar_derivative_gradient_constants (τQ : ℝ) (hτQ
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ (j : Fin H.eventCount) (hl : j.succ ≤ k) (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j).static b).window x →
       t - H.time j.succ ≤ Θ₂ * (((records j).static b).neck.scale)⁻¹ →
       ‖x.val‖ < D + 1 →
@@ -1120,12 +1123,12 @@ theorem exists_cap_window_scalar_derivative_gradient_constants (τQ : ℝ) (hτQ
       1 ≤ a₀ * ((records j).static b).neck.scale →
     ∀ Ctime Cgrad : ℝ≥0, Ctime₀ ≤ Ctime → Cgrad₀ ≤ Cgrad →
       |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤ Ctime * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        |Evolution.Curvature.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.metric t).inner y v v) := by
   obtain ⟨Cw, hCw, hW⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_windowedModelWitness.{u}
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_windowedModelWitness.{u}
   obtain ⟨c₀, hc₀, hage⟩ := exists_standard_time_le_of_close_scalar_mul_lt
   set Θ₂ : ℝ := (τQ + 1) / (τQ + 1 + c₀) with hΘ₂
   have hΘ₂0 : 0 < Θ₂ := by positivity
@@ -1173,22 +1176,22 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
 
 namespace OrientedThreeStage.IncomingSlab
 
-theorem exists_canonicalWitness_of_orientedWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_canonicalWitness_of_orientedWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ C δ₀ : ℝ, 1 ≤ C ∧ 0 < δ₀ ∧ δ₀ < 1 ∧
-    ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {δ κ : ℝ}
-      (o : TangentOrientationSection P.Carrier) {y : P.Carrier} {t : ℝ}, δ ≤ δ₀ →
-      Ioo (t - (δ * G.flow.scalar t y)⁻¹) t ⊆ Ioo a s → OrientedWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) o δ κ y t →
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {δ κ : ℝ}
+      (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection P.Carrier) {y : P.Carrier} {t : ℝ}, δ ≤ δ₀ →
+      Ioo (t - (δ * G.flow.scalar t y)⁻¹) t ⊆ Ioo a s → OrientedWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) o δ κ y t →
       ∀ C1 C2 : ℝ, C ≤ C1 → C ≤ C2 →
-        ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε := by
+        ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε := by
   obtain ⟨C, δ₀, hC, hδ₀, hδ₁, hpipe⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{u} hε hε' 1
   refine ⟨C, δ₀, hC, hδ₀, hδ₁, ?_⟩
@@ -1198,13 +1201,13 @@ theorem exists_canonicalWitness_of_orientedWitness {ε : ℝ} (hε : 0 < ε) (h�
   exact ⟨(B.canonicalWitnessMono B.tolerance_lt.le hε').enlargeConstants h1 h2,
     (hB.mono_eps B.tolerance_lt.le hε').enlarge_constants h1 h2⟩
 
-theorem exists_scalar_derivative_bounds_of_scaled_localPull_witness :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_scaled_localPull_witness :
     ∃ C : ℝ, 0 < C ∧
-    ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (Gk : P.IncomingSlab a s)
-      {N : Type} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (Gk : P.IncomingSlab a s)
+      {N : Type} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N]
       [T2Space N] [SigmaCompactSpace N] {D : RealTimeInterval}
-      (S : SolutionFamily (I := ThreeModel) (M := N)), IsSolutionOn S D →
-      ∀ {Φ : N → P.Carrier} (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ) {q t T : ℝ}
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := N)), IsSolutionOn S D →
+      ∀ {Φ : N → P.Carrier} (hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ) {q t T : ℝ}
         (hq : 0 < q), a < t → t < s →
       S.metric T = localPullMetric (scaleMetric q hq (Gk.flow.metric t)) Φ hΦ →
       ∀ {δ κ : ℝ} {z : N}, WindowedModelWitness δ κ S D z T → δ ≤ 1 / 4 →
@@ -1212,16 +1215,16 @@ theorem exists_scalar_derivative_bounds_of_scaled_localPull_witness :
       ∀ Ctime Cgrad : ℝ≥0, C ≤ Ctime → C ≤ Cgrad →
         |derivWithin (fun v => Gk.flow.scalar v (Φ z)) (Iic t) t| ≤
             Ctime * Gk.flow.scalar t (Φ z) ^ 2 ∧
-        ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel (Φ z),
-          |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t (Φ z) v| ≤
+        ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Φ z),
+          |Evolution.Curvature.scalarDifferential Gk.flow t (Φ z) v| ≤
             Cgrad * Gk.flow.scalar t (Φ z) * Real.sqrt (Gk.flow.scalar t (Φ z)) *
               Real.sqrt ((Gk.flow.metric t).inner (Φ z) v v) := by
   obtain ⟨Bf, hBf, hmodel⟩ := exists_universal_normalized_ancient_curvature_bounds.{0}
   set K := Real.sqrt (Bf 2)
-  set B : ℝ := Geometry.Neck.windowedShiConstant K 0 ^ 2 + Geometry.Neck.windowedShiConstant K 1 ^ 2 +
-    Geometry.Neck.windowedShiConstant K 2 ^ 2 with hBdef
+  set B : ℝ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 0 ^ 2 + DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 1 ^ 2 +
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 2 ^ 2 with hBdef
   have hB : 0 ≤ B := by positivity
-  set n : ℝ := (Module.finrank ℝ ThreeSpace : ℝ)
+  set n : ℝ := (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ)
   refine ⟨(n ^ 6 * Real.sqrt B + 2 * n ^ 4 * B) / 1 ^ 2 +
     n ^ 2 * Real.sqrt B / (1 * Real.sqrt 1) + 1, by positivity, ?_⟩
   intro P a s Gk N _ _ _ _ _ D S hS Φ hΦ q t T hq hat hts hST δ κ z W hδ hreg Ctime Cgrad hCt hCg
@@ -1243,15 +1246,15 @@ theorem exists_scalar_derivative_bounds_of_scaled_localPull_witness :
   have hjets : ∀ j ≤ 2, curvDerivNormSq j (Gk.flow.metric t) (Φ z) ≤ R ^ (j + 2) * B := by
     intro j hj
     have hS' := W.terminal_curvature_derivative_bound hS hδ (Real.sqrt_nonneg _) hreg hbound j
-    rw [← curvNormSq_eq S j T z] at hS'
+    rw [← DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq S j T z] at hS'
     have h := curvDerivNormSq_localPullMetric_scaleMetric (Gk.flow.metric t) Φ hΦ hq j z
     rw [← hST] at h
     have h' : curvDerivNormSq j (Gk.flow.metric t) (Φ z) =
         q ^ (j + 2) * curvDerivNormSq j (S.metric T) z := by
       rw [h, ← mul_assoc, ← mul_pow, mul_inv_cancel₀ hq.ne', one_pow, one_mul]
-    have hKj : Geometry.Neck.windowedShiConstant K j ^ 2 ≤ B := by
-      interval_cases j <;> simp only [hBdef] <;> nlinarith [sq_nonneg (Geometry.Neck.windowedShiConstant K 0),
-        sq_nonneg (Geometry.Neck.windowedShiConstant K 1), sq_nonneg (Geometry.Neck.windowedShiConstant K 2)]
+    have hKj : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K j ^ 2 ≤ B := by
+      interval_cases j <;> simp only [hBdef] <;> nlinarith [sq_nonneg (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 0),
+        sq_nonneg (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 1), sq_nonneg (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.windowedShiConstant K 2)]
     rw [h', hRq, mul_pow, mul_assoc, show j + 2 = 2 + j by ring]
     refine mul_le_mul_of_nonneg_left (hS'.trans ?_) (by positivity)
     exact mul_le_mul_of_nonneg_left hKj (by positivity)
@@ -1261,22 +1264,22 @@ theorem exists_scalar_derivative_bounds_of_scaled_localPull_witness :
   refine ⟨hd.trans (mul_le_mul_of_nonneg_right hCt (sq_nonneg _)), fun v => (hg v).trans ?_⟩
   gcongr
 
-theorem exists_scalar_derivative_bounds_of_window_orientedWitness :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_window_orientedWitness :
     ∃ C : ℝ, 0 < C ∧
-    ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (Gk : P.IncomingSlab a s) {D T' : ℝ} {hT' : 0 ≤ T'}
-      (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)), IsSolutionOn S (RealTimeInterval.closed 0 T' hT') →
-      ∀ {Φ : standardCapWindow D → P.Carrier} (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ)
+    ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (Gk : P.IncomingSlab a s) {D T' : ℝ} {hT' : 0 ≤ T'}
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D)), IsSolutionOn S (RealTimeInterval.closed 0 T' hT') →
+      ∀ {Φ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D → P.Carrier} (hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ)
         {q t T : ℝ} (hq : 0 < q), a < t → t < s → T ≤ T' →
       S.metric T = localPullMetric (scaleMetric q hq (Gk.flow.metric t)) Φ hΦ →
-      ∀ {δ κ : ℝ} {z : standardCapWindow D}, (∀ o, OrientedWitness S (RealTimeInterval.closed 0 T' hT') o δ κ z T) → δ ≤ 1 / 4 →
+      ∀ {δ κ : ℝ} {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D}, (∀ o, OrientedWitness S (RealTimeInterval.closed 0 T' hT') o δ κ z T) → δ ≤ 1 / 4 →
       ∀ Ctime Cgrad : ℝ≥0, C ≤ Ctime → C ≤ Cgrad →
         |derivWithin (fun v => Gk.flow.scalar v (Φ z)) (Iic t) t| ≤
             Ctime * Gk.flow.scalar t (Φ z) ^ 2 ∧
-        ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel (Φ z),
-          |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t (Φ z) v| ≤
+        ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Φ z),
+          |Evolution.Curvature.scalarDifferential Gk.flow t (Φ z) v| ≤
             Cgrad * Gk.flow.scalar t (Φ z) * Real.sqrt (Gk.flow.scalar t (Φ z)) *
               Real.sqrt ((Gk.flow.metric t).inner (Φ z) v v) := by
-  obtain ⟨C, hC, hA⟩ := exists_scalar_derivative_bounds_of_scaled_localPull_witness.{u}
+  obtain ⟨C, hC, hA⟩ := DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_scaled_localPull_witness.{u}
   refine ⟨C, hC, ?_⟩
   intro P a s Gk D T' hT' S hS Φ hΦ q t T hq hat hts hTT' hST δ κ z hw hδ Ctime Cgrad hCt hCg
   obtain ⟨W, -⟩ := hw (P.orientation.pullback hΦ)
@@ -1337,12 +1340,12 @@ variable (H : RetainedCoreHistory.{u})
   {k : Fin (H.eventCount + 1)} {s : ℝ} (Gk : (H.stage k).IncomingSlab (H.time k) s)
   {j : Fin H.eventCount} (hl : j.succ ≤ k) {t' : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) t'} {L : G.TerminalLimitMetric}
-  {D : ℝ} {Ξ : standardCapWindow D → H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G}
-  (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
-  {gflow : ℝ → SmoothRiemannianMetric ThreeModel
+  {D : ℝ} {Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D → H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G}
+  (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ)
+  {gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
     (H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G)}
   {q : ℝ} (hq : 0 < q) {hT : 0 ≤ q * (t' - H.time j.succ)}
-  {S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)}
+  {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D)}
 
 include hΞ in
 theorem capWindow_flow_metric_eq
@@ -1373,12 +1376,12 @@ theorem orientedWitness_of_capWindow_flow {t : ℝ} (hkt : H.time k < t) (htt' :
       gflow τ = H.toHistory.backwardSurvivorIncomingMetric j.succ k hl G L τ)
     (hS : ∀ τ, S.metric τ =
       localPullMetric (scaleMetric q hq (gflow (H.time j.succ + τ / q))) Ξ hΞ)
-    (hΞs : Manifold.IsSmoothEmbedding ThreeModel ThreeModel ∞ Ξ) {y : (H.stage k).Carrier}
-    {z : standardCapWindow D} (hyz : (Ξ z).val.val = y) {δ κ : ℝ}
+    (hΞs : Manifold.IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) {y : (H.stage k).Carrier}
+    {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D} (hyz : (Ξ z).val.val = y) {δ κ : ℝ}
     (hw : ∀ o, OrientedWitness S (RealTimeInterval.closed 0 (q * (t' - H.time j.succ)) hT) o δ κ z (q * (t - H.time j.succ)))
     (hage : (δ * Gk.flow.scalar t y)⁻¹ ≤ t - H.time k) :
-    OrientedWitness Gk.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ Gk.lt) (H.stage k).orientation δ κ y t := by
-  have : Nonempty (standardCapWindow D) := ⟨z⟩
+    OrientedWitness Gk.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ Gk.lt) (H.stage k).orientation δ κ y t := by
+  have : Nonempty (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) := ⟨z⟩
   have hinj := H.toHistory.injective_backwardSurvivorIncomingDomain_val_val j.succ k hl G
     hΞs.isEmbedding.injective
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
@@ -1406,7 +1409,7 @@ theorem eventSlabsDerivative_two_mul {H : RetainedCoreHistory.{u}}
   push_cast
   linarith [Ctime.coe_nonneg]
 
-theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem exists_capWindowPoint_bounds_of_room (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (C₀ τ₀ : ℝ) (Ctime₀ : ℝ≥0), 1 ≤ C₀ ∧ 0 < τ₀ ∧
     ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0), C₀ ≤ C1 → C₀ ≤ C2 → τ₀ ≤ τmin →
@@ -1430,22 +1433,22 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
     ∀ y : (H.stage k).Carrier, H.CapWindowPoint records k y t Dcap θcap →
       qcan < Gk.flow.scalar t y →
       (τmin ≤ Gk.flow.scalar t y * (t - H.time k) →
-        ∃ W : CanonicalWitness Gk.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ Gk.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
+        ∃ W : CanonicalWitness Gk.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ Gk.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤ Ctime * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        |Evolution.Curvature.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.metric t).inner y v v) := by
   obtain ⟨a₀, ha₀, hHI⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
   obtain ⟨Cε, δ0, hCε, hδ0, hδ01, hpipe⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_canonicalWitness_of_orientedWitness.{u} hε hε'
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_canonicalWitness_of_orientedWitness.{u} hε hε'
   set δ := min δ0 (1 / 4) with hδdef
   have hδ : 0 < δ := lt_min hδ0 (by norm_num)
   have hδ4 : δ ≤ 1 / 4 := min_le_right _ _
   have hδ1 : δ < 1 := hδ4.trans_lt (by norm_num)
   obtain ⟨τQ, hτQ, hL6⟩ := exists_uniform_orientedWitness_of_standard_close hδ hδ1
   obtain ⟨CA, hCA, hA⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_window_orientedWitness.{u}
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_window_orientedWitness.{u}
   obtain ⟨c₀, hc₀, hQlow⟩ := exists_standard_scalar_lower_bound
   set Θ₃ := 2 * τQ / (c₀ + 2 * τQ) with hΘ₃def
   have hΘ₃ : 0 < Θ₃ := by positivity
@@ -1571,8 +1574,8 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hderivClause : |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤
         Ctime * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        |Evolution.Curvature.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.metric t).inner y v v) := by
     by_cases hyng : t - H.time j.succ ≤ Θ₃ * q⁻¹
@@ -1590,9 +1593,9 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
         have h1 := mul_le_mul_of_nonneg_left (not_le.mp hyng).le hq.le
         rwa [mul_comm Θ₃, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
       have hT1 : T < 1 := by linarith only [hTθ, hθcap]
-      have hlow := (hlower Q (standardCapWindow DW) (S.metric T) T
+      have hlow := (hlower Q (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow DW) (S.metric T) T
         ⟨hT0, by linarith only [hTθ, hθΘ, hμ]⟩ z (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
-      rw [metricScalarAt_restrictOpen] at hlow
+      rw [RicciRestriction.metricScalarAt_restrictOpen] at hlow
       have hτ := le_mul_of_half_standard_scalar_lower hτQ.le hc₀ hT1
         (hQlow Q z.val T ⟨hT0, hT1⟩) hlow hTΘ₃
       have h := hA Gk S hS3 hΦ hq hkt hts (by linarith only [hTT', hμ]) hST (hwit' hτ) hδ4
@@ -1636,7 +1639,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 theorem exists_capWindow_embedding_standard_close (C : ℝ≥0) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧
@@ -1657,17 +1660,17 @@ theorem exists_capWindow_embedding_standard_close (C : ℝ≥0) :
       H.EventSlabsDerivative C qcan k →
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ w : (H.stage k).Carrier, H.CapWindowPoint records k w t Dw (1 / 2) →
-    ∃ (Ξ : standardCapWindow D₂ → (H.stage k).Carrier)
-      (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+    ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → (H.stage k).Carrier)
+      (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
       Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dw + 1 ∧
       ∃ (i : Fin H.eventCount) (b : (H.toHistory.event i).RetainedBoundaryIndex)
         (Q : StandardSolution) (τw : ℝ), τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-        ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
-          metricDerivNorm m
+        ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm m
             (localPullMetric (scaleMetric ((records i).static b).neck.scale
               ((records i).static b).neck.scale_pos (Gk.flow.metric t)) Ξ hΞ)
-            ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < ε := by
+            ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+            (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < ε := by
   obtain ⟨Pb, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} (1 / 2) C (by norm_num) (by norm_num)
   refine ⟨Cbirth, hCbirth, ?_⟩

@@ -42,7 +42,7 @@ noncomputable section
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Set Function Manifold
 
-namespace DifferentialGeometry.Topology.SphereUnitFilling
+namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
 
 lemma norm_coe_sphere (x : S3) : ‖(x : E4)‖ = 1 := by
   simpa only [Metric.mem_sphere, dist_zero_right] using x.2
@@ -531,4 +531,4 @@ lemma capToBall_radial (P : S3) (z : Metric.sphere (0 : E3) 1) {ρ : ℝ}
     field_simp
   rw [hsig, smul_neg, ← neg_smul, neg_sub]
 
-end DifferentialGeometry.Topology.SphereUnitFilling
+end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling

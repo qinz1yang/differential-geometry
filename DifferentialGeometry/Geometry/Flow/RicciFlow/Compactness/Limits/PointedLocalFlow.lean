@@ -32,15 +32,14 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 public section
 
 noncomputable section
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 open Set Filter
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-open Geometry.Curvature CheegerGromovCompactness
-open Perelman Perelman.CanonicalNeighborhood
+open Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -53,10 +52,10 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
     {X : PointedRiemannianSeq.{u, uE, uH} I} {P : PointedRiemannianManifold.{u, uE, uH} I}
-    {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
+    {f : ℕ → ℕ} (F : Convergence.PointedRiemannianConvergenceMaps X P f) (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (V : TopologicalSpace.Opens P.M) (hsource : ∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source)
-    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := V))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V))
     (hS : ∀ n, IsSolutionOn (S n) D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
     (hterminal : ∀ n (x : V) (v w : TangentSpace I x),
@@ -64,7 +63,7 @@ theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
         (mfderiv I I (F.partialDiffeomorph n) x v) (mfderiv I I (F.partialDiffeomorph n) x w))
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm m ((S n).metric t) x ≤ B)
+        CurvatureOperator.Derivatives.curvDerivNorm m ((S n).metric t) x ≤ B)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
@@ -73,18 +72,18 @@ theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).metric t) x))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric I V,
       g b = P.metric.restrictOpen V ∧
-      IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := V)) (RealTimeInterval.closed a b hab.le) ∧
+      IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) ∧
       (∀ t ∈ Icc a b, ∀ x : V, metricAlgebraicCurvatureTensorAt (g t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I)) ∧
       ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-          metricDerivNormSupOn K m ((S (rho n)).metric t) (g t)
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K m ((S (rho n)).metric t) (g t)
             (P.metric.restrictOpen V) < epsilon := by
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I V.isOpen)
-  have hterm : MetricCInfConvergenceOnCompacts (fun n => (S n).metric b)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
+  have hterm : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (fun n => (S n).metric b)
       (P.metric.restrictOpen V) (P.metric.restrictOpen V) := by
-    apply metricCInfConvergenceOnCompacts_of_pointed_pullback F C hcanonical V 0
+    apply Convergence.metricCInfConvergenceOnCompacts_of_pointed_pullback F C hcanonical V 0
       (fun n => by simpa only [Nat.add_zero] using hsource n)
     intro n x v w
     simpa only [Nat.add_zero] using hterminal n x v w
@@ -99,16 +98,16 @@ theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
     let R := P.metric.restrictOpen V
     have hconv : ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-          metricDerivNormSupOn K m ((S n).metric t) R R < epsilon := by
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K m ((S n).metric t) R R < epsilon := by
       intro K _ m epsilon hepsilon
       refine ⟨0, fun n _ t _ => ?_⟩
-      rw [heq ((S n).metric t) R, metricDerivNormSupOn_self]
+      rw [heq ((S n).metric t) R, DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNormSupOn_self]
       exact hepsilon
     refine ⟨id, strictMono_id, fun _ => R, rfl, ?_, ?_, hconv⟩
     · exact (isSolutionOn_timeRestrict (hS 0) hslab (Ioo_subset_Ico_self.trans hreg)).congr_metric
         (fun t _ => heq ((S 0).metric t) R)
     · intro t ht
-      exact DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
+      exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
         (fun n => (S n).metric t) R R
         (fun K hK m epsilon hepsilon =>
           let ⟨N, hN⟩ := hconv K hK m epsilon hepsilon
@@ -119,28 +118,28 @@ theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
       S hS (P.metric.restrictOpen V) hab hslab hreg hterm hcurv
   refine ⟨rho, hrho, g, hgb, hsol, ?_, hconv⟩
   intro t ht
-  have hslice : MetricCInfConvergenceOnCompacts (fun n => (S (rho n)).metric t)
+  have hslice : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (fun n => (S (rho n)).metric t)
       (g t) (P.metric.restrictOpen V) := by
     intro K hK m epsilon hepsilon
     obtain ⟨N, hN⟩ := hconv K hK m epsilon hepsilon
     exact ⟨N, fun n hn => hN n hn t ht⟩
-  exact DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
+  exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
     (fun n => (S (rho n)).metric t) (g t) (P.metric.restrictOpen V) hslice hPhi
     (fun n => Q (rho n)) (hQ.comp hrho.tendsto_atTop)
     (hrho.tendsto_atTop.eventually (hpinching t ht))
 
 theorem exists_nonnegative_local_flow_subsequence_of_pointed_terminal_convergence
     {X : PointedRiemannianSeq.{u, uE, uH} I} {P : PointedRiemannianManifold.{u, uE, uH} I}
-    {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
+    {f : ℕ → ℕ} (F : Convergence.PointedRiemannianConvergenceMaps X P f) (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    {D : RealTimeInterval} (S : ∀ n, SolutionFamily (I := I) (M := (X.obj (f n)).M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : ∀ n, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := (X.obj (f n)).M))
     (hS : ∀ n, IsSolutionOn (S n) D)
     (V : TopologicalSpace.Opens P.M) (hsource : ∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
     (hterminal : ∀ n, (S n).metric b = (X.obj (f n)).metric)
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm m ((S n).metric t) (F.partialDiffeomorph n x) ≤ B)
+        CurvatureOperator.Derivatives.curvDerivNorm m ((S n).metric t) (F.partialDiffeomorph n x) ≤ B)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
@@ -148,39 +147,39 @@ theorem exists_nonnegative_local_flow_subsequence_of_pointed_terminal_convergenc
         (metricAlgebraicCurvatureTensorAt ((S n).metric t) (F.partialDiffeomorph n x))
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi
           (metricScalarAt ((S n).metric t) (F.partialDiffeomorph n x)))) :
-    ∃ L : ℕ → SolutionFamily (I := I) (M := V),
+    ∃ L : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V),
       (∀ n, IsSolutionOn (L n) D) ∧
       (∀ n t (x : V) (v w : TangentSpace I x),
         ((L n).metric t).inner x v w = ((S n).metric t).inner (F.partialDiffeomorph n x)
           (mfderiv I I (F.partialDiffeomorph n) x v) (mfderiv I I (F.partialDiffeomorph n) x w)) ∧
-      MetricCInfConvergenceOnCompacts (fun n => (L n).metric b)
+      DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (fun n => (L n).metric b)
         (P.metric.restrictOpen V) (P.metric.restrictOpen V) ∧
       ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric I V,
         g b = P.metric.restrictOpen V ∧
-        IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := V)) (RealTimeInterval.closed a b hab.le) ∧
+        IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V)) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) ∧
         (∀ t ∈ Icc a b, ∀ x : V, metricAlgebraicCurvatureTensorAt (g t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I)) ∧
         ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
           ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-            metricDerivNormSupOn K m ((L (rho n)).metric t) (g t)
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K m ((L (rho n)).metric t) (g t)
               (P.metric.restrictOpen V) < epsilon := by
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I V.isOpen)
-  choose L hL hmetric using fun n => Perelman.KappaSolutions.exists_local_solution_of_partialDiffeomorph
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
+  choose L hL hmetric using fun n => Compactness.Solutions.exists_local_solution_of_partialDiffeomorph
     (S n) (hS n) (F.partialDiffeomorph n) V (hsource n)
-  have hterm : MetricCInfConvergenceOnCompacts (fun n => (L n).metric b)
+  have hterm : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (fun n => (L n).metric b)
       (P.metric.restrictOpen V) (P.metric.restrictOpen V) := by
-    apply metricCInfConvergenceOnCompacts_of_pointed_pullback F C hcanonical V 0
+    apply Convergence.metricCInfConvergenceOnCompacts_of_pointed_pullback F C hcanonical V 0
       (fun n => by simpa only [Nat.add_zero] using hsource n)
     intro n x v w
     simpa only [Nat.add_zero, hterminal] using hmetric n b x v w
   have hcurvL : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm m ((L n).metric t) x ≤ B := by
+        CurvatureOperator.Derivatives.curvDerivNorm m ((L n).metric t) x ≤ B := by
     intro K hK m
     obtain ⟨B, hB, hb⟩ := hcurv K hK m
     refine ⟨B, hB, hb.mono fun n hn t ht x hx => ?_⟩
-    rw [curvDerivNorm_eq_of_partialDiffeomorph_restriction (F.partialDiffeomorph n) V
+    rw [CurvatureOperator.Derivatives.curvDerivNorm_eq_of_partialDiffeomorph_restriction (F.partialDiffeomorph n) V
       (hsource n) ((L n).metric t) ((S n).metric t) (hmetric n t)]
     exact hn t ht x hx
   have hpinchL : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
@@ -190,11 +189,11 @@ theorem exists_nonnegative_local_flow_subsequence_of_pointed_terminal_convergenc
     intro t ht
     filter_upwards [hpinching t ht] with n hn
     intro x
-    have hscalar := metricScalarAt_eq_of_partialDiffeomorph_restriction
+    have hscalar := Naturality.Pullback.metricScalarAt_eq_of_partialDiffeomorph_restriction
       (F.partialDiffeomorph n) V (hsource n)
       ((L n).metric t) ((S n).metric t) (hmetric n t) x
     rw [hscalar]
-    exact curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
+    exact Naturality.Pullback.curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
       (F.partialDiffeomorph n) V (hsource n)
       ((L n).metric t) ((S n).metric t) (hmetric n t) x _ (hn x)
   obtain ⟨rho, hrho, g, hgb, hsol, hnonneg, hconv⟩ :=

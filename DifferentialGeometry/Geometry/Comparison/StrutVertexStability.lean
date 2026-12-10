@@ -6,7 +6,7 @@ public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open _root_.Metric Filter
 open scoped Topology
@@ -49,4 +49,4 @@ theorem exists_ball_strut_margin {q : X} {s θ cap : ℝ}
   · intro x hx
     exact hball (by exact (show dist x q < ρ from hx).trans hρr)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

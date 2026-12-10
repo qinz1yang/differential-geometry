@@ -16,19 +16,19 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.MetricKoszul
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local instance liftEquationDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
@@ -65,8 +65,8 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
   set x₀ : N := q.proj with hx₀
   set ψ := extChartAt I a with hψ
   set φ := extChartAt I x₀ with hφ
-  let Pψ := DifferentialGeometry.PartialDiffeomorph.extChartAt I (K : ℕ∞ω) a
-  let Pφ := DifferentialGeometry.PartialDiffeomorph.extChartAt I (K : ℕ∞ω) x₀
+  let Pψ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I (K : ℕ∞ω) a
+  let Pφ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I (K : ℕ∞ω) x₀
   let T : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E K := Pψ.symm.trans (j.symm.trans Pφ)
   let F : PartialDiffeomorph 𝓘(ℝ, E) I E M K := Pφ.symm.trans j
   have hTapp (x : E) : T x = φ (j.symm (ψ.symm x)) := rfl
@@ -178,7 +178,7 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
     have hcomp := pullbackMetricCoefficients_comp_eq_pullbackForm g hFx hTx
     rw [pullbackMetricCoefficients_eq_of_eventuallyEq g (hFT x hx)] at hcomp
     have h := congrArg (fun B : E →L[ℝ] E →L[ℝ] ℝ => B u v) hcomp
-    simp only [pullbackForm_apply] at h
+    simp only [Analysis.Calculus.MapConvergence.pullbackForm_apply] at h
     exact h
   have hpush := DifferentialGeometry.Analysis.ODE.GeodesicLimits.hasDerivWithinAt_pushforward_geodesic
     F.open_source T.open_source hb hbsymm hbco hTsmooth hTmaps hTinv hpull hXT hx hx' t htO
@@ -220,4 +220,4 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
   filter_upwards [hOo.mem_nhds htO] with s hs
   exact hident s hs
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

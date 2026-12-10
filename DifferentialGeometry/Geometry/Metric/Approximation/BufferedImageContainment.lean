@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 open Set Filter Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem dist_lt_of_eVariationOn_lt {Z : Type*} [MetricSpace Z] {c : unitInterval → Z} {a : Z}
     {r : ℝ} (h0 : c 0 = a) (hvar : eVariationOn c univ < ENNReal.ofReal r)
@@ -87,4 +87,4 @@ theorem eventually_ball_subset_image_of_distortion {N : Type*} [MetricSpace N] [
   rw [dist_comm p x] at h
   linarith [(abs_lt.1 h).1]
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

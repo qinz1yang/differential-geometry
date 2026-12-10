@@ -18,12 +18,12 @@ open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff _root_.Topology ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Metric.Product
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Neck.SpatialNeck
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem unitCylinder_exists_short_connector (x y : SpatialNeckCylinder) :
     ∃ γ : ℝ → SpatialNeckCylinder,
@@ -131,4 +131,4 @@ theorem unitCylinder_exists_short_core_connector (epsilon : ℝ)
   · exact Subtype.ext ((hβval 0 ⟨le_rfl, zero_le_one⟩).trans hγ0)
   · exact Subtype.ext ((hβval 1 ⟨zero_le_one, le_rfl⟩).trans hγ1)
 
-end DifferentialGeometry.Geometry.Neck
+end DifferentialGeometry.Geometry.Metric.Product

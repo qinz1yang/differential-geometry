@@ -21,7 +21,7 @@ open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem cover_regular_of_done {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem cover_regular_of_done {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (count : ℕ)
     (model : Fin count → FiniteVolumeHyperbolicModel.{u}) (start : Fin count → ℝ)
     (map : ∀ i (t : ℝ), start i ≤ t → (model i).Carrier → (postStage F.observation t).Carrier)
@@ -32,8 +32,8 @@ theorem cover_regular_of_done {P : OrientedThreeStage.{u}} {g : P.Metric}
           (map i _ hj '' riemannianBallOf (model i).metric (model i).basepoint R)) :
     ∃ N : ℕ, ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r →
-        curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        CurvatureRadius.curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         ∃ (i : Fin count) (hi : start i ≤ s.time),
           p ∈ sliceCast s '' (map i s.time hi ''
             riemannianBallOf (model i).metric (model i).basepoint N) := by
@@ -64,22 +64,22 @@ open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem thick_cast_of_post {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {Q : OrientedThreeStage.{u}} (t : ℝ)
+theorem thick_cast_of_post {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (t : ℝ)
     (h : postStage F.observation t = Q) (m : Q.Metric) (hm : HEq (postMetric F.observation t) m)
     (hp : 0 < t⁻¹) (p : (postStage F.observation t).Carrier) (w r : ℝ)
-    (hcr : curvatureRadius (scaleMetric t⁻¹ hp (postMetric F.observation t)) p = ENNReal.ofReal r)
+    (hcr : CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ hp (postMetric F.observation t)) p = ENNReal.ofReal r)
     (hth : ENNReal.ofReal (w * r ^ 3) ≤
-      ballVolume (scaleMetric t⁻¹ hp (postMetric F.observation t)) p r) :
-    curvatureRadius (scaleMetric t⁻¹ hp m)
-        (cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) h) p) = ENNReal.ofReal r ∧
-      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (scaleMetric t⁻¹ hp m)
-        (cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) h) p) r := by
+      DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ hp (postMetric F.observation t)) p r) :
+    CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ hp m)
+        (cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) h) p) = ENNReal.ofReal r ∧
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ hp m)
+        (cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier) h) p) r := by
   subst h
   obtain rfl := eq_of_heq hm
   exact ⟨hcr, hth⟩
 
-theorem cover_regular {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem cover_regular {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K count : ℕ)
     (model : Fin count → FiniteVolumeHyperbolicModel.{u}) (Tr : ∀ i, HyperbolicTruncation (model i))
     (start : Fin count → ℝ) (α : Fin count → ℝ → ℝ)
@@ -103,9 +103,9 @@ theorem cover_regular {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∃ w0 : ℝ, 0 < w0 ∧ ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ w' : ℝ, w ≤ w' → w' ≤ w0 →
         ∀ (p : (postStage F.observation s.time).Carrier) (r : ℝ), 0 < r →
-          curvatureRadius (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive)
+          CurvatureRadius.curvatureRadius (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive)
             (postMetric F.observation s.time)) p = ENNReal.ofReal r →
-          ENNReal.ofReal (w' * r ^ 3) ≤ ballVolume (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive)
+          ENNReal.ofReal (w' * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive)
             (postMetric F.observation s.time)) p r →
           ∃ (i : Fin count) (hi : start i ≤ s.time),
             p ∈ map i s.time hi '' riemannianBallOf (model i).metric (model i).basepoint w'⁻¹ := by
@@ -127,13 +127,13 @@ theorem cover_regular {P : OrientedThreeStage.{u}} {g : P.Metric}
       (Finset.mem_univ i)).trans ((le_max_right _ _).trans hs)
   obtain ⟨hcr', hth'⟩ := thick_cast_of_post F s.time (postStage_eq_sliceStage s) s.metric
     (postMetric_regularSlice F.observation s) (inv_pos.mpr s.positive) p w' r hcr hth
-  have hthw : ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric (sliceCast s p) r :=
+  have hthw : ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric (sliceCast s p) r :=
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hww' (by positivity))).trans hth'
   obtain ⟨i, hi, x, ⟨y, hy, rfl⟩, hx⟩ :=
     hcov s ((le_max_left _ _).trans hs) (sliceCast s p) r hr hcr' hthw
   have hxp : map i s.time hi y = p := by
     unfold sliceCast at hx
-    have h2 := congrArg (cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier)
+    have h2 := congrArg (cast (congrArg (fun Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} => Q.Carrier)
       (postStage_eq_sliceStage s)).symm) hx
     simpa only [cast_cast, cast_eq] using h2
   subst hxp

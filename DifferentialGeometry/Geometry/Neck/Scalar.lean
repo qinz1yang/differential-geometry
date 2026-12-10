@@ -5,22 +5,22 @@ public import DifferentialGeometry.Geometry.Neck.StandardCap.Curvature
 public import DifferentialGeometry.Geometry.Metric.RadialFrame
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
+open DifferentialGeometry.Geometry.Metric
+
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Neck
 
 set_option autoImplicit false
 noncomputable section
 open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 open scoped Manifold InnerProductSpace
-namespace DifferentialGeometry.Geometry.Neck.StandardCap
-open DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 abbrev Scalar.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Scalar.E4 := EuclideanSpace ℝ (Fin 4)
 
 theorem metricScalarAt_tip (p : Metric.sphere (0 : Scalar.E4) 1) {x : Scalar.E3}
-    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < RicciFlow.Surgery.Topology.standardCapShift) :
+    (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < DifferentialGeometry.Topology.ThreeManifold.EventData.standardCapShift) :
     metricScalarAt metric x = 3 := by
   have h := metricScalarAt_of_constant_sectional metric x (1 / 2)
     (fun u v => metricRm04_tip p hxr hxa u v)
@@ -84,4 +84,4 @@ theorem metricScalarAt_cylindrical {x : Scalar.E3} (hx : transitionEnd ≤ ‖x�
     warpingFunction_eq_sqrt_two hx]
   norm_num
 
-end DifferentialGeometry.Geometry.Neck.StandardCap
+end DifferentialGeometry.Geometry.Neck

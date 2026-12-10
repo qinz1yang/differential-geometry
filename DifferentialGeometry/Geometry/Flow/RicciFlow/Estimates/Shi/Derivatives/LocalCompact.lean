@@ -53,7 +53,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set Filter _root_.Bundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -61,14 +61,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence
-    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ i, IsSolutionOn (S i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
-    (hterminal : ∀ K : Set M, IsCompact K → MetricCPConvergenceOn K 0
+    (hterminal : ∀ K : Set M, IsCompact K → DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 0
       (fun i => (S i).metric b) R R)
     (hcurv : ∀ K : Set M, IsCompact K → ∃ C : ℝ, ∀ᶠ i in atTop,
       ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNormSq 0 ((S i).metric t) x ≤ C)
@@ -97,7 +97,7 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence
     exact hy
   have hcompactR (x : M) (hx : x ∈ K) : IsCompact (riemannianClosedBallOf R x r) :=
     hK'.of_isClosed_subset
-      (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist R x) continuous_const)
+      (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist R x) continuous_const)
       (hball x hx)
   obtain ⟨C₀, hC₀⟩ := hcurv K' hK'
   let B := Real.sqrt (max C₀ 0) + 1
@@ -121,7 +121,7 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence
   have hcapture (x : M) (hx : x ∈ K) :
       riemannianClosedBallOf ((S i).metric b) x (r / 4) ⊆ riemannianClosedBallOf R x r := by
     have hcap := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
-      R ((S i).metric b) (PartialDiffeomorph.refl M) x hr
+      R ((S i).metric b) (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl M) x hr
       (show (0 : ℝ) < 2 by norm_num) (show r / 4 < r / 2 by linarith)
       (hcompactR x hx) (fun _ _ => mem_univ _) (fun y hy v => ?_)
     · change riemannianClosedBallOf ((S i).metric b) x (r / 4) ⊆
@@ -140,7 +140,7 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence
   have hcompact (x : M) (hx : x ∈ K) :
       IsCompact (riemannianClosedBallOf ((S i).metric b) x (r / 4)) :=
     (hcompactR x hx).of_isClosed_subset
-      (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist ((S i).metric b) x)
+      (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist ((S i).metric b) x)
         continuous_const) (hcapture x hx)
   intro m t ht x hx
   have hh := shi_curvDerivNorm_on_terminal_ball (S i) (hS i) hab hB
@@ -149,15 +149,15 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence
     m t ht x (by rw [riemannianClosedBallOf, mem_ofPred_eq, riemannianEDistOf_self]; exact bot_le)
   exact hh
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_eventually_curvDerivNorm_on_compact_of_eventual_interval
-    {D : ℕ → RealTimeInterval} (S : (i : ℕ) → SolutionFamily (I := I) (M := M))
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval} (S : (i : ℕ) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ i, IsSolutionOn (S i) (D i)) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b)
     (hcarrier : ∀ᶠ i in atTop, Icc a b ⊆ (D i).carrier)
     (hregular : ∀ᶠ i in atTop, Ioo a b ⊆ (D i).regular)
-    (hterminal : ∀ K : Set M, IsCompact K → MetricCPConvergenceOn K 0
+    (hterminal : ∀ K : Set M, IsCompact K → DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn K 0
       (fun i => (S i).metric b) R R)
     (hcurv : ∀ K : Set M, IsCompact K → ∃ C : ℝ, ∀ᶠ i in atTop,
       ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNormSq 0 ((S i).metric t) x ≤ C)
@@ -167,12 +167,12 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_eventual_interval
         curvDerivNorm m ((S i).metric t) x ≤ C m := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hcarrier.and hregular)
-  let U : ℕ → SolutionFamily (I := I) (M := M) :=
+  let U : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
     fun i => (S (max i N))
-  have hU (i : ℕ) : IsSolutionOn (U i) (RealTimeInterval.closed a b hab.le) :=
+  have hU (i : ℕ) : IsSolutionOn (U i) (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) :=
     isSolutionOn_timeRestrict (hS (max i N))
       (hN (max i N) (le_max_right i N)).1 (hN (max i N) (le_max_right i N)).2
-  have hterminalU : ∀ L : Set M, IsCompact L → MetricCPConvergenceOn L 0
+  have hterminalU : ∀ L : Set M, IsCompact L → DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn L 0
       (fun i => (U i).metric b) R R := by
     intro L hL ε hε
     obtain ⟨J, hJ⟩ := hterminal L hL ε hε

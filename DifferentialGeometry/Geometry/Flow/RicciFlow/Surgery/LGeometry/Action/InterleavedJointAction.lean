@@ -13,10 +13,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter _root_.MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
@@ -36,27 +36,27 @@ theorem interleaved_flow_joint_families
     (j : Fin (N + 1) ≃ H.StageInterval first last)
     (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
     (W : (k : Fin N) → TopologicalSpace.Opens (H.event (e k).val).incoming.terminalRegularOpen)
-    (DO : Fin (N + 1) → RealTimeInterval) (DS : Fin N → RealTimeInterval)
-    (DT : RealTimeInterval)
+    (DO : Fin (N + 1) → Analysis.TimeInterval.RealTimeInterval) (DS : Fin N → Analysis.TimeInterval.RealTimeInterval)
+    (DT : Analysis.TimeInterval.RealTimeInterval)
     (SO : (k : Fin (N + 1)) →
-      SolutionFamily (I := ThreeModel) (M := (H.stage (j k).val).Carrier))
-    (SS : (k : Fin N) → SolutionFamily (I := ThreeModel) (M := W k))
-    (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage (j k).val).Carrier))
+    (SS : (k : Fin N) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k))
+    (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
     (hSO : ∀ k, IsSolutionOn (SO k) (DO k)) (hSS : ∀ k, IsSolutionOn (SS k) (DS k)) (hST : IsSolutionOn ST DT)
     (alphaO : (k : Fin (N + 1)) → ℝ → (H.stage (j k).val).Carrier)
     (alphaS : (k : Fin N) → ℝ → W k) (alphaT : ℝ → (H.stage first).Carrier)
     (T : ℝ) (s : Fin (2 * N + 3) → ℝ) :
     let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
     let M0 : K → Type u := PieceCarrier H first last j e W;
-    let D0 : K → RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
-    let S0 : (k : K) → SolutionFamily (I := ThreeModel) (M := M0 k) :=
+    let D0 : K → Analysis.TimeInterval.RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
+    let S0 : (k : K) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M0 k) :=
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
     let alpha0 : (k : K) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO k) (Sum.rec (fun k => alphaS k) (fun _ => alphaT));
     let q := interleavedPieceEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (q.symm i);
-    let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (q.symm i);
-    let S : (i : Fin (2 * N + 2)) → SolutionFamily (I := ThreeModel) (M := M i) :=
+    let D : Fin (2 * N + 2) → Analysis.TimeInterval.RealTimeInterval := fun i => D0 (q.symm i);
+    let S : (i : Fin (2 * N + 2)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M i) :=
       fun i => S0 (q.symm i);
     let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (q.symm i);
     (∀ i, IsSolutionOn (S i) (D i)) ∧
@@ -66,11 +66,11 @@ theorem interleaved_flow_joint_families
     ∀ f : (i : Fin (2 * N + 2)) → P × ℝ → M i,
       let g := (Equiv.piCongrLeft' (fun k => P × ℝ → M0 k) q).symm f;
       (∀ i z r, f i (z, r) = g (q.symm i) (z, r)) ∧
-      ((∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel (8 : ℕ) (f i)) →
-        (∀ k, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel (8 : ℕ) (g (.inl k))) ∧
-        (∀ k, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel (8 : ℕ)
+      ((∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (8 : ℕ) (f i)) →
+        (∀ k, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (8 : ℕ) (g (.inl k))) ∧
+        (∀ k, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (8 : ℕ)
           (g (.inr (.inl k)))) ∧
-        ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel (8 : ℕ) (g (.inr (.inr 0)))) ∧
+        ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (8 : ℕ) (g (.inr (.inr 0)))) ∧
       ((∀ i r, r ∈ Icc (s i.castSucc) (s i.succ) →
           (fun t => f i (0, t)) =ᶠ[𝓝 r] alpha i) →
         (∀ k r, r ∈ Icc (s (q (.inl k)).castSucc) (s (q (.inl k)).succ) →
@@ -110,7 +110,7 @@ theorem interleaved_flow_joint_families
   refine ⟨fun i z r => congrFun (hg i).symm (z, r), ?_, ?_, ?_⟩
   · intro hf
     have hgSmooth (k : K) :
-        ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel (8 : ℕ) (g k) := by
+        ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (8 : ℕ) (g k) := by
       obtain ⟨i, rfl⟩ := q.symm.surjective k
       rw [hg]
       exact hf i
@@ -197,4 +197,4 @@ theorem interleaved_flow_joint_families
     simpa only [Fintype.sum_sum_type, Fin.sum_univ_one, hAO, hAS, hAT,
       ← add_assoc] using hsplit
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -9,14 +9,13 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public section
 
 noncomputable section
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u
 
@@ -25,11 +24,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem exists_bufferedCanonical_of_shrinkingSphericalSpaceFormFlow
-    (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P)
-    (hbase : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1)
+    (P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P)
+    (hbase : PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P 1)
     {alpha : ℝ} (ha : 0 < alpha) (H : ℝ) :
-    Nonempty (BufferedCanonical P.S ancientTimeInterval alpha
+    Nonempty (BufferedCanonical P.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval alpha
       (max (2 * (Real.pi / Real.sqrt (1 / 6)) + 1) 2 + 1) H P.basepoint 0) := by
   let eps := min alpha 1 / 2
   have heps : 0 < eps := by dsimp [eps]; positivity

@@ -20,7 +20,7 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
@@ -39,7 +39,7 @@ end CutCoreGeometry
 
 namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem removedBand_isOpen (a : E.trace.tubes.Index) :
     IsOpen (E.trace.tubes.removedBand a) := by
@@ -48,7 +48,7 @@ theorem removedBand_isOpen (a : E.trace.tubes.Index) :
   rintro _ ⟨z, hz, rfl⟩
   apply Topology.immersion_image_mem_nhds
     ((E.tube_smooth a).isImmersion.isImmersionAt z)
-  · simp [ThreeSpace, Module.finrank_prod]
+  · simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, Module.finrank_prod]
   · change z ∈ ((𝓡 2).prod (𝓡∂ 1)).interior TubeDomain
     rw [ModelWithCorners.interior_prod]
     exact ⟨BoundarylessManifold.isInteriorPoint,
@@ -154,7 +154,7 @@ def childCoreIntoParent (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, E
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
 
 abbrev ChildCapBoundary (c : ConnectedComponents Q.Carrier) :=
-  {b : E.trace.tubes.Boundary // ∀ y : Sphere 2,
+  {b : E.trace.tubes.Boundary // ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
     ConnectedComponents.mk (E.trace.tubes.coreBoundarySphere b y) = E.childCoreComponent c}
 
 theorem childCap_mapsTo_child (c : ConnectedComponents Q.Carrier)
@@ -163,9 +163,9 @@ theorem childCap_mapsTo_child (c : ConnectedComponents Q.Carrier)
       E.trace.presentation (E.trace.capping.cap b.1 x) = Sum.inl q.1 := by
   classical
   let : ConnectedSpace Topology.Manifold.ThreeBall := isConnected_iff_connectedSpace.mp
-    ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩)
-  let y : Sphere 2 := ⟨EuclideanSpace.single 0 1, by
-    simp [Sphere, PiLp.norm_single]⟩
+    ((convex_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1).isConnected ⟨0, by simp⟩)
+  let y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := ⟨EuclideanSpace.single 0 1, by
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere, PiLp.norm_single]⟩
   let z : E.ChildCore c :=
     ⟨E.trace.tubes.coreBoundarySphere b.1 (E.trace.capping.attaching b.1 y), b.2 _⟩
   let q := E.childCoreInclusionFun c z
@@ -241,7 +241,7 @@ theorem childCap_isEmbedding (c : ConnectedComponents Q.Carrier) (b : E.ChildCap
   exact E.trace.presentation.isEmbedding.comp (E.trace.capping.capEmbedding b.1)
 
 theorem childCap_boundary_eq (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c)
-    (y : Sphere 2) : E.childCap c b (Topology.Manifold.sphereToThreeBall y) =
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : E.childCap c b (Topology.Manifold.sphereToThreeBall y) =
       E.childCoreInclusion c
         ⟨E.trace.tubes.coreBoundarySphere b.1 (E.trace.capping.attaching b.1 y), b.2 _⟩ := by
   apply Subtype.ext
@@ -316,7 +316,7 @@ theorem range_childCoreInclusion_union_range_childCap
   classical
   have hball : ConnectedSpace Topology.Manifold.ThreeBall :=
     isConnected_iff_connectedSpace.mp
-      ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩)
+      ((convex_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1).isConnected ⟨0, by simp⟩)
   obtain ⟨q, rfl⟩ := ConnectedComponents.surjective_coe c
   refine Set.eq_univ_of_forall fun v => ?_
   have hv : E.trace.presentation.symm (Sum.inl v.1) ∈
@@ -369,18 +369,18 @@ theorem range_childCoreInclusion_union_range_childCap
       rw [hcap, ← hz]
     have hpre : IsPreconnected (Set.range (E.trace.capping.cap b)) :=
       isPreconnected_range (E.trace.capping.cap b).continuous
-    have hsame : ∀ y : Sphere 2,
+    have hsame : ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
         ConnectedComponents.mk (E.trace.capping.cap b (Topology.Manifold.sphereToThreeBall y)) =
           ConnectedComponents.mk (E.trace.capping.cap b z) := fun y =>
       ConnectedComponents.coe_eq_coe'.mpr
         (hpre.subset_connectedComponent (Set.mem_range_self z)
           (Set.mem_range_self (Topology.Manifold.sphereToThreeBall y)))
-    have hbound : ∀ y : Sphere 2,
+    have hbound : ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
         ConnectedComponents.mk (E.trace.tubes.coreBoundarySphere b y) =
           E.childCoreComponent (ConnectedComponents.mk q) := by
       intro y
       have hpreB : IsPreconnected (Set.range (E.trace.tubes.coreBoundarySphere b)) := by
-        have hsphere : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
+        have hsphere : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
           (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)
             (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))
         exact isPreconnected_range (E.trace.tubes.coreBoundarySphere b).continuous
@@ -408,7 +408,7 @@ theorem range_childCoreInclusion_union_range_childCap
 
 theorem retainedBoundary_of_mem_childCapBoundary
     (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    ∀ y : Sphere 2, E.trace.tubes.coreBoundarySphere b.1 y ∈ E.trace.retainedCore := by
+    ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, E.trace.tubes.coreBoundarySphere b.1 y ∈ E.trace.retainedCore := by
   have hcoreCompact : CompactSpace E.trace.tubes.core := E.core_compact
   have hcoreConnected : LocallyConnectedSpace E.trace.tubes.core := E.core_locallyConnected
   have hNt2 : T2Space N.Carrier := N.hausdorff
@@ -418,7 +418,7 @@ end SmoothCutCapTransition
 
 namespace SmoothCutCapTransition
 
-theorem childParent_congr {P Q D N P' Q' D' N' : OrientedThreeStage.{u}}
+theorem childParent_congr {P Q D N P' Q' D' N' : EventData.OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (F : SmoothCutCapTransition P' Q' D' N')
     (hp : P = P') (hq : Q = Q') (hd : D = D') (hn : N = N') (hEF : HEq E F)
     (c : ConnectedComponents Q.Carrier) :
@@ -432,7 +432,7 @@ theorem childParent_congr {P Q D N P' Q' D' N' : OrientedThreeStage.{u}}
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 end
 end CutCapCompletionChildParent
 section CutCapCompletionCoreCapOppositeSides
@@ -612,7 +612,7 @@ noncomputable section
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
@@ -642,15 +642,15 @@ private theorem closedCell_mem_closure_ballInterior (z : DifferentialGeometry.To
   exact z.property
 
 theorem SmoothCutCapCompletion.retained_complement_of_sphericalCapping
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    {P Q D N : EventData.OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
     (K : DifferentialGeometry.Topology.SphericalCapping P.toClosedOrientedManifold
-      N.toClosedOrientedManifold (SphericalTubeSystem.ofSmoothCutCapTransition X)) :
-    (interior {q : Q.Carrier | ∃ x : (SphericalTubeSystem.ofSmoothCutCapTransition X).core,
+      N.toClosedOrientedManifold (Defs.SphericalTubeSystem.ofSmoothCutCapTransition X)) :
+    (interior {q : Q.Carrier | ∃ x : (Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).core,
       X.presentation (K.coreInclusion x) = Sum.inl q})ᶜ =
       {q : Q.Carrier | ∃ b, ∃ z : DifferentialGeometry.Topology.ClosedCell 3,
         X.presentation (K.cap b z) = Sum.inl q} := by
   classical
-  let T := SphericalTubeSystem.ofSmoothCutCapTransition X
+  let T := Defs.SphericalTubeSystem.ofSmoothCutCapTransition X
   let e := X.presentation
   let S : Set Q.Carrier := {q | ∃ x : T.core, e (K.coreInclusion x) = Sum.inl q}
   let Tc : Set Q.Carrier := {q | ∃ b : T.Boundary,
@@ -775,10 +775,10 @@ theorem SmoothCutCapCompletion.retained_complement_of_sphericalCapping
   exact hq (hsub hqT)
 
 theorem SmoothCutCapCompletion.every_component_meets_core_of_sphericalCappingCompletion
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    {P Q D N : EventData.OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
     (h : SphericalCappingCompletion X) :
     ∀ c : ConnectedComponents Q.Carrier,
-      ∃ x : (SphericalTubeSystem.ofSmoothCutCapTransition X).core, ∃ q : Q.Carrier,
+      ∃ x : (Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).core, ∃ q : Q.Carrier,
         X.presentation (h.capping.coreInclusion x) = Sum.inl q ∧ ConnectedComponents.mk q = c := by
   intro c
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (X.childCoreComponent c)
@@ -788,16 +788,16 @@ theorem SmoothCutCapCompletion.every_component_meets_core_of_sphericalCappingCom
   exact hy
 
 theorem SmoothCutCapCompletion.retained_complement_of_sphericalCappingCompletion
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    {P Q D N : EventData.OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
     (h : SphericalCappingCompletion X) :
-    (interior {q : Q.Carrier | ∃ x : (SphericalTubeSystem.ofSmoothCutCapTransition X).core,
+    (interior {q : Q.Carrier | ∃ x : (Defs.SphericalTubeSystem.ofSmoothCutCapTransition X).core,
       X.presentation (h.capping.coreInclusion x) = Sum.inl q})ᶜ =
       {q : Q.Carrier | ∃ b, ∃ z : DifferentialGeometry.Topology.ClosedCell 3,
         X.presentation (h.capping.cap b z) = Sum.inl q} :=
   SmoothCutCapCompletion.retained_complement_of_sphericalCapping X h.capping
 
 def SmoothCutCapCompletion.ofSphericalCappingCompletion
-    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    {P Q D N : EventData.OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
     (h : SphericalCappingCompletion X) : SmoothCutCapCompletion X where
   toSphericalCappingCompletion := h
   every_component_meets_core :=
@@ -806,4 +806,4 @@ def SmoothCutCapCompletion.ofSphericalCappingCompletion
     SmoothCutCapCompletion.retained_complement_of_sphericalCappingCompletion X h
   presentation_positive := X.presentation_positive_toSurgery
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

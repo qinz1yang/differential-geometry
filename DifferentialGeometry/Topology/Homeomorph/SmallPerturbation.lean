@@ -119,7 +119,7 @@ theorem exists_continuous_pos_surjective_of_dist_lt {X : Type*} [MetricSpace X]
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.Homeomorph
 
 export DifferentialGeometry.Topology (image_frontier_of_continuous_injective_isOpenMap_of_isCompact exists_continuous_pos_surjective_of_dist_lt)
 
@@ -223,4 +223,4 @@ theorem exists_continuousOn_pos_image_eq_of_dist_lt
       obtain ⟨z, hz⟩ := hg ⟨y, hyV⟩
       exact ⟨e.symm z, (e.symm z).property, congrArg Subtype.val hz⟩
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.Homeomorph

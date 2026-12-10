@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
 set_option autoImplicit false
 noncomputable section
 universe u v w
-namespace DifferentialGeometry.GroupTheory
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 open Monoid.CoprodI
 
 theorem exists_pairWord {ι : Type u} (M : ι → Type v) [∀ i, Monoid (M i)]
@@ -137,4 +137,4 @@ theorem freeFactor_fg_complement {G H : Type u} [Group G] [Group H] [Group.FG H]
   obtain ⟨hg, hk⟩ := fg_factors_of_equiv_coprod e
   exact ⟨hg, K, hK, hk, ⟨e⟩⟩
 
-end DifferentialGeometry.GroupTheory
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

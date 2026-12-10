@@ -11,7 +11,6 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -19,18 +18,18 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
-  [FiniteDimensional ℝ E] [IsManifold I ∞ M] {D : RealTimeInterval}
+  [FiniteDimensional ℝ E] [IsManifold I ∞ M] {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem lRegularizedLagrangian_eq_physical_density
-    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (alpha : ℝ → M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (alpha : ℝ → M)
     {r : ℝ} (hr : 0 < r) :
     lRegularizedLagrangian S T alpha r = 2 * r ^ 2 *
       (S.scalar (T - r ^ 2) (alpha r) +
         (S.metric (T - r ^ 2)).inner (alpha r)
-          (lVelocity (I := I) (fun t => alpha (Real.sqrt (T - t))) (T - r ^ 2))
-          (lVelocity (I := I) (fun t => alpha (Real.sqrt (T - t))) (T - r ^ 2))) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun t => alpha (Real.sqrt (T - t))) (T - r ^ 2))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun t => alpha (Real.sqrt (T - t))) (T - r ^ 2))) := by
   have hvel := Geometry.Metric.lVelocity_comp_affine_time (I := I)
     (squareRootReparametrization alpha) T (-1) (T - r ^ 2) (by norm_num)
   have hfun : (fun t : ℝ => squareRootReparametrization alpha (T + t / (-1))) =
@@ -43,10 +42,10 @@ private theorem lRegularizedLagrangian_eq_physical_density
   have hsq := lVelocity_squareRootReparametrization_of_pos (I := I) alpha (sq_pos_of_pos hr)
   rw [Real.sqrt_sq hr.le] at hsq
   let v : TangentSpace I (alpha r) :=
-    lVelocity (I := I) (squareRootReparametrization alpha) (r ^ 2)
-  have hsq' : lVelocity (I := I) alpha r = (2 * r) • v := by
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (squareRootReparametrization alpha) (r ^ 2)
+  have hsq' : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r = (2 * r) • v := by
     with_unfolding_all exact hsq
-  have hvel' : lVelocity (I := I) (fun t => alpha (Real.sqrt (T - t))) (T - r ^ 2) =
+  have hvel' : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun t => alpha (Real.sqrt (T - t))) (T - r ^ 2) =
       (-v : TangentSpace I (alpha r)) := by
     with_unfolding_all exact hvel
   unfold lRegularizedLagrangian
@@ -55,7 +54,7 @@ private theorem lRegularizedLagrangian_eq_physical_density
   ring
 
 theorem sqrt_mul_unweighted_action_le_lRegularizedAction
-    (S : SolutionFamily (I := I) (M := M)) (T b s : ℝ) (hbs : b ≤ s) (hsT : s ≤ T)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T b s : ℝ) (hbs : b ≤ s) (hsT : s ≤ T)
     (alpha : ℝ → M)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume
       (Real.sqrt (T - s)) (Real.sqrt (T - b)))
@@ -64,16 +63,16 @@ theorem sqrt_mul_unweighted_action_le_lRegularizedAction
       (∫⁻ t in Ioc b s, ENNReal.ofReal
         (S.scalar t (alpha (Real.sqrt (T - t))) +
           (S.metric t).inner (alpha (Real.sqrt (T - t)))
-            (lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t)
-            (lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t))) ≤
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t))) ≤
       ENNReal.ofReal (lRegularizedAction S T alpha
         (Real.sqrt (T - s)) (Real.sqrt (T - b))) := by
   let a := Real.sqrt (T - s)
   let c := Real.sqrt (T - b)
   let U := fun t : ℝ => S.scalar t (alpha (Real.sqrt (T - t))) +
     (S.metric t).inner (alpha (Real.sqrt (T - t)))
-      (lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t)
-      (lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t)
   have ha : 0 ≤ a := Real.sqrt_nonneg _
   have hc : 0 ≤ c := Real.sqrt_nonneg _
   have hac : a ≤ c := Real.sqrt_le_sqrt (sub_le_sub_left hbs T)

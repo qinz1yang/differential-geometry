@@ -22,16 +22,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem exists_isSolutionOn_extension_past_right_endpoint [CompactSpace M] {a b : ℝ}
-    (hab : a < b) (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closed a b hab.le))
+    (hab : a < b) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le))
     (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc a b ×ˢ (univ : Set M))) :
     ∃ d : ℝ, ∃ hbd : b < d,
-      ∃ S' : SolutionFamily (I := I) (M := M),
-        IsSolutionOn S' (RealTimeInterval.closed a d (hab.trans hbd).le) ∧ (∀ t ≤ b, S'.metric t = S.metric t) ∧
+      ∃ S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M),
+        IsSolutionOn S' (Analysis.TimeInterval.RealTimeInterval.closed a d (hab.trans hbd).le) ∧ (∀ t ≤ b, S'.metric t = S.metric t) ∧
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
           (fun q : ℝ × M => (⟨q.2, (S'.metric q.1).inner q.2⟩ :
             TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -54,7 +54,7 @@ theorem exists_isSolutionOn_extension_past_right_endpoint [CompactSpace M] {a b 
     intro t ht x v w
     have hd := metricDerivAt S hS ⟨t, ht⟩ x v w
     have hr := metricRicciAt_apply_eq_ricciTensor (S.metric t) x v w
-    dsimp only [SolutionFamily.ricciAt] at hd
+    dsimp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] at hd
     erw [hr] at hd
     exact hd
   have hpdeR : ∀ t ∈ Ioo b d, ∀ x : M, ∀ v w : TangentSpace I x,
@@ -73,27 +73,26 @@ end DifferentialGeometry.RicciFlow
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D₁ D₂ : RealTimeInterval}
+  {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval}
 
-theorem lRegularizedAccel_congr {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} {T s : ℝ}
+theorem lRegularizedAccel_congr {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T s : ℝ}
     (h : S₁.metric (T - s ^ 2) = S₂.metric (T - s ^ 2)) :
     lRegularizedAccel S₁ T s = lRegularizedAccel S₂ T s := by
   have hscalar : S₁.scalar (T - s ^ 2) = S₂.scalar (T - s ^ 2) := by
-    unfold SolutionFamily.scalar
+    unfold DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar
     rw [h]
   funext x A
   simp only [lRegularizedAccel, h, hscalar]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsLRegularizedGeodesicOn.of_metric_eq {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} {T : ℝ} {alpha : ℝ → M} {J : Set ℝ}
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem IsLRegularizedGeodesicOn.of_metric_eq {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : ℝ} {alpha : ℝ → M} {J : Set ℝ}
     (h : IsLRegularizedGeodesicOn S₁ D₁ T alpha J)
     (hreg : ∀ s ∈ J, T - s ^ 2 ∈ D₂.regular)
     (hmetric : ∀ s ∈ J, S₁.metric (T - s ^ 2) = S₂.metric (T - s ^ 2)) :
@@ -104,16 +103,16 @@ theorem IsLRegularizedGeodesicOn.of_metric_eq {S₁ : SolutionFamily (I := I) (M
   rw [← hmetric s hs, ← lRegularizedAccel_congr (hmetric s hs)]
   exact hacc
 
-theorem IsLRegularizedCurveOn.of_metric_eq {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} {T : ℝ} {alpha : ℝ → M} {J : Set ℝ} {x : M}
+theorem IsLRegularizedCurveOn.of_metric_eq {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : ℝ} {alpha : ℝ → M} {J : Set ℝ} {x : M}
     {Z : TangentSpace I x} (h : IsLRegularizedCurveOn S₁ D₁ T alpha J x Z)
     (hreg : ∀ s ∈ J, T - s ^ 2 ∈ D₂.regular)
     (hmetric : ∀ s ∈ J, S₁.metric (T - s ^ 2) = S₂.metric (T - s ^ 2)) :
     IsLRegularizedCurveOn S₂ D₂ T alpha J x Z :=
   ⟨h.1, h.2.1, h.2.2.of_metric_eq hreg hmetric⟩
 
-theorem HasLRegularizedCurveAt.of_metric_eq_of_le {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} {T s : ℝ} {x : M} {Z : TangentSpace I x}
+theorem HasLRegularizedCurveAt.of_metric_eq_of_le {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T s : ℝ} {x : M} {Z : TangentSpace I x}
     (h : HasLRegularizedCurveAt S₁ D₁ T x Z s)
     (hreg : ∀ t ≤ T, t ∈ D₁.regular → t ∈ D₂.regular)
     (hmetric : ∀ t ≤ T, t ∈ D₁.regular → S₁.metric t = S₂.metric t) :
@@ -123,8 +122,8 @@ theorem HasLRegularizedCurveAt.of_metric_eq_of_le {S₁ : SolutionFamily (I := I
   · exact fun r hr => hreg _ (sub_le_self T (sq_nonneg r)) (halpha.2.2 r hr).1
   · exact fun r hr => hmetric _ (sub_le_self T (sq_nonneg r)) (halpha.2.2 r hr).1
 
-theorem lRegularizedDomain_eq_of_metric_eq_of_le {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} {T : ℝ}
+theorem lRegularizedDomain_eq_of_metric_eq_of_le {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : ℝ}
     (hreg : ∀ t ≤ T, t ∈ D₁.regular ↔ t ∈ D₂.regular)
     (hmetric : ∀ t ≤ T, t ∈ D₁.regular → S₁.metric t = S₂.metric t)
     (x : M) (Z : TangentSpace I x) :
@@ -135,8 +134,8 @@ theorem lRegularizedDomain_eq_of_metric_eq_of_le {S₁ : SolutionFamily (I := I)
     fun h => HasLRegularizedCurveAt.of_metric_eq_of_le h (fun t ht => (hreg t ht).2)
       (fun t ht h₂ => (hmetric t ht ((hreg t ht).2 h₂)).symm)⟩
 
-theorem lRegularizedCurve_eq_of_metric_eq_of_le {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} (hS₂ : IsSolutionOn S₂ D₂) {T : ℝ}
+theorem lRegularizedCurve_eq_of_metric_eq_of_le {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS₂ : IsSolutionOn S₂ D₂) {T : ℝ}
     (hreg : ∀ t ≤ T, t ∈ D₁.regular ↔ t ∈ D₂.regular)
     (hmetric : ∀ t ≤ T, t ∈ D₁.regular → S₁.metric t = S₂.metric t)
     (x : M) (Z : TangentSpace I x) :
@@ -156,8 +155,8 @@ theorem lRegularizedCurve_eq_of_metric_eq_of_le {S₁ : SolutionFamily (I := I) 
     unfold lRegularizedCurve
     rw [dite_eq_right h, dite_eq_right h']
 
-theorem lExp_eq_of_metric_eq_of_le {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} (hS₂ : IsSolutionOn S₂ D₂) {T : ℝ}
+theorem lExp_eq_of_metric_eq_of_le {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS₂ : IsSolutionOn S₂ D₂) {T : ℝ}
     (hreg : ∀ t ≤ T, t ∈ D₁.regular ↔ t ∈ D₂.regular)
     (hmetric : ∀ t ≤ T, t ∈ D₁.regular → S₁.metric t = S₂.metric t)
     (x : M) (Z : TangentSpace I x) :
@@ -166,8 +165,8 @@ theorem lExp_eq_of_metric_eq_of_le {S₁ : SolutionFamily (I := I) (M := M)}
   change lRegularizedCurve S₁ D₁ T x Z (Real.sqrt tau) = lRegularizedCurve S₂ D₂ T x Z (Real.sqrt tau)
   rw [lRegularizedCurve_eq_of_metric_eq_of_le hS₂ hreg hmetric x Z]
 
-theorem lExpDomain_eq_of_metric_eq_of_le {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} {T : ℝ}
+theorem lExpDomain_eq_of_metric_eq_of_le {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : ℝ}
     (hreg : ∀ t ≤ T, t ∈ D₁.regular ↔ t ∈ D₂.regular)
     (hmetric : ∀ t ≤ T, t ∈ D₁.regular → S₁.metric t = S₂.metric t)
     (x : M) (Z : TangentSpace I x) :
@@ -180,48 +179,48 @@ section Closed
 variable {a d₁ d₂ T : ℝ} {h₁ : a ≤ d₁} {h₂ : a ≤ d₂}
 
 theorem lRegularizedDomain_eq_of_closed_metric_eq
-    {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)}
+    {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hT₁ : T < d₁) (hT₂ : T < d₂)
     (hmetric : ∀ t ∈ Ioc a T, S₁.metric t = S₂.metric t)
     (x : M) (Z : TangentSpace I x) :
-    lRegularizedDomain S₁ (RealTimeInterval.closed a d₁ h₁) T x Z = lRegularizedDomain S₂ (RealTimeInterval.closed a d₂ h₂) T x Z :=
+    lRegularizedDomain S₁ (Analysis.TimeInterval.RealTimeInterval.closed a d₁ h₁) T x Z = lRegularizedDomain S₂ (Analysis.TimeInterval.RealTimeInterval.closed a d₂ h₂) T x Z :=
   lRegularizedDomain_eq_of_metric_eq_of_le
     (fun t ht => (⟨fun h => ⟨h.1, ht.trans_lt hT₂⟩, fun h => ⟨h.1, ht.trans_lt hT₁⟩⟩ :
-      t ∈ (RealTimeInterval.closed a d₁ h₁).regular ↔
-        t ∈ (RealTimeInterval.closed a d₂ h₂).regular))
+      t ∈ (Analysis.TimeInterval.RealTimeInterval.closed a d₁ h₁).regular ↔
+        t ∈ (Analysis.TimeInterval.RealTimeInterval.closed a d₂ h₂).regular))
     (fun t ht h => hmetric t ⟨h.1, ht⟩) x Z
 
 theorem lRegularizedCurve_eq_of_closed_metric_eq
-    {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)}
-    (hS₂ : IsSolutionOn S₂ (RealTimeInterval.closed a d₂ h₂)) (hT₁ : T < d₁) (hT₂ : T < d₂)
+    {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS₂ : IsSolutionOn S₂ (Analysis.TimeInterval.RealTimeInterval.closed a d₂ h₂)) (hT₁ : T < d₁) (hT₂ : T < d₂)
     (hmetric : ∀ t ∈ Ioc a T, S₁.metric t = S₂.metric t)
     (x : M) (Z : TangentSpace I x) :
-    lRegularizedCurve S₁ (RealTimeInterval.closed a d₁ h₁) T x Z = lRegularizedCurve S₂ (RealTimeInterval.closed a d₂ h₂) T x Z :=
+    lRegularizedCurve S₁ (Analysis.TimeInterval.RealTimeInterval.closed a d₁ h₁) T x Z = lRegularizedCurve S₂ (Analysis.TimeInterval.RealTimeInterval.closed a d₂ h₂) T x Z :=
   lRegularizedCurve_eq_of_metric_eq_of_le hS₂
     (fun t ht => (⟨fun h => ⟨h.1, ht.trans_lt hT₂⟩, fun h => ⟨h.1, ht.trans_lt hT₁⟩⟩ :
-      t ∈ (RealTimeInterval.closed a d₁ h₁).regular ↔
-        t ∈ (RealTimeInterval.closed a d₂ h₂).regular))
+      t ∈ (Analysis.TimeInterval.RealTimeInterval.closed a d₁ h₁).regular ↔
+        t ∈ (Analysis.TimeInterval.RealTimeInterval.closed a d₂ h₂).regular))
     (fun t ht h => hmetric t ⟨h.1, ht⟩) x Z
 
 end Closed
 
 theorem exists_closed_end_lRegularized_extension [CompactSpace M] {a b : ℝ} (hab : a < b)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn S (RealTimeInterval.closed a b hab.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le))
     (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc a b ×ˢ (univ : Set M))) :
     ∃ d : ℝ, ∃ hbd : b < d,
-      ∃ S' : SolutionFamily (I := I) (M := M),
-        IsSolutionOn S' (RealTimeInterval.closed a d (hab.trans hbd).le) ∧ (∀ t ≤ b, S'.metric t = S.metric t) ∧
-        (∀ x : M, ∀ Z : TangentSpace I x, (0 : ℝ) ∈ lRegularizedDomain S' (RealTimeInterval.closed a d (hab.trans hbd).le) b x Z) ∧
+      ∃ S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M),
+        IsSolutionOn S' (Analysis.TimeInterval.RealTimeInterval.closed a d (hab.trans hbd).le) ∧ (∀ t ≤ b, S'.metric t = S.metric t) ∧
+        (∀ x : M, ∀ Z : TangentSpace I x, (0 : ℝ) ∈ lRegularizedDomain S' (Analysis.TimeInterval.RealTimeInterval.closed a d (hab.trans hbd).le) b x Z) ∧
         ∀ T < b, ∀ x : M, ∀ Z : TangentSpace I x,
-          lRegularizedDomain S' (RealTimeInterval.closed a d (hab.trans hbd).le) T x Z = lRegularizedDomain S (RealTimeInterval.closed a b hab.le) T x Z ∧
-            lRegularizedCurve S' (RealTimeInterval.closed a d (hab.trans hbd).le) T x Z = lRegularizedCurve S (RealTimeInterval.closed a b hab.le) T x Z := by
+          lRegularizedDomain S' (Analysis.TimeInterval.RealTimeInterval.closed a d (hab.trans hbd).le) T x Z = lRegularizedDomain S (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) T x Z ∧
+            lRegularizedCurve S' (Analysis.TimeInterval.RealTimeInterval.closed a d (hab.trans hbd).le) T x Z = lRegularizedCurve S (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) T x Z := by
   obtain ⟨d, hbd, S', hS', hmetric, -⟩ :=
     exists_isSolutionOn_extension_past_right_endpoint hab S hS hjoint
   refine ⟨d, hbd, S', hS', hmetric, fun x Z =>

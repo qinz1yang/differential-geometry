@@ -16,8 +16,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold DifferentialGeometry DifferentialGeometry.RicciFlow.Surgery.Topology
-  DifferentialGeometry.Geometry.Riemannian
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.EventData
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime

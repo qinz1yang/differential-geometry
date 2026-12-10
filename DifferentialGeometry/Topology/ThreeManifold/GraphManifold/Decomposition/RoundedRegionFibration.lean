@@ -83,7 +83,7 @@ theorem roundedRegionProj_spec (q : (R.roundedRegionPiece j).Piece) :
   ⟨(R.roundedPieceDomain j q).2, rfl⟩
 
 theorem contMDiff_roundedRegionProj :
-    ContMDiff (𝓡∂ 3) (SurfaceModel.model (R.roundedBaseSurface j).kind) ∞
+    ContMDiff (𝓡∂ 3) (Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind) ∞
       (R.roundedRegionProj j) :=
   contMDiff_roundedBaseSurface_iff.mpr (R.proj_smooth.comp (R.contMDiff_roundedPieceDomain j))
 
@@ -98,11 +98,11 @@ theorem roundedRegionProj_surjective : Surjective (R.roundedRegionProj j) := by
 theorem roundedRegionPiece_boundary_eq :
     (𝓡∂ 3).boundary (R.roundedRegionPiece j).Piece =
       R.roundedRegionProj j ⁻¹'
-        (SurfaceModel.model (R.roundedBaseSurface j).kind).boundary
+        (Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind).boundary
           (R.roundedBaseSurface j).Carrier := by
   ext q
   change (𝓡∂ 3).IsBoundaryPoint q ↔
-    (SurfaceModel.model (R.roundedBaseSurface j).kind).IsBoundaryPoint (R.roundedRegionProj j q)
+    (Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind).IsBoundaryPoint (R.roundedRegionProj j q)
   rw [roundedRegionPiece_isBoundaryPoint_iff, roundedBaseSurface_isBoundaryPoint_iff,
     R.roundedBaseIncl_roundedRegionProj, ← R.roundedFunction_apply, R.roundedPieceDomain_val]
 
@@ -208,7 +208,7 @@ theorem roundedTrivFun_roundedTrivInv (b : (R.roundedBaseSurface j).Carrier)
 
 theorem contMDiff_roundedTrivFun (b : (R.roundedBaseSurface j).Carrier) :
     ContMDiff (R.roundedRegionPiece j).toCarrier.model
-      ((SurfaceModel.model (R.roundedBaseSurface j).kind).prod (𝓡 1)) ∞
+      ((Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind).prod (𝓡 1)) ∞
       (R.roundedTrivFun j b) := by
   have hval : ContMDiff (R.roundedRegionPiece j).toCarrier.model
       (R.roundedRegionPiece j).toCarrier.model ∞
@@ -223,13 +223,13 @@ theorem contMDiff_roundedTrivFun (b : (R.roundedBaseSurface j).Carrier) :
     exact (R.contMDiff_roundedPieceDomain j).comp hval
 
 theorem contMDiff_roundedTrivInv (b : (R.roundedBaseSurface j).Carrier) :
-    ContMDiff ((SurfaceModel.model (R.roundedBaseSurface j).kind).prod (𝓡 1))
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind).prod (𝓡 1))
       (R.roundedRegionPiece j).toCarrier.model ∞ (R.roundedTrivInv j b) := by
   refine (ContMDiff.subtypeVal_comp_iff (R.RoundedTrivSource j b) _).mp ?_
   refine (ContMDiff.subtypeVal_comp_iff
     (⊤ : TopologicalSpace.Opens (R.roundedRegionPiece j).toCarrier.Carrier) _).mp ?_
   refine contMDiff_roundedPiece_iff.mpr ?_
-  have hN : ContMDiff ((SurfaceModel.model (R.roundedBaseSurface j).kind).prod (𝓡 1))
+  have hN : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind).prod (𝓡 1))
       ((𝓡 2).prod (𝓡 1)) ∞
       (fun p : (R.roundedFibreNeighborhood j b) × Circle =>
         ((⟨R.roundedBaseIncl j p.1.1, p.1.2⟩ : R.neighborhood (R.roundedBaseIncl j b)), p.2)) := by
@@ -241,7 +241,7 @@ theorem contMDiff_roundedTrivInv (b : (R.roundedBaseSurface j).Carrier) :
 
 def roundedTrivialization (b : (R.roundedBaseSurface j).Carrier) :
     R.RoundedTrivSource j b ≃ₘ⟮(R.roundedRegionPiece j).toCarrier.model,
-      (SurfaceModel.model (R.roundedBaseSurface j).kind).prod (𝓡 1)⟯
+      (Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind).prod (𝓡 1)⟯
       ((R.roundedFibreNeighborhood j b) × Circle) where
   toFun := R.roundedTrivFun j b
   invFun := R.roundedTrivInv j b
@@ -250,7 +250,7 @@ def roundedTrivialization (b : (R.roundedBaseSurface j).Carrier) :
   contMDiff_toFun := R.contMDiff_roundedTrivFun j b
   contMDiff_invFun := R.contMDiff_roundedTrivInv j b
 
-def roundedRegionFibration : CircleFibration (R.roundedRegionPiece j).toCarrier ⊤ where
+def roundedRegionFibration : Geometrization.GraphPresentation.CircleFibration (R.roundedRegionPiece j).toCarrier ⊤ where
   base := R.roundedBaseSurface j
   projection := R.roundedTopProjection j
   surjective c := by
@@ -273,21 +273,21 @@ theorem roundedRegionFibration_projection
     (R.roundedRegionFibration j).projection x = R.roundedRegionProj j x.1 :=
   rfl
 
-def roundedRegionRawPresentation {n : ℕ} (E : BoundaryTori (R.roundedRegionPiece j).toCarrier n)
+def roundedRegionRawPresentation {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori (R.roundedRegionPiece j).toCarrier n)
     (hb : (R.roundedRegionPiece j).toCarrier.model.boundary
       (R.roundedRegionPiece j).toCarrier.Carrier = E.image) :
-    RawGraphPresentation (R.roundedRegionPiece j).toCarrier :=
+    Geometrization.GraphPresentation.RawGraphPresentation (R.roundedRegionPiece j).toCarrier :=
   singlePieceRawPresentation _ (R.roundedRegionFibration j) E hb
 
 theorem rawPiece_of_roundedRegionPiece_of_boundary_eq_empty
-    (h : (SurfaceModel.model (R.roundedBaseSurface j).kind).boundary
+    (h : (Geometrization.GraphPresentation.SurfaceModel.model (R.roundedBaseSurface j).kind).boundary
       (R.roundedBaseSurface j).Carrier = ∅) :
-    ∃ X : CompactCarrier.{u}, Nonempty (RawGraphPresentation X) ∧
+    ∃ X : CompactCarrier.{u}, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation X) ∧
       Nonempty (X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ (R.roundedRegionPiece j).Piece) := by
   have hb : (R.roundedRegionPiece j).toCarrier.model.boundary
       (R.roundedRegionPiece j).toCarrier.Carrier =
-        (BoundaryTori.empty (R.roundedRegionPiece j).toCarrier).image := by
-    rw [BoundaryTori.empty_image]
+        (Geometrization.GraphPresentation.BoundaryTori.empty (R.roundedRegionPiece j).toCarrier).image := by
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     change (𝓡∂ 3).boundary (R.roundedRegionPiece j).Piece = ∅
     rw [R.roundedRegionPiece_boundary_eq, h, preimage_empty]
   exact ⟨(R.roundedRegionPiece j).toCarrier, ⟨R.roundedRegionRawPresentation j _ hb⟩,

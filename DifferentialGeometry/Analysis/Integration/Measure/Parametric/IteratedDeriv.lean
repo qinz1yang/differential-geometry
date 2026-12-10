@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -166,6 +166,6 @@ theorem hasDerivAt_integral_iteratedDeriv_fst
     simpa [hconv'] using hmain
   simpa [Fv, F', ContinuousLinearMap.toSpanSingleton] using hderiv
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 end

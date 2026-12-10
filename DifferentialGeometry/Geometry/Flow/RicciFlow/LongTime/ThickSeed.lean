@@ -21,13 +21,13 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
@@ -35,19 +35,19 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2TangentBundle
 
 theorem ricci_of_canonical_defect (S : LatePointSequence F) (σ : ℕ → ℕ)
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (Φ : PointedRiemannianConvergenceMaps S.pointedSeq L σ) (C : MetricConvergenceData Φ)
+    (L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (Φ : Convergence.PointedRiemannianConvergenceMaps S.pointedSeq L σ) (C : Convergence.MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
     (x : L.M) (hdef : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
       NormalizedRicciDefect (S.slices (σ n)) (Φ.map n x) < ε) :
-    ∀ v w : TangentSpace ThreeModel x,
+    ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
       ricciTensor L.metric x v w = -(1 / 2 : ℝ) * L.metric.inner x v w := by
-  have h := DifferentialGeometry.CheegerGromovCompactness.ricci_eq_of_ricciDefect_tendsto_zero
+  have h := DifferentialGeometry.Geometry.Metric.Convergence.ricci_eq_of_ricciDefect_tendsto_zero
     (c := 1) zero_lt_one S.pointedSeq L σ Φ C hcan x (by
       intro ε hε
       filter_upwards [hdef ε hε] with n hn
       simp only [LatePointSequence.pointedSeq, inv_one]
-      change sSup (ricciDefectSet (scaleMetric (1 : ℝ) (zero_lt_one)
+      change sSup (DifferentialGeometry.Geometry.Metric.Convergence.ricciDefectSet (scaleMetric (1 : ℝ) (zero_lt_one)
         ((S.slices (σ n)).normalizedMetric)) (Φ.map n x)) < ε
       have hscale : scaleMetric (1 : ℝ) (zero_lt_one)
           ((S.slices (σ n)).normalizedMetric) = (S.slices (σ n)).normalizedMetric := by
@@ -65,15 +65,15 @@ theorem canonical_limit_hyperbolic {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfi
     (hLTF03 : ∀ (S : LatePointSequence F) (a v R : ℝ),
       SeedHyperbolicOnFixedBallsSeq Hp hdec hneg S a v R)
     (S : LatePointSequence F) (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (Φ : PointedRiemannianConvergenceMaps S.pointedSeq L σ) (C : MetricConvergenceData Φ)
+    (L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    (Φ : Convergence.PointedRiemannianConvergenceMaps S.pointedSeq L σ) (C : Convergence.MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) :
     RicciEqualsMetricMultiple L.metric (-(1 / 2 : ℝ)) ∧
       hasConstantSectionalCurvature L.metric (-(1 / 4 : ℝ)) := by
   have hric : RicciEqualsMetricMultiple L.metric (-(1 / 2 : ℝ)) := by
     intro x
     apply ricci_of_canonical_defect S σ L Φ C hcan x
-    obtain ⟨a, v, ha, hv, hseed⟩ := exists_seed_at_limit_point Φ C hcan x
+    obtain ⟨a, v, ha, hv, hseed⟩ := Convergence.exists_seed_at_limit_point Φ C hcan x
     obtain ⟨N, hN⟩ := eventually_atTop.mp hseed
     let T : LatePointSequence F :=
       { slices := fun n => S.slices (σ (n + N))
@@ -108,13 +108,13 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
@@ -128,13 +128,13 @@ theorem exists_hyperbolic_subsequence {δ : ℝ → ℝ} (Hp : AnalyticSurgeryPr
       SeedHyperbolicOnFixedBallsSeq Hp hdec hneg S a v R)
     (S : LatePointSequence F)
     (hjets : ∀ R : ℝ, 0 < R → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound
+      ∀ᶠ n in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound
         (S.pointedSeq.connectedComponent.obj n) (S.pointedSeq.connectedComponent.obj n).basepoint R p C)
     (hinj : ∀ R : ℝ, 0 < R → ∃ η : ℝ, 0 < η ∧ ∀ᶠ n in atTop,
       ∀ x : (S.pointedSeq.connectedComponent.obj n).M,
         riemannianEDistOf (S.pointedSeq.connectedComponent.obj n).metric
           (S.pointedSeq.connectedComponent.obj n).basepoint x ≤ ENNReal.ofReal R →
-        HasInjRadiusAt (S.pointedSeq.connectedComponent.obj n) x η) :
+        Bounds.HasInjRadiusAt (S.pointedSeq.connectedComponent.obj n) x η) :
     ∃ σ : ℕ → ℕ, ∃ hσ : StrictMono σ, ∃ H : FiniteVolumeHyperbolicModel.{0},
       PointedSmoothConverges (S.subsequence σ hσ) (uliftModel.{u} H) := by
   obtain ⟨Q, hcan, hconn, _, hsrcconn, hnest⟩ := exists_canonical_limit S hjets hinj
@@ -147,10 +147,10 @@ theorem exists_hyperbolic_subsequence {δ : ℝ → ℝ} (Hp : AnalyticSurgeryPr
     (ENNReal.ofReal_lt_top : ENNReal.ofReal V < ⊤)
   obtain ⟨H, e, hp, hg⟩ := exists_ulift_hyperbolic_model Q.limit O Q.limit_complete hcurv hvol
   let L := modelPointed (uliftModel.{u} H)
-  let e' : L.M ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.limit.M := e
+  let e' : L.M ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q.limit.M := e
   let Φ := Q.maps.pullback e' hp
   obtain ⟨C, hC⟩ := Q.maps.exists_metricConvergenceData_canonicalSourceData_pullback Q.convergence.metrics hcan e' hp hg
-  obtain ⟨C', hC'⟩ := exists_canonical_subseq_convergence Φ C hC
+  obtain ⟨C', hC'⟩ := Convergence.exists_canonical_subseq_convergence Φ C hC
   exact ⟨Q.subseq, Q.strictMono, H, Φ.subseq, C', hC'⟩
 
 theorem thickSequenceHasHyperbolicSubsequence {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
@@ -161,14 +161,14 @@ theorem thickSequenceHasHyperbolicSubsequence {δ : ℝ → ℝ} (Hp : AnalyticS
     (w : ℝ)
     (hjets : ∀ S : LatePointSequence F, IsWThickSequence S w →
       ∀ R : ℝ, 0 < R → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-        ∀ᶠ n in atTop, HasLocalCurvDerivBound
+        ∀ᶠ n in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound
           (S.pointedSeq.connectedComponent.obj n) (S.pointedSeq.connectedComponent.obj n).basepoint R p C)
     (hinj : ∀ S : LatePointSequence F, IsWThickSequence S w →
       ∀ R : ℝ, 0 < R → ∃ η : ℝ, 0 < η ∧ ∀ᶠ n in atTop,
         ∀ x : (S.pointedSeq.connectedComponent.obj n).M,
           riemannianEDistOf (S.pointedSeq.connectedComponent.obj n).metric
             (S.pointedSeq.connectedComponent.obj n).basepoint x ≤ ENNReal.ofReal R →
-          HasInjRadiusAt (S.pointedSeq.connectedComponent.obj n) x η) :
+          Bounds.HasInjRadiusAt (S.pointedSeq.connectedComponent.obj n) x η) :
     ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w := by
   intro _ S hS
   obtain ⟨σ, hσ, H, hconv⟩ := exists_hyperbolic_subsequence Hp hdec hneg hLTF03 S
@@ -181,12 +181,12 @@ end
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
@@ -194,7 +194,7 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem thickSequenceHasHyperbolicSubsequence_of_tracedRegionSupply_and_seedSupply (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -210,7 +210,7 @@ theorem thickSequenceHasHyperbolicSubsequence_of_tracedRegionSupply_and_seedSupp
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -219,8 +219,8 @@ theorem thickSequenceHasHyperbolicSubsequence_of_tracedRegionSupply_and_seedSupp
     (w : ℝ)
     (hQ1 : ∀ w : ℝ, 0 < w → ∃ T a v : ℝ, 0 < a ∧ 0 < v ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r →
-        curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        CurvatureRadius.curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         HasNormalizedSeed s p a v) :
     ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w := by
   intro hw S hS
@@ -233,7 +233,7 @@ end DifferentialGeometry.RicciFlow.LongTime
 end
 end
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 set_option autoImplicit false
 
@@ -241,35 +241,35 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem thick_seed : ∃ c : ℝ, 0 < c ∧
-    ∀ (Q : OrientedThreeStage.{u}) (ĝ : Q.Metric) (p : Q.Carrier) (w r a : ℝ),
-      0 < w → 0 < r → curvatureRadius ĝ p = ENNReal.ofReal r →
-      ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume ĝ p r → 0 < a → a ≤ r →
+    ∀ (Q : ThreeManifold.EventData.OrientedThreeStage.{u}) (ĝ : Q.Metric) (p : Q.Carrier) (w r a : ℝ),
+      0 < w → 0 < r → CurvatureRadius.curvatureRadius ĝ p = ENNReal.ofReal r →
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ĝ p r → 0 < a → a ≤ r →
       (∀ q ∈ riemannianBallOf ĝ p a, SectionalBoundedBelowAt ĝ q (-(a ^ 2)⁻¹)) ∧
-        ENNReal.ofReal (c * w * a ^ 3) ≤ Geometry.Collapse.ballVolume ĝ p a := by
+        ENNReal.ofReal (c * w * a ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ĝ p a := by
   obtain ⟨c, hc, hseed⟩ := seed_scale_down.{u}
   refine ⟨c, hc, ?_⟩
   intro Q ĝ p w r a hw hr hcr hvol ha har
   exact hseed Q.Carrier ĝ p w r a hw ha har
     (sec_lower_on_ball_of_curvatureRadius Q ĝ p hr hcr) hvol
 
-theorem hasNormalizedSeed_of_uniformScaleLowerBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hasNormalizedSeed_of_uniformScaleLowerBound {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (hscale : ∀ w : ℝ, 0 < w → ∃ a : ℝ, 0 < a ∧ ∃ T : ℝ,
       ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
-        curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ Geometry.Collapse.ballVolume s.normalizedMetric p ρ → a ≤ ρ) :
+        CurvatureRadius.curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p ρ → a ≤ ρ) :
     ∀ w : ℝ, 0 < w → ∃ T a v : ℝ, 0 < a ∧ 0 < v ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r →
-        curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
-        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume s.normalizedMetric p r →
+        CurvatureRadius.curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         HasNormalizedSeed s p a v := by
   obtain ⟨c, hc, hseed⟩ := thick_seed.{u}
   intro w hw
@@ -278,7 +278,7 @@ theorem hasNormalizedSeed_of_uniformScaleLowerBound {P : OrientedThreeStage.{u}}
   intro s hs p r hr hcr hvol
   exact hseed s.stage s.normalizedMetric p w r a hw hr hcr hvol ha (hT s hs p r hr hcr hvol)
 
-theorem thickSequenceHasHyperbolicSubsequence_of_curvatureBounds {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thickSequenceHasHyperbolicSubsequence_of_curvatureBounds {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar F)
@@ -293,7 +293,7 @@ theorem thickSequenceHasHyperbolicSubsequence_of_curvatureBounds {P : OrientedTh
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -307,7 +307,7 @@ theorem thickSequenceHasHyperbolicSubsequence_of_curvatureBounds {P : OrientedTh
           ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
         (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume s.normalizedMetric p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹)
     (w : ℝ) :

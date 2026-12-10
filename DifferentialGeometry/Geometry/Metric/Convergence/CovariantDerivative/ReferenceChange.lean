@@ -21,8 +21,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry
+namespace Metric.Convergence.CovariantDerivative
 
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 open DifferentialGeometry.Geometry.Curvature
@@ -41,11 +41,11 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metricDerivNorm_succ_self_reference
     (A gRef : SmoothRiemannianMetric I M) (a : ℕ) (x : M) :
     metricDerivNorm (I := I) (a + 1) A gRef gRef x =
-      metricCovDerivNorm (I := I) (a + 1) A gRef x := by
-  unfold metricDerivNorm metricDiffCovDerivAt metricCovDerivNorm
+      Bounds.metricCovDerivNorm (I := I) (a + 1) A gRef x := by
+  unfold metricDerivNorm metricDiffCovDerivAt Bounds.metricCovDerivNorm
   rw [covDeriv_self_succ (I := I) gRef a]
   simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sub_zero,
-    Tensor0SBundle.normSq0S_eq_inner]
+    TensorInner.FiberMetric.normSq0S_eq_inner]
 
 section ReferenceSwap
 
@@ -65,9 +65,9 @@ theorem metricDerivNorm_le_of_reference_swap
     metricDerivNorm (I := I) r A gInf g₁ x ≤
       Real.sqrt ((1 + eps) ^ (2 + r)) *
         (metricDerivNorm (I := I) r A gInf g₀ x +
-          eps * metricCovariantDerivativeComparisonConstant (E := E) 2 p *
+          eps * Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E) 2 p *
             ∑ k ∈ Finset.range r, metricDerivNorm (I := I) k A gInf g₀ x) :=
-  metric_deriv_norm_change_le (I := I) hu A gInf g₁ g₀ p r eps heps0 heps1
+  Convergence.CovariantDerivative.Norm.metric_deriv_norm_change_le (I := I) hu A gInf g₁ g₀ p r eps heps0 heps1
     hequiv hcov x hx hr0 hrp
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -79,12 +79,12 @@ theorem metricDerivNorm_le_of_reference_swap_of_covDerivNorm
       (1 + eps)⁻¹ * g₀.inner x v v ≤ g₁.inner x v v ∧
         g₁.inner x v v ≤ (1 + eps) * g₀.inner x v v)
     (hcov : ∀ x ∈ u, ∀ q : ℕ, 1 ≤ q → q ≤ p →
-      metricCovDerivNorm (I := I) q g₁ g₀ x ≤ eps)
+      Bounds.metricCovDerivNorm (I := I) q g₁ g₀ x ≤ eps)
     {r : ℕ} (hr0 : 0 < r) (hrp : r ≤ p) {x : M} (hx : x ∈ u) :
     metricDerivNorm (I := I) r A gInf g₁ x ≤
       Real.sqrt ((1 + eps) ^ (2 + r)) *
         (metricDerivNorm (I := I) r A gInf g₀ x +
-          eps * metricCovariantDerivativeComparisonConstant (E := E) 2 p *
+          eps * Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E) 2 p *
             ∑ k ∈ Finset.range r, metricDerivNorm (I := I) k A gInf g₀ x) := by
   refine metricDerivNorm_le_of_reference_swap (I := I) hu A gInf g₁ g₀ p
     heps0 heps1 hequiv (fun y hy q hq1 hqp => ?_) hr0 hrp hx
@@ -101,20 +101,20 @@ theorem metricDerivNormSupOn_le_of_reference_swap_of_covDerivNorm
       (1 + eps)⁻¹ * g₀.inner x v v ≤ g₁.inner x v v ∧
         g₁.inner x v v ≤ (1 + eps) * g₀.inner x v v)
     (hcov : ∀ x ∈ u, ∀ q : ℕ, 1 ≤ q → q ≤ p →
-      metricCovDerivNorm (I := I) q g₁ g₀ x ≤ eps)
+      Bounds.metricCovDerivNorm (I := I) q g₁ g₀ x ≤ eps)
     (hconv : ∀ r : ℕ, r ≤ p → metricDerivNormSupOn (I := I) K r A gInf g₀ ≤ c) :
     metricDerivNormSupOn (I := I) K p A gInf g₁ ≤
       Real.sqrt ((1 + eps) ^ (2 + p)) *
-        (1 + eps * metricCovariantDerivativeComparisonConstant (E := E) 2 p *
+        (1 + eps * Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E) 2 p *
           ((p : ℝ) + 1)) * c := by
-  set D : ℝ := metricCovariantDerivativeComparisonConstant (E := E) 2 p with hD
-  have hD0 : 0 ≤ D := metric_covariant_derivative_comparison_constant_nonneg (E := E) 2 p
+  set D : ℝ := Convergence.CovariantDerivative.Norm.metricCovariantDerivativeComparisonConstant (E := E) 2 p with hD
+  have hD0 : 0 ≤ D := Convergence.CovariantDerivative.Norm.metric_covariant_derivative_comparison_constant_nonneg (E := E) 2 p
   have h1eps : (1 : ℝ) ≤ 1 + eps := by linarith
   have hfac1 : (1 : ℝ) ≤ 1 + eps * D * ((p : ℝ) + 1) := by
     have hpp : (0 : ℝ) ≤ (p : ℝ) + 1 := by positivity
     nlinarith [mul_nonneg heps0 hD0]
   have hbase : (0 : ℝ) ≤ Real.sqrt ((1 + eps) ^ (2 + p)) := Real.sqrt_nonneg _
-  refine metricDerivNormSupOn_le_of_forall (I := I) K p A gInf g₁ _
+  refine Convergence.Time.metricDerivNormSupOn_le_of_forall (I := I) K p A gInf g₁ _
     (mul_nonneg (mul_nonneg hbase (le_trans zero_le_one hfac1)) hc) ?_
   intro a hap x hx
   have hxu : x ∈ u := hKu hx
@@ -124,7 +124,7 @@ theorem metricDerivNormSupOn_le_of_reference_swap_of_covDerivNorm
       (hconv r hrp)
   rcases Nat.eq_zero_or_pos a with h0 | hpos
   · subst h0
-    have hzero := diffNorm_zero_change (I := I) A gInf g₁ g₀ x h1eps (hequiv x hxu)
+    have hzero := DerivativeNorm.diffNorm_zero_change (I := I) A gInf g₁ g₀ x h1eps (hequiv x hxu)
     have hsq : Real.sqrt ((1 + eps) ^ 2) = 1 + eps := by
       rw [Real.sqrt_sq (by linarith)]
     rw [hsq] at hzero
@@ -193,20 +193,20 @@ end MetricReferenceSwap
 
 section SourceReferenceSwap
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-variable {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
 variable {phi : ℕ → ℕ}
 
 namespace MetricSourceData
 
-noncomputable def withReference
-    {Ψ : PointedRiemannianConvergenceMaps (I := I) X L phi} {k : ℕ}
-    (D : MetricSourceData (I := I) Ψ k)
-    (gRef : letI : TopologicalSpace (MetricSourceDomain (I := I) Ψ k) := D.topology
-            letI : ChartedSpace H (MetricSourceDomain (I := I) Ψ k) := D.charted
-            letI : IsManifold I ∞ (MetricSourceDomain (I := I) Ψ k) := D.smooth
-            SmoothRiemannianMetric I (MetricSourceDomain (I := I) Ψ k)) :
-    MetricSourceData (I := I) Ψ k where
+noncomputable def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSourceData.withReference
+    {Ψ : Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I) X L phi} {k : ℕ}
+    (D : Compactness.CheegerGromov.Pointed.Convergence.MetricSourceData (I := I) Ψ k)
+    (gRef : letI : TopologicalSpace (Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) Ψ k) := D.topology
+            letI : ChartedSpace H (Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) Ψ k) := D.charted
+            letI : IsManifold I ∞ (Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) Ψ k) := D.smooth
+            SmoothRiemannianMetric I (Compactness.CheegerGromov.Pointed.Convergence.MetricSourceDomain (I := I) Ψ k)) :
+    Compactness.CheegerGromov.Pointed.Convergence.MetricSourceData (I := I) Ψ k where
   topology := D.topology
   charted := D.charted
   t2 := D.t2
@@ -223,5 +223,5 @@ end MetricSourceData
 
 end SourceReferenceSwap
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end Metric.Convergence.CovariantDerivative
+end DifferentialGeometry.Geometry

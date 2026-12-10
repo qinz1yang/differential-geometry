@@ -71,8 +71,8 @@ variable {E H M : Type*}
 noncomputable def lagrangian (g : ℝ → SmoothRiemannianMetric I M) (φ : ℝ → M → ℝ)
     (α : ℝ → M) (s : ℝ) : ℝ :=
   (1 / 2 : ℝ) * (g s).inner (α s)
-      (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity (I := I) α s)
-      (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity (I := I) α s) +
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) α s)
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) α s) +
     φ s (α s)
 
 noncomputable def action (g : ℝ → SmoothRiemannianMetric I M) (φ : ℝ → M → ℝ)
@@ -81,17 +81,17 @@ noncomputable def action (g : ℝ → SmoothRiemannianMetric I M) (φ : ℝ → 
 
 omit [T2Space M] [CompactSpace M] in
 private theorem continuousOn_kinetic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M) D g)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {c d : ℝ} (hcdle : c ≤ d) (hcd : Icc c d ⊆ D.regular)
     {α : ℝ → M} (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α) :
     ContinuousOn (fun s => (g s).inner (α s)
-      (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity (I := I) α s)
-      (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity (I := I) α s))
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) α s)
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) α s))
       (Icc c d) := by
   have hquad : Continuous (DifferentialGeometry.metricTimeBundleQuad (I := I) (M := M) g (Icc c d)) :=
-    DifferentialGeometry.Geometry.Curvature.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+    DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
       (I := I) (M := M) g hg (hcd.trans D.regular_subset)
   let cin : {t : ℝ // t ∈ Icc c d} := ⟨c, ⟨le_rfl, hcdle⟩⟩
   let f : ℝ → {t : ℝ // t ∈ Icc c d} := fun s => if h : s ∈ Icc c d then ⟨s, h⟩ else cin
@@ -114,14 +114,14 @@ private theorem continuousOn_kinetic
     simp only [Function.comp_apply, f, dite_eq_left hs, cin,
       DifferentialGeometry.metricTimeBundleQuad,
       TauCeti.Manifold.curveVelocityLift_apply]
-  simpa only [DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity,
+  simpa only [DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity,
     TauCeti.Manifold.curveVelocity_apply] using hkin'
 
 omit [T2Space M] [CompactSpace M] in
 private theorem continuousOn_lagrangian
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric I M} {φ : ℝ → M → ℝ}
-    (hg : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M) D g)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {c d : ℝ} (hcdle : c ≤ d) (hcd : Icc c d ⊆ D.regular)
     (hφ : ContinuousOn (fun p : ℝ × M => φ p.1 p.2) (Icc c d ×ˢ univ))
     {α : ℝ → M} (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α) :
@@ -135,10 +135,10 @@ private theorem continuousOn_lagrangian
 
 omit [T2Space M] in
 theorem eventually_exists_contDiff_clock_reparametrization_action_le
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric I M} {φ : ℝ → M → ℝ}
     {c d v E₀ ε : ℝ}
-    (hg : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M) D g)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
     {U : Set ℝ} (hU : IsOpen U) (hcdU : Icc c d ⊆ U) (hUreg : U ⊆ D.regular)
     (hφ : ContinuousOn (fun p : ℝ × M => φ p.1 p.2) (U ×ˢ univ))
     (hcv : c < v) (hvd : v < d)
@@ -290,12 +290,12 @@ theorem eventually_exists_contDiff_clock_reparametrization_action_le
     hφc.comp hpair (fun s hs => ⟨⟨hs.1, hs.2.trans hw.2.le⟩, mem_univ _⟩)
   let kinetic : ℝ → ℝ := fun s =>
     (1 / 2 : ℝ) * (g s).inner (α s)
-      (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity (I := I) α s)
-      (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity (I := I) α s)
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) α s)
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) α s)
   have hkind := continuousOn_kinetic (I := I) hg hcdle hreg hα
   have hkind' : ContinuousOn (fun s => (g s).inner (α s)
-      (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity (I := I) α s)
-      (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity (I := I) α s))
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) α s)
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity (I := I) α s))
       (Icc c w) :=
     hkind.mono (fun s hs => ⟨hs.1, hs.2.trans hw.2.le⟩)
   have hkin : ContinuousOn kinetic (Icc c w) := by
@@ -343,19 +343,19 @@ theorem eventually_exists_contDiff_clock_reparametrization_action_le
     have hv := TauCeti.Manifold.curveVelocity_comp (𝕜 := ℝ) (I := I)
       (γ := α) (φ := θ w) (t := s) (c := θ' w s)
       (hθderiv w s) ((hα (θ w s)).mdifferentiableAt (by simp))
-    have hv' : DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
+    have hv' : DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
         (I := I) (α ∘ θ w) s =
-          θ' w s • DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
+          θ' w s • DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
             (I := I) α (θ w s) := by
       simpa only [Function.comp_apply,
-        DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity,
+        DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity,
         TauCeti.Manifold.curveVelocity_apply] using hv
     have hq0 := metric_inner_self_nonneg (g (θ w s)) (α (θ w s))
-      (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
         (I := I) α (θ w s))
     have hm := hmetric s (hcvreg s hs) (θ w s) (hcw (θ w s) ht)
       (α (θ w s))
-      (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
         (I := I) α (θ w s))
     have hexp : Real.exp (K * |s - θ w s|) ≤ Real.exp (K * |w - v|) :=
       Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (hshift w s) hK)
@@ -367,14 +367,14 @@ theorem eventually_exists_contDiff_clock_reparametrization_action_le
     dsimp only [lagrangian, kinetic, Function.comp_apply]
     rw [hv']
     rw [show (g s).inner (α (θ w s))
-        (θ' w s • DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
+        (θ' w s • DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
           (I := I) α (θ w s))
-        (θ' w s • DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
+        (θ' w s • DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
           (I := I) α (θ w s)) =
       (θ' w s) ^ 2 * (g s).inner (α (θ w s))
-        (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
+        (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
           (I := I) α (θ w s))
-        (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
+        (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
           (I := I) α (θ w s)) by
       simp only [map_smul, smul_apply, smul_eq_mul]
       ring]

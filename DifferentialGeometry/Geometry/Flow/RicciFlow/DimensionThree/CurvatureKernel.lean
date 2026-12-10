@@ -16,7 +16,7 @@ noncomputable section
 open Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 open scoped Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow
@@ -32,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private theorem curvature_kernel_covariantly_invariant_metric
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {T : ℝ} (hT : 0 < T) (hreg : Set.Icc 0 T ⊆ D.regular)
     (h : ContMDiffRiemannianMetric I ∞ F V)
@@ -98,7 +98,7 @@ private theorem curvature_kernel_covariantly_invariant_metric
 
 private theorem curvature_kernel_covariantly_invariant_on_nonnegative_interval
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Set.Icc 0 T ⊆ D.regular)
     (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,
@@ -124,7 +124,7 @@ private theorem curvature_kernel_covariantly_invariant_on_nonnegative_interval
 
 theorem curvatureOperatorKernelAt_covariantly_invariant_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -160,7 +160,7 @@ theorem curvatureOperatorKernelAt_covariantly_invariant_at_later_time
 
 theorem exists_covariantly_invariant_curvatureOperatorKernelSubbundle_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -214,7 +214,7 @@ theorem exists_covariantly_invariant_curvatureOperatorKernelSubbundle_at_later_t
 
 theorem exists_parallel_curvatureOperatorKernelSubbundle_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -241,7 +241,7 @@ theorem exists_parallel_curvatureOperatorKernelSubbundle_at_later_time
 
 theorem curvatureOperatorKernelAt_parallel_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
@@ -264,7 +264,7 @@ theorem curvatureOperatorKernelAt_parallel_at_later_time
   exact h
 
 private theorem curvature_kernel_covariantly_invariant_metric_of_constant_rank
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {a b t : ℝ} (ht : t ∈ Set.Ioo a b) (hreg : Set.Ioo a b ⊆ D.regular)
     (h : ContMDiffRiemannianMetric I ∞ F V)
@@ -336,7 +336,7 @@ private theorem curvature_kernel_covariantly_invariant_metric_of_constant_rank
     (CovariantDerivative.alternating (leviCivitaConnection (S.metric t)) 2)) hker).mp htransfer
 
 theorem curvatureOperatorKernelAt_covariantly_invariant_of_constant_rank
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b t : ℝ} (ht : t ∈ Set.Ioo a b) (hreg : Set.Ioo a b ⊆ D.regular)
     (hR : ∀ r ∈ Set.Ioo a b, ∀ x,
@@ -363,7 +363,7 @@ theorem curvatureOperatorKernelAt_covariantly_invariant_of_constant_rank
     (fun _ _ _ => rfl) hR q hrank
 
 theorem curvatureOperatorKernelAt_parallel_of_constant_rank
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b t : ℝ} (ht : t ∈ Set.Ioo a b) (hreg : Set.Ioo a b ⊆ D.regular)
     (hR : ∀ r ∈ Set.Ioo a b, ∀ x,

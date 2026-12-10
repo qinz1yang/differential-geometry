@@ -9,9 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Geometry.Curvature.DimensionThree
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal
 
@@ -19,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem traced_family_mono {H : ObservedHistory.{u}}
+theorem traced_family_mono {H : EventData.ObservedHistory.{u}}
     {a b top : Icc (0 : ℝ) H.horizon} {hat : a ≤ top}
     {x : (H.stageAt top).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
@@ -37,7 +35,7 @@ theorem traced_family_mono {H : ObservedHistory.{u}}
   intro v hbv hvt
   exact (hfamily v (hab.trans hbv) hvt).mono hρ' hρ hτ' hτ hK hKK'
 
-theorem traced_region_center_trace {H : ObservedHistory.{u}}
+theorem traced_region_center_trace {H : EventData.ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {ρ τ K : ℝ}
     (h : H.isTracedRegion t p ρ τ K) :
     ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)

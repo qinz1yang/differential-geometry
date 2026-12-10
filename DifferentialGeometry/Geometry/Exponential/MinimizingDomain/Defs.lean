@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.MinimizingDomain
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -41,4 +41,4 @@ def minimizingDomain (g : SmoothRiemannianMetric I M) (p : M) : Set E :=
 def extendibleMinimizingDomain (g : SmoothRiemannianMetric I M) (p : M) : Set E :=
   {v | ∃ c : ℝ, 1 < c ∧ c • v ∈ minimizingDomain (I := I) g p}
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.MinimizingDomain

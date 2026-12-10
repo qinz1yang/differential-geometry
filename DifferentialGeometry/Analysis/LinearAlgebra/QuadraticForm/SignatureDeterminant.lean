@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open InnerProductSpace
 open scoped BigOperators
-namespace DifferentialGeometry.QuadraticForm
+namespace DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 def operatorForm (T : E →ₗ[ℝ] E) : QuadraticForm ℝ E :=
@@ -88,4 +88,4 @@ theorem sign_det_eq_neg_one_pow_sigNeg {T : E →ₗ[ℝ] E}
   simpa only [RCLike.ofReal_real_eq_id, id_eq, Set.ncard_eq_toFinset_card', Set.toFinset_ofPred]
     using sign_prod Finset.univ (hT.eigenvalues rfl) hw
 
-end DifferentialGeometry.QuadraticForm
+end DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm

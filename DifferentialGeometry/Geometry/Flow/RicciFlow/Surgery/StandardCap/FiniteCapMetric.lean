@@ -40,7 +40,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
 abbrev FiniteCapE3 := EuclideanSpace ℝ (Fin 3)
 abbrev FiniteCapCylinderModel := (𝓡 2).prod 𝓘(ℝ)
@@ -54,7 +54,7 @@ private theorem pullbackCross_inverse_inner {P S : Type*}
     [TopologicalSpace S] [ChartedSpace FiniteCapE3 S] [IsManifold (𝓡 3) ∞ S]
     (g : SmoothRiemannianMetric (𝓡 3) S) (D : P ≃ₘ⟮𝓡 3, 𝓡 3⟯ S)
     (q : S) (v z : TangentSpace (𝓡 3) q) :
-    (Diffeomorph.pullbackMetricCross g D).inner (D.symm q)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g D).inner (D.symm q)
       (mfderiv (𝓡 3) (𝓡 3) D.symm q v) (mfderiv (𝓡 3) (𝓡 3) D.symm q z) = g.inner q v z := by
   have he : (D : P → S) ∘ D.symm = id :=
     funext D.apply_symm_apply
@@ -65,7 +65,7 @@ private theorem pullbackCross_inverse_inner {P S : Type*}
     hcomp.symm.trans ((mfderiv_congr he).trans (by rw [mfderiv_id]; rfl))
   have hv := congrArg (fun F => F v) hd
   have hz := congrArg (fun F => F z) hd
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   change g.inner (D (D.symm q))
     (mfderiv (𝓡 3) (𝓡 3) D (D.symm q) (mfderiv (𝓡 3) (𝓡 3) D.symm q v))
     (mfderiv (𝓡 3) (𝓡 3) D (D.symm q) (mfderiv (𝓡 3) (𝓡 3) D.symm q z)) = _
@@ -180,13 +180,13 @@ theorem finiteCapFullWitnessMetric_eq :
     let : IsManifold (𝓡 3) ∞ FiniteCapQ := finiteCapQuotient_isManifold hdim transitionEnd_pos hδ f hf hdisj hs
     let : T2Space FiniteCapQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     finiteCapWitnessMetric I hdim hδ f hf hdisj hs d w b δ⁻¹ hfit le_rfl =
-      Diffeomorph.pullbackMetricCross w.data.outMetric (finiteCapFullInsertionDiffeomorph I hdim transitionEnd_pos hδ f hf hdisj hs b hfit (inv_pos.mpr d.precision_pos)) := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross w.data.outMetric (finiteCapFullInsertionDiffeomorph I hdim transitionEnd_pos hδ f hf hdisj hs b hfit (inv_pos.mpr d.precision_pos)) := by
   let : ChartedSpace FiniteCapE3 FiniteCapQ := finiteCapChartedSpace I hdim transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FiniteCapQ := finiteCapQuotient_isManifold hdim transitionEnd_pos hδ f hf hdisj hs
   let : T2Space FiniteCapQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   apply SmoothRiemannianMetric.ext_inner
   intro q v z
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   exact finiteCapWitnessMetric_inner I hdim hδ f hf hdisj hs d w b δ⁻¹ hfit le_rfl q v z
 
 theorem finiteCapFullWitnessMetric_inverse_inner :
@@ -302,4 +302,4 @@ theorem finiteCapWitnessMetric_positive_inner :
   erw [hv, hz, hpoint]
   exact staticWitness_openRetained d w (i q) q.property.1.le v z
 end
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

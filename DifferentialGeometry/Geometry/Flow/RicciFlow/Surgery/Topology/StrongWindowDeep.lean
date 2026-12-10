@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Geom
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -12,31 +11,31 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+variable (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
 
 structure IncomingBackwardNeckDeep {δ : ℝ} {k : ℕ}
-    (neck : NormalizedNeck (H.event i).terminal.metric δ k) (r θ : ℝ)
+    (neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k) (r θ : ℝ)
     extends IncomingBackwardNeck H i neck r where
   one_le_depth : 1 ≤ θ
   deep_left_nonneg : 0 ≤ H.time i.succ - θ * r ^ 2
   deepChart : (j : Fin H.eventCount) → j.val ≤ i.val →
     H.time i.succ - θ * r ^ 2 < H.time j.succ →
-    C(neckBuffer δ, (H.stage j.castSucc).Carrier)
+    C(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, (H.stage j.castSucc).Carrier)
   deepChart_smooth : ∀ j hj ha,
-    IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (deepChart j hj ha)
+    IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (deepChart j hj ha)
   deepChart_eq : ∀ j hj ha ha', deepChart j hj ha' = stageChart j hj ha
   deep_crossing : ∀ (j : Fin H.eventCount) (hj : j.val < i.val),
     let next : Fin H.eventCount := ⟨j.val + 1, by omega⟩
     ∀ ha : H.time i.succ - θ * r ^ 2 < H.time j.succ,
     ∀ hn : H.time i.succ - θ * r ^ 2 < H.time next.succ,
-    ∀ x : neckBuffer δ,
+    ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ,
       (H.event j).RegularCrossing (deepChart j hj.le ha x)
         (deepChart next (by change j.val + 1 ≤ i.val; omega) hn x)
   deep_metric_on_slab : ∀ (j : Fin H.eventCount) hj ha, ∀ v ∈ Ico (-θ) 0,
@@ -45,45 +44,45 @@ structure IncomingBackwardNeckDeep {δ : ℝ} {k : ℕ}
       (metric v).inner x V W = (r ^ 2)⁻¹ *
         ((H.event j).incoming.flow.metric (H.time i.succ + r ^ 2 * v)).inner
           (deepChart j hj ha x)
-          (mfderiv NeckCylinderModel ThreeModel (deepChart j hj ha) x V)
-          (mfderiv NeckCylinderModel ThreeModel (deepChart j hj ha) x W)
+          (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (deepChart j hj ha) x V)
+          (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (deepChart j hj ha) x W)
   deepJet : (b : ℕ) → (v : Icc (-θ) 0) →
-    Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2
   deepJet_eq : ∀ b v x,
     deepJet b v x =
       iteratedDerivWithin b (fun t =>
         (metricTensorField (metric t) x) -
-          (metricTensorField ((shrinkingCylinderMetric
+          (metricTensorField ((DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric
             ⟨min t 0, lt_of_le_of_lt (min_le_right (t : ℝ) 0)
               (show (0 : ℝ) < 1 by norm_num)⟩).restrictOpen
-              (neckBuffer δ)) x)) (Icc (-θ) 0) v.1
+              (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) x)) (Icc (-θ) 0) v.1
   deep_closeness : ∃ η : ℝ, η < δ ∧ ∀ a b : ℕ, a + 2 * b ≤ k →
-    ∀ v : Icc (-θ) 0, ∀ x ∈ neckClosedTest δ,
-      let g := (shrinkingCylinderMetric
+    ∀ v : Icc (-θ) 0, ∀ x ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ,
+      let g := (DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric
         ⟨v.1, lt_of_le_of_lt v.2.2 (show (0 : ℝ) < 1 by norm_num)⟩).restrictOpen
-        (neckBuffer δ)
-      Real.sqrt (normSq0S g x (a + 2)
+        (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x (a + 2)
         (cylinderTensorCovDeriv g (deepJet b v) a x)) ≤ η
-  deep_metric_smooth : ∀ p : neckBuffer δ, ∀ t ∈ Icc (-θ) 0,
-    ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
+  deep_metric_smooth : ∀ p : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, ∀ t ∈ Icc (-θ) 0,
+    ∃ U : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), IsOpen U ∧ p ∈ U ∧
       U ⊆ (trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
-        (TangentSpace NeckCylinderModel) p).baseSet ∧
+        (TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) p).baseSet ∧
     ∃ V : Set ℝ, IsOpen V ∧ t ∈ V ∧
-    ∃ A : ℝ × neckBuffer δ → (EuclideanSpace ℝ (Fin 2) × ℝ) →
+    ∃ A : ℝ × DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → (EuclideanSpace ℝ (Fin 2) × ℝ) →
         (EuclideanSpace ℝ (Fin 2) × ℝ) → ℝ,
-      (∀ v w, ContMDiffOn (𝓘(ℝ, ℝ).prod NeckCylinderModel) 𝓘(ℝ, ℝ) ∞
+      (∀ v w, ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) 𝓘(ℝ, ℝ) ∞
         (fun z => A z v w) (V ×ˢ U)) ∧
       ∀ s ∈ V ∩ Icc (-θ) 0, ∀ x ∈ U, ∀ v w,
         A (s, x) v w = (metric s).inner x
           ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
-            (TangentSpace NeckCylinderModel) p).symmL ℝ x v)
+            (TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) p).symmL ℝ x v)
           ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
-            (TangentSpace NeckCylinderModel) p).symmL ℝ x w)
+            (TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) p).symmL ℝ x w)
 
 variable {H i}
 
 def IncomingBackwardNeck.toDeepOne {δ : ℝ} {k : ℕ}
-    {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
+    {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
     (N : IncomingBackwardNeck H i neck r) : IncomingBackwardNeckDeep H i neck r 1 where
   toIncomingBackwardNeck := N
   one_le_depth := le_rfl
@@ -101,7 +100,7 @@ def IncomingBackwardNeck.toDeepOne {δ : ℝ} {k : ℕ}
 
 namespace IncomingBackwardNeckDeep
 
-variable {δ : ℝ} {k : ℕ} {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
+variable {δ : ℝ} {k : ℕ} {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
 theorem start_le (D : IncomingBackwardNeckDeep H i neck r θ) :
     H.time i.succ - θ * r ^ 2 ≤ H.time i.succ - r ^ 2 := by
@@ -110,7 +109,7 @@ theorem start_le (D : IncomingBackwardNeckDeep H i neck r θ) :
   linarith
 
 theorem deepChart_apply (D : IncomingBackwardNeckDeep H i neck r θ) (j : Fin H.eventCount)
-    (hj : j.val ≤ i.val) (ha : H.time i.succ - r ^ 2 < H.time j.succ) (x : neckBuffer δ) :
+    (hj : j.val ≤ i.val) (ha : H.time i.succ - r ^ 2 < H.time j.succ) (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) :
     D.deepChart j hj (lt_of_le_of_lt D.start_le ha) x = D.stageChart j hj ha x := by
   rw [D.deepChart_eq j hj ha]
 

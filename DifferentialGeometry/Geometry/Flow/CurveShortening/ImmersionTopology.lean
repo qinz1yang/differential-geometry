@@ -9,14 +9,14 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 theorem continuous_smoothImmersion_of_continuous_jets
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P]
     (c : P → SmoothImmersion (I := I) (M := M))
     (hjets : ∀ m : ℕ, Continuous (fun q : P × ℝ =>
@@ -75,4 +75,4 @@ theorem continuous_smoothImmersion_of_continuous_jets
   exact (hjets m).comp (continuous_fst.prodMk
     (continuous_subtype_val.comp continuous_snd))
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

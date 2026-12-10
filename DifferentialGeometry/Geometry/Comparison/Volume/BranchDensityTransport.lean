@@ -10,14 +10,14 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology Matrix
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle Filter Set
-open NormalCoordinates Exponential Variation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -25,16 +25,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 lemma paramDensity_pos_branch
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
-    (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
     0 < paramDensity g B.hom x := by
   let D1 : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 :=
     { toPartialEquiv := B.hom.toPartialEquiv, open_source := B.hom.open_source,
@@ -43,12 +43,12 @@ lemma paramDensity_pos_branch
   exact paramDensity_pos g D1 hx
 
 theorem paramDensity_eq_curveDensity_intrinsicJacobi
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
-    (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
     paramDensity g B.hom x =
       curveDensity g (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x))
         (fun i : Fin (Module.finrank ℝ E) =>
-          intrinsicJacobi g hEnorm p (show TangentSpace I p from x)
+          Exponential.Variation.intrinsicJacobi g hEnorm p (show TangentSpace I p from x)
             (show TangentSpace I p from chartModelBasis E i)) 1 := by
   have hgerm : (B.hom : E → M) =ᶠ[𝓝 x]
       fun v : E => expMapIntrinsic g hEnorm p (show TangentSpace I p from v) := by
@@ -65,23 +65,23 @@ theorem paramDensity_eq_curveDensity_intrinsicJacobi
   rw [paramGramMatrix_apply]
   have hcol (k : Fin (Module.finrank ℝ E)) :
       (mfderiv 𝓘(ℝ, E) I (B.hom : E → M) x (chartModelBasis E k) : E) =
-        intrinsicJacobi g hEnorm p (show TangentSpace I p from x)
+        Exponential.Variation.intrinsicJacobi g hEnorm p (show TangentSpace I p from x)
           (show TangentSpace I p from chartModelBasis E k) 1 := by
     exact (congrArg (fun L => (L (chartModelBasis E k) : E)) hD).trans
-      (intrinsic_jacobi_one g hEnorm p x (chartModelBasis E k)).symm
+      (Exponential.Variation.intrinsic_jacobi_one g hEnorm p x (chartModelBasis E k)).symm
   simp only [curveGram, Matrix.of_apply]
   rw [hcol i, hcol j, hp]
 
 theorem curveDensity_intrinsicJacobi_eq_paramDensity
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
-    (B : ExponentialInverseBranch g hEnorm p) (x : E) {t : ℝ}
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch g hEnorm p) (x : E) {t : ℝ}
     (htx : t • x ∈ B.hom.source) :
     curveDensity g (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x))
         (fun i : Fin (Module.finrank ℝ E) =>
-          intrinsicJacobi g hEnorm p (show TangentSpace I p from x)
+          Exponential.Variation.intrinsicJacobi g hEnorm p (show TangentSpace I p from x)
             (show TangentSpace I p from chartModelBasis E i)) t =
       |t| ^ Module.finrank ℝ E * paramDensity g B.hom (t • x) := by
-  rw [transDens_scale g hEnorm p (show TangentSpace I p from x)
+  rw [Segment.Polar.transDens_scale g hEnorm p (show TangentSpace I p from x)
     (fun i => (show TangentSpace I p from chartModelBasis E i)) t]
   rw [paramDensity_eq_curveDensity_intrinsicJacobi B htx]
   rfl
@@ -95,14 +95,14 @@ private lemma hasDerivAt_mul_value_div_pow_one {f : ℝ → ℝ} {a : ℝ} {n : 
   rw [sub_mul, mul_comm (f 1) (n : ℝ)]
 
 theorem hasDerivAt_paramDensity_radial_one
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
-    (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => paramDensity g B.hom (t • x))
-      ((laplacian (leviCivitaConnection g) g (branchEnergy g B)
+      ((laplacian (leviCivitaConnection g) g (Exponential.Inverse.branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) * paramDensity g B.hom x) 1 := by
   let V := fun i : Fin (Module.finrank ℝ E) =>
-    intrinsicJacobi g hEnorm p (show TangentSpace I p from x)
+    Exponential.Variation.intrinsicJacobi g hEnorm p (show TangentSpace I p from x)
       (show TangentSpace I p from chartModelBasis E i)
   let γ := intrinsicGeodesic g hEnorm p (show TangentSpace I p from x)
   have hc := hasDerivAt_curveDensity_intrinsicJacobi B
@@ -111,7 +111,7 @@ theorem hasDerivAt_paramDensity_radial_one
   have hval : curveDensity g γ V 1 = paramDensity g B.hom x :=
     (paramDensity_eq_curveDensity_intrinsicJacobi B hx).symm
   have hd' : HasDerivAt (fun t : ℝ => curveDensity g γ V t / t ^ Module.finrank ℝ E)
-      ((laplacian (leviCivitaConnection g) g (branchEnergy g B)
+      ((laplacian (leviCivitaConnection g) g (Exponential.Inverse.branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) * paramDensity g B.hom x) 1 := by
     apply (hasDerivAt_mul_value_div_pow_one (n := Module.finrank ℝ E) hc).congr_deriv
@@ -127,10 +127,10 @@ theorem hasDerivAt_paramDensity_radial_one
   exact (mul_div_cancel_left₀ (paramDensity g B.hom (t • x)) (pow_ne_zero _ hpos.ne')).symm
 
 theorem hasDerivAt_paramDensity_ratio_radial_one
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
-    (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => paramDensity g B.hom (t • x) / paramDensity g B.hom 0)
-      ((laplacian (leviCivitaConnection g) g (branchEnergy g B)
+      ((laplacian (leviCivitaConnection g) g (Exponential.Inverse.branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) * (paramDensity g B.hom x / paramDensity g B.hom 0)) 1 := by
   have hd := (hasDerivAt_paramDensity_radial_one B hx).div_const (paramDensity g B.hom 0)
@@ -153,10 +153,10 @@ private lemma paramDensityInvSqrt_algebra_right {A N S P : ℝ} (hS : S ^ 2 = P)
   ring
 
 theorem hasDerivAt_paramDensity_inv_sqrt_radial_one
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
-    (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => (Real.sqrt (paramDensity g B.hom (t • x)))⁻¹)
-      ((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (branchEnergy g B)
+      ((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (Exponential.Inverse.branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 *
         (Real.sqrt (paramDensity g B.hom x))⁻¹) 1 := by
   have hasDerivAt_inv_sqrt_radialDensity_aux
@@ -174,17 +174,17 @@ theorem hasDerivAt_paramDensity_inv_sqrt_radial_one
     ring
   have hd := hasDerivAt_paramDensity_radial_one B hx
   have hpos : 0 < paramDensity g B.hom x := paramDensity_pos_branch B hx
-  exact hasDerivAt_inv_sqrt_radialDensity_aux _ (laplacian (leviCivitaConnection g) g (branchEnergy g B)
+  exact hasDerivAt_inv_sqrt_radialDensity_aux _ (laplacian (leviCivitaConnection g) g (Exponential.Inverse.branchEnergy g B)
       (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)))
     (Module.finrank ℝ E : ℝ) _ hd (by rw [one_smul]) hpos
 
 theorem hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
-    (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source)
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
+    (B : Exponential.Inverse.Branch.ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source)
     (h0 : (0 : E) ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ =>
         (Real.sqrt (paramDensity g B.hom (t • x) / paramDensity g B.hom 0))⁻¹)
-      ((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (branchEnergy g B)
+      ((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (Exponential.Inverse.branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 *
         (Real.sqrt (paramDensity g B.hom x / paramDensity g B.hom 0))⁻¹) 1 := by
   have hdenpos : 0 < paramDensity g B.hom 0 := paramDensity_pos_branch B (x := (0 : E)) h0
@@ -208,4 +208,4 @@ theorem hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one
   have hxne : paramDensity g B.hom x ≠ 0 := ne_of_gt (paramDensity_pos_branch B hx)
   exact paramDensityInvSqrt_algebra_right hs hr'
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

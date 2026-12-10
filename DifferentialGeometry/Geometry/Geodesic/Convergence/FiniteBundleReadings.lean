@@ -16,13 +16,13 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -160,11 +160,11 @@ theorem tendsto_inner_of_tendsto_tangentBundle {r : ℕ∞} (hr : 1 ≤ r)
     hx ((isOpen_extChartAt_source x₀).mem_nhds (mem_extChartAt_source x₀))
   have hz : Tendsto (fun k => ψ (x k)) l (𝓝 (ψ x₀)) :=
     (continuousAt_extChartAt x₀).tendsto.comp hx
-  have hc : ContinuousAt (chartCoeff G x₀) (ψ x₀) :=
-    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt
+  have hc : ContinuousAt (Smoothing.chartCoeff G x₀) (ψ x₀) :=
+    ((contDiffOn_chartCoeff G (Comparison.FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt
       ((isOpen_extChartAt_target x₀).mem_nhds (mem_extChartAt_target x₀))
   have hlim := tendsto_bilinear_apply (hc.tendsto.comp hz) hra hrb
-  have h0 : chartCoeff G x₀ (ψ x₀) α β = G.inner x₀ α β := by
+  have h0 : Smoothing.chartCoeff G x₀ (ψ x₀) α β = G.inner x₀ α β := by
     have h := chartCoeff_mfderiv G x₀ (mem_extChartAt_source x₀) α β
     rwa [mfderiv_extChartAt_self_apply, mfderiv_extChartAt_self_apply] at h
   rw [← h0]
@@ -217,7 +217,7 @@ theorem tendsto_pullback_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
     (hconv : ∀ (x : N) (L : Set E), IsCompact L → L ⊆ (extChartAt I x).target →
       MapCPConvergenceOn L 1
         (fun i => pullbackMetricCoefficients (g i) ((j i : N → M i) ∘ (extChartAt I x).symm))
-        (chartCoeff G x))
+        (Smoothing.chartCoeff G x))
     {σ : ℕ → ℕ} (hσ : Tendsto σ atTop atTop) {x : ℕ → N} {x₀ : N}
     {a b : ∀ k, TangentSpace I (x k)} {α β : TangentSpace I x₀}
     (ha : Tendsto (fun k => (⟨x k, a k⟩ : TangentBundle I N)) atTop (𝓝 ⟨x₀, α⟩))
@@ -230,7 +230,7 @@ theorem tendsto_pullback_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
   obtain ⟨-, hrb⟩ := tendsto_mfderiv_extChartAt_of_tendsto hb
   set ψ := extChartAt I x₀ with hψ
   set z₀ := ψ x₀ with hz₀
-  set c := chartCoeff G x₀ with hc
+  set c := Smoothing.chartCoeff G x₀ with hc
   set B : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ := fun i =>
     pullbackMetricCoefficients (g i) ((j i : N → M i) ∘ ψ.symm) with hB
   have hz₀t : z₀ ∈ ψ.target := mem_extChartAt_target x₀
@@ -246,7 +246,7 @@ theorem tendsto_pullback_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
     filter_upwards [hσ.eventually (hexh _ hx.isCompact_insert_range)] with k hk
     exact hk (mem_insert_of_mem _ (mem_range_self k))
   have hccont : ContinuousAt c z₀ :=
-    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt htgt
+    ((contDiffOn_chartCoeff G (Comparison.FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt htgt
   have hBlim : Tendsto (fun k => B (σ k) (ψ (x k))) atTop (𝓝 (c z₀)) := by
     refine (hccont.tendsto.comp hzlim).congr_dist ?_
     rw [Metric.tendsto_nhds]
@@ -277,7 +277,7 @@ theorem exists_subseq_tendsto_tangentBundle_of_inner_le {r : ℕ∞} (hr : 1 ≤
   have : ProperSpace E := FiniteDimensional.proper ℝ E
   set ψ := extChartAt I x₀ with hψ
   set z₀ := ψ x₀ with hz₀
-  set c := chartCoeff G x₀ with hc
+  set c := Smoothing.chartCoeff G x₀ with hc
   set ζ : ℕ → E := fun k => mfderiv I 𝓘(ℝ, E) ψ (x k) (a k) with hζ
   have hz₀t : z₀ ∈ ψ.target := mem_extChartAt_target x₀
   have htgt : ψ.target ∈ 𝓝 z₀ := (isOpen_extChartAt_target x₀).mem_nhds hz₀t
@@ -286,7 +286,7 @@ theorem exists_subseq_tendsto_tangentBundle_of_inner_le {r : ℕ∞} (hr : 1 ≤
   have hzlim : Tendsto (fun k => ψ (x k)) atTop (𝓝 z₀) :=
     (continuousAt_extChartAt x₀).tendsto.comp hx
   have hccont : ContinuousAt c z₀ :=
-    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt htgt
+    ((contDiffOn_chartCoeff G (Comparison.FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt htgt
   have hClim : Tendsto (fun k => c (ψ (x k))) atTop (𝓝 (c z₀)) := hccont.tendsto.comp hzlim
   have hco : IsCoercive (c z₀) :=
     ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
@@ -323,4 +323,4 @@ theorem exists_subseq_tendsto_tangentBundle_of_inner_le {r : ℕ∞} (hr : 1 ≤
   refine ⟨α, φ, hφ, ?_⟩
   exact tendsto_tangentBundle_of_tendsto_mfderiv_extChartAt (hx.comp hφ.tendsto_atTop) hlim
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

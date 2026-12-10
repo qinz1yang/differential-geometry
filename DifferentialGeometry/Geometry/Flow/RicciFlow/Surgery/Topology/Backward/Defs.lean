@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-structure BackwardPointTrace (H : ObservedHistory.{u})
+structure BackwardPointTrace (H : EventData.ObservedHistory.{u})
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (endpoint : (H.stage last).Carrier) where
   point : (j : Fin (H.eventCount + 1)) → first ≤ j → j ≤ last → (H.stage j).Carrier
@@ -25,10 +25,10 @@ structure BackwardPointTrace (H : ObservedHistory.{u})
 
 namespace BackwardPointTrace
 
-variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+variable {H : EventData.ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {endpoint : (H.stage last).Carrier}
 
-def singleton (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
+def singleton (H : EventData.ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     (endpoint : (H.stage j).Carrier) : BackwardPointTrace H j j le_rfl endpoint where
   point k hk hk' := (congrArg (fun i => (H.stage i).Carrier) (le_antisymm hk' hk).symm) ▸ endpoint
   endpoint_eq := rfl
@@ -38,7 +38,7 @@ def singleton (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
 
 end BackwardPointTrace
 
-theorem BackwardPointTrace.point_heq {H : ObservedHistory.{u}}
+theorem BackwardPointTrace.point_heq {H : EventData.ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {endpoint : (H.stage last).Carrier}
     (tr : BackwardPointTrace H first last hle endpoint) {j k : Fin (H.eventCount + 1)} (h : j = k)
     (a : first ≤ j) (b : j ≤ last) (c : first ≤ k) (d : k ≤ last) :

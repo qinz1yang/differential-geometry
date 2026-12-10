@@ -11,14 +11,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def SpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def SpatialCrossingContinuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∃ εbar : ℝ, 0 < εbar ∧ εbar ≤ coneAccuracy ∧
   ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
   ∃ Cx : ℝ, 1 ≤ Cx ∧
@@ -58,7 +57,7 @@ def SpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             qs < (H.toHistory.event j).incoming.flow.scalar t y →
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
                 ((H.toHistory.event j).incoming.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε) ∧
       ∀ (s : ℝ)
@@ -83,10 +82,10 @@ def SpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε Cx Cx y,
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε
 
-def StrongSpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def StrongSpatialCrossingContinuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∀ ε₁ : ℝ, 0 < ε₁ → ε₁ < 1 / 11 →
   ∃ εbar : ℝ, 0 < εbar ∧ εbar ≤ coneAccuracy ∧ εbar ≤ ε₁ ∧
   ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
@@ -127,10 +126,10 @@ def StrongSpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P�
             qs < (H.toHistory.event j).incoming.flow.scalar t y →
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
                 ((H.toHistory.event j).incoming.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
-                ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
+                ((∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeck j.castSucc (H.toHistory.event j).incoming ε₁
                     y t)) ∧
       ∀ (s : ℝ)
@@ -155,13 +154,13 @@ def StrongSpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P�
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε Cx Cx y,
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
-                ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
+                ((∃ n, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeck (Fin.last H.eventCount) G ε₁ y t)
 
 theorem spatialCrossingContinuation_of_strongSpatialCrossingContinuation
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (hstrong : StrongSpatialCrossingContinuation P₀ g₀) : SpatialCrossingContinuation P₀ g₀ := by
   obtain ⟨εbar, hεbar, hcone, -, hε⟩ := hstrong (1 / 12) (by norm_num) (by norm_num)
   refine ⟨εbar, hεbar, hcone, fun ε h₁ h₂ h₃ => ?_⟩

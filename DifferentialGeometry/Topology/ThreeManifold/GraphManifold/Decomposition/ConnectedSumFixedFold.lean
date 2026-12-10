@@ -117,9 +117,9 @@ theorem connectedSumFixedFoldDiffeomorph_positive
 
 include hcross hiL hiR hcover hsL hsR hsC in
 theorem rawGraphPresentation_fixedConnectedSum_of_fold
-    (G : RawGraphPresentation (DifferentialGeometry.Topology.ThreeManifold.NoCuts.carrier Q)) :
-    Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.ThreeManifold.NoCuts.carrier (connectedSum M N))) :=
-  nonempty_rawGraphPresentation_of_carrierDiffeomorph G
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.ThreeManifold.Geometrization.carrier Q)) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.ThreeManifold.Geometrization.carrier (connectedSum M N))) :=
+  Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph G
     (connectedSumFixedFoldDiffeomorph M N Q c d fL fR hcross hiL hiR hcover hsL hsR hsC)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -12,20 +12,20 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {Z E X Y : Type*} [MetricSpace Z] [MetricSpace E] [MetricSpace X] [MetricSpace Y]
 
 theorem exists_restricted_factor_approximation
     {p : Z} {u : E} {x₀ : X} {y₀ : Y} {b η A B D : ℝ}
-    (f : KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
-    (g : KleinerLottApprox x₀ y₀ η)
+    (f : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
+    (g : KleinerLottApproximation.KleinerLottApprox x₀ y₀ η)
     (hsegments : ∀ x y : Z, ∃ c : Icc (0 : ℝ) 1 → Z,
       c ⟨0, by norm_num⟩ = x ∧ c ⟨1, by norm_num⟩ = y ∧
       ∀ s t, dist (c s) (c t) = dist x y * dist s t)
     (hY : Bornology.IsBounded (univ : Set Y)) (hD : diam (univ : Set Y) ≤ D)
     (hA : 0 < A) (hDA : D + η < A) (hAB : b < B - A) (hB : B < η⁻¹) :
-    ∃ F : KleinerLottApprox p (WithLp.toLp 2 (u, (⟨x₀, mem_ball_self hA⟩ : ball x₀ A))) b,
+    ∃ F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (u, (⟨x₀, mem_ball_self hA⟩ : ball x₀ A))) b,
       (∀ z, (F.toFun z).fst = (f.toFun z).fst) ∧
       (∀ z ∈ ball p b⁻¹, ((F.toFun z).snd : X) = (f.toFun z).snd) ∧
       Bornology.IsBounded (univ : Set (ball x₀ A)) ∧
@@ -88,7 +88,7 @@ theorem exists_restricted_factor_approximation
     rw [image_image]
     apply image_congr
     exact htest
-  let F : KleinerLottApprox p (WithLp.toLp 2 (u, q)) b :=
+  let F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (u, q)) b :=
     ⟨f.error_pos, f.error_lt_one, F', hbase,
       fun z hz z' hz' => by
         rw [← hj.dist_eq, htest z hz, htest z' hz']
@@ -118,14 +118,14 @@ theorem exists_restricted_factor_approximation
 
 theorem exists_factor_approximation_of_bounded_target
     {p : Z} {u : E} {x₀ : X} {y₀ : Y} {b η Δ : ℝ}
-    (f : KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
-    (g : KleinerLottApprox x₀ y₀ η)
+    (f : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
+    (g : KleinerLottApproximation.KleinerLottApprox x₀ y₀ η)
     (hsegments : ∀ x y : Z, ∃ c : Icc (0 : ℝ) 1 → Z,
       c ⟨0, by norm_num⟩ = x ∧ c ⟨1, by norm_num⟩ = y ∧
       ∀ s t, dist (c s) (c t) = dist x y * dist s t)
     (hY : Bornology.IsBounded (univ : Set Y)) (hD : diam (univ : Set Y) ≤ 500 * Δ)
     (hΔ : 1 ≤ Δ) (hη : 900 * Δ < η⁻¹) :
-    ∃ F : KleinerLottApprox p
+    ∃ F : KleinerLottApproximation.KleinerLottApprox p
       (WithLp.toLp 2 (u, (⟨x₀, mem_ball_self (by linarith)⟩ : ball x₀ (600 * Δ)))) b,
       (∀ z, (F.toFun z).fst = (f.toFun z).fst) ∧
       (∀ z ∈ ball p b⁻¹, ((F.toFun z).snd : X) = (f.toFun z).snd) ∧
@@ -138,4 +138,4 @@ theorem exists_factor_approximation_of_bounded_target
     (by linarith) (by linarith) (by linarith) hη
   exact ⟨F, hfst, hsnd, hbound, by linarith⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

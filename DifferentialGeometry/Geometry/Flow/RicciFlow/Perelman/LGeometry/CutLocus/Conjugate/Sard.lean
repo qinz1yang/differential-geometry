@@ -16,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle _root_.Manifold MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -26,7 +25,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -34,9 +33,9 @@ private local instance : BorelSpace E := ⟨rfl⟩
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lConjugateChart_null
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (alpha : M) :
-    DifferentialGeometry.Integral.Measure.modelHaar (E := E)
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)
         ((fun Z : E => (extChartAt I alpha) (lExp S D T x Z tau)) ''
           {Z : E | IsLConjugate S D T x Z tau ∧
             lExp S D T x Z tau ∈ (chartAt H alpha).source}) = 0 := by
@@ -96,7 +95,7 @@ theorem lConjugateChart_null
     exact hV (by simpa only [Submodule.mem_bot] using hVker)
   simpa only [f, g, s] using
     (addHaar_image_eq_zero_of_det_fderivWithin_eq_zero
-      (μ := DifferentialGeometry.Integral.Measure.modelHaar (E := E))
+      (μ := DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E))
       (f := g) (s := s) (f' := dg)
       (hf' := fun Z hZ => (hg Z hZ).hasFDerivWithinAt)
       (h'f' := hdet))

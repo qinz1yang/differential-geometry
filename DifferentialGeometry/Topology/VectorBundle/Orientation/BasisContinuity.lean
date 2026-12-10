@@ -7,7 +7,7 @@ public section
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.Orientation.VectorBundle
 
 variable {n : ℕ} {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace X]
@@ -43,4 +43,4 @@ theorem continuous_basis_orientation (hdim : Module.finrank ℝ E = n)
   rw [← Module.Basis.orientation_map, Module.Basis.map_equiv]
   rfl
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.Orientation.VectorBundle

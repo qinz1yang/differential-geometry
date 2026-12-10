@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 @[irreducible] def chartModelBasis (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] :
@@ -29,4 +29,4 @@ namespace DifferentialGeometry.Tensor.Coordinates
   simp [OrthonormalBasis.coe_toBasis,
     EuclideanSpace.basisFun_apply (𝕜 := ℝ) (ι := Fin (Module.finrank ℝ E))]
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Analysis.Multilinear.Coordinates

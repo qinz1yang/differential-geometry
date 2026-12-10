@@ -15,9 +15,9 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (scalar_le_on_retainedCore_of_truncated_bound)
+open DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation (scalar_le_on_retainedCore_of_truncated_bound)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_fin_chosen_data exists_precision_order_compatible precision_order_compatible_of_le)
+open DifferentialGeometry.RicciFlow.Surgery.Contract (exists_fin_chosen_data exists_precision_order_compatible precision_order_compatible_of_le)
 
 set_option autoImplicit false
 noncomputable section
@@ -26,7 +26,8 @@ open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvat
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
@@ -35,9 +36,9 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_common_deep_coordinates_after_rescaling
     {δ : ℝ} (k : ∀ c, P.hornIndex c → ℕ)
-    (N : ∀ c e, NormalizedNeck D.terminal.metric δ (k c e))
+    (N : ∀ c e, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ (k c e))
     (Θ : ∀ c, P.hornIndex c → neckCentralOpen δ → positiveHornDomain)
-    (hΘ : ∀ c e, IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ (Θ c e))
+    (hΘ : ∀ c e, IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ (Θ c e))
     (hmap : ∀ c e q, P.horn c e (Θ c e q).val =
       (N c e).chart (Opens.inclusion (neckCentralOpen_le_buffer δ) q))
     (height : ∀ c, P.hornIndex c → ℝ) (hheight : ∀ c e, 0 < height c e)
@@ -47,7 +48,7 @@ private theorem exists_common_deep_coordinates_after_rescaling
       (lambda : ℝ) (hlambda : 0 < lambda),
       let P' := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda
       ∃ F : ∀ c, P.hornIndex c → neckCentralOpen δ → positiveHornDomain,
-        (∀ c e, IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ (F c e)) ∧
+        (∀ c e, IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ (F c e)) ∧
         (∀ c e q, P'.horn c e (F c e q).val =
           (N c e).chart (Opens.inclusion (neckCentralOpen_le_buffer δ) q)) ∧
         ∀ c e q, (P'.hornCollar c e).radius + R + 3 < (F c e q).val.2 := by
@@ -78,21 +79,21 @@ private theorem exists_common_deep_coordinates_after_rescaling
   have hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius := fun _ _ => min_le_left _ _
   let lambda := 4 * (R + 4) / m
   have hlambda : 0 < lambda := by dsimp only [lambda]; positivity
-  let A : NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder :=
+  let A : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel⟯ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder :=
     Diffeomorph.fiberwiseAffine (fun _ => 0) (fun _ => lambda)
       contMDiff_const contMDiff_const (fun _ => ne_of_gt hlambda)
   let F := fun c (e : P.hornIndex c) (q : neckCentralOpen δ) =>
     (⟨A (Θ c e q).val,mem_univ _,by
       change 0 < 0 + lambda * (Θ c e q).val.2
       simpa only [zero_add] using mul_pos hlambda (Θ c e q).property.2⟩ : positiveHornDomain)
-  have hF : ∀ c e, IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ (F c e) := by
+  have hF : ∀ c e, IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ (F c e) := by
     intro c e
-    apply isSmoothEmbedding_intoOpen NeckCylinderModel NeckCylinderModel positiveHornDomain
-    change IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞
-      (A ∘ (Subtype.val : positiveHornDomain → NeckCylinder) ∘ Θ c e)
+    apply isSmoothEmbedding_intoOpen DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel positiveHornDomain
+    change IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞
+      (A ∘ (Subtype.val : positiveHornDomain → DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) ∘ Θ c e)
     exact IsSmoothEmbedding.comp
       (Topology.Manifold.diffeomorph_isSmoothEmbedding A)
-      (isSmoothEmbedding_fromOpen NeckCylinderModel NeckCylinderModel positiveHornDomain
+      (isSmoothEmbedding_fromOpen DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel positiveHornDomain
         (Θ c e) (hΘ c e)) (by simp)
   refine ⟨r,hr,hle,lambda,hlambda,F,hF,?_,?_⟩
   · intro c e q
@@ -107,7 +108,7 @@ private theorem exists_common_deep_coordinates_after_rescaling
     have heq : lambda * m = 4 * (R + 4) := by dsimp only [lambda]; field_simp
     nlinarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 end
 
@@ -117,7 +118,8 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
@@ -128,7 +130,7 @@ private theorem exists_common_deep_coordinates_of_neck_family
     {β : ℝ} (hε : ε ≤ 1 / 8646) (hεβ : ε < β) (hβ1 : β < 1)
     {Q : ℝ} (hQ : 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q)
     (δ₀ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
-    (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
+    (N : ∀ c e, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
     (hδε : ∀ c e, δ₀ c e ≤ ε)
     (hkN : ∀ c e, ⌊ε⁻¹⌋₊ + 1 ≤ k c e)
     (hcenter : ∀ c e, (N c e).center ∈ P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)))
@@ -139,7 +141,7 @@ private theorem exists_common_deep_coordinates_of_neck_family
         (lambda : ℝ) (hlambda : 0 < lambda),
         let P' := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda
         ∃ Θ : ∀ c, P.hornIndex c → neckCentralOpen β → positiveHornDomain,
-          (∀ c e, IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ (Θ c e)) ∧
+          (∀ c e, IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ (Θ c e)) ∧
           (∀ c e q, P'.horn c e (Θ c e q).val =
             ((N c e).monoDelta (hδ c e) hβ1).chart
               (Opens.inclusion (neckCentralOpen_le_buffer β) q)) ∧
@@ -149,7 +151,7 @@ private theorem exists_common_deep_coordinates_of_neck_family
   have hδ : ∀ c e, δ₀ c e ≤ β := fun c e => (hδε c e).trans hεβ.le
   have hcoords (c) (e : P.hornIndex c) :
       ∃ Θ : neckCentralOpen β → positiveHornDomain,
-        IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ ∧
+        IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel ∞ Θ ∧
         (∀ q, P.horn c e (Θ q).val =
           ((N c e).monoDelta (hδ c e) hβ1).chart
             (Opens.inclusion (neckCentralOpen_le_buffer β) q)) ∧
@@ -180,7 +182,7 @@ private theorem exists_common_deep_coordinates_of_neck_family
       height hheight hbound R hR
   exact ⟨hδ,r,hr,hle,lambda,hlambda,F,hF,hFmap,hFdepth⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 end
 
@@ -190,7 +192,8 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -202,7 +205,7 @@ private theorem exists_common_scale_horn_matching_of_neck_family :
         ε ≤ eta → ∀ {δ : ℝ}, 0 < δ → δ⁻¹ + 1 < (2 * ε)⁻¹ →
         ∀ {Q : ℝ}, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
         ∀ (δ₀ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
-          (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e)),
+          (N : ∀ c e, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e)),
           (∀ c e, δ₀ c e ≤ ε) →
           (∀ c e, ⌊ε⁻¹⌋₊ + 1 ≤ k c e) →
           (∀ c e, (N c e).center ∈ P.horn c e '' (univ ×ˢ Ioi (0 : ℝ))) →
@@ -212,17 +215,17 @@ private theorem exists_common_scale_horn_matching_of_neck_family :
             (lambda : ℝ) (hlambda : 0 < lambda),
             let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda
             ∃ (hδ : ∀ c e, δ₀ c e ≤ 2 * ε) (hε1 : 2 * ε < 1),
-              ∀ c e, ∃ (a : ℝ) (β : Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2) (σ : ℝ),
+              ∀ c e, ∃ (a : ℝ) (β : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (σ : ℝ),
                 (Padapt.hornCollar c e).radius + δ⁻¹ < a ∧
-                (β = Diffeomorph.refl (𝓡 2) (Sphere 2) ∞ ∨
+                (β = Diffeomorph.refl (𝓡 2) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) ∞ ∨
                   β = sphereAntipodalDiffeomorph (n := 2)) ∧ (σ = 1 ∨ σ = -1) ∧
-                ∃ F : NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder,
-                  (∀ (q : Sphere 2) (s : ℝ), |s| ≤ δ⁻¹ →
-                    ∃ hq : (β q,σ*s) ∈ neckBuffer (2 * ε),
+                ∃ F : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel⟯ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
+                  (∀ (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (s : ℝ), |s| ≤ δ⁻¹ →
+                    ∃ hq : (β q,σ*s) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (2 * ε),
                       0 < (F (q,a+s)).2 ∧
                       Padapt.horn c e (F (q,a+s)) =
                         ((N c e).monoDelta (hδ c e) hε1).chart ⟨(β q,σ*s),hq⟩) ∧
-                  ∃ K : Set NeckCylinder, IsCompact K ∧
+                  ∃ K : Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder, IsCompact K ∧
                     K ⊆ univ ×ˢ Ioi (Padapt.hornCollar c e).radius ∧
                     EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
   obtain ⟨eta,heta,hmatch⟩ := exists_horn_neck_collar_matching_of_deep_coordinates
@@ -248,7 +251,7 @@ private theorem exists_common_scale_horn_matching_of_neck_family :
       (Padapt.hornCollar c e).radius_pos.le hδ hfit (hdepth c e)
   exact ⟨a,β,σ,ha,hβ,hσ,F,hF,K,hK,hKr,hfix,hfixi⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end
 
@@ -257,7 +260,8 @@ noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.Manifold
 
@@ -271,7 +275,7 @@ private theorem exists_reparametrized_horn_matching_of_neck_family :
         ε ≤ eta → ∀ {δ : ℝ}, 0 < δ → δ⁻¹ + 1 < (2 * ε)⁻¹ →
         ∀ {Q : ℝ}, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
         ∀ (δ₀ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
-          (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e)),
+          (N : ∀ c e, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e)),
           (∀ c e, δ₀ c e ≤ ε) →
           (∀ c e, ⌊ε⁻¹⌋₊ + 1 ≤ k c e) →
           (∀ c e, (N c e).center ∈ P.horn c e '' (univ ×ˢ Ioi (0 : ℝ))) →
@@ -282,22 +286,22 @@ private theorem exists_reparametrized_horn_matching_of_neck_family :
             let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda
             ∃ (hδ : ∀ c e, δ₀ c e ≤ 2 * ε) (hε1 : 2 * ε < 1)
               (a : ∀ c, P.hornIndex c → ℝ)
-              (β : ∀ c, P.hornIndex c → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
+              (β : ∀ c, P.hornIndex c → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
               (γ : ∀ c, P.hornIndex c → ℝ)
-              (F : ∀ c, P.hornIndex c → NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
-              (K : ∀ c, P.hornIndex c → Set NeckCylinder)
+              (F : ∀ c, P.hornIndex c → DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel⟯ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
+              (K : ∀ c, P.hornIndex c → Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
               (hK : ∀ c e, IsCompact (K c e))
               (hfix : ∀ c e q, q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
               (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
               let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
               ∀ c e, (Padapt.hornCollar c e).radius + δ⁻¹ < a c e ∧
-                (β c e = Diffeomorph.refl (𝓡 2) (Sphere 2) ∞ ∨
+                (β c e = Diffeomorph.refl (𝓡 2) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) ∞ ∨
                   β c e = sphereAntipodalDiffeomorph (n := 2)) ∧
                 (γ c e = 1 ∨ γ c e = -1) ∧
                 (range (fun q : HalfNeckCylinder => P'.horn c e q.val) =
                   range (fun q : HalfNeckCylinder => Padapt.horn c e q.val)) ∧
-                ∀ q : Sphere 2, ∀ s : ℝ, |s| ≤ δ⁻¹ →
-                  ∃ hq : (β c e q, γ c e * s) ∈ neckBuffer (2 * ε),
+                ∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∀ s : ℝ, |s| ≤ δ⁻¹ →
+                  ∃ hq : (β c e q, γ c e * s) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (2 * ε),
                     P'.horn c e (q, a c e - s) =
                       ((N c e).monoDelta (hδ c e) hε1).chart ⟨(β c e q,γ c e*s),hq⟩ := by
   obtain ⟨eta,heta,hmatch⟩ := exists_common_scale_horn_matching_of_neck_family
@@ -309,7 +313,7 @@ private theorem exists_reparametrized_horn_matching_of_neck_family :
   classical
   choose a β σ ha hβ hσ F hchart K hK hKρ hfix hfixi using hmatching
   let γ : ∀ c, P.hornIndex c → ℝ := fun c e => -(σ c e)
-  have hfixed (c) (e : P.hornIndex c) (q : NeckCylinder)
+  have hfixed (c) (e : P.hornIndex c) (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
       (hq : q.2 ≤ (Padapt.hornCollar c e).radius) : F c e q = q :=
     hfix c e (fun hqK => (not_lt_of_ge hq) (hKρ c e hqK).2)
   refine ⟨r,hr,hle,lambda,hlambda,hδ,hε1,a,β,γ,F,K,hK,hfixed,hfix,?_⟩
@@ -322,10 +326,10 @@ private theorem exists_reparametrized_horn_matching_of_neck_family :
   · intro q s hs
     obtain ⟨hq,hpos,heq⟩ := hchart c e q (-s) (by simpa only [abs_neg] using hs)
     have hsign : σ c e * (-s) = γ c e * s := by dsimp only [γ]; ring
-    have hq' : (β c e q,γ c e * s) ∈ neckBuffer (2 * ε) := hsign ▸ hq
+    have hq' : (β c e q,γ c e * s) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (2 * ε) := hsign ▸ hq
     refine ⟨hq',?_⟩
     change Padapt.horn c e (F c e (q,a c e-s)) = _
-    have hsub : (⟨(β c e q,σ c e*(-s)),hq⟩ : neckBuffer (2 * ε)) =
+    have hsub : (⟨(β c e q,σ c e*(-s)),hq⟩ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (2 * ε)) =
         ⟨(β c e q,γ c e*s),hq'⟩ := Subtype.ext (Prod.ext rfl hsign)
     change Padapt.horn c e (F c e (q,a c e + -s)) = _ at heq
     simpa only [sub_eq_add_neg] using heq.trans
@@ -335,34 +339,34 @@ private theorem exists_common_scale_reparametrized_horn_necks_of_base_bound :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
         ε ≤ eta → ∀ {δ : ℝ}, 0 < δ → δ⁻¹ + 1 < (2 * ε)⁻¹ →
-        ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q → ∀ y : Sphere 2,
+        ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q → ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
         ∃ (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
           (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius)
           (lambda : ℝ) (hlambda : 0 < lambda),
         let Padapt := ((P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda)
           ∃ (t δ₀ : ∀ c, Padapt.hornIndex c → ℝ) (k : ∀ c, Padapt.hornIndex c → ℕ)
-            (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
+            (N : ∀ c e, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
             (a : ∀ c, Padapt.hornIndex c → ℝ)
-            (β : ∀ c, Padapt.hornIndex c → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
+            (β : ∀ c, Padapt.hornIndex c → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
             (γ : ∀ c, Padapt.hornIndex c → ℝ)
-            (F : ∀ c, Padapt.hornIndex c → NeckCylinder ≃ₘ⟮NeckCylinderModel,
-              NeckCylinderModel⟯ NeckCylinder)
-            (K : ∀ c, Padapt.hornIndex c → Set NeckCylinder)
+            (F : ∀ c, Padapt.hornIndex c → DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel,
+              DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel⟯ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
+            (K : ∀ c, Padapt.hornIndex c → Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
             (hK : ∀ c e, IsCompact (K c e))
-            (hfix : ∀ c e (q : NeckCylinder), q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
+            (hfix : ∀ c e (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder), q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
             (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
             let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
             P'.core = Padapt.core ∧
             ∀ c e, 0 < t c e ∧ (N c e).center = Padapt.horn c e (y,t c e) ∧
               (N c e).scale = Q ∧ δ₀ c e ≤ 2 * ε ∧ ⌊ε⁻¹⌋₊+1 ≤ k c e ∧
               (Padapt.hornCollar c e).radius+δ⁻¹ < a c e ∧
-              (β c e = Diffeomorph.refl (𝓡 2) (Sphere 2) ∞ ∨ β c e = sphereAntipodalDiffeomorph
+              (β c e = Diffeomorph.refl (𝓡 2) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) ∞ ∨ β c e = sphereAntipodalDiffeomorph
                 (n := 2)) ∧
               (γ c e = 1 ∨ γ c e = -1) ∧
               (range (fun q : HalfNeckCylinder => P'.horn c e q.val) =
                 range (fun q : HalfNeckCylinder => Padapt.horn c e q.val)) ∧
-              ∀ (q : Sphere 2) (s : ℝ), |s| ≤ δ⁻¹ →
-                ∃ hq : (β c e q,γ c e*s) ∈ neckBuffer (δ₀ c e),
+              ∀ (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (s : ℝ), |s| ≤ δ⁻¹ →
+                ∃ hq : (β c e q,γ c e*s) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ c e),
                   P'.horn c e (q,a c e-s) = (N c e).chart ⟨(β c e q,γ c e*s),hq⟩ := by
   obtain ⟨eta,heta,hmatch⟩ := exists_reparametrized_horn_matching_of_neck_family
   refine ⟨eta,heta,?_⟩
@@ -387,7 +391,7 @@ private theorem exists_common_scale_reparametrized_horn_necks_of_base_bound :
   exact ⟨mul_pos hlambda (hN c e).1,hcenter,(hN c e).2.2.1,le_rfl,
     (hN c e).2.2.2.2,hmatching c e⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end
 
@@ -398,7 +402,8 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.Manifold
 
@@ -417,20 +422,20 @@ private theorem exists_oriented_horn_neck_data_of_matching
     (P : TerminalCorePresentation D ε Λ)
     (hδpos : 0 < δ) (hδ1 : δ < 1) (hδwi : δw⁻¹ = δ⁻¹ + 1)
     (δ₀ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
-    (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
+    (N : ∀ c e, StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
     (hδ : ∀ c e, δ₀ c e ≤ δ)
     (a : ∀ c, P.hornIndex c → ℝ)
     (ha : ∀ c e, δ⁻¹ + 1 < a c e)
-    (β : ∀ c, P.hornIndex c → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
+    (β : ∀ c, P.hornIndex c → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (γ : ∀ c, P.hornIndex c → ℝ)
     (hγ : ∀ c e, γ c e = 1 ∨ γ c e = -1)
-    (hmatch : ∀ c e (q : Sphere 2) (s : ℝ), |s| ≤ δw⁻¹ →
-      ∃ hq : (β c e q, γ c e * s) ∈ neckBuffer (δ₀ c e),
+    (hmatch : ∀ c e (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (s : ℝ), |s| ≤ δw⁻¹ →
+      ∃ hq : (β c e q, γ c e * s) ∈ StaticCap.neckBuffer (δ₀ c e),
         P.horn c e (q, a c e - s) = (N c e).chart ⟨(β c e q, γ c e * s), hq⟩) :
-    ∃ (e : P.HornCutIndex → ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-      (he : ∀ j, sphereDiffeo (n := 2) (e j) spherePoint =
+    ∃ (e : P.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+      (he : ∀ j, SphereOrthogonalAction.sphereDiffeo (n := 2) (e j) spherePoint =
         ((N j.1.val j.2).monoDelta (hδ j.1.val j.2) hδ1).sphereMark)
-      (side : P.HornCutIndex → Bool) (ν : P.HornCutIndex → Sphere 2 ≃ Sphere 2),
+      (side : P.HornCutIndex → Bool) (ν : P.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
       let d := fun j => ((N j.1.val j.2).monoDelta (hδ j.1.val j.2) hδ1).rotatedDatum (e j) (he j) (side j)
       (∀ j, LinearMap.det (e j).toLinearMap = 1) ∧
       (∀ j (q : bufferedCylinder δ),
@@ -445,23 +450,23 @@ private theorem exists_oriented_horn_neck_data_of_matching
           D.slab.terminalRegularOpen := by
   classical
   let N' := fun j : P.HornCutIndex => (N j.1.val j.2).monoDelta (hδ j.1.val j.2) hδ1
-  choose side hside using fun j : P.HornCutIndex => NormalizedNeck.exists_side_of_axial_sign
+  choose side hside using fun j : P.HornCutIndex => StaticCap.NormalizedNeck.exists_side_of_axial_sign
     (γ j.1.val j.2) (sq_eq_one_iff.mpr (hγ j.1.val j.2))
-  have hrotation (j : P.HornCutIndex) : ∃ e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace,
-      LinearMap.det e.toLinearMap = 1 ∧ sphereDiffeo (n := 2) e spherePoint = (N' j).sphereMark := by
+  have hrotation (j : P.HornCutIndex) : ∃ e : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace,
+      LinearMap.det e.toLinearMap = 1 ∧ SphereOrthogonalAction.sphereDiffeo (n := 2) e spherePoint = (N' j).sphereMark := by
     obtain ⟨e,hdet,he,_⟩ := (N' j).exists_rotatedDatum (side j)
     exact ⟨e,hdet,he⟩
   choose e hdet he using hrotation
   let d := fun j : P.HornCutIndex => (N' j).rotatedDatum (e j) (he j) (side j)
   let ν := fun j : P.HornCutIndex =>
-    ((sphereDiffeo (n := 2) (e j)).toEquiv.trans (β j.1.val j.2).toEquiv.symm)
+    ((SphereOrthogonalAction.sphereDiffeo (n := 2) (e j)).toEquiv.trans (β j.1.val j.2).toEquiv.symm)
   have hm (j : P.HornCutIndex) (q : bufferedCylinder δ) :
       (d j).oriented.map q = P.horn j.1.val j.2 (ν j q.val.1,a j.1.val j.2-q.val.2) := by
     have hwidth : |q.val.2| ≤ δw⁻¹ := by
       rw [hδwi]
       exact abs_le.mpr ⟨by linarith [q.property.1],q.property.2.le⟩
     obtain ⟨hmem,hmap⟩ := hmatch j.1.val j.2 (ν j q.val.1) q.val.2 hwidth
-    rw [hmap,normalizedDatum.oriented_map,NormalizedNeck.rotatedDatum_map]
+    rw [hmap,normalizedDatum.oriented_map,StaticCap.NormalizedNeck.rotatedDatum_map]
     change (N j.1.val j.2).chart _ = _
     apply congrArg (N j.1.val j.2).chart
     apply Subtype.ext
@@ -479,30 +484,30 @@ private theorem exists_common_scale_oriented_horn_necks_of_base_bound :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
         ε ≤ eta → ∀ {δ : ℝ} (_ : 2 * ε ≤ δ) (hδ1 : δ < 1), δ⁻¹+2 < (2 * ε)⁻¹ →
-        ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q → ∀ y : Sphere 2,
+        ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q → ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
         ∃ (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
           (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius)
           (lambda : ℝ) (hlambda : 0 < lambda),
         let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda
           ∃ (t δ₀ : ∀ c, Padapt.hornIndex c → ℝ) (k : ∀ c, Padapt.hornIndex c → ℕ)
-            (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
+            (N : ∀ c e, StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
             (hδ : ∀ c e, δ₀ c e ≤ δ)
             (a : ∀ c, Padapt.hornIndex c → ℝ)
-            (F : ∀ c, Padapt.hornIndex c → NeckCylinder ≃ₘ⟮NeckCylinderModel,
-              NeckCylinderModel⟯ NeckCylinder)
-            (K : ∀ c, Padapt.hornIndex c → Set NeckCylinder)
+            (F : ∀ c, Padapt.hornIndex c → StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel,
+              StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
+            (K : ∀ c, Padapt.hornIndex c → Set StaticCap.NeckCylinder)
             (hK : ∀ c e, IsCompact (K c e))
-            (hfix : ∀ c e (q : NeckCylinder), q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
+            (hfix : ∀ c e (q : StaticCap.NeckCylinder), q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
             (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
             let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
             let N' := fun j : P'.HornCutIndex => (N j.1.val j.2).monoDelta (hδ j.1.val j.2) hδ1
             P'.core = Padapt.core ∧
             (∀ c e, 0 < t c e ∧ (N c e).center = Padapt.horn c e (y,t c e) ∧
               (N c e).scale = Q ∧ δ₀ c e ≤ 2 * ε ∧ ⌊ε⁻¹⌋₊+1 ≤ k c e) ∧
-            ∃ (e : P'.HornCutIndex → ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-              (he : ∀ j, sphereDiffeo (n := 2) (e j) spherePoint = (N' j).sphereMark)
+            ∃ (e : P'.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+              (he : ∀ j, SphereOrthogonalAction.sphereDiffeo (n := 2) (e j) spherePoint = (N' j).sphereMark)
               (side : P'.HornCutIndex → Bool)
-              (ν : P'.HornCutIndex → Sphere 2 ≃ Sphere 2),
+              (ν : P'.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
               let d := fun j => (N' j).rotatedDatum (e j) (he j) (side j)
               (∀ j, LinearMap.det (e j).toLinearMap = 1) ∧
               (∀ c e, δ⁻¹+1 < a c e) ∧
@@ -546,7 +551,7 @@ private theorem exists_common_scale_oriented_horn_necks_of_base_bound :
   exact ⟨(hdata c e).1,(hdata c e).2.1,(hdata c e).2.2.1,(hdata c e).2.2.2.1,
     (hdata c e).2.2.2.2.1⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end
 
@@ -554,10 +559,11 @@ noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory Filter
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Manifold DifferentialGeometry.RicciFlow.StandardCap
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.Surgery.StandardCap
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -566,12 +572,12 @@ private theorem exists_finite_oriented_neck_data_of_chosen_family
     {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
     {δ : ℝ} (hδ1 : δ < 1) {m : ℕ} {Q : ℝ}
     (δ₀ : P.HornCutIndex → ℝ) (k : P.HornCutIndex → ℕ)
-    (N : ∀ j, NormalizedNeck D.terminal.metric (δ₀ j) (k j))
+    (N : ∀ j, StaticCap.NormalizedNeck D.terminal.metric (δ₀ j) (k j))
     (hδ : ∀ j, δ₀ j ≤ δ)
-    (rot : P.HornCutIndex → ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-    (hrot : ∀ j, Geometry.sphereDiffeo (n := 2) (rot j) spherePoint =
+    (rot : P.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+    (hrot : ∀ j, SphereOrthogonalAction.sphereDiffeo (n := 2) (rot j) spherePoint =
       ((N j).monoDelta (hδ j) hδ1).sphereMark)
-    (side : P.HornCutIndex → Bool) (ν : P.HornCutIndex → Sphere 2 ≃ Sphere 2)
+    (side : P.HornCutIndex → Bool) (ν : P.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (a : ∀ c, P.hornIndex c → ℝ)
     (hm : ∀ j, m ≤ k j) (hscale : ∀ j, (N j).scale = Q)
     (hmap : ∀ j (q : bufferedCylinder δ),
@@ -608,7 +614,7 @@ private theorem exists_finite_oriented_neck_data_of_chosen_family
       let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
       ∃ (hfFin : ∀ j, _root_.Topology.IsOpenEmbedding (f j))
         (hdFin : Pairwise fun i j => Disjoint (range (f i)) (range (f j))),
-        (∀ j, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (f j)) ∧
+        (∀ j, IsLocalDiffeomorph StaticCap.NeckCylinderModel Background.ThreeModel ∞ (f j)) ∧
         MapsTo (Subtype.val : cutCore f → D.stage.Carrier)
           (retainedCore f (scalarSublevelComponents D.slab.terminalRegularOpen
             D.terminal.metric f (P.coreRadius ^ 2)⁻¹)) D.slab.terminalRegularOpen ∧
@@ -624,7 +630,7 @@ private theorem exists_finite_oriented_neck_data_of_chosen_family
   let dLow : ∀ j, normalizedDatum D.terminal.metric (N j).center δ m :=
     fun j => (dHigh j).lowerOrder (hm j)
   obtain ⟨hlowMap, hlowSide, hscalar, _, _, hlocal⟩ :=
-    NormalizedNeck.lowerOrder_oriented_rotatedDatum_family
+    StaticCap.NormalizedNeck.lowerOrder_oriented_rotatedDatum_family
       D.slab.terminalRegularOpen N hδ hδ1 rot hrot side hm hscale
   let fLow := fun j => neckAmbientMap D.slab.terminalRegularOpen (dLow j)
   obtain ⟨e, _, _, _, hfFin, hdFin, _, _, hRetFin, hsideFin⟩ :=
@@ -642,24 +648,24 @@ private theorem exists_finite_oriented_horn_neck_data_of_base_bound :
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
         ε ≤ eta → ∀ {δ : ℝ} (_ : 2 * ε ≤ δ) (hδ1 : δ < 1), δ⁻¹ + 2 < (2 * ε)⁻¹ →
         ∀ m : ℕ, m + 6 ≤ ⌊ε⁻¹⌋₊ + 1 →
-        ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q → ∀ y : Sphere 2,
+        ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q → ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
         ∃ (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
           (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius)
           (lambda : ℝ) (hlambda : 0 < lambda),
         let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda;
           0 < Q ∧
           ∃ (F : ∀ c, Padapt.hornIndex c →
-              NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
-            (K : ∀ c, Padapt.hornIndex c → Set NeckCylinder)
+              StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
+            (K : ∀ c, Padapt.hornIndex c → Set StaticCap.NeckCylinder)
             (hK : ∀ c e, IsCompact (K c e))
-            (hfix : ∀ c e (q : NeckCylinder),
+            (hfix : ∀ c e (q : StaticCap.NeckCylinder),
               q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
             (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
             let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
             P'.core = Padapt.core ∧
             ∃ e : Fin (Nat.card P'.HornCutIndex) ≃ P'.HornCutIndex,
               ∃ (t a : Fin (Nat.card P'.HornCutIndex) → ℝ)
-                (ν : Fin (Nat.card P'.HornCutIndex) → Sphere 2 ≃ Sphere 2)
+                (ν : Fin (Nat.card P'.HornCutIndex) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
                 (x₀ : Fin (Nat.card P'.HornCutIndex) → D.slab.terminalRegularOpen)
                 (d : ∀ j : Fin (Nat.card P'.HornCutIndex),
                   normalizedDatum D.terminal.metric (x₀ j) δ (m + 6)),
@@ -673,7 +679,7 @@ private theorem exists_finite_oriented_horn_neck_data_of_base_bound :
                 let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
                 ∃ (hf : ∀ j, _root_.Topology.IsOpenEmbedding (f j))
                   (hd : Pairwise fun i j => Disjoint (range (f i)) (range (f j))),
-                  (∀ j, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (f j)) ∧
+                  (∀ j, IsLocalDiffeomorph StaticCap.NeckCylinderModel Background.ThreeModel ∞ (f j)) ∧
                   MapsTo (Subtype.val : cutCore f → D.stage.Carrier)
                     (retainedCore f (scalarSublevelComponents D.slab.terminalRegularOpen
                       D.terminal.metric f (P'.coreRadius ^ 2)⁻¹))
@@ -683,13 +689,13 @@ private theorem exists_finite_oriented_horn_neck_data_of_base_bound :
                       D.terminal.metric f (P'.coreRadius ^ 2)⁻¹ ↔ side = true) ∧
                   ∃ (δOriginal : Fin (Nat.card P'.HornCutIndex) → ℝ)
                     (kOriginal : Fin (Nat.card P'.HornCutIndex) → ℕ)
-                    (NOriginal : ∀ j, NormalizedNeck D.terminal.metric
+                    (NOriginal : ∀ j, StaticCap.NormalizedNeck D.terminal.metric
                       (δOriginal j) (kOriginal j))
                     (hδOriginal : ∀ j, δOriginal j ≤ δ)
                     (rotation : Fin (Nat.card P'.HornCutIndex) →
-                      ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
+                      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
                     (hmark : ∀ j,
-                      DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (rotation j) spherePoint =
+                      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rotation j) spherePoint =
                       ((NOriginal j).monoDelta (hδOriginal j) hδ1).sphereMark)
                     (side : Fin (Nat.card P'.HornCutIndex) → Bool)
                     (horder : ∀ j, m + 6 ≤ kOriginal j),
@@ -706,8 +712,8 @@ private theorem exists_finite_oriented_horn_neck_data_of_base_bound :
   intro D ε Λ P hε δ hεδ hδ1 hfit m hm Q hQ y
   let : SigmaCompactSpace D.slab.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen
-        ThreeModel D.slab.terminalRegularOpen.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+        Background.ThreeModel D.slab.terminalRegularOpen.isOpen)
   obtain ⟨r,hr,hle,lambda,hlambda,t,δ₀,k,N,hδ,a,F,K,hK,hfix,hF,hcore,hdata,
     rot,hrot,side,ν,hdet,ha,hmap,hf,hd,hside,hRet⟩ := hchoose P hε hεδ hδ1 hfit Q hQ y
   let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda
@@ -755,23 +761,23 @@ theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
       ∀ Dcap : ℝ, 0 < Dcap → ∀ m : ℕ, ∀ accuracy : ℝ, 0 < accuracy →
       ∃ δ : ℝ, 0 < δ ∧ ∃ hquarter : δ < 1 / 4, ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
-      ε ≤ ε₀ → ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q → ∀ y : Sphere 2,
+      ε ≤ ε₀ → ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q → ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
         ∃ (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
           (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius)
           (lambda : ℝ) (hlambda : 0 < lambda),
         let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda;
           ∃ (F : ∀ c, Padapt.hornIndex c →
-              NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
-            (K : ∀ c, Padapt.hornIndex c → Set NeckCylinder)
+              StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
+            (K : ∀ c, Padapt.hornIndex c → Set StaticCap.NeckCylinder)
             (hK : ∀ c e, IsCompact (K c e))
-            (hfix : ∀ c e (q : NeckCylinder),
+            (hfix : ∀ c e (q : StaticCap.NeckCylinder),
               q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
             (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
             let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
             P'.core = Padapt.core ∧
             ∃ e : Fin (Nat.card P'.HornCutIndex) ≃ P'.HornCutIndex,
               ∃ (t a : Fin (Nat.card P'.HornCutIndex) → ℝ)
-                (ν : Fin (Nat.card P'.HornCutIndex) → Sphere 2 ≃ Sphere 2)
+                (ν : Fin (Nat.card P'.HornCutIndex) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
                 (x₀ : Fin (Nat.card P'.HornCutIndex) → D.slab.terminalRegularOpen)
                 (d : ∀ j : Fin (Nat.card P'.HornCutIndex),
                   normalizedDatum D.terminal.metric (x₀ j) δ (m + 6)),
@@ -785,7 +791,7 @@ theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
                 let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
                 ∃ (hf : ∀ j, _root_.Topology.IsOpenEmbedding (f j))
                   (hd : Pairwise fun i j => Disjoint (range (f i)) (range (f j))),
-                  ∃ hlocal : ∀ j, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (f j),
+                  ∃ hlocal : ∀ j, IsLocalDiffeomorph StaticCap.NeckCylinderModel Background.ThreeModel ∞ (f j),
                   ∃ hRet : MapsTo (Subtype.val : cutCore f → D.stage.Carrier)
                     (retainedCore f (scalarSublevelComponents D.slab.terminalRegularOpen
                       D.terminal.metric f (P'.coreRadius ^ 2)⁻¹))
@@ -795,13 +801,13 @@ theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
                       D.terminal.metric f (P'.coreRadius ^ 2)⁻¹ ↔ side = true) ∧
                   (∃ (δOriginal : Fin (Nat.card P'.HornCutIndex) → ℝ)
                     (kOriginal : Fin (Nat.card P'.HornCutIndex) → ℕ)
-                    (NOriginal : ∀ j, NormalizedNeck D.terminal.metric
+                    (NOriginal : ∀ j, StaticCap.NormalizedNeck D.terminal.metric
                       (δOriginal j) (kOriginal j))
                     (hδOriginal : ∀ j, δOriginal j ≤ δ)
                     (rotation : Fin (Nat.card P'.HornCutIndex) →
-                      ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
+                      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
                     (hmark : ∀ j,
-                      DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (rotation j) spherePoint =
+                      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rotation j) spherePoint =
                       ((NOriginal j).monoDelta (hδOriginal j)
                         (hquarter.trans (by norm_num))).sphereMark)
                     (side : Fin (Nat.card P'.HornCutIndex) → Bool)
@@ -823,18 +829,18 @@ theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
       let Qcap := FiniteCapQuotient transitionEnd_pos (fun j => (d j).precision_pos)
         f (fun i => (hf i).injective) hd
       letI : SecondCountableTopology D.stage.Carrier :=
-        ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace D.stage.Carrier
+        ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace D.stage.Carrier
       letI : SigmaCompactSpace D.slab.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen Background.ThreeModel
       D.slab.terminalRegularOpen.isOpen)
       letI : LocallyPathConnectedSpace D.stage.Carrier :=
-        originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+        originalModel_locallyPathConnected Background.ThreeModel finrank_threeSpace_eq_three
       let Ret := finiteCapRetained transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
       let Disc := finiteCapDiscarded transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-      letI : ChartedSpace ThreeSpace Qcap :=
-        finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
+      letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Qcap :=
+        finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
           (fun j => (d j).precision_pos) f hf hd
-      letI : IsManifold ThreeModel ∞ Qcap :=
+      letI : IsManifold Background.ThreeModel ∞ Qcap :=
         finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos
           (fun j => (d j).precision_pos) f hf hd hlocal
       letI : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos
@@ -847,35 +853,35 @@ theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
       letI : CompactSpace Disc :=
         (finiteCapRetained_discarded_compactSpace transitionEnd_pos
           (fun j => (d j).precision_pos) f hf hd R).2
-      ∃ (oQ : SmoothOrientation ThreeModel Qcap) (oRet : SmoothOrientation ThreeModel Ret)
-        (oDisc : SmoothOrientation ThreeModel Disc)
+      ∃ (oQ : SmoothOrientation Background.ThreeModel Qcap) (oRet : SmoothOrientation Background.ThreeModel Ret)
+        (oDisc : SmoothOrientation Background.ThreeModel Disc)
         (B : (Fin (Nat.card P'.HornCutIndex) × Bool) → ThreeBall ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ThreeBall)
-        (aCap : (Fin (Nat.card P'.HornCutIndex) × Bool) → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
+        (aCap : (Fin (Nat.card P'.HornCutIndex) × Bool) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
         (hboundary : ∀ b y, B b (sphereToThreeBall y) = sphereToThreeBall (aCap b y)),
-      ∃ E : MetricCutCapEvent D.stage
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) D.startTime D.endTime,
-        E.discarded = OrientedThreeStage.ofSmoothOrientation Disc oDisc ∧
-        E.capped = OrientedThreeStage.ofSmoothOrientation Qcap oQ ∧
+      ∃ E : EventData.MetricCutCapEvent D.stage
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) D.startTime D.endTime,
+        E.discarded = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Disc oDisc ∧
+        E.capped = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Qcap oQ ∧
         HEq E.transition.trace
-          ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos (fun j => (d j).precision_pos)
+          ((DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos (fun j => (d j).precision_pos)
             (fun i => (d i).precision_lt_one) f hf hd R hnontrivial).reparametrizeCaps
               (fun b => (B b).toHomeomorph) (fun b => (aCap b).toHomeomorph) hboundary) ∧
-        E.transition.trace.tubes = TubeSystem.ofBufferedCharts (fun j => (d j).precision_pos)
+        E.transition.trace.tubes = DifferentialGeometry.Topology.ThreeManifold.TubeSystem.ofBufferedCharts (fun j => (d j).precision_pos)
           (fun i => (d i).precision_lt_one) f hf hd ∧
         E.incoming = D.slab ∧ HEq E.terminal D.terminal ∧
         E.old = E.transition.trace.retainedCore ∧ E.transition.boundaryFrameReversing ∧
         (∀ a : ℝ, 0 < a →
-          (∀ x : E.incoming.terminalRegularOpen, InFixedHamiltonIveyRegion E.terminal.metric a x) →
-          ∀ x : Ret, InFixedHamiltonIveyRegion E.outputMetric a x) ∧
+          (∀ x : E.incoming.terminalRegularOpen, Surgery.Topology.InFixedHamiltonIveyRegion E.terminal.metric a x) →
+          ∀ x : Ret, Surgery.Topology.InFixedHamiltonIveyRegion E.outputMetric a x) ∧
         (∀ L₀ : ℝ, L₀ ≤ 0 →
           (∀ x : E.incoming.terminalRegularOpen, L₀ ≤ metricScalarAt E.terminal.metric x) →
           ∀ x : Ret, L₀ ≤ metricScalarAt E.outputMetric x) ∧
         (∃ Kvol : Set D.slab.terminalRegularOpen, IsCompact Kvol ∧
-          riemannianVolumeMeasure ThreeModel
-            (OrientedThreeStage.ofSmoothOrientation Ret oRet).Carrier
+          riemannianVolumeMeasure Background.ThreeModel
+            (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet).Carrier
             E.outputMetric univ + ENNReal.ofReal
               ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
-          riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
+          riemannianVolumeMeasure Background.ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
       ∃ hrec : ∀ _ : Bidx, (c * δ)⁻¹ + 1 ≤ (δ)⁻¹,
       ∃ dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
         ((d b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * δ) (m + 4),
@@ -883,17 +889,17 @@ theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
         (d b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
       ∃ hside : ∀ b : Bidx, (dCap b).retainedSide = true,
       ∃ w : ∀ b : Bidx, CanonicalStaticInsertionWitness (dCap b) A hA Dcap m accuracy,
-        E.outputMetric = finiteFullPreparedMetric ThreeModel
+        E.outputMetric = finiteFullPreparedMetric Background.ThreeModel
           (fun j => (d j).precision_pos) f hf hd hlocal
           D.slab.terminalRegularOpen D.terminal.metric R hRet c hc x₀ (fun _ => m + 6) d
           (fun _ => rfl) hrec dCap hmap hside w ∧
-        (∀ b : Bidx, StaticInsertionAdditionalProperties C (w b)) ∧
+        (∀ b : Bidx, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b)) ∧
         ∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q := by
   classical
   choose c hc C hC A hA hsmall hfactory using
-    exists_uniform_metricCutCapEvent_volume_debit_with_cap_precision.{u}
+    Surgery.Topology.exists_uniform_metricCutCapEvent_volume_debit_with_cap_precision.{u}
   choose δcap hδcap hcapHalf hcapScalar using
-    exists_metricCutCapEvent_capRegion_scalar_lower A hA
+    Surgery.Topology.exists_metricCutCapEvent_capRegion_scalar_lower A hA
   choose eta heta hchoose using exists_finite_oriented_horn_neck_data_of_base_bound.{u}
   apply Exists.intro c
   apply Exists.intro hc
@@ -942,12 +948,12 @@ theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
   let Qcap := FiniteCapQuotient transitionEnd_pos (fun j => (d j).precision_pos)
     f (fun j => (hf j).injective) hd
   let : LocallyPathConnectedSpace D.stage.Carrier :=
-    originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+    originalModel_locallyPathConnected Background.ThreeModel finrank_threeSpace_eq_three
   let Ret := finiteCapRetained transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
   let Disc := finiteCapDiscarded transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-  let : ChartedSpace ThreeSpace Qcap := finiteCapChartedSpace ThreeModel
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Qcap := finiteCapChartedSpace Background.ThreeModel
     finrank_threeSpace_eq_three transitionEnd_pos (fun j => (d j).precision_pos) f hf hd
-  let : IsManifold ThreeModel ∞ Qcap := finiteCapQuotient_isManifold
+  let : IsManifold Background.ThreeModel ∞ Qcap := finiteCapQuotient_isManifold
     finrank_threeSpace_eq_three transitionEnd_pos (fun j => (d j).precision_pos) f hf hd hlocal
   let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos
     (fun j => (d j).precision_pos) f hf hd
@@ -986,23 +992,23 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
       ∀ BaseBound Qtarget : ℝ,
       let Q := max (2 * BaseBound) (8 * Qtarget) + 1
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
-      ε ≤ ε₀ → Λ * (P.coreRadius ^ 2)⁻¹ ≤ BaseBound → ∀ y : Sphere 2,
+      ε ≤ ε₀ → Λ * (P.coreRadius ^ 2)⁻¹ ≤ BaseBound → ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
         ∃ (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
           (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius)
           (lambda : ℝ) (hlambda : 0 < lambda),
         let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda;
           ∃ (F : ∀ c, Padapt.hornIndex c →
-              NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
-            (K : ∀ c, Padapt.hornIndex c → Set NeckCylinder)
+              StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
+            (K : ∀ c, Padapt.hornIndex c → Set StaticCap.NeckCylinder)
             (hK : ∀ c e, IsCompact (K c e))
-            (hfix : ∀ c e (q : NeckCylinder),
+            (hfix : ∀ c e (q : StaticCap.NeckCylinder),
               q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
             (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
             let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
             P'.core = Padapt.core ∧
             ∃ e : Fin (Nat.card P'.HornCutIndex) ≃ P'.HornCutIndex,
               ∃ (t a : Fin (Nat.card P'.HornCutIndex) → ℝ)
-                (ν : Fin (Nat.card P'.HornCutIndex) → Sphere 2 ≃ Sphere 2)
+                (ν : Fin (Nat.card P'.HornCutIndex) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
                 (x₀ : Fin (Nat.card P'.HornCutIndex) → D.slab.terminalRegularOpen)
                 (d : ∀ j : Fin (Nat.card P'.HornCutIndex),
                   normalizedDatum D.terminal.metric (x₀ j) δ (m + 6)),
@@ -1016,7 +1022,7 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
                 let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
                 ∃ (hf : ∀ j, _root_.Topology.IsOpenEmbedding (f j))
                   (hd : Pairwise fun i j => Disjoint (range (f i)) (range (f j))),
-                  ∃ hlocal : ∀ j, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (f j),
+                  ∃ hlocal : ∀ j, IsLocalDiffeomorph StaticCap.NeckCylinderModel Background.ThreeModel ∞ (f j),
                   ∃ hRet : MapsTo (Subtype.val : cutCore f → D.stage.Carrier)
                     (retainedCore f (scalarSublevelComponents D.slab.terminalRegularOpen
                       D.terminal.metric f (P'.coreRadius ^ 2)⁻¹))
@@ -1026,13 +1032,13 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
                       D.terminal.metric f (P'.coreRadius ^ 2)⁻¹ ↔ side = true) ∧
                   (∃ (δOriginal : Fin (Nat.card P'.HornCutIndex) → ℝ)
                     (kOriginal : Fin (Nat.card P'.HornCutIndex) → ℕ)
-                    (NOriginal : ∀ j, NormalizedNeck D.terminal.metric
+                    (NOriginal : ∀ j, StaticCap.NormalizedNeck D.terminal.metric
                       (δOriginal j) (kOriginal j))
                     (hδOriginal : ∀ j, δOriginal j ≤ δ)
                     (rotation : Fin (Nat.card P'.HornCutIndex) →
-                      ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
+                      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
                     (hmark : ∀ j,
-                      DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (rotation j) spherePoint =
+                      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rotation j) spherePoint =
                       ((NOriginal j).monoDelta (hδOriginal j)
                         (hquarter.trans (by norm_num))).sphereMark)
                     (side : Fin (Nat.card P'.HornCutIndex) → Bool)
@@ -1054,18 +1060,18 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
       let Qcap := FiniteCapQuotient transitionEnd_pos (fun j => (d j).precision_pos)
         f (fun i => (hf i).injective) hd
       letI : SecondCountableTopology D.stage.Carrier :=
-        ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace D.stage.Carrier
+        ChartedSpace.secondCountable_of_sigmaCompact DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace D.stage.Carrier
       letI : SigmaCompactSpace D.slab.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen Background.ThreeModel
       D.slab.terminalRegularOpen.isOpen)
       letI : LocallyPathConnectedSpace D.stage.Carrier :=
-        originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+        originalModel_locallyPathConnected Background.ThreeModel finrank_threeSpace_eq_three
       let Ret := finiteCapRetained transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
       let Disc := finiteCapDiscarded transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-      letI : ChartedSpace ThreeSpace Qcap :=
-        finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
+      letI : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Qcap :=
+        finiteCapChartedSpace Background.ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
           (fun j => (d j).precision_pos) f hf hd
-      letI : IsManifold ThreeModel ∞ Qcap :=
+      letI : IsManifold Background.ThreeModel ∞ Qcap :=
         finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos
           (fun j => (d j).precision_pos) f hf hd hlocal
       letI : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos
@@ -1078,35 +1084,35 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
       letI : CompactSpace Disc :=
         (finiteCapRetained_discarded_compactSpace transitionEnd_pos
           (fun j => (d j).precision_pos) f hf hd R).2
-      ∃ (oQ : SmoothOrientation ThreeModel Qcap) (oRet : SmoothOrientation ThreeModel Ret)
-        (oDisc : SmoothOrientation ThreeModel Disc)
+      ∃ (oQ : SmoothOrientation Background.ThreeModel Qcap) (oRet : SmoothOrientation Background.ThreeModel Ret)
+        (oDisc : SmoothOrientation Background.ThreeModel Disc)
         (B : (Fin (Nat.card P'.HornCutIndex) × Bool) → ThreeBall ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ThreeBall)
-        (aCap : (Fin (Nat.card P'.HornCutIndex) × Bool) → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
+        (aCap : (Fin (Nat.card P'.HornCutIndex) × Bool) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
         (hboundary : ∀ b y, B b (sphereToThreeBall y) = sphereToThreeBall (aCap b y)),
-      ∃ E : MetricCutCapEvent D.stage
-        (OrientedThreeStage.ofSmoothOrientation Ret oRet) D.startTime D.endTime,
-        E.discarded = OrientedThreeStage.ofSmoothOrientation Disc oDisc ∧
-        E.capped = OrientedThreeStage.ofSmoothOrientation Qcap oQ ∧
+      ∃ E : EventData.MetricCutCapEvent D.stage
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet) D.startTime D.endTime,
+        E.discarded = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Disc oDisc ∧
+        E.capped = DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Qcap oQ ∧
         HEq E.transition.trace
-          ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos (fun j => (d j).precision_pos)
+          ((DifferentialGeometry.Topology.ThreeManifold.CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos (fun j => (d j).precision_pos)
             (fun i => (d i).precision_lt_one) f hf hd R hnontrivial).reparametrizeCaps
               (fun b => (B b).toHomeomorph) (fun b => (aCap b).toHomeomorph) hboundary) ∧
-        E.transition.trace.tubes = TubeSystem.ofBufferedCharts (fun j => (d j).precision_pos)
+        E.transition.trace.tubes = DifferentialGeometry.Topology.ThreeManifold.TubeSystem.ofBufferedCharts (fun j => (d j).precision_pos)
           (fun i => (d i).precision_lt_one) f hf hd ∧
         E.incoming = D.slab ∧ HEq E.terminal D.terminal ∧
         E.old = E.transition.trace.retainedCore ∧ E.transition.boundaryFrameReversing ∧
         (∀ a : ℝ, 0 < a →
-          (∀ x : E.incoming.terminalRegularOpen, InFixedHamiltonIveyRegion E.terminal.metric a x) →
-          ∀ x : Ret, InFixedHamiltonIveyRegion E.outputMetric a x) ∧
+          (∀ x : E.incoming.terminalRegularOpen, Surgery.Topology.InFixedHamiltonIveyRegion E.terminal.metric a x) →
+          ∀ x : Ret, Surgery.Topology.InFixedHamiltonIveyRegion E.outputMetric a x) ∧
         (∀ L₀ : ℝ, L₀ ≤ 0 →
           (∀ x : E.incoming.terminalRegularOpen, L₀ ≤ metricScalarAt E.terminal.metric x) →
           ∀ x : Ret, L₀ ≤ metricScalarAt E.outputMetric x) ∧
         (∃ Kvol : Set D.slab.terminalRegularOpen, IsCompact Kvol ∧
-          riemannianVolumeMeasure ThreeModel
-            (OrientedThreeStage.ofSmoothOrientation Ret oRet).Carrier
+          riemannianVolumeMeasure Background.ThreeModel
+            (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofSmoothOrientation Ret oRet).Carrier
             E.outputMetric univ + ENNReal.ofReal
               ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
-          riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
+          riemannianVolumeMeasure Background.ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
       ∃ hrec : ∀ _ : Bidx, (c * δ)⁻¹ + 1 ≤ (δ)⁻¹,
       ∃ dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
         ((d b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * δ) (m + 4),
@@ -1114,11 +1120,11 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
         (d b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
       ∃ hside : ∀ b : Bidx, (dCap b).retainedSide = true,
       ∃ w : ∀ b : Bidx, CanonicalStaticInsertionWitness (dCap b) A hA Dcap m accuracy,
-        E.outputMetric = finiteFullPreparedMetric ThreeModel
+        E.outputMetric = finiteFullPreparedMetric Background.ThreeModel
           (fun j => (d j).precision_pos) f hf hd hlocal
           D.slab.terminalRegularOpen D.terminal.metric R hRet c hc x₀ (fun _ => m + 6) d
           (fun _ => rfl) hrec dCap hmap hside w ∧
-        (∀ b : Bidx, StaticInsertionAdditionalProperties C (w b)) ∧
+        (∀ b : Bidx, DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticInsertionAdditionalProperties C (w b)) ∧
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) ∧
         ∀ q ∈ E.capRegion, 2 * Qtarget ≤ metricScalarAt E.outputMetric q := by
   classical
@@ -1151,12 +1157,12 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
   let Qcap := FiniteCapQuotient transitionEnd_pos (fun j => (d j).precision_pos)
     f (fun j => (hf j).injective) hd
   let : LocallyPathConnectedSpace D.stage.Carrier :=
-    originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+    originalModel_locallyPathConnected Background.ThreeModel finrank_threeSpace_eq_three
   let Ret := finiteCapRetained transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
   let Disc := finiteCapDiscarded transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-  let : ChartedSpace ThreeSpace Qcap := finiteCapChartedSpace ThreeModel
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace Qcap := finiteCapChartedSpace Background.ThreeModel
     finrank_threeSpace_eq_three transitionEnd_pos (fun j => (d j).precision_pos) f hf hd
-  let : IsManifold ThreeModel ∞ Qcap := finiteCapQuotient_isManifold
+  let : IsManifold Background.ThreeModel ∞ Qcap := finiteCapQuotient_isManifold
     finrank_threeSpace_eq_three transitionEnd_pos (fun j => (d j).precision_pos) f hf hd hlocal
   let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos
     (fun j => (d j).precision_pos) f hf hd
@@ -1177,7 +1183,7 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
   have hb := hcapLower q hq
   linarith only [hscale,hb]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end
 
@@ -1188,7 +1194,8 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -1196,21 +1203,21 @@ private theorem exists_neck_family_first_scalar_level_reparametrized_bound_toler
     ∃ eta : ℝ, 0 < eta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
         ε ≤ eta → ∀ {Q : ℝ}, 2 * (Λ * (P.coreRadius ^ 2)⁻¹) < Q →
-        ∃ (t : ∀ c, P.hornIndex c → ℝ) (y : ∀ c, P.hornIndex c → Sphere 2)
+        ∃ (t : ∀ c, P.hornIndex c → ℝ) (y : ∀ c, P.hornIndex c → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
           (δ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
-          (N : ∀ c e, NormalizedNeck D.terminal.metric (δ c e) (k c e)),
+          (N : ∀ c e, StaticCap.NormalizedNeck D.terminal.metric (δ c e) (k c e)),
           ∀ c e, 0 < t c e ∧ (N c e).center = P.horn c e (y c e, t c e) ∧
             (N c e).scale = Q ∧ δ c e ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k c e ∧
-            (∀ s ∈ Ico 0 (t c e), ∀ z : Sphere 2,
+            (∀ s ∈ Ico 0 (t c e), ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
               metricScalarAt D.terminal.metric (P.horn c e (z, s)) < Q) ∧
-            ∀ (F : NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
+            ∀ (F : StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
               (a r : ℝ), 0 < r →
-              (∀ q : NeckCylinder, q.2 ≤ r → F q = q) →
-              (∀ w : Sphere 2, ∃ z : Sphere 2,
+              (∀ q : StaticCap.NeckCylinder, q.2 ≤ r → F q = q) →
+              (∀ w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∃ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
                 P.horn c e (F (z, a)) = (N c e).chart ⟨(w, 0), by
                   have hp := inv_pos.mpr (N c e).delta_pos
                   constructor <;> linarith⟩) →
-              ∀ z : Sphere 2, ∀ s ∈ Icc (0 : ℝ) a,
+              ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∀ s ∈ Icc (0 : ℝ) a,
                 metricScalarAt D.terminal.metric (P.horn c e (F (z, s))) ≤ 3 * Q := by
   obtain ⟨eta, heta, hchoose⟩ :=
     exists_horn_first_scalar_level_reparametrized_scalar_bound_tolerance.{u}
@@ -1226,42 +1233,42 @@ variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D
 
 private theorem rescaled_horn_prefix_scalar_bound
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k) {Q : ℝ}
-    (hprefix : ∀ (F : NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
+    {δ : ℝ} {k : ℕ} (N : StaticCap.NormalizedNeck D.terminal.metric δ k) {Q : ℝ}
+    (hprefix : ∀ (F : StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
       (a r : ℝ), 0 < r →
-      (∀ q : NeckCylinder, q.2 ≤ r → F q = q) →
-      (∀ w : Sphere 2, ∃ z : Sphere 2,
+      (∀ q : StaticCap.NeckCylinder, q.2 ≤ r → F q = q) →
+      (∀ w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∃ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
         P.horn c e (F (z, a)) = N.chart ⟨(w, 0), by
           have hp := inv_pos.mpr N.delta_pos
           constructor <;> linarith⟩) →
-      ∀ z : Sphere 2, ∀ s ∈ Icc (0 : ℝ) a,
+      ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∀ s ∈ Icc (0 : ℝ) a,
         metricScalarAt D.terminal.metric (P.horn c e (F (z, s))) ≤ Q)
     (lambda : ℝ) (hlambda : 0 < lambda)
-    (F : NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
+    (F : StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
     {a r : ℝ} (hr : 0 < r)
-    (hfix : ∀ q : NeckCylinder, q.2 ≤ r → F q = q)
-    (hmatch : ∀ w : Sphere 2, ∃ z : Sphere 2,
+    (hfix : ∀ q : StaticCap.NeckCylinder, q.2 ≤ r → F q = q)
+    (hmatch : ∀ w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∃ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       (P.rescaleHornParameters lambda hlambda).horn c e (F (z, a)) =
         N.chart ⟨(w, 0), by
           have hp := inv_pos.mpr N.delta_pos
           constructor <;> linarith⟩) :
-    ∀ z : Sphere 2, ∀ s ∈ Icc (0 : ℝ) a,
+    ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∀ s ∈ Icc (0 : ℝ) a,
       metricScalarAt D.terminal.metric
         ((P.rescaleHornParameters lambda hlambda).horn c e (F (z, s))) ≤ Q := by
-  let A : NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder :=
+  let A : StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder :=
     Diffeomorph.fiberwiseAffine (fun _ => 0) (fun _ => lambda)
       contMDiff_const contMDiff_const (fun _ => hlambda.ne')
   let G := (A.trans F).trans A.symm
-  have hA (q : NeckCylinder) : A q = (q.1, lambda * q.2) := by
+  have hA (q : StaticCap.NeckCylinder) : A q = (q.1, lambda * q.2) := by
     change (q.1, 0 + lambda * q.2) = _
     rw [zero_add]
-  have hAi (q : NeckCylinder) : A.symm q = (q.1, q.2 / lambda) := by
+  have hAi (q : StaticCap.NeckCylinder) : A.symm q = (q.1, q.2 / lambda) := by
     change (q.1, (q.2 - 0) / lambda) = _
     rw [sub_zero]
-  have hG (z : Sphere 2) (s : ℝ) : G (z, s / lambda) = A.symm (F (z, s)) := by
+  have hG (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (s : ℝ) : G (z, s / lambda) = A.symm (F (z, s)) := by
     change A.symm (F (A (z, s / lambda))) = _
     rw [hA, mul_div_cancel₀ _ hlambda.ne']
-  have hGfix : ∀ q : NeckCylinder, q.2 ≤ r / lambda → G q = q := by
+  have hGfix : ∀ q : StaticCap.NeckCylinder, q.2 ≤ r / lambda → G q = q := by
     intro q hq
     change A.symm (F (A q)) = q
     rw [hfix (A q) (by
@@ -1269,7 +1276,7 @@ private theorem rescaled_horn_prefix_scalar_bound
       have hb := (le_div_iff₀ hlambda).mp hq
       simpa only [mul_comm] using hb)]
     exact A.symm_apply_apply q
-  have hGmatch : ∀ w : Sphere 2, ∃ z : Sphere 2,
+  have hGmatch : ∀ w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∃ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       P.horn c e (G (z, a / lambda)) = N.chart ⟨(w, 0), by
         have hp := inv_pos.mpr N.delta_pos
         constructor <;> linarith⟩ := by
@@ -1289,7 +1296,7 @@ private theorem scalar_le_on_truncatedRegion_of_core_and_prefix
     {coreBound prefixBound : ℝ} (a : ∀ c, P.hornIndex c → ℝ)
     (hcore : ∀ c ∈ P.component, ∀ x ∈ P.core c,
       metricScalarAt D.terminal.metric x ≤ coreBound)
-    (hprefix : ∀ c e (z : Sphere 2), ∀ s ∈ Icc (0 : ℝ) (a c e),
+    (hprefix : ∀ c e (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2), ∀ s ∈ Icc (0 : ℝ) (a c e),
       metricScalarAt D.terminal.metric (P.horn c e (z, s)) ≤ prefixBound) :
     ∀ x ∈ P.truncatedRegion a,
       metricScalarAt D.terminal.metric x ≤ max coreBound prefixBound := by
@@ -1303,29 +1310,29 @@ private theorem scalar_le_on_truncatedRegion_of_core_and_prefix
 private theorem scalar_le_on_rescaled_reparametrized_truncatedRegion
     {Q coreBound : ℝ}
     (δ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
-    (N : ∀ c e, NormalizedNeck D.terminal.metric (δ c e) (k c e))
+    (N : ∀ c e, StaticCap.NormalizedNeck D.terminal.metric (δ c e) (k c e))
     (hprefix : ∀ c e,
-      ∀ (F : NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
+      ∀ (F : StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
         (a r : ℝ), 0 < r →
-        (∀ q : NeckCylinder, q.2 ≤ r → F q = q) →
-        (∀ w : Sphere 2, ∃ z : Sphere 2,
+        (∀ q : StaticCap.NeckCylinder, q.2 ≤ r → F q = q) →
+        (∀ w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∃ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
           P.horn c e (F (z, a)) = (N c e).chart ⟨(w, 0), by
             have hp := inv_pos.mpr (N c e).delta_pos
             constructor <;> linarith⟩) →
-        ∀ z : Sphere 2, ∀ s ∈ Icc (0 : ℝ) a,
+        ∀ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∀ s ∈ Icc (0 : ℝ) a,
           metricScalarAt D.terminal.metric (P.horn c e (F (z, s))) ≤ 3 * Q)
     (hcore : ∀ c ∈ P.component, ∀ x ∈ P.core c,
       metricScalarAt D.terminal.metric x ≤ coreBound)
     (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
     (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius)
     (lambda : ℝ) (hlambda : 0 < lambda)
-    (F : ∀ c, P.hornIndex c → NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
+    (F : ∀ c, P.hornIndex c → StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
     (a : ∀ c, P.hornIndex c → ℝ)
-    (K : ∀ c, P.hornIndex c → Set NeckCylinder)
+    (K : ∀ c, P.hornIndex c → Set StaticCap.NeckCylinder)
     (hK : ∀ c e, IsCompact (K c e))
-    (hfix : ∀ c e (q : NeckCylinder), q.2 ≤ lambda * r c e → F c e q = q)
+    (hfix : ∀ c e (q : StaticCap.NeckCylinder), q.2 ≤ lambda * r c e → F c e q = q)
     (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ)
-    (hmatch : ∀ c e (w : Sphere 2), ∃ z : Sphere 2,
+    (hmatch : ∀ c e (w : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2), ∃ z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       ((P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda).horn c e
         (F c e (z, a c e)) = (N c e).chart ⟨(w, 0), by
           have hp := inv_pos.mpr (N c e).delta_pos
@@ -1342,9 +1349,10 @@ private theorem scalar_le_on_rescaled_reparametrized_truncatedRegion
     (hprefix c e) lambda hlambda (F c e) (mul_pos hlambda (hr c e))
     (hfix c e) (hmatch c e) z s hs
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -1356,30 +1364,30 @@ private theorem exists_first_hit_reparametrized_horn_matching :
         ∀ {Q coreBound : ℝ}, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
         (∀ c ∈ P.component, ∀ x ∈ P.core c, metricScalarAt D.terminal.metric x ≤ coreBound) →
           ∃ (δ₀ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
-            (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
+            (N : ∀ c e, StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
             (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
             (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius)
             (lambda : ℝ) (hlambda : 0 < lambda),
             let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda
             ∃ (hδ : ∀ c e, δ₀ c e ≤ 2 * ε) (hε1 : 2 * ε < 1)
               (a : ∀ c, P.hornIndex c → ℝ)
-              (β : ∀ c, P.hornIndex c → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
+              (β : ∀ c, P.hornIndex c → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
               (γ : ∀ c, P.hornIndex c → ℝ)
-              (F : ∀ c, P.hornIndex c → NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
-              (K : ∀ c, P.hornIndex c → Set NeckCylinder)
+              (F : ∀ c, P.hornIndex c → StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
+              (K : ∀ c, P.hornIndex c → Set StaticCap.NeckCylinder)
               (hK : ∀ c e, IsCompact (K c e))
               (hfix : ∀ c e q, q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
               (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
               let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
               (∀ c e, (N c e).scale = Q ∧ δ₀ c e ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k c e) ∧
               (∀ c e, (Padapt.hornCollar c e).radius + δ⁻¹ < a c e ∧
-                (β c e = Diffeomorph.refl (𝓡 2) (Sphere 2) ∞ ∨
+                (β c e = Diffeomorph.refl (𝓡 2) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) ∞ ∨
                   β c e = sphereAntipodalDiffeomorph (n := 2)) ∧
                 (γ c e = 1 ∨ γ c e = -1) ∧
                 (range (fun q : HalfNeckCylinder => P'.horn c e q.val) =
                   range (fun q : HalfNeckCylinder => Padapt.horn c e q.val)) ∧
-                ∀ q : Sphere 2, ∀ s : ℝ, |s| ≤ δ⁻¹ →
-                  ∃ hq : (β c e q, γ c e * s) ∈ neckBuffer (2 * ε),
+                ∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, ∀ s : ℝ, |s| ≤ δ⁻¹ →
+                  ∃ hq : (β c e q, γ c e * s) ∈ StaticCap.neckBuffer (2 * ε),
                     P'.horn c e (q, a c e - s) =
                       ((N c e).monoDelta (hδ c e) hε1).chart ⟨(β c e q,γ c e*s),hq⟩) ∧
               ∀ x ∈ P'.truncatedRegion a,
@@ -1413,9 +1421,10 @@ private theorem exists_first_hit_reparametrized_horn_matching :
   simp only [sub_zero, mul_zero, (β c e).apply_symm_apply] at hval
   exact hval.trans (by rfl)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 open DifferentialGeometry.Geometry
@@ -1438,24 +1447,24 @@ private theorem exists_first_hit_oriented_horn_necks :
           (lambda : ℝ) (hlambda : 0 < lambda),
         let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda
           ∃ (δ₀ : ∀ c, Padapt.hornIndex c → ℝ) (k : ∀ c, Padapt.hornIndex c → ℕ)
-            (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
+            (N : ∀ c e, StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
             (hδ : ∀ c e, δ₀ c e ≤ δ)
             (a : ∀ c, Padapt.hornIndex c → ℝ)
-            (F : ∀ c, Padapt.hornIndex c → NeckCylinder ≃ₘ⟮NeckCylinderModel,
-              NeckCylinderModel⟯ NeckCylinder)
-            (K : ∀ c, Padapt.hornIndex c → Set NeckCylinder)
+            (F : ∀ c, Padapt.hornIndex c → StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel,
+              StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
+            (K : ∀ c, Padapt.hornIndex c → Set StaticCap.NeckCylinder)
             (hK : ∀ c e, IsCompact (K c e))
-            (hfix : ∀ c e (q : NeckCylinder), q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
+            (hfix : ∀ c e (q : StaticCap.NeckCylinder), q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
             (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
             let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
             let N' := fun j : P'.HornCutIndex => (N j.1.val j.2).monoDelta (hδ j.1.val j.2) hδ1
             P'.core = Padapt.core ∧
             (∀ c e, (N c e).scale = Q ∧ δ₀ c e ≤ 2 * ε ∧ ⌊ε⁻¹⌋₊+1 ≤ k c e) ∧
             (∀ x ∈ P'.truncatedRegion a, metricScalarAt D.terminal.metric x ≤ max coreBound (3 * Q)) ∧
-            ∃ (e : P'.HornCutIndex → ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-              (he : ∀ j, sphereDiffeo (n := 2) (e j) spherePoint = (N' j).sphereMark)
+            ∃ (e : P'.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
+              (he : ∀ j, SphereOrthogonalAction.sphereDiffeo (n := 2) (e j) spherePoint = (N' j).sphereMark)
               (side : P'.HornCutIndex → Bool)
-              (ν : P'.HornCutIndex → Sphere 2 ≃ Sphere 2),
+              (ν : P'.HornCutIndex → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
               let d := fun j => (N' j).rotatedDatum (e j) (he j) (side j)
               (∀ j, LinearMap.det (e j).toLinearMap = 1) ∧
               (∀ c e, δ⁻¹+1 < a c e) ∧
@@ -1502,7 +1511,7 @@ private theorem exists_first_hit_oriented_horn_necks :
   exact ⟨r,hr,hle,lambda,hlambda,δ₀,k,N,hδ,a,F,K,hK,hfix,hF,rfl,hdata,hscalar,
     e,he,side,ν,hdet,ham,hm,hgeometry⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end
 
@@ -1512,7 +1521,8 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -1531,17 +1541,17 @@ private theorem exists_finite_first_hit_oriented_horn_neck_data :
         let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda;
           0 < Q ∧
           ∃ (F : ∀ c, Padapt.hornIndex c →
-              NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
-            (K : ∀ c, Padapt.hornIndex c → Set NeckCylinder)
+              StaticCap.NeckCylinder ≃ₘ⟮StaticCap.NeckCylinderModel, StaticCap.NeckCylinderModel⟯ StaticCap.NeckCylinder)
+            (K : ∀ c, Padapt.hornIndex c → Set StaticCap.NeckCylinder)
             (hK : ∀ c e, IsCompact (K c e))
-            (hfix : ∀ c e (q : NeckCylinder),
+            (hfix : ∀ c e (q : StaticCap.NeckCylinder),
               q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
             (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
             let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
             P'.core = Padapt.core ∧
             ∃ e : Fin (Nat.card P'.HornCutIndex) ≃ P'.HornCutIndex,
               ∃ (a : ∀ c, P'.hornIndex c → ℝ)
-                (ν : Fin (Nat.card P'.HornCutIndex) → Sphere 2 ≃ Sphere 2)
+                (ν : Fin (Nat.card P'.HornCutIndex) → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
                 (x₀ : Fin (Nat.card P'.HornCutIndex) → D.slab.terminalRegularOpen)
                 (d : ∀ j : Fin (Nat.card P'.HornCutIndex),
                   normalizedDatum D.terminal.metric (x₀ j) δ (m + 6)),
@@ -1556,7 +1566,7 @@ private theorem exists_finite_first_hit_oriented_horn_neck_data :
                 let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
                 ∃ (hf : ∀ j, _root_.Topology.IsOpenEmbedding (f j))
                   (hd : Pairwise fun i j => Disjoint (range (f i)) (range (f j))),
-                  (∀ j, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (f j)) ∧
+                  (∀ j, IsLocalDiffeomorph StaticCap.NeckCylinderModel Background.ThreeModel ∞ (f j)) ∧
                   ∃ hRet : MapsTo (Subtype.val : cutCore f → D.stage.Carrier)
                     (retainedCore f (scalarSublevelComponents D.slab.terminalRegularOpen
                       D.terminal.metric f (P'.coreRadius ^ 2)⁻¹))
@@ -1573,13 +1583,13 @@ private theorem exists_finite_first_hit_oriented_horn_neck_data :
                         max coreBound (3 * Q)) ∧
                   ∃ (δOriginal : Fin (Nat.card P'.HornCutIndex) → ℝ)
                     (kOriginal : Fin (Nat.card P'.HornCutIndex) → ℕ)
-                    (NOriginal : ∀ j, NormalizedNeck D.terminal.metric
+                    (NOriginal : ∀ j, StaticCap.NormalizedNeck D.terminal.metric
                       (δOriginal j) (kOriginal j))
                     (hδOriginal : ∀ j, δOriginal j ≤ δ)
                     (rotation : Fin (Nat.card P'.HornCutIndex) →
-                      ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
+                      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≃ₗᵢ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
                     (hmark : ∀ j,
-                      DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (rotation j) spherePoint =
+                      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rotation j) spherePoint =
                       ((NOriginal j).monoDelta (hδOriginal j) hδ1).sphereMark)
                     (side : Fin (Nat.card P'.HornCutIndex) → Bool)
                     (horder : ∀ j, m + 6 ≤ kOriginal j),
@@ -1596,8 +1606,8 @@ private theorem exists_finite_first_hit_oriented_horn_neck_data :
   intro D ε Λ P hε δ hεδ hδ1 hfit m hm Q coreBound hQ hcorebound
   let : SigmaCompactSpace D.slab.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen
-        ThreeModel D.slab.terminalRegularOpen.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+        Background.ThreeModel D.slab.terminalRegularOpen.isOpen)
   obtain ⟨r, hr, hle, lambda, hlambda, δ₀, k, N, hδ, a, F, K, hK, hfix, hF,
     hcore, hdata, hscalarTrunc, rot, hrot, side, ν, hdet, ha, hmap, hf, hd, hside, hRet⟩ :=
     hchoose P hε hεδ hδ1 hfit Q coreBound hQ hcorebound
@@ -1623,7 +1633,7 @@ private theorem exists_finite_first_hit_oriented_horn_neck_data :
     intro c e
     have hi := inv_pos.mpr hδpos
     linarith [ha c e]
-  have hremoved : ∀ c ∈ P'.component, ∀ ec : P'.hornIndex c, ∀ y : Sphere 2,
+  have hremoved : ∀ c ∈ P'.component, ∀ ec : P'.hornIndex c, ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       (P'.horn c ec (y, a c ec)).val ∈ ⋃ j, removedSlab (f j) := by
     intro c hc ec y
     obtain ⟨j, hj⟩ := e.surjective (⟨⟨c, hc⟩, ec⟩ : P'.HornCutIndex)
@@ -1669,6 +1679,6 @@ private theorem exists_finite_first_hit_oriented_horn_neck_data :
     · intro j
       exact HEq.rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end

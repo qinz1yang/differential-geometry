@@ -13,7 +13,7 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def sphCirc (a z : ℂ) (t : ℝ) : ℂ := sphMoebInv a (sphMoeb a z * exp ((t : ℂ) * I))
 
@@ -100,4 +100,4 @@ theorem hasDerivAt_norm_sphMoeb_sphCirc {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0
     eventually_ne_sphCirc h1 h3] with t e1 e2 e3
   rw [← e1, Complex.norm_sphMoeb_comp e2 h2 e3]
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

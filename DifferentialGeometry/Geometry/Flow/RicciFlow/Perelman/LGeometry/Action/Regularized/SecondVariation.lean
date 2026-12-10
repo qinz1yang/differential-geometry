@@ -15,13 +15,9 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 open MeasureTheory
 
 universe u uE uH
@@ -33,12 +29,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasDerivAt_integral_lRegularizedEulerPair_variation
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (x : M) (Z : TangentSpace I x)
     (hgeo : IsLRegularizedCurveOn S D T (f 0) (Set.uIcc a b) x Z) :
@@ -46,23 +42,23 @@ theorem hasDerivAt_integral_lRegularizedEulerPair_variation
       (fun u : Real ↦
         ∫ s in a..b,
           -lRegularizedEulerPair S T (f u) s
-            (lVelocity (I := I) (fun v : Real ↦ f v s) u))
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real ↦ f v s) u))
       (-(∫ s in a..b,
         lRegularizedJacobiPair S T (f 0)
           (fun r : Real ↦
-            lVelocity (I := I) (fun u : Real ↦ f u r) 0)
-          s (lVelocity (I := I) (fun u : Real ↦ f u s) 0))) 0 := by
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u r) 0)
+          s (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0))) 0 := by
   let U : Set (Real × Real) :=
     {p : Real × Real | T - p.2 ^ 2 ∈ D.regular}
   let F : Real → Real → Real := fun u s ↦
     -lRegularizedEulerPair S T (f u) s
-      (lVelocity (I := I) (fun v : Real ↦ f v s) u)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real ↦ f v s) u)
   let dF : Real → Real → Real := fun u s ↦
     fderiv Real (fun p : Real × Real ↦ F p.1 p.2) (u, s) (1, 0)
   let J : Real → Real := fun s ↦
     -lRegularizedJacobiPair S T (f 0)
-      (fun r : Real ↦ lVelocity (I := I) (fun u : Real ↦ f u r) 0)
-      s (lVelocity (I := I) (fun u : Real ↦ f u s) 0)
+      (fun r : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u r) 0)
+      s (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0)
   have ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.regular :=
     fun s hs ↦ (hgeo.2.2 s hs).1
   have hUopen : IsOpen U :=
@@ -101,7 +97,7 @@ theorem hasDerivAt_integral_lRegularizedEulerPair_variation
     have hFAt : DifferentiableAt Real
         (fun p : Real × Real ↦ F p.1 p.2) (u, s) :=
       (hFDiff (u, s) hpU).differentiableAt (hUopen.mem_nhds hpU)
-    simpa only [dF] using TwoParameterDerivative.hasDerivAt_slice_fst
+    simpa only [dF] using DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.hasDerivAt_slice_fst
       (fun z r : Real ↦ F z r) u s hFAt
   let K : Set (Real × Real) :=
     Set.Icc (-1 : Real) 1 ×ˢ Set.uIcc a b
@@ -151,7 +147,7 @@ theorem hasDerivAt_integral_lRegularizedEulerPair_variation
   have hJEq : Set.EqOn (dF 0) J (Set.uIcc a b) := by
     intro s hs
     let W : (u : Real) → TangentSpace I (f u s) := fun u ↦
-      lVelocity (I := I) (fun v : Real ↦ f v s) u
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real ↦ f v s) u
     have hfAt : ContMDiffAt
         (𝓘(Real, Real).prod 𝓘(Real, Real)) I 3
         (fun p : Real × Real ↦ f p.1 p.2) (0, s) :=
@@ -167,7 +163,7 @@ theorem hasDerivAt_integral_lRegularizedEulerPair_variation
     have hW : DifferentiableAt Real
         (chartRepAt (I := I) (fun u : Real ↦ f u s) W 0) 0 := by
       with_unfolding_all exact
-        (DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
+        (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.velocity_coord_diff
           (I := I) (fun u : Real ↦ f u s) 0 hslice)
     have hpoint := lRegularizedEuler_deriv (I := I) S T s f W hfAt hW
     have hzero :
@@ -188,7 +184,7 @@ theorem hasDerivAt_integral_lRegularizedEulerPair_variation
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem hasDerivAt_deriv_lRegularizedAction
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (x : M) (Z : TangentSpace I x)
     (hgeo : IsLRegularizedCurveOn S D T (f 0) (Set.uIcc a b) x Z)
@@ -200,13 +196,13 @@ private theorem hasDerivAt_deriv_lRegularizedAction
       (-(∫ s in a..b,
         lRegularizedJacobiPair S T (f 0)
           (fun r : Real ↦
-            lVelocity (I := I) (fun u : Real ↦ f u r) 0)
-          s (lVelocity (I := I) (fun u : Real ↦ f u s) 0))) 0 := by
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u r) 0)
+          s (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0))) 0 := by
   let L : Real → Real := fun u ↦ lRegularizedAction S T (f u) a b
   let Eul : Real → Real := fun u ↦
     ∫ s in a..b,
       -lRegularizedEulerPair S T (f u) s
-        (lVelocity (I := I) (fun v : Real ↦ f v s) u)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real ↦ f v s) u)
   have ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.regular :=
     fun s hs ↦ (hgeo.2.2 s hs).1
   have hderivEq (u : Real) : deriv L u = Eul u := by
@@ -218,25 +214,25 @@ private theorem hasDerivAt_deriv_lRegularizedAction
       funext s
       simp only [forwardUniqueness, add_zero]
     have hYshift (s : Real) :
-        lVelocity (I := I) (fun v : Real ↦ forwardUniqueness v s) 0 =
-          lVelocity (I := I) (fun v : Real ↦ f v s) u := by
-      simpa only [forwardUniqueness, lVelocity, varFst] using
-        varFst_shift (I := I) f hf u s
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real ↦ forwardUniqueness v s) 0 =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real ↦ f v s) u := by
+      simpa only [forwardUniqueness, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields.varFst] using
+        DifferentialGeometry.Geometry.Comparison.Variation.Covariant.varFst_shift (I := I) f hf u s
     have hYa :
-        lVelocity (I := I) (fun v : Real ↦ forwardUniqueness v a) 0 = 0 := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real ↦ forwardUniqueness v a) 0 = 0 := by
       have hconst : (fun v : Real ↦ forwardUniqueness v a) = fun _ : Real ↦ f 0 a := by
         funext v
         exact hfixa (u + v)
       rw [hconst]
-      simp only [lVelocity, mfderiv_const]
+      simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
       rfl
     have hYb :
-        lVelocity (I := I) (fun v : Real ↦ forwardUniqueness v b) 0 = 0 := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real ↦ forwardUniqueness v b) 0 = 0 := by
       have hconst : (fun v : Real ↦ forwardUniqueness v b) = fun _ : Real ↦ f 0 b := by
         funext v
         exact hfixb (u + v)
       rw [hconst]
-      simp only [lVelocity, mfderiv_const]
+      simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
       rfl
     have hshift := lRegularizedAction_first_variation (I := I) S hS T forwardUniqueness hfu a b ht
     rw [hYa, hYb] at hshift
@@ -259,7 +255,7 @@ private theorem hasDerivAt_deriv_lRegularizedAction
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem continuousOn_lRegularizedJacobiPair_variation
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (x : M) (Z : TangentSpace I x)
     (hgeo : IsLRegularizedCurveOn S D T (f 0) (Set.uIcc a b) x Z) :
@@ -267,20 +263,20 @@ theorem continuousOn_lRegularizedJacobiPair_variation
       (fun s : Real ↦
         lRegularizedJacobiPair S T (f 0)
           (fun r : Real ↦
-            lVelocity (I := I) (fun u : Real ↦ f u r) 0)
-          s (lVelocity (I := I) (fun u : Real ↦ f u s) 0))
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u r) 0)
+          s (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0))
       (Set.uIcc a b) := by
   let U : Set (Real × Real) :=
     {p : Real × Real | T - p.2 ^ 2 ∈ D.regular}
   let Eul : Real × Real → Real := fun p ↦
     lRegularizedEulerPair S T (f p.1) p.2
-      (lVelocity (I := I) (fun u : Real ↦ f u p.2) p.1)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u p.2) p.1)
   let dEul : Real → Real := fun s ↦
     fderiv Real Eul (0, s) (1, 0)
   let J : Real → Real := fun s ↦
     lRegularizedJacobiPair S T (f 0)
-      (fun r : Real ↦ lVelocity (I := I) (fun u : Real ↦ f u r) 0)
-      s (lVelocity (I := I) (fun u : Real ↦ f u s) 0)
+      (fun r : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u r) 0)
+      s (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0)
   have ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.regular :=
     fun s hs ↦ (hgeo.2.2 s hs).1
   have hUopen : IsOpen U :=
@@ -306,12 +302,12 @@ theorem continuousOn_lRegularizedJacobiPair_variation
     have hp : ((0 : Real), s) ∈ U := ht s hs
     have hat : DifferentiableAt Real Eul (0, s) :=
       (hEulDiff (0, s) hp).differentiableAt (hUopen.mem_nhds hp)
-    simpa only [dEul] using TwoParameterDerivative.hasDerivAt_slice_fst
+    simpa only [dEul] using DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.hasDerivAt_slice_fst
       (fun u r : Real ↦ Eul (u, r)) 0 s hat
   have hdEq : ∀ s ∈ Set.uIcc a b, dEul s = J s := by
     intro s hs
     let W : (u : Real) → TangentSpace I (f u s) := fun u ↦
-      lVelocity (I := I) (fun v : Real ↦ f v s) u
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun v : Real ↦ f v s) u
     have hfAt : ContMDiffAt
         (𝓘(Real, Real).prod 𝓘(Real, Real)) I 3
         (fun p : Real × Real ↦ f p.1 p.2) (0, s) :=
@@ -327,7 +323,7 @@ theorem continuousOn_lRegularizedJacobiPair_variation
     have hW : DifferentiableAt Real
         (chartRepAt (I := I) (fun u : Real ↦ f u s) W 0) 0 := by
       with_unfolding_all exact
-        (DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
+        (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.velocity_coord_diff
           (I := I) (fun u : Real ↦ f u s) 0 hline)
     have hpoint := lRegularizedEuler_deriv (I := I) S T s f W hfAt hW
     have hzero :
@@ -345,7 +341,7 @@ theorem continuousOn_lRegularizedJacobiPair_variation
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lRegularizedAction_second_variation
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (x : M) (Z : TangentSpace I x)
     (hgeo : IsLRegularizedCurveOn S D T (f 0) (Set.uIcc a b) x Z)
@@ -356,12 +352,12 @@ theorem lRegularizedAction_second_variation
         deriv (fun v : Real ↦ lRegularizedAction S T (f v) a b) u)
       (2 * lRegularizedIndex S T (f 0)
         (fun s : Real ↦
-          lVelocity (I := I) (fun u : Real ↦ f u s) 0)
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0)
         (fun s : Real ↦
-          lVelocity (I := I) (fun u : Real ↦ f u s) 0) a b) 0 := by
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0) a b) 0 := by
   let alpha : Real → M := f 0
   let Y : (s : Real) → TangentSpace I (alpha s) := fun s ↦
-    lVelocity (I := I) (fun u : Real ↦ f u s) 0
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0
   let B : Real → Real := fun s ↦
     (S.metric (T - s ^ 2)).inner (alpha s)
       (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha Y s)
@@ -389,7 +385,7 @@ theorem lRegularizedAction_second_variation
       halphaAll.mdifferentiableAt (by norm_num)
   have hA : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r : Real ↦ lVelocity (I := I) alpha r) s) s := by
+        (fun r : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s := by
     intro s hs
     simpa only [alpha] using (hgeo.2.2 s hs).2.2.1
   have hY : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
@@ -416,7 +412,7 @@ theorem lRegularizedAction_second_variation
     D.regular_isOpen.preimage (continuous_const.sub continuous_fst)
   have hQ2 : ContDiffOn Real 2 Q W := by
     simpa only [Q, W, alpha, Y] using
-      DifferentialGeometry.Geometry.Curvature.contDiffOn_two_metric_inner_variation_field (I := I) S T f hS.smoothMetric hf 0
+      DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.contDiffOn_two_metric_inner_variation_field (I := I) S T f hS.smoothMetric hf 0
   have hdQ : ContDiffOn Real 1 dQ W := by
     have hfd : ContDiffOn Real 1 (fderiv Real Q) W :=
       hQ2.fderiv_of_isOpen hWopen (by norm_num)
@@ -438,13 +434,13 @@ theorem lRegularizedAction_second_variation
         (hWopen.mem_nhds hpW)
     have hslice : HasDerivAt
         (fun r : Real ↦ Q (s ^ 2, r)) (dQ (s ^ 2, s)) s := by
-      simpa only [dQ] using TwoParameterDerivative.hasDerivAt_slice_snd
+      simpa only [dQ] using DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.hasDerivAt_slice_snd
         (fun u r : Real ↦ Q (u, r)) (s ^ 2) s hQAt
     have hYs : DifferentiableAt Real
         (chartRepAt (I := I) alpha Y s) s := by
       simpa only [alpha, Y] using
         (IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s f hf).2.1
-    have hinner := inner_deriv_at
+    have hinner := DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.inner_deriv_at
       (I := I) (n := (8 : WithTop ENat)) (by norm_num)
       (S.metric (T - s ^ 2)) alpha Y Y s
       halphaAll.contMDiffAt hYs hYs
@@ -487,7 +483,7 @@ theorem lRegularizedAction_second_variation
       exact hfixa u
     simp only [Y, alpha]
     rw [hconst]
-    simp only [lVelocity, mfderiv_const]
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   have hYb : Y b = 0 := by
     have hconst : (fun u : Real ↦ f u b) = fun _ : Real ↦ f 0 b := by
@@ -495,7 +491,7 @@ theorem lRegularizedAction_second_variation
       exact hfixb u
     simp only [Y, alpha]
     rw [hconst]
-    simp only [lVelocity, mfderiv_const]
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   have hindex := lRegularizedIndex_eq_neg_half_integral_lRegularizedJacobiPair_of_boundary_eq_zero (I := I) S hS T alpha Y Y a b ht
     halpha hA hY hZ hY hIint hJint hYa hYb

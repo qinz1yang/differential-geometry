@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -18,8 +17,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 section TensorBundle
 
@@ -35,7 +33,7 @@ noncomputable abbrev tensorCov (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     CovariantDerivative I (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
-  TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+  TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
 
 noncomputable def tensorSecondCovDeriv
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

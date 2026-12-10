@@ -39,18 +39,15 @@ noncomputable section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -75,7 +72,7 @@ theorem hs_three_le_jet
     (g : SmoothRiemannianMetric I M) {K : ℝ}
     (hact : IsCurvAction0 (I := I) (M := M) g 2 K)
     (S : SmoothCcTensor g 0 2) :
-    ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) S‖ ≤
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) S‖ ≤
       (2 + 2 * (Module.finrank ℝ E : ℝ) + K) *
         ∑ j ∈ Finset.range 4,
           ‖iteratedCovGrad (I := I) g 0 2 j S‖ := by
@@ -87,7 +84,7 @@ theorem hs_three_le_jet
   let J : ℝ := ∑ j ∈ Finset.range 4,
     ‖iteratedCovGrad (I := I) g 0 2 j S‖
   let d : ℝ := Module.finrank ℝ E
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) S‖
+  let N : ℝ := ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) S‖
   have hJ : 0 ≤ J := Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hd : 0 ≤ d := Nat.cast_nonneg _
   have hN : 0 ≤ N := norm_nonneg _
@@ -98,21 +95,21 @@ theorem hs_three_le_jet
     exact Finset.single_le_sum
       (fun i _ => norm_nonneg (iteratedCovGrad (I := I) g 0 2 i S))
       (Finset.mem_range.mpr hj)
-  have hlap : ‖rawTensorConnLapSmooth (I := I) g 0 2 S‖ ≤ d * J := by
+  have hlap : ‖DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 S‖ ≤ d * J := by
     refine (rawLap_le_grad2 (I := I) (M := M) g 2 S).trans ?_
     exact mul_le_mul_of_nonneg_left (by simpa using hpick 2 (by norm_num)) hd
   have hL : ‖L‖ ≤ (1 + d) * J := by
-    refine (norm_sub_le S (rawTensorConnLapSmooth (I := I) g 0 2 S)).trans ?_
+    refine (norm_sub_le S (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 S)).trans ?_
     have hS : ‖S‖ ≤ J := by
       simpa only [iteratedCovGrad_zero] using hpick 0 (by norm_num)
     linarith
-  have hcomm : rawTensorConnLapSmooth (I := I) g 0 3 P =
+  have hcomm : DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 3 P =
       covGrad (I := I) (M := M) g 0 2
-          (rawTensorConnLapSmooth (I := I) g 0 2 S) +
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 S) +
         pointwiseTensorCurv (I := I) (M := M) g 2 S := by
     dsimp only [P]
     rw [pointwiseTensorCurv_commutator_eq (I := I) (M := M) g 2 S]
-  have hlapP : ‖rawTensorConnLapSmooth (I := I) g 0 3 P‖ ≤ d * J := by
+  have hlapP : ‖DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 3 P‖ ≤ d * J := by
     refine (rawLap_le_grad2 (I := I) (M := M) g 3 P).trans ?_
     have htop :
         ‖covGrad (I := I) (M := M) g 0 4
@@ -128,15 +125,15 @@ theorem hs_three_le_jet
       (Finset.range_mono (by norm_num)) (fun j _ _ => norm_nonneg _)
   have hgradLap :
       ‖covGrad (I := I) (M := M) g 0 2
-          (rawTensorConnLapSmooth (I := I) g 0 2 S)‖ ≤
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 S)‖ ≤
         (d + K) * J := by
     have hsub := norm_sub_le
-      (rawTensorConnLapSmooth (I := I) g 0 3 P)
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 3 P)
       (pointwiseTensorCurv (I := I) (M := M) g 2 S)
-    rw [show rawTensorConnLapSmooth (I := I) g 0 3 P -
+    rw [show DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 3 P -
         pointwiseTensorCurv (I := I) (M := M) g 2 S =
       covGrad (I := I) (M := M) g 0 2
-        (rawTensorConnLapSmooth (I := I) g 0 2 S) by rw [hcomm]; abel] at hsub
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 S) by rw [hcomm]; abel] at hsub
     exact hsub.trans (by linarith)
   have hgradL :
       ‖covGrad (I := I) (M := M) g 0 2 L‖ ≤
@@ -144,11 +141,11 @@ theorem hs_three_le_jet
     rw [show covGrad (I := I) (M := M) g 0 2 L =
         covGrad (I := I) (M := M) g 0 2 S -
           covGrad (I := I) (M := M) g 0 2
-            (rawTensorConnLapSmooth (I := I) g 0 2 S) by
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 S) by
       change covGrad (I := I) (M := M) g 0 2
-          (S - rawTensorConnLapSmooth (I := I) g 0 2 S) = _
+          (S - DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 S) = _
       exact covGrad_sub (I := I) (M := M) g 0 2 S
-        (rawTensorConnLapSmooth (I := I) g 0 2 S)]
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 S)]
     refine (norm_sub_le _ _).trans ?_
     have hgrad : ‖covGrad (I := I) (M := M) g 0 2 S‖ ≤ J := by
       simpa only [iteratedCovGrad_succ, iteratedCovGrad_zero] using hpick 1 (by norm_num)

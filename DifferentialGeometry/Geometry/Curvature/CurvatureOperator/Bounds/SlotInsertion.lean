@@ -7,23 +7,18 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
-  (coframeS
-    coframeS_apply
-    exists_tangent_orthonormalBasis_with_norm_sum
-    fiberNormSqComponent
-    riemannianFiberNormSq
-    riemannianFiberNormSq_eq_sum_component_sq_of_basis)
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -286,8 +281,8 @@ lemma riemannianFiberNormSq_slotInsertEndoFib_le_card_mul
           Fintype.card_fin, nsmul_eq_mul, ← hnE]
         push_cast; ring
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds
 
 end

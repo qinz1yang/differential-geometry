@@ -81,7 +81,7 @@ theorem CuspEmbedding.isOpen_image_positive_cuspDomain {W : CompactCarrier.{u}}
       ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
     simp [Module.finrank_prod]
-  exact DifferentialGeometry.Topology.Manifold.IsOpenMapOn.image_of_injective_immersion
+  exact DifferentialGeometry.Topology.Manifold.image_of_injective_immersion
     hU hUint hf hinj himm hdim
 
 theorem CuspEmbedding.exists_finitePullbackPatch {W : CompactCarrier.{u}}

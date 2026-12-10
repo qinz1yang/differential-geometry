@@ -15,20 +15,20 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem IsSolutionOn.congr_metric
-    {D : RealTimeInterval} {g h : ℝ → SmoothRiemannianMetric I M}
-    (hg : IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) D)
+    {D : Analysis.TimeInterval.RealTimeInterval} {g h : ℝ → SmoothRiemannianMetric I M}
+    (hg : IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) D)
     (heq : EqOn g h D.carrier) :
-    IsSolutionOn ({ metric := h } : SolutionFamily (I := I) (M := M)) D := by
+    IsSolutionOn ({ metric := h } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) D := by
   have hscalar (t : ℝ) (ht : t ∈ D.carrier) (x : M) :
       metricScalarAt (g t) x = metricScalarAt (h t) x := by rw [heq ht]
-  have hmetric : MetricFamilySmoothOn D h := by
+  have hmetric : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D h := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · intro x v w
       exact (hg.smoothMetric.coeff x v w).congr (fun t ht => by rw [← heq (D.regular_subset ht)])
     · intro x v w
       exact (hg.smoothMetric.coeff_cont x v w).congr (fun t ht => by rw [← heq ht])
     · exact hg.smoothMetric.metricTensor_cont.congr (fun t ht x => by
-        change Tensor0SBundle.metricTensorField (g t) x = Tensor0SBundle.metricTensorField (h t) x
+        change MetricCompatibility.Tensor.metricTensorField (g t) x = MetricCompatibility.Tensor.metricTensorField (h t) x
         rw [heq ht])
     · intro Idx _ frame u hframe i j
       exact (hg.smoothMetric.frameCompSmooth frame hframe i j).congr
@@ -43,10 +43,10 @@ theorem IsSolutionOn.congr_metric
   · intro t x v w
     have hx := hg.equation t x v w
     have ht : (t : ℝ) ∈ D.carrier := D.regular_subset t.property
-    have hd : RicciAtFamily.toTensorField (I := I)
-        ({ metric := g } : SolutionFamily (I := I) (M := M)).ricciAt t x v w =
-        RicciAtFamily.toTensorField (I := I)
-        ({ metric := h } : SolutionFamily (I := I) (M := M)).ricciAt t x v w := by
+    have hd : DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := I)
+        ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)).ricciAt t x v w =
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField (I := I)
+        ({ metric := h } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)).ricciAt t x v w := by
       change metricRicciAt (g t) x (vec2 v w) = metricRicciAt (h t) x (vec2 v w)
       rw [heq ht]
     rw [hd] at hx
@@ -63,24 +63,24 @@ theorem IsSolutionOn.congr_metric
       change metricRm04At (g t) x = metricRm04At (h t) x
       rw [heq ht])
   · intro t ht x
-    have he : ricciNorm ({ metric := g } : SolutionFamily (I := I) (M := M)) t =
-        ricciNorm ({ metric := h } : SolutionFamily (I := I) (M := M)) t := by
+    have he : DifferentialGeometry.Geometry.Metric.Family.ricciNorm ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) t =
+        DifferentialGeometry.Geometry.Metric.Family.ricciNorm ({ metric := h } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) t := by
       funext y
-      change Tensor0SBundle.normSq0S (g t) y 2 (metricRicciAt (g t) y) =
-        Tensor0SBundle.normSq0S (h t) y 2 (metricRicciAt (h t) y)
+      change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (g t) y 2 (metricRicciAt (g t) y) =
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (h t) y 2 (metricRicciAt (h t) y)
       rw [heq ht]
     rw [← he]
     exact hg.ricciNormSpace t ht x
   · intro t ht x
-    have he : ricciNorm ({ metric := g } : SolutionFamily (I := I) (M := M)) t =
-        ricciNorm ({ metric := h } : SolutionFamily (I := I) (M := M)) t := by
+    have he : DifferentialGeometry.Geometry.Metric.Family.ricciNorm ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) t =
+        DifferentialGeometry.Geometry.Metric.Family.ricciNorm ({ metric := h } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) t := by
       funext y
-      change Tensor0SBundle.normSq0S (g t) y 2 (metricRicciAt (g t) y) =
-        Tensor0SBundle.normSq0S (h t) y 2 (metricRicciAt (h t) y)
+      change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (g t) y 2 (metricRicciAt (g t) y) =
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (h t) y 2 (metricRicciAt (h t) y)
       rw [heq ht]
     change MDifferentiableAt I I.tangent
       (fun y : M => (⟨y, DifferentialGeometry.Geometry.Operator.gradientFun (h t)
-        (ricciNorm ({ metric := h } : SolutionFamily (I := I) (M := M)) t) y⟩ :
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNorm ({ metric := h } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) t) y⟩ :
           TangentBundle I M)) x
     rw [← he, ← heq ht]
     exact hg.ricciNormGrad t ht x

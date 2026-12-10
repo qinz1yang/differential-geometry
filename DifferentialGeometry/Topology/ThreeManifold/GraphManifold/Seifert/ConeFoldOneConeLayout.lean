@@ -14,9 +14,9 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -111,7 +111,7 @@ theorem foldH_sq : σ.foldH ^ 2 = 400 / 441 * σ.constK := by
 
 include h₁ h₂ in
 theorem vertexOne_im_lt_foldH : σ.vertexOne.im < σ.foldH := by
-  have hw := (ConeLayout.window_before_wallOne σ h₁ h₂).1
+  have hw := (Seifert.window_before_wallOne σ h₁ h₂).1
   have hv := σ.vertexOne_im_pos
   have hH := σ.foldH_pos
   have hK := σ.constK_pos
@@ -145,7 +145,7 @@ theorem foldSinhDistance_pos : 0 < σ.foldSinhDistance := σ.sinhRad_pos (σ.ver
 
 include h₁ h₂ in
 theorem windowEnd_lt_foldSinhDistance_mul_sin_thetaOne : 7 / 50 < σ.foldSinhDistance * Real.sin σ.θ₁ := by
-  have hw := (ConeLayout.window_before_wallOne σ h₁ h₂).2
+  have hw := (Seifert.window_before_wallOne σ h₁ h₂).2
   have hv := σ.vertexOne_im_pos
   have hH := σ.foldH_pos
   have hK := σ.constK_pos
@@ -515,7 +515,7 @@ theorem discAngle_mem_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) (hzv : 
     0 ≤ discAngle (σ.discOne z) ∧ discAngle (σ.discOne z) ≤ σ.θ₁ := by
   have hd := σ.mem_domOne_of_mem_triangle hz hzv
   have hr : 0 < ‖σ.discOne z‖ := norm_pos_iff.2 (σ.discOne_ne_zero hd)
-  have hm : discAngle (σ.discOne z) ∈ Set.Ioo (-Real.pi) Real.pi := halfArg_mem _ _ _
+  have hm : discAngle (σ.discOne z) ∈ Set.Ioo (-Real.pi) Real.pi := Analysis.Complex.halfArg_mem _ _ _
   have h1 := σ.wallOne_nonneg_of_mem_triangle hz
   have h2 := σ.wallTwo_nonneg_of_mem_triangle hz
   rw [σ.wallOne_eq_polar hd] at h1
@@ -619,7 +619,7 @@ theorem foldPhiB_lt_of_band {z : ℂ} (hz : z ∈ σ.domOne) (ha : σ.foldA₁ �
   have hA : 0 < σ.foldA₁ := lt_trans σ.vertexOne_im_pos hvA
   have hmono := σ.sinhRad_le_sinhRad hA ha
   have hRpos : 0 < σ.sinhRad σ.foldA₁ := σ.sinhRad_pos hvA
-  have hm : discAngle (σ.discOne z) ∈ Set.Ioo (-Real.pi) Real.pi := halfArg_mem _ _ _
+  have hm : discAngle (σ.discOne z) ∈ Set.Ioo (-Real.pi) Real.pi := Analysis.Complex.halfArg_mem _ _ _
   have hr : 0 < ‖σ.discOne z‖ := norm_pos_iff.2 (σ.discOne_ne_zero hz)
   rw [σ.rotRe_eq_polar hz] at hc
   have hcos : 0 < Real.cos (σ.θ₁ - discAngle (σ.discOne z)) := pos_of_mul_pos_right hc hr.le
@@ -691,13 +691,13 @@ theorem chart_neg_re {z : ℂ} (hz : 0 < z.im) :
   field_simp
 
 theorem regionOne_mul {z : ℂ} (hz : 0 < z.im) :
-    Real.sqrt σ.constK * σ.etaOne z * ConeLayout.regionOne σ.tOne (σ.fermiChart z) =
+    Real.sqrt σ.constK * σ.etaOne z * Seifert.regionOne σ.tOne (σ.fermiChart z) =
       (σ.fermiChart z).im * (σ.etaOne z - σ.foldH) *
         (σ.etaOne z - 21 / 20 * σ.tOne * Real.sqrt σ.constK) := by
   have hid := σ.sqrt_constK_mul_coneHeight_one hz
   have hv := σ.vertexOne_im_sq
   have hK : Real.sqrt σ.constK ^ 2 = σ.constK := Real.sq_sqrt σ.constK_pos.le
-  rw [ConeLayout.regionOne, foldH]
+  rw [Seifert.regionOne, foldH]
   change Real.sqrt σ.constK * σ.etaOne z * (1 + σ.tOne * normSq (σ.fermiChart z)) =
     (σ.fermiChart z).im * (σ.etaOne z ^ 2 + σ.vertexOne.im ^ 2) at hid
   rw [hv] at hid
@@ -706,7 +706,7 @@ theorem regionOne_mul {z : ℂ} (hz : 0 < z.im) :
 theorem etaOne_sub_pos (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
     (h₂ : Real.cos σ.θ₂ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     0 < σ.etaOne z - 21 / 20 * σ.tOne * Real.sqrt σ.constK := by
-  have hw := (ConeLayout.window_before_wallOne σ h₁ h₂).1
+  have hw := (Seifert.window_before_wallOne σ h₁ h₂).1
   have hge : σ.vertexOne.im ≤ σ.etaOne z := Geometry.Hyperbolic.le_coneHeight σ.vertexOne_im_pos hz
   have hv := σ.vertexOne_im_sq
   have hv0 := σ.vertexOne_im_pos
@@ -726,7 +726,7 @@ theorem etaOne_sub_pos (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.�
 
 theorem regionOne_nonneg_iff (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
     (h₂ : Real.cos σ.θ₂ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
-    0 ≤ ConeLayout.regionOne σ.tOne (σ.fermiChart z) ↔ σ.foldH ≤ σ.etaOne z := by
+    0 ≤ Seifert.regionOne σ.tOne (σ.fermiChart z) ↔ σ.foldH ≤ σ.etaOne z := by
   have h := σ.regionOne_mul hz
   have hp := σ.etaOne_sub_pos h₁ h₂ hz
   have hY := σ.fermiChart_im_pos hz
@@ -749,7 +749,7 @@ theorem regionOne_nonneg_iff (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.co
     exact nonneg_of_mul_nonneg_left this hsE
 
 theorem regionOne_eq_zero_of {z : ℂ} (hz : 0 < z.im)
-    (he : σ.etaOne z = σ.foldH) : ConeLayout.regionOne σ.tOne (σ.fermiChart z) = 0 := by
+    (he : σ.etaOne z = σ.foldH) : Seifert.regionOne σ.tOne (σ.fermiChart z) = 0 := by
   have h := σ.regionOne_mul hz
   rw [he, sub_self, mul_zero, zero_mul] at h
   have hsE : 0 < Real.sqrt σ.constK * σ.foldH := mul_pos σ.sqrt_constK_pos σ.foldH_pos
@@ -760,14 +760,14 @@ theorem regionOne_eq_zero_of {z : ℂ} (hz : 0 < z.im)
 theorem tTwo_eq_zero (hθ : σ.θ₂ = 0) : σ.tTwo = 0 := by simp [tTwo, hθ]
 
 theorem regionTwo_mul (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
-    Real.sqrt σ.constK * ConeLayout.regionTwo σ.tTwo (σ.fermiChart z) =
+    Real.sqrt σ.constK * Seifert.regionTwo σ.tTwo (σ.fermiChart z) =
       (σ.fermiChart z).im * (Geometry.Hyperbolic.cuspZeroHeight z - σ.foldH) := by
   have hid := σ.sqrt_constK_mul_normSq_fermiChart hθ hz
-  rw [ConeLayout.regionTwo, σ.tTwo_eq_zero hθ, foldH]
+  rw [Seifert.regionTwo, σ.tTwo_eq_zero hθ, foldH]
   linear_combination hid
 
 theorem regionTwo_nonneg_iff (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
-    0 ≤ ConeLayout.regionTwo σ.tTwo (σ.fermiChart z) ↔ σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z := by
+    0 ≤ Seifert.regionTwo σ.tTwo (σ.fermiChart z) ↔ σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z := by
   have h := σ.regionTwo_mul hθ hz
   have hY := σ.fermiChart_im_pos hz
   have hs := σ.sqrt_constK_pos
@@ -778,13 +778,13 @@ theorem regionTwo_nonneg_iff (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
     have := nonneg_of_mul_nonneg_left h3 hY
     linarith
   · intro hle
-    have h3 : 0 ≤ Real.sqrt σ.constK * ConeLayout.regionTwo σ.tTwo (σ.fermiChart z) := by
+    have h3 : 0 ≤ Real.sqrt σ.constK * Seifert.regionTwo σ.tTwo (σ.fermiChart z) := by
       rw [h]; exact mul_nonneg hY.le (by linarith)
     rw [mul_comm] at h3
     exact nonneg_of_mul_nonneg_left h3 hs
 
 theorem regionTwo_eq_zero_of (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
-    (he : Geometry.Hyperbolic.cuspZeroHeight z = σ.foldH) : ConeLayout.regionTwo σ.tTwo (σ.fermiChart z) = 0 := by
+    (he : Geometry.Hyperbolic.cuspZeroHeight z = σ.foldH) : Seifert.regionTwo σ.tTwo (σ.fermiChart z) = 0 := by
   have h := σ.regionTwo_mul hθ hz
   rw [he, sub_self, mul_zero] at h
   rcases mul_eq_zero.1 h with h' | h'
@@ -794,64 +794,64 @@ theorem regionTwo_eq_zero_of (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
 theorem inner_core_of_lens (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
     {z : ℂ} (hz : z ∈ σ.triangle) (h0 : σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z)
     (h1 : σ.foldH ≤ σ.etaOne z) (hL : σ.sinhN z = 1 / 10) :
-    normSq (σ.fermiChart z - ConeLayout.coreCentre) < ConeLayout.coreInner ^ 2 := by
+    normSq (σ.fermiChart z - Seifert.coreCentre) < Seifert.coreInner ^ 2 := by
   have h₂ : Real.cos σ.θ₂ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₂ :=
     Or.inr (by rw [hθ, Real.cos_zero]; norm_num)
-  refine ConeLayout.lens_mem_core σ.tOne_pos.le (σ.tOne_le h₁ h₂)
+  refine Seifert.lens_mem_core σ.tOne_pos.le (σ.tOne_le h₁ h₂)
     (by rw [σ.tTwo_eq_zero hθ]; norm_num) (σ.fermiChart_im_pos hz.1) ?_
     (σ.tOne_mul_normSq_fermiChart_le hz) (σ.tTwo_le_normSq_fermiChart hz)
     ((σ.regionOne_nonneg_iff h₁ h₂ hz.1).2 h1) ((σ.regionTwo_nonneg_iff hθ hz.1).2 h0)
-  rw [σ.chart_neg_re hz.1, hL, ConeLayout.lensWidth]
+  rw [σ.chart_neg_re hz.1, hL, Seifert.lensWidth]
 
 theorem inner_core_of_windowOne (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
     (h₂ : Real.cos σ.θ₂ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₂) {z : ℂ} (hz : z ∈ σ.triangle)
     (he : σ.etaOne z = σ.foldH) (hw1 : 1 / 10 ≤ σ.sinhN z) (hw2 : σ.sinhN z ≤ 7 / 50) :
-    normSq (σ.fermiChart z - ConeLayout.coreCentre) < ConeLayout.coreInner ^ 2 := by
+    normSq (σ.fermiChart z - Seifert.coreCentre) < Seifert.coreInner ^ 2 := by
   have hY := σ.fermiChart_im_pos hz.1
-  refine ConeLayout.windowOne_mem_core σ.tOne_pos.le (σ.tOne_le h₁ h₂) hY ?_ ?_
+  refine Seifert.windowOne_mem_core σ.tOne_pos.le (σ.tOne_le h₁ h₂) hY ?_ ?_
     (σ.regionOne_eq_zero_of hz.1 he) (σ.tOne_mul_normSq_fermiChart_le hz)
-  · rw [σ.chart_neg_re hz.1, ConeLayout.lensWidth]
+  · rw [σ.chart_neg_re hz.1, Seifert.lensWidth]
     exact mul_le_mul_of_nonneg_right hw1 hY.le
-  · rw [σ.chart_neg_re hz.1, ConeLayout.windowEnd]
+  · rw [σ.chart_neg_re hz.1, Seifert.windowEnd]
     exact mul_le_mul_of_nonneg_right hw2 hY.le
 
 theorem inner_core_of_windowTwo (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.triangle)
     (he : Geometry.Hyperbolic.cuspZeroHeight z = σ.foldH) (hw1 : 1 / 10 ≤ σ.sinhN z) (hw2 : σ.sinhN z ≤ 7 / 50) :
-    normSq (σ.fermiChart z - ConeLayout.coreCentre) < ConeLayout.coreInner ^ 2 := by
+    normSq (σ.fermiChart z - Seifert.coreCentre) < Seifert.coreInner ^ 2 := by
   have hY := σ.fermiChart_im_pos hz.1
-  refine ConeLayout.windowTwo_mem_core (by rw [σ.tTwo_eq_zero hθ]; norm_num) hY ?_ ?_
+  refine Seifert.windowTwo_mem_core (by rw [σ.tTwo_eq_zero hθ]; norm_num) hY ?_ ?_
     (σ.regionTwo_eq_zero_of hθ hz.1 he) (σ.tTwo_le_normSq_fermiChart hz)
-  · rw [σ.chart_neg_re hz.1, ConeLayout.lensWidth]
+  · rw [σ.chart_neg_re hz.1, Seifert.lensWidth]
     exact mul_le_mul_of_nonneg_right hw1 hY.le
-  · rw [σ.chart_neg_re hz.1, ConeLayout.windowEnd]
+  · rw [σ.chart_neg_re hz.1, Seifert.windowEnd]
     exact mul_le_mul_of_nonneg_right hw2 hY.le
 
 theorem wallSide_pos_of_outer_core (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
     (h₂ : Real.cos σ.θ₂ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₂) {z : ℂ} (hz : 0 < z.im)
-    (h : normSq (σ.fermiChart z - ConeLayout.coreCentre) ≤ ConeLayout.coreOuter ^ 2) :
+    (h : normSq (σ.fermiChart z - Seifert.coreCentre) ≤ Seifert.coreOuter ^ 2) :
     0 < σ.wallSide 0 z ∧ 0 < σ.wallSide 1 z ∧ 1 / 80 < σ.sinhN z := by
   have hE := σ.normSq_sub_rightFoot_pos hz
   have hk := σ.chartScale_pos
   have hY := σ.fermiChart_im_pos hz
   refine ⟨?_, ?_, ?_⟩
-  · have := ConeLayout.core_wallZero_pos σ h₁ h₂ h
+  · have := Seifert.core_wallZero_pos σ h₁ h₂ h
     rw [σ.wallZeroChart_fermiChart hz] at this
     have h2 : 0 < σ.chartScale ^ 2 * σ.wallSide 0 z := by
       have := mul_pos this hE
       rwa [div_mul_cancel₀ _ hE.ne'] at this
     exact pos_of_mul_pos_right h2 (by positivity)
-  · have := ConeLayout.core_wallOne_pos σ h₁ h₂ h
+  · have := Seifert.core_wallOne_pos σ h₁ h₂ h
     rw [σ.wallOneChart_fermiChart hz] at this
     have h2 : 0 < σ.chartScale ^ 2 * σ.wallSide 1 z := by
       have := mul_pos this hE
       rwa [div_mul_cancel₀ _ hE.ne'] at this
     exact pos_of_mul_pos_right h2 (by positivity)
-  · have := ConeLayout.core_band h
-    rw [σ.chart_neg_re hz, ConeLayout.lensWidth] at this
+  · have := Seifert.core_band h
+    rw [σ.chart_neg_re hz, Seifert.lensWidth] at this
     have h3 : (1 / 10 / 8) * (σ.fermiChart z).im < σ.sinhN z * (σ.fermiChart z).im := this
     have := lt_of_mul_lt_mul_right h3 hY.le
     linarith
 
-end ConeShape
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

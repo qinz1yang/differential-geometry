@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -145,4 +145,4 @@ theorem plane_chain3_scalar (K : ℕ) (ε : ℝ) (hε : 0 < ε) (hεsmall : ε �
     (by simp)
   exact ⟨h'.1, h'.2.1, h'.2.2.1⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

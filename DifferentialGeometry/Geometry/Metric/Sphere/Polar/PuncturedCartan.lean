@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.RadialLog
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -21,14 +20,14 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry
 namespace Geometry
 
-open Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace ℝ A]
   [FiniteDimensional ℝ A]
 variable {n : ℕ} [Fact (Module.finrank ℝ A = n + 1)] [NeZero n]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable
   [RiemannianBundle
@@ -54,7 +53,7 @@ variable [RiemannianBundle (fun x : N => TangentSpace J x)]
 
 def punctCartan
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (p' : N) (i : EuclideanSpace ℝ (Fin n) ≃L[ℝ]
       EuclideanSpace ℝ (Fin n))
     (p x : sphere (0 : A) 1) : N :=
@@ -72,13 +71,13 @@ omit [FiniteDimensional ℝ A]
   [T2Space (TangentBundle J N)] [ConnectedSpace N] in
 @[simp] theorem punctCartan_self
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (p' : N) (i : EuclideanSpace ℝ (Fin n) ≃L[ℝ]
       EuclideanSpace ℝ (Fin n))
     (p : sphere (0 : A) 1) :
     punctCartan g hEnorm p' i p p = p' := by
   simp only [punctCartan, roundLog_self, map_zero]
-  exact expMapIntrinsic_zero (I := J) g hEnorm p'
+  exact Exponential.expMapIntrinsic_zero (I := J) g hEnorm p'
 
 omit [T2Space (TangentBundle J N)] [ConnectedSpace N] in
 theorem punctCartan_smooth
@@ -86,7 +85,7 @@ theorem punctCartan_smooth
       ‖w‖ₑ = ENNReal.ofReal
         (Real.sqrt ((roundMetric (E := A) (n := n)).inner x w w)))
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (p' : N) (i : EuclideanSpace ℝ (Fin n) ≃L[ℝ]
       EuclideanSpace ℝ (Fin n))
     (p : sphere (0 : A) 1) :
@@ -111,7 +110,7 @@ theorem punctCartan_smooth
         (fun u : EuclideanSpace ℝ (Fin n) =>
           expMapIntrinsic (I := J) g hEnorm p'
             (show TangentSpace J p' from u)) :=
-    intrinsicFiber_smooth (I := J) g hEnorm p'
+    Exponential.Intrinsic.intrinsicFiber_smooth (I := J) g hEnorm p'
   change ContMDiffOn (𝓡 n) J ∞
     ((fun u : EuclideanSpace ℝ (Fin n) =>
         expMapIntrinsic (I := J) g hEnorm p'
@@ -126,7 +125,7 @@ theorem punctCartan_mfd
       ‖w‖ₑ = ENNReal.ofReal
         (Real.sqrt ((roundMetric (E := A) (n := n)).inner x w w)))
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (p' : N) (i : EuclideanSpace ℝ (Fin n) ≃L[ℝ]
       EuclideanSpace ℝ (Fin n))
     (p : sphere (0 : A) 1) :
@@ -161,7 +160,7 @@ theorem punctCartan_mfd
     exact hiDiff.comp p hlog
   have hexp :
       MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) J expf (midf p) :=
-    (intrinsicFiber_smooth (I := J) g hEnorm p').contMDiffAt.mdifferentiableAt
+    (Exponential.Intrinsic.intrinsicFiber_smooth (I := J) g hEnorm p').contMDiffAt.mdifferentiableAt
       (by simp)
   have hmidDeriv :
       mfderiv (𝓡 n) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) midf p =
@@ -181,7 +180,7 @@ theorem punctCartan_mfd
       mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) J expf 0 =
         ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
     simpa only [expf] using
-      mfderiv_expMapIntrinsic_at_zero (I := J) g hEnorm p'
+      Exponential.Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero (I := J) g hEnorm p'
   have hchain :=
     mfderiv_comp
       (I := 𝓡 n) (I' := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
@@ -199,7 +198,7 @@ theorem punctCartan_sq
       ‖w‖ₑ = ENNReal.ofReal
         (Real.sqrt ((roundMetric (E := A) (n := n)).inner x w w)))
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (p : sphere (0 : A) 1) (p' : N)
     (i : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n))
     (hi : ∀ a b : EuclideanSpace ℝ (Fin n),
@@ -263,7 +262,7 @@ theorem punctCartan_sq
     exact hiDiff.comp x hlog
   have hexpInf :
       ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) J ∞ expf' (midf x) :=
-    (intrinsicFiber_smooth (I := J) g hEnorm p').contMDiffAt
+    (Exponential.Intrinsic.intrinsicFiber_smooth (I := J) g hEnorm p').contMDiffAt
   have hexp' :
       MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) J expf' (midf x) :=
     hexpInf.mdifferentiableAt (by simp)
@@ -293,7 +292,7 @@ theorem punctCartan_sq
     exact hchain
   have hexp0Inf :
       ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡 n) ∞ expf u :=
-    (intrinsicFiber_smooth (I := 𝓡 n)
+    (Exponential.Intrinsic.intrinsicFiber_smooth (I := 𝓡 n)
       (roundMetric (E := A) (n := n)) hRound p).contMDiffAt
   have hexp0 :
       MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡 n) expf u :=
@@ -318,7 +317,7 @@ theorem punctCartan_sq
   have hbase : expf u = x := by
     simpa only [expf, u, logf] using round_exp_log_ne hRound p x hx
   have htransfer :=
-    expDiff_sq_xfer
+    Exponential.Cartan.expDiff_sq_xfer
       (I := 𝓡 n) (I' := J)
       (roundMetric (E := A) (n := n)) hRound g hEnorm p p' u w i hi
       (round_riemann_one (E := A) (n := n)) hR
@@ -352,7 +351,7 @@ theorem punctCartan_inner
       ‖w‖ₑ = ENNReal.ofReal
         (Real.sqrt ((roundMetric (E := A) (n := n)).inner x w w)))
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (p : sphere (0 : A) 1) (p' : N)
     (i : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n))
     (hi : ∀ a b : EuclideanSpace ℝ (Fin n),
@@ -369,7 +368,7 @@ theorem punctCartan_inner
         (mfderiv (𝓡 n) J (punctCartan g hEnorm p' i p) x Y)
         (mfderiv (𝓡 n) J (punctCartan g hEnorm p' i p) x Z) =
       (roundMetric (E := A) (n := n)).inner x Y Z := by
-  exact Riemannian.inner_eq_of_diag
+  exact DifferentialGeometry.Geometry.Metric.inner_eq_of_diag
     (roundMetric (E := A) (n := n)) g x
     (punctCartan g hEnorm p' i p x)
     (mfderiv (𝓡 n) J (punctCartan g hEnorm p' i p) x)
@@ -382,7 +381,7 @@ theorem punctCartan_local
       ‖w‖ₑ = ENNReal.ofReal
         (Real.sqrt ((roundMetric (E := A) (n := n)).inner x w w)))
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (p : sphere (0 : A) 1) (p' : N)
     (i : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n))
     (hi : ∀ a b : EuclideanSpace ℝ (Fin n),
@@ -399,7 +398,7 @@ theorem punctCartan_local
   have hU : IsOpen U := by
     change IsOpen (({-p} : Set (sphere (0 : A) 1))ᶜ)
     exact isOpen_compl_singleton
-  apply Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty hU
+  apply DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn_infty hU
   · exact punctCartan_smooth hRound g hEnorm p' i p
   · intro x hx
     have hmdiff :

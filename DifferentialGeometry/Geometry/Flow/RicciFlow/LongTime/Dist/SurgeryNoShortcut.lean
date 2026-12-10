@@ -14,14 +14,14 @@ noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem terminal_edist_approx {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem terminal_edist_approx {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} (L : G.TerminalLimitMetric) (x y : G.terminalRegularOpen)
     {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ t in 𝓝[<] s, riemannianEDistOf (G.flow.metric t) (x : P.Carrier) (y : P.Carrier) ≤
@@ -42,18 +42,18 @@ theorem terminal_edist_approx {P : OrientedThreeStage.{u}} {a s : ℝ}
     exact ht.le
 
 theorem surgery_no_shortcut (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
     (hOld : (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : εc ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < Dc)
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < Dc)
     {pm qm : (H.stage e.castSucc).Carrier} {pp qp : (H.stage e.succ).Carrier}
     (hp : (H.event e).RegularCrossing pm pp) (hq : (H.event e).RegularCrossing qm qp)
     (hpprot : ∀ b, pp ∉ (S b).window ''
-      {x : standardCapWindow Dc | ‖x.val‖ ≤ StandardCap.transitionEnd + 10})
+      {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dc | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hqprot : ∀ b, qp ∉ (S b).window ''
-      {x : standardCapWindow Dc | ‖x.val‖ ≤ StandardCap.transitionEnd + 10})
+      {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dc | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ t in 𝓝[<] H.time e.succ,
       riemannianEDistOf (H.stageMetric e.castSucc t) pm qm ≤
@@ -73,21 +73,21 @@ theorem surgery_no_shortcut (H : ObservedHistory.{u}) (e : Fin H.eventCount)
   exact ht.trans (add_le_add hD4 le_rfl)
 
 theorem event_crossing_bound (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
     (S : ∀ b : (H.event e).RetainedBoundaryIndex,
       (H.event e).PresentedStaticCap fixed Dc mc εc b)
     (hOld : (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : εc ≤ 1 / 2)
-    (hD : StandardCap.transitionEnd + 10 < Dc)
+    (hD : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < Dc)
     {pm qm : (H.stage e.castSucc).Carrier} {pp qp : (H.stage e.succ).Carrier}
     (hp : (H.event e).RegularCrossing pm pp) (hq : (H.event e).RegularCrossing qm qp)
     (hpprot : ∀ b, pp ∉ (S b).window ''
-      {x : standardCapWindow Dc | ‖x.val‖ ≤ StandardCap.transitionEnd + 10})
+      {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dc | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hqprot : ∀ b, qp ∉ (S b).window ''
-      {x : standardCapWindow Dc | ‖x.val‖ ≤ StandardCap.transitionEnd + 10})
+      {x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dc | ‖x.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     {t ℓ : ℝ} (hℓ : 0 < ℓ) (ht1 : H.time e.castSucc ≤ t) (ht2 : t < H.time e.succ)
     (hRic : ∀ t' ∈ Ioo t (H.time e.succ), ∀ z : (H.stage e.castSucc).Carrier,
-      ∀ ξ : TangentSpace ThreeModel z,
+      ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       (riemannianEDistOf (H.stageMetric e.castSucc t') pm z < ENNReal.ofReal ℓ ∨
         riemannianEDistOf (H.stageMetric e.castSucc t') qm z < ENNReal.ofReal ℓ) →
       ricciTensor (H.stageMetric e.castSucc t') z ξ ξ ≤
@@ -113,37 +113,37 @@ theorem event_crossing_bound (H : ObservedHistory.{u}) (e : Fin H.eventCount)
 theorem hevent_of_records (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T)
     {p : (H.stageAt T).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
+    (seedTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage aSeed) (H.activeStage T)
       (H.activeStage_mono haT) p)
     (y : (H.stageAt s).Carrier) {Q θ Rad ℓ T₀ : ℝ} (hℓ : 0 < ℓ) (hT₀ : T₀ ≤ (s : ℝ) - θ / Q)
-    {q : CutoffParameters}
-    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q)
+    {q : Surgery.Topology.CutoffParameters}
+    (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → Surgery.Topology.GeometricCutoffRecord H e q)
     (hOld : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ →
       (H.event e).old = (H.event e).transition.trace.retainedCore)
     (hcan : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) b,
       ((records e he).static b).hasCanonicalWindow)
-    (hacc : q.modelAccuracy ≤ 1 / 2) (hDm : StandardCap.transitionEnd + 10 < q.modelRadius)
+    (hacc : q.modelAccuracy ≤ 1 / 2) (hDm : DifferentialGeometry.Geometry.Neck.transitionEnd + 10 < q.modelRadius)
     (hprot : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
       ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
         (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
         (h4 : e.succ ≤ H.activeStage s), (v : ℝ) < H.time e.succ →
       ∀ (he : T₀ ≤ H.time e.succ) b,
         seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2 ∉
             ((records e he).static b).window ''
-              {z : standardCapWindow q.modelRadius | ‖z.val‖ ≤ StandardCap.transitionEnd + 10} ∧
+              {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10} ∧
           tr.point e.succ (h3.trans e.castSucc_lt_succ.le) h4 ∉
             ((records e he).static b).window ''
-              {z : standardCapWindow q.modelRadius | ‖z.val‖ ≤ StandardCap.transitionEnd + 10})
+              {z : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow q.modelRadius | ‖z.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd + 10})
     (hRic : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
       ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
         (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
         (h4 : e.succ ≤ H.activeStage s) (t' : ℝ),
         (v : ℝ) < t' → H.time e.castSucc < t' → t' < H.time e.succ →
-      ∀ z : (H.stage e.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
+      ∀ z : (H.stage e.castSucc).Carrier, ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         (riemannianEDistOf (H.stageMetric e.castSucc t')
             (seedTrace.point e.castSucc h1 (e.castSucc_lt_succ.le.trans h2)) z <
             ENNReal.ofReal ℓ ∨
@@ -153,7 +153,7 @@ theorem hevent_of_records (H : ObservedHistory.{u})
           (3 / ℓ ^ 2) * (H.stageMetric e.castSucc t').inner z ξ ξ) :
     ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s) y (Rad / Real.sqrt Q),
       ∀ (v : Icc (0 : ℝ) H.horizon) (_hav : aSeed ≤ v) (hvs : v ≤ s), (s : ℝ) - θ / Q ≤ v →
-      ∀ tr : BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
+      ∀ tr : Surgery.Topology.BackwardPointTrace H (H.activeStage v) (H.activeStage s) (H.activeStage_mono hvs) x,
       ∀ (e : Fin H.eventCount) (h1 : H.activeStage aSeed ≤ e.castSucc)
         (h2 : e.succ ≤ H.activeStage T) (h3 : H.activeStage v ≤ e.castSucc)
         (h4 : e.succ ≤ H.activeStage s) (t : ℝ),
@@ -175,7 +175,7 @@ theorem hevent_of_records (H : ObservedHistory.{u})
       hRic x hx v hav hvs hθv tr e h1 h2 h3 h4 t' (lt_of_le_of_lt hvt ht'.1)
         (lt_of_le_of_lt ht1 ht'.1) ht'.2 z ξ hz)
 
-theorem terminal_edist_le_mul_of_hasUniformDistanceScalar {P Q : OrientedThreeStage.{u}}
+theorem terminal_edist_le_mul_of_hasUniformDistanceScalar {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {a s : ℝ} (E : MetricCutCapEvent P Q a s) {C : ℝ≥0} (hE : E.HasUniformDistanceScalar C)
     (z w : E.old) :
     riemannianEDistOf E.terminal.metric (E.oldTerminal z) (E.oldTerminal w) ≤
@@ -195,4 +195,4 @@ theorem terminal_edist_le_mul_of_hasUniformDistanceScalar {P Q : OrientedThreeSt
     ENNReal.ofReal_coe_nnreal] at h
   exact h
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

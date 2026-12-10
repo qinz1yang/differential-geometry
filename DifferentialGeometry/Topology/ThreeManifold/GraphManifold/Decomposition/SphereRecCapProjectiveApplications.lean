@@ -18,7 +18,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem SphereCutCapped.exists_capUnion_closedDiffeomorph {W : CompactCarrier.{u}}
-    {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n} (X : SphereCutCapped W S E)
+    {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (X : SphereCutCapped W S E)
     (P : PieceEmbedding W) (j : Fin 2)
     (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2)
     {Y : ConnectedClosedOrientedManifold.{u} 3}
@@ -38,7 +38,7 @@ theorem SphereCutCapped.exists_capUnion_closedDiffeomorph {W : CompactCarrier.{u
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem componentCarrier_projective_of_sphereSide (c : Fin D.sphereSeamCount)
     (X : SphereCutCapped W (D.sphereSeam c) E) (b : Bool)
@@ -64,7 +64,7 @@ theorem exists_rawGraphPresentation_component_of_puncturedProjectiveThreeSpace (
     {hrange : range f = {x | x ∉ c'.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}}
     (hv : D.vertex (D.sphereSide c b) = .zero P (.puncturedRP3 c' f hf hrange))
     (DQ : X.Q.Components) :
-    ∃ G : RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ
         (X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)))),
       G.components.count = 2 ∧ G.pairing.count = 1 ∧ G.externalCount = 0 := by
   obtain ⟨φ⟩ := D.componentCarrier_projective_of_puncturedProjectiveThreeSpace c X b hv DQ

@@ -11,11 +11,11 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean (exists_chartPullback_mul_lift)
 
@@ -226,7 +226,7 @@ theorem memWkp_succ_chartInverse_of_cutoff_localWeakPartial
   let x := fun z => (extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)
   let g := fun i => dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u
   have hg (i) : MemWkp m 2 (g i) Ω' := by
-    have heq := ae_chartInverse_of_ae q α hΩ.measurableSet hΩc
+    have heq := Integration.Measure.ae_chartInverse_of_ae q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (hv i)
     have heq' := heq.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))
     have hval : (fun z => v i (x z)) =ᵐ[volume.restrict Ω'] g i := by
@@ -248,4 +248,4 @@ theorem memWkp_succ_chartInverse_of_cutoff_localWeakPartial
   exact DeGiorgi.HasWeakPartialDeriv.restrict hΩ' hsub
     (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u)
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

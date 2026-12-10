@@ -14,7 +14,7 @@ noncomputable section
 open Set Function Topology
 open scoped Manifold
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "T3" => ((AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) × AddCircle (1 : ℝ))
@@ -181,4 +181,4 @@ theorem exists_finiteTorusDeckQuotientHomeomorph (p : E3 → Y)
     rw [hc]
     exact hq.continuous
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

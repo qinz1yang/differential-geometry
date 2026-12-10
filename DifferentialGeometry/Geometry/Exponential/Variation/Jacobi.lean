@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -15,15 +14,14 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Exponential.Variation
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -49,17 +47,17 @@ private lemma riemannOp_congr_point (g : SmoothRiemannianMetric I M)
   subst y
   rw [show A = A' from hA, show B = B' from hB, show C = C' from hC]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem intrinsic_jacobi
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (x w : E) :
-    IsJacobiAlong (I := I) g
+    Comparison.Variation.Jacobi.IsJacobiAlong (I := I) g
       (fun t : ℝ => intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from x) t)
       (fun t : ℝ => show TangentSpace I
@@ -72,10 +70,10 @@ theorem intrinsic_jacobi
   let F : ℝ → ℝ → M := fun s t =>
     intrinsicGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from x + s • w) t
-  have hFsmooth : IsSmoothVariation (I := I) F := by
+  have hFsmooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F := by
     change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (8 : ℕ)
       (fun q : ℝ × ℝ => F q.1 q.2)
-    exact (intrinsicVar_smooth (I := I) g hEnorm p x w).of_le ENat.LEInfty.out
+    exact (Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p x w).of_le ENat.LEInfty.out
   intro t₀
   have houterL_field : ∀ s : ℝ,
       covDerivAlong (I := I) g (fun v : ℝ => F s v)
@@ -91,9 +89,9 @@ theorem intrinsic_jacobi
       simpa only [F] using
         (intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from x + s • w) t₀)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+    exact Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g _ t₀ hsliceC2 hgeo
-  have hjac := isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
+  have hjac := Comparison.Variation.Jacobi.isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
     (I := I) g F hFsmooth t₀ houterL_field
   have hF0 : (fun v : ℝ => F 0 v) =
       (fun v : ℝ => intrinsicGeodesic (I := I) g hEnorm p
@@ -103,15 +101,15 @@ theorem intrinsic_jacobi
   rw [hF0] at hjac
   exact hjac
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem intrinsic_jacobi_one
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (x w : E) :
     mfderiv 𝓘(ℝ, ℝ) I
         (fun s : ℝ => intrinsicGeodesic (I := I) g hEnorm p
@@ -128,7 +126,7 @@ theorem intrinsic_jacobi_one
     funext s
     rfl
   have hexp_md : MDifferentiableAt 𝓘(ℝ, E) I exp x :=
-    (intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffAt.mdifferentiableAt (by decide)
+    (Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm p).contMDiffAt.mdifferentiableAt (by decide)
   have hexp_md' : MDifferentiableAt 𝓘(ℝ, E) I exp (line 0) := by
     rw [hfoot]
     exact hexp_md
@@ -167,15 +165,15 @@ theorem intrinsic_jacobi_one
     exact congrArg (fun L : E →L[ℝ] E => L w) hfootCLM
   exact hstep.trans hgoal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem intrinsic_jacobi_at
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (x w : E) (t : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) I
         (fun s : ℝ => intrinsicGeodesic (I := I) g hEnorm p
@@ -200,15 +198,15 @@ theorem intrinsic_jacobi_at
   rw [hfun]
   exact intrinsic_jacobi_one (I := I) g hEnorm p (t • x) (t • w)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem intrinsic_jacobi_d0
     [PseudoEMetricSpace M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (x w : E) :
     (covDerivAlong (I := I) g
       (fun t : ℝ => intrinsicGeodesic (I := I) g hEnorm p
@@ -224,10 +222,10 @@ theorem intrinsic_jacobi_d0
   let F : ℝ → ℝ → M := fun s t =>
     intrinsicGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from x + s • w) t
-  have hFsmooth : IsSmoothVariation (I := I) F := by
+  have hFsmooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F := by
     change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (8 : ℕ)
       (fun q : ℝ × ℝ => F q.1 q.2)
-    exact (intrinsicVar_smooth (I := I) g hEnorm p x w).of_le ENat.LEInfty.out
+    exact (Intrinsic.intrinsicVar_smooth (I := I) g hEnorm p x w).of_le ENat.LEInfty.out
   have hF0 : ∀ s : ℝ, F s 0 = p := by
     intro s
     exact intrinsicGeodesic_zero (I := I) g hEnorm p _
@@ -246,18 +244,18 @@ theorem intrinsic_jacobi_d0
     have h : HasDerivAt (fun s : ℝ => x + s • w) ((1 : ℝ) • w) 0 :=
       ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add x
     simpa using h
-  have hLHS := covDerivAlong_congr_curve (I := I) g
+  have hLHS := Derivative.covDerivAlong_congr_curve (I := I) g
     (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) 0 (1 : ℝ))
     (fun s : ℝ => (show TangentSpace I p from x + s • w)) hF0_ev hlaunch_ev
   have hdiff : DifferentiableAt ℝ
       (fun s : ℝ => ((show TangentSpace I p from x + s • w) : E)) 0 :=
     hHDA.differentiableAt
-  have hconst := covDerivAlong_const (I := I) g p
+  have hconst := Derivative.covDerivAlong_const (I := I) g p
     (fun s : ℝ => (show TangentSpace I p from x + s • w)) 0 hdiff
   have hderiv :
       deriv (fun s : ℝ => ((show TangentSpace I p from x + s • w) : E)) 0 = w :=
     hHDA.deriv
-  have hcomm := commute_ds_dt_intrinsic (I := I) g F hFsmooth 0
+  have hcomm := Comparison.Variation.FirstVariation.commute_ds_dt_intrinsic (I := I) g F hFsmooth 0
   have hcomm_E :
       (covDerivAlong (I := I) g (fun s : ℝ => F s 0)
           (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) 0 (1 : ℝ)) 0 : E)
@@ -284,7 +282,7 @@ theorem intrinsic_jacobi_d0
               (show TangentSpace I p from x + s • w) t) 0 (1 : ℝ)) : E) := by
     filter_upwards with t
     rfl
-  have hRHS := covDerivAlong_congr_curve (I := I) g
+  have hRHS := Derivative.covDerivAlong_congr_curve (I := I) g
     (fun t : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => F s t) 0 (1 : ℝ))
     (fun t : ℝ => show TangentSpace I
         (intrinsicGeodesic (I := I) g hEnorm p
@@ -298,7 +296,7 @@ theorem intrinsic_jacobi_d0
 omit [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private lemma clamped_slice_covDeriv_velocity_zero
     (g : SmoothRiemannianMetric I M) (p : M) (a : E)
-    (ha : ‖a‖ < expMapC2Radius (I := I) g p)
+    (ha : ‖a‖ < GaussLemma.expMapC2Radius (I := I) g p)
     (ψ : ℝ → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψid : ∀ u ∈ Set.Icc (-1 : ℝ) 2, ψ u = u)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Set.Ioo (0 : ℝ) 1) :
     covDerivAlong (I := I) g
@@ -307,10 +305,10 @@ private lemma clamped_slice_covDeriv_velocity_zero
         (fun u : ℝ => (expMap (I := I) g p (show TangentSpace I p from (ψ u • a)) : M)) v (1 : ℝ))
       t₀ = 0 := by
   classical
-  have : T2Space M := gauss_t2Space_base (I := I)
+  have : T2Space M := GaussLemma.gauss_t2Space_base (I := I)
   have ht₀win : t₀ ∈ Set.Icc (-1 : ℝ) 2 := ⟨by linarith [ht₀.1], by linarith [ht₀.2]⟩
   have hψt₀ : ψ t₀ = t₀ := hψid t₀ ht₀win
-  have hnorm_t₀ : ‖ψ t₀ • a‖ < expMapC2Radius (I := I) g p := by
+  have hnorm_t₀ : ‖ψ t₀ • a‖ < GaussLemma.expMapC2Radius (I := I) g p := by
     rw [hψt₀, norm_smul, Real.norm_eq_abs, abs_of_pos ht₀.1]
     calc t₀ * ‖a‖ ≤ 1 * ‖a‖ := mul_le_mul_of_nonneg_right ht₀.2.le (norm_nonneg a)
       _ = ‖a‖ := one_mul _
@@ -322,19 +320,19 @@ private lemma clamped_slice_covDeriv_velocity_zero
   have hexpC2 : ContMDiffAt 𝓘(ℝ, E) I 2
       (fun b : E => (expMap (I := I) g p (show TangentSpace I p from b) : M))
       ((fun v : ℝ => ψ v • a) t₀) :=
-    expMap_contMDiffAt2_of_norm_lt_radius (I := I) g p hnorm_t₀
+    GaussLemma.expMap_contMDiffAt2_of_norm_lt_radius (I := I) g p hnorm_t₀
   have hγC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2
       (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (ψ v • a)) : M)) t₀ :=
     hexpC2.comp t₀ (hsmul.contMDiffAt.of_le ENat.LEInfty.out)
   have hgeo_max : HasGeodesicEquationAt (I := I) g
-      (fun s : ℝ => maximalGeodesic (I := I) g p a s) t₀ :=
-    radial_hasGeodesicEquationAt_of_norm_lt_radius (I := I) g p ha t₀
+      (fun s : ℝ => Geodesic.Maximal.maximalGeodesic (I := I) g p a s) t₀ :=
+    GaussLemma.radial_hasGeodesicEquationAt_of_norm_lt_radius (I := I) g p ha t₀
       ⟨by linarith [ht₀.1], by linarith [ht₀.2]⟩
   have hEv1 : (fun u : ℝ => (expMap (I := I) g p (show TangentSpace I p from (u • a)) : M))
-      =ᶠ[𝓝 t₀] (fun s : ℝ => maximalGeodesic (I := I) g p a s) := by
+      =ᶠ[𝓝 t₀] (fun s : ℝ => Geodesic.Maximal.maximalGeodesic (I := I) g p a s) := by
     filter_upwards [isOpen_Ioo.mem_nhds ht₀] with u hu
     rw [expMap]
-    exact maximalGeodesic_rescale_of_norm_lt_radius (I := I) g p ha u ⟨hu.1.le, hu.2.le⟩
+    exact GaussLemma.maximalGeodesic_rescale_of_norm_lt_radius (I := I) g p ha u ⟨hu.1.le, hu.2.le⟩
   have hgeo_unclamped : HasGeodesicEquationAt (I := I) g
       (fun u : ℝ => (expMap (I := I) g p (show TangentSpace I p from (u • a)) : M)) t₀ :=
     HasGeodesicEquationAt.congr_of_eventuallyEq_at hEv1.eq_of_nhds hEv1 hgeo_max
@@ -347,7 +345,7 @@ private lemma clamped_slice_covDeriv_velocity_zero
   have hgeo : HasGeodesicEquationAt (I := I) g
       (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (ψ v • a)) : M)) t₀ :=
     HasGeodesicEquationAt.congr_of_eventuallyEq_at hEv2.eq_of_nhds hEv2 hgeo_unclamped
-  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g _ t₀ hγC2 hgeo
+  exact Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g _ t₀ hγC2 hgeo
 
 omit [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 private lemma clamped_slice_covDeriv_velocity_zero_at_zero
@@ -395,7 +393,7 @@ private lemma clamped_slice_covDeriv_velocity_zero_at_zero
       hgerm.mfderiv_eq
     rw [hmf]
     rfl
-  have hcongr := covDerivAlong_congr_curve (I := I) g
+  have hcongr := Derivative.covDerivAlong_congr_curve (I := I) g
     (fun v : ℝ => mfderiv (𝓘(ℝ, ℝ)) I
       (fun u : ℝ => (expMap (I := I) g p
         (show TangentSpace I p from (ψ u • a)) : M)) v (1 : ℝ))
@@ -423,21 +421,21 @@ private lemma clamped_slice_covDeriv_velocity_zero_at_zero
       0 : TangentSpace I _) : E) = (0 : E)
   exact hcongr.trans hzero_model
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential in
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic in
 def jacobiVarRadius (g : SmoothRiemannianMetric I M) (p : M) : ℝ :=
-  expMapC2Radius (I := I) g p / 26
+  GaussLemma.expMapC2Radius (I := I) g p / 26
 
 omit [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 lemma jacobiVarRadius_pos (g : SmoothRiemannianMetric I M) (p : M) :
     0 < jacobiVarRadius (I := I) g p := by
-  exact div_pos (expMapC2Radius_pos (I := I) g p) (by norm_num)
+  exact div_pos (GaussLemma.expMapC2Radius_pos (I := I) g p) (by norm_num)
 
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 theorem radial_jacobi_of_lt (g : SmoothRiemannianMetric I M) (p : M)
     {x w : E} (hx : ‖x‖ < jacobiVarRadius (I := I) g p)
     (hw : ‖w‖ < jacobiVarRadius (I := I) g p) :
     ∀ t₀ ∈ Set.Ioo (0 : ℝ) 1,
-      IsJacobiAt (I := I) g
+      Comparison.Variation.Jacobi.IsJacobiAt (I := I) g
         (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (v • x)) : M))
         (fun v : ℝ => show TangentSpace I
             ((expMap (I := I) g p (show TangentSpace I p from (v • x)) : M)) from
@@ -445,13 +443,13 @@ theorem radial_jacobi_of_lt (g : SmoothRiemannianMetric I M) (p : M)
             (expMap (I := I) g p (show TangentSpace I p from (v • (x + s • w))) : M)) 0 (1 : ℝ))
         t₀ := by
   classical
-  have : T2Space M := gauss_t2Space_base (I := I)
+  have : T2Space M := GaussLemma.gauss_t2Space_base (I := I)
   obtain ⟨ψ, hψS, hψid, hψbd⟩ := exists_smooth_clamp (-1) 2 (by norm_num) (by norm_num)
   obtain ⟨φ, hφS, hφid, hφbd⟩ := exists_smooth_clamp (-1) 1 (by norm_num) (by norm_num)
   have hψbd5 : ∀ u : ℝ, |ψ u| ≤ 5 := fun u => (hψbd u).trans (by norm_num)
   have hφbd4 : ∀ u : ℝ, |φ u| ≤ 4 := fun u => (hφbd u).trans (by norm_num)
-  set δ : ℝ := expMapC2Radius (I := I) g p with hδdef
-  have hδpos : 0 < δ := by simpa [δ] using expMapC2Radius_pos (I := I) g p
+  set δ : ℝ := GaussLemma.expMapC2Radius (I := I) g p with hδdef
+  have hδpos : 0 < δ := by simpa [δ] using GaussLemma.expMapC2Radius_pos (I := I) g p
   change ‖x‖ < δ / 26 at hx
   change ‖w‖ < δ / 26 at hw
   intro t₀ ht₀
@@ -476,14 +474,14 @@ theorem radial_jacobi_of_lt (g : SmoothRiemannianMetric I M) (p : M)
           have := hslice_norm s
           nlinarith
       _ = δ := by ring
-  have hslice_radius : ∀ s : ℝ, ‖x + φ s • w‖ < expMapC2Radius (I := I) g p := by
+  have hslice_radius : ∀ s : ℝ, ‖x + φ s • w‖ < GaussLemma.expMapC2Radius (I := I) g p := by
     intro s
     calc ‖x + φ s • w‖ < δ / 5 := hslice_norm s
       _ ≤ δ := by linarith [hδpos]
       _ = _ := hδdef
   set F : ℝ → ℝ → M := fun s t =>
     (expMap (I := I) g p (show TangentSpace I p from (ψ t • (x + φ s • w))) : M) with hFdef
-  have hFsmooth : IsSmoothVariation (I := I) F := by
+  have hFsmooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F := by
     have hψMD : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ ψ := by
       rw [contMDiff_iff_contDiff]; exact hψS
     have hφMD : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ φ := by
@@ -496,7 +494,7 @@ theorem radial_jacobi_of_lt (g : SmoothRiemannianMetric I M) (p : M)
     have hexp : ContMDiffAt 𝓘(ℝ, E) I (8 : ℕ)
         (fun b : E => (expMap (I := I) g p (show TangentSpace I p from b) : M))
         ((fun q : ℝ × ℝ => ψ q.2 • (x + φ q.1 • w)) q) := by
-      exact (expMap_contMDiffAt_infty_of_norm_lt_radius (I := I) g p
+      exact (GaussLemma.expMap_contMDiffAt_infty_of_norm_lt_radius (I := I) g p
         (hlaunch_norm q.1 q.2)).of_le ENat.LEInfty.out
     have hl8 : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) (8 : ℕ)
         (fun q : ℝ × ℝ => ψ q.2 • (x + φ q.1 • w)) q :=
@@ -525,7 +523,7 @@ theorem radial_jacobi_of_lt (g : SmoothRiemannianMetric I M) (p : M)
         (fun u : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u' : ℝ => F u u') v (1 : ℝ)) 0
       = covDerivAlong (I := I) g (fun v' : ℝ => F 0 v')
         (fun v' : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u v') 0 (1 : ℝ)) v :=
-    fun v => commute_ds_dt_intrinsic (I := I) g F hFsmooth v
+    fun v => Comparison.Variation.FirstVariation.commute_ds_dt_intrinsic (I := I) g F hFsmooth v
   have hfields : (fun v : ℝ => covDerivAlong (I := I) g (fun u : ℝ => F u v)
       (fun u : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u' : ℝ => F u u') v (1 : ℝ)) 0)
       = (fun v : ℝ => covDerivAlong (I := I) g (fun v' : ℝ => F 0 v')
@@ -536,8 +534,8 @@ theorem radial_jacobi_of_lt (g : SmoothRiemannianMetric I M) (p : M)
         (fun v : ℝ => covDerivAlong (I := I) g (fun u : ℝ => F u v)
           (fun u : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u' : ℝ => F u u') v (1 : ℝ)) 0) t₀) t₀ := by
     rw [hfields]
-    exact variationField_covDeriv_chartRep_differentiableAt (I := I) g F hFsmooth t₀
-  have hcomm := commute_ds_dt_curvature (I := I) g F hFsmooth t₀ houterL houterR
+    exact Comparison.Variation.FirstVariation.variationField_covDeriv_chartRep_differentiableAt (I := I) g F hFsmooth t₀
+  have hcomm := Comparison.Variation.Covariant.commute_ds_dt_curvature (I := I) g F hFsmooth t₀ houterL houterR
   have hT1 : covDerivAlong (I := I) g (fun s : ℝ => F s t₀)
       (fun s : ℝ => covDerivAlong (I := I) g (fun v : ℝ => F s v)
         (fun v : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F s u) v (1 : ℝ)) t₀) 0 = 0 := by
@@ -546,7 +544,7 @@ theorem radial_jacobi_of_lt (g : SmoothRiemannianMetric I M) (p : M)
         = (fun s : ℝ => (0 : TangentSpace I ((fun s' : ℝ => F s' t₀) s))) :=
       funext houterL_field
     rw [hfun]
-    exact covDerivAlong_zero (I := I) g (fun s' : ℝ => F s' t₀) 0
+    exact Derivative.covDerivAlong_zero (I := I) g (fun s' : ℝ => F s' t₀) 0
   rw [hT1, hfields, zero_sub, neg_eq_iff_eq_neg] at hcomm
   set γ : ℝ → M :=
     fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (v • x)) : M) with hγdef
@@ -594,13 +592,13 @@ theorem radial_jacobi_of_lt (g : SmoothRiemannianMetric I M) (p : M)
         (fun v' : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u v') 0 (1 : ℝ)) v : E))
       = ((covDerivAlong (I := I) g γ J v : E)) := by
     filter_upwards [hwin_nhds t₀ ht₀win'] with v hv
-    exact covDerivAlong_congr_curve (I := I) g _ _ (hcentral_ev v hv) (hJ_ev v hv)
+    exact Derivative.covDerivAlong_congr_curve (I := I) g _ _ (hcentral_ev v hv) (hJ_ev v hv)
   have houter_eq : ((covDerivAlong (I := I) g (fun v' : ℝ => F 0 v')
       (fun v : ℝ => covDerivAlong (I := I) g (fun v' : ℝ => F 0 v')
         (fun v' : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u v') 0 (1 : ℝ)) v) t₀ : E))
       = ((covDerivAlong (I := I) g γ
         (fun v : ℝ => covDerivAlong (I := I) g γ J v) t₀ : E)) :=
-    covDerivAlong_congr_curve (I := I) g _ _ (hcentral_ev t₀ ht₀win') hDJ_ev
+    Derivative.covDerivAlong_congr_curve (I := I) g _ _ (hcentral_ev t₀ ht₀win') hDJ_ev
   have hfoot0 : F 0 t₀ = γ t₀ := hcentral_eq t₀ ht₀win'
   have hS_eq : (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u t₀) 0 (1 : ℝ) : E) = (J t₀ : E) :=
     hJ_eq t₀ ht₀win'
@@ -637,7 +635,7 @@ theorem radial_jacobi_of_lt (g : SmoothRiemannianMetric I M) (p : M)
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 theorem exists_radial_jacobi_radius (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ r : ℝ, 0 < r ∧ ∀ x w : E, ‖x‖ < r → ‖w‖ < r → ∀ t₀ ∈ Set.Ioo (0 : ℝ) 1,
-      IsJacobiAt (I := I) g
+      Comparison.Variation.Jacobi.IsJacobiAt (I := I) g
         (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (v • x)) : M))
         (fun v : ℝ => show TangentSpace I
             ((expMap (I := I) g p (show TangentSpace I p from (v • x)) : M)) from
@@ -648,7 +646,7 @@ theorem exists_radial_jacobi_radius (g : SmoothRiemannianMetric I M) (p : M) :
   intro x w hx hw
   exact radial_jacobi_of_lt (I := I) g p hx hw
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential in
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic in
 omit [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 theorem jacobi_diff_of_lt (g : SmoothRiemannianMetric I M) (p : M)
     {x w : E} (hx : ‖x‖ < jacobiVarRadius (I := I) g p)
@@ -678,13 +676,13 @@ theorem jacobi_diff_of_lt (g : SmoothRiemannianMetric I M) (p : M)
                         (show TangentSpace I p from (u • (x + s • w))) : M)) 0 (1 : ℝ)) v) t)
                           t) := by
   classical
-  have : T2Space M := gauss_t2Space_base (I := I)
+  have : T2Space M := GaussLemma.gauss_t2Space_base (I := I)
   obtain ⟨ψ, hψS, hψid, hψbd⟩ := exists_smooth_clamp (-1) 2 (by norm_num) (by norm_num)
   obtain ⟨φ, hφS, hφid, hφbd⟩ := exists_smooth_clamp (-1) 1 (by norm_num) (by norm_num)
   have hψbd5 : ∀ u : ℝ, |ψ u| ≤ 5 := fun u => (hψbd u).trans (by norm_num)
   have hφbd4 : ∀ u : ℝ, |φ u| ≤ 4 := fun u => (hφbd u).trans (by norm_num)
-  set δ : ℝ := expMapC2Radius (I := I) g p
-  have hδpos : 0 < δ := by simpa [δ] using expMapC2Radius_pos (I := I) g p
+  set δ : ℝ := GaussLemma.expMapC2Radius (I := I) g p
+  have hδpos : 0 < δ := by simpa [δ] using GaussLemma.expMapC2Radius_pos (I := I) g p
   change ‖x‖ < δ / 26 at hx
   change ‖w‖ < δ / 26 at hw
   intro b hb
@@ -710,7 +708,7 @@ theorem jacobi_diff_of_lt (g : SmoothRiemannianMetric I M) (p : M)
       _ = δ := by ring
   set F : ℝ → ℝ → M := fun s t =>
     (expMap (I := I) g p (show TangentSpace I p from (ψ t • (x + φ s • w))) : M) with hFdef
-  have hFsmooth : IsSmoothVariation (I := I) F := by
+  have hFsmooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F := by
     have hψMD : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ ψ := by
       rw [contMDiff_iff_contDiff]; exact hψS
     have hφMD : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ φ := by
@@ -723,7 +721,7 @@ theorem jacobi_diff_of_lt (g : SmoothRiemannianMetric I M) (p : M)
     have hexp : ContMDiffAt 𝓘(ℝ, E) I (8 : ℕ)
         (fun a : E => (expMap (I := I) g p (show TangentSpace I p from a) : M))
         ((fun q : ℝ × ℝ => ψ q.2 • (x + φ q.1 • w)) q) := by
-      exact (expMap_contMDiffAt_infty_of_norm_lt_radius (I := I) g p
+      exact (GaussLemma.expMap_contMDiffAt_infty_of_norm_lt_radius (I := I) g p
         (hlaunch_norm q.1 q.2)).of_le ENat.LEInfty.out
     have hl8 : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) (8 : ℕ)
         (fun q : ℝ × ℝ => ψ q.2 • (x + φ q.1 • w)) q :=
@@ -783,27 +781,27 @@ theorem jacobi_diff_of_lt (g : SmoothRiemannianMetric I M) (p : M)
     intro v hv
     filter_upwards [hwin_nhds v hv] with u hu
     rw [hDcdef, hDdef]
-    exact covDerivAlong_congr_curve (I := I) g _ _ (hcentral_ev u hu) (hJ_ev u hu)
+    exact Derivative.covDerivAlong_congr_curve (I := I) g _ _ (hcentral_ev u hu) (hJ_ev u hu)
   refine ⟨?_, ?_⟩
   · intro t ht
     have htwin : t ∈ Set.Ioo (-1 : ℝ) 2 := ⟨by linarith [ht.1], by linarith [ht.2, hb]⟩
     have hclamped : DifferentiableAt ℝ
         (chartRepAt (I := I) (fun v : ℝ => F 0 v) Vc t) t := by
       rw [hVcdef]
-      exact variationField_chartRep_differentiableAt (I := I) F hFsmooth t
+      exact Comparison.Variation.FirstVariation.variationField_chartRep_differentiableAt (I := I) F hFsmooth t
     have hrep : chartRepAt (I := I) (fun v : ℝ => F 0 v) Vc t
         =ᶠ[𝓝 t] chartRepAt (I := I) γ J t :=
-      chartRep_congr_curve (I := I) Vc J (hcentral_ev t htwin) (hJ_ev t htwin)
+      Derivative.chartRep_congr_curve (I := I) Vc J (hcentral_ev t htwin) (hJ_ev t htwin)
     exact hrep.differentiableAt_iff.mp hclamped
   · intro t ht
     have htwin : t ∈ Set.Ioo (-1 : ℝ) 2 := ⟨by linarith [ht.1], by linarith [ht.2, hb]⟩
     have hclamped : DifferentiableAt ℝ
         (chartRepAt (I := I) (fun v : ℝ => F 0 v) Dc t) t := by
       rw [hDcdef, hVcdef]
-      exact variationField_covDeriv_chartRep_differentiableAt (I := I) g F hFsmooth t
+      exact Comparison.Variation.FirstVariation.variationField_covDeriv_chartRep_differentiableAt (I := I) g F hFsmooth t
     have hrep : chartRepAt (I := I) (fun v : ℝ => F 0 v) Dc t
         =ᶠ[𝓝 t] chartRepAt (I := I) γ D t :=
-      chartRep_congr_curve (I := I) Dc D (hcentral_ev t htwin) (hD_ev t htwin)
+      Derivative.chartRep_congr_curve (I := I) Dc D (hcentral_ev t htwin) (hD_ev t htwin)
     change DifferentiableAt ℝ (chartRepAt (I := I) γ D t) t
     exact hrep.differentiableAt_iff.mp hclamped
 
@@ -855,18 +853,18 @@ theorem radial_jacobi_zero (g : SmoothRiemannianMetric I M) (p : M) (x w : E) :
 
 omit [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 theorem radial_jacobi_one (g : SmoothRiemannianMetric I M) (p : M) (x w : E)
-    (hx : ‖x‖ < expMapC2Radius (I := I) g p) :
+    (hx : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p) :
     mfderiv (𝓘(ℝ, ℝ)) I (fun s : ℝ =>
       (expMap (I := I) g p (show TangentSpace I p from ((1 : ℝ) • (x + s • w))) : M))
       0 (1 : ℝ)
     = mfderiv (𝓘(ℝ, E)) I
         (fun b : E => (expMap (I := I) g p (show TangentSpace I p from b) : M)) x w := by
-  have h := VolumeComparison.radialJacobiField_one (I := I) g p x w
-    (mem_expDomain_of_norm_lt_radius (I := I) g p hx)
-  rw [VolumeComparison.radialJacobiField_eq] at h
+  have h := Variation.radialJacobiField_one (I := I) g p x w
+    (GaussLemma.mem_expDomain_of_norm_lt_radius (I := I) g p hx)
+  rw [Variation.radialJacobiField_eq] at h
   exact h
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential in
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic in
 omit [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 theorem radial_deriv_of_lt (g : SmoothRiemannianMetric I M) (p : M)
     {x w : E} (hx : ‖x‖ < jacobiVarRadius (I := I) g p)
@@ -879,13 +877,13 @@ theorem radial_deriv_of_lt (g : SmoothRiemannianMetric I M) (p : M)
             (expMap (I := I) g p (show TangentSpace I p from (v • (x + s • w))) : M)) 0 (1 : ℝ))
         0 : E) = w := by
   classical
-  have : T2Space M := gauss_t2Space_base (I := I)
+  have : T2Space M := GaussLemma.gauss_t2Space_base (I := I)
   obtain ⟨ψ, hψS, hψid, hψbd⟩ := exists_smooth_clamp (-1) 2 (by norm_num) (by norm_num)
   obtain ⟨φ, hφS, hφid, hφbd⟩ := exists_smooth_clamp (-1) 1 (by norm_num) (by norm_num)
   have hψbd5 : ∀ u : ℝ, |ψ u| ≤ 5 := fun u => (hψbd u).trans (by norm_num)
   have hφbd4 : ∀ u : ℝ, |φ u| ≤ 4 := fun u => (hφbd u).trans (by norm_num)
-  set δ : ℝ := expMapC2Radius (I := I) g p
-  have hδpos : 0 < δ := by simpa [δ] using expMapC2Radius_pos (I := I) g p
+  set δ : ℝ := GaussLemma.expMapC2Radius (I := I) g p
+  have hδpos : 0 < δ := by simpa [δ] using GaussLemma.expMapC2Radius_pos (I := I) g p
   change ‖x‖ < δ / 26 at hx
   change ‖w‖ < δ / 26 at hw
   have hslice_norm : ∀ s : ℝ, ‖x + φ s • w‖ < δ / 5 := by
@@ -910,7 +908,7 @@ theorem radial_deriv_of_lt (g : SmoothRiemannianMetric I M) (p : M)
       _ = δ := by ring
   set F : ℝ → ℝ → M := fun s t =>
     (expMap (I := I) g p (show TangentSpace I p from (ψ t • (x + φ s • w))) : M) with hFdef
-  have hFsmooth : IsSmoothVariation (I := I) F := by
+  have hFsmooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F := by
     have hψMD : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ ψ := by
       rw [contMDiff_iff_contDiff]; exact hψS
     have hφMD : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ φ := by
@@ -923,7 +921,7 @@ theorem radial_deriv_of_lt (g : SmoothRiemannianMetric I M) (p : M)
     have hexp : ContMDiffAt 𝓘(ℝ, E) I (8 : ℕ)
         (fun b : E => (expMap (I := I) g p (show TangentSpace I p from b) : M))
         ((fun q : ℝ × ℝ => ψ q.2 • (x + φ q.1 • w)) q) := by
-      exact (expMap_contMDiffAt_infty_of_norm_lt_radius (I := I) g p
+      exact (GaussLemma.expMap_contMDiffAt_infty_of_norm_lt_radius (I := I) g p
         (hlaunch_norm q.1 q.2)).of_le ENat.LEInfty.out
     have hl8 : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) (8 : ℕ)
         (fun q : ℝ × ℝ => ψ q.2 • (x + φ q.1 • w)) q :=
@@ -986,7 +984,7 @@ theorem radial_deriv_of_lt (g : SmoothRiemannianMetric I M) (p : M)
             (expMap (I := I) g p (show TangentSpace I p from (u • (x + φ s • w))) : M)) 0 :=
       hgerm.mfderiv_eq
     rw [hmf]
-    exact radialCurve_launch_velocity (I := I) g p (x + φ s • w)
+    exact GaussLemma.radialCurve_launch_velocity (I := I) g p (x + φ s • w)
   have hlaunch_ev : ∀ᶠ s in 𝓝 (0 : ℝ),
       ((mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F s u) 0 (1 : ℝ) : E))
         = ((show TangentSpace I p from (x + φ s • w) : E)) :=
@@ -999,15 +997,15 @@ theorem radial_deriv_of_lt (g : SmoothRiemannianMetric I M) (p : M)
     have h2 : HasDerivAt (fun s : ℝ => x + φ s • w) ((1 : ℝ) • w) 0 :=
       (hφderiv.smul_const w).const_add x
     simpa using h2
-  have hcomm := commute_ds_dt_intrinsic (I := I) g F hFsmooth 0
-  have hRHS := covDerivAlong_congr_curve (I := I) g
+  have hcomm := Comparison.Variation.FirstVariation.commute_ds_dt_intrinsic (I := I) g F hFsmooth 0
+  have hRHS := Derivative.covDerivAlong_congr_curve (I := I) g
     (fun v : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u v) 0 (1 : ℝ)) J hcentral_ev hJ_ev
-  have hLHS := covDerivAlong_congr_curve (I := I) g
+  have hLHS := Derivative.covDerivAlong_congr_curve (I := I) g
     (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F s u) 0 (1 : ℝ))
     (fun s : ℝ => (show TangentSpace I p from (x + φ s • w))) hF0_ev hlaunch_ev
   have hdiff : DifferentiableAt ℝ
       (fun s : ℝ => ((show TangentSpace I p from (x + φ s • w)) : E)) 0 := hHDA.differentiableAt
-  have hconst := covDerivAlong_const (I := I) g p
+  have hconst := Derivative.covDerivAlong_const (I := I) g p
     (fun s : ℝ => (show TangentSpace I p from (x + φ s • w))) 0 hdiff
   have hderiv : deriv (fun s : ℝ => ((show TangentSpace I p from (x + φ s • w)) : E)) 0 = w :=
     hHDA.deriv
@@ -1039,7 +1037,7 @@ theorem jacobi_zero_of_lt
     (p : M) {x w : E}
     (hx : ‖x‖ < jacobiVarRadius (I := I) g p)
     (hw : ‖w‖ < jacobiVarRadius (I := I) g p) :
-      IsJacobiAt (I := I) g
+      Comparison.Variation.Jacobi.IsJacobiAt (I := I) g
         (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (v • x)) : M))
         (fun v : ℝ => show TangentSpace I
             ((expMap (I := I) g p (show TangentSpace I p from (v • x)) : M)) from
@@ -1048,13 +1046,13 @@ theorem jacobi_zero_of_lt
               (1 : ℝ))
         0 := by
   classical
-  have : T2Space M := gauss_t2Space_base (I := I)
+  have : T2Space M := GaussLemma.gauss_t2Space_base (I := I)
   obtain ⟨ψ, hψS, hψid, hψbd⟩ := exists_smooth_clamp (-1) 2 (by norm_num) (by norm_num)
   obtain ⟨φ, hφS, hφid, hφbd⟩ := exists_smooth_clamp (-1) 1 (by norm_num) (by norm_num)
   have hψbd5 : ∀ u : ℝ, |ψ u| ≤ 5 := fun u => (hψbd u).trans (by norm_num)
   have hφbd4 : ∀ u : ℝ, |φ u| ≤ 4 := fun u => (hφbd u).trans (by norm_num)
-  set δ : ℝ := expMapC2Radius (I := I) g p
-  have hδpos : 0 < δ := by simpa [δ] using expMapC2Radius_pos (I := I) g p
+  set δ : ℝ := GaussLemma.expMapC2Radius (I := I) g p
+  have hδpos : 0 < δ := by simpa [δ] using GaussLemma.expMapC2Radius_pos (I := I) g p
   change ‖x‖ < δ / 26 at hx
   change ‖w‖ < δ / 26 at hw
   have hslice_norm : ∀ s : ℝ, ‖x + φ s • w‖ < δ / 5 := by
@@ -1079,7 +1077,7 @@ theorem jacobi_zero_of_lt
       _ = δ := by ring
   set F : ℝ → ℝ → M := fun s t =>
     (expMap (I := I) g p (show TangentSpace I p from (ψ t • (x + φ s • w))) : M) with hFdef
-  have hFsmooth : IsSmoothVariation (I := I) F := by
+  have hFsmooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F := by
     have hψMD : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ ψ := by
       rw [contMDiff_iff_contDiff]; exact hψS
     have hφMD : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ φ := by
@@ -1092,7 +1090,7 @@ theorem jacobi_zero_of_lt
     have hexp : ContMDiffAt 𝓘(ℝ, E) I (8 : ℕ)
         (fun b : E => (expMap (I := I) g p (show TangentSpace I p from b) : M))
         ((fun q : ℝ × ℝ => ψ q.2 • (x + φ q.1 • w)) q) := by
-      exact (expMap_contMDiffAt_infty_of_norm_lt_radius (I := I) g p
+      exact (GaussLemma.expMap_contMDiffAt_infty_of_norm_lt_radius (I := I) g p
         (hlaunch_norm q.1 q.2)).of_le ENat.LEInfty.out
     have hl8 : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) (8 : ℕ)
         (fun q : ℝ × ℝ => ψ q.2 • (x + φ q.1 • w)) q :=
@@ -1121,7 +1119,7 @@ theorem jacobi_zero_of_lt
         (fun u : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u' : ℝ => F u u') v (1 : ℝ)) 0
       = covDerivAlong (I := I) g (fun v' : ℝ => F 0 v')
         (fun v' : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u v') 0 (1 : ℝ)) v :=
-    fun v => commute_ds_dt_intrinsic (I := I) g F hFsmooth v
+    fun v => Comparison.Variation.FirstVariation.commute_ds_dt_intrinsic (I := I) g F hFsmooth v
   have hfields : (fun v : ℝ => covDerivAlong (I := I) g (fun u : ℝ => F u v)
       (fun u : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u' : ℝ => F u u') v (1 : ℝ)) 0)
       = (fun v : ℝ => covDerivAlong (I := I) g (fun v' : ℝ => F 0 v')
@@ -1132,8 +1130,8 @@ theorem jacobi_zero_of_lt
         (fun v : ℝ => covDerivAlong (I := I) g (fun u : ℝ => F u v)
           (fun u : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u' : ℝ => F u u') v (1 : ℝ)) 0) 0) 0 := by
     rw [hfields]
-    exact variationField_covDeriv_chartRep_differentiableAt (I := I) g F hFsmooth 0
-  have hcomm := commute_ds_dt_curvature (I := I) g F hFsmooth 0 houterL houterR
+    exact Comparison.Variation.FirstVariation.variationField_covDeriv_chartRep_differentiableAt (I := I) g F hFsmooth 0
+  have hcomm := Comparison.Variation.Covariant.commute_ds_dt_curvature (I := I) g F hFsmooth 0 houterL houterR
   have hT1 : covDerivAlong (I := I) g (fun s : ℝ => F s 0)
       (fun s : ℝ => covDerivAlong (I := I) g (fun v : ℝ => F s v)
         (fun v : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F s u) v (1 : ℝ)) 0) 0 = 0 := by
@@ -1142,7 +1140,7 @@ theorem jacobi_zero_of_lt
         = (fun s : ℝ => (0 : TangentSpace I ((fun s' : ℝ => F s' 0) s))) :=
       funext houterL_field
     rw [hfun]
-    exact covDerivAlong_zero (I := I) g (fun s' : ℝ => F s' 0) 0
+    exact Derivative.covDerivAlong_zero (I := I) g (fun s' : ℝ => F s' 0) 0
   rw [hT1, hfields, zero_sub, neg_eq_iff_eq_neg] at hcomm
   set γ : ℝ → M :=
     fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (v • x)) : M) with hγdef
@@ -1190,13 +1188,13 @@ theorem jacobi_zero_of_lt
         (fun v' : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u v') 0 (1 : ℝ)) v : E))
       = ((covDerivAlong (I := I) g γ J v : E)) := by
     filter_upwards [hwin_nhds 0 h0win] with v hv
-    exact covDerivAlong_congr_curve (I := I) g _ _ (hcentral_ev v hv) (hJ_ev v hv)
+    exact Derivative.covDerivAlong_congr_curve (I := I) g _ _ (hcentral_ev v hv) (hJ_ev v hv)
   have houter_eq : ((covDerivAlong (I := I) g (fun v' : ℝ => F 0 v')
       (fun v : ℝ => covDerivAlong (I := I) g (fun v' : ℝ => F 0 v')
         (fun v' : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u v') 0 (1 : ℝ)) v) 0 : E))
       = ((covDerivAlong (I := I) g γ
         (fun v : ℝ => covDerivAlong (I := I) g γ J v) 0 : E)) :=
-    covDerivAlong_congr_curve (I := I) g _ _ (hcentral_ev 0 h0win) hDJ_ev
+    Derivative.covDerivAlong_congr_curve (I := I) g _ _ (hcentral_ev 0 h0win) hDJ_ev
   have hfoot0 : F 0 0 = γ 0 := hcentral_eq 0 h0win
   have hS_eq : (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u 0) 0 (1 : ℝ) : E) = (J 0 : E) :=
     hJ_eq 0 h0win
@@ -1235,7 +1233,7 @@ theorem exists_jacobi_zero
     (g : SmoothRiemannianMetric I M)
     (p : M) :
     ∃ r : ℝ, 0 < r ∧ ∀ x w : E, ‖x‖ < r → ‖w‖ < r →
-      IsJacobiAt (I := I) g
+      Comparison.Variation.Jacobi.IsJacobiAt (I := I) g
         (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (v • x)) : M))
         (fun v : ℝ => show TangentSpace I
             ((expMap (I := I) g p (show TangentSpace I p from (v • x)) : M)) from
@@ -1248,8 +1246,8 @@ theorem exists_jacobi_zero
   intro x w hx hw
   exact jacobi_zero_of_lt (I := I) g p hx hw
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Exponential.Variation
 
 end

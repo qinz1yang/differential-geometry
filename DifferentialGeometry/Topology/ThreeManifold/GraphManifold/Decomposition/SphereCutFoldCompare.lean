@@ -15,8 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -26,7 +25,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 namespace SphereCutCapped
 
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier] {S : SphereSeam W}
-  {E : BoundaryTori W 0} (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h2 : DQ.count = 2)
+  {E : Geometrization.GraphPresentation.BoundaryTori W 0} (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h2 : DQ.count = 2)
   (hQ : ∀ i, (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model.boundary
     (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier = ∅)
 
@@ -136,7 +135,7 @@ theorem fin_cases_of_count_two {k : Fin DQ.count} :
 end SphereCutCapped
 
 theorem compare_closedSeparating (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
-    {S : SphereSeam W} {E : BoundaryTori W 0}
+    {S : SphereSeam W} {E : Geometrization.GraphPresentation.BoundaryTori W 0}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components) (h2 : DQ.count = 2)
     (hQ : ∀ i, (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model.boundary
       (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier = ∅) :

@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem GeometricCutoffRecord.nominalRadius_lt_mul_of_accuracy_bound
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
     (hranti : AntitoneOn p.neckRadius (Ici 0))
     (haccuracy : ∀ u : ℝ, 0 ≤ u →

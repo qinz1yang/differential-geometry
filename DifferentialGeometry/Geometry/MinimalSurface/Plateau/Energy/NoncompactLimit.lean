@@ -23,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] {M : Type u} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_normalized_minimizing_component_ae_limit_chart_energy_density
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -36,7 +36,7 @@ theorem exists_normalized_minimizing_component_ae_limit_chart_energy_density
       Tendsto (fun n => riemannianDiskEnergy g (u n)) atTop (𝓝 b) ∧
       ∃ (τ : ℕ → C(loopCircle, loopCircle))
         (htrace : ∀ n, diskTrace (u n) = γ.comp (τ n)),
-        (∀ n, IsWeaklyMonotoneOnce (τ n)) ∧
+        (∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ n)) ∧
         (∀ n, τ n 0 = 0) ∧
         (∀ n, τ n ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle)) ∧
         (∀ n, τ n ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle)) ∧
@@ -66,7 +66,7 @@ theorem exists_normalized_minimizing_component_ae_limit_chart_energy_density
               let e := Complex.orthonormalBasisOneI.repr.symm
               ∃ hw : ∀ i, ∀ k : Fin m,
                   DeGiorgi.MemW1pWitness 2 (fun x => P i (v (e x)) k) (ball 0 1),
-                let D := chartPartitionEnergyDensity gC L Φ (fun i => χ i)
+                let D := Analysis.Sobolev.Manifold.ChartEnergy.chartPartitionEnergyDensity gC L Φ (fun i => χ i)
                   ρ.toPartitionOfUnity (fun x => v (e x)) hw
                 (∀ x, 0 ≤ D x) ∧ Integrable D (volume.restrict (ball 0 1)) ∧
                   (∫ x in ball 0 1, D x) ≤ b := by
@@ -102,8 +102,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] {M : Type u} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_normalized_minimizing_component_ae_limit_energy_bound
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -115,7 +115,7 @@ theorem exists_normalized_minimizing_component_ae_limit_energy_bound
       Tendsto (fun n => riemannianDiskEnergy g (u n)) atTop (𝓝 b) ∧
       ∃ (τ : ℕ → C(loopCircle, loopCircle))
         (htrace : ∀ n, diskTrace (u n) = γ.comp (τ n)),
-        (∀ n, IsWeaklyMonotoneOnce (τ n)) ∧
+        (∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ n)) ∧
         (∀ n, τ n 0 = 0) ∧
         (∀ n, τ n ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle)) ∧
         (∀ n, τ n ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle)) ∧

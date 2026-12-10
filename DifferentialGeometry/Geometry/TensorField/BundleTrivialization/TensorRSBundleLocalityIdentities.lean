@@ -12,10 +12,9 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Tensor
+namespace DifferentialGeometry.Geometry.TensorField.BundleTrivialization
 
-open DifferentialGeometry.Tensor0SBundle
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -161,7 +160,7 @@ theorem tensorRS_trivAt_continuousLinearMapAt_apply_eq_self_on_locality
   rw [h_inner]
   exact h_s_id
 
-end Tensor
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.BundleTrivialization
 
 end

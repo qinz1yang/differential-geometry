@@ -11,29 +11,23 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricS
 public section
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le)
-open LieCorrectionZeroFiberOperators
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le)
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -49,34 +43,34 @@ private theorem lieSecondOrder_jet_le
           deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gU) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g) := by
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g) := by
   let fr : ℝ := Module.finrank ℝ E
   have hper : ∀ q : ℕ,
-      ‖iteratedCovGrad (I := I) g 3 4 q
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 q
           (deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gT -
             deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gU)‖ ^ 2 ≤
         fr ^ 2 *
-          ‖iteratedCovGrad (I := I) g 1 2 q
-            (connectionDifferenceSection (I := I) gT g -
-              connectionDifferenceSection (I := I) gU g)‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 q
+            (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+              ConnectionDifference.connectionDifferenceSection (I := I) gU g)‖ ^ 2 := by
     intro q
     let F : M → ℝ := fun x => fr ^ 2 *
       riemannianFiberNormSq (I := I) (M := M) g 1 (2 + q) x
-        ((iteratedCovGrad (I := I) g 1 2 q
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g)).toSection x)
+        ((CovariantGradient.iteratedCovGrad (I := I) g 1 2 q
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g)).toSection x)
     have hF : MeasureTheory.Integrable F
         (riemannianVolumeMeasure (I := I) (M := M) g) := by
       dsimp only [F]
-      exact (integrable_riemannianFiberNormSq_toSection
+      exact (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection
         (I := I) (M := M) g 1 (2 + q)
-        (iteratedCovGrad (I := I) g 1 2 q
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g))).const_mul _
-    have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+        (CovariantGradient.iteratedCovGrad (I := I) g 1 2 q
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g))).const_mul _
+    have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
       (I := I) (M := M) g 3 (4 + q)
-      (iteratedCovGrad (I := I) g 3 4 q
+      (CovariantGradient.iteratedCovGrad (I := I) g 3 4 q
         (deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gT -
           deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gU))
       F hF (fun x => by
@@ -84,33 +78,33 @@ private theorem lieSecondOrder_jet_le
           deTurckLieCovariantDerivativeSecondOrderCoefficient_sub_l2 (I := I) (M := M) g gT gU q x)
     have hint : (∫ x,
         riemannianFiberNormSq (I := I) (M := M) g 1 (2 + q) x
-          ((iteratedCovGrad (I := I) g 1 2 q
-            (connectionDifferenceSection (I := I) gT g -
-              connectionDifferenceSection (I := I) gU g)).toSection x)
+          ((CovariantGradient.iteratedCovGrad (I := I) g 1 2 q
+            (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+              ConnectionDifference.connectionDifferenceSection (I := I) gU g)).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-          ‖iteratedCovGrad (I := I) g 1 2 q
-            (connectionDifferenceSection (I := I) gT g -
-              connectionDifferenceSection (I := I) gU g)‖ ^ 2 := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 q
+            (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+              ConnectionDifference.connectionDifferenceSection (I := I) gU g)‖ ^ 2 := by
       rw [SmoothCcTensor.norm_def,
-        tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+        Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
     dsimp only [F] at hsq
     rw [MeasureTheory.integral_const_mul, hint] at hsq
     exact hsq
   unfold covariantJetNormSq
   calc
     ∑ q ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 3 4 q
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 3 4 q
           (deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gT -
             deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gU)‖ ^ 2 ≤
       ∑ q ∈ Finset.range 3, fr ^ 2 *
-        ‖iteratedCovGrad (I := I) g 1 2 q
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g)‖ ^ 2 :=
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 q
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g)‖ ^ 2 :=
       Finset.sum_le_sum fun q _ => hper q
     _ = fr ^ 2 * ∑ q ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 1 2 q
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g)‖ ^ 2 := by
+        ‖CovariantGradient.iteratedCovGrad (I := I) g 1 2 q
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g)‖ ^ 2 := by
       rw [Finset.mul_sum]
 
 theorem exists_deTurckLieSecondOrder_pairing_h2_bound
@@ -135,10 +129,10 @@ theorem exists_deTurckLieSecondOrder_pairing_h2_bound
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ 1 / 3) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ 1 / 3) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -165,8 +159,8 @@ theorem exists_deTurckLieSecondOrder_pairing_h2_bound
   let X : ℝ := C0 R * D3 + C1 R * D2 + C1 R * A * D2
   have hC :
       covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g) ≤ X ^ 2 := by
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g) ≤ X ^ 2 := by
     simpa only [X] using
       hconn gT gU T U hT hU hTtie hUtie
         hδT_le hδT0 hδT hδU_le hδU0 hδU
@@ -176,8 +170,8 @@ theorem exists_deTurckLieSecondOrder_pairing_h2_bound
         (deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gT -
           deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gU) ≤
       fr ^ 2 * covariantJetNormSq (I := I) (M := M) g 2
-        (connectionDifferenceSection (I := I) gT g -
-          connectionDifferenceSection (I := I) gU g) := by
+        (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+          ConnectionDifference.connectionDifferenceSection (I := I) gU g) := by
             simpa only [fr] using
               lieSecondOrder_jet_le (I := I) (M := M) g gT gU
     _ ≤ fr ^ 2 * X ^ 2 :=
@@ -200,9 +194,9 @@ theorem deTurck_lie_term_two_coefficient_sobolev_two_bound
           gT.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
+        (_hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
@@ -257,15 +251,15 @@ theorem deTurck_lie_term_two_coefficient_sobolev_two_bound
         ccTensorBilin (I := I) g
           (0 : SmoothCcTensor g 0 2) x v u := by
     intro x u v
-    rw [ccTensorBilin_zero, ccTensorBilin_zero]
+    rw [Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero]
   have hZtie : ∀ (x : M) (u v : TangentSpace I x),
       g.inner x u v =
         g.inner x u v +
           ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2) x u v := by
     intro x u v
-    rw [ccTensorBilinSymm_apply, ccTensorBilin_zero,
-      ccTensorBilin_zero]
+    rw [ccTensorBilinSymm_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero,
+      Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_zero]
     ring
   have hdiff :
       covariantJetNormSq (I := I) (M := M) g 2
@@ -292,10 +286,10 @@ theorem deTurck_lie_term_two_coefficient_sobolev_two_bound
             (deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g g) ≤
           (Module.finrank ℝ E : ℝ) ^ 2 *
             covariantJetNormSq (I := I) (M := M) g 2
-              (connectionDifferenceSection (I := I) g g) :=
+              (ConnectionDifference.connectionDifferenceSection (I := I) g g) :=
           covariantJetNormSq_two_deTurckLieCovariantDerivativeSecondOrderCoefficient_le (I := I) (M := M) g g
         _ = 0 := by
-          rw [connectionDifferenceSection_self, jet_zero_lip, mul_zero]
+          rw [ConnectionDifference.connectionDifferenceSection_self, jet_zero_lip, mul_zero]
     · exact covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hX0 : 0 ≤ X := by
     exact add_nonneg
@@ -352,9 +346,9 @@ theorem exists_connectionDifferenceMetricLoweredTensor_covariantJetNormSq_two_bo
           gT.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
+        (_hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
@@ -383,11 +377,11 @@ theorem exists_connectionDifferenceMetricLoweredTensor_covariantJetNormSq_two_bo
   intro gT T hT hTtie δ hδ_le hδ0 hδT hδZ
     R A hR hA hT2 hT3
   let RF : SmoothCcTensor g 3 3 :=
-    slotInsertEndoCc (I := I) (M := M) g 2
+    Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 2
       (metricComparisonEndomorphismField (I := I) (M := M) gT g)
   let CD : SmoothCcTensor g 0 3 :=
-    domDomCongrSection (I := I) g (finRotate 3)
-      (metricLoweredConnectionDifferenceCoefficient (I := I) g gT)
+    Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g (finRotate 3)
+      (Tensor.CovGrad.ConnectionDifference.metricLoweredConnectionDifferenceCoefficient (I := I) g gT)
   have hRF0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 RF :=
     covariantJetNormSq_nonneg (I := I) (M := M) g RF
   have hCD0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 CD :=
@@ -400,7 +394,7 @@ theorem exists_connectionDifferenceMetricLoweredTensor_covariantJetNormSq_two_bo
       covariantJetNormSq (I := I) (M := M) g 2 CD ≤
         (Bs R * A) ^ 2 := by
     rw [covariantJetNormSq_domDomCongrSection]
-    simpa only [metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc] using
+    simpa only [TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc] using
       hwSelf gT T hT hTtie hδ_le hδ0 hδT hδZ
         R A hR hA hT2 hT3
   have hraw := happ RF CD
@@ -439,9 +433,9 @@ theorem exists_bilinearSlotInsertionCoefficient_deTurckLieConnectionDifferenceDe
           gT.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
+        (_hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
@@ -457,7 +451,7 @@ theorem exists_bilinearSlotInsertionCoefficient_deTurckLieConnectionDifferenceDe
   intro gT T hT hTtie δ hδ_le hδ0 hδT hδZ R A hR hA hT2 hT3
   have hbase : bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
       (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) =
-      connectionDifferenceSection (I := I) gT g :=
+      ConnectionDifference.connectionDifferenceSection (I := I) gT g :=
     (connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero
       (I := I) (M := M) g gT).symm
   have hw := hwSelf gT T hT hTtie hδ_le hδ0 hδT hδZ R A hR hA hT2 hT3

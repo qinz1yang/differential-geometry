@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -18,12 +17,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-local instance Measurability.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance ConnectionLaplacian.ChartRepresentationBounds.Components.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -54,7 +50,7 @@ lemma iteratedFDeriv_tensorChartComponentRaw_comp_symm_continuousOn
   have hraw_source : ContMDiffOn I 𝓘(ℝ) ∞
       (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)
       ((chartAt H α).source) :=
-    tensorChartComponentRaw_contMDiffOn_chart_source (I := I) (M := M)
+    DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_contMDiffOn_chart_source (I := I) (M := M)
       g r s T₀ α Idx Jdx
   have hraw_extsrc : ContMDiffOn I 𝓘(ℝ) ∞
       (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)

@@ -15,22 +15,18 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace GradInnerLaplacianRhs
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLpIdentity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -89,13 +85,13 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 noncomputable def smoothRicciPairingLp
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  smoothToLp (I := I) (M := M) g (smoothRicciPairingBundle g φ v)
+  LaplacianDomain.smoothToLp (I := I) (M := M) g (smoothRicciPairingBundle g φ v)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma smoothRicciPairingLp_def
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     smoothRicciPairingLp (I := I) (M := M) g φ v =
-      smoothToLp (I := I) (M := M) g
+      LaplacianDomain.smoothToLp (I := I) (M := M) g
         (smoothRicciPairingBundle g φ v) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -111,9 +107,9 @@ lemma smoothRicciPairingLp_coeFn
   exact MemLp.coeFn_toLp
     (smoothRicciPairingBundle (I := I) (M := M) g φ v).memLp_two
 
-end GradInnerLaplacianRhs
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs
 
 end

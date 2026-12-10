@@ -13,13 +13,13 @@ public import DifferentialGeometry.Analysis.Normed.SquaredTriangle
 noncomputable section
 
 open Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.BoundaryVisual
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open BoundaryTopology HyperbolicGeometry HyperbolicTransitive
-open HyperbolicConvexity GromovBoundary AsymptoticRays BoundaryHomeomorph Busemann
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic AsymptoticRays Busemann
 
 variable {n : ℕ}
 
@@ -339,4 +339,4 @@ theorem exists_triple_center (a b c : BoundaryH n)
     field_simp
     nlinarith [hD2]
 
-end DifferentialGeometry.BoundaryVisual
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

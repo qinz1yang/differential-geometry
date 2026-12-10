@@ -67,7 +67,7 @@ def pointwiseCylinderMap (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3
 theorem pointwiseCylinderMap_val (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) (q : bufferedCylinder d) :
     (pointwiseCylinderMap e z₀ hfit hBL q : PointwiseChart.S2 × ℝ) =
-      (sphereDiffeo (n := 2) e q.val.1, z₀ + q.val.2) :=
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e q.val.1, z₀ + q.val.2) :=
   roundCylinderRestrict_apply e z₀ (bufferedCylinder d) q
 
 theorem pointwiseCylinderMap_height_mem_Ioo (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ)
@@ -113,7 +113,7 @@ theorem pointwiseCylinderMap_mfderiv (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] Point
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) (q : bufferedCylinder d)
     (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
     mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (pointwiseCylinderMap e z₀ hfit hBL) q v =
-      (mfderiv (𝓡 2) (𝓡 2) (sphereDiffeo (n := 2) e) q.val.1 v.1, v.2) := by
+      (mfderiv (𝓡 2) (𝓡 2) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e) q.val.1 v.1, v.2) := by
   have hinc := (contMDiff_inclusion (I := DifferentialGeometry.Geometry.Neck.CylinderModel) (n := ∞)
     (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL)).mdifferentiable (by simp)
   have hax := (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)).contMDiff
@@ -153,7 +153,7 @@ theorem pointwiseChart_apply {L : ℝ} (Φ : openCylinder L → M) (e : Pointwis
     (z₀ : ℝ) {d B : ℝ} (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)
     (q : bufferedCylinder d) :
     pointwiseChart Φ e z₀ hfit hBL q = Φ
-      ⟨(sphereDiffeo (n := 2) e q.val.1, z₀ + q.val.2), by
+      ⟨(DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e q.val.1, z₀ + q.val.2), by
         rw [← pointwiseCylinderMap_val e z₀ hfit hBL q]
         exact (pointwiseCylinderMap e z₀ hfit hBL q).property⟩ := by
   apply congrArg Φ
@@ -187,13 +187,13 @@ theorem immersion_pointwiseChart {L : ℝ} (Φ : openCylinder L → M)
     (hvw.trans (pointwiseCylinderMap_mfderiv e z₀ hfit hBL q w))
   have hfst := congrArg (fun u : EuclideanSpace ℝ (Fin 2) × ℝ => u.1) hslots
   have hsnd := congrArg (fun u : EuclideanSpace ℝ (Fin 2) × ℝ => u.2) hslots
-  have hinj := ((sphereDiffeo (n := 2) e).toOpenPartialHomeomorph_mdifferentiable
+  have hinj := ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e).toOpenPartialHomeomorph_mdifferentiable
     (by simp)).mfderiv_injective (x := q.val.1) (mem_univ _)
   exact Prod.ext (hinj hfst) hsnd
 
 omit [TopologicalSpace M] in
 theorem pointwiseChart_center {L : ℝ} (Φ : openCylinder L → M)
-    (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (yₚ : PointwiseChart.S2) (he : sphereDiffeo (n := 2) e spherePoint = yₚ)
+    (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (yₚ : PointwiseChart.S2) (he : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e spherePoint = yₚ)
     (z₀ : ℝ) {d B : ℝ} (hd : 0 < d)
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
     pointwiseChart Φ e z₀ hfit hBL (cylinderCenter d hd) =

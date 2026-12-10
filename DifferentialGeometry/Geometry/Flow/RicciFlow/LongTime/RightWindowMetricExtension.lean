@@ -22,7 +22,7 @@ universe u
 
 section Main
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
 theorem window_data_right_of_no_event (cores : PersistentHyperbolicCores F K)
     (E : PersistentCuspExterior cores) (i₀ : Fin cores.count)
@@ -32,25 +32,25 @@ theorem window_data_right_of_no_event (cores : PersistentHyperbolicCores F K)
       ((E.truncation i₀).cuspMap port (loop x, halfZero)))
     {t₀ b₁ : ℝ} (ht₀ : E.start < t₀) (hab : t₀ < b₁)
     (hno : ∀ s ∈ F.observation.eventTimes, s ∉ Ioo t₀ b₁) :
-    ∃ (b : ℝ) (D : RealTimeInterval)
+    ∃ (b : ℝ) (D : Analysis.TimeInterval.RealTimeInterval)
       (G : ℝ → SmoothRiemannianMetric (𝓡 3) (postStage F.observation t₀).Carrier)
       (Φ : ℝ → (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
         (postStage F.observation t₀).Carrier),
-      t₀ < b ∧ b ≤ b₁ ∧ MetricFamilySmoothOn D G ∧ Ico t₀ b ⊆ D.carrier ∧
+      t₀ < b ∧ b ≤ b₁ ∧ DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G ∧ Ico t₀ b ⊆ D.carrier ∧
       Ioo t₀ b ⊆ D.regular ∧ G t₀ = postMetric F.observation t₀ ∧
       (∀ t ∈ Ioo t₀ b, ∀ (x : (postStage F.observation t₀).Carrier)
-        (A B : TangentSpace ThreeModel x),
+        (A B : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         HasDerivAt (fun r : ℝ => (G r).inner x A B)
-          (-2 * ricciTensor (I := ThreeModel) (G t) x A B) t) ∧
-      (∀ (x : (postStage F.observation t₀).Carrier) (A B : TangentSpace ThreeModel x),
+          (-2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (G t) x A B) t) ∧
+      (∀ (x : (postStage F.observation t₀).Carrier) (A B : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         HasDerivWithinAt (fun r : ℝ => (G r).inner x A B)
-          (-2 * ricciTensor (I := ThreeModel) (G t₀) x A B) (Ici t₀) t₀) ∧
+          (-2 * ricciTensor (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (G t₀) x A B) (Ici t₀) t₀) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
         (fun p : ℝ × (postStage F.observation t₀).Carrier => Φ p.1 p.2) (Ico t₀ b ×ˢ univ) ∧
       Φ t₀ = Diffeomorph.refl (𝓡 3) (postStage F.observation t₀).Carrier ∞ ∧
       ∀ t ∈ Ico t₀ b, ∀ ht : E.start ≤ t,
         ∃ ι : (postStage F.observation t₀).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (postStage F.observation t).Carrier,
-          G t = Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
+          G t = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (postMetric F.observation t) ι ∧
           (∀ θ, ι (Φ t (γ t₀ ht₀.le θ)) = γ t ht θ) ∧
           (fun p => ι (Φ t p)) '' E.region t₀ = E.region t := by
   classical
@@ -113,7 +113,7 @@ theorem window_data_right_of_no_event (cores : PersistentHyperbolicCores F K)
         Φd t t₀ (z i (t, x)) = z i (t₀, x) := fun i x hx => hmap i t htIcc t₀ ht₀Icc x hx
     refine ⟨stageDiffeo hp, ?_, ?_, ?_⟩
     · rw [hmeq t hnoI, postMetricAt_of_eq F.observation hp,
-        Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     · intro θ
       rw [hγ t₀ ht₀.le θ, hγ t hE θ]
       have hy₀ : (E.truncation i₀).cuspMap port (loop θ, halfZero) ∈
@@ -184,7 +184,7 @@ end Main
 
 section Consumer
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 end Consumer

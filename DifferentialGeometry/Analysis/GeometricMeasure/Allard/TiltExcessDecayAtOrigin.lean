@@ -20,7 +20,7 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Allard
 
 open Varifold
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 private theorem hilbertSchmidtInner_self_eq_sum_single {m k : ℕ}
     (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k)) :
@@ -2580,7 +2580,7 @@ private theorem decay_tilt_estimate_one
     (ω : ℝ)
     (hω : 0 < ω)
     (K1 : ℝ)
-    (hK1def : K1 = 16 * (CutoffProfile.derivBound * (8 / 3)) ^ 2)
+    (hK1def : K1 = 16 * (Calculus.Cutoff.Profile.derivBound * (8 / 3)) ^ 2)
     (hK1 : 0 ≤ K1)
     (cω : ℝ)
     (hcω : 0 < cω)
@@ -2909,7 +2909,7 @@ private theorem decay_tilt_estimate
     (hωdef : ω = euclideanUnitBallVolume n)
     (hω : 0 < ω)
     (K1 : ℝ)
-    (hK1def : K1 = 16 * (CutoffProfile.derivBound * (8 / 3)) ^ 2)
+    (hK1def : K1 = 16 * (Calculus.Cutoff.Profile.derivBound * (8 / 3)) ^ 2)
     (hK1 : 0 ≤ K1)
     (cω : ℝ)
     (hcω : 0 < cω)
@@ -3240,7 +3240,7 @@ private theorem decay_core
     (hωdef : ω = euclideanUnitBallVolume n)
     (hω : 0 < ω)
     (K1 : ℝ)
-    (hK1def : K1 = 16 * (CutoffProfile.derivBound * (8 / 3)) ^ 2)
+    (hK1def : K1 = 16 * (Calculus.Cutoff.Profile.derivBound * (8 / 3)) ^ 2)
     (hK1 : 0 ≤ K1)
     (cω : ℝ)
     (hcω : 0 < cω)
@@ -3788,7 +3788,7 @@ theorem tiltExcess_decay_at_origin {n ℓ : ℕ} (hn : 1 ≤ n) {p : ℝ} (hp : 
   have hC21' : 0 < C21' := lt_of_lt_of_le one_pos (le_max_right _ _)
   set ω : ℝ := euclideanUnitBallVolume n with hωdef
   have hω : 0 < ω := euclideanUnitBallVolume_pos n
-  set K1 : ℝ := 16 * (Analysis.CutoffProfile.derivBound * (8 / 3)) ^ 2 with hK1def
+  set K1 : ℝ := 16 * (Calculus.Cutoff.Profile.derivBound * (8 / 3)) ^ 2 with hK1def
   have hK1 : 0 ≤ K1 := by positivity
   set cω : ℝ := max 1 (2 * ω) with hcωdef
   have hcω : 0 < cω := lt_of_lt_of_le one_pos (le_max_left _ _)

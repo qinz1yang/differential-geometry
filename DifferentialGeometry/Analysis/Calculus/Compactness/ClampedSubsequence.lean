@@ -36,7 +36,7 @@ theorem exists_subsequence_clamped_Ico_of_eventually_continuousOn
     eventually_atTop.mp (hcontinuous (T j) (hT j).1.le (hT j).2)
   choose N hN using hthreshold
   obtain ⟨sigma, hsigma, hsigN⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_ge N
+    DifferentialGeometry.Analysis.Calculus.Compactness.exists_strictMono_ge N
   let beta (n : ℕ) : C(Ico (0 : ℝ) ell, X) :=
     ⟨fun s => f (sigma n) (min (s : ℝ) (T n)),
       (hN n (sigma n) (hsigN n)).comp_continuous

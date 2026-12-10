@@ -12,27 +12,26 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric.Collar
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_uniform_ambient_collar_shortcut :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Neck.Cylinder)
-      (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-      (F : PartialDiffeomorph Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Neck.Cylinder M ∞)
+      (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+      (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder M ∞)
       (U : Set Neck.Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
-      Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
+      Neck.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →
       univ ×ˢ Icc (-H₀) H₀ ⊆ U → ∀ (p q : Sphere 2) (gamma : ℝ → M),
-      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
+      ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
       gamma 0 = F (p, 0) → gamma 1 = F (q, 0) →
       (∃ s ∈ Icc (0 : ℝ) 1, gamma s ∉ F '' (univ ×ˢ Icc (-H₀) H₀)) →
       ∃ shortcut : ℝ → M,
         shortcut 0 = gamma 0 ∧ shortcut 1 = gamma 1 ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 shortcut (Icc (0 : ℝ) 1) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 shortcut (Icc (0 : ℝ) 1) ∧
         (∀ s ∈ Icc (0 : ℝ) 1, shortcut s ∈ F '' (univ ×ˢ ({0} : Set ℝ))) ∧
         metricPathELength (g 0) shortcut 0 1 + ENNReal.ofReal (1 / 2 : ℝ) <
           metricPathELength (g 0) gamma 0 1 := by
@@ -59,13 +58,13 @@ theorem exists_uniform_ambient_collar_shortcut :
 
 theorem exists_uniform_ambient_collar_trapping :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (C : Neck.CylinderReference) (h : ℝ → SmoothRiemannianMetric Neck.CylinderModel Neck.Cylinder)
-      (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-      (F : PartialDiffeomorph Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Neck.Cylinder M ∞)
+      (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
+      (F : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder M ∞)
       (U : Set Neck.Cylinder) (times : Set ℝ) (order : ℕ) (eps : ℝ),
-      Comparison.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
+      Neck.MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 →
       0 ≤ eps → eps ≤ 1 / 2 → 0 ∈ times → U ⊆ F.source →
       univ ×ˢ Icc (-H₀) H₀ ⊆ U → ∀ (p q : Sphere 2) (gamma : ℝ → M),
-      ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
+      ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 gamma (Icc (0 : ℝ) 1) →
       gamma 0 = F (p, 0) → gamma 1 = F (q, 0) →
       metricPathELength (g 0) gamma 0 1 ≤
         riemannianEDistOf (g 0) (gamma 0) (gamma 1) + ENNReal.ofReal (1 / 2 : ℝ) →

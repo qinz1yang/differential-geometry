@@ -9,17 +9,15 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 public section
 
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -39,7 +37,7 @@ end RicciSectionFamily
 
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
-namespace SolutionFamily
+section
 
 omit [SigmaCompactSpace M] in
 @[simp] theorem ricci_apply
@@ -48,12 +46,12 @@ omit [SigmaCompactSpace M] in
     G.ricci t x = G.ricciAt t x := by
   exact metricRicci_apply (G.metric t) x
 
-end SolutionFamily
+end
 
-namespace SolutionFamily
-end SolutionFamily
-namespace SolutionFamily
-end SolutionFamily
+
+
+
+
 namespace ScalarContinuousOn
 
 end ScalarContinuousOn
@@ -66,23 +64,21 @@ namespace CanonicalRicciRegularOn
 
 end CanonicalRicciRegularOn
 
-namespace SolutionFamily
-end SolutionFamily
+
+
 namespace CompleteBoundedCurvatureSolutionOn
 
 end CompleteBoundedCurvatureSolutionOn
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Connection
 open Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+
 
 universe u uE uH
 
@@ -96,8 +92,8 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 variable [BoundarylessManifold I M]
 variable [IsManifold I 1 M]
 
-end RicciFlow
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 end

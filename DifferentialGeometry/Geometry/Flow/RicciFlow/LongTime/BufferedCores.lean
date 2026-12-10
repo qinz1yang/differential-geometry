@@ -6,10 +6,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHy
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal
@@ -17,7 +16,7 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 structure BufferedPersistentCores
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     extends PersistentHyperbolicCores F K where
   buffer_domain :
@@ -42,13 +41,13 @@ structure BufferedPersistentCores
               < accuracy t
 
 def BufferedPersistentCores.toCores
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     (B : BufferedPersistentCores F K) :
     PersistentHyperbolicCores F K :=
   B.toPersistentHyperbolicCores
 
-theorem eventually_accuracy_inv_large {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_accuracy_inv_large {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) (N : ℝ) :
     ∃ T₀ : ℝ, B.start ≤ T₀ ∧ ∀ t, T₀ ≤ t → N ≤ (B.accuracy t)⁻¹ := by
   obtain ⟨T, hT⟩ := B.accuracy_decay (1 / (max N 1)) (by positivity)

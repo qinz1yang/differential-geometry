@@ -43,49 +43,49 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace MobiusPiece
+
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
 private def modelSection : mobiusBundleSet.{u} → (Circle × unitInterval) × Circle :=
-  surjInv MobiusModelChart.surjective_chart
+  surjInv Seifert.surjective_chart
 
 private theorem chart_modelSection (x : mobiusBundleSet.{u}) :
-    MobiusModelChart.chart (modelSection x) = x :=
-  surjInv_eq MobiusModelChart.surjective_chart x
+    Seifert.chart (modelSection x) = x :=
+  surjInv_eq Seifert.surjective_chart x
 
-structure PieceData (F : CircleFibration C U) (M : MobiusBase.{u}) where
+structure PieceData (F : Geometrization.GraphPresentation.CircleFibration C U) (M : MobiusBase.{u}) where
   ι : M.surface.Carrier → F.base.Carrier
-  hι : Manifold.IsSmoothEmbedding (SurfaceModel.model M.surface.kind)
-    (SurfaceModel.model F.base.kind) ∞ ι
-  c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind) (Circle × ℝ)
+  hι : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind)
+    (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ ι
+  c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ)
     F.base.Carrier ∞
   hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}
   b : Bool
   σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle
   hcol : ∀ t s (hs : 0 ≤ s), s < 1 → ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s)
-  hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q)
+  hint : ∀ q, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).IsInteriorPoint (ι q)
 
 namespace PieceData
 
-variable {F : CircleFibration C U} {M : MobiusBase.{u}} (D : PieceData F M)
+variable {F : Geometrization.GraphPresentation.CircleFibration C U} {M : MobiusBase.{u}} (D : PieceData F M)
 
-private def atlas : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range D.ι) :=
+private def atlas : SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 2 (range D.ι) :=
   Classical.choice (nonempty_mobiusAtlas M D.hι D.c D.hc D.b D.σ D.hcol D.hint)
 
 private theorem isClosed_range : IsClosed (range D.ι) :=
   (isCompact_range D.hι.contMDiff.continuous).isClosed
 
-private abbrev total : CompactCarrier.{u} := CircleFibration.restrictTotal F D.atlas D.isClosed_range
+private abbrev total : CompactCarrier.{u} := Seifert.restrictTotal F D.atlas D.isClosed_range
 
-private abbrev fib : CircleFibration D.total ⊤ :=
+private abbrev fib : Geometrization.GraphPresentation.CircleFibration D.total ⊤ :=
   letI := connectedSpace_range_mobius F M D.hι
-  CircleFibration.restrict F D.atlas D.isClosed_range
+  Seifert.restrict F D.atlas D.isClosed_range
 
-private def baseDiffeo : D.fib.base.Carrier ≃ₘ⟮SurfaceModel.model D.fib.base.kind,
-    SurfaceModel.model M.surface.kind⟯ M.surface.Carrier :=
+private def baseDiffeo : D.fib.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model D.fib.base.kind,
+    Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind⟯ M.surface.Carrier :=
   letI := connectedSpace_range_mobius F M D.hι
   (mobiusDiffeo F M D.hι D.atlas D.isClosed_range).symm
 
@@ -116,7 +116,7 @@ private theorem spec_chart : IsTwistedChart D.fib (M.embedding ∘ D.baseDiffeo)
 
 private theorem contMDiff_Ψ : ContMDiff (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) C.model ∞
     (fun p => (D.Ψ p).val) :=
-  contMDiff_subtype_val.comp ((CircleFibration.contMDiff_restrictTotal_val F D.atlas
+  contMDiff_subtype_val.comp ((Seifert.contMDiff_restrictTotal_val F D.atlas
     D.isClosed_range).comp (contMDiff_subtype_val.comp D.spec_chart.1.1))
 
 private theorem Ψ_eq_Ψ_iff (p q : (Circle × unitInterval) × Circle) :
@@ -130,19 +130,19 @@ private theorem Ψ_eq_Ψ_iff (p q : (Circle × unitInterval) × Circle) :
     rw [h]
 
 private theorem Ψ_modelSection_chart (p : (Circle × unitInterval) × Circle) :
-    D.Ψ (modelSection (MobiusModelChart.chart p)) = D.Ψ p :=
-  ((D.Ψ_eq_Ψ_iff p _).mpr ((MobiusModelChart.chart_eq_chart_iff p _).mp
+    D.Ψ (modelSection (Seifert.chart p)) = D.Ψ p :=
+  ((D.Ψ_eq_Ψ_iff p _).mpr ((Seifert.chart_eq_chart_iff p _).mp
     (chart_modelSection _).symm)).symm
 
 private theorem χ₀_eq_of_chart {s : mobiusBundleSet.{u} → (Circle × unitInterval) × Circle}
-    {x : mobiusBundleSet.{u}} (hx : MobiusModelChart.chart (s x) = x) : D.χ₀ x = D.Ψ (s x) := by
+    {x : mobiusBundleSet.{u}} (hx : Seifert.chart (s x) = x) : D.χ₀ x = D.Ψ (s x) := by
   change D.Ψ (modelSection x) = _
   conv_lhs => rw [← hx]
   exact D.Ψ_modelSection_chart (s x)
 
 theorem contMDiff_χ₀ : ContMDiff (𝓡∂ 3) C.model ∞ (fun x => (D.χ₀ x).val) := by
   intro x₀
-  obtain ⟨V, hV, hx₀, s, hs, hchart⟩ := MobiusModelChart.exists_localSection x₀
+  obtain ⟨V, hV, hx₀, s, hs, hchart⟩ := Seifert.exists_localSection x₀
   have h := D.contMDiff_Ψ.contMDiffAt.comp x₀ (hs.contMDiffAt (hV.mem_nhds hx₀))
   apply h.congr_of_eventuallyEq
   filter_upwards [hV.mem_nhds hx₀] with x hx
@@ -152,7 +152,7 @@ theorem contMDiff_χ₀ : ContMDiff (𝓡∂ 3) C.model ∞ (fun x => (D.χ₀ x
 theorem injective_χ₀ : Injective D.χ₀ := by
   intro x y h
   have h1 := (D.Ψ_eq_Ψ_iff _ _).mp h
-  have h2 := (MobiusModelChart.chart_eq_chart_iff _ _).mpr h1
+  have h2 := (Seifert.chart_eq_chart_iff _ _).mpr h1
   rw [chart_modelSection, chart_modelSection] at h2
   exact h2
 
@@ -166,7 +166,7 @@ private theorem injective_mfderiv_Ψ (p : (Circle × unitInterval) × Circle) :
       (Subtype.val : (⊤ : TopologicalSpace.Opens T.Carrier) → T.Carrier) y :=
     (contMDiff_subtype_val (I := T.model) (n := ∞)).mdifferentiableAt (by simp)
   have hv2 : MDifferentiableAt T.model C.model (fun z : T.Carrier => (z.val : U)) y.val :=
-    (CircleFibration.contMDiff_restrictTotal_val F D.atlas D.isClosed_range).mdifferentiableAt
+    (Seifert.contMDiff_restrictTotal_val F D.atlas D.isClosed_range).mdifferentiableAt
       (by simp)
   have hv3 : MDifferentiableAt C.model C.model (Subtype.val : U → C.Carrier) y.val.val :=
     (contMDiff_subtype_val (I := C.model) (n := ∞)).mdifferentiableAt (by simp)
@@ -184,7 +184,7 @@ private theorem injective_mfderiv_Ψ (p : (Circle × unitInterval) × Circle) :
     rw [mfderiv_subtype_val (I := C.model) U y.val.val]
     exact injective_id
   have b2 : Injective (mfderiv T.model C.model (fun z : T.Carrier => (z.val : U)) y.val) :=
-    ((CircleFibration.totalAtlas F D.atlas).mfderiv_subtypeVal_bijective y.val).1
+    ((Seifert.totalAtlas F D.atlas).mfderiv_subtypeVal_bijective y.val).1
   have b3 : Injective (mfderiv T.model T.model
       (Subtype.val : (⊤ : TopologicalSpace.Opens T.Carrier) → T.Carrier) y) := by
     rw [mfderiv_subtype_val (I := T.model) ⊤ y]
@@ -193,7 +193,7 @@ private theorem injective_mfderiv_Ψ (p : (Circle × unitInterval) × Circle) :
 
 theorem bijective_mfderiv_χ₀ (x : mobiusBundleSet.{u}) :
     Bijective (mfderiv (𝓡∂ 3) C.model (fun x => (D.χ₀ x).val) x) := by
-  obtain ⟨V, hV, hx, s, hs, hchart⟩ := MobiusModelChart.exists_localSection x
+  obtain ⟨V, hV, hx, s, hs, hchart⟩ := Seifert.exists_localSection x
   have hsd : MDifferentiableAt (𝓡∂ 3) (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) s x :=
     (hs.contMDiffAt (hV.mem_nhds hx)).mdifferentiableAt (by simp)
   have hΨd : MDifferentiableAt (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) C.model
@@ -204,7 +204,7 @@ theorem bijective_mfderiv_χ₀ (x : mobiusBundleSet.{u}) :
     rw [D.χ₀_eq_of_chart (hchart y hy)]
   have hsinj : Injective (mfderiv (𝓡∂ 3) (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) s x) := by
     refine DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_leftInverse hsd
-      (MobiusModelChart.contMDiff_chart.mdifferentiableAt (by simp)) ?_
+      (Seifert.contMDiff_chart.mdifferentiableAt (by simp)) ?_
     filter_upwards [hV.mem_nhds hx] with y hy
     exact hchart y hy
   have hinj : Injective (mfderiv (𝓡∂ 3) C.model (fun x => (D.χ₀ x).val) x) := by
@@ -237,17 +237,17 @@ theorem range_χ₀ : range D.χ₀ = F.projection ⁻¹' range D.ι := by
   · rintro ⟨x, rfl⟩
     exact ⟨_, rfl⟩
   · rintro ⟨p, rfl⟩
-    exact ⟨MobiusModelChart.chart p, D.Ψ_modelSection_chart p⟩
+    exact ⟨Seifert.chart p, D.Ψ_modelSection_chart p⟩
 
 private theorem exists_mobiusPoint_zero_iff (z : Circle) (t : unitInterval) :
     (∃ z' : Circle, mobiusPoint z t = mobiusPoint z' 0) ↔ ((t : ℝ) = 0 ∨ (t : ℝ) = 1) := by
   constructor
   · rintro ⟨z', h⟩
-    rw [MobiusCover.mobiusPoint_eq_modelOf, MobiusCover.mobiusPoint_eq_modelOf] at h
+    rw [PlanarBundleMobiusCover.mobiusPoint_eq_modelOf, PlanarBundleMobiusCover.mobiusPoint_eq_modelOf] at h
     have ht := t.2
     have habs : |2 * (t : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [ht.1], by linarith [ht.2]⟩
     have habs' : |2 * ((0 : unitInterval) : ℝ) - 1| ≤ 1 := by norm_num
-    rcases MobiusCover.eq_of_modelOf_eq (Circle.norm_coe z) (Circle.norm_coe z') habs habs' h with
+    rcases PlanarBundleMobiusCover.eq_of_modelOf_eq (Circle.norm_coe z) (Circle.norm_coe z') habs habs' h with
       ⟨-, h2⟩ | ⟨-, h2⟩
     · left
       simp only [Set.Icc.coe_zero] at h2
@@ -260,8 +260,8 @@ private theorem exists_mobiusPoint_zero_iff (z : Circle) (t : unitInterval) :
       have : t = 0 := Subtype.ext h
       rw [this]
     · refine ⟨-z, ?_⟩
-      rw [MobiusCover.mobiusPoint_eq_modelOf, MobiusCover.mobiusPoint_eq_modelOf, h,
-        Circle.coe_neg, ← MobiusCover.modelOf_neg]
+      rw [PlanarBundleMobiusCover.mobiusPoint_eq_modelOf, PlanarBundleMobiusCover.mobiusPoint_eq_modelOf, h,
+        Circle.coe_neg, ← PlanarBundleMobiusCover.modelOf_neg]
       norm_num
 
 private theorem ι_baseDiffeo (k : D.fib.base.Carrier) : D.ι (D.baseDiffeo k) = k.val := by
@@ -282,7 +282,7 @@ theorem mem_zero_iff (x : mobiusBundleSet.{u}) :
   have hq : M.embedding q = mobiusPoint p.1.1 p.1.2 := D.spec_chart.1.2.2.2.2 p
   change F.projection (D.Ψ p) ∈ _ ↔ _
   rw [D.projection_Ψ p, mem_zero_mobius_iff M D.hι D.c D.b D.σ D.hcol q]
-  conv_rhs => rw [← chart_modelSection x, MobiusModelChart.isBoundaryPoint_chart_iff]
+  conv_rhs => rw [← chart_modelSection x, Seifert.isBoundaryPoint_chart_iff]
   rw [← exists_mobiusPoint_zero_iff p.1.1 p.1.2]
   constructor
   · rintro ⟨t, ht⟩
@@ -323,7 +323,7 @@ private theorem contMDiffAt_liftT_of_eventually_mem_range {EX : Type*}
   have h3 : ContMDiffAt J C.model ∞ (fun x => (D.liftT (g x)).val) x₀ :=
     (ContMDiffAt.subtypeVal_comp_iff U _ x₀).mp h2
   exact contMDiffWithinAt_univ.mp
-    (((CircleFibration.totalAtlas F D.atlas).contMDiffWithinAt_iff_subtype_val
+    (((Seifert.totalAtlas F D.atlas).contMDiffWithinAt_iff_subtype_val
       (fun x => D.liftT (g x)) univ x₀).mpr h3.contMDiffWithinAt)
 
 private theorem tendsto_χinv_of_eventually_mem_range {X : Type*} [TopologicalSpace X]
@@ -343,7 +343,7 @@ theorem contMDiffOn_χinv {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ 
     ContMDiffOn J (𝓡∂ 3) ∞ (fun x => D.χinv (g x)) V := by
   intro x₀ hx₀
   set n₀ := D.χinv (g x₀)
-  obtain ⟨VN, hVN, hn₀, s, hs, hchart⟩ := MobiusModelChart.exists_localSection n₀
+  obtain ⟨VN, hVN, hn₀, s, hs, hchart⟩ := Seifert.exists_localSection n₀
   obtain ⟨W, hW, hq₀W, G, hG, hGev⟩ := D.spec_chart.2 (s n₀)
   have hg₀ : ContMDiffAt J C.model ∞ (fun x => (g x).val) x₀ :=
     hg.contMDiffAt (hV.mem_nhds hx₀)
@@ -368,19 +368,19 @@ theorem contMDiffOn_χinv {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ 
     change D.Ψ (s (D.χinv (g x))) = g x
     rw [← D.χ₀_eq_of_chart (hchart _ hxN), D.χ₀_χinv (hgr x hx)]
   have hev3 : (fun x => D.χinv (g x)) =ᶠ[𝓝 x₀]
-      (fun x => MobiusModelChart.chart (G (D.liftT (g x)))) := by
+      (fun x => Seifert.chart (G (D.liftT (g x)))) := by
     filter_upwards [hev1, hev2, hV.mem_nhds hx₀] with x h1 h2 h3
     rw [← hkey x h3 h1, h2, hchart _ h1]
   have hW' : D.liftT (g x₀) ∈ W := by
     rw [← hkey x₀ hx₀ hn₀]
     exact hq₀W
-  have hsm : ContMDiffAt J (𝓡∂ 3) ∞ (fun x => MobiusModelChart.chart (G (D.liftT (g x)))) x₀ :=
-    MobiusModelChart.contMDiff_chart.contMDiffAt.comp x₀
+  have hsm : ContMDiffAt J (𝓡∂ 3) ∞ (fun x => Seifert.chart (G (D.liftT (g x)))) x₀ :=
+    Seifert.contMDiff_chart.contMDiffAt.comp x₀
       ((hG.contMDiffAt (hW.mem_nhds hW')).comp x₀ hlift)
   exact (hsm.congr_of_eventuallyEq hev3).contMDiffWithinAt
 
 end PieceData
 
-end MobiusPiece
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

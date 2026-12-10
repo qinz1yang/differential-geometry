@@ -128,7 +128,7 @@ theorem isLocalDiffeomorphAt_subtype_val
 end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
-namespace ConnectedSumUnit
+namespace ThreeManifold.ConnectedSum
 
 universe u
 
@@ -153,7 +153,7 @@ theorem isLocalDiffeomorphAt_chart_rad (hc : OrientedBallChart M.toClosedOriente
   have hseam : ConnectedSumQuotient.seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph ∈
       atlas (EuclideanSpace ℝ (Fin 3))
         (ConnectedSumQuotient hc.toBallChart hd.toBallChart ha.1.toHomeomorph) :=
-    ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph
+    DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.mem_atlas_seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph
   let φ : PartialDiffeomorph (𝓡 3) (𝓡 3)
       (ConnectedSumQuotient hc.toBallChart hd.toBallChart ha.1.toHomeomorph)
       (EuclideanSpace ℝ (Fin 3)) ∞ :=
@@ -329,5 +329,5 @@ theorem nonempty_diffeomorph_of_unitFilling (F : UnitFilling c d a) (hcollar : B
   ⟨IsLocalDiffeomorph.diffeomorphOfBijective (isLocalDiffeomorph_quotientMap F hcollar hS)
     (quotientMap_bijective F)⟩
 
-end ConnectedSumUnit
+end ThreeManifold.ConnectedSum
 end DifferentialGeometry.Topology

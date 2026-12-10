@@ -15,8 +15,8 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 open Filter _root_.Topology Set
 open scoped _root_.Topology
@@ -39,6 +39,6 @@ def MapCInfConvergenceOnCompacts (U : Set E) (Φ : ℕ → E → F) (Φinf : E �
 
 end MapConvergence
 
-end CheegerGromovCompactness
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

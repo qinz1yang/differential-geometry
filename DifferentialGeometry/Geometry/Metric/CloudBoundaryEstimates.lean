@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem am_radius_chain {R ρq σu σx ρp : ℝ} (h₁ : 4 / 5 * ρq ≤ R) (h₂ : 3 / 5 * σu ≤ ρq)
     (h₃ : 3 / 5 * σx ≤ σu) (h₄ : 3 / 5 * ρp ≤ σx) : 108 / 625 * ρp ≤ R := by
@@ -111,6 +111,6 @@ theorem boundary_error_norm_lt (J : H →L[ℝ] F) (hJ : ‖J‖ ≤ 1) {g f : H
 
 theorem segment_error_lt (J : H →L[ℝ] F) {u w : H} {εb : ℝ} (h : ‖J (w - u)‖ < εb) :
     ∀ q ∈ segment ℝ u w, ‖J (q - u)‖ < εb :=
-  fun q hq => (segment_norm_sub_le J q hq).trans_lt h
+  fun q hq => (Analysis.segment_norm_sub_le J q hq).trans_lt h
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Metric

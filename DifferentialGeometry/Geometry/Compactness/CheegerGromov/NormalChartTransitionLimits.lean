@@ -12,13 +12,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+
 
 open Filter _root_.Topology
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E]
 
@@ -26,7 +24,7 @@ section Basic
 
 variable [NormedSpace Real E]
 
-namespace MetricIsometry
+
 
 theorem isom_bounds_on_of_shell
     [FiniteDimensional Real E] [CompleteSpace E]
@@ -54,7 +52,7 @@ theorem isom_bounds_on_of_shell
       ‖iteratedFDeriv Real i (B k) x‖ ≤ CB i)
     (hDC : ∀ i, ∀ k, n + i ≤ k → ∀ y ∈ V,
       ‖iteratedFDeriv Real i (C k) y‖ ≤ CC i) :
-    iteratedFDerivBoundsOnCompactsWithin U Phi := by
+    Analysis.Calculus.MapConvergence.iteratedFDerivBoundsOnCompactsWithin U Phi := by
   intro r K hK hKU
   rcases r with _ | r
   · obtain ⟨Z, hZ⟩ := hVnorm
@@ -86,7 +84,7 @@ theorem isom_bounds_on_of_shell
     obtain ⟨Mtail, hMtail⟩ : ∃ Mt : Real, ∀ k, n + Nat.succ r ≤ k → ∀ x ∈ K,
         ‖iteratedFDeriv Real (Nat.succ r) (Phi k) x‖ ≤ Mt :=
       ⟨_, fun k hk x hx =>
-        isom_deriv_on (B k) (C k) (Phi k) U V hU hV (hBsm k) (hCsm k) (hPhi k)
+        BoundedGeometry.NormalCoordinates.isom_deriv_on (B k) (C k) (Phi k) U V hU hV (hBsm k) (hCsm k) (hPhi k)
           (hmap k) (hiso k) (hCsymm k) (hBequiv k) (hCequiv k)
           (Nat.succ_le_succ (Nat.zero_le r)) (D := D)
           (fun i _ hir y hy =>
@@ -116,7 +114,7 @@ theorem isom_bounds_on_of_shell
         ((Finset.le_max' S (Mₖ k) hm).trans (le_max_right _ _))
     · exact (hMtail k (Nat.le_of_succ_le hk) x hx).trans (le_max_left _ _)
 
-end MetricIsometry
+
 
 end Basic
 
@@ -127,10 +125,10 @@ variable [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-namespace SeqBallNormalChartData
+namespace BoundedGeometry.NormalChart.SeqBallNormalChartData
 
 def chartTransition
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
     (x y : (X.obj k).M) : E → E :=
@@ -142,7 +140,7 @@ def chartTransition
   (d.chart k x).transition (d.chart k y)
 
 def chartOverlapOn
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
     (x y : (X.obj k).M) (U : Set E) : Prop :=
@@ -154,7 +152,7 @@ def chartOverlapOn
   (d.chart k x).OverlapOn (d.chart k y) U
 
 theorem trans_bounds_on
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (hreal : hd.RealizesDistance)
     (n : Nat) (x y : ∀ k : Nat, (X.obj k).M) (U V : Set E)
@@ -167,9 +165,9 @@ theorem trans_bounds_on
         (d.ratio * hd.mu (hd.dist k (y k) (X.obj k).basepoint)))
     (hovl : ∀ k, d.chartOverlapOn k (x k) (y k) U)
     (hmap : ∀ k, Set.MapsTo (d.chartTransition k (x k) (y k)) U V) :
-    iteratedFDerivBoundsOnCompactsWithin U
+    Analysis.Calculus.MapConvergence.iteratedFDerivBoundsOnCompactsWithin U
       (fun k => d.chartTransition k (x k) (y k)) := by
-  apply MetricIsometry.isom_bounds_on_of_shell
+  apply CheegerGromov.isom_bounds_on_of_shell
     (n := n) (CB := fun i => d.metricC n i) (CC := fun i => d.metricC n i)
     (fun k =>
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -307,7 +305,7 @@ theorem trans_bounds_on
     exact d.metric_deriv n i k hnk (y k) hy z (hVrad' hz)
 
 theorem exists_transition_limit_subsequence
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (hreal : hd.RealizesDistance)
     (n : Nat) (x y : ∀ k : Nat, (X.obj k).M)
@@ -334,10 +332,10 @@ theorem exists_transition_limit_subsequence
       StrictMono phi ∧
       ContDiffOn Real (⊤ : ℕ∞) Jinf U ∧
       ContDiffOn Real (⊤ : ℕ∞) Jbarinf V ∧
-      MapCInfConvergenceOnCompacts U
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
         (fun k => d.chartTransition (phi k)
           (x (phi k)) (y (phi k))) Jinf ∧
-      MapCInfConvergenceOnCompacts V
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
         (fun k => d.chartTransition (phi k)
           (y (phi k)) (x (phi k))) Jbarinf ∧
       (∀ z ∈ U, Jinf z ∈ V → Jbarinf (Jinf z) = z) ∧
@@ -368,7 +366,7 @@ theorem exists_transition_limit_subsequence
       simpa only [SeqBallNormalChartData.chartOverlapOn] using hovlJbar k
     simpa only [SeqBallNormalChartData.chartTransition] using
       (d.chart k (y k)).transition_smooth (d.chart k (x k)) hovl'
-  apply exists_smooth_inverse_limit_subsequence_on hU hV
+  apply Analysis.Calculus.MapConvergence.exists_smooth_inverse_limit_subsequence_on hU hV
     (fun k => d.chartTransition k (x k) (y k))
     (fun k => d.chartTransition k (y k) (x k))
     hJ hJbar
@@ -401,9 +399,9 @@ theorem exists_transition_limit_subsequence
       (d.chart k (y k)).transition_cancel
         (d.chart k (x k)) hovl' hz
 
-end SeqBallNormalChartData
+end BoundedGeometry.NormalChart.SeqBallNormalChartData
 
 end Staircase
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

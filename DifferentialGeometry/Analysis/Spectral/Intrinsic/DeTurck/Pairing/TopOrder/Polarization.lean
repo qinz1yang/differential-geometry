@@ -4,34 +4,29 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.T
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (
-  coframeS coframeS_zero_eq_unitZeroSec fiberNormSqComponent tensorInnerPointwise
-  tensorInnerPointwise_add_left tensorInnerPointwise_add_right
-  tensorInnerPointwise_eq_sum_componentS_mul tensorInnerPointwise_smul_left
-  tensorInnerPointwise_smul_right)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (coframeS_zero_eq_unitZeroSec)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent tensorInnerPointwise_eq_sum_componentS_mul)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -45,7 +40,7 @@ private local instance : CompleteSpace E := FiniteDimensional.completeSpace Real
 def topOrderBilinearPairingAdjointCoefficient (g gm : SmoothRiemannianMetric I M)
     (P V : SmoothCcTensor g 0 2) (sigma : Equiv.Perm (Fin 4)) :
     SmoothCcTensor g 0 4 :=
-  domDomCongrSection (I := I) g sigma.symm
+  Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g sigma.symm
     (Analysis.Spectral.pairProd4 (I := I) (M := M) g
       (secondSlotMetricComparisonCoefficient (I := I) (M := M) g gm P) V)
 
@@ -81,7 +76,7 @@ private lemma edge_bitrace_move
   have hraise : ∀ i, metricComparisonEndomorphism (I := I) g gm x (e i) =
       ∑ a, c i a • f a := by
     intro i
-    have hrep := orthonormal_tangent_expansion (I := I) (M := M) gm x f hf
+    have hrep := DifferentialGeometry.Geometry.Metric.OrthonormalFrame.orthonormal_tangent_expansion (I := I) (M := M) gm x f hf
       (metricComparisonEndomorphism (I := I) g gm x (e i))
     rw [← hrep]
     refine Finset.sum_congr rfl fun a _ => ?_
@@ -89,15 +84,15 @@ private lemma edge_bitrace_move
     rw [gm.symm x (f a) (metricComparisonEndomorphism (I := I) g gm x (e i))]
     rw [metricComparisonEndomorphism_apply]
     rw [inverseMetricSharpFib_inner (I := I) gm x
-      (g0FlatCLM (I := I) g x (e i)) (f a)]
-    rw [show cotangentToDualLinear (I := I) (x := x)
-        (g0FlatCLM (I := I) g x (e i)) (f a) =
-        cotangentToDual (I := I) (x := x)
-          (g0FlatCLM (I := I) g x (e i)) (f a) from rfl]
-    rw [cotangentToDual_g0FlatCLM]
+      (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x (e i)) (f a)]
+    rw [show DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x)
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x (e i)) (f a) =
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x)
+          (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g x (e i)) (f a) from rfl]
+    rw [DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]
   have hframe : ∀ a, f a = ∑ i, c i a • e i := by
     intro a
-    exact (orthonormal_tangent_expansion (I := I) (M := M) g x e he (f a)).symm
+    exact (DifferentialGeometry.Geometry.Metric.OrthonormalFrame.orthonormal_tangent_expansion (I := I) (M := M) g x e he (f a)).symm
   have hS : ∀ i j,
       S (metricComparisonEndomorphism (I := I) g gm x (e i))
           (metricComparisonEndomorphism (I := I) g gm x (e j)) =
@@ -157,7 +152,7 @@ private lemma edge_bitrace_move
       ring
     _ = ∑ i, ∑ j, ∑ a, ∑ b,
           (c i a * c j b) * (S (f a) (f b) * Z (e i) (e j)) :=
-      sum_sum_sum_sum_comm (fun a b i j =>
+      CurvatureOperator.Bounds.CovariantTwoTensor.sum_sum_sum_sum_comm (fun a b i j =>
         (c i a * c j b) * (S (f a) (f b) * Z (e i) (e j)))
     _ = ∑ i, ∑ j,
         S (metricComparisonEndomorphism (I := I) g gm x (e i))
@@ -213,10 +208,10 @@ private lemma edgePairEvaluationCLM_apply (s : Nat) (x : M)
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x q) v)) := by
   rw [edgePairEvaluationCLM, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk, ContinuousLinearMap.comp_apply, edgeEvalCLM_apply,
-    TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
+    Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
       (T := tensor0SCurry (𝕜 := Real) (I := I) (M := M) (s + 1) x G p)
       (v0 := q) (vs := v),
-    TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
+    Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
       (T := G) (v0 := p)
       (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x q) v)]
 
@@ -233,7 +228,7 @@ theorem topOrderBilinearPairingAdjointCoefficient_apply (g gm : SmoothRiemannian
             metricComparisonEndomorphismField (I := I) (M := M) g gm x (v (σ.symm 1))] *
         unitModel (I := I) (M := M) g 2 V x
           ![v (σ.symm 2), v (σ.symm 3)] := by
-  rw [topOrderBilinearPairingAdjointCoefficient, domDomCongrSection_unitModel,
+  rw [topOrderBilinearPairingAdjointCoefficient, Tensor.CovGrad.RicciDeTurck.domDomCongrSection_unitModel,
     ContinuousMultilinearMap.domDomCongr_apply, pairProd4_eval,
     secondSlotMetricComparisonCoefficient_apply]
   congr 2
@@ -247,14 +242,14 @@ theorem topOrderBilinearPairing_pointwise (g gm : SmoothRiemannianMetric I M)
     (P V : SmoothCcTensor g 0 2) (G : SmoothCcTensor g 0 4)
     (σ : Equiv.Perm (Fin 4)) (x : M) :
     tensorInnerPointwise (I := I) (M := M) g 0 2 x (V.toFun x)
-        ((operatorFieldApply (I := I) (M := M) g 2 2
+        ((OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (topOrderPairingCoefficient (I := I) (M := M) g gm G σ) P).toFun x) =
       tensorInnerPointwise (I := I) (M := M) g 0 4 x
         ((topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g gm P V σ).toFun x)
         (G.toFun x) := by
   classical
   obtain ⟨e, bse, hbse, horth⟩ :=
-    exists_orthoFrame_basis_E (I := I) (M := M) g x
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.exists_orthoFrame_basis_E (I := I) (M := M) g x
   let eE : Fin (Module.finrank Real E) → E := fun i =>
     tangentSpaceModelContinuousLinearEquiv (I := I) x (e i)
   let fE : Fin (Module.finrank Real E) → E := fun i =>
@@ -267,7 +262,7 @@ theorem topOrderBilinearPairing_pointwise (g gm : SmoothRiemannianMetric I M)
     intro i
     with_unfolding_all rfl
   rw [tensorInnerPointwise_eq_sum_unitModel_mul_of_orthonormal (I := I) (M := M) g 2 V
-      (operatorFieldApply (I := I) (M := M) g 2 2
+      (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
         (topOrderPairingCoefficient (I := I) (M := M) g gm G σ) P) x e bse hbse horth,
     tensorInnerPointwise_eq_sum_unitModel_mul_of_orthonormal (I := I) (M := M) g 4
       (topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g gm P V σ) G x e bse hbse horth,
@@ -318,9 +313,9 @@ theorem topOrderBilinearPairing_pointwise (g gm : SmoothRiemannianMetric I M)
     have hm := edge_bitrace_move (I := I) (M := M) g gm x
       (edgePairEvaluationCLM (I := I) (M := M) 0 x Px ![])
       (edgePairEvaluationCLM (I := I) (M := M) 2 x
-        (slotPerm4Fib (I := I) (M := M) x σ Gx) ![eE i, eE j])
+        (DifferentialGeometry.Geometry.Operator.Curvature.slotPerm4Fib (I := I) (M := M) x σ Gx) ![eE i, eE j])
       e horth
-    simp only [edgePairEvaluationCLM_apply, slotPerm4Fib_toModel,
+    simp only [edgePairEvaluationCLM_apply, DifferentialGeometry.Geometry.Operator.Curvature.slotPerm4Fib_toModel,
       ContinuousMultilinearMap.domDomCongr_apply] at hm
     have hPx (v : Fin 2 → E) : Tensor0SSpace.toModel Px v =
         unitModel (I := I) (M := M) g 2 P x v := by
@@ -337,7 +332,7 @@ theorem topOrderBilinearPairing_pointwise (g gm : SmoothRiemannianMetric I M)
     (∑ i, ∑ j,
         unitModel (I := I) (M := M) g 2 V x ![eE i, eE j] *
           unitModel (I := I) (M := M) g 2
-            (operatorFieldApply (I := I) (M := M) g 2 2
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
               (topOrderPairingCoefficient (I := I) (M := M) g gm G σ) P) x
             ![eE i, eE j]) =
       ∑ i, ∑ j,
@@ -390,7 +385,7 @@ theorem topOrderBilinearPairing_pointwise (g gm : SmoothRiemannianMetric I M)
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl fun a _ => ?_
               rw [Finset.mul_sum]]
-        rw [sum_sum_sum_sum_comm (fun i j a b =>
+        rw [CurvatureOperator.Bounds.CovariantTwoTensor.sum_sum_sum_sum_comm (fun i j a b =>
           unitModel (I := I) (M := M) g 2 V x ![eE i, eE j] *
             (unitModel (I := I) (M := M) g 2 P x
                 ![mE a, mE b] *
@@ -453,13 +448,13 @@ omit [I.Boundaryless] in
 theorem topOrderBilinearPairing_l2 (g gm : SmoothRiemannianMetric I M)
     (P V : SmoothCcTensor g 0 2) (G : SmoothCcTensor g 0 4)
     (σ : Equiv.Perm (Fin 4)) :
-    tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
-        (operatorFieldApply (I := I) (M := M) g 2 2
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (topOrderPairingCoefficient (I := I) (M := M) g gm G σ) P).toFun =
-      tensorL2Inner (I := I) (M := M) g 0 4
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 4
         (topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g gm P V σ).toFun G.toFun := by
   classical
-  unfold tensorL2Inner
+  unfold Integration.L2.Pairing.tensorL2Inner
   refine MeasureTheory.integral_congr_ae
     (Filter.Eventually.of_forall fun x => ?_)
   exact topOrderBilinearPairing_pointwise (I := I) (M := M) g gm P V G σ x
@@ -470,7 +465,7 @@ theorem topOrderBilinearPairing_inner (g gm : SmoothRiemannianMetric I M)
     (P V : SmoothCcTensor g 0 2) (G : SmoothCcTensor g 0 4)
     (σ : Equiv.Perm (Fin 4)) :
     Inner.inner Real V
-        (operatorFieldApply (I := I) (M := M) g 2 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (topOrderPairingCoefficient (I := I) (M := M) g gm G σ) P) =
       Inner.inner Real
         (topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g gm P V σ) G := by
@@ -481,21 +476,21 @@ omit [BoundarylessManifold I M] in
 theorem topOrderBilinearPairing_green (g gm : SmoothRiemannianMetric I M)
     (P U V : SmoothCcTensor g 0 2) (σ : Equiv.Perm (Fin 4)) :
     Inner.inner Real V
-        (operatorFieldApply (I := I) (M := M) g 2 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (topOrderPairingCoefficient (I := I) (M := M) g gm
-            (iteratedCovGrad (I := I) g 0 2 2 U) σ) P) =
+            (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 U) σ) P) =
       -Inner.inner Real
         (covDivergence (I := I) (M := M) g 3
           (topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g gm P V σ))
-        (iteratedCovGrad (I := I) g 0 2 1 U) := by
+        (CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 U) := by
   let Q : SmoothCcTensor g 0 4 :=
     topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g gm P V σ
-  let U₁ : SmoothCcTensor g 0 3 := iteratedCovGrad (I := I) g 0 2 1 U
-  have hjet : iteratedCovGrad (I := I) g 0 2 2 U =
-      covGrad (I := I) (M := M) g 0 3 U₁ := by
-    simpa only [U₁] using iteratedCovGrad_succ g 0 2 1 U
+  let U₁ : SmoothCcTensor g 0 3 := CovariantGradient.iteratedCovGrad (I := I) g 0 2 1 U
+  have hjet : CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 U =
+      CovariantGradient.covGrad (I := I) (M := M) g 0 3 U₁ := by
+    simpa only [U₁] using CovariantGradient.iteratedCovGrad_succ g 0 2 1 U
   have hgreen :
-      Inner.inner Real (covGrad (I := I) (M := M) g 0 3 U₁) Q =
+      Inner.inner Real (CovariantGradient.covGrad (I := I) (M := M) g 0 3 U₁) Q =
         -Inner.inner Real U₁
           (covDivergence (I := I) (M := M) g 3 Q) := by
     rw [SmoothCcTensor.inner_def, SmoothCcTensor.inner_def]
@@ -503,13 +498,13 @@ theorem topOrderBilinearPairing_green (g gm : SmoothRiemannianMetric I M)
       (I := I) (M := M) g 3 U₁ Q
   calc
     Inner.inner Real V
-        (operatorFieldApply (I := I) (M := M) g 2 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (topOrderPairingCoefficient (I := I) (M := M) g gm
-            (iteratedCovGrad (I := I) g 0 2 2 U) σ) P) =
-        Inner.inner Real Q (iteratedCovGrad (I := I) g 0 2 2 U) := by
+            (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 U) σ) P) =
+        Inner.inner Real Q (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 U) := by
       exact topOrderBilinearPairing_inner (I := I) (M := M) g gm P V
-        (iteratedCovGrad (I := I) g 0 2 2 U) σ
-    _ = Inner.inner Real (covGrad (I := I) (M := M) g 0 3 U₁) Q := by
+        (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 U) σ
+    _ = Inner.inner Real (CovariantGradient.covGrad (I := I) (M := M) g 0 3 U₁) Q := by
       rw [hjet, real_inner_comm]
     _ = -Inner.inner Real U₁
         (covDivergence (I := I) (M := M) g 3 Q) := hgreen
@@ -520,9 +515,9 @@ theorem topOrderBilinearPairing_green (g gm : SmoothRiemannianMetric I M)
 def ricciDeTurckTopOrderPairingCoefficientForJet (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (G : SmoothCcTensor g 0 4) {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) delta)
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (qA qB : Fin 4 → Equiv.Perm (Fin 4))
     (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real)
     (s : Real) : SmoothCcTensor g 2 2 :=
@@ -538,14 +533,14 @@ def ricciDeTurckTopOrderPairingCoefficientForJet (g : SmoothRiemannianMetric I M
 def ricciDeTurckTopOrderBilinearPairingCoefficient (g : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2) {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) delta)
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (qA qB : Fin 4 → Equiv.Perm (Fin 4))
     (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real)
     (s : Real) : SmoothCcTensor g 2 2 :=
   ricciDeTurckTopOrderPairingCoefficientForJet (I := I) (M := M) g T
-    (iteratedCovGrad (I := I) g 0 2 2 U) hdelta hdeltaZ qA qB q epsilon s
+    (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 U) hdelta hdeltaZ qA qB q epsilon s
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -554,15 +549,15 @@ omit [I.Boundaryless] in
 theorem ricciDeTurckTopOrderBilinearPairingCoefficient_eq_coefficientForJet (g : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2) {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) delta)
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (qA qB : Fin 4 → Equiv.Perm (Fin 4))
     (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real)
     (s : Real) :
     ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ qA qB q epsilon s =
       ricciDeTurckTopOrderPairingCoefficientForJet (I := I) (M := M) g T
-        (iteratedCovGrad (I := I) g 0 2 2 U)
+        (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 U)
         hdelta hdeltaZ qA qB q epsilon s := rfl
 
 omit [SigmaCompactSpace M] in
@@ -572,24 +567,24 @@ theorem ricciDeTurckTopOrderPairingCoefficientForJet_apply
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (G : SmoothCcTensor g 0 4) {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) delta)
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (qA qB : Fin 4 → Equiv.Perm (Fin 4))
     (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real)
     (s : Real) :
-    operatorFieldApply (I := I) (M := M) g 2 2
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
         (ricciDeTurckTopOrderPairingCoefficientForJet (I := I) (M := M) g T G hdelta hdeltaZ
           qA qB q epsilon s) T =
-      operatorFieldApply (I := I) (M := M) g 4 2
-        ((2 : Real) • riemannPalatiniDecompositionC2Family
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 4 2
+        ((2 : Real) • Parabolic.RicciLinearization.PalatiniDecomposition.riemannPalatiniDecompositionC2Family
             (I := I) (M := M) g T hdelta hdeltaZ qA qB s +
-          deTurckLieCovariantDerivativeDecompositionC2Family
+          Parabolic.RicciLinearization.PalatiniDecomposition.deTurckLieCovariantDerivativeDecompositionC2Family
             (I := I) (M := M) g T hdelta hdeltaZ q epsilon s) G := by
-  rw [ricciDeTurckTopOrderPairingCoefficientForJet, riemannPalatiniDecompositionC2Family,
-    deTurckLieCovariantDerivativeDecompositionC2Family,
+  rw [ricciDeTurckTopOrderPairingCoefficientForJet, Parabolic.RicciLinearization.PalatiniDecomposition.riemannPalatiniDecompositionC2Family,
+    Parabolic.RicciLinearization.PalatiniDecomposition.deTurckLieCovariantDerivativeDecompositionC2Family,
     Fin.sum_univ_three, Fin.sum_univ_three]
-  simp only [operatorFieldApplication_add_left, operatorFieldApplication_smul_left]
+  simp only [OperatorField.Basic.Spectral.operatorFieldApplication_add_left, OperatorField.Basic.Spectral.operatorFieldApplication_smul_left]
   rw [riemannTopOrderPairing_apply (I := I) (M := M) g
       (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T G qA,
     riemannTopOrderPairing_apply (I := I) (M := M) g
@@ -613,9 +608,9 @@ theorem ricciDeTurckTopOrderPairingCoefficientForJet_apply
 def ricciDeTurckTopOrderBilinearPairingAdjoint (g : SmoothRiemannianMetric I M)
     (T P V : SmoothCcTensor g 0 2) {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) delta)
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (qA qB : Fin 4 → Equiv.Perm (Fin 4))
     (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real)
     (s : Real) : SmoothCcTensor g 0 4 :=
@@ -643,20 +638,20 @@ theorem ricciDeTurckTopOrderBilinearPairing_pointwise
     (g : SmoothRiemannianMetric I M) (T P U V : SmoothCcTensor g 0 2)
     {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) delta)
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (qA qB : Fin 4 → Equiv.Perm (Fin 4))
     (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real)
     (s : Real) (x : M) :
     tensorInnerPointwise (I := I) (M := M) g 0 2 x (V.toFun x)
-        ((operatorFieldApply (I := I) (M := M) g 2 2
+        ((OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
             qA qB q epsilon s) P).toFun x) =
       tensorInnerPointwise (I := I) (M := M) g 0 4 x
         ((ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V hdelta hdeltaZ
           qA qB q epsilon s).toFun x)
-        ((iteratedCovGrad (I := I) g 0 2 2 U).toFun x) := by
+        ((CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 U).toFun x) := by
   have hsub_left : ∀ (r t : ℕ) (A B C : TensorRSModel r t Real E),
       tensorInnerPointwise (I := I) (M := M) g r t x (A - B) C =
         tensorInnerPointwise (I := I) (M := M) g r t x A C -
@@ -676,7 +671,7 @@ theorem ricciDeTurckTopOrderBilinearPairing_pointwise
   rw [ricciDeTurckTopOrderBilinearPairingCoefficient, ricciDeTurckTopOrderPairingCoefficientForJet, ricciDeTurckTopOrderBilinearPairingAdjoint]
   rw [Fin.sum_univ_three, Fin.sum_univ_three]
   simp only [riemannTopOrderPairingCoefficient,
-    operatorFieldApplication_add_left, operatorFieldApplication_sub_left, operatorFieldApplication_smul_left,
+    OperatorField.Basic.Spectral.operatorFieldApplication_add_left, OperatorField.Basic.Spectral.operatorFieldApplication_sub_left, OperatorField.Basic.Spectral.operatorFieldApplication_smul_left,
     SmoothCcTensor.toFun_add, SmoothCcTensor.toFun_sub,
     SmoothCcTensor.toFun_smul, Pi.add_apply, Pi.sub_apply, Pi.smul_apply,
     tensorInnerPointwise_add_left, tensorInnerPointwise_add_right,
@@ -691,30 +686,30 @@ theorem ricciDeTurckTopOrderBilinearPairing_inner
     (g : SmoothRiemannianMetric I M) (T P U V : SmoothCcTensor g 0 2)
     {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) delta)
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (qA qB : Fin 4 → Equiv.Perm (Fin 4))
     (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real)
     (s : Real) :
     Inner.inner Real V
-        (operatorFieldApply (I := I) (M := M) g 2 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 2 2
           (ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
             qA qB q epsilon s) P) =
       Inner.inner Real
         (ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V hdelta hdeltaZ
           qA qB q epsilon s)
-        (iteratedCovGrad (I := I) g 0 2 2 U) := by
+        (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 U) := by
   rw [ricciDeTurckTopOrderBilinearPairingCoefficient, ricciDeTurckTopOrderPairingCoefficientForJet, ricciDeTurckTopOrderBilinearPairingAdjoint]
   rw [Fin.sum_univ_three, Fin.sum_univ_three]
   simp only [riemannTopOrderPairingCoefficient,
-    operatorFieldApplication_add_left, operatorFieldApplication_sub_left, operatorFieldApplication_smul_left,
+    OperatorField.Basic.Spectral.operatorFieldApplication_add_left, OperatorField.Basic.Spectral.operatorFieldApplication_sub_left, OperatorField.Basic.Spectral.operatorFieldApplication_smul_left,
     inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
     real_inner_smul_left, real_inner_smul_right]
   simp_rw [topOrderBilinearPairing_inner (I := I) (M := M) g]
 
-end IntrinsicSpectral
-end RicciFlow
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder
 
 end

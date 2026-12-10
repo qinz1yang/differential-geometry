@@ -84,7 +84,7 @@ theorem exists_isOpen_superset_of_isCompact_embedded_level
     (ContinuousLinearEquiv.isManifold_transContinuousLinearEquiv_iff (I := IE) eE).mpr hMInt
   let _ : J.Boundaryless := ModelWithCorners.boundaryless_transContinuousLinearEquiv IE eE
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I O.isOpen)
   let f' : O → ℝ := fun x => f x
   have hfat : ∀ x : O, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x :=
     fun x => hf.contMDiffAt (O.isOpen.mem_nhds x.2)

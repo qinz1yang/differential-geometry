@@ -4,6 +4,8 @@ public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Analysis.FiniteDimensional.OfFactFinrank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ShrinkingCylinder
 
+open DifferentialGeometry.Analysis.TimeInterval
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -11,7 +13,7 @@ noncomputable section
 open Set Filter Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 
@@ -55,7 +57,7 @@ theorem shrinkingCylinderMetric_affine {t : ℝ} (ht : t < 1) :
   ring
 
 def shrinkingCylinderSolutionOn :
-    SolutionFamily (I := (𝓡 2).prod 𝓘(ℝ)) (M := Metric.sphere (0 : E) 1 × ℝ) :=
+    SolutionBasic.SolutionFamily (I := (𝓡 2).prod 𝓘(ℝ)) (M := Metric.sphere (0 : E) 1 × ℝ) :=
   { metric := shrinkingCylinderMetric (E := E) }
 
 theorem shrinkingCylinderMetric_complete (t : ℝ) :

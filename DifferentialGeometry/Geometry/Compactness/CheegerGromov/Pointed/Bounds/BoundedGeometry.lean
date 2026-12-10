@@ -6,8 +6,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
@@ -17,8 +15,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
+
 
 open scoped _root_.Manifold ContDiff
 
@@ -35,7 +33,7 @@ def HasCurvDerivBound
   letI : IsManifold I ∞ X.M := X.smooth
   letI : SigmaCompactSpace X.M := X.sigmaCompact
   letI : T2Space X.M := X.t2
-  forall x : X.M, curvDerivNorm (I := I) k X.metric x <= C
+  forall x : X.M, CurvatureOperator.Derivatives.curvDerivNorm (I := I) k X.metric x <= C
 
 namespace HasCurvDerivBound
 
@@ -68,7 +66,7 @@ theorem apply_le
     letI : SigmaCompactSpace X.M := X.sigmaCompact
     letI : T2Space X.M := X.t2
     ∀ (x : X.M) (v : Fin (k + 4) -> TangentSpace I x),
-      |curvCovDeriv (I := I) (M := X.M) X.metric k x v| <=
+      |CurvatureOperator.Derivatives.curvCovDeriv (I := I) (M := X.M) X.metric k x v| <=
         C * ∏ a : Fin (k + 4),
           Real.sqrt (X.metric.inner x (v a) (v a)) := by
   let : TopologicalSpace X.M := X.topology
@@ -78,11 +76,11 @@ theorem apply_le
   let : T2Space X.M := X.t2
   intro x v
   calc
-    |curvCovDeriv (I := I) (M := X.M) X.metric k x v| <=
-        curvDerivNorm (I := I) (M := X.M) k X.metric x *
+    |CurvatureOperator.Derivatives.curvCovDeriv (I := I) (M := X.M) X.metric k x v| <=
+        CurvatureOperator.Derivatives.curvDerivNorm (I := I) (M := X.M) k X.metric x *
           ∏ a : Fin (k + 4),
             Real.sqrt (X.metric.inner x (v a) (v a)) :=
-      curv_apply_le (I := I) X.metric k x v
+      CurvatureOperator.Derivatives.curv_apply_le (I := I) X.metric k x v
     _ <= C * ∏ a : Fin (k + 4),
           Real.sqrt (X.metric.inner x (v a) (v a)) :=
       mul_le_mul_of_nonneg_right (hX x)
@@ -128,7 +126,7 @@ theorem riemann_op_le
       Real.sqrt (P.metric.inner x Z Z)
   have hC : 0 <= C := by
     exact (Real.sqrt_nonneg
-      (curvDerivNormSq (I := I) (M := P.M) 0 P.metric x)).trans (hP x)
+      (CurvatureOperator.Derivatives.curvDerivNormSq (I := I) (M := P.M) 0 P.metric x)).trans (hP x)
   have hA : 0 <= A := by
     dsimp [A]
     positivity
@@ -136,7 +134,7 @@ theorem riemann_op_le
     HasCurvDerivBound.inner_self_nonneg (I := I) P.metric x R
   have hbound := apply_le (I := I) P hP x
     (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z R)
-  rw [curvZero_apply] at hbound
+  rw [CurvatureOperator.Derivatives.curvZero_apply] at hbound
   have hprod :
       (∏ a : Fin 4,
           Real.sqrt (P.metric.inner x
@@ -191,7 +189,7 @@ theorem nabla_riemann_op_le
       Real.sqrt (P.metric.inner x Z Z)
   have hC : 0 <= C := by
     exact (Real.sqrt_nonneg
-      (curvDerivNormSq (I := I) (M := P.M) 1 P.metric x)).trans (hP x)
+      (CurvatureOperator.Derivatives.curvDerivNormSq (I := I) (M := P.M) 1 P.metric x)).trans (hP x)
   have hA : 0 <= A := by
     dsimp [A]
     positivity
@@ -199,7 +197,7 @@ theorem nabla_riemann_op_le
     HasCurvDerivBound.inner_self_nonneg (I := I) P.metric x R
   have hbound := apply_le (I := I) P hP x
     (DifferentialGeometry.Geometry.Curvature.vec5 (I := I) D X Y Z R)
-  rw [curvOne_apply] at hbound
+  rw [CurvatureOperator.Derivatives.curvOne_apply] at hbound
   have hprod :
       (∏ a : Fin 5,
           Real.sqrt (P.metric.inner x
@@ -232,7 +230,7 @@ theorem rm04Bound_of_curv0
     letI : IsManifold I ∞ X.M := X.smooth
     letI : SigmaCompactSpace X.M := X.sigmaCompact
     letI : T2Space X.M := X.t2
-    Geometry.Riemannian.VolumeComparison.Rm04GlobalBound
+    Comparison.Volume.Ball.Rm04GlobalBound
       (I := I) (M := X.M) X.metric C := by
   let : TopologicalSpace X.M := X.topology
   let : ChartedSpace H X.M := X.charted
@@ -240,8 +238,8 @@ theorem rm04Bound_of_curv0
   let : SigmaCompactSpace X.M := X.sigmaCompact
   let : T2Space X.M := X.t2
   intro x
-  simpa [Geometry.Riemannian.VolumeComparison.Rm04GlobalBound,
-    HasCurvDerivBound, curvDerivNorm, curvDerivNormSq, curvCovDeriv,
+  simpa [Comparison.Volume.Ball.Rm04GlobalBound,
+    HasCurvDerivBound, CurvatureOperator.Derivatives.curvDerivNorm, CurvatureOperator.Derivatives.curvDerivNormSq, CurvatureOperator.Derivatives.curvCovDeriv,
     DifferentialGeometry.Geometry.Curvature.metricRm04_apply] using hX x
 
 structure BoundedGeometry
@@ -258,7 +256,7 @@ theorem rm04Bound_of_geom
     letI : IsManifold I ∞ X.M := X.smooth
     letI : SigmaCompactSpace X.M := X.sigmaCompact
     letI : T2Space X.M := X.t2
-    Geometry.Riemannian.VolumeComparison.Rm04GlobalBound
+    Comparison.Volume.Ball.Rm04GlobalBound
       (I := I) (M := X.M) X.metric (hX.C 0) :=
   rm04Bound_of_curv0 (I := I) X (hX.bound 0)
 
@@ -290,9 +288,9 @@ theorem rm04Bound_of_seq
     letI : IsManifold I ∞ (X.obj i).M := (X.obj i).smooth
     letI : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
     letI : T2Space (X.obj i).M := (X.obj i).t2
-    Geometry.Riemannian.VolumeComparison.Rm04GlobalBound
+    Comparison.Volume.Ball.Rm04GlobalBound
       (I := I) (M := (X.obj i).M) (X.obj i).metric (hX.C 0) :=
   rm04Bound_of_curv0 (I := I) (X.obj i) (hX.bound i 0)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds

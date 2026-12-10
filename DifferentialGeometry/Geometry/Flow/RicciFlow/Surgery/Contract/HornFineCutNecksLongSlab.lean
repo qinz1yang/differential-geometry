@@ -17,11 +17,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -99,11 +100,11 @@ theorem TerminalLimitMetric.exists_normalizedNeck_of_eventually_strongNeck
     (L : G.TerminalLimitMetric) {Ctime : ℝ≥0} {q : ℝ} (hq : 0 < q)
     (hderiv : G.DerivativeBoundBefore Ctime q s) {phi : ℝ → ℝ}
     (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
-    (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) phi)
+    (hpinch : RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s) phi)
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x) {εc : ℝ} (hεc : 0 < εc)
     (hεc2 : εc < 1 / 2)
-    (hev : ∀ᶠ τ in 𝓝[<] s, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) (εc / 8) x.1 τ)) :
-    ∃ N : NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
+    (hev : ∀ᶠ τ in 𝓝[<] s, Nonempty (RicciFlow.Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) (εc / 8) x.1 τ)) :
+    ∃ N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
   obtain ⟨τs, hτs⟩ := (𝓝[<] s).exists_seq_tendsto
   obtain ⟨n₀, hn₀⟩ := eventually_atTop.mp (hτs.eventually hev)
   have hτ' : Tendsto (fun n => τs (n + n₀)) atTop (𝓝[<] s) :=
@@ -127,7 +128,7 @@ theorem TerminalLimitMetric.exists_normalizedNeck_of_eventually_strongNeck
     hfit _ hk (fun n => (hn₀ (n + n₀) (by omega)).some)).exists
   exact ⟨N, hN⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
@@ -243,12 +244,12 @@ theorem eventually_strongNeck_of_terminal_window
     (hev : ∀ᶠ τ in 𝓝[<] s, Q₀ ≤ G.flow.scalar τ x.1 →
       H.time (Fin.last H.eventCount) ≤ τ - θ / G.flow.scalar τ x.1 →
       Perelman.PhiAlmostNonnegative G.flow (Icc (τ - θ / G.flow.scalar τ x.1) τ) phi →
-      (∀ (τ' : (RealTimeInterval.closedOpen _ s G.lt).FlowTime)
-        (B : Perelman.FlowMetricBall G.flow τ'),
+      (∀ (τ' : (Analysis.TimeInterval.RealTimeInterval.closedOpen _ s G.lt).FlowTime)
+        (B : Noncollapsing.FlowMetricBall G.flow τ'),
         τ - θ / G.flow.scalar τ x.1 ≤ τ' → (τ' : ℝ) ≤ τ → B.radius ≤ ρ →
           B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ) →
-      Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) δ x.1 τ)) :
-    ∀ᶠ τ in 𝓝[<] s, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) δ x.1 τ) := by
+      Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) δ x.1 τ)) :
+    ∀ᶠ τ in 𝓝[<] s, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) δ x.1 τ) := by
   set R := metricScalarAt L.metric x with hRdef
   have hlate : H.time (Fin.last H.eventCount) + 2 * θ / R < s := by
     have h : 2 * θ / R < s - H.time (Fin.last H.eventCount) := by
@@ -279,7 +280,8 @@ theorem eventually_strongNeck_of_terminal_window
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -328,10 +330,10 @@ theorem exists_fineCutNecks_of_long_terminal_slab :
       DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ εbar : ℝ, εbar ≤ εcone →
     ∀ {εc : ℝ}, 0 < εc → εc < 1 / 2 →
     ∃ K θ : ℝ, 1 ≤ K ∧ 0 < θ ∧
-    ∀ (H : RetainedCoreHistory.{u})
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u})
       (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-      (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint) (parameters : CutoffParameters)
+      (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint) (parameters : Surgery.Topology.CutoffParameters)
       (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount)) (q : ℝ),
       H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
@@ -356,7 +358,7 @@ theorem exists_fineCutNecks_of_long_terminal_slab :
   obtain ⟨eta, heta, hthr⟩ :=
     exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt.{u}
   obtain ⟨εcone, hεcone, hballs⟩ :=
-    RetainedCoreHistory.exists_terminal_scalar_bound_on_ball_of_slab.{u}
+    Surgery.Topology.RetainedCoreHistory.exists_terminal_scalar_bound_on_ball_of_slab.{u}
   refine ⟨eta, εcone, heta, hεcone, ?_⟩
   intro κ ρ hκ hρ C1 C2 Ctime Cgrad phi hphi εbar hεbar εc hεc hεc2
   obtain ⟨A, Q₀, θB, hA, hQ₀, hθB, hstrong⟩ :=
@@ -416,4 +418,4 @@ theorem exists_fineCutNecks_of_long_terminal_slab :
     (fun y t ht hy => hderivG y t ht (hmono.trans_lt hy)) hphi hpinchG x hR hεc hεc2 hev2
   exact ⟨εc, _, Nf, hNf, le_rfl, le_rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

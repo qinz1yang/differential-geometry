@@ -12,14 +12,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.RicciFlow
 
 theorem isSolutionOn_const_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c)
-    (D : RealTimeInterval) :
-    IsSolutionOn (SolutionFamily.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc
+    (D : Analysis.TimeInterval.RealTimeInterval) :
+    IsSolutionOn (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc
       (DifferentialGeometry.euclideanMetric (E := ℝ)))) D := by
   refine isSolutionOn_const_of_ricciTensor_eq_zero (DifferentialGeometry.scaleMetric
     (I := 𝓘(ℝ, ℝ)) c hc (DifferentialGeometry.euclideanMetric (E := ℝ))) ?_ D
@@ -37,9 +35,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem isSolutionOn_prod_scaleMetric_euclideanMetric [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (c : ℝ) (hc : 0 < c) :
-    IsSolutionOn (S.prod (SolutionFamily.const (DifferentialGeometry.scaleMetric
+    IsSolutionOn (S.prod (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (DifferentialGeometry.scaleMetric
       (I := 𝓘(ℝ, ℝ)) c hc (DifferentialGeometry.euclideanMetric (E := ℝ))))) D :=
   isSolutionOn_prod S hS _ (isSolutionOn_const_scaleMetric_euclideanMetric c hc D)
 

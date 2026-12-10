@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Neck.CapProfile
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.LinearAlgebra.AffineSpace.Slope
 
+open DifferentialGeometry.Geometry.Neck
+
 @[expose] public section
 
 
@@ -17,7 +19,7 @@ open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Neck
 
 def terminalAngleDeficit (s : ℝ) : ℝ := Real.pi / 2 - angle (transitionEnd - s)
 

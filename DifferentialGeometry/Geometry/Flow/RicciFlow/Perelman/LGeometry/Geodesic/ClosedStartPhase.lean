@@ -18,18 +18,18 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 open DifferentialGeometry.Analysis.ODE.Flow
-open DifferentialGeometry.Tensor.Coordinates (extChartAt_source_eq_chartAt_source
+open DifferentialGeometry.Geometry.Coordinates.Frame (extChartAt_source_eq_chartAt_source
   trivializationAt_baseSet_eq_chartAt_source)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D D₁ D₂ : RealTimeInterval}
+  {D D₁ D₂ : Analysis.TimeInterval.RealTimeInterval}
 
-theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : SolutionFamily (I := I) (M := M))
+theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {J : Set ℝ}
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
@@ -55,17 +55,17 @@ theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : SolutionFamily (I := I) 
   let christ : ℝ × (E × E) → E := fun p =>
     ∑ k : Fin (Module.finrank ℝ E),
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) (S.metric (T - p.1 ^ 2)) x0 i j k p.2.1 *
+          ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric (T - p.1 ^ 2)) x0 i j k p.2.1 *
             chartCoord (E := E) i p.2.2 * chartCoord (E := E) j p.2.2) •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k
   let gradC : ℝ × (E × E) → E := fun p =>
     ∑ i : Fin (Module.finrank ℝ E),
       (∑ j : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) (S.metric (T - p.1 ^ 2)) x0 i j p.2.1 *
           (let x := (extChartAt I x0).symm p.2.1
            mvfderiv (I := I) (S.scalar (T - p.1 ^ 2)) x
-             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x))) •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i
+             (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x))) •
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i
   let ricC : ℝ × (E × E) → E := fun p =>
     ∑ i : Fin (Module.finrank ℝ E),
       (∑ j : Fin (Module.finrank ℝ E),
@@ -74,21 +74,21 @@ theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : SolutionFamily (I := I) 
             chartCoord (E := E) k p.2.2 *
               (let x := (extChartAt I x0).symm p.2.1
                S.ricciAt (T - p.1 ^ 2) x
-                 (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x)
-                   (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x)))) •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i
+                 (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x)
+                   (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x)))) •
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i
   let rhs : ℝ × (E × E) → E × E := fun p =>
     (p.2.2, -christ p + ((2 * p.1 ^ 2) • gradC p - (4 * p.1) • ricC p))
   have hinv (i j : Fin (Module.finrank ℝ E)) : ContDiffWithinAt ℝ ∞
       (fun p : ℝ × (E × E) =>
         chartInvGramOnE (I := I) (S.metric (T - p.1 ^ 2)) x0 i j p.2.1) Ω q :=
     hcomp (fun r => chartInvGramOnE (I := I) (S.metric r.1) x0 i j r.2)
-      (chartInvGramOnE_contDiffWithinAt S.metric x0 hG i j hbq.1 hbq.2)
+      (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartInvGramOnE_contDiffWithinAt S.metric x0 hG i j hbq.1 hbq.2)
   have hchrist (i j k : Fin (Module.finrank ℝ E)) : ContDiffWithinAt ℝ ∞
       (fun p : ℝ × (E × E) =>
-        chartChristoffel (I := I) (S.metric (T - p.1 ^ 2)) x0 i j k p.2.1) Ω q :=
-    hcomp (fun r => chartChristoffel (I := I) (S.metric r.1) x0 i j k r.2)
-      (chartChristoffel_contDiffWithinAt S.metric x0 hG i j k hbq.1 hbq.2)
+        ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric (T - p.1 ^ 2)) x0 i j k p.2.1) Ω q :=
+    hcomp (fun r => ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric r.1) x0 i j k r.2)
+      (DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.chartChristoffel_contDiffWithinAt S.metric x0 hG i j k hbq.1 hbq.2)
   have hcoord (i : Fin (Module.finrank ℝ E)) :
       ContDiffWithinAt ℝ ∞ (fun p : ℝ × (E × E) => chartCoord (E := E) i p.2.2) Ω q := by
     simpa only [chartCoordCLM_apply, Function.comp_def] using
@@ -98,14 +98,14 @@ theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : SolutionFamily (I := I) 
       (fun p : ℝ × (E × E) =>
         let x := (extChartAt I x0).symm p.2.1
         mvfderiv (I := I) (S.scalar (T - p.1 ^ 2)) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x)) Ω q :=
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x)) Ω q :=
     hcomp _ ((S.chartScalarDeriv_contDiffOn_of_jointContMDiffOn hmetric x0 j) (base q) hbq)
   have hric (k j : Fin (Module.finrank ℝ E)) : ContDiffWithinAt ℝ ∞
       (fun p : ℝ × (E × E) =>
         let x := (extChartAt I x0).symm p.2.1
         S.ricciAt (T - p.1 ^ 2) x
-          (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x))) Ω q :=
+          (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x))) Ω q :=
     hcomp _ ((S.chartRicci_contDiffOn_of_jointContMDiffOn hmetric x0 k j) (base q) hbq)
   have hchristC : ContDiffWithinAt ℝ ∞ christ Ω q := by
     refine ContDiffWithinAt.sum fun k _ => ?_
@@ -149,7 +149,7 @@ theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : SolutionFamily (I := I) 
       let cv : ∀ y : M, TangentSpace I y →ₗ[Real] Real := fun y =>
         (mfderiv I 𝓘(Real, Real) (S.scalar t) y).toLinearMap
       have hsharp := trivToE_metricSharp (I := I) g x0 cv hxbase
-      change trivToE (I := I) x0 x (metricSharp (I := I) g x (cv x)) = _
+      change trivToE (I := I) x0 x (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x)) = _
       rw [hsharp]
       simp only [gradC, cv, t, g, x, chartInvGramOnE_def,
         DifferentialGeometry.mvfderiv_real_eq_mfderiv]
@@ -158,16 +158,16 @@ theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : SolutionFamily (I := I) 
       congr 1
     have hric_comp (j : Fin (Module.finrank Real E)) :
         ricciTensor (I := I) g x A
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x) =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x) =
           ∑ k : Fin (Module.finrank Real E),
             chartCoord (E := E) k p.2.2 *
               S.ricciAt t x
-                (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+                (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
                     (I := I) x0 j x)) := by
       have hA : A = ∑ k : Fin (Module.finrank Real E),
           chartCoord (E := E) k p.2.2 •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x := by
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x := by
         have hcoordA : trivToE (I := I) x0 x A = p.2.2 := by
           exact (trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hxbase p.2.2
         have hrec := chartBasisVecFiber_recompose (I := I) x0 hxbase A
@@ -179,17 +179,17 @@ theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : SolutionFamily (I := I) 
       rw [map_smul, smul_apply, smul_eq_mul]
       congr 1
       exact (metricRicciAt_apply_eq_ricciTensor (I := I) g x
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x)).symm
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x)).symm
     have hric_eq :
         trivToE (I := I) x0 x
-            (metricSharp (I := I) g x
+            (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x
               ((ricciTensor (I := I) g x A).toLinearMap)) = ricC p := by
       let cv : ∀ y : M, TangentSpace I y →ₗ[Real] Real := fun y =>
         (ricciTensor (I := I) g y
           (trivFromE (I := I) x0 y p.2.2)).toLinearMap
       have hsharp := trivToE_metricSharp (I := I) g x0 cv hxbase
-      change trivToE (I := I) x0 x (metricSharp (I := I) g x (cv x)) = _
+      change trivToE (I := I) x0 x (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x)) = _
       rw [hsharp]
       simp only [ricC, cv, t, g, x, chartInvGramOnE_def]
       refine Finset.sum_congr rfl ?_
@@ -199,20 +199,20 @@ theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : SolutionFamily (I := I) 
       intro j _
       change chartInvGramMatrix (I := I) g x0 x i j *
           ricciTensor (I := I) g x A
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x) =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x) =
         chartInvGramMatrix (I := I) g x0 x i j *
           ∑ k : Fin (Module.finrank Real E),
             chartCoord (E := E) k p.2.2 *
               S.ricciAt t x
-                (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x))
+                (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x))
       rw [hric_comp j]
     have haccel_eq :
         trivToE (I := I) x0 x (lRegularizedAccel S T p.1 x A) =
           (2 * p.1 ^ 2) • gradC p - (4 * p.1) • ricC p := by
       change trivToE (I := I) x0 x
         ((2 * p.1 ^ 2) • gradientFun (I := I) g (S.scalar t) x -
-          (4 * p.1) • metricSharp (I := I) g x
+          (4 * p.1) • DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x
             ((ricciTensor (I := I) g x A).toLinearMap)) = _
       rw [map_sub, map_smul, map_smul, hgrad_eq, hric_eq]
     change lPhaseField S T x0 p.1 p.2 = rhs p
@@ -226,11 +226,11 @@ theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : SolutionFamily (I := I) 
         -christ p + ((2 * p.1 ^ 2) • gradC p - (4 * p.1) • ricC p)
     rw [show chartChristoffelContraction (I := I)
         (S.metric (T - p.1 ^ 2)) x0 p.2.2 p.2.2 p.2.1 = christ p by
-          simpa only [SolutionFamily.family_metric, t, g] using hchrist_eq]
+          simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, t, g] using hchrist_eq]
     rw [haccel_eq]
   exact hrhs.congr heq (heq q hq)
 
-theorem lPhaseField_contDiffAt_of_jointContMDiffOn (S : SolutionFamily (I := I) (M := M))
+theorem lPhaseField_contDiffAt_of_jointContMDiffOn (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {J : Set ℝ} (hJ : IsOpen J)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
@@ -247,14 +247,14 @@ theorem lPhaseField_contDiffAt_of_jointContMDiffOn (S : SolutionFamily (I := I) 
   exact (lPhaseField_contDiffOn_of_jointContMDiffOn S hmetric T x0).contDiffAt
     (hopen.mem_nhds ⟨ht, hz⟩)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem lPhaseField_congr {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} {T s : ℝ}
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem lPhaseField_congr {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T s : ℝ}
     (h : S₁.metric (T - s ^ 2) = S₂.metric (T - s ^ 2)) (x0 : M) :
     lPhaseField S₁ T x0 s = lPhaseField S₂ T x0 s := by
   have hscalar : S₁.scalar (T - s ^ 2) = S₂.scalar (T - s ^ 2) := by
-    unfold SolutionFamily.scalar
+    unfold DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar
     rw [h]
   have hacc : lRegularizedAccel S₁ T s = lRegularizedAccel S₂ T s := by
     funext x A
@@ -262,7 +262,7 @@ theorem lPhaseField_congr {S₁ : SolutionFamily (I := I) (M := M)}
   funext z
   simp only [lPhaseField, h, hacc]
 
-theorem exists_lPhaseFlow_of_start (S : SolutionFamily (I := I) (M := M)) {a c : ℝ} (hac : a < c)
+theorem exists_lPhaseFlow_of_start (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {a c : ℝ} (hac : a < c)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -419,7 +419,7 @@ theorem exists_lPhaseFlow_of_start (S : SolutionFamily (I := I) (M := M)) {a c :
     · have hsq : s ^ 2 ≤ s0 ^ 2 := by nlinarith [hs.2]
       linarith
 
-theorem exists_lPhaseAt_of_start (S : SolutionFamily (I := I) (M := M)) {a c : ℝ} (hac : a < c)
+theorem exists_lPhaseAt_of_start (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {a c : ℝ} (hac : a < c)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -444,10 +444,10 @@ theorem exists_lPhaseAt_of_start (S : SolutionFamily (I := I) (M := M)) {a c : �
     fun z hz s hs => hΨd (s0, z) hz s hs⟩
   exact hΨsm.comp hlift.contDiffOn (fun q hq => ⟨hq.1, hq.2⟩)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem isLRegularizedCurveOn_transfer {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} {T : ℝ} {alpha : ℝ → M} {J : Set ℝ} {x : M}
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+private theorem isLRegularizedCurveOn_transfer {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : ℝ} {alpha : ℝ → M} {J : Set ℝ} {x : M}
     {Z : TangentSpace I x} (h : IsLRegularizedCurveOn S₁ D₁ T alpha J x Z)
     (hreg : ∀ s ∈ J, T - s ^ 2 ∈ D₂.regular)
     (hmetric : ∀ s ∈ J, S₁.metric (T - s ^ 2) = S₂.metric (T - s ^ 2)) :
@@ -455,7 +455,7 @@ private theorem isLRegularizedCurveOn_transfer {S₁ : SolutionFamily (I := I) (
   refine ⟨h.1, h.2.1, fun s hs => ?_⟩
   obtain ⟨-, hdiff, hrep, hacc⟩ := h.2.2 s hs
   have hscalar : S₁.scalar (T - s ^ 2) = S₂.scalar (T - s ^ 2) := by
-    unfold SolutionFamily.scalar
+    unfold DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar
     rw [hmetric s hs]
   have hA : lRegularizedAccel S₁ T s = lRegularizedAccel S₂ T s := by
     funext y A
@@ -464,8 +464,8 @@ private theorem isLRegularizedCurveOn_transfer {S₁ : SolutionFamily (I := I) (
   rw [← hmetric s hs, ← hA]
   exact hacc
 
-theorem lRegularizedDomain_subset_of_metric_eq {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} {T : ℝ} (hreg : D₁.regular ⊆ D₂.regular)
+theorem lRegularizedDomain_subset_of_metric_eq {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : ℝ} (hreg : D₁.regular ⊆ D₂.regular)
     (hmetric : ∀ t ∈ D₁.regular, S₁.metric t = S₂.metric t)
     (x : M) (Z : TangentSpace I x) :
     lRegularizedDomain S₁ D₁ T x Z ⊆ lRegularizedDomain S₂ D₂ T x Z := by
@@ -474,8 +474,8 @@ theorem lRegularizedDomain_subset_of_metric_eq {S₁ : SolutionFamily (I := I) (
     (fun r hr => hreg (halpha.2.2 r hr).1)
     (fun r hr => hmetric _ (halpha.2.2 r hr).1)⟩
 
-theorem lRegularizedCurve_eqOn_of_metric_eq {S₁ : SolutionFamily (I := I) (M := M)}
-    {S₂ : SolutionFamily (I := I) (M := M)} (hS₁ : IsSolutionOn S₁ D₁) {T : ℝ}
+theorem lRegularizedCurve_eqOn_of_metric_eq {S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS₁ : IsSolutionOn S₁ D₁) {T : ℝ}
     (hreg : D₁.regular ⊆ D₂.regular)
     (hmetric : ∀ t ∈ D₁.regular, S₁.metric t = S₂.metric t)
     (x : M) (Z : TangentSpace I x) :

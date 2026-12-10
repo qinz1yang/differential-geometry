@@ -23,7 +23,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 def diskClosedCellHomeomorph : Disk 2 ≃ₜ ClosedCell 2 where
   toFun x := ⟨x.1, mem_closedBall_zero_iff.mp x.2⟩

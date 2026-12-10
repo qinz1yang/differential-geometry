@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace CompactSourceFaceProbe
+
 
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
   {src srcBd : CompactLabelOf K K' → Set E3}
@@ -70,6 +70,6 @@ theorem vertex_ball_boundary_thin
         src r ⊆ src c → src c ⊆ srcBd (.vertexBall w) → c = a ∨ c = b := by
   exact compact_boundary_thin hcut hr rfl hrw
 
-end CompactSourceFaceProbe
+
 
 end DifferentialGeometry.Topology.PiecewiseLinear

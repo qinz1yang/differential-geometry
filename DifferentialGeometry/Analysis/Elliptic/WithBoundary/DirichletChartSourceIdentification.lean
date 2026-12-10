@@ -14,8 +14,8 @@ open scoped ENNReal Topology
 
 open Bundle Manifold
 open scoped ContDiff Manifold NNReal
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -148,7 +148,7 @@ private theorem smoothScalarDirichlet_chartInverse_bounds
   intro ψ
   let U := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hP : ContDiffOn ℝ (⊤ : ℕ∞) ψ U := by
-    apply (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn α v.smooth).comp
+    apply (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn α v.smooth).comp
       (toEuclidean (E := EuN)).symm.contDiff.contDiffOn
     rintro z ⟨y, hy, rfl⟩
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using interior_subset hy
@@ -274,4 +274,4 @@ theorem integral_chart_source_dual_eq_of_compact_flux_pairing
   rw [hl, hb, hflux] at h
   exact h
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

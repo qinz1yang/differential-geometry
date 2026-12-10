@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w
 variable {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
@@ -27,7 +27,7 @@ theorem eventually_prescribed_kleinerLott_approximation_of_component_convergence
       ∀ j, ∀ x : BallCarrier (p i) (R i), dist x.val (p i) ≤ S →
         |h i x.val j - (e ((f i).toFun x)).fst j| < η)
     {δ : ℝ} (hδ : 0 < δ) (hδone : δ < 1) :
-    ∀ᶠ i in atTop, ∃ ψ : KleinerLottApprox (p i) (e q) δ,
+    ∀ᶠ i in atTop, ∃ ψ : KleinerLottApproximation.KleinerLottApprox (p i) (e q) δ,
       ∀ x : X i, (ψ.toFun x).fst = h i x := by
   apply eventually_prescribed_kleinerLott_approximation e f hR hε h hp _ hδ hδone
   intro S η hη
@@ -68,7 +68,7 @@ theorem eventually_distance_coordinates_kleinerLott_approximation
       ∀ j, ∀ x : BallCarrier (p i) (R i), dist x.val (p i) ≤ S →
         |dist (p i) (a i j) - dist x.val (a i j) - (e ((f i).toFun x)).fst j| < η)
     {δ : ℝ} (hδ : 0 < δ) (hδone : δ < 1) :
-    ∀ᶠ i in atTop, ∃ ψ : KleinerLottApprox (p i) (WithLp.toLp 2 (0, z)) δ,
+    ∀ᶠ i in atTop, ∃ ψ : KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (0, z)) δ,
       ∀ x : X i, (ψ.toFun x).fst =
         WithLp.toLp 2 (fun j => dist (p i) (a i j) - dist x (a i j)) := by
   let h (i : ℕ) (x : X i) : EuclideanSpace ℝ (Fin k) :=
@@ -82,4 +82,4 @@ theorem eventually_distance_coordinates_kleinerLott_approximation
   rw [← hq]
   exact hh
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

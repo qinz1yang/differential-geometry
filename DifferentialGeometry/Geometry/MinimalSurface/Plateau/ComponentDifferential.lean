@@ -12,8 +12,7 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.RicciFlow.Extinction.Width
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -25,19 +24,19 @@ theorem differential_subtypeVal (U : TopologicalSpace.Opens Q)
     (v : SmoothDisk (I := I) (Q := U)) (u : SmoothDisk (I := I) (Q := Q))
     (hmap : ∀ z, u.map z = (v.map z : Q)) (z : Disk) (X : ℂ) :
     (v.differential z X : E) = (u.differential z X : E) := by
-  have hext : diskExtension u.map = Subtype.val ∘ diskExtension v.map := by
+  have hext : DifferentialGeometry.Geometry.Measure.diskExtension u.map = Subtype.val ∘ DifferentialGeometry.Geometry.Measure.diskExtension v.map := by
     rw [show (u.map : Disk → Q) = (fun z => (v.map z : Q)) from funext hmap]
     exact DifferentialGeometry.Geometry.diskExtension_subtypeVal U v.map
-  have hv : MDifferentiableWithinAt 𝓘(ℝ, ℂ) I (diskExtension v.map)
+  have hv : MDifferentiableWithinAt 𝓘(ℝ, ℂ) I (DifferentialGeometry.Geometry.Measure.diskExtension v.map)
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) :=
     (v.contMDiffOn_extension z z.2).mdifferentiableWithinAt (by simp)
   have hd := DifferentialGeometry.Topology.mfderivWithin_subtypeVal_comp
-    (J := I) U (diskExtension v.map)
+    (J := I) U (DifferentialGeometry.Geometry.Measure.diskExtension v.map)
     (Metric.closedBall (0 : ℂ) 1) (z : ℂ) hv
     (disk_uniqueDiffWithinAt z).uniqueMDiffWithinAt
-  change mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension v.map)
+  change mfderivWithin 𝓘(ℝ, ℂ) I (DifferentialGeometry.Geometry.Measure.diskExtension v.map)
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) X =
-    mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
+    mfderivWithin 𝓘(ℝ, ℂ) I (DifferentialGeometry.Geometry.Measure.diskExtension u.map)
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) X
   rw [hext, hd]
   rfl
@@ -58,4 +57,4 @@ theorem conformal_subtypeVal (g : SmoothRiemannianMetric I Q)
     rw [hd z X, hd z Y, hmap z]
   simp only [hi]
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

@@ -12,13 +12,13 @@ noncomputable section
 open Metric
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 theorem dist_lt_of_kleinerLottApprox_enclosure {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {p : X} {a : Y} {β R S e : ℝ}
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
     (hR : R ≤ β⁻¹) (hres : ∀ x ∈ ball p R, dist (F.toFun x).snd a < S)
     {η : X → ℝ²} (hclose : ∀ x ∈ ball p R, ‖η x - (F.toFun x).fst‖ < e) :
     (∀ x ∈ ball p R, ∀ r, ‖η x‖ < r → dist x p < r + e + S + β) ∧
@@ -83,4 +83,4 @@ theorem dist_lt_of_kleinerLottApprox_enclosure {X Y : Type*} [MetricSpace X] [Me
     have hprod := hdist x hx
     linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

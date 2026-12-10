@@ -13,9 +13,8 @@ noncomputable section
 open Metric
 open scoped ContDiff Topology Manifold
 
-namespace DifferentialGeometry.Analysis.ProjectionIntertwiner
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
-open DifferentialGeometry.Analysis.NearOneSqrt
 
 section RingAlgebra
 
@@ -303,4 +302,4 @@ theorem exists_linearIsometryEquiv_intertwining :
   refine ⟨Unitary.linearIsometryEquiv ⟨_, hmem⟩, fun v => ?_⟩
   exact congrArg (fun L : F →L[ℝ] F => L v) hint
 
-end DifferentialGeometry.Analysis.ProjectionIntertwiner
+end DifferentialGeometry.Analysis.InnerProductSpace

@@ -18,9 +18,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+   DifferentialGeometry.Analysis.Integration.Measure.Riemannian
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
@@ -30,7 +30,7 @@ universe u
 
 theorem volume_transfer_R (C : ℝ) :
     ∃ τ₁ : ℝ, 0 < τ₁ ∧ τ₁ ≤ 1 ∧
-    ∀ (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
+    ∀ (H : EventData.ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
       (p : (H.stageAt t).Carrier)
       (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
         (H.activeStage_mono hat) p) (w r τ K : ℝ),
@@ -51,9 +51,9 @@ theorem volume_transfer_R (C : ℝ) :
             (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ≤
           riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q +
             ENNReal.ofReal (16 * Real.sqrt (C / 3) * Real.sqrt τ * r)) →
-      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
       ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-        ballVolume (H.stageMetric (H.activeStage a) a)
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage a) a)
           (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r / 4) := by
   obtain ⟨τ₁, hτ₁, hτ₁1, hmargin⟩ := exists_volume_transfer_margin C
   refine ⟨τ₁, hτ₁, hτ₁1, ?_⟩
@@ -127,7 +127,7 @@ theorem volume_transfer_R (C : ℝ) :
         ring
   have hcomparison : ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
       ENNReal.ofReal (Real.exp (-6 * τ)) *
-        riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
           (H.stageMetric (H.activeStage t) t) B := by
     apply (ENNReal.ofReal_le_ofReal hnum).trans
     rw [ENNReal.ofReal_mul (Real.exp_pos _).le]
@@ -139,7 +139,7 @@ theorem volume_transfer_R (C : ℝ) :
 
 theorem window_volume_R (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B₀) :
     ∃ τw : ℝ, 0 < τw ∧ τw ≤ 1 ∧
-      ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
+      ∀ (H : EventData.ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
         (r0 τ K w : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0),
@@ -157,7 +157,7 @@ theorem window_volume_R (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B�
               ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
                   (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
                 SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-            ENNReal.ofReal (w * r0 ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+            ENNReal.ofReal (w * r0 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top), (a : ℝ) < v →
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
@@ -165,7 +165,7 @@ theorem window_volume_R (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B�
             metricScalarAt (H.stageMetric (H.activeStage v) v) q ≤
               C₀ * (r0 ^ 2)⁻¹ + B₀ * ((v : ℝ) - a)⁻¹) →
         ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
-          ballVolume (H.stageMetric (H.activeStage a) a)
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage a) a)
             (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4) := by
   set C' : ℝ := C₀ / 2 + B₀ / 2 + 1 with hC'
   have hC'pos : 0 < C' := by positivity
@@ -217,7 +217,7 @@ theorem window_volume_R (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B�
         riemannianEDistOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
           ENNReal.ofReal (3 * r0 / 8) →
-        ∀ w : TangentSpace ThreeModel z,
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
             C' / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w := by
     intro v hav hvt hav' z hz w'
@@ -297,7 +297,7 @@ theorem window_volume_R (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B�
 theorem selected_volume_R
     (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B₀) :
     ∃ τw : ℝ, 0 < τw ∧ τw ≤ 1 ∧
-      ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
+      ∀ (H : EventData.ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
         (r0 τ K w : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0),
@@ -315,7 +315,7 @@ theorem selected_volume_R
               ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
                   (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
                 SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-            ENNReal.ofReal (w * r0 ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+            ENNReal.ofReal (w * r0 ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         ∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ top),
         (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top), (s : ℝ) < v →
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
@@ -328,13 +328,13 @@ theorem selected_volume_R
             (15 * r0 / 32),
         ∀ ρ : ℝ, 0 < ρ → ρ ≤ 17 * r0 / 32 →
           ENNReal.ofReal (w / 10 * (2 / 17) ^ 3 * ρ ^ 3 / Real.exp (25 / 16)) ≤
-            ballVolume (H.stageMetric (H.activeStage s) s) x ρ := by
+            DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage s) s) x ρ := by
   obtain ⟨τw, hτw, hτw1, hW⟩ := window_volume_R C₀ B₀ hC₀ hB₀
   refine ⟨τw, hτw, hτw1, ?_⟩
   intro H top x0 r0 τ K w a hat X hw hr0 hτ hτ0 ha hEvt hRfin hsec hvol s has hst hgood x hx ρ hρ hρr
   have hsecs := hsec s has hst
   have hquarter : ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
-      ballVolume (H.stageMetric (H.activeStage s) s)
+      DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage s) s)
         (X.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hst))
         (r0 / 4) := by
     rcases lt_or_eq_of_le hst with hlt | heq

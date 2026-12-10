@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 
@@ -241,7 +241,7 @@ theorem sphereSharedSeam_target_subset_closure_near :
   subset_closure.trans (closure_sphereSharedSeam_target.trans subset_closure)
 
 theorem sphereProtectionLayer :
-    ProtectionLayer sphereW (BoundaryTori.empty sphereW) sphereEdgeLayer sphereCircleRegion
+    ProtectionLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereEdgeLayer sphereCircleRegion
       sphereSeamLayer sphereRimLayer where
   external_region_disjoint i := i.elim0
   external_handle_disjoint i := i.elim0

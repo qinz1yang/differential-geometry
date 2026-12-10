@@ -7,7 +7,7 @@ public section
 
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -43,4 +43,4 @@ theorem round_normal_inner_eq_radialBilinearForm (K : E →ₗᵢ[ℝ] F)
     2 * ⟪x, w⟫_ℝ * ‖x‖ ^ 2 * ⟪v, x⟫_ℝ *
       (Real.sin_sq_add_cos_sq (‖x‖ * (√2)⁻¹))
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

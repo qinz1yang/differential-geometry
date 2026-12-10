@@ -13,16 +13,16 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 
 section Budget
 
@@ -71,15 +71,15 @@ section SurvivalOrCap
 
 open DifferentialGeometry.Geometry.Metric
 
-def PickedBallTopObs (H : RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) H.toHistory.horizon)
+def PickedBallTopObs (H : Surgery.Topology.RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) H.toHistory.horizon)
     (y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier) (R A Λ : ℝ) : Prop :=
   ∀ x ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y
       (A / Real.sqrt R),
     metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) x ≤ Λ * R
 
-def PickedBallSurvivalOrCap (H : RetainedCoreHistory.{u}) {p : CutoffParameters} {T₀ : ℝ}
+def PickedBallSurvivalOrCap (H : Surgery.Topology.RetainedCoreHistory.{u}) {p : Surgery.Topology.CutoffParameters} {T₀ : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-      GeometricCutoffRecord H.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord H.toHistory i p)
     (phi : ℝ → ℝ) (t : Icc (0 : ℝ) H.toHistory.horizon)
     (y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier) (R A β Λ Dcap θcap : ℝ) :
     Prop :=
@@ -87,15 +87,15 @@ def PickedBallSurvivalOrCap (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
       (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Λ * R)) ∨
     ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ)
       (hl : j.succ ≤ H.toHistory.activeStage t)
-      (B : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (B : Surgery.Topology.BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl y)
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
         (t : ℝ) - H.time j.succ ≤ θcap * (((records j hj).static b).neck.scale)⁻¹
 
-theorem PickedBallSurvivalOrCap.mono_age {H : RetainedCoreHistory.{u}}
-    {p : CutoffParameters} {T₀ : ℝ}
+theorem PickedBallSurvivalOrCap.mono_age {H : Surgery.Topology.RetainedCoreHistory.{u}}
+    {p : Surgery.Topology.CutoffParameters} {T₀ : ℝ}
     {records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-      GeometricCutoffRecord H.toHistory i p}
+      Surgery.Topology.GeometricCutoffRecord H.toHistory i p}
     {phi : ℝ → ℝ} {t : Icc (0 : ℝ) H.toHistory.horizon}
     {y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier} {R A β Λ Dcap θcap θ' : ℝ}
     (hθ : θcap ≤ θ') (h : PickedBallSurvivalOrCap H records phi t y R A β Λ Dcap θcap) :
@@ -106,7 +106,7 @@ theorem PickedBallSurvivalOrCap.mono_age {H : RetainedCoreHistory.{u}}
     exact mul_le_mul_of_nonneg_right hθ
       (inv_nonneg.mpr ((records j hj).static b).neck.scale_pos.le)
 
-theorem RetainedCoreHistory.pickedBall_scalar_le_along_traces (H : RetainedCoreHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.pickedBall_scalar_le_along_traces (H : Surgery.Topology.RetainedCoreHistory.{u})
     {C : ℝ≥0} {qcan : ℝ} {u t : Icc (0 : ℝ) H.toHistory.horizon}
     (hslabs : H.EventSlabsDerivative C qcan (H.toHistory.activeStage t))
     (hcurrent : ∀ i : Fin H.eventCount, i.castSucc = H.toHistory.activeStage t →
@@ -120,7 +120,7 @@ theorem RetainedCoreHistory.pickedBall_scalar_le_along_traces (H : RetainedCoreH
     ∀ x ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y
         (A / Real.sqrt R),
       ∀ (w : Icc (0 : ℝ) H.toHistory.horizon) (_ : u ≤ w) (hwt : w ≤ t)
-        (B : BackwardPointTrace H.toHistory (H.toHistory.activeStage w)
+        (B : Surgery.Topology.BackwardPointTrace H.toHistory (H.toHistory.activeStage w)
           (H.toHistory.activeStage t) (H.toHistory.activeStage_mono hwt) x)
         (v : Icc (0 : ℝ) H.toHistory.horizon) (hwv : w ≤ v) (hvt : v ≤ t),
         metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
@@ -134,27 +134,27 @@ theorem RetainedCoreHistory.pickedBall_scalar_le_along_traces (H : RetainedCoreH
   have htime : (C : ℝ) * (Λ * R) * ((t : ℝ) - w) ≤ 1 / 2 := by
     have := mul_le_mul_of_nonneg_left htw (mul_nonneg C.coe_nonneg hΛR.le)
     linarith
-  exact Topology.RetainedCoreHistory.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_of_footprint H hwt
+  exact Surgery.Topology.RetainedCoreHistory.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_of_footprint H hwt
     B (fun i _ hl v hv hRv => hslabs i (i.castSucc_lt_succ.trans_le hl) _ v hv hRv)
     (fun j y hj _ v hv hRv => hcurrent j hj y v hv hRv)
     (fun h y ht _ v hv hRv => hfinal h ht y v hv hRv) hΛR hqcan (htop x hx) htime v hwv hvt
 
-theorem RetainedCoreHistory.pickedBall_survivalOrCap :
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.pickedBall_survivalOrCap :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
-    ∀ Dstar : ℝ, StandardCap.transitionEnd < Dstar →
+    ∀ Dstar : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dstar →
     ∃ Rrad : ℝ, Dstar + 1 < Rrad ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
     ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ ζ₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
-    ∀ (H : RetainedCoreHistory.{u}) {p : CutoffParameters} {T₀ : ℝ}
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) {p : Surgery.Topology.CutoffParameters} {T₀ : ℝ}
       (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-        GeometricCutoffRecord H.toHistory i p),
+        Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
       (∀ i hi b, ((records i hi).static b).hasCanonicalWindow) →
       Rrad ≤ p.modelRadius → m₀ ≤ p.modelOrder → p.modelAccuracy ≤ ζ₀ →
-    ∀ {pF : CutoffParameters}, (∀ i, GeometricCutoffRecord H.toHistory i pF) →
+    ∀ {pF : Surgery.Topology.CutoffParameters}, (∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i pF) →
     ∀ δbound : ℝ, (∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
         pF.delta (H.time i.succ) ≤ δbound) →
       δbound ≤ δ₀ →
     ∀ (qcan a₀ : ℝ), 0 < qcan →
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ i hi b, qcan ≤ Cbirth * ((records i hi).static b).neck.scale) →
       (∀ i hi b, 1 ≤ a₀ * ((records i hi).static b).neck.scale) →
@@ -176,11 +176,11 @@ theorem RetainedCoreHistory.pickedBall_survivalOrCap :
       0 < R → 0 < A → 0 < β → 1 ≤ Λ * R → (u : ℝ) = t - β / R →
       1 / 4 ≤ θcap → 1 - c / (8 * β * Λ) ≤ θcap → θcap < Θ → Dcap ≤ Dstar →
       qcan ≤ Λ * R → (C : ℝ) * Λ * β ≤ 1 / 2 → PickedBallTopObs H t y R A Λ →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * Λ) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * Λ) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Λ * β) * A < Dcap →
       PickedBallSurvivalOrCap H records phi t y R A β Λ Dcap θcap := by
   obtain ⟨c, hc, hD⟩ :=
-    Topology.RetainedCoreHistory.exists_isTracedRegion_or_capWindowPoint_at_scale_win.{u}
+    Surgery.Topology.RetainedCoreHistory.exists_isTracedRegion_or_capWindowPoint_at_scale_win.{u}
   refine ⟨c, hc, fun Θ hΘ hΘ1 C => ?_⟩
   obtain ⟨Cbirth, hCb, hD⟩ := hD Θ hΘ hΘ1 C
   refine ⟨Cbirth, hCb, fun Dstar hDs => ?_⟩
@@ -199,14 +199,14 @@ end SurvivalOrCap
 
 section SliceContract
 
-def PickedBallTop (Λ Rad : ℝ) (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
+def PickedBallTop (Λ Rad : ℝ) (K : Surgery.Topology.RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
     (w : (K.stage j.castSucc).Carrier) : Prop :=
   ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
     (K.toHistory.event j).incoming.flow.scalar v x ≤
       Λ * (K.toHistory.event j).incoming.flow.scalar v w
 
-def PickedBallWitness (Rad qthr ε C1 C2 : ℝ) (K : RetainedCoreHistory.{u})
+def PickedBallWitness (Rad qthr ε C1 C2 : ℝ) (K : Surgery.Topology.RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier) : Prop :=
   ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
@@ -214,25 +214,25 @@ def PickedBallWitness (Rad qthr ε C1 C2 : ℝ) (K : RetainedCoreHistory.{u})
     ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
       ε C1 C2 x, W.capTubeHasNeckChart ε
 
-def PickedBallGrad (β Rad qthr : ℝ) (Cgrad : ℝ≥0) (K : RetainedCoreHistory.{u})
+def PickedBallGrad (β Rad qthr : ℝ) (Cgrad : ℝ≥0) (K : Surgery.Topology.RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier) : Prop :=
   ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
     ∀ v' ∈ Ioo (K.time j.castSucc) v,
     v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
     qthr < (K.toHistory.event j).incoming.flow.scalar v' x →
-    ∀ ξ : TangentSpace ThreeModel x,
-      |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
+    ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+      |Evolution.Curvature.scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
         Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
           Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
           Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)
 
 def PickedBallWitnessGrad (β Rad qthr ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
-    (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
+    (K : Surgery.Topology.RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
     (w : (K.stage j.castSucc).Carrier) : Prop :=
   PickedBallWitness Rad qthr ε C1 C2 K j v w ∧ PickedBallGrad β Rad qthr Cgrad K j v w
 
-def PickedBallKappa (β Rad ρ κ : ℝ) (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+def PickedBallKappa (β Rad ρ κ : ℝ) (K : Surgery.Topology.RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     (v : ℝ) (w : (K.stage j.castSucc).Carrier) : Prop :=
   ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
     v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
@@ -242,17 +242,17 @@ def PickedBallKappa (β Rad ρ κ : ℝ) (K : RetainedCoreHistory.{u}) (j : Fin 
     ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
     ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
       ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
           (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
           (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b)
 
 def PickedBallShortWindow (β Λ Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
-    (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
+    (K : Surgery.Topology.RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
     (w : (K.stage j.castSucc).Carrier) : Prop :=
   PickedBallTop Λ Rad K j v w ∧ PickedBallWitnessGrad β Rad qthr ε C1 C2 Cgrad K j v w ∧
     PickedBallKappa β Rad ρ κ K j v w
 
-variable {K : RetainedCoreHistory.{u}} {j : Fin K.eventCount} {v : ℝ}
+variable {K : Surgery.Topology.RetainedCoreHistory.{u}} {j : Fin K.eventCount} {v : ℝ}
   {w : (K.stage j.castSucc).Carrier}
 
 theorem PickedBallTop.mono {Λ Λ' Rad Rad' : ℝ}
@@ -312,21 +312,21 @@ section SurvivalOrCapSlice
 
 open DifferentialGeometry.Geometry.Metric
 
-def PickedBallSurvivalOrCapSlice (K : RetainedCoreHistory.{u}) {p : CutoffParameters}
+def PickedBallSurvivalOrCapSlice (K : Surgery.Topology.RetainedCoreHistory.{u}) {p : Surgery.Topology.CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
-      GeometricCutoffRecord K.toHistory i p)
+      Surgery.Topology.GeometricCutoffRecord K.toHistory i p)
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier) (R A β Dcap θcap : ℝ) :
     Prop :=
   (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w (A / Real.sqrt R),
     ∃ (first : Fin (K.eventCount + 1)) (hf : first ≤ j.castSucc), K.time first ≤ v - β / R ∧
-      Nonempty (BackwardPointTrace K.toHistory first j.castSucc hf x)) ∨
+      Nonempty (Surgery.Topology.BackwardPointTrace K.toHistory first j.castSucc hf x)) ∨
   ∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ) (hl : i.succ ≤ j.castSucc)
-    (B : BackwardPointTrace K.toHistory i.succ j.castSucc hl w)
-    (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+    (B : Surgery.Topology.BackwardPointTrace K.toHistory i.succ j.castSucc hl w)
+    (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
     B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
       v - K.time i.succ ≤ θcap * (((records i hT).static b).neck.scale)⁻¹
 
-theorem RetainedCoreHistory.activeStage_eq_castSucc (K : RetainedCoreHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.activeStage_eq_castSucc (K : Surgery.Topology.RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (t : Icc (0 : ℝ) K.toHistory.horizon) (h1 : K.time j.castSucc < t)
     (h2 : (t : ℝ) < K.time j.succ) : K.toHistory.activeStage t = j.castSucc := by
   apply le_antisymm _ (K.toHistory.le_activeStage t j.castSucc h1.le)
@@ -336,36 +336,36 @@ theorem RetainedCoreHistory.activeStage_eq_castSucc (K : RetainedCoreHistory.{u}
   have hle := (K.toHistory.time_strictMono.monotone hs).trans (K.toHistory.activeStage_time_le t)
   exact absurd h2 (not_lt.mpr hle)
 
-theorem RetainedCoreHistory.survival_of_isTracedRegion (K : RetainedCoreHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.survival_of_isTracedRegion (K : Surgery.Topology.RetainedCoreHistory.{u})
     (t : Icc (0 : ℝ) K.toHistory.horizon)
     (y : (K.toHistory.stage (K.toHistory.activeStage t)).Carrier) {ρ τ Krm : ℝ}
     (h : K.toHistory.isTracedRegion t y ρ τ Krm) :
     ∀ x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t) y ρ,
       ∃ (first : Fin (K.eventCount + 1)) (hf : first ≤ K.toHistory.activeStage t),
         K.time first ≤ (t : ℝ) - τ ∧
-        Nonempty (BackwardPointTrace K.toHistory first (K.toHistory.activeStage t) hf x) := by
+        Nonempty (Surgery.Topology.BackwardPointTrace K.toHistory first (K.toHistory.activeStage t) hf x) := by
   obtain ⟨-, -, a, hat, ha, hall⟩ := h
   intro x hx
   obtain ⟨A, -⟩ := hall x hx
   exact ⟨K.toHistory.activeStage a, K.toHistory.activeStage_mono hat,
     (K.toHistory.activeStage_time_le a).trans (le_of_eq ha), ⟨A⟩⟩
 
-theorem RetainedCoreHistory.pickedBall_survivalOrCap_slice :
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.pickedBall_survivalOrCap_slice :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
-    ∀ Dstar : ℝ, StandardCap.transitionEnd < Dstar →
+    ∀ Dstar : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dstar →
     ∃ Rrad : ℝ, Dstar + 1 < Rrad ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
     ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ ζ₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
-    ∀ (H : RetainedCoreHistory.{u}) {p : CutoffParameters} {T₀ : ℝ}
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) {p : Surgery.Topology.CutoffParameters} {T₀ : ℝ}
       (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
-        GeometricCutoffRecord H.toHistory i p),
+        Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
       (∀ i hi b, ((records i hi).static b).hasCanonicalWindow) →
       Rrad ≤ p.modelRadius → m₀ ≤ p.modelOrder → p.modelAccuracy ≤ ζ₀ →
-    ∀ {pF : CutoffParameters}, (∀ i, GeometricCutoffRecord H.toHistory i pF) →
+    ∀ {pF : Surgery.Topology.CutoffParameters}, (∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i pF) →
     ∀ δbound : ℝ, (∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
         pF.delta (H.time i.succ) ≤ δbound) →
       δbound ≤ δ₀ →
     ∀ (qcan a₀ : ℝ), 0 < qcan →
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ i hi b, qcan ≤ Cbirth * ((records i hi).static b).neck.scale) →
       (∀ i hi b, 1 ≤ a₀ * ((records i hi).static b).neck.scale) →
@@ -383,11 +383,11 @@ theorem RetainedCoreHistory.pickedBall_survivalOrCap_slice :
       1 / 4 ≤ θcap → 1 - c / (8 * β * Λ) ≤ θcap → θcap < Θ → Dcap ≤ Dstar →
       qcan ≤ Λ * (H.toHistory.event j).incoming.flow.scalar v w → (C : ℝ) * Λ * β ≤ 1 / 2 →
       PickedBallTop Λ A H j v w →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * Λ) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * Λ) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Λ * β) * A < Dcap →
       PickedBallSurvivalOrCapSlice H records j v w
         ((H.toHistory.event j).incoming.flow.scalar v w) A β Dcap θcap := by
-  obtain ⟨c, hc, hD⟩ := Topology.RetainedCoreHistory.pickedBall_survivalOrCap.{u}
+  obtain ⟨c, hc, hD⟩ := Surgery.Topology.RetainedCoreHistory.pickedBall_survivalOrCap.{u}
   refine ⟨c, hc, fun Θ hΘ hΘ1 C => ?_⟩
   obtain ⟨Cbirth, hCb, hD⟩ := hD Θ hΘ hΘ1 C
   refine ⟨Cbirth, hCb, fun Dstar hDs => ?_⟩
@@ -421,10 +421,10 @@ theorem RetainedCoreHistory.pickedBall_survivalOrCap_slice :
           (A / Real.sqrt ((H.toHistory.event j).incoming.flow.scalar v w)),
         ∃ (first : Fin (H.eventCount + 1)) (hf : first ≤ k),
           H.time first ≤ v - β / (H.toHistory.event j).incoming.flow.scalar v w ∧
-          Nonempty (BackwardPointTrace H.toHistory first k hf x)) ∨
+          Nonempty (Surgery.Topology.BackwardPointTrace H.toHistory first k hf x)) ∨
       ∃ (i : Fin H.eventCount) (hT : T₀ ≤ H.time i.succ) (hl : i.succ ≤ k)
-        (B : BackwardPointTrace H.toHistory i.succ k hl y)
-        (b : (H.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+        (B : Surgery.Topology.BackwardPointTrace H.toHistory i.succ k hl y)
+        (b : (H.toHistory.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - H.time i.succ ≤ θcap * (((records i hT).static b).neck.scale)⁻¹ := by
     intro k hk y hs hc hkl htop'
@@ -445,25 +445,25 @@ theorem RetainedCoreHistory.pickedBall_survivalOrCap_slice :
       (A / Real.sqrt ((H.toHistory.event j).incoming.flow.scalar v w)),
       metricScalarAt (H.toHistory.stageMetric j.castSucc t) x ≤
         Λ * (H.toHistory.event j).incoming.flow.scalar v w := by
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact htop
   have hres := key j.castSucc hact w hslabK hc hne htop'
-  rw [ObservedHistory.stageMetric_castSucc_apply] at hres
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hres
   exact hres
 
 end SurvivalOrCapSlice
 
 section WitnessFromHgood
 
-theorem pickedBallWitness_of_hgood {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{u})
+theorem pickedBallWitness_of_hgood {Cg : ℝ} (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
     {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
-    {seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    {seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
     {Ctime : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : EventData.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) (j : Fin (K n).eventCount) (v : Icc (0 : ℝ) (K n).toHistory.horizon)
     (hv1 : (K n).time j.castSucc < v) (hv2 : (v : ℝ) < (K n).time j.succ)
@@ -539,25 +539,25 @@ theorem pickedBallWitness_of_hgood {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{
             ((K n).toHistory.activeStage_mono (has n))
             ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact hxd
   have hRx' : Cg * R n ≤ metricScalarAt ((K n).toHistory.stageMetric j.castSucc v) x := by
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     exact hRx.le
   have hres := key j.castSucc hact h1 h2 x hxd' hRx'
-  rw [ObservedHistory.stageMetric_castSucc_apply] at hres
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hres
   exact hres
 
 theorem pickedBallWitnessGrad_of_hgood {Cg β : ℝ} {Cgrad : ℝ≥0}
-    (K : ℕ → RetainedCoreHistory.{u})
+    (K : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
     {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
-    {seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+    {seedTrace : ∀ n, Surgery.Topology.BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
       ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n)}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R L : ℕ → ℝ} {eps C1 C2 : ℝ}
     {Ctime : ℝ≥0}
-    (hgood : ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+    (hgood : EventData.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
       seedTrace y R L eps C1 C2 Ctime)
     (n : ℕ) (j : Fin (K n).eventCount) (v : Icc (0 : ℝ) (K n).toHistory.horizon)
     (hv1 : (K n).time j.castSucc < v) (hv2 : (v : ℝ) < (K n).time j.succ)
@@ -583,16 +583,16 @@ end WitnessFromHgood
 
 section Consumers
 
-theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall
     {θ β : ℝ} (hS : ShortTimeScalarBound.{u} θ) (hθβ : θ ≤ β)
-    {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
+    {ε : ℝ} (hεle : ε ≤ Surgery.Topology.coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
-    ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
+    ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap ∧
     Dcap ≤ Rrad ∧ 0 < ζ₀ ∧
-    ∀ (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) {p : CutoffParameters} (T₀ : ℝ)
+    ∀ (K : Surgery.Topology.RetainedCoreHistory.{u}) (j : Fin K.eventCount) {p : Surgery.Topology.CutoffParameters} (T₀ : ℝ)
       (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
-        GeometricCutoffRecord K.toHistory i p),
+        Surgery.Topology.GeometricCutoffRecord K.toHistory i p),
       (∀ i hT b, ((records i hT).static b).hasCanonicalWindow) →
       Rrad ≤ p.modelRadius → 2 ≤ p.modelOrder → p.modelAccuracy ≤ ζ₀ →
       (∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
@@ -611,8 +611,8 @@ theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall
       ∀ qd : ℝ, qd ≤ q → K.EventSlabsDerivative Ctime qd j.castSucc →
       (K.toHistory.event j).incoming.DerivativeBoundBefore Ctime qd v →
       (∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ) (hl : i.succ ≤ j.castSucc)
-        (B : BackwardPointTrace K.toHistory i.succ j.castSucc hl w)
-        (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+        (B : Surgery.Topology.BackwardPointTrace K.toHistory i.succ j.castSucc hl w)
+        (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ θ * (((records i hT).static b).neck.scale)⁻¹) ∨
       ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
@@ -620,7 +620,7 @@ theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w := by
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ₀, hmain⟩ :=
-    Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short hS hεle κ C1 C2 hκ
+    Surgery.Topology.RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short hS hεle κ C1 C2 hκ
       Ctime Cgrad hphi A hA Cq
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ₀, ?_⟩
   intro K j p T₀ records hcan hRr hord hacc hpinch v hv1 hv2 w q ρ hT₀ hq hqC hΛR hΛt hΛρ Rad'
@@ -633,7 +633,7 @@ theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall
     _ (fun x hx => hx) hWG'.1 qd hqd hslab hderG hWG'.2 (hKap.mono hRpos hθβ hRad le_rfl) hcw
 
 theorem capTubeHasNeckChart_scalarDifferential_and_kappa_noncollapsed_of_pickedBall {θ₀ β Rad Rad' Cg Rn ρ κ ε C1 C2 : ℝ} {Cgrad : ℝ≥0}
-    {K : RetainedCoreHistory.{u}} {j : Fin K.eventCount} {v : ℝ}
+    {K : Surgery.Topology.RetainedCoreHistory.{u}} {j : Fin K.eventCount} {v : ℝ}
     {w : (K.stage j.castSucc).Carrier} (hRn : 0 < Rn)
     (hRw : Rn ≤ (K.toHistory.event j).incoming.flow.scalar v w) (hθβ : θ₀ ≤ β)
     (hRad : Rad ≤ Rad')
@@ -649,8 +649,8 @@ theorem capTubeHasNeckChart_scalarDifferential_and_kappa_noncollapsed_of_pickedB
       ∀ v' ∈ Ioo (K.time j.castSucc) v,
       v - θ₀ / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
       Cg * Rn < (K.toHistory.event j).incoming.flow.scalar v' x →
-      ∀ ξ : TangentSpace ThreeModel x,
-        |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
+      ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
           Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
             Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
             Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)) ∧
@@ -662,7 +662,7 @@ theorem capTubeHasNeckChart_scalarDifferential_and_kappa_noncollapsed_of_pickedB
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b)) := by
   have hR := hRn.trans_le hRw
@@ -670,26 +670,26 @@ theorem capTubeHasNeckChart_scalarDifferential_and_kappa_noncollapsed_of_pickedB
   exact ⟨h1, h2, hKap.mono hR hθβ hRad le_rfl⟩
 
 theorem ksw_of_pickedBall {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KappaScalarWindow.{u} θ₀) :
-  ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
+  ∀ {ε : ℝ}, ε ≤ Surgery.Topology.coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
     0 < Cg → ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
     0 < η₃ → 0 < Lc →
     ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ A Dd : ℝ, 1 ≤ A → 0 < Dd → ∃ QB Dcap D₂ : ℝ, 0 ≤ QB ∧
     Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) ≤ D₂ ∧
     ∃ (Λ Rad Rmin ζmin δ₀ : ℝ) (m₀ : ℕ), 1 ≤ Λ ∧ 0 < ζmin ∧ 0 < δ₀ ∧
-    ∀ (K : RetainedCoreHistory.{u}) {p : CutoffParameters} (T₀ : ℝ)
+    ∀ (K : Surgery.Topology.RetainedCoreHistory.{u}) {p : Surgery.Topology.CutoffParameters} (T₀ : ℝ)
       (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
-        GeometricCutoffRecord K.toHistory i p),
+        Surgery.Topology.GeometricCutoffRecord K.toHistory i p),
       (∀ i hT b, ((records i hT).static b).hasCanonicalWindow) →
       Rmin ≤ p.modelRadius → m₀ ≤ p.modelOrder → p.modelAccuracy ≤ ζmin →
       (∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
         (K.toHistory.event i).incoming.flow
         (Ico (K.time i.castSucc) (K.time i.succ) ∩ Ici T₀) phi) →
-    ∀ {pF : CutoffParameters}, (∀ i, GeometricCutoffRecord K.toHistory i pF) →
+    ∀ {pF : Surgery.Topology.CutoffParameters}, (∀ i, Surgery.Topology.GeometricCutoffRecord K.toHistory i pF) →
     ∀ δbound : ℝ, (∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
         pF.delta (K.time i.succ) ≤ δbound) →
       δbound ≤ δ₀ →
     ∀ (qcan a₀ : ℝ), 0 < qcan →
-      (∀ x, InFixedHamiltonIveyRegion (K.initialMetric 0) a₀ x) →
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (K.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (K.initialMetric 0) x) →
       (∀ i hT b, qcan ≤ Cbirth * ((records i hT).static b).neck.scale ∧
         1 ≤ a₀ * ((records i hT).static b).neck.scale) →
@@ -724,16 +724,16 @@ theorem ksw_of_pickedBall {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KappaSca
       (∀ w, riemannianEDistOf (K.toHistory.stageMetric k v)
           z w <
           ENNReal.ofReal (Dd / Real.sqrt Rn) → CWP w →
-        ∃ (Ξ : standardCapWindow D₂ → (K.toHistory.stage k).Carrier)
-          (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) (z₀ : standardCapWindow D₂),
+        ∃ (Ξ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂ → (K.toHistory.stage k).Carrier)
+          (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ) (z₀ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂),
           Injective Ξ ∧ Ξ z₀ = w ∧ ‖z₀.val‖ < Dcap + 1 ∧
           ∃ (lam : ℝ) (hlam : 0 < lam) (Q : StandardSolution) (τw : ℝ),
             τw ∈ Icc (0 : ℝ) (1 / 2) ∧
-            ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
+            ∀ (u : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂) (m : ℕ), m ≤ 2 →
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
-                ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                ((Q.val.metric τw).restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂))
+                (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D₂)) u < η₃) := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
   obtain ⟨Cbirth, hCb, hmain⟩ := hK hεle κ C1 C2 hκ Ctime Cgrad Cg hCg hphi hη₃ hLc
   refine ⟨Cbirth, hCb, fun A Dd hA hDd => ?_⟩
@@ -749,4 +749,4 @@ theorem ksw_of_pickedBall {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KappaSca
 
 end Consumers
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

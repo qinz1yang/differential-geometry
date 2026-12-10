@@ -12,12 +12,11 @@ noncomputable section
 open Filter Manifold MeasureTheory Metric Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Parabolic.Dirichlet
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -182,4 +181,4 @@ theorem exists_lp_second_weak_derivative_of_local_diffQuot_bound_restrict
   · filter_upwards [hW, hvSeq] with t ht hvt
     simpa only [hvt] using ht
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

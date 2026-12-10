@@ -10,14 +10,13 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.Geometry.Neck
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -25,14 +24,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N] [NoncompactSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-namespace SpatialNeckWitness
+
 
 theorem nonempty_ambient_homeomorph
     {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
-    {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
+    {p : N} {epsilon : ℝ} (W : Neck.SpatialNeck.SpatialNeckWitness h yStar p epsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) h) :
     Nonempty (N ≃ₜ E) := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [W.dimension_three]; norm_num⟩
@@ -51,9 +50,9 @@ theorem nonempty_ambient_homeomorph
     rw [edist_dist, riemMetric_dist_eq (I := I)]
     exact ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top (I := I) x y)⟩
   obtain ⟨_S, _s, _hs, _hne, _hcompact, _hconv, _hboundary, _hdim, e, _he⟩ :=
-    DifferentialGeometry.Geometry.Topology.exists_point_soul_diffeomorph h hEnorm hsec p
+    DifferentialGeometry.Geometry.Comparison.Soul.exists_point_soul_diffeomorph h hEnorm hsec p
   exact ⟨e.toHomeomorph⟩
 
-end SpatialNeckWitness
 
-end DifferentialGeometry.Geometry.Neck
+
+end DifferentialGeometry.Geometry.Comparison.Soul

@@ -21,17 +21,17 @@ theorem Homeomorph.image_connectedComponentIn_eq_of_mem_connectedComponentIn
 
 theorem exists_component_of_contractibleLoop {X : Type*} [TopologicalSpace X]
     [LocallyConnectedSpace X] [CompactSpace X]
-    (γ : C(DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, X))
-    (hγ : DifferentialGeometry.RicciFlow.Surgery.Topology.IsContractibleLoop γ) :
+    (γ : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, X))
+    (hγ : DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop γ) :
     ∃ U : TopologicalSpace.Opens X,
       (U : Set X) = connectedComponent (γ 0) ∧ IsClosed (U : Set X) ∧
       IsCompact (U : Set X) ∧ IsConnected (U : Set X) ∧
       (∀ θ, γ θ ∈ (U : Set X)) ∧
       (∀ u : C(closedDisk, X),
         (∀ θ, u (diskBoundary θ) ∈ (U : Set X)) → ∀ z, u z ∈ U) ∧
-      ∃ γ₀ : C(DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, U),
+      ∃ γ₀ : C(DifferentialGeometry.Topology.Homotopy.LoopModel.Circle, U),
         (∀ θ, (γ₀ θ : X) = γ θ) ∧
-          DifferentialGeometry.RicciFlow.Surgery.Topology.IsContractibleLoop γ₀ := by
+          DifferentialGeometry.Topology.Homotopy.LoopModel.IsContractibleLoop γ₀ := by
   let U : TopologicalSpace.Opens X :=
     ⟨connectedComponent (γ 0), isOpen_connectedComponent⟩
   have hγnull : ContinuousMap.Nullhomotopic γ := hγ

@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [IsManifold (I.prod 𝓘(ℝ, ℝ)) ∞ N] [T2Space N]
 
 theorem isSolutionOn_quotientProduct [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) (f : M × ℝ → N)
     (hf : IsLocalDiffeomorph (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) ∞ f)
     (hsurj : Function.Surjective f) (c : ℝ) (hc : 0 < c)
@@ -37,11 +37,11 @@ theorem isSolutionOn_quotientProduct [I.Boundaryless]
       descendedMetric ((S.metric t).prod
         (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) (c ^ 2) (pow_pos hc 2)
           (DifferentialGeometry.euclideanMetric (E := ℝ)))) f hf hsurj (hcompat t)) } :
-        SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := N)) D := by
-  let T : SolutionFamily (I := 𝓘(ℝ, ℝ)) (M := ℝ) :=
-    SolutionFamily.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) (c ^ 2)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := N)) D := by
+  let T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓘(ℝ, ℝ)) (M := ℝ) :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) (c ^ 2)
       (pow_pos hc 2) (DifferentialGeometry.euclideanMetric (E := ℝ)))
-  let P : SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) := S.prod T
+  let P : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) := S.prod T
   have hP : IsSolutionOn P D :=
     isSolutionOn_prod_scaleMetric_euclideanMetric S hS (c ^ 2) (pow_pos hc 2)
   have hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod (I.prod 𝓘(ℝ, ℝ)))

@@ -47,7 +47,7 @@ theorem hessian_apply (cov : CovariantDerivative I F V)
   have hWx : W x = X := by simp [W]
   rw [hessian, ← hWx]
   exact
-    DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+    DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
       I M E (TangentSpace I) F V base cov (cov σ) hDσ hW hY
 
 theorem hessian_congr
@@ -89,12 +89,12 @@ theorem hessian_congr
         (fun y => (⟨y, C σ y⟩ : TotalSpace (E →L[ℝ] F)
           (fun y => TangentSpace I y →L[ℝ] V y))) x :=
       fun h => hDσ (hTotal.mdifferentiableAt_iff.mpr h)
-    change DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGenFun
+    change DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGenFun
         I M E (TangentSpace I) F V B D (D σ) x =
-      DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGenFun
+      DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGenFun
         I M E (TangentSpace I) F V A C (C σ) x
-    simp only [DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGenFun,
-      DifferentialGeometry.HomConnectionGen.MDiffAtHom, hDσ, hCσ, dite_false]
+    simp only [DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGenFun,
+      DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom, hDσ, hCσ, dite_false]
 
 variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
 
@@ -138,7 +138,7 @@ theorem hessian_mem_of_isCovariantlyInvariant
 
 end CovariantDerivative
 
-namespace DifferentialGeometry.HomConnectionGen
+namespace DifferentialGeometry.Geometry.Connection
 
 open CovariantDerivative
 
@@ -159,29 +159,27 @@ theorem homBundleCovariantDerivativeGen_hessian_isSymmetric_of_eventually
     (A : Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     {x : M} (hA : ∀ᶠ y in 𝓝 x, (A y : V y →ₗ[ℝ] V y).IsSymmetric)
     (X Y : TangentSpace I x) :
-    (((homBundleCovariantDerivativeGen I M F V F V cov cov).hessian base A x X Y :
+    (((HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov).hessian base A x X Y :
       V x →L[ℝ] V x) : V x →ₗ[ℝ] V x).IsSymmetric := by
   let : ∀ y, FiniteDimensional ℝ (V y) :=
     fun y => VectorBundle.finiteDimensional ℝ F V y
   let : ∀ y, CompleteSpace (V y) := fun y => FiniteDimensional.completeSpace ℝ (V y)
   obtain ⟨U, hU, hUopen, hxU⟩ := mem_nhds_iff.mp hA
   have h := CovariantDerivative.hessian_mem_of_isCovariantlyInvariant
-    (homBundleCovariantDerivativeGen I M F V F V cov cov) base
+    (HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov) base
     (fun y => selfAdjoint.submodule ℝ (V y →L[ℝ] V y))
-    (homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint cov hcov)
+    (HomBundle.homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint cov hcov)
     A hUopen hxU
     (fun y hy => ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr (hU hy)) X Y
   exact ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp h
 
-end DifferentialGeometry.HomConnectionGen
+end DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -228,7 +226,7 @@ theorem hessian_add_apply_of_contMDiffAt
     CovariantDerivative.hessian_apply (cov := CovariantDerivative.trivial I M ℝ)
         (base := leviCivitaConnection g) (σ := f₂) hD₂ hW u]
   simp only [CovariantDerivative.trivial_apply]
-  rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually u houter]
+  rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_congr_eventually u houter]
   change (mvfderiv (I := I)
       ((fun y => mvfderiv (I := I) f₁ y (W y)) +
         (fun y => mvfderiv (I := I) f₂ y (W y))) x) u -
@@ -301,7 +299,7 @@ theorem hessian_symm_of_torsionFree
   have hleft :
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
           1 cov du x (vec2 (I := I) U V) =
-        nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
           1 cov X du x (fun _ : Fin 1 => Y x) := by
     simpa [du, hXx, hYx, hvecUV] using
       (totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H)
@@ -309,26 +307,26 @@ theorem hessian_symm_of_torsionFree
   have hright :
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
           1 cov du x (vec2 (I := I) V U) =
-        nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
           1 cov Y du x (fun _ : Fin 1 => X x) := by
     simpa [du, hXx, hYx, hvecVU] using
       (totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) 1 cov Y du x (fun _ : Fin 1 => X x))
   have hleft_eval :
-      nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         1 cov X du x (fun _ : Fin 1 => Y x) =
         mvfderiv (I := I) (fun p : M => du p (fun _ : Fin 1 => Y p)) x (X x) -
           du x (fun _ : Fin 1 => covYX) := by
     simpa [covYX] using
-      DifferentialGeometry.Tensor.Coordinates.nabla0SFun_one_eval_smooth_slots
+      DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.nabla0SFun_one_eval_smooth_slots
         (I := I) cov X Y du x
   have hright_eval :
-      nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         1 cov Y du x (fun _ : Fin 1 => X x) =
         mvfderiv (I := I) (fun p : M => du p (fun _ : Fin 1 => X p)) x (Y x) -
           du x (fun _ : Fin 1 => covXY) := by
     simpa [covXY] using
-      DifferentialGeometry.Tensor.Coordinates.nabla0SFun_one_eval_smooth_slots
+      DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.nabla0SFun_one_eval_smooth_slots
         (I := I) cov Y X du x
   have hdu : DuFieldRealizes (I := I) u du := by
     simpa [du] using
@@ -372,10 +370,10 @@ theorem hessian_symm_apply_of_torsionFree
     (hTF : IsTorsionFree (I := I) cov) {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {x : M}
     (X Y : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) :
-    nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         1 cov X (DifferentialGeometry.Geometry.Operator.duSec (I := I) u hu) x
         (fun _ : Fin 1 => Y x) =
-      nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         1 cov Y (DifferentialGeometry.Geometry.Operator.duSec (I := I) u hu) x
         (fun _ : Fin 1 => X x) := by
   let du := DifferentialGeometry.Geometry.Operator.duSec (I := I) (M := M) u hu

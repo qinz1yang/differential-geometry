@@ -11,8 +11,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -20,8 +19,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -46,8 +45,8 @@ theorem edge_face_package_raw (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000) (M₂ : Set X)
-    {N : Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
-    {hh : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
+    {N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
+    {hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²) → ℝ}
     (hhN : ContDiffOn ℝ ∞ hh N)
     (hdef : ∀ y : X, Ĉ.edgeBlockProj y ∈ N → (y ∈ M₂ ↔ 0 ≤ hh (Ĉ.edgeBlockProj y)))
     (hne : ∀ cc : Ĉ.edgeBaseOpens, ∃ w : Ĉ.edgeSource, Ĉ.edgeProj w = cc ∧
@@ -133,9 +132,9 @@ theorem edge_regular_data
           C.slimFacePoints))
     (x₁ : C.edgeSource) (hx₁F : (x₁ : X) ∈ frontier (edgeCarrier C K₃)) :
     let _ := A.edgeChartedSpace1
-    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       C.edgeBlockProj x₁.1 ∈ N ∧
-      ∃ hh : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
+      ∃ hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
         ContDiffOn ℝ ∞ hh N ∧ hh (C.edgeBlockProj x₁.1) = 0 ∧
         (∀ y : X, C.edgeBlockProj y ∈ N →
           (y ∈ edgeCarrier C K₃ ↔ 0 ≤ hh (C.edgeBlockProj y))) ∧
@@ -177,9 +176,9 @@ theorem edge_horizontal_face
       Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}))
     {c₀ : C.edgeBaseOpens} (hc₀ : c₀ ∈ frontier (edgeC2 C K₃)) :
     let _ := A.edgeChartedSpace1
-    ∃ N : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
+    ∃ N : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       C.edgeValB c₀ ∈ N ∧
-      ∃ hh : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
+      ∃ hh : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → ℝ,
         ContDiffOn ℝ ∞ hh N ∧ hh (C.edgeValB c₀) = 0 ∧
         (∀ y : X, C.edgeBlockProj y ∈ N →
           (y ∈ edgeCarrier C K₃ ↔ 0 ≤ hh (C.edgeBlockProj y))) ∧
@@ -252,7 +251,7 @@ theorem edge_disk_in_face
         C.edgeHeight x ≤ 4 * Δ →
         (x : X) ∈ frontier (zspDomain P.toLocalChartFamily P.zero k C.E) ∧
           C.slimMap x.1 ∉ K₃.carrier) ∨
-      (∃ y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+      (∃ y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
         (∃ k : Fin D₃.m, y = D₃.arc k 0 ∨ y = D₃.arc k 1) ∧
         y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3 : Set C.slimBs) ∧
         ∀ x : C.edgeSource, C.edgeProj x = c₀ → C.edgeHeight x ≤ 4 * Δ →

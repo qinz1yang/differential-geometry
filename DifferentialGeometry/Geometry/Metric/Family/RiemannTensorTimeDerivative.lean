@@ -8,12 +8,12 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 open _root_.Bundle
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.TensorField.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators
 
 section MetricFamilyDerivative
@@ -28,10 +28,10 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_rm04_of_coordinate_derivatives
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M))
     (x₀ : M)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (V : (Fin 4 → CoordinateIdx (𝕜 := Real) E) → Real)
     (hD : ∀ m, HasDerivWithinAt
       (fun s : Real ↦ S.rm04 s x₀
@@ -68,4 +68,4 @@ theorem hasDerivWithinAt_rm04_of_coordinate_derivatives
 
 end MetricFamilyDerivative
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

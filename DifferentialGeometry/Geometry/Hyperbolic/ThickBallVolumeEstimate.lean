@@ -19,13 +19,12 @@ open scoped Manifold ContDiff Bundle ENNReal
 open MeasureTheory
 open DifferentialGeometry
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 open DifferentialGeometry.Hyperbolic (HUpper)
-open DifferentialGeometry.LatticeCompactness (thickPart)
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure
-  riemannianVolumeMeasure_image_of_partialIsometry riemannianVolumeMeasure_isOpenPosMeasure)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices (thickPart)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure riemannianVolumeMeasure_isOpenPosMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure (riemannianVolumeMeasure_image_of_partialIsometry)
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
@@ -34,7 +33,7 @@ universe u
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
 local instance ThickBallVolumeEstimate.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
+  LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) Δ
 
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
 local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
@@ -111,13 +110,13 @@ private theorem mglB_injOn {Γ : Subgroup (PO 3 1)} {X : Type*} [TopologicalSpac
     exact (ψ).symm.injective hγ'.symm
   · exfalso
     have hthick := hx γ h1
-    have hiso := HyperbolicAction.po_dist_smul (Nat.le_add_left 1 2) (γ : PO 3 1) ((ψ).symm b) x
-    have hγa : (HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1)
+    have hiso := LorentzModel.po_dist_smul (Nat.le_add_left 1 2) (γ : PO 3 1) ((ψ).symm b) x
+    have hγa : (LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1)
         ((ψ).symm b) = (ψ).symm a := hγ'
     have htri := dist_triangle x ((ψ).symm a)
-      ((HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1) x)
-    change dist ((HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1)
-        ((ψ).symm b)) ((HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1)
+      ((LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1) x)
+    change dist ((LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1)
+        ((ψ).symm b)) ((LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1)
         x) = _ at hiso
     rw [hγa] at hiso
     rw [dist_comm x ((ψ).symm a)] at htri
@@ -164,13 +163,13 @@ private theorem mglB_exists_partialDiffeomorph {ε ρ : ℝ} (hρ0 : 0 < ρ) (h�
         (Φ : Hyperboloid E₃ → H.Carrier) = (e ∘ π[Γ]) ∘ (ψ).symm := by
   have hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ ((e ∘ π[Γ]) ∘ (ψ).symm) :=
     isLocalDiffeomorph_comp he (ψ).symm.isLocalDiffeomorph
-  obtain ⟨Φ, hΦs, _, hΦf⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨Φ, hΦs, _, hΦf⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hf.isLocalDiffeomorphOn (Metric.ball ((ψ) x) ρ)) Metric.isOpen_ball
     ⟨(ψ) x, Metric.mem_ball_self hρ0⟩ (mglB_injOn e hρ hx)
   exact ⟨Φ, hΦs, hΦf⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mglB_volume_image_ball {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ ε)
     (H : FiniteVolumeHyperbolicModel.{u}) (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]))
@@ -202,8 +201,8 @@ theorem mglB_volume_image_ball {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ �
   rw [hΦ₁, Set.image_comp, mglB_symm_image_ball] at hvol
   rw [← hvol, mglB_volume_ball_eq]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mglB_image_ball_subset {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ ε) (hρ1 : 2 * ρ ≤ 1)
     (H : FiniteVolumeHyperbolicModel.{u}) (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier)
     (he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]))
@@ -236,7 +235,7 @@ theorem mglB_image_ball_subset {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ �
     obtain ⟨w, hw, hwy⟩ := hy
     rw [hball, ← hwy, Diffeomorph.apply_symm_apply]
     exact hw
-  have hle := riemannianEDistOf_map_le_of_isometricOn g₄ H.metric Φ hsource hmet hyb
+  have hle := DifferentialGeometry.Geometry.Metric.Comparison.riemannianEDistOf_map_le_of_isometricOn g₄ H.metric Φ hsource hmet hyb
   have hΦx : Φ ((ψ) x) = e (π[Γ] x) := by
     rw [hΦf]
     simp only [Function.comp_apply, Diffeomorph.symm_apply_apply]
@@ -249,8 +248,8 @@ theorem mglB_image_ball_subset {ε ρ : ℝ} (hρ0 : 0 < ρ) (hρ : 2 * ρ ≤ �
   rw [h4]
   exact hρ1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_ballVolume_lower_of_thick {ε : ℝ} (hε : 0 < ε) :
     ∃ c : ℝ, 0 < c ∧ ∀ (H : FiniteVolumeHyperbolicModel.{u}) (Γ : Subgroup (PO 3 1))
       (e : Q[Γ] ≃ₜ H.Carrier),
@@ -263,7 +262,7 @@ theorem exists_ballVolume_lower_of_thick {ε : ℝ} (hε : 0 < ε) :
             (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
             (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w)) →
       ∀ x : HUpper 3, x ∈ thickPart (Nat.le_add_left 1 2) Γ ε →
-        ENNReal.ofReal c ≤ ballVolume H.metric (e (π[Γ] x)) 1 := by
+        ENNReal.ofReal c ≤ DifferentialGeometry.Geometry.Measure.ballVolume H.metric (e (π[Γ] x)) 1 := by
   have hρ0 : 0 < min (ε / 2) (1 / 4 : ℝ) := lt_min (half_pos hε) (by norm_num)
   have hρε : 2 * min (ε / 2) (1 / 4 : ℝ) ≤ ε := by
     have h := min_le_left (ε / 2) (1 / 4 : ℝ)
@@ -284,7 +283,7 @@ theorem exists_ballVolume_lower_of_thick {ε : ℝ} (hε : 0 < ε) :
     _ = riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         ((e ∘ π[Γ]) '' Metric.ball x (min (ε / 2) (1 / 4 : ℝ))) :=
       (mglB_volume_image_ball hρ0 hρε H Γ e he hmetric hx).symm
-    _ ≤ ballVolume H.metric (e (π[Γ] x)) 1 :=
+    _ ≤ DifferentialGeometry.Geometry.Measure.ballVolume H.metric (e (π[Γ] x)) 1 :=
       measure_mono (mglB_image_ball_subset hρ0 hρε hρ1 H Γ e he hmetric hx)
 
 end DifferentialGeometry.Geometry.Hyperbolic

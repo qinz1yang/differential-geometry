@@ -5,13 +5,12 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -62,4 +61,4 @@ namespace SolutionFamily
 
 end SolutionFamily
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.SolutionBasic

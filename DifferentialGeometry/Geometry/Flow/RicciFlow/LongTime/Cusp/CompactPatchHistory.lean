@@ -16,11 +16,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def embIdx {H K : ObservedHistory.{u}} (hHK : H.eventCount ≤ K.eventCount)
+def embIdx {H K : EventData.ObservedHistory.{u}} (hHK : H.eventCount ≤ K.eventCount)
     (j : Fin (H.eventCount + 1)) : Fin (K.eventCount + 1) :=
   Fin.castLE (Nat.succ_le_succ hHK) j
 
-structure HistEmb (H K : ObservedHistory.{u}) : Prop where
+structure HistEmb (H K : EventData.ObservedHistory.{u}) : Prop where
   le : H.eventCount ≤ K.eventCount
   stage_eq : ∀ j : Fin (H.eventCount + 1), H.stage j = K.stage (embIdx le j)
   crossing : ∀ (i : Fin H.eventCount) (p : (H.stage i.castSucc).Carrier)
@@ -33,7 +33,7 @@ structure HistEmb (H K : ObservedHistory.{u}) : Prop where
 
 namespace HistEmb
 
-variable {H K : ObservedHistory.{u}} (E : LongTime.HistEmb H K)
+variable {H K : EventData.ObservedHistory.{u}} (E : LongTime.HistEmb H K)
 
 def cst (j : Fin (H.eventCount + 1)) :
     (H.stage j).Carrier ≃ₜ (K.stage (embIdx E.le j)).Carrier :=

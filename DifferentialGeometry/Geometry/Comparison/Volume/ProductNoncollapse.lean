@@ -19,10 +19,10 @@ namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -61,15 +61,15 @@ private theorem noncollapsed_pullbackMetricCross_geometry
           (riemannianBallOf (I := I) g p r))
     (x : X) (r : ℝ) (hr : 0 < r)
     (hcurvature : ∀ z ∈
-      riemannianBallOf (I := J) (Diffeomorph.pullbackMetricCross g Phi) x r,
-      r ^ 4 * normSq0S (I := J) (Diffeomorph.pullbackMetricCross g Phi) z 4
-        (metricRm04At (I := J) (Diffeomorph.pullbackMetricCross g Phi) z) ≤ 1) :
+      riemannianBallOf (I := J) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x r,
+      r ^ 4 * normSq0S (I := J) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) z 4
+        (metricRm04At (I := J) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) z) ≤ 1) :
     ENNReal.ofReal kappa * ENNReal.ofReal r ^ n ≤
       riemannianVolumeMeasure (I := J) (M := X)
-        (Diffeomorph.pullbackMetricCross g Phi)
-        (riemannianBallOf (I := J) (Diffeomorph.pullbackMetricCross g Phi) x r) := by
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi)
+        (riemannianBallOf (I := J) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x r) := by
   have hball : Phi '' riemannianBallOf (I := J)
-      (Diffeomorph.pullbackMetricCross g Phi) x r =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x r =
       riemannianBallOf (I := I) g (Phi x) r := by
     ext z
     constructor
@@ -80,19 +80,19 @@ private theorem noncollapsed_pullbackMetricCross_geometry
     · intro hz
       refine ⟨Phi.symm z, ?_, ?_⟩
       · change riemannianEDistOf (I := J)
-          (Diffeomorph.pullbackMetricCross g Phi) x (Phi.symm z) < ENNReal.ofReal r
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x (Phi.symm z) < ENNReal.ofReal r
         simpa only [riemannianBallOf, Set.mem_ofPred_eq, riemannianEDistOf_pullbackMetricCross,
           Phi.apply_symm_apply] using hz
       · exact Phi.apply_symm_apply z
   have hvol : riemannianVolumeMeasure (I := J) (M := X)
-      (Diffeomorph.pullbackMetricCross g Phi)
-      (riemannianBallOf (I := J) (Diffeomorph.pullbackMetricCross g Phi) x r) =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi)
+      (riemannianBallOf (I := J) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x r) =
       riemannianVolumeMeasure (I := I) (M := Y) g
         (riemannianBallOf (I := I) g (Phi x) r) := by
-    rw [riemannianVolumeMeasure_pullback_cross]
+    rw [Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_cross]
     rw [Measure.map_apply]
     · have hpre : (Phi.symm : Y → X) ⁻¹' riemannianBallOf (I := J)
-          (Diffeomorph.pullbackMetricCross g Phi) x r =
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x r =
           riemannianBallOf (I := I) g (Phi x) r := by
         rw [← hball]
         ext z
@@ -105,7 +105,7 @@ private theorem noncollapsed_pullbackMetricCross_geometry
     · exact Phi.symm.contMDiff.continuous.measurable
     · exact (isOpen_lt
         (continuous_riemannianEDist (I := J)
-          (Diffeomorph.pullbackMetricCross g Phi) x) continuous_const).measurableSet
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x) continuous_const).measurableSet
   calc
     ENNReal.ofReal kappa * ENNReal.ofReal r ^ n ≤
         riemannianVolumeMeasure (I := I) (M := Y) g
@@ -117,8 +117,8 @@ private theorem noncollapsed_pullbackMetricCross_geometry
       simpa only [DifferentialGeometry.Geometry.Curvature.metricRmNormSq_pullbackCross]
         using hcurvature w hw
     _ = riemannianVolumeMeasure (I := J) (M := X)
-        (Diffeomorph.pullbackMetricCross g Phi)
-        (riemannianBallOf (I := J) (Diffeomorph.pullbackMetricCross g Phi) x r) := hvol.symm
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi)
+        (riemannianBallOf (I := J) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x r) := hvol.symm
 
 theorem noncollapsed_factor_of_product
     (g : SmoothRiemannianMetric I N) (kappa : ℝ)
@@ -161,13 +161,13 @@ theorem noncollapsed_factor_of_product
       simpa only [gU, hdim] using
         noncollapsed_universalCover (I := I) (M := N) g kappa hnoncollapse p rho hrho hRm
     let gP : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) (M × ℝ) :=
-      Diffeomorph.pullbackMetricCross gU Phi
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gU Phi
     have hprodP : ∀ (p : M × ℝ)
         (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ, ℝ)) p),
         gP.inner p v w = h.inner p.1 v.1 w.1 + v.2 * w.2 := by
       rintro ⟨z, s⟩ v w
-      change (Diffeomorph.pullbackMetricCross gU Phi).inner (z, s) v w = _
-      rw [Diffeomorph.pullbackMetricCross_inner]
+      change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gU Phi).inner (z, s) v w = _
+      rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
       exact hprod z s v.1 w.1 v.2 w.2
     have hproductNC : ∀ (p : M × ℝ) (rho : ℝ), 0 < rho →
         (∀ z : M × ℝ,
@@ -201,8 +201,8 @@ namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -234,13 +234,13 @@ theorem tensor_noncollapsed_pullbackMetricCross
           (riemannianBallOf (I := J) g p r))
     (x : M) (r : ℝ) (hr : 0 < r)
     (hcurvature : ∀ y ∈
-      riemannianBallOf (I := I) (Diffeomorph.pullbackMetricCross g Phi) x r,
-      r ^ 4 * normSq0S (I := I) (Diffeomorph.pullbackMetricCross g Phi) y 4
-        (metricRm04At (I := I) (Diffeomorph.pullbackMetricCross g Phi) y) ≤ 1) :
+      riemannianBallOf (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x r,
+      r ^ 4 * normSq0S (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) y 4
+        (metricRm04At (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) y) ≤ 1) :
     ENNReal.ofReal kappa * ENNReal.ofReal r ^ n ≤
       riemannianVolumeMeasure (I := I) (M := M)
-        (Diffeomorph.pullbackMetricCross g Phi)
-        (riemannianBallOf (I := I) (Diffeomorph.pullbackMetricCross g Phi) x r) := by
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi)
+        (riemannianBallOf (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) x r) := by
   rw [DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_pullbackMetricCross]
   apply hnoncollapse (Phi x) r hr
   intro y hy

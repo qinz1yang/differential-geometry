@@ -10,15 +10,14 @@ public import DifferentialGeometry.Geometry.Measure.UniversalCoverCollapse
 noncomputable section
 
 open scoped Manifold ContDiff Bundle ENNReal
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
-namespace DifferentialGeometry.Geometry.Hyperbolic
+namespace DifferentialGeometry.Geometry.Measure
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open Riemannian.Exponential (hyperbolicComparison hyperbolicComparisonIsometryEquiv
-  hyperbolicComparisonIsometryEquiv_apply hyperbolicComparisonIsometryEquiv_origin
-  riemannianVolumeMeasure_ball_hyperbolicComparison)
+open DifferentialGeometry.Geometry.Exponential (hyperbolicComparison hyperbolicComparisonIsometryEquiv hyperbolicComparisonIsometryEquiv_apply hyperbolicComparisonIsometryEquiv_origin)
+open DifferentialGeometry.Geometry.Measure (riemannianVolumeMeasure_ball_hyperbolicComparison)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
@@ -26,8 +25,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem nat_mul_volume_normalized_ball_le_of_short_deck_displacement
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
     (κ : ℝ) (hκ : κ < 0) (x₀ : M)
@@ -58,7 +57,7 @@ theorem nat_mul_volume_normalized_ball_le_of_short_deck_displacement
     UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   dsimp only
   intro γ hγ x R δ hRpos hδ hshort N
-  have hR := normalized_lifted_riemannOp g κ hκ hsec
+  have hR := Hyperbolic.normalized_lifted_riemannOp g κ hκ hsec
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -73,14 +72,14 @@ theorem nat_mul_volume_normalized_ball_le_of_short_deck_displacement
   let i₀ : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M)) :=
     (stdOrthonormalBasis ℝ E₃).equiv
       (stdOrthonormalBasis ℝ (TangentSpace I (UniversalCover.basePoint (X := M)))) (finCongr rfl)
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i₀
+  let ρ := Hyperbolic.normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i₀
   have hγinf : ¬ IsOfFinOrder γ := by
     intro hfin
     have hρfin := ρ.rangeRestrict.isOfFinOrder hfin
-    have hρone := (normalizedUniversalCoverDeckRepresentation_range_isOfFinOrder_iff_eq_one
+    have hρone := (Hyperbolic.normalizedUniversalCoverDeckRepresentation_range_isOfFinOrder_iff_eq_one
       g hg κ hκ x₀ hsec i₀ (ρ.rangeRestrict γ)).mp hρfin
     apply hγ
-    apply normalizedUniversalCoverDeckRepresentation_injective g hg κ hκ x₀ hsec i₀
+    apply Hyperbolic.normalizedUniversalCoverDeckRepresentation_injective g hg κ hκ x₀ hsec i₀
     exact (congrArg Subtype.val hρone).trans (map_one ρ).symm
   have hdeck := UniversalCover.nat_mul_volume_ball_le_of_short_deck_displacement
     gN γ hγinf x R δ hRpos hδ hshort N
@@ -118,7 +117,7 @@ theorem exists_pos_volume_normalized_ball_lt_of_short_deck_displacement
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ := Integral.Measure.riemannianVolumeMeasure_isFiniteMeasureOnCompacts
+  let _ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts
     (Hyperboloid.riemannianMetric (E := E₃))
   let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
   dsimp only
@@ -149,4 +148,4 @@ theorem exists_pos_volume_normalized_ball_lt_of_short_deck_displacement
   have hle := mul_le_mul_of_nonneg_left (le_of_not_gt hnot) (show 0 ≤ (N : ℝ≥0∞) from zero_le)
   exact (not_lt_of_ge (hle.trans hfinal)) hlarge
 
-end DifferentialGeometry.Geometry.Hyperbolic
+end DifferentialGeometry.Geometry.Measure

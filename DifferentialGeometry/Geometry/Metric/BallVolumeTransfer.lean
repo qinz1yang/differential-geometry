@@ -11,13 +11,13 @@ noncomputable section
 open DifferentialGeometry
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Transfer
 
@@ -40,7 +40,7 @@ theorem exists_ballVolume_gt_cube_of_isometricOn
     (p : N) {r0 : ℝ} (hR : 0 < r0) (hball : riemannianBallOf h p r0 ⊆ Φ.source)
     {w : ℝ} (hw : 0 < w) (hwc : w < euclideanUnitBallVolume (Module.finrank ℝ F)) :
     ∃ a > 0, ∀ r, 0 < r → r ≤ a → w * r ^ (Module.finrank ℝ F) <
-      ((Integral.Measure.riemannianVolumeMeasure I N h) (riemannianBallOf h p r)).toReal := by
+      ((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I N h) (riemannianBallOf h p r)).toReal := by
   let : IsManifold J 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace J M
   let : RiemannianBundle (fun x : M => TangentSpace J x) := ⟨g.toRiemannianMetric⟩
@@ -61,23 +61,23 @@ theorem exists_ballVolume_gt_cube_of_isometricOn
   let ε := 1 - b / c
   have hε : 0 < ε := sub_pos.mpr ((div_lt_one hc).mpr hbc)
   have hε1 : ε < 1 := by dsimp only [ε]; linarith [div_pos hb hc]
-  obtain ⟨ρ, hρ, hsmall⟩ := exists_ballVolume_euclidean_ratio (I := J) g hEnorm (Φ p) ε hε hε1
+  obtain ⟨ρ, hρ, hsmall⟩ := Comparison.Volume.exists_ballVolume_euclidean_ratio (I := J) g hEnorm (Φ p) ε hε hε1
   refine ⟨min (ρ / 2) r0, lt_min (half_pos hρ) hR, ?_⟩
   intro r hr hra
   have hrρ : r < ρ := (hra.trans (min_le_left _ _)).trans_lt (half_lt_self hρ)
   have hrR : r ≤ r0 := hra.trans (min_le_right _ _)
   have hballr : riemannianBallOf h p r ⊆ Φ.source :=
     (riemannianBallOf_mono h p hrR).trans hball
-  have hvol : (Integral.Measure.riemannianVolumeMeasure J M g) (riemannianBallOf g (Φ p) r) =
-      (Integral.Measure.riemannianVolumeMeasure I N h) (riemannianBallOf h p r) :=
-    DifferentialGeometry.Geometry.Collapse.ballVolume_eq_of_isometricOn h g Φ hmetric hballr
+  have hvol : (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure J M g) (riemannianBallOf g (Φ p) r) =
+      (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I N h) (riemannianBallOf h p r) :=
+    DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer.ballVolume_eq_of_isometricOn h g Φ hmetric hballr
   have hlow := (hsmall hr hrρ).1
-  have hfin : (Integral.Measure.riemannianVolumeMeasure I N h) (riemannianBallOf h p r) ≠ ⊤ :=
-    (DifferentialGeometry.Geometry.Collapse.ballVolume_lt_top_of_compactSpace h p r).ne
-  change _ ≤ (Integral.Measure.riemannianVolumeMeasure J M g) (riemannianBallOf g (Φ p) r) at hlow
+  have hfin : (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I N h) (riemannianBallOf h p r) ≠ ⊤ :=
+    (DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer.ballVolume_lt_top_of_compactSpace h p r).ne
+  change _ ≤ (Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure J M g) (riemannianBallOf g (Φ p) r) at hlow
   rw [hvol] at hlow
   have hreal := ENNReal.toReal_mono hfin hlow
-  rw [volume_unitBall_eq_ofReal_euclideanUnitBallVolume (E := F)] at hreal
+  rw [Comparison.Volume.volume_unitBall_eq_ofReal_euclideanUnitBallVolume (E := F)] at hreal
   simp only [ENNReal.toReal_mul, ENNReal.toReal_ofReal (sub_nonneg.mpr hε1.le),
     ENNReal.toReal_ofReal (pow_nonneg hr.le (Module.finrank ℝ F)),
     ENNReal.toReal_ofReal (euclideanUnitBallVolume_pos (Module.finrank ℝ F)).le] at hreal
@@ -85,11 +85,11 @@ theorem exists_ballVolume_gt_cube_of_isometricOn
     dsimp only [ε]
     rw [sub_sub_cancel, div_mul_cancel₀ b hc.ne']
   have hlower : b * r ^ (Module.finrank ℝ F) ≤
-      ((Integral.Measure.riemannianVolumeMeasure I N h) (riemannianBallOf h p r)).toReal := by
+      ((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I N h) (riemannianBallOf h p r)).toReal := by
     calc
       b * r ^ (Module.finrank ℝ F) = (1 - ε) * (r ^ (Module.finrank ℝ F) * c) := by
         rw [← hcoeff]; ring
-      _ ≤ ((Integral.Measure.riemannianVolumeMeasure I N h) (riemannianBallOf h p r)).toReal :=
+      _ ≤ ((Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I N h) (riemannianBallOf h p r)).toReal :=
         hreal
   exact (mul_lt_mul_of_pos_right hwb (pow_pos hr (Module.finrank ℝ F))).trans_le hlower
 

@@ -45,7 +45,7 @@ theorem IsCylindricalDiagram.exists_supported_surface_nonbounding_disk
     (hD : IsPLBall 2 D.space) (hS : IsCombinatorialManifoldWithBoundary 3 S)
     (hK : IsCombinatorialManifold 2 K) (hL : IsCombinatorialManifold 2 L)
     (hconn : IsConnected K.space) (hKS : K.space ⊆ interior S.space)
-    (hgen : CarriesFundamentalGroupOnto K.space S.space)
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K.space S.space)
     {f : E × ℝ → EuclideanSpace ℝ (Fin 3)} (hf : IsCylindricalDiagram f D.space S.space)
     (hends : ∀ x ∈ D.space, f (x, 0) = f (x, 1))
     (hLspace : L.space = frontier (f '' (D.space ×ˢ Icc (0 : ℝ) (1 / 2)))) :
@@ -130,7 +130,7 @@ theorem IsCylindricalDiagram.exists_essential_disk_of_interior_torus_carrier
     {f : E × ℝ → EuclideanSpace ℝ (Fin 3)} (hf : IsCylindricalDiagram f D.space S.space)
     (hends : ∀ x ∈ D.space, f (x, 0) = f (x, 1))
     {T : Set (EuclideanSpace ℝ (Fin 3))} (hT : IsPLTorus T)
-    (hTS : T ⊆ interior S.space) (hgen : CarriesFundamentalGroupOnto T S.space) :
+    (hTS : T ⊆ interior S.space) (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto T S.space) :
     ∃ (Q : Set (EuclideanSpace ℝ (Fin 3))) (q : (Fin 3 → ℝ) → EuclideanSpace ℝ (Fin 3)),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Q ∧ Q ⊆ interior S.space ∧
       Q ∩ T = q '' stdSimplexBoundary 2 ∧
@@ -141,7 +141,7 @@ theorem IsCylindricalDiagram.exists_essential_disk_of_interior_torus_carrier
   obtain ⟨K, hKfin, hK, hconn, hKT⟩ := hT.exists_combinatorial_triangulation
   let _ : Finite K.faces := hKfin.to_subtype
   have hKS : K.space ⊆ interior S.space := hKT ▸ hTS
-  have hKgen : CarriesFundamentalGroupOnto K.space S.space := hKT ▸ hgen
+  have hKgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K.space S.space := hKT ▸ hgen
   obtain ⟨A, B, hAfin, -, hA, -, hAsp, -⟩ :=
     hf.exists_ball_pair_with_boundary hD (a := 1 / 2) (by norm_num)
   let _ : Finite A.faces := hAfin.to_subtype
@@ -186,7 +186,7 @@ theorem IsCylindricalDiagram.exists_cylindrical_model_of_interior_torus_carrier
     (hends : ∀ x ∈ D.space, f (x, 0) = f (x, 1))
     (hR : IsCombinatorialManifoldWithBoundary 3 R) (hRS : R.space ⊆ interior S.space)
     (hT : IsPLTorus (frontier R.space))
-    (hgen : CarriesFundamentalGroupOnto (frontier R.space) S.space)
+    (hgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (frontier R.space) S.space)
     {P : Set F} (hP : IsPLBall 2 P) (hdim : Module.finrank ℝ F = 2) :
     IsTopologicalSolidTorus R.space ∧
       ∃ g : F × ℝ → EuclideanSpace ℝ (Fin 3), IsCylindricalDiagram g P R.space ∧

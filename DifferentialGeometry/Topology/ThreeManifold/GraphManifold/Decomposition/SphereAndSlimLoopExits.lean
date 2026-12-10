@@ -19,7 +19,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def slimLoopQ (x : slimWc.Carrier) : Circle := slimLoopProjectionOnUniv ⟨x, trivial⟩
 
@@ -107,7 +107,7 @@ theorem sphere_exitsKernel :
 
 theorem sphere_exitsKernel_tables :
     ∃ (ι : Type) (dom inner outer : ι → Set zeroW.Carrier) (uv : ι → zeroW.Carrier → ℝ)
-      (Rw : Rows zeroW (BoundaryTori.empty zeroW)),
+      (Rw : Rows zeroW (Geometrization.GraphPresentation.BoundaryTori.empty zeroW)),
       ZeroLink (Equiv.refl zeroW.Carrier) Rw.zero dom inner outer uv ∧
       SlimLink (Equiv.refl zeroW.Carrier) Rw.slim
         (fun c : Component sphereExitsData.D₃ => sphereExitsData.qs ⁻¹' c.1)
@@ -181,7 +181,7 @@ theorem slimLoop_exitsKernel :
 
 theorem slimLoop_exitsKernel_tables :
     ∃ (ι : Type) (dom inner outer : ι → Set slimWc.Carrier) (uv : ι → slimWc.Carrier → ℝ)
-      (Rw : Rows slimWc (BoundaryTori.empty slimWc)),
+      (Rw : Rows slimWc (Geometrization.GraphPresentation.BoundaryTori.empty slimWc)),
       ZeroLink (Equiv.refl slimWc.Carrier) Rw.zero dom inner outer uv ∧
       SlimLink (Equiv.refl slimWc.Carrier) Rw.slim
         (fun c : Component slimLoopExitsData.D₃ => slimLoopExitsData.qs ⁻¹' c.1)
@@ -196,4 +196,4 @@ theorem slimLoop_exitsKernel_tables :
   obtain ⟨Rw, h⟩ := E.rows_tables (subset_refl _) (M₃ := ∅) preimage_empty.symm
   exact ⟨ι, dom, inner, outer, uv, Rw, h⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

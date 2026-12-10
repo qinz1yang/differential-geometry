@@ -43,9 +43,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+open DifferentialGeometry.Analysis.Integration.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -57,7 +57,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 local instance instMeasurableSpaceWeakLaplacianDefs : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-namespace Geometry.Operator
+namespace Analysis.Elliptic.WeakLaplacian
 
 structure IsLaplacianLEDistributionalOn
     (g : SmoothRiemannianMetric I M) (u b : M → Real) (U : Set M) : Prop where
@@ -75,7 +75,7 @@ structure IsLaplacianLEDistributionalOn
       ∫ x, b x * φ x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)
 
-end Geometry.Operator
+end Analysis.Elliptic.WeakLaplacian
 end DifferentialGeometry
 end
 
@@ -88,12 +88,12 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Operator.IsLaplacianLEDistributionalOn
+namespace DifferentialGeometry.Analysis.Elliptic.WeakLaplacian.IsLaplacianLEDistributionalOn
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+open DifferentialGeometry.Analysis.Integration.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -152,7 +152,7 @@ theorem integral_gradient_pairing_nonneg
     h.neg_integral_bound_mul_le_integral_gradient_pairing
       (I := I) g hu φ hφ hφU hφ0
 
-end DifferentialGeometry.Geometry.Operator.IsLaplacianLEDistributionalOn
+end DifferentialGeometry.Analysis.Elliptic.WeakLaplacian.IsLaplacianLEDistributionalOn
 
 end
 

@@ -14,9 +14,8 @@ universe u uE uH
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Filter Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature
-  (RealTimeInterval metricRicciAt ricciTensor vec2)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Geometry.Curvature (metricRicciAt ricciTensor vec2)
 open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,7 +27,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 theorem pathLength_timeDeriv_of_ricciFlow
     {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b t : Real}
     (hab : a ≤ b)
@@ -39,7 +38,7 @@ theorem pathLength_timeDeriv_of_ricciFlow
       mfderiv 𝓘(Real, Real) I γ u (1 : Real) ≠ 0) :
     HasDerivAt
       (fun s =>
-        Variation.arcLength (I := I) (S.metric s) γ a b)
+        DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (S.metric s) γ a b)
       (∫ u in a..b,
         -ricciTensor (I := I) (S.metric t) (γ u)
             (mfderiv 𝓘(Real, Real) I γ u (1 : Real))
@@ -64,7 +63,7 @@ theorem pathLength_timeDeriv_of_ricciFlow
   have hvLift : Continuous (fun u : Real =>
       TotalSpace.mk' E (E := fun y : M => TangentSpace I y) (γ u) (v u)) := by
     have h :=
-      DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.continuous_tangentMap_unitLift
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift
         (I := I) (M := M)
         (γ := γ) (by norm_num) hγ
     simpa only [v, tangentMap] using h
@@ -92,7 +91,7 @@ theorem pathLength_timeDeriv_of_ricciFlow
         (v := fun _i q => v ((q : Real × Real).2))
         hvec
     refine heval.congr (fun q => ?_)
-    rw [Tensor0SBundle.metricTensorField_apply]
+    rw [DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply]
     rfl
   have hRicAtContOn :
       ContinuousOn
@@ -121,8 +120,8 @@ theorem pathLength_timeDeriv_of_ricciFlow
         (v := fun _i q => v ((q : Real × Real).2))
         hvec
     refine heval.congr (fun q => ?_)
-    simp only [SolutionFamily.ricci_apply,
-      SolutionFamily.ricciAt]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     change
       metricRicciAt (I := I) (S.metric ((q : Real × Real).1))
           (γ ((q : Real × Real).2))
@@ -137,7 +136,7 @@ theorem pathLength_timeDeriv_of_ricciFlow
   have hRicContOn :
       ContinuousOn (fun p : Real × Real => Ric p.1 p.2) Kset := by
     refine hRicAtContOn.congr (fun p hp => ?_)
-    simpa only [Ric, SolutionFamily.ricciAt] using
+    simpa only [Ric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using
       (metricRicciAt_apply_eq_ricciTensor
         (I := I) (S.metric p.1) (γ p.2) (v p.2) (v p.2)).symm
   have hFcontOn :
@@ -235,11 +234,11 @@ theorem pathLength_timeDeriv_of_ricciFlow
     dsimp only [F']
     field_simp
   rw [← hderiv]
-  simpa only [Variation.arcLength, F, G, Ric, v] using hkey.2
+  simpa only [DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength, F, G, Ric, v] using hkey.2
 
 theorem pathLength_deriv_ge_of_ricci_le
     {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b t A : Real}
     (hab : a ≤ b)
@@ -255,9 +254,9 @@ theorem pathLength_deriv_ge_of_ricci_le
         A * (S.metric t).inner (γ u)
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))) :
-    -A * Variation.arcLength (I := I) (S.metric t) γ a b ≤
+    -A * DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (S.metric t) γ a b ≤
       deriv
-        (fun s => Variation.arcLength (I := I) (S.metric s) γ a b)
+        (fun s => DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (S.metric s) γ a b)
         t := by
   classical
   let v : (u : Real) → TangentSpace I (γ u) :=
@@ -270,7 +269,7 @@ theorem pathLength_deriv_ge_of_ricci_le
   have hvLift : Continuous (fun u : Real =>
       TotalSpace.mk' E (E := fun y : M => TangentSpace I y) (γ u) (v u)) := by
     have h :=
-      DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.continuous_tangentMap_unitLift
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift
         (I := I) (M := M) (γ := γ) (by norm_num) hγ
     simpa only [v, tangentMap] using h
   have hGcont : ContinuousOn G (Set.Icc a b) := by
@@ -292,7 +291,7 @@ theorem pathLength_deriv_ge_of_ricci_le
         (v := fun _i u => v (u : Real))
         hvec
     refine heval.congr (fun u => ?_)
-    rw [Tensor0SBundle.metricTensorField_apply]
+    rw [DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply]
     rfl
   have hRicAtCont :
       ContinuousOn
@@ -317,8 +316,8 @@ theorem pathLength_deriv_ge_of_ricci_le
         (v := fun _i u => v (u : Real))
         hvec
     refine heval.congr (fun u => ?_)
-    simp only [SolutionFamily.ricci_apply,
-      SolutionFamily.ricciAt]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     change
       metricRicciAt (I := I) (S.metric t) (γ (u : Real))
           (fun _i : Fin 2 => v (u : Real)) =
@@ -329,7 +328,7 @@ theorem pathLength_deriv_ge_of_ricci_le
     fin_cases i <;> rfl
   have hRicCont : ContinuousOn Ric (Set.Icc a b) := by
     refine hRicAtCont.congr (fun u hu => ?_)
-    simpa only [Ric, SolutionFamily.ricciAt] using
+    simpa only [Ric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using
       (metricRicciAt_apply_eq_ricciTensor
         (I := I) (S.metric t) (γ u) (v u) (v u)).symm
   have hspeedCont : ContinuousOn (fun u => Real.sqrt (G u)) (Set.Icc a b) :=
@@ -365,13 +364,13 @@ theorem pathLength_deriv_ge_of_ricci_le
   have hderiv :=
     pathLength_timeDeriv_of_ricciFlow
       (I := I) S hS hab ht γ hγ hvel
-  rw [hderiv.deriv, Variation.arcLength,
+  rw [hderiv.deriv, DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength,
     ← intervalIntegral.integral_const_mul]
   simpa only [Q, Ric, G, v] using hmono
 
 theorem pathLength_deriv_ge
     {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b t A : Real}
     (hab : a ≤ b)
@@ -387,9 +386,9 @@ theorem pathLength_deriv_ge
         A * (S.metric t).inner (γ u)
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))) :
-    -A * Variation.arcLength (I := I) (S.metric t) γ a b ≤
+    -A * DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (S.metric t) γ a b ≤
       deriv
-        (fun s => Variation.arcLength (I := I) (S.metric s) γ a b)
+        (fun s => DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (S.metric s) γ a b)
         t := by
   exact pathLength_deriv_ge_of_ricci_le S hS hab ht γ hγ hvel
     (fun u hu => (le_abs_self _).trans (hRic u hu))

@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Trac
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -14,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -85,8 +83,8 @@ theorem scalarHessianFromNabla2Ric_trace_eq_roughLapRic_trace
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarLaplacianTraceInFrame_realizes_heatOperator_of_nabla2RicTrace
     {u : Set M}
-    (S : SolutionFamily (I := I) (M := M))
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -153,9 +151,9 @@ theorem scalarLaplacianTraceInFrame_realizes_heatOperator_of_nabla2RicTrace
             (M := M) gInv nabla2Ric t x).symm
     _ = DifferentialGeometry.Geometry.Operator.metricTrace0S2InBasis (I := I) basis (gInv t x)
           (scalarHess t x) Fin.elim0 := hmetric.symm
-    _ = DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
+    _ = DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t
           (scalarTraceInFrame (I := I) S gInv frame t) x := by
-        unfold DifferentialGeometry.Geometry.Curvature.laplacianAt
+        unfold DifferentialGeometry.Geometry.Operator.Family.laplacianAt
         exact htrace_tx.symm
 
 end DifferentialGeometry.RicciFlow

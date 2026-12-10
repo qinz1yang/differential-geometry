@@ -25,21 +25,23 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter TopologicalSpace
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetric_restrictOpen ObservedHistory.scaleMetric_restrictOpenOfSubset ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.mem_Icc_of_mem_window ObservedHistory.exists_curvDerivNorm_bound_of_window ObservedHistory.scaled_volume_ball_ge_of_isTracedRegion ObservedHistory.riemannianBallOf_scaleMetric_eq ObservedHistory.riemannianClosedBallOf_scaleMetric_eq ObservedHistory.exists_small_volume_radius)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (scaleMetric_restrictOpen scaleMetric_restrictOpenOfSubset comp_inclusion_eq_of_backward_maps mem_Icc_of_mem_window exists_curvDerivNorm_bound_of_window scaled_volume_ball_ge_of_isTracedRegion riemannianBallOf_scaleMetric_eq riemannianClosedBallOf_scaleMetric_eq exists_small_volume_radius)
 
-namespace ObservedHistory
 
-open Perelman.CanonicalNeighborhood
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
   (exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_time_lipschitz
    parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit_of_time_lt)
 open DifferentialGeometry.Geometry.Curvature (neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt)
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 open DifferentialGeometry.Geometry.Neck (SpatialNeck)
 
 universe u
@@ -96,19 +98,19 @@ private theorem scalarBound_finite_exception_times {ι : Type u} [Finite ι]
 
 private def isScaledSurvivorData (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (y : (H.stageAt t).Carrier) (R ρ θ K : ℝ) (hR : 0 < R) (W : Opens (H.stageAt t).Carrier)
-    (g : ℝ → SmoothRiemannianMetric ThreeModel W) : Prop :=
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W) : Prop :=
   (W : Set (H.stageAt t).Carrier) = riemannianBallOf (H.stageMetric (H.activeStage t) t) y ρ ∧
   (∀ θ' : ℝ, ∀ hθ' : 0 ≤ θ', θ' ≤ θ → IsSolutionOn ({ metric := g } :
-    SolutionFamily (I := ThreeModel) (M := W)) (RealTimeInterval.closed (-θ') 0 (neg_nonpos.mpr hθ'))) ∧
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W)) (Analysis.TimeInterval.RealTimeInterval.closed (-θ') 0 (neg_nonpos.mpr hθ'))) ∧
   g 0 = (scaleMetric R hR (H.stageMetric (H.activeStage t) t)).restrictOpen W ∧
-  (∀ s ∈ Icc (-θ) 0, ∀ x : W, curvDerivNormSq 0 (g s) x ≤ K ^ 2) ∧
+  (∀ s ∈ Icc (-θ) 0, ∀ x : W, CurvatureOperator.Derivatives.curvDerivNormSq 0 (g s) x ≤ K ^ 2) ∧
   (∀ s ∈ Icc (-θ) 0, (t : ℝ) + s / R ∈ H.stageDomain (H.activeStage t) →
     g s = scaleMetric R hR
       ((H.stageMetric (H.activeStage t) ((t : ℝ) + s / R)).restrictOpen W)) ∧
   ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t), (a : ℝ) = t - θ / R ∧
     ∃ f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → W →
         (H.stage j.val).Carrier,
-      ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+      ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
         (∀ j, Function.Injective (f j)) ∧
         (∀ (i : Fin H.eventCount) (hi : H.activeStage a ≤ i.castSucc)
             (hl : i.succ ≤ H.activeStage t), ∀ x : W,
@@ -123,7 +125,7 @@ private def isScaledSurvivorData (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.
 private theorem exists_isScaledSurvivorData_of_isTracedRegion (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (y : (H.stageAt t).Carrier) {R ρ θ K : ℝ} (hR : 0 < R)
     (h : H.isTracedRegion t y ρ (θ / R) (K * R)) :
-    ∃ (W : Opens (H.stageAt t).Carrier) (g : ℝ → SmoothRiemannianMetric ThreeModel W),
+    ∃ (W : Opens (H.stageAt t).Carrier) (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W),
       H.isScaledSurvivorData t y R ρ θ K hR W g := by
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm, hcurrent, -⟩ :=
     H.exists_common_flow_with_compact_neighborhood_of_isTracedRegion t y h
@@ -137,14 +139,14 @@ private theorem exists_isScaledSurvivorData_of_isTracedRegion (H : ObservedHisto
     rw [zero_div, add_zero, hcurrent t ⟨hat, le_rfl⟩ (H.activeStage_mem t),
       ObservedHistory.scaleMetric_restrictOpen]
   · intro s hs x
-    change curvDerivNormSq 0 (scaleMetric R hR (S.metric ((t : ℝ) + s / R))) x ≤ K ^ 2
-    rw [curvDerivNormSq_scaleMetric]
-    have hb : curvDerivNormSq 0 (S.metric ((t : ℝ) + s / R)) x ≤ (K * R) ^ 2 :=
+    change CurvatureOperator.Derivatives.curvDerivNormSq 0 (scaleMetric R hR (S.metric ((t : ℝ) + s / R))) x ≤ K ^ 2
+    rw [CurvatureOperator.Derivatives.curvDerivNormSq_scaleMetric]
+    have hb : CurvatureOperator.Derivatives.curvDerivNormSq 0 (S.metric ((t : ℝ) + s / R)) x ≤ (K * R) ^ 2 :=
       hRm _ (ObservedHistory.mem_Icc_of_mem_window hR ha hs) x
     have hR2 : R⁻¹ ^ (0 + 2) * (K * R) ^ 2 = K ^ 2 := by
       rw [zero_add]
       field_simp
-    calc R⁻¹ ^ (0 + 2) * curvDerivNormSq 0 (S.metric ((t : ℝ) + s / R)) x
+    calc R⁻¹ ^ (0 + 2) * CurvatureOperator.Derivatives.curvDerivNormSq 0 (S.metric ((t : ℝ) + s / R)) x
         ≤ R⁻¹ ^ (0 + 2) * (K * R) ^ 2 := mul_le_mul_of_nonneg_left hb (by positivity)
       _ = K ^ 2 := hR2
   · intro s hs hdom
@@ -170,11 +172,11 @@ private theorem pow_four_mul_le_one_of_scaled {r r'' R N : ℝ} (hR : 0 < R) (hr
 private theorem isParabolicallyRmControlledBall_of_isScaledSurvivorData
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     {R θ : ℝ} (hR : 0 < R) {W : Opens (H.stageAt t).Carrier}
-    {g : ℝ → SmoothRiemannianMetric ThreeModel W}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W}
     (a : Icc (0 : ℝ) H.horizon) (ha : (a : ℝ) = t - θ / R)
     (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → W →
       (H.stage j.val).Carrier)
-    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
     (hc : ∀ (i : Fin H.eventCount) (hi : H.activeStage a ≤ i.castSucc)
         (hl : i.succ ≤ H.activeStage t), ∀ x : W,
       (H.event i).RegularCrossing (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
@@ -186,8 +188,8 @@ private theorem isParabolicallyRmControlledBall_of_isScaledSurvivorData
     {σ r r'' : ℝ} (hr'' : 0 < r'') (hr''r : r'' ≤ r / Real.sqrt R) (hwin : -θ ≤ σ - r ^ 2)
     (hσ : σ ≤ 0) (vI : Icc (0 : ℝ) H.horizon) (hv : (vI : ℝ) = t + σ / R) (hav : a ≤ vI)
     (hvt : vI ≤ t) (b : Icc (0 : ℝ) H.horizon) (hbv : b ≤ vI) (hb : (b : ℝ) = vI - r'' ^ 2)
-    (w : W) (hcurv : ∀ s ∈ Icc (σ - r ^ 2) σ, r ^ 4 * curvDerivNormSq 0 (g s) w ≤ 1) :
-    ∃ A : BackwardPointTrace H (H.activeStage b) (H.activeStage vI) (H.activeStage_mono hbv)
+    (w : W) (hcurv : ∀ s ∈ Icc (σ - r ^ 2) σ, r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (g s) w ≤ 1) :
+    ∃ A : Surgery.Topology.BackwardPointTrace H (H.activeStage b) (H.activeStage vI) (H.activeStage_mono hbv)
         (f ⟨H.activeStage vI, H.activeStage_mono hav, H.activeStage_mono hvt⟩ w),
       A.isRmControlled (hat := hbv) r'' := by
   have hsR := Real.sqrt_pos.mpr hR
@@ -204,7 +206,7 @@ private theorem isParabolicallyRmControlledBall_of_isScaledSurvivorData
   have hab : a ≤ b := show (a : ℝ) ≤ b by rw [hb]; exact hab0
   have hab' : H.activeStage a ≤ H.activeStage b := H.activeStage_mono hab
   have hvt' : H.activeStage vI ≤ H.activeStage t := H.activeStage_mono hvt
-  let A : BackwardPointTrace H (H.activeStage b) (H.activeStage vI) (H.activeStage_mono hbv)
+  let A : Surgery.Topology.BackwardPointTrace H (H.activeStage b) (H.activeStage vI) (H.activeStage_mono hbv)
       (f ⟨H.activeStage vI, H.activeStage_mono hav, hvt'⟩ w) :=
     { point := fun i hi hl => f ⟨i, hab'.trans hi, hl.trans hvt'⟩ w
       endpoint_eq := rfl
@@ -238,7 +240,7 @@ private theorem isParabolicallyRmControlledBall_of_isScaledSurvivorData
       rw [hts]
       exact H.activeStage_mem s
     have hb := hcurv τ hτσ
-    rw [hp τ hτθ _ hdom, curvDerivNormSq_scaleMetric, curvDerivNormSq_localPullMetric,
+    rw [hp τ hτθ _ hdom, CurvatureOperator.Derivatives.curvDerivNormSq_scaleMetric, CurvatureOperator.Derivatives.curvDerivNormSq_localPullMetric,
       hts] at hb
     exact pow_four_mul_le_one_of_scaled hR hr''.le hr''r (normSq0S_nonneg _ _ _ _) hb
   refine ⟨A, hslab, ?_⟩
@@ -250,7 +252,7 @@ private theorem isParabolicallyRmControlledBall_of_isScaledSurvivorData
   have hbT : b ≤ vT := hIoc.1.le
   have hTv : vT ≤ vI := hIoc.2
   have hb := hslab vT hbT hTv
-  rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
+  rw [Surgery.Topology.BackwardPointTrace.rmNormSq_eq_of_stage_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
     (hf'.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
     (p := ⟨A.point i.castSucc hf' (i.castSucc_lt_succ.le.trans hl),
@@ -259,35 +261,35 @@ private theorem isParabolicallyRmControlledBall_of_isScaledSurvivorData
   rw [hx, H.event_output i, ← H.stageMetric_initial]
   exact hb
 private theorem riemannianVolumeMeasure_restrictOpen_le {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : Opens M) [SigmaCompactSpace U]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (U : Opens M) [SigmaCompactSpace U]
     {A : Set U} {B : Set M} (hB : letI : MeasurableSpace M := borel M; MeasurableSet B)
     (hAB : ∀ x ∈ A, (x : M) ∈ B) :
-    Integral.Measure.riemannianVolumeMeasure ThreeModel U (g.restrictOpen U) A ≤
-      Integral.Measure.riemannianVolumeMeasure ThreeModel M g B := by
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (g.restrictOpen U) A ≤
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel M g B := by
   let : MeasurableSpace U := borel U
   let : BorelSpace U := ⟨rfl⟩
   let : MeasurableSpace M := borel M
   let : BorelSpace M := ⟨rfl⟩
   have hmap := congrArg (fun μ : MeasureTheory.Measure M ↦ μ B)
-    (Geometry.Riemannian.VolumeComparison.riemannianVolumeMeasure_map_restrictOpen
-      (I := ThreeModel) g U)
+    (DifferentialGeometry.Geometry.Comparison.Volume.riemannianVolumeMeasure_map_restrictOpen
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g U)
   rw [MeasureTheory.Measure.map_apply continuous_subtype_val.measurable hB,
     MeasureTheory.Measure.restrict_apply hB] at hmap
-  calc Integral.Measure.riemannianVolumeMeasure ThreeModel U (g.restrictOpen U) A
-      ≤ Integral.Measure.riemannianVolumeMeasure ThreeModel U (g.restrictOpen U)
+  calc Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (g.restrictOpen U) A
+      ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (g.restrictOpen U)
           ((Subtype.val : U → M) ⁻¹' B) := MeasureTheory.measure_mono (fun x hx ↦ hAB x hx)
-    _ = Integral.Measure.riemannianVolumeMeasure ThreeModel M g (B ∩ (U : Set M)) := hmap
-    _ ≤ Integral.Measure.riemannianVolumeMeasure ThreeModel M g B :=
+    _ = Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel M g (B ∩ (U : Set M)) := hmap
+    _ ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel M g B :=
         MeasureTheory.measure_mono inter_subset_left
 private theorem volume_ball_ge_of_survivor_maps_of_admissible (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {R θ κ ρnc : ℝ}
     (hR : 0 < R) {W : Opens (H.stageAt t).Carrier}
-    {g : ℝ → SmoothRiemannianMetric ThreeModel W}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W}
     (a : Icc (0 : ℝ) H.horizon) (ha : (a : ℝ) = t - θ / R)
     (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → W →
       (H.stage j.val).Carrier)
-    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
     (hinj : ∀ j, Function.Injective (f j))
     (hc : ∀ (i : Fin H.eventCount) (hi : H.activeStage a ≤ i.castSucc)
         (hl : i.succ ≤ H.activeStage t), ∀ x : W,
@@ -302,16 +304,16 @@ private theorem volume_ball_ge_of_survivor_maps_of_admissible (H : ObservedHisto
     (hnc : ∀ (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v).Carrier) (r : ℝ), (v : ℝ) ≤ t →
       A v → r ≤ ρnc → H.isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel (H.stageAt v).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt v).Carrier
           (H.stageMetric (H.activeStage v) v)
           (riemannianBallOf (H.stageMetric (H.activeStage v) v) p r))
     {σ r : ℝ} (hr : 0 < r) (hrρ : r ≤ ρnc * Real.sqrt R) (hwin : -θ ≤ σ - r ^ 2) (hσ : σ ≤ 0)
     (hA : A ((t : ℝ) + σ / R))
     (z : W) (hcpt : IsCompact (riemannianClosedBallOf (g σ) z r))
     (hcurv : ∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (g σ) z r,
-      r ^ 4 * curvDerivNormSq 0 (g s) w ≤ 1) :
+      r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (g s) w ≤ 1) :
     ENNReal.ofReal (κ * r ^ 3) ≤
-      Integral.Measure.riemannianVolumeMeasure ThreeModel W (g σ) (riemannianBallOf (g σ) z r) := by
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (g σ) (riemannianBallOf (g σ) z r) := by
   have hsR := Real.sqrt_pos.mpr hR
   have hσθ : σ ∈ Icc (-θ) 0 := ⟨by nlinarith, hσ⟩
   have hvI := ObservedHistory.mem_Icc_of_mem_window hR ha hσθ
@@ -332,13 +334,13 @@ private theorem volume_ball_ge_of_survivor_maps_of_admissible (H : ObservedHisto
       riemannianBallOf (localPullMetric G (f j) (hf j)) z r' := by
     rw [hgσ, ObservedHistory.riemannianBallOf_scaleMetric_eq]
   have hsmall : ∀ r'' ∈ Ioo 0 r', ENNReal.ofReal (κ * r'' ^ 3) ≤
-      Integral.Measure.riemannianVolumeMeasure ThreeModel W (localPullMetric G (f j) (hf j))
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (localPullMetric G (f j) (hf j))
         (riemannianBallOf (localPullMetric G (f j) (hf j)) z r') := by
     intro r'' hr''
     have himg := Geometry.Metric.image_riemannianBallOf_localPullMetric G (f j) (hf j) (hinj j) z
       hr''.1 hr''.2 hcpt'
     have hmeas : MeasurableSet (riemannianBallOf (localPullMetric G (f j) (hf j)) z r'') :=
-      (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ z)
+      (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ z)
         continuous_const).measurableSet
     have hveq := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
       (localPullMetric G (f j) (hf j)) G (f j) (hf j) (hinj j)
@@ -375,14 +377,14 @@ private theorem volume_ball_ge_of_survivor_maps_of_admissible (H : ObservedHisto
     rw [← hveq]
     exact MeasureTheory.measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ hr''.2.le)
   have hlim : ENNReal.ofReal (κ * r' ^ 3) ≤
-      Integral.Measure.riemannianVolumeMeasure ThreeModel W (localPullMetric G (f j) (hf j))
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (localPullMetric G (f j) (hf j))
         (riemannianBallOf (localPullMetric G (f j) (hf j)) z r') := by
     have htend : Tendsto (fun x : ℝ => ENNReal.ofReal (κ * x ^ 3)) (𝓝[<] r')
         (𝓝 (ENNReal.ofReal (κ * r' ^ 3))) :=
       ((ENNReal.continuous_ofReal.comp (continuous_const.mul (continuous_pow 3))).tendsto
         r').mono_left nhdsWithin_le_nhds
     exact le_of_tendsto htend (Filter.mem_of_superset (Ioo_mem_nhdsLT hr'0) hsmall)
-  have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
+  have hfin : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp
   have hiff := (Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff
     (localPullMetric G (f j) (hf j)) R hR z r' (ENNReal.ofReal κ)).2 (by
       rw [hfin, ← ENNReal.ofReal_pow hr'0.le, ← ENNReal.ofReal_mul hκ]
@@ -394,22 +396,22 @@ private theorem volume_ball_ge_of_survivor_maps_of_admissible (H : ObservedHisto
 private theorem volume_ball_ge_of_isScaledSurvivorData_of_admissible (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (y : (H.stageAt t).Carrier) {R ρ θ K κ ρnc : ℝ}
     (hR : 0 < R) {W : Opens (H.stageAt t).Carrier}
-    {g : ℝ → SmoothRiemannianMetric ThreeModel W}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W}
     (hd : ObservedHistory.isScaledSurvivorData H t y R ρ θ K hR W g)
     (hκ : 0 ≤ κ) {A : ℝ → Prop}
     (hnc : ∀ (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v).Carrier) (r : ℝ), (v : ℝ) ≤ t →
       A v → r ≤ ρnc → H.isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel (H.stageAt v).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt v).Carrier
           (H.stageMetric (H.activeStage v) v)
           (riemannianBallOf (H.stageMetric (H.activeStage v) v) p r))
     {σ r : ℝ} (hr : 0 < r) (hrρ : r ≤ ρnc * Real.sqrt R) (hwin : -θ ≤ σ - r ^ 2) (hσ : σ ≤ 0)
     (hA : A ((t : ℝ) + σ / R))
     (z : W) (hcpt : IsCompact (riemannianClosedBallOf (g σ) z r))
     (hcurv : ∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (g σ) z r,
-      r ^ 4 * curvDerivNormSq 0 (g s) w ≤ 1) :
+      r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (g s) w ≤ 1) :
     ENNReal.ofReal (κ * r ^ 3) ≤
-      Integral.Measure.riemannianVolumeMeasure ThreeModel W (g σ) (riemannianBallOf (g σ) z r) := by
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (g σ) (riemannianBallOf (g σ) z r) := by
   obtain ⟨a, -, ha, f, hf, hinj, hc, -, hp⟩ := hd.2.2.2.2.2
   exact volume_ball_ge_of_survivor_maps_of_admissible H t hR a ha f hf hinj hc hp hκ hnc
     hr hrρ hwin hσ hA z hcpt hcurv
@@ -417,32 +419,32 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_of_admissible (H : Observ
 private theorem volume_ball_ge_of_isScaledSurvivorData_at_zero (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (y : (H.stageAt t).Carrier) {R ρ K κ ρnc : ℝ} {k : ℕ}
     (hR : 0 < R) {W : Opens (H.stageAt t).Carrier}
-    {g : ℝ → SmoothRiemannianMetric ThreeModel W}
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W}
     (hd : ObservedHistory.isScaledSurvivorData H t y R ρ (2 * ((k + 2 : ℕ) : ℝ)) K hR W g)
     (hκ : 0 < κ) {A : ℝ → Prop}
     (hnc : ∀ (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v).Carrier) (r : ℝ), (v : ℝ) ≤ t →
       A v → r ≤ ρnc → H.isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel (H.stageAt v).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt v).Carrier
           (H.stageMetric (H.activeStage v) v)
           (riemannianBallOf (H.stageMetric (H.activeStage v) v) p r))
     {a : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) (haK : a ^ 2 * K ≤ 1) (hK : 0 ≤ K)
     (haρ : a ≤ ρnc * Real.sqrt R) (hA : A ((t : ℝ) + -(a ^ 2 / 4) / R)) (x : W)
     (hcpt : IsCompact (riemannianClosedBallOf (g 0) x 25)) :
     ENNReal.ofReal (κ * (Real.exp (-(9 / 4)) * (1 / 2)) ^ 3 * Real.exp (-(27 / 4)) * a ^ 3) ≤
-      Integral.Measure.riemannianVolumeMeasure ThreeModel W (g 0) (riemannianBallOf (g 0) x a) := by
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (g 0) (riemannianBallOf (g 0) x a) := by
   set θ : ℝ := 2 * ((k + 2 : ℕ) : ℝ) with hθdef
   have hθ1 : 1 ≤ θ := by rw [hθdef]; push_cast; linarith
-  let D := RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr (by linarith))
-  let S : SolutionFamily (I := ThreeModel) (M := W) := { metric := g }
+  let D := Analysis.TimeInterval.RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr (by linarith))
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W) := { metric := g }
   have hS : IsSolutionOn S D := hd.2.1 θ (by linarith) le_rfl
   have hreg : interior D.carrier ⊆ D.regular := by
     change interior (Icc (-θ) 0) ⊆ Ioo (-θ) 0
     rw [interior_Icc]
-  have hrm : ∀ s ∈ Icc (-θ) 0, ∀ w : W, Perelman.FlowMetricBall.rmNormSq S s w ≤ K ^ 2 := by
+  have hrm : ∀ s ∈ Icc (-θ) 0, ∀ w : W, Noncollapsing.FlowMetricBall.rmNormSq S s w ≤ K ^ 2 := by
     intro s hs w
-    have hsq := curvNormSq_eq S 0 s w
-    simp only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] at hsq
+    have hsq := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq S 0 s w
+    simp only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, Nat.add_zero] at hsq
     change normSq0S (S.metric s) w 4 (S.rm04 s w) ≤ K ^ 2
     rw [← hsq]
     exact hd.2.2.2.1 s hs w
@@ -454,14 +456,14 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_zero (H : ObservedHist
       nlinarith
     nlinarith [mul_le_mul h1 hcK hc (by positivity)]
   let T : D.FlowTime := ⟨0, ⟨by linarith, le_rfl⟩⟩
-  let B : Perelman.FlowMetricBall S T := ⟨x, a, ha⟩
+  let B : Noncollapsing.FlowMetricBall S T := ⟨x, a, ha⟩
   have hwinB : Icc ((T : ℝ) - B.radius ^ 2) (T : ℝ) ⊆ Icc (-θ) 0 := by
     intro s hs
     change s ∈ Icc (0 - a ^ 2) 0 at hs
     exact ⟨by nlinarith [hs.1], hs.2⟩
   have hB : B.IsParabolicallyRmControlled := ⟨hwinB, fun s hs w _ =>
     ha4 a ha le_rfl _ (normSq0S_nonneg _ _ _ _) (hrm s (hwinB hs) w)⟩
-  have hlt : ∀ (t' : D.FlowTime) (B' : Perelman.FlowMetricBall S t'),
+  have hlt : ∀ (t' : D.FlowTime) (B' : Noncollapsing.FlowMetricBall S t'),
       (t' : ℝ) = (T : ℝ) - B.radius ^ 2 * (1 / 2) ^ 2 → B'.center = B.center →
       B'.radius ≤ B.radius → B'.IsParabolicallyRmControlled → B'.IsKappaNoncollapsed κ := by
     intro t' B' ht' hc hrad hB'
@@ -474,19 +476,19 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_zero (H : ObservedHist
     have htθ : -θ ≤ (t' : ℝ) := by rw [ht'']; nlinarith
     have hct : 0 < Real.exp (-(9 / 4)) := Real.exp_pos _
     have hbound : ∀ w : W, riemannianEDistOf (g 0) x w ≤ ENNReal.ofReal (B'.radius / Real.exp
-        (-(9 / 4)) + 1) → ∀ v : TangentSpace ThreeModel w,
+        (-(9 / 4)) + 1) → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel w,
         Real.exp (-(9 / 4)) ^ 2 * (g 0).inner w v v ≤ (g (t' : ℝ)).inner w v v := by
       intro w _ v
-      have hcmp := Perelman.inner_le_exp_mul_inner_of_rmNormSq_le hS ha
+      have hcmp := Noncollapsing.inner_le_exp_mul_inner_of_rmNormSq_le hS ha
         (T := (t' : ℝ)) (t := 0) (fun s hs => ⟨by linarith [hs.1], hs.2⟩)
         (fun s hs => ⟨by linarith [hs.1], hs.2⟩)
         (fun u hu => ha4 a ha le_rfl _ (normSq0S_nonneg _ _ _ _)
           (hrm u ⟨by linarith [hu.1], hu.2⟩ w))
         (s₁ := 0) (s₂ := (t' : ℝ)) ⟨by linarith, le_rfl⟩ ⟨le_rfl, ht'0⟩ v
-      have hexp : 2 * ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 / a ^ 2 * |0 - (t' : ℝ)|) =
+      have hexp : 2 * ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 / a ^ 2 * |0 - (t' : ℝ)|) =
           9 / 2 := by
         rw [ht'', show (0 : ℝ) - -(a ^ 2 / 4) = a ^ 2 / 4 by ring, abs_of_pos (by positivity)]
-        have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
+        have hfin : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
         rw [hfin]
         field_simp
         norm_num
@@ -510,7 +512,7 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_zero (H : ObservedHist
         refine lt_of_le_of_lt hw' ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr ?_)
         rw [mul_add, mul_div_cancel₀ _ hct.ne', mul_one]
         linarith
-      have hd0 := Geometry.Riemannian.riemannianEDistOf_le_of_metric_lower_on_ball (g 0)
+      have hd0 := DifferentialGeometry.Geometry.Comparison.riemannianEDistOf_le_of_metric_lower_on_ball (g 0)
         (g (t' : ℝ)) x w hct hbound hlt'
       have htr : (riemannianEDistOf (g (t' : ℝ)) x w).toReal ≤ B'.radius :=
         ENNReal.toReal_le_of_le_ofReal hr'.le hw'
@@ -529,7 +531,7 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_zero (H : ObservedHist
       exact hd0.trans (ENNReal.ofReal_le_ofReal hdiv)
     have hcurv' : ∀ s ∈ Icc ((t' : ℝ) - B'.radius ^ 2) (t' : ℝ),
         ∀ w ∈ riemannianBallOf (g (t' : ℝ)) x B'.radius,
-          B'.radius ^ 4 * curvDerivNormSq 0 (g s) w ≤ 1 := by
+          B'.radius ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (g s) w ≤ 1 := by
       intro s hs w _
       exact ha4 B'.radius hr' hra _ (normSq0S_nonneg _ _ _ _)
         (hd.2.2.2.1 s ⟨by linarith [hs.1], hs.2.trans ht'0⟩ w)
@@ -537,27 +539,27 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_zero (H : ObservedHist
     have hv := volume_ball_ge_of_survivor_maps_of_admissible H t hR a₀ ha₀ f₀ hf₀ hinj₀ hc₀ hp₀
       hκ.le hnc hr' (hra.trans haρ) hlo ht'0 (by rw [ht'']; exact hA) x hcpt' hcurv'
     refine ⟨hκ, ?_⟩
-    have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    have hfin : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
     rw [hfin, ← ENNReal.ofReal_pow hr'.le, ← ENNReal.ofReal_mul hκ.le]
-    change _ ≤ Integral.Measure.riemannianVolumeMeasure ThreeModel W (g (t' : ℝ))
+    change _ ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (g (t' : ℝ))
       (riemannianBallOf (g (t' : ℝ)) B'.center B'.radius)
     rw [hc]
     exact hv
-  obtain ⟨-, hvol⟩ := Perelman.FlowMetricBall.volume_ge_of_isKappaNoncollapsed_at_earlier_time hS
+  obtain ⟨-, hvol⟩ := Noncollapsing.FlowMetricBall.volume_ge_of_isKappaNoncollapsed_at_earlier_time hS
     hreg (by norm_num) le_rfl B hB hlt
-  have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have heq : κ * (Real.exp (-((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 / B.radius ^ 2 *
-      (B.radius ^ 2 * (1 / 2) ^ 2))) * (B.radius * (1 - 1 / 2))) ^ Module.finrank ℝ ThreeSpace *
-      Real.exp (-((Module.finrank ℝ ThreeSpace : ℝ) ^ 3 / B.radius ^ 2 *
+  have hfin : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have heq : κ * (Real.exp (-((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 / B.radius ^ 2 *
+      (B.radius ^ 2 * (1 / 2) ^ 2))) * (B.radius * (1 - 1 / 2))) ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace *
+      Real.exp (-((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 3 / B.radius ^ 2 *
         (B.radius ^ 2 * (1 / 2) ^ 2))) =
       κ * (Real.exp (-(9 / 4)) * (1 / 2)) ^ 3 * Real.exp (-(27 / 4)) * a ^ 3 := by
-    change κ * (Real.exp (-((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 / a ^ 2 *
-      (a ^ 2 * (1 / 2) ^ 2))) * (a * (1 - 1 / 2))) ^ Module.finrank ℝ ThreeSpace *
-      Real.exp (-((Module.finrank ℝ ThreeSpace : ℝ) ^ 3 / a ^ 2 * (a ^ 2 * (1 / 2) ^ 2))) = _
+    change κ * (Real.exp (-((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 / a ^ 2 *
+      (a ^ 2 * (1 / 2) ^ 2))) * (a * (1 - 1 / 2))) ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace *
+      Real.exp (-((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 3 / a ^ 2 * (a ^ 2 * (1 / 2) ^ 2))) = _
     have ha2 : a ^ 2 ≠ 0 := by positivity
-    have e1 : (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 / a ^ 2 * (a ^ 2 * (1 / 2) ^ 2) = 9 / 4 := by
+    have e1 : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 / a ^ 2 * (a ^ 2 * (1 / 2) ^ 2) = 9 / 4 := by
       rw [hfin]; field_simp; norm_num
-    have e2 : (Module.finrank ℝ ThreeSpace : ℝ) ^ 3 / a ^ 2 * (a ^ 2 * (1 / 2) ^ 2) = 27 / 4 := by
+    have e2 : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 3 / a ^ 2 * (a ^ 2 * (1 / 2) ^ 2) = 27 / 4 := by
       rw [hfin]; field_simp; norm_num
     rw [e1, e2, hfin]
     ring
@@ -575,28 +577,28 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
     (hnc : ∀ n (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
       (v : ℝ) ≤ t n → A n v → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r)) :
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := ((H n).stageAt (t n)).Carrier
             basepoint := y n
             metric := scaleMetric (R n) (hR n)
               ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
     ∃ (W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M)
-      (h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n))
+      (h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n))
       (K : ℕ → ℝ),
       (∀ k : ℕ, 0 ≤ K k) ∧
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0, ∀ x : W k n,
-        curvDerivNormSq 0 (h k n s) x ≤ (K k) ^ 2) ∧
+        CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) x ≤ (K k) ^ 2) ∧
       (∀ k : ℕ, ∀ᶠ n in atTop,
-        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-(2 * ((k + 2 : ℕ) : ℝ))) 0
+        IsSolutionOn ({ metric := h k n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-(2 * ((k + 2 : ℕ) : ℝ))) 0
             (neg_nonpos.mpr (by positivity)))) ∧
       ((∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+        IsSolutionOn ({ metric := h k n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
             (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
@@ -607,7 +609,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
           (a : ℝ) = t n - 2 * ((k + 2 : ℕ) : ℝ) / R n ∧
           ∃ f : (j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n))) →
               W k n → ((H n).stage j.val).Carrier,
-            ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+            ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
               (∀ j, Function.Injective (f j)) ∧
               (∀ (i : Fin (H n).eventCount) (hi : (H n).activeStage a ≤ i.castSucc)
                   (hl : i.succ ≤ (H n).activeStage (t n)), ∀ x : W k n,
@@ -627,14 +629,14 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
           r ≤ ρ * Real.sqrt (R n) → Icc (σ - r ^ 2) σ ⊆ Icc (-((k + 2 : ℕ) : ℝ)) 0 →
           IsCompact (riemannianClosedBallOf (h k n σ) z r) →
           (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
-            r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
+            r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) w ≤ 1) →
           ENNReal.ofReal (κ * r ^ 3) ≤
-            Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n) (h k n σ)
               (riemannianBallOf (h k n σ) z r))) ∧
       (∃ (f : ℕ → ℕ), StrictMono f ∧
-        ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (F : PointedRiemannianConvergenceMaps X P f),
-          (∃ C : MetricConvergenceData F,
+        ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (F : Convergence.PointedRiemannianConvergenceMaps X P f),
+          (∃ C : Convergence.MetricConvergenceData F,
             ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) ∧
           MetricComplete P ∧ ConnectedSpace P.M ∧
           (∀ R : ℝ, 0 < R → ∀ᶠ n in atTop,
@@ -646,24 +648,24 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
             (∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j) ∧
             ∃ (φ : ∀ k j, N k ≤ j → V k → W k (f j))
               (hφ : ∀ k j (hj : N k ≤ j),
-                IsLocalDiffeomorph ThreeModel ThreeModel ∞ (φ k j hj)),
+                IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (φ k j hj)),
               (∀ k j (hj : N k ≤ j) (z : V k), ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) =
                 F.map j z) ∧
-              ∃ G : ℝ → SmoothRiemannianMetric ThreeModel P.M,
+              ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.M,
                 G 0 = P.metric ∧
-                IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
+                IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
                 ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                   (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                     ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
                       ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-                        metricDerivNormSupOn K p
+                        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
                           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)) := by
   intro X
   have hθ (k : ℕ) : 0 < 2 * ((k + 2 : ℕ) : ℝ) := by positivity
   choose K hK0 hKev using fun k : ℕ => htraced ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ))
     (by positivity) (hθ k)
-  have hex : ∀ k n, ∃ (Wk : Opens (X.obj n).M) (g : ℝ → SmoothRiemannianMetric ThreeModel Wk),
+  have hex : ∀ k n, ∃ (Wk : Opens (X.obj n).M) (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel Wk),
       (H n).isTracedRegion (t n) (y n) (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n))
           (2 * ((k + 2 : ℕ) : ℝ) / R n) (K k * R n) →
         ObservedHistory.isScaledSurvivorData (H n) (t n) (y n) (R n)
@@ -710,7 +712,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
     filter_upwards [hsurv k] with n hn
     exact (riemannianClosedBallOf_mono _ _ (by push_cast; linarith)).trans (hsubW k n hn)
   have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
-      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
           (neg_nonpos.mpr (Nat.cast_nonneg _))) := by
     intro k
     filter_upwards [hsurv k] with n hn
@@ -724,13 +726,13 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
       ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ x : W k n,
         (x : (X.obj n).M) ∈
           riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
-        curvDerivNorm m (h k n s) x ≤ B := by
+        CurvatureOperator.Derivatives.curvDerivNorm m (h k n s) x ≤ B := by
     intro k m
     obtain ⟨B, hB0, hB⟩ := ObservedHistory.exists_curvDerivNorm_bound_of_window (hθ k) (K := K k)
     refine ⟨B m, hB0 m, ?_⟩
     filter_upwards [hsurv k] with n hn s hs x hx
     let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n).isOpen)
     have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) x 1) := by
       rw [hn.2.2.1]
       apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
@@ -777,8 +779,8 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
   have hvolX : ∀ r R' : ℝ, 0 < r → r < R' → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R' ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
-        ENNReal.ofReal (κ' * a ^ Module.finrank ℝ ThreeSpace) ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel (X.obj n).M (X.obj n).metric
+        ENNReal.ofReal (κ' * a ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ≤
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a) := by
     intro r R' hr hrR' C hC
     set k : ℕ := ⌈r⌉₊ + 25 with hkdef
@@ -794,7 +796,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
     filter_upwards [hsurv k, hA (-(a ^ 2 / 4)) (by have := pow_pos ha0 2; linarith),
       hRlim.eventually_ge_atTop ((a / ρ) ^ 2)] with n hn hAn hRn x hx
     let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n).isOpen)
     have hxr : riemannianEDistOf (X.obj n).metric (X.obj n).basepoint x ≤ ENNReal.ofReal r := hx
     have hsubX : riemannianClosedBallOf (X.obj n).metric x 25 ⊆ W k n := by
       intro w hw
@@ -823,21 +825,21 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
     have hW := volume_ball_ge_of_isScaledSurvivorData_at_zero (H n) (t n) (y n) (hR n) hn hκ
       (hnc n) ha0 ha1 haK (hK0 k) haρ hAn ⟨x, hxW⟩ hcpt
     rw [hn.2.2.1] at hW
-    have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    have hfin : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
     rw [hfin]
     refine hW.trans ?_
     exact riemannianVolumeMeasure_restrictOpen_le (X.obj n).metric (W k n)
       (by
         let : MeasurableSpace (X.obj n).M := borel _
         have : BorelSpace (X.obj n).M := ⟨rfl⟩
-        exact (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ x)
+        exact (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ x)
           continuous_const).measurableSet)
       (fun w hw => lt_of_le_of_lt (riemannianEDistOf_le_restrictOpen _ _ _ _) hw)
   obtain ⟨f, hf, P, F, hCd, hPc, hconn, hballF, V, N, hV, hVF, φ, hφ, hφF, G, hG0, hG, ψ, hψ,
     hconv⟩ := exists_ancient_pointed_flow_limit_of_local_solutions X hcompact hvolX W h hball
       hsol hzero hjets hcompat
   have hsolLarge : ∀ k : ℕ, ∀ᶠ n in atTop,
-      IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-(2 * ((k + 2 : ℕ) : ℝ))) 0
+      IsSolutionOn ({ metric := h k n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-(2 * ((k + 2 : ℕ) : ℝ))) 0
           (neg_nonpos.mpr (by positivity))) :=
     fun k => (hsurv k).mono fun n hn =>
       hn.2.1 (2 * ((k + 2 : ℕ) : ℝ)) (by positivity) le_rfl
@@ -870,7 +872,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
     (hnc : ∀ n (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
       (v : ℝ) ≤ t n → A n v → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
@@ -879,18 +881,18 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
         curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x
           (metricAlgebraicCurvatureTensorAt ((H n).stageMetric ((H n).activeStage v) v) x)
           (Phi (metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) x))) :
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := ((H n).stageAt (t n)).Carrier
             basepoint := y n
             metric := scaleMetric (R n) (hR n)
               ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
     ∃ (W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M)
-      (h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)),
+      (h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n)),
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+        IsSolutionOn ({ metric := h k n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
             (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
@@ -901,7 +903,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
           (a : ℝ) = t n - 2 * ((k + 2 : ℕ) : ℝ) / R n ∧
           ∃ f : (j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n))) →
               W k n → ((H n).stage j.val).Carrier,
-            ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+            ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
               (∀ j, Function.Injective (f j)) ∧
               (∀ (i : Fin (H n).eventCount) (hi : (H n).activeStage a ≤ i.castSucc)
                   (hl : i.succ ≤ (H n).activeStage (t n)), ∀ x : W k n,
@@ -921,23 +923,23 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
           r ≤ ρ * Real.sqrt (R n) → Icc (σ - r ^ 2) σ ⊆ Icc (-((k + 2 : ℕ) : ℝ)) 0 →
           IsCompact (riemannianClosedBallOf (h k n σ) z r) →
           (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
-            r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
+            r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) w ≤ 1) →
           ENNReal.ofReal (κ * r ^ 3) ≤
-            Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n) (h k n σ)
               (riemannianBallOf (h k n σ) z r)) ∧
       (∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
         ∀ σ' ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ z : W k n, (z : (X.obj n).M) ∈
             riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 2 : ℕ) : ℝ) →
-          ∀ a : ℕ, a ≤ p → metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'|) ∧
+          ∀ a : ℕ, a ≤ p → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'|) ∧
       (∀ k : ℕ, ∃ B : ℝ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, ∀ x : W k n,
         metricScalarAt (h k n s) x ≤ B) ∧
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ (x : W k n)
-        (u : TangentSpace ThreeModel x),
+        (u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (h k n 0).inner x u u ≤ Real.exp 2 * (h k n s).inner x u u) ∧
       ∃ (f : ℕ → ℕ), StrictMono f ∧
-        ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (F : PointedRiemannianConvergenceMaps X P f),
-          (∃ C : MetricConvergenceData F,
+        ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (F : Convergence.PointedRiemannianConvergenceMaps X P f),
+          (∃ C : Convergence.MetricConvergenceData F,
             ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) ∧
           MetricComplete P ∧ ConnectedSpace P.M ∧
           (∀ R : ℝ, 0 < R → ∀ᶠ n in atTop,
@@ -949,21 +951,21 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
             (∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j) ∧
             ∃ (φ : ∀ k j, N k ≤ j → V k → W k (f j))
               (hφ : ∀ k j (hj : N k ≤ j),
-                IsLocalDiffeomorph ThreeModel ThreeModel ∞ (φ k j hj)),
+                IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (φ k j hj)),
               (∀ k j (hj : N k ≤ j) (z : V k), ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) =
                 F.map j z) ∧
-              ∃ G : ℝ → SmoothRiemannianMetric ThreeModel P.M,
+              ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.M,
                 G 0 = P.metric ∧
-                IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
+                IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
                 ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                   (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                     ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
                       ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-                        metricDerivNormSupOn K p
+                        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
                           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) ∧
                   ∀ ρ' : ℝ, 0 < ρ' → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-                    ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) (κ / 250) ρ'
+                    ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) (κ / 250) ρ'
 := by
   intro X
   obtain ⟨W, h, K, hK0, hcurv, hsolLarge, hblock, f, hf, P, F, hCd, hPc, hconn, hballF, V, N, hV, hVF, φ,
@@ -978,24 +980,24 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
     rw [hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom, zero_div, add_zero]
     rfl
   have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
-      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
           (neg_nonpos.mpr (Nat.cast_nonneg _))) :=
     fun k => (hblock k).mono fun n hn => hn.2.1
   have hlipW : ∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ σ' ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ z : W k n, (z : (X.obj n).M) ∈
           riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 2 : ℕ) : ℝ) →
-        ∀ a : ℕ, a ≤ p → metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'| := by
+        ∀ a : ℕ, a ≤ p → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'| := by
     intro k p
     obtain ⟨L, -, hL⟩ := exists_metricDerivNorm_time_lipschitz_of_curvature_bound_on_open.{u}
-      (I := ThreeModel) p (T := ((k + 1 : ℕ) : ℝ)) (T₂ := ((k + 2 : ℕ) : ℝ)) (r := 1 / 4)
+      (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) p (T := ((k + 1 : ℕ) : ℝ)) (T₂ := ((k + 2 : ℕ) : ℝ)) (r := 1 / 4)
       (K := K k) (by positivity) (by push_cast; linarith) (by norm_num)
     refine ⟨L, ?_⟩
     filter_upwards [hblock k, hzero k, hsolLarge k, hcurv k] with n hn hz hsl hc σ hσ σ' hσ' z hzr a ha
     let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n).isOpen)
     have hopen : IsOpen (riemannianBallOf (X.obj n).metric (X.obj n).basepoint
         (((k + 2 : ℕ) : ℝ) + 1 / 2)) :=
-      isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
+      isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ _) continuous_const
     let U : Opens (W k n) := ⟨Subtype.val ⁻¹' riemannianBallOf (X.obj n).metric
       (X.obj n).basepoint (((k + 2 : ℕ) : ℝ) + 1 / 2), hopen.preimage continuous_subtype_val⟩
     refine hL (h k n) hsl hc U ?_ σ hσ σ' hσ' z ?_ a ha
@@ -1027,7 +1029,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
   have hscalW : ∀ k : ℕ, ∃ B : ℝ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
       ∀ x : W k n, metricScalarAt (h k n s) x ≤ B := by
     intro k
-    refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|, ?_⟩
+    refine ⟨(Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * |K k|, ?_⟩
     filter_upwards [hcurv k] with n hc s hs x
     exact metricScalarAt_le_of_curvDerivNormSq_zero_le (h k n s) x
       (hc s ⟨by have := hs.1; push_cast at this ⊢; linarith, hs.2⟩ x)
@@ -1053,17 +1055,17 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
     simp only [mul_inv_cancel_left₀ (hR n).ne']
     exact hpull
   have hlowW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ (x : W k n)
-      (u : TangentSpace ThreeModel x),
+      (u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       (h k n 0).inner x u u ≤ Real.exp 2 * (h k n s).inner x u u := by
     intro k
     have hk1 : (0 : ℝ) < ((k + 1 : ℕ) : ℝ) := by positivity
     filter_upwards [hblock k, hcurv k, Analysis.exists_forall_rescalePinchingFunction_le_of_tendsto hPhi
-      hRlim ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|) (1 / (2 * ((k + 1 : ℕ) : ℝ)))
+      hRlim ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * |K k|) (1 / (2 * ((k + 1 : ℕ) : ℝ)))
       (by positivity), hpinchW k] with n hn hc hδ hpw s hs x u
     have hsk : -((k + 2 : ℕ) : ℝ) < s := by have := hs.1; push_cast at this ⊢; linarith
-    let S : SolutionFamily (I := ThreeModel) (M := W k n) :=
+    let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n) :=
       { metric := h k n }
-    have hS : IsSolutionOn S (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) := hn.2.1
+    have hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) := hn.2.1
     have hRic : ∀ q ∈ Ioo s 0, -(1 / ((k + 1 : ℕ) : ℝ)) * (S.metric q).inner x u u ≤
         S.ricciAt q x (vec2 u u) := by
       intro q hq
@@ -1098,9 +1100,9 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
       Icc (σ - r ^ 2) σ ⊆ Icc (-((k + 2 : ℕ) : ℝ)) 0 →
       IsCompact (riemannianClosedBallOf (h k n σ) z r) →
       (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
-        r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
+        r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) w ≤ 1) →
       ENNReal.ofReal (κ * r ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n) (h k n σ)
           (riemannianBallOf (h k n σ) z r) := by
     intro k σ hσ hσ0
     filter_upwards [hblock k, hA σ hσ0] with n hn hAn z r hr hrρ hsub hcpt hcurv
@@ -1129,7 +1131,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_
     (∀ n (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
       (v : ℝ) < t₀ n → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r)) →
     ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -1143,7 +1145,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_
     (∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) < t₀ n →
       (H n).time ((H n).activeStage v) < v → ∀ p : ((H n).stageAt v).Carrier,
         qs n < metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) p →
-        ∃ Wt : Geometry.Neck.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2 p,
+        ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H n).stageMetric ((H n).activeStage v) v) eps C1 C2 p,
           Wt.capTubeHasNeckChart eps) →
     (∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) < t₀ n →
       (H n).time ((H n).activeStage v) < v → ∀ p : ((H n).stageAt v).Carrier,
@@ -1151,18 +1153,18 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_
         |derivWithin (fun v' => metricScalarAt ((H n).stageMetric ((H n).activeStage v) v') p)
           (Iic (v : ℝ)) v| ≤
           Ctime * metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) p ^ 2) →
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := ((H n).stageAt (t n)).Carrier
             basepoint := y n
             metric := scaleMetric (R n) (hR n)
               ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
     ∃ (W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M)
-      (h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)),
+      (h : ∀ k n, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n)),
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+        IsSolutionOn ({ metric := h k n } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
             (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
@@ -1173,7 +1175,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_
           (a : ℝ) = t n - 2 * ((k + 2 : ℕ) : ℝ) / R n ∧
           ∃ f : (j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n))) →
               W k n → ((H n).stage j.val).Carrier,
-            ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+            ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
               (∀ j, Function.Injective (f j)) ∧
               (∀ (i : Fin (H n).eventCount) (hi : (H n).activeStage a ≤ i.castSucc)
                   (hl : i.succ ≤ (H n).activeStage (t n)), ∀ x : W k n,
@@ -1193,23 +1195,23 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_
           r ≤ ρ * Real.sqrt (R n) → Icc (σ - r ^ 2) σ ⊆ Icc (-((k + 2 : ℕ) : ℝ)) 0 →
           IsCompact (riemannianClosedBallOf (h k n σ) z r) →
           (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
-            r ^ 4 * curvDerivNormSq 0 (h k n s) w ≤ 1) →
+            r ^ 4 * CurvatureOperator.Derivatives.curvDerivNormSq 0 (h k n s) w ≤ 1) →
           ENNReal.ofReal (κ * r ^ 3) ≤
-            Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k n) (h k n σ)
               (riemannianBallOf (h k n σ) z r)) ∧
       (∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
         ∀ σ' ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ z : W k n, (z : (X.obj n).M) ∈
             riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 2 : ℕ) : ℝ) →
-          ∀ a : ℕ, a ≤ p → metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'|) ∧
+          ∀ a : ℕ, a ≤ p → DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a (h k n σ) (h k n σ') (h k n 0) z ≤ L * |σ - σ'|) ∧
       (∀ k : ℕ, ∃ B : ℝ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, ∀ x : W k n,
         metricScalarAt (h k n s) x ≤ B) ∧
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ (x : W k n)
-        (u : TangentSpace ThreeModel x),
+        (u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
         (h k n 0).inner x u u ≤ Real.exp 2 * (h k n s).inner x u u) ∧
       ∃ (f : ℕ → ℕ), StrictMono f ∧
-        ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-          (F : PointedRiemannianConvergenceMaps X P f),
-          (∃ C : MetricConvergenceData F,
+        ∃ (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (F : Convergence.PointedRiemannianConvergenceMaps X P f),
+          (∃ C : Convergence.MetricConvergenceData F,
             ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) ∧
           MetricComplete P ∧ ConnectedSpace P.M ∧
           (∀ R : ℝ, 0 < R → ∀ᶠ n in atTop,
@@ -1221,21 +1223,21 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_
             (∀ k j, N k ≤ j → (V k : Set P.M) ⊆ F.source j) ∧
             ∃ (φ : ∀ k j, N k ≤ j → V k → W k (f j))
               (hφ : ∀ k j (hj : N k ≤ j),
-                IsLocalDiffeomorph ThreeModel ThreeModel ∞ (φ k j hj)),
+                IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (φ k j hj)),
               (∀ k j (hj : N k ≤ j) (z : V k), ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) =
                 F.map j z) ∧
-              ∃ G : ℝ → SmoothRiemannianMetric ThreeModel P.M,
+              ∃ G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.M,
                 G 0 = P.metric ∧
-                IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
+                IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
                 ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                   (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                     ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
                       ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-                        metricDerivNormSupOn K p
+                        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
                           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) ∧
                   (∀ ρ' : ℝ, 0 < ρ' → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-                    ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) (κ / 250) ρ') ∧
+                    ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl) (κ / 250) ρ') ∧
                   ∃ C : ℝ, ∀ s ≤ 0, ∀ x : P.M, metricScalarAt (G s) x ≤ C := by
   obtain ⟨epsW, hepsW, hB11⟩ :=
     exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_time_lipschitz.{u}
@@ -1386,8 +1388,8 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_
     (fun k => (hblock k).mono fun n hn => hn.2.1) hRlim hPhi hpinchW hlip hsliver hE heps hepsW'
     hC1 hW hder
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

@@ -11,9 +11,8 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
@@ -23,7 +22,7 @@ theorem X_eq_of_slice_eq {c c' : CurveMap Q} {t : ℝ}
     (h : ∀ theta, c theta t = c' theta t) (x : ℝ) :
     c.X (I := 𝓘(ℝ, E)) x t = c'.X (I := 𝓘(ℝ, E)) x t := by
   have hfun : (fun y : ℝ => c.lift y t) = fun y : ℝ => c'.lift y t :=
-    funext fun y => h (y : Surgery.Topology.Circle)
+    funext fun y => h (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
   exact congrArg (fun f : ℝ → Q => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) f x 1) hfun
 
 theorem curvatureVector_eq_of_slice_eq {c c' : CurveMap Q}
@@ -33,7 +32,7 @@ theorem curvatureVector_eq_of_slice_eq {c c' : CurveMap Q}
   change riemannianCurveCurvature (g t) (fun y : ℝ => c.lift y t) x =
     riemannianCurveCurvature (g t) (fun y : ℝ => c'.lift y t) x
   congr 1
-  exact funext fun y => h (y : Surgery.Topology.Circle)
+  exact funext fun y => h (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
 
 theorem areaError_eq_of_eqOn {c c' : CurveMap Q}
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) Q) {J : Set ℝ}
@@ -47,7 +46,7 @@ theorem areaError_eq_of_eqOn {c c' : CurveMap Q}
   have hcurv := curvatureVector_eq_of_slice_eq g (h t ht)
   have hinner (x : ℝ) : (g t).inner (c.lift x t) = (g t).inner (c'.lift x t) := by
     exact congrArg (fun p : Q => (show E →L[ℝ] E →L[ℝ] ℝ from (g t).inner p)) (h t ht (x :
-      Surgery.Topology.Circle))
+      DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
   have hspeed (x : ℝ) : c.speed g x t = c'.speed g x t := by
     change Real.sqrt ((g t).inner (c.lift x t) (c.X x t : E) (c.X x t : E)) =
       Real.sqrt ((g t).inner (c'.lift x t) (c'.X x t : E) (c'.X x t : E))
@@ -75,7 +74,7 @@ theorem areaError_eq_of_eqOn {c c' : CurveMap Q}
   rw [hspeed, hN, hinner]
   rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 

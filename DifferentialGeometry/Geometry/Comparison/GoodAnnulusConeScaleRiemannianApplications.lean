@@ -30,15 +30,14 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u w z
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -58,7 +57,7 @@ theorem exists_good_annulus_riemannian_radial_error {M : ℕ → Type u}
     (hsecN : ∀ b y, SectionalBoundedBelowAt (gN b) y 0) (n : ∀ b, N b)
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
-        @PointedGHConverges (fun j => M (a (k j)))
+        @DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges (fun j => M (a (k j)))
           (fun j => (mM (a (k j))).rescale (ρ (a (k j)) (z (k j)))⁻¹ (inv_pos.mpr (hρ _ _)))
           (N b) (mN b) (fun j => z (k j)) (n b))
     {δ T : ℝ} (hδ : 0 < δ) (hδone : δ < 1) (hT : 0 < T) :
@@ -70,7 +69,7 @@ theorem exists_good_annulus_riemannian_radial_error {M : ℕ → Type u}
             Nonempty (@KleinerLottApprox (N b) C ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) mC
               (n b) o ε)) ∧ ∃ φ : M α → C,
             ∀ x : M α, dist x p < r / δ → |dist (φ x) o - dist x p / r| ≤ δ := by
-  obtain ⟨V, hTV, α₀, h⟩ := exists_good_annulus_riemannian_cone_scale g hmetric ρ hρ gN hmetricN
+  obtain ⟨V, hTV, α₀, h⟩ := Collapse.exists_good_annulus_riemannian_cone_scale g hmetric ρ hρ gN hmetricN
     hsecN n hmodel hδ hδone hT
   refine ⟨V, hTV, α₀, fun α hα p => ?_⟩
   obtain ⟨r, hr, hTr, hrV, b, C, mC, o, -, -, -, -, -, hdim, hK, -, ⟨f⟩⟩ := h α hα p
@@ -86,4 +85,4 @@ theorem exists_good_annulus_riemannian_radial_error {M : ℕ → Type u}
     f x) o - r⁻¹ * dist x p| ≤ δ at herr
   rwa [inv_mul_eq_div] at herr
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison

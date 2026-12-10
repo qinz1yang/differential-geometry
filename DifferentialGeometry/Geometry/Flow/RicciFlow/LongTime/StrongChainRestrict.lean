@@ -13,22 +13,24 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private def s16d_rawBody {n : ℕ} (times : Fin (n + 1) → ℝ)
-    (stages : Fin (n + 1) → OrientedThreeStage.{u})
+    (stages : Fin (n + 1) → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (events : (i : Fin n) → MetricCutCapEvent (stages i.castSucc) (stages i.succ)
       (times i.castSucc) (times i.succ))
     (k : Fin (n + 1)) {s : ℝ} (G : (stages k).IncomingSlab (times k) s) (eps : ℝ)
     (y : (stages k).Carrier) (t : ℝ) (first : Fin (n + 1)) (O : Opens (stages k).Carrier)
     (f : ∀ (j : Fin n), first ≤ j.castSucc → j.succ ≤ k →
       O → (events j).incoming.terminalRegularOpen)
-    (hf : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j hj hl)) : Prop :=
-  ∃ (hts : times first < s) (gflow : ℝ → SmoothRiemannianMetric ThreeModel O),
+    (hf : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j hj hl)) : Prop :=
+  ∃ (hts : times first < s) (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel O),
     times k ≤ t ∧ times first ≤ t - (G.flow.scalar t y)⁻¹ ∧
     (∀ (j : Fin n) (hj : first ≤ j.castSucc) (hl : j.succ ≤ k),
       ∀ τ ∈ Icc (times j.castSucc) (times j.succ),
@@ -36,10 +38,10 @@ private def s16d_rawBody {n : ℕ} (times : Fin (n + 1) → ℝ)
           (hf j hj hl)) ∧
     (∀ τ ∈ Ico (times k) s, gflow τ = (G.flow.metric τ).restrictOpen O) ∧
     IsSolutionOn ({ metric := gflow } :
-      SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (times first) s hts) ∧
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := O)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (times first) s hts) ∧
     ∃ z : O, z.val = y ∧
       Nonempty (StrongNeck ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (times first) s hts) eps z t)
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := O)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (times first) s hts) eps z t)
 
 private theorem s16d_full_iff_rawBody {K : ObservedHistory.{u}} {k : Fin (K.eventCount + 1)}
     {s : ℝ} {G : (K.stage k).IncomingSlab (K.time k) s} {eps : ℝ} {y : (K.stage k).Carrier}
@@ -51,12 +53,12 @@ private theorem s16d_full_iff_rawBody {K : ObservedHistory.{u}} {k : Fin (K.even
         (K.backwardSurvivorTerminalMap_isLocalDiffeomorph first k hle) :=
   Iff.rfl
 
-private theorem s16d_localPull_congr {P Q : OrientedThreeStage.{u}} {O : Opens Q.Carrier}
+private theorem s16d_localPull_congr {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {O : Opens Q.Carrier}
     {T₁ T₂ : Opens P.Carrier} (hT : T₁ = T₂)
-    {m₁ : SmoothRiemannianMetric ThreeModel T₁} {m₂ : SmoothRiemannianMetric ThreeModel T₂}
+    {m₁ : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel T₁} {m₂ : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel T₂}
     (hm : HEq m₁ m₂) (f₁ : O → T₁) (f₂ : O → T₂) (hf : ∀ x, (f₁ x).val = (f₂ x).val)
-    (h₁ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f₁)
-    (h₂ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f₂) :
+    (h₁ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f₁)
+    (h₂ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f₂) :
     localPullMetric m₁ f₁ h₁ = localPullMetric m₂ f₂ h₂ := by
   subst hT
   cases eq_of_heq hm
@@ -64,12 +66,12 @@ private theorem s16d_localPull_congr {P Q : OrientedThreeStage.{u}} {O : Opens Q
   subst this
   rfl
 
-private theorem s16d_restrictOpen_heq {P : OrientedThreeStage.{u}} (g : P.Metric)
+private theorem s16d_restrictOpen_heq {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric)
     {T₁ T₂ : Opens P.Carrier} (hT : T₁ = T₂) : HEq (g.restrictOpen T₁) (g.restrictOpen T₂) := by
   subst hT
   rfl
 
-private theorem s16d_extendedMetric_heq {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+private theorem s16d_extendedMetric_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     {E F : MetricCutCapEvent P Q a s} (R : E.SamePresentation F) {τ : ℝ}
     (hτ : τ ∈ Icc a s) :
     HEq (E.terminal.extendedMetric τ) (F.terminal.extendedMetric τ) := by
@@ -81,7 +83,7 @@ private theorem s16d_extendedMetric_heq {P Q : OrientedThreeStage.{u}} {a s : �
     rw [E.terminal.extendedMetric_terminal, F.terminal.extendedMetric_terminal]
     exact R.terminalMetric_heq
 
-theorem regularCrossing_iff_of_samePresentation {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem regularCrossing_iff_of_samePresentation {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     {E F : MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
     {p : P.Carrier} {q : Q.Carrier} : E.RegularCrossing p q ↔ F.RegularCrossing p q := by
   cases E
@@ -95,7 +97,7 @@ theorem regularCrossing_iff_of_samePresentation {P Q : OrientedThreeStage.{u}} {
   rfl
 
 private theorem s16d_rawBody_transfer {n : ℕ} {times : Fin (n + 1) → ℝ}
-    {stages : Fin (n + 1) → OrientedThreeStage.{u}}
+    {stages : Fin (n + 1) → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}}
     {evH evK : (i : Fin n) → MetricCutCapEvent (stages i.castSucc) (stages i.succ)
       (times i.castSucc) (times i.succ)}
     (hev : ∀ i, (evH i).SamePresentation (evK i))
@@ -104,10 +106,10 @@ private theorem s16d_rawBody_transfer {n : ℕ} {times : Fin (n + 1) → ℝ}
     (hO : O₁ = O₂)
     {f₁ : ∀ (j : Fin n), first ≤ j.castSucc → j.succ ≤ k →
       O₁ → (evH j).incoming.terminalRegularOpen}
-    {hf₁ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₁ j hj hl)}
+    {hf₁ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₁ j hj hl)}
     {f₂ : ∀ (j : Fin n), first ≤ j.castSucc → j.succ ≤ k →
       O₂ → (evK j).incoming.terminalRegularOpen}
-    {hf₂ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₂ j hj hl)}
+    {hf₂ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₂ j hj hl)}
     (hfv : ∀ j hj hl (x : O₁), (f₁ j hj hl x).val = (f₂ j hj hl ⟨x.val, hO ▸ x.property⟩).val)
     (h : s16d_rawBody times stages evH k G eps y t first O₁ f₁ hf₁) :
     s16d_rawBody times stages evK k G eps y t first O₂ f₂ hf₂ := by
@@ -125,8 +127,8 @@ theorem s16d_restrict_count_le (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.ho
 private def s16d_traceOfRestrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
     {first last : Fin ((H.restrict b).eventCount + 1)} {hle : first ≤ last}
     {x : ((H.restrict b).stage last).Carrier}
-    (A : BackwardPointTrace (H.restrict b) first last hle x) :
-    BackwardPointTrace H
+    (A : Surgery.Topology.BackwardPointTrace (H.restrict b) first last hle x) :
+    Surgery.Topology.BackwardPointTrace H
       (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) first)
       (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) last)
       (Fin.le_iff_val_le_val.mpr (Fin.le_iff_val_le_val.mp hle)) x where
@@ -143,11 +145,11 @@ private def s16d_traceOfRestrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.
 private def s16d_traceToRestrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H.horizon)
     {first last : Fin ((H.restrict b).eventCount + 1)} {hle : first ≤ last}
     {x : ((H.restrict b).stage last).Carrier}
-    (A : BackwardPointTrace H
+    (A : Surgery.Topology.BackwardPointTrace H
       (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) first)
       (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) last)
       (Fin.le_iff_val_le_val.mpr (Fin.le_iff_val_le_val.mp hle)) x) :
-    BackwardPointTrace (H.restrict b) first last hle x where
+    Surgery.Topology.BackwardPointTrace (H.restrict b) first last hle x where
   point m hm1 hm2 := A.point (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) m)
     hm1 hm2
   endpoint_eq := A.endpoint_eq
@@ -240,8 +242,8 @@ theorem HistoryStrongNeckFull.of_samePresentation {H K : ObservedHistory.{u}}
     hinitH, houtH, finH, hfinH⟩
   let KH : ObservedHistory.{u} := ⟨T', hT', n, times, htimes', hzero', hlast', stages, initK,
     evK, hinitK, houtK, finK, hfinK⟩
-  let toK : ∀ {q : (stages k).Carrier}, BackwardPointTrace LH first k hle q →
-      BackwardPointTrace KH first k hle q := fun A =>
+  let toK : ∀ {q : (stages k).Carrier}, Surgery.Topology.BackwardPointTrace LH first k hle q →
+      Surgery.Topology.BackwardPointTrace KH first k hle q := fun A =>
     ⟨A.point, A.endpoint_eq, fun i hf hl => (hcross i _ _).mp (A.crossing i hf hl)⟩
   have hO : LH.backwardSurvivorDomain first k hle = KH.backwardSurvivorDomain first k hle := by
     ext q
@@ -276,8 +278,8 @@ theorem incomingAgree_of_samePresentation_last {H K : ObservedHistory.{u}}
   simp only [ObservedHistory.stageDomain, Fin.lastCases_last]
   exact ⟨hτ.1, hτ.2.trans htT⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

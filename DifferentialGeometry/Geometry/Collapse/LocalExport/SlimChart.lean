@@ -26,10 +26,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -39,8 +39,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -73,8 +73,8 @@ structure SlimChart (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) (
   trivial : ∀ R (hR : 0 < R) (hRr : R < 905 * 10 ^ 3 * Δ),
     let f := realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball coord
       lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)
-    let y₀ : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
-      ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+    let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+      ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
     let _ := regularFiberChartedSpace f y₀
       (contMDiff_realSlabMap isOpen_ball
         (contMDiffOn_coord.mono (ball_subset_closedBall.trans closedBall_subset_domain)) _)
@@ -82,12 +82,12 @@ structure SlimChart (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) (
         (contMDiffOn_coord.mono (ball_subset_closedBall.trans closedBall_subset_domain)) regular x)
     let U : TopologicalSpace.Opens (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball coord
         lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)) :=
-      ⟨f ⁻¹' normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R,
-        (normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R).isOpen.preimage
+      ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R,
+        (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R).isOpen.preimage
           (continuous_realSlabMap isOpen_ball _ _)⟩
-    ∃ (hy : y₀ ∈ normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R) (Θ : Diffeomorph
+    ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R) (Θ : Diffeomorph
         (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ).prod 𝓘(ℝ, ℝ)) I
-        ({x // f x = y₀} × normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R) U ∞),
+        ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R) U ∞),
       (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)
   cutoff : M → ℝ
   contMDiff_cutoff : ContMDiff I 𝓘(ℝ, ℝ) ∞ cutoff

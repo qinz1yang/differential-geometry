@@ -11,8 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -21,7 +20,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 variable (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
   (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
 
 include hgram in
@@ -56,16 +55,16 @@ private theorem gramJet2_det_ne (t : ℝ) (x₀ : M) (y : E)
     rw [trivializationAt_baseSet_eq_chartAt_source, ← extChartAt_source_eq_chartAt_source (I := I)]
     exact (extChartAt I x₀).map_target (interior_subset hy)
   have he : Matrix.of (jet2 (chartGramPi (g t) x₀) y).1 =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g t) x₀ ((extChartAt I x₀).symm y) := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g t) x₀ ((extChartAt I x₀).symm y) := by
     ext i j
-    simp only [jet2, chartGramPi, chartGramOnE_def, Matrix.of_apply]
+    simp only [jet2, chartGramPi, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, Matrix.of_apply]
   rw [he]
-  exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (g t) x₀ hx).ne'
+  exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (g t) x₀ hx).ne'
 
 private theorem gramPi_static (t : ℝ) (x₀ : M) :
     ContDiffOn ℝ ∞ (chartGramPi (g t) x₀) (interior (extChartAt I x₀).target) := by
   refine contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j => ?_
-  exact (chartGramOnE_contDiffOn (g t) x₀ i j).mono interior_subset
+  exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (g t) x₀ i j).mono interior_subset
 
 end DifferentialGeometry.Geometry.Curvature
 
@@ -80,7 +79,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 variable (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
   (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
 
 include hJ hgram in
@@ -89,7 +88,7 @@ theorem contDiffOn_chartInvGram_chartChristoffel_chartRiemann (x₀ : M) :
       ContDiffOn ℝ ∞ (fun p : ℝ × E => chartInvGramOnE (g p.1) x₀ i j p.2)
         (J ×ˢ interior (extChartAt I x₀).target)) ∧
     (∀ i j k : Fin (Module.finrank ℝ E),
-      ContDiffOn ℝ ∞ (fun p : ℝ × E => chartChristoffel (g p.1) x₀ i j k p.2)
+      ContDiffOn ℝ ∞ (fun p : ℝ × E => Connection.ChartBridge.Christoffel.chartChristoffel (g p.1) x₀ i j k p.2)
         (J ×ˢ interior (extChartAt I x₀).target)) ∧
     (∀ i j k l : Fin (Module.finrank ℝ E),
       ContDiffOn ℝ ∞ (fun p : ℝ × E => chartRiemannTensor (g p.1) x₀ i j k l p.2)
@@ -99,15 +98,15 @@ theorem contDiffOn_chartInvGram_chartChristoffel_chartRiemann (x₀ : M) :
     have hm : ContDiffOn ℝ ∞ (fun p : ℝ × E => (Matrix.of (jet2 (chartGramPi (g p.1) x₀) p.2).1)⁻¹ i j)
         (J ×ˢ interior (extChartAt I x₀).target) := by
       intro p hp
-      exact (contDiffAt_jetInvGram (gramJet2_det_ne g p.1 x₀ p.2 hp.2) i j).comp_contDiffWithinAt p
+      exact (Coordinates.MetricJet.contDiffAt_jetInvGram (gramJet2_det_ne g p.1 x₀ p.2 hp.2) i j).comp_contDiffWithinAt p
         (gramJet2_full g J hJ hgram x₀ p hp)
     exact hm.congr (fun p _ => (jet2_chartGram_invGram (g p.1) x₀ p.2 i j).symm)
   · intro i j k
     have hm : ContDiffOn ℝ ∞ (fun p : ℝ × E =>
-        jetChristoffel (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (jet2 (chartGramPi (g p.1) x₀) p.2) i j k)
+        Coordinates.MetricJet.jetChristoffel (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (jet2 (chartGramPi (g p.1) x₀) p.2) i j k)
         (J ×ˢ interior (extChartAt I x₀).target) := by
       intro p hp
-      exact (contDiffAt_jetChristoffel (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+      exact (Coordinates.MetricJet.contDiffAt_jetChristoffel (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
         (gramJet2_det_ne g p.1 x₀ p.2 hp.2) i j k).comp_contDiffWithinAt
         (f := fun q : ℝ × E => jet2 (chartGramPi (g q.1) x₀) q.2) p
         (gramJet2_full g J hJ hgram x₀ p hp)
@@ -118,10 +117,10 @@ theorem contDiffOn_chartInvGram_chartChristoffel_chartRiemann (x₀ : M) :
         (by simp)) i j k
   · intro i j k l
     have hm : ContDiffOn ℝ ∞ (fun p : ℝ × E =>
-        jetRiemann (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (jet2 (chartGramPi (g p.1) x₀) p.2) i j k l)
+        Coordinates.MetricJet.jetRiemann (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (jet2 (chartGramPi (g p.1) x₀) p.2) i j k l)
         (J ×ˢ interior (extChartAt I x₀).target) := by
       intro p hp
-      exact (contDiffAt_jetRiemann (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+      exact (Coordinates.MetricJet.contDiffAt_jetRiemann (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
         (gramJet2_det_ne g p.1 x₀ p.2 hp.2) i j k l).comp_contDiffWithinAt p
         (gramJet2_full g J hJ hgram x₀ p hp)
     apply hm.congr
@@ -143,12 +142,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 variable (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
   (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
 
 include hJ hgram in
 theorem chartChristoffel_contDiffOn (x₀ : M) (i j k : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (fun p : ℝ × E => chartChristoffel (g p.1) x₀ i j k p.2)
+    ContDiffOn ℝ ∞ (fun p : ℝ × E => Connection.ChartBridge.Christoffel.chartChristoffel (g p.1) x₀ i j k p.2)
       (J ×ˢ interior (extChartAt I x₀).target) := by
   exact (DifferentialGeometry.Geometry.Curvature.contDiffOn_chartInvGram_chartChristoffel_chartRiemann
     g J hJ hgram x₀).2.1 i j k

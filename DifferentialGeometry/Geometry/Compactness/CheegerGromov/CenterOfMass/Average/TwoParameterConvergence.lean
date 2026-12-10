@@ -4,22 +4,21 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMa
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 set_option autoImplicit false
 
 noncomputable section
 
 universe u uE uH uX uY
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.centerAverage
 
-open Set Bundle _root_.Manifold
+
+open Set _root_.Bundle _root_.Manifold
 open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,7 +29,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M] [T3Space M]
 
-namespace centerAverage
+
 
 variable {g : SmoothRiemannianMetric I M} {X : Type uX} {ι : Type}
 variable [Fintype ι]
@@ -68,7 +67,7 @@ theorem uniformTwoIdRegularityOn {s : Set M} {USeq : ℕ → ℕ → ι → Set 
         (∃ i : ι, 0 < μSeq k l x i) ∧
           ∑ i : ι, μSeq k l x i = 1)
     (hstrict : ∀ k l : ℕ, ∀ x : M, x ∈ s →
-      StrictDistanceConvexity (I := I) g
+      StrictDistance.StrictDistanceConvexity (I := I) g
         (activeFill (μSeq k l) (pointsSeq k l) (fun x : M => x) x) join
         (pSeq k l x) (rSeq k l x))
     (hregion : ∀ k l : ℕ, ∀ x : M, x ∈ s → ∀ i : ι,
@@ -142,7 +141,7 @@ theorem uniformTwoIdDataOn {s : Set M} {USeq : ℕ → ℕ → ι → Set M}
           ∑ i : ι, μSeq k l x i = 1) ∧
         ∀ i : ι, μSeq k l x i ≠ 0 → x ∈ USeq k l i)
     (hstrict : ∀ k l : ℕ, ∀ x : M, x ∈ s →
-      StrictDistanceConvexity (I := I) g
+      StrictDistance.StrictDistanceConvexity (I := I) g
         (activeFill (μSeq k l) (pointsSeq k l) (fun x : M => x) x) join
         (pSeq k l x) (rSeq k l x))
     (hpts :
@@ -202,7 +201,7 @@ theorem uniformTwoIdDataSelf {s : Set M} {USeq : ℕ → ℕ → ι → Set M}
           ∑ i : ι, μSeq k l x i = 1) ∧
         ∀ i : ι, μSeq k l x i ≠ 0 → x ∈ USeq k l i)
     (hstrict : ∀ k l : ℕ, ∀ x : M, x ∈ s →
-      StrictDistanceConvexity (I := I) g
+      StrictDistance.StrictDistanceConvexity (I := I) g
         (activeFill (μSeq k l) (pointsSeq k l) (fun x : M => x) x) join x
         (rSeq k l x))
     (hpts :
@@ -352,7 +351,7 @@ theorem equation_local_on {s : Set X} {qstar : X → M}
   exact centerOfMass.expInv_equation_local (I := I) (g := g) (μ := μ x) (points := points x)
     (join := join) (p := p x) (r := r x) (hOn x hx) hdiff hsrc'
 
-end centerAverage
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.centerAverage

@@ -16,7 +16,7 @@ public import DifferentialGeometry.Analysis.Calculus.FDeriv.ZeroBlock
 open Set Function
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)]
@@ -263,18 +263,17 @@ theorem marker_recovery_of_blockMap_dist {U : κ → Set M} (s : Finset κ) {i :
     mul_comm e r] at hblock
   have hdist : dist (WithLp.toLp 2 (ζ i q • η i q, ζ i q)) (WithLp.toLp 2 (η i p, (1 : ℝ))) < e := by
     rw [dist_eq_norm]; exact lt_of_mul_lt_mul_left hblock hr.le
-  obtain ⟨hζq, hη⟩ := DifferentialGeometry.MetricGeometry.norm_coordinate_sub_lt_of_block_dist he he1 hA hdist
+  obtain ⟨hζq, hη⟩ := DifferentialGeometry.Geometry.Metric.norm_coordinate_sub_lt_of_block_dist he he1 hA hdist
   refine ⟨hζq, hsupp (subset_tsupport _ ?_), hη⟩
   rw [mem_support]
   linarith
 
 end Marker
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Collapse
 
 section ScaleBlock
 
@@ -365,7 +364,7 @@ end BlockMapClose
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 section NormSubBlock
 
@@ -517,4 +516,4 @@ theorem range_fderiv_le_range_blockRestrict [Finite κ] {E : Type*} [NormedAddCo
 
 end BlockRestrictStar
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

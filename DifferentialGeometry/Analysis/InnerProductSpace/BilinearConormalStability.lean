@@ -15,7 +15,7 @@ noncomputable section
 
 open Real
 
-namespace DifferentialGeometry.BilinearConormal
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
@@ -159,7 +159,7 @@ theorem apply_representer_pos [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V �
     nlinarith
   linarith
 
-end DifferentialGeometry.BilinearConormal
+end DifferentialGeometry.Analysis.InnerProductSpace
 
 namespace DifferentialGeometry
 
@@ -181,7 +181,7 @@ theorem SmoothRiemannianMetric.conormal_apply_pos (g : SmoothRiemannianMetric I 
     (herror : ∀ v, |ξ v - β v| ≤ σ * √(g.inner x v v))
     (hbudget : σ < (1 - δ) / (1 + δ) * m) :
     0 < β w :=
-  BilinearConormal.apply_representer_pos (V := E) (g.inner x) Hf (g.symm x) hHsymm
+  Analysis.InnerProductSpace.apply_representer_pos (V := E) (g.inner x) Hf (g.symm x) hHsymm
     (g.pos x) hδ hδ1 hlower hupper β ξ hb hw hmpos hβm herror hbudget
 
 end DifferentialGeometry

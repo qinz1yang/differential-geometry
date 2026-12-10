@@ -5,6 +5,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandEnclosure
 
+open DifferentialGeometry.Geometry.Metric.Approximation
+
 public section
 
 set_option autoImplicit false
@@ -171,7 +173,7 @@ end Clauses
 
 end DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -193,4 +195,4 @@ theorem edgeBand_buffer_subset_of_band {Q : X → WithLp 2 (ℝ × ℝ)} {p : X}
     hheight hpA hborder hρ hρp hF hf hx hfx hη hη'
   exact edgeBand_buffer_subset hΔ h15 hlo hhi hy
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Comparison

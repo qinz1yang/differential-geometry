@@ -26,7 +26,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
@@ -44,7 +44,7 @@ private theorem trace_invGram_metricTensor
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : SmoothRiemannianMetric I M) {y : M}
     (basis : Module.Basis ι ℝ (TangentSpace I y))
-    (B : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H)
+    (B : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) 2 y) :
     Matrix.trace
       ((Matrix.of fun i j ↦ g.inner y (basis i) (basis j))⁻¹ *
@@ -55,36 +55,36 @@ private theorem trace_invGram_metricTensor
   let G : Matrix ι ι ℝ :=
     Matrix.of fun i j ↦ g.inner y (basis i) (basis j)
   let U : Matrix ι ι ℝ :=
-    Matrix.of (basisInvMetric (I := I) g y basis)
+    Matrix.of (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g y basis)
   have hUG : U * G = 1 := by
     ext i j
     simpa only [Matrix.mul_apply, Matrix.one_apply,
       U, G, Matrix.of_apply] using
-      (basisInvMetric_isInverse (I := I) g y basis i j).1
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g y basis i j).1
   have hGinv : G⁻¹ = U := Matrix.inv_eq_left_inv hUG
   change Matrix.trace
     (G⁻¹ * Matrix.of fun i j ↦
       B (vec2 (I := I) (basis i) (basis j))) =
     metricTracePair0SAt (I := I) g B
   rw [hGinv, metricTracePair0SAt_eq_sum_basis (I := I) g basis
-    (basisInvMetric (I := I) g y basis)
-    (basisInvMetric_isInverse (I := I) g y basis) B]
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g y basis)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g y basis) B]
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply,
     U, Matrix.of_apply]
   calc
     (∑ i : ι, ∑ j : ι,
-        basisInvMetric (I := I) g y basis i j *
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g y basis i j *
           B (vec2 (I := I) (basis j) (basis i))) =
       ∑ j : ι, ∑ i : ι,
-        basisInvMetric (I := I) g y basis i j *
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g y basis i j *
           B (vec2 (I := I) (basis j) (basis i)) :=
       Finset.sum_comm
     _ = ∑ i : ι, ∑ j : ι,
-        basisInvMetric (I := I) g y basis i j *
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g y basis i j *
           B (vec2 (I := I) (basis i) (basis j)) := by
       refine Finset.sum_congr rfl fun i _ ↦ ?_
       refine Finset.sum_congr rfl fun j _ ↦ ?_
-      rw [basisInvMetric_symm (I := I) g y basis j i]
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_symm (I := I) g y basis j i]
 
 end DifferentialGeometry.RicciFlow
 end
@@ -92,10 +92,10 @@ end
 set_option autoImplicit false
 noncomputable section
 open Bundle Set DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -104,9 +104,9 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 private theorem lActBranch_hess_lExpField
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
     (hconj : ¬ IsLConjugate S D T x Z tau)
@@ -148,11 +148,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -166,10 +165,10 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lExpTrace_eq_branch
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
@@ -211,10 +210,10 @@ theorem lExpTrace_eq_branch
     LinearEquiv.ofBijective L hbij
   let basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ
       (TangentSpace I y) :=
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).map e
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).map e
   have hbasis (i : Fin (Module.finrank ℝ E)) :
-      basis i = lExpField S D T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) tau := by
-    change e ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) = _
+      basis i = lExpField S D T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) tau := by
+    change e ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) = _
     rfl
   let G := lExpGram S D T x Z tau
   let V := lExpVelocityGram S D T x Z tau
@@ -232,11 +231,11 @@ theorem lExpTrace_eq_branch
     change hessTensorAt (I := I) g F y
         (vec2 (I := I) (basis i) (basis j)) =
       (2 * Real.sqrt tau) * g.inner y
-        (lExpFieldVelocity S D T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) tau)
-        (lExpField S D T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) tau)
+        (lExpFieldVelocity S D T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) tau)
+        (lExpField S D T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) tau)
     rw [hessTensorAt_apply, hbasis, hbasis]
     exact lActBranch_hess_lExpField (I := I) S hS T x Z tau
-      hdom hnconj ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+      hdom hnconj ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
   have hTraceH :
       Matrix.trace (G⁻¹ * Hm) =
         metricTracePair0SAt (I := I) g
@@ -257,14 +256,14 @@ theorem lExpTrace_eq_branch
             (S.ricciAt (T - tau) y) := by
       simpa only [lExpRicci, Matrix.of_apply, hbasis, g, y] using h
     apply h'.trans
-    simpa only [g, SolutionFamily.family_metric] using
+    simpa only [g, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       (S.scalar_apply (I := I) (T - tau) y).symm
   have hGT : G.transpose = G := by
     ext i j
     simp only [Matrix.transpose_apply, G, lExpGram, lGram, Matrix.of_apply]
     exact (S.metric (T - tau)).symm (lExp S D T x Z tau)
-      (lExpField S D T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) tau)
-      (lExpField S D T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) tau)
+      (lExpField S D T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) tau)
+      (lExpField S D T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) tau)
   have hGinvT : (G⁻¹).transpose = G⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, hGT]
   have htrans :
@@ -315,12 +314,12 @@ noncomputable section
 
 open Bundle Filter Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology
@@ -334,10 +333,10 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem lMinVec_reg_min_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M)
     {Z : TangentSpace I x} {tau : ℝ}
     (hmin : (Z, tau) ∈ lMinDomain S D T x)
@@ -369,10 +368,10 @@ private theorem lMinVec_reg_min_of_bdd
     (lExp S D T x Z tau) hbdd delta hdelta
     (hd0.trans (lRegularizedCurve_zero S T x Z)) hdb
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem lRayIndex_nonneg_on_of_min
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x)
     {b : ℝ} (hb : 0 < b)
@@ -445,9 +444,9 @@ private theorem lRayIndex_nonneg_on_of_min
   have hgeoRaw := lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x Z hb hbdom
   have hgeo : IsLRegularizedCurveOn S D T gamma (uIcc (0 : ℝ) b) x Z := by
     refine ⟨hzero.trans hgeoRaw.1, ?_, ?_⟩
-    · have hvel : lVelocity (I := I) gamma 0 =
-          lVelocity (I := I) alpha 0 := by
-        unfold lVelocity
+    · have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma 0 =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 := by
+        unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
         rw [(hgammaGerm 0 ⟨le_rfl, hb.le⟩).mfderiv_eq
           (I := 𝓘(ℝ, ℝ)) (I' := I)]
         rfl
@@ -506,10 +505,10 @@ private theorem lRayIndex_nonneg_on_of_min
   rw [hindex] at hnonneg
   exact hnonneg
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem lActBranch_hess_le_of_min
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
     (hdom : (Z, tau) ∈ lExpPosDom S D T x)
@@ -647,7 +646,7 @@ private theorem lActBranch_hess_le_of_min
   have hA : ∀ s ∈ uIcc (0 : ℝ) b,
       DifferentiableAt ℝ
         (chartRepAt (I := I) alpha
-          (fun r ↦ lVelocity (I := I) alpha r) s) s := by
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s := by
     intro s hs
     simpa only [alpha] using (hgeo.2.2 s hs).2.2.1
   have hJac : IsLRegularizedJacobi S T alpha J (uIcc (0 : ℝ) b) := by
@@ -660,7 +659,7 @@ private theorem lActBranch_hess_le_of_min
   have hQdiff : ∀ s ∈ uIcc (0 : ℝ) b,
       DifferentiableAt ℝ (chartRepAt (I := I) alpha Q s) s := by
     intro s hs
-    exact differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
+    exact ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       ((hQ2 s (hOuseg hs)).contMDiffAt
         (hOopen.mem_nhds (hOuseg hs)))
   have hJQzero : lRegularizedIndex S T alpha J Q 0 b = 0 := by
@@ -705,7 +704,7 @@ private theorem lActBranch_hess_le_of_min
         0 (Real.sqrt tau) := rfl
 
 theorem lActBranch_hess_le_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -754,7 +753,7 @@ theorem lActBranch_hess_le_of_bdd
     V W hΩ hseg hW hW0 hWb
 
 theorem lActBranch_hess_le_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -829,7 +828,7 @@ noncomputable section
 
 open Bundle Filter Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -837,7 +836,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*}
@@ -847,7 +846,7 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [I.Boundaryless] [T2Space M] in
 private theorem branch_hess_trace_eq_sum
@@ -877,16 +876,16 @@ private theorem branch_hess_trace_eq_sum
     rw [hB i, hB j]
     exact hON i j
   rw [metricTracePair0SAt_eq_sum_basis (I := I) g B _
-    (metricInverseInBasis_of_orthonormal (I := I) g B hBON)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g B hBON)
     (hessTensorAt (I := I) g F y)]
-  simp [identityInvMetric, diagonalInvMetric, hessTensorAt_apply, hB]
+  simp [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, hessTensorAt_apply, hB]
 
 variable [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lActBranch_trace_le_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -965,7 +964,7 @@ theorem lActBranch_trace_le_of_bdd
   have hPdiff (i : Fin (Module.finrank ℝ E)) (s : ℝ)
       (hs : s ∈ Icc (0 : ℝ) b) :
       DifferentiableAt ℝ (chartRepAt (I := I) alpha (P i) s) s :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
+    ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       ((hPtwo i s (hseg hs)).contMDiffAt
         (hΩ.mem_nhds (hseg hs)))
   have halpha (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b) :
@@ -1094,10 +1093,10 @@ theorem lActBranch_trace_le_of_bdd
       field_simp [hb.ne']
       ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lActBranch_trace_le_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1145,7 +1144,7 @@ noncomputable section
 
 open Filter Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
@@ -1160,10 +1159,10 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem redLength_ray_K_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1192,7 +1191,7 @@ theorem redLength_ray_K_of_bdd
         c tau := by
     let Lz : E →L[ℝ] ℝ :=
       ((S.metric (T - tau)).inner (lExp S D T x Z tau)
-        (lVelocity (I := I) alpha b)).comp
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b)).comp
           (mfderiv 𝓘(ℝ, E) I (fun W : E ↦ lExp S D T x W tau) z)
     have hJoint : HasFDerivAt
         (fun p : E × ℝ ↦ lRegularizedAction S T (lRegularizedCurve S D T x p.1) 0 (Real.sqrt p.2))
@@ -1263,7 +1262,7 @@ theorem redLength_ray_K_of_bdd
   simpa only [redLength, alpha, b] using hquot'
 
 theorem redLength_ray_K_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1303,7 +1302,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -1320,10 +1319,10 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem regularized_costs_bdd_of_min_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma : ℝ}
@@ -1354,7 +1353,7 @@ private theorem regularized_costs_bdd_of_min_rm
     x (lExp S D T x Z sigma)
 
 theorem lRedLog_hasDeriv_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1397,7 +1396,7 @@ theorem lRedLog_hasDeriv_of_bdd
   ring
 
 theorem lRedJac_hasDeriv_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1419,7 +1418,7 @@ theorem lRedJac_hasDeriv_of_bdd
       (I := I) S hS T x hmin htau hlt hbddSigma).exp
 
 theorem lRedLog_hasDeriv_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1438,7 +1437,7 @@ theorem lRedLog_hasDeriv_of_rm
     (regularized_costs_bdd_of_min_rm S hS K T x hmin hRm)
 
 theorem lRedJac_hasDeriv_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1460,7 +1459,7 @@ theorem lRedJac_hasDeriv_of_rm
 variable [NeZero (Module.finrank ℝ E)]
 
 theorem lRedLog_deriv_nonpos_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1502,7 +1501,7 @@ theorem lRedLog_deriv_nonpos_of_bdd
   linarith only [hbound]
 
 theorem lRedJac_deriv_nonpos_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1526,7 +1525,7 @@ theorem lRedJac_deriv_nonpos_of_bdd
   exact mul_nonpos_of_nonneg_of_nonpos hpos hlog
 
 theorem lRedJac_antitoneOn_of_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma : ℝ}
@@ -1551,7 +1550,7 @@ theorem lRedJac_antitoneOn_of_bdd
       (I := I) S hS T x hmin htau'.1 htau'.2 hbddSigma
 
 theorem lRedLog_deriv_nonpos_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1565,7 +1564,7 @@ theorem lRedLog_deriv_nonpos_of_rm
     (regularized_costs_bdd_of_min_rm S hS K T x hmin hRm)
 
 theorem lRedJac_deriv_nonpos_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma tau : ℝ}
@@ -1579,7 +1578,7 @@ theorem lRedJac_deriv_nonpos_of_rm
     (regularized_costs_bdd_of_min_rm S hS K T x hmin hRm)
 
 theorem lRedJac_antitoneOn_of_rm
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z : TangentSpace I x} {sigma : ℝ}

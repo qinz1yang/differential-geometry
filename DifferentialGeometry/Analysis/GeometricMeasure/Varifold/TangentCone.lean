@@ -1089,7 +1089,7 @@ private theorem exists_subseq_tendsto_integral {X : Type*} [TopologicalSpace X] 
   have hex : ∀ n, ∃ D : Set C_c(X, ℝ), D.Countable ∧
       (∀ g ∈ D, tsupport g ⊆ K n) ∧ ∀ f : C_c(X, ℝ), tsupport f ⊆ K n → ∀ ε : ℝ, 0 < ε →
         ∃ g ∈ D, ∀ x, |f x - g x| ≤ ε :=
-    fun n => DifferentialGeometry.Analysis.Measure.exists_countable_dense_compactlySupported_subset
+    fun n => DifferentialGeometry.Analysis.GeometricMeasure.Varifold.exists_countable_dense_compactlySupported_subset
       (K n) (K.isCompact n)
   choose D hDc hDs hDd using hex
   have hGc : (⋃ n, D n).Countable := Set.countable_iUnion hDc

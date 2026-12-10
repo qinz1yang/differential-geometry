@@ -17,10 +17,9 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
@@ -30,8 +29,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S D x t)
@@ -46,10 +45,10 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     (hcompare : riemannianClosedBallOf
       (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.metric 0)) z
       (modelRadius eps) ⊆ U)
-    (A B : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := W.model.M) (n := ∞) 2)
-    (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y,
+    (A B : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := W.model.M) (n := ∞) 2)
+    (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
       A 0 s y v = (S.metric s).inner (W.embedding y)
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1)))
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y (v 0)) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y (v 1)))
     (hB₀ : ∀ s, B 0 s = metricTensorField (W.model.S.metric s))
     (J L : Set ℝ)
     (hA : ∀ q s, s ∈ J → ∀ y,
@@ -61,15 +60,15 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf
         (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.metric 0)) z (modelRadius eps),
-        tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a
-          (Geometry.Neck.rescaledTensorTimeTower A t' (S.scalar t' (W.embedding z)) b s -
-            Geometry.Neck.rescaledTensorTimeTower B 0 (W.model.S.scalar 0 z) b s)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) a
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower A t' (S.scalar t' (W.embedding z)) b s -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower B 0 (W.model.S.scalar 0 z) b s)
           (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hc s)
           (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hc s) y < eps) :
     ∃ W' : WindowedModelWitness eps kappa S D (W.embedding z) t',
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.metric 0) W'.model.basepoint (modelRadius eps),
-          tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a (W'.comparison.jet b s)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) a (W'.comparison.jet b s)
             (W'.model.S.metric s) (W'.model.S.metric s) y < eps := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let P := curvatureNormalizedFlow W.model W.model_ancient.carrier_eq
@@ -83,47 +82,47 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
       W.model_ancient.regular_eq 0 _ hc (by change (0 : ℝ) ≤ 0; exact le_rfl) z rfl
   let h := rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hc
   let g := rescaledMetric S t' (S.scalar t' (W.embedding z)) hQ
-  let A' := Geometry.Neck.rescaledTensorTimeTower A t' (S.scalar t' (W.embedding z))
-  let B' := Geometry.Neck.rescaledTensorTimeTower B 0 (W.model.S.scalar 0 z)
+  let A' := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower A t' (S.scalar t' (W.embedding z))
+  let B' := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower B 0 (W.model.S.scalar 0 z)
   let V := riemannianClosedBallOf (h 0) z (modelRadius eps)
   have hVU : V ⊆ U := by
     simpa only [V, h, rescaledMetric, parabolicTime_zero] using hcompare
   have hbuff : riemannianClosedBallOf (h 0) z (modelRadius eps + 1) ⊆ W.embedding.source := by
     simpa only [h, rescaledMetric, parabolicTime_zero] using hbuffer
-  have hA'₀ (s : ℝ) (y : W.model.M) (hy : y ∈ V) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
+  have hA'₀ (s : ℝ) (y : W.model.M) (hy : y ∈ V) (v : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) :
       A' 0 s y v = (g s).inner (W.embedding y)
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1)) := by
-    simp only [A', Geometry.Neck.rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
-      Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul, hA₀ _ y (hVU hy) v,
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y (v 0)) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y (v 1)) := by
+    simp only [A', DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
+      Pi.smul_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, smul_eq_mul, hA₀ _ y (hVU hy) v,
       g, rescaledMetric, scaleMetric_inner]
-  have hB'₀ (s : ℝ) (y : W.model.M) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
+  have hB'₀ (s : ℝ) (y : W.model.M) (v : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) :
       B' 0 s y v = (h s).inner y (v 0) (v 1) := by
-    simp only [B', Geometry.Neck.rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
-      Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul, hB₀, metricTensorField_apply,
+    simp only [B', DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
+      Pi.smul_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, smul_eq_mul, hB₀, metricTensorField_apply,
       h, rescaledMetric, scaleMetric_inner]
   have hA' (q : ℕ) (s : ℝ) (hs : s ∈ Icc (-modelDepth eps) 0) (y : W.model.M) :
       HasDerivWithinAt (fun r => A' q r y) (A' (q + 1) s y) (Icc (-modelDepth eps) 0) s :=
-    Geometry.Neck.hasDerivWithinAt_rescaledTensorTimeTower A t' _ hsourceMap hA q s hs y
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.hasDerivWithinAt_rescaledTensorTimeTower A t' _ hsourceMap hA q s hs y
   have hB' (q : ℕ) (s : ℝ) (hs : s ∈ Icc (-modelDepth eps) 0) (y : W.model.M) :
       HasDerivWithinAt (fun r => B' q r y) (B' (q + 1) s y) (Icc (-modelDepth eps) 0) s :=
-    Geometry.Neck.hasDerivWithinAt_rescaledTensorTimeTower B 0 _ hmodelMap hB q s hs y
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.hasDerivWithinAt_rescaledTensorTimeTower B 0 _ hmodelMap hB q s hs y
   have hbound (a b : ℕ) (hab : a + 2 * b ≤ modelOrder eps)
       (s : ℝ) (hs : s ∈ Icc (-modelDepth eps) 0) (y : W.model.M) (hy : y ∈ V) :
-      tensor02CovDerivNormWith a (A' b s - B' b s) (h s) (h s) y ≤ eps := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (A' b s - B' b s) (h s) (h s) y ≤ eps := by
     have hy' : y ∈ riemannianClosedBallOf
         (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.metric 0)) z (modelRadius eps) := by
       simpa only [V, h, rescaledMetric, parabolicTime_zero] using hy
     exact (hstrict a b hab s hs y hy').le
-  let C := Geometry.Metric.Comparison.metricComparisonOnOfGenuineTimeTowers h g W.embedding V (Icc (-modelDepth eps) 0)
+  let C := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.metricComparisonOnOfGenuineTimeTowers h g W.embedding V (Icc (-modelDepth eps) 0)
     (uniqueDiffOn_Icc (neg_lt_zero.mpr (inv_pos.mpr W.eps_pos))) (modelOrder eps) eps
     A' B' hA'₀ hB'₀ (fun q s hs y _hy => hA' q s hs y)
     (fun q s hs y _hy => hB' q s hs y) hbound
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (h 0) := by
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (h 0) := by
     refine ⟨?_⟩
-    exact MetricComplete.complete (P.atTime 0) (hP.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
+    exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (P.atTime 0) (hP.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   have htime : (0 : ℝ) ∈ Icc (-modelDepth eps) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
-  obtain ⟨eta, heta, hcapture⟩ := Geometry.Metric.Comparison.MetricComparisonOn.exists_source_capture_reserve h g W.embedding z
+  obtain ⟨eta, heta, hcapture⟩ := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.exists_source_capture_reserve h g W.embedding z
     htime W.eps_pos W.eps_lt_one C
     (RiemannianMetricComplete.closedEBall_isCompact hcomplete z (modelRadius eps)) (hVU.trans hU)
   let W' : WindowedModelWitness eps kappa S D (W.embedding z) t' := {
@@ -166,10 +165,9 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -178,8 +176,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.eventually_strict_of_regular_window
     (hS : IsSolutionOn S D) {eps kappa : ℝ} {x : M} {t : ℝ}
@@ -187,24 +185,24 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
     (hwindow : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps),
-        tensor02CovDerivNormWith a (W.comparison.jet b s)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (W.comparison.jet b s)
           (W.model.S.metric s) (W.model.S.metric s) y < eps) :
     ∀ᶠ q : M × ℝ in 𝓝 (x, t),
       Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
       ∃ W' : WindowedModelWitness eps kappa S D q.1 q.2,
         ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
           ∀ y ∈ riemannianClosedBallOf (W'.model.S.metric 0) W'.model.basepoint (modelRadius eps),
-            tensor02CovDerivNormWith a (W'.comparison.jet b s)
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (W'.comparison.jet b s)
               (W'.model.S.metric s) (W'.model.S.metric s) y < eps := by
   classical
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel M
+  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let Good (q : M × ℝ) : Prop :=
     Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
     ∃ W' : WindowedModelWitness eps kappa S D q.1 q.2,
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.metric 0) W'.model.basepoint (modelRadius eps),
-          tensor02CovDerivNormWith a (W'.comparison.jet b s)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (W'.comparison.jet b s)
             (W'.model.S.metric s) (W'.model.S.metric s) y < eps
   change ∀ᶠ q in 𝓝 (x, t), Good q
   obtain ⟨a, c, b, hac, hclo, htb, hslab, hreg⟩ := W.exists_common_source_slab hwindow
@@ -217,7 +215,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   obtain ⟨U, A, B, hKU, hU, hA₀, hB₀, hA, hB⟩ :=
     W.exists_common_raw_time_towers hS hac hcb hslab hreg
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel U.isOpen)
   have hvalid := W.eventually_admissible_recentering hS hac hclo htb hslab hreg
   obtain ⟨hx, hc₀, _hQ₀, _hbuff₀, _hcmp₀, _ht₀, _hwin₀, hSource₀, hModel₀⟩ := hvalid.self_of_nhds
   have hp : W.model.basepoint ∈ W.embedding.source := by
@@ -235,21 +233,21 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans hKU
   have hOld := W.strict_original_error_of_time_towers A B U hsmallU hA₀ hB₀ J L
     hA hB hSource₀ hmodelSub hstrict
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (W.model.S.metric 0) := by
     refine ⟨?_⟩
-    exact MetricComplete.complete (W.model.atTime 0)
+    exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   have hK : IsCompact K := RiemannianMetricComplete.closedEBall_isCompact hcomplete _ _
   have hdepth : 0 < modelDepth eps := inv_pos.mpr W.eps_pos
-  have hmodelSlab : Icc (-2 * modelDepth eps - 2) 0 ⊆ ancientTimeInterval.carrier := fun _ hr => hr.2
-  have hmodelReg : Ioo (-2 * modelDepth eps - 2) 0 ⊆ ancientTimeInterval.regular := fun _ hr => hr.2
-  let F := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) W.model.M
-  have hBzero (s : ℝ) (y : W.model.M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
+  have hmodelSlab : Icc (-2 * modelDepth eps - 2) 0 ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := fun _ hr => hr.2
+  have hmodelReg : Ioo (-2 * modelDepth eps - 2) 0 ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := fun _ hr => hr.2
+  let F := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) W.model.M
+  have hBzero (s : ℝ) (y : W.model.M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) :
       B 0 s y v = (W.model.S.metric s).inner (F y)
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 1)) := by
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y (v 0)) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y (v 1)) := by
     change B 0 s y v = (W.model.S.metric s).inner y
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : W.model.M → W.model.M) y (v 0))
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : W.model.M → W.model.M) y (v 1))
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (id : W.model.M → W.model.M) y (v 0))
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (id : W.model.M → W.model.M) y (v 1))
     simp only [hB₀, metricTensorField_apply, mfderiv_id, ContinuousLinearMap.id_apply]
   have hAreg := partial_pullback_time_tower_contDiffOn_closed S hS hac hcb hslab hreg
     W.embedding U hU A hA₀ (fun q s hs y _hy => hA q s hs y)
@@ -257,7 +255,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
     (a := -2 * modelDepth eps - 2) (c := -2 * modelDepth eps - 1) (b := 0)
     (by linarith) (by linarith) hmodelSlab hmodelReg F U (Set.subset_univ _) B hBzero
     (fun q s hs y _hy => hB q s hs y)
-  have hscaleOne (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W.model.M) : scaleMetric 1 zero_lt_one g = g :=
+  have hscaleOne (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.model.M) : scaleMetric 1 zero_lt_one g = g :=
     SmoothRiemannianMetric.ext_inner (fun y v w => by simp only [scaleMetric_inner, one_mul])
   by_contra hnot
   have hfreq : ∃ᶠ q in 𝓝 (x, t), ¬ Good q := by
@@ -293,8 +291,8 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   have hpair (i j : ℕ) (hij : i + 2 * j ≤ modelOrder eps) :
       ∀ᶠ n in atTop, ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (scaleMetric (C n) (hc n) (W.model.S.metric 0)) (center n) (modelRadius eps),
-          tensor02CovDerivNormWith i
-            (Geometry.Neck.rescaledTensorTimeTower A (time n) (Q n) j s - Geometry.Neck.rescaledTensorTimeTower B 0 (C n) j s)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith i
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower A (time n) (Q n) j s - DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower B 0 (C n) j s)
             (rescaledMetric W.model.S 0 (C n) (hc n) s)
             (rescaledMetric W.model.S 0 (C n) (hc n) s) y < eps := by
     have hAlpha : Tendsto (fun n => Q n * (Q n)⁻¹ ^ j) atTop
@@ -327,7 +325,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
         have hy' : y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps) := by
           simpa only [hscaleOne] using hy
         simpa only [div_one, one_smul, hscaleOne] using hOld i j hij s hs y hy')
-    simpa only [Geometry.Neck.rescaledTensorTimeTower, rescaledMetric, parabolicTime, zero_add] using hh
+    simpa only [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower, rescaledMetric, parabolicTime, zero_add] using hh
   have hfinite : {ij : ℕ × ℕ | ij.1 + 2 * ij.2 ≤ modelOrder eps}.Finite := by
     apply ((Finset.range (modelOrder eps + 1)).product (Finset.range (modelOrder eps + 1))).finite_toSet.subset
     intro ij hij
@@ -355,7 +353,7 @@ theorem isOpen_setOf_regular_strict_model_witness (hS : IsSolutionOn S D) (eps k
       ∃ W : WindowedModelWitness eps kappa S D q.1 q.2,
         ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
           ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps),
-            tensor02CovDerivNormWith a (W.comparison.jet b s)
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith a (W.comparison.jet b s)
               (W.model.S.metric s) (W.model.S.metric s) y < eps} := by
   apply isOpen_iff_mem_nhds.mpr
   intro q hq

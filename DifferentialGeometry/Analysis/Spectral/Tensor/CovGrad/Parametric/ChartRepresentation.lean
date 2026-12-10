@@ -6,24 +6,21 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Interval
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad covGrad_toSection_apply
-  pathIntegralCoeffField pathIntegralFib pathIntegralCoeffField_toSection
-  pathIntegralCoeffField_toModel pathIntegralFib_toModel tensorCovDerivAt tensorCovDerivAt_def)
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (covGrad covGrad_toSection_apply tensorCovDerivAt tensorCovDerivAt_def)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric (pathIntegralCoeffField pathIntegralFib pathIntegralCoeffField_toSection pathIntegralCoeffField_toModel pathIntegralFib_toModel)
+open DifferentialGeometry.Geometry.TensorField
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -119,10 +116,10 @@ theorem chartRepr_euclid_jointContDiffWithinAt
       (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).baseSet =
         (chartAt H α).source := by
-    change ((trivializationAt (Tensor0SBundle.Tensor0SModel r ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace r I y) α).baseSet) ∩
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel s ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace s I y) α).baseSet) =
+    change ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I y) α).baseSet) ∩
+        ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel s ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace s I y) α).baseSet) =
           (chartAt H α).source
     change (trivializationAt E (TangentSpace I) α).baseSet ∩
           (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
@@ -169,9 +166,9 @@ theorem chartRepr_euclid_jointContDiffWithinAt
   rw [contMDiffWithinAt_iff_contDiffWithinAt] at hself
   exact hself
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
 
 end

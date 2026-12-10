@@ -13,7 +13,7 @@ noncomputable section
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Set Function Manifold
 
-namespace DifferentialGeometry.Topology.SphereUnitFilling
+namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
 
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
@@ -100,4 +100,4 @@ def sphereBallChart (P : S3) : BallChart 3 (𝓡 3) S3 where
 abbrev sphereAnti (z : Metric.sphere (0 : E3) 1) : Metric.sphere (0 : E3) 1 :=
   DifferentialGeometry.Topology.Manifold.sphereAntipodalDiffeomorph (n := 2) z
 
-end DifferentialGeometry.Topology.SphereUnitFilling
+end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling

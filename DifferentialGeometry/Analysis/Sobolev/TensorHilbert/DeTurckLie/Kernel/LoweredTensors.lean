@@ -33,7 +33,7 @@ import all Mathlib.Topology.Neighborhoods
 
 @[expose] public section
 
-open DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -43,15 +43,14 @@ open DifferentialGeometry.Geometry.Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Geometry.TensorField
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
   (connectionDifferenceCovDerivBiContrFib deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_contMDiff
     deTurckLieFib deTurckLieCoeffField deTurckLieCoeffField_toSection
     deTurckConnectionDifferenceCovDeriv connectionDifference_pairing_mdiffAt connectionDifferenceCovDerivOp deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend)
@@ -64,25 +63,22 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
   (metricPerturbationPath convexPerturbation metricPerturbationPath_inner_of_mem convexPerturbation_gFibreOpBound_abs
     abs_convex_smallConstant_lt_one metricPerturbationPathDomain)
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_cauchy_schwarz_sq)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel)
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-  (g0FlatCLM cotangentToDual_g0FlatCLM g0FlatCLM_apply)
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (covGrad)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference (connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel)
+open DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism (g0FlatCLM)
+open DifferentialGeometry.Geometry.Metric (cotangentToDual_g0FlatCLM g0FlatCLM_apply)
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 
 section DeTurckLieConnectionDifferenceDerivativeGridBrick
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Spectral.DeTurck
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -90,7 +86,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 lemma interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (s : ℕ) (x : M) (vv : TangentSpace I x)
     (D : Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
     Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x vv D) w =
+        (DifferentialGeometry.Geometry.TensorField.Algebra.interiorProduct (𝕜 := ℝ) (I := I) s x vv D) w =
       Tensor0SSpace.toModel D
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x vv) w) := by
   rfl
@@ -100,22 +96,22 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
 lemma toModel_om_single_eq_cotangentToDual_deTurckLieConnectionDifferenceDerivative (x : M) (om : Tensor0SSpace 1 I x)
     (m : Fin 1 → E) :
     Tensor0SSpace.toModel om m =
-      cotangentToDual (I := I) (x := x) om
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) om
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) := by
   rw [show m = (fun _ : Fin 1 => m 0) from by
     funext k; fin_cases k; rfl]
-  rw [cotangentToDual_apply]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (g₀ : SmoothRiemannianMetric I M) (x : M)
     (om : Tensor0SSpace 1 I x) (ww : TangentSpace I x) :
-    cotangentToDual (I := I) (x := x) om ww =
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) om ww =
       g₀.inner x ww (inverseMetricSharpFib (I := I) g₀ x om) := by
   rw [g₀.symm x ww (inverseMetricSharpFib (I := I) g₀ x om)]
   rw [show g₀.inner x (inverseMetricSharpFib (I := I) g₀ x om) ww =
-      cotangentToDualLinear (I := I) (x := x) om ww from by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x) om ww from by
     rw [← inverseMetricSharpFib_inner (I := I) g₀ x om ww]]
   rfl
 
@@ -124,18 +120,18 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
 omit [IsManifold I ∞ M] in
 lemma cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative (x : M) (om : Tensor0SSpace 1 I x)
     (a b : TangentSpace I x) :
-    cotangentToDual (I := I) (x := x) om (a - b) =
-      cotangentToDual (I := I) (x := x) om a - cotangentToDual (I := I) (x := x) om b := by
-  exact map_sub (cotangentToDualLinear (I := I) (x := x) om) a b
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) om (a - b) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) om a - DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) om b := by
+  exact map_sub (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x) om) a b
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [IsManifold I ∞ M] in
 lemma cotangentToDual_map_add_deTurckLieConnectionDifferenceDerivative (x : M) (om : Tensor0SSpace 1 I x)
     (a b : TangentSpace I x) :
-    cotangentToDual (I := I) (x := x) om (a + b) =
-      cotangentToDual (I := I) (x := x) om a + cotangentToDual (I := I) (x := x) om b := by
-  exact map_add (cotangentToDualLinear (I := I) (x := x) om) a b
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) om (a + b) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) om a + DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) om b := by
+  exact map_add (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x) om) a b
 
 noncomputable def deTurckLieConnectionDifferenceDerivKernelCLM (g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) :
@@ -149,14 +145,14 @@ noncomputable def deTurckLieConnectionDifferenceDerivKernelCLM (g₁ g_bg : Smoo
         apply ContinuousLinearMap.ext
         intro q
         simp only [add_apply]
-        exact deTurckLieConnectionDifferenceDerivativeCovKernel_add_left (I := I) g₁ g_bg x v0 v0' p q
+        exact Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckLieConnectionDifferenceDerivativeCovKernel_add_left (I := I) g₁ g_bg x v0 v0' p q
       map_smul' := fun c v0 => by
         apply ContinuousLinearMap.ext
         intro p
         apply ContinuousLinearMap.ext
         intro q
         simp only [RingHom.id_apply, smul_apply]
-        exact deTurckLieConnectionDifferenceDerivativeCovKernel_smul_left (I := I) g₁ g_bg x c v0 p q }
+        exact Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckLieConnectionDifferenceDerivativeCovKernel_smul_left (I := I) g₁ g_bg x c v0 p q }
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -264,7 +260,7 @@ lemma contMDiff_deTurckLieConnectionDifferenceDerivativeLoweredScalar (g₀ g₁
     (I := I) (M := M) (g0 := g₀) (g1 := g₁) (g_bg := g_bg)
     (V0 := W) (V1 := V0) (V2 := p) (V3 := q) hW hV0 hp hq).congr ?_
   intro x
-  rw [deTurckLieConnectionDifferenceDerivativeCovKernel_apply_field3 (I := I) g₁ g_bg x V0 p q
+  rw [Tensor.CovGrad.RicciDeTurck.SectionDifference.deTurckLieConnectionDifferenceDerivativeCovKernel_apply_field3 (I := I) g₁ g_bg x V0 p q
     (hp.contMDiffAt.mdifferentiableAt (by simp))
     (hq.contMDiffAt.mdifferentiableAt (by simp))]
   rfl
@@ -290,7 +286,7 @@ theorem deTurckLieConnectionDifferenceDerivativeLoweredCovec_section_contMDiff (
       (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
         (E := fun z : M => Tensor0SSpace 4 I z) x (deTurckLieConnectionDifferenceDerivativeLoweredCovec (I := I) g₀ g₁ g_bg x)) := by
   classical
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
+  let _ := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
   refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
       (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
       (fun x : M => (deTurckLieConnectionDifferenceDerivativeLoweredCovec (I := I) g₀ g₁ g_bg x :
@@ -320,8 +316,8 @@ theorem deTurckLieConnectionDifferenceDerivativeLoweredCovec_section_contMDiff (
   rw [hframeEq 0, hframeEq 1, hframeEq 2, hframeEq 3]
 
 def deTurckLieConnectionDifferenceDerivativeLoweredField (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 4 :=
-  letI := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
+    Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 4 :=
+  letI := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
   ⟨fun x => deTurckLieConnectionDifferenceDerivativeLoweredCovec (I := I) g₀ g₁ g_bg x,
     deTurckLieConnectionDifferenceDerivativeLoweredCovec_section_contMDiff (I := I) (M := M) g₀ g₁ g_bg⟩
 
@@ -365,17 +361,17 @@ lemma deTurckLieConnectionDifferenceDerivativeLoweredCc_unitModel_apply (g₀ g�
 def deTurckLieConnectionDifferenceDerivativeConnTermPt (g₀ gc : SmoothRiemannianMetric I M) :
     ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
       (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)) :=
-  ⟨fun x : M => RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x,
+  ⟨fun x : M => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gc g₀ x,
     bilinEndoField_contMDiff (I := I) (M := M)
-      (fun x : M => RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x)
-      (fun V0 W => RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) gc g₀ V0.contMDiff W.contMDiff)⟩
+      (fun x : M => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gc g₀ x)
+      (fun V0 W => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference_contMDiff (I := I) gc g₀ V0.contMDiff W.contMDiff)⟩
 
 
 def deTurckLieConnectionDifferenceDerivativeQuadCc (g₀ g_arm g_out : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 1 3 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 1 2 3
-    (termSlotEndoPassZeroCc (I := I) (M := M) g₀ (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g_arm))
-    (connectionDifferenceSection (I := I) g_out g₀)
+  OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 1 2 3
+    (Tensor.termSlotEndoPassZeroCc (I := I) (M := M) g₀ (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g_arm))
+    (ConnectionDifference.connectionDifferenceSection (I := I) g_out g₀)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -384,21 +380,21 @@ lemma deTurckLieConnectionDifferenceDerivativeQuadCc_toModel (g₀ g_arm g_out :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
           (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g_arm g_out).toSection x) om) w =
-      cotangentToDual (I := I) (x := x) om
-        (RicciFlow.DeTurck.connectionDifference (I := I) g_out g₀ x
-          (RicciFlow.DeTurck.connectionDifference (I := I) g_arm g₀ x
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) om
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_out g₀ x
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_arm g₀ x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))) := by
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 1 2 3
-          (termSlotEndoPassZeroCc (I := I) (M := M) g₀
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 1 2 3
+          (Tensor.termSlotEndoPassZeroCc (I := I) (M := M) g₀
             (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g_arm))
-          (connectionDifferenceSection (I := I) g_out g₀)).toSection x) om) w = _
-  rw [toModel_operatorFieldComposition_termSlotEndoPassZeroCc_eval (I := I) (M := M) g₀
-    (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g_arm) (connectionDifferenceSection (I := I) g_out g₀) x om w]
-  change Tensor0SSpace.toModel (connectionDifferencePairing (I := I) g_out g₀ x om)
+          (ConnectionDifference.connectionDifferenceSection (I := I) g_out g₀)).toSection x) om) w = _
+  rw [Tensor.toModel_operatorFieldComposition_termSlotEndoPassZeroCc_eval (I := I) (M := M) g₀
+    (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g_arm) (ConnectionDifference.connectionDifferenceSection (I := I) g_out g₀) x om w]
+  change Tensor0SSpace.toModel (ConnectionDifference.connectionDifferencePairing (I := I) g_out g₀ x om)
     (fun j : Fin 2 => if j = 0 then
       tangentSpaceModelContinuousLinearEquiv (I := I) x
         (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g_arm x
@@ -414,7 +410,7 @@ lemma deTurckLieConnectionDifferenceDerivativeQuadCc_toModel (g₀ g_arm g_out :
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
           else w 0)) =
-      (Fin.cons (RicciFlow.DeTurck.connectionDifference (I := I) g_arm g₀ x
+      (Fin.cons (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g_arm g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
         (fun _ : Fin 1 =>
@@ -427,29 +423,29 @@ lemma deTurckLieConnectionDifferenceDerivativeQuadCc_toModel (g₀ g_arm g_out :
     · intro i
       rw [ite_eq_right (Fin.succ_ne_zero i)]
       rfl]
-  rw [connectionDifferencePairing_apply]
-  rw [cotangentToDual_apply]
+  rw [ConnectionDifference.connectionDifferencePairing_apply]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
   rfl
 
 def deTurckLieConnectionDifferenceDerivativeKernelRaisedCc (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 1 3 :=
-  covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)
-    - covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g_bg g₀)
+  covGrad (I := I) (M := M) g₀ 1 2 (ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀)
+    - covGrad (I := I) (M := M) g₀ 1 2 (ConnectionDifference.connectionDifferenceSection (I := I) g_bg g₀)
     + deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g₁ g₁
     - deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g_bg g₁
-    - rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (Equiv.swap (0 : Fin 3) 2)
+    - Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (Equiv.swap (0 : Fin 3) 2)
         (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g₁ g₁)
-    + rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (Equiv.swap (0 : Fin 3) 2)
+    + Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (Equiv.swap (0 : Fin 3) 2)
         (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g₁ g_bg)
-    - rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (finRotate 3)
+    - Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (finRotate 3)
         (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g₁ g₁)
-    + rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (finRotate 3)
+    + Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (finRotate 3)
         (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g₁ g_bg)
 
 def deTurckLieConnectionDifferenceDerivativeCovectorExtensionSection (g₀ : SmoothRiemannianMetric I M) (x : M)
     (om : Tensor0SSpace 1 I x) :
     Cₛ^∞⟮I; Tensor0SModel 1 ℝ E, (fun y : M => Tensor0SSpace 1 I y)⟯ :=
-  letI := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 1
+  letI := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 1
   ⟨fun b : M => g0FlatCLM (I := I) g₀ b
       (smoothExtensionTangent (I := I) x (inverseMetricSharpFib (I := I) g₀ x om) b),
    by
@@ -457,7 +453,7 @@ def deTurckLieConnectionDifferenceDerivativeCovectorExtensionSection (g₀ : Smo
          (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b
            (smoothExtensionTangent (I := I) x (inverseMetricSharpFib (I := I) g₀ x om) b)) :=
        smoothExtensionTangent_contMDiff (I := I) x (inverseMetricSharpFib (I := I) g₀ x om)
-     exact ContMDiff.clm_bundle_apply (b := id) (g0FlatField_contMDiff (I := I) g₀) hU⟩
+     exact ContMDiff.clm_bundle_apply (b := id) (Tensor.CovGrad.ConnectionDifference.g0FlatField_contMDiff (I := I) g₀) hU⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -467,7 +463,7 @@ lemma deTurckLieConnectionDifferenceDerivativeCovectorExtensionSection_self (g�
   change g0FlatCLM (I := I) g₀ x
       (smoothExtensionTangent (I := I) x (inverseMetricSharpFib (I := I) g₀ x om) x) = om
   rw [smoothExtensionTangent_eq (I := I) x (inverseMetricSharpFib (I := I) g₀ x om)]
-  exact g0FlatCLM_inverseMetricSharpFib (I := I) g₀ x om
+  exact DifferentialGeometry.Geometry.Metric.g0FlatCLM_inverseMetricSharpFib (I := I) g₀ x om
 
 end DeTurckLieConnectionDifferenceDerivativeGridBrick
 

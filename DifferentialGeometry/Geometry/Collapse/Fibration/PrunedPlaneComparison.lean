@@ -12,7 +12,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -20,8 +19,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -60,18 +59,18 @@ theorem keep_own (a : RetainedMarkerIndex L) :
 
 open Classical in
 theorem keep_deleted {r : ℝ} (i : RetainedMarkerIndex L) (hi : ρ (cgpMarkerCentre L i) ≤ r / 2)
-    (y : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
-    blockRestrict (firstKeepTags L Z r) y (cgpMarkerTag L Z i) = 0 := by
-  rw [blockRestrict_apply, ite_eq_right (firstKeep_marker L Z i hi)]
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
+    DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z r) y (cgpMarkerTag L Z i) = 0 := by
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ite_eq_right (firstKeep_marker L Z i hi)]
 
 open Classical in
 theorem keep_projMap (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (a : RetainedMarkerIndex L) (st : Fin 3) {x : X}
     (hx : x ∈ ball (cgpMarkerCentre L a) (cgpMarkerDomain L a * ρ (cgpMarkerCentre L a))) :
-    blockRestrict (firstKeepTags L Z (ρ (cgpMarkerCentre L a)))
+    DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z (ρ (cgpMarkerCentre L a)))
         (cgpProjMap L Z (gafStageTags L Z st) x) = cgpProjMap L Z (gafStageTags L Z st) x := by
   refine PiLp.ext fun t => ?_
-  rw [blockRestrict_apply]
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs with ht
   · rfl
   · obtain ⟨i, rfl, hi⟩ := not_mem_keep L Z ht
@@ -88,7 +87,7 @@ theorem keep_projMap_mvfderiv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : RetainedMarkerIndex L) (st : Fin 3) {x : X}
     (hx : x ∈ ball (cgpMarkerCentre L a) (cgpMarkerDomain L a * ρ (cgpMarkerCentre L a)))
     (w : TangentSpace 𝓘(ℝ, E3) x) :
-    blockRestrict (firstKeepTags L Z (ρ (cgpMarkerCentre L a)))
+    DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z (ρ (cgpMarkerCentre L a)))
         (mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (gafStageTags L Z st)) x w) =
       mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (gafStageTags L Z st)) x w :=
   clm_mvfderiv_eq_of_eventually_eq _
@@ -98,10 +97,10 @@ theorem keep_projMap_mvfderiv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
 open Classical in
 theorem keep_egpModel (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : X) (sgn c : GlobalBlockIndex L Z → ℝ) (u : ℝ) :
-    blockRestrict (firstKeepTags L Z (ρ a)) (egpModelGraph L Z a sgn c u) =
+    DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z (ρ a)) (egpModelGraph L Z a sgn c u) =
       egpModelGraph L Z a sgn c u := by
   refine PiLp.ext fun t => ?_
-  rw [blockRestrict_apply]
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs with ht
   · rfl
   · obtain ⟨i, rfl, hi⟩ := not_mem_keep L Z ht
@@ -111,10 +110,10 @@ theorem keep_egpModel (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ 
 open Classical in
 theorem keep_sgpFull (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (a : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) (u : ℝ) :
-    blockRestrict (firstKeepTags L Z (ρ a.1)) (sgpFullGraph L Z a sgn c zsgn zc u) =
+    DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z (ρ a.1)) (sgpFullGraph L Z a sgn c zsgn zc u) =
       sgpFullGraph L Z a sgn c zsgn zc u := by
   refine PiLp.ext fun t => ?_
-  rw [blockRestrict_apply]
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
   split_ifs with ht
   · rfl
   · obtain ⟨i, rfl, hi⟩ := not_mem_keep L Z ht
@@ -122,16 +121,16 @@ theorem keep_sgpFull (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ <
     exact (sgpFull_smallBlock L Z hΔ hΛ hLΛ a sgn c zsgn zc i (by linarith) u).symm
 
 open Classical in
-theorem keep_contract (r : ℝ) (y y' : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
-    (hy : blockRestrict (firstKeepTags L Z r) y = y) {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (Tl : E →L[ℝ] BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
-    ‖y - blockRestrict (firstKeepTags L Z r) y'‖ ≤ ‖y - y'‖ ∧
-      ‖(blockRestrict (firstKeepTags L Z r)).comp Tl‖ ≤ ‖Tl‖ := by
-  have hK := norm_blockRestrict_le (V := fun _ : GlobalBlockIndex L Z => ℝ²) (firstKeepTags L Z r)
+theorem keep_contract (r : ℝ) (y y' : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))
+    (hy : DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z r) y = y) {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (Tl : E →L[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) :
+    ‖y - DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z r) y'‖ ≤ ‖y - y'‖ ∧
+      ‖(DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z r)).comp Tl‖ ≤ ‖Tl‖ := by
+  have hK := DifferentialGeometry.Geometry.Metric.norm_blockRestrict_le (V := fun _ : GlobalBlockIndex L Z => ℝ²) (firstKeepTags L Z r)
   constructor
-  · calc ‖y - blockRestrict (firstKeepTags L Z r) y'‖
-        = ‖blockRestrict (firstKeepTags L Z r) (y - y')‖ := by rw [map_sub, hy]
-      _ ≤ ‖y - y'‖ := norm_blockRestrict_apply_le _ _
+  · calc ‖y - DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z r) y'‖
+        = ‖DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags L Z r) (y - y')‖ := by rw [map_sub, hy]
+      _ ≤ ‖y - y'‖ := DifferentialGeometry.Geometry.Metric.norm_blockRestrict_apply_le _ _
   · exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
       ((mul_le_mul_of_nonneg_right hK (norm_nonneg _)).trans_eq (one_mul _))
 
@@ -149,13 +148,13 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
 
 open Classical in
 theorem stage0 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0) :
     C.toChain.plane 0 x = LinearMap.range (fderiv ℝ
-      (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
+      (DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
           (ρ (C.planes₀.ref ⟨x, hx⟩).1)) ∘ C.planes₀.model (C.planes₀.ref ⟨x, hx⟩))
       (C.planes₀.coord (C.planes₀.ref ⟨x, hx⟩) (C.planes₀.pre ⟨x, hx⟩)) :
-        ℝ² →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
+        ℝ² →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
     ∀ i : RetainedMarkerIndex P.toLocalChartFamily,
       ρ (cgpMarkerCentre P.toLocalChartFamily i) ≤ ρ (C.planes₀.ref ⟨x, hx⟩).1 / 2 →
       x (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 ∧
@@ -176,18 +175,18 @@ theorem stage0 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     exact keep_deleted P.toLocalChartFamily P.zero i hi _
   · rw [hdef] at hw
     obtain ⟨h, rfl⟩ := hw
-    exact BlockSpace.fderiv_eq_zero_of_eq_zero _ _
+    exact DifferentialGeometry.Geometry.Metric.BlockSpace.fderiv_eq_zero_of_eq_zero _ _
       (fun v => keep_deleted P.toLocalChartFamily P.zero i hi _) _ h
 
 open Classical in
 theorem stage1 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1) :
     C.toChain.plane 1 x = LinearMap.range (fderiv ℝ
-      (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
+      (DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
           (ρ (C.planes₁.ref ⟨x, hx⟩).1)) ∘ C.planes₁.model (C.planes₁.ref ⟨x, hx⟩))
       (C.planes₁.coord (C.planes₁.ref ⟨x, hx⟩) (C.planes₁.pre ⟨x, hx⟩)) :
-        ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
+        ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
     ∀ i : RetainedMarkerIndex P.toLocalChartFamily,
       ρ (cgpMarkerCentre P.toLocalChartFamily i) ≤ ρ (C.planes₁.ref ⟨x, hx⟩).1 / 2 →
       x (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 ∧
@@ -198,7 +197,7 @@ theorem stage1 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := C.toChain.small
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   let a := C.planes₁.ref ⟨x, hx⟩
-  have hfun : blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+  have hfun : DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (firstKeepTags P.toLocalChartFamily P.zero (ρ a.1)) ∘
       C.planes₁.model a = C.planes₁.prune a ∘ C.planes₁.model a := by
     funext u
@@ -217,18 +216,18 @@ theorem stage1 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     exact keep_deleted P.toLocalChartFamily P.zero i hi _
   · rw [hdef] at hw
     obtain ⟨h, rfl⟩ := hw
-    exact BlockSpace.fderiv_eq_zero_of_eq_zero _ _
+    exact DifferentialGeometry.Geometry.Metric.BlockSpace.fderiv_eq_zero_of_eq_zero _ _
       (fun v => keep_deleted P.toLocalChartFamily P.zero i hi _) _ h
 
 open Classical in
 theorem stage2 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
-    {x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    {x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2) :
     C.toChain.plane 2 x = LinearMap.range (fderiv ℝ
-      (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
+      (DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
           (ρ (C.planes₂.ref ⟨x, hx⟩).1)) ∘ C.planes₂.model (C.planes₂.ref ⟨x, hx⟩))
       (C.planes₂.coord (C.planes₂.ref ⟨x, hx⟩) (C.planes₂.pre ⟨x, hx⟩)) :
-        ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
+        ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
     ∀ i : RetainedMarkerIndex P.toLocalChartFamily,
       ρ (cgpMarkerCentre P.toLocalChartFamily i) ≤ ρ (C.planes₂.ref ⟨x, hx⟩).1 / 2 →
       x (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 ∧
@@ -240,7 +239,7 @@ theorem stage2 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   let a := C.planes₂.ref ⟨x, hx⟩
   have ha : a = C.planes₂.ref ⟨x, hx⟩ := rfl
-  have hfun : blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+  have hfun : DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (firstKeepTags P.toLocalChartFamily P.zero (ρ a.1)) ∘
       C.planes₂.model a = C.planes₂.prune a ∘ C.planes₂.model a := by
     funext u
@@ -264,7 +263,7 @@ theorem stage2 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     exact keep_deleted P.toLocalChartFamily P.zero i hi _
   · rw [hdef] at hw
     obtain ⟨h, rfl⟩ := hw
-    exact BlockSpace.fderiv_eq_zero_of_eq_zero _ _
+    exact DifferentialGeometry.Geometry.Metric.BlockSpace.fderiv_eq_zero_of_eq_zero _ _
       (fun v => keep_deleted P.toLocalChartFamily P.zero i hi _) _ h
 
 open Classical in
@@ -272,12 +271,12 @@ theorem pruned_plane_comparison (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) 
     (∀ (a : RetainedMarkerIndex P.toLocalChartFamily) (st : Fin 3) (x : X),
       x ∈ ball (cgpMarkerCentre P.toLocalChartFamily a)
         (cgpMarkerDomain P.toLocalChartFamily a * ρ (cgpMarkerCentre P.toLocalChartFamily a)) →
-      blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
+      DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
           (ρ (cgpMarkerCentre P.toLocalChartFamily a)))
           (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st) x) =
         cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st) x ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-        blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
+        DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
             (ρ (cgpMarkerCentre P.toLocalChartFamily a)))
             (mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
               (gafStageTags P.toLocalChartFamily P.zero st)) x w) =
@@ -286,38 +285,38 @@ theorem pruned_plane_comparison (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) 
     (∀ a : RetainedMarkerIndex P.toLocalChartFamily, cgpMarkerTag P.toLocalChartFamily P.zero a ∈
       firstKeepTags P.toLocalChartFamily P.zero (ρ (cgpMarkerCentre P.toLocalChartFamily a))) ∧
     (∀ a : RetainedMarkerIndex P.toLocalChartFamily,
-      ‖(blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
+      ‖(DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (firstKeepTags P.toLocalChartFamily P.zero
           (ρ (cgpMarkerCentre P.toLocalChartFamily a))))‖ ≤ 1) ∧
-    (∀ (x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (∀ (x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
       (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0),
       C.toChain.plane 0 x = LinearMap.range (fderiv ℝ
-        (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
+        (DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
             (ρ (C.planes₀.ref ⟨x, hx⟩).1)) ∘ C.planes₀.model (C.planes₀.ref ⟨x, hx⟩))
         (C.planes₀.coord (C.planes₀.ref ⟨x, hx⟩) (C.planes₀.pre ⟨x, hx⟩)) :
-          ℝ² →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
+          ℝ² →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
       ∀ i : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily i) ≤ ρ (C.planes₀.ref ⟨x, hx⟩).1 / 2 →
         x (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 ∧
           ∀ w ∈ C.toChain.plane 0 x, w (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0) ∧
-    (∀ (x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (∀ (x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
       (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1),
       C.toChain.plane 1 x = LinearMap.range (fderiv ℝ
-        (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
+        (DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
             (ρ (C.planes₁.ref ⟨x, hx⟩).1)) ∘ C.planes₁.model (C.planes₁.ref ⟨x, hx⟩))
         (C.planes₁.coord (C.planes₁.ref ⟨x, hx⟩) (C.planes₁.pre ⟨x, hx⟩)) :
-          ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
+          ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
       ∀ i : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily i) ≤ ρ (C.planes₁.ref ⟨x, hx⟩).1 / 2 →
         x (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 ∧
           ∀ w ∈ C.toChain.plane 1 x, w (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0) ∧
-    (∀ (x : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (∀ (x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
       (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2),
       C.toChain.plane 2 x = LinearMap.range (fderiv ℝ
-        (blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
+        (DifferentialGeometry.Geometry.Metric.blockRestrict (firstKeepTags P.toLocalChartFamily P.zero
             (ρ (C.planes₂.ref ⟨x, hx⟩).1)) ∘ C.planes₂.model (C.planes₂.ref ⟨x, hx⟩))
         (C.planes₂.coord (C.planes₂.ref ⟨x, hx⟩) (C.planes₂.pre ⟨x, hx⟩)) :
-          ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
+          ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∧
       ∀ i : RetainedMarkerIndex P.toLocalChartFamily,
         ρ (cgpMarkerCentre P.toLocalChartFamily i) ≤ ρ (C.planes₂.ref ⟨x, hx⟩).1 / 2 →
         x (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 ∧
@@ -326,7 +325,7 @@ theorem pruned_plane_comparison (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) 
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := C.toChain.small
   exact ⟨fun a st x hx => ⟨keep_projMap P.toLocalChartFamily P.zero hΔ hΛ hsmall a st hx,
       fun w => keep_projMap_mvfderiv P.toLocalChartFamily P.zero hΔ hΛ hsmall a st hx w⟩,
-    fun a => keep_own P.toLocalChartFamily P.zero a, fun _ => norm_blockRestrict_le _,
+    fun a => keep_own P.toLocalChartFamily P.zero a, fun _ => DifferentialGeometry.Geometry.Metric.norm_blockRestrict_le _,
     fun _ hx => C.stage0 hx, fun _ hx => C.stage1 hx,
     fun _ hx => C.stage2 hx⟩
 

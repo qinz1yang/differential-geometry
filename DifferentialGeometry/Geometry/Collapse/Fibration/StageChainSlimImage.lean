@@ -18,17 +18,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
@@ -54,7 +52,7 @@ variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 def slimSlabImage (C : StageChain P Kj Ξ Γ S eg c cw) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+    Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
   (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p)) ''
     slimSlabCover P
 
@@ -110,7 +108,7 @@ theorem slim_slab_image_subset_ratio (C : StageChain P Kj Ξ Γ S eg c cw)
 theorem slab_image (C : StageChain P Kj Ξ Γ S eg c cw) :
     IsCompact (slimSlabCover P) ∧ IsCompact C.slimSlabImage ∧
     C.slimSlabImage ⊆ slimRatio P ∧
-    (∃ Kb : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsCompact Kb ∧
+    (∃ Kb : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsCompact Kb ∧
       C.slimSlabImage ⊆ interior Kb ∧ Kb ⊆ slimRatio P ∧
       IsCompact ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p)) ⁻¹'
         Kb)) ∧

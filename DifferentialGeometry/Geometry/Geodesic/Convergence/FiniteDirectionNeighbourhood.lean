@@ -14,14 +14,14 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -36,13 +36,13 @@ variable {W : Type*} [MetricSpace W]
 theorem dist_vertical_shift (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (ℓ : ℝ) (x : N) :
     dist x (Φ.symm (WithLp.toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))) = |ℓ| := by
   rw [← Φ.dist_eq, Φ.apply_symm_apply]
-  exact DifferentialGeometry.Metric.dist_withLp_prod_fst_add_self ℓ (Φ x)
+  exact DifferentialGeometry.Topology.MetricSpace.dist_withLp_prod_fst_add_self ℓ (Φ x)
 
 theorem isometry_vertical_shift (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (ℓ : ℝ) :
     Isometry (fun x : N => Φ.symm (WithLp.toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))) := by
   refine Isometry.of_dist_eq fun x y => ?_
   rw [← Φ.dist_eq, Φ.apply_symm_apply, Φ.apply_symm_apply, ← Φ.dist_eq x y]
-  exact (DifferentialGeometry.Metric.isometry_withLp_prod_fst_add (W := W) ℓ).dist_eq
+  exact (DifferentialGeometry.Topology.MetricSpace.isometry_withLp_prod_fst_add (W := W) ℓ).dist_eq
     (Φ x) (Φ y)
 
 end Shift
@@ -154,10 +154,10 @@ theorem eq_of_mem_finiteMinimizingDirectionsTo_vertical_shift [CompleteSpace N] 
     (hu' : u' ∈ G.finiteMinimizingDirectionsTo
       {Φ.symm (WithLp.toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x) :
     u = u' :=
-  DifferentialGeometry.Geometry.Riemannian.Exponential.expMap_injective_on_ray hr G hℓ fun s hs =>
+  DifferentialGeometry.Geometry.Exponential.expMap_injective_on_ray hr G hℓ fun s hs =>
     (expMap_smul_eq_vertical_of_mem hr G hGnorm Φ hℓ x hu s hs).trans
       (expMap_smul_eq_vertical_of_mem hr G hGnorm Φ hℓ x hu' s hs).symm
 
 end Vertical
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

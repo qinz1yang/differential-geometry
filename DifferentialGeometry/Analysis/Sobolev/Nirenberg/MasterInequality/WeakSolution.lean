@@ -19,7 +19,7 @@ open MeasureTheory Metric Set
 open DifferentialGeometry.Analysis.Sobolev
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -55,7 +55,7 @@ private theorem ibp_pair
     (Ω := Omega) (f := fun x => a x * g x) (g := F) k h hag hF
     ((Metric.cthickening_subset_of_subset |h| ((subset_tsupport F).trans hF_supp)).trans
       hroom)
-  rw [diffQuot_mul] at hibp
+  rw [H2Regularity.diffQuot_mul] at hibp
   exact hibp
 
 omit [NeZero d] in
@@ -113,7 +113,7 @@ private theorem inner_memLp
 
 omit [NeZero d] in
 private theorem coeff_mul_memLp
-    {Omega K : Set E} (B : SmoothEllipticBilinearForm d Omega)
+    {Omega K : Set E} (B : H2Regularity.SmoothEllipticBilinearForm d Omega)
     (hK : IsCompact K) {g : E → ℝ} (hg : MemLp g 2 (volume : Measure E))
     (i j : Fin d) :
     MemLp (fun x => K.indicator (fun y => B.a y i j) x * g x) 2
@@ -213,7 +213,7 @@ theorem nirenberg_substitution_identity_of_eqOn
     (hU_eq : ∀ x ∈ K, U x = u x)
     (hgrad_eq : ∀ x ∈ K, ∀ i : Fin d,
       hU.weakGrad x i = hu.weakGrad x i)
-    (B : SmoothEllipticBilinearForm d Set.univ)
+    (B : H2Regularity.SmoothEllipticBilinearForm d Set.univ)
     {rho : ℝ} (hrho : rho ≠ 0)
     (hcoeff : ∀ x ∈ K, ∀ i j : Fin d,
       A.a x i j = rho * B.a x i j)
@@ -613,14 +613,14 @@ theorem nirenberg_substitution_identity_of_eqOn
   rw [hP_sum] at hterms_eq
   simpa [g] using hterms_eq
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 end
 
 noncomputable section
 
 open MeasureTheory Filter Set
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open scoped ENNReal
 
 namespace DeGiorgi
@@ -633,7 +633,7 @@ noncomputable def nirenbergTestWitnessUniv
     {u : E → ℝ} (hu : MemW1pWitness 2 u Set.univ)
     {eta : E → ℝ} (heta : ContDiff ℝ (⊤ : ℕ∞) eta)
     (heta_cpt : HasCompactSupport eta) (k : Fin d) (h : ℝ) :
-    MemW1pWitness 2 (NirenbergTestFunction.nirenbergTestFunction k h eta u) Set.univ := by
+    MemW1pWitness 2 (Nirenberg.TestFunction.nirenbergTestFunction k h eta u) Set.univ := by
   classical
   let grad : Fin d → E → ℝ := fun j =>
     diffQuot k (-h) (fun y =>
@@ -655,8 +655,8 @@ noncomputable def nirenbergTestWitnessUniv
     simpa only [pow_two, Pi.mul_def] using heta_cpt.mul_right (f' := eta)
   have hF_l2 : MemLp (fun x => (eta x) ^ 2 * diffQuot k h u x) 2
       (volume : Measure E) :=
-    NirenbergEuclidean.memLp_mul_of_continuous_of_hasCompactSupport heta_sq_cont heta_sq_cpt hdq_u
-  have htest_l2 : MemLp (NirenbergTestFunction.nirenbergTestFunction k h eta u) 2
+    Nirenberg.MasterInequality.memLp_mul_of_continuous_of_hasCompactSupport heta_sq_cont heta_sq_cpt hdq_u
+  have htest_l2 : MemLp (Nirenberg.TestFunction.nirenbergTestFunction k h eta u) 2
       (volume : Measure E) := by
     change MemLp (diffQuot k (-h) (fun x => (eta x) ^ 2 * diffQuot k h u x)) 2
       (volume : Measure E)
@@ -670,7 +670,7 @@ noncomputable def nirenbergTestWitnessUniv
     have hterm1 : MemLp
         (fun x => (eta x) ^ 2 * diffQuot k h (fun y => hu.weakGrad y j) x) 2
         (volume : Measure E) :=
-      NirenbergEuclidean.memLp_mul_of_continuous_of_hasCompactSupport heta_sq_cont heta_sq_cpt hdq_g
+      Nirenberg.MasterInequality.memLp_mul_of_continuous_of_hasCompactSupport heta_sq_cont heta_sq_cpt hdq_g
     let coeff : E → ℝ := fun x =>
       2 * eta x * (fderiv ℝ eta x) (EuclideanSpace.single j 1)
     have hcoeff_cont : Continuous coeff := by
@@ -684,7 +684,7 @@ noncomputable def nirenbergTestWitnessUniv
       simp [coeff, hetax]
     have hterm2 : MemLp
         (fun x => coeff x * diffQuot k h u x) 2 (volume : Measure E) :=
-      NirenbergEuclidean.memLp_mul_of_continuous_of_hasCompactSupport hcoeff_cont hcoeff_cpt hdq_u
+      Nirenberg.MasterInequality.memLp_mul_of_continuous_of_hasCompactSupport hcoeff_cont hcoeff_cpt hdq_u
     have hsum : MemLp
         (fun x =>
           (eta x) ^ 2 * diffQuot k h (fun y => hu.weakGrad y j) x +
@@ -715,7 +715,7 @@ noncomputable def MemW1pWitness.nirenbergTestFunction
     {eta : E → ℝ} (heta : ContDiff ℝ (⊤ : ℕ∞) eta)
     (heta_cpt : HasCompactSupport eta) (k : Fin d) (h : ℝ)
     (hroom : Metric.cthickening |h| (tsupport eta) ⊆ Omega) :
-    MemW1pWitness 2 (NirenbergTestFunction.nirenbergTestFunction k h eta u) Omega := by
+    MemW1pWitness 2 (Nirenberg.TestFunction.nirenbergTestFunction k h eta u) Omega := by
   classical
   letI : NeZero d := ⟨Nat.ne_zero_of_lt k.isLt⟩
   let K : Set E := Metric.cthickening |h| (tsupport eta)
@@ -865,9 +865,9 @@ noncomputable def MemW1pWitness.nirenbergTestFunction
         simp [hgrad_y, hgrad_yh, hchi_y, hchi_yh]
     · have heta_y : eta y = 0 := image_eq_zero_of_notMem_tsupport hy
       simp [heta_y]
-  have htest_eq : NirenbergTestFunction.nirenbergTestFunction k h eta (fun x => chi x * u x) =
-      NirenbergTestFunction.nirenbergTestFunction k h eta u := by
-    unfold NirenbergTestFunction.nirenbergTestFunction
+  have htest_eq : Nirenberg.TestFunction.nirenbergTestFunction k h eta (fun x => chi x * u x) =
+      Nirenberg.TestFunction.nirenbergTestFunction k h eta u := by
+    unfold Nirenberg.TestFunction.nirenbergTestFunction
     rw [hinner]
   let htestRestrict := hwExt.restrict hOmega (subset_univ Omega)
   let hwRaw := MemW1pWitness.ofAeEq
@@ -922,13 +922,13 @@ theorem memH01_nirenbergTestFunction
     {eta : E → ℝ} (heta : ContDiff ℝ (⊤ : ℕ∞) eta)
     (heta_cpt : HasCompactSupport eta) (k : Fin d) (h : ℝ)
     (hroom : Metric.cthickening |h| (tsupport eta) ⊆ Omega) :
-    MemH01 (NirenbergTestFunction.nirenbergTestFunction k h eta u) Omega := by
+    MemH01 (Nirenberg.TestFunction.nirenbergTestFunction k h eta u) Omega := by
   let : NeZero d := ⟨Nat.ne_zero_of_lt k.isLt⟩
   have hw := MemW1pWitness.nirenbergTestFunction (d := d) hOmega hu heta heta_cpt k h hroom
-  have htest_sub : tsupport (NirenbergTestFunction.nirenbergTestFunction k h eta u) ⊆ Omega :=
+  have htest_sub : tsupport (Nirenberg.TestFunction.nirenbergTestFunction k h eta u) ⊆ Omega :=
     (tsupport_nirenbergTestFunction_subset eta u k h).trans hroom
   have hw' : MemW1p (ENNReal.ofReal (2 : ℝ))
-      (NirenbergTestFunction.nirenbergTestFunction k h eta u) Omega := by
+      (Nirenberg.TestFunction.nirenbergTestFunction k h eta u) Omega := by
     simpa using hw.memW1p
   simpa using memW01p_of_memW1p_of_tsupport_subset
     (d := d) hOmega (p := (2 : ℝ)) (by norm_num) hw'
@@ -941,7 +941,7 @@ noncomputable section
 
 open MeasureTheory
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open scoped InnerProductSpace
 
 namespace DeGiorgi
@@ -1035,9 +1035,9 @@ noncomputable section
 
 open MeasureTheory
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitutionNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
   (principal_term_ge_lambda_norm_sq_nonsmooth)
 
 namespace DeGiorgi
@@ -1100,7 +1100,7 @@ theorem exists_extension_nirenberg_master_inequality
   intro h hh_le
   have hroom : Metric.cthickening |h| (tsupport eta) ⊆
       Metric.cthickening R₀ (tsupport eta) := Metric.cthickening_mono hh_le _
-  have hfour := nirenberg_substitution_identity_of_eqOn hu hU
+  have hfour := Nirenberg.MasterInequality.nirenberg_substitution_identity_of_eqOn hu hU
     heta_cpt.isCompact.cthickening hK_Omega hU_eq' hgrad_eq' B hrho hcoeff
     heta heta_cpt k h hroom
   have hlocal := integral_sum_mul_diffQuot_eq_integral_mul_nirenbergTestFunction

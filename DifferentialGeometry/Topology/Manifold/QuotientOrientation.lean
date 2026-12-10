@@ -58,7 +58,7 @@ theorem det_pos_of_orientation_of_quotient_eq
     exact ((dF (T z)).apply_symm_apply w).symm
   have hkey : O.val z = Orientation.map _ G.symm (O.val (T z)) := by
     rw [hO z, hO (T z), hdiff, tangentOrientationEquiv_trans, tangentOrientationEquiv_self, hTq z]
-  have hconst : O.val (T z) = O.val z := smoothOrientation_model_apply_eq O (T z) z
+  have hconst : O.val (T z) = O.val z := DifferentialGeometry.Geometry.Exponential.Flat.smoothOrientation_model_apply_eq O (T z) z
   rw [hconst] at hkey
   have hfix : Orientation.map (Fin (Module.finrank ℝ V)) G (O.val z) = O.val z := by
     conv_lhs => rw [hkey]

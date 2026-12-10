@@ -52,7 +52,7 @@ theorem not_pathConnectedSpace_of_totallyDisconnectedSpace_of_nontrivial {X : Ty
   have hsub : Subsingleton X := subsingleton_of_preconnected_totallyDisconnected
   exact hxy (hsub.elim x y)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology in
+open DifferentialGeometry.Topology.ThreeManifold in
 theorem pathConnectedSpace_componentCarrier_of_locallyPathConnected {Y : Type u}
     [TopologicalSpace Y] [LocallyPathConnectedSpace Y] (c : ConnectedComponents Y) :
     PathConnectedSpace (ComponentCarrier c) := by

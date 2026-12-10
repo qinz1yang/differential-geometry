@@ -8,11 +8,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Slab
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
@@ -20,29 +20,29 @@ variable {P : OrientedThreeStage.{u}} {Q : OrientedThreeStage.{v}} {a s : ℝ}
 
 theorem pullback_smoothUpTo
     (G : Q.IncomingSlab a s)
-    (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier) :
+    (φ : P.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q.Carrier) :
     P.MetricSmoothUpTo
-      (fun t => Diffeomorph.pullbackMetricCross (G.flow.metric t) φ) (Ico a s) := by
-  let h : ℝ → SmoothRiemannianMetric ThreeModel P.Carrier :=
-    fun t => Diffeomorph.pullbackMetricCross (G.flow.metric t) φ
-  have hj : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+      (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (G.flow.metric t) φ) (Ico a s) := by
+  let h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier :=
+    fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (G.flow.metric t) φ
+  have hj : ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (DifferentialGeometry.Topology.Manifold.Background.ThreeModel.prod 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)) ∞
       (fun q : ℝ × Q.Carrier => (⟨q.2, (G.flow.metric q.1).inner q.2⟩ :
-        TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-          (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
+        TotalSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace →L[ℝ] ℝ)
+          (fun x => TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x →L[ℝ] ℝ)))
       (Ico a s ×ˢ (Set.univ : Set Q.Carrier)) := G.smoothUpTo.jointContMDiffOn
-  have hgram : ∀ (x₀ : P.Carrier) (i j : Fin (Module.finrank ℝ ThreeSpace)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
+  have hgram : ∀ (x₀ : P.Carrier) (i j : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)),
+      ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ) ∞
         (fun q : ℝ × P.Carrier =>
-          chartGramMatrix (I := ThreeModel) (h q.1) x₀ q.2 i j)
-        (Ico a s ×ˢ (trivializationAt ThreeSpace
-          (TangentSpace ThreeModel) x₀).baseSet) := by
+          chartGramMatrix (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (h q.1) x₀ q.2 i j)
+        (Ico a s ×ˢ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+          (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) x₀).baseSet) := by
     intro x₀ i j
-    exact chartGramMatrix_joint_contMDiffOn_of_pullback
+    exact DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback
       G.flow.metric (Ico a s) hj h (fun x => φ x) φ.contMDiff
-      (fun t _ x v w => Diffeomorph.pullbackMetricCross_inner
+      (fun t _ x v w => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
         (G.flow.metric t) φ x v w) x₀ i j
-  have hjoint := metricCLMSection_jointContMDiffOn_of_chartGram_on h (Ico a s) hgram
+  have hjoint := DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on h (Ico a s) hgram
   intro p t ht
   obtain ⟨b, htb, hbs⟩ := exists_between ht.2
   have hab : a < b := ht.1.trans_lt htb
@@ -57,7 +57,7 @@ theorem pullback_smoothUpTo
 
 def IncomingSlab.pullback
     (G : Q.IncomingSlab a s)
-    (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier) :
+    (φ : P.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q.Carrier) :
     P.IncomingSlab a s where
   lt := G.lt
   flow := G.flow.pullback φ
@@ -66,13 +66,13 @@ def IncomingSlab.pullback
 
 @[simp] theorem IncomingSlab.pullback_flow
     (G : Q.IncomingSlab a s)
-    (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier) :
+    (φ : P.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q.Carrier) :
     (G.pullback φ).flow = G.flow.pullback φ := rfl
 
 theorem IncomingSlab.pullback_metric
     (G : Q.IncomingSlab a s)
-    (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier) (t : ℝ) :
+    (φ : P.Carrier ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ Q.Carrier) (t : ℝ) :
     (G.pullback φ).flow.metric t =
-      Diffeomorph.pullbackMetricCross (G.flow.metric t) φ := rfl
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (G.flow.metric t) φ := rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

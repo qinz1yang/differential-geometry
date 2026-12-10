@@ -17,16 +17,16 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-def portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori W n) : Set W.Carrier :=
+def portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n) : Set W.Carrier :=
   ⋂ i, (closure (E.collar i).target)ᶜ
 
-theorem disjoint_portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori W n)
+theorem disjoint_portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     (i : Fin n) : Disjoint (E.collar i).target (portAvoidingSet E) := by
   rw [Set.disjoint_left]
   intro y hy hyP
   exact mem_iInter.mp hyP i (subset_closure hy)
 
-theorem subset_portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori W n)
+theorem subset_portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     {A : Set W.Carrier} (hA : ∀ i, Disjoint (closure (E.collar i).target) A) :
     A ⊆ portAvoidingSet E :=
   fun _ hx => mem_iInter.mpr fun i hc => (hA i).le_bot ⟨hc, hx⟩
@@ -52,7 +52,7 @@ theorem exists_seamFamilies_of_regular_levels (W : CompactCarrier.{u}) {m m' : �
     (hdisj : Pairwise fun k l => Disjoint (range (param k)) (range (param l)))
     (hdisj' : Pairwise fun j l => Disjoint (range (sparam j)) (range (sparam l)))
     (hcross : ∀ k j, Disjoint (range (param k)) (range (sparam j)))
-    {n : ℕ} (E : BoundaryTori W n)
+    {n : ℕ} (E : Geometrization.GraphPresentation.BoundaryTori W n)
     (hport : ∀ i k, Disjoint (closure (E.collar i).target) (range (param k)))
     (hport' : ∀ i j, Disjoint (closure (E.collar i).target) (range (sparam j)))
     (V : Set W.Carrier) (hV : IsOpen V) (hSV : ∀ k, range (param k) ⊆ V)

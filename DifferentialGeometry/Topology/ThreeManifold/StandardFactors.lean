@@ -57,7 +57,7 @@ variable (G : SphericalSpaceFormGroup)
 
 theorem projection_eq_iff (x y : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
     G.projection x = G.projection y ↔
-      ∃ γ : G.group, Geometry.sphereDiffeo (n := 3) γ.val x = y := by
+      ∃ γ : G.group, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x = y := by
   rw [show G.projection x = G.projection y ↔
       (MulAction.orbitRel G.group (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) x y from
     Quotient.eq,
@@ -80,7 +80,7 @@ theorem projection_continuous : Continuous G.projection :=
 
 theorem projection_invariant (γ : G.group)
     (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
-    G.projection (Geometry.sphereDiffeo (n := 3) γ.val x) = G.projection x := by
+    G.projection (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x) = G.projection x := by
   symm
   exact (G.projection_eq_iff _ _).2 ⟨γ, rfl⟩
 
@@ -199,8 +199,8 @@ private noncomputable def projectionDerivEquiv (x : SphereThree) :
 
 private noncomputable def actionTangentEquiv (γ : G.group) (x : SphereThree) :
     TangentSpace (𝓡 3) x ≃ₗ[ℝ]
-      TangentSpace (𝓡 3) (Geometry.sphereDiffeo (n := 3) γ.val x) :=
-  ((Geometry.sphereDiffeo (n := 3) γ.val).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
+      TangentSpace (𝓡 3) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x) :=
+  ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
 
 private noncomputable def pushforwardOrientation (x : SphereThree) :
     Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3) :=
@@ -208,29 +208,29 @@ private noncomputable def pushforwardOrientation (x : SphereThree) :
 
 private theorem projectionDerivEquiv_action (γ : G.group) (x : SphereThree) :
     (actionTangentEquiv G γ x).trans
-        (projectionDerivEquiv G (Geometry.sphereDiffeo (n := 3) γ.val x)) =
+        (projectionDerivEquiv G (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x)) =
       projectionDerivEquiv G x := by
   apply LinearEquiv.ext
   intro v
-  change mfderiv (𝓡 3) (𝓡 3) G.projection (Geometry.sphereDiffeo (n := 3) γ.val x)
-      (mfderiv (𝓡 3) (𝓡 3) (Geometry.sphereDiffeo (n := 3) γ.val) x v) =
+  change mfderiv (𝓡 3) (𝓡 3) G.projection (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x)
+      (mfderiv (𝓡 3) (𝓡 3) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val) x v) =
     mfderiv (𝓡 3) (𝓡 3) G.projection x v
   rw [← mfderiv_comp_apply x
-    (((projection_localDiffeomorph_aux G) (Geometry.sphereDiffeo (n := 3) γ.val x)).mdifferentiableAt
+    (((projection_localDiffeomorph_aux G) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x)).mdifferentiableAt
       (by simp))
-    ((Geometry.sphereDiffeo (n := 3) γ.val).mdifferentiable (by simp) x)]
-  rw [show G.projection ∘ ⇑(Geometry.sphereDiffeo (n := 3) γ.val) = G.projection from
+    ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val).mdifferentiable (by simp) x)]
+  rw [show G.projection ∘ ⇑(DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val) = G.projection from
     funext (fun z => G.projection_invariant γ z)]
 
 private theorem pushforwardOrientation_action (γ : G.group) (x : SphereThree) :
-    pushforwardOrientation G (Geometry.sphereDiffeo (n := 3) γ.val x) =
+    pushforwardOrientation G (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x) =
       pushforwardOrientation G x := by
-  have h_pi : sphereOrientationField (Geometry.sphereDiffeo (n := 3) γ.val x) =
+  have h_pi : sphereOrientationField (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x) =
       Orientation.map (Fin 3) (actionTangentEquiv G γ x) (sphereOrientationField x) :=
     (G.positive γ x).symm
   rw [pushforwardOrientation, h_pi]
   rw [← orientation_map_trans (actionTangentEquiv G γ x)
-    (projectionDerivEquiv G (Geometry.sphereDiffeo (n := 3) γ.val x)) (sphereOrientationField x)]
+    (projectionDerivEquiv G (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ.val x)) (sphereOrientationField x)]
   rw [projectionDerivEquiv_action G γ x, pushforwardOrientation]
   rfl
 
@@ -395,7 +395,7 @@ private theorem quotientChartOrientation_eq (q : G.Orbit) {y : G.Orbit}
       (quotient_triv_comp_projection G q hy))
 
 private theorem quotientOrientationField_compatible :
-    VectorBundle.IsCompatibleOrientation (F := EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3))
+    DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3))
       (quotientOrientationField G) := by
   intro q
   obtain ⟨U₀, hU₀open, hcU₀, hU₀sub, hU₀const⟩ :=

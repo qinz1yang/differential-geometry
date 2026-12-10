@@ -9,9 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
@@ -28,10 +27,10 @@ theorem covDerivAlong_norm_le_of_metric_comparison
     (hmetric : ∀ z : TangentSpace I (gamma t),
       h.inner (gamma t) z z ≤ Lambda * g.inner (gamma t) z z) :
     Real.sqrt (h.inner (gamma t)
-      (covDerivAlong h gamma Y t) (covDerivAlong h gamma Y t)) ≤
+      (CovariantDerivativeAlong.covDerivAlong h gamma Y t) (CovariantDerivativeAlong.covDerivAlong h gamma Y t)) ≤
       Real.sqrt Lambda *
         (Real.sqrt (g.inner (gamma t)
-          (covDerivAlong g gamma Y t) (covDerivAlong g gamma Y t)) +
+          (CovariantDerivativeAlong.covDerivAlong g gamma Y t) (CovariantDerivativeAlong.covDerivAlong g gamma Y t)) +
         Real.sqrt (g.inner (gamma t)
           (CovariantDerivative.difference (metricCov h) (metricCov g) (gamma t)
             (Y t) (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)))
@@ -41,21 +40,21 @@ theorem covDerivAlong_norm_le_of_metric_comparison
   let A : TangentSpace I (gamma t) :=
     CovariantDerivative.difference (metricCov h) (metricCov g) (gamma t)
       (Y t) (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))
-  have hdecomp : covDerivAlong h gamma Y t = covDerivAlong g gamma Y t + A := by
+  have hdecomp : CovariantDerivativeAlong.covDerivAlong h gamma Y t = CovariantDerivativeAlong.covDerivAlong g gamma Y t + A := by
     have hd := covAlong_diff h g gamma Y t hgamma
-    change covDerivAlong h gamma Y t - covDerivAlong g gamma Y t = A at hd
+    change CovariantDerivativeAlong.covDerivAlong h gamma Y t - CovariantDerivativeAlong.covDerivAlong g gamma Y t = A at hd
     exact (sub_eq_iff_eq_add.mp hd).trans (add_comm _ _)
   calc
     _ ≤ Real.sqrt (Lambda * g.inner (gamma t)
-        (covDerivAlong h gamma Y t) (covDerivAlong h gamma Y t)) :=
+        (CovariantDerivativeAlong.covDerivAlong h gamma Y t) (CovariantDerivativeAlong.covDerivAlong h gamma Y t)) :=
       Real.sqrt_le_sqrt (hmetric _)
     _ = Real.sqrt Lambda * Real.sqrt (g.inner (gamma t)
-        (covDerivAlong h gamma Y t) (covDerivAlong h gamma Y t)) :=
+        (CovariantDerivativeAlong.covDerivAlong h gamma Y t) (CovariantDerivativeAlong.covDerivAlong h gamma Y t)) :=
       Real.sqrt_mul hLambda _
     _ ≤ _ := by
       rw [hdecomp]
       exact mul_le_mul_of_nonneg_left
-        (sqrt_inner_add_le g (gamma t) (covDerivAlong g gamma Y t) A)
+        (DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le g (gamma t) (CovariantDerivativeAlong.covDerivAlong g gamma Y t) A)
         (Real.sqrt_nonneg _)
 
 theorem covDerivAlong_norm_le_of_connection_bound
@@ -75,9 +74,9 @@ theorem covDerivAlong_norm_le_of_connection_bound
       (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))) ≤ V)
     (hderivative : Real.sqrt (g.inner (gamma t)
-      (covDerivAlong g gamma Y t) (covDerivAlong g gamma Y t)) ≤ W) :
+      (CovariantDerivativeAlong.covDerivAlong g gamma Y t) (CovariantDerivativeAlong.covDerivAlong g gamma Y t)) ≤ W) :
     Real.sqrt (h.inner (gamma t)
-      (covDerivAlong h gamma Y t) (covDerivAlong h gamma Y t)) ≤
+      (CovariantDerivativeAlong.covDerivAlong h gamma Y t) (CovariantDerivativeAlong.covDerivAlong h gamma Y t)) ≤
       Real.sqrt Lambda * (W + A * Q * V) := by
   have hQ : 0 ≤ Q := (Real.sqrt_nonneg _).trans hY
   refine (covDerivAlong_norm_le_of_metric_comparison
@@ -87,4 +86,4 @@ theorem covDerivAlong_norm_le_of_connection_bound
   exact mul_le_mul (mul_le_mul_of_nonneg_left hY hA) hvelocity
     (Real.sqrt_nonneg _) (mul_nonneg hA hQ)
 
-end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative

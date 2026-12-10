@@ -12,11 +12,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open _root_.Bundle
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature.CovariantDerivative
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped Manifold ContDiff BigOperators
 
 section Slots
@@ -35,8 +32,8 @@ private theorem tensorJet_succ_smooth_slots
         ∑ p : Fin (a + 2), covDerivOfField g A a x
           (Function.update (fun q => V q x) p
             ((leviCivitaConnection g) (fun y => V p y) x (X x))) := by
-  rw [covDerivOfField_succ, metricCovDerivStep_apply, totalNabla0SFun_apply_section]
-  exact nabla0SFun_eval_smooth_slots (leviCivitaConnection g) X V
+  rw [covDerivOfField_succ, metricCovDerivStep_apply, TensorNabla.Iterated.totalNabla0SFun_apply_section]
+  exact TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (leviCivitaConnection g) X V
     (covDerivOfField g A a) x
 
 end Slots
@@ -57,7 +54,7 @@ theorem covDerivOfField_pullbackCross
     (hAB : ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
       A x v = B (Phi x) (fun q => mfderiv I J Phi x (v q))) :
     ∀ a : ℕ, ∀ x : M, ∀ v : Fin (a + 2) → TangentSpace I x,
-      covDerivOfField (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Phi) A a x v =
+      covDerivOfField (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi) A a x v =
         covDerivOfField g B a (Phi x) (fun q => mfderiv I J Phi x (v q)) := by
   exact DifferentialGeometry.Geometry.Connection.covDerivOfField_pullbackMetricCross
     g Phi A B hAB
@@ -68,17 +65,17 @@ theorem tensor02CovDerivNormWith_pullbackCross [SigmaCompactSpace M]
     (B : Tensor0SField (I := J) (M := N) (n := ∞) 2)
     (hAB : ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
       A x v = B (Phi x) (fun q => mfderiv I J Phi x (v q))) (a : ℕ) (x : M) :
-    tensor02CovDerivNormWith a A
-        (DifferentialGeometry.Diffeomorph.pullbackMetricCross gcov Phi)
-        (DifferentialGeometry.Diffeomorph.pullbackMetricCross gnorm Phi) x =
-      tensor02CovDerivNormWith a B gcov gnorm (Phi x) := by
+    Bounds.tensor02CovDerivNormWith a A
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gcov Phi)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm Phi) x =
+      Bounds.tensor02CovDerivNormWith a B gcov gnorm (Phi x) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-    (DifferentialGeometry.Diffeomorph.pullbackMetricCross gnorm Phi) x
-  unfold tensor02CovDerivNormWith
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm Phi) x
+  unfold Bounds.tensor02CovDerivNormWith
   rw [tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field]
   congr 1
-  exact normSq0S_pullbackCross_eval_of_orthonormal gnorm Phi x (a + 2) basis hON
+  exact Naturality.normSq0S_pullbackCross_eval_of_orthonormal gnorm Phi x (a + 2) basis hON
     _ _ (covDerivOfField_pullbackCross gcov Phi A B hAB a x)
 
 end DifferentialGeometry.Geometry.Metric.Convergence

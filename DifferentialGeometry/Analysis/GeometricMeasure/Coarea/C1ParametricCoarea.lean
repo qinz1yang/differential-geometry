@@ -26,8 +26,6 @@ open scoped CompactlySupported ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Coarea
 
-open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
-open DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation
 
 private theorem chart_slice_lintegral : ∀ (m k N : ℕ) (ψ : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin N)) (G : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m)) (Φ : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin (m + k))) (WithLp 2 (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin k)))), ContDiffOn ℝ 1 ψ Φ.source → InjOn ψ Φ.source → ContDiffOn ℝ 1 Φ.symm Φ.target → (∀ u ∈ Φ.source, (Φ u).fst = G u) → ∀ B ⊆ Φ.source, MeasurableSet B → ∀ φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞, (∀ (V : Set (EuclideanSpace ℝ (Fin k))) (χ : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin N)), IsOpen V → ContDiffOn ℝ 1 χ V → InjOn χ V → ∀ S ⊆ V, MeasurableSet S → ∫⁻ x in χ '' S, φ x ∂μHE[k] = ∫⁻ z in S, φ (χ z) * ENNReal.ofReal ((fderiv ℝ χ z).toLinearMap.normDet)) → ∀ y : EuclideanSpace ℝ (Fin m), ∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k] = ∫⁻ z : EuclideanSpace ℝ (Fin k), (Φ '' B).indicator (fun w ↦ φ (ψ (Φ.symm w)) * ENNReal.ofReal (((fderiv ℝ (ψ ∘ Φ.symm) w).comp ((WithLp.prodContinuousLinearEquiv 2 ℝ (EuclideanSpace ℝ (Fin m)) (EuclideanSpace ℝ (Fin k))).symm.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ (Fin m)) (EuclideanSpace ℝ (Fin k))))).toLinearMap.normDet)) (WithLp.toLp 2 (y, z)) := by
   intro m k N ψ G Φ hψ hinj hΦs hfst B hB hBm φ hAF y

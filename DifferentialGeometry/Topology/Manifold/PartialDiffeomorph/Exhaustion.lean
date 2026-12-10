@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 variable {𝕜 E F H G X : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -31,7 +31,7 @@ private def restrictToOpen {Y : Type*} [TopologicalSpace Y] [ChartedSpace G Y]
 
 theorem exists_exhausting_restrictions
     {Y : ℕ → Type*} [∀ i, TopologicalSpace (Y i)] [∀ i, ChartedSpace G (Y i)]
-    {U : ℕ → Set X} (hU : CheegerGromovCompactness.ExhaustsByOpen U)
+    {U : ℕ → Set X} (hU : DifferentialGeometry.Topology.ExhaustsByOpen U)
     (φ : ℕ → ∀ i, _root_.PartialDiffeomorph I J X (Y i) r)
     (p : X) (q : ∀ i, Y i) (P : ℕ → ℕ → Prop)
     (hstage : ∀ k, ∀ᶠ i in atTop,
@@ -62,4 +62,4 @@ theorem exists_exhausting_restrictions
   · filter_upwards [htail, hsource, hcompact {p} isCompact_singleton] with i hi hs hp
     exact ⟨hs, hp (mem_singleton p), hi.2.1, hi.2.2⟩
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

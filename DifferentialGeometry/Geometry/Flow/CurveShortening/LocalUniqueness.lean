@@ -7,10 +7,9 @@ public import DifferentialGeometry.Analysis.ODE.Uniqueness.Interval
 public section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -19,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M]
 
 theorem curveShorteningLocalUniqueness_of_short_time
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
     (hshort : ∀ (s T : ℝ), a ≤ s → s < T → T ≤ b →
       ∀ c₁ c₂ : CurveMap M,
@@ -68,4 +67,4 @@ theorem curveShorteningLocalUniqueness_of_short_time
   intro z t ht
   exact congrFun (hEq ht) z
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

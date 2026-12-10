@@ -18,20 +18,20 @@ section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped ContDiff ENNReal _root_.Topology
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-local instance AncientReducedVolumeLowerBound.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+variable (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAsymptoticReducedVolume.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceAncientReducedVolumeLowerBound : ChartedSpace H F.M := F.charted
 local instance instIsManifoldAncientReducedVolumeLowerBound : IsManifold I ∞ F.M := F.smooth
-local instance AncientReducedVolumeLowerBound.instT2SpaceM : T2Space F.M := F.t2
-local instance AncientReducedVolumeLowerBound.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAsymptoticReducedVolume.instT2SpaceM : T2Space F.M := F.t2
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAsymptoticReducedVolume.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
@@ -62,7 +62,7 @@ private theorem exists_pos_le_ancient_reducedVolume
   let B : Set F.M := {y | riemannianEDistOf g q y < ENNReal.ofReal r}
   let mu := riemannianVolumeMeasure (I := I) (M := F.M) g
   have hB : MeasurableSet B :=
-    (isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g q)
+    (isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g q)
       continuous_const).measurableSet
   have hvol : ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤ mu B := by
     apply volume_lower_bound_of_rescaled_distance_le F hF p q q htau le_rfl hq
@@ -92,7 +92,7 @@ private theorem exists_pos_le_ancient_reducedVolume
         lintegral_mono' Measure.restrict_le_self le_rfl
   have hscale : intrinsicReducedVolume F.S 0 p tau =
       normalizedShrinkerMass g (fun y => redLength F.S 0 p y tau) := by
-    simpa only [zero_sub] using intrinsicReducedVolume_eq_normalizedShrinkerMass F.S 0 p htau
+    simpa only [zero_sub] using LGeometry.ReducedVolume.intrinsicReducedVolume_eq_normalizedShrinkerMass F.S 0 p htau
   rw [hscale]
   calc
     ENNReal.ofReal (kappa * r ^ Module.finrank ℝ E * c) =
@@ -113,7 +113,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
@@ -123,7 +123,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) Neck.ancientTimeInterval)
 
 local instance reductionSourceTopology : TopologicalSpace F.M := F.topology
 local instance reductionSourceCharted : ChartedSpace H F.M := F.charted
@@ -135,11 +135,11 @@ private theorem ancientReducedVolume_rmNormSq_eq_zero_of_finrank_le_one
     (hE : Module.finrank ℝ E ≤ 1) (t : ℝ) (x : F.M) :
     F.rmNormSq t x = 0 := by
   have hzero : F.S.rm04 t x = 0 := by
-    simpa only [SolutionFamily.rm04, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using
       metricRm04At_eq_zero_of_finrank_le_one (I := I) (M := F.M) (F.S.metric t) hE x
-  rw [PointedFlowData.rmNormSq, hzero]
-  simp [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S,
-    Tensor0SBundle.MetricFiberData.inner]
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.rmNormSq, hzero]
+  simp [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S,
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
 
 private theorem not_isAncientKappaSolution_of_finrank_le_one
     {kappa : ℝ} (hE : Module.finrank ℝ E ≤ 1) :
@@ -199,9 +199,9 @@ private theorem exists_samePole_normalized_asymptotic_shrinker_of_limit_shrinker
     (hcompact : backwardSliceApproximateMetricCompactness F hF tau htau q)
     (hlimit : ∀ (phi : ℕ → ℕ) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)),
       StrictMono phi →
-      ∀ (Phi : PointedRiemannianConvergenceMaps (I := I)
+      ∀ (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I)
         (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
+        (C : Convergence.MetricConvergenceData (I := I) Phi),
       (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k) →
       MetricComplete (I := I) L →
       (let _ : TopologicalSpace L.M := L.topology
@@ -224,9 +224,9 @@ private theorem exists_samePole_normalized_asymptotic_shrinker_of_limit_shrinker
       StrictMono phi ∧
       (∀ i, lCost F.S 0 p (q i) (tau i) / (2 * Real.sqrt (tau i)) ≤
         (Module.finrank ℝ E : ℝ) / 2) ∧
-      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I)
+      ∃ (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I)
             (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
+        (C : Convergence.MetricConvergenceData (I := I) Phi),
         (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) ∧
         MetricComplete (I := I) L ∧
         (let _ : TopologicalSpace L.M := L.topology
@@ -262,13 +262,13 @@ section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped ContDiff _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 local instance AncientAsymptoticReducedVolume.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance instChartedSpaceAncientAsymptoticReducedVolume : ChartedSpace H F.M := F.charted
 local instance instIsManifoldAncientAsymptoticReducedVolume : IsManifold I ∞ F.M := F.smooth

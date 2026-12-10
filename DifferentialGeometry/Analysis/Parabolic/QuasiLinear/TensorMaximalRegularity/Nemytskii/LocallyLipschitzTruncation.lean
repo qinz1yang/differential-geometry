@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -25,9 +24,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -108,31 +105,31 @@ end RecentreNormed
 
 section Truncation
 
-variable {N : TensorHs (I := I) (M := M) g r s (a + 1) →
-    TensorHs (I := I) (M := M) g r s a}
+variable {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+    Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
 
-def truncatedNonlin (N : TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a)
-    (u₀' : TensorHs (I := I) (M := M) g r s (a + 1)) (R : ℝ) :
-    TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a :=
+def truncatedNonlin (N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
+    (u₀' : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1)) (R : ℝ) :
+    Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a :=
   fun v => N (recenteredBallRetraction u₀' R v)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem truncatedNonlin_eq_of_mem
-    {u₀' : TensorHs (I := I) (M := M) g r s (a + 1)} {R : ℝ}
-    {v : TensorHs (I := I) (M := M) g r s (a + 1)}
+    {u₀' : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1)} {R : ℝ}
+    {v : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1)}
     (hv : v ∈ Metric.closedBall u₀' R) :
     truncatedNonlin (I := I) (M := M) N u₀' R v = N v := by
   rw [truncatedNonlin, recenteredBallRetraction_eq_self_of_mem hv]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem truncatedNonlin_lipschitzWith {L_R : ℝ≥0}
-    {u₀' : TensorHs (I := I) (M := M) g r s (a + 1)} {R : ℝ} (hR : 0 ≤ R)
+    {u₀' : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1)} {R : ℝ} (hR : 0 ≤ R)
     (hN : LipschitzOnWith L_R N (Metric.closedBall u₀' R)) :
     LipschitzWith L_R (truncatedNonlin (I := I) (M := M) N u₀' R) := by
   change LipschitzWith L_R
-    (fun x : TensorHs (I := I) (M := M) g r s (a + 1) ↦
+    (fun x : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) ↦
       N (u₀' + ballRetraction R (x - u₀')))
   exact lipschitzWith_comp_ballRetraction hR hN
 
@@ -140,24 +137,24 @@ end Truncation
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem quasilinear_strong_existence_truncated_smallTime_ofCompact
-    {N : TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     {L_R : ℝ≥0} {R : ℝ} (hR : 0 ≤ R)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (hN : LipschitzOnWith L_R N (Metric.closedBall
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show (a + 1) ≤ a + 2 by linarith) u₀) R)) :
     ∃ T_R : ℝ, 0 < T_R ∧ ∀ {T : ℝ} (hT : 0 < T) (_hTR : T ≤ T_R),
       ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) a T)
-        (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T),
+        (gforce : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T),
         u = maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce ∧
           gforce = nemytskiiHa1 (I := I) (M := M)
               (truncatedNonlin_lipschitzWith (I := I) (M := M) hR hN)
               (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u₀ gforce) ∧
           TimeSobolev.timeH1.trace0 _ T u =
-              tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+              Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
                 (show a ≤ a + 2 by linarith) u₀ ∧
           TimeSobolev.timeH1.timeDeriv _ T u =
             timeScaleLaplacian (I := I) (M := M) a
@@ -172,12 +169,12 @@ theorem quasilinear_strong_existence_truncated_smallTime_ofCompact
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nemytskiiHa1_truncated_eqOn_ball
-    {N : TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     {L_R : ℝ≥0} {R : ℝ} (hR : 0 ≤ R)
-    {u₀' : TensorHs (I := I) (M := M) g r s (a + 1)}
+    {u₀' : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1)}
     (hN : LipschitzOnWith L_R N (Metric.closedBall u₀' R))
-    (field : timeL2 (TensorHs (I := I) (M := M) g r s (a + 1)) T)
+    (field : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1)) T)
     (hball : ∀ᵐ t ∂(timeMeasure T), field t ∈ Metric.closedBall u₀' R) :
     nemytskiiHa1 (I := I) (M := M)
         (truncatedNonlin_lipschitzWith (I := I) (M := M) hR hN) field =ᵐ[timeMeasure T]
@@ -189,24 +186,24 @@ theorem nemytskiiHa1_truncated_eqOn_ball
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_duhamel_solution_of_fixed_point_of_ae_mem_closedBall
-    {N : TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     {L_R : ℝ≥0} {R : ℝ} (hR : 0 ≤ R)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (hN : LipschitzOnWith L_R N (Metric.closedBall
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show (a + 1) ≤ a + 2 by linarith) u₀) R))
     {T : ℝ} (hT : 0 < T)
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (gforce : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (hfix : gforce = nemytskiiHa1 (I := I) (M := M)
         (truncatedNonlin_lipschitzWith (I := I) (M := M) hR hN)
         (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u₀ gforce))
     (hstay : ∀ᵐ t ∂(timeMeasure T),
         maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u₀ gforce t ∈
           Metric.closedBall
-            (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+            (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
               (show (a + 1) ≤ a + 2 by linarith) u₀) R) :
     ∃ u : MaximalRegularitySolutionSpace (I := I) (M := M) a T,
       u = maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce ∧
@@ -214,7 +211,7 @@ theorem exists_duhamel_solution_of_fixed_point_of_ae_mem_closedBall
           (fun t => N (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M)
             a hT u₀ gforce t)) ∧
         TimeSobolev.timeH1.trace0 _ T u =
-            tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+            Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
               (show a ≤ a + 2 by linarith) u₀ ∧
         TimeSobolev.timeH1.timeDeriv _ T u =
           timeScaleLaplacian (I := I) (M := M) a
@@ -235,7 +232,6 @@ end DifferentialGeometry
 
 end
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -254,9 +250,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -271,34 +265,34 @@ variable {a : ℝ} {T : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem timeModeCoeff_const_inclusion
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     timeModeCoeff (I := I) (M := M)
         (TimeSobolev.const T
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show (a + 1) ≤ a + 2 by linarith) u₀)) i =
       TimeSobolev.const T (u₀.coeff i) := by
   refine Lp.ext ?_
   have hlhs := timeModeCoeff_coeFn (I := I) (M := M)
     (TimeSobolev.const T
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         (show (a + 1) ≤ a + 2 by linarith) u₀)) i
-  have hconst := TimeSobolev.coeFn_const (X := TensorHs (I := I) (M := M) g r s (a + 1))
+  have hconst := TimeSobolev.coeFn_const (X := Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1))
     (T := T)
-    (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+    (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
       (show (a + 1) ≤ a + 2 by linarith) u₀)
   have hrhs := TimeSobolev.coeFn_const (X := ℝ) (T := T) (u₀.coeff i)
   filter_upwards [hlhs, hconst, hrhs] with t htlhs htconst htrhs
-  rw [htlhs, htconst, htrhs, tensorHsInclusion_coeff_apply]
+  rw [htlhs, htconst, htrhs, Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem timeModeCoeff_homog_sub_const_coeFn
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) (hT : 0 ≤ T)
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) (hT : 0 ≤ T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ⇑(timeModeCoeff (I := I) (M := M)
         (maximalRegularityHomogeneousSolutionFieldTraceScale (I := I) (M := M) a T u₀ -
           TimeSobolev.const T
-            (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+            (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
               (show (a + 1) ≤ a + 2 by linarith) u₀)) i) =ᵐ[timeMeasure T]
       fun t => (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) - 1) *
         u₀.coeff i := by
@@ -308,24 +302,24 @@ theorem timeModeCoeff_homog_sub_const_coeFn
     maximalRegularityHomogeneousSolutionFieldHa1_timeModeCoeff (I := I) (M := M) (a := a) hT u₀ i
   have hneg : timeModeCoeff (I := I) (M := M)
       (-TimeSobolev.const T
-        (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show (a + 1) ≤ a + 2 by linarith) u₀)) i =
         -TimeSobolev.const T (u₀.coeff i) := by
     rw [show (-TimeSobolev.const T
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show (a + 1) ≤ a + 2 by linarith) u₀)) =
         (-1 : ℝ) • TimeSobolev.const T
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show (a + 1) ≤ a + 2 by linarith) u₀) by rw [neg_one_smul],
       timeModeCoeff_smul (I := I) (M := M),
       timeModeCoeff_const_inclusion (I := I) (M := M) u₀ i, neg_one_smul]
   rw [show (maximalRegularityHomogeneousSolutionFieldTraceScale (I := I) (M := M) a T u₀ -
         TimeSobolev.const T
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show (a + 1) ≤ a + 2 by linarith) u₀)) =
       maximalRegularityHomogeneousSolutionFieldTraceScale (I := I) (M := M) a T u₀ +
         (-TimeSobolev.const T
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show (a + 1) ≤ a + 2 by linarith) u₀)) from by rw [sub_eq_add_neg],
     timeModeCoeff_add (I := I) (M := M), hhom, hneg]
   have hmode : ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
@@ -342,12 +336,12 @@ theorem timeModeCoeff_homog_sub_const_coeFn
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_timeModeCoeff_homog_sub_const_sq_le
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) (hT : 0 ≤ T)
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) (hT : 0 ≤ T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ‖timeModeCoeff (I := I) (M := M)
         (maximalRegularityHomogeneousSolutionFieldTraceScale (I := I) (M := M) a T u₀ -
           TimeSobolev.const T
-            (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+            (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
               (show (a + 1) ≤ a + 2 by linarith) u₀)) i‖ ^ 2 ≤
       T * (u₀.coeff i) ^ 2 := by
   set fdiff : ℝ → ℝ :=
@@ -358,7 +352,7 @@ theorem norm_timeModeCoeff_homog_sub_const_sq_le
   have heq : timeModeCoeff (I := I) (M := M)
         (maximalRegularityHomogeneousSolutionFieldTraceScale (I := I) (M := M) a T u₀ -
           TimeSobolev.const T
-            (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+            (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
               (show (a + 1) ≤ a + 2 by linarith) u₀)) i =
       TimeSobolev.ofContinuousOn (X := ℝ) (T := T) (f := fdiff)
         (hcont.continuousOn) := by
@@ -394,17 +388,17 @@ theorem norm_timeModeCoeff_homog_sub_const_sq_le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityHomogeneousSolutionFieldHa1_sub_const_norm_le
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) (hT : 0 ≤ T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) (hT : 0 ≤ T) :
     ‖maximalRegularityHomogeneousSolutionFieldTraceScale (I := I) (M := M) a T u₀ -
         TimeSobolev.const T
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show (a + 1) ≤ a + 2 by linarith) u₀)‖ ≤
       Real.sqrt T *
-        ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
           (show (a + 1) ≤ a + 2 by linarith) u₀‖ := by
-  set ιu₀ := tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+  set ιu₀ := Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
     (show (a + 1) ≤ a + 2 by linarith) u₀ with hιu₀
   rw [show Real.sqrt T * ‖ιu₀‖ = 1 * ‖TimeSobolev.const T ιu₀‖ by
     rw [TimeSobolev.norm_const, one_mul]]
@@ -419,26 +413,26 @@ theorem maximalRegularityHomogeneousSolutionFieldHa1_sub_const_norm_le
       T * (u₀.coeff i) ^ 2 := by
     rw [hconst, TimeSobolev.norm_const, mul_pow, Real.sq_sqrt hT, Real.norm_eq_abs,
       sq_abs]
-  have hw_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (a + 1) :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1)
+  have hw_nonneg : 0 ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) :=
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1)
   rw [one_pow, one_mul, hconst_norm]
   exact mul_le_mul_of_nonneg_left hdefect hw_nonneg
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDuhamelSolutionFieldHa1_sub_const_norm_le_ofCompact (hT : 0 < T) (hT1 : T ≤ 1)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (gforce : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     ‖maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u₀ gforce -
         TimeSobolev.const T
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show (a + 1) ≤ a + 2 by linarith) u₀)‖ ≤
       Real.sqrt T *
-          ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show (a + 1) ≤ a + 2 by linarith) u₀‖ +
         2 * Real.sqrt T * ‖gforce‖ := by
-  set ιu₀ := tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+  set ιu₀ := Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
     (show (a + 1) ≤ a + 2 by linarith) u₀ with hιu₀
   have hsplit : maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u₀ gforce -
         TimeSobolev.const T ιu₀ =
@@ -456,17 +450,17 @@ theorem maximalRegularityDuhamelSolutionFieldHa1_sub_const_norm_le_ofCompact (hT
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDuhamelSolutionFieldTraceScale_tendsto_const_ofCompact
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) (B : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) (B : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ {T : ℝ} (hT : 0 < T) (_hTT₀ : T ≤ T₀)
-        (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+        (gforce : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
         (_hgB : ‖gforce‖ ≤ B),
       ‖maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u₀ gforce -
           TimeSobolev.const T
-            (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+            (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
               (show (a + 1) ≤ a + 2 by linarith) u₀)‖ ≤ ε := by
-  set ιu₀ := tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+  set ιu₀ := Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
     (show (a + 1) ≤ a + 2 by linarith) u₀ with hιu₀
   set Mcoef := ‖ιu₀‖ + 2 * max B 0 with hMcoef
   have hMcoef_nonneg : 0 ≤ Mcoef := by

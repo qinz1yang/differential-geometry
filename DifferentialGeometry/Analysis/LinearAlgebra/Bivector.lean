@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.LinearAlgebra
+namespace DifferentialGeometry.Analysis.LinearAlgebra
 
 def bivectorIndex3 (i : Fin 3) : Fin 3 × Fin 3 :=
   if i = 0 then (0, 1) else if i = 1 then (0, 2) else (1, 2)
@@ -29,4 +29,4 @@ theorem exists_pair_eq_bivector_coordinates (c : Fin 3 → Real) :
     intro i
     fin_cases i <;> simp [bivectorIndex3, h₀]
 
-end DifferentialGeometry.Tensor.LinearAlgebra
+end DifferentialGeometry.Analysis.LinearAlgebra

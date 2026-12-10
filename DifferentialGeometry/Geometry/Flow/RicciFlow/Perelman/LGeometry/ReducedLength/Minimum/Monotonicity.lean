@@ -8,7 +8,6 @@ public section
 
 noncomputable section
 open Set Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -16,10 +15,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [TopologicalSpace.MetrizableSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
+  [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem action_minimum_le_join_of_carrier
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b c : ℝ} (ha : 0 < a) (hab : a < b) (x : M)
     (hclock : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.carrier)
     (hmin : ∀ δ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 δ → δ 0 = x →
@@ -36,7 +35,7 @@ private theorem action_minimum_le_join_of_carrier
   exact (hmin γ hγ (hγ0.trans hstart)).trans hact.le
 
 private theorem action_minimum_time_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b b₁ K : ℝ} (ha : 0 < a) (hab : a < b) (hbb : b ≤ b₁) (hK : 0 ≤ K)
     (hclock : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.carrier)
     (Q : Set M) (hscalar : ∀ s ∈ Icc a b, ∀ y ∈ Q, |S.scalar (T - s ^ 2) y| ≤ K)
@@ -65,8 +64,8 @@ private theorem action_minimum_time_bound
       have hs0 : 0 ≤ s := ha.le.trans hs.1
       have hsb : s ≤ b₁ := hs.2.trans hbb
       have hs2 := pow_le_pow_left₀ hs0 hsb 2
-      have hv : lVelocity (I := I) (fun _ : ℝ => α a) s = 0 := by
-        simp only [lVelocity, mfderiv_const]
+      have hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun _ : ℝ => α a) s = 0 := by
+        simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
         rfl
       simp only [lRegularizedLagrangian, hv, map_zero, mul_zero, zero_add]
       change 2*s^2*S.scalar (T - s ^ 2) (α a) ≤ _
@@ -101,7 +100,7 @@ private theorem action_minimum_time_bound
   constructor <;> dsimp only [P] at * <;> linarith
 
 theorem exists_lipschitzOnWith_action_of_compact_free_endpoint_minimizers
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b₀ b₁ : ℝ} (hb₀ : 0 < b₀)
     (hclock : ∀ s ∈ Icc 0 b₁, T - s ^ 2 ∈ D.carrier)
     (x : M) (η : ℝ → ℝ → M) (Q : Set M) (hQ : IsCompact Q)
@@ -149,7 +148,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -159,12 +157,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type u} [TopologicalSpace M] [TopologicalSpace.MetrizableSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem antitoneOn_scaled_action_sub_dim_mul_sq_of_compact_free_endpoint_minimizers
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b₀ b₁ : ℝ} (hb₀ : 0 < b₀)
     (hreg : Icc (T - b₁ ^ 2) T ⊆ D.regular)
     (x : M) (η : ℝ → ℝ → M) (Q : Set M) (hQ : IsCompact Q)
@@ -225,7 +223,7 @@ theorem antitoneOn_scaled_action_sub_dim_mul_sq_of_compact_free_endpoint_minimiz
     hanti hasq hbsq (pow_le_pow_left₀ ha0 hab 2)
 
 theorem antitoneOn_scaled_action_sub_dim_mul_sq_on_Ioc_of_compact_free_endpoint_minimizers
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b₀ b₁ : ℝ} (hb₀ : 0 ≤ b₀)
     (hreg : Icc (T - b₁ ^ 2) T ⊆ D.regular)
     (x : M) (η : ℝ → ℝ → M) (Q : Set M) (hQ : IsCompact Q)

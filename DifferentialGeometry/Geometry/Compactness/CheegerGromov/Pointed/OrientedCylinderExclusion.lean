@@ -13,13 +13,13 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Topology.ProjectiveSpace
 
 open Set _root_.Manifold
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped _root_.Manifold ContDiff
 
 universe u
@@ -62,4 +62,4 @@ theorem pointedLimit_not_antipodalProduct_diffeomorph
   exact (SphereAntipodalQuotient.productProjection_eq_iff p (-p.1, p.2)).mpr
     (Or.inr rfl) |>.symm
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

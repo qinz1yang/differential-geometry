@@ -8,13 +8,12 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Pro
 
 @[expose] public section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 
 namespace DifferentialGeometry.ProjectionContraction
 
 open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicConvexity
-open DifferentialGeometry.GeodesicProjection
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -166,7 +165,7 @@ theorem proj_coeff {o a b : HUpper n} (hd : a ≠ b) {R t₀ : ℝ}
   have hexp : ∀ t : ℝ, Real.cosh (dist o (geodFromTo a b hd t))
       = Real.cosh t * Real.cosh (dist o a) - lorB o.val (dirVec a b) * Real.sinh t := by
     intro t
-    rw [GeodesicProjection.cosh_dist_geod o a b hd t]
+    rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.cosh_dist_geod o a b hd t]
     show Real.cosh t * Real.cosh (dist o a) + Real.sinh t * orthCoeff o a b = _
     rw [show orthCoeff o a b = - lorB o.val (dirVec a b) from rfl]
     ring
@@ -337,7 +336,7 @@ theorem dist_proj_le_exp {x y a b : HUpper n} (hd : a ≠ b)
       = Real.sqrt (8 * Real.cosh (dist x y)) / Real.cosh R := by
     rw [Real.sqrt_div' _ (by positivity), Real.sqrt_sq hcoshR0.le]
   have hinv : (Real.cosh R)⁻¹ ≤ 2 * Real.exp (-R) := by
-    have h1 : Real.exp R / 2 ≤ Real.cosh R := GromovBoundary.exp_div_two_le_cosh R
+    have h1 : Real.exp R / 2 ≤ Real.cosh R := DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.exp_div_two_le_cosh R
     calc (Real.cosh R)⁻¹ ≤ (Real.exp R / 2)⁻¹ :=
           inv_anti₀ (by positivity : (0:ℝ) < Real.exp R / 2) h1
       _ = 2 * Real.exp (-R) := by

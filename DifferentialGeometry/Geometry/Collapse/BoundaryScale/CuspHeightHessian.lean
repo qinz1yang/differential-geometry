@@ -42,9 +42,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set Filter TopologicalSpace Function
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla
 open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
@@ -138,7 +138,7 @@ theorem cuspMetricError_chart_eventuallyEq {W : CompactCarrier.{u}}
     exact (chartAt (W.kind.Space) b).open_source.mem_nhds hFb
   filter_upwards [htarget, hint, hsrc, htend.eventually hFd] with y hy hyi hyF hyd
   ext m
-  rw [tensor0SModelInChart_apply]
+  rw [FixedChart.tensor0SModelInChart_apply]
   change cuspMetricError g H F ((extChartAt halfCollarModel p).symm y) _ =
     bilinToTensor0SModel Ec _ m
   rw [bilinToTensor0SModel_apply]
@@ -261,7 +261,7 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
       (by simp) hx.1.1
   have hloc : IsLocalDiffeomorphOn halfCollarModel W.model ∞ f P := by
     intro x
-    refine DifferentialGeometry.Coordinates.isLocalDiffeomorphAt_of_coordinates c' d' hVo
+    refine DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_of_coordinates c' d' hVo
       x.property.1.1 x.property.1.2 ?_ ?_ ?_
     · intro z hz
       change f (c'.symm z) ∈ d'.source
@@ -323,8 +323,8 @@ end
 end MoveCuspTaylorPatch
 
 open Bundle Set Filter Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
@@ -465,7 +465,7 @@ theorem CuspEmbedding.differentiableWithinAt_chart_metricError (e : CuspEmbeddin
       (cuspMetricError g e.cusp e.toFun) = fun y => bilinToTensor0SModel Ec (B y) := by
     funext y
     ext m
-    rw [tensor0SModelInChart_apply]
+    rw [FixedChart.tensor0SModelInChart_apply]
     rfl
   have hB : ContDiffWithinAt ℝ 1 B (range halfCollarModel) (extChartAt halfCollarModel p p) := by
     refine contDiffWithinAt_clm_apply.mpr fun u => contDiffWithinAt_clm_apply.mpr fun w => ?_
@@ -673,10 +673,10 @@ theorem CuspEmbedding.abs_metricCovariantDerivative_metricError_le (e : CuspEmbe
       δ * Real.sqrt (e.cusp.metric.inner p x x) * Real.sqrt (e.cusp.metric.inner p y y) *
         Real.sqrt (e.cusp.metric.inner p w w) := by
   have h1 := e.metric_error 1 hK p hp
-  change tensor0SFiberNorm e.cusp.metric p 3
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm e.cusp.metric p 3
     (metricCovariantDerivative e.cusp.metric 2 (cuspMetricError g e.cusp e.toFun) p) ≤ δ at h1
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := halfCollarModel) e.cusp.metric p
-  have hb := abs_apply_le_sqrt_normSq0S (I := halfCollarModel) e.cusp.metric p 3 basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := halfCollarModel) e.cusp.metric p
+  have hb := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := halfCollarModel) e.cusp.metric p 3 basis hON
     (metricCovariantDerivative e.cusp.metric 2 (cuspMetricError g e.cusp e.toFun) p)
     (Fin.cons x ![y, w])
   have hp3 : (∏ a : Fin 3, Real.sqrt (e.cusp.metric.inner p ((Fin.cons x ![y, w] :
@@ -690,7 +690,7 @@ theorem CuspEmbedding.abs_metricCovariantDerivative_metricError_le (e : CuspEmbe
   refine hb.trans ?_
   have hnn : 0 ≤ Real.sqrt (e.cusp.metric.inner p x x) * Real.sqrt (e.cusp.metric.inner p y y) *
       Real.sqrt (e.cusp.metric.inner p w w) := by positivity
-  calc Real.sqrt (normSq0S e.cusp.metric p 3
+  calc Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S e.cusp.metric p 3
         (metricCovariantDerivative e.cusp.metric 2 (cuspMetricError g e.cusp e.toFun) p)) *
         (Real.sqrt (e.cusp.metric.inner p x x) * Real.sqrt (e.cusp.metric.inner p y y) *
           Real.sqrt (e.cusp.metric.inner p w w))

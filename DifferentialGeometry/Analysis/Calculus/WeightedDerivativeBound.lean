@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.WeightedDerivativeBound
+namespace DifferentialGeometry.Analysis.Calculus
 
 open Set MeasureTheory intervalIntegral
 
@@ -244,6 +244,6 @@ theorem sq_sub_sq_le_of_abs_deriv_le_rpow {u v : ℝ → ℝ} {Lm LM : ℝ}
     _ ≤ (boundMajor ^ 2 + boundMinor ^ 2) * (LM + Lm + 2) := hcs
     _ ≤ 9216 * (LM + 1 + Lm) := hlast
 
-end DifferentialGeometry.Analysis.WeightedDerivativeBound
+end DifferentialGeometry.Analysis.Calculus
 
 end

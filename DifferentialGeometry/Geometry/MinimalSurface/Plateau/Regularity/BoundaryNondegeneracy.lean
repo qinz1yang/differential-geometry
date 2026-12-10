@@ -190,11 +190,11 @@ theorem SmoothDiskExtension.regular_signed_trace_lift
     ContDiff ℝ ∞ ψ ∧
       ((Monotone ψ ∧ (∀ t, ψ (t + 1) = ψ t + 1) ∧ ∀ t, 0 < deriv ψ t) ∨
        (Antitone ψ ∧ (∀ t, ψ (t + 1) = ψ t - 1) ∧ ∀ t, deriv ψ t < 0)) := by
-  have hσ : IsWeaklyMonotoneOnce σ := ⟨ψ, hψc, hlift, hsign⟩
+  have hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ := ⟨ψ, hψc, hlift, hsign⟩
   obtain ⟨η, hη, hηlift, hηsign⟩ :=
     hU.exists_regular_signed_trace_lift hγ hσ htrace hrank
   have hderiv (t : ℝ) : deriv ψ t = deriv η t :=
-    deriv_eq_of_addCircle_coe_eventuallyEq hψc.continuousAt hη.continuous.continuousAt
+    Analysis.Calculus.Periodic.deriv_eq_of_addCircle_coe_eventuallyEq hψc.continuousAt hη.continuous.continuousAt
       (Filter.Eventually.of_forall fun s => (hlift s).trans (hηlift s).symm)
   have hne (t : ℝ) : deriv ψ t ≠ 0 := by
     rw [hderiv t]

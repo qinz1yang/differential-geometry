@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Filter Real Metric Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem tendsto_modelSideNegCurvature_deficit_of_cradle_recurrence
     {κ ℓ : ℝ} (hκ : 0 ≤ κ) (hℓ : 0 < ℓ) {a b c α : ℕ → ℝ}
@@ -57,12 +57,12 @@ theorem le_modelSideNegCurvature_of_cradle_recurrence
     linarith [hmono hn, hD n]
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
 section
 open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem le_modelSideNegCurvature_of_cradle_steps
     {Q : Type*} {κ ℓ D : ℝ} (hκ : 0 ≤ κ) (hℓ : 0 < ℓ) (a b α : Q → ℝ)
@@ -111,5 +111,5 @@ theorem le_modelSideNegCurvature_of_cradle_steps
     (fun n => hα (u n).val) (fun n => hangle (u n)) hmono (fun n => hD (u n).val)
   exact (not_lt_of_ge (hbound 0)) hbad
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end

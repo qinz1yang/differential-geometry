@@ -11,8 +11,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Topology ContDiff Manifold Interval
 
 namespace DifferentialGeometry.Geometry
@@ -32,12 +32,12 @@ theorem chartLeadingPlaneProjection_root_pair_height_difference
     (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
     (L : ℂ →L[ℝ] E)
-    (hL : ∀ v, L v = (chartModelBasis E).equivFunL.symm
+    (hL : ∀ v, L v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (v * b i).re))
     {m : ℕ} (hm : 1 ≤ m)
     (eRoot e₁ e₂ : OpenPartialHomeomorph ℂ ℂ)

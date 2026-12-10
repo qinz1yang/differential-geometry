@@ -74,7 +74,7 @@ theorem stronglyCanonicalWhereFull_of_canonicalBefore (k : Fin (H.eventCount + 1
   intro y t ht hR hτ
   obtain ⟨W, hW⟩ := hG y t ht hR hτ
   refine ⟨W.toSpatial, W.capTubeHasNeckChart_toSpatial hW, fun ⟨n, hn⟩ => ?_⟩
-  change W.alternative.toSpatial = Geometry.Neck.SpatialCanonicalAlternative.neck n at hn
+  change W.alternative.toSpatial = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n at hn
   cases halt : W.alternative with
   | neck data =>
     exact H.toHistory.historyStrongNeckFull_of_strongNeck k G (data.strong.mono hε hε₁)
@@ -96,7 +96,7 @@ theorem StronglyCanonicalWhereFull.mono_constants {S : (H.stage k).Carrier → �
   obtain ⟨W, hW, hn⟩ := h y t ht hR hS
   refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
   change W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) hC2
-    W.Q_pos.le = Geometry.Neck.SpatialCanonicalAlternative.neck n at hn'
+    W.Q_pos.le = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n at hn'
   cases halt : W.alternative with
   | neck data => exact ⟨data, rfl⟩
   | cap data deep =>
@@ -109,7 +109,7 @@ theorem StronglyCanonicalWhereFull.mono_constants {S : (H.stage k).Carrier → �
     rw [halt] at hn'
     cases hn'
 
-theorem exists_capWindow_stronglyCanonicalWhereFull (P₀ : OrientedThreeStage.{u})
+theorem exists_capWindow_stronglyCanonicalWhereFull (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (g₀ : P₀.Metric) {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∀ (Ctime Cgrad : ℝ≥0) (Dw θcap : ℝ), 0 < Dw → θcap < 1 →
     ∃ (Cs Rcap : ℝ) (mcap : ℕ), 1 ≤ Cs ∧ Dw + 1 < Rcap ∧

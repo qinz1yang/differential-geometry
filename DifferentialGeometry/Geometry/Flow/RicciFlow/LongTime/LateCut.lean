@@ -32,7 +32,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} {T : HyperbolicTruncation H}
-  {i : Fin T.count} (E : CuspEndChart T i)
+  {i : Fin T.count} (E : Truncation.CuspEndChart T i)
 
 def compressPair (q : Torus × ℝ) : Torus × ℝ :=
   (q.1, compressHeight E.radius_pos q.2)
@@ -104,11 +104,11 @@ theorem endCompression_local :
     have hf := hc.comp (𝓡 3) H.Carrier
       (E.chart.isLocalDiffeomorphAt signedCollarModel (𝓡 3) ∞
         (compressPair_source E (E.chart.map_target hx)))
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ hf
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ hf
     filter_upwards [E.chart.open_target.mem_nhds hx] with y hy
     exact endCompression_eq_chart_compressPair_of_mem_chart_target E hy
   · have hxK : x ∉ E.support := fun h => hx (E.support_subset h)
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _
       ((Diffeomorph.refl (𝓡 3) H.Carrier ∞).isLocalDiffeomorph x)
     filter_upwards [E.support_closed.isOpen_compl.mem_nhds hxK] with y hy
     exact endCompression_fixed E hy
@@ -158,7 +158,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} {T : HyperbolicTruncation H}
-  (E : ∀ i : Fin T.count, CuspEndChart T i)
+  (E : ∀ i : Fin T.count, Truncation.CuspEndChart T i)
 
 def globalCompression (x : H.Carrier) : H.Carrier :=
   open Classical in
@@ -190,7 +190,7 @@ theorem globalCompression_local :
   intro x
   by_cases hx : ∃ i, x ∈ (E i).chart.target
   · obtain ⟨i, hi⟩ := hx
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ (endCompression_local (E i) x)
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ (endCompression_local (E i) x)
     filter_upwards [(E i).chart.open_target.mem_nhds hi] with y hy
     exact globalCompression_eq_endCompression_of_mem_chart_target E hy
   · have hK : IsClosed (⋃ i, (E i).support) := isClosed_iUnion_of_finite (fun i => (E i).support_closed)
@@ -198,7 +198,7 @@ theorem globalCompression_local :
       intro h
       obtain ⟨i, hi⟩ := mem_iUnion.mp h
       exact hx ⟨i, (E i).support_subset hi⟩
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _
       ((Diffeomorph.refl (𝓡 3) H.Carrier ∞).isLocalDiffeomorph x)
     filter_upwards [hK.isOpen_compl.mem_nhds hxK] with y hy
     exact globalCompression_fixed E hy
@@ -240,7 +240,7 @@ theorem globalCompression_core (x : H.Carrier) :
   · obtain ⟨i, hi⟩ := hx
     rw [globalCompression_eq_endCompression_of_mem_chart_target E hi]
     exact endCompression_core (E i) hi
-  · rw [globalCompression_off E (fun i hi => hx ⟨i, hi⟩), mem_openCoreImage_iff]
+  · rw [globalCompression_off E (fun i hi => hx ⟨i, hi⟩), Truncation.mem_openCoreImage_iff]
     intro i hi
     exact hx ⟨i, cusp_range_subset_chart (E i) hi⟩
 
@@ -287,18 +287,18 @@ def coreInclusionDiffeo (T : HyperbolicTruncation H) :
 
 def openCoreDiffeo (T : HyperbolicTruncation H) :
     Diffeomorph T.core.model (𝓡 3) T.core.interior H.Carrier ∞ :=
-  (coreInclusionDiffeo T).trans (compressionDiffeo (cuspEndChart T)).symm
+  (coreInclusionDiffeo T).trans (compressionDiffeo (Truncation.cuspEndChart T)).symm
 
 theorem openCoreDiffeo_eq_inclusion (T : HyperbolicTruncation H)
     (x : T.core.interior)
-    (hx : ∀ i, T.inclusion x.val ∉ (cuspEndChart T i).chart.target) :
+    (hx : ∀ i, T.inclusion x.val ∉ (Truncation.cuspEndChart T i).chart.target) :
     openCoreDiffeo T x = T.inclusion x.val := by
-  let C := compressionDiffeo (cuspEndChart T)
+  let C := compressionDiffeo (Truncation.cuspEndChart T)
   apply C.injective
   change C (C.symm (coreInclusionDiffeo T x)) = C (T.inclusion x.val)
   rw [C.apply_symm_apply]
   apply Subtype.ext
-  exact (globalCompression_off (cuspEndChart T) hx).symm
+  exact (globalCompression_off (Truncation.cuspEndChart T) hx).symm
 
 theorem openCoreDiffeo_eq_inclusion_of_count_zero (T : HyperbolicTruncation H)
     (hT : T.count = 0) (x : T.core.interior) :
@@ -352,16 +352,16 @@ def truncationInteriorMetric (T : HyperbolicTruncation H) :
     SmoothRiemannianMetric (𝓡 3) (T.core.pieceInterior ⊤) := by
   let := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
   let := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
-  exact Diffeomorph.pullbackMetricCross H.metric (truncationInteriorDiffeo T)
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross H.metric (truncationInteriorDiffeo T)
 
 theorem truncationInteriorMetric_properties (T : HyperbolicTruncation H) :
     letI := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
     let g := truncationInteriorMetric T
     hasConstantSectionalCurvature g (-(1 / 4 : ℝ)) ∧ RiemannianMetricComplete g ∧
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) (T.core.pieceInterior ⊤) g univ =
-        Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
-      Integral.Measure.riemannianVolumeMeasure (𝓡 3) (T.core.pieceInterior ⊤) g univ < ⊤ := by
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (T.core.pieceInterior ⊤) g univ =
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) (T.core.pieceInterior ⊤) g univ < ⊤ := by
   let := Manifold.interiorChartedSpace T.core.model ∞ (M := T.core.pieceInterior ⊤)
   let := Manifold.interiorIsManifold T.core.model ∞ (M := T.core.pieceInterior ⊤)
   exact hyperbolicMetric_pullback H (truncationInteriorDiffeo T)
@@ -410,16 +410,16 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Pieces
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
 theorem sliceDecomp {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
-    (D : TruncatedCutData cores t) (ht : cores.start ≤ t) (Q : OrientedThreeStage.{u})
+    (D : TruncatedCutData cores t) (ht : cores.start ≤ t) (Q : EventData.OrientedThreeStage.{u})
     (h : postStage F.observation t = Q) :
     ∃ (G : ∀ C : ConnectedComponents Q.Carrier,
         TorusDecomposition (Q.toClosedOrientedManifold.component C))
       (port : (Σ C, Fin (G C).boundary.count) ≃ Σ i : Fin cores.count, Fin (D.truncation i).count),
       ∀ C (b : Fin (G C).boundary.count) (x : Torus),
-        cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) h)
+        cast (congrArg (fun Q : EventData.OrientedThreeStage.{u} => Q.Carrier) h)
           (cores.map (port ⟨C, b⟩).1 t ht
             ((D.truncation (port ⟨C, b⟩).1).cuspMap (port ⟨C, b⟩).2 (x, halfZero))) =
           ((G C).reconstructionAtlas.torusInPrime (G C).reconstruction b x).val := by
@@ -435,7 +435,7 @@ def trunc {K : ℕ} (B : BufferedPersistentCores F K)
 
 end Pieces
 
-theorem exists_decomposition {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_decomposition {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)
@@ -483,7 +483,7 @@ theorem exists_decomposition {P : OrientedThreeStage.{u}} {g : P.Metric}
   choose dec hdec using key
   exact ⟨dec, fun j hj => (hdec j hj).choose, fun j hj => (hdec j hj).choose_spec⟩
 
-theorem exists_late_cut_family {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_late_cut_family {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -513,8 +513,8 @@ theorem exists_late_cut_family {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∀ j C i, isInducedCutMetric ((slices j).componentMetric C) (dec j C) i (met j C i)) →
       ∃ thin : ∀ j (C : ConnectedComponents (slices j).stage.Carrier),
           Fin (dec j C).components.count → Prop,
-        (∀ j, ⌈B.start⌉₊ ≤ j → ∀ C i, thin j C i → ∀ p, curvatureRadius (met j C i) p ≠ ⊤) ∧
-        ∀ w : ℝ, 0 < w → w < Geometry.Riemannian.euclideanThreeUnitBallVolume →
+        (∀ j, ⌈B.start⌉₊ ≤ j → ∀ C i, thin j C i → ∀ p, CurvatureRadius.curvatureRadius (met j C i) p ≠ ⊤) ∧
+        ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
           ∃ N : ℕ, ∀ j, N ≤ j → ∀ C (i : Fin (dec j C).components.count),
             (thin j C i ∧ hasThinVolumeGeometry ((dec j C).component i) (met j C i) K w) ∨
             (¬ thin j C i ∧
@@ -523,7 +523,7 @@ theorem exists_late_cut_family {P : OrientedThreeStage.{u}} {g : P.Metric}
                   ((dec j C).carrier.pieceInterior ((dec j C).components.piece i))
                   (trunc B base level two_le j c).core.interior ∞)) ∨
                 (((dec j C).component i).model.boundary ((dec j C).component i).Carrier = ∅ ∧
-                  DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
+                  DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow
                     (met j C i) 0)))) :
     Nonempty (LateCutFamily F K slices) := by
   classical

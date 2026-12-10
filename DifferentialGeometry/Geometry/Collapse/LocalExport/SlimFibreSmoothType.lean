@@ -16,9 +16,9 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric Function
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -28,8 +28,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -44,7 +44,7 @@ namespace SlimChart
 
 abbrev slabMap (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
     realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord c.lipschitz.continuous.continuousOn r →
-      normedBallOpens (F := ℝ) r :=
+      DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) r :=
   realSlabMap (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord c.lipschitz.continuous.continuousOn r
 
 theorem contMDiff_slabMap (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
@@ -62,18 +62,18 @@ theorem surjective_mfderiv_slabMap (c : SlimChart g hEnorm Δ σ α) {r : ℝ}
     (fun y hy hyr => c.regular y hy (hyr.trans_le hr)) x
 
 abbrev fibreChartedSpace (c : SlimChart g hEnorm Δ σ α) {r : ℝ}
-    (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : normedBallOpens (F := ℝ) r) :
+    (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) r) :
     ChartedSpace (Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ)
       {x // c.slabMap r x = a} :=
   regularFiberChartedSpace (c.slabMap r) a (c.contMDiff_slabMap r)
     (fun x _ => c.surjective_mfderiv_slabMap hr x)
 
-abbrev zeroPoint (hΔ : 0 < Δ) : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
-  ⟨0, zero_mem_normedBallOpens (by positivity)⟩
+abbrev zeroPoint (hΔ : 0 < Δ) : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ) :=
+  ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (by positivity)⟩
 
-abbrev liftPoint {r r' : ℝ} (h : r ≤ r') (a : normedBallOpens (F := ℝ) r) :
-    normedBallOpens (F := ℝ) r' :=
-  ⟨a.1, mem_normedBallOpens_iff.mpr ((mem_normedBallOpens_iff.mp a.2).trans_le h)⟩
+abbrev liftPoint {r r' : ℝ} (h : r ≤ r') (a : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) r) :
+    DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) r' :=
+  ⟨a.1, DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mpr ((DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mp a.2).trans_le h)⟩
 
 theorem sigmaCompactSpace_slab (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
     SigmaCompactSpace (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
@@ -85,7 +85,7 @@ theorem sigmaCompactSpace_slab (c : SlimChart g hEnorm Δ σ α) (r : ℝ) :
   infer_instance
 
 theorem nonempty_diffeomorph_fibre_slab (c : SlimChart g hEnorm Δ σ α) {r r' : ℝ}
-    (hrr : r ≤ r') (hr' : r' ≤ 905 * 10 ^ 3 * Δ) (a : normedBallOpens (F := ℝ) r) :
+    (hrr : r ≤ r') (hr' : r' ≤ 905 * 10 ^ 3 * Δ) (a : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) r) :
     letI := c.fibreChartedSpace (hrr.trans hr') a
     letI := c.fibreChartedSpace hr' (liftPoint hrr a)
     Nonempty ({x // c.slabMap r x = a} ≃ₘ⟮𝓘F, 𝓘F⟯
@@ -103,7 +103,7 @@ theorem nonempty_diffeomorph_fibre_slab (c : SlimChart g hEnorm Δ σ α) {r r' 
       y.1.1 ∈ realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
         c.lipschitz.continuous.continuousOn r := fun y =>
     mem_realSlabOpens_iff.mpr ⟨(mem_realSlabOpens_iff.mp y.1.2).1, by
-      rw [hval y, ← Real.norm_eq_abs]; exact mem_normedBallOpens_iff.mp a.2⟩
+      rw [hval y, ← Real.norm_eq_abs]; exact DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mp a.2⟩
   let φ : {x // c.slabMap r x = a} → {x // c.slabMap r' x = liftPoint hrr a} :=
     fun x => ⟨TopologicalSpace.Opens.inclusion hsub x.1,
       Subtype.ext (show c.coord x.1.1 = a.1 from congrArg Subtype.val x.2)⟩
@@ -132,7 +132,7 @@ theorem nonempty_diffeomorph_fibre_slab (c : SlimChart g hEnorm Δ σ α) {r r' 
            contMDiff_invFun := hψ }⟩
 
 theorem nonempty_diffeomorph_zeroFibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
-    (a : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ)) :
+    (a : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ)) :
     letI := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
     letI := c.fibreChartedSpace le_rfl a
     Nonempty ({x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} ≃ₘ⟮𝓘F, 𝓘F⟯
@@ -142,7 +142,7 @@ theorem nonempty_diffeomorph_zeroFibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 
   let _ : SigmaCompactSpace (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)) :=
     c.sigmaCompactSpace_slab _
-  let _ : PreconnectedSpace (normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ)) :=
+  let _ : PreconnectedSpace (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ)) :=
     isPreconnected_iff_preconnectedSpace.mp (by
       change IsPreconnected (ball (0 : ℝ) (905 * 10 ^ 3 * Δ))
       exact isPreconnected_ball)
@@ -154,7 +154,7 @@ theorem nonempty_diffeomorph_zeroFibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 
       exact Set.mem_univ a)).1
 
 theorem nonempty_diffeomorph_fibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
-    (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : normedBallOpens (F := ℝ) r) :
+    (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) r) :
     letI := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
     letI := c.fibreChartedSpace hr a
     Nonempty ({x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} ≃ₘ⟮𝓘F, 𝓘F⟯
@@ -177,7 +177,7 @@ def zeroFibreHomeomorph (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) :
   continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
 
-theorem range_fibre (c : SlimChart g hEnorm Δ σ α) {r : ℝ} (a : normedBallOpens (F := ℝ) r) :
+theorem range_fibre (c : SlimChart g hEnorm Δ σ α) {r : ℝ} (a : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) r) :
     range (fun x : {x // c.slabMap r x = a} => (x.1 : M)) =
       {x | x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = a} := by
   ext x
@@ -188,20 +188,20 @@ theorem range_fibre (c : SlimChart g hEnorm Δ σ α) {r : ℝ} (a : normedBallO
     have hxS : x ∈ realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
         c.lipschitz.continuous.continuousOn r :=
       mem_realSlabOpens_iff.mpr ⟨hx, by
-        rw [hxa, ← Real.norm_eq_abs]; exact mem_normedBallOpens_iff.mp a.2⟩
+        rw [hxa, ← Real.norm_eq_abs]; exact DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mp a.2⟩
     exact ⟨⟨⟨x, hxS⟩, Subtype.ext hxa⟩, rfl⟩
 
 abbrev slabInner (c : SlimChart g hEnorm Δ σ α) (R : ℝ) :
     TopologicalSpace.Opens (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
       c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)) :=
-  ⟨c.slabMap (905 * 10 ^ 3 * Δ) ⁻¹' normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R,
-    (normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R).isOpen.preimage
+  ⟨c.slabMap (905 * 10 ^ 3 * Δ) ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R,
+    (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R).isOpen.preimage
       (continuous_realSlabMap isOpen_ball _ _)⟩
 
 theorem image_trivialization (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {R : ℝ}
     (hRr : R < 905 * 10 ^ 3 * Δ)
     (Θ : {x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} ×
-      normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R ≃ c.slabInner R)
+      DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R ≃ c.slabInner R)
     (hΘ : ∀ q, c.slabMap (905 * 10 ^ 3 * Δ) (Θ q).1 = q.2.1) {P : ℝ → Prop}
     (hP : ∀ t, P t → |t| < R) :
     (fun q => ((Θ q).1 : M)) '' {q | P (q.2 : ℝ)} =
@@ -220,7 +220,7 @@ theorem image_trivialization (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {R
         c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) :=
       mem_realSlabOpens_iff.mpr ⟨hx, hxR.trans hRr⟩
     have hxU : (⟨x, hxS⟩ : realSlabOpens _ _ _ _ _) ∈ c.slabInner R :=
-      mem_normedBallInner_iff.mpr (by rw [Real.norm_eq_abs]; exact hxR)
+      DifferentialGeometry.Topology.FiberBundle.mem_normedBallInner_iff.mpr (by rw [Real.norm_eq_abs]; exact hxR)
     refine ⟨Θ.symm ⟨⟨x, hxS⟩, hxU⟩, ?_, ?_⟩
     · have h := hc (Θ.symm ⟨⟨x, hxS⟩, hxU⟩)
       rw [Θ.apply_symm_apply] at h
@@ -234,9 +234,9 @@ theorem closedSlab_product (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r :
     (hr0 : 0 ≤ r) (hr : r < 905 * 10 ^ 3 * Δ) :
     letI := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
     ∃ R, r < R ∧ R < 905 * 10 ^ 3 * Δ ∧
-      ∃ (hy : zeroPoint hΔ ∈ normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R)
+      ∃ (hy : zeroPoint hΔ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R)
         (Θ : ({x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} ×
-          normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R) ≃ₘ⟮ModelWithCorners.prod 𝓘F 𝓘(ℝ, ℝ), I⟯
+          DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ) (905 * 10 ^ 3 * Δ) R) ≃ₘ⟮ModelWithCorners.prod 𝓘F 𝓘(ℝ, ℝ), I⟯
             c.slabInner R),
         (∀ q, c.slabMap (905 * 10 ^ 3 * Δ) (Θ q).1 = q.2.1) ∧
         (∀ x, (Θ (x, ⟨zeroPoint hΔ, hy⟩)).1 = x.1) ∧
@@ -255,7 +255,7 @@ theorem closedSlab_product (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r :
       (fun t ht => by linarith)
 
 theorem exists_embedding_fibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
-    (a : normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ)) :
+    (a : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) (905 * 10 ^ 3 * Δ)) :
     letI := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
     ∃ ι : {x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} → M,
       ContMDiff 𝓘F I ∞ ι ∧ Topology.IsEmbedding ι ∧ (∀ y, Injective (mfderiv 𝓘F I ι y)) ∧
@@ -303,7 +303,7 @@ end SlimChart
 namespace SlimZeroLevelChart
 
 theorem smooth_fibre_type (P : SlimZeroLevelChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
-    (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : normedBallOpens (F := ℝ) r) :
+    (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) r) :
     letI := P.fibreChartedSpace le_rfl (SlimChart.zeroPoint hΔ)
     letI := P.fibreChartedSpace hr a
     IsManifold 𝓘F ∞ {x // P.slabMap r x = a} ∧
@@ -331,7 +331,7 @@ theorem smooth_fibre_type (P : SlimZeroLevelChart g hEnorm Δ σ α) (hΔ : 0 < 
   · exact Or.inr ⟨ψ.symm.trans d⟩
 
 theorem slim_fibre_type (P : SlimZeroLevelChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
-    (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : normedBallOpens (F := ℝ) r)
+    (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ) r)
     (h : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball P.coord
       P.lipschitz.continuous.continuousOn r × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, ℝ) ∞ h) (h0 : ∀ y, h (y, 0) = P.coord y.1)

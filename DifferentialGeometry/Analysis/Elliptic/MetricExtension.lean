@@ -21,19 +21,18 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -283,7 +282,7 @@ lemma toEuclidean_symm_mem_target {α : M} {y : EuclN}
 
 def gramOnEuclid (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) (y : EuclN) : ℝ :=
-  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α
+  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α
     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) i j
 
 def invGramOnEuclid (g : SmoothRiemannianMetric I M) (α : M)
@@ -342,11 +341,11 @@ lemma gramOnEuclid_contDiffOn
   have h_chart : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    MetricExtension.contMDiffOn_chart_symm (I := I) α
+    Elliptic.contMDiffOn_chart_symm (I := I) α
   have h_g : ContMDiffOn I 𝓘(ℝ) ∞
-      (fun x : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α x i j)
+      (fun x : M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α x i j)
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
   have h_maps := mapsTo_chart_symm_baseSet (I := I) (M := M) α
   have h_comp : ContMDiffOn 𝓘(ℝ, EuclN) 𝓘(ℝ) ∞
       (gramOnEuclid (I := I) g α i j)
@@ -363,7 +362,7 @@ lemma invGramOnEuclid_contDiffOn
   have h_chart : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    MetricExtension.contMDiffOn_chart_symm (I := I) α
+    Elliptic.contMDiffOn_chart_symm (I := I) α
   have h_g : ContMDiffOn I 𝓘(ℝ) ∞
       (fun x : M => chartInvGramMatrix g α x i j)
       (trivializationAt E (TangentSpace I) α).baseSet :=
@@ -383,7 +382,7 @@ lemma densityOnEuclid_contDiffOn
   have h_chart : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    MetricExtension.contMDiffOn_chart_symm (I := I) α
+    Elliptic.contMDiffOn_chart_symm (I := I) α
   have h_dens : ContMDiffOn I 𝓘(ℝ) ∞
       (chartDensity g α)
       (trivializationAt E (TangentSpace I) α).baseSet :=
@@ -419,8 +418,8 @@ lemma invGramOnEuclid_symm_of_mem
   have h_base : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     change x ∈ (chartAt H α).source
     rwa [extChartAt_source_eq_chartAt_source (I := I)] at h_source
-  have hHerm : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).IsHermitian :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g α x
+  have hHerm : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x).IsHermitian :=
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_isHermitian (I := I) g α x
   have hHermInv : (chartInvGramMatrix (I := I) g α x).IsHermitian := by
     unfold chartInvGramMatrix
     exact hHerm.inv
@@ -477,8 +476,8 @@ lemma invGramOnEuclid_posDef
   have h_base : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     change x ∈ (chartAt H α).source
     rwa [extChartAt_source_eq_chartAt_source (I := I)] at h_source
-  have hG : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).PosDef :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α h_base
+  have hG : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x).PosDef :=
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) g α h_base
   have hGinv : (chartInvGramMatrix (I := I) g α x).PosDef := by
     unfold chartInvGramMatrix
     exact hG.inv
@@ -915,14 +914,13 @@ theorem exists_smooth_metric_extension
   rw [hB_agree y hy]
   rfl
 
-end MetricExtension
-end Laplacian
-end Analysis
-end DifferentialGeometry
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+end DifferentialGeometry.Analysis.Elliptic
+
+namespace DifferentialGeometry.Analysis.Elliptic
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -940,9 +938,9 @@ lemma chartCoeffOnE_comp_toEuclidean_symm_contDiffOn
   intro z hz
   exact toEuclidean_symm_mem_target (hΩs hz)
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Elliptic
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
@@ -981,7 +979,7 @@ lemma exists_uniform_inv_gram_lower_bound_on_compact
     ring
   rwa [hnorm, hquad] at hb
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Elliptic
 
 end
 
@@ -990,10 +988,10 @@ noncomputable section
 open Manifold Set
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1042,6 +1040,6 @@ theorem exists_smooth_metric_extension_of_subset_interior
   rw [hB_agree y hy]
   rfl
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Elliptic
 
 end

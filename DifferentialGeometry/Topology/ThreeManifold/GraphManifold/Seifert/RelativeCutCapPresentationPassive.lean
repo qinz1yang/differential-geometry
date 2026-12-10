@@ -19,7 +19,7 @@ open Set Function DifferentialGeometry.Topology
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem relativeCapComponentHyperbolicProfile {W : CompactCarrier.{u}}
     (T : TorusPresentation W) (i : Fin T.components.count)
@@ -42,7 +42,7 @@ theorem relativeCapComponentHyperbolicProfile {W : CompactCarrier.{u}}
 
 theorem controlledCapPresentation_surviving_count
     {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
-    {T : TorusPresentation (NoCuts.carrier M)}
+    {T : TorusPresentation (Geometrization.carrier M)}
     {X : SphericalCutCapTransition M.toClosedOrientedManifold Q}
     {j : Fin T.pairing.count} {prot : Finset (Fin T.pairing.count)}
     {support frozen : Finset (Fin T.components.count)}
@@ -56,7 +56,7 @@ theorem controlledCapPresentation_surviving_count
 
 theorem controlledCapPresentation_protected_ne_removed
     {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
-    {T : TorusPresentation (NoCuts.carrier M)}
+    {T : TorusPresentation (Geometrization.carrier M)}
     {X : SphericalCutCapTransition M.toClosedOrientedManifold Q}
     {j : Fin T.pairing.count} {prot : Finset (Fin T.pairing.count)}
     {support frozen : Finset (Fin T.components.count)}
@@ -69,7 +69,7 @@ theorem controlledCapPresentation_protected_ne_removed
 section SingleTube
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
-  {T : TorusPresentation (NoCuts.carrier M)}
+  {T : TorusPresentation (Geometrization.carrier M)}
   {X : SphericalCutCapTransition M.toClosedOrientedManifold Q}
   {j : Fin T.pairing.count} {prot : Finset (Fin T.pairing.count)}
   {support frozen : Finset (Fin T.components.count)}
@@ -125,4 +125,4 @@ theorem controlledCapPresentation_nonseparating_count
 
 end SingleTube
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

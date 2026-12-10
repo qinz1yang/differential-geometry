@@ -12,7 +12,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Topology TopologicalSpace Manifold Bundle MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -41,18 +41,18 @@ theorem volume_image_le_of_quadratic_bound
   have hU : (U : Set M) ⊆ F.source := subset_rfl
   let V : Opens N := ⟨(F : M → N) '' (U : Set M), image_opens_isOpen F hU⟩
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I V.isOpen)
   let _ : MeasurableSpace U := borel U
   let _ : BorelSpace U := ⟨rfl⟩
   let _ : MeasurableSpace V := borel V
   let _ : BorelSpace V := ⟨rfl⟩
-  let e : U ≃ₘ⟮I, I⟯ V := PartialDiffeomorph.toOpensDiffeo F hU
+  let e : U ≃ₘ⟮I, I⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo F hU
   let B : Set U := (Subtype.val : U → M) ⁻¹' A
   let gU := g.restrictOpen U
   let hV := h.restrictOpen V
-  let gP := Diffeomorph.pullbackMetricCross hV e
+  let gP := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross hV e
   have hB : MeasurableSet B := hA.preimage continuous_subtype_val.measurable
   have hvalB : (Subtype.val : U → M) '' B = A := by
     ext x
@@ -75,10 +75,10 @@ theorem volume_image_le_of_quadratic_bound
       gP.inner x v v ≤ Q * gU.inner x v v := by
     intro x hx v
     dsimp only [gP, gU, hV]
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
     dsimp only [e]
-    rw [PartialDiffeomorph.mfderiv_toOpensDiffeo]
+    rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo]
     exact hmetric (x : M) hx v
   calc
     riemannianVolumeMeasure (I := I) (M := N) h ((F : M → N) '' A) =
@@ -87,7 +87,7 @@ theorem volume_image_le_of_quadratic_bound
     _ = riemannianVolumeMeasure (I := I) (M := U) gP B := hpres.symm
     _ ≤ ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         riemannianVolumeMeasure (I := I) (M := U) gU B :=
-      DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on gU gP hB hQ hcomp
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_le_on gU gP hB hQ hcomp
     _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         riemannianVolumeMeasure (I := I) (M := M) g A := by
       rw [Metric.riemannianVolumeMeasure_restrictOpen_apply, hvalB]

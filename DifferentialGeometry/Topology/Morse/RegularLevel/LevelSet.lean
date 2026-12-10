@@ -453,7 +453,7 @@ theorem levelSetChart_invFun_mem {m : ℕ} (g : MorseModel (m + 1) → ℝ)
     rfl
   exact h1.symm.trans hval
 
-noncomputable def levelSetChartData.mk {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
+noncomputable def RegularLevel.mk {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : LevelSetSpace g a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
     LevelSetChartData g a x := by
   classical
@@ -482,7 +482,7 @@ noncomputable def levelSetChart {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : 
     (x : LevelSetSpace g a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
     OpenPartialHomeomorph (LevelSetSpace g a) (MorseModel m) := by
   classical
-  let d := levelSetChartData.mk g a x hg hreg
+  let d := RegularLevel.mk g a x hg hreg
   let ψ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d.ψ
   have hψ : (ψ : MorseModel (m + 1) → ℝ × MorseModel m) = levelSetChartMap g d.e := d.hψ
   let inv : MorseModel m → LevelSetSpace g a := fun z =>
@@ -585,7 +585,7 @@ theorem mem_levelSetChart_source {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a :
     (x : LevelSetSpace g a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
     x ∈ (levelSetChart g a x hg hreg).source := by
   classical
-  let d := levelSetChartData.mk g a x hg hreg
+  let d := RegularLevel.mk g a x hg hreg
   change levelSetReindex d.e x.1 ∈ d.ψ.source
   rw [d.hψsource]
   constructor
@@ -604,13 +604,13 @@ theorem mem_levelSetChart_source {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a :
 noncomputable def levelSetChartValue {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : LevelSetSpace g a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
     MorseModel (m + 1) → MorseModel m :=
-  let d := levelSetChartData.mk g a x hg hreg
+  let d := RegularLevel.mk g a x hg hreg
   fun y => levelSetSplitFst m (levelSetReindex d.e y)
 
 noncomputable def levelSetChartInvValueRaw {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : LevelSetSpace g a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
     MorseModel m → MorseModel (m + 1) :=
-  let d := levelSetChartData.mk g a x hg hreg
+  let d := RegularLevel.mk g a x hg hreg
   fun z => levelSetReindex d.e (d.ψ.symm (a, z))
 
 noncomputable def levelSetChartInvValue {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
@@ -621,7 +621,7 @@ noncomputable def levelSetChartInvValue {m : ℕ} (g : MorseModel (m + 1) → �
 noncomputable def levelSetChartDomain {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : LevelSetSpace g a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
     Set (MorseModel m) :=
-  let d := levelSetChartData.mk g a x hg hreg
+  let d := RegularLevel.mk g a x hg hreg
   {z : MorseModel m | (a, z) ∈ d.ψ.target}
 
 theorem levelSetChart_apply_value {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
@@ -629,7 +629,7 @@ theorem levelSetChart_apply_value {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a 
     (y : LevelSetSpace g a) :
     ((levelSetChart g a x hg hreg) y : MorseModel m) = levelSetChartValue g a x hg hreg y.1 := by
   classical
-  let d := levelSetChartData.mk g a x hg hreg
+  let d := RegularLevel.mk g a x hg hreg
   change ((d.ψ : MorseModel (m + 1) → ℝ × MorseModel m) (levelSetReindex d.e y.1)).2 =
     levelSetSplitFst m (levelSetReindex d.e y.1)
   rw [d.hψ]
@@ -640,11 +640,11 @@ theorem levelSetChart_symm_value {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a :
     {z : MorseModel m} (hz : z ∈ (levelSetChart g a x hg hreg).target) :
     (levelSetChart g a x hg hreg).symm z =
       (⟨levelSetChartInvValueRaw g a x hg hreg z, by
-        let d := levelSetChartData.mk g a x hg hreg
+        let d := RegularLevel.mk g a x hg hreg
         change g (levelSetReindex d.e (d.ψ.symm (a, z))) = a
         exact levelSetChart_invFun_mem g d.e d.ψ d.hψ hz⟩ : LevelSetSpace g a) := by
   classical
-  let d := levelSetChartData.mk g a x hg hreg
+  let d := RegularLevel.mk g a x hg hreg
   change (if h : (a, z) ∈ d.ψ.target then
         (⟨levelSetReindex d.e (d.ψ.symm (a, z)),
           levelSetChart_invFun_mem g d.e d.ψ d.hψ h⟩ : LevelSetSpace g a)
@@ -656,7 +656,7 @@ theorem isOpen_levelSetChartDomain {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a
     (x : LevelSetSpace g a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
     IsOpen (levelSetChartDomain g a x hg hreg) := by
   classical
-  let d := levelSetChartData.mk g a x hg hreg
+  let d := RegularLevel.mk g a x hg hreg
   have hcont : Continuous (fun z : MorseModel m => (a, z)) := by fun_prop
   change IsOpen {z : MorseModel m | (a, z) ∈ d.ψ.target}
   exact d.ψ.open_target.preimage hcont
@@ -665,7 +665,7 @@ theorem contDiff_levelSetChartValue {m : ℕ} (g : MorseModel (m + 1) → ℝ) (
     (x : LevelSetSpace g a) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
     ContDiff ℝ (⊤ : ℕ∞) (levelSetChartValue g a x hg hreg) := by
   classical
-  let d := levelSetChartData.mk g a x hg hreg
+  let d := RegularLevel.mk g a x hg hreg
   have hsplitFst : ContDiff ℝ (⊤ : ℕ∞) (levelSetSplitFst m) :=
     (levelSetSplitFst m).contDiff
   have hreindex : ContDiff ℝ (⊤ : ℕ∞) (levelSetReindex d.e) :=
@@ -681,7 +681,7 @@ theorem contDiffOn_levelSetChartInvValueRaw {m : ℕ} (g : MorseModel (m + 1) �
   classical
   rw [IsOpen.contDiffOn_iff (isOpen_levelSetChartDomain g a x hg hreg)]
   intro z hz
-  let d := levelSetChartData.mk g a x hg hreg
+  let d := RegularLevel.mk g a x hg hreg
   let e : Fin (m + 1) ≃ Fin (m + 1) := d.e
   let ψ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d.ψ
   have hψ : (ψ : MorseModel (m + 1) → ℝ × MorseModel m) = levelSetChartMap g e := d.hψ
@@ -721,8 +721,8 @@ theorem levelSetChart_transition_contDiffAt {m : ℕ} (g : MorseModel (m + 1) �
   classical
   let c₁ : OpenPartialHomeomorph (LevelSetSpace g a) (MorseModel m) := levelSetChart g a x₁ hg hr₁
   let c₂ : OpenPartialHomeomorph (LevelSetSpace g a) (MorseModel m) := levelSetChart g a x₂ hg hr₂
-  let d₁ := levelSetChartData.mk g a x₁ hg hr₁
-  let d₂ := levelSetChartData.mk g a x₂ hg hr₂
+  let d₁ := RegularLevel.mk g a x₁ hg hr₁
+  let d₂ := RegularLevel.mk g a x₂ hg hr₂
   let e₁ : Fin (m + 1) ≃ Fin (m + 1) := d₁.e
   let e₂ : Fin (m + 1) ≃ Fin (m + 1) := d₂.e
   let ψ₁ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d₁.ψ
@@ -974,7 +974,7 @@ noncomputable def sublevelBoundaryChart {m : ℕ} (g : MorseModel (m + 1) → �
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
     OpenPartialHomeomorph (SublevelSpace g a) (MorseHalfSpace m) := by
   classical
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   let ψ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d.ψ
   have hψ : (ψ : MorseModel (m + 1) → ℝ × MorseModel m) = levelSetChartMap g d.e := d.hψ
   let inv : MorseHalfSpace m → SublevelSpace g a := fun z =>
@@ -1271,7 +1271,7 @@ theorem mem_sublevelBoundaryChart_target_iff {m : ℕ} (g : MorseModel (m + 1) �
     z ∈ (sublevelBoundaryChart g a x hx hg hreg).target ↔
       (a - (z : MorseModel (m + 1)) (Fin.last m),
         levelSetSplitFst m (z : MorseModel (m + 1))) ∈
-        (levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).ψ.target :=
+        (RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg).ψ.target :=
   Iff.rfl
 
 theorem mem_sublevelBoundaryChart_source {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
@@ -1279,7 +1279,7 @@ theorem mem_sublevelBoundaryChart_source {m : ℕ} (g : MorseModel (m + 1) → �
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hreg : fderiv ℝ g x.1 ≠ 0) :
     x ∈ (sublevelBoundaryChart g a x hx hg hreg).source := by
   classical
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   change levelSetReindex d.e x.1 ∈ d.ψ.source
   rw [d.hψsource]
   constructor
@@ -1301,7 +1301,7 @@ theorem sublevelBoundaryChart_extend_last_zero {m : ℕ} (g : MorseModel (m + 1)
     (sublevelBoundaryChart g a x hx hg hreg).extend (morseModelWithCornersHalfSpace m) x
         (Fin.last m) = 0 := by
   classical
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   let ψ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d.ψ
   have hψ : (ψ : MorseModel (m + 1) → ℝ × MorseModel m) = levelSetChartMap g d.e := d.hψ
   rw [OpenPartialHomeomorph.extend_coe]
@@ -1331,8 +1331,8 @@ noncomputable def sublevelBoundaryChartUnderlying {m : ℕ} (g : MorseModel (m +
     (x₁ x₂ : SublevelSpace g a) (hx₁ : g x₁.1 = a) (hx₂ : g x₂.1 = a)
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hr₁ : fderiv ℝ g x₁.1 ≠ 0) (hr₂ : fderiv ℝ g x₂.1 ≠ 0) :
     MorseModel (m + 1) → MorseModel (m + 1) :=
-  let d₁ := levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
-  let d₂ := levelSetChartData.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
+  let d₁ := RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
+  let d₂ := RegularLevel.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
   let e₁ : Fin (m + 1) ≃ Fin (m + 1) := d₁.e
   let e₂ : Fin (m + 1) ≃ Fin (m + 1) := d₂.e
   let ψ₁ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d₁.ψ
@@ -1349,11 +1349,11 @@ theorem contDiffAt_sublevelBoundaryChartUnderlying {m : ℕ} (g : MorseModel (m 
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hr₁ : fderiv ℝ g x₁.1 ≠ 0) (hr₂ : fderiv ℝ g x₂.1 ≠ 0)
     {z : MorseModel (m + 1)}
     (hz : (a - z (Fin.last m), levelSetSplitFst m z) ∈
-      (levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target) :
+      (RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target) :
     ContDiffAt ℝ (⊤ : ℕ∞) (sublevelBoundaryChartUnderlying g a x₁ x₂ hx₁ hx₂ hg hr₁ hr₂) z := by
   classical
-  let d₁ := levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
-  let d₂ := levelSetChartData.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
+  let d₁ := RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
+  let d₂ := RegularLevel.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
   let e₁ : Fin (m + 1) ≃ Fin (m + 1) := d₁.e
   let e₂ : Fin (m + 1) ≃ Fin (m + 1) := d₂.e
   let ψ₁ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d₁.ψ
@@ -1681,9 +1681,9 @@ theorem sublevelBoundaryChart_apply_levelSetSplit {m : ℕ} (g : MorseModel (m +
     (hreg : fderiv ℝ g x.1 ≠ 0) (y : SublevelSpace g a) :
     ((sublevelBoundaryChart g a x hx hg hreg) y : MorseModel (m + 1)) =
       levelSetSplit m (levelSetSplitFst m (levelSetReindex
-        (levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).e y.1),
-        a - ((levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).ψ
-          (levelSetReindex (levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).e y.1)).1) := by
+        (RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg).e y.1),
+        a - ((RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg).ψ
+          (levelSetReindex (RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg).e y.1)).1) := by
   rfl
 
 theorem sublevelBoundaryChart_symm_levelSetReindex {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
@@ -1691,15 +1691,15 @@ theorem sublevelBoundaryChart_symm_levelSetReindex {m : ℕ} (g : MorseModel (m 
     (hreg : fderiv ℝ g x.1 ≠ 0) {z : MorseHalfSpace m}
     (hz : z ∈ (sublevelBoundaryChart g a x hx hg hreg).target) :
     (sublevelBoundaryChart g a x hx hg hreg).symm z =
-      (⟨levelSetReindex (levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).e
-          ((levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).ψ.symm
+      (⟨levelSetReindex (RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg).e
+          ((RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg).ψ.symm
             (a - (z : MorseModel (m + 1)) (Fin.last m), levelSetSplitFst m (z : MorseModel (m + 1)))),
-        sublevelBoundaryChart_invFun_mem g (levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).e a
-          (levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).ψ (levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).hψ
+        sublevelBoundaryChart_invFun_mem g (RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg).e a
+          (RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg).ψ (RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg).hψ
           (show (a - (z : MorseModel (m + 1)) (Fin.last m), levelSetSplitFst m (z : MorseModel (m + 1))) ∈
-            (levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg).ψ.target from hz)⟩ : SublevelSpace g a) := by
+            (RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg).ψ.target from hz)⟩ : SublevelSpace g a) := by
   classical
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   change (if h : (a - (z : MorseModel (m + 1)) (Fin.last m), levelSetSplitFst m (z : MorseModel (m + 1))) ∈
         d.ψ.target then
         (⟨levelSetReindex d.e (d.ψ.symm (a - (z : MorseModel (m + 1)) (Fin.last m),
@@ -1716,14 +1716,14 @@ theorem sublevelBoundaryChart_symm_levelSetReindex {m : ℕ} (g : MorseModel (m 
 noncomputable def sublevelBoundaryChartValue {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : SublevelSpace g a) (hx : g x.1 = a) (hg : ContDiff ℝ (⊤ : ℕ∞) g)
     (hreg : fderiv ℝ g x.1 ≠ 0) : MorseModel (m + 1) → MorseModel (m + 1) :=
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   fun y => levelSetSplit m (levelSetSplitFst m (levelSetReindex d.e y),
     a - (d.ψ (levelSetReindex d.e y)).1)
 
 noncomputable def sublevelBoundaryChartInvValueRaw {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : SublevelSpace g a) (hx : g x.1 = a) (hg : ContDiff ℝ (⊤ : ℕ∞) g)
     (hreg : fderiv ℝ g x.1 ≠ 0) : MorseModel (m + 1) → MorseModel (m + 1) :=
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   fun y => levelSetReindex d.e (d.ψ.symm (a - y (Fin.last m), levelSetSplitFst m y))
 
 noncomputable def sublevelBoundaryChartInvValue {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
@@ -1734,7 +1734,7 @@ noncomputable def sublevelBoundaryChartInvValue {m : ℕ} (g : MorseModel (m + 1
 noncomputable def sublevelBoundaryChartDomain {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
     (x : SublevelSpace g a) (hx : g x.1 = a) (hg : ContDiff ℝ (⊤ : ℕ∞) g)
     (hreg : fderiv ℝ g x.1 ≠ 0) : Set (MorseModel (m + 1)) :=
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   {y : MorseModel (m + 1) | (a - y (Fin.last m), levelSetSplitFst m y) ∈ d.ψ.target}
 
 theorem sublevelBoundaryChart_apply_value {m : ℕ} (g : MorseModel (m + 1) → ℝ) (a : ℝ)
@@ -1754,7 +1754,7 @@ theorem sublevelBoundaryChart_boundary_eq_levelSetSplit {m : ℕ} (g : MorseMode
   rw [sublevelBoundaryChart_apply_value g a x hx hg hreg y]
   rw [levelSetChart_apply_value g a ⟨x.1, hx⟩ hg hreg ⟨y.1, hy⟩]
   dsimp [sublevelBoundaryChartValue, levelSetChartValue]
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   have hψ₁ : (d.ψ (levelSetReindex d.e y.1)).1 = g y.1 := by
     rw [d.hψ]
     rw [levelSetChartMap]
@@ -1770,13 +1770,13 @@ theorem sublevelBoundaryChart_symm_value {m : ℕ} (g : MorseModel (m + 1) → �
       (⟨sublevelBoundaryChartInvValue g a x hx hg hreg z, by
         change g (sublevelBoundaryChartInvValue g a x hx hg hreg z) ≤ a
         change g (sublevelBoundaryChartInvValueRaw g a x hx hg hreg (z : MorseModel (m + 1))) ≤ a
-        let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+        let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
         change g (levelSetReindex d.e (d.ψ.symm (a - (z : MorseModel (m + 1)) (Fin.last m),
           levelSetSplitFst m (z : MorseModel (m + 1))))) ≤ a
         exact sublevelBoundaryChart_invFun_mem g d.e a d.ψ d.hψ (by
           exact hz)⟩ : SublevelSpace g a) := by
   classical
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   change (if h : (a - (z : MorseModel (m + 1)) (Fin.last m), levelSetSplitFst m (z : MorseModel (m + 1))) ∈
         d.ψ.target then
         (⟨levelSetReindex d.e (d.ψ.symm (a - (z : MorseModel (m + 1)) (Fin.last m),
@@ -1799,7 +1799,7 @@ theorem isOpen_sublevelBoundaryChartDomain {m : ℕ} (g : MorseModel (m + 1) →
     (hreg : fderiv ℝ g x.1 ≠ 0) :
     IsOpen (sublevelBoundaryChartDomain g a x hx hg hreg) := by
   classical
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   have hcont : Continuous (fun y : MorseModel (m + 1) =>
       (a - y (Fin.last m), levelSetSplitFst m y)) := by
     fun_prop
@@ -1811,7 +1811,7 @@ theorem contDiff_sublevelBoundaryChartValue {m : ℕ} (g : MorseModel (m + 1) �
     (hreg : fderiv ℝ g x.1 ≠ 0) :
     ContDiff ℝ (⊤ : ℕ∞) (sublevelBoundaryChartValue g a x hx hg hreg) := by
   classical
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   have hψ : ContDiff ℝ (⊤ : ℕ∞)
       (d.ψ : MorseModel (m + 1) → ℝ × MorseModel m) := by
     rw [d.hψ]
@@ -1835,7 +1835,7 @@ theorem contDiffOn_sublevelBoundaryChartInvValueRaw {m : ℕ} (g : MorseModel (m
   classical
   rw [IsOpen.contDiffOn_iff (isOpen_sublevelBoundaryChartDomain g a x hx hg hreg)]
   intro z hz
-  let d := levelSetChartData.mk g a ⟨x.1, hx⟩ hg hreg
+  let d := RegularLevel.mk g a ⟨x.1, hx⟩ hg hreg
   let e : Fin (m + 1) ≃ Fin (m + 1) := d.e
   let ψ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d.ψ
   have hψ : (ψ : MorseModel (m + 1) → ℝ × MorseModel m) = levelSetChartMap g e := d.hψ
@@ -1880,14 +1880,14 @@ theorem contDiffOn_sublevelBoundaryChartUnderlying {m : ℕ} (g : MorseModel (m 
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hr₁ : fderiv ℝ g x₁.1 ≠ 0) (hr₂ : fderiv ℝ g x₂.1 ≠ 0) :
     ContDiffOn ℝ (⊤ : ℕ∞) (sublevelBoundaryChartUnderlying g a x₁ x₂ hx₁ hx₂ hg hr₁ hr₂)
       {x' : MorseModel (m + 1) | (a - x' (Fin.last m), levelSetSplitFst m x') ∈
-        (levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target} := by
+        (RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target} := by
   rw [IsOpen.contDiffOn_iff (by
     have hcont : Continuous (fun x' : MorseModel (m + 1) =>
         (a - x' (Fin.last m), levelSetSplitFst m x')) := by
       have hc1 : Continuous (fun x' : MorseModel (m + 1) => a - x' (Fin.last m)) := by fun_prop
       have hc2 : Continuous (fun x' : MorseModel (m + 1) => levelSetSplitFst m x') := by fun_prop
       exact hc1.prodMk hc2
-    exact (levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.open_target.preimage hcont)]
+    exact (RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.open_target.preimage hcont)]
   intro x' hx'
   exact contDiffAt_sublevelBoundaryChartUnderlying g a x₁ x₂ hx₁ hx₂ hg hr₁ hr₂ hx'
 
@@ -1903,8 +1903,8 @@ theorem sublevelBoundaryChart_transition_reduce {m : ℕ} (g : MorseModel (m + 1
         (sublevelBoundaryChart g a x₂ hx₂ hg hr₂)) ((morseModelWithCornersHalfSpace m).symm y)) =
       sublevelBoundaryChartUnderlying g a x₁ x₂ hx₁ hx₂ hg hr₁ hr₂ y := by
   classical
-  let d₁ := levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
-  let d₂ := levelSetChartData.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
+  let d₁ := RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
+  let d₂ := RegularLevel.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
   let e₁ : Fin (m + 1) ≃ Fin (m + 1) := d₁.e
   let e₂ : Fin (m + 1) ≃ Fin (m + 1) := d₂.e
   let ψ₁ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d₁.ψ
@@ -1960,7 +1960,7 @@ theorem contDiffOn_sublevelBoundaryChart_transition {m : ℕ} (g : MorseModel (m
     (sublevelBoundaryChart g a x₁ hx₁ hg hr₁).symm ≫ₕ (sublevelBoundaryChart g a x₂ hx₂ hg hr₂)
   refine contDiffOn_of_locally_contDiffOn ?_
   intro y hy
-  let d₁ := levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
+  let d₁ := RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
   let u : Set (MorseModel (m + 1)) :=
     {x' : MorseModel (m + 1) | (a - x' (Fin.last m), levelSetSplitFst m x') ∈ d₁.ψ.target}
   refine ⟨u, ?_, ?_, ?_⟩
@@ -2010,8 +2010,8 @@ noncomputable def sublevelBoundaryChartUnderlyingCross {m : ℕ} (g f : MorseMod
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (hr₁ : fderiv ℝ g x₁.1 ≠ 0) (hr₂ : fderiv ℝ f x₂.1 ≠ 0) :
     MorseModel (m + 1) → MorseModel (m + 1) :=
-  let d₁ := levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
-  let d₂ := levelSetChartData.mk f a ⟨x₂.1, hx₂⟩ hf hr₂
+  let d₁ := RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
+  let d₂ := RegularLevel.mk f a ⟨x₂.1, hx₂⟩ hf hr₂
   let e₁ : Fin (m + 1) ≃ Fin (m + 1) := d₁.e
   let e₂ : Fin (m + 1) ≃ Fin (m + 1) := d₂.e
   let ψ₁ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d₁.ψ
@@ -2029,11 +2029,11 @@ theorem contDiffAt_sublevelBoundaryChartUnderlyingCross {m : ℕ} (g f : MorseMo
     (hr₁ : fderiv ℝ g x₁.1 ≠ 0) (hr₂ : fderiv ℝ f x₂.1 ≠ 0)
     {z : MorseModel (m + 1)}
     (hz : (a - z (Fin.last m), levelSetSplitFst m z) ∈
-      (levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target) :
+      (RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target) :
     ContDiffAt ℝ (⊤ : ℕ∞) (sublevelBoundaryChartUnderlyingCross g f a x₁ x₂ hx₁ hx₂ hg hf hr₁ hr₂) z := by
   classical
-  let d₁ := levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
-  let d₂ := levelSetChartData.mk f a ⟨x₂.1, hx₂⟩ hf hr₂
+  let d₁ := RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
+  let d₂ := RegularLevel.mk f a ⟨x₂.1, hx₂⟩ hf hr₂
   let e₁ : Fin (m + 1) ≃ Fin (m + 1) := d₁.e
   let e₂ : Fin (m + 1) ≃ Fin (m + 1) := d₂.e
   let ψ₁ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d₁.ψ
@@ -2125,14 +2125,14 @@ theorem contDiffOn_sublevelBoundaryChartUnderlyingCross {m : ℕ} (g f : MorseMo
     (hr₁ : fderiv ℝ g x₁.1 ≠ 0) (hr₂ : fderiv ℝ f x₂.1 ≠ 0) :
     ContDiffOn ℝ (⊤ : ℕ∞) (sublevelBoundaryChartUnderlyingCross g f a x₁ x₂ hx₁ hx₂ hg hf hr₁ hr₂)
       {x' : MorseModel (m + 1) | (a - x' (Fin.last m), levelSetSplitFst m x') ∈
-        (levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target} := by
+        (RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target} := by
   rw [IsOpen.contDiffOn_iff (by
     have hcont : Continuous (fun x' : MorseModel (m + 1) =>
         (a - x' (Fin.last m), levelSetSplitFst m x')) := by
       have hc1 : Continuous (fun x' : MorseModel (m + 1) => a - x' (Fin.last m)) := by fun_prop
       have hc2 : Continuous (fun x' : MorseModel (m + 1) => levelSetSplitFst m x') := by fun_prop
       exact hc1.prodMk hc2
-    exact (levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.open_target.preimage hcont)]
+    exact (RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.open_target.preimage hcont)]
   intro x' hx'
   exact contDiffAt_sublevelBoundaryChartUnderlyingCross g f a x₁ x₂ hx₁ hx₂ hg hf hr₁ hr₂ hx'
 
@@ -2539,7 +2539,7 @@ noncomputable def sublevelBoundaryInteriorTransitionUnderlying {m : ℕ}
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hr₁ : fderiv ℝ g x₁.1 ≠ 0)
     (x₂ : SublevelSpace g a) (hx₂ : g x₂.1 < a) :
     MorseModel (m + 1) → MorseModel (m + 1) :=
-  let d₁ := levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
+  let d₁ := RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
   fun x => morseHalfSpaceShift (sublevelInteriorShift g a x₂ hx₂ hg)
     (levelSetReindex d₁.e (d₁.ψ.symm (a - x (Fin.last m), levelSetSplitFst m x)))
 
@@ -2550,10 +2550,10 @@ theorem contDiffAt_sublevelBoundaryInteriorTransitionUnderlying {m : ℕ}
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hr₁ : fderiv ℝ g x₁.1 ≠ 0)
     {z : MorseModel (m + 1)}
     (hz : (a - z (Fin.last m), levelSetSplitFst m z) ∈
-      (levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target) :
+      (RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target) :
     ContDiffAt ℝ (⊤ : ℕ∞) (sublevelBoundaryInteriorTransitionUnderlying g a x₁ hx₁ hg hr₁ x₂ hx₂) z := by
   classical
-  let d₁ := levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
+  let d₁ := RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
   let e₁ : Fin (m + 1) ≃ Fin (m + 1) := d₁.e
   let ψ₁ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d₁.ψ
   have hψ₁ : (ψ₁ : MorseModel (m + 1) → ℝ × MorseModel m) = levelSetChartMap g e₁ := d₁.hψ
@@ -2606,14 +2606,14 @@ theorem contDiffOn_sublevelBoundaryInteriorTransitionUnderlying {m : ℕ}
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hr₁ : fderiv ℝ g x₁.1 ≠ 0) :
     ContDiffOn ℝ (⊤ : ℕ∞) (sublevelBoundaryInteriorTransitionUnderlying g a x₁ hx₁ hg hr₁ x₂ hx₂)
       {x' : MorseModel (m + 1) | (a - x' (Fin.last m), levelSetSplitFst m x') ∈
-        (levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target} := by
+        (RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.target} := by
   rw [IsOpen.contDiffOn_iff (by
     have hcont : Continuous (fun x' : MorseModel (m + 1) =>
         (a - x' (Fin.last m), levelSetSplitFst m x')) := by
       have hc1 : Continuous (fun x' : MorseModel (m + 1) => a - x' (Fin.last m)) := by fun_prop
       have hc2 : Continuous (fun x' : MorseModel (m + 1) => levelSetSplitFst m x') := by fun_prop
       exact hc1.prodMk hc2
-    exact (levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.open_target.preimage hcont)]
+    exact (RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁).ψ.open_target.preimage hcont)]
   intro x' hx'
   exact contDiffAt_sublevelBoundaryInteriorTransitionUnderlying g a x₁ hx₁ x₂ hx₂ hg hr₁ hx'
 
@@ -2628,7 +2628,7 @@ theorem sublevelBoundaryInterior_transition_reduce {m : ℕ} (g : MorseModel (m 
         (sublevelInteriorChart g a x₂ hx₂ hg)) ((morseModelWithCornersHalfSpace m).symm y)) =
       sublevelBoundaryInteriorTransitionUnderlying g a x₁ hx₁ hg hr₁ x₂ hx₂ y := by
   classical
-  let d₁ := levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
+  let d₁ := RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
   let e₁ : Fin (m + 1) ≃ Fin (m + 1) := d₁.e
   let ψ₁ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d₁.ψ
   let c₁ : OpenPartialHomeomorph (SublevelSpace g a) (MorseHalfSpace m) :=
@@ -2686,7 +2686,7 @@ theorem contDiffOn_sublevelBoundaryInterior_transition {m : ℕ} (g : MorseModel
     (sublevelBoundaryChart g a x₁ hx₁ hg hr₁).symm ≫ₕ (sublevelInteriorChart g a x₂ hx₂ hg)
   refine contDiffOn_of_locally_contDiffOn ?_
   intro y hy
-  let d₁ := levelSetChartData.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
+  let d₁ := RegularLevel.mk g a ⟨x₁.1, hx₁⟩ hg hr₁
   let u : Set (MorseModel (m + 1)) :=
     {x' : MorseModel (m + 1) | (a - x' (Fin.last m), levelSetSplitFst m x') ∈ d₁.ψ.target}
   refine ⟨u, ?_, ?_, ?_⟩
@@ -2732,7 +2732,7 @@ noncomputable def sublevelInteriorBoundaryTransitionUnderlying {m : ℕ}
     (x₂ : SublevelSpace g a) (hx₂ : g x₂.1 = a)
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hr₂ : fderiv ℝ g x₂.1 ≠ 0) :
     MorseModel (m + 1) → MorseModel (m + 1) :=
-  let d₂ := levelSetChartData.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
+  let d₂ := RegularLevel.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
   fun x => levelSetSplit m (levelSetSplitFst m
     (levelSetReindex d₂.e (morseHalfSpaceShift (-(sublevelInteriorShift g a x₁ hx₁ hg)) x)),
       a - (d₂.ψ (levelSetReindex d₂.e (morseHalfSpaceShift (-(sublevelInteriorShift g a x₁ hx₁ hg)) x))).1)
@@ -2744,7 +2744,7 @@ theorem contDiff_sublevelInteriorBoundaryTransitionUnderlying {m : ℕ}
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hr₂ : fderiv ℝ g x₂.1 ≠ 0) :
     ContDiff ℝ (⊤ : ℕ∞) (sublevelInteriorBoundaryTransitionUnderlying g a x₁ hx₁ x₂ hx₂ hg hr₂) := by
   classical
-  let d₂ := levelSetChartData.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
+  let d₂ := RegularLevel.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
   let e₂ : Fin (m + 1) ≃ Fin (m + 1) := d₂.e
   let ψ₂ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d₂.ψ
   have hψ₂ : (ψ₂ : MorseModel (m + 1) → ℝ × MorseModel m) = levelSetChartMap g e₂ := d₂.hψ
@@ -2795,7 +2795,7 @@ theorem sublevelInteriorBoundary_transition_reduce {m : ℕ} (g : MorseModel (m 
       sublevelInteriorBoundaryTransitionUnderlying g a x₁ hx₁ x₂ hx₂ hg hr₂ y := by
   classical
   let c₁ : ℝ := sublevelInteriorShift g a x₁ hx₁ hg
-  let d₂ := levelSetChartData.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
+  let d₂ := RegularLevel.mk g a ⟨x₂.1, hx₂⟩ hg hr₂
   let e₂ : Fin (m + 1) ≃ Fin (m + 1) := d₂.e
   let ψ₂ : OpenPartialHomeomorph (MorseModel (m + 1)) (ℝ × MorseModel m) := d₂.ψ
   let c₁ch : OpenPartialHomeomorph (SublevelSpace g a) (MorseHalfSpace m) :=
@@ -3024,14 +3024,14 @@ theorem sublevelBoundaryMap_chart_value {m : ℕ} (g₁ g₂ : MorseModel (m + 1
   let z' : MorseHalfSpace m := ⟨z, hzmem⟩
   have hz1 : z' ∈ c₁.target := hz₁
   have hmem₁ : g₁ (sublevelBoundaryChartInvValueRaw g₁ a₁ x₁ hx₁ hg₁ hr₁ z) ≤ a₁ := by
-    change g₁ (levelSetReindex (levelSetChartData.mk g₁ a₁ ⟨x₁.1, hx₁⟩ hg₁ hr₁).e
-        ((levelSetChartData.mk g₁ a₁ ⟨x₁.1, hx₁⟩ hg₁ hr₁).ψ.symm
+    change g₁ (levelSetReindex (RegularLevel.mk g₁ a₁ ⟨x₁.1, hx₁⟩ hg₁ hr₁).e
+        ((RegularLevel.mk g₁ a₁ ⟨x₁.1, hx₁⟩ hg₁ hr₁).ψ.symm
           (a₁ - (z' : MorseModel (m + 1)) (Fin.last m),
             levelSetSplitFst m (z' : MorseModel (m + 1))))) ≤ a₁
     exact sublevelBoundaryChart_invFun_mem g₁
-      (levelSetChartData.mk g₁ a₁ ⟨x₁.1, hx₁⟩ hg₁ hr₁).e a₁
-      (levelSetChartData.mk g₁ a₁ ⟨x₁.1, hx₁⟩ hg₁ hr₁).ψ
-      (levelSetChartData.mk g₁ a₁ ⟨x₁.1, hx₁⟩ hg₁ hr₁).hψ
+      (RegularLevel.mk g₁ a₁ ⟨x₁.1, hx₁⟩ hg₁ hr₁).e a₁
+      (RegularLevel.mk g₁ a₁ ⟨x₁.1, hx₁⟩ hg₁ hr₁).ψ
+      (RegularLevel.mk g₁ a₁ ⟨x₁.1, hx₁⟩ hg₁ hr₁).hψ
       (by
         simpa [z', sublevelBoundaryChartDomain] using hz₁)
   have hsymm₁ : c₁.symm z' = (⟨sublevelBoundaryChartInvValueRaw g₁ a₁ x₁ hx₁ hg₁ hr₁ z, hmem₁⟩ :
@@ -4152,14 +4152,14 @@ theorem contMDiffAt_sublevelBoundaryInteriorMap {m : ℕ} (g : MorseModel (m + 1
           exact hzrange
         have hz₁ : (⟨z, hzmem⟩ : MorseHalfSpace m) ∈ c₁.target := hzD₁
         have hmem₁ : g (ψ₁ z) ≤ a₁ := by
-          change g (levelSetReindex (levelSetChartData.mk g a₁ ⟨x.1, hx⟩ hg (hreg₁ x.1 hx)).e
-              ((levelSetChartData.mk g a₁ ⟨x.1, hx⟩ hg (hreg₁ x.1 hx)).ψ.symm
+          change g (levelSetReindex (RegularLevel.mk g a₁ ⟨x.1, hx⟩ hg (hreg₁ x.1 hx)).e
+              ((RegularLevel.mk g a₁ ⟨x.1, hx⟩ hg (hreg₁ x.1 hx)).ψ.symm
                 (a₁ - ((⟨z, hzmem⟩ : MorseHalfSpace m) : MorseModel (m + 1)) (Fin.last m),
                   levelSetSplitFst m ((⟨z, hzmem⟩ : MorseHalfSpace m) : MorseModel (m + 1))))) ≤ a₁
           exact sublevelBoundaryChart_invFun_mem g
-            (levelSetChartData.mk g a₁ ⟨x.1, hx⟩ hg (hreg₁ x.1 hx)).e a₁
-            (levelSetChartData.mk g a₁ ⟨x.1, hx⟩ hg (hreg₁ x.1 hx)).ψ
-            (levelSetChartData.mk g a₁ ⟨x.1, hx⟩ hg (hreg₁ x.1 hx)).hψ
+            (RegularLevel.mk g a₁ ⟨x.1, hx⟩ hg (hreg₁ x.1 hx)).e a₁
+            (RegularLevel.mk g a₁ ⟨x.1, hx⟩ hg (hreg₁ x.1 hx)).ψ
+            (RegularLevel.mk g a₁ ⟨x.1, hx⟩ hg (hreg₁ x.1 hx)).hψ
             (by
               simpa [sublevelBoundaryChartDomain] using hzD₁)
         have hsymm₁ : c₁.symm (⟨z, hzmem⟩ : MorseHalfSpace m) =
@@ -4350,14 +4350,14 @@ theorem contMDiff_sublevelInclusion_model {m : ℕ} (g : MorseModel (m + 1) → 
           exact hzr
         have hz₁ : (⟨z, hzmem⟩ : MorseHalfSpace m) ∈ c.target := hz.1
         have hmem₁ : g (ψ₁ z) ≤ a := by
-          change g (levelSetReindex (levelSetChartData.mk g a ⟨x.1, hx⟩ hg (hreg x.1 hx)).e
-              ((levelSetChartData.mk g a ⟨x.1, hx⟩ hg (hreg x.1 hx)).ψ.symm
+          change g (levelSetReindex (RegularLevel.mk g a ⟨x.1, hx⟩ hg (hreg x.1 hx)).e
+              ((RegularLevel.mk g a ⟨x.1, hx⟩ hg (hreg x.1 hx)).ψ.symm
                 (a - ((⟨z, hzmem⟩ : MorseHalfSpace m) : MorseModel (m + 1)) (Fin.last m),
                   levelSetSplitFst m ((⟨z, hzmem⟩ : MorseHalfSpace m) : MorseModel (m + 1))))) ≤ a
           exact sublevelBoundaryChart_invFun_mem g
-            (levelSetChartData.mk g a ⟨x.1, hx⟩ hg (hreg x.1 hx)).e a
-            (levelSetChartData.mk g a ⟨x.1, hx⟩ hg (hreg x.1 hx)).ψ
-            (levelSetChartData.mk g a ⟨x.1, hx⟩ hg (hreg x.1 hx)).hψ
+            (RegularLevel.mk g a ⟨x.1, hx⟩ hg (hreg x.1 hx)).e a
+            (RegularLevel.mk g a ⟨x.1, hx⟩ hg (hreg x.1 hx)).ψ
+            (RegularLevel.mk g a ⟨x.1, hx⟩ hg (hreg x.1 hx)).hψ
             (by simpa [sublevelBoundaryChartDomain] using hz.1)
         have hsymm₁ : c.symm (⟨z, hzmem⟩ : MorseHalfSpace m) =
             (⟨ψ₁ z, hmem₁⟩ : SublevelSpace g a) := by

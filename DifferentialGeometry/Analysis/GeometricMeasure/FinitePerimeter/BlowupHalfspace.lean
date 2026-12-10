@@ -20,7 +20,6 @@ open scoped CompactlySupported ENNReal NNReal Topology
 namespace DifferentialGeometry.Analysis.GeometricMeasure.FinitePerimeter
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
-open DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation
 
 private theorem blowUp_image_volume : ∀ (N : ℕ) (x : EuclideanSpace ℝ (Fin N)) (r : ℝ) (A : Set (EuclideanSpace ℝ (Fin N))), (NullMeasurableSet A volume → NullMeasurableSet (blowUp x r '' A) volume) ∧ (0 < r → volume (blowUp x r '' A) = ENNReal.ofReal ((r ^ N)⁻¹) * volume A ∧ ∀ R : ℝ, blowUp x r '' A ∩ Metric.ball 0 R = blowUp x r '' (A ∩ Metric.ball x (r * R)) ∧ Metric.ball 0 R \ blowUp x r '' A = blowUp x r '' (Metric.ball x (r * R) \ A)) := by
   intro N x r A

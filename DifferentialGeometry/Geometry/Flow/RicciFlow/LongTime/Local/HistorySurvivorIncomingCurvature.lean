@@ -8,12 +8,14 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -42,7 +44,7 @@ theorem exists_survivor_footprint_flow_curvature_bound
     (hKU : ∀ x ∈ K, x.val ∈ U) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
-      ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
+      ∀ z ∈ U, ∀ A : Surgery.Topology.BackwardPointTrace H first last hle z,
       ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
       q < (H.event j).incoming.flow.scalar t
         (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
@@ -57,11 +59,11 @@ theorem exists_survivor_footprint_flow_curvature_bound
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
     (hpinchFinal : Perelman.PhiAlmostNonnegative G.flow (Ico (H.time last) s) Phi)
     (hscalar : ∀ x ∈ K, metricScalarAt L.metric x ≤ 2 * Q)
-    (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val))
+    (htrace : ∀ x ∈ K, Nonempty (Surgery.Topology.BackwardPointTrace H first last hle x.val))
     {c : ℝ} (hc : H.time first ≤ c) (hcs : c ≤ s)
     (htime : 6 * C * (s - c) * Q ≤ 1) :
     range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-    ∃ gflow : ℝ → SmoothRiemannianMetric ThreeModel
+    ∃ gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorIncomingFootprint first last hle G K),
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
         ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -75,7 +77,7 @@ theorem exists_survivor_footprint_flow_curvature_bound
         (H.backwardSurvivorIncomingFootprintMap first last hle G K)
         (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
       IsSolutionOn ({ metric := gflow } :
-        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed c s hcs) ∧
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (Analysis.TimeInterval.RealTimeInterval.closed c s hcs) ∧
       ∀ t ∈ Icc c s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
         normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
           (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by
@@ -102,7 +104,7 @@ theorem exists_survivor_footprint_flow_curvature_bound
         change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4
           (metricRm04At (localPullMetric _ _ _) _)) ≤ _
         rw [normSq0S_metricRm04At_localPullMetric]
-        exact incoming_extended_riemannNorm_le_of_terminal_scalar_le G L x hq hqQ
+        exact Surgery.Topology.incoming_extended_riemannNorm_le_of_terminal_scalar_le G L x hq hqQ
           (hfinal x hx) (hscalar x hx) hPhi hpinchFinal ⟨hlastt, ht.2⟩ htime4
       · obtain ⟨j, hf, hl, htj⟩ :=
           H.exists_old_stage_at_time first last (hc.trans ht.1) (lt_of_not_ge hlastt)
@@ -111,7 +113,7 @@ theorem exists_survivor_footprint_flow_curvature_bound
         change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4
           (metricRm04At (localPullMetric _ _ _) _)) ≤ _
         rw [normSq0S_metricRm04At_localPullMetric]
-        let A : BackwardPointTrace H first last hle x.val := Classical.choice z.val.val.property
+        let A : Surgery.Topology.BackwardPointTrace H first last hle x.val := Classical.choice z.val.val.property
         let y := H.backwardSurvivorTerminalMap first last hle j hf hl z.val.val
         have hy : y.val = A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl) :=
           H.backwardSurvivorMap_eq_point first last hle j.castSucc hf
@@ -129,6 +131,6 @@ theorem exists_survivor_footprint_flow_curvature_bound
             (hfinal x hx) (hscalar x hx) hPhi hpinch j hf hl y hy htime6
     exact (Real.sqrt_le_iff.mp hb).2
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

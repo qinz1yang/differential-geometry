@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology Manifold
+open DifferentialGeometry Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -29,10 +29,10 @@ theorem nonempty_diffeomorph_sphereTwoTimesCircle_of_orientedSphereBundle {M : T
   have : Nonempty (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
   obtain ⟨A, P, φ, hA, hP, h0, h1, hmeet, hcover⟩ :=
-    Ehresmann.CircleFibre.exists_circleSlabs p hp hsub f hf hr
-  exact DoubleCylinder.nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs
+    DifferentialGeometry.Topology.Ehresmann.exists_circleSlabs p hp hsub f hf hr
+  exact ThreeManifold.SelfAttachment.nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs
     (Manifold.smoothOrientationOfManifoldOrientation (𝓡 3)
-      (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr o.dimension_eq.symm) o))
+      (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.reindexManifoldOrientation (𝓡 3) (finCongr o.dimension_eq.symm) o))
     A P φ (Diffeomorph.refl (𝓡 2) _ ∞) hA hP h0 h1 hmeet hcover
 
 

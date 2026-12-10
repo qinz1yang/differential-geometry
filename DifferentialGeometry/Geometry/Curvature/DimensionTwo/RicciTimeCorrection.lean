@@ -11,17 +11,15 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Metric
 open Bundle Set Filter Topology
 open scoped Manifold ContDiff
 
@@ -39,16 +37,16 @@ local notation "TF " k => Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I)
 
 theorem ricciTimeCorrection_eq_smul_of_finrank_two (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) {k : ℕ} {x : M}
-    (A : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) k x) :
+    (A : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) k x) :
     ricciTimeCorrection g A = ((k : ℝ) * (metricScalarAt g x / 2)) • A := by
   have hsharp : ∀ w : TangentSpace I x, ricciSharp g x w = (metricScalarAt g x / 2) • w := by
     intro w
-    apply SmoothRiemannianMetric.eq_of_inner_eq g
+    apply LeviCivita.Koszul.eq_of_inner_eq g
     intro u
     rw [inner_ricciSharp, ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two g hdim,
       map_smul, smul_apply, smul_eq_mul]
-  refine tensor0SSpace_ext k x fun v => ?_
-  rw [ricciTimeCorrection_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+  refine TensorField.tensor0SSpace_ext k x fun v => ?_
+  rw [ricciTimeCorrection_apply, TensorField.Tensor0SSpace.smul_apply, smul_eq_mul]
   have hterm : ∀ q : Fin k, A (Function.update v q (ricciSharp g x (v q))) =
       metricScalarAt g x / 2 * A v := by
     intro q
@@ -59,11 +57,11 @@ theorem ricciTimeCorrection_eq_smul_of_finrank_two (hdim : Module.finrank ℝ E 
 omit [I.Boundaryless] [T2Space M] in
 theorem normSq0S_fromScalarField (g : SmoothRiemannianMetric I M) (f : M → ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
-    normSq0S g x 0 (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f hf x) = f x ^ 2 := by
+    TensorInner.FiberMetric.normSq0S g x 0 (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f hf x) = f x ^ 2 := by
   classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  rw [normSq0S_identity_eq_sum_sq g x 0 b (metricInverseInBasis_of_orthonormal g b hb),
-    Fintype.sum_unique, component0S_apply, Tensor0SField.fromScalarField_apply]
+  obtain ⟨b, hb⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
+  rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq g x 0 b (TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal g b hb),
+    Fintype.sum_unique, TensorField.Coordinates.component0S_apply, Tensor0SField.fromScalarField_apply]
 
 end Helpers
 

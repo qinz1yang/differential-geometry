@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceContinuity
 
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 @[expose] public section
 
 noncomputable section
@@ -23,16 +25,16 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private def pullbackSeminormWithin (g : SmoothRiemannianMetric I M) (ψ : F → M) (s : Set F) (x : F) :
     Seminorm ℝ F :=
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   (normSeminorm ℝ (TangentSpace I (ψ x))).comp
     (mfderivWithin 𝓘(ℝ, F) I ψ s x).toLinearMap
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem pullbackSeminormWithin_apply (g : SmoothRiemannianMetric I M) (ψ : F → M) (s : Set F)
     (x v : F) :
     pullbackSeminormWithin g ψ s x v = Real.sqrt (g.inner (ψ x)
@@ -68,8 +70,8 @@ private theorem continuous_pullbackSeminormWithin
   refine hspeed.congr fun q => ?_
   exact (pullbackSeminormWithin_apply (g q.1.1.1) ψ s q.1.2.1 q.2).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_sqrt_inner_mfderivWithin_le_of_isCompact
     (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ}
     (hK : IsCompact K) (hquad : Continuous (metricTimeBundleQuad g K))
@@ -112,14 +114,13 @@ end
 
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
+  [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
   {g : ℝ → SmoothRiemannianMetric I M}
 
 private theorem metric_deriv_sup_continuousAt
@@ -137,9 +138,9 @@ private theorem metric_deriv_sup_continuousAt
     intro i j
     have hmain := chartGramOnE_joint_contDiffOn g D.regular
       (hg.metricCLMSection_contMDiffOn Subset.rfl) x i j
-    have hfixed : ContDiffOn ℝ ∞ (fun z : ℝ × E => chartGramOnE (g t) x i j z.2)
+    have hfixed : ContDiffOn ℝ ∞ (fun z : ℝ × E => Coordinates.chartGramOnE (g t) x i j z.2)
         (D.regular ×ˢ (extChartAt I x).target) :=
-      (chartGramOnE_contDiffOn (g t) x i j).comp contDiffOn_snd (fun _ hz => hz.2)
+      (Coordinates.chartGramOnE_contDiffOn (g t) x i j).comp contDiffOn_snd (fun _ hz => hz.2)
     exact ⟨hmain,hfixed,hfixed⟩
   exact hc.continuousAt (D.regular_isOpen.mem_nhds ht)
 
@@ -154,7 +155,7 @@ private theorem eventually_metric_upper_on_compact
   have hev : ∀ᶠ s in 𝓝 t,
       metricDerivNormSupOn K 0 (g s) (g t) (g t) < B^2-1 := by
     have hzero : metricDerivNormSupOn K 0 (g t) (g t) (g t) < B^2-1 := by
-      simpa only [metricDerivNormSupOn_self] using hsmall
+      simpa only [DerivativeNorm.metricDerivNormSupOn_self] using hsmall
     exact hc.eventually (Iio_mem_nhds hzero)
   filter_upwards [hev] with s hs
   intro z hz v
@@ -179,7 +180,7 @@ private theorem eventually_edist_lt_of_lt
     change d < R-2*e
     dsimp only [e]
     linarith
-  have hmiddle := Geometry.Riemannian.eventually_riemannianEDistOf_lt_of_compact_metric_upper
+  have hmiddle := DifferentialGeometry.Geometry.Metric.Convergence.eventually_riemannianEDistOf_lt_of_compact_metric_upper
     (g t) g (fun K hK B hB => eventually_metric_upper_on_compact hg ht K hK hB)
     x z hinner
   have hquad := metricTimeBundleQuad_cont_of_metricFamilySmoothOn g hg (subset_refl D.carrier)
@@ -226,6 +227,6 @@ theorem MetricFamilySmoothOn.eventually_compact_subset_ball
   intro z hz
   exact eventually_edist_lt_of_lt hg ht x z (hball hz)
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family
 
 end

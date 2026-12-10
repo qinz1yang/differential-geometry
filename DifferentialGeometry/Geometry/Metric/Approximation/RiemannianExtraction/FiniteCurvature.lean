@@ -10,11 +10,10 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Filter DifferentialGeometry
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -44,8 +43,8 @@ theorem exists_pointed_limit_of_original_finite_curvature_bounds
     change riemannianEDistOf (g i) (p i) y < ENNReal.ofReal R
     rw [hmetric i, ENNReal.ofReal_lt_ofReal_iff hR, dist_comm]
     exact hy
-  have hzero : Real.sqrt (Tensor0SBundle.normSq0S (g i) y 4
+  have hzero : Real.sqrt (TensorInner.FiberMetric.normSq0S (g i) y 4
       (metricRm04At (g i) y)) ≤ A R := hcurv R hR i 0 (Nat.zero_le K) y hy'
   exact sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le (g i) y hzero
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction

@@ -12,7 +12,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 theorem dist_withLp_le_sqrt {Y : Type*} [MetricSpace Y] {u v : WithLp 2 (ℝ × Y)} {c D : ℝ}
     (hc : |u.fst - v.fst| ≤ c) (hD : dist u.snd v.snd ≤ D) :

@@ -12,13 +12,12 @@ public import DifferentialGeometry.Analysis.Ergodic.InvariantFactor
 noncomputable section
 
 open Set Filter MeasureTheory MeasureTheory.Measure
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
 namespace DifferentialGeometry.BoundaryPairErgodicity
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary BoundaryTopology
-open GeodesicFlow BoundaryMeasure BoundaryGeodesic
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open GeodesicFlow DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {m : ℕ}
 
@@ -90,7 +89,7 @@ theorem null_or_conull_of_invariant
     rw [hN Vᶜ hV.compl, preimage_compl, haar_preimage_descendedSet, ← preimage_compl]
     exact haar_endpointPair_null_iff hU.compl
   have hν : ν V = 0 ∨ ν Vᶜ = 0 :=
-    DifferentialGeometry.MeasureTheory.measure_eq_zero_or_compl_eq_zero_of_invariant_factor
+    DifferentialGeometry.Analysis.Ergodic.measure_eq_zero_or_compl_eq_zero_of_invariant_factor
       (id : GeodesicQuotient Γ → GeodesicQuotient Γ) ν ν measurable_id
       (fun W _ => Iff.rfl) (quotientFlow Γ) (quotientFlow Γ) (fun _ => rfl) hE hV
       (fun t => descendedSet_flow Γ U hInv t)

@@ -21,7 +21,8 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature (admitsConstantPositiveSectionalCurvature
@@ -30,15 +31,15 @@ open DifferentialGeometry.Geometry.Curvature (admitsConstantPositiveSectionalCur
 universe u
 
 theorem isStandardFactor_of_constantPositiveSectionalCurvature
-    {M : ConnectedClosedOrientedManifold.{u} 3} {g : SmoothRiemannianMetric ThreeModel M.Carrier}
+    {M : ConnectedClosedOrientedManifold.{u} 3} {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M.Carrier}
     (hg : constantPositiveSectionalCurvatureMetric g) : isStandardFactor M :=
-  isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := M) ⟨g, hg⟩
+  DifferentialGeometry.Geometry.Metric.isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := M) ⟨g, hg⟩
 
 theorem isStandardFactor_component_of_discardedComponentsRoundOrSphereProduct
     (D : ClosedOrientedManifold.{u} 3) (h : DiscardedComponentsRoundOrSphereProduct D)
     (C : ConnectedComponents D.Carrier) : isStandardFactor (D.component C) :=
   (h C).elim
-    (fun hp => isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := D.component C) hp)
+    (fun hp => DifferentialGeometry.Geometry.Metric.isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := D.component C) hp)
     isStandardFactor_of_isSphereTwoTimesCircleFactor
 
 theorem componentwiseStandardFactor_of_discardedComponentsRoundOrSphereProduct
@@ -47,15 +48,15 @@ theorem componentwiseStandardFactor_of_discardedComponentsRoundOrSphereProduct
   D.componentwiseStandardFactor_iff.mpr
     fun C => isStandardFactor_component_of_discardedComponentsRoundOrSphereProduct D h C
 
-theorem SphericalCutCapTransition.poincareControlled_of_discardedComponentsRoundOrSphereProduct
+theorem poincareControlled_of_discardedComponentsRoundOrSphereProduct
     {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
     (h : DiscardedComponentsRoundOrSphereProduct E.discarded) : E.poincareControlled :=
   E.poincareControlled_of_componentwiseConnectedSumStandardFactor
     (componentwiseConnectedSumStandardFactor_of_componentwiseStandardFactor E.discarded
       (componentwiseStandardFactor_of_discardedComponentsRoundOrSphereProduct E.discarded h))
 
-theorem MetricCutCapEvent.finite_discardedComponents {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) : Finite (ConnectedComponents E.discarded.Carrier) :=
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.finite_discardedComponents {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) : Finite (ConnectedComponents E.discarded.Carrier) :=
   ClosedOrientedManifold.finite_components E.discarded.toClosedOrientedManifold
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

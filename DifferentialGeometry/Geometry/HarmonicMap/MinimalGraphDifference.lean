@@ -10,9 +10,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold MeasureTheory DifferentialGeometry Bundle
-open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Topology ContDiff Manifold Interval
 
 namespace DifferentialGeometry.Geometry
@@ -36,24 +36,24 @@ theorem graph_jet_gram_posDef
       (L (![1, Complex.I] j) + ell (![1, Complex.I] j) • N)).PosDef := by
   classical
   let Q : LinearMap.BilinForm ℝ E := (chartGramBilin g p x).toLinearMap₁₂
-  have hQmat : Q.toMatrix (chartModelBasis E) = chartGramMatrix g p x := by
+  have hQmat : Q.toMatrix (Analysis.Multilinear.Coordinates.chartModelBasis E) = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x := by
     ext i j
     rw [LinearMap.BilinForm.toMatrix_apply]
-    change chartGramBilin g p x (chartModelBasis E i) (chartModelBasis E j) =
-      chartGramMatrix g p x i j
-    rw [chartGramBilin_apply]
+    change chartGramBilin g p x (Analysis.Multilinear.Coordinates.chartModelBasis E i) (Analysis.Multilinear.Coordinates.chartModelBasis E j) =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply]
     simp only [Module.Basis.equivFun_self, mul_ite, mul_one, mul_zero,
       Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   have hb : x ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).baseSet := by
     simpa only [TangentBundle.trivializationAt_baseSet] using hx
-  have hQmatrix := chartGramMatrix_posDef g p hb
+  have hQmatrix := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef g p hb
   have hQsym : Q.IsSymm := by
-    apply (LinearMap.BilinForm.isSymm_toMatrix_iff_isSymm (chartModelBasis E)).mp
+    apply (LinearMap.BilinForm.isSymm_toMatrix_iff_isSymm (Analysis.Multilinear.Coordinates.chartModelBasis E)).mp
     rw [hQmat]
     exact Matrix.isHermitian_iff_isSymm.mp hQmatrix.1
   have hQpos : Q.toQuadraticMap.PosDef := by
     apply (LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix
-      (chartModelBasis E) Q hQsym).mpr
+      (Analysis.Multilinear.Coordinates.chartModelBasis E) Q hQsym).mpr
     rwa [hQmat]
   let K : ℂ →L[ℝ] E := L + ell.smulRight N
   have hK (v : ℂ) : proj (K v) = v := by
@@ -94,16 +94,16 @@ theorem graph_jet_gram_smooth
     ContDiffOn ℝ ∞ (fun t => chartGramBilin g p
       ((extChartAt 𝓘(ℝ, E) p).symm (Y t)) (V t i) (V t j)) D := by
   have hG (k l : Fin (Module.finrank ℝ E)) :
-      ContDiffOn ℝ ∞ (fun t => chartGramMatrix g p
+      ContDiffOn ℝ ∞ (fun t => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p
         ((extChartAt 𝓘(ℝ, E) p).symm (Y t)) k l) D :=
-    (Operator.chartGramOnE_contDiffOn g p k l).comp hY hchart
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn g p k l).comp hY hchart
   have hcoord (k : Fin (Module.finrank ℝ E)) (i : Fin 2) :
-      ContDiffOn ℝ ∞ (fun t => (chartModelBasis E).equivFun (V t i) k) D :=
+      ContDiffOn ℝ ∞ (fun t => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun (V t i) k) D :=
     (chartCoordCLM E k).contDiff.comp_contDiffOn (hV i)
   have hsum := ContDiffOn.sum (fun k (_ : k ∈ Finset.univ) =>
     ContDiffOn.sum (fun l (_ : l ∈ Finset.univ) =>
       ((hG k l).mul (hcoord k i)).mul (hcoord l j)))
-  simpa only [chartGramBilin_apply] using hsum
+  simpa only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply] using hsum
 
 end MetricJets
 
@@ -314,7 +314,7 @@ private theorem graph_single_sheet_jet_equation
     (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
@@ -326,7 +326,7 @@ private theorem graph_single_sheet_jet_equation
     let proj := chartLeadingPlaneProjection g p (U a) b
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     let h : ℂ → ℝ := fun y => Q N (X (e.symm y) - X a)
     let J : ℂ → GraphJet := fun y => (h y, fderiv ℝ h y)
@@ -506,7 +506,7 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_two_graphs_hei
     (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
@@ -528,7 +528,7 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_two_graphs_hei
     let proj := chartLeadingPlaneProjection g p (U a) b
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     let h₁ : ℂ → ℝ := fun y => Q N (X (e₁.symm y) - X a)
     let h₂ : ℂ → ℝ := fun y => Q N (X (e₂.symm y) - X a)

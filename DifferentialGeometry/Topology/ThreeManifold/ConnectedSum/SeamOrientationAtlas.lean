@@ -49,10 +49,9 @@ noncomputable section
 open Set Function Manifold Topology TopologicalSpace Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
+namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum
 open DifferentialGeometry.Topology ConnectedSumQuotient
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Topology.SeamOrientation
 
 universe u v
 
@@ -1820,4 +1819,4 @@ theorem exists_smooth_connected_sum_of_orientation_data
     (fun g hg => mem_atlas_rightChart c.toBallChart d.toBallChart a.1.toHomeomorph g hg)
     (mem_atlas_seamChartX c.toBallChart d.toBallChart a.1.toHomeomorph) a.2
 
-end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
+end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum

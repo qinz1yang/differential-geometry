@@ -27,7 +27,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 

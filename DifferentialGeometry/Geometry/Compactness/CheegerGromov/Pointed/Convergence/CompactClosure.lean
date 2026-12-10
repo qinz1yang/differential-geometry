@@ -13,10 +13,8 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
 
 universe u uE uH
 
@@ -46,4 +44,4 @@ theorem isCompact_closure_source_of_subset_closedBall
   exact IsCompact.of_isClosed_subset hK isClosed_closure
     ((closure_mono hR).trans (le_of_eq hK.isClosed.closure_eq))
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

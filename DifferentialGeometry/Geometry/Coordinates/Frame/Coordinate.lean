@@ -13,9 +13,9 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldCompone
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates
 
-open Set Bundle DifferentialGeometry.Tensor0SBundle Filter
+open Set _root_.Bundle DifferentialGeometry.Geometry.TensorField Filter
 open scoped Topology Manifold ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -709,7 +709,7 @@ def comp0S {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {s : ℕ} {x : M} (hx : x ∈ F.domain)
     (A : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s x)
     (slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) : 𝕜 :=
-  component0S (I := I) (F.basisAt hx) A slots
+  Coordinates.component0S (I := I) (F.basisAt hx) A slots
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem comp0S_apply {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
@@ -725,7 +725,7 @@ def compRS {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     (T : TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E)
     (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) : 𝕜 :=
-  componentRSField (I := I) (F.basisAt hx) T upper lower
+  Coordinates.componentRSField (I := I) (F.basisAt hx) T upper lower
 
 theorem compRS_apply {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {r s : ℕ} {x : M} (hx : x ∈ F.domain)
@@ -733,7 +733,7 @@ theorem compRS_apply {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E)
     (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     F.compRS hx T upper lower =
-      componentRSField (I := I) (F.basisAt hx) T upper lower :=
+      Coordinates.componentRSField (I := I) (F.basisAt hx) T upper lower :=
   rfl
 
 end Frame
@@ -742,7 +742,7 @@ end LocalChartAt
 def coordComponent0SAt {s : ℕ} {x₀ : M}
     (A : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s x₀)
     (slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) : 𝕜 :=
-  component0S (I := I) (coordinateFrameAtToBasis (I := I) x₀) A slots
+  Coordinates.component0S (I := I) (coordinateFrameAtToBasis (I := I) x₀) A slots
 
 omit [CompleteSpace 𝕜] in
 @[simp]
@@ -756,14 +756,14 @@ theorem coordComponent0SAt_apply {s : ℕ} {x₀ : M}
 def coordComponentRSAt {r s : ℕ} {x₀ : M}
     (T : TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x₀)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E) (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) : 𝕜 :=
-  componentRSField (I := I) (coordinateFrameAtToBasis (I := I) x₀) T upper lower
+  Coordinates.componentRSField (I := I) (coordinateFrameAtToBasis (I := I) x₀) T upper lower
 
 @[simp]
 theorem coordComponentRSAt_apply {r s : ℕ} {x₀ : M}
     (T : TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x₀)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E) (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     coordComponentRSAt (I := I) T upper lower =
-      componentRSField (I := I) (coordinateFrameAtToBasis (I := I) x₀) T upper lower :=
+      Coordinates.componentRSField (I := I) (coordinateFrameAtToBasis (I := I) x₀) T upper lower :=
   rfl
 
 omit [CompleteSpace 𝕜] in
@@ -788,7 +788,7 @@ theorem coordExt0SAt {s : ℕ} {x₀ : M}
     (h : ∀ slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E,
       coordComponent0SAt (I := I) A slots = coordComponent0SAt (I := I) B slots) :
     A = B :=
-  ext0S_basis (I := I) (coordinateFrameAtToBasis (I := I) x₀) h
+  Coordinates.ext0S_basis (I := I) (coordinateFrameAtToBasis (I := I) x₀) h
 
 theorem coordExtRSAt {r s : ℕ} {x₀ : M}
     {A B : TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x₀}
@@ -797,7 +797,7 @@ theorem coordExtRSAt {r s : ℕ} {x₀ : M}
       coordComponentRSAt (I := I) A upper lower =
         coordComponentRSAt (I := I) B upper lower) :
     A = B :=
-  extRS_basis_field (I := I) (coordinateFrameAtToBasis (I := I) x₀) h
+  Coordinates.extRS_basis_field (I := I) (coordinateFrameAtToBasis (I := I) x₀) h
 
 namespace LocalChartAt
 namespace Frame
@@ -827,4 +827,4 @@ theorem defaultFrame_compRS_eq_coordComponent {r s : ℕ} {x₀ : M}
 end Frame
 end LocalChartAt
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates

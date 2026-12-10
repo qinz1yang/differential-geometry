@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -100,7 +99,7 @@ theorem ricciBound_of_sec
       metricRm04StandardAt (I := I) (M := M) g x X Y Y X =
         c * (g.inner x X X * g.inner x Y Y -
           g.inner x X Y * g.inner x X Y)) :
-    DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
       (I := I) g (((Module.finrank ℝ E : ℝ) - 1) * c) := by
   intro x v
   rw [ricci_of_sec (I := I) g c hsec x v v]

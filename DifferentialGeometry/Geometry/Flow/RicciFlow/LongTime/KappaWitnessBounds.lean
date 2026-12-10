@@ -12,21 +12,22 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open Perelman.CanonicalNeighborhood (
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (
    exists_ball_volume_of_spatialCanonicalWitness)
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalAlternative)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalAlternative)
 
-theorem rm_le_of_controlledBall (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
+theorem rm_le_of_controlledBall (H : EventData.ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt τ).Carrier} {b : ℝ} (h : H.isParabolicallyRmControlledBall τ p b) :
     b ^ 4 * normSq0S (H.stageMetric (H.activeStage τ) τ) p 4
       (metricRm04At (H.stageMetric (H.activeStage τ) τ) p) ≤ 1 := by
@@ -42,8 +43,8 @@ theorem rm_le_of_controlledBall (H : ObservedHistory.{u}) {τ : Icc (0 : ℝ) H.
   rw [he] at h1
   exact h1
 
-theorem requiresVolume_of_low_point {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {ε C1 C2 : ℝ} {x : P.Carrier} (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x) (p : P.Carrier)
+theorem requiresVolume_of_low_point {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {ε C1 C2 : ℝ} {x : P.Carrier} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x) (p : P.Carrier)
     (hp : p ∈ connectedComponent x)
     (hlow : metricScalarAt g p < C2⁻¹ * metricScalarAt g x) :
     W.alternative.requiresVolume := by
@@ -57,13 +58,13 @@ theorem requiresVolume_of_low_point {P : OrientedThreeStage.{u}} {g : P.Metric}
   | positive whole data sec => trivial
 
 theorem exists_kappa_hi (ε C1 C2 : ℝ) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ (H : ObservedHistory.{u}) (τ : Icc (0 : ℝ) H.horizon)
+    ∃ κ : ℝ, 0 < κ ∧ ∀ (H : EventData.ObservedHistory.{u}) (τ : Icc (0 : ℝ) H.horizon)
       (zz : (H.stageAt τ).Carrier) (b : ℝ)
-      (W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage τ) τ) ε C1 C2 zz),
+      (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage τ) τ) ε C1 C2 zz),
       W.capTubeHasNeckChart ε → W.alternative.requiresVolume →
       H.isParabolicallyRmControlledBall τ zz b →
       ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel (H.stageAt τ).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt τ).Carrier
           (H.stageMetric (H.activeStage τ) τ)
           (riemannianBallOf (H.stageMetric (H.activeStage τ) τ) zz b) := by
   obtain ⟨κ, hκ, hvol⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u} ε C1 C2
@@ -74,18 +75,18 @@ theorem exists_kappa_hi (ε C1 C2 : ℝ) :
   rw [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hb.le] at h
   exact h
 
-theorem gradient_of_witness {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem gradient_of_witness {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {ε C1 C2 : ℝ} {Cgrad : ℝ≥0} (hC2 : C2 ≤ (Cgrad : ℝ)) {v : ℝ}
-    {x : P.Carrier} (W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric v) ε C1 C2 x)
-    (ξ : TangentSpace ThreeModel x) :
-    |scalarDifferential G.flow v x ξ| ≤
+    {x : P.Carrier} (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric v) ε C1 C2 x)
+    (ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+    |Evolution.Curvature.scalarDifferential G.flow v x ξ| ≤
       Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
         Real.sqrt ((G.flow.metric v).inner x ξ ξ) := by
   have hR0 : 0 ≤ G.flow.scalar v x := W.Q_pos.le
   exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-theorem ObservedHistory.scalar_le_two_mul_forward (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_le_two_mul_forward (H : EventData.ObservedHistory.{u})
     (j : Fin H.eventCount) {Ctime : ℝ≥0} {qcan : ℝ}
     (hder : (H.event j).incoming.DerivativeBoundBefore Ctime qcan (H.time j.succ))
     {v M s : ℝ} (hM : 0 < M) (hqcan : qcan ≤ M) (hv2 : v < H.time j.succ)
@@ -118,4 +119,4 @@ theorem ObservedHistory.scalar_le_two_mul_forward (H : ObservedHistory.{u})
     hM hqcan hcont hd hb hy ⟨hsv, le_rfl⟩ (by nlinarith)
   exact hmain
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.LongTime

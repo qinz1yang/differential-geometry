@@ -11,11 +11,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Comparison.Volume
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -24,11 +23,11 @@ universe u
 
 theorem exists_inner_ball_volume_ratio {S δ q : ℝ}
     (hS : 0 ≤ S) (hδ : 0 < δ) (hq : 0 ≤ q) :
-    ∃ c : ℝ, 0 < c ∧ ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier),
-      (∀ z ∈ riemannianBallOf g p (S + 2 * δ), ∀ w : TangentSpace ThreeModel z,
+    ∃ c : ℝ, 0 < c ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier),
+      (∀ z ∈ riemannianBallOf g p (S + 2 * δ), ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         -(2 * q ^ 2) * g.inner z w w ≤ ricciTensor g z w w) →
       ∀ x ∈ riemannianClosedBallOf g p S,
-        ENNReal.ofReal c * ballVolume g p δ ≤ ballVolume g x δ := by
+        ENNReal.ofReal c * DifferentialGeometry.Geometry.Measure.ballVolume g p δ ≤ DifferentialGeometry.Geometry.Measure.ballVolume g x δ := by
   obtain ⟨N, -, hchain⟩ := Geometry.Metric.exists_uniform_compact_ball_chain.{u} hS hδ
   let c₀ := Real.exp (-2 * q * 2 * δ) / (4 : ℝ) ^ 3
   have hc₀ : 0 < c₀ := by dsimp [c₀]; positivity
@@ -37,7 +36,7 @@ theorem exists_inner_ball_volume_ratio {S δ q : ℝ}
   obtain ⟨points, hstart, hend, hinside, hstep⟩ := hchain g p x hx
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hlocal : ∀ k < N, ∀ z ∈ riemannianBallOf g (points (k + 1)) (2 * δ),
-      ∀ w : TangentSpace ThreeModel z,
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
       -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) * q ^ 2) * g.inner z w w ≤
         ricciTensor g z w w := by
     intro k hk z hz w
@@ -56,18 +55,18 @@ theorem exists_inner_ball_volume_ratio {S δ q : ℝ}
   have hvol := ball_volume_lower_of_chain g (RiemannianMetricComplete.of_compact g)
     points N hq hδ hstep hlocal
   simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.reduceSub,
-    Nat.cast_ofNat, hstart, hend, c₀, DifferentialGeometry.Geometry.Collapse.ballVolume] using hvol
+    Nat.cast_ofNat, hstart, hend, c₀, DifferentialGeometry.Geometry.Measure.ballVolume] using hvol
 
 theorem exists_inner_ball_volume_of_canonical_base (ε C1 C2 : ℝ) {S δ q : ℝ}
     (hS : 0 ≤ S) (hδ : 0 < δ) (hq : 0 ≤ q) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {p : P.Carrier}
-      (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
+    ∃ κ : ℝ, 0 < κ ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {p : P.Carrier}
+      (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
       ∀ y ∈ connectedComponent p, C2 * metricScalarAt g y < metricScalarAt g p →
       δ ^ 4 * normSq0S g p 4 (metricRm04At g p) ≤ 1 →
-      (∀ z ∈ riemannianBallOf g p (S + 2 * δ), ∀ w : TangentSpace ThreeModel z,
+      (∀ z ∈ riemannianBallOf g p (S + 2 * δ), ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
         -(2 * q ^ 2) * g.inner z w w ≤ ricciTensor g z w w) →
       ∀ x ∈ riemannianClosedBallOf g p S,
-        ENNReal.ofReal (κ * δ ^ 3) ≤ ballVolume g x δ := by
+        ENNReal.ofReal (κ * δ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g x δ := by
   obtain ⟨κ₀, hκ₀, hbase⟩ :=
     exists_ball_volume_of_spatialCanonicalWitness_of_scalar_gap.{u} ε C1 C2
   obtain ⟨c, hc, hratio⟩ := exists_inner_ball_volume_ratio.{u} hS hδ hq
@@ -79,19 +78,19 @@ theorem exists_inner_ball_volume_of_canonical_base (ε C1 C2 : ℝ) {S δ q : �
       rw [← ENNReal.ofReal_mul hc.le]
       congr 1
       ring
-    _ ≤ ENNReal.ofReal c * ballVolume g p δ := mul_le_mul' le_rfl hv
+    _ ≤ ENNReal.ofReal c * DifferentialGeometry.Geometry.Measure.ballVolume g p δ := mul_le_mul' le_rfl hv
     _ ≤ _ := hratio g p hRic x hx
 
 theorem exists_inner_ball_volume_of_canonical_curvature (ε C1 C2 : ℝ)
     {S R J C : ℝ} (hS : 0 ≤ S) (hSR : S < R) (hJ : 0 ≤ J) (hC : 0 ≤ C) :
     ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ S + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
-      ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {p : P.Carrier}
-        (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
+      ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {p : P.Carrier}
+        (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 p), W.capTubeHasNeckChart ε →
         ∀ y ∈ connectedComponent p, C2 * metricScalarAt g y < metricScalarAt g p →
         (∀ z ∈ riemannianClosedBallOf g p R,
           Real.sqrt (normSq0S g z 4 (metricRm04At g z)) ≤ J) →
         ∀ x ∈ riemannianClosedBallOf g p S,
-          ENNReal.ofReal (κ * a ^ 3) ≤ ballVolume g x a := by
+          ENNReal.ofReal (κ * a ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g x a := by
   have hgapR : 0 < R - S := sub_pos.mpr hSR
   let a := min ((R - S) / 4) (min 1 (1 / (J + C + 1)))
   have ha : 0 < a := by dsimp [a]; positivity
@@ -128,7 +127,7 @@ theorem exists_inner_ball_volume_of_canonical_curvature (ε C1 C2 : ℝ)
   intro z hz w
   have hzR : z ∈ riemannianClosedBallOf g p R :=
     hz.le.trans (ENNReal.ofReal_le_ofReal (by linarith : S + 2 * a ≤ R))
-  have hRic := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm g (hRm z hzR) w
+  have hRic := DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLowerAt_of_rm g (hRm z hzR) w
   have hi : 0 ≤ g.inner z w w := by
     rcases eq_or_ne w 0 with rfl | hw
     · simp

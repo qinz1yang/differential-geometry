@@ -44,7 +44,7 @@ theorem exists_radial_trimming_of_metric_segments {Y : Type v} [MetricSpace Y]
 
 end Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem PointedBallApprox.ghDist_closedBall_le_of_metric_segments
     {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
@@ -176,4 +176,4 @@ theorem PointedGHConverges.tendsto_ghDist_closedBall_of_arbitrarily_short_curves
   h.tendsto_ghDist_closedBall_of_approximate_midpoints hR
     (Metric.approximate_midpoints_of_arbitrarily_short_curves hcurves)
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

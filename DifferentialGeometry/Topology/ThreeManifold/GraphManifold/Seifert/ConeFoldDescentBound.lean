@@ -16,7 +16,7 @@ open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
@@ -57,7 +57,7 @@ theorem contDiffOn_exhaustFn (hσ : σ.θ₂ = 0) :
 theorem exhaustFn_comp_eventuallyEq {b : Bool} {y y' : ModelCoordinates}
     (h : D.FoldRel.{u} c hθ b y y') :
     ∃ γ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates,
-      Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
         coordinateModelMetric .hyperbolicProduct ∧ γ y = y' ∧
       (D.exhaustFn.{u} c ∘ γ) =ᶠ[𝓝 y] D.exhaustFn.{u} c := by
   obtain ⟨γ, hγ, hy, U, hU, hyU, -, -, hid⟩ := h
@@ -121,10 +121,10 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
       refine ⟨logPoint_im_pos p, fun i => ?_⟩
       fin_cases i
       · change 0 ≤ (logPoint p : ℂ).re
-        rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
+        rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
         exact h0
       · change 0 ≤ σ.width - (logPoint p : ℂ).re
-        rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
+        rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
         linarith
       · exact h2
     exact D.mem_descentDomain_of_patches c hθ (D.triangle_subset_patches c hθ hσ hT)
@@ -188,12 +188,12 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
       have hmem : p₀ ∈ Kmid := by
         refine ⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, hT.2 2⟩, ?_⟩, ?_⟩, hb⟩, h0⟩, h1⟩
         · change 0 ≤ p₀ 0
-          rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
+          rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
           exact hT.2 0
         · change p₀ 0 ≤ σ.width
           have := hT.2 1
           change 0 ≤ σ.width - (logPoint p₀ : ℂ).re at this
-          rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq] at this
+          rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq] at this
           linarith
         · change Real.log yL ≤ p₀ 1
           rw [← Real.log_exp (p₀ 1)]
@@ -291,4 +291,4 @@ theorem isProperMap_carrierExhaust : IsProperMap (D.carrierExhaust.{u} c) := by
 
 end ConeShape.FoldData
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

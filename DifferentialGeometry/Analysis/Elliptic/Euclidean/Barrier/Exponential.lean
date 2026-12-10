@@ -201,7 +201,7 @@ open Set Filter MeasureTheory
 open scoped ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis
-open Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)

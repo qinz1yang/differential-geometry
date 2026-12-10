@@ -18,14 +18,13 @@ noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory Metric
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Topology
 open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 def dirichletEnergyDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : EuclideanSpace ℝ (Fin 2) → M) (x : EuclideanSpace ℝ (Fin 2)) : ℝ :=
@@ -40,7 +39,7 @@ def dirichletEnergyDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E) u x
         (EuclideanSpace.single 1 1))) / 2
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy
 
 namespace DifferentialGeometry.Analysis
 
@@ -78,16 +77,16 @@ private theorem coefficient_pullback_continuous_compact_posSemidef
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m)) :
     let B : M → EuclideanSpace ℝ (Fin m) →L[ℝ]
         EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ := fun p =>
-      CheegerGromovCompactness.pullbackForm (Q p, L.symm.toContinuousLinearMap)
+      Calculus.MapConvergence.pullbackForm (Q p, L.symm.toContinuousLinearMap)
     Continuous B ∧ HasCompactSupport B ∧
       (∀ p y, 0 ≤ B p y y) ∧ ∃ C : ℝ, ∀ p, ‖B p‖ ≤ C := by
   let : NormedAddCommGroup ((EuclideanSpace ℝ (Fin m)) →L[ℝ]
       (EuclideanSpace ℝ (Fin m)) →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let B : M → EuclideanSpace ℝ (Fin m) →L[ℝ]
       EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ := fun p =>
-    CheegerGromovCompactness.pullbackForm (Q p, L.symm.toContinuousLinearMap)
+    Calculus.MapConvergence.pullbackForm (Q p, L.symm.toContinuousLinearMap)
   have hB : Continuous B :=
-    (CheegerGromovCompactness.pullbackForm.contDiff
+    (Calculus.MapConvergence.pullbackForm.contDiff
       (E := EuclideanSpace ℝ (Fin m)) (F := E)).continuous.comp
       (hQ.prodMk (continuous_const (y := L.symm.toContinuousLinearMap)))
   have hBc : HasCompactSupport B := by
@@ -95,7 +94,7 @@ private theorem coefficient_pullback_continuous_compact_posSemidef
     intro p hp
     by_contra hn
     have hz : Q p = 0 := not_ne_iff.mp hn
-    exact hp (by simp only [B, CheegerGromovCompactness.pullbackForm, hz,
+    exact hp (by simp only [B, Calculus.MapConvergence.pullbackForm, hz,
       ContinuousLinearMap.bilinearComp_zero])
   exact ⟨hB, hBc, fun p y => (hQpos p).isNonneg.nonneg (L.symm y),
     hB.bounded_above_of_compact_support hBc⟩
@@ -106,7 +105,7 @@ theorem pullbackForm_fderiv_linearEquiv_self
     (Q : E →L[ℝ] E →L[ℝ] ℝ)
     (f : EuclideanSpace ℝ (Fin 2) → E)
     (x w : EuclideanSpace ℝ (Fin 2)) :
-    CheegerGromovCompactness.pullbackForm (Q, L.symm.toContinuousLinearMap)
+    Calculus.MapConvergence.pullbackForm (Q, L.symm.toContinuousLinearMap)
       (fderiv ℝ (L ∘ f) x w) (fderiv ℝ (L ∘ f) x w) =
       Q (fderiv ℝ f x w) (fderiv ℝ f x w) := by
   have hd : fderiv ℝ (L ∘ f) x =
@@ -154,8 +153,8 @@ theorem half_mul_le_of_le_two_mul {a b : ℝ} (h : a ≤ 2 * b) :
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T3Space M] in
 private theorem dirichletEnergyDensity_nonneg
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : EuclideanSpace ℝ (Fin 2) → M)
-    (x : EuclideanSpace ℝ (Fin 2)) : 0 ≤ dirichletEnergyDensity g u x := by
-  unfold dirichletEnergyDensity
+    (x : EuclideanSpace ℝ (Fin 2)) : 0 ≤ Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u x := by
+  unfold Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity
   exact div_nonneg
     (add_nonneg (DifferentialGeometry.metric_inner_self_nonneg g (u x) _) (DifferentialGeometry.metric_inner_self_nonneg g (u x) _))
     (by norm_num)
@@ -164,7 +163,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T3Space M] in
 theorem dirichletEnergyDensity_comp_orthonormalBasis
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (x : EuclideanSpace ℝ (Fin 2)) :
-    dirichletEnergyDensity g (fun y : EuclideanSpace ℝ (Fin 2) =>
+    Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (fun y : EuclideanSpace ℝ (Fin 2) =>
       U (Complex.orthonormalBasisOneI.repr.symm y)) x =
       diskMapEnergyDensity g U (Complex.orthonormalBasisOneI.repr.symm x) := by
   let e := Complex.orthonormalBasisOneI.repr.symm
@@ -197,7 +196,7 @@ private theorem dirichletEnergyDensity_le_of_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : EuclideanSpace ℝ (Fin 2) → M}
     {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
-    (x : EuclideanSpace ℝ (Fin 2)) : dirichletEnergyDensity g u x ≤ (C : ℝ) ^ 2 := by
+    (x : EuclideanSpace ℝ (Fin 2)) : Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u x ≤ (C : ℝ) ^ 2 := by
   let e := Complex.orthonormalBasisOneI.repr.symm
   let U : ℂ → M := fun z => u (e.symm z)
   have hU : ∀ z w, riemannianEDistOf g (U z) (U w) ≤ (C : ℝ≥0∞) * edist z w := by
@@ -206,8 +205,8 @@ private theorem dirichletEnergyDensity_le_of_lipschitz
   have hfun : (fun y : EuclideanSpace ℝ (Fin 2) => U (e y)) = u := by
     funext y
     exact congrArg u (e.symm_apply_apply y)
-  rw [show dirichletEnergyDensity g u x =
-      dirichletEnergyDensity g (fun y : EuclideanSpace ℝ (Fin 2) => U (e y)) x by rw [hfun]]
+  rw [show Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u x =
+      Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (fun y : EuclideanSpace ℝ (Fin 2) => U (e y)) x by rw [hfun]]
   rw [dirichletEnergyDensity_comp_orthonormalBasis g U x]
   exact diskMapEnergyDensity_le_of_lipschitz g hU (e x)
 
@@ -216,17 +215,17 @@ private theorem measurable_dirichletEnergyDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : EuclideanSpace ℝ (Fin 2) → M}
     {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y) :
-    Measurable (dirichletEnergyDensity g u) := by
+    Measurable (Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u) := by
   let e := Complex.orthonormalBasisOneI.repr.symm
   let U : ℂ → M := fun z => u (e.symm z)
   have hU : ∀ z w, riemannianEDistOf g (U z) (U w) ≤ (C : ℝ≥0∞) * edist z w := by
     intro z w
     simpa only [U, e.symm.isometry.edist_eq] using hu (e.symm z) (e.symm w)
   have hfun : (fun x : EuclideanSpace ℝ (Fin 2) =>
-      diskMapEnergyDensity g U (e x)) = dirichletEnergyDensity g u := by
+      diskMapEnergyDensity g U (e x)) = Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u := by
     funext x
     rw [← dirichletEnergyDensity_comp_orthonormalBasis g U x]
-    exact congrArg (fun w => dirichletEnergyDensity g w x)
+    exact congrArg (fun w => Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g w x)
       (by funext y; exact congrArg u (e.symm_apply_apply y))
   rw [← hfun]
   exact (measurable_diskMapEnergyDensity g (continuous_of_riemannian_lipschitz g hU)).comp
@@ -238,7 +237,7 @@ private theorem integrableOn_dirichletEnergyDensity_of_lipschitz
     {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
     (S : Set (EuclideanSpace ℝ (Fin 2))) [IsFiniteMeasure (volume.restrict S)] :
-    IntegrableOn (dirichletEnergyDensity g u) S := by
+    IntegrableOn (Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u) S := by
   apply Integrable.mono' (integrable_const ((C : ℝ) ^ 2))
     (measurable_dirichletEnergyDensity g hu).aestronglyMeasurable
   filter_upwards with x
@@ -254,7 +253,7 @@ private theorem norm_fderiv_comp_sq_le_dirichletEnergyDensity
       ‖(mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) Φ p v : F)‖ ≤ C * Real.sqrt (g.inner p v v))
     {u : EuclideanSpace ℝ (Fin 2) → M} {z : EuclideanSpace ℝ (Fin 2)}
     (hu : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E) u z) :
-    ‖fderiv ℝ (Φ ∘ u) z‖ ^ 2 ≤ 4 * (C : ℝ) ^ 2 * dirichletEnergyDensity g u z := by
+    ‖fderiv ℝ (Φ ∘ u) z‖ ^ 2 ≤ 4 * (C : ℝ) ^ 2 * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u z := by
   have hchain : fderiv ℝ (Φ ∘ u) z =
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) Φ (u z)).comp
         (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E) u z) := by
@@ -282,7 +281,7 @@ private theorem norm_fderiv_comp_sq_le_dirichletEnergyDensity
     (fderiv ℝ (Φ ∘ u) z)
   have h0 := hdir (EuclideanSpace.single 0 1)
   have h1 := hdir (EuclideanSpace.single 1 1)
-  unfold dirichletEnergyDensity
+  unfold Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity
   nlinarith
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -296,12 +295,12 @@ private theorem integral_norm_fderiv_comp_sq_le_dirichletEnergyDensity
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (K : ℝ≥0∞) * edist x y)
     {S : Set (EuclideanSpace ℝ (Fin 2))} (hS : volume S ≠ ⊤) :
     ∫ z in S, ‖fderiv ℝ (Φ ∘ u) z‖ ^ 2 ≤
-      4 * (C : ℝ) ^ 2 * ∫ z in S, dirichletEnergyDensity g u z := by
+      4 * (C : ℝ) ^ 2 * ∫ z in S, Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u z := by
   let : IsFiniteMeasure (volume.restrict S) := isFiniteMeasure_restrict.mpr hS
-  have hdensity : IntegrableOn (dirichletEnergyDensity g u) S :=
+  have hdensity : IntegrableOn (Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u) S :=
     integrableOn_dirichletEnergyDensity_of_lipschitz g hu S
   have hpoint : ∀ᵐ z ∂volume.restrict S,
-      ‖fderiv ℝ (Φ ∘ u) z‖ ^ 2 ≤ 4 * (C : ℝ) ^ 2 * dirichletEnergyDensity g u z := by
+      ‖fderiv ℝ (Φ ∘ u) z‖ ^ 2 ≤ 4 * (C : ℝ) ^ 2 * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u z := by
     filter_upwards [ae_restrict_of_ae (s := S)
       (ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g hu)] with z hz
     exact norm_fderiv_comp_sq_le_dirichletEnergyDensity g hΦ hC hz
@@ -322,14 +321,14 @@ private theorem sum_metric_mfderiv_plane
         (EuclideanSpace.single j 1))
       (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E) u x
         (EuclideanSpace.single j 1))) =
-      2 * dirichletEnergyDensity g u x := by
-  unfold dirichletEnergyDensity
+      2 * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g u x := by
+  unfold Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity
   rw [Fin.sum_univ_two]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_weighted_chart_energy_le_liminf
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -345,7 +344,7 @@ theorem exists_weighted_chart_energy_le_liminf
     (hLip : ∀ n, ∃ C : ℝ≥0, ∀ x y : EuclideanSpace ℝ (Fin 2),
       riemannianEDistOf g (u n x) (u n y) ≤ (C : ℝ≥0∞) * edist x y)
     (hae : ∀ᵐ z ∂volume.restrict Ω, Tendsto (fun n => u n z) atTop (𝓝 (v z)))
-    (henergy : ∀ n, (∫ z in Ω, dirichletEnergyDensity g (u n) z) ≤ A) :
+    (henergy : ∀ n, (∫ z in Ω, Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u n) z) ≤ A) :
     let P : M → EuclideanSpace ℝ (Fin m) := fun p => L (χ p • Φ.symm p)
     let B : M → EuclideanSpace ℝ (Fin m) →L[ℝ]
         EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ := fun p =>
@@ -357,7 +356,7 @@ theorem exists_weighted_chart_energy_le_liminf
         B (v x) (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))
           (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))) ≤
         liminf (fun n => ∫ z in Ω,
-          ρ (u n z) * dirichletEnergyDensity g (u n) z) atTop := by
+          ρ (u n z) * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u n) z) atTop := by
   classical
   let : IsFiniteMeasure (volume.restrict Ω) := isFiniteMeasure_restrict.mpr hvol
   let Fchart : M → E := fun p => χ p • Φ.symm p
@@ -366,7 +365,7 @@ theorem exists_weighted_chart_energy_le_liminf
     fun p => ρ p • pullbackMetricCoefficients g Φ (Φ.symm p)
   let B : M → EuclideanSpace ℝ (Fin m) →L[ℝ]
       EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ := fun p =>
-    CheegerGromovCompactness.pullbackForm (Q p, L.symm.toContinuousLinearMap)
+    Calculus.MapConvergence.pullbackForm (Q p, L.symm.toContinuousLinearMap)
   have hFchart : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ Fchart := by
     refine contMDiff_of_tsupport fun p hp => ?_
     have hpTarget : p ∈ Φ.target :=
@@ -438,7 +437,7 @@ theorem exists_weighted_chart_energy_le_liminf
       rw [dist_eq_norm]
       calc
         ‖F n x - F n y‖ ≤ ∑ i : Fin m, ‖(F n x - F n y) i‖ :=
-          DifferentialGeometry.Analysis.Sobolev.EuclideanMorrey.euclidean_norm_le_sum_norms
+          DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.euclidean_norm_le_sum_norms
             (d := m) (F n x - F n y)
         _ = ∑ i : Fin m, dist (F n x i) (F n y i) := by
           apply Finset.sum_congr rfl
@@ -482,7 +481,7 @@ theorem exists_weighted_chart_energy_le_liminf
       (Φ := fun p => P p i) (C := Ci i) (hΦ := hPi i) (hC := hCi i)
       (u := u n) (K := C n) (hu := hC n) (S := Ω) hvol
     have h' : (∫ x in Ω, ‖fderiv ℝ (fun x => F n x i) x‖ ^ 2) ≤
-        4 * (Ci i : ℝ) ^ 2 * ∫ x in Ω, dirichletEnergyDensity g (u n) x := by
+        4 * (Ci i : ℝ) ^ 2 * ∫ x in Ω, Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u n) x := by
       change (∫ x in Ω, ‖fderiv ℝ (fun x => (P (u n x)) i) x‖ ^ 2) ≤ _
       rw [show (fun x => (P (u n x)) i) =
         (fun p => (P p) i) ∘ u n from rfl]
@@ -508,7 +507,7 @@ theorem exists_weighted_chart_energy_le_liminf
       ((EuclideanSpace.proj i).continuous.comp hP.continuous) (D := D')
       (hD := hDcoord i) (U := u) (v := v)
       (fun n => (hcoordLip n i).continuous.aestronglyMeasurable) hae
-  let q : ℕ → ℝ := fun n => ∫ x in Ω, ρ (u n x) * dirichletEnergyDensity g (u n) x
+  let q : ℕ → ℝ := fun n => ∫ x in Ω, ρ (u n x) * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u n) x
   have hq0 (n : ℕ) : 0 ≤ q n := integral_nonneg fun x =>
     mul_nonneg (hρnonneg _) (dirichletEnergyDensity_nonneg g (u n) x)
   obtain ⟨Cρ, hCρ⟩ := hρsmooth.continuous.bounded_above_of_compact_support hρc
@@ -518,10 +517,10 @@ theorem exists_weighted_chart_energy_le_liminf
     (le_abs_self (ρ p)).trans ((hCρ p).trans (le_max_left Cρ 0))
   have hqBound (n : ℕ) : q n ≤ Dρ * A := by
     calc
-      q n ≤ ∫ x in Ω, Dρ * dirichletEnergyDensity g (u n) x := by
-        change (∫ x in Ω, ρ (u n x) * dirichletEnergyDensity g (u n) x) ≤ _
+      q n ≤ ∫ x in Ω, Dρ * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u n) x := by
+        change (∫ x in Ω, ρ (u n x) * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u n) x) ≤ _
         have hIntρ : IntegrableOn
-            (fun x => ρ (u n x) * dirichletEnergyDensity g (u n) x) Ω :=
+            (fun x => ρ (u n x) * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u n) x) Ω :=
           (integrableOn_dirichletEnergyDensity_of_lipschitz g (hC n) Ω).bdd_mul
             (hρsmooth.continuous.comp
               (continuous_of_riemannian_lipschitz g (hC n))).aestronglyMeasurable
@@ -533,7 +532,7 @@ theorem exists_weighted_chart_energy_le_liminf
             filter_upwards with x
             exact mul_le_mul_of_nonneg_right (hρle _)
               (dirichletEnergyDensity_nonneg g (u n) x))
-      _ = Dρ * ∫ x in Ω, dirichletEnergyDensity g (u n) x := integral_const_mul _ _
+      _ = Dρ * ∫ x in Ω, Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u n) x := integral_const_mul _ _
       _ ≤ Dρ * A := mul_le_mul_of_nonneg_left (henergy n) hDρ0
   obtain ⟨τ₀, hτ₀q, hτ₀⟩ := exists_seq_tendsto_liminf
     (isCoboundedUnder_ge_of_eventually_le atTop (Eventually.of_forall hqBound))
@@ -579,7 +578,7 @@ theorem exists_weighted_chart_energy_le_liminf
         (∑ j : Fin 2, Bseq n x
           (fderiv ℝ (f n) x (EuclideanSpace.single j 1))
           (fderiv ℝ (f n) x (EuclideanSpace.single j 1))) =
-        2 * (ρ (u (κ n) x) * dirichletEnergyDensity g (u (κ n)) x) := by
+        2 * (ρ (u (κ n) x) * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u (κ n)) x) := by
       filter_upwards [ae_restrict_of_ae (s := Ω)
         (ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g (hC (κ n)))] with x hx
       have hi (j : Fin 2) :
@@ -611,12 +610,12 @@ theorem exists_weighted_chart_energy_le_liminf
               (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E) (u (κ n)) x
                 (EuclideanSpace.single j 1)) :=
           (Finset.mul_sum _ _ _).symm
-        _ = ρ (u (κ n) x) * (2 * dirichletEnergyDensity g (u (κ n)) x) := by
+        _ = ρ (u (κ n) x) * (2 * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u (κ n)) x) := by
           rw [sum_metric_mfderiv_plane]
-        _ = 2 * (ρ (u (κ n) x) * dirichletEnergyDensity g (u (κ n)) x) := by ring
+        _ = 2 * (ρ (u (κ n) x) * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u (κ n)) x) := by ring
     have hquad := sum_integral_bilinear_fderiv_eq_of_ae (μ := volume.restrict Ω)
       (f n) (hFLip (κ n)) (Bseq n) (hBseq n) CB (fun x => hCB' _)
-      (fun x => ρ (u (κ n) x) * dirichletEnergyDensity g (u (κ n)) x) hpoint
+      (fun x => ρ (u (κ n) x) * Sobolev.Manifold.ChartEnergy.dirichletEnergyDensity g (u (κ n)) x) hpoint
     simpa only [q] using hquad
   have hlim2 : liminf (fun n => 2 * q (κ n)) atTop = 2 * liminf q atTop := by
     simpa only using (hqκ.const_mul 2).liminf_eq

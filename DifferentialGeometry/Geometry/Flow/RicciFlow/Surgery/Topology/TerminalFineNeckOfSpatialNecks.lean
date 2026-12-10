@@ -16,7 +16,8 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -29,7 +30,7 @@ theorem TerminalLimitMetric.exists_normalizedNeck_of_frequently_spatialNeck
     (hx : 0 < metricScalarAt L.metric x) {εc eps : ℝ} (hεc : 0 < εc) (hεc1 : εc < 1)
     (hfit : εc⁻¹ + 1 ≤ eps⁻¹)
     (h : ∃ᶠ t in 𝓝[<] s, Nonempty (Geometry.Neck.SpatialNeck (G.flow.metric t) eps x.val)) :
-    ∃ N : NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
+    ∃ N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
   obtain ⟨τ, hτ, hfreq⟩ := Filter.frequently_iff_seq_frequently.mp h
   obtain ⟨φ, hφ, hφP⟩ := extraction_of_frequently_atTop hfreq
   let neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.metric (τ (φ n))) eps x.val := fun n => (hφP n).some
@@ -46,9 +47,10 @@ theorem TerminalLimitMetric.exists_normalizedNeck_of_frequently_spatialNeck
     (hτ.comp hφ.tendsto_atTop) x hx hεc hεc1 hepsδ hfit _ hk neck).exists
   exact ⟨N, hN⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -77,7 +79,7 @@ theorem fineCutNecks_of_frequently_spatialNeck {εc eps Qc : ℝ} (hεc : 0 < ε
     hfit (h c e x hx hQ)
   exact ⟨εc, ⌊εc⁻¹⌋₊ + 1, N, hN, le_rfl, le_rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 end
 
@@ -89,19 +91,16 @@ open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -110,11 +109,11 @@ open DifferentialGeometry.Topology.ThreeManifold (exists_minimizingArm_of_edist_
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 private theorem exists_arm_mem_connectedComponentIn_compl_centralSphere
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x y : M}
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x y : M}
     (nk : SpatialNeck g eps x) {D : ℝ} (hD : 7 < D)
     (hy : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x y) :
     ∃ a : Topology.ThreeManifold.MinimizingArm g x, D / Real.sqrt (metricScalarAt g x) ≤ a.length ∧
@@ -168,7 +167,7 @@ private def separationTriple {M : Type u} (p x q : M) : ℕ → M
   | _ => q
 
 private theorem exists_minimizingArms_of_separating_centralSphere_of_le
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M}
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {D : ℝ} (hD : 28 ≤ D) {y z : M}
     (hy : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x y)
     (hz : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x z)
@@ -287,7 +286,7 @@ private theorem exists_minimizingArms_of_separating_centralSphere_of_le
     linarith
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_minimizingArms_of_separating_centralSphere
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M}
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (heps : eps ≤ 1 / 252) {D : ℝ} (hD : 0 < D) {y z : M}
     (hy : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x y)
     (hz : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x z)
@@ -311,9 +310,10 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_minimizingA
       exact heps
     exact exists_minimizingArms_of_separating_centralSphere_of_le hg nk (by linarith) hy hz hsep
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -329,17 +329,17 @@ theorem exists_strongNeck_threshold_of_separating_centralSphere
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
         (x : P.Carrier) (t : ℝ), t < s → Q₀ ≤ G.flow.scalar t x →
         a ≤ t - theta / G.flow.scalar t x →
-        Perelman.PhiAlmostNonnegative G.flow (Icc (t - theta / G.flow.scalar t x) t) Phi →
-        (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-          (B : Perelman.FlowMetricBall G.flow τ),
+        RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Icc (t - theta / G.flow.scalar t x) t) Phi →
+        (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+          (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t x ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
         ∀ {eps : ℝ} (nk : Geometry.Neck.SpatialNeck (G.flow.metric t) eps x), eps ≤ 1 / 252 →
         ∀ y z : P.Carrier,
-          D ≤ Real.sqrt (G.flow.scalar t x) * Geometry.Metric.metricDistance (G.flow.metric t) x y →
-          D ≤ Real.sqrt (G.flow.scalar t x) * Geometry.Metric.metricDistance (G.flow.metric t) x z →
+          D ≤ Real.sqrt (G.flow.scalar t x) * DifferentialGeometry.Geometry.Neck.metricDistance (G.flow.metric t) x y →
+          D ≤ Real.sqrt (G.flow.scalar t x) * DifferentialGeometry.Geometry.Neck.metricDistance (G.flow.metric t) x z →
           z ∉ connectedComponentIn (nk.map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ y →
-          Nonempty (StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) delta x t) := by
+          Nonempty (StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) delta x t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_minimizing_arms.{u} hdelta hdelta1 Real.pi_div_two_pos
       hkappa hrho hPhi
@@ -350,6 +350,6 @@ theorem exists_strongNeck_threshold_of_separating_centralSphere
       (RiemannianMetricComplete.of_compact _) nk heps hD hy hz hsep
   exact hthr P a s G x t hts hQ hwin hpinch hnc arms ell hell hlen hang
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
 end

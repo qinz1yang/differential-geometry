@@ -112,7 +112,7 @@ private theorem affine_energy_compactness
   have hsum (i : ι) (n : ℕ) : (∑ j : Fin d, eLpNorm
       (fun x => (Classical.choose (hu i n).2).weakGrad x j) 2 (volume.restrict Ω)) ≤
       ENNReal.ofReal (S i) :=
-    (gradient_coordinate_sum_le _).trans (ENNReal.ofReal_le_ofReal
+    (Elliptic.Euclidean.gradient_coordinate_sum_le _).trans (ENNReal.ofReal_le_ofReal
       ((mul_le_mul_of_nonneg_left (hgrad i n) (Nat.cast_nonneg _)).trans
         (le_add_of_nonneg_left (mul_nonneg hP (hR i)))))
   obtain ⟨φ, v, hφ, hvLp, hv, hlim, _, hvK⟩ :=
@@ -327,7 +327,7 @@ theorem integral_inner_weakGrad_smoothGrad_eq_zero_of_minimizer
     exact heq ▸ hv
   have hnorm (t : ℝ) : ‖DeGiorgi.gradLpOfWitness hu‖ ^ 2 ≤
       ‖DeGiorgi.gradLpOfWitness hu + t • DeGiorgi.gradLpOfWitness hφw‖ ^ 2 := by
-    rw [← gradLp_add_smul, norm_gradLpOfWitness_sq_eq_integral,
+    rw [← Elliptic.Euclidean.gradLp_add_smul, norm_gradLpOfWitness_sq_eq_integral,
       norm_gradLpOfWitness_sq_eq_integral]
     exact hmin _ (hvariation t) (hu.add (hφw.smul t))
   have hz := DifferentialGeometry.Analysis.InnerProductSpace.inner_eq_zero_of_forall_norm_sq_le_norm_add_smul _ _ hnorm

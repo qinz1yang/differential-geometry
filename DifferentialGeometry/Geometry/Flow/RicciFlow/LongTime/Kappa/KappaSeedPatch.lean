@@ -10,12 +10,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology BigOperators ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -25,7 +25,7 @@ theorem exists_terminal_preimage_of_past_seed_ball
     (hball : H.isParabolicallyRmControlledBall t p r)
     (hv : 0 ≤ v) (hvr : v ≤ r)
     (hclock : (a : ℝ) = (t : ℝ) - v ^ 2)
-    (trace : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+    (trace : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) p)
     (core R L : ℝ) (hR : 0 < R) (hRr : R < r) (hL : 0 < L)
     (hdistortion : Real.exp (2 * (3 / r ^ 2) * v ^ 2) ≤ L ^ 2)
@@ -39,7 +39,7 @@ theorem exists_terminal_preimage_of_past_seed_ball
         riemannianEDistOf g O y < ENNReal.ofReal core →
         ∃ x' : (H.stageAt t).Carrier,
           riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x' ≤ ENNReal.ofReal R ∧
-          ∃ A : BackwardPointTrace H (H.activeStage b) (H.activeStage t)
+          ∃ A : Surgery.Topology.BackwardPointTrace H (H.activeStage b) (H.activeStage t)
               (H.activeStage_mono (hba.trans hat)) x',
             A.isRmControlled (hat := hba.trans hat) r ∧
             A.point first (H.activeStage_mono hba) (H.activeStage_mono hat) = y := by
@@ -62,7 +62,7 @@ theorem exists_terminal_preimage_of_past_seed_ball
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
   let pU : U := ⟨p, hpU⟩
-  let sourceTrace : BackwardPointTrace H (H.activeStage a0) (H.activeStage t)
+  let sourceTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage a0) (H.activeStage t)
       (H.activeStage_mono ha0t) p :=
     { point := fun k hk hl => f ⟨k, hk, hl⟩ pU
       endpoint_eq := hlast pU
@@ -82,16 +82,16 @@ theorem exists_terminal_preimage_of_past_seed_ball
     rw [← hclock]
     exact hmetric j a ⟨ha0a, hat⟩ (H.activeStage_mem a)
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hRic (s : ℝ) (hs : s ∈ Icc (a0 : ℝ) (t : ℝ)) (x : U)
-      (z : TangentSpace ThreeModel x) :
+      (z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
       |ricciTensor (S.metric s) x z z| ≤
         (3 / r ^ 2) * (S.metric s).inner x z z := by
     have hnorm := DifferentialGeometry.Analysis.Calculus.sqrt_le_inv_sq_of_pow_four_mul_le hr
       (normSq0S_nonneg (S.metric s) x 4 (metricRm04At (S.metric s) x))
       (hRm s hs x)
     have hraw := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_apply_le_finrank_mul_norm (S.metric s) x z
-    have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     calc
       _ ≤ 3 * Real.sqrt (normSq0S (S.metric s) x 4
@@ -105,7 +105,7 @@ theorem exists_terminal_preimage_of_past_seed_ball
   have htime : (t : ℝ) - (a : ℝ) = v ^ 2 := by rw [hclock]; ring
   have hexp : Real.exp (2 * (3 / r ^ 2) * ((t : ℝ) - (a : ℝ))) ≤ L ^ 2 := by
     simpa only [htime] using hdistortion
-  have hcompare (x : U) (z : TangentSpace ThreeModel x) :
+  have hcompare (x : U) (z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
       (S.metric t).inner x z z ≤
         L ^ 2 * (localPullMetric g (f j) (hf j)).inner x z z := by
     have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.metric
@@ -127,10 +127,10 @@ theorem exists_terminal_preimage_of_past_seed_ball
     rw [hterminal]
     simpa only [localPullMetric_subtype_val] using hc
   let V := (hf j).image
-  let e : U ≃ₘ⟮ThreeModel, ThreeModel⟯ V :=
+  let e : U ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V :=
     DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage (f j) (hf j) (hinj j)
-  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V ⟨e pU⟩
-  let Φ : PartialDiffeomorph ThreeModel ThreeModel U (H.stage first).Carrier ∞ :=
+  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel V ⟨e pU⟩
+  let Φ : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel U (H.stage first).Carrier ∞ :=
     e.toPartialDiffeomorph.trans iV
   have hΦ : (Φ : U → (H.stage first).Carrier) = f j := rfl
   have hsource : Φ.source = univ := by
@@ -157,7 +157,7 @@ theorem exists_terminal_preimage_of_past_seed_ball
     change x.val ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r
     rw [← hU]
     exact x.property)
-  let mapTrace : BackwardPointTrace H (H.activeStage a0) (H.activeStage t)
+  let mapTrace : Surgery.Topology.BackwardPointTrace H (H.activeStage a0) (H.activeStage t)
       (H.activeStage_mono ha0t) x.val :=
     { point := fun k hk hl => f ⟨k, hk, hl⟩ x
       endpoint_eq := hlast x
@@ -170,7 +170,7 @@ theorem exists_terminal_preimage_of_past_seed_ball
   rw [hterminal] at hxS
   exact ⟨x.val, (riemannianEDistOf_le_restrictOpen _ U pU x).trans hxS, A, hA, hEndpoint⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -179,7 +179,7 @@ open DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem isParabolicallyRmControlledBall_of_seed {H : ObservedHistory.{u}}
+theorem isParabolicallyRmControlledBall_of_seed {H : EventData.ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r : ℝ}
     (hseed : hasSmallParabolicCurvature H t p r) : H.isParabolicallyRmControlledBall t p r := by
   obtain ⟨hr, a, hat, ha, htraces⟩ := hseed

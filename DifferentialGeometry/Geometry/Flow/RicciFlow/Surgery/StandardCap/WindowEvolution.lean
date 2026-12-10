@@ -10,12 +10,13 @@ section
 
 noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -24,12 +25,12 @@ theorem exists_common_flow_of_normalized_incoming_window
     (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
     (hG : ∀ t ∈ Ico (H.time last) s, G.flow.metric t = H.stageMetric last t)
     {D q : ℝ} (hq : 0 < q)
-    (J : standardCapWindow D → (H.stage first).Carrier)
-    (Ξ : standardCapWindow D → H.backwardSurvivorIncomingDomain first last hle G)
-    (hΞs : IsSmoothEmbedding ThreeModel ThreeModel ∞ Ξ)
-    (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
+    (J : StaticCap.standardCapWindow D → (H.stage first).Carrier)
+    (Ξ : StaticCap.standardCapWindow D → H.backwardSurvivorIncomingDomain first last hle G)
+    (hΞs : IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ)
+    (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ)
     (hbirth : ∀ y, H.backwardSurvivorMap first last hle first le_rfl hle (Ξ y).val = J y)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+    (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.backwardSurvivorIncomingDomain first last hle G))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
       ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -37,27 +38,27 @@ theorem exists_common_flow_of_normalized_incoming_window
           (H.backwardSurvivorIncomingDomain first last hle G))
     (hlast : ∀ t ∈ Icc (H.time last) s,
       gflow t = H.backwardSurvivorIncomingMetric first last hle G L t)
-    (F : SolutionFamily (I := ThreeModel) (M := standardCapWindow D))
+    (F : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := StaticCap.standardCapWindow D))
     (hFmetric : ∀ t, F.metric t =
       localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Ξ hΞ) :
-    ∃ f : (j : H.StageInterval first last) → standardCapWindow D → (H.stage j.val).Carrier,
-      ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+    ∃ f : (j : H.StageInterval first last) → StaticCap.standardCapWindow D → (H.stage j.val).Carrier,
+      ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
         (∀ j, Function.Injective (f j)) ∧
         f ⟨first, le_rfl, hle⟩ = J ∧
         (∀ (i : Fin H.eventCount) (hi : first ≤ i.castSucc) (hl : i.succ ≤ last),
-          ∀ y : standardCapWindow D,
+          ∀ y : StaticCap.standardCapWindow D,
             (H.event i).RegularCrossing
               (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ y)
               (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ y)) ∧
-        ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
-          IsSolutionOn S (RealTimeInterval.closed (H.time first) s
+        ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := StaticCap.standardCapWindow D),
+          IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (H.time first) s
               ((H.time_strictMono.monotone hle).trans G.lt.le)) ∧
           (∀ j : H.StageInterval first last, ∀ t ∈ H.stageDomain j.val,
             t < s → S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
           (∀ t ∈ Icc 0 (q * (s - H.time first)),
             scaleMetric q hq (S.metric (H.time first + t / q)) = F.metric t) ∧
-          ∃ (Φ : standardCapWindow D → G.terminalRegularOpen)
-            (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
+          ∃ (Φ : StaticCap.standardCapWindow D → G.terminalRegularOpen)
+            (hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ),
             Subtype.val ∘ Φ = f ⟨last, hle, le_rfl⟩ ∧
             Φ = H.backwardSurvivorIncomingMap first last hle G ∘ Ξ ∧
             S.metric s = localPullMetric L.metric Φ hΦ := by
@@ -65,15 +66,15 @@ theorem exists_common_flow_of_normalized_incoming_window
     (hG (H.time last) ⟨le_rfl, G.lt⟩).trans (H.stageMetric_initial last)
   obtain ⟨g₀, hslabs₀, hlast₀, _, hsol⟩ :=
     H.exists_backwardSurvivorIncoming_isSolutionOn first last hle G L hinit
-  let S₀ : SolutionFamily (I := ThreeModel)
+  let S₀ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
       (M := H.backwardSurvivorIncomingDomain first last hle G) := { metric := g₀ }
   have heq (t : ℝ) (ht : t ∈ Icc (H.time first) s) : g₀ t = gflow t :=
     H.backwardSurvivorIncomingMetric_eq_of_common_piecewise_flow first last hle G L g₀ gflow
       hslabs₀ hslabs hlast₀ hlast ht
-  let f (j : H.StageInterval first last) : standardCapWindow D → (H.stage j.val).Carrier :=
+  let f (j : H.StageInterval first last) : StaticCap.standardCapWindow D → (H.stage j.val).Carrier :=
     (H.backwardSurvivorMap first last hle j.val j.property.1 j.property.2 ∘ Subtype.val) ∘ Ξ
   have hf (j : H.StageInterval first last) :
-      IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j) :=
+      IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j) :=
     isLocalDiffeomorph_comp
       (isLocalDiffeomorph_comp
         (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j.val j.property.1 j.property.2)
@@ -86,11 +87,11 @@ theorem exists_common_flow_of_normalized_incoming_window
     exact H.backwardSurvivorMap_crossing first last hle i hi hl (Ξ y).val
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorDomain first last hle).isOpen)
   let : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
   let S := S₀.localPullback Ξ hΞ
   refine ⟨S, hsol.localPullback Ξ hΞ, ?_, ?_, ?_⟩
@@ -114,7 +115,7 @@ theorem exists_common_flow_of_normalized_incoming_window
     change scaleMetric q hq (localPullMetric (g₀ _) Ξ hΞ) = _
     rw [← localPullMetric_scaleMetric, heq _ hclock, hFmetric]
   · let Φ := H.backwardSurvivorIncomingMap first last hle G ∘ Ξ
-    have hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ :=
+    have hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ :=
       isLocalDiffeomorph_comp (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G) hΞ
     refine ⟨Φ, hΦ, ?_, rfl, ?_⟩
     · funext y
@@ -140,22 +141,22 @@ theorem exists_uniform_prepared_cap_common_flow_of_backward_trace
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A}
         {Dbig : ℝ} {m : ℕ} {ζ : ℝ}
-        (w : StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
+        (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
         (hR : R ≤ Dbig), m₀ ≤ m → ζ ≤ ζ₀ →
       let hDD : D ≤ Dbig := by linarith;
-      let inc : standardCapWindow D → standardCapWindow Dbig :=
+      let inc : StaticCap.standardCapWindow D → StaticCap.standardCapWindow Dbig :=
         TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)));
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
       (∀ t ∈ Ico (H.time last) s, G.flow.metric t = H.stageMetric last t) →
-      ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
+      ∀ (Jbig : StaticCap.standardCapWindow Dbig → (H.stage first).Carrier),
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Jbig →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), 0 < q₀ → q₀ ≤ Cbirth * q → 1 ≤ a₀ * q →
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
-        q * (H.initialMetric first).inner (Jbig x) (mfderiv ThreeModel ThreeModel Jbig x v)
-          (mfderiv ThreeModel ThreeModel Jbig x z)) →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
+        q * (H.initialMetric first).inner (Jbig x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x z)) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → ∀ b, (records j).delta b ≤ δ₀) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -167,43 +168,43 @@ theorem exists_uniform_prepared_cap_common_flow_of_backward_trace
         q₀ < G.flow.scalar t x →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2) →
       q * (s - H.time first) ≤ Θ →
-      ∀ (z : standardCapWindow D) (x : (H.stage last).Carrier)
-        (Atrace : BackwardPointTrace H first last hle x),
+      ∀ (z : StaticCap.standardCapWindow D) (x : (H.stage last).Carrier)
+        (Atrace : Surgery.Topology.BackwardPointTrace H first last hle x),
         Atrace.point first le_rfl hle = Jbig (inc z) →
-    ∃ f : (j : H.StageInterval first last) → standardCapWindow D → (H.stage j.val).Carrier,
-      ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+    ∃ f : (j : H.StageInterval first last) → StaticCap.standardCapWindow D → (H.stage j.val).Carrier,
+      ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
         (∀ j, Function.Injective (f j)) ∧
         f ⟨first, le_rfl, hle⟩ = Jbig ∘ inc ∧
         (∀ (i : Fin H.eventCount) (hi : first ≤ i.castSucc) (hl : i.succ ≤ last),
-          ∀ y : standardCapWindow D,
+          ∀ y : StaticCap.standardCapWindow D,
             (H.event i).RegularCrossing
               (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ y)
               (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ y)) ∧
-        ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
-          IsSolutionOn S (RealTimeInterval.closed (H.time first) s
+        ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := StaticCap.standardCapWindow D),
+          IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (H.time first) s
               ((H.time_strictMono.monotone hle).trans G.lt.le)) ∧
           (∀ j : H.StageInterval first last, ∀ t ∈ H.stageDomain j.val,
             t < s → S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
-          (∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : standardCapWindow D,
+          (∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : StaticCap.standardCapWindow D,
             normSq0S (scaleMetric q hq (S.metric (H.time first + t / q))) y 4
               (metricRm04At (scaleMetric q hq (S.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
             |metricScalarAt (scaleMetric q hq (S.metric (H.time first + t / q))) y| ≤ Creset) ∧
-          ∃ (Φ : standardCapWindow D → G.terminalRegularOpen)
-            (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
+          ∃ (Φ : StaticCap.standardCapWindow D → G.terminalRegularOpen)
+            (hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ),
             Subtype.val ∘ Φ = f ⟨last, hle, le_rfl⟩ ∧
             (Φ z).val = x ∧
             S.metric s = localPullMetric L.metric Φ hΦ ∧
           ∃ Q : StandardSolution,
             ENNReal.ofReal (q * (s - H.time first)) < Q.val.lifetime ∧
             ∀ t ∈ Icc 0 (q * (s - H.time first)),
-              (∀ j ≤ N, ∀ y : standardCapWindow D,
+              (∀ j ≤ N, ∀ y : StaticCap.standardCapWindow D,
                 metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
-                  ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                  (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
-              ∀ j ≤ 2, ∀ y : standardCapWindow D,
+                  ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                  (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < ε) ∧
+              ∀ j ≤ 2, ∀ y : StaticCap.standardCapWindow D,
                 metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
-                  ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                  (StandardCap.metric.restrictOpen (standardCapWindow D)) y < η := by
+                  ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                  (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hwindow⟩ :=
     exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace.{u, uE, uH, uM}
       Θ C hΘ hΘ1
@@ -249,21 +250,21 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A}
         {Dbig : ℝ} {m : ℕ} {ζ : ℝ}
-        (w : StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
+        (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
         (hR : R ≤ Dbig), m₀ ≤ m → ζ ≤ ζ₀ →
       let hDD : D ≤ Dbig := by linarith;
-      let inc : standardCapWindow D → standardCapWindow Dbig :=
+      let inc : StaticCap.standardCapWindow D → StaticCap.standardCapWindow Dbig :=
         TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)));
       ∀ (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
         (t : Icc (0 : ℝ) H.horizon) (hbirth : H.time first < t.val),
-      ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
+      ∀ (Jbig : StaticCap.standardCapWindow Dbig → (H.stage first).Carrier),
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Jbig →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), 0 < q₀ → q₀ ≤ Cbirth * q → 1 ≤ a₀ * q →
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
-        q * (H.initialMetric first).inner (Jbig x) (mfderiv ThreeModel ThreeModel Jbig x v)
-          (mfderiv ThreeModel ThreeModel Jbig x z)) →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
+        q * (H.initialMetric first).inner (Jbig x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x z)) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ H.activeStage t → ∀ b, (records j).delta b ≤ δ₀) →
       (∀ j : Fin (H.eventCount + 1), first ≤ j → j ≤ H.activeStage t →
@@ -277,7 +278,7 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
       let stop : Icc (0 : ℝ) H.horizon :=
         ⟨s, (H.time_nonneg first).trans hs.le, (min_le_left _ _).trans t.property.2⟩;
       let hfs : first ≤ H.activeStage stop := H.le_activeStage stop first hs.le;
-      ∀ z : standardCapWindow D,
+      ∀ z : StaticCap.standardCapWindow D,
         Jbig (inc z) ∈ range (H.backwardSurvivorMap first (H.activeStage stop) hfs first le_rfl hfs) →
       q * (s - H.time first) ≤ Θ ∧
       (q * (s - H.time first) = Θ ∨ s = t.val) ∧
@@ -287,40 +288,40 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
         (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
         s ≤ H.stageEndTime last ∧
         (∀ v : ℝ, G.flow.metric v = H.stageMetric last v) ∧
-    ∃ f : (j : H.StageInterval first last) → standardCapWindow D → (H.stage j.val).Carrier,
-      ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+    ∃ f : (j : H.StageInterval first last) → StaticCap.standardCapWindow D → (H.stage j.val).Carrier,
+      ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
         (∀ j, Function.Injective (f j)) ∧
         f ⟨first, le_rfl, hle⟩ = Jbig ∘ inc ∧
         (∀ (i : Fin H.eventCount) (hi : first ≤ i.castSucc) (hl : i.succ ≤ last),
-          ∀ y : standardCapWindow D,
+          ∀ y : StaticCap.standardCapWindow D,
             (H.event i).RegularCrossing
               (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ y)
               (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ y)) ∧
-        ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
-          IsSolutionOn S (RealTimeInterval.closed (H.time first) s
+        ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := StaticCap.standardCapWindow D),
+          IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (H.time first) s
               ((H.time_strictMono.monotone hle).trans G.lt.le)) ∧
           (∀ j : H.StageInterval first last, ∀ t ∈ H.stageDomain j.val,
             t < s → S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
-          (∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : standardCapWindow D,
+          (∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : StaticCap.standardCapWindow D,
             normSq0S (scaleMetric q hq (S.metric (H.time first + t / q))) y 4
               (metricRm04At (scaleMetric q hq (S.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
             |metricScalarAt (scaleMetric q hq (S.metric (H.time first + t / q))) y| ≤ Creset) ∧
-          ∃ (Φ : standardCapWindow D → G.terminalRegularOpen)
-            (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
+          ∃ (Φ : StaticCap.standardCapWindow D → G.terminalRegularOpen)
+            (hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ),
             Subtype.val ∘ Φ = f ⟨last, hle, le_rfl⟩ ∧
             (Φ z).val = H.backwardSurvivorMap first (H.activeStage stop) hfs last hle hla y ∧
             S.metric s = localPullMetric L.metric Φ hΦ ∧
           ∃ Q : StandardSolution,
             ENNReal.ofReal (q * (s - H.time first)) < Q.val.lifetime ∧
             ∀ t ∈ Icc 0 (q * (s - H.time first)),
-              (∀ j ≤ N, ∀ y : standardCapWindow D,
+              (∀ j ≤ N, ∀ y : StaticCap.standardCapWindow D,
                 metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
-                  ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                  (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
-              ∀ j ≤ 2, ∀ y : standardCapWindow D,
+                  ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                  (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < ε) ∧
+              ∀ j ≤ 2, ∀ y : StaticCap.standardCapWindow D,
                 metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
-                  ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                  (StandardCap.metric.restrictOpen (standardCapWindow D)) y < η := by
+                  ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                  (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hflow⟩ :=
     exists_uniform_prepared_cap_common_flow_of_backward_trace.{u, uE, uH, uM}
       Θ C hΘ hΘ1
@@ -349,9 +350,9 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
   obtain ⟨last, hle, hla, G, ⟨L⟩, hsend, hG, hregular⟩ :=
     H.exists_incoming_prefix first stop hs
   have hlt : last ≤ H.activeStage t := hla.trans (H.activeStage_mono hsTarget)
-  let Atr : BackwardPointTrace H first (H.activeStage stop) hfs y.val :=
+  let Atr : Surgery.Topology.BackwardPointTrace H first (H.activeStage stop) hfs y.val :=
     Classical.choice y.property
-  let Atrace : BackwardPointTrace H first last hle (Atr.point last hle hla) :=
+  let Atrace : Surgery.Topology.BackwardPointTrace H first last hle (Atr.point last hle hla) :=
     Atr.restrictLast hle hla
   have hanchor : Atrace.point first le_rfl hle = Jbig (inc z) := by
     exact (H.backwardSurvivorMap_eq_point first (H.activeStage stop) hfs
@@ -395,7 +396,7 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
   exact hmarked.trans (H.backwardSurvivorMap_eq_point first (H.activeStage stop) hfs
     last hle hla y Atr).symm
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 end
 
@@ -405,10 +406,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u uE uH uM
 
 theorem exists_uniform_first_cap_discarding_event_of_not_surviving
@@ -426,20 +428,20 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A}
         {Dbig : ℝ} {m : ℕ} {ζ : ℝ}
-        (w : StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
+        (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
         (hR : R ≤ Dbig), m₀ ≤ m → ζ ≤ ζ₀ →
       let hDD : D ≤ Dbig := by linarith;
-      let inc : standardCapWindow D → standardCapWindow Dbig :=
+      let inc : StaticCap.standardCapWindow D → StaticCap.standardCapWindow Dbig :=
         TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)));
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last),
-      ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
+      ∀ (Jbig : StaticCap.standardCapWindow Dbig → (H.stage first).Carrier),
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Jbig →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), 0 < q₀ → q₀ ≤ Cbirth * q → 1 ≤ a₀ * q →
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
-        q * (H.initialMetric first).inner (Jbig x) (mfderiv ThreeModel ThreeModel Jbig x v)
-          (mfderiv ThreeModel ThreeModel Jbig x z)) →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
+        q * (H.initialMetric first).inner (Jbig x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x z)) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → ∀ b, (records j).delta b ≤ δ₀) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -448,37 +450,37 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
           |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
             C * (H.event j).incoming.flow.scalar t x ^ 2) →
       q * (H.time last - H.time first) ≤ Θ →
-      (¬ Jbig '' {x : standardCapWindow Dbig | ‖x.val‖ ≤ a} ⊆
+      (¬ Jbig '' {x : StaticCap.standardCapWindow Dbig | ‖x.val‖ ≤ a} ⊆
         range (H.backwardSurvivorMap first last hle first le_rfl hle)) →
       ∃ (i : Fin H.eventCount) (hf : first ≤ i.castSucc), i.succ ≤ last ∧
         (∀ (j : Fin (H.eventCount + 1)) (hj : first ≤ j), j ≤ i.castSucc →
-          Jbig '' {x : standardCapWindow Dbig | ‖x.val‖ ≤ a} ⊆
+          Jbig '' {x : StaticCap.standardCapWindow Dbig | ‖x.val‖ ≤ a} ⊆
             range (H.backwardSurvivorMap first j hj first le_rfl hj)) ∧
-      ∃ Ξ : standardCapWindow D → H.backwardSurvivorIncomingDomain first i.castSucc hf (H.event i).incoming,
-          IsSmoothEmbedding ThreeModel ThreeModel ∞ Ξ ∧
+      ∃ Ξ : StaticCap.standardCapWindow D → H.backwardSurvivorIncomingDomain first i.castSucc hf (H.event i).incoming,
+          IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ ∧
           (∀ y, H.backwardSurvivorMap first i.castSucc hf first le_rfl hf (Ξ y).val = (Jbig ∘ inc) y) ∧
-          ∃ (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
-            (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+          ∃ (hΞ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ)
+            (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
               (H.backwardSurvivorIncomingDomain first i.castSucc hf (H.event i).incoming))
-            (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
+            (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := StaticCap.standardCapWindow D)),
             (∀ (j : Fin H.eventCount) (hj : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
               ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
                 gflow t = (H.backwardSurvivorSlabMetric first i.castSucc hf j hj hl t).restrictOpen
                   (H.backwardSurvivorIncomingDomain first i.castSucc hf (H.event i).incoming)) ∧
             (∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
               gflow t = H.backwardSurvivorIncomingMetric first i.castSucc hf (H.event i).incoming (H.event i).terminal t) ∧
-            IsSolutionOn S (RealTimeInterval.closed 0 (q * (H.time i.succ - H.time first))
+            IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed 0 (q * (H.time i.succ - H.time first))
                 (by have ht := H.time_strictMono (hf.trans_lt i.castSucc_lt_succ); positivity)) ∧ S.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
             (∀ t, S.metric t =
               localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Ξ hΞ) ∧
-            (∀ (y : standardCapWindow D) (j k : Fin (Module.finrank ℝ ThreeSpace)),
-              ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-                (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.metric z.1) y z.2 j k)
+            (∀ (y : StaticCap.standardCapWindow D) (j k : Fin (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)),
+              ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.Manifold.Background.ThreeModel) 𝓘(ℝ) ∞
+                (fun z : ℝ × StaticCap.standardCapWindow D => chartGramMatrix (S.metric z.1) y z.2 j k)
                 (Icc 0 (q * (H.time i.succ - H.time first)) ×ˢ
-                  (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet)) ∧
-            (∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)), ∀ y : standardCapWindow D,
+                  (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel) y).baseSet)) ∧
+            (∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)), ∀ y : StaticCap.standardCapWindow D,
               normSq0S (S.metric t) y 4 (S.rm04 t y) ≤ P ^ 2 ∧ |S.scalar t y| ≤ Creset) ∧
-            (∀ y : standardCapWindow D, ‖y.val‖ ≤ a →
+            (∀ y : StaticCap.standardCapWindow D, ‖y.val‖ ≤ a →
               ∃ z : (H.event i).transition.trace.tubes.core,
                 z.val = (H.backwardSurvivorIncomingMap first i.castSucc hf (H.event i).incoming (Ξ y)).val ∧
                 ∃ d : (H.event i).discarded.Carrier,
@@ -486,17 +488,17 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
                     ((H.event i).transition.trace.capping.coreInclusion z) = Sum.inr d) ∧
             ∃ Q : StandardSolution, ENNReal.ofReal (q * (H.time i.succ - H.time first)) < Q.val.lifetime ∧
               ∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)),
-                (∀ j ≤ N, ∀ y : standardCapWindow D,
+                (∀ j ≤ N, ∀ y : StaticCap.standardCapWindow D,
                   metricDerivNorm j (S.metric t)
-                    ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
-                ∀ j ≤ 2, ∀ y : standardCapWindow D,
+                    ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < ε) ∧
+                ∀ j ≤ 2, ∀ y : StaticCap.standardCapWindow D,
                   metricDerivNorm j (S.metric t)
-                    ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε := by
+                    ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                    (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < ε := by
   rcases exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace Θ C hΘ hΘ1 with
     ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hwindow⟩
-  rcases exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_metric_close Θ hΘ.le hΘ1 with
+  rcases Surgery.StandardCap.exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_metric_close Θ hΘ.le hΘ1 with
     ⟨Rtip, εtip, hRtip, hεtip, hcross⟩
   refine ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, ?_⟩
   intro E H₀ _ _ _ _ _ I _ a Rtarget ε ha hε N
@@ -517,9 +519,9 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
   intro M _ _ _ _ g x₀ δ k d A hA Dbig m ζ w hR hm hζ hDD inc
     H first last hle Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero
     parameters records hfixed hlower hdelta hderiv htime hnot
-  let X := {x : standardCapWindow Dbig // ‖x.val‖ ≤ a}
+  let X := {x : StaticCap.standardCapWindow Dbig // ‖x.val‖ ≤ a}
   let J : X → (H.stage first).Carrier := fun x => Jbig x.val
-  have hrange : range J = Jbig '' {x : standardCapWindow Dbig | ‖x.val‖ ≤ a} := by
+  have hrange : range J = Jbig '' {x : StaticCap.standardCapWindow Dbig | ‖x.val‖ ≤ a} := by
     ext x
     constructor
     · rintro ⟨y, rfl⟩
@@ -528,7 +530,7 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
       exact ⟨⟨y, hy⟩, rfl⟩
   rcases H.exists_first_event_trace_without_regularCrossing first last hle J (by rwa [hrange]) with
     ⟨i, hf, hil, hpast, zbad, p, Atrace, hbirthTrace, hbad⟩
-  let z : standardCapWindow D := ⟨zbad.val.val, by
+  let z : StaticCap.standardCapWindow D := ⟨zbad.val.val, by
     change ‖zbad.val.val‖ < D + 1
     have hz := zbad.property
     change ‖zbad.val.val‖ ≤ a at hz
@@ -553,7 +555,7 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
   let age := q * (H.time i.succ - H.time first)
   have hage : 0 < age := mul_pos hq (sub_pos.mpr (H.time_strictMono (hf.trans_lt i.castSucc_lt_succ)))
   let Φ := H.backwardSurvivorIncomingMap first i.castSucc hf (H.event i).incoming ∘ Ξ
-  have hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ :=
+  have hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ :=
     isLocalDiffeomorph_comp (H.backwardSurvivorIncomingMap_isLocalDiffeomorph _ _ _ _) hΞ
   have hΦinj : Injective Φ :=
     (H.backwardSurvivorIncomingMap_injective _ _ _ _).comp hΞs.isEmbedding.injective
@@ -567,7 +569,7 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
     rw [localPullMetric_scaleMetric, localPullMetric_scaleMetric]
     apply congrArg (scaleMetric q hq)
     simp only [localPullMetric, Φ, SmoothRiemannianMetric.pullbackOfImmersion_comp]
-  have hcp := fun (x : standardCapWindow D) (_ : ‖x.val‖ < D) (j : ℕ) (hj : j ≤ 2) => by
+  have hcp := fun (x : StaticCap.standardCapWindow D) (_ : ‖x.val‖ < D) (j : ℕ) (hj : j ≤ 2) => by
     have hc := ((hclose age ⟨hage.le, le_rfl⟩).2 j hj x).le.trans (min_le_right _ _)
     rw [hmet] at hc
     exact hc
@@ -575,7 +577,7 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
     (fun c => (hdelta i hf hil c).trans (min_le_right _ _)) Rtip D le_rfl (le_max_right _ _)
     (by have hBD : b + 2 ≤ D := le_max_left _ _; linarith only [hBD])
     Q age ⟨hage.le, htimei⟩ Φ hΦ hΦinj q hq hcp
-  have hdiscard : ∀ x ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ b},
+  have hdiscard : ∀ x ∈ Φ '' {x : StaticCap.standardCapWindow D | ‖x.val‖ ≤ b},
       ∃ z : (H.event i).transition.trace.tubes.core, z.val = x.val ∧
         ∃ d : (H.event i).discarded.Carrier,
           (H.event i).transition.trace.presentation ((H.event i).transition.trace.capping.coreInclusion z) = Sum.inr d := by
@@ -596,9 +598,10 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
   · intro t ht
     exact ⟨(hclose t ht).1, fun j hj y => ((hclose t ht).2 j hj y).trans_le (min_le_left _ _)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u uE uH uM
 
@@ -617,20 +620,20 @@ theorem exists_uniform_first_cap_discarding_common_flow_of_not_surviving
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A}
         {Dbig : ℝ} {m : ℕ} {ζ : ℝ}
-        (w : StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
+        (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
         (hR : R ≤ Dbig), m₀ ≤ m → ζ ≤ ζ₀ →
       let hDD : D ≤ Dbig := by linarith;
-      let inc : standardCapWindow D → standardCapWindow Dbig :=
+      let inc : StaticCap.standardCapWindow D → StaticCap.standardCapWindow Dbig :=
         TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)));
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last),
-      ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
+      ∀ (Jbig : StaticCap.standardCapWindow Dbig → (H.stage first).Carrier),
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Jbig →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), 0 < q₀ → q₀ ≤ Cbirth * q → 1 ≤ a₀ * q →
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
-        q * (H.initialMetric first).inner (Jbig x) (mfderiv ThreeModel ThreeModel Jbig x v)
-          (mfderiv ThreeModel ThreeModel Jbig x z)) →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
+        q * (H.initialMetric first).inner (Jbig x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x z)) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → ∀ b, (records j).delta b ≤ δ₀) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -639,38 +642,38 @@ theorem exists_uniform_first_cap_discarding_common_flow_of_not_surviving
           |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
             C * (H.event j).incoming.flow.scalar t x ^ 2) →
       q * (H.time last - H.time first) ≤ Θ →
-      (¬ Jbig '' {x : standardCapWindow Dbig | ‖x.val‖ ≤ a} ⊆
+      (¬ Jbig '' {x : StaticCap.standardCapWindow Dbig | ‖x.val‖ ≤ a} ⊆
         range (H.backwardSurvivorMap first last hle first le_rfl hle)) →
       ∃ (i : Fin H.eventCount) (hf : first ≤ i.castSucc), i.succ ≤ last ∧
         (∀ (j : Fin (H.eventCount + 1)) (hj : first ≤ j), j ≤ i.castSucc →
-          Jbig '' {x : standardCapWindow Dbig | ‖x.val‖ ≤ a} ⊆
+          Jbig '' {x : StaticCap.standardCapWindow Dbig | ‖x.val‖ ≤ a} ⊆
             range (H.backwardSurvivorMap first j hj first le_rfl hj)) ∧
-      ∃ f : (j : H.StageInterval first i.castSucc) → standardCapWindow D → (H.stage j.val).Carrier,
-        ∃ hfmap : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+      ∃ f : (j : H.StageInterval first i.castSucc) → StaticCap.standardCapWindow D → (H.stage j.val).Carrier,
+        ∃ hfmap : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
           (∀ j, Function.Injective (f j)) ∧
           f ⟨first, le_rfl, hf⟩ = Jbig ∘ inc ∧
           (∀ (j : Fin H.eventCount) (hj : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
-            ∀ y : standardCapWindow D,
+            ∀ y : StaticCap.standardCapWindow D,
               (H.event j).RegularCrossing
                 (f ⟨j.castSucc, hj, j.castSucc_lt_succ.le.trans hl⟩ y)
                 (f ⟨j.succ, hj.trans j.castSucc_lt_succ.le, hl⟩ y)) ∧
-          ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
-            IsSolutionOn S (RealTimeInterval.closed (H.time first) (H.time i.succ)
+          ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := StaticCap.standardCapWindow D),
+            IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (H.time first) (H.time i.succ)
                 (H.time_strictMono.monotone (hf.trans i.castSucc_lt_succ.le))) ∧
             scaleMetric q hq (S.metric (H.time first)) =
               (w.restrictWindow hD hDD).windowMetric ∧
             (∀ j : H.StageInterval first i.castSucc, ∀ t ∈ H.stageDomain j.val,
               t < H.time i.succ →
                 S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hfmap j)) ∧
-            (∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)), ∀ y : standardCapWindow D,
+            (∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)), ∀ y : StaticCap.standardCapWindow D,
               normSq0S (scaleMetric q hq (S.metric (H.time first + t / q))) y 4
                 (metricRm04At (scaleMetric q hq (S.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
               |metricScalarAt (scaleMetric q hq (S.metric (H.time first + t / q))) y| ≤ Creset) ∧
-            ∃ (Φ : standardCapWindow D → (H.event i).incoming.terminalRegularOpen)
-              (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
+            ∃ (Φ : StaticCap.standardCapWindow D → (H.event i).incoming.terminalRegularOpen)
+              (hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ),
               Subtype.val ∘ Φ = f ⟨i.castSucc, hf, le_rfl⟩ ∧
               S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric Φ hΦ ∧
-              (∀ y : standardCapWindow D, ‖y.val‖ ≤ a →
+              (∀ y : StaticCap.standardCapWindow D, ‖y.val‖ ≤ a →
                 ∃ z : (H.event i).transition.trace.tubes.core,
                   z.val = (Φ y).val ∧ ∃ d : (H.event i).discarded.Carrier,
                     (H.event i).transition.trace.presentation
@@ -678,14 +681,14 @@ theorem exists_uniform_first_cap_discarding_common_flow_of_not_surviving
               ∃ Q : StandardSolution,
                 ENNReal.ofReal (q * (H.time i.succ - H.time first)) < Q.val.lifetime ∧
                 ∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)),
-                  (∀ j ≤ N, ∀ y : standardCapWindow D,
+                  (∀ j ≤ N, ∀ y : StaticCap.standardCapWindow D,
                     metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
-                      ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
-                  ∀ j ≤ 2, ∀ y : standardCapWindow D,
+                      ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < ε) ∧
+                  ∀ j ≤ 2, ∀ y : StaticCap.standardCapWindow D,
                     metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
-                      ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε := by
+                      ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < ε := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hdiscard⟩ :=
     exists_uniform_first_cap_discarding_event_of_not_surviving.{u, uE, uH, uM} Θ C hΘ hΘ1
   refine ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, ?_⟩
@@ -725,7 +728,7 @@ theorem exists_uniform_first_cap_discarding_common_flow_of_not_surviving
     rw [hnormalized t ht]
     exact hclose t ht
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 end
 end
 
@@ -734,10 +737,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u uE uH uM
 
@@ -756,21 +760,21 @@ theorem exists_uniform_prepared_cap_evolution
         {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
         {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A}
         {Dbig : ℝ} {m : ℕ} {ζ : ℝ}
-        (w : StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
+        (w : Surgery.StandardCap.CanonicalStaticInsertionWitness d A hA Dbig m ζ)
         (hR : R ≤ Dbig), m₀ ≤ m → ζ ≤ ζ₀ →
       let hDD : D ≤ Dbig := by linarith;
-      let inc : standardCapWindow D → standardCapWindow Dbig :=
+      let inc : StaticCap.standardCapWindow D → StaticCap.standardCapWindow Dbig :=
         TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)));
       ∀ (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
         (t : Icc (0 : ℝ) H.horizon) (hbirth : H.time first < t.val),
-      ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
+      ∀ (Jbig : StaticCap.standardCapWindow Dbig → (H.stage first).Carrier),
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Jbig →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), 0 < q₀ → q₀ ≤ Cbirth * q → 1 ≤ a₀ * q →
-      (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
-        q * (H.initialMetric first).inner (Jbig x) (mfderiv ThreeModel ThreeModel Jbig x v)
-          (mfderiv ThreeModel ThreeModel Jbig x z)) →
-      ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-      (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
+      (∀ x (v z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), w.windowMetric.inner x v z =
+        q * (H.initialMetric first).inner (Jbig x) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Jbig x z)) →
+      ∀ (parameters : Surgery.Topology.CutoffParameters) (records : ∀ j : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H j parameters),
+      (∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ H.activeStage t → ∀ b, (records j).delta b ≤ δ₀) →
       (∀ j : Fin (H.eventCount + 1), first ≤ j → j ≤ H.activeStage t →
@@ -784,67 +788,67 @@ theorem exists_uniform_prepared_cap_evolution
         ∃ (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
           s ≤ H.stageEndTime last ∧
           (∀ v : ℝ, G.flow.metric v = H.stageMetric last v) ∧
-    ∃ f : (j : H.StageInterval first last) → standardCapWindow D → (H.stage j.val).Carrier,
-      ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+    ∃ f : (j : H.StageInterval first last) → StaticCap.standardCapWindow D → (H.stage j.val).Carrier,
+      ∃ hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
         (∀ j, Function.Injective (f j)) ∧
         f ⟨first, le_rfl, hle⟩ = Jbig ∘ inc ∧
         (∀ (i : Fin H.eventCount) (hi : first ≤ i.castSucc) (hl : i.succ ≤ last),
-          ∀ y : standardCapWindow D,
+          ∀ y : StaticCap.standardCapWindow D,
             (H.event i).RegularCrossing
               (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ y)
               (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ y)) ∧
-        ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
-          IsSolutionOn S (RealTimeInterval.closed (H.time first) s
+        ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := StaticCap.standardCapWindow D),
+          IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (H.time first) s
               ((H.time_strictMono.monotone hle).trans G.lt.le)) ∧
           (∀ j : H.StageInterval first last, ∀ t ∈ H.stageDomain j.val,
             t < s → S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
-          (∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : standardCapWindow D,
+          (∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : StaticCap.standardCapWindow D,
             normSq0S (scaleMetric q hq (S.metric (H.time first + t / q))) y 4
               (metricRm04At (scaleMetric q hq (S.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
             |metricScalarAt (scaleMetric q hq (S.metric (H.time first + t / q))) y| ≤ Creset) ∧
-          ∃ (Φ : standardCapWindow D → G.terminalRegularOpen)
-            (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
+          ∃ (Φ : StaticCap.standardCapWindow D → G.terminalRegularOpen)
+            (hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ),
             Subtype.val ∘ Φ = f ⟨last, hle, le_rfl⟩ ∧
             S.metric s = localPullMetric L.metric Φ hΦ ∧
           ∃ Q : StandardSolution,
             ENNReal.ofReal (q * (s - H.time first)) < Q.val.lifetime ∧
             ∀ t ∈ Icc 0 (q * (s - H.time first)),
-              (∀ j ≤ N, ∀ y : standardCapWindow D,
+              (∀ j ≤ N, ∀ y : StaticCap.standardCapWindow D,
                 metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
-                  ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                  (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
-              ∀ j ≤ 2, ∀ y : standardCapWindow D,
+                  ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                  (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < ε) ∧
+              ∀ j ≤ 2, ∀ y : StaticCap.standardCapWindow D,
                 metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
-                  ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                  (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∨
+                  ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                  (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < ε) ∨
       (∃ (i : Fin H.eventCount) (hf : first ≤ i.castSucc), i.succ ≤ H.activeStage t ∧
         H.time i.succ ≤ t.val ∧ q * (H.time i.succ - H.time first) ≤ Θ ∧
-      ∃ f : (j : H.StageInterval first i.castSucc) → standardCapWindow D → (H.stage j.val).Carrier,
-        ∃ hfmap : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
+      ∃ f : (j : H.StageInterval first i.castSucc) → StaticCap.standardCapWindow D → (H.stage j.val).Carrier,
+        ∃ hfmap : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j),
           (∀ j, Function.Injective (f j)) ∧
           f ⟨first, le_rfl, hf⟩ = Jbig ∘ inc ∧
           (∀ (j : Fin H.eventCount) (hj : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
-            ∀ y : standardCapWindow D,
+            ∀ y : StaticCap.standardCapWindow D,
               (H.event j).RegularCrossing
                 (f ⟨j.castSucc, hj, j.castSucc_lt_succ.le.trans hl⟩ y)
                 (f ⟨j.succ, hj.trans j.castSucc_lt_succ.le, hl⟩ y)) ∧
-          ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
-            IsSolutionOn S (RealTimeInterval.closed (H.time first) (H.time i.succ)
+          ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := StaticCap.standardCapWindow D),
+            IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (H.time first) (H.time i.succ)
                 (H.time_strictMono.monotone (hf.trans i.castSucc_lt_succ.le))) ∧
             scaleMetric q hq (S.metric (H.time first)) =
               (w.restrictWindow hD hDD).windowMetric ∧
             (∀ j : H.StageInterval first i.castSucc, ∀ t ∈ H.stageDomain j.val,
               t < H.time i.succ →
                 S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hfmap j)) ∧
-            (∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)), ∀ y : standardCapWindow D,
+            (∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)), ∀ y : StaticCap.standardCapWindow D,
               normSq0S (scaleMetric q hq (S.metric (H.time first + t / q))) y 4
                 (metricRm04At (scaleMetric q hq (S.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
               |metricScalarAt (scaleMetric q hq (S.metric (H.time first + t / q))) y| ≤ Creset) ∧
-            ∃ (Φ : standardCapWindow D → (H.event i).incoming.terminalRegularOpen)
-              (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
+            ∃ (Φ : StaticCap.standardCapWindow D → (H.event i).incoming.terminalRegularOpen)
+              (hΦ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Φ),
               Subtype.val ∘ Φ = f ⟨i.castSucc, hf, le_rfl⟩ ∧
               S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric Φ hΦ ∧
-              (∀ y : standardCapWindow D, ‖y.val‖ ≤ a →
+              (∀ y : StaticCap.standardCapWindow D, ‖y.val‖ ≤ a →
                 ∃ z : (H.event i).transition.trace.tubes.core,
                   z.val = (Φ y).val ∧ ∃ d : (H.event i).discarded.Carrier,
                     (H.event i).transition.trace.presentation
@@ -852,14 +856,14 @@ theorem exists_uniform_prepared_cap_evolution
               ∃ Q : StandardSolution,
                 ENNReal.ofReal (q * (H.time i.succ - H.time first)) < Q.val.lifetime ∧
                 ∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)),
-                  (∀ j ≤ N, ∀ y : standardCapWindow D,
+                  (∀ j ≤ N, ∀ y : StaticCap.standardCapWindow D,
                     metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
-                      ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
-                  ∀ j ≤ 2, ∀ y : standardCapWindow D,
+                      ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < ε) ∧
+                  ∀ j ≤ 2, ∀ y : StaticCap.standardCapWindow D,
                     metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
-                      ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) := by
+                      ((Q.val.metric t).restrictOpen (StaticCap.standardCapWindow D))
+                      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (StaticCap.standardCapWindow D)) y < ε) := by
   classical
   obtain ⟨Pd, Cd, Cbd, hPd, hCd, hCbd, hdiscard⟩ :=
     exists_uniform_first_cap_discarding_common_flow_of_not_surviving.{u, uE, uH, uM}
@@ -897,8 +901,8 @@ theorem exists_uniform_prepared_cap_evolution
     ⟨s, (H.time_nonneg first).trans hs.le, hsTarget.trans t.property.2⟩
   have hfs : first ≤ H.activeStage stop := H.le_activeStage stop first hs.le
   have hstopTarget : H.activeStage stop ≤ H.activeStage t := H.activeStage_mono hsTarget
-  let z : standardCapWindow D := ⟨0, by
-    change ‖(0 : ThreeSpace)‖ < D + 1
+  let z : StaticCap.standardCapWindow D := ⟨0, by
+    change ‖(0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ < D + 1
     simpa only [norm_zero] using hD.trans (lt_add_of_pos_right D zero_lt_one)⟩
   have htime : q * (s - H.time first) ≤ Θ := by
     have hh := (le_div_iff₀ hq).mp
@@ -941,11 +945,11 @@ theorem exists_uniform_prepared_cap_evolution
     have hc := hcurv v hv x
     exact ⟨hc.1.trans (pow_le_pow_left₀ hPs.le (le_max_right Pd Ps) 2),
       hc.2.trans (le_max_right _ _)⟩
-  · have hnot : ¬ Jbig '' {x : standardCapWindow Dbig | ‖x.val‖ ≤ a} ⊆
+  · have hnot : ¬ Jbig '' {x : StaticCap.standardCapWindow Dbig | ‖x.val‖ ≤ a} ⊆
         range (H.backwardSurvivorMap first (H.activeStage stop) hfs first le_rfl hfs) := by
       intro hall
       apply hmarker
-      exact hall ⟨inc z, by change ‖(0 : ThreeSpace)‖ ≤ a; simpa only [norm_zero] using ha.le, rfl⟩
+      exact hall ⟨inc z, by change ‖(0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)‖ ≤ a; simpa only [norm_zero] using ha.le, rfl⟩
     have htimeStage : q * (H.time (H.activeStage stop) - H.time first) ≤ Θ :=
       (mul_le_mul_of_nonneg_left (sub_le_sub_right (H.activeStage_time_le stop) _) hq.le).trans htime
     have hevents : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ H.activeStage stop →
@@ -1002,4 +1006,4 @@ theorem exists_uniform_prepared_cap_evolution
     exact ⟨hc.1.trans (pow_le_pow_left₀ hPd.le (le_max_left Pd Ps) 2),
       hc.2.trans (le_max_left _ _)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

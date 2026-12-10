@@ -47,7 +47,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
@@ -583,7 +583,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       have hloc := (G.isLocalDiffeomorph q).comp (K := E.toTorus.cutCarrier.model)
         (P := (E.toTorus.contractRegion (E.toTorus.seamPair j) hext hk).Carrier)
         ((E.toTorus.crossRegion _ hext hk a).isLocalDiffeomorphAt _ _ ∞ hsrc)
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
       filter_upwards [(isOpen_lt continuous_collarCoord continuous_const).mem_nhds h1] with q' hq'
       exact hℓcross q' hq'
     · by_cases h2 : q.2.val 0 < 10
@@ -594,7 +594,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
           (Λ.isLocalDiffeomorphAt _ _ ∞ hsrc)).comp (K := E.toTorus.cutCarrier.model)
           (P := (E.toTorus.contractRegion (E.toTorus.seamPair j) hext hk).Carrier)
           (E.toTorus.isLocalDiffeomorphAt_regionMap _ hext hk hA hint)
-        refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
+        refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
         filter_upwards [(isOpen_lt continuous_collarCoord continuous_const).mem_nhds h2]
           with q' hq'
         exact hℓ1 q' hq'
@@ -607,7 +607,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
           rw [E.toTorus.seamRegion_source, seamCoordinate_apply]
           exact seamSign_mem_signedCollarSource b _ (by linarith only [h10])
             (by linarith only [hq])
-        refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+        refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
           (((seamCoordinate ν b).trans (E.toTorus.seamRegion _ hext hk j')).isLocalDiffeomorphAt
             _ _ ∞ hsrc)
         have hO : IsOpen {q' : Torus × EuclideanHalfSpace 1 |
@@ -734,4 +734,4 @@ theorem mergedSolidTorus : MergedSolidTorus.{u} := by
 theorem moveAbsorb_of_contractionRecollar (hR : ContractionRecollar.{u}) : MoveAbsorb.{u} :=
   moveAbsorb_of_mergedSolidTorus_of_contractionRecollar mergedSolidTorus hR
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -14,7 +14,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.ProjectiveSpace
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Topology.ProjectiveSpace
 
 open Bundle Manifold Set Metric Module
 open DifferentialGeometry.Geometry

@@ -11,16 +11,16 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 
 universe u
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 private theorem childSeamSphere_eq_childCap (c : ConnectedComponents Q.Carrier)
-    (b : E.ChildCapBoundary c) (y : Sphere 2) :
+    (b : E.ChildCapBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     E.childSeamSphere c b y = E.childCap c b (Topology.Manifold.sphereToThreeBall y) :=
   (E.childCap_boundary_eq c b y).symm
 
@@ -29,7 +29,7 @@ theorem childSeamSphere_isEmbedding (c : ConnectedComponents Q.Carrier)
   have hs : _root_.Topology.IsEmbedding Topology.Manifold.sphereToThreeBall := by
     apply _root_.Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
     exact _root_.Topology.IsEmbedding.subtypeVal
-  have hEq : (E.childSeamSphere c b : Sphere 2 → SmoothCutCapTransition.ChildCarrier c) =
+  have hEq : (E.childSeamSphere c b : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → SmoothCutCapTransition.ChildCarrier c) =
       E.childCap c b ∘ Topology.Manifold.sphereToThreeBall :=
     funext (fun y => (E.childCap_boundary_eq c b y).symm)
   rw [hEq]
@@ -338,7 +338,7 @@ private theorem capPieceDeformation_eq_self_of_mem_core (c : ConnectedComponents
     apply Subtype.ext
     exact hball.symm
   have hfixed := (DifferentialGeometry.Topology.ClosedBall.unitShellRadialDeformation
-    (E := ThreeSpace) hr hr1).eq_fst t (x := (E.childCapShellHomeomorph c b r).symm ⟨x.1, x.2⟩)
+    (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) hr hr1).eq_fst t (x := (E.childCapShellHomeomorph c b r).symm ⟨x.1, x.2⟩)
       (by
         change ‖((E.childCapShellHomeomorph c b r).symm ⟨x.1, x.2⟩).1.1‖ = 1
         rw [hshell]
@@ -481,6 +481,6 @@ theorem simplyConnectedSpace_childCoreNeighborhood (c : ConnectedComponents Q.Ca
     SimplyConnectedSpace (E.childCoreNeighborhood c r) :=
   (E.childCoreNeighborhoodHomotopyEquiv c hr hr1).symm.simplyConnectedSpace
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

@@ -9,15 +9,15 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Set MeasureTheory
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 local instance AncientTailEstimates.topology : TopologicalSpace F.M := F.topology
 local instance AncientTailEstimates.charted : ChartedSpace H F.M := F.charted
 local instance AncientTailEstimates.smooth : IsManifold I ∞ F.M := F.smooth
@@ -31,8 +31,8 @@ theorem metric_inner_le_exp_scalar_bound_of_ancient
     (F.S.metric a).inner x v v ≤
       Real.exp (C * (b - a)) * (F.S.metric b).inner x v v := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  have hslab : Icc a b ⊆ ancientTimeInterval.carrier := fun t ht => ht.2.trans hb
-  have hreg : Ioo a b ⊆ ancientTimeInterval.regular := fun t ht => ht.2.trans_le hb
+  have hslab : Icc a b ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := fun t ht => ht.2.trans hb
+  have hreg : Ioo a b ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := fun t ht => ht.2.trans_le hb
   have hRic : ∀ t ∈ Ioo a b, ∀ y ∈ ({x} : Set F.M), ∀ w : TangentSpace I y,
       F.S.ricciAt t y (vec2 w w) ≤ (C / 2) * (F.S.metric t).inner y w w := by
     intro t ht y hy w
@@ -46,7 +46,7 @@ theorem metric_inner_le_exp_scalar_bound_of_ancient
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
         (I := I) (F.S.metric t) x).mpr
       intro n c u w
-      simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator t ht0 x n c u w
     have hupper := metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
       (F.S.metric t) x hcone w
@@ -71,7 +71,7 @@ theorem metric_inner_le_exp_redLength_on_half_tail_of_ancient
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (p : F.M) {tau s A : ℝ} (htau : 0 < tau)
     (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
-    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 p (alpha (Real.sqrt tau)) tau)
     (hlength : redLength F.S 0 p (alpha (Real.sqrt tau)) tau ≤ A)
@@ -104,13 +104,13 @@ theorem metric_inner_le_exp_redLength_on_half_tail_of_ancient
       mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg s]) (by positivity)
     _ = 24 * A := div_mul_cancel₀ _ htau.ne'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem curveEnergy_endpoint_le_exp_redLength_on_half_tail_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (p : F.M) {tau A : ℝ} (htau : 0 < tau)
-    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 p (alpha (Real.sqrt tau)) tau)
     (hlength : redLength F.S 0 p (alpha (Real.sqrt tau)) tau ≤ A) :
@@ -125,7 +125,7 @@ theorem curveEnergy_endpoint_le_exp_redLength_on_half_tail_of_ancient
   have hscalar (r : ℝ) : 0 ≤ F.S.scalar (0 - r ^ 2) (alpha r) := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
     exact (hC _ (by
-      simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
         neg_nonpos.mpr (sq_nonneg r)) (alpha r)).1
   have hlag (r : ℝ) : 0 ≤ lRegularizedLagrangian F.S 0 alpha r := by
     change 0 ≤ (1 / 2 : ℝ) * lRegularizedSpeedSq F.S 0 alpha r +
@@ -136,28 +136,28 @@ theorem curveEnergy_endpoint_le_exp_redLength_on_half_tail_of_ancient
     apply (lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha).comp
       (continuous_const.prodMk continuous_id).continuousOn
     intro r _
-    change (0 : ℝ) - r ^ 2 ∈ ancientTimeInterval.carrier
-    simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+    change (0 : ℝ) - r ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
       neg_nonpos.mpr (sq_nonneg r)
   have hLag : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume 0 b :=
     hcont.intervalIntegrable_of_Icc hb.le
   have hLagTail : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume c b :=
     (hcont.mono (Icc_subset_Icc hc le_rfl)).intervalIntegrable_of_Icc hcb
   have hEint : IntervalIntegrable (fun r => (F.S.metric (-tau)).inner (alpha r)
-      (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume c b := by
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r)) volume c b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hcb]
-    simpa only [lVelocity] using
-      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+      DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
         (g := F.S.metric (-tau)) (gamma := alpha) (a := c) (b := b)
         (hgamma := halpha.contMDiffOn)
   have hpoint : ∀ r ∈ Icc c b,
       (F.S.metric (-tau)).inner (alpha r)
-        (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) ≤
       (2 * Real.exp (24 * A)) * lRegularizedLagrangian F.S 0 alpha r := by
     intro r hr
     have hm := metric_inner_le_exp_redLength_on_half_tail_of_ancient
       F hF alpha halpha p htau hr hgeo hcost hlength
-      (lVelocity (I := I) alpha r)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r)
     have hpot := mul_nonneg (sq_nonneg r) (hscalar r)
     have hspeed : lRegularizedSpeedSq F.S 0 alpha r ≤
         2 * lRegularizedLagrangian F.S 0 alpha r := by
@@ -167,9 +167,9 @@ theorem curveEnergy_endpoint_le_exp_redLength_on_half_tail_of_ancient
       nlinarith
     have hscaled := mul_le_mul_of_nonneg_left hspeed (Real.exp_pos (24 * A)).le
     change (F.S.metric (-tau)).inner (alpha r)
-      (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤ _
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) ≤ _
     have hm' : (F.S.metric (-tau)).inner (alpha r)
-        (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) ≤
       Real.exp (24 * A) * lRegularizedSpeedSq F.S 0 alpha r := by
       simpa only [lRegularizedSpeedSq, zero_sub] using hm
     nlinarith
@@ -194,14 +194,14 @@ theorem curveEnergy_endpoint_le_exp_redLength_on_half_tail_of_ancient
       (2 * Real.exp (24 * A)) * (2 * b * A) at hscaled
   exact hint.trans (by nlinarith [hscaled])
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDist_endpoint_le_exp_redLength_on_half_tail_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (p : F.M) {tau s A : ℝ} (htau : 0 < tau)
     (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
-    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 p (alpha (Real.sqrt tau)) tau)
     (hlength : redLength F.S 0 p (alpha (Real.sqrt tau)) tau ≤ A) :
@@ -213,8 +213,8 @@ theorem riemannianEDist_endpoint_le_exp_redLength_on_half_tail_of_ancient
   have hb : 0 ≤ b := Real.sqrt_nonneg tau
   have hc : 0 ≤ c := by dsimp [c]; positivity
   have hE := by
-    simpa only [lVelocity] using
-      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+      DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
         (g := F.S.metric (-tau)) (gamma := alpha) (a := c) (b := b)
         (hgamma := halpha.contMDiffOn)
   have henergy := curveEnergy_endpoint_le_exp_redLength_on_half_tail_of_ancient
@@ -244,7 +244,7 @@ theorem riemannianEDist_scaled_endpoint_le_exp_redLength_on_half_tail_of_ancient
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (p : F.M) {tau s A : ℝ} (htau : 0 < tau)
     (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
-    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 p (alpha (Real.sqrt tau)) tau)
     (hlength : redLength F.S 0 p (alpha (Real.sqrt tau)) tau ≤ A) :

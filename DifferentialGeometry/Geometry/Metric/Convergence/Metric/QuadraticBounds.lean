@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -37,7 +37,7 @@ theorem MetricCPConvergenceOn.eventually_quadratic_bounds
   obtain ⟨k₀, hk₀⟩ := hconv (ε / (n * C + 1)) (by positivity)
   filter_upwards [eventually_ge_atTop k₀] with k hk
   intro x hx v
-  have hpoint := (derivNorm_le_sup hK (le_refl 0) (gSeq k) gInf gRef hx).trans_lt
+  have hpoint := (Convergence.CovariantDerivative.derivNorm_le_sup hK (le_refl 0) (gSeq k) gInf gRef hx).trans_lt
     (hk₀ k hk)
   have hbound := metricQuadFormDiff_le_metricDerivNorm (gSeq k) gInf gRef x v
   change |(gSeq k).inner x v v - gInf.inner x v v| ≤
@@ -71,4 +71,4 @@ theorem MetricCInfConvergenceOnCompacts.eventually_quadratic_bounds
       (gSeq k).inner x v v ≤ (1 + ε) * gInf.inner x v v :=
   (hconv K hK 0).eventually_quadratic_bounds hK hε
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

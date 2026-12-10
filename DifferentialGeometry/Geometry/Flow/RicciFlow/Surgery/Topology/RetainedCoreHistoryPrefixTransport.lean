@@ -11,8 +11,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -69,17 +69,17 @@ theorem eventPrefix_stageMetric (j : Fin H.eventCount) {T : ℝ}
         (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt)) m) v := by
   cases m using Fin.lastCases with
   | last =>
-    rw [ObservedHistory.stageMetric_last_of_lt (h := hjT)]
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hjT)]
     change (H.toHistory.event j).incoming.flow.metric v =
       H.toHistory.stageMetric j.castSucc v
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   | cast i =>
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     change _ = H.toHistory.stageMetric (Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) i).castSucc v
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     rfl
 
-private theorem rm_bound_of_stage_eq {K : ObservedHistory.{u}}
+private theorem rm_bound_of_stage_eq {K : EventData.ObservedHistory.{u}}
     {first last : Fin (K.eventCount + 1)} {hle : first ≤ last} {x : (K.stage last).Carrier}
     (B : BackwardPointTrace K first last hle x) {m m' : Fin (K.eventCount + 1)} (hm : m' = m)
     (h1 : first ≤ m) (h2 : m ≤ last) (h1' : first ≤ m') (h2' : m' ≤ last) (v r : ℝ)
@@ -116,7 +116,7 @@ private theorem volume_lower_bound_of_stage_index {κ ρ t₀ : ℝ} (hH : H.Non
           r ^ 4 * normSq0S (H.toHistory.event i).terminal.metric y 4
             (metricRm04At (H.toHistory.event i).terminal.metric y) ≤ 1) :
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stage last).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier
         (H.toHistory.stageMetric last τ)
         (riemannianBallOf (H.toHistory.stageMetric last τ) p r) := by
   subst hlast

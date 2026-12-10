@@ -54,7 +54,7 @@ theorem piercing_disk_disjoint_first_rims
   have hdis (Y : Set M₂) (hY : IsPreconnected Y) (hne : Y.Nonempty)
       (hYR : Y ⊆ G (ends e).1 '' (Ab₀ e ∪ Ab₁ e))
       (hYB : Y ⊆ G (ends e).1 '' CpBd (ends e).1)
-      (hcarry : CarriesFundamentalGroupOnto Y (Tp e)) : Disjoint D Y := by
+      (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Y (Tp e)) : Disjoint D Y := by
     rcases ((hCp _).image (hG _)).subset_or_disjoint_boundary_disk hD hDB hY hYB
       (hsep.mono_left hYR) with hsub | hdis
     · exact (htor.not_carriesFundamentalGroupOnto_of_subset_isPLCellOn hD hDT hne hsub

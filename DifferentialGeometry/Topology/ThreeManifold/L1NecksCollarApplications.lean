@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem ballSideCollar_isLocalDiffeomorphOn {W : CompactCarrier.{u}}
     (Bh : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞)
@@ -61,4 +61,4 @@ theorem exists_ballSideCollar_isLocalDiffeomorphOn {W : CompactCarrier.{u}} (H :
   exact ⟨η, hη, G, ballSideCollar_isLocalDiffeomorphOn Bh hG hGsrc hGd,
     fun q hq hs => ⟨G q, mem_ball_zero_iff.mpr (hGball q hq hs), rfl⟩, hGχ⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold

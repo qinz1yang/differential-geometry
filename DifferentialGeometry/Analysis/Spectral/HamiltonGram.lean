@@ -13,7 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Spectral
 
 open scoped BigOperators RealInnerProductSpace
-open DifferentialGeometry.Tensor.QuadraticForm
+open DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
 
 theorem finite_gram_factorization_quadratic
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace Real V]

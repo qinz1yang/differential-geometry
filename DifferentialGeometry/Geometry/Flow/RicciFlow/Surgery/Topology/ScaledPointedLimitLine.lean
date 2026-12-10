@@ -11,11 +11,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Comparison.Distance
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -26,14 +27,14 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 theorem exists_line_of_scaled_pointed_limit_of_separating_set
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n) :
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel :=
       { obj := fun n =>
           { M := ((H n).stageAt (t n)).Carrier
             basepoint := y n
             metric := scaleMetric (R n) (hR n)
               ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
-    ∀ {f : ℕ → ℕ}, StrictMono f → ∀ {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
-      (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F),
+    ∀ {f : ℕ → ℕ}, StrictMono f → ∀ {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel}
+      (F : Convergence.PointedRiemannianConvergenceMaps X P f) (C : Convergence.MetricConvergenceData F),
       (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) →
       MetricComplete P → ConnectedSpace P.M →
     ∀ (S V W : ∀ n, Set ((H n).stageAt (t n)).Carrier), (∀ n, IsOpen (V n)) →
@@ -56,7 +57,7 @@ theorem exists_line_of_scaled_pointed_limit_of_separating_set
     ∃ line : ℝ → P.M, ∀ a b : ℝ,
       riemannianEDistOf P.metric (line a) (line b) = ENNReal.ofReal |a - b| := by
   intro X f hf P F C hcan hPc hconn S V W hV hW hVW B hB hS hpoints
-  let g : ∀ n, SmoothRiemannianMetric ThreeModel ((H n).stageAt (t n)).Carrier :=
+  let g : ∀ n, SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((H n).stageAt (t n)).Carrier :=
     fun n => (H n).stageMetric ((H n).activeStage (t n)) (t n)
   have hsq : ∀ n, 0 < Real.sqrt (R n) := fun n => Real.sqrt_pos.mpr (hR n)
   have hscaled : ∀ n (z : ((H n).stageAt (t n)).Carrier),
@@ -115,6 +116,6 @@ theorem exists_line_of_scaled_pointed_limit_of_separating_set
       rw [hscaled (f n), ← hmulA (f n) (3 * A)]
       exact (ENNReal.mul_lt_mul_iff_right
         (ENNReal.ofReal_ne_zero_iff.mpr (hsq (f n))) ENNReal.ofReal_ne_top).mpr hqc
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

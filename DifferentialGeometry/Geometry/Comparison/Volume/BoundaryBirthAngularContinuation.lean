@@ -12,10 +12,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set Manifold
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -33,7 +33,7 @@ theorem boundaryBirth_interval_flow (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
   have hcurve : IsMIntegralCurveOn (DifferentialGeometry.velocityLift (I := 𝓘(ℝ, E)) γ)
       g.geodesicSpray (Ioo b c) := by
     simpa only [g.geodesicSpray_eq_geodesicVectorField_fun] using
-      isMIntegralCurveOn_velocityLift g isOpen_Ioo hgeo hcont
+      Geodesic.Flow.isMIntegralCurveOn_velocityLift g isOpen_Ioo hgeo hcont
   have hshift : IsMIntegralCurveOn (DifferentialGeometry.velocityLift (I := 𝓘(ℝ, E)) γ ∘ (· + a))
       g.geodesicSpray (Ioo (b - a) (c - a)) := by
     convert hcurve.comp_add a using 1
@@ -53,7 +53,7 @@ theorem boundaryBirth_interval_flow (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
   exact (hmatch htshift).trans (congrArg
     (DifferentialGeometry.velocityLift (I := 𝓘(ℝ, E)) γ) (sub_add_cancel t a))
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
 end
@@ -63,10 +63,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -128,4 +128,4 @@ theorem boundaryBirth_angular_continuation (g : SmoothRiemannianMetric 𝓘(ℝ,
   exact congrArg (fun A : E →L[ℝ] E => A w)
     (heq.mfderiv_eq (I := 𝓘(ℝ, E)) (I' := 𝓘(ℝ, E)))
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

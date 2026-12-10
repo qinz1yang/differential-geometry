@@ -16,7 +16,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbati
 
 section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation
 
 open Set Filter Metric
 open scoped _root_.Topology NNReal
@@ -178,13 +178,13 @@ theorem exists_lipschitzWith_of_finite_affine_selection
 
 end Affine
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation
 
 end
 
 section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation
 
 open Set _root_.Topology
 open scoped NNReal
@@ -237,11 +237,11 @@ theorem smallPerturbationHomeomorph_symm_norm_sub_lt (u : E → E) {c : ℝ≥0}
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation
 
 end
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation
 
 open Set Metric _root_.Geometry
 open scoped _root_.Topology NNReal ContinuousMap
@@ -492,4 +492,4 @@ theorem interpolateVertices_eq_id_on_face (K : SimplicialComplex ℝ E)
   interpolateVertices_eq_affineMap K hK w s (AffineMap.id ℝ E)
     (fun v hv => (hw v hv).symm) x hx
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation

@@ -9,10 +9,9 @@ public section
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -20,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
 
-theorem SolutionFamily.scalar_chartTrace_eq
+theorem scalar_chartTrace_eq
     (S : SolutionFamily (I := I) (M := M))
     (t : ℝ) (p : M) {y : E} (hy : y ∈ (extChartAt I p).target) :
     S.scalar t ((extChartAt I p).symm y) =
@@ -38,4 +37,4 @@ theorem SolutionFamily.scalar_chartTrace_eq
   simpa only [(extChartAt I p).right_inv hy] using
     ricciTensor_chartBasisVec_alpha_eq (S.metric t) p i j hx
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily

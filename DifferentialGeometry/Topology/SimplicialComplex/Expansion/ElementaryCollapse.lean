@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingCh
 
 @[expose] public section
 
-namespace DifferentialGeometry.Topology.Engulfing
+namespace DifferentialGeometry.Topology.SimplicialComplex.Expansion
 
 open Set _root_.Topology
 
@@ -115,7 +115,7 @@ namespace ProperSimplexRoof
 
 variable {V B : Finset E} (h : ProperSimplexRoof V B)
 
-noncomputable def split : SimplexSplit V where
+noncomputable def split : Engulfing.SimplexSplit V where
   left := Finset.univ.filter (fun i : V => i.val ∉ B)
   left_nonempty := by
     obtain ⟨i, hi⟩ := h.complement_nonempty
@@ -126,11 +126,11 @@ noncomputable def split : SimplexSplit V where
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
 theorem mem_split_right (i : V) : i ∈ h.split.right ↔ i.val ∈ B := by
-  simp [split, SimplexSplit.right]
+  simp [split, Engulfing.SimplexSplit.right]
 
 theorem simplexFacet_subtype (i : V) :
-    simplexFacet ((↑) : V → E) i = convexHull ℝ ((V.erase i.val : Finset E) : Set E) := by
-  unfold simplexFacet
+    Engulfing.simplexFacet ((↑) : V → E) i = convexHull ℝ ((V.erase i.val : Finset E) : Set E) := by
+  unfold Engulfing.simplexFacet
   congr 1
   ext x
   simp only [mem_image, mem_compl_iff, mem_singleton_iff, Finset.mem_coe, Finset.mem_erase,
@@ -156,4 +156,4 @@ theorem split_lowerRoof : h.split.lowerRoof ((↑) : V → E) = simplexRoof V B 
 
 end ProperSimplexRoof
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Expansion

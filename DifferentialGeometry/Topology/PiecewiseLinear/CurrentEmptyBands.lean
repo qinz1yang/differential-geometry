@@ -59,7 +59,7 @@ theorem exists_current_simultaneous_empty_bands
     (hΓAend : ∀ i, Disjoint (Γ i) (A₀ ∪ A₁))
     (hΓBend : ∀ i, Disjoint (Γ i) (B₀ ∪ B₁))
     (hΓdis : Pairwise fun i j => Disjoint (Γ i) (Γ j))
-    (hcarry : ∀ i, CarriesFundamentalGroupOnto (Γ i) (Sp e))
+    (hcarry : ∀ i, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Γ i) (Sp e))
     (htrace : As ∩ Bs = ⋃ i, Γ i)
     (hcross : ∀ x ∈ As ∩ Bs,
       ∃ c : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3)), x ∈ c.source ∧

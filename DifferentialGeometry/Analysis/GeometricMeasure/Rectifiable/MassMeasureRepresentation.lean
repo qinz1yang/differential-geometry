@@ -19,7 +19,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Currents
 open DifferentialGeometry.Analysis.GeometricMeasure.Currents.CurrentOn
-open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 
 noncomputable section
 

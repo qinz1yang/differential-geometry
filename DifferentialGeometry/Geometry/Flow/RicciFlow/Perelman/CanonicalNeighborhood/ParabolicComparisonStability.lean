@@ -18,26 +18,25 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem eventually_rescaledMetric_comparison_on_compact
-    {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (hS : IsSolutionOn S D)
     {a t depth Q : ℝ} (hdepth : 0 < depth) (hQ : 0 < Q)
     (hbuffer : a < t - depth / Q)
     (hslab : Icc a t ⊆ D.carrier) (hreg : Ioo a t ⊆ D.regular)
     {K : Set M} (hK : IsCompact K) (order : ℕ) {eps : ℝ} (heps : 0 < eps) :
-    ∀ᶠ c in 𝓝 Q, ∃ hc : 0 < c, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
+    ∀ᶠ c in 𝓝 Q, ∃ hc : 0 < c, Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn
       (rescaledMetric S t Q hQ) (rescaledMetric S t c hc)
       (id : M → M) K (Icc (-depth) 0) order eps) := by
   classical
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel M
+  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M
   let start := (a + (t - depth / Q)) / 2
   have has : a < start := by dsimp only [start]; linarith
   have hstart : start < t - depth / Q := by dsimp only [start]; linarith
@@ -54,14 +53,14 @@ theorem eventually_rescaledMetric_comparison_on_compact
   obtain ⟨B, hB₀, hB⟩ := exists_closedWindow_metric_time_fields S hS has hst hslab hreg
   let U : TopologicalSpace.Opens M := ⊤
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
-  let F := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) M
-  have hzero (s : ℝ) (y : M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel U.isOpen)
+  let F := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) M
+  have hzero (s : ℝ) (y : M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) :
       B 0 s y v = (S.metric s).inner (F y)
-        (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 1)) := by
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y (v 0)) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y (v 1)) := by
     change B 0 s y v = (S.metric s).inner y
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : M → M) y (v 0))
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : M → M) y (v 1))
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (id : M → M) y (v 0))
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (id : M → M) y (v 1))
     simp only [hB₀, metricTensorField_apply, mfderiv_id, ContinuousLinearMap.id_apply]
   have hBreg := partial_pullback_time_tower_contDiffOn_closed S hS has hst hslab hreg
     F U (Set.subset_univ _) B hzero (fun q s hs y _hy => (hB q s hs y).2)
@@ -70,7 +69,7 @@ theorem eventually_rescaledMetric_comparison_on_compact
       continuousAt_const.sub (continuousAt_const.div continuousAt_id hQ.ne')
     filter_upwards [eventually_gt_nhds hQ, hcont.eventually (eventually_gt_nhds hstart)] with c hc hs
     exact ⟨hc, hs⟩
-  let Good (c : ℝ) := ∃ hc : 0 < c, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
+  let Good (c : ℝ) := ∃ hc : 0 < c, Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn
     (rescaledMetric S t Q hQ) (rescaledMetric S t c hc)
     (id : M → M) K (Icc (-depth) 0) order eps)
   change ∀ᶠ c in 𝓝 Q, Good c
@@ -82,10 +81,10 @@ theorem eventually_rescaledMetric_comparison_on_compact
   have hmap (n : ℕ) := htime (c n) (hc n) (hbad n).2.2
   have hpair (i j : ℕ) : ∀ᶠ n in atTop, ∀ s ∈ Icc (-depth) 0, ∀ y ∈ K,
       tensor02CovDerivNormWith i
-        (Geometry.Neck.rescaledTensorTimeTower B t (c n) j s - Geometry.Neck.rescaledTensorTimeTower B t Q j s)
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower B t (c n) j s - DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower B t Q j s)
         (rescaledMetric S t Q hQ s) (rescaledMetric S t Q hQ s) y < eps := by
     let f (n : ℕ) (s : ℝ) (y : M) := tensor02CovDerivNormWith i
-      (Geometry.Neck.rescaledTensorTimeTower B t (c n) j s - Geometry.Neck.rescaledTensorTimeTower B t Q j s)
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower B t (c n) j s - DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower B t Q j s)
       (rescaledMetric S t Q hQ s) (rescaledMetric S t Q hQ s) y
     change ∀ᶠ n in atTop, ∀ s ∈ Icc (-depth) 0, ∀ y ∈ K, f n s y < eps
     by_contra hnot
@@ -127,9 +126,9 @@ theorem eventually_rescaledMetric_comparison_on_compact
       (fun _ => Q) (fun n => c (pick n) * (c (pick n))⁻¹ ^ j) (fun _ => Q * Q⁻¹ ^ j)
       (fun _ => hQ) hQ tendsto_const_nhds halim tendsto_const_nhds
       (fun n => y (phi n)) hylim i
-    have hzeroNorm (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (p : M) :
+    have hzeroNorm (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p : M) :
         tensor02CovDerivNormWith i 0 g g p = 0 := by
-      have hh := tensor02CovDerivNormWith_smul g g 0 (B j t) i p
+      have hh := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02CovDerivNormWith_smul g g 0 (B j t) i p
       simpa only [zero_smul, abs_zero, zero_mul] using hh
     simp only [sub_self, hzeroNorm] at hnorm
     have hge : eps ≤ 0 := ge_of_tendsto hnorm
@@ -143,24 +142,24 @@ theorem eventually_rescaledMetric_comparison_on_compact
   have hall := (Filter.eventually_all_finite hfinite).mpr (fun ij _hij => hpair ij.1 ij.2)
   obtain ⟨n, hn⟩ := hall.exists
   apply (hbad n).1
-  refine ⟨hc n, ⟨Geometry.Metric.Comparison.metricComparisonOnOfGenuineTimeTowers
+  refine ⟨hc n, ⟨DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.metricComparisonOnOfGenuineTimeTowers
     (rescaledMetric S t Q hQ) (rescaledMetric S t (c n) (hc n))
     (id : M → M) K (Icc (-depth) 0) (uniqueDiffOn_Icc (by linarith)) order eps
-    (Geometry.Neck.rescaledTensorTimeTower B t (c n)) (Geometry.Neck.rescaledTensorTimeTower B t Q) ?_ ?_ ?_ ?_ ?_⟩⟩
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower B t (c n)) (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower B t Q) ?_ ?_ ?_ ?_ ?_⟩⟩
   · intro s y _hy v
-    simp only [Geometry.Neck.rescaledTensorTimeTower, pow_zero, mul_one, hB₀,
-      ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
+    simp only [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower, pow_zero, mul_one, hB₀,
+      ContMDiffSection.coe_smul, Pi.smul_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, smul_eq_mul,
       metricTensorField_apply, rescaledMetric, scaleMetric_inner, mfderiv_id,
       ContinuousLinearMap.id_apply, id_eq]
   · intro s y v
-    simp only [Geometry.Neck.rescaledTensorTimeTower, pow_zero, mul_one, hB₀,
-      ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
+    simp only [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.rescaledTensorTimeTower, pow_zero, mul_one, hB₀,
+      ContMDiffSection.coe_smul, Pi.smul_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply, smul_eq_mul,
       metricTensorField_apply, rescaledMetric, scaleMetric_inner]
   · intro q s hs y _hy
-    exact Geometry.Neck.hasDerivWithinAt_rescaledTensorTimeTower B t (c n) (hmap n)
+    exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.hasDerivWithinAt_rescaledTensorTimeTower B t (c n) (hmap n)
       (fun q s hs y => (hB q s hs y).2) q s hs y
   · intro q s hs y _hy
-    exact Geometry.Neck.hasDerivWithinAt_rescaledTensorTimeTower B t Q hmapQ
+    exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.hasDerivWithinAt_rescaledTensorTimeTower B t Q hmapQ
       (fun q s hs y => (hB q s hs y).2) q s hs y
   · intro i j hij s hs y hy
     exact (hn (i, j) hij s hs y hy).le
@@ -170,7 +169,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 end
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 set_option autoImplicit false
 noncomputable section
@@ -179,16 +178,15 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 theorem exists_rescaledMetric_comparison_tolerance_on_compact
-    {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)) (hS : IsSolutionOn S D)
     {a t depth Q : ℝ} (hdepth : 0 < depth) (hQ : 0 < Q)
     (hbuffer : a < t - depth / Q)
     (hslab : Icc a t ⊆ D.carrier) (hreg : Ioo a t ⊆ D.regular)
@@ -198,13 +196,13 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
     ∃ eta beta : ℝ, 0 < eta ∧ 0 < beta ∧
       ∀ c : ℝ, ∀ hc : 0 < c, |c - Q| < eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ {D' : RealTimeInterval} (T : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn T D' →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
+      ∀ {D' : Analysis.TimeInterval.RealTimeInterval} (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)), IsSolutionOn T D' →
       ∀ {b : ℝ}, b < -depth → Icc b 0 ⊆ D'.carrier → Ioo b 0 ⊆ D'.regular →
-      ∀ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source →
-      Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t c hc) T.metric F U
+      ∀ F : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source →
+      DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric S t c hc) T.metric F U
         (Icc (-depth) 0) order beta →
-      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t Q hQ) T.metric F K
+      Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric S t Q hQ) T.metric F K
         (Icc (-depth) 0) order eps) := by
   let alpha := min (eps / 2) (Geometry.Metric.backgroundJetSmallness ThreeSpace order)
   have halpha : 0 < alpha := lt_min (by positivity) (Geometry.Metric.backgroundJetSmallness_pos _ _)
@@ -244,8 +242,8 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
   intro c hc hclose M _ _ _ _ _ D' T hT b hb hTdomain hTregular F hF C'
   obtain ⟨⟨_hc, ⟨C₀⟩⟩, _hc', hstartc⟩ := hball (by
     simpa only [Metric.mem_ball, Real.dist_eq] using hclose)
-  let Phi := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) P
-  let C : Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t Q hQ) (rescaledMetric S t c hc)
+  let Phi := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P
+  let C : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric S t Q hQ) (rescaledMetric S t c hc)
       Phi U (Icc (-depth) 0) order alpha :=
     C₀.mono subset_closure le_rfl le_rfl
   have hscaledDomain (R : ℝ) (hR : 0 < R) (hstartR : a < parabolicTime t R start) :
@@ -274,7 +272,7 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
   have hcDomain := hscaledDomain c hc hstartc
   have hqRegular := hscaledRegular Q hQ hstartQ
   have hcRegular := hscaledRegular c hc hstartc
-  obtain ⟨Cfinal⟩ := Geometry.Metric.Comparison.MetricComparisonOn.exists_trans_on_compact Phi F U
+  obtain ⟨Cfinal⟩ := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.exists_trans_on_compact Phi F U
     (subset_univ _) hF (fun _ hy => hy) C C' le_rfl hbeta.le halpha halphasmall (by
       intro q s hs _hu y hy v
       exact (C.jet_contDiffOn_of_solutions Sq hSq Sc hSc hstart hstart

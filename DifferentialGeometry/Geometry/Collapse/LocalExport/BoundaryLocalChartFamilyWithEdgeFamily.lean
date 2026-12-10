@@ -12,17 +12,15 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 structure LocalChartFamilyWithEdgeFamilyOn (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
@@ -41,7 +39,7 @@ structure LocalChartFamilyWithEdgeFamilyOn (X : Type) [mX : MetricSpace X] [Char
   edgeB_coarse : ∀ j (hj : j ∈ edgeB.centres),
     let c := edgeB.chart j hj
     let A : Set X := closure
-      {y | @isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
+      {y | @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}
     let hMc : CompleteSpace X := ‹CompleteSpace X›
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -61,7 +59,7 @@ structure LocalChartFamilyWithEdgeFamilyOn (X : Type) [mX : MetricSpace X] [Char
       (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball j (190 * Δ),
         dist (c.Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ))
   edgeB_domain : ∀ j ∈ edgeB.centres, ball j (1000 * Δ * ρ j) ⊆ U₁
-  exhaustionB : ∀ x ∈ Ue₂, x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 0 ∨
+  exhaustionB : ∀ x ∈ Ue₂, x ∈ DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.scaledSplittingStratum.{0, 0} ρ hρ β 0 ∨
     (∃ j ∈ circle.centres, x ∈ ball j (2 * ρ j)) ∨
     (∃ j ∈ slim.centres, x ∈ ball j (2 * (Δ * ρ j))) ∨
     ∃ j ∈ edgeB.centres, dist x j < 2 * Δ * ρ j

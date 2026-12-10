@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 open Set
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

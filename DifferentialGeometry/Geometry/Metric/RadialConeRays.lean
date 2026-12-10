@@ -9,11 +9,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped NNReal
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.RadialConeData
 
 variable {X : Type*} [MetricSpace X]
 
-namespace RadialConeData
+
 
 variable {p : X} (H : RadialConeData p)
 
@@ -90,5 +90,5 @@ theorem unitRay_unique {x : X} (hx : x ≠ p) (γ : ℝ≥0 → X)
       _ = |1 - (t : ℝ) / dist p x| * dist p x := by
         rw [abs_mul, abs_of_nonneg dist_nonneg]
 
-end RadialConeData
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.RadialConeData

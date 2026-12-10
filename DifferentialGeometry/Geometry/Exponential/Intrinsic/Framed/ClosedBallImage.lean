@@ -9,9 +9,8 @@ section
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Real E)]
@@ -19,7 +18,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup TensorField.tangentSpaceNormedSpace
 variable [PseudoEMetricSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 variable (g : SmoothRiemannianMetric I M)
@@ -27,7 +26,7 @@ variable (hEnorm : forall x : M, forall v : TangentSpace I x, ‖v‖ₑ = ENNRe
 
 omit [CompleteSpace E] [ConnectedSpace M] in
 theorem intrinsicFramedExp_image_closedBall (p : M) {R : Real} (hR : 0 ≤ R) :
-    intrinsicFramedExp (I := I) g hEnorm p '' Metric.closedBall (0 : E) R =
+    Coordinates.intrinsicFramedExp (I := I) g hEnorm p '' Metric.closedBall (0 : E) R =
       {q : M | riemannianEDist I p q ≤ ENNReal.ofReal R} := by
   ext q
   constructor
@@ -44,7 +43,7 @@ theorem intrinsicFramedExp_image_closedBall (p : M) {R : Real} (hR : 0 ≤ R) :
     rw [Metric.mem_closedBall, dist_zero_right, hz]
     exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hq).trans_eq
       (ENNReal.toReal_ofReal hR)
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
 end
 

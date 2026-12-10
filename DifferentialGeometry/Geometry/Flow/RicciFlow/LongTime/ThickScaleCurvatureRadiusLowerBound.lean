@@ -13,35 +13,35 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem scalar_ge_of_not_sectionalBoundedBelow {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem scalar_ge_of_not_sectionalBoundedBelow {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) {Λ : ℝ}
     (hΛ : Real.exp 3 ≤ 2 * Λ)
     (hnot : ¬ SectionalBoundedBelowAt s.normalizedMetric y (-Λ)) :
     2 * Λ * (Real.log (2 * Λ) - 3) ≤ metricScalarAt s.normalizedMetric y := by
   have ht := s.positive
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel y) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace]
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) = 3 := by
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hmem := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion s.metric
     (H.pinchingShift + s.time) y).mp (slice_inFixedHamiltonIveyRegion H s y)
   have hnot' : ¬ SectionalBoundedBelowAt
       (scaleMetric s.time⁻¹ (inv_pos.mpr ht) s.metric) y (-Λ) := by
     simpa only [RegularSlice.normalizedMetric] using hnot
-  have hmain := DifferentialGeometry.Geometry.Curvature.DimensionThree.scalar_ge_of_not_sectionalBoundedBelow (I := ThreeModel)
+  have hmain := DifferentialGeometry.Geometry.Curvature.DimensionThree.scalar_ge_of_not_sectionalBoundedBelow (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (M := s.stage.Carrier) s.metric y hdim (s := s.time)
     (a := H.pinchingShift + s.time) (Λ := Λ) ht
     (by linarith [H.pinchingShift_pos]) hmem hΛ hnot'
   simpa only [RegularSlice.normalizedMetric] using hmain
 
-theorem thick_scale_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thick_scale_lower_bound {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) (K : ℕ)
     (hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
@@ -50,14 +50,14 @@ theorem thick_scale_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
           ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
         (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p r →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹) :
     ∀ w : ℝ, 0 < w → ∃ a : ℝ, 0 < a ∧ ∃ T : ℝ,
       ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
-        curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.normalizedMetric p ρ → a ≤ ρ := by
+        CurvatureRadius.curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume s.normalizedMetric p ρ → a ≤ ρ := by
   obtain ⟨b, T0, C, hb, hC, hmain⟩ := hW1
   intro w hw
   set L : ℝ := 3 + 9 * (C w + 1) with hL
@@ -116,9 +116,9 @@ theorem thick_scale_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hcdn : curvatureDerivativeNorm s.normalizedMetric 0 y < M0 + 1 := hr'sub hy
     have hcdn_eq : curvatureDerivativeNorm s.normalizedMetric 0 y =
         Real.sqrt (normSq0S s.normalizedMetric y 4 (metricRm04At s.normalizedMetric y)) := rfl
-    have hdim : Module.finrank ℝ (TangentSpace ThreeModel y) = 3 := by
-      change Module.finrank ℝ ThreeSpace = 3
-      simp [ThreeSpace]
+    have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) = 3 := by
+      change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
+      simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
     have hRle : metricScalarAt s.normalizedMetric y ≤
         9 * curvatureDerivativeNorm s.normalizedMetric 0 y := by
       have h := scalar_abs_le_rm s.normalizedMetric y
@@ -155,8 +155,8 @@ theorem thick_scale_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
       rw [e]
       exact inv_anti₀ hr2pos hr2
     linarith
-  have hle : ENNReal.ofReal r'' ≤ curvatureRadius s.normalizedMetric p := by
-    unfold curvatureRadius
+  have hle : ENNReal.ofReal r'' ≤ CurvatureRadius.curvatureRadius s.normalizedMetric p := by
+    unfold CurvatureRadius.curvatureRadius
     exact le_iSup_of_le r'' (le_iSup_of_le hr''pos (le_iSup_of_le hPr'' le_rfl))
   rw [hcr] at hle
   have := (ENNReal.ofReal_le_ofReal_iff hρ.le).mp hle

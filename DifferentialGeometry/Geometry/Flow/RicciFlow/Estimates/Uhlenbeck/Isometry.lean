@@ -207,7 +207,7 @@ private theorem uhlenbeckFrameODE_solution
 
 omit [CompleteSpace E] [TopologicalSpace M] in
 theorem movingFrameGramInFrame_eq_initial_of_ricci_flow
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {T : ℝ}
     {Idx : Type*} [Fintype Idx]
     (metricComp Ric frameComp Rup : MatrixComp M Idx)
@@ -242,7 +242,7 @@ section FlowFrame
 variable {Idx : Type*} [Fintype Idx]
 
 noncomputable def uhlenbeckRupOfSolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx → (x : M) → TangentSpace I x) : MatrixComp M Idx :=
   fun t x i k => ricciOneUpCompInFrame (I := I) S gInv frame t x i k
@@ -250,7 +250,7 @@ noncomputable def uhlenbeckRupOfSolution
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem uhlenbeckRup_entry_continuousOn
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (hginv_cont : ∀ x : M, ∀ i j : Idx, ContinuousOn
       (fun t : ℝ => gInv t x i j) (Set.Icc 0 T))
@@ -276,7 +276,7 @@ theorem uhlenbeckRup_entry_continuousOn
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem uhlenbeckIotaOfSolution
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [Nonempty Idx]
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (hginv_cont : ∀ x : M, ∀ i j : Idx, ContinuousOn
@@ -357,7 +357,7 @@ theorem uhlenbeckIotaOfSolution
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem metricCompInFrame_symm
     {Idx : Type*}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (frame : Idx → (x : M) → TangentSpace I x)
     (t : Real) (x : M) (i j : Idx) :
     metricCompInFrame (I := I) S frame t x i j =
@@ -368,7 +368,7 @@ omit [SigmaCompactSpace M] in
 theorem ricciCompInFrame_symm
     {Idx : Type*}
     [I.Boundaryless]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (frame : Idx → (x : M) → TangentSpace I x)
     (t : Real) (x : M) (i j : Idx) :
     ricciCompInFrame (I := I) S frame t x i j =
@@ -384,7 +384,7 @@ theorem ricciCompInFrame_symm
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem uhlenbeckRup_mul_metricComp_eq_ricci
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx → (x : M) → TangentSpace I x)
     (hgInv : ∀ t x i j,
@@ -436,7 +436,7 @@ omit [SigmaCompactSpace M] in
 theorem ricciOneUpCompatible_of_inverseMetric
     [I.Boundaryless]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx → (x : M) → TangentSpace I x)
     (hgInv : ∀ t x i j,
@@ -554,8 +554,8 @@ theorem ricciOneUpCompatible_of_inverseMetric
 omit [SigmaCompactSpace M] in
 theorem movingFrameGram_continuousOn_of_metricFamily
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     {Idx : Type*} [Fintype Idx]
     (frameComp : MatrixComp M Idx)
     (hframe_cont : ∀ x : M, ContinuousOn (fun t : ℝ => frameComp t x) (Set.Icc 0 T))
@@ -584,7 +584,7 @@ theorem movingFrameGram_continuousOn_of_metricFamily
   have hmetric_cont : ContinuousOn (fun s : ℝ =>
       metricCompInFrame (I := I) S frame s x i j) (Set.Icc 0 T) := by
     have hc := hS.smoothMetric.coeff_cont x (frame i x) (frame j x)
-    have hsub : Set.Icc 0 T ⊆ (RealTimeInterval.closed 0 T hT.le).carrier := by
+    have hsub : Set.Icc 0 T ⊆ (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le).carrier := by
       intro s hs
       exact hs
     simpa [metricCompInFrame] using hc.mono hsub
@@ -595,8 +595,8 @@ omit [SigmaCompactSpace M] in
 theorem uhlenbeckIota_isometry
     {T : ℝ} (hT : 0 < T)
     [I.Boundaryless]
-    (S : SolutionFamily (I := I) (M := M))
-    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (hginv_cont : ∀ x : M, ∀ i j : Idx, ContinuousOn
@@ -617,7 +617,7 @@ theorem uhlenbeckIota_isometry
           (∑ l : Idx,
             uhlenbeckRupOfSolution (I := I) S gInv frame t x l k * iota t x a l)
           (Set.Ici 0) t) ∧
-      FrameRicciODEInFrameOn (D := RealTimeInterval.closed 0 T hT.le) iota
+      FrameRicciODEInFrameOn (D := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le) iota
         (uhlenbeckRupOfSolution (I := I) S gInv frame) ∧
       ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Idx,
         movingFrameGramInFrame (metricCompInFrame (I := I) S frame) iota t x a b =
@@ -625,7 +625,7 @@ theorem uhlenbeckIota_isometry
   classical
   obtain ⟨iota, hiota0, hiota_cont, hiota_deriv⟩ :=
     uhlenbeckIotaOfSolution (I := I) (M := M) hT S gInv hginv_cont hricci_cont frame A₀
-  have hframeODE : FrameRicciODEInFrameOn (D := RealTimeInterval.closed 0 T hT.le) iota
+  have hframeODE : FrameRicciODEInFrameOn (D := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le) iota
       (uhlenbeckRupOfSolution (I := I) S gInv frame) := by
     intro t x a k
     exact (hiota_deriv (t : ℝ) ⟨le_of_lt t.2.1, t.2.2⟩ x a k).mono (by
@@ -635,7 +635,7 @@ theorem uhlenbeckIota_isometry
   intro t ht x a b
   have hcompat := ricciOneUpCompatible_of_inverseMetric (I := I) (M := M) S gInv frame
     hgInv hginv_symm
-  have hmetric : MetricCompRicciFlowInFrameOn (D := RealTimeInterval.closed 0 T hT.le)
+  have hmetric : MetricCompRicciFlowInFrameOn (D := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le)
       (metricCompInFrame (I := I) S frame) (ricciCompInFrame (I := I) S frame) := by
     intro τ x i j
     exact metricCompInFrame_hasDerivWithinAt (I := I) S hS frame τ x i j
@@ -647,7 +647,7 @@ theorem uhlenbeckIota_isometry
     exact movingFrameGram_continuousOn_of_metricFamily (I := I) (M := M) hT S hS
       iota hiota_cont frame a b
   exact movingFrameGramInFrame_eq_initial_of_ricci_flow
-    (D := RealTimeInterval.closed 0 T hT.le) (T := T)
+    (D := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le) (T := T)
     (metricCompInFrame (I := I) S frame) (ricciCompInFrame (I := I) S frame)
     iota (uhlenbeckRupOfSolution (I := I) S gInv frame)
     hmetric hframeODE hcompat (by
@@ -730,7 +730,7 @@ theorem uhlenbeckEndomorphism_continuousOn
 omit [SigmaCompactSpace M] in
 private theorem uhlenbeckRup_sum_smul_basis_eq_ricciSharp
     [I.Boundaryless]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv : Real → InverseMetricComponents M Idx)
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
@@ -744,7 +744,7 @@ private theorem uhlenbeckRup_sum_smul_basis_eq_ricciSharp
       uhlenbeckRupOfSolution (I := I) S gInv (fun a x => basisAt x a) t x l k •
         basisAt x k) =
       ricciSharp (I := I) (S.metric t) x (basisAt x l) := by
-  apply Tensor0SBundle.eq_of_inner_basis_eq
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.eq_of_inner_basis_eq
     (I := I) (S.metric t) x (basisAt x)
   intro j
   rw [map_sum]
@@ -759,13 +759,13 @@ private theorem uhlenbeckRup_sum_smul_basis_eq_ricciSharp
   rw [uhlenbeckRup_mul_metricComp_eq_ricci
     (I := I) S gInv (fun a x => basisAt x a) hgInv hginv_symm t x l j]
   rw [inner_ricciSharp]
-  simp only [ricciCompInFrame, SolutionFamily.ricciAt,
+  simp only [ricciCompInFrame, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor]
 
 omit [SigmaCompactSpace M] in
 private theorem uhlenbeckEndomorphism_hasDerivWithinAt_of_components
     [I.Boundaryless]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv : Real → InverseMetricComponents M Idx)
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
@@ -859,8 +859,8 @@ private theorem uhlenbeckEndomorphism_hasDerivWithinAt_of_components
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckEndomorphism_hasDerivWithinAt
     [I.Boundaryless]
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv : Real → InverseMetricComponents M Idx)
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
@@ -872,7 +872,7 @@ theorem uhlenbeckEndomorphism_hasDerivWithinAt
     (hginv_symm : ∀ t x i j, gInv t x i j = gInv t x j i)
     (hframe : FrameRicciODEInFrameOn (D := D) iota
       (uhlenbeckRupOfSolution (I := I) S gInv (fun a x => basisAt x a)))
-    (t : RealTimeInterval.RegularTime D) (x : M) (v : TangentSpace I x) :
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M) (v : TangentSpace I x) :
     HasDerivWithinAt
       (fun s : Real => uhlenbeckEndomorphismAt (basisAt x) iota s v)
       (ricciSharp (I := I) (S.metric t) x
@@ -885,7 +885,7 @@ omit [SigmaCompactSpace M] in
 theorem uhlenbeckEndomorphism_hasDerivWithinAt_right
     [I.Boundaryless]
     {T : Real}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv : Real → InverseMetricComponents M Idx)
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
@@ -912,7 +912,7 @@ theorem uhlenbeckEndomorphism_hasDerivWithinAt_right
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 lemma uhlenbeckEndomorphism_gram_pair
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : Real) (x : M) (a b : Idx) :
@@ -948,7 +948,7 @@ lemma uhlenbeckEndomorphism_gram_pair
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem uhlenbeckEndomorphism_isometry
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -1042,7 +1042,7 @@ private lemma continuousMultilinearMap_update_sum
       simp [L]
 
 noncomputable def uhlenbeckPulledRm04At
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : ℝ) (x : M) :
@@ -1052,7 +1052,7 @@ noncomputable def uhlenbeckPulledRm04At
 
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_apply
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : ℝ) (x : M) (X Y Z W : TangentSpace I x) :
@@ -1077,7 +1077,7 @@ theorem uhlenbeckPulledRm04At_apply
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_mem_algebraicCurvatureTensorSubmodule
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : ℝ) (x : M) :
@@ -1116,7 +1116,7 @@ theorem uhlenbeckPulledRm04At_mem_algebraicCurvatureTensorSubmodule
 
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_apply_basis
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : ℝ) (x : M) (a b c d : Idx) :
@@ -1292,7 +1292,7 @@ theorem uhlenbeckPulledRm04At_apply_basis
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem uhlenbeckEndomorphism_invertible
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -1322,7 +1322,7 @@ theorem uhlenbeckEndomorphism_invertible
 
 noncomputable def uhlenbeckMovingBasis
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -1339,7 +1339,7 @@ noncomputable def uhlenbeckMovingBasis
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] lemma uhlenbeckMovingBasis_apply
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -1356,7 +1356,7 @@ omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem uhlenbeckMovingBasis_orthonormalBasisAt
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
@@ -1376,7 +1376,7 @@ omit [SigmaCompactSpace M] in
 theorem curvatureOperatorMatrixAt_pulledTensor_eq_original_moving
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
     {T : ℝ}
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
@@ -1399,7 +1399,7 @@ omit [SigmaCompactSpace M] in
 open _root_.Bundle in
 theorem uhlenbeckEndomorphism_contMDiffOn
     [I.Boundaryless]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv : Real → InverseMetricComponents M Idx)
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))

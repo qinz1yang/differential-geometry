@@ -11,9 +11,9 @@ noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRegionIdentities
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem ball_sublevel :
     range (ballZeroDomainsL.piece (0 : Fin 1)).map =
@@ -23,12 +23,12 @@ theorem ball_sublevel :
   ⟨ballZeroDomainsL.range_eq (0 : Fin 1), ballZeroDomainsL.boundary_eq (0 : Fin 1)⟩
 
 theorem regions :
-    (cutChoice ballZeroDomainsL).M₂ = regionOneSet ∧
-      (cutChoice ballZeroDomainsL).edgeSet =
-        {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} ∧
-      (cutChoice ballZeroDomainsL).M₃ =
-        {p | sphereSecondRe p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
-          RadialBand.height p ≤ -(1 / 4 : ℝ)} :=
+    (SolidTorusEdgeBase.cutChoice ballZeroDomainsL).M₂ = regionOneSet ∧
+      (SolidTorusEdgeBase.cutChoice ballZeroDomainsL).edgeSet =
+        {p | sphereSecondRe p ≤ 4 / 5 ∧ Models.height p ≤ -(7 / 8 : ℝ)} ∧
+      (SolidTorusEdgeBase.cutChoice ballZeroDomainsL).M₃ =
+        {p | sphereSecondRe p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ Models.height p ∧
+          Models.height p ≤ -(1 / 4 : ℝ)} :=
   ⟨regionTwo_eq_regionOneSet, edgeSet_eq, regionThree_eq_sphereSecondRe_le_and_height_mem_Icc⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRegionIdentities

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRe
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -14,45 +13,44 @@ noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def canonicalResidualAtHorizonWithSpatialWitnessCeiling
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (εH C1H C2H : ℝ) (CtimeH : ℝ≥0) (εC C1C C2C : ℝ) (CtimeC : ℝ≥0)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (q : Surgery.Topology.CutoffParameters) (εH C1H C2H : ℝ) (CtimeH : ℝ≥0) (εC C1C C2C : ℝ) (CtimeC : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) (coef : ℝ)
     (region :
-      (q : CutoffParameters) → (T₀ : ℕ → ℝ) → (a₀ : ℝ) →
-      (Ho : ℕ → RetainedCoreHistory.{u}) → (c : ℕ → ℝ) → (hc : ∀ k, 0 < c k) →
+      (q : Surgery.Topology.CutoffParameters) → (T₀ : ℕ → ℝ) → (a₀ : ℝ) →
+      (Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) → (c : ℕ → ℝ) → (hc : ∀ k, 0 < c k) →
       (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon) →
       (y : ∀ k, ((((Ho k).rescale (c k) (hc k)).toHistory).stageAt (σ k)).Carrier) →
       (R : ℕ → ℝ) → (hRpos : ∀ k, 0 < R k) → (Qs : ℕ → ℝ) →
-      (p : ℕ → CutoffParameters) →
+      (p : ℕ → Surgery.Topology.CutoffParameters) →
       (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
-        GeometricCutoffRecord (Ho n).toHistory i (p n)) → Prop) : Prop :=
+        Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)) → Prop) : Prop :=
   (∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        let Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
           (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
           (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
           (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume ((Ho k).toHistory.stageMetric
             ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
         let c : ℕ → ℝ := fun k => r k ^ 2
         let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+        let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
         let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
         let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime (hc k) (Tno k)
         let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
@@ -61,7 +59,7 @@ def canonicalResidualAtHorizonWithSpatialWitnessCeiling
           (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
           (∀ k, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
           (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+        ∀ (seedTrace : ∀ k, Surgery.Topology.BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
             ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
           (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
           (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
@@ -100,9 +98,9 @@ def canonicalResidualAtHorizonWithSpatialWitnessCeiling
             (σ k : ℝ) < (Kh k).horizon) →
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         let Qs : ℕ → ℝ := fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹
-∀ (p : ℕ → CutoffParameters)
+∀ (p : ℕ → Surgery.Topology.CutoffParameters)
           (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
-            GeometricCutoffRecord (Ho n).toHistory i (p n)),
+            Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)),
 (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) →
           (∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
             q.delta ((Ho n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) →
@@ -114,13 +112,13 @@ def canonicalResidualAtHorizonWithSpatialWitnessCeiling
 
 def spatialWitnessBallVolumeLowerBound
     (T₀ : ℕ → ℝ)
-    (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
+    (Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
     (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon)
     (y : ∀ k, ((((Ho k).rescale (c k) (hc k)).toHistory).stageAt (σ k)).Carrier)
     (R : ℕ → ℝ) (hRpos : ∀ k, 0 < R k) (Qs : ℕ → ℝ)
-    (p : ℕ → CutoffParameters)
+    (p : ℕ → Surgery.Topology.CutoffParameters)
     (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)) : Prop :=
+      Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)) : Prop :=
 ((∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (Qs n) ≤
             ((recordsK n i hi).static b).neck.scale) →
           (∃ κd : ℝ, 0 < κd ∧ ∀ D Lv B : ℝ, 0 < D → 0 < Lv → 0 < B → ∀ᶠ n in atTop,
@@ -136,7 +134,7 @@ def spatialWitnessBallVolumeLowerBound
           let am := (Ho n).toHistory.activeStage_mono hvt;
           ((u : Icc (0 : ℝ) (Ho n).toHistory.horizon) : ℝ) -
             B / (R n / c n) ≤ v →
-        ∀ tr : BackwardPointTrace (Ho n).toHistory av
+        ∀ tr : Surgery.Topology.BackwardPointTrace (Ho n).toHistory av
           au
           am x,
         ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ Lv →
@@ -145,21 +143,21 @@ def spatialWitnessBallVolumeLowerBound
               am)
             (ϱ / Real.sqrt (R n / c n)) →
           ENNReal.ofReal (κd * ϱ ^ 3) ≤
-            ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
+            DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric (R n / c n) (div_pos (hRpos n) (hc n))
               ((Ho n).toHistory.stageMetric av v))
               (tr.point av le_rfl
                 am) ϱ))
 
 def spatialWitnessRecordConditions
     (T₀ : ℕ → ℝ)
-    (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
+    (Ho : ℕ → Surgery.Topology.RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
     (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon)
     (y : ∀ k, ((((Ho k).rescale (c k) (hc k)).toHistory).stageAt (σ k)).Carrier)
     (R : ℕ → ℝ) (Qs : ℕ → ℝ)
-    (p : ℕ → CutoffParameters)
+    (p : ℕ → Surgery.Topology.CutoffParameters)
     (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
-      GeometricCutoffRecord (Ho n).toHistory i (p n)) : Prop :=
-  let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
+      Surgery.Topology.GeometricCutoffRecord (Ho n).toHistory i (p n)) : Prop :=
+  let K : ℕ → Surgery.Topology.RetainedCoreHistory.{u} := fun k => (Ho k).rescale (c k) (hc k)
   let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
 ((∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (Qs n) ≤
             ((recordsK n i hi).static b).neck.scale) ∧
@@ -168,9 +166,9 @@ def spatialWitnessRecordConditions
         ¬ (∃ (i : Fin (K n).eventCount)
         (hi : max 1 (T₀ n / c n) ≤ (K n).time i.succ)
         (hl : i.succ ≤ Fin.last (K n).eventCount)
-        (A : BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl yG')
+        (A : Surgery.Topology.BackwardPointTrace (K n).toHistory i.succ (Fin.last (K n).eventCount) hl yG')
         (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
-        (x : standardCapWindow (p n).modelRadius),
+        (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow (p n).modelRadius),
         let rr := ((Ho n).recordsKRescale (hc n) (recordsK n) i hi);
         A.point i.succ le_rfl hl =
           (rr.static b).window x ∧
@@ -182,8 +180,8 @@ def spatialWitnessRecordConditions
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T)
 
 def canonicalDepthCrossingResidualAtHorizonWithFourfoldCurvatureLowerBound
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (q : Surgery.Topology.CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   canonicalResidualAtHorizonWithSpatialWitnessCeiling F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ)
     (fun _ T₀' _ Ho c hc σ y R hRpos Qs p recordsK =>
       spatialWitnessBallVolumeLowerBound T₀' Ho c hc σ y R hRpos Qs p recordsK) ∧
@@ -192,8 +190,8 @@ def canonicalDepthCrossingResidualAtHorizonWithFourfoldCurvatureLowerBound
       spatialWitnessRecordConditions T₀' Ho c hc σ y R Qs p recordsK)
 
 def HgwRes
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (q : Surgery.Topology.CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   canonicalResidualAtHorizonWithSpatialWitnessCeiling F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ)
     (fun _ T₀' _ Ho c hc σ y R hRpos Qs p recordsK =>
       spatialWitnessBallVolumeLowerBound T₀' Ho c hc σ y R hRpos Qs p recordsK) ∧
@@ -201,6 +199,6 @@ def HgwRes
     (fun _ T₀' _ Ho c hc σ y R _ Qs p recordsK =>
       spatialWitnessRecordConditions T₀' Ho c hc σ y R Qs p recordsK)
 
-end ObservedHistory
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

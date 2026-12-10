@@ -16,12 +16,11 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry.Analysis.Elliptic
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds
 
 open DifferentialGeometry.Tensor
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.TensorRSRiemannianBundleContinuous
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor.ChartTensor.Inner
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -37,8 +36,8 @@ local instance tensorRSChartFiberToModelRiemannianNormedAddCommGroup
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorRSChartFiberToModel_local_bound
@@ -111,15 +110,15 @@ private lemma tensorRSChartFiberToModel_local_bound
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma exists_W_and_constant
     (g : SmoothRiemannianMetric I M)
     (r s : ℕ) (α y₀ : M) (h_y₀_α : y₀ ∈ (chartAt H α).source) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ W : Set M, IsOpen W ∧ y₀ ∈ W ∧ ∃ N : ℝ, 0 < N ∧ ∀ b ∈ W,
       ∀ T : TensorRSSpace r s I b,
         ‖((trivializationAt (TensorRSModel r s ℝ E)
@@ -127,7 +126,7 @@ private lemma exists_W_and_constant
             TensorRSModel r s ℝ E)‖ ≤ N * ‖T‖ := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   have hICRB : IsContinuousRiemannianBundle (TensorRSModel r s ℝ E)
       (fun b : M => TensorRSSpace r s I b) :=
     tensorRS_isContinuousRiemannianBundle (I := I) (M := M) g r s
@@ -141,7 +140,7 @@ private lemma exists_W_and_constant
         (fun y : M => TensorRSSpace r s I y) α) b with hccF_def
   have hy₀_y₀ : y₀ ∈ (chartAt H y₀).source := mem_chart_source H y₀
   have h_cc_continuousAt : ContinuousAt ccF y₀ :=
-    tensorRS_coordChangeL_continuousAt (I := I) r s y₀ α y₀ hy₀_y₀ h_y₀_α
+    BundleTrivialization.tensorRS_coordChangeL_continuousAt (I := I) r s y₀ α y₀ hy₀_y₀ h_y₀_α
   have h_norm_continuousAt : ContinuousAt (fun b => ‖ccF b‖) y₀ :=
     continuous_norm.continuousAt.comp h_cc_continuousAt
   set C₂ : ℝ := ‖ccF y₀‖ + 1 with hC₂_def
@@ -182,8 +181,8 @@ private lemma exists_W_and_constant
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorRSChartFiberToModel_opNorm_isBounded_on_compact
@@ -191,14 +190,14 @@ theorem tensorRSChartFiberToModel_opNorm_isBounded_on_compact
     (r s : ℕ) (α : M) {K : Set M} (hK : IsCompact K)
     (hKsub : K ⊆ (chartAt H α).source) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ C : ℝ, 0 < C ∧ ∀ b ∈ K, ∀ T : TensorRSSpace r s I b,
       ‖((trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b T :
           TensorRSModel r s ℝ E)‖ ≤ C * ‖T‖ := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   have hKbase : K ⊆ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
     intro b hb
@@ -219,6 +218,6 @@ theorem tensorRSChartFiberToModel_opNorm_isBounded_on_compact
         ContinuousLinearMap.le_opNorm _ T
     _ ≤ C * ‖T‖ := mul_le_mul_of_nonneg_right (hC b hb).1 (norm_nonneg T)
 
-end DifferentialGeometry.Analysis.Elliptic
+end DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds
 
 end

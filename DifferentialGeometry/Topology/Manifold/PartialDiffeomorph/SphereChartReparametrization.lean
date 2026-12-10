@@ -63,7 +63,7 @@ theorem exists_sphere_chart_reparametrization_of_cylinder_boundary
   obtain ⟨η, hη, _hηinv⟩ :=
     exists_sphere_diffeomorph_of_sphere_chart_and_cylinder_boundary
       (b.trans F) T hA hT hboundary'
-  obtain ⟨D, hnorm, hD⟩ := exists_norm_preserving_diffeomorph_extension_sphere η
+  obtain ⟨D, hnorm, hD⟩ := DifferentialGeometry.Topology.Diffeomorph.exists_norm_preserving_diffeomorph_extension_sphere η
   let b' := D.toPartialDiffeomorph.trans b
   have hDinvnorm (x : E3) : ‖D.symm x‖ = ‖x‖ := by
     rw [← hnorm (D.symm x), D.apply_symm_apply]

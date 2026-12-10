@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Calculus.InverseDerivative
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators Matrix.Norms.Elementwise
 namespace DifferentialGeometry.Geometry.Metric
@@ -47,10 +47,10 @@ theorem basisInvMetric_hasDerivWithinAt {ι : Type*} [Fintype ι]
   let B : ℝ → Matrix ι ι ℝ := fun r => basisInvMetric (g r) x basis
   have hAB (r : ℝ) : A r * B r = 1 := by
     ext a b
-    exact (basisInvMetric_isInverse (g r) x basis a b).2
+    exact (TensorInner.Cotangent.basisInvMetric_isInverse (g r) x basis a b).2
   have hBA (r : ℝ) : B r * A r = 1 := by
     ext a b
-    exact (basisInvMetric_isInverse (g r) x basis a b).1
+    exact (TensorInner.Cotangent.basisInvMetric_isInverse (g r) x basis a b).1
   let G : Matrix ι ι ℝ := gdot
   have hA : HasDerivWithinAt A G J t :=
     hasDerivWithinAt_pi.mpr fun a => hasDerivWithinAt_pi.mpr fun b => hg a b
@@ -107,6 +107,6 @@ theorem basisInvMetric_hasDerivWithinAt_ricciFlow {ι : Type*} [Fintype ι]
   intro a _
   apply Finset.sum_congr rfl
   intro b _
-  rw [basisInvMetric_symm (g t) x basis b j]
+  rw [TensorInner.Cotangent.basisInvMetric_symm (g t) x basis b j]
   ring
 end DifferentialGeometry.Geometry.Metric

@@ -11,7 +11,7 @@ public section
 set_option autoImplicit false
 open Metric Filter Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem contributor_dist_lt_fiftieth_of_full_marker {P X A : Type*} [PseudoMetricSpace X]
     (f : P → X) (ρ : P → ℝ) (marker : A → X → ℝ) (R : A → ℝ)
@@ -113,4 +113,4 @@ theorem range_fderiv_le_ker_of_eventually_const {E F G : Type*}
   have := congrArg (fun T : E →L[ℝ] G => T t) h
   simpa using this
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

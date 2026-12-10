@@ -14,8 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -24,7 +23,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance klimNormTopology : TopologicalSpace F.M := F.topology
 local instance klimNormCharted : ChartedSpace H F.M := F.charted
@@ -40,9 +39,9 @@ private theorem normalized_trace_harnack (hK : KLim kappa F)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
     (s : ℝ) (hs : s ≤ 0) (x : F.M) (V : TangentSpace I x) :
     let S := curvatureNormalizedSolution F.S t0 Q hQ
-    0 ≤ derivWithin (fun u : ℝ => S.scalar u x) ancientTimeInterval.carrier s +
+    0 ≤ derivWithin (fun u : ℝ => S.scalar u x) DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier s +
       2 * (S.metric s).inner x
-        (gradientAt (I := I) (flowG (I := I) S) s (S.scalar s) x) V +
+        (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) s (S.scalar s) x) V +
       2 * metricRicci (I := I) (M := F.M) (S.metric s) x (vec2 V V) := by
   let S := curvatureNormalizedSolution F.S t0 Q hQ
   have ht0le : t0 ≤ 0 := by simpa only [hK.carrier_eq, Set.mem_Iic] using ht0
@@ -69,9 +68,9 @@ private theorem normalized_trace_harnack (hK : KLim kappa F)
     change (curvatureNormalizedSolution F.S t0 Q hQ).scalar s = _
     rw [curvatureNormalizedSolution_scalar]
   have hgradient : (S.metric s).inner x
-      (gradientAt (I := I) (flowG (I := I) S) s (S.scalar s) x) V =
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) s (S.scalar s) x) V =
       Q⁻¹ * (F.S.metric (parabolicTime t0 Q s)).inner x
-        (gradientAt (I := I) (flowG (I := I) F.S) (parabolicTime t0 Q s)
+        (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) F.S) (parabolicTime t0 Q s)
           (F.S.scalar (parabolicTime t0 Q s)) x) V := by
     change (S.metric s).inner x
       (gradientFun (I := I) (S.metric s) (S.scalar s) x) V =
@@ -88,10 +87,10 @@ private theorem normalized_trace_harnack (hK : KLim kappa F)
     exact congrFun (parabolicSolution_ricci F.S t0 Q hQ) s
   have htrace := hK.traceHarnack (parabolicTime t0 Q s) hmem x (Q • V)
   have hinner : (F.S.metric (parabolicTime t0 Q s)).inner x
-      (gradientAt (I := I) (flowG (I := I) F.S) (parabolicTime t0 Q s)
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) F.S) (parabolicTime t0 Q s)
         (F.S.scalar (parabolicTime t0 Q s)) x) (Q • V) =
       Q * (F.S.metric (parabolicTime t0 Q s)).inner x
-        (gradientAt (I := I) (flowG (I := I) F.S) (parabolicTime t0 Q s)
+        (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) F.S) (parabolicTime t0 Q s)
           (F.S.scalar (parabolicTime t0 Q s)) x) V := by
     rw [map_smul]
     simp only [smul_eq_mul]
@@ -112,7 +111,7 @@ private theorem normalized_trace_harnack (hK : KLim kappa F)
   have hscaled := mul_nonneg (sq_nonneg Q⁻¹) htrace
   change 0 ≤ derivWithin (fun u : ℝ => S.scalar u x) (Set.Iic 0) s +
     2 * (S.metric s).inner x
-      (gradientAt (I := I) (flowG (I := I) S) s (S.scalar s) x) V +
+      (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) s (S.scalar s) x) V +
     2 * metricRicci (I := I) (M := F.M) (S.metric s) x (vec2 V V)
   have halgebra (a b c : ℝ) :
       Q⁻¹ * (a * Q⁻¹) + 2 * (Q⁻¹ * b) + 2 * c =
@@ -138,7 +137,7 @@ theorem KLim.curvatureRescaledFlow (hK : KLim kappa F)
     KLim kappa
       (KappaSolutions.curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq t0 Q hQ ht0 x0) := by
   have ht0le : t0 ≤ 0 := by simpa only [hK.carrier_eq, Set.mem_Iic] using ht0
-  have hmem (s : ℝ) (hs : s ∈ ancientTimeInterval.carrier) :
+  have hmem (s : ℝ) (hs : s ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier) :
       parabolicTime t0 Q s ∈ D.carrier := by
     rw [hK.carrier_eq]
     exact parabolicTime_nonpos ht0le hQ hs

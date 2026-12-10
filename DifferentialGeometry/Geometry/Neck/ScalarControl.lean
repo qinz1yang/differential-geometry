@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +22,7 @@ abbrev ScalarControl.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ScalarControl.S2 := Metric.sphere (0 : ScalarControl.E3) 1
 private local instance (O : Opens (ScalarControl.S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -53,7 +52,7 @@ theorem abs_scalar_ratio_sub_one_le_of_cylinder_pullback_enorm_lt
     (DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage_apply f hf hinj)] at hsmall'
   have hclose : C.metricCloseOn g η K := by
     intro y hy j hj
-    exact (metricDerivNorm_lt_of_sup_lt K k _ _ _ hsmall' (hj.trans hk) hy).le
+    exact (DifferentialGeometry.Geometry.Metric.metricDerivNorm_lt_of_sup_lt K k _ _ _ hsmall' (hj.trans hk) hy).le
   have h := C.scalar_comparison_of_metricCloseOn g η hη hclose (f x)
     ⟨C.chart x, ⟨x, hx, rfl⟩,
       DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage_apply f hf hinj x⟩

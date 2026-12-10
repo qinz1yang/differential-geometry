@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Solution
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -18,16 +18,12 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,22 +33,22 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 structure IsBackgroundLowRegularitySolutionAt (g₀ g_bg : SmoothRiemannianMetric I M)
-    (K : LowRegularityBoundParameters) {T : ℝ} (hT : 0 < T)
+    (K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters) {T : ℝ} (hT : 0 < T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T)
     (gforce : timeL2
-      (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (Rcap : ℝ) : Prop where
-  bounds : HasLowRegularityBoundsAt (I := I) (M := M) g₀ g_bg K
-  solve : IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K bounds hT u gforce
-  time_le_horizon : T ≤ lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize
-  stateRadius_le : lowRegularityStateRadius K.top K.slope K.outer K.realize ≤ Rcap
+  bounds : LowRegularity.Uniform.Bounds.HasLowRegularityBoundsAt (I := I) (M := M) g₀ g_bg K
+  solve : LowRegularity.Uniform.Bounds.IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K bounds hT u gforce
+  time_le_horizon : T ≤ LowRegularity.Uniform.Bounds.lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize
+  stateRadius_le : LowRegularity.Uniform.Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize ≤ Rcap
 
 namespace IsBackgroundLowRegularitySolutionAt
 
-variable {g₀ g_bg : SmoothRiemannianMetric I M} {K : LowRegularityBoundParameters}
+variable {g₀ g_bg : SmoothRiemannianMetric I M} {K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters}
   {T : ℝ} {hT : 0 < T} {hT1 : T ≤ 1}
   {u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T}
-  {gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
+  {gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
   {Rcap : ℝ}
 
 theorem metric_realization
@@ -61,7 +57,7 @@ theorem metric_realization
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤
           K.realize →
         gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ S) K.threshold :=
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ S) K.threshold :=
   h.bounds.metric_realization
 
 theorem threshold_nonneg
@@ -77,73 +73,73 @@ theorem threshold_le_third
 theorem smoothCore_continuous
     (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg K.threshold_lt
-      (lowRegularityMetricRealization (I := I) (M := M) g₀
+      (LowRegularity.Uniform.Bounds.lowRegularityMetricRealization (I := I) (M := M) g₀
         (Ctop := K.top) (B1 := K.slope) (ρ := K.outer)
         K.realize_pos.le h.metric_realization)) :=
   h.bounds.smoothCore_continuous
 
 theorem remainder_continuous
     (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
-    Continuous (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt
+    Continuous (LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt
       K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos h.metric_realization) :=
   h.bounds.remainder_continuous
 
 theorem remainder_lipschitz
     (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     ∀ v w : lowerState (I := I) (M := M) g₀ 1
-      (lowRegularityStateRadius K.top K.slope K.outer K.realize),
-    ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
+      (LowRegularity.Uniform.Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize),
+    ‖LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
           K.slope_nonneg K.outer_pos K.realize_pos h.metric_realization v -
-        boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
+        LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
           K.slope_nonneg K.outer_pos K.realize_pos h.metric_realization w‖ ≤
-      K.top * lowRegularityOuterRadius K.top K.outer K.realize *
-          ‖(v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+      K.top * LowRegularity.Uniform.Bounds.lowRegularityOuterRadius K.top K.outer K.realize *
+          ‖(v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
             (((1 : ℕ) : ℝ) + 2)) - w.1‖ +
         K.base *
-          ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+          ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-            ((v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            ((v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - w.1)‖ +
         K.slope *
-            (‖(v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            (‖(v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2))‖ +
-              ‖(w.1 : TensorHs (I := I) (M := M) g₀ 0 2
+              ‖(w.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2))‖) *
-          ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+          ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-            ((v.1 : TensorHs (I := I) (M := M) g₀ 0 2
+            ((v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - w.1)‖ :=
   h.bounds.remainder_lipschitz
 
 theorem remainder_zero_bound
     (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
-    ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
+    ‖LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt K.top_nonneg
         K.slope_nonneg K.outer_pos K.realize_pos h.metric_realization
         ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1
-          (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos
+          (LowRegularity.Uniform.Bounds.lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos
             K.realize_pos).le⟩‖ ≤ K.zeroBd :=
   h.bounds.remainder_zero_bound
 
 theorem forcing_norm_le_quarter_radius
     (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
-    ‖gforce‖ ≤ lowRegularityStateRadius K.top K.slope K.outer K.realize / 4 :=
+    ‖gforce‖ ≤ LowRegularity.Uniform.Bounds.lowRegularityStateRadius K.top K.slope K.outer K.realize / 4 :=
   h.solve.force_bound
 
 theorem forcing_ae_eq_remainder
     (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT u gforce Rcap) :
     gforce =ᵐ[timeMeasure T]
-      (fun t => boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt
+      (fun t => LowRegularity.Uniform.Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg K.threshold_lt
         K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos h.metric_realization
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1
-            (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos
+            (LowRegularity.Uniform.Bounds.lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos
               K.realize_pos).le)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
             gforce) t)) :=
   h.solve.force_eq
 
 end IsBackgroundLowRegularitySolutionAt
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Solution
 
 end

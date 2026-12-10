@@ -41,11 +41,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open _root_.Manifold Filter Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -122,12 +120,12 @@ theorem pointed_metric_eventually_inverse_ball_capture
         rw [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hfactorSqPos), one_mul]
       _ ≤ _ := mul_le_mul_of_nonneg_left hsmall hfactorSqPos.le
   obtain ⟨hytarget, hyball⟩ :=
-    PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
+    Comparison.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
       L.metric (X.obj (subseq k)).metric (Φ.partialDiffeomorph k) z
       hr hfactorpos hbuffer hcompact hk.1 hlower y hy
   exact ⟨hytarget, (Φ.partialDiffeomorph k).map_target' hytarget,
     hyball, (Φ.partialDiffeomorph k).right_inv' hytarget⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

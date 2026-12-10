@@ -18,7 +18,7 @@ noncomputable section
 open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -33,7 +33,7 @@ def OpenEDistDomination (g : SmoothRiemannianMetric I M)
 theorem openEDistDomination_of_subset (g : SmoothRiemannianMetric I M)
     {A B : TopologicalSpace.Opens M} (hBA : B ≤ A) : OpenEDistDomination g A B :=
   fun x y _ _ hxB hyB =>
-    riemannianEDistOf_restrictOpen_le_of_subset g hBA ⟨x, hxB⟩ ⟨y, hyB⟩
+    DifferentialGeometry.Geometry.Metric.riemannianEDistOf_restrictOpen_le_of_subset g hBA ⟨x, hxB⟩ ⟨y, hyB⟩
 
 def puncturedRealLineOpen : TopologicalSpace.Opens ℝ :=
   ⟨{x : ℝ | x ≠ 0}, isOpen_compl_singleton⟩
@@ -108,19 +108,19 @@ theorem openEDistDomination_puncturedRealLine_top :
     OpenEDistDomination (Geometry.standardEuclideanMetric ℝ) ⊤ puncturedRealLineOpen :=
   openEDistDomination_top _ _
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
 namespace OrientedThreeStage
 
-variable (P : OrientedThreeStage.{u})
+variable (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
 
-theorem componentOpen_isClosed (c : ConnectedComponents P.Carrier) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.componentOpen_isClosed (c : ConnectedComponents P.Carrier) :
     IsClosed (P.componentOpen c : Set P.Carrier) := by
   obtain ⟨p, rfl⟩ := ConnectedComponents.surjective_coe c
   have hset : (P.componentOpen (ConnectedComponents.mk p) : Set P.Carrier) =
@@ -130,7 +130,7 @@ theorem componentOpen_isClosed (c : ConnectedComponents P.Carrier) :
   rw [hset]
   exact isClosed_connectedComponent
 
-theorem edistOf_componentMetric (g : P.Metric) (c : ConnectedComponents P.Carrier)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.edistOf_componentMetric (g : P.Metric) (c : ConnectedComponents P.Carrier)
     (x y : (P.component c).Carrier) :
     riemannianEDistOf (P.componentMetric g c) x y = riemannianEDistOf g x.1 y.1 :=
   DifferentialGeometry.riemannianEDistOf_restrictOpen_of_isClosed g (P.componentOpen c)
@@ -220,7 +220,7 @@ theorem terminalParentRegionNoShortcut_iff_ambientConvexity
     obtain ⟨U, hU, hreg, hle⟩ := h c s hs x hx
     refine ⟨U, hU, hreg, fun y hy z hz hyr hzr => le_antisymm ?_ ?_⟩
     · exact (hle y hy z hz hyr hzr).trans_eq
-        (OrientedThreeStage.edistOf_componentMetric (H.stage i.castSucc)
+        (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.edistOf_componentMetric (H.stage i.castSucc)
           ((H.event i).incoming.flow.metric s) (G.transition.childParent c) y z)
     · exact DifferentialGeometry.riemannianEDistOf_le_restrictOpen
         ((H.event i).incoming.flow.metric s) (H.event i).incoming.terminalRegularOpen
@@ -229,7 +229,7 @@ theorem terminalParentRegionNoShortcut_iff_ambientConvexity
     obtain ⟨U, hU, hreg, heq⟩ := h c s hs x hx
     refine ⟨U, hU, hreg, fun y hy z hz hyr hzr => ?_⟩
     rw [heq y hy z hz hyr hzr]
-    exact (OrientedThreeStage.edistOf_componentMetric (H.stage i.castSucc)
+    exact (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.edistOf_componentMetric (H.stage i.castSucc)
       ((H.event i).incoming.flow.metric s) (G.transition.childParent c) y z).ge
 
 end GeometricCutoffRecord

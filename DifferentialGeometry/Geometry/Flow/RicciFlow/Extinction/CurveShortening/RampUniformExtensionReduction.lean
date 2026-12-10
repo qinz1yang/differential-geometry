@@ -17,12 +17,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 def RampUniformLocalTime (B : RicciBackground (I := I) (M := M) D a b) (lambda δ : ℝ) : Prop :=
-  0 < δ ∧ ∀ c₀ : ProductCurve M, c₀.SmoothOn (I := I) {a} →
+  0 < δ ∧ ∀ c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c₀.SmoothOn (I := I) {a} →
     c₀.IsRampOn B.family.metric lambda {a} →
-    ∃ c : ProductCurve M,
+    ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c.IsSolutionOn B.family.metric lambda (Icc a (a + δ)) ∧
       c.IsRampOn B.family.metric lambda (Icc a (a + δ)) ∧
       (∀ z, c.map z a = c₀.map z a) ∧
@@ -32,7 +32,7 @@ def RampUniformLocalTime (B : RicciBackground (I := I) (M := M) D a b) (lambda �
 
 def RampUniformContinuation (B : RicciBackground (I := I) (M := M) D a b)
     (lambda δ : ℝ) : Prop :=
-  ∀ (T : ℝ) (c c₀ : ProductCurve M),
+  ∀ (T : ℝ) (c c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M),
     a ≤ T → T < b → c₀.SmoothOn (I := I) {a} →
     c₀.IsRampOn B.family.metric lambda {a} →
     (∀ z, c.map z a = c₀.map z a) →
@@ -41,7 +41,7 @@ def RampUniformContinuation (B : RicciBackground (I := I) (M := M) D a b)
     (∀ x t, t ∈ Icc a T →
       c.curvature B.family.metric lambda x t ≤
         c₀.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t) →
-    ∃ c' : ProductCurve M,
+    ∃ c' : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c'.IsSolutionOn B.family.metric lambda (Icc a (T + δ)) ∧
       c'.IsRampOn B.family.metric lambda (Icc a (T + δ)) ∧
       (∀ z t, t ∈ Icc a T → c'.map z t = c.map z t) ∧
@@ -50,8 +50,8 @@ def RampUniformContinuation (B : RicciBackground (I := I) (M := M) D a b)
           c₀.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t
 
 def RampUniformLocalData (B : RicciBackground (I := I) (M := M) D a b) (lambda δ : ℝ)
-    {P : Type*} (initial : P → ProductCurve M) : Prop :=
-  ∀ p : P, ∃ c : ProductCurve M,
+    {P : Type*} (initial : P → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) : Prop :=
+  ∀ p : P, ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
     c.IsSolutionOn B.family.metric lambda (Icc a (a + δ)) ∧
     c.IsRampOn B.family.metric lambda (Icc a (a + δ)) ∧
     (∀ z, c.map z a = (initial p).map z a) ∧
@@ -60,22 +60,22 @@ def RampUniformLocalData (B : RicciBackground (I := I) (M := M) D a b) (lambda �
         (initial p).curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t
 
 def RampLocalExistenceCore (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) : Prop :=
-  ∀ c₀ : ProductCurve M, c₀.SmoothOn (I := I) {a} →
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) : Prop :=
+  ∀ c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c₀.SmoothOn (I := I) {a} →
     c₀.IsRampOn B.family.metric lambda {a} →
-    ∃ δ : ℝ, 0 < δ ∧ ∃ U : Set (ProductCurve M),
-      @IsOpen (ProductCurve M) (smoothProductInitialTopology e a) U ∧ c₀ ∈ U ∧
+    ∃ δ : ℝ, 0 < δ ∧ ∃ U : Set (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M),
+      @IsOpen (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) U ∧ c₀ ∈ U ∧
       ∀ q ∈ U, q.SmoothOn (I := I) {a} → q.IsRampOn B.family.metric lambda {a} →
-        ∃ c : ProductCurve M,
+        ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
           c.IsSolutionOn B.family.metric lambda (Icc a (a + δ)) ∧
           c.IsRampOn B.family.metric lambda (Icc a (a + δ)) ∧
           (∀ z, c.map z a = q.map z a)
 
 def RampLocalCurvatureEnvelope (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) : Prop :=
-  ∀ (δ : ℝ) (q : ProductCurve M), 0 < δ → q.SmoothOn (I := I) {a} →
+  ∀ (δ : ℝ) (q : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), 0 < δ → q.SmoothOn (I := I) {a} →
     q.IsRampOn B.family.metric lambda {a} →
-    ∀ c : ProductCurve M, (∀ z, c.map z a = q.map z a) →
+    ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, (∀ z, c.map z a = q.map z a) →
       c.IsSolutionOn B.family.metric lambda (Icc a (a + δ)) →
       c.IsRampOn B.family.metric lambda {a} →
       ∀ x t, t ∈ Icc a (min b (a + δ)) →
@@ -83,13 +83,13 @@ def RampLocalCurvatureEnvelope (B : RicciBackground (I := I) (M := M) D a b)
           q.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t
 
 def RampLocalExistence (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) : Prop :=
-  ∀ c₀ : ProductCurve M, c₀.SmoothOn (I := I) {a} →
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) : Prop :=
+  ∀ c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c₀.SmoothOn (I := I) {a} →
     c₀.IsRampOn B.family.metric lambda {a} →
-    ∃ δ : ℝ, 0 < δ ∧ ∃ U : Set (ProductCurve M),
-      @IsOpen (ProductCurve M) (smoothProductInitialTopology e a) U ∧ c₀ ∈ U ∧
+    ∃ δ : ℝ, 0 < δ ∧ ∃ U : Set (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M),
+      @IsOpen (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) U ∧ c₀ ∈ U ∧
       ∀ q ∈ U, q.SmoothOn (I := I) {a} → q.IsRampOn B.family.metric lambda {a} →
-        ∃ c : ProductCurve M,
+        ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
           c.IsSolutionOn B.family.metric lambda (Icc a (a + δ)) ∧
           c.IsRampOn B.family.metric lambda (Icc a (a + δ)) ∧
           (∀ z, c.map z a = q.map z a) ∧
@@ -114,7 +114,7 @@ def rampUniformExtensionOfLocalTimeAndContinuation
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem rampLocalExistenceCore_of_localExistence
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (H : RampLocalExistence B lambda e) : RampLocalExistenceCore B lambda e := by
   intro c₀ hs hr
   obtain ⟨δ, hδ, U, hUo, hmem, hprop⟩ := H c₀ hs hr
@@ -125,7 +125,7 @@ theorem rampLocalExistenceCore_of_localExistence
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem rampLocalExistence_of_core_and_curvatureEnvelope
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (hcore : RampLocalExistenceCore B lambda e)
     (hcurv : RampLocalCurvatureEnvelope B lambda) : RampLocalExistence B lambda e := by
   intro c₀ hs hr
@@ -140,23 +140,23 @@ theorem rampLocalExistence_of_core_and_curvatureEnvelope
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem rampLocalExistence_of_uniformExtension
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (H : RampUniformExtension (I := I) (M := M) (D := D) (a := a) (b := b) B lambda) :
     RampLocalExistence B lambda e := by
   intro c₀ hs hr
   refine ⟨H.localTime, H.local_time_pos, univ,
-    @isOpen_univ (ProductCurve M) (smoothProductInitialTopology e a), mem_univ c₀, ?_⟩
+    @isOpen_univ (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a), mem_univ c₀, ?_⟩
   intro q _ hqs hqr
   exact H.exists_from_start q hqs hqr
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem exists_uniform_localData_of_localExistence
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     {P : Type*} [TopologicalSpace P] [CompactSpace P]
-    (initial : P → ProductCurve M)
-    (hcont : @Continuous P (ProductCurve M) inferInstance
-      (smoothProductInitialTopology e a) initial)
+    (initial : P → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M)
+    (hcont : @Continuous P (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) inferInstance
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a) initial)
     (hsmooth : ∀ p, (initial p).SmoothOn (I := I) {a})
     (hramp : ∀ p, (initial p).IsRampOn B.family.metric lambda {a})
     (H : RampLocalExistence B lambda e) :
@@ -166,7 +166,7 @@ theorem exists_uniform_localData_of_localExistence
   choose U hU using fun p => (hδ p).2
   let V : P → Set P := fun p => initial ⁻¹' U p
   have hVopen : ∀ p, IsOpen (V p) := fun p =>
-    letI : TopologicalSpace (ProductCurve M) := smoothProductInitialTopology e a
+    letI : TopologicalSpace (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) := DifferentialGeometry.Geometry.Flow.CurveShortening.smoothProductInitialTopology e a
     (hU p).1.preimage hcont
   have hcover : (univ : Set P) ⊆ ⋃ p, V p :=
     fun p _ => Set.mem_iUnion.mpr ⟨p, (hU p).2.1⟩
@@ -186,7 +186,7 @@ theorem exists_uniform_localData_of_localExistence
       Finset.min'_le _ _ (Finset.mem_image.mpr ⟨i, hit, rfl⟩)
     have hshift : a + (t.image δ).min' (hne.image δ) ≤ a + δ i :=
       add_le_add (le_refl a) hle
-    refine ⟨c, ProductCurve.IsSolutionOn.mono_Icc le_rfl hshift
+    refine ⟨c, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.IsSolutionOn.mono_Icc le_rfl hshift
         (lt_add_of_pos_right a hminpos) hsol,
       hramp'.mono (Icc_subset_Icc le_rfl hshift), hagree, fun x t' ht' => ?_⟩
     exact hcurv x t' ⟨ht'.1, le_trans ht'.2 (min_le_min le_rfl hshift)⟩
@@ -199,7 +199,7 @@ theorem exists_uniform_localData_of_localExistence
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem exists_uniform_localData_of_uniformExtension
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ)
-    {P : Type*} (initial : P → ProductCurve M)
+    {P : Type*} (initial : P → DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M)
     (hsmooth : ∀ p, (initial p).SmoothOn (I := I) {a})
     (hramp : ∀ p, (initial p).IsRampOn B.family.metric lambda {a})
     (H : RampUniformExtension (I := I) (M := M) (D := D) (a := a) (b := b) B lambda) :
@@ -211,13 +211,13 @@ omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem rampUniformLocalTime_zero (B : RicciBackground (I := I) (M := M) D a b) :
     RampUniformLocalTime B 0 1 := by
   refine ⟨one_pos, fun c₀ _ hr => ?_⟩
-  exact absurd hr (ProductCurve.not_isRampOn_zero (a := a) c₀ B.family.metric)
+  exact absurd hr (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.not_isRampOn_zero (a := a) c₀ B.family.metric)
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem rampUniformContinuation_zero (B : RicciBackground (I := I) (M := M) D a b) :
     RampUniformContinuation B 0 1 := by
   intro T c c₀ _ _ _ hr _ _ _ _
-  exact absurd hr (ProductCurve.not_isRampOn_zero (a := a) c₀ B.family.metric)
+  exact absurd hr (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.not_isRampOn_zero (a := a) c₀ B.family.metric)
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem nonempty_rampUniformExtension_zero (B : RicciBackground (I := I) (M := M) D a b) :
@@ -229,22 +229,22 @@ theorem nonempty_rampUniformExtension_zero (B : RicciBackground (I := I) (M := M
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem rampLocalExistenceCore_zero (B : RicciBackground (I := I) (M := M) D a b)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) :
     RampLocalExistenceCore B 0 e := by
   intro c₀ _ hr
-  exact absurd hr (ProductCurve.not_isRampOn_zero (a := a) c₀ B.family.metric)
+  exact absurd hr (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.not_isRampOn_zero (a := a) c₀ B.family.metric)
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem rampLocalCurvatureEnvelope_zero (B : RicciBackground (I := I) (M := M) D a b) :
     RampLocalCurvatureEnvelope B 0 := by
   intro δ q _ _ hr
-  exact absurd hr (ProductCurve.not_isRampOn_zero (a := a) q B.family.metric)
+  exact absurd hr (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.not_isRampOn_zero (a := a) q B.family.metric)
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem rampLocalExistence_zero (B : RicciBackground (I := I) (M := M) D a b)
-    {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
+    {N : ℕ} (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N) :
     RampLocalExistence B 0 e := by
   intro c₀ _ hr
-  exact absurd hr (ProductCurve.not_isRampOn_zero (a := a) c₀ B.family.metric)
+  exact absurd hr (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.not_isRampOn_zero (a := a) c₀ B.family.metric)
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

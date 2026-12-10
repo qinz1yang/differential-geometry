@@ -202,7 +202,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def mobiusTwistPerm : Equiv.Perm (ℝ × ℝ) where
   toFun p := (p.1 + Real.pi, -p.2)
@@ -757,7 +757,7 @@ end MobiusTopology
 section NonOrientable
 
 open _root_.Bundle _root_.Module
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Topology.Manifold.Orientation
 
 def mobiusLoop (t : ℝ) : ℝ × ℝ := (t, Real.sqrt 2 * Real.sin t)
 
@@ -778,7 +778,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-theorem SurfaceOrientation.not_mobius_localDiffeomorph (o : SurfaceOrientation I M)
+theorem not_mobius_localDiffeomorph (o : SurfaceOrientation I M)
     (q : MobiusBand → M)
     (hq : ∀ x, mobiusHeight x = 1 → IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) I ∞ q x) : False := by
   let Q : ℝ × ℝ → M := q ∘ mobiusProj
@@ -866,7 +866,7 @@ theorem negPantsHeight_regular_endpoints :
       mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) negPantsHeight z ≠ 0 := by
   intro z hz hcrit
   refine pantsHeight_regular_endpoints z ?_
-    ((NegDual.isCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight z).mp hcrit)
+    ((Rearrangement.isCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight z).mp hcrit)
   unfold negPantsHeight at hz
   rcases hz with h | h
   · exact Or.inr (by linarith)
@@ -877,28 +877,28 @@ theorem isCriticalPointAt_negPantsHeight_iff {z : ℂ} (hz : negPantsHeight z �
   have hz' : pantsHeight z ∈ Icc 0 1 := by
     unfold negPantsHeight at hz
     exact ⟨by linarith [hz.2], by linarith [hz.1]⟩
-  exact (NegDual.isCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight z).trans
+  exact (Rearrangement.isCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight z).trans
     (isCriticalPointAt_pantsHeight_iff hz')
 
 theorem isNondegenerateCriticalPointAt_negPantsHeight_zero :
     IsNondegenerateCriticalPointAt 𝓘(ℝ, ℂ) negPantsHeight 0 :=
-  (NegDual.isNondegenerateCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight 0).mpr
+  (Rearrangement.isNondegenerateCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight 0).mpr
     isNondegenerateCriticalPointAt_pantsHeight_zero
 
 theorem sigNeg_chartHessianAt_negPantsHeight_zero :
     sigNeg (chartHessianAt (fun y => negPantsHeight ((extChartAt 𝓘(ℝ, ℂ) (0 : ℂ)).symm y))
       (extChartAt 𝓘(ℝ, ℂ) (0 : ℂ) 0)) = 1 := by
   have h := sigNeg_chartHessianAt_pantsHeight_zero
-  have hs := DifferentialGeometry.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ isNondegenerateCriticalPointAt_pantsHeight_zero.2
+  have hs := DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ isNondegenerateCriticalPointAt_pantsHeight_zero.2
   rw [Complex.finrank_real_complex] at hs
   change sigNeg (chartHessianAt (fun y => -pantsHeight ((extChartAt 𝓘(ℝ, ℂ) (0 : ℂ)).symm y))
     (extChartAt 𝓘(ℝ, ℂ) (0 : ℂ) 0)) = 1
-  rw [NegDual.chartHessianAt_neg, sigNeg_neg]
+  rw [Rearrangement.chartHessianAt_neg, sigNeg_neg]
   omega
 
 theorem negPantsHeight_preimage_Icc :
     negPantsHeight ⁻¹' Icc (-1) 0 = pantsHeight ⁻¹' Icc 0 1 := by
-  have h := NegDual.preimage_neg_Icc (f := pantsHeight) (a := 0) (b := 1)
+  have h := Rearrangement.preimage_neg_Icc (f := pantsHeight) (a := 0) (b := 1)
   rw [neg_zero] at h
   exact h
 
@@ -930,4 +930,4 @@ theorem not_isPreconnected_negPantsHeight_zero :
 
 end NegPants
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

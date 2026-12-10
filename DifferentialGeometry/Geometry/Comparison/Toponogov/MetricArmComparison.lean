@@ -8,13 +8,11 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry
 
@@ -24,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem edist_le_two_radius (g : SmoothRiemannianMetric I M) {o x y : M}
@@ -40,8 +38,8 @@ private theorem edist_le_two_radius (g : SmoothRiemannianMetric I M) {o x y : M}
       exact add_le_add hx hy
     _ = ENNReal.ofReal (2 * R) := by rw [← ENNReal.ofReal_add hR hR]; congr 1; ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_complete_metric_preserving_closedBall_distances_and_lenses
     (g : SmoothRiemannianMetric I M) (o : M) {R : ℝ} (hR : 0 < R)
@@ -101,8 +99,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem hyperbolic_comparison_of_complete_metric_segments
     {W : Type u} [TopologicalSpace W] [T2Space W] [ChartedSpace H W]
     [IsManifold I ∞ W] [SigmaCompactSpace W]
@@ -174,8 +172,8 @@ private theorem hyperbolic_comparison_of_complete_metric_segments
     ← hgeo₁ b1 ⟨hb1.le, hb12.trans hbL⟩, ← hgeo₁ b2 ⟨hb2.le, hbL⟩,
     ← hdistOf] using h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hyperbolicComparisonAngle_shortening_of_isCompact_closedBall
     {W : Type u} [TopologicalSpace W] [T2Space W] [ChartedSpace H W]
     [IsManifold I ∞ W] [SigmaCompactSpace W]
@@ -253,8 +251,8 @@ private theorem metric_arm_triangle_bounds
   refine ⟨abs_le.mpr ⟨by linarith, by linarith⟩, ?_⟩
   exact ENNReal.toReal_le_of_le_ofReal (add_nonneg hs.1 ht.1) hupper
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eventually_comparisonAngle_ge_half_of_sectional_lower_bound_on_minimizing_lenses
     {W : ℕ → Type u} [∀ i, TopologicalSpace (W i)] [∀ i, T2Space (W i)]
     [∀ i, ChartedSpace H (W i)] [∀ i, IsManifold I ∞ (W i)]

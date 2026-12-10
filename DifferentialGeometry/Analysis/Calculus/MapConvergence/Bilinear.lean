@@ -20,7 +20,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E F G H : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -162,7 +162,7 @@ theorem MapCPConvergenceOn.bilinear
       _ = ε := by rw [mul_comm, div_mul_cancel₀ _ hC.ne']
   exact eventually_atTop.mp htail
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 
@@ -176,7 +176,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -367,7 +367,7 @@ theorem MapCPConvergenceOn.supported_smul_of_eventually_contDiffAt
     rw [(hzero.iteratedFDeriv ℝ r).self_of_nhds]
     simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero] using hε.le
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 end
 
 end SupportedProduct
@@ -377,8 +377,8 @@ section BilinearForm
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 open Filter
 open scoped _root_.Topology
@@ -403,7 +403,7 @@ theorem isSymm_and_two_sided_bound_of_tendsto
     exact ⟨ge_of_tendsto (h v v) (hlo.mono fun _i hi => hi v),
       le_of_tendsto (h v v) (hhi.mono fun _i hi => hi v)⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end BilinearForm

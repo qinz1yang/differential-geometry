@@ -22,7 +22,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Spat
 public section
 section CapWindowContinuationLeafMoved
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
@@ -31,16 +30,18 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.CanonicalNeighborhood
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.RicciRestriction
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace RetainedCoreHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_capWindowPoint_bounds (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (C₀ τ₀ : ℝ) (Ctime₀ : ℝ≥0), 1 ≤ C₀ ∧ 0 < τ₀ ∧
     ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0), C₀ ≤ C1 → C₀ ≤ C2 → τ₀ ≤ τmin →
@@ -49,12 +50,12 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
     ∃ (Rcap : ℝ) (mcap : ℕ), Dcap + 1 < Rcap ∧
     ∀ qcan : ℝ, 0 < qcan →
     ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Rcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax →
-    ∀ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
+    ∀ H : Surgery.Topology.RetainedCoreHistory.{u}, Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory) →
       p₀.recenterConstant * δbound ≤ 1 / 2 →
-    ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
+    ∀ (p : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
       Gk.flow.metric (H.time k) = H.initialMetric k →
@@ -63,22 +64,22 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
     ∀ y : (H.stage k).Carrier, H.CapWindowPoint records k y t Dcap θcap →
       qcan < Gk.flow.scalar t y →
       (τmin ≤ Gk.flow.scalar t y * (t - H.time k) →
-        ∃ W : CanonicalWitness Gk.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ Gk.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
+        ∃ W : CanonicalWitness Gk.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ Gk.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤ Ctime * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        |Evolution.Curvature.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.metric t).inner y v v) := by
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
+  obtain ⟨a₀, ha₀, hHI⟩ := Surgery.Topology.exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
   obtain ⟨Cε, δ0, hCε, hδ0, hδ01, hpipe⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_canonicalWitness_of_orientedWitness.{u} hε hε'
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_canonicalWitness_of_orientedWitness.{u} hε hε'
   set δ := min δ0 (1 / 4) with hδdef
   have hδ : 0 < δ := lt_min hδ0 (by norm_num)
   have hδ4 : δ ≤ 1 / 4 := min_le_right _ _
   have hδ1 : δ < 1 := hδ4.trans_lt (by norm_num)
   obtain ⟨τQ, hτQ, hL6⟩ := exists_uniform_orientedWitness_of_standard_close_endpoint hδ hδ1
   obtain ⟨CA, hCA, hA⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_window_orientedWitness.{u}
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_scalar_derivative_bounds_of_window_orientedWitness.{u}
   obtain ⟨c₀, hc₀, hQlow⟩ := exists_standard_scalar_lower_bound
   set Θ₃ := 2 * τQ / (c₀ + 2 * τQ) with hΘ₃def
   have hΘ₃ : 0 < Θ₃ := by positivity
@@ -86,7 +87,7 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
     rw [hΘ₃def, div_lt_one (by positivity)]
     linarith only [hc₀]
   obtain ⟨cB, CB, -, hCB, hyoung⟩ :=
-    exists_uniform_derivative_gradient_bounds_of_cap_window_trace.{u} Θ₃ hΘ₃ hΘ₃1
+    Surgery.Topology.RetainedCoreHistory.exists_uniform_derivative_gradient_bounds_of_cap_window_trace.{u} Θ₃ hΘ₃ hΘ₃1
   refine ⟨Cε, max τQ δ⁻¹ + 1, ⟨max CA CB, le_max_of_le_left hCA.le⟩, hCε, by positivity, ?_⟩
   intro C1 C2 τmin Ctime Cgrad hC1 hC2 hτmin hCt hCg Dcap θcap hDcap hθcap
   have hCt' : max CA CB ≤ (Ctime : ℝ) := hCt
@@ -98,7 +99,7 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
     exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ0.le hΘ1
   obtain ⟨DW, NW, eW, hDW, heW, hwit⟩ := hL6 Θ (Dcap + 1) hΘ1
   obtain ⟨Pb, Creset, Cb1, -, -, hCb1, hbridge⟩ :=
-    exists_standard_comparison_of_cap_window_trace.{u} Θ (2 * Ctime) hΘ0 hΘ1
+    Surgery.Topology.RetainedCoreHistory.exists_standard_comparison_of_cap_window_trace.{u} Θ (2 * Ctime) hΘ0 hΘ1
   obtain ⟨R1, hR1, m1, -, ζ1, δ1, hζ1, -, hδ1', hbr⟩ :=
     hbridge DW eW eta (by linarith only [hDW, hDcap]) heW heta NW
   obtain ⟨Cb2, hCb2, hy2⟩ := hyoung (2 * Ctime)
@@ -125,7 +126,7 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
   have hq : 0 < q := ((records j).static b).neck.scale_pos
   obtain ⟨hbirth, haq⟩ := hrec.birth_scale_bounds hΛδ j b hqcan hCb ha₀ hρb hρ₁ hρ₂
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
-  have hderiv2 := eventSlabsDerivative_two_mul hqcan hderiv
+  have hderiv2 := Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_two_mul hqcan hderiv
   have hθΘ : θcap ≤ Θ := le_max_left _ _
   have hxD' : ‖x.val‖ < DW + 1 := by linarith only [hxD, hDW]
   have hbirth1 : 2 * qcan ≤ Cb1 * q :=
@@ -160,15 +161,15 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
   have hTRS : T * S.scalar T z = Gk.flow.scalar t y * (t - H.time j.succ) := by
     rw [hRS, hTdef, mul_mul_mul_comm, mul_inv_cancel₀ hq.ne', one_mul, mul_comm]
   have hwit' : τQ ≤ T * S.scalar T z →
-      ∀ o, OrientedWitness S (RealTimeInterval.closed 0 T hT0) o δ standardModelKappa z T := by
+      ∀ o, OrientedWitness S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT0) o δ standardModelKappa z T := by
     intro hτ o
     exact hwit Q T hT0 (hTθ.trans hθΘ) S hS3 (fun τ hτ' => (hclose τ hτ').1) o z
       (by rw [hzx]; linarith only [hxD]) hτ
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hderivClause : |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤
         Ctime * Gk.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        |Evolution.Curvature.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
             Real.sqrt ((Gk.flow.metric t).inner y v v) := by
     by_cases hyng : t - H.time j.succ ≤ Θ₃ * q⁻¹
@@ -187,10 +188,10 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
         have h1 := mul_le_mul_of_nonneg_left (not_le.mp hyng).le hq.le
         rwa [mul_comm Θ₃, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
       have hT1 : T < 1 := by linarith only [hTθ, hθcap]
-      have hlow := (hlower Q (standardCapWindow DW) (S.metric T) T
+      have hlow := (hlower Q (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow DW) (S.metric T) T
         ⟨hT0, hTθ.trans hθΘ⟩ z (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
       rw [metricScalarAt_restrictOpen] at hlow
-      have hτ := le_mul_of_half_standard_scalar_lower hτQ.le hc₀ hT1
+      have hτ := Surgery.Topology.le_mul_of_half_standard_scalar_lower hτQ.le hc₀ hT1
         (hQlow Q z.val T ⟨hT0, hT1⟩) hlow hTΘ₃
       have h := hA Gk S hS3 hΦ hq hkt hts le_rfl hST (hwit' hτ) hδ4
         Ctime Cgrad ((le_max_left _ _).trans hCt') ((le_max_left _ _).trans hCg')
@@ -219,7 +220,7 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
   intro σ hσ
   exact ⟨by linarith only [hσ.1, hage2], hσ.2.trans hts⟩
 
-theorem exists_capWindow_canonicalBoundsOn (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_capWindow_canonicalBoundsOn (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ (C₀ τ₀ : ℝ) (Ctime₀ : ℝ≥0), 1 ≤ C₀ ∧ 0 < τ₀ ∧
     ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0), C₀ ≤ C1 → C₀ ≤ C2 → τ₀ ≤ τmin →
@@ -228,12 +229,12 @@ theorem exists_capWindow_canonicalBoundsOn (P₀ : OrientedThreeStage.{u}) (g₀
     ∃ (Rcap : ℝ) (mcap : ℕ), Dcap + 1 < Rcap ∧
     ∀ qcan : ℝ, 0 < qcan →
     ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Rcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax →
-    ∀ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
+    ∀ H : Surgery.Topology.RetainedCoreHistory.{u}, Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory) →
       p₀.recenterConstant * δbound ≤ 1 / 2 →
-    ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
+    ∀ (p : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
       Gk.flow.metric (H.time k) = H.initialMetric k →
@@ -241,7 +242,7 @@ theorem exists_capWindow_canonicalBoundsOn (P₀ : OrientedThreeStage.{u}) (g₀
     ∀ t₀ η : ℝ, Gk.DerivativeBoundBefore (2 * Ctime) (2 * qcan) (t₀ + η) →
       Gk.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η
         fun y t => H.CapWindowPoint records k y t Dcap θcap := by
-  obtain ⟨C₀, τ₀, Ct₀, hC₀, hτ₀, h⟩ := exists_capWindowPoint_bounds P₀ g₀ hε hε'
+  obtain ⟨C₀, τ₀, Ct₀, hC₀, hτ₀, h⟩ := Surgery.Topology.RetainedCoreHistory.exists_capWindowPoint_bounds P₀ g₀ hε hε'
   refine ⟨C₀, τ₀, Ct₀, hC₀, hτ₀, ?_⟩
   intro C1 C2 τmin Ctime Cgrad hC1 hC2 hτ hCt hCg Dcap θcap hDcap hθcap
   obtain ⟨Rcap, mcap, hRcap, h⟩ := h C1 C2 τmin Ctime Cgrad hC1 hC2 hτ hCt hCg Dcap θcap hDcap
@@ -256,7 +257,7 @@ theorem exists_capWindow_canonicalBoundsOn (P₀ : OrientedThreeStage.{u}) (g₀
 
 end RetainedCoreHistory
 
-theorem capWindowContinuation_of_slab_interior (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+theorem capWindowContinuation_of_slab_interior (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∀ (B ε : ℝ), 0 < B → 0 < ε → ε < 1 / 11 →
     ∃ (C1₀ C2₀ τ₀ : ℝ) (Ctime₀ Cgrad₀ : ℝ≥0), 1 ≤ C1₀ ∧ 1 ≤ C2₀ ∧ 0 < τ₀ ∧
     ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0),
@@ -266,11 +267,11 @@ theorem capWindowContinuation_of_slab_interior (P₀ : OrientedThreeStage.{u}) (
     ∃ (Rcap q₀ : ℝ) (mcap : ℕ), Dcap + 1 < Rcap ∧ 0 < q₀ ∧
     ∀ qcan : ℝ, q₀ ≤ qcan →
     ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
-      ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+      ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
         p₀.modelAccuracy ≤ εcap → Rcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
         δbound ≤ δmax → ρbound ≤ ρmax →
-      ∀ (H : RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound)
-        (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
+      ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}) (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound)
+        (p : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
         H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         H.EventSlabsPinched phi →
         (∀ j : Fin H.eventCount,
@@ -301,7 +302,7 @@ theorem capWindowContinuation_of_slab_interior (P₀ : OrientedThreeStage.{u}) (
               fun y t => H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap := by
   intro B ε hB hε hε'
   obtain ⟨C₀, τ₀, Ct₀, hC₀, hτ₀, h⟩ :=
-    RetainedCoreHistory.exists_capWindow_canonicalBoundsOn P₀ g₀ hε hε'
+    Surgery.Topology.RetainedCoreHistory.exists_capWindow_canonicalBoundsOn P₀ g₀ hε hε'
   refine ⟨C₀, C₀, τ₀, max Ct₀ 1, max Ct₀ 1, hC₀, hC₀, hτ₀, ?_⟩
   intro C1 C2 τmin Ctime Cgrad hC1 hC2 hτ hCt hCg κ phi θ Dcap θcap _ _ _ hDcap hθcap
   have hCtpos : 0 < Ctime := lt_of_lt_of_le one_pos ((le_max_right _ _).trans hCt)
@@ -321,17 +322,17 @@ theorem capWindowContinuation_of_slab_interior (P₀ : OrientedThreeStage.{u}) (
   · obtain ⟨η, hη, -, hext⟩ := G.exists_derivativeBoundBefore_extend hCtpos hq ht₀ hdb
     exact ⟨η, hη, hS _ s G hG.2 hder t₀ η hext⟩
 
-theorem capWindowContinuation_of_slab_start_bounds (P₀ : OrientedThreeStage.{u})
+theorem capWindowContinuation_of_slab_start_bounds (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (g₀ : P₀.Metric)
     (hslice : ∃ Cs : ℝ≥0, ∀ Ctime : ℝ≥0, Cs ≤ Ctime →
       ∃ (Rs qs : ℝ) (ms : ℕ), 0 < qs ∧ ∀ qcan : ℝ, qs ≤ qcan →
       ∃ (δs ρs εs : ℝ), 0 < δs ∧ 0 < ρs ∧ 0 < εs ∧
-      ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+      ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
         p₀.modelAccuracy ≤ εs → Rs ≤ p₀.modelRadius → ms ≤ p₀.modelOrder →
         δbound ≤ δs → ρbound ≤ ρs →
-      ∀ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
+      ∀ H : Surgery.Topology.RetainedCoreHistory.{u}, Nonempty (Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory) →
         p₀.recenterConstant * δbound ≤ 1 / 2 →
-      ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
+      ∀ (p : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
         H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
       ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
         Gk.flow.metric (H.time k) = H.initialMetric k →
@@ -342,11 +343,11 @@ theorem capWindowContinuation_of_slab_start_bounds (P₀ : OrientedThreeStage.{u
         ∀ y : (H.stage k).Carrier, qcan < Gk.flow.scalar (H.time k) y →
           |derivWithin (fun v => Gk.flow.scalar v y) (Ici (H.time k)) (H.time k)| ≤
             Ctime * Gk.flow.scalar (H.time k) y ^ 2) :
-    CapWindowContinuation P₀ g₀ := by
+    Surgery.Topology.CapWindowContinuation P₀ g₀ := by
   intro B ε hB hε hε'
   obtain ⟨Cs, hCs⟩ := hslice
   obtain ⟨C₀, τ₀, Ct₀, hC₀, hτ₀, h⟩ :=
-    RetainedCoreHistory.exists_capWindow_canonicalBoundsOn P₀ g₀ hε hε'
+    Surgery.Topology.RetainedCoreHistory.exists_capWindow_canonicalBoundsOn P₀ g₀ hε hε'
   refine ⟨C₀, C₀, τ₀, max (max Ct₀ 1) Cs, max (max Ct₀ 1) Cs, hC₀, hC₀, hτ₀, ?_⟩
   intro C1 C2 τmin Ctime Cgrad hC1 hC2 hτ hCt hCg κ phi θ Dcap θcap _ _ _ hDcap hθcap
   have hCt1 : max Ct₀ 1 ≤ Ctime := (le_max_left _ _).trans hCt
@@ -380,12 +381,12 @@ theorem capWindowContinuation_of_slab_start_bounds (P₀ : OrientedThreeStage.{u
       (fun _ => hreg) (fun _ => hstart) hdb
     exact ⟨η, hη, hS _ s G hG.2 hder t₀ η hext⟩
 
-theorem capWindowContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    CapWindowContinuation P₀ g₀ :=
+theorem capWindowContinuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    Surgery.Topology.CapWindowContinuation P₀ g₀ :=
   capWindowContinuation_of_slab_start_bounds P₀ g₀
-    (RetainedCoreHistory.exists_slice_bounds_at_slab_start P₀ g₀)
+    (Surgery.Topology.RetainedCoreHistory.exists_slice_bounds_at_slab_start P₀ g₀)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.CanonicalNeighborhood
 
 end
 end CapWindowContinuationLeafMoved
@@ -396,19 +397,20 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.CanonicalNeighborhood
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem canonical_neighborhood_continuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    CanonicalNeighborhoodContinuation P₀ g₀ :=
-  canonicalNeighborhoodContinuation_of_deep_of_capWindow_of_crossing P₀ g₀
-    (deepContinuation P₀ g₀) (capWindowContinuation P₀ g₀) (crossingContinuation_holds P₀ g₀)
+theorem canonical_neighborhood_continuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    Surgery.Topology.CanonicalNeighborhoodContinuation P₀ g₀ :=
+  Surgery.Topology.canonicalNeighborhoodContinuation_of_deep_of_capWindow_of_crossing P₀ g₀
+    (Surgery.Topology.deepContinuation P₀ g₀) (capWindowContinuation P₀ g₀) (Surgery.Topology.crossingContinuation_holds P₀ g₀)
 
-theorem spatial_canonical_continuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    SpatialCanonicalContinuation P₀ g₀ :=
-  spatialCanonicalContinuation_of_spatialCrossing P₀ g₀ (spatialCrossingContinuation_holds P₀ g₀)
+theorem spatial_canonical_continuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+    Surgery.Topology.SpatialCanonicalContinuation P₀ g₀ :=
+  Surgery.Topology.spatialCanonicalContinuation_of_spatialCrossing P₀ g₀ (Surgery.Topology.spatialCrossingContinuation_holds P₀ g₀)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.CanonicalNeighborhood
 
 end

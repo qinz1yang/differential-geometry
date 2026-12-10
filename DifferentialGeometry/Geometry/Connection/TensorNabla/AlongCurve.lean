@@ -17,11 +17,11 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorLieDeriv
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -32,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 theorem tensor0SField_hasDerivAt_evalAlong {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (γ : Real → M) (V : Fin s → (r : Real) → TangentSpace I (γ r))
     (t : Real)
@@ -50,9 +50,9 @@ theorem tensor0SField_hasDerivAt_evalAlong {s : ℕ}
   let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let x : M := γ t
   let e := trivializationAt E (TangentSpace I) x
-  let u : Real → E := chartCurve (I := I) x γ
+  let u : Real → E := AlongCurve.chartCurve (I := I) x γ
   let Vm : Fin s → Real → E := fun a => chartRepAt (I := I) γ (V a) t
-  let Am : E → Tensor0SModel (𝕜 := Real) (E := E) s :=
+  let Am : E → TensorField.Tensor0SModel (𝕜 := Real) (E := E) s :=
     tensor0SModelInChart (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s x (fun p => A p)
   let y : E := extChartAt I x x
@@ -74,7 +74,7 @@ theorem tensor0SField_hasDerivAt_evalAlong {s : ℕ}
       (n := (∞ : WithTop ℕ∞)) s x A
     have hmdiff := hcd.mdifferentiableWithinAt (by simp)
     have hat : MDifferentiableAt 𝓘(Real, E)
-        𝓘(Real, Tensor0SModel (𝕜 := Real) (E := E) s) Am (u t) := by
+        𝓘(Real, TensorField.Tensor0SModel (𝕜 := Real) (E := E) s) Am (u t) := by
       have hmem : Set.range I ∈ 𝓝 (extChartAt I x x) :=
         range_mem_nhds_isInteriorPoint (I := I) hint
       simpa [u, x] using hmdiff.mdifferentiableAt (by simpa using hmem)
@@ -110,7 +110,7 @@ theorem tensor0SField_hasDerivAt_evalAlong {s : ℕ}
       (fun r => A (γ r) (fun a => V a r)) =ᶠ[𝓝 t]
         fun r => Am (u r) (fun a => Vm a r) := by
     filter_upwards [hsrc] with r hr
-    rw [tensor0SModelInChart_apply]
+    rw [FixedChart.tensor0SModelInChart_apply]
     simp only [u, chartCurve_def]
     have hsource : γ r ∈ (extChartAt I x).source := by
       simpa [e, TangentBundle.trivializationAt_baseSet, extChartAt_source] using hr
@@ -143,10 +143,10 @@ theorem tensor0SField_hasDerivAt_evalAlong {s : ℕ}
   have hnabla := totalNabla0SFun_apply_tangentConstInChart
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     s cov A x U slots
-  rw [covariantDeriv_tensor0SModelAt_apply_slots,
+  rw [TensorNabla.Model.covariantDeriv_tensor0SModelAt_apply_slots,
     fderivWithin_of_mem_nhds
       (range_mem_nhds_isInteriorPoint (I := I) hint)] at hnabla
-  rw [← tensor0SModelInChart_center_eq_tensor0SModelAt] at hnabla
+  rw [← FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt] at hnabla
   rw [hvel] at hnabla
   simp_rw [hslot] at hnabla
   have hnabla' :
@@ -201,10 +201,10 @@ theorem tensor0SField_hasDerivAt_evalAlong {s : ℕ}
     rw [show Am y = tensor0SModelAt (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) s x x (A x) by
       simpa only [Am, y] using
-        tensor0SModelInChart_center_eq_tensor0SModelAt
+        FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           s x (fun p => A p)]
-    rw [tensor0SModelAt_apply]
+    rw [FixedChart.tensor0SModelAt_apply]
     congr 1
     funext b
     by_cases hb : b = a

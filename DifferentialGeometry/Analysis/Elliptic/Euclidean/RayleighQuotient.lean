@@ -13,7 +13,7 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped ENNReal Topology RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
@@ -152,7 +152,7 @@ theorem exists_limit (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
       (ENNReal.ofReal_le_ofReal ((mul_le_mul_of_nonneg_left (hC n) (Nat.cast_nonneg d)).trans
         (le_max_right _ _))))
   obtain ⟨hw, σ, G, hσ, hGC, hweak, hG⟩ :=
-    exists_weakly_convergent_gradients_of_tendsto_eLpNorm hΩ
+    Sobolev.Euclidean.exists_weakly_convergent_gradients_of_tendsto_eLpNorm hΩ
     (f := fun n => f (φ n)) (v := v ()) (fun n => hf (φ n)) (hv ()) (C := C)
     (fun n => hC (φ n)) (hlim ())
   refine ⟨φ ∘ σ, v (), hw, hφ.comp hσ, (hlim ()).comp hσ.tendsto_atTop, ?_⟩
@@ -192,7 +192,7 @@ theorem norm_sq_le_of_weak {H : Type*} [NormedAddCommGroup H] [InnerProductSpace
     ring
   nlinarith [norm_nonneg (V n - G)]
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 section RayleighEulerLagrangeSource
 
@@ -203,7 +203,7 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped ENNReal Topology RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 variable {d : ℕ} [NeZero d] {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
@@ -293,8 +293,8 @@ theorem weak_euler_lagrange (hΩ : IsOpen Ω) {ρ W : E → ℝ} (hρm : Measura
   have huL := hu.memLp
   have hφL := hφ.memLp
   have hinner := inner_gradLp_eq_integral hu hφ
-  have hGsq := norm_gradLpOfWitness_sq_eq_integral hu
-  have hHsq := norm_gradLpOfWitness_sq_eq_integral hφ
+  have hGsq := Sobolev.Euclidean.norm_gradLpOfWitness_sq_eq_integral hu
+  have hHsq := Sobolev.Euclidean.norm_gradLpOfWitness_sq_eq_integral hφ
   have hWuφ : Integrable (fun x => W x * u x * φ x) (volume.restrict Ω) :=
     (memLp_weight_mul hWm hWae huL).integrable_mul hφL
   have hρuφ : Integrable (fun x => ρ x * u x * φ x) (volume.restrict Ω) :=
@@ -306,7 +306,7 @@ theorem weak_euler_lagrange (hΩ : IsOpen Ω) {ρ W : E → ℝ} (hρm : Measura
     intro t
     have hv0 : DeGiorgi.MemW01p 2 (fun x => u x + t * φ x) Ω := hu0.add (hφ0.smul t)
     have h := hmin _ hv0 (hu.add (hφ.smul t))
-    rw [← norm_gradLpOfWitness_sq_eq_integral (hu.add (hφ.smul t)), gradLp_add_smul,
+    rw [← Sobolev.Euclidean.norm_gradLpOfWitness_sq_eq_integral (hu.add (hφ.smul t)), gradLp_add_smul,
       integral_weight_sq_add hWm hWae huL hφL t,
       integral_weight_sq_add hρm hρae huL hφL t] at h
     have hexp : ‖DeGiorgi.gradLpOfWitness hu + t • DeGiorgi.gradLpOfWitness hφ‖ ^ 2 =
@@ -328,7 +328,7 @@ theorem weak_euler_lagrange (hΩ : IsOpen Ω) {ρ W : E → ℝ} (hρm : Measura
   rw [hrhs]
   linarith
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean
 
 end
 

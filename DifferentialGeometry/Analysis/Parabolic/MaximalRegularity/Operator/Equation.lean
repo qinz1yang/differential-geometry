@@ -23,9 +23,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -48,92 +46,92 @@ private theorem lambda_sq_le (i : TensorEigenIdx (I := I) (M := M) g r s) :
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem scaleLaplacianWeightMulTwo
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorSobolevWeight (I := I) (M := M) i τ *
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i (τ + 2) := by
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (τ + 2) := by
   have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  rw [tensorSobolevWeight, tensorSobolevWeight,
+    lt_of_lt_of_le one_pos (Spectral.Tensor.SobolevScale.one_le_one_add_lambda (I := I) (M := M) i)
+  rw [Spectral.Tensor.SobolevScale.tensorSobolevWeight, Spectral.Tensor.SobolevScale.tensorSobolevWeight,
     ← Real.rpow_natCast (1 + TensorEigenIdx.lambda (I := I) (M := M) i) 2,
     ← Real.rpow_add hbase_pos]
   norm_num
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem weightLambdaMulSqLe
-    (v : TensorHs (I := I) (M := M) g r s (τ + 2))
+    (v : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2))
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorSobolevWeight (I := I) (M := M) i τ *
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
         (-(TensorEigenIdx.lambda (I := I) (M := M) i) * v.coeff i) ^ 2 ≤
-      tensorSobolevWeight (I := I) (M := M) i (τ + 2) * (v.coeff i) ^ 2 := by
-  have hw_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i τ :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i τ
+      Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (τ + 2) * (v.coeff i) ^ 2 := by
+  have hw_nonneg : 0 ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ :=
+    Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i τ
   have hsq : (-(TensorEigenIdx.lambda (I := I) (M := M) i) * v.coeff i) ^ 2 ≤
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 * (v.coeff i) ^ 2 := by
     have h := lambda_sq_le (I := I) (M := M) i
     nlinarith [sq_nonneg (v.coeff i), h]
-  calc tensorSobolevWeight (I := I) (M := M) i τ *
+  calc Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
           (-(TensorEigenIdx.lambda (I := I) (M := M) i) * v.coeff i) ^ 2
-      ≤ tensorSobolevWeight (I := I) (M := M) i τ *
+      ≤ Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
           ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 *
             (v.coeff i) ^ 2) := mul_le_mul_of_nonneg_left hsq hw_nonneg
-    _ = tensorSobolevWeight (I := I) (M := M) i (τ + 2) * (v.coeff i) ^ 2 := by
+    _ = Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (τ + 2) * (v.coeff i) ^ 2 := by
         rw [← mul_assoc, scaleLaplacianWeightMulTwo (I := I) (M := M) i]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scaleLaplacianWeightedSummable
-    (v : TensorHs (I := I) (M := M) g r s (τ + 2)) :
-    Summable (fun i => tensorSobolevWeight (I := I) (M := M) i τ *
+    (v : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2)) :
+    Summable (fun i => Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i τ *
       (-(TensorEigenIdx.lambda (I := I) (M := M) i) * v.coeff i) ^ 2) := by
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) v.weighted_summable
-  · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i τ)
+  · exact mul_nonneg (Spectral.Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i τ)
       (sq_nonneg _)
   · exact weightLambdaMulSqLe (I := I) (M := M) v i
 
-def scaleLaplacianFun (v : TensorHs (I := I) (M := M) g r s (τ + 2)) :
-    TensorHs (I := I) (M := M) g r s τ where
+def scaleLaplacianFun (v : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2)) :
+    Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s τ where
   coeff i := -(TensorEigenIdx.lambda (I := I) (M := M) i) * v.coeff i
   weighted_summable := scaleLaplacianWeightedSummable (I := I) (M := M) v
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem scaleLaplacianFun_coeff
-    (v : TensorHs (I := I) (M := M) g r s (τ + 2))
+    (v : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2))
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (scaleLaplacianFun (I := I) (M := M) v).coeff i =
       -(TensorEigenIdx.lambda (I := I) (M := M) i) * v.coeff i := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scaleLaplacianFun_add
-    (v w : TensorHs (I := I) (M := M) g r s (τ + 2)) :
+    (v w : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2)) :
     scaleLaplacianFun (I := I) (M := M) (v + w) =
       scaleLaplacianFun (I := I) (M := M) v + scaleLaplacianFun (I := I) (M := M) w := by
-  refine TensorHs.ext (funext (fun i => ?_))
-  simp only [scaleLaplacianFun_coeff, TensorHs.add_coeff]
+  refine Spectral.Tensor.SobolevScale.TensorHs.ext (funext (fun i => ?_))
+  simp only [scaleLaplacianFun_coeff, Spectral.Tensor.SobolevScale.TensorHs.add_coeff]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scaleLaplacianFun_smul (c : ℝ)
-    (v : TensorHs (I := I) (M := M) g r s (τ + 2)) :
+    (v : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2)) :
     scaleLaplacianFun (I := I) (M := M) (c • v) =
       c • scaleLaplacianFun (I := I) (M := M) v := by
-  refine TensorHs.ext (funext (fun i => ?_))
-  simp only [scaleLaplacianFun_coeff, TensorHs.smul_coeff]
+  refine Spectral.Tensor.SobolevScale.TensorHs.ext (funext (fun i => ?_))
+  simp only [scaleLaplacianFun_coeff, Spectral.Tensor.SobolevScale.TensorHs.smul_coeff]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_scaleLaplacianFun_le
-    (v : TensorHs (I := I) (M := M) g r s (τ + 2)) :
+    (v : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2)) :
     ‖scaleLaplacianFun (I := I) (M := M) v‖ ≤ ‖v‖ := by
   have hsum := Summable.tsum_le_tsum
     (fun i => weightLambdaMulSqLe (I := I) (M := M) v i)
     (scaleLaplacianWeightedSummable (I := I) (M := M) v) v.weighted_summable
   exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp <|
-    (TensorHs.norm_sq_eq_tsum (I := I) (M := M)
+    (Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M)
       (scaleLaplacianFun (I := I) (M := M) v)).trans_le
-        (hsum.trans_eq (TensorHs.norm_sq_eq_tsum (I := I) (M := M) v).symm)
+        (hsum.trans_eq (Spectral.Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M) v).symm)
 
 def tensorScaleLaplacian (τ : ℝ) :
-    TensorHs (I := I) (M := M) g r s (τ + 2) →L[ℝ]
-      TensorHs (I := I) (M := M) g r s τ :=
+    Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2) →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s τ :=
   LinearMap.mkContinuous
     { toFun := scaleLaplacianFun (I := I) (M := M)
       map_add' := scaleLaplacianFun_add (I := I) (M := M)
@@ -146,13 +144,13 @@ def tensorScaleLaplacian (τ : ℝ) :
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem tensorScaleLaplacian_apply (τ : ℝ)
-    (v : TensorHs (I := I) (M := M) g r s (τ + 2)) :
+    (v : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2)) :
     tensorScaleLaplacian (I := I) (M := M) τ v =
       scaleLaplacianFun (I := I) (M := M) v := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem tensorScaleLaplacian_coeff (τ : ℝ)
-    (v : TensorHs (I := I) (M := M) g r s (τ + 2))
+    (v : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2))
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (tensorScaleLaplacian (I := I) (M := M) τ v).coeff i =
       -(TensorEigenIdx.lambda (I := I) (M := M) i) * v.coeff i := rfl
@@ -160,13 +158,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 variable {τ : ℝ} {T : ℝ}
 
 def timeScaleLaplacian (τ : ℝ) {T : ℝ} :
-    timeL2 (TensorHs (I := I) (M := M) g r s (τ + 2)) T →L[ℝ]
-      timeL2 (TensorHs (I := I) (M := M) g r s τ) T :=
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2)) T →L[ℝ]
+      timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s τ) T :=
   (tensorScaleLaplacian (I := I) (M := M) τ).compLpL 2 (timeMeasure T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem timeScaleLaplacian_coeFn
-    (v : timeL2 (TensorHs (I := I) (M := M) g r s (τ + 2)) T) :
+    (v : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2)) T) :
     timeScaleLaplacian (I := I) (M := M) τ v =ᵐ[timeMeasure T]
       fun t => tensorScaleLaplacian (I := I) (M := M) τ (v t) :=
   (tensorScaleLaplacian (I := I) (M := M) τ).coeFn_compLpL
@@ -174,7 +172,7 @@ theorem timeScaleLaplacian_coeFn
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem timeModeCoeff_timeScaleLaplacian
-    (v : timeL2 (TensorHs (I := I) (M := M) g r s (τ + 2)) T)
+    (v : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (τ + 2)) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     timeModeCoeff (I := I) (M := M)
         (timeScaleLaplacian (I := I) (M := M) τ v) i =
@@ -192,11 +190,11 @@ theorem timeModeCoeff_timeScaleLaplacian
   rw [ht, hΔt, tensorScaleLaplacian_coeff, hsmt, Pi.smul_apply, hvt, smul_eq_mul]
 
 private noncomputable def maximalRegularitySpectralData (a : ℝ) {T : ℝ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s)) :
     SpectralMaximalRegularity (TensorEigenIdx (I := I) (M := M) g r s)
-      (TensorHs (I := I) (M := M) g r s a)
-      (TensorHs (I := I) (M := M) g r s (a + 2)) T where
+      (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
+      (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T where
   lam := fun i => TensorEigenIdx.lambda (I := I) (M := M) i
   hlam := fun i => tensor_lambda_nonneg (I := I) (M := M) i
   domain := tensorSpectralFrame (I := I) (M := M) (g := g) (r := r) (s := s)
@@ -209,9 +207,9 @@ private noncomputable def maximalRegularitySpectralData (a : ℝ) {T : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_solves_perMode {a : ℝ} (hT : 0 ≤ T)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     timeModeCoeff (I := I) (M := M)
         (maximalRegularityDerivField (I := I) (M := M) a hT f) i =
@@ -232,10 +230,10 @@ theorem maximalRegularityOp_solves_perMode {a : ℝ} (hT : 0 ≤ T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_solves {a : ℝ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     TimeSobolev.timeH1.timeDeriv _ T
         (maximalRegularityOp (I := I) (M := M) a hT f) =
       timeScaleLaplacian (I := I) (M := M) a

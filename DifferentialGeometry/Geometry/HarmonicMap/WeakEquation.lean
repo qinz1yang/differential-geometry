@@ -9,10 +9,8 @@ public section
 noncomputable section
 
 open Set Filter MeasureTheory Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
 open scoped Topology ContDiff Manifold ENNReal
 
@@ -44,7 +42,7 @@ theorem integral_weak_chart_gradient_test_eq_christoffel
       ((DeGiorgi.weakGradientColumn hz x j) k *
           fderiv ℝ ζ x (EuclideanSpace.single j 1) -
         ζ x * ∑ a, ∑ b,
-          chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
+          Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
             (DeGiorgi.weakGradientColumn hz x j) a *
             (DeGiorgi.weakGradientColumn hz x j) b)) = 0 := by
   classical
@@ -60,7 +58,7 @@ theorem integral_weak_chart_gradient_test_eq_christoffel
   have hKU : K ⊆ U := by rintro y ⟨x, hx, rfl⟩; exact hzmap hx
   have hU : IsOpen U := chartTargetEuclid_isOpen p
   have hB : ContDiffOn ℝ 1 B U :=
-    (contDiffOn_pullback_metric_coefficients g hU (Analysis.Laplacian.MetricExtension.contMDiffOn_chart_symm p)).of_le (by simp)
+    (contDiffOn_pullback_metric_coefficients g hU (DifferentialGeometry.Analysis.Elliptic.contMDiffOn_chart_symm p)).of_le (by simp)
   let L₀ : F → F := fun y => WithLp.toLp 2 (fun i => invGramOnEuclid g p i k y)
   have hL₀ : ContDiffOn ℝ ∞ L₀ U := by
     exact (PiLp.continuousLinearEquiv 2 ℝ
@@ -86,7 +84,7 @@ theorem integral_weak_chart_gradient_test_eq_christoffel
     hK hKW hzK (fun φ hφ _ hφsupp => hEL φ hφ hφsupp) L (hL.of_le (by simp)) hC
     (EuclideanSpace.proj k) hpair (Metric.closedBall_subset_ball haρ) hζ hζa
   let Γ (x : P) (j : Fin 2) := ∑ a, ∑ b,
-    chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
+    Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
       (DeGiorgi.weakGradientColumn hz x j) a * (DeGiorgi.weakGradientColumn hz x j) b
   have hrewrite :
       (fun x => ∑ j : Fin 2,
@@ -144,7 +142,7 @@ theorem integrable_christoffel_weakGradientColumn_sum
     (hz : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => z x i) (Metric.ball x₀ ρ))
     (k : Fin (Module.finrank ℝ E)) :
     IntegrableOn (fun x => ∑ j : Fin 2, ∑ a, ∑ b,
-      chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
+      Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
         (DeGiorgi.weakGradientColumn hz x j) a *
         (DeGiorgi.weakGradientColumn hz x j) b) (Metric.ball x₀ ρ) := by
   apply integrable_finsetSum
@@ -153,7 +151,7 @@ theorem integrable_christoffel_weakGradientColumn_sum
   intro a _
   apply integrable_finsetSum
   intro b _
-  have hc : ContinuousOn (fun x => chartChristoffel g p a b k
+  have hc : ContinuousOn (fun x => Connection.ChartBridge.Christoffel.chartChristoffel g p a b k
       ((toEuclidean (E := E)).symm (z x))) (Metric.closedBall x₀ ρ) :=
     (chartChristoffel_contDiffOn_interior g p a b k).continuousOn.comp
       ((toEuclidean (E := E)).symm.continuous.comp_continuousOn hzc) (by
@@ -161,13 +159,13 @@ theorem integrable_christoffel_weakGradientColumn_sum
         rw [(isOpen_extChartAt_target (I := 𝓘(ℝ, E)) p).interior_eq]
         exact toEuclidean_symm_mem_target (hzmap hx))
   obtain ⟨C, hC⟩ := (isCompact_closedBall x₀ ρ).exists_bound_of_continuousOn hc
-  have hm : AEStronglyMeasurable (fun x => chartChristoffel g p a b k
+  have hm : AEStronglyMeasurable (fun x => Connection.ChartBridge.Christoffel.chartChristoffel g p a b k
       ((toEuclidean (E := E)).symm (z x))) (volume.restrict (Metric.ball x₀ ρ)) :=
     (hc.mono Metric.ball_subset_closedBall).aestronglyMeasurable Metric.isOpen_ball.measurableSet
   have hi := ((hz a).weakGrad_component_memLp j).integrable_mul
     ((hz b).weakGrad_component_memLp j)
   have hb : ∀ᵐ x ∂volume.restrict (Metric.ball x₀ ρ),
-      ‖chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x))‖ ≤ C := by
+      ‖Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x))‖ ≤ C := by
     filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
     exact hC x (Metric.ball_subset_closedBall hx)
   simpa only [DeGiorgi.weakGradientColumn, PiLp.toLp_apply, Pi.mul_apply, mul_assoc] using
@@ -194,7 +192,7 @@ theorem integral_weak_chart_gradient_test_eq_integral_christoffel
       (DeGiorgi.weakGradientColumn hz x j) k *
         fderiv ℝ ζ x (EuclideanSpace.single j 1)) =
       ∫ x in Metric.ball x₀ ρ, ζ x * (∑ j : Fin 2, ∑ a, ∑ b,
-        chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
+        Connection.ChartBridge.Christoffel.chartChristoffel g p a b k ((toEuclidean (E := E)).symm (z x)) *
           (DeGiorgi.weakGradientColumn hz x j) a *
           (DeGiorgi.weakGradientColumn hz x j) b) := by
   have hζs : HasCompactSupport ζ :=

@@ -16,15 +16,15 @@ section MoveStaticRegisterChainCutChoice
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 structure ClosedCutChoice {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
@@ -55,8 +55,8 @@ section MoveStaticRegisterChainLinkValues
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -66,8 +66,8 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Kernel
 
@@ -95,7 +95,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
 
 def stageProjW (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (j : Fin 3) :
-    W.Carrier → BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
+    W.Carrier → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
       S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => ℝ²) :=
   S.chain.toStageChainWithPlanes.cutQ j ∘ M.ψ.symm
 
@@ -122,7 +122,7 @@ theorem edgeHeightW_smooth (S : ClosedChainOrientedRowsSource K R M δ εr Λz) 
   S.toE.toRowsSource.smooth.2.2.comp M.ψ.symm.contMDiff
 
 theorem stageProjW_smooth (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (j : Fin 3) :
-    ContMDiff W.model 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex
+    ContMDiff W.model 𝓘(ℝ, DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex
       S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
       S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => ℝ²)) ∞ (S.stageProjW j) :=
   (S.chain.toChain.contMDiff j).comp M.ψ.symm.contMDiff
@@ -212,8 +212,8 @@ section MoveStaticRegisterChainCutRowsLink
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -222,8 +222,8 @@ universe u
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace ClosedChainOrientedRowsSource
 
@@ -261,7 +261,7 @@ structure ClosedRowsLinkAtChoice {K : ℕ} {T : ClosedStaticThresholds (earlyDat
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (D : ClosedCutChoice S) (Rw : Rows W (BoundaryTori.empty W)) : Prop where
+    (D : ClosedCutChoice S) (Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W)) : Prop where
   zero : ZeroLink M.ψ.toEquiv Rw.zero S.zeroDomain S.zeroInnerBall S.zeroOuterBall S.zero
   slim : SlimLink M.ψ.toEquiv Rw.slim
     (fun c : Component D.D₃.carrier => S.chain.slimMap ⁻¹' c.1) D.slimSet
@@ -275,7 +275,7 @@ def ClosedRowsLink {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
-    (Rw : Rows W (BoundaryTori.empty W)) : Prop :=
+    (Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W)) : Prop :=
   ∃ D : ClosedCutChoice S, ClosedRowsLinkAtChoice S D Rw
 
 namespace ClosedRowsLinkAtChoice
@@ -284,7 +284,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
   {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
-  {D : ClosedCutChoice S} {Rw : Rows W (BoundaryTori.empty W)}
+  {D : ClosedCutChoice S} {Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W)}
 
 theorem link (L : ClosedRowsLinkAtChoice S D Rw) : ClosedRowsLink S Rw :=
   ⟨D, L⟩

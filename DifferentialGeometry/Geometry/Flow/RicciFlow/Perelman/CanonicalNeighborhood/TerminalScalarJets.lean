@@ -12,8 +12,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u
@@ -23,13 +23,13 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ m : ℕ, ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ A →
-              curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.metric 0) y ≤ C m := by
+              CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) m ((X.term i).S.metric 0) y ≤ C m := by
   obtain ⟨epsStar, c, C₀, hepsStar, hc, hC₀, hprop⟩ :=
     local_propagation_of_modelBound hmod
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -99,9 +99,9 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
     ⟨by linarith only [X.depth_pos i], le_rfl⟩
   obtain ⟨_, hbound⟩ := hcyl 0 hs y
   let U : Set (X.term i).M :=
-    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0) y radius
+    riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0) y radius
   have hcurv : ∀ t ∈ Icc (-delta) 0, ∀ z ∈ U,
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) z ≤ K ^ 2 := by
+      CurvatureOperator.Derivatives.curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 ((X.term i).S.metric t) z ≤ K ^ 2 := by
     intro t ht z hz
     have htime : delta ≤ c / ell := div_le_div_of_nonneg_left hc.le hell hellB
     have hrad : radius ≤ c / Real.sqrt ell :=
@@ -111,29 +111,29 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
       exact hz.trans (ENNReal.ofReal_le_ofReal hrad)
     have herror := hpinch ell ⟨hell1, hellB⟩
     have hh := (hbound z t hmem).2.2
-    have hsqrt : Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S t z) ≤ K := by
+    have hsqrt : Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq (X.term i).S t z) ≤ K := by
       refine hh.trans ?_
       dsimp only [K]
       exact mul_le_mul_of_nonneg_left (by linarith only [herror, hellB]) hC₀.le
     exact (Real.sqrt_le_iff.mp hsqrt).2
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0) :=
     ⟨X.complete i 0 hzero⟩
   have hcpt : IsCompact U := hcomplete.closedEBall_isCompact y radius
-  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := Topology.Manifold.ThreeSpaceModel)
+  have hquad := DifferentialGeometry.Geometry.Metric.Family.twoTensorQuadBound_of_solutions (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     (fun _ => (X.term i).S) U (-delta) 0 (K ^ 2)
     (fun _ t ht z hz => hcurv t ht z hz)
-  have hEq := metric_uniform_equivalent_on_closed_interval_of_solution
+  have hEq := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.metric_uniform_equivalent_on_closed_interval_of_solution
     (X.term i).S (X.term i).isSolution (show -delta < 0 by linarith only [hdelta])
     hcarrier (fun t ht => hregular ⟨ht.1.le, ht.2⟩)
     (show -delta ∈ Icc (-delta) (0 : ℝ) from ⟨le_rfl, by linarith only [hdelta]⟩)
     hQ (fun t ht z hz v => hquad.2 0 t ht z hz v)
-  have hmetric : ∀ z ∈ U, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
+  have hmetric : ∀ z ∈ U, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel z,
       ((X.term i).S.metric 0).inner z v v ≤
         L ^ 2 * ((X.term i).S.metric (-delta)).inner z v v := by
     intro z hz v
     have hh := (hEq 0 0 ⟨by linarith only [hdelta], le_rfl⟩).2 z hz v
-    have heq : metricEquivalenceFactor 1 Q 0 (-delta) = L := by
-      simp only [metricEquivalenceFactor, one_mul, sub_neg_eq_add, zero_add,
+    have heq : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor 1 Q 0 (-delta) = L := by
+      simp only [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor, one_mul, sub_neg_eq_add, zero_add,
         abs_of_pos hdelta, L]
     dsimp only at hh
     rw [heq] at hh
@@ -149,7 +149,7 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
   have hRr : R / Real.sqrt K = r := by
     dsimp only [R]
     exact mul_div_cancel_right₀ r (Real.sqrt_pos.mpr hK).ne'
-  have hshi := KappaSolutions.shi_local_curvDerivNorm_terminal_of_solution_jets
+  have hshi := Estimates.Shi.Derivatives.shi_local_curvDerivNorm_terminal_of_solution_jets
     (X.term i).S (X.term i).isSolution (by simp [ThreeSpace])
     (show -delta < 0 by linarith only [hdelta]) hK hR hcarrier hregular y
     (by simpa only [hRr, riemannianClosedBallOf] using hball)

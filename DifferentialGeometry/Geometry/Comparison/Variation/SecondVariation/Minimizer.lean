@@ -10,7 +10,6 @@ public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -18,10 +17,10 @@ noncomputable section
 open Set Function Filter Manifold Bundle MeasureTheory intervalIntegral
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -31,10 +30,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 theorem second_deriv_nonneg_of_isLocalMin {L : ℝ → ℝ} {x₀ c : ℝ}
     (hmin : IsLocalMin L x₀) (hL' : HasDerivAt L 0 x₀)
@@ -127,8 +124,8 @@ variable [T2Space (TangentBundle I M)] [ConnectedSpace M]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [CompleteSpace E]
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M] [CompleteSpace E]
@@ -162,23 +159,23 @@ theorem contMDiff_smul_bundleField
   exact map_smul _ _ _
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem mdifferentiableAt_expMapIntrinsic_zero
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     MDifferentiableAt 𝓘(ℝ, E) I
       (fun v : E => (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v) : M))
       (0 : E) := by
   classical
   obtain ⟨ρ, hρ_pos, hagree⟩ :=
-    exists_expMapIntrinsic_eq_expMap_radius (I := I) g hEnorm p
+    Exponential.exists_expMapIntrinsic_eq_expMap_radius (I := I) g hEnorm p
   have hcont : Continuous (fun v : E => Real.sqrt (g.inner p (show TangentSpace I p from v)
       (show TangentSpace I p from v))) :=
-    continuous_sqrt_gInner_self (I := I) g p
+    Exponential.continuous_sqrt_gInner_self (I := I) g p
   set S : Set E :=
     {v : E | Real.sqrt (g.inner p (show TangentSpace I p from v)
       (show TangentSpace I p from v)) < ρ} with hS_def
@@ -197,27 +194,27 @@ theorem mdifferentiableAt_expMapIntrinsic_zero
   have hEvEq :
       (fun v : E => (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from v) : M))
         =ᶠ[𝓝 (0 : E)]
-      (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M)) := by
+      (fun v : E => (Exponential.expMap (I := I) g p (show TangentSpace I p from v) : M)) := by
     refine Filter.eventuallyEq_of_mem (hS_open.mem_nhds hzero_mem) ?_
     intro v hv
     exact hagree hv
   refine (MDifferentiableAt.congr_of_eventuallyEq ?_ hEvEq)
-  exact (expMap_contMDiffAt_zero (I := I) g p).mdifferentiableAt (by norm_num)
+  exact (Exponential.Smoothness.AtZero.expMap_contMDiffAt_zero (I := I) g p).mdifferentiableAt (by norm_num)
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem exists_expVar_field
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (γ : ℝ → M) (V : ℝ → E) (L : ℝ)
     (hγ : ContMDiff (𝓘(ℝ, ℝ)) I ∞ γ)
     (hVbundle : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun t : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ t) (V t)))) :
     ∃ f : ℝ → ℝ → M,
-      IsSmoothVariation (I := I) f ∧
+      Coordinates.IsSmoothVariation (I := I) f ∧
       (∀ t : ℝ, f 0 t = γ t) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) L,
         (mfderiv (𝓘(ℝ, ℝ)) I (fun s : ℝ => f s t) 0 (1 : ℝ) : E) = V t) ∧
@@ -254,7 +251,7 @@ theorem exists_expVar_field
     simp only [Set.mem_singleton_iff] at hs
     subst hs
     obtain ⟨δ, hδ_pos, hδ⟩ :=
-      expMapIntrinsic_variation_contMDiffAt_of_smallField (I := I) g hEnorm γ V₀ hγ
+      Exponential.Variation.expMapIntrinsic_variation_contMDiffAt_of_smallField (I := I) g hEnorm γ V₀ hγ
         hVcbundle hV₀proj 8 (by norm_num) t
     exact hδ 0 (Metric.mem_ball_self hδ_pos)
   obtain ⟨u, v, hu_open, _hv_open, h0u, hKv, huv⟩ :=
@@ -301,7 +298,7 @@ theorem exists_expVar_field
         change expMapIntrinsic (I := I) g hEnorm (γ q.2)
           (show TangentSpace I (γ q.2) from η q.1 • ((V₀ q.2).snd : E)) = γ q.2
         rw [harg]
-        exact expMapIntrinsic_zero (I := I) g hEnorm (γ q.2)
+        exact Exponential.expMapIntrinsic_zero (I := I) g hEnorm (γ q.2)
       refine ContMDiffAt.congr_of_eventuallyEq ?_ heq
       exact (hγ.of_le (by decide)).contMDiffAt.comp p contMDiffAt_snd
   · intro t
@@ -309,7 +306,7 @@ theorem exists_expVar_field
       (show TangentSpace I (γ t) from η 0 • ((V₀ t).snd : E)) = γ t
     have harg : η 0 • ((V₀ t).snd : E) = (0 : E) := by rw [hη0]; exact zero_smul _ _
     rw [harg]
-    exact expMapIntrinsic_zero (I := I) g hEnorm (γ t)
+    exact Exponential.expMapIntrinsic_zero (I := I) g hEnorm (γ t)
   · intro t ht
     have hVct : Vc t = V t := by
       simp only [hVc_def, hχ_one ht, Pi.one_apply, one_smul]
@@ -321,7 +318,7 @@ theorem exists_expVar_field
     have hexp_mfd : HasMFDerivAt 𝓘(ℝ, E) I expFun (0 : E)
         (ContinuousLinearMap.id ℝ E) := by
       have hh := hexp_mdiff.hasMFDerivAt
-      rwa [mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm (γ t)] at hh
+      rwa [Exponential.Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm (γ t)] at hh
     have hinner_deriv : HasDerivAt (fun s : ℝ => η s • Vc t) (Vc t) 0 := by
       have hη' : HasDerivAt η 1 0 := hasDerivAt_reparam_zero δ' hδ'_pos
       have hsc := hη'.smul_const (Vc t)
@@ -360,7 +357,7 @@ theorem exists_expVar_field
     have harg : η s • ((V₀ (0 : ℝ)).snd : E) = (0 : E) := by
       exact (congrArg (fun z : E => η s • z) hsnd_zero).trans (smul_zero _)
     rw [harg]
-    exact expMapIntrinsic_zero (I := I) g hEnorm (γ 0)
+    exact Exponential.expMapIntrinsic_zero (I := I) g hEnorm (γ 0)
   · intro hVL s
     have hVcL : Vc L = 0 := by simp only [hVc_def, hVL, smul_zero]
     change expMapIntrinsic (I := I) g hEnorm (γ L)
@@ -370,22 +367,22 @@ theorem exists_expVar_field
     have harg : η s • ((V₀ L).snd : E) = (0 : E) := by
       exact (congrArg (fun z : E => η s • z) hsnd_zero).trans (smul_zero _)
     rw [harg]
-    exact expMapIntrinsic_zero (I := I) g hEnorm (γ L)
+    exact Exponential.expMapIntrinsic_zero (I := I) g hEnorm (γ L)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem exists_expVar_fixEnd
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (γ : ℝ → M) (V : ℝ → E) (L : ℝ)
     (hγ : ContMDiff (𝓘(ℝ, ℝ)) I ∞ γ)
     (hVbundle : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun t : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ t) (V t))))
     (hVL : V L = 0) :
     ∃ f : ℝ → ℝ → M,
-      IsSmoothVariation (I := I) f ∧
+      Coordinates.IsSmoothVariation (I := I) f ∧
       (∀ t : ℝ, f 0 t = γ t) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) L,
         (mfderiv (𝓘(ℝ, ℝ)) I (fun s : ℝ => f s t) 0 (1 : ℝ) : E) = V t) ∧
@@ -394,14 +391,14 @@ theorem exists_expVar_fixEnd
     exists_expVar_field (I := I) g hEnorm γ V L hγ hVbundle
   exact ⟨f, hf, hcentral, hderiv, hfixL hVL⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem exists_sqDeriv_field
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     [PseudoMetricSpace M]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (γ : ℝ → M) (V : ℝ → E) (L : ℝ)
     (hγsmooth : ContMDiff (𝓘(ℝ, ℝ)) I ∞ γ)
     (hVbundle : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
@@ -413,13 +410,13 @@ theorem exists_sqDeriv_field
           (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)) = 1) :
     ∃ f : ℝ → ℝ → M,
-      IsSmoothVariation (I := I) f ∧
+      Coordinates.IsSmoothVariation (I := I) f ∧
       (∀ t : ℝ, f 0 t = γ t) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) L,
         (mfderiv (𝓘(ℝ, ℝ)) I (fun s : ℝ => f s t) 0 (1 : ℝ) : E) = V t) ∧
       (∀ s : ℝ, f s L = γ L) ∧
       (((fun s : ℝ => dist (f s 0) (γ L)) =ᶠ[nhds (0 : ℝ)]
-          (fun s : ℝ => arcLength (I := I) g (fun t : ℝ => f s t) 0 L)) →
+          (fun s : ℝ => Curve.arcLength (I := I) g (fun t : ℝ => f s t) 0 L)) →
         dist (f 0 0) (γ L) = L →
         HasDerivAt (fun s : ℝ => (1 / 2 : ℝ) * dist (f s 0) (γ L) ^ 2)
           (L * (- g.inner (γ 0)
@@ -429,7 +426,7 @@ theorem exists_sqDeriv_field
     exists_expVar_fixEnd (I := I) g hEnorm γ V L hγsmooth hVbundle hVL
   refine ⟨f, hf, hcentral, hfield, hfixL, ?_⟩
   intro hdist hdist0
-  have hraw := halfSq_deriv_length (I := I) g γ f L hf hL hγ hcentral hfixL hUnit hdist hdist0
+  have hraw := FirstVariation.halfSq_deriv_length (I := I) g γ f L hf hL hγ hcentral hfixL hUnit hdist hdist0
   have h0mem : (0 : ℝ) ∈ Set.Icc (0 : ℝ) L := ⟨le_rfl, le_of_lt hL⟩
   have hfield0 :
       mfderiv (𝓘(ℝ, ℝ)) I (fun s : ℝ => f s 0) 0 (1 : ℝ) =
@@ -441,12 +438,12 @@ theorem exists_sqDeriv_field
 end Construction
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem indexForm_nonneg_of_isLocalMin_arcLength
     (g : SmoothRiemannianMetric I M)
     (γ : ℝ → M) (f : ℝ → ℝ → M) (L : ℝ) (V : ℝ → E)
-    (hf_smooth : IsSmoothVariation (I := I) f)
+    (hf_smooth : Coordinates.IsSmoothVariation (I := I) f)
     (hf0 : ∀ t : ℝ, f 0 t = γ t)
     (hf_velocity : ∀ t ∈ Set.Icc (0 : ℝ) L,
       (mfderiv (𝓘(ℝ, ℝ)) I (fun s : ℝ => f s t) 0 (1 : ℝ) : E) = V t)
@@ -454,7 +451,7 @@ theorem indexForm_nonneg_of_isLocalMin_arcLength
     (hf_fixL : ∀ s : ℝ, f s L = γ L)
     (hL : 0 ≤ L)
     (hγ : IsGeodesicOn (I := I) g γ (Set.Icc 0 L))
-    (hmin : IsLocalMin (fun s => arcLength (I := I) g (f s) 0 L) 0)
+    (hmin : IsLocalMin (fun s => Curve.arcLength (I := I) g (f s) 0 L) 0)
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t)
           (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
@@ -466,14 +463,14 @@ theorem indexForm_nonneg_of_isLocalMin_arcLength
   · subst L
     simp [indexForm]
   classical
-  let L_arc : ℝ → ℝ := fun s => arcLength (I := I) g (f s) 0 L
+  let L_arc : ℝ → ℝ := fun s => Curve.arcLength (I := I) g (f s) 0 L
   let Vfield : ℝ → E :=
     fun t => (mfderiv (𝓘(ℝ, ℝ)) I (fun s => f s t) 0 (1 : ℝ) : E)
   have hVfield_Icc : ∀ t ∈ Set.Icc (0 : ℝ) L, Vfield t = V t :=
     fun t ht => hf_velocity t ht
   have hLocalMin : IsLocalMin L_arc 0 := hmin
   have hfirst : HasDerivAt L_arc 0 0 :=
-    first_variation_vanishes_for_geodesic (I := I) g γ f L hf_smooth hL hγ hf0
+    FirstVariation.first_variation_vanishes_for_geodesic (I := I) g γ f L hf_smooth hL hγ hf0
       hf_fix0 hf_fixL hUnit
   have hperp_field : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t) (Vfield t) (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)) = 0 := by
@@ -498,11 +495,11 @@ theorem indexForm_nonneg_of_isLocalMin_arcLength
     intro t ht
     have htIcc : t ∈ Set.Icc (0 : ℝ) L := Set.Ioo_subset_Icc_self ht
     have hpt : Vfield t = V t := hVfield_Icc t htIcc
-    have hcov : DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+    have hcov : DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
           (I := I) g γ Vfield t
-        = DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+        = DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
           (I := I) g γ V t :=
-      covDerivAlong_congr_of_eventuallyEq (I := I) g γ (hVfield_Ioo_eventually t ht)
+      ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g γ (hVfield_Ioo_eventually t ht)
     simp only [indexFormIntegrand, hcov, hpt]
   have hindexForm_eq :
       indexForm (I := I) g γ 0 L
@@ -520,8 +517,8 @@ theorem indexForm_nonneg_of_isLocalMin_arcLength
   exact hnonneg_field
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem indexForm_nonneg_of_minimising_geodesic
     (g : SmoothRiemannianMetric I M)
     (γ : ℝ → M) (L : ℝ) (V : ℝ → E)
@@ -531,7 +528,7 @@ theorem indexForm_nonneg_of_minimising_geodesic
     (hγ : IsGeodesicOn (I := I) g γ (Set.Icc 0 L))
     (hmin : ∀ η : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Set.Icc 0 L) →
       η 0 = γ 0 → η L = γ L →
-      arcLength (I := I) g γ 0 L ≤ arcLength (I := I) g η 0 L)
+      Curve.arcLength (I := I) g γ 0 L ≤ Curve.arcLength (I := I) g η 0 L)
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t)
           (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
@@ -541,27 +538,26 @@ theorem indexForm_nonneg_of_minimising_geodesic
     (hV0 : V 0 = 0) (hVL : V L = 0) :
     0 ≤ indexForm (I := I) g γ 0 L V V := by
   obtain ⟨f, hf_smooth, hf0, hf_velocity, hf_fix0, hf_fixL⟩ :=
-    exists_var_fix_ends (I := I) g γ V 0 L hVbundle hV0 hVL
+    Variation.Field.exists_var_fix_ends (I := I) g γ V 0 L hVbundle hV0 hVL
   apply indexForm_nonneg_of_isLocalMin_arcLength (I := I) g γ f L V
     hf_smooth hf0 (fun t ht => hf_velocity t (by simpa only [Set.uIcc_of_le hL] using ht))
     hf_fix0 hf_fixL hL hγ ?_ hUnit hVperp
   apply Filter.Eventually.of_forall
   intro s
   have hcentral : f 0 = γ := funext hf0
-  change arcLength (I := I) g (f 0) 0 L ≤ arcLength (I := I) g (f s) 0 L
+  change Curve.arcLength (I := I) g (f 0) 0 L ≤ Curve.arcLength (I := I) g (f s) 0 L
   rw [hcentral]
   have hslice : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (f s) :=
     (hf_smooth : ContMDiff _ _ _ _).comp (contMDiff_const.prodMk contMDiff_id)
   exact hmin (f s) (hslice.of_le (by norm_num)).contMDiffOn (hf_fix0 s) (hf_fixL s)
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -569,12 +565,9 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 
-open DifferentialGeometry.Geometry.Riemannian.Variation
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 noncomputable def smoothTruncation (t δ w : ℝ) (s : ℝ) : ℝ :=
   t + (s - t) * (1 - Real.smoothTransition ((s - t - δ) / w))
@@ -649,9 +642,9 @@ lemma smoothTruncation_mem_Ioo (t T δ w : ℝ) (hδ : 0 ≤ δ) (hw : 0 < w)
   rw [abs_le] at h
   exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -723,7 +716,7 @@ lemma exists_contMDiff_chartLineCurve_with_velocity
       have hadd0 : HasDerivAt (fun r : ℝ => φ + (reparam ε r) • vE) (0 + (1 : ℝ) • vE) 0 :=
         (hasDerivAt_const (0 : ℝ) φ).add hsmul
       rw [zero_add, one_smul] at hadd0
-      exact HasFDerivAt.hasMFDerivAt_model hadd0.hasFDerivAt
+      exact DifferentialGeometry.Geometry.Bundle.HasFDerivAt.hasMFDerivAt_model hadd0.hasFDerivAt
     have hsymmD : HasMFDerivAt 𝓘(ℝ, E) I (extChartAt I x).symm φ
         (tangentLinearMapOfModel (I := 𝓘(ℝ, E)) (I' := I)
           (x := φ) (y := (extChartAt I x).symm φ) (ContinuousLinearMap.id ℝ E)) := by
@@ -767,7 +760,7 @@ lemma exists_contMDiff_chartLineCurve_with_velocity
     rw [hcurve]
     simpa [hLine0, hvE] using hcomp
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 end
 

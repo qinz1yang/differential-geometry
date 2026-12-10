@@ -10,7 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle _root_.Manifold Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -20,7 +20,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-  {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
+  {Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
 local instance pointedOperatorLimitTopology : TopologicalSpace L.M := L.topology
 local instance pointedOperatorLimitCharted : ChartedSpace H L.M := L.charted
@@ -40,7 +40,7 @@ local instance pointedOperatorApproxSigma (k : ℕ) :
 
 theorem pointedCurvatureOperatorQuadraticEval_tendsto_of_canonical_metric_convergence
     (hconv : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn (I := I) Phi
+      Convergence.metricSourceConvergesOn (I := I) Phi
         (CanonicalMetricCompactness.canonicalSourceData Phi) K 2)
     (x : L.M) (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → TangentSpace I x) :
     Tendsto (fun k => algebraicCurvatureOperatorQuadraticEval (I := I)
@@ -63,7 +63,7 @@ theorem pointedCurvatureOperatorQuadraticEval_tendsto_of_canonical_metric_conver
 
 theorem curvatureOperator_nonnegative_of_pointed_canonical_convergence
     (hconv : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn (I := I) Phi
+      Convergence.metricSourceConvergesOn (I := I) Phi
         (CanonicalMetricCompactness.canonicalSourceData Phi) K 2)
     (hoperator : ∀ K : Set L.M, IsCompact K →
       ∀ᶠ k in atTop, ∀ y ∈ K, y ∈ Phi.source k →

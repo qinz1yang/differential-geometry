@@ -11,8 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter _root_.Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff _root_.Manifold
 
 namespace DifferentialGeometry.Geometry

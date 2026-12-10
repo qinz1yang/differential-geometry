@@ -21,7 +21,7 @@ noncomputable section
 
 open Set Function Metric Topology Manifold
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology DifferentialGeometry.Manifold.RegularLevel
+open DifferentialGeometry.Manifold.RegularLevel
 
 namespace DifferentialGeometry.Topology.Ehresmann
 

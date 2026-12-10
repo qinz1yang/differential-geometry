@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public section
 
-open DifferentialGeometry.Geometry.Comparison
 
 set_option autoImplicit false
 noncomputable section
@@ -22,13 +21,13 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem horo_hadamard (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 < a)
     {c : ℝ → Hm.Carrier}
-    (hgeo : Riemannian.Geodesic.IsGeodesicOn (I := 𝓡 3) Hm.metric c (Ioo (-a) a))
+    (hgeo : Geodesic.Equation.IsGeodesicOn (I := 𝓡 3) Hm.metric c (Ioo (-a) a))
     (hcont : ContinuousOn c (Icc (-a) a))
     (P : C(unitInterval, Hm.Carrier)) (hP : ∀ s : unitInterval, P s = c (-a + 2 * a * s))
     (hnull : P.HomotopicRel (ContinuousMap.const unitInterval (c (-a))) {0, 1}) :

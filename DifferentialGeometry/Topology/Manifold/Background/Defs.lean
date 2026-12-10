@@ -12,24 +12,24 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold.Background
 
-abbrev ThreeModel := 𝓘(ℝ, ThreeSpace)
+abbrev ThreeModel := 𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
 
-variable (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable (M : Type*) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
 
 def tangentChartEquiv (p x : M)
-    (hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet) :
-    TangentSpace ThreeModel x ≃ₗ[ℝ] ThreeSpace :=
-  (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).linearEquivAt ℝ x hx
+    (hx : x ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace ThreeModel) p).baseSet) :
+    TangentSpace ThreeModel x ≃ₗ[ℝ] DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace :=
+  (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace ThreeModel) p).linearEquivAt ℝ x hx
 
 structure TangentOrientationSection where
   orientation : (x : M) → Orientation ℝ (TangentSpace ThreeModel x) (Fin 3)
   locally_constant : ∀ p x : M,
-    ∀ hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet,
+    ∀ hx : x ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace ThreeModel) p).baseSet,
     ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
-      ∃ hU : U ⊆ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet,
+      ∃ hU : U ⊆ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace ThreeModel) p).baseSet,
       ∀ y : M, ∀ hy : y ∈ U,
         Orientation.map (Fin 3) (tangentChartEquiv M p y (hU hy)) (orientation y) =
           Orientation.map (Fin 3) (tangentChartEquiv M p x hx) (orientation x)
@@ -48,11 +48,11 @@ def TangentOrientationSection.restrictOpen
     exact (O.restrictOpen U).locally_constant
 
 def TangentOrientationSection.inChart (o : TangentOrientationSection M) (p x : M)
-    (hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet) :
-    Orientation ℝ ThreeSpace (Fin 3) :=
+    (hx : x ∈ (trivializationAt DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (TangentSpace ThreeModel) p).baseSet) :
+    Orientation ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (Fin 3) :=
   Orientation.map (Fin 3) (tangentChartEquiv M p x hx) (o.orientation x)
 
-variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
     [IsManifold ThreeModel ∞ N]
 
 def PreservesTangentOrientationAt (oM : TangentOrientationSection M)
@@ -68,4 +68,4 @@ def PreservesTangentOrientation (oM : TangentOrientationSection M)
     ∀ x : M, ∃ hf : Function.Bijective (mfderiv ThreeModel ThreeModel f x),
       PreservesTangentOrientationAt oM oN f x hf
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold.Background

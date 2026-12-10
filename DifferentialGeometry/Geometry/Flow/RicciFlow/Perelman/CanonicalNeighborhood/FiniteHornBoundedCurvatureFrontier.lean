@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -13,21 +12,19 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem subsequenceCurvatureEscape_of_not_boundedAtDistance_of_modelScale
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -100,10 +97,10 @@ theorem FiniteControlledRadius.eventually_escape_window
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (h : FiniteControlledRadius X) {eta C : ℝ} (heta : 0 < eta) :
     ∀ᶠ i in Filter.atTop,
-      |Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
+      |DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
         C < (X.term i).S.scalar 0 (h.points i) := by
   have hdist : ∀ᶠ i in Filter.atTop,
-      |Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta := by
+      |DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta := by
     simpa only [Real.dist_eq] using (Metric.tendsto_nhds.mp h.distance_limit) eta heta
   have hcurv : ∀ᶠ i in Filter.atTop,
       C < (X.term i).S.scalar 0 (h.points i) :=
@@ -115,13 +112,13 @@ theorem FiniteControlledRadius.exists_strictMono_source_escape
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (h : FiniteControlledRadius X) :
     ∃ I : ℕ → ℕ, StrictMono I ∧ ∀ k : ℕ,
-      |Geometry.Metric.metricDistance ((X.term (I k)).S.metric 0) (X.term (I k)).basepoint (h.points (I k)) - h.radius| <
+      |DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (I k)).S.metric 0) (X.term (I k)).basepoint (h.points (I k)) - h.radius| <
           1 / ((k : ℝ) + 1) ∧
         (k : ℝ) < (X.term (I k)).S.scalar 0 (h.points (I k)) := by
   let N : ℕ → ℕ := fun k => Classical.choose
     (Filter.eventually_atTop.mp (h.eventually_escape_window (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity)))
   have hN : ∀ k i, N k ≤ i →
-      |Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| <
+      |DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| <
           1 / ((k : ℝ) + 1) ∧
         (k : ℝ) < (X.term i).S.scalar 0 (h.points i) := by
     intro k i hi

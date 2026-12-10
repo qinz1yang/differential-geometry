@@ -11,7 +11,7 @@ public section
 open Filter MeasureTheory
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Integral
 
 variable {X : Type*} [MeasurableSpace X]
 
@@ -115,4 +115,4 @@ theorem tendsto_integral_exp_neg_sub_integral_exp_neg_zero
     nlinarith
   simpa only [Real.dist_eq, sub_zero] using hfinal
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Integral

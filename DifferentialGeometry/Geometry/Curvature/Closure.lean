@@ -9,8 +9,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -61,7 +61,7 @@ theorem metricScalarAt_eq_of_eqOn_closure [I.Boundaryless]
     (heq : ∀ y : M, y ∈ U → ∀ v w : TangentSpace I y, g.inner y v w = h.inner y v w)
     (x : M) (hx : x ∈ closure (U : Set M)) :
     metricScalarAt g x = metricScalarAt h x := by
-  have hres : g.restrictOpen U = h.restrictOpen U := restrictOpen_eq_of_eqOn g h U heq
+  have hres : g.restrictOpen U = h.restrictOpen U := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.restrictOpen_eq_of_eqOn g h U heq
   have hvals : EqOn (metricScalarAt g) (metricScalarAt h) U := by
     intro y hy
     rw [← metricScalarAt_restrictOpen g U ⟨y, hy⟩,

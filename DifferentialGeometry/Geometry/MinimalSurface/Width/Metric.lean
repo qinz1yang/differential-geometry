@@ -29,9 +29,9 @@ theorem classWidth_metric_upper
       c * classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ := by
   have hw := classWidth_postcompose_le g h e he hemb hi e he hemb hi id
     (metric_upper_lipschitz g h hc hgh) ξ
-  change classWidth h e _ hemb (LoopFamily.postcompose (.id M) ξ) ≤
+  change classWidth h e _ hemb (DifferentialGeometry.Topology.LoopSpace.postcompose (.id M) ξ) ≤
     (Real.sqrt c) ^ 2 * classWidth g e _ hemb ξ at hw
-  simpa only [LoopFamily.postcompose_id, Real.sq_sqrt hc.le] using hw
+  simpa only [DifferentialGeometry.Topology.LoopSpace.postcompose_id, Real.sq_sqrt hc.le] using hw
 
 theorem classWidth_metric_bounds
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)

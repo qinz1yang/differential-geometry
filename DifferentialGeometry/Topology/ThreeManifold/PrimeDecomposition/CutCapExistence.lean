@@ -366,7 +366,7 @@ private def CutCapData.transport {M Q : ClosedOrientedManifold.{u} 3} {ι : Type
   subst hC hbs hov
   exact D
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology in
+open DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs in
 private theorem exists_transition_ofSmoothOrientation {X : Type u} [TopologicalSpace X]
     [T2Space X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [IsManifold (𝓡 3) ∞ X]
     [CompactSpace X] (o : Topology.Manifold.SmoothOrientation (𝓡 3) X)
@@ -545,7 +545,7 @@ theorem exists_ballChart_capSide_of_sphere {M Q : ClosedOrientedManifold.{u} 3}
     E.capping.exists_core_neighborhood_partialDiffeomorph (E.tubes.coreBoundarySphere b v)
   let σM : S² → M.Carrier := E.tubes.boundarySphere b
   have hσM : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ σM :=
-    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isSmoothEmbedding_boundarySphere E.tubes.toTopological b (E.tubes.smooth b.1)
+    DifferentialGeometry.Topology.ThreeManifold.isSmoothEmbedding_boundarySphere E.tubes.toTopological b (E.tubes.smooth b.1)
   let σN : S² → E.capped.Carrier := fun z =>
     E.capping.coreInclusion (E.tubes.coreBoundarySphere b z)
   have hσNeq : σN = F₀ ∘ σM := funext fun z => (hF₀ (E.tubes.coreBoundarySphere b z)).symm

@@ -9,7 +9,7 @@ set_option autoImplicit false
 open Set Metric Real
 open scoped NNReal ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_global_rank_paired_angle_comparison_of_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X] [Nontrivial X]
@@ -88,4 +88,4 @@ theorem exists_global_rank_paired_angle_comparison_of_local_comparison_and_dimH
     (mul_le_of_le_one_right hc.le hquality).trans (min_le_right 1 ε)
   exact ⟨q, hq.2, Ω, hΩ, hcomp, hq.1, a, b, hab, hpacket.weaken hsmall⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

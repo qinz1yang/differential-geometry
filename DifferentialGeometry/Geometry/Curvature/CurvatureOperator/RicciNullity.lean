@@ -7,7 +7,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
@@ -69,7 +69,7 @@ theorem mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero_aux
   have htrace : ricciTensor g x v v = ∑ i, R (ob i) v v (ob i) := by
     rw [ricciTensor_apply, LinearMap.trace_eq_sum_inner _ ob]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [MetricFiberData.toCore_inner D]
+    rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D]
     change g.inner x (ob i) (riemannOp (leviCivitaConnection g) x (ob i) v v) = _
     rw [g.symm]
     exact (DifferentialGeometry.Geometry.Curvature.metricRm04At_inner g x (ob i) v v (ob i)).symm

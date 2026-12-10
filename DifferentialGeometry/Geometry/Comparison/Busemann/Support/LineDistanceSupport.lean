@@ -18,13 +18,11 @@ open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 private theorem second_deriv_sub {f h : ℝ → ℝ} {x : ℝ}
     (hf : ContDiffAt ℝ 2 f x) (hh : ContDiffAt ℝ 2 h x) :
@@ -41,8 +39,8 @@ private theorem second_deriv_sub {f h : ℝ → ℝ} {x : ℝ}
   exact deriv_sub ((hf.derivWithin (m := 1) (by norm_num)).differentiableAt (by norm_num))
     ((hh.derivWithin (m := 1) (by norm_num)).differentiableAt (by norm_num))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -77,7 +75,7 @@ private theorem second_deriv_intrinsic_zero
   have hzero : eta 0 = p := intrinsicGeodesic_zero (I := I) g hEnorm p v
   have hvel : (mfderiv 𝓘(ℝ, ℝ) I eta 0 (1 : ℝ) : E) = (v : E) :=
     intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p v
-  have h := deriv2_comp_geo_on (I := I) g hU hf
+  have h := Hessian.deriv2_comp_geo_on (I := I) g hU hf
     (intrinsicGeodesic_contMDiff (I := I) g hEnorm p v)
     (intrinsicGeodesic_isGeodesic (I := I) g hEnorm p v)
     (by simpa only [hzero] using hp : eta 0 ∈ U)
@@ -151,7 +149,7 @@ theorem hessFun_add_nonpos_of_zero_contact
   rw [hessFun_neg_diagonal_on (I := I) g hEnorm hU hh hp v] at hle
   linarith
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 end
 
@@ -166,12 +164,11 @@ open scoped Topology NNReal ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 section Metric
 
@@ -217,8 +214,8 @@ theorem lineDistanceSupport_opposite_sum_nonpos {eta : ℝ → X} (heta : Isomet
 
 end Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -239,7 +236,7 @@ private theorem shifted_line_isometry
   have hcont : (fun t => intrinsicGeodesic (I := I) g hEnorm p u (t + s)) =
       intrinsicGeodesic (I := I) g hEnorm (intrinsicGeodesic (I := I) g hEnorm p u s)
         (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p u) s) := by
-    with_unfolding_all exact intrinsicGeodesic_continuation (I := I) g hEnorm p u s
+    with_unfolding_all exact Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm p u s
   apply Isometry.of_dist_eq
   intro a b
   rw [← hcont]
@@ -257,7 +254,7 @@ private theorem shifted_line_endpoint
   have hcont : (fun t => intrinsicGeodesic (I := I) g hEnorm p u (t + s)) =
       intrinsicGeodesic (I := I) g hEnorm (intrinsicGeodesic (I := I) g hEnorm p u s)
         (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p u) s) := by
-    with_unfolding_all exact intrinsicGeodesic_continuation (I := I) g hEnorm p u s
+    with_unfolding_all exact Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm p u s
   have h := congrFun hcont (R - s)
   simpa only [sub_add_cancel] using h.symm
 
@@ -281,7 +278,7 @@ theorem exists_open_smooth_lineDistanceSupport
   let eta := intrinsicGeodesic (I := I) g hEnorm p u
   have hv : g.inner (eta s) (curveVelocity (I := I) eta s)
       (curveVelocity (I := I) eta s) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u s).trans hu
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u s).trans hu
   obtain ⟨U, hU, hq, hd⟩ := exists_open_smooth_dist_from_intrinsic_ray (I := I) g hEnorm
     (eta s) (curveVelocity (I := I) eta s) hv
     (shifted_line_isometry (I := I) g hEnorm p u hiso s) (R - s) (sub_pos.mpr hsR)
@@ -317,7 +314,7 @@ theorem lineDistanceSupport_laplacian_ge
   let eta := intrinsicGeodesic (I := I) g hEnorm p u
   have hv : g.inner (eta s) (curveVelocity (I := I) eta s)
       (curveVelocity (I := I) eta s) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u s).trans hu
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u s).trans hu
   have h := intrinsic_ray_support_laplacian_ge (I := I) g hEnorm hRic
     (eta s) (curveVelocity (I := I) eta s) hv
     (shifted_line_isometry (I := I) g hEnorm p u hiso s) s (R - s) (sub_pos.mpr hsR)
@@ -417,6 +414,6 @@ theorem lineDistanceSupport_opposite_hessian_nonpos
   · have hRS : 0 ≤ R + S := by linarith
     exact Eventually.of_forall (lineDistanceSupport_opposite_sum_nonpos hiso hRS)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Busemann.Support
 
 end

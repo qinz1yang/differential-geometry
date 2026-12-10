@@ -11,13 +11,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory renaming
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory renaming
   exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles
     → closedPoleSupport_C11Q6,
   exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests
@@ -27,19 +26,19 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem kappaEventRequest_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (c : ℝ)
+theorem kappaEventRequest_pos (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (c : ℝ)
     (Cderiv : ℝ≥0) {Aact E rT qD ρ : ℝ} (hE : 0 ≤ E) (hr : 0 < rT) (hq : 0 < qD)
     (hρ : 0 < ρ) :
     0 < (kappaEventRequest P₀ g₀ c Cderiv Aact E rT qD ρ).1 ∧
       0 < (kappaEventRequest P₀ g₀ c Cderiv Aact E rT qD ρ).2.1 ∧
       0 < (kappaEventRequest P₀ g₀ c Cderiv Aact E rT qD ρ).2.2.2 := by
   have h := (Classical.choose_spec (closedPoleSupport_C11Q6.{u} (windowBarrierA₀ P₀ g₀)
-    (max c 1) (StandardCap.transitionEnd + 10) Cderiv (windowBarrierA₀_spec P₀ g₀).1
+    (max c 1) (DifferentialGeometry.Geometry.Neck.transitionEnd + 10) Cderiv (windowBarrierA₀_spec P₀ g₀).1
     (lt_of_lt_of_le one_pos (le_max_right c 1)) (le_add_of_nonneg_right (by norm_num)))).1
     Aact E rT qD ρ hE hr hq hρ
   exact ⟨h.1, h.2.2.1, h.2.2.2.2.2⟩
 
-theorem ureRequest_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) {c : ℝ}
+theorem ureRequest_pos (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) {c : ℝ}
     (hc : 0 < c) (Cderiv : ℝ≥0) {Aact E rT qD ρ : ℝ} (hE : 0 ≤ E) (hr : 0 < rT)
     (hq : 0 < qD) (hρ : 0 < ρ) :
     0 < (ureRequest P₀ g₀ c Cderiv Aact E rT qD ρ).1 ∧
@@ -48,15 +47,15 @@ theorem ureRequest_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) {c :
   unfold ureRequest
   rw [dite_eq_left hc]
   have h := (Classical.choose_spec (ureSupport_C11Q6.{u} (windowBarrierA₀ P₀ g₀) c
-    StandardCap.transitionEnd Cderiv (windowBarrierA₀_spec P₀ g₀).1 hc le_rfl)).1
+    DifferentialGeometry.Geometry.Neck.transitionEnd Cderiv (windowBarrierA₀_spec P₀ g₀).1 hc le_rfl)).1
     Aact E rT qD ρ hE hr hq hρ
   exact ⟨h.1, h.2.2.1, h.2.2.2.2.2⟩
 
-theorem k3BlockConsts_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) {Λrec : ℝ}
+theorem k3BlockConsts_pos (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) {Λrec : ℝ}
     (hΛ : 0 < Λrec) (Ctime : ℝ≥0) (m : ℕ) {rad : ℝ} (hr : 0 < rad) :
     0 < (k3BlockConsts P₀ g₀ Λrec Ctime m rad).1 ∧
       0 < (k3BlockConsts P₀ g₀ Λrec Ctime m rad).2.1 ∧
-      StandardCap.transitionEnd < (k3BlockConsts P₀ g₀ Λrec Ctime m rad).2.2.1 := by
+      DifferentialGeometry.Geometry.Neck.transitionEnd < (k3BlockConsts P₀ g₀ Λrec Ctime m rad).2.2.1 := by
   have h := fineBarrierConsts_spec P₀ g₀ (E := Real.sqrt ((3 : ℝ) ^ m))
     (A := weightedMinLevel (fun A => cutoffBarrierConst (max A 1))
       (12 * (3 : ℝ) ^ m) * Real.sqrt ((3 : ℝ) ^ m)) (r₀ := rad / 100) (qcan := (rad ^ 2)⁻¹)
@@ -64,7 +63,7 @@ theorem k3BlockConsts_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) {
     (inv_pos.mpr (pow_pos hr 2)) hΛ one_pos
   exact ⟨h.1, h.2.1, h.2.2.1⟩
 
-theorem budgetChoice_dominating (P : OrientedThreeStage.{u}) (g : P.Metric) {Λrec : ℝ}
+theorem budgetChoice_dominating (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) {Λrec : ℝ}
     (hΛ : 0 < Λrec) (Cderiv : ℝ≥0) {pBase : CutoffParameters} {C : ClosedBirthConstants}
     (j : ℕ) (X : BlockState pBase C P g j) {rNext : ℝ} (hrNext : 0 < rNext) :
     ∃ req : BlockRequest, RequestReady X req ∧
@@ -114,7 +113,7 @@ theorem budgetChoice_dominating (P : OrientedThreeStage.{u}) (g : P.Metric) {Λr
   · exact (min_le_left _ _).trans (min_le_left _ _)
   · exact (min_le_left _ _).trans (min_le_right _ _)
   · exact lt_min (lt_min hc₁.2.1 hc₂.2.1) (lt_min he.1 hu.1)
-  · exact lt_of_lt_of_le (StandardCap.transitionEnd_pos.trans hc₁.2.2)
+  · exact lt_of_lt_of_le (DifferentialGeometry.Geometry.Neck.transitionEnd_pos.trans hc₁.2.2)
       ((le_max_left _ _).trans (le_max_left _ _))
   · exact (le_max_left _ _).trans (le_max_left _ _)
   · exact (le_max_left _ _).trans (le_max_left _ _)
@@ -133,7 +132,7 @@ theorem budgetChoice_dominating (P : OrientedThreeStage.{u}) (g : P.Metric) {Λr
   · exact (min_le_right _ _).trans (min_le_right _ _)
   · exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
 
-theorem exists_blockData (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_blockData (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory))
       (rad Df εf cap : ℕ → ℝ) (mf : ℕ → ℕ),
@@ -211,7 +210,7 @@ theorem exists_blockData (P : OrientedThreeStage.{u}) (g : P.Metric) :
     (fun j X _ ℓ hℓ => budgetChoice_dominating P g hΛ Γ.Ctime j X hℓ.rNext_pos)
     hstep X₀ hX₀ hhist hrad₀
   obtain ⟨TW, -, hQ⟩ := htower
-  let W : ∀ n, PreparedSpatialStepRetention (TW.toChain.state n) (TW.toChain.state (n + 1))
+  let W : ∀ n, History.PreparedSpatial.PreparedSpatialStepRetention (TW.toChain.state n) (TW.toChain.state (n + 1))
       (TW.toChain.accuracy n) (1 / ((n : ℝ) + 2)) (TW.request n).epsCut (TW.request n).Dcut
       (TW.request n).mcut := fun n => Classical.choice (TW.extension n).retention
   have hraw := TW.toChain.exists_surgery_with_retained_raw_caps (fun n => (TW.inv n).distance)
@@ -301,7 +300,7 @@ theorem exists_blockData (P : OrientedThreeStage.{u}) (g : P.Metric) :
     exact ⟨a1.trans (W m).fine_radius, a2.trans (W m).fine_order, (W m).fine_accuracy.trans a3,
       hcap0.trans a4⟩
 
-theorem exists_kappaNoncollapsing_of_retention (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem exists_kappaNoncollapsing_of_retention (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (N : CanonicalCurvatureHypotheses (fun n => (F.tower.history n).toHistory)),
       ∀ {A κ' : ℝ}, 0 < A → 0 < κ' →
@@ -311,7 +310,7 @@ theorem exists_kappaNoncollapsing_of_retention (P : OrientedThreeStage.{u}) (g :
         T ≤ (t : ℝ) →
         2 * r ^ 2 < (t : ℝ) →
         hasSmallParabolicCurvature H t p r →
-        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
         ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
           (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
         ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -323,7 +322,7 @@ theorem exists_kappaNoncollapsing_of_retention (P : OrientedThreeStage.{u}) (g :
           (A * r),
         ∀ ρ' : ℝ, 0 < ρ' → ρ' < N.params.neckRadius v / 100 → ρ' < r / 100 →
           H.isParabolicallyRmControlledBall v x ρ' →
-          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
+          ENNReal.ofReal (κ' * ρ' ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
       ∀ (ind : ℕ → ℕ)
         (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ),
@@ -332,7 +331,7 @@ theorem exists_kappaNoncollapsing_of_retention (P : OrientedThreeStage.{u}) (g :
       (∀ n, hasSmallParabolicCurvature (F.tower.history (ind n)).toHistory (t n) (p n)
         (r n)) →
       (∀ n, ENNReal.ofReal (A⁻¹ * r n ^ 3) ≤
-        ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
+        DifferentialGeometry.Geometry.Measure.ballVolume ((F.tower.history (ind n)).toHistory.stageMetric
           ((F.tower.history (ind n)).toHistory.activeStage (t n)) (t n)) (p n) (r n)) →
       ∀ (aSeed : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (haT : ∀ n, aSeed n ≤ t n), (∀ n, (aSeed n : ℝ) = (t n : ℝ) - r n ^ 2) →

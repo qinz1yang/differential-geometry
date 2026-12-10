@@ -198,8 +198,8 @@ theorem isParallelSet_selfAdjoint_hamiltonIveyRegion
         z.snd ∈ hamiltonIveyRegion K} := by
   intro instFiniteDimensional instCompleteSpace S instTotalSpaceTopology instFiberBundle
     instVectorBundle instContMDiffVectorBundle
-  let D := HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
-  let hS := HomConnectionGen.homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint
+  let D := Connection.HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
+  let hS := Connection.HomBundle.homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint
     cov hmetric
   have hinc := (ContMDiff.clm_bundle_of_map
     (φ := fun x => (S.fiber x).subtypeL) S.contMDiff_subtypeVal).mdifferentiable (by simp)

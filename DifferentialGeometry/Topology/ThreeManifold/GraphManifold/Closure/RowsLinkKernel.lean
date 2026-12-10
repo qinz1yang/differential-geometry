@@ -12,7 +12,7 @@ open Set
 open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-namespace DifferentialGeometry.Topology.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure
 
 theorem zero_link_of_exits {X : Type} [TopologicalSpace X] {W : CompactCarrier.{0}}
     (ψ : X ≃ W.Carrier) (Zr : ZeroDomains W) {ι : Type} (dom inner outer : ι → Set X) (uv : ι → X → ℝ)
@@ -35,6 +35,6 @@ theorem zero_link_of_exits {X : Type} [TopologicalSpace X] {W : CompactCarrier.{
     exact (hratio i (ψ z)).trans (huv (σ i) (ψ.symm (ψ z))
       ((ψ.symm_apply_apply z).symm ▸ hz))
 
-end DifferentialGeometry.Topology.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure
 
 end

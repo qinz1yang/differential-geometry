@@ -31,7 +31,7 @@ private theorem gradientRicciSoliton_curvatureOperator_nonnegative_of_connected
     (hsol : gradientRicciSoliton (I := I) g f σ) (hdim : Module.finrank ℝ E = 3) (x : M) :
     metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
-  let D := RealTimeInterval.infiniteClosed 0 0 le_rfl
+  let D := Analysis.TimeInterval.RealTimeInterval.infiniteClosed 0 0 le_rfl
   have hD : D.carrier ⊆ canonicalTimeDomain σ := by
     intro t ht
     change 0 < 1 - σ * t

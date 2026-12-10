@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u
 
@@ -26,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 theorem edist_le_add_of_ricci_upper_bound_on_window
     {P : PointedRiemannianManifold.{u, 0, 0} (𝓡 3)} {T K : ℝ} (hT : 0 < T) (hK : 0 < K)
     {G : ℝ → SmoothRiemannianMetric (𝓡 3) P.M}
-    (hGsol : IsSolutionOn ({ metric := G } : SolutionFamily (I := (𝓡 3)) (M := P.M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩))
+    (hGsol : IsSolutionOn ({ metric := G } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓡 3)) (M := P.M)) (Analysis.TimeInterval.RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩))
     {a b : ℝ} (ha : -T < a) (hab : a ≤ b) (hb : b ≤ 0) (h4 : b + T ≤ 4 * (a + T))
     (hcomplete : ∀ t ∈ Icc a b, RiemannianMetricComplete (G t))
     (hRic : ∀ t ∈ Ioo a b, ∀ z : P.M, ∀ ξ : TangentSpace (𝓡 3) z,
@@ -35,8 +35,8 @@ theorem edist_le_add_of_ricci_upper_bound_on_window
     (∀ s ∈ Icc a b, riemannianEDistOf (G s) p x ≠ ⊤) ∧
       riemannianEDistOf (G a) p x ≤ riemannianEDistOf (G b) p x +
         ENNReal.ofReal (24 * Real.sqrt K * (Real.sqrt (b + T) - Real.sqrt (a + T))) := by
-  let D : RealTimeInterval := RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
-  let S : SolutionFamily (I := (𝓡 3)) (M := P.M) := { metric := G }
+  let D : Analysis.TimeInterval.RealTimeInterval := Analysis.TimeInterval.RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := (𝓡 3)) (M := P.M) := { metric := G }
   have hu : 0 < a + T := by linarith
   have hsu : 0 < Real.sqrt (a + T) := Real.sqrt_pos.mpr hu
   have hsK : 0 < Real.sqrt K := Real.sqrt_pos.mpr hK

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDeriv
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (gramMatrixAt
     gramMatrixAt_apply
     gramMatrixAt_inv_isHermitian
@@ -26,25 +26,20 @@ open DifferentialGeometry.TensorMetric
     tensorInnerPointwise_smul_right
     tensorInnerPointwise_zero_left
     tensorInnerPointwise_zero_right)
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -62,48 +57,48 @@ noncomputable def chartTensorCovDerivPointwiseInner
     (g : SmoothRiemannianMetric I M) (α : M) (r s : ℕ)
     (S T : SmoothCcTensor g r s) (b : M) : ℝ :=
   ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j *
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j *
       tensorInnerPointwise (I := I) (M := M) g r s b
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s S b
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))))
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s T b
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))))
 
 private noncomputable def chartBasisTransitionMatrix (α : M) (b : M) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
   Matrix.of fun k i =>
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
       (tangentSpaceModelContinuousLinearEquiv (I := I) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))) k
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))) k
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma chartBasisVecFiber_toModel_eq_sum_chartModelBasis
     (α : M) (b : M) (i : Fin (Module.finrank ℝ E)) :
     tangentSpaceModelContinuousLinearEquiv (I := I) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b) =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartBasisTransitionMatrix (I := I) α b k i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
+        chartBasisTransitionMatrix (I := I) α b k i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
   classical
   unfold chartBasisTransitionMatrix
   simp only [Matrix.of_apply]
-  exact (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr
+  exact (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr
     (tangentSpaceModelContinuousLinearEquiv (I := I) b
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))).symm
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))).symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma chartBasisTransitionMatrix_eq_toMatrix
     (α : M) (b : M) :
     chartBasisTransitionMatrix (I := I) α b =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).toMatrix
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).toMatrix
         (fun i : Fin (Module.finrank ℝ E) =>
           tangentSpaceModelContinuousLinearEquiv (I := I) b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)) := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)) := by
   classical
   unfold chartBasisTransitionMatrix
   ext k i
@@ -118,18 +113,18 @@ private lemma chartBasisTransitionMatrix_isUnit
   classical
   rw [chartBasisTransitionMatrix_eq_toMatrix]
   set chartBasis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E :=
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb).map
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hb).map
       (tangentSpaceModelContinuousLinearEquiv (I := I) b).toLinearEquiv with hCB_def
   have hfam_eq : (fun i : Fin (Module.finrank ℝ E) =>
       tangentSpaceModelContinuousLinearEquiv (I := I) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))
       = (chartBasis : Fin (Module.finrank ℝ E) → E) := by
     funext i
     rw [hCB_def]
-    rw [Module.Basis.map_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+    rw [Module.Basis.map_apply, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
     rfl
   rw [hfam_eq]
-  refine ⟨⟨_, chartBasis.toMatrix (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E), ?_, ?_⟩, rfl⟩
+  refine ⟨⟨_, chartBasis.toMatrix (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E), ?_, ?_⟩, rfl⟩
   · exact Module.Basis.toMatrix_mul_toMatrix_flip _ _
   · exact Module.Basis.toMatrix_mul_toMatrix_flip _ _
 
@@ -164,7 +159,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     [SigmaCompactSpace M] in
 private lemma chartGramMatrix_eq_transition
     (g : SmoothRiemannianMetric I M) (α : M) (b : M) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b =
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b =
       (chartBasisTransitionMatrix (I := I) α b)ᵀ *
         gramMatrixAt (I := I) (M := M) g b *
         chartBasisTransitionMatrix (I := I) α b := by
@@ -173,15 +168,15 @@ private lemma chartGramMatrix_eq_transition
   set T : Matrix (Fin n) (Fin n) ℝ :=
     chartBasisTransitionMatrix (I := I) α b with hT_def
   ext i j
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   rw [← (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b),
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b),
     ← (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b), ← modelInnerAt_apply]
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b), ← modelInnerAt_apply]
   rw [chartBasisVecFiber_toModel_eq_sum_chartModelBasis (I := I) α b i,
       chartBasisVecFiber_toModel_eq_sum_chartModelBasis (I := I) α b j]
   rw [modelInnerAt_bilinear_expand g b
-        (fun k => T k i) (fun l => T l j) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)]
+        (fun k => T k i) (fun l => T l j) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)]
   rw [Matrix.mul_apply]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl ?_
@@ -236,46 +231,46 @@ private lemma chartTensorCovDeriv_innerMatrix_eq_transition
     (i j : Fin (Module.finrank ℝ E)) :
     tensorInnerPointwise (I := I) (M := M) g r s b
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s S b
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))))
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s T b
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b
             (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)))) =
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)))) =
       ((chartBasisTransitionMatrix (I := I) α b)ᵀ *
           (Matrix.of fun k l : Fin (Module.finrank ℝ E) =>
             tensorInnerPointwise (I := I) (M := M) g r s b
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S b
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s T b
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)))) *
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l)))) *
           chartBasisTransitionMatrix (I := I) α b) i j := by
   classical
   set Tmat : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
     chartBasisTransitionMatrix (I := I) α b with hTmat_def
   have hexp_i := chartBasisVecFiber_toModel_eq_sum_chartModelBasis (I := I) α b i
   have hexp_j := chartBasisVecFiber_toModel_eq_sum_chartModelBasis (I := I) α b j
-  have hSi : tensorCovDerivAt (I := I) (M := M) g r s S b
+  have hSi : DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
         (tangentSpaceModelContinuousLinearEquiv (I := I) b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)) =
       ∑ k : Fin (Module.finrank ℝ E), Tmat k i •
-        tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) := by
+        DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) := by
     rw [hexp_i]
-    unfold tensorCovDerivAt
+    unfold DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt
     rw [map_sum, map_sum]
     refine Finset.sum_congr rfl ?_
     intro k _
     rw [map_smul, map_smul]
-  have hTj : tensorCovDerivAt (I := I) (M := M) g r s T b
+  have hTj : DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b
         (tangentSpaceModelContinuousLinearEquiv (I := I) b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) =
       ∑ l : Fin (Module.finrank ℝ E), Tmat l j •
-        tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l) := by
+        DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l) := by
     rw [hexp_j]
-    unfold tensorCovDerivAt
+    unfold DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt
     rw [map_sum, map_sum]
     refine Finset.sum_congr rfl ?_
     intro l _
@@ -294,10 +289,10 @@ private lemma chartTensorCovDeriv_innerMatrix_eq_transition
         rw [Finset.sum_insert hi₀, TensorRSSpace.toModel_add,
             TensorRSSpace.toModel_smul, ih, Finset.sum_insert hi₀]
   have htoM_left := htoM_sum Finset.univ
-    (fun k => tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
+    (fun k => DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k))
     (fun k => Tmat k i)
   have htoM_right := htoM_sum Finset.univ
-    (fun l => tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l))
+    (fun l => DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l))
     (fun l => Tmat l j)
   rw [htoM_left, htoM_right]
   rw [tensorInnerPointwise_sum_left (I := I) (M := M) g r s b Finset.univ]
@@ -335,39 +330,39 @@ lemma chartTensorCovDerivPointwiseInner_eq_tensorCovDerivPointwiseInner
     Matrix.of fun k l : Fin n =>
       tensorInnerPointwise (I := I) (M := M) g r s b
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)))
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l)))
     with hBmat_def
   unfold chartTensorCovDerivPointwiseInner
   unfold tensorCovDerivPointwiseInner
-  have hG_eq : DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b = Tmatᵀ * Gmat * Tmat :=
+  have hG_eq : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b = Tmatᵀ * Gmat * Tmat :=
     chartGramMatrix_eq_transition (I := I) g α b
   have hLHS_term_eq : ∀ i j : Fin n,
       tensorInnerPointwise (I := I) (M := M) g r s b
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s S b
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
               (tangentSpaceModelContinuousLinearEquiv (I := I) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))))
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s T b
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b
               (tangentSpaceModelContinuousLinearEquiv (I := I) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)))) =
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)))) =
         (Tmatᵀ * Bmat * Tmat) i j := by
     intro i j
     exact chartTensorCovDeriv_innerMatrix_eq_transition (I := I) (M := M) g α r s S T b i j
   have hLHS_rewrite :
       ∑ i : Fin n, ∑ j : Fin n,
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j *
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j *
             tensorInnerPointwise (I := I) (M := M) g r s b
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S b
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
                   (tangentSpaceModelContinuousLinearEquiv (I := I) b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))))
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s T b
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b
                   (tangentSpaceModelContinuousLinearEquiv (I := I) b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)))) =
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)))) =
         ∑ i : Fin n, ∑ j : Fin n,
           (Tmatᵀ * Gmat * Tmat)⁻¹ i j * (Tmatᵀ * Bmat * Tmat) i j := by
     refine Finset.sum_congr rfl ?_
@@ -382,18 +377,18 @@ lemma chartTensorCovDerivPointwiseInner_eq_tensorCovDerivPointwiseInner
 private noncomputable def frameTransitionMatrix
     (frame : Fin (Module.finrank ℝ E) → E) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-  Matrix.of fun k i => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (frame i)) k
+  Matrix.of fun k i => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (frame i)) k
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma frame_eq_sum_chartModelBasis
     (frame : Fin (Module.finrank ℝ E) → E) (i : Fin (Module.finrank ℝ E)) :
     frame i =
       ∑ k : Fin (Module.finrank ℝ E),
-        frameTransitionMatrix (E := E) frame k i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
+        frameTransitionMatrix (E := E) frame k i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
   classical
   unfold frameTransitionMatrix
   simp only [Matrix.of_apply]
-  exact ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr (frame i)).symm
+  exact ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr (frame i)).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma frameTransitionMatrix_isUnit
@@ -403,12 +398,12 @@ private lemma frameTransitionMatrix_isUnit
   classical
   have hmat : frameTransitionMatrix (E := E)
       (frame : Fin (Module.finrank ℝ E) → E) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).toMatrix (frame : Fin (Module.finrank ℝ E) → E) := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).toMatrix (frame : Fin (Module.finrank ℝ E) → E) := by
     unfold frameTransitionMatrix
     ext k i
     rw [Module.Basis.toMatrix_apply, Matrix.of_apply]
   rw [hmat]
-  refine ⟨⟨_, frame.toMatrix (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E), ?_, ?_⟩, rfl⟩
+  refine ⟨⟨_, frame.toMatrix (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E), ?_, ?_⟩, rfl⟩
   · exact Module.Basis.toMatrix_mul_toMatrix_flip _ _
   · exact Module.Basis.toMatrix_mul_toMatrix_flip _ _
 
@@ -429,7 +424,7 @@ private lemma frameGram_eq_transition
     frame_eq_sum_chartModelBasis (E := E) frame j]
   rw [modelInnerAt_bilinear_expand g b
         (fun k => frameTransitionMatrix (E := E) frame k i)
-        (fun l => frameTransitionMatrix (E := E) frame l j) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)]
+        (fun l => frameTransitionMatrix (E := E) frame l j) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)]
   rw [Matrix.mul_apply]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl ?_
@@ -451,36 +446,36 @@ private lemma frameInnerMatrix_eq_transition
     (i j : Fin (Module.finrank ℝ E)) :
     tensorInnerPointwise (I := I) (M := M) g r s b
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s S b (frame i)))
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b (frame i)))
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s T b (frame j))) =
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b (frame j))) =
       ((frameTransitionMatrix (E := E) frame)ᵀ *
           (Matrix.of fun k l : Fin (Module.finrank ℝ E) =>
             tensorInnerPointwise (I := I) (M := M) g r s b
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S b
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s T b
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)))) *
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l)))) *
           frameTransitionMatrix (E := E) frame) i j := by
   classical
-  have hSi : tensorCovDerivAt (I := I) (M := M) g r s S b (frame i) =
+  have hSi : DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b (frame i) =
       ∑ k : Fin (Module.finrank ℝ E),
         frameTransitionMatrix (E := E) frame k i •
-        tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) := by
+        DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) := by
     rw [frame_eq_sum_chartModelBasis (E := E) frame i]
-    unfold tensorCovDerivAt
+    unfold DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt
     rw [map_sum, map_sum]
     refine Finset.sum_congr rfl ?_
     intro k _
     rw [map_smul, map_smul]
-  have hTj : tensorCovDerivAt (I := I) (M := M) g r s T b (frame j) =
+  have hTj : DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b (frame j) =
       ∑ l : Fin (Module.finrank ℝ E),
         frameTransitionMatrix (E := E) frame l j •
-        tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l) := by
+        DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l) := by
     rw [frame_eq_sum_chartModelBasis (E := E) frame j]
-    unfold tensorCovDerivAt
+    unfold DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt
     rw [map_sum, map_sum]
     refine Finset.sum_congr rfl ?_
     intro l _
@@ -499,10 +494,10 @@ private lemma frameInnerMatrix_eq_transition
         rw [Finset.sum_insert hi₀, TensorRSSpace.toModel_add,
             TensorRSSpace.toModel_smul, ih, Finset.sum_insert hi₀]
   rw [htoM_sum Finset.univ
-        (fun k => tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
+        (fun k => DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k))
         (fun k => frameTransitionMatrix (E := E) frame k i),
       htoM_sum Finset.univ
-        (fun l => tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l))
+        (fun l => DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l))
         (fun l => frameTransitionMatrix (E := E) frame l j)]
   rw [tensorInnerPointwise_sum_left (I := I) (M := M) g r s b Finset.univ]
   conv_lhs =>
@@ -532,9 +527,9 @@ lemma tensorCovDerivPointwiseInner_eq_frameGram_sum
           modelInnerAt (I := I) (M := M) g b (frame i') (frame j'))⁻¹ i j *
           tensorInnerPointwise (I := I) (M := M) g r s b
             (TensorRSSpace.toModel
-              (tensorCovDerivAt (I := I) (M := M) g r s S b (frame i)))
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b (frame i)))
             (TensorRSSpace.toModel
-              (tensorCovDerivAt (I := I) (M := M) g r s T b (frame j))) =
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b (frame j))) =
       tensorCovDerivPointwiseInner (I := I) (M := M) g r s S T b := by
   classical
   let Tmat : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
@@ -545,9 +540,9 @@ lemma tensorCovDerivPointwiseInner_eq_frameGram_sum
     Matrix.of fun k l : Fin (Module.finrank ℝ E) =>
       tensorInnerPointwise (I := I) (M := M) g r s b
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)))
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l)))
   have hG_eq : (Matrix.of fun i' j' : Fin (Module.finrank ℝ E) =>
       modelInnerAt (I := I) (M := M) g b (frame i') (frame j')) = Tmatᵀ * Gmat * Tmat :=
     frameGram_eq_transition (I := I) (M := M) g b (frame : Fin (Module.finrank ℝ E) → E)
@@ -556,9 +551,9 @@ lemma tensorCovDerivPointwiseInner_eq_frameGram_sum
             modelInnerAt (I := I) (M := M) g b (frame i') (frame j'))⁻¹ i j *
           tensorInnerPointwise (I := I) (M := M) g r s b
             (TensorRSSpace.toModel
-              (tensorCovDerivAt (I := I) (M := M) g r s S b (frame i)))
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b (frame i)))
             (TensorRSSpace.toModel
-              (tensorCovDerivAt (I := I) (M := M) g r s T b (frame j))) =
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b (frame j))) =
         (Tmatᵀ * Gmat * Tmat)⁻¹ i j * (Tmatᵀ * Bmat * Tmat) i j := by
     intro i j
     rw [frameInnerMatrix_eq_transition (I := I) (M := M) g r s S T b
@@ -581,9 +576,9 @@ lemma tensorCovDerivPointwiseInner_eq_orthoFrame_diag_sum
       ∑ i : Fin (Module.finrank ℝ E),
         tensorInnerPointwise (I := I) (M := M) g r s b
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s S b (frame i)))
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b (frame i)))
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s T b (frame i))) := by
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T b (frame i))) := by
   classical
   have hGframe_eq_one :
       (Matrix.of fun i' j' : Fin (Module.finrank ℝ E) =>
@@ -603,9 +598,9 @@ lemma tensorCovDerivPointwiseInner_eq_orthoFrame_diag_sum
   · intro hi
     exact absurd (Finset.mem_univ i) hi
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 end

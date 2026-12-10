@@ -10,13 +10,11 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -24,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -47,7 +45,7 @@ private theorem dist_intrinsicGeodesic_le (g : SmoothRiemannianMetric I M)
     dist (intrinsicGeodesic (I := I) g hEnorm p v s)
         (intrinsicGeodesic (I := I) g hEnorm p v t)
       ≤ Real.sqrt (g.inner p v v) * (t - s) := by
-  have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hst
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hst
   rw [← riemannian_toReal_eq_dist (I := I)]
   refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans ?_
   rw [ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (by linarith))]
@@ -150,7 +148,7 @@ private theorem reversed_radial (g : SmoothRiemannianMetric I M)
     have h2 : intrinsicGeodesic (I := I) g hEnorm
         (intrinsicGeodesic (I := I) g hEnorm p w r) U (-r * σ)
         = intrinsicGeodesic (I := I) g hEnorm p w (-r * σ + r) :=
-      (congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm p w r) (-r * σ)).symm
+      (congrFun (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm p w r) (-r * σ)).symm
     rw [h1, h2]
     congr 1
     ring
@@ -164,7 +162,7 @@ private theorem reversed_radial (g : SmoothRiemannianMetric I M)
     have hcont2 : (fun σ : ℝ => intrinsicGeodesic (I := I) g hEnorm
         (intrinsicGeodesic (I := I) g hEnorm p w r) ((-r) • U) (σ + 1))
         = intrinsicGeodesic (I := I) g hEnorm y V :=
-      intrinsicGeodesic_continuation (I := I) g hEnorm _ ((-r) • U) 1
+      Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm _ ((-r) • U) 1
     have hfun : intrinsicGeodesic (I := I) g hEnorm y V
         = intrinsicGeodesic (I := I) g hEnorm p ((-r) • w) := by
       rw [← hcont2]
@@ -186,7 +184,7 @@ private theorem reversed_radial (g : SmoothRiemannianMetric I M)
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 private theorem supporting_segment
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) {p : M}
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) {p : M}
     (hp : p ∈ relBoundary I C) {w : TangentSpace I p} (hwu : g.inner p w w = 1)
     {l : ℝ} (hl : 0 < l)
     (hqN : intrinsicGeodesic (I := I) g hEnorm p w l ∈ maxSliceLocus I C)
@@ -337,7 +335,7 @@ private theorem exists_mem_of_acute_unit
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {p : M} (hp : p ∈ relBoundary I C) {w : TangentSpace I p}
     (hwu : g.inner p w w = 1) {l : ℝ} (hl : 0 < l)
     (hqN : intrinsicGeodesic (I := I) g hEnorm p w l ∈ maxSliceLocus I C)
@@ -351,16 +349,16 @@ private theorem exists_mem_of_acute_unit
   set γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p w with hγdef
   have hγcont : Continuous γ := intrinsicGeodesic_continuous (I := I) g hEnorm p w
   have hγ0 : γ 0 = p := intrinsicGeodesic_zero (I := I) g hEnorm p w
-  set B := standardDiagonalInverseBranch (I := I) g hEnorm p with hBdef
+  set B := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p with hBdef
   obtain ⟨A, hA, rt, hrt, htube⟩ := exists_branch_source_tube (I := I) B
   obtain ⟨A₀, hA₀A, hA₀open, hpA₀⟩ := mem_nhds_iff.1 hA
   have hgood : ∀ᶠ yz : M × M in 𝓝 (p, p),
       (yz.2 ∈ (B.fixed yz.1).hom.target ∧
         (B.fixed yz.1).hom.symm yz.2 =
-          (minimizingVec (I := I) g hEnorm yz.1 yz.2 : E)) ∧
+          (Comparison.Convexity.minimizingVec (I := I) g hEnorm yz.1 yz.2 : E)) ∧
       (yz.1 ∈ maxSliceLocus I C → yz.2 ∈ maxSliceLocus I C →
         ∀ t ∈ Icc (0 : ℝ) 1,
-          minJoin (I := I) g hEnorm yz.2 yz.1 t ∈ maxSliceLocus I C) := by
+          Comparison.Convexity.minJoin (I := I) g hEnorm yz.2 yz.1 t ∈ maxSliceLocus I C) := by
     filter_upwards [eventually_branch_symm_eq_minimizingVec (I := I) B,
       maxSliceLocus_minJoin (C := C) hEnorm hC B] with yz h1 h2
     exact ⟨⟨h1.1, h1.2.1⟩, h2⟩
@@ -393,7 +391,7 @@ private theorem exists_mem_of_acute_unit
   obtain ⟨hXrad, hXexp, hXvel⟩ :=
     reversed_radial (I := I) g hEnorm p w r (y := y) hydef.symm (X := X) rfl
   have hUsp : g.inner y (mfderiv 𝓘(ℝ, ℝ) I γ r 1) (mfderiv 𝓘(ℝ, ℝ) I γ r 1) = 1 := by
-    have h := intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p w r
+    have h := Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p w r
     rw [hwu] at h
     exact h
   have hXsq : g.inner y X X = r ^ 2 := by
@@ -414,7 +412,7 @@ private theorem exists_mem_of_acute_unit
           intrinsicGeodesic_neg (I := I) g hEnorm y (mfderiv 𝓘(ℝ, ℝ) I γ r 1) σ
         have h2 : intrinsicGeodesic (I := I) g hEnorm y (mfderiv 𝓘(ℝ, ℝ) I γ r 1) (-σ)
             = γ (-σ + r) :=
-          (congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm p w r) (-σ)).symm
+          (congrFun (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm p w r) (-σ)).symm
         rw [h1, h2]
         congr 1
         ring
@@ -447,7 +445,7 @@ private theorem exists_mem_of_acute_unit
     obtain ⟨⟨-, hchart⟩, -⟩ := hPQ (Set.mk_mem_prod hyP hy'Q)
     obtain ⟨-, hjoin⟩ := hPQ (Set.mk_mem_prod hy'P hyQ)
     have hinner : IsInnerDirection (I := I) g hEnorm C y
-        (minimizingVec (I := I) g hEnorm y y') := by
+        (Comparison.Convexity.minimizingVec (I := I) g hEnorm y y') := by
       rw [isInnerDirection_iff]
       filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0:ℝ) < 1)] with t ht
       exact hjoin hy'N hyN t ⟨ht.1.le, ht.2.le⟩
@@ -477,10 +475,10 @@ private theorem exists_mem_of_acute_unit
     rw [← hΦsymmp, hmf]
     exact mfderiv_apply_mfderiv_symm (c := Φ) hpT rfl z
   have hgauss : g.inner p ((-r) • w) z = g.inner y X W := by
-    have h := intrinsic_gauss (I := I) g hEnorm y (X : E) (W : E)
+    have h := Exponential.Intrinsic.intrinsic_gauss (I := I) g hEnorm y (X : E) (W : E)
     exact (gInner_congr_base g hXexp.symm hXvel.symm hWz.symm).trans h
   have hXW : g.inner y X W = -(r * g.inner p w z) := by
-    rw [← hgauss, gInner_smul_left, neg_mul]
+    rw [← hgauss, Nonnegative.gInner_smul_left, neg_mul]
   have hXWneg : g.inner y X W < 0 := by
     rw [hXW]
     exact neg_lt_zero.mpr (mul_pos hr0 hzw)
@@ -542,17 +540,17 @@ private theorem exists_mem_of_acute_unit
     have h := expMapIntrinsic_mem_maxSliceLocus hEnorm hC hCclosed hyN hmem hlen
     rwa [expMapIntrinsic_def] at h
   have hcursmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ cur := by
-    have h := intrinsicVar_smooth (I := I) g hEnorm y (X : E) (W : E)
+    have h := Exponential.Intrinsic.intrinsicVar_smooth (I := I) g hEnorm y (X : E) (W : E)
     exact h.comp (contMDiff_id.prodMk contMDiff_const)
   set Vel : ∀ s : ℝ, TangentSpace I (cur s) :=
     fun s => mfderiv 𝓘(ℝ, ℝ) I cur s 1 with hVeldef
   have hVelcont : Continuous (fun s : ℝ => (⟨cur s, Vel s⟩ : TangentBundle I M)) := by
-    have h := MFDerivAlongCurve.continuous_tangentMap_unitLift (I := I) (M := M) (γ := cur)
+    have h := Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift (I := I) (M := M) (γ := cur)
       (n := ∞) (by exact_mod_cast le_top) hcursmooth
     simp only [tangentMap] at h
     exact h
   have hVel0 : (Vel 0 : E) = (z : E) := by
-    have h := intrinsic_jacobi_one (I := I) g hEnorm y (X : E) (W : E)
+    have h := Exponential.Variation.intrinsic_jacobi_one (I := I) g hEnorm y (X : E) (W : E)
     rw [← hWz, ← h]
     rfl
   have hVelT : ∀ s ∈ Ioo (0 : ℝ) s₁, Vel s ∈ sliceTangent I (maxSliceLocus I C) (cur s) := by
@@ -577,7 +575,7 @@ private theorem exists_mem_of_acute_unit
     fun s => mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm y (XW s)) 1 1
     with hRvdef
   have hRvspeed : ∀ s : ℝ, g.inner (cur s) (Rv s) (Rv s) = Qs s := fun s =>
-    intrinsicGeodesic_speedSq_eq (I := I) g hEnorm y (XW s) 1
+    Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm y (XW s) 1
   have hRv0 : (Rv 0 : E) = (((-r) • w : TangentSpace I p) : E) := by
     rw [← hXvel, hRvdef]
     exact congrArg (fun V : TangentSpace I y =>
@@ -585,7 +583,7 @@ private theorem exists_mem_of_acute_unit
       (show XW 0 = X by simp only [hXWdef, zero_smul, add_zero])
   have hRvback : ∀ s σ : ℝ, intrinsicGeodesic (I := I) g hEnorm (cur s) (Rv s) σ
       = intrinsicGeodesic (I := I) g hEnorm y (XW s) (σ + 1) := fun s σ =>
-    (congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm y (XW s) 1) σ).symm
+    (congrFun (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm y (XW s) 1) σ).symm
   have hRvexp : ∀ s : ℝ, expMapIntrinsic (I := I) g hEnorm (cur s) (Rv s)
       = expMapIntrinsic (I := I) g hEnorm y ((2 : ℝ) • XW s) := by
     intro s
@@ -647,7 +645,7 @@ private theorem exists_mem_of_acute_unit
   have hθ0 : θ 0 = -(r * g.inner p w z) := by
     rw [hθdef]
     simp only
-    rw [gInner_congr_base g hcur0 hRv0 hVel0, gInner_smul_left, neg_mul]
+    rw [gInner_congr_base g hcur0 hRv0 hVel0, Nonnegative.gInner_smul_left, neg_mul]
   set c : ℝ := g.inner p w z with hcdef
   have hcpos : 0 < c := hzw
   set ε : ℝ := min (r * c / 4) (rt / 2) with hεdef
@@ -718,14 +716,14 @@ private theorem exists_mem_of_acute_unit
       have hXWexp : expMapIntrinsic (I := I) g hEnorm y (XW s) = cur s := by
         rw [expMapIntrinsic_def]
       have hinv := B.inv_eq_of_exp hXWsrc hXWexp
-      have hvec : (minimizingVec (I := I) g hEnorm y (cur s) : E) = (XW s : E) := by
+      have hvec : (Comparison.Convexity.minimizingVec (I := I) g hEnorm y (cur s) : E) = (XW s : E) := by
         rw [← hchart]
         exact congrArg (fun t : TangentBundle I M => (t.snd : E)) hinv
-      rw [← riemannian_toReal_eq_dist (I := I), ← minimizingVec_len (I := I) g hEnorm y (cur s),
-        show minimizingVec (I := I) g hEnorm y (cur s) = XW s from hvec]
+      rw [← riemannian_toReal_eq_dist (I := I), ← Comparison.Convexity.minimizingVec_len (I := I) g hEnorm y (cur s),
+        show Comparison.Convexity.minimizingVec (I := I) g hEnorm y (cur s) = XW s from hvec]
     have hangle : c / 4 ≤ g.inner (cur s) uy u := by
       have hval : g.inner (cur s) uy u = -ρ⁻¹ * ((sp s)⁻¹ * θ s) := by
-        rw [huydef, hudef, gInner_smul_left, gInner_smul_right, hθdef]
+        rw [huydef, hudef, Nonnegative.gInner_smul_left, gInner_smul_right, hθdef]
       rw [hval]
       exact angle_lower_bound hr0 hcpos hρpos hρltr hs3.1 hs3.2 hs4
     have hstay : ∀ t ∈ Icc (0 : ℝ) ε,
@@ -766,7 +764,7 @@ private theorem exists_mem_of_acute_unit
       exact congrArg (fun v : E => (ε : ℝ) • v) hVel0
     have hsrc : (⟨p, ε • z⟩ : TangentBundle I M) ∈ B.hom.source := by
       refine htube p (mem_of_mem_nhds hA) (ε • z) ?_
-      rw [sqrt_gInner_smul_self (I := I) g p hεpos.le z, hzu, Real.sqrt_one, mul_one]
+      rw [Exponential.sqrt_gInner_smul_self (I := I) g p hεpos.le z, hzu, Real.sqrt_one, mul_one]
       exact hεrt
     have hcontB : ContinuousAt (fun s : ℝ =>
         B.hom (⟨cur s, (ε * (sp s)⁻¹) • Vel s⟩ : TangentBundle I M)) 0 := by
@@ -781,13 +779,13 @@ private theorem exists_mem_of_acute_unit
           = expMapIntrinsic (I := I) g hEnorm (cur s) (ε • ((sp s)⁻¹ • Vel s)) := by
       filter_upwards [hsrcev] with s hs
       have hval : B.hom (⟨cur s, (ε * (sp s)⁻¹) • Vel s⟩ : TangentBundle I M)
-          = diagExp (I := I) g hEnorm ⟨cur s, (ε * (sp s)⁻¹) • Vel s⟩ := B.hom_eq hs
+          = Exponential.Variation.Smoothness.diagExp (I := I) g hEnorm ⟨cur s, (ε * (sp s)⁻¹) • Vel s⟩ := B.hom_eq hs
       rw [hval, smul_smul]
       rfl
     have hval2 : (B.hom (⟨cur 0, (ε * (sp 0)⁻¹) • Vel 0⟩ : TangentBundle I M)).2
         = expMapIntrinsic (I := I) g hEnorm p (ε • z) := by
       have hpval : B.hom (⟨p, ε • z⟩ : TangentBundle I M)
-          = diagExp (I := I) g hEnorm ⟨p, ε • z⟩ := B.hom_eq hsrc
+          = Exponential.Variation.Smoothness.diagExp (I := I) g hEnorm ⟨p, ε • z⟩ := B.hom_eq hsrc
       rw [hval, hpval]
       rfl
     have hsnd : ContinuousAt (fun s : ℝ =>
@@ -804,7 +802,7 @@ theorem hasAcuteTangentCone_of_totallyConvex
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C) :
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C) :
     HasAcuteTangentCone (I := I) g hEnorm C := by
   intro p hp w hw v z hv hspan hzw
   obtain ⟨a, b, hz⟩ := hspan
@@ -856,10 +854,10 @@ theorem hasSupportingHalfSpaces_relBoundary_of_totallyConvex
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hconn : IsPreconnected C) :
-    HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C) :=
+    Nonnegative.HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C) :=
   hasSupportingHalfSpaces_relBoundary_of_hasAcuteTangentCone g hEnorm hsec hC hCclosed hconn
     (hasAcuteTangentCone_of_totallyConvex g hEnorm hsec hC hCclosed)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison

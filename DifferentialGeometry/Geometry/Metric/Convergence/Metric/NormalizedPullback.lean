@@ -7,12 +7,12 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -22,7 +22,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X
   [IsManifold I 1 X] [IsManifold I 2 X]
   [VectorBundle ℝ E (TangentSpace I : X → Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : X → Type _) I]
-variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
 omit [I.Boundaryless] [VectorBundle ℝ E (TangentSpace I : X → Type _)]
@@ -38,9 +38,9 @@ theorem eventually_metricDerivNormSupOn_scale_pullback_lt
     (hTU : ∀ n, T ⊆ U n)
     (himage : ∀ᶠ n in atTop, ∀ x ∈ T, (Φ n x).1 ∈ interior K)
     (gSource gTerm : ℕ → SmoothRiemannianMetric I X)
-    (hgSource : ∀ n, gSource n = Diffeomorph.pullbackMetricCross
+    (hgSource : ∀ n, gSource n = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       ((gSeq n).restrictOpen (V n)) (Φ n))
-    (hgTerm : ∀ n, gTerm n = Diffeomorph.pullbackMetricCross
+    (hgTerm : ∀ n, gTerm n = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (gInf.restrictOpen (V n)) (Φ n))
     (gRef : SmoothRiemannianMetric I X)
     {Q Q' : ℕ → ℝ} (hQ : ∀ n, 0 < Q n) (hQ' : ∀ n, 0 < Q' n)
@@ -55,7 +55,7 @@ theorem eventually_metricDerivNormSupOn_scale_pullback_lt
         (scaleMetric (Q' n) (hQ' n) (gTerm n)) gRef < ε := by
   intro ε hε
   obtain ⟨C, B, hC, hB, hcontrol⟩ :=
-    exists_uniform_reference_bounds_of_scaled_metric_jets (I := I) (M := X) p hqmin
+    Convergence.CovariantDerivative.Norm.exists_uniform_reference_bounds_of_scaled_metric_jets (I := I) (M := X) p hqmin
   have hequiv : ∀ᶠ n in atTop, ∀ x ∈ U n, ∀ v : TangentSpace I x,
       C⁻¹ * (gSource n).inner x v v ≤ gRef.inner x v v ∧
         gRef.inner x v v ≤ C * (gSource n).inner x v v := by
@@ -63,10 +63,10 @@ theorem eventually_metricDerivNormSupOn_scale_pullback_lt
     exact (hcontrol (U n) (hU n) (gSource n) gRef (Q n) (hQ n) hn.1 hn.2 hc).1
   have hjets : ∀ᶠ n in atTop, ∀ x ∈ U n, ∀ j : ℕ, 1 ≤ j → j ≤ p →
       Real.sqrt (normSq0S gRef x (2 + j)
-        (iterCov (gSource n) 2 (metricTensorField gRef) j x)) ≤ B := by
+        (iterCov (gSource n) 2 (Connection.MetricCompatibility.Tensor.metricTensorField gRef) j x)) ≤ B := by
     filter_upwards [hrange, hsource] with n hn hc
     exact (hcontrol (U n) (hU n) (gSource n) gRef (Q n) (hQ n) hn.1 hn.2 hc).2
-  have hterminal := eventually_metricDerivNorm_pullbackCross_of_uniform_jets
+  have hterminal := Naturality.eventually_metricDerivNorm_pullbackCross_of_uniform_jets
     (I := I) p gSeq gInf hconv V Φ T _hT U hU hTU himage
     gSource hgSource gRef hC hB hQ (hrange.mono fun _ hn => hn.2) hequiv hjets
   let Z := (2 + Real.sqrt (Module.finrank ℝ E : ℝ)) / qmin
@@ -77,14 +77,14 @@ theorem eventually_metricDerivNormSupOn_scale_pullback_lt
     hweight.eventually_lt_const (by positivity)
   filter_upwards [hterminal (ε / 4) (by positivity), hterminal 1 (by norm_num),
     hsource, hrange, hsmall] with n ht htone hc hr hs
-  have hcov : ∀ j ≤ p, ∀ x ∈ T, metricCovDerivNorm j (gTerm n) gRef x ≤ Z := by
+  have hcov : ∀ j ≤ p, ∀ x ∈ T, Bounds.metricCovDerivNorm j (gTerm n) gRef x ≤ Z := by
     intro j hj x hx
     have hb := covNorm_le_add j (scaleMetric (Q n) (hQ n) (gSource n)) gRef gRef x
-    have hself : metricCovDerivNorm j gRef gRef x ≤ Real.sqrt (Module.finrank ℝ E : ℝ) := by
+    have hself : Bounds.metricCovDerivNorm j gRef gRef x ≤ Real.sqrt (Module.finrank ℝ E : ℝ) := by
       cases j with
       | zero => rw [metricCovDerivNorm_self_zero]
       | succ j => rw [covNorm_self_succ]; positivity
-    have hscaled : metricCovDerivNorm j (scaleMetric (Q n) (hQ n) (gSource n)) gRef x ≤
+    have hscaled : Bounds.metricCovDerivNorm j (scaleMetric (Q n) (hQ n) (gSource n)) gRef x ≤
         1 + Real.sqrt (Module.finrank ℝ E : ℝ) := by
       have hpoint := hc x (hTU n hx) j hj
       linarith
@@ -95,18 +95,18 @@ theorem eventually_metricDerivNormSupOn_scale_pullback_lt
       rw [metricDerivNorm_symm j
         (scaleMetric (Q n) (hQ n) (gSource n))
         (scaleMetric (Q n) (hQ n)
-          (Diffeomorph.pullbackMetricCross (gInf.restrictOpen (V n)) (Φ n))) gRef x] at h
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gInf.restrictOpen (V n)) (Φ n))) gRef x] at h
       exact h
     have hbound := covNorm_le_add j (scaleMetric (Q n) (hQ n) (gTerm n))
       (scaleMetric (Q n) (hQ n) (gSource n)) gRef x
     rw [metricCovDerivNorm_scaleMetric_left] at hbound
-    have hterm : Q n * metricCovDerivNorm j (gTerm n) gRef x ≤
+    have hterm : Q n * Bounds.metricCovDerivNorm j (gTerm n) gRef x ≤
         2 + Real.sqrt (Module.finrank ℝ E : ℝ) := by linarith
-    have hn : 0 ≤ metricCovDerivNorm j (gTerm n) gRef x := Real.sqrt_nonneg _
+    have hn : 0 ≤ Bounds.metricCovDerivNorm j (gTerm n) gRef x := Real.sqrt_nonneg _
     apply (le_div_iff₀ hqmin).mpr
     have hlow := mul_le_mul_of_nonneg_right hr.1 hn
     nlinarith
-  apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall T p _ _ gRef (ε / 2)
+  apply lt_of_le_of_lt (Convergence.Time.metricDerivNormSupOn_le_of_forall T p _ _ gRef (ε / 2)
     (half_pos hε).le ?_) (by linarith)
   intro j hj x hx
   have hchange : metricDerivNorm j (scaleMetric (Q n) (hQ n) (gTerm n))
@@ -122,4 +122,4 @@ theorem eventually_metricDerivNormSupOn_scale_pullback_lt
     (scaleMetric (Q' n) (hQ' n) (gTerm n)) gRef x
   linarith
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

@@ -17,6 +17,8 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction
 
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+
 public section
 
 set_option autoImplicit false
@@ -33,13 +35,13 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Convergence
 open DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -80,7 +82,7 @@ theorem eventually_core_isotopy_of_collar_margin
         0 < mvfderiv (I := I) f q (V q))
     {α B : ℝ} (hα : 0 < α) (hB : 0 ≤ B)
     (hVB : ∀ q ∈ closure W, g.inner q (V q) (V q) ≤ B ^ 2)
-    (hdir : ∀ q ∈ closure W, ∀ v ∈ inwardMinimizingDirections g hNorm (n : N) q,
+    (hdir : ∀ q ∈ closure W, ∀ v ∈ Comparison.Soul.inwardMinimizingDirections g hNorm (n : N) q,
       g.inner q (V q) v ≤ -(2 * α))
     {ε : ℝ≥0} (hε1 : (ε : ℝ) < 1) (hεB : (ε : ℝ) * (2 * B) < α)
     (η : ∀ i, M i → ℝ) (e : ℕ → ℝ)
@@ -115,7 +117,7 @@ theorem eventually_core_isotopy_of_collar_margin
   have hCaway : ∀ q ∈ C, (q : N) ≠ (n : N) := fun q hq => (hWnear hq).1.2
   let V' : (x : U) → TangentSpace I x := fun x => V x
   have hV' : ContMDiffOn I I.tangent ∞ (fun x : U => (⟨x, V' x⟩ : TangentBundle I U))
-      (Subtype.val ⁻¹' O) := DifferentialGeometry.Manifold.contMDiffOn_restrict_tangentSection I U hO hV
+      (Subtype.val ⁻¹' O) := DifferentialGeometry.Topology.VectorField.contMDiffOn_restrict_tangentSection I U hO hV
   have hV'C : ContinuousOn (fun x : U => (⟨x, V' x⟩ : TangentBundle I U)) C :=
     hV'.continuousOn.mono (fun x hx => (hWnear hx).2)
   have hmargin := eventually_pushed_field_collar_margin g hNorm U n hbuffer hSeq gSeq hSeqNorm
@@ -204,13 +206,13 @@ theorem exists_collar_constants_core_isotopy
     (hdef : ∀ q ∈ frontier D, ∃ L : Set N, IsOpen L ∧ q ∈ L ∧ ∃ f : N → ℝ,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ D ∩ L = {x | f x ≤ 0} ∩ L ∧
         0 < mvfderiv (I := I) f q (V q))
-    (hneg : ∀ q ∈ frontier D, ∀ v ∈ inwardMinimizingDirections g hNorm (n : N) q,
+    (hneg : ∀ q ∈ frontier D, ∀ v ∈ Comparison.Soul.inwardMinimizingDirections g hNorm (n : N) q,
       g.inner q (V q) v < 0) :
     ∃ α B : ℝ, 0 < α ∧ 0 < B ∧ ∃ W : Set N, IsOpen W ∧ frontier D ⊆ W ∧
       (∀ᶠ i in atTop, ∀ q ∈ (Subtype.val ⁻¹' W : Set U),
         √((gSeq i).inner (j i q) (mfderiv I I (j i : U → M i) q (V q))
             (mfderiv I I (j i : U → M i) q (V q))) ≤ 2 * B ∧
-        ∀ w ∈ inwardMinimizingDirections (gSeq i) (hSeqNorm i) (j i n) (j i q),
+        ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (gSeq i) (hSeqNorm i) (j i n) (j i q),
           (gSeq i).inner (j i q) (mfderiv I I (j i : U → M i) q (V q)) w ≤ -α) ∧
       ∀ ε : ℝ≥0, (ε : ℝ) < 1 → (ε : ℝ) * (2 * B) < α →
       ∀ (η : ∀ i, M i → ℝ) (e : ℕ → ℝ),
@@ -236,7 +238,7 @@ theorem exists_collar_constants_core_isotopy
     ⟨_root_.Metric.ball_subset_ball (by norm_num) (hout (hfrD hx)),
       fun h => hnD (by rw [mem_singleton_iff] at h; rwa [← h])⟩
   obtain ⟨α, B, hα, hB, W, hW, hfrW, hWcpt, hWsub, hbounds⟩ :=
-    exists_uniform_collar_of_strict_point_directions g hNorm (n : N)
+    Comparison.Soul.exists_uniform_collar_of_strict_point_directions g hNorm (n : N)
       (hDc.of_isClosed_subset isClosed_frontier hfrD) hC₀n hO hDO V hV.continuousOn hneg
   refine ⟨α, B, hα, hB, W, hW, hfrW, ?_, ?_⟩
   · have hWU : closure W ⊆ (U : Set N) := fun x hx =>
@@ -246,7 +248,7 @@ theorem exists_collar_constants_core_isotopy
       rw [Subtype.isCompact_iff,
         image_preimage_eq_of_subset (fun x hx => ⟨⟨x, hWU hx⟩, rfl⟩)]
       exact hWcpt
-    have hV' := DifferentialGeometry.Manifold.contMDiffOn_restrict_tangentSection I U hO hV
+    have hV' := DifferentialGeometry.Topology.VectorField.contMDiffOn_restrict_tangentSection I U hO hV
     have hm := eventually_pushed_field_collar_margin g hNorm U n hbuffer hSeq gSeq hSeqNorm
       j hj hmetric hconv hC (fun q hq => (hWsub hq).1.1) (fun q hq => (hWsub hq).1.2)
       (fun x : U => V x) (hV'.continuousOn.mono (fun x hx => (hWsub hx).2)) hα hB.le
@@ -269,12 +271,12 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 open DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -295,10 +297,10 @@ theorem exists_smooth_core_isotopy_of_finite_limit {K : ℕ} (hK : 4 ≤ K)
     (hpt : ∀ i, q ∈ (j i).source ∧ j i q = p i)
     (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
     (hcoef : ∀ (x : N) (L : Set E), IsCompact L → L ⊆ (extChartAt 𝓘(ℝ, E) x).target →
-      MapCPConvergenceOn L (K - 1)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → X i) ∘ (extChartAt 𝓘(ℝ, E) x).symm))
-        (chartCoeff G x))
+        (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff G x))
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (j i x) (j i y) - dist x y| < ε)
     (n : N) {D : Set N} (hDc : IsCompact D) (hin : closedBall n (1 / 2) ⊆ interior D)
@@ -360,12 +362,12 @@ end FiniteCoreIsotopyApplicationsFolded
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -402,7 +404,7 @@ theorem eventually_core_isotopies_of_point_distance_core
     (V : (x : N) → TangentSpace I x)
     (hVB : ∀ x, 3 / 4 < dist (n : N) x → dist (n : N) x < 5 / 4 → g.inner x (V x) (V x) ≤ 4)
     (hVdir : ∀ x, 3 / 4 < dist (n : N) x → dist (n : N) x < 5 / 4 →
-      ∀ w ∈ inwardMinimizingDirections (I := I) g hNorm (n : N) x, g.inner x (V x) w ≤ -(1 / 4))
+      ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hNorm (n : N) x, g.inner x (V x) w ≤ -(1 / 4))
     {u : N → ℝ} (hu : Continuous u) (hucpt : ∀ T, IsCompact {x | u x ≤ T})
     {T₀ : ℝ} (hT₀ : {x | u x ≤ T₀} ⊆ Metric.ball (n : N) (1 / 2))
     {Wu : Set N} (hWu : IsOpen Wu) (hWuT : {x | T₀ ≤ u x} ⊆ Wu)

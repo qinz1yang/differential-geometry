@@ -8,9 +8,9 @@ noncomputable section
 
 open Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -46,7 +46,7 @@ theorem hasDerivWithinAt_parametric_chart_of_velocity_eq
   rw [← hvel]
   exact hcoord.hasDerivWithinAt
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -56,7 +56,7 @@ open Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E F H K M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -87,7 +87,7 @@ theorem velocity_comp_eq_parametric_acceleration
     Dx_X_comp_of_vanishingSecondFundamentalForm hII hs x]
   rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end
 
@@ -95,9 +95,9 @@ noncomputable section
 
 open Manifold Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -133,12 +133,12 @@ theorem hasDerivWithinAt_retraction_chart_of_parametric_equation
   have hdslice : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, F) 2 (fun y => d.lift y t) x :=
     (d.smooth_slice hd ht).contMDiffAt.of_le (by decide)
   have hdeq := velocity_comp_eq_parametric_acceleration hj hmetric
-    (fun s => hasVanishingSecondFundamentalFormAlongCurves_retractionMetric
+    (fun s => Submanifold.SecondFundamentalForm.hasVanishingSecondFundamentalFormAlongCurves_retractionMetric
       (g s) he hr hEU hleft) hc ht hJ heq
   have hpde := hasDerivWithinAt_parametric_chart_of_velocity_eq β x t hdtime hdslice hJ
     (by rw [DifferentialGeometry.extChartAt_opens_source]; trivial) hdeq
   simpa only [DifferentialGeometry.extChartAt_opens_apply, CurveMap.lift, d, j] using hpde
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 end

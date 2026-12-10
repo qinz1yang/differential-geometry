@@ -17,11 +17,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 def loopVertexIndex : Fin standardLoopBallHandleCycle.len :=
   ⟨0,standardLoopBallHandleCycle.len_pos⟩
 
-def loopBallVertexModel : Vertex (NoCuts.carrier standardThreeSphereLift.{0}) :=
+def loopBallVertexModel : Vertex (Geometrization.carrier standardThreeSphereLift.{0}) :=
   .zero (standardLoopBallHandleCycle.ball loopVertexIndex)
     (.ball (standardLoopBallHandleCycle.ballModel loopVertexIndex))
 
-def loopCertificateVertex (k : Fin 2) : Vertex (NoCuts.carrier standardThreeSphereLift.{0}) :=
+def loopCertificateVertex (k : Fin 2) : Vertex (Geometrization.carrier standardThreeSphereLift.{0}) :=
   if k = 0 then loopBallVertexModel else loopComplementModel
 
 def loopCertificateFace (f : Fin 2) : Set SphereCarrier.{0} :=

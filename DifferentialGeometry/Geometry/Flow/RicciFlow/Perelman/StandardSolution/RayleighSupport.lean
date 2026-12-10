@@ -17,13 +17,13 @@ public section
 set_option autoImplicit false
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
@@ -37,35 +37,35 @@ variable {E H M : Type*}
   [T2Space M]
 
 private theorem upper_second_eq_iterCov
-    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) :
     ricciUpperBoundNab2ModelSec S t =
       iterCov (S.metric t) 2 (ricciUpperBoundSec S t) 2 := by
   have hfirst :
-      TotalNabla0SRealizes (I := I) 2
+      TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 2
         (leviCivitaConnection (S.metric t))
         (ricciUpperBoundSec S t)
         (ricciUpperBoundNablaModel S t) := by
-    have hh := TotalNabla0SRealizes.smul (I := I) (M := M)
+    have hh := TensorNabla.Iterated.TotalNabla0SRealizes.smul (I := I) (M := M)
       (-1 : ℝ) ((pinchSpatialModel (I := I) S (1 / 2)).first t)
     simpa [ricciUpperBoundSec, ricciUpperBoundNablaModel,
-      pinchNablaModel, SolutionFamily.connection] using hh
+      pinchNablaModel, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using hh
   have hsecond :
-      TotalNabla0SRealizes (I := I) 3
+      TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 3
         (leviCivitaConnection (S.metric t))
         (ricciUpperBoundNablaModel S t)
         (ricciUpperBoundNab2ModelSec S t) := by
-    have hh := TotalNabla0SRealizes.smul (I := I) (M := M)
+    have hh := TensorNabla.Iterated.TotalNabla0SRealizes.smul (I := I) (M := M)
       (-1 : ℝ) ((pinchSpatialModel (I := I) S (1 / 2)).second t)
     simpa [ricciUpperBoundNablaModel, ricciUpperBoundNab2ModelSec,
       pinchNab2ModelSec, pinchNab2Model, pinchNablaModel,
-      SolutionFamily.connection] using hh
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection] using hh
   have hfirstEq :
       ricciUpperBoundNablaModel S t =
         iterCov (S.metric t) 2 (ricciUpperBoundSec S t) 1 :=
-    Tensor0SBundle.totalNabla0SRealizes_unique hfirst
+    TensorNabla.Naturality.totalNabla0SRealizes_unique hfirst
       (Geometry.Metric.Convergence.iterCov_realizes (S.metric t) (ricciUpperBoundSec S t) 0)
   rw [hfirstEq] at hsecond
-  exact Tensor0SBundle.totalNabla0SRealizes_unique hsecond
+  exact TensorNabla.Naturality.totalNabla0SRealizes_unique hsecond
     (Geometry.Metric.Convergence.iterCov_realizes (S.metric t) (ricciUpperBoundSec S t) 1)
 
 omit [CompleteSpace E] in
@@ -82,7 +82,7 @@ private theorem metric_section_square_gradient_zero
 
 omit [CompleteSpace E] [T2Space M] in
 private theorem normalized_local_operator
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T t : ℝ) (hT : 0 < T) (ht : t ∈ Icc 0 T)
     (b d : ℝ → M → ℝ) (x : M) (ell : ℝ)
     (hbtime : DifferentiableWithinAt ℝ
@@ -155,8 +155,8 @@ private theorem normalized_local_operator
   · rw [hneg, hPψ]
 
 theorem exists_rayleigh_support_operator_in_ordered_frame
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (T : ℝ) (hT : 0 < T)
     (hdim : ∀ y : M, Module.finrank ℝ (TangentSpace I y) = 3)
@@ -194,15 +194,15 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
         MDifferentiableAt I (I.prod 𝓘(ℝ, E))
           (T% (gradientFun (I := I) (S.metric t) (ψ t))) x ∧
         2 * r1 * ell ≤
-          parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0) ψ t x ∧
+          parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0) ψ t x ∧
         ∀ K : ℝ, ell < 0 → r1 ≤ 3 * K →
-          parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0)
+          parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0)
               (fun s y => -ψ s y) t x ≤
             6 * K * (-ell) := by
   let ell := (1 / 2 : ℝ) * S.scalar t x - r1
   let g := S.metric t
   obtain ⟨V, hV, hcovV⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply
+    TensorNabla.exists_cov_zero_at_apply
       (I := I) (leviCivitaConnection g) x (basis 0)
   let a := fun s y =>
     ricciUpperBoundSec S s y (vec2 (I := I) (V y) (V y))
@@ -217,11 +217,11 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
       S.ricciAt t x (vec2 (I := I) (basis 0) (basis 0)) = r1 := by
     simpa only [ricciDiag3, ite_true] using hdiag 0 0
   have hquad
-      (B : Tensor0SField (I := I) (M := M) ∞ 2) :
+      (B : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ 2) :
       ContMDiff I 𝓘(ℝ, ℝ) ∞
         (fun y => B y (vec2 (I := I) (V y) (V y))) := by
     simpa only [vec2_self_eq_const] using
-      TensorMultilinear.contMDiff_tensor0SField_apply B (fun _ => V)
+      DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply B (fun _ => V)
   have haspace : ContMDiff I 𝓘(ℝ, ℝ) ∞ (a t) :=
     hquad (ricciUpperBoundSec S t)
   have hdspace : ContMDiff I 𝓘(ℝ, ℝ) ∞ (d t) := by
@@ -257,7 +257,7 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
     have hh := (metric_derivWithin_eq_neg_two_ricci
       S hS.isSolution ⟨t, hTreg ht⟩
       x (basis 0) (basis 0)).mono hTsub
-    simpa only [d, hV, SolutionFamily.family_metric, hr1] using hh
+    simpa only [d, hV, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, hr1] using hh
   have hbtime :
       HasDerivWithinAt (fun s => b s x)
         (μ t x (basis 0) - ell * (-2 * r1)) (Icc 0 T) t :=
@@ -283,7 +283,7 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
     simp only [metricTensorField_apply, vec2_self_eq_const]
     ring
   have hlap :
-      laplacianAt (flowG S) t (b t) x = heat := by
+      Family.laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG S) t (b t) x = heat := by
     have hh := laplacian_shifted_tensor_at_eigenvector
       g (ricciUpperBoundSec S t) x (basis 0) ell V
       hV hcovV hleft hright
@@ -309,25 +309,25 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
       (sub_nonneg.mpr (h32.trans h21))
   have hPb :
       reaction + 2 * r1 * ell ≤
-        parabolicOperatorWithDrift (flowG S) T
+        parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) T
           (fun _ _ => 0) b t x := by
     have hh := hμineq t ht x (basis 0)
     change heat + reaction ≤ μ t x (basis 0) at hh
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift
+    unfold parabolicOperatorWithDrift Family.heatOperatorWithDrift
     rw [hbtime.derivWithin huniq, hlap]
-    simp only [driftTerm, map_zero, zero_apply, add_zero]
+    simp only [Family.driftTerm, map_zero, zero_apply, add_zero]
     nlinarith only [hh]
   obtain ⟨hψvalue, hψtime, hψspace, hψgrad, hPψ, hPneg⟩ :=
-    normalized_local_operator (flowG S) T t hT htcc
+    normalized_local_operator (DifferentialGeometry.Geometry.Metric.Family.flowG S) T t hT htcc
       b d x ell hbtime.differentiableWithinAt hdtime.differentiableWithinAt
       hbspace hdspace hbzero hdone hdgrad
   refine ⟨V, hV, hcovV, hψvalue, hψtime, hψspace, hψgrad, ?_, ?_⟩
-  · change 2 * r1 * ell ≤ parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0) ψ t x
+  · change 2 * r1 * ell ≤ parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0) ψ t x
     rw [hPψ]
     exact (le_add_of_nonneg_left hreaction).trans hPb
   · intro K hell hK
     change ell < 0 at hell
-    change parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0)
+    change parabolicOperatorWithDrift (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0)
       (fun s y => -ψ s y) t x ≤ 6 * K * (-ell)
     rw [hPneg]
     have hm := mul_le_mul_of_nonneg_right hK

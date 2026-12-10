@@ -16,7 +16,7 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
-open DifferentialGeometry.Circle (circleRootOf)
+open DifferentialGeometry.Analysis.SpecialFunctions.Circle (circleRootOf)
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
@@ -37,14 +37,14 @@ theorem unitOf_circle_mul (u : Circle) {z : ℂ} (hz : z ≠ 0) :
 def localRoot (p : ℕ) (t₀ t : Circle) : Circle := circleRootOf p t₀ * circleRootOf p (t * t₀⁻¹)
 
 private theorem localRoot_eq_general (p : ℕ) (t₀ t : Circle) :
-    localRoot p t₀ t = DifferentialGeometry.Circle.localRoot p t₀ t := rfl
+    localRoot p t₀ t = DifferentialGeometry.Analysis.SpecialFunctions.Circle.localRoot p t₀ t := rfl
 
 theorem localRoot_pow (p : ℕ) [NeZero p] (t₀ t : Circle) : localRoot p t₀ t ^ p = t :=
-  DifferentialGeometry.Circle.localRoot_pow p t₀ t
+  DifferentialGeometry.Analysis.SpecialFunctions.Circle.localRoot_pow p t₀ t
 
 theorem contMDiffAt_localRoot (p : ℕ) (t₀ : Circle) :
     ContMDiffAt (𝓡 1) (𝓡 1) ∞ (localRoot p t₀) t₀ :=
-  DifferentialGeometry.Circle.contMDiffAt_localRoot p t₀
+  DifferentialGeometry.Analysis.SpecialFunctions.Circle.contMDiffAt_localRoot p t₀
 
 theorem norm_circlePair_sq (u v : Circle) (x : LensSphere) :
     ‖(u : ℂ) * sphereFirst x‖ ^ 2 + ‖(v : ℂ) * sphereSecond x‖ ^ 2 = 1 := by
@@ -138,13 +138,13 @@ theorem contMDiffAt_descend {F G X : Type*} [NormedAddCommGroup F] [NormedSpace 
 theorem cover_root_eq {Ψ : Circle → LensSphere}
     (hΨ : ∀ v j, Ψ (ZMod.toCircle j * v) = lensTwist p e j (Ψ v)) {v w : Circle}
     (h : v ^ p = w ^ p) : T.cover (Ψ w) = T.cover (Ψ v) := by
-  obtain ⟨j, rfl⟩ := Circle.exists_toCircle_mul_of_pow_eq h
+  obtain ⟨j, rfl⟩ := Analysis.SpecialFunctions.Circle.exists_toCircle_mul_of_pow_eq h
   rw [hΨ, T.cover_lensTwist]
 
 theorem cover_root_eq_of_pow {Ψ : Circle → LensSphere}
     (hΨ : ∀ v j, Ψ (ZMod.toCircle j * v) = lensTwist p e j (Ψ v)) {v : Circle} {t : Circle}
     (h : v ^ p = t) : T.cover (Ψ (circleRootOf p t)) = T.cover (Ψ v) :=
-  T.cover_root_eq hΨ (h.trans (DifferentialGeometry.Circle.circleRootOf_pow p t).symm)
+  T.cover_root_eq hΨ (h.trans (DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow p t).symm)
 
 theorem contMDiffAt_cover_root {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [TopologicalSpace X] [ChartedSpace G X]
@@ -158,7 +158,7 @@ theorem contMDiffAt_cover_root {F G X : Type*} [NormedAddCommGroup F] [NormedSpa
     exact T.cover_root_eq_of_pow (hinv y) (localRoot_pow p _ _)
   rw [heq]
   have hR : ContMDiffAt J (𝓡 1) ∞ (fun y => localRoot p (f x) (f y)) x :=
-    (DifferentialGeometry.Circle.contMDiffAt_localRoot p (f x)).comp x hf
+    (DifferentialGeometry.Analysis.SpecialFunctions.Circle.contMDiffAt_localRoot p (f x)).comp x hf
   exact T.contMDiff_cover.contMDiffAt.comp x
     ((hΨ (localRoot p (f x) (f x))).comp x (contMDiffAt_id.prodMk hR))
 
@@ -218,10 +218,10 @@ theorem lensAct_mem_complement_iff (k : ZMod p) (x : LensSphere) :
   rw [cliffordHeight_lensAct]
 
 theorem sphereDiffeo_sphereDownPoint (k : ZMod p) (x : LensSphere) :
-    Geometry.sphereDiffeo (n := 3) (ThreeManifold.lensSpaceFormAction p q (Multiplicative.ofAdd k))
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) (ThreeManifold.lensSpaceFormAction p q (Multiplicative.ofAdd k))
       (sphereDownPoint x) = sphereDownPoint (lensAct p q k x) := by
   apply Subtype.ext
-  rw [Geometry.sphereDiffeo_coe]
+  rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
   change ThreeManifold.lensSpaceFormAction p q (Multiplicative.ofAdd k) (sphereDown x) =
     sphereDown (lensAct p q k x)
   rw [lensAct, circlePairAct, sphereDown_sphereOfPair, ThreeManifold.lensSpaceFormAction_apply,

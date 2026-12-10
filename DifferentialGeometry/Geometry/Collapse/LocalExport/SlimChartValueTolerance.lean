@@ -9,7 +9,6 @@ public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
@@ -17,25 +16,16 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH u v
 
@@ -54,7 +44,7 @@ theorem exists_slimChart_vs {Δ σ vs : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ) (h�
         (Y : Type v) [MetricSpace Y] (p : M) (y₀ : Y)
         (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
-        (∀ y ∈ Metric.ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+        (∀ y ∈ Metric.ball p β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
         ∃ c : SlimChart g hEnorm Δ σ α,
           ∀ x ∈ Metric.ball p (10 ^ 6 * Δ), |c.coord x - (α.toFun x).fst| < vs := by
   have hΔ0 : 0 < Δ := by linarith
@@ -87,7 +77,7 @@ theorem exists_slimChart_at_centre_vs {Δ σs vs : ℝ} (hΔ : 1 ≤ Δ) (hσs :
       (∀ y z : A, dist y z ≤ 10 ^ 3 * Δ) →
       ∀ α : @KleinerLottApprox M (WithLp 2 (ℝ × A)) (m.rescale R⁻¹ (inv_pos.mpr hR)) _ p
         (WithLp.toLp 2 ((0 : ℝ), a)) β,
-      (∀ z ∈ ball p (β⁻¹ * R), SectionalBoundedBelowAt g z (-(β / R) ^ 2)) →
+      (∀ z ∈ ball p (β⁻¹ * R), Comparison.SectionalBoundedBelowAt g z (-(β / R) ^ 2)) →
       let hMc : CompleteSpace M := complete_of_compact
       letI := m.rescale R⁻¹ (inv_pos.mpr hR)
       letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
@@ -102,7 +92,7 @@ theorem exists_slimChart_at_centre_vs {Δ σs vs : ℝ} (hΔ : 1 ≤ Δ) (hσs :
         ∀ x ∈ ball p (10 ^ 6 * Δ), |c.coord x - (α.toFun x).fst| < vs := by
   obtain ⟨β₀, hβ₀, h⟩ := exists_slimChart_vs.{uE, uH, u, v} hΔ hσs hσs1 hvs
   refine ⟨β₀, hβ₀, fun β hβ hββ₀ M m _ _ _ g hmetric R hR p A _ a hD α hsec => ?_⟩
-  have hsecR := radialScaled_sectional_bound g (r := β⁻¹) hR hsec
+  have hsecR := CurvatureRadius.radialScaled_sectional_bound g (r := β⁻¹) hR hsec
   intro hMc
   let mR : MetricSpace M := m.rescale R⁻¹ (inv_pos.mpr hR)
   let bR := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)

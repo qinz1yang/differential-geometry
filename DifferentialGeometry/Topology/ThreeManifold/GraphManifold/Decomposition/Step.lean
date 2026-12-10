@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
 
 theorem card_filter_badVertexSet_le (p : Fin D.vertexCount → Prop) [DecidablePred p] :
     (D.badVertexSet.filter p).card ≤ D.badVertexCount := by
@@ -30,7 +30,7 @@ theorem card_filter_badVertexSet_le (p : Fin D.vertexCount → Prop) [DecidableP
   exact Finset.card_filter_le _ _
 
 theorem sphereMeasure_lt_of_sphereSeamCount_lt {W' : CompactCarrier.{u}} {n' : ℕ}
-    {E' : BoundaryTori W' n'} (D' : DecompositionCertificate W' E')
+    {E' : Geometrization.GraphPresentation.BoundaryTori W' n'} (D' : DecompositionCertificate W' E')
     (p : Fin D.vertexCount → Prop) [DecidablePred p]
     (hσ : D'.sphereSeamCount < D.sphereSeamCount)
     (hb : D'.badVertexCount ≤ (D.badVertexSet.filter p).card) :
@@ -40,7 +40,7 @@ theorem sphereMeasure_lt_of_sphereSeamCount_lt {W' : CompactCarrier.{u}} {n' : �
   omega
 
 theorem sphereMeasure_lt_of_badVertexCount_lt {W' : CompactCarrier.{u}} {n' : ℕ}
-    {E' : BoundaryTori W' n'} (D' : DecompositionCertificate W' E') (hσ : D.sphereSeamCount = 0)
+    {E' : Geometrization.GraphPresentation.BoundaryTori W' n'} (D' : DecompositionCertificate W' E') (hσ : D.sphereSeamCount = 0)
     (hσ' : D'.sphereSeamCount = 0) (hb : D'.badVertexCount < D.badVertexCount) :
     D'.sphereMeasure < D.sphereMeasure := by
   unfold sphereMeasure
@@ -49,7 +49,7 @@ theorem sphereMeasure_lt_of_badVertexCount_lt {W' : CompactCarrier.{u}} {n' : �
 theorem exists_sphereStep_of_steps (hμ : 0 < D.sphereMeasure)
     (hS5 : ∀ c : Fin D.sphereSeamCount,
       ∃ (X : SphereCutCapped W (D.sphereSeam c) E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-        Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
         Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
           (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
         ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)
@@ -66,7 +66,7 @@ theorem exists_sphereStep_of_steps (hμ : 0 < D.sphereMeasure)
         {hr : range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}},
       D.vertex k = .zero P (.puncturedRP3 c f hf hr) →
       ∃ (S : SphereSeam W) (X : SphereCutCapped W S E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-        Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
         Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
           (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
         ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)
@@ -78,7 +78,7 @@ theorem exists_sphereStep_of_steps (hμ : 0 < D.sphereMeasure)
         {e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece},
       D.vertex k = .slim P (.sphereInterval e) →
       ∃ (S : SphereSeam W) (X : SphereCutCapped W S E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-        Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+        Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
         Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
           (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
         ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)
@@ -86,7 +86,7 @@ theorem exists_sphereStep_of_steps (hμ : 0 < D.sphereMeasure)
           D'.sphereSeamCount = 0 ∧ D'.badVertexCount < D.badVertexCount ∧
           (∀ k C, D'.vertex k ≠ .closedZero C) ∧ (D.RimProduct → D'.RimProduct)) :
     ∃ (S : SphereSeam W) (X : SphereCutCapped W S E) (DQ : X.Q.Components), ∀ i : Fin DQ.count,
-      Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) ∨
       Nonempty ((DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier ≃ₘ⟮
         (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) ∨
       ∃ D' : DecompositionCertificate (DifferentialGeometry.Topology.componentCarrier X.Q DQ i) (X.componentTori DQ i),
@@ -119,19 +119,19 @@ end DecompositionCertificate
 
 theorem nonempty_rawGraphPresentation_of_projectiveDiffeomorph (X : CompactCarrier.{u})
     (e : X.Carrier ≃ₘ⟮X.model, 𝓡 3⟯ projectiveThreeSpaceLift.{u}.Carrier) :
-    Nonempty (RawGraphPresentation X) := by
-  obtain ⟨G⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.nonempty_rawGraphPresentation_projectiveThreeSpaceLift.{u}
-  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph G e.symm
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation X) := by
+  obtain ⟨G⟩ := DifferentialGeometry.Topology.ThreeManifold.Geometrization.nonempty_rawGraphPresentation_projectiveThreeSpaceLift.{u}
+  exact Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph G e.symm
 
 theorem SphereCutCapped.nonempty_rawGraphPresentation_of_components {W : CompactCarrier.{u}}
-    [ConnectedSpace W.Carrier] {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+    [ConnectedSpace W.Carrier] {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (X : SphereCutCapped W S E) (DQ : X.Q.Components)
-    (hA3 : DQ.count = 1 → (∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
-      Nonempty (RawGraphPresentation W))
-    (hA4 : DQ.count = 2 → (∀ i, RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
-      Nonempty (RawGraphPresentation W))
-    (h : ∀ i, Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))) :
-    Nonempty (RawGraphPresentation W) := by
+    (hA3 : DQ.count = 1 → (∀ i, Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W))
+    (hA4 : DQ.count = 2 → (∀ i, Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i)) →
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W))
+    (h : ∀ i, Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ i))) :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation W) := by
   rcases X.components_count DQ with h1 | h2
   · exact hA3 h1 fun i => (h i).some
   · exact hA4 h2 fun i => (h i).some

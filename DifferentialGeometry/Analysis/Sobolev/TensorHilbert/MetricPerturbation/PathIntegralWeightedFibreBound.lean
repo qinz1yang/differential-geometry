@@ -4,23 +4,20 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.P
 
 public section
 
-open DifferentialGeometry.TensorMetric
-  (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise tensorInnerPointwise_nonneg
-    tensorPointwiseNorm)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise_nonneg tensorPointwiseNorm)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (pathIntegralCoeffField
+
+
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric (pathIntegralCoeffField
   pathIntegralCoeffField_toSection pathIntegralFib pathIntegralFib_toModel)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -32,7 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_pathIntegralCoeffField_le_weighted_sq
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
-    (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
+    (Φ : ℝ → Integration.L2.SmoothSections.SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
     (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -56,7 +53,7 @@ theorem riemannianFiberNormSq_pathIntegralCoeffField_le_weighted_sq
     (∫ t in (0 : ℝ)..1, f t))]
   refine pow_le_pow_left₀ (Real.sqrt_nonneg _) ?_ 2
   refine le_trans
-    (tensorPointwiseNorm_intervalIntegral_le (I := I) (M := M) g₀ r s x f hcont) ?_
+    (Spectral.Tensor.CovGrad.Parametric.tensorPointwiseNorm_intervalIntegral_le (I := I) (M := M) g₀ r s x f hcont) ?_
   have hpt : ∀ t ∈ Set.Icc (0 : ℝ) 1,
       tensorPointwiseNorm (I := I) (M := M) g₀ r s x (f t) ≤ w t := by
     intro t ht
@@ -65,12 +62,12 @@ theorem riemannianFiberNormSq_pathIntegralCoeffField_le_weighted_sq
       rw [riemannianFiberNormSq_eq_tensorInnerPointwise]; rfl
     rw [hfns_t]; exact hsup t ht
   exact intervalIntegral.integral_mono_on (by norm_num)
-    (((tensorPointwiseNorm_continuous (I := I) (M := M) g₀ r s x).comp_continuousOn
+    (((Spectral.Tensor.CovGrad.Parametric.tensorPointwiseNorm_continuous (I := I) (M := M) g₀ r s x).comp_continuousOn
       hcont).intervalIntegrable_of_Icc (by norm_num))
     (hw_cont.intervalIntegrable_of_Icc (by norm_num)) (fun t ht => hpt t ht)
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation
 
 end

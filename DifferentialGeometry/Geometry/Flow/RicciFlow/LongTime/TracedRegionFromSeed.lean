@@ -18,8 +18,8 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
@@ -27,7 +27,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem family_restrict {H : ObservedHistory.{u}} {a b t : Icc (0 : ℝ) H.horizon}
+theorem family_restrict {H : EventData.ObservedHistory.{u}} {a b t : Icc (0 : ℝ) H.horizon}
     (hab : a ≤ b) (hbt : b ≤ t) {hat : a ≤ t} {x : (H.stageAt t).Carrier}
     (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) x)
     {r : ℝ}
@@ -57,7 +57,7 @@ theorem family_restrict {H : ObservedHistory.{u}} {a b t : Icc (0 : ℝ) H.horiz
   exact ⟨traceRestrict A' (H.activeStage_mono hab) (H.activeStage_mono hbv),
     isRmBoundedBy_restrict hab hbv A' hA'⟩
 
-theorem family_top (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
+theorem family_top (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
     ∃ K' : ℝ, ∀ (v : Icc (0 : ℝ) H.horizon) (htv : t ≤ v) (_hvt : v ≤ t),
       ∀ q : (H.stageAt v).Carrier,
         ∃ A' : BackwardPointTrace H (H.activeStage t) (H.activeStage v)
@@ -77,7 +77,7 @@ theorem family_top (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
 
 theorem depth_reach {w : ℝ} (hw : 0 < w) :
     ∃ τ' : ℝ, 0 < τ' ∧ τ' ≤ 1 ∧
-    ∀ (H : ObservedHistory.{u}) (E : Set ℝ) (Phi : ℝ → ℝ) (u : Icc (0 : ℝ) H.horizon),
+    ∀ (H : EventData.ObservedHistory.{u}) (E : Set ℝ) (Phi : ℝ → ℝ) (u : Icc (0 : ℝ) H.horizon),
       DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ v : Icc (0 : ℝ) H.horizon, v ≤ u → ∀ x,
         curvatureOperatorLowerBoundAt (H.stageMetric (H.activeStage v) v) x
@@ -87,9 +87,9 @@ theorem depth_reach {w : ℝ} (hw : 0 < w) :
     ∀ (x : (H.stageAt u).Carrier) (r c : ℝ), 0 < r → 0 < c → r ^ 2 < u →
       (∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage u) u) x r,
         SectionalBoundedBelowAt (H.stageMetric (H.activeStage u) u) q (-(r ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage u) u) x r →
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage u) u) x r →
       ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-        ballVolume (H.stageMetric (H.activeStage u) u) x (r / 4) →
+        DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage u) u) x (r / 4) →
       (∀ (a : Icc (0 : ℝ) H.horizon) (hau : a ≤ u)
           (X : BackwardPointTrace H (H.activeStage a) (H.activeStage u) (H.activeStage_mono hau) x),
           (0 < (a : ℝ) ∧ (a : ℝ) ∉ E) → (u : ℝ) - r ^ 2 ≤ a →
@@ -103,7 +103,7 @@ theorem depth_reach {w : ℝ} (hw : 0 < w) :
                 (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvu)) r,
               SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r ^ 2)⁻¹)) →
           ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-            ballVolume (H.stageMetric (H.activeStage a) a)
+            DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage a) a)
               (X.point (H.activeStage a) le_rfl (H.activeStage_mono hau)) (r / 4) →
           ∃ (ae : Icc (0 : ℝ) H.horizon) (haa : ae ≤ a)
             (Z : BackwardPointTrace H (H.activeStage ae) (H.activeStage a) (H.activeStage_mono haa)
@@ -177,7 +177,7 @@ theorem depth_reach {w : ℝ} (hw : 0 < w) :
         (0 < (as : ℝ) ∧ (as : ℝ) ∉ E) ∧ (u : ℝ) - r ^ 2 ≤ as ∧
         (as : ℝ) ≤ u - (d - c / 2) * r ^ 2 ∧
         ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-          ballVolume (H.stageMetric (H.activeStage as) as)
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage as) as)
             ((X.restrictFirst (H.activeStage_mono has) (H.activeStage_mono hasu)).point
               (H.activeStage as) le_rfl (H.activeStage_mono hasu)) (r / 4) := by
       rcases hd0.eq_or_lt with hd | hd
@@ -187,7 +187,7 @@ theorem depth_reach {w : ℝ} (hw : 0 < w) :
         have hx : X.point (H.activeStage a) (H.activeStage_mono hau) le_rfl = x := X.endpoint_eq
         refine ⟨a, le_rfl, hau, ⟨by linarith [hru], hu⟩, by linarith, by nlinarith, ?_⟩
         change ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
-          ballVolume (H.stageMetric (H.activeStage a) a)
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage a) a)
             (X.point (H.activeStage a) (H.activeStage_mono hau) le_rfl) (r / 4)
         rw [hx]
         exact hvol4
@@ -245,8 +245,8 @@ noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.RicciFlow
 open scoped NNReal Manifold ContDiff
 
@@ -255,7 +255,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 
-theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_traced_regions_of_seed_and_uniform_contracts {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hSeed : ∀ ε K κ τ₁ τ₂ : ℝ, 0 < ε → ε ≤ 1 / 2 → 0 < K → 0 < κ → 0 < τ₁ → 0 < τ₂ →
       ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧
@@ -266,7 +266,7 @@ theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeSt
         (∀ z ∈ riemannianBallOf (N.stageMetric (N.activeStage v) v) y r',
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r' →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage v) v) z ρ) →
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage v) v) z ρ) →
         (∃ (a : Icc (0 : ℝ) N.horizon) (hav : a ≤ v)
           (X : BackwardPointTrace N (N.activeStage a) (N.activeStage v) (N.activeStage_mono hav) y),
           (a : ℝ) = v - τ₁ * r' ^ 2 ∧
@@ -282,7 +282,7 @@ theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeSt
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv))
               (σ * r') ∧
             ENNReal.ofReal (wst * (σ * r') ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage w) w)
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
                 (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv))
                 (σ * r'))
     (hU : ∀ σ ℓ wst : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst →
@@ -316,7 +316,7 @@ theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeSt
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
               (σ * r) ∧
             ENNReal.ofReal (wst * (σ * r) ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage w) w)
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
                 (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
                 (σ * r)) →
         ∃ (ae : Icc (0 : ℝ) N.horizon) (haa : ae ≤ a)
@@ -362,7 +362,7 @@ theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeSt
             ((sliceTowerHistory s).activeStage u) u) x r,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume ((sliceTowerHistory s).stageMetric
+              DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
             ((sliceTowerHistory s).activeStage u) u) z ρ) →
         (∀ (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon)
           (y : ((sliceTowerHistory s).stageAt v).Carrier) (r' : ℝ), v ≤ u →
@@ -376,7 +376,7 @@ theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeSt
             ((sliceTowerHistory s).activeStage v) v) y r',
             ∀ ρ : ℝ, 0 < ρ → ρ ≤ r' →
               ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-                ballVolume ((sliceTowerHistory s).stageMetric
+                DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
             ((sliceTowerHistory s).activeStage v) v) z ρ) →
           (∃ (a : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hau : a ≤ v)
             (X : BackwardPointTrace (sliceTowerHistory s)
@@ -455,10 +455,10 @@ theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeSt
   have hΛr0 : 0 ≤ Λ * r ^ 2 := by linarith only [hΛr, hr2]
   have hfin : (F.observation.eventTimes ∩ Ioc 0 (u : ℝ)).Finite := by
     rw [F.observation.eventTimes_inter u hu0]
-    exact ObservedHistory.eventTimes_finite _
+    exact EventData.ObservedHistory.eventTimes_finite _
   have hvolr := hvol x (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ x hr) r hr le_rfl
   have hvol4 : ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * (r / 4) ^ 3 / 10) ≤
-      ballVolume ((sliceTowerHistory s).stageMetric
+      DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric
         ((sliceTowerHistory s).activeStage u) u) x (r / 4) :=
     (ENNReal.ofReal_le_ofReal (by
       have : 0 ≤ (1 - ε) * euclideanUnitBallVolume 3 * (r / 4) ^ 3 := by positivity
@@ -544,7 +544,7 @@ theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeSt
     fun v hav hvt q hq => SectionalBoundedBelowAt.mono
       (hsecF v hav hvt q (riemannianBallOf_mono _ _ hσr hq)) hinv
   have hvol0 : ENNReal.ofReal (((1 - ε) * euclideanUnitBallVolume 3) * (τ' / 2 * r) ^ 3) ≤
-      ballVolume ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x (τ' / 2 * r) :=
+      DifferentialGeometry.Geometry.Measure.ballVolume ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x (τ' / 2 * r) :=
     hvol x (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ x hr) (τ' / 2 * r) hr0 hσr
   have hrm : ∀ (v : Icc (0 : ℝ) (sliceTowerHistory s).horizon) (hav : a ≤ v) (hvt : v ≤ u),
       (u : ℝ) - c₀ * (τ' / 2 * r) ^ 2 ≤ v →
@@ -597,7 +597,7 @@ theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeSt
   exact traced_region (sliceTowerHistory s) hau X hr0 hB₀ (by positivity)
     (mul_pos hκ hr) hκr4 hδs hKb hac hSF hrm w (haa'.trans haw) hwu hwcond
 
-theorem exists_traced_regions_of_seed_and_surgery_scale {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_traced_regions_of_seed_and_surgery_scale {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
@@ -615,7 +615,7 @@ theorem exists_traced_regions_of_seed_and_surgery_scale {P : OrientedThreeStage.
         (∀ z ∈ riemannianBallOf (N.stageMetric (N.activeStage v) v) y r',
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r' →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage v) v) z ρ) →
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage v) v) z ρ) →
         (∃ (a : Icc (0 : ℝ) N.horizon) (hav : a ≤ v)
           (X : BackwardPointTrace N (N.activeStage a) (N.activeStage v) (N.activeStage_mono hav) y),
           (a : ℝ) = v - τ₁ * r' ^ 2 ∧
@@ -631,7 +631,7 @@ theorem exists_traced_regions_of_seed_and_surgery_scale {P : OrientedThreeStage.
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv))
               (σ * r') ∧
             ENNReal.ofReal (wst * (σ * r') ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage w) w)
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
                 (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwv))
                 (σ * r'))
     (hU : ∀ σ ℓ wst : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst →
@@ -665,7 +665,7 @@ theorem exists_traced_regions_of_seed_and_surgery_scale {P : OrientedThreeStage.
               (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
               (σ * r) ∧
             ENNReal.ofReal (wst * (σ * r) ^ 3) ≤
-              ballVolume (N.stageMetric (N.activeStage w) w)
+              DifferentialGeometry.Geometry.Measure.ballVolume (N.stageMetric (N.activeStage w) w)
                 (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
                 (σ * r)) →
         ∃ (ae : Icc (0 : ℝ) N.horizon) (haa : ae ≤ a)
@@ -704,7 +704,7 @@ theorem exists_traced_regions_of_seed_and_surgery_scale {P : OrientedThreeStage.
             (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
+              DifferentialGeometry.Geometry.Measure.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
         ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)

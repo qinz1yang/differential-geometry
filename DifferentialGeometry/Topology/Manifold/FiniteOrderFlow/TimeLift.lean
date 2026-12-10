@@ -14,7 +14,7 @@ noncomputable section
 open Set Function Filter Bundle
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -223,8 +223,8 @@ theorem exists_timeLift_field_Cn {n : ℕ∞} {m : WithTop ℕ∞}
       refine ⟨(closure O₀ ∪ closure O₀')ᶜ,
         (isClosed_closure.union isClosed_closure).isOpen_compl.mem_nhds
           (by simp only [mem_compl_iff, mem_union, not_or]; exact ⟨h, h'⟩),
-        autonomizedFlowVF (fun (_ : ℝ) (x : M) => (0 : TangentSpace I x)),
-        (contMDiff_autonomizedFlowVF_section _ hzero).contMDiffOn, fun p hp => ?_⟩
+        Analysis.ODE.autonomizedFlowVF (fun (_ : ℝ) (x : M) => (0 : TangentSpace I x)),
+        (Analysis.ODE.contMDiff_autonomizedFlowVF_section _ hzero).contMDiffOn, fun p hp => ?_⟩
       simp only [mem_compl_iff, mem_union, not_or] at hp
       exact ⟨rfl, fun hp' => absurd hp' hp.1, fun hp' => absurd hp' hp.2⟩
   obtain ⟨Y, hYT⟩ := exists_contMDiffSection_forall_mem_convex_of_local
@@ -271,4 +271,4 @@ theorem exists_timeLift_field_Cn {n : ℕ∞} {m : WithTop ℕ∞}
 
 end Global
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

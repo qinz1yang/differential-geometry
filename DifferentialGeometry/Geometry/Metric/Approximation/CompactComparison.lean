@@ -29,7 +29,7 @@ theorem ghDist_le_of_map {X : Type u} {Y : Type v}
 
 end GromovHausdorff
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem PointedBallApprox.ghDist_le_of_global
     {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
@@ -80,4 +80,4 @@ theorem PointedGHConverges.tendsto_ghDist_of_uniform_diam
   rw [Real.dist_eq, sub_zero, abs_of_nonneg hnonneg]
   linarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

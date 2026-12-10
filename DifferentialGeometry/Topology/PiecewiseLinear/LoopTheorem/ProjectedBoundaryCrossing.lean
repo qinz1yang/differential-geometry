@@ -23,7 +23,7 @@ open Set Topology Metric
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-noncomputable local instance ProjectedBoundaryPosition.euclideanDecidableEq :
+noncomputable local instance LoopTheorem.ProjectedBoundaryCrossing.ProjectedBoundaryPosition.euclideanDecidableEq :
     DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
 
 open Classical in
@@ -318,7 +318,7 @@ open Set Topology Metric
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-noncomputable local instance ProjectedBoundaryCrossing.euclideanDecidableEq {n : ℕ} :
+noncomputable local instance LoopTheorem.ProjectedBoundaryCrossing.euclideanDecidableEq {n : ℕ} :
     DecidableEq (EuclideanSpace ℝ (Fin n)) := Classical.decEq _
 
 open Classical in

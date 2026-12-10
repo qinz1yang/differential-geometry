@@ -122,7 +122,7 @@ protected def refl (d : normalizedDatum g x₀ δ k) : datumIsometry d d where
   metric_eq := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     change (g.restrictOpen ⊤).inner x (mfderiv I I id x v) (mfderiv I I id x w) = _
     rw [mfderiv_id]
     rfl

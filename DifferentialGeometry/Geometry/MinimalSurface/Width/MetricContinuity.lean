@@ -8,7 +8,6 @@ public section
 noncomputable section
 
 open Set Filter Function ContinuousMap Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold ENNReal NNReal
 
@@ -71,8 +70,8 @@ theorem continuous_classWidth_metric_family {T : Type*} [TopologicalSpace T]
   exact hb.trans_lt hδW
 
 theorem continuous_classWidth_of_metricFamilySmoothOn
-    {D : RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (hG : MetricFamilySmoothOn (I := 𝓘(ℝ, E)) (M := M) D G)
+    {D : Analysis.TimeInterval.RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := 𝓘(ℝ, E)) (M := M) D G)
     (e : M → EuclideanSpace ℝ (Fin n))
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
     (hemb : _root_.Topology.IsEmbedding e)
@@ -81,6 +80,6 @@ theorem continuous_classWidth_of_metricFamilySmoothOn
     Continuous (fun t : D.carrier =>
       classWidth (G t) e (he.of_le (by exact_mod_cast le_top)) hemb ξ) := by
   apply continuous_classWidth_metric_family (fun t : D.carrier => G t) ?_ e he hemb hi ξ
-  exact metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG (Subset.refl _)
+  exact DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG (Subset.refl _)
 
 end DifferentialGeometry.Geometry

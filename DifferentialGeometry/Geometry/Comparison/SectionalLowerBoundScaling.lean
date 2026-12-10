@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Filter Metric DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Filter Metric DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -17,7 +17,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -94,4 +94,4 @@ theorem exists_curvature_scale_along_of_eventual {X : ℕ → Type u} [∀ i, Me
     rw [ENNReal.ofReal_of_nonpos (not_lt.mp hpos)] at hlt
     exact ENNReal.not_lt_zero hlt
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison

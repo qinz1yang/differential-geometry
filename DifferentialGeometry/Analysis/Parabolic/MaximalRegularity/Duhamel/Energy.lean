@@ -10,7 +10,6 @@ open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
@@ -24,13 +23,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [BoundarylessManifold I M] in
 theorem integral_norm_duhamel_solution_sq_le
     {g : SmoothRiemannianMetric I M} {a T : ℝ} (hT : 0 < T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T) :
     ∫ t, ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT
-        (0 : TensorHs (I := I) (M := M) g 0 2 (a + 2)) f t‖ ^ 2 ∂(timeMeasure T) ≤
+        (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2)) f t‖ ^ 2 ∂(timeMeasure T) ≤
       ((1 + T) * ‖f‖) ^ 2 := by
-  let fld : timeL2 (TensorHs (I := I) (M := M) g 0 2 (a + 2)) T :=
+  let fld : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2)) T :=
     maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT
-      (0 : TensorHs (I := I) (M := M) g 0 2 (a + 2)) f
+      (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2)) f
   have hint : ∫ t, ‖fld t‖ ^ 2 ∂(timeMeasure T) = ‖fld‖ ^ 2 :=
     (norm_sq_eq_integral fld).symm
   have hle : ‖fld‖ ≤ (1 + T) * ‖f‖ :=

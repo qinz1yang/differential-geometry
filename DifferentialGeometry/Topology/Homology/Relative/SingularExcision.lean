@@ -12,7 +12,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Relative
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -26,7 +26,7 @@ def pairShortComplexMap : P.chainComplexShortComplex R ⟶ P'.chainComplexShortC
     (by
       dsimp only [SSetPair.chainComplexShortComplex]
       rw [← Functor.map_comp, ← Functor.map_comp, MorphismProperty.Arrow.w])
-    (chainComplexMap_right_chainComplexπ R φ)
+    (MayerVietoris.chainComplexMap_right_chainComplexπ R φ)
 
 @[simp] lemma pairShortComplexMap_τ₁ :
     (pairShortComplexMap R φ).τ₁ = SSet.chainComplexMap φ.left R := rfl
@@ -63,7 +63,7 @@ lemma singSub_inter_eq_inf_swap : singSub X (U ∩ V) = singSub X V ⊓ singSub 
 
 def infPairIso :
     SSetPair.of (SSet.Subcomplex.homOfLE (singSub_inter_le_left U V)) ≅
-      pairInf (singSub X V) (singSub X U) :=
+      MayerVietoris.pairInf (singSub X V) (singSub X U) :=
   MorphismProperty.Arrow.isoMk (SSet.Subcomplex.eqToIso (singSub_inter_eq_inf_swap U V))
     (Iso.refl _) (by
       rw [Iso.refl_hom]
@@ -75,7 +75,7 @@ def infPairIso :
 
 @[simp] lemma infPairIso_hom_right : (infPairIso U V).hom.right = 𝟙 _ := rfl
 
-def supPairMap : pairSup (singSub X V) (singSub X U) ⟶ pair X V :=
+def supPairMap : MayerVietoris.pairSup (singSub X V) (singSub X U) ⟶ pair X V :=
   SSetPair.homMk (singSubIso X V).hom (singSub X V ⊔ singSub X U).ι (by
     change (singSubIso X V).hom ≫ TopCat.toSSet.map (incl X V) =
       SSet.Subcomplex.homOfLE (le_sup_left : singSub X V ≤ singSub X V ⊔ singSub X U) ≫
@@ -127,7 +127,7 @@ lemma factorisation_right :
 theorem pairMap_incl_factorisation :
     pairMap (incl X U) (mapsTo_incl_subtype U V) =
       (restrictPairIso U V).hom ≫ (infPairIso U V).hom ≫
-        excisionPairMap (singSub X V) (singSub X U) ≫ supPairMap U V := by
+        MayerVietoris.excisionPairMap (singSub X V) (singSub X U) ≫ supPairMap U V := by
   apply MorphismProperty.Arrow.Hom.ext
   · simp only [MorphismProperty.Comma.comp_hom, Comma.comp_left]
     exact factorisation_left U V
@@ -139,7 +139,7 @@ section excision
 variable {U V}
 
 lemma iUnion_interior_coverFam_of_union (h : interior U ∪ interior V = Set.univ) :
-    ⋃ b, interior (coverFam X U V b) = Set.univ := by
+    ⋃ b, interior (MayerVietoris.coverFam X U V b) = Set.univ := by
   apply Set.eq_univ_of_forall
   intro x
   have hx : x ∈ interior U ∪ interior V := h ▸ Set.mem_univ x
@@ -150,8 +150,8 @@ lemma iUnion_interior_coverFam_of_union (h : interior U ∪ interior V = Set.uni
 
 theorem quasiIso_sup_ι (h : interior U ∪ interior V = Set.univ) :
     QuasiIso (SSet.chainComplexMap (singSub X U ⊔ singSub X V).ι R) := by
-  rw [← small_coverFam]
-  exact quasiIso_smallChainMap R _ (iUnion_interior_coverFam_of_union h)
+  rw [← MayerVietoris.small_coverFam]
+  exact Subdivision.quasiIso_smallChainMap R _ (iUnion_interior_coverFam_of_union h)
 
 theorem quasiIso_supPairMap_left :
     QuasiIso (SSet.chainComplexMap (supPairMap U V).left R) :=
@@ -211,4 +211,4 @@ def excisionClosedIso (hZ : closure Z ⊆ interior A) (n : ℕ) :
 
 end excision
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Relative

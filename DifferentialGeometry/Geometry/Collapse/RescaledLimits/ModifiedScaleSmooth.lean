@@ -36,8 +36,7 @@ noncomputable section
 
 open Set Metric Filter
 open scoped Manifold ContDiff ENNReal NNReal Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -56,20 +55,20 @@ theorem exists_metric_model_at_smooth_modified_scale (hdim : Module.finrank ℝ 
         (g : ∀ i, SmoothRiemannianMetric I (X i)),
         (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
         ∀ α : ℕ → ℝ, Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          Curvature.CurvatureRadius.curvatureRadius (g i) p) →
         ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧
           LipschitzWith (Real.toNNReal Λ) ρ ∧
           ∀ p : X i, ∃ hρ : 0 < ρ p, ∃ (Y : Type) (mY : MetricSpace Y),
             letI := mY
             ∃ q : Y, CompleteSpace Y ∧ ProperSpace Y ∧ dimH (univ : Set Y) ≤ 2 ∧
-              fourPointComparison 0 (univ : Set Y) ∧
+              Comparison.fourPointComparison 0 (univ : Set Y) ∧
               Nonempty (@KleinerLottApprox (X i) Y ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr hρ))
                 mY p q σ) := by
   obtain ⟨w₀, hw₀, htail⟩ := exists_metric_model_tail (I := I) hdim hσ hσ1 hΛ
   refine ⟨w₀, hw₀, fun w hw hww hwc X mX _ _ _ g hmetric α hα hstand => ?_⟩
   filter_upwards [htail w hw hww hwc X g hmetric α hα hstand,
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.eventually_exists_smooth_modifiedScale
+    DifferentialGeometry.Geometry.Comparison.Volume.eventually_exists_smooth_modifiedScale
       hdim g hmetric hα hstand hΛ hw hwc]
     with i hmodel hscale
   obtain ⟨ρ, hsmooth, hlip, hbounds⟩ := hscale

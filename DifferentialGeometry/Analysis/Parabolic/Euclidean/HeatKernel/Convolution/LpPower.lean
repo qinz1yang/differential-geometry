@@ -27,7 +27,7 @@ def basePowMass (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 theorem baseHeatPow_mem {p : ℝ} (hp : 0 < p) :
     Integrable (fun x : V => (baseHeat x) ^ p) := by
-  simp_rw [SpecialFunctions.baseHeat_pow_eq (V := V)]
+  simp_rw [HeatKernel.baseHeat_pow_eq (V := V)]
   exact (gauss_integrable (V := V)
     (mul_pos (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹) hp)).const_mul _
 
@@ -35,12 +35,12 @@ omit [Nontrivial V] in
 theorem baseHeatPow_int {p : ℝ} (hp : 0 < p) :
     ∫ x : V, (baseHeat x) ^ p = basePowMass V p := by
   simpa [basePowMass, heatKernel, heatScale] using
-    DifferentialGeometry.Analysis.SpecialFunctions.heatKernel_pow_integral
+    DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.heatKernel_pow_integral
       (V := V) (t := 1) (p := p) one_pos hp
 
 theorem heatKernelPow_mem {t p : ℝ} (ht : 0 < t) (hp : 0 < p) :
     Integrable (fun x : V => (heatKernel t x) ^ p) := by
-  simp_rw [SpecialFunctions.heatKernel_pow_eq (V := V) ht]
+  simp_rw [HeatKernel.heatKernel_pow_eq (V := V) ht]
   exact ((baseHeatPow_mem (V := V) hp).comp_smul
     (inv_ne_zero (heatScale_pos ht).ne')).const_mul _
 
@@ -53,18 +53,18 @@ theorem heatKernelPow_int {t p : ℝ} (ht : 0 < t) (hp : 0 < p) :
     ∫ x : V, (heatKernel t x) ^ p =
         t ^ ((Module.finrank ℝ V : ℝ) * (1 - p) / 2) * basePowMass V p := by
       simpa [basePowMass] using
-        DifferentialGeometry.Analysis.SpecialFunctions.heatKernel_pow_integral
+        DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.heatKernel_pow_integral
           (V := V) ht hp
     _ = ((((heatScale t) ^ Module.finrank ℝ V)⁻¹) ^ p) *
           (heatScale t) ^ Module.finrank ℝ V * basePowMass V p := by
-      rw [← SpecialFunctions.heatScale_factor (V := V) ht]
+      rw [← HeatKernel.heatScale_factor (V := V) ht]
 
 omit [Nontrivial V] in
 theorem heatPow_int_eq {t p : ℝ} (ht : 0 < t) (hp : 0 < p) :
     ∫ x : V, (heatKernel t x) ^ p =
       t ^ ((Module.finrank ℝ V : ℝ) * (1 - p) / 2) * basePowMass V p := by
   simpa [basePowMass] using
-    DifferentialGeometry.Analysis.SpecialFunctions.heatKernel_pow_integral
+    DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.heatKernel_pow_integral
       (V := V) ht hp
 
 omit [Nontrivial V] in

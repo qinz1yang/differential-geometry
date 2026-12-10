@@ -18,7 +18,7 @@ open scoped ContDiff Manifold Topology
 open Bundle
 open DifferentialGeometry.Geometry.VectorBundle
 
-namespace DifferentialGeometry.Geometry.Submersion
+namespace DifferentialGeometry.Geometry.Manifold.Submersion
 
 variable {E E' : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -168,4 +168,4 @@ theorem exists_compactlySupported_vector_field_lift_of_surjective
     IsCompact.of_isClosed_subset (hfproper.isCompact_preimage hZcompact)
       (isClosed_tsupport X) hsupp⟩
 
-end DifferentialGeometry.Geometry.Submersion
+end DifferentialGeometry.Geometry.Manifold.Submersion

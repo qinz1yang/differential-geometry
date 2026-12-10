@@ -12,7 +12,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 
 open _root_.Bundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
@@ -27,8 +27,8 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 variable [T2Space (TangentBundle I M)]
 
 def parabolicPointedFlowSeq
-    {D₀ D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D₀ D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscale : ∀ i, 0 < scale i)
@@ -38,7 +38,7 @@ def parabolicPointedFlowSeq
     (hregular : ∀ i,
       D.regular ⊆ (parabolicInterval D₀ (time i) (scale i) (htime i)).regular)
     (basepoint : Nat → M) :
-    PointedFlowSeq.{u, uE, uH} (I := I) := by
+    Foundations.PointedFlowSeq.{u, uE, uH} (I := I) := by
   letI : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
   exact {
@@ -59,8 +59,8 @@ def parabolicPointedFlowSeq
 
 @[simp]
 theorem parabolicPointedFlowSeq_metric
-    {D₀ D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D₀ D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscale : ∀ i, 0 < scale i)
@@ -101,8 +101,8 @@ theorem parabolicPointedFlowSeq_metric
 
 @[simp]
 theorem parabolicPointedFlowSeq_scalar
-    {D₀ D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D₀ D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscale : ∀ i, 0 < scale i)
@@ -141,4 +141,4 @@ theorem parabolicPointedFlowSeq_scalar
   exact congrFun (congrFun
     (parabolicSolution_scalar (I := I) S (time i) (scale i) (hscale i)) s) x
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions

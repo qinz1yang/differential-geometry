@@ -14,7 +14,7 @@ open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.RicciFlow.Entropy
 open scoped ContDiff _root_.Manifold
@@ -25,10 +25,10 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  [ConnectedSpace M] {D : RealTimeInterval}
+  [ConnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem isHeatPotOn_redDensity_of_redVolume_eq_one
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -36,8 +36,8 @@ theorem isHeatPotOn_redDensity_of_redVolume_eq_one
     {tau a b : ℝ} (ha : 0 < a) (hab : a < b) (hbtau : b < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (hvol : redVolume S T x tau = 1) :
-    IsHeatPotOn (RealTimeInterval.closed a b hab.le)
-      (reverseFamily (flowG S) T) (fun r z => -S.scalar (T - r) z)
+    IsHeatPotOn (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le)
+      (reverseFamily (DifferentialGeometry.Geometry.Metric.Family.flowG S) T) (fun r z => -S.scalar (T - r) z)
       (fun r z => redDensity S T x z r) := by
   have hell := redLength_joint_contMDiffOn_of_redVolume_eq_one
     S hS T hg x hRm hslab hvol

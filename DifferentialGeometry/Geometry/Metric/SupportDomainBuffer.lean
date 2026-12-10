@@ -8,7 +8,7 @@ public section
 set_option autoImplicit false
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -49,4 +49,4 @@ theorem support_meeting_ball_buffer {p q : X} {r rj L c b : ℝ} {S U : Set X}
   rw [dist_comm y x] at ht
   nlinarith
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

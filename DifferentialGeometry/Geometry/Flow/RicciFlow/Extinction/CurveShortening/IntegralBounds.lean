@@ -16,7 +16,6 @@ public section
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -25,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
-variable [hBoundary : I.Boundaryless] {D : RealTimeInterval} {a b s u : ℝ}
+variable [hBoundary : I.Boundaryless] {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 include hBoundary
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
@@ -57,26 +56,26 @@ private theorem contDiffOn_paramIntervalIntegral_Icc {s u : ℝ} (hsu : s < u) {
 
 private theorem ricciTangent_ge_neg (B : RicciBackground (I := I) (M := M) D a b)
     (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (x τ : ℝ) (hτ : τ ∈ Icc s u) :
     -B.B₀ ≤ c.ricciTangent B.family x τ := by
   have htt : (B.family.metric τ).inner (c.lift x τ)
       (c.unitTangent B.family.metric x τ) (c.unitTangent B.family.metric x τ) = 1 :=
-    (tangent_curvature_geometry B.family.metric c (Icc s u) hc.smooth hc.immersed x τ hτ).1
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.tangent_curvature_geometry B.family.metric c (Icc s u) hc.smooth hc.immersed x τ hτ).1
   have h := ricci_pair_ge B τ (hwindow hτ) (c.unitTangent B.family.metric x τ)
   rw [htt, mul_one] at h
-  simpa only [CurveMap.ricciTangent] using h
+  simpa only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.ricciTangent] using h
 
 private theorem ricciTangent_integral_ge (B : RicciBackground (I := I) (M := M) D a b)
     (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (v : ℝ) (hv : v ∈ Icc s u) :
     -B.B₀ * c.length B.family.metric v ≤
       c.integral B.family.metric (c.ricciTangent B.family) v := by
   have hv' : Continuous fun x : ℝ => c.speed B.family.metric x v :=
     (c.speed_contDiff B.family.metric (Icc s u) hc.smooth hc.immersed v hv).continuous
   have hr' : Continuous fun x : ℝ => c.ricciTangent B.family x v := by
-    have h := (CurveMap.ricciTangent_continuousOn B hwindow c hc).comp
+    have h := (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.ricciTangent_continuousOn B hwindow c hc).comp
       (s := (univ : Set ℝ))
       (continuous_id.prodMk continuous_const).continuousOn (fun x _ => ⟨mem_univ x, hv⟩)
     exact continuousOn_univ.mp h
@@ -89,7 +88,7 @@ private theorem ricciTangent_integral_ge (B : RicciBackground (I := I) (M := M) 
   have hleft : (∫ x in (0 : ℝ)..1, -B.B₀ * c.speed B.family.metric x v) =
       -B.B₀ * c.length B.family.metric v := by
     rw [intervalIntegral.integral_const_mul]
-    simp only [CurveMap.length, CurveMap.integral, one_mul]
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral, one_mul]
   have hright : (∫ x in (0 : ℝ)..1, c.ricciTangent B.family x v *
       c.speed B.family.metric x v) = c.integral B.family.metric (c.ricciTangent B.family) v := rfl
   rw [hleft, hright] at hmono
@@ -98,38 +97,38 @@ private theorem ricciTangent_integral_ge (B : RicciBackground (I := I) (M := M) 
 omit [SigmaCompactSpace M] hBoundary in
 private theorem contDiffOn_length (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
     ContDiffOn ℝ ∞ (c.length B.family.metric) (Icc s u) := by
   have h := contDiffOn_paramIntervalIntegral_Icc hsu (F := fun x t => c.speed B.family.metric x t)
-    (CurveMap.Field.smoothOn_speed B.family.metric B.smooth
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.Field.smoothOn_speed B.family.metric B.smooth
       (fun _ hr => B.regular (hwindow hr)) c hc.smooth hc.immersed)
   refine h.congr (fun t _ => ?_)
-  simp only [CurveMap.length, CurveMap.integral, one_mul]
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral, one_mul]
 
 omit [SigmaCompactSpace M] in
 private theorem joint_continuousOn_curvature (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
     ContinuousOn (fun p : ℝ × ℝ => c.curvature B.family.metric p.1 p.2)
       ((univ : Set ℝ) ×ˢ Icc s u) :=
   (Real.continuous_sqrt.comp_continuousOn
-    (CurveMap.Field.smoothOn_curvatureSq B.family.metric B.smooth
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.Field.smoothOn_curvatureSq B.family.metric B.smooth
       (fun _ hr => B.regular (hwindow hr)) (uniqueDiffOn_Icc hsu) c hc.smooth
       hc.immersed).continuousOn)
 
 omit [SigmaCompactSpace M] hBoundary in
 private theorem joint_continuousOn_speed (B : RicciBackground (I := I) (M := M) D a b)
     (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
     ContinuousOn (fun p : ℝ × ℝ => c.speed B.family.metric p.1 p.2)
       ((univ : Set ℝ) ×ˢ Icc s u) :=
-  (CurveMap.Field.smoothOn_speed B.family.metric B.smooth
+  (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.Field.smoothOn_speed B.family.metric B.smooth
     (fun _ hr => B.regular (hwindow hr)) c hc.smooth hc.immersed).continuousOn
 
 omit [SigmaCompactSpace M] in
 private theorem continuousOn_totalCurvature (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
     ContinuousOn (c.totalCurvature B.family.metric) (Icc s u) := by
   have hjoin : ContinuousOn (fun p : ℝ × ℝ =>
       c.curvature B.family.metric p.1 p.2 * c.speed B.family.metric p.1 p.2)
@@ -139,54 +138,54 @@ private theorem continuousOn_totalCurvature (B : RicciBackground (I := I) (M := 
   have h := continuousOn_integral_of_continuousOn
     (F := fun x t => c.curvature B.family.metric x t * c.speed B.family.metric x t) hjoin
   refine h.congr (fun t _ => ?_)
-  simp only [CurveMap.totalCurvature, CurveMap.integral]
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.totalCurvature, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral]
 
 omit [SigmaCompactSpace M] in
 private theorem continuousOn_energy (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
     ContinuousOn (c.energy B.family.metric) (Icc s u) := by
   have hjoin : ContinuousOn (fun p : ℝ × ℝ =>
       c.curvatureSq B.family.metric p.1 p.2 * c.speed B.family.metric p.1 p.2)
       ((univ : Set ℝ) ×ˢ Icc s u) :=
-    (CurveMap.Field.smoothOn_curvatureSq B.family.metric B.smooth
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.Field.smoothOn_curvatureSq B.family.metric B.smooth
       (fun _ hr => B.regular (hwindow hr)) (uniqueDiffOn_Icc hsu) c hc.smooth
       hc.immersed).continuousOn.mul (joint_continuousOn_speed B hwindow c hc)
   have h := continuousOn_integral_of_continuousOn
     (F := fun x t => c.curvatureSq B.family.metric x t * c.speed B.family.metric x t) hjoin
   refine h.congr (fun t _ => ?_)
-  simp only [CurveMap.energy, CurveMap.integral]
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.energy, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral]
 
 omit [SigmaCompactSpace M] hBoundary in
 private theorem continuousOn_ricciTangent_integral (B : RicciBackground (I := I) (M := M) D a b)
     (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
     ContinuousOn (c.integral B.family.metric (c.ricciTangent B.family)) (Icc s u) := by
   have hjoin : ContinuousOn (fun p : ℝ × ℝ =>
       c.ricciTangent B.family p.1 p.2 * c.speed B.family.metric p.1 p.2)
       ((univ : Set ℝ) ×ˢ Icc s u) :=
-    (CurveMap.ricciTangent_continuousOn B hwindow c hc).mul
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.ricciTangent_continuousOn B hwindow c hc).mul
       (joint_continuousOn_speed B hwindow c hc)
   exact continuousOn_integral_of_continuousOn
     (F := fun x t => c.ricciTangent B.family x t * c.speed B.family.metric x t) hjoin
 
 private theorem length_hasDerivWithinAt (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (t : ℝ) (ht : t ∈ Icc s u) :
     HasDerivWithinAt (c.length B.family.metric)
       (-c.energy B.family.metric t -
         c.integral B.family.metric (c.ricciTangent B.family) t) (Icc s u) t := by
-  have hsp := CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
-    (CurveMap.pairingEvolution B hsu hwindow c hc)
+  have hsp := DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.pairingEvolution B hsu hwindow c hc)
   have hv := joint_continuousOn_speed B hwindow c hc
-  have hq := CurveMap.q_continuousOn B hsu hwindow c hc
+  have hq := DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.q_continuousOn B hsu hwindow c hc
   have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_unitIntervalIntegral
     hv (hq.neg.mul hv) (fun x τ hτ => hsp x τ hτ)
   have hfun : c.length B.family.metric =
       fun τ : ℝ => ∫ x in (0 : ℝ)..1, c.speed B.family.metric x τ := by
     funext τ
-    simp only [CurveMap.length, CurveMap.integral, one_mul]
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral, one_mul]
   rw [hfun]
   refine (hmain t ht).congr_deriv ?_
   have hκ : Continuous fun x : ℝ => c.curvatureSq B.family.metric x t :=
@@ -196,7 +195,7 @@ private theorem length_hasDerivWithinAt (B : RicciBackground (I := I) (M := M) D
     (c.speed_contDiff B.family.metric (Icc s u) hc.smooth hc.immersed
       t ht).continuous
   have hric : Continuous fun x : ℝ => c.ricciTangent B.family x t := by
-    have h := (CurveMap.ricciTangent_continuousOn B hwindow c hc).comp
+    have h := (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.ricciTangent_continuousOn B hwindow c hc).comp
       (s := (univ : Set ℝ))
       (continuous_id.prodMk continuous_const).continuousOn (fun x _ => ⟨mem_univ x, ht⟩)
     exact continuousOn_univ.mp h
@@ -204,7 +203,7 @@ private theorem length_hasDerivWithinAt (B : RicciBackground (I := I) (M := M) D
       -((c.curvatureSq B.family.metric x t + c.ricciTangent B.family x t) *
         c.speed B.family.metric x t) := by
     intro x
-    simp only [CurveMap.q]
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.q]
     ring
   have hsplit2 : ∀ x : ℝ,
       (c.curvatureSq B.family.metric x t + c.ricciTangent B.family x t) *
@@ -219,12 +218,12 @@ private theorem length_hasDerivWithinAt (B : RicciBackground (I := I) (M := M) D
     (f := fun x : ℝ => c.curvatureSq B.family.metric x t * c.speed B.family.metric x t)
     (g := fun x : ℝ => c.ricciTangent B.family x t * c.speed B.family.metric x t)
     ((hκ.mul hv').intervalIntegrable 0 1) ((hric.mul hv').intervalIntegrable 0 1)]
-  simp only [CurveMap.energy, CurveMap.integral]
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.energy, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral]
   ring
 
 private theorem derivWithin_length (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (t : ℝ) (ht : t ∈ Icc s u) :
     derivWithin (c.length B.family.metric) (Icc s u) t =
       -c.energy B.family.metric t -
@@ -234,11 +233,11 @@ private theorem derivWithin_length (B : RicciBackground (I := I) (M := M) D a b)
 
 private theorem speed_le_exp_mul (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (x r t : ℝ) (hr : r ∈ Icc s u) (ht : t ∈ Icc s u) (hrt : r ≤ t) :
     c.speed B.family.metric x t ≤ Real.exp (B.B₀ * (t - r)) * c.speed B.family.metric x r := by
-  have hsp := CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
-    (CurveMap.pairingEvolution B hsu hwindow c hc)
+  have hsp := DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.pairingEvolution B hsu hwindow c hc)
   have hsub : Icc r t ⊆ Icc s u := Icc_subset_Icc hr.1 ht.2
   have hcont' : ContinuousOn
       (fun τ => c.speed B.family.metric x τ * Real.exp (-B.B₀ * (τ - r))) (Icc s u) := by
@@ -273,9 +272,9 @@ private theorem speed_le_exp_mul (B : RicciBackground (I := I) (M := M) D a b)
     have hq : -B.B₀ ≤ c.q B.family x τ := by
       have h := ricciTangent_ge_neg B hwindow c hc x τ hτI
       have h2' : 0 ≤ c.curvatureSq B.family.metric x τ := by
-        rw [← CurveMap.curvature_sq c B.family.metric x τ]
+        rw [← DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.curvature_sq c B.family.metric x τ]
         exact sq_nonneg _
-      simp only [CurveMap.q]
+      simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.q]
       linarith only [h, h2']
     have hfac : (-(c.q B.family x τ) * c.speed B.family.metric x τ) *
           Real.exp (-B.B₀ * (τ - r)) +
@@ -319,7 +318,7 @@ private theorem speed_le_exp_mul (B : RicciBackground (I := I) (M := M) D a b)
 
 private theorem length_le_exp_mul (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (r t : ℝ) (hr : r ∈ Icc s u) (ht : t ∈ Icc s u) (hrt : r ≤ t) :
     c.length B.family.metric t ≤ Real.exp (B.B₀ * (t - r)) * c.length B.family.metric r := by
   have hvt : Continuous fun x : ℝ => c.speed B.family.metric x t :=
@@ -334,9 +333,9 @@ private theorem length_le_exp_mul (B : RicciBackground (I := I) (M := M) D a b)
         Real.exp (B.B₀ * (t - r)) * c.speed B.family.metric x r) =
       Real.exp (B.B₀ * (t - r)) * c.length B.family.metric r := by
     rw [intervalIntegral.integral_const_mul]
-    simp only [CurveMap.length, CurveMap.integral, one_mul]
+    simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral, one_mul]
   calc c.length B.family.metric t = ∫ x in (0 : ℝ)..1, c.speed B.family.metric x t := by
-        simp only [CurveMap.length, CurveMap.integral, one_mul]
+        simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral, one_mul]
     _ ≤ ∫ x in (0 : ℝ)..1, Real.exp (B.B₀ * (t - r)) * c.speed B.family.metric x r := hmono
     _ = Real.exp (B.B₀ * (t - r)) * c.length B.family.metric r := hconst
 
@@ -375,14 +374,14 @@ private theorem integral_exp_mul_sub (B : ℝ) (hB : B ≠ 0) (r t : ℝ) :
 
 omit [SigmaCompactSpace M] hBoundary in
 private theorem length_nonneg (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M) (t : ℝ) : 0 ≤ c.length B.family.metric t := by
-  rw [CurveMap.length, CurveMap.integral]
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (t : ℝ) : 0 ≤ c.length B.family.metric t := by
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral]
   exact intervalIntegral.integral_nonneg (by norm_num : (0 : ℝ) ≤ 1)
     (fun x _ => mul_nonneg zero_le_one (c.speed_nonneg B.family.metric x t))
 
 private theorem energy_integral_le (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (r t : ℝ) (hr : r ∈ Icc s u) (ht : t ∈ Icc s u) (hrt : r ≤ t) :
     (∫ v in r..t, c.energy B.family.metric v) ≤
       Real.exp (B.B₀ * (t - r)) * c.length B.family.metric r := by
@@ -476,7 +475,7 @@ private theorem deriv_add_period_eq {f : ℝ → ℝ} {x : ℝ} (hper : Function
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
   [T2Space M] hBoundary in
-private theorem sliceMDiff (c : CurveMap M) (hc : c.SmoothOn (I := I) (Icc s u))
+private theorem sliceMDiff (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.SmoothOn (I := I) (Icc s u))
     (v : ℝ) (hv : v ∈ Icc s u) :
     ∀ y, MDifferentiableAt 𝓘(ℝ, ℝ) I (fun z => c.lift z v) y := fun y =>
   (contMDiffOn_univ.mp (c.space_slice_contMDiffOn (Icc s u) hc v hv)).mdifferentiableAt
@@ -484,7 +483,7 @@ private theorem sliceMDiff (c : CurveMap M) (hc : c.SmoothOn (I := I) (Icc s u))
 
 omit [SigmaCompactSpace M] hBoundary in
 private theorem curvatureSq_add_period (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (v : ℝ) (hv : v ∈ Icc s u) (x : ℝ) :
     c.curvatureSq B.family.metric (x + 1) v = c.curvatureSq B.family.metric x v := by
   have hγ := sliceMDiff c hc.smooth v hv
@@ -511,16 +510,16 @@ private theorem curvatureSq_add_period (B : RicciBackground (I := I) (M := M) D 
 
 omit hBoundary [SigmaCompactSpace M] in
 private theorem regularizedCurvature_add_period (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (v : ℝ) (hv : v ∈ Icc s u)
     (x : ℝ) :
     c.regularizedCurvature B.family.metric ε (x + 1) v =
       c.regularizedCurvature B.family.metric ε x v := by
   have h := curvatureSq_add_period B c hc v hv x
-  simp only [CurveMap.regularizedCurvature, h]
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.regularizedCurvature, h]
 
 private theorem regularizedCurvature_slice_contDiff (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε)
     (v : ℝ) (hv : v ∈ Icc s u) :
     ContDiff ℝ ∞ (fun x : ℝ => c.regularizedCurvature B.family.metric ε x v) := by
@@ -532,7 +531,7 @@ private theorem regularizedCurvature_slice_contDiff (B : RicciBackground (I := I
 
 private theorem integral_ds_ds_regularizedCurvature_mul_speed_eq_zero
     (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε)
     (v : ℝ) (hv : v ∈ Icc s u) :
     (∫ x in (0 : ℝ)..1, c.ds B.family.metric (c.ds B.family.metric
@@ -554,7 +553,7 @@ private theorem integral_ds_ds_regularizedCurvature_mul_speed_eq_zero
     hFsmooth hFper hσsmooth hσpos hσper
 
 private theorem regularizedCurvature_joint (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε) :
     ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => c.regularizedCurvature B.family.metric ε p.1 p.2)
       ((univ : Set ℝ) ×ˢ Icc s u) :=
@@ -562,7 +561,7 @@ private theorem regularizedCurvature_joint (B : RicciBackground (I := I) (M := M
 
 private theorem hasDerivWithinAt_regularizedCurvature_slice
     (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε)
     (x : ℝ) (v : ℝ) (hv : v ∈ Icc s u) :
     HasDerivWithinAt (fun τ => c.regularizedCurvature B.family.metric ε x τ)
@@ -579,7 +578,7 @@ private theorem hasDerivWithinAt_regularizedCurvature_slice
 
 private theorem continuousOn_derivWithin_regularizedCurvature
     (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε) :
     ContinuousOn (fun p : ℝ × ℝ =>
       derivWithin (fun τ => c.regularizedCurvature B.family.metric ε p.1 τ) (Icc s u) p.2)
@@ -589,7 +588,7 @@ private theorem continuousOn_derivWithin_regularizedCurvature
 private theorem hasDerivWithinAt_weighted_regularizedTotalCurvature
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (ε : ℝ) (hε : 0 < ε) {p q t : ℝ} (hpq : p ≤ q) (ht : t ∈ Icc s u)
     {φ φt : ℝ → ℝ → ℝ}
     (hφc : ContinuousOn (fun z : ℝ × ℝ => φ z.1 z.2) (Icc p q ×ˢ Icc s u))
@@ -607,7 +606,7 @@ private theorem hasDerivWithinAt_weighted_regularizedTotalCurvature
     Set.prod_mono (Set.subset_univ _) Subset.rfl
   have hRj := (regularizedCurvature_joint B hsu hwindow c hc ε hε).continuousOn.mono hsub
   have hvj := (joint_continuousOn_speed B hwindow c hc).mono hsub
-  have hqj := (CurveMap.q_continuousOn B hsu hwindow c hc).mono hsub
+  have hqj := (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.q_continuousOn B hsu hwindow c hc).mono hsub
   have hRtj := (continuousOn_derivWithin_regularizedCurvature B hsu hwindow c hc ε hε).mono hsub
   let G : ℝ → ℝ → ℝ := fun x τ =>
     (φt x τ * c.regularizedCurvature B.family.metric ε x τ +
@@ -617,8 +616,8 @@ private theorem hasDerivWithinAt_weighted_regularizedTotalCurvature
   have hGc : ContinuousOn (fun z : ℝ × ℝ => G z.1 z.2) (Icc p q ×ˢ Icc s u) :=
     ((hφtc.mul hRj).add (hφc.mul hRtj)).mul hvj |>.add
       ((hφc.mul hRj).mul (hqj.neg.mul hvj))
-  have hsp := CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
-    (CurveMap.pairingEvolution B hsu hwindow c hc)
+  have hsp := DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.pairingEvolution B hsu hwindow c hc)
   have hpoint : ∀ x ∈ Icc p q, ∀ τ ∈ Icc s u,
       HasDerivWithinAt (fun σ => φ x σ * c.regularizedCurvature B.family.metric ε x σ *
         c.speed B.family.metric x σ) (G x τ) (Icc s u) τ := by
@@ -632,7 +631,7 @@ private theorem hasDerivWithinAt_weighted_regularizedTotalCurvature
 
 private theorem hasDerivWithinAt_integral_regularizedCurvature
     (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε)
     (v : ℝ) (hv : v ∈ Icc s u) :
     HasDerivWithinAt
@@ -646,12 +645,12 @@ private theorem hasDerivWithinAt_integral_regularizedCurvature
     (p := 0) (q := 1) zero_le_one hv (φ := fun _ _ => 1) (φt := fun _ _ => 0)
     continuousOn_const continuousOn_const
     (fun _ _ τ _ => hasDerivWithinAt_const τ (Icc s u) 1)
-  simpa only [zero_mul, zero_add, one_mul, CurveMap.integral] using hd
+  simpa only [zero_mul, zero_add, one_mul, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral] using hd
 
 theorem weighted_regularized_total_curvature_derivWithin_le
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (ε : ℝ) (hε : 0 < ε) {p q t : ℝ} (hpq : p ≤ q) (ht : t ∈ Icc s u)
     {φ φt : ℝ → ℝ → ℝ}
     (hφc : ContinuousOn (fun z : ℝ × ℝ => φ z.1 z.2) (Icc p q ×ˢ Icc s u))
@@ -673,7 +672,7 @@ theorem weighted_regularized_total_curvature_derivWithin_le
     Set.prod_mono (Set.subset_univ _) Subset.rfl
   have hRj := (regularizedCurvature_joint B hsu hwindow c hc ε hε).continuousOn.mono hsub
   have hvj := (joint_continuousOn_speed B hwindow c hc).mono hsub
-  have hqj := (CurveMap.q_continuousOn B hsu hwindow c hc).mono hsub
+  have hqj := (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.q_continuousOn B hsu hwindow c hc).mono hsub
   have hRtj := (continuousOn_derivWithin_regularizedCurvature B hsu hwindow c hc ε hε).mono hsub
   let G : ℝ → ℝ → ℝ := fun x τ =>
     (φt x τ * c.regularizedCurvature B.family.metric ε x τ +
@@ -683,8 +682,8 @@ theorem weighted_regularized_total_curvature_derivWithin_le
   have hGc : ContinuousOn (fun z : ℝ × ℝ => G z.1 z.2) (Icc p q ×ˢ Icc s u) :=
     ((hφtc.mul hRj).add (hφc.mul hRtj)).mul hvj |>.add
       ((hφc.mul hRj).mul (hqj.neg.mul hvj))
-  have hsp := CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
-    (CurveMap.pairingEvolution B hsu hwindow c hc)
+  have hsp := DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
+    (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.pairingEvolution B hsu hwindow c hc)
   have hpoint : ∀ x ∈ Icc p q, ∀ τ ∈ Icc s u,
       HasDerivWithinAt (fun σ => φ x σ * c.regularizedCurvature B.family.metric ε x σ *
         c.speed B.family.metric x σ) (G x τ) (Icc s u) τ := by
@@ -772,7 +771,7 @@ theorem weighted_regularized_total_curvature_derivWithin_le
 theorem weighted_regularized_total_curvature_le_of_cutoff_bound
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (ε : ℝ) (hε : 0 < ε) {p q t L Θ : ℝ} (hpq : p ≤ q) (ht : t ∈ Icc s u)
     {φ φt : ℝ → ℝ → ℝ} {F : ℝ → ℝ}
     (hφc : ContinuousOn (fun z : ℝ × ℝ => φ z.1 z.2) (Icc p q ×ˢ Icc s u))
@@ -891,7 +890,7 @@ theorem weighted_regularized_total_curvature_le_of_cutoff_bound
 theorem weighted_total_curvature_le_of_cutoff_bound
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     {p q t L Θ : ℝ} (hpq : p ≤ q) (ht : t ∈ Icc s u)
     {φ φt : ℝ → ℝ → ℝ} {F : ℝ → ℝ}
     (hφc : ContinuousOn (fun z : ℝ × ℝ => φ z.1 z.2) (Icc p q ×ˢ Icc s u))
@@ -979,7 +978,7 @@ theorem weighted_total_curvature_le_of_cutoff_bound
 theorem weighted_total_curvature_le_of_sqrt_cutoff_bound
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     {p q t L Θ : ℝ} (hpq : p ≤ q) (ht : t ∈ Icc s u)
     {φ φt : ℝ → ℝ → ℝ} {α β : ℝ}
     (hφc : ContinuousOn (fun z : ℝ × ℝ => φ z.1 z.2) (Icc p q ×ˢ Icc s u))
@@ -1033,13 +1032,13 @@ theorem weighted_total_curvature_le_of_sqrt_cutoff_bound
 
 private theorem derivWithin_length_le (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (v : ℝ) (hv : v ∈ Icc s u) :
     derivWithin (c.length B.family.metric) (Icc s u) v ≤ B.B₀ * c.length B.family.metric v := by
   rw [derivWithin_length B hsu hwindow c hc v hv]
   have hI := ricciTangent_integral_ge B hwindow c hc v hv
   have hEnn : 0 ≤ c.energy B.family.metric v := by
-    rw [CurveMap.energy, CurveMap.integral]
+    rw [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.energy, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral]
     exact intervalIntegral.integral_nonneg (by norm_num : (0 : ℝ) ≤ 1)
       (fun x _ => mul_nonneg (c.normSq_nonneg B.family.metric
         (c.curvatureVector B.family.metric) x v) (c.speed_nonneg B.family.metric x v))
@@ -1047,7 +1046,7 @@ private theorem derivWithin_length_le (B : RicciBackground (I := I) (M := M) D a
 
 private theorem regularizedTotalCurvature_derivWithin_le
     (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε)
     (v : ℝ) (hv : v ∈ Icc s u) :
     derivWithin (fun τ => c.integral B.family.metric
@@ -1070,7 +1069,7 @@ private theorem regularizedTotalCurvature_derivWithin_le
       (fun x _ => ⟨mem_univ x, hv⟩)
     exact continuousOn_univ.mp h
   have hqv : Continuous fun x : ℝ => c.q B.family x v := by
-    have h := (CurveMap.q_continuousOn B hsu hwindow c hc).comp (s := (univ : Set ℝ))
+    have h := (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.q_continuousOn B hsu hwindow c hc).comp (s := (univ : Set ℝ))
       (continuous_id.prodMk continuous_const).continuousOn (fun x _ => ⟨mem_univ x, hv⟩)
     exact continuousOn_univ.mp h
   have hRx : Continuous fun x : ℝ => c.regularizedCurvature B.family.metric ε x v :=
@@ -1087,8 +1086,8 @@ private theorem regularizedTotalCurvature_derivWithin_le
     intro x
     have h := weighted_regularized_curvature_density_evolution_le B hsu hwindow c hc ε hε x v hv
       (φ := fun _ => 1) (φt := 0) (hasDerivWithinAt_const v (Icc s u) 1) zero_le_one
-    have hsp := CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
-      (CurveMap.pairingEvolution B hsu hwindow c hc) x v hv
+    have hsp := DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.speedEvolution_of_pairingEvolution B c hc.immersed
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.pairingEvolution B hsu hwindow c hc) x v hv
     have hd := ((hasDerivWithinAt_regularizedCurvature_slice B hsu hwindow c hc ε hε x v hv).mul
       hsp).derivWithin ((uniqueDiffOn_Icc hsu) v hv)
     change derivWithin (fun τ => c.regularizedCurvature B.family.metric ε x τ *
@@ -1172,12 +1171,12 @@ private theorem regularizedTotalCurvature_derivWithin_le
   simp only [hA, hBx, hCc]
   rw [integral_ds_ds_regularizedCurvature_mul_speed_eq_zero B hsu hwindow c hc ε hε v hv, zero_add]
   rw [e2, e3]
-  simp only [CurveMap.integral, CurveMap.length, one_mul]
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, one_mul]
   exact le_of_eq (by ring)
 
 private theorem derivWithin_integral_regularizedCurvature
     (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε)
     (v : ℝ) (hv : v ∈ Icc s u) :
     derivWithin (fun τ => c.integral B.family.metric
@@ -1191,7 +1190,7 @@ private theorem derivWithin_integral_regularizedCurvature
     ((uniqueDiffOn_Icc hsu) v hv)
 
 private theorem totalCurvature_le_regularized (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε)
     (v : ℝ) (hv : v ∈ Icc s u) :
     c.totalCurvature B.family.metric v ≤
@@ -1229,7 +1228,7 @@ private theorem totalCurvature_le_regularized (B : RicciBackground (I := I) (M :
   · have h1 : (∫ x in (0 : ℝ)..1, c.curvature B.family.metric x v * c.speed B.family.metric x v) ≤
         ∫ x in (0 : ℝ)..1, c.regularizedCurvature B.family.metric ε x v * c.speed B.family.metric x v :=
       hmono
-    simpa only [CurveMap.totalCurvature, CurveMap.integral] using h1
+    simpa only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.totalCurvature, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral] using h1
   · have hsplit : (∫ x in (0 : ℝ)..1, c.curvature B.family.metric x v * c.speed B.family.metric x v +
         ε * c.speed B.family.metric x v) =
         (∫ x in (0 : ℝ)..1, c.curvature B.family.metric x v * c.speed B.family.metric x v) +
@@ -1240,11 +1239,11 @@ private theorem totalCurvature_le_regularized (B : RicciBackground (I := I) (M :
         ((hcurv.mul hv').intervalIntegrable 0 1) ((continuous_const.mul hv').intervalIntegrable 0 1)]
       rw [intervalIntegral.integral_const_mul]
     rw [hsplit] at hmono2
-    simpa only [CurveMap.totalCurvature, CurveMap.length, CurveMap.integral, one_mul] using hmono2
+    simpa only [DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.totalCurvature, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.length, DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap.integral, one_mul] using hmono2
 
 private theorem regularizedTotalCurvature_sub_le_integral
     (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε)
     (r t : ℝ) (hr : r ∈ Icc s u) (ht : t ∈ Icc s u) (hrt : r ≤ t) :
     c.integral B.family.metric (c.regularizedCurvature B.family.metric ε) t ≤
@@ -1283,7 +1282,7 @@ private theorem regularizedTotalCurvature_sub_le_integral
   linarith [hmain]
 
 private theorem totalCurvature_sub_le_integral (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (r t : ℝ) (hr : r ∈ Icc s u) (ht : t ∈ Icc s u) (hrt : r ≤ t) :
     c.totalCurvature B.family.metric t ≤ c.totalCurvature B.family.metric r +
@@ -1361,7 +1360,7 @@ private theorem totalCurvature_sub_le_integral (B : RicciBackground (I := I) (M 
 
 private theorem exp_neg_mul_regularizedTotalCurvature_add_length_le
     (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε)
     (r t : ℝ) (hr : r ∈ Icc s u) (ht : t ∈ Icc s u) (hrt : r ≤ t) :
     Real.exp (-(B.C + B.B₀) * (t - r)) *
@@ -1491,7 +1490,7 @@ private theorem exp_neg_mul_regularizedTotalCurvature_add_length_le
   exact hanti (left_mem_Icc.mpr hrt) (right_mem_Icc.mpr hrt) hrt
 
 private theorem totalCurvature_add_length_le_exp (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (r t : ℝ) (hr : r ∈ Icc s u) (ht : t ∈ Icc s u) (hrt : r ≤ t) :
     c.totalCurvature B.family.metric t + c.length B.family.metric t ≤
@@ -1568,7 +1567,7 @@ private theorem totalCurvature_add_length_le_exp (B : RicciBackground (I := I) (
 
 theorem rfs_csf_integral_bounds (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) :
     ContDiffOn ℝ ∞ (c.length B.family.metric) (Icc s u) ∧
     ContinuousOn (c.totalCurvature B.family.metric) (Icc s u) ∧
     ContinuousOn (c.energy B.family.metric) (Icc s u) ∧
@@ -1598,7 +1597,7 @@ theorem rfs_csf_integral_bounds (B : RicciBackground (I := I) (M := M) D a b)
 theorem totalCurvature_upper_right_slope
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
     (t : ℝ) (ht : t ∈ Ico s u) :
     ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ u →
       (c.totalCurvature B.family.metric (t + h) - c.totalCurvature B.family.metric t) / h ≤

@@ -17,8 +17,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.IncomingSlab.derivativeBoundBefore_min_rescale
-    {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {c : ℝ} (hc : 0 < c)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_min_rescale
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) {c : ℝ} (hc : 0 < c)
     {Ctime : ℝ≥0} {qcan t₀ t₁ : ℝ} (h : G.DerivativeBoundBefore Ctime qcan (min t₀ t₁)) :
     (G.rescale c hc).DerivativeBoundBefore Ctime (c * qcan) (min (t₀ / c) (t₁ / c)) := by
   rw [min_div_div_right hc.le]
@@ -42,7 +42,7 @@ theorem derivativeBoundBefore_finalSlab_min_rescale {Ctime : ℝ≥0} {qcan tK :
         (min K.horizon tK))
     (hfin : (K.rescale c hc).time (Fin.last (K.rescale c hc).eventCount) <
       (K.rescale c hc).horizon) :
-    OrientedThreeStage.IncomingSlab.DerivativeBoundBefore
+    DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.DerivativeBoundBefore
       (((K.rescale c hc).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
       Ctime (c * qcan) (min (K.rescale c hc).horizon (tK / c)) := by
   have h' : K.time (Fin.last K.eventCount) < K.horizon :=
@@ -57,7 +57,7 @@ theorem derivativeBoundBefore_finalSlab_min_rescale {Ctime : ℝ≥0} {qcan tK :
         metricScalarAt (((K.finalSlab h').rescale c hc).flow.metric v) z =
           c * metricScalarAt ((K.finalSlab h').flow.metric (c * v)) z from key y
     intro z
-    rw [OrientedThreeStage.ClosedSlab.rescale_metric, metricScalarAt_scaleMetric, inv_inv]
+    rw [DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.rescale_metric, metricScalarAt_scaleMetric, inv_inv]
   have hct : c * t ∈ Ioo (K.time (Fin.last K.eventCount)) (min K.horizon tK) := by
     obtain ⟨h1, h2⟩ := ht
     change K.time (Fin.last K.eventCount) / c < t at h1

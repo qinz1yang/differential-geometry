@@ -12,10 +12,9 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -36,7 +35,7 @@ theorem eventually_rescaled_ballVolume_lower_of_dimH_gt_two (hdim : Module.finra
       p q)
     (hdimY : 2 < dimH (univ : Set Y)) :
     ∃ v : ℝ, 0 < v ∧ ∀ᶠ i in atTop, ENNReal.ofReal v ≤
-      DifferentialGeometry.Geometry.Collapse.ballVolume
+      DifferentialGeometry.Geometry.Measure.ballVolume
         (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i)) (p i) 2 := by
   let m' : ∀ i, MetricSpace (X i) := fun i =>
     (mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))
@@ -49,7 +48,7 @@ theorem eventually_rescaled_ballVolume_lower_of_dimH_gt_two (hdim : Module.finra
     (fun i => scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i))
     (fun i => riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i)
       (g i) (hmetric i) (hρ i)) hdim hκ hκzero hL
-    (fun i => sectionalBoundedBelowAt_rescaled_ball (m := mX i)
+    (fun i => Curvature.CurvatureRadius.sectionalBoundedBelowAt_rescaled_ball (m := mX i)
       (g i) (hmetric i) (p i) (hρ i) (hsec i)) hconv hdimY
 
 theorem eventually_rescaled_ceil_nets
@@ -80,11 +79,11 @@ theorem eventually_rescaled_ceil_nets
     (fun i => riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i)
       (hρ i)) p
     (fun i => (L i ^ 2)⁻¹) L hκzero hL
-    (fun i => sectionalBoundedBelowAt_rescaled_ball (m := mX i) (g i) (hmetric i) (p i) (hρ i)
+    (fun i => Curvature.CurvatureRadius.sectionalBoundedBelowAt_rescaled_ball (m := mX i) (g i) (hmetric i) (p i) (hρ i)
       (hsec i)) R η hR hη] with i hi
   obtain ⟨T, hcard, hT, hnet⟩ := hi
   refine ⟨T, hcard, fun x hx => hT hx, fun x hx => ?_⟩
   obtain ⟨y, hy, hxy⟩ := hnet x hx
   exact ⟨y, hy, hxy.le⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

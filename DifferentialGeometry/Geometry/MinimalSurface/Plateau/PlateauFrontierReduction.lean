@@ -18,11 +18,9 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
-open Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -36,8 +34,8 @@ end StandardModelDensity
 
 theorem classical_plateau_morrey_iff_has_conformal_minimizing_interior_disk
     [FiniteDimensional ℝ E]
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q) :
-    (∃ u : InteriorSmoothDisk (I := I) (Q := Q),
+    (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q) :
+    (∃ u : PlateauClassical.InteriorSmoothDisk (I := I) (Q := Q),
       u.IsConformal g ∧ u.IsHarmonic g ∧
       IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
       IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
@@ -48,4 +46,4 @@ theorem classical_plateau_morrey_iff_has_conformal_minimizing_interior_disk
       HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ :=
   Iff.rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

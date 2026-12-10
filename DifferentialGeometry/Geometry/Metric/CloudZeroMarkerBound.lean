@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
@@ -168,4 +168,4 @@ theorem zero_marker_segment_bound :
   have h := hazm () 2 (by rw [hcoord, he02]) z (by rw [hg1]; exact hz)
   rwa [hcoord, hR2] at h
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

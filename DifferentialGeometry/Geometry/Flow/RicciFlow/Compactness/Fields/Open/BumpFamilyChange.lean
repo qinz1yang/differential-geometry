@@ -10,7 +10,7 @@ section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
 
 open Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -20,13 +20,13 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-  {Φ : PointedCGHMaps (I := I) X P subseq}
+  {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+  {Φ : Foundations.PointedCGHMaps (I := I) X P subseq}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 private theorem eventually_bump_metric_inner_eq
     (R : SmoothRiemannianMetric I P.M)
@@ -59,8 +59,8 @@ private theorem metricDerivNorm_eq_of_inner_on_open
     (hinner : ∀ x ∈ U, ∀ v w : TangentSpace I x,
       G₁.inner x v w = G₂.inner x v w)
     (q : ℕ) {x : P.M} (hx : x ∈ K) :
-    metricDerivNorm (I := I) q G₂ g R x = metricDerivNorm (I := I) q G₁ g R x := by
-  exact metricDerivNorm_eq_of_metric_eventuallyEq (I := I) q G₂ G₁ g R x (by
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q G₂ g R x = DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q G₁ g R x := by
+  exact DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNorm_eq_of_metric_eventuallyEq (I := I) q G₂ G₁ g R x (by
     filter_upwards [hU.mem_nhds (hKU hx)] with y hy v w
     exact (hinner y hy v w).symm)
 
@@ -70,20 +70,20 @@ private theorem bump_convergence_of_eventually_inner
     {g : ℝ → SmoothRiemannianMetric I P.M} {a b : ℝ}
     (hconv : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn (I := I) K p (G₁ i t) (g t) R < ε)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) K p (G₁ i t) (g t) R < ε)
     (hconvPt : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
-        metricDerivNorm (I := I) q (G₁ i t) (g t) R x < ε)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q (G₁ i t) (g t) R x < ε)
     (hinner : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧
         ∀ t : ℝ, t ∈ Icc a b → ∀ x ∈ U, ∀ v w : TangentSpace I x,
           (G₁ i t).inner x v w = (G₂ i t).inner x v w) :
     (∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn (I := I) K p (G₂ i t) (g t) R < ε) ∧
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) K p (G₂ i t) (g t) R < ε) ∧
     (∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
-        metricDerivNorm (I := I) q (G₂ i t) (g t) R x < ε) := by
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) q (G₂ i t) (g t) R x < ε) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   constructor
   · intro K hK p ε hε
@@ -91,11 +91,11 @@ private theorem bump_convergence_of_eventually_inner
     obtain ⟨J, hJ⟩ := eventually_atTop.mp (hinner K hK)
     refine ⟨max N J, fun i hi t ht => ?_⟩
     obtain ⟨U, hU, hKU, hUeq⟩ := hJ i ((le_max_right N J).trans hi)
-    have hle : metricDerivNormSupOn (I := I) K p (G₂ i t) (g t) R ≤ ε / 2 := by
-      apply metricDerivNormSupOn_le_of_forall (I := I) K p _ _ R (ε / 2) (by positivity)
+    have hle : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I) K p (G₂ i t) (g t) R ≤ ε / 2 := by
+      apply DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall (I := I) K p _ _ R (ε / 2) (by positivity)
       intro q hq x hx
       rw [metricDerivNorm_eq_of_inner_on_open hU hKU (hUeq t ht) q hx]
-      exact (derivNorm_le_sup (I := I) hK hq (G₁ i t) (g t) R (x := x) hx).trans
+      exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hK hq (G₁ i t) (g t) R (x := x) hx).trans
         (hN i ((le_max_left N J).trans hi) t ht).le
     exact hle.trans_lt (by linarith)
   · intro K hK p ε hε
@@ -132,7 +132,7 @@ theorem BumpMetricConvergence.change_bump_family
     (g := g) h.convergence h.convergencePt hinner
   exact ⟨hconv, hconvPt⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
 
 end
 
@@ -144,7 +144,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
 
 open Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -154,15 +154,15 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {X Y : PointedFlowSeq.{u, uE, uH} (I := I)}
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+  {X Y : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {f g : ℕ → ℕ}
-  {Φ : PointedCGHMaps (I := I) X P f}
-  {Ψ : PointedCGHMaps (I := I) Y P g}
+  {Φ : Foundations.PointedCGHMaps (I := I) X P f}
+  {Ψ : Foundations.PointedCGHMaps (I := I) Y P g}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem BumpMetricConvergence.congr_source_metric
     {R : SmoothRiemannianMetric I P.M}
@@ -210,7 +210,7 @@ theorem BumpMetricConvergence.congr_source_metric
     (g := gInf) h.convergence h.convergencePt hinnerCross
   exact ⟨hconv, hconvPt⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
 
 end
 

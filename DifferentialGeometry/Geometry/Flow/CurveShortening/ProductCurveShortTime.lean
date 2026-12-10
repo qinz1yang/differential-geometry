@@ -3,24 +3,25 @@ module
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSolutionCorrespondence
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.TerminalSolutionExtension
 
+open DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
+
 @[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-namespace ProductCurve
+section
 
 def LocalExistence (B : SmoothMetricWindow (I := I) (M := M) D a b) (lambda : ℝ) : Prop :=
   ∀ t₀ ∈ Ico a b, ∀ c₀ : ProductCurve M, c₀.SmoothOn (I := I) {t₀} →
@@ -76,11 +77,11 @@ theorem localExistence_of_quotientCurveLocalExistence (A : QuotientProductAtlas 
     letI := A.charts
     letI := A.smoothManifold
     ∀ (Bhat : SmoothMetricWindow (I := I.prod 𝓘(ℝ, ℝ))
-        (M := M × Surgery.Topology.Circle) D a b),
+        (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) D a b),
       Bhat.family.metric =
         (fun t => quotientProductMetric A (B.family.metric t) lambda hlambda) →
       curveShorteningLocalExistence (I := I.prod 𝓘(ℝ, ℝ))
-        (M := M × Surgery.Topology.Circle) Bhat →
+        (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) Bhat →
       LocalExistence B lambda := by
   let := A.charts
   let := A.smoothManifold
@@ -90,8 +91,8 @@ theorem localExistence_of_quotientCurveLocalExistence (A : QuotientProductAtlas 
   have himmMap : c₀.map.ImmersedOn (I := I.prod 𝓘(ℝ, ℝ)) {t₀} :=
     (c₀.map_immersedOn_iff (I := I) A hsm₀).mpr himm₀
   let d₀ : SmoothImmersion (I := I.prod 𝓘(ℝ, ℝ))
-      (M := M × Surgery.Topology.Circle) :=
-    SmoothImmersion.slice (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle)
+      (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :=
+    SmoothImmersion.slice (I := I.prod 𝓘(ℝ, ℝ)) (M := M × DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)
       c₀.map hmap himmMap t₀ (by simp)
   obtain ⟨τ, hτ, hτb, c, hc, hinit⟩ := H t₀ ht₀ d₀
   have hc' : c.IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ))
@@ -105,9 +106,9 @@ theorem localExistence_of_quotientCurveLocalExistence (A : QuotientProductAtlas 
   exact ⟨τ, hτ, hτb, ĉ, hĉsol,
     fun z => (hĉmap z t₀ ⟨le_rfl, by linarith⟩).trans (hinit z)⟩
 
-end ProductCurve
+end
 
-namespace ProductCurve
+
 
 variable [IsEmpty M]
 
@@ -122,6 +123,6 @@ theorem localExistence_of_isEmpty
   intro t₀ ht₀ c₀
   exact ((isEmpty_of_isEmpty : IsEmpty (ProductCurve M)).false c₀).elim
 
-end ProductCurve
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

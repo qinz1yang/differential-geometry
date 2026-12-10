@@ -10,7 +10,7 @@ public section
 
 set_option autoImplicit false
 open Set Filter Bundle Manifold MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology Interval
 namespace DifferentialGeometry.RicciFlow
@@ -18,11 +18,11 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [I.Boundaryless] in
 private theorem action_interval_bound
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T A B : ℝ) (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha)
     (hreg : ∀ s ∈ Icc A B, T - s ^ 2 ∈ D.regular) :
@@ -51,7 +51,7 @@ private theorem action_interval_bound
     intervalIntegral.norm_integral_le_of_norm_le_const hbound
 
 private theorem lCost_le_chart_ramp_bdd
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T b c : ℝ) (hc : 0 < c) (hcb : c < b)
     (x p : M) (alpha : ℝ → M)
@@ -133,7 +133,7 @@ private theorem lCost_le_chart_ramp_bdd
   exact hjoin
 
 theorem lCost_lt_event_of_bdd
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T b : ℝ) (hb : 0 < b)
     (hreg : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.regular)
     (x y : M) (alpha : ℝ → M)
@@ -244,7 +244,7 @@ theorem lCost_lt_event_of_bdd
     _ < A := by linarith only [hsmall]
 
 theorem lCost_lt_event_of_rm
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (K T tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ z : M,

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.
 public section
 
 noncomputable section
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff BigOperators RealInnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
@@ -26,13 +26,13 @@ private theorem curvatureOperatorEndomorphismAt_pair_apply_orthonormal
     curvatureOperatorEndomorphismAt (I := I) g x A
       (ContinuousAlternatingMap.elementaryCovector basis.cDualBasis ![i,j])
       ![basis i,basis j] =
-      (A : Tensor0SSpace 4 I x) ![basis i,basis j,basis j,basis i] := by
+      (A : TensorField.Tensor0SSpace 4 I x) ![basis i,basis j,basis j,basis i] := by
   rw [curvatureOperatorEndomorphismAt_elementaryCovector_apply g x basis horth A]
   have hlast := (mem_algebraicCurvatureTensorSubmodule_iff_symmetries.mp A.property).2.1
     (basis i) (basis j) (basis i) (basis j)
   have hvec (v w z u : TangentSpace I x) :
-      tensor04StandardAt (A : Tensor0SSpace 4 I x) v w z u =
-        (A : Tensor0SSpace 4 I x) ![v,w,z,u] := by
+      tensor04StandardAt (A : TensorField.Tensor0SSpace 4 I x) v w z u =
+        (A : TensorField.Tensor0SSpace 4 I x) ![v,w,z,u] := by
     unfold tensor04StandardAt
     congr 1
     funext q
@@ -154,7 +154,7 @@ theorem trace_curvatureOperatorEndomorphismAt_eq_half_metricScalarAt
   obtain ⟨basis, horth⟩ : ∃ basis : Module.Basis
       (Fin (Module.finrank Real (TangentSpace I x))) Real (TangentSpace I x),
       ∀ i j, g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
-    let D := (tangentMetricData (I := I) g x).metric
+    let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
     let _ : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
     let _ : NormedAddCommGroup (TangentSpace I x) :=
       @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore

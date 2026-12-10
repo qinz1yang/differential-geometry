@@ -8,26 +8,25 @@ public section
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
 
 noncomputable section
 
 open Set
 open scoped ContDiff Manifold
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.contDiff_and_continuousOn_iteratedDeriv_sobolev_curve
+theorem contDiff_and_continuousOn_iteratedDeriv_sobolev_curve
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M]
     {P : Type*} [TopologicalSpace P] {S : Set P} {N : ℕ} {T : ℝ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (initial : P → SmoothImmersion (I := I) (M := M))
     (u : P → timeH1 (CircleHsPi g₀ (Fin N) ((1 : ℕ) : ℝ)) T) :
@@ -67,7 +66,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
         refine Eq.trans ?_ (hWu q.1 hq.1 q.2 hq.2)
         apply PiLp.ext
         intro i
-        exact (tensorHsInclusion_trans_apply
+        exact (Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply
           (by norm_num : (1 : ℝ) ≤ (j : ℝ) + 1) hj ((W q) i)).symm)
   let A := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin N => ℝ)).symm
   have hder (j : ℕ) (p : P) (t x : ℝ) :
@@ -92,7 +91,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
     intro q _
     exact hder j q.1 q.2.1 q.2.2
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
@@ -102,19 +101,18 @@ open Set Filter
 open scoped ContDiff Manifold _root_.Topology
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.continuousOn_iteratedDeriv_extChartAt_sobolev_curve
+theorem continuousOn_iteratedDeriv_extChartAt_sobolev_curve
     {P : Type*} [TopologicalSpace P] {S : Set P} {V : Set ℝ} {N : ℕ} {T : ℝ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (initial : P → SmoothImmersion (I := I) (M := M))
     (u : P → timeH1 (CircleHsPi g₀ (Fin N) ((1 : ℕ) : ℝ)) T)
@@ -190,32 +188,31 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   simpa only [Φ, first, ψ, Q, G, c, CurveMap.lift, Function.comp_apply, Fin.val_zero,
     iteratedDeriv_zero] using heq
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolevExponent)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (tensorHsInclusion_fixedAmbientSobolevExponent)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolevExponent_eq_fixedAmbientSobolev)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (fixedAmbientSobolevExponent)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (tensorHsInclusion_fixedAmbientSobolevExponent)
+open DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion (fixedAmbientSobolevExponent_eq_fixedAmbientSobolev)
 
 open Set Filter
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 
-theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuousOn_sobolev_curve_representatives
+theorem exists_continuousOn_sobolev_curve_representatives
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M]
     {P : Type*} [TopologicalSpace P] {S : Set P} {N : ℕ} {T : ℝ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (e : DifferentialGeometry.Topology.LoopSpace.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (initial : P → SmoothImmersion (I := I) (M := M))
     (hinitial : @ContinuousOn P (SmoothImmersion (I := I) (M := M))
@@ -275,21 +272,21 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   have hbasepin : A (fixedAmbientSobolevExponent e g₀ ((k : ℝ) + 2) (initial p)) =
       B (fixedAmbientSobolev e g₀ (initial p)) := by
     change (ContinuousLinearMap.piLpMap 2 (fun _ : Fin N =>
-      tensorHsInclusion (g := g₀) (r := 0) (s := 0) _)) _ = _
-    rw [_root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsInclusion_fixedAmbientSobolevExponent]
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0) _)) _ = _
+    rw [_root_.DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.tensorHsInclusion_fixedAmbientSobolevExponent]
     change fixedAmbientSobolevExponent e g₀ 1 (initial p) =
       (ContinuousLinearMap.piLpMap 2 (fun _ : Fin N =>
-        tensorHsInclusion (g := g₀) (r := 0) (s := 0) _)) _
-    rw [← _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolevExponent_eq_fixedAmbientSobolev, _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsInclusion_fixedAmbientSobolevExponent]
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g₀) (r := 0) (s := 0) _)) _
+    rw [← _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.fixedAmbientSobolevExponent_eq_fixedAmbientSobolev, _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion.tensorHsInclusion_fixedAmbientSobolevExponent]
   have hcorrection : A (R (W k p t)) = L ((u p).toFun t) := by
     rw [← hWpin k p hp t ht]
     apply PiLp.ext
     intro i
-    exact (tensorHsInclusion_trans_apply
+    exact (Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply
       (by have hk := Nat.cast_nonneg (α := ℝ) k; linarith [hk] : (1 : ℝ) ≤ (k : ℝ) + 2)
       (by linarith : (k : ℝ) + 2 ≤ (k : ℝ) + 3) ((W k p t) i)).symm
   rw [hbasepin, hcorrection]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
+end DifferentialGeometry.Geometry.Flow.CurveShortening.SmoothImmersion
 
 end

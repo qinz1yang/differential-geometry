@@ -9,12 +9,10 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall
 
 open Bundle Filter _root_.Manifold Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator (gradientFun)
-open DifferentialGeometry.Analysis.Parabolic
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
@@ -32,11 +30,11 @@ def shiUnitError (d : Nat) (T : Real) : Real :=
   let a : Real := 4
   let U : Real := Real.exp (Lambda * T)
   let Csq := Classical.choose
-    DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_sq
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_sq
   let Ceta := Classical.choose
-    DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_bounds
+    DifferentialGeometry.Analysis.Calculus.Cutoff.Profile.exists_deriv_bounds
   Csq * a ^ 2 * U ^ 2 +
     Ceta * (2 * (dR - 1) * a ^ 2 * U ^ 2 +
       a * U * Real.sqrt ((dR - 1) * Lambda) + a ^ 2 * U ^ 2)
 
-end DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall

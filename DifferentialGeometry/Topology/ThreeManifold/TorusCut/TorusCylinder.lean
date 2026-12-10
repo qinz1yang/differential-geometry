@@ -8,7 +8,6 @@ public import DifferentialGeometry.Topology.FundamentalGroup.Product.Slice
 @[expose] public section
 
 namespace DifferentialGeometry.Topology
-open DifferentialGeometry.Topology
 open scoped ContinuousMap
 noncomputable section
 

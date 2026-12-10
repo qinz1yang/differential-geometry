@@ -10,11 +10,11 @@ noncomputable section
 
 open Set Metric Function
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 universe u v
 
-namespace PointedBallApprox
+
 
 variable {X E Y : Type*} [MetricSpace X] [MetricSpace E] [MetricSpace Y]
 variable {p : X} {a : E} {b : Y} {R ε δ : ℝ}
@@ -27,6 +27,6 @@ theorem toKleinerLottWithFirstCoordinate_toFun
   change (if hx : dist x.val p ≤ R then f.toFun ⟨x.val, hx⟩ else WithLp.toLp 2 (h x.val, b)) = _
   rw [dite_eq_left x.property]
 
-end PointedBallApprox
 
-end DifferentialGeometry.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

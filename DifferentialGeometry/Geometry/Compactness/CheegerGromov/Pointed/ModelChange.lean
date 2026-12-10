@@ -12,7 +12,7 @@ noncomputable section
 
 universe u uE uF uH
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 open scoped _root_.Manifold ContDiff
 
@@ -63,7 +63,7 @@ theorem PointedRiemannianSeq.transContinuousLinearEquiv_obj
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) (e : E ≃L[ℝ] F) (k : ℕ) :
     (X.transContinuousLinearEquiv e).obj k = (X.obj k).transContinuousLinearEquiv e := rfl
 
-def PointedRiemannianConvergenceMaps.transContinuousLinearEquiv
+def Convergence.PointedRiemannianConvergenceMaps.transContinuousLinearEquiv
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps X P subseq) (e : E ≃L[ℝ] F) :
@@ -86,7 +86,7 @@ def PointedRiemannianConvergenceMaps.transContinuousLinearEquiv
   basepoint_map := Phi.basepoint_map
 
 @[simp]
-theorem PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_partialEquiv
+theorem Convergence.PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_partialEquiv
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps X P subseq) (e : E ≃L[ℝ] F) (k : ℕ) :
@@ -94,28 +94,28 @@ theorem PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_partialEquiv
       (Phi.partialDiffeomorph k).toPartialEquiv := rfl
 
 @[simp]
-theorem PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_source
+theorem Convergence.PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_source
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps X P subseq) (e : E ≃L[ℝ] F) (k : ℕ) :
     (Phi.transContinuousLinearEquiv e).source k = Phi.source k := rfl
 
 @[simp]
-theorem PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_target
+theorem Convergence.PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_target
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps X P subseq) (e : E ≃L[ℝ] F) (k : ℕ) :
     (Phi.transContinuousLinearEquiv e).target k = Phi.target k := rfl
 
 @[simp]
-theorem PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_map
+theorem Convergence.PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_map
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps X P subseq) (e : E ≃L[ℝ] F) (k : ℕ) :
     (Phi.transContinuousLinearEquiv e).map k = Phi.map k := rfl
 
 @[simp]
-theorem PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_symm
+theorem Convergence.PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_symm
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps X P subseq) (e : E ≃L[ℝ] F) (k : ℕ) :
@@ -140,7 +140,7 @@ def PointedRiemannianManifold.ofTransContinuousLinearEquiv
     sigmaCompact := P.sigmaCompact
     t2TangentBundle := inferInstance
     basepoint := P.basepoint
-    metric := Diffeomorph.pullbackMetricCross P.metric
+    metric := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross P.metric
       (ContinuousLinearEquiv.toTransContinuousLinearEquiv I P.M e) }
 
 theorem PointedRiemannianManifold.transContinuousLinearEquiv_ofTransContinuousLinearEquiv
@@ -154,13 +154,13 @@ theorem PointedRiemannianManifold.transContinuousLinearEquiv_ofTransContinuousLi
   let _ := t2
   let _ : IsManifold I ∞ M :=
     (ContinuousLinearEquiv.isManifold_transContinuousLinearEquiv_iff (I := I) (M := M) (n := ∞) e).mp smooth
-  have hg : (Diffeomorph.pullbackMetricCross g
+  have hg : (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g
       (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e)).transContinuousLinearEquiv e = g := by
-    rw [SmoothRiemannianMetric.transContinuousLinearEquiv, Diffeomorph.pullbackMetricCross_trans]
+    rw [SmoothRiemannianMetric.transContinuousLinearEquiv, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
     have heq : (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e).symm.trans
         (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e) =
           _root_.Diffeomorph.refl (I.transContinuousLinearEquiv e) M ∞ := by ext x; rfl
-    rw [heq, Diffeomorph.pullbackMetricCross_refl]
+    rw [heq, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
   dsimp only [PointedRiemannianManifold.ofTransContinuousLinearEquiv,
     PointedRiemannianManifold.transContinuousLinearEquiv]
   congr 1
@@ -192,7 +192,7 @@ section InverseMaps
 variable {X : PointedRiemannianSeq.{u, uE, uH} I}
   {P : PointedRiemannianManifold.{u, uE, uH} I} {phi : ℕ → ℕ}
 
-def PointedRiemannianConvergenceMaps.ofTransContinuousLinearEquiv (e : E ≃L[ℝ] F)
+def Convergence.PointedRiemannianConvergenceMaps.ofTransContinuousLinearEquiv (e : E ≃L[ℝ] F)
     (Phi : PointedRiemannianConvergenceMaps (X.transContinuousLinearEquiv e)
       (P.transContinuousLinearEquiv e) phi) : PointedRiemannianConvergenceMaps X P phi where
   partialDiffeomorph k := (Phi.partialDiffeomorph k).ofTransContinuousLinearEquiv e e
@@ -200,16 +200,16 @@ def PointedRiemannianConvergenceMaps.ofTransContinuousLinearEquiv (e : E ≃L[�
   base_mem := Phi.base_mem
   basepoint_map := Phi.basepoint_map
 
-@[simp] theorem PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_ofTransContinuousLinearEquiv
+@[simp] theorem Convergence.PointedRiemannianConvergenceMaps.transContinuousLinearEquiv_ofTransContinuousLinearEquiv
     (e : E ≃L[ℝ] F)
     (Phi : PointedRiemannianConvergenceMaps (X.transContinuousLinearEquiv e)
       (P.transContinuousLinearEquiv e) phi) :
     (Phi.ofTransContinuousLinearEquiv e).transContinuousLinearEquiv e = Phi := rfl
 
-@[simp] theorem PointedRiemannianConvergenceMaps.ofTransContinuousLinearEquiv_transContinuousLinearEquiv
+@[simp] theorem Convergence.PointedRiemannianConvergenceMaps.ofTransContinuousLinearEquiv_transContinuousLinearEquiv
     (Phi : PointedRiemannianConvergenceMaps X P phi) (e : E ≃L[ℝ] F) :
     (Phi.transContinuousLinearEquiv e).ofTransContinuousLinearEquiv e = Phi := rfl
 
 end InverseMaps
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

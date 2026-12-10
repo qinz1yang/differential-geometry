@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
 public section
 
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -17,19 +17,18 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Function Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Filter Function Manifold DifferentialGeometry.Geometry.TensorField
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Laplacian
 
-open Exponential
-open Variation
-open VolumeComparison
-open CovariantDerivativeAlong
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -39,8 +38,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -51,22 +50,22 @@ theorem branchDeriv2_zero
     {hEnorm : ∀ (x : M) (w : TangentSpace I x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))}
     {p : M}
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    (B : Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p)
     {x : TangentSpace I p} {t : Real}
     (ht : 0 < t)
     (hsrc : t • (x : E) ∈ B.hom.source) :
     (deriv^[2]
       (fun s : Real =>
-        branchRadius (I := I) g B
+        Inverse.branchRadius (I := I) g B
           (intrinsicGeodesic (I := I) g hEnorm p x s))) t = 0 := by
   let f : Real → Real := fun s =>
-    branchRadius (I := I) g B
+    Inverse.branchRadius (I := I) g B
       (intrinsicGeodesic (I := I) g hEnorm p x s)
   let a : Real := Real.sqrt (g.inner p x x)
   let ℓ : Real → Real := fun s => s * a
   have hray : f =ᶠ[𝓝 t] ℓ := by
     simpa only [f, ℓ, a] using
-      branchRadius_ray (I := I) B ht hsrc
+      Inverse.branchRadius_ray (I := I) B ht hsrc
   calc
     (deriv^[2] f) t = (deriv^[2] ℓ) t :=
       Filter.EventuallyEq.deriv_eq hray.deriv
@@ -83,47 +82,47 @@ theorem branchHess_radial
     {hEnorm : ∀ (x : M) (w : TangentSpace I x),
       ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))}
     {p : M}
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    (B : Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p)
     {u : TangentSpace I p}
     (hu : (u : E) ∈ B.hom.source)
     (hu_pos : 0 < g.inner p u u) :
     let γ : Real → M :=
       intrinsicGeodesic (I := I) g hEnorm p u
     hessFun (I := I) g
-        (branchRadius (I := I) g B)
-        (γ 1) (curveVelocity (I := I) γ 1)
-        (curveVelocity (I := I) γ 1) = 0 := by
+        (Inverse.branchRadius (I := I) g B)
+        (γ 1) (ParallelTransport.curveVelocity (I := I) γ 1)
+        (ParallelTransport.curveVelocity (I := I) γ 1) = 0 := by
   dsimp only
   let γ : Real → M :=
     intrinsicGeodesic (I := I) g hEnorm p u
   obtain ⟨U, hUopen, hqU, hrU⟩ :=
-    branchRadius_open (I := I) B hu hu_pos
+    Inverse.branchRadius_open (I := I) B hu hu_pos
   have hγ : ContMDiff 𝓘(Real, Real) I ∞ γ := by
     apply contMDiffOn_univ.mp
-    refine Geodesic.isGeodesicOn_contMDiffOn_infty
+    refine Geodesic.Chart.isGeodesicOn_contMDiffOn_infty
       (I := I) g isOpen_univ ?_ ?_
     · exact
         (intrinsicGeodesic_isGeodesic (I := I) g hEnorm p u).isGeodesicOn
           Set.univ
     · exact
         (intrinsicGeodesic_continuous (I := I) g hEnorm p u).continuousOn
-  have hgeo : Geodesic.IsGeodesic (I := I) g γ := by
+  have hgeo : Geodesic.Equation.IsGeodesic (I := I) g γ := by
     simpa only [γ] using
       intrinsicGeodesic_isGeodesic (I := I) g hEnorm p u
   have hqU' : γ 1 ∈ U := by
     convert hqU using 1
     rfl
   have htrace :=
-    deriv2_comp_geo_on (I := I) g hUopen hrU hγ hgeo hqU'
+    Hessian.deriv2_comp_geo_on (I := I) g hUopen hrU hγ hgeo hqU'
   have hu1 :
       (1 : Real) • (u : E) ∈ B.hom.source := by
     simpa only [one_smul] using hu
   have hzero :
       (deriv^[2]
-        (branchRadius (I := I) g B ∘ γ)) 1 = 0 := by
+        (Inverse.branchRadius (I := I) g B ∘ γ)) 1 = 0 := by
     have hfun :
-        branchRadius (I := I) g B ∘ γ =
-          fun s ↦ branchRadius (I := I) g B
+        Inverse.branchRadius (I := I) g B ∘ γ =
+          fun s ↦ Inverse.branchRadius (I := I) g B
             (intrinsicGeodesic (I := I) g hEnorm p u s) := by
       funext s
       rfl
@@ -136,9 +135,9 @@ theorem branchHess_radial
 theorem branchLap_eq_mean
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {p : M}
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    (B : Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p)
     (u : TangentSpace I p)
     (v : ι → TangentSpace I p)
     (hu : (u : E) ∈ B.hom.source)
@@ -150,27 +149,27 @@ theorem branchLap_eq_mean
     let γ : Real → M :=
       intrinsicGeodesic (I := I) g hEnorm p u
     let V := fun i =>
-      intrinsicJacobi (I := I) g hEnorm p u (v i)
+      Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
     laplacian (I := I) (leviCivitaConnection (I := I) g) g
-        (branchRadius (I := I) g B) (γ 1)
+        (Inverse.branchRadius (I := I) g B) (γ 1)
       =
-        curveMean (I := I) g γ V 1 /
+        Variation.Jacobi.curveMean (I := I) g γ V 1 /
           Real.sqrt (g.inner p u u) := by
   classical
   dsimp only
   let γ : Real → M :=
     intrinsicGeodesic (I := I) g hEnorm p u
   let V := fun i =>
-    intrinsicJacobi (I := I) g hEnorm p u (v i)
+    Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
   let q : M := γ 1
-  let Z : TangentSpace I q := curveVelocity (I := I) γ 1
+  let Z : TangentSpace I q := ParallelTransport.curveVelocity (I := I) γ 1
   let Hess :
       Tensor0SSpace
         (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 2 q :=
-    hessTensorAt (I := I) g (branchRadius (I := I) g B) q
+    hessTensorAt (I := I) g (Inverse.branchRadius (I := I) g B) q
   obtain ⟨U, hUopen, hqU, hrU⟩ :=
-    branchRadius_open (I := I) B hu hu_pos
+    Inverse.branchRadius_open (I := I) B hu hu_pos
   have hqU' : q ∈ U := by
     convert hqU using 1
     rfl
@@ -183,11 +182,11 @@ theorem branchLap_eq_mean
     intro i
     have hp :
         g.inner q Z (V i 1) = g.inner p u (v i) := by
-      convert intrinsicJacobi_perp (I := I) g hEnorm p u (v i) using 1
+      convert Variation.intrinsicJacobi_perp (I := I) g hEnorm p u (v i) using 1
       rfl
     exact hp.trans (hperp i)
   have hLI : LinearIndependent Real fun i => V i 1 := by
-    simpa only [V] using intrinsicJacobi_li (I := I) B hu v hv
+    simpa only [V] using Variation.intrinsicJacobi_li (I := I) B hu v hv
   have hsplit :=
     trace_eq_line_add (I := I) g Z (fun i => V i 1) Hess
       hZ hperp_end hLI hcard
@@ -206,15 +205,15 @@ theorem branchLap_eq_mean
     ext i j
     simp only [A, Hess, Matrix.smul_apply, curveMixedGram, Matrix.of_apply,
       hessTensorAt_apply]
-    rw [branchHess_shape (I := I) B hu hu_pos (hperp i) (hperp j)]
+    rw [Variation.branchHess_shape (I := I) B hu hu_pos (hperp i) (hperp j)]
     simp only [γ, V, smul_eq_mul]
     rw [div_eq_mul_inv, mul_comm]
   have hmean :
       Matrix.trace (G⁻¹ * A) =
-        curveMean (I := I) g γ V 1 /
+        Variation.Jacobi.curveMean (I := I) g γ V 1 /
           Real.sqrt (g.inner p u u) := by
     rw [hA, Matrix.mul_smul, Matrix.trace_smul]
-    simp only [smul_eq_mul, curveMean, curveShape, div_eq_mul_inv]
+    simp only [smul_eq_mul, Variation.Jacobi.curveMean, Variation.Jacobi.curveShape, div_eq_mul_inv]
     change
       (Real.sqrt (g.inner p u u))⁻¹ *
           Matrix.trace
@@ -273,12 +272,12 @@ private lemma metric_smul_right
 
 theorem intrinsicJacobi_smul
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (x w : E) (t s : Real) :
-    (intrinsicJacobi (I := I) g hEnorm p
+    (Variation.intrinsicJacobi (I := I) g hEnorm p
         (show TangentSpace I p from t • x)
         (show TangentSpace I p from t • w) s : E) =
-      intrinsicJacobi (I := I) g hEnorm p
+      Variation.intrinsicJacobi (I := I) g hEnorm p
         (show TangentSpace I p from x)
         (show TangentSpace I p from w) (t * s) := by
   have hfun :
@@ -314,16 +313,16 @@ theorem intrinsicJacobi_smul
             (show TangentSpace I p from x + r • w) (t * s) := by
               exact intrinsicGeodesic_smul (I := I) g hEnorm p
                 (show TangentSpace I p from x + r • w) (t * s)
-  unfold intrinsicJacobi
+  unfold Variation.intrinsicJacobi
   rw [hfun]
   rfl
 
 theorem radialLap_eq_mean
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {p : M}
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    (B : Inverse.Branch.ExponentialInverseBranch (I := I) g hEnorm p)
     (x : E) (v : ι → E) (t : Real)
     (ht : 0 < t)
     (hx_pos : 0 < g.inner p x x)
@@ -334,40 +333,40 @@ theorem radialLap_eq_mean
       Fintype.card ι = Module.finrank Real E - 1) :
     let γ := radialCurve (I := I) g p x
     let V := fun i =>
-      radialJacobiField (I := I) g p x (v i)
+      Variation.radialJacobiField (I := I) g p x (v i)
     laplacian (I := I) (leviCivitaConnection (I := I) g) g
-        (branchRadius (I := I) g B) (γ t)
+        (Inverse.branchRadius (I := I) g B) (γ t)
       =
-        curveMean (I := I) g γ V t /
+        Variation.Jacobi.curveMean (I := I) g γ V t /
           Real.sqrt (g.inner p x x) := by
   classical
   dsimp only
   let γR : Real → M := radialCurve (I := I) g p x
-  let VR := fun i => radialJacobiField (I := I) g p x (v i)
+  let VR := fun i => Variation.radialJacobiField (I := I) g p x (v i)
   let γI : Real → M :=
     intrinsicGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from x)
   let VI := fun i =>
-    intrinsicJacobi (I := I) g hEnorm p
+    Variation.intrinsicJacobi (I := I) g hEnorm p
       (show TangentSpace I p from x)
       (show TangentSpace I p from v i)
   let γT : Real → M :=
     intrinsicGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from t • x)
   let VT := fun i =>
-    intrinsicJacobi (I := I) g hEnorm p
+    Variation.intrinsicJacobi (I := I) g hEnorm p
       (show TangentSpace I p from t • x)
       (show TangentSpace I p from t • v i)
   have hγRI : γR =ᶠ[𝓝 t] γI := by
     simpa only [γR, γI] using!
       Filter.Eventually.of_forall (fun s =>
-        congrFun (radialCurve_eq_intrinsicGeodesic (I := I) g hEnorm p x) s)
+        congrFun (Intrinsic.radialCurve_eq_intrinsicGeodesic (I := I) g hEnorm p x) s)
   have hVRI (i : ι) :
       ∀ᶠ s in 𝓝 t, (VR i s : E) = (VI i s : E) := by
     simpa only [VR, VI] using!
       Filter.Eventually.of_forall (fun s =>
         (congrArg (fun z : TangentBundle I M => (z.snd : E))
-          (congrFun (intrinsicJacobi_eq_radialJacobiField (I := I)
+          (congrFun (Variation.intrinsicJacobi_eq_radialJacobiField (I := I)
             g hEnorm p x (v i)) s)).symm)
   have hGramRI :
       curveGram (I := I) g γR VR t =
@@ -387,13 +386,13 @@ theorem radialLap_eq_mean
     have hγt := hγRI.eq_of_nhds
     have hVj := Filter.EventuallyEq.eq_of_nhds (hVRI j)
     have hDi :=
-      covDerivAlong_congr_curve (I := I) g (VR i) (VI i)
+      ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g (VR i) (VI i)
         hγRI (hVRI i)
     rw [hγt]
     exact congrArg₂ (fun a b : E => g.inner (γI t) a b) hDi hVj
   have hMeanRI :
-      curveMean (I := I) g γR VR t =
-        curveMean (I := I) g γI VI t := by
+      Variation.Jacobi.curveMean (I := I) g γR VR t =
+        Variation.Jacobi.curveMean (I := I) g γI VI t := by
     change Matrix.trace
         ((curveGram (I := I) g γR VR t)⁻¹ *
           curveMixedGram (I := I) g γR VR t) =
@@ -437,7 +436,7 @@ theorem radialLap_eq_mean
       exact hVT i s
     rw [hγfun, hVfun]
     have hscale :=
-      covDeriv_comp_mul (I := I) g γI (VI i) t 1
+      ParallelTransport.Derivative.covDeriv_comp_mul (I := I) g γI (VI i) t 1
     rw [mul_one] at hscale
     exact hscale
   have hMixedT :
@@ -457,9 +456,9 @@ theorem radialLap_eq_mean
     rw [hDi, (g.inner (γI t)).map_smul,
       smul_apply, smul_eq_mul]
   have hMeanT :
-      curveMean (I := I) g γT VT 1 =
-        t * curveMean (I := I) g γI VI t := by
-    rw [curveMean, curveMean, curveShape, curveShape, hGramT, hMixedT,
+      Variation.Jacobi.curveMean (I := I) g γT VT 1 =
+        t * Variation.Jacobi.curveMean (I := I) g γI VI t := by
+    rw [Variation.Jacobi.curveMean, Variation.Jacobi.curveMean, Variation.Jacobi.curveShape, Variation.Jacobi.curveShape, hGramT, hMixedT,
       Matrix.mul_smul, Matrix.trace_smul]
     simp only [smul_eq_mul]
   have hu_pos :
@@ -483,9 +482,9 @@ theorem radialLap_eq_mean
       hperp i, mul_zero, mul_zero]
   have hbranch :
       laplacian (I := I) (leviCivitaConnection (I := I) g) g
-          (branchRadius (I := I) g B) (γT 1)
+          (Inverse.branchRadius (I := I) g B) (γT 1)
         =
-          curveMean (I := I) g γT VT 1 /
+          Variation.Jacobi.curveMean (I := I) g γT VT 1 /
             Real.sqrt (g.inner p (t • x) (t • x)) := by
     simpa only [γT, VT] using
       branchLap_eq_mean (I := I) g hEnorm B
@@ -498,7 +497,7 @@ theorem radialLap_eq_mean
         (show TangentSpace I p from t • x) =
       intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from t • x) 1
-    exact (congrFun (expMap_eq_expMapIntrinsic (I := I) g hEnorm p) (t • x)).trans
+    exact (congrFun (Intrinsic.expMap_eq_expMapIntrinsic (I := I) g hEnorm p) (t • x)).trans
       (expMapIntrinsic_def (I := I) g hEnorm p
         (show TangentSpace I p from t • x))
   have hinnerT :
@@ -514,12 +513,12 @@ theorem radialLap_eq_mean
       Real.sqrt_sq_eq_abs, abs_of_pos ht]
   change
     laplacian (I := I) (leviCivitaConnection (I := I) g) g
-        (branchRadius (I := I) g B) (γR t) =
-      curveMean (I := I) g γR VR t /
+        (Inverse.branchRadius (I := I) g B) (γR t) =
+      Variation.Jacobi.curveMean (I := I) g γR VR t /
         Real.sqrt (g.inner p x x)
   rw [hend, hbranch, hMeanT, ← hMeanRI, hsqrt]
   field_simp [ht.ne', (Real.sqrt_pos.2 hx_pos).ne']
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.Laplacian

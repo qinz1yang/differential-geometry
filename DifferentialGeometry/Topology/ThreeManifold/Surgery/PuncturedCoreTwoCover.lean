@@ -20,22 +20,22 @@ noncomputable section
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
 
 universe u
 
-namespace TubeSystem
+section
 
 variable {M : Type u} [TopologicalSpace M] (T : TubeSystem M)
 
 section Alignment
 
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (T : TubeSystem M)
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem puncturedCoreComponent_eq_connectedComponent
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     [LocallyConnectedSpace ↥T.core] (c : ConnectedComponents ↥T.core) :
     ∃ u : ↥T.puncturedCore, T.puncturedCoreComponent c = connectedComponent u := by
   classical
@@ -135,9 +135,9 @@ theorem puncturedCoreComponent_eq_connectedComponent
   exact ⟨_, Set.Subset.antisymm (hpre.subset_connectedComponent hu)
     (hclopen.connectedComponent_subset hu)⟩
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem simplyConnectedSpace_puncturedCoreComponent_of_simplyConnectedSpace
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     [LocallyConnectedSpace ↥T.core] [SimplyConnectedSpace ↥T.puncturedCore]
     (c : ConnectedComponents ↥T.core) :
     SimplyConnectedSpace ↥(T.puncturedCoreComponent c) := by
@@ -145,10 +145,10 @@ theorem simplyConnectedSpace_puncturedCoreComponent_of_simplyConnectedSpace
   rw [hu, PreconnectedSpace.connectedComponent_eq_univ u]
   exact (Homeomorph.Set.univ ↥T.puncturedCore).toHomotopyEquiv.simplyConnectedSpace
 
-omit [IsManifold ThreeModel ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] in
 theorem simplyConnectedSpace_puncturedCoreComponent_of_isEmpty_index
     [LocallyConnectedSpace ↥T.core] [IsEmpty T.Index] [SimplyConnectedSpace M]
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
     (c : ConnectedComponents ↥T.core) :
     SimplyConnectedSpace ↥(T.puncturedCoreComponent c) :=
   @simplyConnectedSpace_puncturedCoreComponent_of_simplyConnectedSpace M _ _ _
@@ -159,17 +159,17 @@ end Alignment
 
 section CutChain
 
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] (T : TubeSystem M)
 
 end CutChain
 
-end TubeSystem
+end
 
 namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : Surgery.SmoothCutCapTransition P Q D N)
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem

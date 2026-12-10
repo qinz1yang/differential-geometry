@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -21,10 +21,10 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_fibrePlugPiece :
     ∃ (P : CompactCarrier.{u}) (v : Fin 2 → PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞),
-      Nonempty (RawGraphPresentation P) ∧ P.kind = .withBoundary ∧ ConnectedSpace P.Carrier ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation P) ∧ P.kind = .withBoundary ∧ ConnectedSpace P.Carrier ∧
       (∀ t, closedBall 0 2 ⊆ (v t).source) ∧
       (∀ t, (v t).target ⊆ (𝓡∂ 3).interior solidSet.{u}) ∧
-      ∀ {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+      ∀ {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
         (X : SphereCutCapped W S E)
         (F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞),
         F.source = (⋃ j, range (X.capping.cap j))ᶜ →
@@ -101,8 +101,8 @@ theorem PieceFold.image_boundary_of_placedLifts {W : CompactCarrier.{u}} {Q : Co
 
 theorem exists_fibrePlugPiece_boundaryImage :
     ∃ (P : CompactCarrier.{u}) (v : Fin 2 → PartialDiffeomorph (𝓡 3) (𝓡∂ 3) E3 solidSet.{u} ∞),
-      Nonempty (RawGraphPresentation P) ∧ (∀ t, closedBall 0 2 ⊆ (v t).source) ∧
-      ∀ {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation P) ∧ (∀ t, closedBall 0 2 ⊆ (v t).source) ∧
+      ∀ {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
         (X : SphereCutCapped W S E)
         (F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞),
         F.source = (⋃ j, range (X.capping.cap j))ᶜ →

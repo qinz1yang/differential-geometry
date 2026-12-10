@@ -12,7 +12,7 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-  DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature.CurvatureRadius DifferentialGeometry.Geometry.Comparison
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 universe u

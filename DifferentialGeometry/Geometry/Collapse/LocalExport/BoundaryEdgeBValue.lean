@@ -11,14 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem edgeB_value_of_meet {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
@@ -64,11 +64,11 @@ theorem edgeB_value_of_meet {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   obtain ⟨hs1, hs2, hdij, hsub⟩ :=
-    edge_comparison_list_edge_bounds F.lipschitz_scale hri hrj hΔ hLΛ' hm
+    DifferentialGeometry.Geometry.Metric.edge_comparison_list_edge_bounds F.lipschitz_scale hri hrj hΔ hLΛ' hm
   have hiU : i ∈ U₁ := F.edgeB_domain i hi (mem_ball_self (by positivity))
   have hsec := F.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hσL i hiU
-  have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 ν :=
-    @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
+  have hno : ¬ @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 ν :=
+    @DifferentialGeometry.Geometry.Metric.Approximation.not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i Δ b s ν (F.edgeB.strong i hi) hb6 hs6 hν1
   obtain ⟨Yj, mYj, qj, fj, hcj0, hvalj⟩ := F.edgeB.exists_split hj
   obtain ⟨Yi, mYi, qi, fi, hci0, hvali⟩ := F.edgeB.exists_split hi

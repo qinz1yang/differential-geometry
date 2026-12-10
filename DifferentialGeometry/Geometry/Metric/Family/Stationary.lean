@@ -9,14 +9,14 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
+
+
 
 open _root_.Bundle Manifold MeasureTheory Set Filter
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -36,7 +36,7 @@ noncomputable def stationaryMetricFamily
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 lemma metricFamilySmoothOn_stationary
-    (g : SmoothRiemannianMetric I M) (D : RealTimeInterval) :
+    (g : SmoothRiemannianMetric I M) (D : Analysis.TimeInterval.RealTimeInterval) :
     MetricFamilySmoothOn (I := I) (M := M) D (stationaryMetricFamily g).metric where
   coeff x X Y := by
     simpa [stationaryMetricFamily] using
@@ -47,7 +47,7 @@ lemma metricFamilySmoothOn_stationary
   metricTensor_cont := by
     have hconst : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
         (fun t x => metricTensorField (I := I) g x) := by
-      apply DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet_of_chartBasisComp
+      apply DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet_of_chartBasisComp
         (N := fun x₀ => (trivializationAt E (TangentSpace I) x₀).baseSet)
         (hN := fun x₀ => (Trivialization.open_baseSet _).mem_nhds
           (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x₀))
@@ -56,20 +56,20 @@ lemma metricFamilySmoothOn_stationary
           (fun q : {t : ℝ // t ∈ D.carrier} × M =>
             metricTensorField (I := I) g q.2
               (fun k : Fin 2 =>
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
                   (I := I) x₀ (idx k) q.2)) =
           fun q : {t : ℝ // t ∈ D.carrier} × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
               (I := I) g x₀ q.2 (idx 0) (idx 1) := by
         funext q
         rw [metricTensorField_apply,
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
       rw [heq]
       have hcont : ContinuousOn (fun x : M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x₀ x
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x₀ x
             (idx 0) (idx 1))
           (trivializationAt E (TangentSpace I) x₀).baseSet :=
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn
           (I := I) g x₀ (idx 0) (idx 1)).continuousOn
       have hproj : ContinuousOn (fun q : {t : ℝ // t ∈ D.carrier} × M => q.2)
           {q : {t : ℝ // t ∈ D.carrier} × M |
@@ -97,6 +97,6 @@ lemma metricFamilySmoothOn_stationary
         fun p : ℝ × M => p.2) (D.regular ×ˢ u)
     exact hcomp
 
-end Curvature
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.Family

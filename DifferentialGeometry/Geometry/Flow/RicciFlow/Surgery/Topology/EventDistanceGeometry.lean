@@ -30,11 +30,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem scalar_data_transport
-    {P Q : OrientedThreeStage.{u}} {α : Type u} [TopologicalSpace α]
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {α : Type u} [TopologicalSpace α]
     {U V : TopologicalSpace.Opens P.Carrier} (hU : U = V)
     {old old' : Set α} (hold : old = old')
-    {g : SmoothRiemannianMetric ThreeModel U}
-    {g' : SmoothRiemannianMetric ThreeModel V} (hg : HEq g g')
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U}
+    {g' : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V} (hg : HEq g g')
     {output output' : Q.Metric} (hout : output = output')
     {i : C(old, U)} {i' : C(old', V)} (hi : HEq i i')
     {o : C(old, Q.Carrier)} {o' : C(old', Q.Carrier)} (ho : HEq o o')
@@ -55,9 +55,9 @@ private theorem scalar_data_transport
   cases eq_of_heq ho
   exact h
 
-theorem MetricCutCapEvent.HasUniformDistanceScalar.oldTerminal_edist_le
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {C : ℝ≥0}
-    {E : MetricCutCapEvent P Q a s} (h : E.HasUniformDistanceScalar C)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.HasUniformDistanceScalar.oldTerminal_edist_le
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {C : ℝ≥0}
+    {E : EventData.MetricCutCapEvent P Q a s} (h : E.HasUniformDistanceScalar C)
     (z w : E.old) :
     riemannianEDistOf E.terminal.metric (E.oldTerminal z) (E.oldTerminal w) ≤
       (C : ℝ≥0∞) * riemannianEDistOf E.outputMetric (E.oldOutput z) (E.oldOutput w) := by
@@ -68,9 +68,9 @@ theorem MetricCutCapEvent.HasUniformDistanceScalar.oldTerminal_edist_le
     C (fun p => riemannianEDistOf_self E.terminal.metric p)
     (fun p N => h p N) z w
 
-theorem MetricCutCapEvent.SamePresentation.hasUniformDistanceScalar
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ} {C : ℝ≥0}
-    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.SamePresentation.hasUniformDistanceScalar
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ} {C : ℝ≥0}
+    {E : EventData.MetricCutCapEvent P Q a s} {F : EventData.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F) (h : E.HasUniformDistanceScalar C) :
     F.HasUniformDistanceScalar C := by
   cases R.incomingStage_eq
@@ -107,21 +107,21 @@ universe u
 
 namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
 
-theorem regularCrossing_oldOutput_of_isInteriorPoint (w : E.old)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.regularCrossing_oldOutput_of_isInteriorPoint (w : E.old)
     (hw : letI : ChartedSpace (EuclideanHalfSpace 3) E.old := E.oldCharts
       (𝓡∂ 3).IsInteriorPoint w) :
     E.RegularCrossing w.1.1 (E.oldOutput w) :=
   ⟨w, hw, rfl, rfl⟩
 
-theorem retainedBoundary_of_presentation_cap_eq_inl {b : E.transition.trace.tubes.Boundary}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.retainedBoundary_of_presentation_cap_eq_inl {b : E.transition.trace.tubes.Boundary}
     {z : Topology.Manifold.ThreeBall} {q : Q.Carrier}
     (h : E.transition.trace.presentation (E.transition.trace.capping.cap b z) = Sum.inl q) :
     E.RetainedBoundary b := by
   intro y
   have : ConnectedSpace Topology.Manifold.ThreeBall := isConnected_iff_connectedSpace.mp
-    ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩)
+    ((convex_closedBall (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 1).isConnected ⟨0, by simp⟩)
   have hpre : IsPreconnected (range
       (E.transition.trace.presentation ∘ E.transition.trace.capping.cap b)) :=
     isPreconnected_range
@@ -135,7 +135,7 @@ theorem retainedBoundary_of_presentation_cap_eq_inl {b : E.transition.trace.tube
   change _ = E.transition.trace.presentation (E.transition.trace.capping.cap b _)
   rw [E.transition.trace.capping.boundary_eq, Homeomorph.apply_symm_apply]
 
-theorem exists_retained_cap_of_not_regularCrossing
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.exists_retained_cap_of_not_regularCrossing
     (hOld : E.old = E.transition.trace.retainedCore) {q : Q.Carrier}
     (hq : ∀ p : P.Carrier, ¬ E.RegularCrossing p q) :
     ∃ (b : E.RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
@@ -179,7 +179,7 @@ end MetricCutCapEvent
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {j : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {j : Fin H.eventCount} {p : CutoffParameters}
 
 theorem exists_cap_of_not_regularCrossing_target (R : GeometricCutoffRecord H j p)
     {q : (H.stage j.succ).Carrier}
@@ -205,7 +205,7 @@ end GeometricCutoffRecord
 
 namespace ObservedHistory
 
-theorem exists_latest_event_without_regularCrossing (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_latest_event_without_regularCrossing (H : EventData.ObservedHistory.{u})
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) (y : (H.stage last).Carrier)
     (hy : IsEmpty (BackwardPointTrace H first last hle y)) :
     ∃ (j : Fin H.eventCount) (_ : first ≤ j.castSucc) (hl : j.succ ≤ last)
@@ -232,7 +232,7 @@ theorem exists_latest_event_without_regularCrossing (H : ObservedHistory.{u})
     ⟨Finset.mem_univ _, hf, j.castSucc_lt_succ.le.trans hkl, ⟨A.prepend p' hp'⟩⟩
   exact (not_le_of_gt j.castSucc_lt_succ) (hmin _ hmem)
 
-theorem exists_cap_capture (H : ObservedHistory.{u}) {p : CutoffParameters}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_cap_capture (H : EventData.ObservedHistory.{u}) {p : CutoffParameters}
     (records : ∀ j, GeometricCutoffRecord H j p)
     (hcan : ∀ j b, ((records j).static b).hasCanonicalWindow)
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) (y : (H.stage last).Carrier)
@@ -240,12 +240,12 @@ theorem exists_cap_capture (H : ObservedHistory.{u}) {p : CutoffParameters}
     ∃ (j : Fin H.eventCount) (_ : first ≤ j.castSucc) (hl : j.succ ≤ last)
       (A : BackwardPointTrace H j.succ last hl y)
       (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
-      (x : standardCapWindow p.modelRadius),
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       (∀ p' : (H.stage j.castSucc).Carrier,
         ¬ (H.event j).RegularCrossing p' (A.point j.succ le_rfl hl)) ∧
       A.point j.succ le_rfl hl =
         ((records j).static b).inclusion (((records j).static b).witness.cap z) ∧
-      ‖x.1‖ ≤ StandardCap.transitionEnd ∧
+      ‖x.1‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       A.point j.succ le_rfl hl = ((records j).static b).window x := by
   obtain ⟨j, hf, hl, A, hno⟩ := H.exists_latest_event_without_regularCrossing hle y hy
   obtain ⟨b, z, hz⟩ := (records j).exists_cap_of_not_regularCrossing_target hno

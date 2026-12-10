@@ -25,11 +25,11 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap Bornology
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace Tensor0SRiemannian
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart
 
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -40,11 +40,11 @@ lemma chartGramMatrix_inv_entry_contMDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ i j)
+      (fun b : M => (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b)⁻¹ i j)
       (trivializationAt E (TangentSpace I) α).baseSet := by
   classical
   let A : M → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun b r c => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b r c
+    fun b r c => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b r c
   have hA : ContMDiffOn I 𝓘(ℝ, Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → ℝ) ∞ A
       (trivializationAt E (TangentSpace I) α).baseSet := by
@@ -52,21 +52,21 @@ lemma chartGramMatrix_inv_entry_contMDiffOn
     intro r
     rw [contMDiffOn_pi_module_iff]
     intro c
-    exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn
+    exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn
       (I := I) g α r c
   have hpos : ∀ b ∈ (trivializationAt E (TangentSpace I) α).baseSet,
       (Matrix.of (A b)).PosDef := by
     intro b hb
     have hmat : Matrix.of (A b) =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b := by
       ext r c
       rw [Matrix.of_apply]
     rw [hmat]
-    exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α hb
+    exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef (I := I) g α hb
   convert ContMDiffOn.matrix_inv_entry A hA hpos i j using 1
   funext b
   have hmat : Matrix.of (A b) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b := by
     ext r c
     rw [Matrix.of_apply]
   rw [hmat]
@@ -79,10 +79,10 @@ noncomputable def chartTensorInnerPointwise0s :
       S (fun i => Fin.elim0 i) * T (fun i => Fin.elim0 i)
   | s + 1, g, α, b, S, T =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ i j *
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b)⁻¹ i j *
           chartTensorInnerPointwise0s s g α b
-            (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+            (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
 
 lemma chartTensorInnerPointwise_0s_zero
     (g : SmoothRiemannianMetric I M) (α b : M)
@@ -95,10 +95,10 @@ lemma chartTensorInnerPointwise_0s_succ
     (S T : ContinuousMultilinearMap ℝ (fun _ : Fin (s + 1) => E) ℝ) :
     chartTensorInnerPointwise0s (I := I) (M := M) (s + 1) g α b S T =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ i j *
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b)⁻¹ i j *
           chartTensorInnerPointwise0s (I := I) (M := M) s g α b
-            (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := rfl
+            (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) := rfl
 
 lemma chartTensorInnerPointwise_0s_contMDiffOn
     (g : SmoothRiemannianMetric I M) (α : M) :
@@ -128,10 +128,10 @@ lemma chartTensorInnerPointwise_0s_contMDiffOn
             = fun b : M =>
               ∑ i : Fin (Module.finrank ℝ E),
                 ∑ j : Fin (Module.finrank ℝ E),
-                  (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ i j *
+                  (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b)⁻¹ i j *
                     chartTensorInnerPointwise0s (I := I) (M := M) s g α b
-                      (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-                      (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := by
+                      (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+                      (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) := by
         funext b
         rw [chartTensorInnerPointwise_0s_succ]
       rw [heq]
@@ -140,8 +140,8 @@ lemma chartTensorInnerPointwise_0s_contMDiffOn
       refine ContMDiffOn.mul ?_ ?_
       · exact chartGramMatrix_inv_entry_contMDiffOn (I := I) g α i j
       · exact ih
-          (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-          (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+          (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+          (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
 
 lemma chartTensorInnerPointwise_0s_add_left
     (g : SmoothRiemannianMetric I M) (α b : M) (s : ℕ)
@@ -164,9 +164,9 @@ lemma chartTensorInnerPointwise_0s_add_left
       refine Finset.sum_congr rfl ?_
       intro j _
       have hcurry :
-          (S₁ + S₂).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-            S₁.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) +
-              S₂.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
+          (S₁ + S₂).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+            S₁.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) +
+              S₂.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
         ext m
         simp [ContinuousMultilinearMap.curryLeft_apply,
               add_apply]
@@ -192,8 +192,8 @@ lemma chartTensorInnerPointwise_0s_smul_left
       refine Finset.sum_congr rfl ?_
       intro j _
       have hcurry :
-          (c • S).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-            c • S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
+          (c • S).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+            c • S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
         ext m
         simp [ContinuousMultilinearMap.curryLeft_apply,
               smul_apply]
@@ -221,9 +221,9 @@ lemma chartTensorInnerPointwise_0s_add_right
       refine Finset.sum_congr rfl ?_
       intro j _
       have hcurry :
-          (T₁ + T₂).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-            T₁.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) +
-              T₂.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
+          (T₁ + T₂).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) =
+            T₁.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) +
+              T₂.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := by
         ext m
         simp [ContinuousMultilinearMap.curryLeft_apply,
               add_apply]
@@ -249,16 +249,16 @@ lemma chartTensorInnerPointwise_0s_smul_right
       refine Finset.sum_congr rfl ?_
       intro j _
       have hcurry :
-          (c • T).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-            c • T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
+          (c • T).curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) =
+            c • T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := by
         ext m
         simp [ContinuousMultilinearMap.curryLeft_apply,
               smul_apply]
       rw [hcurry, ih]
       ring
 
-end Tensor0SRiemannian
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart
 
 end

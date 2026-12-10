@@ -12,15 +12,15 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 section Standard
 
 variable (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1)
 
-def oneConeGeometryOfCharts (C : SeifertBlockCharts W d) (hports : d.ports = 2)
+def oneConeGeometryOfCharts (C : BlockCharts.SeifertBlockCharts W d) (hports : d.ports = 2)
     (hcones : d.cones = [(p, q)])
     (hone : ∀ (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1),
       ∃ G : (oneConeStandardCarrier.{u} p q hp hpq).InteriorGeometry ⊤,
@@ -32,7 +32,7 @@ def oneConeGeometryOfCharts (C : SeifertBlockCharts W d) (hports : d.ports = 2)
     W.InteriorGeometry ⊤ :=
   oneConeInteriorGeometryOfCharts p q hp hpq C hports hcones (Classical.choose (hone p q hp hpq))
 
-theorem oneConeGeometryOfCharts_model (C : SeifertBlockCharts W d) (hports : d.ports = 2)
+theorem oneConeGeometryOfCharts_model (C : BlockCharts.SeifertBlockCharts W d) (hports : d.ports = 2)
     (hcones : d.cones = [(p, q)])
     (hone : ∀ (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1),
       ∃ G : (oneConeStandardCarrier.{u} p q hp hpq).InteriorGeometry ⊤,
@@ -50,16 +50,16 @@ theorem oneConeGeometryOfCharts_model (C : SeifertBlockCharts W d) (hports : d.p
 
 end Standard
 
-def SeifertData.firstConeOrder (d : SeifertData) : ℕ := (d.cones.headD (0, 0)).1
+def Data.SeifertData.firstConeOrder (d : SeifertData) : ℕ := (d.cones.headD (0, 0)).1
 
-def SeifertData.firstConeTwist (d : SeifertData) : ℤ := (d.cones.headD (0, 0)).2
+def Data.SeifertData.firstConeTwist (d : SeifertData) : ℤ := (d.cones.headD (0, 0)).2
 
-theorem SeifertData.cones_eq_firstCone (h : ∃ p : ℕ, ∃ q : ℤ, d.cones = [(p, q)]) :
+theorem Data.SeifertData.cones_eq_firstCone (h : ∃ p : ℕ, ∃ q : ℤ, d.cones = [(p, q)]) :
     d.cones = [(d.firstConeOrder, d.firstConeTwist)] := by
   obtain ⟨p, q, hpq⟩ := h
   simp [SeifertData.firstConeOrder, SeifertData.firstConeTwist, hpq]
 
-def oneConeGeometryOfData (C : SeifertBlockCharts W d) (hports : d.ports = 2)
+def oneConeGeometryOfData (C : BlockCharts.SeifertBlockCharts W d) (hports : d.ports = 2)
     (hcone : ∃ p : ℕ, ∃ q : ℤ, d.cones = [(p, q)])
     (hone : ∀ (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1),
       ∃ G : (oneConeStandardCarrier.{u} p q hp hpq).InteriorGeometry ⊤,
@@ -70,11 +70,11 @@ def oneConeGeometryOfData (C : SeifertBlockCharts W d) (hports : d.ports = 2)
         G.model = ThurstonModel.hyperbolicProduct) :
     W.InteriorGeometry ⊤ :=
   oneConeGeometryOfCharts d.firstConeOrder d.firstConeTwist
-    (SeifertData.two_le_of_oneCone (SeifertData.cones_eq_firstCone hcone))
-    (SeifertData.gcd_of_oneCone (SeifertData.cones_eq_firstCone hcone)) C hports
-    (SeifertData.cones_eq_firstCone hcone) hone
+    (Seifert.Data.SeifertData.two_le_of_oneCone (Seifert.Data.SeifertData.cones_eq_firstCone hcone))
+    (Seifert.Data.SeifertData.gcd_of_oneCone (Seifert.Data.SeifertData.cones_eq_firstCone hcone)) C hports
+    (Seifert.Data.SeifertData.cones_eq_firstCone hcone) hone
 
-theorem oneConeGeometryOfData_model (C : SeifertBlockCharts W d) (hports : d.ports = 2)
+theorem oneConeGeometryOfData_model (C : BlockCharts.SeifertBlockCharts W d) (hports : d.ports = 2)
     (hcone : ∃ p : ℕ, ∃ q : ℤ, d.cones = [(p, q)])
     (hone : ∀ (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1),
       ∃ G : (oneConeStandardCarrier.{u} p q hp hpq).InteriorGeometry ⊤,
@@ -88,4 +88,4 @@ theorem oneConeGeometryOfData_model (C : SeifertBlockCharts W d) (hports : d.por
     (oneConeGeometryOfData C hports hcone hone).model = ThurstonModel.hyperbolicProduct :=
   oneConeGeometryOfCharts_model _ _ _ _ C hports _ hone
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

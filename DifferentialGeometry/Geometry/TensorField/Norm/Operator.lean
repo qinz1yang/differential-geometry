@@ -6,8 +6,8 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.TensorField.Norm
+
 
 open scoped Topology
 
@@ -101,7 +101,7 @@ theorem tensorRSSpace_opNorm_le_bound {b : M} (T : TensorRSSpace r s I b)
   rw [tensorRSSpace_norm_eq_carrier_opNorm]
   exact ContinuousLinearMap.opNorm_le_bound _ hCpos hbd
 
-end Tensor0SBundle
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.Norm
 end

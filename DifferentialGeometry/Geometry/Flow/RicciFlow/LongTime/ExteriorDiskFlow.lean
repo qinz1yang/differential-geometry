@@ -18,9 +18,9 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
-def postStage (O : ObservationTower P g) (t : ℝ) : OrientedThreeStage.{u} :=
+def postStage (O : ObservationTower P g) (t : ℝ) : ThreeManifold.EventData.OrientedThreeStage.{u} :=
   (O.observe (max t 0) (le_max_right t 0)).stage
     (Fin.last (O.observe (max t 0) (le_max_right t 0)).eventCount)
 
@@ -37,7 +37,7 @@ theorem postStage_regularSlice (O : ObservationTower P g) (s : RegularSlice O) :
         ⟨s.time, s.positive.le⟩ := Subtype.ext htime
     exact congrArg (fun t : {t : ℝ // 0 ≤ t} => O.observe t.val t.property)
       hsub
-  exact congrArg (fun H : ObservedHistory => H.stage (Fin.last H.eventCount)) hobs
+  exact congrArg (fun H : EventData.ObservedHistory => H.stage (Fin.last H.eventCount)) hobs
 
 theorem postMetric_regularSlice (O : ObservationTower P g) (s : RegularSlice O) :
     HEq (postMetric O s.time) s.metric := by
@@ -48,7 +48,7 @@ theorem postMetric_regularSlice (O : ObservationTower P g) (s : RegularSlice O) 
         ⟨s.time, s.positive.le⟩ := Subtype.ext htime
     exact congrArg (fun t : {t : ℝ // 0 ≤ t} => O.observe t.val t.property)
       hsub
-  have hmetric : ∀ {H H' : ObservedHistory}, H = H' → ∀ t : ℝ,
+  have hmetric : ∀ {H H' : EventData.ObservedHistory}, H = H' → ∀ t : ℝ,
       HEq (H.stageMetric (Fin.last H.eventCount) t)
         (H'.stageMetric (Fin.last H'.eventCount) t) := by
     intro H H' h t

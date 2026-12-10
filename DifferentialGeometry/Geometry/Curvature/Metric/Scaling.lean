@@ -12,7 +12,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -23,7 +22,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -111,7 +110,7 @@ theorem algebraicCurvatureOperatorQuadraticEval_smul
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
-  simp only [Submodule.coe_smul_of_tower, tensor04StandardAt, Tensor0SSpace.smul_apply,
+  simp only [Submodule.coe_smul_of_tower, tensor04StandardAt, TensorField.Tensor0SSpace.smul_apply,
     smul_eq_mul]
   ring
 
@@ -138,7 +137,7 @@ end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -229,10 +228,10 @@ theorem scaled_inner_eq_and_symm_and_nonneg {X : Type} [MetricSpace X] [ChartedS
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
 theorem weighted_normSq0S_rm04_scaleMetric
-    {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+    {X : Type u} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
     (g : SmoothRiemannianMetric ThreeModel X) (c : ℝ) (hc : 0 < c) (r : ℝ) (x : X) :
     (r / Real.sqrt c) ^ 4 * normSq0S (scaleMetric c⁻¹ (inv_pos.mpr hc) g) x 4
@@ -243,7 +242,7 @@ theorem weighted_normSq0S_rm04_scaleMetric
       (metricRm04At (scaleMetric c⁻¹ (inv_pos.mpr hc) g) x) =
       c ^ 2 * normSq0S g x 4 (metricRm04At g x) := by
     simp only [← metricRm04_apply]
-    rw [metricRm_scale, normSq0S_smul, normSq0S_scale, inv_inv]
+    rw [metricRm_scale, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_scale, inv_inv]
     have hcancel : (c⁻¹) ^ 2 * c ^ 4 = c ^ 2 := by
       calc
         _ = (c⁻¹ * c) ^ 2 * c ^ 2 := by ring
@@ -306,13 +305,12 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 section ThreeSpaceScaling
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {x : M}
 variable (c : ℝ) (hc : 0 < c)
 
 omit [T2Space M] [SigmaCompactSpace M] in

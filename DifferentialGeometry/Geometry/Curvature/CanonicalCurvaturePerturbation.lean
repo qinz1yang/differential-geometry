@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
 
+open DifferentialGeometry.Geometry.Connection.Convergence
+
 public section
 
 set_option autoImplicit false
@@ -9,9 +11,8 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -34,7 +35,7 @@ theorem riemann_difference_bound
     by_cases hz : z = 0
     · simp [hz]
     · exact (gRef.pos x z hz).le
-  have hequiv : MetricUniformEquivalentOn (I := I) {x} gRef g (11 / 10) := by
+  have hequiv : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) {x} gRef g (11 / 10) := by
     have h := metricUniformEquivalentOn_of_quadFormDiff (I := I)
       (K := {x}) (g := gRef) (h := g) (δ := 1 / 11)
       (by norm_num) (by norm_num) ?_
@@ -48,12 +49,12 @@ theorem riemann_difference_bound
       exact hb.trans (mul_le_mul_of_nonneg_right
         ((hsmall 0 (by norm_num)).trans (show ε ≤ 1 / 11 by linarith)) (hnn z))
   have hjet (k : ℕ) (hk : k + 1 ≤ 2) :
-      MetricCovDerivOrderBoundOn (I := I) {x} (k + 1) g gRef ε := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) {x} (k + 1) g gRef ε := by
     intro y hy
     have hyx : y = x := Set.mem_singleton_iff.mp hy
     subst y
-    have h := covNorm_le_add (k + 1) g gRef gRef x
-    rw [covNorm_self_succ, zero_add] at h
+    have h := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add (k + 1) g gRef gRef x
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_self_succ, zero_add] at h
     exact h.trans (hsmall (k + 1) hk)
   let N (z : TangentSpace I x) := Real.sqrt (gRef.inner x z z)
   let S (z : TangentSpace I x) := smoothExtensionTangent (I := I) x z
@@ -113,11 +114,11 @@ theorem riemann_difference_bound
       covDerivDiff (leviCivitaConnection gRef) (leviCivitaConnection g) (S v) (S u) (S w) x) + _
     abel
   have hsub (a b : TangentSpace I x) : N (a - b) ≤ N a + N b := by
-    have h := DifferentialGeometry.Geometry.Riemannian.sqrt_inner_add_le gRef x a (-b)
+    have h := DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le gRef x a (-b)
     simpa only [sub_eq_add_neg, map_neg, neg_apply, neg_neg] using h
   dsimp only
   rw [hid]
-  apply (DifferentialGeometry.Geometry.Riemannian.sqrt_inner_add_le gRef x _ _).trans
+  apply (DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le gRef x _ _).trans
   apply (add_le_add (hsub _ _) (hsub _ _)).trans
   have h := add_le_add (add_le_add (hD u v w) (hD v u w))
     (add_le_add (hQ u v w) (hQ v u w))

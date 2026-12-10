@@ -50,7 +50,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -60,21 +60,21 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [SigmaCompactSpace M]
 
 theorem exists_eventually_metric_bounds_on_compact_of_terminal_convergence
-    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ i, IsSolutionOn (S i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ico a b ⊆ D.regular)
     (hterminal : MetricCInfConvergenceOnCompacts (fun i => (S i).metric b) R R)
     (hequiv : ∀ K : Set M, IsCompact K → ∃ B : ℝ, 1 ≤ B ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc a b,
-        MetricUniformEquivalentOn K R ((S i).metric t) B)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn K R ((S i).metric t) B)
     (hcurv : ∀ K : Set M, IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm q ((S i).metric t) x ≤ C)
+        CurvatureOperator.Derivatives.curvDerivNorm q ((S i).metric t) x ≤ C)
     (K : Set M) (hK : IsCompact K) (N : ℕ) :
     ∃ C L : ℝ, 0 ≤ C ∧ 0 ≤ L ∧ ∀ᶠ i in atTop,
       (∀ q ≤ N, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        metricCovDerivNorm q ((S i).metric t) R x ≤ C) ∧
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q ((S i).metric t) R x ≤ C) ∧
       (∀ q ≤ N, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K,
         metricDerivNorm q ((S i).metric s) ((S i).metric t) R x ≤
           L * |s - t|) := by
@@ -84,32 +84,32 @@ theorem exists_eventually_metric_bounds_on_compact_of_terminal_convergence
   obtain ⟨K', hK', hKK', _⟩ := exists_compact_between hK isOpen_univ (subset_univ K)
   let U : TopologicalSpace.Opens M := ⟨interior K', isOpen_interior⟩
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   have hUK' : (U : Set M) ⊆ K' := interior_subset
   obtain ⟨B, hB, heq⟩ := hequiv K' hK'
   have heqU : ∀ᶠ i in atTop, ∀ t ∈ Icc a b,
-      MetricUniformEquivalentOn U R ((S i).metric t) B := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn U R ((S i).metric t) B := by
     filter_upwards [heq] with i hi
     exact fun t ht => ⟨hB, fun x hx => (hi t ht).2 x (hUK' hx)⟩
   have hcU : ∀ q ≤ N, ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-      ∀ t ∈ Icc a b, ∀ x ∈ U, curvDerivNorm q ((S i).metric t) x ≤ C := by
+      ∀ t ∈ Icc a b, ∀ x ∈ U, CurvatureOperator.Derivatives.curvDerivNorm q ((S i).metric t) x ≤ C := by
     intro q _
     obtain ⟨C, hC, hb⟩ := hcurv K' hK' q
     exact ⟨C, hC, hb.mono fun i hi t ht x hx => hi t ht x (hUK' hx)⟩
   have hini : ∀ᶠ i in atTop, ∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-      metricCovDerivNorm q ((S i).metric b) R x ≤ (1 : ℝ) := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q ((S i).metric b) R x ≤ (1 : ℝ) := by
     obtain ⟨n, hn⟩ := hterminal K' hK' N 1 zero_lt_one
     filter_upwards [eventually_ge_atTop n] with i hi
     intro q hq hqN x hx
     obtain ⟨r, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : q ≠ 0)
-    have hb := covNorm_le_add (r + 1) ((S i).metric b) R R x
-    rw [covNorm_self_succ, zero_add] at hb
-    exact hb.trans ((derivNorm_le_sup hK' hqN ((S i).metric b) R R
+    have hb := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add (r + 1) ((S i).metric b) R R x
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_self_succ, zero_add] at hb
+    exact hb.trans ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hK' hqN ((S i).metric b) R R
       (hUK' hx)).trans (hn i hi).le)
-  have hsol : ∀ᶠ i in atTop, ∃ S' : SolutionFamily (I := I) (M := U),
+  have hsol : ∀ᶠ i in atTop, ∃ S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U),
       IsSolutionOn S' D ∧ ∀ t, S'.metric t = ((S i).metric t).restrictOpen U :=
-    Eventually.of_forall fun i => ⟨solutionOnRestrictOpen (S i) U,
-      isSolutionOn_restrictOpen (S i) (hS i) U, fun _ => rfl⟩
+    Eventually.of_forall fun i => ⟨DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen (S i) U,
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen (S i) (hS i) U, fun _ => rfl⟩
   obtain ⟨C, L, hC, hL, hb⟩ :=
     exists_eventually_metric_bounds_from_terminal_values_of_local_solutions
       (fun i t => (S i).metric t) R U D hab hslab hreg hsol hB heqU N hcU
@@ -128,7 +128,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -136,16 +136,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem exists_eventually_metric_uniform_equivalence_of_terminal_convergence
-    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ i, IsSolutionOn (S i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular)
     (hterminal : MetricCInfConvergenceOnCompacts (fun i => (S i).metric b) R R)
     (K : Set M) (hK : IsCompact K) {C : ℝ}
     (hcurv : ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-      curvDerivNorm 0 ((S i).metric t) x ≤ C) :
+      CurvatureOperator.Derivatives.curvDerivNorm 0 ((S i).metric t) x ≤ C) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b,
-      MetricUniformEquivalentOn K R ((S i).metric t) B := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn K R ((S i).metric t) B := by
   exact exists_eventually_metric_uniform_equivalence_of_time_slice_convergence
     S hS R hab hslab hreg ⟨hab.le, le_rfl⟩ K hK (hterminal K hK 0) hcurv
 
@@ -159,7 +159,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -169,21 +169,21 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 private theorem exists_metric_subsequence_on_closed_interval_of_terminal_convergence_of_innerProductSpace
-    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ i, IsSolutionOn (S i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ico a b ⊆ D.regular)
     (hterminal : MetricCInfConvergenceOnCompacts (fun i => (S i).metric b) R R)
     (hcurv : ∀ K : Set M, IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm q ((S i).metric t) x ≤ C) :
+        CurvatureOperator.Derivatives.curvDerivNorm q ((S i).metric t) x ≤ C) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric I M,
       g b = R ∧ ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
           metricDerivNormSupOn K p ((S (rho i)).metric t) (g t) R < epsilon := by
   have hequiv : ∀ K : Set M, IsCompact K → ∃ B : ℝ, 1 ≤ B ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc a b,
-        MetricUniformEquivalentOn K R ((S i).metric t) B := by
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn K R ((S i).metric t) B := by
     intro K hK
     obtain ⟨C, _hC, hb⟩ := hcurv K hK 0
     exact exists_eventually_metric_uniform_equivalence_of_terminal_convergence S hS R hab
@@ -191,7 +191,7 @@ private theorem exists_metric_subsequence_on_closed_interval_of_terminal_converg
   have hbounds := exists_eventually_metric_bounds_on_compact_of_terminal_convergence
     S hS R hab hslab hreg hterminal hequiv hcurv
   obtain ⟨rho, hrho, g, hg⟩ :=
-    exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual_pointwise_lower
+    Window.exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual_pointwise_lower
       hab.le R (fun i t => (S i).metric t)
       (by
         intro i K hK p
@@ -230,7 +230,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -240,14 +240,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 theorem exists_metric_subsequence_on_closed_interval_of_terminal_convergence
-    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ i, IsSolutionOn (S i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ico a b ⊆ D.regular)
     (hterminal : MetricCInfConvergenceOnCompacts (fun i => (S i).metric b) R R)
     (hcurv : ∀ K : Set M, IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm q ((S i).metric t) x ≤ C) :
+        CurvatureOperator.Derivatives.curvDerivNorm q ((S i).metric t) x ≤ C) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric I M,
       g b = R ∧ ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
@@ -258,29 +258,29 @@ theorem exists_metric_subsequence_on_closed_interval_of_terminal_convergence
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
   let J := I.transContinuousLinearEquiv e
   let Φ := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
-  let U : ℕ → SolutionFamily (I := J) (M := M) := fun i => (S i).pullback Φ.symm
+  let U : ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := M) := fun i => (S i).pullback Φ.symm
   have hU : ∀ i, IsSolutionOn (U i) D := fun i => (hS i).pullback (S i) Φ.symm
-  let R' : SmoothRiemannianMetric J M := Diffeomorph.pullbackMetricCross R Φ.symm
+  let R' : SmoothRiemannianMetric J M := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross R Φ.symm
   have hterminal' : MetricCInfConvergenceOnCompacts (fun i => (U i).metric b) R' R' :=
     Geometry.Metric.Convergence.metricCInfConvOnCompacts_pullbackCross
       (fun i => (S i).metric b) R R Φ.symm hterminal
   have hcurv' : ∀ K : Set M, IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm q ((U i).metric t) x ≤ C := by
+        CurvatureOperator.Derivatives.curvDerivNorm q ((U i).metric t) x ≤ C := by
     intro K hK q
     obtain ⟨C, hC, hb⟩ := hcurv (Φ.symm '' K) (hK.image Φ.symm.continuous) q
     refine ⟨C, hC, hb.mono fun i hi t ht x hx => ?_⟩
-    change curvDerivNorm q (Diffeomorph.pullbackMetricCross ((S i).metric t) Φ.symm) x ≤ C
+    change CurvatureOperator.Derivatives.curvDerivNorm q (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((S i).metric t) Φ.symm) x ≤ C
     rw [DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross]
     exact hi t ht (Φ.symm x) (mem_image_of_mem _ hx)
   obtain ⟨rho, hrho, g, hgb, hconv⟩ :=
     exists_metric_subsequence_on_closed_interval_of_terminal_convergence_of_innerProductSpace
       U hU R' hab hslab hreg hterminal' hcurv'
   have hcancel (h : SmoothRiemannianMetric I M) :
-      Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross h Φ.symm) Φ = h := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ.symm) Φ = h := by
     exact SmoothRiemannianMetric.pullback_transContinuousLinearEquiv h e
-  refine ⟨rho, hrho, fun t => Diffeomorph.pullbackMetricCross (g t) Φ, ?_, ?_⟩
-  · change Diffeomorph.pullbackMetricCross (g b) Φ = R
+  refine ⟨rho, hrho, fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) Φ, ?_, ?_⟩
+  · change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g b) Φ = R
     rw [hgb]
     exact hcancel R
   · intro K hK p epsilon hepsilon
@@ -289,9 +289,9 @@ theorem exists_metric_subsequence_on_closed_interval_of_terminal_convergence
     have hpull := Geometry.Metric.Convergence.metricDerivNormSupOn_pullbackCross_image
       K p ((U (rho i)).metric t) (g t) R' Φ
     change metricDerivNormSupOn K p
-      (Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross ((S (rho i)).metric t) Φ.symm) Φ)
-      (Diffeomorph.pullbackMetricCross (g t) Φ)
-      (Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross R Φ.symm) Φ) = _ at hpull
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((S (rho i)).metric t) Φ.symm) Φ)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) Φ)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross R Φ.symm) Φ) = _ at hpull
     rw [hcancel, hcancel] at hpull
     rw [hpull]
     exact hN i hi t ht

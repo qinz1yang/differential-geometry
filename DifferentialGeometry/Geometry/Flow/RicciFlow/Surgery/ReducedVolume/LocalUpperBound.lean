@@ -28,7 +28,8 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
 
@@ -40,7 +41,7 @@ variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {T B v 
 private theorem exists_lt_historyReducedJacobian_le_gaussian {hle : first ≤ last}
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x)
-    (hv : 0 < v) {Z₀ : TangentSpace ThreeModel p} (hZ₀ : Z₀ ∈ H.historyMinDomain hle T B v p) :
+    (hv : 0 < v) {Z₀ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p} (hZ₀ : Z₀ ∈ H.historyMinDomain hle T B v p) :
     ∃ (k : Fin (H.eventCount + 1)) (hkl : k ≤ last) (v' : ℝ), 0 < v' ∧ v' ≤ v ∧
       T - v' ^ 2 ∈ H.stageDomain k ∧ ∀ hZ : Z₀ ∈ H.historyLExpDomain hkl T v' p,
         H.historyReducedJacobian hkl T v' p ⟨Z₀, hZ⟩ ≤
@@ -88,7 +89,7 @@ theorem historyReducedJacobian_le_gaussian {hle : first ≤ last}
     first_le_of_mem_stageDomain hv'.le hv'v (isHistoryLGeodesicOn_historyLCurve Z).1 hk
   exact (historyReducedJacobian_le_of_le hfloor hfk hkl hv' hv'v hk Z hZ).trans (hG _)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -101,23 +102,24 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-private local instance : MeasurableSpace ThreeSpace := borel ThreeSpace
+private local instance : MeasurableSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
 
-private local instance : BorelSpace ThreeSpace := ⟨rfl⟩
+private local instance : BorelSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := ⟨rfl⟩
 
 variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {T B v : ℝ}
   {p : (H.stage last).Carrier}
@@ -129,11 +131,11 @@ theorem lintegral_image_historyMinDomain_tail_le {hle : first ≤ last}
     ∫⁻ q in H.historyLExp hle T v p '' (Subtype.val ⁻¹' (H.historyMinDomain hle T B v p ∩
         {Z | R < Real.sqrt ((H.stageMetric last T).inner p Z Z)})),
         H.regularizedDensity first last hle T B v p q
-        ∂riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+        ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
           (H.stageMetric first (T - v ^ 2)) ≤
-      ∫⁻ Z : ThreeSpace in {Z | R < Real.sqrt ((H.stageMetric last T).inner p Z Z)},
+      ∫⁻ Z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace in {Z | R < Real.sqrt ((H.stageMetric last T).inner p Z Z)},
         ENNReal.ofReal ((Real.pi ^ ((3 : ℝ) / 2))⁻¹ * H.historyLSourceDensity T p *
-          Real.exp (-(H.stageMetric last T).inner p Z Z)) ∂(modelHaar (E := ThreeSpace)) := by
+          Real.exp (-(H.stageMetric last T).inner p Z Z)) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) := by
   classical
   rcases (H.historyMinDomain hle T B v p).eq_empty_or_nonempty with hK0 | ⟨Z₀, hZ₀⟩
   · have hempty : Subtype.val ⁻¹' (H.historyMinDomain hle T B v p ∩
@@ -146,16 +148,16 @@ theorem lintegral_image_historyMinDomain_tail_le {hle : first ≤ last}
       exact h1
     rw [hempty, image_empty, Measure.restrict_empty, lintegral_zero_measure]
     exact bot_le
-  set Tail : Set ThreeSpace := {Z | R < Real.sqrt ((H.stageMetric last T).inner p Z Z)}
+  set Tail : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := {Z | R < Real.sqrt ((H.stageMetric last T).inner p Z Z)}
     with hTail
-  set K : Set ThreeSpace := H.historyMinDomain hle T B v p ∩ Tail with hKdef
+  set K : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := H.historyMinDomain hle T B v p ∩ Tail with hKdef
   have hZ₀d : Z₀ ∈ H.historyLExpDomain hle T v p := historyMinDomain_subset_historyLExpDomain hZ₀
   obtain ⟨U, hU, hMU, hUd, ⟨f, hf, hfeq⟩, -⟩ :=
     exists_isOpen_superset_historyMinDomain_subset_historyLExpDomain (hle := hle) (p := p)
       hv hT hfloor (H.historyLExp hle T v p ⟨Z₀, hZ₀d⟩)
   have hKU : K ⊆ U := fun Z hZ => hMU hZ.1
   have hTailo : IsOpen Tail := by
-    have hc : Continuous fun Z : ThreeSpace => (H.stageMetric last T).inner p Z Z :=
+    have hc : Continuous fun Z : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace => (H.stageMetric last T).inner p Z Z :=
       (H.stageMetric last T).inner p |>.continuous₂.comp (continuous_id.prodMk continuous_id)
     exact isOpen_lt continuous_const (Real.continuous_sqrt.comp hc)
   have hKm : MeasurableSet K :=
@@ -201,14 +203,14 @@ theorem lintegral_image_historyMinDomain_tail_le {hle : first ≤ last}
   rw [show H.historyLExp hle T v p '' (Subtype.val ⁻¹' (H.historyMinDomain hle T B v p ∩
       {Z | R < Real.sqrt ((H.stageMetric last T).inner p Z Z)})) = f '' K from himg]
   calc _ ≤ ∫⁻ Z in K, ENNReal.ofReal (paramDensity (H.stageMetric first (T - v ^ 2)) f Z) *
-          H.regularizedDensity first last hle T B v p (f Z) ∂(modelHaar (E := ThreeSpace)) :=
+          H.regularizedDensity first last hle T B v p (f Z) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :=
         lintegral_image_le_lintegral_paramDensity_mul _ hU hKm hKU hf _
     _ ≤ ∫⁻ Z in K, ENNReal.ofReal ((Real.pi ^ ((3 : ℝ) / 2))⁻¹ * H.historyLSourceDensity T p *
-          Real.exp (-(H.stageMetric last T).inner p Z Z)) ∂(modelHaar (E := ThreeSpace)) :=
+          Real.exp (-(H.stageMetric last T).inner p Z Z)) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) :=
         setLIntegral_mono' hKm hpt
     _ ≤ _ := lintegral_mono_set inter_subset_right
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
@@ -219,31 +221,31 @@ set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.ReducedVolume
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
-open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-private local instance : MeasurableSpace ThreeSpace := borel ThreeSpace
+private local instance : MeasurableSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := borel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
 
-private local instance : BorelSpace ThreeSpace := ⟨rfl⟩
+private local instance : BorelSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := ⟨rfl⟩
 
 theorem historyReducedVolumeLocalUpperBound_holds :
-    HistoryReducedVolumeLocalUpperBound.{u} := by
+    Noncollapsing.HistoryReducedVolumeLocalUpperBound.{u} := by
   refine ⟨(4 * Real.pi) ^ (-(3 : ℝ) / 2) * Real.exp 36, by positivity, fun η hη => ?_⟩
   obtain ⟨R, -, htail⟩ := Geometry.Metric.exists_uniform_tail_gaussian_metric.{u} (ENNReal.ofReal η)
     (ENNReal.ofReal_pos.mpr hη)
   obtain ⟨σ, hσ, hσ1, hcore⟩ :=
-    ObservedHistory.exists_lintegral_image_historyMinDomain_core_le.{u} R
+    EventData.ObservedHistory.exists_lintegral_image_historyMinDomain_core_le.{u} R
   refine ⟨σ, hσ, hσ1, fun H t p r hball => ?_⟩
   obtain ⟨T', hT', G, hG, hagree⟩ := H.exists_extendHorizon_gt
   have hball' := H.isParabolicallyRmControlledBall_extendHorizon hT'.le G hG hagree t p r hball
@@ -257,7 +259,7 @@ theorem historyReducedVolumeLocalUpperBound_holds :
     (H.reducedVolume_extendHorizon hT'.le G hG hagree _ p t.2.2).symm
   rw [hVeq, ← hmet]
   obtain ⟨b, hb⟩ :=
-    RetainedCoreHistory.exists_reducedVolume_eq_lintegral_image_historyMinDomain_of_mem_Ico
+    Surgery.Topology.RetainedCoreHistory.exists_reducedVolume_eq_lintegral_image_historyMinDomain_of_mem_Ico
       (H.extendHorizon T' hT'.le G hG)
   obtain ⟨b', -, hfl⟩ := (H.extendHorizon T' hT'.le G hG).exists_stageMetric_scalar_lower_bound
   set H' := H.extendHorizon T' hT'.le G hG with hH'
@@ -285,7 +287,7 @@ theorem historyReducedVolumeLocalUpperBound_holds :
         nlinarith [sq_nonneg (σ * r), hT'.le]⟩]
     rwa [hv'] at h
   have ht0 : (t : ℝ) - (0 : ℝ) ^ 2 ∈ H'.toHistory.stageDomain k := by simpa using htk'
-  have hle := ObservedHistory.first_le_of_mem_stageDomain le_rfl hv.le hlow ht0
+  have hle := EventData.ObservedHistory.first_le_of_mem_stageDomain le_rfl hv.le hlow ht0
   rw [hb B₀ (le_max_left _ _) k p t (σ * r) hle hv hTIco]
   set K := H'.toHistory.historyMinDomain hle t B₀ (σ * r) p with hK
   set g := H'.toHistory.stageMetric k t with hg
@@ -301,7 +303,7 @@ theorem historyReducedVolumeLocalUpperBound_holds :
   refine (lintegral_mono_set hsplit).trans ((lintegral_union_le _ _ _).trans (add_le_add ?_ ?_))
   · exact hcore H'.toHistory ⟨t.1, t.2.1, t.2.2.trans hT'.le⟩ p r B₀ hball'
       (H.lt_stageEndTime_extendHorizon hT' G hG t) hfloor hle
-  · refine (ObservedHistory.lintegral_image_historyMinDomain_tail_le hfloor hTIco hv R).trans ?_
+  · refine (EventData.ObservedHistory.lintegral_image_historyMinDomain_tail_le hfloor hTIco hv R).trans ?_
     exact htail g p
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.ReducedVolume

@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem intervalIntegrable_connectionVariationSpeed_pairing_of_metric_comparison
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {T c : ℝ} (hT : 0 ≤ T)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
@@ -106,7 +106,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem intervalIntegrable_connectionVariationSpeed_pairing_of_curvature_bound
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D) {T K : ℝ} (hT : 0 ≤ T)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
@@ -120,10 +120,10 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_curvature_bound
   let L : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K
   have hL : 0 ≤ L := by dsimp [L]; positivity
   have hcurv0 : ∀ s ∈ Icc (0 : ℝ) T,
-      DifferentialGeometry.Tensor0SBundle.normSq0S (S.metric s) x 4
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric s) x 4
         (S.rm04 s x) ≤ K := by
     intro s hs
-    simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero]
+    simpa only [nablaKRm04NormSqIntrinsic, DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero, Nat.add_zero]
       using hcurv s hs
   have hric : ∀ s ∈ Icc (0 : ℝ) T, ∀ y ∈ ({x} : Set M),
       ∀ z : TangentSpace I y,
@@ -131,7 +131,7 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_curvature_bound
     intro s hs y hy z
     have hyx : y = x := Set.mem_singleton_iff.mp hy
     subst y
-    exact ricci_quadratic_form_bound_of_solution_curvature_bound S x z (hcurv0 s hs)
+    exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound S x z (hcurv0 s hs)
   have hpde := metricPDE_Icc S hS hcarrier (fun _ h => hregular ⟨h.1, h.2.le⟩)
   have hequiv := metric_equiv_Icc_on_of_abs_ricciTensor_le (fun s => S.metric s) {x} hpde hric
   have hsqrt {a b c : ℝ} (h : a ≤ Real.exp (2 * c) * b) :

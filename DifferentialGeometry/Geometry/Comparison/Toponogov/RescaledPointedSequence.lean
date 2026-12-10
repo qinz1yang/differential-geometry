@@ -18,8 +18,8 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -66,8 +66,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -117,11 +117,11 @@ theorem tendsto_rescaled_intrinsic_opposite_arms
   have htri (x y z : M) : (riemannianEDist I x z).toReal ≤
       (riemannianEDist I x y).toReal + (riemannianEDist I y z).toReal := by
     have h := ENNReal.toReal_mono
-      (ENNReal.add_ne_top.mpr ⟨riemannianEDist_ne_top (I := I) x y,
-        riemannianEDist_ne_top (I := I) y z⟩)
+      (ENNReal.add_ne_top.mpr ⟨Exponential.riemannianEDist_ne_top (I := I) x y,
+        Exponential.riemannianEDist_ne_top (I := I) y z⟩)
       (riemannianEDist_triangle (I := I) (x := x) (y := y) (z := z))
-    simpa only [ENNReal.toReal_add (riemannianEDist_ne_top (I := I) x y)
-      (riemannianEDist_ne_top (I := I) y z)] using h
+    simpa only [ENNReal.toReal_add (Exponential.riemannianEDist_ne_top (I := I) x y)
+      (Exponential.riemannianEDist_ne_top (I := I) y z)] using h
   have hbounds : ∀ᶠ i in atTop, 0 ≤ d i ∧ d i ≤ 2 * r := by
     filter_upwards [hlarge] with i hi
     have hrad : 0 < r / lam i := div_pos hr (hlam i)
@@ -173,8 +173,8 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -184,8 +184,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -239,11 +239,11 @@ theorem exists_escaping_opposite_intrinsic_arms
   have htri (y z w : M) : (riemannianEDist I y w).toReal ≤
       (riemannianEDist I y z).toReal + (riemannianEDist I z w).toReal := by
     have h := ENNReal.toReal_mono
-      (ENNReal.add_ne_top.mpr ⟨riemannianEDist_ne_top (I := I) y z,
-        riemannianEDist_ne_top (I := I) z w⟩)
+      (ENNReal.add_ne_top.mpr ⟨Exponential.riemannianEDist_ne_top (I := I) y z,
+        Exponential.riemannianEDist_ne_top (I := I) z w⟩)
       (riemannianEDist_triangle (I := I) (x := y) (y := z) (z := w))
-    simpa only [ENNReal.toReal_add (riemannianEDist_ne_top (I := I) y z)
-      (riemannianEDist_ne_top (I := I) z w)] using h
+    simpa only [ENNReal.toReal_add (Exponential.riemannianEDist_ne_top (I := I) y z)
+      (Exponential.riemannianEDist_ne_top (I := I) z w)] using h
   have hconnector (n : ℕ) : a n ≤ c n := by
     have h := htri p (q n) (q (n + 1))
     change a (n + 1) ≤ a n + c n at h
@@ -257,14 +257,14 @@ theorem exists_escaping_opposite_intrinsic_arms
     have hdistpos : 0 < (riemannianEDist I (q n) p).toReal := by
       rw [hbackDistance]
       exact ha n
-    obtain ⟨w, hw, hend⟩ := exists_unit_intrinsic_vector_of_pos_distance (I := I)
+    obtain ⟨w, hw, hend⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance (I := I)
       g hEnorm (q n) p hdistpos
     refine ⟨w, hw, ?_⟩
     simpa only [hbackDistance] using hend
   have hexPlus : ∀ n, ∃ w : TangentSpace I (q n), g.inner (q n) w w = 1 ∧
       intrinsicGeodesic (I := I) g hEnorm (q n) w (c n) = q (n + 1) := by
     intro n
-    exact exists_unit_intrinsic_vector_of_pos_distance (I := I)
+    exact Exponential.exists_unit_intrinsic_vector_of_pos_distance (I := I)
       g hEnorm (q n) (q (n + 1)) (hc n)
   choose wMinus hwMinus hwMinusEnd using hexMinus
   choose wPlus hwPlus hwPlusEnd using hexPlus
@@ -319,10 +319,10 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -334,8 +334,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 abbrev spatialRescaledPointedSeq (g : SmoothRiemannianMetric I M)
     (x : ℕ → M) (lam : ℕ → ℝ) (hlam : ∀ i, 0 < lam i) :
@@ -397,7 +397,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
 theorem spatialRescaledPointedSeq_basepoint_map (g : SmoothRiemannianMetric I M)
     (x : ℕ → M) (lam : ℕ → ℝ) (hlam : ∀ i, 0 < lam i)
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-    (Phi : PointedRiemannianConvergenceMaps (I := I)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I)
       (spatialRescaledPointedSeq g x lam hlam) L subseq) (k : ℕ) :
     Phi.map k L.basepoint = x (subseq k) := Phi.basepoint_map k
 
@@ -405,8 +405,8 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem reference_eq_limit_compSubseq
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-    {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
-    (C : MetricConvergenceData (I := I) Phi)
+    {Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
     (phi : ℕ → ℕ) (hphi : StrictMono phi) (k : ℕ) :
     ((C.compSubseq phi hphi).domain k).referenceMetric =
@@ -428,11 +428,11 @@ private theorem rescaledArms_real_triangle (y z w : M) :
     (riemannianEDist I y w).toReal ≤
       (riemannianEDist I y z).toReal + (riemannianEDist I z w).toReal := by
   have h := ENNReal.toReal_mono
-    (ENNReal.add_ne_top.mpr ⟨riemannianEDist_ne_top (I := I) y z,
-      riemannianEDist_ne_top (I := I) z w⟩)
+    (ENNReal.add_ne_top.mpr ⟨Exponential.riemannianEDist_ne_top (I := I) y z,
+      Exponential.riemannianEDist_ne_top (I := I) z w⟩)
     (riemannianEDist_triangle (I := I) (x := y) (y := z) (z := w))
-  simpa only [ENNReal.toReal_add (riemannianEDist_ne_top (I := I) y z)
-    (riemannianEDist_ne_top (I := I) z w)] using h
+  simpa only [ENNReal.toReal_add (Exponential.riemannianEDist_ne_top (I := I) y z)
+    (Exponential.riemannianEDist_ne_top (I := I) z w)] using h
 
 omit [CompleteSpace E] in
 private theorem rescaledArms_subsegment_dist
@@ -448,7 +448,7 @@ private theorem rescaledArms_subsegment_dist
   have hordered (r q : ℝ) (hr : 0 ≤ r) (hrq : r ≤ q) (hqa : q ≤ a) :
       (riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm p v r)
         (intrinsicGeodesic (I := I) g hEnorm p v q)).toReal = q - r := by
-    have hupper := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hrq
+    have hupper := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hrq
     rw [hv, Real.sqrt_one, one_mul] at hupper
     have hupperReal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hupper
     rw [ENNReal.toReal_ofReal (sub_nonneg.mpr hrq)] at hupperReal
@@ -473,7 +473,7 @@ theorem spatialRescaledPointedSeq_intrinsic_edist_le
         ENNReal.ofReal r := by
   rw [spatialRescaledPointedSeq_edist,
     riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
-  have hupper := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm (x i) v
+  have hupper := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm (x i) v
     (s := 0) (t := r / lam i) (div_nonneg hr (hlam i).le)
   rw [intrinsicGeodesic_zero, hv, Real.sqrt_one, one_mul, sub_zero] at hupper
   calc

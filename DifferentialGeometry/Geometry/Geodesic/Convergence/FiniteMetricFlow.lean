@@ -14,12 +14,12 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open DifferentialGeometry.Analysis.ODE.GeodesicLimits
-open DifferentialGeometry.MetricKoszul
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 section Spray
 
@@ -88,17 +88,17 @@ theorem finite_geodesicFlow_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
       ((h i).geodesicFlow (p i) t).proj ∈ (chartAt H q.proj).source) ∧
     TendstoUniformlyOn (fun i t => extChartAt I.tangent q ((h i).geodesicFlow (p i) t))
       (fun t => extChartAt I.tangent q (g.geodesicFlow pInf t)) atTop (Icc a b) := by
-  have hn := FiniteSoul.two_le_coe_add_one hr
+  have hn := Comparison.FiniteSoul.two_le_coe_add_one hr
   let U := (extChartAt I q.proj).target
   have hU : IsOpen U := isOpen_extChartAt_target q.proj
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   have hb (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) :
       ContDiffOn ℝ 2 (chartCoeff G q.proj) U :=
-    contDiffOn_chartCoeff G hn q.proj
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.contDiffOn_chartCoeff G hn q.proj
   have hco : ∀ x ∈ U, IsCoercive (chartCoeff g q.proj x) := fun x hx =>
     ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
-      chartCoeff_pos g q.proj hx hv
+      DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_pos g q.proj hx hv
   have heTarget : e.target ⊆ U ×ˢ univ := by
     change (extChartAt I.tangent q).target ⊆ U ×ˢ univ
     rw [FiberBundle.extChartAt_target]
@@ -121,7 +121,7 @@ theorem finite_geodesicFlow_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
         (metricSpray (chartCoeff G q.proj) (e (G.geodesicFlow v t))) (Icc a b) t :=
     (G.hasDerivAt_geodesicFlow_chart hr ht q ((heSource _).mp hsource)).hasDerivWithinAt
   have hfield : ContDiffOn ℝ 1 (metricSpray (chartCoeff g q.proj)) e.target :=
-    (metricSpray_contDiffOn_succ (n := 1) hU ((hb g).of_le (by norm_num)) hco).mono heTarget
+    (Equation.metricSpray_contDiffOn_succ (n := 1) hU ((hb g).of_le (by norm_num)) hco).mono heTarget
   have hfieldConv : ∀ C : Set (E × E), IsCompact C → C ⊆ e.target →
       TendstoUniformlyOn (fun i => metricSpray (chartCoeff (h i) q.proj))
         (metricSpray (chartCoeff g q.proj)) atTop C := fun C hC hCe =>
@@ -155,7 +155,7 @@ private theorem finite_flow_converges_on_chart_interval {r : ℕ∞} (hr : 1 ≤
   obtain ⟨hstay, huniform⟩ := finite_geodesicFlow_chart_confinement hr h g hconv q p pInf hab
     hdom hdomInf hchartInf hinit
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   have heSource (x : TangentBundle I M) : x ∈ e.source ↔
       x.proj ∈ (chartAt H q.proj).source := by
     change x ∈ (extChartAt I.tangent q).source ↔ _
@@ -280,4 +280,4 @@ theorem finite_geodesicFlow_tendsto_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
 
 end Flow
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

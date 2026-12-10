@@ -17,15 +17,13 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffAt metricDiffAt_apply metricDiffSq metricDiffSq_def traceNormSq_le)
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -44,9 +42,9 @@ omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem lowOfComp_ext (g : SmoothRiemannianMetric I M)
     (b : Module.Basis Idx Real (TangentSpace I x))
     (c : Idx → Idx → Idx → Idx → Real)
-    (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x)
+    (T : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x)
     (hcomp : ∀ i j k l,
-      Tensor0SSpace.eval T (vec4 (I := I) (b i) (b j) (b k) (b l)) = c i j k l) :
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval T (vec4 (I := I) (b i) (b j) (b k) (b l)) = c i j k l) :
     lowOfComp (I := I) g b c = T := by
   classical
   refine ContinuousMultilinearMap.toMultilinearMap_injective
@@ -55,25 +53,25 @@ theorem lowOfComp_ext (g : SmoothRiemannianMetric I M)
       vec4 (I := I) (b (w 0)) (b (w 1)) (b (w 2)) (b (w 3)) := by
     funext p
     fin_cases p <;> simp [vec4]
-  change Tensor0SSpace.eval (lowOfComp (I := I) g b c) (fun p => b (w p)) =
-    Tensor0SSpace.eval T (fun p => b (w p))
+  change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (lowOfComp (I := I) g b c) (fun p => b (w p)) =
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval T (fun p => b (w p))
   rw [hw]
   rw [lowOfComp_eval]
   exact (hcomp (w 0) (w 1) (w 2) (w 3)).symm
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem lowerTri_low (g : SmoothRiemannianMetric I M)
-    (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
+    (q : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x →L[Real]
       TangentSpace I x)
     (b : Module.Basis Idx Real (TangentSpace I x)) :
     lowOfComp (I := I) g b
         (fun i j k l =>
           q (fun a : Fin 2 => if a = 0 then ((A (b i)) (b j)) (b k) else b l)) =
-      lowerTri (I := I) q A := by
+      DifferentialGeometry.Geometry.TensorField.lowerTri (I := I) q A := by
   apply lowOfComp_ext (I := I)
   intro i j k l
-  exact lowerTri_apply (I := I) q A
+  exact DifferentialGeometry.Geometry.TensorField.lowerTri_apply (I := I) q A
     (vec4 (I := I) (b i) (b j) (b k) (b l))
 
 end Fiber
@@ -85,7 +83,7 @@ variable {Idx : Type*} [Fintype Idx]
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem rmDotRem_low
     (g₁ g₂ : SmoothRiemannianMetric I M)
-    (T₂ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T₂ : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (basisAt : (y : M) → Module.Basis Idx Real (TangentSpace I y))
     (Rm₁ Rm₂ B₁ B₂ : FourComp M Idx) (Ric₁ Ric₂ : MatrixComp M Idx)
@@ -106,9 +104,9 @@ theorem rmDotRem_low
               riemann04RicciDriftInFrame Ric₂ Rm₂ t x i j k l) := by
   apply lowOfComp_ext (I := I)
   intro i j k l
-  rw [Tensor0SSpace.eval_sub,
-    Tensor0SSpace.eval_sub,
-    Tensor0SSpace.eval_smul,
+  rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_sub,
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_sub,
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_smul,
     lowOfComp_eval, lowOfComp_eval]
   rfl
 
@@ -118,7 +116,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem rmDotRemSq_le
     (g₁ g₂ : SmoothRiemannianMetric I M)
-    (T₂ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T₂ : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (basisAt : (y : M) → Module.Basis Idx Real (TangentSpace I y))
     (Rm₁ Rm₂ B₁ B₂ : FourComp M Idx) (Ric₁ Ric₂ : MatrixComp M Idx)
@@ -149,14 +147,14 @@ theorem rmDotRemSq_le
         2 * (Module.finrank Real E : Real) ^ 10 * Λ ^ 2 *
           metricDiffSq (I := I) g₁ g₂ x * B₆) +
       16 * BQ + 2 * BD := by
-  let Q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+  let Q : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
     lowOfComp (I := I) g₁ (basisAt x)
       (fun i j k l =>
         (B₁ t x i j k l - B₂ t x i j k l) -
           (B₁ t x i j l k - B₂ t x i j l k) +
         (B₁ t x i k j l - B₂ t x i k j l) -
           (B₁ t x i l j k - B₂ t x i l j k))
-  let D : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+  let D : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
     lowOfComp (I := I) g₁ (basisAt x)
       (fun i j k l =>
         riemann04RicciDriftInFrame Ric₁ Rm₁ t x i j k l -
@@ -219,11 +217,11 @@ theorem uhlSpeed_low
                   riemannOp (metricCov (I := I) (g t)) x
                     (basisAt x i) (basisAt x j) (basisAt x k)
                 else basisAt x l)) =
-      lowerTri (I := I) (metricTensorField (I := I) (g t) x)
+      DifferentialGeometry.Geometry.TensorField.lowerTri (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x)
         (uhlRm2Vec (I := I) g basisAt Rm04 roughLapRm04 B ricciOneUp t x) := by
   apply lowOfComp_ext (I := I)
   intro i j k l
-  rw [lowerTri_apply, Tensor0SSpace.eval_eq, metricTensorField_apply]
+  rw [DifferentialGeometry.Geometry.TensorField.lowerTri_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_eq, MetricCompatibility.Tensor.metricTensorField_apply]
   have hv :
       ((uhlRm2Vec (I := I) g basisAt Rm04 roughLapRm04 B ricciOneUp t x
         (basisAt x i)) (basisAt x j)) (basisAt x k) =
@@ -236,7 +234,7 @@ theorem uhlSpeed_low
         (basisAt x i)) (basisAt x j)) (basisAt x k)) (basisAt x l) = _
   rw [hv]
   unfold uhlRaisedDeriv
-  rw [DifferentialGeometry.TensorMetric.inner_raiseAt]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.inner_raiseAt]
 
 omit [SigmaCompactSpace M] in
 theorem gapDot_uhl
@@ -271,7 +269,7 @@ theorem gapDot_uhl
                   riemannOp (metricCov (I := I) (g₂ t)) x
                     (basisAt x i) (basisAt x j) (basisAt x k)
                 else basisAt x l)) =
-        lowerTri (I := I)
+        DifferentialGeometry.Geometry.TensorField.lowerTri (I := I)
           (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x)
           (riemannOp (metricCov (I := I) (g₂ t)) x) :=
     lowerTri_low (I := I) (g₁ t)
@@ -286,11 +284,11 @@ theorem gapDot_uhl
                   uhlRaisedDeriv (I := I) g₂ basisAt Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂
                     t x i j k
                 else basisAt x l)) =
-        lowerTri (I := I) (metricDiffAt (I := I) (g₁ t) (g₂ t) x)
+        DifferentialGeometry.Geometry.TensorField.lowerTri (I := I) (metricDiffAt (I := I) (g₁ t) (g₂ t) x)
           (uhlRm2Vec (I := I) g₂ basisAt Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂ t x) := by
     apply lowOfComp_ext (I := I)
     intro i j k l
-    rw [lowerTri_apply]
+    rw [DifferentialGeometry.Geometry.TensorField.lowerTri_apply]
     have hv :
         ((uhlRm2Vec (I := I) g₂ basisAt Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂ t x
           (basisAt x i)) (basisAt x j)) (basisAt x k) =

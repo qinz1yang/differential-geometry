@@ -18,14 +18,13 @@ noncomputable section
 
 open _root_.Bundle _root_.Manifold Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -47,13 +46,13 @@ theorem uniform_rm_jet_one_bound
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
-    (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
+    (hjet1 : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
+    (hjet3 : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ x : M,
         Real.sqrt (normSq0S (I := I) g₀ x 5
-          (iterCov (I := I) g₀ 4
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.iterCov (I := I) g₀ 4
             (metricRm04 (I := I) (M := M) g₀) 1 x)) ≤ K := by
   have _ : I.Boundaryless := inferInstance
   have _ : SigmaCompactSpace M := inferInstance
@@ -66,11 +65,11 @@ theorem uniform_rm_jet_one_bound
     have hn : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by
       exact_mod_cast (Nat.succ_le_of_lt hn0)
     simpa using Real.sqrt_le_sqrt hn
-  have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
+  have hEq : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
     ⟨hΛ, fun x _ v => hcomp x v⟩
-  have hjet0 : MetricCovDerivOrderBoundOn (I := I) Set.univ 0 g₀ gBase B := by
+  have hjet0 : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 0 g₀ gBase B := by
     dsimp [B]
-    exact covOrder_zero_le (I := I) (K := Set.univ) (g := g₀) (gRef := gBase) hEq
+    exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covOrder_zero_le (I := I) (K := Set.univ) (g := g₀) (gRef := gBase) hEq
   obtain ⟨C, hC0, hC⟩ :=
     exists_pos_bound_intrinsic_curvature_derivative_on_compact_of_metric_jets
       (I := I) (M := M) gBase (K := Set.univ) isCompact_univ 1 Λ B hΛ hB0
@@ -93,21 +92,21 @@ theorem uniform_rm_sec_one_bound
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
-    (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
+    (hjet1 : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
+    (hjet2 : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
+    (hjet3 : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + 1) x
-          ((iteratedCovGrad (I := I) g₀ 0 4 1
-            (DifferentialGeometry.RicciFlow.riemannCurvatureSection (I := I) (M := M) g₀)).toSection x) ≤ K ^ 2 := by
+          ((Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 1
+            (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.riemannCurvatureSection (I := I) (M := M) g₀)).toSection x) ≤ K ^ 2 := by
   obtain ⟨K, hK0, hK⟩ :=
     uniform_rm_jet_one_bound (I := I) (M := M) gBase g₀
       hΛ hcomp hjet1 hjet2 hjet3
   refine ⟨K, hK0, fun x => ?_⟩
   apply Analysis.le_sq_of_sqrt_le
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + 1) x _)
-  rw [DifferentialGeometry.RicciFlow.riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 1 x]
+  rw [DifferentialGeometry.Analysis.Integration.L2.SmoothSections.riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 1 x]
   exact hK x
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry

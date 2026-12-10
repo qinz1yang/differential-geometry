@@ -40,9 +40,8 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open DifferentialGeometry.Topology
 open Set Filter
 open Manifold
@@ -95,7 +94,7 @@ theorem FiniteVolumeHyperbolicModel.exists_ball_of_isCompact
 theorem FiniteVolumeHyperbolicModel.exists_uniform_ball_volume
     (H : FiniteVolumeHyperbolicModel.{u}) (R : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ v : ℝ, 0 < v ∧ ∀ y ∈ riemannianBallOf H.metric H.basepoint R,
-      ENNReal.ofReal v ≤ DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3)
+      ENNReal.ofReal v ≤ DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3)
         H.Carrier H.metric (riemannianBallOf H.metric y ρ) := by
   obtain ⟨v, hv, hvol⟩ :=
     DifferentialGeometry.Geometry.Metric.exists_pos_le_ballVolume_of_isCompact H.metric
@@ -129,19 +128,19 @@ theorem FiniteVolumeHyperbolicModel.exists_orthonormal_pair
 theorem FiniteVolumeHyperbolicModel.exists_curvDerivNorm_bound_on_ball
     (H : FiniteVolumeHyperbolicModel.{u}) (ρ : ℝ) (j : ℕ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ z : H.Carrier, riemannianEDistOf H.metric H.basepoint z ≤ ENNReal.ofReal ρ →
-      ∀ s ≤ j, curvDerivNorm s H.metric z ≤ A := by
+      ∀ s ≤ j, CurvatureOperator.Derivatives.curvDerivNorm s H.metric z ≤ A := by
   have hK := FiniteVolumeHyperbolicModel.isCompact_closedBall H ρ
   have hb : ∀ s : ℕ, ∃ C : ℝ, ∀ z ∈ {x : H.Carrier | riemannianEDistOf H.metric H.basepoint x ≤
-      ENNReal.ofReal ρ}, ‖curvDerivNorm s H.metric z‖ ≤ C := fun s => by
-    have hcont : Continuous (fun z => curvDerivNorm s H.metric z) := by
-      have : (fun z => curvDerivNorm s H.metric z) = curvatureDerivativeNorm H.metric s :=
+      ENNReal.ofReal ρ}, ‖CurvatureOperator.Derivatives.curvDerivNorm s H.metric z‖ ≤ C := fun s => by
+    have hcont : Continuous (fun z => CurvatureOperator.Derivatives.curvDerivNorm s H.metric z) := by
+      have : (fun z => CurvatureOperator.Derivatives.curvDerivNorm s H.metric z) = curvatureDerivativeNorm H.metric s :=
         funext fun z => (curvatureDerivativeNorm_eq_curvDerivNorm H.metric s z).symm
       rw [this]; exact continuous_curvatureDerivativeNorm H.metric s
     exact hK.exists_bound_of_continuousOn hcont.continuousOn
   choose C hC using hb
   refine ⟨∑ s ∈ Finset.range (j + 1), max (C s) 0, Finset.sum_nonneg fun _ _ => le_max_right _ _, ?_⟩
   intro z hz s hs
-  have h1 : curvDerivNorm s H.metric z ≤ C s := (le_abs_self _).trans (by simpa using hC s z hz)
+  have h1 : CurvatureOperator.Derivatives.curvDerivNorm s H.metric z ≤ C s := (le_abs_self _).trans (by simpa using hC s z hz)
   exact h1.trans ((le_max_left _ _).trans
     (Finset.single_le_sum (f := fun s => max (C s) 0) (fun _ _ => le_max_right _ _)
       (Finset.mem_range.2 (Nat.lt_succ_of_le hs))))
@@ -178,7 +177,7 @@ theorem FiniteVolumeHyperbolicModel.mem_image_ball_of_lower_metric_bound
     (riemannianClosedBallOf_mono H.metric H.basepoint hR2.le).trans hRU
   have hcompact : IsCompact (riemannianClosedBallOf H.metric H.basepoint R') :=
     H.complete.closedEBall_isCompact H.basepoint R'
-  have hcover := DifferentialGeometry.Geometry.Riemannian.ball_subset_image_of_lower_metric_bound
+  have hcover := DifferentialGeometry.Geometry.Metric.Comparison.ball_subset_image_of_lower_metric_bound
     H.metric G f U.isOpen hf hinj rfl hδ hcompact hRU' hlow hq hR1
   obtain ⟨x, hx, rfl⟩ := hcover hd
   refine ⟨x, ?_, rfl⟩
@@ -253,8 +252,8 @@ theorem volume_lower (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
         gb.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w))
     {S : Set H.Carrier} (hS : IsOpen S) (hSU : S ⊆ (U : Set H.Carrier)) :
     ENNReal.ofReal (1 / 8) *
-        DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric S ≤
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) N gb (f '' S) := by
+        DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric S ≤
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N gb (f '' S) := by
   classical
   let : MeasurableSpace H.Carrier := borel _
   have : BorelSpace H.Carrier := ⟨rfl⟩
@@ -263,7 +262,7 @@ theorem volume_lower (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   let : MeasurableSpace U := borel _
   have : BorelSpace U := ⟨rfl⟩
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
   have hsm : ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) :=
     hf.comp_contMDiff contMDiff_subtype_val (fun x => x.2)
   have hmd : ∀ x : U, MDifferentiableAt (𝓡 3) (𝓡 3) f x.val := fun x =>
@@ -351,7 +350,7 @@ theorem FiniteVolumeHyperbolicModel.exists_slice_in_ball (H : FiniteVolumeHyperb
 
 section SmallModel
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology MeasureTheory
+open DifferentialGeometry.Topology.Manifold.Background MeasureTheory
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
@@ -362,20 +361,20 @@ theorem exists_small_hyperbolic_model
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) [ConnectedSpace L.M]
     (O : ManifoldOrientation ThreeModel L.M 3)
     (hc : MetricComplete L) (hcurv : hasConstantSectionalCurvature L.metric (-(1 / 4 : ℝ)))
-    (hvol : Integral.Measure.riemannianVolumeMeasure ThreeModel L.M L.metric univ < ⊤) :
+    (hvol : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure ThreeModel L.M L.metric univ < ⊤) :
     ∃ H : FiniteVolumeHyperbolicModel.{0}, ∃ e : H.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ L.M,
-      e H.basepoint = L.basepoint ∧ H.metric = Diffeomorph.pullbackMetricCross L.metric e := by
+      e H.basepoint = L.basepoint ∧ H.metric = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e := by
   obtain ⟨N, tN, cN, sN, ⟨e⟩⟩ := DifferentialGeometry.Manifold.exists_small_diffeomorph
-    (I := ThreeModel) (M := L.M) (ContinuousLinearEquiv.refl ℝ ThreeSpace)
+    (I := ThreeModel) (M := L.M) (ContinuousLinearEquiv.refl ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)
   let : TopologicalSpace N := tN
-  let : ChartedSpace ThreeSpace N := cN
+  let : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N := cN
   let : IsManifold ThreeModel ∞ N := sN
   let : T2Space N := e.toHomeomorph.symm.t2Space
   let : SigmaCompactSpace N := e.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let : ConnectedSpace N := e.toHomeomorph.connectedSpace_iff.mpr inferInstance
   let O' : Topology.Manifold.SmoothOrientation ThreeModel L.M :=
     Topology.Manifold.smoothOrientationOfManifoldOrientation ThreeModel (by
-      simpa only [ThreeSpace, finrank_euclideanSpace_fin] using O)
+      simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace_fin] using O)
   let oN := Topology.Manifold.pullbackSmoothOrientation ThreeModel ThreeModel e e.contMDiff
     (fun x => (e.mfderivToContinuousLinearEquiv (by simp) x).bijective) O'
   obtain ⟨ON, _⟩ := Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation ThreeModel oN
@@ -389,12 +388,12 @@ theorem exists_small_hyperbolic_model
       hausdorff := inferInstance
       sigmaCompact := inferInstance
       connected := inferInstance
-      orientation := by simpa only [ThreeSpace, finrank_euclideanSpace_fin] using ON
-      metric := Diffeomorph.pullbackMetricCross L.metric e
+      orientation := by simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, finrank_euclideanSpace_fin] using ON
+      metric := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e
       basepoint := e.symm L.basepoint
       curvature := by
         intro x v w hvw
-        rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_pullbackMetricCross]
+        rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_pullbackMetricCross]
         refine hcurv _ _ _ ?_
         let A := e.mfderivToContinuousLinearEquiv (by simp) x
         have h := hvw.map' A.toLinearEquiv.toLinearMap (LinearMap.ker_eq_bot.mpr A.injective)
@@ -407,7 +406,7 @@ theorem exists_small_hyperbolic_model
         let : BorelSpace L.M := ⟨rfl⟩
         let : MeasurableSpace N := borel N
         let : BorelSpace N := ⟨rfl⟩
-        rw [Integral.Measure.riemannianVolumeMeasure_pullback_cross L.metric e,
+        rw [Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_cross L.metric e,
           Measure.map_apply e.symm.continuous.measurable MeasurableSet.univ]
         exact hvol }
   exact ⟨H, e, e.apply_symm_apply _, rfl⟩

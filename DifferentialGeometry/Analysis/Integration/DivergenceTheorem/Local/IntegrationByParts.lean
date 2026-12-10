@@ -20,16 +20,16 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -49,7 +49,7 @@ private lemma chartImageOfTsupport_isCompact
   have hcontOn : ContinuousOn (extChartAt I α) (tsupport φ) := by
     refine (continuousOn_extChartAt (I := I) α).mono ?_
     intro x hx
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact hφ_support hx
   exact (hφ_compactSupport : IsCompact (tsupport φ)).image_of_continuousOn hcontOn
 
@@ -61,7 +61,7 @@ private lemma chartImageOfTsupport_subset_target
   intro y hy
   rcases hy with ⟨x, hxsupp, hxy⟩
   have hxsrc : x ∈ (extChartAt I α).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact hφ_support hxsupp
   have : (extChartAt I α) x ∈ (extChartAt I α).target :=
     (extChartAt I α).map_source hxsrc
@@ -96,7 +96,7 @@ private lemma vwIntegrandOnE_contDiffOn_target
   rw [vwIntegrandOnE, Set.indicator_of_mem hy]
 
 private abbrev phiOnE (α : M) (φ : M → ℝ) : E → ℝ :=
-  chartPullZero (I := I) α φ
+  DifferentialGeometry.Geometry.Operator.DirectionalDerivative.chartPullZero (I := I) α φ
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 private lemma phiOnE_apply_of_mem (α : M) (φ : M → ℝ) {y : E}
@@ -123,7 +123,7 @@ private def chartActionE
     (φ : M → ℝ) : E → ℝ := fun y =>
   ∑ i : Fin (Module.finrank ℝ E),
     coeffZero (I := I) α X i y *
-      lineDeriv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+      lineDeriv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
 
 private noncomputable def chartCoordZero (α : M) : M → E :=
   by
@@ -146,7 +146,7 @@ private lemma coeffZero_meas
   unfold coeffZero
   exact ContinuousOn.measurable_piecewise
     (chartCoeffOnE_contDiffOn (I := I) α X i).continuousOn
-    continuousOn_const (measurableSet_extChartAt_target (I := I) α)
+    continuousOn_const (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) α)
 
 private lemma chartActionE_meas
     (α : M) (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -164,7 +164,7 @@ private lemma chartCoordZero_meas (α : M) :
     (chartAt H α).open_source.measurableSet
   have hext : ContinuousOn (fun x : M => extChartAt I α x)
       (chartAt H α).source := by
-    rw [← extChartAt_source_eq_chartAt_source (I := I)]
+    rw [← DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact continuousOn_extChartAt α
   exact ContinuousOn.measurable_piecewise hext continuousOn_const hsource
 
@@ -183,7 +183,7 @@ private lemma tangent_ae_chart [I.Boundaryless]
     {φ : M → ℝ} {C : NNReal}
     (hφ_lip : LipschitzWith C (phiOnE (I := I) α φ))
     (hφ_support : tsupport φ ⊆ (chartAt H α).source) :
-    tangentSectionAction (I := I) X φ =ᵐ[chartLocalMeasure (I := I) g α]
+    DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ =ᵐ[chartLocalMeasure (I := I) g α]
       chartActionM (I := I) α X φ := by
   classical
   have hdiff : ∀ᵐ y ∂(modelHaar (E := E)),
@@ -192,16 +192,16 @@ private lemma tangent_ae_chart [I.Boundaryless]
   have hchart : ∀ᵐ x ∂(chartLocalMeasure (I := I) g α),
       x ∈ (chartAt H α).source →
         DifferentiableAt ℝ (phiOnE (I := I) α φ) (extChartAt I α x) :=
-    ae_chart_of_haar (I := I) g α
+    Integration.Measure.Family.ae_chart_of_haar (I := I) g α
       (measurableSet_of_differentiableAt ℝ (phiOnE (I := I) α φ)) hdiff
   filter_upwards [hchart] with x hx
   by_cases hxsrc : x ∈ (chartAt H α).source
   · have hxext : x ∈ (extChartAt I α).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
       exact hxsrc
     have hxy : extChartAt I α x ∈ (extChartAt I α).target :=
       (extChartAt I α).map_source hxext
-    rw [tangent_chart_diff (I := I) α X hxsrc (hx hxsrc)]
+    rw [DifferentialGeometry.Geometry.Operator.tangent_chart_diff (I := I) α X hxsrc (hx hxsrc)]
     unfold chartActionM
     rw [Set.indicator_of_mem hxsrc]
     unfold chartCoordZero
@@ -219,7 +219,7 @@ private lemma tangent_ae_chart [I.Boundaryless]
     have hmf : mfderiv I 𝓘(ℝ) φ x = 0 := by
       rw [hev.mfderiv_eq, mfderiv_const]
       rfl
-    unfold tangentSectionAction chartActionM
+    unfold DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction chartActionM
     rw [hmf, Set.indicator_of_notMem hxsrc]
     rfl
 
@@ -227,9 +227,9 @@ theorem tangent_aesm [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {φ : M → ℝ} {C : NNReal}
-    (hφ_lip : LipschitzWith C (chartPullZero (I := I) α φ))
+    (hφ_lip : LipschitzWith C (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.chartPullZero (I := I) α φ))
     (hφ_support : tsupport φ ⊆ (chartAt H α).source) :
-    AEStronglyMeasurable (tangentSectionAction (I := I) X φ)
+    AEStronglyMeasurable (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ)
       (chartLocalMeasure (I := I) g α) := by
   exact (chartActionM_meas (I := I) α X hφ_lip.continuous).aestronglyMeasurable.congr
     (tangent_ae_chart (I := I) g α X hφ_lip hφ_support).symm
@@ -240,7 +240,7 @@ private lemma phi_cont_of_lip
     (hφ_support : tsupport φ ⊆ (chartAt H α).source) :
     Continuous φ := by
   have hext : ContinuousOn (extChartAt I α) (chartAt H α).source := by
-    rw [← extChartAt_source_eq_chartAt_source (I := I)]
+    rw [← DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact continuousOn_extChartAt α
   have hcomp : ContinuousOn
       (fun x => phiOnE (I := I) α φ (extChartAt I α x))
@@ -250,7 +250,7 @@ private lemma phi_cont_of_lip
     refine hcomp.congr ?_
     intro x hx
     have hxext : x ∈ (extChartAt I α).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
       exact hx
     have hxy : extChartAt I α x ∈ (extChartAt I α).target :=
       (extChartAt I α).map_source hxext
@@ -263,7 +263,7 @@ omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 private lemma phiOnE_eq_scalarOnE_on_target
     (α : M) (φ : M → ℝ) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
-    phiOnE (I := I) α φ y = scalarOnE (I := I) α φ y := by
+    phiOnE (I := I) α φ y = DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α φ y := by
   rw [phiOnE_apply_of_mem (I := I) α φ hy]
   rfl
 
@@ -272,8 +272,8 @@ private lemma phiOnE_contDiffOn_target
     (α : M) {φ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) :
     ContDiffOn ℝ ∞ (phiOnE (I := I) α φ) (extChartAt I α).target := by
   have hsmooth : ContDiffOn ℝ ∞
-      (scalarOnE (I := I) α φ) (extChartAt I α).target :=
-    scalarOnE_contDiffOn (I := I) α hφ
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α φ) (extChartAt I α).target :=
+    DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn (I := I) α hφ
   refine hsmooth.congr ?_
   intro y hy
   exact phiOnE_eq_scalarOnE_on_target (I := I) α φ hy
@@ -379,9 +379,9 @@ private lemma fderiv_phiOnE_eq_fderiv_scalarOnE [I.Boundaryless]
     (α : M) (φ : M → ℝ)
     {y : E} (hy : y ∈ (extChartAt I α).target) :
     fderiv ℝ (phiOnE (I := I) α φ) y =
-      fderiv ℝ (scalarOnE (I := I) α φ) y := by
+      fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α φ) y := by
   have hOpen : IsOpen (extChartAt I α).target := isOpen_extChartAt_target (I := I) α
-  have h_eq : phiOnE (I := I) α φ =ᶠ[𝓝 y] scalarOnE (I := I) α φ := by
+  have h_eq : phiOnE (I := I) α φ =ᶠ[𝓝 y] DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α φ := by
     filter_upwards [hOpen.mem_nhds hy] with z hz
     exact phiOnE_eq_scalarOnE_on_target (I := I) α φ hz
   exact Filter.EventuallyEq.fderiv_eq h_eq
@@ -394,10 +394,10 @@ private theorem ibp_per_index [I.Boundaryless]
     (hφ_support : tsupport φ ⊆ (chartAt H α).source)
     (i : Fin (Module.finrank ℝ E)) :
     ∫ y, vwIntegrandOnE (I := I) g α X i y *
-        fderiv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+        fderiv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
         ∂(modelHaar (E := E)) =
       -∫ y, fderiv ℝ (vwIntegrandOnE (I := I) g α X i) y
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) *
           phiOnE (I := I) α φ y
         ∂(modelHaar (E := E)) := by
   have hphi_smooth : ContDiff ℝ ∞ (phiOnE (I := I) α φ) :=
@@ -452,7 +452,7 @@ private theorem ibp_per_index [I.Boundaryless]
     hI1_smooth.continuous.integrable_of_hasCompactSupport hI1_compactSupport
   have hI2_smooth : ContDiff ℝ ∞
       (fun y => fderiv ℝ (vwIntegrandOnE (I := I) g α X i) y
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) * phiOnE (I := I) α φ y) := by
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) * phiOnE (I := I) α φ y) := by
     refine contDiff_of_smooth_on_open_zero_outside (U := (extChartAt I α).target)
       (isOpen_extChartAt_target (I := I) α)
       (K := chartImageOfTsupport (I := I) α φ)
@@ -463,11 +463,11 @@ private theorem ibp_per_index [I.Boundaryless]
           (extChartAt I α).target :=
         (vwIntegrandOnE_contDiffOn_target (I := I) g α X i).fderiv_of_isOpen
           (isOpen_extChartAt_target (I := I) α) (by rw [ENat.coe_top_add_one])
-      have hbasis_const : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+      have hbasis_const : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
           (extChartAt I α).target := contDiffOn_const
       have hpartial : ContDiffOn ℝ ∞
           (fun y => fderiv ℝ (vwIntegrandOnE (I := I) g α X i) y
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) (extChartAt I α).target :=
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) (extChartAt I α).target :=
         hvw_fderiv.clm_apply hbasis_const
       exact hpartial.mul ((phiOnE_contDiff (I := I) α hφ hφ_compactSupport hφ_support).contDiffOn)
     · intro y hy
@@ -481,16 +481,16 @@ private theorem ibp_per_index [I.Boundaryless]
       rw [hphi_zero, mul_zero]
   have hI2_compactSupport : HasCompactSupport
       (fun y => fderiv ℝ (vwIntegrandOnE (I := I) g α X i) y
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) * phiOnE (I := I) α φ y) :=
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) * phiOnE (I := I) α φ y) :=
     hphi_compactSupport.mul_left
   have hf'g_int : Integrable
       (fun y => fderiv ℝ (vwIntegrandOnE (I := I) g α X i) y
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) * phiOnE (I := I) α φ y)
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) * phiOnE (I := I) α φ y)
       (modelHaar (E := E)) :=
     hI2_smooth.continuous.integrable_of_hasCompactSupport hI2_compactSupport
   have hI3_smooth : ContDiff ℝ ∞
       (fun y => vwIntegrandOnE (I := I) g α X i y *
-          fderiv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) := by
+          fderiv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) := by
     refine contDiff_of_smooth_on_open_zero_outside (U := (extChartAt I α).target)
       (isOpen_extChartAt_target (I := I) α)
       (K := chartImageOfTsupport (I := I) α φ)
@@ -502,10 +502,10 @@ private theorem ibp_per_index [I.Boundaryless]
         exact this
       have hphi_fderiv : ContDiffOn ℝ ∞ (fderiv ℝ (phiOnE (I := I) α φ))
           (extChartAt I α).target := hphi_fderiv_total.contDiffOn
-      have hbasis_const : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+      have hbasis_const : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
           (extChartAt I α).target := contDiffOn_const
       have hpartial : ContDiffOn ℝ ∞
-          (fun y => fderiv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+          (fun y => fderiv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
           (extChartAt I α).target :=
         hphi_fderiv.clm_apply hbasis_const
       exact (vwIntegrandOnE_contDiffOn_target (I := I) g α X i).mul hpartial
@@ -532,7 +532,7 @@ private theorem ibp_per_index [I.Boundaryless]
       simp
   have hI3_compactSupport : HasCompactSupport
       (fun y => vwIntegrandOnE (I := I) g α X i y *
-          fderiv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) := by
+          fderiv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) := by
     refine HasCompactSupport.intro
       (chartImageOfTsupport_isCompact (I := I) α hφ_compactSupport hφ_support) ?_
     intro y hy
@@ -558,7 +558,7 @@ private theorem ibp_per_index [I.Boundaryless]
     simp
   have hfg'_int : Integrable
       (fun y => vwIntegrandOnE (I := I) g α X i y *
-          fderiv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+          fderiv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
       (modelHaar (E := E)) :=
     hI3_smooth.continuous.integrable_of_hasCompactSupport hI3_compactSupport
   exact integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable hf'g_int hfg'_int hfg_int
@@ -569,10 +569,10 @@ private lemma partialDeriv_vwIntegrandOnE_eq_on_target [I.Boundaryless]
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (i : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
         (fun z : E => chartCoeffOnE (I := I) α X i z * chartDensityOnE (I := I) g α z) y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+  unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   have hOpen : IsOpen (extChartAt I α).target := isOpen_extChartAt_target (I := I) α
   have h_eq : vwIntegrandOnE (I := I) g α X i =ᶠ[𝓝 y]
       (fun z : E => chartCoeffOnE (I := I) α X i z * chartDensityOnE (I := I) g α z) := by
@@ -584,9 +584,9 @@ omit [IsManifold I ∞ M] in
 private lemma partialDeriv_phiOnE_eq_on_target [I.Boundaryless]
     (α : M) (φ : M → ℝ) (i : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α φ) y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α φ) y := by
+  unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   rw [fderiv_phiOnE_eq_fderiv_scalarOnE (I := I) α φ hy]
 
 private lemma localDivergence_mul_chartDensity_chart_target_apply [I.Boundaryless]
@@ -594,9 +594,9 @@ private lemma localDivergence_mul_chartDensity_chart_target_apply [I.Boundaryles
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
     chartDensity (I := I) g α ((extChartAt I α).symm y) *
-      localDivergence (I := I) g α X ((extChartAt I α).symm y) =
+      Formula.localDivergence (I := I) g α X ((extChartAt I α).symm y) =
       ∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y := by
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y := by
   classical
   have hsymm : (extChartAt I α) ((extChartAt I α).symm y) = y :=
     (extChartAt I α).right_inv hy
@@ -604,8 +604,8 @@ private lemma localDivergence_mul_chartDensity_chart_target_apply [I.Boundaryles
     (extChartAt I α).map_target hy
   have hsymmbase : (extChartAt I α).symm y ∈
       (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at hsymmsrc
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)] at hsymmsrc
     exact hsymmsrc
   have hρ_pos : 0 < chartDensity (I := I) g α ((extChartAt I α).symm y) :=
     chartDensity_pos (I := I) g α hsymmbase
@@ -620,17 +620,17 @@ private lemma tangentSectionAction_chart_target_apply [I.Boundaryless]
     (α : M) (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {φ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
     {y : E} (hy : y ∈ (extChartAt I α).target) :
-    tangentSectionAction (I := I) X φ ((extChartAt I α).symm y) =
+    DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ ((extChartAt I α).symm y) =
       ∑ i : Fin (Module.finrank ℝ E),
         chartCoeff (I := I) α X i ((extChartAt I α).symm y) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α φ) y := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α φ) y := by
   classical
   have hsymmsrc : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
     (extChartAt I α).map_target hy
   have hsymmchart : (extChartAt I α).symm y ∈ (chartAt H α).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at hsymmsrc
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)] at hsymmsrc
     exact hsymmsrc
-  have htsa := tangentSectionAction_chartLocal_of_boundaryless (I := I) α X hφ hsymmchart
+  have htsa := DifferentialGeometry.Geometry.Operator.tangentSectionAction_chartLocal_of_boundaryless (I := I) α X hφ hsymmchart
   rw [htsa]
   refine Finset.sum_congr rfl ?_
   intro i _
@@ -639,8 +639,8 @@ private lemma tangentSectionAction_chart_target_apply [I.Boundaryless]
 lemma localDivergence_continuousOn_baseSet [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ContinuousOn (localDivergence (I := I) g α X) (chartAt H α).source := by
-  have hsmooth : ContMDiffOn I 𝓘(ℝ) ∞ (localDivergence (I := I) g α X)
+    ContinuousOn (Formula.localDivergence (I := I) g α X) (chartAt H α).source := by
+  have hsmooth : ContMDiffOn I 𝓘(ℝ) ∞ (Formula.localDivergence (I := I) g α X)
       ((extChartAt I α).source ∩
         (extChartAt I α) ⁻¹' interior (extChartAt I α).target) :=
     localDivergence_contMDiffOn (I := I) g α X
@@ -650,14 +650,14 @@ lemma localDivergence_continuousOn_baseSet [I.Boundaryless]
     constructor
     · intro hx
       have h1 : x ∈ (extChartAt I α).source := hx.1
-      rw [extChartAt_source_eq_chartAt_source (I := I)] at h1
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)] at h1
       exact h1
     · intro hx
       refine ⟨?_, ?_⟩
-      · rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
+      · rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]; exact hx
       · rw [(isOpen_extChartAt_target (I := I) α).interior_eq]
         have : x ∈ (extChartAt I α).source := by
-          rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
+          rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]; exact hx
         exact (extChartAt I α).map_source this
   rw [← hdomain_eq]
   exact hsmooth.continuousOn
@@ -667,17 +667,17 @@ lemma localDivergence_mul_phi_measurable [I.Boundaryless]
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {φ : M → ℝ} (hφ_cont : Continuous φ)
     (hφ_support : tsupport φ ⊆ (chartAt H α).source) :
-    Measurable (fun x => localDivergence (I := I) g α X x * φ x) := by
+    Measurable (fun x => Formula.localDivergence (I := I) g α X x * φ x) := by
   set s : Set M := (chartAt H α).source
   have hs_open : IsOpen s := (chartAt H α).open_source
   have hs_meas : MeasurableSet s := hs_open.measurableSet
-  have hldiv_cont_s : ContinuousOn (localDivergence (I := I) g α X) s :=
+  have hldiv_cont_s : ContinuousOn (Formula.localDivergence (I := I) g α X) s :=
     localDivergence_continuousOn_baseSet (I := I) g α X
   have hφ_cont_s : ContinuousOn φ s := hφ_cont.continuousOn
   have hprod_cont_s : ContinuousOn
-      (fun x => localDivergence (I := I) g α X x * φ x) s :=
+      (fun x => Formula.localDivergence (I := I) g α X x * φ x) s :=
     hldiv_cont_s.mul hφ_cont_s
-  have h_zero_off : ∀ x ∉ s, localDivergence (I := I) g α X x * φ x = 0 := by
+  have h_zero_off : ∀ x ∉ s, Formula.localDivergence (I := I) g α X x * φ x = 0 := by
     intro x hx
     have hxsupp : x ∉ tsupport φ := fun h => hx (hφ_support h)
     have : φ x = 0 := by
@@ -687,11 +687,11 @@ lemma localDivergence_mul_phi_measurable [I.Boundaryless]
   classical
   have hzero_cont : ContinuousOn (fun _ : M => (0 : ℝ)) sᶜ := continuousOn_const
   have hpiecewise_meas : Measurable (s.piecewise
-      (fun x => localDivergence (I := I) g α X x * φ x)
+      (fun x => Formula.localDivergence (I := I) g α X x * φ x)
       (fun _ : M => (0 : ℝ))) :=
     hprod_cont_s.measurable_piecewise hzero_cont hs_meas
-  have h_eq : (fun x => localDivergence (I := I) g α X x * φ x) =
-      s.piecewise (fun x => localDivergence (I := I) g α X x * φ x)
+  have h_eq : (fun x => Formula.localDivergence (I := I) g α X x * φ x) =
+      s.piecewise (fun x => Formula.localDivergence (I := I) g α X x * φ x)
         (fun _ : M => (0 : ℝ)) := by
     funext x
     by_cases hx : x ∈ s
@@ -705,29 +705,29 @@ private lemma lhs_chart_target [I.Boundaryless]
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {φ : M → ℝ} (hφ_cont : Continuous φ)
     (hφ_support : tsupport φ ⊆ (chartAt H α).source) :
-    ∫ x, localDivergence (I := I) g α X x * φ x ∂(chartLocalMeasure (I := I) g α) =
+    ∫ x, Formula.localDivergence (I := I) g α X x * φ x ∂(chartLocalMeasure (I := I) g α) =
       ∫ y in (extChartAt I α).target,
         (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y) *
             phiOnE (I := I) α φ y
         ∂(modelHaar (E := E)) := by
   classical
-  set h : M → ℝ := fun x => localDivergence (I := I) g α X x * φ x with hh_def
+  set h : M → ℝ := fun x => Formula.localDivergence (I := I) g α X x * φ x with hh_def
   have hh_meas : Measurable h :=
     localDivergence_mul_phi_measurable (I := I) g α X hφ_cont hφ_support
-  rw [integral_chartLocalMeasure (I := I) g α h hh_meas]
-  refine setIntegral_congr_fun (measurableSet_extChartAt_target (I := I) α) ?_
+  rw [Integration.Measure.Family.integral_chartLocalMeasure (I := I) g α h hh_meas]
+  refine setIntegral_congr_fun (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) α) ?_
   intro y hy
   have hρ_localDiv :=
     localDivergence_mul_chartDensity_chart_target_apply (I := I) g α X hy
   change chartDensity (I := I) g α ((extChartAt I α).symm y) *
-        (localDivergence (I := I) g α X ((extChartAt I α).symm y)
+        (Formula.localDivergence (I := I) g α X ((extChartAt I α).symm y)
           * φ ((extChartAt I α).symm y)) = _
   rw [show chartDensity (I := I) g α ((extChartAt I α).symm y) *
-          (localDivergence (I := I) g α X ((extChartAt I α).symm y) *
+          (Formula.localDivergence (I := I) g α X ((extChartAt I α).symm y) *
             φ ((extChartAt I α).symm y)) =
         (chartDensity (I := I) g α ((extChartAt I α).symm y) *
-          localDivergence (I := I) g α X ((extChartAt I α).symm y)) *
+          Formula.localDivergence (I := I) g α X ((extChartAt I α).symm y)) *
             φ ((extChartAt I α).symm y) from by ring]
   rw [hρ_localDiv]
   rw [← phiOnE_apply_of_mem (I := I) α φ hy]
@@ -736,23 +736,23 @@ private lemma rhs_chart_target [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {φ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) :
-    ∫ x, tangentSectionAction (I := I) X φ x ∂(chartLocalMeasure (I := I) g α) =
+    ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x ∂(chartLocalMeasure (I := I) g α) =
       ∫ y in (extChartAt I α).target,
         chartDensityOnE (I := I) g α y *
           (∑ i : Fin (Module.finrank ℝ E),
             chartCoeffOnE (I := I) α X i y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α φ) y)
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α φ) y)
         ∂(modelHaar (E := E)) := by
   classical
-  have htsa_cont : Continuous (tangentSectionAction (I := I) X φ) :=
-    (tangentSectionAction_contMDiff (I := I) X hφ).continuous
-  rw [integral_chartLocalMeasure (I := I) g α (tangentSectionAction (I := I) X φ)
+  have htsa_cont : Continuous (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ) :=
+    (DifferentialGeometry.Geometry.Operator.tangentSectionAction_contMDiff (I := I) X hφ).continuous
+  rw [Integration.Measure.Family.integral_chartLocalMeasure (I := I) g α (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ)
       htsa_cont.measurable]
-  refine setIntegral_congr_fun (measurableSet_extChartAt_target (I := I) α) ?_
+  refine setIntegral_congr_fun (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) α) ?_
   intro y hy
   have htsa_eq := tangentSectionAction_chart_target_apply (I := I) α X hφ hy
   change chartDensity (I := I) g α ((extChartAt I α).symm y) *
-      tangentSectionAction (I := I) X φ ((extChartAt I α).symm y) = _
+      DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ ((extChartAt I α).symm y) = _
   rw [htsa_eq]
   rfl
 
@@ -762,30 +762,30 @@ private lemma rhs_lip_target [I.Boundaryless]
     {φ : M → ℝ} {C : NNReal}
     (hφ_lip : LipschitzWith C (phiOnE (I := I) α φ))
     (hφ_support : tsupport φ ⊆ (chartAt H α).source) :
-    ∫ x, tangentSectionAction (I := I) X φ x ∂(chartLocalMeasure (I := I) g α) =
+    ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x ∂(chartLocalMeasure (I := I) g α) =
       ∫ y in (extChartAt I α).target,
         ∑ i : Fin (Module.finrank ℝ E),
           vwIntegrandOnE (I := I) g α X i y *
-            lineDeriv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+            lineDeriv ℝ (phiOnE (I := I) α φ) y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
         ∂(modelHaar (E := E)) := by
   classical
   calc
-    ∫ x, tangentSectionAction (I := I) X φ x
+    ∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x
           ∂(chartLocalMeasure (I := I) g α) =
         ∫ x, chartActionM (I := I) α X φ x
           ∂(chartLocalMeasure (I := I) g α) :=
       integral_congr_ae (tangent_ae_chart (I := I) g α X hφ_lip hφ_support)
     _ = _ := by
-      rw [integral_chartLocalMeasure (I := I) g α
+      rw [Integration.Measure.Family.integral_chartLocalMeasure (I := I) g α
         (chartActionM (I := I) α X φ)
         (chartActionM_meas (I := I) α X hφ_lip.continuous)]
       refine setIntegral_congr_fun
-        (measurableSet_extChartAt_target (I := I) α) ?_
+        (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) α) ?_
       intro y hy
       have hsymmsrc : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
         (extChartAt I α).map_target hy
       have hsymmchart : (extChartAt I α).symm y ∈ (chartAt H α).source := by
-        rw [← extChartAt_source_eq_chartAt_source (I := I)]
+        rw [← DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
         exact hsymmsrc
       have hcoord : chartCoordZero (I := I) α ((extChartAt I α).symm y) = y := by
         unfold chartCoordZero
@@ -810,10 +810,10 @@ theorem tangent_lip_int [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {φ : M → ℝ} {C : NNReal}
-    (hφ_lip : LipschitzWith C (chartPullZero (I := I) α φ))
+    (hφ_lip : LipschitzWith C (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.chartPullZero (I := I) α φ))
     (hφ_compactSupport : HasCompactSupport φ)
     (hφ_support : tsupport φ ⊆ (chartAt H α).source) :
-    Integrable (tangentSectionAction (I := I) X φ)
+    Integrable (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ)
       (chartLocalMeasure (I := I) g α) := by
   classical
   let μ₀ : Measure E :=
@@ -822,18 +822,18 @@ theorem tangent_lip_int [I.Boundaryless]
     ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y))
   let μ₁ : Measure E := μ₀.withDensity w
   have htarget : MeasurableSet (extChartAt I α).target :=
-    measurableSet_extChartAt_target (I := I) α
+    Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) α
   have hsymm : AEMeasurable (extChartAt I α).symm μ₁ := by
     have hbase : AEMeasurable (extChartAt I α).symm μ₀ := by
       simpa only [μ₀] using
-        aemeasurable_extChartAt_symm_restrict_target (I := I) (E := E) α
+        Integration.Measure.Riemannian.aemeasurable_extChartAt_symm_restrict_target (I := I) (E := E) α
     exact hbase.mono_ac (withDensity_absolutelyContinuous μ₀ w)
   have hw : AEMeasurable w μ₀ := by
     simpa only [w, μ₀] using
-      aemeasurable_chartDensity_symm_pullback (I := I) g α
+      Integration.Measure.Riemannian.aemeasurable_chartDensity_symm_pullback (I := I) g α
   have hw_top : ∀ᵐ y ∂μ₀, w y < (⊤ : ENNReal) :=
     Filter.Eventually.of_forall fun _ => by simp only [w, ENNReal.ofReal_lt_top]
-  let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let b := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   let U : Set E := (extChartAt I α).target
   let Xe : E → E := fun y =>
     ∑ i : Fin (Module.finrank ℝ E), chartCoeffOnE (I := I) α X i y • b i
@@ -864,8 +864,8 @@ theorem tangent_lip_int [I.Boundaryless]
     intro y hy
     change 0 < chartDensity (I := I) g α ((extChartAt I α).symm y)
     refine chartDensity_pos (I := I) g α ?_
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    rw [← extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
+    rw [← DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact (extChartAt I α).map_target hy
   have hρ_smooth : ContDiffOn ℝ 1 (chartDensityOnE (I := I) g α) U :=
     (chartDensityOnE_contDiffOn (I := I) g α).of_le (by simp)
@@ -902,7 +902,7 @@ theorem tangent_lip_int [I.Boundaryless]
     have hsymmsrc : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
       (extChartAt I α).map_target hy
     have hsymmchart : (extChartAt I α).symm y ∈ (chartAt H α).source := by
-      rw [← extChartAt_source_eq_chartAt_source (I := I)]
+      rw [← DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
       exact hsymmsrc
     have hcoord : chartCoordZero (I := I) α ((extChartAt I α).symm y) = y := by
       unfold chartCoordZero
@@ -948,14 +948,14 @@ private lemma summand_int [I.Boundaryless]
     (hφ_support : tsupport φ ⊆ (chartAt H α).source)
     (i : Fin (Module.finrank ℝ E)) :
     Integrable (fun y =>
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y *
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y *
         phiOnE (I := I) α φ y) (modelHaar (E := E)) := by
   have hphi_smooth : ContDiff ℝ ∞ (phiOnE (I := I) α φ) :=
     phiOnE_contDiff (I := I) α hφ hφ_compactSupport hφ_support
   have hphi_compactSupport : HasCompactSupport (phiOnE (I := I) α φ) :=
     phiOnE_hasCompactSupport (I := I) α hφ_compactSupport hφ_support
   have hI_smooth : ContDiff ℝ ∞
-      (fun y => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y *
+      (fun y => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y *
         phiOnE (I := I) α φ y) := by
     refine contDiff_of_smooth_on_open_zero_outside (U := (extChartAt I α).target)
       (isOpen_extChartAt_target (I := I) α)
@@ -967,10 +967,10 @@ private lemma summand_int [I.Boundaryless]
           (extChartAt I α).target :=
         (vwIntegrandOnE_contDiffOn_target (I := I) g α X i).fderiv_of_isOpen
           (isOpen_extChartAt_target (I := I) α) (by rw [ENat.coe_top_add_one])
-      have hbasis_const : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+      have hbasis_const : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
           (extChartAt I α).target := contDiffOn_const
       have hpartial : ContDiffOn ℝ ∞
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i))
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i))
           (extChartAt I α).target := hvw_fderiv.clm_apply hbasis_const
       exact hpartial.mul hphi_smooth.contDiffOn
     · intro y hy
@@ -983,7 +983,7 @@ private lemma summand_int [I.Boundaryless]
         · exact phiOnE_apply_of_notMem (I := I) α φ hyT
       rw [hphi_zero, mul_zero]
   have hI_compactSupport : HasCompactSupport
-      (fun y => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y *
+      (fun y => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (vwIntegrandOnE (I := I) g α X i) y *
           phiOnE (I := I) α φ y) :=
     hphi_compactSupport.mul_left
   exact hI_smooth.continuous.integrable_of_hasCompactSupport hI_compactSupport
@@ -997,12 +997,12 @@ private lemma summand_int' [I.Boundaryless]
     (i : Fin (Module.finrank ℝ E)) :
     Integrable (fun y =>
       vwIntegrandOnE (I := I) g α X i y *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y) (modelHaar (E := E)) := by
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y) (modelHaar (E := E)) := by
   have hphi_smooth : ContDiff ℝ ∞ (phiOnE (I := I) α φ) :=
     phiOnE_contDiff (I := I) α hφ hφ_compactSupport hφ_support
   have hI_smooth : ContDiff ℝ ∞
       (fun y => vwIntegrandOnE (I := I) g α X i y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y) := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y) := by
     refine contDiff_of_smooth_on_open_zero_outside (U := (extChartAt I α).target)
       (isOpen_extChartAt_target (I := I) α)
       (K := chartImageOfTsupport (I := I) α φ)
@@ -1011,10 +1011,10 @@ private lemma summand_int' [I.Boundaryless]
     · have hphi_fderiv : ContDiffOn ℝ ∞ (fderiv ℝ (phiOnE (I := I) α φ))
           (extChartAt I α).target :=
         (hphi_smooth.fderiv_right (m := ∞) (by rw [ENat.coe_top_add_one])).contDiffOn
-      have hbasis_const : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+      have hbasis_const : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
           (extChartAt I α).target := contDiffOn_const
       have hpartial : ContDiffOn ℝ ∞
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ))
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ))
           (extChartAt I α).target := hphi_fderiv.clm_apply hbasis_const
       exact (vwIntegrandOnE_contDiffOn_target (I := I) g α X i).mul hpartial
     · intro y hy
@@ -1028,8 +1028,8 @@ private lemma summand_int' [I.Boundaryless]
           have : (extChartAt I α).symm z ∈ tsupport φ := subset_tsupport _ hne
           exact hz ⟨(extChartAt I α).symm z, this, (extChartAt I α).right_inv hzT⟩
         · exact phiOnE_apply_of_notMem (I := I) α φ hzT
-      have hpartial_zero : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y = 0 := by
-        unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      have hpartial_zero : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y = 0 := by
+        unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
         have hfderiv_eq : fderiv ℝ (phiOnE (I := I) α φ) y =
             fderiv ℝ (fun _ : E => (0 : ℝ)) y :=
           hphi_zero_on_nhd.fderiv_eq
@@ -1039,7 +1039,7 @@ private lemma summand_int' [I.Boundaryless]
       rw [hpartial_zero, mul_zero]
   have hI_compactSupport : HasCompactSupport
       (fun y => vwIntegrandOnE (I := I) g α X i y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y) := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y) := by
     refine HasCompactSupport.intro
       (chartImageOfTsupport_isCompact (I := I) α hφ_compactSupport hφ_support) ?_
     intro y hy
@@ -1053,8 +1053,8 @@ private lemma summand_int' [I.Boundaryless]
         have : (extChartAt I α).symm z ∈ tsupport φ := subset_tsupport _ hne
         exact hz ⟨(extChartAt I α).symm z, this, (extChartAt I α).right_inv hzT⟩
       · exact phiOnE_apply_of_notMem (I := I) α φ hzT
-    have hpartial_zero : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y = 0 := by
-      unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    have hpartial_zero : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (phiOnE (I := I) α φ) y = 0 := by
+      unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
       have hfderiv_eq : fderiv ℝ (phiOnE (I := I) α φ) y =
           fderiv ℝ (fun _ : E => (0 : ℝ)) y :=
         hphi_zero_on_nhd.fderiv_eq
@@ -1068,15 +1068,15 @@ theorem chart_local_ibp_lip [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {φ : M → ℝ} {C : NNReal}
-    (hφ_lip : LipschitzWith C (chartPullZero (I := I) α φ))
+    (hφ_lip : LipschitzWith C (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.chartPullZero (I := I) α φ))
     (hφ_compactSupport : HasCompactSupport φ)
     (hφ_support : tsupport φ ⊆ (chartAt H α).source) :
-    ∫ x, localDivergence (I := I) g α X x * φ x
+    ∫ x, Formula.localDivergence (I := I) g α X x * φ x
         ∂(chartLocalMeasure (I := I) g α) =
-      -∫ x, tangentSectionAction (I := I) X φ x
+      -∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x
         ∂(chartLocalMeasure (I := I) g α) := by
   classical
-  let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let b := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   let U : Set E := (extChartAt I α).target
   let Xe : E → E := fun y =>
     ∑ i : Fin (Module.finrank ℝ E), chartCoeffOnE (I := I) α X i y • b i
@@ -1107,8 +1107,8 @@ theorem chart_local_ibp_lip [I.Boundaryless]
     intro y hy
     change 0 < chartDensity (I := I) g α ((extChartAt I α).symm y)
     refine chartDensity_pos (I := I) g α ?_
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    rw [← extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
+    rw [← DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact (extChartAt I α).map_target hy
   have hρ_smooth : ContDiffOn ℝ 1 (chartDensityOnE (I := I) g α) U :=
     (chartDensityOnE_contDiffOn (I := I) g α).of_le (by simp)
@@ -1125,11 +1125,11 @@ theorem chart_local_ibp_lip [I.Boundaryless]
   rw [rhs_lip_target (I := I) g α X hφ_lip hφ_support]
   have hleft :
       ∫ y in U, (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
           (vwIntegrandOnE (I := I) g α X i) y) * phiOnE (I := I) α φ y
         ∂(modelHaar (E := E)) =
       ∫ y in U, (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv i
           (fun z => chartDensityOnE (I := I) g α z * b.coord i (Xe z)) y) *
           phiOnE (I := I) α φ y ∂(modelHaar (E := E)) := by
     apply setIntegral_congr_fun hU.measurableSet
@@ -1142,7 +1142,7 @@ theorem chart_local_ibp_lip [I.Boundaryless]
       filter_upwards [hU.mem_nhds hy] with z hz
       rw [vwIntegrandOnE, Set.indicator_of_mem hz, hcoord i z]
       ring
-    simp only [DifferentialGeometry.Tensor.Coordinates.partialDeriv, hfun.fderiv_eq]
+    simp only [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, hfun.fderiv_eq]
   have hright :
       ∫ y in U, (∑ i : Fin (Module.finrank ℝ E),
         vwIntegrandOnE (I := I) g α X i y *
@@ -1197,19 +1197,19 @@ theorem chart_local_ibp [I.Boundaryless]
     {φ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
     (hφ_compactSupport : HasCompactSupport φ)
     (hφ_support : tsupport φ ⊆ (chartAt H α).source) :
-    ∫ x, localDivergence (I := I) g α X x * φ x ∂(chartLocalMeasure (I := I) g α) =
-      -∫ x, tangentSectionAction (I := I) X φ x ∂(chartLocalMeasure (I := I) g α) := by
+    ∫ x, Formula.localDivergence (I := I) g α X x * φ x ∂(chartLocalMeasure (I := I) g α) =
+      -∫ x, DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) X φ x ∂(chartLocalMeasure (I := I) g α) := by
   classical
-  have hφ_cd : ContDiff ℝ ∞ (chartPullZero (I := I) α φ) := by
+  have hφ_cd : ContDiff ℝ ∞ (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.chartPullZero (I := I) α φ) := by
     rw [← contDiffOn_univ]
     simpa only [ModelWithCorners.Boundaryless.range_eq_univ (I := I)] using
-      chartPullZero_contDiffOn_range (I := I) α hφ hφ_compactSupport hφ_support
-  have hφcE : HasCompactSupport (chartPullZero (I := I) α φ) :=
-    hasCompactSupport_chartPullZero (I := I) α hφ_compactSupport hφ_support
+      DifferentialGeometry.Geometry.Operator.chartPullZero_contDiffOn_range (I := I) α hφ hφ_compactSupport hφ_support
+  have hφcE : HasCompactSupport (DifferentialGeometry.Geometry.Operator.DirectionalDerivative.chartPullZero (I := I) α φ) :=
+    DifferentialGeometry.Geometry.Operator.hasCompactSupport_chartPullZero (I := I) α hφ_compactSupport hφ_support
   obtain ⟨C, hC⟩ :=
     ContDiff.lipschitzWith_of_hasCompactSupport hφcE hφ_cd (by simp)
   exact chart_local_ibp_lip (I := I) g α X hC hφ_compactSupport hφ_support
 
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local

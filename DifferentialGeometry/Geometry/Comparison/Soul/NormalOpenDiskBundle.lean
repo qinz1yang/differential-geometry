@@ -20,12 +20,11 @@ namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section SoulNormalBundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -68,7 +67,7 @@ theorem exists_soul_normal_openDisk_partialDiffeomorph
       (fun z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
         (normalBundleFiber g S) => g.inner z.proj.1 z.snd.1 z.snd.1) :=
     (tangentSquaredLength_contMDiff g).comp (normalBundleInclusion_contMDiff g hEnorm hconv hB)
-  obtain ⟨Ψ, hs, ht, hΨ, -⟩ := DifferentialGeometry.VectorBundle.exists_openDisk_partialDiffeomorph
+  obtain ⟨Ψ, hs, ht, hΨ, -⟩ := DifferentialGeometry.Geometry.Bundle.VectorBundle.exists_openDisk_partialDiffeomorph
     (fun z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
       (normalBundleFiber g S) => g.inner z.proj.1 z.snd.1 z.snd.1) hQ
     (fun z => DifferentialGeometry.metric_inner_self_nonneg g z.proj.1 z.snd.1)
@@ -123,12 +122,11 @@ end Radial
 
 section SoulNormalBundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

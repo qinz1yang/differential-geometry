@@ -23,7 +23,7 @@ open scoped Manifold ContDiff Topology unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 
 section FundamentalGroup
@@ -532,34 +532,34 @@ theorem regionEquivPiece (hext : G.externalCount = 0) (hc : G.pairing.count = 1)
 end Region
 
 theorem surjective_seamAmalgamation (h : G.IsSeparating j)
-    (hl : Function.Surjective (FundamentalGroup.map (G.seamTorusToLeft j) torusBase))
-    (hr : Function.Surjective (FundamentalGroup.map (G.seamTorusToRight j) torusBase)) :
+    (hl : Function.Surjective (FundamentalGroup.map (G.seamTorusToLeft j) DehnFilling.torusBase))
+    (hr : Function.Surjective (FundamentalGroup.map (G.seamTorusToRight j) DehnFilling.torusBase)) :
     ∀ i, Function.Surjective (fundamentalGroupAmalgamation (G.leftRegion j)
-      (G.rightRegion j) (G.seamTorus j torusBase) (G.seamTorus_mem_inter j torusBase) i) := by
+      (G.rightRegion j) (G.seamTorus j DehnFilling.torusBase) (G.seamTorus_mem_inter j DehnFilling.torusBase) i) := by
   have hinter := G.leftRegion_inter_rightRegion j h
   intro i
   cases i with
   | false =>
     change Function.Surjective (FundamentalGroup.mapOfEq (interToLeft _ _)
-      (rfl : interToLeft _ _ (G.seamTorusIn j _ hinter.ge torusBase) = _))
+      (rfl : interToLeft _ _ (G.seamTorusIn j _ hinter.ge DehnFilling.torusBase) = _))
     rw [mapOfEq_rfl]
     exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp _ _ _ hl
   | true =>
     change Function.Surjective (FundamentalGroup.mapOfEq (interToRight _ _)
-      (rfl : interToRight _ _ (G.seamTorusIn j _ hinter.ge torusBase) = _))
+      (rfl : interToRight _ _ (G.seamTorusIn j _ hinter.ge DehnFilling.torusBase) = _))
     rw [mapOfEq_rfl]
     exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp _ _ _ hr
 
 theorem mul_comm_of_surjective_seamTorus [ConnectedSpace W.Carrier] (h : G.IsSeparating j)
-    (hl : Function.Surjective (FundamentalGroup.map (G.seamTorusToLeft j) torusBase))
-    (hr : Function.Surjective (FundamentalGroup.map (G.seamTorusToRight j) torusBase))
-    (a b : FundamentalGroup W.Carrier (G.seamTorus j torusBase)) : a * b = b * a := by
+    (hl : Function.Surjective (FundamentalGroup.map (G.seamTorusToLeft j) DehnFilling.torusBase))
+    (hr : Function.Surjective (FundamentalGroup.map (G.seamTorusToRight j) DehnFilling.torusBase))
+    (a b : FundamentalGroup W.Carrier (G.seamTorus j DehnFilling.torusBase)) : a * b = b * a := by
   have hinter := G.leftRegion_inter_rightRegion j h
-  have hbij := G.bijective_seamTorusIn j _ hinter torusBase
+  have hbij := G.bijective_seamTorusIn j _ hinter DehnFilling.torusBase
   have hH : ∀ x y : FundamentalGroup (↑(G.leftRegion j ∩ G.rightRegion j))
-      (overlapBasepoint _ _ _ (G.seamTorus_mem_inter j torusBase)), x * y = y * x :=
-    DifferentialGeometry.Algebra.Group.mul_comm_of_surjective_monoidHom _ hbij.2 torus_mul_comm
-  let e := G.seamVanKampen j h torusBase
+      (overlapBasepoint _ _ _ (G.seamTorus_mem_inter j DehnFilling.torusBase)), x * y = y * x :=
+    DifferentialGeometry.Algebra.Group.mul_comm_of_surjective_monoidHom _ hbij.2 DehnFilling.torus_mul_comm
+  let e := G.seamVanKampen j h DehnFilling.torusBase
   obtain ⟨a, rfl⟩ := e.surjective a
   obtain ⟨b, rfl⟩ := e.surjective b
   rw [← map_mul, Monoid.PushoutI.commutative_of_surjective hH (G.surjective_seamAmalgamation j h hl hr),
@@ -568,26 +568,26 @@ theorem mul_comm_of_surjective_seamTorus [ConnectedSpace W.Carrier] (h : G.IsSep
 theorem surjective_seamTorus_of_twoSolidTori (hext : G.externalCount = 0)
     (hc : G.pairing.count = 1) (PL : SolidTorusPiece G (G.leftPiece j))
     (PR : SolidTorusPiece G (G.rightPiece j)) :
-    Function.Surjective (FundamentalGroup.map (G.seamTorusToLeft j) torusBase) ∧
-      Function.Surjective (FundamentalGroup.map (G.seamTorusToRight j) torusBase) := by
+    Function.Surjective (FundamentalGroup.map (G.seamTorusToLeft j) DehnFilling.torusBase) ∧
+      Function.Surjective (FundamentalGroup.map (G.seamTorusToRight j) DehnFilling.torusBase) := by
   obtain ⟨⟨f, hf, hfc⟩, ⟨g, hg, hgc⟩⟩ :=
     G.regionEquivPiece j hext hc (G.leftPiece_ne_rightPiece j PL)
-  refine ⟨DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ f _ hfc torusBase (hf _).1 ?_,
-    DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ g _ hgc torusBase (hg _).1 ?_⟩
+  refine ⟨DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ f _ hfc DehnFilling.torusBase (hf _).1 ?_,
+    DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ g _ hgc DehnFilling.torusBase (hg _).1 ?_⟩
   · rw [show G.leftPortTorus j = PL.portMap 0 from by
     have := PL.subsingleton_ownedSide
     rw [← PL.pieceBoundaryTori_boundaryMap 0, leftPortTorus, Subsingleton.elim (PL.port 0)]]
-    exact PL.surjective_map_portMap torusBase
+    exact PL.surjective_map_portMap DehnFilling.torusBase
   · rw [show G.rightPortTorus j = PR.portMap 0 from by
     have := PR.subsingleton_ownedSide
     rw [← PR.pieceBoundaryTori_boundaryMap 0, rightPortTorus, Subsingleton.elim (PR.port 0)]]
     exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_comp _ _ _
-      (PiecewiseLinear.surjective_fundamentalGroup_map_homeomorph _ torusBase) (PR.surjective_map_portMap _)
+      (PiecewiseLinear.surjective_fundamentalGroup_map_homeomorph _ DehnFilling.torusBase) (PR.surjective_map_portMap _)
 
 theorem mul_comm_of_twoSolidTori [ConnectedSpace W.Carrier] (hext : G.externalCount = 0)
     (hc : G.pairing.count = 1) (PL : SolidTorusPiece G (G.leftPiece j))
     (PR : SolidTorusPiece G (G.rightPiece j))
-    (a b : FundamentalGroup W.Carrier (G.seamTorus j torusBase)) : a * b = b * a :=
+    (a b : FundamentalGroup W.Carrier (G.seamTorus j DehnFilling.torusBase)) : a * b = b * a :=
   G.mul_comm_of_surjective_seamTorus j
     (G.isSeparating_of_count_eq_one j hc (G.leftPiece_ne_rightPiece j PL))
     (G.surjective_seamTorus_of_twoSolidTori j hext hc PL PR).1
@@ -596,25 +596,25 @@ theorem mul_comm_of_twoSolidTori [ConnectedSpace W.Carrier] (hext : G.externalCo
 theorem isCyclic_of_twoSolidTori [ConnectedSpace W.Carrier] (hext : G.externalCount = 0)
     (hc : G.pairing.count = 1) (PL : SolidTorusPiece G (G.leftPiece j))
     (PR : SolidTorusPiece G (G.rightPiece j)) :
-    IsCyclic (FundamentalGroup W.Carrier (G.seamTorus j torusBase)) := by
+    IsCyclic (FundamentalGroup W.Carrier (G.seamTorus j DehnFilling.torusBase)) := by
   have hLR := G.leftPiece_ne_rightPiece j PL
   have h := G.isSeparating_of_count_eq_one j hc hLR
   obtain ⟨hl, hr⟩ := G.surjective_seamTorus_of_twoSolidTori j hext hc PL PR
   obtain ⟨⟨f, hf, -⟩, -⟩ := G.regionEquivPiece j hext hc hLR
-  let y : G.leftRegion j := ⟨G.seamTorus j torusBase, (G.seamTorus_mem_inter j torusBase).1⟩
+  let y : G.leftRegion j := ⟨G.seamTorus j DehnFilling.torusBase, (G.seamTorus_mem_inter j DehnFilling.torusBase).1⟩
   have : IsCyclic (FundamentalGroup (G.leftRegion j) y) := by
     have := PL.isCyclic_fundamentalGroup (f y)
     exact isCyclic_of_surjective (MulEquiv.ofBijective _ (hf y)).symm (MulEquiv.surjective _)
-  exact isCyclic_of_surjective ((G.seamVanKampen j h torusBase).toMonoidHom.comp
-    (Monoid.PushoutI.of false)) ((G.seamVanKampen j h torusBase).surjective.comp
+  exact isCyclic_of_surjective ((G.seamVanKampen j h DehnFilling.torusBase).toMonoidHom.comp
+    (Monoid.PushoutI.of false)) ((G.seamVanKampen j h DehnFilling.torusBase).surjective.comp
       (Monoid.PushoutI.of_surjective (G.surjective_seamAmalgamation j h hl hr) false))
 
 end TorusPresentation
 
 theorem isCyclic_fundamentalGroup_of_twoSolidTori {P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : TorusPresentation (NoCuts.carrier P)) (hc : G.pairing.count = 1)
+    (G : TorusPresentation (Geometrization.carrier P)) (hc : G.pairing.count = 1)
     (S : ∀ i, SolidTorusPiece G i) :
-    IsCyclic (FundamentalGroup P.Carrier (G.seamTorus ⟨0, by omega⟩ torusBase)) :=
+    IsCyclic (FundamentalGroup P.Carrier (G.seamTorus ⟨0, by omega⟩ DehnFilling.torusBase)) :=
   G.isCyclic_of_twoSolidTori _ G.externalCount_eq_zero hc (S _) (S _)
 
 theorem cliffordTorusPresentation_pairing_count :
@@ -630,4 +630,4 @@ theorem cliffordTorusPresentation_isSeparating :
       ⟨0, Nat.zero_lt_one⟩ :=
   TorusPresentation.isSeparating_of_count_eq_one _ _ rfl (by decide)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

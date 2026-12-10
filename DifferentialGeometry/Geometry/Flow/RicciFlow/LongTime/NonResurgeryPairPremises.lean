@@ -5,16 +5,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgery
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology NNReal ENNReal
@@ -23,17 +21,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem nrPair_request (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (hΘ : 0 < Θ)
+theorem nrPair_request (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (hΘ : 0 < Θ)
     (hΘ1 : Θ < 1) :
     ∃ Csep : ℝ, 0 < Csep ∧ ∃ Pc Creset Cbirth : ℝ, 0 < Pc ∧ 0 < Creset ∧ 0 < Cbirth ∧
     ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf.{u} Γf Γ ∧
     Γ.epsilon ≤ εStrong.{u} ∧ Γ.epsilon ≤ epsW.{u} ∧
     Γf.epsilon ≤ εStrong.{u} ∧ Γf.epsilon ≤ epsW.{u} ∧
     ∀ C : ℝ≥0,
-    ∃ R : ℝ, StandardCap.transitionEnd + 10 + 1 < R ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
+    ∃ R : ℝ, Neck.transitionEnd + 10 + 1 < R ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
     ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ ζ₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
     ∀ εReserve : ℝ, 0 < εReserve → εReserve ≤ ζ₀ →
-    ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γf P g 1),
+    ∃ (pB : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pB Γf P g 1),
       (prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
         prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
@@ -54,18 +52,18 @@ theorem nrPair_request (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (h
       (t : ℝ) (_ht : t ∈ Ioo (H.time e₂.castSucc) (H.time e₂.succ))
       (y : (H.stage e₂.castSucc).Carrier) (A : BackwardPointTrace H.toHistory e₁.succ e₂.castSucc
           hl y)
-      (b : (H.toHistory.event e₁).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event e₁).RetainedBoundaryIndex) (x : StaticCap.standardCapWindow p.modelRadius),
       A.point e₁.succ le_rfl hl = ((records e₁).static b).window x →
       t - H.time e₁.succ ≤ θ / Q →
       ((records e₁).static b).neck.scale ≤ 4 * (B * Q) →
-      ‖x.val‖ < StandardCap.transitionEnd + 10 + 1 →
+      ‖x.val‖ < Neck.transitionEnd + 10 + 1 →
       qcan ≤ Cbirth * ((records e₁).static b).neck.scale →
       1 ≤ a₀ * ((records e₁).static b).neck.scale →
     (∀ i : Fin H.eventCount, e₁.succ ≤ i.castSucc → i.succ ≤ e₂.castSucc →
       p.delta (H.time i.succ) ≤ δ₀) →
     H.time e₂.succ - H.time e₁.succ ≤ θ / Q →
     (∀ α, (records e₂).delta α *
-      (8 * Real.sqrt (5 * Csep) * (StandardCap.transitionEnd + 10 + 1) + 40000 +
+      (8 * Real.sqrt (5 * Csep) * (Neck.transitionEnd + 10 + 1) + 40000 +
         2 * p.recenterConstant) ≤ 1) →
     ∀ (W : ∀ i : Fin (H.eventCount + 1), Set (H.stage i).Carrier), (∀ i, IsOpen (W i)) →
       (∀ (i : Fin (H.eventCount + 1)) (hf : e₁.succ ≤ i), i ≤ e₂.castSucc →
@@ -83,9 +81,9 @@ theorem nrPair_request (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (h
         |derivWithin (fun v => (H.toHistory.event e₂).incoming.flow.scalar v x') (Iic τ) τ| ≤
           C * (H.toHistory.event e₂).incoming.flow.scalar τ x' ^ 2) →
       (∀ (y₂ : (H.stage e₂.succ).Carrier), (H.toHistory.event e₂).RegularCrossing y y₂ →
-        ∀ (b₂ : (H.toHistory.event e₂).RetainedBoundaryIndex) (z₂ : standardCapWindow
+        ∀ (b₂ : (H.toHistory.event e₂).RetainedBoundaryIndex) (z₂ : StaticCap.standardCapWindow
             p.modelRadius),
-          StandardCap.transitionEnd < ‖z₂.val‖ → ‖z₂.val‖ ≤ StandardCap.transitionEnd + 10 →
+          Neck.transitionEnd < ‖z₂.val‖ → ‖z₂.val‖ ≤ Neck.transitionEnd + 10 →
           ((records e₂).static b₂).neck.scale ≤ 4 * (B * Q) →
           ((records e₂).static b₂).window z₂ ≠ y₂) := by
   obtain ⟨Csep, hCsep, Pc, Creset, Cbirth, hPc, hCreset, hCbirth, hnr⟩ :=
@@ -94,11 +92,11 @@ theorem nrPair_request (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (h
     hpbaseTwoLevel_eps.{u} P g epsW.{u} epsW_pos.{u}
   refine ⟨Csep, hCsep, Pc, Creset, Cbirth, hPc, hCreset, hCbirth, Cdist, Γ, Γf, hfine, h1, h2, h3,
     h4, fun C => ?_⟩
-  have hD : 0 < StandardCap.transitionEnd + 10 := by
-    have hte := StandardCap.transitionEnd_pos
+  have hD : 0 < Neck.transitionEnd + 10 := by
+    have hte := Neck.transitionEnd_pos
     linarith
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, hcore⟩ :=
-    hnr C (StandardCap.transitionEnd + 10) 1 1 hD one_pos one_pos 0
+    hnr C (Neck.transitionEnd + 10) 1 1 hD one_pos one_pos 0
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, fun εReserve hεReserve hεζ => ?_⟩
   obtain ⟨pB, prepared, hbase, hdist, hres, ⟨hR, hm⟩, hcollar, hstep⟩ :=
     hmake R m₀ εReserve hεReserve
@@ -108,12 +106,12 @@ theorem nrPair_request (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (h
   exact hcore H records hcan (hR.trans_eq hr.symm) (hm.trans_eq ho.symm)
     ((ha.trans_le hb.1).trans hεζ)
 
-theorem ncard_capWindowCrossings_le_one_of_pairwise_exclusion (P : OrientedThreeStage.{u})
+theorem ncard_capWindowCrossings_le_one_of_pairwise_exclusion (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (g : P.Metric)
     (hNR : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ θbar : ℝ, 0 < θbar ∧
       ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -153,20 +151,20 @@ theorem ncard_capWindowCrossings_le_one_of_pairwise_exclusion (P : OrientedThree
       ∀ (e₁ e₂ : Fin H.eventCount) (hf₁ : H.activeStage a ≤ e₁.castSucc)
         (hl₁ : e₁.succ ≤ H.activeStage t) (hf₂ : H.activeStage a ≤ e₂.castSucc)
         (hl₂ : e₂.succ ≤ H.activeStage t), e₁ < e₂ →
-        (∃ (b : (H.event e₁).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-          StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+        (∃ (b : (H.event e₁).RetainedBoundaryIndex) (z : StaticCap.standardCapWindow params.modelRadius),
+          Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
           ((records n e₁).static b).window z =
             A.point e₁.succ (hf₁.trans e₁.castSucc_lt_succ.le) hl₁ ∧
           ((records n e₁).static b).neck.scale ≤ 4 * (B * Q)) →
-      ∀ (b : (H.event e₂).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
-        StandardCap.transitionEnd < ‖z.val‖ → ‖z.val‖ ≤ StandardCap.transitionEnd + 10 →
+      ∀ (b : (H.event e₂).RetainedBoundaryIndex) (z : StaticCap.standardCapWindow params.modelRadius),
+        Neck.transitionEnd < ‖z.val‖ → ‖z.val‖ ≤ Neck.transitionEnd + 10 →
         ((records n e₂).static b).neck.scale ≤ 4 * (B * Q) →
         ((records n e₂).static b).window z ≠
           A.point e₂.succ (hf₂.trans e₂.castSucc_lt_succ.le) hl₂) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
     ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
-        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        (S : History.PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = S.tower → ∀ q : CutoffParameters,
         (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
           q.neckRadius t = (chainDiagonal S).neckRadius t) →
@@ -207,8 +205,8 @@ theorem ncard_capWindowCrossings_le_one_of_pairwise_exclusion (P : OrientedThree
           ∃ (hf : H.activeStage a ≤ e.castSucc)
             (hl : e.succ ≤ H.activeStage t)
             (b : (H.event e).RetainedBoundaryIndex)
-            (z : standardCapWindow params.modelRadius),
-            StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            (z : StaticCap.standardCapWindow params.modelRadius),
+            Neck.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ Neck.transitionEnd + 10 ∧
             ((records n e).static b).window z =
               A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
             ((records n e).static b).neck.scale ≤ 4 * (B * Q)} ≤ n₀ := by
@@ -230,13 +228,13 @@ theorem ncard_capWindowCrossings_le_one_of_pairwise_exclusion (P : OrientedThree
   rcases lt_or_gt_of_ne hne with hlt | hlt
   · exact hNRA e₁ e₂ hf₁ hl₁ hf₂ hl₂ hlt ⟨b₁, z₁, h11, h12, h13, h14⟩ b₂ z₂ h21 h22 h24 h23
   · exact hNRA e₂ e₁ hf₂ hl₂ hf₁ hl₁ hlt ⟨b₂, z₂, h21, h22, h23, h24⟩ b₁ z₁ h11 h12 h14 h13
-theorem ccPrime_premises_request (P : OrientedThreeStage.{u}) (g : P.Metric) (ε₀ : ℝ)
+theorem ccPrime_premises_request (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (ε₀ : ℝ)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ) :
     ∃ (Cdist : ℝ≥0) (Γ Γf : ClosedBirthConstants), FineOf.{u} Γf Γ ∧
     Γ.epsilon ≤ εStrong.{u} ∧ Γ.epsilon ≤ epsW.{u} ∧
     Γf.epsilon ≤ εStrong.{u} ∧ Γf.epsilon ≤ epsW.{u} ∧
     ∀ εReserve : ℝ, 0 < εReserve → εReserve ≤ ε₀ →
-    ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γf P g 1),
+    ∃ (pB : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pB Γf P g 1),
       (prepared.parameters = pB ∧ prepared.HasDistanceExtension Cdist ∧
         prepared.HasReserveQuality (capWindowRadius + 1) εReserve ∧
         collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧

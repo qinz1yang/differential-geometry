@@ -10,11 +10,11 @@ set_option autoImplicit false
 
 open Set Filter
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Cancellation.Crossing
 
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 open DifferentialGeometry
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 
 noncomputable section
@@ -22,7 +22,7 @@ noncomputable section
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
 
-namespace CrossField
+
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   {f : M → ℝ} {a' b' : ℝ} {p q : M}
@@ -147,16 +147,16 @@ theorem arc_eq : c.arc =
     rw [← hfland, c.dp.f_eq_nf_symm hlandLe]
     rfl
   have hpos0 : posPart c.dp.hk c.y₀ ≠ 0 :=
-    ModelField.posPart_ne_zero_of_lt_nf c.dp.hk (c := f p) (by rw [hnf]; linarith)
-  have hJ : ModelField.scaledNegativePart c.dp.hk c.y₀ = 0 := c.hzero
+    Strip.Foundations.posPart_ne_zero_of_lt_nf c.dp.hk (c := f p) (by rw [hnf]; linarith)
+  have hJ : Strip.Foundations.scaledNegativePart c.dp.hk c.y₀ = 0 := c.hzero
   have hneg0 : negPart c.dp.hk c.y₀ = 0 := by
-    unfold ModelField.scaledNegativePart at hJ
+    unfold Strip.Foundations.scaledNegativePart at hJ
     rcases smul_eq_zero.1 hJ with h | h
     · exact absurd (norm_eq_zero.1 h) hpos0
     · exact h
   have hnormpos : ‖posPart c.dp.hk c.y₀‖ = Real.sqrt (2 * c.ε) := by
     have h := hnf
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hneg0, norm_zero] at h
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hneg0, norm_zero] at h
     have h2 : ‖posPart c.dp.hk c.y₀‖ ^ 2 = 2 * c.ε := by linarith
     rw [← h2, Real.sqrt_sq (norm_nonneg _)]
   have hse₁ : Real.sqrt (2 * c.ε) • c.e₁ = posPart c.dp.hk c.y₀ := by
@@ -168,7 +168,7 @@ theorem arc_eq : c.arc =
       inv_mul_cancel₀ hsq_pos.ne']
   have hy₀eq : c.y₀ = recombine c.dp.hk 0 (Real.sqrt (2 * c.ε) • c.e₁) := by
     calc c.y₀ = recombine c.dp.hk (negPart c.dp.hk c.y₀) (posPart c.dp.hk c.y₀) :=
-          (DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose _ _).symm
+          (DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose _ _).symm
       _ = _ := by rw [hneg0, hse₁]
   have hT₀pt : c.D.flow c.transitTime c.z₀ = c.dp.χ (recombine c.dp.hk 0 (Real.sqrt (2 * c.ε) • c.e₁)) := by
     rw [← hy₀eq, hχy₀, hland]
@@ -228,8 +228,8 @@ theorem isCompact_arc : IsCompact c.arc ∧ c.arc ⊆ f ⁻¹' Ioo a' b' := by
       (b : EuclideanSpace ℝ (Fin (n - k))), a = 0 ∨ b = 0 →
       morseNorm n (recombine hk a b) = ‖a‖ + ‖b‖ := by
     intro k hk a b hab
-    have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_recombine hk a b
-    have h0 : 0 ≤ morseNorm n (recombine hk a b) := ModelField.morseNorm_nonneg _
+    have h := DifferentialGeometry.Topology.Morse.Attachment.morseNorm_sq_recombine hk a b
+    have h0 : 0 ≤ morseNorm n (recombine hk a b) := Strip.Foundations.morseNorm_nonneg _
     rcases hab with rfl | rfl
     · rw [norm_zero, zero_add]
       rw [norm_zero, zero_pow two_ne_zero, zero_add] at h
@@ -244,12 +244,12 @@ theorem isCompact_arc : IsCompact c.arc ∧ c.arc ⊆ f ⁻¹' Ioo a' b' := by
     exact c.dp.χ.left_inv (c.dp.hsrc y (le_of_lt hy))
   have hpos : ‖posPart c.dp.hk c.y₀‖ < c.dp.R := by
     rw [hy₀]
-    have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    have h := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       c.dp.hk y
     have h1 : ‖posPart c.dp.hk y‖ ^ 2 ≤ morseNorm n y ^ 2 := by
       rw [h]; nlinarith [norm_nonneg (negPart c.dp.hk y)]
     have h2 : ‖posPart c.dp.hk y‖ ≤ morseNorm n y :=
-      (pow_le_pow_iff_left₀ (norm_nonneg _) (ModelField.morseNorm_nonneg _) two_ne_zero).1 h1
+      (pow_le_pow_iff_left₀ (norm_nonneg _) (Strip.Foundations.morseNorm_nonneg _) two_ne_zero).1 h1
     exact lt_of_le_of_lt h2 hy
   have hpseg : ∀ t ∈ Icc 0 (Real.sqrt (2 * c.ε)),
       morseNorm n (recombine c.dp.hk 0 (t • c.e₁)) ≤ c.dp.R := by
@@ -303,10 +303,10 @@ theorem isCompact_arc : IsCompact c.arc ∧ c.arc ⊆ f ⁻¹' Ioo a' b' := by
       (isCompact_Icc.image (c.D.continuous_flow_curve c.z₀))).union
       (IsCompact.image_of_continuousOn isCompact_Icc ?_)
     · refine c.dp.χ.continuousOn.comp ?_ (fun t ht => c.dp.hsrc _ (hpseg t ht))
-      exact ((DifferentialGeometry.Topology.Morse.CellAttachment.continuous_recombine
+      exact ((DifferentialGeometry.Topology.Morse.Attachment.continuous_recombine
         c.dp.hk).comp (continuous_const.prodMk (continuous_id.smul continuous_const))).continuousOn
     · refine c.dq.χ.continuousOn.comp ?_ (fun t ht => c.dq.hsrc _ (hqseg t ht))
-      exact ((DifferentialGeometry.Topology.Morse.CellAttachment.continuous_recombine
+      exact ((DifferentialGeometry.Topology.Morse.Attachment.continuous_recombine
         c.dq.hk).comp ((continuous_id.smul continuous_const).prodMk continuous_const)).continuousOn
   · rw [c.arc_eq]
     rintro x ((⟨t, ht, rfl⟩ | ⟨s, hs, rfl⟩) | ⟨t, ht, rfl⟩)
@@ -376,10 +376,10 @@ theorem arc_cases {x : M} (hx : x ∈ c.arc) :
     have hnf : morseNormalForm c.dp.hk (f p) y' = f p + c.ε := by
       rw [← c.dp.hnorm y' (le_of_lt hy'), ← hfl, ← hy'eq]
     have hpos : posPart c.dp.hk y' ≠ 0 :=
-      ModelField.posPart_ne_zero_of_lt_nf c.dp.hk (by rw [hnf]; linarith)
-    have hJ : ModelField.scaledNegativePart c.dp.hk c.y₀ = 0 := c.hzero
+      Strip.Foundations.posPart_ne_zero_of_lt_nf c.dp.hk (by rw [hnf]; linarith)
+    have hJ : Strip.Foundations.scaledNegativePart c.dp.hk c.y₀ = 0 := c.hzero
     rw [hy₀] at hJ
-    unfold ModelField.scaledNegativePart at hJ
+    unfold Strip.Foundations.scaledNegativePart at hJ
     have hneg : negPart c.dp.hk y' = 0 := by
       rcases smul_eq_zero.1 hJ with h | h
       · exact absurd (norm_eq_zero.1 h) hpos
@@ -387,7 +387,7 @@ theorem arc_cases {x : M} (hx : x ∈ c.arc) :
     have he : Real.sqrt (2 * c.ε) • c.e₁ = posPart c.dp.hk y' := by
       unfold TransverseCancellingPair.e₁
       rw [smul_smul, mul_inv_cancel₀ hsq.ne', one_smul, hy₀]
-    rw [he, ← hneg, DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose, hy'eq, hland]
+    rw [he, ← hneg, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose, hy'eq, hland]
   have hmidT : f (c.D.flow c.transitTime c.z₀) = f q - c.ε - c.transitTime :=
     hmid c.transitTime ⟨hT₀nn, le_rfl⟩
   rw [c.arc_eq] at hx
@@ -487,7 +487,7 @@ theorem p_ray_mem_arc {t : ℝ} (ht : 0 < t) (ht' : t ^ 2 ≤ 3 * c.ε) :
     rw [← hfL, c.dp.f_eq_nf_symm hland2]
     rfl
   have hv0 : posPart c.dp.hk c.y₀ ≠ 0 :=
-    ModelField.posPart_ne_zero_of_lt_nf c.dp.hk (by rw [hnf]; linarith)
+    Strip.Foundations.posPart_ne_zero_of_lt_nf c.dp.hk (by rw [hnf]; linarith)
   have hu0 : negPart c.dp.hk c.y₀ = 0 := by
     have hz := c.hzero
     have hz' : ‖posPart c.dp.hk c.y₀‖ • negPart c.dp.hk c.y₀ = 0 := hz
@@ -496,7 +496,7 @@ theorem p_ray_mem_arc {t : ℝ} (ht : 0 < t) (ht' : t ^ 2 ≤ 3 * c.ε) :
     · exact h
   have hvsq : ‖posPart c.dp.hk c.y₀‖ ^ 2 = 2 * c.ε := by
     have := hnf
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hu0, norm_zero] at this
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hu0, norm_zero] at this
     linarith
   have hvn : ‖posPart c.dp.hk c.y₀‖ = Real.sqrt (2 * c.ε) := by
     rw [← hvsq, Real.sqrt_sq (norm_nonneg _)]
@@ -570,10 +570,10 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
     lt_of_lt_of_le (by linarith only [hε, hrmp]) (pow_le_pow_left₀ hrmppos.le hRp 2)
   set u := negPart c.dq.hk y with hudef
   have hyu : y = recombine c.dq.hk u 0 := by
-    rw [← hv]; exact (DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose c.dq.hk y).symm
-  have hmn0 : 0 ≤ morseNorm n y := le_trans (norm_nonneg _) (DifferentialGeometry.Topology.Morse.CellAttachment.negPart_norm_le_morseNorm c.dq.hk y)
+    rw [← hv]; exact (DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose c.dq.hk y).symm
+  have hmn0 : 0 ≤ morseNorm n y := le_trans (norm_nonneg _) (DifferentialGeometry.Topology.Morse.Attachment.negPart_norm_le_morseNorm c.dq.hk y)
   have hmn : morseNorm n y < c.D.rm q hq := by nlinarith only [hy, hmn0, hrmqpos]
-  have hurm : ‖u‖ < c.D.rm q hq := lt_of_le_of_lt (DifferentialGeometry.Topology.Morse.CellAttachment.negPart_norm_le_morseNorm c.dq.hk y) hmn
+  have hurm : ‖u‖ < c.D.rm q hq := lt_of_le_of_lt (DifferentialGeometry.Topology.Morse.Attachment.negPart_norm_le_morseNorm c.dq.hk y) hmn
   have hupos : 0 < ‖u‖ := norm_pos_iff.2 hu
   set e := ‖u‖⁻¹ • u with hedef
   have he : ‖e‖ = 1 := by
@@ -605,11 +605,11 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
   obtain ⟨y1, ⟨hy1n, hy1u⟩, hy1⟩ := hT1 T1 le_rfl
   set v1 := posPart c.dp.hk y1 with hv1def
   have hy1eq : y1 = recombine c.dp.hk 0 v1 := by
-    rw [← hy1u]; exact (DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose c.dp.hk y1).symm
+    rw [← hy1u]; exact (DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose c.dp.hk y1).symm
   have hv1 : v1 ≠ 0 := by
     intro h0
     have hy10 : y1 = 0 := by
-      rw [hy1eq, h0, ← ModelField.recombineL_apply]; exact map_zero _
+      rw [hy1eq, h0, ← Strip.Foundations.recombineL_apply]; exact map_zero _
     have hpz : c.D.flow T1 z = p := by rw [← hy1, hy10]; exact c.dp.hχ0
     have hz' : z = p := by
       rw [← c.D.flow_neg_flow z T1, hpz, c.D.flow_crit hp]
@@ -617,7 +617,7 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
     linarith only [hfz, hc₁, hc₂, hε]
   have hv1pos : 0 < ‖v1‖ := norm_pos_iff.2 hv1
   have hv1rm : ‖v1‖ < c.D.rm p hp :=
-    lt_of_le_of_lt (DifferentialGeometry.Topology.Morse.CellAttachment.posPart_norm_le_morseNorm c.dp.hk y1) hy1n
+    lt_of_le_of_lt (DifferentialGeometry.Topology.Morse.Attachment.posPart_norm_le_morseNorm c.dp.hk y1) hy1n
   set e' := ‖v1‖⁻¹ • v1 with he'def
   have he' : ‖e'‖ = 1 := by
     rw [he'def, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hv1pos.ne']
@@ -634,8 +634,8 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
       refine ⟨T1 + -s, ?_⟩
       rw [← c.D.flow_flow, ← hy1, hy1eq, ← hve, ← hs, c.D.flow_neg_flow]
   have hL'mem : recombine c.dp.hk 0 (Real.sqrt (2 * c.ε) • e') ∈ c.dp.rightModelSphere c.ε := by
-    refine ⟨DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine _ _ _, ?_⟩
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine, norm_smul, he',
+    refine ⟨DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine _ _ _, ?_⟩
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.posPart_recombine, norm_smul, he',
       mul_one, Real.norm_of_nonneg hs2pos.le, hs2sq]
   have hfL' : f L' = f p + c.ε := c.dp.f_chart_of_mem_rightModelSphere hεRp.le hL'mem
   have hinj : ∀ s₁ s₂ : ℝ, s₁ < s₂ → f (c.D.flow s₁ z) = f p + c.ε →
@@ -671,7 +671,7 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
   have hdom : w ∈ c.D.sardDom p hq c.ε c.c c.ε hp := ⟨hw0, by rw [mem_preimage, hLL]; exact ⟨_, hnL', rfl⟩⟩
   have hzero : c.D.sardMap p hq c.ε c.c c.ε hp w = 0 := by
     rw [GradientLikeStrip.sardMap, hLL, hL'def, c.dp.χ.left_inv (c.dp.hsrc _ hnL'.le),
-      ModelField.scaledNegativePart, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, smul_zero]
+      Strip.Foundations.scaledNegativePart, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, smul_zero]
   obtain ⟨t, ht, hwt⟩ := c.huniq w hdom hzero
   have hsp0 : c.dq.sphereParam c.ε (t • c.w₀) = c.dq.sphereParam c.ε c.w₀ := by
     have hlin : c.dq.toE (t • c.w₀) = t • c.dq.toE c.w₀ := by
@@ -719,13 +719,13 @@ theorem dichotomy (x : M) (hx : f x ∈ Icc a' b') (hxΓ : x ∉ c.arc) :
       simpa using this
     have hlev : f ((c.D.chart r hr).χ y) = f r + (1 / 2) *
         (‖posPart (c.D.chart r hr).hk y‖ ^ 2 - ‖negPart (c.D.chart r hr).hk y‖ ^ 2) := by
-      rw [(c.D.chart r hr).hnorm y (hy1.le.trans (c.D.hrm r hr).2), DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
+      rw [(c.D.chart r hr).hnorm y (hy1.le.trans (c.D.hrm r hr).2), DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split]
     rw [hy2, hyx] at hlev
     have : f r ≤ f (c.D.flow (max T 0) x) := by
       rw [hlev, norm_zero]; nlinarith [sq_nonneg ‖posPart (c.D.chart r hr).hk y‖]
     linarith
   obtain ⟨r', hr', hxr', hcl, hback⟩ :=
-    CrossField.exists_backward_clusterPt c.hf c.D hx hxc hnt
+    Crossing.exists_backward_clusterPt c.hf c.D hx hxc hnt
   have hrp : r = p := by
     rcases Finset.mem_insert.1 hr with h | h
     · exact h
@@ -749,7 +749,7 @@ theorem dichotomy (x : M) (hx : f x ∈ Icc a' b') (hxΓ : x ∉ c.arc) :
   obtain ⟨t, ⟨y, hy, hyx⟩, ht⟩ :=
     ((hcl.frequently hU).and_eventually (eventually_ge_atTop 0)).exists
   have hy' : 2 * morseNorm n y ^ 2 < c.D.rm r' hq ^ 2 := by
-    have h0 := ModelField.morseNorm_nonneg y
+    have h0 := Strip.Foundations.morseNorm_nonneg y
     simp only [mem_ofPred_eq] at hy
     nlinarith
   have hlevb : ∀ s, 0 ≤ s → f (c.D.flow (-s) ((c.D.chart r' hq).χ y)) < f r' := by
@@ -757,16 +757,16 @@ theorem dichotomy (x : M) (hx : f x ∈ Icc a' b') (hxΓ : x ∉ c.arc) :
     rw [hyx, GradientLikeStrip.flow_flow]
     have := hback (t + s) (by linarith)
     rwa [show -t + -s = -(t + s) by ring]
-  have hv := CrossField.posPart_eq_zero_of_backward c.D hq hy' hlevb
+  have hv := Crossing.posPart_eq_zero_of_backward c.D hq hy' hlevb
   have hu : negPart (c.D.chart r' hq).hk y ≠ 0 := by
     intro hu0
     have h0 := hlevb 0 le_rfl
     rw [neg_zero, GradientLikeStrip.flow_zero,
       (c.D.chart r' hq).hnorm y (by
-        have := ModelField.morseNorm_nonneg y
+        have := Strip.Foundations.morseNorm_nonneg y
         simp only [mem_ofPred_eq] at hy
         linarith [(c.D.hrm r' hq).2]),
-      DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hv, hu0] at h0
+      DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split, hv, hu0] at h0
     simp at h0
   have hxT : x = c.D.flow t ((c.D.chart r' hq).χ y) := by
     rw [hyx, GradientLikeStrip.flow_flow_neg]
@@ -774,8 +774,8 @@ theorem dichotomy (x : M) (hx : f x ∈ Icc a' b') (hxΓ : x ∉ c.arc) :
 
 end TransverseCancellingPair
 
-end CrossField
+
 
 end
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Topology.Morse.Cancellation.Crossing

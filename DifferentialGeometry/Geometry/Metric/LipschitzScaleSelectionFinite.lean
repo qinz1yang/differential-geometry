@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [MetricSpace X]
 
@@ -121,4 +121,4 @@ theorem lipschitz_scale_maximal_selection [CompactSpace X]
     (fun p q hpq => dist_lt_of_inter_lipschitz_scale_balls hρ ha hsmall hpq) hI
   simpa only [mul_assoc] using h
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -13,17 +13,16 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open MeasureTheory Set
 open scoped ContDiff
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type u} [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_of_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b) (p : M) (gamma : Real → M)
     (u : timeH1 E (b - a))
@@ -44,8 +43,8 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_of_carrier
   exact hkin.add hpot
 
 theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_partition_of_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
@@ -78,8 +77,8 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_partition_of_carrie
   simpa only [ht0, htlast] using hprefix (Fin.last m)
 
 theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b) (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
@@ -87,13 +86,13 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
     IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b := by
   classical
   obtain ⟨t, ht0, htmono, ⟨m, hm⟩, hchart⟩ :=
-    DifferentialGeometry.Geometry.exists_chart_subdivision (H := H) hab halpha.continuousOn
+    DifferentialGeometry.Topology.Manifold.CurveChart.exists_chart_subdivision (H := H) hab halpha.continuousOn
   have hseg (n : Nat) : (t n : Real) ≤ t (n + 1) :=
     htmono (Nat.le_succ n)
   have hkinPiece (n : Nat) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
         (S.metric (T - s ^ 2)).inner (alpha s)
-          (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
       volume (t n) (t (n + 1)) := by
     obtain ⟨p, hsrc⟩ := hchart n
     have hshift : MapsTo (fun r : Real ↦ (t n : Real) + r)
@@ -130,7 +129,7 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
   have hkin : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
         (S.metric (T - s ^ 2)).inner (alpha s)
-          (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
       volume a b := by
     have ht0' : (t 0 : Real) = a := by
       simpa only using congrArg Subtype.val ht0

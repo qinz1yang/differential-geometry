@@ -13,10 +13,10 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
@@ -28,7 +28,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [T2Space M]
 
-theorem HasWeakRiemannianGradLp.congr_fun_ae
+theorem Lp.HasWeakRiemannianGradLp.congr_fun_ae
     {g : SmoothRiemannianMetric I M} {u v : M → ℝ} {G : M → E}
     (hG : HasWeakRiemannianGradLp g u G)
     (huv : u =ᵐ[riemannianVolumeMeasure I M g] v) :
@@ -40,7 +40,7 @@ theorem HasWeakRiemannianGradLp.congr_fun_ae
   filter_upwards [huv] with x hx
   rw [hx]
 
-theorem HasWeakRiemannianGradLp.pairing_integrable
+theorem Lp.HasWeakRiemannianGradLp.pairing_integrable
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : M → E}
     (hG : HasWeakRiemannianGradLp g u G)
     (hGn : Integrable (fun x => Real.sqrt (g.inner x (G x) (G x)))
@@ -61,7 +61,7 @@ theorem HasWeakRiemannianGradLp.pairing_integrable
   rw [Real.norm_eq_abs]
   exact _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x (G x) (X x)
 
-theorem HasWeakRiemannianGradLp.pairing_memLp
+theorem Lp.HasWeakRiemannianGradLp.pairing_memLp
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : M → E} {p : ℝ≥0∞}
     (hG : HasWeakRiemannianGradLp g u G)
     (hGn : MemLp (fun x => Real.sqrt (g.inner x (G x) (G x))) p
@@ -81,7 +81,7 @@ theorem HasWeakRiemannianGradLp.pairing_memLp
   simpa only [mul_comm] using
     _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x (G x) (X x)
 
-theorem HasWeakRiemannianGradLp.smooth_mul [I.Boundaryless]
+theorem Lp.HasWeakRiemannianGradLp.smooth_mul [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}
     (hG : HasWeakRiemannianGradLp g u G)
     (hu : Integrable u (riemannianVolumeMeasure I M g))
@@ -125,12 +125,12 @@ theorem HasWeakRiemannianGradLp.smooth_mul [I.Boundaryless]
     have hdiv : Integrable (fun x => φ x * u x * divergenceG g X x)
         (riemannianVolumeMeasure I M g) := by
       have hf : Continuous (fun x => φ x * divergenceG g X x) :=
-        hφ.continuous.mul (divergence_g_contMDiff g X).continuous
+        hφ.continuous.mul (Integration.DivergenceTheorem.Local.divergence_g_contMDiff g X).continuous
       obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn hf.continuousOn
       simpa only [Pi.mul_apply, mul_left_comm, mul_assoc] using
         hu.mul_bdd hf.aestronglyMeasurable
           (Eventually.of_forall fun x => hC x (mem_univ x))
-    have hact (x : M) : tangentSectionAction X φ x = g.inner x (Z x) (X x) := by
+    have hact (x : M) : DirectionalDerivative.tangentSectionAction X φ x = g.inner x (Z x) (X x) := by
       rw [g.symm x (Z x) (X x)]
       exact tangentSectionAction_eq_inner_grad_g g ⟨φ, hφ⟩ X x
     have hleft_eq : (fun x => g.inner x (G x) (Y x)) =
@@ -143,14 +143,14 @@ theorem HasWeakRiemannianGradLp.smooth_mul [I.Boundaryless]
           u x * g.inner x (Z x) (X x)) := by
       funext x
       rw [show divergenceG g Y x =
-          φ x * divergenceG g X x + tangentSectionAction X φ x from
-        divergence_g_smoothSmul g φ hφ X x, hact x]
+          φ x * divergenceG g X x + DirectionalDerivative.tangentSectionAction X φ x from
+        Integration.DivergenceTheorem.Global.divergence_g_smoothSmul g φ hφ X x, hact x]
       ring
     rw [hleft_eq, hright_eq, integral_add hdiv hright] at hweak
     rw [integral_congr_ae (Eventually.of_forall (hpair X)), integral_add hleft hright]
     linarith
 
-theorem HasWeakRiemannianGradLp.smooth_mul_witness [I.Boundaryless]
+theorem Lp.HasWeakRiemannianGradLp.smooth_mul_witness [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {u φ : M → ℝ} {G : ∀ x : M, TangentSpace I x}
     (hG : HasWeakRiemannianGradLp g u G)
@@ -215,11 +215,11 @@ theorem HasWeakRiemannianGradLp.smooth_mul_witness [I.Boundaryless]
     rw [Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.norm_of_nonneg
       (add_nonneg (mul_nonneg (norm_nonneg _) (Real.sqrt_nonneg _))
         (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)))]
-    have hb := Geometry.Riemannian.sqrt_inner_add_le g x (φ x • (G x : TangentSpace I x)) (u x • Z x)
-    rw [Geometry.Riemannian.sqrt_inner_smul, Geometry.Riemannian.sqrt_inner_smul] at hb
+    have hb := DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le g x (φ x • (G x : TangentSpace I x)) (u x • Z x)
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul, DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul] at hb
     simpa only [Real.norm_eq_abs, mul_comm] using hb
 
-theorem MemW1pIntrinsicLp.smooth_mul [I.Boundaryless]
+theorem Lp.MemW1pIntrinsicLp.smooth_mul [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {u φ : M → ℝ} (hu : MemW1pIntrinsicLp g p u)
     (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) :
@@ -230,4 +230,4 @@ theorem MemW1pIntrinsicLp.smooth_mul [I.Boundaryless]
   obtain ⟨hprod, hweak, hnorm⟩ := hG.smooth_mul_witness hp hu hGn₀ hφ
   exact ⟨hprod, _, hweak, hnorm⟩
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

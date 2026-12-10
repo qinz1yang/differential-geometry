@@ -10,16 +10,14 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Connection
+namespace DifferentialGeometry.Geometry.Operator.TensorHom
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -34,14 +32,14 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private noncomputable def toSmoothCcTensor
     (g : SmoothRiemannianMetric I M) (r a : ℕ)
-    (s : ContMDiffSection.compactlySupportedSections (I := I)
+    (s : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
       (F := TensorRSModel r a ℝ E)
       (V := fun x : M => TensorRSSpace r a I x)) :
     SmoothCcTensor g r a where
   toSection := s.1
   hasCompactSupport := by
     have hs : IsCompact (closure {x : M | s.1 x ≠ 0}) := by
-      simpa only [ContMDiffSection.mem_compactlySupportedSections] using s.2
+      simpa only [DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.mem_compactlySupportedSections] using s.2
     have hsupp : {x : M | s.1 x ≠ 0} =
         {x : M | TensorRSSpace.toModel (s.1 x) ≠ 0} := by
       ext x
@@ -58,10 +56,10 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem mem_compactlySupportedSections_of_smoothCcTensor
     (g : SmoothRiemannianMetric I M) (r a : ℕ) (W : SmoothCcTensor g r a) :
-    W.toSection ∈ ContMDiffSection.compactlySupportedSections (I := I)
+    W.toSection ∈ DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
       (F := TensorRSModel r a ℝ E)
       (V := fun x : M => TensorRSSpace r a I x) := by
-  rw [ContMDiffSection.mem_compactlySupportedSections]
+  rw [DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.mem_compactlySupportedSections]
   have hsupp : {x : M | W.toSection x ≠ 0} =
       {x : M | TensorRSSpace.toModel (W.toSection x) ≠ 0} := by
     ext x
@@ -78,13 +76,13 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem toSmoothCcTensor_add
     (g : SmoothRiemannianMetric I M) (r a : ℕ)
-    (s t : ContMDiffSection.compactlySupportedSections (I := I)
+    (s t : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
       (F := TensorRSModel r a ℝ E)
       (V := fun x : M => TensorRSSpace r a I x)) :
     toSmoothCcTensor g r a (s + t) =
       toSmoothCcTensor g r a s + toSmoothCcTensor g r a t := by
   apply SmoothCcTensor.ext
-  change ((s + t : ContMDiffSection.compactlySupportedSections (I := I)
+  change ((s + t : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
     (F := TensorRSModel r a ℝ E)
     (V := fun x : M => TensorRSSpace r a I x)) :
       Cₛ^∞⟮I; TensorRSModel r a ℝ E, (fun x : M => TensorRSSpace r a I x)⟯) =
@@ -98,12 +96,12 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem toSmoothCcTensor_smul
     (g : SmoothRiemannianMetric I M) (r a : ℕ) (c : ℝ)
-    (s : ContMDiffSection.compactlySupportedSections (I := I)
+    (s : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
       (F := TensorRSModel r a ℝ E)
       (V := fun x : M => TensorRSSpace r a I x)) :
     toSmoothCcTensor g r a (c • s) = c • toSmoothCcTensor g r a s := by
   apply SmoothCcTensor.ext
-  change ((c • s : ContMDiffSection.compactlySupportedSections (I := I)
+  change ((c • s : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
     (F := TensorRSModel r a ℝ E)
     (V := fun x : M => TensorRSSpace r a I x)) :
       Cₛ^∞⟮I; TensorRSModel r a ℝ E, (fun x : M => TensorRSSpace r a I x)⟯) =
@@ -123,12 +121,12 @@ theorem exists_value_local_homTensorRSFieldApply (g : SmoothRiemannianMetric I M
       W₁.toSection x = W₂.toSection x → (F W₁).toSection x = (F W₂).toSection x) :
     ∃ Θ : HomTensorRSField (E := E) (M := M) r a c I,
       ∀ (W : SmoothCcTensor g r a), F W = homTensorRSFieldApply (I := I) (M := M) g r a c Θ W := by
-  let T : ContMDiffSection.compactlySupportedSections (I := I)
+  let T : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
       (F := TensorRSModel r a ℝ E)
       (V := fun x : M => TensorRSSpace r a I x) →
       Cₛ^∞⟮I; TensorRSModel r c ℝ E, (fun x : M => TensorRSSpace r c I x)⟯ :=
     fun s => (F (toSmoothCcTensor (I := I) (M := M) g r a s)).toSection
-  have hT_add : ∀ s t : ContMDiffSection.compactlySupportedSections (I := I)
+  have hT_add : ∀ s t : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
       (F := TensorRSModel r a ℝ E)
       (V := fun x : M => TensorRSSpace r a I x), T (s + t) = T s + T t := by
     intro s t
@@ -141,7 +139,7 @@ theorem exists_value_local_homTensorRSFieldApply (g : SmoothRiemannianMetric I M
     simpa only [ContMDiffSection.coe_add, Pi.add_apply] using
       hadd (toSmoothCcTensor (I := I) (M := M) g r a s)
         (toSmoothCcTensor (I := I) (M := M) g r a t) x
-  have hT_smul : ∀ (k : ℝ) (s : ContMDiffSection.compactlySupportedSections (I := I)
+  have hT_smul : ∀ (k : ℝ) (s : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
       (F := TensorRSModel r a ℝ E)
       (V := fun x : M => TensorRSSpace r a I x)), T (k • s) = k • T s := by
     intro k s
@@ -152,7 +150,7 @@ theorem exists_value_local_homTensorRSFieldApply (g : SmoothRiemannianMetric I M
     intro x
     simpa only [ContMDiffSection.coe_smul, Pi.smul_apply] using
       hsmul k (toSmoothCcTensor (I := I) (M := M) g r a s) x
-  have hT_loc : ∀ (s t : ContMDiffSection.compactlySupportedSections (I := I)
+  have hT_loc : ∀ (s t : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
       (F := TensorRSModel r a ℝ E)
       (V := fun x : M => TensorRSSpace r a I x)) (x : M),
       (s : Cₛ^∞⟮I; TensorRSModel r a ℝ E,
@@ -174,7 +172,7 @@ theorem exists_value_local_homTensorRSFieldApply (g : SmoothRiemannianMetric I M
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  let sW : ContMDiffSection.compactlySupportedSections (I := I)
+  let sW : DifferentialGeometry.Geometry.Bundle.Hom.ContMDiffSection.compactlySupportedSections (I := I)
       (F := TensorRSModel r a ℝ E)
       (V := fun x : M => TensorRSSpace r a I x) :=
     ⟨W.toSection, mem_compactlySupportedSections_of_smoothCcTensor (I := I) (M := M) g r a W⟩
@@ -187,8 +185,8 @@ theorem exists_value_local_homTensorRSFieldApply (g : SmoothRiemannianMetric I M
   dsimp only [T] at h
   rw [hsW] at h
   simpa only [sW] using h
-end Connection
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Operator.TensorHom
 
 end

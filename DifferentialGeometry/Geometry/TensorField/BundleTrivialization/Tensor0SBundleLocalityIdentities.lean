@@ -12,10 +12,9 @@ noncomputable section
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Tensor
+namespace DifferentialGeometry.Geometry.TensorField.BundleTrivialization
 
-open DifferentialGeometry.Tensor0SBundle
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -90,7 +89,7 @@ theorem multilinear_trivAt_symmL_apply_eq_self_on_locality
         (Bundle.continuousMultilinearMap ℝ s E (TangentSpace I)) b₀).symmL ℝ b T :
         ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) = T := by
   have h_base : b ∈ (trivializationAt E (TangentSpace I) b₀).baseSet := by
-    rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source (I := I) b₀]
+    rw [Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I) b₀]
     exact h_source
   have h_clmAt_id := tangent_trivb₀_clmAt_eq_id_of_chartAt_eq (I := I) (M := M)
     h_chart h_source
@@ -113,7 +112,7 @@ theorem multilinear_trivAt_continuousLinearMapAt_apply_eq_self_on_locality
         ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) =
       (T : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) := by
   have h_base : b ∈ (trivializationAt E (TangentSpace I) b₀).baseSet := by
-    rw [Coordinates.trivializationAt_baseSet_eq_chartAt_source (I := I) b₀]
+    rw [Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I) b₀]
     exact h_source
   have h_symmL_id := tangent_trivb₀_symmL_eq_id_of_chartAt_eq (I := I) (M := M)
     h_chart h_source
@@ -155,7 +154,7 @@ theorem tensor0S_trivAt_continuousLinearMapAt_eq_one_on_locality
   exact multilinear_trivAt_continuousLinearMapAt_apply_eq_self_on_locality
     (s := s) (b₀ := b₀) (b := b) (h_chart := h_chart) (h_source := h_source) (T := T)
 
-end Tensor
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.TensorField.BundleTrivialization
 
 end

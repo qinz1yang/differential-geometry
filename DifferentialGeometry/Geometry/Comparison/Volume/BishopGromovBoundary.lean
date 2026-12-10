@@ -12,12 +12,12 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary
 
 open DifferentialGeometry.Geometry.Curvature
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,14 +32,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [ConnectedSpace M] [CompleteSpace M]
 
 theorem localBishopGromov_cross_of_distanceToBoundary
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (p : M) {K s R : ℝ} (hK : K ≤ 0) (hs : 0 < s) (hsR : s ≤ R)
     (hRic : ∀ q ∈ riemannianBallOf g p R, ∀ v : TangentSpace I q,
       ((((Module.finrank ℝ E - 1 : ℕ) : ℝ) * K) * g.inner q v v) ≤
         ricciTensor g q v v) :
-    ballVolume g p R * ENNReal.ofReal (modelVolume K (Module.finrank ℝ E) s) ≤
-      ENNReal.ofReal (modelVolume K (Module.finrank ℝ E) R) * ballVolume g p s := by
-  have hRic' : ricciBoundedBelowOn g
+    AsymptoticVolumeRatio.ballVolume g p R * ENNReal.ofReal (Volume.Model.modelVolume K (Module.finrank ℝ E) s) ≤
+      ENNReal.ofReal (Volume.Model.modelVolume K (Module.finrank ℝ E) R) * AsymptoticVolumeRatio.ballVolume g p s := by
+  have hRic' : BonnetMyers.ricciBoundedBelowOn g
       {q : M | riemannianEDist I p q < ENNReal.ofReal R}
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * K) := by
     intro q hq v
@@ -50,9 +50,9 @@ theorem localBishopGromov_cross_of_distanceToBoundary
     ⟨ENNReal.ofReal R, ENNReal.ofReal_pos.mpr (hs.trans_le hsR)⟩ hRic' hs hsR
     (by
       rw [bishopGromovRadius_of_nonpos hK])
-  simpa only [ballVolume] using hcross
+  simpa only [AsymptoticVolumeRatio.ballVolume] using hcross
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary
 
 section ConvexBoundaryPolarComparisonMerge
 
@@ -63,7 +63,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary
 
 theorem volume_ratio {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ) (J : Θ → ℝ → ℝ)
     (A : Θ → Set ℝ) (m : ℝ → ℝ) {L : ℝ} (vol : ℝ → ℝ≥0∞) (hJ : ∀ θ t, 0 ≤ J θ t)
@@ -95,31 +95,31 @@ theorem volume_ratio {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ) (J : Θ
   rw [div_le_div_iff₀ (hVpos b hbL) (hVpos a haL)]
   exact h'
 
-theorem modelArea_neg_sq_three_pos (κ : ℝ) {t : ℝ} (ht : 0 < t) : 0 < modelArea (-(κ ^ 2)) 3 t :=
-  modelArea_pos (by decide) ⟨ht, fun h => absurd h (not_lt.mpr (neg_nonpos.mpr (sq_nonneg κ)))⟩
+theorem modelArea_neg_sq_three_pos (κ : ℝ) {t : ℝ} (ht : 0 < t) : 0 < Volume.Model.modelArea (-(κ ^ 2)) 3 t :=
+  Volume.Model.modelArea_pos (by decide) ⟨ht, fun h => absurd h (not_lt.mpr (neg_nonpos.mpr (sq_nonneg κ)))⟩
 
 theorem lintegral_modelArea (κ : ℝ) {t : ℝ} (ht : 0 ≤ t) :
-    ∫⁻ s in Ioc 0 t, ENNReal.ofReal (modelArea (-(κ ^ 2)) 3 s) =
-      ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 t) := by
-  have hdef : modelVolume (-(κ ^ 2)) 3 t = ∫ s in (0 : ℝ)..t, modelArea (-(κ ^ 2)) 3 s := rfl
+    ∫⁻ s in Ioc 0 t, ENNReal.ofReal (Volume.Model.modelArea (-(κ ^ 2)) 3 s) =
+      ENNReal.ofReal (Volume.Model.modelVolume (-(κ ^ 2)) 3 t) := by
+  have hdef : Volume.Model.modelVolume (-(κ ^ 2)) 3 t = ∫ s in (0 : ℝ)..t, Volume.Model.modelArea (-(κ ^ 2)) 3 s := rfl
   rw [hdef, intervalIntegral.integral_of_le ht,
-    ofReal_integral_eq_lintegral_ofReal (modelArea_continuous _ _).integrableOn_Ioc]
+    ofReal_integral_eq_lintegral_ofReal (Volume.Model.modelArea_continuous _ _).integrableOn_Ioc]
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
   exact (modelArea_neg_sq_three_pos κ hs.1).le
 
 theorem antitoneOn_div_modelArea {J : ℝ → ℝ} {S : Set ℝ} (κ : ℝ)
-    (hratio : AntitoneOn (fun t => J t / modelRadius (-(κ ^ 2)) t ^ 2) S) :
-    AntitoneOn (fun t => J t / modelArea (-(κ ^ 2)) 3 t) S := by
-  have hc : 0 < (3 : ℝ) * euclideanUnitBallVolume 3 := by
-    have := euclideanUnitBallVolume_pos 3
+    (hratio : AntitoneOn (fun t => J t / Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2) S) :
+    AntitoneOn (fun t => J t / Volume.Model.modelArea (-(κ ^ 2)) 3 t) S := by
+  have hc : 0 < (3 : ℝ) * Volume.Model.euclideanUnitBallVolume 3 := by
+    have := Volume.Model.euclideanUnitBallVolume_pos 3
     positivity
-  have key : ∀ t, J t / modelArea (-(κ ^ 2)) 3 t =
-      J t / modelRadius (-(κ ^ 2)) t ^ 2 / (3 * euclideanUnitBallVolume 3) := by
+  have key : ∀ t, J t / Volume.Model.modelArea (-(κ ^ 2)) 3 t =
+      J t / Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2 / (3 * Volume.Model.euclideanUnitBallVolume 3) := by
     intro t
-    have hA : modelArea (-(κ ^ 2)) 3 t =
-        (3 : ℝ) * euclideanUnitBallVolume 3 * modelRadius (-(κ ^ 2)) t ^ 2 := by
-      simp [modelArea]
-    rw [hA, div_div, mul_comm (modelRadius (-(κ ^ 2)) t ^ 2)]
+    have hA : Volume.Model.modelArea (-(κ ^ 2)) 3 t =
+        (3 : ℝ) * Volume.Model.euclideanUnitBallVolume 3 * Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2 := by
+      simp [Volume.Model.modelArea]
+    rw [hA, div_div, mul_comm (Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2)]
   intro x hx y hy hxy
   simp only [key]
   exact div_le_div_of_nonneg_right (hratio hx hy hxy) hc.le
@@ -127,63 +127,63 @@ theorem antitoneOn_div_modelArea {J : ℝ → ℝ} {S : Set ℝ} (κ : ℝ)
 theorem modelVolume_cross {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ)
     (J : Θ → ℝ → ℝ) (A : Θ → Set ℝ) (κ : ℝ) {L : ℝ} (vol : ℝ → ℝ≥0∞)
     (hJ : ∀ θ t, 0 ≤ J θ t) (hdown : ∀ θ a b, 0 < a → a ≤ b → b ∈ A θ → a ∈ A θ)
-    (hratio : ∀ θ, AntitoneOn (fun t => J θ t / modelRadius (-(κ ^ 2)) t ^ 2) (A θ ∩ Ioo 0 L))
+    (hratio : ∀ θ, AntitoneOn (fun t => J θ t / Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2) (A θ ∩ Ioo 0 L))
     (hmeas : ∀ θ, Measurable ((A θ).indicator (J θ)))
     (hpolar : ∀ t ∈ Ioo 0 L,
       vol t = ∫⁻ θ, (∫⁻ s in Ioc 0 t, ENNReal.ofReal ((A θ).indicator (J θ) s)) ∂ν)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b < L) :
-    vol b * ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 a) ≤
-      vol a * ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 b) := by
-  have h := Analysis.volume_cross_le_of_antitoneOn_density_ratio ν J A (modelArea (-(κ ^ 2)) 3) vol hJ
+    vol b * ENNReal.ofReal (Volume.Model.modelVolume (-(κ ^ 2)) 3 a) ≤
+      vol a * ENNReal.ofReal (Volume.Model.modelVolume (-(κ ^ 2)) 3 b) := by
+  have h := Analysis.volume_cross_le_of_antitoneOn_density_ratio ν J A (Volume.Model.modelArea (-(κ ^ 2)) 3) vol hJ
     (fun t ht => modelArea_neg_sq_three_pos κ ht.1) hdown
     (fun θ => antitoneOn_div_modelArea κ (hratio θ)) hmeas
-    (modelArea_continuous _ _).measurable
-    (fun _ _ => (modelArea_continuous _ _).integrableOn_Ioc) hpolar ha hab hb
+    (Volume.Model.modelArea_continuous _ _).measurable
+    (fun _ _ => (Volume.Model.modelArea_continuous _ _).integrableOn_Ioc) hpolar ha hab hb
   rwa [lintegral_modelArea κ ha.le, lintegral_modelArea κ (ha.le.trans hab)] at h
 
 theorem modelVolume_cross_at_right_limit {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ)
     (J : Θ → ℝ → ℝ) (A : Θ → Set ℝ) (κ : ℝ) {L : ℝ} (vol : ℝ → ℝ≥0∞)
     (hJ : ∀ θ t, 0 ≤ J θ t) (hdown : ∀ θ a b, 0 < a → a ≤ b → b ∈ A θ → a ∈ A θ)
-    (hratio : ∀ θ, AntitoneOn (fun t => J θ t / modelRadius (-(κ ^ 2)) t ^ 2) (A θ ∩ Ioo 0 L))
+    (hratio : ∀ θ, AntitoneOn (fun t => J θ t / Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2) (A θ ∩ Ioo 0 L))
     (hmeas : ∀ θ, Measurable ((A θ).indicator (J θ)))
     (hpolar : ∀ t ∈ Ioo 0 L,
       vol t = ∫⁻ θ, (∫⁻ s in Ioc 0 t, ENNReal.ofReal ((A θ).indicator (J θ) s)) ∂ν)
     (hcont : vol L = ⨆ b ∈ Ioo 0 L, vol b) {a : ℝ} (ha : 0 < a) (haL : a < L) :
-    vol L * ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 a) ≤
-      vol a * ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 L) := by
-  have h := Analysis.volume_cross_endpoint_le_of_antitoneOn_density_ratio ν J A (modelArea (-(κ ^ 2)) 3) vol hJ
+    vol L * ENNReal.ofReal (Volume.Model.modelVolume (-(κ ^ 2)) 3 a) ≤
+      vol a * ENNReal.ofReal (Volume.Model.modelVolume (-(κ ^ 2)) 3 L) := by
+  have h := Analysis.volume_cross_endpoint_le_of_antitoneOn_density_ratio ν J A (Volume.Model.modelArea (-(κ ^ 2)) 3) vol hJ
     (fun t ht => modelArea_neg_sq_three_pos κ ht.1) hdown
     (fun θ => antitoneOn_div_modelArea κ (hratio θ)) hmeas
-    (modelArea_continuous _ _).measurable
-    (fun _ _ => (modelArea_continuous _ _).integrableOn_Ioc) hpolar hcont ha haL
+    (Volume.Model.modelArea_continuous _ _).measurable
+    (fun _ _ => (Volume.Model.modelArea_continuous _ _).integrableOn_Ioc) hpolar hcont ha haL
   rwa [lintegral_modelArea κ ha.le, lintegral_modelArea κ (ha.trans haL).le] at h
 
 theorem stopped_model_cross (κ c : ℝ) {L a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (hb : b < L) :
     (∫⁻ s in Ioc 0 b, ENNReal.ofReal
-        ((Ioo 0 c).indicator (fun t => modelRadius (-(κ ^ 2)) t ^ 2) s)) *
-        ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 a) ≤
+        ((Ioo 0 c).indicator (fun t => Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2) s)) *
+        ENNReal.ofReal (Volume.Model.modelVolume (-(κ ^ 2)) 3 a) ≤
       (∫⁻ s in Ioc 0 a, ENNReal.ofReal
-        ((Ioo 0 c).indicator (fun t => modelRadius (-(κ ^ 2)) t ^ 2) s)) *
-        ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 b) := by
-  have hs : ∀ t, 0 < t → modelRadius (-(κ ^ 2)) t ≠ 0 := fun t ht =>
-    (modelRadius_pos ⟨ht, fun h => absurd h (not_lt.mpr (neg_nonpos.mpr (sq_nonneg κ)))⟩).ne'
+        ((Ioo 0 c).indicator (fun t => Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2) s)) *
+        ENNReal.ofReal (Volume.Model.modelVolume (-(κ ^ 2)) 3 b) := by
+  have hs : ∀ t, 0 < t → Volume.Model.modelRadius (-(κ ^ 2)) t ≠ 0 := fun t ht =>
+    (Volume.Model.modelRadius_pos ⟨ht, fun h => absurd h (not_lt.mpr (neg_nonpos.mpr (sq_nonneg κ)))⟩).ne'
   have hratio : AntitoneOn
-      (fun t => (fun t => modelRadius (-(κ ^ 2)) t ^ 2) t / modelRadius (-(κ ^ 2)) t ^ 2)
+      (fun t => (fun t => Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2) t / Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2)
       (Ioo 0 c ∩ Ioo 0 L) := by
     intro x hx y hy _
     simp only
     rw [div_self (pow_ne_zero 2 (hs x hx.2.1)), div_self (pow_ne_zero 2 (hs y hy.2.1))]
-  have hmeas : Measurable ((Ioo 0 c).indicator (fun t => modelRadius (-(κ ^ 2)) t ^ 2)) :=
-    ((modelRadius_continuous _).pow 2).measurable.indicator measurableSet_Ioo
-  exact modelVolume_cross (Measure.dirac ()) (fun _ t => modelRadius (-(κ ^ 2)) t ^ 2)
+  have hmeas : Measurable ((Ioo 0 c).indicator (fun t => Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2)) :=
+    ((Volume.Model.modelRadius_continuous _).pow 2).measurable.indicator measurableSet_Ioo
+  exact modelVolume_cross (Measure.dirac ()) (fun _ t => Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2)
     (fun _ => Ioo 0 c) κ
     (fun t => ∫⁻ s in Ioc 0 t, ENNReal.ofReal
-      ((Ioo 0 c).indicator (fun t => modelRadius (-(κ ^ 2)) t ^ 2) s))
+      ((Ioo 0 c).indicator (fun t => Volume.Model.modelRadius (-(κ ^ 2)) t ^ 2) s))
     (fun _ t => sq_nonneg _) (fun _ a' b' ha' hab' hb' => ⟨ha', hab'.trans_lt hb'.2⟩)
     (fun _ => hratio) (fun _ => hmeas) (fun t _ => by rw [lintegral_dirac]) ha hab hb
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary
 
 end
 

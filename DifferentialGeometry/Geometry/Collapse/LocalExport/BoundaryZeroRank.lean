@@ -10,8 +10,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+open DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -131,13 +131,13 @@ theorem ofReal_eightyFive_lt_of_rank_eq_zero (P : BoundaryCollarWithProductOrSep
 
 end Kernel
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem ofReal_ten_lt_of_near_far_zero (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (v z : W.pieceInterior ⊤) {ρv V n : ℝ} (hρv : 0 < ρv) (hV : 0 ≤ V) (hVn : 13 * V < 75 * n)
     (hbcp : n * (distanceToBoundary W g v).toReal / ((distanceToBoundary W g v).toReal + 3) <
       (distanceToBoundary W g v).toReal / ρv)
@@ -168,7 +168,7 @@ theorem ofReal_ten_lt_of_near_far_zero (W : CompactCarrier.{u}) [ConnectedSpace 
     have hn : 0 < n := by nlinarith
     nlinarith
   have : Nonempty (W.pieceInterior ⊤) := ⟨v⟩
-  have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle v z).trans_lt hvz
+  have hdist := (DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g ĝ hle v z).trans_lt hvz
   have htri := distanceToBoundary_le_add W g z.val v.val
   rw [riemannianEDistOf_comm] at htri
   have hlt : distanceToBoundary W g z < ENNReal.ofReal 85 := by

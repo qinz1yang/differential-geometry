@@ -18,9 +18,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConfigurationRows
 
-def sphereRows : Rows zeroW (BoundaryTori.empty zeroW) :=
+def sphereRows : Rows zeroW (Geometrization.GraphPresentation.BoundaryTori.empty zeroW) :=
   rowsOfDecompositionGeometry sphereStageGeometry sphereCutChoice sphereCutGeometry
 
 theorem sphereRows_link :
@@ -34,10 +34,10 @@ theorem sphereRows_link :
       (slimOnly_circleRegion_eq_empty zeroDomains zeroCusps (SlimSubmersion.empty zeroW) sphereCutChoice)⟩
 
 theorem sphereStage_strongCertificate :
-    Nonempty (StrongCertificate zeroW (BoundaryTori.empty zeroW)) :=
+    Nonempty (StrongCertificate zeroW (Geometrization.GraphPresentation.BoundaryTori.empty zeroW)) :=
   exists_strongCertificate_of_rows sphereRows
 
-def slimLoopRows : Rows slimWc (BoundaryTori.empty slimWc) :=
+def slimLoopRows : Rows slimWc (Geometrization.GraphPresentation.BoundaryTori.empty slimWc) :=
   rowsOfDecompositionGeometry slimLoopDecompositionGeometry slimLoopCutChoice slimLoopCutGeometry
 
 theorem slimLoopRows_link : slimLoopRows.slim.count = 1 ∧ slimLoopRows.slim.union = univ ∧
@@ -51,7 +51,7 @@ theorem slimLoopRows_link : slimLoopRows.slim.count = 1 ∧ slimLoopRows.slim.un
       slimLoopCutChoice)⟩
 
 theorem slimLoopStage_strongCertificate :
-    Nonempty (StrongCertificate slimWc (BoundaryTori.empty slimWc)) :=
+    Nonempty (StrongCertificate slimWc (Geometrization.GraphPresentation.BoundaryTori.empty slimWc)) :=
   exists_strongCertificate_of_rows slimLoopRows
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConfigurationRows

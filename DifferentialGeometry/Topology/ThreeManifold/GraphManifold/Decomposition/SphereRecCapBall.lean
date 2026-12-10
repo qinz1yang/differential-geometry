@@ -49,7 +49,7 @@ theorem range_subset_interior_of_boundary_eq_zeroSphere {W : CompactCarrier.{u}}
 
 namespace SphereCutCapped
 
-variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
+variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
 theorem core_cutSphere_mem_range_cap (j : Fin 2) (z : ClosureSphere.{u}) :
@@ -67,7 +67,7 @@ theorem mfderiv_cap_bijective (j : Fin X.B.sphereCount) (x : ClosedCell 3) :
     Bijective (mfderiv (𝓡∂ 3) X.Q.model (X.capping.cap j) x) := by
   have hinj : Injective (mfderiv (𝓡∂ 3) X.Q.model (X.capping.cap j) x) :=
     (X.capping.cap_embedding j).isImmersion.mfderiv_injective (by simp) x
-  exact DifferentialGeometry.Analysis.ContinuousLinearMap.bijective_of_injective (V := EuclideanSpace ℝ (Fin 3)) hinj
+  exact DifferentialGeometry.Analysis.FiniteDimensional.bijective_of_injective (V := EuclideanSpace ℝ (Fin 3)) hinj
 
 section Side
 
@@ -182,7 +182,7 @@ end SphereCutCapped
 
 namespace DecompositionCertificate
 
-variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} (D : DecompositionCertificate W E)
   (c : Fin D.sphereSeamCount) (X : SphereCutCapped W (D.sphereSeam c) E)
 
 theorem halfCollar_mem_image (b : Bool) (z : ClosureSphere.{u}) {s : ℝ} (hs0 : 0 ≤ s)

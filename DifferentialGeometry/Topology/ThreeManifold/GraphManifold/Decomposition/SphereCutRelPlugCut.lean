@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -23,7 +23,7 @@ section Bounded
 variable {W : CompactCarrier.{u}}
   (d : PartialDiffeomorph sphereSignedCollarModel W.model (ClosureSphere.{u} × ℝ) W.Carrier ∞)
   (hs : d.source = sphereSignedCollarSource) (hI : d.target ⊆ W.interior)
-  {n : ℕ} (A : BoundaryTori W n) (hA : W.model.boundary W.Carrier = A.image)
+  {n : ℕ} (A : Geometrization.GraphPresentation.BoundaryTori W n) (hA : W.model.boundary W.Carrier = A.image)
   (hav : ∀ i, Disjoint (A.collar i).target d.target)
 
 def boundedSphereSeam : SphereSeam W := ⟨d, hs, hI⟩

@@ -123,7 +123,7 @@ open Complex Set
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff ComplexConjugate MatrixGroups UpperHalfPlane
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def glOfDet (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : 0 < A.det) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero A hA.ne'
@@ -138,33 +138,33 @@ theorem coe_glOfDet_smul (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : 0 < A.det) (z : 
   rfl
 
 theorem coe_logPoint_mobiusLogMap (g : GL (Fin 2) ℝ) (t : ℝ) (p : ModelCoordinates) :
-    (logPoint (mobiusLogMap g t p) : ℂ) = ((g • logPoint p : ℍ) : ℂ) := by
-  rw [mobiusLogMap, logPoint_logCoords]
+    (Hyperbolic.logPoint (Hyperbolic.mobiusLogMap g t p) : ℂ) = ((g • Hyperbolic.logPoint p : ℍ) : ℂ) := by
+  rw [Hyperbolic.mobiusLogMap, Hyperbolic.logPoint_logCoords]
 
 theorem mobiusLogMap_two (g : GL (Fin 2) ℝ) (t : ℝ) (p : ModelCoordinates) :
-    mobiusLogMap g t p 2 = p 2 + t :=
-  logCoords_two _ _
+    Hyperbolic.mobiusLogMap g t p 2 = p 2 + t :=
+  Hyperbolic.logCoords_two _ _
 
 theorem pullbackMetric_trans_of_isometry {Φ Ψ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates}
-    (hΦ : Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Φ =
+    (hΦ : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Φ =
       coordinateModelMetric .hyperbolicProduct)
-    (hΨ : Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Ψ =
+    (hΨ : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Ψ =
       coordinateModelMetric .hyperbolicProduct) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (Φ.trans Ψ) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (Φ.trans Ψ) =
       coordinateModelMetric .hyperbolicProduct := by
-  rw [← Diffeomorph.pullbackMetric_trans, hΨ, hΦ]
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans, hΨ, hΦ]
 
 theorem foldFlip_zero_apply (p : ModelCoordinates) :
     foldFlip 0 p = ConeShape.FoldData.flipMap p := by
   rw [foldFlip_apply]
   ext i
   fin_cases i
-  · simp [DifferentialGeometry.Topology.ThreeManifold.Seifert.flipMap_zero]
-  · simp [DifferentialGeometry.Topology.ThreeManifold.Seifert.flipMap_one]
-  · simp [DifferentialGeometry.Topology.ThreeManifold.Seifert.flipMap_two]
+  · simp [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.flipMap_zero]
+  · simp [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.flipMap_one]
+  · simp [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.flipMap_two]
 
 theorem coe_logPoint_foldFlip (p : ModelCoordinates) :
-    (logPoint (foldFlip 0 p) : ℂ) = -conj (logPoint p : ℂ) := by
+    (Hyperbolic.logPoint (foldFlip 0 p) : ℂ) = -conj (Hyperbolic.logPoint p : ℂ) := by
   rw [foldFlip_zero_apply, coe_logPoint', coe_logPoint']
   apply Complex.ext <;> simp
 
@@ -176,17 +176,17 @@ def fibreShift (t : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoor
   pairingDiffeo 1 (by simp) t
 
 theorem fibreShift_apply (t : ℝ) (p : ModelCoordinates) :
-    fibreShift t p = mobiusLogMap 1 t p := rfl
+    fibreShift t p = Hyperbolic.mobiusLogMap 1 t p := rfl
 
 theorem logPoint_fibreShift (t : ℝ) (p : ModelCoordinates) :
-    logPoint (fibreShift t p) = logPoint p := by
-  rw [fibreShift_apply, mobiusLogMap, logPoint_logCoords, one_smul]
+    Hyperbolic.logPoint (fibreShift t p) = Hyperbolic.logPoint p := by
+  rw [fibreShift_apply, Hyperbolic.mobiusLogMap, Hyperbolic.logPoint_logCoords, one_smul]
 
 theorem fibreShift_two (t : ℝ) (p : ModelCoordinates) : fibreShift t p 2 = p 2 + t :=
   mobiusLogMap_two _ _ _
 
 theorem pullbackMetric_fibreShift (t : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (fibreShift t) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (fibreShift t) =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_pairingDiffeo _ _ _
 
@@ -205,11 +205,11 @@ def wallOneLift : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :
       (glOfDet_det_pos _ σ.wallOneMatrix_det) 0)
 
 theorem wallOneLift_apply (p : ModelCoordinates) :
-    σ.wallOneLift p = mobiusLogMap (glOfDet σ.wallOneMatrix σ.wallOneMatrix_det) 0
+    σ.wallOneLift p = Hyperbolic.mobiusLogMap (glOfDet σ.wallOneMatrix σ.wallOneMatrix_det) 0
       (foldFlip 0 p) := rfl
 
 theorem coe_logPoint_wallOneLift (p : ModelCoordinates) :
-    (logPoint (σ.wallOneLift p) : ℂ) = σ.refl 1 (logPoint p) := by
+    (Hyperbolic.logPoint (σ.wallOneLift p) : ℂ) = σ.refl 1 (Hyperbolic.logPoint p) := by
   rw [wallOneLift_apply, coe_logPoint_mobiusLogMap, coe_glOfDet_smul, coe_logPoint_foldFlip]
   simp only [wallOneMatrix, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
@@ -221,7 +221,7 @@ theorem wallOneLift_two (p : ModelCoordinates) : σ.wallOneLift p 2 = -p 2 := by
   rw [wallOneLift_apply, mobiusLogMap_two, foldFlip_two, add_zero]
 
 theorem pullbackMetric_wallOneLift :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) σ.wallOneLift =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) σ.wallOneLift =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_trans_of_isometry (pullbackMetric_foldFlip 0) (pullbackMetric_pairingDiffeo _ _ _)
 
@@ -236,16 +236,16 @@ def wallTwoLift (t : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoo
       (glOfDet_det_pos _ wallTwoMatrix_det) t)
 
 theorem wallTwoLift_apply (t : ℝ) (p : ModelCoordinates) :
-    wallTwoLift t p = mobiusLogMap (glOfDet wallTwoMatrix wallTwoMatrix_det) t (foldFlip 0 p) :=
+    wallTwoLift t p = Hyperbolic.mobiusLogMap (glOfDet wallTwoMatrix wallTwoMatrix_det) t (foldFlip 0 p) :=
   rfl
 
 theorem coe_logPoint_wallTwoLift (hσ : σ.θ₂ = 0) (t : ℝ) (p : ModelCoordinates) :
-    (logPoint (wallTwoLift t p) : ℂ) = σ.refl 2 (logPoint p) := by
+    (Hyperbolic.logPoint (wallTwoLift t p) : ℂ) = σ.refl 2 (Hyperbolic.logPoint p) := by
   rw [wallTwoLift_apply, coe_logPoint_mobiusLogMap, coe_glOfDet_smul, coe_logPoint_foldFlip]
   simp only [wallTwoMatrix, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
   simp only [ConeShape.refl, σ.cusp_centre hσ]
-  set z : ℂ := (logPoint p : ℂ)
+  set z : ℂ := (Hyperbolic.logPoint p : ℂ)
   have hz : 0 < z.im := logPoint_im_pos p
   have h1 : (1 : ℂ) * -conj z + 1 / 4 ≠ 0 := by
     intro h
@@ -273,7 +273,7 @@ theorem wallTwoLift_two (t : ℝ) (p : ModelCoordinates) : wallTwoLift t p 2 = t
   ring
 
 theorem pullbackMetric_wallTwoLift (t : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (wallTwoLift t) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (wallTwoLift t) =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_trans_of_isometry (pullbackMetric_foldFlip 0) (pullbackMetric_pairingDiffeo _ _ _)
 
@@ -301,7 +301,7 @@ def screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) :
 
 theorem screwLift_apply (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoordinates) :
     screwLift v hv β t p =
-      mobiusLogMap (glOfDet (screwMatrix v β) (screwMatrix_det_pos hv β)) t p :=
+      Hyperbolic.mobiusLogMap (glOfDet (screwMatrix v β) (screwMatrix_det_pos hv β)) t p :=
   rfl
 
 theorem screwLift_two (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoordinates) :
@@ -309,15 +309,15 @@ theorem screwLift_two (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoordinat
   mobiusLogMap_two _ _ _
 
 theorem pullbackMetric_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (screwLift v hv β t) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (screwLift v hv β t) =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_pairingDiffeo _ _ _
 
 theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoordinates) :
-    Hyperbolic.coneDisc v (logPoint (screwLift v hv β t p)) =
-      exp (2 * (β : ℂ) * I) * Hyperbolic.coneDisc v (logPoint p) := by
+    Hyperbolic.coneDisc v (Hyperbolic.logPoint (screwLift v hv β t p)) =
+      exp (2 * (β : ℂ) * I) * Hyperbolic.coneDisc v (Hyperbolic.logPoint p) := by
   rw [screwLift_apply, coe_logPoint_mobiusLogMap, coe_glOfDet_smul]
-  set z : ℂ := (logPoint p : ℂ) with hzdef
+  set z : ℂ := (Hyperbolic.logPoint p : ℂ) with hzdef
   have hz : 0 < z.im := logPoint_im_pos p
   set a : ℝ := v.re
   set b : ℝ := v.im
@@ -332,7 +332,7 @@ theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoor
   have e10 : screwMatrix v β 1 0 = -(si / b) := rfl
   have e11 : screwMatrix v β 1 1 = a / b * si + co := rfl
   set Dn : ℂ := ((screwMatrix v β 1 0 : ℝ) : ℂ) * z + ((screwMatrix v β 1 1 : ℝ) : ℂ) with hDn
-  have hD : Dn ≠ 0 := UpperHalfPlane.denom_ne_zero g (logPoint p)
+  have hD : Dn ≠ 0 := UpperHalfPlane.denom_ne_zero g (Hyperbolic.logPoint p)
   set Nm : ℂ := ((screwMatrix v β 0 0 : ℝ) : ℂ) * z + ((screwMatrix v β 0 1 : ℝ) : ℂ) with hNm
   have he : exp ((β : ℂ) * I) = (co : ℂ) + si * I := by
     rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
@@ -371,4 +371,4 @@ theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoor
   rw [div_eq_iff hcsi]
   linear_combination (-((co : ℂ) + si * I)) * hprod
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

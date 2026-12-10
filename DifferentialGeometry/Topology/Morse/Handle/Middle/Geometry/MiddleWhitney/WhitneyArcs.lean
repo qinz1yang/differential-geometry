@@ -17,7 +17,7 @@ public section
 set_option autoImplicit false
 
 open Set Filter
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 open scoped Manifold ContDiff _root_.Topology
 
@@ -656,7 +656,7 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
   have hGLsm : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin (D.chart q hq).k)) ∞ GLf
       (D.flow (c - (f q - ε)) ⁻¹' ((D.chart q hq).χ '' Metric.ball 0 (D.chart q hq).R')) := by
     intro z hz
-    have h := ((((Real.sqrt (2 * ε))⁻¹ • ModelField.negPartL (D.chart q hq).hk).contMDiff
+    have h := ((((Real.sqrt (2 * ε))⁻¹ • Morse.Strip.Foundations.negPartL (D.chart q hq).hk).contMDiff
       (n := ∞)) _).comp z
       (((D.chart q hq).contMDiffAt_symm hz).comp z ((D.contMDiff_flow _) z))
     exact h.contMDiffWithinAt
@@ -750,10 +750,10 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
             (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R}
           rw [hland, ← hypz]
           exact ⟨yp, hypR, rfl⟩
-        · change ModelField.scaledNegativePart (D.chart p hp).hk
+        · change Morse.Strip.Foundations.scaledNegativePart (D.chart p hp).hk
             ((D.chart p hp).χ.symm (D.landing p hq ε c ε (‖w'‖⁻¹ • w'))) = 0
           rw [hland, ← hypz, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc yp hypR.le)]
-          simp [ModelField.scaledNegativePart, hyp.1]
+          simp [Morse.Strip.Foundations.scaledNegativePart, hyp.1]
       exact hmem
     · change D.flow (f q - ε - c) ((D.chart q hq).χ ((D.chart q hq).sphereParam ε (‖w'‖⁻¹ • w'))) =
         D.flow (f q - ε - c) ((D.chart q hq).χ y)
@@ -772,8 +772,8 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
       rP v ∈ (D.chart p hp).rightModelSphere ε := by
     intro v hv
     have hn : 0 < ‖v‖ := norm_pos_iff.2 hv
-    refine ⟨_root_.DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine (D.chart p hp).hk _ _, ?_⟩
-    rw [_root_.DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine, norm_smul, Real.norm_eq_abs,
+    refine ⟨_root_.DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine (D.chart p hp).hk _ _, ?_⟩
+    rw [_root_.DifferentialGeometry.Topology.Morse.Attachment.ModelCell.posPart_recombine, norm_smul, Real.norm_eq_abs,
       abs_of_nonneg (div_nonneg hs2.le hn.le), div_mul_cancel₀ _ hn.ne', Real.sq_sqrt (by linarith only [hε])]
   have hrPR : ∀ v : EuclideanSpace ℝ (Fin (n - (D.chart p hp).k)), v ≠ 0 →
       morseNorm n (rP v) ≤ (D.chart p hp).R := fun v hv =>
@@ -781,15 +781,15 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
   have hΦRsm : ∀ v : EuclideanSpace ℝ (Fin (n - (D.chart p hp).k)), v ≠ 0 →
       ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (n - (D.chart p hp).k))) I ∞ ΦR v := by
     intro v hv
-    have heq : rP = fun v => ModelField.recombineL (D.chart p hp).hk
+    have heq : rP = fun v => Morse.Strip.Foundations.recombineL (D.chart p hp).hk
         (0, (Real.sqrt (2 * ε) / ‖v‖) • v) :=
-      funext fun v => (ModelField.recombineL_apply _ _ _).symm
+      funext fun v => (Morse.Strip.Foundations.recombineL_apply _ _ _).symm
     have h0 : ContDiffAt ℝ ∞ (fun v : EuclideanSpace ℝ (Fin (n - (D.chart p hp).k)) =>
         (Real.sqrt (2 * ε) / ‖v‖) • v) v :=
       (contDiffAt_const.div (contDiffAt_id.norm ℝ hv) (norm_ne_zero_iff.2 hv)).smul contDiffAt_id
     have h1 : ContDiffAt ℝ ∞ rP v := by
       rw [heq]
-      exact (ModelField.recombineL (D.chart p hp).hk).contDiff.contDiffAt.comp v
+      exact (Morse.Strip.Foundations.recombineL (D.chart p hp).hk).contDiff.contDiffAt.comp v
         (contDiffAt_const.prodMk h0)
     have h2 := (D.chart p hp).contMDiffAt_chart ((D.chart p hp).mem_ball_of_le (hrPR v hv))
     exact ((D.contMDiff_flow _) _).comp v (h2.comp v (contMDiffAt_iff_contDiffAt.2 h1))
@@ -808,7 +808,7 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
   have hGRsm : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin (n - (D.chart p hp).k))) ∞ GRf
       (D.flow (c - (f p + ε)) ⁻¹' ((D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R')) := by
     intro z hz
-    have h := ((((Real.sqrt (2 * ε))⁻¹ • ModelField.posPartL (D.chart p hp).hk).contMDiff
+    have h := ((((Real.sqrt (2 * ε))⁻¹ • Morse.Strip.Foundations.posPartL (D.chart p hp).hk).contMDiff
       (n := ∞)) _).comp z
       (((D.chart p hp).contMDiffAt_symm hz).comp z ((D.contMDiff_flow _) z))
     exact h.contMDiffWithinAt
@@ -818,7 +818,7 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
     simp only [hGRf, hΦR]
     rw [hflowR, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc _ (hrPR v hv0))]
     simp only [hrP]
-    rw [_root_.DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine, hv, div_one, smul_smul, inv_mul_cancel₀ hs2.ne', one_smul]
+    rw [_root_.DifferentialGeometry.Topology.Morse.Attachment.ModelCell.posPart_recombine, hv, div_one, smul_smul, inv_mul_cancel₀ hs2.ne', one_smul]
   have hΦGR : ∀ z ∈ D.rightSphere p hp ε c, ‖GRf z‖ = 1 ∧ ΦR (GRf z) = z := by
     rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
     have hyR := (D.chart p hp).morseNorm_le_R_of_mem_rightModelSphere hRp.le hy
@@ -834,7 +834,7 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
     rw [hG]
     simp only [hΦR, hrP]
     rw [hG1, div_one, smul_smul, mul_inv_cancel₀ hs2.ne', one_smul, ← hy.1,
-      DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose]
+      DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose]
   have hchart : ∀ {x : M} {U : Set (Fin (n - 1) → ℝ)} {φ : (Fin (n - 1) → ℝ) → M},
       D.IsCornerChart c hp hq ε ℓ x U φ → ∃ W : Set M, IsOpen W ∧ φ 0 ∈ W ∧
         W ∩ D.leftSphere q hq ε c ⊆ φ '' U ∧ W ∩ D.rightSphere p hp ε c ⊆ φ '' U := by

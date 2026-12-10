@@ -14,7 +14,7 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X B : Type*} [MetricSpace X] [MetricSpace B] {k : ℕ}
 
@@ -90,12 +90,12 @@ theorem isometry_line_eq_euclidean_smul_of_no_factor_line
     rw [hbase, hzero, zero_mul] at hz
     exact (dist_eq_zero.mp hz).symm
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 end
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
@@ -172,9 +172,9 @@ theorem exists_exact_compatibility_of_no_factor_line {j k : ℕ}
   intro x
   exact hH.2 x
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -231,4 +231,4 @@ theorem exists_exact_compatibility_of_maximal_splitting
   exists_exact_compatibility_of_no_factor_line hs hjk a b
     (no_factor_line_of_no_successor_splitting hs hsegments b p hmax) ha hb
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

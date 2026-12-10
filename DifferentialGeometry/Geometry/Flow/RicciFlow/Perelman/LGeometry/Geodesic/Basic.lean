@@ -27,11 +27,10 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 universe u uE uH
 
@@ -42,13 +41,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem IsLGeodesic.at
-    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
     {s : Set Real} (hgamma : IsLGeodesic S D T gamma s)
     {tau : Real} (htau : tau ∈ s) :
     HasLEquationAt S T gamma tau :=
@@ -57,7 +56,7 @@ theorem IsLGeodesic.at
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem IsLGeodesic.pos
-    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
     {s : Set Real} (hgamma : IsLGeodesic S D T gamma s)
     {tau : Real} (htau : tau ∈ s) :
     0 < tau :=
@@ -66,7 +65,7 @@ theorem IsLGeodesic.pos
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem IsLGeodesic.regular
-    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
     {s : Set Real} (hgamma : IsLGeodesic S D T gamma s)
     {tau : Real} (htau : tau ∈ s) :
     T - tau ∈ D.regular :=
@@ -75,7 +74,7 @@ theorem IsLGeodesic.regular
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem IsLGeodesic.mdiffAt
-    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
     {s : Set Real} (hgamma : IsLGeodesic S D T gamma s)
     {tau : Real} (htau : tau ∈ s) :
     MDifferentiableAt 𝓘(Real, Real) I gamma tau :=
@@ -84,18 +83,18 @@ theorem IsLGeodesic.mdiffAt
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem IsLGeodesic.velocityDiffAt
-    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
     {s : Set Real} (hgamma : IsLGeodesic S D T gamma s)
     {tau : Real} (htau : tau ∈ s) :
     DifferentiableAt Real
       (chartRepAt (I := I) gamma
-        (fun r : Real => lVelocity (I := I) gamma r) tau) tau :=
+        (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) tau) tau :=
   (hgamma.at htau).2.1
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem IsLGeodesic.euler
-    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
     {s : Set Real} (hgamma : IsLGeodesic S D T gamma s)
     {tau : Real} (htau : tau ∈ s) (Y : TangentSpace I (gamma tau)) :
     lEulerPair S T gamma tau Y = 0 :=
@@ -104,76 +103,76 @@ theorem IsLGeodesic.euler
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem IsLGeodesic.mono
-    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M}
     {s s' : Set Real} (hgamma : IsLGeodesic S D T gamma s)
     (hsub : s' ⊆ s) :
     IsLGeodesic S D T gamma s' :=
   ⟨fun tau htau => hgamma.1 tau (hsub htau),
     fun tau htau => hgamma.2 tau (hsub htau)⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 noncomputable def lRegularizedAccel
-    (S : SolutionFamily (I := I) (M := M)) (T s : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T s : Real) (x : M)
     (A : TangentSpace I x) : TangentSpace I x :=
   let g := S.metric (T - s ^ 2)
   (2 * s ^ 2) • gradientFun (I := I) g (S.scalar (T - s ^ 2)) x -
-    (4 * s) • metricSharp (I := I) g x
+    (4 * s) • DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x
       ((ricciTensor (I := I) g x A).toLinearMap)
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 @[simp] theorem lRegularizedAccel_zero
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (A : TangentSpace I x) :
     lRegularizedAccel S T 0 x A = 0 := by
   simp [lRegularizedAccel]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 noncomputable def lPhaseField
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x0 : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x0 : M)
     (s : Real) (z : E × E) : E × E :=
   let x := (extChartAt I x0).symm z.1
   let A := trivFromE (I := I) x0 x z.2
   (z.2,
-    -DifferentialGeometry.Geometry.Riemannian.Geodesic.chartChristoffelContraction
+    -DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction
         (I := I) (S.metric (T - s ^ 2)) x0 z.2 z.2 z.1 +
       trivToE (I := I) x0 x (lRegularizedAccel S T s x A))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 noncomputable def lPhaseCurve (x0 : M) (z : Real → E × E) : Real → M :=
   fun s => (extChartAt I x0).symm (z s).1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E]
   [SigmaCompactSpace M] in
 noncomputable def lPhaseVelocity (x0 : M) (z : Real → E × E) :
     ∀ s, TangentSpace I (lPhaseCurve (I := I) x0 z s) :=
   fun s => trivFromE (I := I) x0 (lPhaseCurve (I := I) x0 z s) (z s).2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 @[simp] theorem lPhaseField_zero
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x0 : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (x0 : M)
     (z : E × E) :
     lPhaseField S T x0 0 z =
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.chartPhaseVF
+      DifferentialGeometry.Geometry.Geodesic.Flow.chartPhaseVF
         (I := I) (S.metric T) x0 z := by
   simp only [lPhaseField, pow_two, zero_mul, sub_zero, lRegularizedAccel_zero,
     map_zero, add_zero,
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.chartPhaseVF_apply]
+    DifferentialGeometry.Geometry.Geodesic.Flow.chartPhaseVF_apply]
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lPhaseField_smoothAt
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x0 : M) {s : Real} {z : E × E}
     (ht : T - s ^ 2 ∈ D.regular)
@@ -189,10 +188,10 @@ theorem lPhaseField_smoothAt
     ∑ k : Fin (Module.finrank Real E),
       (∑ i : Fin (Module.finrank Real E),
         ∑ j : Fin (Module.finrank Real E),
-          chartChristoffel (I := I) (S.metric (T - p.1 ^ 2))
+          ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric (T - p.1 ^ 2))
               x0 i j k p.2.1 *
             chartCoord (E := E) i p.2.2 * chartCoord (E := E) j p.2.2) •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k
   let gradC : Real × (E × E) → E := fun p =>
     ∑ i : Fin (Module.finrank Real E),
       (∑ j : Fin (Module.finrank Real E),
@@ -200,8 +199,8 @@ theorem lPhaseField_smoothAt
             x0 i j p.2.1 *
           (let x := (extChartAt I x0).symm p.2.1
            mvfderiv (I := I) (S.scalar (T - p.1 ^ 2)) x
-             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x))) •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i
+             (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x))) •
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i
   let ricC : Real × (E × E) → E := fun p =>
     ∑ i : Fin (Module.finrank Real E),
       (∑ j : Fin (Module.finrank Real E),
@@ -211,9 +210,9 @@ theorem lPhaseField_smoothAt
             chartCoord (E := E) k p.2.2 *
               (let x := (extChartAt I x0).symm p.2.1
                S.ricciAt (T - p.1 ^ 2) x
-                 (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x)
-                   (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x)))) •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i
+                 (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x)
+                   (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x)))) •
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i
   let rhs : Real × (E × E) → E × E := fun p =>
     (p.2.2,
       -christ p +
@@ -229,7 +228,7 @@ theorem lPhaseField_smoothAt
         (fun p : Real × (E × E) =>
           chartInvGramOnE (I := I) (S.metric (T - p.1 ^ 2))
             x0 i j p.2.1) (s, z) := by
-    have h := (MetricFamilySmoothOn.chartInvGramOnE_contDiffOn
+    have h := (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_contDiffOn
       (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ h => h) x0 i j).contDiffAt
         (hUopen.mem_nhds hbase_mem)
@@ -237,9 +236,9 @@ theorem lPhaseField_smoothAt
   have hchrist (i j k : Fin (Module.finrank Real E)) :
       ContDiffAt Real ∞
         (fun p : Real × (E × E) =>
-          chartChristoffel (I := I) (S.metric (T - p.1 ^ 2))
+          ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric (T - p.1 ^ 2))
             x0 i j k p.2.1) (s, z) := by
-    have h := (MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn
+    have h := (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn
       (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ h => h) D.regular_isOpen.uniqueDiffOn
       x0 i j k).contDiffAt (hUopen.mem_nhds hbase_mem)
@@ -248,8 +247,8 @@ theorem lPhaseField_smoothAt
       ContDiffAt Real ∞
         (fun p : Real × (E × E) => chartCoord (E := E) i p.2.2)
         (s, z) := by
-    simpa only [chartCoordCLM_apply, Function.comp_def] using
-      ((chartCoordCLM (E := E) i).contDiff.comp
+    simpa only [DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.chartCoordCLM_apply, Function.comp_def] using
+      ((DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.chartCoordCLM (E := E) i).contDiff.comp
         (contDiff_snd.snd : ContDiff Real ∞
           (fun p : Real × (E × E) => p.2.2))).contDiffAt
   have hscalar (j : Fin (Module.finrank Real E)) :
@@ -257,7 +256,7 @@ theorem lPhaseField_smoothAt
         (fun p : Real × (E × E) =>
           let x := (extChartAt I x0).symm p.2.1
           mvfderiv (I := I) (S.scalar (T - p.1 ^ 2)) x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x)) (s, z) := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x)) (s, z) := by
     have h := (chartScalarDeriv (I := I) S hS x0 j).contDiffAt
       (hUopen.mem_nhds hbase_mem)
     simpa only [base, Function.comp_def] using h.comp (s, z) hbase
@@ -266,8 +265,8 @@ theorem lPhaseField_smoothAt
         (fun p : Real × (E × E) =>
           let x := (extChartAt I x0).symm p.2.1
           S.ricciAt (T - p.1 ^ 2) x
-            (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x))) (s, z) := by
+            (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x))) (s, z) := by
     have h := (chartRicci_joint (I := I) S hS x0 k j).contDiffAt
       (hUopen.mem_nhds hbase_mem)
     simpa only [base, Function.comp_def] using h.comp (s, z) hbase
@@ -319,7 +318,7 @@ theorem lPhaseField_smoothAt
     let cv : ∀ y : M, TangentSpace I y →ₗ[Real] Real := fun y =>
       (mfderiv I 𝓘(Real, Real) (S.scalar t) y).toLinearMap
     have hsharp := trivToE_metricSharp (I := I) g x0 cv hxbase
-    change trivToE (I := I) x0 x (metricSharp (I := I) g x (cv x)) = _
+    change trivToE (I := I) x0 x (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x)) = _
     rw [hsharp]
     simp only [gradC, cv, t, g, x, chartInvGramOnE_def,
       DifferentialGeometry.mvfderiv_real_eq_mfderiv]
@@ -328,15 +327,15 @@ theorem lPhaseField_smoothAt
     congr 1
   have hric_comp (j : Fin (Module.finrank Real E)) :
       ricciTensor (I := I) g x A
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x) =
         ∑ k : Fin (Module.finrank Real E),
           chartCoord (E := E) k p.2.2 *
             S.ricciAt t x
-              (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x)) := by
+              (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x)) := by
     have hA : A = ∑ k : Fin (Module.finrank Real E),
         chartCoord (E := E) k p.2.2 •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x := by
       have hcoordA : trivToE (I := I) x0 x A = p.2.2 := by
         exact (trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hxbase p.2.2
       have hrec := chartBasisVecFiber_recompose (I := I) x0 hxbase A
@@ -348,17 +347,17 @@ theorem lPhaseField_smoothAt
     rw [map_smul, smul_apply, smul_eq_mul]
     congr 1
     exact (metricRicciAt_apply_eq_ricciTensor (I := I) g x
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x)).symm
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x)).symm
   have hric_eq :
       trivToE (I := I) x0 x
-          (metricSharp (I := I) g x
+          (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x
             ((ricciTensor (I := I) g x A).toLinearMap)) = ricC p := by
     let cv : ∀ y : M, TangentSpace I y →ₗ[Real] Real := fun y =>
       (ricciTensor (I := I) g y
         (trivFromE (I := I) x0 y p.2.2)).toLinearMap
     have hsharp := trivToE_metricSharp (I := I) g x0 cv hxbase
-    change trivToE (I := I) x0 x (metricSharp (I := I) g x (cv x)) = _
+    change trivToE (I := I) x0 x (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cv x)) = _
     rw [hsharp]
     simp only [ricC, cv, t, g, x, chartInvGramOnE_def]
     refine Finset.sum_congr rfl ?_
@@ -368,20 +367,20 @@ theorem lPhaseField_smoothAt
     intro j _
     change chartInvGramMatrix (I := I) g x0 x i j *
         ricciTensor (I := I) g x A
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x) =
       chartInvGramMatrix (I := I) g x0 x i j *
         ∑ k : Fin (Module.finrank Real E),
           chartCoord (E := E) k p.2.2 *
             S.ricciAt t x
-              (vec2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x))
+              (vec2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 k x)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x0 j x))
     rw [hric_comp j]
   have haccel_eq :
       trivToE (I := I) x0 x (lRegularizedAccel S T p.1 x A) =
         (2 * p.1 ^ 2) • gradC p - (4 * p.1) • ricC p := by
     change trivToE (I := I) x0 x
       ((2 * p.1 ^ 2) • gradientFun (I := I) g (S.scalar t) x -
-        (4 * p.1) • metricSharp (I := I) g x
+        (4 * p.1) • DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x
           ((ricciTensor (I := I) g x A).toLinearMap)) = _
     rw [map_sub, map_smul, map_smul, hgrad_eq, hric_eq]
   change lPhaseField S T x0 p.1 p.2 = rhs p
@@ -395,13 +394,13 @@ theorem lPhaseField_smoothAt
       -christ p + ((2 * p.1 ^ 2) • gradC p - (4 * p.1) • ricC p)
   rw [show chartChristoffelContraction (I := I)
       (S.metric (T - p.1 ^ 2)) x0 p.2.2 p.2.2 p.2.1 = christ p by
-        simpa only [SolutionFamily.family_metric, t, g] using hchrist_eq]
+        simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, t, g] using hchrist_eq]
   rw [haccel_eq]
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lPhaseCurve
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x0 : M) (z0 : E × E)
     (hT : T ∈ D.regular)
@@ -441,7 +440,7 @@ theorem exists_lPhaseCurve
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lPhaseSolution
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x0 : M) (z0 : E × E)
     (hT : T ∈ D.regular)
@@ -516,7 +515,7 @@ theorem exists_lPhaseSolution
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lPhaseSolution_unique_at
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x0 : M) (s0 : Real) (z0 : E × E)
     (hT : T - s0 ^ 2 ∈ D.regular)
@@ -597,15 +596,15 @@ theorem lPhaseCurve_mdiff
   exact (hsymm.mdifferentiableAt (by norm_num)).comp s
     (mdifferentiableAt_iff_differentiableAt.mpr hz)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [FiniteDimensional Real E] [T2Space M] [SigmaCompactSpace M] in
 theorem lPhase_velocity
     (x0 : M) (z : Real → E × E) (s : Real)
     (hz : HasDerivAt (fun r : Real => (z r).1) (z s).2 s)
     (hpos : (z s).1 ∈ interior (extChartAt I x0).target) :
-    lVelocity (I := I) (lPhaseCurve (I := I) x0 z) s =
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x0 z) s =
       lPhaseVelocity (I := I) x0 z s := by
   let alpha : Real → M := lPhaseCurve (I := I) x0 z
   let q : Real → E := fun r => (z r).1
@@ -622,7 +621,7 @@ theorem lPhase_velocity
     simpa only [alpha] using
       lPhaseCurve_mdiff (I := I) x0 z s hq.differentiableAt hpos
   have hbridge :=
-    DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.raw_mfderiv_eq_symmL_apply_fderiv_of_mdifferentiableAt
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.raw_mfderiv_eq_symmL_apply_fderiv_of_mdifferentiableAt
       (I := I) (M := M) halpha x0 hsource
   change ((mfderiv 𝓘(Real, Real) I alpha s : Real →L[Real] _) (1 : Real) : E) = _
   rw [hbridge]
@@ -636,8 +635,8 @@ theorem lPhase_velocity
     exact (extChartAt I x0).right_inv hr
   rw [fderiv_apply_one_eq_deriv, heq.deriv_eq, hq.deriv]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [FiniteDimensional Real E] [T2Space M] [SigmaCompactSpace M] in
 theorem lPhaseVelocity_diff
@@ -678,14 +677,14 @@ theorem lPhaseVelocity_diff
       DifferentiableAt Real (chartRepAtBase (I := I) x0 alpha A) s :=
     hv.congr_of_eventuallyEq hrep_eq
   simpa only [alpha, A] using
-    chartRep_diff_base (I := I) alpha A s x0 halpha hsource hrep_diff
+    ParallelTransport.Derivative.chartRep_diff_base (I := I) alpha A s x0 halpha hsource hrep_diff
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lPhase_accel
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : Real) (x0 : M) (z : Real → E × E) (s : Real)
     (hz : HasDerivAt z (lPhaseField S T x0 s (z s)) s)
     (hpos : (z s).1 ∈ interior (extChartAt I x0).target) :
@@ -761,11 +760,11 @@ theorem lPhase_accel
           (chartRepAtBase (I := I) x0 alpha A) s =
         trivToE (I := I) x0 (alpha s)
           (lRegularizedAccel S T s (alpha s) (A s)) := by
-    rw [chartCovDerivAlong_def, hrep_deriv, hcurve_deriv, hrep_s, hcurve_s]
+    rw [ParallelTransport.chartCovDerivAlong_def, hrep_deriv, hcurve_deriv, hrep_s, hcurve_s]
     simp only [lPhaseField, alpha, A, lPhaseCurve, lPhaseVelocity, g]
     abel
   have hinv :=
-    covDeriv_chartAt (I := I) g alpha A s x0 halpha hsource hA_diff
+    ParallelTransport.Derivative.covDeriv_chartAt (I := I) g alpha A s x0 halpha hsource hA_diff
   calc
     covDerivAlong (I := I) g alpha A s =
         trivFromE (I := I) x0 (alpha s)
@@ -778,32 +777,32 @@ theorem lPhase_accel
     _ = lRegularizedAccel S T s (alpha s) (A s) :=
       (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_phase
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : Real) (x0 : M) (gamma : Real → M) (s : Real)
     (hgamma : MDifferentiableAt 𝓘(Real, Real) I gamma s)
     (hsrc : gamma s ∈ (chartAt H x0).source)
     (hvel : DifferentiableAt Real
       (chartRepAt (I := I) gamma
-        (fun r : Real => lVelocity (I := I) gamma r) s) s)
+        (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s)
     (hacc : covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
-        (fun r : Real => lVelocity (I := I) gamma r) s =
-      lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s)) :
+        (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+      lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s)) :
     HasDerivAt
       (fun r : Real =>
         (chartCurve (I := I) x0 gamma r,
           chartRepAtBase (I := I) x0 gamma
-            (fun u : Real => lVelocity (I := I) gamma u) r))
+            (fun u : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma u) r))
       (lPhaseField S T x0 s
         (chartCurve (I := I) x0 gamma s,
           chartRepAtBase (I := I) x0 gamma
-            (fun u : Real => lVelocity (I := I) gamma u) s)) s := by
+            (fun u : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma u) s)) s := by
   let X : ∀ r, TangentSpace I (gamma r) :=
-    fun r => lVelocity (I := I) gamma r
+    fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r
   let q : Real → E := chartCurve (I := I) x0 gamma
   let v : Real → E := chartRepAtBase (I := I) x0 gamma X
   let g := S.metric (T - s ^ 2)
@@ -814,14 +813,14 @@ theorem lRegularizedCurve_phase
     exact hcomp
   have hvdiff : DifferentiableAt Real v s := by
     simpa only [v, X] using
-      chartRep_base_diff (I := I) gamma X s x0 hgamma hsrc hvel
+      ParallelTransport.Derivative.chartRep_base_diff (I := I) gamma X s x0 hgamma hsrc hvel
   have hqcoord : deriv q s = v s := by
     have hcoord :=
-      DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) hgamma x0 hsrc
     rw [fderiv_apply_one_eq_deriv] at hcoord
     change deriv ((extChartAt I x0) ∘ gamma) s =
-      trivToE (I := I) x0 (gamma s) (lVelocity (I := I) gamma s)
+      trivToE (I := I) x0 (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s)
     exact hcoord.symm
   have hbase :
       gamma s ∈ (trivializationAt E (TangentSpace I) x0).baseSet := by
@@ -831,7 +830,7 @@ theorem lRegularizedCurve_phase
       chartCovDerivAlong (I := I) g x0 gamma v s =
         trivToE (I := I) x0 (gamma s)
           (lRegularizedAccel S T s (gamma s) (X s)) := by
-    have hinv := covDeriv_chartAt (I := I) g gamma X s x0
+    have hinv := ParallelTransport.Derivative.covDeriv_chartAt (I := I) g gamma X s x0
       hgamma hsrc hvel
     have hcoord := congrArg
       (fun A : TangentSpace I (gamma s) => trivToE (I := I) x0 (gamma s) A)
@@ -849,7 +848,7 @@ theorem lRegularizedCurve_phase
       -chartChristoffelContraction (I := I) g x0 (v s) (v s) (q s) +
         trivToE (I := I) x0 (gamma s)
           (lRegularizedAccel S T s (gamma s) (X s)) := by
-    rw [chartCovDerivAlong_def, hqcoord] at hcovcoord
+    rw [ParallelTransport.chartCovDerivAlong_def, hqcoord] at hcovcoord
     rw [← hcovcoord]
     abel
   have hqderiv : HasDerivAt q (v s) s :=
@@ -876,27 +875,27 @@ theorem lRegularizedCurve_phase
     rw [hleft, hround]
   simpa only [q, v, X] using hpair.congr_deriv hphase
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedCurve
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x)
     (hT : T ∈ D.regular) :
     ∃ (epsilon : Real) (_ : 0 < epsilon) (alpha : Real → M),
       alpha 0 = x ∧
-        lVelocity (I := I) alpha 0 = 2 • Z ∧
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 = 2 • Z ∧
         ∀ s ∈ Set.Ioo (-epsilon) epsilon,
           T - s ^ 2 ∈ D.regular ∧
             MDifferentiableAt 𝓘(Real, Real) I alpha s ∧
             DifferentiableAt Real
               (chartRepAt (I := I) alpha
-                (fun r : Real => lVelocity (I := I) alpha r) s) s ∧
+                (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s ∧
             covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
-                (fun r : Real => lVelocity (I := I) alpha r) s =
-              lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s) := by
+                (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s =
+              lRegularizedAccel S T s (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
   let z0 : E × E :=
     (extChartAt I x x, trivToE (I := I) x x (2 • Z))
   have hz0pos : z0.1 ∈ interior (extChartAt I x).target := by
@@ -939,7 +938,7 @@ theorem exists_lRegularizedCurve
     intro s hs
     apply hsmall
     simpa only [Real.dist_eq, sub_zero] using (abs_lt.mpr hs)
-  have hvel : Set.EqOn (fun s => lVelocity (I := I) alpha s) A
+  have hvel : Set.EqOn (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) A
       (Set.Ioo (-epsilon) epsilon) := by
     intro s hs
     have hsdata := hdata s hs
@@ -954,7 +953,7 @@ theorem exists_lRegularizedCurve
     simp only [alpha, lPhaseCurve, hz0, z0]
     exact (extChartAt I x).left_inv (mem_extChartAt_source (I := I) x)
   refine ⟨epsilon, hepsilon, alpha, halpha0, ?_, ?_⟩
-  · have hvel0 : lVelocity (I := I) alpha 0 = A 0 := hvel hzero
+  · have hvel0 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 = A 0 := hvel hzero
     rw [hvel0]
     change trivFromE (I := I) x (alpha 0) (z 0).2 = 2 • Z
     rw [halpha0, hz0]
@@ -971,7 +970,7 @@ theorem exists_lRegularizedCurve
         (lPhaseField S T x s (z s)).2 s := by
       simpa [Function.comp_def] using
         hasFDerivAt_snd.comp_hasDerivAt s hzs
-    have hfield : (fun r => lVelocity (I := I) alpha r) =ᶠ[𝓝 s] A :=
+    have hfield : (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) =ᶠ[𝓝 s] A :=
       hvel.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hs)
     have halpha : MDifferentiableAt 𝓘(Real, Real) I alpha s := by
       simpa only [alpha] using
@@ -982,13 +981,13 @@ theorem exists_lRegularizedCurve
         hq.differentiableAt hv.differentiableAt hsdata.2.1
     have hveldiff : DifferentiableAt Real
         (chartRepAt (I := I) alpha
-          (fun r : Real => lVelocity (I := I) alpha r) s) s :=
+          (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s :=
       hAdiff.congr_of_eventuallyEq
         (chartRepAt_eventuallyEq_of_eventuallyEq (I := I) alpha hfield)
     refine ⟨hsdata.2.2, halpha, hveldiff, ?_⟩
     calc
       covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
-          (fun r : Real => lVelocity (I := I) alpha r) s =
+          (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s =
         covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha A s :=
           covDerivAlong_congr_of_eventuallyEq
             (I := I) (S.metric (T - s ^ 2)) alpha hfield
@@ -996,42 +995,42 @@ theorem exists_lRegularizedCurve
         simpa only [alpha, A] using
           lPhase_accel S T x z s hzs hsdata.2.1
       _ = lRegularizedAccel S T s (alpha s)
-          (lVelocity (I := I) alpha s) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
         rw [hfield.eq_of_nhds]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_unique_at
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T s0 : Real) (hT : T - s0 ^ 2 ∈ D.regular)
     {gamma eta : Real → M}
     (hpos0 : gamma s0 = eta s0)
-    (hvel0 : lVelocity (I := I) gamma s0 = lVelocity (I := I) eta s0)
+    (hvel0 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s0 = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta s0)
     (hgamma : ∀ᶠ s in 𝓝 s0,
       MDifferentiableAt 𝓘(Real, Real) I gamma s ∧
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
-            (fun r : Real => lVelocity (I := I) gamma r) s) s ∧
+            (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
         covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
-            (fun r : Real => lVelocity (I := I) gamma r) s =
-          lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s))
+            (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+          lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s))
     (heta : ∀ᶠ s in 𝓝 s0,
       MDifferentiableAt 𝓘(Real, Real) I eta s ∧
         DifferentiableAt Real
           (chartRepAt (I := I) eta
-            (fun r : Real => lVelocity (I := I) eta r) s) s ∧
+            (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta r) s) s ∧
         covDerivAlong (I := I) (S.metric (T - s ^ 2)) eta
-            (fun r : Real => lVelocity (I := I) eta r) s =
-          lRegularizedAccel S T s (eta s) (lVelocity (I := I) eta s)) :
+            (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta r) s =
+          lRegularizedAccel S T s (eta s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta s)) :
     gamma =ᶠ[𝓝 s0] eta := by
   let x := gamma s0
   let Xgamma : ∀ s, TangentSpace I (gamma s) :=
-    fun s => lVelocity (I := I) gamma s
+    fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s
   let Xeta : ∀ s, TangentSpace I (eta s) :=
-    fun s => lVelocity (I := I) eta s
+    fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta s
   let z0 : E × E :=
     (extChartAt I x x, trivToE (I := I) x x (Xgamma s0))
   let zgamma : Real → E × E := fun s =>
@@ -1048,9 +1047,9 @@ theorem lRegularizedCurve_unique_at
   have hzeta0 : zeta s0 = z0 := by
     change
       (extChartAt I x (eta s0),
-        trivToE (I := I) x (eta s0) (lVelocity (I := I) eta s0)) =
+        trivToE (I := I) x (eta s0) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta s0)) =
       (extChartAt I x x,
-        trivToE (I := I) x x (lVelocity (I := I) gamma s0))
+        trivToE (I := I) x x (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s0))
     rw [← hpos0, ← hvel0]
   have hgamma0 := hgamma.self_of_nhds
   have heta0 := heta.self_of_nhds
@@ -1084,43 +1083,43 @@ theorem lRegularizedCurve_unique_at
   · have hfst := congrArg Prod.fst hs
     simpa only [zgamma, zeta, chartCurve] using hfst
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_unique
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     (T : Real) (hT : T ∈ D.regular)
     {gamma eta : Real → M}
     (hpos0 : gamma 0 = eta 0)
-    (hvel0 : lVelocity (I := I) gamma 0 = lVelocity (I := I) eta 0)
+    (hvel0 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma 0 = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta 0)
     (hgamma : ∀ᶠ s in 𝓝 (0 : Real),
       MDifferentiableAt 𝓘(Real, Real) I gamma s ∧
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
-            (fun r : Real => lVelocity (I := I) gamma r) s) s ∧
+            (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
         covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
-            (fun r : Real => lVelocity (I := I) gamma r) s =
-          lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s))
+            (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+          lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s))
     (heta : ∀ᶠ s in 𝓝 (0 : Real),
       MDifferentiableAt 𝓘(Real, Real) I eta s ∧
         DifferentiableAt Real
           (chartRepAt (I := I) eta
-            (fun r : Real => lVelocity (I := I) eta r) s) s ∧
+            (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta r) s) s ∧
         covDerivAlong (I := I) (S.metric (T - s ^ 2)) eta
-            (fun r : Real => lVelocity (I := I) eta r) s =
-          lRegularizedAccel S T s (eta s) (lVelocity (I := I) eta s)) :
+            (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta r) s =
+          lRegularizedAccel S T s (eta s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta s)) :
     gamma =ᶠ[𝓝 (0 : Real)] eta := by
   exact lRegularizedCurve_unique_at S hS T 0 (by simpa using hT)
     hpos0 hvel0 hgamma heta
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedAccel_inner
-    (S : SolutionFamily (I := I) (M := M)) (T s : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T s : Real) (x : M)
     (A Y : TangentSpace I x) :
     (S.metric (T - s ^ 2)).inner x Y (lRegularizedAccel S T s x A) =
       2 * s ^ 2 *
@@ -1130,7 +1129,7 @@ theorem lRegularizedAccel_inner
         4 * s * S.ricciAt (T - s ^ 2) x (vec2 Y A) := by
   let g := S.metric (T - s ^ 2)
   let grad := gradientFun (I := I) g (S.scalar (T - s ^ 2)) x
-  let sharpRic := metricSharp (I := I) g x
+  let sharpRic := DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x
     ((ricciTensor (I := I) g x A).toLinearMap)
   have hRic : ricciTensor (I := I) g x A Y =
       S.ricciAt (T - s ^ 2) x (vec2 Y A) := by
@@ -1149,7 +1148,7 @@ theorem lRegularizedAccel_inner
       4 * s * S.ricciAt (T - s ^ 2) x (vec2 Y A) := by
     rw [(g.inner x Y).map_smul]
     simp only [smul_eq_mul, sharpRic]
-    rw [inner_metricSharp_right]
+    rw [DifferentialGeometry.Geometry.Metric.inner_metricSharp_right]
     change 4 * s * ricciTensor (I := I) g x A Y = _
     rw [hRic]
   change g.inner x Y ((2 * s ^ 2) • grad - (4 * s) • sharpRic) = _
@@ -1157,30 +1156,30 @@ theorem lRegularizedAccel_inner
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lEuler_sq
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
     (s : Real) (Y : TangentSpace I (gamma (s ^ 2)))
     (hs : 0 < s)
     (hgamma : MDifferentiableAt 𝓘(Real, Real) I gamma (s ^ 2))
     (hvel : DifferentiableAt Real
       (chartRepAt (I := I) gamma
-        (fun tau : Real => lVelocity (I := I) gamma tau) (s ^ 2)) (s ^ 2)) :
+        (fun tau : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau) (s ^ 2)) (s ^ 2)) :
     4 * s ^ 2 * lEulerPair S T gamma (s ^ 2) Y =
       (S.metric (T - s ^ 2)).inner (gamma (s ^ 2)) Y
           (covDerivAlong (I := I) (S.metric (T - s ^ 2))
             (squareReparametrization gamma)
-            (fun r : Real => lVelocity (I := I) (squareReparametrization gamma) r) s) -
+            (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (squareReparametrization gamma) r) s) -
         2 * s ^ 2 *
           (S.metric (T - s ^ 2)).inner (gamma (s ^ 2))
             (gradientFun (I := I) (S.metric (T - s ^ 2))
               (S.scalar (T - s ^ 2)) (gamma (s ^ 2))) Y +
         4 * s * S.ricciAt (T - s ^ 2) (gamma (s ^ 2))
-          (vec2 Y (lVelocity (I := I) (squareReparametrization gamma) s)) := by
+          (vec2 Y (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (squareReparametrization gamma) s)) := by
   let g := S.metric (T - s ^ 2)
   let X : ∀ tau, TangentSpace I (gamma tau) :=
-    fun tau => lVelocity (I := I) gamma tau
+    fun tau => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau
   let alpha : Real → M := fun r => gamma (r ^ 2)
   let B : ∀ r, TangentSpace I (alpha r) := fun r => X (r ^ 2)
   have hsqdiff : DifferentiableAt Real (fun r : Real => r ^ 2) s :=
@@ -1199,7 +1198,7 @@ theorem lEuler_sq
   have hBcov :
       covDerivAlong (I := I) g alpha B s =
         (2 * s) • covDerivAlong (I := I) g gamma X (s ^ 2) := by
-    have hcomp := covDerivAlong_comp (I := I) g gamma X
+    have hcomp := ParallelTransport.Derivative.covDerivAlong_comp (I := I) g gamma X
       (fun r : Real => r ^ 2) s hgamma hvel hsqdiff
     rw [hsqderiv] at hcomp
     exact hcomp
@@ -1208,26 +1207,26 @@ theorem lEuler_sq
   have hlinderiv : deriv (fun r : Real => 2 * r) s = 2 := by
     simp
   have hAeq :
-      (fun r : Real => lVelocity (I := I) alpha r) =ᶠ[𝓝 s]
+      (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) =ᶠ[𝓝 s]
         fun r : Real => (2 * r) • B r := by
     filter_upwards [eventually_gt_nhds hs] with r hr
     rw [show alpha = squareReparametrization gamma by rfl]
     exact lVelocity_squareReparametrization_of_pos (I := I) gamma r hr
   have hAcov :
       covDerivAlong (I := I) g alpha
-          (fun r : Real => lVelocity (I := I) alpha r) s =
+          (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s =
         (2 : Real) • X (s ^ 2) +
           (2 * s) • ((2 * s) •
             covDerivAlong (I := I) g gamma X (s ^ 2)) := by
     rw [covDerivAlong_congr_of_eventuallyEq (I := I) g alpha hAeq]
-    have hprod := covDerivAlong_smulFun (I := I) g alpha
+    have hprod := ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g alpha
       (fun r : Real => 2 * r) B s hlindiff hBdiff
     rw [hlinderiv, hBcov] at hprod
     exact hprod
   have hinner :
       g.inner (gamma (s ^ 2)) Y
           (covDerivAlong (I := I) g alpha
-            (fun r : Real => lVelocity (I := I) alpha r) s) =
+            (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) =
         2 * g.inner (gamma (s ^ 2)) Y (X (s ^ 2)) +
           4 * s ^ 2 * g.inner (gamma (s ^ 2)) Y
             (covDerivAlong (I := I) g gamma X (s ^ 2)) := by
@@ -1260,10 +1259,10 @@ theorem lEuler_sq
     ring
   have hric :
       S.ricciAt (T - s ^ 2) (gamma (s ^ 2))
-          (vec2 Y (lVelocity (I := I) alpha s)) =
+          (vec2 Y (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) =
         (2 * s) * S.ricciAt (T - s ^ 2) (gamma (s ^ 2))
           (vec2 Y (X (s ^ 2))) := by
-    have hAs : lVelocity (I := I) alpha s = (2 * s) • X (s ^ 2) := by
+    have hAs : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = (2 * s) • X (s ^ 2) := by
       exact hAeq.self_of_nhds
     rw [hAs]
     have hleft : Function.update (vec2 Y (X (s ^ 2))) (1 : Fin 2)
@@ -1282,45 +1281,45 @@ theorem lEuler_sq
   change 4 * s ^ 2 * lEulerPair S T gamma (s ^ 2) Y =
     g.inner (gamma (s ^ 2)) Y
         (covDerivAlong (I := I) g alpha
-          (fun r : Real => lVelocity (I := I) alpha r) s) -
+          (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) -
       2 * s ^ 2 * g.inner (gamma (s ^ 2))
         (gradientFun (I := I) g (S.scalar (T - s ^ 2)) (gamma (s ^ 2))) Y +
       4 * s * S.ricciAt (T - s ^ 2) (gamma (s ^ 2))
-        (vec2 Y (lVelocity (I := I) alpha s))
+        (vec2 Y (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
   rw [hinner, hric]
   simp only [lEulerPair, g, X]
   field_simp [ne_of_gt hs]
   ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem HasLEquationAt.accel_sq
-    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
     (s : Real) (hs : 0 < s) (hEq : HasLEquationAt S T gamma (s ^ 2)) :
     covDerivAlong (I := I) (S.metric (T - s ^ 2))
         (squareReparametrization gamma)
-        (fun r : Real => lVelocity (I := I) (squareReparametrization gamma) r) s =
+        (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (squareReparametrization gamma) r) s =
       lRegularizedAccel S T s (gamma (s ^ 2))
-        (lVelocity (I := I) (squareReparametrization gamma) s) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (squareReparametrization gamma) s) := by
   rw [show gamma (s ^ 2) = squareReparametrization gamma s by rfl]
   let g := S.metric (T - s ^ 2)
   let alpha := squareReparametrization gamma
-  let A := lVelocity (I := I) alpha s
-  apply metricFlatLinear_injective (I := I) g (alpha s)
+  let A := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g (alpha s)
   ext Y
-  simp only [metricFlatLinear_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
   rw [g.symm (alpha s)
     (covDerivAlong (I := I) g alpha
-      (fun r : Real => lVelocity (I := I) alpha r) s) Y]
+      (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) Y]
   rw [g.symm (alpha s) (lRegularizedAccel S T s (alpha s) A) Y]
   have hsq := lEuler_sq S T gamma s Y hs hEq.1 hEq.2.1
   rw [hEq.2.2 Y, mul_zero] at hsq
   calc
     g.inner (gamma (s ^ 2)) Y
         (covDerivAlong (I := I) g alpha
-          (fun r : Real => lVelocity (I := I) alpha r) s) =
+          (fun r : Real => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) =
       2 * s ^ 2 * g.inner (gamma (s ^ 2))
           (gradientFun (I := I) g (S.scalar (T - s ^ 2))
             (gamma (s ^ 2))) Y -

@@ -14,7 +14,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -24,7 +23,7 @@ universe u
 namespace RetainedCoreHistory
 
 theorem exists_uniform_slice_bounds_at_slab_start :
-    ∃ Cs : ℝ≥0, ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
+    ∃ Cs : ℝ≥0, ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric),
       ∀ Ctime : ℝ≥0, Cs ≤ Ctime →
       ∃ (Rs qs : ℝ) (ms : ℕ), 0 < qs ∧ ∀ qcan : ℝ, qs ≤ qcan →
       ∃ (δs ρs εs : ℝ), 0 < δs ∧ 0 < ρs ∧ 0 < εs ∧
@@ -48,7 +47,7 @@ theorem exists_uniform_slice_bounds_at_slab_start :
   refine ⟨⟨Ccap, hCcap⟩, ?_⟩
   intro P₀ g₀
   obtain ⟨Q₀, hQ₀, hinit⟩ := exists_scalar_lt_at_initial_slab_start P₀ g₀
-  refine fun Ctime hCt => ⟨StandardCap.transitionEnd + 1, Q₀, 4, hQ₀,
+  refine fun Ctime hCt => ⟨DifferentialGeometry.Geometry.Neck.transitionEnd + 1, Q₀, 4, hQ₀,
     fun qcan hq => ⟨1, 1, ε₀, one_pos, one_pos, hε₀, ?_⟩⟩
   intro p₀ δbound ρbound hε hRs hms _ _ H ⟨A⟩ _ p records hrec k s Gk hGk hder
   obtain ⟨-, hD, hmo, hacc, -, hcan, -, -⟩ := hrec
@@ -56,7 +55,7 @@ theorem exists_uniform_slice_bounds_at_slab_start :
   rcases Fin.eq_zero_or_eq_succ k with rfl | ⟨j, rfl⟩
   · exact absurd (hinit H.toHistory A Gk hGk y) (not_lt.mpr (hq.trans hy.le))
   · by_cases hc : y ∈ (H.toHistory.event j).capRegion
-    · have hRD : StandardCap.transitionEnd < p.modelRadius := by
+    · have hRD : DifferentialGeometry.Geometry.Neck.transitionEnd < p.modelRadius := by
         rw [hD]
         linarith
       refine (hcap (records j) (hacc ▸ hε) (hmo ▸ hms) hRD (hcan j) Gk hGk y hc).trans ?_

@@ -14,11 +14,11 @@ public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise)
 
 noncomputable section
 
-open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold MeasureTheory Set Filter Bundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
@@ -302,8 +302,8 @@ theorem contDiffOn_integral_of_jointContMDiffOn_Icc
 
 end ParamIntegral
 
-namespace Integral
-namespace L2
+namespace Analysis.Integration.L2.Parametric
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -316,8 +316,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem contDiff_integral_fiberInner_of_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
-    (b : SmoothCcTensor g₀ 0 2)
-    (R : ℝ → SmoothCcTensor g₀ 0 2)
+    (b : SmoothSections.SmoothCcTensor g₀ 0 2)
+    (R : ℝ → SmoothSections.SmoothCcTensor g₀ 0 2)
     (h_integrand_joint :
       ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun p : M × ℝ =>
@@ -325,25 +325,25 @@ theorem contDiff_integral_fiberInner_of_jointContMDiffOn
             (b.toFun p.1) ((R p.2).toFun p.1))) :
     ContDiff ℝ ∞ (fun t => (inner ℝ b (R t) : ℝ)) := by
   have _ : IsFiniteMeasure
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g₀) :=
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
   have hpt : (fun t => (inner ℝ b (R t) : ℝ)) =
       fun t => ∫ x, tensorInnerPointwise (I := I) (M := M) g₀ 0 2 x
         (b.toFun x) ((R t).toFun x)
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
+        ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
     funext t
-    rw [SmoothCcTensor.inner_def]
+    rw [SmoothSections.SmoothCcTensor.inner_def]
     rfl
   rw [hpt]
   exact DifferentialGeometry.contDiff_integral_of_jointContMDiff
-    (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀)
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g₀)
     (fun x t => tensorInnerPointwise (I := I) (M := M) g₀ 0 2 x (b.toFun x) ((R t).toFun x))
     h_integrand_joint
 
 theorem contDiffOn_integral_fiberInner_of_jointContMDiffOn_Icc
     (g₀ : SmoothRiemannianMetric I M) {T : ℝ}
-    (b : SmoothCcTensor g₀ 0 2)
-    (R : ℝ → SmoothCcTensor g₀ 0 2)
+    (b : SmoothSections.SmoothCcTensor g₀ 0 2)
+    (R : ℝ → SmoothSections.SmoothCcTensor g₀ 0 2)
     (h_integrand_joint :
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun p : M × ℝ =>
@@ -352,23 +352,23 @@ theorem contDiffOn_integral_fiberInner_of_jointContMDiffOn_Icc
         ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T)) :
     ContDiffOn ℝ ∞ (fun t => (inner ℝ b (R t) : ℝ)) (Set.Icc (0 : ℝ) T) := by
   have _ : IsFiniteMeasure
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g₀) :=
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
   have hpt : (fun t => (inner ℝ b (R t) : ℝ)) =
       fun t => ∫ x, tensorInnerPointwise (I := I) (M := M) g₀ 0 2 x
         (b.toFun x) ((R t).toFun x)
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
+        ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
     funext t
-    rw [SmoothCcTensor.inner_def]
+    rw [SmoothSections.SmoothCcTensor.inner_def]
     rfl
   rw [hpt]
   exact DifferentialGeometry.contDiffOn_integral_of_jointContMDiffOn_Icc
-    (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀)
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g₀)
     (fun x t => tensorInnerPointwise (I := I) (M := M) g₀ 0 2 x (b.toFun x) ((R t).toFun x))
     h_integrand_joint
 
-end L2
-end Integral
+
+end Analysis.Integration.L2.Parametric
 end DifferentialGeometry
 
 end

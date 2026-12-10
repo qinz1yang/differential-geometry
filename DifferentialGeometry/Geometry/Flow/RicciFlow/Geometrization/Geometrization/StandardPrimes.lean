@@ -12,11 +12,11 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 universe u v w
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization
 
 theorem isPrime_of_freelyIndecomposable (P : ConnectedClosedOrientedManifold.{u} 3)
-    (p : P.Carrier) (hp : DifferentialGeometry.GroupTheory.FreelyIndecomposable (FundamentalGroup P.Carrier p)) :
-    IsPrime P := by
+    (p : P.Carrier) (hp : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable (FundamentalGroup P.Carrier p)) :
+    ThreeManifold.IsPrime P := by
   intro A B hd
   obtain ⟨d⟩ := hd
   let e := (fundamentalGroupMulEquivOfHomotopyEquiv d.toHomeomorph.toHomotopyEquiv
@@ -37,16 +37,16 @@ theorem isPrime_of_freelyIndecomposable (P : ConnectedClosedOrientedManifold.{u}
     exact Or.inr ⟨f.trans standardThreeSphereLiftDiffeomorph⟩
 
 theorem isPrime_of_finite_fundamentalGroup (P : ConnectedClosedOrientedManifold.{u} 3)
-    (p : P.Carrier) [Finite (FundamentalGroup P.Carrier p)] : IsPrime P :=
-  isPrime_of_freelyIndecomposable P p (DifferentialGeometry.GroupTheory.finite_freelyIndecomposable _)
+    (p : P.Carrier) [Finite (FundamentalGroup P.Carrier p)] : ThreeManifold.IsPrime P :=
+  isPrime_of_freelyIndecomposable P p (DifferentialGeometry.Topology.Algebra.Group.FreeProduct.finite_freelyIndecomposable _)
 
 theorem isPrime_of_commutative_fundamentalGroup (P : ConnectedClosedOrientedManifold.{u} 3)
     (p : P.Carrier) (hc : ∀ a b : FundamentalGroup P.Carrier p, a * b = b * a) :
-    IsPrime P :=
-  isPrime_of_freelyIndecomposable P p (DifferentialGeometry.GroupTheory.commutative_freelyIndecomposable _ hc)
+    ThreeManifold.IsPrime P :=
+  isPrime_of_freelyIndecomposable P p (DifferentialGeometry.Topology.Algebra.Group.FreeProduct.commutative_freelyIndecomposable _ hc)
 
 theorem isPrime_of_isStandardFactor (P : ConnectedClosedOrientedManifold.{u} 3)
-    (h : isStandardFactor P) : IsPrime P := by
+    (h : isStandardFactor P) : ThreeManifold.IsPrime P := by
   let p := chosenPoint P
   rcases h with ⟨G, ⟨f⟩⟩ | ⟨f, _hf⟩
   · let e := (fundamentalGroupMulEquivOfHomotopyEquiv f.val.toHomeomorph.toHomotopyEquiv
@@ -60,4 +60,4 @@ theorem isPrime_of_isStandardFactor (P : ConnectedClosedOrientedManifold.{u} 3)
     apply e.injective
     simpa only [map_mul] using mul_comm (e a) (e b)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization

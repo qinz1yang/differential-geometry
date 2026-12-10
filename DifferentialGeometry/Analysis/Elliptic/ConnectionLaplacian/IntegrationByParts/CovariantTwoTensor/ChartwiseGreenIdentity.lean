@@ -6,16 +6,14 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise)
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
@@ -23,13 +21,10 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.TensorRSNabla
-    DifferentialGeometry.TensorMetricLowering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -87,7 +82,7 @@ def frameDirWeightDerivPairing
     tensorInnerScalar (I := I) (M := M) g 0 2
         (covDerivAlongVFSection (I := I) (M := M) g T.toSection (frameVF (I := I) (M := M) g α i))
         v.toSection b
-      * tangentSectionAction (I := I) (frameVF (I := I) (M := M) g α i)
+      * DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) (frameVF (I := I) (M := M) g α i)
           ((chartAtlasPOU I M α : M → ℝ)) b
 
 omit [I.Boundaryless] in
@@ -126,7 +121,7 @@ private lemma perDirDiv_continuous
     (i : Fin (Module.finrank ℝ E)) :
     Continuous (frameDirDivergencePairing (I := I) (M := M) g T v α i) :=
   (perDirInner_continuous (I := I) (M := M) g T v α i).mul
-    (divergence_g_contMDiff (I := I) g (frameVF (I := I) (M := M) g α i)).continuous
+    (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g (frameVF (I := I) (M := M) g α i)).continuous
 
 omit [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
@@ -136,14 +131,14 @@ private lemma perDirWeight_continuous
     (i : Fin (Module.finrank ℝ E)) :
     Continuous (frameDirWeightDerivPairing (I := I) (M := M) g T v α i) :=
   (perDirInner_continuous (I := I) (M := M) g T v α i).mul
-    (tangentSectionAction_contMDiff (I := I) (frameVF (I := I) (M := M) g α i)
+    (DifferentialGeometry.Geometry.Operator.tangentSectionAction_contMDiff (I := I) (frameVF (I := I) (M := M) g α i)
       (chartAtlasPOU I M α).contMDiff).continuous
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma perDir_integrable_of_continuous
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : Continuous f) :
     Integrable f (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+  DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
     (I := I) g hf (HasCompactSupport.of_compactSpace _)
 
 omit [I.Boundaryless] [BoundarylessManifold I M] in
@@ -277,7 +272,7 @@ private theorem integral_pou_perDirCross_eq
   have hRHS_pt : ∀ b : M,
       tensorInnerScalar (I := I) (M := M) g 0 2
             (covDerivAlongVFSection (I := I) (M := M) g T.toSection B) v.toSection b
-          * tangentSectionAction (I := I) B ρ b =
+          * DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) B ρ b =
         frameDirWeightDerivPairing (I := I) (M := M) g T v α i b := by
     intro b; unfold frameDirWeightDerivPairing frameVF; rw [hB_def, hρ_def]
   have hρ_cont : Continuous ρ := hρ.continuous

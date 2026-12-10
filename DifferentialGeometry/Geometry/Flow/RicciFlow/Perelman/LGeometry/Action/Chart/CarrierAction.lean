@@ -10,7 +10,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology Interval
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -18,11 +17,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {N : Type u} [UniformSpace N] [ChartedSpace H N]
   [IsManifold I ∞ N]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedAction_chart_of_carrier
-    (S : SolutionFamily (I := I) (M := N))
-    (hMet : MetricFamilySmoothOn (I := I) (M := N) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := N) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := N) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
@@ -38,7 +37,7 @@ theorem lRegularizedAction_chart_of_carrier
     lRegularizedAction S T gamma a b =
       ∑ i : Fin m, (
         (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) (S.family D) (p i)
+          (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
             (T - (t i.castSucc + r) ^ 2, (u i).toFun r) ((u i).deriv r))
           ((u i).deriv r)) +
         (∫ s in (t i.castSucc)..(t i.succ),
@@ -69,7 +68,7 @@ theorem lRegularizedAction_chart_of_carrier
   have hkinInt (i : Fin m) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
         (S.metric (T - s ^ 2)).inner (gamma s)
-          (lVelocity (I := I) gamma s) (lVelocity (I := I) gamma s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s))
       volume (t i.castSucc) (t i.succ) :=
     intervalIntegrable_lKinetic_of_chartH1_of_carrier S hMet T gamma (p i) (t i.castSucc) (t i.succ)
       (hseg i) (u i) (hsrc i) (hrep i) (hreg_i i)
@@ -82,7 +81,7 @@ theorem lRegularizedAction_chart_of_carrier
   let kin : Fin m → Real := fun i ↦
     ∫ s in t i.castSucc..t i.succ, (1 / 2 : Real) *
       (S.metric (T - s ^ 2)).inner (gamma s)
-        (lVelocity (I := I) gamma s) (lVelocity (I := I) gamma s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s)
   let pot : Fin m → Real := fun i ↦
     ∫ s in t i.castSucc..t i.succ,
       2 * s ^ 2 * S.scalar (T - s ^ 2) (gamma s)
@@ -92,7 +91,7 @@ theorem lRegularizedAction_chart_of_carrier
       intervalIntegral.integral_add (hkinInt i) (hpotInt i)
   have hkinChart (i : Fin m) : kin i =
       ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) (S.family D) (p i)
+        (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
           (T - (t i.castSucc + r) ^ 2, (u i).toFun r) ((u i).deriv r))
         ((u i).deriv r) := by
     simpa only [kin, partitionIntervalLength, smul_apply, real_inner_smul_left] using

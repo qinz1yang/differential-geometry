@@ -13,18 +13,17 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Semigroup
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Scalar
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -36,11 +35,11 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 abbrev EigenIdx (g : SmoothRiemannianMetric I M) :=
   Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
     Fin (Module.finrank ℝ
-      (resolventEigenspace (I := I) (M := M) g μ.val))
+      (Spectrum.resolventEigenspace (I := I) (M := M) g μ.val))
 
 abbrev EigenIdx.lambda {g : SmoothRiemannianMetric I M}
     (i : EigenIdx (I := I) (M := M) g) : ℝ :=
-  laplacianEigenvalueOf i.1.val
+  Spectrum.laplacianEigenvalueOf i.1.val
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma lambda_nonneg {g : SmoothRiemannianMetric I M}
@@ -652,8 +651,8 @@ theorem heatSemigroup_continuous_at_zero
     exact h_sum
   exact (abs_lt_of_sq_lt_sq' h_sq hε.le).2
 
-end HeatEquation
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Heat.Semigroup
 
 end

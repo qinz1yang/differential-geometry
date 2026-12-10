@@ -14,8 +14,8 @@ noncomputable section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
 
@@ -46,7 +46,7 @@ theorem fderiv2_matEntry {G : E → (Fin n → Fin n → ℝ)} {y : E}
   rw [hL]
   rfl
 
-end Analysis
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 end

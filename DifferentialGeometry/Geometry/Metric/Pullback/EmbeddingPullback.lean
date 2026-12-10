@@ -15,13 +15,12 @@ public import DifferentialGeometry.Geometry.Metric.Gluing
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry
 open TopologicalSpace Set Manifold
 open scoped Manifold ContDiff
 
@@ -85,7 +84,7 @@ theorem pullbackOfImmersion_eq_cross {P Q N : Type u}
     (hFinj : ∀ x, Function.Injective (mfderiv (𝓡 3) (𝓡 3) F x))
     (hGF : ∀ x, F (e x) = G x) :
     gN.pullbackOfImmersion (I := 𝓡 3) G hG hGinj =
-      Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3)
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3)
         (gN.pullbackOfImmersion (I := 𝓡 3) F hF hFinj) e := by
   have heinj : ∀ x, Function.Injective (mfderiv (𝓡 3) (𝓡 3) (e : P → Q) x) := by
     intro x
@@ -104,13 +103,13 @@ theorem pullbackOfImmersion_eq_cross {P Q N : Type u}
     rw [SmoothRiemannianMetric.pullbackOfImmersion_inner,
       SmoothRiemannianMetric.pullbackOfImmersion_inner]
     rw [show G = F ∘ (e : P → Q) from funext fun x => (hGF x).symm]
-  have hcross : Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3)
+  have hcross : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3)
         (gN.pullbackOfImmersion (I := 𝓡 3) F hF hFinj) e =
       (gN.pullbackOfImmersion (I := 𝓡 3) F hF hFinj).pullbackOfImmersion
         (I := 𝓡 3) (e : P → Q) e.contMDiff heinj := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
       SmoothRiemannianMetric.pullbackOfImmersion_inner]
     rfl
   rw [hleft, hcross]

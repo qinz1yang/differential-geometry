@@ -12,9 +12,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,8 +21,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Kernel
 
@@ -299,7 +297,7 @@ theorem edge_comparison_list_bounds
       rw [abs_div, abs_of_pos hΔ0, div_le_iff₀ hΔ0]
       linarith
     rw [edgeCoordinateProfile_eq_one_sub_cfsRamp_abs,
-      cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) hle,
+      Calculus.Cutoff.cfsRamp_eq_zero (fun y hy => edgeTransition_eq_zero hy) (by norm_num) hle,
       sub_zero] at hcut
     have hsupp : x ∈ tsupport (L.edge.cutoff i) := by
       refine subset_tsupport _ ?_

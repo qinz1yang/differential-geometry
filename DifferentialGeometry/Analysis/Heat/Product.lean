@@ -8,9 +8,8 @@ set_option autoImplicit false
 
 section
 
-namespace DifferentialGeometry.Analysis.Parabolic
+namespace DifferentialGeometry.Analysis.Heat
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 
@@ -21,7 +20,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem scalar_time_space_product_evolution
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {t : Real} {x : M}
     (c : Real -> Real) (h : M -> Real) (F : Real -> M -> Real)
     (c' dF LF : Real)
@@ -32,12 +31,12 @@ theorem scalar_time_space_product_evolution
     (hcross : (G.metric t).inner x
       (gradientFun (I := I) (G.metric t) h x)
       (gradientFun (I := I) (G.metric t) (F t) x) = 0)
-    (hFheat : dF - laplacianAt (I := I) G t (F t) x = LF) :
+    (hFheat : dF - Family.laplacianAt (I := I) G t (F t) x = LF) :
     let q := fun r y => c r * (h y * F r y)
     let d := c' * (h x * F t x) + c t * (h x * dF)
     HasDerivAt (fun r : Real => q r x) d t ∧
-      d - laplacianAt (I := I) G t (q t) x =
-        (c' * h x - c t * laplacianAt (I := I) G t h x) * F t x +
+      d - Family.laplacianAt (I := I) G t (q t) x =
+        (c' * h x - c t * Family.laplacianAt (I := I) G t h x) * F t x +
           c t * h x * LF := by
   dsimp only
   let q := fun r y => c r * (h y * F r y)
@@ -48,21 +47,21 @@ theorem scalar_time_space_product_evolution
   refine ⟨htime, ?_⟩
   have hprod : ContMDiff I 𝓘(Real, Real) ∞
       (fun y : M => h y * F t y) := hh.mul hFsmooth
-  have hlapProduct := laplacianAt_mul_of_scalarRegular (I := I) (x := x) G t
+  have hlapProduct := Family.laplacianAt_mul_of_scalarRegular (I := I) (x := x) G t
     (hh.mdifferentiable (by simp))
     (hFsmooth.mdifferentiable (by simp))
     (fun y => gradientFun_mdiffAt (I := I) (G.metric t) hh y)
     (fun y => gradientFun_mdiffAt (I := I) (G.metric t) hFsmooth y)
-  have hlapScale := laplacianAt_smul (I := I) G t (c t)
+  have hlapScale := Family.laplacianAt_smul (I := I) G t (c t)
     (hprod.mdifferentiable (by simp))
     (gradientFun_mdiffAt (I := I) (G.metric t) hprod x)
   have hcross' : (G.metric t).inner x
-      (gradientAt (I := I) G t h x) (gradientAt (I := I) G t (F t) x) = 0 := by
-    simpa only [gradientAt] using hcross
-  have hlap : laplacianAt (I := I) G t (q t) x =
-      c t * (h x * laplacianAt (I := I) G t (F t) x +
-        F t x * laplacianAt (I := I) G t h x) := by
-    change laplacianAt (I := I) G t
+      (Family.gradientAt (I := I) G t h x) (Family.gradientAt (I := I) G t (F t) x) = 0 := by
+    simpa only [Family.gradientAt] using hcross
+  have hlap : Family.laplacianAt (I := I) G t (q t) x =
+      c t * (h x * Family.laplacianAt (I := I) G t (F t) x +
+        F t x * Family.laplacianAt (I := I) G t h x) := by
+    change Family.laplacianAt (I := I) G t
       ((c t) • fun y : M => h y * F t y) x = _
     rw [hlapScale, hlapProduct, hcross']
     ring
@@ -71,7 +70,7 @@ theorem scalar_time_space_product_evolution
 
 
 theorem scalar_time_space_product_evolution_within
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ}
     {t : ℝ} {x : M} {T : Set ℝ}
     (c : ℝ → ℝ) (φ : ℝ → M → ℝ) (F : ℝ → M → ℝ)
     (c' dφ dF LF : ℝ)
@@ -80,14 +79,14 @@ theorem scalar_time_space_product_evolution_within
     (hφ : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (φ t) x)
     (hFtime : HasDerivWithinAt (fun r : ℝ => F r x) dF T t)
     (hF : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (F t) x)
-    (hcross : (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
-      (gradientAt (I := I) G t (F t) x) = 0)
-    (hFheat : dF - laplacianAt (I := I) G t (F t) x = LF) :
+    (hcross : (G.metric t).inner x (Family.gradientAt (I := I) G t (φ t) x)
+      (Family.gradientAt (I := I) G t (F t) x) = 0)
+    (hFheat : dF - Family.laplacianAt (I := I) G t (F t) x = LF) :
     let q := fun r y => c r * (φ r y * F r y)
     let d := c' * (φ t x * F t x) + c t * (dφ * F t x + φ t x * dF)
     HasDerivWithinAt (fun r : ℝ => q r x) d T t ∧
-      d - laplacianAt (I := I) G t (q t) x =
-        (c' * φ t x - c t * laplacianAt (I := I) G t (φ t) x + c t * dφ) * F t x +
+      d - Family.laplacianAt (I := I) G t (q t) x =
+        (c' * φ t x - c t * Family.laplacianAt (I := I) G t (φ t) x + c t * dφ) * F t x +
           c t * φ t x * LF := by
   dsimp only
   let q := fun r y => c r * (φ r y * F r y)
@@ -118,25 +117,25 @@ theorem scalar_time_space_product_evolution_within
   have hgradprod : MDiffAt
       (T% fun y : M => gradientFun (I := I) (G.metric t) (fun z : M => φ t z * F t z) y) x :=
     mdifferentiableAt_gradientFun_mul (I := I) (G.metric t) hφmdiff hFmdiff hgradφ hgradF
-  have hlapScale : laplacianAt (I := I) G t (q t) x =
-      c t * laplacianAt (I := I) G t (fun z : M => φ t z * F t z) x := by
-    have h := laplacianAt_smul_at (I := I) G t (c t) hprodmdiff hgradprod
-    change laplacianAt (I := I) G t (fun y : M => c t * (φ t y * F t y)) x =
-      c t * laplacianAt (I := I) G t (fun z : M => φ t z * F t z) x at h
+  have hlapScale : Family.laplacianAt (I := I) G t (q t) x =
+      c t * Family.laplacianAt (I := I) G t (fun z : M => φ t z * F t z) x := by
+    have h := Family.laplacianAt_smul_at (I := I) G t (c t) hprodmdiff hgradprod
+    change Family.laplacianAt (I := I) G t (fun y : M => c t * (φ t y * F t y)) x =
+      c t * Family.laplacianAt (I := I) G t (fun z : M => φ t z * F t z) x at h
     simpa only [q] using h
-  have hlapMul : laplacianAt (I := I) G t (fun z : M => φ t z * F t z) x =
-      φ t x * laplacianAt (I := I) G t (F t) x +
-        F t x * laplacianAt (I := I) G t (φ t) x +
+  have hlapMul : Family.laplacianAt (I := I) G t (fun z : M => φ t z * F t z) x =
+      φ t x * Family.laplacianAt (I := I) G t (F t) x +
+        F t x * Family.laplacianAt (I := I) G t (φ t) x +
           2 * (G.metric t).inner x
-            (gradientAt (I := I) G t (φ t) x) (gradientAt (I := I) G t (F t) x) := by
+            (Family.gradientAt (I := I) G t (φ t) x) (Family.gradientAt (I := I) G t (F t) x) := by
     have h := laplacian_mul_at (I := I) (G.connection t) (G.metric t) hφmdiff hFmdiff hgradφ hgradF
-    simpa only [laplacianAt, gradientAt] using h
-  have hlap : laplacianAt (I := I) G t (q t) x =
-      c t * (φ t x * laplacianAt (I := I) G t (F t) x +
-        F t x * laplacianAt (I := I) G t (φ t) x) := by
+    simpa only [Family.laplacianAt, Family.gradientAt] using h
+  have hlap : Family.laplacianAt (I := I) G t (q t) x =
+      c t * (φ t x * Family.laplacianAt (I := I) G t (F t) x +
+        F t x * Family.laplacianAt (I := I) G t (φ t) x) := by
     rw [hlapScale, hlapMul, hcross]
     ring
   rw [hlap]
   linear_combination (c t * φ t x) * hFheat
 
-end DifferentialGeometry.Analysis.Parabolic
+end DifferentialGeometry.Analysis.Heat

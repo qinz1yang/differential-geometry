@@ -26,15 +26,13 @@ section
 noncomputable section
 
 section
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open Set Bundle Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticThresholds
 
 theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA : 0 < A) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
@@ -44,7 +42,7 @@ theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA :
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k)
-          (x : insertionBall δ⁻¹), ‖(x : InsertionQuotient.E3)‖ ≤ conformalRadius (-A) →
+          (x : insertionBall δ⁻¹), ‖(x : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ ≤ conformalRadius (-A) →
           let out : SmoothRiemannianMetric (𝓡 3) (insertionBall δ⁻¹) :=
             insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
           (∀ u v : TangentSpace (𝓡 3) x,
@@ -52,15 +50,15 @@ theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA :
               0 < sectionalCurvature out x u v) ∧ 0 < metricScalarAt out x := by
   have hr : conformalRadius (-A) < transitionEnd := by
     simpa only [conformalRadius_zero] using strictMono_conformalRadius (neg_neg_of_pos hA)
-  have hK : IsCompact {x : InsertionQuotient.E3 | ‖x‖ ≤ conformalRadius (-A)} := by
-    simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : InsertionQuotient.E3) (conformalRadius (-A))
-  have hpos : ∀ x ∈ {x : InsertionQuotient.E3 | ‖x‖ ≤ conformalRadius (-A)},
+  have hK : IsCompact {x : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 | ‖x‖ ≤ conformalRadius (-A)} := by
+    simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3) (conformalRadius (-A))
+  have hpos : ∀ x ∈ {x : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 | ‖x‖ ≤ conformalRadius (-A)},
       ∀ u v : TangentSpace (𝓡 3) x,
-      StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2 ≠ 0 →
-        0 < sectionalCurvature StandardCap.metric x u v := by
+      Neck.metric.inner x u u * Neck.metric.inner x v v - Neck.metric.inner x u v ^ 2 ≠ 0 →
+        0 < sectionalCurvature Neck.metric x u v := by
     intro x hx
-    exact StandardCap.sectionalCurvature_pos (lt_of_le_of_lt hx hr)
-  obtain ⟨ε, hε, hstable⟩ := exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn StandardCap.metric hK hpos
+    exact Neck.sectionalCurvature_pos (lt_of_le_of_lt hx hr)
+  obtain ⟨ε, hε, hstable⟩ := exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn Neck.metric hK hpos
   obtain ⟨δ₀, hδ₀, hδ₀half, hmod⟩ :=
     DifferentialGeometry.Geometry.Neck.StandardCap.exists_normalizedDatum_insertedMetric_ball_error_lt A hA 0 (by norm_num) 2 ε hε
   refine ⟨δ₀, hδ₀, hδ₀half, ?_⟩
@@ -73,11 +71,11 @@ theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA :
   have hs := hstable (insertionBall δ⁻¹)
     (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric) ?_ x hx
   · exact ⟨hs, metricScalarAt_pos_of_sectionalCurvature_pos _ x (by simp) hs⟩
-  · apply (metricDerivENormSupOn_mono (K := {y : insertionBall δ⁻¹ | ‖(y : InsertionQuotient.E3)‖ ≤ conformalRadius (-A)})
-      (fun y hy => (show ‖(y : InsertionQuotient.E3)‖ ≤ conformalRadius (-A) from hy).trans (by simpa using hr.le))
+  · apply (metricDerivENormSupOn_mono (K := {y : insertionBall δ⁻¹ | ‖(y : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ ≤ conformalRadius (-A)})
+      (fun y hy => (show ‖(y : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ ≤ conformalRadius (-A) from hy).trans (by simpa using hr.le))
       (le_refl 2) _ _ _).trans_lt hsmall
 
-private theorem core_HamiltonIvey_of_positive {U : Opens InsertionQuotient.E3}
+private theorem core_HamiltonIvey_of_positive {U : Opens RicciFlow.Surgery.StandardCap.InsertionQuotient.E3}
     (out : SmoothRiemannianMetric (𝓡 3) U) (x : U)
     (hs : ∀ u v : TangentSpace (𝓡 3) x,
       out.inner x u u * out.inner x v v - out.inner x u v ^ 2 ≠ 0 →
@@ -88,7 +86,7 @@ private theorem core_HamiltonIvey_of_positive {U : Opens InsertionQuotient.E3}
           2 * leastCurvatureOperatorEigenvalueAt out x (metricAlgebraicCurvatureTensorAt out x)) ∈
             fixedHamiltonIveyRegion a ∧ L ≤ metricScalarAt out x := by
   obtain ⟨B, hB⟩ := exists_orthonormalBasisAt (I := 𝓡 3) out x
-    (show Module.finrank ℝ InsertionQuotient.E3 = 3 by simp)
+    (show Module.finrank ℝ RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 = 3 by simp)
   have hν : 0 ≤ leastCurvatureOperatorEigenvalueAt out x (metricAlgebraicCurvatureTensorAt out x) :=
     leastCurvatureOperatorEigenvalueAt_nonneg_of_sectionalCurvature_nonneg (I := 𝓡 3) out x B hB
       (fun u v hv => (hs u v hv).le)
@@ -104,7 +102,7 @@ theorem exists_normalizedDatum_insertedMetric_core_HamiltonIvey (A : ℝ) (hA : 
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k)
-          (x : insertionBall δ⁻¹), ‖(x : InsertionQuotient.E3)‖ ≤ conformalRadius (-A) →
+          (x : insertionBall δ⁻¹), ‖(x : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ ≤ conformalRadius (-A) →
           let out : SmoothRiemannianMetric (𝓡 3) (insertionBall δ⁻¹) :=
             insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
           0 ≤ leastCurvatureOperatorEigenvalueAt out x (metricAlgebraicCurvatureTensorAt out x) ∧
@@ -125,13 +123,13 @@ theorem exists_normalizedDatum_insertedMetric_core_HamiltonIvey (A : ℝ) (hA : 
   exact core_HamiltonIvey_of_positive out x hs hR
 
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
-private abbrev S2 := Metric.sphere (0 : InsertionQuotient.E3) 1
+private abbrev S2 := Metric.sphere (0 : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : NeZero (Module.finrank ℝ EC) := ⟨by simp⟩
-private abbrev NormalizedInsertionPinching.cyl := roundCylinderMetric (E := InsertionQuotient.E3) (n := 2)
+private abbrev _root_.DifferentialGeometry.RicciFlow.Surgery.StandardCap.cyl := roundCylinderMetric (E := RicciFlow.Surgery.StandardCap.InsertionQuotient.E3) (n := 2)
 private local instance (U : Opens (S2 × ℝ)) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen IC U.isOpen)
 
 section Incoming
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -182,7 +180,7 @@ private theorem controlled_HamiltonIvey (d : normalizedDatum g x₀ δ k)
 end Incoming
 
 private theorem outer_point {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
-    (x : insertionBall B) (hx : conformalRadius (-A) < ‖(x : InsertionQuotient.E3)‖) :
+    (x : insertionBall B) (hx : conformalRadius (-A) < ‖(x : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖) :
     ∃ q : insertionCylinder A B, insertionMap hA hAB q = x ∧ -A < q.val.2 := by
   have hxann : x.val ∈ insertionAnnulus A B := by
     constructor
@@ -194,7 +192,7 @@ private theorem outer_point {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     exact hxann
   obtain ⟨q, hq⟩ := hr
   refine ⟨q, hq, ?_⟩
-  have he : ‖(x : InsertionQuotient.E3)‖ = conformalRadius q.val.2 := by
+  have he : ‖(x : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ = conformalRadius q.val.2 := by
     rw [← hq, insertionMap_apply, StandardCap.conformalMap_norm]
   rw [he] at hx
   exact strictMono_conformalRadius.lt_iff_lt.mp hx
@@ -255,7 +253,7 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
   let : IsManifold I 2 M := inferInstance
   let normOut := insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
   have hclose : metricDerivENormSupOn univ 2 d.controlledMetric
-      (NormalizedInsertionPinching.cyl.restrictOpen (openCylinder δ⁻¹)) (NormalizedInsertionPinching.cyl.restrictOpen (openCylinder δ⁻¹)) <
+      (RicciFlow.Surgery.StandardCap.cyl.restrictOpen (openCylinder δ⁻¹)) (RicciFlow.Surgery.StandardCap.cyl.restrictOpen (openCylinder δ⁻¹)) <
         ENNReal.ofReal (1 / 100000000 : ℝ) := by
     exact ((metricDerivENormSupOn_mono (subset_refl univ) hk _ _ _).trans_lt
       d.controlledMetric_error_lt).trans
@@ -276,7 +274,7 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
         d.controlledMetric_cylinder_lower.1 d.controlledMetric q (le_of_not_ge hz)
       exact ⟨hR.symm.le, (congrArg (fun t : ℝ => 2 * t) hν.symm).le⟩
   have hRpos (x : insertionBall δ⁻¹) : 0 < metricScalarAt normOut x := by
-    by_cases hx : ‖(x : InsertionQuotient.E3)‖ ≤ conformalRadius (-A)
+    by_cases hx : ‖(x : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ ≤ conformalRadius (-A)
     · exact (hc k hk g x₀ d x hx).2
     · obtain ⟨q, rfl, hq⟩ := outer_point hA hAB x (lt_of_not_ge hx)
       exact (controlled_scalar_pos d hk hδtiny _).trans_le (hmono q hq).1
@@ -289,10 +287,10 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
       (metricScalarAt normOut x,
         2 * leastCurvatureOperatorEigenvalueAt normOut x (metricAlgebraicCurvatureTensorAt normOut x)) ∈
           fixedHamiltonIveyRegion (metricScalarAt g x₀ * a) := by
-    by_cases hx : ‖(x : InsertionQuotient.E3)‖ ≤ conformalRadius (-A)
+    by_cases hx : ‖(x : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ ≤ conformalRadius (-A)
     · have hs := (hc k hk g x₀ d x hx).1
       obtain ⟨B, hB⟩ := exists_orthonormalBasisAt (I := 𝓡 3) normOut x
-        (show Module.finrank ℝ InsertionQuotient.E3 = 3 by simp)
+        (show Module.finrank ℝ RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 = 3 by simp)
       exact Or.inl (mul_nonneg (by norm_num)
         (leastCurvatureOperatorEigenvalueAt_nonneg_of_sectionalCurvature_nonneg
           normOut x B hB (fun u v hv => (hs u v hv).le)))
@@ -323,7 +321,7 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
       ← mul_div_assoc]
     exact ht
 
-attribute [local instance] InsertionQuotient.quotientChartedSpace InsertionQuotient.quotientIsManifold
+attribute [local instance] RicciFlow.Surgery.StandardCap.InsertionQuotient.quotientChartedSpace RicciFlow.Surgery.StandardCap.InsertionQuotient.quotientIsManifold
 
 section Quotient
 open DifferentialGeometry.Topology.Manifold.Attachment
@@ -335,7 +333,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem quotient_curvature (d : normalizedDatum g x₀ δ k)
     {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹)
-    (x : InsertionQuotient (inv_pos.mpr d.precision_pos)) :
+    (x : RicciFlow.Surgery.StandardCap.InsertionQuotient (inv_pos.mpr d.precision_pos)) :
     let out := scaleMetric (metricScalarAt g x₀)⁻¹ (inv_pos.mpr d.scalar_pos)
       (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric)
     let y := radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos) x
@@ -345,13 +343,13 @@ private theorem quotient_curvature (d : normalizedDatum g x₀ δ k)
         leastCurvatureOperatorEigenvalueAt out y (metricAlgebraicCurvatureTensorAt out y) := by
   let normOut := insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
   let out := scaleMetric (metricScalarAt g x₀)⁻¹ (inv_pos.mpr d.scalar_pos) normOut
-  let D : InsertionQuotient (inv_pos.mpr d.precision_pos) ≃ₘ⟮𝓡 3, 𝓡 3⟯ insertionBall δ⁻¹ :=
+  let D : RicciFlow.Surgery.StandardCap.InsertionQuotient (inv_pos.mpr d.precision_pos) ≃ₘ⟮𝓡 3, 𝓡 3⟯ insertionBall δ⁻¹ :=
     radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos)
-  have he : d.positiveSideInsertionMetric hA hAB = Diffeomorph.pullbackMetricCross out D := by
+  have he : d.positiveSideInsertionMetric hA hAB = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross out D := by
     apply SmoothRiemannianMetric.ext_inner
     intro q v w
     rw [normalizedDatum.positiveSideInsertionMetric, scaleMetric_inner,
-      insertedQuotientMetric_inner, Diffeomorph.pullbackMetricCross_inner]
+      RicciFlow.Surgery.StandardCap.insertedQuotientMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     rfl
   dsimp only
   rw [he]
@@ -400,7 +398,7 @@ theorem exists_normalizedDatum_positiveSideInsertionMetric_pinching :
     rw [(quotient_curvature d hA hAB x).1, (quotient_curvature d hA hAB x).2]
     exact hHI a ha hin _
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticThresholds
 end
 end
 end
@@ -410,13 +408,12 @@ noncomputable section
 section
 open DifferentialGeometry.Geometry.Neck.StandardCap
 open Bundle Manifold Set Function TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Tensor
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric.Tensor
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology BigOperators ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticThresholds
 
 theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∀ (A : ℝ) (hA : 0 < A) (m : ℕ),
@@ -427,7 +424,7 @@ theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
             [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
             [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
             ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k)
-              (q : insertionBall δ⁻¹), ‖(q : InsertionQuotient.E3)‖ ≤ transitionEnd →
+              (q : insertionBall δ⁻¹), ‖(q : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ ≤ transitionEnd →
               let G := insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
               (∀ j ≤ m, Real.sqrt (normSq0S G q (4 + j) (iterCov G 4 (metricRm04 G) j q)) ≤ C j) ∧
                 |metricScalarAt G q| ≤ C 0 := by
@@ -447,11 +444,11 @@ theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
   intro k hmk E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d q hq
   dsimp only
   let G := insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
-  let G₀ := StandardCap.metric.restrictOpen (insertionBall δ⁻¹)
+  let G₀ := Neck.metric.restrictOpen (insertionBall δ⁻¹)
   have he := herror k hmk g x₀ d
-  have hq' : q ∈ {q : insertionBall δ⁻¹ | ‖(q : InsertionQuotient.E3)‖ ≤ transitionEnd + 0} := by simpa using hq
-  have hj (s : ℕ) (hs : s ≤ m + 2) : metricDerivNorm s G G₀ G₀ q ≤ 1 / 2 :=
-    (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he hs hq').le
+  have hq' : q ∈ {q : insertionBall δ⁻¹ | ‖(q : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ ≤ transitionEnd + 0} := by simpa using hq
+  have hj (s : ℕ) (hs : s ≤ m + 2) : Convergence.metricDerivNorm s G G₀ G₀ q ≤ 1 / 2 :=
+    (DifferentialGeometry.Geometry.Metric.metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he hs hq').le
   have hl (v : TangentSpace (𝓡 3) q) : (1 / 2 : ℝ) * G₀.inner q v v ≤ G.inner q v v := by
     have h := (inner_bounds_of_metricDerivNorm_le G₀ G q (hj 0 (by omega)) v).1
     norm_num at h ⊢
@@ -465,7 +462,7 @@ theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
   · have hs : |metricScalarAt G q| ≤
         9 * Real.sqrt (normSq0S G q 4 (metricRm04 G q)) := by
       have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) q) = 3 := by
-        change Module.finrank ℝ InsertionQuotient.E3 = 3
+        change Module.finrank ℝ RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 = 3
         simp
       change |metricScalarAt G q| ≤ 9 * Real.sqrt (normSq0S G q 4 (metricRm04At G q))
       simpa only [hdim, Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using scalar_abs_le_rm G q
@@ -474,7 +471,7 @@ theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
     change |metricScalarAt G q| ≤ 1 + 9 * K 0
     linarith only [hs, hb]
 
-private theorem inverse_scale_curvature_norm (U : Opens InsertionQuotient.E3)
+private theorem inverse_scale_curvature_norm (U : Opens RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)
     (G : SmoothRiemannianMetric (𝓡 3) U) (Q : ℝ) (hQ : 0 < Q) (j : ℕ) (q : U) :
     Real.sqrt (normSq0S (scaleMetric Q⁻¹ (inv_pos.mpr hQ) G) q (4 + j)
       (iterCov (scaleMetric Q⁻¹ (inv_pos.mpr hQ) G) 4
@@ -505,7 +502,7 @@ theorem exists_normalizedDatum_physicalInsertedMetric_cap_derivative_bounds :
             [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
             [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
             ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k)
-              (q : insertionBall δ⁻¹), ‖(q : InsertionQuotient.E3)‖ ≤ transitionEnd →
+              (q : insertionBall δ⁻¹), ‖(q : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ ≤ transitionEnd →
               let Q := metricScalarAt g x₀
               let G := scaleMetric Q⁻¹ (inv_pos.mpr d.scalar_pos)
                 (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric)
@@ -530,13 +527,13 @@ theorem exists_normalizedDatum_physicalInsertedMetric_cap_derivative_bounds :
     exact (mul_le_mul_of_nonneg_left hs d.scalar_pos.le).trans_eq (mul_comm _ _)
 
 private theorem sigmaCompactSpace_of_secondCountable
-    {M : Type*} [TopologicalSpace M] [ChartedSpace InsertionQuotient.E3 M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 M]
     [hSC : SecondCountableTopology M] : SigmaCompactSpace M :=
   DifferentialGeometry.Topology.Manifold.sigmaCompactSpace_of_chartedSpace (𝓡 3)
 
 section Isometry
-variable {M N : Type*} [TopologicalSpace M] [ChartedSpace InsertionQuotient.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
-  [TopologicalSpace N] [ChartedSpace InsertionQuotient.E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
+variable {M N : Type*} [TopologicalSpace M] [ChartedSpace RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
+  [TopologicalSpace N] [ChartedSpace RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
 
 private theorem restrict_jet_normSq0S_metricRm04
     (g : SmoothRiemannianMetric (𝓡 3) M) (U : Opens M) (j : ℕ) (x : U) :
@@ -546,7 +543,7 @@ private theorem restrict_jet_normSq0S_metricRm04
   have hr : metricRm04 (g.restrictOpen U) = restrictOpen0S 4 (V := U) (metricRm04 g) := by
     apply DFunLike.ext
     intro q
-    apply tensor0SSpace_ext (I := 𝓡 3) 4 q
+    apply TensorField.tensor0SSpace_ext (I := 𝓡 3) 4 q
     intro w
     have ht := metricRm04StandardAt_restrictOpen g U q (w 0) (w 1) (w 2) (w 3)
     simp only [mfderiv_subtype_val_apply] at ht
@@ -557,13 +554,13 @@ private theorem restrict_jet_normSq0S_metricRm04
       metricRm04 g (q : M) (vec4 (w 0) (w 1) (w 2) (w 3)) at ht
     rw [hw] at ht
     exact ht
-  rw [hr, DifferentialGeometry.Geometry.Tensor.iter_cov_restrict_open,
-    normSq0S_restrictOpen_apply]
+  rw [hr, DifferentialGeometry.Geometry.Metric.Tensor.iter_cov_restrict_open,
+    TensorInner.Tensor0S.normSq0S_restrictOpen_apply]
   rfl
 
 private theorem curvature_jets_of_injective_local_isometry_of_sigmaCompact
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace InsertionQuotient.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace InsertionQuotient.E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
+    {M N : Type*} [TopologicalSpace M] [ChartedSpace RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
+    [TopologicalSpace N] [ChartedSpace RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
     [hSigma : SigmaCompactSpace M]
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
     (f : M → N) (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f) (hinj : Function.Injective f)
@@ -583,9 +580,9 @@ private theorem actual_isometry_curvature_jets
     Real.sqrt (normSq0S g x (4 + j) (iterCov g 4 (metricRm04 g) j x)) =
       Real.sqrt (normSq0S h (D x) (4 + j) (iterCov h 4 (metricRm04 h) j (D x))) ∧
       metricScalarAt g x = metricScalarAt h (D x) := by
-  let U : Opens M := ⟨(chartAt InsertionQuotient.E3 x).source, (chartAt InsertionQuotient.E3 x).open_source⟩
-  have hxU : x ∈ U := mem_chart_source InsertionQuotient.E3 x
-  have hSC : SecondCountableTopology U := (chartAt InsertionQuotient.E3 x).secondCountableTopology_source
+  let U : Opens M := ⟨(chartAt RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 x).source, (chartAt RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 x).open_source⟩
+  have hxU : x ∈ U := mem_chart_source RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 x
+  have hSC : SecondCountableTopology U := (chartAt RicciFlow.Surgery.StandardCap.InsertionQuotient.E3 x).secondCountableTopology_source
   have hSigma : SigmaCompactSpace U := sigmaCompactSpace_of_secondCountable (hSC := hSC)
   have hlocal : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun y : U => D (y : M)) :=
     DifferentialGeometry.isLocalDiffeomorph_comp D.isLocalDiffeomorph
@@ -617,16 +614,16 @@ private theorem actual_isometry_curvature_jets
       Real.sqrt (normSq0S h (D x) (4 + j) (iterCov h 4 (metricRm04 h) j (D x))) := by
     simpa only [restrict_jet_normSq0S_metricRm04 g U j ⟨x, hxU⟩] using hjet
   refine ⟨hcurv, ?_⟩
-  have hg : g = Diffeomorph.pullbackMetric h D := by
+  have hg : g = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h D := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     exact hmetric y v w
   rw [hg]
   exact metricScalarAt_pullback h D x
 end Isometry
 
-attribute [local instance] InsertionQuotient.quotientChartedSpace InsertionQuotient.quotientIsManifold
+attribute [local instance] RicciFlow.Surgery.StandardCap.InsertionQuotient.quotientChartedSpace RicciFlow.Surgery.StandardCap.InsertionQuotient.quotientIsManifold
 
 theorem exists_normalizedDatum_positiveSideInsertionMetric_cap_derivative_bounds :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∀ (A : ℝ) (hA : 0 < A) (m : ℕ),
@@ -639,7 +636,7 @@ theorem exists_normalizedDatum_positiveSideInsertionMetric_cap_derivative_bounds
             ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k),
               let hB := inv_pos.mpr d.precision_pos
               letI := radialCapAttachmentChartedSpace transitionEnd_pos hB
-              ∀ q : InsertionQuotient hB,
+              ∀ q : RicciFlow.Surgery.StandardCap.InsertionQuotient hB,
                 q ∈ range (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) →
                 let Q := metricScalarAt g x₀
                 let G := d.positiveSideInsertionMetric hA hAB
@@ -656,22 +653,22 @@ theorem exists_normalizedDatum_positiveSideInsertionMetric_cap_derivative_bounds
   intro k hmk E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d
   dsimp only
   intro q hq
-  let D : InsertionQuotient (inv_pos.mpr d.precision_pos) ≃ₘ⟮𝓡 3, 𝓡 3⟯ insertionBall δ⁻¹ :=
+  let D : RicciFlow.Surgery.StandardCap.InsertionQuotient (inv_pos.mpr d.precision_pos) ≃ₘ⟮𝓡 3, 𝓡 3⟯ insertionBall δ⁻¹ :=
     radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos)
-  have hx : ‖(D q : InsertionQuotient.E3)‖ ≤ transitionEnd := by
+  have hx : ‖(D q : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3)‖ ≤ transitionEnd := by
     obtain ⟨x, rfl⟩ := hq
     rw [show (D (adjunctionCell (radialCapBoundary transitionEnd_pos)
-      (retainedBoundary (inv_pos.mpr d.precision_pos)) x) : InsertionQuotient.E3) = x.val from
+      (retainedBoundary (inv_pos.mpr d.precision_pos)) x) : RicciFlow.Surgery.StandardCap.InsertionQuotient.E3) = x.val from
         radialCapAttachmentHomeomorph_cap transitionEnd_pos (inv_pos.mpr d.precision_pos) x]
     exact x.property
   obtain ⟨hj, hs⟩ := hbound k hmk g x₀ d (D q) hx
   let out := d.positiveSideCollapseMetric hA hAB
-  have hmetric (y : InsertionQuotient (inv_pos.mpr d.precision_pos))
+  have hmetric (y : RicciFlow.Surgery.StandardCap.InsertionQuotient (inv_pos.mpr d.precision_pos))
       (v w : TangentSpace (𝓡 3) y) :
       (d.positiveSideInsertionMetric hA hAB).inner y v w =
         out.inner (D y) (mfderiv (𝓡 3) (𝓡 3) D y v) (mfderiv (𝓡 3) (𝓡 3) D y w) := by
     rw [d.positiveSideInsertionMetric_eq_pullback_collapseMetric]
-    erw [Diffeomorph.pullbackMetricCross_inner]
+    erw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   constructor
   · intro j hjm
     have hn := actual_isometry_curvature_jets (d.positiveSideInsertionMetric hA hAB) out D hmetric j q
@@ -693,10 +690,10 @@ theorem exists_uniform_positiveCoordinate_static_estimates :
             ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ (m + 4)),
               let out := d.positiveSideInsertionMetric hA hAB
               metricDerivENormSupOn
-                {x : modelWindow (D + 1) | (riemannianEDistOf metric 0 x.val).toReal < D} m
-                (modelWindowPullback (inv_pos.mpr d.precision_pos) hfit
+                {x : RicciFlow.Surgery.StandardCap.modelWindow (D + 1) | (riemannianEDistOf metric 0 x.val).toReal < D} m
+                (RicciFlow.Surgery.StandardCap.modelWindowPullback (inv_pos.mpr d.precision_pos) hfit
                   (scaleMetric (metricScalarAt g x₀) d.scalar_pos out))
-                (metric.restrictOpen (modelWindow (D + 1))) (metric.restrictOpen (modelWindow (D + 1))) <
+                (metric.restrictOpen (RicciFlow.Surgery.StandardCap.modelWindow (D + 1))) (metric.restrictOpen (RicciFlow.Surgery.StandardCap.modelWindow (D + 1))) <
                 ENNReal.ofReal ε ∧
               (∀ x, 0 < metricScalarAt out x) ∧
               (∀ a : ℝ, 0 < a →
@@ -707,7 +704,7 @@ theorem exists_uniform_positiveCoordinate_static_estimates :
                 ∀ x, (metricScalarAt out x,
                   2 * leastCurvatureOperatorEigenvalueAt out x (metricAlgebraicCurvatureTensorAt out x)) ∈
                   fixedHamiltonIveyRegion a) ∧
-              ∀ q : InsertionQuotient (inv_pos.mpr d.precision_pos),
+              ∀ q : RicciFlow.Surgery.StandardCap.InsertionQuotient (inv_pos.mpr d.precision_pos),
                 q ∈ range (adjunctionCell (radialCapBoundary transitionEnd_pos)
                   (retainedBoundary (inv_pos.mpr d.precision_pos))) →
                 (∀ j ≤ m, Real.sqrt (normSq0S out q (4 + j) (iterCov out 4 (metricRm04 out) j q)) ≤
@@ -718,7 +715,7 @@ theorem exists_uniform_positiveCoordinate_static_estimates :
     exists_normalizedDatum_positiveSideInsertionMetric_pinching
   refine ⟨C, hC, A, hA, hAsmall, ?_⟩
   intro D hD m ε hε
-  obtain ⟨δw, hδw, _, hwin⟩ := exists_normalizedDatum_modelWindow_error_lt A hA D hD m ε hε
+  obtain ⟨δw, hδw, _, hwin⟩ := RicciFlow.Surgery.StandardCap.exists_normalizedDatum_modelWindow_error_lt A hA D hD m ε hε
   obtain ⟨δc, hδc, _, hcurv⟩ := hder A hA m
   let δt := (2 * A + 5 * transitionEnd / 2 + 3)⁻¹
   have hδt : 0 < δt := inv_pos.mpr (by linarith [transitionEnd_pos])
@@ -739,5 +736,5 @@ theorem exists_uniform_positiveCoordinate_static_estimates :
   exact ⟨hwbound (m + 4) (by omega) g x₀ d, hR, hHI,
     hcbound (m + 4) (by omega) g x₀ d⟩
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticThresholds
 end

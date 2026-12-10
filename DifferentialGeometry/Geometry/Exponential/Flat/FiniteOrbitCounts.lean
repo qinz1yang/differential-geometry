@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem finite_twoFixed_orbit_card_eq (G X : Type*) [instG : Group G]
     [instFG : Finite G] [instFX : Finite X] [instAction : MulAction G X]
@@ -55,4 +55,4 @@ theorem finite_orbit_sum_card (G X : Type*) [instG : Group G] [instFX : Finite X
   rw [← Fintype.card_sigma]
   exact Fintype.card_congr (MulAction.selfEquivSigmaOrbits G X)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

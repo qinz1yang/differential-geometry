@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem terminal_rmNormSq_le {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     {B d : ℝ} (hd : d < s)
     (hb : ∀ v ∈ Ioo d s, normSq0S (G.flow.metric v) (x : P.Carrier) 4
@@ -29,7 +29,7 @@ theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
   classical
   have hK : IsCompact ({x} : Set G.terminalRegularOpen) := isCompact_singleton
   have hex : ∀ k : ℕ, ∃ τ ∈ Ioo d s, ∀ j : ℕ, j ≤ 2 →
-      CheegerGromovCompactness.metricDerivNorm j
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm j
         ((G.flow.metric τ).restrictOpen G.terminalRegularOpen) L.metric L.metric x <
         1 / ((k : ℝ) + 1) := by
     intro k
@@ -50,7 +50,7 @@ theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
     · exact h1 _ ⟨by linarith, by linarith⟩ x rfl
     · exact h2 _ ⟨by linarith, by linarith⟩ x rfl
   choose τ hτ hτb using hex
-  have hconv : CheegerGromovCompactness.MetricCPConvergenceOn ({x} : Set G.terminalRegularOpen) 2
+  have hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn ({x} : Set G.terminalRegularOpen) 2
       (fun k => (G.flow.metric (τ k)).restrictOpen G.terminalRegularOpen)
       L.metric L.metric := by
     intro ε hε
@@ -60,7 +60,7 @@ theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
       have : (k0 : ℝ) ≤ k := by exact_mod_cast hk
       gcongr
     refine lt_of_le_of_lt
-      (CheegerGromovCompactness.metricDerivNormSupOn_le_of_forall _ _ _ _ _ _ (by positivity)
+      (DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall _ _ _ _ _ _ (by positivity)
         (fun j hj y hy => ?_)) (hkk.trans_lt hk0)
     rw [Set.mem_singleton_iff] at hy
     subst hy
@@ -76,7 +76,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-theorem isRmBoundedBy_of_active_time {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon}
+theorem isRmBoundedBy_of_active_time {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon}
     {hat : a ≤ t} {x : (H.stageAt t).Carrier}
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) x) {K : ℝ}
@@ -122,6 +122,6 @@ theorem isRmBoundedBy_of_active_time {H : ObservedHistory.{u}} {a t : Icc (0 : �
     have := (hmono hsucc).trans (H.activeStage_time_le vv)
     exact absurd hv.2 (not_lt.mpr this)
   have h := key vv hav hvt i.castSucc hact hf (i.castSucc_lt_succ.le.trans hl)
-  simpa [ObservedHistory.stageMetric] using h
+  simpa [EventData.ObservedHistory.stageMetric] using h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

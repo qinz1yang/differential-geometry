@@ -66,7 +66,7 @@ theorem riemannianBallOf_cuspMap_subset_tail {H : FiniteVolumeHyperbolicModel.{u
       exact q.property
     · simp
   obtain ⟨Φ, hΦs, hΦt, hΦf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       hlocal hpositive ⟨p, hp⟩ (Tr.cuspEmbedding i).isEmbedding.injective.injOn
   have hΦcoe : (Φ : CuspHalfSpace → H.Carrier) = Tr.cuspMap i := hΦf
   let A : Set H.Carrier := Tr.cuspMap i '' {q : CuspHalfSpace | a < ρ q}
@@ -223,18 +223,18 @@ theorem riemannianClosedBallOf_cuspMap_subset_band {H : FiniteVolumeHyperbolicMo
 theorem volume_riemannianBallOf_cuspMap_le {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (i : Fin Tr.count) (p : CuspHalfSpace)
     {r : ℝ} (hr : 0 < r) (hrs : r < p.2.val 0) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (riemannianBallOf H.metric (Tr.cuspMap i p) r) ≤
-      Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ *
           ENNReal.ofReal (Real.exp (r - p.2.val 0)) := by
   exact DifferentialGeometry.Geometry.Metric.ExponentialCylindricalEnd.volume_ball_le
     H.metric (hyperbolicCuspEnd Tr i)
     (fun p {r} hr hrs => Tr.riemannianBallOf_cuspMap_subset_tail i p hr hrs)
     (fun {a} ha => by
-      change Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+      change Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
           (Tr.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0}) =
-        Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
           (Tr.cusp i).torusMetric (Set.univ : Set Topology.Torus) *
         ENNReal.ofReal (Real.exp (-(1 : ℝ) * a) / 1)
       rw [Tr.volume_image_cusp_tail i ha]

@@ -9,7 +9,7 @@ public section
 
 section
 
-namespace DifferentialGeometry.Analysis.Calculus.NormedAlgebra
+namespace DifferentialGeometry.Analysis.Normed.NormedAlgebra
 
 variable {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -109,4 +109,4 @@ theorem seminorm_bilinear_sub_le_two
     _ ≤ 2 * (C * Xd * YT + C * XU * Yd) := by
       nlinarith
 
-end DifferentialGeometry.Analysis.Calculus.NormedAlgebra
+end DifferentialGeometry.Analysis.Normed.NormedAlgebra

@@ -13,8 +13,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Comparison
@@ -74,7 +74,7 @@ theorem exists_open_pathConnected_guard_of_puncturedConeEnd :
       0 ≤ metricRm04StandardAt Pl.metric z v w w v := by
     intro z v w
     exact (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-      Pl.metric z (by simp [ThreeSpace])).mp (hnonneg z) v w
+      Pl.metric z (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])).mp (hnonneg z) v w
   obtain ⟨qc, hqc, _⟩ := Geometry.exists_completion_endpoint_of_isometry hrho hray
   obtain ⟨W, hWc, hrest⟩ :=
     Geometry.Neck.exists_punctured_cone_end_of_spatial_necks Pl.metric (fun _ _ => rfl)
@@ -93,15 +93,15 @@ theorem exists_open_pathConnected_guard_of_puncturedConeEnd :
   obtain ⟨qW, delta, hdelta, _, _, hK, hcover, xW, _, _, _, hxW, _,
     hQW, hlowerW, hupperW, hcone⟩ := hrest
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW n : Pl.M)) atTop atTop := by
-    simpa only [metricScalarAt_restrictOpen] using hQW
+    simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hQW
   have hlower' : ∀ᶠ n in atTop, ((2 * (1 / 4000000 : ℝ))⁻¹) ^ 2 / 8 ≤
       metricScalarAt Pl.metric (xW n : Pl.M) *
         dist (xW n : UniformSpace.Completion W) qW ^ 2 :=
-    Eventually.of_forall fun n => by simpa only [metricScalarAt_restrictOpen] using hlowerW n
+    Eventually.of_forall fun n => by simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hlowerW n
   have hupper' : ∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW n : Pl.M) *
       dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
     obtain ⟨B, _, hB⟩ := hupperW
-    exact ⟨B, by simpa only [metricScalarAt_restrictOpen] using hB⟩
+    exact ⟨B, by simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hB⟩
   exact ⟨W, hWc, qW, delta, hdelta, hK, hcover, hcone, xW, hxW, hQW',
     ((2 * (1 / 4000000 : ℝ))⁻¹) ^ 2 / 8, by norm_num, hlower', hupper'⟩
 

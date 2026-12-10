@@ -62,7 +62,7 @@ import all Mathlib.Topology.NhdsWithin
 
 section
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_nonneg
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_nonneg
   tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
 
 section
@@ -71,10 +71,10 @@ noncomputable section
 open MeasureTheory
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -85,14 +85,14 @@ theorem norm_scalarSmul_le
     (q : SmoothRiemannianMetric I M) (r s : ℕ) (ζ : C^∞⟮I, M; Real⟯)
     {C : Real} (hC : 0 ≤ C) (hζ : ∀ x : M, |(ζ : M → Real) x| ≤ C)
     (S : SmoothCcTensor q r s) :
-    ‖scalarSmul (I := I) (M := M) q r s ζ S‖ ≤ C * ‖S‖ := by
+    ‖CovGrad.Product.scalarSmul (I := I) (M := M) q r s ζ S‖ ≤ C * ‖S‖ := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) q
   let base : M → Real := fun x =>
     tensorInnerPointwise (I := I) (M := M) q r s x (S.toFun x) (S.toFun x)
   let weighted : M → Real := fun x =>
     tensorInnerPointwise (I := I) (M := M) q r s x
-      ((scalarSmul (I := I) (M := M) q r s ζ S).toFun x)
-      ((scalarSmul (I := I) (M := M) q r s ζ S).toFun x)
+      ((CovGrad.Product.scalarSmul (I := I) (M := M) q r s ζ S).toFun x)
+      ((CovGrad.Product.scalarSmul (I := I) (M := M) q r s ζ S).toFun x)
   have hpoint : ∀ x : M, weighted x ≤ C ^ 2 * base x := by
     intro x
     have hsq : ((ζ : M → Real) x) ^ 2 ≤ C ^ 2 := by
@@ -101,12 +101,12 @@ theorem norm_scalarSmul_le
     have hbase : 0 ≤ base x :=
       tensorInnerPointwise_nonneg (I := I) (M := M) q r s x (S.toFun x)
     dsimp only [weighted, base]
-    rw [scalarSmul_toFun_apply, tensorInnerPointwise_smul_left,
+    rw [CovGrad.Product.scalarSmul_toFun_apply, tensorInnerPointwise_smul_left,
       tensorInnerPointwise_smul_right]
     nlinarith [mul_le_mul_of_nonneg_right hsq hbase]
   have hweighted : Integrable weighted μ := by
     exact (SmoothCcTensor.memL2_toFun
-      (scalarSmul (I := I) (M := M) q r s ζ S)).integrable_inner_self
+      (CovGrad.Product.scalarSmul (I := I) (M := M) q r s ζ S)).integrable_inner_self
   have hbase : Integrable base μ := by
     exact (SmoothCcTensor.memL2_toFun S).integrable_inner_self
   have hint : (∫ x, weighted x ∂μ) ≤ ∫ x, C ^ 2 * base x ∂μ :=
@@ -114,15 +114,15 @@ theorem norm_scalarSmul_le
       (Filter.Eventually.of_forall hpoint)
   rw [integral_const_mul] at hint
   have hsq :
-      ‖scalarSmul (I := I) (M := M) q r s ζ S‖ ^ 2 ≤
+      ‖CovGrad.Product.scalarSmul (I := I) (M := M) q r s ζ S‖ ^ 2 ≤
         (C * ‖S‖) ^ 2 := by
     simpa only [← real_inner_self_eq_norm_sq,
-      SmoothCcTensor.inner_def, tensorL2Inner, weighted, base, μ, mul_pow] using hint
+      SmoothCcTensor.inner_def, Integration.L2.Pairing.tensorL2Inner, weighted, base, μ, mul_pow] using hint
   have hrhs : 0 ≤ C * ‖S‖ := mul_nonneg hC (norm_nonneg S)
   nlinarith [norm_nonneg
-    (scalarSmul (I := I) (M := M) q r s ζ S)]
+    (CovGrad.Product.scalarSmul (I := I) (M := M) q r s ζ S)]
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
 end
 
 end
@@ -192,12 +192,12 @@ section
 open Bundle Manifold
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -208,35 +208,35 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_scalar0_apply_eq_mvfderiv (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 0) (x : M) (X : TangentSpace I x) :
-    Tensor0SSpace.eval
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (covGrad (I := I) (M := M) g 0 0 S).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
+        ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 0 I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 I x from
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 0 S).toSection x)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (fun _ : Fin 1 => X) =
       mvfderiv (I := I) (TensorRSField.scalar0 S.toSection) x X := by
-  rw [covGrad_toSection_apply_natural (I := I) (M := M) g 0 0 S x
-    (unitZeroSec (I := I) (M := M) x) (fun _ : Fin 1 => X)]
-  rw [tensorCovDerivAt_def,
+  rw [CovariantGradient.covGrad_toSection_apply_natural (I := I) (M := M) g 0 0 S x
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) (fun _ : Fin 1 => X)]
+  rw [CovariantGradient.tensorCovDerivAt_def,
     covDeriv_unit_eval_eq,
-    Tensor0SNabla.tensor0SCovariantDerivative_apply_zero]
-  change Tensor0SNabla.tensor0Iso I M x
-      ((Tensor0SNabla.tensor0Iso I M x).symm
+    TensorNabla.Tensor0S.tensor0SCovariantDerivative_apply_zero]
+  change DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.tensor0Iso I M x
+      ((DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.tensor0Iso I M x).symm
         (mvfderiv (I := I)
-          (Tensor0SNabla.scalarFn I M (fun y => S.toSection y
-            (unitZeroSec (I := I) (M := M) y))) x X)) = _
+          (DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.scalarFn I M (fun y => S.toSection y
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y))) x X)) = _
   rw [ContinuousLinearEquiv.apply_symm_apply]
   congr 2
   funext y
-  rw [Tensor0SNabla.scalarFn_eq_apply_zero]
+  rw [DifferentialGeometry.Geometry.Connection.Realization.scalarFn_eq_apply_zero]
   simp only [TensorRSField.scalar0, Tensor0SField.toScalarField,
     TensorRSField.rs0_apply]
-  change Tensor0SSpace.toModel (S.toSection y (unitZeroSec (I := I) y)) 0 =
-    Tensor0SSpace.toModel (S.toSection y
+  change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (S.toSection y (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) y)) 0 =
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (S.toSection y
       (Tensor0SField.one0 (I := I) (M := M) ∞ y)) Fin.elim0
   congr 2
   exact Subsingleton.elim _ _
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
 
 end
 
@@ -247,10 +247,10 @@ noncomputable section
 open MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 
-namespace DifferentialGeometry.Integral.L2.SmoothCcTensor
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -347,7 +347,7 @@ theorem exists_norm_scalarCompOn_sub_le_of_isCompact
   exact norm_scalarCompOn_sub_le_of_lipschitzOnWith g u v F hF
     (fun x => hKU (hu x)) (fun x => hKU (hv x)) hL hu hv
 
-end DifferentialGeometry.Integral.L2.SmoothCcTensor
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
 end
 
 end
@@ -358,10 +358,10 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -407,7 +407,7 @@ private theorem mvfderiv_scalar_compOn
   intro i hi
   rw [map_smul, mvfderiv_pi_apply v hv x X i, map_smul]
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
 end
 
 end
@@ -417,9 +417,9 @@ section
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Geometry.Connection
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -435,17 +435,17 @@ private theorem covGrad_scalarCompOn_eval
     {U : Set (ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
     (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ U)
     (x : M) (X : TangentSpace I x) :
-    Tensor0SSpace.eval
-      ((covGrad (I := I) (M := M) g 0 0
-        (DifferentialGeometry.Integral.L2.SmoothCcTensor.scalarCompOn u F hF hu)).toSection x
-        (unitZeroSec (I := I) (M := M) x))
+    DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval
+      ((CovariantGradient.covGrad (I := I) (M := M) g 0 0
+        (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.scalarCompOn u F hF hu)).toSection x
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
       (fun _ : Fin 1 => X) =
       ∑ i, fderiv ℝ F (fun i => TensorRSField.scalar0 (u i).toSection x)
         ((mvfderiv I (TensorRSField.scalar0 (u i).toSection) x X) • Pi.single i 1) := by
-  rw [covGrad_scalar0_apply_eq_mvfderiv, DifferentialGeometry.Integral.L2.SmoothCcTensor.scalar0_scalarCompOn]
+  rw [covGrad_scalar0_apply_eq_mvfderiv, DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.scalar0_scalarCompOn]
   exact mvfderiv_scalar_compOn (u := u) (F := F) hF hU hu x X
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
 end
 
 end
@@ -455,9 +455,9 @@ section
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Geometry.Connection
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -465,21 +465,21 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M}
 
 private theorem ccTensor01_ext {S T : SmoothCcTensor g 0 1}
-    (h : ∀ x X, Tensor0SSpace.eval (S.toSection x (unitZeroSec (I := I) x)) (fun _ : Fin 1 => X) =
-      Tensor0SSpace.eval (T.toSection x (unitZeroSec (I := I) x)) (fun _ : Fin 1 => X)) : S = T := by
+    (h : ∀ x X, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (S.toSection x (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) x)) (fun _ : Fin 1 => X) =
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval (T.toSection x (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) x)) (fun _ : Fin 1 => X)) : S = T := by
   apply SmoothCcTensor.ext
   rw [← TensorRSField.toRS0_rs0 S.toSection, ← TensorRSField.toRS0_rs0 T.toSection]
   congr 1
   apply ContMDiffSection.ext
   intro x
-  apply tensor0SSpace_ext 1 x
+  apply DifferentialGeometry.Geometry.TensorField.tensor0SSpace_ext 1 x
   intro v
   change (S.toSection x (Tensor0SField.one0 (I := I) (M := M) ∞ x)) v =
     (T.toSection x (Tensor0SField.one0 (I := I) (M := M) ∞ x)) v
   have hv : v = fun _ : Fin 1 => v 0 := funext (fun i => congrArg v (Subsingleton.elim i 0))
   rw [hv]
   exact h x (v 0)
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
 end
 
 end
@@ -489,9 +489,9 @@ section
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Geometry.Connection
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -515,38 +515,38 @@ private theorem covGrad_scalarCompOn_eq_sum
     (u : ι → SmoothCcTensor g 0 0) (F : (ι → ℝ) → ℝ)
     {U : Set (ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
     (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ U) :
-    covGrad (I := I) (M := M) g 0 0 (SmoothCcTensor.scalarCompOn u F hF hu) =
-      ∑ i, scalarSmul (I := I) (M := M) g 0 1 (scalarCompPartial u F hF hU hu i)
-        (covGrad (I := I) (M := M) g 0 0 (u i)) := by
+    CovariantGradient.covGrad (I := I) (M := M) g 0 0 (SmoothCcTensor.scalarCompOn u F hF hu) =
+      ∑ i, CovGrad.Product.scalarSmul (I := I) (M := M) g 0 1 (scalarCompPartial u F hF hU hu i)
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 0 (u i)) := by
   classical
   apply ccTensor01_ext
   intro x X
   rw [covGrad_scalarCompOn_eval u F hF hU hu x X]
-  have hsum : (∑ i, scalarSmul g 0 1 (scalarCompPartial u F hF hU hu i)
-      (covGrad g 0 0 (u i))).toSection =
-      ∑ i, (scalarSmul g 0 1 (scalarCompPartial u F hF hU hu i)
-        (covGrad g 0 0 (u i))).toSection :=
+  have hsum : (∑ i, CovGrad.Product.scalarSmul g 0 1 (scalarCompPartial u F hF hU hu i)
+      (CovariantGradient.covGrad g 0 0 (u i))).toSection =
+      ∑ i, (CovGrad.Product.scalarSmul g 0 1 (scalarCompPartial u F hF hU hu i)
+        (CovariantGradient.covGrad g 0 0 (u i))).toSection :=
     map_sum (SmoothCcTensor.toSectionAddHom) _ _
   rw [hsum]
-  have hcoe := map_sum (ContMDiffSection.coeAddHom I (TensorRSModel 0 1 ℝ E) ∞
-    (fun x : M => TensorRSSpace 0 1 I x))
-    (fun i => (scalarSmul g 0 1 (scalarCompPartial u F hF hU hu i)
-      (covGrad g 0 0 (u i))).toSection) Finset.univ
-  change _ = ((ContMDiffSection.coeAddHom I (TensorRSModel 0 1 ℝ E) ∞
-    (fun x : M => TensorRSSpace 0 1 I x)) _ x _).eval _
+  have hcoe := map_sum (ContMDiffSection.coeAddHom I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 1 ℝ E) ∞
+    (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 1 I x))
+    (fun i => (CovGrad.Product.scalarSmul g 0 1 (scalarCompPartial u F hF hU hu i)
+      (CovariantGradient.covGrad g 0 0 (u i))).toSection) Finset.univ
+  change _ = ((ContMDiffSection.coeAddHom I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 1 ℝ E) ∞
+    (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 1 I x)) _ x _).eval _
   rw [hcoe]
   simp only [Finset.sum_apply, sum_apply]
-  rw [Tensor0SSpace.eval_eq, sum_apply]
+  rw [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.eval_eq, sum_apply]
   change _ = ∑ i, (((scalarCompPartial u F hF hU hu i) x) •
-    ((covGrad g 0 0 (u i)).toSection x (unitZeroSec (I := I) x))).eval (fun _ => X)
+    ((CovariantGradient.covGrad g 0 0 (u i)).toSection x (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) x))).eval (fun _ => X)
   apply Finset.sum_congr rfl
   intro i hi
   rw [map_smul, smul_eq_mul]
   change _ = (scalarCompPartial u F hF hU hu i x) *
-    ((covGrad g 0 0 (u i)).toSection x (unitZeroSec (I := I) x)).eval (fun _ => X)
+    ((CovariantGradient.covGrad g 0 0 (u i)).toSection x (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) x)).eval (fun _ => X)
   rw [covGrad_scalar0_apply_eq_mvfderiv]
   exact mul_comm _ _
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
 end
 
 end
@@ -556,9 +556,9 @@ section
 noncomputable section
 open Manifold
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -568,8 +568,8 @@ variable {g : SmoothRiemannianMetric I M} {ι : Type*} [Fintype ι]
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem scalarSmul_sub_eq {r s : ℕ} (ζ η : C^∞⟮I, M; ℝ⟯)
     (S T : SmoothCcTensor g r s) :
-    scalarSmul g r s ζ S - scalarSmul g r s η T =
-      scalarSmul g r s ζ (S - T) + scalarSmul g r s (ζ - η) T := by
+    CovGrad.Product.scalarSmul g r s ζ S - CovGrad.Product.scalarSmul g r s η T =
+      CovGrad.Product.scalarSmul g r s ζ (S - T) + CovGrad.Product.scalarSmul g r s (ζ - η) T := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
@@ -589,10 +589,10 @@ theorem exists_norm_covGrad_scalarCompOn_sub_le_of_isCompact
         (D : ℝ), 0 ≤ D →
         (∀ x, ‖(fun i => TensorRSField.scalar0 (u i).toSection x) -
           (fun i => TensorRSField.scalar0 (v i).toSection x)‖ ≤ D) →
-        ‖covGrad g 0 0 (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)) -
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad g 0 0 (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)) -
           SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x)))‖ ≤
-          A * ∑ i, ‖covGrad g 0 0 (u i - v i)‖ +
-            (B * D) * ∑ i, ‖covGrad g 0 0 (v i)‖ := by
+          A * ∑ i, ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad g 0 0 (u i - v i)‖ +
+            (B * D) * ∑ i, ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad g 0 0 (v i)‖ := by
   classical
   obtain ⟨A, B, hA, hB, habs, hdiff⟩ :=
     (hF.of_le (by decide : (2 : ℕ∞ω) ≤ ∞)).exists_partial_fderiv_bounds_of_isCompact hU hK hKU
@@ -611,10 +611,10 @@ theorem exists_norm_covGrad_scalarCompOn_sub_le_of_isCompact
   rw [DifferentialGeometry.Analysis.Spectral.covGrad_sub, covGrad_scalarCompOn_eq_sum u F hF hU,
     covGrad_scalarCompOn_eq_sum v F hF hU, ← Finset.sum_sub_distrib]
   calc
-    _ ≤ ∑ i, ‖scalarSmul g 0 1 (ζ i) (covGrad g 0 0 (u i)) -
-        scalarSmul g 0 1 (η i) (covGrad g 0 0 (v i))‖ := norm_sum_le _ _
-    _ ≤ ∑ i, (A * ‖covGrad g 0 0 (u i - v i)‖ +
-        (B * D) * ‖covGrad g 0 0 (v i)‖) := by
+    _ ≤ ∑ i, ‖CovGrad.Product.scalarSmul g 0 1 (ζ i) (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad g 0 0 (u i)) -
+        CovGrad.Product.scalarSmul g 0 1 (η i) (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad g 0 0 (v i))‖ := norm_sum_le _ _
+    _ ≤ ∑ i, (A * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad g 0 0 (u i - v i)‖ +
+        (B * D) * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad g 0 0 (v i)‖) := by
       apply Finset.sum_le_sum
       intro i hi
       rw [scalarSmul_sub_eq]
@@ -622,11 +622,11 @@ theorem exists_norm_covGrad_scalarCompOn_sub_le_of_isCompact
         (by
           rw [DifferentialGeometry.Analysis.Spectral.covGrad_sub]
           exact norm_scalarSmul_le g 0 1 (ζ i) hA (hz i)
-            (covGrad g 0 0 (u i) - covGrad g 0 0 (v i)))
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad g 0 0 (u i) - DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad g 0 0 (v i)))
         (norm_scalarSmul_le g 0 1 (ζ i - η i) (mul_nonneg hB hD) (hd i)
-          (covGrad g 0 0 (v i))))
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad g 0 0 (v i))))
     _ = _ := by rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric
 end
 
 end
@@ -634,8 +634,8 @@ end
 section
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Geometry.Curvature
 open Manifold
 open scoped Manifold ContDiff BigOperators
@@ -651,9 +651,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private theorem exists_norm_ccTensorToHs_one_le_add (g : SmoothRiemannianMetric I M) (s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g 0 s,
-      ‖ccTensorToHs (I := I) (M := M) g s (1 : ℝ) S‖ ≤
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g s (1 : ℝ) S‖ ≤
         C * (‖S‖ + ‖covGrad (I := I) (M := M) g 0 s S‖) := by
-  obtain ⟨C, hC, h⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g s 1
+  obtain ⟨C, hC, h⟩ := TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g s 1
   have hcast : ((1 : ℕ) : ℝ) = 1 := by norm_num
   rw [hcast] at h
   refine ⟨C, hC, fun S => ?_⟩
@@ -671,9 +671,9 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -691,42 +691,42 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact
         (D : ℝ), 0 ≤ D →
         (∀ x, ‖(fun i => TensorRSField.scalar0 (u i).toSection x) -
           (fun i => TensorRSField.scalar0 (v i).toSection x)‖ ≤ D) →
-        ‖ccTensorToHs g 0 1 (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)) -
+        ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)) -
           SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x)))‖ ≤
-          C * (∑ i, ‖ccTensorToHs g 0 1 (u i - v i)‖ +
-            D * ∑ i, ‖ccTensorToHs g 0 1 (v i)‖) := by
+          C * (∑ i, ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (u i - v i)‖ +
+            D * ∑ i, ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (v i)‖) := by
   classical
   obtain ⟨L, hL, hl⟩ := SmoothCcTensor.exists_norm_scalarCompOn_sub_le_of_isCompact
     (I := I) (M := M) F hF hU hK hKU
-  obtain ⟨A, B, hA, hB, hab⟩ := exists_norm_covGrad_scalarCompOn_sub_le_of_isCompact
+  obtain ⟨A, B, hA, hB, hab⟩ := Tensor.SobolevScale.Parametric.exists_norm_covGrad_scalarCompOn_sub_le_of_isCompact
     (g := g) F hF hU hK hKU
   obtain ⟨Ch, hCh, hh⟩ := exists_norm_ccTensorToHs_one_le_add g 0
-  obtain ⟨Cj, hCj, hj⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 0 1
+  obtain ⟨Cj, hCj, hj⟩ := Sobolev.TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 0 1
   have hjet (S : SmoothCcTensor g 0 0) :
-      ‖S‖ + ‖covGrad g 0 0 S‖ ≤ Cj * ‖ccTensorToHs g 0 1 S‖ := by
+      ‖S‖ + ‖covGrad g 0 0 S‖ ≤ Cj * ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 S‖ := by
     have h := hj S
     have hcast : ((1 : ℕ) : ℝ) = 1 := by norm_num
     rw [hcast] at h
     simpa only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-      Sobolev.iteratedCovGrad_zero, Sobolev.iteratedCovGrad_succ, Nat.zero_add, Nat.add_zero, one_mul] using h
+      DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero, DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ, Nat.zero_add, Nat.add_zero, one_mul] using h
   refine ⟨Ch * ((L + A + B) * Cj),
     mul_nonneg hCh (mul_nonneg (add_nonneg (add_nonneg hL hA) hB) hCj), ?_⟩
   intro u v hu hv D hD huv
-  let X := ∑ i, ‖ccTensorToHs g 0 1 (u i - v i)‖
-  let Y := ∑ i, ‖ccTensorToHs g 0 1 (v i)‖
+  let X := ∑ i, ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (u i - v i)‖
+  let Y := ∑ i, ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (v i)‖
   have hzero : ∑ i, ‖u i - v i‖ ≤ Cj * X := by
     calc
-      _ ≤ ∑ i, Cj * ‖ccTensorToHs g 0 1 (u i - v i)‖ :=
+      _ ≤ ∑ i, Cj * ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (u i - v i)‖ :=
         Finset.sum_le_sum (fun i _ => (le_add_of_nonneg_right (norm_nonneg _)).trans (hjet _))
       _ = _ := (Finset.mul_sum _ _ _).symm
   have hgrad : ∑ i, ‖covGrad g 0 0 (u i - v i)‖ ≤ Cj * X := by
     calc
-      _ ≤ ∑ i, Cj * ‖ccTensorToHs g 0 1 (u i - v i)‖ :=
+      _ ≤ ∑ i, Cj * ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (u i - v i)‖ :=
         Finset.sum_le_sum (fun i _ => (le_add_of_nonneg_left (norm_nonneg _)).trans (hjet _))
       _ = _ := (Finset.mul_sum _ _ _).symm
   have hvgrad : ∑ i, ‖covGrad g 0 0 (v i)‖ ≤ Cj * Y := by
     calc
-      _ ≤ ∑ i, Cj * ‖ccTensorToHs g 0 1 (v i)‖ :=
+      _ ≤ ∑ i, Cj * ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (v i)‖ :=
         Finset.sum_le_sum (fun i _ => (le_add_of_nonneg_left (norm_nonneg _)).trans (hjet _))
       _ = _ := (Finset.mul_sum _ _ _).symm
   have hX : 0 ≤ X := Finset.sum_nonneg (fun _ _ => norm_nonneg _)

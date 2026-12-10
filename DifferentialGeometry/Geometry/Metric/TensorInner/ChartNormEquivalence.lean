@@ -14,7 +14,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -183,4 +183,4 @@ theorem fiberNormSq_le_sum_component_sq {n : ℕ} (b : Module.Basis (Fin n) ℝ 
           K ^ 2 * (Fintype.card (Fin s → Fin n) : ℝ) + 1 := by linarith
       exact mul_le_mul_of_nonneg_right hle hsum_nn
 
-end DifferentialGeometry.TensorMetric
+end DifferentialGeometry.Geometry.Metric.TensorInner

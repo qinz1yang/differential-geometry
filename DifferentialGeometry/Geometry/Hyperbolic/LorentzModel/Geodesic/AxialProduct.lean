@@ -10,15 +10,15 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.AxisGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
 
 variable (m : ℕ) (Γ : Subgroup (PO (m + 1) 1))
 
-local instance AxialProduct.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction (by omega) Γ
+local instance AxialProduct.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction Γ (HUpper (m + 1)) := EquivariantMaps.subAction (by omega) Γ
 
 local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "Q" => MulAction.orbitRel.Quotient Γ (HUpper (m + 1))
@@ -107,14 +107,14 @@ section Smooth
 variable [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper (m + 1))]
 
 local instance AxialProduct.instProperlyDiscontinuousSMulSubtypePOHAddNatOfNatMemSubgroupHUpper : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ
+  Orbifolds.properlyDiscontinuous_subAction (by omega) Γ
     (isDiscrete_iff_discreteTopology.mpr inferInstance)
 
 local instance AxialProduct.instContinuousConstSMulSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : ContinuousConstSMul Γ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance : ContMDiffConstSMul I ∞ Γ (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 private theorem contMDiff_radius_offCore : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun z : O => R z.val) := by
   have hs := contMDiffOn_quotientAxisDistance m Γ ξ η hne hpair
@@ -287,4 +287,4 @@ def axisProductDiffeomorph : O ≃ₘ⟮I, (J).prod 𝓘(ℝ, ℝ)⟯ S × ℝ w
 
 end Smooth
 
-end DifferentialGeometry.AxisGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

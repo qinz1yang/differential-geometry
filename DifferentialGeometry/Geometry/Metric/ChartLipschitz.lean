@@ -10,9 +10,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle Filter Manifold MeasureTheory Metric Set
+open Bundle Filter Manifold MeasureTheory _root_.Metric Set
 open scoped ENNReal Manifold NNReal Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -241,4 +241,4 @@ theorem exists_lipschitzOnWith_extChartAt_of_isCompact (p : N) {K : Set N} (hK :
     ∃ C : ℝ≥0, LipschitzOnWith C (extChartAt I p) K :=
   ((locallyLipschitzOn_extChartAt (I := I) p).mono hKsrc).exists_lipschitzOnWith_of_compact hK
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

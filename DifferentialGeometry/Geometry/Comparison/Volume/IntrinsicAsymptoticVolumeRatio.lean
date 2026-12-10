@@ -15,12 +15,11 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle _root_.Manifold Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 protected theorem euclideanUnitBallVolume_pos (n : ℕ) : 0 < DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n :=
@@ -106,8 +105,8 @@ section Bishop
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 protected theorem riemannianBallOf_volume_bishop_nonnegative
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (hRic : RicciBoundedBelow (I := I) g 0) (p : M) :
@@ -145,10 +144,10 @@ protected theorem riemannianBallOf_volume_bishop_nonnegative
       norm_num
     have hmodel :
         (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere univ *
-          ENNReal.ofReal (hyperbolicRadialVolume 0 (n - 1) R) =
+          ENNReal.ofReal (Bishop.hyperbolicRadialVolume 0 (n - 1) R) =
         DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n * ENNReal.ofReal (R ^ n) := by
       rw [Measure.toSphere_apply_univ, finrank_euclideanSpace, Fintype.card_fin,
-        hyperbolicRadialVolume_zero, Nat.sub_add_cancel hn, hncast,
+        Bishop.hyperbolicRadialVolume_zero, Nat.sub_add_cancel hn, hncast,
         ENNReal.ofReal_div_of_pos hnreal, ENNReal.ofReal_natCast]
       change ((n : ℝ≥0∞) * DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n) *
         (ENNReal.ofReal (R ^ n) / n) = _
@@ -225,8 +224,8 @@ section IntrinsicBalls
 
 variable [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 protected theorem mem_riemannianBallOf_iff_toReal_riemannianEDistOf_lt (g : SmoothRiemannianMetric I M) (p x : M) (r : ℝ) :
     x ∈ riemannianBallOf g p r ↔ (riemannianEDistOf g p x).toReal < r := by
@@ -240,8 +239,8 @@ protected theorem mem_riemannianBallOf_iff_toReal_riemannianEDistOf_lt (g : Smoo
     rw [← ENNReal.ofReal_toReal (riemannianEDist_ne_top (I := I) p x)]
     exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg).mpr h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 protected theorem toReal_riemannianEDistOf_triangle (g : SmoothRiemannianMetric I M) (p q x : M) :
     (riemannianEDistOf g p x).toReal ≤
@@ -258,8 +257,8 @@ protected theorem toReal_riemannianEDistOf_triangle (g : SmoothRiemannianMetric 
   simpa only [ENNReal.toReal_add (riemannianEDist_ne_top (I := I) p q)
     (riemannianEDist_ne_top (I := I) q x)] using h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 protected theorem toReal_riemannianEDistOf_comm (g : SmoothRiemannianMetric I M) (p q : M) :
     (riemannianEDistOf g p q).toReal = (riemannianEDistOf g q p).toReal := by

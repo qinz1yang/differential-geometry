@@ -58,13 +58,13 @@ instance instCompactSpaceCarrier [CompactSpace M] : CompactSpace S.Carrier :=
   S.diffeo.toHomeomorph.symm.compactSpace
 
 def metric (g : SmoothRiemannianMetric I M) : SmoothRiemannianMetric I S.Carrier :=
-  Diffeomorph.pullbackMetricCross g S.diffeo
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g S.diffeo
 
 theorem metric_inner (g : SmoothRiemannianMetric I M) (x : S.Carrier)
     (v w : TangentSpace I x) :
     (S.metric g).inner x v w = g.inner (S.diffeo x)
       (mfderiv I I S.diffeo x v) (mfderiv I I S.diffeo x w) :=
-  Diffeomorph.pullbackMetricCross_inner g S.diffeo x v w
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.diffeo x v w
 
 theorem metric_edist (g : SmoothRiemannianMetric I M) (x y : S.Carrier) :
     riemannianEDistOf (S.metric g) x y = riemannianEDistOf g (S.diffeo x) (S.diffeo y) :=

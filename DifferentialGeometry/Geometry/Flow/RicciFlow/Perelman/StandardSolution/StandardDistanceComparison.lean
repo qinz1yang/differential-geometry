@@ -8,7 +8,6 @@ public section
 
 noncomputable section
 open Set Filter Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
@@ -16,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow
 
 theorem PartialStandardSolution.riemannianEDistOf_le_initial
     (S : PartialStandardSolution) {t : ℝ} (ht : t ∈ S.domain) (x y : (EuclideanSpace ℝ (Fin 3))) :
-    riemannianEDistOf (S.metric t) x y ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric x y := by
+    riemannianEDistOf (S.metric t) x y ≤ riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric x y := by
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
   have hslab : Icc 0 t ⊆ S.domain :=
     (Icc_subset_lifetimeInterval_iff S.lifetime S.lifetime_pos t htime.1).mpr htime.2

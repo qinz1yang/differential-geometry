@@ -28,11 +28,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Intrinsic
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
 
 local notation "EuclN_E" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
@@ -41,68 +37,68 @@ private lemma sq_partials_scalarOnE_le_norm_fderiv_scalarOnE_sq
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (α : M) (f : M → ℝ) (y : E) :
     (∑ k : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) k
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
               (I := I) α f) y)^2) ≤
       (∑ k : Fin (Module.finrank ℝ E),
-        ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖^2) *
+        ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖^2) *
           ‖fderiv ℝ
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
               (I := I) α f) y‖^2 := by
   classical
   let _ := g
   have h_each : ∀ k,
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
           (E := E) k
-          (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+          (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
             (I := I) α f) y)^2 ≤
-        ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖^2 *
+        ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖^2 *
           ‖fderiv ℝ
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
               (I := I) α f) y‖^2 := by
     intro k
     have hop_le := (fderiv ℝ
-        (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
-          (I := I) α f) y).le_opNorm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
-    have hsq_le : (DifferentialGeometry.Tensor.Coordinates.partialDeriv
+        (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
+          (I := I) α f) y).le_opNorm ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
+    have hsq_le : (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) k
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
               (I := I) α f) y)^2 ≤
           (‖fderiv ℝ
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
-              (I := I) α f) y‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖)^2 := by
-      unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
+              (I := I) α f) y‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖)^2 := by
+      unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
       have habs : |(fderiv ℝ
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
-              (I := I) α f) y) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)| ≤
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
+              (I := I) α f) y) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)| ≤
           ‖fderiv ℝ
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
-              (I := I) α f) y‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ := by
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
+              (I := I) α f) y‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ := by
         have h_norm_eq : ‖(fderiv ℝ
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
-              (I := I) α f) y) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)‖ =
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
+              (I := I) α f) y) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)‖ =
             |(fderiv ℝ
-              (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
-                (I := I) α f) y) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)| :=
+              (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
+                (I := I) α f) y) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)| :=
           Real.norm_eq_abs _
         rw [← h_norm_eq]
         exact hop_le
       have h_sq_abs :
           ((fderiv ℝ
-              (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
-                (I := I) α f) y) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))^2 =
+              (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
+                (I := I) α f) y) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k))^2 =
           |(fderiv ℝ
-              (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
-                (I := I) α f) y) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)|^2 := by
+              (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
+                (I := I) α f) y) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)|^2 := by
         rw [sq_abs]
       rw [h_sq_abs]
       have hABS_nn : 0 ≤ |(fderiv ℝ
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
-              (I := I) α f) y) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)| := abs_nonneg _
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
+              (I := I) α f) y) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)| := abs_nonneg _
       have hRHS_nn : 0 ≤ ‖fderiv ℝ
-          (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
-            (I := I) α f) y‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ :=
+          (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
+            (I := I) α f) y‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ :=
         mul_nonneg (norm_nonneg _) (norm_nonneg _)
       exact pow_le_pow_left₀ hABS_nn habs 2
     refine hsq_le.trans ?_
@@ -113,7 +109,7 @@ private lemma sq_partials_scalarOnE_le_norm_fderiv_scalarOnE_sq
 
 noncomputable def toEuclideanBasisSqSum : ℝ :=
   ∑ k : Fin (Module.finrank ℝ E),
-    ‖(toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)‖^2
+    ‖(toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)‖^2
 
 lemma toEuclideanBasisSqSum_nonneg :
     (0 : ℝ) ≤ toEuclideanBasisSqSum (E := E) :=
@@ -123,13 +119,13 @@ omit [IsManifold I ∞ M] in
 private lemma chartSmoothExt_toEuclidean_eq_scalarOnE
     (α : M) (f : M → ℝ) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
-    Chart.smoothExtension
+    Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
         (I := I) (M := M) α f
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y) =
-      DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+      DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
         (I := I) α f y := by
   classical
-  unfold Chart.smoothExtension
+  unfold Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
   have hsymm : (toEuclidean (E := E)).symm
       ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y) = y :=
     (toEuclidean (E := E)).symm_apply_apply y
@@ -141,17 +137,17 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
     [I.Boundaryless]
     (α : M) {f : M → ℝ}
     (h_smooth_ext : ContDiff ℝ ∞
-        (Chart.smoothExtension
+        (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
           (I := I) (M := M) α f)) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
     (∑ k : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) k
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
               (I := I) α f) y)^2) ≤
       toEuclideanBasisSqSum (E := E) *
         ‖fderiv ℝ
-          (Chart.smoothExtension
+          (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
             (I := I) (M := M) α f)
           ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)‖^2 := by
   classical
@@ -159,23 +155,23 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
     isOpen_extChartAt_target (I := I) α
   have h_target_nhds : (extChartAt I α).target ∈ 𝓝 y :=
     h_target_open.mem_nhds hy
-  have h_eqf : (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+  have h_eqf : (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
       (I := I) α f) =ᶠ[𝓝 y]
-      ((Chart.smoothExtension
+      ((Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
         (I := I) (M := M) α f) ∘
         (fun z : E => (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) z)) := by
     filter_upwards [h_target_nhds] with z hz
     exact (chartSmoothExt_toEuclidean_eq_scalarOnE (I := I) (M := M) α f hz).symm
   have h_fderiv_eq : fderiv ℝ
-      (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
         (I := I) α f) y =
       fderiv ℝ
-        ((Chart.smoothExtension
+        ((Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
           (I := I) (M := M) α f) ∘
           (fun z : E => (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) z)) y :=
     h_eqf.fderiv_eq
   have h_ChartSmoothExt_diffAt : DifferentiableAt ℝ
-      (Chart.smoothExtension
+      (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
         (I := I) (M := M) α f)
       ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y) :=
     h_smooth_ext.differentiable (by simp) _
@@ -183,11 +179,11 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
       (fun z : E => (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) z) y :=
     (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E).differentiable.differentiableAt
   have h_fderiv_comp : fderiv ℝ
-      ((Chart.smoothExtension
+      ((Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
         (I := I) (M := M) α f) ∘
         (fun z : E => (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) z)) y =
       (fderiv ℝ
-        (Chart.smoothExtension
+        (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
           (I := I) (M := M) α f)
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)).comp
         (fderiv ℝ
@@ -200,91 +196,91 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
     (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E).fderiv
   rw [h_TE_fderiv] at h_fderiv_comp
   have h_each : ∀ k,
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
           (E := E) k
-          (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+          (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
             (I := I) α f) y)^2 ≤
         ‖fderiv ℝ
-          (Chart.smoothExtension
+          (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
             (I := I) (M := M) α f)
           ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)‖^2 *
-        ‖(toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)‖^2 := by
+        ‖(toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)‖^2 := by
     intro k
     have h_partial_eq :
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) k
-            (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
+            (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE
               (I := I) α f) y =
           (fderiv ℝ
-            (Chart.smoothExtension
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
               (I := I) (M := M) α f)
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
               ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) := by
-      unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) := by
+      unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
       rw [h_fderiv_eq, h_fderiv_comp]
       rfl
     rw [h_partial_eq]
     have h_op_bound :
         ‖(fderiv ℝ
-            (Chart.smoothExtension
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
               (I := I) (M := M) α f)
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))‖ ≤
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k))‖ ≤
           ‖fderiv ℝ
-            (Chart.smoothExtension
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
               (I := I) (M := M) α f)
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)‖ *
           ‖(toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)‖ :=
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)‖ :=
       (fderiv ℝ
-        (Chart.smoothExtension
+        (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
           (I := I) (M := M) α f)
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)).le_opNorm _
     have h_lhs_norm : ‖(fderiv ℝ
-        (Chart.smoothExtension
+        (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
           (I := I) (M := M) α f)
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))‖ =
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k))‖ =
         |((fderiv ℝ
-          (Chart.smoothExtension
+          (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
             (I := I) (M := M) α f)
           ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
           ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))| :=
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))| :=
       Real.norm_eq_abs _
     rw [h_lhs_norm] at h_op_bound
     have h_sq_abs :
         ((fderiv ℝ
-          (Chart.smoothExtension
+          (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
             (I := I) (M := M) α f)
           ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))^2 =
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))^2 =
         |((fderiv ℝ
-            (Chart.smoothExtension
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
               (I := I) (M := M) α f)
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))|^2 :=
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))|^2 :=
       (sq_abs _).symm
     rw [h_sq_abs]
     have h_op_nn : 0 ≤ ‖fderiv ℝ
-        (Chart.smoothExtension
+        (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
           (I := I) (M := M) α f)
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)‖ *
         ‖(toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)‖ :=
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)‖ :=
       mul_nonneg (norm_nonneg _) (norm_nonneg _)
     have h_abs_nn :
         0 ≤ |((fderiv ℝ
-              (Chart.smoothExtension
+              (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
                 (I := I) (M := M) α f)
               ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
               ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))| :=
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))| :=
       abs_nonneg _
     have h_pow_le := pow_le_pow_left₀ h_abs_nn h_op_bound 2
     refine h_pow_le.trans ?_
@@ -299,7 +295,7 @@ lemma chartSmoothExt_eq_zero_off_image_tsupport_local
     (α : M) {f : M → ℝ} {y : EuclN_E}
     (hy_off : y ∉ (toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) :
-    Chart.smoothExtension
+    Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
         (I := I) (M := M) α f y = 0 := by
   classical
   by_cases hy_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target
@@ -330,50 +326,50 @@ lemma wkpNorm_chartSmoothExt_pou_mul_le_wkpNormChart
     (α : M) {q : ℝ≥0∞} (hq_one : 1 ≤ q) (u : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 1 q
-        (Chart.smoothExtension
+        (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
           (I := I) (M := M) α
-          (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u x))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α) ≤
       wkpNormChart (I := I) (M := M) 1 q u := by
   classical
   have h_ae :
-      Chart.smoothExtension
+      Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
           (I := I) (M := M) α
-          (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u x)
         =ᵐ[volume.restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α)]
         DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u := by
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u := by
     refine (MeasureTheory.ae_restrict_iff'
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_measurableSet
         (I := I) (M := M) α)).mpr ?_
     refine Filter.Eventually.of_forall ?_
     intro y hy
     have hsymm_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-      rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_eq_preimage_symm
+      rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm
         (I := I) (M := M)] at hy
       exact hy
     change (if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
-        (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+        (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x)
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       else (0 : ℝ)) =
       DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
         (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u y
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u y
     rw [ite_eq_left hsymm_target]
     rfl
   have h_eq :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) 1 q
-          (Chart.smoothExtension
+          (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension
             (I := I) (M := M) α
-            (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+            (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) x * u x))
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α) =
@@ -381,7 +377,7 @@ lemma wkpNorm_chartSmoothExt_pou_mul_le_wkpNormChart
           (d := Module.finrank ℝ E) 1 q
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
             (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u)
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α) :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_congr_ae
@@ -396,7 +392,7 @@ lemma wkpNorm_chartSmoothExt_pou_mul_le_wkpNormChart
       (d := Module.finrank ℝ E) 1 q
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
         (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β u)
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) β u)
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) β)) α
 

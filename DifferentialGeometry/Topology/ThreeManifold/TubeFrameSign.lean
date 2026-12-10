@@ -134,7 +134,7 @@ theorem tubeFrame_orientation_eq_iff (a : T.Index) (z : S2)
     (T.tubeFrame a z b t).orientation = M.orientation.orientation (T.tube a (z, t)) ↔
       (T.tubeFrame a z b t').orientation = M.orientation.orientation (T.tube a (z, t')) := by
   let : PreconnectedSpace Interval := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
-  exact DifferentialGeometry.VectorBundle.frame_orientation_eq_iff
+  exact DifferentialGeometry.Topology.Orientation.VectorBundle.frame_orientation_eq_iff
     (tangentBundleCore (𝓡 3) M.Carrier) (by simp)
     (fun t : Interval => T.tube a (z, t))
     ((T.tube a).continuous.comp (continuous_const.prodMk continuous_id))

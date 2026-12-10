@@ -9,7 +9,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ChartLipschitz
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff _root_.Topology ENNReal
@@ -69,7 +69,7 @@ theorem locallyLipschitzOn_chart_mul
   have hrhoC : ContDiffOn ℝ ∞
       (fun z : P × E => rho ((extChartAt I alpha).symm z.2))
       (univ ×ˢ (extChartAt I alpha).target) := by
-    exact (Tensor.Coordinates.scalarOnE_contDiffOn alpha hrho).comp
+    exact (Coordinates.Fields.scalarOnE_contDiffOn alpha hrho).comp
       contDiffOn_snd (fun _ hz => hz.2)
   have hrhoL : LocallyLipschitzOn (S ×ˢ (extChartAt I alpha).target)
       (fun z : P × E => rho ((extChartAt I alpha).symm z.2)) := by
@@ -97,7 +97,7 @@ theorem locallyLipschitzOn_chart_prod_of_contMDiff
   have hraw : ContDiffOn ℝ 1
       (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2))
       (univ ×ˢ (extChartAt I alpha).target) :=
-    Tensor.Coordinates.scalarOnE_contDiffOn_prod (f := fun t x => ψ (t, x)) alpha hψ.contMDiffOn
+    Coordinates.Fields.scalarOnE_contDiffOn_prod (f := fun t x => ψ (t, x)) alpha hψ.contMDiffOn
   intro z hz
   have hat : ContDiffAt ℝ 1
       (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2)) z :=
@@ -109,4 +109,4 @@ theorem locallyLipschitzOn_chart_prod_of_contMDiff
 
 end
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ChartLipschitz

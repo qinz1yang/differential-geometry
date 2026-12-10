@@ -10,10 +10,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 def kap : ℝ := 4 / 5
 
@@ -71,7 +71,6 @@ theorem qOf_zOf {q : ℂ} (hq : q.re < ‖q‖) : qOf ‖q‖ (zOf q) = q := by
   · rw [qOf_im, hZ, zOf]
     field_simp [hd, hr]
 
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall
 
 def rho2 (x : EuclideanSpace ℝ (Fin 3)) : ℝ := x 0 ^ 2 + x 1 ^ 2
 
@@ -356,4 +355,4 @@ def edgeChart :
   contMDiffOn_toFun := contMDiffOn_edgeMap
   contMDiffOn_invFun := contMDiffOn_edgeInv
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorus
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

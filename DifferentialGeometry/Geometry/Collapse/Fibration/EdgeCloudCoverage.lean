@@ -15,7 +15,7 @@ noncomputable section
 
 open Set Function Metric
 open scoped ContDiff Topology ENNReal Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -27,22 +27,22 @@ section OwnCoordinate
 
 variable {κ : Type*}
 
-def blockAxisCoord (τ : κ) : BlockSpace (fun _ : κ => ℝ²) →L[ℝ] ℝ :=
+def blockAxisCoord (τ : κ) : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²) →L[ℝ] ℝ :=
   (EuclideanSpace.proj (0 : Fin 2)).comp
     ((WithLp.fstL 2 ℝ ℝ² ℝ).comp (PiLp.proj 2 (fun _ : κ => WithLp 2 (ℝ² × ℝ)) τ))
 
-theorem blockAxisCoord_apply (τ : κ) (z : BlockSpace (fun _ : κ => ℝ²)) :
+theorem blockAxisCoord_apply (τ : κ) (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)) :
     blockAxisCoord τ z = (z τ).fst 0 :=
   rfl
 
-theorem norm_blockAxisCoord_le [Fintype κ] (τ : κ) (z : BlockSpace (fun _ : κ => ℝ²)) :
+theorem norm_blockAxisCoord_le [Fintype κ] (τ : κ) (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)) :
     ‖blockAxisCoord τ z‖ ≤ ‖z‖ := by
   rw [blockAxisCoord_apply]
   calc ‖(z τ).fst 0‖ ≤ ‖(z τ).fst‖ := PiLp.norm_apply_le _ _
     _ ≤ ‖z τ‖ := WithLp.norm_fst_le (x := z τ)
     _ ≤ ‖z‖ := PiLp.norm_apply_le _ _
 
-theorem blockAxisCoord_axis (τ : κ) (z : BlockSpace (fun _ : κ => ℝ²)) {a m : ℝ}
+theorem blockAxisCoord_axis (τ : κ) (z : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : κ => ℝ²)) {a m : ℝ}
     (hz : z τ = WithLp.toLp 2 (planeAxis a, m)) : blockAxisCoord τ z = a := by
   rw [blockAxisCoord_apply, hz, planeAxis_apply]
   simp
@@ -53,8 +53,8 @@ section Coverage
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -97,7 +97,7 @@ theorem localization (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset) {p q 
     lt_of_mul_lt_mul_left hblk' hrj.le
   have hA : ‖planeAxis (L.edge.coord j.1 p)‖ ≤ 7 * Δ := by
     rw [norm_planeAxis]; exact hηp
-  obtain ⟨hζ, hv⟩ := norm_coordinate_sub_lt_of_block_dist he'0 (by linarith) hA hd
+  obtain ⟨hζ, hv⟩ := DifferentialGeometry.Geometry.Metric.norm_coordinate_sub_lt_of_block_dist he'0 (by linarith) hA hd
   rw [← map_sub, norm_planeAxis] at hv
   have hloc := marker_localization_lt he'0.le he'1 hΔ le_rfl
   have hv' : |L.edge.coord j.1 q - L.edge.coord j.1 p| < Δ / 10 := hv.trans hloc
@@ -123,7 +123,7 @@ theorem blockAxisCoord_projMap (j : L.edge.finite_centres.toFinset) {q : X}
   rw [hq, mul_one, ← map_smul, smul_eq_mul]
 
 theorem closed_test (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
-    (Φ : ℝ → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) (hsm : ContDiff ℝ 2 Φ)
+    (Φ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) (hsm : ContDiff ℝ 2 Φ)
     (hown : ∀ a, Φ a (cgpEdgeBlockTag L Z j) = WithLp.toLp 2 (planeAxis a, 1)) {Cd eg : ℝ}
     (hCd : 0 ≤ Cd) (heg : 0 ≤ eg) (hD2 : ∀ a, ‖iteratedFDeriv ℝ 2 Φ a‖ ≤ Cd)
     (hEG : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |L.edge.coord j.1 x| ≤ 8 * Δ →
@@ -138,8 +138,8 @@ theorem closed_test (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
         closedBall (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) r)
       ((AffineSubspace.mk' (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p)
           (LinearMap.range (fderiv ℝ Φ (L.edge.coord j.1 p) :
-            ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) :
-          Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
+            ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) :
+          Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
         closedBall (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) r) ≤
       ENNReal.ofReal (3 * (2 * (ρ j.1 * eg) + Cd / ρ j.1 * r ^ 2 / 2)) := by
   have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -158,7 +158,7 @@ theorem closed_test (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
     change blockAxisCoord (cgpEdgeBlockTag L Z j) (ρ j.1 • Φ ((ρ j.1)⁻¹ • u)) = u
     rw [map_smul, blockAxisCoord_axis _ _ (hown _), smul_eq_mul, smul_eq_mul, ← mul_assoc,
       mul_inv_cancel₀ hrj.ne', one_mul]
-  have hHD := hausdorffDist_coordinate_graph_coverage_le (cgpProjMap L Z (cgpEdgeProjectionTags L Z))
+  have hHD := DifferentialGeometry.Geometry.Metric.Approximation.hausdorffDist_coordinate_graph_coverage_le (cgpProjMap L Z (cgpEdgeProjectionTags L Z))
     (fun q => ρ j.1 * L.edge.coord j.1 q)
     {q : X | q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |L.edge.coord j.1 q| ≤ 8 * Δ ∧
       cgpHeight L q ≤ 8 * Δ}
@@ -223,7 +223,7 @@ theorem coverage_point (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {Γ Sg eg Cd : ℝ} (hΓ : 0 < Γ) (hS : 0 < Sg)
     (hSΓ : Sg < Γ / 200) (hCd : 0 < Cd) (hSC : Cd * Sg < Γ ^ 3 / 100) (heg : 0 ≤ eg)
     (hegΓ : eg < Γ * Sg / 100) (j : L.edge.finite_centres.toFinset)
-    (Φ : ℝ → BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) (hsm : ContDiff ℝ 2 Φ)
+    (Φ : ℝ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)) (hsm : ContDiff ℝ 2 Φ)
     (hown : ∀ a, Φ a (cgpEdgeBlockTag L Z j) = WithLp.toLp 2 (planeAxis a, 1))
     (hD2 : ∀ a, ‖iteratedFDeriv ℝ 2 Φ a‖ ≤ Cd)
     (hEG : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |L.edge.coord j.1 x| ≤ 8 * Δ →
@@ -238,8 +238,8 @@ theorem coverage_point (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         ball (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) (Sg * ρ p' / Γ))
       ((AffineSubspace.mk' (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p)
           (LinearMap.range (fderiv ℝ Φ (L.edge.coord j.1 p) :
-            ℝ →ₗ[ℝ] BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) :
-          Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
+            ℝ →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) :
+          Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) ∩
         ball (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) (Sg * ρ p' / Γ)) ≤
       ENNReal.ofReal (Γ * (Sg * ρ p')) := by
   have hj := (Set.Finite.mem_toFinset _).mp j.2

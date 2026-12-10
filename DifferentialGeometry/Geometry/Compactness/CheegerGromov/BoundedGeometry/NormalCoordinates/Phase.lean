@@ -11,17 +11,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData
 
-open Bundle Set
-open scoped _root_.Manifold ContDiff ENNReal NNReal _root_.Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open _root_.Bundle Set
+open scoped _root_.Manifold ContDiff ENNReal NNReal _root_.Topology _root_.Bundle
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -30,23 +28,23 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-namespace BoundedGeometryNormalChartData
+
 
 def phaseRadius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) (R : Real) : Real :=
   d.ratio * hd.mu R / 4
 
 theorem phaseRadius_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) (R : Real) :
     0 < d.phaseRadius R := by
   exact div_pos (mul_pos d.ratio_pos (hd.mu_pos R)) (by norm_num)
 
 theorem phaseRadius_metric
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) {k : Nat} {x : (X.obj k).M}
     {R : Real} (hx : hd.dist k x (X.obj k).basepoint ≤ R) :
@@ -70,7 +68,7 @@ theorem phaseRadius_metric
       (mul_le_mul_of_nonneg_left (hd.mu_antitone hx) d.ratio_pos.le)
 
 theorem phaseRadius_chart
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) {k : Nat} {x : (X.obj k).M}
     {R : Real} (hx : hd.dist k x (X.obj k).basepoint ≤ R) :
@@ -93,7 +91,7 @@ theorem phaseRadius_chart
     (by norm_num)
 
 def phaseK
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) (R : NNReal) : NNReal where
   val := (6 * (d.metricC 1) ^ 2 + 3 * d.metricC 2) * (R : Real) ^ 2 +
@@ -109,7 +107,7 @@ def phaseK
         R.coe_nonneg)
 
 theorem chartPhaseK_eq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) (k : Nat) (x : (X.obj k).M)
     (R : NNReal) :
@@ -118,7 +116,7 @@ theorem chartPhaseK_eq
     letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     letI : T2Space (TangentBundle I (X.obj k).M) :=
       (X.obj k).t2TangentBundle
-    chartPhaseK (X.obj k).metric (d.metricBounds k x) R = d.phaseK R := by
+    NormalCoordinates.Phase.chartPhaseK (X.obj k).metric (d.metricBounds k x) R = d.phaseK R := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -128,7 +126,7 @@ theorem chartPhaseK_eq
   rfl
 
 theorem phaseErr_lt_ev
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd)
     {eps : NNReal} (heps : 0 < eps) :
@@ -143,10 +141,10 @@ theorem phaseErr_lt_ev
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let b₀ := d.metricBounds 0 x₀
   with_unfolding_all
-    exact chartPhaseErr_lt_ev (I := I) Y.metric b₀ heps
+    exact NormalCoordinates.Phase.chartPhaseErr_lt_ev (I := I) Y.metric b₀ heps
 
 theorem exists_phase_scale
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) :
     let N : NNReal :=
@@ -339,10 +337,10 @@ theorem exists_phase_scale
   exact ⟨q, rfl, hqRadius, hqAcc, herrOut, hinvErr, hδlower⟩
 
 theorem exists_min_scale
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M) :
@@ -374,9 +372,9 @@ theorem exists_min_scale
             letI : T2Space (TangentBundle I (X.obj k).M) :=
               (X.obj k).t2TangentBundle
             ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-              IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
+              NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
                   x q δ e (c := d.chart k x) ∧
-                NormalDiagFence (I := I) (X.obj k) x q e
+                NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
                   (c := d.chart k x) ∧
                 ApproximatesLinearOn
                   (e.symm : E × E → E × E)
@@ -446,12 +444,12 @@ theorem exists_min_scale
         (2 / 3 : Real) * (q : Real) := by
     simpa only [b, metricBounds] using hqAcc
   have herr' : PhaseFlow.phaseErr
-      (chartPhaseK (X.obj k).metric b (2 * q)) <
+      (NormalCoordinates.Phase.chartPhaseK (X.obj k).metric b (2 * q)) <
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹ := by
     simpa only [b, d.chartPhaseK_eq] using herr
   obtain ⟨δ', e, _hδ', hδ'eq, hdiag, hfence, hinvApprox⟩ :=
-    exists_chart_diag_of (I := I) (X.obj k) (hcomplete.complete k)
+    NormalCoordinates.Phase.exists_chart_diag_of (I := I) (X.obj k) (hcomplete.complete k)
       (hconn k) x c b hrMetric hrQuarter q hq hqWide hqAcc' herr'
   have hδ'eq' : δ' = δ := by
     simpa only [δ, b, d.chartPhaseK_eq] using hδ'eq
@@ -469,10 +467,10 @@ theorem exists_min_scale
   simpa only [b, d.chartPhaseK_eq] using hinvApprox
 
 theorem exists_diag_inv
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -501,9 +499,9 @@ theorem exists_diag_inv
         letI : T2Space (TangentBundle I (X.obj k).M) :=
           (X.obj k).t2TangentBundle
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
+          NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
               x q δ e (c := d.chart k x) ∧
-            NormalDiagFence (I := I) (X.obj k) x q e
+            NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
               (c := d.chart k x) ∧
             ApproximatesLinearOn
               (e.symm : E × E → E × E)
@@ -526,7 +524,7 @@ theorem exists_diag_inv
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let b₀ := d.metricBounds 0 x₀
   obtain ⟨q, hq, hqWide, hqAccel₀, herr₀, hinvErr⟩ :=
-    exists_chart_biq_inv (I := I) Y.metric b₀ (d.phaseRadius_pos R)
+    NormalCoordinates.Phase.exists_chart_biq_inv (I := I) Y.metric b₀ (d.phaseRadius_pos R)
   have hqAccel :
       3 * d.metricC 1 * (2 * (q : Real)) ^ 2 ≤
         (2 / 3 : Real) * (q : Real) := by
@@ -574,12 +572,12 @@ theorem exists_diag_inv
         (2 / 3 : Real) * (q : Real) := by
     simpa only [b, metricBounds] using hqAccel
   have herr' : PhaseFlow.phaseErr
-      (chartPhaseK (X.obj k).metric b (2 * q)) <
+      (NormalCoordinates.Phase.chartPhaseK (X.obj k).metric b (2 * q)) <
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹ := by
     simpa only [b, d.chartPhaseK_eq] using herr
   obtain ⟨δ', e, hδ', hδ'eq, hdiag, hfence, hinvApprox⟩ :=
-    exists_chart_diag_of (I := I) (X.obj k) (hcomplete.complete k)
+    NormalCoordinates.Phase.exists_chart_diag_of (I := I) (X.obj k) (hcomplete.complete k)
       (hconn k) x c b hrMetric hrQuarter q hq hqWide hqAccel' herr'
   have hδ'eq' : δ' = δ := by
     simpa only [δ, b, d.chartPhaseK_eq] using hδ'eq
@@ -588,10 +586,10 @@ theorem exists_diag_inv
   · simpa only [b, d.chartPhaseK_eq] using hinvApprox
 
 theorem exists_uniform_diag
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -614,9 +612,9 @@ theorem exists_uniform_diag
         letI : T2Space (TangentBundle I (X.obj k).M) :=
           (X.obj k).t2TangentBundle
         ∃ e : OpenPartialHomeomorph (E × E) (E × E),
-          IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
+          NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) (hcomplete.complete k)
               x q δ e (c := d.chart k x) ∧
-            NormalDiagFence (I := I) (X.obj k) x q e
+            NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
               (c := d.chart k x) := by
   obtain ⟨q, δ, hq, hqRadius, hδ, hδeq, _hinvErr, hall⟩ :=
     d.exists_diag_inv hcomplete hconn R
@@ -624,7 +622,7 @@ theorem exists_uniform_diag
     obtain ⟨e, he, hfence, _hinvApprox⟩ := hall k x hx
     exact ⟨e, he, hfence⟩⟩
 
-end BoundedGeometryNormalChartData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData

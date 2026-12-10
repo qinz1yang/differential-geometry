@@ -15,26 +15,25 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter Topology
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 private theorem edgeSet_inter_level_eq_vertical_OBD {W : CompactCarrier.{0}} {m : ℕ}
-    {Et : BoundaryTori W m} (A : SmoothDecompositionGeometry W Et) (cut : CutChoice A)
+    {Et : Geometrization.GraphPresentation.BoundaryTori W m} (A : SmoothDecompositionGeometry W Et) (cut : CutChoice A)
     (F : EdgeCutFacts A cut) (ratio : W.Carrier → ℝ) (level : ℝ)
     (hheight : ∀ x : A.edge.parent, A.edge.height x = ratio x)
     (hlevel : A.edge.level = level) :
@@ -214,15 +213,15 @@ end RimCore
 end DifferentialGeometry.Geometry.Collapse
 namespace DifferentialGeometry.Geometry.Collapse
 
-namespace BoundaryStage
+
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -234,35 +233,35 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {M : BoundaryCompletion W g}
   {Bscale : BoundaryScale W g w Λ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
-  {Φ : Slots P M F} {D : AugmentedData P M Bscale F Φ}
-  {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
+  {Φ : BoundaryStage.Slots P M F} {D : BoundaryStage.AugmentedData P M Bscale F Φ}
+  {Γ Sg eg : Fin 3 → ℝ} {DP : BoundaryStage.AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
+local notation "BI" => BoundaryStage.BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
 local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
 
-namespace BoundaryRimCore
+
 
 theorem edgeSet_inter_M₃_eq_vertical
-    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
-    {dec : BoundaryDecompositionSourceBufferedFive C.toChain}
-    {zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec}
-    (G : BoundaryStageGeometryOfBufferedDecomposition zc)
-    (geom : BoundaryGeometricExportsSourceBufferedFive C.toChain dec)
+    (C : BoundaryStage.WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    {dec : BoundaryStage.BoundaryDecompositionSourceBufferedFive C.toChain}
+    {zc : BoundaryStage.BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec}
+    (G : BoundaryStage.BoundaryStageGeometryOfBufferedDecomposition zc)
+    (geom : BoundaryStage.BoundaryGeometricExportsSourceBufferedFive C.toChain dec)
     (F : EdgeCutFacts G.stageGeometry G.cut) :
     G.cut.edgeSet ∩ G.cut.M₃ = (edgeBundleOfCut G.stageGeometry G.cut F).vertical := by
   have h1 : G.cut.edgeSet ∩ G.cut.M₃ = dec.slim.verticalFace := by
     exact (congrArg₂ (fun s t : Set W.Carrier => s ∩ t)
-      (BoundaryStageChainWithBounds.cut_edgeSet_eq (C := C.toChain) G) (BoundaryStageChainWithBounds.cut_M₂_M₃_eq (C := C.toChain) G).2).trans geom.pieces.2.2.2.2.1
+      (BoundaryStage.cut_edgeSet_eq (C := C.toChain) G) (BoundaryStage.cut_M₂_M₃_eq (C := C.toChain) G).2).trans geom.pieces.2.2.2.2.1
   have h2 : dec.slim.verticalFace =
       G.cut.edgeSet ∩ {y | C.toChain.heightRatio y = 4 * Δ} :=
     congrArg (fun E : Set W.Carrier => E ∩ {y | C.toChain.heightRatio y = 4 * Δ})
-      (BoundaryStageChainWithBounds.cut_edgeSet_eq (C := C.toChain) G).symm
+      (BoundaryStage.cut_edgeSet_eq (C := C.toChain) G).symm
   exact h1.trans (h2.trans (edgeSet_inter_level_eq_vertical_OBD G.stageGeometry G.cut F
     C.toChain.heightRatio (4 * Δ) G.edge_height G.edge_level))
 
-end BoundaryRimCore
 
-end BoundaryStage
+
+
 
 end DifferentialGeometry.Geometry.Collapse

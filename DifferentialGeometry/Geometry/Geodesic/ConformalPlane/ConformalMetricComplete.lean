@@ -15,8 +15,8 @@ open scoped ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianMetricComplete_conformal {ρt : ℂ → ℝ} (hρt : ∀ z, 0 < ρt z)
     (hf : ContDiff ℝ ∞ (fun z => Real.log (ρt z))) {δ : ℝ} (hδ : 0 < δ)
     (hδρ : ∀ z, δ ≤ ρt z) :

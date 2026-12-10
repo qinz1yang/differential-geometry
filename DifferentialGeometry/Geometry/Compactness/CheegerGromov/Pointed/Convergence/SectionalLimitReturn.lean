@@ -10,10 +10,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open Set Filter
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH uF uG
@@ -27,8 +27,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem exists_sectional_nonneg_of_bounded_geometry_limit
     (p : M) (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hcomplete : SeqMetricComplete (I := I) (pointedMetricSeq p gSeq))
-    (hgeom : SeqBoundedGeometry (I := I) (pointedMetricSeq p gSeq))
-    (hinj : BaseInjBound (I := I) (pointedMetricSeq p gSeq))
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) (pointedMetricSeq p gSeq))
+    (hinj : Bounds.BaseInjBound (I := I) (pointedMetricSeq p gSeq))
     (D : ℝ)
     (hdiam : ∀ n (x y : M), riemannianEDistOf (I := I) (gSeq n) x y ≤ ENNReal.ofReal D)
     (ε : ℕ → ℝ) (hεlim : Tendsto ε atTop (𝓝 0))
@@ -43,17 +43,17 @@ theorem exists_sectional_nonneg_of_bounded_geometry_limit
   let : T2Space L.M := L.t2
   obtain ⟨hcpt, -, e, hconv⟩ := hgauge
   have hL : SectionalBoundedBelow L.metric 0 :=
-    sectional_nonneg_of_metricCInfConvergenceOnCompacts L.metric
-      (fun n => Diffeomorph.pullbackMetricCross (gSeq (f n)) (e n)) (fun n => ε (f n))
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.sectional_nonneg_of_metricCInfConvergenceOnCompacts L.metric
+      (fun n => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (gSeq (f n)) (e n)) (fun n => ε (f n))
       (hεlim.comp hf.tendsto_atTop) hconv
-      (fun n => sectionalBoundedBelow_pullbackMetricCross (gSeq (f n)) (e n) (hsec (f n)))
-  exact exists_sectionalBoundedBelow_of_diffeomorph (e 0).symm L.metric hL
+      (fun n => Curvature.Naturality.Pullback.sectionalBoundedBelow_pullbackMetricCross (gSeq (f n)) (e n) (hsec (f n)))
+  exact Curvature.Naturality.Pullback.exists_sectionalBoundedBelow_of_diffeomorph (e 0).symm L.metric hL
 
 theorem exists_sectional_nonneg_of_bounded_geometry_limit_of_exp_error
     (p : M) (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hcomplete : SeqMetricComplete (I := I) (pointedMetricSeq p gSeq))
-    (hgeom : SeqBoundedGeometry (I := I) (pointedMetricSeq p gSeq))
-    (hinj : BaseInjBound (I := I) (pointedMetricSeq p gSeq))
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) (pointedMetricSeq p gSeq))
+    (hinj : Bounds.BaseInjBound (I := I) (pointedMetricSeq p gSeq))
     (D : ℝ)
     (hdiam : ∀ n (x y : M), riemannianEDistOf (I := I) (gSeq n) x y ≤ ENNReal.ofReal D)
     (ε : ℕ → ℝ) (hεlim : Tendsto ε atTop (𝓝 0)) (C B t : ℝ)
@@ -72,8 +72,8 @@ theorem exists_sectional_nonneg_of_bounded_geometry_limit_of_diffeomorph
     (Ψ : W ≃ₘ⟮J, I⟯ M)
     (p : M) (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hcomplete : SeqMetricComplete (I := I) (pointedMetricSeq p gSeq))
-    (hgeom : SeqBoundedGeometry (I := I) (pointedMetricSeq p gSeq))
-    (hinj : BaseInjBound (I := I) (pointedMetricSeq p gSeq))
+    (hgeom : Bounds.SeqBoundedGeometry (I := I) (pointedMetricSeq p gSeq))
+    (hinj : Bounds.BaseInjBound (I := I) (pointedMetricSeq p gSeq))
     (D : ℝ)
     (hdiam : ∀ n (x y : M), riemannianEDistOf (I := I) (gSeq n) x y ≤ ENNReal.ofReal D)
     (ε : ℕ → ℝ) (hεlim : Tendsto ε atTop (𝓝 0))
@@ -81,8 +81,8 @@ theorem exists_sectional_nonneg_of_bounded_geometry_limit_of_diffeomorph
     ∃ h : SmoothRiemannianMetric J W, SectionalBoundedBelow h 0 := by
   obtain ⟨hM, hhM⟩ := exists_sectional_nonneg_of_bounded_geometry_limit p gSeq hcomplete hgeom
     hinj D hdiam ε hεlim hsec
-  exact exists_sectionalBoundedBelow_of_diffeomorph Ψ hM hhM
+  exact Curvature.Naturality.Pullback.exists_sectionalBoundedBelow_of_diffeomorph Ψ hM hhM
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

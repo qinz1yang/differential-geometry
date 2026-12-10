@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [I.Boundaryless] [T2Space M] [DecidableEq Idx] [CompleteSpace E] [FiniteDimensional ℝ E] in
 private theorem endomorphism_isometry_of_gram
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x))
     (ι : MatrixComp M Idx) {c t : ℝ}
     (hgram : ∀ x i j,
@@ -62,7 +62,7 @@ private theorem endomorphism_isometry_of_gram
 
 omit [I.Boundaryless] [T2Space M] [DecidableEq Idx] [CompleteSpace E] in
 private theorem endomorphism_bijective_of_gram
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x))
     (ι : MatrixComp M Idx) {c t : ℝ}
     (hgram : ∀ x i j,
@@ -84,7 +84,7 @@ private theorem endomorphism_bijective_of_gram
     (f := (uhlenbeckEndomorphismAt (basisAt x) ι t).toLinearMap)).mp hinj⟩
 
 theorem exists_uhlenbeck_isometry_eq_endomorphism_on_Icc
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {c b : ℝ} (hcb : c < b)
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x))
     (ι : MatrixComp M Idx)
@@ -141,7 +141,7 @@ theorem exists_uhlenbeck_isometry_eq_endomorphism_on_Icc
     rfl
   · exact hι.congr fun p hp => congrArg (TotalSpace.mk p.2) (hU p.1 hp.1 p.2)
   · intro t ht x v
-    let D₀ := RealTimeInterval.closed c b hcb.le
+    let D₀ := Analysis.TimeInterval.RealTimeInterval.closed c b hcb.le
     let S₀ := S
     have hmat : FrameRicciODEInFrameOn (D := D₀) ι
         (uhlenbeckRupOfSolution S₀ (solutionInverseMetricComponents S₀ basisAt)

@@ -18,7 +18,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def sphereCertificateVertex (k : Fin 2) :
-    Vertex (NoCuts.carrier standardThreeSphereLift.{u}) :=
+    Vertex (Geometrization.carrier standardThreeSphereLift.{u}) :=
   .zero (standardS3HemispherePiece (k == 1)) (.ball (standardS3HemisphereBall (k == 1)))
 
 def sphereCertificateSide (b : Bool) : Fin 2 :=
@@ -28,10 +28,10 @@ def sphereCertificateFaceKind (f : Fin 2) : FaceKind 0 0 1 :=
   .sphereSeam 0 (f == 0)
 
 def standardSphereCertificate :
-    DecompositionCertificate (NoCuts.carrier standardThreeSphereLift.{u})
-      (BoundaryTori.empty (NoCuts.carrier standardThreeSphereLift.{u})) where
+    DecompositionCertificate (Geometrization.carrier standardThreeSphereLift.{u})
+      (Geometrization.GraphPresentation.BoundaryTori.empty (Geometrization.carrier standardThreeSphereLift.{u})) where
   external_exhausted := by
-    rw [BoundaryTori.empty_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact closedCarrier_boundary_eq_empty _
   vertexCount := 2
   vertex := sphereCertificateVertex
@@ -209,8 +209,8 @@ def standardSphereCertificate :
   sphereSeam_handle_disjoint c h := h.elim0
 
 theorem exists_standardSphereCertificate :
-    ∃ D : DecompositionCertificate (NoCuts.carrier standardThreeSphereLift.{u})
-        (BoundaryTori.empty (NoCuts.carrier standardThreeSphereLift.{u})),
+    ∃ D : DecompositionCertificate (Geometrization.carrier standardThreeSphereLift.{u})
+        (Geometrization.GraphPresentation.BoundaryTori.empty (Geometrization.carrier standardThreeSphereLift.{u})),
       D.vertexCount = 2 ∧ D.sphereSeamCount = 1 ∧ D.faceCount = 2 ∧
         D.handleCount = 0 ∧ D.edgeCircleCount = 0 ∧ D.torusSeamCount = 0 ∧
         D.arcFaceCount = 0 ∧ D.loopFaceCount = 0 :=

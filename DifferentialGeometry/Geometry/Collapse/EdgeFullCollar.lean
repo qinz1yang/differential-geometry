@@ -14,19 +14,19 @@ noncomputable section
 
 open Set Metric Bundle Manifold
 open scoped Manifold ContDiff Topology NNReal RealInnerProductSpace
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 open ContinuousLinearMap
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem planeReferenceIsometry_symm_single_zero (c : ℝ) :
     planeReferenceIsometry.symm (EuclideanSpace.single 0 c) = WithLp.toLp 2 (c, (0 : ℝ)) := by
@@ -228,8 +228,8 @@ end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH uM uY
 
@@ -250,7 +250,7 @@ theorem exists_edge_full_collar_parameters {β γ : ℝ} (hβ : 0 < β) (hβγ :
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
         (Y : Type uY) [MetricSpace Y] (p : M) (y₀ : Y)
-        (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
+        (α : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
         (Q : M → WithLp 2 (ℝ × ℝ)) (A : Set M) (ρ F f : M → ℝ) (O : Set M),
       (∀ z ∈ ball p (10000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2)) →
       (∀ z ∈ ball p b⁻¹, SectionalBoundedBelowAt g z (-b ^ 2)) →
@@ -282,7 +282,7 @@ theorem exists_edge_full_collar_parameters {β γ : ℝ} (hβ : 0 < β) (hβγ :
       ∀ x ∈ ball p (100 * Δ), |f x| ≤ 10 * Δ → Δ / 10 ≤ F x / ρ x → F x / ρ x ≤ 10 * Δ →
       ∃ hq : 99 / 100 ≤ ρ x ∧ ρ x ≤ 101 / 100,
         (letI := mM.rescale (ρ x)⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq.1));
-          ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+          ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
             ∀ y, Φ.toFun y = @planeComparisonMap M mM Q p x Δ (ρ x) y) ∧
         let J := Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ z]
         ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ J (ball x (300 * ρ x)) ∧
@@ -425,7 +425,7 @@ theorem exists_edge_full_collar_parameters {β γ : ℝ} (hβ : 0 < β) (hβγ :
     obtain ⟨h0lo, h0hi, hslope⟩ := edgeTangentialAnchor_slope hθpos hθ1 hθΔ hτθ hdist hx15
       (hanch 0).1 hxy hanchor0
     have hd0 : 0 < dist y (anchors 0) := by linarith
-    obtain ⟨v₀, hv₀1, hv₀end⟩ := soul_unit_minimizing_initial g hEnorm y (anchors 0) hd0
+    obtain ⟨v₀, hv₀1, hv₀end⟩ := Exponential.soul_unit_minimizing_initial g hEnorm y (anchors 0) hd0
     have hv₀ : v₀ ∈ minimizingDirectionsTo g hEnorm {anchors 0} y := by
       refine ⟨hv₀1, ?_⟩
       rw [Metric.infDist_singleton, hv₀end]
@@ -447,7 +447,7 @@ theorem exists_edge_full_collar_parameters {β γ : ℝ} (hβ : 0 < β) (hβγ :
         norm_num only [zero_pow, zero_add]
         exact Real.sqrt_sq (by positivity : 0 ≤ Δ / 40)) hanchor1
     have hd1 : 0 < dist y (anchors 1) := by linarith
-    obtain ⟨v₁, hv₁1, hv₁end⟩ := soul_unit_minimizing_initial g hEnorm y (anchors 1) hd1
+    obtain ⟨v₁, hv₁1, hv₁end⟩ := Exponential.soul_unit_minimizing_initial g hEnorm y (anchors 1) hd1
     have hv₁ : v₁ ∈ minimizingDirectionsTo g hEnorm {anchors 1} y := by
       refine ⟨hv₁1, ?_⟩
       rw [Metric.infDist_singleton, hv₁end]

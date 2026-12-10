@@ -13,8 +13,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Window
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 open Filter
@@ -38,7 +38,7 @@ theorem exists_ancient_locally_uniform_subsequence
         metricDerivNorm (I := I) a (gSeq k s) (gSeq k t) gRef x ≤ L * |s - t|)
     (hbdd : ∀ (ρ : ℕ → ℕ), StrictMono ρ → ∀ t : ℝ, t ≤ 0 → ∀ q : ℕ,
       ∀ K : Set M, IsCompact K → ∃ C : ℝ, ∀ k : ℕ, ∀ z : M, z ∈ K →
-        metricCovDerivNorm (I := I) q (gSeq (ρ k) t) gRef z ≤ C)
+        Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq (ρ k) t) gRef z ≤ C)
     (hlow : ∀ (ρ : ℕ → ℕ), StrictMono ρ → ∀ t : ℝ, t ≤ 0 → ∃ c : ℝ, 0 < c ∧
       ∀ (k : ℕ) (x : M) (v : TangentSpace I x),
         c * gRef.inner x v v ≤ (gSeq (ρ k) t).inner x v v) :
@@ -47,7 +47,7 @@ theorem exists_ancient_locally_uniform_subsequence
         ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
           metricDerivNormSupOn (I := I) K p (gSeq (φ k) t) (gInf t) gRef < ε := by
   classical
-  obtain ⟨φ, hφ, hW⟩ := exists_ancient_window_subsequence (I := I) hne gSeq gRef hgLip hbdd hlow
+  obtain ⟨φ, hφ, hW⟩ := Compactness.CheegerGromov.Pointed.exists_ancient_window_subsequence (I := I) hne gSeq gRef hgLip hbdd hlow
   choose G hG using hW
   have hAt : ∀ t : ℝ, t ≤ 0 → ∃ g : SmoothRiemannianMetric I M,
       ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
@@ -60,7 +60,7 @@ theorem exists_ancient_locally_uniform_subsequence
     refine ⟨k0, fun k hk a ha x hx => ?_⟩
     have hmem : t ∈ Set.Icc (-(n : ℝ)) 0 := ⟨by linarith, ht⟩
     exact lt_of_le_of_lt
-      (derivNorm_le_sup (I := I) (a := a) (p := p) hK ha (gSeq (φ k) t) (G n t) gRef hx)
+      (Convergence.CovariantDerivative.derivNorm_le_sup (I := I) (a := a) (p := p) hK ha (gSeq (φ k) t) (G n t) gRef hx)
       (hk0 k hk t hmem)
   let gInf : ℝ → SmoothRiemannianMetric I M := fun t =>
     if ht : t ≤ 0 then Classical.choose (hAt t ht) else gRef
@@ -88,7 +88,7 @@ theorem exists_ancient_locally_uniform_subsequence
       obtain ⟨k0, hk0⟩ := hgInf t ht.2 K hK p (ε / 2) (by positivity)
       refine ⟨k0, fun k hk => ?_⟩
       have hb : metricDerivNormSupOn (I := I) K p (gSeq (φ k) t) (gInf t) gRef ≤ ε / 2 :=
-        metricDerivNormSupOn_le_of_forall (I := I) K p (gSeq (φ k) t) (gInf t) gRef (ε / 2)
+        Convergence.Time.metricDerivNormSupOn_le_of_forall (I := I) K p (gSeq (φ k) t) (gInf t) gRef (ε / 2)
           (by positivity) (fun a ha x' hx' => le_of_lt (hk0 k hk a ha x' hx'))
       linarith
     exact tendsto_nhds_unique h1 h2
@@ -96,11 +96,11 @@ theorem exists_ancient_locally_uniform_subsequence
   obtain ⟨k0, hk0⟩ := hG n K hK p ε hε
   exact ⟨k0, fun k hk t ht => by simpa only [huniq n t ht] using hk0 k hk t ht⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Window
+
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Window
+
 
 open Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -138,5 +138,5 @@ noncomputable def comp {gSeq : Nat → Real → SmoothRiemannianMetric I M}
     exact ⟨k0, fun k hk t ht => hk0 (ψ k) (le_trans hk (hψ.id_le k)) t ht⟩
 
 end AncientMetricSubsequence
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.Window

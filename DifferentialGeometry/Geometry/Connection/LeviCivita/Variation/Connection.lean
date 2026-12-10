@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Connection
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -34,14 +34,14 @@ variable {u : Set M}
 variable {u : Set M}
 
 def connectionDifferenceVec
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base var : Real) (x : M) (i j : Idx) : TangentSpace I x :=
   (G.connection var (frame j) x) (frame i x) -
     (G.connection base (frame j) x) (frame i x)
 
 def connectionDifferenceLow
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (metricTime base var : Real) (x : M) (i j l : Idx) : Real :=
   (G.metric metricTime).inner x
@@ -49,7 +49,7 @@ def connectionDifferenceLow
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [Fintype Idx] in
 @[simp] theorem connectionDifferenceVec_self
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base : Real) (x : M) (i j : Idx) :
     connectionDifferenceVec (I := I) G frame base base x i j = 0 := by
@@ -57,14 +57,14 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [Fintype Idx] in
 @[simp] theorem connectionDifferenceLow_self
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (metricTime base : Real) (x : M) (i j l : Idx) :
     connectionDifferenceLow (I := I) G frame metricTime base base x i j l = 0 := by
   simp [connectionDifferenceLow]
 
 def metricCovAtBase
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base var : Real) (x : M) (d a b : Idx) : Real :=
   mvfderiv (I := I)
@@ -95,7 +95,7 @@ def metricTraceCovAt
   ∑ p : Idx, ∑ l : Idx, gInv x p l * metricCovDerivDt x j p l
 
 def metricCovVarOn
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base : Real) (u : Set M)
     (metricCovDerivDt : M -> Idx -> Idx -> Idx -> Real) : Prop :=
@@ -107,7 +107,7 @@ def metricCovVarOn
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [Fintype Idx] in
 theorem metricCovAtBase_symm
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base var : Real) (x : M) (d a b : Idx) :
     metricCovAtBase (I := I) G frame base var x d a b =
@@ -127,7 +127,7 @@ theorem metricCovAtBase_symm
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [Fintype Idx] in
 theorem metricCovVar_symm
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base : Real) (u : Set M)
     (metricCovDerivDt : M -> Idx -> Idx -> Idx -> Real)
@@ -146,7 +146,7 @@ theorem metricCovVar_symm
   exact h₁.unique (h₂.congr_of_eventuallyEq hEq)
 
 def metricVarOn
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base : Real) (u : Set M)
     (metricDot : M -> Idx -> Idx -> Real) : Prop :=
@@ -158,7 +158,7 @@ def metricVarOn
 
 def metricDotFrame
     (metricVariation :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (x : M) (a b : Idx) : Real :=
@@ -171,7 +171,7 @@ theorem metricVar_path
     (path : DifferentialGeometry.Geometry.Connection.MetricPotentialVariationPath (I := I) g
       potential)
     (metricVariation :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (potentialVariation : M -> Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -187,7 +187,7 @@ theorem metricVar_path
     hpath.metric_deriv x (frame a x) (frame b x)
 
 def metricExtDtOn
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base : Real) (u : Set M)
     (metricDot : M -> Idx -> Idx -> Real) : Prop :=
@@ -202,7 +202,7 @@ def metricExtDtOn
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [Fintype Idx] in
 theorem metricExtDt_of_fixedBase
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base : Real) (u : Set M)
     (metricDot : M -> Idx -> Idx -> Real)
@@ -220,7 +220,7 @@ theorem metricExtDt_of_fixedBase
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [Fintype Idx] in
 theorem metricExtDt_of_fixedBaseRegular
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base : Real) (u : Set M)
     (metricDot : M -> Idx -> Idx -> Real)
@@ -246,10 +246,10 @@ def dotCovAt
     (x : M) (d a b : Idx) : Real :=
   mvfderiv (I := I) (fun y : M => metricDot y a b) x (frame d x) -
     (∑ p : Idx,
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame cov frame hframe x d a p *
+      DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame cov frame hframe x d a p *
         metricDot x p b) -
     (∑ p : Idx,
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame cov frame hframe x d b p *
+      DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame cov frame hframe x d b p *
         metricDot x a p)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [Fintype Idx] in
@@ -262,7 +262,7 @@ private theorem localFrame_mdiffAt
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricVarConnLeft
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (base : Real)
@@ -274,13 +274,13 @@ private theorem metricVarConnLeft
         (G.metric s).inner x
           ((G.connection base (frame a) x) (frame d x)) (frame b x))
       (∑ p : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection base) frame hframe x d a p *
           metricDot x p b)
       base := by
   classical
   let Γ : Idx -> Real := fun p =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
       (G.connection base) frame hframe x d a p
   have hcov :
       (G.connection base (frame a) x) (frame d x) =
@@ -318,7 +318,7 @@ private theorem metricVarConnLeft
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricVarConnRight
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (base : Real)
@@ -330,13 +330,13 @@ private theorem metricVarConnRight
         (G.metric s).inner x (frame a x)
           ((G.connection base (frame b) x) (frame d x)))
       (∑ p : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection base) frame hframe x d b p *
           metricDot x a p)
       base := by
   classical
   let Γ : Idx -> Real := fun p =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
       (G.connection base) frame hframe x d b p
   have hcov :
       (G.connection base (frame b) x) (frame d x) =
@@ -374,7 +374,7 @@ private theorem metricVarConnRight
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem covDtEqDotCov
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (base : Real)
@@ -412,7 +412,7 @@ theorem covDtEqDotCov
         HasDerivAt
           (fun s : Real => (G.metric s).inner x Ca (frame b x))
           (∑ p : Idx,
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection base) frame hframe x d a p *
               metricDot x p b)
           base := by
@@ -421,7 +421,7 @@ theorem covDtEqDotCov
         HasDerivAt
           (fun s : Real => (G.metric s).inner x (frame a x) Cb)
           (∑ p : Idx,
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection base) frame hframe x d b p *
               metricDot x a p)
           base := by
@@ -443,7 +443,7 @@ theorem covDtEqDotCov
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricCovVar_ext
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (base : Real)
@@ -477,7 +477,7 @@ theorem metricCovVar_ext
         HasDerivAt
           (fun s : Real => (G.metric s).inner x Ca (frame b x))
           (∑ p : Idx,
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection base) frame hframe x d a p *
               metricDot x p b)
           base := by
@@ -486,7 +486,7 @@ theorem metricCovVar_ext
         HasDerivAt
           (fun s : Real => (G.metric s).inner x (frame a x) Cb)
           (∑ p : Idx,
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection base) frame hframe x d b p *
               metricDot x a p)
           base := by
@@ -502,7 +502,7 @@ theorem metricCovVar_ext
 omit [Fintype Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem connectionDifferenceVec_symm
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -546,7 +546,7 @@ private theorem connectionDifferenceVec_symm
 omit [Fintype Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem connectionDifferenceLow_symm
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -560,7 +560,7 @@ private theorem connectionDifferenceLow_symm
 
 omit [SigmaCompactSpace M] [T2Space M] [Fintype Idx] in
 theorem metricCovAtBase_eq_connectionDifference
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -595,7 +595,7 @@ theorem metricCovAtBase_eq_connectionDifference
 omit [Fintype Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem finiteDiffKoszul
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -630,16 +630,16 @@ theorem finiteDiffKoszul
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem connectionDifferenceLow_eq_sum_gammaSub
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     {x : M} (hx : x ∈ u)
     (metricTime base var : Real) (i j l : Idx) :
     connectionDifferenceLow (I := I) G frame metricTime base var x i j l =
       ∑ k : Idx,
-        (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection var) frame hframe x i j k -
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection base) frame hframe x i j k) *
           (G.metric metricTime).inner x (frame k x) (frame l x) := by
   let Vvar : TangentSpace I x :=
@@ -649,45 +649,45 @@ theorem connectionDifferenceLow_eq_sum_gammaSub
   have hvar :
       Vvar =
         ∑ k : Idx,
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection var) frame hframe x i j k • frame k x := by
-    simpa [Vvar, DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame] using
+    simpa [Vvar, DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame] using
       hframe.coeff_sum_eq
         (fun y : M => (G.connection var (frame j) y) (frame i y)) hx
   have hbase :
       Vbase =
         ∑ k : Idx,
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection base) frame hframe x i j k • frame k x := by
-    simpa [Vbase, DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame] using
+    simpa [Vbase, DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame] using
       hframe.coeff_sum_eq
         (fun y : M => (G.connection base (frame j) y) (frame i y)) hx
   have hdiff :
       Vvar - Vbase =
         ∑ k : Idx,
-          (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection var) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection base) frame hframe x i j k) • frame k x := by
     calc
       Vvar - Vbase =
           (∑ k : Idx,
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection var) frame hframe x i j k • frame k x) -
             (∑ k : Idx,
-              DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+              DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                   (G.connection base) frame hframe x i j k • frame k x) := by
             rw [hvar, hbase]
       _ = ∑ k : Idx,
-            (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection var) frame hframe x i j k • frame k x -
-              DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+              DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection base) frame hframe x i j k • frame k x) := by
             rw [Finset.sum_sub_distrib]
       _ = ∑ k : Idx,
-            (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection var) frame hframe x i j k -
-              DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+              DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection base) frame hframe x i j k) • frame k x := by
             refine Finset.sum_congr rfl fun k _ => ?_
             rw [sub_smul]
@@ -697,23 +697,23 @@ theorem connectionDifferenceLow_eq_sum_gammaSub
           rfl
     _ = (G.metric metricTime).inner x
         (∑ k : Idx,
-          (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection var) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection base) frame hframe x i j k) • frame k x)
         (frame l x) := by
           rw [hdiff]
     _ = (G.metric metricTime).inner x (frame l x)
         (∑ k : Idx,
-          (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection var) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection base) frame hframe x i j k) • frame k x) := by
           rw [(G.metric metricTime).symm x]
     _ = ∑ k : Idx,
-        (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection var) frame hframe x i j k -
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection base) frame hframe x i j k) *
           (G.metric metricTime).inner x (frame l x) (frame k x) := by
           rw [map_sum]
@@ -721,9 +721,9 @@ theorem connectionDifferenceLow_eq_sum_gammaSub
           rw [map_smul]
           simp [smul_eq_mul]
     _ = ∑ k : Idx,
-        (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection var) frame hframe x i j k -
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection base) frame hframe x i j k) *
           (G.metric metricTime).inner x (frame k x) (frame l x) := by
           refine Finset.sum_congr rfl fun k _ => ?_
@@ -731,7 +731,7 @@ theorem connectionDifferenceLow_eq_sum_gammaSub
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem metricCov_gammaSub
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -740,15 +740,15 @@ theorem metricCov_gammaSub
     (base var : Real) (d a b : Idx) :
     metricCovAtBase (I := I) G frame base var x d a b =
       (∑ k : Idx,
-        (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection var) frame hframe x d a k -
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection base) frame hframe x d a k) *
           (G.metric var).inner x (frame k x) (frame b x)) +
         (∑ k : Idx,
-          (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection var) frame hframe x d b k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection base) frame hframe x d b k) *
             (G.metric var).inner x (frame k x) (frame a x)) := by
   rw [metricCovAtBase_eq_connectionDifference
@@ -768,7 +768,7 @@ theorem metricCov_gammaSub
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem covCombo_gammaSub [DecidableEq Idx]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -785,15 +785,15 @@ theorem covCombo_gammaSub [DecidableEq Idx]
         metricCovAtBase (I := I) G frame base var x b a l -
           metricCovAtBase (I := I) G frame base var x l a b)) =
       2 *
-        (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection var) frame hframe x a b e -
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
             (G.connection base) frame hframe x a b e) := by
   classical
   let D : Idx -> Real := fun k =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
         (G.connection var) frame hframe x a b k -
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+      DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
         (G.connection base) frame hframe x a b k
   let H : Idx -> Idx -> Real := fun k l =>
     (G.metric var).inner x (frame k x) (frame l x)
@@ -922,19 +922,19 @@ theorem normSq0S_three_eq_componentL2Sq3_of_components [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hinv :
-      Tensor0SBundle.MetricInverseInBasis
-        (I := I) g x basis (Tensor0SBundle.identityInvMetric (Idx := Idx)))
-    (A : Tensor0SBundle.Tensor0SSpace
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
+        (I := I) g x basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)))
+    (A : TensorField.Tensor0SSpace
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (C : Idx -> Idx -> Idx -> Real)
     (hcomp :
       ∀ d a b : Idx,
-        Tensor0SBundle.component0S (I := I) basis A
+        Coordinates.component0S (I := I) basis A
           (Fin.cons d (fun q : Fin 2 => if q = 0 then a else b)) =
             C d a b) :
-    Tensor0SBundle.normSq0S (I := I) g x 3 A =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 A =
       componentL2Sq3 C := by
-  rw [Tensor0SBundle.normSq0S_three_identity_eq_sum (I := I) g x basis hinv A,
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_three_identity_eq_sum (I := I) g x basis hinv A,
     componentL2Sq3_eq_sum]
   apply Finset.sum_congr rfl
   intro d _
@@ -1235,7 +1235,7 @@ theorem metricCov_l2_le
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem covCombo_l2_le [DecidableEq Idx]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -1250,9 +1250,9 @@ theorem covCombo_l2_le [DecidableEq Idx]
     Real.sqrt
         (componentL2Sq3
           (fun a b e : Idx =>
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection var) frame hframe x a b e -
-              DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+              DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection base) frame hframe x a b e)) <=
       (3 / 2 : Real) *
         Real.sqrt
@@ -1276,7 +1276,7 @@ theorem covCombo_l2_le [DecidableEq Idx]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem metricCovGeom_l2_le [DecidableEq Idx]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -1294,9 +1294,9 @@ theorem metricCovGeom_l2_le [DecidableEq Idx]
         Real.sqrt
           (componentL2Sq3
             (fun a b e : Idx =>
-              DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+              DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                   (G.connection var) frame hframe x a b e -
-                DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+                DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                   (G.connection base) frame hframe x a b e)) := by
   apply metricCov_l2_le
   intro a b c
@@ -1305,7 +1305,7 @@ theorem metricCovGeom_l2_le [DecidableEq Idx]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem normSqRS_connectionDifference_eq_componentL2Sq3 [DecidableEq Idx]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -1315,28 +1315,28 @@ theorem normSqRS_connectionDifference_eq_componentL2Sq3 [DecidableEq Idx]
       DifferentialGeometry.Geometry.Curvature.InverseMetricComponentsInFrame
         (I := I) (G.metric var) gInv frame)
     (hinv_id : ∀ e l : Idx, gInv x e l = if e = l then 1 else 0) :
-    Tensor0SBundle.normSqRS (I := I) (g := G.metric var) (x := x) 1 2
-        (Tensor0SBundle.connectionDifferenceTensorAt
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSqRS (I := I) (g := G.metric var) (x := x) 1 2
+        (TensorNabla.Tensor0S.connectionDifferenceTensorAt
           (I := I) (G.connection var) (G.connection base) x) =
       componentL2Sq3
         (fun a b e : Idx =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection var) frame hframe x a b e -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (G.connection base) frame hframe x a b e) := by
   classical
   have hinvBasis :
-      Tensor0SBundle.MetricInverseInBasis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis
         (I := I) (G.metric var) x (hframe.toBasisAt hx)
-        (Tensor0SBundle.identityInvMetric (Idx := Idx)) := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) := by
     intro i j
     constructor
-    · simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric,
+    · simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric,
         IsLocalFrameOn.toBasisAt_coe, hinv_id] using (hinv x i j).1
-    · simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric,
+    · simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric,
         IsLocalFrameOn.toBasisAt_coe, hinv_id] using (hinv x i j).2
   rw
-    [Tensor.Coordinates.normSqRS_connectionDifferenceTensorAt_eq_christoffel_sum
+    [Coordinates.Connection.normSqRS_connectionDifferenceTensorAt_eq_christoffel_sum
     (I := I) (g := G.metric var) (G.connection var) (G.connection base)
     frame hframe hx hinvBasis]
   rw [componentL2Sq3_eq_sum_upper_first]
@@ -1347,13 +1347,13 @@ theorem normSqRS_connectionDifference_eq_componentL2Sq3 [DecidableEq Idx]
   apply Finset.sum_congr rfl
   intro j _
   congr 1
-  exact DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifferenceInFrame_eq_sub
+  exact DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolDifferenceInFrame_eq_sub
     (I := I) (G.connection var) (G.connection base) frame hframe i j k
     ((hframe.contMDiffAt hu hx j).mdifferentiableAt one_ne_zero)
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem covGamma_l2_equiv [DecidableEq Idx]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -1371,9 +1371,9 @@ theorem covGamma_l2_equiv [DecidableEq Idx]
     Real.sqrt
         (componentL2Sq3
           (fun a b e : Idx =>
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection var) frame hframe x a b e -
-              DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+              DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                 (G.connection base) frame hframe x a b e)) <=
       (3 / 2 : Real) *
         Real.sqrt
@@ -1388,9 +1388,9 @@ theorem covGamma_l2_equiv [DecidableEq Idx]
           Real.sqrt
             (componentL2Sq3
               (fun a b e : Idx =>
-                DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+                DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                     (G.connection var) frame hframe x a b e -
-                  DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+                  DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                     (G.connection base) frame hframe x a b e)) := by
   constructor
   · exact
@@ -1401,7 +1401,7 @@ theorem covGamma_l2_equiv [DecidableEq Idx]
         hmetric_id
 
 def gammaDerivOn
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (base : Real) (u : Set M)
@@ -1409,14 +1409,14 @@ def gammaDerivOn
   ∀ x : M, x ∈ u -> ∀ i j k : Idx,
     HasDerivAt
       (fun s : Real =>
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
           (G.connection s) frame hframe x i j k)
       (gammaDot x k i j)
       base
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem varLowDeriv
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (base : Real)
@@ -1432,9 +1432,9 @@ theorem varLowDeriv
       base := by
   let gammaSub : Idx -> Real -> Real :=
     fun k s =>
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+      DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
           (G.connection s) frame hframe x i j k -
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
           (G.connection base) frame hframe x i j k
   let metricComp : Idx -> Real -> Real :=
     fun k s => (G.metric s).inner x (frame k x) (frame l x)
@@ -1457,7 +1457,7 @@ theorem varLowDeriv
                 (gammaDot x k i j) base := by
             simpa [gammaSub] using
               (hgamma x hx i j k).sub_const
-                (DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+                (DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
                   (G.connection base) frame hframe x i j k)
           have hm :
               HasDerivAt (fun s : Real => metricComp k s)
@@ -1608,7 +1608,7 @@ theorem coeff_invMetric [DecidableEq Idx]
       simpa [basis, IsLocalFrameOn.toBasisAt_coe] using hcoord
 
 def lowerPairDerivOn
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base : Real) (u : Set M)
     (lowerDot : M -> Idx -> Idx -> Idx -> Real) : Prop :=
@@ -1628,7 +1628,7 @@ def gammaFromLower
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem gammaDerivOfLower [DecidableEq Idx]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -1661,11 +1661,11 @@ theorem gammaDerivOfLower [DecidableEq Idx]
             (gInv x k l) (hlower x hx i j l)))
   have hEq :
       (fun s : Real =>
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
           (G.connection s) frame hframe x i j k) =ᶠ[nhds base]
         (fun s : Real => ∑ l : Idx, gInv x k l * pair l s) := by
     exact Filter.Eventually.of_forall fun s => by
-      simpa [DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame, pair] using
+      simpa [DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame, pair] using
         coeff_invMetric (I := I) (M := M)
           (G.metric base) gInv frame hframe hinv hx k
           ((G.connection s (frame j) x) (frame i x))
@@ -1673,7 +1673,7 @@ theorem gammaDerivOfLower [DecidableEq Idx]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem gammaEqOfDeriv
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -1691,7 +1691,7 @@ theorem gammaEqOfDeriv
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem lcGammaVar [DecidableEq Idx]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -1818,7 +1818,7 @@ theorem lcGammaVar [DecidableEq Idx]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem gammaTraceVar_of_lcGammaVar [DecidableEq Idx]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (hLC : ∀ s : Real,
       IsLeviCivita (I := I) (G.connection s) (G.metric s))
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -1869,9 +1869,9 @@ theorem connectionDifferenceVec_hasDerivAt [Finite Idx]
     (hΓ : ∀ i j k : Idx,
       HasDerivAt
         (fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₂ r)) frame hframe x i j k)
         (hframe.coeff k x ((Adot x (frame j x)) (frame i x))) t)
     (X Y : TangentSpace I x) :
@@ -1919,13 +1919,13 @@ theorem connectionDifferenceVec_hasDerivAt [Finite Idx]
         b.repr (CovariantDerivative.difference (metricCov (I := I) (g₁ r))
           (metricCov (I := I) (g₂ r)) x (b j) (b i)) k) =
         fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+            DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
               (metricCov (I := I) (g₂ r)) frame hframe x i j k := by
       funext r
       rw [hdiff r, ← hcoeff k]
-      simp only [DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame_eval]
+      simp only [DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame_eval]
       exact map_sub (hframe.coeff k x) _ _
     have hval : b.repr ((Adot x (b j)) (b i)) k =
         hframe.coeff k x ((Adot x (frame j x)) (frame i x)) := by

@@ -21,7 +21,7 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.RicciFlow.LongTime
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+variable {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
 theorem slide_mem (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
@@ -41,7 +41,7 @@ theorem slide_mem (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t
   have hD := collar_subset_domain E hb ht i hcol
   refine ⟨hD, ?_⟩
   refine (mem_region_image_iff E (start_le_of_deep E hb ht) i hD).mpr ?_
-  exact (not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) _).mpr (mem_iUnion.mpr ⟨q, _, rfl⟩)
+  exact (Truncation.not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) _).mpr (mem_iUnion.mpr ⟨q, _, rfl⟩)
 
 theorem nullhomotopic_transfer (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b)
     {t : ℝ} (ht : (deepExteriorOf E hb).start ≤ t) (i : Fin cores.count)
@@ -114,14 +114,14 @@ end
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hshort {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem hshort {P : EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {K : ℕ} {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) :
     ∀ (E : PersistentCuspExterior L.cores), E = persistentExterior L j hj →
@@ -137,7 +137,7 @@ theorem hshort {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeom
           (q' : Fin (E'.truncation i').count) (loop : freeLoop Torus),
           Topology.IsEmbedding loop ∧
           ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop) ∧
-          DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+          DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
             ((E'.truncation i').cusp q').torusMetric (loopLift loop) ∧
           (∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
             e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) ∧
@@ -155,7 +155,7 @@ theorem hshort {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeom
   obtain ⟨hgeo', hshort⟩ := hgeo (max 2 b₀) (le_max_right _ _)
   let E' := deepExteriorOf E hb
   have hEt : E.start ≤ E'.start :=
-    deepExterior_start E (fun i q => isClosed_range_cuspMap (E.truncation i) q) hb
+    deepExterior_start E (fun i q => Truncation.isClosed_range_cuspMap (E.truncation i) q) hb
   have hφeq : φ = portLoopRegionMap E i q E.start le_rfl :=
     ContinuousMap.ext fun z => Subtype.ext (hφ z)
   subst hφeq

@@ -11,7 +11,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Parabolic
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree
 
 open _root_.Bundle CovariantDerivative
 open DifferentialGeometry.Geometry.Connection
@@ -27,7 +27,7 @@ private theorem upperSupport_of_hasDerivAt
     [∀ y, NormedAddCommGroup (V y)] [∀ y, InnerProductSpace ℝ (V y)]
     [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
     [IsContMDiffRiemannianBundle I ∞ F V]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (hcov : cov.IsMetricCompatible)
     {T t : ℝ} (hT : 0 < T) (ht : t ∈ Set.Icc 0 T)
@@ -40,13 +40,13 @@ private theorem upperSupport_of_hasDerivAt
       (rawBundleEndomorphismConnLap (G.metric t) cov (fun y => A t y) x + reaction) t) :
     let _ : ∀ y, FiniteDimensional ℝ (V y) :=
       fun y => VectorBundle.finiteDimensional ℝ F V y
-    Nonempty (ParabolicUpperSupportAt G T (fun _ _ => 0)
+    Nonempty (Analysis.Parabolic.ParabolicUpperSupportAt G T (fun _ _ => 0)
       (fun s y => (hsym s y).lowerKyFanSum k) t x) := by
-  exact nonempty_parabolicUpperSupportAt_lowerKyFanSum_of_evolution
+  exact Analysis.Parabolic.nonempty_parabolicUpperSupportAt_lowerKyFanSum_of_evolution
     G cov hcov hT ht A hsym hk x hx (fun _ _ => 0) reaction hr hconn
     hevol.differentiableAt (by simpa only [map_zero, add_zero] using hevol.deriv)
 
-end DifferentialGeometry.Analysis.Parabolic
+end DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree
 
 namespace DifferentialGeometry.RicciFlow
 
@@ -54,7 +54,7 @@ open _root_.Bundle CovariantDerivative Filter Set
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -72,7 +72,7 @@ private theorem curvature_upperSupport_of_sections
     [VectorBundle ℝ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y))]
     [ContMDiffVectorBundle ∞ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) I]
     [IsContMDiffRiemannianBundle I ∞ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y))]
-    (S : SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {J : Set ℝ} (hJ : IsOpen J)
     (hdim : Module.finrank ℝ F = 3) {T t : ℝ} (hT : 0 < T)
     (ht : t ∈ Icc 0 T) (htJ : t ∈ J)
@@ -99,7 +99,7 @@ private theorem curvature_upperSupport_of_sections
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    Nonempty (ParabolicUpperSupportAt (flowG S) T (fun _ _ => 0)
+    Nonempty (ParabolicUpperSupportAt (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0)
       (fun s y => 2 * leastCurvatureOperatorEigenvalueAt (S.metric s) y
         ⟨S.rm04 s y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric s) y⟩) t x) := by
@@ -116,9 +116,9 @@ private theorem curvature_upperSupport_of_sections
   have hdim₂ : 1 ≤ Module.finrank ℝ (⋀[ℝ]^2 F) := by
     rw [exteriorPower.finrank_eq, hdim]
     norm_num
-  obtain ⟨U⟩ := upperSupport_of_hasDerivAt
+  obtain ⟨U⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.upperSupport_of_hasDerivAt
     (I := I) (F := ⋀[ℝ]^2 F) (V := fun y => ⋀[ℝ]^2 (V y)) (k := 1)
-    (flowG S) cov hcovmetric hT ht A hAsym hdim₂ x
+    (DifferentialGeometry.Geometry.Metric.Family.flowG S) cov hcovmetric hT ht A hAsym hdim₂ x
     BoundarylessManifold.isInteriorPoint
     (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap
     hreact rfl (hdiff.hasDerivAt (hJ.mem_nhds htJ))
@@ -147,7 +147,7 @@ private theorem curvature_upperSupport_of_uhlenbeck_isometry
     [∀ y, NormedAddCommGroup (V y)] [∀ y, InnerProductSpace ℝ (V y)]
     [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
     [IsContMDiffRiemannianBundle I ∞ F V]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {J : Set ℝ} (hJ : IsOpen J) (hJD : J ⊆ D.regular)
     (hdim : Module.finrank ℝ F = 3) {T t : ℝ} (hT : 0 < T)
     (ht : t ∈ Icc 0 T) (htJ : t ∈ J)
@@ -164,7 +164,7 @@ private theorem curvature_upperSupport_of_uhlenbeck_isometry
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    Nonempty (ParabolicUpperSupportAt (flowG S) T (fun _ _ => 0)
+    Nonempty (ParabolicUpperSupportAt (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0)
       (fun s y => 2 * leastCurvatureOperatorEigenvalueAt (S.metric s) y
         ⟨S.rm04 s y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric s) y⟩) t x) := by
@@ -211,7 +211,7 @@ private theorem curvature_upperSupport_of_initial_isometry
     [∀ y, NormedAddCommGroup (V y)] [∀ y, InnerProductSpace ℝ (V y)]
     [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
     [IsContMDiffRiemannianBundle I ∞ F V]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {J : Set ℝ} (hJ : IsOpen J) (hord : J.OrdConnected) (hJD : J ⊆ D.regular)
     (hdim : Module.finrank ℝ F = 3) {T t : ℝ} (hT : 0 < T)
     (ht : t ∈ Icc 0 T) (htJ : t ∈ J)
@@ -224,7 +224,7 @@ private theorem curvature_upperSupport_of_initial_isometry
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    Nonempty (ParabolicUpperSupportAt (flowG S) T (fun _ _ => 0)
+    Nonempty (ParabolicUpperSupportAt (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0)
       (fun s y => 2 * leastCurvatureOperatorEigenvalueAt (S.metric s) y
         ⟨S.rm04 s y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric s) y⟩) t x) := by
@@ -240,7 +240,7 @@ private theorem curvature_upperSupport_of_initial_metric
     {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
     [∀ y, NormedAddCommGroup (V y)] [∀ y, NormedSpace ℝ (V y)]
     [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {J : Set ℝ} (hJ : IsOpen J) (hord : J.OrdConnected) (hJD : J ⊆ D.regular)
     (hdim : Module.finrank ℝ F = 3) {T t : ℝ} (hT : 0 < T)
     (ht : t ∈ Icc 0 T) (htJ : t ∈ J)
@@ -254,7 +254,7 @@ private theorem curvature_upperSupport_of_initial_metric
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    Nonempty (ParabolicUpperSupportAt (flowG S) T (fun _ _ => 0)
+    Nonempty (ParabolicUpperSupportAt (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0)
       (fun s y => 2 * leastCurvatureOperatorEigenvalueAt (S.metric s) y
         ⟨S.rm04 s y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric s) y⟩) t x) := by
@@ -291,14 +291,14 @@ private theorem curvature_upperSupport_of_initial_metric
     ι₀ hιnew h₀ x hR
 
 theorem nonempty_parabolicUpperSupportAt_twice_leastCurvatureOperatorEigenvalueAt
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {T t : ℝ} (hT : 0 < T)
     (ht : t ∈ Icc 0 T) (htD : t ∈ D.regular) (x : M)
     (hR : (⟨metricRm04At (S.metric t) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    Nonempty (ParabolicUpperSupportAt (flowG S) T (fun _ _ => 0)
+    Nonempty (ParabolicUpperSupportAt (DifferentialGeometry.Geometry.Metric.Family.flowG S) T (fun _ _ => 0)
       (fun s y => 2 * leastCurvatureOperatorEigenvalueAt (S.metric s) y
         ⟨S.rm04 s y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric s) y⟩) t x) := by

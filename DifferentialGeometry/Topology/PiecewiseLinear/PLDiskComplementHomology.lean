@@ -64,7 +64,7 @@ theorem IsPLBall.subsingleton_integralFirstHomology_complement
   exact subsingleton_integralFirstHomology_complement_of_bounded_starConvex hp
     ((convex_convexHull ℝ _).starConvex hp) hP.isPolyhedron.isCompact.isBounded
 
-namespace TorusLinking
+
 
 theorem subsingleton_firstHomology_complement_of_isPLDisk
     {Δ : Set (EuclideanSpace ℝ (Fin 3))} (hΔ : IsPLBall 2 Δ) :
@@ -76,6 +76,6 @@ theorem subsingleton_firstHomology_complement_of_isPLDisk
   exact ⟨Nᶜ, fun x hx hNx => hNK hNx hx, compl_subset_compl.mpr hDN,
     hN.subsingleton_integralFirstHomology_complement⟩
 
-end TorusLinking
+
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -8,31 +8,27 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise
     tensorInnerPointwise_nonneg)
 
-open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -193,8 +189,8 @@ private lemma norm_sq_map_neg_sum_add_sum_le
     _ = C ^ 2 * (2 * ((r' : ℝ) + (s' : ℝ))) * ((r' : ℝ) + (s' : ℝ)) *
           M ^ 2 * t ^ 2 := by ring
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace
   Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
@@ -204,7 +200,7 @@ private theorem tchr_model_triv_per_direction_le
     (T : SmoothCcTensor g r s) {b : M}
     (k : Fin (Module.finrank ℝ E)) (Cto M_F : ℝ) :
     letI : Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     letI : NormedAddCommGroup (TensorRSSpace r s I b) :=
       tensorRSRiemannianNormedAddCommGroup r s b
     (∀ X : TensorRSSpace r s I b,
@@ -213,27 +209,27 @@ private theorem tchr_model_triv_per_direction_le
           Cto * ‖X‖) →
     (∀ i : Fin r,
         ‖chartTensorRSInputSlotCorrection (I := I) r s g α
-            (fun b' => T.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i‖ ≤
+            (fun b' => T.toSection b') (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i‖ ≤
           M_F * ‖T.toSection b‖) →
     (∀ l : Fin s,
         ‖chartTensorRSOutputSlotCorrection (I := I) r s g α
-            (fun b' => T.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l‖ ≤
+            (fun b' => T.toSection b') (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l‖ ≤
           M_F * ‖T.toSection b‖) →
       ‖(trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
         (- (∑ i : Fin r,
             chartTensorRSInputSlotCorrection (I := I) r s g α
               (fun b' => T.toSection b')
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i)
           + (∑ l : Fin s,
               chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => T.toSection b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2 ≤
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2 ≤
         Cto ^ 2 * (2 * ((r : ℝ) + (s : ℝ))) * ((r : ℝ) + (s : ℝ)) *
           M_F ^ 2 * ‖T.toSection b‖ ^ 2 := by
   classical
   let : Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   let : NormedAddCommGroup (TensorRSSpace r s I b) :=
     tensorRSRiemannianNormedAddCommGroup r s b
   intro hCto hinput houtput
@@ -243,13 +239,13 @@ private theorem tchr_model_triv_per_direction_le
         (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b X)
     Cto M_F ‖T.toSection b‖ hCto
     (fun i => chartTensorRSInputSlotCorrection (I := I) r s g α
-      (fun b' => T.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i)
+      (fun b' => T.toSection b') (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i)
     (fun l => chartTensorRSOutputSlotCorrection (I := I) r s g α
-      (fun b' => T.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l)
+      (fun b' => T.toSection b') (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l)
     hinput houtput
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace
   Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace in
 omit [CompleteSpace E] in
@@ -265,32 +261,32 @@ private theorem tchr_model_triv_sum_le_const_mul_tensorInnerPointwise_on_pouTsup
               (- (∑ i : Fin r,
                   chartTensorRSInputSlotCorrection (I := I) r s g α
                     (fun b' => T.toSection b')
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i)
                 + (∑ l : Fin s,
                     chartTensorRSOutputSlotCorrection (I := I) r s g α
                       (fun b' => T.toSection b')
-                      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2) ≤
+                      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2) ≤
           C * tensorInnerPointwise (I := I) (M := M) g r s b (T.toFun b) (T.toFun b) := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   set n : ℕ := Module.finrank ℝ E with hn_def
   obtain ⟨M_F_in, hM_F_in_nn, hM_F_in_le⟩ :=
-    chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
+    GradientL2Atoms.chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
       (I := I) (M := M) g r s α
   obtain ⟨M_F_out, hM_F_out_nn, hM_F_out_le⟩ :=
-    chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
+    GradientL2Atoms.chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
       (I := I) (M := M) g r s α
   set M_F : ℝ := max M_F_in M_F_out with hM_F_def
   have hM_F_nn : 0 ≤ M_F := le_max_of_le_left hM_F_in_nn
   have hK_compact : IsCompact (tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-    pouTsupport_isCompact (I := I) (M := M) α
+    ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α
   have hK_sub : tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆ (chartAt H α).source :=
     fun x hx => chartAtlasPOU_isSubordinate (I := I) (M := M) α hx
   obtain ⟨Cto, hCto_pos, hCto_bound⟩ :=
-    tensorRSChartFiberToModel_opNorm_isBounded_on_compact
+    UniformChartBounds.tensorRSChartFiberToModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   have hCto_nn : 0 ≤ Cto := le_of_lt hCto_pos
   refine ⟨Cto ^ 2 * (2 * ((r : ℝ) + (s : ℝ))) * (n : ℝ) *
@@ -302,9 +298,9 @@ private theorem tchr_model_triv_sum_le_const_mul_tensorInnerPointwise_on_pouTsup
       tensorInnerPointwise (I := I) (M := M) g r s b (T.toFun b) (T.toFun b) := by
     have h_inner : (⟪T.toSection b, T.toSection b⟫_ℝ : ℝ) =
         tensorInnerPointwise (I := I) (M := M) g r s b (T.toFun b) (T.toFun b) := by
-      change DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
+      change DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianInnerCLM
           (I := I) (M := M) g r s b (T.toSection b) (T.toSection b) = _
-      rw [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM_apply]
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianInnerCLM_apply]
       rfl
     rw [← h_inner, real_inner_self_eq_norm_sq]
   have h_per_k : ∀ k : Fin n,
@@ -313,11 +309,11 @@ private theorem tchr_model_triv_sum_le_const_mul_tensorInnerPointwise_on_pouTsup
         (- (∑ i : Fin r,
             chartTensorRSInputSlotCorrection (I := I) r s g α
               (fun b' => T.toSection b')
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i)
           + (∑ l : Fin s,
               chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => T.toSection b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2 ≤
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2 ≤
         Cto ^ 2 * (2 * ((r : ℝ) + (s : ℝ))) * ((r : ℝ) + (s : ℝ)) *
           M_F ^ 2 * ‖T.toSection b‖ ^ 2 := by
     intro k
@@ -337,11 +333,11 @@ private theorem tchr_model_triv_sum_le_const_mul_tensorInnerPointwise_on_pouTsup
             (- (∑ i : Fin r,
                 chartTensorRSInputSlotCorrection (I := I) r s g α
                   (fun b' => T.toSection b')
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i)
               + (∑ l : Fin s,
                   chartTensorRSOutputSlotCorrection (I := I) r s g α
                     (fun b' => T.toSection b')
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2)
       ≤ ∑ _k : Fin n,
           (Cto ^ 2 * (2 * ((r : ℝ) + (s : ℝ))) * ((r : ℝ) + (s : ℝ)) *
             M_F ^ 2 * ‖T.toSection b‖ ^ 2) :=
@@ -453,40 +449,40 @@ private lemma eLpNorm_sqrt_sq_le_of_three_atoms
       congr 1
       ring
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace
   Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace in
 omit [CompleteSpace E] in
 theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_mul_h1Norm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s)
+      ∀ (S : Variational.SmoothCcTensorH1 g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm (fun b : M => Real.sqrt
             (g.inner b
               (gradFun (I := I) g
-                (tensorChartComponentScalar (I := I) (M := M)
+                (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx) b)
               (gradFun (I := I) g
-                (tensorChartComponentScalar (I := I) (M := M)
+                (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S.toCcTensor α Idx Jdx) b))) 2
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   obtain ⟨A, B, hA_nn, hB_nn, h_G1⟩ :=
-    g_inner_gradFun_le_pou_weighted_atoms_on_pouTsupport_h1
+    NormEstimates.Gradient.g_inner_gradFun_le_pou_weighted_atoms_on_pouTsupport_h1
       (I := I) (M := M) g r s α
   obtain ⟨C₂, hC₂_nn, h_G2⟩ :=
-    exists_eLpNorm_partitionOfUnity_mul_sum_trivialization_chart_covariant_le_const_mul_h1SobolevNorm
+    GradientL2Atoms.exists_eLpNorm_partitionOfUnity_mul_sum_trivialization_chart_covariant_le_const_mul_h1SobolevNorm
       (I := I) (M := M) g r s α
   obtain ⟨C₄, hC₄_nn, h_G4⟩ :=
-    exists_integral_indicator_tsupp_raw_sq_le_const_mul_h1NormSq
+    GradientL2Atoms.exists_integral_indicator_tsupp_raw_sq_le_const_mul_h1NormSq
       (I := I) (M := M) g r s α
   obtain ⟨Cchr, hCchr_nn, h_Tchr_TIP⟩ :=
     tchr_model_triv_sum_le_const_mul_tensorInnerPointwise_on_pouTsupport
@@ -502,7 +498,7 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
   refine ⟨C, hC_nn, ?_⟩
   intro S Idx Jdx
   let μ : MeasureTheory.Measure M := riemannianVolumeMeasure (I := I) (M := M) g
-  let u : M → ℝ := tensorChartComponentScalar (I := I) (M := M)
+  let u : M → ℝ := Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
       g r s S.toCcTensor α Idx Jdx
   let ρ : M → ℝ := fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x
@@ -514,7 +510,7 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
   change eLpNorm TinnerSqrt 2 μ ≤ ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞)
   let rawZ : M → ℝ := fun b : M =>
       scalarOnE (I := I) α
-        (tensorChartComponentRaw (I := I) (M := M)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
           g r s S.toCcTensor α Idx Jdx) (extChartAt I α b)
   let rawInd : M → ℝ := fun b : M =>
       (tsupport ρ).indicator rawZ b
@@ -523,18 +519,18 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
         (chartTensorRSCovariantDerivative (I := I) r s g α
           (fun b' => S.toCcTensor.toSection b')
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b)‖ ^ 2
   let Tchr : M → ℝ := fun b : M => ∑ k : Fin (Module.finrank ℝ E),
       ‖(trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
         (- (∑ i : Fin r,
             chartTensorRSInputSlotCorrection (I := I) r s g α
               (fun b' => S.toCcTensor.toSection b')
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i)
           + (∑ l : Fin s,
               chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => S.toCcTensor.toSection b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2
   have hρ_nn : ∀ b, 0 ≤ ρ b := fun b => (chartAtlasPOU I M).nonneg α b
   have hTcov_nn : ∀ b, 0 ≤ Tcov b := fun b =>
     Finset.sum_nonneg (fun _ _ => sq_nonneg _)
@@ -557,12 +553,12 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
     · have h_sqrt_zero :
           Real.sqrt (g.inner b
             (gradFun (I := I) g
-              (tensorChartComponentScalar (I := I) (M := M)
+              (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                 g r s S.toCcTensor α Idx Jdx) b)
             (gradFun (I := I) g
-              (tensorChartComponentScalar (I := I) (M := M)
+              (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                 g r s S.toCcTensor α Idx Jdx) b)) = 0 :=
-        sqrt_g_inner_gradFun_tensorChartComponentScalar_eq_zero_outside_pouTsupport
+        NormEstimates.Gradient.sqrt_g_inner_gradFun_tensorChartComponentScalar_eq_zero_outside_pouTsupport
           (I := I) (M := M) g r s S.toCcTensor α Idx Jdx hb
       have h_Tinner_zero : Tinner b = 0 :=
         (Real.sqrt_eq_zero (hTinner_nn b)).mp h_sqrt_zero
@@ -619,12 +615,12 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
     SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S.toCcTensor S.toCcTensor
   have h_int_TIP_le : ∫ b, TIP b ∂μ ≤ ‖S‖ ^ 2 := by
     have h_l2_eq : ∫ b, TIP b ∂μ = ‖S.toCcTensor‖ ^ 2 := by
-      change tensorL2Inner (I := I) (M := M) g r s
+      change Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s
         S.toCcTensor.toFun S.toCcTensor.toFun = _
-      exact (SmoothCcTensor.norm_sq_eq_inner_self
+      exact (Variational.H1Compl.norm_sq_eq_inner_self
         (I := I) (M := M) S.toCcTensor).symm
     rw [h_l2_eq]
-    exact SmoothCcTensorH1.l2NormSq_le_h1NormSq S
+    exact Variational.SmoothCcTensorH1.l2NormSq_le_h1NormSq S
   have h_G4_S : eLpNorm rawInd 2 μ ≤ ENNReal.ofReal C₄ * ENNReal.ofReal ‖S‖ := by
     rw [← show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (eNorm_eq_nnNorm S).symm, ← ofReal_norm])]
     exact h_G4 S Idx Jdx
@@ -637,9 +633,9 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
       A B C₃ C₄ C₂ ‖S‖ hA_nn hB_nn hC₃_nn hC₄_nn hC₂_nn (norm_nonneg S)
       hTinner_nn
       (Sobolev.Equivalence.continuous_g_norm_gradFun g
-        (tensorChartComponentScalar_contMDiff g r s S.toCcTensor α Idx Jdx)).aestronglyMeasurable
+        (Estimates.ChartComponent.tensorChartComponentScalar_contMDiff g r s S.toCcTensor α Idx Jdx)).aestronglyMeasurable
       h_G4_S h_G2_S h_TIP_int hTIP_nn h_int_TIP_le h_pt3
-  have h_eLpNorm_le := DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.eLpNorm_two_le_ofReal_sqrt
+  have h_eLpNorm_le := DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.eLpNorm_two_le_ofReal_sqrt
     (μ := μ) (f := TinnerSqrt) (mul_nonneg hC_sq_nn (sq_nonneg _)) h_sq_bound
   refine h_eLpNorm_le.trans ?_
   have hS_nn : 0 ≤ ‖S‖ := norm_nonneg _
@@ -650,9 +646,9 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
     show ENNReal.ofReal ‖S‖ = (‖S‖₊ : ℝ≥0∞) from
       (show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (eNorm_eq_nnNorm S).symm, ← ofReal_norm])).symm]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent
 
 end

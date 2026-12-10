@@ -9,7 +9,7 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
 open Set Function _root_.Manifold
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -64,4 +64,4 @@ theorem radialCutoff_testFunction
   · intro z hz
     exact ⟨hηsupp (hφsupport hz).1, mem_univ _⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff

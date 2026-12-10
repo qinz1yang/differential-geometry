@@ -10,14 +10,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry
 open Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem extport_exists_adaptedEdgeRimData :
-    Nonempty (AdaptedEdgeRimWithLocalCorners extportPrepared extportSafe) :=
-  exists_adaptedEdgeRimData extportPrepared extportSafe
+    Nonempty (AdaptedEdgeRimWithLocalCorners Models.extportPrepared Models.extportSafe) :=
+  exists_adaptedEdgeRimData Models.extportPrepared Models.extportSafe
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

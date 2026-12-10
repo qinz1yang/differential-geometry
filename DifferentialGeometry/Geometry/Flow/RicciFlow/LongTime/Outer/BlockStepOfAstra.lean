@@ -13,7 +13,6 @@ noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal
 
@@ -26,7 +25,7 @@ theorem hshape_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     {C : ClosedBirthConstants} (cMax : ℝ) (hcMax : 0 < cMax)
     (prepareClass : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -44,9 +43,9 @@ theorem hshape_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (j : ℕ) :
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (j : ℕ) :
     ∀ X : BlockState pBase C P g j, X.DistanceData Cdist →
       ∃ ℓ : BlockLookahead X,
         ℓ.nextClass.HasReserveQuality Dstar εReserve ∧ ℓ.nextClass.HasDistanceExtension Cdist ∧
@@ -62,8 +61,8 @@ theorem hshape_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
             Y.nativeStage = X.native.stage (Fin.last X.native.eventCount) ∧
             HEq Y.nativeMetric (X.native.initialMetric (Fin.last X.native.eventCount)) ∧
             HEq Y.prepared ℓ.nextClass ∧ Y.DistanceData Cdist ∧
-            PreparedSpatialSuccessor X Y ((5 / 6 : ℝ) * 3 ^ j) (1 / ((j : ℝ) + 2)) d ∧
-            Nonempty (PreparedSpatialStepRetention X Y d (1 / ((j : ℝ) + 2)) εcut Dcut mcut) := by
+            History.PreparedSpatialSuccessor X Y ((5 / 6 : ℝ) * 3 ^ j) (1 / ((j : ℝ) + 2)) d ∧
+            Nonempty (History.PreparedSpatial.PreparedSpatialStepRetention X Y d (1 / ((j : ℝ) + 2)) εcut Dcut mcut) := by
   intro X hX
   obtain ⟨-, hEact, hact⟩ := blockActivation_mem j
   have hBB : (3 : ℝ) ^ j < (3 : ℝ) ^ (j + 1) := by
@@ -71,7 +70,7 @@ theorem hshape_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     rw [pow_succ]
     linarith
   have hstep :=
-    exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small_test_margin_with_reserve_quality
+    History.PreparedSpatial.exists_prepared_spatial_step_with_quality_and_distance_scalars_and_small_test_margin_with_reserve_quality
       Dstar εReserve hDstar hεReserve Cdist pBase C cMax hcMax prepareClass analytic X hX
       (Bnext := (3 : ℝ) ^ (j + 1)) (activation := (5 / 6 : ℝ) * 3 ^ j)
       (eta := 1 / ((j : ℝ) + 2)) hBB hEact hact (by positivity)
@@ -85,7 +84,7 @@ theorem blockStep_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     {C : ClosedBirthConstants} (cMax : ℝ) (hcMax : 0 < cMax)
     (prepareClass : PreparedDistanceClassProvider.{u} pBase.fixed pBase.recenterConstant Cdist)
     (analytic :
-      ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
+      ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B κ : ℝ), 0 < B → 0 < κ →
       ∃ (qcan qs Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
         0 < qcan ∧ qcan ≤ qs ∧ qs ≤ C.Cs * qcan ∧
         max 1 (max qcan qs) ≤ Qbirth ∧
@@ -103,9 +102,9 @@ theorem blockStep_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
           K.toHistory.activeStage t ≠ 0 →
           ∀ y : (K.toHistory.stageAt t).Carrier,
             Qbirth < metricScalarAt (K.initialMetric (K.toHistory.activeStage t)) y →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (K.initialMetric (K.toHistory.activeStage t))
               C.epsilon C.Cbirth (max C.Cbirth (C.Cgrad : ℝ)) y, W.capTubeHasNeckChart C.epsilon)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (j : ℕ) :
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (j : ℕ) :
     BlockStep pBase C P g Cdist cMax Dstar εReserve j :=
   blockStep_of_preparedSpatialStepShape j
     (hshape_of_astra Dstar εReserve hDstar hεReserve Cdist cMax hcMax prepareClass analytic j)
@@ -113,9 +112,9 @@ theorem blockStep_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
 theorem exists_blockSteps_of_astra (Dstar εReserve : ℝ) (hDstar : 0 < Dstar)
     (hεReserve : 0 < εReserve) (cMax : ℝ) (hcMax : 0 < cMax) :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ C : ClosedBirthConstants,
-    C.epsilon ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.εStrong.{u} ∧
-    ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
-    ∃ (pBase : CutoffParameters) (prepared : ClosedBirthPreparedClass pBase C P g 1),
+    C.epsilon ≤ DifferentialGeometry.RicciFlow.LongTime.εStrong.{u} ∧
+    ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric),
+    ∃ (pBase : CutoffParameters) (prepared : History.ClosedBirthPreparedClass pBase C P g 1),
       prepared.parameters = pBase ∧ prepared.HasDistanceExtension Cdist ∧
       prepared.HasReserveQuality Dstar εReserve ∧
       ∀ j : ℕ, BlockStep pBase C P g Cdist cMax Dstar εReserve j := by

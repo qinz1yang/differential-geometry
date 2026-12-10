@@ -11,11 +11,11 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold BigOperators
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -71,7 +71,7 @@ structure NormalFrameData (p : S) where
   family : IsSliceDefiningFamilyOn (I := I) g S functions domain
 
 def normalFrameData (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
     NormalFrameData g p := by
   have h : Nonempty (NormalFrameData g p) := by
     obtain ⟨m, F, W, hp, hfam, hm, _, _⟩ :=
@@ -251,7 +251,7 @@ theorem totalSpaceMk_isInducing :
 end NormalFrameData
 
 def normalBundlePrebundle (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     VectorPrebundle ℝ FN (normalBundleFiber (I := I) g S) := by
   let D := normalFrameData g hEnorm hconv hB
   refine
@@ -273,7 +273,7 @@ def normalBundlePrebundle (hEnorm : IsMetricNorm (I := I) g)
       exact (D p).transition_eq_coordChange hB (D p') q hq.1 hq.2 v
 
 theorem exists_normalBundle_trivializationAt_frame (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
     let a := normalBundlePrebundle g hEnorm hconv hB
     let _ := a.totalSpaceTopology
     let _ := a.toFiberBundle
@@ -294,7 +294,7 @@ theorem exists_normalBundle_trivializationAt_frame (hEnorm : IsMetricNorm (I := 
     normalFrameSynthesis_apply]
 
 theorem normalBundle_isContMDiff (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
     let a := normalBundlePrebundle g hEnorm hconv hB
@@ -322,7 +322,7 @@ theorem normalBundle_isContMDiff (hEnorm : IsMetricNorm (I := I) g)
   exact a.contMDiffVectorBundle 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)
 
 theorem normalBundleInclusion_contMDiff (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
     let a := normalBundlePrebundle g hEnorm hconv hB
@@ -382,7 +382,7 @@ theorem normalBundleInclusion_contMDiff (hEnorm : IsMetricNorm (I := I) g)
   simp only [eM.continuousLinearMapAt_apply_of_mem ℝ hyM]
 
 theorem normalBundleInclusion_isEmbedding (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     let a := normalBundlePrebundle g hEnorm hconv hB
     let _ := a.totalSpaceTopology
     _root_.Topology.IsEmbedding (normalBundleInclusion (I := I) g S) := by
@@ -438,4 +438,4 @@ theorem normalBundleInclusion_isEmbedding (hEnorm : IsMetricNorm (I := I) g)
     { e with continuous_toFun := he, continuous_invFun := he' }
   exact _root_.Topology.IsEmbedding.subtypeVal.comp H.isEmbedding
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

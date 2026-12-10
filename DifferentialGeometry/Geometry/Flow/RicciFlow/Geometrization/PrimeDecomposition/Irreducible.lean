@@ -12,7 +12,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition
 
 universe u
 
@@ -28,14 +28,14 @@ private theorem diffeomorph_sphere_of_mem_of_diffeomorph
       standardThreeSphereLift.{u}.Carrier)
     {B : ConnectedClosedOrientedManifold.{u} 3} (hB : B ∈ R) :
     Nonempty (B.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) := by
-  have := simplyConnectedSpace_standardThreeSphereLift.{u}
+  have := ThreeManifold.simplyConnectedSpace_standardThreeSphereLift.{u}
   have hR : SimplyConnectedSpace (finiteConnectedSum R).Carrier :=
     f.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mpr inferInstance
   have := (simplyConnectedSpace_finiteConnectedSum_iff R).mp hR B hB
   exact nonempty_diffeomorph_standardThreeSphereLift_of_simplyConnected B
 
 theorem diffeomorph_sphere_or_of_subperm_of_isPrime {M : ConnectedClosedOrientedManifold.{u} 3}
-    (hM : IsPrime M) {F : List (ConnectedClosedOrientedManifold.{u} 3)}
+    (hM : ThreeManifold.IsPrime M) {F : List (ConnectedClosedOrientedManifold.{u} 3)}
     (d : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (finiteConnectedSum F).Carrier)
     {A B : ConnectedClosedOrientedManifold.{u} 3} (h : [A, B].Subperm F) :
     Nonempty (A.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) ∨
@@ -51,7 +51,7 @@ theorem diffeomorph_sphere_or_of_subperm_of_isPrime {M : ConnectedClosedOriented
   · exact Or.inr (diffeomorph_sphere_of_mem_of_diffeomorph f List.mem_cons_self)
 
 theorem diffeomorph_sphereTwoTimesCircle_or_exists_capComponent_of_isPrime
-    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M)
+    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : ThreeManifold.IsPrime M)
     {Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) :
     Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
@@ -61,10 +61,10 @@ theorem diffeomorph_sphereTwoTimesCircle_or_exists_capComponent_of_isPrime
         ∀ K, K ≠ K₀ → Nonempty ((E.capped.component K).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
           standardThreeSphereLift.{u}.Carrier) := by
   classical
-  have := simplyConnectedSpace_standardThreeSphereLift.{u}
+  have := ThreeManifold.simplyConnectedSpace_standardThreeSphereLift.{u}
   obtain ⟨W, hW, assign, L, k, hm, hn, hne, ⟨D⟩⟩ :=
     E.exists_diffeomorph_finiteConnectedSum_capComponents
-  obtain ⟨w₀, hall, ⟨D₀⟩⟩ := nonempty_diffeomorph_sigma_fiber
+  obtain ⟨w₀, hall, ⟨D₀⟩⟩ := ThreeManifold.nonempty_diffeomorph_sigma_fiber
     (fun w => finiteConnectedSum ((L w).map E.capped.component ++
       List.replicate (k w) sphereTwoTimesCircleLift.ulift.{0, u})) D
   have hmem : ∀ K, K ∈ L w₀ := fun K => (hm w₀ K).mpr (hall (assign K))
@@ -87,7 +87,7 @@ theorem diffeomorph_sphereTwoTimesCircle_or_exists_capComponent_of_isPrime
       exact ⟨K₀, ⟨f.trans g.symm⟩, fun K _ => hS K⟩
     · obtain ⟨K₀, hK₀⟩ := not_forall.mp hS
       refine ⟨K₀, ?_, fun K hK => ?_⟩
-      · rcases diffeomorph_sphere_or_diffeomorph_of_mem_of_isPrime hM D₀
+      · rcases ThreeManifold.diffeomorph_sphere_or_diffeomorph_of_mem_of_isPrime hM D₀
           (List.mem_map_of_mem (hmem K₀)) with h | h
         · exact absurd h hK₀
         · exact h
@@ -102,12 +102,12 @@ theorem diffeomorph_sphereTwoTimesCircle_or_exists_capComponent_of_isPrime
     have hZ : sphereTwoTimesCircleLift.ulift.{0, u} ∈ (L w₀).map E.capped.component ++
         List.replicate (k w₀) sphereTwoTimesCircleLift.ulift.{0, u} :=
       List.mem_append_right _ (List.mem_replicate.mpr ⟨hk, rfl⟩)
-    rcases diffeomorph_sphere_or_diffeomorph_of_mem_of_isPrime hM D₀ hZ with h | ⟨⟨f⟩⟩
-    · exact absurd h not_diffeomorph_sphereTwoTimesCircle_sphere
+    rcases ThreeManifold.diffeomorph_sphere_or_diffeomorph_of_mem_of_isPrime hM D₀ hZ with h | ⟨⟨f⟩⟩
+    · exact absurd h ThreeManifold.not_diffeomorph_sphereTwoTimesCircle_sphere
     · exact ⟨f.symm⟩
 
 theorem diffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime
-    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M)
+    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : ThreeManifold.IsPrime M)
     {Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
     (hsep : E.cutCapVertex a false ≠ E.cutCapVertex a true) :
@@ -123,7 +123,7 @@ theorem diffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime
     · exact Or.inr ⟨false, hK _ h⟩
 
 theorem orientedDiffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime
-    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M)
+    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : ThreeManifold.IsPrime M)
     {Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
     [Subsingleton E.tubes.Index] :
@@ -135,7 +135,7 @@ theorem orientedDiffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime
         ∃ side : Bool, Nonempty ((E.capped.component (E.cutCapVertex a side)).Carrier
           ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) := by
   by_cases hsep : E.cutCapVertex a false = E.cutCapVertex a true
-  · obtain ⟨f⟩ := diffeomorph_sphereTwoTimesCircle_of_cutCapVertex_eq_of_isPrime hM E a hsep
+  · obtain ⟨f⟩ := ThreeManifold.diffeomorph_sphereTwoTimesCircle_of_cutCapVertex_eq_of_isPrime hM E a hsep
     exact Or.inl (orientedDiffeomorph_or_opposite_of_diffeomorph M _ f)
   · rcases diffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime hM E a hsep with
       ⟨⟨f⟩⟩ | h
@@ -143,9 +143,9 @@ theorem orientedDiffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime
     · exact Or.inr ⟨hsep, h⟩
 
 theorem isIrreducible_or_orientedDiffeomorph_sphereTwoTimesCircle_of_isPrime
-    (h₁ : SphereTubeExtension.{u}) (h₂ : SphereSystemCapping.{u})
-    (h₃ : CapSideBallRecognition.{u})
-    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M) :
+    (h₁ : ThreeManifold.SphereTubeExtension.{u}) (h₂ : ThreeManifold.SphereSystemCapping.{u})
+    (h₃ : ThreeManifold.CapSideBallRecognition.{u})
+    {M : ConnectedClosedOrientedManifold.{u} 3} (hM : ThreeManifold.IsPrime M) :
     ThreeManifold.IsIrreducible M ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
         sphereTwoTimesCircleLift.ulift.{0, u}.toClosedOrientedManifold) ∨
@@ -159,10 +159,10 @@ theorem isIrreducible_or_orientedDiffeomorph_sphereTwoTimesCircle_of_isPrime
   obtain ⟨T, hT, a, rfl⟩ := h₁ M e he
   obtain ⟨Q, E, rfl⟩ := h₂ M T ⟨a⟩
   by_cases hsep : E.cutCapVertex a false = E.cutCapVertex a true
-  · exact absurd (diffeomorph_sphereTwoTimesCircle_of_cutCapVertex_eq_of_isPrime hM E a hsep) hS
+  · exact absurd (ThreeManifold.diffeomorph_sphereTwoTimesCircle_of_cutCapVertex_eq_of_isPrime hM E a hsep) hS
   · rcases diffeomorph_sphereTwoTimesCircle_or_capSide_sphere_of_isPrime hM E a hsep with h |
       ⟨side, hside⟩
     · exact absurd h hS
     · exact h₃ M Q E a side hT hsep hside
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition

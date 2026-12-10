@@ -11,10 +11,8 @@ noncomputable section
 
 open Set Filter MeasureTheory Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -38,7 +36,7 @@ private theorem fold_gram_density_eq_ambient_divergence
     {z : ℂ} (hz : z ∈ S) (hH : H ∈ 𝓝 z)
     (hi : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
     diskMapGramMetricVariationDensity
-        (fun t => Diffeomorph.pullbackMetric g (Φ t)) 0 U z =
+        (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) 0 U z =
       ambientDivergenceWithin g U H Y z := by
   have hΦ₀ : Φ 0 = Diffeomorph.refl 𝓘(ℝ, E) M ∞ := by
     ext x
@@ -95,7 +93,7 @@ theorem hasDerivAt_riemannianArea_isotopy_of_fold
       (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F S)
       (hiF : ∀ z ∈ S, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z)) :
       EqOn (diskMapGramMetricVariationDensity
-        (fun t => Diffeomorph.pullbackMetric g (Φ t)) 0 F)
+        (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) 0 F)
         (ambientDivergenceWithin g F H Y) S := by
     intro z hz
     exact fold_gram_density_eq_ambient_divergence g Φ hΦ hΦzero Y hY hvelocity

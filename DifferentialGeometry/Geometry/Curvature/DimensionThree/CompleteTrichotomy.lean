@@ -13,8 +13,7 @@ noncomputable section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Covering.UniversalCover
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -82,8 +81,8 @@ def HasCurvatureSurfaceProductSplitting
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.manifold_semilocallySimplyConnectedSpace
+  let _ : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace
       (I := I)
   let _ : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
   ∃ (S : ContMDiffVectorSubbundle
@@ -102,7 +101,7 @@ def HasCurvatureSurfaceProductSplitting
           ⟨metricRm04 (I := I) g x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩)
         (And
-          (∀ y : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M,
+          (∀ y : DifferentialGeometry.Topology.Covering.UniversalCover M,
             P.line.fiber y =
               (liftTangentSubbundle (I := I) (M := M) S).fiber y)
           (∀ y : P.N,
@@ -111,7 +110,7 @@ def HasCurvatureSurfaceProductSplitting
               P.metricN y)))
 
 omit [Nonempty M] in
-theorem _root_.DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.GlobalSurfaceProductSplitting.pullbackMetric_eq_prod
+theorem _root_.DifferentialGeometry.Topology.Covering.UniversalCover.GlobalSurfaceProductSplitting.pullbackMetric_eq_prod
     {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ
       (DifferentialGeometry.Topology.Morse.MorseModel 3) H}
@@ -119,10 +118,10 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M]
     [LocallyPathConnectedSpace M]
-    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+    [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
     [Inhabited M]
     (g : SmoothRiemannianMetric I M)
-    (P : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.GlobalSurfaceProductSplitting
+    (P : DifferentialGeometry.Topology.Covering.UniversalCover.GlobalSurfaceProductSplitting
       (I := I) (M := M) g) :
     let _ : TopologicalSpace P.N := P.topologyN
     let _ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) P.N := P.chartedN
@@ -130,7 +129,7 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.
         (↑(⊤ : ℕ∞) : WithTop ℕ∞) P.N := P.manifoldN
     let _ : T2Space P.N := P.t2N
     let _ : SigmaCompactSpace P.N := P.sigmaN
-    Diffeomorph.pullbackMetricCross
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (I := (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod 𝓘(ℝ, ℝ))
         (J := I) (liftedMetric (I := I) g) P.F =
       P.metricN.prod (flatModelMetric ℝ) := by
@@ -142,7 +141,7 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.
   let _ : SigmaCompactSpace P.N := P.sigmaN
   apply SmoothRiemannianMetric.ext_inner
   intro z u v
-  rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
   have hflat : (flatModelMetric ℝ).inner z.2 u.2 v.2 = u.2 * v.2 := by
     change inner ℝ u.2 v.2 = _
     rw [RCLike.inner_apply]
@@ -238,8 +237,8 @@ theorem curvatureOperator_time_slice_rank_trichotomy_of_complete_metric_nonnegat
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.manifold_semilocallySimplyConnectedSpace
+  let _ : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace
       (I := I)
   let _ : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
   have hE : Module.finrank Real
@@ -296,7 +295,7 @@ theorem curvatureOperator_time_slice_rank_trichotomy_of_complete_metric_nonnegat
           metricScalarAt (I := I) (liftedMetric (I := I) g) (P.F (y, 0)) := by
       intro y
       have hprod := metricScalarAt_prod_flat P.metricN y (0 : ℝ)
-      have hpull := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross
+      have hpull := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross
         (I := (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod
           𝓘(ℝ, ℝ))
         (J := I) (g := liftedMetric (I := I) g) (Phi := P.F) (x := (y, 0))
@@ -322,7 +321,7 @@ theorem curvatureOperator_time_slice_rank_trichotomy_of_complete_metric_nonnegat
             metricScalarAt (I := I) (liftedMetric (I := I) g) (P.F (y, 0)) :=
           hfactor y
         _ = metricScalarAt (I := I) g (proj (P.F (y, 0))) :=
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.metricScalarAt_lifted
+          DifferentialGeometry.Topology.Covering.UniversalCover.metricScalarAt_lifted
             (I := I) g (P.F (y, 0))
         _ > 0 := metricScalarAt_pos_of_curvatureOperator_rank_one
           (I := I) g (proj (P.F (y, 0)))

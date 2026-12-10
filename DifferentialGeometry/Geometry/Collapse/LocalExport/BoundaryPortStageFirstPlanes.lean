@@ -15,7 +15,6 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,8 +22,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
   LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
@@ -44,45 +43,45 @@ theorem pruned_graph_properties
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4)
     {eg : ℝ} (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
-    (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
     (hscale : ∀ a h, fderiv ℝ Φ a h (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) = 0) :
-    ContDiff ℝ ∞ (blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) ∘ Φ) ∧
-    (∀ a, (blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) ∘ Φ) a (.inl
+    ContDiff ℝ ∞ (DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) ∘ Φ) ∧
+    (∀ a, (DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) ∘ Φ) a (.inl
         j) =
       WithLp.toLp 2 (a, 1)) ∧
-    (∀ a, ‖fderiv ℝ (blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) ∘
+    (∀ a, ‖fderiv ℝ (DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) ∘
         Φ)
         a‖ ≤ tcpGraphConst ∧
-      ‖fderiv ℝ (fderiv ℝ (blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+      ‖fderiv ℝ (fderiv ℝ (DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero
         (ρ j.1)) ∘ Φ)) a‖ ≤ tcpGraphConst) ∧
-    stageGraphComparison P eg (blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ
+    stageGraphComparison P eg (DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ
         j.1)) ∘ Φ)
       (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1 ∧
     (∀ a : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn,
       ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn a) ≤ ρ j.1 / 2 → ∀ u v,
       blockMarkerCLM (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a)
-        (fderiv ℝ (blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) ∘ Φ)
+        (fderiv ℝ (DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) ∘ Φ)
           u v) = 0) ∧
     ∀ u v, blockMarkerCLM (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
-      (fderiv ℝ (blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) ∘ Φ)
+      (fderiv ℝ (DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) ∘ Φ)
         u v) = 0 := by
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
   have hd : Differentiable ℝ Φ := hsm.differentiable (by simp)
-  set Kp := blockRestrict (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
+  set Kp := DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
     (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ j.1)) with hKp
   set η := circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2) with hη
   have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) := fun u => by
     rw [fderiv_comp u Kp.differentiableAt (hd u), Kp.fderiv]
   refine ⟨Kp.contDiff.comp hsm, fun a => ?_,
-    fun a => clm_comp_bounds Kp (norm_blockRestrict_le _) hsm2 (fun y => (hb y).1)
+    fun a => clm_comp_bounds Kp (DifferentialGeometry.Geometry.Metric.norm_blockRestrict_le _) hsm2 (fun y => (hb y).1)
       (fun y => (hb y).2) a, fun x hx hx8 => ⟨?_, fun w => ?_⟩, fun a ha u v => ?_,
     fun u v => ?_⟩
   · change Kp (Φ a) (.inl j) = _
-    rw [hKp, blockRestrict_apply, ite_eq_left (first_keep_own P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+    rw [hKp, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ite_eq_left (first_keep_own P.toLocalChartFamilyWithEdgeFamilyOn P.zero
         j)]
     exact hown a
   · have hfix := first_prune_global_map P.toLocalChartFamilyWithEdgeFamilyOn P.zero hΔ hΛ hsmall hΛ200 hx
@@ -93,7 +92,7 @@ theorem pruned_graph_properties
       rw [hKp, hfix]
       rfl
     rw [h1]
-    exact lt_of_le_of_lt (norm_blockRestrict_apply_le _ _) (hTG x hx hx8).1
+    exact lt_of_le_of_lt (DifferentialGeometry.Geometry.Metric.norm_blockRestrict_apply_le _ _) (hTG x hx hx8).1
   · have hfix := first_prune_mvfderiv P.toLocalChartFamilyWithEdgeFamilyOn P.zero hΔ hΛ hsmall hΛ200 hx w
     have h1 : (ρ j.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x w -
         fderiv ℝ (Kp ∘ Φ) (η x) (mvfderiv 𝓘(ℝ, E3) η x w) =
@@ -106,12 +105,12 @@ theorem pruned_graph_properties
       rw [hKp, hfix]
       rfl
     rw [h1]
-    exact (norm_blockRestrict_apply_le _ _).trans ((hTG x hx hx8).2 w)
+    exact (DifferentialGeometry.Geometry.Metric.norm_blockRestrict_apply_le _ _).trans ((hTG x hx hx8).2 w)
   · rw [hD]
     exact first_prune_marker P.toLocalChartFamilyWithEdgeFamilyOn P.zero a ha _
   · rw [hD]
     change blockMarkerCLM _ (Kp (fderiv ℝ Φ u v)) = 0
-    rw [hKp, blockMarkerCLM_apply, blockRestrict_apply]
+    rw [hKp, blockMarkerCLM_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
     split_ifs
     · rw [hscale u v]
       rfl
@@ -124,7 +123,7 @@ private theorem tcp06_explicit_point_aux_finrank_BAUGP
     (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (hegΓ : eg < Γ * sg / 100) (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
-    (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
@@ -134,7 +133,7 @@ private theorem tcp06_explicit_point_aux_finrank_BAUGP
       7) :
     Module.finrank ℝ (LinearMap.range (fderiv ℝ Φ (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1
         ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-            BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) = 2  := by
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) = 2  := by
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
@@ -149,25 +148,25 @@ private theorem tcp06_explicit_point_aux_hausdorff_BAUGP
     (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (hegΓ : eg < Γ * sg / 100) (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
-    (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
-      7) (x : BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
+      7) (x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hpx : globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero p = x) :
       hausdorffEDist (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero ''
           circleCoreSet P.toLocalChartFamilyWithEdgeFamilyOn P.zero 8 ∩
-          ball x (scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ))
+          ball x (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ))
         ((AffineSubspace.mk' x (LinearMap.range (fderiv ℝ Φ (circleCoord
             P.toLocalChartFamilyWithEdgeFamilyOn
           j.1 ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-              BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) :
-            Set (BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) ∩
-          ball x (scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x)  := by
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) :
+            Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) ∩
+          ball x (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ)) ≤
+        ENNReal.ofReal (Γ * DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x)  := by
   subst hpx
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
@@ -182,7 +181,7 @@ private theorem tcp06_explicit_point_aux_normal_BAUGP
     (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
     (eg : ℝ) (heg1 : eg < 1 / 100)
     (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
-    (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
@@ -195,7 +194,7 @@ private theorem tcp06_explicit_point_aux_normal_BAUGP
       stageNormalClauses P eg ((fderiv ℝ Φ (circleCoord
           P.toLocalChartFamilyWithEdgeFamilyOn
         j.1 ((Set.Finite.mem_toFinset _).mp j.2) p)) : ℝ² →L[ℝ]
-            BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)).range j.1 q := by
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)).range j.1 q := by
   intro q hq
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hp8 : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 hj p‖ ≤ 8 :=
@@ -229,17 +228,17 @@ private theorem tcp06_explicit_point_aux_scale_BAUGP
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
-    (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (p : X)
     (hscale : ∀ u v,
       blockMarkerCLM (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) (fderiv ℝ Φ u v) = 0) :
       LinearMap.range (fderiv ℝ Φ (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1
           ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-              BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ≤
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ≤
         LinearMap.ker ((blockMarkerCLM (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
           (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) :
-              BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ)  := by
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ)  := by
   intro w hw
   obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hw
   rw [LinearMap.mem_ker]
@@ -250,25 +249,25 @@ private theorem tcp06_explicit_point_aux_marker_BAUGP
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4)
     (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
-    (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hprune : ∀ a : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn,
       ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn a) ≤ ρ j.1 / 2 → ∀ u v,
       blockMarkerCLM (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a) (fderiv ℝ Φ u v) = 0)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
-      7) (x : BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
+      7) (x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hpx : globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero p = x) :
       ∀ q, globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero q = x →
         ∀ a : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn,
           ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn a) < ρ q / 5 →
           LinearMap.range (fderiv ℝ Φ (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1
               ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-                  BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ≤
+                  DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ≤
             LinearMap.ker ((blockMarkerCLM (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero =>
                 ℝ²)
               (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a) :
-                  BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
-              BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
+                  DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   subst hpx
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   intro q hq a ha
@@ -290,7 +289,7 @@ theorem first_stage_plane_of_explicit_graph
     {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
     (hegΓ : eg < Γ * sg / 100) (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
-    (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
+    (Φ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
@@ -302,44 +301,44 @@ theorem first_stage_plane_of_explicit_graph
       blockMarkerCLM (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) (fderiv ℝ Φ u v) = 0)
     {p : X} (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
-      7) {x : BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)}
+      7) {x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)}
     (hpx : globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero p = x) :
     Module.finrank ℝ (LinearMap.range (fderiv ℝ Φ (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1
         ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-            BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) = 2 ∧
+            DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) = 2 ∧
       hausdorffEDist (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero ''
           circleCoreSet P.toLocalChartFamilyWithEdgeFamilyOn P.zero 8 ∩
-          ball x (scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ))
+          ball x (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ))
         ((AffineSubspace.mk' x (LinearMap.range (fderiv ℝ Φ (circleCoord
             P.toLocalChartFamilyWithEdgeFamilyOn
           j.1 ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-              BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) :
-            Set (BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) ∩
-          ball x (scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x) ∧
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) :
+            Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) ∩
+          ball x (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ)) ≤
+        ENNReal.ofReal (Γ * DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x) ∧
       (∀ q, globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero q = x →
         stageNormalClauses P eg (LinearMap.range (fderiv ℝ Φ (circleCoord
             P.toLocalChartFamilyWithEdgeFamilyOn
           j.1 ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-              BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) j.1 q) ∧
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) j.1 q) ∧
       LinearMap.range (fderiv ℝ Φ (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1
           ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-              BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ≤
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ≤
         LinearMap.ker ((blockMarkerCLM (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
           (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) :
-              BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ) ∧
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ) ∧
       ∀ q, globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero q = x →
         ∀ a : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn,
           ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn a) < ρ q / 5 →
           LinearMap.range (fderiv ℝ Φ (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1
               ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
-                  BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ≤
+                  DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ≤
             LinearMap.ker ((blockMarkerCLM (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero =>
                 ℝ²)
               (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a) :
-                  BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
-              BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
+                  DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
+              DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   refine ⟨tcp06_explicit_point_aux_finrank_BAUGP P hΛ hΛ200 Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ j Φ hsm hown hb hTG p hp hηp,
     tcp06_explicit_point_aux_hausdorff_BAUGP P hΛ hΛ200 Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ j Φ hsm hown hb hTG p hp hηp x hpx,
     (fun q hq => tcp06_explicit_point_aux_normal_BAUGP P hβ hγβ eg heg1 j Φ hsm hown hb hTG p hp hηp q (hq.trans hpx.symm)),
@@ -389,7 +388,7 @@ theorem first_stage_planes_of_table
   choose Acf ccf A1f c1f Bτf cτf hspec using
     (fun a : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset => hTab a.1 (hm a))
   let model : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset → ℝ² →
-      BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) :=
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) :=
     fun a => blockModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1
       (listedBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1)
       (listedEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn a.1)
@@ -419,23 +418,23 @@ theorem first_stage_planes_of_table
             0) q =
           x.1 := fun x => x.2
   choose rpre hrpre using hrp
-  let D : StagePlaneData X (BlockSpace
+  let D : StagePlaneData X (DifferentialGeometry.Geometry.Metric.BlockSpace
       (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ℝ²
       P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset
       (stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0)
       (stageCloudEnlarged P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0) :=
     ⟨rpre, pre, ref, model,
-      fun a => blockRestrict (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
+      fun a => DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
         (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ a.1)),
       fun a => circleCoord P.toLocalChartFamilyWithEdgeFamilyOn a.1 (hm a)⟩
   have hDpl : ∀ x (hx : x ∈ stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0),
       D.plane x = LinearMap.range (fderiv ℝ
-        (blockRestrict (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
+        (DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
           (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ (ref ⟨x, hx⟩).1)) ∘
           model (ref ⟨x, hx⟩))
         (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn (ref ⟨x, hx⟩).1 (hm (ref ⟨x, hx⟩)) (pre ⟨x, hx⟩))
             :
-          ℝ² →ₗ[ℝ] BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) := fun x hx
+          ℝ² →ₗ[ℝ] DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) := fun x hx
               => D.plane_of_mem hx
   have hFx : ∀ x (hx : x ∈ stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0),
       globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (pre ⟨x, hx⟩) = x := fun x hx => by
@@ -461,11 +460,11 @@ theorem first_stage_planes_of_table
       7,
       hausdorffEDist (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero ''
           circleCoreSet P.toLocalChartFamilyWithEdgeFamilyOn P.zero 8 ∩
-          ball x (scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ))
-        ((AffineSubspace.mk' x (D.plane x) : Set (BlockSpace
+          ball x (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ))
+        ((AffineSubspace.mk' x (D.plane x) : Set (DifferentialGeometry.Geometry.Metric.BlockSpace
             (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) ∩
-          ball x (scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x) := by
+          ball x (DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x / Γ)) ≤
+        ENNReal.ofReal (Γ * DifferentialGeometry.Geometry.Metric.scaleRadius (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) sg x) := by
     intro x hx
     have hxS : x ∈ stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0 := by
       rw [first_stage_cloud_zero]

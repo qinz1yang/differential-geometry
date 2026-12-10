@@ -14,7 +14,7 @@ open MeasureTheory Set
 
 attribute [local instance] MeasureTheory.Measure.Subtype.measureSpace
 
-namespace DifferentialGeometry.Integral
+namespace DifferentialGeometry.Analysis.Integration
 
 section NormedDomain
 
@@ -82,7 +82,7 @@ theorem hasFDerivAt_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
     ext w
     simp only [A', smul_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.id_apply, map_smul, smul_smul, pow_succ]
-  have h := Measure.hasFDerivAt_integral_compactOn volume hU A A' hA hA' hdiff x hx
+  have h := Integration.Measure.Parametric.hasFDerivAt_integral_compactOn volume hU A A' hA hA' hdiff x hx
   have hrad (y : E) : radialIntegral k f y =
       ∫ s : Icc (0 : ℝ) 1, (s : ℝ) ^ k • f ((s : ℝ) • y) := by
     rw [integral_subtype measurableSet_Icc (fun s : ℝ => s ^ k • f (s • y)),
@@ -129,7 +129,7 @@ theorem contDiffOn_radialIntegral_joint
   have hint : ContDiffOn ℝ n
       (fun z : (P × E) × ℝ => z.2 ^ k • f z.1.1 (z.2 • z.1.2)) Ω := by
     exact (contDiffOn_snd.pow k).smul (hf.comp hA.contDiffOn (fun _ hz => hz))
-  apply (DifferentialGeometry.Integral.Measure.contDiffOn_integral_subtype_of_isCompact n isCompact_Icc volume
+  apply (DifferentialGeometry.Analysis.Integration.Measure.Parametric.contDiffOn_integral_subtype_of_isCompact n isCompact_Icc volume
     (hS.prod hU) hΩ hsub hint).congr
   intro z _
   rw [radialIntegral, integral_subtype measurableSet_Icc
@@ -147,4 +147,4 @@ theorem contDiffOn_radialIntegral
   exact (contDiffOn_radialIntegral_joint n k isOpen_univ hU hstar hF).comp
     (contDiffOn_const.prodMk contDiffOn_id) (fun x hx => ⟨mem_univ (0 : ℝ), hx⟩)
 
-end DifferentialGeometry.Integral
+end DifferentialGeometry.Analysis.Integration

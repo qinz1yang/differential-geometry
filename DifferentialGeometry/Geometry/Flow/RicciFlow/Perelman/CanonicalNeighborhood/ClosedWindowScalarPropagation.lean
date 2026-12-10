@@ -14,9 +14,7 @@ universe u uE uH
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open Filter
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
@@ -26,10 +24,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem scalar_le_of_left_derivative_bounds
-    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {CStar Q Hd L t0 s v : Real} {z y : M}
     (hCStar : 0 ≤ CStar) (hQ : 0 < Q) (hL1 : 1 ≤ L)
     (hHd : 2 * localPropagationRadius CStar ≤ Hd)
@@ -37,7 +35,7 @@ theorem scalar_le_of_left_derivative_bounds
     (hleft : ∀ rho ∈ Set.Icc (t0 - Hd / Q) t0, D.carrier ∈ 𝓝[≤] rho)
     (hbound : ∀ (w : M) (t : Real), t ∈ Set.Icc (t0 - Hd / Q) t0 →
       2 * Q ≤ S.scalar t w →
-      (∀ a : TangentSpace I w, |scalarDifferential (I := I) S t w a| ≤
+      (∀ a : TangentSpace I w, |Evolution.Curvature.scalarDifferential (I := I) S t w a| ≤
         2 * CStar * (S.scalar t w * Real.sqrt (S.scalar t w)) *
           Real.sqrt ((S.metric t).inner w a a)) ∧
       |derivWithin (fun rho : Real => S.scalar rho w) (Set.Iic t) t| ≤
@@ -104,14 +102,14 @@ theorem scalar_le_of_left_derivative_bounds
       have hderiv : ∀ w ∈ Set.Icc uu vv,
           HasDerivAt (fun sig : Real => (Real.sqrt (S.scalar s (gam sig)))⁻¹)
             (-(1 / (2 * Real.sqrt (S.scalar s (gam w))) *
-                scalarDifferential (I := I) S s (gam w)
+                Evolution.Curvature.scalarDifferential (I := I) S s (gam w)
                   (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))) /
                 Real.sqrt (S.scalar s (gam w)) ^ 2) w := by
         intro w hw
         exact hasDerivAt_inv_sqrt (hasDerivAt_scalar_comp (I := I) S s hgam w) (hpos w hw)
       have hbdd : ∀ w ∈ Set.Icc uu vv,
           |-(1 / (2 * Real.sqrt (S.scalar s (gam w))) *
-              scalarDifferential (I := I) S s (gam w)
+              Evolution.Curvature.scalarDifferential (I := I) S s (gam w)
                 (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))) /
               Real.sqrt (S.scalar s (gam w)) ^ 2| ≤
             CStar * Real.sqrt ((S.metric s).inner (gam w)

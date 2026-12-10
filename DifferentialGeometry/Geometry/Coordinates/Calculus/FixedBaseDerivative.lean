@@ -111,7 +111,7 @@ theorem mvfderiv_tangentConstInChart_eq_fderiv
     (hf : MDifferentiableAt I 𝓘(Real, Real) f p)
     (v : E) :
     mvfderiv (I := I) f p
-        (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x v p) =
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x v p) =
       fderiv Real (writtenInExtChartAt I 𝓘(Real, Real) x f) (extChartAt I x p) v := by
   let z : E := extChartAt I x p
   have hsource : p ∈ (extChartAt I x).source := by
@@ -173,7 +173,7 @@ theorem mvfderiv_tangentConstInChart_eq_fderiv
         exact congrArg (NormedSpace.fromTangentSpace (𝕜 := Real) (f p))
           (ContinuousLinearMap.comp_apply _ _ v)
   have hfield :
-      TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x v p =
+      DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x v p =
         (mfderivWithin 𝓘(Real, E) I (extChartAt I x).symm
           (Set.range I) z) v := by
     have hlin := TangentBundle.symmL_trivializationAt
@@ -188,12 +188,12 @@ theorem mvfderiv_tangentConstInChart_eq_fderiv
     rw [fderivWithin_of_mem_nhds hrange]
   calc
     mvfderiv (I := I) f p
-          (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x v p) =
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x v p) =
         NormedSpace.fromTangentSpace (𝕜 := Real) (f p)
           (mfderiv I 𝓘(Real, Real) f p
-            (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x v p)) := by
+            (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x v p)) := by
       exact mvfderiv_real_eq_mfderiv I f p
-        (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x v p)
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x v p)
     _ = NormedSpace.fromTangentSpace (𝕜 := Real) (f p)
           (mfderiv I 𝓘(Real, Real) f p
             ((mfderivWithin 𝓘(Real, E) I (extChartAt I x).symm

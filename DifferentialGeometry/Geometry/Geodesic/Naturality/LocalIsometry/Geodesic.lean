@@ -21,16 +21,15 @@ import all Mathlib.Topology.Neighborhoods
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry
+
+
+
 
 open _root_.Bundle Filter Manifold Set TopologicalSpace
 open scoped _root_.Topology Manifold ContDiff
@@ -61,8 +60,8 @@ theorem geoEq_map_localIso
         g'.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w))
     (γ : ℝ → M) (t : ℝ)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t)
-    (hgeo : HasGeodesicEquationAt (I := I) g γ t) :
-    HasGeodesicEquationAt (I := J) g' (fun s => f (γ s)) t := by
+    (hgeo : Equation.HasGeodesicEquationAt (I := I) g γ t) :
+    Equation.HasGeodesicEquationAt (I := J) g' (fun s => f (γ s)) t := by
   classical
   obtain ⟨Φ, htΦ, hfΦ⟩ := hld (γ t)
   let U : Opens M :=
@@ -72,7 +71,7 @@ theorem geoEq_map_localIso
   let V : Opens N :=
     ⟨(Φ : M → N) '' (U : Set M), image_opens_isOpen Φ hUΦ⟩
   let Ψ : Diffeomorph I J U V ∞ :=
-    PartialDiffeomorph.toOpensDiffeo Φ hUΦ
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hUΦ
   let : LocallyCompactSpace H := I.locallyCompactSpace
   let : SecondCountableTopology H := I.secondCountableTopology
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
@@ -102,12 +101,12 @@ theorem geoEq_map_localIso
       (fun s => (γU s).property) hamb
     simpa only [Subtype.coe_eta] using hcod
   have hgeo_amb :
-      HasGeodesicEquationAt (I := I) g (fun s => ((γU s : U) : M)) t :=
-    HasGeodesicEquationAt.congr_of_eventuallyEq_at
+      Equation.HasGeodesicEquationAt (I := I) g (fun s => ((γU s : U) : M)) t :=
+    Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
       (I := I) (g := g) hγU_val.eq_of_nhds hγU_val hgeo
   have hgeo_U :
-      HasGeodesicEquationAt (I := I) (g.restrictOpen (I := I) U) γU t := by
-    have hOn : IsGeodesicOn (I := I) g
+      Equation.HasGeodesicEquationAt (I := I) (g.restrictOpen (I := I) U) γU t := by
+    have hOn : Equation.IsGeodesicOn (I := I) g
         (fun s => ((γU s : U) : M)) ({t} : Set ℝ) := by
       intro s hs
       simpa only [Set.mem_singleton_iff] using hs ▸ hgeo_amb
@@ -125,16 +124,16 @@ theorem geoEq_map_localIso
     exact heq.mfderiv_eq.symm
   have hmetric :
       g.restrictOpen (I := I) U =
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (g'.restrictOpen (I := J) V) Ψ := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     dsimp only [Ψ]
     rw [SmoothRiemannianMetric.restrictOpen_inner,
-      Diffeomorph.pullbackMetricCross_inner,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
       SmoothRiemannianMetric.restrictOpen_inner,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
       hΦmfd x]
     change g.inner (x : M) v w =
       g'.inner ((Ψ x : V) : N)
@@ -146,20 +145,20 @@ theorem geoEq_map_localIso
     rw [hval]
     exact hpres (x : M) v w
   have hgeo_pull :
-      HasGeodesicEquationAt (I := I)
-        (Diffeomorph.pullbackMetricCross
+      Equation.HasGeodesicEquationAt (I := I)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (g'.restrictOpen (I := J) V) Ψ) γU t := by
     rw [← hmetric]
     exact hgeo_U
   have hgeo_V :
-      HasGeodesicEquationAt (I := J)
+      Equation.HasGeodesicEquationAt (I := J)
         (g'.restrictOpen (I := J) V) (fun s => Ψ (γU s)) t :=
     geoEq_mapCrossAt (I := I) (J := J)
       (g'.restrictOpen (I := J) V) Ψ γU t hγU_smooth hgeo_pull
   have hgeo_target :
-      HasGeodesicEquationAt (I := J) g'
+      Equation.HasGeodesicEquationAt (I := J) g'
         (fun s => ((Ψ (γU s) : V) : N)) t := by
-    have hOnV : IsGeodesicOn (I := J)
+    have hOnV : Equation.IsGeodesicOn (I := J)
         (g'.restrictOpen (I := J) V)
         (fun s => Ψ (γU s)) ({t} : Set ℝ) := by
       intro s hs
@@ -179,7 +178,7 @@ theorem geoEq_map_localIso
       (Φ : M → N) ((γU s : U) : M)
     rw [hγUs]
     exact hfΦ hs.1
-  exact HasGeodesicEquationAt.congr_of_eventuallyEq_at
+  exact Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
     (I := J) (g := g') hmap_eq.eq_of_nhds hmap_eq hgeo_target
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -197,8 +196,8 @@ theorem geoEq_of_map_localIso
         g'.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w))
     (γ : ℝ → M) (t : ℝ)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t)
-    (hgeo : HasGeodesicEquationAt (I := J) g' (fun s => f (γ s)) t) :
-    HasGeodesicEquationAt (I := I) g γ t := by
+    (hgeo : Equation.HasGeodesicEquationAt (I := J) g' (fun s => f (γ s)) t) :
+    Equation.HasGeodesicEquationAt (I := I) g γ t := by
   classical
   obtain ⟨Φ, htΦ, hfΦ⟩ := hld (γ t)
   let U : Opens M :=
@@ -208,7 +207,7 @@ theorem geoEq_of_map_localIso
   let V : Opens N :=
     ⟨(Φ : M → N) '' (U : Set M), image_opens_isOpen Φ hUΦ⟩
   let Ψ : Diffeomorph I J U V ∞ :=
-    PartialDiffeomorph.toOpensDiffeo Φ hUΦ
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hUΦ
   let : LocallyCompactSpace H := I.locallyCompactSpace
   let : SecondCountableTopology H := I.secondCountableTopology
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
@@ -248,16 +247,16 @@ theorem geoEq_of_map_localIso
     exact heq.mfderiv_eq.symm
   have hmetric :
       g.restrictOpen (I := I) U =
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (g'.restrictOpen (I := J) V) Ψ := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     dsimp only [Ψ]
     rw [SmoothRiemannianMetric.restrictOpen_inner,
-      Diffeomorph.pullbackMetricCross_inner,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
       SmoothRiemannianMetric.restrictOpen_inner,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
       hΦmfd x]
     change g.inner (x : M) v w =
       g'.inner ((Ψ x : V) : N)
@@ -279,14 +278,14 @@ theorem geoEq_of_map_localIso
     rw [hγUs]
     exact hfΦ hs.1
   have hgeo_target :
-      HasGeodesicEquationAt (I := J) g'
+      Equation.HasGeodesicEquationAt (I := J) g'
         (fun s => ((Ψ (γU s) : V) : N)) t :=
-    HasGeodesicEquationAt.congr_of_eventuallyEq_at
+    Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
       (I := J) (g := g') hmap_eq.eq_of_nhds.symm hmap_eq.symm hgeo
   have hgeo_V :
-      HasGeodesicEquationAt (I := J)
+      Equation.HasGeodesicEquationAt (I := J)
         (g'.restrictOpen (I := J) V) (fun s => Ψ (γU s)) t := by
-    have hOn : IsGeodesicOn (I := J) g'
+    have hOn : Equation.IsGeodesicOn (I := J) g'
         (fun s => ((Ψ (γU s) : V) : N)) ({t} : Set ℝ) := by
       intro s hs
       simpa only [Set.mem_singleton_iff] using hs ▸ hgeo_target
@@ -295,27 +294,27 @@ theorem geoEq_of_map_localIso
         (fun s => Ψ (γU s)) ({t} : Set ℝ)).mpr hOn
     exact hOnV t (Set.mem_singleton t)
   have hgeo_pull :
-      HasGeodesicEquationAt (I := I)
-        (Diffeomorph.pullbackMetricCross
+      Equation.HasGeodesicEquationAt (I := I)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (g'.restrictOpen (I := J) V) Ψ) γU t :=
     geoEq_of_mapCrossAt (I := I) (J := J)
       (g'.restrictOpen (I := J) V) Ψ γU t hγU_smooth hgeo_V
   have hgeo_U :
-      HasGeodesicEquationAt (I := I)
+      Equation.HasGeodesicEquationAt (I := I)
         (g.restrictOpen (I := I) U) γU t := by
     rw [hmetric]
     exact hgeo_pull
   have hgeo_ambient :
-      HasGeodesicEquationAt (I := I) g
+      Equation.HasGeodesicEquationAt (I := I) g
         (fun s => ((γU s : U) : M)) t := by
-    have hOnU : IsGeodesicOn (I := I)
+    have hOnU : Equation.IsGeodesicOn (I := I)
         (g.restrictOpen (I := I) U) γU ({t} : Set ℝ) := by
       intro s hs
       simpa only [Set.mem_singleton_iff] using hs ▸ hgeo_U
     have hOn :=
       (geodesicOn_open_iff (I := I) g U γU ({t} : Set ℝ)).mp hOnU
     exact hOn t (Set.mem_singleton t)
-  exact HasGeodesicEquationAt.congr_of_eventuallyEq_at
+  exact Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
     (I := I) (g := g) hγU_val.eq_of_nhds.symm hγU_val.symm hgeo_ambient
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -333,14 +332,14 @@ theorem geoOn_map_localIso
         g'.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w))
     {γ : ℝ → M} {s : Set ℝ}
     (hs : IsOpen s) (hcont : ContinuousOn γ s)
-    (hgeo : IsGeodesicOn (I := I) g γ s) :
-    IsGeodesicOn (I := J) g' (fun t => f (γ t)) s := by
+    (hgeo : Equation.IsGeodesicOn (I := I) g γ s) :
+    Equation.IsGeodesicOn (I := J) g' (fun t => f (γ t)) s := by
   intro t ht
   exact geoEq_map_localIso (I := I) (J := J) g g' hld hpres γ t
-    (isGeodesicOn_contMDiffAt_infty (I := I) g hs ht hgeo hcont)
+    (Chart.isGeodesicOn_contMDiffAt_infty (I := I) g hs ht hgeo hcont)
     (hgeo t ht)
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry

@@ -13,8 +13,6 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
-  DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -26,10 +24,10 @@ section Binding
 
 variable {M : Type*} {ι κ : Type*}
 
-def chainBoundaryU (E : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) (x : M) : ℝ :=
+def chainBoundaryU (E : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) (x : M) : ℝ :=
   (augmentedBoundaryCoord b (E x)).1
 
-def chainBoundaryV (E : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) (x : M) : ℝ :=
+def chainBoundaryV (E : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) (x : M) : ℝ :=
   (augmentedBoundaryCoord b (E x)).2
 
 end Binding
@@ -40,15 +38,15 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 namespace BoundaryCollar
 
 theorem cuspFront_chain_eq (P : BoundaryCollar W g K A w₀ ε) {ι : Type*}
-    (E : W.Carrier → BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) (b : Fin P.cusp.count) :
+    (E : W.Carrier → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) (b : Fin P.cusp.count) :
     P.cuspFront b (chainBoundaryU E) (chainBoundaryV E) =
       {x | 9 / 10 ≤ (augmentedBoundaryCoord b (E x)).2 ∧
         (augmentedBoundaryCoord b (E x)).1 = 40 * (augmentedBoundaryCoord b (E x)).2} :=
   rfl
 
 theorem chainBoundary_coord_close_of_original (P : BoundaryCollar W g K A w₀ ε) {ι : Type*}
-    (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²))
-    (E : W.Carrier → BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) (b : Fin P.cusp.count)
+    (Fint : W.Carrier → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²))
+    (E : W.Carrier → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) (b : Fin P.cusp.count)
     {εd : ℝ} {x : W.Carrier}
     (h : |(augmentedBoundaryCoord b (E x)).1 -
           (augmentedBoundaryCoord b (boundaryOriginalMap P Fint x)).1| < εd ∧

@@ -18,7 +18,7 @@ open Set Function Metric Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition
 
 universe u
 
@@ -32,8 +32,8 @@ private theorem sphere_mem_seamShell (z : S²) : (z : E³) ∈ ConnectedSumQuoti
   norm_num
 
 private theorem isSmoothEmbedding_seamSphere (A B : ConnectedClosedOrientedManifold.{u} 3) :
-    IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (seamSphere A B) := by
-  refine isSmoothEmbedding_comp_partialDiffeomorph (seamPartialDiffeomorph A B).symm
+    IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (ThreeManifold.seamSphere A B) := by
+  refine isSmoothEmbedding_comp_partialDiffeomorph (ThreeManifold.seamPartialDiffeomorph A B).symm
     (isSmoothEmbedding_coe_sphere (E := E³) (n := 2)) ?_
   rintro _ ⟨z, rfl⟩
   change (z : E³) ∈ (ConnectedSumQuotient.seamChartX _ _ _).target
@@ -41,7 +41,7 @@ private theorem isSmoothEmbedding_seamSphere (A B : ConnectedClosedOrientedManif
   exact sphere_mem_seamShell z
 
 private theorem seamSphere_eq (A B : ConnectedClosedOrientedManifold.{u} 3) (z : S²) :
-    seamSphere A B z = ConnectedSumQuotient.inl (orientedBallChart A).toBallChart
+    ThreeManifold.seamSphere A B z = ConnectedSumQuotient.inl (orientedBallChart A).toBallChart
       (orientedBallChart B).toBallChart boundaryAttachment.1.toHomeomorph
       ((orientedBallChart A).toBallChart.boundaryMap z) := by
   have hz : ‖(z : E³)‖ = 1 := norm_eq_of_mem_sphere z
@@ -65,11 +65,11 @@ private theorem isCompact_chart_closedBall :
     (c.chart.contMDiffOn_toFun.continuousOn.mono
       ((_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans c.closedBall_subset_source))
 
-private theorem isOpen_outerSet [T2Space X] : IsOpen (outerSet c) :=
+private theorem isOpen_outerSet [T2Space X] : IsOpen (ThreeManifold.outerSet c) :=
   (isCompact_chart_closedBall c).isClosed.isOpen_compl.preimage continuous_subtype_val
 
 private theorem isPreconnected_outerSet [T2Space X] [PreconnectedSpace X] :
-    IsPreconnected (outerSet c) := by
+    IsPreconnected (ThreeManifold.outerSet c) := by
   have hdim : 1 < Module.rank ℝ E³ := Module.one_lt_rank_of_one_lt_finrank (by simp)
   have h := isPreconnected_compl_iUnion_image_closedBall (M := X) (ι := Unit)
     (fun _ => c.chart.toOpenPartialHomeomorph) (fun _ => 1) hdim (fun _ => zero_le_one)
@@ -79,12 +79,12 @@ private theorem isPreconnected_outerSet [T2Space X] [PreconnectedSpace X] :
   have hsub : (c.chart '' closedBall (0 : E³) 1)ᶜ ⊆ range (Subtype.val : c.Punctured → X) :=
     fun x hx => ⟨⟨x, fun h' => hx ⟨_, ball_subset_closedBall h'.choose_spec.1,
       h'.choose_spec.2⟩⟩, rfl⟩
-  have himg : Subtype.val '' outerSet c = (c.chart '' closedBall (0 : E³) 1)ᶜ :=
+  have himg : Subtype.val '' ThreeManifold.outerSet c = (c.chart '' closedBall (0 : E³) 1)ᶜ :=
     image_preimage_eq_of_subset hsub
   exact (Topology.IsEmbedding.subtypeVal.isInducing.isPreconnected_image).mp (himg ▸ h)
 
 private theorem exists_boundaryMap_of_not_mem_outerSet (p : c.Punctured)
-    (hp : p ∉ outerSet c) : ∃ z, c.boundaryMap z = p := by
+    (hp : p ∉ ThreeManifold.outerSet c) : ∃ z, c.boundaryMap z = p := by
   obtain ⟨y, hy, hyp⟩ := not_not.mp hp
   have hy1 : ‖y‖ = 1 := by
     rcases (mem_closedBall_zero_iff.mp hy).lt_or_eq with hlt | heq
@@ -92,7 +92,7 @@ private theorem exists_boundaryMap_of_not_mem_outerSet (p : c.Punctured)
     · exact heq
   exact ⟨⟨y, mem_sphere_zero_iff_norm.mpr hy1⟩, Subtype.ext hyp⟩
 
-private theorem boundaryMap_not_mem_outerSet (z : S²) : c.boundaryMap z ∉ outerSet c :=
+private theorem boundaryMap_not_mem_outerSet (z : S²) : c.boundaryMap z ∉ ThreeManifold.outerSet c :=
   fun h => h ⟨z, sphere_subset_closedBall z.2, rfl⟩
 
 private def chartCell : ClosedCell 3 → X := fun y => c.chart y.1
@@ -101,14 +101,14 @@ private theorem mem_closedBall_two (y : ClosedCell 3) : (y : E³) ∈ closedBall
   _root_.Metric.closedBall_subset_closedBall (by norm_num) (mem_closedBall_zero_iff.mpr y.2)
 
 private theorem chartCell_injective : Injective (chartCell c) := fun y y' h =>
-  Subtype.ext (chart_injOn c (mem_closedBall_two y) (mem_closedBall_two y') h)
+  Subtype.ext (ThreeManifold.chart_injOn c (mem_closedBall_two y) (mem_closedBall_two y') h)
 
 private theorem continuous_chartCell : Continuous (chartCell c) :=
   c.chart.contMDiffOn_toFun.continuousOn.comp_continuous continuous_subtype_val
     fun y => c.closedBall_subset_source (mem_closedBall_two y)
 
 private theorem embeddedCellInteriorImage_chartCell :
-    ThreeManifold.embeddedCellInteriorImage (chartCell c) = c.chart '' ball (0 : E³) 1 := by
+    VanKampen.embeddedCellInteriorImage (chartCell c) = c.chart '' ball (0 : E³) 1 := by
   ext x
   constructor
   · rintro ⟨y, ⟨w, rfl⟩, rfl⟩
@@ -122,19 +122,19 @@ end Punctured
 private theorem simplyConnectedSpace_of_punctured (A : ConnectedClosedOrientedManifold.{u} 3)
     (c : BallChart 3 (𝓡 3) A.Carrier) [SimplyConnectedSpace c.Punctured] :
     SimplyConnectedSpace A.Carrier := by
-  have hset : ThreeManifold.embeddedCellComplement (chartCell c) =
+  have hset : VanKampen.embeddedCellComplement (chartCell c) =
       {x | x ∉ c.chart '' ball (0 : E³) 1} := by
-    rw [ThreeManifold.embeddedCellComplement, embeddedCellInteriorImage_chartCell]
+    rw [VanKampen.embeddedCellComplement, embeddedCellInteriorImage_chartCell]
     rfl
-  let h₀ : ThreeManifold.embeddedCellComplement (chartCell c) ≃ₜ c.Punctured :=
+  let h₀ : VanKampen.embeddedCellComplement (chartCell c) ≃ₜ c.Punctured :=
     Homeomorph.setCongr hset
-  have : SimplyConnectedSpace (ThreeManifold.embeddedCellComplement (chartCell c)) :=
+  have : SimplyConnectedSpace (VanKampen.embeddedCellComplement (chartCell c)) :=
     h₀.toHomotopyEquiv.simplyConnectedSpace_iff.mpr inferInstance
-  let x : ThreeManifold.embeddedCellComplement (chartCell c) := Classical.choice inferInstance
-  have hopen : IsOpen (ThreeManifold.embeddedCellInteriorImage (chartCell c)) := by
+  let x : VanKampen.embeddedCellComplement (chartCell c) := Classical.choice inferInstance
+  have hopen : IsOpen (VanKampen.embeddedCellInteriorImage (chartCell c)) := by
     rw [embeddedCellInteriorImage_chartCell]
     exact c.isOpen_chart_image_ball
-  let e := ThreeManifold.fundamentalGroupEmbeddedCellComplementEquiv (chartCell c)
+  let e := VanKampen.fundamentalGroupEmbeddedCellComplementEquiv (chartCell c)
     (chartCell_injective c) (continuous_chartCell c) hopen x
   have : Subsingleton (FundamentalGroup A.Carrier (x : A.Carrier)) :=
     e.symm.injective.subsingleton
@@ -211,7 +211,7 @@ private theorem image_closedBall_eq {Y : Type*} [TopologicalSpace Y]
   rw [← image_union, ball_union_sphere]
 
 theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
-    (h : ThreeManifold.IsIrreducible M) : IsPrime M := by
+    (h : ThreeManifold.IsIrreducible M) : ThreeManifold.IsPrime M := by
   intro A B ⟨D⟩
   let c := (orientedBallChart A).toBallChart
   let d := (orientedBallChart B).toBallChart
@@ -224,13 +224,13 @@ theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
   have hι₁ : Continuous ι₁ := ConnectedSumQuotient.continuous_inl c d a
   have hι₂ : Continuous ι₂ := ConnectedSumQuotient.continuous_inr c d a
   have hG : closedBall (0 : E³) 1 ⊆ G.source := fun x hx => ⟨hG₀ hx, trivial⟩
-  have hGs : G '' sphere (0 : E³) 1 = range (seamSphere A B) := by
+  have hGs : G '' sphere (0 : E³) 1 = range (ThreeManifold.seamSphere A B) := by
     change (D ∘ G₀) '' sphere (0 : E³) 1 = _
     rw [image_comp, hG₀s, ← range_comp]
     congr 1
     funext z
     exact D.apply_symm_apply _
-  have hSA : ∀ p, ι₁ p ∈ range (seamSphere A B) ↔ p ∉ outerSet c := by
+  have hSA : ∀ p, ι₁ p ∈ range (ThreeManifold.seamSphere A B) ↔ p ∉ ThreeManifold.outerSet c := by
     intro p
     constructor
     · rintro ⟨z, hz⟩
@@ -240,7 +240,7 @@ theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
     · intro hp
       obtain ⟨z, rfl⟩ := exists_boundaryMap_of_not_mem_outerSet c p hp
       exact ⟨z, seamSphere_eq A B z⟩
-  have hSB : ∀ q, ι₂ q ∈ range (seamSphere A B) ↔ q ∉ outerSet d := by
+  have hSB : ∀ q, ι₂ q ∈ range (ThreeManifold.seamSphere A B) ↔ q ∉ ThreeManifold.outerSet d := by
     intro q
     constructor
     · rintro ⟨z, hz⟩
@@ -251,28 +251,28 @@ theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
       obtain ⟨w, rfl⟩ := exists_boundaryMap_of_not_mem_outerSet d q hq
       refine ⟨a.symm w, ?_⟩
       rw [seamSphere_eq, ConnectedSumQuotient.boundary_eq, Homeomorph.apply_symm_apply]
-  have hOA : IsOpen (ι₁ '' outerSet c) :=
+  have hOA : IsOpen (ι₁ '' ThreeManifold.outerSet c) :=
     ConnectedSumQuotient.isOpen_image_inl c d a (isOpen_outerSet c)
       (boundaryMap_not_mem_outerSet c)
-  have hOB : IsOpen (ι₂ '' outerSet d) :=
+  have hOB : IsOpen (ι₂ '' ThreeManifold.outerSet d) :=
     ConnectedSumQuotient.isOpen_image_inr c d a (isOpen_outerSet d)
       (boundaryMap_not_mem_outerSet d)
-  have hAB : Disjoint (ι₁ '' outerSet c) (ι₂ '' outerSet d) := by
+  have hAB : Disjoint (ι₁ '' ThreeManifold.outerSet c) (ι₂ '' ThreeManifold.outerSet d) := by
     rw [Set.disjoint_left]
     rintro _ ⟨p, hp, rfl⟩ ⟨q, -, hq⟩
     obtain ⟨z, rfl, -⟩ := (ConnectedSumQuotient.inl_eq_inr_iff c d a p q).mp hq.symm
     exact boundaryMap_not_mem_outerSet c z hp
-  have hAs : ∀ y ∈ ι₁ '' outerSet c, y ∉ G '' sphere (0 : E³) 1 := by
+  have hAs : ∀ y ∈ ι₁ '' ThreeManifold.outerSet c, y ∉ G '' sphere (0 : E³) 1 := by
     rintro _ ⟨p, hp, rfl⟩ hy
     rw [hGs] at hy
     exact (hSA p).mp hy hp
-  have hBs : ∀ y ∈ ι₂ '' outerSet d, y ∉ G '' sphere (0 : E³) 1 := by
+  have hBs : ∀ y ∈ ι₂ '' ThreeManifold.outerSet d, y ∉ G '' sphere (0 : E³) 1 := by
     rintro _ ⟨q, hq, rfl⟩ hy
     rw [hGs] at hy
     exact (hSB q).mp hy hq
-  have hball : G '' ball (0 : E³) 1 ⊆ ι₁ '' outerSet c ∪ ι₂ '' outerSet d := by
+  have hball : G '' ball (0 : E³) 1 ⊆ ι₁ '' ThreeManifold.outerSet c ∪ ι₂ '' ThreeManifold.outerSet d := by
     rintro _ ⟨x, hx, rfl⟩
-    have hxs : G x ∉ range (seamSphere A B) := by
+    have hxs : G x ∉ range (ThreeManifold.seamSphere A B) := by
       rw [← hGs]
       rintro ⟨y, hy, hyx⟩
       have := G.injOn (hG (sphere_subset_closedBall hy)) (hG (ball_subset_closedBall hx)) hyx
@@ -298,7 +298,7 @@ theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
       ext y
       constructor
       · rintro ⟨p, rfl⟩
-        by_cases hp : p ∈ outerSet c
+        by_cases hp : p ∈ ThreeManifold.outerSet c
         · exact Or.inl ⟨p, hp, rfl⟩
         · exact Or.inr ((hSA p).mpr hp)
       · rintro (⟨p, -, rfl⟩ | ⟨z, rfl⟩)
@@ -318,7 +318,7 @@ theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
       ext y
       constructor
       · rintro ⟨q, rfl⟩
-        by_cases hq : q ∈ outerSet d
+        by_cases hq : q ∈ ThreeManifold.outerSet d
         · exact Or.inl ⟨q, hq, rfl⟩
         · exact Or.inr ((hSB q).mpr hq)
       · rintro (⟨q, -, rfl⟩ | ⟨z, rfl⟩)
@@ -332,7 +332,7 @@ theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
     exact nonempty_diffeomorph_standardThreeSphereLift_of_simplyConnected B
 
 private theorem isPrime_sphereTwoTimesCircleLift_ulift :
-    IsPrime sphereTwoTimesCircleLift.ulift.{0, u} := by
+    ThreeManifold.IsPrime sphereTwoTimesCircleLift.ulift.{0, u} := by
   let K : SphereTwoTimesCircle ≃ₜ (sphereTwoTimesCircleLift.ulift.{0, u}).Carrier :=
     sphereTwoTimesCircleModelCopy.equiv.toHomeomorph.trans
       (ClosedOrientedManifold.uliftDiffeomorph.{0, u}
@@ -346,7 +346,7 @@ private theorem isPrime_sphereTwoTimesCircleLift_ulift :
 
 theorem isPrime_iff_isIrreducible_or_sphereTwoTimesCircle
     (M : ConnectedClosedOrientedManifold.{u} 3) :
-    IsPrime M ↔ ThreeManifold.IsIrreducible M ∨
+    ThreeManifold.IsPrime M ↔ ThreeManifold.IsIrreducible M ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
         sphereTwoTimesCircleLift.ulift.{0, u}.toClosedOrientedManifold) ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
@@ -354,8 +354,8 @@ theorem isPrime_iff_isIrreducible_or_sphereTwoTimesCircle
   refine ⟨isIrreducible_or_sphereTwoTimesCircle_of_isPrime, ?_⟩
   rintro (h | ⟨⟨f⟩⟩ | ⟨⟨f⟩⟩)
   · exact isPrime_of_isIrreducible M h
-  · exact isPrime_of_diffeomorph f.1.symm isPrime_sphereTwoTimesCircleLift_ulift
-  · exact isPrime_of_diffeomorph f.1.symm
-      ((isPrime_opposite_iff _).mpr isPrime_sphereTwoTimesCircleLift_ulift)
+  · exact ThreeManifold.isPrime_of_diffeomorph f.1.symm isPrime_sphereTwoTimesCircleLift_ulift
+  · exact ThreeManifold.isPrime_of_diffeomorph f.1.symm
+      ((ThreeManifold.isPrime_opposite_iff _).mpr isPrime_sphereTwoTimesCircleLift_ulift)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition

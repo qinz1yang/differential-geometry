@@ -9,17 +9,14 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 
 public section
 
-open DifferentialGeometry.RicciFlow.Pullback
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff
-open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Geometry.Metric.DeTurck
 open DifferentialGeometry.Analysis.ODE
 
 theorem ricci_flow_short_time_existence
@@ -35,7 +32,7 @@ theorem ricci_flow_short_time_existence
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
           (fun p : ℝ × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
           (Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
         HasDerivWithinAt (fun s : ℝ => (g_fam s).inner x v w)
@@ -43,10 +40,10 @@ theorem ricci_flow_short_time_existence
             DifferentialGeometry.Geometry.Curvature.ricciTensor
               (I := I) (g_fam t) x v w) (Set.Ici 0) t) := by
   obtain ⟨T_DT, g_DT, hDT, hJ⟩ :=
-    DifferentialGeometry.RicciFlow.deTurckRicci_solution_with_jointRegularity
+    DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.deTurckRicci_solution_with_jointRegularity
       (I := I) (M := M) g₀ g₀
   obtain ⟨h_regularity, h_smooth0, h_gram_DT, -, h_gramOnE0_DT, h_C2_DT⟩ :=
-    deTurckRicci_chartRegularity_of_jointChartGramSmooth (I := I) g₀ T_DT g_DT hJ
+    Analysis.Parabolic.DeTurckRicci.Regularity.deTurckRicci_chartRegularity_of_jointChartGramSmooth (I := I) g₀ T_DT g_DT hJ
   obtain ⟨hT_DT_pos, hDT_initial, hDT_deriv⟩ := hDT
   have h_construct :
       ∃ T : ℝ, 0 < T ∧ ∃ g_fam : ℝ → SmoothRiemannianMetric I M,
@@ -54,7 +51,7 @@ theorem ricci_flow_short_time_existence
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
             (fun p : ℝ × M =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
             (Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
         (∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
           HasDerivWithinAt (fun s : ℝ => (g_fam s).inner x v w)
@@ -63,7 +60,7 @@ theorem ricci_flow_short_time_existence
                 (I := I) (g_fam t) x v w) (Set.Ici 0) t) := by
     have hDT_deriv' : ∀ t ∈ Set.Ico (0 : ℝ) T_DT, ∀ x : M, ∀ v w : TangentSpace I x,
         HasDerivWithinAt (fun s : ℝ => (g_DT s).inner x v w)
-          (deTurckRicciRHS (I := I) g₀ (g_DT t) x v w)
+          (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g₀ (g_DT t) x v w)
           (Set.Ici 0) t := hDT_deriv
     obtain ⟨T, hT0, hT_le, Φ_fam, hΦ0, hΦode, hΦorbit0, hΦmfderiv0,
         -, -, hΦjoint⟩ :=
@@ -78,7 +75,7 @@ theorem ricci_flow_short_time_existence
     have h_gram_DT_T : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
           (fun p : ℝ × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
           (Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
       intro x₀ i j
       exact (h_gram_DT x₀ i j).mono
@@ -86,7 +83,7 @@ theorem ricci_flow_short_time_existence
     have h_gramIcc_T : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
           (fun p : ℝ × M =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
           (Set.Icc (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
       intro x₀ i j
       exact (hJ x₀ i j).mono
@@ -94,7 +91,7 @@ theorem ricci_flow_short_time_existence
     have h_gramOnE0_T : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
         ContinuousOn
           (fun q : ℝ × M =>
-            DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α i j
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) α i j
               (extChartAt I α q.2))
           (Set.Icc 0 T ×ˢ (chartAt H α).source) := by
       intro α i j
@@ -103,7 +100,7 @@ theorem ricci_flow_short_time_existence
     have h_C2_T : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)) (k : ℕ), k ≤ 2 →
         ContinuousOn
           (fun q : ℝ × M => iteratedFDeriv ℝ k
-            (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α i j)
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) α i j)
             (extChartAt I α q.2))
           (Set.Icc 0 T ×ˢ chartLeviCivitaGoodSet (I := I) α) := by
       intro α i j k hk
@@ -119,13 +116,13 @@ theorem ricci_flow_short_time_existence
         h_regularity_T hΦorbit0 hΦmfderiv0
     have h_gram_fam :=
       conjugating_flow_pullback_jointGram_onesided (I := I) g_DT T Φ_fam hΦjoint h_gramIcc_T
-    refine ⟨T, hT0, fun s => Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s),
+    refine ⟨T, hT0, fun s => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s),
       ?_, h_gram_fam, ?_⟩
-    · change Diffeomorph.pullbackMetric (g_DT 0) (Φ_fam 0) = g₀
-      rw [hΦ0, Diffeomorph.pullbackMetric_refl, hDT_initial]
+    · change DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT 0) (Φ_fam 0) = g₀
+      rw [hΦ0, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl, hDT_initial]
     · have hDT_deriv_Ico : ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ y : M, ∀ a b : TangentSpace I y,
           HasDerivWithinAt (fun u : ℝ => (g_DT u).inner y a b)
-            (deTurckRicciRHS (I := I) g₀ (g_DT s) y a b) (Set.Ici 0) s := by
+            (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g₀ (g_DT s) y a b) (Set.Ici 0) s := by
         intro s hs y a b
         exact hDT_deriv' s ⟨hs.1, lt_of_lt_of_le hs.2 hT_le⟩ y a b
       have h_interior :=
@@ -136,7 +133,7 @@ theorem ricci_flow_short_time_existence
       · obtain ⟨h_cont, h_ric_cont⟩ :=
           conjugating_flow_pullback_metric_continuousOn_and_ricci_continuousWithinAt (I := I) g_DT T hT0 Φ_fam
             h_gramOnE0_T h_C2_T hΦ_orbit hΦ_total x v w
-        have hric := ricci_gfam_continuous_on (I := I) g_DT T Φ_fam x v w h_C2_T hΦ_orbit hΦ_total
+        have hric := Analysis.Parabolic.DeTurckRicci.ricci_gfam_continuous_on (I := I) g_DT T Φ_fam x v w h_C2_T hΦ_orbit hΦ_total
         subst_vars
         exact DifferentialGeometry.Analysis.hasDerivWithinAt_Ici_of_continuousWithinAt hT0
           ((h_cont.continuousWithinAt ⟨le_rfl, hT0⟩).mono_of_mem_nhdsWithin (Ico_mem_nhdsGE hT0))

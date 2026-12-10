@@ -23,12 +23,12 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianMetricComplete_pullbackMetricCross {g : SmoothRiemannianMetric J N}
     (hg : RiemannianMetricComplete g) (Φ : M ≃ₘ⟮I, J⟯ N) :
-    RiemannianMetricComplete (Diffeomorph.pullbackMetricCross g Φ) := by
-  let gM : SmoothRiemannianMetric I M := Diffeomorph.pullbackMetricCross g Φ
+    RiemannianMetricComplete (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) := by
+  let gM : SmoothRiemannianMetric I M := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞)
     (by decide : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))
   let : IsManifold J 1 N := IsManifold.of_le (I := J) (M := N) (n := ∞)

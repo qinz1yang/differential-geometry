@@ -69,7 +69,7 @@ section ShortCurveRicciEnergy
 
 open _root_.Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Analysis.Calculus
 open scoped _root_.Manifold ContDiff _root_.Topology Interval
 
@@ -78,16 +78,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [BoundarylessManifold I M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-def smoothCurveRicciEnergy (S : SolutionFamily (I := I) (M := M))
+def smoothCurveRicciEnergy (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gamma : ℝ → M) (q : ℝ × ℝ) : ℝ :=
   ricciTensor (I := I) (S.metric q.1) (gamma q.2)
     (mfderiv 𝓘(ℝ, ℝ) I gamma q.2 (1 : ℝ))
     (mfderiv 𝓘(ℝ, ℝ) I gamma q.2 (1 : ℝ))
 
 theorem smoothCurveRicciEnergy_continuousOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma) :
     ContinuousOn (smoothCurveRicciEnergy S gamma) (D.carrier ×ˢ (univ : Set ℝ)) := by
   classical
@@ -96,7 +96,7 @@ theorem smoothCurveRicciEnergy_continuousOn
     fun u => mfderiv 𝓘(ℝ, ℝ) I gamma u (1 : ℝ)
   have hv : Continuous (fun u : ℝ =>
       TotalSpace.mk' E (E := fun y : M => TangentSpace I y) (gamma u) (v u)) := by
-    have h := MFDerivAlongCurve.continuous_tangentMap_unitLift
+    have h := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift
       (I := I) (M := M) (γ := gamma) (by norm_num) hgamma
     simpa only [v, tangentMap] using h
   rw [continuousOn_iff_continuous_domRestrict]
@@ -115,7 +115,7 @@ theorem smoothCurveRicciEnergy_continuousOn
       S.ricciAt (q : ℝ × ℝ).1 (gamma (q : ℝ × ℝ).2)
         (vec2 (I := I) (v (q : ℝ × ℝ).2) (v (q : ℝ × ℝ).2))) := by
     refine heval.congr (fun q => ?_)
-    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     change metricRicciAt (I := I) (S.metric (q : ℝ × ℝ).1)
         (gamma (q : ℝ × ℝ).2) (fun _i : Fin 2 => v (q : ℝ × ℝ).2) =
       metricRicciAt (I := I) (S.metric (q : ℝ × ℝ).1)
@@ -130,7 +130,7 @@ theorem smoothCurveRicciEnergy_continuousOn
     (v (q : ℝ × ℝ).2) (v (q : ℝ × ℝ).2))
 
 theorem smoothCurveRicciEnergy_short_intervalIntegrable
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma)
     {tau h : ℝ} (hh : 0 ≤ h) (hslab : Icc (tau - h) tau ⊆ D.carrier) :
     IntervalIntegrable (fun s => smoothCurveRicciEnergy S gamma (s, s - (tau - h)))
@@ -145,7 +145,7 @@ theorem smoothCurveRicciEnergy_short_intervalIntegrable
   exact ContinuousOn.intervalIntegrable_of_Icc (sub_le_self _ hh) hc
 
 theorem smoothCurveRicciEnergy_short_average_tendsto
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma)
     {tau : ℝ} (hcarrier : Iic tau ⊆ D.carrier) :
     Tendsto (fun h => (∫ s in tau - h..tau,
@@ -166,10 +166,10 @@ section LocalCurveHarnack
 
 open _root_.Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology Interval
 
 section LocalEnergy
@@ -179,10 +179,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [BoundarylessManifold I M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem locallySmoothCurveRicciEnergy_continuousOn
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (gamma : ℝ → M) {U : Set ℝ} (hU : IsOpen U)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I 1 gamma U) :
     ContinuousOn (smoothCurveRicciEnergy S gamma) (D.carrier ×ˢ U) := by
@@ -223,7 +223,7 @@ theorem locallySmoothCurveRicciEnergy_continuousOn
       S.ricciAt (q : ℝ × ℝ).1 (gamma (q : ℝ × ℝ).2)
         (vec2 (I := I) (v (q : ℝ × ℝ).2) (v (q : ℝ × ℝ).2))) := by
     refine heval.congr (fun q => ?_)
-    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     change metricRicciAt (I := I) (S.metric (q : ℝ × ℝ).1)
         (gamma (q : ℝ × ℝ).2) (fun _i : Fin 2 => v (q : ℝ × ℝ).2) =
       metricRicciAt (I := I) (S.metric (q : ℝ × ℝ).1)
@@ -244,7 +244,7 @@ section PointedFlow
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [I.Boundaryless] {D : RealTimeInterval}
+  [I.Boundaryless] {D : Analysis.TimeInterval.RealTimeInterval}
 
 local instance localCurveTopology (F : PointedFlowData.{u, uE, uH} (I := I) D) :
     TopologicalSpace F.M := F.topology
@@ -377,11 +377,10 @@ section TerminalHarnack
 
 open _root_.Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology Interval
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -392,7 +391,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section CurveTools
 
-variable {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem curve_scalar_hasDerivAt (hS : IsSolutionOn S D)
@@ -422,7 +421,7 @@ private theorem curve_harnack_nonneg (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ D.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.carrier, ∀ x : M,
       metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
@@ -463,7 +462,7 @@ private theorem curve_scalar_le_add_ricci_integral (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ D.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.carrier, ∀ x : M,
       metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
@@ -499,21 +498,21 @@ private theorem curve_scalar_le_add_ricci_integral (hS : IsSolutionOn S D)
 end CurveTools
 
 theorem hamilton_ancient_trace_harnack_at_terminal
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn S D)
     (hcarrier : D.carrier = Set.Iic 0) (hregular : D.regular = Set.Iio 0)
     (hcomplete : ∀ t ∈ D.carrier,
       RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ D.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.carrier, ∀ x : M,
       metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (x : M) (V : TangentSpace I x) :
     0 ≤ derivWithin (fun s : ℝ => S.scalar s x) D.carrier 0 +
       2 * (S.metric 0).inner x
-        (gradientAt (I := I) (flowG (I := I) S) 0 (S.scalar 0) x) V +
+        (Family.gradientAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) 0 (S.scalar 0) x) V +
       2 * metricRicci (I := I) (M := M) (S.metric 0) x (vec2 V V) := by
   let g := S.metric 0
   have hzero : (0 : ℝ) ∈ D.carrier := by

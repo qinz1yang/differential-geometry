@@ -33,7 +33,7 @@ theorem exists_tolerance_historyStrongNeck_of_spatialNeck (C1 C2 : ℝ) :
       ε ≤ 1 / 1000 → H.StronglyCanonicalAt k G ε ε₁ C1 C2 y t → eps ≤ eta →
       Nonempty (Geometry.Neck.SpatialNeck (G.flow.metric t) eps y) →
       H.toHistory.HistoryStrongNeck k G ε₁ y t := by
-  obtain ⟨eta, heta, hneck⟩ := Geometry.Neck.exists_tolerance_alternative_eq_neck_of_spatialNeck.{u} C1 C2
+  obtain ⟨eta, heta, hneck⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_tolerance_alternative_eq_neck_of_spatialNeck.{u} C1 C2
   refine ⟨eta, heta, ?_⟩
   intro H k s G ε ε₁ eps y t hε hcan heps hnk
   obtain ⟨W, hW, himp⟩ := hcan
@@ -45,7 +45,7 @@ theorem eventually_historyStrongNeck_of_mem_hornHalfRange :
     ∀ (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
       {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s) (L : G.TerminalLimitMetric)
       (hsing : G.SingularEndpoint) (parameters : CutoffParameters) {εP Λ : ℝ}
-      (P : TerminalCorePresentation
+      (P : Contract.TerminalCorePresentation
         { stage := H.stage k
           startTime := H.time k
           endTime := s
@@ -63,7 +63,7 @@ theorem eventually_historyStrongNeck_of_mem_hornHalfRange :
       H.StronglyCanonicalBefore k G ε ε₁ C1 C2 qcan s →
       ∀ᶠ t in 𝓝[<] s, H.toHistory.HistoryStrongNeck k G ε₁ x.val t := by
   obtain ⟨eta, heta, hneck⟩ :=
-    TerminalCorePresentation.eventually_neck_alternative_of_mem_hornHalfRange.{u}
+    Contract.TerminalCorePresentation.eventually_neck_alternative_of_mem_hornHalfRange.{u}
   refine ⟨eta, heta, ?_⟩
   intro H k s G L hsing parameters εP Λ P hεP c e x hx ε ε₁ C1 C2 qcan hε hεη hscalar hq hcan
   have hev := hneck P hεP c e x hx (epsCan := ε) (C1 := C1) hε hεη hscalar

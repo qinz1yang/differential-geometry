@@ -37,6 +37,8 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci
+
 public section
 
 open DifferentialGeometry.Geometry.Curvature
@@ -52,8 +54,8 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -64,8 +66,8 @@ variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
 variable [SigmaCompactSpace M] [T2Space M]
 
 theorem exists_uniform_metric_first_order_bound_on_slab
-    {D : RealTimeInterval}
-    (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {alphaMinus alpha b C : Real}
     (hbuffer : alphaMinus < alpha)
@@ -78,10 +80,10 @@ theorem exists_uniform_metric_first_order_bound_on_slab
       normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C) :
     ∃ Lambda C1 : Real, 1 ≤ Lambda ∧ 0 ≤ C1 ∧
       (∀ t ∈ Set.Icc alpha b,
-        MetricUniformEquivalentOn (I := I) Set.univ
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ
           (S.metric alpha) (S.metric t) Lambda) ∧
       (∀ t ∈ Set.Icc alpha b,
-        MetricCovDerivOrderBoundOn (I := I) Set.univ 1
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ 1
           (S.metric t) (S.metric alpha) C1) := by
   classical
   cases isEmpty_or_nonempty M with
@@ -103,7 +105,7 @@ theorem exists_uniform_metric_first_order_bound_on_slab
             |ricciTensor (I := I) (S.metric t) x v v| ≤
               K * (S.metric t).inner x v v := by
         intro t ht x v
-        exact ricci_quadratic_form_bound_of_solution_curvature_bound
+        exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
           (I := I) S x v (hcurv t ht x)
       have hslabAB : Set.Icc alpha b ⊆ D.carrier := by
         intro t ht
@@ -118,7 +120,7 @@ theorem exists_uniform_metric_first_order_bound_on_slab
         exact Real.exp_le_exp.mpr
           (mul_nonneg (mul_nonneg (by norm_num) hK) (sub_nonneg.mpr halphaB.le))
       have hequiv : ∀ t ∈ Set.Icc alpha b,
-          MetricUniformEquivalentOn (I := I) Set.univ
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ
             (S.metric alpha) (S.metric t) Lambda := by
         intro t ht
         refine ⟨hLambda, ?_⟩
@@ -142,7 +144,7 @@ theorem exists_uniform_metric_first_order_bound_on_slab
               (mul_nonneg (by norm_num) hK)))
             (DifferentialGeometry.metric_inner_self_nonneg
               (I := I) (S.metric alpha) x v))
-      let F : CheegerGromovCompactness.PointedFlowData (I := I) D := {
+      let F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData (I := I) D := {
         M := M
         topology := inferInstance
         charted := inferInstance
@@ -154,7 +156,7 @@ theorem exists_uniform_metric_first_order_bound_on_slab
         S := S
         isSolution := hS
       }
-      obtain ⟨KShi, hKShi, hShi⟩ := CheegerGromovCompactness.movingShi_complete
+      obtain ⟨KShi, hKShi, hShi⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.movingShi_complete
         (I := I) F hbuffer halphaB.le hslab hreg hcomplete.complete hC hcurv 1
       let gSeq : Nat → Real → SmoothRiemannianMetric I M :=
         fun _ t => S.metric t
@@ -166,27 +168,27 @@ theorem exists_uniform_metric_first_order_bound_on_slab
       have hev : ∀ i : Nat, ∀ x ∈ (Set.univ : Set M),
           ∀ s ∈ Set.Icc alpha b, ∀ v : Fin (1 + 2) → TangentSpace I x,
             HasDerivAt
-              (fun r : Real => metricCovDeriv (I := I) (gSeq i r) gRef 1 x v)
+              (fun r : Real => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := I) (gSeq i r) gRef 1 x v)
               (((-2 : Real) • nablaRicReal (I := I) gSeq gRef 1 i s x) v) s := by
         intro i x hx s hs
         exact (hevComp_of_solutions (I := I) (β := alpha) (ψ := b) (N := 1)
           (fun _ => D) (fun _ => S) (fun _ => hS) (fun _ _ => rfl)
           (fun _ t ht => hreg ⟨hbuffer.trans_le ht.1, ht.2⟩)
           (fun _ p hp V x0 =>
-            solutionTowerSwap_regularity (I := I) gRef S hS 1 hDreg p hp V x0)) i x s hs
+            DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.solutionTowerSwap_regularity (I := I) gRef S hS 1 hDreg p hp V x0)) i x s hs
       let Cg : Nat → Real := fun _ => 0
-      let C1 : Real := metricCovOrderEvolutionConstant
+      let C1 : Real := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.metricCovOrderEvolutionConstant
         (ricTowerCoeffs (Module.finrank Real E) 1 Lambda Cg KShi).slope
         (ricTowerCoeffs (Module.finrank Real E) 1 Lambda Cg KShi).offset
         (b - alpha) 0
-      have horder : MetricCovDerivOrderBoundOnWindow (I := I) Set.univ alpha b
+      have horder : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOnWindow (I := I) Set.univ alpha b
           gSeq gRef 1 C1 := by
         exact covOrderBound_stage_on (I := I) isOpen_univ 1 (by omega) Lambda hLambda
           (fun _ t ht => by simpa [gSeq, gRef] using hequiv t ht) Cg
           (by intro r hr hr'; omega) KShi hKShi hShi'
           ⟨le_rfl, halphaB.le⟩ hev 0 le_rfl
           (by intro i x hx; exact le_of_eq (by
-            simpa [gSeq, gRef] using covNorm_self_succ (I := I) gRef 0 x))
+            simpa [gSeq, gRef] using DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_self_succ (I := I) gRef 0 x))
           (b - alpha)
           (by intro t ht
               rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]

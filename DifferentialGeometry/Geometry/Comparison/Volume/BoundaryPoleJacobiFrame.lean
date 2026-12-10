@@ -14,11 +14,11 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -112,7 +112,7 @@ theorem boundaryFlowJacobi_fiber_derivative (g : SmoothRiemannianMetric I N) (p 
     (fun s => (show TangentSpace I p from u + s • w)) hFzeroEv hlaunchEv
   have hconst := covDerivAlong_const g p
     (fun s => (show TangentSpace I p from u + s • w)) 0 hderiv.differentiableAt
-  have hcomm := commute_ds_dt_intrinsic g Fhat hvariation 0
+  have hcomm := Variation.FirstVariation.commute_ds_dt_intrinsic g Fhat hvariation 0
   have hvalue : (covDerivAlong g (fun t => Fhat 0 t)
       (fun t => mfderiv 𝓘(ℝ) I (fun s => Fhat s t) 0 (1 : ℝ)) 0 : E) = w :=
     hcomm.symm.trans (hleft.trans (hconst.trans hderiv.deriv))
@@ -134,7 +134,7 @@ theorem boundaryFlowJacobi_fiber_derivative (g : SmoothRiemannianMetric I N) (p 
     (boundaryFlowJacobiField g σ) hcentral hfield
   exact hcongr.symm.trans hvalue
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 end
 end
 
@@ -144,10 +144,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -201,7 +201,7 @@ theorem boundaryPoleJacobiLinear_initial (G : SmoothRiemannianMetric 𝓘(ℝ, E
         (fun s : ℝ => (⟨y, v + s • w⟩ : TangentBundle 𝓘(ℝ, E) E)) t := by
     filter_upwards [hnear] with t ht
     exact boundaryPoleJacobiLinear_fiber G y v w t ht
-  have hcov := covDerivAlong_congr_of_eventuallyEq G (boundaryPoleFlowFamily G y v) hfield
+  have hcov := Connection.ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq G (boundaryPoleFlowFamily G y v) hfield
   have hjet := boundaryFlowJacobi_fiber_derivative G y v w
   have hcurve : (fun t => boundaryFlowVariation G
       (fun s : ℝ => (⟨y, v + s • w⟩ : TangentBundle 𝓘(ℝ, E) E)) 0 t) =ᶠ[𝓝 (0 : ℝ)]
@@ -211,7 +211,7 @@ theorem boundaryPoleJacobiLinear_initial (G : SmoothRiemannianMetric 𝓘(ℝ, E
     change (G.geodesicFlow (⟨y, v + (0 : ℝ) • w⟩ : TangentBundle 𝓘(ℝ, E) E) t).proj =
       (G.geodesicFlow (⟨y, v⟩ : TangentBundle 𝓘(ℝ, E) E) t).proj
     rw [zero_smul, add_zero]
-  have htransport := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve G
+  have htransport := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve G
     (γ' := boundaryPoleFlowFamily G y v)
     (boundaryFlowJacobiField G
       (fun s : ℝ => (⟨y, v + s • w⟩ : TangentBundle 𝓘(ℝ, E) E)))
@@ -225,7 +225,7 @@ theorem boundaryPoleJacobiLinear_jacobi (G : SmoothRiemannianMetric 𝓘(ℝ, E)
     (y v : E) :
     ∀ w : E, ∀ t : ℝ,
       ((⟨y, v⟩ : TangentBundle 𝓘(ℝ, E) E), t) ∈ G.geodesicFlowDomain →
-      IsJacobiAt G (boundaryPoleFlowFamily G y v)
+      Variation.Jacobi.IsJacobiAt G (boundaryPoleFlowFamily G y v)
         (fun s => boundaryPoleJacobiLinear G y v s w) t ∧
       ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
         (fun s => (⟨boundaryPoleFlowFamily G y v s,
@@ -236,4 +236,4 @@ theorem boundaryPoleJacobiLinear_jacobi (G : SmoothRiemannianMetric 𝓘(ℝ, E)
   exact boundaryPhaseJacobiLinear_jacobi G ⟨univ, isOpen_univ⟩ σ hσ.contMDiffOn v
     (mem_univ v)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -9,9 +9,8 @@ noncomputable section
 
 open Set Bundle
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -25,11 +24,11 @@ private theorem chartGramOnE_contDiffOn_of_chartGramSmoothOn
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (α : M) (i j : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (fun p : ℝ × E => chartGramOnE (I := I) (g p.1) α i j p.2)
+      (fun p : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) α i j p.2)
       (J ×ˢ interior ((extChartAt I α).target)) := by
   classical
   have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I α).symm (extChartAt I α).target :=
@@ -60,7 +59,7 @@ private theorem chartGramOnE_contDiffOn_of_chartGramSmoothOn
         (J ×ˢ interior ((extChartAt I α).target)) :=
     hσ1.prodMk hσ2
   have hcomp : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ) ∞
-      (fun p : ℝ × E => chartGramOnE (I := I) (g p.1) α i j p.2)
+      (fun p : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) α i j p.2)
       (J ×ˢ interior ((extChartAt I α).target)) := by
     refine ((hgram α i j).comp hσ (fun p hp =>
       ⟨hp.1, hsubset (interior_subset hp.2)⟩)).congr ?_
@@ -70,13 +69,13 @@ private theorem chartGramOnE_contDiffOn_of_chartGramSmoothOn
 
 
 theorem contDiffOn_christoffel_of_metricFamilySmoothOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn (I := I) (M := M) D g) (x₀ : M)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) (x₀ : M)
     (i j k : CoordinateIdx (𝕜 := ℝ) E) :
     ContDiffOn ℝ ∞
-      (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) x₀ i j k p.2)
+      (fun p : ℝ × E => ChartBridge.Christoffel.chartChristoffel (I := I) (g p.1) x₀ i j k p.2)
       (D.regular ×ˢ interior (extChartAt I x₀).target) :=
-  MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn (I := I) hg
+  DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn (I := I) hg
     (J := D.regular) Subset.rfl D.regular_isOpen.uniqueDiffOn x₀ i j k
 
 
@@ -85,7 +84,7 @@ theorem contDiffOn_metricFlatModelInChart_of_chartGramSmoothOn
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (x₀ : M) :
     ContDiffOn ℝ ∞ (fun p : ℝ × E =>
@@ -95,10 +94,10 @@ theorem contDiffOn_metricFlatModelInChart_of_chartGramSmoothOn
   intro v
   apply contDiffOn_clm_apply.mpr
   intro w
-  let B := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let B := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   have hs : ContDiffOn ℝ ∞ (fun p : ℝ × E =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        (B.repr v i * B.repr w j) * chartGramOnE (I := I) (g p.1) x₀ i j p.2)
+        (B.repr v i * B.repr w j) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) x₀ i j p.2)
       (J ×ˢ interior (extChartAt I x₀).target) :=
     ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ =>
       contDiffOn_const.mul (chartGramOnE_contDiffOn_of_chartGramSmoothOn g J hgram x₀ i j)
@@ -106,7 +105,7 @@ theorem contDiffOn_metricFlatModelInChart_of_chartGramSmoothOn
   intro p hp
   let A := metricFlatModelInChart (I := I) (g p.1) x₀ p.2
   have hbase (i j : Fin (Module.finrank ℝ E)) : A (B i) (B j) =
-      chartGramOnE (I := I) (g p.1) x₀ i j p.2 := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) x₀ i j p.2 := by
     rw [metricFlatModelInChart_apply_of_target (I := I) (g p.1) x₀
       (interior_subset hp.2)]
     rfl
@@ -115,7 +114,7 @@ theorem contDiffOn_metricFlatModelInChart_of_chartGramSmoothOn
     A v w = A (∑ i, B.repr v i • B i) (∑ j, B.repr w j • B j) := by
       rw [B.sum_repr, B.sum_repr]
     _ = ∑ i, ∑ j, (B.repr v i * B.repr w j) *
-          chartGramOnE (I := I) (g p.1) x₀ i j p.2 := by
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) x₀ i j p.2 := by
       simp only [map_sum, map_smul, sum_apply, smul_apply,
         smul_eq_mul, Finset.mul_sum, hbase]
       rw [Finset.sum_comm]
@@ -131,7 +130,7 @@ theorem contDiffOn_inverseMetricFlatModelInChart_of_chartGramSmoothOn
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (x₀ : M) :
     ContDiffOn ℝ ∞ (fun p : ℝ × E => ContinuousLinearMap.inverse
@@ -153,7 +152,7 @@ theorem contDiffOn_leviCivitaChristoffelModelRHS_of_chartGramSmoothOn
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hJ : UniqueDiffOn ℝ J) (x₀ : M)
     (i j k : CoordinateIdx (𝕜 := ℝ) E) :

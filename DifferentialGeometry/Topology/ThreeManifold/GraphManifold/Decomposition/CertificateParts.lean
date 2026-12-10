@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -61,7 +61,7 @@ structure ClosedZeroPiece (W : CompactCarrier.{u}) where
   boundary_empty : (𝓡∂ 3).boundary piece.Piece = ∅
   Q : ConnectedClosedOrientedManifold.{u} 3
   metric : SmoothRiemannianMetric (𝓡 3) Q.Carrier
-  nonneg : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow metric 0
+  nonneg : DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelow metric 0
   ident : piece.Piece ≃ₘ⟮𝓡∂ 3, 𝓡 3⟯ Q.Carrier
 
 inductive SlimFibre {W : CompactCarrier.{u}} (P : PieceEmbedding W) (p : P.Piece → Circle) :

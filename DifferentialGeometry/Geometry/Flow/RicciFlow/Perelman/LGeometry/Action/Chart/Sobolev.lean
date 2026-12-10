@@ -16,17 +16,16 @@ open scoped Manifold ContDiff Interval Topology
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
+  [RegularSpace M] [PreconnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T A B : ℝ) (hAB : A ≤ B) (alpha : ℝ → M) (p : M)
     (hAC : let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace;
@@ -58,7 +57,7 @@ theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
         (by intro x _ y _ hxy; linarith)
         (by simpa only [uIcc_of_le hL, uIcc_of_le hAB] using hmaps)
     obtain ⟨C, hchart⟩ :=
-      Geometry.Riemannian.exists_lipschitzOnWith_extChartAt_of_isCompact (I := I) p
+      DifferentialGeometry.Geometry.Metric.exists_lipschitzOnWith_extChartAt_of_isCompact (I := I) p
         (isCompact_Icc.image_of_continuousOn (hαc.mono Icc_subset_uIcc))
         (by simpa only [extChartAt_source] using mapsTo_iff_image_subset.mp hsrc)
     exact hchart.comp_absolutelyContinuousOnInterval (fun r hr ↦
@@ -92,14 +91,14 @@ theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
     exact D.regular_subset (hreg s (by simpa only [uIcc_of_le hAB] using hs))
   have hEnergy : IntervalIntegrable
       (fun s ↦ (S.metric (T - s ^ 2)).inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume A B := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) volume A B := by
     convert (hLag.sub (lScalar_int S hSc T A B alpha hcarrier hαc)).const_mul 2 using 1
     funext s
     dsimp only [lRegularizedLagrangian]
     ring
   have hEnergyShift : IntervalIntegrable
       (fun r ↦ (S.metric (tau r)).inner (beta r)
-        (lVelocity (I := I) alpha (A + r)) (lVelocity (I := I) alpha (A + r)))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (A + r)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (A + r)))
         volume 0 L := by
     simpa only [L, sub_self] using
       (IntervalIntegrable.comp_add_left_iff (a := A) (b := B) (c := A)).2 hEnergy
@@ -123,7 +122,7 @@ theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
       ((mfderiv 𝓘(ℝ, ℝ) I alpha (A + r)) (1 : ℝ)) = _
     rw [show (mfderiv 𝓘(ℝ, ℝ) I beta r) (1 : ℝ) =
       (mfderiv 𝓘(ℝ, ℝ) I alpha (A + r)) (1 : ℝ) from hcomp]
-  exact MetricConnectionFamilyOn.exists_timeH1_extChartAt (S.family D) hMet p beta tau hfAC hsrcShift
+  exact DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.exists_timeH1_extChartAt (S.family D) hMet p beta tau hfAC hsrcShift
     hchart (continuousOn_const.sub ((continuousOn_const.add continuousOn_id).pow 2))
     (fun r hr ↦ hreg _ (hmaps hr)) hInt
 
@@ -139,17 +138,16 @@ open scoped Manifold ContDiff Interval Topology
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_timeH1_extChartAt_of_absolutelyContinuousOnInterval
-    (S : SolutionFamily (I := I) (M := M))
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T A B : ℝ) (hAB : A ≤ B) (alpha : ℝ → M) (p : M)
     (hAC : Manifold.absolutelyContinuousOnInterval I alpha A B)
@@ -208,14 +206,14 @@ theorem exists_timeH1_extChartAt_of_absolutelyContinuousOnInterval
     exact (((continuous_const.mul (continuous_id.pow 2)).continuousOn).mul hscalar).intervalIntegrable
   have hEnergy : IntervalIntegrable
       (fun s ↦ (S.metric (T - s ^ 2)).inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume A B := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) volume A B := by
     convert (hLag.sub hScalar).const_mul 2 using 1
     funext s
     dsimp only [lRegularizedLagrangian]
     ring
   have hEnergyShift : IntervalIntegrable
       (fun r ↦ (S.metric (tau r)).inner (beta r)
-        (lVelocity (I := I) alpha (A + r)) (lVelocity (I := I) alpha (A + r)))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (A + r)) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (A + r)))
         volume 0 L := by
     simpa only [L, sub_self] using
       (IntervalIntegrable.comp_add_left_iff (a := A) (b := B) (c := A)).2 hEnergy
@@ -239,7 +237,7 @@ theorem exists_timeH1_extChartAt_of_absolutelyContinuousOnInterval
       ((mfderiv 𝓘(ℝ, ℝ) I alpha (A + r)) (1 : ℝ)) = _
     rw [show (mfderiv 𝓘(ℝ, ℝ) I beta r) (1 : ℝ) =
       (mfderiv 𝓘(ℝ, ℝ) I alpha (A + r)) (1 : ℝ) from hcomp]
-  exact MetricConnectionFamilyOn.exists_timeH1_extChartAt_of_carrier (S.family D) hMet p beta tau hfAC hsrcShift
+  exact DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.exists_timeH1_extChartAt_of_carrier (S.family D) hMet p beta tau hfAC hsrcShift
     (continuousOn_const.sub ((continuousOn_const.add continuousOn_id).pow 2))
     (fun r hr ↦ hreg _ (hmaps hr)) hInt
 

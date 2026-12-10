@@ -10,11 +10,10 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -22,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem riemannianBallOf_volume_mul_pow_le
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (hRic : RicciBoundedBelow (I := I) g 0) (p : M)
@@ -39,8 +38,8 @@ private theorem riemannianBallOf_volume_mul_pow_le
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let _ : IsRiemannianManifold I M := ⟨fun _ _ => rfl⟩
-  have hEnorm : IsMetricNorm (I := I) g :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   have hcpt : IsCompact (Metric.closedEBall p (ENNReal.ofReal R)) := by
     have hset : Metric.closedEBall p (ENNReal.ofReal R) =
         {x : M | riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal R} := by
@@ -49,18 +48,18 @@ private theorem riemannianBallOf_volume_mul_pow_le
       rfl
     rw [hset]
     exact hcomplete.closedEBall_isCompact p R
-  have hrel := bishop_gromov_of_isCompact_closedEBall g hEnorm p
+  have hrel := Bishop.bishop_gromov_of_isCompact_closedEBall g hEnorm p
     (q := 0) (by norm_num) hr hrR hcpt
     (fun y v _ => by simpa using hRic y v)
   let n : ℕ := Module.finrank ℝ E
   have hn : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
   have hmodel (s : ℝ) (hs : 0 ≤ s) :
-      ENNReal.ofReal (hyperbolicRadialVolume 0 (n - 1) s) =
+      ENNReal.ofReal (Bishop.hyperbolicRadialVolume 0 (n - 1) s) =
         ENNReal.ofReal (s ^ n) * ENNReal.ofReal ((n : ℝ)⁻¹) := by
     have hnR : ((n - 1 : ℕ) : ℝ) + 1 = n := by
       rw [Nat.cast_sub hn]
       norm_num
-    rw [hyperbolicRadialVolume_zero, Nat.sub_add_cancel hn, hnR, div_eq_mul_inv,
+    rw [Bishop.hyperbolicRadialVolume_zero, Nat.sub_add_cancel hn, hnR, div_eq_mul_inv,
       ENNReal.ofReal_mul (pow_nonneg hs n)]
   rw [show Module.finrank ℝ E - 1 = n - 1 by rfl,
     hmodel r hr.le, hmodel R (hr.trans_le hrR).le] at hrel
@@ -179,4 +178,4 @@ theorem tendsto_riemannianBallOf_volume_zero_of_small_rescaled_balls
   rw [heq]
   simpa only [ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal htend
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

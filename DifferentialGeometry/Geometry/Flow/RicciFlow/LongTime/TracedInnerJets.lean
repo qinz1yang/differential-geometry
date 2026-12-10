@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
@@ -23,7 +23,7 @@ theorem exists_inner_jets_of_traced_region
     (R Rwide θ K0 : ℝ) (hR : 0 ≤ R) (hRR : R < Rwide)
     (hθ : 0 < θ) (hK0 : 0 < K0) :
     ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
-      ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+      ∀ (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
         (p : (H.stageAt t).Carrier) (Q : ℝ) (hQ : 0 < Q),
         H.isTracedRegion t p (Rwide / Real.sqrt Q) (θ / Q) (K0 * Q) →
         ∀ m : ℕ, ∀ z ∈ riemannianClosedBallOf
@@ -92,7 +92,7 @@ theorem exists_inner_jets_of_traced_region
     change riemannianEDistOf g z z < ENNReal.ofReal s
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hs
-  have hb := ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion
+  have hb := EventData.ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion
     H t z hτ hs hC0 htr m z hzself
   change curvDerivNorm m g z ≤ D m / s ^ (m + 2) at hb
   have hrescale : D m / s ^ (m + 2) =

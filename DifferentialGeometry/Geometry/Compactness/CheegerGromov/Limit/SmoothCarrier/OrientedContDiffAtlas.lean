@@ -13,27 +13,27 @@ noncomputable section
 open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
-theorem SmoothCarrier.exists_of_contDiff_atlas_oriented
+theorem exists_of_contDiff_atlas_oriented
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : Type*} [MetricSpace X] {ι : Type*} [Countable ι] {K : ℕ} (hK : 1 ≤ K)
     (ψ : ι → OpenPartialHomeomorph E X) (hcover : ∀ x, ∃ j, x ∈ (ψ j).target)
     (hψ : ∀ j d, ContDiffOn ℝ K ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source)
-    (hM : letI := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+    (hM : letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
       IsManifold 𝓘(ℝ, E) K X)
     {n : ℕ} (hdim : Module.finrank ℝ E = n)
     (hposψ : ∀ j d, ∀ u ∈ ((ψ j).trans (ψ d).symm).source,
       0 < (fderiv ℝ ((ψ j).trans (ψ d).symm) u).det)
     (oE : Orientation ℝ E (Fin n)) :
-    letI := chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
+    letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover (fun j => (ψ j).symm) hcover
     letI := hM
     letI : IsManifold 𝓘(ℝ, E) 1 X := IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK)
     ∀ G : ContMDiffRiemannianMetric 𝓘(ℝ, E) ((K - 1 : ℕ) : ℕ∞ω) E
         (TangentSpace 𝓘(ℝ, E) : X → Type _),
       (letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : X → Type _) := ⟨G.toRiemannianMetric⟩
        IsRiemannianManifold 𝓘(ℝ, E) X) →
-      ∃ (A : SmoothCompatibleAtlas E X ι) (g : ι → E ≃ₜ E),
+      ∃ (A : DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas E X ι) (g : ι → E ≃ₜ E),
         (∀ j, A.chart j = (ψ j).symm.trans (g j).toOpenPartialHomeomorph) ∧
         (∀ j, (A.chart j).source = (ψ j).target ∧ (A.chart j).target = (ψ j).source) ∧
         (∀ j, ContDiff ℝ K (g j) ∧ ContDiff ℝ K (g j).symm) ∧
@@ -97,10 +97,10 @@ theorem SmoothCarrier.exists_of_contDiff_atlas_oriented
     exact hposψ i j
   have hpos : ∀ j d, ∀ u ∈ ((A.chart j).symm.trans (A.chart d)).source,
       0 < (fderiv ℝ ((A.chart j).symm.trans (A.chart d)) u).det :=
-    SmoothCompatibleAtlas.det_fderiv_transition_pos A (fun j => (ψ j).symm) hK hφ hposφ g
+    DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.det_fderiv_transition_pos A (fun j => (ψ j).symm) hK hφ hposφ g
       hchart hreg hdet
   obtain ⟨O, hO⟩ := SmoothCarrier.exists_manifoldOrientation A hdim hpos oE
   exact ⟨A, g, hchart, hst, hreg, hfix, hdet, hcomp, hpos, ⟨O, hO⟩, hf, hd1, hd2, G', hG',
     hrest⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier

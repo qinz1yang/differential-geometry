@@ -43,7 +43,7 @@ theorem exists_singleton_carrier_family_of_current_trace
     (hout : Disjoint K
       (closure (G (ends e).2 '' CpBd (ends e).2 \ G (ends e).2 '' Bb e)))
     (hkeep : ∀ i : I, Disjoint K (Pg e i.1.val))
-    (hcarry : ∀ i : I, CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e))
+    (hcarry : ∀ i : I, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e))
     (htrace : G (ends e).1 '' CpBd (ends e).1 ∩ Ψ '' (G (ends e).2 '' CpBd (ends e).2) =
       ⋃ i : I, Pg e i.1.val) :
     ∃ (J : Set (Fin (cnt e))) (K' : Set M₂) (Φ : M₂ ≃ₜ M₂),
@@ -78,7 +78,7 @@ theorem exists_singleton_carrier_family_of_current_trace
     have hBrim' := disjoint_union_left.mpr ⟨hBrim, hBrim₁⟩
     have hout' := disjoint_union_left.mpr ⟨hout, hout₁⟩
     have hcarry' (i : Subtype.val '' J) :
-        CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e) := hcarry ⟨i.1, hIsub i.2⟩
+        DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e) := hcarry ⟨i.1, hIsub i.2⟩
     obtain ⟨J', K', Φ', hJ', hrest⟩ :=
       exists_singleton_carrier_family_of_current_trace hprep hpack e
         (Subtype.val '' J) (Ψ.trans Φ) hK' hK'S hfix' hPL' hArim' hBrim' hout'
@@ -113,7 +113,7 @@ theorem exists_single_carrier_trace_of_current_family
     (hout : Disjoint K
       (closure (G (ends e).2 '' CpBd (ends e).2 \ G (ends e).2 '' Bb e)))
     (hkeep : ∀ i : I, Disjoint K (Pg e i.1.val))
-    (hcarry : ∀ i : I, CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e))
+    (hcarry : ∀ i : I, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e))
     (htrace : G (ends e).1 '' CpBd (ends e).1 ∩ Ψ '' (G (ends e).2 '' CpBd (ends e).2) =
       ⋃ i : I, Pg e i.1.val) :
     ∃ (i : I) (K' : Set M₂) (Φ : M₂ ≃ₜ M₂),
@@ -123,7 +123,7 @@ theorem exists_single_carrier_trace_of_current_family
       Disjoint K' (G (ends e).2 '' (Bb₀ e ∪ Bb₁ e)) ∧
       Disjoint K' (closure (G (ends e).2 '' CpBd (ends e).2 \ G (ends e).2 '' Bb e)) ∧
       Disjoint K' (Pg e i.1.val) ∧ (∀ x ∈ Pg e i.1.val, Φ =ᶠ[𝓝 x] id) ∧
-      CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e) ∧
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e) ∧
       G (ends e).1 '' CpBd (ends e).1 ∩ Φ '' (G (ends e).2 '' CpBd (ends e).2) =
         Pg e i.1.val := by
   obtain ⟨J, K', Φ, hJI, hcard, hK', hK'S, hfix', hΦ, hArim', hBrim', hout',

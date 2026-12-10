@@ -5,8 +5,6 @@ public import DifferentialGeometry.Analysis.Calculus.InverseFamily
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 
 noncomputable section
@@ -14,8 +12,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Connection
 
 open _root_.Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,12 +26,12 @@ variable [SigmaCompactSpace M] [T2Space M]
 noncomputable def metricFlatContinuousEquiv
     (g : SmoothRiemannianMetric I M) (x₀ : M) :
     E ≃L[Real] (E →L[Real] Real) :=
-  Tensor.Coordinates.metricFlatContinuousEquiv (I := I) g x₀
+  Coordinates.MetricCompatibility.metricFlatContinuousEquiv (I := I) g x₀
 
 noncomputable def metricFlatModelInChart
     (g : SmoothRiemannianMetric I M) (x₀ : M) (y : E) :
     E →L[Real] E →L[Real] Real :=
-  Tensor.Coordinates.metricFlatModelInChart (I := I) g x₀ y
+  Coordinates.MetricCompatibility.metricFlatModelInChart (I := I) g x₀ y
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_apply_of_target
@@ -55,7 +53,7 @@ theorem metricFlatModelInChart_apply_of_target
   have hcenter : (extChartAt I x₀).symm (extChartAt I x₀ p) = p :=
     (extChartAt I x₀).left_inv hp_source
   rw [← hpy, hcenter]
-  exact Tensor.Coordinates.flatChart_apply (I := I) g x₀ hp_frame v w
+  exact Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hp_frame v w
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_contDiffWithinAt_of_mem
@@ -137,7 +135,7 @@ theorem inverseMetricFlatModelInChart_contDiffWithinAt
     have hpy : extChartAt I x₀ p = y := by
       simpa [p] using (extChartAt I x₀).right_inv hy
     rw [← hpy]
-    exact flatChart_inv (I := I) g x₀ hp_coord
+    exact MetricCompatibility.flatChart_inv (I := I) g x₀ hp_coord
   have hinvOn :=
     DifferentialGeometry.Analysis.Calculus.contDiffOn_map_inverse
       (A := metricFlatModelInChart (I := I) g x₀) hA hInv
@@ -183,8 +181,8 @@ private theorem inverseMetricFlatModelInChart_component_center_eq_symm
             (metricFlatModelInChart (I := I) g x₀ (extChartAt I x₀ x₀)))
           (LinearMap.toContinuousLinearMap ((Module.finBasis Real E).coord i))) := by
   simpa only [metricFlatModelInChart,
-    Tensor.Coordinates.inverseMetricFlatModelInChartComponent] using
-    Tensor.Coordinates.inverseMetricFlatModelInChart_component_center_eq_symm
+    Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent] using
+    Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_component_center_eq_symm
       (I := I) g x₀ i j
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -197,8 +195,8 @@ theorem inverseMetricFlatModelInChart_metricInverseInBasis_center
               (metricFlatModelInChart (I := I) g x₀ (extChartAt I x₀ x₀)))
             (LinearMap.toContinuousLinearMap ((Module.finBasis Real E).coord l)))) := by
   simpa only [metricFlatModelInChart,
-    Tensor.Coordinates.inverseMetricFlatModelInChartComponent] using
-    Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+    Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent] using
+    Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
       (I := I) g x₀
 
 noncomputable def metricFlatModelInChartComponent

@@ -16,7 +16,7 @@ public section
 
 open scoped ContinuousMap
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Topology
 

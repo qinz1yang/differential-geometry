@@ -15,8 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 
 universe u uE uH
 
@@ -27,14 +26,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem contMDiffOn_lVelocity_lRegularizedCurve
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) :
     ContMDiffOn
       ((modelWithCornersSelf Real E).prod (modelWithCornersSelf Real Real))
@@ -42,7 +41,7 @@ private theorem contMDiffOn_lVelocity_lRegularizedCurve
       (fun q : E × Real ↦
         (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
           (lRegularizedCurve S D T x q.1 q.2)
-          (lVelocity (I := I) (fun s ↦ lRegularizedCurve S D T x q.1 s) q.2) :
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ lRegularizedCurve S D T x q.1 s) q.2) :
             TangentBundle I M))
       (lRegularizedJointDom S D T x) := by
   let J :=
@@ -99,20 +98,20 @@ private theorem contMDiffOn_lVelocity_lRegularizedCurve
       (fun z : E ↦ F (z, q.2)) q.1 (0 : E) = 0 := map_zero _
   rw [hzero, zero_add] at hsplit
   have hjoint : mfderiv J I F q ((0 : E), (1 : Real)) =
-      lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2 := by
-    simpa only [lVelocity] using hsplit
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2 := by
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hsplit
   change TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-      (F q) (lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2) =
+      (F q) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2) =
     tangentMapWithin J I F U
       (TotalSpace.mk' (E × Real) q ((0 : E), (1 : Real)))
   simp only [tangentMapWithin, hwithin, hjoint]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem contDiffOn_lRegularizedLagrangian_lRegularizedCurve
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) :
     ContDiffOn Real ∞
       (fun q : E × Real ↦
@@ -157,7 +156,7 @@ theorem contDiffOn_lRegularizedLagrangian_lRegularizedCurve
   have hvel : ContMDiffAt J (I.prod (modelWithCornersSelf Real E)) ∞
       (fun p : E × Real ↦
         (TotalSpace.mk' E (E := TangentSpace I) (F p)
-          (lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2) :
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2) :
             TangentBundle I M)) q := by
     exact (contMDiffOn_lVelocity_lRegularizedCurve S hS T x q hq).contMDiffAt
       (hUopen.mem_nhds hq)
@@ -168,15 +167,15 @@ theorem contDiffOn_lRegularizedLagrangian_lRegularizedCurve
   have hkin : ContMDiffAt J (modelWithCornersSelf Real Real) ∞
       (fun p : E × Real ↦
         (S.metric (T - p.2 ^ 2)).inner (F p)
-          (lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)
-          (lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)) q := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)) q := by
     rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     have h := htotal.2
     change ContMDiffAt J (modelWithCornersSelf Real Real) ∞
       (fun p : E × Real ↦
         (S.metric (T - p.2 ^ 2)).inner (F p)
-          (lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)
-          (lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)) q at h
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)) q at h
     exact h
   have hscalar₀ : ContMDiffAt
       ((modelWithCornersSelf Real Real).prod I)
@@ -192,8 +191,8 @@ theorem contDiffOn_lRegularizedLagrangian_lRegularizedCurve
       (fun p : E × Real ↦
         (1 / 2 : Real) *
             (S.metric (T - p.2 ^ 2)).inner (F p)
-              (lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)
-              (lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2) +
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2)
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (p.1, s)) p.2) +
           2 * p.2 ^ 2 * S.scalar (T - p.2 ^ 2) (F p)) q :=
     (contMDiffAt_const.mul hkin).add
       ((contMDiffAt_const.mul (contMDiffAt_snd.pow 2)).mul hscalar)
@@ -208,7 +207,7 @@ theorem contDiffOn_lRegularizedLagrangian_lRegularizedCurve
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve_integral
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) {b : Real}
     (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
     HasFDerivAt (E := E)
@@ -246,37 +245,37 @@ private theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve_integral
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem hasDerivAt_lRegularizedAction_eq_endpoint_inner
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (b : Real) (x : M) (Z : TangentSpace I x)
     (hgeo : IsLRegularizedCurveOn S D T (f 0) (uIcc (0 : Real) b) x Z)
     (hfix : ∀ u : Real, f u 0 = f 0 0) :
     HasDerivAt (fun u : Real ↦ lRegularizedAction S T (f u) 0 b)
       ((S.metric (T - b ^ 2)).inner (f 0 b)
-        (lVelocity (I := I) (fun u : Real ↦ f u b) 0)
-        (lVelocity (I := I) (f 0) b)) 0 := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u b) 0)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) b)) 0 := by
   have ht : ∀ s ∈ uIcc (0 : Real) b, T - s ^ 2 ∈ D.regular :=
     fun s hs ↦ (hgeo.2.2 s hs).1
-  have hzero : lVelocity (I := I) (fun u : Real ↦ f u 0) 0 = 0 := by
+  have hzero : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u 0) 0 = 0 := by
     have heq : (fun u : Real ↦ f u 0) = fun _ : Real ↦ f 0 0 := by
       funext u
       exact hfix u
     rw [heq]
-    simp only [lVelocity, mfderiv_const]
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   have heuler : ∀ s ∈ uIcc (0 : Real) b,
       lRegularizedEulerPair S T (f 0) s
-        (lVelocity (I := I) (fun u : Real ↦ f u s) 0) = 0 := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0) = 0 := by
     intro s hs
     simp only [lRegularizedEulerPair]
     rw [(hgeo.2.2 s hs).2.2.2, sub_self, map_zero]
   have hint : (∫ s in (0 : Real)..b,
       lRegularizedEulerPair S T (f 0) s
-        (lVelocity (I := I) (fun u : Real ↦ f u s) 0)) = 0 := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0)) = 0 := by
     calc
       (∫ s in (0 : Real)..b,
           lRegularizedEulerPair S T (f 0) s
-            (lVelocity (I := I) (fun u : Real ↦ f u s) 0)) =
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u s) 0)) =
           ∫ _s in (0 : Real)..b, (0 : Real) := by
             apply intervalIntegral.integral_congr
             intro s hs
@@ -286,19 +285,19 @@ theorem hasDerivAt_lRegularizedAction_eq_endpoint_inner
   simpa only [hzero, map_zero, zero_apply, hint,
     sub_zero] using hfirst
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) {tau : Real}
     (hdom : (Z, tau) ∈ lExpPosDom S D T x) :
     HasFDerivAt (E := E)
       (fun W : E ↦
         lRegularizedAction S T (lRegularizedCurve S D T x W) 0 (Real.sqrt tau))
       (((S.metric (T - tau)).inner (lExp S D T x Z tau)
-          (lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau))).comp
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau))).comp
         (mfderiv (modelWithCornersSelf Real E) I
           (fun W : E ↦ lExp S D T x W tau) (show E from Z) :
             E →L[Real] TangentSpace I (lExp S D T x Z tau))) (show E from Z) := by
@@ -316,7 +315,7 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
   let endMap : E → M := fun W ↦ lExp S D T x W tau
   let L : E →L[Real] Real :=
     ((S.metric (T - tau)).inner (lExp S D T x Z tau)
-      (lVelocity (I := I) (lRegularizedCurve S D T x Z) b)).comp
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b)).comp
         (mfderiv (modelWithCornersSelf Real E) I endMap Z)
   have hInt : HasFDerivAt A Lint Z := by
     simpa only [A, Lint, b] using
@@ -332,7 +331,7 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
       DifferentialGeometry.exists_smooth_time_clamp_range_subset
         hKopen hb0 (hKconn.ordConnected.out h0K hbK)
     obtain ⟨zeta, hzeta, hzetaV, hzeta0, hzetaVelocity⟩ :=
-      exists_smooth_curve (I := modelWithCornersSelf Real E) (M := E)
+      DifferentialGeometry.Geometry.Comparison.Variation.Curve.exists_smooth_curve (I := modelWithCornersSelf Real E) (M := E)
         Z Y V hVopen hZV
     have h8inf : (↑(8 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat) :=
       WithTop.coe_le_coe.mpr le_top
@@ -396,7 +395,7 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
           rw [hzeta0]
           simpa only [id_eq] using congrArg (fun r ↦ alpha (Z, r))
             (hrho_id ⟨hs.1.le, hs.2.le⟩)
-        unfold lVelocity
+        unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
         rw [heq.mfderiv_eq (I := modelWithCornersSelf Real Real)
           (I' := I)]
         exact (hcurves Z hZV).2.1
@@ -449,8 +448,8 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
           (hcanon u hbK).symm
         _ = lExp S D T x (zeta u) tau := by
           simp only [lExp, b]
-    have hcentVelocity : lVelocity (I := I) (f 0) b =
-        lVelocity (I := I) (lRegularizedCurve S D T x Z) b := by
+    have hcentVelocity : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) b =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b := by
       have heq : (f 0) =ᶠ[nhds b] lRegularizedCurve S D T x Z := by
         filter_upwards
             [isOpen_Ioo.mem_nhds ⟨ha0.trans hb0, hbd⟩] with s hs
@@ -464,7 +463,7 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
         have hc := hcanon 0 hsK
         rw [hzeta0] at hc
         exact hc.symm
-      unfold lVelocity
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       rw [heq.mfderiv_eq (I := modelWithCornersSelf Real Real)
         (I' := I)]
       rfl
@@ -491,9 +490,9 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
         endMap (zeta 0) := by
       simpa only [hzeta0] using hExpMD
     have hcompMF := hExpMD0.hasMFDerivAt.comp 0 hzetaMD.hasMFDerivAt
-    have hendVelocity : lVelocity (I := I) (fun u : Real ↦ f u b) 0 =
+    have hendVelocity : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u b) 0 =
         mfderiv (modelWithCornersSelf Real E) I endMap Z Y := by
-      unfold lVelocity
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       rw [hend]
       change (mfderiv (modelWithCornersSelf Real Real) I
         (endMap ∘ zeta) 0) (1 : Real) =
@@ -508,7 +507,7 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
     have hbdry' : HasDerivAt (fun u : Real ↦ A (zeta u))
         ((S.metric (T - b ^ 2)).inner (f 0 b)
           (mfderiv (modelWithCornersSelf Real E) I endMap Z Y)
-          (lVelocity (I := I) (lRegularizedCurve S D T x Z) b)) 0 := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b)) 0 := by
       rw [← hact]
       simpa only [hendVelocity, hcentVelocity] using hbdry
     have hzetaF := hzetaMD.hasMFDerivAt.hasFDerivAt
@@ -532,9 +531,9 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
     calc
       Lint Y = (S.metric (T - tau)).inner (lExp S D T x Z tau)
           (mfderiv (modelWithCornersSelf Real E) I endMap Z Y)
-          (lVelocity (I := I) (lRegularizedCurve S D T x Z) b) := hval
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b) := hval
       _ = (S.metric (T - tau)).inner (lExp S D T x Z tau)
-          (lVelocity (I := I) (lRegularizedCurve S D T x Z) b)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b)
           (mfderiv (modelWithCornersSelf Real E) I endMap Z Y) :=
         (S.metric (T - tau)).symm (lExp S D T x Z tau) _ _
       _ = L Y := by
@@ -547,14 +546,14 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve_sqrt
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) {tau : Real}
     (hdom : (Z, tau) ∈ lExpPosDom S D T x) :
     HasFDerivAt
       (fun p : E × Real ↦
         lRegularizedAction S T (lRegularizedCurve S D T x p.1) 0 (Real.sqrt p.2))
       (((((S.metric (T - tau)).inner (lExp S D T x Z tau)
-            (lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau))).comp
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau))).comp
           (mfderiv (modelWithCornersSelf Real E) I
             (fun W : E ↦ lExp S D T x W tau) (show E from Z) :
               E →L[Real] TangentSpace I (lExp S D T x Z tau))).comp
@@ -683,7 +682,7 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve_sqrt
     (hInt.congr_of_eventuallyEq hEq).differentiableAt
   let Lz : E →L[Real] Real :=
     ((S.metric (T - tau)).inner (lExp S D T x Z tau)
-      (lVelocity (I := I) (lRegularizedCurve S D T x Z) b)).comp
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b)).comp
         (mfderiv (modelWithCornersSelf Real E) I
           (fun W : E ↦ lExp S D T x W tau) Z)
   let c : Real := lRegularizedLagrangian S T (lRegularizedCurve S D T x Z) b / (2 * b)

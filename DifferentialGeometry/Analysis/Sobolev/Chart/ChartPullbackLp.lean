@@ -12,7 +12,7 @@ open scoped ENNReal ContDiff Manifold
 
 namespace DifferentialGeometry.Analysis.Sobolev.Chart
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -44,18 +44,18 @@ theorem measurable_chartPullback (α : M) {f : EuStd → ℝ} (hf : Measurable f
 
 theorem chartPushedRaw_chartPullback (α : M) {f : EuStd → ℝ}
     (hfs : tsupport f ⊆ chartTargetEuclid (I := I) α) :
-    chartPushedRaw I α (chartPullback I α f) = f := by
+    Integration.Measure.Chart.chartPushedRaw I α (chartPullback I α f) = f := by
   funext z
   by_cases hz : z ∈ chartTargetEuclid (I := I) α
-  · rw [chartPushedRaw_apply_of_mem α _ hz]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem α _ hz]
     have hy : (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target := by
-      rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M) α] at hz
+      rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M) α] at hz
       exact hz
     have hx := (extChartAt I α).map_target hy
     rw [extChartAt_source] at hx
     rw [chartPullback_apply_of_mem α f hx, (extChartAt I α).right_inv hy]
     exact congrArg f ((toEuclidean (E := E)).apply_symm_apply z)
-  · rw [chartPushedRaw_apply_of_notMem α _ hz]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem α _ hz]
     exact (image_eq_zero_of_notMem_tsupport fun hs => hz (hfs hs)).symm
 
 theorem ae_chartInverse_eq_of_chartPullback
@@ -67,11 +67,11 @@ theorem ae_chartInverse_eq_of_chartPullback
     (hv : v =ᵐ[riemannianVolumeMeasure (I := I) (M := M) q] chartPullback I α f) :
     (fun z => v ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
       =ᵐ[volume.restrict Ω] f := by
-  have h := ae_chartInverse_of_ae q α hΩ hΩc hΩs hv
+  have h := Integration.Measure.ae_chartInverse_of_ae q α hΩ hΩc hΩs hv
   filter_upwards [h, ae_restrict_mem hΩ] with z hz hzΩ
   rw [hz]
   have hy : (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M) α] at hΩs
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M) α] at hΩs
     exact hΩs (subset_closure hzΩ)
   have hx := (extChartAt I α).map_target hy
   rw [extChartAt_source] at hx
@@ -101,9 +101,9 @@ theorem exists_eLpNorm_chartPullback_le
   have hLs : L ⊆ (extChartAt I α).target := by
     rintro _ ⟨z, hz, rfl⟩
     have h := hKs hz
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M) α] at h
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M) α] at h
     exact h
-  obtain ⟨C, hC, hbound⟩ := eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform
+  obtain ⟨C, hC, hbound⟩ := Integration.Measure.Chart.eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform
     q α hL (hKe.image e.symm) hLs hp hpt
   refine ⟨C, hC, ?_⟩
   intro f hfm hfK
@@ -130,12 +130,12 @@ theorem chartPullback_ae_eq_of_ae_eq
     {f g : EuStd → ℝ} (hfg : f =ᵐ[volume] g) :
     chartPullback I α f =ᵐ[riemannianVolumeMeasure (I := I) (M := M) q] chartPullback I α g := by
   obtain ⟨S, hSae, hS, hSfg⟩ := hfg.exists_measurable_mem
-  have hchart := ae_chart_of_volume q α hS hSae
+  have hchart := Integration.Measure.Chart.ae_chart_of_volume q α hS hSae
   have hs : MeasurableSet (chartAt H α).source := (chartAt H α).open_source.measurableSet
   have hres : chartPullback I α f =ᵐ[
       (riemannianVolumeMeasure (I := I) (M := M) q).restrict (chartAt H α).source]
       chartPullback I α g := by
-    rw [volume_restrict_eq q α]
+    rw [Integration.Measure.Chart.volume_restrict_eq q α]
     filter_upwards [ae_restrict_of_ae hchart, ae_restrict_mem hs] with x hx hxs
     rw [chartPullback_apply_of_mem α f hxs, chartPullback_apply_of_mem α g hxs]
     exact hSfg _ (hx hxs)
@@ -151,12 +151,12 @@ theorem integral_mul_chartPullback_eq_integral_euclidean
     {f : EuStd → ℝ} (hf : Measurable f)
     (hfs : Function.support f ⊆ chartTargetEuclid (I := I) α) :
     (∫ x, u x * chartPullback I α f x ∂(riemannianVolumeMeasure (I := I) (M := M) q)) =
-      ∫ z, chartDensity (I := I) q α ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) *
+      ∫ z, Integration.Measure.Chart.chartDensity (I := I) q α ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) *
         u ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) * f z := by
   let e := toEuclidean (E := E)
-  have he : MeasurePreserving e (modelHaar (E := E)) volume :=
-    ⟨e.continuous.measurable, map_toEuclidean_modelHaar_eq_volume (E := E)⟩
-  rw [integral_eq_integral_chartDensity_of_support_in_chart (I := I) q α
+  have he : MeasurePreserving e (Integration.Measure.Chart.modelHaar (E := E)) volume :=
+    ⟨e.continuous.measurable, Integration.Measure.Chart.map_toEuclidean_modelHaar_eq_volume (E := E)⟩
+  rw [Integration.Measure.Chart.integral_eq_integral_chartDensity_of_support_in_chart (I := I) q α
     (f := fun x => u x * chartPullback I α f x)
     (hu.mul (measurable_chartPullback α hf)) (fun x hx => by
       rw [chartPullback_apply_of_notMem α f hx, mul_zero])]
@@ -167,14 +167,14 @@ theorem integral_mul_chartPullback_eq_integral_euclidean
     rw [chartPullback_apply_of_mem α f hs, (extChartAt I α).right_inv hy]
   calc
     _ = ∫ y in (extChartAt I α).target,
-        chartDensity (I := I) q α ((extChartAt I α).symm y) * u ((extChartAt I α).symm y) * f (e y)
-        ∂(modelHaar (E := E)) := by
+        Integration.Measure.Chart.chartDensity (I := I) q α ((extChartAt I α).symm y) * u ((extChartAt I α).symm y) * f (e y)
+        ∂(Integration.Measure.Chart.modelHaar (E := E)) := by
       apply setIntegral_congr_fun (measurableSet_extChartAt_target (I := I) α)
       intro y hy
       dsimp only
       rw [hpoint hy, mul_assoc]
     _ = ∫ z in e '' (extChartAt I α).target,
-        chartDensity (I := I) q α ((extChartAt I α).symm (e.symm z)) *
+        Integration.Measure.Chart.chartDensity (I := I) q α ((extChartAt I α).symm (e.symm z)) *
           u ((extChartAt I α).symm (e.symm z)) * f z := by
       rw [he.setIntegral_image_emb e.toHomeomorph.measurableEmbedding]
       simp only [ContinuousLinearEquiv.symm_apply_apply]

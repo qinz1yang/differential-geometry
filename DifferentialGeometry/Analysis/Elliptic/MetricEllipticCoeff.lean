@@ -16,12 +16,11 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic
 
-open DifferentialGeometry.Integral.Measure
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -57,14 +56,14 @@ private lemma gramMatrixOnEuclid_posDef
     (extChartAt I alpha).map_target h_tgt
   have h_base : x ∈ (trivializationAt E (TangentSpace I) alpha).baseSet := by
     change x ∈ (chartAt H alpha).source
-    rwa [DifferentialGeometry.Tensor.Coordinates.extChartAt_source_eq_chartAt_source (I := I)] at h_src
+    rwa [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)] at h_src
   have hG :
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
         (I := I) g alpha x).PosDef :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef
       (I := I) g alpha h_base
   have h_eq : gramMatrixOnEuclid (I := I) g alpha y =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
         (I := I) g alpha x := by
     ext i j
     rfl
@@ -273,7 +272,7 @@ theorem exists_normalizedEllipticCoeff_eq_smul_weightedInvGramOnEuclid
   simp only [aFun, Set.piecewise, hy, ite_eq_left, Matrix.smul_apply, weightedMatrix,
     Matrix.of_apply, smul_eq_mul]
 
-end MetricExtension
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic

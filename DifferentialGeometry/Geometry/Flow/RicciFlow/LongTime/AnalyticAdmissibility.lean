@@ -17,7 +17,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-@[expose] def hasSmallParabolicCurvature (H : ObservedHistory.{u})
+@[expose] def hasSmallParabolicCurvature (H : EventData.ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ) : Prop :=
   0 < r ∧ ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t),
     (a : ℝ) = (t : ℝ) - r ^ 2 ∧
@@ -41,20 +41,20 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-@[expose] def hasCommonNeckAccuracy {P : OrientedThreeStage.{u}} {g : P.Metric}
+@[expose] def hasCommonNeckAccuracy {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=
   ∀ n : ℕ, ∃ p : CutoffParameters, p.delta = δ ∧
     ∀ i : Fin (F.tower.history n).eventCount,
       Nonempty (GeometricCutoffRecord (F.tower.history n).toHistory i p)
 
-theorem hasCommonNeckAccuracy.bounds {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hasCommonNeckAccuracy.bounds {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (h : hasCommonNeckAccuracy F δ)
     (t : ℝ) (ht : 0 ≤ t) : 0 < δ t ∧ δ t < 1 := by
   obtain ⟨p, hp, _⟩ := h 0
   rw [← hp]
   exact ⟨p.delta_pos t ht, p.delta_lt_one t ht⟩
 
-structure AnalyticSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
+structure AnalyticSurgeryProfile {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) where
   parameters : CutoffParameters
   accuracy_eq : parameters.delta = δ
@@ -71,7 +71,7 @@ structure AnalyticSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
   C2_ge_one : 1 ≤ C2
   canonical : ∀ t, 0 ≤ t → ∀ x : (postStage F.observation t).Carrier,
     (parameters.neckRadius t ^ 2)⁻¹ < metricScalarAt (postMetric F.observation t) x →
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (postMetric F.observation t) epsilon C1 C2 x,
+    ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (postMetric F.observation t) epsilon C1 C2 x,
       W.capTubeHasNeckChart epsilon
   kappa : ℝ → ℝ
   kappa_pos : ∀ t, 0 ≤ t → 0 < kappa t
@@ -97,7 +97,7 @@ structure AnalyticSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
       2 * r ^ 2 < (t : ℝ) →
       (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < largerBallAccuracy A s) →
       hasSmallParabolicCurvature H t p r →
-      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
       r ≤ rbar * Real.sqrt t →
       ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
         metricScalarAt (H.stageMetric (H.activeStage t) t) q ≤ K * (r ^ 2)⁻¹
@@ -106,17 +106,17 @@ structure AnalyticSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
       (F.tower.history n).time i.succ ∈ Icc (t / 2) t →
       ∀ h, (records n i).nominalRadius h ≤ ε * parameters.neckRadius t
 
-@[expose] def hasAnalyticAdmissibility {P : OrientedThreeStage.{u}} {g : P.Metric}
+@[expose] def hasAnalyticAdmissibility {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=
   Nonempty (AnalyticSurgeryProfile F δ)
 
-theorem AnalyticSurgeryProfile.commonNeckAccuracy {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem AnalyticSurgeryProfile.commonNeckAccuracy {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (p : AnalyticSurgeryProfile F δ) :
     hasCommonNeckAccuracy F δ :=
   fun n => ⟨p.parameters, p.accuracy_eq, fun i => ⟨p.records n i⟩⟩
 
 theorem AnalyticSurgeryProfile.largerBallAccuracy_on_late_half_interval
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (p : AnalyticSurgeryProfile F δ)
     {A t s : ℝ} (hA : 0 < A) (ht : A ≤ t) (hs : s ∈ Icc (t / 2) t) :
     δ s < p.largerBallAccuracy A s := by

@@ -12,14 +12,14 @@ public import DifferentialGeometry.Geometry.Comparison.ConvexDisplacement
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.AxisGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open HyperbolicConvexity AsymptoticRays ElementaryGroups BoundaryStabilizer
-open FixedLocusGeometry LorentzExtremal
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open AsymptoticRays ElementaryGroups DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
 variable {n : ℕ}
 
@@ -174,16 +174,16 @@ theorem isClosed_axis (ξ η : BoundaryH n) : IsClosed (axis ξ η) :=
   (axisPlane ξ η).isClosed_of_finiteDimensional.preimage continuous_val
 
 theorem isGeodesicallyConvex_axis (ξ η : BoundaryH n) :
-    IsGeodesicallyConvex (axis ξ η) := by
+    Comparison.IsGeodesicallyConvex (axis ξ η) := by
   intro a ha b hb t ht
   by_cases hab : a = b
   · subst b
-    have h : hyperbolicSegment a a t = a := by
+    have h : Comparison.hyperbolicSegment a a t = a := by
       classical
-      simp [hyperbolicSegment]
+      simp [Comparison.hyperbolicSegment]
     rw [h]
     exact ha
-  · rw [hyperbolicSegment_of_ne hab]
+  · rw [Comparison.hyperbolicSegment_of_ne hab]
     change (Real.cosh t • a.val + Real.sinh t • dirVec a b) ∈ axisPlane ξ η
     apply (axisPlane ξ η).add_mem
     · exact (axisPlane ξ η).smul_mem _ ha
@@ -213,7 +213,7 @@ theorem dist_axisFoot_le (ξ η : BoundaryH n) (hne : ξ ≠ η)
     (x a : HUpper n) (ha : a ∈ axis ξ η) :
     dist x (axisFoot ξ η hne x) ≤ dist x a := by
   obtain ⟨p, hmem, hnear, -, -, -⟩ :=
-    exists_lipschitzWith_projection_of_convex (C := axis ξ η)
+    Comparison.exists_lipschitzWith_projection_of_convex (C := axis ξ η)
       (isClosed_axis ξ η) (isGeodesicallyConvex_axis ξ η)
       ⟨boundaryPairPoint ξ η hne, boundaryPairPoint_mem_axis ξ η hne⟩
   have hp : p x = axisFoot ξ η hne x :=
@@ -230,9 +230,9 @@ theorem lorB_dirVec_le_of_cosh_mul_le {p y a : HUpper n} (hpy : p ≠ y)
       (y.val - Real.cosh (dist p y) • p.val) := rfl
   rw [hdir, lorB_smul_left, lorB_sub_left, lorB_smul_left]
   have hyl : lorB y.val a.val = -Real.cosh (dist y a) := by
-    linarith [HyperbolicConvexity.cosh_dist y a]
+    linarith [Geodesic.cosh_dist y a]
   have hpl : lorB p.val a.val = -Real.cosh (dist p a) := by
-    linarith [HyperbolicConvexity.cosh_dist p a]
+    linarith [Geodesic.cosh_dist p a]
   have hpyc : Real.cosh (dist p y) = Real.cosh (dist y p) := by rw [dist_comm]
   rw [hyl, hpl, hpyc]
   apply mul_nonpos_of_nonneg_of_nonpos (le_of_lt (inv_pos.mpr hs))
@@ -241,22 +241,22 @@ theorem lorB_dirVec_le_of_cosh_mul_le {p y a : HUpper n} (hpy : p ≠ y)
 theorem continuous_planeProject (ξ η : BoundaryH n) :
     Continuous (planeProject ξ η) := by
   have hξ : Continuous (fun v : LorVec n => lorB v ξ.val) := by
-    exact (HyperbolicGeometry.continuous_neg_lorB_right ξ.val).neg.congr
+    exact (LorentzModel.continuous_neg_lorB_right ξ.val).neg.congr
       (fun v => neg_neg (lorB v ξ.val))
   have hη : Continuous (fun v : LorVec n => lorB v η.val) := by
-    exact (HyperbolicGeometry.continuous_neg_lorB_right η.val).neg.congr
+    exact (LorentzModel.continuous_neg_lorB_right η.val).neg.congr
       (fun v => neg_neg (lorB v η.val))
   exact ((hη.div_const _).smul continuous_const).add
     ((hξ.div_const _).smul continuous_const)
 
 theorem continuous_axisRadius (ξ η : BoundaryH n) : Continuous (axisRadius ξ η) :=
   Real.continuous_sqrt.comp
-    ((HyperbolicGeometry.continuous_lorB_self.comp
+    ((LorentzModel.continuous_lorB_self.comp
       ((continuous_planeProject ξ η).comp continuous_val)).neg)
 
 theorem continuous_axisFoot (ξ η : BoundaryH n) (hne : ξ ≠ η) :
     Continuous (axisFoot ξ η hne) := by
-  apply StratumDeformation.continuous_of_val
+  apply Orbifolds.continuous_of_val
   exact ((continuous_axisRadius ξ η).inv₀ (fun x => (axisRadius_pos ξ η hne x).ne')).smul
     ((continuous_planeProject ξ η).comp continuous_val)
 
@@ -303,7 +303,7 @@ theorem normal_pair_le (ξ η : BoundaryH n) (hne : ξ ≠ η) (x y : HUpper n) 
 theorem dist_axisFoot_le_dist (ξ η : BoundaryH n) (hne : ξ ≠ η) (x y : HUpper n) :
     dist (axisFoot ξ η hne x) (axisFoot ξ η hne y) ≤ dist x y := by
   obtain ⟨p, hmem, hnear, hlip, -, -⟩ :=
-    exists_lipschitzWith_projection_of_convex (C := axis ξ η)
+    Comparison.exists_lipschitzWith_projection_of_convex (C := axis ξ η)
       (isClosed_axis ξ η) (isGeodesicallyConvex_axis ξ η)
       ⟨boundaryPairPoint ξ η hne, boundaryPairPoint_mem_axis ξ η hne⟩
   have hpx : p x = axisFoot ξ η hne x :=
@@ -612,7 +612,7 @@ theorem monotoneOn_dist_geodFromTo_axis (hn : 1 ≤ n) (g : PO n 1)
   have hnormal : ∀ a ∈ axis ξ η, lorB e a.val ≤ 0 := by
     intro a ha
     obtain ⟨proj, hmem, hnear, hlip, hpyth, huniq⟩ :=
-      exists_lipschitzWith_projection_of_convex (C := axis ξ η)
+      Comparison.exists_lipschitzWith_projection_of_convex (C := axis ξ η)
         (isClosed_axis ξ η) (isGeodesicallyConvex_axis ξ η)
         ⟨boundaryPairPoint ξ η hne, boundaryPairPoint_mem_axis ξ η hne⟩
     have hpeq : proj = fun x => axisFoot ξ η hne x := by
@@ -623,10 +623,10 @@ theorem monotoneOn_dist_geodFromTo_axis (hn : 1 ≤ n) (g : PO n 1)
       simpa [hpeq, p] using hpyth y a ha
     exact lorB_dirVec_le_of_cosh_mul_le (p := p) (y := y) (a := a)
       (by simpa [p] using hy) hpyth_axis
-  have hmono := monotoneOn_dist_smul_of_preserves_convex
+  have hmono := Comparison.monotoneOn_dist_smul_of_preserves_convex
     (C := axis ξ η)
     A hA hAC (p := p) (by simpa [p] using axisFoot_mem ξ η hne y) (e := e) he hep hnormal
-  simpa [p, e, hact, normalGeodesic_dirVec p y hy] using hmono
+  simpa [p, e, hact, Comparison.normalGeodesic_dirVec p y hy] using hmono
 
 theorem displacement_le_normal_geod (hn : 1 ≤ n) (g : PO n 1)
     (ξ η : BoundaryH n) (hne : ξ ≠ η)
@@ -643,4 +643,4 @@ theorem displacement_le_normal_geod (hn : 1 ≤ n) (g : PO n 1)
   have h := hmono dist_nonneg (le_trans dist_nonneg ht) ht
   simpa [h0] using h
 
-end DifferentialGeometry.AxisGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

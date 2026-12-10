@@ -8,7 +8,6 @@ public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -18,10 +17,9 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Entropy
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -32,7 +30,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M]
 
 theorem galerkin_span
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b : Real} (hab : Set.Icc a b ⊆ D.regular) :
     ∃ ρ : Real, 0 < ρ ∧ ρ ≤ 1 ∧
@@ -41,10 +39,10 @@ theorem galerkin_span
           (∀ s ∈ Set.Icc (0 : Real) h, (T : Real) - s ∈ D.regular) ∧
           ∀ u0 : SmoothCcTensor (S.metric (T : Real)) 0 0,
             ∃ V : Nat → Real →
-                Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
+                Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
                   (S.metric (T : Real)) 0 0 → Real,
             ∃ phi : Nat → Nat,
-            ∃ ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
+            ∃ ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
                 (S.metric (T : Real)) 0 0 → Real,
               IsConjGalerkinSubseq (I := I) (M := M) S T h u0 V phi ulim := by
   classical
@@ -66,9 +64,9 @@ theorem galerkin_span
   obtain ⟨_C1, hcont1, _hbound1⟩ :=
     exists_conjugateHeatPotentialOperator_bound_on_interval (I := I) (M := M) S hS T hreg
   let q : SmoothRiemannianMetric I M := S.metric (T : Real)
-  let Inc : TensorHs (I := I) (M := M) q 0 0 2 →L[Real]
-      TensorHs (I := I) (M := M) q 0 0 1 :=
-    tensorHsInclusion (I := I) (M := M)
+  let Inc : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 2 →L[Real]
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 1 :=
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
       (g := q) (r := 0) (s := 0) (show (1 : Real) ≤ 2 by norm_num)
   have hPot := hcont1.clm_comp
     (continuousOn_const : ContinuousOn (fun _ : Real => Inc) (Set.Icc 0 h))
@@ -87,7 +85,7 @@ theorem galerkin_span
   exact ⟨hreg, hsub⟩
 
 theorem gallim_span
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b : Real} (hab : Set.Icc a b ⊆ D.regular) :
     ∃ ρ : Real, 0 < ρ ∧ ρ ≤ 1 ∧
@@ -95,16 +93,16 @@ theorem gallim_span
         ∀ h : Real, ∀ hh : 0 < h, h ≤ ρ → a ≤ (T : Real) - h →
           ∀ u0 : SmoothCcTensor (S.metric (T : Real)) 0 0,
             ∃ V : Nat → Real →
-                Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
+                Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
                   (S.metric (T : Real)) 0 0 → Real,
             ∃ phi : Nat → Nat,
-            ∃ ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
+            ∃ ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
                 (S.metric (T : Real)) 0 0 → Real,
               IsConjGalerkinSubseq (I := I) (M := M) S T h u0 V phi ulim ∧
               DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-                (RealTimeInterval.closed 0 h hh.le)
+                (Analysis.TimeInterval.RealTimeInterval.closed 0 h hh.le)
                 (reverseFamily (I := I) (M := M)
-                  (flowG (I := I) S) (T : Real))
+                  (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
                 (fun s x =>
                   (conjCoeff (I := I) (M := M)
                     S ((T : Real) - s) : M → Real) x)
@@ -133,7 +131,7 @@ theorem gallim_span
   exact gallim_on (I := I) (M := M) hS hh hlim hreg hcore
 
 theorem gallim_unit_span
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D)
     {a b : Real} (hab : Set.Icc a b ⊆ D.regular) :
     IsEmpty M ∨
@@ -142,9 +140,9 @@ theorem gallim_unit_span
           ∀ h : Real, ∀ hh : 0 < h, h ≤ ρ → a ≤ (T : Real) - h →
             ∃ u : Real → M → Real,
               DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-                (RealTimeInterval.closed 0 h hh.le)
+                (Analysis.TimeInterval.RealTimeInterval.closed 0 h hh.le)
                 (reverseFamily (I := I) (M := M)
-                  (flowG (I := I) S) (T : Real))
+                  (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
                 (fun s x =>
                   (conjCoeff (I := I) (M := M)
                     S ((T : Real) - s) : M → Real) x)
@@ -153,7 +151,7 @@ theorem gallim_unit_span
               ∀ s ∈ Set.Icc (0 : Real) h,
                 (∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M)
                   (reverseFamily (I := I) (M := M)
-                    (flowG (I := I) S) (T : Real)) s)) = 1 := by
+                    (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)) s)) = 1 := by
   classical
   rcases isEmpty_or_nonempty M with hM | hM
   · exact Or.inl hM
@@ -186,13 +184,13 @@ theorem gallim_unit_span
       have hmass0 :
           (∫ x, u 0 x ∂(volumeMeasureFamily (I := I) (M := M)
             (reverseFamily (I := I) (M := M)
-              (flowG (I := I) S) (T : Real)) 0)) = 1 := by
+              (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)) 0)) = 1 := by
         dsimp only [u]
         rw [galerkinLim_initial (I := I) (M := M) (S := S) (T := T) (tau := h)
           (u0 := u0) (V := V) (phi := phi) (ulim := ulim) hlim]
         simpa only [volumeMeasureFamily, metricFamilyForMeasure,
-          riemannianMeasureFamily, reverseFamily, flowG, sub_zero,
-          SolutionFamily.family_metric] using hunit
+          riemannianMeasureFamily, reverseFamily, DifferentialGeometry.Geometry.Metric.Family.flowG, sub_zero,
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hunit
       refine ⟨u, ?_, hpos, ?_⟩
       · exact hpot
       · intro s hs

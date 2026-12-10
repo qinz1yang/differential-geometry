@@ -49,9 +49,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -59,7 +58,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance terminalRankFrontierTopology : TopologicalSpace F.M := F.topology
 local instance terminalRankFrontierCharted : ChartedSpace H F.M := F.charted
@@ -130,7 +129,7 @@ theorem terminalCurvatureTensorAt_mem_nonnegativeCone {kappa : ℝ}
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
   have h := hK.nonnegativeCurvatureOperator 0 h0 x n c v w
   simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-    tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+    tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureKernelAnnihilation_of_rank_ne_two
@@ -216,7 +215,7 @@ theorem terminalCurvatureKernelAt_parallel_of_sliceConstantRank
     intro n c v w
     have h := hK.nonnegativeCurvatureOperator r hrc x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
   have hR' : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
       (⟨metricRm04At (I := I) (F.S.metric r) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
@@ -256,11 +255,11 @@ theorem rmNormSq_eq_zero_of_terminalCurvatureRankAt_eq_zero
     have h1 : F.S.rm04 0 y =
         metricRm04 (I := I) (M := F.M) (F.S.metric 0) y := rfl
     rw [h1, metricRm04_apply, hrm]
-  rw [show F.rmNormSq (I := I) 0 y = Tensor0SBundle.normSq0S (I := I)
+  rw [show F.rmNormSq (I := I) 0 y = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
       (F.S.metric 0) y 4 (F.S.rm04 0 y) from by
     simp only [PointedFlowData.rmNormSq]]
   rw [hrm']
-  simp only [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S, Tensor0SBundle.MetricFiberData.inner,
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner,
     map_zero]
 
 def KLimTerminalRankNeTwo (F : PointedFlowData.{u, uE, uH} (I := I) D) (kappa : ℝ) : Prop :=

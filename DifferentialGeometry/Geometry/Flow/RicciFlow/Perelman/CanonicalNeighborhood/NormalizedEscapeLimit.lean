@@ -20,15 +20,15 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
@@ -45,9 +45,9 @@ private theorem abs_scalar_tendsto_atTop_of_escaping_curves {kappa : ℝ} :
                   (∀ t : Ico 0 rho, ∀ᶠ n in atTop,
                     riemannianEDistOf ((X.term (f n)).S.metric 0) (γ n t) (p n) ≤
                       ENNReal.ofReal (ell n - t)) →
-                ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
-                  (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
-                  (C : MetricConvergenceData maps),
+                ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel))
+                  (maps : Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
+                  (C : Convergence.MetricConvergenceData maps),
                   (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
                   ∀ g : Ico 0 rho → L.M,
                     (∀ t : Ico 0 rho, ∀ᶠ n in atTop, γ n t ∈ maps.target n) →
@@ -73,7 +73,7 @@ private theorem abs_scalar_tendsto_atTop_of_escaping_curves {kappa : ℝ} :
   filter_upwards [hgap.eventually (eventually_lt_nhds hd)] with t ht
   by_contra hR
   have hRlt : |metricScalarAt L.metric (g t)| < B := lt_of_not_ge hR
-  have hscalar := pointedScalar_tendsto_of_inverse_tendsto C hcanonical
+  have hscalar := Convergence.pointedScalar_tendsto_of_inverse_tendsto C hcanonical
     (fun n => γ n t) (hstay t) (hconv t)
   have hA : ∀ᶠ n in atTop, |(X.term (f n)).S.scalar 0 (γ n t)| ≤ B + 1 := by
     have hh := hscalar.abs.eventually (eventually_lt_nhds (hRlt.trans (lt_add_one B)))
@@ -102,9 +102,9 @@ theorem not_tendsto_edist_zero_of_scalar_tendsto_atTop {kappa : ℝ} :
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ f : ℕ → ℕ, StrictMono f → ∀ p : ∀ n, (X.term (f n)).M,
               Tendsto (fun n => (X.term (f n)).S.scalar 0 (p n)) atTop atTop →
-              ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
-                (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
-                (C : MetricConvergenceData maps),
+              ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel))
+                (maps : Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
+                (C : Convergence.MetricConvergenceData maps),
                 (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
                 ∀ x : L.M, ¬ Tendsto (fun n => riemannianEDistOf
                   ((X.term (f n)).S.metric 0) (p n) (maps.partialDiffeomorph n x))
@@ -112,7 +112,7 @@ theorem not_tendsto_edist_zero_of_scalar_tendsto_atTop {kappa : ℝ} :
   obtain ⟨epsStar, hepsStar, hbound⟩ := eventually_scalar_le_of_edist_tendsto_zero
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X f hf p hp L maps C hcanonical x hd
-  have hc := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
+  have hc := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
   let A : ℝ := |metricScalarAt L.metric x| + 1
   have hA : ∀ᶠ n in atTop, |(X.term (f n)).S.scalar 0 (maps.partialDiffeomorph n x)| ≤ A := by
     have hh := hc.abs.eventually (eventually_lt_nhds (lt_add_one |metricScalarAt L.metric x|))
@@ -135,26 +135,26 @@ private theorem exists_geodesic_tail_curves
     (f : ℕ → ℕ) (hf : StrictMono f) (p : ∀ n, (X.term (f n)).M)
     (hp : Tendsto (fun n => (X.term (f n)).S.scalar 0 (p n)) atTop atTop)
     (hcurves : ∀ᶠ i in atTop, ∀ y : (X.term i).M, 12 < (X.term i).S.scalar 0 y →
-      let L := Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y
+      let L := DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y
       ∃ (γ : ℝ → (X.term i).M) (s : ℝ), s ∈ Ico 0 L ∧
-        γ 0 = (X.term i).basepoint ∧ γ L = y ∧ ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ γ ∧
+        γ 0 = (X.term i).basepoint ∧ γ L = y ∧ ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ γ ∧
         (∀ t, IsGeodesicAt ((X.term i).S.metric 0) γ t) ∧
         (∀ t, ((X.term i).S.metric 0).inner (γ t)
-          (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel γ t 1) (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel γ t 1) = 1) ∧
+          (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel γ t 1) (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel γ t 1) = 1) ∧
         (∀ t ∈ Icc 0 L, ∀ v ∈ Icc 0 L,
-          Geometry.Metric.metricDistance ((X.term i).S.metric 0) (γ t) (γ v) = |t - v|) ∧
+          DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (γ t) (γ v) = |t - v|) ∧
         (X.term i).S.scalar 0 (γ s) = 2 ∧
         (∀ t ∈ Ioc s L, 2 < (X.term i).S.scalar 0 (γ t)) ∧ c < L - s) :
     ∃ N : ℕ, ∃ (γ : ∀ n, ℝ → (X.term (f (N + n))).M) (s : ℕ → ℝ), ∀ n,
-      let L := Geometry.Metric.metricDistance ((X.term (f (N + n))).S.metric 0)
+      let L := DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (N + n))).S.metric 0)
         (X.term (f (N + n))).basepoint (p (N + n))
       s n ∈ Ico 0 L ∧ γ n 0 = (X.term (f (N + n))).basepoint ∧
-        γ n L = p (N + n) ∧ ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ (γ n) ∧
+        γ n L = p (N + n) ∧ ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (γ n) ∧
         (∀ t, IsGeodesicAt ((X.term (f (N + n))).S.metric 0) (γ n) t) ∧
         (∀ t, ((X.term (f (N + n))).S.metric 0).inner (γ n t)
-          (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1) (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1) = 1) ∧
+          (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1) (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1) = 1) ∧
         (∀ t ∈ Icc 0 L, ∀ v ∈ Icc 0 L,
-          Geometry.Metric.metricDistance ((X.term (f (N + n))).S.metric 0) (γ n t) (γ n v) = |t - v|) ∧
+          DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (N + n))).S.metric 0) (γ n t) (γ n v) = |t - v|) ∧
         (X.term (f (N + n))).S.scalar 0 (γ n (s n)) = 2 ∧
         (∀ t ∈ Ioc (s n) L, 2 < (X.term (f (N + n))).S.scalar 0 (γ n t)) ∧
         c < L - s n := by
@@ -175,9 +175,9 @@ private theorem scalar_remaining_length_lower_bound_of_escaping_curves {r : ℝ}
             (∀ t : Ico 0 rho, ∀ᶠ n in atTop,
               riemannianEDistOf ((X.term (f n)).S.metric 0) (γ n t) (p n) ≤
                 ENNReal.ofReal (ell n - t)) →
-          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
-            (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
-            (C : MetricConvergenceData maps),
+          ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel))
+            (maps : Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
+            (C : Convergence.MetricConvergenceData maps),
             (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
             ∀ g : Ico 0 rho → L.M,
               (∀ t : Ico 0 rho, ∀ᶠ n in atTop, γ n t ∈ maps.target n) →
@@ -189,7 +189,7 @@ private theorem scalar_remaining_length_lower_bound_of_escaping_curves {r : ℝ}
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps kappa sigma Phi X f hf p hp rho ell hell γ hdist L maps C hcanonical
     g hstay hconv t hR
-  have hscalar := pointedScalar_tendsto_of_inverse_tendsto C hcanonical
+  have hscalar := Convergence.pointedScalar_tendsto_of_inverse_tendsto C hcanonical
     (fun n => γ n t) (hstay t) (hconv t)
   have hbound := hsep eps heps kappa sigma Phi (X.reindex f hf) (fun _ => 0)
     (fun n => γ n t) p (metricScalarAt L.metric (g t)) (rho - t) (fun n => ell n - t)
@@ -213,21 +213,21 @@ theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ}
             ∀ f : ℕ → ℕ, StrictMono f → ∀ p : ∀ n, (X.term (f n)).M,
               Tendsto (fun n => (X.term (f n)).S.scalar 0 (p n)) atTop atTop →
               ∀ (rho : ℝ) (hrho : 0 < rho),
-                Tendsto (fun n => Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0)
+                Tendsto (fun n => DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f n)).S.metric 0)
                   (X.term (f n)).basepoint (p n)) atTop (𝓝 rho) →
-                ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
-                  (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
-                  (C : MetricConvergenceData maps),
+                ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel))
+                  (maps : Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
+                  (C : Convergence.MetricConvergenceData maps),
                   (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData maps n) →
                   ∀ r : ℕ → ℝ, (∀ n, 0 < r n) → Tendsto r atTop (𝓝 rho) →
                     (∀ n, riemannianBallOf ((X.term (f n)).S.metric 0)
                       (X.term (f n)).basepoint (r n) ⊆ maps.target n) →
                     (∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
-                      ∀ x ∈ maps.source n, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+                      ∀ x ∈ maps.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
                         (1 - eta) * L.metric.inner x v v ≤
                           ((X.term (f n)).S.metric 0).inner (maps.partialDiffeomorph n x)
-                            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) x v)
-                            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) x v)) →
+                            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph n) x v)
+                            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph n) x v)) →
                     (∀ R : ℝ, 0 ≤ R → R < rho →
                       IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) →
                     let _ : EMetricSpace L.M := L.emetricSpace
@@ -235,16 +235,16 @@ theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ}
                       (s : ℕ → ℝ) (g : C(Ico 0 rho, L.M)),
                       StrictMono phi ∧ Isometry g ∧ g ⟨0, le_rfl, hrho⟩ = L.basepoint ∧
                       (∀ n,
-                        let ell := Geometry.Metric.metricDistance ((X.term (f (phi n))).S.metric 0)
+                        let ell := DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (phi n))).S.metric 0)
                           (X.term (f (phi n))).basepoint (p (phi n))
                         s n ∈ Ico 0 ell ∧ γ n 0 = (X.term (f (phi n))).basepoint ∧
-                          γ n ell = p (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ (γ n) ∧
+                          γ n ell = p (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (γ n) ∧
                           (∀ t, IsGeodesicAt ((X.term (f (phi n))).S.metric 0) (γ n) t) ∧
                           (∀ t, ((X.term (f (phi n))).S.metric 0).inner (γ n t)
-                            (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1)
-                            (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1) = 1) ∧
+                            (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1)
+                            (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1) = 1) ∧
                           (∀ t ∈ Icc 0 ell, ∀ v ∈ Icc 0 ell,
-                            Geometry.Metric.metricDistance ((X.term (f (phi n))).S.metric 0)
+                            DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (phi n))).S.metric 0)
                               (γ n t) (γ n v) = |t - v|) ∧
                           (X.term (f (phi n))).S.scalar 0 (γ n (s n)) = 2 ∧
                           (∀ t ∈ Ioc (s n) ell, 2 < (X.term (f (phi n))).S.scalar 0 (γ n t)) ∧
@@ -270,33 +270,33 @@ theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ}
   obtain ⟨hleScalar, hleDistance⟩ := le_min_iff.mp hleRest
   let : EMetricSpace L.M := L.emetricSpace
   have hupper : ∀ K : Set L.M, IsCompact K → ∀ D : ℝ, 1 < D → ∀ᶠ n in atTop,
-      ∀ x ∈ K, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+      ∀ x ∈ K, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
         ((X.term (f n)).S.metric 0).inner (maps.partialDiffeomorph n x)
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) x v)
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) x v) ≤ D ^ 2 * L.metric.inner x v v := by
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph n) x v)
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph n) x v) ≤ D ^ 2 * L.metric.inner x v v := by
     intro K hK D hD
-    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control C
+    obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control C
       (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro x hx v
     have hh := (abs_le.mp ((hN n hn).2 x hx v)).2
     change ((X.term (f n)).S.metric 0).inner (maps.partialDiffeomorph n x)
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) x v)
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) x v) - L.metric.inner x v v ≤
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph n) x v)
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph n) x v) - L.metric.inner x v v ≤
         (D ^ 2 - 1) * L.metric.inner x v v at hh
     nlinarith only [hh]
   obtain ⟨N, γ, s, hγdata⟩ := exists_geodesic_tail_curves X f hf p hp
     (hgeo eps heps hleGeo sigma hsigma Phi hPhi X)
   let shift : ℕ → ℕ := fun n => N + n
   have hshift : StrictMono shift := fun _ _ h => Nat.add_lt_add_left h N
-  let ell : ℕ → ℝ := fun n => Geometry.Metric.metricDistance ((X.term (f (shift n))).S.metric 0)
+  let ell : ℕ → ℝ := fun n => DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (shift n))).S.metric 0)
     (X.term (f (shift n))).basepoint (p (shift n))
   let Ψ := maps.compSubseq shift hshift
   have hstart (n : ℕ) : γ n 0 = (X.term (f (shift n))).basepoint := (hγdata n).2.1
-  have hsmooth (n : ℕ) : ContMDiffOn 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel 1 (γ n) (Icc 0 (ell n)) :=
+  have hsmooth (n : ℕ) : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 (γ n) (Icc 0 (ell n)) :=
     ((hγdata n).2.2.2.1.of_le (by simp)).contMDiffOn
   have hspeed (n : ℕ) (t : ℝ) : ((X.term (f (shift n))).S.metric 0).inner (γ n t)
-      (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1) (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1) = 1 :=
+      (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1) (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1) = 1 :=
     (hγdata n).2.2.2.2.2.1 t
   have hmin (n : ℕ) (t : ℝ) (ht : t ∈ Icc 0 (ell n))
       (v : ℝ) (hv : v ∈ Icc 0 (ell n)) :
@@ -382,28 +382,28 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_of_not_boundedAtDist
             ¬ BoundedAtDistance X → ∃ f : ℕ → ℕ, ∃ hf : StrictMono f,
               ∃ F : FiniteControlledRadius (X.reindex f hf), ∃ r : ℕ → ℝ,
                 (∀ k, 0 < r k ∧ r k < F.radius) ∧ Tendsto r atTop (nhds F.radius) ∧
-                ∃ L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel),
+                ∃ L : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel),
                 ∃ hL : PathConnectedSpace L.M,
                 let _ : PathConnectedSpace L.M := hL
-                ∃ maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
-                  ∃ C : PointedRiemannianConverges (X.toFlowSequence.atTime 0) L f maps,
+                ∃ maps : Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
+                  ∃ C : Convergence.PointedRiemannianConverges (X.toFlowSequence.atTime 0) L f maps,
                   (∀ k, C.metrics.domain k = CanonicalMetricCompactness.canonicalSourceData maps k) ∧
                   (∀ k, maps.target k = riemannianBallOf ((X.term (f k)).S.metric 0)
                     (X.term (f k)).basepoint (r k)) ∧
                   (∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ k : ℕ, N ≤ k →
-                    ∀ x ∈ maps.source k, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+                    ∀ x ∈ maps.source k, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
                       (1 - eta) * L.metric.inner x v v ≤
                         ((X.term (f k)).S.metric 0).inner (maps.partialDiffeomorph k x)
-                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
-                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ∧
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ∧
                       ((X.term (f k)).S.metric 0).inner (maps.partialDiffeomorph k x)
-                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
-                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ≤
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ≤
                         (1 + eta) * L.metric.inner x v v) ∧
                   (∀ R : ℝ, 0 ≤ R → R < F.radius →
                     IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) ∧
                   metricScalarAt L.metric L.basepoint = 1 ∧
-                  (∀ (x : L.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
+                  (∀ (x : L.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x),
                     0 ≤ metricRm04StandardAt L.metric x v w w v) ∧
                     let _ : EMetricSpace L.M := L.emetricSpace
                     let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
@@ -412,16 +412,16 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_of_not_boundedAtDist
                       (s : ℕ → ℝ) (g : C(Ico 0 F.radius, L.M)),
                       StrictMono phi ∧ Isometry g ∧ g ⟨0, le_rfl, F.radius_pos⟩ = L.basepoint ∧
                       (∀ n,
-                        let ell := Geometry.Metric.metricDistance ((X.term (f (phi n))).S.metric 0)
+                        let ell := DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (phi n))).S.metric 0)
                           (X.term (f (phi n))).basepoint (F.points (phi n))
                         s n ∈ Ico 0 ell ∧ γ n 0 = (X.term (f (phi n))).basepoint ∧
-                          γ n ell = F.points (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ (γ n) ∧
+                          γ n ell = F.points (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (γ n) ∧
                           (∀ t, IsGeodesicAt ((X.term (f (phi n))).S.metric 0) (γ n) t) ∧
                           (∀ t, ((X.term (f (phi n))).S.metric 0).inner (γ n t)
-                            (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1)
-                            (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1) = 1) ∧
+                            (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1)
+                            (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1) = 1) ∧
                           (∀ t ∈ Icc 0 ell, ∀ v ∈ Icc 0 ell,
-                            Geometry.Metric.metricDistance ((X.term (f (phi n))).S.metric 0)
+                            DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (phi n))).S.metric 0)
                               (γ n t) (γ n v) = |t - v|) ∧
                           (X.term (f (phi n))).S.scalar 0 (γ n (s n)) = 2 ∧
                           (∀ t ∈ Ioc (s n) ell, 2 < (X.term (f (phi n))).S.scalar 0 (γ n t)) ∧
@@ -461,11 +461,11 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_of_not_boundedAtDist
   let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
     (fun x y => riemannianEDistOf_ne_top L.metric x y)
   have hlower : ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
-      ∀ x ∈ maps.source n, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+      ∀ x ∈ maps.source n, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
         (1 - eta) * L.metric.inner x v v ≤
           ((X.term (f n)).S.metric 0).inner (maps.partialDiffeomorph n x)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) x v)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) x v) := by
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph n) x v)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph n) x v) := by
     intro eta heta
     obtain ⟨N, hN⟩ := hmetrics eta heta
     filter_upwards [eventually_ge_atTop N] with n hn
@@ -478,7 +478,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_of_not_boundedAtDist
     apply metricScalarAt_nonnegative_of_ricci_nonnegative L.metric x (by simp [ThreeSpace])
     intro v
     rw [metricRicciAt_apply_eq_ricciTensor]
-    exact Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec L.metric x
+    exact DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricci_nonneg_of_sec L.metric x
       ((metricRm04At_mem_tensor04SectionalNonnegativeCone_iff L.metric x).mpr (hsec x)) v
   have hblowScalar := hblow.congr' (Eventually.of_forall fun t => abs_of_nonneg (hRnonneg (g t)))
   obtain ⟨q, hq, hdist⟩ := Geometry.exists_completion_endpoint_of_isometry F.radius_pos hg
@@ -494,7 +494,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_of_not_boundedAtDist
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 set_option autoImplicit false
 noncomputable section
@@ -504,14 +504,14 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
@@ -526,28 +526,28 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_necks
             ¬ BoundedAtDistance X → ∃ f : ℕ → ℕ, ∃ hf : StrictMono f,
               ∃ F : FiniteControlledRadius (X.reindex f hf), ∃ r : ℕ → ℝ,
                 (∀ k, 0 < r k ∧ r k < F.radius) ∧ Tendsto r atTop (nhds F.radius) ∧
-                ∃ L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel),
+                ∃ L : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel),
                 ∃ hL : PathConnectedSpace L.M,
                 let _ : PathConnectedSpace L.M := hL
-                ∃ maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
-                  ∃ C : PointedRiemannianConverges (X.toFlowSequence.atTime 0) L f maps,
+                ∃ maps : Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
+                  ∃ C : Convergence.PointedRiemannianConverges (X.toFlowSequence.atTime 0) L f maps,
                   (∀ k, C.metrics.domain k = CanonicalMetricCompactness.canonicalSourceData maps k) ∧
                   (∀ k, maps.target k = riemannianBallOf ((X.term (f k)).S.metric 0)
                     (X.term (f k)).basepoint (r k)) ∧
                   (∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ k : ℕ, N ≤ k →
-                    ∀ x ∈ maps.source k, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+                    ∀ x ∈ maps.source k, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
                       (1 - eta) * L.metric.inner x v v ≤
                         ((X.term (f k)).S.metric 0).inner (maps.partialDiffeomorph k x)
-                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
-                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ∧
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ∧
                       ((X.term (f k)).S.metric 0).inner (maps.partialDiffeomorph k x)
-                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
-                          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ≤
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ≤
                         (1 + eta) * L.metric.inner x v v) ∧
                   (∀ R : ℝ, 0 ≤ R → R < F.radius →
                     IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) ∧
                   metricScalarAt L.metric L.basepoint = 1 ∧
-                  (∀ (x : L.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
+                  (∀ (x : L.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x),
                     0 ≤ metricRm04StandardAt L.metric x v w w v) ∧
                     let _ : EMetricSpace L.M := L.emetricSpace
                     let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
@@ -556,16 +556,16 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_necks
                       (s : ℕ → ℝ) (g : C(Ico 0 F.radius, L.M)),
                       StrictMono phi ∧ Isometry g ∧ g ⟨0, le_rfl, F.radius_pos⟩ = L.basepoint ∧
                       (∀ n,
-                        let ell := Geometry.Metric.metricDistance ((X.term (f (phi n))).S.metric 0)
+                        let ell := DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (phi n))).S.metric 0)
                           (X.term (f (phi n))).basepoint (F.points (phi n))
                         s n ∈ Ico 0 ell ∧ γ n 0 = (X.term (f (phi n))).basepoint ∧
-                          γ n ell = F.points (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ (γ n) ∧
+                          γ n ell = F.points (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (γ n) ∧
                           (∀ t, IsGeodesicAt ((X.term (f (phi n))).S.metric 0) (γ n) t) ∧
                           (∀ t, ((X.term (f (phi n))).S.metric 0).inner (γ n t)
-                            (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1)
-                            (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1) = 1) ∧
+                            (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1)
+                            (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1) = 1) ∧
                           (∀ t ∈ Icc 0 ell, ∀ v ∈ Icc 0 ell,
-                            Geometry.Metric.metricDistance ((X.term (f (phi n))).S.metric 0)
+                            DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (phi n))).S.metric 0)
                               (γ n t) (γ n v) = |t - v|) ∧
                           (X.term (f (phi n))).S.scalar 0 (γ n (s n)) = 2 ∧
                           (∀ t ∈ Ioc (s n) ell, 2 < (X.term (f (phi n))).S.scalar 0 (γ n t)) ∧
@@ -622,7 +622,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_necks
   obtain ⟨maps, C, hcanonical, htargets, hmetrics, hcompact, hbase, hsec, hrest3⟩ := hrest2
   obtain ⟨phi, γ, s, g, hphi, hg, hgbase, hγ, hconv, hno, hblow, hrest4⟩ := hrest3
   obtain ⟨q, hq, hdist, hmissing, hquant⟩ := hrest4
-  let ell : ℕ → ℝ := fun n => Geometry.Metric.metricDistance ((X.term (f (phi n))).S.metric 0)
+  let ell : ℕ → ℝ := fun n => DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (phi n))).S.metric 0)
     (X.term (f (phi n))).basepoint (F.points (phi n))
   have hell : Tendsto ell atTop (𝓝 F.radius) := F.distance_limit.comp hphi.tendsto_atTop
   let Θ := maps.compSubseq phi hphi
@@ -645,12 +645,12 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_necks
     simp only [zero_sub, abs_neg, abs_of_nonneg tau.property.1] at hdist'
     have heq := (ENNReal.ofReal_toReal (riemannianEDistOf_ne_top
       ((X.term (f (phi n))).S.metric 0) (X.term (f (phi n))).basepoint (γ n tau))).symm
-    change _ = ENNReal.ofReal (Geometry.Metric.metricDistance _ _ _) at heq
+    change _ = ENNReal.ofReal (DifferentialGeometry.Geometry.Neck.metricDistance _ _ _) at heq
     rw [hdist'] at heq
     rw [heq]
     exact ENNReal.ofReal_lt_ofReal_iff (hr (phi n)).1 |>.mpr hn
   have hscalar (tau : Ico 0 F.radius) :=
-    pointedScalar_tendsto_of_inverse_tendsto (C.metrics.compSubseq phi hphi) hcanonical'
+    Convergence.pointedScalar_tendsto_of_inverse_tendsto (C.metrics.compSubseq phi hphi) hcanonical'
       (fun n => γ n tau) (hstay tau)
       ((hconv {tau} isCompact_singleton).tendsto_at (mem_singleton tau))
   have hBquant (tau : Ico 0 F.radius) (hR : 2 < metricScalarAt L.metric (g tau)) :

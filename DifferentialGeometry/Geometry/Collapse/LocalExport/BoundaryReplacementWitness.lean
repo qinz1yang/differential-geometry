@@ -11,15 +11,15 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Generic
 
@@ -119,10 +119,10 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strong_candidate
     (F : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) (hΔ : 2 ≤ Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8)
     (hτ : τ ≤ 1 / 10 ^ 8) (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) {i : X} (hi : i ∈ F.edgeB.centres)
-    (h1 : i ∈ scaledSplittingStratum.{0, 0} ρ hρ β 1)
+    (h1 : i ∈ SplittingRankStrata.scaledSplittingStratum.{0, 0} ρ hρ β 1)
     (hns : ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
       Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-      Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox X (WithLp 2 (ℝ × Z))
         (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))))
     {q : X} (hq : q ∈ ball i (100 * Δ * ρ i))
     (hηq : |F.edgeB.coord i q| ≤ 401 / 100 * Δ)
@@ -175,7 +175,7 @@ end Generic
 
 section Carrier
 
-attribute [local instance] interiorCharted interiorManifold
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 theorem tail_request {D ρq n Δ : ℝ} (hn : 1140 * Δ ≤ 35 * n) (hρq : 0 < ρq)
     (hD : 35 ≤ D) (hbcp : n * D / (D + 3) < D / ρq) : 10 * Δ * ρq < D / 3 := by
@@ -190,7 +190,7 @@ theorem distance_to_boundary_gt_of_dist_lt (W : CompactCarrier.{0}) [ConnectedSp
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (q a : W.pieceInterior ⊤) {ρq ρi Δ : ℝ} (hΔ : 0 < Δ) :
     letI := inducedMetricSpace ĝ
     dist q a < 5 * Δ * ρi → ρi < 2 * ρq →
@@ -205,7 +205,7 @@ theorem distance_to_boundary_gt_of_dist_lt (W : CompactCarrier.{0}) [ConnectedSp
     intro p x
     have hdist : riemannianEDistOf g p.val x.val ≤ ENNReal.ofReal (dist p x) := by
       rw [← inducedMetricSpace_hmetric ĝ p x]
-      exact riemannianEDistOf_val_le_completion W g ĝ hle p x
+      exact DifferentialGeometry.Geometry.Boundary.riemannianEDistOf_val_le_completion W g ĝ hle p x
     exact (distanceToBoundary_le_add W g p.val x.val).trans (add_le_add_right hdist _)
   exact DifferentialGeometry.Geometry.Boundary.distance_to_boundary_gt_of_dist_lt
     (fun x : W.pieceInterior ⊤ => distanceToBoundary W g x.val) hD q a hΔ hqa hρ hreq h35
@@ -214,7 +214,7 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strong_witness (W : Compac
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-      (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
+      (Comparison.Volume.BishopGromovBoundaryBuffer.pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ}
     (hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
@@ -233,10 +233,10 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strong_witness (W : Compac
         {x | ENNReal.ofReal 20 < distanceToBoundary W g x}
         {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} oM)
       (i : W.pieceInterior ⊤), i ∈ F.edgeB.centres →
-      i ∈ scaledSplittingStratum.{0, 0} (fun x : W.pieceInterior ⊤ => ρ x) (fun x => hρ x) β 1 →
+      i ∈ SplittingRankStrata.scaledSplittingStratum.{0, 0} (fun x : W.pieceInterior ⊤ => ρ x) (fun x => hρ x) β 1 →
       ¬ (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
         Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
-        Nonempty (@KleinerLottApprox (W.pieceInterior ⊤) (WithLp 2 (ℝ × Z))
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (W.pieceInterior ⊤) (WithLp 2 (ℝ × Z))
           ((inducedMetricSpace ĝ).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i
           (WithLp.toLp 2 ((0 : ℝ), z)) (β 1))) →
       ∀ q : W.pieceInterior ⊤, dist q i < 100 * Δ * ρ i →

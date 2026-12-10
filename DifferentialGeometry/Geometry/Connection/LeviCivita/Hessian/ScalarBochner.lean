@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 
 public section
 
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -17,7 +17,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -35,12 +35,12 @@ theorem nabla2OneFormRealizesAt_of_totalNabla_leviCivita
     (alpha : OneFormSection (I := I) (M := M))
     (nablaAlpha : TwoTensorSection (I := I) (M := M))
     (nabla2AlphaSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
-    (h1 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (h1 : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 1 (leviCivitaConnection (I := I) g)
       alpha nablaAlpha)
-    (h2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (h2 : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 (leviCivitaConnection (I := I) g)
       nablaAlpha nabla2AlphaSec)
     (x : M) :
@@ -59,9 +59,9 @@ theorem traceNablaHessianRealizesDLapAt_of_leviCivita
     (g : SmoothRiemannianMetric I M) (u : M -> Real)
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     (nabla2DuSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
-    (hnabla : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
+    (hnabla : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) 2 (leviCivitaConnection (I := I) g)
       nablaDuSec nabla2DuSec)
     (htrace : ∀ y : M,
@@ -122,7 +122,7 @@ theorem fundamental_bochner_of_leviCivita_terms
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (duSec : OneFormSection (I := I) (M := M))
@@ -145,7 +145,7 @@ theorem fundamental_bochner_of_leviCivita_terms
       laplacian (I := I)
         (leviCivitaConnection (I := I) g) g
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) x =
         metricTrace0S2InBasis (I := I) basis gInvAt normSecond Fin.elim0)
@@ -195,7 +195,7 @@ theorem fundamental_bochner_of_leviCivita_terms_of_normSecond_realizes
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (duSec normDuSec : OneFormSection (I := I) (M := M))
@@ -219,7 +219,7 @@ theorem fundamental_bochner_of_leviCivita_terms_of_normSecond_realizes
     (hnormSecond : normSecondSec x = normSecond)
     (hnormDu : DuFieldRealizes (I := I)
       (fun y : M =>
-        inner0S (I := I) g y 1
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
           (differential1FormFun (I := I) u y)
           (differential1FormFun (I := I) u y)) normDuSec)
     (hnormHess : HessianRealizesNablaDuAt (I := I)
@@ -227,7 +227,7 @@ theorem fundamental_bochner_of_leviCivita_terms_of_normSecond_realizes
     (hnormGrad : MDiffAt (T% fun y : M =>
       gradientFun (I := I) g
         (fun z : M =>
-          inner0S (I := I) g z 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g z 1
             (differential1FormFun (I := I) u z)
             (differential1FormFun (I := I) u z)) y) x)
     (hsecond : OneFormNormSecondProductInBasis (I := I) basis gInvAt
@@ -276,13 +276,13 @@ theorem lc_bochner_dlap
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (duSec : OneFormSection (I := I) (M := M))
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     (nabla2DuSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
     (normSecond :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
@@ -291,7 +291,7 @@ theorem lc_bochner_dlap
     (hnabla2 : Nabla2OneFormRealizesAt (I := I)
       (leviCivitaConnection (I := I) g) duSec nablaDuSec x
         (nabla2DuSec x))
-    (hnablaTrace : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (hnablaTrace : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 (leviCivitaConnection (I := I) g)
       nablaDuSec nabla2DuSec)
     (hnablaSec : NablaOneFormRealizes (I := I)
@@ -302,7 +302,7 @@ theorem lc_bochner_dlap
       laplacian (I := I)
         (leviCivitaConnection (I := I) g) g
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) x =
         metricTrace0S2InBasis (I := I) basis gInvAt normSecond Fin.elim0)
@@ -364,13 +364,13 @@ theorem lc_bochner_norm
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (duSec normDuSec : OneFormSection (I := I) (M := M))
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     (nabla2DuSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
     (normSecond :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
@@ -381,7 +381,7 @@ theorem lc_bochner_norm
     (hnabla2 : Nabla2OneFormRealizesAt (I := I)
       (leviCivitaConnection (I := I) g) duSec nablaDuSec x
         (nabla2DuSec x))
-    (hnablaTrace : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (hnablaTrace : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 (leviCivitaConnection (I := I) g)
       nablaDuSec nabla2DuSec)
     (hnablaSec : NablaOneFormRealizes (I := I)
@@ -391,7 +391,7 @@ theorem lc_bochner_norm
     (hnormSecond : normSecondSec x = normSecond)
     (hnormDu : DuFieldRealizes (I := I)
       (fun y : M =>
-        inner0S (I := I) g y 1
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
           (differential1FormFun (I := I) u y)
           (differential1FormFun (I := I) u y)) normDuSec)
     (hnormHess : HessianRealizesNablaDuAt (I := I)
@@ -399,7 +399,7 @@ theorem lc_bochner_norm
     (hnormGrad : MDiffAt (T% fun y : M =>
       gradientFun (I := I) g
         (fun z : M =>
-          inner0S (I := I) g z 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g z 1
             (differential1FormFun (I := I) u z)
             (differential1FormFun (I := I) u z)) y) x)
     (hsecond : OneFormNormSecondProductInBasis (I := I) basis gInvAt
@@ -461,13 +461,13 @@ theorem lc_bochner_rm04
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (duSec : OneFormSection (I := I) (M := M))
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     (nabla2DuSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
     (normSecond :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
@@ -476,7 +476,7 @@ theorem lc_bochner_rm04
     (hnabla2 : Nabla2OneFormRealizesAt (I := I)
       (leviCivitaConnection (I := I) g) duSec nablaDuSec x
         (nabla2DuSec x))
-    (hnablaTrace : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    (hnablaTrace : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 (leviCivitaConnection (I := I) g)
       nablaDuSec nabla2DuSec)
     (hnablaSec : NablaOneFormRealizes (I := I)
@@ -487,7 +487,7 @@ theorem lc_bochner_rm04
       laplacian (I := I)
         (leviCivitaConnection (I := I) g) g
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) x =
         metricTrace0S2InBasis (I := I) basis gInvAt normSecond Fin.elim0)

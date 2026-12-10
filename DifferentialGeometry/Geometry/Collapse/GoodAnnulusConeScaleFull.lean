@@ -33,9 +33,8 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -79,12 +78,12 @@ theorem exists_good_annulus_cone_scale (g : ∀ α, SmoothRiemannianMetric I (M 
     {δ T : ℝ} (hδ : 0 < δ) (hδone : δ < 1) (hT : 0 < T) :
     ∃ V : ℝ, T ≤ V ∧ ∃ α₀ : ℕ, ∀ α : ℕ, α₀ < α → ∀ p : M α,
       ∃ s : ℝ, ∃ hs : 0 < s, T ≤ s ∧ s ≤ V ∧
-        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (@RadialConeData C mC o) ∧
+        ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (@DifferentialGeometry.Geometry.Metric.RadialConeData C mC o) ∧
         (∀ x y, riemannianEDistOf (scaleMetric ((s * ρ α p)⁻¹ ^ 2)
             (pow_pos (inv_pos.mpr (mul_pos hs (hρ α p))) 2) (g α)) x y =
           ENNReal.ofReal (@dist (M α) ((mM α).rescale (s * ρ α p)⁻¹
             (inv_pos.mpr (mul_pos hs (hρ α p)))).toDist x y)) ∧
-        Nonempty (@KleinerLottApprox (M α) C ((mM α).rescale (s * ρ α p)⁻¹
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (M α) C ((mM α).rescale (s * ρ α p)⁻¹
           (inv_pos.mpr (mul_pos hs (hρ α p)))) mC p o δ) := by
   let ι : Type 1 := {b : Σ Y : Type, MetricSpace Y × Y //
     @ProperSpace b.1 b.2.1.toPseudoMetricSpace ∧

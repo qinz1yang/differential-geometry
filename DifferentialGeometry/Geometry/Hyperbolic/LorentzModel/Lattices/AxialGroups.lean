@@ -13,13 +13,13 @@ public import DifferentialGeometry.Topology.Algebra.Group.VirtualCyclic
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
 namespace DifferentialGeometry.AxialGroups
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary AsymptoticRays
-open ElementaryGroups BoundaryStabilizer BusemannCocycle
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary AsymptoticRays
+open ElementaryGroups DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann
 
 variable {n : ℕ}
 
@@ -109,7 +109,7 @@ theorem exists_finiteIndex_zpowers_of_finite_ker_cyclic_range
     [Finite f.ker] [IsCyclic f.range] :
     ∃ a : G, (Subgroup.zpowers a).FiniteIndex := by
   let : Group.IsVirtuallyCyclic G :=
-    DifferentialGeometry.Group.isVirtuallyCyclic_of_finite_ker_of_isCyclic_range f
+    DifferentialGeometry.Topology.Algebra.Group.isVirtuallyCyclic_of_finite_ker_of_isCyclic_range f
   obtain ⟨C, hC, hfi⟩ :=
     Group.IsVirtuallyCyclic.exists_isCyclic_and_finiteIndex G
   obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq C).mp hC
@@ -250,8 +250,8 @@ theorem unique_boundary_fixed_of_horospherical (hn : 1 ≤ n) (Γ : Subgroup (PO
     (η : BoundaryH n) (hη : (poBoundaryMulAction hn).smul (γ : PO n 1) η = η) :
     η = ξ := by
   by_contra hne
-  exact hγ (BoundaryFixedPoints.isOfFinOrder_of_interior_fixed hn Γ hΓ γ _
-    (BoundaryFixedPoints.smul_boundaryPairPoint_of_two_fixed_scale_one hn γ (Ne.symm hne)
+  exact hγ (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.isOfFinOrder_of_interior_fixed hn Γ hΓ γ _
+    (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.smul_boundaryPairPoint_of_two_fixed_scale_one hn γ (Ne.symm hne)
       (hfix γ).1 hη (hfix γ).2))
 
 theorem parabolic_of_fg_virtuallyNilpotent_not_virtualCyclic

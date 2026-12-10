@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
@@ -692,19 +692,19 @@ theorem isLocalDiffeomorph_mobiusRegularTotalCover :
   have hg : ContMDiffOn mobiusBundleCarrier.{u}.model (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) ∞
       φ.symm φ.target :=
     fun a ha => (contMDiffAt_mobiusRegularCover_inverse φ hφ.symm a ha).contMDiffWithinAt
-  have hl := DifferentialGeometry.OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn
+  have hl := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn
     hf hg hpφ
   rw [← hφ] at hl
   exact hl
 
 theorem exists_mobiusWholeCircleFibration :
-    Nonempty (CircleFibration mobiusBundleCarrier.{u} ⊤) := by
+    Nonempty (Geometrization.GraphPresentation.CircleFibration mobiusBundleCarrier.{u} ⊤) := by
   exact ⟨(exists_circleFibration_of_mobiusCover mobiusBundleCarrier.{u} mobiusRegularTotalCover
     isLocalDiffeomorph_mobiusRegularTotalCover mobiusRegularTotalCover_surjective
     mobiusRegularTotalCover_eq_iff).choose⟩
 
 theorem exists_twistedIBundle_singlePieceRaw :
-    ∃ G : RawGraphPresentation mobiusBundleCarrier.{u},
+    ∃ G : Geometrization.GraphPresentation.RawGraphPresentation mobiusBundleCarrier.{u},
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 1 := by
   let : ConnectedSpace mobiusBundleCarrier.{u}.Carrier :=
     mobiusRegularTotalCover_surjective.connectedSpace contMDiff_mobiusRegularTotalCover.continuous

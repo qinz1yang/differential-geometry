@@ -10,7 +10,7 @@ open Bundle Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry
 
@@ -23,7 +23,7 @@ theorem HasPositiveSectionalCurvature.tangentOrientationMetric
     (hdim : Module.finrank ℝ E = n) :
     letI := tangentOrientationChartedSpace (M := M) hdim
     letI := tangentOrientation_isManifold (M := M) hdim
-    HasPositiveSectionalCurvature (Riemannian.tangentOrientationMetric g hdim) := by
+    HasPositiveSectionalCurvature (DifferentialGeometry.Geometry.Metric.tangentOrientationMetric g hdim) := by
   let := tangentOrientationChartedSpace (M := M) hdim
   let := tangentOrientation_isManifold (M := M) hdim
   let := tangentOrientationCover_t2Space (M := M) hdim

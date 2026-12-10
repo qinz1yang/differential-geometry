@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS
 noncomputable section
 
 open scoped Manifold ContDiff Topology
-open Bundle Set DifferentialGeometry.Tensor0SBundle
+open Bundle Set DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry

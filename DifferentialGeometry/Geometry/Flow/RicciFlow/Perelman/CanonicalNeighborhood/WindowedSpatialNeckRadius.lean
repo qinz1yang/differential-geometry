@@ -12,9 +12,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -26,14 +25,14 @@ theorem exists_windowed_spatial_neck_transfer_threshold_of_strongNeck
     (hC1 : 0 ≤ C1) (hC2 : 1 ≤ C2) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (delta kappa eps : ℝ) (x : M) (t : ℝ)
         (W : WindowedModelWitness delta kappa S D x t),
         delta ≤ delta₀ →
-        ∀ K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0,
+        ∀ K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eps C1 C2 W.model.basepoint 0,
         ∀ y ∈ K.domain.carrier,
-        ∀ nk : StrongNeck W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (Geometry.Neck.neckModelTolerance alpha) y 0,
+        ∀ nk : StrongNeck W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (Geometry.Neck.neckModelTolerance alpha) y 0,
           ∃ nk' : Geometry.Neck.SpatialNeck (S.metric t) (2 * alpha) (W.embedding y),
             nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding := by
   have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
@@ -84,7 +83,7 @@ theorem exists_windowed_spatial_neck_transfer_threshold_of_strongNeck
     have hn : nk.map z ∈ riemannianClosedBallOf
         (scaleMetric (W.model.S.scalar 0 y) nk.Q_pos (W.model.S.metric 0)) y R := by
       simpa only [riemannianClosedBallOf, mem_ofPred_eq, rescaledMetric, parabolicTime_zero] using
-        hR W.model.M ancientTimeInterval W.model.S y 0 nk z hz
+        hR W.model.M DifferentialGeometry.Geometry.Neck.ancientTimeInterval W.model.S y 0 nk z hz
     rw [hscale] at hn
     have hnear : riemannianEDistOf (W.model.S.metric 0) y (nk.map z) ≤
         ENNReal.ofReal (R * Real.sqrt C2) :=

@@ -72,7 +72,7 @@ private theorem exists_cutoff_ball
 private theorem tower_to_supercritical
     {Ω : Set E} (hΩ_open : IsOpen Ω) (m : ℕ) :
     ∀ (s : ℕ) {p : ℝ}, 1 ≤ p →
-      Chart.RegularExponent.IsRegular (d : ℝ) p (s + 1) →
+      Sobolev.Manifold.Embedding.IsRegular (d : ℝ) p (s + 1) →
       (d : ℝ) < ((s + 1 : ℕ) : ℝ) * p →
       ∀ {f : E → ℝ}, HasCompactSupport f → tsupport f ⊆ Ω →
         MemWkp (d := d) (m + 1 + s) (ENNReal.ofReal p) f Ω →
@@ -97,7 +97,7 @@ private theorem tower_to_supercritical
           rw [h_idx] at hf
           exact hf
         obtain ⟨h_mem_p1, _h_norm_p1⟩ :=
-          Chart.TowerStep.MemWkp_subcritical_iterated (d := d) (m + 1 + s)
+          Sobolev.Manifold.Embedding.MemWkp_subcritical_iterated (d := d) (m + 1 + s)
             hp_one hp_lt hΩ_open hf_compact hf_support hf'
         set p_1 : ℝ := (d : ℝ) * p / ((d : ℝ) - p) with hp_1_def
         have hd_pos : 0 < (d : ℝ) := by exact_mod_cast NeZero.pos d
@@ -113,10 +113,10 @@ private theorem tower_to_supercritical
             rw [hkp_cast] at hkp
             exact hkp
           have h_id :=
-            Chart.IterationCalc.kp1_real_gt_d_of_kp1p_gt_d d (s + 1) p hp_pos hp_lt h_form
+            Sobolev.Manifold.Embedding.kp1_real_gt_d_of_kp1p_gt_d d (s + 1) p hp_pos hp_lt h_form
           rw [hp_1_def]
           exact h_id
-        have hreg_p_1 : Chart.RegularExponent.IsRegular (d : ℝ) p_1 (s + 1) := by
+        have hreg_p_1 : Sobolev.Manifold.Embedding.IsRegular (d : ℝ) p_1 (s + 1) := by
           rw [hp_1_def]
           exact hreg.tower_step hp_one hp_lt
         have h_mem_p1' : MemWkp (d := d) (m + 1 + s) (ENNReal.ofReal p_1) f Ω := by
@@ -149,7 +149,7 @@ private theorem exists_contDiff_m_rep_ball_general_gt_one
   obtain ⟨q, hq_one, hq_dim, hvq⟩ : ∃ q : ℝ, 1 ≤ q ∧ (d : ℝ) < q ∧
       MemWkp (d := d) (m + 1) (ENNReal.ofReal q) v (Metric.ball x₀ (4 * R)) := by
     obtain ⟨p₀, hp₀_one, hp₀_lt, hp₀_cond, hp₀_reg⟩ :=
-      Chart.RegularExponent.exists_regular_exponent_below (d : ℝ) (s + 1)
+      Sobolev.Manifold.Embedding.exists_regular_exponent_below (d : ℝ) (s + 1)
         (by omega) hp_gt hs
     have hq_enn : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p₀ := by
       rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 by simp]
@@ -158,7 +158,7 @@ private theorem exists_contDiff_m_rep_ball_general_gt_one
       ENNReal.ofReal_le_ofReal hp₀_lt.le
     have hv0 : MemWkp (d := d) (m + 1 + s) (ENNReal.ofReal p₀) v
         (Metric.ball x₀ (4 * R)) :=
-      Chart.EuclideanIteratedMonoExp.memWkp_mono_exponent_of_tsupport_subset
+      Sobolev.Manifold.Embedding.memWkp_mono_exponent_of_tsupport_subset
         (d := d) (m + 1 + s) hball_open Metric.isClosed_closedBall hK_meas
         hq_enn hq_le hv_support_closed hv_mem
     exact tower_to_supercritical (d := d) hball_open m s hp₀_one hp₀_reg
@@ -172,7 +172,7 @@ private theorem exists_contDiff_m_rep_ball_general_gt_one
       rw [Metric.mem_ball] at hy ⊢
       linarith
   obtain ⟨f, hf_cdiff, hf_ae⟩ :=
-    EuclideanMorrey.morrey_iteratedFDeriv_representative (d := d) (p := q)
+    Sobolev.Euclidean.Embedding.Morrey.morrey_iteratedFDeriv_representative (d := d) (p := q)
       (x₀ := x₀) (R := 2 * R) (u := v) hq_dim (by linarith) m hvq'
   refine ⟨f, hf_cdiff, ?_⟩
   have h_ball_eq : Metric.ball x₀ (2 * R / 4) = Metric.ball x₀ (R / 2) := by

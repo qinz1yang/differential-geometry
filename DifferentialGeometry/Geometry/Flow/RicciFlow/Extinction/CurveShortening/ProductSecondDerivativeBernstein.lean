@@ -11,19 +11,18 @@ noncomputable section
 
 open Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [CompactSpace M] {T : RealTimeInterval} {a b : ℝ}
+    [T2Space M] [CompactSpace M] {T : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_uniform_iteratedDs_two_curvature_bound_of_lower_derivative_bounds
-    (B : RicciBackground (I := I) (M := M) T a b) {D : ℝ} (hD : 1 ≤ D) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) T a b) {D : ℝ} (hD : 1 ≤ D) :
     ∃ A : ℝ, 0 < A ∧ ∀ lambda : ℝ, 0 < lambda → ∀ c : ProductCurve M,
       ∀ J : Set ℝ, UniqueDiffOn ℝ J → c.IsSolutionOn B.family.metric lambda J →
       ∀ s u : ℝ, s < u → Icc s u ⊆ Icc a b → Icc s u ⊆ J → u - s ≤ 1 →
@@ -50,7 +49,7 @@ theorem exists_uniform_iteratedDs_two_curvature_bound_of_lower_derivative_bounds
   intro lambda hlambda c J hJ hc s u hsu hwindow hinterval hlen hjets
   let _ := Q.charts
   let _ := Q.smoothManifold
-  obtain ⟨T', _, _, hBG⟩ := exists_quotientProduct_ricciBackground_on_regular Q B
+  obtain ⟨T', _, _, hBG⟩ := RicciFlow.Extinction.CurveShortening.exists_quotientProduct_ricciBackground_on_regular Q B
   obtain ⟨Bhat, hfamily, _, _, _, hBCeq⟩ := hBG lambda hlambda
   have hm : Bhat.family.metric =
       fun τ => quotientProductMetric Q (B.family.metric τ) lambda hlambda :=
@@ -59,7 +58,7 @@ theorem exists_uniform_iteratedDs_two_curvature_bound_of_lower_derivative_bounds
     rw [hm]
     exact (c.isSolutionOn_map Q B.family.metric lambda hlambda hJ hc).mono hinterval
       (fun t ht => (uniqueDiffOn_Icc hsu t ht).uniqueMDiffWithinAt)
-  have hambient (x t : ℝ) (ht : t ∈ Icc s u) (kind : CurvatureTensorKind)
+  have hambient (x t : ℝ) (ht : t ∈ Icc s u) (kind : CurvatureContractions.CurvatureTensorKind)
       (j : ℕ) (hj : j ≤ 3) :
       Real.sqrt (normSq0S (Bhat.family.metric t) (c.map.lift x t) (kind.arity + j)
         (kind.field Bhat.family j t (c.map.lift x t))) ≤ C := by
@@ -81,4 +80,4 @@ theorem exists_uniform_iteratedDs_two_curvature_bound_of_lower_derivative_bounds
     hc.smooth hc.immersed x u (hinterval ⟨hsu.le, le_rfl⟩) 2] at hresult
   exact hresult
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

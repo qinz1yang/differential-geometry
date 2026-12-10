@@ -9,8 +9,7 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
@@ -21,7 +20,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
 theorem exists_ricci_bound_on_distance_ball_on_compact
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : IsSolutionOn (I := I) S D) {J : Set ℝ} (hJ : IsCompact J)
     (hslab : J ⊆ D.carrier)
     (hcomplete : ∀ t ∈ J, RiemannianMetricComplete (I := I) (S.metric t))
@@ -38,7 +37,7 @@ theorem exists_ricci_bound_on_distance_ball_on_compact
   intro t ht y hy v
   have hquad : tensorQuadraticForm (I := I) (M := M) (S.ricci t y) v =
       ricciTensor (I := I) (S.metric t) y v v := by
-    simp only [tensorQuadraticForm, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    simp only [tensorQuadraticForm, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     convert metricRicciAt_apply_eq_ricciTensor (I := I) (S.metric t) y v v using 2
     funext i
     fin_cases i <;> rfl

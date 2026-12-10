@@ -90,7 +90,7 @@ theorem isLocalDiffeomorphAt_flow_of_transverse
       (1 : ℝ →L[ℝ] ℝ).smulRight (w (Φ 0 (A s))) at hh
     rw [show Φ 0 (A s) = A s from he] at hh
     exact hh
-  let L := DifferentialGeometry.Topology.ContinuousLinearMap.transverseEquiv (E := ℝ) (F := E)
+  let L := DifferentialGeometry.Topology.Manifold.transverseEquiv (E := ℝ) (F := E)
     (mfderiv 𝓘(ℝ, ℝ) I A s) (w (A s)) himm htrans (by simpa using hdim)
   have hd : mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I F (s, 0) = L.toContinuousLinearMap := by
     ext z

@@ -20,8 +20,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 @[reducible] noncomputable def inducedEMetricSpace [T3Space M]
     (g : SmoothRiemannianMetric I M) : EMetricSpace M :=
@@ -157,15 +157,15 @@ theorem inducedMetricSpace_isRiemannianManifold [T3Space M] [ConnectedSpace M]
 
 theorem isMetricNorm_of_smoothRiemannianMetric (g : SmoothRiemannianMetric I M) :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g :=
-  DifferentialGeometry.Geometry.Riemannian.isMetricNorm_of_riemannianBundle (I := I) g
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g :=
+  DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (I := I) g
 
 theorem inducedMetricSpace_riemannian [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) :
     letI := inducedMetricSpace g
     letI : Bundle.RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
     IsRiemannianManifold I M ∧
-      DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g ∧
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g ∧
       IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
   ⟨inducedMetricSpace_isRiemannianManifold g, isMetricNorm_of_smoothRiemannianMetric g,
     Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)⟩

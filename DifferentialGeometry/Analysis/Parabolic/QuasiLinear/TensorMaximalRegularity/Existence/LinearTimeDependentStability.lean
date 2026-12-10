@@ -18,7 +18,7 @@ open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -32,58 +32,58 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem heat_vector_forcing_equation_of_tensorHsInclusion
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀H : HeatTraceLift.HsPi (b + 1)) (u₀L : HeatTraceLift.HsPi (a + 1))
-    (hu₀ : u₀L = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    (u₀H : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 1)) (u₀L : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (a + 1))
+    (hu₀ : u₀L = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) u₀H)
-    (A2h : ℝ → HeatTraceLift.HsPi (b + 2) →L[ℝ] HeatTraceLift.HsPi b)
-    (A1h : ℝ → HeatTraceLift.HsPi (b + 1) →L[ℝ] HeatTraceLift.HsPi b) (f0h : timeL2 (HeatTraceLift.HsPi b) T)
-    (A2l : ℝ → HeatTraceLift.HsPi (a + 2) →L[ℝ] HeatTraceLift.HsPi a)
-    (A1l : ℝ → HeatTraceLift.HsPi (a + 1) →L[ℝ] HeatTraceLift.HsPi a) (f0l : timeL2 (HeatTraceLift.HsPi a) T)
+    (A2h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 2) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi b)
+    (A1h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 1) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi b) (f0h : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi b) T)
+    (A2l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (a + 2) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi a)
+    (A1l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (a + 1) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi a) (f0l : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi a) T)
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A2h t x) =
-        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 by linarith))) x))
     (hA1 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A1h t x) =
-        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) x))
-    (hf0 : f0l = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    (hf0 : f0l = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T) f0h)
-    (FH : timeL2 (HeatTraceLift.HsPi b) T) (FL : timeL2 (HeatTraceLift.HsPi a) T)
-    (hF : FL = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    (FH : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi b) T) (FL : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi a) T)
+    (hF : FL = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T) FH)
     (hfLeq : ∀ᵐ t ∂timeMeasure T,
       FL t = A2l t (heatDuhamelVectorField hT u₀L FL t) +
-        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
           (heatDuhamelVectorField hT u₀L FL t)) + f0l t) :
     ∀ᵐ t ∂timeMeasure T,
       FH t = A2h t (heatDuhamelVectorField hT u₀H FH t) +
-        A1h t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1h t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show b + 1 ≤ b + 2 by linarith)))
           (heatDuhamelVectorField hT u₀H FH t)) + f0h t := by
-  let J0 : HeatTraceLift.HsPi b →L[ℝ] HeatTraceLift.HsPi a :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J0 : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi b →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi a :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) hab)
-  let J1 : HeatTraceLift.HsPi (b + 1) →L[ℝ] HeatTraceLift.HsPi (a + 1) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J1 : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 1) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (a + 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 from _root_.add_le_add hab (le_refl 1)))
-  let J2 : HeatTraceLift.HsPi (b + 2) →L[ℝ] HeatTraceLift.HsPi (a + 2) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J2 : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 2) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (a + 2) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 from _root_.add_le_add hab (le_refl 2)))
-  let K1h : HeatTraceLift.HsPi (b + 2) →L[ℝ] HeatTraceLift.HsPi (b + 1) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let K1h : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 2) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show b + 1 ≤ b + 2 from _root_.add_le_add (le_refl b) (by norm_num : (1 : ℝ) ≤ 2)))
-  let K1l : HeatTraceLift.HsPi (a + 2) →L[ℝ] HeatTraceLift.HsPi (a + 1) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let K1l : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (a + 2) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (a + 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 from _root_.add_le_add (le_refl a) (by norm_num : (1 : ℝ) ≤ 2)))
   have hJ : Function.Injective J0 := by
     intro x y hxy
     apply PiLp.ext
     intro i
-    apply tensorHsInclusion_injective hab
+    apply Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_injective hab
     exact congrArg (fun v => v i) hxy
   have hfield : J2.compLpL 2 (timeMeasure T) (heatDuhamelVectorField hT u₀H FH) =
       heatDuhamelVectorField hT u₀L FL := by
@@ -101,10 +101,10 @@ theorem heat_vector_forcing_equation_of_tensorHsInclusion
   have hf0AE : ∀ᵐ t ∂timeMeasure T, f0l t = J0 (f0h t) := by
     rw [hf0]
     exact J0.coeFn_compLpL (p := 2) (μ := timeMeasure T) f0h
-  have hJK (x : HeatTraceLift.HsPi (b + 2)) : J1 (K1h x) = K1l (J2 x) := by
+  have hJK (x : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 2)) : J1 (K1h x) = K1l (J2 x) := by
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Spectral.Tensor.SobolevScale.TensorHs.ext
     rfl
   filter_upwards [hfLeq, hfieldAE, hFAE, hf0AE, hA2, hA1]
     with t he hdt hFt h0t ha2 ha1
@@ -120,45 +120,45 @@ theorem heat_vector_forcing_equation_of_tensorHsInclusion
 theorem exists_unique_heat_vector_forcing_lift_of_principal_norm_lt_one
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (u₀L : HeatTraceLift.HsPi (a + 1)) (FL : timeL2 (HeatTraceLift.HsPi a) T)
-    (A2h : ℝ → HeatTraceLift.HsPi (b + 2) →L[ℝ] HeatTraceLift.HsPi b)
+    (u₀L : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (a + 1)) (FL : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi a) T)
+    (A2h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 2) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HeatTraceLift.HsPi (b + 1) →L[ℝ] HeatTraceLift.HsPi b)
-    (hA1h : MemLp A1h 2 (timeMeasure T)) (f0h : timeL2 (HeatTraceLift.HsPi b) T)
-    (A2l : ℝ → HeatTraceLift.HsPi (a + 2) →L[ℝ] HeatTraceLift.HsPi a)
+    (A1h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 1) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi b)
+    (hA1h : MemLp A1h 2 (timeMeasure T)) (f0h : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi b) T)
+    (A2l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (a + 2) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HeatTraceLift.HsPi (a + 1) →L[ℝ] HeatTraceLift.HsPi a)
-    (hA1l : MemLp A1l 2 (timeMeasure T)) (f0l : timeL2 (HeatTraceLift.HsPi a) T)
+    (A1l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (a + 1) →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi a)
+    (hA1l : MemLp A1l 2 (timeMeasure T)) (f0l : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi a) T)
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A2h t x) =
-        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 by linarith))) x))
     (hA1 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A1h t x) =
-        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) x))
-    (hf0 : f0l = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    (hf0 : f0l = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T) f0h)
     (hfLeq : ∀ᵐ t ∂timeMeasure T,
       FL t = A2l t (heatDuhamelVectorField hT u₀L FL t) +
-        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
           (heatDuhamelVectorField hT u₀L FL t)) + f0l t)
     (hC2h_lt : (C2h : ℝ) < 1) (hC2l_lt : (C2l : ℝ) < 1)
-    (u₀H : HeatTraceLift.HsPi (b + 1))
-    (hu₀ : u₀L = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    (u₀H : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (b + 1))
+    (hu₀ : u₀L = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) u₀H) :
-    ∃! FH : timeL2 (HeatTraceLift.HsPi b) T,
+    ∃! FH : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi b) T,
       (∀ᵐ t ∂timeMeasure T,
         FH t = A2h t (heatDuhamelVectorField hT u₀H FH t) +
-          A1h t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          A1h t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
             (g := g) (r := r) (s := s) (show b + 1 ≤ b + 2 by linarith)))
             (heatDuhamelVectorField hT u₀H FH t)) + f0h t) ∧
-      FL = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      FL = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T) FH := by
   obtain ⟨FH, hFH⟩ := exists_heat_vector_forcing_lift_of_l2_coefficients
     hab hT hc u₀L FL A2h hA2h C2h hC2h A1h hA1h f0h
@@ -167,14 +167,14 @@ theorem exists_unique_heat_vector_forcing_lift_of_principal_norm_lt_one
     A2h A1h f0h A2l A1l f0l hA2 hA1 hf0 FH FL hFH hfLeq
   refine ⟨FH, ⟨heq, hFH⟩, ?_⟩
   intro FH' hFH'
-  let J : HeatTraceLift.HsPi b →L[ℝ] HeatTraceLift.HsPi a :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi b →L[ℝ] TensorMaximalRegularity.Existence.HeatTraceLift.HsPi a :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) hab)
   have hJ : Function.Injective J := by
     intro x y hxy
     apply PiLp.ext
     intro i
-    apply tensorHsInclusion_injective hab
+    apply Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_injective hab
     exact congrArg (fun v => v i) hxy
   have hproj : J.compLpL 2 (timeMeasure T) FH' = J.compLpL 2 (timeMeasure T) FH :=
     hFH'.2.symm.trans hFH
@@ -198,7 +198,7 @@ open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -208,16 +208,16 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-local instance LinearTimeDependentStability.vectorTensorHsNormedSpace (q : ℝ) :
-    NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g r s q)) := inferInstance
+local instance TensorMaximalRegularity.Existence.LinearTimeDependentStability.vectorTensorHsNormedSpace (q : ℝ) :
+    NormedSpace ℝ (PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s q)) := inferInstance
 
-def heatForcingInclusion : HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-    HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
-  ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+def heatForcingInclusion : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+    TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
+  ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
     (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
 
 private theorem heatForcingInclusion_field_bound (hT : 0 < T)
-    (F : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
+    (F : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
     ∀ᵐ t ∂timeMeasure T,
       ‖heatForcingInclusion (maximalRegularityVectorFieldL a hT.le F t)‖ ≤
         Real.sqrt (1 + T) * ‖F‖ := by
@@ -225,25 +225,25 @@ private theorem heatForcingInclusion_field_bound (hT : 0 < T)
   exact maximalRegularityDuhamelVectorField_Ha1_ae_pointwise_le hT F
 
 def heatVectorForcingResidualL (hT : 0 < T)
-    (A2 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T)) :
-    timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T →L[ℝ]
-      timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T :=
-  let L : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T →L[ℝ]
-      timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2)) T :=
+    timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T →L[ℝ]
+      timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T :=
+  let L : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T →L[ℝ]
+      timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2)) T :=
     maximalRegularityVectorFieldL a hT.le
-  let J : HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) := heatForcingInclusion
+  let J : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) := heatForcingInclusion
   let C : ℝ≥0 := ⟨Real.sqrt (1 + T), Real.sqrt_nonneg _⟩
   have hC : ∀ F, ∀ᵐ t ∂timeMeasure T, ‖J (L F t)‖ ≤ (C : ℝ) * ‖F‖ := by
     intro F
     change ∀ᵐ t ∂timeMeasure T,
-      ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
         (maximalRegularityVectorFieldL a hT.le F t)‖ ≤
         Real.sqrt (1 + T) * ‖F‖
@@ -253,17 +253,17 @@ def heatVectorForcingResidualL (hT : 0 < T)
     timeResponseL L J C hC A1 hA1
 
 theorem heatVectorForcingResidualL_apply_ae (hT : 0 < T)
-    (A2 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (F : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
+    (F : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
     heatVectorForcingResidualL hT A2 hA2 C2 hC2 A1 hA1 F =ᵐ[timeMeasure T]
       fun t => F t - A2 t (maximalRegularityDuhamelVectorField hT 0 F t) -
-        A1 t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1 t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
           (maximalRegularityDuhamelVectorField hT 0 F t)) := by
   let L := maximalRegularityVectorFieldL (ι := ι) (g := g) (r := r) (s := s) a hT.le
@@ -281,18 +281,18 @@ theorem heatVectorForcingResidualL_apply_ae (hT : 0 < T)
   rfl
 
 theorem heatVectorForcingResidualL_eq_iff (hT : 0 < T)
-    (A2 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (F R : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
+    (F R : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
     heatVectorForcingResidualL hT A2 hA2 C2 hC2 A1 hA1 F = R ↔
       ∀ᵐ t ∂timeMeasure T,
         F t = A2 t (maximalRegularityDuhamelVectorField hT 0 F t) +
-          A1 t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          A1 t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
             (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
             (maximalRegularityDuhamelVectorField hT 0 F t)) + R t := by
   have hres := heatVectorForcingResidualL_apply_ae hT A2 hA2 C2 hC2 A1 hA1 F
@@ -311,18 +311,18 @@ theorem heatVectorForcingResidualL_eq_iff (hT : 0 < T)
 
 theorem heatVectorForcingResidualL_eq_iff_heat (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (A2 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
-    (A1 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (F R : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
+    (F R : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T) :
     heatVectorForcingResidualL hT A2 hA2 C2 hC2 A1 hA1 F = R ↔
       ∀ᵐ t ∂timeMeasure T,
         F t = A2 t (heatDuhamelVectorField hT 0 F t) +
-          A1 t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          A1 t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
             (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)))
             (heatDuhamelVectorField hT 0 F t)) + R t := by
   have hfield : heatDuhamelVectorField hT 0 F =
@@ -336,53 +336,53 @@ variable {b : ℝ}
 theorem heatVectorForcingResidualL_comp_tensorHsInclusion
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (A2h : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A2h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A1h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA1h : MemLp A1h 2 (timeMeasure T))
-    (A2l : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1l : MemLp A1l 2 (timeMeasure T))
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A2h t x) =
-        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 by linarith))) x))
     (hA1 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A1h t x) =
-        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) x)) :
-    let J0L := (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    let J0L := (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T)
     (heatVectorForcingResidualL hT A2l hA2l C2l hC2l A1l hA1l).comp J0L =
       J0L.comp (heatVectorForcingResidualL hT A2h hA2h C2h hC2h A1h hA1h) := by
-  let J0 : HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J0 : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) hab)
-  let J1 : HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J1 : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))
-  let J2 : HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J2 : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 by linarith))
-  let Kh : HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let Kh : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show b + 1 ≤ b + 2 by linarith))
-  let Kl : HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let Kl : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
   let J0L := J0.compLpL 2 (timeMeasure T)
   let Qh := heatVectorForcingResidualL hT A2h hA2h C2h hC2h A1h hA1h
@@ -401,11 +401,11 @@ theorem heatVectorForcingResidualL_comp_tensorHsInclusion
     have h := J2.coeFn_compLpL (p := 2) (μ := timeMeasure T) DH
     rw [hfield] at h
     exact h.symm
-  have hJK (x : HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2)) :
+  have hJK (x : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2)) :
       J1 (Kh x) = Kl (J2 x) := by
     apply PiLp.ext
     intro i
-    apply TensorHs.ext
+    apply Spectral.Tensor.SobolevScale.TensorHs.ext
     rfl
   have hlow := heatVectorForcingResidualL_apply_ae hT A2l hA2l C2l hC2l A1l hA1l
     (J0L FH)
@@ -425,39 +425,39 @@ theorem heatVectorForcingResidualL_comp_tensorHsInclusion
 theorem exists_heat_vector_forcing_norm_le_of_tensorHsInclusion
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (A2h : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A2h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A1h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA1h : MemLp A1h 2 (timeMeasure T))
-    (A2l : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1l : MemLp A1l 2 (timeMeasure T))
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A2h t x) =
-        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 by linarith))) x))
     (hA1 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A1h t x) =
-        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) x))
     (hC2h_lt : (C2h : ℝ) < 1) (hC2l_lt : (C2l : ℝ) < 1) :
-    ∃ C ≥ (0 : ℝ), ∀ F : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T,
+    ∃ C ≥ (0 : ℝ), ∀ F : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T,
       ‖F‖ ≤ C * max
-        ‖(ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        ‖(ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T) F‖
         ‖heatVectorForcingResidualL hT A2h hA2h C2h hC2h A1h hA1h F‖ := by
-  let J₀ : HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J₀ : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) hab)
   let J := J₀.compLpL 2 (timeMeasure T)
   let QH := heatVectorForcingResidualL hT A2h hA2h C2h hC2h A1h hA1h
@@ -466,7 +466,7 @@ theorem exists_heat_vector_forcing_norm_le_of_tensorHsInclusion
     intro x y hxy
     apply PiLp.ext
     intro i
-    apply tensorHsInclusion_injective hab
+    apply Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_injective hab
     exact congrArg (fun v => v i) hxy
   have hJ : Function.Injective J := by
     intro F G hFG
@@ -480,8 +480,8 @@ theorem exists_heat_vector_forcing_norm_le_of_tensorHsInclusion
   have hcomm : QL.comp J = J.comp QH :=
     heatVectorForcingResidualL_comp_tensorHsInclusion hab hT hc
       A2h hA2h C2h hC2h A1h hA1h A2l hA2l C2l hC2l A1l hA1l hA2 hA1
-  have hlift (FL : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
-      (RH : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
+  have hlift (FL : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)
+      (RH : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
       (hR : QL FL = J RH) : ∃ FH, J FH = FL ∧ QH FH = RH := by
     have hlow := (heatVectorForcingResidualL_eq_iff_heat
       hT hc A2l hA2l C2l hC2l A1l hA1l FL (J RH)).mp hR
@@ -507,31 +507,31 @@ private theorem norm_neg_comp_sub_le
       (mul_le_mul hP hL (norm_nonneg L) hD)) hR)
 
 theorem heatVectorForcingResidualL_sub_norm_le (hT : 0 < T)
-    (A2 B2 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 B2 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (hB2 : AEStronglyMeasurable B2 (timeMeasure T))
     (CA CB D : ℝ≥0)
     (hCA : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ CA)
     (hCB : ∀ᵐ t ∂timeMeasure T, ‖B2 t‖ ≤ CB)
     (hD : ∀ᵐ t ∂timeMeasure T, ‖A2 t - B2 t‖ ≤ D)
-    (A1 B1 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 B1 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T)) (hB1 : MemLp B1 2 (timeMeasure T)) :
     ‖heatVectorForcingResidualL hT A2 hA2 CA hCA A1 hA1 -
       heatVectorForcingResidualL hT B2 hB2 CB hCB B1 hB1‖ ≤
         (D : ℝ) * (1 + T) +
           Real.sqrt (1 + T) * ‖hA1.toLp A1 - hB1.toLp B1‖ := by
   let L := maximalRegularityVectorFieldL (ι := ι) (g := g) (r := r) (s := s) a hT.le
-  let J : HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J : TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
   let C : ℝ≥0 := ⟨Real.sqrt (1 + T), Real.sqrt_nonneg _⟩
   have hC : ∀ F, ∀ᵐ t ∂timeMeasure T, ‖J (L F t)‖ ≤ (C : ℝ) * ‖F‖ := by
     intro F
     change ∀ᵐ t ∂timeMeasure T,
-      ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
         (maximalRegularityVectorFieldL a hT.le F t)‖ ≤
         Real.sqrt (1 + T) * ‖F‖
@@ -562,22 +562,22 @@ open Filter in
 open scoped _root_.Topology in
 theorem tendsto_heatVectorForcingResidualL
     {P : Type*} {l : Filter P} (hT : 0 < T)
-    (A2 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (CA : ℝ≥0) (hCA : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ CA)
-    (A1 : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1 : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (B2 : P → ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (B2 : P → ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hB2 : ∀ p, AEStronglyMeasurable (B2 p) (timeMeasure T))
     (CB D : P → ℝ≥0)
     (hCB : ∀ p, ∀ᵐ t ∂timeMeasure T, ‖B2 p t‖ ≤ CB p)
     (hD : ∀ᶠ p in l, ∀ᵐ t ∂timeMeasure T, ‖B2 p t - A2 t‖ ≤ D p)
     (hDlim : Tendsto (fun p => (D p : ℝ)) l (𝓝 0))
-    (B1 : P → ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (B1 : P → ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hB1 : ∀ p, MemLp (B1 p) 2 (timeMeasure T))
     (hB1lim : Tendsto (fun p => (hB1 p).toLp (B1 p)) l (𝓝 (hA1.toLp A1))) :
     Tendsto (fun p => heatVectorForcingResidualL hT (B2 p) (hB2 p) (CB p)
@@ -600,48 +600,48 @@ open Filter in
 theorem tendsto_heat_vector_forcing_of_tendsto_residual
     {P : Type*} {l : Filter P} (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (A2h : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A2h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A1h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA1h : MemLp A1h 2 (timeMeasure T))
-    (A2l : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1l : MemLp A1l 2 (timeMeasure T))
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A2h t x) =
-        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 by linarith))) x))
     (hA1 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A1h t x) =
-        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) x))
     (hC2h_lt : (C2h : ℝ) < 1) (hC2l_lt : (C2l : ℝ) < 1)
-    (A2p : P → ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A2p : P → ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA2p : ∀ p, AEStronglyMeasurable (A2p p) (timeMeasure T))
     (C2p : P → ℝ≥0) (hC2p : ∀ p, ∀ᵐ t ∂timeMeasure T, ‖A2p p t‖ ≤ C2p p)
-    (A1p : P → ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A1p : P → ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA1p : ∀ p, MemLp (A1p p) 2 (timeMeasure T))
-    (F₀ : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
-    (F : P → timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
+    (F₀ : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
+    (F : P → timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T)
     (hQ : Tendsto
       (fun p => heatVectorForcingResidualL hT (A2p p) (hA2p p) (C2p p) (hC2p p)
         (A1p p) (hA1p p)) l
       (𝓝 (heatVectorForcingResidualL hT A2h hA2h C2h hC2h A1h hA1h)))
     (hF : Tendsto
-      (fun p => (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (fun p => (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T) (F p)) l
-      (𝓝 ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (𝓝 ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T) F₀)))
     (hsource : Tendsto
       (fun p => heatVectorForcingResidualL hT (A2p p) (hA2p p) (C2p p) (hC2p p)
@@ -652,7 +652,7 @@ theorem tendsto_heat_vector_forcing_of_tendsto_residual
     hab hT hc A2h hA2h C2h hC2h A1h hA1h
     A2l hA2l C2l hC2l A1l hA1l hA2 hA1 hC2h_lt hC2l_lt
   exact ContinuousLinearMap.tendsto_of_tendsto_apply_of_norm_le_max
-    ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T))
     (heatVectorForcingResidualL hT A2h hA2h C2h hC2h A1h hA1h)
     (fun p => heatVectorForcingResidualL hT (A2p p) (hA2p p) (C2p p) (hC2p p)
@@ -661,43 +661,43 @@ theorem tendsto_heat_vector_forcing_of_tendsto_residual
 theorem heatVectorForcingResidualL_eq_iff_tensorHsInclusion
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (A2h : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A2h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA2h : AEStronglyMeasurable A2h (timeMeasure T))
     (C2h : ℝ≥0) (hC2h : ∀ᵐ t ∂timeMeasure T, ‖A2h t‖ ≤ C2h)
-    (A1h : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
+    (A1h : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (b + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b)
     (hA1h : MemLp A1h 2 (timeMeasure T))
-    (A2l : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A2l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA2l : AEStronglyMeasurable A2l (timeMeasure T))
     (C2l : ℝ≥0) (hC2l : ∀ᵐ t ∂timeMeasure T, ‖A2l t‖ ≤ C2l)
-    (A1l : ℝ → HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
-      HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
+    (A1l : ℝ → TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 1) →L[ℝ]
+      TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a)
     (hA1l : MemLp A1l 2 (timeMeasure T))
     (hA2 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A2h t x) =
-        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A2l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 by linarith))) x))
     (hA1 : ∀ᵐ t ∂timeMeasure T, ∀ x,
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
         (g := g) (r := r) (s := s) hab)) (A1h t x) =
-        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        A1l t ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))) x))
-    (FH R : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T) :
-    let J := (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+    (FH R : timeL2 (TensorMaximalRegularity.Existence.HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) b) T) :
+    let J := (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
       (g := g) (r := r) (s := s) hab)).compLpL 2 (timeMeasure T)
     heatVectorForcingResidualL hT A2h hA2h C2h hC2h A1h hA1h FH = R ↔
       heatVectorForcingResidualL hT A2l hA2l C2l hC2l A1l hA1l (J FH) = J R := by
-  let J₀ := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J₀ := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
     (g := g) (r := r) (s := s) hab)
   intro J
   have hJ₀ : Function.Injective J₀ := by
     intro x y hxy
     apply PiLp.ext
     intro i
-    exact tensorHsInclusion_injective hab (congrArg (fun v => v i) hxy)
+    exact Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_injective hab (congrArg (fun v => v i) hxy)
   have hJ : Function.Injective J := by
     intro x y hxy
     apply Lp.ext
@@ -726,7 +726,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -744,25 +744,25 @@ private theorem ae_norm_le_lpTop_norm
 
 theorem tendsto_heatVectorForcingResidualL_of_tendsto_lp
     {P : Type*} {l : Filter P} (hT : 0 < T)
-    (A2 : ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a))
+    (A2 : ℝ → PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a))
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (CA : ℝ≥0) (hCA : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ CA)
-    (A1 : ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a))
+    (A1 : ℝ → PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a))
     (hA1 : MemLp A1 2 (timeMeasure T))
-    (B2 : P → ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a))
+    (B2 : P → ℝ → PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a))
     (hB2 : ∀ p, AEStronglyMeasurable (B2 p) (timeMeasure T))
     (CB : P → ℝ≥0)
     (hCB : ∀ p, ∀ᵐ t ∂timeMeasure T, ‖B2 p t‖ ≤ CB p)
-    (B1 : P → ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a))
+    (B1 : P → ℝ → PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a))
     (hB1 : ∀ p, MemLp (B1 p) 2 (timeMeasure T))
-    (Q : P → Lp ((PiLp 2 (fun _ : ι => TensorHs g r s (a + 2))) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a)) ∞ (timeMeasure T))
-    (Q0 : Lp ((PiLp 2 (fun _ : ι => TensorHs g r s (a + 2))) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a)) ∞ (timeMeasure T))
+    (Q : P → Lp ((PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2))) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) ∞ (timeMeasure T))
+    (Q0 : Lp ((PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2))) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a)) ∞ (timeMeasure T))
     (hQ : ∀ p, Q p =ᵐ[timeMeasure T] B2 p)
     (hQ0 : Q0 =ᵐ[timeMeasure T] A2)
     (hQlim : Tendsto Q l (𝓝 Q0))
@@ -792,7 +792,7 @@ open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -802,18 +802,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
+attribute [local instance] TensorMaximalRegularity.Existence.LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 theorem heatVectorForcingResidualL_congr_ae (hT : 0 < T)
-    (A2 B2 : ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a))
+    (A2 B2 : ℝ → PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a))
     (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
     (hB2 : AEStronglyMeasurable B2 (timeMeasure T))
     (CA CB : ℝ≥0)
     (hCA : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ CA)
     (hCB : ∀ᵐ t ∂timeMeasure T, ‖B2 t‖ ≤ CB)
-    (A1 B1 : ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g r s a))
+    (A1 B1 : ℝ → PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s (a + 1)) →L[ℝ]
+      PiLp 2 (fun _ : ι => Spectral.Tensor.SobolevScale.TensorHs g r s a))
     (hA1 : MemLp A1 2 (timeMeasure T))
     (hB1 : MemLp B1 2 (timeMeasure T))
     (h2 : A2 =ᵐ[timeMeasure T] B2) (h1 : A1 =ᵐ[timeMeasure T] B1) :

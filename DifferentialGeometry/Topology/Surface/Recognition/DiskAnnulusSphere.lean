@@ -12,7 +12,6 @@ open Set Metric Function Topology
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology
 
 variable {Y : Type*} [TopologicalSpace Y] [T2Space Y]
 

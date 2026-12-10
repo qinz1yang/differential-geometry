@@ -28,8 +28,8 @@ open DifferentialGeometry.Geometry.Measure
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -42,7 +42,7 @@ namespace CurveMap
 
 end CurveMap
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -87,21 +87,21 @@ theorem SmoothDisk.differential_comp_diffeomorph (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E
 theorem SmoothDisk.inner_comp_diffeomorph [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) (z : Disk) (X Y : ℂ) :
-    (Diffeomorph.pullbackMetricCross g Φ.symm).inner
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm).inner
         ((SmoothDisk.compDiffeomorph Φ u).map z)
         ((SmoothDisk.compDiffeomorph Φ u).differential z X)
         ((SmoothDisk.compDiffeomorph Φ u).differential z Y) =
       g.inner (u.map z) (u.differential z X) (u.differential z Y) := by
   rw [SmoothDisk.comp_diffeomorph_map]
   rw [SmoothDisk.differential_comp_diffeomorph, SmoothDisk.differential_comp_diffeomorph]
-  exact Diffeomorph.inner_pullbackMetricCross_comp g Φ (u.map z)
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.inner_pullbackMetricCross_comp g Φ (u.map z)
     (u.differential z X) (u.differential z Y)
 
 theorem SmoothDisk.isConformal_comp_diffeomorph [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) (h : u.IsConformal g) :
     (SmoothDisk.compDiffeomorph Φ u).IsConformal
-      (Diffeomorph.pullbackMetricCross g Φ.symm) := by
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) := by
   intro z
   obtain ⟨h1, h2⟩ := h z
   exact ⟨(SmoothDisk.inner_comp_diffeomorph Φ g u z 1 Complex.I).trans h1,
@@ -120,7 +120,7 @@ theorem chartRepAt_straightLine_differentiableAt {F : ℂ → Q} {z v : ℂ}
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => F (z + t • v)) 0 :=
     (show ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (F ∘ fun t : ℝ => z + t • v) 0 from
       hF.comp_of_eq ((by fun_prop : ContDiffAt ℝ ∞ (fun t : ℝ => z + t • v) 0).contMDiffAt) (by simp))
-  refine (Variation.velocity_rep_diffAt (I := I) _ _ hγ).congr_of_eventuallyEq ?_
+  refine (Comparison.Variation.Curve.velocity_rep_diffAt (I := I) _ _ hγ).congr_of_eventuallyEq ?_
   have hline : Tendsto (fun t : ℝ => z + t • v) (𝓝 (0 : ℝ)) (𝓝 z) := by
     have hc : Continuous fun t : ℝ => z + t • v := by fun_prop
     simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
@@ -143,7 +143,7 @@ theorem mfderiv_compDiffeomorph_straightLine
 theorem covDerivAlong_straightLine_natCross [I.Boundaryless] [T2Space Q] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
     {F : ℂ → Q} {z v : ℂ} (hF : ContMDiffAt 𝓘(ℝ, ℂ) I ∞ F z) :
-    covDerivAlong (Diffeomorph.pullbackMetricCross g Φ.symm)
+    covDerivAlong (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)
         (fun t : ℝ => Φ (F (z + t • v)))
         (fun t : ℝ => mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun w => Φ (F w)) (z + t • v) v) 0 =
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (F (z + 0 • v))
@@ -171,7 +171,7 @@ theorem covDerivAlong_straightLine_natCross [I.Boundaryless] [T2Space Q] [T2Spac
       (fun t : ℝ => (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun w => Φ (F w)) (z + t • v) v : E)) := by
     filter_upwards [hline.eventually hnear] with t ht
     exact congrArg (fun x => (x : E)) (mfderiv_compDiffeomorph_straightLine Φ ht).symm
-  have hcongr := covDerivAlong_congr_curve (g := Diffeomorph.pullbackMetricCross g Φ.symm)
+  have hcongr := covDerivAlong_congr_curve (g := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)
     (γ := fun t : ℝ => Φ (F (z + t • v)))
     (γ' := fun t : ℝ => Φ (F (z + t • v)))
     (V := fun t : ℝ => mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (F (z + t • v))
@@ -202,7 +202,7 @@ private theorem diskLocalTension_eq_raw (g : SmoothRiemannianMetric I Q) (F : �
 private theorem straightLineTension_natCrossAt [I.Boundaryless] [T2Space Q] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
     {F : ℂ → Q} {z : ℂ} (hF : ContMDiffAt 𝓘(ℝ, ℂ) I ∞ F z) (v : ℂ) :
-    straightLineTension (Diffeomorph.pullbackMetricCross g Φ.symm) (fun w => Φ (F w)) z v =
+    straightLineTension (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) (fun w => Φ (F w)) z v =
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (F z) (straightLineTension g F z v) := by
   rw [straightLineTension, straightLineTension]
   rw [covDerivAlong_straightLine_natCross (g := g) (Φ := Φ) (v := v) hF]
@@ -216,7 +216,7 @@ private theorem straightLineTension_natCrossAt [I.Boundaryless] [T2Space Q] [T2S
 private theorem diskLocalTensionRaw_natCrossAt [I.Boundaryless] [T2Space Q] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
     {F : ℂ → Q} {z : ℂ} (hF : ContMDiffAt 𝓘(ℝ, ℂ) I ∞ F z) :
-    diskLocalTensionRaw (Diffeomorph.pullbackMetricCross g Φ.symm) (fun w => Φ (F w)) z =
+    diskLocalTensionRaw (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) (fun w => Φ (F w)) z =
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (F z) (diskLocalTensionRaw g F z) := by
   simp only [diskLocalTensionRaw]
   rw [map_add, straightLineTension_natCrossAt (g := g) (Φ := Φ) hF (1 : ℂ),
@@ -225,9 +225,9 @@ private theorem diskLocalTensionRaw_natCrossAt [I.Boundaryless] [T2Space Q] [T2S
 theorem diskLocalTension_natCrossAt [I.Boundaryless] [T2Space Q] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
     {F : ℂ → Q} {z : ℂ} (hF : ContMDiffAt 𝓘(ℝ, ℂ) I ∞ F z) :
-    diskLocalTension (Diffeomorph.pullbackMetricCross g Φ.symm) (fun w => Φ (F w)) z =
+    diskLocalTension (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) (fun w => Φ (F w)) z =
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (F z) (diskLocalTension g F z) := by
-  have h1 := diskLocalTension_eq_raw (Diffeomorph.pullbackMetricCross g Φ.symm)
+  have h1 := diskLocalTension_eq_raw (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)
     (fun w => Φ (F w)) z
   have h2 := diskLocalTension_eq_raw g F z
   have h3 := diskLocalTensionRaw_natCrossAt (g := g) (Φ := Φ) hF
@@ -237,7 +237,7 @@ theorem SmoothDisk.isHarmonic_comp_diffeomorph [I.Boundaryless] [T2Space Q] [T2S
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) (h : u.IsHarmonic g) :
     (SmoothDisk.compDiffeomorph Φ u).IsHarmonic
-      (Diffeomorph.pullbackMetricCross g Φ.symm) := by
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) := by
   intro z F
   set G : ℂ → Q := fun w => Φ.symm (F.map w) with hG
   have hGsm : ContMDiffAt 𝓘(ℝ, ℂ) I ∞ G z :=
@@ -266,47 +266,47 @@ theorem SmoothDisk.isHarmonic_comp_diffeomorph [I.Boundaryless] [T2Space Q] [T2S
   rw [hnat, hzero, map_zero]
   rfl
 
-def RegularLoop.postcomposeDiffeomorph (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (γ : RegularLoop I Q) :
-    RegularLoop 𝓘(ℝ, E) A where
+def _root_.DifferentialGeometry.Topology.LoopSpace.RegularLoop.postcomposeDiffeomorph (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q) :
+    DifferentialGeometry.Topology.LoopSpace.RegularLoop 𝓘(ℝ, E) A where
   toContinuousLoop :=
     ⟨fun θ => Φ (γ θ), Φ.contMDiff.continuous.comp γ.toContinuousLoop.continuous⟩
   contMDiff_lift := by
     change ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1
-      (fun t : ℝ => Φ (γ.toContinuousLoop (t : Surgery.Topology.Circle)))
+      (fun t : ℝ => Φ (γ.toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
     exact ((Φ.contMDiff.of_le (by decide)).comp γ.contMDiff_lift)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [IsManifold 𝓘(ℝ, E) ∞ A] in
-@[simp] theorem RegularLoop.postcomposeDiffeomorph_apply (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
-    (γ : RegularLoop I Q) (θ : Surgery.Topology.Circle) :
+@[simp] theorem _root_.DifferentialGeometry.Topology.LoopSpace.RegularLoop.postcomposeDiffeomorph_apply (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
+    (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q) (θ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     γ.postcomposeDiffeomorph Φ θ = Φ (γ θ) := rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [IsManifold 𝓘(ℝ, E) ∞ A] in
 theorem loopVelocity_postcomposeDiffeomorph
-    (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (γ : RegularLoop I Q)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop)) (x : ℝ) :
-    loopVelocity (I := 𝓘(ℝ, E)) (γ.postcomposeDiffeomorph Φ).toContinuousLoop x =
-      mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (γ.toContinuousLoop (x : Surgery.Topology.Circle))
-        (loopVelocity (I := I) γ.toContinuousLoop x) := by
+    (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (γ : DifferentialGeometry.Topology.LoopSpace.RegularLoop I Q)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (DifferentialGeometry.Topology.LoopSpace.loopLift γ.toContinuousLoop)) (x : ℝ) :
+    DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := 𝓘(ℝ, E)) (γ.postcomposeDiffeomorph Φ).toContinuousLoop x =
+      mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (γ.toContinuousLoop (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+        (DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := I) γ.toContinuousLoop x) := by
   have hinner : MDifferentiableAt 𝓘(ℝ, ℝ) I
-      (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) x :=
+      (fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x :=
     hγ.mdifferentiableAt (by decide)
   have hΦ : MDifferentiableAt I 𝓘(ℝ, E) (Φ : Q → A)
-      (γ.toContinuousLoop (x : Surgery.Topology.Circle)) :=
+      (γ.toContinuousLoop (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
     Φ.contMDiff.contMDiffAt.mdifferentiableAt (by decide)
   have h := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ)) (I' := I) (I'' := 𝓘(ℝ, E))
-    (f := fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle))
+    (f := fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
     (g := (Φ : Q → A)) (x := x) hΦ hinner (1 : TangentSpace 𝓘(ℝ, ℝ) x)
   change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      (fun t : ℝ => Φ (γ.toContinuousLoop (t : Surgery.Topology.Circle))) x
+      (fun t : ℝ => Φ (γ.toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) x
         (1 : TangentSpace 𝓘(ℝ, ℝ) x) =
-    mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (γ.toContinuousLoop (x : Surgery.Topology.Circle))
-      (loopVelocity (I := I) γ.toContinuousLoop x)
+    mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (γ.toContinuousLoop (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+      (DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := I) γ.toContinuousLoop x)
   exact h
 
 theorem SmoothDisk.isConformal_comp_diffeomorph_symm [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := A))
-    (h : u.IsConformal (Diffeomorph.pullbackMetricCross g Φ.symm)) :
+    (h : u.IsConformal (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)) :
     (SmoothDisk.compDiffeomorph Φ.symm u).IsConformal g := by
   let v := SmoothDisk.compDiffeomorph Φ.symm u
   have hext (v₁ v₂ : SmoothDisk (I := 𝓘(ℝ, E)) (Q := A))
@@ -319,7 +319,7 @@ theorem SmoothDisk.isConformal_comp_diffeomorph_symm [T2Space A]
     apply hext
     exact ContinuousMap.ext fun z => Φ.apply_symm_apply (u.map z)
   have hforward : (SmoothDisk.compDiffeomorph Φ v).IsConformal
-      (Diffeomorph.pullbackMetricCross g Φ.symm) := by
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm) := by
     rw [hback]
     exact h
   change v.IsConformal g
@@ -335,7 +335,7 @@ theorem SmoothDisk.isHarmonic_comp_diffeomorph_symm
     [I.Boundaryless] [T2Space Q] [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := A))
-    (h : u.IsHarmonic (Diffeomorph.pullbackMetricCross g Φ.symm)) :
+    (h : u.IsHarmonic (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)) :
     (SmoothDisk.compDiffeomorph Φ.symm u).IsHarmonic g := by
   intro z F
   let G : DiskLocalExtension (I := 𝓘(ℝ, E)) u.map z := {
@@ -352,7 +352,7 @@ theorem SmoothDisk.isHarmonic_comp_diffeomorph_symm
       change Φ (F.map w) = DifferentialGeometry.Geometry.Measure.diskExtension u.map w
       rw [hF, Φ.apply_symm_apply]
       exact (DifferentialGeometry.Geometry.Measure.diskExtension_coe u.map ⟨w, hw.2⟩).symm }
-  have hzero : diskLocalTension (Diffeomorph.pullbackMetricCross g Φ.symm)
+  have hzero : diskLocalTension (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ.symm)
       (fun w => Φ (F.map w)) z = 0 := h z G
   have hnat := diskLocalTension_natCrossAt (g := g) (Φ := Φ)
     (F := F.map) (F.smooth.contMDiffAt (F.isOpen_domain.mem_nhds F.mem_domain))
@@ -360,4 +360,4 @@ theorem SmoothDisk.isHarmonic_comp_diffeomorph_symm
     Φ (diskLocalTension g F.map z)).mp
     (hnat.symm.trans hzero)
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

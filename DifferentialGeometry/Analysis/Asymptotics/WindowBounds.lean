@@ -30,7 +30,7 @@ theorem window_center_transport {f s t R : ℕ → ℝ}
     (hclose : ∀ n, s n - t n ≤ 1 / R n)
     (h : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, f n ≤ s n - T / R n) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, f n ≤ t n - T / R n := by
-  exact DifferentialGeometry.Analysis.Calculus.eventually_le_sub_of_sub_le_inv
+  exact DifferentialGeometry.Analysis.eventually_le_sub_of_sub_le_inv
     (l := atTop) (Filter.Eventually.of_forall hclose) h
 
 theorem eventually_t0k_le_window (T₀ c aSeed s R : ℕ → ℝ) (hc : ∀ k, 0 < c k)

@@ -10,7 +10,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def pairingDiffeo (g : GL (Fin 2) ℝ) (hg : 0 < g.det.val) (t : ℝ) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates where
@@ -33,13 +33,13 @@ theorem pairingDiffeo_trans (g h : GL (Fin 2) ℝ) (hg : 0 < g.det.val) (hh : 0 
   mobiusLogMap_mobiusLogMap g h s t p
 
 theorem pullbackMetric_pairingDiffeo (g : GL (Fin 2) ℝ) (hg : 0 < g.det.val) (t : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (pairingDiffeo g hg t) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (pairingDiffeo g hg t) =
       coordinateModelMetric .hyperbolicProduct := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hfun : ((pairingDiffeo g hg t : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates) :
       ModelCoordinates → ModelCoordinates) = mobiusLogMap g t := rfl
-  rw [Diffeomorph.pullbackMetric_inner, hfun]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hfun]
   exact mobiusLogMap_isometry hg t x v w
 
 def flipLinear : ModelCoordinates →ₗ[ℝ] ModelCoordinates where
@@ -99,14 +99,14 @@ theorem coordinateInner_flipMap (c : ℝ) (p v w : ModelCoordinates) :
   simp
 
 theorem pullbackMetric_foldFlip (c : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (foldFlip c) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (foldFlip c) =
       coordinateModelMetric .hyperbolicProduct := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hfun : ((foldFlip c : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates) :
       ModelCoordinates → ModelCoordinates) = flipMap c := rfl
-  rw [Diffeomorph.pullbackMetric_inner, hfun, mfderiv_eq_fderiv, (hasFDerivAt_flipMap c x).fderiv]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hfun, mfderiv_eq_fderiv, (hasFDerivAt_flipMap c x).fderiv]
   exact (coordinateModelMetric_inner _ _ _ _).trans
     ((coordinateInner_flipMap c x v w).trans (coordinateModelMetric_inner _ _ _ _).symm)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

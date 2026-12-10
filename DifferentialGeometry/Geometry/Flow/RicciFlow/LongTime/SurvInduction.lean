@@ -10,20 +10,20 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+  DifferentialGeometry.RicciFlow.Surgery.Topology
+   DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem surv_induction {H : ObservedHistory.{u}} {j0 : Fin (H.eventCount + 1)}
+theorem surv_induction {H : EventData.ObservedHistory.{u}} {j0 : Fin (H.eventCount + 1)}
     {q : (H.stage (Fin.last H.eventCount)).Carrier}
     (B : BackwardPointTrace H j0 (Fin.last H.eventCount) (Fin.le_last _) q)
     (Tgt : (H.stage (Fin.last H.eventCount)).Carrier → Prop) {Kb Abar T : ℝ} (hK : 0 ≤ Kb)
     (hT : H.time (Fin.last H.eventCount) ≤ T)
-    (hslab : ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+    (hslab : ∀ {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
       (L : G.TerminalLimitMetric) {u w : P.Carrier} {Kb ℓ R : ℝ}, 0 ≤ Kb → 0 ≤ ℓ →
       Real.exp (9 * Kb * (s - a)) * ℓ < R →
       (∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (G.flow.metric t) u R,

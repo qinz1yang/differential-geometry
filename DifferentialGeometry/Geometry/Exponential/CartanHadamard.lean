@@ -17,10 +17,10 @@ noncomputable section
 open Set Function Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential.NormalCoordinates
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -29,8 +29,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -44,13 +44,13 @@ theorem framedExpMap_isLocalDiffeomorph_of_nonpos (g : SmoothRiemannianMetric I 
         (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x v Y Y) v ≤ 0) :
     IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ (framedExpMap (I := I) g p) := by
   have hdom : ∀ z : E, normalFrame (I := I) g p z ∈ expDomain (I := I) g p := fun z => by
-    rw [expDomain_eq_univ_of_completeSpace g hEnorm p]
+    rw [Intrinsic.expDomain_eq_univ_of_completeSpace g hEnorm p]
     exact mem_univ _
   rw [isLocalDiffeomorph_iff_isLocalDiffeomorphOn_univ]
-  refine isLocalDiffeomorphOn_framedExpMap (I := I) g p isOpen_univ (fun z _ => hdom z) ?_
+  refine Smoothness.isLocalDiffeomorphOn_framedExpMap (I := I) g p isOpen_univ (fun z _ => hdom z) ?_
   intro z _
-  rw [mfderiv_framedExpMap (I := I) g p (hdom z)]
-  have hinj := injective_mfderiv_expMap_of_curvature_upper_bound (I := I) g p
+  rw [Smoothness.mfderiv_framedExpMap (I := I) g p (hdom z)]
+  have hinj := ConjugatePoint.injective_mfderiv_expMap_of_curvature_upper_bound (I := I) g p
     (normalFrame (I := I) g p z) (hdom z) (κ := 0) (by positivity)
     (fun t _ v => by rw [zero_mul]; exact hR _ v _)
   exact hinj.comp (normalFrame (I := I) g p).injective
@@ -62,7 +62,7 @@ theorem framedExpMap_surjective [ConnectedSpace M] (g : SmoothRiemannianMetric I
   obtain ⟨v, hv, -⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing g hEnorm p q
   refine ⟨(normalFrame (I := I) g p).symm v, ?_⟩
   rw [framedExpMap_apply, ContinuousLinearEquiv.apply_symm_apply,
-    expMap_eq_expMapIntrinsic g hEnorm p]
+    Intrinsic.expMap_eq_expMapIntrinsic g hEnorm p]
   exact hv
 
 theorem framedExpMap_isCoveringMap_of_nonpos [ConnectedSpace M]
@@ -76,15 +76,15 @@ theorem framedExpMap_isCoveringMap_of_nonpos [ConnectedSpace M]
   have hlocU : IsLocalDiffeomorphOn 𝓘(ℝ, E) I ∞ F univ :=
     isLocalDiffeomorph_iff_isLocalDiffeomorphOn_univ.mp hloc
   have hdom : ∀ z : E, normalFrame (I := I) g p z ∈ expDomain (I := I) g p := fun z => by
-    rw [expDomain_eq_univ_of_completeSpace g hEnorm p]
+    rw [Intrinsic.expDomain_eq_univ_of_completeSpace g hEnorm p]
     exact mem_univ _
   refine isCoveringMap_of_forall_smooth_path_lift (I := I) hloc.isLocalHomeomorph
     (framedExpMap_surjective g hEnorm p) ?_
   intro γ hγ z hz
   have hγ1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) := hγ.of_le (by simp)
   have hfin : Manifold.pathELength I γ 0 1 ≠ ⊤ := by
-    rw [Geodesic.pathELength_eq_arcLength_of_enorm_eq (I := I) g zero_le_one
-      ((Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g zero_le_one hγ1).mono_set
+    rw [Comparison.Variation.Curve.pathELength_eq_arcLength_of_enorm_eq (I := I) g zero_le_one
+      ((Comparison.Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g zero_le_one hγ1).mono_set
         Ioo_subset_Icc_self) (fun t _ => hEnorm _ _)]
     exact ENNReal.ofReal_ne_top
   let L : ℝ := (Manifold.pathELength I γ 0 1).toReal
@@ -94,7 +94,7 @@ theorem framedExpMap_isCoveringMap_of_nonpos [ConnectedSpace M]
     intro t ht η hη
     have hηcd : ContDiffOn ℝ 1 η (Icc 0 t) :=
       hη.contDiffOn hlocU (hγ1.mono (Icc_subset_Icc le_rfl ht.2))
-    have hlen := norm_sub_le_pathELength_framedExpMap g hEnorm p ht.1 hηcd
+    have hlen := GaussLemma.norm_sub_le_pathELength_framedExpMap g hEnorm p ht.1 hηcd
       (fun s _ => hdom (η s))
     have hcongr : Manifold.pathELength I (framedExpMap (I := I) g p ∘ η) 0 t =
         Manifold.pathELength I γ 0 t := by
@@ -115,4 +115,4 @@ theorem framedExpMap_isCoveringMap_of_nonpos [ConnectedSpace M]
     (isCompact_closedBall _ _) (subset_univ _) hfence
   exact ⟨η, hη.1, hη.2.1, fun t ht => (hη.2.2 t ht).2⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

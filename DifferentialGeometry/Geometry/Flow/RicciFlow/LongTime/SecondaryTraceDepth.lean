@@ -44,7 +44,7 @@ theorem secondary_depth_lt_uniform_window
   ring
 
 theorem secondary_trace_start_of_uniform_window
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {x : (H.stageAt t).Carrier}
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) x)
     {C L Q R β0 : ℝ} (hC : 1 ≤ C) (hL : 3 ≤ L) (hQ : 0 < Q)

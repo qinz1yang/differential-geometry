@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
 public import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic
+
 @[expose] public section
 
 noncomputable section
@@ -144,11 +146,11 @@ private theorem exists_lipschitz_comp_linear_add_on_closedBall
 
 theorem exists_graphDiffusionCoefficient_h1_on_closedBall
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) :
+    (f₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) :
     ∃ R : ℝ, 0 < R ∧ ∃ C : ℝ≥0,
       ∃ alpha : Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
-          TensorHs g 0 0 1,
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R →
+          Tensor.SobolevScale.TensorHs g 0 0 1,
         LipschitzWith C alpha ∧
         ∀ v x, scalarH1ToContinuous g (alpha v) x =
           graphDiffusionCoefficient (WithLp.toLp 2 (fun i : ι =>
@@ -162,7 +164,7 @@ theorem exists_graphDiffusionCoefficient_h1_on_closedBall
   let F : (ι → ℝ) → ℝ := fun p => graphDiffusionCoefficient (WithLp.toLp 2 p)
   have hF : ContDiff ℝ ∞ F := contDiff_graphDiffusionCoefficient_comp_toLp
   have hcomp : ∃ r : ℝ, 0 < r ∧ ∃ C : ℝ≥0,
-      ∃ N : Metric.ball (D f₀) r → TensorHs g 0 0 1,
+      ∃ N : Metric.ball (D f₀) r → Tensor.SobolevScale.TensorHs g 0 0 1,
         LipschitzWith C N ∧
         ∀ u x, scalarH1ToContinuous g (N u) x =
           F (scalarH1PiToContinuous g u x) := by

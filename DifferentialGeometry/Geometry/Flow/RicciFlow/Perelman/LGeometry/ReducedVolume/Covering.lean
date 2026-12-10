@@ -17,8 +17,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter _root_.Manifold Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -26,10 +25,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lowerSemicontinuous_redDensity_of_complete_bounded_curvature
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
@@ -54,7 +53,7 @@ theorem lowerSemicontinuous_redDensity_of_complete_bounded_curvature
 
 theorem measurable_redDensity_of_complete_bounded_curvature
     [MeasurableSpace M] [OpensMeasurableSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
@@ -71,15 +70,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lowerSemicontinuous_redDensity_of_compact
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular) :
     LowerSemicontinuous (fun y : M => redDensity S T x y tau) := by
   have hcarrier : Icc (T - tau) T ⊆ D.carrier := hreg.trans D.regular_subset
-  obtain ⟨C, hC⟩ := Tensor0SBundle.exists_normSq0S_le_of_isCompact
+  obtain ⟨C, hC⟩ := DifferentialGeometry.Geometry.Metric.Family.exists_normSq0S_le_of_isCompact
     S.metric (fun t x => S.rm04 t x)
     (hS.smoothMetric.metricTensor_cont.mono hcarrier)
     (hS.rm04Cont.mono hcarrier) isCompact_Icc isCompact_univ
@@ -89,7 +88,7 @@ theorem lowerSemicontinuous_redDensity_of_compact
 
 theorem measurable_redDensity_of_compact
     [MeasurableSpace M] [OpensMeasurableSpace M]
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular) :
     Measurable (fun y : M => redDensity S T x y tau) :=
@@ -110,15 +109,14 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E H M N : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [CompactSpace M] [ConnectedSpace M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
-  [CompactSpace N] [ConnectedSpace N] {D : RealTimeInterval}
+  [CompactSpace N] [ConnectedSpace N] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -126,7 +124,7 @@ private local instance : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
 theorem exists_redVolume_covering_lower_bound_of_compact
-    (S : SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D)
     (p : M → N) (hp : IsLocalDiffeomorph I I ∞ p) (hcover : IsCoveringMap p)
     (k : ℕ) (hcard : ∀ y : N, {x : M | p x = y}.encard = (k : ℕ∞))
     (T : ℝ) (hregular : Iic T ⊆ D.regular)
@@ -163,7 +161,7 @@ theorem exists_redVolume_covering_lower_bound_of_compact
   have hintegral : (∫⁻ y : M, ENNReal.ofReal (redDensity S T (p x) (p y) tau)
       ∂riemannianVolumeMeasure I M ((S.localPullback p hp).metric (T - tau))) =
       (k : ℝ≥0∞) * redVolume S T (p x) tau := by
-    rw [SolutionFamily.localPullback_metric,
+    rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.localPullback_metric,
       ← lintegral_map hmeas hp.contMDiff.continuous.measurable, hmap,
       lintegral_smul_measure]
     rfl

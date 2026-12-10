@@ -7,19 +7,16 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Preco
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
-    DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open scoped ContDiff Manifold _root_.Topology BigOperators
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Analysis.Calculus.Manifold
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -57,7 +54,7 @@ structure HasLowRegularityCoefficientBounds {ι : Type*}
   elliptic :
     ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
           D.ellMin * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
               ∑ i : Fin (Module.finrank ℝ E),
@@ -70,69 +67,69 @@ structure HasLowRegularityCoefficientBounds {ι : Type*}
   gram0_bound :
     ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ i j : Fin (Module.finrank ℝ E),
-          |chartGramOnE (I := I) (gSeq k) α i j (extChartAt I α b)| ≤ D.gram0
+          |Coordinates.chartGramOnE (I := I) (gSeq k) α i j (extChartAt I α b)| ≤ D.gram0
   gram1_bound :
     ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ m i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) (gSeq k) α i j)
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
               (extChartAt I α b)| ≤ D.gram1
   gram2_bound :
     ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ c m i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-              (chartGramOnE (I := I) (gSeq k) α i j)) (extChartAt I α b)| ≤ D.gram2
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+              (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)) (extChartAt I α b)| ≤ D.gram2
   gram3_bound :
     ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ d c m i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-                (chartGramOnE (I := I) (gSeq k) α i j))) (extChartAt I α b)| ≤ D.gram3
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+                (Coordinates.chartGramOnE (I := I) (gSeq k) α i j))) (extChartAt I α b)| ≤ D.gram3
   rhs_bound :
     ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ i j : Fin (Module.finrank ℝ E),
           |chartDeTurckRHSComp (I := I) gBase (gSeq k) α i j
             (extChartAt I α b)| ≤ D.rhsBound
   rhs_d1_bound :
     ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ d i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
             (chartDeTurckRHSComp (I := I) gBase (gSeq k) α i j)
               (extChartAt I α b)| ≤ D.rhsD1Bound
   rhs_lipschitz :
     ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k₁ k₂ : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ i j : Fin (Module.finrank ℝ E),
           |chartDeTurckRHSComp (I := I) gBase (gSeq k₁) α i j (extChartAt I α b) -
             chartDeTurckRHSComp (I := I) gBase (gSeq k₂) α i j (extChartAt I α b)| ≤
-              D.rhsLip * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M)
+              D.rhsLip * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M)
                 (gSeq k₁) (gSeq k₂) α (extChartAt I α b)
   rhs_d1_lipschitz :
     ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k₁ k₂ : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ d i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
               (chartDeTurckRHSComp (I := I) gBase (gSeq k₁) α i j)
                 (extChartAt I α b) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
               (chartDeTurckRHSComp (I := I) gBase (gSeq k₂) α i j)
                 (extChartAt I α b)| ≤
-              D.rhsD1Lip * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M)
+              D.rhsD1Lip * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet3DiffSum (I := I) (M := M)
                 (gSeq k₁) (gSeq k₂) α (extChartAt I α b)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -145,7 +142,7 @@ theorem exists_low_regularity_coeff {ι : Type*}
         (gSeq k).inner b v v ≤ Λ * gBase.inner b v v)
     (B : ℝ)
     (hbdd : ∀ k : ι, ∀ q : ℕ, q ≤ 3 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gBase B) :
+      Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gBase B) :
     ∃ D : LowRegularityCoefficientBounds, HasLowRegularityCoefficientBounds (I := I) gBase gSeq D := by
   classical
   obtain ⟨B₀, hB₀⟩ :=
@@ -158,7 +155,7 @@ theorem exists_low_regularity_coeff {ι : Type*}
     metricCovDerivNorm_bddOn (I := I) isCompact_univ 3 gBase gBase
   let BBase : ℝ := max (max B₀ B₁) (max B₂ B₃)
   have hbase : ∀ q : ℕ, q ≤ 3 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q gBase gBase BBase := by
+      Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ q gBase gBase BBase := by
     intro q hq x hx
     interval_cases q
     · exact (hB₀ x hx).trans
@@ -172,7 +169,7 @@ theorem exists_low_regularity_coeff {ι : Type*}
   let BAll : ℝ := max B BBase
   let gAll : Option ι → SmoothRiemannianMetric I M := fun k => k.elim gBase gSeq
   have hAllBdd : ∀ k : Option ι, ∀ q : ℕ, q ≤ 3 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q (gAll k) gBase BAll := by
+      Bounds.MetricCovDerivOrderBoundOn (I := I) Set.univ q (gAll k) gBase BAll := by
     intro k q hq
     cases k with
     | none =>
@@ -182,100 +179,100 @@ theorem exists_low_regularity_coeff {ι : Type*}
         intro x hx
         exact (hbdd k q hq x hx).trans (le_max_left B BBase)
   obtain ⟨Q₀, hQ₀_nn, hQ₀⟩ :=
-    chartGram_pou_bnd (I := I) gBase gAll BAll
+    Compactness.chartGram_pou_bnd (I := I) gBase gAll BAll
       (fun k => hAllBdd k 0 (by omega))
   obtain ⟨Q₁, hQ₁_nn, hQ₁⟩ :=
-    chartGram_pou_d1 (I := I) gBase gAll BAll
+    Compactness.chartGram_pou_d1 (I := I) gBase gAll BAll
       (fun k q hq => hAllBdd k q (by omega))
   obtain ⟨Q₂, hQ₂_nn, hQ₂⟩ :=
-    chartGram_pou_d2 (I := I) gBase gAll BAll
+    Compactness.chartGram_pou_d2 (I := I) gBase gAll BAll
       (fun k q hq => hAllBdd k q (by omega))
   obtain ⟨Q₃, hQ₃_nn, hQ₃⟩ :=
-    chartGram_pou_d3 (I := I) gBase gAll BAll hAllBdd
+    Compactness.chartGram_pou_d3 (I := I) gBase gAll BAll hAllBdd
   have hQ₀Seq : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ i j : Fin (Module.finrank ℝ E),
-          |chartGramOnE (I := I) (gSeq k) α i j (extChartAt I α b)| ≤ Q₀ := by
+          |Coordinates.chartGramOnE (I := I) (gSeq k) α i j (extChartAt I α b)| ≤ Q₀ := by
     intro α hα k b hb i j
     simpa [gAll] using hQ₀ α hα (some k) b hb i j
   have hQ₀Base : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ i j : Fin (Module.finrank ℝ E),
-          |chartGramOnE (I := I) gBase α i j (extChartAt I α b)| ≤ Q₀ := by
+          |Coordinates.chartGramOnE (I := I) gBase α i j (extChartAt I α b)| ≤ Q₀ := by
     intro α hα b hb i j
     simpa [gAll] using hQ₀ α hα none b hb i j
   have hQ₁Seq : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ m i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) (gSeq k) α i j)
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)
               (extChartAt I α b)| ≤ Q₁ := by
     intro α hα k b hb m i j
     simpa [gAll] using hQ₁ α hα (some k) b hb m i j
   have hQ₁Base : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ m i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) gBase α i j)
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) gBase α i j)
               (extChartAt I α b)| ≤ Q₁ := by
     intro α hα b hb m i j
     simpa [gAll] using hQ₁ α hα none b hb m i j
   have hQ₂Seq : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ c m i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-              (chartGramOnE (I := I) (gSeq k) α i j)) (extChartAt I α b)| ≤ Q₂ := by
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+              (Coordinates.chartGramOnE (I := I) (gSeq k) α i j)) (extChartAt I α b)| ≤ Q₂ := by
     intro α hα k b hb c m i j
     simpa [gAll] using hQ₂ α hα (some k) b hb c m i j
   have hQ₂Base : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ c m i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-              (chartGramOnE (I := I) gBase α i j)) (extChartAt I α b)| ≤ Q₂ := by
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+              (Coordinates.chartGramOnE (I := I) gBase α i j)) (extChartAt I α b)| ≤ Q₂ := by
     intro α hα b hb c m i j
     simpa [gAll] using hQ₂ α hα none b hb c m i j
   have hQ₃Seq : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : ι, ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ d c m i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-                (chartGramOnE (I := I) (gSeq k) α i j))) (extChartAt I α b)| ≤ Q₃ := by
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+                (Coordinates.chartGramOnE (I := I) (gSeq k) α i j))) (extChartAt I α b)| ≤ Q₃ := by
     intro α hα k b hb d c m i j
     simpa [gAll] using hQ₃ α hα (some k) b hb d c m i j
   have hQ₃Base : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ b ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+        ((Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
         ∀ d c m i j : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-                (chartGramOnE (I := I) gBase α i j))) (extChartAt I α b)| ≤ Q₃ := by
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+                (Coordinates.chartGramOnE (I := I) gBase α i j))) (extChartAt I α b)| ≤ Q₃ := by
     intro α hα b hb d c m i j
     simpa [gAll] using hQ₃ α hα none b hb d c m i j
   obtain ⟨ellMin, ellMax, hellMin, hellMax, hell⟩ :=
     chartInvGram_pou_eqv (I := I) (M := M) gBase gSeq Λ hΛ hequiv
   obtain ⟨Crhs, hCrhs, hRhs⟩ :=
-    chartRHS_pou_lip (I := I) (M := M) gBase gSeq Λ hΛ hequiv
+    DeTurckRHS.chartRHS_pou_lip (I := I) (M := M) gBase gSeq Λ hΛ hequiv
       Q₀ hQ₀_nn hQ₀Seq Q₁ hQ₁_nn hQ₁Seq hQ₁Base
       Q₂ hQ₂_nn hQ₂Seq hQ₂Base
   obtain ⟨CrhsBound, hCrhsBound, hRhsBound⟩ :=
-    chartRHS_pou_bnd (I := I) (M := M) gBase gSeq Λ hΛ hequiv
+    DeTurckRHS.chartRHS_pou_bnd (I := I) (M := M) gBase gSeq Λ hΛ hequiv
       Q₀ hQ₀_nn hQ₀Seq hQ₀Base Q₁ hQ₁_nn hQ₁Seq hQ₁Base
       Q₂ hQ₂_nn hQ₂Seq hQ₂Base
   obtain ⟨CrhsD1, hCrhsD1, hRhsD1⟩ :=
-    chartDeTurckRHS_partialDeriv_uniform_bound_on_pouAtlas (I := I) (M := M) gBase gSeq Λ hΛ hequiv
+    DeTurckRHS.chartDeTurckRHS_partialDeriv_uniform_bound_on_pouAtlas (I := I) (M := M) gBase gSeq Λ hΛ hequiv
       Q₀ hQ₀_nn hQ₀Seq Q₁ hQ₁_nn hQ₁Seq hQ₁Base
       Q₂ hQ₂_nn hQ₂Seq hQ₂Base Q₃ hQ₃_nn hQ₃Seq hQ₃Base
   obtain ⟨CrhsD1Lip, hCrhsD1Lip, hRhsD1Lip⟩ :=
-    chartDeTurckRHS_partialDeriv_uniform_lipschitz_on_pouAtlas (I := I) (M := M) gBase gSeq Λ hΛ hequiv
+    DeTurckRHS.chartDeTurckRHS_partialDeriv_uniform_lipschitz_on_pouAtlas (I := I) (M := M) gBase gSeq Λ hΛ hequiv
       Q₀ hQ₀_nn hQ₀Seq Q₁ hQ₁_nn hQ₁Seq hQ₁Base
       Q₂ hQ₂_nn hQ₂Seq hQ₂Base Q₃ hQ₃_nn hQ₃Seq hQ₃Base
   let D : LowRegularityCoefficientBounds :=
@@ -311,4 +308,4 @@ theorem exists_low_regularity_coeff {ι : Type*}
       rhs_lipschitz := hRhs
       rhs_d1_lipschitz := hRhsD1Lip }
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

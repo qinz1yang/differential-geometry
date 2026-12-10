@@ -14,16 +14,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Marker
 
@@ -78,7 +76,7 @@ def markerCutoff (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β 
 def markerValue (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
     γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : MarkerIndex L)
-    (y : BlockSpace (fun _ : BlockTag L Z => ℝ²)) : ℝ :=
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) : ℝ :=
   (y (markerTag L Z i)).snd
 
 theorem lipschitzWith_markerValue
@@ -87,7 +85,7 @@ theorem lipschitzWith_markerValue
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : MarkerIndex L)
         :
     LipschitzWith 1 (markerValue L Z i) :=
-  lipschitzWith_blockSpace_snd (markerTag L Z i)
+  DifferentialGeometry.Geometry.Metric.lipschitzWith_blockSpace_snd (markerTag L Z i)
 
 theorem mem_marker_ball_of_markerCutoff_ne_zero
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs

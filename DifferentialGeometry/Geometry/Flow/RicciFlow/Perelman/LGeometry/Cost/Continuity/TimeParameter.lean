@@ -13,7 +13,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology Interval
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -23,13 +22,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 theorem lRegularizedLag_time_cont
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha) :
     ContinuousOn
@@ -41,32 +40,32 @@ theorem lRegularizedLag_time_cont
   let timeLift : P → {t : Real // t ∈ D.carrier} := fun q ↦
     ⟨q.1.1 - q.1.2 ^ 2, D.regular_subset q.2⟩
   let velocityLift : P → TangentBundle I M := fun q ↦
-    ⟨alpha q.1.2, lVelocity (I := I) alpha q.1.2⟩
+    ⟨alpha q.1.2, DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2⟩
   have htime : Continuous timeLift := by
     exact (((continuous_fst.comp continuous_subtype_val).sub
       ((continuous_snd.comp continuous_subtype_val).pow 2)).subtype_mk _)
   have hvel : Continuous velocityLift := by
     exact
-      (DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.continuous_tangentMap_unitLift
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift
         (I := I) (M := M) (n := (1 : WithTop ℕ∞)) (by simp) halpha).comp
         (continuous_snd.comp continuous_subtype_val)
   have hbase : Continuous (fun q : P ↦ alpha q.1.2) :=
     halpha.continuous.comp (continuous_snd.comp continuous_subtype_val)
   have hquad :=
-    metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+    DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
       (I := I) (M := M) S.metric hS.smoothMetric
       (K := D.carrier) (fun _ ht ↦ ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun q : P ↦
       (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
-        (lVelocity (I := I) alpha q.1.2)
-        (lVelocity (I := I) alpha q.1.2)) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2)) := by
     have heq : (DifferentialGeometry.metricTimeBundleQuad
         (I := I) S.metric D.carrier ∘ fun q : P ↦
           (timeLift q, velocityLift q)) = fun q : P ↦
         (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
-          (lVelocity (I := I) alpha q.1.2)
-          (lVelocity (I := I) alpha q.1.2) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2) := by
       funext q
       rfl
     rw [heq] at hkin0
@@ -76,8 +75,8 @@ theorem lRegularizedLag_time_cont
   have hlag : Continuous (fun q : P ↦
       (1 / 2 : Real) *
           (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
-            (lVelocity (I := I) alpha q.1.2)
-            (lVelocity (I := I) alpha q.1.2) +
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2) +
         2 * q.1.2 ^ 2 * S.scalar (q.1.1 - q.1.2 ^ 2) (alpha q.1.2)) :=
     continuous_const.mul hkin |>.add
       ((continuous_const.mul
@@ -87,8 +86,8 @@ theorem lRegularizedLag_time_cont
       lRegularizedLagrangian S q.1 alpha q.2) = fun q : P ↦
         (1 / 2 : Real) *
             (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
-              (lVelocity (I := I) alpha q.1.2)
-              (lVelocity (I := I) alpha q.1.2) +
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2)
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha q.1.2) +
           2 * q.1.2 ^ 2 * S.scalar (q.1.1 - q.1.2 ^ 2) (alpha q.1.2) := by
     funext q
     rfl
@@ -97,17 +96,17 @@ theorem lRegularizedLag_time_cont
   rw [heq]
   exact hlag
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 theorem lRegularizedAction_T_cont
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
     (hreg : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular) :
     ContinuousAt (fun R ↦ lRegularizedAction S R alpha a b) T := by
   obtain ⟨V, hVsub, hVopen, hTV⟩ := mem_nhds_iff.mp
-    (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.eventually_sub_sq_mem_regular_nhds D T a b hreg)
+    (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.eventually_sub_sq_mem_regular_nhds D T a b hreg)
   have hlag := lRegularizedLag_time_cont (I := I) S hS alpha halpha
   have hlagV : ContinuousOn
       (fun q : ℝ × ℝ => lRegularizedLagrangian S q.1 alpha q.2)
@@ -120,11 +119,11 @@ theorem lRegularizedAction_T_cont
     intervalIntegral.continuousOn_integral_of_continuousOn_prod hVopen hlagV
   simpa only [lRegularizedAction] using hcont.continuousAt (hVopen.mem_nhds hTV)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 theorem lCost_lt_T_event
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {Tn : Nat → Real} {T tau : Real} (hTn : Tendsto Tn atTop (nhds T))
     (htau : 0 < tau) (x y : M) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
@@ -139,7 +138,7 @@ theorem lCost_lt_T_event
     simpa only [uIcc_of_le hb0.le] using hreg
   have hregEvent : ∀ᶠ n in atTop, ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
       Tn n - s ^ 2 ∈ D.regular := by
-    have hnh := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.eventually_sub_sq_mem_regular_nhds D T 0 (Real.sqrt tau) hregU
+    have hnh := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.eventually_sub_sq_mem_regular_nhds D T 0 (Real.sqrt tau) hregU
     filter_upwards [hTn.eventually hnh] with n hn
     simpa only [uIcc_of_le hb0.le] using hn
   have hactEvent : ∀ᶠ n in atTop,

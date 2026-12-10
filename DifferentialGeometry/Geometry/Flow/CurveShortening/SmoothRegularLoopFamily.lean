@@ -8,10 +8,9 @@ public section
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -21,14 +20,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem continuous_circleParameter_of_smoothOn {a b : ℝ} {c : CurveMap M}
     (hc : c.SmoothOn (I := I) (Icc a b)) :
-    Continuous (fun p : Surgery.Topology.Circle × Icc a b => c p.1 p.2.1) := by
+    Continuous (fun p : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle × Icc a b => c p.1 p.2.1) := by
   have hsub : Continuous (fun p : ℝ × Icc a b =>
       (⟨(p.1, (p.2 : ℝ)), ⟨mem_univ _, p.2.2⟩⟩ :
         (univ ×ˢ Icc a b : Set (ℝ × ℝ)))) :=
     (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).subtype_mk _
   have hjoint : Continuous (fun p : ℝ × Icc a b => c.lift p.1 p.2.1) :=
     (continuousOn_iff_continuous_domRestrict.mp hc.continuousOn).comp hsub
-  have hq : Topology.IsQuotientMap (fun x : ℝ => (x : Surgery.Topology.Circle)) :=
+  have hq : Topology.IsQuotientMap (fun x : ℝ => (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) :=
     isQuotientMap_quotient_mk'
   exact Topology.IsQuotientMap.continuous_lift_prod_left hq hjoint
 
@@ -68,37 +67,37 @@ theorem exists_continuousOn_contractibleRegularLoop_family_of_smoothOn {a b : �
     (γ : ℝ → ContinuousFreeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hctr : ∀ t ∈ Icc a b, IsContractibleLoop (γ t)) :
-    ∃ Γ : ℝ → Width.ContractibleRegularLoop (I := I) (Q := M),
+    ∃ Γ : ℝ → DifferentialGeometry.Topology.LoopSpace.ContractibleRegularLoop (I := I) (Q := M),
       ContinuousOn Γ (Icc a b) ∧ ∀ t ∈ Icc a b, (Γ t).1.toContinuousLoop = γ t := by
   by_cases hab : a < b
   · have hK : Continuous (fun q : Icc a b × Icc (0 : ℝ) 1 =>
         (⟨(curveOfLoopFamily γ).lift q.2.1 q.1.1,
-          Width.loopVelocity (I := I) (γ q.1.1) q.2.1⟩ : TangentBundle I M)) :=
+          DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := I) (γ q.1.1) q.2.1⟩ : TangentBundle I M)) :=
       ((continuousOn_loopLiftVelocity_of_smoothOn hab hγ).comp_continuous
         ((continuous_subtype_val.comp continuous_snd).prodMk
           (continuous_subtype_val.comp continuous_fst))
         (fun q => ⟨q.2.2, q.1.2⟩)).congr (fun q => rfl)
     have hjet : Continuous (fun t : Icc a b =>
-        (regularLoopSlice γ hγ t.1 t.2).firstJetMap) := by
+        (AreaEvolution.Basic.regularLoopSlice γ hγ t.1 t.2).firstJetMap) := by
       let Kmap : C(Icc a b × Icc (0 : ℝ) 1, TangentBundle I M) :=
         ⟨fun q => (⟨(curveOfLoopFamily γ).lift q.2.1 q.1.1,
-          Width.loopVelocity (I := I) (γ q.1.1) q.2.1⟩ : TangentBundle I M), hK⟩
+          DifferentialGeometry.Topology.LoopSpace.loopVelocity (I := I) (γ q.1.1) q.2.1⟩ : TangentBundle I M), hK⟩
       exact Kmap.curry.continuous.congr (fun t => ContinuousMap.ext (fun s => rfl))
     have hval : Continuous (fun t : Icc a b =>
-        (regularLoopSlice γ hγ t.1 t.2).toContinuousLoop) :=
+        (AreaEvolution.Basic.regularLoopSlice γ hγ t.1 t.2).toContinuousLoop) :=
       (continuousOn_iff_continuous_domRestrict.mp
         (continuousOn_loopFamily_of_smoothOn (I := I) γ hγ)).congr (fun t => rfl)
-    have hRL : Continuous (fun t : Icc a b => regularLoopSlice γ hγ t.1 t.2) := by
+    have hRL : Continuous (fun t : Icc a b => AreaEvolution.Basic.regularLoopSlice γ hγ t.1 t.2) := by
       apply continuous_induced_rng.mpr
       exact hval.prodMk hjet
     have hF : Continuous (fun t : Icc a b =>
-        (⟨regularLoopSlice γ hγ t.1 t.2, hctr t.1 t.2⟩ :
-          Width.ContractibleRegularLoop (I := I) (Q := M))) :=
+        (⟨AreaEvolution.Basic.regularLoopSlice γ hγ t.1 t.2, hctr t.1 t.2⟩ :
+          DifferentialGeometry.Topology.LoopSpace.ContractibleRegularLoop (I := I) (Q := M))) :=
       hRL.subtype_mk (fun t => hctr t.1 t.2)
     refine ⟨fun t : ℝ => if ht : t ∈ Icc a b then
-        (⟨regularLoopSlice γ hγ t ht, hctr t ht⟩ :
-          Width.ContractibleRegularLoop (I := I) (Q := M))
-      else Width.constantContractibleRegularLoop (I := I) (Q := M) (γ a 0), ?_, ?_⟩
+        (⟨AreaEvolution.Basic.regularLoopSlice γ hγ t ht, hctr t ht⟩ :
+          DifferentialGeometry.Topology.LoopSpace.ContractibleRegularLoop (I := I) (Q := M))
+      else DifferentialGeometry.Topology.LoopSpace.constantContractibleRegularLoop (I := I) (Q := M) (γ a 0), ?_, ?_⟩
     · rw [continuousOn_iff_continuous_domRestrict]
       exact hF.congr (fun t => by simp only [Set.domRestrict_apply, dite_eq_left t.2])
     · intro t ht
@@ -106,9 +105,9 @@ theorem exists_continuousOn_contractibleRegularLoop_family_of_smoothOn {a b : �
       rfl
   · have hba : b ≤ a := le_of_not_gt hab
     refine ⟨fun _ => if ha : a ∈ Icc a b then
-          (⟨regularLoopSlice γ hγ a ha, hctr a ha⟩ :
-            Width.ContractibleRegularLoop (I := I) (Q := M))
-        else Width.constantContractibleRegularLoop (I := I) (Q := M) (γ a 0),
+          (⟨AreaEvolution.Basic.regularLoopSlice γ hγ a ha, hctr a ha⟩ :
+            DifferentialGeometry.Topology.LoopSpace.ContractibleRegularLoop (I := I) (Q := M))
+        else DifferentialGeometry.Topology.LoopSpace.constantContractibleRegularLoop (I := I) (Q := M) (γ a 0),
       continuousOn_const, ?_⟩
     intro t ht
     have hta : t = a := le_antisymm (ht.2.trans hba) ht.1
@@ -116,4 +115,4 @@ theorem exists_continuousOn_contractibleRegularLoop_family_of_smoothOn {a b : �
     rw [hta, dite_eq_left ha]
     rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

@@ -24,9 +24,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -34,7 +33,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance terminalProductTopology : TopologicalSpace F.M := F.topology
 local instance terminalProductCharted : ChartedSpace H F.M := F.charted
@@ -74,7 +73,7 @@ theorem exists_terminal_null_plane_of_not_positiveSectional {kappa : ℝ}
   have hnotOp : ¬ ∀ x : F.M,
       CurvatureOperatorPositiveAt (I := I) (M := F.M) (F.S.metric 0) x :=
     fun h => hnot
-      ((hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
+      ((DifferentialGeometry.Geometry.Compactness.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
         (I := I) (M := F.M) (F.S.metric 0) hdim).mpr h)
   have hnonneg : ∀ x : F.M,
       metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
@@ -86,8 +85,8 @@ theorem exists_terminal_null_plane_of_not_positiveSectional {kappa : ℝ}
       simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
     have h := hK.nonnegativeCurvatureOperator 0 h0 x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
-  exact exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
+  exact DifferentialGeometry.Geometry.Compactness.exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
     (F.S.metric 0) hdim hnonneg hnotOp
 
 end KLim
@@ -105,9 +104,9 @@ theorem terminal_nullPlaneSplitting_iff_terminalProductBranch {kappa : ℝ}
   · intro hbranch x a b hgram hnull
     refine Or.inr (hbranch fun hpos => ?_)
     have hpair : LinearIndependent ℝ ![a, b] :=
-      Geometry.Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+      DifferentialGeometry.Geometry.Curvature.Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
         (I := I) (M := F.M) (F.S.metric 0) x a b
-        (by simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using hgram)
+        (by simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def] using hgram)
     exact (ne_of_gt (hpos x a b hpair)) hnull
 
 theorem klim_terminal_curvature_trichotomy_of_terminalProductBranch

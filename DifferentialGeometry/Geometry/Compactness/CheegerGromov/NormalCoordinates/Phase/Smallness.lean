@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -18,11 +17,10 @@ universe u uE uH
 open Filter Set Topology
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace NormalCoordinates.Phase
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.NormalBall
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -35,41 +33,41 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 namespace NormalRadiusProfile
 
-def phaseRadius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) (R : Real) : Real :=
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) (R : Real) : Real :=
   h.ratio * hd.mu R / 4
 
-theorem phaseRadius_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) (R : Real) : 0 < h.phaseRadius R := by
-  dsimp only [phaseRadius]
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius_pos
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) (R : Real) : 0 < h.phaseRadius R := by
+  dsimp only [BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius]
   exact div_pos (h.floor_pos R) (by norm_num)
 
-theorem phaseRadius_metric
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius_metric
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
     (hx : hd.dist k x (X.obj k).basepoint ≤ R) :
     Metric.ball (0 : E) (h.phaseRadius R) ⊆
       Metric.ball (0 : E) (hb.radius k x) := by
   apply _root_.Metric.ball_subset_ball
   calc
     h.phaseRadius R ≤ h.ratio * hd.mu R := by
-      dsimp only [phaseRadius]
+      dsimp only [BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius]
       nlinarith [h.floor_pos R]
     _ ≤ hb.radius k x := h.floor_le_radius hx
 
-theorem phaseRadius_exp
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius_exp
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
     (hx : hd.dist k x (X.obj k).basepoint ≤ R) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -77,30 +75,30 @@ theorem phaseRadius_exp
     letI : T2Space (TangentBundle I (X.obj k).M) :=
       (X.obj k).t2TangentBundle
     Metric.ball (0 : E) (h.phaseRadius R) ⊆ Metric.ball (0 : E)
-      (Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x / 4) := by
+      (Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x / 4) := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
   let : T2Space (TangentBundle I (X.obj k).M) :=
     (X.obj k).t2TangentBundle
   apply _root_.Metric.ball_subset_ball
-  dsimp only [phaseRadius]
+  dsimp only [BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius]
   exact div_le_div_of_nonneg_right (h.floor_le_exp hx) (by norm_num)
 
 end NormalRadiusProfile
 
 omit [NeZero (Module.finrank Real E)] in
 @[simp] theorem normalPhaseK_zero
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X) : normalPhaseK h 0 = 0 := by
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) : normalPhaseK h 0 = 0 := by
   apply NNReal.eq
   simp [normalPhaseK]
   rfl
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalPhaseK_cont
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X) :
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) :
     Continuous (normalPhaseK h) := by
   unfold normalPhaseK
   apply Continuous.subtype_mk
@@ -108,8 +106,8 @@ theorem normalPhaseK_cont
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalPhaseK_lim
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X) :
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) :
     Tendsto (normalPhaseK h) (nhds 0) (nhds 0) := by
   have hcont : Tendsto (normalPhaseK h) (nhds (0 : NNReal))
       (nhds (normalPhaseK h 0)) := (normalPhaseK_cont h).continuousAt
@@ -117,24 +115,24 @@ theorem normalPhaseK_lim
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalPhaseErr_lim
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X) :
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) :
     Tendsto (fun R ↦ PhaseFlow.phaseErr (normalPhaseK h R))
       (nhds 0) (nhds 0) :=
   PhaseFlow.phaseErr_tendsto.comp (normalPhaseK_lim h)
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalPhaseErr_lt_ev
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     {eps : NNReal} (heps : 0 < eps) :
     ∀ᶠ R in nhds 0, PhaseFlow.phaseErr (normalPhaseK h R) < eps :=
   normalPhaseErr_lim h (Iio_mem_nhds heps)
 
 omit [NeZero (Module.finrank Real E)] in
 theorem exists_normal_q_lt
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     {r : Real} (hr : 0 < r) {eps : NNReal} (heps : 0 < eps) :
     ∃ q : NNReal, 0 < q ∧
       4 * (q : Real) < r ∧
@@ -152,11 +150,11 @@ theorem exists_normal_q_lt
 
 namespace NormalRadiusProfile
 
-theorem exists_phase_q
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) (R : Real)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.exists_phase_q
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) (R : Real)
     {eps : NNReal} (heps : 0 < eps) :
     ∃ q : NNReal, 0 < q ∧
       4 * (q : Real) < h.phaseRadius R ∧
@@ -172,11 +170,11 @@ theorem exists_phase_q
   · nlinarith [hqAccel, hq0.le]
 
 
-theorem exists_phase_scale
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) :
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.exists_phase_scale
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) :
     let N : NNReal :=
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊
@@ -290,7 +288,7 @@ theorem exists_phase_scale
         ring
       _ < (h.ratio / 4) * hd.mu R := mul_lt_mul_of_pos_right haRatio hμR
       _ = h.phaseRadius R := by
-        dsimp only [phaseRadius]
+        dsimp only [BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius]
         ring
   have hqProd : qReal * (36 * (C + 1)) ≤ 1 := by
     calc
@@ -578,5 +576,5 @@ theorem exists_chart_biq_inv
 
 end ControlledPhaseSmallness
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end NormalCoordinates.Phase
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

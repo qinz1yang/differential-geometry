@@ -9,7 +9,6 @@ public section
 noncomputable section
 
 open Bundle CovariantDerivative
-open DifferentialGeometry.Geometry.Curvature
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Connection

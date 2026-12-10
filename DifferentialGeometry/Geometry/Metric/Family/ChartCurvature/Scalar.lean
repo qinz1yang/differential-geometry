@@ -14,10 +14,9 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.ChartCurvature
 
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -29,41 +28,41 @@ private lemma chartScalarOnE_contDiffOn
     (g : ℝ → SmoothRiemannianMetric I M) (p : M) {J : Set ℝ}
     (hG : chartGramFamilySmoothWithinOn (I := I) g p J) :
     ContDiffOn ℝ ∞
-      (fun z : ℝ × E => chartScalarOfGram
-        (fun q : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+      (fun z : ℝ × E => Curvature.chartScalarOfGram
+        (fun q : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (I := I) (g q.1) p ((extChartAt I p).symm q.2)) z)
       (J ×ˢ interior (extChartAt I p).target) := by
   intro z hz
   have hEntry : ∀ a b : Fin (Module.finrank ℝ E),
       ContDiffWithinAt ℝ ∞
-        (fun q : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun q : ℝ × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (I := I) (g q.1) p ((extChartAt I p).symm q.2) a b)
         (J ×ˢ interior (extChartAt I p).target) z := by
     intro a b
     have h := hG a b hz.1 hz.2
-    simpa only [chartGramOnE_def] using h
+    simpa only [Coordinates.chartGramOnE_def] using h
   have hx_base : (extChartAt I p).symm z.2 ∈
       (trivializationAt E (TangentSpace I) p).baseSet := by
     have hsource : (extChartAt I p).symm z.2 ∈ (extChartAt I p).source :=
       (extChartAt I p).map_target (interior_subset hz.2)
     rw [extChartAt_source_eq_chartAt_source (I := I)] at hsource
     exact hsource
-  have hdet : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+  have hdet : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
       (I := I) (g z.1) p ((extChartAt I p).symm z.2)).det ≠ 0 :=
-    ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos
+    ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos
       (I := I) (g z.1) p hx_base)
-  exact contDiffWithinAt_chartScalarOfGram (S := J)
+  exact Curvature.contDiffWithinAt_chartScalarOfGram (S := J)
     (U := interior (extChartAt I p).target) isOpen_interior hz hEntry hdet
 
 theorem scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn
     (g : ℝ → SmoothRiemannianMetric I M) (p : M) {J : Set ℝ}
     (hG : chartGramFamilySmoothWithinOn (I := I) g p J) :
     ContDiffOn ℝ ∞ (fun z : ℝ × E =>
-      DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (metricScalarAt (g z.1)) z.2)
+      DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) p (Curvature.metricScalarAt (g z.1)) z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
   have hs : ContDiffOn ℝ ∞ (fun z : ℝ × E =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (g z.1) p i j z.2 * chartRicciTensor (g z.1) p i j z.2)
+        chartInvGramOnE (g z.1) p i j z.2 * Curvature.chartRicciTensor (g z.1) p i j z.2)
       (J ×ˢ interior (extChartAt I p).target) :=
     chartScalarOnE_contDiffOn (I := I) g p hG
   apply hs.congr
@@ -72,7 +71,7 @@ theorem scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn
   have hx : (extChartAt I p).symm z.2 ∈ chartLeviCivitaGoodSet (I := I) p := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source]
     exact (extChartAt I p).map_target hy
-  change metricScalarAt (g z.1) ((extChartAt I p).symm z.2) = _
+  change Curvature.metricScalarAt (g z.1) ((extChartAt I p).symm z.2) = _
   rw [DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq (g z.1) p hx]
   simp only [(extChartAt I p).right_inv hy]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
@@ -80,16 +79,16 @@ theorem scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn
   simpa only [(extChartAt I p).right_inv hy] using
     ricciTensor_chartBasisVec_alpha_eq (g z.1) p i j hx
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.ChartCurvature
 
 end
 
 noncomputable section
 open Set Bundle Manifold
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Multilinear.Coordinates DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology BigOperators
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.ChartCurvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -109,24 +108,24 @@ private theorem gram_smooth (p : M) : chartGramFamilySmoothWithinOn g p J :=
 
 private theorem scalar_partial_smooth (p : M) (i : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (fun z : ℝ × E => partialDeriv (E := E) i
-      (scalarOnE (I := I) p (metricScalarAt (g z.1))) z.2)
+      (scalarOnE (I := I) p (Curvature.metricScalarAt (g z.1))) z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
   intro z hz
   exact partialDeriv_joint_contDiffWithinAt
-    (fun t y => scalarOnE (I := I) p (metricScalarAt (g t)) y) i isOpen_interior hz.1 hz.2
+    (fun t y => scalarOnE (I := I) p (Curvature.metricScalarAt (g t)) y) i isOpen_interior hz.1 hz.2
     (scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn g p (gram_smooth g hg p) z hz)
 
 private theorem scalar_gradient_chart_continuous (p : M) :
     ContinuousOn (fun z : ℝ × E =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramOnE (g z.1) p i j z.2 *
-          partialDeriv (E := E) j (scalarOnE (I := I) p (metricScalarAt (g z.1))) z.2 *
-          partialDeriv (E := E) i (scalarOnE (I := I) p (metricScalarAt (g z.1))) z.2)
+          partialDeriv (E := E) j (scalarOnE (I := I) p (Curvature.metricScalarAt (g z.1))) z.2 *
+          partialDeriv (E := E) i (scalarOnE (I := I) p (Curvature.metricScalarAt (g z.1))) z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
   have hGram : ∀ (i j : Fin (Module.finrank ℝ E)) {s₀ : ℝ} {y₀ : E},
       s₀ ∈ J → y₀ ∈ interior (extChartAt I p).target →
       ContDiffWithinAt ℝ ∞
-        (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) p i j z.2)
+        (fun z : ℝ × E => Coordinates.chartGramOnE (I := I) (g z.1) p i j z.2)
         (J ×ˢ interior (extChartAt I p).target) (s₀, y₀) := by
     intro i j s₀ y₀ hs hy
     have h := gram_smooth g hg p
@@ -134,7 +133,7 @@ private theorem scalar_gradient_chart_continuous (p : M) :
     exact h i j hs hy
   change ContinuousOn
     (chartGradientNormSqOfScalar (I := I) g p
-      (fun z => scalarOnE (I := I) p (metricScalarAt (g z.1)) z.2))
+      (fun z => scalarOnE (I := I) p (Curvature.metricScalarAt (g z.1)) z.2))
     (J ×ˢ interior (extChartAt I p).target)
   exact continuousOn_gradient_norm_sq_chart_of_chartGram (g := g) (J := J) (α := p)
     hGram (scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn g p (gram_smooth g hg p))
@@ -143,14 +142,14 @@ private theorem scalar_laplacian_chart_continuous (p : M) :
     ContinuousOn (fun z : ℝ × E =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramOnE (g z.1) p i j z.2 *
-          (partialDeriv (E := E) i (partialDeriv (E := E) j (scalarOnE (I := I) p (metricScalarAt (g z.1)))) z.2 -
-            ∑ k : Fin (Module.finrank ℝ E), chartChristoffel (g z.1) p i j k z.2 *
-              partialDeriv (E := E) k (scalarOnE (I := I) p (metricScalarAt (g z.1))) z.2))
+          (partialDeriv (E := E) i (partialDeriv (E := E) j (scalarOnE (I := I) p (Curvature.metricScalarAt (g z.1)))) z.2 -
+            ∑ k : Fin (Module.finrank ℝ E), ChartBridge.Christoffel.chartChristoffel (g z.1) p i j k z.2 *
+              partialDeriv (E := E) k (scalarOnE (I := I) p (Curvature.metricScalarAt (g z.1))) z.2))
       (J ×ˢ interior (extChartAt I p).target) := by
   have hGram : ∀ (i j : Fin (Module.finrank ℝ E)) {s₀ : ℝ} {y₀ : E},
       s₀ ∈ J → y₀ ∈ interior (extChartAt I p).target →
       ContDiffWithinAt ℝ ∞
-        (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) p i j z.2)
+        (fun z : ℝ × E => Coordinates.chartGramOnE (I := I) (g z.1) p i j z.2)
         (J ×ˢ interior (extChartAt I p).target) (s₀, y₀) := by
     intro i j s₀ y₀ hs hy
     have h := gram_smooth g hg p
@@ -158,15 +157,15 @@ private theorem scalar_laplacian_chart_continuous (p : M) :
     exact h i j hs hy
   change ContinuousOn
     (chartLaplacianOfScalar (I := I) g p
-      (fun z => scalarOnE (I := I) p (metricScalarAt (g z.1)) z.2))
+      (fun z => scalarOnE (I := I) p (Curvature.metricScalarAt (g z.1)) z.2))
     (J ×ˢ interior (extChartAt I p).target)
   exact continuousOn_laplacian_chart_of_chartGram (g := g) (J := J) (α := p)
     hGram (scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn g p (gram_smooth g hg p))
 
 theorem scalar_gradient_norm_sq_continuousOn_of_joint_metric :
     ContinuousOn (fun p : ℝ × M => (g p.1).inner p.2
-      (gradientFun (g p.1) (metricScalarAt (g p.1)) p.2)
-      (gradientFun (g p.1) (metricScalarAt (g p.1)) p.2)) (J ×ˢ univ) := by
+      (gradientFun (g p.1) (Curvature.metricScalarAt (g p.1)) p.2)
+      (gradientFun (g p.1) (Curvature.metricScalarAt (g p.1)) p.2)) (J ×ˢ univ) := by
   classical
   refine continuousOn_of_locally_continuousOn ?_
   intro p hp
@@ -186,17 +185,17 @@ theorem scalar_gradient_norm_sq_continuousOn_of_joint_metric :
   refine (hlocal.congr ?_).mono (fun q hq => ⟨hq.1.1,hq.2.2⟩)
   intro q hq
   simp only [Function.comp_apply]
-  change (g q.1).inner q.2 (gradFun (g q.1) (metricScalarAt (g q.1)) q.2)
-    (gradFun (g q.1) (metricScalarAt (g q.1)) q.2) = _
+  change (g q.1).inner q.2 (gradFun (g q.1) (Curvature.metricScalarAt (g q.1)) q.2)
+    (gradFun (g q.1) (Curvature.metricScalarAt (g q.1)) q.2) = _
   rw [grad_norm_sq_chart (g q.1) α
-    ((metricScalar_smooth (g q.1)).mdifferentiable (by simp) q.2)
+    ((Curvature.metricScalar_smooth (g q.1)).mdifferentiable (by simp) q.2)
     (chartLeviCivitaGoodSet_mem_chartAt_source hq.2)]
   simp only [chartInvGramOnE_def]
   rw [(extChartAt I α).left_inv (chartLeviCivitaGoodSet_mem_extChartAt_source hq.2)]
 
 theorem scalar_laplacian_continuousOn_of_joint_metric :
     ContinuousOn (fun p : ℝ × M =>
-      laplacian (leviCivitaConnection (g p.1)) (g p.1) (metricScalarAt (g p.1)) p.2)
+      laplacian (leviCivitaConnection (g p.1)) (g p.1) (Curvature.metricScalarAt (g p.1)) p.2)
       (J ×ˢ univ) := by
   classical
   refine continuousOn_of_locally_continuousOn ?_
@@ -217,12 +216,12 @@ theorem scalar_laplacian_continuousOn_of_joint_metric :
   refine (hlocal.congr ?_).mono (fun q hq => ⟨hq.1.1,hq.2.2⟩)
   intro q hq
   simp only [Function.comp_apply]
-  rw [laplacian_eq_chart_hessian_trace (g q.1) α (metricScalar_smooth (g q.1))
+  rw [laplacian_eq_chart_hessian_trace (g q.1) α (Curvature.metricScalar_smooth (g q.1))
     (chartLeviCivitaGoodSet_mem_chartAt_source hq.2)]
   simp only [chartHessianTensor_def,chartIteratedPartialDeriv_def,chartInvGramOnE_def]
   rw [(extChartAt I α).left_inv (chartLeviCivitaGoodSet_mem_extChartAt_source hq.2)]
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.ChartCurvature
 
 end
 
@@ -231,15 +230,15 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.SolutionFamily
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 section
 
@@ -254,23 +253,23 @@ include hmetric
 
 omit [I.Boundaryless] [T2Space M] in
 theorem chartGramFamilySmoothWithinOn_of_jointContMDiffOn (α : M) :
-    chartGramFamilySmoothWithinOn (I := I) S.metric α J :=
-  chartGramFamilySmoothWithinOn_of_contMDiffOn S.metric α
-    (fun i j => chartGramMatrix_joint_contMDiffOn S.metric J hmetric α i j)
+    Family.ChartCurvature.chartGramFamilySmoothWithinOn (I := I) S.metric α J :=
+  Family.ChartCurvature.chartGramFamilySmoothWithinOn_of_contMDiffOn S.metric α
+    (fun i j => Family.chartGramMatrix_joint_contMDiffOn S.metric J hmetric α i j)
 
 theorem chartRicci_contDiffOn_of_jointContMDiffOn (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (fun p : ℝ × E =>
         let x := (extChartAt I α).symm p.2
-        S.ricciAt p.1 x (vec2 (chartBasisVecFiber (I := I) α i x)
-          (chartBasisVecFiber (I := I) α j x)))
+        S.ricciAt p.1 x (vec2 (Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
+          (Coordinates.Frame.chartBasisVecFiber (I := I) α j x)))
       (J ×ˢ interior (extChartAt I α).target) := by
   have hG := S.chartGramFamilySmoothWithinOn_of_jointContMDiffOn hmetric α
   have hc : ContDiffOn ℝ ∞
       (fun r : ℝ × E => chartRicciTensor (I := I) (S.metric r.1) α i j r.2)
       (J ×ˢ interior (extChartAt I α).target) := fun p hp =>
-    chartRicciTensor_contDiffWithinAt S.metric α hG i j hp.1 hp.2
+    Family.ChartCurvature.chartRicciTensor_contDiffWithinAt S.metric α hG i j hp.1 hp.2
   refine hc.congr ?_
   intro p hp
   let x := (extChartAt I α).symm p.2
@@ -280,7 +279,7 @@ theorem chartRicci_contDiffOn_of_jointContMDiffOn (α : M)
     (mem_chartLeviCivitaGoodSet_iff_mem_extChartAt_source (I := I) α x).2 hxsrc
   have hright : extChartAt I α x = p.2 := (extChartAt I α).right_inv (interior_subset hp.2)
   change metricRicciAt (I := I) (S.metric p.1) x
-      (vec2 (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x)) = _
+      (vec2 (Coordinates.Frame.chartBasisVecFiber (I := I) α i x) (Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) = _
   rw [metricRicciAt_apply_eq_ricciTensor,
     ricciTensor_chartBasisVec_alpha_eq (I := I) (S.metric p.1) α i j hxgood, hright]
 
@@ -289,14 +288,14 @@ theorem chartScalarDeriv_contDiffOn_of_jointContMDiffOn (α : M)
     ContDiffOn ℝ ∞
       (fun p : ℝ × E =>
         let x := (extChartAt I α).symm p.2
-        mvfderiv (I := I) (S.scalar p.1) x (chartBasisVecFiber (I := I) α j x))
+        mvfderiv (I := I) (S.scalar p.1) x (Coordinates.Frame.chartBasisVecFiber (I := I) α j x))
       (J ×ˢ interior (extChartAt I α).target) := by
   have hG := S.chartGramFamilySmoothWithinOn_of_jointContMDiffOn hmetric α
-  have hscal := scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn S.metric α hG
+  have hscal := Family.ChartCurvature.scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn S.metric α hG
   have hc : ContDiffOn ℝ ∞ (fun p : ℝ × E =>
       partialDeriv (E := E) j (scalarOnE (I := I) α (S.scalar p.1)) p.2)
       (J ×ˢ interior (extChartAt I α).target) := fun p hp =>
-    partialDeriv_joint_contDiffWithinAt
+    Family.ChartCurvature.partialDeriv_joint_contDiffWithinAt
       (fun t y => scalarOnE (I := I) α (metricScalarAt (S.metric t)) y) j isOpen_interior
       hp.1 hp.2 (hscal p hp)
   refine hc.congr ?_
@@ -308,7 +307,7 @@ theorem chartScalarDeriv_contDiffOn_of_jointContMDiffOn (α : M)
     rwa [extChartAt_source_eq_chartAt_source (I := I)] at hxext
   have hright : extChartAt I α x = p.2 := (extChartAt I α).right_inv (interior_subset hp.2)
   rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv]
-  change mfderiv I 𝓘(ℝ, ℝ) (S.scalar p.1) x (chartBasisVecFiber (I := I) α j x) =
+  change mfderiv I 𝓘(ℝ, ℝ) (S.scalar p.1) x (Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
     partialDeriv (E := E) j (scalarOnE (I := I) α (S.scalar p.1)) p.2
   rw [← hright]
   exact DifferentialGeometry.Geometry.Operator.mfderiv_chartBasisVecFiber_of_mdifferentiableAt
@@ -331,37 +330,37 @@ include hmetric
 
 omit [I.Boundaryless] [T2Space M] in
 private theorem chartGramFamilySmoothWithinOn_of_joint_metric (p : M) :
-    chartGramFamilySmoothWithinOn (I := I) S.metric p J := by
-  apply chartGramFamilySmoothWithinOn_of_contMDiffOn
+    Family.ChartCurvature.chartGramFamilySmoothWithinOn (I := I) S.metric p J := by
+  apply Family.ChartCurvature.chartGramFamilySmoothWithinOn_of_contMDiffOn
   intro i j
-  exact chartGramMatrix_joint_contMDiffOn S.metric J hmetric p i j
+  exact Family.chartGramMatrix_joint_contMDiffOn S.metric J hmetric p i j
 
 omit [T2Space M] in
 theorem chartGram_spatial_fderiv_continuousOn_of_joint_metric (p : M) :
     ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
+      (fun y : E => Family.Gram.chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
-  apply chartGramOp_spatial_fderiv_continuousOn (S.family D) p (fun _ hz => by exact interior_subset hz.2)
+  apply Family.Gram.chartGramOp_spatial_fderiv_continuousOn (S.family D) p (fun _ hz => by exact interior_subset hz.2)
   intro i j
   have hg : ContDiffOn ℝ ∞ (fun z : ℝ × E =>
-      chartGramOnE (I := I) (S.metric z.1) p i j z.2)
+      Coordinates.chartGramOnE (I := I) (S.metric z.1) p i j z.2)
       (J ×ˢ interior (extChartAt I p).target) :=
     fun _ hz => S.chartGramFamilySmoothWithinOn_of_joint_metric J hmetric p i j hz.1 hz.2
-  exact (hg.iteratedFDeriv_snd (G := fun t y => chartGramOnE (I := I) (S.metric t) p i j y)
+  exact (hg.iteratedFDeriv_snd (G := fun t y => Coordinates.chartGramOnE (I := I) (S.metric t) p i j y)
     isOpen_interior 1 (m := 0) (by simp)).continuousOn
 
 theorem scalarOnE_spatial_fderiv_continuousOn_of_joint_metric (p : M) :
     ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) p (S.scalar z.1)) z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
-  have hg := scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn S.metric p
+  have hg := Family.ChartCurvature.scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn S.metric p
     (S.chartGramFamilySmoothWithinOn_of_joint_metric J hmetric p)
   exact (hg.fderiv_snd
-    (G := fun t y => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar t) y)
+    (G := fun t y => DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) p (S.scalar t) y)
     isOpen_interior (m := 0) (by simp)).continuousOn
 
 end
 
-end DifferentialGeometry.RicciFlow.SolutionFamily
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
 
 end

@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff BigOperators InnerProductSpace RealInnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -35,7 +35,7 @@ theorem exists_orthonormalBasis_of_finrank_two
         g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
   have hdimT : Module.finrank Real (TangentSpace I x) = 2 :=
     (show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl).trans hdim
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let _ : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let _ : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
@@ -48,7 +48,7 @@ theorem exists_orthonormalBasis_of_finrank_two
   refine ⟨basis, ?_⟩
   intro i j
   have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-    MetricFiberData.toCore_inner D (ob i) (ob j)
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (ob i) (ob j)
   change D.inner (ob i) (ob j) = if i = j then 1 else 0
   rw [← hinner]
   exact ob.inner_eq_ite i j
@@ -291,15 +291,15 @@ theorem metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two
         (I := I) g x (basis 1) v w (basis 1)).symm
   have hRicK : metricRicciAt (I := I) (M := M) g x =
       K • metricTensor0S (I := I) g x := by
-    apply ext0S_basis (I := I) basis
+    apply TensorField.Coordinates.ext0S_basis (I := I) basis
     intro slots
-    simp only [component0S_apply]
+    simp only [TensorField.Coordinates.component0S_apply]
     have hslots : (fun a : Fin 2 => basis (slots a)) =
         vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
       funext a
       fin_cases a <;> rfl
     rw [hslots, DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor,
-      Tensor0SSpace.smul_apply, metricTensor0S_apply, htrace]
+      TensorField.Tensor0SSpace.smul_apply, metricTensor0S_apply, htrace]
     generalize h0 : slots 0 = i
     generalize h1 : slots 1 = j
     fin_cases i <;> fin_cases j
@@ -346,7 +346,7 @@ theorem metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two
       rw [hzero, add_zero]
       rw [hpair (basis 0) (basis 1) (basis 1) (basis 0)]
       ring
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Fin 2)) :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   have htraceMetric :
@@ -370,7 +370,7 @@ theorem ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two
       metricScalarAt (I := I) (M := M) g x / 2 * g.inner x v w := by
   rw [← DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := I) g x v w,
     metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two
-      (I := I) g hdim x, Tensor0SSpace.smul_apply, metricTensor0S_apply]
+      (I := I) g hdim x, TensorField.Tensor0SSpace.smul_apply, metricTensor0S_apply]
   rfl
 
 theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
@@ -384,7 +384,7 @@ theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
   classical
   have hdimT : Module.finrank Real (TangentSpace I x) = 2 :=
     (show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl).trans hdim
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
@@ -394,7 +394,7 @@ theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
   obtain ⟨basis, horth⟩ := exists_orthonormalBasis_of_finrank_two (I := I) g x hdim
   have hinner (a b : TangentSpace I x) : inner Real a b = g.inner x a b := by
     change D.inner a b = g.inner x a b
-    exact TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) a b
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) a b
   have horth' : Orthonormal Real basis := by
     rw [orthonormal_iff_ite]
     intro i j
@@ -452,7 +452,7 @@ theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
   have hSdiag : metricScalarAt (I := I) (M := M) g x =
       ∑ j : Fin 2, metricRicciAt (I := I) (M := M) g x
         (vec2 (I := I) (ob j) (ob j)) := by
-    have hinv : MetricInverseInBasis (I := I) g x basis
+    have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
         (identityInvMetric (Idx := Fin 2)) :=
       metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
     rw [metricScalarAt_def, metricTracePair0SAt_eq_sum_basis (I := I) g basis
@@ -476,7 +476,7 @@ theorem riemannOp_eq_scalar_div_two_of_finrank_eq_two
     (x : M) (v w z : TangentSpace I x) :
     riemannOp (leviCivitaConnection g) x v w z =
       (metricScalarAt g x / 2) • (g.inner x w z • v - g.inner x v z • w) := by
-  apply SmoothRiemannianMetric.eq_of_inner_eq g
+  apply LeviCivita.Koszul.eq_of_inner_eq g
   intro u
   have hinner := DifferentialGeometry.eq_inner_riem g x v w z u
   rw [g.symm x (riemannOp (leviCivitaConnection g) x v w z) u,

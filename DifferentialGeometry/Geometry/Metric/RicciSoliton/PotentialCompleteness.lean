@@ -15,9 +15,8 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open Connection Curvature Operator
-open _root_.DifferentialGeometry.Geometry.Riemannian
-open Riemannian.Exponential
+open Curvature Operator
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -27,8 +26,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem gradientRicciSoliton_potential_gradient_linear_growth
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
@@ -199,8 +198,8 @@ theorem gradientRicciSoliton_potential_gradient_linear_growth
       dsimp only [A]
       nlinarith [Real.sqrt_nonneg (q p), abs_nonneg sigma]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem gradientRicciSoliton_exists_globalIntegralCurve_potential
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)

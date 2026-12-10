@@ -280,17 +280,17 @@ theorem sphereDiffeomorphDegree_sphereDiffeo
     (B : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (hB : LinearMap.det (B.toLinearEquiv :
       EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3)) = 1) :
-    sphereDiffeomorphDegree (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B) = 1 := by
+    sphereDiffeomorphDegree (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) B) = 1 := by
   let v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
     ⟨EuclideanSpace.single 0 1, by simp⟩
   rw [sphereDiffeomorphDegree_eq_one_iff _ v]
-  have hext : sphereRadialExtension (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B) =
+  have hext : sphereRadialExtension (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) B) =
       (B : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) := by
     funext x
     by_cases hx : x = 0
     · subst hx
       simp [sphereRadialExtension]
-    · rw [sphereRadialExtension, dite_eq_right hx, DifferentialGeometry.Geometry.sphereDiffeo_coe]
+    · rw [sphereRadialExtension, dite_eq_right hx, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
       change ‖x‖ • B (‖x‖⁻¹ • x) = B x
       rw [map_smul, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
   rw [hext]

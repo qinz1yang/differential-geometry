@@ -23,7 +23,6 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -33,11 +32,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_momentum_pairing_eq
-    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (t : Fin 3 → Real) (p : Fin 2 → M) (gamma : Real → M)
     (u : (i : Fin 2) → timeH1 E (partitionIntervalLength t i))
     (hpos : ∀ i : Fin 2, t i.castSucc < t i.succ)
@@ -55,12 +54,12 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
         lRegularizedAction S T delta (t 0) (t (Fin.last 2))) :
     ∀ z : E,
       inner Real
-          (chartGramOp (I := I) (S.family D) (p 0)
+          (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p 0)
             (T - (t 1) ^ 2, extChartAt I (p 0) (gamma (t 1)))
             (derivWithin (u 0).toFun
               (Icc (0 : Real) (partitionIntervalLength t 0)) (partitionIntervalLength t 0))) z =
         inner Real
-          (chartGramOp (I := I) (S.family D) (p 1)
+          (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p 1)
             (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1)))
             (derivWithin (u 1).toFun
               (Icc (0 : Real) (partitionIntervalLength t 1)) 0))
@@ -130,7 +129,7 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     exact lChartAction_pair_le_of_lRegularizedAction_minimizer (I := I) S hS.smoothMetric hSc T t htmono p gamma u
       hsrc hrep hreg hmin v hvtar (hv0.trans hu0) (hv2.trans hu2) hvnode
   have hlocal1 : IsLocalMinOn
-      (lChartAction S D T (t 1) (p 1)) (sameTimeEnds (u 1)) (u 1) :=
+      (lChartAction S D T (t 1) (p 1)) (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u 1)) (u 1) :=
     lChartAction_isLocalMinOn_of_pair_minimality (I := I) S T t p u hchart hnode hcmp 1
   have hreg1 : ∀ r, r ∈ Icc (0 : Real) (partitionIntervalLength t 1) →
       T - (t 1 + r) ^ 2 ∈ D.regular := by
@@ -152,7 +151,7 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     exact hsrc 0 (by simpa using (show t 1 ∈ Icc (t 0) (t 1) from
       ⟨(hpos 0).le, le_rfl⟩))
   obtain ⟨c, h1c0, hc20, hsrcHead'⟩ :=
-    DifferentialGeometry.Geometry.exists_chart_initial_segment (H := H)
+    DifferentialGeometry.Topology.Manifold.CurveChart.exists_chart_initial_segment (H := H)
       (hpos 1) hgamma1.continuousOn hpNode
   have h1c : t 1 < c := by simpa only [hfin1c] using h1c0
   have hc2 : c ≤ t (Fin.last 2) := by simpa only [hfin1s] using hc20
@@ -404,11 +403,11 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
       huh1Act, hv0Act, hv1Act] using hhead
   have hmom := lChartAction_momentum_eq_of_pair_minimality (I := I) S hS T th (p 0) uh hthpos hthreg
     huhchart huhnode huhcmp
-  have hmom' : chartGramOp (I := I) (S.family D) (p 0)
+  have hmom' : Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p 0)
         (T - (t 1) ^ 2, (u 0).toFun (partitionIntervalLength t 0))
         (derivWithin (u 0).toFun
           (Icc (0 : Real) (partitionIntervalLength t 0)) (partitionIntervalLength t 0)) =
-      chartGramOp (I := I) (S.family D) (p 0)
+      Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p 0)
         (T - (t 1) ^ 2, uHead.toFun 0)
         (derivWithin uHead.toFun (Icc (0 : Real) (c - t 1)) 0) := by
     simpa only [hth1, huh0Fun, huh1Fun, hthLen0, hthLen1] using hmom
@@ -460,37 +459,37 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
         simpa only [partitionIntervalLength, hfin1c, hfin1s] using sub_nonneg.mpr (hpos 1).le⟩
   calc
     inner Real
-        (chartGramOp (I := I) (S.family D) (p 0)
+        (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p 0)
           (T - (t 1) ^ 2, extChartAt I (p 0) (gamma (t 1)))
           (derivWithin (u 0).toFun
             (Icc (0 : Real) (partitionIntervalLength t 0)) (partitionIntervalLength t 0))) z =
       inner Real
-        (chartGramOp (I := I) (S.family D) (p 0)
+        (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p 0)
           (T - (t 1) ^ 2, (u 0).toFun (partitionIntervalLength t 0))
           (derivWithin (u 0).toFun
             (Icc (0 : Real) (partitionIntervalLength t 0)) (partitionIntervalLength t 0))) z := by
         rw [hu0Node]
     _ = inner Real
-        (chartGramOp (I := I) (S.family D) (p 0)
+        (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p 0)
           (T - (t 1) ^ 2, uHead.toFun 0)
           (derivWithin uHead.toFun (Icc (0 : Real) (c - t 1)) 0)) z := by
         rw [hmom']
     _ = inner Real
-        (chartGramOp (I := I) (S.family D) (p 0)
+        (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p 0)
           (T - (t 1) ^ 2, extChartAt I (p 0) (gamma (t 1)))
           (derivWithin uHead.toFun (Icc (0 : Real) (c - t 1)) 0)) z := by
         rw [huHead0]
     _ = inner Real
-        (chartGramOp (I := I) (S.family D) (p 1)
+        (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p 1)
           (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1)))
           (tangentCoordChange I (p 0) (p 1) (gamma (t 1))
             (derivWithin uHead.toFun (Icc (0 : Real) (c - t 1)) 0)))
         (tangentCoordChange I (p 0) (p 1) (gamma (t 1)) z) :=
-      chartGramOp_change (I := I) (S.family D) hpSource hqSource
+      Operator.Family.Gram.chartGramOp_change (I := I) (S.family D) hpSource hqSource
         (T - (t 1) ^ 2)
         (derivWithin uHead.toFun (Icc (0 : Real) (c - t 1)) 0) z
     _ = inner Real
-        (chartGramOp (I := I) (S.family D) (p 1)
+        (Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p 1)
           (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1)))
           (derivWithin (u 1).toFun
             (Icc (0 : Real) (partitionIntervalLength t 1)) 0))

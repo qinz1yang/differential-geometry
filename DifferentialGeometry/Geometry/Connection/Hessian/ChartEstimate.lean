@@ -16,7 +16,7 @@ open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -150,7 +150,7 @@ theorem hessian_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α
 def christoffelBound (g : SmoothRiemannianMetric I M) (α : M) (z : E) : ℝ :=
   ∑ i, ∑ j, ∑ k, ‖((chartModelBasis E).coord i).toContinuousLinearMap‖ *
     ‖((chartModelBasis E).coord j).toContinuousLinearMap‖ *
-      |DifferentialGeometry.Geometry.Operator.chartChristoffel g α i j k z| *
+      |DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel g α i j k z| *
         ‖chartModelBasis E k‖
 
 theorem christoffelBound_nonneg (g : SmoothRiemannianMetric I M) (α : M) (z : E) :
@@ -182,30 +182,30 @@ theorem norm_christoffelCorrection_le (g : SmoothRiemannianMetric I M) (α x : M
   rw [christoffelCorrection_apply]
   set a := trivToE I α x X
   calc _ ≤ ∑ i, ∑ j, ∑ k, ‖((chartModelBasis E).repr a i * (chartModelBasis E).repr w j *
-          DifferentialGeometry.Geometry.Operator.chartChristoffel g α i j k
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel g α i j k
             (extChartAt I α x)) • chartModelBasis E k‖ :=
         (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => (norm_sum_le _ _).trans
           (Finset.sum_le_sum fun j _ => norm_sum_le _ _))
     _ ≤ ∑ i, ∑ j, ∑ k, ‖((chartModelBasis E).coord i).toContinuousLinearMap‖ *
           ‖((chartModelBasis E).coord j).toContinuousLinearMap‖ *
-            |DifferentialGeometry.Geometry.Operator.chartChristoffel g α i j k
+            |DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel g α i j k
               (extChartAt I α x)| * ‖chartModelBasis E k‖ * ‖a‖ * ‖w‖ := by
         refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
           Finset.sum_le_sum fun k _ => ?_
         rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_mul]
         have h1 := abs_chartModelBasis_repr_le a i
         have h2 := abs_chartModelBasis_repr_le w j
-        have h3 := abs_nonneg (DifferentialGeometry.Geometry.Operator.chartChristoffel g α i j k
+        have h3 := abs_nonneg (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel g α i j k
           (extChartAt I α x))
         have h4 := norm_nonneg (chartModelBasis E k)
         have h5 := abs_nonneg ((chartModelBasis E).repr a i)
         have h6 := abs_nonneg ((chartModelBasis E).repr w j)
         calc |(chartModelBasis E).repr a i| * |(chartModelBasis E).repr w j| *
-              |DifferentialGeometry.Geometry.Operator.chartChristoffel g α i j k
+              |DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel g α i j k
                 (extChartAt I α x)| * ‖chartModelBasis E k‖
             ≤ (‖((chartModelBasis E).coord i).toContinuousLinearMap‖ * ‖a‖) *
                 (‖((chartModelBasis E).coord j).toContinuousLinearMap‖ * ‖w‖) *
-                |DifferentialGeometry.Geometry.Operator.chartChristoffel g α i j k
+                |DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel g α i j k
                   (extChartAt I α x)| * ‖chartModelBasis E k‖ := by gcongr
           _ = _ := by ring
     _ = _ := by simp only [christoffelBound, Finset.sum_mul]
@@ -256,7 +256,7 @@ theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α :
   classical
   let b := chartModelBasis E
   let G : M → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun y => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α y
+    fun y => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α y
   let A : M → E →L[ℝ] E →L[ℝ] ℝ := fun y =>
     LinearMap.toContinuousLinearMap
       { toFun := fun v =>
@@ -280,7 +280,7 @@ theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α :
     simp [A, Matrix.toBilin_apply]
   have hGc : ∀ i j, ContinuousOn (fun y => G y i j) S := by
     intro i j
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn g α i
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn g α i
       j).continuousOn.mono hSb'
   have hAc : ContinuousOn A S := by
     rw [continuousOn_clm_apply]
@@ -301,7 +301,7 @@ theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α :
       ring
     rw [hAapply]
     rw [← hQ]
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef g α (hSb' hy)).dotProduct_mulVec_pos hc
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_posDef g α (hSb' hy)).dotProduct_mulVec_pos hc
   have hAeval : ∀ y ∈ S, ∀ X : TangentSpace I y,
       A y (trivToE I α y X) (trivToE I α y X) = g.inner y X X := by
     intro y hy X
@@ -315,11 +315,11 @@ theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α :
     have hsum : ∑ i, b.repr (trivToE I α y X) i • b i = trivToE I α y X :=
       b.sum_equivFun (trivToE I α y X)
     have hbasis : ∑ i, b.repr (trivToE I α y X) i •
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber α i y =
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber α i y =
         trivFromE I α y (trivToE I α y X) := by
       calc
         ∑ i, b.repr (trivToE I α y X) i •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber α i y =
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber α i y =
             trivFromE I α y (∑ i, b.repr (trivToE I α y X) i • b i) := by
           rw [map_sum]
           refine Finset.sum_congr rfl fun i _ => ?_
@@ -327,7 +327,7 @@ theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α :
           rfl
         _ = trivFromE I α y (trivToE I α y X) := by rw [hsum]
     rw [hAapply]
-    rw [← hQ, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec,
+    rw [← hQ, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec,
       hbasis, (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) (hSb' hy)]
   obtain ⟨C, hC0, hC⟩ :=
     DifferentialGeometry.Analysis.Calculus.exists_norm_le_const_mul_sqrt_inner_of_isCompact

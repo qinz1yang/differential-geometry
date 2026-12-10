@@ -54,7 +54,7 @@ theorem IsSpine.nonempty {S J : Set E3} (hJ : IsSpine S J) : J.Nonempty := by
     ⟨e (⟨p, interior_subset hp⟩, ⟨z, hz⟩), ⟨_, rfl, rfl⟩, rfl⟩⟩
 
 theorem IsSpine.carriesFundamentalGroupOnto {S J : Set E3} (hJ : IsSpine S J) :
-    CarriesFundamentalGroupOnto J S :=
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J S :=
   ⟨hJ.subset, fun hJS x => (fundamentalGroup_map_inclusion_bijective_of_isSpine hJ hJS x).2⟩
 
 theorem IsPLCellOn.not_subset_of_isSpine_image_chart

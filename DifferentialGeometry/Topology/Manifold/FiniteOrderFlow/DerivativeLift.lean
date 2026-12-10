@@ -13,7 +13,7 @@ open scoped ContDiff Manifold Topology
 open Bundle
 open DifferentialGeometry.Geometry.VectorBundle
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 variable {E E' : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -113,4 +113,4 @@ theorem exists_local_derivativeLift_Cn
     (fun y : G' => (z : TangentSpace 𝓘(ℝ, G') y)) hZ x₀ hsurj
   exact ⟨U, hU, X, hX, hlift⟩
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

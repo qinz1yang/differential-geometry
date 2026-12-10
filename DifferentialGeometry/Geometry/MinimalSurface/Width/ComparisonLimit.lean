@@ -14,18 +14,18 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.MinimalSurface.Width
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ N]
   [T2Space N] [CompactSpace N] [ConnectedSpace N]
 
 theorem classWidth_le_liminf_of_lipschitzComparison
-    (g : ℝ → SmoothRiemannianMetric ThreeModel M)
-    (h : SmoothRiemannianMetric ThreeModel N)
+    (g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M)
+    (h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel N)
     (ξ : FreeContractibleSphereClass M) (ξN : FreeContractibleSphereClass N)
     (f : ℝ → C(M, N)) {t : ℝ} (ell : ℝ → ℝ)
     (hell : Tendsto ell (𝓝[<] t) (𝓝 1))
@@ -57,4 +57,4 @@ theorem classWidth_le_liminf_of_lipschitzComparison
     exact ENNReal.ofReal_le_ofReal hw
   exact ENNReal.le_liminf_of_eventually_le_mul hm hbase
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.MinimalSurface.Width

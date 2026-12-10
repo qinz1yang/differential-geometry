@@ -7,9 +7,9 @@ public section
 
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+namespace DifferentialGeometry.Topology.Morse
 
-open CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 open DifferentialGeometry.Topology.Handle
 
 noncomputable section
@@ -32,7 +32,7 @@ private theorem exists_cocore_collar_of_isNondegenerateCriticalPointAt
     (hnd : IsNondegenerateCriticalPointAt I f p)
     (hindex : sigNeg (chartHessianAt
       (g := fun y => f ((extChartAt I p).symm y)) (extChartAt I p p)) = k) :
-    ∃ data : MorseChart n k hk (f p) I f, data.p = p ∧
+    ∃ data : Attachment.ManifoldHandle.MorseChart n k hk (f p) I f, data.p = p ∧
       ∃ ε : ℝ, ∃ hε : 0 < ε, ∃ r : ℝ, 0 < r ∧
         ∃ hR : Real.sqrt (2 * ε + 2 * r ^ 2) < data.R,
           Real.sqrt (2 * ε + 2 * r ^ 2) < data.smoothRadius ∧
@@ -55,7 +55,7 @@ private theorem exists_cocore_collar_of_isNondegenerateCriticalPointAt
                 ((q.1, q.2.val), t) ∈ Φ.source) ∧
               (∀ q : AttachingRegion k (n - k),
                 Φ ((q.1, q.2.val), 0) =
-                  (cocoreAttachingEmbedding hk (f p) ε r data hε hR.le q).val) ∧
+                  (Attachment.ManifoldHandle.cocoreAttachingEmbedding hk (f p) ε r data hε hR.le q).val) ∧
               (let T : TopologicalSpace.Opens ℝ := ⟨Set.Ioo (-δ) δ, isOpen_Ioo⟩
                Manifold.IsSmoothEmbedding Iclosed I ∞
                  (fun q : AttachingRegion k (n - k) × T =>
@@ -67,13 +67,13 @@ private theorem exists_cocore_collar_of_isNondegenerateCriticalPointAt
                   let τ := (2 * ε + r ^ 2 * ‖z.2.val‖ ^ 2) * (2 * s.val - s.val ^ 2) / 2
                   let q : StandardHandle k (n - k) := (Handle.attachingCollar k (n - k)) (z, s)
                   τ ∈ Set.Ioo (-δ) δ ∧ ((z.1, z.2.val), τ) ∈ Φ.source ∧
-                    handleRoundEmbedding hk (f p) ε r δ₁ θ data q = Φ ((z.1, z.2.val), τ) ∧
-                    Φ.symm (handleRoundEmbedding hk (f p) ε r δ₁ θ data q) = ((z.1, z.2.val), τ) ∧
-                    f (handleRoundEmbedding hk (f p) ε r δ₁ θ data q) = f p - ε + τ ∧
+                    Attachment.ManifoldHandle.handleRoundEmbedding hk (f p) ε r δ₁ θ data q = Φ ((z.1, z.2.val), τ) ∧
+                    Φ.symm (Attachment.ManifoldHandle.handleRoundEmbedding hk (f p) ε r δ₁ θ data q) = ((z.1, z.2.val), τ) ∧
+                    f (Attachment.ManifoldHandle.handleRoundEmbedding hk (f p) ε r δ₁ θ data q) = f p - ε + τ ∧
                     1 - Real.sqrt (1 - 2 * τ / (2 * ε + r ^ 2 * ‖z.2.val‖ ^ 2)) = s.val) := by
-  let data : MorseChart n k hk (f p) I f := morseChart I f hf p (f p) k hk hnd hindex rfl
+  let data : Attachment.ManifoldHandle.MorseChart n k hk (f p) I f := Attachment.ManifoldHandle.morseChart I f hf p (f p) k hk hnd hindex rfl
   have hdata : data.p = p := by
-    simp only [data, morseChart]
+    simp only [data, Attachment.ManifoldHandle.morseChart]
   let ρ : ℝ := min data.R data.smoothRadius
   have hρ : 0 < ρ := lt_min data.radius_pos data.smoothRadius_pos
   let ε : ℝ := ρ ^ 2 / 32
@@ -101,13 +101,13 @@ private theorem exists_cocore_collar_of_isNondegenerateCriticalPointAt
 
 end
 
-end DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+end DifferentialGeometry.Topology.Morse
 
 namespace DifferentialGeometry.Topology.Morse
 
-open CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 open DifferentialGeometry.Topology.Handle
-open ManifoldCellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 
 noncomputable section
 

@@ -13,8 +13,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Metric Set Module MeasureTheory
-open DifferentialGeometry.Integral.Measure (paramDensity paramGramMatrix paramGramMatrix_apply
-  modelHaar riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric (paramDensity paramGramMatrix paramGramMatrix_apply)
+open DifferentialGeometry.Analysis.Integration.Measure.Chart (modelHaar)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 open scoped Manifold ContDiff RealInnerProductSpace ENNReal Topology Matrix
 open scoped EuclideanSpace
 
@@ -194,7 +195,7 @@ private theorem paramGramMatrix_graphParam {v : EuclideanSpace ℝ (Fin (n + 1))
     paramGramMatrix (I := 𝓡 n) (roundMetric (E := EuclideanSpace ℝ (Fin (n + 1))) (n := n))
         (graphParam hv R) y =
       Matrix.gram ℝ (fun i => fderiv ℝ (graphMap R) y
-        (Tensor.Coordinates.chartModelBasis (EuclideanSpace ℝ (Fin n)) i)) := by
+        (Analysis.Multilinear.Coordinates.chartModelBasis (EuclideanSpace ℝ (Fin n)) i)) := by
   ext i j
   rw [paramGramMatrix_apply, roundMetric_inner, dIncl_mfderiv_graphParam hv R hy,
     dIncl_mfderiv_graphParam hv R hy, Matrix.gram_apply]
@@ -202,13 +203,13 @@ private theorem paramGramMatrix_graphParam {v : EuclideanSpace ℝ (Fin (n + 1))
 private theorem sqrt_det_gram_le_paramDensity_graphParam {v : EuclideanSpace ℝ (Fin (n + 1))}
     (hv : ‖v‖ = 1) (R : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ)
     {y : EuclideanSpace ℝ (Fin n)} (hy : ‖y‖ < 1) :
-    Real.sqrt (Matrix.gram ℝ (Tensor.Coordinates.chartModelBasis (EuclideanSpace ℝ (Fin n)))).det ≤
+    Real.sqrt (Matrix.gram ℝ (Analysis.Multilinear.Coordinates.chartModelBasis (EuclideanSpace ℝ (Fin n)))).det ≤
       paramDensity (I := 𝓡 n) (roundMetric (E := EuclideanSpace ℝ (Fin (n + 1))) (n := n))
         (graphParam hv R) y := by
   classical
-  rw [DifferentialGeometry.Integral.Measure.paramDensity_apply, paramGramMatrix_graphParam hv R hy]
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Parametric.paramDensity_apply, paramGramMatrix_graphParam hv R hy]
   apply Real.sqrt_le_sqrt
-  set b := Tensor.Coordinates.chartModelBasis (EuclideanSpace ℝ (Fin n))
+  set b := Analysis.Multilinear.Coordinates.chartModelBasis (EuclideanSpace ℝ (Fin n))
   set L := fderiv ℝ (graphMap R) y
   have hL : ∀ u, ‖u‖ ≤ ‖L u‖ := norm_le_norm_fderiv_graphMap R hy
   have hinj : LinearMap.ker (L : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin (n + 1))) =
@@ -246,12 +247,12 @@ private theorem volume_ball_le_of_graph {v : EuclideanSpace ℝ (Fin (n + 1))} (
     (volume : Measure (EuclideanSpace ℝ (Fin n))) (ball 0 1) ≤
       riemannianVolumeMeasure (I := 𝓡 n) (M := sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
         (roundMetric (E := EuclideanSpace ℝ (Fin (n + 1))) (n := n)) univ := by
-  set b := Tensor.Coordinates.chartModelBasis (EuclideanSpace ℝ (Fin n))
+  set b := Analysis.Multilinear.Coordinates.chartModelBasis (EuclideanSpace ℝ (Fin n))
   have hvol : (volume : Measure (EuclideanSpace ℝ (Fin n))) =
       ENNReal.ofReal (Real.sqrt (Matrix.gram ℝ b).det) •
         modelHaar (E := EuclideanSpace ℝ (Fin n)) := by
     have h :=
-      DifferentialGeometry.Integral.Measure.addHaar_withDensity_sqrt_det_gramMatrix_eq_volume b
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.addHaar_withDensity_sqrt_det_gramMatrix_eq_volume b
     rw [← h, modelHaar, withDensity_const]
     rfl
   rw [hvol, smul_apply, smul_eq_mul, ← setLIntegral_const]
@@ -267,7 +268,7 @@ private theorem volume_ball_le_of_graph {v : EuclideanSpace ℝ (Fin (n + 1))} (
     _ = riemannianVolumeMeasure (I := 𝓡 n) (M := sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
           (roundMetric (E := EuclideanSpace ℝ (Fin (n + 1))) (n := n))
           (graphParam hv R '' ball 0 1) :=
-        (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_image_eq
+        (DifferentialGeometry.Analysis.Integration.Measure.Parametric.riemannianVolumeMeasure_image_eq
           (I := 𝓡 n) (M := sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
           (roundMetric (E := EuclideanSpace ℝ (Fin (n + 1))) (n := n)) isOpen_ball
           measurableSet_ball Subset.rfl (contMDiffOn_graphParam hv R)

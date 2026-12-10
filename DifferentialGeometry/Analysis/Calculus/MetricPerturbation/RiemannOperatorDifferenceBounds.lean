@@ -13,18 +13,18 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Curvature
+namespace DifferentialGeometry.Analysis.Calculus.MetricPerturbation
 
-open DifferentialGeometry.Integral.L2
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -34,8 +34,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance
-    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
-    (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
+    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b)]
+    (b : M) : NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
@@ -84,8 +84,8 @@ private lemma riemann_difference_square_scalar_bound
     _ = C ^ 2 * vv * ww * uu := by
       rw [Real.sq_sqrt hv, Real.sq_sqrt hw, Real.sq_sqrt hu]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ)
@@ -93,15 +93,15 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ max δ₀ 0)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
         (_htie : ∀ (x : M) (v w : TangentSpace I x),
           g₁.inner x v w = g₀.inner x v w +
             ccTensorBilinSymm (I := I) g₀ P x v w)
         (x : M),
         (∑ j ∈ Finset.range 3,
             (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-            ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+            ‖(CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
           ∀ v w u : TangentSpace I x,
             g₀.inner x
                 (riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u -
@@ -159,24 +159,24 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
       show covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) Y X Z x = A2 from rfl]
     abel
   let instTens3 : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 3 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   set Np : ℝ :=
     (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + 1) I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + 1)
-    ‖(iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x‖) with hNp_def
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + 1)
+    ‖(CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x‖) with hNp_def
   have hNp_nn : 0 ≤ Np := by rw [hNp_def]; exact norm_nonneg _
   have hNp_le_B : Np ≤ B := by
     have hsum_terms : ∀ j ∈ Finset.range 3, (0 : ℝ) ≤
         (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-          Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-        ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖) := by
+          DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+        ‖(CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖) := by
       intro j _
       let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-      exact norm_nonneg ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+      exact norm_nonneg ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)
     have h1mem : (1 : ℕ) ∈ Finset.range 3 := by decide
     exact le_trans (Finset.single_le_sum hsum_terms h1mem) henv
-  have hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P)
+  have hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P)
     (max δ 0) := by
     intro y a b
     refine le_trans (hδ y a b) ?_
@@ -191,8 +191,8 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
   have hδ'_le : max δ 0 ≤ m := max_le hδ_le hm0
   have hδ'_nn : 0 ≤ max δ 0 := le_max_right _ _
   have hconn0 : ∀ a b : TangentSpace I x,
-      Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a b)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x a b)) ≤
+      Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x a b)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x a b)) ≤
         C0 * Np * Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) := by
     intro a b
     exact hC0 g₁ P htie hδ'_le hδ'_nn hδ' x a b
@@ -210,24 +210,24 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
   have hA2_bd : Real.sqrt (g₀.inner x A2 A2) ≤ CA * Sw * Sv * Su := by
     exact hCA g₁ P hδ_le hδ htie x henv w v u
   have hconnectionDifference :
-      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ =
+      DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ =
         CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
           (leviCivitaConnection (I := I) g₀) := by
     exact
       (connectionDifference_eq_difference (I := I) g₀ g₁)
-  have hS1_eq : S1 = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u w := by
+  have hS1_eq : S1 = DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u w := by
     rw [hS1_def]
     change CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
         (Z x) (Y x) = _
     rw [hZx, hYx, ← hconnectionDifference]
-  have hS2_eq : S2 = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v := by
+  have hS2_eq : S2 = DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x u v := by
     rw [hS2_def]
     change CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
         (Z x) (X x) = _
     rw [hZx, hXx, ← hconnectionDifference]
-  have hQ1_eq : Q1 = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x S1 v := by
+  have hQ1_eq : Q1 = DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x S1 v := by
     rw [hQ1_def, ← hconnectionDifference, hXx]
-  have hQ2_eq : Q2 = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x S2 w := by
+  have hQ2_eq : Q2 = DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x S2 w := by
     rw [hQ2_def, ← hconnectionDifference, hYx]
   have hQ1_bd : Real.sqrt (g₀.inner x Q1 Q1) ≤ (C0 ^ 2 * B ^ 2) * Sv * Sw * Su := by
     rw [hQ1_eq]
@@ -241,8 +241,8 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
     have hS2_bd : Real.sqrt (g₀.inner x S2 S2) ≤ C0 * Np * Su * Sv := by
       rw [hS2_eq]
       exact hconn0 u v
-    calc Real.sqrt (g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x S2 w)
-          (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x S2 w))
+    calc Real.sqrt (g₀.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x S2 w)
+          (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x S2 w))
         ≤ (C0 ^ 2 * B ^ 2) * Sw * Sv * Su := by
           exact riemann_difference_composition_scalar_bound C0 Np B Sw Sv Su _ _
             hC0_nn hNp_nn hNp_le_B hSw_nn hSv_nn hSu_nn hS2_bd (hconn0 S2 w)
@@ -261,8 +261,8 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
     Kc (metric_inner_self_nonneg (I := I) (M := M) g₀ x (R1 - R0))
     hg0vv_nn hg0ww_nn hg0uu_nn hKc_nn hRsub_bd
 
-end Curvature
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Calculus.MetricPerturbation
 
 end

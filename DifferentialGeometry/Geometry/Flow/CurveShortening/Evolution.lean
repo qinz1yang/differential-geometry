@@ -16,6 +16,8 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.MovingCurve
 public import Mathlib.Algebra.Ring.IsFormallyReal
 
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
 public section
 
 noncomputable section
@@ -23,11 +25,11 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -104,7 +106,7 @@ private theorem ds_eq_curve (g : ℝ → SmoothRiemannianMetric I M)
 
 end CurveMap
 
-variable [hBoundary : I.Boundaryless] {D : RealTimeInterval} {a b s u : ℝ}
+variable [hBoundary : I.Boundaryless] {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 include hBoundary
 
 theorem tangent_curvature_geometry (g : ℝ → SmoothRiemannianMetric I M)
@@ -129,7 +131,7 @@ theorem tangent_curvature_geometry (g : ℝ → SmoothRiemannianMetric I M)
     CurveMap.Ds_eq_curve, CurveMap.curvatureSq_eq_curve] using h
 
 omit [SigmaCompactSpace M] in
-theorem riemannVector_eq_riemannOp (G : SolutionFamily (I := I) (M := M))
+theorem riemannVector_eq_riemannOp (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (p : M) (A V W : TangentSpace I p) :
     riemannVector G t p A V W =
       riemannOp (leviCivitaConnection (G.metric t)) p A V W := by
@@ -137,13 +139,13 @@ theorem riemannVector_eq_riemannOp (G : SolutionFamily (I := I) (M := M))
       (leviCivitaConnection (G.metric t)) ∞ :=
     leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (G.metric t)
   change connectionRiemannCurvatureField (G.connection t)
-      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p A)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V))
-      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p W)) p = _
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p A)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V))
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p W)) p = _
   exact connectionRiemannCurvatureField_tangentConst_eq_riemannOp (I := I)
     (cov := leviCivitaConnection (G.metric t)) hcov p A V W
 
 omit [SigmaCompactSpace M] in
-theorem riemann_pair_eq_rm04 (G : SolutionFamily (I := I) (M := M))
+theorem riemann_pair_eq_rm04 (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (p : M) (A V : TangentSpace I p) :
     (G.metric t).inner p (riemannVector G t p A V V) A =
       (G.rm04At t p) (vec4 A V V A) := by
@@ -205,7 +207,7 @@ theorem CurveMap.normSq_normalCurvatureDerivative (g : ℝ → SmoothRiemannianM
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem CurveMap.Ds_curvatureVector_slice_contMDiff
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (t : ℝ) (ht : t ∈ J) :
@@ -282,7 +284,7 @@ theorem CurveMap.ds_ds_normSq (g : ℝ → SmoothRiemannianMetric I M)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem CurveMap.ds_ds_curvatureSq_eq (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (x t : ℝ) (ht : t ∈ J) :
@@ -348,7 +350,7 @@ theorem CurveMap.contDiffWithinAt_ricciTangent_slice
 
 omit [SigmaCompactSpace M] in
 theorem CurveMap.inner_riemannVector_eq_rm04
-    (G : SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
     (A B Z W : TangentSpace I p) :
     (G.metric t).inner p (riemannVector G t p A B Z) W =
       G.rm04At t p (vec4 A B Z W) := by
@@ -368,9 +370,9 @@ theorem CurveMap.inner_riemannVector_eq_rm04
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 theorem CurveMap.Ds_add (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M)
     (V W : c.Field (I := I)) (x t : ℝ)
-    (hV : DifferentiableAt ℝ (chartRepAt (I := I) (fun y : ℝ => c.lift y t)
+    (hV : DifferentiableAt ℝ (CovariantDerivativeAlong.chartRepAt (I := I) (fun y : ℝ => c.lift y t)
       (fun y : ℝ => V y t) x) x)
-    (hW : DifferentiableAt ℝ (chartRepAt (I := I) (fun y : ℝ => c.lift y t)
+    (hW : DifferentiableAt ℝ (CovariantDerivativeAlong.chartRepAt (I := I) (fun y : ℝ => c.lift y t)
       (fun y : ℝ => W y t) x) x) :
     c.Ds g (fun y r => V y r + W y r) x t = c.Ds g V x t + c.Ds g W x t := by
   have h := covDerivAlong_add (I := I) (g t) (fun y : ℝ => c.lift y t)
@@ -382,7 +384,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 theorem CurveMap.Ds_smulFun (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M)
     (V : c.Field (I := I)) (a : ℝ → ℝ → ℝ) (x t : ℝ)
     (ha : DifferentiableAt ℝ (fun y : ℝ => a y t) x)
-    (hV : DifferentiableAt ℝ (chartRepAt (I := I) (fun y : ℝ => c.lift y t)
+    (hV : DifferentiableAt ℝ (CovariantDerivativeAlong.chartRepAt (I := I) (fun y : ℝ => c.lift y t)
       (fun y : ℝ => V y t) x) x) :
     c.Ds g (fun y r => a y r • V y r) x t =
       (c.ds g a x t) • V x t + a x t • c.Ds g V x t := by
@@ -394,7 +396,7 @@ theorem CurveMap.Ds_smulFun (g : ℝ → SmoothRiemannianMetric I M) (c : CurveM
 
 theorem CurveMap.ds_ds_curvatureSq_sub_normSq_normalCurvatureDerivative
     (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (hJun : UniqueDiffOn ℝ J)
     (c : CurveMap M) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (x t : ℝ) (ht : t ∈ J) :
@@ -413,7 +415,7 @@ theorem CurveMap.ds_ds_curvatureSq_sub_normSq_normalCurvatureDerivative
   ring
 
 omit [SigmaCompactSpace M] hBoundary in
-theorem nablaRicci_vec3 (G : SolutionFamily (I := I) (M := M))
+theorem nablaRicci_vec3 (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : ℝ) (p : M) (A V Z : TangentSpace I p) :
     nablaRicci G t p A V Z =
       (totalNabla0SFun 2 (G.connection t) (G.ricci t) p) (vec3 A V Z) := by
@@ -688,4 +690,4 @@ theorem CurveMap.derivWithin_curvatureSq_le_regularized
   field_simp
   nlinarith [hcs, hp1, hp2, hp3, hp4, hknn, hksq]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Flow.CurveShortening

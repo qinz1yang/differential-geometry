@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainWitness
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
 universe u
@@ -21,7 +21,7 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def DecompositionCertificate.EdgeCircleFibreCompatible
-    {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+    {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (D : DecompositionCertificate W E) : Prop :=
   ∀ e (z : Circle), ∃ b : D.circ.Base,
     (D.edgeCircle e).piece.map ''
@@ -31,7 +31,7 @@ def DecompositionCertificate.EdgeCircleFibreCompatible
 namespace Decomposition
 
 theorem strongCertificateOfAdapted_edgeCircleFibreCompatible
-    {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+    {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
     (Pr : PreparedGraphManifoldRows W E) (safe : SafeNeighbourhoods Pr.rows)
     (A : AdaptedEdgeRimWithLocalCorners Pr safe) :
     (strongCertificateOfAdapted Pr safe A).1.EdgeCircleFibreCompatible := by
@@ -66,9 +66,9 @@ theorem strongCertificateOfAdapted_edgeCircleFibreCompatible
 end Decomposition
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Sphere
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
-def spherePrepared : PreparedGraphManifoldRows sphereW (BoundaryTori.empty sphereW) :=
+def spherePrepared : PreparedGraphManifoldRows sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) :=
   (exists_prepared (sphereRowsW sphereJunctions)).choose
 
 theorem spherePrepared_rows : spherePrepared.rows = sphereRowsW sphereJunctions :=
@@ -86,7 +86,7 @@ def sphereVertices : VertexLayer sphereW :=
 def sphereVertexLink : VertexModelLink spherePrepared.rows sphereVertices :=
   (exists_vertexLayer_portLayer spherePrepared.rows).choose_spec.choose
 
-def spherePorts : PortLayer sphereW (BoundaryTori.empty sphereW) sphereVertices :=
+def spherePorts : PortLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereVertices :=
   (exists_vertexLayer_portLayer spherePrepared.rows).choose_spec.choose_spec.choose
 
 theorem spherePortLink : PortModelLink spherePrepared.rows sphereVertexLink
@@ -98,7 +98,7 @@ def sphereSeams : SeamLayer sphereW sphereVertices sphereAdapted.circ :=
     sphereAdapted.circ spherePorts spherePortLink
     sphereSafe.shared sphereSafe.shared_safe).choose
 
-def sphereFaces : FaceLayer sphereW (BoundaryTori.empty sphereW) sphereVertices
+def sphereFaces : FaceLayer sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) sphereVertices
   sphereSeams spherePorts :=
   (exists_seams_faces spherePrepared.rows sphereVertices sphereVertexLink
     sphereAdapted.circ spherePorts spherePortLink
@@ -119,7 +119,7 @@ def sphereArcs : ArcLayer sphereW sphereAdapted.edges sphereAdapted.circ
     sphereSeamFacesLink (sphereAdapted.handleEndLayer sphereVertexLink
     sphereSeamFacesLink)).some
 
-def sphereCertificate : StrongCertificate sphereW (BoundaryTori.empty sphereW) :=
+def sphereCertificate : StrongCertificate sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) :=
   strongCertificateOfAdapted spherePrepared sphereSafe sphereAdapted
 
 theorem sphereCertificate_eq_strongCertificateOfRemainingLabelled : sphereCertificate =
@@ -128,7 +128,7 @@ theorem sphereCertificate_eq_strongCertificateOfRemainingLabelled : sphereCertif
       spherePorts sphereAdapted sphereSeams sphereFaces sphereSeamFacesLink
       sphereArcs := rfl
 
-theorem sphereRows : Nonempty (StrongCertificate sphereW (BoundaryTori.empty sphereW)) :=
+theorem sphereRows : Nonempty (StrongCertificate sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW)) :=
   exists_strongCertificate_of_rows (sphereRowsW sphereJunctions)
 
 theorem sphereCertificate_circ : sphereCertificate.1.circ = sphereAdapted.circ := rfl
@@ -216,4 +216,4 @@ theorem sphereCertificate_zeroEdgeCircles : sphereCertificate.1.edgeCircleCount 
   rw [h, spherePrepared_rows]
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Sphere
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

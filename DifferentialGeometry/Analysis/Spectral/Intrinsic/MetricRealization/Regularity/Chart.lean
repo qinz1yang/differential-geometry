@@ -55,8 +55,6 @@ import all Mathlib.Topology.Order.Real
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -64,20 +62,17 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Regularity
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev.Tensor
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.Tensor
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -95,93 +90,93 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 omit [NeZero (Module.finrank ℝ E)] in
 theorem resolvent_eigenvalue_inv_eq_one_add_lambda
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
-    (i.fst.val)⁻¹ = 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
+    (i.fst.val)⁻¹ = 1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i := by
   have hμ_ne : i.fst.val ≠ 0 := i.fst.val_ne_zero
-  change (i.fst.val)⁻¹ = 1 + Laplacian.laplacianEigenvalueOf i.fst.val
-  rw [Laplacian.laplacianEigenvalueOf]
+  change (i.fst.val)⁻¹ = 1 + Scalar.Spectrum.laplacianEigenvalueOf i.fst.val
+  rw [Scalar.Spectrum.laplacianEigenvalueOf]
   field_simp
   ring
 
 def eigenbasisVec (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     TensorL2 r s g :=
-  tensorResolventEigenbasisVec (I := I) (M := M)
+  Tensor.Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i
 
 private lemma eigenbasisVec_norm_eq_one (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     ‖eigenbasisVec (I := I) (M := M) g r s i‖ = 1 :=
-  (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
+  (Tensor.Spectrum.tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
     (g := g) (r := r) (s := s)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)).norm_eq_one i
 
 def eigenvectorComp (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) : EuclN → ℝ :=
   fun y =>
     ((tensorL2ChartComponent (I := I) (M := M) g r s
         (eigenbasisVec (I := I) (M := M) g r s i) α P₀ :
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
 
 lemma eigenvectorComp_eq_eigenvectorChartComponentFun (g : SmoothRiemannianMetric I M)
-    (r s : ℕ) (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
+    (r s : ℕ) (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     eigenvectorComp (I := I) (M := M) g r s i α P₀ =
-      eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀ := rfl
+      Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀ := rfl
 
 private lemma eigenvectorComp_memWkp (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)
-    (k : ℕ) (α : M) (P₀ : TensorCompIdx (E := E) r s) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (k : ℕ) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     MemWkp (d := Module.finrank ℝ E) (2 * k) 2
       (eigenvectorComp (I := I) (M := M) g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α) := by
   rw [eigenvectorComp_eq_eigenvectorChartComponentFun]
-  exact eigenvector_chartComponent_memWkp_arbitrary
+  exact Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.eigenvector_chartComponent_memWkp_arbitrary
     (I := I) (M := M) g r s i (2 * k) α P₀
 
 private lemma eigenvectorComp_wkpNorm_le_weight (g : SmoothRiemannianMetric I M)
-    (r s : ℕ) (k : ℕ) (α : M) (P₀ : TensorCompIdx (E := E) r s) :
+    (r s : ℕ) (k : ℕ) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
+      ∀ i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
             (eigenvectorComp (I := I) (M := M) g r s i α P₀)
             (chartTargetEuclid (I := I) (M := M) α) ≤
           ENNReal.ofReal
-            (C * tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ)) := by
+            (C * Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ)) := by
   classical
   obtain ⟨C, hC_nn, hC_bd⟩ :=
-    eigenvector_chartComponent_wkpNorm_arbitrary
+    Tensor.EllipticBridge.EigenvectorWeakSolution.Component.eigenvector_chartComponent_wkpNorm_arbitrary
       (I := I) (M := M) g r s (2 * k) α P₀
   refine ⟨C, hC_nn, fun i => ?_⟩
   have h := hC_bd i
   rw [eigenvectorComp_eq_eigenvectorChartComponentFun]
-  have h_norm_one : ‖tensorResolventEigenbasisVec (I := I) (M := M)
+  have h_norm_one : ‖Tensor.Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i‖ = 1 :=
     eigenbasisVec_norm_eq_one (I := I) (M := M) g r s i
   rw [h_norm_one, _root_.ENNReal.ofReal_one, mul_one] at h
   refine h.trans (le_of_eq ?_)
   congr 1
   rw [show (2 * k) + 1 = 2 * k + 1 from rfl]
-  have h_inv : (i.fst.val)⁻¹ = 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
+  have h_inv : (i.fst.val)⁻¹ = 1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i :=
     resolvent_eigenvalue_inv_eq_one_add_lambda (I := I) (M := M) g r s i
   rw [h_inv]
-  have h_base_nn : (0 : ℝ) ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
+  have h_base_nn : (0 : ℝ) ≤ 1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i := by
     have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
-  rw [tensorSobolevWeight, ← Real.rpow_natCast (1 + TensorEigenIdx.lambda (I := I) (M := M) i)
+  rw [Tensor.SobolevScale.tensorSobolevWeight, ← Real.rpow_natCast (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i)
     (2 * k + 1)]
 
 open Classical in
 private def eigenFinsetSeq (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    [Encodable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)]
-    (n : ℕ) : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :=
+    [Encodable (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)]
+    (n : ℕ) : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :=
   (Finset.range n).biUnion
     (fun m => (Encodable.decode₂
-      (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) m).toFinset)
+      (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) m).toFinset)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma eigenFinsetSeq_monotone (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    [Encodable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)] :
+    [Encodable (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)] :
     Monotone (eigenFinsetSeq (I := I) (M := M) g r s) := by
   classical
   intro a b hab
@@ -190,8 +185,8 @@ private lemma eigenFinsetSeq_monotone (g : SmoothRiemannianMetric I M) (r s : �
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma eigenFinsetSeq_mem (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    [Encodable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)]
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    [Encodable (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)]
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     ∃ n, i ∈ eigenFinsetSeq (I := I) (M := M) g r s n := by
   classical
   refine ⟨Encodable.encode i + 1, ?_⟩
@@ -202,60 +197,60 @@ private lemma eigenFinsetSeq_mem (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
 private def ellOneCoeff (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : TensorL2 r s g) (C : ℝ) (k : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) : ℝ :=
-  |spectralCoeff (I := I) (M := M) g r s u i| *
-    (C * tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ))
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) : ℝ :=
+  |Reconstruction.spectralCoeff (I := I) (M := M) g r s u i| *
+    (C * Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ))
 
 private lemma ellOneCoeff_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : TensorL2 r s g) {C : ℝ} (hC : 0 ≤ C) (k : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     0 ≤ ellOneCoeff (I := I) (M := M) g r s u C k i := by
   unfold ellOneCoeff
-  have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ) :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i _
-  have hc : 0 ≤ |spectralCoeff (I := I) (M := M) g r s u i| := abs_nonneg _
+  have hw : 0 ≤ Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ) :=
+    Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i _
+  have hc : 0 ≤ |Reconstruction.spectralCoeff (I := I) (M := M) g r s u i| := abs_nonneg _
   positivity
 
 private lemma ellOneCoeff_summable (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (u : TensorL2 r s g) (h_mem : MemAllTensorHs (I := I) (M := M) g r s u)
-    (h_tail : EigenvalueTailSummable (I := I) (M := M) g r s)
+    (u : TensorL2 r s g) (h_mem : Reconstruction.MemAllTensorHs (I := I) (M := M) g r s u)
+    (h_tail : Reconstruction.EigenvalueTailSummable (I := I) (M := M) g r s)
     (C : ℝ) (k : ℕ) :
     Summable (ellOneCoeff (I := I) (M := M) g r s u C k) := by
-  have h := spectralCoeff_weightedPow_summable (I := I) (M := M) g r s u h_mem h_tail
+  have h := Reconstruction.spectralCoeff_weightedPow_summable (I := I) (M := M) g r s u h_mem h_tail
     (2 * k + 1)
   have h_eq :
       ellOneCoeff (I := I) (M := M) g r s u C k =
         fun i => C *
-          (|spectralCoeff (I := I) (M := M) g r s u i| *
-            tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ)) := by
+          (|Reconstruction.spectralCoeff (I := I) (M := M) g r s u i| *
+            Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ)) := by
     funext i; unfold ellOneCoeff; ring
   rw [h_eq]
   exact h.mul_left C
 
 private def partialSumFun (g : SmoothRiemannianMetric I M) (r s' : ℕ)
-    (u : TensorL2 r s' g) (α : M) (P₀ : TensorCompIdx (E := E) r s')
-    (s : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')) :
+    (u : TensorL2 r s' g) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s')
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s')) :
     EuclN → ℝ :=
   fun y => ∑ i ∈ s,
-    spectralCoeff (I := I) (M := M) g r s' u i *
+    Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i *
       eigenvectorComp (I := I) (M := M) g r s' i α P₀ y
 
 private lemma scaledEigenvectorComp_memWkp (g : SmoothRiemannianMetric I M)
     (r s' : ℕ) (u : TensorL2 r s' g) (k : ℕ) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s')
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s') :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s')
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s') :
     MemWkp (d := Module.finrank ℝ E) (2 * k) 2
-      (fun y => spectralCoeff (I := I) (M := M) g r s' u i *
+      (fun y => Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i *
         eigenvectorComp (I := I) (M := M) g r s' i α P₀ y)
       (chartTargetEuclid (I := I) (M := M) α) :=
   MemWkp.const_smul (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (eigenvectorComp_memWkp (I := I) (M := M) g r s' i k α P₀)
-    (spectralCoeff (I := I) (M := M) g r s' u i)
+    (Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i)
 
 private lemma partialSumFun_memWkp (g : SmoothRiemannianMetric I M) (r s' : ℕ)
-    (u : TensorL2 r s' g) (k : ℕ) (α : M) (P₀ : TensorCompIdx (E := E) r s')
-    (s : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')) :
+    (u : TensorL2 r s' g) (k : ℕ) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s')
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s')) :
     MemWkp (d := Module.finrank ℝ E) (2 * k) 2
       (partialSumFun (I := I) (M := M) g r s' u α P₀ s)
       (chartTargetEuclid (I := I) (M := M) α) :=
@@ -264,15 +259,15 @@ private lemma partialSumFun_memWkp (g : SmoothRiemannianMetric I M) (r s' : ℕ)
     (fun i _ => scaledEigenvectorComp_memWkp (I := I) (M := M) g r s' u k α P₀ i)
 
 private lemma partialSumFun_wkpNorm_le (g : SmoothRiemannianMetric I M) (r s' : ℕ)
-    (u : TensorL2 r s' g) (k : ℕ) (α : M) (P₀ : TensorCompIdx (E := E) r s')
+    (u : TensorL2 r s' g) (k : ℕ) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s')
     {C : ℝ} (hC : 0 ≤ C)
-    (hC_bd : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s',
+    (hC_bd : ∀ i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s',
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
           (eigenvectorComp (I := I) (M := M) g r s' i α P₀)
           (chartTargetEuclid (I := I) (M := M) α) ≤
         ENNReal.ofReal
-          (C * tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ)))
-    (s : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')) :
+          (C * Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ)))
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s')) :
     iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
         (partialSumFun (I := I) (M := M) g r s' u α P₀ s)
         (chartTargetEuclid (I := I) (M := M) α) ≤
@@ -280,7 +275,7 @@ private lemma partialSumFun_wkpNorm_le (g : SmoothRiemannianMetric I M) (r s' : 
   classical
   have h_open := chartTargetEuclid_isOpen (I := I) (M := M) α
   have h := wkpNorm_finset_sum_le (d := Module.finrank ℝ E) h_open s
-    (fun i => fun y => spectralCoeff (I := I) (M := M) g r s' u i *
+    (fun i => fun y => Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i *
       eigenvectorComp (I := I) (M := M) g r s' i α P₀ y)
     (fun i _ => scaledEigenvectorComp_memWkp (I := I) (M := M) g r s' u k α P₀ i)
     (fun i => ellOneCoeff (I := I) (M := M) g r s' u C k i)
@@ -293,10 +288,10 @@ private lemma partialSumFun_wkpNorm_le (g : SmoothRiemannianMetric I M) (r s' : 
     have h_smul := wkpNorm_const_smul (d := Module.finrank ℝ E)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) h_open
       (eigenvectorComp_memWkp (I := I) (M := M) g r s' i k α P₀)
-      (spectralCoeff (I := I) (M := M) g r s' u i)
+      (Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i)
     rw [h_smul]
-    have h_enorm : ‖spectralCoeff (I := I) (M := M) g r s' u i‖ₑ =
-        ENNReal.ofReal |spectralCoeff (I := I) (M := M) g r s' u i| := by
+    have h_enorm : ‖Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i‖ₑ =
+        ENNReal.ofReal |Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i| := by
       rw [Real.eNorm_eq_ofReal_abs]
     rw [h_enorm]
     refine (mul_le_mul_of_nonneg_left (hC_bd i) (zero_le)).trans (le_of_eq ?_)
@@ -305,8 +300,8 @@ private lemma partialSumFun_wkpNorm_le (g : SmoothRiemannianMetric I M) (r s' : 
 
 open Classical in
 private lemma partialSumFun_sub_of_subset (g : SmoothRiemannianMetric I M)
-    (r s' : ℕ) (u : TensorL2 r s' g) (α : M) (P₀ : TensorCompIdx (E := E) r s')
-    {s t : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')}
+    (r s' : ℕ) (u : TensorL2 r s' g) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s')
+    {s t : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s')}
     (hst : s ⊆ t) :
     (fun y => partialSumFun (I := I) (M := M) g r s' u α P₀ t y -
         partialSumFun (I := I) (M := M) g r s' u α P₀ s y) =
@@ -318,17 +313,17 @@ private lemma partialSumFun_sub_of_subset (g : SmoothRiemannianMetric I M)
 
 private lemma partialSumFun_wkpNorm_sub_le (g : SmoothRiemannianMetric I M)
     (r s' : ℕ) (u : TensorL2 r s' g)
-    (h_mem : MemAllTensorHs (I := I) (M := M) g r s' u)
-    (h_tail : EigenvalueTailSummable (I := I) (M := M) g r s')
-    (k : ℕ) (α : M) (P₀ : TensorCompIdx (E := E) r s')
+    (h_mem : Reconstruction.MemAllTensorHs (I := I) (M := M) g r s' u)
+    (h_tail : Reconstruction.EigenvalueTailSummable (I := I) (M := M) g r s')
+    (k : ℕ) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s')
     {C : ℝ} (hC : 0 ≤ C)
-    (hC_bd : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s',
+    (hC_bd : ∀ i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s',
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
           (eigenvectorComp (I := I) (M := M) g r s' i α P₀)
           (chartTargetEuclid (I := I) (M := M) α) ≤
         ENNReal.ofReal
-          (C * tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ)))
-    {s t : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')}
+          (C * Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ)))
+    {s t : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s')}
     (hst : s ⊆ t) :
     iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
         (fun y => partialSumFun (I := I) (M := M) g r s' u α P₀ t y -
@@ -351,55 +346,55 @@ private lemma partialSumFun_wkpNorm_sub_le (g : SmoothRiemannianMetric I M)
   linarith
 
 private def partialSumLp (g : SmoothRiemannianMetric I M) (r s' : ℕ)
-    (u : TensorL2 r s' g) (α : M) (P₀ : TensorCompIdx (E := E) r s')
-    (s : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')) :
+    (u : TensorL2 r s' g) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s')
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s')) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-  ∑ i ∈ s, spectralCoeff (I := I) (M := M) g r s' u i •
+  ∑ i ∈ s, Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i •
     tensorL2ChartComponent (I := I) (M := M) g r s'
       (eigenbasisVec (I := I) (M := M) g r s' i) α P₀
 
 private lemma partialSumLp_coeFn (g : SmoothRiemannianMetric I M) (r s' : ℕ)
-    (u : TensorL2 r s' g) (α : M) (P₀ : TensorCompIdx (E := E) r s')
-    (s : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')) :
+    (u : TensorL2 r s' g) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s')
+    (s : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s')) :
     ((partialSumLp (I := I) (M := M) g r s' u α P₀ s :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       partialSumFun (I := I) (M := M) g r s' u α P₀ s := by
   classical
-  have h_sum := coeFn_finsetSum_chartL2 (I := I) (M := M) α s
-    (fun i => spectralCoeff (I := I) (M := M) g r s' u i •
+  have h_sum := Tensor.EllipticBridge.ChartTransition.coeFn_finsetSum_chartL2 (I := I) (M := M) α s
+    (fun i => Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i •
       tensorL2ChartComponent (I := I) (M := M) g r s'
         (eigenbasisVec (I := I) (M := M) g r s' i) α P₀)
   refine h_sum.trans ?_
   have h_each : ∀ i ∈ s,
-      ((spectralCoeff (I := I) (M := M) g r s' u i •
+      ((Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i •
           tensorL2ChartComponent (I := I) (M := M) g r s'
             (eigenbasisVec (I := I) (M := M) g r s' i) α P₀ :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
-        fun y => spectralCoeff (I := I) (M := M) g r s' u i *
+        fun y => Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i *
           eigenvectorComp (I := I) (M := M) g r s' i α P₀ y := by
     intro i _
-    have h := Lp.coeFn_smul (spectralCoeff (I := I) (M := M) g r s' u i)
+    have h := Lp.coeFn_smul (Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i)
       (tensorL2ChartComponent (I := I) (M := M) g r s'
         (eigenbasisVec (I := I) (M := M) g r s' i) α P₀)
     filter_upwards [h] with y hy
     rw [hy]
     rfl
-  have h_fin := finsetSum_ae_eq (I := I) (M := M) α s h_each
+  have h_fin := Tensor.EllipticBridge.ChartTransition.finsetSum_ae_eq (I := I) (M := M) α s h_each
   refine h_fin.trans (Filter.EventuallyEq.of_eq ?_)
   rfl
 
 private lemma partialSumLp_tendsto (g : SmoothRiemannianMetric I M) (r s' : ℕ)
-    [Encodable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')]
-    (u : TensorL2 r s' g) (α : M) (P₀ : TensorCompIdx (E := E) r s') :
+    [Encodable (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s')]
+    (u : TensorL2 r s' g) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s') :
     Filter.Tendsto
       (fun n => partialSumLp (I := I) (M := M) g r s' u α P₀
         (eigenFinsetSeq (I := I) (M := M) g r s' n))
       Filter.atTop
       (𝓝 (tensorL2ChartComponent (I := I) (M := M) g r s' u α P₀)) := by
   classical
-  set b := tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
+  set b := Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
     (g := g) (r := r) (s := s')
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s')
     with hb_def
@@ -408,15 +403,15 @@ private lemma partialSumLp_tendsto (g : SmoothRiemannianMetric I M) (r s' : ℕ)
     h_repr.mapL (tensorL2ChartComponentCLM (I := I) (M := M) g r s' α P₀)
   have h_summand_eq : (fun i => tensorL2ChartComponentCLM (I := I) (M := M) g r s' α P₀
         (b.repr u i • b i)) =
-      fun i => spectralCoeff (I := I) (M := M) g r s' u i •
+      fun i => Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i •
         tensorL2ChartComponent (I := I) (M := M) g r s'
           (eigenbasisVec (I := I) (M := M) g r s' i) α P₀ := by
     funext i
     rw [map_smul]
     rw [tensorL2ChartComponentCLM_apply]
-    have h_coeff : b.repr u i = spectralCoeff (I := I) (M := M) g r s' u i := rfl
+    have h_coeff : b.repr u i = Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i := rfl
     have h_vec : b i = eigenbasisVec (I := I) (M := M) g r s' i := by
-      rw [hb_def, tensorResolventHilbertEigenbasisSigma_apply]
+      rw [hb_def, Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma_apply]
       rfl
     rw [h_coeff, h_vec]
   have h_limit_eq :
@@ -426,7 +421,7 @@ private lemma partialSumLp_tendsto (g : SmoothRiemannianMetric I M) (r s' : ℕ)
   rw [h_summand_eq, h_limit_eq] at h_mapped
   have h_tendsto_finset :
       Filter.Tendsto (fun t : Finset _ =>
-          ∑ i ∈ t, spectralCoeff (I := I) (M := M) g r s' u i •
+          ∑ i ∈ t, Reconstruction.spectralCoeff (I := I) (M := M) g r s' u i •
             tensorL2ChartComponent (I := I) (M := M) g r s'
               (eigenbasisVec (I := I) (M := M) g r s' i) α P₀)
         Filter.atTop
@@ -439,9 +434,9 @@ private lemma partialSumLp_tendsto (g : SmoothRiemannianMetric I M) (r s' : ℕ)
       (eigenFinsetSeq_mem (I := I) (M := M) g r s'))
 
 private lemma ellOnePartial_tendsto (g : SmoothRiemannianMetric I M) (r s' : ℕ)
-    [Encodable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')]
-    (u : TensorL2 r s' g) (h_mem : MemAllTensorHs (I := I) (M := M) g r s' u)
-    (h_tail : EigenvalueTailSummable (I := I) (M := M) g r s') (C : ℝ) (k : ℕ) :
+    [Encodable (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s')]
+    (u : TensorL2 r s' g) (h_mem : Reconstruction.MemAllTensorHs (I := I) (M := M) g r s' u)
+    (h_tail : Reconstruction.EigenvalueTailSummable (I := I) (M := M) g r s') (C : ℝ) (k : ℕ) :
     Filter.Tendsto
       (fun n => ∑ i ∈ eigenFinsetSeq (I := I) (M := M) g r s' n,
         ellOneCoeff (I := I) (M := M) g r s' u C k i)
@@ -465,10 +460,10 @@ private lemma ellOnePartial_tendsto (g : SmoothRiemannianMetric I M) (r s' : ℕ
 
 private lemma gateElement_chartComponent_memWkp_of_tail
     (g : SmoothRiemannianMetric I M) (r s' : ℕ)
-    [Encodable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')]
-    (u : TensorL2 r s' g) (h_mem : MemAllTensorHs (I := I) (M := M) g r s' u)
-    (h_tail : EigenvalueTailSummable (I := I) (M := M) g r s')
-    (k : ℕ) (α : M) (P₀ : TensorCompIdx (E := E) r s') :
+    [Encodable (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s')]
+    (u : TensorL2 r s' g) (h_mem : Reconstruction.MemAllTensorHs (I := I) (M := M) g r s' u)
+    (h_tail : Reconstruction.EigenvalueTailSummable (I := I) (M := M) g r s')
+    (k : ℕ) (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s') :
     MemWkp (d := Module.finrank ℝ E) (2 * k) 2
       (fun y => (tensorL2ChartComponent (I := I) (M := M) g r s' u α P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) y)
@@ -613,29 +608,29 @@ private lemma gateElement_chartComponent_memWkp_of_tail
 
 theorem spectralChartRegularity_of_eigenvalueTailSummable
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (h_tail : EigenvalueTailSummable (I := I) (M := M) g r s) :
-    SpectralChartRegularity (I := I) (M := M) g r s := by
+    (h_tail : Reconstruction.EigenvalueTailSummable (I := I) (M := M) g r s) :
+    Reconstruction.SpectralChartRegularity (I := I) (M := M) g r s := by
   intro u h_mem k α P₀
-  have : Countable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :=
+  have : Countable (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :=
     DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.countable_tensorEigenIdx
       (I := I) (M := M) (g := g) (r := r) (s := s)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
-  let : Encodable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :=
+  let : Encodable (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :=
     Encodable.ofCountable _
   exact gateElement_chartComponent_memWkp_of_tail (I := I) (M := M) g r s u h_mem
     h_tail k α P₀
 
 theorem spectralSmoothRealizesAsSmooth_of_eigenvalueTailSummable
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (h_tail : EigenvalueTailSummable (I := I) (M := M) g r s) :
+    (h_tail : Reconstruction.EigenvalueTailSummable (I := I) (M := M) g r s) :
     SpectralSmoothRealizesAsSmooth (I := I) (M := M) g r s :=
-  spectralSmooth_realizesAsSmooth_of_reduction (I := I) (M := M) g r s
+  Reconstruction.spectralSmooth_realizesAsSmooth_of_reduction (I := I) (M := M) g r s
     (spectralChartRegularity_of_eigenvalueTailSummable (I := I) (M := M) g r s h_tail)
-    (tensorSuperCriticalReconstruct (I := I) (M := M) g r s)
+    (Reconstruction.tensorSuperCriticalReconstruct (I := I) (M := M) g r s)
 
-end MetricRealization
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Regularity
 
 end

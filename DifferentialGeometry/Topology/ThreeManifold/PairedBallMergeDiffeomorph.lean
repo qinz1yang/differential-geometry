@@ -39,7 +39,7 @@ namespace DifferentialGeometry.Topology.SphericalCutCapTransition
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private def seamCoordinates :
-    Diffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel SelfAttachment.directSeamDomain ConnectedSumQuotient.CollarDomain ∞ where
+    Diffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel ThreeManifold.SelfAttachment.directSeamDomain ConnectedSumQuotient.CollarDomain ∞ where
   toFun p := (p.val.1, ⟨p.val.2, p.property.2⟩)
   invFun p := ⟨(p.1, p.2.val), mem_univ _, p.2.property⟩
   left_inv _ := rfl
@@ -54,9 +54,9 @@ private def seamCoordinates :
     intro p
     change ContMDiffAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞
       (fun p : ConnectedSumQuotient.CollarDomain =>
-        (⟨(p.1, p.2.val), mem_univ _, p.2.property⟩ : SelfAttachment.directSeamDomain)) p
+        (⟨(p.1, p.2.val), mem_univ _, p.2.property⟩ : ThreeManifold.SelfAttachment.directSeamDomain)) p
     exact DifferentialGeometry.codRestr_contMDiffAt
-      (V := SelfAttachment.directSeamDomain) (fun p => ⟨mem_univ _, p.2.property⟩)
+      (V := ThreeManifold.SelfAttachment.directSeamDomain) (fun p => ⟨mem_univ _, p.2.property⟩)
       ((contMDiff_fst.prodMk (contMDiff_subtype_val.comp contMDiff_snd)).contMDiffAt)
 
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
@@ -64,48 +64,48 @@ variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q
 theorem exists_pairedBallQuotient_diffeomorph_core
     (C : ∀ K, SmoothBoundaryAtlas (𝓡 3) 3
       {x : (E.capped.component K).Carrier | (⟨K, x⟩ : Σ K, (E.capped.component K).Carrier) ∉
-        ⋃ p, PairedBallGluing.flagMap E.capped.component E.cutCapVertex
+        ⋃ p, ThreeManifold.PairedBallGluing.flagMap E.capped.component E.cutCapVertex
           (fun a t => E.capComponentBallChart (a, t)) p '' ball (0 : E3) 1})
     (charts : ChartedSpace E3 (Quot (fun x y => ∃ a,
-      PairedBallGluing.seamRel E.capped.component E.cutCapVertex
+      ThreeManifold.seamRel E.capped.component E.cutCapVertex
         (fun a t => E.capComponentBallChart (a, t)) E.pairwise_disjoint_capComponentBallChart_image
         a boundaryAttachment x y)))
     (hcore :
       let _ : ∀ K, ChartedSpace (EuclideanHalfSpace 3)
-        (PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
+        (ThreeManifold.PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
           (fun a t => E.capComponentBallChart (a, t)) K) := fun K => (C K).toChartedSpace
       let _ := charts
       IsLocalDiffeomorph (𝓡∂ 3) (𝓡 3) ∞
-        (PairedBallGluing.allCoreInclusion E.capped.component E.cutCapVertex
+        (ThreeManifold.Surgery.FiniteCap.allCoreInclusion E.capped.component E.cutCapVertex
           (fun a t => E.capComponentBallChart (a, t))
           E.pairwise_disjoint_capComponentBallChart_image (fun _ => boundaryAttachment)))
     (hseam :
       let _ := charts
       ∀ a z, IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞
-        (PairedBallGluing.allSeamChart E.capped.component E.cutCapVertex
+        (ThreeManifold.Surgery.FiniteCap.allSeamChart E.capped.component E.cutCapVertex
           (fun a t => E.capComponentBallChart (a, t))
           E.pairwise_disjoint_capComponentBallChart_image (fun _ => boundaryAttachment) a)
-        ⟨(z, 0), mem_univ _, by norm_num [SelfAttachment.directSeamDomain]⟩) :
+        ⟨(z, 0), mem_univ _, by norm_num [ThreeManifold.SelfAttachment.directSeamDomain]⟩) :
     let _ := charts
     ∃ U : Diffeomorph (𝓡 3) (𝓡 3) (Quot (fun x y => ∃ a,
-        PairedBallGluing.seamRel E.capped.component E.cutCapVertex
+        ThreeManifold.seamRel E.capped.component E.cutCapVertex
           (fun a t => E.capComponentBallChart (a, t))
           E.pairwise_disjoint_capComponentBallChart_image a boundaryAttachment x y)) M.Carrier ∞,
-      ∀ (x : PairedBallGluing.allCore E.capped.component E.cutCapVertex
+      ∀ (x : ThreeManifold.Surgery.FiniteCap.allCore E.capped.component E.cutCapVertex
           (fun a t => E.capComponentBallChart (a, t))
           E.pairwise_disjoint_capComponentBallChart_image) (y : E.tubes.core),
         x.val.snd.val.val = E.capping.coreInclusion y →
-          U (PairedBallGluing.allCoreInclusion E.capped.component E.cutCapVertex
+          U (ThreeManifold.Surgery.FiniteCap.allCoreInclusion E.capped.component E.cutCapVertex
             (fun a t => E.capComponentBallChart (a, t))
             E.pairwise_disjoint_capComponentBallChart_image (fun _ => boundaryAttachment) x) =
             y.val := by
   let _ := charts
   let _ : ∀ K, ChartedSpace (EuclideanHalfSpace 3)
-    (PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
+    (ThreeManifold.PairedBallGluing.PuncturedFactor E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) K) := fun K => (C K).toChartedSpace
   obtain ⟨U, hUcore, hUi, hUs⟩ := E.capping.exists_uncapping_homeomorph_localDiffeomorph
   let H := E.pairedBallUncappingHomeomorph.trans U
-  have heq : H ∘ PairedBallGluing.allCoreInclusion E.capped.component E.cutCapVertex
+  have heq : H ∘ ThreeManifold.Surgery.FiniteCap.allCoreInclusion E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t))
       E.pairwise_disjoint_capComponentBallChart_image (fun _ => boundaryAttachment) =
         E.capping.uncappingInteriorMap U ∘ E.capAllCoreMap := by
@@ -113,7 +113,7 @@ theorem exists_pairedBallQuotient_diffeomorph_core
     exact congrArg U (E.pairedBallUncappingHomeomorph_allCore x)
   have hH : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ H := by
     intro q
-    rcases PairedBallGluing.all_local_maps_cover E.capped.component E.cutCapVertex
+    rcases ThreeManifold.Surgery.FiniteCap.all_local_maps_cover E.capped.component E.cutCapVertex
         (fun a t => E.capComponentBallChart (a, t))
         E.pairwise_disjoint_capComponentBallChart_image
         (fun _ => boundaryAttachment) q with ⟨x, hx⟩ | ⟨a, z, hz⟩
@@ -121,15 +121,15 @@ theorem exists_pairedBallQuotient_diffeomorph_core
       have hg := (E.isLocalDiffeomorph_capAllCoreMap C x).comp (𝓡 3) M.Carrier
         (hUi (E.capAllCoreMap x))
       have hh : IsLocalDiffeomorphAt (𝓡∂ 3) (𝓡 3) ∞
-          (H ∘ PairedBallGluing.allCoreInclusion E.capped.component E.cutCapVertex
+          (H ∘ ThreeManifold.Surgery.FiniteCap.allCoreInclusion E.capped.component E.cutCapVertex
             (fun a t => E.capComponentBallChart (a, t))
             E.pairwise_disjoint_capComponentBallChart_image (fun _ => boundaryAttachment)) x :=
         heq.symm ▸ hg
       exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp hh (hcore x)
     · subst q
-      let p : SelfAttachment.directSeamDomain :=
-        ⟨(z, 0), mem_univ _, by norm_num [SelfAttachment.directSeamDomain]⟩
-      have heqs : H ∘ PairedBallGluing.allSeamChart E.capped.component E.cutCapVertex
+      let p : ThreeManifold.SelfAttachment.directSeamDomain :=
+        ⟨(z, 0), mem_univ _, by norm_num [ThreeManifold.SelfAttachment.directSeamDomain]⟩
+      have heqs : H ∘ ThreeManifold.Surgery.FiniteCap.allSeamChart E.capped.component E.cutCapVertex
           (fun a t => E.capComponentBallChart (a, t))
           E.pairwise_disjoint_capComponentBallChart_image (fun _ => boundaryAttachment) a =
             (U ∘ E.capping.uncappingSeam a) ∘ seamCoordinates := by
@@ -137,7 +137,7 @@ theorem exists_pairedBallQuotient_diffeomorph_core
         exact congrArg U (E.pairedBallUncappingHomeomorph_allSeam a x)
       have hg := (seamCoordinates.isLocalDiffeomorph p).comp (𝓡 3) M.Carrier (hUs a z)
       have hh : IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞
-          (H ∘ PairedBallGluing.allSeamChart E.capped.component E.cutCapVertex
+          (H ∘ ThreeManifold.Surgery.FiniteCap.allSeamChart E.capped.component E.cutCapVertex
             (fun a t => E.capComponentBallChart (a, t))
             E.pairwise_disjoint_capComponentBallChart_image (fun _ => boundaryAttachment) a) p :=
         heqs.symm ▸ hg
@@ -202,7 +202,7 @@ theorem exists_mergeDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
     {Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M.toClosedOrientedManifold Q) (a : E.tubes.Index)
     [Subsingleton E.tubes.Index] (hsep : E.cutCapVertex a false ≠ E.cutCapVertex a true) :
-    ∃ K : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (PairedBallGluing.mergeFactor E.capped.component
+    ∃ K : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (ThreeManifold.mergeFactor E.capped.component
         E.cutCapVertex (fun a t => E.capComponentBallChart (a, t)) a boundaryAttachment
           none).Carrier,
       ∀ (y : E.tubes.core) (x : (E.capComponentBallChart (a, false)).interior),
@@ -217,44 +217,44 @@ theorem exists_mergeDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
   let ch := fun a t => E.capComponentBallChart (a, t)
   let hd := E.pairwise_disjoint_capComponentBallChart_image
   let C := fun K =>
-    (PairedBallGluing.exists_smoothBoundaryAtlas_puncturedFactor N ep ch hd K).choose
+    (ThreeManifold.exists_smoothBoundaryAtlas_puncturedFactor N ep ch hd K).choose
   let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
     (PairedBallGluing.PuncturedFactor N ep ch v) := fun v => (C v).toChartedSpace
   obtain ⟨b, hbL, hbR, hd', H, hfirst, hsecond, hu, -, J, hJ⟩ :=
-    PairedBallGluing.exists_quotient_homeomorph_merge N ep ch a hd
+    ThreeManifold.exists_quotient_homeomorph_merge N ep ch a hd
       (fun e => boundaryAttachment) hsep
-  let N' := PairedBallGluing.mergeFactor N ep ch a boundaryAttachment
-  let ep' := fun e t => (PairedBallGluing.mergeFlag N ep ch a boundaryAttachment b e t).fst
-  let ch' := fun e t => (PairedBallGluing.mergeFlag N ep ch a boundaryAttachment b e t).snd
+  let N' := ThreeManifold.mergeFactor N ep ch a boundaryAttachment
+  let ep' := fun e t => (ThreeManifold.mergeFlag N ep ch a boundaryAttachment b e t).fst
+  let ch' := fun e t => (ThreeManifold.mergeFlag N ep ch a boundaryAttachment b e t).snd
   let C' := fun v =>
-    (PairedBallGluing.exists_smoothBoundaryAtlas_puncturedFactor N' ep' ch' hd' v).choose
+    (ThreeManifold.exists_smoothBoundaryAtlas_puncturedFactor N' ep' ch' hd' v).choose
   let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
     (PairedBallGluing.PuncturedFactor N' ep' ch' v) := fun v => (C' v).toChartedSpace
   have : IsEmpty {e : E.tubes.Index // e ≠ a} :=
     ⟨fun e => e.property (Subsingleton.elim _ _)⟩
   obtain ⟨Qcharts', _hm', hc', hs', D', hD'⟩ :=
-    PairedBallGluing.exists_smooth_quotient_atlas_of_isEmpty N' ep' ch' hd'
+    ThreeManifold.exists_smooth_quotient_atlas_of_isEmpty N' ep' ch' hd'
       (fun e => boundaryAttachment) C'
   let _ := Qcharts'
-  have hbd := PairedBallGluing.pairwise_disjoint_survivorChart_of_mergeFlag N ep ch a
+  have hbd := ThreeManifold.pairwise_disjoint_survivorChart_of_mergeFlag N ep ch a
     boundaryAttachment hsep b hd'
   obtain ⟨A, -, hcH, hsH, G, hG⟩ :=
-    PairedBallGluing.exists_smooth_distinct_merge_of_factor_representatives N ep ch hd a
+    ThreeManifold.exists_smooth_distinct_merge_of_factor_representatives N ep ch hd a
       boundaryAttachment hsep b C C' H hfirst hsecond hu hbd hbL hbR
   let _ := A
   have hGc : (fun q => G q) = H := funext hG
   have hcoreH : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
-      (H ∘ PairedBallGluing.seamCoreInclusion N ep ch hd a boundaryAttachment) := by
+      (H ∘ ThreeManifold.seamCoreInclusion N ep ch hd a boundaryAttachment) := by
     have hh := DifferentialGeometry.isLocalDiffeomorph_comp G.isLocalDiffeomorph hcH
     simpa only [hGc] using hh
   have hseamH : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 3) ∞
-      (H ∘ PairedBallGluing.seamChart N ep ch hd a boundaryAttachment) := by
+      (H ∘ ThreeManifold.seamChart N ep ch hd a boundaryAttachment) := by
     have hh := DifferentialGeometry.isLocalDiffeomorph_comp G.isLocalDiffeomorph hsH
     simpa only [hGc] using hh
-  have hrad := PairedBallGluing.merge_homeomorph_radialPoint N ep ch hd a boundaryAttachment
+  have hrad := ThreeManifold.merge_homeomorph_radialPoint N ep ch hd a boundaryAttachment
     hsep b H hfirst hsecond hu hbL hbR hd'
   obtain ⟨Qcharts, -, hc, hs, D, hD⟩ :=
-    PairedBallGluing.exists_smooth_quotient_step_atlas N ep ch hd (fun e => boundaryAttachment) a
+    ThreeManifold.exists_smooth_quotient_step_atlas N ep ch hd (fun e => boundaryAttachment) a
       N' ep' ch' hd' H J hJ (𝓡 3) hcoreH hseamH hrad hc' hs'
   let _ := Qcharts
   obtain ⟨U, hU⟩ := SphericalCutCapTransition.exists_pairedBallQuotient_diffeomorph_core E C Qcharts hc
@@ -277,7 +277,7 @@ theorem exists_mergeDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
     rw [hzx, hxc]
   let xp : PairedBallGluing.PuncturedFactor N ep ch (ep a false) := ⟨xc, hpf⟩
   have hac : (⟨ep a false, xp⟩ : Σ v, PairedBallGluing.PuncturedFactor N ep ch v) ∈
-      PairedBallGluing.allCore N ep ch hd := by
+      Surgery.FiniteCap.allCore N ep ch hd := by
     intro h
     obtain ⟨e, h⟩ := mem_iUnion.mp h
     obtain ⟨t, h⟩ := mem_iUnion.mp h
@@ -290,10 +290,10 @@ theorem exists_mergeDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
     · rw [mem_closedBall, dist_zero_right, norm_eq_of_mem_sphere z]
       norm_num
     · rw [hflag, hxc]
-  let pc : PairedBallGluing.allCore N ep ch hd := ⟨⟨ep a false, xp⟩, hac⟩
+  let pc : Surgery.FiniteCap.allCore N ep ch hd := ⟨⟨ep a false, xp⟩, hac⟩
   have hU1 := hU pc y hxy
   have hUs : U.symm y.val =
-      PairedBallGluing.allCoreInclusion N ep ch hd (fun _ => boundaryAttachment) pc := by
+      Surgery.FiniteCap.allCoreInclusion N ep ch hd (fun _ => boundaryAttachment) pc := by
     rw [← hU1, Diffeomorph.symm_apply_apply]
   have hDq : D (U.symm y.val) = Quot.mk _ (H (Quot.mk _ ⟨ep a false, xp⟩)) := by
     rw [hUs, hD]
@@ -305,21 +305,21 @@ theorem exists_mergeDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
     exfalso
     have hx : (⟨v.val, z.val⟩ : Σ v, (N v).Carrier) ∉
         ⋃ p, PairedBallGluing.flagMap N ep ch p '' ball (0 : E3) 1 := fun h =>
-      z.property ((Set.ext_iff.mp (PairedBallGluing.mergeFlag_holes_some N ep ch a
+      z.property ((Set.ext_iff.mp (ThreeManifold.mergeFlag_holes_some N ep ch a
         boundaryAttachment b v (ball (0 : E3) 1)) z.val).mpr h)
-    rw [hH, PairedBallGluing.mergePuncturedFactorHomeomorph_some N ep ch a boundaryAttachment
+    rw [hH, ThreeManifold.mergePuncturedFactorHomeomorph_some N ep ch a boundaryAttachment
       b hsep v z hx] at hy'1
     exact Sum.inr_ne_inl hy'1
   | none =>
     have hz' : z.val ∉ ⋃ p, (b p).chart '' ball (0 : E3) 1 := fun h =>
-      z.property ((Set.ext_iff.mp (PairedBallGluing.mergeFlag_holes_none N ep ch a
+      z.property ((Set.ext_iff.mp (ThreeManifold.mergeFlag_holes_none N ep ch a
         boundaryAttachment b hsep (ball (0 : E3) 1)) z.val).mpr h)
-    rw [hH, PairedBallGluing.mergePuncturedFactorHomeomorph_none N ep ch a boundaryAttachment
+    rw [hH, ThreeManifold.mergePuncturedFactorHomeomorph_none N ep ch a boundaryAttachment
       b hsep z hz'] at hy'1
     have hzv : z.val = y'.val := congrArg Subtype.val (Sum.inl_injective hy'1)
     have h2 : D' (D (U.symm y.val)) = ⟨none, z.val⟩ := by
       rw [hDq, hH, hD']
-      exact PairedBallGluing.quotientHomeomorphOfIsEmpty_mk N' ep' ch' hd'
+      exact ThreeManifold.quotientHomeomorphOfIsEmpty_mk N' ep' ch' hd'
         (fun _ => boundaryAttachment) none z
     have h3 := (hK y.val).trans h2
     have h4 : K y.val = z.val := eq_of_heq (Sigma.mk.inj h3).2

@@ -17,13 +17,13 @@ noncomputable section
 open Set
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 theorem exists_prepared_spatial_base_with_small_test_margin
     (cMax : ℝ) (hcMax : 0 < cMax)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (prepared : ClosedBirthPreparedClass pBase C P g 1)
     (hbase : prepared.parameters = pBase) :
     ∃ S : PreparedSpatialState pBase C P g 0 1,
@@ -152,7 +152,7 @@ theorem exists_prepared_spatial_base_with_small_test_margin
   exact ⟨S, rfl, HEq.rfl, rfl, HEq.rfl, rfl, HEq.rfl, rfl, hprepared,
     rfl, rfl, hrone, hfitS, rfl, fun _ => rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 end
 end BasePortSource
 
@@ -164,12 +164,12 @@ open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial
 universe u
 
 private theorem distance_extension_of_same_prepared_class
-    {pBase : CutoffParameters} {C : ClosedBirthConstants} {Cdist : ℝ≥0}
-    {P Q : OrientedThreeStage.{u}} {g : P.Metric} {g' : Q.Metric} {B B' : ℝ}
+    {pBase : CutoffParameters} {C : Surgery.ClosedBirthConstants} {Cdist : ℝ≥0}
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {g' : Q.Metric} {B B' : ℝ}
     {K : ClosedBirthPreparedClass pBase C P g B}
     {K' : ClosedBirthPreparedClass pBase C Q g' B'}
     (hP : P = Q) (hg : HEq g g') (hB : B = B') (hK : HEq K K')
@@ -182,8 +182,8 @@ private theorem distance_extension_of_same_prepared_class
 
 theorem exists_prepared_spatial_base_with_distance_scalars_and_small_test_margin
     (Cdist : ℝ≥0) (cMax : ℝ) (hcMax : 0 < cMax)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (prepared : ClosedBirthPreparedClass pBase C P g 1)
     (hbase : prepared.parameters = pBase)
     (hprepared : prepared.HasDistanceExtension Cdist) :
@@ -215,8 +215,8 @@ theorem exists_prepared_spatial_base_with_distance_scalars_and_small_test_margin
 
 theorem exists_prepared_spatial_base_with_distance_scalars
     (Cdist : ℝ≥0)
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (pBase : CutoffParameters) (C : Surgery.ClosedBirthConstants)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     (prepared : ClosedBirthPreparedClass pBase C P g 1)
     (hbase : prepared.parameters = pBase)
     (hprepared : prepared.HasDistanceExtension Cdist) :
@@ -237,4 +237,4 @@ theorem exists_prepared_spatial_base_with_distance_scalars
   exact ⟨S, hDistance, hHistory, hInitial, hStage, hMetric, hNative, hNativeInitial,
     hParameters, hPrepared, hShift, hOffset, hRadius, hDelta, hNeck⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.LongTime.History.PreparedSpatial

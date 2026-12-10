@@ -12,7 +12,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -46,4 +46,4 @@ theorem inverse_comparison : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : �
       (fun p hp => lt_of_lt_of_le (hck 0 (Nat.zero_le _) p hp) hδ8)
       (fun q hq => lt_of_lt_of_le (hck' 0 (Nat.zero_le _) q hq) hδ8))
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

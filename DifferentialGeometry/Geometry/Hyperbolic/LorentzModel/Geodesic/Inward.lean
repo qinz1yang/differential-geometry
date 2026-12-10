@@ -7,14 +7,12 @@ public section
 
 noncomputable section
 
-namespace DifferentialGeometry.AxisGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 open Matrix
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open HyperbolicAction
-open HyperbolicConvexity ElementaryGroups
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
 
 variable {n : ℕ}
 
@@ -96,16 +94,16 @@ theorem displacement_axisRadialFlow_le_of_nonpos (hn : 1 ≤ n) (g : PO n 1)
       dist ((poMulAction hn).smul g y) y := by
   simpa only [axisRadialFlow_zero] using (monotone_displacement_axisRadialFlow hn g ξ η hne hpair y) ht
 
-end DifferentialGeometry.AxisGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-namespace DifferentialGeometry.OrbifoldThinRegions
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic
-open HyperbolicBoundary (BoundaryH)
-open AxisGeometry (axisFoot axisRadialFlow)
-open OrbifoldStrata (closedSmallSubgroup closedSmallSubgroup_le)
-open ElementaryEnds (HasEnds)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic (axisFoot axisRadialFlow)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds (closedSmallSubgroup closedSmallSubgroup_le)
+open DifferentialGeometry.ElementaryEnds (HasEnds)
 
 variable {n : ℕ}
 
@@ -116,7 +114,7 @@ theorem closedSmallSubgroup_le_axisRadialFlow (hn : 1 ≤ n) (Γ : Subgroup (PO 
   apply Subgroup.closure_mono
   intro g hg
   have hm : g ∈ closedSmallSubgroup hn Γ r y := Subgroup.subset_closure hg
-  exact ⟨hg.1, (AxisGeometry.displacement_axisRadialFlow_le_of_nonpos hn g ξ η hne
+  exact ⟨hg.1, (Geodesic.displacement_axisRadialFlow_le_of_nonpos hn g ξ η hne
     ⟨hends.invariant ⟨g, hm⟩ (by simp), hends.invariant ⟨g, hm⟩ (by simp)⟩ ht y).trans hg.2⟩
 
 theorem closedSmallSubgroup_le_axisFoot (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
@@ -126,15 +124,15 @@ theorem closedSmallSubgroup_le_axisFoot (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
   apply Subgroup.closure_mono
   intro g hg
   have hm : g ∈ closedSmallSubgroup hn Γ r y := Subgroup.subset_closure hg
-  exact ⟨hg.1, (AxisGeometry.displacement_axisFoot_le hn g ξ η hne
+  exact ⟨hg.1, (Geodesic.displacement_axisFoot_le hn g ξ η hne
     ⟨hends.invariant ⟨g, hm⟩ (by simp), hends.invariant ⟨g, hm⟩ (by simp)⟩ y).trans hg.2⟩
 
 theorem axisRadialFlow_mem_thinRegion_of_nonpos (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (hΓ : IsDiscrete (SetLike.coe Γ)) (r : ℝ) (ξ η : BoundaryH n) (hne : ξ ≠ η)
-    {y : HUpper n} (hy : y ∈ thinRegion hn Γ r {ξ, η}) {t : ℝ} (ht : t ≤ 0)
-    (hgeom : BoundaryStabilizer.ElementaryGeometry hn
+    {y : HUpper n} (hy : y ∈ Orbifolds.thinRegion hn Γ r {ξ, η}) {t : ℝ} (ht : t ≤ 0)
+    (hgeom : LorentzModel.Boundary.ElementaryGeometry hn
       (closedSmallSubgroup hn Γ r (axisRadialFlow ξ η hne t y))) :
-    axisRadialFlow ξ η hne t y ∈ thinRegion hn Γ r {ξ, η} := by
+    axisRadialFlow ξ η hne t y ∈ Orbifolds.thinRegion hn Γ r {ξ, η} := by
   let _ := hy.1
   have hle := closedSmallSubgroup_le_axisRadialFlow hn Γ r ξ η hne y hy.2 ht
   refine ⟨Infinite.of_injective (Subgroup.inclusion hle) (Subgroup.inclusion_injective hle), ?_⟩
@@ -142,12 +140,12 @@ theorem axisRadialFlow_mem_thinRegion_of_nonpos (hn : 1 ≤ n) (Γ : Subgroup (P
 
 theorem axisFoot_mem_thinRegion (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (hΓ : IsDiscrete (SetLike.coe Γ)) (r : ℝ) (ξ η : BoundaryH n) (hne : ξ ≠ η)
-    {y : HUpper n} (hy : y ∈ thinRegion hn Γ r {ξ, η})
-    (hgeom : BoundaryStabilizer.ElementaryGeometry hn (closedSmallSubgroup hn Γ r (axisFoot ξ η hne y))) :
-    axisFoot ξ η hne y ∈ thinRegion hn Γ r {ξ, η} := by
+    {y : HUpper n} (hy : y ∈ Orbifolds.thinRegion hn Γ r {ξ, η})
+    (hgeom : LorentzModel.Boundary.ElementaryGeometry hn (closedSmallSubgroup hn Γ r (axisFoot ξ η hne y))) :
+    axisFoot ξ η hne y ∈ Orbifolds.thinRegion hn Γ r {ξ, η} := by
   let _ := hy.1
   have hle := closedSmallSubgroup_le_axisFoot hn Γ r ξ η hne y hy.2
   refine ⟨Infinite.of_injective (Subgroup.inclusion hle) (Subgroup.inclusion_injective hle), ?_⟩
   exact hy.2.of_le (hΓ.mono (closedSmallSubgroup_le hn Γ r _)) hle hgeom
 
-end DifferentialGeometry.OrbifoldThinRegions
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

@@ -10,8 +10,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry.Measure
@@ -62,7 +62,7 @@ namespace DifferentialGeometry.Geometry.Measure
 universe u
 
 theorem volume_ball_scaleMetric_ge_of_local_volume_test_of_finrank_three {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (x y : M) {Q σ κ r a : ℝ} (hQ : 0 < Q)
     (ha : 0 < a) (hrσ : r < σ * Real.sqrt Q) (haσ : a ≤ σ * Real.sqrt Q)
     (hy : y ∈ riemannianClosedBallOf (scaleMetric Q hQ g) x r)
@@ -72,10 +72,10 @@ theorem volume_ball_scaleMetric_ge_of_local_volume_test_of_finrank_three {M : Ty
     ENNReal.ofReal (κ * a ^ 3) ≤
       riemannianVolumeMeasure ThreeModel M (scaleMetric Q hQ g)
         (riemannianBallOf (scaleMetric Q hQ g) y a) := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   have hloc' : ∀ z : M, riemannianEDistOf g x z < ENNReal.ofReal σ →
       ∀ b : ℝ, 0 < b → b ≤ σ →
-        ENNReal.ofReal κ * ENNReal.ofReal b ^ Module.finrank ℝ ThreeSpace ≤
+        ENNReal.ofReal κ * ENNReal.ofReal b ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace ≤
           riemannianVolumeMeasure ThreeModel M g (riemannianBallOf g z b) := by
     intro z hz b hb hbσ
     rw [hdim]
@@ -90,7 +90,7 @@ theorem volume_ball_scaleMetric_ge_of_local_volume_test_of_finrank_three {M : Ty
   · simpa only [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow ha.le] using h
 
 theorem exists_normalized_inner_ball_volume_of_local {M : ℕ → Type u} [∀ n, TopologicalSpace (M n)]
-    [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
+    [∀ n, ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     [∀ n, T2Space (M n)] [∀ n, SigmaCompactSpace (M n)]
     (g : ∀ n, SmoothRiemannianMetric ThreeModel (M n)) (x : ∀ n, M n) (Q : ℕ → ℝ)
     (hQ : ∀ n, 1 ≤ Q n) {κ : ℝ} (hκ : 0 < κ) (σ : ℕ → ℝ)

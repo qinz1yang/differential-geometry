@@ -15,27 +15,21 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal Pointwise
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace SubstitutionChartBilinearTrivialCases
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeSmoothApprox
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeIBPExpand
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionNonSmoothChartBilinear
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -172,10 +166,10 @@ theorem chart_bilinear_substitution_identity_of_nonzero_nonempty
         D hK_0_empty η hη_support_in_K_0 k h
     · exact h_substitution_identity_holds hh hK_0_empty
 
-end SubstitutionChartBilinearTrivialCases
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
 end
 end
 
@@ -185,30 +179,23 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal Pointwise
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace SubstitutionDischarge
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeSmoothApprox
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeGradTendsto
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeIBPExpand
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeIBP
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionChartBilinearTrivialCases
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionNonSmoothChartBilinear
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -864,7 +851,7 @@ private lemma diffQuot_weightedInvGram_weak_partial_expand
         (d := Module.finrank ℝ E) k h
         (fun z => weightedInvGramOnEuclid (I := I) g α i j z) y *
         D.weakPartial i y :=
-  DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.diffQuot_coeff_apply
+  DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.diffQuot_coeff_apply
     (d := Module.finrank ℝ E) k h
     (fun z => weightedInvGramOnEuclid (I := I) g α i j z) (D.weakPartial i) y
 
@@ -1871,7 +1858,7 @@ theorem nirenberg_substitution_identity_chartBilinear
   exact chartBilinear_substitution_identity_holds (I := I) (M := M) D
     hK_0_compact hK_0_in hη hη_support hη_support_in_K_0 k hh hh_le h_thick
 
-end SubstitutionDischarge
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity

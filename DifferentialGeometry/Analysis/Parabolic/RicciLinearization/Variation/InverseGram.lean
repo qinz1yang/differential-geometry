@@ -24,12 +24,10 @@ noncomputable section
 open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
-namespace DifferentialGeometry
-namespace RicciFlow.DeTurck
-namespace RicciLinearization
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -79,14 +77,14 @@ section TraceAndRaising
 def raisedCovectorComp (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     (m : Fin (Module.finrank ℝ E)) : ℝ :=
   ∑ n : Fin (Module.finrank ℝ E),
-    chartInvGramMatrix (I := I) g x x m n * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ n
+    chartInvGramMatrix (I := I) g x x m n * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ n
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 @[simp] lemma raisedCovectorComp_def (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     (m : Fin (Module.finrank ℝ E)) :
     raisedCovectorComp (I := I) g x ξ m =
       ∑ n : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g x x m n * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ n := rfl
+        chartInvGramMatrix (I := I) g x x m n * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ n := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 lemma raisedCovectorComp_zero (g : SmoothRiemannianMetric I M) (x : M)
@@ -98,9 +96,9 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
 lemma sum_raisedCovectorComp_mul_repr
     (g : SmoothRiemannianMetric I M) (x : M) (ξ : E) :
     ∑ m : Fin (Module.finrank ℝ E),
-        raisedCovectorComp (I := I) g x ξ m * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ m =
-      metricCovectorNormSq (I := I) g x ξ := by
-  rw [metricCovectorNormSq_def]
+        raisedCovectorComp (I := I) g x ξ m * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ m =
+      PrincipalSymbol.metricCovectorNormSq (I := I) g x ξ := by
+  rw [PrincipalSymbol.metricCovectorNormSq_def]
   refine Finset.sum_congr rfl (fun m _ => ?_)
   rw [raisedCovectorComp_def, Finset.sum_mul]
   refine Finset.sum_congr rfl (fun n _ => ?_)
@@ -177,6 +175,6 @@ lemma invGramPerturbation_symm (g : SmoothRiemannianMetric I M) (α : M)
 
 end InvGramPerturbation
 
-end RicciLinearization
-end RicciFlow.DeTurck
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation

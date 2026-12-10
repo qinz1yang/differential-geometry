@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquat
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric
+open DifferentialGeometry.Geometry.Comparison
+
 @[expose] public section
 
 section FinitePullbackSpray
@@ -16,11 +19,11 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.MetricKoszul
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -34,7 +37,7 @@ local instance pullbackSprayDual : DifferentialGeometry.ContinuousDualEquiv E :=
 theorem contDiffOn_metricSpray_chartCoeff {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _)) (x₀ : N) :
     ContDiffOn ℝ 1 (metricSpray (chartCoeff G x₀)) ((extChartAt I x₀).target ×ˢ univ) :=
-  metricSpray_contDiffOn_succ (n := 1) (isOpen_extChartAt_target x₀)
+  Equation.metricSpray_contDiffOn_succ (n := 1) (isOpen_extChartAt_target x₀)
     ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).of_le (by norm_num))
     (fun _ hy => ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
       chartCoeff_pos G x₀ hy hv)
@@ -93,7 +96,7 @@ theorem tendstoUniformlyOn_metricSpray_pullback {r : ℕ∞} (hr : 1 ≤ r)
   obtain ⟨k, rfl⟩ : ∃ k, i = k + i₁ := ⟨i - i₁, by omega⟩
   exact ha k (by omega) z hz
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence
 
 end
 
@@ -101,7 +104,7 @@ end FinitePullbackSpray
 
 section FiniteCurveFlow
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 set_option autoImplicit false
 
@@ -110,10 +113,10 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.MetricKoszul
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -140,7 +143,7 @@ theorem finite_curve_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
     TendstoUniformlyOn (fun i t => extChartAt I.tangent q (Γ i t))
       (fun t => extChartAt I.tangent q (G.geodesicFlow pInf t)) atTop (Icc a b) := by
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   have heTarget : e.target ⊆ (extChartAt I q.proj).target ×ˢ univ := by
     change (extChartAt I.tangent q).target ⊆ _
     rw [FiberBundle.extChartAt_target]
@@ -198,7 +201,7 @@ private theorem finite_curve_converges_on_chart_interval {r : ℕ∞} (hr : 1 �
   obtain ⟨hstay, huniform⟩ := finite_curve_chart_confinement hr G v hvconv q Γ pInf hab hcont
     hderiv hdomInf hchartInf hinit
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   have heSource (x : TangentBundle I N) : x ∈ e.source ↔
       x.proj ∈ (chartAt H q.proj).source := by
     change x ∈ (extChartAt I.tangent q).source ↔ _
@@ -300,7 +303,7 @@ theorem finite_curve_tendsto_on_Icc {r : ℕ∞} (hr : 1 ≤ r)
       constructor <;> linarith [hs.1, hs.2]
   simpa only [hTb] using hTA.2
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence
 
 end
 
@@ -313,14 +316,14 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.MetricKoszul
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -361,7 +364,7 @@ theorem dist_expMap_smul_le_of_riemannianEDistOf [CompleteSpace M']
     change edist a b = riemannianEDistOf g a b
     rw [edist_dist, hmetric]⟩
   exact @Bundle.ContMDiffRiemannianMetric.dist_expMap_smul_le_of_completeSpace _ _ _ _ _ _ _ _ _ _
-    _ _ ⊤ g hRB hRM _ le_top (isMetricNorm_of_riemannianBundle g) _ v s t
+    _ _ ⊤ g hRB hRM _ le_top (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle g) _ v s t
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [IsManifold I ∞ M'] in
 theorem mfderiv_apply_mfderiv_symm_of_mem_source {K : ℕ} (hK : 1 ≤ K)
@@ -493,7 +496,7 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
       rw [le_div_iff₀ hκ]; linarith only [hsq]
     nlinarith only [hsq', sq_nonneg (‖u‖ - 1 / 2)]
   set v₀ : TangentBundle I N := ⟨xInf, 0⟩ with hv₀
-  let e := (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ v₀).toOpenPartialHomeomorph
+  let e := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ v₀).toOpenPartialHomeomorph
   have heSource (p : TangentBundle I N) : p ∈ e.source ↔ p.proj ∈ (chartAt H xInf).source := by
     change p ∈ (extChartAt I.tangent v₀).source ↔ _
     rw [extChartAt_source, TangentBundle.mem_chart_source_iff]
@@ -608,7 +611,7 @@ private theorem minimizingLimit_continuousAt_of_chart
     (hchart : ContinuousAt (fun s => extChartAt I.tangent (c t) (c s)) t) :
     ContinuousAt c t := by
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ (c t)).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ (c t)).toOpenPartialHomeomorph
   have heSource (p : TangentBundle I N) : p ∈ e.source ↔
       p.proj ∈ (chartAt H (c t).proj).source := by
     change p ∈ (extChartAt I.tangent (c t)).source ↔ _
@@ -665,7 +668,7 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     linarith only [hTnonneg]
   have hbRpos : 0 < bR := hR₀pos.trans_le hR₀bR
   have hdomM : ∀ i, (g i).geodesicFlowDomain = univ := fun i =>
-    geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g i) (hmetric i)
+    Naturality.geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g i) (hmetric i)
   have hmemM : ∀ i (p : TangentBundle I (M i)) (t : ℝ), (p, t) ∈ (g i).geodesicFlowDomain :=
     fun i p t => Set.eq_univ_iff_forall.mp (hdomM i) (p, t)
   set V : ∀ i, ℝ → TangentBundle I (M i) := fun i =>
@@ -955,4 +958,4 @@ theorem exists_subseq_minimizing_direction_limit_finite_of_isCompact [∀ i, Com
 
 end Limit
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

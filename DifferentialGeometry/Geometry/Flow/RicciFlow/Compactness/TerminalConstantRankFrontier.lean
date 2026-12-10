@@ -15,14 +15,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Compactness
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff
 
 universe uH
@@ -30,7 +28,7 @@ universe uH
 variable {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ
     (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{0, 0, uH} (I := I) D)
 
 local instance terminalConstantRankTopology : TopologicalSpace F.M := F.topology
 local instance terminalConstantRankCharted : ChartedSpace H F.M := F.charted
@@ -56,6 +54,6 @@ def TerminalConstantRankParallelKernel
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
             (I := I) (F.S.metric 0) x⟩)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Compactness
 
 end

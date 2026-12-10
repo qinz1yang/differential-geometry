@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
+namespace DifferentialGeometry.Analysis.Integration.Gaussian
 
 open Filter Matrix MeasureTheory Set
 open scoped ENNReal RealInnerProductSpace Topology
@@ -27,7 +27,7 @@ private theorem standardGauss_int :
     ((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹ *
       Real.exp (-‖y‖ ^ 2))
   simpa only [neg_one_mul] using
-    (gauss_integrable (V := (EuclideanSpace Real n)) (a := 1) zero_lt_one).const_mul
+    (Parabolic.Euclidean.gauss_integrable (V := (EuclideanSpace Real n)) (a := 1) zero_lt_one).const_mul
       (((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹)
 
 omit [DecidableEq n] in
@@ -94,13 +94,13 @@ theorem gaussianTail_posDef_eq_standard_gaussian
         ENNReal.ofReal
           (((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹ *
             Real.exp (-‖y‖ ^ 2)) ∂volume := by
-  let L := spdSqrtEquiv A hA
+  let L := Parabolic.Euclidean.spdSqrtEquiv A hA
   let d : Real := LinearMap.det
     (L : (EuclideanSpace Real n) →ₗ[Real] (EuclideanSpace Real n))
   let f : (EuclideanSpace Real n) → ENNReal :=
     fun y ↦ ENNReal.ofReal (standardGauss y)
   let s : Set ((EuclideanSpace Real n)) := {y | R < ‖y‖}
-  have hd : d = Real.sqrt A.det := spdSqrt_det A hA
+  have hd : d = Real.sqrt A.det := Parabolic.Euclidean.spdSqrt_det A hA
   have hdpos : 0 < d := hd ▸ Real.sqrt_pos.2 hA.det_pos
   have hdetpos : 0 < LinearMap.det
       (L : (EuclideanSpace Real n) →ₗ[Real] (EuclideanSpace Real n)) := by
@@ -119,7 +119,7 @@ theorem gaussianTail_posDef_eq_standard_gaussian
         L ⁻¹' s := by
     ext x
     simp only [mem_ofPred_eq, mem_preimage, s]
-    rw [← spdSqrt_norm_sq A hA]
+    rw [← Parabolic.Euclidean.spdSqrt_norm_sq A hA]
     rw [Real.sqrt_sq (norm_nonneg (L x))]
   have hf : Measurable f := by
     dsimp only [f, standardGauss]
@@ -136,7 +136,7 @@ theorem gaussianTail_posDef_eq_standard_gaussian
               (Matrix.toEuclideanCLM (n := n) (𝕜 := Real) A x))) =
         ENNReal.ofReal d * f (L x) := by
     intro x
-    rw [← hd, ← spdSqrt_norm_sq A hA]
+    rw [← hd, ← Parabolic.Euclidean.spdSqrt_norm_sq A hA]
     dsimp only [f, standardGauss]
     let c : Real :=
       ((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹
@@ -215,4 +215,4 @@ theorem gaussianPosDef_uniform_tail (eps : ENNReal) (heps : 0 < eps) :
   rw [gaussianTail_posDef_eq_standard_gaussian A hA R]
   exact (hR₀ R (le_max_right 0 R₀)).le
 
-end DifferentialGeometry.Analysis.Parabolic.Euclidean
+end DifferentialGeometry.Analysis.Integration.Gaussian

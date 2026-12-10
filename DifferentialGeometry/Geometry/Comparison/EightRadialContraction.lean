@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 section
 
@@ -172,4 +172,4 @@ theorem exists_closedBall_net_of_intrinsic_8_comparison_and_chart
   exact exists_net_of_radial_contraction_and_chart hn hL hR hδ hδ₀ hδδ₀ hε
     h hmem hlower φ hφ0 hφlower hφupper
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

@@ -11,10 +11,9 @@ noncomputable section
 open Manifold MeasureTheory Metric Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -31,7 +30,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω Ω' Ω'' : Set EuStd}
@@ -79,9 +78,9 @@ theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ENNReal.toReal_nonneg hnorm 2) (sq_nonneg _)
     _ = _ := by ring
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -108,12 +107,11 @@ private theorem integral_sq_restrict_apply_le
       pow_le_pow_left₀ ENNReal.toReal_nonneg (eLpNorm_restrict_apply_le D hKΩ u) 2
     _ = _ := mul_pow _ _ _
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -186,4 +184,4 @@ theorem exists_integral_sq_weakPartial_diffQuot_chartInverse_le
       add_le_add (Finset.sum_le_sum fun i _ => hgrad i) hdiff
     _ = _ := by rw [← Finset.sum_mul]; ring
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

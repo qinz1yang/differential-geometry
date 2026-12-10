@@ -10,7 +10,7 @@ public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Metric
 set_option autoImplicit false
 noncomputable section
 
@@ -20,7 +20,7 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M] [IsManifold (𝓡∂ n) ∞ M]
 
 theorem range_boundaryInclusionMfderiv_eq_ker_proj
-    (y : BoundaryManifold (𝓡∂ n) M) :
+    (y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ n) M) :
     (boundaryInclusionMfderiv y).range =
       (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin n)).ker := by
   let B : EuclideanSpace ℝ (Fin (n - 1)) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
@@ -28,7 +28,7 @@ theorem range_boundaryInclusionMfderiv_eq_ker_proj
   let L := EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin n)
   change B.range = L.ker
   have hcomp : L.comp B = 0 := by
-    have heq : (chartHeight (n := n) (y : M)) ∘ boundaryInclusion (𝓡∂ n) M =ᶠ[𝓝 y]
+    have heq : (chartHeight (n := n) (y : M)) ∘ DifferentialGeometry.Geometry.Boundary.Manifold.boundaryInclusion (𝓡∂ n) M =ᶠ[𝓝 y]
         (fun _ => 0) := by
       filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds
         ((chartAt (EuclideanHalfSpace n) (y : M)).open_source.mem_nhds
@@ -64,7 +64,7 @@ theorem range_boundaryInclusionMfderiv_eq_ker_proj
   exact Submodule.eq_of_le_of_finrank_eq hle (hB.trans hL.symm)
 
 theorem ker_mfderiv_chartHeight_eq_range_boundaryInclusion (p : M)
-    (y : BoundaryManifold (𝓡∂ n) M)
+    (y : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ n) M)
     (hy : (y : M) ∈ (chartAt (EuclideanHalfSpace n) p).source) :
     (mfderiv (𝓡∂ n) 𝓘(ℝ, ℝ) (chartHeight (n := n) p) (y : M)).ker =
       (boundaryInclusionMfderiv y).range := by

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.Manifold.Reconstruction
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingIsotopy
 public import DifferentialGeometry.Topology.Manifold.SupportedIsotopy
 
+open DifferentialGeometry.Topology.Manifold.Background
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -20,7 +22,7 @@ open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -33,17 +35,17 @@ theorem eqOn_symm_of_eqOn_compl {Φ : Diffeomorph I I M M ∞} {K : Set M}
   calc Φ.symm x = Φ.symm (Φ x) := by rw [h1]
     _ = x := Φ.symm_apply_apply x
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 def BallEmbeddingAmbientIsotopic (ι : Type u) (U : Type u) [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → OrientedBallEmbedding U o) : Prop :=
+    (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → Reconstruction.OrientedBallEmbedding U o) : Prop :=
   ∃ H : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞,
     H 0 = Diffeomorph.refl ThreeModel U ∞ ∧
     ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞ (fun q : ℝ × U => H q.1 q.2) ∧
@@ -57,7 +59,7 @@ def BallEmbeddingAmbientIsotopic (ι : Type u) (U : Type u) [TopologicalSpace U]
 
 def SupportedBallEmbeddingIsotopy (ι : Type u) (U : Type u) [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → OrientedBallEmbedding U o) : Prop :=
+    (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → Reconstruction.OrientedBallEmbedding U o) : Prop :=
   ∃ (J : ι → ℝ → Diffeomorph ThreeModel ThreeModel U U ∞) (V : ι → Set U) (r : ℝ),
     (∀ i, ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel ∞
       (fun q : ℝ × U => J i q.1 q.2)) ∧
@@ -74,10 +76,10 @@ def SupportedBallEmbeddingIsotopy (ι : Type u) (U : Type u) [TopologicalSpace U
       (e i).chart x ∉ V j)
 
 theorem ballEmbeddingIsotopy_iff_ambientIsotopic :
-    ballEmbeddingIsotopy.{u} ↔
+    Reconstruction.ballEmbeddingIsotopy.{u} ↔
       ∀ (ι : Type u) [Fintype ι] (U : Type u) [TopologicalSpace U]
         [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U] [T2Space U] [ConnectedSpace U]
-        (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → OrientedBallEmbedding U o),
+        (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → Reconstruction.OrientedBallEmbedding U o),
         (Pairwise fun i j =>
           Disjoint ((e i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
             ((e j).chart '' Metric.closedBall (0 : ThreeSpace) 1)) →
@@ -89,7 +91,7 @@ theorem ballEmbeddingIsotopy_iff_ambientIsotopic :
 
 theorem ballEmbeddingAmbientIsotopic_of_supportedBallEmbeddingIsotopy {ι : Type u} [Finite ι]
     {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    {o : ManifoldOrientation ThreeModel U 3} {e e' : ι → OrientedBallEmbedding U o}
+    {o : ManifoldOrientation ThreeModel U 3} {e e' : ι → Reconstruction.OrientedBallEmbedding U o}
     (h : SupportedBallEmbeddingIsotopy ι U o e e') :
     BallEmbeddingAmbientIsotopic ι U o e e' := by
   classical
@@ -103,12 +105,12 @@ theorem ballEmbeddingAmbientIsotopic_of_supportedBallEmbeddingIsotopy {ι : Type
           _ = x := (J i t).symm_apply_apply x⟩
   refine ⟨fun t => diffeomorphList J
       (Finset.univ : Finset ι).toList (fun _ => t),
-    diffeomorphList_univ_diagonal_zero J hJ0,
-    contMDiff_diffeomorphList_univ_diagonal J hJc,
-    contMDiff_diffeomorphList_univ_diagonal_symm J hJi,
+    ConnectedSum.diffeomorphList_univ_diagonal_zero J hJ0,
+    ConnectedSum.contMDiff_diffeomorphList_univ_diagonal J hJc,
+    ConnectedSum.contMDiff_diffeomorphList_univ_diagonal_symm J hJi,
     ⋃ i, V i, isCompact_iUnion hVc, ?_, ?_, r, hr0, hr1, ?_⟩
   · intro t x hx
-    exact diffeomorphList_diagonal_apply_eq_of_forall_notMem
+    exact ConnectedSum.diffeomorphList_diagonal_apply_eq_of_forall_notMem
       J V hfix (Finset.univ : Finset ι).toList (fun _ => t) (y := x)
       (fun i _ hyi => hx (Set.mem_iUnion.mpr ⟨i, hyi⟩))
   · intro t x hx
@@ -117,12 +119,12 @@ theorem ballEmbeddingAmbientIsotopic_of_supportedBallEmbeddingIsotopy {ι : Type
         (Finset.univ : Finset ι).toList (fun _ => t))
       (K := ⋃ i, V i)
       (fun y hy =>
-        diffeomorphList_diagonal_apply_eq_of_forall_notMem
+        ConnectedSum.diffeomorphList_diagonal_apply_eq_of_forall_notMem
           J V hfix (Finset.univ : Finset ι).toList (fun _ => t) (y := y)
           (fun i _ hyi => hy (Set.mem_iUnion.mpr ⟨i, hyi⟩))) hx
   · intro i x hx
     have hmem : i ∈ (Finset.univ : Finset ι).toList := Finset.mem_toList.mpr (Finset.mem_univ i)
-    rw [diffeomorphList_diagonal_one_apply_eq_of_disjoint_support
+    rw [ConnectedSum.diffeomorphList_diagonal_one_apply_eq_of_disjoint_support
       J V hVd hfix (Finset.univ : Finset ι).toList (Finset.nodup_toList _) hmem
       (fun j _ hji => havoid i j (Ne.symm hji) x hx)]
     exact hJ1 i x hx
@@ -130,16 +132,16 @@ theorem ballEmbeddingAmbientIsotopic_of_supportedBallEmbeddingIsotopy {ι : Type
 theorem ballEmbeddingIsotopy_of_supportedBallEmbeddingIsotopy
     (h : ∀ (ι : Type u) [Fintype ι] (U : Type u) [TopologicalSpace U]
       [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U] [T2Space U] [ConnectedSpace U]
-      (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → OrientedBallEmbedding U o),
+      (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → Reconstruction.OrientedBallEmbedding U o),
       SupportedBallEmbeddingIsotopy ι U o e e') :
-    ballEmbeddingIsotopy.{u} := by
+    Reconstruction.ballEmbeddingIsotopy.{u} := by
   rw [ballEmbeddingIsotopy_iff_ambientIsotopic]
   intro ι _ U _ _ _ _ _ o e e' _ _
   exact ballEmbeddingAmbientIsotopic_of_supportedBallEmbeddingIsotopy (h ι U o e e')
 
 theorem supportedBallEmbeddingIsotopy_self {ι : Type u} {U : Type u}
     [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    (o : ManifoldOrientation ThreeModel U 3) (e : ι → OrientedBallEmbedding U o) :
+    (o : ManifoldOrientation ThreeModel U 3) (e : ι → Reconstruction.OrientedBallEmbedding U o) :
     SupportedBallEmbeddingIsotopy ι U o e e :=
   ⟨fun _ _ => Diffeomorph.refl ThreeModel U ∞, fun _ => ∅, 1, fun _ => contMDiff_snd,
     fun _ => contMDiff_snd, fun _ => rfl, fun _ => isCompact_empty, fun _ _ _ => by simp,
@@ -148,7 +150,7 @@ theorem supportedBallEmbeddingIsotopy_self {ι : Type u} {U : Type u}
 
 theorem ballEmbeddingAmbientIsotopic_self {ι : Type u} {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    (o : ManifoldOrientation ThreeModel U 3) (e : ι → OrientedBallEmbedding U o) :
+    (o : ManifoldOrientation ThreeModel U 3) (e : ι → Reconstruction.OrientedBallEmbedding U o) :
     BallEmbeddingAmbientIsotopic ι U o e e :=
   ⟨fun _ => Diffeomorph.refl ThreeModel U ∞, rfl, contMDiff_snd, contMDiff_snd,
     ∅, isCompact_empty, fun _ _ _ => rfl, fun _ _ _ => rfl, 1, by norm_num, le_rfl,
@@ -156,7 +158,7 @@ theorem ballEmbeddingAmbientIsotopic_self {ι : Type u} {U : Type u} [Topologica
 
 theorem ballEmbeddingAmbientIsotopic_of_isEmpty {ι : Type u} [IsEmpty ι] {U : Type u}
     [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → OrientedBallEmbedding U o) :
+    (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → Reconstruction.OrientedBallEmbedding U o) :
     BallEmbeddingAmbientIsotopic ι U o e e' :=
   ⟨fun _ => Diffeomorph.refl ThreeModel U ∞, rfl, contMDiff_snd, contMDiff_snd,
     ∅, isCompact_empty, fun _ _ _ => rfl, fun _ _ _ => rfl, 1, by norm_num, le_rfl,
@@ -164,7 +166,7 @@ theorem ballEmbeddingAmbientIsotopic_of_isEmpty {ι : Type u} [IsEmpty ι] {U : 
 
 theorem supportedBallEmbeddingIsotopy_of_isEmpty {ι : Type u} [IsEmpty ι]
     {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → OrientedBallEmbedding U o) :
+    (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → Reconstruction.OrientedBallEmbedding U o) :
     SupportedBallEmbeddingIsotopy ι U o e e' :=
   ⟨fun _ _ => Diffeomorph.refl ThreeModel U ∞, fun _ => ∅, 1, fun _ => contMDiff_snd,
     fun _ => contMDiff_snd, fun _ => rfl, fun _ => isCompact_empty, fun _ _ _ => by simp,
@@ -173,10 +175,10 @@ theorem supportedBallEmbeddingIsotopy_of_isEmpty {ι : Type u} [IsEmpty ι]
 
 end DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold.Reconstruction.OrientedBallEmbedding
 
 universe u
-def OrientedBallEmbedding.ofOrientedBallChart
+def ofOrientedBallChart
     {M : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3}
     (c : DifferentialGeometry.Topology.OrientedBallChart M) :
     OrientedBallEmbedding M.Carrier M.orientation where
@@ -184,11 +186,11 @@ def OrientedBallEmbedding.ofOrientedBallChart
   closedBall_subset_source := c.closedBall_subset_source
   preserves_orientation := c.preserves_orientation
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold.Reconstruction.OrientedBallEmbedding
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -197,8 +199,8 @@ theorem ballEmbeddingAmbientIsotopic_of_ballMarkingIsotopic
     (I : Type u) (B B' : DifferentialGeometry.Topology.BallMarking M I)
     (h : B.Isotopic B') :
     BallEmbeddingAmbientIsotopic I M.Carrier M.orientation
-      (fun i => OrientedBallEmbedding.ofOrientedBallChart (B.ball i))
-      (fun i => OrientedBallEmbedding.ofOrientedBallChart (B'.ball i)) := by
+      (fun i => Reconstruction.OrientedBallEmbedding.ofOrientedBallChart (B.ball i))
+      (fun i => Reconstruction.OrientedBallEmbedding.ofOrientedBallChart (B'.ball i)) := by
   obtain ⟨H, hHc, hHi, hH0, hH1⟩ := h
   refine ⟨H, hH0, hHc, hHi, Set.univ, isCompact_univ, ?_, ?_, 1, by norm_num, le_rfl,
     fun i x hx => hH1 i x (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)⟩
@@ -211,10 +213,10 @@ theorem ballEmbeddingAmbientIsotopic_standardThreeSphere :
     BallEmbeddingAmbientIsotopic PUnit
       DifferentialGeometry.Topology.standardThreeSphereLift.{u}.Carrier
       DifferentialGeometry.Topology.standardThreeSphereLift.{u}.orientation
-      (fun _ => OrientedBallEmbedding.ofOrientedBallChart
+      (fun _ => Reconstruction.OrientedBallEmbedding.ofOrientedBallChart
         (DifferentialGeometry.Topology.orientedBallChart
           DifferentialGeometry.Topology.standardThreeSphereLift.{u}))
-      (fun _ => OrientedBallEmbedding.ofOrientedBallChart
+      (fun _ => Reconstruction.OrientedBallEmbedding.ofOrientedBallChart
         (DifferentialGeometry.Topology.OrientedBallChart.affine
           (DifferentialGeometry.Topology.orientedBallChart
             DifferentialGeometry.Topology.standardThreeSphereLift.{u})
@@ -232,7 +234,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -240,7 +242,7 @@ variable {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U]
   [IsManifold ThreeModel ∞ U] {o : ManifoldOrientation ThreeModel U 3}
 
 theorem not_supportedBallEmbeddingIsotopy_swap {ι : Type u} [DecidableEq ι]
-    (e : ι → OrientedBallEmbedding U o) (i j : ι) (hij : i ≠ j)
+    (e : ι → Reconstruction.OrientedBallEmbedding U o) (i j : ι) (hij : i ≠ j)
     (hne : (e i).chart (0 : ThreeSpace) ≠ (e j).chart (0 : ThreeSpace)) :
     ¬ SupportedBallEmbeddingIsotopy ι U o e
       (fun k => if k = i then e j else if k = j then e i else e k) := by
@@ -290,7 +292,7 @@ theorem disjoint_chart_image_closedBall_affine
   linarith
 
 theorem not_supportedBallEmbeddingIsotopy_standardThreeSphere :
-    ∃ (e e' : Fin 2 → OrientedBallEmbedding
+    ∃ (e e' : Fin 2 → Reconstruction.OrientedBallEmbedding
         (DifferentialGeometry.Topology.standardThreeSphereLift.{0}).Carrier
         (DifferentialGeometry.Topology.standardThreeSphereLift.{0}).orientation),
       (Pairwise fun i j => Disjoint ((e i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
@@ -324,18 +326,18 @@ theorem not_supportedBallEmbeddingIsotopy_standardThreeSphere :
   have hne : d.chart (0 : ThreeSpace) ≠ c.chart (0 : ThreeSpace) :=
     DifferentialGeometry.Topology.affine_chart_zero_ne c s (1 / 8)
       (by norm_num) hs hs0
-  let e : Fin 2 → OrientedBallEmbedding M.Carrier M.orientation :=
-    fun i => if i = 0 then OrientedBallEmbedding.ofOrientedBallChart c
-      else OrientedBallEmbedding.ofOrientedBallChart d
-  let e' : Fin 2 → OrientedBallEmbedding M.Carrier M.orientation :=
-    fun i => if i = 0 then OrientedBallEmbedding.ofOrientedBallChart d
-      else OrientedBallEmbedding.ofOrientedBallChart c
-  have h0 : e 0 = OrientedBallEmbedding.ofOrientedBallChart c := by simp [e]
-  have h1 : e 1 = OrientedBallEmbedding.ofOrientedBallChart d := by simp [e]
-  have h1' : e' 1 = OrientedBallEmbedding.ofOrientedBallChart c := by simp [e']
-  have h0' : e' 0 = OrientedBallEmbedding.ofOrientedBallChart d := by simp [e']
-  have hchartc : (OrientedBallEmbedding.ofOrientedBallChart c).chart = c.chart := rfl
-  have hchartd : (OrientedBallEmbedding.ofOrientedBallChart d).chart = d.chart := rfl
+  let e : Fin 2 → Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    fun i => if i = 0 then Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c
+      else Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d
+  let e' : Fin 2 → Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    fun i => if i = 0 then Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d
+      else Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c
+  have h0 : e 0 = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c := by simp [e]
+  have h1 : e 1 = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d := by simp [e]
+  have h1' : e' 1 = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c := by simp [e']
+  have h0' : e' 0 = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d := by simp [e']
+  have hchartc : (Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c).chart = c.chart := rfl
+  have hchartd : (Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d).chart = d.chart := rfl
   have hswap : (fun k : Fin 2 =>
       if k = 0 then e 1 else if k = 1 then e 0 else e k) = e' := by
     funext k
@@ -368,7 +370,7 @@ theorem not_supportedBallEmbeddingIsotopy_standardThreeSphere :
 theorem not_forall_supportedBallEmbeddingIsotopy :
     ¬ (∀ (ι : Type) [Fintype ι] (U : Type) [TopologicalSpace U]
         [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-        (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → OrientedBallEmbedding U o),
+        (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → Reconstruction.OrientedBallEmbedding U o),
         SupportedBallEmbeddingIsotopy ι U o e e') := by
   rintro h
   obtain ⟨e, e', -, -, hbad⟩ := not_supportedBallEmbeddingIsotopy_standardThreeSphere
@@ -377,7 +379,7 @@ theorem not_forall_supportedBallEmbeddingIsotopy :
 theorem not_forall_supportedBallEmbeddingIsotopy_universal :
     ¬ (∀ (ι : Type u) [Fintype ι] (U : Type u) [TopologicalSpace U]
         [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U] [T2Space U] [ConnectedSpace U]
-        (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → OrientedBallEmbedding U o),
+        (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → Reconstruction.OrientedBallEmbedding U o),
         SupportedBallEmbeddingIsotopy ι U o e e') := by
   rintro h
   let M : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3 :=
@@ -400,12 +402,12 @@ theorem not_forall_supportedBallEmbeddingIsotopy_universal :
     c.affine s (1 / 8) (by norm_num) hs
   have hne : d.chart (0 : ThreeSpace) ≠ c.chart (0 : ThreeSpace) :=
     DifferentialGeometry.Topology.affine_chart_zero_ne c s (1 / 8) (by norm_num) hs hs0
-  let e : ULift.{u, 0} (Fin 2) → OrientedBallEmbedding M.Carrier M.orientation :=
-    fun i => if i.down = 0 then OrientedBallEmbedding.ofOrientedBallChart c
-      else OrientedBallEmbedding.ofOrientedBallChart d
-  let e' : ULift.{u, 0} (Fin 2) → OrientedBallEmbedding M.Carrier M.orientation :=
-    fun i => if i.down = 0 then OrientedBallEmbedding.ofOrientedBallChart d
-      else OrientedBallEmbedding.ofOrientedBallChart c
+  let e : ULift.{u, 0} (Fin 2) → Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    fun i => if i.down = 0 then Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c
+      else Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d
+  let e' : ULift.{u, 0} (Fin 2) → Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    fun i => if i.down = 0 then Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d
+      else Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c
   have hswap : (fun k : ULift.{u, 0} (Fin 2) => if k = ULift.up 0 then e (ULift.up 1)
       else if k = ULift.up 1 then e (ULift.up 0) else e k) = e' := by
     funext k
@@ -414,17 +416,17 @@ theorem not_forall_supportedBallEmbeddingIsotopy_universal :
   have hfrontier := h (ULift.{u, 0} (Fin 2)) M.Carrier M.orientation e e'
   rw [← hswap] at hfrontier
   refine not_supportedBallEmbeddingIsotopy_swap e (ULift.up 0) (ULift.up 1) (by simp) ?_ hfrontier
-  have h0 : e (ULift.up 0) = OrientedBallEmbedding.ofOrientedBallChart c := by simp [e]
-  have h1 : e (ULift.up 1) = OrientedBallEmbedding.ofOrientedBallChart d := by simp [e]
-  have hchartc : (OrientedBallEmbedding.ofOrientedBallChart c).chart = c.chart := rfl
-  have hchartd : (OrientedBallEmbedding.ofOrientedBallChart d).chart = d.chart := rfl
+  have h0 : e (ULift.up 0) = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c := by simp [e]
+  have h1 : e (ULift.up 1) = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d := by simp [e]
+  have hchartc : (Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c).chart = c.chart := rfl
+  have hchartd : (Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d).chart = d.chart := rfl
   simpa [h0, h1, hchartc, hchartd] using hne.symm
 
 end DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -449,7 +451,7 @@ def ballChartStraighteningAwayFromCompact : Prop :=
 
 protected theorem BallEmbeddingAmbientIsotopic.trans {ι : Type u} {U : Type u}
     [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    {o : ManifoldOrientation ThreeModel U 3} {e e' e'' : ι → OrientedBallEmbedding U o}
+    {o : ManifoldOrientation ThreeModel U 3} {e e' e'' : ι → Reconstruction.OrientedBallEmbedding U o}
     (h : BallEmbeddingAmbientIsotopic ι U o e e')
     (h' : BallEmbeddingAmbientIsotopic ι U o e' e'') :
     BallEmbeddingAmbientIsotopic ι U o e e'' := by
@@ -469,7 +471,7 @@ protected theorem BallEmbeddingAmbientIsotopic.trans {ι : Type u} {U : Type u}
 theorem ballEmbeddingAmbientIsotopic_of_ballChartStraighteningAwayFromCompact
     (h : ballChartStraighteningAwayFromCompact.{u}) {ι : Type u} [Finite ι] {U : Type u}
     [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → OrientedBallEmbedding U o)
+    (o : ManifoldOrientation ThreeModel U 3) (e e' : ι → Reconstruction.OrientedBallEmbedding U o)
     (he : ∀ i j, i ≠ j →
       Disjoint ((e i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
         ((e j).chart '' Metric.closedBall (0 : ThreeSpace) 1))
@@ -504,7 +506,7 @@ theorem ballEmbeddingAmbientIsotopic_of_ballChartStraighteningAwayFromCompact
   exact hmatch i x hx
 
 theorem ballEmbeddingIsotopy_of_ballChartStraighteningAwayFromCompact
-    (h : ballChartStraighteningAwayFromCompact.{u}) : ballEmbeddingIsotopy.{u} := by
+    (h : ballChartStraighteningAwayFromCompact.{u}) : Reconstruction.ballEmbeddingIsotopy.{u} := by
   rw [ballEmbeddingIsotopy_iff_ambientIsotopic]
   intro ι _ U _ _ _ _ _ o e e' he he'
   exact ballEmbeddingAmbientIsotopic_of_ballChartStraighteningAwayFromCompact h o e e' he he'
@@ -535,7 +537,7 @@ theorem ballChartIsotopicAwayFromCompact_affine {U : Type u} [TopologicalSpace U
   rw [BallChart.affine_apply c 0 (Real.exp (-1)) hr hs x, zero_add]
   exact hJrad 1 x zero_le_one (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)
 
-theorem not_ballEmbeddingAmbientIsotopy : ¬ ballEmbeddingAmbientIsotopy.{u} := by
+theorem not_ballEmbeddingAmbientIsotopy : ¬ Reconstruction.ballEmbeddingAmbientIsotopy.{u} := by
   intro h
   let M : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3 :=
     DifferentialGeometry.Topology.standardThreeSphereLift.{u}.toClosedOrientedManifold
@@ -565,29 +567,29 @@ theorem not_ballEmbeddingAmbientIsotopy : ¬ ballEmbeddingAmbientIsotopy.{u} := 
   have hbig' : 1 + (1 / 4 : ℝ) < ‖s'‖ := by rw [hnorm']; norm_num
   let d : DifferentialGeometry.Topology.OrientedBallChart M := c.affine s (1 / 4) hr hs
   let d' : DifferentialGeometry.Topology.OrientedBallChart M := c.affine s' (1 / 4) hr hs'
-  let eFin : Fin 2 → OrientedBallEmbedding M.Carrier M.orientation :=
-    fun i => if i = 0 then OrientedBallEmbedding.ofOrientedBallChart c
-      else OrientedBallEmbedding.ofOrientedBallChart d
-  let eFin' : Fin 2 → OrientedBallEmbedding M.Carrier M.orientation :=
-    fun i => if i = 0 then OrientedBallEmbedding.ofOrientedBallChart c
-      else OrientedBallEmbedding.ofOrientedBallChart d'
-  let e : ULift.{u, 0} (Fin 2) → OrientedBallEmbedding M.Carrier M.orientation :=
+  let eFin : Fin 2 → Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    fun i => if i = 0 then Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c
+      else Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d
+  let eFin' : Fin 2 → Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    fun i => if i = 0 then Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c
+      else Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d'
+  let e : ULift.{u, 0} (Fin 2) → Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
     fun i => eFin i.down
-  let e' : ULift.{u, 0} (Fin 2) → OrientedBallEmbedding M.Carrier M.orientation :=
+  let e' : ULift.{u, 0} (Fin 2) → Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
     fun i => eFin' i.down
-  have hchartc : (OrientedBallEmbedding.ofOrientedBallChart c).chart = c.chart := rfl
-  have hchartd : (OrientedBallEmbedding.ofOrientedBallChart d).chart = d.chart := rfl
-  have hchartd' : (OrientedBallEmbedding.ofOrientedBallChart d').chart = d'.chart := rfl
+  have hchartc : (Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c).chart = c.chart := rfl
+  have hchartd : (Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d).chart = d.chart := rfl
+  have hchartd' : (Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d').chart = d'.chart := rfl
   have hdisjc : Disjoint (c.chart '' Metric.closedBall (0 : ThreeSpace) 1)
       (d.chart '' Metric.closedBall (0 : ThreeSpace) 1) :=
     disjoint_chart_image_closedBall_affine c s (1 / 4) hr hs hbig
   have hdisjc' : Disjoint (c.chart '' Metric.closedBall (0 : ThreeSpace) 1)
       (d'.chart '' Metric.closedBall (0 : ThreeSpace) 1) :=
     disjoint_chart_image_closedBall_affine c s' (1 / 4) hr hs' hbig'
-  have he0 : eFin 0 = OrientedBallEmbedding.ofOrientedBallChart c := by simp [eFin]
-  have he1 : eFin 1 = OrientedBallEmbedding.ofOrientedBallChart d := by simp [eFin]
-  have he0' : eFin' 0 = OrientedBallEmbedding.ofOrientedBallChart c := by simp [eFin']
-  have he1' : eFin' 1 = OrientedBallEmbedding.ofOrientedBallChart d' := by simp [eFin']
+  have he0 : eFin 0 = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c := by simp [eFin]
+  have he1 : eFin 1 = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d := by simp [eFin]
+  have he0' : eFin' 0 = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c := by simp [eFin']
+  have he1' : eFin' 1 = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d' := by simp [eFin']
   have hdisjFin : Pairwise fun i j : Fin 2 =>
       Disjoint ((eFin i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
         ((eFin j).chart '' Metric.closedBall (0 : ThreeSpace) 1) := by
@@ -616,13 +618,13 @@ theorem not_ballEmbeddingAmbientIsotopy : ¬ ballEmbeddingAmbientIsotopy.{u} := 
     fun i j hij => hdisjFin' (i := i.down) (j := j.down) fun hd => hij (ULift.down_injective hd)
   obtain ⟨H, -, -, -, -, K, -, -, -, hball⟩ :=
     h (ULift.{u, 0} (Fin 2)) M.Carrier M.orientation e e' hdisj hdisj'
-  have he1e : e (ULift.up 1) = OrientedBallEmbedding.ofOrientedBallChart d := by
+  have he1e : e (ULift.up 1) = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d := by
     simp [e, eFin]
-  have he0e : e (ULift.up 0) = OrientedBallEmbedding.ofOrientedBallChart c := by
+  have he0e : e (ULift.up 0) = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c := by
     simp [e, eFin]
-  have he1'e : e' (ULift.up 1) = OrientedBallEmbedding.ofOrientedBallChart d' := by
+  have he1'e : e' (ULift.up 1) = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart d' := by
     simp [e', eFin']
-  have he0'e : e' (ULift.up 0) = OrientedBallEmbedding.ofOrientedBallChart c := by
+  have he0'e : e' (ULift.up 0) = Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c := by
     simp [e', eFin']
   have hz2 : z ∈ Metric.closedBall (0 : ThreeSpace) 2 := by
     rw [Metric.mem_closedBall, dist_zero_right, hznorm]

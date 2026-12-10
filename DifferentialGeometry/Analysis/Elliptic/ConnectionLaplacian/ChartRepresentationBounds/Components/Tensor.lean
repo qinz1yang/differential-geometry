@@ -4,7 +4,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRe
 
 public section
 
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -16,11 +15,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -53,7 +50,7 @@ theorem chart_pulled_tensor_repr_norm_le_chartComp_bounds
   classical
   set K_basis : ℝ := tensorChartBasisNormConstant (E := E) r s with hK_basis_def
   have hK_basis_nn : 0 ≤ K_basis :=
-    tensorChartBasisNormConstant_nonneg (E := E) r s
+    DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisNormConstant_nonneg (E := E) r s
   set K_set : Set M := tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_set_def
   have hK_sub : K_set ⊆ (chartAt H α).source :=
@@ -83,7 +80,7 @@ theorem chart_pulled_tensor_repr_norm_le_chartComp_bounds
     intro Jdx _
     rw [mul_comm K_basis _]
     refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-    exact tensorChartBasisElement_norm_le (E := E) r s Idx Jdx
+    exact DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartBasisElement_norm_le (E := E) r s Idx Jdx
 
 end Elliptic
 end Analysis

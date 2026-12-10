@@ -78,7 +78,7 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry Set Function
 open scoped Manifold ContDiff ContinuousMap
 namespace DifferentialGeometry.Topology
 

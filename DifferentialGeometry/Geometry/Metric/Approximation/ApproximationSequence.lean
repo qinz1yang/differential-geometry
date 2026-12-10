@@ -9,9 +9,9 @@ set_option autoImplicit false
 open Filter
 open scoped Topology
 
-namespace DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
-theorem PointedGHConverges.exists_approximation_sequence
+theorem exists_approximation_sequence
     {X : ℕ → Type*} [∀ i, MetricSpace (X i)] {Y : Type*} [MetricSpace Y]
     {p : ∀ i, X i} {q : Y} (h : PointedGHConverges p q) :
     ∃ (φ : ℕ → ℕ) (R ε : ℕ → ℝ), StrictMono φ ∧ Tendsto R atTop atTop ∧
@@ -35,4 +35,4 @@ theorem PointedGHConverges.exists_approximation_sequence
     (fun i => h.eventually_approx (hepos i) (her i))
   exact ⟨β, r, e, hβ, hr, hezero, ⟨fun i => Classical.choice (hf i)⟩⟩
 
-end DifferentialGeometry.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

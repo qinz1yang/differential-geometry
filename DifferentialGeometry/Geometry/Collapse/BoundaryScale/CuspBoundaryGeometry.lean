@@ -17,7 +17,7 @@ noncomputable section
 section MoveCuspAngleComparison
 
 open Set MeasureTheory Function
-open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Parametric DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff ENNReal Real
@@ -125,7 +125,7 @@ theorem CuspEmbedding.paramDensity_cuspAngle_bounds (e : CuspEmbedding W g K δ 
   have hBapp : ∀ x y : E₃, B x y = cuspModelForm gT u (v 2) (cuspCoordEquiv x) (cuspCoordEquiv y) :=
     fun x y => rfl
   have hsqrt : Real.sqrt (LinearMap.BilinForm.toMatrix
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E₃) B).det =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E₃) B).det =
       cuspAngleConstant * (Real.exp (-v 2) * paramDensity gT Measure.torusAngleParam u) :=
     sqrt_det_toMatrix_cuspModelForm_comp gT u (v 2)
   have hsymm : ∀ x y, B x y = B y x := by
@@ -192,7 +192,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem CompactCarrier.range_model_eq_of_isBoundaryPoint (W : CompactCarrier.{u}) {y : W.Carrier}
+theorem BoundaryScale.range_model_eq_of_isBoundaryPoint (W : CompactCarrier.{u}) {y : W.Carrier}
     (hy : W.model.IsBoundaryPoint y) :
     range W.model = {v : EuclideanSpace ℝ (Fin 3) | 0 ≤ v 0} := by
   obtain ⟨k⟩ := W
@@ -212,7 +212,7 @@ theorem CuspEmbedding.image_mem_nhds_of_height_zero {W : CompactCarrier.{u}}
     e.toFun '' S ∈ 𝓝 (e.toFun p) := by
   have hp : p ∈ cuspDomain := hSd hpS
   have hby : W.model.IsBoundaryPoint (e.toFun p) := (e.boundary_preimage hp).mpr hz
-  have hrangeT := CompactCarrier.range_model_eq_of_isBoundaryPoint W hby
+  have hrangeT := BoundaryScale.range_model_eq_of_isBoundaryPoint W hby
   set φ := extChartAt halfCollarModel p with hφ
   set ψ := extChartAt W.model (e.toFun p) with hψ
   set F : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1) →
@@ -365,7 +365,7 @@ theorem CuspEmbedding.isOpen_image {W : CompactCarrier.{u}}
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
       simp [Module.finrank_prod]
     have hopen : IsOpen (e.toFun '' U) :=
-      DifferentialGeometry.Topology.Manifold.IsOpenMapOn.image_of_injective_immersion
+      DifferentialGeometry.Topology.Manifold.image_of_injective_immersion
         hU hUint hf hinj himm hdim
     exact Filter.mem_of_superset (hopen.mem_nhds ⟨p, ⟨hp, hpos⟩, rfl⟩) (by
       rintro _ ⟨q, hq, rfl⟩

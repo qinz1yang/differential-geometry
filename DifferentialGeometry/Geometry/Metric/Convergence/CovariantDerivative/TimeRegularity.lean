@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -16,11 +15,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 open scoped Manifold ContDiff _root_.Topology
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -36,7 +35,7 @@ omit [I.Boundaryless] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _)
 omit [SigmaCompactSpace M] in
 theorem covDerivOfField_eval_hasDerivWithinAt
     (gRef : SmoothRiemannianMetric I M)
-    (A B : Real → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A B : Real → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (T R : Set Real) (N : ℕ)
     (hbase : ∀ t ∈ R, ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
@@ -66,7 +65,7 @@ theorem covDerivOfField_eval_hasDerivWithinAt
             σ x = v a :=
         fun a => ContMDiffSection.exists_eq_at x (v a)
       choose σ hσ using hext
-      have hcl := Tensor0SBundle.totalNabla0SFun_hasDerivWithinAt_pt (I := I)
+      have hcl := TensorNabla.Iterated.totalNabla0SFun_hasDerivWithinAt_pt (I := I)
         (leviCivitaConnection (I := I) gRef)
         (σ 0) (fun a : Fin (p + 2) => σ a.succ)
         (fun r => covDerivOfField (I := I) gRef (A r) p)
@@ -92,7 +91,7 @@ omit [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 omit [SigmaCompactSpace M] in
 theorem covDerivOfField_swapRegularity
     (gRef : SmoothRiemannianMetric I M)
-    (A B : Real → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A B : Real → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (T R : Set Real) (hRT : R ⊆ T)
     (hRnhds : ∀ {t : Real}, t ∈ R → T ∈ 𝓝 t)
@@ -144,7 +143,7 @@ omit [I.Boundaryless] [IsManifold I 2 M]
 omit [SigmaCompactSpace M] in
 theorem covDerivOfField_eval_contMDiffAt
     (gRef : SmoothRiemannianMetric I M)
-    (A : Real → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A : Real → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     {t : Real} {x : M}
     (hbase : ∀ V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -173,8 +172,8 @@ theorem covDerivOfField_eval_contMDiffAt
                   (fun q : M => V a.succ q) y) ((V 0) y)⟩ :
                 Bundle.TotalSpace E (TangentSpace I : M → Type _))) := by
         intro a
-        simpa [TensorLieDeriv.covariantDerivVectorField] using
-          TensorLieDeriv.covariantDeriv_vectorField_contMDiff (I := I)
+        simpa [TensorNabla.covariantDerivVectorField] using
+          TensorNabla.covariantDeriv_vectorField_contMDiff (I := I)
             (leviCivitaConnection (I := I) gRef) hcov (V 0) (V a.succ)
       let W : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
           (TangentSpace I : M → Type _) := fun a =>
@@ -213,8 +212,8 @@ theorem covDerivOfField_eval_contMDiffAt
             simp [W]
           · simp [Function.update_of_ne hba]
         rw [covDerivOfField_succ, metricCovDerivStep_apply, hv,
-          Tensor0SBundle.totalNabla0SFun_apply_section,
-          Tensor0SBundle.nabla0SFun_eval_smooth_slots]
+          TensorNabla.Iterated.totalNabla0SFun_apply_section,
+          TensorNabla.Regularity.nabla0SFun_eval_smooth_slots]
         congr 1
         refine Finset.sum_congr rfl fun a _ => ?_
         rw [hupd a]
@@ -255,7 +254,7 @@ omit [I.Boundaryless] [IsManifold I 2 M]
 omit [SigmaCompactSpace M] in
 theorem covDerivOfField_eval_smoothAt
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     {x : M}
     (hbase : ∀ V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -269,7 +268,7 @@ theorem covDerivOfField_eval_smoothAt
           (covDerivOfField (I := I) gRef A0 p) y
             (fun a : Fin (p + 2) => V a y)) x := by
   intro p V
-  let A' : Real → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let A' : Real → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 := fun _ => A0
   have hbase' : ∀ V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _),
@@ -288,7 +287,7 @@ omit [I.Boundaryless] [IsManifold I 2 M]
 omit [SigmaCompactSpace M] in
 theorem covDerivOfField_eval_mdiffAt
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -299,9 +298,9 @@ theorem covDerivOfField_eval_mdiffAt
         (covDerivOfField (I := I) gRef A0 p) y
           (fun a : Fin (p + 2) => V a y)) x :=
   (covDerivOfField_eval_smoothAt (I := I) gRef A0
-    (fun W => Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
+    (fun W => TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
       (I := I) A0 W x)
     p V).mdifferentiableAt (by simp)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

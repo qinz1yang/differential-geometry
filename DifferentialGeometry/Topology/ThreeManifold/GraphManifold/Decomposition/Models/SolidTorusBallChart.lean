@@ -10,10 +10,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 
 def ofCoords (a b c : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   a • EuclideanSpace.single 0 (1 : ℝ) + b • EuclideanSpace.single 1 (1 : ℝ) +
@@ -211,4 +211,4 @@ def graphChart :
       exact sphereSecond_graphMap (by nlinarith [norm_nonneg v])
   contMDiffOn_invFun := contMDiff_graphInv.contMDiffOn
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusBall
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models

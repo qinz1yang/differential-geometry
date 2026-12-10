@@ -120,31 +120,31 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
+namespace DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 open DifferentialGeometry.Manifold (opensComapDiffeomorph)
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-abbrev surface (S : CompactSurface.{0}) : CompactSurface.{u} where
+abbrev surface (S : Geometrization.GraphPresentation.CompactSurface.{0}) : Geometrization.GraphPresentation.CompactSurface.{u} where
   kind := S.kind
   Carrier := ULift.{u} S.Carrier
   charts := uliftChartedSpace (S.kind.Space 2) S.Carrier
   secondCountable := Homeomorph.ulift.isEmbedding.secondCountableTopology
   connected := Homeomorph.ulift.connectedSpace_iff.mpr inferInstance
 
-instance surfaceCharts (S : CompactSurface.{0}) :
+instance surfaceCharts (S : Geometrization.GraphPresentation.CompactSurface.{0}) :
     ChartedSpace (S.kind.Space 2) (surface.{u} S).Carrier :=
   (surface S).charts
 
-def surfaceUp (S : CompactSurface.{0}) :
+def surfaceUp (S : Geometrization.GraphPresentation.CompactSurface.{0}) :
     S.Carrier ≃ₘ⟮S.kind.model 2, S.kind.model 2⟯ (surface.{u} S).Carrier :=
   uliftDiffeomorph (S.kind.model 2) S.Carrier
 
-abbrev surfaceOpenLift (S : CompactSurface.{0}) (V : TopologicalSpace.Opens S.Carrier) :
+abbrev surfaceOpenLift (S : Geometrization.GraphPresentation.CompactSurface.{0}) (V : TopologicalSpace.Opens S.Carrier) :
     TopologicalSpace.Opens (surface.{u} S).Carrier :=
   ⟨ULift.down ⁻¹' V, V.isOpen.preimage continuous_uliftDown⟩
 
-def surfaceOpenDown (S : CompactSurface.{0}) (V : TopologicalSpace.Opens S.Carrier) :
+def surfaceOpenDown (S : Geometrization.GraphPresentation.CompactSurface.{0}) (V : TopologicalSpace.Opens S.Carrier) :
     surfaceOpenLift.{u} S V ≃ₘ⟮S.kind.model 2, S.kind.model 2⟯ V where
   toEquiv := (CompactCarrier.setDown (V : Set S.Carrier)).toEquiv
   contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
@@ -153,7 +153,7 @@ def surfaceOpenDown (S : CompactSurface.{0}) (V : TopologicalSpace.Opens S.Carri
     ((surfaceUp S).contMDiff.comp contMDiff_subtype_val)
 
 def fibration (C : CompactCarrier.{0}) (U : TopologicalSpace.Opens C.Carrier)
-    (F : CircleFibration C U) : CircleFibration (CompactCarrier.carrier.{u} C) (CompactCarrier.openLift C U) where
+    (F : Geometrization.GraphPresentation.CircleFibration C U) : Geometrization.GraphPresentation.CircleFibration (CompactCarrier.carrier.{u} C) (CompactCarrier.openLift C U) where
   base := surface F.base
   projection := ⟨fun x => ULift.up (F.projection (CompactCarrier.openDown C U x)),
     continuous_uliftUp.comp (F.projection.continuous.comp (CompactCarrier.openDown C U).continuous)⟩
@@ -178,7 +178,7 @@ def fibration (C : CompactCarrier.{0}) (U : TopologicalSpace.Opens C.Carrier)
       (opensComapDiffeomorph (CompactCarrier.openDown C U)
         (TopologicalSpace.Opens.comap F.projection (F.neighborhood b.down)) x)
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
+end DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 
 end
 

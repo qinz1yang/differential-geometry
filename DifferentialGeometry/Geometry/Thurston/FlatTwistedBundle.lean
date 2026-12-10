@@ -90,7 +90,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -565,8 +565,8 @@ theorem exists_kleinLens_eq (y : mobiusLens.{u}.Carrier) (hy : mobiusBundleFunct
   have hab := sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero p) hq
   set z := modelFibrePoint (lensPair (p : E4)) with hzdef
   set w := modelAnnulusPoint (lensPair (p : E4)) with hwdef
-  have hz : ‖-z‖ = 1 := by rw [norm_neg]; exact Collapse.ZeroModel.Klein.norm_modelFibrePoint hab
-  have hw : w ≠ 0 := Collapse.ZeroModel.Klein.modelAnnulusPoint_ne_zero hab
+  have hz : ‖-z‖ = 1 := by rw [norm_neg]; exact DifferentialGeometry.Geometry.Collapse.ZeroModel.norm_modelFibrePoint hab
+  have hw : w ≠ 0 := DifferentialGeometry.Geometry.Collapse.ZeroModel.modelAnnulusPoint_ne_zero hab
   have hJ : ‖joukowski w‖ ≤ 3 := by
     rw [hwdef, joukowski_modelAnnulusPoint hab, ← bundleQuartic_nonpos_iff hab]
     exact hq
@@ -1204,7 +1204,7 @@ theorem contDiffAt_kleinChartAt (x₀ : E3) {v : ℝ} (hv : v ^ 2 < 1) :
       modelAnnulusPoint (lensPair (kleinPoint (x₀ 0) (x₀ 1) v : E4)) ∈ Complex.slitPlane := by
     rw [modelAnnulusPoint_kleinPoint, exp_two_mul_kleinArg_eq]
     exact Complex.mem_slitPlane_circleExp_neg_mul (Real.exp_pos _) h1'
-  have hUne := Collapse.ZeroModel.Klein.modelAnnulusPoint_ne_zero hab
+  have hUne := DifferentialGeometry.Geometry.Collapse.ZeroModel.modelAnnulusPoint_ne_zero hab
   have hLA := (contDiffAt_liftAngle hslitA).comp (f := fun q => -modelFibrePoint q) _ hF.neg
   have hLB := (contDiffAt_liftAngle hslitB).comp _ hU
   have hnorm : ContDiffAt ℝ ∞ (norm : ℂ → ℝ)

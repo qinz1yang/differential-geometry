@@ -12,10 +12,10 @@ noncomputable section
 open Set Function Manifold
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
-open DifferentialGeometry.Geometry.FiniteSoul
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison.Soul
 
 theorem exists_smooth_moebius_core_hypersurface {n : ℕ} (hn : 1 ≤ n) {δ : ℝ} (hδ : 0 < δ) :
     ∃ Ŝ : Set (NormalLineBundle (-1)), ∃ hŜ : IsEmbeddedSlice 𝓘(ℝ, ℝ × ℝ) 1 Ŝ, IsCompact Ŝ ∧
@@ -32,4 +32,4 @@ theorem exists_smooth_moebius_core_hypersurface {n : ℕ} (hn : 1 ≤ n) {δ : �
     (IS' := 𝓘(ℝ, ℝ)) (by simp : Module.finrank ℝ (ℝ × ℝ) = 1 + 1) hn hδ le_rfl hloc hσ hσσ
     hequiv hinj hπ hπs hπσ
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

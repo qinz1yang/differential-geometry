@@ -12,7 +12,7 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -21,10 +21,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [T2Space (TangentBundle I N)] [SigmaCompactSpace N]
   [ConnectedSpace N] [NoncompactSpace N]
 
-namespace SpatialNeckWitness
+
 
 theorem exists_oriented_compact_end_sides
-    {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) h) :
     ∃ W' : SpatialNeckWitness h yStar p epsilon,
@@ -60,11 +60,11 @@ theorem exists_oriented_compact_end_sides
 omit [T2Space (TangentBundle I N)] in
 theorem exists_oriented_compact_end_sides_of_homotopic_disjoint
     [LocallyConnectedSpace N]
-    {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
+    {h : SmoothRiemannianMetric I N} {yStar : DifferentialGeometry.Geometry.Metric.Product.SpatialNeckSphere}
     {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
     (r : C(N, N)) (hr : ContinuousMap.Homotopic r (ContinuousMap.id N))
     (hdisjoint : Disjoint (range r) W.centralSphere)
-    (hends : ¬ DifferentialGeometry.Geometry.Topology.HasAtLeastEnds N 2) :
+    (hends : ¬ DifferentialGeometry.Topology.Ends.HasAtLeastEnds N 2) :
     ∃ W' : SpatialNeckWitness h yStar p epsilon,
       (W' = W ∨ W' = W.reflect) ∧ W'.centralSphere = W.centralSphere ∧
       W'.core = W.core ∧ W'.image = W.image ∧
@@ -95,6 +95,6 @@ theorem exists_oriented_compact_end_sides_of_homotopic_disjoint
       rw [Geometry.Neck.spatialNeckReflection_val]
       exact neg_neg_of_pos hx
 
-end SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.Geometry.Neck.SpatialNeck.SpatialNeckWitness

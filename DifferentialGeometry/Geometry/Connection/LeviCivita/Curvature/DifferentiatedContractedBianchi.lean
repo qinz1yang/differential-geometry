@@ -8,14 +8,13 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 public section
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
@@ -35,7 +34,7 @@ private theorem levi_civita_contracted_bianchi_field
     let hcov := metricCov_smooth (I := I) (M := M) g
     let Ric := metricRicci (I := I) (M := M) g
     let nablaRic := totalNabla0S (I := I) 2 cov Ric
-      (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
     let scalar : M -> Real := fun x => metricTracePair0SAt (I := I) g (Ric x)
     let hscalar := trace02_smooth (I := I) g Ric
     metricTraceFirstTwoField (I := I) (M := M) g nablaRic =
@@ -45,20 +44,20 @@ private theorem levi_civita_contracted_bianchi_field
   apply DFunLike.ext _ _
   intro x
   obtain ⟨basis, horth⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  let delta := identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))
-  have hinv : MetricInverseInBasis (I := I) g x basis delta :=
-    metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  let delta := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   let cov := metricCov (I := I) (M := M) g
   let Ric := metricRicci (I := I) (M := M) g
   let scalar : M -> Real := fun y => metricTracePair0SAt (I := I) g (Ric y)
   let nablaRicAt := totalNabla0SFun (I := I) 2 cov Ric x
   let dScalar := differential1FormFun (I := I) scalar x
   obtain ⟨nablaRm04, hsecond, hRmSymm, hRicTrace, hScalar⟩ :=
-    exists_levi_civita_bianchi_trace_identities (I := I) (M := M) g basis delta hinv
+    Curvature.Metric.exists_levi_civita_bianchi_trace_identities (I := I) (M := M) g basis delta hinv
   have hInv : forall i j, delta i j = delta j i := by
     intro i j
-    simp [delta, identityInvMetric, diagonalInvMetric, eq_comm]
+    simp [delta, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, eq_comm]
   have hcontract :
       ContractedBianchiOfSecondAt (I := I) basis delta nablaRm04 nablaRicAt dScalar :=
     contractOfSecond (I := I) basis delta nablaRm04 nablaRicAt dScalar
@@ -67,9 +66,9 @@ private theorem levi_civita_contracted_bianchi_field
     contracted_bianchi_of_second (I := I) basis delta nablaRm04 nablaRicAt dScalar
       hcontract hsecond
   rw [metricTraceFirstTwoField_apply, totalNabla0S_apply]
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro idx
-  simp only [component0S_apply]
+  simp only [TensorField.Coordinates.component0S_apply]
   rw [metricTraceFirstTwo0STensor_apply]
   rw [metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis delta hinv]
   unfold metricTrace0S2InBasis
@@ -84,7 +83,7 @@ private theorem levi_civita_contracted_bianchi_field
     fin_cases q <;> rfl
   simp_rw [hinput]
   have hb := hbianchi (basis (idx 0))
-  simpa [cov, Ric, scalar, nablaRicAt, dScalar, Tensor0SSpace.smul_apply,
+  simpa [cov, Ric, scalar, nablaRicAt, dScalar, TensorField.Tensor0SSpace.smul_apply,
     metricTraceInput_apply, hslot] using hb
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -93,13 +92,13 @@ theorem levi_civita_nabla_contracted_bianchi
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (X Y : TangentSpace I x) :
     let cov := metricCov (I := I) (M := M) g
     let hcov := metricCov_smooth (I := I) (M := M) g
     let Ric := metricRicci (I := I) (M := M) g
     let nablaRic := totalNabla0S (I := I) 2 cov Ric
-      (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
     let nabla2Ric := totalNabla0SFun (I := I) 3 cov nablaRic x
     let scalar : M -> Real := fun y => metricTracePair0SAt (I := I) g (Ric y)
     let hscalar := trace02_smooth (I := I) g Ric
@@ -113,7 +112,7 @@ theorem levi_civita_nabla_contracted_bianchi
   let hcov := metricCov_smooth (I := I) (M := M) g
   let Ric := metricRicci (I := I) (M := M) g
   let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
   let scalar : M -> Real := fun y => metricTracePair0SAt (I := I) g (Ric y)
   let hscalar := trace02_smooth (I := I) g Ric
   let tail : Fin 1 -> TangentSpace I x := fun _ => Y

@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Hyperbolic
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -132,14 +132,14 @@ end
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
-  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem truncationAtLevel_slice_diam (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) :

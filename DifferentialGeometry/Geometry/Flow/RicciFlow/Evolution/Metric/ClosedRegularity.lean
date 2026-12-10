@@ -43,7 +43,6 @@ import all Mathlib.Topology.VectorBundle.Constructions
 
 public section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -53,10 +52,9 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates
 
 section InnerProductModel
 
@@ -67,7 +65,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private theorem solution_metricCLMSection_contMDiffOn_closed_of_innerProductSpace
     [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -75,16 +73,16 @@ private theorem solution_metricCLMSection_contMDiffOn_closed_of_innerProductSpac
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc c b ×ˢ (Set.univ : Set M)) := by
-  apply metricCLMSection_jointContMDiffOn_of_chartGram_on (I := I) S.metric (Icc c b)
+  apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on (I := I) S.metric (Icc c b)
   intro x i j
-  have hjets := Perelman.CanonicalNeighborhood.solution_chartGram_jets_continuousOn_closed S hS hac hcb hslab hreg x
+  have hjets := Evolution.Metric.solution_chartGram_jets_continuousOn_closed S hS hac hcb hslab hreg x
   have hmetric : ∀ t ∈ Ioo c b, ∀ y : M, ∀ v w : TangentSpace I y,
       HasDerivAt (fun s => (S.metric s).inner y v w)
         (-2 * ricciTensor (I := I) (S.metric t) y v w) t := by
     intro t ht y v w
     have hd := metricDerivAt S hS ⟨t, hreg ⟨hac.trans ht.1, ht.2⟩⟩ y v w
     have hr := metricRicciAt_apply_eq_ricciTensor (I := I) (S.metric t) y v w
-    dsimp only [SolutionFamily.ricciAt] at hd
+    dsimp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] at hd
     erw [hr] at hd
     exact hd
   have hG := DifferentialGeometry.Geometry.Curvature.chartGramPi_contDiffOn_of_spatialJets S.metric x hcb
@@ -117,7 +115,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem solution_metricCLMSection_contMDiffOn_closed
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -126,7 +124,7 @@ theorem solution_metricCLMSection_contMDiffOn_closed
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc c b ×ˢ (Set.univ : Set M)) := by
   by_cases hdim : Module.finrank ℝ E = 0
-  · apply metricCLMSection_jointContMDiffOn_of_chartGram_on
+  · apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on
     intro x i
     have hi := i.isLt
     omega
@@ -135,20 +133,20 @@ theorem solution_metricCLMSection_contMDiffOn_closed
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
   let J := I.transContinuousLinearEquiv e
   let Phi := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
-  let U : SolutionFamily (I := J) (M := M) := S.pullback Phi.symm
+  let U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := M) := S.pullback Phi.symm
   have hU : IsSolutionOn U D := hS.pullback S Phi.symm
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :=
     ⟨by simpa using hdim⟩
   have hjoint := solution_metricCLMSection_contMDiffOn_closed_of_innerProductSpace
     U hU hac hcb hslab hreg
-  apply metricCLMSection_jointContMDiffOn_of_surjective_localPullMetric
+  apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_surjective_localPullMetric
     U.metric (Icc c b) hjoint S.metric Phi.symm Phi.symm.isLocalDiffeomorph
     Phi.symm.surjective
   intro t ht
-  exact (Diffeomorph.pullbackMetricCross_eq_localPullMetric (S.metric t) Phi.symm).symm
+  exact (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric (S.metric t) Phi.symm).symm
 
 theorem solution_chartGram_contDiffOn_closed
-    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {D : TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) (p : M) :
     ∃ W : Set E, IsOpen W ∧ extChartAt I p p ∈ W ∧ W ⊆ (extChartAt I p).target ∧
@@ -157,7 +155,7 @@ theorem solution_chartGram_contDiffOn_closed
         (Icc c b ×ˢ W) := by
   refine ⟨(extChartAt I p).target, isOpen_extChartAt_target p,
     (extChartAt I p).map_source (mem_extChartAt_source p), Subset.rfl, ?_⟩
-  exact fun i j => chartGramOnE_joint_contDiffOn S.metric (Icc c b)
+  exact fun i j => DifferentialGeometry.Geometry.Metric.Family.chartGramOnE_joint_contDiffOn S.metric (Icc c b)
     (solution_metricCLMSection_contMDiffOn_closed S hS hac hcb hslab hreg) p i j
 
 end DifferentialGeometry.RicciFlow

@@ -75,15 +75,15 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace SplitTube
+
 
 def torusVal (q : ℂ × Circle) : ℂ × ℝ := ((4 + q.1.re) • (q.2 : ℂ), q.1.im)
 
 def torusCoord (x : E3) : ℂ × Circle :=
-  ((((‖(splitCoords x).1‖ - 4 : ℝ)) : ℂ) + (splitCoords x).2 • Complex.I,
-    unitOf (splitCoords x).1)
+  ((((‖(MoveSplitCappedCharts.splitCoords x).1‖ - 4 : ℝ)) : ℂ) + (MoveSplitCappedCharts.splitCoords x).2 • Complex.I,
+    unitOf (MoveSplitCappedCharts.splitCoords x).1)
 
 theorem four_add_re_pos {ζ : ℂ} (h : ‖ζ‖ < 4) : 0 < 4 + ζ.re := by
   have := Complex.abs_re_le_norm ζ
@@ -94,7 +94,7 @@ theorem norm_torusVal_fst {q : ℂ × Circle} (h : ‖q.1‖ < 4) : ‖(torusVal
   rw [torusVal, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg (four_add_re_pos h).le]
 
 theorem torusCoord_torusVal {q : ℂ × Circle} (h : ‖q.1‖ < 4) :
-    torusCoord (splitCoords.symm (torusVal q)) = q := by
+    torusCoord (MoveSplitCappedCharts.splitCoords.symm (torusVal q)) = q := by
   rw [torusCoord, ContinuousLinearEquiv.apply_symm_apply, norm_torusVal_fst h]
   refine Prod.ext ?_ ?_
   · change ((4 + q.1.re - 4 : ℝ) : ℂ) + q.1.im • Complex.I = q.1
@@ -103,22 +103,22 @@ theorem torusCoord_torusVal {q : ℂ × Circle} (h : ‖q.1‖ < 4) :
   · exact unitOf_smul (four_add_re_pos h) q.2
 
 theorem torusVal_torusCoord (x : E3) :
-    splitCoords.symm (torusVal (torusCoord x)) = x := by
-  apply splitCoords.injective
+    MoveSplitCappedCharts.splitCoords.symm (torusVal (torusCoord x)) = x := by
+  apply MoveSplitCappedCharts.splitCoords.injective
   rw [ContinuousLinearEquiv.apply_symm_apply]
   refine Prod.ext ?_ ?_
-  · have hre : ((((‖(splitCoords x).1‖ - 4 : ℝ)) : ℂ) + (splitCoords x).2 • Complex.I).re =
-        ‖(splitCoords x).1‖ - 4 := by simp
-    change (4 + ((((‖(splitCoords x).1‖ - 4 : ℝ)) : ℂ) +
-      (splitCoords x).2 • Complex.I).re) • (unitOf (splitCoords x).1 : ℂ) = _
-    rw [hre, show (4 + (‖(splitCoords x).1‖ - 4) : ℝ) = ‖(splitCoords x).1‖ by ring]
+  · have hre : ((((‖(MoveSplitCappedCharts.splitCoords x).1‖ - 4 : ℝ)) : ℂ) + (MoveSplitCappedCharts.splitCoords x).2 • Complex.I).re =
+        ‖(MoveSplitCappedCharts.splitCoords x).1‖ - 4 := by simp
+    change (4 + ((((‖(MoveSplitCappedCharts.splitCoords x).1‖ - 4 : ℝ)) : ℂ) +
+      (MoveSplitCappedCharts.splitCoords x).2 • Complex.I).re) • (unitOf (MoveSplitCappedCharts.splitCoords x).1 : ℂ) = _
+    rw [hre, show (4 + (‖(MoveSplitCappedCharts.splitCoords x).1‖ - 4) : ℝ) = ‖(MoveSplitCappedCharts.splitCoords x).1‖ by ring]
     exact norm_smul_unitOf _
-  · change ((((‖(splitCoords x).1‖ - 4 : ℝ)) : ℂ) + (splitCoords x).2 • Complex.I).im = _
+  · change ((((‖(MoveSplitCappedCharts.splitCoords x).1‖ - 4 : ℝ)) : ℂ) + (MoveSplitCappedCharts.splitCoords x).2 • Complex.I).im = _
     rw [Complex.real_smul]
     simp
 
-theorem continuousOn_torusCoord : ContinuousOn torusCoord {x : E3 | (splitCoords x).1 ≠ 0} := by
-  have hs : Continuous fun x : E3 => splitCoords x := splitCoords.continuous
+theorem continuousOn_torusCoord : ContinuousOn torusCoord {x : E3 | (MoveSplitCappedCharts.splitCoords x).1 ≠ 0} := by
+  have hs : Continuous fun x : E3 => MoveSplitCappedCharts.splitCoords x := MoveSplitCappedCharts.splitCoords.continuous
   refine ContinuousOn.prodMk ?_ ?_
   · exact ((Complex.continuous_ofReal.comp ((continuous_norm.comp
       (continuous_fst.comp hs)).sub continuous_const)).add
@@ -127,10 +127,10 @@ theorem continuousOn_torusCoord : ContinuousOn torusCoord {x : E3 | (splitCoords
       fun x hx => hx
 
 def torusPD : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) (ℂ × Circle) E3 ∞ where
-  toFun q := splitCoords.symm (torusVal q)
+  toFun q := MoveSplitCappedCharts.splitCoords.symm (torusVal q)
   invFun := torusCoord
   source := {q | ‖q.1‖ < 4}
-  target := {x | (splitCoords x).1 ≠ 0 ∧ ‖(torusCoord x).1‖ < 4}
+  target := {x | (MoveSplitCappedCharts.splitCoords x).1 ≠ 0 ∧ ‖(torusCoord x).1‖ < 4}
   map_source' q hq := by
     have hq' : ‖q.1‖ < 4 := hq
     refine ⟨?_, ?_⟩
@@ -146,8 +146,8 @@ def torusPD : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) (ℂ ×
   right_inv' x _ := torusVal_torusCoord x
   open_source := isOpen_lt (continuous_norm.comp continuous_fst) continuous_const
   open_target := by
-    have h1 : IsOpen {x : E3 | (splitCoords x).1 ≠ 0} :=
-      isOpen_ne_fun (continuous_fst.comp splitCoords.continuous) continuous_const
+    have h1 : IsOpen {x : E3 | (MoveSplitCappedCharts.splitCoords x).1 ≠ 0} :=
+      isOpen_ne_fun (continuous_fst.comp MoveSplitCappedCharts.splitCoords.continuous) continuous_const
     exact continuousOn_torusCoord.isOpen_inter_preimage h1
       (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const)
   contMDiffOn_toFun := by
@@ -159,35 +159,35 @@ def torusPD : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) (ℂ ×
       exact ha.smul (contMDiff_circle_coe.comp contMDiff_snd)
     have h2 : ContMDiff (𝓘(ℝ, ℂ).prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞ (fun q : ℂ × Circle => q.1.im) :=
       Complex.imCLM.contDiff.contMDiff.comp contMDiff_fst
-    exact (splitCoords.symm.contDiff.contMDiff.comp (h1.prodMk_space h2)).contMDiffOn
+    exact (MoveSplitCappedCharts.splitCoords.symm.contDiff.contMDiff.comp (h1.prodMk_space h2)).contMDiffOn
   contMDiffOn_invFun := by
     intro x hx
-    have hx0 : (splitCoords x).1 ≠ 0 := hx.1
-    have hs : ContMDiff (𝓡 3) 𝓘(ℝ, ℂ) ∞ fun x : E3 => (splitCoords x).1 :=
-      (ContinuousLinearMap.fst ℝ ℂ ℝ ∘L (splitCoords : E3 →L[ℝ] ℂ × ℝ)).contDiff.contMDiff
-    have hh : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ fun x : E3 => (splitCoords x).2 :=
-      (ContinuousLinearMap.snd ℝ ℂ ℝ ∘L (splitCoords : E3 →L[ℝ] ℂ × ℝ)).contDiff.contMDiff
+    have hx0 : (MoveSplitCappedCharts.splitCoords x).1 ≠ 0 := hx.1
+    have hs : ContMDiff (𝓡 3) 𝓘(ℝ, ℂ) ∞ fun x : E3 => (MoveSplitCappedCharts.splitCoords x).1 :=
+      (ContinuousLinearMap.fst ℝ ℂ ℝ ∘L (MoveSplitCappedCharts.splitCoords : E3 →L[ℝ] ℂ × ℝ)).contDiff.contMDiff
+    have hh : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ fun x : E3 => (MoveSplitCappedCharts.splitCoords x).2 :=
+      (ContinuousLinearMap.snd ℝ ℂ ℝ ∘L (MoveSplitCappedCharts.splitCoords : E3 →L[ℝ] ℂ × ℝ)).contDiff.contMDiff
     refine ContMDiffWithinAt.prodMk ?_ ?_
-    · have hn : ContMDiffAt (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun x : E3 => ‖(splitCoords x).1‖) x :=
+    · have hn : ContMDiffAt (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun x : E3 => ‖(MoveSplitCappedCharts.splitCoords x).1‖) x :=
         (contDiffAt_norm ℝ hx0).contMDiffAt.comp x hs.contMDiffAt
       have e1 : ContMDiffAt (𝓡 3) 𝓘(ℝ, ℂ) ∞
-          (fun x : E3 => (((‖(splitCoords x).1‖ - 4 : ℝ)) : ℂ)) x :=
+          (fun x : E3 => (((‖(MoveSplitCappedCharts.splitCoords x).1‖ - 4 : ℝ)) : ℂ)) x :=
         Complex.ofRealCLM.contDiff.contMDiff.contMDiffAt.comp x (hn.sub contMDiffAt_const)
       have e2 : ContMDiffAt (𝓡 3) 𝓘(ℝ, ℂ) ∞
-          (fun x : E3 => (splitCoords x).2 • Complex.I) x :=
+          (fun x : E3 => (MoveSplitCappedCharts.splitCoords x).2 • Complex.I) x :=
         hh.contMDiffAt.smul contMDiffAt_const
       exact (e1.add e2).contMDiffWithinAt
     · exact ((contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hx0)).comp x
         hs.contMDiffAt).contMDiffWithinAt
 
-theorem torusPD_apply (q : ℂ × Circle) : torusPD q = splitCoords.symm (torusVal q) := rfl
+theorem torusPD_apply (q : ℂ × Circle) : torusPD q = MoveSplitCappedCharts.splitCoords.symm (torusVal q) := rfl
 
 theorem torusPD_injOn : InjOn torusPD {q : ℂ × Circle | ‖q.1‖ < 4} :=
   torusPD.toPartialEquiv.injOn
 
 theorem norm_torusPD_le {q : ℂ × Circle} (h : ‖q.1‖ ≤ 3) : ‖torusPD q‖ ≤ 10 := by
   have h4 : ‖q.1‖ < 4 := by linarith
-  have e := norm_sq_splitCoords_symm (torusVal q)
+  have e := MoveSplitCappedCharts.norm_sq_splitCoords_symm (torusVal q)
   rw [← torusPD_apply, norm_torusVal_fst h4] at e
   have hre := (abs_le.mp (Complex.abs_re_le_norm q.1))
   have him := (abs_le.mp (Complex.abs_im_le_norm q.1))
@@ -197,10 +197,10 @@ theorem norm_torusPD_le {q : ℂ × Circle} (h : ‖q.1‖ ≤ 3) : ‖torusPD q
 
 def shellScale (t : Bool) : (S2 × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), (𝓡 2).prod 𝓘(ℝ, ℝ)⟯ (S2 × ℝ) :=
   (Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit
-    (Units.mk0 (2 * sgnR t) (mul_ne_zero two_ne_zero
+    (Units.mk0 (2 * MoveSplitCappedCharts.sgnR t) (mul_ne_zero two_ne_zero
       (SplitCharts.sgnR_ne_zero t)))).toContinuousLinearEquiv.toDiffeomorph
 
-def shellDir (t : Bool) (x : E3) : S2 × ℝ := (Manifold.sphereDirection SphericalCapping.poleS2 x, 2 * sgnR t * ‖x‖)
+def shellDir (t : Bool) (x : E3) : S2 × ℝ := (Manifold.sphereDirection SphericalCapping.poleS2 x, 2 * MoveSplitCappedCharts.sgnR t * ‖x‖)
 
 def shellSet : Set E3 := {x | 3 / 4 < ‖x‖ ∧ ‖x‖ < 6 / 5}
 
@@ -215,24 +215,24 @@ theorem isLocalDiffeomorphAt_shellDir (t : Bool) {x : E3} (hx : x ≠ 0) :
     (Manifold.spherePolarChart (n := 2) SphericalCapping.poleS2).symm.isLocalDiffeomorphAt _ _ ∞
       (show x ∈ ({0}ᶜ : Set E3) from hx)
   have h2 := h1.comp ((𝓡 2).prod 𝓘(ℝ, ℝ)) (S2 × ℝ) ((shellScale t).isLocalDiffeomorph _)
-  refine IsLocalDiffeomorphAt.of_eventuallyEq (Eventually.of_forall fun y => ?_) h2
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (Eventually.of_forall fun y => ?_) h2
   rfl
 
 theorem abs_shellDir_snd (t : Bool) (x : E3) : |(shellDir t x).2| = 2 * ‖x‖ := by
-  change |2 * sgnR t * ‖x‖| = _
-  rw [mul_comm 2 (sgnR t), mul_assoc, SplitCharts.abs_sgnR_mul, abs_of_nonneg (by positivity)]
+  change |2 * MoveSplitCappedCharts.sgnR t * ‖x‖| = _
+  rw [mul_comm 2 (MoveSplitCappedCharts.sgnR t), mul_assoc, SplitCharts.abs_sgnR_mul, abs_of_nonneg (by positivity)]
 
 theorem abs_shellDir_lt (t : Bool) {x : E3} (hx : x ∈ shellSet) : |(shellDir t x).2| < 3 := by
   rw [abs_shellDir_snd]
   linarith [hx.2]
 
-end SplitTube
+
 
 namespace ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
 
 section Lift
@@ -336,7 +336,7 @@ theorem shellMap_injOn (t : Bool) : InjOn (E.shellMap h hlin t) shellSet := by
 theorem exists_partialDiffeomorph_shellMap (t : Bool) :
     ∃ F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞,
       F.toPartialEquiv.source = shellSet ∧ ∀ x, F x = E.shellMap h hlin t x := by
-  obtain ⟨F, hs, -, hf⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨F, hs, -, hf⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (fun x => E.isLocalDiffeomorphAt_shellMap h hlin t x.2) ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const))
     ⟨(EuclideanSpace.single 0 1 : E3), by simp [shellSet]; norm_num⟩ (E.shellMap_injOn h hlin t)
   exact ⟨F, hs, fun x => congrFun hf x⟩
@@ -345,4 +345,4 @@ end Lift
 
 end ElementaryPresentation
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

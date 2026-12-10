@@ -18,14 +18,14 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u
 
@@ -51,7 +51,7 @@ theorem tier_eventually_cone_witness
     {δ T : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
     ∃ k : ℕ → ℕ, StrictMono k ∧ ∃ R : ℝ, T ≤ R ∧ ∃ hR : 0 < R,
       ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
-        ∀ᶠ j in atTop, Nonempty (@KleinerLottApprox (X (k j)) C
+        ∀ᶠ j in atTop, Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox (X (k j)) C
           ((mX (k j)).rescale R⁻¹ (inv_pos.mpr hR)) mC (p (k j)) o δ) := by
   obtain ⟨k, hk, R, hTR, hR, N, mN, cN, hrest⟩ :=
     finite_joint_zero_compactness_compact_limit K hK hr hv A g hmetric p hvol hcurv hη hL hsec
@@ -62,7 +62,7 @@ theorem tier_eventually_cone_witness
 
 section Carrier
 
-open DifferentialGeometry.Geometry.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
 open DifferentialGeometry.Topology (TransportedCarrier)
 open Function
 

@@ -13,12 +13,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -84,7 +81,7 @@ section Curvature
 def rmDiffFlux (g₁ g₂ : SmoothRiemannianMetric I M)
     (Rm2 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x :=
+    TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x :=
   lapDiffFlux (I := I) g₁ g₂ Rm2 x
 
 omit [SigmaCompactSpace M] in
@@ -92,9 +89,9 @@ theorem rmDiffFlux_apply (g₁ g₂ : SmoothRiemannianMetric I M)
     (Rm2 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) (x : M) :
     rmDiffFlux (I := I) g₁ g₂ Rm2 x =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4
           (metricCov (I := I) g₁) Rm2 x -
-        totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4
+        TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4
           (metricCov (I := I) g₂) Rm2 x := rfl
 
 omit [SigmaCompactSpace M] [T2Space M] in

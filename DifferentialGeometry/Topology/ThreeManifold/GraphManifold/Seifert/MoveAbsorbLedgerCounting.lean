@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
@@ -198,4 +198,4 @@ theorem contractAlong_rightPiece_mem_frozen_iff (F : Finset (Fin T.components.co
   rw [T.contractAlong_rightPiece S K hK hext hk hconn]
   exact T.alongPieceIndex_mem_contractAlongFrozen_iff S K hK hext hk hconn F hFS _
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

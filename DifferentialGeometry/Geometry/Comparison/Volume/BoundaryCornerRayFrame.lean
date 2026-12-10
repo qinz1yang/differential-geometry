@@ -26,10 +26,10 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -37,7 +37,7 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 theorem boundaryPoleJacobiLinear_wronskian_zero
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (y v w z : E) (t : ℝ)
     (ht : ((⟨y, v⟩ : TangentBundle 𝓘(ℝ, E) E), t) ∈ G.geodesicFlowDomain) :
-    jacobiWronskian G (boundaryPoleFlowFamily G y v)
+    Variation.Jacobi.jacobiWronskian G (boundaryPoleFlowFamily G y v)
       (fun r => boundaryPoleJacobiLinear (E := E) G y v r w)
       (fun r => boundaryPoleJacobiLinear (E := E) G y v r z) t = 0 := by
   let γ := boundaryPoleFlowFamily G y v
@@ -63,31 +63,31 @@ theorem boundaryPoleJacobiLinear_wronskian_zero
         (fun r => (⟨γ r, covDerivAlong G γ
           (fun r => boundaryPoleJacobiLinear (E := E) G y v r u) r⟩ :
           TangentBundle 𝓘(ℝ, E) E)) a := by
-    have hregular := contMDiffAt_covDerivAlong G (m := 1) (n := 2)
+    have hregular := Derivative.contMDiffAt_covDerivAlong G (m := 1) (n := 2)
       (by norm_num) ((hfield u a ha).of_le (by norm_num))
     exact hregular.mdifferentiableAt (by norm_num)
   have hJac (u : E) (a : ℝ) (ha : a ∈ interior s) :
-      IsJacobiAt G γ (fun r => boundaryPoleJacobiLinear (E := E) G y v r u) a := by
+      Variation.Jacobi.IsJacobiAt G γ (fun r => boundaryPoleJacobiLinear (E := E) G y v r u) a := by
     have ham : a ∈ s := interior_subset ha
     exact (boundaryPoleJacobiLinear_jacobi (E := E) G y v u a ham).1
-  exact jacobiWronskian_eq_zero_of_isJacobiAt G γ
+  exact Variation.Jacobi.jacobiWronskian_eq_zero_of_isJacobiAt G γ
     (fun r => boundaryPoleJacobiLinear (E := E) G y v r w)
     (fun r => boundaryPoleJacobiLinear (E := E) G y v r z)
     hs hγ (hJ w) (hJ z) (hDJ w) (hDJ z) (hJac w) (hJac z) hzero ht
     (boundaryPoleJacobiLinear_initial (E := E) G y v w).1
     (boundaryPoleJacobiLinear_initial (E := E) G y v z).1
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -119,13 +119,13 @@ theorem exists_boundary_common_wronskian_frame (g : SmoothRiemannianMetric I M) 
               (boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2) ∧
             HasGeodesicEquationAt k (fun t => ρ (q.1, t)) q.2) ∧
           (∀ q ∈ V, ∀ w : E,
-            IsJacobiAt k (fun r => ρ (q.1, r))
+            Variation.Jacobi.IsJacobiAt k (fun r => ρ (q.1, r))
                 (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 r w) q.2 ∧
               ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                 (fun r => (⟨ρ (q.1, r), boundaryJointJacobiLinear
                   (I := 𝓘(ℝ, E)) ρ q.1 r w⟩ : TangentBundle 𝓘(ℝ, E) U)) q.2) ∧
           (∀ q ∈ V, ∀ w z : E,
-            jacobiWronskian k (fun r => ρ (q.1, r))
+            Variation.Jacobi.jacobiWronskian k (fun r => ρ (q.1, r))
               (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 r w)
               (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 r z) q.2 = 0) ∧
           ∀ v : E, (∃ w : modelBoundary.boundaryE, ∃ c : ℝ, 0 < c ∧
@@ -159,24 +159,24 @@ theorem exists_boundary_common_wronskian_frame (g : SmoothRiemannianMetric I M) 
         G.inner (Γ q.2) (covDerivAlong G Γ Pz q.2) (Pw q.2) :=
       (k.symm (γ q.2) (Jw q.2) (covDerivAlong k γ Jz q.2)).trans (hpair q hq z w)
     have hzero := boundaryPoleJacobiLinear_wronskian_zero G y q.1 w z q.2 (hall q hq).1
-    change jacobiWronskian k γ Jw Jz q.2 = 0
+    change Variation.Jacobi.jacobiWronskian k γ Jw Jz q.2 = 0
     calc
       _ = G.inner (Γ q.2) (covDerivAlong G Γ Pw q.2) (Pz q.2) -
           G.inner (Γ q.2) (covDerivAlong G Γ Pz q.2) (Pw q.2) :=
         congrArg₂ (fun a b : ℝ => a - b) hleft hright
-      _ = jacobiWronskian G Γ Pw Pz q.2 :=
+      _ = Variation.Jacobi.jacobiWronskian G Γ Pw Pz q.2 :=
         congrArg (fun a : ℝ => G.inner (Γ q.2) (covDerivAlong G Γ Pw q.2) (Pz q.2) - a)
           (G.symm (Γ q.2) (covDerivAlong G Γ Pz q.2) (Pw q.2))
       _ = 0 := hzero
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -192,10 +192,10 @@ theorem boundaryPhaseJacobiLinear_wronskian_constant (g : SmoothRiemannianMetric
     (W : Opens E) (σ : E → TangentBundle I N)
     (hσ : ContMDiffOn 𝓘(ℝ, E) I.tangent ∞ σ W) (v : E) (hv : v ∈ W)
     (w z : E) (t : ℝ) (ht : (σ v, t) ∈ g.geodesicFlowDomain) :
-    jacobiWronskian g (fun r => boundaryPhasePoint g σ v r)
+    Variation.Jacobi.jacobiWronskian g (fun r => boundaryPhasePoint g σ v r)
         (fun r => boundaryPhaseJacobiLinear g σ v r w)
         (fun r => boundaryPhaseJacobiLinear g σ v r z) t =
-      jacobiWronskian g (fun r => boundaryPhasePoint g σ v r)
+      Variation.Jacobi.jacobiWronskian g (fun r => boundaryPhasePoint g σ v r)
         (fun r => boundaryPhaseJacobiLinear g σ v r w)
         (fun r => boundaryPhaseJacobiLinear g σ v r z) 0 := by
   let γ := fun r => boundaryPhasePoint g σ v r
@@ -217,14 +217,14 @@ theorem boundaryPhaseJacobiLinear_wronskian_constant (g : SmoothRiemannianMetric
       MDifferentiableAt 𝓘(ℝ) I.tangent
         (fun r => (⟨γ r, covDerivAlong g γ
           (fun r => boundaryPhaseJacobiLinear g σ v r u) r⟩ : TangentBundle I N)) a := by
-    have hregular := contMDiffAt_covDerivAlong g (m := 1) (n := 2)
+    have hregular := Derivative.contMDiffAt_covDerivAlong g (m := 1) (n := 2)
       (by norm_num) ((hfield u a ha).of_le (by norm_num))
     exact hregular.mdifferentiableAt (by norm_num)
   have hJac (u : E) (a : ℝ) (ha : a ∈ interior s) :
-      IsJacobiAt g γ (fun r => boundaryPhaseJacobiLinear g σ v r u) a := by
+      Variation.Jacobi.IsJacobiAt g γ (fun r => boundaryPhaseJacobiLinear g σ v r u) a := by
     have ham : a ∈ s := interior_subset ha
     exact (boundaryPhaseJacobiLinear_jacobi g W σ hσ v hv u a ham).1
-  exact jacobiWronskian_eq_of_isJacobiAt g γ
+  exact Variation.Jacobi.jacobiWronskian_eq_of_isJacobiAt g γ
     (fun r => boundaryPhaseJacobiLinear g σ v r w)
     (fun r => boundaryPhaseJacobiLinear g σ v r z)
     hs hγ (hJ w) (hJ z) (hDJ w) (hDJ z) (hJac w) (hJac z) (a := 0) (t := t) hzero ht
@@ -234,8 +234,8 @@ end NativePhase
 section OriginalBirth
 
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [modelBoundary : HasSmoothBoundary E H I]
@@ -276,7 +276,7 @@ theorem exists_boundary_common_phase_wronskian (g : SmoothRiemannianMetric I M) 
                   ∀ w : E, (boundaryPhaseJacobiLinear k σ u r w : E) =
                     boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) w) ∧
                 ∀ u ∈ W, ∀ w z : E, ∀ t : ℝ, (σ u, t) ∈ k.geodesicFlowDomain →
-                  jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
+                  Variation.Jacobi.jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
                     (fun r => boundaryPhaseJacobiLinear k σ u r w)
                     (fun r => boundaryPhaseJacobiLinear k σ u r z) t = 0 := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
@@ -311,10 +311,10 @@ theorem exists_boundary_common_phase_wronskian (g : SmoothRiemannianMetric I M) 
         boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) d :=
       eventually_of_mem (Metric.isOpen_ball.mem_nhds hball)
         (fun r hr => (hmatch u hu r hr).2.2 d)
-    have htransport := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve k
+    have htransport := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve k
       (fun r => boundaryPhaseJacobiLinear k σ u r d)
       (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) d) hcurve hfield
-    have hshift := DifferentialGeometry.Geometry.Riemannian.covDeriv_comp_affine k
+    have hshift := DifferentialGeometry.Geometry.Connection.ParallelTransport.covDeriv_comp_affine k
       (fun r => ρ (u, r))
       (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r d) 1 a 0
     have hshiftLiteral : covDerivAlong k (fun r => ρ (u, r + a))
@@ -331,7 +331,7 @@ theorem exists_boundary_common_phase_wronskian (g : SmoothRiemannianMetric I M) 
         Eventually.of_forall (fun r => congrArg
           (fun t : ℝ => (boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u t d : E))
           (congrArg (fun t : ℝ => t + a) (one_mul r)))
-      have hleft := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve k
+      have hleft := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve k
         (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (1 * r + a) d)
         (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) d)
         hcurveShift hfieldShift
@@ -364,21 +364,21 @@ theorem exists_boundary_common_phase_wronskian (g : SmoothRiemannianMetric I M) 
     (covDerivAlong k γ₀ Pw a) (Pz a)) hpoint
   have hrightPoint := congrArg (fun x : U => k.inner x
     (Pw a) (covDerivAlong k γ₀ Pz a)) hpoint
-  have hinitial : jacobiWronskian k γ Jw Jz 0 = jacobiWronskian k γ₀ Pw Pz a :=
+  have hinitial : Variation.Jacobi.jacobiWronskian k γ Jw Jz 0 = Variation.Jacobi.jacobiWronskian k γ₀ Pw Pz a :=
     congrArg₂ (fun x y : ℝ => x - y) (hleft.trans hleftPoint) (hright.trans hrightPoint)
   exact (boundaryPhaseJacobiLinear_wronskian_constant k W σ hσ u hu w z t ht).trans
     (hinitial.trans (hWr (u, a) (hseed u hu).1 w z))
 
 end OriginalBirth
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -421,14 +421,14 @@ theorem boundaryPhaseJacobiLinear_radial_pairing (g : SmoothRiemannianMetric I N
       MDifferentiableAt 𝓘(ℝ) I.tangent
         (fun r => (⟨γ r, covDerivAlong g γ
           (fun r => boundaryPhaseJacobiLinear g σ v r u) r⟩ : TangentBundle I N)) a := by
-    have hregular := contMDiffAt_covDerivAlong g (m := 1) (n := 2)
+    have hregular := Derivative.contMDiffAt_covDerivAlong g (m := 1) (n := 2)
       (by norm_num) ((hfield u a ha).of_le (by norm_num))
     exact hregular.mdifferentiableAt (by norm_num)
   have hJac (u : E) (a : ℝ) (ha : a ∈ interior s) :
-      IsJacobiAt g γ (fun r => boundaryPhaseJacobiLinear g σ v r u) a := by
+      Variation.Jacobi.IsJacobiAt g γ (fun r => boundaryPhaseJacobiLinear g σ v r u) a := by
     have ham : a ∈ s := interior_subset ha
     exact (boundaryPhaseJacobiLinear_jacobi g W σ hσ v hv u a ham).1
-  have hgeo : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesicOn g γ
+  have hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn g γ
       (interior s) := by
     intro a ha
     have ham : a ∈ s := interior_subset ha
@@ -436,10 +436,10 @@ theorem boundaryPhaseJacobiLinear_radial_pairing (g : SmoothRiemannianMetric I N
       g (σ v).proj (σ v).snd
     exact (hi.isGeodesicAt
       (isOpen_maximalIntegralCurveInterval.mem_nhds ham)).hasGeodesicEquationAt
-  have hlinear := inner_curveVelocity_eq_add_mul_of_isJacobiAt g γ
+  have hlinear := Variation.Jacobi.inner_curveVelocity_eq_add_mul_of_isJacobiAt g γ
     (fun r => boundaryPhaseJacobiLinear g σ v r w)
     hs hγ hgeo (hJ w) (hDJ w) (hJac w) (a := 0) (t := t) hzero ht
-  have hderiv := inner_covDerivAlong_curveVelocity_eq_of_isJacobiAt g γ
+  have hderiv := Variation.Jacobi.inner_covDerivAlong_curveVelocity_eq_of_isJacobiAt g γ
     (fun r => boundaryPhaseJacobiLinear g σ v r w)
     hs hγ hgeo (hJ w) (hDJ w) (hJac w) (a := 0) (t := t) hzero ht
   exact ⟨by simpa only [sub_zero] using hlinear, hderiv⟩
@@ -471,8 +471,8 @@ end NativePhase
 section OriginalBirth
 
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [modelBoundary : HasSmoothBoundary E H I]
@@ -525,10 +525,10 @@ theorem exists_boundary_common_phase_frame (g : SmoothRiemannianMetric I M) (p :
                           (fun r => boundaryPhaseJacobiLinear k σ u r w) t)
                         (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
                         = 0) ∧
-                  (∀ w z : E, jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
+                  (∀ w z : E, Variation.Jacobi.jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
                     (fun r => boundaryPhaseJacobiLinear k σ u r w)
                     (fun r => boundaryPhaseJacobiLinear k σ u r z) t = 0) ∧
-                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
+                  ∀ w : E, Variation.Jacobi.IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
                       (fun r => boundaryPhaseJacobiLinear k σ u r w) t ∧
                     ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                       (fun r => (⟨boundaryPhasePoint k σ u r, boundaryPhaseJacobiLinear k σ u r w⟩ :
@@ -614,8 +614,8 @@ theorem exists_boundary_common_phase_frame (g : SmoothRiemannianMetric I M) (p :
       (hjet u hu w).1 (hjet u hu z).2
     have hlp := congrArg (fun x : U => k.inner x (covDerivAlong k γ₀ (P w) a) (P z a)) hpoint
     have hrp := congrArg (fun x : U => k.inner x (P w a) (covDerivAlong k γ₀ (P z) a)) hpoint
-    have hinit : jacobiWronskian k γ (J w) (J z) 0 =
-        jacobiWronskian k γ₀ (P w) (P z) a :=
+    have hinit : Variation.Jacobi.jacobiWronskian k γ (J w) (J z) 0 =
+        Variation.Jacobi.jacobiWronskian k γ₀ (P w) (P z) a :=
       congrArg₂ (fun x z : ℝ => x - z) (hl.trans hlp) (hr.trans hrp)
     exact (boundaryPhaseJacobiLinear_wronskian_constant k W σ hσ u hu w z t ht).trans
       (hinit.trans (hWr (u, a) (hseed u hu).1 w z))
@@ -624,18 +624,17 @@ theorem exists_boundary_common_phase_frame (g : SmoothRiemannianMetric I M) (p :
 
 end OriginalBirth
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -689,7 +688,7 @@ theorem exists_boundary_common_pole_initial_frame (g : SmoothRiemannianMetric I 
                     boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ v t w) ∧
                 (∀ e : Fin 2 → E,
                   (∀ i j, G.inner (extChartAt I p p) (e i) (e j) = if i = j then 1 else 0) →
-                  Tendsto (fun t : ℝ => curveDensity k
+                  Tendsto (fun t : ℝ => Variation.Jacobi.Gram.curveDensity k
                     (fun r => boundaryPhasePoint k σ v (r - a))
                     (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t / t ^ 2)
                     (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ))) ∧
@@ -706,10 +705,10 @@ theorem exists_boundary_common_pole_initial_frame (g : SmoothRiemannianMetric I 
                           (fun r => boundaryPhaseJacobiLinear k σ u r w) t)
                         (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
                         = 0) ∧
-                  (∀ w z : E, jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
+                  (∀ w z : E, Variation.Jacobi.jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
                     (fun r => boundaryPhaseJacobiLinear k σ u r w)
                     (fun r => boundaryPhaseJacobiLinear k σ u r z) t = 0) ∧
-                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
+                  ∀ w : E, Variation.Jacobi.IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
                       (fun r => boundaryPhaseJacobiLinear k σ u r w) t ∧
                     ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                       (fun r => (⟨boundaryPhasePoint k σ u r, boundaryPhaseJacobiLinear k σ u r w⟩ :
@@ -810,32 +809,31 @@ theorem exists_boundary_common_pole_initial_frame (g : SmoothRiemannianMetric I 
       (hjet u hu w).1 (hjet u hu z).2
     have hlp := congrArg (fun x : U => k.inner x (covDerivAlong k γ₀ (P w) a) (P z a)) hpoint
     have hrp := congrArg (fun x : U => k.inner x (P w a) (covDerivAlong k γ₀ (P z) a)) hpoint
-    have hinit : jacobiWronskian k γ (J w) (J z) 0 =
-        jacobiWronskian k γ₀ (P w) (P z) a :=
+    have hinit : Variation.Jacobi.jacobiWronskian k γ (J w) (J z) 0 =
+        Variation.Jacobi.jacobiWronskian k γ₀ (P w) (P z) a :=
       congrArg₂ (fun x z : ℝ => x - z) (hl.trans hlp) (hr.trans hrp)
     exact (boundaryPhaseJacobiLinear_wronskian_constant k W σ hσ u hu w z t ht).trans
       (hinit.trans (hWr (u, a) (hseed u hu).1 w z))
   · intro w
     exact boundaryPhaseJacobiLinear_jacobi k W σ hσ u hu w t ht
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.VectorField
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 section Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem geodesicFlowDomain_univ_of_complete
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (hcomplete : RiemannianMetricComplete G) :
     G.geodesicFlowDomain = univ := by
@@ -847,7 +845,7 @@ theorem geodesicFlowDomain_univ_of_complete
   let := ‹PseudoEMetricSpace E›.toUniformSpace
   have hcompleteE : CompleteSpace E := hcomplete.complete
   exact Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ_of_isMetricNorm G
-    (isMetricNorm_of_riemannianBundle (I := 𝓘(ℝ, E)) G)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (I := 𝓘(ℝ, E)) G)
 
 theorem boundaryPoleFlowFamily_complete
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (hcomplete : RiemannianMetricComplete G)
@@ -912,7 +910,7 @@ theorem exists_pole_parallel_normal_frame_of_basis
         G.inner (τ t) (Z i t) (Z j t) = if i = j then 1 else 0) ∧
       (∀ t, t ∈ Icc (0 : ℝ) L → ∀ i,
         G.inner (τ t) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ t 1) (Z i t) = 0) := by
-  exact exists_parallel_orthonormal_normal_frame (I := 𝓘(ℝ, E)) G τ hL hτ hgeo e heON heperp
+  exact Geodesic.exists_parallel_orthonormal_normal_frame (I := 𝓘(ℝ, E)) G τ hL hτ hgeo e heON heperp
 
 end Frame
 
@@ -1016,11 +1014,11 @@ theorem originalCorner_pole_frame_of_basis
     (hZbundle i (s + a) (htime s hs)).comp s (hshift s)
   have hZdiff (i : ι) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
       DifferentiableAt ℝ (chartRepAt (I := 𝓘(ℝ, E)) τ (Z i) t) t :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two
+    Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
       ((hZbundle i t ht).of_le (by norm_num))
   have hpar (i : ι) (s : ℝ) (hs : s ∈ J) :
       covDerivAlong G (fun r => τ (r + a)) (W i) s = 0 := by
-    have hcomp := covDerivAlong_comp G τ (Z i) (fun r => r + a) s
+    have hcomp := Derivative.covDerivAlong_comp G τ (Z i) (fun r => r + a) s
       ((hτ.contMDiffAt (x := s + a)).mdifferentiableAt (by norm_num))
       (hZdiff i (s + a) (htime s hs)) (differentiableAt_id.add_const a)
     have hder : deriv (fun r : ℝ => r + a) s = 1 :=
@@ -1090,8 +1088,7 @@ end Chart
 section Binding
 
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -1130,7 +1127,7 @@ private theorem cornerRayBinding_transfer_frame
     exact (hev r hr).mono fun q hq =>
       (congrArg (fun x : N => (⟨x, F i q⟩ : TangentBundle 𝓘(ℝ, E) N)) hq).symm
   · intro i r hr
-    exact (covDerivAlong_congr_curve k (γ := c) (γ' := c') (F i) (F i)
+    exact (Derivative.covDerivAlong_congr_curve k (γ := c) (γ' := c') (F i) (F i)
       (hev r hr) (Eventually.of_forall fun _ => rfl)).symm.trans (hpar i r hr)
   · intro r hr i j
     exact (congrArg (fun x : N => k.inner x (F i r) (F j r)) (heq r hr)).symm.trans
@@ -1191,7 +1188,7 @@ theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (
                     boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ v t w) ∧
                 (∀ e : Fin 2 → E,
                   (∀ i j, G.inner (extChartAt I p p) (e i) (e j) = if i = j then 1 else 0) →
-                  Tendsto (fun t : ℝ => curveDensity k
+                  Tendsto (fun t : ℝ => Variation.Jacobi.Gram.curveDensity k
                     (fun r => boundaryPhasePoint k σ v (r - a))
                     (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t / t ^ 2)
                     (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ))) ∧
@@ -1208,10 +1205,10 @@ theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (
                           (fun r => boundaryPhaseJacobiLinear k σ u r w) t)
                         (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
                         = 0) ∧
-                  (∀ w z : E, jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
+                  (∀ w z : E, Variation.Jacobi.jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
                     (fun r => boundaryPhaseJacobiLinear k σ u r w)
                     (fun r => boundaryPhaseJacobiLinear k σ u r z) t = 0) ∧
-                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
+                  ∀ w : E, Variation.Jacobi.IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
                       (fun r => boundaryPhaseJacobiLinear k σ u r w) t ∧
                     ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                       (fun r => (⟨boundaryPhasePoint k σ u r, boundaryPhaseJacobiLinear k σ u r w⟩ :
@@ -1381,15 +1378,15 @@ theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (
 
 end Binding
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 theorem exists_smooth_clamp {c d ε : ℝ} (hcd : c ≤ d) (hε : 0 < ε) :
     ∃ φ : ℝ → ℝ, ContDiff ℝ ∞ φ ∧ (∀ t ∈ Ioo (c - ε) (d + ε), φ t = t) ∧
@@ -1560,11 +1557,11 @@ theorem flowCurve_frame_continuation (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     rw [← hvel 0 h0ε] at h
     exact (hbase (hΓeq 0 h0ε) _ _).trans ((g.symm _ _ _).trans h)
   obtain ⟨V, hV0, hVsm, hVpar, hVON, hVperp⟩ :=
-    exists_parallel_orthonormal_normal_frame (I := 𝓘(ℝ, E)) g Γ hT hΓ hΓgeo
+    Geodesic.exists_parallel_orthonormal_normal_frame (I := 𝓘(ℝ, E)) g Γ hT hΓ hΓgeo
       (fun i => F₀ i 0) (fun i j => hONΓ i j) (fun i => hnormal i)
   have hVdiff (i : ι) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) :
       DifferentiableAt ℝ (chartRepAt (I := 𝓘(ℝ, E)) Γ (V i) t) t :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two
+    Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
       ((hVsm i t ht).of_le (by norm_num))
   let s₁ : ℝ := min r₁ T
   have hs₁ : 0 < s₁ := lt_min hr₁ hT
@@ -1584,17 +1581,17 @@ theorem flowCurve_frame_continuation (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
       fun q hq => ⟨hq.1, by linarith [hq.2, ht.2]⟩
     have hF₀diff : ∀ q ∈ Icc (0 : ℝ) t,
         DifferentiableAt ℝ (chartRepAt (I := 𝓘(ℝ, E)) Γ (F₀ i) q) q := fun q hq =>
-      differentiableAt_chartRepAt_of_contMDiffAt_two
+      Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
         ((hF₀bundleΓ i q (hsub q hq)).of_le (by norm_num))
     have hF₀parΓ : ∀ q ∈ Icc (0 : ℝ) t, covDerivAlong g Γ (F₀ i) q = 0 := by
       intro q hq
       have hqε : q ∈ Ioo (-ε) (T + ε) :=
         ⟨by linarith [hq.1], by linarith [hq.2, ht.2]⟩
-      have h := covDerivAlong_congr_curve g (γ := Γ) (γ' := Γ₀) (F₀ i) (F₀ i) (hev q hqε)
+      have h := Derivative.covDerivAlong_congr_curve g (γ := Γ) (γ' := Γ₀) (F₀ i) (F₀ i) (hev q hqε)
         (Eventually.of_forall fun _ => rfl)
       rw [hF₀par i q ⟨by linarith [hq.1], by linarith [hq.2, ht.2]⟩] at h
       exact h
-    exact parallel_transport_unique_of_eq_at_point g Γ (N := 2) le_rfl
+    exact Connection.ParallelTransport.Construction.parallel_transport_unique_of_eq_at_point g Γ (N := 2) le_rfl
       (hΓ.of_le (by norm_num)) (V i) (F₀ i) (fun q hq => hVdiff i q (hsubT q hq)) hF₀diff
       (fun q hq => hVpar i q (hsubT q hq)) hF₀parΓ ⟨le_rfl, ht.1⟩ (hV0 i) t ⟨ht.1, le_rfl⟩
   let F : ι → ∀ r : ℝ, TangentSpace 𝓘(ℝ, E) (Γ₀ r) := fun i r =>
@@ -1630,11 +1627,11 @@ theorem flowCurve_frame_continuation (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
         (hΓeq q hqε).symm
   · intro i r hr
     rcases hcases r hr with hA | hB
-    · rw [covDerivAlong_congr_of_eventuallyEq g Γ₀ (W := F₀ i) (by
+    · rw [Connection.ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq g Γ₀ (W := F₀ i) (by
         filter_upwards [isOpen_Ioo.mem_nhds hA] with q hq
         exact hFA i q hq)]
       exact hF₀par i r ⟨hA.1, lt_of_lt_of_le hA.2 hs₁r⟩
-    · have h := covDerivAlong_congr_curve g (γ := Γ₀) (γ' := Γ) (F i) (V i)
+    · have h := Derivative.covDerivAlong_congr_curve g (γ := Γ₀) (γ' := Γ) (F i) (V i)
         (hev r (hBε r hB)).symm (by
           filter_upwards [isOpen_Ioo.mem_nhds hB] with q hq
           rw [hFB i q hq])
@@ -1661,8 +1658,7 @@ end FlowCurve
 section Binding
 
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -1717,7 +1713,7 @@ theorem exists_boundary_corner_ray_frame (g : SmoothRiemannianMetric I M) (p : M
                     boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ v t w) ∧
                 (∀ e : Fin 2 → E,
                   (∀ i j, G.inner (extChartAt I p p) (e i) (e j) = if i = j then 1 else 0) →
-                  Tendsto (fun t : ℝ => curveDensity k
+                  Tendsto (fun t : ℝ => Variation.Jacobi.Gram.curveDensity k
                     (fun r => boundaryPhasePoint k σ v (r - a))
                     (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t / t ^ 2)
                     (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ))) ∧
@@ -1734,10 +1730,10 @@ theorem exists_boundary_corner_ray_frame (g : SmoothRiemannianMetric I M) (p : M
                           (fun r => boundaryPhaseJacobiLinear k σ u r w) t)
                         (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
                         = 0) ∧
-                  (∀ w z : E, jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
+                  (∀ w z : E, Variation.Jacobi.jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
                     (fun r => boundaryPhaseJacobiLinear k σ u r w)
                     (fun r => boundaryPhaseJacobiLinear k σ u r z) t = 0) ∧
-                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
+                  ∀ w : E, Variation.Jacobi.IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
                       (fun r => boundaryPhaseJacobiLinear k σ u r w) t ∧
                     ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                       (fun r => (⟨boundaryPhasePoint k σ u r, boundaryPhaseJacobiLinear k σ u r w⟩ :
@@ -1845,6 +1841,6 @@ theorem exists_boundary_corner_ray_frame (g : SmoothRiemannianMetric I M) (p : M
 
 end Binding
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

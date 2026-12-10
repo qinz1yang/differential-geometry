@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -61,4 +61,4 @@ theorem exists_lineHolonomy_cyclicSubgroup (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3))
     exact (Set.ncard_le_ncard horbit).trans hpair
   exact ⟨K, hcyclic, hnormal, hindex, hK⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

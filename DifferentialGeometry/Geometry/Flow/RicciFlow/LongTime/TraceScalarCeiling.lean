@@ -28,7 +28,7 @@ universe u
 namespace BackwardPointTrace
 
 theorem scalar_le_two_mul_ceiling_trace
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
     {Ctime : ℝ≥0} {qsel M : ℝ} (hM : 0 < M) (hqM : qsel ≤ M)
@@ -51,7 +51,7 @@ theorem scalar_le_two_mul_ceiling_trace
     (fun v hav hvt h1 h2 hR => hbound v hav hvt h1 h2 (hqM.trans_lt hR)) hscalar htime
 
 theorem scalar_le_two_mul_ceiling_trace_scaled
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
     {Ctime : ℝ≥0} {Rs Cg Cball Qb T : ℝ} (hRs : 0 < Rs) (hQb : max (max Cball Cg) 1 ≤ Qb)
@@ -105,8 +105,8 @@ universe u
 
 namespace ObservedHistory
 
-theorem timeFootprint_of_hgood_stopped {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (Kh : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.timeFootprint_of_hgood_stopped {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+    (Kh : EventData.ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (Kh.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace Kh (Kh.activeStage aSeed) (Kh.activeStage Tn)
       (Kh.activeStage_mono haT) p)
@@ -147,8 +147,8 @@ theorem timeFootprint_of_hgood_stopped {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
   fun v hav hvt h1 h2 hR =>
     (hgood v (haS.trans hav) (hvt.trans htσ) (haL.trans hav) _ (hstop v hav hvt) hR.le).2 h1 h2
 
-theorem timeFootprint_sameSlab_of_hdistW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.timeFootprint_sameSlab_of_hdistW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+    (Kh : ℕ → EventData.ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -208,7 +208,7 @@ theorem timeFootprint_sameSlab_of_hdistW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} 
   have haS : aSeed n ≤ a := show (aSeed n : ℝ) ≤ a from hw.trans hTa
   have hLT : (σ n : ℝ) - L n ^ 2 / R n ≤ (σ n : ℝ) - T / R n :=
     sub_le_sub_left (div_le_div_of_nonneg_right hsc.1 (hR n).le) _
-  refine timeFootprint_of_hgood_stopped (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
+  refine EventData.ObservedHistory.timeFootprint_of_hgood_stopped (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n)
     (R n) (L n) (hgood n) haσ le_rfl haS (hLT.trans hTa) A ?_
   intro v hav hvt
   have hvact : (Kh n).activeStage v = (Kh n).activeStage (σ n) :=
@@ -242,7 +242,7 @@ theorem timeFootprint_of_eventSlabsDerivative (K : RetainedCoreHistory.{u}) {Cca
   have hne : K.toHistory.activeStage v ≠ Fin.last K.eventCount :=
     ne_of_lt (hvk.trans_le (Fin.le_last k))
   obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hne
-  have hvs := ObservedHistory.lt_time_succ_of_activeStage_eq K.toHistory v i hi.symm
+  have hvs := EventData.ObservedHistory.lt_time_succ_of_activeStage_eq K.toHistory v i hi.symm
   have key : ∀ (m : Fin (K.eventCount + 1)) (hm : i.castSucc = m)
       (hfm : K.toHistory.activeStage a ≤ m) (hml : m ≤ K.toHistory.activeStage t),
       K.toHistory.time m < v →
@@ -252,7 +252,7 @@ theorem timeFootprint_of_eventSlabsDerivative (K : RetainedCoreHistory.{u}) {Cca
         Ccap * metricScalarAt (K.toHistory.stageMetric m v) (A.point m hfm hml) ^ 2 := by
     intro m hm hfm hml hm1 hR
     subst hm
-    simp only [ObservedHistory.stageMetric_castSucc_apply] at hR ⊢
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hR ⊢
     exact hJ9 i (hi ▸ hvk) (A.point i.castSucc hfm hml) v ⟨hm1, hvs⟩ hR
   exact key _ hi _ _ h1
 
@@ -268,10 +268,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem eventSlabsDerivative_rescaled_upto {pBase : CutoffParameters}
-    {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g)
+    {C : ClosedBirthConstants} {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (S : History.PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
-    (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
+    (W : ∀ m, History.PreparedSpatial.PreparedSpatialStepRetention (S.state m) (S.state (m + 1))
       (S.accuracy m) (1 / ((m : ℝ) + 2)) (εcut m) (Dcut m) (mcut m))
     (hshift : ∀ m, (S.state (m + 1)).shift =
       (S.state m).history.time (Fin.last (S.state m).history.eventCount))
@@ -303,9 +303,9 @@ universe u
 
 namespace ObservedHistory
 
-theorem scalar_le_two_mul_stopped_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_le_two_mul_stopped_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T : ℝ}
-    (Kh : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
+    (Kh : EventData.ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) Kh.horizon} (haT : aSeed ≤ Tn)
     (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {p : (Kh.stageAt Tn).Carrier}
     (seedTrace : BackwardPointTrace Kh (Kh.activeStage aSeed) (Kh.activeStage Tn)
       (Kh.activeStage_mono haT) p)
@@ -342,12 +342,12 @@ theorem scalar_le_two_mul_stopped_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         (A.point (Kh.activeStage v) (Kh.activeStage_mono hav) (Kh.activeStage_mono hvt)) ≤
         2 * (Qb * R) :=
   BackwardPointTrace.scalar_le_two_mul_ceiling_trace_scaled hat A hR hQb
-    (timeFootprint_of_hgood_stopped Kh haT hsT has seedTrace y R L hgood hat htσ haS haL A
+    (EventData.ObservedHistory.timeFootprint_of_hgood_stopped Kh haT hsT has seedTrace y R L hgood hat htσ haS haL A
       hstop) hz hdepth hstep
 
-theorem scalar_le_two_mul_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.scalar_le_two_mul_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb : ℝ}
-    (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
+    (Kh : ℕ → EventData.ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)
     (seedTrace : ∀ n, BackwardPointTrace (Kh n) ((Kh n).activeStage (aSeed n))
@@ -396,7 +396,7 @@ theorem scalar_le_two_mul_sameSlab_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0
           (A.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
             ((Kh n).activeStage_mono hvt)) ≤ 2 * (Qb * R n) := by
   intro D T hD hT hstep
-  filter_upwards [timeFootprint_sameSlab_of_hdistW Kh Tn aSeed σ haT hsT has p seedTrace y
+  filter_upwards [EventData.ObservedHistory.timeFootprint_sameSlab_of_hdistW Kh Tn aSeed σ haT hsT has p seedTrace y
     R L hR hL hgood hwin hdistW D T hD hT] with n hn
   intro x hx hxR a haσ hTa hact A
   have hdepth : (σ n : ℝ) - a ≤ T / R n := by linarith

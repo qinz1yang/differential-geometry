@@ -10,7 +10,7 @@ open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
 private def selectedCarrierPieceMap (j : Fin σ.toTorus.pairing.count)
@@ -171,4 +171,4 @@ theorem card_selected_boundary (j : Fin σ.toTorus.pairing.count) (b : Bool)
   rw [hone, σ.card_ownedSide_eq_kind _ (σ.hostPiece_not_mem_frozen hj b)]
   omega
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

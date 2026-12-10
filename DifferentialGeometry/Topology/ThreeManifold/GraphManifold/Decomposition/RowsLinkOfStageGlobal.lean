@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Manifold
 open scoped Manifold ContDiff Topology
@@ -50,7 +50,7 @@ theorem stageSet {k : ℕ} {ψ : X ≃ W.Carrier} {Q : SmoothSubmersion W k} {q 
 
 section Edge
 
-variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
   {D : CutChoice A} {Rw : Rows W E} {q : X → Bs} {ι : A.edge.Base → Bs}
   {Hs : X → ℝ} {Vc Cc : Set Bs} {lvl : ℝ}
 
@@ -150,7 +150,7 @@ end Edge
 
 section Circle
 
-variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
   {D : CutChoice A} {Rw : Rows W E} {q : X → Bs} {ι : A.circle.Base → Bs}
   {Vc Cc : Set Bs}
 
@@ -210,7 +210,7 @@ end Circle
 
 section Slim
 
-variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
   {D : CutChoice A} {Rw : Rows W E} {q : X → Bs} {ι : A.slim.Base → Bs}
 
 omit [TopologicalSpace X] in
@@ -236,8 +236,8 @@ variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [T
   [TopologicalSpace N] [ChartedSpace HN N] {W' : CompactCarrier.{u}}
 
 theorem regionsLink_of_stage {ι : Type*} (ψ : N ≃ₘ⟮I, W'.model⟯ W'.Carrier)
-    {A : SmoothDecompositionGeometry W' (BoundaryTori.empty W')} {D : CutChoice A}
-    {Rw : Rows W' (BoundaryTori.empty W')} (L : RowsRegionLink A D Rw)
+    {A : SmoothDecompositionGeometry W' (Geometrization.GraphPresentation.BoundaryTori.empty W')} {D : CutChoice A}
+    {Rw : Rows W' (Geometrization.GraphPresentation.BoundaryTori.empty W')} (L : RowsRegionLink A D Rw)
     {dom : ι → Set N}
     (hz : ∃ σ : Fin A.zero.count ≃ ι, ∀ i, range (A.zero.piece i).map = ψ '' dom (σ i))
     {slimSetc edgeSetc M₁c M₂c M₃c : Set N} (hS : D.slimSet = ψ '' slimSetc)
@@ -267,7 +267,7 @@ end Regions
 
 section CutSets
 
-variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
+variable {ψ : X ≃ W.Carrier} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
   {D : CutChoice A} {Bs' : Type w} [TopologicalSpace Bs']
 
 omit [TopologicalSpace X] in

@@ -19,7 +19,7 @@ theorem exists_timeL2_clm_apply_of_uniform_bound
     (u : timeL2 H T) :
     ∃ w : timeL2 H T, w =ᵐ[timeMeasure T] fun t => A t (u t) := by
   have hmeas : AEStronglyMeasurable (fun t => A t (u t)) (timeMeasure T) :=
-    AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
+    Integration.Lp.clm_apply_of_apply_aestronglyMeasurable
       A hA u (Lp.aestronglyMeasurable u)
   have hmem : MemLp (fun t => A t (u t)) 2 (timeMeasure T) := by
     refine MemLp.of_le_mul (c := max 0 C) (Lp.memLp u) hmeas ?_

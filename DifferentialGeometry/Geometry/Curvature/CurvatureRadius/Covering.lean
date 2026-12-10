@@ -10,14 +10,13 @@ public section
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
 
-open DifferentialGeometry.Geometry.Collapse
 
 section Normed
 
@@ -53,7 +52,7 @@ omit [CompleteSpace E] in
 theorem ricciBoundedBelowOn_of_lt_curvatureRadius [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) {p : M} {a : ℝ}
     (hR : ENNReal.ofReal a < curvatureRadius g p) :
-    ricciBoundedBelowOn (I := I) g (riemannianBallOf g p a)
+    BonnetMyers.ricciBoundedBelowOn (I := I) g (riemannianBallOf g p a)
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-(a ^ 2)⁻¹)) := by
   intro x hx v
   exact ricci_lower_of_sectionalBoundedBelowAt g x
@@ -108,7 +107,7 @@ theorem sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius (g : SmoothRiemanni
 theorem ricciBoundedBelowOn_curvatureScale [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) {p : M} (hfin : curvatureRadius g p ≠ ⊤)
     {c D : ℝ} (hc : 0 < c) (hD : 0 < D) (hDc : D * c < 1) :
-    ricciBoundedBelowOn (I := I) g
+    BonnetMyers.ricciBoundedBelowOn (I := I) g
       (riemannianBallOf g p (D * (c * (curvatureRadius g p).toReal)))
       (((Module.finrank ℝ E - 1 : ℕ) : ℝ) *
         (-((D⁻¹ / (c * (curvatureRadius g p).toReal)) ^ 2))) := by
@@ -188,7 +187,7 @@ theorem exists_finite_curvatureScale_cover_of_subset
   intro ρ q
   have hD : 0 < 3 * C + 2 * (Δ / 3) := by positivity
   have hDc := curvatureScale_enlargement_lt_one hsel hover
-  exact exists_finite_scale_cover_of_ricci_bound_induced (Λ := ⟨c, hc.le⟩) g S
+  exact DifferentialGeometry.Geometry.Metric.Distance.exists_finite_scale_cover_of_ricci_bound_induced (Λ := ⟨c, hc.le⟩) g S
     (abs_curvatureScale_sub_le g hfin hc.le)
     (fun p => mul_pos hc (toReal_curvatureRadius_pos g (hfin p)))
     hΔ hC (inv_nonneg.mpr hD.le) hsel hover
@@ -213,4 +212,4 @@ theorem exists_finite_curvatureScale_cover_riemannianBallOf
 
 end Inner
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

@@ -17,7 +17,7 @@ noncomputable section
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow
@@ -27,13 +27,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasDerivAt_integral_normGradSqFun_of_ricciFlow
-    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S D)
     {u : ℝ → M → ℝ} {ut : M → ℝ} {t : ℝ} (ht : t ∈ D.regular)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -76,7 +76,7 @@ theorem hasDerivAt_integral_normGradSqFun_of_ricciFlow
   have hgram := fun α i j => hS.smoothMetric.chartGramMatrix_contDiffOn
     (Set.Subset.rfl) α i j
   have hgrad := gradSq_joint (I := I) S.metric D.regular_isOpen hgram u hu
-  have hfirst := first_var_joint (I := I) (M := M)
+  have hfirst := Analysis.Integration.Measure.Family.first_var_joint (I := I) (M := M)
     (f := fun s x => (S.metric s).inner x
       (gradientFun (I := I) (S.metric s) (u s) x)
       (gradientFun (I := I) (S.metric s) (u s) x))
@@ -104,9 +104,9 @@ theorem hasDerivAt_integral_normGradSqFun_of_ricciFlow
   have hnorm := Geometry.hasDerivAt_normGradSq (I := I) S.metric u ut (S.ricciAt t x)
     (DifferentialGeometry.RicciFlow.metricDerivAt S hS ⟨t, ht⟩ x) hdf
   rw [hnorm.deriv, htrace x]
-  simp only [DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
-    DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
-    DifferentialGeometry.RicciFlow.SolutionFamily.scalar
+  simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar
     ]
   rw [show (fun a : Fin 2 => if a = 0 then
       gradientFun (I := I) (S.metric t) (u t) x

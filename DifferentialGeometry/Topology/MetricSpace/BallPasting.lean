@@ -15,7 +15,7 @@ noncomputable section
 open Set Metric
 open scoped NNReal ENNReal
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.MetricSpace
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [PseudoEMetricSpace X]
 
@@ -45,7 +45,7 @@ theorem lipschitzWith_piecewise_closedBall_of_eqOn_sphere
   classical
   let h : E → X := (closedBall p r).piecewise f g
   have hmain : LipschitzOnWith (max K L) h univ := by
-    apply lipschitzOnWith_piecewise_of_eqOn_levelSet (f := f) (g := g) (S := univ)
+    apply Analysis.lipschitzOnWith_piecewise_of_eqOn_levelSet (f := f) (g := g) (S := univ)
       (a := fun z : E => dist z p) (r := r) (K := K) (L := L) convex_univ
     · exact continuous_id.dist continuous_const
     · intro x hx y hy
@@ -62,7 +62,7 @@ theorem lipschitzWith_piecewise_closedBall_of_eqOn_sphere
       · exact le_rfl)
   simpa [LipschitzWith, h] using hweak
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.MetricSpace
 
 end
 
@@ -75,7 +75,7 @@ noncomputable section
 open Set Metric
 open scoped NNReal ENNReal
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.MetricSpace
 
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [PseudoEMetricSpace X]
 
@@ -89,7 +89,7 @@ theorem lipschitzOnWith_piecewise_closedBall_of_eqOn_sphere
   classical
   let h : E → X := (closedBall p r).piecewise f g
   have hmain : LipschitzOnWith (max K L) h S := by
-    apply lipschitzOnWith_piecewise_of_eqOn_levelSet (f := f) (g := g) (S := S)
+    apply Analysis.lipschitzOnWith_piecewise_of_eqOn_levelSet (f := f) (g := g) (S := S)
       (a := fun z : E => dist z p) (r := r) (K := K) (L := L) hS
     · exact continuous_id.dist continuous_const
     · intro x hx y hy
@@ -106,7 +106,7 @@ theorem lipschitzOnWith_piecewise_closedBall_of_eqOn_sphere
       · exact le_rfl)
   simpa [h] using hweak
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.MetricSpace
 
 end
 

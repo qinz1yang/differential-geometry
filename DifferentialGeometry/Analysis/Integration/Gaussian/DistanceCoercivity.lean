@@ -8,7 +8,6 @@ public section
 
 noncomputable section
 
-open DifferentialGeometry.Analysis.Integration
 
 open Filter Set MeasureTheory intervalIntegral
 open scoped Topology

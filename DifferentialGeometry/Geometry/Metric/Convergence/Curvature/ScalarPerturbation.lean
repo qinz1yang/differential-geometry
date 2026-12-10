@@ -8,11 +8,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
-open CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -27,7 +27,7 @@ theorem exists_abs_metricScalarAt_sub_lt
       ∀ h : SmoothRiemannianMetric I M,
         (∀ x ∈ K, ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm (I := I) j h gRef gRef x ≤ ε) →
-        ∀ x ∈ K, |metricScalarAt (I := I) h x - metricScalarAt gRef x| < c := by
+        ∀ x ∈ K, |Curvature.metricScalarAt (I := I) h x - Curvature.metricScalarAt gRef x| < c := by
   obtain ⟨C₀, hC₀⟩ := metricCovDerivNorm_bddOn (I := I) hK 0 gRef gRef
   let C₀' : ℝ := max C₀ 0
   let B : ℝ := C₀' + 1
@@ -67,7 +67,7 @@ theorem exists_abs_metricScalarAt_sub_lt
     intro y hy ξ
     nlinarith [metric_inner_self_nonneg gRef y ξ]
   have hcovh : ∀ y ∈ K, ∀ j : ℕ, j ≤ 2 →
-      metricCovDerivNorm (I := I) j h gRef y ≤ B := by
+      Bounds.metricCovDerivNorm (I := I) j h gRef y ≤ B := by
     intro y hy j hj
     have htri := covNorm_le_add (I := I) j h gRef gRef y
     have hdj := hderiv y hy j hj
@@ -81,7 +81,7 @@ theorem exists_abs_metricScalarAt_sub_lt
       dsimp [B]
       linarith
   have hcovRef : ∀ y ∈ K, ∀ j : ℕ, j ≤ 2 →
-      metricCovDerivNorm (I := I) j gRef gRef y ≤ B := by
+      Bounds.metricCovDerivNorm (I := I) j gRef gRef y ≤ B := by
     intro y hy j hj
     cases j with
     | zero =>
@@ -107,12 +107,12 @@ theorem exists_abs_metricScalarAt_sub_lt
 theorem exists_scalar_lower_bound_of_small_metric_derivatives
     (gRef : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K)
     {c : ℝ} (hc : 0 < c)
-    (hscalar : ∀ x ∈ K, c ≤ metricScalarAt (I := I) gRef x) :
+    (hscalar : ∀ x ∈ K, c ≤ Curvature.metricScalarAt (I := I) gRef x) :
     ∃ ε : ℝ, 0 < ε ∧
       ∀ h : SmoothRiemannianMetric I M,
         (∀ x ∈ K, ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm (I := I) j h gRef gRef x ≤ ε) →
-        ∀ x ∈ K, c / 2 ≤ metricScalarAt (I := I) h x := by
+        ∀ x ∈ K, c / 2 ≤ Curvature.metricScalarAt (I := I) h x := by
   obtain ⟨ε, hε, hbound⟩ :=
     exists_abs_metricScalarAt_sub_lt gRef hK (c := c / 2) (by positivity)
   refine ⟨ε, hε, fun h hderiv x hx => ?_⟩
@@ -120,4 +120,4 @@ theorem exists_scalar_lower_bound_of_small_metric_derivatives
   have href := hscalar x hx
   linarith
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Convergence.Curvature

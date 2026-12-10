@@ -7,7 +7,6 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -17,19 +16,19 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) : TerminalLimitScalarBoundFrontier.{u} kappa sigma Phi := by
-  obtain ⟨alpha0, ha0, hsmall0, hneckbound⟩ := exists_eventually_spatialNeck_scalar_upper_bound.{u}
+  obtain ⟨alpha0, ha0, hsmall0, hneckbound⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_eventually_spatialNeck_scalar_upper_bound.{u}
   let alpha := Neck.neckModelTolerance alpha0 / 2
   have htol : Neck.neckModelTolerance alpha0 < alpha0 :=
     (Neck.neckModelTolerance_le_smallness alpha0).trans_lt
@@ -47,20 +46,20 @@ theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → 
     apply (hasNonnegativeSectionalCurvature_iff P.limit.metric).mpr
     intro x v w
     have hh := hnonneg x (mem_univ x) v w
-    have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
+    have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) v w w v := by
       funext i
       fin_cases i <;> simp [vec4]
     simpa only [zero_mul, metricRm04StandardAt, tensor04StandardAt, hvec] using hh
   obtain ⟨B, hB, hbound⟩ := hneckbound (X.toFlowSequence.atTime 0) P.limit P.subseq
     P.maps P.convergence.metrics hcanonical P.limit_complete hconn hsec
   refine ⟨max (max 2 C) (C * B), ?_⟩
-  apply metricScalarAt_le_of_eventually_comparable_spatialNeck
+  apply DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.metricScalarAt_le_of_eventually_comparable_spatialNeck
     P.maps P.convergence.metrics hcanonical P.limit_complete hconn.toPreconnectedSpace
     hC.le hr.le hbound
   intro x hx
   have hlarge : ∀ᶠ i in atTop,
       max 2 C < (X.term (P.subseq i)).S.scalar 0 (P.maps.map i x) :=
-    (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
+    (DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_tendsto_of_metricCG_canonical_domains
       P.convergence.metrics hcanonical x).eventually (Ioi_mem_nhds hx)
   filter_upwards [hlarge] with i hi
   let _ : ConnectedSpace (X.term (P.subseq i)).M := X.connected (P.subseq i)
@@ -81,9 +80,9 @@ theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → 
     have hroot : 1 ≤ Real.sqrt ((X.term (P.subseq i)).S.scalar 0 (P.maps.map i x)) := by
       simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt (show 1 ≤
         (X.term (P.subseq i)).S.scalar 0 (P.maps.map i x) by linarith)
-    have hdist0 : Metric.metricDistance ((X.term (P.subseq i)).S.metric 0)
+    have hdist0 : Neck.metricDistance ((X.term (P.subseq i)).S.metric 0)
         (P.maps.map i x) (W.embedding y) ≤ r := by
-      have hnn : 0 ≤ Metric.metricDistance ((X.term (P.subseq i)).S.metric 0)
+      have hnn : 0 ≤ Neck.metricDistance ((X.term (P.subseq i)).S.metric 0)
           (P.maps.map i x) (W.embedding y) := ENNReal.toReal_nonneg
       nlinarith
     have hball : W.embedding y ∈ riemannianClosedBallOf

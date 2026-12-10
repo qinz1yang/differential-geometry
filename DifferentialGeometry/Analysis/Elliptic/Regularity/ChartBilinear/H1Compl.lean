@@ -15,22 +15,16 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -89,7 +83,7 @@ lemma volume_restrict_compact_le_chartPulledWeightedMeasure
     ∃ c : ℝ, 0 < c ∧
       (volume : Measure EuclN).restrict K ≤
         ENNReal.ofReal c •
-          ((chartPulledWeightedMeasure (I := I) g α).restrict
+          ((H1Compl.chartPulledWeightedMeasure (I := I) g α).restrict
             (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   obtain ⟨c, hc_pos, h_le⟩ :=
@@ -100,14 +94,14 @@ lemma volume_restrict_compact_le_chartPulledWeightedMeasure
       (densityOnEuclid_continuousOn (I := I) (M := M) g α)
       (fun y hy => densityOnEuclid_pos (I := I) g α hy)
       hK_compact hK_meas hK_in
-  exact ⟨c, hc_pos, by simpa [chartPulledWeightedMeasure] using h_le⟩
+  exact ⟨c, hc_pos, by simpa [H1Compl.chartPulledWeightedMeasure] using h_le⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure
     [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M} {w : EuclN → ℝ}
     (hw : MemLp w 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
+      ((H1Compl.chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)))
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
@@ -119,7 +113,7 @@ lemma memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure
       α hK_compact hK_meas hK_in
   exact hw.of_measure_le_smul (c := ENNReal.ofReal c) ENNReal.ofReal_ne_top h_le
 
-end ChartBilinearH1Compl
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear

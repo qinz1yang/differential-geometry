@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -46,13 +46,13 @@ theorem complete_surface_shrinker_compact_constant_scalar
     obtain ⟨e, b, hmetric, hp⟩ :=
       gradientRicciSoliton_exists_gaussian_isometry_of_finrank_eq_two_of_noncompact
         (I := J) hk hu hsigma hdimJ
-    have hmetric' : Diffeomorph.pullbackMetricCross
+    have hmetric' : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (euclideanMetric (E := EuclideanSpace ℝ (Fin 2))) (Phi.trans e) = g := by
-      rw [← Diffeomorph.pullbackMetricCross_trans, hmetric]
+      rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, hmetric]
       exact SmoothRiemannianMetric.pullback_transContinuousLinearEquiv g L
     obtain ⟨x, hx⟩ := hnonflat
     refine hx ?_
-    have hcross := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross (I := I) (J := 𝓡 2)
+    have hcross := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross (I := I) (J := 𝓡 2)
       (euclideanMetric (E := EuclideanSpace ℝ (Fin 2))) (Phi.trans e) x
     rw [hmetric'] at hcross
     rw [hcross]
@@ -71,6 +71,6 @@ theorem complete_surface_shrinker_compact_constant_scalar
   field_simp at hmul
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 end

@@ -205,11 +205,11 @@ private theorem roundThreeCylinder_isometry_splitting
     (hpotential : ∀ x,
       roundThreeCylinderShrinkerPotential (Φ x) =
         roundThreeCylinderShrinkerPotential x)
-    (hmetric : Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
       roundThreeCylinderShrinkerMetric) :
     ∃ ψ : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ,
       Φ = (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential).prodCongr ψ ∧
-      Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric
         (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential) =
         roundTwoSphereShrinkerMetric ∧
       (ψ = Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞ ∨
@@ -236,7 +236,7 @@ private theorem roundThreeCylinder_isometry_splitting
     intro s
     dsimp
     nlinarith [sq_nonneg s]
-  have hmetric' : Diffeomorph.pullbackMetric
+  have hmetric' : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
       (roundTwoSphereShrinkerMetric.prod (euclideanMetric (E := ℝ))) Φ =
       roundTwoSphereShrinkerMetric.prod (euclideanMetric (E := ℝ)) := by
     simpa only [roundThreeCylinderShrinkerMetric] using hmetric
@@ -267,8 +267,8 @@ private theorem roundThreeCylinder_isometry_splitting
     rw [hφeq]
   · simpa only [hφeq] using hφmetric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 private theorem roundThreeCylinderShrinkerMetric_inner_horizontal_horizontal
     (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) (s : Real)
@@ -286,8 +286,8 @@ private theorem roundThreeCylinderShrinkerMetric_inner_horizontal_horizontal
     DifferentialGeometry.euclideanMetric_inner]
   rw [inner_zero_left, add_zero]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem roundThreeCylinderCentralSliceDiffeomorph_pullbackMetric
     (Φ : RoundThreeCylinder
@@ -296,9 +296,9 @@ theorem roundThreeCylinderCentralSliceDiffeomorph_pullbackMetric
     (hpotential : ∀ x,
       roundThreeCylinderShrinkerPotential (Φ x) =
         roundThreeCylinderShrinkerPotential x)
-    (hmetric : Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
       roundThreeCylinderShrinkerMetric) :
-    Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric
         (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential) =
       roundTwoSphereShrinkerMetric := by
   obtain ⟨ψ, -, hφ, -⟩ := roundThreeCylinder_isometry_splitting Φ hpotential hmetric
@@ -329,8 +329,8 @@ private theorem mfderiv_snd_roundThreeCylinderVertical
   rw [mfderiv_snd]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem roundThreeCylinderShrinkerMetric_inner_horizontal
     (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) (s : Real)
     (z : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) (y, s))
@@ -347,8 +347,8 @@ private theorem roundThreeCylinderShrinkerMetric_inner_horizontal
     DifferentialGeometry.euclideanMetric_inner,
     inner_zero_right, add_zero]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem roundThreeCylinderShrinkerMetric_inner_vertical_vertical
     (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) (s : Real)
     (a b : TangentSpace 𝓘(Real, Real) s) :
@@ -365,8 +365,8 @@ private theorem roundThreeCylinderShrinkerMetric_inner_vertical_vertical
     DifferentialGeometry.euclideanMetric_inner]
   simp only [map_zero, zero_add]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem roundThreeCylinderShrinkerMetric_inner_vertical_horizontal
     (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) (s : Real)
     (a : TangentSpace 𝓘(Real, Real) s)
@@ -525,17 +525,17 @@ private theorem mfderiv_realNegDiffeomorph_zero
     fderiv_neg, fderiv_id]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem roundThreeCylinderDiffeomorph_eq_of_point_mfderiv
     (Φ Ψ : RoundThreeCylinder
       ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
         RoundThreeCylinder)
     (hΦmetric :
-      Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
         roundThreeCylinderShrinkerMetric)
     (hΨmetric :
-      Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Ψ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Ψ =
         roundThreeCylinderShrinkerMetric)
     (p : RoundThreeCylinder)
     (hpoint : Φ p = Ψ p)
@@ -564,10 +564,10 @@ private theorem roundThreeCylinderDiffeomorph_eq_of_point_mfderiv
           (mfderiv ((𝓡 2).prod 𝓘(Real, Real))
             ((𝓡 2).prod 𝓘(Real, Real)) Φ x w) := by
     calc
-      _ = (Diffeomorph.pullbackMetric
+      _ = (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
           roundThreeCylinderShrinkerMetric Φ).inner x v w := by
             rw [hΦmetric]
-      _ = _ := Diffeomorph.pullbackMetric_inner _ _ _ _ _
+      _ = _ := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner _ _ _ _ _
   have hΨpres
       (x : RoundThreeCylinder)
       (v w : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) x) :
@@ -578,14 +578,14 @@ private theorem roundThreeCylinderDiffeomorph_eq_of_point_mfderiv
           (mfderiv ((𝓡 2).prod 𝓘(Real, Real))
             ((𝓡 2).prod 𝓘(Real, Real)) Ψ x w) := by
     calc
-      _ = (Diffeomorph.pullbackMetric
+      _ = (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
           roundThreeCylinderShrinkerMetric Ψ).inner x v w := by
             rw [hΨmetric]
-      _ = _ := Diffeomorph.pullbackMetric_inner _ _ _ _ _
+      _ = _ := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner _ _ _ _ _
   have hfun :
       (Φ : RoundThreeCylinder → RoundThreeCylinder) =
         (Ψ : RoundThreeCylinder → RoundThreeCylinder) :=
-    Riemannian.localIso_rigid
+    Geodesic.Naturality.LocalIsometry.localIso_rigid
       roundThreeCylinderShrinkerMetric
       roundThreeCylinderShrinkerMetric
       Φ.isLocalDiffeomorph Ψ.isLocalDiffeomorph
@@ -593,8 +593,8 @@ private theorem roundThreeCylinderDiffeomorph_eq_of_point_mfderiv
   apply Diffeomorph.ext
   exact congrFun hfun
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem mfderiv_roundThreeCylinderDiffeomorph_vertical_unit
     (Φ : RoundThreeCylinder
       ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
@@ -602,7 +602,7 @@ private theorem mfderiv_roundThreeCylinderDiffeomorph_vertical_unit
     (hpotential : ∀ x,
       roundThreeCylinderShrinkerPotential (Φ x) =
         roundThreeCylinderShrinkerPotential x)
-    (hmetric : Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
       roundThreeCylinderShrinkerMetric)
     (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) :
     ∃ ε : Real, (ε = 1 ∨ ε = -1) ∧
@@ -650,10 +650,10 @@ private theorem mfderiv_roundThreeCylinderDiffeomorph_vertical_unit
           (mfderiv ((𝓡 2).prod 𝓘(Real, Real))
             ((𝓡 2).prod 𝓘(Real, Real)) Φ p w) := by
     calc
-      _ = (Diffeomorph.pullbackMetric
+      _ = (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
           roundThreeCylinderShrinkerMetric Φ).inner p v w := by
             rw [hmetric]
-      _ = _ := Diffeomorph.pullbackMetric_inner _ _ _ _ _
+      _ = _ := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner _ _ _ _ _
   have hcross := hisometry vin (roundThreeCylinderHorizontal y 0 u)
   dsimp only [vin] at hcross
   rw [hhorizontal, hbase, show p = (y, 0) from rfl,
@@ -696,8 +696,8 @@ private theorem mfderiv_roundThreeCylinderDiffeomorph_vertical_unit
   have hz' := hbase.symm ▸ hz
   simpa only [p, q, φ, vin, z, ε] using hz'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem roundThreeCylinderDiffeomorph_eq_prodCongr_refl_or_neg
     (Φ : RoundThreeCylinder
       ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
@@ -705,7 +705,7 @@ theorem roundThreeCylinderDiffeomorph_eq_prodCongr_refl_or_neg
     (hpotential : ∀ x,
       roundThreeCylinderShrinkerPotential (Φ x) =
         roundThreeCylinderShrinkerPotential x)
-    (hmetric : Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
       roundThreeCylinderShrinkerMetric) :
     Φ =
         (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential).prodCongr
@@ -722,8 +722,8 @@ theorem roundThreeCylinderDiffeomorph_eq_prodCongr_refl_or_neg
     nth_rewrite 1 [hΦ]
     rw [hψ]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem roundThreeCylinderSolitonAutomorphism_normal_form
     (Φ : RoundThreeCylinder
       ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
@@ -731,19 +731,19 @@ theorem roundThreeCylinderSolitonAutomorphism_normal_form
     (hpotential : ∀ x,
       roundThreeCylinderShrinkerPotential (Φ x) =
         roundThreeCylinderShrinkerPotential x)
-    (hmetric : Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
       roundThreeCylinderShrinkerMetric) :
     ∃ φ : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1
         ≃ₘ⟮𝓡 2, 𝓡 2⟯
           Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1,
-      Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric φ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric φ =
         roundTwoSphereShrinkerMetric ∧
         (Φ = φ.prodCongr
             (Diffeomorph.refl 𝓘(Real, Real) Real ∞) ∨
           Φ = φ.prodCongr (ContinuousLinearEquiv.neg Real).toDiffeomorph) := by
   let φ := roundThreeCylinderCentralSliceDiffeomorph Φ hpotential
   have hφmetric :
-      Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric φ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric φ =
         roundTwoSphereShrinkerMetric := by
     simpa only [φ] using
       roundThreeCylinderCentralSliceDiffeomorph_pullbackMetric

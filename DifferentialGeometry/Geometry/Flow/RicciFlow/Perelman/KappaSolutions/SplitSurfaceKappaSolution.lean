@@ -20,10 +20,10 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff BigOperators
 
 universe u uE uH
@@ -32,8 +32,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-  (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+  (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance splitSurfaceGeometryBaseTopology : TopologicalSpace F.M := F.topology
 local instance splitSurfaceGeometryBaseCharted : ChartedSpace H F.M := F.charted
@@ -74,11 +74,11 @@ theorem splitSurface_nonnegativeCurvatureOperator {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (t : ℝ) (ht : t ≤ 0) :
     PointedFlowNonnegativeCurvatureOperator (I := 𝓡 2) G t := by
   intro y
-  let gP := Diffeomorph.pullbackMetricCross
+  let gP := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Phi
   have hP (q : G.M) (s : ℝ) (a b : TangentSpace (𝓡 2) q) (c d : ℝ) :
       gP.inner (q, s) (a, c) (b, d) = (G.S.metric t).inner q a b + c * d := by
-    exact (Diffeomorph.pullbackMetricCross_inner
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
       (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Phi
       (q, s) (a, c) (b, d)).trans (hproduct t ht q s a b c d)
   have hbase : metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t)
@@ -87,14 +87,14 @@ theorem splitSurface_nonnegativeCurvatureOperator {kappa : ℝ}
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := I) (F.S.metric t) (UniversalCover.proj (Phi (y, 0)))).mpr
     intro m d a b
-    simpa only [metricRm04StandardAt_apply, SolutionFamily.rm04, metricRm04_apply,
-      SolutionFamily.family] using
+    simpa only [metricRm04StandardAt_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
       hF.nonnegativeCurvatureOperator t ht
         (UniversalCover.proj (Phi (y, 0))) m d a b
   have hlift : metricAlgebraicCurvatureTensorAt (I := I)
       (UniversalCover.liftedMetric (I := I) (F.S.metric t)) (Phi (y, 0)) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) :=
-    (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.metricAlgebraicCurvatureTensorAt_lifted_mem_curvatureOperatorNonnegativeCone_iff
+    (DifferentialGeometry.Topology.Covering.UniversalCover.metricAlgebraicCurvatureTensorAt_lifted_mem_curvatureOperatorNonnegativeCone_iff
       (F.S.metric t) (Phi (y, 0))).mpr hbase
   have hcross : metricAlgebraicCurvatureTensorAt
       (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) gP (y, (0 : ℝ)) ∈
@@ -110,18 +110,18 @@ theorem splitSurface_nonnegativeCurvatureOperator {kappa : ℝ}
   have htest :=
     (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := 𝓡 2) (G.S.metric t) y).mp hsurface n c v w
-  simpa only [metricRm04StandardAt_apply, SolutionFamily.rm04, metricRm04_apply,
-    SolutionFamily.family] using htest
+  simpa only [metricRm04StandardAt_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using htest
 
 theorem splitSurface_rmNormSq_eq
     (t : ℝ) (ht : t ≤ 0) (y : G.M) :
     G.rmNormSq (I := 𝓡 2) t y =
       F.rmNormSq (I := I) t (UniversalCover.proj (Phi (y, 0))) := by
-  let gP := Diffeomorph.pullbackMetricCross
+  let gP := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Phi
   have hP (q : G.M) (s : ℝ) (a b : TangentSpace (𝓡 2) q) (c d : ℝ) :
       gP.inner (q, s) (a, c) (b, d) = (G.S.metric t).inner q a b + c * d := by
-    exact (Diffeomorph.pullbackMetricCross_inner
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
       (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Phi
       (q, s) (a, c) (b, d)).trans (hproduct t ht q s a b c d)
   have hp := metricRmNormSq_prod_real (G.S.metric t) gP hP y 0
@@ -185,11 +185,11 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -198,8 +198,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-  (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+  (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance splitSurfaceKappaBaseTopology : TopologicalSpace F.M := F.topology
 local instance splitSurfaceKappaBaseCharted : ChartedSpace H F.M := F.charted
@@ -254,11 +254,11 @@ theorem splitSurface_noncollapsed_all_scales {kappa : ℝ}
         riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (time : ℝ))
           (riemannianBallOf (I := I) (F.S.metric (time : ℝ)) p rho) := by
     intro p rho hrho hcurvature
-    let B0 : FlowMetricBall (I := I) (M := F.M) F.S time := ⟨p, rho, hrho⟩
+    let B0 : Noncollapsing.FlowMetricBall (I := I) (M := F.M) F.S time := ⟨p, rho, hrho⟩
     have hB0 : B0.IsSpatiallyRmControlled := by
       intro z hz
-      simpa only [B0, FlowMetricBall.rmNormSq, SolutionFamily.rm04,
-        metricRm04_apply, SolutionFamily.family] using hcurvature z hz
+      simpa only [B0, Noncollapsing.FlowMetricBall.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
+        metricRm04_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hcurvature z hz
     have hvolume := (hF.noncollapsed time B0 hB0).2
     change ENNReal.ofReal kappa * ENNReal.ofReal rho ^ Module.finrank ℝ E ≤
       riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (time : ℝ))
@@ -270,8 +270,8 @@ theorem splitSurface_noncollapsed_all_scales {kappa : ℝ}
       B.radius ^ 4 * normSq0S (I := 𝓡 2) (G.S.metric (time : ℝ)) z 4
         (metricRm04At (I := 𝓡 2) (G.S.metric (time : ℝ)) z) ≤ 1 := by
     intro z hz
-    simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04,
-      metricRm04_apply, SolutionFamily.family] using hRm z hz
+    simpa only [Noncollapsing.FlowMetricBall.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
+      metricRm04_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hRm z hz
   have ht : (time : ℝ) ≤ 0 := by simpa using time.property
   have hvolume := Geometry.Comparison.Volume.noncollapsed_factor_of_product
     (F.S.metric (time : ℝ)) kappa (G.S.metric (time : ℝ))
@@ -286,7 +286,7 @@ theorem splitSurface_noncollapsed_all_scales {kappa : ℝ}
 theorem splitSurface_toIsAncientKappaSolution {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (hconnectedG : ConnectedSpace G.M)
-    (hcompleteG : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G.atTime t))
+    (hcompleteG : ∀ t : ℝ, t ≤ 0 → DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := 𝓡 2) (G.atTime t))
     (hpositiveG : ∀ t : ℝ, t ≤ 0 → ∀ y : G.M, 0 < G.S.scalar t y) :
     IsAncientKappaSolution (I := 𝓡 2) (kappa / 2) G := by
   obtain ⟨C, _, hsign, hscalar, _, hnotFlat⟩ :=

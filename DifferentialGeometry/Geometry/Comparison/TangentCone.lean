@@ -16,12 +16,12 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 namespace Metric.EuclideanCone
 
 theorem germComparisonAngle_twoRayPath {Y : Type*} [MetricSpace Y] (a b c d : Y) :
-    germComparisonAngle 0 (twoRayPath a b) (twoRayPath c d) = min Real.pi (dist a c) := by
+    DifferentialGeometry.Geometry.Comparison.germComparisonAngle 0 (twoRayPath a b) (twoRayPath c d) = min Real.pi (dist a c) := by
   have hpoint (s t : ℝ) (hs : 0 < s) (ht : 0 < t) :
-      comparisonAngleNegCurvature 0 s t (dist (twoRayPath a b s) (twoRayPath c d t)) =
+      DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature 0 s t (dist (twoRayPath a b s) (twoRayPath c d t)) =
         min Real.pi (dist a c) := by
     rw [twoRayPath, ite_eq_left hs.le, twoRayPath, ite_eq_left ht.le, dist_mk,
-      comparisonAngleNegCurvature_zero, comparisonAngle, comparisonCosine]
+      DifferentialGeometry.Geometry.Comparison.comparisonAngleNegCurvature_zero, comparisonAngle, comparisonCosine]
     have he := coneDistance_sq (x := (s, a)) (y := (t, c)) hs.le ht.le
     simp only [Real.coe_toNNReal s hs.le, Real.coe_toNNReal t ht.le]
     rw [he]
@@ -32,7 +32,7 @@ theorem germComparisonAngle_twoRayPath {Y : Type*} [MetricSpace Y] (a b c d : Y)
       ring
     rw [hquot]
     exact Real.arccos_cos (le_min Real.pi_pos.le dist_nonneg) (min_le_left _ _)
-  apply germComparisonAngle_eq_of_tendsto
+  apply DifferentialGeometry.Geometry.Comparison.germComparisonAngle_eq_of_tendsto
   apply tendsto_const_nhds.congr'
   have hp : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
   filter_upwards [hp.prod_inl _, hp.prod_inr _] with z hs ht
@@ -40,7 +40,7 @@ theorem germComparisonAngle_twoRayPath {Y : Type*} [MetricSpace Y] (a b c d : Y)
 
 end Metric.EuclideanCone
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem isometryEquiv_euclideanSpace_of_orthogonal_frame
     {Y : Type*} [MetricSpace Y]
@@ -98,4 +98,4 @@ theorem exists_pointed_euclidean_tangent_of_orthogonal_frame
   exact isometryEquiv_euclideanSpace_of_orthogonal_frame
     (Y := SpaceOfDirections q) inferInstance hcomp hsegments hdim v hopposite horthogonal
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

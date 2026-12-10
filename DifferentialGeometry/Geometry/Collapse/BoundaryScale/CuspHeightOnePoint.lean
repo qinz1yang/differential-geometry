@@ -70,8 +70,8 @@ theorem exists_carrier_gram_pos (W : CompactCarrier.{u})
     have h1 := congrArg (fun z : EuclideanSpace ℝ (Fin 3) => z 1) h
     simp at h1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.riemannianEDistOf_height_zero_one_le (e : CuspEmbedding W g K δ X)
     (x : Topology.Torus) :
     riemannianEDistOf g (e.toFun (x, halfZero)) (e.toFun (x, halfSpaceOneLift 1)) ≤
@@ -172,7 +172,7 @@ theorem NearlyCuspidalBoundary.curvatureRadius_le_distanceToBoundary_add_three
       metricRm04StandardAt g ((B.collar i).toFun (x, halfSpaceOneLift 1)) u w w u ≤
         -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2))
     (p : W.Carrier) :
-    curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3 := by
+    CurvatureRadius.curvatureRadius g p ≤ distanceToBoundary W g p + ENNReal.ofReal 3 := by
   rcases eq_top_or_lt_top (distanceToBoundary W g p) with htop | hlt
   · rw [htop, top_add]
     exact le_top
@@ -203,7 +203,7 @@ theorem NearlyCuspidalBoundary.curvatureRadius_lt_top (B : NearlyCuspidalBoundar
       (u w : TangentSpace W.model ((B.collar i).toFun (x, halfSpaceOneLift 1))),
       metricRm04StandardAt g ((B.collar i).toFun (x, halfSpaceOneLift 1)) u w w u ≤
         -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2))
-    (p : W.Carrier) : curvatureRadius g p < ⊤ :=
+    (p : W.Carrier) : CurvatureRadius.curvatureRadius g p < ⊤ :=
   (B.curvatureRadius_le_distanceToBoundary_add_three hδ hneg p).trans_lt
     (ENNReal.add_lt_top.mpr ⟨B.distanceToBoundary_lt_top p, ENNReal.ofReal_lt_top⟩)
 

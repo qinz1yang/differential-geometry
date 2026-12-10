@@ -8,7 +8,6 @@ public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
@@ -16,12 +15,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
-open DifferentialGeometry.Tensor0SBundle
 open Filter _root_.Topology Asymptotics
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -39,8 +37,8 @@ omit [Module.Finite ℝ E] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace 
 omit [SigmaCompactSpace M] in
 theorem metric_limit_pde
     [Module.Finite ℝ E]
-    {D : Nat → RealTimeInterval}
-    (S : (k : Nat) → SolutionFamily (I := I) (M := M))
+    {D : Nat → Analysis.TimeInterval.RealTimeInterval}
+    (S : (k : Nat) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ k, IsSolutionOn (I := I) (S k) (D k))
     (β ψ : Real)
     (hreg : ∀ k, Set.Icc β ψ ⊆ (D k).regular)
@@ -71,7 +69,7 @@ theorem metric_limit_pde
       metricRicciAt_apply_eq_ricciTensor (I := I) ((S k).metric u) x v w
     rw [hval] at h0'
     exact h0'.mono (fun r hr => (D k).regular_subset (hreg k hr))
-  refine metric_limit_hasDerivWithinAt_neg_two_ricci (fun k s => (S k).metric s) β ψ gInf x v w
+  refine DifferentialGeometry.Geometry.Metric.Convergence.metric_limit_hasDerivWithinAt_neg_two_ricci (fun k s => (S k).metric s) β ψ gInf x v w
     ?_ hinner hRicConvergence ht
   exact ⟨0, fun k _ => hkder k⟩
 
@@ -82,8 +80,8 @@ omit [SigmaCompactSpace M] in
 theorem metric_limit_pde_on
     [Module.Finite ℝ E]
     [NeZero (Module.finrank Real E)]
-    {D : Nat → RealTimeInterval}
-    (S : (k : Nat) → SolutionFamily (I := I) (M := M))
+    {D : Nat → Analysis.TimeInterval.RealTimeInterval}
+    (S : (k : Nat) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (hS : ∀ k, IsSolutionOn (I := I) (S k) (D k))
     (β ψ : Real)
     (hreg : ∀ k, Set.Icc β ψ ⊆ (D k).regular)
@@ -91,7 +89,7 @@ theorem metric_limit_pde_on
     (gRef : SmoothRiemannianMetric I M) (K : Set M)
     (hconv : ∀ p : Nat, ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
       ∀ u ∈ Set.Icc β ψ, ∀ a : Nat, a ≤ p → ∀ z ∈ K,
-        metricDerivNorm (I := I) a ((S k).metric u) (gInf u) gRef z < ε)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a ((S k).metric u) (gInf u) gRef z < ε)
     (x : M) (hx : x ∈ K) (v w : TangentSpace I x)
     (hRicConvergence : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
       ∀ u ∈ Set.Icc β ψ,
@@ -103,11 +101,11 @@ theorem metric_limit_pde_on
   let _ := (inferInstance : (NeZero (Module.finrank ℝ E)))
   refine metric_limit_pde S hS β ψ hreg gInf x v w ?_ hRicConvergence ht
   intro u hu
-  refine metricInner_tendsto (fun k => (S k).metric u) (gInf u) gRef x
+  refine DifferentialGeometry.Geometry.Metric.Convergence.metricInner_tendsto (fun k => (S k).metric u) (gInf u) gRef x
     ?_ v w
   intro ε hε
   obtain ⟨k0, hk0⟩ := hconv 0 ε hε
   exact ⟨k0, fun k hk => hk0 k hk u hu 0 le_rfl x hx⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits

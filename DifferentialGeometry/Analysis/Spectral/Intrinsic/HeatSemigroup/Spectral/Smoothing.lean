@@ -6,8 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs
 
 noncomputable section
 
@@ -25,10 +24,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -38,89 +35,89 @@ private local instance : BorelSpace M := ⟨rfl⟩
 theorem tensorL2Coeff_tensorHeatSemigroup
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {t : ℝ} (ht : 0 ≤ t) (u₀ : TensorL2 r s g)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorL2Coeff (I := I) (M := M)
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
+    Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
         (tensorHeatSemigroup (I := I) (M := M) g r s t u₀) i =
       Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        tensorL2Coeff (I := I) (M := M)
+        Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
           u₀ i := by
-  rw [tensorL2Coeff_eq_inner, tensorL2Coeff_eq_inner]
+  rw [Tensor.SobolevScale.tensorL2Coeff_eq_inner, Tensor.SobolevScale.tensorL2Coeff_eq_inner]
   exact tensorHeatSemigroup_inner_eigenbasis
     (I := I) (M := M) g r s ht u₀ i
 
 def baseHZero (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u₀ : TensorL2 r s g) :
-    TensorHs (I := I) (M := M) g r s 0 :=
-  (tensorHsZeroEquivL2 (I := I) (M := M)
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s 0 :=
+  (Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)).symm u₀
 
 private lemma baseHZero_coeff (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (u₀ : TensorL2 r s g) (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (u₀ : TensorL2 r s g) (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     (baseHZero (I := I) (M := M) g r s u₀).coeff i =
-      tensorL2Coeff (I := I) (M := M)
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
         u₀ i :=
-  tensorHsZeroEquivL2_symm_coeff (I := I) (M := M) _ u₀ i
+  Tensor.SobolevScale.tensorHsZeroEquivL2_symm_coeff (I := I) (M := M) _ u₀ i
 
 def tensorHeatSemigroupHs (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (σ : ℝ) {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 r s g) :
-    TensorHs (I := I) (M := M) g r s σ :=
-  TensorHs.heatHsFun (I := I) (M := M) σ ht
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ :=
+  Tensor.SobolevScale.TensorHs.heatHsFun (I := I) (M := M) σ ht
     (baseHZero (I := I) (M := M) g r s u₀)
 
 @[simp] theorem tensorHeatSemigroupHs_coeff (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (σ : ℝ) {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 r s g)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     (tensorHeatSemigroupHs (I := I) (M := M) g r s σ ht u₀).coeff i =
       Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        tensorL2Coeff (I := I) (M := M)
+        Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
           u₀ i := by
   unfold tensorHeatSemigroupHs
-  rw [TensorHs.heatHsFun_coeff, baseHZero_coeff]
+  rw [Tensor.SobolevScale.TensorHs.heatHsFun_coeff, baseHZero_coeff]
 
 theorem heat_semigroup_into_tensorHs (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {σ : ℝ} (hσ : 0 ≤ σ) {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 r s g) :
-    tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
+    Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
         hσ (tensorHeatSemigroupHs (I := I) (M := M) g r s σ ht u₀) =
       tensorHeatSemigroup (I := I) (M := M) g r s t u₀ := by
   set h_compact :=
     tensorResolventL2_isCompactOperator (I := I) (M := M) g r s
     with hcompact_def
-  refine (tensorResolventHilbertEigenbasisSigma
+  refine (Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
     (I := I) (M := M) h_compact).repr.injective ?_
   ext i
   have hlhs :
-      ((tensorResolventHilbertEigenbasisSigma
+      ((Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
           (I := I) (M := M) h_compact).repr
-        (tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
+        (Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
           h_compact hσ (tensorHeatSemigroupHs (I := I) (M := M) g r s σ ht u₀))) i =
         Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-          tensorL2Coeff (I := I) (M := M) h_compact u₀ i := by
-    have h := tensorHsToL2_tensorL2Coeff
+          Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) h_compact u₀ i := by
+    have h := Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff
       (I := I) (M := M) (h_compact := h_compact) hσ
       (tensorHeatSemigroupHs (I := I) (M := M) g r s σ ht u₀) i
     rw [tensorHeatSemigroupHs_coeff] at h
-    simpa only [tensorL2Coeff] using h
+    simpa only [Tensor.SobolevScale.tensorL2Coeff] using h
   have hrhs :
-      ((tensorResolventHilbertEigenbasisSigma
+      ((Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
           (I := I) (M := M) h_compact).repr
         (tensorHeatSemigroup (I := I) (M := M) g r s t u₀)) i =
         Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-          tensorL2Coeff (I := I) (M := M) h_compact u₀ i := by
+          Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) h_compact u₀ i := by
     have h := tensorL2Coeff_tensorHeatSemigroup
       (I := I) (M := M) g r s ht.le u₀ i
-    simpa only [tensorL2Coeff] using h
+    simpa only [Tensor.SobolevScale.tensorL2Coeff] using h
   rw [hlhs, hrhs]
 
 theorem heat_semigroup_into_all_tensorHs (g : SmoothRiemannianMetric I M)
     (r s : ℕ) {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 r s g) :
     ∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
-      ∃ v : TensorHs (I := I) (M := M) g r s σ,
-        tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
+      ∃ v : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ,
+        Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) g r s) hσ v =
           tensorHeatSemigroup (I := I) (M := M) g r s t u₀ :=
@@ -132,17 +129,17 @@ def SpectralSmoothRealizesAsSmooth (g : SmoothRiemannianMetric I M)
     (r s : ℕ) : Prop :=
   ∀ u : TensorL2 r s g,
     (∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
-      ∃ v : TensorHs (I := I) (M := M) g r s σ,
-        tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
+      ∃ v : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ,
+        Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
             (tensorResolventL2_isCompactOperator
               (I := I) (M := M) g r s) hσ v = u) →
-    ∃ T : SmoothCcTensor g r s, (T : TensorL2 r s g) = u
+    ∃ T : Integration.L2.SmoothSections.SmoothCcTensor g r s, (T : TensorL2 r s g) = u
 
 theorem spectral_smooth_realization_reduction
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (h_gate : SpectralSmoothRealizesAsSmooth (I := I) (M := M) g r s)
     {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 r s g) :
-    ∃ T : SmoothCcTensor g r s,
+    ∃ T : Integration.L2.SmoothSections.SmoothCcTensor g r s,
       (T : TensorL2 r s g) =
         tensorHeatSemigroup (I := I) (M := M) g r s t u₀ :=
   h_gate _ (fun σ hσ =>

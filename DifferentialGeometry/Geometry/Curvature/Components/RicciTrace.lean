@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -12,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -36,24 +35,24 @@ theorem ricciCompAt_ricciFromCurvatureTensor_eq_riemannCurvature_trace
       ∑ a : Idx, ∑ k : Idx,
         gInv a k * rm04CompAt (I := I) basis Rm04 a i j k := by
   rw [ricciCompAt_apply]
-  change ((contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
+  change ((TensorField.Algebra.contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
       (scalarOne0S (I := I) x)) (vec2 (basis i) (basis j)) = _
   rw [contract_trace13_component_basis (I := I) basis Rm13 i j]
   refine Finset.sum_congr rfl fun a _ => ?_
   have hdual :
       dualToCotangent (I := I) (basis.coord a) =
         ∑ k : Idx, gInv a k •
-          dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis k)) := by
+          dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis k)) := by
     apply cotangentToDualLinear_injective (I := I) (x := x)
     ext V
-    simp [tangentFlatLinear_apply,
+    simp [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply,
       basis_coord_eq_sum_inv_inner (I := I) g basis gInv hinv a V]
   rw [hdual]
   rw [_root_.map_sum Rm13]
   rw [tensor0SSpace_sum_apply]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [map_smul]
-  rw [Tensor0SSpace.smul_apply]
+  rw [TensorField.Tensor0SSpace.smul_apply]
   simp only [smul_eq_mul]
   rw [← hLower (basis a) (basis i) (basis j) (basis k)]
   rw [rm04CompAt_apply]
@@ -107,7 +106,7 @@ theorem ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
   classical
   have hinv : MetricInverseInBasis (I := I) g x basis
       (fun a k => if a = k then 1 else 0) :=
-    metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hcomp :=
     ricciCompAt_eq_riemannCurvature_trace_of_curvatureTensor_section
       (I := I) g basis (fun a k => if a = k then 1 else 0) hinv
@@ -122,8 +121,8 @@ theorem ricciCompAt_eq_contractTrace_of_realizes
     (hRic : ricciTensorRealizesRm13Trace (I := I) Ric Rm13)
     (i j : Idx) :
     ricciCompAt (I := I) basis (Ric x) i j =
-      componentRSField (I := I) basis
-        (contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x (Rm13 x))
+      TensorField.Coordinates.componentRSField (I := I) basis
+        (TensorField.Algebra.contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x (Rm13 x))
         Fin.elim0 (slots2 i j) := by
   rw [hRic x]
   exact ricciCompAt_eq_contractTrace (I := I) basis (Rm13 x) i j
